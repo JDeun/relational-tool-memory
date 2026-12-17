@@ -22,6 +22,8 @@
 | 잘못된 답 하나의 영향을 제한하면? | 균등 지급은 최악 손해를 거의 없앴지만 정상 이득도 3.1%, 4.1%만 남겼다. | [R1511](../research/results/rtm-autoresearch-1511-budget.json) |
 | 확인 뒤의 신뢰도를 모델 내부에서 학습하면? | Qwen3.5-0.8B-Base의 경험·관계 슬롯을 켜도 같은 모델에서 쓰기를 끈 대조보다 정상 예측 오차가 두 시기 모두 줄지 않았다. | [R1514 채점](../research/results/rtm-autoresearch-1514-post.json) · [R1515 동시 상한](../research/results/rtm-autoresearch-1515-bound.json) |
 | 두 기억이 서로의 강도를 조절하면? | 두 슬롯의 결합 효과는 커졌지만 정상 답을 받은 경우와 같은 오류를 양쪽에 적용한 최악의 경우 모두 기존 독립 쓰기보다 예측이 나빠졌다. | [R1518 결과](../research/results/rtm-autoresearch-1518-reciprocal.json) |
+| 확인 후의 증거를 따로 누적하면? | 변경 시기에는 자체 최악 손해가 줄었지만 통상 시기에는 커졌다. 같은 오류를 공유한 내부 쓰기 제거 대조보다 두 시기 모두 최악 손해가 컸다. | [R1521](../research/results/rtm-autoresearch-1521-anchor.json) |
+| 여러 후보의 예측을 섞으면? | 정답을 보고 29개 예측에 시기별 고정 비율을 줘도 한 비트 최악 이득의 상한은 통상 0.000026, 변경 0.000167 미만이다. 두 값 모두 목표 0.0005보다 작다. | [R1522 정수 검산](../research/results/rtm-autoresearch-1522-blend.json) |
 
 ## 저장된 응답으로 재현하기
 
