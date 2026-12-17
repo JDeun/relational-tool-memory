@@ -58,6 +58,7 @@
 | 확인 결과를 다음 요청에도 계속 반영하면? | 5% 오류율을 가정한 24,576건에서 오차가 0.172736에서 0.170194로 낮아졌다. 평균 개선의 약 93%는 확인 시점 자체에서 생겼다. 내부 어댑터 고유 효과는 별도다. | [연속 확인 결과](../research/results/rtm-autoresearch-1636-rollout.json) |
 | 과거 확인 자체를 저장하면 다음 요청에 도움이 되는가? | 도구 오차 기준에서 첫 확인 뒤 현재 확인이 없는 15,746건의 Brier가 과거 확인을 지웠을 때보다 0.000848 낮았다. 두 지점 선택법 사이의 저장 효과 차이는 불확실하다. | [저장과 선택 분리](../research/results/rtm-autoresearch-1641-retained.json) |
 | 과거 확인을 위치 선택과 예측 양쪽에 다 써야 할까? | 확인 위치를 고를 때 과거 답을 숨겨도 이후 확인이 없는 요청에서 예측에 과거 답을 쓴 이득은 +0.000784였다. 위치 선택에 과거 답을 쓴 추가 이득은 불확실했다. | [두 사용처의 교차 비교](../research/results/rtm-autoresearch-1643-crossed.json) |
+| 확인 답이 연속으로 세 번 뒤집히면 알아차릴까? | 반전 가능성을 추정하면 무조건 수용보다 전체 오차가 줄고 정상화 뒤 무시보다 나았다. 산발 오류와 전부 반전에서는 무시가 나았다. 같은 위치에서 전달만 바꾼 개발 실험이다. | [전달 오류와 복귀](../research/results/rtm-autoresearch-1645-reversals.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -142,4 +143,6 @@ python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
+python research/evaluations/rtm_carry_reversals.py
+check_result reversals_score 1645-reversals 416fc9280c3426d11fd5650c0a3e3b1fc2f139ad1a27db9681bcfb84cdbb4909
 ```
