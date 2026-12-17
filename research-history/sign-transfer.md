@@ -47,6 +47,12 @@ Qwen의 비중을 고정한 경우와 비교하면 Brier가 기존 시기에 0.0
 
 41번째부터 올바른 과거 기록을 다시 제공하고 비중을 재계산하면 여섯 판독에서 이후 예측이 원래 값과 정확하게 일치했다. 이는 **정정한 뒤의 복원**을 보여 준다. 스스로 오류를 발견하는 과제는 남아 있다.
 
+## 입력과 판독이 일치하는지 확인하면 어떨까
+
+[같은 입력으로 판독을 근사한 시험](experience-trust-followup.md#r1663-부호-오류를-구별한-결과와-도구-오차)에서 Qwen은 신호가 뒤집힌 24건 동안 원래 예측과의 평균제곱 차이를 기존 시기 99.60%, 변경 시기 99.71% 줄였다. 이 수치는 **오류가 없던 예측에 얼마나 가까워졌는지**를 나타낸다. OLMo와 Gemma, 직접 계산 세 방식도 이 검사를 통과했다.
+
+원래 판단이 틀렸다면 복원해도 정답을 맞히기 어렵다. 정상 자료에서 최선의 직접 대조보다 Qwen의 Brier는 기존 시기 0.000302 높고 변경 시기 0.000030 낮았다. 두 차이의 95% 구간 모두 0을 포함했다. 입력이나 기억 자체가 잘못됐다면 이 검사도 그 오류를 함께 받아들일 수 있다.
+
 ## 점수 재현
 
 저장소 루트의 연구용 Python 환경에서 실행한다. 세 모델의 기존 판독과 서명 응답을 읽으며 새로운 GPU 훈련이나 목표 실행은 필요하지 않다. 채점 전에 예측을 다시 만들고 저장본과 비교하려면 `python research/evaluations/rtm_trust_sign_rule.py`와 `python research/evaluations/rtm_trust_sign_transfer.py`를 실행한다.
@@ -75,4 +81,6 @@ python research/evaluations/rtm_trust_reliability.py
 replay_trust_result reliability_score 1659-reliability f5391a376677448c711c96b223ef913cf0fad47c699ae5a985cd58d61bd162d1
 python research/evaluations/rtm_trust_reliability_fault.py
 replay_trust_result reliability_fault_score 1661-fault 519ee4e16acfbf7f9af4f540bd70ff6d8b799f862cba6d399c3caa65903c3fdb
+python research/evaluations/rtm_trust_reliability_consistency.py
+replay_trust_result reliability_consistency_score 1663-consistency ab75b9ed1ee922cb0c2ab61141c3350da1beafeaee3538588f85cebebb3e9d8a
 ```
