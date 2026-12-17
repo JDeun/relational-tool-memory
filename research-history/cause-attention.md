@@ -105,6 +105,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 항상 보정했을 때보다 실제 변경 중 손해가 줄었지만 검사 고장 중 이득도 줄었다. 무보정 대비 평균 오차가 0.000002와 0.000022 커졌다. 같은 조건으로 직접 계산하면 내부 방식이 평균 0.000008과 0.000011 낮았고 두 구간 모두 0을 포함했다. [채택하지 않았다](../research/results/rtm-autoresearch-1700-evidence.json).
 
+## 약화할 비율을 학습하면 어떨까
+
+[정답을 미리 안다고 가정한 상한](experience-trust-followup.md#r1701-고정-보정-강도의-한계와-응답-자체를-약화할-여지)을 계산했다. 기존 모델이 낸 보정의 강도만 줄이면 무보정 대비 최대 이득은 0.000110과 0.000122였다. 원래 확인 응답이 원인 판단에 미친 영향을 요청마다 줄일 수 있다면 상한은 0.001169와 0.001281이었다. 이 두 번째 방식을 학습했다.
+
+[실제 비교](experience-trust-followup.md#r1703-학습한-약화-비율과-도구-예측-결과)에서 평균 약화율은 1.42%와 1.98%였다. 보정을 끈 경우보다 전체 오차가 0.000033과 0.000125 낮았다. 같은 입력의 직접 계산 대비 이득은 0.000019와 0.000002였고 두 구간이 모두 0을 포함했다. 실제 규칙 변경 중에는 무보정 대비 두 시기 모두 오차가 커졌다. 따라서 [이 후보를 채택하지 않았다](../research/results/rtm-autoresearch-1703-discount.json).
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -142,6 +148,8 @@ replay_cause_result reply_score 1697-reply 53c7c5347310526eb641d048efc8f47081a6c
 python research/evaluations/rtm_trust_cause_reply_fractions.py
 python research/evaluations/rtm_trust_cause_reply_evidence.py
 replay_cause_result reply_evidence_score 1700-evidence 181c053348ce411854abd39c057ecb4c56a7a08fe0271ef4a71811f99b44a290
+replay_cause_result reply_bound 1701-bound
+replay_cause_result reply_discount_score 1703-discount 7a952153cc2d861c9fe0486347c8ae210e82bbbd5acafc0f3947b22736d901f8
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -159,5 +167,6 @@ python research/evaluations/rtm_trust_cause_transfer.py "$MODEL"
 python research/evaluations/rtm_trust_cause_conditional_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_neutral_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_fit.py "$MODEL"
+python research/evaluations/rtm_trust_cause_reply_discount.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
