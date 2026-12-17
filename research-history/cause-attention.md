@@ -190,6 +190,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [Qwen에서 검사 오류 가정의 차이를 학습한 결과](../research/results/rtm-autoresearch-1762-sensitivity.json)에서 같은 조회와 정보를 주고 내부 쓰기를 제거한 대조보다 평균 오차가 두 시기 0.000003과 0.000011 낮았다. 직접 곱과 비교하면 한 시기에서 오차가 커지고 다른 시기에서 줄었다. 특히 검사기가 실제로 고장 난 동안 무보정 대비 0.00295와 0.00235 커져 기각했다. [정답을 보고 보정 강도를 조절한 분석](../research/results/rtm-autoresearch-1763-attenuation.json)에서는 가장 유리한 강도를 매번 골라도 두 시기 모두 직접 곱보다 0.0005 앞설 수 없었다.
 
+## 검사기가 고장 났을 가능성을 유지하면 어떨까
+
+[검사 고장 가설의 비중을 낮출 수 없도록 제한한 결과](../research/results/rtm-autoresearch-1766-fault.json)에서 실제 고장 중에는 앞선 Qwen 후보보다 Brier가 각각 0.00286과 0.00274 줄었다. 무보정과 비교하면 이 구간에서도 개선은 불확실했다. 전체 요청으로 넓히면 기존 Qwen보다 0.000034와 0.000019 커졌고 미경험 요청에서도 무보정에 뒤졌다. 고장 구간에서 손해가 발생하는 이유를 확인했지만 이 제약을 일괄 적용하는 후보는 기각했다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -268,6 +272,7 @@ replay_cause_result source_timing 1758-timing
 python research/evaluations/rtm_trust_cause_source_training.py
 replay_cause_result sensitivity_score 1762-sensitivity 9e9e453211785d533b70fe1accab8b31007cac02e75b32ccd6af3b5e00d22261
 replay_cause_result sensitivity_limit 1763-attenuation
+replay_cause_result fault_floor_score 1766-fault f31304f0d67fc610e4a31f3901c9ae90965a681b200207cc41f7aab060509294
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -293,5 +298,6 @@ python research/evaluations/rtm_trust_cause_stop.py "$MODEL"
 python research/evaluations/rtm_trust_cause_stop_frozen.py "$MODEL"
 python research/evaluations/rtm_trust_cause_three.py "$MODEL"
 python research/evaluations/rtm_trust_cause_sensitivity.py "$MODEL"
+python research/evaluations/rtm_trust_cause_fault_floor.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
