@@ -58,9 +58,11 @@ def gain_matrix(no, yes, weights, when):
     return (weights[..., None] * v).sum(1)
 
 
-def deltas(ref, changed, plans):
+def deltas(ref, changed, plans, *, targets=None):
+    if targets is None:
+        targets = signed.full.score.controls()
     panels = {}
-    for k, (_, y, phase) in signed.full.score.controls().items():
+    for k, (_, y, phase) in targets.items():
         paired = k == "pairs"
         sl = slice(128) if paired else slice(128, None)
         target = (
