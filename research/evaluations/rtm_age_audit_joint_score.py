@@ -73,7 +73,8 @@ def panel(
         extra[k] = take(p)
         if not any(k.startswith(m + "_") for m in models):
             shared[k] = extra[k]
-    assert len(shared) == (48 if additional is None else 63)
+    expected = {"joint": 48, "peak": 63, "contrast": 78}
+    assert len(shared) == expected[candidate]
     steps = take(phase)
     full = np.ones_like(steps, bool)
     masks = {k: steps == i for i, k in enumerate(old.NAMES) if i}

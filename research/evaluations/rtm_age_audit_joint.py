@@ -48,6 +48,10 @@ def fit(q, s, y, mode, *, gate=None):
     x = features(s, scale, mode)
     if gate is not None:
         x = x * gate.reshape(len(x), 1)
+    return fit_features(q, x, y, mode, scale)
+
+
+def fit_features(q, x, y, mode, scale):
     w = torch.zeros(
         x.shape[1], 1 if mode == "suspect" else 3, dtype=q.dtype, requires_grad=True
     )
