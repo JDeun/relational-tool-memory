@@ -47,6 +47,14 @@ class ObservationPriorChecks(unittest.TestCase):
             for i in (1, 2):
                 self.assertAlmostEqual(sum(ref[i::2]), sum(base[i::2]), places=14)
 
+    def test_expanded_panel(self):
+        controls, locks = timing.study.evaluate.sensitivity()
+        self.assertEqual(len(controls), 22)
+        self.assertEqual(set(locks), {"1106", "1108", "1109", "1110"})
+        self.assertIn("shape_prior_timing", controls)
+        self.assertIn("shape_prior_joint", controls)
+        self.assertFalse(any("legacy" in key for key in controls))
+
     def test_group_restriction(self):
         base, _ = fit.components()
         log = np.zeros((128, 9))

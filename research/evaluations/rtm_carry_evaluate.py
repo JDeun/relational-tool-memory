@@ -49,6 +49,42 @@ def internal(folder, proofs):
     }
 
 
+def sensitivity():
+    # A separate report preserves the original R1105 decision exactly.
+    controls, hashes = {}, {}
+    for run, prefix, lock in (
+        (1106, "", "80778fcf8654bcea04bf2b9801b9cca005e47e1a34ad724a31aa3806849f0f39"),
+        (
+            1108,
+            "prior_",
+            "5a2f4dc94de9ec1b62c29038fdf4780997d2a682e65c925c99f8870891af8d26",
+        ),
+        (
+            1109,
+            "task_",
+            "c295976798898bf73b1968f4e285ad95cd77c11525c2cca6d040a6693f13a090",
+        ),
+        (
+            1110,
+            "shape_",
+            "26da96b14935ac7c2f96b7dee7c5cab0c3340ab12d50e8a75a8922ac87068a41",
+        ),
+    ):
+        doc = b.fresh.read(replay.archive(run))
+        assert digest(doc) == lock and doc["run"] == run
+        assert doc.get("source", doc.get("input")) == replay.aligned.INPUT
+        hashes[str(run)] = lock
+        for k, p in doc["predictions"].items():
+            if k == "legacy":
+                continue
+            a = np.array(p)
+            assert a.shape == replay.shape and 0 <= a.min() <= a.max() <= 1
+            assert prefix + k not in controls
+            controls[prefix + k] = a
+    assert len(controls) == 22
+    return controls, hashes
+
+
 def report(folder, proofs=None, key=None):
     old, carry, previous_policy, gates = previous.load(folder, False, previous.FIRST)
     doc = b.fresh.read(study.PATH)
@@ -82,6 +118,7 @@ def report(folder, proofs=None, key=None):
         rows = {k: compare(shared, k) for k in predictions if k.endswith("_carry")}
         return info | {"run": 1104, "direct": rows, "pass": rows[study.PRIMARY]["pass"]}
     rows = {}
+    extra, hashes = sensitivity()
     for m in replay.models:
         controls = shared | previous.individual(
             m, carry[m + "_current"], False, x, previous_policy, gates
@@ -90,12 +127,22 @@ def report(folder, proofs=None, key=None):
         controls.update(
             {k: np.asarray(v) for k, v in record["predictions"].items() if m in k}
         )
-        result = compare(controls, "sequence_" + m + "_carry")
+        primary = "sequence_" + m + "_carry"
+        result = compare(controls, primary)
+        assert not controls.keys() & extra.keys()
+        expanded = compare(controls | extra, primary)
+        assert expanded["controls"] == result["controls"] + 22
+        assert not expanded["pass"] or result["pass"]
+        result["expandedDirect"] = expanded
         meta = record["proofs"][m]
         rows[m] = result | meta | {"pass": result["pass"] and meta["valid"]}
     return info | {
         "run": 1105,
         "internal": key,
+        "expandedControls": hashes,
+        "expandedPass": all(
+            v["valid"] and v["expandedDirect"]["pass"] for v in rows.values()
+        ),
         "models": rows,
         "pass": all(v["pass"] for v in rows.values()),
     }
