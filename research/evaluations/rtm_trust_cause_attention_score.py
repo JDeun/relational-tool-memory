@@ -41,7 +41,7 @@ def reference():
         yield name, key, sl, (items, y, phase, controls, counts)
 
 
-def evaluate(items, y, phase, controls, counts, forecasts):
+def evaluate(items, y, phase, controls, counts, forecasts, *, expected=88):
     valid = np.array([e["matched"] for e in items], bool)
     assert (valid.reshape(4, 2, 16).sum(-1) == 8).all()
 
@@ -64,7 +64,7 @@ def evaluate(items, y, phase, controls, counts, forecasts):
         forecasts["no_relation"], controls["age_both"], atol=1e-10, rtol=0
     )
     values = controls | forecasts
-    assert len(values) == 88
+    assert len(values) == expected
     losses = {k: (v - y) ** 2 for k, v in values.items()}
     means = {k: float(v[valid].mean()) for k, v in losses.items()}
     refs = [k for k in values if k != "internal"]
@@ -102,7 +102,7 @@ def evaluate(items, y, phase, controls, counts, forecasts):
     }
 
 
-def report(lock):
+def read(fit, lock):
     assert seal.sha(fit.PATH) == lock
     with np.load(fit.PATH, allow_pickle=False) as f:
         assert (
@@ -120,6 +120,11 @@ def report(lock):
         assert z.shape == (8, 16384, 4, 2) and 0 <= z.min() <= z.max() <= 1 + 1e-12
         np.testing.assert_allclose(z.sum((-1, -2)), 1, atol=1e-10, rtol=0)
         p = z[..., 1].sum(-1).reshape(8, 8, 32, 64)
+    return source, p
+
+
+def report(lock):
+    source, p = read(fit, lock)
     panels = {}
     for name, key, sl, args in reference():
         assert key == source

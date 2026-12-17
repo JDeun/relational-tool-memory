@@ -21,13 +21,17 @@ def forecast(reader, x, w, kind):
     if kind in ("no_episode", "no_relation"):
         z = z * z.new_tensor([kind == "no_relation", kind == "no_episode"])
         kind = "internal"
-    if kind == "same_tangent":
-        kind = "tangent"
+    if kind in ("same_tangent", "same_mixed"):
+        kind = kind.removeprefix("same_")
     return net.revise(x, reader.score(z, kind))
 
 
-def fit(reader, x, y, order, kind):
-    w = torch.zeros((2, 8, 8), dtype=torch.float64, requires_grad=True)
+def fit(reader, x, y, order, kind, initial=None):
+    w = (
+        torch.zeros((2, 8, 8), dtype=torch.float64)
+        if initial is None
+        else initial.clone()
+    ).requires_grad_()
     opt = torch.optim.Adam([w], lr=0.01)
     trace = []
     for i, ids in enumerate(order):
@@ -51,25 +55,25 @@ def infer(reader, x, w, kind):
     return torch.cat([forecast(reader, batch, w, kind) for batch in x.split(128)])
 
 
-def prepare(path):
+def prepare(path, reader_type=net.Reader, kinds=net.KINDS, arms=ARMS, initial=None):
     x, y, order = net.training()
     items, _, key = seal.load()
     held = torch.tensor([e["x"] for e in items], dtype=torch.float64).reshape(-1, 16)
     assert len(held) == 16384
     start = perf_counter()
-    reader = net.Reader(path)
+    reader = reader_type(path)
     elapsed = {"model": perf_counter() - start, "fit": {}, "read": {}}
     before = reader.base.net.ordinary()
     weights = {}
     forecasts = []
     logs = []
-    for kind in net.KINDS:
+    for kind in kinds:
         start = perf_counter()
-        weights[kind], loss = fit(reader, x, y, order, kind)
+        weights[kind], loss = fit(reader, x, y, order, kind, initial)
         elapsed["fit"][kind] = perf_counter() - start
         logs.append(loss)
         print("fit", kind, loss[0], loss[-1], elapsed["fit"][kind], flush=True)
-    for kind in ARMS:
+    for kind in arms:
         w = weights.get(kind, weights["internal"])
         start = perf_counter()
         out = infer(reader, held, w, kind)
@@ -94,7 +98,7 @@ def prepare(path):
     after = reader.base.net.ordinary()
     assert before.shape == (6, 248320) and torch.equal(before, after)
     doc = {
-        "names": np.array(ARMS),
+        "names": np.array(arms),
         "training": np.array(seal.fixed.direct.SOURCE),
         "matrix": torch.stack(list(weights.values())).numpy(),
         "losses": np.array(logs),
@@ -107,23 +111,21 @@ def prepare(path):
     return doc, elapsed
 
 
-if __name__ == "__main__":
-    torch.set_num_threads(4)
-    doc, elapsed = prepare(Path(sys.argv[1]))
-    if not PATH.exists():
-        with PATH.open("xb") as f:
+def save(doc, elapsed, path, times, run):
+    if not path.exists():
+        with path.open("xb") as f:
             np.savez_compressed(f, **doc)
-    with np.load(PATH, allow_pickle=False) as f:
+    with np.load(path, allow_pickle=False) as f:
         assert set(doc) == set(f.files)
         for k, v in doc.items():
             np.testing.assert_array_equal(f[k], v)
-    if not TIMES.exists():
-        with TIMES.open("x") as f:
+    if not times.exists():
+        with times.open("x") as f:
             json.dump(
                 {
-                    "run": 1669,
+                    "run": run,
                     "threads": 4,
-                    "source": seal.sha(PATH),
+                    "source": seal.sha(path),
                     "seconds": elapsed,
                 },
                 f,
@@ -131,4 +133,10 @@ if __name__ == "__main__":
                 indent=2,
             )
             f.write("\n")
-    print(seal.sha(PATH))
+    print(seal.sha(path))
+
+
+if __name__ == "__main__":
+    torch.set_num_threads(4)
+    doc, elapsed = prepare(Path(sys.argv[1]))
+    save(doc, elapsed, PATH, TIMES, 1669)

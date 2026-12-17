@@ -57,6 +57,10 @@ Qwen의 비중을 고정한 경우와 비교하면 Brier가 기존 시기에 0.0
 
 [다른 이력의 판독을 전달한 실험](experience-trust-followup.md#r1665-다른-이력을-읽었을-때의-실패-경계)에서 Qwen의 원래 예측과의 평균제곱 차이는 신호만 바뀌면 94.08%·96.31% 줄었다. 같은 조건에서 근사식만 쓰면 이 차이는 더 작았다. 신호와 검증기 입력이 함께 바뀌면 검증을 껐을 때와 거의 같은 오차가 남았다. 두 값의 일치만으로는 어느 이력에서 왔는지 보장할 수 없다.
 
+## 받는 쪽에서 직접 확인하면 복구할 수 있을까
+
+[수신자가 자기 관측으로 다시 검사한 결과](experience-trust-followup.md#r1667-수신자-관측을-활용한-잘못된-연결-검증-결과), Qwen은 잘못된 이력을 받았을 때 원래 예측과의 평균제곱 차이를 74.31%·80.17% 줄였다. 검사 입력까지 함께 바꾸면 감소 폭은 32.23%·−0.07%였다. 정상 이력을 보존하는 조건까지 두 시기 모두 통과한 모델은 OLMo뿐이었다. 세 모델 모두 도구 정답에 대한 채택 기준에는 미달했다.
+
 ## 점수 재현
 
 저장소 루트의 연구용 Python 환경에서 실행한다. 세 모델의 기존 판독과 서명 응답을 읽으며 새로운 GPU 훈련이나 목표 실행은 필요하지 않다. 채점 전에 예측을 다시 만들고 저장본과 비교하려면 `python research/evaluations/rtm_trust_sign_rule.py`와 `python research/evaluations/rtm_trust_sign_transfer.py`를 실행한다.
@@ -89,4 +93,6 @@ python research/evaluations/rtm_trust_reliability_consistency.py
 replay_trust_result reliability_consistency_score 1663-consistency ab75b9ed1ee922cb0c2ab61141c3350da1beafeaee3538588f85cebebb3e9d8a
 python research/evaluations/rtm_trust_reliability_mismatch.py
 replay_trust_result reliability_mismatch_score 1665-mismatch 8dcaf84107c6908aecd822098257320856de58f85e7ff79a421bf701fc8c2b33
+python research/evaluations/rtm_trust_reliability_receiver.py
+replay_trust_result reliability_receiver_score 1667-receiver 5e2be639233414fc693903f091713153594ef1c81cb4b047417f5b90fc7e2fb3
 ```
