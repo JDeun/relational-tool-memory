@@ -81,6 +81,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [입력의 수학적 분해와 반례](experience-trust-followup.md#r16881689-단순-규칙의-수학적-한계와-합성-입력-검사)도 확인했다. 합성 분포 1,320건에서 직접 계산은 28건이 반대 방향으로 움직였다. Qwen 내부 방식에서는 반례를 찾지 못했다. 이 결과는 이번 훈련과 입력 범위에 한정된다.
 
+## 시간 기준을 빼고 원인에 관한 증거를 쓰면 어떨까
+
+[두 원인을 절반씩 놓은 분포와 현재 분포의 차이를 쓴 실험](../research/results/rtm-autoresearch-1691-neutral.json)에서 예전 시간 기준과의 방향 일치율은 58.70%로 떨어졌다. 대신 기존 원인 판단의 확신을 낮추는 방향과 99.85% 일치했다. 양쪽이 처음부터 같은 확률인 경우를 제외해도 99.80%였다.
+
+무보정과 비교하면 검사 고장 중 Brier는 0.000384와 0.000203 낮아졌다. 실제 규칙 변경 중에는 0.000523과 0.000650 높아졌다. [128개 방식과의 개발 비교](experience-trust-followup.md#r1691-중립-원인-입력의-이득과-손해)에서 채택 조건을 통과하지 못했다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -109,6 +115,7 @@ python research/evaluations/rtm_trust_cause_conditional_reference.py
 replay_cause_result conditional_score 1684-conditional a0c85ec31b1a943b97430cd29a8f53382f8aff218c6639ccc4e5f2888b9d8e07
 python research/evaluations/rtm_trust_cause_last.py
 replay_cause_result last_score 1686-last ec7eb24b92b82fdd3d091b2c127e5317ef12121dc3083cbdf1025d5b3059b661
+replay_cause_result neutral_score 1691-neutral 56b7374e206b3b54cd4a8cb3755d78784222c08caca2f9c821c6f38b84fe7a69
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -124,5 +131,6 @@ python research/evaluations/rtm_trust_cause_states_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_schedules.py "$MODEL"
 python research/evaluations/rtm_trust_cause_transfer.py "$MODEL"
 python research/evaluations/rtm_trust_cause_conditional_fit.py "$MODEL"
+python research/evaluations/rtm_trust_cause_neutral_fit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
