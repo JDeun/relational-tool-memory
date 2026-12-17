@@ -5783,3 +5783,29 @@ R1642의 무기억 선택 위치를 고정한다. 확인 답의 오류가 위치
 ### R1168·1171 olmo-1b 내부 선택 고정
 
 [학습 원본](../research/results/rtm-autoresearch-1168-olmo-1b.json.gz)의 GB10 및 로컬 SHA-256이 일치했다. [0 경계 선택](../research/results/rtm-autoresearch-1168-olmo-1b-choices.json.gz)의 내용 해시는 `5d751c076821a5f6296850cb26f1594447eff1db1aff9cfe16d05349dece3303`, [훈련 경계 선택](../research/results/rtm-autoresearch-1171-olmo-1b-choices.json.gz)은 `cd112f6a600cf6652643ce66d9fc334d2f1b24fed936f004239b63b381979a47`다. 각각 `rtm_link_internal.py`, `rtm_link_threshold.py`를 `--model olmo-1b`으로 실행했다. 공개 후 대응하는 `_score.py`에 같은 모델과 `--digest` 인자를 추가해 개발 점수를 계산한다.
+
+### R1116–1123 방향별 제한의 독립 시험 결과
+
+[판정표와 모든 비교](../research/results/rtm-autoresearch-1116-timing.json) · [사전 등록](experience-trust.md#r11161123-손해-제한을-새-환경으로-이전하는-독립-시험-등록) · [예측 공개](https://github.com/JDeun/relational-tool-memory/commit/5ff87c6) · [채점](../research/evaluations/rtm_timing_trial.py)
+
+R993을 동결하고 내부 보정량을 방향별로 제한한 주 후보는 **세 모델 모두 기각**이다. 16,384개 요청에서 새 서명 응답을 하나씩 얻었다. 출처 일치가 주 분석이며 시기별로 64개 환경 × 64건이다. 나머지 4,096건씩은 불일치 검사용이다. 4개 계열의 안정·변동 층별로 환경을 짝지어 50,000회 재표집했다. 아래는 Brier이며 낮을수록 좋다.
+
+| 시기 | 직접 계산 34개 중 최저 | 내부 보정 제거 | OLMo 1B | Qwen 2B | Gemma E2B |
+|---|---:|---:|---:|---:|---:|
+| 기존 | 0.17245219 (age_onset) | 0.17281428 | 0.17279462 | 0.17291822 | 0.17284762 |
+| 변경 | 0.17086098 (high_fixed) | 0.17131288 | 0.17139317 | 0.17132547 | 0.17135752 |
+
+아래는 기준 오차에서 후보 오차를 뺀 값과 95% 구간을 백만 배 한 수치다. 기준 전체 대비 요구한 평균은 +500 이상이다. 보정을 제거하면 같은 시점 분포의 `timing`이 된다. 마지막 열은 검사 고장 중 **제한 없는 동일 모델**과 비교한 부차 분석이다.
+
+| 시기 | 모델 | 내부 보정 제거 대비 | 해당 시기 최저 직접 오차 대비 | 고장 중 무제한 대비 |
+|---|---|---:|---:|---:|
+| 기존 | OLMo | +20 [−72, +110] | −342 [−808, +131] | +8853 [+3583, +14230] |
+| 기존 | Qwen | −104 [−177, −33] | −466 [−931, +5] | +8745 [+3637, +13883] |
+| 기존 | Gemma | −33 [−137, +71] | −395 [−845, +59] | +1626 [+451, +2827] |
+| 변경 | OLMo | −80 [−178, +17] | −532 [−1130, +33] | +3447 [+937, +6023] |
+| 변경 | Qwen | −13 [−89, +65] | −464 [−1073, +117] | +3440 [+1077, +5750] |
+| 변경 | Gemma | −45 [−142, +52] | −497 [−1102, +89] | +295 [−487, +1086] |
+
+최선 직접 계산과의 여섯 평균은 모두 음수다. 개별 구간은 0을 포함해 일관된 열등성까지 확정하기 어렵다. 보정 제거 대비 여섯 구간의 상한 역시 모두 +500보다 낮았다. 고장 중 무제한 대비 손해를 줄였지만 그 구간에서 보정 제거 대비 평균은 여섯 경우 모두 음수였다. 새 시점 분포만 적용한 직접 후보도 기존 직접 기준보다 기존 시기 −9 [−211, +201], 변경 시기 −179 [−325, −32]로 미달했다. 시기 변화에 대한 손해와 내부 쓰기에 따른 손해를 구분해야 한다. 사전 고정한 후보의 독립 결과이며 R1639 및 다른 학습법의 판정에 합치지 않는다.
+
+서명 원본은 [R1116](../research/results/rtm-autoresearch-1116-timing-outcomes.json.gz) · [R1117](../research/results/rtm-autoresearch-1117-timing-outcomes.json.gz) · [R1118](../research/results/rtm-autoresearch-1118-timing-outcomes.json.gz) · [R1119](../research/results/rtm-autoresearch-1119-timing-outcomes.json.gz) · [R1120](../research/results/rtm-autoresearch-1120-timing-outcomes.json.gz) · [R1121](../research/results/rtm-autoresearch-1121-timing-outcomes.json.gz) · [R1122](../research/results/rtm-autoresearch-1122-timing-outcomes.json.gz) · [R1123](../research/results/rtm-autoresearch-1123-timing-outcomes.json.gz)이다. 재현 시 추가 응답을 요청하지 않고 `python research/evaluations/rtm_timing_trial.py`를 실행한다. 두 번의 채점 결과가 바이트 단위로 일치했다.
