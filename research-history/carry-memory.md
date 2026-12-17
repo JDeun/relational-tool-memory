@@ -41,6 +41,7 @@
 | 학습 순서가 달라도 이득이 유지되나? | 16개 순서 모두 단순 감지와 균등 배정보다 전체 오차가 줄었다. 단순 감지와 비교하면 규칙 변경 중에는 16회, 검사 고장 중에는 15회 오차가 커졌다. 기존 최선에는 모두 미달했다. | [순서별 비교](../research/results/rtm-autoresearch-1604-order.json) |
 | 변화 중 감지 손실을 늘리는 방향을 학습에서 줄이면? | 가중 학습 대비 변화 중 도구 오차를 줄인 경우가 16회 중 2회였다. 무작위로 보호 위치를 고른 대조 대비 평균 이득도 음수였다. | [갱신 제약 검증](../research/results/rtm-autoresearch-1606-guard.json) |
 | 새 관측이 원인 판단을 바꿀 때 과거 쓰기를 약화하면? | 변화 중 OLMo와 Qwen의 평균 오차가 같은 감쇠를 쓴 쌍선형 직접 계산보다 작았다. 전체 평균에서는 세 모델 모두 쌍선형보다 오차가 컸다. | [관측 기반 감쇠](../research/results/rtm-autoresearch-1608-decay.json) |
+| 변화 확률 50% 이상에서만 내부 쓰기를 고르면? | 요청 1,267개 중 954개는 실제 변화 중이었다. 세 모델 모두 선택된 요청과 전체 요청에서 쌍선형만 쓸 때보다 오차가 컸다. | [선택적 쓰기](../research/results/rtm-autoresearch-1610-select.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -92,4 +93,6 @@ python research/evaluations/rtm_carry_guard.py --folder "$work"
 check_result guard_score 1606-guard
 python research/evaluations/rtm_carry_decay.py --folder "$work"
 check_result decay_score 1608-decay --folder "$work"
+python research/evaluations/rtm_carry_select.py --folder "$work"
+check_result select_score 1610-select --folder "$work"
 ```
