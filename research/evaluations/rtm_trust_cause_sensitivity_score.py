@@ -13,16 +13,19 @@ study = fit.grade.study
 score = study.trial.grade.score
 
 
-def load(lock, path=fit.PATH, importance=None):
+def load(lock, path=fit.PATH, importance=None, input_contract=None):
     assert reader.sha(path) == lock
-    train, held, _, _ = fit.inputs()
+    load_inputs, training_source, held_source = input_contract or (
+        fit.inputs,
+        fit.LOCK,
+        fit.data.limit.SOURCE,
+    )
+    train, held, _, _ = load_inputs()
     a, b = fit.masks(train)
     _, y, order = fit.net.base.training()
     with np.load(path, allow_pickle=False) as f:
         assert tuple(f["names"]) == fit.ARMS
-        assert (
-            str(f["training"]) == fit.LOCK and str(f["held"]) == fit.data.limit.SOURCE
-        )
+        assert str(f["training"]) == training_source and str(f["held"]) == held_source
         assert str(f["policy"]) == fit.POLICY
         np.testing.assert_array_equal(f["trainMask"], a)
         np.testing.assert_array_equal(f["heldMask"], b)
@@ -133,8 +136,8 @@ def grade(values, valid, phase, novel, ref, states):
     return out
 
 
-def report(lock, path=fit.PATH, importance=None, previous=None):
-    p, b, train = load(lock, path, importance)
+def report(lock, path=fit.PATH, importance=None, previous=None, input_contract=None):
+    p, b, train = load(lock, path, importance, input_contract)
     _, index, y, valid, groups, states = timing.inputs()
     budget, ref, arms = groups[1]
     assert budget == 3

@@ -93,8 +93,15 @@ def revise(x, s):
     return net.base.revise(torch.cat([x[:, :8], x[:, :8]], -1), s)
 
 
+def writes(x, w):
+    if x.shape[-1] == 16:
+        return net.base.write(x, w)
+    assert x.shape[-1] == 24
+    return torch.stack((x[:, 8:16] @ w[0], x[:, 16:] @ w[1]), -1)
+
+
 def forecast(model, x, w, k):
-    z = net.base.write(x, w)
+    z = writes(x, w)
     if k in ("no_episode", "no_relation"):
         z = z * z.new_tensor([k == "no_relation", k == "no_episode"])
         k = "internal"
@@ -108,7 +115,7 @@ def fit(model, k, x, m, y, order, importance=None):
     trace = []
     for i, ids in enumerate(order):
         opt.zero_grad(set_to_none=True)
-        b = x[:, ids].reshape(-1, 16)
+        b = x[:, ids].reshape(-1, x.shape[-1])
         z = forecast(model, b, w, k)
         if not i:
             torch.testing.assert_close(
@@ -133,7 +140,7 @@ def fit(model, k, x, m, y, order, importance=None):
 
 @torch.no_grad()
 def infer(model, rows, weights):
-    flat = rows.reshape(-1, 16)
+    flat = rows.reshape(-1, rows.shape[-1])
     times = {}
     out = []
     for k in ARMS:
@@ -153,7 +160,7 @@ def infer(model, rows, weights):
     for j in (0, 1):
         v = rows[j, ids]
         w = weights["internal"]
-        z = net.base.write(v, w)
+        z = writes(v, w)
         raw = model.full(net.corners(z))
         expected = revise(v, net.joint(raw) / model.scale[False])
         cached = forecast(model, v, w, "internal")
@@ -166,8 +173,8 @@ def infer(model, rows, weights):
     return torch.stack(out), times, ids, err
 
 
-def prepare(path, importance=None):
-    train, held, x, rows = inputs()
+def prepare(path, importance=None, load_inputs=inputs):
+    train, held, x, rows = load_inputs()
     a, b = masks(train)
     m = moments(coefficients(train[1], train[2], a))
     _, y, order = net.base.training()
