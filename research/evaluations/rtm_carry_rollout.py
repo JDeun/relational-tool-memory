@@ -35,6 +35,7 @@ def trace(
     *,
     record=None,
     selector=None,
+    evidence=None,
 ):
     """Each check receives one response selected before reading its value."""
     n = len(rows)
@@ -90,6 +91,8 @@ def trace(
         span[1] *= (temp[1, :t] @ obs.sum(-1))[:, None]
         joint = np.stack(((fixed + waiting) @ normal, change, span[1].sum(0) @ alt))
         total = joint.sum()
+        if evidence is not None:
+            evidence.append(total)
         law[t] = joint.reshape(3, 8, 2).sum(1) / total
         waiting *= normal.sum(-1) / total
         fixed *= normal.sum(-1) / total

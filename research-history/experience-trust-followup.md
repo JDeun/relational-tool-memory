@@ -5817,3 +5817,7 @@ R993을 동결하고 내부 보정량을 방향별로 제한한 주 후보는 **
 ### R1168·1171 qwen-2b 내부 선택 고정
 
 [학습 원본](../research/results/rtm-autoresearch-1168-qwen-2b.json.gz)의 GB10 및 로컬 SHA-256이 일치했다. [0 경계 선택](../research/results/rtm-autoresearch-1168-qwen-2b-choices.json.gz)의 내용 해시는 `68920294e78b790b6ab5f77b62bb161477243b1aafef0b3da2321c13f996fde5`, [훈련 경계 선택](../research/results/rtm-autoresearch-1171-qwen-2b-choices.json.gz)은 `5486333798073eea5f867d8aec0a0ee1b2fe817e0903492df294591898722a74`다. 각각 `rtm_link_internal.py`, `rtm_link_threshold.py`를 `--model qwen-2b`으로 실행했다. 공개 후 대응하는 `_score.py`에 같은 모델과 `--digest` 인자를 추가해 개발 점수를 계산한다.
+
+### R1644 응답 반전과 복구 예측 고정
+
+[예측과 반전 확률](../research/results/rtm-autoresearch-1644-reversals.npz)의 SHA-256은 `416fc9280c3426d11fd5650c0a3e3b1fc2f139ad1a27db9681bcfb84cdbb4909`이다. [예측 코드](../research/evaluations/rtm_carry_reversals.py)는 누적 필터의 정규화 상수를 이용한다. 매 시점까지의 로그 우도를 합산해 반전 가설의 비중을 바꾼다. 확인을 받기 전에는 그 답으로 과거 예측을 수정할 수 없다. 원본을 수용한 예측은 R1642의 무기억 선택·누적 예측과 10⁻¹² 이내로 같았다. 모두 반전 후 항상 뒤집으면 원본을 수용했을 때와 같았다. 네 경우 모두 최초 개입 전 예측과 무시 대조가 보존됐다. [고정된 규칙에서 직접 곱한 우도와의 비교](../research/evaluations/rtm_carry_reversals_checks.py)도 통과했다. [채점기](../research/evaluations/rtm_carry_reversals_score.py)는 위 해시를 인자로 받는다.
