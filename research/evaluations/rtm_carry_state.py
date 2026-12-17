@@ -13,7 +13,14 @@ root, b, PATH = factors.root, factors.b, factors.PATH
 
 
 def kernel(
-    data, scores, *, onset=None, likelihood_out=None, duration=None, restart=None
+    data,
+    scores,
+    *,
+    onset=None,
+    likelihood_out=None,
+    duration=None,
+    restart=None,
+    observation_out=None,
 ):
     """One environment, any number of score streams, no target labels."""
     first, prior, blank, obs, fault, same = data
@@ -40,6 +47,8 @@ def kernel(
         waiting[:] = first
     if likelihood_out is not None:
         assert likelihood_out.shape == (m, n) and not scores.any()
+    if observation_out is not None:
+        assert observation_out.shape == (m, n) and observation_out.dtype == np.float64
     temporary = np.zeros((n, k))
     active = np.zeros((m, 2, n, k))
     before = np.empty((m, n, 3, 2))
@@ -81,7 +90,11 @@ def kernel(
         if likelihood_out is not None:
             likelihood_out[:, t] = mass
         post[:, t] = raw / mass[:, None, None]
-        part /= part.sum((1, 2))[:, None, None]
+        # Predictive likelihood before the current discriminative update.
+        evidence_mass = part.sum((1, 2))
+        if observation_out is not None:
+            observation_out[:, t] = evidence_mass
+        part /= evidence_mass[:, None, None]
         likelihood_a = obs[t].sum(-1)
         update = likelihood_a[None, :] * (same[t] * weights[:, t, 0] / mass)[:, None]
         fixed *= update
