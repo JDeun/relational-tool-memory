@@ -1,0 +1,479 @@
+{
+  "forecasts": "b7d6721a562d8327028829b3749634a91e77c7a48f5db4c96cbbd4657040d312",
+  "heldTargets": 24576,
+  "models": {
+    "bilinear": {
+      "1": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 3362,
+          "upper": -0.00010852979571160945,
+          "vsRemoved": 5.4923596479432276e-05,
+          "withFull": -2.6863168748314598e-05
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 3482,
+          "upper": -9.335887625234194e-05,
+          "vsRemoved": 6.994014114988545e-05,
+          "withFull": 1.9513615807259438e-05
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 3297,
+          "upper": -1.646385278220594e-05,
+          "vsRemoved": 5.5289558682880807e-05,
+          "withFull": 7.461708224584243e-05
+        }
+      },
+      "2": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 2857,
+          "upper": -7.500322910056765e-05,
+          "vsRemoved": 8.845016309045505e-05,
+          "withFull": -1.1587439694710294e-05
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 2992,
+          "upper": -5.807154845133841e-05,
+          "vsRemoved": 0.00010522746895089639,
+          "withFull": 3.206158211110358e-05
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 2780,
+          "upper": 1.1855936499599512e-05,
+          "vsRemoved": 8.360934796468696e-05,
+          "withFull": 8.523099930595737e-05
+        }
+      },
+      "3": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 2416,
+          "upper": -4.81175814360025e-05,
+          "vsRemoved": 0.0001153358107550316,
+          "withFull": 5.479053063139067e-07
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 2542,
+          "upper": -2.733436275815246e-05,
+          "vsRemoved": 0.00013596465464409677,
+          "withFull": 4.87228425522456e-05
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 2373,
+          "upper": 3.699872753620262e-05,
+          "vsRemoved": 0.00010875213900131573,
+          "withFull": 9.792008893019224e-05
+        }
+      },
+      "4": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 2044,
+          "upper": -2.916607153222736e-05,
+          "vsRemoved": 0.00013428732065879522,
+          "withFull": 1.1750344871103074e-05
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 2177,
+          "upper": -5.667495880884526e-06,
+          "vsRemoved": 0.00015763152152136752,
+          "withFull": 5.9613737377611695e-05
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 2009,
+          "upper": 5.868132801991602e-05,
+          "vsRemoved": 0.0001304347394850051,
+          "withFull": 0.00010773899624743613
+        }
+      }
+    },
+    "gemma-e2b": {
+      "1": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 3341,
+          "upper": 1.0805709673233826e-05,
+          "vsRemoved": 0.0001742591018642811,
+          "withFull": 0.0003365703432007482
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 3365,
+          "upper": 2.743961986900662e-06,
+          "vsRemoved": 0.0001660429793891396,
+          "withFull": 0.0004457480554445558
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 3324,
+          "upper": 8.321882778172243e-05,
+          "vsRemoved": 0.0001549722392468156,
+          "withFull": 0.0004394655577000194
+        }
+      },
+      "2": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 2706,
+          "upper": 0.00016786495675546456,
+          "vsRemoved": 0.00033131834894648915,
+          "withFull": 0.00040794875637170094
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 2768,
+          "upper": 0.0001744027158271321,
+          "vsRemoved": 0.00033770173322935347,
+          "withFull": 0.0005174075672541522
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 2715,
+          "upper": 0.00021296034328085458,
+          "vsRemoved": 0.00028471375474595,
+          "withFull": 0.0005010287256777212
+        }
+      },
+      "3": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 2162,
+          "upper": 0.0002907948793946179,
+          "vsRemoved": 0.000454248271585641,
+          "withFull": 0.00047424888693200487
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 2247,
+          "upper": 0.00032511832386988284,
+          "vsRemoved": 0.0004884173412721352,
+          "withFull": 0.000601137208611041
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 2179,
+          "upper": 0.00033788413573143097,
+          "vsRemoved": 0.0004096375471965275,
+          "withFull": 0.0005696756481243736
+        }
+      },
+      "4": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 1763,
+          "upper": 0.0003945978347626388,
+          "vsRemoved": 0.0005580512269536647,
+          "withFull": 0.0005338844830072519
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 1841,
+          "upper": 0.0004565358116376205,
+          "vsRemoved": 0.0006198348290398403,
+          "withFull": 0.0006784352321824948
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 1805,
+          "upper": 0.00044997523981296075,
+          "vsRemoved": 0.0005217286512780421,
+          "withFull": 0.0006381927568211931
+        }
+      }
+    },
+    "linear": {
+      "1": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 3718,
+          "upper": -8.387511728669703e-05,
+          "vsRemoved": 7.957827490432558e-05,
+          "withFull": 0.00010876698673014653
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 3576,
+          "upper": -8.752976983972824e-05,
+          "vsRemoved": 7.57692475625022e-05,
+          "withFull": 0.00012598462809764724
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 3629,
+          "upper": -4.170429216193788e-06,
+          "vsRemoved": 6.758298224890598e-05,
+          "withFull": 0.00022492879108395583
+        }
+      },
+      "2": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 3206,
+          "upper": -1.3804341086976008e-05,
+          "vsRemoved": 0.00014964905110408105,
+          "withFull": 0.00013790731353135457
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 3053,
+          "upper": -1.654513633070906e-05,
+          "vsRemoved": 0.00014675388107149463,
+          "withFull": 0.00015687047284612112
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 3118,
+          "upper": 5.7680051900038585e-05,
+          "vsRemoved": 0.00012943346336510869,
+          "withFull": 0.00024505186614348076
+        }
+      },
+      "3": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 2769,
+          "upper": 4.141834300388495e-05,
+          "vsRemoved": 0.00020487173519490395,
+          "withFull": 0.00016420839623609287
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 2624,
+          "upper": 4.514909078603405e-05,
+          "vsRemoved": 0.00020844810818826514,
+          "withFull": 0.00018878565716020637
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 2688,
+          "upper": 0.00012093068782497709,
+          "vsRemoved": 0.00019268409929007794,
+          "withFull": 0.00027195419835018267
+        }
+      },
+      "4": {
+        "827": {
+          "excludedWithFull": true,
+          "fullWins": 2352,
+          "upper": 9.434383185688002e-05,
+          "vsRemoved": 0.0002577972240479134,
+          "withFull": 0.00019036097578114522
+        },
+        "848": {
+          "excludedWithFull": true,
+          "fullWins": 2242,
+          "upper": 9.37289704276644e-05,
+          "vsRemoved": 0.00025702798782989086,
+          "withFull": 0.00021553667510642574
+        },
+        "886": {
+          "excludedWithFull": true,
+          "fullWins": 2312,
+          "upper": 0.00017878005529319832,
+          "vsRemoved": 0.00025053346675831835,
+          "withFull": 0.0002998910458221148
+        }
+      }
+    },
+    "olmo-1b": {
+      "1": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 3472,
+          "upper": 9.513538303997917e-05,
+          "vsRemoved": 0.00025858877523100984,
+          "withFull": 0.0008338764315605706
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 3383,
+          "upper": 0.0001297728003717912,
+          "vsRemoved": 0.0002930718177740197,
+          "withFull": 0.0008864508089706734
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 3418,
+          "upper": 0.00018503886511960768,
+          "vsRemoved": 0.00025679227658471665,
+          "withFull": 0.0008190158553860126
+        }
+      },
+      "2": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 2882,
+          "upper": 0.0003346915862098231,
+          "vsRemoved": 0.000498144978400843,
+          "withFull": 0.0009174620327543569
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 2824,
+          "upper": 0.0003878319031097254,
+          "vsRemoved": 0.0005511309205119501,
+          "withFull": 0.001002750888398346
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 2845,
+          "upper": 0.0003851084639013235,
+          "vsRemoved": 0.0004568618753664299,
+          "withFull": 0.0009002998566522923
+        }
+      },
+      "3": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 2414,
+          "upper": 0.0005272720080578774,
+          "vsRemoved": 0.0006907254002489116,
+          "withFull": 0.0010027041030328753
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 2372,
+          "upper": 0.0005959745199654253,
+          "vsRemoved": 0.0007592735373676601,
+          "withFull": 0.0011098513995005887
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 2378,
+          "upper": 0.0005875416689482215,
+          "vsRemoved": 0.0006592950804133101,
+          "withFull": 0.0010065308304627262
+        }
+      },
+      "4": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 2013,
+          "upper": 0.0007163056965510894,
+          "vsRemoved": 0.0008797590887420997,
+          "withFull": 0.0011019448759090555
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 1980,
+          "upper": 0.0007782222317692044,
+          "vsRemoved": 0.0009415212491714132,
+          "withFull": 0.0012200390369461133
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 2004,
+          "upper": 0.0007811096990011034,
+          "vsRemoved": 0.0008528631104661817,
+          "withFull": 0.0011168964013024084
+        }
+      }
+    },
+    "qwen-2b": {
+      "1": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 3732,
+          "upper": 6.385673387018223e-05,
+          "vsRemoved": 0.0002273101260612157,
+          "withFull": 0.0005538806242633919
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 3599,
+          "upper": 5.8283702460465356e-05,
+          "vsRemoved": 0.00022158271986269428,
+          "withFull": 0.0005448603430107889
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 3728,
+          "upper": 0.00012031728499236607,
+          "vsRemoved": 0.0001920706964574485,
+          "withFull": 0.0006217454832240176
+        }
+      },
+      "2": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 3164,
+          "upper": 0.00023995823615748915,
+          "vsRemoved": 0.00040341162834852946,
+          "withFull": 0.0006207188598635004
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 2998,
+          "upper": 0.00023397920392428375,
+          "vsRemoved": 0.00039727822132651857,
+          "withFull": 0.0006226247917819005
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 3156,
+          "upper": 0.0002886130178931744,
+          "vsRemoved": 0.00036036642935824816,
+          "withFull": 0.0006895239603590341
+        }
+      },
+      "3": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 2687,
+          "upper": 0.00038152776782834344,
+          "vsRemoved": 0.0005449811600193688,
+          "withFull": 0.0006883023975691126
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 2530,
+          "upper": 0.0003835705233571295,
+          "vsRemoved": 0.0005468695407593356,
+          "withFull": 0.0007012593086378415
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 2680,
+          "upper": 0.00043568326962147843,
+          "vsRemoved": 0.0005074366810865952,
+          "withFull": 0.0007620498127399121
+        }
+      },
+      "4": {
+        "827": {
+          "excludedWithFull": false,
+          "fullWins": 2243,
+          "upper": 0.0005124161974029095,
+          "vsRemoved": 0.000675869589593958,
+          "withFull": 0.0007577126134673761
+        },
+        "848": {
+          "excludedWithFull": false,
+          "fullWins": 2132,
+          "upper": 0.0005095715126747723,
+          "vsRemoved": 0.0006728705300769974,
+          "withFull": 0.0007747780770628264
+        },
+        "886": {
+          "excludedWithFull": false,
+          "fullWins": 2272,
+          "upper": 0.0005692520806058143,
+          "vsRemoved": 0.0006410054920709188,
+          "withFull": 0.0008398971343724303
+        }
+      }
+    }
+  },
+  "newTargets": 0,
+  "parent": "242f3c90ee6059c419657c6f55689c72951cf24bb304d2d82fd910518d5d40cf",
+  "run": 1574
+}
