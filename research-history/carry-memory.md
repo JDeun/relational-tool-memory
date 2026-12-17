@@ -48,6 +48,8 @@
 | 시점 분포를 반영해 재학습한 뒤 원인만 조정하면? | 세 모델 모두 내부 쓰기를 끈 경우보다 전체 평균은 나아졌다. 출처가 맞은 규칙 변경과 검사 고장 중에는 모두 오차가 커졌다. 강한 대조를 넘는 일관된 이득은 없었다. | [같은 행렬의 원인 보정](../research/results/rtm-autoresearch-1617-timed-cause.json) |
 | 한 번만 쓸 판단과 누적할 판단을 나누면? | OLMo와 Qwen의 전체 평균은 같은 선택 조건을 쓴 네 직접 계산 조합보다 나아졌지만 95% 구간은 모두 0을 포함했다. 실제 변경과 고장 중에는 세 모델 모두 내부 보정을 끈 쪽이 더 정확했다. | [두 경로 비교](../research/results/rtm-autoresearch-1619-dual.json) |
 | 변화 확률이 50%를 넘을 때만 보정을 끄면? | 검사 고장 시 출처가 일치한 OLMo와 Qwen의 초과 오차는 약 절반 줄었다. 안정·복귀 구간에 손해가 생겨 세 모델 모두 전체 평균 오차가 커졌다. | [통과 시점 분해](../research/results/rtm-autoresearch-1621-transition.json) |
+| 관측이 검사 고장을 더 지지할 때만 끄면? | OLMo와 Qwen에서 고장 때 개선의 약 88%를 보존했지만 안정 구간 손해도 약 90% 남았다. 전체 평균 오차는 세 모델 모두 커졌다. | [원인 방향 대조](../research/results/rtm-autoresearch-1623-fault.json) |
+| 선택한 출력의 강도만 줄이면 충분한가? | 매 요청 정답으로 강도를 정해도 최선 대조 대비 이득 상한은 0.000490 미만이었다. R1618에서 선택한 판독과 저장 상태를 고정한 경우다. | [강도 상한](../research/results/rtm-autoresearch-1624-attenuation.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
 
@@ -112,4 +114,7 @@ python research/evaluations/rtm_carry_dual.py --folder "$work"
 check_result dual_score 1619-dual
 python research/evaluations/rtm_carry_transition.py
 check_result transition_score 1621-transition
+python research/evaluations/rtm_carry_fault.py
+check_result fault_score 1623-fault
+check_result attenuation 1624-attenuation
 ```
