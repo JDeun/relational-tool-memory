@@ -5907,3 +5907,7 @@ R1221의 로그 오즈 간격 0.002 이하 격자에 양끝·0을 포함한다. 
 ### R1215 gemma-e2b 판독과 개입 경로 고정
 
 [GB10 원본](../research/results/rtm-autoresearch-1215-gemma-e2b.json.gz)의 SHA-256이 로컬과 일치했다. R1041 행렬을 유지한 채 1,024개 위치에서 판독했다. 일반 입력 612건과 제거·철회·복원, 기존 두 시점, 무보정 경로 검사를 통과했다. [예측과 선택](../research/results/rtm-autoresearch-1215-gemma-e2b-aligned.json.gz)의 내용 해시는 `4e49dfe88589616e7941af5254b8f6e86597f63a16aceae67a3fa5889102e759`이다. 공개 뒤 기존 직접 대조와 함께 R1216·1218·1221에서 채점한다.
+
+### R1233 gemma-e2b의 반복 갱신 예측 고정
+
+[16·32·48번째 이후 경로](../research/results/rtm-autoresearch-1233-gemma-e2b-blocks.json.gz)의 내용 해시는 `f067f11618708a2871abb5f86ad9cef62f8915f5bd79b62671b0ff644161f7d8`이다. R1215에 고정한 같은 모델의 단일 해석을 각 구간에서 10⁻¹⁰ 이내로 재현했다. 공개 뒤 `rtm_trust_blocks_score.py`에 모델명과 R1215의 내용 해시, `--locked`로 이번 해시를 지정해 채점한다.
