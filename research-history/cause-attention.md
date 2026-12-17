@@ -135,6 +135,16 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [신뢰도가 중간에 바뀔 수 있는 모의 과정](../research/results/rtm-autoresearch-1728-hidden.json)에서 일곱 번 중 첫 번째만 틀리면 다음 전달 오류 확률은 7.66%, 마지막만 틀리면 22.41%였다. 횟수만 쓰면 두 경우 모두 15.35%였다. 순서를 기억하면 다음 전달 오류를 더 정확히 예측할 수 있다. 다만 [같은 이력에서 최종 도구 결과를 예측](../research/results/rtm-autoresearch-1729-hidden.json)하면 횟수만 쓸 때와 두 시기 모두 평균 Brier 차이가 0.0000002 미만이었다. 이 확률은 가정한 변화 과정에서 직접 계산했다.
 
+## 한 번만 정정을 앞당길 수 있다면
+
+확인 응답 여덟 건 가운데 한 건만 도착 즉시 원본과 대조할 수 있게 했다. 나머지는 다음 확인 때 정정된다. 선택을 앞당기면 그때부터 다음 확인 직전까지 원래 응답으로 예측한다. [기록된 원본](../research/results/rtm-autoresearch-1724-observations.json.gz)에 가상의 전달 오류를 적용했다. 원본을 낸 검사 장치 자체가 틀리면 원본 대조로도 해결되지 않는다.
+
+[직접 계산](../research/results/rtm-autoresearch-1731-early.json)은 지금 확인할 때의 기대 이득과 다음 기회까지 기다릴 때의 기대 이득을 비교했다. 현재 확인의 반전 확률을 e, 두 원본 후보를 각각 사용한 도구 성공확률의 차이를 d라 하면, 현 시점의 예상 이득은 e(1−e)d²이다. 잘못 전달될 확률이 높아도 두 답이 거의 같은 예측을 주면 확인의 가치가 작다.
+
+[Qwen 내부 학습](../research/evaluations/rtm_trust_cause_stop.py)은 즉시 정정 여부를 고르는 순간에만 개입한다. 최종 도구 예측 계산은 같다. 훈련 때는 기다리기와 즉시 사용하기를 확률로 혼합해 다음 확인 전까지 줄이는 제곱오차를 최적화했다. 평가 때는 현재까지의 정보로 한 시점을 선택했다. 256개 전달 경로를 같은 이력 안에서 확률 가중했다. 각 시기에서 출처가 맞는 이력 64개를 네 계열과 변화 여부로 나눠 50,000회 재표집했다.
+
+[개발 결과](../research/results/rtm-autoresearch-1733-stop.json)에서 내부 선택은 두 시기에 학습한 직접 곱보다 각각 0.000056, 0.000125 낮은 Brier를 기록했다. 두 차이의 95% 구간에 0이 들어갔다. 각 시기에서 가장 유리했던 고정 시점보다도 평균 오차가 컸다. [미래 전달 오류를 제외한 모든 정답을 알려준 상한](../research/results/rtm-autoresearch-1734-limit.json)은 기준 0.0005를 넘었다. 실제 쓰기에서 이 성능을 달성할 수 있는지는 알 수 없다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -192,6 +202,10 @@ replay_cause_result reply_trial 1725-trial
 replay_cause_result reversal 1727-reversal
 replay_cause_result hidden 1728-hidden
 replay_cause_result hidden_score 1729-hidden
+python research/evaluations/rtm_trust_cause_early.py
+replay_cause_result early_score 1731-early aa5f4a2a27cb6d8d43b39cdb86e90cb1fb6e5189e1f878579caaef39d5e0bb46
+replay_cause_result stop_score 1733-stop a271c3c76afa5e352adc8dcb679b5ed9a5724f301c4c5bc8fe9de57e18f9167e
+replay_cause_result stop_limit 1734-limit
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -213,5 +227,6 @@ python research/evaluations/rtm_trust_cause_reply_discount.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_paired_reader.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_adjust.py "$MODEL"
 python research/evaluations/rtm_trust_cause_reply_frozen.py "$MODEL"
+python research/evaluations/rtm_trust_cause_stop.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
