@@ -14,7 +14,10 @@ CREDIT = "80778fcf8654bcea04bf2b9801b9cca005e47e1a34ad724a31aa3806849f0f39"
 
 
 def prepare(folder):
-    fit = prior.learn(folder)
+    return infer(folder, prior.learn(folder), 1108)
+
+
+def infer(folder, fit, run):
     mix = np.array(list(fit["mixtures"].values()))
     parts = [prior.run(row, mix)[0] for row in prior.records(folder, 4, 16)]
     laws = np.stack(parts, axis=1).reshape(len(mix), 3, 128, 64, 3, 2)
@@ -27,7 +30,7 @@ def prepare(folder):
     error = float(abs(old - laws[0]).max())
     assert error < 1e-10
     return {
-        "run": 1108,
+        "run": run,
         "fit": fit,
         "legacyError": error,
         "input": digest(inputs),
@@ -41,6 +44,10 @@ def prepare(folder):
 def report(folder, key):
     record = b.fresh.read(PATH)
     assert digest(record) == key and record == prepare(folder)
+    return compare(record, key)
+
+
+def compare(record, key, *, earlier=None):
     previous = evaluate.previous
     old, carry, _, _ = previous.load(folder, False, previous.FIRST)
     controls = old | {
@@ -56,8 +63,20 @@ def report(folder, key):
         assert digest(doc) == lock
         assert not set(doc["predictions"]) & controls.keys()
         controls.update({k: np.array(v) for k, v in doc["predictions"].items()})
+    prefix = "prior"
+    if earlier:
+        prefix = "task"
+        assert earlier["run"] == 1108 and record["run"] == 1109
+        assert earlier["input"] == record["input"]
+        controls.update(
+            {
+                f"prior_{k}": np.array(v)
+                for k, v in earlier["predictions"].items()
+                if k != "legacy"
+            }
+        )
     methods = {
-        f"prior_{k}": np.array(p)
+        f"{prefix}_{k}": np.array(p)
         for k, p in record["predictions"].items()
         if k != "legacy"
     }
@@ -78,12 +97,12 @@ def report(folder, key):
             z["best"] = min(z["margins"], key=z["margins"].get)
         rows[name] = row
     return {
-        "run": 1108,
+        "run": record["run"],
         "heldTargets": y.size,
         "newTargets": 0,
         "rows": rows,
         "forecasts": key,
-        "pass": rows["prior_joint"]["pass"],
+        "pass": rows[prefix + "_joint"]["pass"],
         "alternatives": len(controls) - 1,
     }
 
