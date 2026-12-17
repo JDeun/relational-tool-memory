@@ -8,7 +8,7 @@ LENGTH = 16
 DIGEST = "a381b3db3ece69751afcfb39aa221bca41df7d09fbd432dfb9db48bb540e9d81"
 
 
-def intervals(signals, table):
+def intervals(signals, table, *, stop_past=False):
     # Independent of the actual training target. Index zero means no active span.
     s = signals.double()
     n = s.shape[1]
@@ -23,6 +23,14 @@ def intervals(signals, table):
     # A prefix must never use later writes, even for numerical scaling.
     allowed = table.sum(-1) > 0
     x = logits[:, None, :].masked_fill(~allowed, -torch.inf)
+    if stop_past:
+        # All spans ending now receive just the current score derivative.
+        # Empty or completed spans have no derivative. The forward values
+        # (including the prefix-specific normalizer) stay identical.
+        instant = delta - delta.detach()
+        ends = torch.arange(n, device=s.device)[:, None] == j[None, :]
+        change = (instant.transpose(1, 2)[..., None] * ends[:, None, :]).flatten(2)
+        x = x.detach() + torch.nn.functional.pad(change, (1, 0))
     weights = (x - x.amax(-1, keepdim=True).detach()).exp()
     joint = (weights[..., None] * table).sum(-2)
     return joint[..., 1] / joint.sum(-1)
@@ -45,7 +53,8 @@ def load(path, device):
     return table, indices
 
 
-def train(data, fn, device, table, indices, *, single=False):
+def train(data, fn, device, table, indices, *, single=False, stop_past=False):
+    assert not (single and stop_past)
     rows = data["sets"][:4]
     assert [s["version"] for s in rows] == [803, 806, 820, 825]
     prev, now = base.inputs(rows, device)
@@ -64,7 +73,7 @@ def train(data, fn, device, table, indices, *, single=False):
         if single:
             p = base.mixture(now[steps], scores.reshape(-1, 3)).reshape(2, LENGTH)
         else:
-            p = intervals(scores, docs)
+            p = intervals(scores, docs, stop_past=stop_past)
         loss = (p - labels[idx]).square().mean()
         loss.backward()
         assert w.grad.isfinite().all()

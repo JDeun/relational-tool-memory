@@ -25,16 +25,19 @@ def inputs():
     return data, facts, x
 
 
-def prepare(folder):
+def prepare(folder, *, stop_past=False):
+    modes = (("stop", False),) if stop_past else (("span", False), ("instant", True))
     data, manifest, x = inputs()
     table, idx = fit.load(source.PATH, "cpu")
     prev, now = fit.base.inputs(data["sets"][4:], "cpu")
     signals, history = {}, {}
     model = replay.direct.full.score.base
     for key, fn in (("linear", model.linear), ("bilinear", model.bilinear)):
-        for name, single in (("span", False), ("instant", True)):
+        for name, single in modes:
             label = name + "_" + key
-            w, loss = fit.train(data, fn, "cpu", table, idx, single=single)
+            w, loss = fit.train(
+                data, fn, "cpu", table, idx, single=single, stop_past=stop_past
+            )
             _, logits = fit.base.predict(fn, prev, now, w)
             assert not logits[::64].any()
             assert not fit.base.predict(fn, now, now, w)[1].any()
@@ -43,7 +46,7 @@ def prepare(folder):
             history[label] = {"loss": loss, "matrix": w.tolist()}
     outputs, checks = replay.replay(folder, data, manifest, signals, x, signals)
     return {
-        "run": 1104,
+        "run": 1106 if stop_past else 1104,
         "source": replay.aligned.INPUT,
         "intervals": fit.DIGEST,
         "training": history,

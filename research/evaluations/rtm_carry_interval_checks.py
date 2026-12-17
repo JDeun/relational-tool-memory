@@ -46,6 +46,25 @@ class IntervalChecks(unittest.TestCase):
             study.fit.intervals(future, table)[:, :4], p[:, :4], rtol=0, atol=0
         )
 
+    def test_instant_derivative_only(self):
+        *_, data, signals = dense.inputs(5, 20)
+        table = torch.from_numpy(
+            np.stack([study.build(data, start, 8) for start in (0, 8)])
+        )
+        s = torch.from_numpy(signals[:, :8])
+
+        def compare(x, stop=False):
+            return study.fit.intervals(x, table, stop_past=stop)
+
+        self.assertTrue(torch.equal(compare(s), compare(s, True)))
+        jac = torch.autograd.functional.jacobian
+        full = jac(compare, s)
+        short = jac(lambda v: compare(v, True), s)
+        mask = torch.eye(8, dtype=torch.bool)[None, :, None, :, None]
+        self.assertGreater(full.masked_select(~mask).abs().max().item(), 1e-7)
+        self.assertFalse(short.masked_select(~mask).any())
+        torch.testing.assert_close(short, full * mask, rtol=0, atol=1e-13)
+
     def test_equal_and_training(self):
         table, idx = study.fit.load(study.PATH, "cpu")
         self.assertEqual(len(idx.unique()), 2048)
