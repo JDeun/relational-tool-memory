@@ -45,10 +45,8 @@ def calibrate(x, y):
     return w, c, var
 
 
-def teacher(names):
+def teacher_signals(names):
     direct = seal.fixed.direct
-    doc = b.fresh.read(direct.data.PATH)
-    assert mix.digest(doc) == direct.SOURCE
     old = b.fresh.read(direct.PATH)
     assert mix.digest(old) == seal.fixed.FROZEN
     signals = {}
@@ -59,9 +57,14 @@ def teacher(names):
             signals[m] = values["residual"]
         else:
             signals[m] = np.array(old["outputs"][m]["s"])
-    return calibrate(
-        np.array(doc["held"]["x"]), np.column_stack(list(signals.values()))
-    )
+    return np.column_stack(list(signals.values()))
+
+
+def teacher(names):
+    direct = seal.fixed.direct
+    doc = b.fresh.read(direct.data.PATH)
+    assert mix.digest(doc) == direct.SOURCE
+    return calibrate(np.array(doc["held"]["x"]), teacher_signals(names))
 
 
 def detect(s, u, var):

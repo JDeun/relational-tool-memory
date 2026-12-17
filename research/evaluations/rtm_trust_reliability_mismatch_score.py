@@ -51,6 +51,15 @@ def metrics(p, w, mask, y, counts):
 
 
 def evaluate(items, y, phase, p, w, mask, direct, ref, counts):
+    assert len(direct) == 59
+    for m in trial.mix.bounds.REFERENCE:
+        for j in range(2):
+            direct[m + "_" + trial.MODES[j]] = p[m][0, j]
+    assert len(direct) == 65
+    return compare(items, y, phase, p, w, mask, direct, ref, counts)
+
+
+def compare(items, y, phase, p, w, mask, direct, ref, counts):
     valid = np.array([e["matched"] for e in items], bool)
     assert (valid.reshape(4, 2, 16).sum(-1) == 8).all()
 
@@ -69,12 +78,7 @@ def evaluate(items, y, phase, p, w, mask, direct, ref, counts):
         "novel": take(np.broadcast_to(novel[..., None], y.shape)),
     }
     masks.update({k: ph == i for i, k in enumerate(score.NAMES)})
-    assert len(direct) == 59
-    for m in trial.mix.bounds.REFERENCE:
-        for j in range(2):
-            direct[m + "_" + trial.MODES[j]] = p[m][0, j]
     losses = {k: (v - y) ** 2 for k, v in direct.items()}
-    assert len(losses) == 65
     means = {k: float(v[valid].mean()) for k, v in losses.items()}
     for k, v in ref["direct"].items():
         assert abs(means[k] - v) < 1e-12
@@ -116,7 +120,7 @@ def evaluate(items, y, phase, p, w, mask, direct, ref, counts):
     }
 
 
-def report(lock):
+def inputs(lock):
     parent = trial.prior
     assert seal.sha(trial.PATH) == lock and seal.sha(parent.PATH) == trial.LOCK
     assert seal.sha(trial.trial.PATH) == parent.fault.LOCK
@@ -163,7 +167,6 @@ def report(lock):
         assert arc["publication"] == trial.mix.bounds.HEAD
         records.append(trial.mix.bounds.trial.decode(v, e, arc, key))
     counts = score.draws()
-    panels = {}
     for name, start in (("usual", 0), ("shifted", 4)):
         sl = slice(start, start + 4)
         y, phase = map(np.stack, zip(*records[sl], strict=True))
@@ -171,9 +174,19 @@ def report(lock):
         controls = {k: direct[k][sl] for k in ref_panel["direct"]}
         p = {m: pred[j, :, :, sl] for j, m in enumerate(names)}
         w = {m: gates[j, :, sl] for j, m in enumerate(names)}
-        panels[name] = evaluate(
-            items[sl], y, phase, p, w, mask[sl], controls, ref_panel, counts
+        yield (
+            name,
+            key,
+            sl,
+            names,
+            (items[sl], y, phase, p, w, mask[sl], controls, ref_panel, counts),
         )
+
+
+def report(lock):
+    panels = {}
+    for name, key, _, _, args in inputs(lock):
+        panels[name] = evaluate(*args)
     return {
         "run": 1665,
         "source": lock,
