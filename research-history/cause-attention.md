@@ -186,6 +186,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [조합 변경 시점을 제한한 계산](../research/results/rtm-autoresearch-1758-timing.json)에서 검사 때 정한 조합을 다음 검사까지 유지하면 정답과 전달 오류를 미리 알아도 네 조건 모두 0.0005를 넘을 수 없었다. 세 번 조회하는 변경 시기에서 가능한 최대 Brier 개선은 0.000374였다. 매 요청마다 바꾸면 0.000515까지 가능했다. 두 값 모두 같은 개발 표본에서 고정된 16개 조합을 대상으로 한 상한이다.
 
+## 신뢰도에 민감한 요청을 모델이 구별하면 나아질까
+
+[Qwen에서 검사 오류 가정의 차이를 학습한 결과](../research/results/rtm-autoresearch-1762-sensitivity.json)에서 같은 조회와 정보를 주고 내부 쓰기를 제거한 대조보다 평균 오차가 두 시기 0.000003과 0.000011 낮았다. 직접 곱과 비교하면 한 시기에서 오차가 커지고 다른 시기에서 줄었다. 특히 검사기가 실제로 고장 난 동안 무보정 대비 0.00295와 0.00235 커져 기각했다. [정답을 보고 보정 강도를 조절한 분석](../research/results/rtm-autoresearch-1763-attenuation.json)에서는 가장 유리한 강도를 매번 골라도 두 시기 모두 직접 곱보다 0.0005 앞설 수 없었다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -262,6 +266,8 @@ replay_cause_result source_limit 1754-limit
 replay_cause_result source_states 1756-states
 replay_cause_result source_timing 1758-timing
 python research/evaluations/rtm_trust_cause_source_training.py
+replay_cause_result sensitivity_score 1762-sensitivity 9e9e453211785d533b70fe1accab8b31007cac02e75b32ccd6af3b5e00d22261
+replay_cause_result sensitivity_limit 1763-attenuation
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
