@@ -73,6 +73,14 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [같은 훈련 자료에서 원인만 학습한 결과](../research/results/rtm-autoresearch-1684-conditional.json), 네 상태를 학습한 뒤 원인만 남기는 방식보다 검사 고장 중 도구 Brier가 두 시기 각각 0.000964, 0.000472 낮았다. 실제 규칙 변경 중에는 0.001461, 0.001006 높았다. 조건부 원인 판단은 평균적으로 나아졌지만 도구 예측은 두 시기 모두 평균 오차가 소폭 증가했다. [기존 자료를 재사용한 개발 비교](experience-trust-followup.md#r1684-원인만-학습한-결과)에서 이 후보는 채택하지 않았다.
 
+## 모델은 언제 기존 판단을 바꿨나
+
+[마지막 확인 한 건만 빼고 이력을 재생](../research/results/rtm-autoresearch-1686-last.json)해 그 답이 모델의 보정 방향을 지지할 때만 보정을 적용했다. 기존 16,384개 요청에서 내부 방식과 직접 계산은 똑같은 3,803건을 골랐다. 보정을 항상 쓸 때보다 두 시기 모두 평균 오차가 소폭 낮아졌지만 통계적 불확실성이 컸다.
+
+[정답 없이 확인한 결과](../research/results/rtm-autoresearch-1687-scalar.json), 시간만으로 예상한 변화 확률과 실제 관측이 반영된 변화 확률 중 어느 쪽이 큰지만 비교해도 이번 내부 방식의 보정 방향과 적용 여부가 모든 요청에서 일치했다. 이 단순 규칙은 보정량을 정하지 않는다. 이 실험에서는 어떤 요청에 보정할지 고르는 능력을 내부 모델의 고유한 성과라고 볼 근거가 없다.
+
+[입력의 수학적 분해와 반례](experience-trust-followup.md#r16881689-단순-규칙의-수학적-한계와-합성-입력-검사)도 확인했다. 합성 분포 1,320건에서 직접 계산은 28건이 반대 방향으로 움직였다. Qwen 내부 방식에서는 반례를 찾지 못했다. 이 결과는 이번 훈련과 입력 범위에 한정된다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -99,6 +107,10 @@ replay_cause_result factors_score 1680-factors 38b7ba5832e1cc34a812baa0f8a82ae02
 replay_cause_result transfer_score 1682-transfer cabb228b0e04173aabc78a7b82432255e5f94e58972514014a2cbde4179b1180
 python research/evaluations/rtm_trust_cause_conditional_reference.py
 replay_cause_result conditional_score 1684-conditional a0c85ec31b1a943b97430cd29a8f53382f8aff218c6639ccc4e5f2888b9d8e07
+python research/evaluations/rtm_trust_cause_last.py
+replay_cause_result last_score 1686-last ec7eb24b92b82fdd3d091b2c127e5317ef12121dc3083cbdf1025d5b3059b661
+replay_cause_result scalar 1687-scalar
+replay_cause_result certificate 1688-certificate
 ```
 
 전체 모델 검산과 학습 재현에는 Qwen/Qwen3.5-0.8B-Base의 리비전 `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`이 필요하다. 위 셸에서 `MODEL`에 로컬 체크포인트 디렉터리를 지정한다. 같은 계산 환경에서 학습 스크립트는 기존 예측 파일을 덮어쓰지 않고 배열 단위 일치를 검사한다. 다른 하드웨어나 라이브러리에서는 부동소수점 차이가 생길 수 있다.
@@ -112,4 +124,5 @@ python research/evaluations/rtm_trust_cause_states_fit.py "$MODEL"
 python research/evaluations/rtm_trust_cause_schedules.py "$MODEL"
 python research/evaluations/rtm_trust_cause_transfer.py "$MODEL"
 python research/evaluations/rtm_trust_cause_conditional_fit.py "$MODEL"
+replay_cause_result grid 1689-grid "$MODEL"
 ```
