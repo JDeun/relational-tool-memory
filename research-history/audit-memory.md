@@ -28,6 +28,9 @@
 | 신뢰와 무시만 잘 고르면 충분한가? | 고정된 두 예측을 정답에 맞춰 매번 섞어도 변경 시기 정상 전달 이득은 최대 0.000283이었다. 이 범위에서 채택 기준에 못 미친다. | [R1549](../research/results/rtm-autoresearch-1549-ceiling.json) · [R1550](../research/results/rtm-autoresearch-1550-noninverting.json) |
 | 다른 관측에 어긋날 때만 반대 방향으로 고치면? | 변경 시기의 정상 전달 이득은 최대 0.000292였다. 이 한계는 두 답에 따른 도구 예측을 고정한 경우에 적용된다. | [R1551](../research/results/rtm-autoresearch-1551-inversion.json) |
 | 답을 믿는 정도를 그대로 두고 도구 예측을 따로 학습하면? | 변화 시점 변경 조건에서 정상 전달 평균 오차가 31개 중 가장 낮았지만 내부 쓰기 제거와의 차이가 불확실했다. 통상에서는 복귀 뒤 오차가 커졌다. | [R1553](../research/results/rtm-autoresearch-1553-conditional.json) |
+| 정상 복귀를 뒷받침하는 단서가 있었나? | 통상 조건 복귀 후 확인을 받은 696곳 중 546곳에서 필터가 복귀 가능성을 절반 이상, 변화 지속 가능성을 10% 미만으로 봤다. 이전 내부 보정은 이 위치에서도 평균 오차를 키웠다. | [R1555](../research/results/rtm-autoresearch-1555-states.json) |
+| 두 원인 사이의 판단만 바꾸면? | Qwen 내부 보정을 실제 변경과 검사 고장의 상대 확률에만 적용하자 통상 복귀 후 손해가 사라졌다. 두 시기 모두 조건부 직접 학습보다 오차가 컸다. | [R1557](../research/results/rtm-autoresearch-1557-cause.json) |
+| 이 구조의 학습을 더 개선할 수 있나? | 두 원인의 상대 가능성을 최대 두 배만 바꾸면 정답을 미리 알아도 두 시기 모두 탈락한다. 네 배 이상에서는 이 계산만으로 배제할 수 없다. | [R1558](../research/results/rtm-autoresearch-1558-cause-ceiling.json) |
 
 ## 결과를 해석할 때
 
@@ -74,4 +77,17 @@ done
 python research/evaluations/rtm_age_audit_conditional_score.py \
   1b66bb29636802fcda6fffd97edf872a7da7d0bca2a153694c789d20c38ede1a > "$dir/conditional.json"
 cmp "$dir/conditional.json" research/results/rtm-autoresearch-1553-conditional.json
+```
+
+원인별 제약을 검증할 때는 필터 상태와 Qwen 내부 신호의 저장본을 따로 대조한다. 아래 명령은 새 도구 요청과 모델 학습을 수행하지 않는다.
+
+```sh
+states=020b71463ac4f56616eb3b4cb200ac2fb45d8ede957b4da9b017f3daec12b261
+cause=5a3411c5d03a243032166757c778e88cca679fe34fdb35e145cf016bcf3c8e44
+python research/evaluations/rtm_age_audit_states_score.py "$states" > "$dir/1555.json"
+python research/evaluations/rtm_age_audit_cause_score.py "$cause" > "$dir/1557.json"
+python research/evaluations/rtm_age_audit_cause_ceiling.py "$cause" > "$dir/1558.json"
+cmp "$dir/1555.json" research/results/rtm-autoresearch-1555-states.json
+cmp "$dir/1557.json" research/results/rtm-autoresearch-1557-cause.json
+cmp "$dir/1558.json" research/results/rtm-autoresearch-1558-cause-ceiling.json
 ```
