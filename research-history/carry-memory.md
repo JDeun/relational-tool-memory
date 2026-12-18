@@ -1180,6 +1180,12 @@ Qwen3.5-0.8B의 계수를 고정하고 확인 직후에 읽는 내부 신호만 
 
 R3086과 같은 요청에서 내부 판독이 자기 수식 근사를 앞선 조건은 평균 예측 기준 24/32였지만, 다섯 학습 결과에서 매번 앞선 조건은 13/32였다. Qwen 2B에서는 각각 8/8과 4/8이었다. 학습 결과에 따라 승패가 바뀐 조건이 17개였다. 다섯 오차의 평균을 비교해도 다섯 확률을 먼저 평균해 비교해도 승패는 같았다.
 
+## 과거 경험을 잠시 보류하면 두 종류의 손해가 모두 사라질까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/80ebc23b) · [시점별 기여량](../research/results/rtm-autoresearch-3098-timing.json)
+
+변화 시점을 옮기고 넷째 기회에 확인했을 때 두 손해가 생긴 시점은 달랐다. 원본과 일치한 기록의 반영을 다음 관측까지 보류하면 네 모델 모두 미경험 이력의 평균 손해가 사라졌다. 검사 장치 고장 중에는 손해의 약 85%가 다음 관측부터 발생해 이 방식으로 해결되지 않았다. R3086의 같은 자료를 다시 분석했으며, 다른 구간에서는 보류하면 이득이 줄기도 했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1759,6 +1765,8 @@ check_result online_current_increment_trial 3086-increment
 python research/evaluations/rtm_carry_online_current_increment_audit.py
 python research/evaluations/rtm_carry_online_current_increment_variance_checks.py
 check_result online_current_increment_variance 3092-variance 721b4463dbe4eff8863b5b677336ea6b7d7d35f6bc71a9d30f9846c1ead320fe
+python research/evaluations/rtm_carry_online_current_increment_timing_checks.py
+check_result online_current_increment_timing 3098-timing 721b4463dbe4eff8863b5b677336ea6b7d7d35f6bc71a9d30f9846c1ead320fe
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
