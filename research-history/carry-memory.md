@@ -772,6 +772,10 @@ python "${s}_refresh_score.py" "$hash"
 
 [우세한 원인 추정이 바뀌는 순간](experience-trust-followup.md#r25692572-한-번만-관계를-갱신한-결과)에 한 번 더 읽는 방식은 바로 다음 관측에서 다시 읽는 방식보다 개발 지표 네 개 모두 평균 오차가 컸다. [정답을 알고 최적의 시점을 골라도](experience-trust-followup.md#r25732576-판독-시점만-바꾸는-방법의-한계) 두 일정 모두 가장 좋은 대조의 전체 평균 오차에 도달할 수 없었다. 동결한 쓰기와 비중 계산을 유지하며 한 번 더 읽는 경우에 해당한다.
 
+## 직접 계산에 없는 내부 출력이 예측을 개선할까
+
+[직접 계산으로 설명되는 부분을 뺀 실험](experience-trust-followup.md#r25772583-직접-계산에-내부-출력을-추가한-결과)에서 Qwen3.5-0.8B의 보정은 두 일정 모두 규칙 복귀 후 평균 오차를 줄였지만 전체 평균 오차는 늘렸다. [비중을 올리거나 내린 효과를 분리](experience-trust-followup.md#r25842587-신뢰도-조정을-방향별로-분리한-결과)하자 낮추는 쪽에서 이 차이가 나타났다. [상향만 적용한 개발 비교](experience-trust-followup.md#r25882592-개별-상향과-일괄-상향의-비교-결과)에서 네 평균이 공통 직접 계산보다 좋았지만 훈련에서 상향 폭을 맞춘 일괄 조정에는 세 지표만 앞섰다. 동시 하한은 모두 0 이하였다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1195,6 +1199,14 @@ python research/evaluations/rtm_carry_online_current_pool_switch_checks.py
 check_result online_current_pool_switch 2572-switch 73a27ddd2f7d2d00edc2ab6f084914379a015cbcd6b2fd1586771c878cdcb477
 python research/evaluations/rtm_carry_online_current_pool_ceiling_checks.py
 check_result online_current_pool_ceiling 2576-ceiling
+python research/evaluations/rtm_carry_online_current_pool_residual_checks.py
+check_result online_current_pool_residual 2580-residual
+check_result online_current_pool_residual_score 2583-residual 5dfe834222339b80cef52eacf2bdfe5b51e658977b8cac83aec8751784719aee
+python research/evaluations/rtm_carry_online_current_pool_direction_checks.py
+check_result online_current_pool_direction 2587-direction
+python research/evaluations/rtm_carry_online_current_pool_uniform_checks.py
+check_result online_current_pool_uniform 2590-uniform
+check_result online_current_pool_uniform_score 2592-uniform 5a1283a8882c87facc644eb067c7487471f71dfa7953bdf74df32a38fcb9da07
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
