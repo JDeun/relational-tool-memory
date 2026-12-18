@@ -69,8 +69,8 @@ def receive(source, args, ledger, access, saved):
     return checks
 
 
-def run(folder=None):
-    old = b.fresh.read(PATH) if PATH.exists() else None
+def run(folder=None, *, output=PATH, number=1886, reader=receive):
+    old = b.fresh.read(output) if output.exists() else None
     if not old:
         if folder is None:
             raise FileNotFoundError("Pass --collect for initial local acquisition")
@@ -95,7 +95,7 @@ def run(folder=None):
             return handles[0]
 
         try:
-            checks = receive(
+            checks = reader(
                 source,
                 args,
                 ledger,
@@ -116,10 +116,10 @@ def run(folder=None):
             stack.close()
             print(v, run_id, len(out), flush=True)
     assert len(out) == 128
-    doc = {"source": data.timing.TRAIN, "run": 1886, "rows": out}
+    doc = {"source": data.timing.TRAIN, "run": number, "rows": out}
     if not old:
-        b.fresh.write(PATH, doc)
-    assert doc == b.fresh.read(PATH)
+        b.fresh.write(output, doc)
+    assert doc == b.fresh.read(output)
     return doc
 
 
