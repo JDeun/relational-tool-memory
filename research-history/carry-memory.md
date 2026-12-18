@@ -1357,6 +1357,22 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 작은 신경망만 평균 비율과 집단별 비율 대조를 모두 통과했다. 평균 이득 차이가 작고 앞선 실험에서 전부 반영보다 전체 평균이 낮았다. 이 결과만으로 작은 신경망을 채택하지 않았다.
 
+## 다음 관측이 오면 신뢰도를 다시 계산하는 게 나았을까
+
+[Qwen 0.8B 재판독 실험 R3312](../research/results/rtm-autoresearch-3312-refresh.json)에서는 답을 받은 뒤 다음 관측이 새로 들어온 203개 이력에서만 같은 가중치로 반영 비율을 갱신했다. 309개 이력은 그대로였다. 추가 도구 호출은 없었다. 처음 정한 비율을 유지할 때보다 8개 조건 중 6개에서 평균 오차가 줄었다.
+
+| 재판독 대조 | 내부 판독이 우세한 조건 | 첫 확인 대비 평균 Brier 감소량 × 10⁶ |
+|---|---:|---:|
+| 내부 Qwen | — | 41.751 |
+| 직접 학습 | 6/8 | 41.691 |
+| 별도 쌍선형 | 6/8 | 41.678 |
+| 작은 신경망 | 8/8 | 41.545 |
+| 내부 선형 근사 | 6/8 | 41.414 |
+| 관계 쓰기 제거 | 8/8 | 38.413 |
+| 처음부터 전부 반영 | 4/8 | 41.586 |
+
+내부 방식이 직접 학습보다 평균적으로 줄인 Brier는 약 0.000000059다. 전부 반영에 대한 우세 조건 수가 기준에 미달했다. 40개 보호 구간 중 손해가 난 곳도 내부 방식 10개, 관계 쓰기 제거 7개, 공통 20% 반영 4개였다. 두 개발 시험의 평균만으로 우위를 확정할 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2020,6 +2036,11 @@ check_result online_budget_request 3284-request
 check_result online_budget_trust_score 3296-trust-score
 python research/evaluations/rtm_carry_online_budget_trust_checks.py
 check_result online_budget_individual 3304-individual
+# 새 시점의 판독을 직접 재현할 경우 아래 두 줄도 실행한다.
+# python research/evaluations/rtm_carry_online_budget_update.py "$QWEN_08" "$work/3309-update.npz"
+# cmp "$work/3309-update.npz" research/results/rtm-autoresearch-3309-update.npz
+check_result online_budget_refresh 3312-refresh
+python research/evaluations/rtm_carry_online_budget_refresh_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
