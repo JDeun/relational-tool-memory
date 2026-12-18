@@ -32,6 +32,7 @@ def verify(doc):
     assert bounds == [min(vals), sum(w * v for w, v in zip(weights, vals, strict=True))]
     assert list(map(float, bounds)) == [doc["lower"], doc["upper"]]
     assert doc["excluded"] == (bounds[1] <= 0)
+    assert bounds[1] - bounds[0] < Q(1, 10**14)
     return rows
 
 

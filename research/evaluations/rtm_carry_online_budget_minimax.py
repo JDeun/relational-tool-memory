@@ -41,7 +41,9 @@ def search(rows):
     for _ in range(56):
         x = (lo + hi) / 2
         y, point = inner(x)
-        others = max(evaluate(rows[i], point) for i in (1, 2))
+        # When the inner optimum lies on an edge, compare against
+        # the active (smaller) value, not an unused trial.
+        others = min(evaluate(rows[i], point) for i in (1, 2))
         if evaluate(rows[0], point) > others:
             hi = x
         else:
