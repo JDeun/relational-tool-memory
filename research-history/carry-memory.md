@@ -807,6 +807,12 @@ python "${s}_reply_score.py" "$trained"
 
 [내부 후보를 빼고 다시 계산한 상한](experience-trust-followup.md#r26122615-내부-후보를-뺀-사후-비교)에서 같은 확인 시점과 대상을 유지하면 내부 후보 없이도 두 일정에서 전체와 복귀 오차를 함께 줄이는 예가 있었다. 원본 일치, 예측 충돌, 확인 후 경과 시간에 따라 조합을 바꿀 수 있을 때, 내부 여섯 후보를 더해 높일 수 있는 최적값의 차이는 경보 약 0.000000088, 넷째 약 0.000002207이었다. 두 최적값 모두 정답으로 계산했다. 학습된 정책의 효과나 다른 구조의 한계로 해석하지 않는다.
 
+## 이후 관측으로 이미 확인한 경험의 가치를 다시 계산하면
+
+[확인 당시와 이후의 오류 확률을 비교](experience-trust-followup.md#r26162623-확인-당시와-이후의-오류-확률로-새-정보의-비중을-바꾼-결과)했다. 원본 응답은 유지한 채 이후 관측에서 같은 사실을 얼마나 예상할 수 있는지 다시 계산했다. 확인 여부에 따라 예측이 달라지는 요청 중 오류 확률이 1%포인트 넘게 변한 가중 비율은 경보 65.83%, 넷째 52.81%였다. 확인 당시 확률을 고정한 R2600보다 네 지표의 평균 오차가 모두 조금 늘었다. 60개 동시 하한 중 양수가 없어 채택하지 않았다.
+
+아래 재현 목록은 R2618의 저장된 확률을 사용한다. 확률을 처음부터 만들려면 R2618 출력이 없는 별도 복제본에서 같은 환경으로 `python research/evaluations/rtm_carry_online_current_pool_posterior.py`를 실행한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1248,6 +1254,9 @@ python research/evaluations/rtm_carry_online_current_pool_hull_checks.py
 check_result online_current_pool_hull 2611-hull 0a2277003db8622fb4f9d6cb6828bd657cfb279263d0891bd1e9899102fa788c
 python research/evaluations/rtm_carry_online_current_pool_hull_ablation_checks.py
 check_result online_current_pool_hull_ablation 2615-hull_ablation 1eb1eed28022803c246ff24064a22da56db0df3a3b9c38c815a7d74380193ac8
+python research/evaluations/rtm_carry_online_current_pool_posterior_checks.py
+check_result online_current_pool_posterior_fit 2621-posterior 10780dd49346b9f78df3db8c00f75a53024a9b6e50969a78699ae7df522bcdf2
+check_result online_current_pool_posterior_score 2623-posterior a2104a096e9c8af3e0433c03c5d879f559d7dec2fd4c3ec9144231a11f3d021c
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
