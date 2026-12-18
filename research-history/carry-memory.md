@@ -187,6 +187,7 @@ python research/evaluations/rtm_carry_probe_relative.py
 check_result probe_relative_score 1879-relative 1e1d4769fac778e6eac3fa9c80d979cd0b898a6294ca4c532c37fec1fd38c60e
 check_result probe_relative_bound 1880-relative-bound
 python research/evaluations/rtm_carry_probe_temporal_data.py
+check_result probe_temporal_score 1883-temporal 4edaad708d7b865539561b32be86f8e08181c352dcd0c778b3603091c4319c62
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
