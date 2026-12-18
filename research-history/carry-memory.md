@@ -510,6 +510,10 @@ python "$script" "$OLMO_1" olmo-1b "$tmp/change-olmo.npz" "$hash"
 python "$script" "$GEMMA_E2B" gemma-e2b "$tmp/change-gemma.npz" "$hash"
 ```
 
+## 첫 확인에서 더 강한 근거를 요구하면
+
+[훈련 이력 128개에서 정한 대기 기준](experience-trust-followup.md#r23232324-첫-확인을-보수적으로-고른-결과)은 개발에서 5.19~7.16%의 확인을 늦췄다. 네 모델 모두 기존 내부보다 규칙 복귀 평균 오차가 줄었지만 그 차이의 구간은 0을 포함했다. 전체 오차는 네 모델 모두 커졌다. 같은 개발 자료에서 이 보정은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -856,6 +860,8 @@ check_result online_current_alarm_bound 2311-bound
 python research/evaluations/rtm_carry_online_current_alarm_change.py
 check_result online_current_alarm_change_score 2318-change b3b6ac19819122b409fe606686700e7cc531c1b5f1fcc4d8af2f5fb8450662df 16781635453a9b6b8176efb5b74dcf8961cbff97257589b5c56d468d3e9ea93d 7262f5c058da52c572b6d228367d4aabf075527b2a43ab041021874f1edbf90b 760a99e3237d4a83c168ddbfac389b8c8bccfac0065d6e164a385f72da082cc3
 check_result online_current_alarm_override 2320-override b3b6ac19819122b409fe606686700e7cc531c1b5f1fcc4d8af2f5fb8450662df 16781635453a9b6b8176efb5b74dcf8961cbff97257589b5c56d468d3e9ea93d 7262f5c058da52c572b6d228367d4aabf075527b2a43ab041021874f1edbf90b 760a99e3237d4a83c168ddbfac389b8c8bccfac0065d6e164a385f72da082cc3
+python research/evaluations/rtm_carry_online_current_alarm_wait.py
+check_result online_current_alarm_wait_score 2324-wait
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
