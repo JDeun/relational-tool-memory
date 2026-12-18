@@ -10989,3 +10989,16 @@ R2124의 주 후보는 0.8B 1배다. 지연 구간에서 기존 내부 누적보
 R2127은 R2089와 같은 Qwen3.5-0.8B 내부 판독 및 127개 매개변수의 MLP를 같은 입력과 순서, Adam 학습률 .01, 256개 이력 갱신으로 비교한다. 각 요청에서 현재의 단일 판독에 tanh를 적용해 전체 복귀 집단의 로그 배율로 둔다. 확인은 여전히 8회이며 최대 64회 판독에 든 시간과 비활성화 검사를 공개한다. 같은 입력으로 두 쓰기 결합을 직접 계산하는 대조도 함께 학습한다.
 
 R2128은 R2124와 같은 개발 자료에서 내부 판독이 변화 중 R2124의 넓은 범위 MLP보다 나아지지만 복귀 구간에서 새 MLP를 이기지 못할 것으로 예상한다. 복귀 전체에서 새 MLP, 직접 결합, 관계 제거, R2124의 넓은 범위 MLP와 내부 누적, 전체 전개 대비 각각 .0005 이상 이득과 이력 재표집 95% 양의 하한을 요구한다. 기존 기본 MLP 대비 변화 및 고장 중 평균 손해가 없어야 하며 전체 오차는 기존 기본 MLP와 전체 전개 대비 각각 .0005까지만 악화를 허용한다. R2115의 새 이력은 이 개발 실험에 넣지 않는다.
+
+### R2125–2126 현재 관계를 다시 읽기 위한 입력 검산
+
+[훈련 추적](../research/evaluations/rtm_carry_online_current_train.py) · [현재 입력](../research/evaluations/rtm_carry_online_current_inputs.py) · [훈련 통계](../research/results/rtm-autoresearch-2125-current-train.npz) · [판독 입력](../research/results/rtm-autoresearch-2126-current-inputs.npz).
+
+훈련 128개와 개발 384개 이력에서 이전 확인의 경험 입력이 같고 첫 확인 전에 입력이 0인지 확인했다. 첫 계산에서 복귀 확률 z가 거의 1이면 미복귀 조건부 확률의 분모 1−z가 작아져 집단별 합산과 전체 합산 간 최대 .00007982의 차이가 나타났다. 확인 시점의 미복귀 성공 결합확률이 2e−12 이내로 일치하는지 먼저 검증하고 미복귀 질량이 1e−5보다 큰 곳에서는 비율 차이도 1e−9 미만인지 검사했다. 확인 시점의 성공률 차이는 저장된 값을 재사용했다. 확인 사이에는 R2119의 전체 질량으로 계산하며 분모가 1e−12 이하면 전체 확률로 대체한다. 이곳의 수치 민감성은 남아 있다. 이전 독립 시험의 코드는 변경하지 않았다.
+
+```sh
+python research/evaluations/rtm_carry_online_current_train.py
+python research/evaluations/rtm_carry_online_current_inputs.py 73e42be0cfade2c7e2241304c454ecdba9825c09ea9e9921b62a9d2e46e27f23
+```
+
+R2126 입력의 SHA-256은 `e5c6ca50610bd541a662f19a9ed4ab05bee6359382e9e2cbc84e16d4f89ba38c`이다.
