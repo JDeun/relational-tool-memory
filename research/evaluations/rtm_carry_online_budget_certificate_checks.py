@@ -22,9 +22,9 @@ def maximum(b, a, lo, hi):
     return max(b * x - a * x * x for x in choices)
 
 
-def test(panel, proof, target, tol):
+def test(panel, proof, target, tol, dims=4, depth_limit=48):
     # Consume a prefix tree. Each leaf supplies one interval for each of
-    # four coordinates via the interleaved binary digits of its address.
+    # the coordinates via the interleaved binary digits of its address.
     rows = panel["coefficients"]
 
     def extract(k):
@@ -33,12 +33,12 @@ def test(panel, proof, target, tol):
     whole = [extract(k) for k in rows if k.endswith("/all")]
     guard = {k: extract(k) for k in rows if not k.endswith("/all")}
     assert len(whole) == 8 and len(guard) == 40
-    avg = [[sum(row[j][k] for row in whole) / 8 for k in range(4)] for j in range(2)]
+    avg = [[sum(row[j][k] for row in whole) / 8 for k in range(dims)] for j in range(2)]
 
     def upper(pair, address):
         total = Fraction(0)
-        for j in range(4):
-            bits = address[j::4]
+        for j in range(dims):
+            bits = address[j::dims]
             index = int("0" + bits, 2)
             unit = Fraction(1, 2 ** len(bits))
             total += maximum(pair[0][j], pair[1][j], index * unit, (index + 1) * unit)
@@ -55,7 +55,7 @@ def test(panel, proof, target, tol):
         nonlocal deepest, volume
         symbol = next(tree)
         deepest = max(deepest, len(address))
-        assert len(address) <= 48
+        assert len(address) <= depth_limit
         if symbol == "S":
             visit(address + "0")
             visit(address + "1")

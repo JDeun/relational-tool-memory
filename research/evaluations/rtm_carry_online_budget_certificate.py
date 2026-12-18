@@ -45,12 +45,12 @@ def bound(row, box):
     return sum(upper(b, a, *span) for (b, a), span in zip(row, box, strict=True))
 
 
-def prove(panel, target, limit):
+def prove(panel, target, limit, depth_limit=DEPTH):
     mean, guards = terms(panel)
     # Try guards that are hardest at full reliance first.
     guards.sort(key=lambda row: sum(b - a for b, a in row))
     code = []
-    stack = [(((F(0), F(1)),) * 4, 0)]
+    stack = [(((F(0), F(1)),) * len(mean), 0)]
     deepest = 0
     while stack:
         box, depth = stack.pop()
@@ -67,11 +67,11 @@ def prove(panel, target, limit):
         if count > limit:
             code.append("G")
             continue
-        if depth >= DEPTH or len(code) + len(stack) + 3 > CAP:
+        if depth >= depth_limit or len(code) + len(stack) + 3 > CAP:
             code.append("U")
             continue
         code.append("S")
-        j = depth % 4
+        j = depth % len(mean)
         left, right = box[j]
         mid = (left + right) / 2
         for span in ((mid, right), (left, mid)):

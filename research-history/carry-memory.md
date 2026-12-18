@@ -1395,6 +1395,12 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 이 결과는 저장한 두 시험의 계수와 정해진 네 집단에 한정된다. 기록마다 다른 단서를 추가하거나 새로운 가중치를 학습할 가능성은 열려 있다. [분할 근거와 검산](experience-trust-followup.md#r3352-네-배율의-연속-범위-검증-결과)
 
+## 복귀 가능성까지 반영하면 두 기준을 만족할 수 있을까
+
+[복귀 가능성으로 나눈 여덟 집단 R3360](../research/results/rtm-autoresearch-3360-return.json)에서는 확인 요청 당시 추정한 복귀 확률이 진행 중인 변경과 고장 확률의 합보다 높은지도 구분했다. R3312 내부 후보에서 보호 조건을 지키는 격자 최선의 이득은 38.929에서 39.341로 늘었지만 목표 41.691에 미달했다. 두 격자의 간격이 달라 연속 최댓값의 차이로 볼 수 없다.
+
+모든 연속 배율을 검사해도 세 후보 모두 두 기준을 동시에 만족할 수 없었다. 기존 비율을 집단별로 약화하는 방법의 한계다. 다음 검증은 변경·고장·복귀 추정치를 판독 입력으로 제공하고 모델의 쓰기 가중치부터 다시 학습한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2079,6 +2085,7 @@ check_result online_budget_interval_score 3336-interval-score
 check_result online_budget_frontier 3344-frontier
 check_result online_budget_certificate 3352-certificate
 python research/evaluations/rtm_carry_online_budget_certificate_checks.py
+check_result online_budget_return 3360-return
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
