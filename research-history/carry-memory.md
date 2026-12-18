@@ -687,6 +687,18 @@ export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python research/evaluations/rtm_carry_online_current_trust_joint.py "$QWEN_08"
 ```
 
+## 입력 문장이 고정된 내부 판독을 줄일 수 있을까
+
+[수식과 검산](experience-trust-followup.md#r24952500-미리-계산한-투영으로-같은-판독을-얻은-결과)에서 Qwen3.5-0.8B의 마지막 질의가 쓰는 두 위치를 고정했다. 입력 문장이 같으면 주의 점수에 따른 마지막 블록 잔차의 변화는 16개 방향에 머문다. 이 방향과 기준점 하나에 필요한 두 투영을 한 번만 계산해 쓴다. 같은 개발 입력 13,824개에서 판독 중앙 시간은 6.26초에서 2.86초로 줄었다. 최종 예측 확률의 최대 차이는 2.27×10⁻¹³ 이하였다. 채점 결과와 정확도 판정은 유지됐다.
+
+아래는 시간 측정을 포함한 재실행 명령이다. 새 실행은 시간과 파일 해시가 달라질 수 있으므로 새 출력 파일이 없는 복제본에서 실행한다. 기존 측정의 재채점은 아래 재현 절차에 별도로 수록했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_trust_folded.py "$QWEN_08"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1083,6 +1095,8 @@ check_result online_current_trust_traces 2484-traces
 check_result online_current_trust_traces_score 2486-traces
 python research/evaluations/rtm_carry_online_current_trust_joint_checks.py
 check_result online_current_trust_joint_score 2494-joint 18c4c457f62a3d2399905ae01346847a66227c431365652f950c67ddd199d05b
+python research/evaluations/rtm_carry_online_current_trust_folded_checks.py
+check_result online_current_trust_folded_score 2500-folded 4880d71da0f71f46e57f3744334bdec4c5bcb0db0076bc44b808a8335da9a65d ce15fefc307f7fdd08f79cbbf85d9cd83548f6d5d1c52f45dba850efc9b86cb2
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
