@@ -846,6 +846,10 @@ python "${s}_transfer.py" "$GEMMA_E2B" gemma-e2b "$r-2650-response-gemma.npz" "$
 python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-response-2b.npz" "$r-2649-response-olmo.npz" "$r-2650-response-gemma.npz" | cut -c1-64)
 ```
 
+## 직접 결합의 조정 폭을 줄이면 내부 판독의 이득이 남을까
+
+[같은 시험에서 예측의 폭을 맞춘 사후 진단](experience-trust-followup.md#r26562659-직접-결합의-조정-폭을-줄인-비교)에서는 네 모델 모두 내부 후보의 전체 평균 이득이 사라졌다. 네 모델에 걸쳐 원래 직접 결합보다 내부 후보가 평균 Brier를 0.00000524 낮췄고, 직접 결합을 상수 비중 쪽으로 당긴 방식은 0.00000658 낮췄다. 후자는 시험 입력에서 내부 모델의 예측을 사용해 조정 폭을 정했다. 독립적으로 검증한 직접 계산 정책은 아니다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1298,6 +1302,8 @@ check_result online_current_pool_propagate_score 2635-propagate 6479823628abda62
 python research/evaluations/rtm_carry_online_current_spread_trial_checks.py
 check_result online_current_spread_trial 2654-spread
 python research/evaluations/rtm_carry_online_current_spread_audit.py
+python research/evaluations/rtm_carry_online_current_spread_project_checks.py
+check_result online_current_spread_project 2659-project 5d3e01054e606e1e45c32657989ed46ea739d8d46ce97d73d139eb64fe3301a2
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
