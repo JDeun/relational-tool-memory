@@ -938,6 +938,12 @@ R2739에서 변화 시점을 옮겼을 때 확인을 무시하는 편이 나았�
 
 Qwen3.5-0.8B의 새 내부 어댑터는 이전 R2760보다 두 일정에서 전체 평균 오차가 줄고 규칙 복귀 오차가 늘었다. 관계 기억을 끄거나 직접 계산으로 대체했을 때보다 두 일정 모두 전체 평균 오차가 약간 컸다. 이 차이들은 통계적으로 확실하지 않았다. 경보 일정에서 확인을 무시할 때보다 복귀 오차가 커 채택하지 않았다.
 
+## 조정 폭을 아무리 잘 골라도 복귀 손해가 남을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/52d27a0c) · [하한 계산](../research/evaluations/rtm_carry_online_current_pool_reversion_limit.py) · [결과](../research/results/rtm-autoresearch-2800-limit.json)
+
+개발 이력의 경보 일정에서 원래 규칙이 돌아온 뒤의 요청 1,423개를 따로 봤다. 정답을 미리 알고 매번 가장 좋은 비중을 골라도 임시 규칙에 해당하는 조건부 예측만 되돌리는 방법은 확인을 무시할 때보다 평균 오차가 컸다. 반대 방향까지 조절해도 같았다. 이 표본과 일정에서 해당 조정 범위가 좁다는 증거다. RTM 전체의 한계로 확대하지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1432,6 +1438,8 @@ python research/evaluations/rtm_carry_online_current_pool_regime_paths_checks.py
 check_result online_current_pool_regime_paths_score 2788-direction da54b239211a1936fa4db6f50875ee251051b70902a8b45cdfc9a44c0864ad9d de04814bf15ee7d2dbbeaa78fdc7972dcc180bf4d7fccc46d961c2f1f12416b1
 python research/evaluations/rtm_carry_online_current_pool_reversion_checks.py
 check_result online_current_pool_reversion_score 2796-reversion 3016a7b0b918d596582bfe95725038586dbee6ae702df0adeba48ecb914b646f
+python research/evaluations/rtm_carry_online_current_pool_reversion_limit_checks.py
+check_result online_current_pool_reversion_limit 2800-limit 63ea82f5d7014c5bdf7be18b4c33d829d2458e968be1bc1a59ad026918598de4
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
