@@ -410,6 +410,12 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_arrival.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 두 판독을 학습하고 `python research/evaluations/rtm_carry_online_current_elapsed.py "$QWEN_08" 99eb45bb94c821ed3a75adff19680e327ad448fdc47a7154ea089119b4a20b17`로 경과 시간 대조를 생성한다. 두 번째 명령은 보관본과 같은 R2208 해시를 요구한다. 시간 측정은 실행마다 달라진다.
 
+## 조절 방향이 바뀌면 예측도 좋아질까
+
+[학습에서부터 경과 시간을 맞춘 실험](experience-trust-followup.md#r2216-시간-정렬을-학습에-포함한-결과)에서 관계 쓰기를 제거했을 때보다 내부 방식의 전체와 규칙 복귀 평균 오차가 동시에 줄었다. 개선폭은 .000003030과 .000003937로 작고 각각의 95% 구간은 0을 포함했다. 같은 두 입력의 직접 결합과 MLP도 두 평균을 함께 개선했다. [정답을 아는 경우의 상한 분해](experience-trust-followup.md#r2219-신뢰-조절의-방향과-강도에-따른-오차-분해)에서도 내부 방식이 방향을 더 잘 선택했다는 근거는 부족했다.
+
+학습은 별도 출력 경로가 비어 있는 복제본에서 `python research/evaluations/rtm_carry_online_current_matched_age.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 실행한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -719,6 +725,9 @@ python research/evaluations/rtm_carry_online_current_recovery_gate.py
 check_result online_current_recovery_gate_score 2205-gate e83c2620b2fa674376a40d8ef9adf40a9c91824a6d1694af98e1ac727e4322c4
 check_result online_current_arrival_score 2209-arrival 99eb45bb94c821ed3a75adff19680e327ad448fdc47a7154ea089119b4a20b17
 check_result online_current_elapsed_score 2212-elapsed a0eb6871c686a05f510f815923f4166537904ffc4ce70a9d89b00b763366ec89
+check_result online_current_matched_age_score 2216-age abc1e3508c43b14e5f042fe49a2a9a7d415f92097e7b0bdc75f72c170cd7fbe1
+python research/evaluations/rtm_carry_online_current_direction.py abc1e3508c43b14e5f042fe49a2a9a7d415f92097e7b0bdc75f72c170cd7fbe1
+check_result online_current_direction_score 2219-direction e1965f24ba9973c8f75812ec46c0353ebe6fc91301343fa24663c531e55230f5
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
