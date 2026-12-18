@@ -102,6 +102,8 @@
 
 [오류 과정을 미리 안다면](../research/results/rtm-autoresearch-1906-delivery-oracle.json) 해당 과정의 직접 필터로 얻는 혼합 대비 이득은 .000294였다. 모든 오류 위치를 알고 원본을 사용할 경우 .001437이었다. 실제로 얻을 수 있는 정보량을 확인하는 데는 개별 기록을 다시 조회하는 시험이 필요하다.
 
+[네 번째 확인 시점에 원본 한 건만 재검증한 모의 시험](../research/results/rtm-autoresearch-1908-review.json)에서 가장 의심스러운 기록은 19.63%가 실제로 뒤집혀 있었다. 현재 예측에 영향이 큰 기록은 10.62%만 뒤집혀 있었지만 이를 확인할 때 이후를 포함한 오차가 .000184 작았다. 최신 기록을 확인하는 방식과는 우열이 불확실했다. 이 결과는 직접 계산의 개발 시험이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -222,6 +224,8 @@ python research/evaluations/rtm_carry_delivery_tree.py
 python research/evaluations/rtm_carry_delivery_mixture.py
 check_result delivery_mixture_score 1905-delivery 8951d4b60c36c5e4ef4f82603c9c31fcc28db1bf92cb0b8c9e27e5e9477f3302
 check_result delivery_oracle 1906-delivery-oracle
+python research/evaluations/rtm_carry_delivery_review.py
+check_result delivery_review_score 1908-review bbe9a16306cf87f3cec133db27d439017d3475421fad7cc69fd63466462fd942
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
