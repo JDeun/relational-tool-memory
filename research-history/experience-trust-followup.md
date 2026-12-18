@@ -10460,3 +10460,9 @@ R2035–2042의 관측 수집은 [새 도구 환경](../research/evaluations/rtm
 [관측과 추가 확인](../research/results/rtm-autoresearch-2043-observations.json.gz) · [고정 판독](../research/evaluations/rtm_carry_delivery_surrogate_frozen.py) · [예측 고정 검사](../research/evaluations/rtm_carry_delivery_surrogate_commitment.py) · [정답 수집과 판정](../research/evaluations/rtm_carry_delivery_surrogate_trial.py) · [시험 검사](../research/evaluations/rtm_carry_delivery_surrogate_trial_checks.py). SHA-256 `d0ff3f2ec68c6a1668f16cf3c813114f6b2462f1b14fd07709909ba0edbc8e99`. 요청 식별자 16,384개가 서로 다르고 이전 241,920개와 겹치지 않았다. 이력 256개의 확인 2,048건 중 1,453건은 기존 확인과 다른 지점을 직접 확인했고 나머지는 같은 지점의 응답을 재사용했다. 실제 대상 요청의 정답은 실행 전이다.
 
 시점과 이력이 같은 경우, 관측된 전달 접두가 같을 때에만 시뮬레이션 경로 사이에서 판독을 공유한다. 원래 입력과 두 변화량을 포함한 입력이 실제로 일치하는지 검사하고 모든 대조에 같은 규칙을 적용한다. 별도 조회 결정은 가능한 여덟 비트의 모든 조합에서 이후 응답에 의존하지 않아야 한다. 주 조건의 비중은 원본 .5와 독립·지속 각 .25다. 연속 두 응답 오류는 별도 집계한다. 연구 검사 1,368개와 기본 검사 125개가 통과했다.
+
+### R2044–2046 독립 시험의 정답 실행 전 예측 고정
+
+[입력](../research/results/rtm-autoresearch-2044-surrogate-input.npz)과 [13개 방식의 예측](../research/results/rtm-autoresearch-2045-surrogate-frozen.npz), [실행 시간](../research/results/rtm-autoresearch-2045-times.json), [코드와 가중치 등 파일 목록](../research/results/rtm-autoresearch-2046-commitment.json)을 고정했다. R2046을 두 번 계산한 결과는 `6d8e6d877fb0c1943f589ca02fe1be4594922c6bfef6bb00730e422a2ec971c4`로 일치했다. 아직 정답 요청은 실행하지 않았다.
+
+전달 오류 경로별로 보정이 가능한 위치 85,211곳 중 25,023곳은 최초 선택 후 도구 확인이 추가됐다. 같은 이력과 요청에서 과거 관측이 일치할 때만 판독을 공유해 52,463곳을 계산했다. 미래에만 차이가 생기는 경우의 예측 일치를 검사했다. 각 경로는 같은 요청을 다시 평가하므로 독립 요청은 16,384건이다. 관계 쓰기를 제거하면 기존 확률이 그대로 나왔다. 두 내부 판독에서 전체 모델과의 검사 오차는 3×10⁻¹⁰ 미만이었다. 일반 문장 여섯 개의 로짓은 실행 전후 같았다. 이 검사는 일반 능력 전반을 평가하지 않는다.
