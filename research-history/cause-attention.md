@@ -386,6 +386,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [과거 정보를 가린 실험](../research/results/rtm-autoresearch-1857-mask.json)에서 R1855의 선택과 최종 판독을 그대로 두고 과거를 확인한 경우에만 답을 숨겼다. 현재 응답을 이미 받았다는 점을 반영해 두 가능성을 섞었다. 실제 답을 쓴 경우가 가린 경우보다 나은 곳은 여섯 곳 중 세 곳이었다. 이득은 −0.0000362에서 +0.0000187 사이였다. R1044의 변화 시기에는 오히려 손해였고 차이의 95% 구간도 0을 제외했다. 이 방식에서는 과거 경험의 확인 결과가 전체 개선을 설명하기 어렵다.
 
+## 과거 확인 결과를 잘 골라 쓰면 충분할까
+
+[고정한 과거 대조와 판독의 상한](../research/results/rtm-autoresearch-1858-limit.json)을 계산했다. 모든 요청에서 과거를 확인할 수 있고 정답을 미리 보고 대조 결과를 쓸지 무시할지 정해도 내부 방식의 실제 이득 상한은 여섯 조건에서 0.000062~0.000183이었다. 각 사건의 도구 정답마저 모델에 유리한 쪽으로 바꿔도 최대 0.000464로 0.0005에 못 미쳤다. 과거 대조 자체와 답을 반영하는 방식을 유지하는 한 선택 기준만으로 해결되지 않는다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -560,6 +564,8 @@ python research/evaluations/rtm_trust_analog_benefit_cross.py > "$work/1856-cros
 cmp "$work/1856-cross.json" research/results/rtm-autoresearch-1856-cross.json
 python research/evaluations/rtm_trust_analog_benefit_mask.py > "$work/1857-mask.json"
 cmp "$work/1857-mask.json" research/results/rtm-autoresearch-1857-mask.json
+python research/evaluations/rtm_trust_analog_benefit_limit.py > "$work/1858-limit.json"
+cmp "$work/1858-limit.json" research/results/rtm-autoresearch-1858-limit.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
