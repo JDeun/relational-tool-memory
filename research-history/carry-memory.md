@@ -1415,6 +1415,12 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [추가 손해를 두 배로 계산한 R3392](../research/results/rtm-autoresearch-3392-downside-score.json)에서 평균 오차와 손해 구간 수가 모두 나빠졌다. 두 번째 확인을 한 뒤 내부 RTM이 반영한 비율은 [별도 진단](../research/results/rtm-autoresearch-3392-rates.json)에서 평균 91.05%에서 0.84%로 떨어졌다. 확인이 필요한 경우까지 대부분 무시했다. 40개 중 손해를 본 구간은 9개에서 16개로 늘었다. 직접 학습과 작은 신경망의 반영률도 1% 미만이었다. 개별 요청에 손해가 나면 벌점을 두 배로 주는 방식은 채택하지 않았다.
 
+## 재판독 효과를 이력 단위로 다시 검증하면
+
+[세 학습 구성의 동시 비교 R3400](../research/results/rtm-autoresearch-3400-joint.json)에서 추가 벌점을 사용하지 않은 두 구성은 첫 신뢰도를 계속 유지한 경우보다 각각 8개 중 6개 조건에서 평균 오차가 줄었다. 같은 모델에서 관계 쓰기를 끈 경우와 비교하면 각각 8개 모두 개선됐다. 반면 같은 입력으로 직접 학습한 방식보다 앞선 조건은 각각 0개와 2개였다.
+
+어떤 대조에도 통계적 우위를 확인하지 못했다. 세 구성의 144개 차이 중 단측 동시 95% 하한이 양수인 차이는 0개였다. 이는 효과가 0이라는 증명이 아니다. 같은 이력에서 여러 일정과 대조를 반복한 자료이므로 이력 단위로 불확실성을 계산했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2120,6 +2126,7 @@ check_result online_budget_ensemble 3380-ensemble
 check_result online_budget_downside_score 3392-downside-score
 python research/evaluations/rtm_carry_online_budget_downside_checks.py
 check_result online_budget_rate 3392-rates
+check_result online_budget_joint 3400-joint
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
