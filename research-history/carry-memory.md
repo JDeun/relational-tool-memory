@@ -527,6 +527,24 @@ python research/evaluations/rtm_carry_online_current_alarm_sharp.py "$QWEN_08"
 python research/evaluations/rtm_carry_online_current_alarm_cross.py "$QWEN_08"
 ```
 
+## 네 원인 신호를 어떻게 섞어야 할까
+
+Qwen3.5-0.8B-Base가 한 번만 원본을 확인할 수 있을 때 안정·규칙 변경·검사기 고장·복귀 신호를 함께 읽었다. [원인의 현재 확률](experience-trust-followup.md#r23332338-네-가설의-현재-확률로-판독한-결과)이나 [확인으로 원인을 구별할 수 있는 정도](experience-trust-followup.md#r23462347-현재-가설을-가려낼-만한-기록을-고른-결과)로 가중하면 관계 기억을 끈 경우보다 전체 Brier가 각각 0.000018, 0.000084 커졌다. [단어 순서를 바꾼 비교](experience-trust-followup.md#r23392341-단어-배정과-현재-확률의-효과)에서도 전체와 복귀에 유리한 배정이 달랐다.
+
+[훈련 이력 128개의 지연 손익으로 고른 비율](experience-trust-followup.md#r23522354-지연-손익으로-고른-가중치-동결)은 변경과 고장이 절반씩이었다. [개발 24,576건](experience-trust-followup.md#r23552356-지연-손익으로-고른-가중치의-개발-결과)에서 기존 직접 계산보다 규칙 복귀 오차가 0.000070 줄었지만 전체 오차가 0.000037 커졌다. 관계 기억을 껐을 때보다도 전체 오차가 0.000030 커졌다. 이 방식을 채택하지 않았다.
+
+[관측별로 결정을 달리할 수 있을 때의 상한](experience-trust-followup.md#r23482351-동일-관측에서-같은-판단을-강제한-상한)과 [모든 이력에 같은 비율을 적용할 때의 상한](experience-trust-followup.md#r23572360-공통-가중치의-한계)을 비교했다. 두 번째 개발 묶음의 복귀 499건에서 네 단어·현재 확률·확인 가치·보정 생략을 어떤 공통 비율로 섞어도 미확인보다 손해였다. 이 결론은 R2345의 학습된 쓰기와 해당 자료에 한정한다. [순번별로 다른 비율을 쓴 0.25 간격의 조합](experience-trust-followup.md#r23612362-분할-경계-검산과-순번별-조합)도 모두 실패했다.
+
+기존 R2335·R2345·R2353 출력이 없는 별도 복제본에서 같은 Qwen3.5-0.8B-Base 가중치 경로를 QWEN_08에 지정하고 다음을 실행한다. 공개한 R2343 입력과 훈련 자료가 필요하다. 생성한 파일이 공개 해시와 다르면 공개 원본으로 재생하고 수치 차이를 따로 확인한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_alarm_causes.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_current_alarm_value.py "$QWEN_08" 6fcadc87701d6f703abd93ac78b6d9d8f4644743b72404b24ba2d0340817c4d3
+python research/evaluations/rtm_carry_online_current_alarm_training.py "$QWEN_08"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -877,6 +895,15 @@ python research/evaluations/rtm_carry_online_current_alarm_wait.py
 check_result online_current_alarm_wait_score 2324-wait
 check_result online_current_alarm_sharp_score 2328-sharp 8141ba20ff583183bf6844fdc4faf75732ef46b56999fb62295a7b6069eceaef
 check_result online_current_alarm_cross_score 2332-cross 1efffd905629c681ba2bc4910974770caa8aa6caa13ea8ef2f5653717d77029b
+check_result online_current_alarm_causes_score 2338-causes fda587f6d7ed25ffc555f674f4a4e7890dfee3f5322b9eb57f3c497f47bf2b4d
+check_result online_current_alarm_assignment 2341-assignment
+python research/evaluations/rtm_carry_online_current_alarm_resolution.py
+check_result online_current_alarm_value_score 2347-value 4694c3355baf3eebbac025328eec0bd8d1a790f52d7fef488003a6d2b3c90c66 6fcadc87701d6f703abd93ac78b6d9d8f4644743b72404b24ba2d0340817c4d3
+check_result online_current_alarm_tree_score 2351-tree
+python research/evaluations/rtm_carry_online_current_alarm_calibration.py
+check_result online_current_alarm_calibration_score 2356-calibration 646655e9ce39fee77eb09b289cec8c57d4b2227074667a3b9ce1a4025693640a
+check_result online_current_alarm_simplex_score 2360-simplex
+check_result online_current_alarm_cover 2362-cover
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
