@@ -1401,6 +1401,12 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 모든 연속 배율을 검사해도 세 후보 모두 두 기준을 동시에 만족할 수 없었다. 기존 비율을 집단별로 약화하는 방법의 한계다. 다음 검증은 변경·고장·복귀 추정치를 판독 입력으로 제공하고 모델의 쓰기 가중치부터 다시 학습한다.
 
+## 원인 추정치를 내부 기억에 직접 쓰면
+
+[변경·고장·복귀 확률을 함께 쓴 R3372](../research/results/rtm-autoresearch-3372-cause-score.json)에서 Qwen 내부 재판독은 기존 입력보다 다섯 학습 순서 중 네 번 개선됐다. 순서를 평균한 평가 조건으로는 8개 중 3개만 나아졌다. 첫 확인 대비 평균 Brier 감소량의 10⁶배는 내부 방식에서 41.150에서 41.209로, 같은 정보를 받은 직접 학습에서 41.648에서 41.816으로 바뀌었다.
+
+원인 추정치를 추가한 뒤에도 내부 재판독은 첫 반영 비율을 계속 유지할 때보다 다섯 순서 모두에서 평균 오차가 작았다. 그러나 직접 학습보다 앞선 조건은 8개 중 2개였다. 앞선 두 입력 구성 모두에서 재판독의 효과와 내부 구조 자체의 이득을 구분해야 한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2086,6 +2092,15 @@ check_result online_budget_frontier 3344-frontier
 check_result online_budget_certificate 3352-certificate
 python research/evaluations/rtm_carry_online_budget_certificate_checks.py
 check_result online_budget_return 3360-return
+# 원인 추정치 검증의 다섯 학습을 재현할 경우 새 디렉터리를 쓴다.
+# folder=$(mktemp -d)
+# python research/evaluations/rtm_carry_online_budget_cause.py "$QWEN_08" "$folder"
+# for f in "$folder"/*.npz
+# do
+#   cmp "$f" "research/results/$(basename "$f")"
+# done
+check_result online_budget_cause_score 3372-cause-score
+python research/evaluations/rtm_carry_online_budget_cause_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

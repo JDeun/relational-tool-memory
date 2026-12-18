@@ -86,9 +86,11 @@ def check_axes():
     assert not score.summarize(rows)["conditionPass"]
 
 
-def audit():
+def audit(path=PATH, output=train.output, stages=None, prior=None):
     check_axes()
-    doc = json.loads(PATH.read_text())
+    doc = json.loads(path.read_text())
+    if stages is None:
+        stages = fit.PATH, train.trial.update.PATH
     x = fit.prev.load()
     tables = {(r, t): by_interval(x, r, t) for r in range(2) for t in range(2)}
     with np.load(fit.base.rank.PATH) as f:
@@ -98,14 +100,12 @@ def audit():
     rows = []
     for seed in train.SEEDS:
         record = doc["repeats"][str(seed)]
-        assert data.sha(train.output(seed)) == record["weights"]
-        with np.load(train.output(seed)) as z:
+        assert data.sha(output(seed)) == record["weights"]
+        with np.load(output(seed)) as z:
             seen.add(z["order"].tobytes())
             a = []
-            for stage, path in zip(
-                train.STAGES, (fit.PATH, train.trial.update.PATH), strict=True
-            ):
-                with np.load(path) as original:
+            for stage, source in zip(train.STAGES, stages, strict=True):
+                with np.load(source) as original:
                     validate_readers(z, stage, original["unique"], h)
                     values = np.stack(
                         [z[stage + "_" + name] for name in score.METHODS[:6]]
@@ -160,6 +160,24 @@ def audit():
             and lost[0] <= lost[1]
             and means[:, 0].mean() > means[:, i].mean()
             and (method not in score.FOCUS or wins >= 4)
+        )
+    if prior is not None:
+        assert data.sha(prior) == doc["source"]
+        ref = json.loads(prior.read_text())
+        old = ref["average"]["rows"]
+        wins = sum(avg[k][0] > v[0] for k, v in old.items() if k.endswith("/all"))
+        original = np.array(
+            [ref["repeats"][str(seed)]["mean"][0] for seed in train.SEEDS]
+        )
+        orders = int((means[:, 0] > original).sum())
+        assert orders == doc["overPriorOrders"] and wins == doc["overPriorConditions"]
+        passed = (
+            passed
+            and orders >= 4
+            and wins >= 5
+            and means[:, 0].mean() > original.mean()
+            and sum(v[0] < 0 for k, v in avg.items() if not k.endswith("/all"))
+            <= sum(v[0] < 0 for k, v in old.items() if not k.endswith("/all"))
         )
     assert bool(passed) == doc["pass"]
     print(
