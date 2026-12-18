@@ -294,6 +294,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [같은 제약을 적용한 방식끼리 비교](../research/results/rtm-autoresearch-1819-project-compare.json)하면 내부 방식이 직접 내적을 앞선 곳은 다섯 곳, q를 앞선 곳은 세 곳, 자기 행렬의 이계 근사를 앞선 곳은 한 곳이었다. 두 가능한 응답을 모두 계산하는 추가 비용이 들고, 이미 열어 본 자료에서 얻은 결과다. 평균을 유지하는 제약만으로도 설명되는 개선을 내부 기억의 고유 효과로 해석하기 어렵다.
 
+## 비슷한 과거 사례의 실제 결과를 기억하면 좋아질까
+
+[훈련 이력에서 비슷한 사건 일곱 건을 검색](../research/results/rtm-autoresearch-1820-analog.npz)했다. 이미 연 세 자료에서 10% 확률로 응답이 뒤집히고 출처가 맞는 경우를 비교했다. [거리로 가중한 직접 계산](../research/results/rtm-autoresearch-1821-analog.json)은 한 건만 쓰는 방식에 여섯 조건 중 네 곳에서 앞섰지만 일곱 건에 똑같은 가중치를 주면 두 곳에서만 앞섰다.
+
+[같은 일곱 건을 내부 어텐션에 쓴 판독](../research/results/rtm-autoresearch-1822-writes.npz)은 [과거 정답을 가린 대조](../research/results/rtm-autoresearch-1823-writes.json)를 여섯 곳 중 다섯 곳에서 앞섰다. 최대 이득은 Brier .000020 미만이었다. q를 이긴 네 곳을 포함해 q와 비교한 여섯 구간 모두 0을 포함했다. 같은 입력과 192개 가중치를 쓴 직접 내적이나 모델 연결을 섞은 대조보다 좋은 곳은 각각 한 곳이었다. [판독 시간](../research/results/rtm-autoresearch-1822-times.json)은 내부 2.607초, 연결 순열 2.729초, 직접 내적 0.00321초였다. 이 방식은 채택하지 않는다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -415,6 +421,11 @@ python research/evaluations/rtm_trust_receipt_project_score.py bd7e5f0c98bae25ef
 cmp "$work/1818-projection.json" research/results/rtm-autoresearch-1818-projection.json
 python research/evaluations/rtm_trust_receipt_project_compare.py > "$work/1819-project-compare.json"
 cmp "$work/1819-project-compare.json" research/results/rtm-autoresearch-1819-project-compare.json
+python research/evaluations/rtm_trust_analog_memory.py
+python research/evaluations/rtm_trust_analog_score.py 17ebab619291342252c40bec3271835df10ee3e6747df836398025f6ed33d5b9 > "$work/1821-analog.json"
+cmp "$work/1821-analog.json" research/results/rtm-autoresearch-1821-analog.json
+python research/evaluations/rtm_trust_analog_assess.py 1982c884f29b78d51c31056c2af2cb27b4b627e876a469c8ba14e7409a132913 > "$work/1823-writes.json"
+cmp "$work/1823-writes.json" research/results/rtm-autoresearch-1823-writes.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -457,5 +468,6 @@ python research/evaluations/rtm_trust_receipt_objective.py "$MODEL"
 python research/evaluations/rtm_trust_receipt_holdout.py "$work/receipt" --replay
 python research/evaluations/rtm_trust_receipt_frozen.py "$MODEL"
 python research/evaluations/rtm_trust_receipt_preserve.py "$MODEL"
+python research/evaluations/rtm_trust_analog_fit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
