@@ -566,6 +566,24 @@ python research/evaluations/rtm_carry_online_current_alarm_rule_fit.py "$QWEN_08
 
 [개발 이력에서 확인 시점을 고정한 비교](experience-trust-followup.md#r23792381-확인-시점을-고정하고-과거-기록을-고른-결과)에서 Qwen 경보가 울릴 때 수신 당시의 오류 확률보다 이후 관측까지 반영한 확률을 쓰면 전체 Brier가 0.000017, 복귀 구간은 0.000045 줄었다. 하지만 최신 기록을 확인하는 대조보다 복귀 오차가 컸다. 넷째에서만 조회하면 내부 보정을 더한 방식이 갱신한 확률만 쓸 때보다 전체 오차를 0.000015 줄였고 복귀 평균은 나빠졌다. 두 일정 모두 채택 기준에 미달했다. 이 두 부분 결과에 대한 [별도의 독립 반증 시험](experience-trust-followup.md#r23822397-이전-기록-선택의-독립-반증-시험)을 등록했다.
 
+## 확인할 과거 기록을 고른 독립 시험
+
+[새 요청 16,384건에서](experience-trust-followup.md#r23962399-지난-기록-선택의-독립-시험-결과) 넷째에 원본을 한 번 확인할 때 갱신한 오류 확률에 내부 보정을 더했다. 전체 Brier가 통상 일정에서 0.00003554 낮아지고 변화 시점이 달라지면 0.00000838 높아졌다. 두 경우 모두 95% 구간이 0을 포함했다. Qwen 경보가 정한 시점에서도 갱신한 확률이 수신 때의 확률보다 두 환경에서 모두 앞서지 못했다. 내부 판독과 같은 쓰기의 쌍선형 근사 사이에도 일관된 우위가 없었다. 이 실험은 기록 선택의 효과를 비교했다. 원본 확인 자체의 이득이나 모든 내부 기억의 효용에 대한 결론으로 확대할 수 없다.
+
+[시험 등록](experience-trust-followup.md#r23822397-이전-기록-선택의-독립-반증-시험) · [쌍선형 비교 등록](experience-trust-followup.md#r23982399-같은-쓰기-가중치의-쌍선형-근사와-독립-비교-등록) · [정답 전 예측 공개](https://github.com/JDeun/relational-tool-memory/commit/ecf07b7f7da8ca186ac6485c60fc42194cc89e09) · [채점과 독립 검산](experience-trust-followup.md#r23962399-지난-기록-선택의-독립-시험-결과)
+
+보관된 관측, 네 번째까지의 내부 판독, 고정한 예측, 서명 응답으로 재현한다. 아래 채점은 새 요청을 보내지 않는다. 공개 커밋의 파일 대조에는 해당 커밋을 포함하는 Git 이력이 필요하다. 독립 시험용 입력과 판독을 다시 계산하려면 별도 복제본에서 R2390을 보존하고 R2391·R2392·R2394의 출력 경로를 비워 다음을 실행한다. 실행 시간은 환경에 따라 변하므로 공개 해시 검산은 원래 파일을 둔 복제본에서 한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+d=research/evaluations/rtm_carry_online_current_recall
+python "${d}_inputs.py"
+python "${d}_read.py" "$QWEN_08" 0b4e74df177bbb2fb9477aad03d8b749a0fa8904b848718d78b41f990e1ba895
+python "${d}_frozen.py" 348df09e22ee51bb8f6777f99c62f205228ba9395a0f39e4612489835f5c0013
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -931,6 +949,8 @@ python research/evaluations/rtm_carry_online_current_alarm_rule.py
 check_result online_current_alarm_rule_score 2375-rule 70489ee69a085543a1b9f14728fb1ec8796f19fb63e2fd7f43cbd57067473f3d 493a37d2033e2074dc6e7f9c00f332575d3ecedd8a0338c110dd1af51bee43b3
 python research/evaluations/rtm_carry_online_current_recall.py
 check_result online_current_recall_score 2381-recall
+check_result online_current_recall_trial 2397-recall
+python research/evaluations/rtm_carry_online_current_recall_audit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
