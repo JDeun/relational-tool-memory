@@ -219,6 +219,14 @@ R2012 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_re
 
 학습과 예측은 `python research/evaluations/rtm_carry_delivery_reliability_teacher.py "$MODEL"`로 재현한다.
 
+## 같은 기록을 다시 쓸 때 처음 내린 판단도 유지해야 할까
+
+[두 정책을 따로 학습한 개발 실험](../research/results/rtm-autoresearch-2022-reliability-retention.json)에서는 세 집합 모두 다시 판단한 쪽의 평균 오차가 작았다. 전체 차이는 0.00000022였고 95% 구간에는 0이 포함됐다. [가중치를 같게 두고 최초 판단만 다시 사용](../research/results/rtm-autoresearch-2023-reliability-reuse.json)해도 추가 확인 이후에는 평균 오차가 조금 커졌지만 역시 불확실했다.
+
+[정답을 보고 두 정책, 최초 판단 재사용과 보정 생략 중 고르는 경우](../research/results/rtm-autoresearch-2024-reliability-router.json)에도 개선 폭은 집합별로 최대 약 0.0000021이었다. 현재 예측을 조합하는 것만으로는 0.0005에 도달할 수 없다. 신뢰도 조정의 방향과 크기를 바꾼 방법은 이 한계에 포함되지 않는다.
+
+두 후보의 학습과 예측은 `python research/evaluations/rtm_carry_delivery_reliability_retention.py "$MODEL"`로 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -418,6 +426,10 @@ check_result delivery_reliability_trial 2015-reliability-trial fe4eb1e89d4481241
 check_result delivery_reliability_range 2016-reliability-range 78079bd7ebdfa632a9f65f3cf962a1223c773fe271aa757538cf4dd843d38e97
 check_result delivery_reliability_teacher_trial 2018-reliability-teacher-trial 136ac3c9458f80751d188bf9f8e2ae0a7f2d316fae28562158edad7da5795f91
 check_result delivery_reliability_consistency 2019-reliability-consistency ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f
+check_result delivery_reliability_retention_trial 2022-reliability-retention d849067d6ba7a25c2bca4f42d7e031c584f74fd650447f48dce260168fd8f5e7 76191c00d876314c0466369c6852b1475f8755b9e385cfff2b04dac7b1e81526
+check_result delivery_reliability_reuse 2023-reliability-reuse 8cd6d54c7905ea9caf2552b8398871e9d3cc2363aef0fe8d86b88f12a5a3c663
+check_result delivery_reliability_router 2024-reliability-router 8cd6d54c7905ea9caf2552b8398871e9d3cc2363aef0fe8d86b88f12a5a3c663
+python research/evaluations/rtm_carry_delivery_reliability_regression.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
