@@ -9657,3 +9657,11 @@ R1957은 두 입력에서 위 평균을 뺀 뒤 R1940의 내부 및 다섯 학�
 [서명 관측](../research/results/rtm-autoresearch-1950-observations.json.gz) · [검증](../research/evaluations/rtm_carry_delivery_timing_panel.py). 이전 209,152개 요청과 식별자가 겹치지 않는 새 요청 16,384건을 수집했다. 확인 2,048개 중 기본 위치는 612개, 두 대체 위치는 각각 719개와 717개였다. 오프라인으로 다시 계산한 여덟 개 영역의 식별자와 전체 해시가 모두 일치했다. SHA-256 `79f44b0d3d763d00c27cd9368d6233daea32133e0e75899e99e7faf175ebec37`. 연구 검사 1,286개와 기본 검사 125개가 통과했다. 새 도메인 원본을 만든 명령은 `rtm_carry_delivery_timing_domains.py`와 `rtm_carry_delivery_timing_panel.py`에 같은 빈 작업 폴더를 `--folder`로 주는 방식이다. 저장 자료 재검증은 `python research/evaluations/rtm_carry_delivery_timing_panel.py`를 사용한다.
 
 R1951 첫 실행은 고정 시점과의 대조 코드에서 존재하지 않는 모듈 속성 `data.review`를 참조해 실패했다. `study.review`를 사용하도록 참조만 고쳤다. 목표 응답은 요청하지 않았으며 관측 자료와 평가 기준은 유지했다.
+
+### R1951 독립 시점 시험의 수신 접두와 직접 예측
+
+[접두 자료](../research/results/rtm-autoresearch-1951-prefix.npz)의 SHA-256은 `81d92b30715e0da2978cddaa31fed7d16ecb9424ed5a6acf801f4d8aee818ce2`이다. 513,920개 상태의 관측 로그 우도와 예측을 저장하고 전달 모형별 혼합과 원본 한 건의 조건부 예측을 재구성했다. 조건부 예측의 해시는 `241e2665323e429d35181df79785bba41d0b1b335c91d96ce3c34a3539a5d9d8`이다. 매 이력에서 네 번째 고정 시점의 전 경로가 기존 네 위치 판독과 일치했다. R1930의 14개 방식 예측 해시는 `c6d660f6888ebc87fa0d60392652084a314c36b695a352368cdf114a201c238f`다. 재현은 `python research/evaluations/rtm_carry_delivery_timing_features.py 79f44b0d3d763d00c27cd9368d6233daea32133e0e75899e99e7faf175ebec37`를 사용한다.
+
+### R1956 훈련 자료에서 두 위치의 평균 고정
+
+[평균 산출](../research/evaluations/rtm_carry_delivery_center.py) · [자료](../research/results/rtm-autoresearch-1956-center.npz) · [적용](../research/evaluations/rtm_carry_delivery_center_policy.py) · [검사](../research/evaluations/rtm_carry_delivery_center_checks.py) · [채점](../research/evaluations/rtm_carry_delivery_center_score.py). SHA-256은 `9dc3bf9a1949c95e6504bcc26cd6c9f3264c1b8e50fe5581610e6e93ecf3ef64`이다. 경로 256개 전개와 접두 질량 합산의 두 계산이 일치했다. 특정 경로에 확률 1을 둔 검사와 쓰기 전 한 번씩만 평균을 빼는 검사도 통과했다. 원래 정지 점수는 바꾸지 않았다. 이 실험은 R1933의 훈련 부분에서만 평균을 추정했다.
