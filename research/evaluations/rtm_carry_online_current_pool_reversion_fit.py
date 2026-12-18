@@ -57,8 +57,11 @@ def learn(reader, data, refs, k, fixed):
     rows, x, f, delta, y, _ = data
     weight = torch.from_numpy(train.W)
     if k in FIT:
-        w = joint.initialize(k)[0]
+        w, init = joint.initialize(k)
         t = x.new_zeros((4, 20))
+        # The second write (or MLP output) starts at zero. Both factors
+        # zero at once would suppress the gradient through their product.
+        t[:, :14] = init[1:]
         params = [w, t]
     else:
         w = x.new_empty(0)
@@ -84,7 +87,11 @@ def learn(reader, data, refs, k, fixed):
         opt.step()
         losses.append(loss.item())
     if k in FIT:
-        assert (w.detach() - joint.initialize(k)[0]).abs().max() > 0
+        diff = (w.detach() - joint.initialize(k)[0]).abs()
+        if k in joint.WIDTH:
+            assert diff[17 * joint.WIDTH[k] : -4].max() > 0
+        else:
+            assert (diff.amax(dim=(1, 2)) > 0).all()
     return w.detach(), t.detach(), np.asarray(losses)
 
 
