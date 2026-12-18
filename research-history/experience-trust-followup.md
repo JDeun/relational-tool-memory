@@ -17458,3 +17458,45 @@ a를 새 반영률로 두고 기본값 0.8에서 0.8 + λ(a − 0.8)로 이동�
 [등록](https://github.com/JDeun/relational-tool-memory/commit/a3f25809) · [검산과 채점](../research/evaluations/rtm_carry_online_budget_deviation_scale.py)
 
 기본 예측을 D = Ab + 0.8(Bb − Ab), 이동량을 z = (a − 0.8)(Bb − Ab)로 두었다. 정답 y에 대해 C는 첫 확인 대비 D의 Brier 감소량, B는 2(y − D)z의 평균, A는 z²의 평균이다. 각 방법에서 먼저 학습 순서별로 제곱한 뒤 평균한다. `python research/evaluations/rtm_carry_online_budget_deviation_scale.py --check`로 R3608의 원래 예측을 사용해 세 배율의 직접 계산과 두 끝점의 기존 보고서를 확인했다. 최대 차이는 2.00×10⁻¹⁶ 미만이었다. 수치가 0에 가까운 경우 이 오차 범위를 감안한다.
+
+### R3700 두 번째 쓰기의 기준을 학습 평균으로 고정한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/bd3a77e8) · [결과](../research/results/rtm-autoresearch-3700-deviation-score.json) · [학습 코드](../research/evaluations/rtm_carry_online_budget_deviation.py) · [채점](../research/evaluations/rtm_carry_online_budget_deviation_score.py)
+
+[순서 331301](../research/results/rtm-autoresearch-3682-deviation.npz) · [시간](../research/results/rtm-autoresearch-3682-deviation.json)
+
+[순서 331302](../research/results/rtm-autoresearch-3683-deviation.npz) · [시간](../research/results/rtm-autoresearch-3683-deviation.json)
+
+[순서 331303](../research/results/rtm-autoresearch-3684-deviation.npz) · [시간](../research/results/rtm-autoresearch-3684-deviation.json)
+
+[순서 331304](../research/results/rtm-autoresearch-3685-deviation.npz) · [시간](../research/results/rtm-autoresearch-3685-deviation.json)
+
+[순서 331305](../research/results/rtm-autoresearch-3686-deviation.npz) · [시간](../research/results/rtm-autoresearch-3686-deviation.json)
+
+첫 확인만 쓸 때보다 Brier가 얼마나 줄었는지 10⁶배로 표시했다. 양수면 오차가 줄었다. 네 조건과 다섯 학습 순서에 같은 비중을 줬다.
+
+| 시험 | R3608 내부 | 새 내부 | 직접 학습 | 쌍선형 | 작은 신경망 | 관계 제거 | 새 내부가 R3608보다 나은 조건 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 45.4883 | 44.9919 | 43.2409 | 42.7526 | 45.5435 | 44.6121 | 1/4 |
+| R3246 | 36.6529 | 31.3881 | 31.8477 | 32.8195 | 36.0018 | 33.9697 | 0/4 |
+| R3456 | −9.4306 | −5.4677 | −5.0923 | −5.4750 | −11.4950 | −5.4752 | 4/4 |
+
+예상대로 R3456에서 개선됐으나 R3608 대비 5/12로 등록한 8/12에 못 미쳤다. R3456에서 이력 77을 가상 제외해도 새 내부 13.5968은 직접 학습 14.9449에 뒤졌다. 전체 자료에서 같은 입력의 직접 학습 대비 6/12, 관계 제거 대비 4/12, 한 좌표 가림 대비 8/12, 공통 배율 대비 7/12에서 평균이 높았다. 첫 확인보다 손해를 본 보호 구간 수는 각각 6, 3, 9개로 유지됐다. 동시 하한은 60개 모두 양수가 아니었다. 후보를 채택하지 않았다.
+
+6,971개 고유 입력에 같은 가중치를 주면 새 내부의 평균 반영률은 학습 순서별로 84.91%, 73.06%, 61.48%, 82.41%, 74.09%였다. 이는 실제 요청별 가중 평균과 다르다. 일반 문장 여섯 개의 전후 로짓은 다섯 번 모두 같았고, 평균 입력에서 검산한 오차는 1.78×10⁻¹⁴ 미만이었다. 두 채점 파일이 일치했고 재계산한 쌍별 차이와 보고 평균의 최대 차이는 1.64×10⁻¹⁹ 미만이었다.
+
+다섯 순서에서 학습 시간의 합은 내부 207.92초, 직접 학습 1.52초였다. 판독은 내부 21.17초, 관계 제거 23.88초, 직접 학습 0.014초였다. 공통 계산과 모델 초기화가 빠졌으며 R3682의 메모리 경합과 대기가 있어 독립적인 속도 시험으로 해석하지 않는다. 같은 수의 관측과 두 쓰기를 사용했으나 실제 계산 비용은 같지 않다.
+
+### R3712 두 번째 쓰기의 변화폭을 다른 시험에서 정한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/a3f25809) · [계수와 방법별 결과](../research/results/rtm-autoresearch-3712-deviation-scale.json)
+
+λ는 반영률 자체가 아니라 기본 반영률 0.8에서 벗어나는 정도에 곱하는 비율이다. 아래에서 이득과 B는 10⁶배로 표시했다. 사후 최적값은 방향과 크기의 진단에만 썼다. 다른 두 시험에서 정한 λ를 사용한 내부와 직접 학습의 이득을 마지막 두 열에 표시했다. 직접 학습은 자체 λ를 사용한다.
+
+| 시험 | 내부 B | 내부 사후 최적 λ | 다른 두 시험의 내부 λ | 기본값 이득 | 내부 이득 | 직접 학습 이득 |
+|---|---:|---:|---:|---:|---:|---:|
+| R3086 | 1.6757 | 0.6466 | 0 | 44.6121 | 44.6121 | 44.7037 |
+| R3246 | −1.5601 | 0 | 0.5818 | 33.9697 | 32.7163 | 33.5183 |
+| R3456 | 1.0795 | 0.5035 | 0.0249 | −5.4752 | −5.4489 | −5.4243 |
+
+세 시험 모두 내부의 학습된 변화폭이 직접 학습에 뒤졌다. R3246은 B가 음수이고 A는 양수이므로 0 < λ ≤ 1에서 Bλ − Aλ²가 항상 음수다. 이 결과는 같은 가중치와 기본값에서 하나의 공통 배율을 쓸 때에 한정된다. R3456은 정답을 알고 최적으로 줄여도 −5.2034로 첫 확인보다 손해였다. 보호 구간 손해는 각각 4, 3, 9개였다. 최대 검산 오차는 2.00×10⁻¹⁶ 미만이고 두 채점 파일이 일치했다. 예측대로 이 후보도 채택하지 않았다.

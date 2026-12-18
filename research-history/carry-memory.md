@@ -1502,6 +1502,12 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [R3608](../research/results/rtm-autoresearch-3608-component-score.json)에서 원인 확률을 바꿀 때의 손익을 직접 학습했다. 기존 전체 조절과 기존 원인 조절에 비해 각각 6/12 조건에서 개선됐다. 새 입력을 가려도 시험별 평균 변화는 Brier 단위로 3×10⁻⁹ 미만이었다. 48개 비교에서 양수인 동시 하한은 없었고 직접 계산보다 비용이 컸다. 이 결과에는 개발용으로 다시 본 세 시험만 들어 있다.
 
+## 평소와 다른 근거에만 반응하도록 학습하면
+
+[R3700의 두 번째 쓰기 변경](../research/results/rtm-autoresearch-3700-deviation-score.json)에서 첫 쓰기와 모델은 유지했다. 새 근거에서 학습 자료의 평균을 빼고 평소와 똑같을 때는 원인 확률의 변화를 80% 반영하게 했다. 반영률이 50% 미만인 입력이 많아졌지만, 이전 내부 방식보다 평균 오차가 작은 조건은 5/12였다. R3456에서는 4개 조건 모두 개선된 반면 R3246에서는 모두 악화됐다. 같은 입력의 직접 학습보다 나은 조건은 6/12, 관계 쓰기를 껐을 때보다 나은 조건은 4/12였다. 60개 비교에서 양의 동시 하한은 없었다. 세 시험을 다시 활용한 개발 결과다.
+
+[반영률의 변화폭을 줄이는 실험](../research/results/rtm-autoresearch-3712-deviation-scale.json)으로 원인을 구분했다. R3086과 R3456에서는 변화폭을 원래의 약 65%, 50%로 줄일 때 사후 평균 오차가 가장 작았다. 반면 R3246에서는 기본값에서 조금이라도 움직이면 더 나빠졌다. 다른 두 시험으로 정한 변화폭은 어느 시험에서도 채택 기준을 통과하지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2247,6 +2253,10 @@ check_result online_budget_calibration 3582-calibration
 check_result online_budget_calibration_score 3588-calibration-score
 check_result online_budget_component_score 3608-component-score
 python research/evaluations/rtm_carry_online_budget_replication_predict.py
+python research/evaluations/rtm_carry_online_budget_deviation_score.py --check
+check_result online_budget_deviation_score 3700-deviation-score
+python research/evaluations/rtm_carry_online_budget_deviation_scale.py --check
+check_result online_budget_deviation_scale 3712-deviation-scale
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
