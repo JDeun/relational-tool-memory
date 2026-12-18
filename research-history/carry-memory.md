@@ -1254,6 +1254,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 기존 다섯 시험에서 두 번째 확인으로 현재 예측의 분산을 가장 많이 줄일 기록을 골랐다. 한 번만 확인할 때보다 다섯 시험 각각의 네 조건에서 평균 오차가 작았다. 같은 이력을 공유하는 16개 비교를 함께 보정하면 통상 환경 두 조건에서만 한 번 대비 이득이 뚜렷했다. 두 번 확인할 때 가장 최근 기록을 고르는 방법은 네 조건 모두에서 평균 오차가 더 작았다. 두 선택법의 차이는 불확실하다. 확인이 추가로 주는 정보와 내부 기억의 성능을 구분해야 한다.
 
+## 첫 확인용 RTM으로 두 번째 기록까지 잘 고를 수 있나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/aa769ab5) · [결과](../research/results/rtm-autoresearch-3186-second-transfer.json) · [계산 시간](../research/results/rtm-autoresearch-3182-second-rank.json)
+
+첫 확인 대상을 고르도록 학습한 Qwen 0.8B 내부 판독을 두 번째 확인에 적용했다. 오류 확률만 쓸 때와 30~39%의 선택이 달랐다. 다섯 시험을 묶은 네 조건과 별도 R3086의 네 조건에서 최근 기록을 확인할 때의 평균 오차가 모두 더 작았다. 32개 비교에서 내부 판독 우위를 확인한 경우는 없었다. 기존 이력을 재사용한 이 결과로 첫 확인 방식이나 RTM 전체의 실패를 판정할 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1863,6 +1869,11 @@ check_result online_current_second_score 3170-second-score d2d286bc14017777571b1
 python research/evaluations/rtm_carry_online_current_second_archive.py 2397 2465 2550 2654 2739
 check_result online_current_second_replication 3178-second-replication 62d66075edd08cdd7eba6fed753690930aab79ddd60ca21abd7b8b53b7758e87 fcb24d626ad1dd2dc3a8b9c68c36e79c6afae736498e8bf7657bf3e75f685162 10940ec64b88adf6e7f3821bfd3b7c4851dff9d842cc0a8672a747c0ec17d5ab d8d45c67acde8b21b0f0e4b8dde8463d0feba393b98b60d7318e157109db3acc b0ed716ce423680536cdb50ce5a9f7f56efef7a2bbbfa266f5cd8a9d4beacc31 6164a910a2ba1c50d36fc500e70938742f6aa992ab9cac3797df4f07eb89846b
 python research/evaluations/rtm_carry_online_current_second_replication_checks.py
+python research/evaluations/rtm_carry_online_current_second_receipt.py 2397 2465 2550 2654 2739 3086
+# Qwen 0.8B로 내부 점수까지 다시 만들 때만 다음 줄을 실행한다.
+# python research/evaluations/rtm_carry_online_current_second_rank.py "$QWEN_08"
+check_result online_current_second_transfer 3186-second-transfer 0007c352f3c08abd864dac87957343faf6df8e8cb5977b4a2a3aee86af2cbc70
+python research/evaluations/rtm_carry_online_current_second_transfer_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
