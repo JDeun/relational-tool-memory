@@ -12463,3 +12463,9 @@ R2365–2366은 이 부호를 보존한 투영으로 R2345와 같은 Qwen 0.8B�
 [계산](../research/evaluations/rtm_carry_online_current_alarm_direction.py) · [경계 검사](../research/evaluations/rtm_carry_online_current_alarm_direction_checks.py) · [판독 가중치](../research/results/rtm-autoresearch-2364-direction.npz). 원본을 확인해 전달 오류가 드러날 때 더 유력해지는 가설에 양수, 덜 유력해지는 가설에 음수를 준다. 관측된 전달과 원본이 다를 사건을 E로 두었다. 각 성분은 E와 가설 지표의 공분산을 E의 표준편차로 나눈 값과 같다. 조건부 확률의 합이 양쪽 모두 1이므로 성분 합은 0이다. 두 확률 벡터의 차이의 절댓값 합은 최대 2이고 √(e(1−e))는 최대 1/2이므로 투영 계수의 절댓값 합은 1 이하이다. e가 0이나 1이면 영향은 0이다.
 
 훈련 3,456개와 개발 10,368개에서 성분 합의 최대 절대 오차는 1.69e−16 미만, R2343 확인 가치와 제곱값 차이는 5.56e−17 미만, 공분산 경로와의 차이는 1.12e−16 미만이었다. 절댓값 합은 각각 최대 0.889와 0.846 미만이었다. 정상과 오류를 맞바꾸면 부호만 바뀌었다. 두 결과가 원인을 완전히 구분하는 예, 확정되거나 정보가 없는 결과, 네 점수에 같은 값을 더하는 경우와 잘못된 질량 검사 네 개를 통과했다.
+
+### R2365–2366 방향을 반영한 내부 학습 고정
+
+[학습](../research/evaluations/rtm_carry_online_current_alarm_signed.py) · [공통 훈련](../research/evaluations/rtm_carry_online_current_alarm_causes.py) · [가중치와 판독](../research/results/rtm-autoresearch-2366-signed.npz) · [시간](../research/results/rtm-autoresearch-2366-signed.json) · [채점 코드](../research/evaluations/rtm_carry_online_current_alarm_signed_score.py). 부호를 쓰는 경로에서만 비음수 조건을 합 0 조건으로 바꾸고, 두 경로에서 절댓값 합이 1 이하인지 확인한다. R2345와 같은 훈련 순서·초기화·갱신 수를 썼다. 두 내부 학습에서 전체 계산과 캐시 판독의 차이는 최대 1.03e−11 미만이었다. 쓰기 제거와 재실행이 정확했고, 일반 문구 여섯 개의 로짓은 변하지 않았다.
+
+맥 CPU에서 준비 29.16초, 내부 훈련 9.60초, 순환 내부 훈련 9.63초였다. 개발 입력 10,368개에서 내부 판독은 4.60초, 자체 쌍선형 근사는 0.0036초였다. 준비에 포함된 혼합 미분을 재사용한 측정이다. 계산량은 서로 다르며 원본 확인 횟수는 같다. 채점 전 가중치와 내부 출력을 SHA-256 `e32b9e0797393a07574f2bb8aea561cb3a6c7cc9a113bbbc4584d09dbc01fb8a`로 고정했다.

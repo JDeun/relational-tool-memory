@@ -85,7 +85,8 @@ def audit(reader, rows, w):
     return checks.numpy()
 
 
-def run(path, *, pooling=None, output=PATH):
+def run(path, *, pooling=None, output=PATH, signed=False):
+    assert not signed or pooling is not None
     assert (
         model.sha(study.INPUT) == study.SOURCE
         and model.sha(study.WEIGHTS) == study.LOCK
@@ -103,7 +104,11 @@ def run(path, *, pooling=None, output=PATH):
         train_pool, read_pool, key = pooling
         for p, shape in [(train_pool, (128, 9, 3, 4)), (read_pool, (384, 9, 3, 4))]:
             assert p.shape == shape and p.isfinite().all()
-            assert p.min() >= 0 and p.sum(-1).max() <= 1 + 1e-12
+            assert p.abs().sum(-1).max() <= 1 + 1e-12
+            if signed:
+                assert p.sum(-1).abs().max() < 1e-12
+            else:
+                assert p.min() >= 0
         read_pool = read_pool.reshape(-1, 4)
     start = perf_counter()
     reader = model.net.Reader(path)
