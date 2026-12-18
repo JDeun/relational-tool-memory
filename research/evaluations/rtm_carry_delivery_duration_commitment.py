@@ -49,6 +49,8 @@ def paths():
             "duration_commitment",
             "duration_trial",
             "duration_trial_checks",
+            "duration_difference",
+            "duration_difference_checks",
         )
     )
     files.update([panel.PATH, source.PATH, frozen.PATH, frozen.TIMES, *frozen.WEIGHTS])
@@ -66,6 +68,12 @@ def load(create=False):
         and panel.digest(sorted(ids)) == raw["ids"]
         and raw["priorCount"] == 225536
     )
+    for item in items:
+        assert len(item["checks"]) == 32 and all(
+            len(row) == 8 for row in item["checks"]
+        )
+        assert np.asarray(item["matched"]).reshape(2, 16).sum(axis=1).tolist() == [8, 8]
+        assert all(len(item["data"]["groups"][str(v)]) == 16 for v in (795, 796))
     if create:
         earlier = panel.archive()
         assert (
@@ -104,6 +112,7 @@ def load(create=False):
         "draws": 50000,
         "seeds": [198301, 198302],
         "secondary": ["contrast_internal", "adaptive"],
+        "objectiveContrast": ["direct", "mlp"],
     }
     if create:
         assert not any(target(v).exists() for v in VERSIONS)
