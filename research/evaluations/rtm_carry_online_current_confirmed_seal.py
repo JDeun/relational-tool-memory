@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import rtm_carry_online_current_boundary_seal as previous
+import rtm_carry_online_current_confirmed_attenuation as secondary
 import rtm_carry_online_current_confirmed_frozen as frozen
 import torch
 
@@ -40,12 +41,18 @@ def files():
         "trial",
         "trial_checks",
         "replay",
+        "audit",
+        "attenuation",
+        "attenuation_score",
+        "attenuation_checks",
     ):
         deps.add(here / f"rtm_carry_online_current_confirmed_{k}.py")
     deps.update(
         [
             panel.PATH,
             previous.SEAL,
+            secondary.PATH,
+            secondary.SOURCE,
             panel.earlier.PATH,
             frozen.data.PATH,
             frozen.evidence.PATH,
@@ -113,6 +120,7 @@ def load(create=False):
         assert set(f.files) == set(doc)
         for k, v in doc.items():
             np.testing.assert_array_equal(f[k], v)
+    secondary.verify(doc)
     deps = sorted(files() | loaded()) if create else paths()
     record = {
         "run": 2896,
@@ -131,6 +139,12 @@ def load(create=False):
         "candidates": list(frozen.CANDIDATES),
         "primary": "160 simultaneous one-sided 95% lower bounds across four models, two schedules, two environments, two metrics and five controls. All 40 bounds positive per model and no mean harm on all 20 safeguards.",
         "controls": list(frozen.CONTROLS),
+        "secondary": {
+            "registration": "6b13637fc3b923dc055b6d4f955d325199835dd2",
+            "scope": "80 separate bounds on same requests, no promotion",
+            "rates": secondary.rates().tolist(),
+            "names": list(secondary.NAMES),
+        },
         "conditional": "Only a confirmed delivery error activates the extra relation read. All other cases use the shared relation-off policy.",
     }
     if create:

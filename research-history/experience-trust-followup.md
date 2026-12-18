@@ -14971,3 +14971,21 @@ R2902의 기존 다섯 시험을 쓴다. 전달 오류를 확인하고 후속 �
 R2898의 새 관측을 이미 수집했지만 정답을 아직 요청하지 않았다. R2907의 다섯 과거 시험에서만 계산한 완화 기준을 R2898과 같은 새 이력에 별도 검증한다. 새로운 독립 표본을 한 번 더 센 것으로 해석하지 않는다. 주 시험의 예측과 160개 비교 및 판정은 변경하지 않는다. 두 후보의 별도 예측과 채점 코드, 입력 해시를 정답 수집 전에 주 시험과 함께 고정한다.
 
 Qwen3.5-0.8B와 직접 결합 및 관계 제거에 공통 λ = 0.11 또는 각 방식에서 R2907의 가능 구간 양 끝의 산술 평균을 쓴다. 오류와 후속 증거를 모두 확인한 경로만 완화한다. 두 완화 후보를 각각 같은 규칙의 직접 결합·관계 제거, 완화 전 내부, 공동 갱신, 미확인과 비교한다. 두 환경과 두 일정, 전체와 출처 일치 복귀에 대해 총 80개 단측 동시 95% 하한을 R2898과 같은 재표집으로 구한다. 후보마다 40개 하한이 모두 양수이고 20개 보호 조건에 평균 손해가 없어야 보조 기준을 통과한다. 분산 0이나 빈 구간은 판정 보류다. 두 후보 모두 시점 이동 넷째의 고장 중 완화 전보다 평균 오차가 낮아지지만 두 후보 중 적어도 하나는 보호 조건을 전부 만족하지 못할 것으로 예상한다.
+
+### R2896·R2909 정답 요청 전 고정한 입력과 예측
+
+새 요청 ID 16,384개는 과거 422,144개와 겹치지 않았다. [로컬 관측](../research/results/rtm-autoresearch-2887-observations.json.gz) · [입력](../research/results/rtm-autoresearch-2888-pool-inputs.npz) · [증거](../research/results/rtm-autoresearch-2889-evidence.npz) · [세 백본에 보낸 입력](../research/results/rtm-autoresearch-2889-transfer-input.npz)
+
+원본과 다른 기록에 대해 중복을 제거한 실제 증거 및 중립 증거의 입력은 총 4,108개였다. GB10의 격리된 CPU 실행에 쓴 파일에는 두 쓰기의 특징과 가중치, 원본 식별 해시만 포함했다. 모델별 판독은 [Qwen 0.8B](../research/results/rtm-autoresearch-2890-response-08.npz), [Qwen 2B](../research/results/rtm-autoresearch-2891-response-2b.npz), [OLMo](../research/results/rtm-autoresearch-2892-response-olmo.npz), [Gemma](../research/results/rtm-autoresearch-2893-response-gemma.npz)에 보존한다. 동일한 경보의 관측과 확인 일정을 공유한다.
+
+[주 예측](../research/results/rtm-autoresearch-2895-confirmed-frozen.npz)과 [보조 예측](../research/results/rtm-autoresearch-2909-attenuation.npz)을 별도 저장한다. [보조 구현](../research/evaluations/rtm_carry_online_current_confirmed_attenuation.py) · [보조 채점](../research/evaluations/rtm_carry_online_current_confirmed_attenuation_score.py) · [보조 검사](../research/evaluations/rtm_carry_online_current_confirmed_attenuation_checks.py) · [공통 검산](../research/evaluations/rtm_carry_online_current_confirmed_audit.py) · [파일별 SHA-256과 두 사전 등록 커밋](../research/results/rtm-autoresearch-2896-confirmed-commitment.json)
+
+저장된 모델 판독을 재사용할 때 아래 순서로 예측을 다시 만든다. 기존 결과는 보존하고 새 출력 경로가 비어 있는 별도 복사본을 사용한다. 정답을 새로 요청할 필요 없이 서명된 자료로 채점할 수 있다.
+
+```sh
+r=research/evaluations/rtm_carry_online_current_confirmed
+python ${r}_replay.py a969aacd4dab690970809235c12bd3b524926c487510e04b46e568e520bb9db1 0876bac54666a849e9b179aab0edfabe4b0b39c05206ebe7f26015758a7ca051 be3d86187f6f9a0dbaa2cbc7c45fe8f910b9acb660cbbd03b90de972d9e55143
+python ${r}_frozen.py 3faa2c62521e828fcd2dcdf6d00ecaca313ef1dcd95491cbcd1d66c522911b87 c1e4ef351fb33386b25ffd310632c29f6bc506debadc486048e9cc1cd6e04cbb c287475a5cbf333463a3250e9d5a715a77e310912b8a23bd635111505ec8d336 9bfdedbeabff9dcc056bb694f050d1722264e7f48dd40fe67de5787a1efbf990
+python ${r}_attenuation.py
+python ${r}_seal.py
+```
