@@ -9095,3 +9095,9 @@ R1883은 같은 후속 15,746건에서 18개 기존 방식과 네 학습 대조�
 ### R1881 어텐션 훈련용 네 영역의 이력 고정
 
 [이력 추출](../research/evaluations/rtm_carry_probe_temporal_data.py) · [분포 원본](../research/results/rtm-autoresearch-1881-temporal-data.npz). SHA-256 `bd5830fac9d058d2171f6ab5e8f605465f125b4bbe55341ef92a843ddaca1968`. 803·806·820·825의 각 32개 훈련 이력에서 기존 확인 위치를 유지하고 1% 가정의 관측 전후 예측이 R1111과 10⁻¹⁰ 이내로 일치했다. 5% 가정에서 원본과 반전 가능성의 합, 가린 분포 복원이 10⁻¹¹ 이내로 맞았다. 검사 다음부터 다음 검사 직전까지의 요청은 5,273건이다. 훈련 배열 재생성과 미래 관측 격리 및 전달 순서 교환 검산을 마쳤다.
+
+### R1882 두 시점의 내부 쓰기와 학습 대조 예측 고정
+
+[모델과 훈련](../research/evaluations/rtm_carry_probe_temporal.py) · [가중치와 예측](../research/results/rtm-autoresearch-1882-temporal.npz) · [시간](../research/results/rtm-autoresearch-1882-times.json) · [채점](../research/evaluations/rtm_carry_probe_temporal_score.py). SHA-256 `4edaad708d7b865539561b32be86f8e08181c352dcd0c778b3603091c4319c62`. Qwen3.5-0.8B-Base에서 마지막 확인의 영향과 현재 관계를 각각 experience, relation 위치의 마지막 질의 어텐션 점수에 썼다. 두 위치가 모두 있을 때와 하나씩 뺐을 때 및 모두 뺐을 때의 차이로 상호작용을 계산한다. 마지막 층 이전 계산은 같은 프롬프트라 저장해 재사용했다. 후속 두 전달의 31,492개 입력에서 2,000개 간격으로 고른 16개를 실제 전체 모델로 검산했다. 로짓 차이 최대 1.51×10⁻¹⁴, 도구 예측 차이 최대 1.44×10⁻¹³, 두 위치 중 어느 하나를 제거해도 일반 갱신과의 차이가 2.11×10⁻¹⁵ 이하였다. 복원 차이는 0이었다. 일반 입력 여섯 개 각각 248,320개 로짓에서 쓰기 전후 차이가 없었다.
+
+같은 128개 계수와 64회 학습에서 내부 방식은 학습 16.62초·판독 14.01초, 직접 곱은 .029초·.0068초, 혼합 미분은 .030초·.0094초였다. 최초 로딩과 미분 등 공통 준비에 24.15초가 따로 들었다. 같은 입력과 학습 횟수가 같은 계산 비용을 뜻하지 않는다. 재현 시 [로컬 체크포인트](cause-attention.md)의 MODEL 환경 변수를 설정하고 `python research/evaluations/rtm_carry_probe_temporal.py "$MODEL"`을 실행한다.
