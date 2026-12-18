@@ -11814,3 +11814,9 @@ R2252에서 전체와 출처가 맞는 규칙 복귀 각각에 R2250과 같은 �
 [13개 예측과 확인 시점](../research/results/rtm-autoresearch-2248-explore-frozen.npz) · [고정 목록](../research/results/rtm-autoresearch-2249-commitment.json) · [기여도 계산](../research/evaluations/rtm_carry_online_current_explore_parts.py). 339개 파일을 해시로 묶었다. 목표 정답 수집 전 예측을 다시 계산하여 각 배열이 동일한지 확인했다. 응답 도착 전에는 13개 방식의 예측이 같고, 전달 오류가 드러난 경로에서는 조회하는 12개 방식이 같은 정정을 한다. 일치 확인 이후 입력이 있는 이력은 통상 일정 54개, 시점을 옮긴 일정 42개였다.
 
 고정 목록의 내용 식별자는 `a064fcab97d59fce7008d6e7d652af3f415072c42ad99ae12e50265ce9502929`이다. 이 목록을 포함한 연구 브랜치의 공개 커밋과 각 파일이 일치해야 수집기가 목표 정답을 요청한다.
+
+### R2250 목표 응답 수집과 공개 순서
+
+[사전 공개 커밋](https://github.com/JDeun/relational-tool-memory/commit/ba493b0b6cb51aeaf88be4498976bd3d013adb58)과 고정된 파일을 대조한 뒤, 256개 독립 이력 16,384건의 목표 응답을 수집했다. 서명에는 R2249의 고정 식별자가 연결된다. 이력마다 64건의 응답을 동일 요청의 아홉 전달 경로에 공통으로 적용한다. 관측 파일에서 임시 계산 파일 없이 R2245를 재생했을 때 모든 배열이 공개본과 같았다.
+
+통상 일정은 [R2236](../research/results/rtm-autoresearch-2236-exposure-outcomes.json.gz) · [R2237](../research/results/rtm-autoresearch-2237-exposure-outcomes.json.gz) · [R2238](../research/results/rtm-autoresearch-2238-exposure-outcomes.json.gz) · [R2239](../research/results/rtm-autoresearch-2239-exposure-outcomes.json.gz)에, 변화 시점을 옮긴 일정은 [R2240](../research/results/rtm-autoresearch-2240-exposure-outcomes.json.gz) · [R2241](../research/results/rtm-autoresearch-2241-exposure-outcomes.json.gz) · [R2242](../research/results/rtm-autoresearch-2242-exposure-outcomes.json.gz) · [R2243](../research/results/rtm-autoresearch-2243-exposure-outcomes.json.gz)에 보존한다.
