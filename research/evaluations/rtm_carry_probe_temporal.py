@@ -89,7 +89,7 @@ def predict(b, s):
     return y[..., 1].sum(-1) / y.sum((-2, -1))
 
 
-def fit(reader, kind, inputs, schedule, sample_weight=None):
+def fit(reader, kind, inputs, schedule, sample_weight=None, *, contextual=False):
     x, b, y = inputs
     w = net.initial().requires_grad_()
     optimizer = torch.optim.Adam([w], lr=0.01)
@@ -97,7 +97,11 @@ def fit(reader, kind, inputs, schedule, sample_weight=None):
     for idx in schedule:
         optimizer.zero_grad(set_to_none=True)
         z = write(x[:, idx].reshape(-1, 2, 8), w)
-        score = reader.score(z, kind).reshape(2, -1, 4)
+        if contextual:
+            score = reader.context_score(z, kind, x[:, idx].reshape(-1, 2, 8))
+        else:
+            score = reader.score(z, kind)
+        score = score.reshape(2, -1, 4)
         p = predict(b[:, idx], score)
         losses = (p - y[idx]).square()
         if sample_weight is not None:

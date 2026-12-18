@@ -9213,3 +9213,9 @@ R1896의 예상은 10% 혼합에서 문장만 반대로 읽은 후보보다 규�
 R1895 주 모델의 행렬과 각 요청의 쓰기 값은 그대로 두고 원래 문장·역방향 문장·유지 문장 세 경로만 허용한다. 원래 방향이 유지라면 모두 같은 예측이다. 전달별 실제 정답을 본 뒤 오차가 가장 작은 경로를 고르거나, 두 전달에 같은 경로를 골라 10% 혼합 손실을 최소화한다. 별도로 원래 예측에서 두 대안까지, 정답도 임의로 정할 수 있는 요청별 Brier 차이 상한을 계산한다. 어떤 경로를 섞어도 정답이 0이나 1이면 전달별 최선의 끝점보다 나을 수 없다.
 
 주 예상은 실제 정답에서 전달별 최대 이득도 세 집합 모두 원래 문장 대비 .0005 미만이라는 것이다. 직접 곱과 고정 약화 대비 잔여 차이와 개선·악화 사례를 함께 기록한다. 정답을 쓰는 개발 진단으로 채택하지 않으며, 문장 자체를 새로 만들거나 가중치를 바꾸는 모델에는 상한이 적용되지 않는다.
+
+### R1895 과거 확인을 지지하거나 반박하는 문장을 추가한 예측 고정
+
+[학습 및 판독](../research/evaluations/rtm_carry_probe_context.py) · [검사](../research/evaluations/rtm_carry_probe_context_checks.py) · [예측](../research/results/rtm-autoresearch-1895-context.npz) · [시간](../research/results/rtm-autoresearch-1895-times.json) · [채점](../research/evaluations/rtm_carry_probe_context_score.py) · [상한 계산](../research/evaluations/rtm_carry_probe_context_bound.py) · [상한 검사](../research/evaluations/rtm_carry_probe_context_bound_checks.py). SHA-256 `d929d09fcd8bbbf9ec596f6ba3442f9eda0b9b71077fa4e0c7e79536f47a0372`. 여섯 학습의 행렬과 여덟 판독의 예측, 입력 문장과 선택 범주, 학습 일정과 오차를 보관했다. 문맥 세 종류의 준비에 모델 로딩을 포함해 29.50초, 내부 학습 17.53초와 판독 16.05초, 직접 곱 학습 .050초와 판독 .021초가 걸렸다.
+
+문장별 8건씩 전체 모델 예측과 차이는 최대 4.68×10⁻¹³, 쓰기 제거 후 일반 갱신과 차이는 최대 2.45×10⁻¹⁵였다. 복원과 일반 입력 6건의 로짓 차이는 0이었다. 문장을 반대로 또는 유지로 바꾼 뒤에도 두 쓰기 중 하나를 끄면 보정이 사라졌다. 경계·경로·학습 검사와 임의의 이진 정답·경로를 열거한 상한 검사를 통과했다. 학습 재현은 `python research/evaluations/rtm_carry_probe_context.py "$MODEL"`을 사용한다.
