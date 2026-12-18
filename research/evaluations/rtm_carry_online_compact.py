@@ -27,7 +27,15 @@ def update(old, temp, alt, sensor, normal, positive, altpos):
 
 
 def compact(
-    args, slots, received, verified=None, *, forget=False, buckets=1, assign=None
+    args,
+    slots,
+    received,
+    verified=None,
+    *,
+    forget=False,
+    buckets=1,
+    assign=None,
+    trace=None,
 ):
     first, rule, rows, steps, hazards = args
     checks = dict(zip(steps, range(len(steps)), strict=True))
@@ -68,11 +76,15 @@ def compact(
         altpos = mask[:, 1::2] @ base[:, 1::2].T
         old, temp, hit = update(old, temp, alt, obs.sum(-1), normal, positive, altpos)
         hit += ((wait + fixed) * positive).sum()
+        if trace is not None:
+            trace.observe(t, t in checks, fixed, normal, positive)
         wait *= normal
         fixed *= normal
         total = wait.sum() + fixed.sum() + old.sum()
         if not np.isfinite(total) or total <= 0:
             raise ValueError("impossible observation")
+        if trace is not None:
+            trace.record(t, wait, old, total, hit)
         log += np.log(total)
         out.append((log, hit / total))
         if t + 1 == len(rows):
@@ -81,7 +93,10 @@ def compact(
             v /= total
         recovered = 0.25 * old[:, :, -buckets:].sum((1, 2))
         prior = recovered.sum(-1, keepdims=True) * rule
-        fixed += prior if forget else recovered
+        returning = prior if forget else recovered
+        fixed += returning
+        if trace is not None:
+            trace.recover(returning)
         for x in (old, temp):
             x[:, :, buckets:] = 0.75 * x[:, :, buckets:] + 0.25 * x[:, :, :-buckets]
             x[:, :, :buckets] *= 0.75
