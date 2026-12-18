@@ -352,6 +352,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 - 같은 응답 오류율을 적용한 직접 계산 q보다 전체 도구 오차가 줄어든 곳은 다섯 곳이었다. 여섯 곳 모두 차이의 95% 구간에 0이 포함됐다. 같은 입력을 학습한 직접 곱보다 나은 곳은 세 곳이었다.
 - 실제 규칙 변화에서는 여섯 곳 모두 q보다 도구 오차가 작았다. 검사기가 고장 난 경우에는 다섯 곳에서 더 컸다. 실제 고장일 때 고장 가설에 부여한 확률은 여섯 곳 모두 q보다 낮았다. 이번 후보도 채택하지 않았다.
 
+## 원인을 가르는 판단은 나아졌을까
+
+[두 원인만 남긴 진단](../research/results/rtm-autoresearch-1844-contrast.json)에서는 규칙 변화와 고장이 실제로 일어난 사건에 같은 비중을 줬다. 규칙 변화가 맞을 때와 고장이 맞을 때의 보정량을 따로 계산했다. 두 평균의 중점은 여섯 곳 모두 원인 정답을 추가하기 전보다 작아졌지만 여전히 규칙 변화 쪽으로 기울었다. 여섯 곳 중 다섯 곳은 실제 규칙 변화일 때보다 실제 고장일 때 규칙 변화 쪽으로 더 강하게 보정했다. 이 역방향 차이의 95% 구간이 0을 제외한 곳은 두 곳이다. 두 원인 사이의 조건부 예측 오차가 q보다 작았던 곳은 두 곳이고, 여섯 구간 모두 0과 양립한다. 각 원인에 해당하는 이력은 조건당 6~16개였다. 이 진단은 이미 사용한 개발 자료에서 편향의 방향을 살피는 용도다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -506,6 +510,8 @@ python research/evaluations/rtm_trust_analog_phase.py > "$work/1841-phase.json"
 cmp "$work/1841-phase.json" research/results/rtm-autoresearch-1841-phase.json
 python research/evaluations/rtm_trust_analog_supervise_score.py 2366e02c95001c9c1dfd859f232ecf6a443625d68de0caf7769a61f3020de783 > "$work/1843-supervise.json"
 cmp "$work/1843-supervise.json" research/results/rtm-autoresearch-1843-supervise.json
+python research/evaluations/rtm_trust_analog_contrast.py > "$work/1844-contrast.json"
+cmp "$work/1844-contrast.json" research/results/rtm-autoresearch-1844-contrast.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
