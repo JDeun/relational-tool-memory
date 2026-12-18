@@ -440,6 +440,10 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 아래 재현 명령은 이미 수집한 목표 응답을 사용할 때의 절차다. 직접 판독을 재현하려면 R2244 관측과 R2245 입력을 두고 R2246 출력만 별도 복제본의 빈 경로에 생성한다. R2246을 직접 계산하는 명령은 `python research/evaluations/rtm_carry_online_current_explore_read.py "$QWEN_08" 9752c4536cf5b2b19acde4d9bd30b5be37211b529e611cc451b847d059d0f8e3`다. 판독 시간 파일은 환경에 따라 다르다. R2249의 파일 일치 검사에는 원래 시간 파일을 사용한다.
 
+## 확인을 앞당기면 규칙 복귀에 도움이 될까
+
+[384개 개발 이력에서 확인 순번을 바꾼 결과](experience-trust-followup.md#r22562259-확인할-기회와-확인의-가치-결과), 첫 번째 기록을 항상 확인하면 복귀 시점에 일치 확인을 반영할 수 있는 이력이 48개 중 20개에서 48개로 늘었다. 하지만 두 방식 모두 복귀 구간에서 미확인보다 평균 오차가 높았다. 전체에서는 오류가 의심될 때 확인한 방식이 평균 절반 정도만 조회하고도 첫 번째를 항상 확인하는 방식보다 오차가 낮았다. 이 비교는 직접 계산에서 확인 시점만 바꾼 개발 진단이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -765,6 +769,7 @@ python research/evaluations/rtm_carry_online_current_explore_seal.py
 check_result online_current_explore_trial 2250-exposure
 check_result online_current_explore_parts 2252-parts
 check_result online_current_explore_influence 2255-influence
+check_result online_current_opportunity 2259-opportunity
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
