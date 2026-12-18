@@ -9434,3 +9434,13 @@ R1929의 주 평가 분포는 R1905의 ½ 원본, ¼ 독립 오류, ¼ 지속 �
 R1926은 536,739개 접두 상태를 계산했다. 이력마다 원본·전체 반전·교대 반전의 독립 재생과 비교했다. R1927은 네 번째 확인부터 첫 시기 3,512건, 둘째 시기 3,064건의 대조 결과별 예측을 고정했다. 정책이 확인할 후보를 선택하기 전에는 그 원본을 주지 않는다. 이 단계에서 도구 목표 정답을 요청하지 않았다.
 
 저장 자료에서 `python research/evaluations/rtm_carry_delivery_panel.py`로 검산하고, `python research/evaluations/rtm_carry_delivery_fresh.py "$R1925_SHA256"`으로 두 예측 파일을 재현한다. 원자료를 새로 수집한 절차는 빈 디렉터리에 도메인과 확인 프로그램을 차례로 `--folder` 옵션과 함께 실행한 것이다. 관측 파일이 있으면 확인 프로그램은 저장한 자료만 검증한다.
+
+### R1928 독립 시험의 선택과 채점 절차 고정
+
+[동결한 판독](../research/evaluations/rtm_carry_delivery_frozen.py) · [선택](../research/results/rtm-autoresearch-1928-frozen.npz) · [시간](../research/results/rtm-autoresearch-1928-times.json) · [고정 절차](../research/evaluations/rtm_carry_delivery_commitment.py) · [해시 목록](../research/results/rtm-autoresearch-1928-commitment.json) · [R1929 수집 및 채점](../research/evaluations/rtm_carry_delivery_transfer.py) · [검사](../research/evaluations/rtm_carry_delivery_transfer_checks.py).
+
+R1915와 R1912의 학습을 반복하지 않고 가중치를 그대로 가져왔다. 두 내부 판독에서 전체 모델과 정규화한 동시 효과 차이는 최대 1.90×10⁻¹⁰이었다. 두 입력 각각과 함께 철회한 효과, 복원 오차, 일반 입력 6건의 로짓 변화는 0이었다. 이 검사는 제한된 입력에 대한 회귀 검사다. 데이터 구성과 초기화를 뺀 4,096개 접두 이력의 주 후보 판독은 8.50초, 같은 목적의 직접 곱은 .00647초였다. 같은 관측과 조회 수에 대한 측정이며 전체 서비스 지연을 뜻하지 않는다.
+
+도구 정답 요청 전 고정한 내용의 식별자는 `ab9a17880e54d17c6be2fde8432055c5e78d3908e07545319823d1c571a01c50`이다. 선택 파일의 SHA-256은 `8e37eb15bbed1fde7ecef4fef109b6f7f1fcef39b9f5444a40a950a1ab802aee`다. 연구 검사 1,270개와 기본 검사 125개가 통과했다. 사전 등록한 출처 불일치와 기존 시험의 새 출처를 각각 별도로 보호한다. 구간은 이력 단위로 같은 재표집을 사용하며 각 대조의 구간이다. 관측이 없는 조건은 통과하지 못한다.
+
+판독 재현에는 `python research/evaluations/rtm_carry_delivery_frozen.py "$MODEL" 064b5828e6503e3367efe6d18188e9ab8f33ca06cd34443aef689e60ebfb0e0e`를 사용한다. `python research/evaluations/rtm_carry_delivery_commitment.py`로 고정 내용을 확인한다. 수집 시에는 연구 브랜치와 원격의 일치 및 각 파일의 커밋을 먼저 확인한다.
