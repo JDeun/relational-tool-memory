@@ -30,9 +30,20 @@ def bounds(p, y):
 
 def report(lock):
     predictions, later = trial.load(lock)
+    result = evaluate(predictions, later, "context_", "context_direct")
+    return {
+        "run": 1897,
+        "source": lock,
+        **result,
+        "predictionMet": max(result["gains"]["context_internal"]["free"]["panels"])
+        < 0.0005,
+    }
+
+
+def evaluate(predictions, later, prefix, direct):
     _, _, matched, y, phase, novel = trial.score.prev.direct.load()
     masks = trial.score.groups(later, matched, phase, novel)
-    names = ("context_internal", "context_exchanged", "context_neutral")
+    names = tuple(prefix + k for k in ("internal", "exchanged", "neutral"))
     p = np.stack([predictions[k][:, later] for k in names])
     joint, shared, free, arbitrary = bounds(p, y[later])
 
@@ -46,10 +57,10 @@ def report(lock):
 
     gains = {}
     for name in (
-        "context_internal",
+        names[0],
         "update",
-        "context_direct",
-        "context_mixed",
+        direct,
+        prefix + "mixed",
         "fixed",
     ):
         risk = mixture((predictions[name][:, later] - y[later]) ** 2)
@@ -63,15 +74,12 @@ def report(lock):
             "tied": int((abs(d) <= 1e-12).sum()),
         }
     return {
-        "run": 1897,
-        "source": lock,
         "development": True,
         "newTargets": 0,
         "hindsight": True,
         "gains": gains,
         "arbitraryLabels": stats(arbitrary),
         "counts": counts,
-        "predictionMet": max(gains["context_internal"]["free"]["panels"]) < 0.0005,
     }
 
 

@@ -41,17 +41,28 @@ def route(x, kind):
 
 
 class Reader:
-    def __init__(self, path):
+    def __init__(self, path, prompts=PROMPTS):
         self.model = base.attention.qwen.Frozen(path)
         self.before = self.model.ordinary()
         self.readers = []
-        for prompt in PROMPTS:
+        self.prompts = prompts
+        self.positions = []
+        for prompt in prompts:
+            ids = self.model.tokenizer(prompt, return_tensors="pt").input_ids[0]
+            words = [self.model.tokenizer.decode(int(tok)) for tok in ids]
+            assert words.count(" experience") == words.count(" relation") == 1
+            positions = [words.index(w) for w in (" experience", " relation")]
+            assert positions[0] < positions[1]
+            if prompts == PROMPTS:
+                assert positions == base.attention.POSITIONS
+            self.positions.append(positions)
             with (
+                patch.object(base.attention, "POSITIONS", positions),
                 patch.object(base, "PROMPT", prompt),
                 patch.object(base.attention.qwen, "Frozen", return_value=self.model),
             ):
                 self.readers.append(study.net.Reader(path))
-        assert len(set(PROMPTS)) == 3 and all(
+        assert len(set(prompts)) == 3 and all(
             r.base.net is self.model for r in self.readers
         )
 
@@ -74,13 +85,16 @@ class Reader:
     @torch.no_grad()
     def audit(self, x, b, w):
         checks = []
-        for j, (r, prompt) in enumerate(zip(self.readers, PROMPTS, strict=True)):
+        for j, (r, prompt) in enumerate(zip(self.readers, self.prompts, strict=True)):
             idx = torch.where(direction(x) == j - 1)[0]
             assert len(idx) >= 8
             idx = idx[torch.linspace(0, len(idx) - 1, steps=8).long()]
             a = x[idx]
             z = study.write(a, w)
-            with patch.object(base, "PROMPT", prompt):
+            with (
+                patch.object(base, "PROMPT", prompt),
+                patch.object(base.attention, "POSITIONS", self.positions[j]),
+            ):
                 checks.append(study.check(r, a, b[idx], w))
             s = self.context_score(z, "internal", a)
             torch.testing.assert_close(s, r.score(z, "internal"), rtol=0, atol=1e-11)
@@ -101,7 +115,7 @@ def read(reader, x, b, w, kind):
     return p.numpy()
 
 
-def prepare(path):
+def prepare(path, *, reader_type=Reader):
     assert study.sha(prior.PATH) == LOCK
     fit = prior.fit
     tx, tb, y = study.training(fit.data.PATH, fit.LOCK, fit.data.LOCK)
@@ -114,7 +128,7 @@ def prepare(path):
         np.testing.assert_array_equal(f["lag"], lag)
         assert str(f["held"]) == study.HELD and str(f["source"]) == fit.LOCK
     start = perf_counter()
-    reader = Reader(path)
+    reader = reader_type(path)
     times = {"load": perf_counter() - start, "train": {}, "read": {}}
     print("load", times["load"], flush=True)
     weights = []
@@ -139,12 +153,13 @@ def prepare(path):
     assert after.shape == (6, 248320) and torch.equal(after, reader.before)
     assert all(v.grad is None for v in reader.model.model.parameters())
     return {
+        **getattr(reader, "diagnostics", {}),
         "prior": np.array(LOCK),
         "held": np.array(study.HELD),
         "source": np.array(fit.LOCK),
         "names": np.array(READS),
         "trained": np.array(KINDS),
-        "prompts": np.array(PROMPTS),
+        "prompts": np.array(reader.prompts),
         "checks": checks,
         "checkNames": np.array(keys),
         "ordinary": np.array([len(after), 0]),
