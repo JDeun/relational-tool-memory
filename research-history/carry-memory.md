@@ -142,6 +142,20 @@
 
 [개발 자료의 판독 방향 분석](../research/results/rtm-autoresearch-1955-advantage-direction.json)에서 내부 후보는 선택을 바꿀 수 있는 범위에서 99.64%의 가중 비율로 기다리는 방향의 신호를 냈다. [평균을 뺀 후속 개발 실험](../research/results/rtm-autoresearch-1958-centered.json)에서도 앞당기는 비율이 4.21%에 그쳤고 내부 제거 대비 우위를 얻지 못했다. 이 비율은 각 시점에서 나온 신호의 부호이며 실제로 기다린 경로의 비율과 다르다.
 
+## 관측 이력이 바뀐 세 모델에서의 검증
+
+[과거에 학습한 내부 가중치를 그대로 옮긴 실험](../research/results/rtm-autoresearch-1639-transfer.json)에서 OLMo 1B·Qwen 2B·Gemma E2B 모두 내부 원인 보정을 끈 쪽이 더 정확했다. 각각 24,576건의 **동일한** 개발 요청을 사용했다. 모델별 일반 입력 612건에서 최대 로짓 차이가 0이었으나 일반 능력 전체에 대한 보장은 아니다.
+
+[최근 확인을 그대로 쓰거나 약화하는 범위로 제한](../research/results/rtm-autoresearch-1871-projection.json)하자 고장 복귀 구간에서 이득이 보였다. 이 구간 1,280건 중 고장 중에 마지막 확인을 한 요청 461건에 순이득의 [94% 이상](../research/results/rtm-autoresearch-1969-recovery-origin.json)이 집중됐다. 선형과 쌍선형 계산에도 같은 현상이 있었다. 실제 고장 상태를 숨기고 [관측으로 종료 확률을 추정](../research/results/rtm-autoresearch-1971-recovery.json)하면 두 그룹의 평균은 49.48%와 2.53%로 갈렸다. 후속 15,746건에서 내부 후보 세 개 모두 유지 대비 이득의 95% 구간이 0을 포함했다. 이 두 예측 사이에서 정답을 보고 최적으로 골라도 모든 모델과 집합에서 이득 상한이 .000103 미만이었다.
+
+## 재확인 시점 학습의 후속 개발 실험
+
+[확인을 미룬 손익을 분리](../research/results/rtm-autoresearch-1959-attribution.json)하자 이득과 손해가 대부분 상쇄됐다. [이번 응답만 뒤집어 비교](../research/results/rtm-autoresearch-1961-paired.json)하면 앞당기는 신호가 48.12%로 늘었지만 평균 오차는 커졌다. [기존 방향을 유지한 상한](../research/results/rtm-autoresearch-1962-paired-bound.json)이 첫 집합에서 목표에 미달했다. [두 응답을 함께 학습](../research/results/rtm-autoresearch-1964-contrast.json)하자 기존 규칙과 시점이 달라진 비율이 0.026%로 줄었다.
+
+[확인의 효과가 지속되는 기간까지 기대 손실에 반영](../research/results/rtm-autoresearch-1967-duration.json)한 Qwen은 기존 규칙 대비 평균 Brier를 .00002310 줄였다. 세 집합 중 둘째에서는 손해였다. 같은 목표로 학습한 직접 내적이 평균 .00001373 더 낮았고 차이는 불확실했다. [공통 배율만 조절](../research/results/rtm-autoresearch-1968-scale-sweep.json)해서는 개발 정답을 보고 골라도 채택할 수 없다. 이 결과와 앞선 독립 시험은 자료가 다르다.
+
+재학습하려면 Qwen3.5-0.8B-Base의 로컬 경로를 `MODEL`에 넣고 아래 재현 환경에서 `python research/evaluations/rtm_carry_delivery_contrast_policy.py "$MODEL"`과 `python research/evaluations/rtm_carry_delivery_duration_policy.py "$MODEL"`을 사용한다. 저장한 예측의 검산에는 모델이 필요하지 않다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -235,6 +249,13 @@ check_result probe_fork_score 1866-fork d016add4d468fac8745551148393aff20a5356f2
 python research/evaluations/rtm_carry_probe_return.py
 check_result probe_return_score 1868-return aff8359f5cb44417ca1a802d933f34592b348634c48a35ecbeaec599d7c107da
 check_result probe_return_bound 1869-return-bound
+python research/evaluations/rtm_carry_rollout_seal.py
+check_result rollout_transfer_score 1639-transfer 60bcc59b3d569ee55579aa0aa8d453d5caf90d724f4ac53f60cc2033bd8e41c6
+python research/evaluations/rtm_carry_probe_projection.py 60bcc59b3d569ee55579aa0aa8d453d5caf90d724f4ac53f60cc2033bd8e41c6
+check_result probe_projection_score 1871-projection 974b6ba61069b195413f8bf43c4cc290c2c29d9c9d3b33f50edf1ad3719b5359
+check_result probe_recovery_origin 1969-recovery-origin
+python research/evaluations/rtm_carry_probe_recovery.py
+check_result probe_recovery_score 1971-recovery ca4c8db954b2740b614404b501c573fb03bb6dafbb24f809193088ecca8d1222
 check_result probe_interval_bound 1872-interval-bound
 python research/evaluations/rtm_carry_probe_reopen.py
 check_result probe_reopen_score 1874-reopen c43d3b70b26a90c21c4b1fcf5c11fd2966ae77aa91939d5c6963b2d68eb1c37b
@@ -292,6 +313,14 @@ check_result delivery_advantage_range 1954-advantage-range
 check_result delivery_advantage_direction 1955-advantage-direction
 python research/evaluations/rtm_carry_delivery_center.py
 check_result delivery_center_score 1958-centered 274da8dca7f81ae07c02e78aabf169735d722ad6dec4cf0476e17a8c784529db
+check_result delivery_attribution 1959-attribution
+python research/evaluations/rtm_carry_delivery_paired.py
+check_result delivery_paired_score 1961-paired
+check_result delivery_paired_bound 1962-paired-bound
+check_result delivery_contrast_score 1964-contrast e449d561f08f92f1e8183dda695f78d51f3c9e6a17bb9d93eb2bc60e450d51ca
+python research/evaluations/rtm_carry_delivery_duration.py
+check_result delivery_duration_score 1967-duration 468ddaa9372111139f6fecec047df549d13129b06dc02ef26cee486fa8b1cd31
+check_result delivery_scale_sweep 1968-scale-sweep 2f788d7099e76ab67b63c74e989c0fc317b5b6c65ba4cac91caef25951223ffc
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
