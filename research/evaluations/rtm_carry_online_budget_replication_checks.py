@@ -168,6 +168,7 @@ def historical():
     mock = trial.aggregate([(rows, jack)] * 4)
     bootstrap([audit] * 4, mock)
     print("R3456", len(errors), max(errors), "prefix", checks["prefixMax"], flush=True)
+    return doc, y
 
 
 def actual():

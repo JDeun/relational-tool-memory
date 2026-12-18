@@ -125,15 +125,33 @@ def forecasts(doc, t, seed, shared):
     return pred
 
 
+def held(doc, t, seed):
+    # Endogenous changes to both basic forecasts are identical across arms.
+    ab = doc["ab"][t]
+    u = doc["initial"][seed, :2, t, ..., None]
+    return ab + u * (doc["two"][t] - ab)
+
+
 def commitment(doc):
     hashes = []
+    hold_hashes = []
     audits = []
     shared = common(doc)
     for t in range(2):
         for seed in range(5):
             pred = forecasts(doc, t, seed, shared)
+            keep = held(doc, t, seed)
+            hold_hashes.append(
+                hashlib.sha256(keep.astype("<f8", copy=False).tobytes()).hexdigest()
+            )
+            later = doc["steps"][:, 6] > doc["steps"][:, 5] + 2
+            mask = later[:, None, None] & (
+                np.arange(64) >= doc["steps"][:, 6, None, None]
+            )
+            assert not np.where(mask, 0.0, keep - pred[:2]).any()
+            pred_all = np.concatenate([pred, keep])
             n, error = train.factor.panel.prefix.audit(
-                np.moveaxis(pred, 0, -1), doc["steps"], doc["flips"]
+                np.moveaxis(pred_all, 0, -1), doc["steps"], doc["flips"]
             )
             assert n > 0 and error < 1e-10
             audits.append(error)
@@ -142,6 +160,7 @@ def commitment(doc):
             )
     return {
         "hashes": hashes,
+        "held": hold_hashes,
         "prefixMax": max(audits),
         "late": int((doc["steps"][:, 6] > doc["steps"][:, 5] + 2).sum()),
     }
@@ -216,6 +235,9 @@ def load(create=False):
     record = {
         "run": 3660,
         "registration": REGISTER,
+        "secondary": "924032db",
+        "heldOrder": ["internal", "direct"],
+        "secondarySeeds": [367201, 367202],
         "predictions": records,
         "prior": initial,
         "files": {str(p.relative_to(REPO)): sha(p) for p in deps},
