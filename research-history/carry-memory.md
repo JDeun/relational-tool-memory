@@ -78,6 +78,8 @@
 
 [약화율 보정의 상한](../research/results/rtm-autoresearch-1869-return-bound.json)을 계산할 때는 개발 정답을 모두 사용했다. 복귀 확률 세 가지와 경과 시간 각각에 비감소 함수를 적용하고 고정 가중치로 혼합하면 세 집합의 개선 상한은 0.000082, 0.000090, 0.000224다. 이 자료에서 채택 기준 0.0005를 넘으려면 해당 함수군 밖의 판단이 필요하다. 요청별로 정답을 보고 두 방식 중 하나를 고르면 세 집합에서 모두 0.0012 이상이 가능하나 실제로 그런 판단을 학습할 수 있는지는 별도 문제다.
 
+[검사마다 한 번씩 신뢰 여부를 정하는 상한](../research/results/rtm-autoresearch-1872-interval-bound.json)은 개발 정답을 보고 유지 또는 무시만 골라도 세 집합 모두 0.0005를 넘었다. [실제 갱신 실험](../research/results/rtm-autoresearch-1874-reopen.json)에서는 새 관측이 최근 전달값을 얼마나 뒷받침하는지에 따라 답을 약화하거나 다시 썼다. 전달값을 일부러 뒤집은 경우 항상 믿는 것보다 후속 오차가 0.000521 줄었다. 원본과 반전을 9 대 1로 섞은 기대 오차는 오히려 0.000023 늘었다. 이 비율은 실험 가정이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -172,6 +174,8 @@ python research/evaluations/rtm_carry_probe_return.py
 check_result probe_return_score 1868-return aff8359f5cb44417ca1a802d933f34592b348634c48a35ecbeaec599d7c107da
 check_result probe_return_bound 1869-return-bound
 check_result probe_interval_bound 1872-interval-bound
+python research/evaluations/rtm_carry_probe_reopen.py
+check_result probe_reopen_score 1874-reopen c43d3b70b26a90c21c4b1fcf5c11fd2966ae77aa91939d5c6963b2d68eb1c37b
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
