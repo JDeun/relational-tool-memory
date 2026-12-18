@@ -874,6 +874,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 
 [기존 네 모델 시험에서 반영 비중을 맞춰 다시 비교](experience-trust-followup.md#r26892693-반영-비중과-내부-판독을-나눠서-비교한-결과)했다. 네 모델 모두 이전 내부 방식보다 전체 오차가 줄었지만 공동 갱신보다 전체와 복귀 오차가 컸다. 직접 결합에 같은 비중을 적용하면 전체의 평균 이득은 모델에 따라 부호가 달랐다. 40개 동시 구간은 모두 0을 포함했다.
 
+## 과거와 지금의 규칙이 다를 때 확인한 사실을 어디까지 적용할까
+
+[두 시점의 규칙이 다를 가능성을 함께 계산한 결과](experience-trust-followup.md#r26942703-규칙이-다른-경우에만-확인-효과를-제한한-결과), 다른 규칙일 때의 조건부 예측을 유지하면 공동 갱신보다 규칙 복귀 오차가 두 일정에서 소폭 줄었다. 전체 오차는 한 일정에서만 줄었다. 현재까지는 직접 계산의 효과다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1342,6 +1346,10 @@ check_result online_current_pool_isotonic_fit 2685-isotonic 6479823628abda626636
 check_result online_current_pool_isotonic_score 2688-isotonic a945f1e37fd2a22fa58f4310332d230d6eabc3a2991473abcbf820149f0af878
 python research/evaluations/rtm_carry_online_current_spread_strength_checks.py
 check_result online_current_spread_strength 2693-strength a945f1e37fd2a22fa58f4310332d230d6eabc3a2991473abcbf820149f0af878
+python research/evaluations/rtm_carry_online_current_pool_regimes_checks.py
+python research/evaluations/rtm_carry_online_current_pool_regimes.py
+python research/evaluations/rtm_carry_online_current_pool_regimes_score_checks.py
+check_result online_current_pool_regimes_score 2703-regimes a468de899a2bace1a78fe3b2244f058afab377db2c2e49e9f67fb54e170a4ccb
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
