@@ -986,6 +986,12 @@ Qwen3.5-0.8B의 개발 이력 384개에서 첫 후속 응답의 증거 강도를
 
 기존 다섯 시험의 81,920개 요청에서 부호 반전은 변화 시점을 옮긴 두 일정에서만 전체 평균 오차가 작았다. 원래 부호로 쓴 내부 RTM은 규칙 복귀에서 관계 제거와 직접 결합보다 네 조건 모두 평균 오차가 작았다. 전체에서는 관계 제거보다 한 조건에서만 앞섰다. 이 차이들은 통계적으로 확실하지 않았고 시점을 옮긴 넷째 일정에서 검사 장치 고장 중 보호에 실패했다. 기존 자료를 다시 분석한 결과다.
 
+## 규칙 복귀 이득은 일부 이력에 집중됐을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/1b8e2573) · [계산](../research/evaluations/rtm_carry_online_current_pool_response_panel_influence.py) · [결과](../research/results/rtm-autoresearch-2858-influence.json)
+
+R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았던 여덟 비교 중 두 개는 시험 하나를 제외하면 방향이 바뀌었다. 각 비교에서 양의 기여가 큰 다섯 이력이 양의 기여 합의 70.3~99.4%를 차지했다. 변화 시점을 옮긴 환경에서는 확인한 기록에 오류가 있을 때만 내부 방식의 복귀 평균 오차가 작았다. 조건별 32개 동시 구간 모두 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1497,6 +1503,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_write_slopes_
 check_result online_current_pool_response_write_slopes_score 2840-slopes b58a18f0dc58ab65bc81ecf15e9ddc4a113f6bc8967ca5e87f879bd67d674a0f
 python research/evaluations/rtm_carry_online_current_pool_response_panel_checks.py
 check_result online_current_pool_response_panel_score 2853-response-panel 204fe67ee3e342e207e5478e9f67d6e3964136c38ad358a9e108cab98237e7f9
+python research/evaluations/rtm_carry_online_current_pool_response_panel_influence_checks.py
+check_result online_current_pool_response_panel_influence 2858-influence 8d19275dfe7d9b17791005f61a82f91b4bad371d18656884c379e219b91979bc
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
