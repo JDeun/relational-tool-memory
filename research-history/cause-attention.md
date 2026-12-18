@@ -376,6 +376,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [사후에 정답을 보고 선택한 상한](../research/results/rtm-autoresearch-1853-threshold.json)을 따로 계산했다. 조건마다 하나의 공통 기준값을 마음대로 고를 수 있어도 여섯 곳 중 네 곳은 지정한 네 대조 중 최선에 비해 이득 0.0005에 도달할 수 없었다. 사건마다 정답을 보고 고른다면 여섯 곳 모두 가능했다. 두 값은 이미 정한 예측과 확인 대상에서 선택하는 경우의 한계다. 실제로 관찰 가능한 특징으로 이득을 얻을 수 있는지는 별도 문제다.
 
+## 과거를 확인할지 사건마다 학습하면 어떨까
+
+[훈련](../research/evaluations/rtm_trust_analog_benefit.py)에서는 확인하기 전에 알 수 있는 11개 값으로 두 확인의 도구 예측 오차 차이를 추정했다. [선택 결과](../research/results/rtm-autoresearch-1855-benefit.json)에서 현재 응답을 확인한 비중은 평균 51.36%였다. 이전 99.80%보다 낮았다. 항상 현재 응답을 확인하는 q에 비해 전체 오차는 여섯 조건 중 다섯 곳에서 작았고 실제 고장 중에는 다섯 곳에서 더 컸다. 전체 차이의 95% 구간은 모두 0을 포함했다.
+
+[선택과 판독을 분리한 비교](../research/results/rtm-autoresearch-1856-cross.json)에서는 최종 계산을 모두 q로 고정했다. 내부 방식이 고른 대상을 확인할 때 같은 입력의 직접 곱이 고른 대상을 확인할 때보다 평균 오차가 여섯 곳 모두 낮았다. 다만 한 곳에서만 95% 구간이 0을 제외했고, 연결을 섞은 대조보다 나은 곳은 세 곳이었다. q는 과거 기록을 확인해도 그 답을 쓰지 않는다. 이 비교는 사실상 현재 전달 오류를 언제 정정할지의 효과를 측정한다. 과거 기록이 독립적인 가치를 제공했다는 증거로 쓰지 않는다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -544,6 +550,10 @@ python research/evaluations/rtm_trust_analog_allocate_score.py 7c130b2256d4e1407
 cmp "$work/1852-allocation.json" research/results/rtm-autoresearch-1852-allocation.json
 python research/evaluations/rtm_trust_analog_allocate_bound.py > "$work/1853-threshold.json"
 cmp "$work/1853-threshold.json" research/results/rtm-autoresearch-1853-threshold.json
+python research/evaluations/rtm_trust_analog_benefit_score.py 20373cc2e675858c58eaa18d802b0820781d3306d705f14d195668a2a054dedd > "$work/1855-benefit.json"
+cmp "$work/1855-benefit.json" research/results/rtm-autoresearch-1855-benefit.json
+python research/evaluations/rtm_trust_analog_benefit_cross.py > "$work/1856-cross.json"
+cmp "$work/1856-cross.json" research/results/rtm-autoresearch-1856-cross.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -596,5 +606,6 @@ python research/evaluations/rtm_trust_analog_supervise.py "$MODEL"
 python research/evaluations/rtm_trust_analog_direction.py "$MODEL"
 python research/evaluations/rtm_trust_analog_likelihood.py "$MODEL"
 python research/evaluations/rtm_trust_analog_allocate.py "$MODEL"
+python research/evaluations/rtm_trust_analog_benefit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
