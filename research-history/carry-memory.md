@@ -88,6 +88,8 @@
 
 [훈련 때도 평가와 같은 방식으로 확인 대상을 고른 실험](../research/results/rtm-autoresearch-1889-aligned-fit.json)에서 규칙 변화 시 손실이 일부 줄었지만 여전히 내부 기억 제거보다 불리했다. 후속 요청 15,746건에서 확인 응답 하나가 뒤집힐 확률을 10%로 둔 평균 제곱 오차는 내부 0.170313, 직접 곱 0.170309, 고정 20% 약화 0.170261이었다. [정답을 미리 가정한 상한](../research/results/rtm-autoresearch-1890-temporal-bound.json)은 가중치 범위의 제약만으로 실패가 설명되지는 않음을 보인다. 이 상한은 학습 가능한 성능을 뜻하지 않는다. 새 가중치의 재현 명령은 `python research/evaluations/rtm_carry_probe_aligned_fit.py "$MODEL"`이다.
 
+[성공과 실패의 표기를 바꿔도 원인별 신뢰도를 유지한 실험](../research/results/rtm-autoresearch-1892-invariant.json)은 같은 자료에서 내부 판독 0.170310, 직접 곱 0.170307이었다. 내부 판독은 일반 갱신보다 검사 장치 고장 시 오차가 작았지만 실제 규칙 변경 시에는 컸다. 직접 곱과의 전체 차이는 불확실했고 채택 기준에 미달했다. 훈련은 `python research/evaluations/rtm_carry_probe_invariant.py "$MODEL"`로 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -197,6 +199,7 @@ python research/evaluations/rtm_carry_probe_aligned_receipts.py
 python research/evaluations/rtm_carry_probe_aligned_data.py
 check_result probe_aligned_score 1889-aligned-fit fe9cf3b957bb3aea106ac6a9ed05145f744721e54b24d1f52b2dbb3e0aabe5be
 check_result probe_temporal_bound 1890-temporal-bound
+check_result probe_invariant_score 1892-invariant e601498eaa44c3e10d50805485ea3aad407d88f29dc42a3704161875fc56c119
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
