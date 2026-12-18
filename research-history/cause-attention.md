@@ -366,6 +366,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [보정이 어느 쪽을 가리키는지 직접 학습한 결과](../research/results/rtm-autoresearch-1847-direction.json), 실제 규칙 변화 때 고장 때보다 규칙 변화 쪽으로 더 많이 보정했다. 세 개발 자료의 두 시기에서 모두 나타났고 직접 곱과 순열 대조도 마찬가지였다. 고장 중 도구 오차는 여전히 여섯 곳 모두 q보다 컸다. 이 후보는 채택하지 않았다.
 
+## 원인별 검사 응답 확률을 학습하면 어떨까
+
+[새 보정 방식](../research/evaluations/rtm_trust_analog_likelihood.py)은 응답을 받기 전의 원인과 도구 성공 확률을 유지한다. 각 원인과 도구 결과 조합 안에서 두 응답이 나올 가능성을 조정한 뒤 전달 오류를 반영한다. [개발 평가](../research/results/rtm-autoresearch-1850-likelihood.json)에서 직접 계산 q보다 전체 도구 오차가 낮은 곳은 여섯 곳 중 두 곳, 고장 중 오차가 낮은 곳은 한 곳이었다. 같은 목표로 학습한 직접 곱보다 여섯 곳 모두 전체 오차가 컸다. 실제 받은 응답에 해당하는 한 분포와 가린 분포, 응답 가능성만으로 복원한 확률은 전체 계산과 최대 3.50×10⁻¹⁵ 차이가 났다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -528,6 +532,8 @@ python research/evaluations/rtm_trust_analog_direction_score.py 100b9e4b6cb3298d
 cmp "$work/1847-direction.json" research/results/rtm-autoresearch-1847-direction.json
 python research/evaluations/rtm_trust_analog_visibility.py > "$work/1848-visibility.json"
 cmp "$work/1848-visibility.json" research/results/rtm-autoresearch-1848-visibility.json
+python research/evaluations/rtm_trust_analog_likelihood_score.py e01001b238a750ed9288cff8053be8fbbbf2402087d865b51b7be7272b40759a > "$work/1850-likelihood.json"
+cmp "$work/1850-likelihood.json" research/results/rtm-autoresearch-1850-likelihood.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -578,5 +584,6 @@ python research/evaluations/rtm_trust_analog_locations.py "$MODEL"
 python research/evaluations/rtm_trust_analog_tilt_fit.py "$MODEL"
 python research/evaluations/rtm_trust_analog_supervise.py "$MODEL"
 python research/evaluations/rtm_trust_analog_direction.py "$MODEL"
+python research/evaluations/rtm_trust_analog_likelihood.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
