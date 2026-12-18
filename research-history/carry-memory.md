@@ -768,6 +768,10 @@ hash=$(shasum -a 256 research/results/rtm-autoresearch-2564-refresh.npz | cut -c
 python "${s}_refresh_score.py" "$hash"
 ```
 
+## 한 번 더 읽을 시점을 바꾸면 해결될까
+
+[우세한 원인 추정이 바뀌는 순간](experience-trust-followup.md#r25692572-한-번만-관계를-갱신한-결과)에 한 번 더 읽는 방식은 바로 다음 관측에서 다시 읽는 방식보다 개발 지표 네 개 모두 평균 오차가 컸다. [정답을 알고 최적의 시점을 골라도](experience-trust-followup.md#r25732576-판독-시점만-바꾸는-방법의-한계) 두 일정 모두 가장 좋은 대조의 전체 평균 오차에 도달할 수 없었다. 동결한 쓰기와 비중 계산을 유지하며 한 번 더 읽는 경우에 해당한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1187,6 +1191,10 @@ check_result online_current_pool_stability 2557-stability
 check_result online_current_pool_stability_score 2560-stability 946486b03712e34bf98ef4909c938ee82c1516782fd3c3ccd12bdead7921084f
 python research/evaluations/rtm_carry_online_current_pool_refresh_checks.py
 check_result online_current_pool_refresh_score 2568-refresh 73a27ddd2f7d2d00edc2ab6f084914379a015cbcd6b2fd1586771c878cdcb477
+python research/evaluations/rtm_carry_online_current_pool_switch_checks.py
+check_result online_current_pool_switch 2572-switch 73a27ddd2f7d2d00edc2ab6f084914379a015cbcd6b2fd1586771c878cdcb477
+python research/evaluations/rtm_carry_online_current_pool_ceiling_checks.py
+check_result online_current_pool_ceiling 2576-ceiling
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
