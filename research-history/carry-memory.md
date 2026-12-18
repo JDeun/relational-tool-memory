@@ -641,6 +641,28 @@ python "${s}_isotonic.py" 427de9a177e187381175414ab8662404334c1503d399789d5ee520
 
 훈련은 R2441 출력이 없는 별도 복제본에서 R2412의 자료와 Qwen3.5-0.8B-Base를 사용한다. 연구용 환경에서 `python research/evaluations/rtm_carry_online_current_trust_centered.py "$QWEN_08"`을 실행한다. 아래 채점은 저장된 가중치를 사용한다.
 
+## 확인한 경험의 비중을 네 모델에서 독립 시험하면
+
+[새 요청 16,384건의 독립 시험](experience-trust-followup.md#r24652466-독립-시험-판정과-검산)에서 Qwen 0.8B와 2B, OLMo 1B, Gemma E2B를 비교했다. 확인한 내용을 쓸 때 오차가 줄어드는 경우가 있었지만, 같은 내용으로 직접 계산한 방식보다 내부 기억이 일관되게 앞서지 못했다. 특히 시점 이동 환경에서는 확인 결과 전부 반영이 전체에서 가장 좋았고, 출처가 맞고 규칙이 복귀한 구간에서는 확인 미반영이 가장 좋았다. [정답을 알고 계산한 상한](experience-trust-followup.md#r24672470-비중-조절의-사후-상한)에서는 확인 당시 한 번 정한 비중을 유지할 때보다 요청별로 바꿀 때 개선 여지가 더 컸다.
+
+재현에는 저장소 루트의 연구용 Python 환경을 쓴다. 공개한 입력과 모델 판독을 재사용하는 경우 아래 `check_result`와 검산만 실행한다. 판독 원본을 다시 만들려면 해당 출력이 없는 별도 복제본에서 연구 환경과 같은 체크포인트 경로를 지정한다. 모델별 판독 시간도 원본 파일에 들어가므로 다른 실행에서 나온 파일 전체의 해시가 달라질 수 있다. 이 경우 점수 배열과 검사 오차를 비교한다. 아래 명령은 서명된 목표 응답을 새로 요청하지 않는다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_trust
+r=research/results/rtm-autoresearch
+python "${s}_inputs.py"
+python "${s}_responses.py"
+hash=$(shasum -a 256 "$r-2455-responses.npz" | cut -c1-64)
+python "${s}_read.py" "$QWEN_08" "$hash"
+python "${s}_transferred.py" "$QWEN_2B" 2B "$r-2457-response-2b.npz" "$hash"
+python "${s}_transferred.py" "$OLMO_1" olmo-1b "$r-2458-response-olmo.npz" "$hash"
+python "${s}_transferred.py" "$GEMMA_E2B" gemma-e2b "$r-2459-response-gemma.npz" "$hash"
+python "${s}_frozen.py" $(shasum -a 256 "$r-2456-response-08.npz" "$r-2457-response-2b.npz" "$r-2458-response-olmo.npz" "$r-2459-response-gemma.npz" | cut -c1-64)
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1022,6 +1044,11 @@ python research/evaluations/rtm_carry_online_current_trust_allocation_checks.py
 check_result online_current_trust_allocation 2436-allocation
 python research/evaluations/rtm_carry_online_current_trust_centered_checks.py
 check_result online_current_trust_centered_score 2444-centered 6484767f6710b43e48cff41d897606c235bc1d07a0d5b425a0530d2595d2c8d7
+python research/evaluations/rtm_carry_online_current_trust_trial_checks.py
+check_result online_current_trust_trial 2465-trust
+python research/evaluations/rtm_carry_online_current_trust_audit.py
+python research/evaluations/rtm_carry_online_current_trust_bounds_checks.py
+check_result online_current_trust_bounds 2470-bounds
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

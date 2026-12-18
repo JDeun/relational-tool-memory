@@ -1,0 +1,375 @@
+{
+  "hindsight": true,
+  "rows": {
+    "shifted": {
+      "alarm": {
+        "all": {
+          "best": "full",
+          "bounds": {
+            "common": {
+              "overBest": -6.661338147750939e-16,
+              "overFull": -6.661338147750939e-16,
+              "positiveGroups": 1,
+              "risk": 0.17290259073379385
+            },
+            "features": {
+              "overBest": 0.00019332816450975954,
+              "overFull": 0.00019332816450975954,
+              "positiveGroups": 421,
+              "risk": 0.17270926256928343
+            },
+            "futurePath": {
+              "overBest": 0.00020653685921454001,
+              "overFull": 0.00020653685921454001,
+              "positiveGroups": 1152,
+              "risk": 0.17269605387457865
+            },
+            "group": {
+              "overBest": 5.491174980282176e-05,
+              "overFull": 5.491174980282176e-05,
+              "positiveGroups": 8,
+              "risk": 0.17284767898399037
+            },
+            "prefix": {
+              "overBest": 0.00019332816450973178,
+              "overFull": 0.00019332816450973178,
+              "positiveGroups": 421,
+              "risk": 0.17270926256928346
+            },
+            "request": {
+              "overBest": 0.0005948271415327222,
+              "overFull": 0.0005948271415327222,
+              "positiveGroups": 34395,
+              "risk": 0.17230776359226047
+            }
+          },
+          "risk": 0.1729025907337932
+        },
+        "jointFeatures": {
+          "upper": 0.00018558672834278589,
+          "weight": 0.81,
+          "witness": 0.0001854076008624972
+        },
+        "matchedReturn": {
+          "best": "none",
+          "bounds": {
+            "common": {
+              "overBest": -1.6653345369377348e-16,
+              "overFull": 0.0001716876619003438,
+              "positiveGroups": 1,
+              "risk": 0.16030166555556857
+            },
+            "features": {
+              "overBest": 0.00021233497992778627,
+              "overFull": 0.0003840226418282966,
+              "positiveGroups": 53,
+              "risk": 0.16008933057564062
+            },
+            "futurePath": {
+              "overBest": 0.0002595119798744494,
+              "overFull": 0.00043119964177495973,
+              "positiveGroups": 144,
+              "risk": 0.16004215357569396
+            },
+            "group": {
+              "overBest": 9.632267333684053e-05,
+              "overFull": 0.00026801033523735085,
+              "positiveGroups": 6,
+              "risk": 0.16020534288223157
+            },
+            "prefix": {
+              "overBest": 0.00021233497992778627,
+              "overFull": 0.0003840226418282966,
+              "positiveGroups": 53,
+              "risk": 0.16008933057564062
+            },
+            "request": {
+              "overBest": 0.0004258096439645753,
+              "overFull": 0.0005974973058650856,
+              "positiveGroups": 3284,
+              "risk": 0.15987585591160383
+            }
+          },
+          "risk": 0.1603016655555684
+        }
+      },
+      "fourth": {
+        "all": {
+          "best": "full",
+          "bounds": {
+            "common": {
+              "overBest": -5.828670879282072e-16,
+              "overFull": -5.828670879282072e-16,
+              "positiveGroups": 1,
+              "risk": 0.17302550609692058
+            },
+            "features": {
+              "overBest": 0.0001233194655066161,
+              "overFull": 0.0001233194655066161,
+              "positiveGroups": 529,
+              "risk": 0.17290218663141338
+            },
+            "futurePath": {
+              "overBest": 0.000129440181222934,
+              "overFull": 0.000129440181222934,
+              "positiveGroups": 1152,
+              "risk": 0.17289606591569706
+            },
+            "group": {
+              "overBest": -2.498001805406602e-16,
+              "overFull": -2.498001805406602e-16,
+              "positiveGroups": 2,
+              "risk": 0.17302550609692025
+            },
+            "prefix": {
+              "overBest": 0.0001233194655066161,
+              "overFull": 0.0001233194655066161,
+              "positiveGroups": 529,
+              "risk": 0.17290218663141338
+            },
+            "request": {
+              "overBest": 0.00032918987529725885,
+              "overFull": 0.00032918987529725885,
+              "positiveGroups": 26469,
+              "risk": 0.17269631622162274
+            }
+          },
+          "risk": 0.17302550609692
+        },
+        "jointFeatures": {
+          "upper": 0.0001233194655066161,
+          "weight": 1.0,
+          "witness": 0.0001231584556372345
+        },
+        "matchedReturn": {
+          "best": "none",
+          "bounds": {
+            "common": {
+              "overBest": 1.8009861951773232e-07,
+              "overFull": 6.391786929219045e-05,
+              "positiveGroups": 1,
+              "risk": 0.1603014854569489
+            },
+            "features": {
+              "overBest": 0.0002257647282564723,
+              "overFull": 0.00028950249892914504,
+              "positiveGroups": 61,
+              "risk": 0.16007590082731193
+            },
+            "futurePath": {
+              "overBest": 0.00023456198102550507,
+              "overFull": 0.0002982997516981778,
+              "positiveGroups": 144,
+              "risk": 0.1600671035745429
+            },
+            "group": {
+              "overBest": 1.25752639607013e-06,
+              "overFull": 6.499529706874285e-05,
+              "positiveGroups": 2,
+              "risk": 0.16030040802917234
+            },
+            "prefix": {
+              "overBest": 0.0002257647282564723,
+              "overFull": 0.00028950249892914504,
+              "positiveGroups": 61,
+              "risk": 0.16007590082731193
+            },
+            "request": {
+              "overBest": 0.0003623619782763543,
+              "overFull": 0.000426099748949027,
+              "positiveGroups": 3132,
+              "risk": 0.15993930357729205
+            }
+          },
+          "risk": 0.1603016655555684
+        }
+      }
+    },
+    "usual": {
+      "alarm": {
+        "all": {
+          "best": "mlp",
+          "bounds": {
+            "common": {
+              "overBest": 7.825296763075418e-07,
+              "overFull": 1.3273079170206259e-06,
+              "positiveGroups": 1,
+              "risk": 0.17077686699936345
+            },
+            "features": {
+              "overBest": 0.00017343083211351917,
+              "overFull": 0.00017397561035423226,
+              "positiveGroups": 428,
+              "risk": 0.17060421869692624
+            },
+            "futurePath": {
+              "overBest": 0.00018873381794554112,
+              "overFull": 0.0001892785961862542,
+              "positiveGroups": 1152,
+              "risk": 0.17058891571109422
+            },
+            "group": {
+              "overBest": 4.3516750854344366e-05,
+              "overFull": 4.406152909505745e-05,
+              "positiveGroups": 8,
+              "risk": 0.17073413277818542
+            },
+            "prefix": {
+              "overBest": 0.00017343083211357468,
+              "overFull": 0.00017397561035428777,
+              "positiveGroups": 428,
+              "risk": 0.17060421869692619
+            },
+            "request": {
+              "overBest": 0.0006208429351842459,
+              "overFull": 0.000621387713424959,
+              "positiveGroups": 33813,
+              "risk": 0.17015680659385551
+            }
+          },
+          "risk": 0.17077764952903976
+        },
+        "jointFeatures": {
+          "upper": 0.0001592959703674479,
+          "weight": 0.37,
+          "witness": 0.00015927230633092093
+        },
+        "matchedReturn": {
+          "best": "full",
+          "bounds": {
+            "common": {
+              "overBest": -2.7755575615628914e-17,
+              "overFull": -2.7755575615628914e-17,
+              "positiveGroups": 1,
+              "risk": 0.15054610379480945
+            },
+            "features": {
+              "overBest": 0.00016059095048176486,
+              "overFull": 0.00016059095048176486,
+              "positiveGroups": 54,
+              "risk": 0.15038551284432766
+            },
+            "futurePath": {
+              "overBest": 0.00019547817627710296,
+              "overFull": 0.00019547817627710296,
+              "positiveGroups": 144,
+              "risk": 0.15035062561853232
+            },
+            "group": {
+              "overBest": 4.487406051603693e-05,
+              "overFull": 4.487406051603693e-05,
+              "positiveGroups": 7,
+              "risk": 0.1505012297342934
+            },
+            "prefix": {
+              "overBest": 0.00016059095048176486,
+              "overFull": 0.00016059095048176486,
+              "positiveGroups": 54,
+              "risk": 0.15038551284432766
+            },
+            "request": {
+              "overBest": 0.0007028501813552412,
+              "overFull": 0.0007028501813552412,
+              "positiveGroups": 3206,
+              "risk": 0.14984325361345419
+            }
+          },
+          "risk": 0.15054610379480943
+        }
+      },
+      "fourth": {
+        "all": {
+          "best": "conditional",
+          "bounds": {
+            "common": {
+              "overBest": -2.3750566735536438e-08,
+              "overFull": 4.648299076481788e-07,
+              "positiveGroups": 1,
+              "risk": 0.17081319295105457
+            },
+            "features": {
+              "overBest": 0.0001011404543911909,
+              "overFull": 0.00010162903486557462,
+              "positiveGroups": 531,
+              "risk": 0.17071202874609664
+            },
+            "futurePath": {
+              "overBest": 0.00011094357032759294,
+              "overFull": 0.00011143215080197666,
+              "positiveGroups": 1152,
+              "risk": 0.17070222563016024
+            },
+            "group": {
+              "overBest": 4.891763698278151e-07,
+              "overFull": 9.777568442115303e-07,
+              "positiveGroups": 2,
+              "risk": 0.170812680024118
+            },
+            "prefix": {
+              "overBest": 0.0001011404543911909,
+              "overFull": 0.00010162903486557462,
+              "positiveGroups": 531,
+              "risk": 0.17071202874609664
+            },
+            "request": {
+              "overBest": 0.0003415452661006957,
+              "overFull": 0.0003420338465750794,
+              "positiveGroups": 25587,
+              "risk": 0.17047162393438714
+            }
+          },
+          "risk": 0.17081316920048784
+        },
+        "jointFeatures": {
+          "upper": 0.0001011404543911909,
+          "weight": 1.0,
+          "witness": 0.0001011404543911909
+        },
+        "matchedReturn": {
+          "best": "2B-fast",
+          "bounds": {
+            "common": {
+              "overBest": -1.1638358321075515e-05,
+              "overFull": 7.8583588525305e-09,
+              "positiveGroups": 1,
+              "risk": 0.15062067913420213
+            },
+            "features": {
+              "overBest": 0.00016544471138416061,
+              "overFull": 0.00017709092806408866,
+              "positiveGroups": 63,
+              "risk": 0.1504435960644969
+            },
+            "futurePath": {
+              "overBest": 0.00020052822720301178,
+              "overFull": 0.00021217444388293982,
+              "positiveGroups": 144,
+              "risk": 0.15040851254867804
+            },
+            "group": {
+              "overBest": -5.742033234445998e-06,
+              "overFull": 5.9041834454820474e-06,
+              "positiveGroups": 2,
+              "risk": 0.1506147828091155
+            },
+            "prefix": {
+              "overBest": 0.00016544471138418837,
+              "overFull": 0.00017709092806411642,
+              "positiveGroups": 63,
+              "risk": 0.15044359606449687
+            },
+            "request": {
+              "overBest": 0.00047928899582488915,
+              "overFull": 0.0004909352125048172,
+              "positiveGroups": 2853,
+              "risk": 0.15012975178005616
+            }
+          },
+          "risk": 0.15060904077588105
+        }
+      }
+    }
+  },
+  "run": 2470,
+  "source": "baa19f77494ef958558a51b371501f15edf7f8d051814ecb0e4af4f5995655b4"
+}
