@@ -11792,3 +11792,9 @@ R2246–2248에서 훈련 가중치와 문턱을 바꾸지 않고 내부, 관계
 [입력 재생](../research/evaluations/rtm_carry_online_current_explore_inputs.py) · [동결 판독](../research/evaluations/rtm_carry_online_current_explore_read.py) · [예측](../research/evaluations/rtm_carry_online_current_explore_frozen.py) · [공개 전 고정](../research/evaluations/rtm_carry_online_current_explore_seal.py) · [채점](../research/evaluations/rtm_carry_online_current_explore_trial.py) · [검산](../research/evaluations/rtm_carry_online_current_explore_trial_checks.py).
 
 사전 판정 조건을 유지하며 표본 해석을 위해 보조 지표를 추가한다. 주 대조마다 같은 요청의 아홉 전달 경로는 같은 정답을 공유한다. 이진 정답이 0일 때와 1일 때 각각의 Brier 차이를 먼저 경로 확률로 평균한 뒤, 요청마다 두 값 중 작은 것과 큰 것을 집계한다. 두 예측을 고정하고 정답만 바꾸는 경우의 이득 하한과 상한이다. 전체와 출처가 맞는 규칙 복귀에서, 최대 절대 차이가 1e−12를 넘는 요청이 있는 이력 수도 기록한다. 분모와 실제 예측 차이가 날 수 있는 이력을 구분한다. 이 범위는 불확실성 구간이나 조정 가능한 새 정책의 한계가 아니다. 복귀 구간에서 이력 수가 전체보다 적을 것으로 예상한다.
+
+### R2236–2245 독립 관측과 입력 검산
+
+[서명 관측과 확인 기록](../research/results/rtm-autoresearch-2244-observations.json.gz) · [전달 재생과 시점별 조건부 예측](../research/results/rtm-autoresearch-2245-explore-inputs.npz) · [관측 검산](../research/evaluations/rtm_carry_online_current_explore_panel.py). 256개 이력의 16,384개 요청 식별자는 서로 다르고 과거 307,456건과 겹치지 않았다. 각 이력에 여덟 확인을 기록했다. 이 중 기존 0번 분기와 다른 분기를 관측한 수는 1,436건이었다. 이 확인 기록과, 이후 판독에서 전달된 비트의 원본을 다시 확인하는 동작은 구분한다.
+
+묶음별로 목표 정답 없이 계산한 입력은 최종 관측 파일의 항목 해시, 코드 해시와 전달 마스크를 대조한 뒤 합쳤다. 각 확인 순번에서 이미 전달된 비트가 같은 경로의 관측이 일치했으며 현재까지의 응답으로만 계산한 조건부 예측을 독립 필터와 검산했다. 일치 확인을 적용할 수 있는 입력은 96개 이력의 22,072행이었다. 각 경로는 동일한 정답을 공유하며 독립 이력으로 세지 않는다.
