@@ -10489,3 +10489,9 @@ R2015의 아홉 경로와 이력 단위 짝 재표집을 사용한다. 세 개�
 주 조건은 양쪽에서 구간 전체가 ±.00005 안이고 비율도 10% 미만이었다. 두 시기 모두 훈련 판독을 모사한 식이 원점 근사보다 가까웠다. 추가 손상에서 통상 시기는 비율만 미달했다. 이동 시기에는 모사식이 소폭 우세해도 차이는 사전 허용 범위 안이다. 모사식 학습에는 내부 판독이 필요했다. 추론 시 이 후보를 단순화할 수 있다는 결과다.
 
 부차 후보 R2032는 주 혼합에서 유지 대비 이득이 통상 −.00000986, 이동 −.00002537이었다. 회귀 대조보다 이동 시기에서 +.00006711로 나았지만 직접 내적과 유지에 뒤졌고 두 시기 모두 보호 조건을 통과하지 못했다. 추가 확인 뒤 변화량을 읽은 이득은 변화량을 지운 경우 대비 −.00001727, −.00001768이었다. 두 구간 모두 0을 포함했다. 개발에서 관찰한 손해의 방향은 같았고 크기는 불확실하다. 채택하지 않는다.
+
+### R2051 채점기 대조 검사
+
+GB10에서 R2050의 2B 예측을 생성하는 동안 [채점기](../research/evaluations/rtm_carry_transfer_size_trial.py)를 원래 0.8B 자료로 점검했다. [재현 검사](../research/evaluations/rtm_carry_transfer_size_checks.py)에서 양쪽에 0.8B를 넣자 세 집합 모두 차이가 정확히 0이었다. 같은 훈련 판독으로 다시 적합한 모사식도 R2031의 차이를 재현했다. 해시가 일치하지 않거나 관계 쓰기를 제거한 뒤 점수가 남으면 채점을 거부했다. R2048 관련 검사를 포함해 여섯 검사가 통과했다.
+
+저장소 루트에서 `PYTHONPATH=.:tests:research/runtime:research/evaluations`를 내보낸 뒤 `python -m unittest rtm_carry_transfer_size_checks rtm_carry_delivery_surrogate_trial_checks`로 확인한다. 새 출력 경로와 체크포인트 디렉터리를 지정해 `python research/evaluations/rtm_carry_transfer_size.py "$QWEN_2B" "$work/probe.json"`과 `python research/evaluations/rtm_carry_transfer_size_frozen.py "$QWEN_2B" "$work/size.npz"`로 재생성할 수 있다. 두 명령 모두 CPU 스레드 네 개를 쓴다.
