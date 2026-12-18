@@ -1494,6 +1494,10 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [R3576의 수학적 범위](../research/results/rtm-autoresearch-3576-partition.json)에서 충돌 여부에 정정 여부만 더하면 내부 방식은 세 시험의 기존 최고 평균을 함께 넘지 못했다. 후속 관측 도착 여부를 더하면 세 기준을 넘는 비율이 존재했다. 직접 계산도 가능했다. 정답을 보고 고른 비율이므로 실제 성능을 입증하는 결과로 쓰지 않는다.
 
+## 앞선 시험에서 학습한 비율로도 가능할까
+
+[다섯 시험에서 고정한 배율](../research/results/rtm-autoresearch-3582-calibration.json)을 공통으로 써서 [다른 세 시험](../research/results/rtm-autoresearch-3588-calibration-score.json)을 다시 평가했다. 후속 관측과 충돌 여부에 따라 나눈 네 배율은 1, 1, 1, 0.942였다. 내부 방식은 기존 전체 조절보다 5/12 조건에서 나아졌다. 48개 동시 하한은 모두 0 이하였다. 정답을 본 뒤 계산한 가능성이 과거 자료만으로 학습한 성능으로 이어지지는 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2235,6 +2239,8 @@ check_result online_budget_selective 3560-selective
 check_result online_budget_conflict 3568-conflict
 python research/evaluations/rtm_carry_online_budget_conflict_checks.py
 check_result online_budget_partition 3576-partition
+check_result online_budget_calibration 3582-calibration
+check_result online_budget_calibration_score 3588-calibration-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
