@@ -9532,3 +9532,9 @@ R1937은 개발 전체 및 세 집합 각각에서 정답으로 최적화한 한
 ### R1936 훈련 이력에서 최적화한 문턱 고정
 
 [산출](../research/evaluations/rtm_carry_delivery_threshold.py) · [검사](../research/evaluations/rtm_carry_delivery_threshold_checks.py) · [문턱과 개발 선택](../research/results/rtm-autoresearch-1936-threshold.npz) · [채점](../research/evaluations/rtm_carry_delivery_threshold_score.py). 훈련에서 7,743가지 동작을 비교한 결과 공통 문턱 .023312863317327442를 선택했다. 훈련의 조회 없는 혼합 대비 기대 손실 감소 합은 5.4193834였다. 작은 문제의 모든 문턱 및 동률 처리 검사가 통과했다. 부동소수점 합산에 따른 차이 10⁻¹³ 이내는 동점 처리했다. 선택 파일의 SHA-256은 `c13c18d2e727b6294ecc01f700ff52c2f7685ea2e3bfc06c2d6d765fece8676a`다. 개발 정답은 사용하지 않았다.
+
+### R1934 내부 시점 선택과 다섯 학습 대조 고정
+
+[가중치·입력별 판독·정지 시점](../research/results/rtm-autoresearch-1934-stopping-policy.npz) · [실행 시간](../research/results/rtm-autoresearch-1934-times.json). SHA-256 `cda06b2a45109a4b33fd8c887cdf2faf2bbc4ec1d4004df28e5303edc7d02b35`. Qwen3.5-0.8B-Base의 두 쓰기는 이전 응답과 현재 관계의 동시 효과를 판독한다. 실제 전체 모델에 쓴 16개 접두에서 캐시와 로짓의 최대 차이는 2.14×10⁻¹⁴ 이하, 정규화한 동시 효과 차이는 1.60×10⁻¹⁰ 이하였다. 쓰기 철회 세 조건 및 복원 오차가 0이었고 일반 입력 여섯 건의 전체 로짓이 동일했다. 동시 효과를 0으로 두면 R1930 주 후보의 모든 정지 시점과 일치했다.
+
+공통 입력과 초기화 비용을 뺀 로컬 학습·판독 시간은 내부 31.87초·51.35초, 직접 곱 .108초·.053초, 직접 신경망 .057초·.029초였다. 97,536개 접두를 한 번씩 읽었다. 예측으로 결정한 경로만 따라 실행한 온라인 비용은 따로 측정하지 않았다. `python research/evaluations/rtm_carry_delivery_stopping_policy.py "$MODEL"`로 학습과 판독을 재현한다. 개발 목표를 열기 전 선택을 고정했다.
