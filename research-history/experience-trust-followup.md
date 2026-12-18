@@ -9795,3 +9795,7 @@ R1963과 R1966의 내부·직접 신경망 네 가지에서 이미 학습된 방
 ### R1639 세 백본의 예측 공동 고정
 
 [공동 예측](../research/results/rtm-autoresearch-1639-internal.json.gz) · [재구성](../research/evaluations/rtm_carry_rollout_seal.py). 세 원본에서 원인만·결과만·결합 판독을 두 번 재구성해 일치를 확인했다. 내용 해시는 `60bcc59b3d569ee55579aa0aa8d453d5caf90d724f4ac53f60cc2033bd8e41c6`, 압축 파일의 SHA-256은 `c55dc51b0b2e6101b722ac65e57bd606dd3fe3d7981df5c19b6b766c38e5cd91`이다. R1637 입력, R1638 직접 판독과 제거 예측을 대조했다. R1639와 R1870–1871의 성능 판정에 이 자료를 사용한다.
+
+### R1870 최근 응답을 유지하거나 약화하는 예측 고정
+
+[예측](../research/results/rtm-autoresearch-1870-projection.npz) · [생성](../research/evaluations/rtm_carry_probe_projection.py). 세 모델 및 두 직접 계산의 판독을 같은 범위로 제한했다. 36개 예측을 두 번 계산했고 SHA-256은 `974b6ba61069b195413f8bf43c4cc290c2c29d9c9d3b33f50edf1ad3719b5359`이다. 최근 확인 전과 확인 당시는 모두 원래 유지 예측과 일치했다. 두 판정을 시작하기 전에 R1639 공동 예측과 R1870 시점별 예측을 모두 고정했다.
