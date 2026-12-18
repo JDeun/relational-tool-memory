@@ -363,6 +363,23 @@ R2158 생성 후 판독을 별도로 재현하려면 빈 출력 경로에서 `py
 
 [같은 개발 이력에서 검증 요청률을 맞춘 비교](experience-trust-followup.md#r2181-요청률을-맞춘-단일-문턱과의-비교)에서 오류 확률의 문턱만 바꾼 대조의 평균 오차가 내부 선택보다 조금 작았다. 95% 구간은 0을 포함했다. 평균 확인 횟수를 맞추기 위해 관측 자료를 쓴 사후 비교다.
 
+## 원본이 맞았다는 확인만 따로 측정하면
+
+[독립 시험 결과와 불확실성](experience-trust-followup.md#r2178-독립-시험에서-맞았다는-확인의-가치) · [고정한 예측](../research/results/rtm-autoresearch-2177-commitment.json) · [채점 원본](../research/results/rtm-autoresearch-2178-trust.json).
+
+네 계열의 로컬 HTTP·MCP 도구에 새 요청 16,384건을 보냈다. 전달 오류만 모의했다. 이력당 8개 확인 기록 중 원본을 한 번까지 다시 요청하고 두 요청 뒤에 결과를 받았다. 의심한 기록이 실제로 틀리면 두 대조 모두 동일하게 정정했다. 원본이 맞았다는 확인까지 반영하자 오류 확률 규칙의 전체 Brier가 두 일정에서 각각 0.109%, 0.115% 줄었다. 시점을 고정한 이 비교에서는 두 개선의 95% 구간 모두 0보다 컸다.
+
+Qwen3.5-0.8B 내부 선택은 재확인을 생략할 때보다 비용 포함 오차가 작았지만, 동일한 검증을 허용한 직접 결합보다 두 일정 모두 평균 오차가 조금 컸다. 이 차이는 불확실했다. 규칙 복귀 후에는 미확인 대비 평균 오차도 커졌다. 내부 선택의 우위와 보호 조건은 충족하지 못했다.
+
+[별도 개발 자료의 판독 모사](experience-trust-followup.md#r2185-내부-판독을-훈련-평균으로-바꾼-결과)에서는 오류 확률에 순번별 훈련 평균만 더해도 내부 선택과 94.14% 일치했다. 순번과 확률을 함께 쓴 표는 일치율과 실용 동등성 기준에 미달했다.
+
+아래 명령은 보관한 도구 응답을 사용한다. 새로운 정답을 요청하지 않는다. 별도 복제본에서 Qwen 판독을 재현하려면 해당 출력 경로가 비어 있는 상태에서 R2173 생성 뒤 첫 명령을 실행한다. 둘째 명령은 별도 개발 이력에서 R2184 생성 전에 실행한다. 시간 파일과 연결된 원본 식별자는 보관한 결과에 맞춰져 있다.
+
+```sh
+python research/evaluations/rtm_carry_online_current_prospective_read.py "$QWEN_08" 3c59cf2445f70a5e42b8129cbfa215aaf47b188c7733dac777e1141930fc6b1c
+python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -652,6 +669,13 @@ check_result online_current_anchor_score 2163-anchor 191e13f8a9c872f3a6859cf48cc
 check_result online_current_threshold 2179-threshold 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21
 python research/evaluations/rtm_carry_online_current_threshold_delayed.py ee9cc65b026863595b1792b034ab853cce7f143752a7b6628d6ea241e37dd2c5
 check_result online_current_threshold_score 2181-matched ecbab070cbac92005986de5ec8b70e8a0b2381bda62031b541147e835d3c1247
+python research/evaluations/rtm_carry_online_current_panel.py
+python research/evaluations/rtm_carry_online_current_prefixes.py
+python research/evaluations/rtm_carry_online_current_prospective_frozen.py 1a228821f40d110306c1be26ededdb6aa2185af9854aba1a545be4fc19ae1947
+python research/evaluations/rtm_carry_online_current_prospective_seal.py
+check_result online_current_prospective_trial 2178-trust
+python research/evaluations/rtm_carry_online_current_distill_delayed.py 0209ed9a6be2d83e7a3fd58c9909c2035c10f1fca9abccb91e50e6fdd1e64172
+check_result online_current_distill_score 2185-tables 97fd86f6272c7ea9975130e14e8b96c47ece25b2c881bbfca367ea89a46fb7a5
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
