@@ -16343,3 +16343,23 @@ Qwen 0.8B에서 일반 문장 여섯 개의 실행 전후 로짓이 같았다. �
 [백본별 채점](../research/evaluations/rtm_carry_online_budget_backbones.py) · [추가 분석 검산](../research/evaluations/rtm_carry_online_budget_backbones_checks.py) · [이력별 삭제 검산](../research/evaluations/rtm_carry_online_budget_audit.py)
 
 독립 검산에서는 32개 이력의 양방향 비교를 모두 구성하고 대각선을 제외했다. 각 이력을 나타내는 행과 열을 실제로 삭제해 의사값을 다시 구한다. 모의 입력에서 평균 240개와 차이·하한 72개를 비교했을 때 최대 차이는 4.03×10⁻¹⁶ 미만이었다. 별도 모델 전이에는 여섯째 기록의 입력과 R3207 가중치, 출처 해시만 전달한다. 정답과 보호 구간 식별 정보는 전달하지 않는다.
+
+### R3247–3252 네 백본의 판독과 검증 자료 고정
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/9fa666c3) · [Qwen 0.8B와 주 시험 예측 공개](https://github.com/JDeun/relational-tool-memory/commit/fae8d49d) · [전이 코드](../research/evaluations/rtm_carry_online_budget_transfer.py) · [Gemma 메모리 매핑](../research/evaluations/rtm_carry_online_budget_mmap.py) · [척도 점검](../research/evaluations/rtm_carry_online_budget_precision.py)
+
+[공통 입력](../research/results/rtm-autoresearch-3247-budget-input.npz) · [Qwen 2B](../research/results/rtm-autoresearch-3248-budget-2b.npz) · [OLMo 2 1B](../research/results/rtm-autoresearch-3249-budget-olmo.npz) · [Gemma 4 E2B](../research/results/rtm-autoresearch-3250-budget-gemma.npz) · [고정 내역](../research/results/rtm-autoresearch-3251-budget-lock.json) · [수치 민감도](../research/results/rtm-autoresearch-3252-budget-precision.json)
+
+GB10에서 GPU를 쓰는 다른 작업과 분리해 네 CPU 스레드로 한 모델씩 실행했다. 처음에 컨테이너 내 의존성 경로와 읽기 전용 작업 폴더 연결을 수정했다. Gemma E2B의 첫 판독은 모델을 불러오는 도중 메모리 한도로 종료됐다. 이 시도에서는 판독 점수를 얻지 못했다. 재시도에는 CPU 메모리 한도 7GiB, 메모리와 스왑 합계 한도 9GiB를 사용했다. 큰 BF16 가중치를 원래 FP32 변환과 동일하게 조각별로 변환하고 파일에 매핑했다. 각 조각의 비트 일치를 확인했다. 모델 파일과 입력, 점수식 및 비교 대상은 유지했다.
+
+세 모델에서 각각 중복을 제거한 입력 1,498개를 읽었다. 표는 전달 오류·이력 조합을 모두 판독한 시간이다. 순수 판독 시간에는 모델 불러오기와 초기화, 일반 문장 재검사, 실제 도구 대기 시간이 들어가지 않는다. 초기화 시간은 메모리 상황에도 민감하다.
+
+| 모델 | 초기화(초) | 내부(초) | 관계 제거(초) | 선형 근사(초) |
+|---|---:|---:|---:|---:|
+| Qwen 2B | 224.43 | 2.371 | 2.342 | 0.0093 |
+| OLMo 2 1B | 50.70 | 3.322 | 3.323 | 0.0061 |
+| Gemma 4 E2B | 145.37 | 3.994 | 4.122 | 0.0100 |
+
+세 모델에서 일반 문장 여섯 개의 출력 로짓은 각각 실행 전후 같았다. 관계 제거 보정은 모두 0이었고 전체 경로·캐시 계산 검사의 최대 차이는 2.26×10⁻¹² 미만이었다. Gemma는 가중치 텐서 528개를 파일에 매핑했다. 기존 R3079–3081과 같은 모델 리비전에서 척도는 최대 상대 6.40×10⁻⁶ 미만, 혼합 미분값은 최대 절대 9.45×10⁻⁸ 미만의 차이를 보였다. 별도 민감도 검사에서 이번 내부 출력을 기존 척도로 환산하고 기존 미분값으로 선형 근사도 다시 계산했다. 각 모델의 642,816개 조합에서 배정 변경은 없었다. 기존 모델에서 모든 새 입력을 다시 계산한 결과로 확대 해석하지 않는다.
+
+네 백본의 예측과 채점 구현을 고정했다. 주 시험과 전이 시험은 정답을 함께 사용한다. 결과 파일에는 백본과 대조별 차이, 보호 구간별 이득 및 실패를 남긴다.

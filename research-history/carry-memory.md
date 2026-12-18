@@ -1302,6 +1302,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 이전 요청 454,912개와 식별자가 겹치지 않는 로컬 시험 요청 16,384개를 수집했다. 새 이력 256개로 두 번째 확인 대상을 고르는 방법을 비교한다. 보정한 선택을 쓰려면 약 4.0~4.7%의 경우에 내부 판독이 필요했다. 이 값은 판독 비율이고 예측 정확도는 정답과 대조해야 알 수 있다.
 
+## 네 백본에 같은 확인 판단을 맡겼을 때의 검산
+
+[비교 등록](https://github.com/JDeun/relational-tool-memory/commit/9fa666c3) · [판독 고정 내역](../research/results/rtm-autoresearch-3251-budget-lock.json) · [척도 점검](../research/results/rtm-autoresearch-3252-budget-precision.json)
+
+공통 Qwen 0.8B가 처음 확인할 기록을 정하고 두 번째 확인을 맡는 내부 경로만 바꿨다. Qwen 2B, OLMo 2 1B, Gemma 4 E2B에서 관계 경로를 끄면 보정이 0이었다. 세 모델의 기존 척도와 선형 근사를 다시 대입해도 각 모델의 642,816개 쌍·일정·경로 조합에서 배정이 같았다. 이 검산은 채점 전 절차다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1940,6 +1946,13 @@ python research/evaluations/rtm_carry_online_current_second_trial_checks.py
 python research/evaluations/rtm_carry_online_current_second_seal.py
 python research/evaluations/rtm_carry_online_budget_transfer.py
 python research/evaluations/rtm_carry_online_budget_backbones_checks.py
+# 원본 가중치에서 세 백본을 다시 계산할 때만 아래 세 줄을 별도 출력 경로로 실행한다.
+p=research/evaluations/rtm_carry_online_budget
+lock=92ad1b7d26eb4ec4f216efcb93cb90557ed8030128b0482ce887e360705e2bfd
+# python ${p}_transfer.py "$QWEN_2B" 2B "$work/3248.npz" "$lock"
+# python ${p}_transfer.py "$OLMO_1B" olmo-1b "$work/3249.npz" "$lock"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python ${p}_mmap.py "$GEMMA_E2B" gemma-e2b "$work/3250.npz" "$lock"
+check_result online_budget_precision 3252-budget-precision
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
