@@ -671,6 +671,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2456-response-08.npz" "$r-2457-respo
 
 [이력 384개를 하나씩 제외](experience-trust-followup.md#r24782480-이력-제외와-동시-하한)해도 규칙 복귀 구간에서 내부 갱신이 MLP보다 평균 오차가 낮았다. 두 일정과 전체·복귀 구간, 여덟 대조를 함께 고려한 95% 하한은 모두 0 이하였다. 이 신호만으로는 후보를 채택할 수 없다.
 
+## 과거 경험의 영향이 지속되는지 추적하면
+
+[시간에 따른 차이를 사용한 개발 비교](experience-trust-followup.md#r24812486-두-예측의-차이가-지속되는-정도를-사용한-결과)에서는 확인 사실을 쓸 때와 쓰지 않을 때의 예측 차이가 얼마나 지속됐는지 기록했다. 기존 내부 후보보다 전체와 규칙 복귀 평균 오차가 두 일정에서 조금 줄었다. 전체 오차는 시간 정보를 동일하게 쓴 MLP와 같은 쓰기의 쌍선형 근사보다 컸다. 미리 정한 32개 비교 중 동시 하한이 양수인 경우는 없었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1062,6 +1066,9 @@ check_result online_current_trust_revise 2474-revise
 check_result online_current_trust_revise_score 2477-revise
 python research/evaluations/rtm_carry_online_current_trust_sensitivity_checks.py
 check_result online_current_trust_sensitivity 2480-sensitivity
+python research/evaluations/rtm_carry_online_current_trust_traces_checks.py
+check_result online_current_trust_traces 2484-traces
+check_result online_current_trust_traces_score 2486-traces
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
