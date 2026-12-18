@@ -23,12 +23,24 @@ def report(lock):
         errors = f["errors"]
     assert errors.shape == (216,) and errors.max() < 1e-9
     assert pred.shape == (9, 384, 9, 64)
+    return compare(2160, lock, source, trial.NAMES, data, pred, errors)
+
+
+def compare(run, lock, source, names, data, pred, errors):
+    assert (
+        len(set(names))
+        == len(names)
+        == len(pred)
+        == len(data["start"])
+        == len(data["choices"])
+    )
+    assert names[0] == "internal"
     raw, masks = review.previous.risks(pred)
     net = review.paid(raw[None], data["start"])[0]
     draws = review.paired.draws()
     primary = {}
     rates = {}
-    for i, k in enumerate(trial.NAMES):
+    for i, k in enumerate(names):
         choices = data["choices"][i]
         rates[k] = {
             "call": float(((choices >= 0) @ review.select.WEIGHT).mean()),
@@ -42,10 +54,10 @@ def report(lock):
             primary[k] = row
     gates = score.gates(primary, rates["relationOff"]["changed"])
     return {
-        "run": 2160,
+        "run": run,
         "source": lock,
         "decisions": source,
-        "names": list(trial.NAMES),
+        "names": list(names),
         "price": review.PRICE,
         "draws": len(draws),
         "auditMax": float(errors.max()),

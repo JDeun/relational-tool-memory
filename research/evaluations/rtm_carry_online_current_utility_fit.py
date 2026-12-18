@@ -27,8 +27,9 @@ def load(lock):
     )
 
 
-def logits(x, score, cut):
-    return torch.log((x[..., 1, 7] + 1e-5) / (cut + 1e-5)) + 2 * score.tanh()
+def logits(x, score, cut, error_anchor=False):
+    value = x[..., 0, 5] if error_anchor else x[..., 1, 7]
+    return torch.log((value + 1e-5) / (cut + 1e-5)) + 2 * score.tanh()
 
 
 def expected(z, reward):
@@ -50,7 +51,7 @@ def scores(reader, x, k, w):
     return model.read(reader, x.reshape(-1, 2, 8), w, k).reshape(x.shape[:-2])
 
 
-def fit(reader, x, r, cut, k):
+def fit(reader, x, r, cut, k, error_anchor=False):
     init = (
         torch.zeros(1, dtype=x.dtype)
         if k == "constant"
@@ -62,7 +63,7 @@ def fit(reader, x, r, cut, k):
     losses = []
     for i in model.order().tolist():
         opt.zero_grad(set_to_none=True)
-        z = logits(x[i], scores(reader, x[i], k, w), cut)
+        z = logits(x[i], scores(reader, x[i], k, w), cut, error_anchor)
         loss = -(weights @ expected(z, r[i]))
         loss.backward()
         assert w.grad.isfinite().all()
@@ -72,7 +73,7 @@ def fit(reader, x, r, cut, k):
 
 
 @torch.no_grad()
-def predict(reader, x, w, times, cut, weights_path=WEIGHTS):
+def predict(reader, x, w, times, cut, weights_path=WEIGHTS, error_anchor=False):
     rows = x.reshape(-1, 2, 8)
     probe = rows[torch.linspace(0, len(rows) - 1, 16).long()]
     checks = model.audit(reader, probe, torch.from_numpy(w["internal"]))
@@ -90,9 +91,11 @@ def predict(reader, x, w, times, cut, weights_path=WEIGHTS):
     assert raw[-1].abs().max() < 1e-10 and raw.isfinite().all()
     # Use the exact null contribution to avoid tipping equality at the cut.
     raw[-1] = 0
-    choices = choose(logits(x, raw, cut)).numpy()
+    choices = choose(logits(x, raw, cut, error_anchor)).numpy()
     with np.load(data.trial.select.PATH) as f:
-        np.testing.assert_array_equal(choices[-1], f["choices"][3])
+        np.testing.assert_array_equal(
+            choices[-1], f["choices"][4 if error_anchor else 3]
+        )
     return {
         "source": w["source"],
         "weights": np.array(model.sha(weights_path)),
@@ -103,7 +106,16 @@ def predict(reader, x, w, times, cut, weights_path=WEIGHTS):
     }
 
 
-def main(path, lock, *, loader=load, weights_path=WEIGHTS, output=PATH, timing=TIME):
+def main(
+    path,
+    lock,
+    *,
+    loader=load,
+    weights_path=WEIGHTS,
+    output=PATH,
+    timing=TIME,
+    error_anchor=False,
+):
     x, test, reward, cut = loader(lock)
     start = perf_counter()
     reader = model.net.Reader(path)
@@ -120,11 +132,11 @@ def main(path, lock, *, loader=load, weights_path=WEIGHTS, output=PATH, timing=T
     }
     for k in FIT:
         start = perf_counter()
-        weights[k], weights[k + "_loss"] = fit(reader, x, reward, cut, k)
+        weights[k], weights[k + "_loss"] = fit(reader, x, reward, cut, k, error_anchor)
         times["train"][k] = perf_counter() - start
         print("train", k, times["train"][k], flush=True)
     model.save(weights_path, weights)
-    doc = predict(reader, test, weights, times, cut, weights_path)
+    doc = predict(reader, test, weights, times, cut, weights_path, error_anchor)
     assert before.shape == (6, 248320) and torch.equal(
         before, reader.base.net.ordinary()
     )

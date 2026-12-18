@@ -14,7 +14,14 @@ PATH = fit.PATH.with_name("rtm-autoresearch-2153-decisions.npz")
 DELAY = "ca41e1ebee0cc4ed060e40172c99c5251c5497922d5450c458cf161bf8648891"
 
 
-def validate(lock, *, output=fit.PATH, weights_path=fit.WEIGHTS, loader=fit.load):
+def validate(
+    lock,
+    *,
+    output=fit.PATH,
+    weights_path=fit.WEIGHTS,
+    loader=fit.load,
+    error_anchor=False,
+):
     assert model.sha(output) == lock
     with np.load(output) as f, np.load(weights_path) as w:
         assert str(f["weights"]) == model.sha(weights_path)
@@ -43,7 +50,8 @@ def validate(lock, *, output=fit.PATH, weights_path=fit.WEIGHTS, loader=fit.load
             other = fit.scores(None, x, k, torch.from_numpy(w[k]))
             np.testing.assert_allclose(raw[j], other.numpy(), rtol=0, atol=1e-12)
         choices = f["choices"]
-        v = np.log((x.numpy()[..., 1, 7] + 1e-5) / (cut + 1e-5)) + 2 * np.tanh(raw)
+        value = x.numpy()[..., 0, 5] if error_anchor else x.numpy()[..., 1, 7]
+        v = np.log((value + 1e-5) / (cut + 1e-5)) + 2 * np.tanh(raw)
         hit = v >= 0
         np.testing.assert_array_equal(
             choices, np.where(hit.any(-1), hit.argmax(-1), -1)
