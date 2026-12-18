@@ -70,6 +70,8 @@
 
 [도구 예측 손해를 제한한 선택](../research/results/rtm-autoresearch-1861-allowance.npz)은 예상 Brier 손해가 0.00025 이내인 후보 중 두 원인을 더 잘 가르는 지점을 골랐다. [실제 차이](../research/results/rtm-autoresearch-1862-allowance.json)는 5% 오류로 다시 계산한 도구 정책보다 전체 도구 오차가 0.000159 작고, 기존 정책보다는 0.000144 컸다. 두 차이의 95% 구간 모두 0을 포함했다. 예상 손해를 제한한 것만으로 원인 구분과 도구 예측이 함께 개선되지는 않았다.
 
+[이력당 여덟 번씩 답을 누적한 실험](../research/results/rtm-autoresearch-1864-later.json)에서도 두 목표가 갈렸다. 원인 구분을 우선하면 출처가 맞고 규칙 변화나 고장이 발생한 1,291건에서 조건부 원인 Brier가 0.197181에서 0.171360으로 줄었다. 전체 24,576건의 도구 Brier는 0.170194에서 0.172465로 늘었다. 도구 손해를 제한한 방식은 0.170120으로 차이가 불확실했다. 기존 개발 기록에 직접 계산을 적용한 결과다. 세 방식 모두 과거 답을 유지하므로 기억을 지운 대조는 R1641을 참조한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -156,6 +158,8 @@ python research/evaluations/rtm_carry_probe_allowance.py
 check_result probe_allowance_score 1862-allowance
 python research/evaluations/rtm_carry_rollout.py
 check_result rollout_score 1636-rollout
+python research/evaluations/rtm_carry_probe_later.py
+check_result probe_later_score 1864-later be2402bf280fb5d21aa3bf742134ee3400c2e49c104e5713da2ca89ac0d00579
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
