@@ -3,6 +3,7 @@
 import json
 
 import numpy as np
+import rtm_carry_online_budget_matched as matched
 import rtm_carry_online_budget_trial as trial
 import rtm_carry_online_budget_trial_checks as checks
 import torch
@@ -63,6 +64,10 @@ def replay():
     ref = json.loads(reader.SCORE.read_text())["average"]["rows"]
     scored = trial.score(doc, y, mask)
     checks.check(doc, y, mask, scored)
+    print(
+        "receipt split max error",
+        matched.evaluate(doc, y, d["flips"], scored)["maxError"],
+    )
     diffs = []
     for key, output in scored["rows"].items():
         expected = ref["3246/" + key]
