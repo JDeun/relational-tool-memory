@@ -167,10 +167,17 @@ def collect(r, folder):
         else:
             first, one = f["first"], f["one"]
         two = f["pairs"][..., 5, :]
+    reconstruct(
+        RUNS[r], SOURCES[r], lock, LOCKS[r], steps, flips, first, one, two, dest
+    )
+
+
+def reconstruct(n, source, lock, predictions, steps, flips, first, one, two, dest):
+    assert not dest.exists()
     assert first.max() < 4 and first.min() >= 0
     start = perf_counter()
     values = []
-    with patch.object(panel.ref, "panel", SOURCES[r]):
+    with patch.object(panel.ref, "panel", source):
         for i, (args, slots, bits) in enumerate(panel.ref.rows()):
             np.testing.assert_array_equal(args[3], steps[i])
             raw = tree(args, slots)
@@ -206,7 +213,7 @@ def collect(r, folder):
                     )
             values.append(result)
             if (i + 1) % 32 == 0:
-                print(RUNS[r], i + 1, perf_counter() - start, flush=True)
+                print(n, i + 1, perf_counter() - start, flush=True)
     joint = np.stack(values, axis=2)
     assert joint.shape == (2, 2, 256, 9, 64, 4, 2)
     raw = unpack(joint)
@@ -227,12 +234,12 @@ def collect(r, folder):
         {
             "cross": preds[2:],
             "source": np.array(lock),
-            "predictions": np.array(LOCKS[r]),
+            "predictions": np.array(predictions),
             "error": np.array(error),
-            "trial": np.array(RUNS[r]),
+            "trial": np.array(n),
         },
     )
-    print(RUNS[r], error, perf_counter() - start, flush=True)
+    print(n, error, perf_counter() - start, flush=True)
 
 
 if __name__ == "__main__":
