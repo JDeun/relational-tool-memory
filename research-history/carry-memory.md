@@ -1383,6 +1383,12 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 [사용 기간을 나눈 R3336](../research/results/rtm-autoresearch-3336-interval-score.json)에서는 첫 판단을 유지하는 동안의 결과로 첫 반영 비율을 학습했다. 새 관측이 들어와 다시 판단하면 그 뒤의 결과는 두 번째 판단에 반영했다. 기존 학습과 순서를 맞춰 비교한 결과 8개 중 4개 조건에서만 개선됐다. 첫 확인 대비 평균 Brier 감소량은 10⁶배 단위로 41.751에서 41.607로 줄었다. 손해 구간은 40개 중 10개로 같았다. 이 변경은 채택하지 않았다.
 
+## 네 집단별로 신뢰도를 낮추면 전체 이득과 보호를 함께 얻을까
+
+[두 시험의 탐색 R3344](../research/results/rtm-autoresearch-3344-frontier.json)는 가장 좋은 대조의 평균 이득과 가장 적은 손해 구간 수를 동시에 달성할 수 있는지 살폈다. 첫 확인 대비 평균 Brier 감소량이 10⁶배 단위로 41.691 이상이고 40개 중 손해가 난 구간이 4개 이하여야 한다. 이는 두 대조에서 각각 가져온 조건이다.
+
+R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에서 최선의 이득은 16.910이었다. 기록 정정 여부와 다음 관측 전후로 나눠 194,481개 배율 조합을 비교하면 38.929였다. 직접 전부 반영의 비율을 같은 방식으로 나누면 38.834였다. 세 방식 모두 격자에서 두 요구를 함께 만족하지 못했다. 평가 정답을 이용한 진단이어서 실제로 사용할 배율을 결정하는 실험은 아니다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2064,6 +2070,7 @@ python research/evaluations/rtm_carry_online_budget_order_checks.py
 # python research/evaluations/rtm_carry_online_budget_interval.py "$QWEN_08" "$work/3333-interval.npz"
 # cmp "$work/3333-interval.npz" research/results/rtm-autoresearch-3333-interval.npz
 check_result online_budget_interval_score 3336-interval-score
+check_result online_budget_frontier 3344-frontier
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
