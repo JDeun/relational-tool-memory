@@ -1218,6 +1218,12 @@ R3086 자료에서 기존 예측과 확인 미반영 예측을 섞는 비율을 
 
 정답을 본 MLP6 단독의 사후 분석에서는 두 크기를 함께 쓰는 비율표 하나로 개발 자료와 R3086의 48개 기준을 동시에 개선할 수 있었다. 한쪽 크기만 쓰면 수학적으로 불가능했다. 다른 이력에서 얻은 비율표가 실제로 그런 성능을 낼 수 있다는 뜻은 아니다.
 
+## 정정 직후에 읽은 관계를 후속 관측 뒤에도 계속 쓰면?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/5e901395) · [학습된 계수](../research/results/rtm-autoresearch-3137-retain.json) · [결과](../research/results/rtm-autoresearch-3140-retain-score.json)
+
+R3086 자료에서 네 모델 모두 변화 시점을 옮긴 두 조건에서는 전체 오차가 줄었고, 통상 시점의 두 조건에서는 늘었다. 기준은 같은 MLP6 예측에서 출발해 후속 관측 뒤에 추가 조정을 하지 않는 경우다. 내부 판독이 자기 수식 근사보다 나았던 조건은 19/32, 계수를 고정하고 해당 판독만 제거한 경우보다 나았던 조건은 15/32였다. 판독을 유지하는 방법의 일관된 우위를 확인하지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1811,6 +1817,9 @@ check_result online_current_increment_table_score 3124-table-score 4ce6c57de9c64
 check_result online_current_increment_robust 3129-robust 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87
 check_result online_current_increment_robust_score 3132-robust-score 8d62bc5544aab6a57f8832d4af1673de6cbb3746542f6be105d815ab428f8aee c141b3fb89bce5d665c63a2c2c926f6f8fdc892c415558d8975e9910e9cda4c0 509d2bc230d4d035603eb9f1ab3403bf75fe342c2ceef56ed1b005a377180421
 python research/evaluations/rtm_carry_online_current_increment_robust_checks.py
+python research/evaluations/rtm_carry_online_current_increment_retain_checks.py
+check_result online_current_increment_retain 3137-retain 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87
+check_result online_current_increment_retain_score 3140-retain-score 982597cab8b0a26ddade62369017df89a6de3f3af64d1c3995085133b18e8aea 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
