@@ -44,7 +44,9 @@ def run(path, lock):
         x = torch.from_numpy(f["x"].reshape(-1, 2, 8))
     weights_by_rule = weights()
     start = perf_counter()
-    reader = model.net.Reader(path)
+    # Frozen reader initialization calibrates an input gradient, without fitting.
+    with torch.enable_grad():
+        reader = model.net.Reader(path)
     before = reader.base.net.ordinary()
     probe = x[torch.linspace(0, len(x) - 1, 16).long()]
     checks = []
