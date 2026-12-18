@@ -1124,6 +1124,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 다음 관측 전까지 확인의 영
 
 기존 다섯 시험에서 Qwen3.5-0.8B의 내부 판독이 네 전체에서 기존 판독, 직접 결합과 관계 제거보다 평균 오차가 작았다. 첫 후속 관측 이후를 동일하게 맞춰도 직접 결합보다 앞섰다. 그러나 작은 MLP가 네 전체에서 내부 판독을 이겼다. 이동 넷째의 고장 구간에서는 확인 무시보다 손해가 남았다. 독립 시험 후보 기준에 미달했다.
 
+## 작은 신경망이 판단한 뒤 내부 관계 기억을 더하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/655cebb9) · [시험별 계수와 결과](../research/results/rtm-autoresearch-3022-extra.json)
+
+Qwen3.5-0.8B의 기존 다섯 시험에서 첫 후속 관측 전까지만 작은 MLP 판단에 내부 기억을 더했다. 규칙 복귀 네 조건 중 세 곳에서 평균 오차가 줄었지만 전체 오차는 네 곳 모두 커졌다. 같은 MLP에 두 번째 판독을 더하는 대조도 전체 네 곳 중 세 곳에서 내부 판독을 앞섰다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1684,6 +1690,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_neutral_cells
 check_result online_current_pool_response_neutral_cells 3007-neutral-cells e2fe86d89cd911ae4b9d608d76c959a310c79796915905276823cb961bb775e3
 python research/evaluations/rtm_carry_online_current_pool_response_centered_checks.py
 check_result online_current_pool_response_centered 3015-centered 0dca124cfec160fdf264cb2ebd02ff23b2d31c00e1d9ed1350af625490188817
+python research/evaluations/rtm_carry_online_current_pool_response_extra_checks.py
+check_result online_current_pool_response_extra 3022-extra 51f209f6c3661562f05ab75cb49851acd1d8ee0ef19df464ad100c310591de35
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
