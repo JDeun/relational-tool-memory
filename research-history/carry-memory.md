@@ -37,6 +37,7 @@
 | 실제 변화를 알려 주지 않으면? | 내부 점수로 활성 확률만 바꾸자 세 모델 모두 변화 여부 오차는 평균상 작아졌고 도구 오차는 커졌다. 두 지표의 전체 95% 구간은 모두 0을 포함했다. | [활성 확률만 조절](../research/results/rtm-autoresearch-1595-activity.json) |
 | 변화 감지가 나아져도 도구 예측에 도움이 안 된 이유는? | 정상과 변화 중의 예측 차이가 큰 요청에 더 큰 비중을 주면 세 모델에서 감지 이득의 평균이 음수였다. 두 예측을 정답에 맞춰 매번 섞어도 아홉 조건 중 여덟 곳은 기준 미달이다. | [오차 분해와 상한](../research/results/rtm-autoresearch-1596-detection.json) |
 | 변화 판단의 학습 목표를 바꾸면? | 도구 예측 차이의 제곱을 가중치로 쓴 쌍선형 직접 계산은 단순 감지 학습보다 세 집합에서 모두 도구 오차를 줄였다. 기존 최선 대조에는 세 집합 모두 미달했다. | [학습 목표 비교](../research/results/rtm-autoresearch-1599-utility.json) |
+| 같은 가중 학습을 모델 내부에서 실행하면? | 세 모델 모두 내부 보정을 끄면 평균 도구 오차가 조금 커졌지만 세 구간 모두 0을 포함했다. 같은 가중 쌍선형 계산보다 오차가 줄어든 모델은 OLMo 하나였다. | [세 모델 비교](../research/results/rtm-autoresearch-1600-utility.json) |
 | 민감도와 요청의 대응이 중요했나? | 쌍선형 직접 계산에서 대응을 유지하면 전체 도구 오차가 임의 배정 31개 중 30개보다 작았다. 이득은 주로 안정 구간에서 나왔고 집합별로 순위 차이가 컸다. | [가중치 순열 비교](../research/results/rtm-autoresearch-1602-permutation.json) |
 | 학습 순서가 달라도 이득이 유지되나? | 16개 순서 모두 단순 감지와 균등 배정보다 전체 오차가 줄었다. 단순 감지와 비교하면 규칙 변경 중에는 16회, 검사 고장 중에는 15회 오차가 커졌다. 기존 최선에는 모두 미달했다. | [순서별 비교](../research/results/rtm-autoresearch-1604-order.json) |
 | 변화 중 감지 손실을 늘리는 방향을 학습에서 줄이면? | 가중 학습 대비 변화 중 도구 오차를 줄인 경우가 16회 중 2회였다. 무작위로 보호 위치를 고른 대조 대비 평균 이득도 음수였다. | [갱신 제약 검증](../research/results/rtm-autoresearch-1606-guard.json) |
@@ -62,6 +63,10 @@
 | 오류 감지에 유리한 곳을 다시 확인하면? | 연속 오류 중 반전 감지와 도구 예측이 나아졌다. 원본에서는 손해가 났고 네 조건 평균은 고정 위치에 미달했다. | [진단용 확인 위치 비교](../research/results/rtm-autoresearch-1647-diagnostic.json) |
 
 상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
+
+## 규칙 변화와 검사 고장을 구별하는 검사를 고르면 어떨까
+
+[사전 선택](../research/results/rtm-autoresearch-1859-excursion.npz)에서 두 원인이 서로 다른 응답을 낼 것으로 기대되는 위치를 고르고, [한 위치의 답만 사용한 결과](../research/results/rtm-autoresearch-1860-excursion.json)를 도구 예측 오차 감소가 가장 클 것으로 기대되는 위치와 비교했다. 동일한 로컬 검사 기록 3,072건을 재사용했다. 5% 오류를 가정했을 때 출처가 맞고 실제로 두 원인 중 하나가 발생한 200건에서 조건부 원인 Brier가 0.129250에서 0.107123으로 줄었다. 전체 검사 기회의 도구 Brier는 0.102012에서 0.118932로 늘었다. 두 지표의 대상이 다르다. 한 단계의 직접 선택 실험이며 장기간 누적이나 내부 RTM의 이득은 검증하지 않았다.
 
 ## 저장한 자료로 재현
 
@@ -103,6 +108,11 @@ check_result detection 1596-detection
 python research/evaluations/rtm_carry_blocks.py --folder "$work"
 python research/evaluations/rtm_carry_utility.py --folder "$work"
 check_result utility_score 1599-utility --folder "$work"
+for m in olmo-1b qwen-2b gemma-e2b
+do
+  cp "research/results/rtm-autoresearch-1600-$m.json.gz" "$work/r1600-$m.json.gz"
+done
+check_result utility_internal 1600-utility --folder "$work" --score 986d43dd232e36bc4be19d6498a1b1c3b59ed98709118ec6a489f5ccf02f3583
 python research/evaluations/rtm_carry_permutation.py --folder "$work"
 check_result permutation_score 1602-permutation
 python research/evaluations/rtm_carry_order.py --folder "$work"
@@ -138,6 +148,8 @@ check_result alternative_score 1631-alternative
 python research/evaluations/rtm_carry_probe_receipts.py
 python research/evaluations/rtm_carry_probe_policy.py
 check_result probe_policy_score 1634-probe
+python research/evaluations/rtm_carry_probe_excursion.py
+check_result probe_excursion_score 1860-excursion
 python research/evaluations/rtm_carry_rollout.py
 check_result rollout_score 1636-rollout
 python research/evaluations/rtm_carry_retained_checks_trial.py
