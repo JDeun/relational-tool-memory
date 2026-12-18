@@ -10619,3 +10619,11 @@ R2061과 같은 두 시기·두 크기에서 두 항의 합이 원래 이득 차
 주 질문은 R2062에서 찾은 2B의 시기별 차이가 재현되는가이다. R2060의 짝 선택을 변경하지 않는다. 정상 전달에서 반전 전달을 뺀 잔차 이득의 차이를 구한 후 통상에서 이동을 뺀다. 통상과 두 시기의 차이가 모두 음수일 것으로 예상한다. 두 95% 구간의 상한이 모두 0 미만이고 시기별로 64개 이상 이력에서 짝을 얻어야 재현으로 본다. 표본이 부족하면 불충분으로 기록하고 임의로 추가하지 않는다. 두 시기 각각 네 계열 안에서 이력 단위로 50,000회 짝 재표집하며 시드는 207701, 207702다. 중점 분해와 0.8B는 보조 진단으로 남긴다.
 
 별도로 2B 만료 방식의 주 혼합 성능은 R2059의 모든 대조에 대해 두 시기 각각 .0005 이상 및 95% 하한 양수, 원본 손해 .0005 이내, 모든 보호 구간에서 손해 없음을 요구한다. 채택에는 실패할 것으로 예상한다. 시기 차이가 재현되어도 성능 우위 판정을 대신하지 않는다. 이 시험에서는 관측과 조회 횟수를 맞춘다. 계산 시간이 다른 모델을 같은 시간으로 제한한 우위는 주장하지 않는다.
+
+### R2063–2077 독립 시험의 실행 코드와 사전 검사
+
+[도구 환경](../research/evaluations/rtm_carry_transfer_domains.py) · [관측 점검](../research/evaluations/rtm_carry_transfer_panel.py) · [경로와 0.8B](../research/evaluations/rtm_carry_transfer_prospective.py) · [2B](../research/evaluations/rtm_carry_transfer_prospective_large.py) · [계수 고정](../research/evaluations/rtm_carry_transfer_prospective_frozen.py) · [파일 목록 검사](../research/evaluations/rtm_carry_transfer_prospective_seal.py) · [정답 수집과 평가](../research/evaluations/rtm_carry_transfer_prospective_trial.py).
+
+[이전 자료로 확인한 예측 재현](../research/evaluations/rtm_carry_transfer_prospective_checks.py)에서 보정기 학습용 정답 읽기를 강제로 차단했다. 저장한 계수를 사용해 두 크기의 R2058 예측 전체와 R2060의 비교 쌍을 동일하게 복원했다. [판정 검사](../research/evaluations/rtm_carry_transfer_prospective_trial_checks.py)에서는 이전 자료를 이전 시드와 서명 해석으로 채점해 R2059의 모든 대조와 R2062의 시기 차이를 재현했다. 경계값 0은 재현 실패, 한 시기라도 이력이 63개라면 불충분으로 판정했다. 두 파일의 다섯 검사가 통과했다. 이 결과는 채점기의 재현성만 검증한다.
+
+2B 판독은 CPU 네 스레드를 쓰는 네트워크 차단 컨테이너에서 실행한다. 로컬과 GB10의 판독 관련 여섯 파일의 SHA-256, 전달 표본 시드와 모델 리비전을 대조했다. 두 크기에 같은 관측 파일을 사용하며, 파일 목록 252개에는 훈련 시 고정한 가중치와 R2058의 보정 계수가 포함된다. 아직 새 시험의 도구 정답은 실행하지 않았다.

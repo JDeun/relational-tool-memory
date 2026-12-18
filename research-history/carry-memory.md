@@ -272,6 +272,14 @@ Qwen3.5-0.8B에서 학습한 경험과 관계의 쓰기 행렬을 Qwen3.5-2B에 
 
 [잔차의 방향과 크기를 바꾼 교차 검증](../research/results/rtm-autoresearch-2056-size-crossfit.json)도 채택 기준에 도달하지 못했다. 2B에서는 모사식이 설명하지 못하는 신호를 남겨 두면 세 집합 모두 최초 선택에서 오차가 줄고, 추가 확인을 받은 뒤에는 오차가 늘었다. 두 상황 모두 구간에 0이 포함됐다. [계산 방법과 재현 환경](experience-trust-followup.md#r2051-채점기-대조-검사)
 
+## 새 확인이 도착하면 이전 판단을 중단해야 할까
+
+두 크기의 Qwen에서 직접 모사식으로 설명하기 어려운 내부 신호만 따로 떼었다. 한 기록을 처음 사용한 뒤 도구에서 확인을 더 받으면 그 기록의 내부 신호 사용을 멈췄다. [이전에 0.8B로 조사한 256개 이력의 재분석](../research/results/rtm-autoresearch-2059-expire-trial.json)에서 2B는 내부 신호를 계속 쓰는 경우보다 통상 시기에 오차가 .00000335 늘고, 변화 시점을 옮기면 .00000118 줄었다. 두 구간 모두 0을 포함했다. 새 확인이 왔다는 사실 하나로 중단 시점을 정하기 어려웠다.
+
+[같은 기록을 고른 채 마지막 확인의 전달값만 바꾼 1,547쌍](../research/results/rtm-autoresearch-2061-twins-trial.json)을 비교했다. 정상 전달에서 내부 신호가 더 유리하리라는 예상은 빗나갔다. 2B의 통상 시기에는 반전된 경우에 내부 신호가 주는 상대적 이득이 더 컸고 이동 시기에는 차이가 불확실했다. [두 시기의 차이를 나눠 본 진단](../research/results/rtm-autoresearch-2062-twins-decomposition.json)에서는 두 예측의 중점보다 보정량이 달라진 항의 기여가 컸다. 이미 결과를 본 자료에서 나온 가설이므로 실제로 전달 오류가 발생하면 이득이라는 뜻으로 해석할 수 없다.
+
+2B 판독 재생성에는 2B 체크포인트 디렉터리와 새 출력 파일을 지정해 `python research/evaluations/rtm_carry_transfer_read.py "$QWEN_2B" "$work/read.npz"`를 쓴다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -492,6 +500,12 @@ check_result transfer_clock 2053-size-bound "$size_read"
 python research/evaluations/rtm_carry_transfer_basis.py "$size_read"
 python research/evaluations/rtm_carry_transfer_calibration.py 2cf3d7c91258e60103b8cc911fe86f69fe4463cbaade81b6533741df965f34db
 check_result transfer_calibration_trial 2056-size-crossfit e4887cf777c233a1a2c7cefa8289d6b1b5a2609e33ca33196dc502ef867990cc
+python research/evaluations/rtm_carry_transfer_expire.py 304a9875bf7cd72806aa1fe99e57b7f47a9a9768085c89940899c3835515ac26
+expiration=ca46adedc4dba289979f5c7ca77a78570ade552d8cb3365b84816bb19c3b21f5
+check_result transfer_expire_trial 2059-expire-trial "$expiration"
+python research/evaluations/rtm_carry_transfer_twins.py
+check_result transfer_twins_trial 2061-twins-trial "$expiration"
+check_result transfer_decompose 2062-twins-decomposition
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
