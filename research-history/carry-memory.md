@@ -1456,6 +1456,14 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 36개 동시 하한이 모두 0 이하였다. 보호 구간 20개 중 9개에서 내부 방식이 한 번만 확인했을 때보다 나빠졌다. 20% 반영도 8개 구간에서 손해를 봤다. [처음 판단을 맞춘 R3464](../research/results/rtm-autoresearch-3464-matched.json)에서 마지막 판독만 내부로 바꿀 때 평균 이득은 +1.142였지만 하한은 −1.248이었다. 내부 방식이 첫 비율을 그대로 유지했을 때보다 재판독해서 얻은 이득은 −0.307이었다. 개발 시험의 평균 개선이 반복되지 않았다.
 
+## 내부 RTM이 직접 학습보다 앞선 이유는 무엇이었을까
+
+[세 가지 원인 확률만 훈련 평균으로 교체한 R3472](../research/results/rtm-autoresearch-3472-centroid-score.json)에서 이력에 맞는 원인 확률을 넣은 내부 방식은 기존 두 시험에서 소폭 좋아졌지만 새 시험 R3456에서는 나빠졌다. 12개 조건 중 8개가 개선돼 사전에 정한 9개에 미달했다.
+
+[반영률의 기여를 나눈 R3480](../research/results/rtm-autoresearch-3480-reliance-split.json)에서 새 시험의 내부 RTM과 직접 학습 사이의 이득 차이 +2.670은 평균 반영률 차이 +2.787과 이력별 추가 조절 차이 −0.117로 나뉘었다. 단위는 Brier 감소량의 10⁶배다. 새 정보가 예측을 크게 바꾼 요청에 더 큰 가중을 두면 내부는 평균 92.23%, 직접 학습은 99.09%를 반영했다. 새 시험에서 덜 반영한 것이 유리했다.
+
+[이력 256개를 하나씩 제외해 본 R3488](../research/results/rtm-autoresearch-3488-deletion.json)에서 한 이력을 제외하면 20% 고정 반영과 전부 반영의 순위가 뒤집혔다. 정답을 보고 고른 공통 최적 비율은 전체 29.67%, 한 이력을 제외한 경우 18.00~69.16%였다. 한 비율을 모든 환경에 쓸 근거는 부족하다. 주 시험에서는 모든 이력을 유지했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2181,6 +2189,11 @@ python research/evaluations/rtm_carry_online_budget_seal.py
 check_result online_budget_trial 3456-trust-trial
 python research/evaluations/rtm_carry_online_budget_trial_checks.py
 check_result online_budget_matched 3464-matched
+# 같은 시점과 입력 수로 원인 확률 세 항목만 바꾸는 실험
+# python research/evaluations/rtm_carry_online_budget_centroid.py "$QWEN_08"
+check_result online_budget_centroid_score 3472-centroid-score
+check_result online_budget_split 3480-reliance-split
+check_result online_budget_deletion 3488-deletion
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
