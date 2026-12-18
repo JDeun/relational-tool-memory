@@ -468,6 +468,26 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 별도 복제본에서 R2289 출력을 생성하려면 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_deadline_fit.py "$QWEN_08"`을 실행한다. 아래 명령은 이미 저장한 가중치와 판독을 쓴다.
 
+## 관계 기억이 확인 순번을 바꾸는 경우
+
+[확률에 따라 확인하는 실험](experience-trust-followup.md#r22922294-확률에-따라-한-번-확인한-결과)에서 다섯 방식 모두 경보가 기준을 넘는 즉시 확인할 때보다 평균 오차가 컸다. Qwen 내부 RTM의 전체 Brier는 확률을 따라 선택하면 0.00004393 커졌다.
+
+[Qwen 두 크기](experience-trust-followup.md#r22952299-크기-전이와-비선형-상호작용-결과)에서 모델별로 내부 상호작용을 8×8 행렬로 근사했다. 0.8B와 2B에서 원래 내부와 근사가 같은 기록을 선택한 비율은 각각 99.40%, 99.46%였다. 행렬을 만들려면 모델과 학습한 쓰기 가중치가 필요하다. 이 비교는 행렬을 만든 뒤에도 매번 전체 내부 계산을 거칠 가치가 있는지 묻는다.
+
+[OLMo와 Gemma로 이식](experience-trust-followup.md#r23002305-olmo와-gemma의-확인-순번-비교)한 뒤 Qwen 0.8B와 같은 기록을 고른 비율은 각각 98.45%, 91.52%였다. 둘 중 하나라도 관계 쓰기를 끈 규칙과 다른 순번을 고른 경우에는 45.71%, 21.77%로 내려갔다. Gemma에서는 예전 규칙이 돌아왔을 때 내부가 자체 8×8 근사보다 예측 오차가 컸다. 네 모델 모두 같은 개발 요청 24,576건에서 사전 기준을 통과하지 못했다.
+
+다음 명령은 로컬에 준비한 체크포인트에서 판독을 다시 만든다. 입력 경로에는 코드에 명시한 체크포인트 파일과 출처 기록이 있어야 한다. 실행 시간과 장치별 반올림에 따라 파일 해시가 달라질 수 있다. 아래의 저장 자료 재현 명령은 공개한 원본의 해시를 검사한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+tmp=$(mktemp -d)
+script=research/evaluations/rtm_carry_online_current_alarm
+python "${script}_size.py" "$QWEN_08" 0.8B "$tmp/q08.npz"
+python "${script}_size.py" "$QWEN_2" 2B "$tmp/q2.npz"
+python "${script}_port.py" "$OLMO_1" olmo-1b "$tmp/olmo.npz"
+python "${script}_port.py" "$GEMMA_E2B" gemma-e2b "$tmp/gemma.npz"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -805,6 +825,10 @@ check_result online_current_alarm_parts 2283-parts
 python research/evaluations/rtm_carry_online_current_alarm_crosscheck.py
 check_result online_current_matched_alarm 2287-matched-alarms
 check_result online_current_deadline_fit_score 2291-deadline 01897a7d372a7203c82e4d000874869bb1d6523c6a8db55b2ea41dcd9b51e046
+check_result online_current_random_stop 2294-random-stop
+python research/evaluations/rtm_carry_online_current_deadline_inputs.py
+check_result online_current_alarm_size_score 2299-alarm-size 6a215776ffad3ef10ed36cde8ffef836d5d0ee8ad6f48c56ecb29d89f107ba5a 83b1418ed79e15ae85d3677c80aa8a4a5ad5459387ecb6eb30974eb48bcb2b3f
+check_result online_current_alarm_family_score 2305-alarm-family 84585cd5a5e48b3032524358ecc260e2c9093bffa7da1cc441ebaaad14dfeeb6 338997cd74782b5a3568c6698d4e11f4f2af6d97b9c22b862cce7f034614b1e6
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
