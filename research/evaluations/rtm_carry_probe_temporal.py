@@ -128,9 +128,14 @@ def check(reader, x, b, w):
     return checks
 
 
-def prepare(path, *, training_data=(train.PATH, TRAIN, train.timing.TRAIN)):
+def prepare(
+    path, *, training_data=(train.PATH, TRAIN, train.timing.TRAIN), transform=None
+):
     inputs = training(*training_data)
     x, b, lag = held()
+    if transform is not None:
+        inputs = (transform(inputs[0]), *inputs[1:])
+        x = transform(x)
     start = perf_counter()
     reader = net.Reader(path)
     before = reader.base.net.ordinary()
