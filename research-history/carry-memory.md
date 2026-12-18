@@ -303,6 +303,16 @@ python research/evaluations/rtm_carry_transfer_prospective_large.py "$QWEN_2B" "
 
 다음으로 Qwen 내부에서 각 확인의 경험과 관계 상태를 결합해 이미 복귀한 가설의 비중을 조정했다. 실제로 복귀한 구간 3,027건에서 0.8B의 모든 확인 점수를 누적하면 관계 제거보다 Brier가 .00006579 낮았다. 같은 기본 필터 위에 훈련 시 구한 여덟 순번의 평균 점수를 쓰자 약 .00009500 낮았다. 개별 상황을 읽은 보정이 더 유리하다는 가설을 지지하지 않는다. 개발 이력을 반복 사용한 분석이며, 여러 전달 경로가 같은 도구 응답을 공유한다.
 
+## 새 이력에서 확인 결과를 누적하면
+
+[독립 시험의 비교표와 원본](experience-trust-followup.md#r2115-새-이력에서-복귀-판단을-누적한-결과) · [예측 고정 목록](../research/results/rtm-autoresearch-2114-commitment.json) · [전체 채점 결과](../research/results/rtm-autoresearch-2115-online-trial.json).
+
+이전 네 계열에서 새로 만든 이력 256개를 사용했다. 이력당 64개 요청 중 8번 도구를 확인했다. 정답을 요청하기 전에 24가지 예측을 고정했다. 규칙이나 검사기가 원래 상태로 돌아온 구간의 2,011건이 주 비교 대상이었다. 두 시기에서 각각 32개 이력이 이 비교에 기여했다.
+
+0.8B에서 내부 보정이 관계 쓰기 제거보다 확실히 나은 경우는 변화 시기를 옮겼을 때였다. 훈련 순번 평균이 내부 보정보다 확실히 나은 경우는 기본 시기였다. 개발 자료의 순위는 두 조건에서 일관되게 재현되지 않았다. 마지막 확인만 쓸 때보다 누적이 나았지만 이동 시기에는 0.8B와 2B 모두 기본 MLP의 직접 계산에 뒤졌다. 이 비교는 복귀 구간에 한정된다.
+
+저장한 모델 판독을 쓰면 아래와 같이 오프라인에서 채점할 수 있다. 모델 판독 자체를 다시 생성하려면 별도 복제본에서 출력 경로가 비어 있는 상태로 `python research/evaluations/rtm_carry_online_read.py "$QWEN_08" 4c1f7b5e33c1b6acc8af18a17ce17488af9eddba9671b8a08962476043f59b26`을 실행한다. 2B는 체크포인트를 `"$QWEN_2B"`로 바꾸고 `--large-output "$work/new.npz"`를 추가한다. 시간 필드가 달라질 수 있어 예측 배열을 비교한다. 정답 수집은 반복하지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -545,6 +555,11 @@ check_result online_adapter_score 2091-adapter 734f9d869a305fc647449e32820080986
 python research/evaluations/rtm_carry_online_scale.py 15f5748d93b464d08a5a40b8ae2722412428079d0b8d8ecfec1ec308d4d793eb
 check_result online_scale_score 2094-scale ff5631e58ccd12431ff6bcfff2b0fb3d3092e8f6d9bee9c76961b3472ef41e8a
 check_result online_bias_score 2097-bias 1d666e7a1d9d6f029101570289f4d2e50717d5bda9828b3d799cdd2713364fae
+python research/evaluations/rtm_carry_online_panel.py
+python research/evaluations/rtm_carry_online_inputs.py 91ef806e64e7992ebca20a275754f440e15b4dbf48f246b429e4242fc76f5501
+python research/evaluations/rtm_carry_online_frozen.py 5d8434d216f9c42d96b33e1eae431a6915b92d7662f7cb3c3cdd1c978af4d3a1 5b7d7c0206d191b96d700c0306604b11db870e6be35db7183525f7370f0a702d
+test "$(python research/evaluations/rtm_carry_online_seal.py)" = "293489a26a631234d1bdc8b1e47e6f58d0d89a9afcaffd620e77e46d1490bf22"
+check_result online_trial 2115-online-trial
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
