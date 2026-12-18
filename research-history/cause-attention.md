@@ -370,6 +370,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [새 보정 방식](../research/evaluations/rtm_trust_analog_likelihood.py)은 응답을 받기 전의 원인과 도구 성공 확률을 유지한다. 각 원인과 도구 결과 조합 안에서 두 응답이 나올 가능성을 조정한 뒤 전달 오류를 반영한다. [개발 평가](../research/results/rtm-autoresearch-1850-likelihood.json)에서 직접 계산 q보다 전체 도구 오차가 낮은 곳은 여섯 곳 중 두 곳, 고장 중 오차가 낮은 곳은 한 곳이었다. 같은 목표로 학습한 직접 곱보다 여섯 곳 모두 전체 오차가 컸다. 실제 받은 응답에 해당하는 한 분포와 가린 분포, 응답 가능성만으로 복원한 확률은 전체 계산과 최대 3.50×10⁻¹⁵ 차이가 났다.
 
+## 원본을 한 번만 대조할 수 있다면 무엇을 확인할까
+
+[한 번의 확인을 배분한 시험](../research/results/rtm-autoresearch-1852-allocation.json)에서 과거 경험 한 건이 잘못 저장됐는지 또는 지금 받은 답이 전달 중 뒤집혔는지 중 하나를 확인했다. 현재 답의 전달 오류 확률 10%, 과거 오염과 깨끗한 사례가 절반씩일 때 내부 방식은 평균 99.80%에서 현재 응답을 확인했다. 매번 과거만 확인할 때보다 여섯 조건 중 네 곳에서 도구 오차가 줄었지만 같은 모형으로 매번 현재만 확인했을 때와의 차이는 최대 0.00000745였다. 항상 현재를 확인하는 q보다 오차가 줄어든 곳은 세 곳이고 여섯 곳 모두 95% 구간에 0이 포함됐다.
+
+[사후에 정답을 보고 선택한 상한](../research/results/rtm-autoresearch-1853-threshold.json)을 따로 계산했다. 조건마다 하나의 공통 기준값을 마음대로 고를 수 있어도 여섯 곳 중 네 곳은 지정한 네 대조 중 최선에 비해 이득 0.0005에 도달할 수 없었다. 사건마다 정답을 보고 고른다면 여섯 곳 모두 가능했다. 두 값은 이미 정한 예측과 확인 대상에서 선택하는 경우의 한계다. 실제로 관찰 가능한 특징으로 이득을 얻을 수 있는지는 별도 문제다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -534,6 +540,10 @@ python research/evaluations/rtm_trust_analog_visibility.py > "$work/1848-visibil
 cmp "$work/1848-visibility.json" research/results/rtm-autoresearch-1848-visibility.json
 python research/evaluations/rtm_trust_analog_likelihood_score.py e01001b238a750ed9288cff8053be8fbbbf2402087d865b51b7be7272b40759a > "$work/1850-likelihood.json"
 cmp "$work/1850-likelihood.json" research/results/rtm-autoresearch-1850-likelihood.json
+python research/evaluations/rtm_trust_analog_allocate_score.py 7c130b2256d4e1407ebfabc79616c5af09a97f27cb4655c8cdf4e91845609bb1 > "$work/1852-allocation.json"
+cmp "$work/1852-allocation.json" research/results/rtm-autoresearch-1852-allocation.json
+python research/evaluations/rtm_trust_analog_allocate_bound.py > "$work/1853-threshold.json"
+cmp "$work/1853-threshold.json" research/results/rtm-autoresearch-1853-threshold.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -585,5 +595,6 @@ python research/evaluations/rtm_trust_analog_tilt_fit.py "$MODEL"
 python research/evaluations/rtm_trust_analog_supervise.py "$MODEL"
 python research/evaluations/rtm_trust_analog_direction.py "$MODEL"
 python research/evaluations/rtm_trust_analog_likelihood.py "$MODEL"
+python research/evaluations/rtm_trust_analog_allocate.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
