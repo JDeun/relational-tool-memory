@@ -353,6 +353,12 @@ python research/evaluations/rtm_carry_online_current_utility_fit.py "$QWEN_08" d
 
 R2158 생성 후 판독을 별도로 재현하려면 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_conditional_fit.py "$QWEN_08" 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21`을 실행한다. 아래 채점은 저장한 판독을 사용한다.
 
+## 맞았다는 확인이 중요한 이유
+
+[개발 이력에서 차이가 생긴 시점](experience-trust-followup.md#r2161-단순-규칙이-앞선-이유의-분해)을 보면, 오류 확률 규칙이 이전 내부 선택에 앞선 오차 차이 중 98.6%가 의심했던 기록이 맞았음을 확인한 뒤에 발생했다. 서로 다른 시점에 확인한 정책의 비교라서 맞았다는 사실 자체의 효과는 별도로 검사해야 한다.
+
+[같은 오류 확률에서 출발한 후보](experience-trust-followup.md#r2163-오류-확률을-기준으로-바꾼-결과)는 이전 내부 선택과 관계 제거보다 비용 포함 오차가 작았다. 같은 기준에서 출발한 작은 신경망과는 차이가 불확실했다. 판독 재현은 별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_anchor_fit.py "$QWEN_08" 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21`으로 한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -636,6 +642,9 @@ check_result online_current_verified_score 2157-verified 513532d7169e4c53bee9893
 python research/evaluations/rtm_carry_online_current_conditional.py
 python research/evaluations/rtm_carry_online_current_conditional_delayed.py 61324d74e74b30ee412deeb6637418c52bea603f8ce46ee56c1be16b26ed7922
 check_result online_current_conditional_score 2160-conditional 86c1d5432c4f637b4b7d39ba19df3d77f746cff8c88b5aa8b076e4dace9e6621
+check_result online_current_anchor_gap 2161-gap 86c1d5432c4f637b4b7d39ba19df3d77f746cff8c88b5aa8b076e4dace9e6621
+python research/evaluations/rtm_carry_online_current_anchor_delayed.py f70cbdb18a0fb35da3777d87616ef9c79403e82a82003641954d4017e04464ff
+check_result online_current_anchor_score 2163-anchor 191e13f8a9c872f3a6859cf48cc88ce925152c2db6ab7a36458a2ee0ed7a19de
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
