@@ -110,6 +110,19 @@
 
 [첫 시점만 조건부 기대 손실로 바꾼 실험](../research/results/rtm-autoresearch-1916-expected.json)에서는 앞선 내부 모델보다 바로 그 시점의 오차는 줄었고 이후에는 늘었다. 전체 20개 방식 가운데 즉시 영향이 가장 낮은 평균 오차를 보였다. [기존 후보만 섞는 상한](../research/results/rtm-autoresearch-1914-policy-bound.json)과 별도로 평가했다. 재훈련은 `python research/evaluations/rtm_carry_delivery_expected.py "$MODEL"`로 실행한다.
 
+## 원본을 한 번만 확인한다면
+
+[독립 시험](../research/results/rtm-autoresearch-1929-transfer.json)에서는 로컬 HTTP·MCP 도구에서 256개 새 이력의 요청 16,384건을 받았다. 네 번째 확인 시점부터 남은 6,576건이 주 평가 대상이었다. 각 이력에서 전달 오류의 가능한 256가지 조합을 먼저 확률로 합쳤다. 실제 고객의 오류 빈도를 추정한 결과는 아니다.
+
+| 네 번째에 확인한 기록 | 기존 시기의 실제 오류 비율 | 변경 시기의 실제 오류 비율 |
+|---|---:|---:|
+| 틀렸을 확률이 가장 큰 기록 | 19.30% | 20.45% |
+| 현재 예측에 미치는 영향이 가장 큰 기록 | 10.77% | 10.92% |
+
+두 번째 방식은 오류를 더 적게 찾았지만 확인 직후의 확률 예측 오차를 각각 .005896과 .003622만큼 줄였다. 두 시기 모두 이득의 95% 구간 하한이 양수였다. 그 다음 요청부터의 이득은 불확실했다. Qwen 내부에서 대상을 고른 주 후보는 같은 훈련 목적의 직접 곱보다 평균 오차가 각각 .000164와 .000125 컸다. [사전 등록과 판정](experience-trust-followup.md#r1929-독립-시험에서-확인할-기록의-선택-효과는-재현됐고-내부-후보는-탈락했다)에 구간과 원본을 정리했다.
+
+[시점을 바꾼 실험](../research/results/rtm-autoresearch-1931-stopping.json)은 기존 개발 384개 이력의 전체 24,576건으로 돌아갔다. 즉시 영향이 .01 이상이면 확인하고 기회가 없으면 마지막에 확인했다. 고정된 여덟 시점 각각보다 오차가 작았지만 현재 들어온 응답만 고려한 규칙과는 우열이 불확실했다. [정답을 아는 낙관적 상한](../research/results/rtm-autoresearch-1932-stopping-bound.json)에서도 이 시점을 고정하고 확인 대상만 바꾸면 개선 폭이 .000322였다. 채택 기준 .0005에 미달하므로 시점 선택 자체를 학습한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -238,6 +251,14 @@ python research/evaluations/rtm_carry_delivery_review_data.py
 check_result delivery_policy_score 1913-policy 34b9b7665cf1c792607b1e5231ad9fbab3f8ad822f3521eedd95032c051cb0dd
 check_result delivery_policy_bound 1914-policy-bound
 check_result delivery_expected_score 1916-expected cb22e7212e45fdc4aa23960827bfee333a51964ac0ebaf161c61310b9e227d67
+python research/evaluations/rtm_carry_delivery_panel.py
+python research/evaluations/rtm_carry_delivery_fresh.py cecab66ceca2e9318facb181207d2d01f01dee9e31cd6129ca3932a8caf27387
+python research/evaluations/rtm_carry_delivery_commitment.py
+check_result delivery_transfer 1929-transfer
+python research/evaluations/rtm_carry_delivery_stopping.py
+check_result delivery_stopping_score 1931-stopping 3081d905ac8cfb0a05d6d2d08cda81b20b7a8433ac7657d4d49b71850d9a8b4d
+check_result delivery_stopping_bound 1932-stopping-bound
+python research/evaluations/rtm_carry_delivery_stopping_data.py
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
