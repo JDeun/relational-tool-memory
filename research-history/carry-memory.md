@@ -1407,6 +1407,10 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 원인 추정치를 추가한 뒤에도 내부 재판독은 첫 반영 비율을 계속 유지할 때보다 다섯 순서 모두에서 평균 오차가 작았다. 그러나 직접 학습보다 앞선 조건은 8개 중 2개였다. 앞선 두 입력 구성 모두에서 재판독의 효과와 내부 구조 자체의 이득을 구분해야 한다.
 
+## 다섯 판독을 평균하면 순서에 따른 차이가 사라질까
+
+[다섯 반영 비율을 먼저 평균한 R3380](../research/results/rtm-autoresearch-3380-ensemble.json)에서는 학습 순서에 따른 예측 변동만큼 평균 제곱 오차가 줄었다. 그러나 원인 확률을 사용한 경우에도 내부 방식의 첫 확인 대비 Brier 감소량은 10⁶배 단위로 41.260, 직접 학습은 41.821이었다. 내부 방식의 손해 구간은 9개로 그대로였다. 다섯 번 판독하는 비용을 들여도 이 차이가 해소되지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2101,6 +2105,7 @@ check_result online_budget_return 3360-return
 # done
 check_result online_budget_cause_score 3372-cause-score
 python research/evaluations/rtm_carry_online_budget_cause_checks.py
+check_result online_budget_ensemble 3380-ensemble
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
