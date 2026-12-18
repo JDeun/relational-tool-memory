@@ -16865,3 +16865,21 @@ python research/evaluations/rtm_carry_online_budget_domains.py --folder "$folder
 python research/evaluations/rtm_carry_online_budget_fresh.py --folder "$folder"
 python research/evaluations/rtm_carry_online_budget_inputs.py --folder "$folder"
 ```
+
+### R3447–3453 독립 시험 구현과 과거 자료 재현
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/5c1c3b60) · [고정 가중치로 예측](../research/evaluations/rtm_carry_online_budget_prospective.py) · [과거 자료 재현](../research/evaluations/rtm_carry_online_budget_replay.py) · [고정 절차](../research/evaluations/rtm_carry_online_budget_seal.py) · [서명 검증과 채점](../research/evaluations/rtm_carry_online_budget_trial.py) · [별도 검산](../research/evaluations/rtm_carry_online_budget_trial_checks.py)
+
+이전 R3246에서 수집한 원자료로 R3372의 예측을 다시 계산해 비교했다. 처음 실행할 때 도착 시점 인덱스에 확인 일정 축이 빠져 NumPy가 차원 오류로 중단했다. 이력별 도착 시점을 두 일정에 동일하게 적용하도록 수정하고 새 시험 결과를 받기 전에 검산했다.
+
+- R3246 이력 256개에서 후속 관측이 응답보다 늦었던 104개를 복원했다. 응답 시점 및 새 관측 시점 뒤의 예측값을 지워도 해당 시점의 모델 입력이 그대로였다. 두 판독의 입력과 다섯 학습 순서의 반영률을 기존 값과 일치시켰다.
+- 전체와 보호 구간 평균 240개에서 R3372와의 최대 오차는 1.09×10⁻¹⁸ 미만이었다. 동일한 전달 이력으로 시작하는 경로의 예측 차이는 최대 3.78×10⁻¹⁵ 미만이었다.
+- 별도의 검산은 반영률의 평균과 제곱 평균을 따로 적용해 손실 차이를 계산한다. 각 이력 쌍을 한 번씩 열거해 한 이력을 뺀 평균을 재구성한다. 재표집한 차이 36개의 동시 하한과 통과 판정을 확인했다. 이 검산은 과거 자료의 소프트웨어 검사다.
+
+```sh
+python research/evaluations/rtm_carry_online_budget_replay.py
+python research/evaluations/rtm_carry_online_budget_prospective.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_budget_seal.py
+```
+
+새 예측 생성은 결과 파일이 없는 환경에서만 실행한다. 예측 고정 단계는 이미 고정한 결과가 있으면 검증만 한다. 새 정답 수집 전에 고정 파일과 그 안에 명시한 파일이 모두 연구 브랜치에 게시됐는지 확인한다.
