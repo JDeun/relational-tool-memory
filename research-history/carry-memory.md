@@ -76,6 +76,8 @@
 
 [복귀를 추정해 마지막 답을 약화한 실험](../research/results/rtm-autoresearch-1868-return.json)에서 임시 규칙 종료 확률만큼 마지막 답의 효과를 줄였다. 실제로 규칙이 복귀한 요청에서 평균 22.27% 약화했고 도구 오차가 0.000053 줄었지만, 후속 전체에서는 0.000003 늘었다. 두 추정의 95% 구간이 모두 0을 포함해 채택하지 않았다.
 
+[약화율 보정의 상한](../research/results/rtm-autoresearch-1869-return-bound.json)을 계산할 때는 개발 정답을 모두 사용했다. 복귀 확률 세 가지와 경과 시간 각각에 비감소 함수를 적용하고 고정 가중치로 혼합하면 세 집합의 개선 상한은 0.000082, 0.000090, 0.000224다. 이 자료에서 채택 기준 0.0005를 넘으려면 해당 함수군 밖의 판단이 필요하다. 요청별로 정답을 보고 두 방식 중 하나를 고르면 세 집합에서 모두 0.0012 이상이 가능하나 실제로 그런 판단을 학습할 수 있는지는 별도 문제다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -168,6 +170,7 @@ python research/evaluations/rtm_carry_probe_fork.py
 check_result probe_fork_score 1866-fork d016add4d468fac8745551148393aff20a5356f210ecba7a22c925b71f550d0e
 python research/evaluations/rtm_carry_probe_return.py
 check_result probe_return_score 1868-return aff8359f5cb44417ca1a802d933f34592b348634c48a35ecbeaec599d7c107da
+check_result probe_return_bound 1869-return-bound
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
