@@ -211,6 +211,14 @@ Qwen3.5-0.8B-Base 내부에서 경험과 관계를 함께 읽고 한 기록의 �
 
 R2012 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_reliability_policy.py "$MODEL"`로 훈련과 예측을 재현한다.
 
+## 정확한 기록과 유용한 기록은 같은가
+
+[훈련 때만 전달 오류의 실제 위치를 알려 준 결과](../research/results/rtm-autoresearch-2018-reliability-teacher-trial.json), 선택한 기록의 오류 확률을 추정할 때와 최종 도구 결과를 예측할 때 모두 평균 오차가 미세하게 커졌다. 두 차이의 95% 구간 모두 0을 포함했다. 전달 오류와 도구의 최종 정답은 다르다. 예를 들어, 고장 난 검사 장치에서 온 응답은 정확하게 전달돼도 틀릴 수 있다.
+
+[정답을 미리 활용한 진단](../research/results/rtm-autoresearch-2019-reliability-consistency.json)에서 한 기록의 로그 오즈를 ±1 범위로 바꿀 때 실제 전달 오류를 바로잡는 방향만 허용하면 세 집합 중 두 집합에서 .0005를 달성할 수 없었다. 최종 도구 정답에 유리한 방향을 선택하면 기록마다 한 번 정한 보정량을 계속 유지해도 세 집합 모두 .0005를 넘는 조합이 있었다. 이 계산은 실제 모델이 그 선택을 할 수 있는지 알려 주지 않는다.
+
+학습과 예측은 `python research/evaluations/rtm_carry_delivery_reliability_teacher.py "$MODEL"`로 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -408,6 +416,8 @@ python research/evaluations/rtm_carry_delivery_reliability.py
 check_result delivery_reliability_bound 2013-reliability-bound ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f
 check_result delivery_reliability_trial 2015-reliability-trial fe4eb1e89d4481241c6e8ce97d7a8ed1ec0bb33c413022bb2d0e9cced71f63c3
 check_result delivery_reliability_range 2016-reliability-range 78079bd7ebdfa632a9f65f3cf962a1223c773fe271aa757538cf4dd843d38e97
+check_result delivery_reliability_teacher_trial 2018-reliability-teacher-trial 136ac3c9458f80751d188bf9f8e2ae0a7f2d316fae28562158edad7da5795f91
+check_result delivery_reliability_consistency 2019-reliability-consistency ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

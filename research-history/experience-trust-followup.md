@@ -10305,3 +10305,7 @@ R2013의 마지막 행을 재현했다. 작은 그룹에서 모든 선택과 보
 ### R2020–2021 실행 전 눈금 산출 정정
 
 가중치 초기화 코드를 점검한 결과 관계 쓰기 행렬과 직접 신경망의 출력층이 처음에 정확히 0이다. 처음 신호의 제곱평균제곱근으로 정하면 모든 판독의 분모가 10⁻⁸로 같아져 비교 목적에 어긋난다. 두 후보 모두 아직 실행하지 않았다. 눈금 산출용 사본에서만 쓰기 행렬의 두 번째 부분 또는 직접 신경망의 출력 가중치 일곱 개에 고정된 정규 난수(시드 202001, 표준편차 .1)를 채운다. 나머지 산식, 훈련용 초기 가중치와 판정은 그대로 둔다. 이 기준에서 내부 조정량은 기록이 틀렸을 확률로 해석하지 않는다.
+
+### R2020–2022 구현과 입력 검사
+
+[두 정책의 학습](../research/evaluations/rtm_carry_delivery_reliability_retention.py) · [과거 입력 보존 검사](../research/evaluations/rtm_carry_delivery_reliability_retention_checks.py) · [짝 비교](../research/evaluations/rtm_carry_delivery_reliability_retention_trial.py). 각 경로에서 기록이 최초로 선택된 시점을 찾는다. 길이 1부터 64까지 이력을 잘라 계산해도 앞부분의 선택이 같았고 현재 오류 확률과 조건부 도구 확률은 그대로였다. 눈금 측정용 사본이 훈련 초기화에 영향을 주지 않는 검사도 통과했다. R2019의 그룹 비교 검사 두 건과 이 검사 세 건은 R2017의 전체 검사 이후 추가했다. 실행 명령은 `python research/evaluations/rtm_carry_delivery_reliability_retention.py "$MODEL"`이다. 두 정책의 예측 고정 전이다.
