@@ -858,6 +858,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 
 [개발 정답을 본 뒤 가장 유리한 폭을 계산해도](experience-trust-followup.md#r26672670-네-조정-방향에서-가능한-최저-오차), 두 일정에서 전체와 규칙 복귀의 최선은 경험별 조정을 끈 지점이었다. 내부 판독을 포함한 네 방식 모두 그 지점에서도 공동 갱신보다 오차가 컸다. 반대로 검사 장치 고장 중에는 내부 조정을 가장 크게 할 때 그 구간의 오차가 가장 작았다. 실제 고장을 미리 알 수 있는지는 별도 문제다.
 
+## 검사 장치가 고장 난 동안에는 경험별 판단이 도움이 됐을까
+
+[기존 네 모델 시험의 원인별 재분석](experience-trust-followup.md#r26712674-검사-장치-고장과-규칙-변경에서-반대로-나타난-평균-차이)에서 검사 장치 고장 중에는 네 모델 모두 공동 갱신보다 평균 오차가 작았다. 실제 규칙 변경과 복귀에서는 모두 컸다. 고장 중에도 확인 시점이 달라진 환경에서 넷째 기록을 확인하면 네 모델 모두 뒤졌다. 48개 동시 구간이 모두 0을 포함했고, 실제 고장 여부는 채점에만 썼다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1317,6 +1321,8 @@ check_result online_current_pool_calibrate_fit 2663-calibrate 6479823628abda6266
 check_result online_current_pool_calibrate_score 2666-calibrate c4f8e86365d5d68afe0e86cd3dd81105d169c4103c65e3740bf721bfae7b490d
 python research/evaluations/rtm_carry_online_current_pool_interval_checks.py
 check_result online_current_pool_interval 2670-interval 2869f316144f3f1d318d04a6167469791571521a06990957a62e53a3f6e65ccf
+python research/evaluations/rtm_carry_online_current_spread_fault_checks.py
+check_result online_current_spread_fault 2674-fault 5d3e01054e606e1e45c32657989ed46ea739d8d46ce97d73d139eb64fe3301a2
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
