@@ -1058,6 +1058,12 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 기존 다섯 시험에서 일치 경로의 추가 판독 대상 중 82.0~90.6%는 R2938이 보류 비중을 바꿀 수 없었다. 시점 이동 넷째의 고장 구간에서는 정답을 알아도 미확인보다 Brier가 최소 0.00002850가량 컸다. 기존 계수만 더 학습해서 이 구간의 손해를 없앨 수 없다.
 
+## 한 번 전부 믿거나 무시한 경험도 다시 판단하게 하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/59034df2) · [학습과 결과](../research/results/rtm-autoresearch-2950-reconsider.json)
+
+기존 신뢰 결정이 0이나 1일 때도 후속 관측에 따라 바꿀 수 있게 했다. 기존 다섯 시험에서 Qwen3.5-0.8B의 이동 넷째 고장 중 손해는 기존 학습 30.259, 양 끝에서만 수정 35.696, 모든 비중에서 수정 33.094였다. 단위는 미확인 대비 Brier 차이의 백만 배다. 두 수정안 모두 기존 학습보다 전체에서 네 조건 중 한 곳만 유리했다. [구간별 비교](experience-trust-followup.md#r29452950-포화된-경험의-재검토와-두-학습-규칙-비교)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1596,6 +1602,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_agreement_fit
 check_result online_current_pool_response_agreement_fit 2938-agreement-fit 7391c09c4ef72a20b892323363c2ae4a776ccc997812bb5f248ee78010482283
 python research/evaluations/rtm_carry_online_current_pool_response_agreement_capacity_checks.py
 check_result online_current_pool_response_agreement_capacity 2944-capacity 78b0ebc621086cf5f974202a51af2f9255d6809a795a407a37d0a2562353a349
+python research/evaluations/rtm_carry_online_current_pool_response_reconsider_checks.py
+check_result online_current_pool_response_reconsider 2950-reconsider 78b0ebc621086cf5f974202a51af2f9255d6809a795a407a37d0a2562353a349
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
