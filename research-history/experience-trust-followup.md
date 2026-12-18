@@ -8828,3 +8828,7 @@ GB10에서 [Gemma E2B 원본](../research/results/rtm-autoresearch-1600-gemma-e2
 ### R1859 두 원인 구분 지점 고정
 
 [선택 코드](../research/evaluations/rtm_carry_probe_excursion.py) · [검사](../research/evaluations/rtm_carry_probe_excursion_checks.py) · [선택 원본](../research/results/rtm-autoresearch-1859-excursion.npz). SHA-256 `7aacddc64de9f3c448eb6f9b4706f378ea61b3deb7c1c9a56276151499cc7499`. 5% 모형의 원래 지점, 다른 첫째와 둘째 지점 선택 비율은 65.80%, 17.20%, 17.00%였다. 1%에서는 각각 66.03%, 17.07%, 16.89%였다. 안정 상태 질량과 무관한 조건부 정보량, 0과 동률, 배열 재생성 검사를 통과했다.
+
+### R1600 세 백본의 공동 예측 고정
+
+[공동 예측](../research/results/rtm-autoresearch-1600-forecasts.json.gz)의 내용 해시는 `986d43dd232e36bc4be19d6498a1b1c3b59ed98709118ec6a489f5ccf02f3583`이다. 각 모델의 첫 요청 보정 0과 공통 필터의 제거 대조를 검산했다. R1100의 이력별 인자 파일 16개가 있는 작업 디렉터리에 세 모델 원본을 각각 `r1600-$model.json.gz`로 복사해 [공동 채점기](../research/evaluations/rtm_carry_utility_internal.py)를 실행했다. 24,576개 도구 정답은 세 모델이 공유한다.
