@@ -892,6 +892,14 @@ python research/evaluations/rtm_carry_online_current_pool_conditional_fit.py "$Q
 
 [초기값만 바꾼 개발 시험](experience-trust-followup.md#r27132720-중립과-반대-초기값으로-학습한-결과)에서 중립으로 출발한 RTM은 같은 규칙의 경험을 더 강하게 반영했다. 직접 결합과 시간 특징만 쓰는 대조도 같은 방향을 배웠다. 반대 초기값의 내부 후보는 평균에서 이 방향을 회복하지 못했다. 두 초기화 모두 경보에서 관계 제거보다 전체 오차가 작고 복귀 오차는 컸다. 재학습에는 `python research/evaluations/rtm_carry_online_current_pool_intercepts_fit.py "$QWEN_08"`를 쓴다.
 
+## 변화 시점이 달라져도 기존 경험을 믿어야 할까?
+
+[독립 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/bc558582) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/0bc73750) · [결과](../research/results/rtm-autoresearch-2739-boundary.json) · [관계 쓰기의 영향 범위](../research/results/rtm-autoresearch-2743-limits.json)
+
+기존 네 계열의 새 HTTP·MCP 요청 16,384건에서 한 번 확인한 기록을 반영하는 내부 RTM과 무시하는 방식을 비교했다. 통상 시점에서는 네 모델 모두 두 일정에서 전체 평균 오차가 작았다. 변화 시점을 옮긴 환경에서는 네 모델 모두 두 일정에서 오차가 커졌다. 두 환경은 별도 이력을 사용했다. 시점만 바꾼 동일 요청의 인과 비교로 해석하지 않는다.
+
+관련 기록의 오류까지 함께 갱신하는 직접 계산보다 RTM의 평균 오차가 작은 조건은 전체에서 12/16, 원래 규칙이 돌아온 뒤에는 4/16이었다. 주 비교 136개와 중립 초기화 보조 비교 32개에서 각각 동시 하한이 양수인 경우가 없었다. 주 후보에서 관계 쓰기 자체가 바꿀 수 있는 Brier 차이의 최대 절댓값은 모든 조건에서 확인 반영과 무시 사이의 기준 폭의 0.14% 미만이었다. 중립 초기화는 영향력을 키웠으나 규칙 복귀 평균 오차가 네 조건에서 모두 관계 제거보다 컸다. 네 모델 모두 미채택이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1368,6 +1376,12 @@ python research/evaluations/rtm_carry_online_current_pool_conditional_checks.py
 check_result online_current_pool_conditional_score 2712-conditional d1d3ea9fe10546c7cfaf81c5b83072e55bc7abd0f791c8cf6b4bc9562f87e2f0
 python research/evaluations/rtm_carry_online_current_pool_intercepts_checks.py
 check_result online_current_pool_intercepts_score 2720-intercepts 7dc10c9578cd1808baefb64e2ca52a37b432367e4d65ac1ff05f42e74f0af176
+python research/evaluations/rtm_carry_online_current_boundary_trial_checks.py
+check_result online_current_boundary_trial 2739-boundary
+python research/evaluations/rtm_carry_online_current_boundary_audit.py
+check_result online_current_boundary_limits 2743-limits
+python research/evaluations/rtm_carry_online_current_boundary_limits_checks.py
+python research/evaluations/rtm_carry_online_current_boundary_limits_checks.py --compare
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
