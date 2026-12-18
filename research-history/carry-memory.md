@@ -600,6 +600,18 @@ python research/evaluations/rtm_carry_online_current_rank_fit.py "$QWEN_08" 2cc1
 
 [보정의 강도를 0부터 1까지 조사한 결과](experience-trust-followup.md#r24092411-고정-강도의-한계)에서 어느 한 강도로도 전체와 복귀 오차를 모두 가장 좋은 대조보다 낮출 수 없었다. 이 결론은 개발 자료와 이번 가중치에 한정된다. 다음 비교에서는 같은 기록을 골라 같은 응답을 받은 뒤 예측에 반영할 비중을 학습한다.
 
+## 같은 기록을 확인했다면 얼마나 반영해야 할까
+
+[개발 요청 24,576건](experience-trust-followup.md#r24172418-원본-확인이-같은-경우의-결과)에서 같은 원본을 한 번 확인해 같은 시점에 받았다. Qwen 내부 RTM은 그 확인으로 생긴 예측 변화의 평균 약 59%를 반영했다. 두 일정에서 관계 쓰기를 끄고 절반만 반영할 때보다 전체 오차가 줄었다. 하지만 직접 계산과 전부 반영이 모두 더 정확했다. 넷째 확인에서는 세 묶음 모두 규칙 변경, 검사기 고장과 규칙 복귀에서 미반영보다 평균 오차가 작았다.
+
+훈련 재현은 R2415 출력이 없는 별도 복제본과 같은 Qwen3.5-0.8B-Base 경로를 쓴다. 저장한 결과를 대조할 때는 아래 공개 원본을 사용한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python research/evaluations/rtm_carry_online_current_trust_data.py
+python research/evaluations/rtm_carry_online_current_trust_fit.py "$QWEN_08" 81123ce1a680121c7e26a32f890744a5281becc10dfc07ed66eca166fcbd6d9a
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -971,6 +983,8 @@ python research/evaluations/rtm_carry_online_current_rank_checks.py
 check_result online_current_rank_score 2408-rank 003cf0cd69404d3bc6ece1d2c614b0d899d4c7fa9f929ba8d8a6e1da2401a39b
 python research/evaluations/rtm_carry_online_current_rank_sweep_checks.py
 check_result online_current_rank_sweep 2411-sweep
+python research/evaluations/rtm_carry_online_current_trust_checks.py
+check_result online_current_trust_score 2418-trust 5d43451a5057dcb6f8a720e02ff8d71f7bf83142f9f99b37c948eef98f375687
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
