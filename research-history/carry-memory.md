@@ -596,6 +596,10 @@ python research/evaluations/rtm_carry_online_current_rank_data.py
 python research/evaluations/rtm_carry_online_current_rank_fit.py "$QWEN_08" 2cc1bb2572cf875584fcf2e613dfa2910c8923042d8c053de7fcc7275854e646
 ```
 
+## 확인할 기록을 바꾸는 보정을 약하게 한다면
+
+[보정의 강도를 0부터 1까지 조사한 결과](experience-trust-followup.md#r24092411-고정-강도의-한계)에서 어느 한 강도로도 전체와 복귀 오차를 모두 가장 좋은 대조보다 낮출 수 없었다. 이 결론은 개발 자료와 이번 가중치에 한정된다. 다음 비교에서는 같은 기록을 골라 같은 응답을 받은 뒤 예측에 반영할 비중을 학습한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -965,6 +969,8 @@ check_result online_current_recall_trial 2397-recall
 python research/evaluations/rtm_carry_online_current_recall_audit.py
 python research/evaluations/rtm_carry_online_current_rank_checks.py
 check_result online_current_rank_score 2408-rank 003cf0cd69404d3bc6ece1d2c614b0d899d4c7fa9f929ba8d8a6e1da2401a39b
+python research/evaluations/rtm_carry_online_current_rank_sweep_checks.py
+check_result online_current_rank_sweep 2411-sweep
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
