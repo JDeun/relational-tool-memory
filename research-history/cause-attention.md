@@ -382,6 +382,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [선택과 판독을 분리한 비교](../research/results/rtm-autoresearch-1856-cross.json)에서는 최종 계산을 모두 q로 고정했다. 내부 방식이 고른 대상을 확인할 때 같은 입력의 직접 곱이 고른 대상을 확인할 때보다 평균 오차가 여섯 곳 모두 낮았다. 다만 한 곳에서만 95% 구간이 0을 제외했고, 연결을 섞은 대조보다 나은 곳은 세 곳이었다. q는 과거 기록을 확인해도 그 답을 쓰지 않는다. 이 비교는 사실상 현재 전달 오류를 언제 정정할지의 효과를 측정한다. 과거 기록이 독립적인 가치를 제공했다는 증거로 쓰지 않는다.
 
+## 과거 기록의 확인 결과가 실제로 도움이 됐을까
+
+[과거 정보를 가린 실험](../research/results/rtm-autoresearch-1857-mask.json)에서 R1855의 선택과 최종 판독을 그대로 두고 과거를 확인한 경우에만 답을 숨겼다. 현재 응답을 이미 받았다는 점을 반영해 두 가능성을 섞었다. 실제 답을 쓴 경우가 가린 경우보다 나은 곳은 여섯 곳 중 세 곳이었다. 이득은 −0.0000362에서 +0.0000187 사이였다. R1044의 변화 시기에는 오히려 손해였고 차이의 95% 구간도 0을 제외했다. 이 방식에서는 과거 경험의 확인 결과가 전체 개선을 설명하기 어렵다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -554,6 +558,8 @@ python research/evaluations/rtm_trust_analog_benefit_score.py 20373cc2e675858c58
 cmp "$work/1855-benefit.json" research/results/rtm-autoresearch-1855-benefit.json
 python research/evaluations/rtm_trust_analog_benefit_cross.py > "$work/1856-cross.json"
 cmp "$work/1856-cross.json" research/results/rtm-autoresearch-1856-cross.json
+python research/evaluations/rtm_trust_analog_benefit_mask.py > "$work/1857-mask.json"
+cmp "$work/1857-mask.json" research/results/rtm-autoresearch-1857-mask.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
