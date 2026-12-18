@@ -1016,6 +1016,12 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 기존 다섯 시험에서 변화 시점을 옮기고 넷째 기회에 확인했을 때, 고장 중 실제 이득은 미확인 대비 −30.237이었다. 정답을 미리 알고 고르면 현재 허용한 순간에만 비중을 바꿔도 상한이 +446.837이었다. 단위는 Brier 차이의 백만 배다. 이 결과만으로 조절 시점이 너무 늦다고 결론낼 수 없다. 정답을 쓰는 상한은 실현 가능한 개선량을 의미하지 않는다.
 
+## 오류 후에 확인의 영향을 일괄적으로 줄이면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/4b951ab2) · [이차식과 구간](../research/results/rtm-autoresearch-2907-shrink.json)
+
+기존 다섯 시험에서 오류를 확인하고 후속 증거를 받으면 확인의 영향을 20% 줄였다. 고장 중의 손해는 사라졌지만 통상 넷째에서 규칙 복귀 손해가 새로 생겼다. 모든 보호 조건을 평균으로 만족하는 완화율은 내부 10.75~17.29%, 직접 결합 10.77~11.90%, 관계 제거 10.48~13.84%였다. 이 구간은 기존 자료에 맞춘 결과다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1537,6 +1543,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_transfer_chec
 check_result online_current_pool_response_transfer_score 2878-transfer a969aacd4dab690970809235c12bd3b524926c487510e04b46e568e520bb9db1 0876bac54666a849e9b179aab0edfabe4b0b39c05206ebe7f26015758a7ca051 be3d86187f6f9a0dbaa2cbc7c45fe8f910b9acb660cbbd03b90de972d9e55143
 python research/evaluations/rtm_carry_online_current_pool_response_limits_checks.py
 check_result online_current_pool_response_limits 2902-limits cd7314204c1868698f96b2541fbd4dfd3e458a0ce2278e1e76b26a33b52e93a7
+python research/evaluations/rtm_carry_online_current_pool_response_shrink_checks.py
+check_result online_current_pool_response_shrink 2907-shrink ff5496bf01ce4fa214b543f1846657fd55a1a3776e5af45f8572cfa32129ff7e
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
