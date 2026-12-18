@@ -727,6 +727,28 @@ python research/evaluations/rtm_carry_online_current_trust_centers.py "$QWEN_08"
 
 [훈련 이력 128개로 추정한 비중](experience-trust-followup.md#r25252531-훈련-이력에서-집단-비중과-개별-조정을-분리한-결과)을 개발 이력 384개에 적용했다. 집단 비중에 내부 판독을 더하면 규칙 복귀 구간에서 두 일정 모두 평균 오차가 작아졌지만 경보 일정의 전체 오차가 커졌다. 48개 동시 하한 중 양수인 경우가 없어 채택하지 않았다.
 
+## 같은 상황에서도 경험마다 비중을 조절하면 더 정확할까
+
+[새 요청 16,384건](experience-trust-followup.md#r25492551-독립-복귀-시험과-검산)에서 Qwen 두 크기, OLMo, Gemma를 비교했다. 확인 시점과 정보가 같을 때 네 모델 모두 확인 결과를 무시하는 것보다 전체 평균 오차가 작았다. 상황별 공통 비중만 적용하거나 확인 결과를 전부 쓰는 쪽이 네 모델 모두보다 정확했다. 규칙 복귀 후의 개별 조정은 16개 중 10개에서 평균상 앞섰지만 동시 하한은 모두 0 이하였다. [조정 강도를 줄이는 계산](experience-trust-followup.md#r25522554-개별-조정을-약화하면-해결될까)에서도 전체와 복귀의 모든 조건을 함께 개선하는 공통 강도는 없었다.
+
+재현에는 저장소 루트의 연구용 Python 환경을 쓴다. 공개한 입력과 모델 판독을 재사용하는 경우 아래 `check_result`와 검산만 실행한다. 판독 원본을 다시 만들려면 해당 출력이 없는 별도 복제본에서 연구 환경과 같은 체크포인트 경로를 지정한다. 모델별 판독 시간도 원본 파일에 들어가므로 다른 실행에서 나온 파일 전체의 해시가 달라질 수 있다. 이 경우 점수 배열과 검사 오차를 비교한다. 아래 명령은 서명된 목표 응답을 새로 요청하지 않는다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_pool
+r=research/results/rtm-autoresearch
+python "${s}_inputs.py"
+python "${s}_responses.py"
+hash=$(shasum -a 256 "$r-2542-responses.npz" | cut -c1-64)
+python "${s}_read.py" "$QWEN_08" "$hash"
+python "${s}_transfer.py" "$QWEN_2B" 2B "$r-2544-response-2b.npz" "$hash"
+python "${s}_transfer.py" "$OLMO_1" olmo-1b "$r-2545-response-olmo.npz" "$hash"
+python "${s}_transfer.py" "$GEMMA_E2B" gemma-e2b "$r-2546-response-gemma.npz" "$hash"
+python "${s}_frozen.py" $(shasum -a 256 "$r-2543-response-08.npz" "$r-2544-response-2b.npz" "$r-2545-response-olmo.npz" "$r-2546-response-gemma.npz" | cut -c1-64)
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1136,6 +1158,11 @@ check_result online_current_trust_range 2524-range
 python research/evaluations/rtm_carry_online_current_trust_pooling_checks.py
 check_result online_current_trust_pooling 2528-pooling
 check_result online_current_trust_pooling_score 2531-pooling 9f0018254b13663c2e415442c90cab2f70c6f167be7f090a5fe71a191b59d730
+python research/evaluations/rtm_carry_online_current_pool_trial_checks.py
+check_result online_current_pool_trial 2550-pool
+python research/evaluations/rtm_carry_online_current_pool_audit.py
+python research/evaluations/rtm_carry_online_current_pool_shrink_checks.py
+check_result online_current_pool_shrink 2554-shrink
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
