@@ -1296,6 +1296,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 이전 이력으로 새 예측 코드를 시험했다. Qwen 0.8B의 경보 시점, 첫 확인 기록, 조건부 예측과 모든 쌍의 배정을 재현했다. 새 이력의 예측과 정답은 분리한다. 정답을 요청하려면 먼저 관측과 후보 예측, 비교 규칙과 코드를 연구 브랜치에 고정한다.
 
+## 정답을 요청하기 전에 무엇을 고정했나?
+
+[주 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/32080974) · [백본 전이 등록](https://github.com/JDeun/relational-tool-memory/commit/9fa666c3) · [주 시험 고정 내역](../research/results/rtm-autoresearch-3244-second-commitment.json) · [별도 검산 코드](../research/evaluations/rtm_carry_online_budget_audit.py)
+
+이전 요청 454,912개와 식별자가 겹치지 않는 로컬 시험 요청 16,384개를 수집했다. 새 이력 256개로 두 번째 확인 대상을 고르는 방법을 비교한다. 보정한 선택을 쓰려면 약 4.0~4.7%의 경우에 내부 판독이 필요했다. 이 값은 판독 비율이고 예측 정확도는 정답과 대조해야 알 수 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1931,6 +1937,9 @@ python research/evaluations/rtm_carry_online_current_second_bounded_checks.py
 python research/evaluations/rtm_carry_online_current_second_trial_checks.py
 # 이전 시험을 모델부터 다시 재현하는 선택 명령
 # python research/evaluations/rtm_carry_online_current_second_prospective_replay.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_current_second_seal.py
+python research/evaluations/rtm_carry_online_budget_transfer.py
+python research/evaluations/rtm_carry_online_budget_backbones_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
