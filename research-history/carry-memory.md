@@ -317,6 +317,14 @@ python research/evaluations/rtm_carry_transfer_prospective_large.py "$QWEN_2B" "
 
 [판단이 늦어질 때의 손실](experience-trust-followup.md#r21192121-다음-확인을-기다리는-동안의-손실)과 [실제 복귀 여부를 가린 실험](experience-trust-followup.md#r21222124-실제-복귀-여부를-가린-채-적용-범위를-넓힌-결과)을 비교했다. 개발 자료에서 마지막 확인 이후에 복귀한 가설까지 조정하면 기존 0.8B보다 다음 확인 전 오차가 줄었다. 같은 변경을 작은 신경망에 적용하면 복귀 구간에서 0.8B보다 정확했다. 이전 경험을 무조건 더 믿으면 규칙이 바뀌어 있는 동안 손해가 났다.
 
+## 매번 다시 판단해도 같은 답을 한다면
+
+[매 요청 판독](experience-trust-followup.md#r21272129-매-요청의-복귀-판단에서-얻은-이득과-손해) · [8회 제한](experience-trust-followup.md#r21302131-판독-횟수를-줄였을-때의-손실) · [검사기 고장과 규칙 변경의 구분](experience-trust-followup.md#r21322135-이전-규칙이-유효한-모든-경우에-적용한-결과) · [고정값 비교](experience-trust-followup.md#r21362138-거의-항상-복귀-가설을-높인-내부-판독).
+
+이미 사용한 개발 요청 24,576건에서 마지막 확인과 현재 증거를 함께 읽었다. 복귀한 3,027건에서 Qwen3.5-0.8B의 내부 보정이 같은 입력의 작은 신경망보다 Brier .00007138만큼 앞섰다. 그러나 같은 시점부터 무조건 복귀 가설의 비중을 최대한 높이는 방식보다는 .00000339 뒤졌다. 첫 확인 뒤 내부 보정의 87.97%가 상한의 95% 이상이었다. 기본 필터는 관측에 따라 비중을 조절한다. 그 위에 더한 내부 보정에서 신뢰도 조절의 고유 이득을 확인하지 못했다.
+
+아래 재생에서는 저장된 판독을 검증한다. Qwen을 다시 학습하려면 별도 복제본의 빈 R2127 출력 경로에서 `python research/evaluations/rtm_carry_online_current.py "$QWEN_08"`을 사용한다. 시간은 기기에 따라 달라진다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -571,6 +579,17 @@ python research/evaluations/rtm_carry_online_timing.py c51404599615e8b2091922e5c
 check_result online_timing_score 2121-timing ec7fce3328e17fe44eb7f823717deae2ec025d263367a63d1b1a8c9001ad6261
 python research/evaluations/rtm_carry_online_broadcast.py
 check_result online_broadcast_score 2124-broadcast 8bc1652d261938dbc06ee1720d375b15a9cfb0e694753db3ba844172b95831df
+python research/evaluations/rtm_carry_online_current_train.py
+python research/evaluations/rtm_carry_online_current_inputs.py 73e42be0cfade2c7e2241304c454ecdba9825c09ea9e9921b62a9d2e46e27f23
+check_result online_current_score 2128-current b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1
+check_result online_current_prefix 2129-prefix b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1
+python research/evaluations/rtm_carry_online_current_sparse.py b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1
+check_result online_current_sparse_score 2131-sparse fb9a089e5a212cdef6fb2958ac16dab8de40d582f87089c60b7eff183085c613
+python research/evaluations/rtm_carry_online_current_states.py
+python research/evaluations/rtm_carry_online_current_valid.py 5b9a67a81a1c820de733841a6b1833849687359d31e49b0c36c1fb1550bccd2c b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1
+check_result online_current_valid_score 2135-valid 6f9ef3702f9e26c59d00fe42cb3c49491e64497dfe449818a612e502a7a554ce
+python research/evaluations/rtm_carry_online_current_constant.py
+check_result online_current_constant_score 2138-constant 215106c54b68b5243b96090530441144a9da9f82f3fd64583f4a36a4e25d9d14
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
