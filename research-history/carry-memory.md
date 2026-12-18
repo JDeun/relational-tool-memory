@@ -799,6 +799,10 @@ python "${s}_reply_score.py" "$trained"
 
 [두 항의 가중치를 분리한 개발 비교](experience-trust-followup.md#r26012607-예상과-새-정보를-따로-학습한-결과)에서 새 정보만 쓸 때보다 규칙 복귀 구간의 평균 오차가 두 일정에서 각각 0.00003451, 0.00005844 줄었다. 전체 평균 오차는 0.00001666, 0.00000852 늘었다. 두 항을 분리한 직접 결합과 비교해도 같은 방향이었다. 두 신호를 따로 학습하는 방식은 채택하지 않았다.
 
+## 기존 내부 후보들을 섞으면 전체와 복귀 오차를 함께 줄일 수 있을까
+
+[정답까지 이용한 개발 이력의 상한](experience-trust-followup.md#r26082611-기존-후보를-섞을-때의-상한)에서 여섯 내부 후보의 예측을 어떤 고정 비율로 섞어도 두 일정 모두 지표별 최선의 대조를 함께 넘지 못했다. 원본 일치, 두 예측의 충돌, 확인 후 경과 시간에 따라 여덟 조합으로 나누어도 마찬가지였다. 확인 무시·전부 반영과 직접 계산 두 가지까지 추가하면 두 일정에 동시 개선 예가 있었다. 정답을 보고 고른 예여서 실제 성능을 나타내지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1236,6 +1240,8 @@ check_result online_current_pool_reply_score 2600-replies 89cc4ee38658b275342a11
 python research/evaluations/rtm_carry_online_current_pool_separate_checks.py
 check_result online_current_pool_separate_fit 2604-separate c5cbb80ea55f49998e4cab8ef654d547f3938c11608b56183e65eecaec5f4c79
 check_result online_current_pool_separate_score 2607-separate fa3bd8126d3fe2e801b66d5f467b0bc534e1090ab82576b60c8fdbcce4cd8852
+python research/evaluations/rtm_carry_online_current_pool_hull_checks.py
+check_result online_current_pool_hull 2611-hull 0a2277003db8622fb4f9d6cb6828bd657cfb279263d0891bd1e9899102fa788c
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
