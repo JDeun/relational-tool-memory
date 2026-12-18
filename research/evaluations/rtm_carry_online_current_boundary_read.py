@@ -18,7 +18,7 @@ PATH = source.PATH.with_name("rtm-autoresearch-2732-response-08.npz")
 
 
 def run(path, lock):
-    assert model.sha(source.PATH) == lock and model.sha(fit.PATH) == source.LOCK
+    assert model.sha(source.PATH) == lock and model.sha(source.WEIGHTS) == source.LOCK
     prior.check()
     with np.load(source.PATH) as f, np.load(source.source.PATH) as data:
         assert str(f["source"]) == model.sha(source.source.PATH)
@@ -42,7 +42,7 @@ def run(path, lock):
         "mixed": reader.h[False].numpy(),
     }
     stored["alarm_checks"] = model.audit(reader, prompt[::576], a)
-    with np.load(fit.PATH) as ref, torch.no_grad():
+    with np.load(source.WEIGHTS) as ref, torch.no_grad():
         w = torch.from_numpy(ref["internal"])
         stored["checks"] = fit.audit(
             reader, rows[torch.linspace(0, len(u) - 1, 16).long()], w

@@ -14278,3 +14278,9 @@ R2699와 같은 원래 규칙과 임시 규칙의 결합 통계량을 구한다.
 [정답 없는 관측](../research/evaluations/rtm_carry_online_current_boundary_domains.py), [규칙별 예측](../research/evaluations/rtm_carry_online_current_boundary_regimes.py), [예측 고정](../research/evaluations/rtm_carry_online_current_boundary_frozen.py), [파일 목록과 해시](../research/evaluations/rtm_carry_online_current_boundary_seal.py), [채점](../research/evaluations/rtm_carry_online_current_boundary_trial.py), [독립 검산](../research/evaluations/rtm_carry_online_current_boundary_audit.py)을 분리했다. 주 비교는 R2709 초기화로 고정한다. R2717 중립 초기화는 Qwen 0.8B 보조 비교에만 쓴다.
 
 첫 모의 검사에서 학습 배열을 잘못 참조했고 모의 입력에 비학습 대조가 누락돼 수정했다. 수정 후 [모의 검사](../research/evaluations/rtm_carry_online_current_boundary_trial_checks.py) 5건과 서비스 단위 검사 125건이 통과했다. 결과를 확인하기 전에 예측과 판정 파일 목록을 연구 브랜치에 올린다.
+
+### R2729–2732 입력 검증과 가중치 참조 정정
+
+[관측](../research/results/rtm-autoresearch-2729-observations.json.gz) 16,384건의 ID가 서로 다르고 이전 405,760건과 겹치지 않음을 확인했다. 관측한 요청은 256개 이력에 묶여 있다. 독립 표본 수를 요청 수나 전달 경로 수로 세지 않는다. [입력](../research/results/rtm-autoresearch-2730-pool-inputs.npz)과 [쓰기 및 특징](../research/results/rtm-autoresearch-2731-responses.npz)을 재검산했다. 초기 연구 회귀 검사 1,762건이 통과했다.
+
+R2732를 처음 실행할 때 기존 학습 모듈의 기본 경로가 R2491을 가리켜 등록된 R2709 해시 검사가 판독 전에 중단시켰다. 해시와 로드 경로를 모두 R2731이 명시한 R2709로 수정했다. 가중치와 사전 등록 기준, GB10 입력은 그대로다. 정답은 수집하지 않았다.
