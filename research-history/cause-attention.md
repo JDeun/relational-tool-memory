@@ -360,6 +360,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [두 배수를 묶은 시험](../research/results/rtm-autoresearch-1845-tied.json)에서는 현재 응답을 보기 전에 모델이 두 원인에 나눠 준 확률의 합을 유지했다. 두 원인 사이의 상대적 확률만 직접 계산 q에 맡겼다. 앞선 내부 방식에 비해 고장 중 예측은 네 곳에서 좋아졌지만 실제 규칙 변화 중에는 여섯 곳 모두 나빠졌다. 전체 오차는 두 곳에서만 줄었다. 같은 제약을 적용한 직접 곱보다 나은 곳은 세 곳이었다. 원인을 구분할지 여부를 한 번 정해 모든 경험에 적용하는 방법으로는 두 경우를 모두 보호하지 못했다.
 
+## 검사 응답이 오기 전에 두 원인을 구별할 수 있을까
+
+[훈련 환경에서 같은 조건에 원인만 바꾼 69쌍](../research/results/rtm-autoresearch-1848-visibility.json) 중 27쌍은 이전 검사 응답에 차이가 있었다. 나머지 42쌍은 저장된 과거 경험을 다시 확인해도 보정 단계의 입력이 같았다. 이 중 22쌍은 현재 검사 응답이 처음 달라지는 시점이었다. 10쌍은 그 이후에야 응답이 달라졌다. 10쌍은 여덟 응답이 모두 같았다. 입력이 같은 42쌍에서는 과거 기록만으로 반대인 두 정답을 모두 맞힐 수 없다.
+
+[보정이 어느 쪽을 가리키는지 직접 학습한 결과](../research/results/rtm-autoresearch-1847-direction.json), 실제 규칙 변화 때 고장 때보다 규칙 변화 쪽으로 더 많이 보정했다. 세 개발 자료의 두 시기에서 모두 나타났고 직접 곱과 순열 대조도 마찬가지였다. 고장 중 도구 오차는 여전히 여섯 곳 모두 q보다 컸다. 이 후보는 채택하지 않았다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -518,6 +524,10 @@ python research/evaluations/rtm_trust_analog_contrast.py > "$work/1844-contrast.
 cmp "$work/1844-contrast.json" research/results/rtm-autoresearch-1844-contrast.json
 python research/evaluations/rtm_trust_analog_tied.py > "$work/1845-tied.json"
 cmp "$work/1845-tied.json" research/results/rtm-autoresearch-1845-tied.json
+python research/evaluations/rtm_trust_analog_direction_score.py 100b9e4b6cb3298d564da4fd09d8dc9ae1e694ffec535a4bcf7f041ab95e584a > "$work/1847-direction.json"
+cmp "$work/1847-direction.json" research/results/rtm-autoresearch-1847-direction.json
+python research/evaluations/rtm_trust_analog_visibility.py > "$work/1848-visibility.json"
+cmp "$work/1848-visibility.json" research/results/rtm-autoresearch-1848-visibility.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -567,5 +577,6 @@ python research/evaluations/rtm_trust_analog_learn_fit.py "$MODEL"
 python research/evaluations/rtm_trust_analog_locations.py "$MODEL"
 python research/evaluations/rtm_trust_analog_tilt_fit.py "$MODEL"
 python research/evaluations/rtm_trust_analog_supervise.py "$MODEL"
+python research/evaluations/rtm_trust_analog_direction.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
