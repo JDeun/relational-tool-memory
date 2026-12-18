@@ -38,18 +38,25 @@ def batch(doc, key, pair_builder=pairs):
     return rows, *(torch.from_numpy(doc[key + k]) for k in ("use", "base", "keep"))
 
 
-def train(reader, ref, y, kind):
+def grouped(ref):
     rows, use, p, q = ref
     groups = rows.split(use.sum((1, 2)).tolist())
+    return groups, use, p, q
+
+
+def train(reader, ref, y, kind, *, first=None):
+    standard = grouped(ref)
+    initial = standard if first is None else grouped(first)
     w = (
-        torch.zeros(1, dtype=rows.dtype)
+        torch.zeros(1, dtype=ref[0].dtype)
         if kind == "constant"
         else model.policy.policy.initial(kind)
     ).requires_grad_()
     opt = torch.optim.Adam([w], lr=0.01)
     path_w = torch.from_numpy(data.anchor.select.WEIGHT)
     losses = []
-    for i in model.order().tolist():
+    for step, i in enumerate(model.order().tolist()):
+        groups, use, p, q = initial if step < len(y) else standard
         opt.zero_grad(set_to_none=True)
         mask = use[i]
         if len(groups[i]):
@@ -104,7 +111,15 @@ def evaluate(reader, ref, w, times, weights_path=WEIGHTS):
     }
 
 
-def main(path, lock, *, pair_builder=pairs, weights_path=WEIGHTS, output=PATH):
+def main(
+    path,
+    lock,
+    *,
+    pair_builder=pairs,
+    weights_path=WEIGHTS,
+    output=PATH,
+    first_pass=None,
+):
     timing = output.with_suffix(".json")
     doc = data.load(lock)
     train_set = batch(doc, "", pair_builder)
@@ -122,9 +137,15 @@ def main(path, lock, *, pair_builder=pairs, weights_path=WEIGHTS, output=PATH):
         "prompt": np.array(model.net.base.PROMPT),
         "ids": np.array(model.net.base.IDS),
     }
+    first = None
+    if first_pass is not None:
+        source, first = first_pass
+        w["firstPass"] = np.array(source)
+        times["firstPairs"] = len(first[0])
+        assert len(first[0]) == len(train_set[0])
     for k in FIT:
         start = perf_counter()
-        w[k], w[k + "_loss"] = train(reader, train_set, y, k)
+        w[k], w[k + "_loss"] = train(reader, train_set, y, k, first=first)
         times["train"][k] = perf_counter() - start
         print("train", k, times["train"][k], flush=True)
     model.save(weights_path, w)
