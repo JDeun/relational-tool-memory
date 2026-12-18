@@ -912,6 +912,14 @@ Qwen3.5-0.8B의 중립 초기화에서 관계 쓰기를 끌 때 사라지는 전
 
 이미 채점한 16,384건에 훈련 평균 대체를 적용했다. Qwen 0.8B 중립 후보가 변화 시점을 옮긴 환경에서 관계 제거보다 보인 전체 평균 손해의 99.50%, 100.10%가 개별 판독을 고정해도 남았다. 통상 환경에서 이득이 남은 비율은 96.71%, 39.90%였다. 개별 조정의 이득을 공통 보정과 분리할 필요가 있다. 새 독립 시험으로 세지 않는다.
 
+## 변화 시점을 옮기면 확인 결과를 무시해야 할까?
+
+[다섯 시험의 공통 계산](../research/results/rtm-autoresearch-2769-verification.json) · [공통 보정 고정 실험](../research/results/rtm-autoresearch-2764-reference.json)
+
+R2739에서 변화 시점을 옮겼을 때 확인을 무시하는 편이 나았던 현상은 앞선 네 시험에서는 나타나지 않았다. 총 1,280개 이력과 81,920건의 요청에 같은 직접 계산을 대조했다. 경보 일정에서는 두 환경 모두 원본 확인을 반영하면 전체 평균 오차가 줄었고 동시 95% 구간도 양수였다. 규칙 복귀만 보면 두 일정, 두 환경 모두 차이가 불확실했다. 여러 시험의 어댑터 점수를 합치지 않았다.
+
+개발 이력에서 공통 계산을 고정하고 각 경험과 대표 입력의 차이를 학습한 Qwen3.5-0.8B는 같은 절차로 학습한 직접 결합보다 네 평균 오차가 작았다. 직접 결합과 관계 제거에 대한 동시 우위가 없고 경보 일정의 복귀 보호 기준에 미달했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1397,6 +1405,9 @@ python research/evaluations/rtm_carry_online_current_boundary_limits_checks.py -
 python research/evaluations/rtm_carry_online_current_pool_training_average_checks.py
 check_result online_current_pool_training_average 2750-average b1b29c6b40f64eeeb76ae5ecac4dac711d94bb2f6bcfa9fb17699fae609d9489
 check_result online_current_boundary_average 2755-average
+python research/evaluations/rtm_carry_online_current_pool_reference_checks.py
+check_result online_current_pool_reference_score 2764-reference af51e394d2396ff14f7a8abf6abe0e399775e69590d6d4f8c30d2d35751df400
+check_result online_current_verification_cohorts 2769-verification
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
