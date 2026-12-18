@@ -82,6 +82,8 @@
 
 [고장 가설을 보호한 결과](../research/results/rtm-autoresearch-1876-shelter.json), 10% 반전 혼합 조건에서 최근 답을 일괄적으로 약화하는 갱신 방식보다 실제 고장 중의 후속 오차가 0.002070 줄었다. 그러나 항상 답을 수용하는 대조보다 아직 0.000315 컸다. 고장일 때 도구가 성공할 확률만 보호하는 것보다 고장 가설 자체의 확률까지 보존하는 조치가 중요했다. 전체 후속 개선은 불확실해 채택하지 않았다.
 
+[최근 전달값을 가린 상태에서 고장 확률을 추정](../research/results/rtm-autoresearch-1879-relative.json)하면 두 전달 조건에 같은 보호율을 적용할 수 있다. 혼합 고장 구간에서 일반 갱신 대비 0.000928 개선했지만 후속 전체에서 20% 고정 약화보다 0.000037 악화했다. [정답을 보고 보호율을 고른 상한](../research/results/rtm-autoresearch-1880-relative-bound.json)도 항상 수용 대비 세 집합 모두 0.0004 미만이었다. 이 한계는 일반 갱신과 고장 확률 보존 예측 사이를 섞는 경우에 해당한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -181,6 +183,10 @@ check_result probe_reopen_score 1874-reopen c43d3b70b26a90c21c4b1fcf5c11fd2966ae
 python research/evaluations/rtm_carry_probe_shelter.py
 check_result probe_shelter_score 1876-shelter ac6ccb278f71090cebf700be231275f671364764eab2e2d89d9e339de23696d5
 check_result probe_shelter_parts 1877-shelter-parts
+python research/evaluations/rtm_carry_probe_relative.py
+check_result probe_relative_score 1879-relative 1e1d4769fac778e6eac3fa9c80d979cd0b898a6294ca4c532c37fec1fd38c60e
+check_result probe_relative_bound 1880-relative-bound
+python research/evaluations/rtm_carry_probe_temporal_data.py
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
