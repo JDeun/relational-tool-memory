@@ -850,6 +850,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 
 [같은 시험에서 예측의 폭을 맞춘 사후 진단](experience-trust-followup.md#r26562659-직접-결합의-조정-폭을-줄인-비교)에서는 네 모델 모두 내부 후보의 전체 평균 이득이 사라졌다. 네 모델에 걸쳐 원래 직접 결합보다 내부 후보가 평균 Brier를 0.00000524 낮췄고, 직접 결합을 상수 비중 쪽으로 당긴 방식은 0.00000658 낮췄다. 후자는 시험 입력에서 내부 모델의 예측을 사용해 조정 폭을 정했다. 독립적으로 검증한 직접 계산 정책은 아니다.
 
+## 훈련 이력만으로 정하면 경험마다 갱신 범위를 다르게 할까
+
+[마지막 계수를 여덟 번 나누어 학습한 결과](experience-trust-followup.md#r26602666-훈련-이력으로-결정한-조정-폭과-개발-결과), Qwen3.5-0.8B의 내부 판독에 따라 갱신 범위를 조절하는 비중은 0이었다. 확인한 원본은 유지했다. 개발 이력 384개에서 두 일정 모두 이전보다 평균 오차가 줄었지만 이 단계의 관계 판독을 끈 경우와 예측이 같았다. 관련 기록의 오류 가능성을 함께 계산하는 방식보다 전체와 규칙 복귀 오차가 컸다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1304,6 +1308,9 @@ check_result online_current_spread_trial 2654-spread
 python research/evaluations/rtm_carry_online_current_spread_audit.py
 python research/evaluations/rtm_carry_online_current_spread_project_checks.py
 check_result online_current_spread_project 2659-project 5d3e01054e606e1e45c32657989ed46ea739d8d46ce97d73d139eb64fe3301a2
+python research/evaluations/rtm_carry_online_current_pool_calibrate_checks.py
+check_result online_current_pool_calibrate_fit 2663-calibrate 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
+check_result online_current_pool_calibrate_score 2666-calibrate c4f8e86365d5d68afe0e86cd3dd81105d169c4103c65e3740bf721bfae7b490d
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
