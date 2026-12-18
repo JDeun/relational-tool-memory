@@ -11555,3 +11555,7 @@ R2201은 별도 진단으로 개발 정답을 사용한 최적값을 평가한�
 ### R2198–2199 훈련에서 단일 크기 예측 고정
 
 [전역 최적 계수와 예측](../research/results/rtm-autoresearch-2199-scalar.npz) · [최적화](../research/evaluations/rtm_carry_online_current_scalar.py) · [검산](../research/evaluations/rtm_carry_online_current_scalar_checks.py). 훈련 전체의 단일 계수는 허용 최대인 +1이었다. 일치 확인에서 지속 예측과 미확인 예측의 차이를 두 배로 키우고 0과 1 사이로 제한하는 값이다. 지속 대비 훈련 Brier 이득은 .000068460이었다. 128개 이력을 한 번에 하나씩 제외하고 훈련한 계수는 모두 양수였고 범위는 [.76645, 1]이었다. 일부 입력의 보정을 줄여야 하는지도 이 한 가지 평균으로 알 수는 없다.
+
+### R2196 2B 동결 판독 고정
+
+[GB10 판독](../research/results/rtm-autoresearch-2196-postcheck-large.npz) · [입력과 가중치 확인](../research/evaluations/rtm_carry_online_current_postcheck_large.py). GB10에서 R2192, R2193과 판독 코드를 해시로 대조했다. 기존 GPU 사용 중에 별도 오프라인 컨테이너의 CPU 4개로 Qwen3.5-2B-Base의 같은 31,514행을 판독했다. 내부 81.52초, 관계 제거 81.33초, 출력 순환 이동 81.11초였다. 실행 전후 일반 문구 6개에서 어댑터 비활성 출력이 같았다. GB10에서 기록한 파일과 내려받은 사본이 일치했다.
