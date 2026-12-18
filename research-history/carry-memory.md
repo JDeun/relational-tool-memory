@@ -795,6 +795,10 @@ trained=$(shasum -a 256 "$r-2598-replies.json" | cut -c1-64)
 python "${s}_reply_score.py" "$trained"
 ```
 
+## 원본 확인 전의 예상과 새 사실을 따로 학습하면
+
+[두 항의 가중치를 분리한 개발 비교](experience-trust-followup.md#r26012607-예상과-새-정보를-따로-학습한-결과)에서 새 정보만 쓸 때보다 규칙 복귀 구간의 평균 오차가 두 일정에서 각각 0.00003451, 0.00005844 줄었다. 전체 평균 오차는 0.00001666, 0.00000852 늘었다. 두 항을 분리한 직접 결합과 비교해도 같은 방향이었다. 두 신호를 따로 학습하는 방식은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1229,6 +1233,9 @@ check_result online_current_pool_uniform_score 2592-uniform 5a1283a8882c87facc64
 python research/evaluations/rtm_carry_online_current_pool_reply_checks.py
 check_result online_current_pool_reply_fit 2598-replies c5cbb80ea55f49998e4cab8ef654d547f3938c11608b56183e65eecaec5f4c79
 check_result online_current_pool_reply_score 2600-replies 89cc4ee38658b275342a1163f2cd38479df33ec6855a7eacdc1e42dbb38f3c66
+python research/evaluations/rtm_carry_online_current_pool_separate_checks.py
+check_result online_current_pool_separate_fit 2604-separate c5cbb80ea55f49998e4cab8ef654d547f3938c11608b56183e65eecaec5f4c79
+check_result online_current_pool_separate_score 2607-separate fa3bd8126d3fe2e801b66d5f467b0bc534e1090ab82576b60c8fdbcce4cd8852
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
