@@ -11655,3 +11655,7 @@ R2219는 개발 정답으로만 계산하는 상한이다. 실제 이진 결과�
 ### R2215 경과 시간을 맞춰 학습한 예측 고정
 
 [원본](../research/results/rtm-autoresearch-2215-age.npz) · [시간](../research/results/rtm-autoresearch-2215-age.json). 31,514쌍에서 내부 판독 23.92초, 직접 결합 .0127초, MLP .0103초, 관계 제거 23.51초, 출력 순환 이동 24.11초였다. 16쌍의 축약 판독과 실행 전후 비활성 문구 6개를 검산했다.
+
+### R2217–2218 방향별 끝점 고정
+
+[부호와 끝점 예측](../research/results/rtm-autoresearch-2218-direction.npz) · [생성](../research/evaluations/rtm_carry_online_current_direction.py) · [상한 검산](../research/evaluations/rtm_carry_online_current_direction_checks.py). 저장한 두 판독의 차이에서 부호를 얻었고 일치 확인 도착 시에는 두 입력이 같으므로 차이를 0으로 두었다. 부호를 적용하기 전 원래 계수로 R2208과 R2215 예측을 복원했다. 두 고정 끝점 대조는 도착 시점부터 적용했다. 두 끝점에서의 제곱 오차는 전달 경로마다 개별 계산한 뒤 가중해야 한다. 작은 이진 예에서 1,001개 강도를 직접 대입한 결과와 끝점 계산을 대조했다.
