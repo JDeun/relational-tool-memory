@@ -1198,6 +1198,12 @@ R3086과 같은 요청에서 내부 판독이 자기 수식 근사를 앞선 조
 
 R3086 자료에서 기존 예측과 확인 미반영 예측을 섞는 비율을 0부터 1까지 허용했다. 관측 횟수, 원본 일치 여부, 이후 예측의 움직임이 정정을 지지하는지까지 구분해도 네 모델과 MLP6 단독 모두 기존 전체 성능과 보호 기준을 함께 만족할 수 없었다. 정답을 보고 비율을 정해도 성립하는 한계다. 이 계산은 여기서 구분한 정보와 기존 두 예측의 조합에만 적용된다.
 
+## 증거가 움직인 크기까지 구분하면 가능해질까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/1ceaa7da) · [계수와 예시](../research/results/rtm-autoresearch-3116-strength.json)
+
+같은 시험에서 원본 확인의 영향과 이후 예측 변화의 크기를 구분하면, 정답을 아는 경우 네 모델 모두에서 전체와 보호 구간 24개를 동시에 개선할 수 있었다. MLP6 단독도 가능했다. 크기를 둘 다 구분한 표에는 실제 자료가 들어간 칸이 434개였다. 이처럼 세분화하면 특정 이력에 맞출 수 있으므로 다른 이력만 보고 비율을 학습하는 검증이 필요하다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1783,6 +1789,8 @@ python research/evaluations/rtm_carry_online_current_increment_delay_checks.py
 check_result online_current_increment_delay 3104-delay 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
 check_result online_current_increment_bounds 3110-bounds afaaac904efac73eb34228e10b4a3906c6ec59683e15cf8d0f5489292339509b
 python research/evaluations/rtm_carry_online_current_increment_bounds_checks.py
+check_result online_current_increment_strength 3116-strength c6d521cd8676050194db69f44b2c79de054e9341880d614ec7f0e80c5d8803d7
+python research/evaluations/rtm_carry_online_current_increment_strength_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
