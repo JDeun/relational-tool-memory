@@ -488,6 +488,28 @@ python "${script}_port.py" "$OLMO_1" olmo-1b "$tmp/olmo.npz"
 python "${script}_port.py" "$GEMMA_E2B" gemma-e2b "$tmp/gemma.npz"
 ```
 
+## 여러 경보가 동의할 때도 판단을 바꿔야 할까
+
+[내부와 자체 근사가 다르면 관계의 영향을 보류](experience-trust-followup.md#r23062308-불일치-때-관계-효과를-보류한-결과)하자 Gemma의 규칙 복귀 오차가 원래 내부보다 0.000146 줄었다. 자체 근사만 쓸 때도 최종 확인 순번이 전부 같았다. Qwen 0.8B에서는 원래 내부보다 전체 오차가 커졌다.
+
+[정답을 아는 가상의 선택자](experience-trust-followup.md#r23092311-기존-경보의-조합-상한-결과)에게 전달 경로별 최적 순번을 고르게 했다. 원래 내부, 자체 근사, 관계 제거, 학습 직접 결합 네 경보가 모두 같은 판단을 하면 반드시 따른다는 제약만으로도 네 백본 모두 두 번째 개발 묶음의 규칙 복귀 보호 기준이 불가능했다. 이 결론은 이 네 경보와 개발 자료에 한정된다.
+
+[직전 관계와의 차이만 내부에 썼을 때](experience-trust-followup.md#r23122318-관계-변화량을-내부에-쓴-결과) Gemma의 규칙 복귀 오차는 줄었지만 네 모델 모두 전체 평균 오차가 기존 내부보다 컸다. [만장일치 결정을 번복한 효과](experience-trust-followup.md#r23192320-기존-네-경보의-만장일치를-뒤집은-효과)만 분리하면 Gemma의 복귀 이득은 0이었다. 개발 이력 384개를 재사용했다.
+
+네 모델의 차분 판독을 새로 생성하는 명령이다. 체크포인트와 실행 환경은 위와 같다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+tmp=$(mktemp -d)
+script=research/evaluations/rtm_carry_online_current_alarm_change.py
+python "$script"
+hash=7b3763abb965c78cbf7b617b7b5e9d4fb923ccc22694c7b0e7a34dd5d64a7cf8
+python "$script" "$QWEN_08" 0.8B "$tmp/change08.npz" "$hash"
+python "$script" "$QWEN_2" 2B "$tmp/change2.npz" "$hash"
+python "$script" "$OLMO_1" olmo-1b "$tmp/change-olmo.npz" "$hash"
+python "$script" "$GEMMA_E2B" gemma-e2b "$tmp/change-gemma.npz" "$hash"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -829,6 +851,11 @@ check_result online_current_random_stop 2294-random-stop
 python research/evaluations/rtm_carry_online_current_deadline_inputs.py
 check_result online_current_alarm_size_score 2299-alarm-size 6a215776ffad3ef10ed36cde8ffef836d5d0ee8ad6f48c56ecb29d89f107ba5a 83b1418ed79e15ae85d3677c80aa8a4a5ad5459387ecb6eb30974eb48bcb2b3f
 check_result online_current_alarm_family_score 2305-alarm-family 84585cd5a5e48b3032524358ecc260e2c9093bffa7da1cc441ebaaad14dfeeb6 338997cd74782b5a3568c6698d4e11f4f2af6d97b9c22b862cce7f034614b1e6
+check_result online_current_alarm_fallback 2308-fallback
+check_result online_current_alarm_bound 2311-bound
+python research/evaluations/rtm_carry_online_current_alarm_change.py
+check_result online_current_alarm_change_score 2318-change b3b6ac19819122b409fe606686700e7cc531c1b5f1fcc4d8af2f5fb8450662df 16781635453a9b6b8176efb5b74dcf8961cbff97257589b5c56d468d3e9ea93d 7262f5c058da52c572b6d228367d4aabf075527b2a43ab041021874f1edbf90b 760a99e3237d4a83c168ddbfac389b8c8bccfac0065d6e164a385f72da082cc3
+check_result online_current_alarm_override 2320-override b3b6ac19819122b409fe606686700e7cc531c1b5f1fcc4d8af2f5fb8450662df 16781635453a9b6b8176efb5b74dcf8961cbff97257589b5c56d468d3e9ea93d 7262f5c058da52c572b6d228367d4aabf075527b2a43ab041021874f1edbf90b 760a99e3237d4a83c168ddbfac389b8c8bccfac0065d6e164a385f72da082cc3
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
