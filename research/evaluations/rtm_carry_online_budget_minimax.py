@@ -1,4 +1,4 @@
-"""Exact lower and upper witnesses for a three-trial two-rate robust objective."""
+"""Exact lower and upper witnesses for a three-trial separable robust objective."""
 
 from fractions import Fraction
 
@@ -7,20 +7,21 @@ import numpy as np
 
 def choose(row):
     # c + b0*u + b1*v - a0*u^2 - a1*v^2
-    _, b, d, a, e = row
+    size = len(row) // 2
 
     def peak(slope, curve):
         if curve == 0:
             return int(slope > 0)
         return min(1, max(0, slope / (2 * curve)))
 
-    return (peak(b, a), peak(d, e))
+    return tuple(peak(row[j], row[j + size]) for j in range(1, size + 1))
 
 
 def evaluate(row, point):
-    c, b, d, a, e = row
-    u, v = point
-    return c + (b - a * u) * u + (d - e * v) * v
+    result = row[0]
+    for j, x in enumerate(point, 1):
+        result += (row[j] - row[j + len(point)] * x) * x
+    return result
 
 
 def search(rows):
@@ -53,7 +54,7 @@ def search(rows):
 
 def exact(rows, weights):
     assert len(rows) == len(weights) == 3 and min(weights) >= 0 and sum(weights) == 1
-    assert all(min(row[3:]) >= 0 for row in rows)
+    assert all(min(row[1 + len(row) // 2 :]) >= 0 for row in rows)
     weighted = [
         sum(x * w for x, w in zip(column, weights, strict=True))
         for column in zip(*rows, strict=True)
@@ -66,7 +67,8 @@ def exact(rows, weights):
 
 
 def certificate(rows):
-    assert rows.shape == (3, 5) and np.isfinite(rows).all() and rows[:, 3:].min() >= 0
+    assert rows.ndim == 2 and rows.shape[0] == 3 and rows.shape[1] in (5, 9, 17)
+    assert np.isfinite(rows).all() and rows[:, 1 + rows.shape[1] // 2 :].min() >= 0
     x, y = map(Fraction, search(rows))
     # Rounded subtraction in the search can put y one ulp outside the simplex.
     assert 0 <= x <= 1 and 0 <= y <= 1 and x + y <= 1 + Fraction(1, 2**52)

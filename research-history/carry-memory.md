@@ -1490,6 +1490,10 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [R3568](../research/results/rtm-autoresearch-3568-conflict.json)에서 원인별 결론을 바꾼 방향과 원인 확률을 추가로 갱신하는 방향이 반대일 때 원인 확률만 유지했다. 내부 RTM의 평균 오차가 이전 전체 조절보다 세 시험 모두 줄었고 12개 조건 중 8개에서 나아졌다. 같은 규칙을 적용한 직접 학습에는 세 시험 중 두 곳에서 졌다. 충돌 여부로만 두 배율을 정하는 일곱 판독은 정답을 보고 조정해도 세 시험의 사전 지정 기준을 동시에 넘을 수 없었다. 이 결론은 해당 자료와 두 배율의 범위에만 적용된다.
 
+## 정정 여부와 새 관측의 시점까지 고려하면 가능할까
+
+[R3576의 수학적 범위](../research/results/rtm-autoresearch-3576-partition.json)에서 충돌 여부에 정정 여부만 더하면 내부 방식은 세 시험의 기존 최고 평균을 함께 넘지 못했다. 후속 관측 도착 여부를 더하면 세 기준을 넘는 비율이 존재했다. 직접 계산도 가능했다. 정답을 보고 고른 비율이므로 실제 성능을 입증하는 결과로 쓰지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2230,6 +2234,7 @@ check_result online_budget_factor_score 3552-factor-score
 check_result online_budget_selective 3560-selective
 check_result online_budget_conflict 3568-conflict
 python research/evaluations/rtm_carry_online_budget_conflict_checks.py
+check_result online_budget_partition 3576-partition
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
