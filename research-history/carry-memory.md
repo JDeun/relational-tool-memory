@@ -1341,6 +1341,10 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 이력 1,792개 중 1,050개에서 다음 관측이 확인 응답보다 먼저 또는 동시에 도착했다. 답을 받은 직후의 예측을 기준으로 삼으면 이미 들어온 증거의 방향이 묻힌다. 시간 순서가 실패의 원인인지는 별도로 검증한다.
 
+## 확인을 기다리는 동안 들어온 증거도 반영하면
+
+[요청 당시 예상 효과와 현재 효과를 비교한 R3284](../research/results/rtm-autoresearch-3284-request.json)에서 Qwen 0.8B 내부 배정은 답 도착 이후의 방향만 구분한 경우보다 28개 중 17개 조건에서 나았다. 하지만 개선 폭보다 손해 폭이 컸다. 다음 관측이 답보다 늦지 않았던 이력에서는 평균 오차가 줄었고, 더 늦었던 이력에서는 늘었다. 전체 평균 이득은 38.370에서 37.918로 줄었다. 단위는 첫 확인 대비 Brier 감소량의 10⁶배다. 손해 구간도 35개에서 37개로 늘어 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1997,6 +2001,7 @@ python research/evaluations/rtm_carry_online_budget_replies.py "$work/3270-repli
 cmp "$work/3270-replies.npz" research/results/rtm-autoresearch-3270-replies.npz
 check_result online_budget_direction 3276-direction
 python research/evaluations/rtm_carry_online_budget_direction_checks.py
+check_result online_budget_request 3284-request
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
