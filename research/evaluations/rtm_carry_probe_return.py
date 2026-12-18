@@ -42,7 +42,7 @@ def replay(args, bits):
     return c, choices, q
 
 
-def prepare():
+def histories():
     sha = trial.b.decoder.sha256_file
     assert (
         sha(study.fork.PATH) == LOCK
@@ -59,13 +59,12 @@ def prepare():
     data, _ = trial.trial.timing.read()
     weights = trial.b.decoder.RevisionWeights.load(trial.b.decoder.plan.WEIGHTS)
     hazard = trial.trial.timing.source.prior.hazards(np.array([data["mixtures"][4]]))[0]
-    out = []
+    g = 0
     for i, v, entry, flags in trial.factors.history.entries(4, 16):
         assert data["sets"][i]["version"] == v
         for initial, rows, ledger in trial.factors.history.states.initial_states(
             weights, entry, i, flags, 2
         ):
-            g = len(out)
             state = trial.factors.history.states.state(initial)
             np.testing.assert_array_equal(sorted(ledger), steps[g])
             args = (
@@ -75,17 +74,29 @@ def prepare():
                 steps[g],
                 hazard,
             )
-            c, picks, q = replay(args, bits[g])
-            np.testing.assert_array_equal(c, full[g])
-            np.testing.assert_array_equal(picks, actions[g])
-            if g % 32 == 0:
-                other = 1 - bits[g]
-                j = np.arange(4)
-                other[j, actions[g, :4]] = bits[g, j, actions[g, :4]]
-                upto = steps[g, 4]
-                np.testing.assert_array_equal(replay(args, other)[2][:upto], q[:upto])
-            out.append(q)
-        print(v, len(out), flush=True)
+            yield g, args, bits[g], full[g], blank[g], actions[g]
+            g += 1
+        print(v, g, flush=True)
+    assert g == 384
+
+
+def prepare():
+    out, steps, full, blank = [], [], [], []
+    for g, args, bits, ref, masked, actions in histories():
+        c, picks, q = replay(args, bits)
+        np.testing.assert_array_equal(c, ref)
+        np.testing.assert_array_equal(picks, actions)
+        if g % 32 == 0:
+            other = 1 - bits
+            j = np.arange(4)
+            other[j, actions[:4]] = bits[j, actions[:4]]
+            upto = args[3][4]
+            np.testing.assert_array_equal(replay(args, other)[2][:upto], q[:upto])
+        out.append(q)
+        steps.append(args[3])
+        full.append(ref)
+        blank.append(masked)
+    steps, full, blank = map(np.stack, (steps, full, blank))
     q = np.stack(out)
     _, lag = study.windows(steps)
     assert not q[lag <= 0].any() and q.shape == (384, 64, 2)
