@@ -288,6 +288,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [내부 연결을 섞은 대조와의 차이 상한](../research/results/rtm-autoresearch-1816-ceiling.json)은 더 엄격한 한계를 보였다. 두 판독에 공통으로 적용하는 비율과 도구 정답을 사건마다 가장 유리하게 고르더라도 세 반전율과 여섯 패널에서 얻을 수 있는 최대 이득은 0.000261 미만이다. 이 예측을 고정한 채 비율만 바꾸는 방법으로는 채택 기준 0.0005를 넘을 수 없다.
 
+### 개선이 모델 내부에서 나온 걸까
+
+[기존 예측에 평균 보존만 적용](../research/results/rtm-autoresearch-1817-projected.npz)해도 [10% 반전에서 출처가 맞는 여섯 조건](../research/results/rtm-autoresearch-1818-projection.json) 모두 평균 오차가 줄었다. 그중 세 곳은 이력별 95% 재표집 구간 전체가 양수였다. 새 입력과 재학습을 더한 효과는 여섯 구간 모두 0을 포함했다.
+
+[같은 제약을 적용한 방식끼리 비교](../research/results/rtm-autoresearch-1819-project-compare.json)하면 내부 방식이 직접 내적을 앞선 곳은 다섯 곳, q를 앞선 곳은 세 곳, 자기 행렬의 이계 근사를 앞선 곳은 한 곳이었다. 두 가능한 응답을 모두 계산하는 추가 비용이 들고, 이미 열어 본 자료에서 얻은 결과다. 평균을 유지하는 제약만으로도 설명되는 개선을 내부 기억의 고유 효과로 해석하기 어렵다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -404,6 +410,11 @@ python research/evaluations/rtm_trust_receipt_preserve_score.py 3fbfb29b76898a12
 cmp "$work/1815-preserve.json" research/results/rtm-autoresearch-1815-preserve.json
 python research/evaluations/rtm_trust_receipt_preserve_bound.py > "$work/1816-ceiling.json"
 cmp "$work/1816-ceiling.json" research/results/rtm-autoresearch-1816-ceiling.json
+python research/evaluations/rtm_trust_receipt_project.py
+python research/evaluations/rtm_trust_receipt_project_score.py bd7e5f0c98bae25ef202f06902fe9234cb800645dd68cce613543d7ebe2b759e > "$work/1818-projection.json"
+cmp "$work/1818-projection.json" research/results/rtm-autoresearch-1818-projection.json
+python research/evaluations/rtm_trust_receipt_project_compare.py > "$work/1819-project-compare.json"
+cmp "$work/1819-project-compare.json" research/results/rtm-autoresearch-1819-project-compare.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
