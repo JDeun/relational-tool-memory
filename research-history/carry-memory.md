@@ -92,6 +92,8 @@
 
 [예측에 미치는 영향으로 훈련 가중치를 바꾼 실험](../research/results/rtm-autoresearch-1894-impact.json)은 같은 개발 자료의 세 집합 모두에서 이전 내부 판독과 직접 곱보다 오차가 소폭 늘었다. 학습은 `python research/evaluations/rtm_carry_probe_impact.py "$MODEL"`로 재현한다.
 
+[후속 증거의 방향을 문장으로도 준 실험](../research/results/rtm-autoresearch-1896-context.json)은 후속 예측 오차 0.1703064로 같은 방향을 쓴 직접 곱보다 평균 .0000130 작았다. 95% 구간은 0을 포함했고 고정 20% 약화보다 오차가 컸다. [문장 선택만 바꾸는 상한](../research/results/rtm-autoresearch-1897-context-bound.json)은 같은 행렬에서 후속 .00000072였다. 학습은 `python research/evaluations/rtm_carry_probe_context.py "$MODEL"`로 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -203,6 +205,8 @@ check_result probe_aligned_score 1889-aligned-fit fe9cf3b957bb3aea106ac6a9ed0514
 check_result probe_temporal_bound 1890-temporal-bound
 check_result probe_invariant_score 1892-invariant e601498eaa44c3e10d50805485ea3aad407d88f29dc42a3704161875fc56c119
 check_result probe_impact_score 1894-impact 94708ca2069b3f8fbac3e1ae23ea9d3563ed94c0b973dbed469426990fca4c9d
+check_result probe_context_score 1896-context d929d09fcd8bbbf9ec596f6ba3442f9eda0b9b71077fa4e0c7e79536f47a0372
+check_result probe_context_bound 1897-context-bound d929d09fcd8bbbf9ec596f6ba3442f9eda0b9b71077fa4e0c7e79536f47a0372
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
