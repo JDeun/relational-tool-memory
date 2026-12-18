@@ -1373,6 +1373,12 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 내부 방식이 직접 학습보다 평균적으로 줄인 Brier는 약 0.000000059다. 전부 반영에 대한 우세 조건 수가 기준에 미달했다. 40개 보호 구간 중 손해가 난 곳도 내부 방식 10개, 관계 쓰기 제거 7개, 공통 20% 반영 4개였다. 두 개발 시험의 평균만으로 우위를 확정할 수 없다.
 
+## 학습 순서를 바꿔도 재판독의 이득이 남았을까
+
+[다섯 순서를 새로 고정한 R3324](../research/results/rtm-autoresearch-3324-orders.json)에서 Qwen 내부 재판독은 같은 가중치로 첫 비율을 유지한 경우보다 다섯 순서 모두 평균 오차가 작았다. 그러나 직접 학습보다 평균적으로 우세한 순서는 2개, 작은 신경망과 선형 근사보다 우세한 순서는 각각 3개였다. 다섯 순서를 조건별로 평균하면 내부 방식은 직접 학습을 8개 중 한 조건에서도 앞서지 못했고 작은 신경망보다 2개에서만 앞섰다.
+
+[R3312의 우세](#다음-관측이-오면-신뢰도를-다시-계산하는-게-나았을까)는 훈련 순서에 민감했다. 두 시험의 기존 평가 이력으로 반복한 결과다. 이 비교에서 재판독 자체는 추적할 가치가 있지만, 비용이 높은 모델 내부 경로를 우선할 근거는 부족하다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2041,6 +2047,15 @@ check_result online_budget_individual 3304-individual
 # cmp "$work/3309-update.npz" research/results/rtm-autoresearch-3309-update.npz
 check_result online_budget_refresh 3312-refresh
 python research/evaluations/rtm_carry_online_budget_refresh_checks.py
+# 다섯 순서를 다시 학습하려면 새 디렉터리를 사용한다.
+# repeats=$(mktemp -d)
+# python research/evaluations/rtm_carry_online_budget_orders.py "$QWEN_08" "$repeats"
+# for n in 3315 3316 3317 3318 3319
+# do
+#   cmp "$repeats/rtm-autoresearch-$n-order.npz" "research/results/rtm-autoresearch-$n-order.npz"
+# done
+check_result online_budget_order_score 3324-orders
+python research/evaluations/rtm_carry_online_budget_order_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
