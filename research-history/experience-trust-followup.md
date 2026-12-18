@@ -14728,3 +14728,44 @@ R2824보다 전체 평균 오차를 낮출 것이라는 예상은 틀렸다. 관
 개발에서 부호 반전이 유리하다는 관찰이 다른 이력에도 남는지 본다. R2769의 다섯 시험, 1,280개 이력과 81,920개 요청에서 R2830의 Qwen3.5-0.8B 가중치와 기준을 바꾸지 않는다. 두 환경과 두 확인 일정 각각에 첫 후속 응답 쓰기, 관계 제거, 직접 결합, 공동 갱신, 확인 무시, 부호 반전, 스칼라, 쌍선형, MLP 6과 64, 다섯 외부 예측의 균등 평균을 적용한다. 동일 입력을 합칠 때도 접두별 결과와 경로 가중치를 유지한다.
 
 주 대조는 관계 제거, 직접 결합, 공동 갱신, 확인 무시, 부호 반전, 외부 평균 여섯 개다. 두 일정, 두 환경, 전체와 출처 일치 규칙 복귀 48개에 대해 R2779와 같은 시드와 시험·환경·하위 집단 내 이력 재표집 20,000회로 양측 동시 95% 구간을 보고한다. 과거 원본의 서명과 R2769 직접 계산 차이, 다섯 보호 조건, 실제 블록과 일반 입력도 검산한다. 두 환경과 두 일정 모두에서 부호 반전의 전체 평균 우위가 재현되지는 않으며, 관계 제거 대비 여덟 동시 구간 모두에서 양의 하한을 얻지는 못할 것으로 예상한다. 이미 결과를 확인한 시험의 사후 진단이다. 새 독립 검증으로 세지 않는다.
+
+### R2835–2840 두 번의 판독을 후속 응답 이전에 계산해 둘 수 있는지 진단한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7fab197a) · [판독](../research/evaluations/rtm_carry_online_current_pool_response_write_slopes.py) · [원본](../research/results/rtm-autoresearch-2837-slopes.npz) · [시간](../research/results/rtm-autoresearch-2837-slopes.json) · [검사](../research/evaluations/rtm_carry_online_current_pool_response_write_slopes_checks.py) · [계산](../research/evaluations/rtm_carry_online_current_pool_response_write_slopes_score.py) · [결과](../research/results/rtm-autoresearch-2840-slopes.json)
+
+같은 Qwen3.5-0.8B와 R2830 가중치로 세 방식 모두 입력 27,648개를 256개씩 나눠 계산했다. 같은 장치의 판독 시간은 실제 응답 12.08초, d=1/8은 12.29초, d=1/1024는 12.60초였다. 판독 연산량만 맞췄고 외부 비교의 비용은 다르다. 대조의 Brier에서 실제 응답을 쓴 내부 방식의 Brier를 뺀 뒤 백만 배 했다.
+
+| 대조 | 전체 경보 | 전체 넷째 | 복귀 경보 | 복귀 넷째 |
+|---|---:|---:|---:|---:|
+| 미리 읽기 d=1/8 | −3.909 | −0.561 | 2.676 | 0.113 |
+| 미리 읽기 d=1/1024 | −3.709 | −0.558 | 2.752 | 0.271 |
+| 외부 다섯 방식의 평균 | −14.792 | −2.666 | −25.187 | −39.303 |
+| 공동 갱신 | −22.226 | −2.877 | −43.259 | −62.561 |
+
+두 선형 대조에 대한 전체 평균 이득은 두 일정 모두 음수여서 10⁻⁶ 미만이라는 방향성 예상은 맞았다. 차이의 절댓값이 그보다 작거나 동등함을 입증한 것은 아니다. 16개 양측 동시 95% 구간 모두 0을 포함했다. d=1/1024 대비 전체 평균 절대 예측 변화는 같은 배율로 9.985와 4.389였다. 가능한 모든 이진 정답에 대한 평균 Brier 차이의 절댓값 상한은 13.818과 6.048이었다. 정답을 사용하는 실제 차이가 상한 이내인지 확인했고 두 번의 결과 파일이 같았다.
+
+### R2841–2848 다섯 시험의 응답 강도와 동일 입력 처리
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/06aeea80) · [조건부 계산](../research/evaluations/rtm_carry_online_current_pool_response_panels.py) · [판독](../research/evaluations/rtm_carry_online_current_pool_response_panel_read.py)
+
+다섯 시험의 각 이력에서 관측 트리를 다시 만들고 원래 전달 비트, 이번 비트를 뒤집은 경우와 가린 경우를 계산했다. R2779의 통합 확률과 비교한 최대 차이는 5.45×10⁻¹⁵ 미만이었다. 동일 관측 접두를 원래 오류 경로에 따라 검사했다. 서로 같은 2×8 입력을 합쳐 92,160개를 35,396개로 줄였다. 응답을 가린 입력은 실제 입력과 별도 행으로 모두 넣은 뒤 중복을 제거했다. 내부 판독과 부호 반전에서 입력 하나의 증거 강도만 서로 다르다.
+
+| 원래 시험 | 확률과 응답 강도 원본 |
+|---|---|
+| R2397 | [R2842](../research/results/rtm-autoresearch-2842-response-panel.npz) |
+| R2465 | [R2843](../research/results/rtm-autoresearch-2843-response-panel.npz) |
+| R2550 | [R2844](../research/results/rtm-autoresearch-2844-response-panel.npz) |
+| R2654 | [R2845](../research/results/rtm-autoresearch-2845-response-panel.npz) |
+| R2739 | [R2846](../research/results/rtm-autoresearch-2846-response-panel.npz) |
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+for trial in 2397 2465 2550 2654 2739
+do
+  python research/evaluations/rtm_carry_online_current_pool_response_panels.py "$trial"
+done
+python research/evaluations/rtm_carry_online_current_pool_response_panel_read.py "$QWEN35_08B"
+```
+
+원본은 덮어쓰지 않는다. 재생성하려면 출력이 없는 복사본에서 실행한다. R2848은 실행 시간을 저장하므로 다시 실행했을 때 해시는 달라질 수 있다. 게시한 원본으로 채점할 때는 저장된 해시를 사용한다.

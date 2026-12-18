@@ -974,6 +974,12 @@ Qwen3.5-0.8B의 새 내부 어댑터는 이전 R2760보다 두 일정에서 전�
 
 Qwen3.5-0.8B의 개발 이력 384개에서 첫 후속 응답의 증거 강도를 관계 쓰기에 넣었다. 두 일정의 전체와 규칙 복귀 네 지표 모두에서 관계 제거, 직접 결합, 공동 갱신과 부호 반전 대조보다 평균 오차가 컸다. 이 차이들은 통계적으로 확실하지 않았다. 두 일정 모두 복귀 보호에 실패해 채택하지 않았다.
 
+## 실제 응답을 넣어야 두 번 읽는 비용만큼 나아질까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7fab197a) · [같은 횟수로 판독](../research/evaluations/rtm_carry_online_current_pool_response_write_slopes.py) · [결과](../research/results/rtm-autoresearch-2840-slopes.json)
+
+같은 모델에서 실제 응답을 넣어 두 번 읽는 방식과 미리 정한 두 값을 읽고 나중에 응답에 따라 선형으로 계산하는 방식을 비교했다. 실제 응답을 넣었을 때 두 일정 모두 전체 평균 오차가 컸고 복귀 오차는 작았다. 외부 대조 다섯 가지의 평균에는 네 지표 모두 뒤졌다. 16개 차이의 동시 구간이 모두 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1481,6 +1487,8 @@ python research/evaluations/rtm_carry_online_current_pool_withhold_evidence_scor
 check_result online_current_pool_withhold_evidence_score 2824-evidence 53e2f39672b7f7ec5ebf0259d26b32f008fec691d68f11847bed1f8bdede3049
 python research/evaluations/rtm_carry_online_current_pool_response_write_checks.py
 check_result online_current_pool_response_write_score 2834-response-write 0ddd55ed541f040e59e74e68116e893a9f8eea02da88f1e689b3b6a2b89d1ece
+python research/evaluations/rtm_carry_online_current_pool_response_write_slopes_checks.py
+check_result online_current_pool_response_write_slopes_score 2840-slopes b58a18f0dc58ab65bc81ecf15e9ddc4a113f6bc8967ca5e87f879bd67d674a0f
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
