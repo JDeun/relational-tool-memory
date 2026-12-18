@@ -384,6 +384,10 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 [개발 이력에서 원본 확인 효과를 8개 요청마다 절반으로 줄인 결과](experience-trust-followup.md#r21862188-확인-정보의-시간-약화-결과), 맞았다는 확인에만 적용하면 규칙 복귀 뒤 평균 손해가 줄었다. 복귀 이득은 불확실했고 전체 오차는 커졌다. 같은 시간 규칙을 내부 선택과 관계 제거에 각각 적용해도 전체 악화가 나타났다.
 
+## 확인 이후 새 관측이 들어오면
+
+[나중 관측이 과거 확인과 잘 맞지 않을 때 그 영향만 낮춘 실험](experience-trust-followup.md#r2191-일치-확인-이후의-가중치를-되돌릴-수-있게-한-결과)에서는 일치 확인을 시간에 따라 약화할 때보다 전체 오차가 작았다. 계속 유지할 때보다 규칙 복귀에서 확실히 낫다고 보기 어려웠고 전체 허용 한계도 통과하지 못했다. 확인을 약화하고 되돌리는 계산은 직접 계산으로 했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -682,6 +686,8 @@ python research/evaluations/rtm_carry_online_current_distill_delayed.py 0209ed9a
 check_result online_current_distill_score 2185-tables 97fd86f6272c7ea9975130e14e8b96c47ece25b2c881bbfca367ea89a46fb7a5
 python research/evaluations/rtm_carry_online_current_decay.py
 check_result online_current_decay_score 2188-decay c79b802324c20eaeea9d34f6ab7cdce8c685776f097b0ad6333958bb66ef24bc
+python research/evaluations/rtm_carry_online_current_evidence.py
+check_result online_current_evidence_score 2191-evidence 58c0f0c63feef98071ce3da41706cfda21a4965a020d0ed8dd3e8ff7bc6821c5
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
