@@ -813,6 +813,10 @@ python "${s}_reply_score.py" "$trained"
 
 아래 재현 목록은 R2618의 저장된 확률을 사용한다. 확률을 처음부터 만들려면 R2618 출력이 없는 별도 복제본에서 같은 환경으로 `python research/evaluations/rtm_carry_online_current_pool_posterior.py`를 실행한다.
 
+## 기록의 오류 확률을 언제 갱신하면 손해가 생겼을까
+
+[학습과 추론의 입력을 교차](experience-trust-followup.md#r26242627-갱신-효과를-학습과-추론으로-나눈-결과)했다. Qwen3.5-0.8B에서 추론 시 갱신의 평균 효과는 네 지표 모두 손해였다. 학습 시 갱신의 평균 효과는 전체에서는 손해, 규칙 복귀 구간에서는 이득이었다. 직접 계산을 포함한 32개 양측 동시 구간이 모두 0을 포함해 어느 쪽이 손해의 원인인지는 확정하지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1257,6 +1261,8 @@ check_result online_current_pool_hull_ablation 2615-hull_ablation 1eb1eed2802280
 python research/evaluations/rtm_carry_online_current_pool_posterior_checks.py
 check_result online_current_pool_posterior_fit 2621-posterior 10780dd49346b9f78df3db8c00f75a53024a9b6e50969a78699ae7df522bcdf2
 check_result online_current_pool_posterior_score 2623-posterior a2104a096e9c8af3e0433c03c5d879f559d7dec2fd4c3ec9144231a11f3d021c
+python research/evaluations/rtm_carry_online_current_pool_crossed_checks.py
+check_result online_current_pool_crossed 2627-crossed 272e5101679f93edfac66021102a3f952303ed62c777c76ddee6c13272a23775
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
