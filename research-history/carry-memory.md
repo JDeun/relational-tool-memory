@@ -675,6 +675,18 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2456-response-08.npz" "$r-2457-respo
 
 [시간에 따른 차이를 사용한 개발 비교](experience-trust-followup.md#r24812486-두-예측의-차이가-지속되는-정도를-사용한-결과)에서는 확인 사실을 쓸 때와 쓰지 않을 때의 예측 차이가 얼마나 지속됐는지 기록했다. 기존 내부 후보보다 전체와 규칙 복귀 평균 오차가 두 일정에서 조금 줄었다. 전체 오차는 시간 정보를 동일하게 쓴 MLP와 같은 쓰기의 쌍선형 근사보다 컸다. 미리 정한 32개 비교 중 동시 하한이 양수인 경우는 없었다.
 
+## 내부 쓰기와 확인 결과의 반영 비중을 함께 학습하면
+
+[Qwen3.5-0.8B의 네 출력으로 학습](experience-trust-followup.md#r24872494-네-출력으로-내부-쓰기와-신뢰도를-함께-학습한-결과)하자 두 일정 모두에서 관계 쓰기를 끌 때보다 평균 오차가 작았다. 다만 직접 계산을 포함한 48개 비교 중 동시 하한이 양수인 경우가 없었다. 이전 내부 후보보다 규칙 복귀 오차도 커져 채택하지 않았다.
+
+아래 명령으로 가중치를 다시 만들 수 있다. 모델 경로에는 앞선 0.8B와 같은 체크포인트를 쓴다. 저장된 판독만 재사용할 때는 아래 재현 절차의 채점 명령만 실행한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_trust_joint.py "$QWEN_08"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1069,6 +1081,8 @@ check_result online_current_trust_sensitivity 2480-sensitivity
 python research/evaluations/rtm_carry_online_current_trust_traces_checks.py
 check_result online_current_trust_traces 2484-traces
 check_result online_current_trust_traces_score 2486-traces
+python research/evaluations/rtm_carry_online_current_trust_joint_checks.py
+check_result online_current_trust_joint_score 2494-joint 18c4c457f62a3d2399905ae01346847a66227c431365652f950c67ddd199d05b
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
