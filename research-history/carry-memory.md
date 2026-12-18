@@ -1118,6 +1118,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 다음 관측 전까지 확인의 영
 
 첫 후속 관측 이후의 판독을 같게 두고 확인 직후의 내부 신호만 바꿨다. 신호를 0으로 바꾸면 네 조건 모두 전체 성능이 떨어졌지만, 일치 여부와 확인 순번별 평균으로 바꾸면 경보 일정 두 곳의 전체 오차가 오히려 줄었다. 관계 신호가 0보다 좋다는 사실만으로 개별 기록이 유용하다고 볼 수 없다.
 
+## 공통 판단을 고정하고 기록별 차이만 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/d2c22258) · [계수와 시험별 결과](../research/results/rtm-autoresearch-3015-centered.json)
+
+기존 다섯 시험에서 Qwen3.5-0.8B의 내부 판독이 네 전체에서 기존 판독, 직접 결합과 관계 제거보다 평균 오차가 작았다. 첫 후속 관측 이후를 동일하게 맞춰도 직접 결합보다 앞섰다. 그러나 작은 MLP가 네 전체에서 내부 판독을 이겼다. 이동 넷째의 고장 구간에서는 확인 무시보다 손해가 남았다. 독립 시험 후보 기준에 미달했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1676,6 +1682,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_neutral_check
 check_result online_current_pool_response_neutral 3000-neutral 0585785efe1b2d311849728d8815c131cd9e804b713020c00d019947a939977d
 python research/evaluations/rtm_carry_online_current_pool_response_neutral_cells_checks.py
 check_result online_current_pool_response_neutral_cells 3007-neutral-cells e2fe86d89cd911ae4b9d608d76c959a310c79796915905276823cb961bb775e3
+python research/evaluations/rtm_carry_online_current_pool_response_centered_checks.py
+check_result online_current_pool_response_centered 3015-centered 0dca124cfec160fdf264cb2ebd02ff23b2d31c00e1d9ed1350af625490188817
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
