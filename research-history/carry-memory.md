@@ -1082,6 +1082,12 @@ Qwen3.5-0.8B에서 전달 내용이 원본과 일치할 때도 경험의 비중�
 
 과거 경험의 비중을 양방향으로 조절하자 네 조건 모두 전달 방식에 따른 예측 차이가 줄었지만 평균 예측이 정답에서 더 멀어졌다. 반대로 변화 시점을 옮기고 넷째 기회에 확인한 경우, 기존 방식이 고장 중에 손해를 본 이유는 경로에 따라 예측이 크게 달라졌기 때문이다. 같은 요청의 여러 경로를 비교한 사후 분석이며 실제 예측에는 한 경로만 쓴다.
 
+## 학습할 때만 전달 경로 차이에 벌점을 주면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/15fa3262) · [계수와 시험별 결과](../research/results/rtm-autoresearch-2975-paired-cost.json)
+
+분산 벌점을 두 배로 높이자 변화 시점을 옮긴 두 일정에서는 전체와 규칙 복귀 모두 내부 방식이 같은 학습을 한 직접 결합과 관계 제거보다 평균적으로 앞섰다. 그러나 넷째 기회에 확인하면 고장 중의 손해가 더 커졌고 통상 조건에서는 기존 판독을 이기지 못했다. 개발 자료에서 나온 차이로 두 후보 모두 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1628,6 +1634,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_signed_checks
 check_result online_current_pool_response_signed 2962-signed 2d4138dda42ea88afd1ede0f4ae03c32ceb5254398442bc0d5d7ebbf1a5cbeb0
 python research/evaluations/rtm_carry_online_current_pool_response_dispersion_checks.py
 check_result online_current_pool_response_dispersion 2968-dispersion 281ab778637d2fc6f5d982f84ececa5e045d6c9e4fc3cecf72feea2f5fb9ab21
+python research/evaluations/rtm_carry_online_current_pool_response_paired_cost_checks.py
+check_result online_current_pool_response_paired_cost 2975-paired-cost ed5c960d0a366f2144db970bf260a033214666e8bcb691509085fe634d94dd20
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
