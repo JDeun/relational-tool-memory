@@ -1210,6 +1210,14 @@ R3086 자료에서 기존 예측과 확인 미반영 예측을 섞는 비율을 
 
 기존 다섯 시험의 요청 81,920건에서 배운 비율을 R3086의 16,384건에 적용했다. 두 크기를 함께 쓴 경우 Qwen 2B에서 변화 시점을 옮기고 넷째에 확인할 때의 고장 손해는 약 6.4% 줄었다. 다른 세 조건의 전체 오차가 커졌고 네 모델 모두 고장과 미경험 이력에서 손해가 남았다. 내부 판독이 자기 수식 근사를 앞선 조건 수도 24/32 그대로였다. 이번 변경은 채택하지 않았다.
 
+## 가장 불리한 구간을 먼저 개선하도록 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/52c57ba1) · [학습](../research/results/rtm-autoresearch-3129-robust.json) · [적용과 상하한](../research/results/rtm-autoresearch-3132-robust-score.json)
+
+두 크기를 함께 쓰면 학습 자료에서 가장 불리한 기준의 이득은 0.00000979에서 0.00001646으로 늘었다. R3086에서 네 모델 모두 세 조건의 전체 오차가 늘고 보호 구간 두 곳에 손해가 남았다. 이 변경은 채택하지 않았다.
+
+정답을 본 MLP6 단독의 사후 분석에서는 두 크기를 함께 쓰는 비율표 하나로 개발 자료와 R3086의 48개 기준을 동시에 개선할 수 있었다. 한쪽 크기만 쓰면 수학적으로 불가능했다. 다른 이력에서 얻은 비율표가 실제로 그런 성능을 낼 수 있다는 뜻은 아니다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1800,6 +1808,9 @@ python research/evaluations/rtm_carry_online_current_increment_strength_checks.p
 python research/evaluations/rtm_carry_online_current_increment_table_checks.py
 check_result online_current_increment_table 3121-table 59e519e9a9cf4efabca41eeaacef8f37807fc494ffa1e8ce3eece06c78cba94d
 check_result online_current_increment_table_score 3124-table-score 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+check_result online_current_increment_robust 3129-robust 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87
+check_result online_current_increment_robust_score 3132-robust-score 8d62bc5544aab6a57f8832d4af1673de6cbb3746542f6be105d815ab428f8aee c141b3fb89bce5d665c63a2c2c926f6f8fdc892c415558d8975e9910e9cda4c0 509d2bc230d4d035603eb9f1ab3403bf75fe342c2ceef56ed1b005a377180421
+python research/evaluations/rtm_carry_online_current_increment_robust_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
