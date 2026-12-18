@@ -1236,6 +1236,12 @@ R3086 자료에서 네 모델 모두 변화 시점을 옮긴 두 조건에서는
 
 정정의 영향을 늘리거나 줄이는 방식은 기존 다섯 시험에서 약화만 허용했던 R3146보다 16개 전체 비교 모두 나았다. 하지만 조정을 추가하기 전보다 나은 경우는 한 건도 없었다. R3086에서도 네 모델 전부 통상 두 조건에서 손해를 봤다. 두 자료에서 모두 변화 시점을 옮기고 넷째 기회에 확인한 고장 구간은 같은 계수에서 추가 관계 신호를 지웠을 때 오차가 더 작았다. 양방향 변경은 채택하지 않았다.
 
+## 학습할 때마다 정정 방향이 달라지는 경우에만 보류하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/d4a7a874) · [결과와 학습 계수](../research/results/rtm-autoresearch-3162-agree.json)
+
+학습 결과들이 모두 같은 방향을 가리킬 때만 추가 조정을 적용했다. 단순 평균보다 전체 오차가 작은 경우는 다섯 시험 합계에서 13/16, R3086에서 10/16이었다. 추가 조정을 하지 않은 시작점보다 나은 경우는 각각 1/16과 7/16이었다. 변화 시점을 옮기고 넷째 기회에 확인한 고장 구간은 두 평가의 여덟 비교 모두 추가 관계 신호를 끈 쪽이 우세했다. 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1837,6 +1843,8 @@ python research/evaluations/rtm_carry_online_current_increment_retain_folds_chec
 python research/evaluations/rtm_carry_online_current_increment_signed_checks.py
 check_result online_current_increment_signed 3151-signed 6f7d71624f4f67d1bdd83d1fbf8ef70a5845a7e298dec47f7f19f0123662c4fc
 check_result online_current_increment_signed_score 3154-signed-score 0d423834e759b16873a9da7c3541e380231a3b3724e1d4295e2831deb1c7b011 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+python research/evaluations/rtm_carry_online_current_increment_agree_checks.py
+check_result online_current_increment_agree 3162-agree f54c2bf97dadd8d8b71cbcb6274a850e7c21f0b503819776e062432974aa36cf
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
