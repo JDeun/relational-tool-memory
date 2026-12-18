@@ -422,6 +422,14 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_asymmetric.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 훈련 판독과 강도를 계산한다. 판독 시간도 저장하므로 아래 해시는 보관한 파일에 해당한다.
 
+## 훈련에서 더 많은 경험을 확인하면
+
+[첫 순회에 확인 시점을 다양화](experience-trust-followup.md#r2231-첫-순회-확인-시점을-넓힌-개발-결과)해 같은 9,403쌍에서 46개 대신 105개 이력을 사용했다. 0.8B 내부는 같은 훈련의 직접 결합과 MLP보다 전체와 규칙 복귀의 평균 오차가 모두 작았다. 각 차이의 95% 구간이 0을 포함했고 다른 직접 계산 중 전체 오차가 더 낮은 후보도 있었다. 개발에서 채택하지 않았다. [새 로컬 HTTP·MCP 이력의 독립 반증 시험](experience-trust-followup.md#r22362250-확인-시점-확장이-새-이력에서도-유리한지-독립-반증-시험-등록)은 별도로 등록했다.
+
+[확인 시점 다양화 전의 시간 정렬 가중치를 2B로 옮긴 비교](experience-trust-followup.md#r22342235-같은-가중치와-경과-시간을-쓴-2b-판독-결과)에서는 두 모델 모두 양방향으로 조절했다. 두 모델의 조절이 모두 0이 아닌 행에서 방향은 44.63%만 일치했다. 정확도 우위도 확인하지 못했다.
+
+빈 출력 경로가 있는 복제본에서 `python research/evaluations/rtm_carry_online_current_explore.py`로 훈련 입력을 만든 뒤 `python research/evaluations/rtm_carry_online_current_explore_fit.py "$QWEN_08" 489417574a7d3af8af882ac0dcb36d723fedcd2936b76bc91e44d3183b34d455`로 학습한다. 2B 전이는 R2192와 R2214를 두고 `python research/evaluations/rtm_carry_online_current_age_transfer.py "$QWEN_2B" "$work/r2233-new.npz"`로 판독한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -738,6 +746,8 @@ python research/evaluations/rtm_carry_online_current_asymmetric_freeze.py b0845f
 check_result online_current_asymmetric_score 2223-asymmetric 754cd2c984187ff614e7f04acb729fe56ae84fe36660f6ad60cf07941ef682e8
 python research/evaluations/rtm_carry_online_current_weakening.py b0845fab814e05182dcb65a3297c5f1a144e29726723f14185b09036f8bf9037
 check_result online_current_weakening_score 2226-weakening 498517697191a8b6ab3915626655f9e595ee1d17f650eeadba9d1a34bbf2767a
+check_result online_current_explore_score 2231-explore 87782006cdbc277f37beaae22907b971c8e2bcb14121cb5bb7f44b485e9f21e9
+check_result online_current_age_transfer_score 2235-age-transfer 0f3feb95f3a3da11677e2fbe15fdb5398c2d3bab077daf6dcbee152f5dd8404d
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
