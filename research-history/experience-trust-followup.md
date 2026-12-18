@@ -9799,3 +9799,7 @@ R1963과 R1966의 내부·직접 신경망 네 가지에서 이미 학습된 방
 ### R1870 최근 응답을 유지하거나 약화하는 예측 고정
 
 [예측](../research/results/rtm-autoresearch-1870-projection.npz) · [생성](../research/evaluations/rtm_carry_probe_projection.py). 세 모델 및 두 직접 계산의 판독을 같은 범위로 제한했다. 36개 예측을 두 번 계산했고 SHA-256은 `974b6ba61069b195413f8bf43c4cc290c2c29d9c9d3b33f50edf1ad3719b5359`이다. 최근 확인 전과 확인 당시는 모두 원래 유지 예측과 일치했다. 두 판정을 시작하기 전에 R1639 공동 예측과 R1870 시점별 예측을 모두 고정했다.
+
+### R1966 이후까지의 기대 이득을 학습한 조회 시점 고정
+
+[훈련](../research/evaluations/rtm_carry_delivery_duration_policy.py) · [가중치와 선택](../research/results/rtm-autoresearch-1966-duration-policy.npz) · [시간](../research/results/rtm-autoresearch-1966-times.json). SHA-256은 `468ddaa9372111139f6fecec047df549d13129b06dc02ef26cee486fa8b1cd31`이다. R1963의 순서, 입력, 내부 제거, 일반 입력 대조 및 응답 짝을 유지했다. Qwen 내부 판독과 전체 모델의 차이는 3.04×10⁻¹⁰ 이내였다. 내부 훈련과 판독은 35.01초와 43.83초, 직접 신경망은 0.0494초와 0.0327초였다. 같은 맥에서 다른 계산도 실행된 동안의 측정이다. R1968의 경계 전수 비교 등 연구 검사 1,306개와 기본 검사 125개를 통과했다.
