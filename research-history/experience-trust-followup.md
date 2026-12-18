@@ -15704,3 +15704,13 @@ R3066에서 나타난 30/32의 방향이 반복 탐색의 결과인지 새 자�
 R3066의 다섯 평가 분할에 저장한 학습 결과만 사용한다. 각 분할의 MLP6 단독, 네 모델별 내부와 각자의 쌍선형 근사, R3043 직접 추가·별도 쌍선형 추가·MLP64 추가의 복귀 확률 가중 예측을 각각 계산하고 다섯 예측의 확률을 산술평균한다. 첫 후속 관측부터는 R2862의 MLP6를 공통으로 쓴다. 모든 순번에 적용한다. 새 자료에서 다시 맞추거나 분기 순번을 고르지 않는다. Qwen 0.8B의 경보와 두 쓰기 가중치는 그대로 둔다. 모든 예측과 채점 코드를 연구 브랜치에 올린 뒤 서명된 정답을 요청한다.
 
 환경별 네 계열 안에서 이력을 묶어 시드 308601과 308602로 20,000회 공동 재표집한다. 네 모델 × 두 환경 × 두 일정 × 전체와 출처 일치 규칙 복귀 × 다섯 대조의 단측 동시 95% 하한 160개를 R2898 방식으로 계산한다. 빈 구간이나 분산 0이면 판정 보류다. 같은 백본 근사보다 평균 오차가 작은 조건이 32개 중 30개 미만이며 어떤 모델도 다섯 대조의 하한 40개가 모두 양수이고 미확인 대비 20개 보호 구간 모두에서 평균 손해가 없는 기준을 충족하지 못할 것으로 예상한다. 근사 대비 8개 하한만 모두 양수인 경우도 별도로 기록한다. 입력과 계수 수를 통제하나 실제 시간 예산이 같다는 결론은 내리지 않는다.
+
+### R3067–3086 반증 시험 구현과 개발 자료 재생
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/892f5c1d) · [로컬 도구](../research/evaluations/rtm_carry_online_current_increment_domains.py) · [이력 검사](../research/evaluations/rtm_carry_online_current_increment_panel.py) · [입력](../research/evaluations/rtm_carry_online_current_increment_inputs.py) · [원본 확인 이후 증거](../research/evaluations/rtm_carry_online_current_increment_evidence.py) · [Mac 판독](../research/evaluations/rtm_carry_online_current_increment_read.py) · [GB10 판독](../research/evaluations/rtm_carry_online_current_increment_transfer.py)
+
+[예측](../research/evaluations/rtm_carry_online_current_increment_frozen.py) · [과거 자료 재생](../research/evaluations/rtm_carry_online_current_increment_replay.py) · [예측 고정](../research/evaluations/rtm_carry_online_current_increment_seal.py) · [서명된 정답과 판정](../research/evaluations/rtm_carry_online_current_increment_trial.py) · [판정 검사](../research/evaluations/rtm_carry_online_current_increment_trial_checks.py) · [독립 검산](../research/evaluations/rtm_carry_online_current_increment_audit.py)
+
+원본과 다른 기록은 첫 후속 관측의 실제 증거와 중립 증거를 모두 계산한다. 일치한 기록은 첫 후속 관측 전 판독을 위해 중립 증거만 계산하며 그 뒤의 공통 MLP6 예측에는 후속 증거 차이가 0이다. 새 자료에서 실제 구간이나 성적을 보고 분할을 선택하지 않도록 다섯 분할의 확률을 같은 비중으로 평균한다. 비교 방식 모두 첫 후속 관측부터 공통 MLP6 판독으로 돌아간다.
+
+새 예측 구현으로 과거 다섯 시험의 이력별 12가지 판독을 각각 그 시험을 제외한 계수로 재생했다. R3066의 네 백본, 네 근사, MLP6 단독과 R3043의 세 추가 대조에 대해 시험별 24구간의 Brier 이득을 절대 오차 10⁻¹³ 이내로 복원했다. 예측 코드의 일관성을 검산한 것으로 새 표본의 결과는 포함하지 않는다. 입력 경로, 동시 비교 수, 손익 부호, 보호 실패, 빈 구간과 분산 0에 대한 판정 검사 세 개가 통과했다.
