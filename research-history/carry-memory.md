@@ -1272,6 +1272,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 두 이력에서 한쪽의 최근 기록만 더 확인했다. 분산 감소에 R3191의 내부 점수를 더하면 두 자료의 네 조건씩 총 여덟 곳에서 무작위 배정보다 평균 오차가 작았다. 오류 확률이 더 높은 쪽을 고르는 규칙이 여덟 곳 중 여섯 곳에서 내부 방식보다 앞섰다. 다섯 시험의 32개 동시 하한은 모두 0 이하였다. 이득은 두 이력 모두에서 한 번 확인한 경우를 기준으로 한다.
 
+## 오류 확률에 내부 점수를 더하면 배정이 더 정확해지나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/e9c6ebcd) · [결과](../research/results/rtm-autoresearch-3210-second-competition.json)
+
+오류 확률을 기준으로 삼고 두 이력의 우선순위를 보정하도록 훈련했다. 다섯 시험의 36개 비교 중 35개에서 평균 이득이 양수였다. 동시 95% 하한이 양수인 경우는 없었다. 별도 자료의 네 조건에서는 직접 학습이 모두 내부 방식보다 앞섰다. 내부 보정이 오류 확률 기준을 바꾼 비율은 0.05~0.31%에 그쳤다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1893,6 +1899,10 @@ check_result online_current_second_refit 3194-second-refit 24695dc98fd5a152d6af6
 python research/evaluations/rtm_carry_online_current_second_refit_checks.py
 check_result online_current_second_allocation 3202-second-allocation 24695dc98fd5a152d6af66207054a82f8110198a038a2dc1afc044cc009020e7
 python research/evaluations/rtm_carry_online_current_second_allocation_checks.py
+# Qwen 0.8B로 배정 학습과 판독을 다시 할 때만 다음 줄을 실행한다.
+# python research/evaluations/rtm_carry_online_current_second_compete.py "$QWEN_08"
+check_result online_current_second_competition 3210-second-competition 09b2e9e6623d525538f6524c630ed98ab07b7f1e8b8bba09062f6862fb329211
+python research/evaluations/rtm_carry_online_current_second_competition_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
