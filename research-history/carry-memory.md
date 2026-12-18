@@ -663,6 +663,10 @@ python "${s}_transferred.py" "$GEMMA_E2B" gemma-e2b "$r-2459-response-gemma.npz"
 python "${s}_frozen.py" $(shasum -a 256 "$r-2456-response-08.npz" "$r-2457-response-2b.npz" "$r-2458-response-olmo.npz" "$r-2459-response-gemma.npz" | cut -c1-64)
 ```
 
+## 원본을 확인한 뒤 요청마다 비중을 바꾸면
+
+[Qwen 0.8B 개발 비교](experience-trust-followup.md#r24712477-확인한-사실의-비중을-매번-다시-계산한-결과)에서는 같은 원본을 한 번 확인하고 이후 요청마다 현재 예측과 경과 시간을 보고 비중을 다시 정했다. 원래 규칙이 돌아온 구간에서 두 일정 모두 MLP보다 평균 오차가 줄었다. 경보 일정에서는 전체 오차가 커졌다. 같은 방식에서 내부 관계 쓰기를 제거한 대조와 비교한 차이도 불확실했다. 이 후보는 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1049,6 +1053,9 @@ check_result online_current_trust_trial 2465-trust
 python research/evaluations/rtm_carry_online_current_trust_audit.py
 python research/evaluations/rtm_carry_online_current_trust_bounds_checks.py
 check_result online_current_trust_bounds 2470-bounds
+python research/evaluations/rtm_carry_online_current_trust_revise_checks.py
+check_result online_current_trust_revise 2474-revise
+check_result online_current_trust_revise_score 2477-revise
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
