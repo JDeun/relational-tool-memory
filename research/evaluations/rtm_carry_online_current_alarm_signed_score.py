@@ -13,17 +13,15 @@ prior, test, fit = previous.prior, previous.test, train.fit
 old = test.old
 
 
-def signed_scores(ctx, lock):
-    d = train.direction.load(train.SOURCE)[1].numpy()
-
+def projected(ctx, lock, d, path, source):
     def projection(_x, v):
         return (v * d).sum(-1)
 
     data = prior.score.score.validate(
-        lock, ctx[0], ctx[5]["relationOff"], path=train.PATH, projection=projection
+        lock, ctx[0], ctx[5]["relationOff"], path=path, projection=projection
     )
-    with np.load(train.PATH) as f:
-        assert str(f["pooling"]) == train.SOURCE
+    with np.load(path) as f:
+        assert str(f["pooling"]) == source
         raw = f["tokens"][0]
     data["reverse"] = -data["internal"]
     data["absolute"] = (raw * abs(d)).sum(-1)
@@ -32,7 +30,8 @@ def signed_scores(ctx, lock):
 
 def make_rule(ctx, ref, lock):
     base = prior.make_rule(ctx, prior.verify(ref["source"]))
-    data = signed_scores(ctx, lock)
+    d = train.direction.load(train.SOURCE)[1].numpy()
+    data = projected(ctx, lock, d, train.PATH, train.SOURCE)
 
     def rule(z, direct):
         extra, stats = base(z, direct)
