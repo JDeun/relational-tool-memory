@@ -1148,6 +1148,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 첫 후속 관측 전까지만 작은
 
 실제 복귀 여부를 알려주지 않고 그 시점에 추정한 복귀 확률만큼 내부 신호를 더했다. 기존 다섯 시험에서 작은 MLP 단독보다 규칙 복귀는 네 조건 모두, 전체는 두 조건에서 평균 오차가 줄었다. 경보 일정의 전체 오차는 두 조건 모두 소폭 늘었다. 차이는 작고 동일 자료에서 반복 탐색해 얻은 결과다.
 
+## 규칙이 복귀했을 때의 이득은 언제 확인한 기록에서 나왔을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/988e33a0) · [순번별 기여](../research/results/rtm-autoresearch-3050-opportunity.json)
+
+경보 일정에서 규칙 복귀의 평균 개선은 두 환경 모두 넷째 기회에 확인한 경로에서 나왔다. 첫 세 기회에 확인한 경로는 오히려 평균 손해가 있었다. 넷째 기회에만 추가 판독을 쓰면 통상 경보의 전체 오차가 줄었지만 이동 경보의 전체 오차가 늘었다. 확인 시점과 이력의 차이가 함께 반영돼 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1716,6 +1722,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_projection_ch
 check_result online_current_pool_response_projection 3037-projection e03a6419b94fab2b8259b78ed0c7d19d76d328abc6b7f655eacc69445b399d33
 python research/evaluations/rtm_carry_online_current_pool_response_return_weight_checks.py
 check_result online_current_pool_response_return_weight 3043-return-weight 65361c1816b2c72eabfa51e7b970b35091feec398b50fe07c962f8f7766611fe
+python research/evaluations/rtm_carry_online_current_pool_response_opportunity_checks.py
+check_result online_current_pool_response_opportunity 3050-opportunity 9e521492ebfe54ddef3f8ad1360917687350f8014b28061c85c8fc0990c8b7be
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
