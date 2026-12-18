@@ -81,8 +81,8 @@ def audit(reader, x, w):
     return checks
 
 
-def _prepare(path):
-    x, c, p, test = inputs()
+def _prepare(path, batch):
+    x, c, p, test = batch
     assert (
         x.shape == (128, 16, 4, 2, 8)
         and c.shape == (128, 16, 4)
@@ -143,13 +143,13 @@ def _prepare(path):
     }, times
 
 
-def prepare(path):
+def prepare(path, *, batch=None):
     with (
         patch.object(base, "PROMPT", PROMPT),
         patch.object(base, "WORDS", WORDS),
         patch.object(base, "IDS", IDS),
     ):
-        return _prepare(path)
+        return _prepare(path, inputs() if batch is None else batch)
 
 
 if __name__ == "__main__":
