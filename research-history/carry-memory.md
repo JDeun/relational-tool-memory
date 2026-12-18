@@ -962,6 +962,12 @@ Qwen3.5-0.8B의 새 내부 어댑터는 이전 R2760보다 두 일정에서 전�
 
 새 관측이 있을 때만 보류를 풀 수 있게 하자 매 요청 재사용 대비 두 일정에서 전체와 규칙 복귀 오차가 모두 커졌다. 네 차이의 동시 구간 모두 0을 포함했다. 경보 때 규칙 복귀를 보호하지 못했다. 검사 응답의 내용이 기존 경험을 지지하는지는 별도로 살펴야 한다.
 
+## 새 응답이 과거 경험의 재사용을 지지할 때만 보류를 풀면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/085b201d) · [가린 응답 복원](../research/evaluations/rtm_carry_online_current_pool_withhold_evidence.py) · [결과](../research/results/rtm-autoresearch-2824-evidence.json)
+
+개발 이력 384개에서 새 응답이 과거 기록의 만료 가능성을 낮출 때만 신뢰를 다시 높였다. 새 응답이 올 때마다 해제하는 경우보다 경보 일정의 규칙 복귀 평균 오차가 작았고 넷째 일정에서는 컸다. 두 차이 모두 불확실했고 확인을 무시한 경우보다 두 일정 모두 복귀 평균 오차가 컸다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1464,6 +1470,9 @@ python research/evaluations/rtm_carry_online_current_pool_withhold_resume_checks
 check_result online_current_pool_withhold_resume 2812-resume 3d7e20004fc3c5388bad8356dc9ba09fe2742aefb74931342eb00401026298a3
 python research/evaluations/rtm_carry_online_current_pool_withhold_release_checks.py
 check_result online_current_pool_withhold_release 2816-release 048b69c1423ee8a18d25dd9cd4b656226e915a7de84e8ed6a4502b7b9de69ec7
+python research/evaluations/rtm_carry_online_current_pool_withhold_evidence_checks.py
+python research/evaluations/rtm_carry_online_current_pool_withhold_evidence_score_checks.py
+check_result online_current_pool_withhold_evidence_score 2824-evidence 53e2f39672b7f7ec5ebf0259d26b32f008fec691d68f11847bed1f8bdede3049
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
