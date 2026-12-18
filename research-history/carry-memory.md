@@ -1204,6 +1204,12 @@ R3086 자료에서 기존 예측과 확인 미반영 예측을 섞는 비율을 
 
 같은 시험에서 원본 확인의 영향과 이후 예측 변화의 크기를 구분하면, 정답을 아는 경우 네 모델 모두에서 전체와 보호 구간 24개를 동시에 개선할 수 있었다. MLP6 단독도 가능했다. 크기를 둘 다 구분한 표에는 실제 자료가 들어간 칸이 434개였다. 이처럼 세분화하면 특정 이력에 맞출 수 있으므로 다른 이력만 보고 비율을 학습하는 검증이 필요하다.
 
+## 정답을 모를 때도 증거의 크기를 활용할 수 있을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7b03b43b) · [학습 결과](../research/results/rtm-autoresearch-3121-table.json) · [적용 결과](../research/results/rtm-autoresearch-3124-table-score.json)
+
+기존 다섯 시험의 요청 81,920건에서 배운 비율을 R3086의 16,384건에 적용했다. 두 크기를 함께 쓴 경우 Qwen 2B에서 변화 시점을 옮기고 넷째에 확인할 때의 고장 손해는 약 6.4% 줄었다. 다른 세 조건의 전체 오차가 커졌고 네 모델 모두 고장과 미경험 이력에서 손해가 남았다. 내부 판독이 자기 수식 근사를 앞선 조건 수도 24/32 그대로였다. 이번 변경은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1791,6 +1797,9 @@ check_result online_current_increment_bounds 3110-bounds afaaac904efac73eb34228e
 python research/evaluations/rtm_carry_online_current_increment_bounds_checks.py
 check_result online_current_increment_strength 3116-strength c6d521cd8676050194db69f44b2c79de054e9341880d614ec7f0e80c5d8803d7
 python research/evaluations/rtm_carry_online_current_increment_strength_checks.py
+python research/evaluations/rtm_carry_online_current_increment_table_checks.py
+check_result online_current_increment_table 3121-table 59e519e9a9cf4efabca41eeaacef8f37807fc494ffa1e8ce3eece06c78cba94d
+check_result online_current_increment_table_score 3124-table-score 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
