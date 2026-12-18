@@ -1,0 +1,1624 @@
+{
+  "decision": {
+    "mixed": false,
+    "replicated": false,
+    "specific": false
+  },
+  "requests": 16384,
+  "rows": {
+    "shifted": {
+      "brier": {
+        "constant": 0.17181881366159263,
+        "direct": 0.17180745933111996,
+        "high": 0.17180443587180366,
+        "internal": 0.17180244778045514,
+        "low": 0.17180443587180366,
+        "mix_direct": 0.17180785493572362,
+        "mix_internal": 0.17180511126273312,
+        "mix_mlp": 0.1718212703005512,
+        "mix_relationOff": 0.17180078026744824,
+        "mlp": 0.1718057877770689,
+        "none": 0.17179857709704938,
+        "relationOff": 0.1718024553831915,
+        "slot4": 0.17182412851118992,
+        "table_constant": 0.1718022486454872,
+        "table_joint": 0.17180622655128158,
+        "table_ordinal": 0.17180493550704345,
+        "table_risk": 0.1718022486454872,
+        "trained": 0.17181167434690603
+      },
+      "internal": {
+        "gains": {
+          "constant": {
+            "all": {
+              "bounds": [
+                -3.5580361162135224e-06,
+                3.959230263672565e-05
+              ],
+              "mean": 1.63658811375033e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.06689453125,
+            "changedHistories": 22,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.00011331184081668013
+              ],
+              "mean": 3.522968141754964e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "direct": {
+            "all": {
+              "bounds": [
+                -1.747553905168459e-05,
+                2.8608607033627572e-05
+              ],
+              "mean": 5.011550664813076e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.076171875,
+            "changedHistories": 24,
+            "contributingReturnHistories": 0,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "high": {
+            "all": {
+              "bounds": [
+                -6.956196068101858e-06,
+                1.3260939465699557e-05
+              ],
+              "mean": 1.988091348520806e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01318359375,
+            "changedHistories": 8,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.00011331184081668013
+              ],
+              "mean": 3.522968141754964e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "low": {
+            "all": {
+              "bounds": [
+                -6.956196068101858e-06,
+                1.3260939465699557e-05
+              ],
+              "mean": 1.988091348520806e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01318359375,
+            "changedHistories": 8,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.00011331184081668013
+              ],
+              "mean": 3.522968141754964e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "mlp": {
+            "all": {
+              "bounds": [
+                -2.435868043819904e-05,
+                3.195021081570837e-05
+              ],
+              "mean": 3.339996613763829e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.23583984375,
+            "changedHistories": 45,
+            "contributingReturnHistories": 6,
+            "matchedReturn": {
+              "bounds": [
+                -0.000187139815699098,
+                2.7593442099974324e-05
+              ],
+              "mean": -7.614560442613957e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "relationOff": {
+            "all": {
+              "bounds": [
+                -2.055752002895775e-05,
+                1.7044096820028074e-05
+              ],
+              "mean": 7.602736363506473e-09,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.05078125,
+            "changedHistories": 12,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                8.447146640749924e-05
+              ],
+              "mean": 2.62629468285134e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "slot4": {
+            "all": {
+              "bounds": [
+                -6.751673703744611e-05,
+                0.00010447293877713613
+              ],
+              "mean": 2.1680730734766766e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.322265625,
+            "changedHistories": 120,
+            "contributingReturnHistories": 14,
+            "matchedReturn": {
+              "bounds": [
+                -0.0002963790968821814,
+                9.902592538445654e-05
+              ],
+              "mean": -5.594337111032989e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "table_constant": {
+            "all": {
+              "bounds": [
+                -6.363491505694742e-06,
+                6.6496126841440436e-06
+              ],
+              "mean": -1.9913496793990606e-07,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.00634765625,
+            "changedHistories": 7,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.00011331184081668013
+              ],
+              "mean": 3.522968141754964e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "table_joint": {
+            "all": {
+              "bounds": [
+                -1.8467277337620217e-06,
+                1.128678559287164e-05
+              ],
+              "mean": 3.778770826433121e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.0107421875,
+            "changedHistories": 5,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.00011331184081668013
+              ],
+              "mean": 3.522968141754964e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "table_ordinal": {
+            "all": {
+              "bounds": [
+                -4.780364411910545e-06,
+                1.0641227021711655e-05
+              ],
+              "mean": 2.4877265882857027e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.02001953125,
+            "changedHistories": 7,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.00011331184081668013
+              ],
+              "mean": 3.522968141754964e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "table_risk": {
+            "all": {
+              "bounds": [
+                -6.363491505694742e-06,
+                6.6496126841440436e-06
+              ],
+              "mean": -1.9913496793990606e-07,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.00634765625,
+            "changedHistories": 7,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.00011331184081668013
+              ],
+              "mean": 3.522968141754964e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "trained": {
+            "all": {
+              "bounds": [
+                -2.3932784954298437e-05,
+                4.3734403016520206e-05
+              ],
+              "mean": 9.226566450908179e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.404296875,
+            "changedHistories": 64,
+            "contributingReturnHistories": 9,
+            "matchedReturn": {
+              "bounds": [
+                -0.00017207242757673078,
+                7.013602504721264e-05
+              ],
+              "mean": -5.4237595203900445e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          }
+        },
+        "netVsNone": {
+          "bounds": [
+            -8.950433360714304e-05,
+            7.18402395082753e-05
+          ],
+          "mean": -5.433183405761336e-06,
+          "n": 8192,
+          "valid": 20000
+        },
+        "protected": {
+          "change": {
+            "bounds": [
+              -0.0025869926201880582,
+              0.0003475265278856563
+            ],
+            "mean": -0.0007661734010951123,
+            "n": 315,
+            "valid": 20000
+          },
+          "fault": {
+            "bounds": [
+              -0.0006231468061517826,
+              0.001592990060097643
+            ],
+            "mean": 0.00036608266156999,
+            "n": 331,
+            "valid": 20000
+          },
+          "matchedReturn": {
+            "bounds": [
+              -0.000344827459445097,
+              0.00014947064703325002
+            ],
+            "mean": -5.670570341614298e-05,
+            "n": 550,
+            "valid": 20000
+          },
+          "novel": {
+            "bounds": [
+              -4.1235711649904114e-05,
+              0.00015512479079185596
+            ],
+            "mean": 5.261046756567488e-05,
+            "n": 4096,
+            "valid": 20000
+          },
+          "returnedFault": {
+            "bounds": [
+              -0.00026524895445379307,
+              0.0004246888164420309
+            ],
+            "mean": 5.145099565407029e-05,
+            "n": 779,
+            "valid": 20000
+          }
+        }
+      },
+      "mix_internal": {
+        "gains": {
+          "constant": {
+            "all": {
+              "bounds": [
+                -5.8576676942594265e-06,
+                3.66525254602101e-05
+              ],
+              "mean": 1.370239885950732e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.0732421875,
+            "changedHistories": 22,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                2.884037440918088e-05
+              ],
+              "mean": 8.966734589036237e-06,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "direct": {
+            "all": {
+              "bounds": [
+                -2.013041496442515e-05,
+                2.5985939578212697e-05
+              ],
+              "mean": 2.348068386817097e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.083984375,
+            "changedHistories": 26,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                -8.447146640749924e-05,
+                0.0
+              ],
+              "mean": -2.62629468285134e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "high": {
+            "all": {
+              "bounds": [
+                -8.77981316829508e-06,
+                9.734044441927339e-06
+              ],
+              "mean": -6.75390929475173e-07,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01953125,
+            "changedHistories": 9,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                2.884037440918088e-05
+              ],
+              "mean": 8.966734589036237e-06,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "internal": {
+            "all": {
+              "bounds": [
+                -7.1176651876184896e-06,
+                3.473595112026732e-07
+              ],
+              "mean": -2.6634822779959794e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.00830078125,
+            "changedHistories": 4,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                -8.447146640749924e-05,
+                0.0
+              ],
+              "mean": -2.62629468285134e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "low": {
+            "all": {
+              "bounds": [
+                -8.77981316829508e-06,
+                9.734044441927339e-06
+              ],
+              "mean": -6.75390929475173e-07,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01953125,
+            "changedHistories": 9,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                2.884037440918088e-05
+              ],
+              "mean": 8.966734589036237e-06,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "mix_direct": {
+            "all": {
+              "bounds": [
+                -1.1424958550399898e-05,
+                2.042374025487087e-05
+              ],
+              "mean": 2.7436729904763346e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.041015625,
+            "changedHistories": 14,
+            "contributingReturnHistories": 0,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "mix_mlp": {
+            "all": {
+              "bounds": [
+                -5.642171893449737e-06,
+                4.123801647029752e-05
+              ],
+              "mean": 1.6159037818051542e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.13671875,
+            "changedHistories": 33,
+            "contributingReturnHistories": 2,
+            "matchedReturn": {
+              "bounds": [
+                -4.658807548776962e-05,
+                5.3140210653165677e-05
+              ],
+              "mean": -1.6440047379989657e-06,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "mix_relationOff": {
+            "all": {
+              "bounds": [
+                -2.1036585994871815e-05,
+                6.307541121537636e-06
+              ],
+              "mean": -4.330995284893368e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.03076171875,
+            "changedHistories": 6,
+            "contributingReturnHistories": 0,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "mlp": {
+            "all": {
+              "bounds": [
+                -2.769469216951212e-05,
+                3.0149265914491306e-05
+              ],
+              "mean": 6.765143357678504e-07,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.24365234375,
+            "changedHistories": 46,
+            "contributingReturnHistories": 6,
+            "matchedReturn": {
+              "bounds": [
+                -0.00022351681879083385,
+                1.961631273557348e-05
+              ],
+              "mean": -0.000102408551254653,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "relationOff": {
+            "all": {
+              "bounds": [
+                -2.3033599098784736e-05,
+                1.4514140683425721e-05
+              ],
+              "mean": -2.6558795416324724e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.04345703125,
+            "changedHistories": 9,
+            "contributingReturnHistories": 0,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "slot4": {
+            "all": {
+              "bounds": [
+                -7.039159805183613e-05,
+                0.00010206016814173676
+              ],
+              "mean": 1.9017248456770787e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.31494140625,
+            "changedHistories": 118,
+            "contributingReturnHistories": 13,
+            "matchedReturn": {
+              "bounds": [
+                -0.0003104669019211812,
+                5.882634407428729e-05
+              ],
+              "mean": -8.220631793884328e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "table_constant": {
+            "all": {
+              "bounds": [
+                -7.64513955966449e-06,
+                6.809229120682935e-07
+              ],
+              "mean": -2.862617245935885e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01171875,
+            "changedHistories": 6,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                2.884037440918088e-05
+              ],
+              "mean": 8.966734589036237e-06,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "table_joint": {
+            "all": {
+              "bounds": [
+                -3.22008550728285e-06,
+                6.483728915563453e-06
+              ],
+              "mean": 1.1152885484371424e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01611328125,
+            "changedHistories": 4,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                2.884037440918088e-05
+              ],
+              "mean": 8.966734589036237e-06,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "table_ordinal": {
+            "all": {
+              "bounds": [
+                -5.977929673287963e-06,
+                5.850157537812459e-06
+              ],
+              "mean": -1.7575568971027584e-07,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01171875,
+            "changedHistories": 4,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                2.884037440918088e-05
+              ],
+              "mean": 8.966734589036237e-06,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "table_risk": {
+            "all": {
+              "bounds": [
+                -7.64513955966449e-06,
+                6.809229120682935e-07
+              ],
+              "mean": -2.862617245935885e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01171875,
+            "changedHistories": 6,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                2.884037440918088e-05
+              ],
+              "mean": 8.966734589036237e-06,
+              "n": 550,
+              "valid": 20000
+            }
+          },
+          "trained": {
+            "all": {
+              "bounds": [
+                -2.6907234717236605e-05,
+                4.106771398879802e-05
+              ],
+              "mean": 6.563084172912202e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.41162109375,
+            "changedHistories": 65,
+            "contributingReturnHistories": 9,
+            "matchedReturn": {
+              "bounds": [
+                -0.0001851829613859293,
+                2.488288301674892e-05
+              ],
+              "mean": -8.050054203241384e-05,
+              "n": 550,
+              "valid": 20000
+            }
+          }
+        },
+        "netVsNone": {
+          "bounds": [
+            -9.247727143435538e-05,
+            6.909494673838361e-05
+          ],
+          "mean": -8.096665683757308e-06,
+          "n": 8192,
+          "valid": 20000
+        },
+        "protected": {
+          "change": {
+            "bounds": [
+              -0.0025869926201880582,
+              0.0003475265278856563
+            ],
+            "mean": -0.0007661734010951123,
+            "n": 315,
+            "valid": 20000
+          },
+          "fault": {
+            "bounds": [
+              -0.0006231468061517826,
+              0.001592990060097643
+            ],
+            "mean": 0.00036608266156999,
+            "n": 331,
+            "valid": 20000
+          },
+          "matchedReturn": {
+            "bounds": [
+              -0.000367165783662725,
+              0.00012683208073423997
+            ],
+            "mean": -8.296865024465639e-05,
+            "n": 550,
+            "valid": 20000
+          },
+          "novel": {
+            "bounds": [
+              -4.1235711649904114e-05,
+              0.00015512479079185596
+            ],
+            "mean": 5.261046756567488e-05,
+            "n": 4096,
+            "valid": 20000
+          },
+          "returnedFault": {
+            "bounds": [
+              -0.00027204828661938366,
+              0.00042109858606837743
+            ],
+            "mean": 4.63166865967568e-05,
+            "n": 779,
+            "valid": 20000
+          }
+        }
+      },
+      "mixed": false,
+      "replicated": false,
+      "specific": false
+    },
+    "usual": {
+      "brier": {
+        "constant": 0.17190606796426322,
+        "direct": 0.17189087663092417,
+        "high": 0.171897967364937,
+        "internal": 0.17189102984117316,
+        "low": 0.171897967364937,
+        "mix_direct": 0.17189944506123211,
+        "mix_internal": 0.1718853442255957,
+        "mix_mlp": 0.171890145348385,
+        "mix_relationOff": 0.17187972128543122,
+        "mlp": 0.1718857497592472,
+        "none": 0.17202521880047886,
+        "relationOff": 0.17187343197998117,
+        "slot4": 0.17199743575970403,
+        "table_constant": 0.1718872189032701,
+        "table_joint": 0.17186879098968433,
+        "table_ordinal": 0.17186620675553235,
+        "table_risk": 0.1718872189032701,
+        "trained": 0.17189094701476193
+      },
+      "internal": {
+        "gains": {
+          "constant": {
+            "all": {
+              "bounds": [
+                -2.173636240599399e-05,
+                5.2133363609062154e-05
+              ],
+              "mean": 1.5038123090061494e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.0888671875,
+            "changedHistories": 26,
+            "contributingReturnHistories": 5,
+            "matchedReturn": {
+              "bounds": [
+                2.344127983402988e-06,
+                0.0006993718344133933
+              ],
+              "mean": 0.0003112852120804994,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "direct": {
+            "all": {
+              "bounds": [
+                -3.7518823375836454e-05,
+                3.639076406984801e-05
+              ],
+              "mean": -1.5321024897819386e-07,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.11669921875,
+            "changedHistories": 26,
+            "contributingReturnHistories": 3,
+            "matchedReturn": {
+              "bounds": [
+                -2.1004729304897063e-05,
+                0.0006503243343335478
+              ],
+              "mean": 0.00025407145016854564,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "high": {
+            "all": {
+              "bounds": [
+                -2.1787907838203565e-05,
+                3.6267981006068083e-05
+              ],
+              "mean": 6.937523763871766e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.03955078125,
+            "changedHistories": 12,
+            "contributingReturnHistories": 2,
+            "matchedReturn": {
+              "bounds": [
+                -3.406983295659607e-07,
+                0.0005367036506441688
+              ],
+              "mean": 0.00016759504067899954,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "low": {
+            "all": {
+              "bounds": [
+                -2.1787907838203565e-05,
+                3.6267981006068083e-05
+              ],
+              "mean": 6.937523763871766e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.03955078125,
+            "changedHistories": 12,
+            "contributingReturnHistories": 2,
+            "matchedReturn": {
+              "bounds": [
+                -3.406983295659607e-07,
+                0.0005367036506441688
+              ],
+              "mean": 0.00016759504067899954,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "mlp": {
+            "all": {
+              "bounds": [
+                -0.00011450969032238645,
+                8.407603519909517e-05
+              ],
+              "mean": -5.280081925920871e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.27294921875,
+            "changedHistories": 53,
+            "contributingReturnHistories": 6,
+            "matchedReturn": {
+              "bounds": [
+                1.3104915280121588e-05,
+                0.0007047221668214498
+              ],
+              "mean": 0.0003200944830020425,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "relationOff": {
+            "all": {
+              "bounds": [
+                -5.7737939885660836e-05,
+                1.2274291673461997e-05
+              ],
+              "mean": -1.759786119195927e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.041015625,
+            "changedHistories": 13,
+            "contributingReturnHistories": 3,
+            "matchedReturn": {
+              "bounds": [
+                -0.00034153307306343165,
+                0.0
+              ],
+              "mean": -0.00013278043858203504,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "slot4": {
+            "all": {
+              "bounds": [
+                -2.9765171076524993e-05,
+                0.00025934232900413207
+              ],
+              "mean": 0.00010640591853087862,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.37890625,
+            "changedHistories": 123,
+            "contributingReturnHistories": 14,
+            "matchedReturn": {
+              "bounds": [
+                -0.0010957240350059861,
+                -2.375833524029425e-05
+              ],
+              "mean": -0.0004835926416180789,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "table_constant": {
+            "all": {
+              "bounds": [
+                -2.810085819630464e-05,
+                1.4738961121646412e-05
+              ],
+              "mean": -3.810937903036265e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.02783203125,
+            "changedHistories": 10,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                -4.0794142092766344e-07,
+                0.0
+              ],
+              "mean": -1.199363558626786e-07,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "table_joint": {
+            "all": {
+              "bounds": [
+                -6.206192095941344e-05,
+                7.100075756585065e-06
+              ],
+              "mean": -2.223885148881368e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.04150390625,
+            "changedHistories": 11,
+            "contributingReturnHistories": 2,
+            "matchedReturn": {
+              "bounds": [
+                -0.0001553611557193986,
+                0.0
+              ],
+              "mean": -4.722411654738246e-05,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "table_ordinal": {
+            "all": {
+              "bounds": [
+                -6.450727148546609e-05,
+                4.350793574607991e-06
+              ],
+              "mean": -2.4823085640777042e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.03466796875,
+            "changedHistories": 11,
+            "contributingReturnHistories": 2,
+            "matchedReturn": {
+              "bounds": [
+                -0.0001553611557193986,
+                0.0
+              ],
+              "mean": -4.722411654738246e-05,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "table_risk": {
+            "all": {
+              "bounds": [
+                -2.810085819630464e-05,
+                1.4738961121646412e-05
+              ],
+              "mean": -3.810937903036265e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.02783203125,
+            "changedHistories": 10,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                -4.0794142092766344e-07,
+                0.0
+              ],
+              "mean": -1.199363558626786e-07,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "trained": {
+            "all": {
+              "bounds": [
+                -0.00013031784667101319,
+                0.00011948815710873469
+              ],
+              "mean": -8.282641121141229e-08,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.41943359375,
+            "changedHistories": 69,
+            "contributingReturnHistories": 8,
+            "matchedReturn": {
+              "bounds": [
+                0.0001330217530230144,
+                0.001338678530090957
+              ],
+              "mean": 0.0006623109013235642,
+              "n": 517,
+              "valid": 20000
+            }
+          }
+        },
+        "netVsNone": {
+          "bounds": [
+            5.1923629049837396e-06,
+            0.000280241476431644
+          ],
+          "mean": 0.00013262645930571266,
+          "n": 8192,
+          "valid": 20000
+        },
+        "protected": {
+          "change": {
+            "bounds": [
+              -1.224321397264466e-06,
+              0.001353972966752127
+            ],
+            "mean": 0.0006094107249336522,
+            "n": 409,
+            "valid": 20000
+          },
+          "fault": {
+            "bounds": [
+              -0.00101267811189107,
+              0.001229497800342356
+            ],
+            "mean": 0.00011478102140267787,
+            "n": 440,
+            "valid": 20000
+          },
+          "matchedReturn": {
+            "bounds": [
+              -0.0008747976838361466,
+              0.0006469773784335102
+            ],
+            "mean": -0.00011108717353441271,
+            "n": 517,
+            "valid": 20000
+          },
+          "novel": {
+            "bounds": [
+              -2.155865915953102e-05,
+              0.0001962845470473869
+            ],
+            "mean": 8.587141594432348e-05,
+            "n": 4096,
+            "valid": 20000
+          },
+          "returnedFault": {
+            "bounds": [
+              -0.0003712221688532037,
+              0.0012581274001963706
+            ],
+            "mean": 0.00029653915806310824,
+            "n": 966,
+            "valid": 20000
+          }
+        }
+      },
+      "mix_internal": {
+        "gains": {
+          "constant": {
+            "all": {
+              "bounds": [
+                -8.148335851919682e-06,
+                5.283306639729803e-05
+              ],
+              "mean": 2.0723738667494915e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.07275390625,
+            "changedHistories": 23,
+            "contributingReturnHistories": 4,
+            "matchedReturn": {
+              "bounds": [
+                2.500163141888897e-06,
+                0.0006993718344133933
+              ],
+              "mean": 0.0003114051484363621,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "direct": {
+            "all": {
+              "bounds": [
+                -2.553443189862178e-05,
+                3.9109092781226774e-05
+              ],
+              "mean": 5.532405328455223e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.1142578125,
+            "changedHistories": 27,
+            "contributingReturnHistories": 4,
+            "matchedReturn": {
+              "bounds": [
+                -2.0832914829306567e-05,
+                0.0006504788921820606
+              ],
+              "mean": 0.0002541913865244083,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "high": {
+            "all": {
+              "bounds": [
+                -2.5814103654732002e-06,
+                3.710139921053487e-05
+              ],
+              "mean": 1.2623139341305183e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.0234375,
+            "changedHistories": 8,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0005368956230775466
+              ],
+              "mean": 0.0001677149770348622,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "internal": {
+            "all": {
+              "bounds": [
+                -1.023588156098319e-05,
+                2.876755759421375e-05
+              ],
+              "mean": 5.685615577433419e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.01806640625,
+            "changedHistories": 6,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                4.0794142092766344e-07
+              ],
+              "mean": 1.199363558626786e-07,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "low": {
+            "all": {
+              "bounds": [
+                -2.5814103654732002e-06,
+                3.710139921053487e-05
+              ],
+              "mean": 1.2623139341305183e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.0234375,
+            "changedHistories": 8,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0005368956230775466
+              ],
+              "mean": 0.0001677149770348622,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "mix_direct": {
+            "all": {
+              "bounds": [
+                -4.462486813353553e-06,
+                3.9597534847679004e-05
+              ],
+              "mean": 1.4100835636416599e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.03662109375,
+            "changedHistories": 10,
+            "contributingReturnHistories": 2,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0005368956230775466
+              ],
+              "mean": 0.0001678349133907249,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "mix_mlp": {
+            "all": {
+              "bounds": [
+                -6.860122765868348e-05,
+                6.483465256187086e-05
+              ],
+              "mean": 4.801122789299856e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.15869140625,
+            "changedHistories": 37,
+            "contributingReturnHistories": 5,
+            "matchedReturn": {
+              "bounds": [
+                2.5681173954127457e-06,
+                0.0006994461248080564
+              ],
+              "mean": 0.00031146243300875085,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "mix_relationOff": {
+            "all": {
+              "bounds": [
+                -4.47463647554209e-05,
+                2.7891790490432465e-05
+              ],
+              "mean": -5.6229401644622475e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.046875,
+            "changedHistories": 10,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                -0.00015511995010343297,
+                0.0
+              ],
+              "mean": -4.710418019151979e-05,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "mlp": {
+            "all": {
+              "bounds": [
+                -0.00010674480779707671,
+                8.708901869453091e-05
+              ],
+              "mean": 4.055336515125472e-07,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.2568359375,
+            "changedHistories": 50,
+            "contributingReturnHistories": 5,
+            "matchedReturn": {
+              "bounds": [
+                1.3369985159571253e-05,
+                0.0007047261314695302
+              ],
+              "mean": 0.0003202144193579051,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "relationOff": {
+            "all": {
+              "bounds": [
+                -5.6541558569297145e-05,
+                2.6651460438474053e-05
+              ],
+              "mean": -1.1912245614525856e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.05712890625,
+            "changedHistories": 16,
+            "contributingReturnHistories": 3,
+            "matchedReturn": {
+              "bounds": [
+                -0.0003415305400938246,
+                0.0
+              ],
+              "mean": -0.00013266050222617237,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "slot4": {
+            "all": {
+              "bounds": [
+                -2.7812480603898564e-05,
+                0.00026785236023344107
+              ],
+              "mean": 0.00011209153410831204,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.39306640625,
+            "changedHistories": 123,
+            "contributingReturnHistories": 14,
+            "matchedReturn": {
+              "bounds": [
+                -0.0010955920330003497,
+                -2.3614133121592503e-05
+              ],
+              "mean": -0.00048347270526221634,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "table_constant": {
+            "all": {
+              "bounds": [
+                -4.7950191892354505e-06,
+                1.1277206267284508e-05
+              ],
+              "mean": 1.8746776743971533e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.009765625,
+            "changedHistories": 4,
+            "contributingReturnHistories": 0,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "table_joint": {
+            "all": {
+              "bounds": [
+                -5.040335884411867e-05,
+                4.523865004183936e-06
+              ],
+              "mean": -1.655323591138026e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.0234375,
+            "changedHistories": 5,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                -0.00015511995010343297,
+                0.0
+              ],
+              "mean": -4.710418019151979e-05,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "table_ordinal": {
+            "all": {
+              "bounds": [
+                -5.231273074350005e-05,
+                -9.592173392688607e-09
+              ],
+              "mean": -1.9137470063343623e-05,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.0166015625,
+            "changedHistories": 5,
+            "contributingReturnHistories": 1,
+            "matchedReturn": {
+              "bounds": [
+                -0.00015511995010343297,
+                0.0
+              ],
+              "mean": -4.710418019151979e-05,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "table_risk": {
+            "all": {
+              "bounds": [
+                -4.7950191892354505e-06,
+                1.1277206267284508e-05
+              ],
+              "mean": 1.8746776743971533e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.009765625,
+            "changedHistories": 4,
+            "contributingReturnHistories": 0,
+            "matchedReturn": {
+              "bounds": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "n": 517,
+              "valid": 20000
+            }
+          },
+          "trained": {
+            "all": {
+              "bounds": [
+                -0.00012285569798004296,
+                0.00012435508166525847
+              ],
+              "mean": 5.602789166221993e-06,
+              "n": 8192,
+              "valid": 20000
+            },
+            "changed": 0.4033203125,
+            "changedHistories": 68,
+            "contributingReturnHistories": 7,
+            "matchedReturn": {
+              "bounds": [
+                0.00013307770160847875,
+                0.0013388272720206585
+              ],
+              "mean": 0.0006624308376794269,
+              "n": 517,
+              "valid": 20000
+            }
+          }
+        },
+        "netVsNone": {
+          "bounds": [
+            8.918381482195964e-06,
+            0.00028720966545509085
+          ],
+          "mean": 0.00013831207488314607,
+          "n": 8192,
+          "valid": 20000
+        },
+        "protected": {
+          "change": {
+            "bounds": [
+              -3.622804656246329e-05,
+              0.0012594221779952724
+            ],
+            "mean": 0.0005415833678060278,
+            "n": 409,
+            "valid": 20000
+          },
+          "fault": {
+            "bounds": [
+              -0.0010704227393559314,
+              0.0011786100980703718
+            ],
+            "mean": 6.196751177572005e-05,
+            "n": 440,
+            "valid": 20000
+          },
+          "matchedReturn": {
+            "bounds": [
+              -0.0008746554370017542,
+              0.0006469773784335102
+            ],
+            "mean": -0.00011096723717855004,
+            "n": 517,
+            "valid": 20000
+          },
+          "novel": {
+            "bounds": [
+              -1.3862007046425142e-05,
+              0.00023418388138730754
+            ],
+            "mean": 0.0001058270660510035,
+            "n": 4096,
+            "valid": 20000
+          },
+          "returnedFault": {
+            "bounds": [
+              -0.00029912015343128596,
+              0.001389340917006657
+            ],
+            "mean": 0.0004097631497930747,
+            "n": 966,
+            "valid": 20000
+          }
+        }
+      },
+      "mixed": false,
+      "replicated": false,
+      "specific": false
+    }
+  },
+  "run": 2280,
+  "seal": "1650a3dde44583dd49d5ece640d06a9c771522e98a2eaa6d3d34dd9e5d472e3e",
+  "sources": {
+    "2266": {
+      "publication": "5473aaa7b7aad77530a97d9103494f73b0fd1565",
+      "sha256": "3e87477d6916a2799d45be8d85aabfb63511f42ac10ec6aaa535491407bdd18d"
+    },
+    "2267": {
+      "publication": "5473aaa7b7aad77530a97d9103494f73b0fd1565",
+      "sha256": "b9d075784ba0d96ff9c199181460400bd02b1a0b8c64a9aac0cedb4ada8a566b"
+    },
+    "2268": {
+      "publication": "5473aaa7b7aad77530a97d9103494f73b0fd1565",
+      "sha256": "a23c68aae2088b9ecf97c78cf5a668a854ebf03a45225a4afc31c4aa1983aa90"
+    },
+    "2269": {
+      "publication": "5473aaa7b7aad77530a97d9103494f73b0fd1565",
+      "sha256": "6d4ee3ead95491f1cd170c4328079b7bfed94d6ac3989e47e06c373a01b9f35a"
+    },
+    "2270": {
+      "publication": "5473aaa7b7aad77530a97d9103494f73b0fd1565",
+      "sha256": "d23864754525af668f3b61a24b9ff829caf10d452cf9368c68c1f10ceccc795a"
+    },
+    "2271": {
+      "publication": "5473aaa7b7aad77530a97d9103494f73b0fd1565",
+      "sha256": "d6e983bb7ea4734e327320c666a176bca2690fa821b2207f04bfc81685b07e84"
+    },
+    "2272": {
+      "publication": "5473aaa7b7aad77530a97d9103494f73b0fd1565",
+      "sha256": "bba86c392800501fe26fa1ab9f6b0e722bb621c2632355da7f88d31ac3f48645"
+    },
+    "2273": {
+      "publication": "5473aaa7b7aad77530a97d9103494f73b0fd1565",
+      "sha256": "79ea469094b35f8a38c3889ae2839f0aa7da6f5884340d5cc005422529738f90"
+    }
+  }
+}

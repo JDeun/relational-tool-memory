@@ -450,6 +450,16 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 [같은 조회 횟수에서 경보를 비교한 개발 시험](experience-trust-followup.md#r22632265-같은-조회-횟수에서-내부-경보의-기여-결과)에서는 모든 방식이 1~3번째 중 첫 경보 또는 넷째에서 확인했다. Qwen 내부 경보는 학습한 직접 결합보다 전체와 복귀에서 모두 평균 오차가 작았지만, 훈련 때의 내부 판독을 순번별로 평균한 간단한 대조에 뒤졌다. 같은 Qwen에서 관계 쓰기를 제거하면 복귀 오차가 오히려 작아졌다. 개발 과정에서 기한을 선택했으므로 [새 이력의 독립 검증](experience-trust-followup.md#r22662280-넷째-기한에서-내부-경보와-단순-판독의-독립-시험-등록)을 따로 등록했다.
 
+## 내부 경보가 확인 시점을 더 잘 골랐을까
+
+[새 요청 16,384건의 독립 결과](experience-trust-followup.md#r2280-넷째-기한의-독립-경보-시험-결과)에서 개발 때의 우위를 재현하지 못했다. 같은 조회 한 번을 쓴 직접 결합과 비교해 내부 경보의 전체 Brier는 통상에서 0.00000015 높고, 변화 시점을 옮기면 0.00000501 낮았다. 두 구간 모두 0을 포함했다. 후자의 규칙 복귀 550건에서는 두 방식이 모두 같은 예측을 냈다. 관계 쓰기 제거 대비 결정은 일정별로 4.10%, 5.08% 바뀌었지만 일관된 오차 감소는 없었다. 훈련 때의 순번별 평균을 섞는 방식도 채택하지 않았다.
+
+[시점별 기여](experience-trust-followup.md#r22812283-확인을-먼저-한-구간과-양쪽이-확인한-뒤의-기여)를 보면, 직접 결합보다 늦게 확인할 때 그동안의 손해와 양쪽이 확인한 뒤의 이득이 통상 일정에서 거의 상쇄됐다. 6,912개 입력의 판독 시간은 로컬 PyTorch에서 내부 3.064초, 관계 쓰기 제거 3.075초, 직접 결합 0.00152초였다. 모델 초기화와 공통 계산을 뺀 단일 실행이다.
+
+[독립 시험 등록](experience-trust-followup.md#r22662280-넷째-기한에서-내부-경보와-단순-판독의-독립-시험-등록) · [정답 수집 전 공개한 예측과 채점 코드](https://github.com/JDeun/relational-tool-memory/commit/5473aaa7b7aad77530a97d9103494f73b0fd1565) · [입력과 파일 목록](experience-trust-followup.md#r22742279-독립-경보-입력과-예측-고정) · [주 결과](../research/results/rtm-autoresearch-2280-alarms.json) · [시점별 분해](../research/results/rtm-autoresearch-2283-parts.json)
+
+아래 명령은 저장된 관측과 응답을 검증하며 새 목표 요청을 만들지 않는다. Qwen 판독까지 재현하려면 별도 복제본에서 R2276 출력만 빈 경로로 준비하고 `python research/evaluations/rtm_carry_online_current_alarm_read.py "$QWEN_08" 4452243668feb865d157eb74c9695e44cea3e6cfd2aaf058360755b767e6f7b2`를 실행한다. 판독 시간은 환경에 따라 달라진다. R2279의 파일 검사에는 공개한 원래 시간 파일을 사용한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -778,6 +788,13 @@ check_result online_current_explore_influence 2255-influence
 check_result online_current_opportunity 2259-opportunity
 check_result online_current_deadline 2262-deadline
 check_result online_current_alarms 2265-alarms
+python research/evaluations/rtm_carry_online_current_alarm_panel.py
+python research/evaluations/rtm_carry_online_current_alarm_inputs.py
+python research/evaluations/rtm_carry_online_current_alarm_frozen.py 12fdac53f68e99884acf8a77196c65e1b61b959759c38fe1da0bf51e4285a653
+python research/evaluations/rtm_carry_online_current_alarm_seal.py
+check_result online_current_alarm_trial 2280-alarms
+check_result online_current_alarm_parts 2283-parts
+python research/evaluations/rtm_carry_online_current_alarm_crosscheck.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
