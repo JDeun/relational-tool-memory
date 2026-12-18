@@ -96,6 +96,8 @@
 
 [증거 문장을 두 기억 위치보다 앞에 둔 실험](../research/results/rtm-autoresearch-1899-prefix.json)에서는 기억 위치의 은닉 상태가 달라졌지만 후속 예측 오차가 이전보다 .00000187 커졌다. [세 경로 선택 상한](../research/results/rtm-autoresearch-1900-prefix-bound.json)은 1.89배로 늘어도 .00000136에 그쳤다. 학습은 `python research/evaluations/rtm_carry_probe_prefix.py "$MODEL"`로 재현한다.
 
+[동사 한 토큰과 문장 위치를 통제한 비교](../research/results/rtm-autoresearch-1902-paraphrase.json)에서 내부 가중치는 고정했다. 앞 문장을 올바른 방향으로 주면 반대 방향 대비 후속 이득이 .00000005였다. 95% 구간에 0이 들어가며 유지 문장과도 차이가 작았다. `python research/evaluations/rtm_carry_probe_paraphrase.py "$MODEL"`로 다시 읽을 수 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -211,6 +213,7 @@ check_result probe_context_score 1896-context d929d09fcd8bbbf9ec596f6ba3442f9eda
 check_result probe_context_bound 1897-context-bound d929d09fcd8bbbf9ec596f6ba3442f9eda0b9b71077fa4e0c7e79536f47a0372
 check_result probe_prefix_score 1899-prefix becd9f70dfe545a36ab0c1d467d9fb4767eedcf5c4cbc1362d342864c62291df score
 check_result probe_prefix_score 1900-prefix-bound becd9f70dfe545a36ab0c1d467d9fb4767eedcf5c4cbc1362d342864c62291df bound
+check_result probe_paraphrase_score 1902-paraphrase b7665f9b1ad513fdb1b7fc160522c4976f0a1ba0ccf373b10e579a4ce13e1d76
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
