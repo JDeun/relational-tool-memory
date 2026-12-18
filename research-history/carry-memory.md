@@ -184,6 +184,19 @@
 
 R1997을 재학습하려면 아래 환경에서 `python research/evaluations/rtm_carry_delivery_withdrawal_policy.py "$MODEL"`을 실행한다. R1996 입력은 먼저 생성하거나 저장된 파일을 사용한다.
 
+## 오류를 잘 찾으면 정정도 잘할까
+
+[개발 이력 384개에서 각 기록의 오류 확률을 갱신](../research/results/rtm-autoresearch-2009-endpoint-score.json)했다. 원본 하나를 재확인하고 이후 관측까지 반영하자 오류 확률의 Brier가 .08519에서 .06685로 개선됐다. 오류 확률이 절반을 넘는 기록 중 가장 의심스러운 것을 골랐을 때 실제로 틀린 비율은 처음 받았을 때의 추정을 쓰면 58.8%, 갱신한 추정을 쓰면 76.4%였다. 두 방식이 선택한 기록은 서로 다르다.
+
+그렇다면 이 기록을 곧바로 고쳐도 될까? [같은 선택을 고정한 비교](../research/results/rtm-autoresearch-2011-conditioning-effects.json)에서는 오류 가능성을 이미 반영한 예측을 유지하는 편이 나았다. 아래는 전달 오류를 모의한 원래 혼합 조건의 결과다. 음수는 전체 도구 예측의 오차가 커졌다는 뜻이다.
+
+| 선택한 기록을 다루는 방식 | 유지 대비 Brier 이득 | 95% 구간 |
+|---|---:|---:|
+| 수신값이 틀렸다고 확정해 관련 기록의 신뢰도도 변경 | −.00004947 | [−.00008049, −.00002262] |
+| 반대 값을 입력해 같은 계산 반복 | −.00006734 | [−.00009960, −.00003674] |
+
+여기서 실제 도구의 정답과 전달 중 오류가 생겼는지는 서로 다른 질문이다. 후속 실험에서는 오류 여부가 불확실하고 두 가설의 도구 예측이 크게 갈리는 기록을 우선한다. 이 직접 계산 결과로 내부 어댑터의 우위를 판단할 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -368,6 +381,12 @@ check_result delivery_withdrawal_trial 1998-withdrawal-trial 906fca10d7190f6f62e
 check_result delivery_withdrawal_status 1999-withdrawal-status
 check_result delivery_withdrawal_range 2000-withdrawal-range 7c2c33b9b0ca23923eca2b5fd2fcf3d9f62cac1c21c6c9d92dbdcc6c83e88d02
 check_result delivery_repair 2001-repair
+python research/evaluations/rtm_carry_delivery_replay_data.py
+python research/evaluations/rtm_carry_delivery_replay_ridge.py
+python research/evaluations/rtm_carry_delivery_endpoint.py
+check_result delivery_endpoint_score 2009-endpoint-score
+python research/evaluations/rtm_carry_delivery_conditioning.py
+check_result delivery_conditioning_score 2011-conditioning-effects
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
