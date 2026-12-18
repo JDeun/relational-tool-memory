@@ -1345,6 +1345,12 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 [요청 당시 예상 효과와 현재 효과를 비교한 R3284](../research/results/rtm-autoresearch-3284-request.json)에서 Qwen 0.8B 내부 배정은 답 도착 이후의 방향만 구분한 경우보다 28개 중 17개 조건에서 나았다. 하지만 개선 폭보다 손해 폭이 컸다. 다음 관측이 답보다 늦지 않았던 이력에서는 평균 오차가 줄었고, 더 늦었던 이력에서는 늘었다. 전체 평균 이득은 38.370에서 37.918로 줄었다. 단위는 첫 확인 대비 Brier 감소량의 10⁶배다. 손해 구간도 35개에서 37개로 늘어 채택하지 않았다.
 
+## 확인한 내용을 얼마나 반영할지 Qwen이 직접 학습하면
+
+[두 번째 답이 도착할 때 신뢰도를 한 번 정한 실험 R3296](../research/results/rtm-autoresearch-3296-trust-score.json)에서 어느 쪽을 확인할지는 모든 방식이 똑같이 정했다. Qwen 내부 RTM은 전달된 기록이 맞았을 때 추가 예측 변화의 98.23%, 틀렸을 때 99.33%를 평균적으로 유지했다. 정정 여부에 따른 조절 폭이 작았다.
+
+관계 쓰기를 끄면 반영 비율이 80%로 고정된다. 이 대조보다는 8개 조건 중 6개에서 평균 오차가 작았지만, 전부 반영과 작은 신경망에 대해서는 각각 2개 조건만 앞섰다. 첫 확인만 했을 때보다 손해가 난 구간은 관계 쓰기를 끄면 7개, 켜면 10개였다. 내부 판독의 고유 이득은 아직 확인되지 않았다. 다섯 시험으로 학습하고 나머지 두 시험에서 채점했으며, 모두 과거에 분석한 개발 자료다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2002,6 +2008,11 @@ cmp "$work/3270-replies.npz" research/results/rtm-autoresearch-3270-replies.npz
 check_result online_budget_direction 3276-direction
 python research/evaluations/rtm_carry_online_budget_direction_checks.py
 check_result online_budget_request 3284-request
+# 저장된 가중치를 사용한다. Qwen 0.8B가 있을 때 훈련을 재현하려면 아래 두 줄도 실행한다.
+# python research/evaluations/rtm_carry_online_budget_trust.py "$QWEN_08" "$work/3293-trust.npz"
+# cmp "$work/3293-trust.npz" research/results/rtm-autoresearch-3293-trust.npz
+check_result online_budget_trust_score 3296-trust-score
+python research/evaluations/rtm_carry_online_budget_trust_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
