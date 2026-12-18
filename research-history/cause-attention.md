@@ -324,6 +324,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [조회 효과를 두 항으로 나눈 결과](../research/results/rtm-autoresearch-1832-recovery.json), 한 건 오염과 10% 반전에서 원본 대조 후 예측은 여섯 곳 모두 오염 전 모델의 예측에 가까워졌다. 그 거리의 감소량은 여섯 곳 모두 이력 단위 95% 구간이 양수였다. 실제 도구 결과와의 오차는 평균상 두 곳에서 줄고 네 곳에서 늘었다. 실제 결과에 대한 이득 구간은 모두 0을 포함했다. 오염 전 모델의 예측 자체가 틀릴 수 있으므로 복원만으로 최종 성능 개선을 판정할 수 없다.
 
+### 조회를 학습에 포함하면 해결될까
+
+[조회 후의 기억을 학습](../research/results/rtm-autoresearch-1833-learn.npz)할 때 표시된 결과와 뒤집힌 결과의 표현을 각 위치에 남은 오류 확률로 섞었다. [절반의 사례가 깨끗하고 현재 전달 오류가 10%인 개발 자료](../research/results/rtm-autoresearch-1834-learn.json)에서 출처가 맞을 때 같은 위치를 확인하던 이전 방식보다 오차가 작았던 곳은 3/6, q보다 작았던 곳은 2/6이었다. [내부 판독과 직접 내적의 시간](../research/results/rtm-autoresearch-1833-times.json)은 각각 39.207초와 0.0482초였다. 세 자료 모두에서 깨끗한 경우와 일곱 오류 위치의 확인 전후를 합산했다.
+
+[이미 계산한 예측 사이의 최적 선택](../research/results/rtm-autoresearch-1835-selective.json)은 q, 조회 전, 조회 후 예측을 매번 정답을 보고 섞는 상한이다. 여섯 조건 중 다섯 곳에서 개선할 여지가 .0005 이상이었다. R1809의 변화 조건은 상한이 .000314여서 세 가지를 아무리 잘 골라도 전체 기준에 도달할 수 없다. 이 상한은 확인 위치와 학습 가중치를 고정한 경우에만 적용된다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -464,6 +470,10 @@ python research/evaluations/rtm_trust_analog_posterior_score.py > "$work/1831-po
 cmp "$work/1831-posterior.json" research/results/rtm-autoresearch-1831-posterior.json
 python research/evaluations/rtm_trust_analog_recovery.py > "$work/1832-recovery.json"
 cmp "$work/1832-recovery.json" research/results/rtm-autoresearch-1832-recovery.json
+python research/evaluations/rtm_trust_analog_learn_score.py bb144e94f5b8f2fb312693249564e8885bb7aef037b46f7adba4c5969bb5127f > "$work/1834-learn.json"
+cmp "$work/1834-learn.json" research/results/rtm-autoresearch-1834-learn.json
+python research/evaluations/rtm_trust_analog_learn_bound.py > "$work/1835-selective.json"
+cmp "$work/1835-selective.json" research/results/rtm-autoresearch-1835-selective.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -509,5 +519,6 @@ python research/evaluations/rtm_trust_receipt_preserve.py "$MODEL"
 python research/evaluations/rtm_trust_analog_fit.py "$MODEL"
 python research/evaluations/rtm_trust_analog_residual.py "$MODEL"
 python research/evaluations/rtm_trust_analog_verify.py "$MODEL"
+python research/evaluations/rtm_trust_analog_learn_fit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
