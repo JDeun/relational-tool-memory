@@ -1248,6 +1248,12 @@ R3086 자료에서 네 모델 모두 변화 시점을 옮긴 두 조건에서는
 
 R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 것으로 기대되는 다른 기록을 골랐다. 첫 원본만 쓸 때보다 네 조건 모두 전체 평균 오차가 줄었다. 네 차이의 개별 95% 구간은 모두 0을 포함했다. 변화 시점을 옮기고 넷째 기회에 처음 확인한 경우 고장 구간의 평균 손해가 사라졌지만 규칙 복귀 구간은 손해로 바뀌었다. 같은 예산에서 가장 최근 기록을 고르는 방법도 경쟁력이 있었다. 이전 응답을 재생한 직접 계산이며 RTM 고유의 이득으로 세지 않는다.
 
+## 두 번째 확인은 언제 도움이 됐나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/1b909647) · [시험별 결과](../research/results/rtm-autoresearch-3178-second-replication.json) · [별도 이력](../research/results/rtm-autoresearch-3170-second-score.json)
+
+기존 다섯 시험에서 두 번째 확인으로 현재 예측의 분산을 가장 많이 줄일 기록을 골랐다. 한 번만 확인할 때보다 다섯 시험 각각의 네 조건에서 평균 오차가 작았다. 같은 이력을 공유하는 16개 비교를 함께 보정하면 통상 환경 두 조건에서만 한 번 대비 이득이 뚜렷했다. 두 번 확인할 때 가장 최근 기록을 고르는 방법은 네 조건 모두에서 평균 오차가 더 작았다. 두 선택법의 차이는 불확실하다. 확인이 추가로 주는 정보와 내부 기억의 성능을 구분해야 한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1854,6 +1860,9 @@ check_result online_current_increment_agree 3162-agree f54c2bf97dadd8d8b71cbcb62
 python research/evaluations/rtm_carry_online_current_second_panel.py
 python research/evaluations/rtm_carry_online_current_second_checks.py
 check_result online_current_second_score 3170-second-score d2d286bc14017777571b185f1b176b3c18fb60086f82c6963d479b81b6bb500d 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+python research/evaluations/rtm_carry_online_current_second_archive.py 2397 2465 2550 2654 2739
+check_result online_current_second_replication 3178-second-replication 62d66075edd08cdd7eba6fed753690930aab79ddd60ca21abd7b8b53b7758e87 fcb24d626ad1dd2dc3a8b9c68c36e79c6afae736498e8bf7657bf3e75f685162 10940ec64b88adf6e7f3821bfd3b7c4851dff9d842cc0a8672a747c0ec17d5ab d8d45c67acde8b21b0f0e4b8dde8463d0feba393b98b60d7318e157109db3acc b0ed716ce423680536cdb50ce5a9f7f56efef7a2bbbfa266f5cd8a9d4beacc31 6164a910a2ba1c50d36fc500e70938742f6aa992ab9cac3797df4f07eb89846b
+python research/evaluations/rtm_carry_online_current_second_replication_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
