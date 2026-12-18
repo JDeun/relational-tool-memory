@@ -280,6 +280,21 @@ Qwen3.5-0.8B에서 학습한 경험과 관계의 쓰기 행렬을 Qwen3.5-2B에 
 
 2B 판독 재생성에는 2B 체크포인트 디렉터리와 새 출력 파일을 지정해 `python research/evaluations/rtm_carry_transfer_read.py "$QWEN_2B" "$work/read.npz"`를 쓴다.
 
+## 두 크기에서 추가 확인 뒤 보정을 끄는 독립 시험
+
+[정답 실행 전 예측](../research/results/rtm-autoresearch-2076-commitment.json) · [채점 및 원본](experience-trust-followup.md#r2077-새-도구-요청에서-만료와-마지막-반전-가설의-독립-시험-결과) · [기존 판독의 추가 비교](../research/results/rtm-autoresearch-2082-original-readouts.json).
+
+개발 자료에서 마지막 전달 하나를 바꾸면 2B의 내부 보정이 유리한 정도가 두 시기에서 다르게 나타났다. 서로 다른 새 요청 16,384개를 사용해 재시험하자 두 시기 차이의 95% 구간에 0이 포함됐다. 추가 확인이 오면 내부 보정 일부를 중지하는 방식도 두 크기 모두 채택 기준을 넘지 못했다. 2B의 기존 판독은 관계 쓰기를 껐을 때보다 Brier가 약 0.000009, 0.000002 낮았지만 두 차이는 불확실하다. 로컬 HTTP·MCP 실행과 모의 전달 오류를 사용했다.
+
+[긴 확인 이력에서 직접 계산의 검산](experience-trust-followup.md#r20782079-전달-횟수와-무관한-신뢰도-상태의-검증)에서는 여덟 번의 전달을 전부 전개한 경우와 같은 답을 얻었다. [작은 상태 실험](experience-trust-followup.md#r20802081-회복할-때-기존-규칙을-복원하는-작은-기억의-한계)에서 예전 규칙을 유지하면 초기화보다 원래 계산에 가까웠으나 32회와 64회 확인에서는 일부 예측이 크게 달라졌다.
+
+아래 재현은 보관된 판독과 서명된 정답을 사용한다. 별도로 모델 판독을 재생성하려면 연구 환경에서 다음 명령으로 원래 체크포인트를 지정한다. 2B 출력은 새 파일을 지정한다. 장비와 라이브러리에 따라 부동소수점 차이가 있을 수 있다.
+
+```sh
+python research/evaluations/rtm_carry_transfer_prospective.py 29c12d135848a211a9767d44b026583d55c23a41da99ca798d91ee63d8f7c920 --checkpoint "$QWEN_08"
+python research/evaluations/rtm_carry_transfer_prospective_large.py "$QWEN_2B" "$work/large.npz" 29c12d135848a211a9767d44b026583d55c23a41da99ca798d91ee63d8f7c920
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -506,6 +521,14 @@ check_result transfer_expire_trial 2059-expire-trial "$expiration"
 python research/evaluations/rtm_carry_transfer_twins.py
 check_result transfer_twins_trial 2061-twins-trial "$expiration"
 check_result transfer_decompose 2062-twins-decomposition
+python research/evaluations/rtm_carry_transfer_panel.py
+python research/evaluations/rtm_carry_transfer_prospective.py acaec09e4ba97f252d169d51a9c08b5404c089d06a6e9327100799eba79fde22
+python research/evaluations/rtm_carry_transfer_prospective_frozen.py d13728e89463ef6299d60d8bde0f54d0e2593c25506cacd609ed9aaf9515f567 90157fb51fc26a0d9421f42f912c4b82afb7262e6d6b6cd11b4f0328104441a9
+test "$(python research/evaluations/rtm_carry_transfer_prospective_seal.py)" = "c9a71a90f3b6f0b964026f89d38b0f37193a525a85102ea41116fd0c6d03be3b"
+check_result transfer_prospective_trial 2077-transfer-trial
+python research/evaluations/rtm_carry_online_audit.py
+check_result online_compact_trial 2081-compact
+check_result online_original 2082-original-readouts
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
