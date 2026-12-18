@@ -168,6 +168,8 @@
 
 두 조건의 차이가 재현됐다. 독립 오류에서 개별 손해의 구간은 모두 0을 포함했다. [개발 이력에서 확인한 차이](../research/results/rtm-autoresearch-1986-propagation.json)와 방향이 같다. [전달 과정과 위치별 영향](../research/results/rtm-autoresearch-1990-channel-effects.json)을 나눠 보니 독립 오류에서 인접한 기록까지 연관 지은 단계의 손해가 컸다. [관측으로 두 과정을 구분한 개발 실험](../research/results/rtm-autoresearch-1992-persistence-gate.json)에서 오류 유형의 추정은 나아졌지만, 그 확률이 절반을 넘을 때만 공동 갱신하면 항상 공동 갱신할 때보다 최종 예측 오차가 늘었다.
 
+[두 갱신 방식 사이에서 정답을 보고 고르는 경우](../research/results/rtm-autoresearch-1993-persistence-bound.json)도 여섯 개발 조건에서 최대 이득이 .000313 미만이었다. 이 두 예측만 섞는 방법은 .0005 기준에 도달할 수 없다.
+
 [같은 새 이력에서 52개 방식을 비교](../research/results/rtm-autoresearch-1983-duration-transfer.json)했다. Qwen 내부가 재확인 시점을 고르면 같은 학습 목표의 직접 계산보다 평균 오차가 .00002159, .00001459 컸다. 두 차이의 95% 구간 모두 0을 포함했다. [학습 목표 변경 효과](../research/results/rtm-autoresearch-1984-objective-difference.json)에서도 내부 판독이 더 나아졌다는 근거는 없었다. 이 후보는 채택하지 않았다.
 
 예측을 직접 다시 생성하려면 R1981은 `python research/evaluations/rtm_carry_delivery_duration_features.py a2c51f1f7c241fc5a6ef8534d10ba4592c2e226730327dd8296aec9cac191629`, R1982는 `python research/evaluations/rtm_carry_delivery_duration_frozen.py "$MODEL" 283aa537c5e763b3f2f671f4ffe629bf3c2d3bdcf6daccd8dd544a84f03a2da5`을 사용한다. 아래 검산은 저장한 예측을 읽어 채점한다.
@@ -348,6 +350,7 @@ python research/evaluations/rtm_carry_delivery_channel.py
 check_result delivery_channel_score 1990-channel-effects
 python research/evaluations/rtm_carry_delivery_persistence.py
 check_result delivery_persistence_score 1992-persistence-gate a62826ab97e6c88284f24cf41a70182b195d44f468290548d02047e7dcab4b5c
+check_result delivery_persistence_bound 1993-persistence-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
