@@ -1040,6 +1040,12 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 새 시험에서 변화 시점을 옮기고 경보 때 확인한 뒤 검사 장치가 복구된 865개 요청을 분석했다. 전달 오류가 발견되고 후속 증거까지 온 경우만 조절하면 정답을 미리 알고도 네 모델 모두 미확인보다 Brier가 최소 0.00000878 컸다. 현재 정책에서 바꿀 수 없는 경로의 손해 때문이다. 이 결과는 해당 표본과 조절 범위에 한정된다.
 
+## 전달이 정확한 기록의 영향도 복구 추정치에 따라 줄이면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/463e581a) · [여섯 시험의 사후 분석](../research/results/rtm-autoresearch-2930-agreement.json)
+
+확인한 과거 기록 때보다 지금의 복구 추정치가 높아지면 그 차이만큼 확인의 영향을 줄였다. 정작 바꾸려던 고장 복구 구간에서 미확인 대비 손해가 352.376에서 373.632로 늘었다. 단위는 Brier 차이의 백만 배다. 이전 다섯 시험과 새 시험 각각에서 네 조건의 전체 오차도 모두 커져 이 규칙을 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1572,6 +1578,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_causes_checks
 check_result online_current_pool_response_causes 2919-causes aa8039b9617300ed4507606dc37b376c38921d506d18500e69243011c7f09699
 python research/evaluations/rtm_carry_online_current_confirmed_limits_checks.py
 check_result online_current_confirmed_limits 2924-limits e91faf4ffeb42eff6d2cc17b240b2d16f35251e287d5e336f44f1485832d12ef 4ac88bf10e41ba5858058adb15d8ddfc75ae17f0e8c6c0b5198a32495544fecc
+python research/evaluations/rtm_carry_online_current_confirmed_agreement_checks.py
+check_result online_current_confirmed_agreement 2930-agreement ff5496bf01ce4fa214b543f1846657fd55a1a3776e5af45f8572cfa32129ff7e 4ea7b4bc8ceab7684145c374d92ce5f7df78560c50b24ec80d870f48fb4176cc
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
