@@ -1323,6 +1323,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 표는 평균의 방향이다. 동시 95% 하한이 양수인 비교는 주 시험 36개와 전이 시험 80개에서 각각 0개였다. 네 모델의 공통 손해는 규칙 복귀와 고장 종료 뒤에 나타났다. 분산 감소로 배정해도 세 구간에서 손해가 났다. 배정과 답을 반영하는 비율을 분리해 조사한다. 두 시험은 같은 요청을 썼고, 기존 네 도구 계열의 통제 시험이다.
 
+## 확인한 내용을 나중에도 같은 비중으로 믿어야 할까
+
+[탐색 R3262](../research/results/rtm-autoresearch-3262-reliance.json)는 R3246에서 이미 채점한 자료를 사용했다. 전달된 기록에 오류가 없었다면 다음 관측부터는 두 번째 확인의 추가 영향을 없애고, 오류를 바로잡았다면 다음 관측부터는 추가 영향의 75%를 유지하는 조합이 네 배정 방식 모두에서 가장 불리한 조건을 가장 많이 개선했다. 그 전에는 두 경우 모두 전부 반영했다. 원본 기록과 첫 확인은 그대로 보존했다.
+
+Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었다. 분산 감소를 직접 계산한 배정도 같은 조절로 20/20을 지켰고 전체 평균은 네 조건 모두 더 좋았다. 같은 자료에서 625개 조합을 비교해 선택한 결과라 다른 이력에서 재현되는지 확인해야 한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1973,6 +1979,7 @@ python research/evaluations/rtm_carry_online_current_second_trial_checks.py
 python research/evaluations/rtm_carry_online_budget_audit.py
 check_result online_budget_backbones 3254-budget-comparison
 python research/evaluations/rtm_carry_online_budget_backbones_checks.py
+check_result online_budget_reliance 3262-reliance
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
