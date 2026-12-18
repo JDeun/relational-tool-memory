@@ -12572,3 +12572,9 @@ R2382–2389는 네 종류의 로컬 HTTP·MCP 도구에서 통상·시점 이�
 R2397의 두 재현 판정과 일곱 대조는 유지한다. 목표 응답 전 보조 분석을 추가한다. R2296에서 저장한 0.8B의 8×8 행렬과 R2289 쓰기 행렬 및 혼합 미분으로 같은 점수를 재구성한다. R2398은 내부의 확인 시점과 넷째 고정 각각에서 내부가 기록을 고르는 보정만 이 근사로 교체한다. R2395의 공개 파일에 두 보조 예측도 함께 넣는다. R2399는 각 일정에서 내부가 근사보다 두 환경의 전체·출처 일치 규칙 복귀 이득 95% 하한 모두 양수일 때만 그 일정의 내부 비선형 판독 이득을 지지한다. R2397의 재표집 방식과 시드를 쓴다. 두 일정 모두 이 기준을 통과하지 못할 것으로 예상한다.
 
 관측 수집 중에 이 보조 분석을 등록했다. 목표 정답을 조회하는 프로그램은 아직 실행하지 않았다. 지연·접두 검사 외에 합성 데이터로 표본이 없는 경우의 판정 보류, 두 환경 동시 통과, 같은 기록 선택 시 무차별과 보호 조건을 검산했다.
+
+### R2382–2394 독립 시험 관측과 채점 경로 점검
+
+[관측](../research/evaluations/rtm_carry_online_current_recall_domains.py) · [중복 검사](../research/evaluations/rtm_carry_online_current_recall_panel.py) · [입력](../research/evaluations/rtm_carry_online_current_recall_inputs.py) · [내부 판독](../research/evaluations/rtm_carry_online_current_recall_read.py) · [예측](../research/evaluations/rtm_carry_online_current_recall_frozen.py) · [공개 절차](../research/evaluations/rtm_carry_online_current_recall_seal.py) · [채점](../research/evaluations/rtm_carry_online_current_recall_trial.py) · [합성 검사](../research/evaluations/rtm_carry_online_current_recall_trial_checks.py).
+
+목표 응답을 얻기 전에 R2381의 개발 자료를 새 예측 함수로 다시 계산했다. 확인 시점 두 일정과 여덟 후보의 전체 Brier 16개 모두 1e−13 이내로 일치했다. 같은 관측 접두에서 확인 기록과 예측의 최대 차이는 1.23e−15 미만이었다. 합성 시험 세 개에서 같은 기록 선택의 무차별, 평가할 구간이 없을 때 보류, 두 환경의 공동 판정, 보호 구간 손실 및 쌍선형 비교를 확인했다. 채점 때 계산하는 같은 확인 시점 안의 선택 변경률은 전달 경로의 확률로 가중한다. 아홉 경로는 독립 표본 수에 더하지 않는다.

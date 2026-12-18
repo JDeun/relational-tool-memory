@@ -545,6 +545,27 @@ python research/evaluations/rtm_carry_online_current_alarm_value.py "$QWEN_08" 6
 python research/evaluations/rtm_carry_online_current_alarm_training.py "$QWEN_08"
 ```
 
+## 원인을 구별하는 정보와 복원할 규칙을 찾는 정보
+
+원본을 확인했을 때 네 원인 중 어느 것이 더 유력해질지 [방향을 계산](experience-trust-followup.md#r23632364-확인-결과에-따라-달라질-가설의-방향)했다. [Qwen 0.8B의 내부 보정](experience-trust-followup.md#r23672368-방향을-보존한-판독의-개발-결과)은 관계 기억을 끈 대조보다 전체 Brier가 0.000103, 규칙 복귀 Brier가 0.000134 높았다.
+
+[과거 규칙 후보 99개](experience-trust-followup.md#r23692371-기록-확인으로-알-수-있는-원래-규칙의-정보량)를 따로 추적하면 원인은 이미 명확하고 규칙만 불명확한 상황도 표현할 수 있다. [이 정보로 학습](experience-trust-followup.md#r23742375-복원할-규칙의-정보량으로-확인을-고른-결과)하자 같은 개발 24,576건에서 직전 후보보다 전체 Brier가 0.000085, 복귀 Brier가 0.000134 낮아졌다. 관계 기억을 끄면 전체 Brier가 다시 0.000018 낮아져 새 후보를 채택하지 않았다.
+
+공개된 R2364와 R2371은 두고 R2366과 R2373의 출력 경로가 비어 있는 별도 복제본에서 다음과 같이 훈련한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_alarm_signed.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_current_alarm_rule_fit.py "$QWEN_08" 493a37d2033e2074dc6e7f9c00f332575d3ecedd8a0338c110dd1af51bee43b3
+```
+
+## 언제 이전 기록을 다시 확인할까
+
+[이미 받은 기록의 오류 확률을 갱신](experience-trust-followup.md#r23762378-지난-기록을-다시-확인하기-위한-확률과-지연-검산)하고 과거 원본 하나를 골라 볼 수 있게 했다. 첫 네 번 중 한 번만 확인한다. 세 번째 시점에서 첫 기록을 다시 확인해도 결과는 세 번째 시점에서 두 요청이 지나야 쓴다.
+
+[개발 이력에서 확인 시점을 고정한 비교](experience-trust-followup.md#r23792381-확인-시점을-고정하고-과거-기록을-고른-결과)에서 Qwen 경보가 울릴 때 수신 당시의 오류 확률보다 이후 관측까지 반영한 확률을 쓰면 전체 Brier가 0.000017, 복귀 구간은 0.000045 줄었다. 하지만 최신 기록을 확인하는 대조보다 복귀 오차가 컸다. 넷째에서만 조회하면 내부 보정을 더한 방식이 갱신한 확률만 쓸 때보다 전체 오차를 0.000015 줄였고 복귀 평균은 나빠졌다. 두 일정 모두 채택 기준에 미달했다. 이 두 부분 결과에 대한 [별도의 독립 반증 시험](experience-trust-followup.md#r23822397-이전-기록-선택의-독립-반증-시험)을 등록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -904,6 +925,12 @@ python research/evaluations/rtm_carry_online_current_alarm_calibration.py
 check_result online_current_alarm_calibration_score 2356-calibration 646655e9ce39fee77eb09b289cec8c57d4b2227074667a3b9ce1a4025693640a
 check_result online_current_alarm_simplex_score 2360-simplex
 check_result online_current_alarm_cover 2362-cover
+python research/evaluations/rtm_carry_online_current_alarm_direction.py
+check_result online_current_alarm_signed_score 2368-signed e32b9e0797393a07574f2bb8aea561cb3a6c7cc9a113bbbc4584d09dbc01fb8a
+python research/evaluations/rtm_carry_online_current_alarm_rule.py
+check_result online_current_alarm_rule_score 2375-rule 70489ee69a085543a1b9f14728fb1ec8796f19fb63e2fd7f43cbd57067473f3d 493a37d2033e2074dc6e7f9c00f332575d3ecedd8a0338c110dd1af51bee43b3
+python research/evaluations/rtm_carry_online_current_recall.py
+check_result online_current_recall_score 2381-recall
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
