@@ -14989,3 +14989,18 @@ python ${r}_frozen.py 3faa2c62521e828fcd2dcdf6d00ecaca313ef1dcd95491cbcd1d66c522
 python ${r}_attenuation.py
 python ${r}_seal.py
 ```
+
+### R2897 정답 수집 기록
+
+[정답 요청 전 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/09e6541f058b053e589246f6b2021f62eb084531)이 연구 브랜치의 원격 HEAD이고 고정한 1,036개 파일과 목록 자체의 내용이 같음을 확인한 뒤 로컬 도구의 서명된 응답을 수집했다. 등록한 두 분석에 같은 요청 ID 16,384개를 쓴다. 결과는 아래 여덟 원본에서 재현한다.
+
+[R2879](../research/results/rtm-autoresearch-2879-confirmed-outcomes.json.gz) · [R2880](../research/results/rtm-autoresearch-2880-confirmed-outcomes.json.gz) · [R2881](../research/results/rtm-autoresearch-2881-confirmed-outcomes.json.gz) · [R2882](../research/results/rtm-autoresearch-2882-confirmed-outcomes.json.gz) · [R2883](../research/results/rtm-autoresearch-2883-confirmed-outcomes.json.gz) · [R2884](../research/results/rtm-autoresearch-2884-confirmed-outcomes.json.gz) · [R2885](../research/results/rtm-autoresearch-2885-confirmed-outcomes.json.gz) · [R2886](../research/results/rtm-autoresearch-2886-confirmed-outcomes.json.gz)
+
+
+### R2913–2919 원인에 따라 신뢰를 다시 조절하는 개발 실험 등록
+
+R2907과 같은 다섯 과거 시험에서 한 시험씩 제외하고 네 시험으로 학습한 뒤 남은 한 시험을 예측한다. R2898은 훈련·평가에서 제외한다. R2907에서 일정한 완화 비율의 범위를 본 뒤 고안한 탐색이다. 각 시험의 이력과 아홉 전달 경로를 통째로 제외한다. 실제 고장·규칙 변화·복귀의 정답은 채점에만 쓴다.
+
+오류 확인 뒤 후속 관측을 받았을 때부터, 마지막으로 관측한 검사 시점의 규칙 변화 확률과 검사 고장 확률을 구분한다. 전달된 정보만으로 계산했던 R2147과 R2151 계열의 관측 특징을 사용한다. 원본 확인으로 오류가 드러났는지는 완화를 켜는 데만 쓴다. 새 검사가 들어올 때마다 확률을 바꾸므로 일단 약해진 영향도 다시 강해질 수 있다. 세 확률(변화도 고장도 아님, 변화, 고장)과 세 완화율의 내적을 λ로 쓴다. p + λ(b − p)의 가중 제곱 오차를 최소화하며 각 계수를 [0,1]에 제한한다. 27개 경계·내부 조합을 열거하고 최적성 조건을 검사한다. 두 일정에 같은 계수를 쓴다. 한 비율만 학습하는 경우와 변화·고장을 합친 두 비율 학습도 비교한다. 모두 같은 이력과 검사를 쓴다.
+
+Qwen3.5-0.8B, 같은 조건의 직접 결합, 관계 제거에 동일한 학습 절차를 적용한다. 각 방식에서 세 비율, 두 비율, 단일 비율, 기존 완화 없음의 전체와 복귀 및 보호 조건을 계산한다. 시점 이동 넷째의 고장 중 내부 세 비율 방식이 단일 비율보다 평균 오차가 낮아지지만 네 조건의 전체와 복귀 모두에서 세 비율의 직접 결합 및 관계 제거를 이기지 못할 것으로 예상한다. 교차 학습한 결과는 겹치는 학습 자료 때문에 통계적 우위로 해석하지 않는다.
