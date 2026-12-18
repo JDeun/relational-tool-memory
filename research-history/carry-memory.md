@@ -171,6 +171,7 @@ check_result probe_fork_score 1866-fork d016add4d468fac8745551148393aff20a5356f2
 python research/evaluations/rtm_carry_probe_return.py
 check_result probe_return_score 1868-return aff8359f5cb44417ca1a802d933f34592b348634c48a35ecbeaec599d7c107da
 check_result probe_return_bound 1869-return-bound
+check_result probe_interval_bound 1872-interval-bound
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
