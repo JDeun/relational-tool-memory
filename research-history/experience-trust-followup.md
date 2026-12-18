@@ -9665,3 +9665,11 @@ R1951 첫 실행은 고정 시점과의 대조 코드에서 존재하지 않는 
 ### R1956 훈련 자료에서 두 위치의 평균 고정
 
 [평균 산출](../research/evaluations/rtm_carry_delivery_center.py) · [자료](../research/results/rtm-autoresearch-1956-center.npz) · [적용](../research/evaluations/rtm_carry_delivery_center_policy.py) · [검사](../research/evaluations/rtm_carry_delivery_center_checks.py) · [채점](../research/evaluations/rtm_carry_delivery_center_score.py). SHA-256은 `9dc3bf9a1949c95e6504bcc26cd6c9f3264c1b8e50fe5581610e6e93ecf3ef64`이다. 경로 256개 전개와 접두 질량 합산의 두 계산이 일치했다. 특정 경로에 확률 1을 둔 검사와 쓰기 전 한 번씩만 평균을 빼는 검사도 통과했다. 원래 정지 점수는 바꾸지 않았다. 이 실험은 R1933의 훈련 부분에서만 평균을 추정했다.
+
+### R1952 도구 정답 요청 전 모든 시점·대상과 예측 고정
+
+[선택과 판독](../research/results/rtm-autoresearch-1952-frozen.npz) · [원본·소스 해시 목록](../research/results/rtm-autoresearch-1952-commitment.json) · [시간](../research/results/rtm-autoresearch-1952-times.json). R1951 입력의 재생성 배열이 일치했다. 27개 방식의 256개 이력, 각 256개 전달 조합과 64개 요청 전체의 예측 해시는 `a9af3cf99b2abbb5d6298510cfa842b7252eb1ab32e9e6f4b5a9a03aba38bbbc`다. 고정 내용의 식별자는 `8bd32c06abf3d4a86b67591d3318c5bae3ef95b18072ea387febe6eff0e7487c`이다. 포괄된 136개 파일의 해시, 입력에서 복원한 시점·조회 위치, 모든 경로의 예측을 검사했다.
+
+두 내부 정책에서 전체 모델 대비 정규화한 동시 효과의 최대 차이는 2.24×10⁻¹⁰ 이하였다. 쓰기 둘의 개별·공동 철회, 복원 및 일반 입력 6건의 로짓 변화는 0이었다. 로컬에서 65,024개 접두에 대한 주 후보 판독은 29.90초, 같은 목적으로 학습한 직접 곱 .014초, 소형 직접 신경망 .023초였다. 입력 준비와 초기화를 제외한 한 번의 일괄 측정이다. 연구 검사 1,288개와 기본 검사 125개가 통과했다.
+
+재현은 `python research/evaluations/rtm_carry_delivery_timing_frozen.py "$MODEL" 81d92b30715e0da2978cddaa31fed7d16ecb9424ed5a6acf801f4d8aee818ce2 b3ac0a396f63894c209519e23f4c2a8e771417d9734cbb04708c8b3a9a5867e0`과 `python research/evaluations/rtm_carry_delivery_timing_commitment.py`를 쓴다. 평가 목표는 아직 요청하지 않았다.
