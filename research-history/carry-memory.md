@@ -444,6 +444,12 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 [384개 개발 이력에서 확인 순번을 바꾼 결과](experience-trust-followup.md#r22562259-확인할-기회와-확인의-가치-결과), 첫 번째 기록을 항상 확인하면 복귀 시점에 일치 확인을 반영할 수 있는 이력이 48개 중 20개에서 48개로 늘었다. 하지만 두 방식 모두 복귀 구간에서 미확인보다 평균 오차가 높았다. 전체에서는 오류가 의심될 때 확인한 방식이 평균 절반 정도만 조회하고도 첫 번째를 항상 확인하는 방식보다 오차가 낮았다. 이 비교는 직접 계산에서 확인 시점만 바꾼 개발 진단이다.
 
+## 넷째까지 확인하면 내부 경보가 유리할까
+
+[오류 확률로 확인 시점을 정하면](experience-trust-followup.md#r22602262-조기-경보와-확인-기한-조합-결과), 넷째에만 확인할 때보다 평균 오차가 줄었다. 복귀 시 세 개발 묶음 중 한 곳은 미확인보다 나빠져 채택하지 않았다.
+
+[같은 조회 횟수에서 경보를 비교한 개발 시험](experience-trust-followup.md#r22632265-같은-조회-횟수에서-내부-경보의-기여-결과)에서는 모든 방식이 1~3번째 중 첫 경보 또는 넷째에서 확인했다. Qwen 내부 경보는 학습한 직접 결합보다 전체와 복귀에서 모두 평균 오차가 작았지만, 훈련 때의 내부 판독을 순번별로 평균한 간단한 대조에 뒤졌다. 같은 Qwen에서 관계 쓰기를 제거하면 복귀 오차가 오히려 작아졌다. 개발 과정에서 기한을 선택했으므로 [새 이력의 독립 검증](experience-trust-followup.md#r22662280-넷째-기한에서-내부-경보와-단순-판독의-독립-시험-등록)을 따로 등록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -770,6 +776,8 @@ check_result online_current_explore_trial 2250-exposure
 check_result online_current_explore_parts 2252-parts
 check_result online_current_explore_influence 2255-influence
 check_result online_current_opportunity 2259-opportunity
+check_result online_current_deadline 2262-deadline
+check_result online_current_alarms 2265-alarms
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
