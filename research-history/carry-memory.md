@@ -1514,6 +1514,14 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 추가 확인 배정도 바꾸지 않았다. 이 결과는 추가 확인을 얼마나 반영할지 정하는 부분에 한정된다. 개별 백본을 다시 학습한 결과나 R3700의 새 쓰기를 옮긴 결과로 해석할 수 없다.
 
+## 학습 순서를 바꿔도 비슷한 선택을 할까
+
+[R3732의 누적 기울기 실험](../research/results/rtm-autoresearch-3732-accumulated-score.json)에서 같은 입력을 봐도 학습 순서에 따라 달라지는 반영률의 분산이 43.85% 줄었다. 서로 다른 입력에 대한 반응의 분산도 44.32% 줄었다. 순서에 덜 민감해졌지만 다른 상황에 대한 반응도 함께 작아졌다. 12개 조건 중 기존 내부 방식보다 나은 경우는 6개, 직접 학습보다 나은 경우는 4개였다. 72개 비교에서 동시 하한이 양수인 경우는 없었다.
+
+## 첫 판단으로 돌아갈 수 없는 경우
+
+[R3744에서 기존 세 시험의 보호 구간 60개](../research/results/rtm-autoresearch-3744-reachability.json)를 분석했다. R3456에서 변화 시점을 옮긴 환경의 규칙 변경 구간은 두 일정 모두 같은 입력에 같은 반영률을 쓰는 제약 아래에서 첫 확인보다 오차가 컸다. 정답을 알고 최선의 비율을 골라도 그랬다. 반영률을 매 요청마다 자유롭게 고르면 두 구간 모두 첫 확인보다 오차가 작아질 수 있었다. 이는 원인별 결과는 무조건 바꾸고 원인 확률만 조절하는 현재 판독의 한계다. 이 결과만으로 다른 구조까지 결론지을 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2265,6 +2273,10 @@ python research/evaluations/rtm_carry_online_budget_deviation_scale.py --check
 check_result online_budget_deviation_scale 3712-deviation-scale
 python research/evaluations/rtm_carry_online_budget_port_score.py --check
 check_result online_budget_port_score 3540-port-score
+python research/evaluations/rtm_carry_online_budget_accumulated_score.py --check
+check_result online_budget_accumulated_score 3732-accumulated-score
+python research/evaluations/rtm_carry_online_budget_reachability.py --check
+check_result online_budget_reachability 3744-reachability
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
