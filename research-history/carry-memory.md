@@ -514,6 +514,19 @@ python "$script" "$GEMMA_E2B" gemma-e2b "$tmp/change-gemma.npz" "$hash"
 
 [훈련 이력 128개에서 정한 대기 기준](experience-trust-followup.md#r23232324-첫-확인을-보수적으로-고른-결과)은 개발에서 5.19~7.16%의 확인을 늦췄다. 네 모델 모두 기존 내부보다 규칙 복귀 평균 오차가 줄었지만 그 차이의 구간은 0을 포함했다. 전체 오차는 네 모델 모두 커졌다. 같은 개발 자료에서 이 보정은 채택하지 않았다.
 
+## 내부에서 배울 때와 내부에서 읽을 때의 효과
+
+[같은 초기값으로 내부와 쌍선형을 따로 학습](experience-trust-followup.md#r23252326-두-번째-순회의-결정-경계를-바꾼-학습)한 뒤 [학습과 추론 네 조합을 비교](experience-trust-followup.md#r23292332-학습과-추론을-따로-바꾼-결과)했다. Qwen 0.8B에서 학습 방법을 바꾸면 확인 순번이 평균 0.334%, 추론 방법을 바꾸면 0.122% 달라졌다. 내부 학습이 전체 평균에서 앞선 경우는 384개 중 3~4개 이력의 차이였다. 이득의 95% 구간은 0을 포함했고 내부 추론은 두 학습 모두에서 전체 오차를 줄이지 못했다. 같은 개발 이력을 썼다.
+
+원본이 없는 별도 복제본에서 R2326과 R2330을 다시 생성하려면 저장소 루트에서 다음을 실행한다. 아래 재생 명령은 공개한 원본 해시를 검사한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_alarm_sharp.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_current_alarm_cross.py "$QWEN_08"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -862,6 +875,8 @@ check_result online_current_alarm_change_score 2318-change b3b6ac19819122b409fe6
 check_result online_current_alarm_override 2320-override b3b6ac19819122b409fe606686700e7cc531c1b5f1fcc4d8af2f5fb8450662df 16781635453a9b6b8176efb5b74dcf8961cbff97257589b5c56d468d3e9ea93d 7262f5c058da52c572b6d228367d4aabf075527b2a43ab041021874f1edbf90b 760a99e3237d4a83c168ddbfac389b8c8bccfac0065d6e164a385f72da082cc3
 python research/evaluations/rtm_carry_online_current_alarm_wait.py
 check_result online_current_alarm_wait_score 2324-wait
+check_result online_current_alarm_sharp_score 2328-sharp 8141ba20ff583183bf6844fdc4faf75732ef46b56999fb62295a7b6069eceaef
+check_result online_current_alarm_cross_score 2332-cross 1efffd905629c681ba2bc4910974770caa8aa6caa13ea8ef2f5653717d77029b
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
