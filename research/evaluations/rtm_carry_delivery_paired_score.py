@@ -27,6 +27,10 @@ def load():
     assert ranks.shape == (26, 384, 256)
     with np.load(model.center.model.PATH, allow_pickle=False) as f:
         delta = model.adjust(f["scores"])
+    return doc, base, p, ranks, direction(delta[0], base)
+
+
+def direction(delta, base):
     x = model.policy.batch()[-1]
     b = model.policy.logits(x, torch.zeros_like(x[..., 1, 5])).numpy()
     w = trial.scenarios()[-1][base["original"][:, None] ^ data.run.IDS][:, None, :] * (
@@ -39,25 +43,20 @@ def load():
     signs = {
         k: share(flag)
         for k, flag in (
-            ("positive", delta[0] > 0),
-            ("negative", delta[0] < 0),
-            ("zero", delta[0] == 0),
+            ("positive", delta > 0),
+            ("negative", delta < 0),
+            ("zero", delta == 0),
         )
     }
     assert abs(sum(signs.values()) - 1) < 1e-12
-    return doc, base, p, ranks, signs
+    return signs
 
 
-def report():
-    path = data.PATH.with_name("rtm-autoresearch-1958-centered.json")
-    assert data.sha(path) == reference.REF
-    raw = json.loads(path.read_text())
-    assert raw["source"] == reference.LOCK
-    doc, base, p, ranks, signs = load()
+def evaluate(doc, base, p, ranks, raw, names):
     _, _, matched, y, phase, novel = trial.prior.prev.source.direct.load()
     groups = trial.masks(base, matched, phase, novel)
     q = trial.scenarios()
-    values = np.empty((len(q), len(NAMES), 384, 64))
+    values = np.empty((len(q), len(names), 384, 64))
     changed = np.zeros((len(q), 2))
     for i, (rank, slot) in enumerate(doc["decisions"]):
         r = ranks[:, i]
@@ -78,7 +77,7 @@ def report():
     np.testing.assert_allclose(
         values[-1], 0.5 * values[0] + 0.25 * (values[4] + values[5]), rtol=0, atol=1e-12
     )
-    with patch.object(old.prior.old, "NAMES", NAMES):
+    with patch.object(old.prior.old, "NAMES", names):
         rows = old.prior.old.compare(values, groups, raw["rows"])
     for case, (early, late) in zip(trial.CASES, changed, strict=True):
         rows[case]["timing"] = {"earlier": float(early), "later": float(late)}
@@ -89,6 +88,17 @@ def report():
         "protected": all(main["mixture"][k]["mean"] >= 0 for k in trial.PROTECT),
         "original": rows["original"]["effects"]["mixture"]["all"]["mean"] >= -0.0005,
     }
+    return rows, gates
+
+
+def report():
+    path = data.PATH.with_name("rtm-autoresearch-1958-centered.json")
+    assert data.sha(path) == reference.REF
+    raw = json.loads(path.read_text())
+    assert raw["source"] == reference.LOCK
+    doc, base, p, ranks, signs = load()
+    rows, gates = evaluate(doc, base, p, ranks, raw, NAMES)
+    main = rows["mixture"]["effects"]
     return {
         "run": 1961,
         "development": True,
