@@ -10876,3 +10876,15 @@ R2097에서 내부 점수의 평균만으로도 기존 누적 이득을 얻었�
 ### R2098–2099 학습 가중치와 개발 예측 고정
 
 [훈련 평균과 가중치](../research/results/rtm-autoresearch-2098-conditional-weights.npz) · [개발 판독과 예측](../research/results/rtm-autoresearch-2099-conditional.npz) · [시간](../research/results/rtm-autoresearch-2099-times.json). 내부 및 게이트 변경 학습은 19.51초와 19.29초가 걸렸다. 각 입력에서 평균을 뺀 뒤 한쪽 편차를 0으로 만든 경우 내부 결합 점수가 0에 가까운지 확인했다. 관계 제거는 R2090 기본 MLP 예측을 1e-12 이내로 복원했다. [새 실험 도구](../research/evaluations/rtm_carry_online_domains.py)와 [관측 검사](../research/evaluations/rtm_carry_online_panel.py)는 별도로 등록한 R2101–2109에 해당한다. 목표 정답은 요청하지 않았다.
+
+### R2100 기본 MLP에 조건부 쓰기를 추가한 개발 결과
+
+[채점 결과](../research/results/rtm-autoresearch-2100-conditional.json). 두 평가가 일치했다. 전체 Brier는 기본 MLP .17160245, 조건부 내부 쓰기를 더한 경우 .17163663, 추가 점수를 훈련 순번 평균으로 대체한 경우 .17160163, 두 번째 MLP를 더한 경우 .17159003이었다. 전체 오차에 대한 내부 쓰기와 기본 MLP 간 차이의 95% 구간은 0을 포함했다.
+
+출처가 맞는 복귀 구간의 내부 추가 쓰기 이득은 기본 MLP 대비 −.00016655 [−.00034978, −.00002651], 순번별 평균 대비 −.00017289 [−.00035668, −.00003146], 추가 MLP 대비 −.00025201 [−.00047211, −.00008181]이었다. 평균보다 나을 것이라는 예측은 빗나갔다. 같은 비용의 게이트 순서 변경과 비교하면 −.00003101 [−.00016785, +.00007600]이었다. 전체 전개 대비 +.00008007 [−.00015150, +.00029838]로 차이가 불확실했다. 기본 MLP 대비 규칙 변경 중에는 +.00024901, 고장 중에는 −.00017449였고 두 구간 모두 0을 포함했다. 등록한 전체 손해 제한만 통과해 이 후보를 채택하지 않는다. 이 결과를 보고 R2115의 후보나 기준은 바꾸지 않는다.
+
+`python research/evaluations/rtm_carry_online_conditional.py "$QWEN_08"`로 재학습하고, `python research/evaluations/rtm_carry_online_conditional_score.py ea1f6e848f390ad8852dcd7fb58b2ef20e61b743ac5a1bd1df9107d9effeaf18`로 보관 예측을 채점한다.
+
+### R2110 독립 시험 입력 생성 코드
+
+[관측으로 복귀 이력과 전개 기준 만들기](../research/evaluations/rtm_carry_online_inputs.py). 각 전달 경로에 대해 같은 확인 응답과 시점을 사용해 R1904의 256가지 전개 기준과 R2087의 작은 복귀 상태를 계산한다. 확인 위치는 이전 추가 확인의 전달 오류에 의존하지 않는다. 같은 전달 접두부가 같은 과거 입력과 예측을 만드는지 검사한다.
