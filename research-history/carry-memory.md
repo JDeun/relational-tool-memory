@@ -584,6 +584,18 @@ python "${d}_read.py" "$QWEN_08" 0b4e74df177bbb2fb9477aad03d8b749a0fa8904b848718
 python "${d}_frozen.py" 348df09e22ee51bb8f6777f99c62f205228ba9395a0f39e4612489835f5c0013
 ```
 
+## 지금까지의 단서로 어떤 기록을 확인할지 다시 배운다면
+
+[개발 이력 384개의 결과](experience-trust-followup.md#r24072408-지금-다시-읽어서-고른-결과)에서 과거의 경험은 유지하고 지금까지 관측한 변화와 고장, 복귀 가능성을 다시 읽었다. 확인할 기록에 따라 두 요청 뒤부터 예측 오차가 얼마나 달라지는지 학습했다. 갱신한 오류 확률에 Qwen 내부 보정을 더하면 두 일정에서 선택은 23.47%, 34.10% 바뀌었지만 전체 오차가 각각 0.000023, 0.000018 커졌다. 새 후보를 채택하지 않았다.
+
+훈련 재현에는 R2406 출력이 없는 별도 복제본에서 QWEN_08에 같은 Qwen3.5-0.8B-Base 경로를 지정한다. 다른 기기에서 다시 만든 가중치의 해시가 다르면 차이를 별도 검토한다. 아래 저장 자료 채점에는 공개 원본을 쓴다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python research/evaluations/rtm_carry_online_current_rank_data.py
+python research/evaluations/rtm_carry_online_current_rank_fit.py "$QWEN_08" 2cc1bb2572cf875584fcf2e613dfa2910c8923042d8c053de7fcc7275854e646
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -951,6 +963,8 @@ python research/evaluations/rtm_carry_online_current_recall.py
 check_result online_current_recall_score 2381-recall
 check_result online_current_recall_trial 2397-recall
 python research/evaluations/rtm_carry_online_current_recall_audit.py
+python research/evaluations/rtm_carry_online_current_rank_checks.py
+check_result online_current_rank_score 2408-rank 003cf0cd69404d3bc6ece1d2c614b0d899d4c7fa9f929ba8d8a6e1da2401a39b
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
