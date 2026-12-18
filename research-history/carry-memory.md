@@ -1160,6 +1160,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 첫 후속 관측 전까지만 작은
 
 Qwen3.5-0.8B의 계수를 고정하고 확인 직후에 읽는 내부 신호만 바꿨다. 기존 다섯 시험에서 OLMo 2 1B 신호는 네 전체와 네 복귀에서 모두 작은 신경망 단독보다 평균 오차가 작았다. 같은 모델의 두 쓰기를 직접 계산한 쌍선형 근사보다 나은 곳은 여덟 곳 중 네 곳이었다. 실제 내부 계산의 고유한 이득은 아직 불확실하다.
 
+## 내부 판독과 수식 근사 양쪽을 모델마다 따로 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ccab8232) · [계수와 시험별 결과](../research/results/rtm-autoresearch-3066-early-refit.json)
+
+기존 다섯 시험에서 각 모델의 내부 신호와 그 신호의 쌍선형 근사에 같은 방식으로 별도 계수를 학습했다. 내부가 근사보다 평균 오차가 작았던 조건은 네 모델 합계 32개 중 30개였다. 그러나 MLP6 단독과 다른 대조까지 모두 이긴 조건은 11개였다. 네 모델은 같은 요청을 사용하고 전체와 복귀 구간이 겹친다. 이 개수는 독립적인 성공 횟수가 아니다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1732,6 +1738,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_opportunity_c
 check_result online_current_pool_response_opportunity 3050-opportunity 9e521492ebfe54ddef3f8ad1360917687350f8014b28061c85c8fc0990c8b7be
 python research/evaluations/rtm_carry_online_current_pool_response_early_score_checks.py
 check_result online_current_pool_response_early_score 3058-early-score 59bef405c6cf6fbd04f3cdd0a8258539dabd4243f6881bbf8864f92f0895d244 4d60210bf3d008e14b9c501feac90ba272fbdfda30278f2f556b3e6a9592c6fc 67e86780a3fd462db9778945446fffefecd74be3ad3a6b41f8bb89bdc2ef85c5 0b4b3c44535165df51ab073c1ca0e5572a93758d0b09f6329d052daff73825f8
+python research/evaluations/rtm_carry_online_current_pool_response_early_refit_checks.py
+check_result online_current_pool_response_early_refit 3066-early-refit 896f4365e0ac7b4e57b02c7bad7dc2c1f32a7c72d96416ad66d3151fd2e2f75e
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
