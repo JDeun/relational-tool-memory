@@ -24,6 +24,11 @@ def group(scores, gain):
     left = scores[:, I, :, None]
     right = scores[:, J, None, :]
     win = (left > right).astype(float) + 0.5 * (left == right)
+    return integrate(scores, gain, win)
+
+
+def integrate(scores, gain, win):
+    assert win.shape == (len(scores), len(I), 9, 9)
     # Assign selection probabilities separately for every history and path.
     a = win @ W
     b = (1 - win).swapaxes(-1, -2) @ W

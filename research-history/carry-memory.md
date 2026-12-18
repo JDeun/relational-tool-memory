@@ -1284,6 +1284,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 각 이력을 같은 묶음의 다른 31개와 모두 짝지었다. 오류 확률 기준에서 내부 보정이 바꾼 배정은 0.23~0.29%였다. 다섯 시험에서 36개 중 34개 비교의 평균은 내부가 앞섰지만 근사 동시 하한이 양수인 것은 통상 경보의 무작위 대조 하나였다. 별도 자료에서는 직접 학습과 MLP가 각각 네 곳 모두 앞섰다. 새로운 이력을 확보한 시험은 아니다.
 
+## 두 이력의 우선순위가 비슷할 때만 모델을 실행해도 되나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/cbb906a7) · [전체 결과](../research/results/rtm-autoresearch-3226-second-bounded.json) · [실측](../research/results/rtm-autoresearch-3222-second-skip.json)
+
+새 보정의 크기를 0.08 이하로 제한했다. 기본 점수 차이가 이 한도를 넘는 경우에는 내부 판독 없이 같은 결과를 보장한다. 실제 Qwen 0.8B로 재생한 1,536쌍 중 98쌍만 판독해도 배정이 같았다. 판독 시간 중앙값은 1.379초에서 0.110초로 줄었으나 같은 절차의 직접 학습은 0.000083초였다. 예측 성능에서 강한 대조를 일관되게 앞서지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1912,6 +1918,10 @@ python research/evaluations/rtm_carry_online_current_second_competition_checks.p
 python research/evaluations/rtm_carry_online_current_second_loss.py
 check_result online_current_second_exhaustive 3218-second-exhaustive 26f1b3da040a524f5513425be39a5117ec81700e3841dd8da0d2dcad7010150d
 python research/evaluations/rtm_carry_online_current_second_exhaustive_checks.py
+# Qwen 0.8B의 조건부 실행 시간을 다시 재려면 다음 줄을 실행한다.
+# python research/evaluations/rtm_carry_online_current_second_skip.py "$QWEN_08"
+check_result online_current_second_bounded 3226-second-bounded 26f1b3da040a524f5513425be39a5117ec81700e3841dd8da0d2dcad7010150d 2416a36aee0c9512b83afa1410165f8327dd22fa2abcad10eb3be6e6286b45ff
+python research/evaluations/rtm_carry_online_current_second_bounded_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
