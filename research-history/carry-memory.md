@@ -1076,6 +1076,12 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 Qwen3.5-0.8B에서 전달 내용이 원본과 일치할 때도 경험의 비중을 양쪽으로 조절하도록 학습했다. 기존 다섯 시험의 이동 경보에서 규칙 복귀 예측은 개선됐지만, 전체 오차는 네 조건 모두 추가 학습 전보다 커졌다. 통상 넷째 기회에 확인하면 복귀 때 확인을 무시한 경우에도 밀렸다. 이 변경은 채택하지 않았다.
 
+## 같은 요청에서 기억이 다르게 전달되면 판단도 흔들릴까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/d6575f7a) · [경로별 분산과 평균 오차](../research/results/rtm-autoresearch-2968-dispersion.json)
+
+과거 경험의 비중을 양방향으로 조절하자 네 조건 모두 전달 방식에 따른 예측 차이가 줄었지만 평균 예측이 정답에서 더 멀어졌다. 반대로 변화 시점을 옮기고 넷째 기회에 확인한 경우, 기존 방식이 고장 중에 손해를 본 이유는 경로에 따라 예측이 크게 달라졌기 때문이다. 같은 요청의 여러 경로를 비교한 사후 분석이며 실제 예측에는 한 경로만 쓴다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1620,6 +1626,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_reconsider_pa
 check_result online_current_pool_response_reconsider_parts 2955-parts 2d4138dda42ea88afd1ede0f4ae03c32ceb5254398442bc0d5d7ebbf1a5cbeb0
 python research/evaluations/rtm_carry_online_current_pool_response_signed_checks.py
 check_result online_current_pool_response_signed 2962-signed 2d4138dda42ea88afd1ede0f4ae03c32ceb5254398442bc0d5d7ebbf1a5cbeb0
+python research/evaluations/rtm_carry_online_current_pool_response_dispersion_checks.py
+check_result online_current_pool_response_dispersion 2968-dispersion 281ab778637d2fc6f5d982f84ececa5e045d6c9e4fc3cecf72feea2f5fb9ab21
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
