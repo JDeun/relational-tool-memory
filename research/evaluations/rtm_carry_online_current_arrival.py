@@ -32,9 +32,9 @@ def pairs(x, use):
     return torch.from_numpy(np.stack([now, ref], axis=1))
 
 
-def batch(doc, key):
+def batch(doc, key, pair_builder=pairs):
     use = doc[key + "use"]
-    rows = pairs(doc[key + "x"], use)
+    rows = pair_builder(doc[key + "x"], use)
     return rows, *(torch.from_numpy(doc[key + k]) for k in ("use", "base", "keep"))
 
 
@@ -68,7 +68,7 @@ def train(reader, ref, y, kind):
 
 
 @torch.no_grad()
-def evaluate(reader, ref, w, times):
+def evaluate(reader, ref, w, times, weights_path=WEIGHTS):
     rows, use, p, q = ref
     times["pairs"] = len(rows)
     sample = rows[torch.linspace(0, len(rows) - 1, 16).long()].flatten(0, 1)
@@ -99,14 +99,15 @@ def evaluate(reader, ref, w, times):
         "forecast": values.numpy(),
         "names": np.array(NAMES),
         "checks": checks,
-        "weights": np.array(model.sha(WEIGHTS)),
+        "weights": np.array(model.sha(weights_path)),
         "source": w["source"],
     }
 
 
-def main(path, lock):
+def main(path, lock, *, pair_builder=pairs, weights_path=WEIGHTS, output=PATH):
+    timing = output.with_suffix(".json")
     doc = data.load(lock)
-    train_set = batch(doc, "")
+    train_set = batch(doc, "", pair_builder)
     y = data.trial.inputs.pair.base.training_targets()
     times = {"train": {}, "read": {}, "trainPairs": len(train_set[0])}
     start = perf_counter()
@@ -126,15 +127,17 @@ def main(path, lock):
         w[k], w[k + "_loss"] = train(reader, train_set, y, k)
         times["train"][k] = perf_counter() - start
         print("train", k, times["train"][k], flush=True)
-    model.save(WEIGHTS, w)
-    predictions = evaluate(reader, batch(doc, "test_"), w, times)
+    model.save(weights_path, w)
+    predictions = evaluate(
+        reader, batch(doc, "test_", pair_builder), w, times, weights_path
+    )
     assert before.shape == (6, 248320) and torch.equal(
         before, reader.base.net.ordinary()
     )
     predictions["ordinary"] = np.array([6, 0])
-    model.save(PATH, predictions)
-    if not TIME.exists():
-        TIME.write_text(
+    model.save(output, predictions)
+    if not timing.exists():
+        timing.write_text(
             json.dumps(times, sort_keys=True, indent=2, allow_nan=False) + "\n"
         )
 

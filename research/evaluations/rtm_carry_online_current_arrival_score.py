@@ -16,14 +16,16 @@ OLD = ("oldInternal", "oldDirect", "oldMLP", "oldConstant")
 NAMES = (*prior.NAMES, *OLD, "scalar", "soft")
 
 
-def validate(lock):
-    assert model.sha(trial.PATH) == lock
+def validate(
+    lock, *, pair_builder=trial.pairs, weights_path=trial.WEIGHTS, output=trial.PATH
+):
+    assert model.sha(output) == lock
     source, p, _, use = prior.validate(controls.previous.FORECAST)
     assert source == controls.gate.scalar.LOCK
     doc = trial.data.load(source)
-    x = trial.pairs(doc["test_x"], use)
-    with np.load(trial.PATH) as f, np.load(trial.WEIGHTS) as w:
-        assert str(f["weights"]) == model.sha(trial.WEIGHTS)
+    x = pair_builder(doc["test_x"], use)
+    with np.load(output) as f, np.load(weights_path) as w:
+        assert str(f["weights"]) == model.sha(weights_path)
         assert str(f["source"]) == str(w["source"]) == source
         assert tuple(f["names"]) == trial.NAMES and tuple(w["names"]) == trial.FIT
         np.testing.assert_array_equal(w["ids"], model.net.base.IDS)
