@@ -13736,3 +13736,15 @@ R2635에서 확인한 한 기록만 바꿀 때보다 전체 오차가 줄었던 
 R2630과 똑같이 L, C, f를 구하고 R2633의 계수와 R2491의 쓰기를 고정한다. R2543–2546과 같은 정규화로 Qwen3.5-0.8B, 2B, OLMo 1B, Gemma E2B에 적용한다. 관계 제거의 네 상호작용은 모두 0이며 공통 계수를 유지한다. 같은 입력·훈련의 직접 결합과 공동 갱신 f를 포함한다. 확인을 사용하지 않는 b, C, 상수항만, 14개 특징만, 두 폭의 MLP, 별도 쌍선형, 게이트 순환, 각자의 같은 쓰기 근사도 보조 비교한다. 모델별 판독 시간을 구별한다. 입력과 예측, 선택, 판정 코드의 해시를 연구 브랜치에 고정한 뒤에만 서명된 목표 응답을 수집한다.
 
 환경마다 네 계열 안에서 이력 단위로 20,000회 재표집한다. 시드는 265401, 265402로 두고 재표집 번호를 맞춘다. 주 비교는 네 모델에서 L, f, 직접 결합, 관계 제거 대비 내부 후보의 이득 및 공통 f의 L 대비 이득이다. 두 환경, 두 일정, 전체와 출처 일치 규칙 복귀를 곱한 136개 동시 단측 95% 하한을 R2480 방식으로 산출한다. 빈 구간 또는 분산 0이 있으면 동시 판정을 보류한다. 전체 네 조건에서 L 대비 동시 하한이 모두 양수여야 해당 방식의 전파 이득을 재현했다고 판정한다. 모델 내부의 우위에는 f·직접 결합·관계 제거에 대해 전체와 복귀의 모든 동시 하한 양수 및 확인 무시 대비 다섯 보호 구간 평균 손해 없음이 필요하다. f가 적어도 세 조건에서 L보다 전체 평균 오차가 작고, 내부 후보 중 적어도 하나가 두 조건 이상에서 L보다 전체 평균 오차가 작지만 내부 우위 기준을 통과하는 모델은 없을 것으로 예상한다. 동일 도구 계열에서 새로 뽑은 이력에 대한 시험이며 일반 환경이나 운영 트래픽과 구분한다.
+
+### R2636–2646 전파 시험의 관측 및 원본 선택 절차
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/41c96911ae235f535e757bd31cbde0d1c90e0534) · [로컬 도구](../research/evaluations/rtm_carry_online_current_spread_domains.py) · [관측 검사](../research/evaluations/rtm_carry_online_current_spread_panel.py) · [접두와 시간별 입력](../research/evaluations/rtm_carry_online_current_spread_inputs.py) · [원본 선택](../research/evaluations/rtm_carry_online_current_spread_responses.py) · [세 가지 전파 범위](../research/evaluations/rtm_carry_online_current_spread_laws.py)
+
+R2635에서 확인한 한 위치만 교정하는 방식 L과 공동 갱신 f보다 내부 후보가 정확한지는 서로 다른 질문이다. L과의 차이는 확인한 경험을 다른 기록에 반영하는 것만으로 생길 수 있다. 이를 구별하기 위해 f의 L 대비 이득도 같은 136개 비교에 포함했다. 내부 고유 이득은 같은 확인 결과를 사용한 f, 직접 결합 및 관계 기억을 끈 모델에 모두 앞서는지로 판정한다.
+
+[0.8B 판독](../research/evaluations/rtm_carry_online_current_spread_read.py) · [세 백본의 판독](../research/evaluations/rtm_carry_online_current_spread_transfer.py) · [예측 계산](../research/evaluations/rtm_carry_online_current_spread_frozen.py) · [고정 절차](../research/evaluations/rtm_carry_online_current_spread_seal.py) · [판정](../research/evaluations/rtm_carry_online_current_spread_trial.py) · [테스트](../research/evaluations/rtm_carry_online_current_spread_trial_checks.py) · [검산](../research/evaluations/rtm_carry_online_current_spread_audit.py)
+
+시간별 관측에서 각 원본의 전달 오류 확률을 계산한다. 첫 네 번의 각 시점에서 현재까지 본 기록 중 오류 확률이 가장 큰 기록을 고른다. 같으면 가장 최근의 것을 고른다. 확인할 시점은 Qwen3.5-0.8B의 동결된 경보 또는 넷째 기록으로 고정한다. 이후 모델별 차이는 같은 확인이 도착한 뒤의 전파 범위에서만 나온다. 같은 쓰기를 쓰는 근사 대조는 R2633의 근사 전용 계수를 쓰고, 관계 제거는 내부 후보의 계수를 유지하며 네 상호작용 출력을 0으로 둔다.
+
+실제 목표 응답을 받기 전에 모의 자료로 전체 비교 수와 순서를 검산했다. 이력 재표집의 계열별 합, 빈 구간, 판정 중단 조건, 지연과 원본 확인 전 예측의 불변성을 검사했다. 서명된 목표를 새로 얻는 절차는 고정 기록 및 그 안의 파일들이 원격 연구 브랜치에 있는지 먼저 확인한다.
