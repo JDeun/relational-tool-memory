@@ -38,7 +38,7 @@ def protect(a, b, k, mode):
     return z
 
 
-def prepare():
+def distributions():
     p, u, lag = score.load(LOCK)
     p = p.reshape(2, 6, 384, 64)
     with np.load(score.study.source.study.fork.PATH, allow_pickle=False) as f:
@@ -52,6 +52,11 @@ def prepare():
     np.testing.assert_allclose(raw[..., 1].sum(-1), p[:, 3], atol=1e-11, rtol=0)
     corrected = raw + (0.1 / (0.1 + 0.8 * u))[..., None, None] * (m - raw)
     np.testing.assert_allclose(corrected[..., 1].sum(-1), p[:, 0], atol=1e-11, rtol=0)
+    return p, lag, raw, corrected, m
+
+
+def prepare():
+    p, lag, raw, corrected, _ = distributions()
     out = []
     for k, mode in (
         (2, "joint"),
