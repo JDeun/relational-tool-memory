@@ -127,6 +127,21 @@
 
 [지금 확인할 때와 기다릴 때의 차이를 직접 학습](../research/results/rtm-autoresearch-1941-advantage.json)하자 이전 내부 정책보다 오차가 .000012 줄었지만 불확실했다. 같은 목적의 소형 직접 신경망이 새 내부 정책보다 .000025 낮은 평균 오차를 보였다. [조정 크기별 상한](../research/results/rtm-autoresearch-1938-stopping-range.json)은 이전 정책을 그대로 켜거나 끌 때의 개선 여지가 .000109에 그쳤음을 보여 준다.
 
+## 재확인 시점의 독립 시험
+
+[새 요청 16,384건의 시험](../research/results/rtm-autoresearch-1953-timing-transfer.json)에서 주 후보와 직접 규칙에 동일한 한 번의 원본 조회를 허용했다. 평균 Brier는 작을수록 좋다.
+
+| 방법 | 기존 시기 | 변경 시기 |
+|---|---:|---:|
+| 재확인 생략 | .173421 | .173509 |
+| 네 번째 고정 | .173106 | .173300 |
+| 직접 규칙 및 내부 제거 | .172914 | .172983 |
+| Qwen 내부에서 시점 조정 | .172907 | .172978 |
+
+내부 후보는 재확인을 생략할 때보다 오차를 줄였지만, 내부 보정을 끈 방식과의 차이는 두 시기 모두 불확실했다. 직접 규칙을 네 번째 고정과 비교하면 두 시기 모두 평균이 나아졌으나 95% 구간 하한이 양수인 경우는 변경 시기 하나였다. [사전 공개와 두 가설의 판정](experience-trust-followup.md#r1953-재확인-시점의-독립-시험-결과)에 전체 대조를 기록했다.
+
+[개발 자료의 판독 방향 분석](../research/results/rtm-autoresearch-1955-advantage-direction.json)에서 내부 후보는 선택을 바꿀 수 있는 범위에서 99.64%의 가중 비율로 기다리는 방향의 신호를 냈다. [평균을 뺀 후속 개발 실험](../research/results/rtm-autoresearch-1958-centered.json)에서도 앞당기는 비율이 4.21%에 그쳤고 내부 제거 대비 우위를 얻지 못했다. 이 비율은 각 시점에서 나온 신호의 부호이며 실제로 기다린 경로의 비율과 다르다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -269,6 +284,14 @@ check_result delivery_threshold_score 1937-threshold cda06b2a45109a4b33fd8c887cd
 check_result delivery_stopping_range 1938-stopping-range
 python research/evaluations/rtm_carry_delivery_advantage.py
 check_result delivery_advantage_score 1941-advantage b3ac0a396f63894c209519e23f4c2a8e771417d9734cbb04708c8b3a9a5867e0
+python research/evaluations/rtm_carry_delivery_timing_panel.py
+python research/evaluations/rtm_carry_delivery_timing_features.py 79f44b0d3d763d00c27cd9368d6233daea32133e0e75899e99e7faf175ebec37
+python research/evaluations/rtm_carry_delivery_timing_commitment.py
+check_result delivery_timing_trial 1953-timing-transfer
+check_result delivery_advantage_range 1954-advantage-range
+check_result delivery_advantage_direction 1955-advantage-direction
+python research/evaluations/rtm_carry_delivery_center.py
+check_result delivery_center_score 1958-centered 274da8dca7f81ae07c02e78aabf169735d722ad6dec4cf0476e17a8c784529db
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
