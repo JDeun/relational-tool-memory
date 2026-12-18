@@ -227,6 +227,25 @@ R2012 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_re
 
 두 후보의 학습과 예측은 `python research/evaluations/rtm_carry_delivery_reliability_retention.py "$MODEL"`로 재현한다.
 
+## 기록의 진위와 별개로 도구 오차를 직접 줄이면
+
+[잔차를 직접 학습한 실험](../research/results/rtm-autoresearch-2027-reliability-residual-trial.json)에서는 현재 예측이 얼마나 빗나갈지 배운 뒤 해당 기록이 맞는 경우와 틀린 경우의 두 예측 사이로 보정 결과를 제한했다. 같은 개발 이력 384개에서 측정했다. 아래 오차는 낮을수록 좋다.
+
+| 방식 | 도구 Brier |
+|---|---:|
+| Qwen 내부에서 두 쓰기의 상호작용을 판독 | .17102698 |
+| 관계 쓰기 제거 | .17104493 |
+| 직접 내적 | .17108129 |
+| 직접 신경망 | .17115564 |
+| 계열별 교차 검증을 한 직접 회귀 | .17103471 |
+| 출력 위치를 회전한 내부 대조 | .17102646 |
+
+내부 방식이 직접 내적과 직접 신경망을 앞섰다. 관계 쓰기 제거와 직접 회귀에 비해 평균 오차가 작았으나 두 차이 모두 95% 구간에 0이 포함됐다. 세 집합 중 둘째에서는 관계 쓰기를 끄는 편이 나았다. 현재까지 내부 계산의 고유한 이득을 확인하지 못했다.
+
+[여러 판단이 같은 방향일 때만 조정](../research/results/rtm-autoresearch-2028-reliability-coverage.json)하거나 [올리고 내리는 확률 폭을 같게 맞춘 경우](../research/results/rtm-autoresearch-2029-reliability-symmetric.json)도 조사했다. 두 경우 모두 둘째 집합에서 보정한 쪽의 오차가 컸다. 이 두 진단에서는 앞 절의 최초 판단과 재판단을 사용했다.
+
+회귀는 `python research/evaluations/rtm_carry_delivery_reliability_regression.py`, 내부 잔차 학습은 `python research/evaluations/rtm_carry_delivery_reliability_residual.py "$MODEL"`로 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -430,6 +449,9 @@ check_result delivery_reliability_retention_trial 2022-reliability-retention d84
 check_result delivery_reliability_reuse 2023-reliability-reuse 8cd6d54c7905ea9caf2552b8398871e9d3cc2363aef0fe8d86b88f12a5a3c663
 check_result delivery_reliability_router 2024-reliability-router 8cd6d54c7905ea9caf2552b8398871e9d3cc2363aef0fe8d86b88f12a5a3c663
 python research/evaluations/rtm_carry_delivery_reliability_regression.py
+check_result delivery_reliability_residual_trial 2027-reliability-residual-trial 3ee8c64c8c36ea4eaaf19aace9744b0a1e1fe9d30ea513977770ca66ef21b7b2 8cd6d54c7905ea9caf2552b8398871e9d3cc2363aef0fe8d86b88f12a5a3c663
+check_result delivery_reliability_coverage 2028-reliability-coverage 4b5ba9c6d763aa72e1d16e1b3d93d22b5186eceecaa61f651f13ba3a5599a10e
+check_result delivery_reliability_symmetric 2029-reliability-symmetric a6ca77091017dc77ace8e1df2b13b25567beee2752af6f9fb186c50b6f7687e9
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
