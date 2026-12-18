@@ -803,6 +803,10 @@ python "${s}_reply_score.py" "$trained"
 
 [정답까지 이용한 개발 이력의 상한](experience-trust-followup.md#r26082611-기존-후보를-섞을-때의-상한)에서 여섯 내부 후보의 예측을 어떤 고정 비율로 섞어도 두 일정 모두 지표별 최선의 대조를 함께 넘지 못했다. 원본 일치, 두 예측의 충돌, 확인 후 경과 시간에 따라 여덟 조합으로 나누어도 마찬가지였다. 확인 무시·전부 반영과 직접 계산 두 가지까지 추가하면 두 일정에 동시 개선 예가 있었다. 정답을 보고 고른 예여서 실제 성능을 나타내지 않는다.
 
+## 확인한 뒤 비중을 정할 때 내부 판독이 꼭 필요했을까
+
+[내부 후보를 빼고 다시 계산한 상한](experience-trust-followup.md#r26122615-내부-후보를-뺀-사후-비교)에서 같은 확인 시점과 대상을 유지하면 내부 후보 없이도 두 일정에서 전체와 복귀 오차를 함께 줄이는 예가 있었다. 원본 일치, 예측 충돌, 확인 후 경과 시간에 따라 조합을 바꿀 수 있을 때, 내부 여섯 후보를 더해 높일 수 있는 최적값의 차이는 경보 약 0.000000088, 넷째 약 0.000002207이었다. 두 최적값 모두 정답으로 계산했다. 학습된 정책의 효과나 다른 구조의 한계로 해석하지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1242,6 +1246,8 @@ check_result online_current_pool_separate_fit 2604-separate c5cbb80ea55f49998e4c
 check_result online_current_pool_separate_score 2607-separate fa3bd8126d3fe2e801b66d5f467b0bc534e1090ab82576b60c8fdbcce4cd8852
 python research/evaluations/rtm_carry_online_current_pool_hull_checks.py
 check_result online_current_pool_hull 2611-hull 0a2277003db8622fb4f9d6cb6828bd657cfb279263d0891bd1e9899102fa788c
+python research/evaluations/rtm_carry_online_current_pool_hull_ablation_checks.py
+check_result online_current_pool_hull_ablation 2615-hull_ablation 1eb1eed28022803c246ff24064a22da56db0df3a3b9c38c815a7d74380193ac8
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

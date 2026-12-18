@@ -123,7 +123,9 @@ def solve(grams, targets):
     }
 
 
-def diagnostics(pred, keys, ref, y):
+def diagnostics(pred, keys, ref, y, *, order=EXTENDED, sizes=None):
+    if sizes is None:
+        sizes = {"internal": len(INTERNAL), "extended": len(EXTENDED)}
     loss, masks = score.trial.review.previous.risks(np.stack(list(pred.values())))
     risk = dict(zip(pred, loss, strict=True))
     for k, r in risk.items():
@@ -135,12 +137,12 @@ def diagnostics(pred, keys, ref, y):
         controls[phase] = {k: float(risk[k][mask].mean()) for k in CONTROLS}
         weights.append(mask.reshape(384, 1, 64) * train.W[None, :, None] / mask.sum())
     targets = np.array([min(table.values()) for table in controls.values()])
-    err = np.stack([pred[k] - y for k in EXTENDED], axis=-1)
+    err = np.stack([pred[k] - y for k in order], axis=-1)
     results = {}
     for j, (key, groups) in enumerate(keys.items()):
         full = np.stack([gram(err, w, groups, 2**j) for w in weights])
-        for family, ks in (("internal", INTERNAL), ("extended", EXTENDED)):
-            n = len(ks)
+        for family, n in sizes.items():
+            assert 0 < n <= len(order)
             grams = full[:, :, :n, :n]
             r = solve(grams, targets)
             w = np.array(r["primal"]["w"])
@@ -164,13 +166,14 @@ def diagnostics(pred, keys, ref, y):
             if j:
                 old = list(keys)[j - 1]
                 assert r["upper"] >= results[family + "/" + old]["lower"] - 1e-12
-            if family == "extended":
-                assert r["upper"] >= results["internal/" + key]["lower"] - 1e-12
+            for tag, m in sizes.items():
+                if m < n and tag + "/" + key in results:
+                    assert r["upper"] >= results[tag + "/" + key]["lower"] - 1e-12
             results[family + "/" + key] = r
     return {"controls": controls, "targets": targets.tolist(), "rows": results}
 
 
-def report(replay, lock):
+def prepare(replay, lock):
     path = train.PATH.with_name("rtm-autoresearch-2607-separate.json")
     assert prev.stable.model.sha(path) == lock == REF
     ref = json.loads(path.read_text())
@@ -200,6 +203,11 @@ def report(replay, lock):
     y = score.trial.review.previous.score.prior.prev.source.direct.load()[3].reshape(
         384, 1, 64
     )
+    return forecasts, ref, y
+
+
+def report(replay, lock):
+    forecasts, ref, y = prepare(replay, lock)
     profiles = {}
     for name, (pred, keys, n) in forecasts.items():
         profiles[name] = diagnostics(pred, keys, ref["profiles"][name]["brier"], y)
