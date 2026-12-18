@@ -17122,3 +17122,28 @@ R3524의 판정과 관계없이 Qwen3.5-0.8B로 학습한 다섯 쌍의 쓰기 �
 원래 432개 점수를 복원한 최대 오차는 7.59×10⁻¹⁹ 미만이었다. 일반 문장 여섯 개의 전후 로짓은 같았다. 채점을 두 번 실행해 파일 일치를 확인했다. 세 시험과 다섯 순서를 합친 내부 판독 시간은 고정에서 최초 31.38초와 재판독 12.75초, 갱신에서 39.19초와 12.72초였다. 갱신한 직접 학습은 각각 0.027초와 0.007초였다. 행 수와 판독 횟수를 맞춰도 계산 비용은 다르다. 이 값은 모델 초기화와 도구 응답을 제외한 로컬 측정이다.
 
 R3525는 [내보내기 코드](../research/evaluations/rtm_carry_online_budget_port_export.py)로 총 38,772행을 [고유 입력 13,848행과 다섯 가중치 쌍](../research/results/rtm-autoresearch-3525-port-input.npz)으로 줄였다. 정답과 위치표는 로컬에 남겼다. [백본 비교 코드](../research/evaluations/rtm_carry_online_budget_port.py)는 같은 입력의 해시를 검사한다.
+
+### R3529–3540 백본 비교 채점 검산
+
+[채점 코드](../research/evaluations/rtm_carry_online_budget_port_score.py)의 `--check`는 Qwen3.5-0.8B의 원래 판독값을 고유 입력별로 모아 38,772개 위치에 다시 배정한다. R3524의 두 방식에서 총 864개 점수와 채택 판정이 재현됐다. 각 32개 이력의 모든 쌍을 직접 열거한 결과와 이력 하나를 제외한 재계산을 대조했다. 점수 차이와 재표집 입력 검산의 최대 오차는 7.73×10⁻¹⁹ 미만이었다. 이 검산에는 세 백본의 새 결과가 들어가지 않았다.
+
+저장소 루트에서 연구용 의존성을 설치한 환경으로 실행한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_budget_port_score.py --check
+```
+
+R3526–3528의 실행은 인터넷을 끈 GB10 CPU 컨테이너에서 백본별로 직렬 수행한다. 컨테이너당 CPU 네 개와 메모리 7 GiB를 할당하고 체크포인트는 읽기 전용으로 연다. `HF_DEACTIVATE_ASYNC_LOAD=1`로 두고 [파일 기반 로더](../research/evaluations/rtm_carry_online_budget_mmap.py)의 FP32 변환 결과를 비트 단위로 대조한다. 각 백본의 가중치 로딩은 한 번이며 판독 때 모든 학습 순서를 순회한다. 아래 예에서 체크포인트 폴더명은 각각 qwen-2b, olmo-1b, gemma-e2b다.
+
+```sh
+export HF_HUB_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 OMP_NUM_THREADS=4
+p=research/evaluations/rtm_carry_online_budget_port.py
+r=research/results/rtm-autoresearch
+for item in 'qwen-2b 2B 3526-port-2b' 'olmo-1b olmo-1b 3527-port-olmo' 'gemma-e2b gemma-e2b 3528-port-gemma'
+do
+  set -- $item
+  python "$p" "$CHECKPOINTS/$1" "$2" "$r-3525-port-input.npz" "$OUTPUT/rtm-autoresearch-$3.npz"
+done
+```
