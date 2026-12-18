@@ -14272,3 +14272,9 @@ R2699와 같은 원래 규칙과 임시 규칙의 결합 통계량을 구한다.
 주 비교는 네 내부 모델의 f, S, 같은 절차의 직접 결합, 관계 제거 대비 이득 및 S의 f 대비 이득이다. 두 환경과 두 일정에서 전체 및 출처 일치 규칙 복귀를 비교해 총 136개 단측 동시 95% 하한을 구한다. R2654 방식으로 환경별 네 계열 안에서 이력을 묶어 20,000회 재표집한다. 시드는 273901, 273902다. 빈 구간이나 분산 0은 판정 보류다. 각 방식의 f 대비 복귀 이득은 네 조건 모두의 동시 하한이 양수여야 재현으로 본다. 내부 고유 우위는 네 대조 모두에 대해 전체와 복귀의 모든 동시 하한이 양수이고 미확인 대비 다섯 보호 구간에 평균 손해가 없어야 한다. S가 두 조건 이상에서 f보다 복귀 평균 오차를 낮추고 내부 모델 중 하나 이상이 두 조건 이상에서 f보다 복귀 평균 오차를 낮추지만, 내부 고유 우위 기준은 통과하지 못할 것으로 예상한다. 각 비교의 평균 방향과 동시 판정을 구분한다.
 
 별도 보조 가설은 R2720에서 중립 초기값의 관계 제거 대비 경보 이득이 새 두 환경에서도 있는지다. Qwen 0.8B의 중립 후보와 중립 관계 제거·중립 직접 결합·기존 R2709 내부·공동 갱신 f를 같은 관측에서 비교한다. 두 환경과 두 일정, 전체와 복귀의 32개 비교에 별도 동시 하한을 쓴다. 경보의 두 환경에서 관계 제거보다 전체 평균 오차가 작지만 두 동시 하한이 모두 양수는 아닐 것으로 예상한다. 이 보조 분석으로 주 판정을 바꾸지 않는다.
+
+### R2721–2740 정답 수집 전 구현
+
+[정답 없는 관측](../research/evaluations/rtm_carry_online_current_boundary_domains.py), [규칙별 예측](../research/evaluations/rtm_carry_online_current_boundary_regimes.py), [예측 고정](../research/evaluations/rtm_carry_online_current_boundary_frozen.py), [파일 목록과 해시](../research/evaluations/rtm_carry_online_current_boundary_seal.py), [채점](../research/evaluations/rtm_carry_online_current_boundary_trial.py), [독립 검산](../research/evaluations/rtm_carry_online_current_boundary_audit.py)을 분리했다. 주 비교는 R2709 초기화로 고정한다. R2717 중립 초기화는 Qwen 0.8B 보조 비교에만 쓴다.
+
+첫 모의 검사에서 학습 배열을 잘못 참조했고 모의 입력에 비학습 대조가 누락돼 수정했다. 수정 후 [모의 검사](../research/evaluations/rtm_carry_online_current_boundary_trial_checks.py) 5건과 서비스 단위 검사 125건이 통과했다. 결과를 확인하기 전에 예측과 판정 파일 목록을 연구 브랜치에 올린다.
