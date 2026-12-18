@@ -1136,6 +1136,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 첫 후속 관측 전까지만 작은
 
 첫 단계에서 본 기록을 다시 채점하는 영향을 없애기 위해 학습 자료를 한 번 더 나눴다. 기존 다섯 시험에서 내부 판독을 추가한 조합은 이전 학습법보다 전체 네 조건 중 세 곳에서 개선됐지만, 작은 MLP 하나만 쓸 때보다 전체 네 곳에서 모두 오차가 컸다. 복귀에서는 세 곳이 나아졌다.
 
+## 작은 신경망과 겹치는 정보를 빼면 어떤 효과가 남을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/caad189a) · [신호별 잔여량과 결과](../research/results/rtm-autoresearch-3037-projection.json)
+
+작은 MLP의 신호로 선형 예측되는 부분을 빼니 내부 신호의 가중 제곱합은 약 23~25% 남았다. 그 차이를 학습해 MLP에 더하면 네 조건 모두에서 규칙 복귀 오차는 줄고 전체 오차는 커졌다. 복귀의 평균 개선이 다섯 시험에 일관되게 나타나지는 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1700,6 +1706,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_extra_checks.
 check_result online_current_pool_response_extra 3022-extra 51f209f6c3661562f05ab75cb49851acd1d8ee0ef19df464ad100c310591de35
 python research/evaluations/rtm_carry_online_current_pool_response_nested_checks.py
 check_result online_current_pool_response_nested 3030-nested 3b199f36b2a33911a21b9622c9e95f306f49f5729e8e3e0e6ec946bd56f6e56d
+python research/evaluations/rtm_carry_online_current_pool_response_projection_checks.py
+check_result online_current_pool_response_projection 3037-projection e03a6419b94fab2b8259b78ed0c7d19d76d328abc6b7f655eacc69445b399d33
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
