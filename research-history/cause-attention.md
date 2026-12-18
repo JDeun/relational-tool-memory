@@ -330,6 +330,14 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [이미 계산한 예측 사이의 최적 선택](../research/results/rtm-autoresearch-1835-selective.json)은 q, 조회 전, 조회 후 예측을 매번 정답을 보고 섞는 상한이다. 여섯 조건 중 다섯 곳에서 개선할 여지가 .0005 이상이었다. R1809의 변화 조건은 상한이 .000314여서 세 가지를 아무리 잘 골라도 전체 기준에 도달할 수 없다. 이 상한은 확인 위치와 학습 가중치를 고정한 경우에만 적용된다.
 
+### 확인 위치까지 매번 최적으로 고르면 충분할까
+
+[각 위치를 따로 확인한 예측](../research/results/rtm-autoresearch-1836-locations.npz)에서 어느 한 위치를 선택할 수 있게 해도 [R1809 변화의 사후 상한](../research/results/rtm-autoresearch-1837-locations.json)은 .000314에서 .000338로 올랐다. 정답과 잘못된 위치를 알고 비용 없이 확인해도 이 모델의 세 예측을 조합하는 범위에서 기준 .0005에는 못 미쳤다. [판독 시간](../research/results/rtm-autoresearch-1836-times.json)은 전체 141초였다.
+
+### 원인 가설마다 서로 다른 비중을 줄 수 있다면
+
+기존에는 현재 답의 영향만 조절했다. 이제 과거 경험이 뒷받침하는 가설에 따라 안정, 규칙 변화, 검사 오류, 복귀의 비중을 각각 조정한다. [가중치를 정답으로 고른 사후 계산](../research/results/rtm-autoresearch-1838-causes.json)에서 네 비중의 배수를 각각 0.5 또는 2로 제한해도 여섯 조건 모두 .0094 이상 개선할 수 있었다. 이 계산은 가설을 잘 고를 때의 가능성을 나타낸다. 어떤 가설을 지지할지 미리 알아내는 능력은 별도 학습으로 검증해야 한다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -474,6 +482,10 @@ python research/evaluations/rtm_trust_analog_learn_score.py bb144e94f5b8f2fb3126
 cmp "$work/1834-learn.json" research/results/rtm-autoresearch-1834-learn.json
 python research/evaluations/rtm_trust_analog_learn_bound.py > "$work/1835-selective.json"
 cmp "$work/1835-selective.json" research/results/rtm-autoresearch-1835-selective.json
+python research/evaluations/rtm_trust_analog_location_bound.py c4197b4e1c94fdbe107c22b8d82409fba362fdb1d3e8073701168401a4cc7408 > "$work/1837-locations.json"
+cmp "$work/1837-locations.json" research/results/rtm-autoresearch-1837-locations.json
+python research/evaluations/rtm_trust_analog_causes.py > "$work/1838-causes.json"
+cmp "$work/1838-causes.json" research/results/rtm-autoresearch-1838-causes.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -520,5 +532,6 @@ python research/evaluations/rtm_trust_analog_fit.py "$MODEL"
 python research/evaluations/rtm_trust_analog_residual.py "$MODEL"
 python research/evaluations/rtm_trust_analog_verify.py "$MODEL"
 python research/evaluations/rtm_trust_analog_learn_fit.py "$MODEL"
+python research/evaluations/rtm_trust_analog_locations.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
