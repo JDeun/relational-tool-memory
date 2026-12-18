@@ -1278,6 +1278,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 오류 확률을 기준으로 삼고 두 이력의 우선순위를 보정하도록 훈련했다. 다섯 시험의 36개 비교 중 35개에서 평균 이득이 양수였다. 동시 95% 하한이 양수인 경우는 없었다. 별도 자료의 네 조건에서는 직접 학습이 모두 내부 방식보다 앞섰다. 내부 보정이 오류 확률 기준을 바꾼 비율은 0.05~0.31%에 그쳤다.
 
+## 누구와 짝을 이루는지에 따라 우위가 달라지나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7c58fabb) · [결과](../research/results/rtm-autoresearch-3218-second-exhaustive.json)
+
+각 이력을 같은 묶음의 다른 31개와 모두 짝지었다. 오류 확률 기준에서 내부 보정이 바꾼 배정은 0.23~0.29%였다. 다섯 시험에서 36개 중 34개 비교의 평균은 내부가 앞섰지만 근사 동시 하한이 양수인 것은 통상 경보의 무작위 대조 하나였다. 별도 자료에서는 직접 학습과 MLP가 각각 네 곳 모두 앞섰다. 새로운 이력을 확보한 시험은 아니다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1903,6 +1909,9 @@ python research/evaluations/rtm_carry_online_current_second_allocation_checks.py
 # python research/evaluations/rtm_carry_online_current_second_compete.py "$QWEN_08"
 check_result online_current_second_competition 3210-second-competition 09b2e9e6623d525538f6524c630ed98ab07b7f1e8b8bba09062f6862fb329211
 python research/evaluations/rtm_carry_online_current_second_competition_checks.py
+python research/evaluations/rtm_carry_online_current_second_loss.py
+check_result online_current_second_exhaustive 3218-second-exhaustive 26f1b3da040a524f5513425be39a5117ec81700e3841dd8da0d2dcad7010150d
+python research/evaluations/rtm_carry_online_current_second_exhaustive_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
