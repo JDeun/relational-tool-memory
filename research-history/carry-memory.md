@@ -359,6 +359,10 @@ R2158 생성 후 판독을 별도로 재현하려면 빈 출력 경로에서 `py
 
 [같은 오류 확률에서 출발한 후보](experience-trust-followup.md#r2163-오류-확률을-기준으로-바꾼-결과)는 이전 내부 선택과 관계 제거보다 비용 포함 오차가 작았다. 같은 기준에서 출발한 작은 신경망과는 차이가 불확실했다. 판독 재현은 별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_anchor_fit.py "$QWEN_08" 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21`으로 한다.
 
+## 확인 횟수를 맞춰도 내부 선택이 앞설까
+
+[같은 개발 이력에서 검증 요청률을 맞춘 비교](experience-trust-followup.md#r2181-요청률을-맞춘-단일-문턱과의-비교)에서 오류 확률의 문턱만 바꾼 대조의 평균 오차가 내부 선택보다 조금 작았다. 95% 구간은 0을 포함했다. 평균 확인 횟수를 맞추기 위해 관측 자료를 쓴 사후 비교다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -645,6 +649,9 @@ check_result online_current_conditional_score 2160-conditional 86c1d5432c4f637b4
 check_result online_current_anchor_gap 2161-gap 86c1d5432c4f637b4b7d39ba19df3d77f746cff8c88b5aa8b076e4dace9e6621
 python research/evaluations/rtm_carry_online_current_anchor_delayed.py f70cbdb18a0fb35da3777d87616ef9c79403e82a82003641954d4017e04464ff
 check_result online_current_anchor_score 2163-anchor 191e13f8a9c872f3a6859cf48cc88ce925152c2db6ab7a36458a2ee0ed7a19de
+check_result online_current_threshold 2179-threshold 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21
+python research/evaluations/rtm_carry_online_current_threshold_delayed.py ee9cc65b026863595b1792b034ab853cce7f143752a7b6628d6ea241e37dd2c5
+check_result online_current_threshold_score 2181-matched ecbab070cbac92005986de5ec8b70e8a0b2381bda62031b541147e835d3c1247
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
