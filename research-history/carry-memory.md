@@ -402,6 +402,8 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 별도 경로에 2B 판독을 생성하려면 R2192와 R2193을 두고 `python research/evaluations/rtm_carry_online_current_postcheck_large.py "$QWEN_2B" "$work/r2196-new.npz"`를 실행한다. 판독 파일에는 측정 시간도 담긴다.
 
+[현재까지의 관측에서 추정한 복귀 가능성으로 강도를 바꾼 네 가지 직접 계산](experience-trust-followup.md#r22042205-복귀-가능성으로만-조절한-결과)도 개발 표본에서 확인 효과를 유지하는 방식보다 전체 평균은 좋았지만, 규칙 복귀 평균은 나빴다. 네 방식 모두 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -707,6 +709,8 @@ check_result online_current_postcheck_score 2195-postcheck 10b190dabaefcc40bff03
 check_result online_current_postcheck_large_score 2197-transfer 3aad58251aebd0179b83ec8252e0919ffc55637f35d598b26f0cd5e03031d081
 python research/evaluations/rtm_carry_online_current_scalar.py
 check_result online_current_scalar_score 2201-scalar 3f2f8c47c3feef10948a72163c59d1d0c16f2e36e1105fa46c92dfb19e3a442d
+python research/evaluations/rtm_carry_online_current_recovery_gate.py
+check_result online_current_recovery_gate_score 2205-gate e83c2620b2fa674376a40d8ef9adf40a9c91824a6d1694af98e1ac727e4322c4
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
