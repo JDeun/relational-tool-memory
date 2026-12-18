@@ -416,6 +416,12 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 학습은 별도 출력 경로가 비어 있는 복제본에서 `python research/evaluations/rtm_carry_online_current_matched_age.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 실행한다.
 
+## 강화와 약화 강도를 따로 정하면
+
+[훈련에서 두 크기를 따로 최적화](experience-trust-followup.md#r2223-두-폭을-학습한-개발-결과)한 여섯 후보 모두 강화 신호에서는 확인 효과를 두 배로 키우고 약화 신호에서는 변화 없이 유지했다. 시간 정렬 내부의 개발 전체 오차는 연속 보정보다 줄었지만 규칙 복귀 오차가 늘어 채택하지 않았다. [훈련 이력 재표집](experience-trust-followup.md#r2226-약화-폭의-훈련-이력-재표집-결과)에서는 시간 정렬 내부의 약화 폭이 양수가 되는 경우가 26.39%였다. 이 비율은 판독 가중치를 고정한 상태에서 이력 구성에 따른 민감도를 나타낸다.
+
+별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_asymmetric.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 훈련 판독과 강도를 계산한다. 판독 시간도 저장하므로 아래 해시는 보관한 파일에 해당한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -728,6 +734,10 @@ check_result online_current_elapsed_score 2212-elapsed a0eb6871c686a05f510f81592
 check_result online_current_matched_age_score 2216-age abc1e3508c43b14e5f042fe49a2a9a7d415f92097e7b0bdc75f72c170cd7fbe1
 python research/evaluations/rtm_carry_online_current_direction.py abc1e3508c43b14e5f042fe49a2a9a7d415f92097e7b0bdc75f72c170cd7fbe1
 check_result online_current_direction_score 2219-direction e1965f24ba9973c8f75812ec46c0353ebe6fc91301343fa24663c531e55230f5
+python research/evaluations/rtm_carry_online_current_asymmetric_freeze.py b0845fab814e05182dcb65a3297c5f1a144e29726723f14185b09036f8bf9037
+check_result online_current_asymmetric_score 2223-asymmetric 754cd2c984187ff614e7f04acb729fe56ae84fe36660f6ad60cf07941ef682e8
+python research/evaluations/rtm_carry_online_current_weakening.py b0845fab814e05182dcb65a3297c5f1a144e29726723f14185b09036f8bf9037
+check_result online_current_weakening_score 2226-weakening 498517697191a8b6ab3915626655f9e595ee1d17f650eeadba9d1a34bbf2767a
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

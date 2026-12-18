@@ -1,0 +1,94 @@
+{
+  "draws": 20000,
+  "predictionMatched": false,
+  "rows": {
+    "alignedDirect": {
+      "curvature": 0.132402166180537,
+      "empty": 0,
+      "leaveMax": 0.0,
+      "minRemoved": 2,
+      "positive": 0.1704,
+      "positiveLeave": 0,
+      "quantiles": [
+        0.0,
+        0.0,
+        0.713890751623947
+      ],
+      "slope": -0.18940268473288924
+    },
+    "alignedInternal": {
+      "curvature": 0.1272111729292234,
+      "empty": 0,
+      "leaveMax": 0.0,
+      "minRemoved": 2,
+      "positive": 0.2639,
+      "positiveLeave": 0,
+      "quantiles": [
+        0.0,
+        0.0,
+        0.890689083537342
+      ],
+      "slope": -0.11505472105301387
+    },
+    "alignedMLP": {
+      "curvature": 0.12664246663426196,
+      "empty": 0,
+      "leaveMax": 0.0,
+      "minRemoved": 2,
+      "positive": 0.21025,
+      "positiveLeave": 0,
+      "quantiles": [
+        0.0,
+        0.0,
+        0.8554399803719129
+      ],
+      "slope": -0.1668622276700007
+    },
+    "arrivalDirect": {
+      "curvature": 0.08438245236507616,
+      "empty": 0,
+      "leaveMax": 0.0,
+      "minRemoved": 2,
+      "positive": 0.18975,
+      "positiveLeave": 0,
+      "quantiles": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "slope": -0.1839929374473418
+    },
+    "arrivalInternal": {
+      "curvature": 0.078948466681337,
+      "empty": 0,
+      "leaveMax": 0.0,
+      "minRemoved": 2,
+      "positive": 0.1794,
+      "positiveLeave": 0,
+      "quantiles": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "slope": -0.1900829509544047
+    },
+    "arrivalMLP": {
+      "curvature": 0.09447175369490357,
+      "empty": 0,
+      "leaveMax": 0.1855279176948642,
+      "minRemoved": 1,
+      "positive": 0.3643,
+      "positiveLeave": 1,
+      "quantiles": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "slope": -0.07408385708207439
+    }
+  },
+  "run": 2226,
+  "seed": 222601,
+  "source": "498517697191a8b6ab3915626655f9e595ee1d17f650eeadba9d1a34bbf2767a",
+  "training": "b0845fab814e05182dcb65a3297c5f1a144e29726723f14185b09036f8bf9037"
+}
