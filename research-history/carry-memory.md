@@ -1421,6 +1421,12 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 어떤 대조에도 통계적 우위를 확인하지 못했다. 세 구성의 144개 차이 중 단측 동시 95% 하한이 양수인 차이는 0개였다. 이는 효과가 0이라는 증명이 아니다. 같은 이력에서 여러 일정과 대조를 반복한 자료이므로 이력 단위로 불확실성을 계산했다.
 
+## 손해에 벌점을 더 주면 정확한 새 정보도 무시할까
+
+새 증거로 예측이 50%에서 60%로 바뀌고 실제 확률도 60%라고 가정하자. 평균 제곱 오차를 최소화하려면 60%를 써야 한다. 하지만 결과가 빗나간 요청에서 늘어난 오차를 두 배로 세면 50%를 고수하는 쪽이 최적이다.
+
+[수식과 두 시험의 예측값으로 검산한 R3408](../research/results/rtm-autoresearch-3408-veto.json)에서 두 번째 예측이 실제 확률이라고 가정하면, 답 도착 후 예측이 바뀐 요청의 가중 비중 98.84%에서 아예 반영하지 않는 것이 벌점 기준의 최적해였다. 이 요청들은 추가 정보로 얻을 수 있는 기대 오차 감소량의 30.88%를 차지했다. 실제 확률을 알아낸 결과가 아니다. 벌점 자체가 작은 교정을 거부하도록 유도할 수 있다는 뜻이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2127,6 +2133,7 @@ check_result online_budget_downside_score 3392-downside-score
 python research/evaluations/rtm_carry_online_budget_downside_checks.py
 check_result online_budget_rate 3392-rates
 check_result online_budget_joint 3400-joint
+check_result online_budget_veto 3408-veto
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
