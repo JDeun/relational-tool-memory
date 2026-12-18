@@ -16302,3 +16302,24 @@ R3210의 고정 쌍과 두 일정에서 전달 오류가 없는 첫 경로만 �
 첫 원본은 기존 Qwen 0.8B 경보 또는 넷째 시점에서 오류 확률이 최대인 기록이다. 여섯째 관측에서 R3226과 같이 최근 기록을 추가 확인할지 결정한다. 두 이력에 기회 하나, 응답까지 두 요청, 전달 오류 분포는 기존과 같고 새 전달 경로 시드는 323601이다. 주 후보는 R3207 가중치와 배율 16, 한도 0.08이다. 대조는 무작위, 오류 확률, 분산 감소, 첫 답 없이 분산 감소, 같은 한도의 직접 학습·별도 쌍선형·MLP·내부 선형 근사, R3218의 원래 내부 판독이다. 관계 경로를 끈 결과는 오류 확률과 같아야 한다. 기존 정보와 개입 예산은 같게 하고 조건부 호출 비율을 남긴다. 계산량 차이는 별도로 해석한다.
 
 R3218처럼 32개 이력 안에서 가능한 상대를 평균한다. 두 환경과 두 일정에서 전체 Brier의 대조별 36개 차이에 대해 잭나이프 의사값을 묶음 안에서 20,000회 재표집한다. 시드 324601, 324602로 단측 동시 95% 하한을 구한다. 모든 하한 양수, 한 번 확인 대비 각 20개 보호 구간의 평균 손해 없음, 조건부 판독과 전체 판독의 선택 일치, 일반 문장 여섯 개의 로짓 보존이 필요하다. 자료가 비거나 검증에 실패하면 통과로 처리하지 않는다. 가중 판독 비율은 각 전체 10% 미만이고, 무작위보다 적어도 세 전체 평균이 개선되지만 오류 확률 및 직접 학습을 함께 네 곳 모두 앞서지 못하며 통과하지 못할 것으로 예상한다.
+
+### R3227–3243 독립 시험 구현 및 정답 없는 사전 검산
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/32080974) · [새 도구 집합](../research/evaluations/rtm_carry_online_current_second_domains.py) · [과거 식별자 대조](../research/evaluations/rtm_carry_online_current_second_fresh.py) · [입력](../research/evaluations/rtm_carry_online_current_second_inputs.py) · [예측](../research/evaluations/rtm_carry_online_current_second_prospective.py) · [이전 자료 재현](../research/evaluations/rtm_carry_online_current_second_prospective_replay.py) · [고정 내역](../research/evaluations/rtm_carry_online_current_second_seal.py) · [채점](../research/evaluations/rtm_carry_online_current_second_trial.py) · [검산](../research/evaluations/rtm_carry_online_current_second_trial_checks.py)
+
+첫 수집 시도는 로컬 HTTP 서버가 포트를 열지 못해 응답 저장 전에 중단됐다. 로컬 시험용 포트를 열 수 있는 환경에서 동일한 집합 번호로 수집을 시작했다. 평가 대상의 정답을 수집하는 명령은 별도 단계다.
+
+새 코드에 R3086의 관측만 넣고 Qwen 0.8B부터 다시 계산했다. 경보 시점과 원본 선택, 한 번 확인한 예측, 두 원본 확인의 후보별 예측을 모두 재현했다. 모든 이력 쌍과 전달 경로에서 R3226과 배정이 일치했다. 새 단일 시험 채점기로 기존 R3086의 240개 평균, 36개 차이, 4개 판독 비율도 재현했다. 신규 결과에 관한 증거는 포함되지 않는다.
+
+첫 수집에는 비어 있는 작업 폴더를 쓴다. 로컬 HTTP·MCP 서비스의 관측과 비대상 응답 수집, 예측, 고정 단계를 아래 순서로 실행할 수 있다. 병렬 수집 시에는 관측이 끝나는 집합마다 입력 복원을 시작할 수 있다. 이미 보존된 관측을 사용할 때는 새 요청을 보낼 필요가 없다.
+
+```sh
+r=research/evaluations/rtm_carry_online_current_second
+folder=$(mktemp -d)
+python ${r}_domains.py --folder "$folder"
+python ${r}_fresh.py --folder "$folder"
+python ${r}_inputs.py --folder "$folder"
+python ${r}_prospective.py "$QWEN_08"
+python ${r}_trial_checks.py
+python ${r}_seal.py
+```
