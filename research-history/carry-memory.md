@@ -258,6 +258,12 @@ R2012 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_re
 
 내부 후보와 변화량 제거는 `python research/evaluations/rtm_carry_delivery_reliability_drift.py "$MODEL"`로 재현한다.
 
+## 내부 판독의 직접 모사와 독립 시험
+
+도구 정답을 받기 전에 [예측과 채점 기준](../research/results/rtm-autoresearch-2046-commitment.json)을 고정했다. [새 요청 16,384건의 결과](../research/results/rtm-autoresearch-2048-surrogate-transfer.json)에서 계수 64개로 Qwen의 훈련 판독을 모사한 식과 원래 판독의 Brier 차이는 통상 시기 +.00000278, 변화 시점을 옮기면 −.00000486이었다. 양수면 내부 판독이 우세하다. 두 95% 구간 모두 ±.00005 안에 들었다. 평균 절대 예측 차이는 내부 보정 크기의 9.20%, 9.43%였다. 두 연속 응답을 손상시킨 추가 시험에서는 통상 시기에 이 비율이 10.014%여서 10% 미만 기준에 미달했다. [시기별 수치와 변화량 후보의 실패](experience-trust-followup.md#r20472048-새-요청에서-내부-판독과-직접-모사-비교)
+
+기존 관측에서 판독을 새로 계산하려면 같은 0.8B 모델로 `python research/evaluations/rtm_carry_delivery_surrogate_frozen.py "$MODEL" 2968955482ce4e8e9cbffb4c41c567ae6a3a3781ee06c97258b8b6b8200dd39f`를 사용한다. 아래 재채점은 저장된 예측과 서명된 응답을 읽는다. 최초 수집에만 사용한 `--acquire`는 재채점에 필요하지 않다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -467,6 +473,10 @@ check_result delivery_reliability_symmetric 2029-reliability-symmetric a6ca77091
 check_result delivery_reliability_collapse_trial 2031-reliability-collapse-trial 8e048b42a39f8f895b1ee8529ff23c6690587264611fc3b82eb248b0358d6112
 python research/evaluations/rtm_carry_delivery_reliability_drift.py --ridge
 check_result delivery_reliability_drift_trial 2034-reliability-drift-trial 699b8a2a709ecc3a1a5ac1e3dd255a4747a354177de4af06b72c15aaedba95d1
+python research/evaluations/rtm_carry_delivery_surrogate_panel.py
+python research/evaluations/rtm_carry_delivery_surrogate_features.py d0ff3f2ec68c6a1668f16cf3c813114f6b2462f1b14fd07709909ba0edbc8e99
+test "$(python research/evaluations/rtm_carry_delivery_surrogate_commitment.py)" = "6d8e6d877fb0c1943f589ca02fe1be4594922c6bfef6bb00730e422a2ec971c4"
+check_result delivery_surrogate_trial 2048-surrogate-transfer
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
