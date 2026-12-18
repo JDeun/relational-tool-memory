@@ -14,13 +14,13 @@ PATH = fit.PATH.with_name("rtm-autoresearch-2153-decisions.npz")
 DELAY = "ca41e1ebee0cc4ed060e40172c99c5251c5497922d5450c458cf161bf8648891"
 
 
-def validate(lock):
-    assert model.sha(fit.PATH) == lock
-    with np.load(fit.PATH) as f, np.load(fit.WEIGHTS) as w:
-        assert str(f["weights"]) == model.sha(fit.WEIGHTS)
+def validate(lock, *, output=fit.PATH, weights_path=fit.WEIGHTS, loader=fit.load):
+    assert model.sha(output) == lock
+    with np.load(output) as f, np.load(weights_path) as w:
+        assert str(f["weights"]) == model.sha(weights_path)
         assert tuple(f["names"]) == fit.NAMES and tuple(w["names"]) == fit.FIT
         assert str(f["source"]) == str(w["source"])
-        _, x, _, cut = fit.load(str(w["source"]))
+        _, x, _, cut = loader(str(w["source"]))
         assert float(w["cut"]) == cut and float(w["scale"]) > 0
         assert str(w["prompt"]) == model.net.base.PROMPT
         np.testing.assert_array_equal(w["ids"], model.net.base.IDS)

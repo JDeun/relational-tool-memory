@@ -60,8 +60,7 @@ def decisions():
         }
 
 
-def prepare():
-    data = decisions()
+def replay(data, source):
     assert model.sha(old.PATH) == inputs.timeline.SOURCE
     assert model.sha(mix.PATH) == old.LOCK and model.sha(mix.tree.PATH) == mix.LOCK
     with np.load(old.PATH) as f, np.load(mix.PATH) as g, np.load(mix.tree.PATH) as h:
@@ -73,7 +72,7 @@ def prepare():
         tree, offsets = h["tree"], h["offsets"]
         main, prior = g["predictions"][-1], mix.priors()[-1]
         np.testing.assert_array_equal(offsets, g["offsets"])
-    pred = np.empty((2, len(run.NAMES), 384, 9, 64))
+    pred = np.empty((2, len(data["choices"]), 384, 9, 64))
     errors = []
     for i, (args, slots, bits) in enumerate(inputs.timeline.held_rows(saved)):
         spec = tree, main, offsets[i], args[3], original[i]
@@ -102,7 +101,11 @@ def prepare():
                 inputs.twin.prior.prefix.audit(q, data["steps"], data["flips"])[1]
                 < 1e-10
             )
-    return {"source": np.array(DECISIONS), "forecast": pred, "errors": np.array(errors)}
+    return {"source": np.array(source), "forecast": pred, "errors": np.array(errors)}
+
+
+def prepare():
+    return replay(decisions(), DECISIONS)
 
 
 if __name__ == "__main__":

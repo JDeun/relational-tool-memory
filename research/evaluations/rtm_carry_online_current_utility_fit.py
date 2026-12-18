@@ -72,7 +72,7 @@ def fit(reader, x, r, cut, k):
 
 
 @torch.no_grad()
-def predict(reader, x, w, times, cut):
+def predict(reader, x, w, times, cut, weights_path=WEIGHTS):
     rows = x.reshape(-1, 2, 8)
     probe = rows[torch.linspace(0, len(rows) - 1, 16).long()]
     checks = model.audit(reader, probe, torch.from_numpy(w["internal"]))
@@ -95,7 +95,7 @@ def predict(reader, x, w, times, cut):
         np.testing.assert_array_equal(choices[-1], f["choices"][3])
     return {
         "source": w["source"],
-        "weights": np.array(model.sha(WEIGHTS)),
+        "weights": np.array(model.sha(weights_path)),
         "names": np.array(NAMES),
         "checks": checks,
         "scores": raw.numpy(),
@@ -103,8 +103,8 @@ def predict(reader, x, w, times, cut):
     }
 
 
-def main(path, lock):
-    x, test, reward, cut = load(lock)
+def main(path, lock, *, loader=load, weights_path=WEIGHTS, output=PATH, timing=TIME):
+    x, test, reward, cut = loader(lock)
     start = perf_counter()
     reader = model.net.Reader(path)
     before = reader.base.net.ordinary()
@@ -123,15 +123,15 @@ def main(path, lock):
         weights[k], weights[k + "_loss"] = fit(reader, x, reward, cut, k)
         times["train"][k] = perf_counter() - start
         print("train", k, times["train"][k], flush=True)
-    model.save(WEIGHTS, weights)
-    doc = predict(reader, test, weights, times, cut)
+    model.save(weights_path, weights)
+    doc = predict(reader, test, weights, times, cut, weights_path)
     assert before.shape == (6, 248320) and torch.equal(
         before, reader.base.net.ordinary()
     )
     doc["ordinary"] = np.array([6, 0])
-    model.save(PATH, doc)
-    if not TIME.exists():
-        with TIME.open("x") as f:
+    model.save(output, doc)
+    if not timing.exists():
+        with timing.open("x") as f:
             print(json.dumps(times, sort_keys=True, indent=2, allow_nan=False), file=f)
 
 
