@@ -1224,6 +1224,12 @@ R3086 자료에서 기존 예측과 확인 미반영 예측을 섞는 비율을 
 
 R3086 자료에서 네 모델 모두 변화 시점을 옮긴 두 조건에서는 전체 오차가 줄었고, 통상 시점의 두 조건에서는 늘었다. 기준은 같은 MLP6 예측에서 출발해 후속 관측 뒤에 추가 조정을 하지 않는 경우다. 내부 판독이 자기 수식 근사보다 나았던 조건은 19/32, 계수를 고정하고 해당 판독만 제거한 경우보다 나았던 조건은 15/32였다. 판독을 유지하는 방법의 일관된 우위를 확인하지 못했다.
 
+## 변화 시점이 달라질 때의 이득은 다른 시험에서도 반복됐을까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/22626e2d) · [시험별 재학습과 결과](../research/results/rtm-autoresearch-3146-retain-folds.json)
+
+이전 다섯 시험에서 한 시험씩 제외하고 다시 학습했다. R3140에서 나타난 통상 두 조건의 손해와 시점 이동 두 조건의 이득이 함께 반복된 경우는 모델과 시험 20개 조합 중 한 번이었다. 다섯 시험을 합치면 네 모델 모두 네 조건의 전체 오차가 커졌다. 같은 모델의 수식 근사와 관계 판독을 제거한 대조를 함께 앞선 조건은 10/32였다. 이 조정은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1820,6 +1826,8 @@ python research/evaluations/rtm_carry_online_current_increment_robust_checks.py
 python research/evaluations/rtm_carry_online_current_increment_retain_checks.py
 check_result online_current_increment_retain 3137-retain 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87
 check_result online_current_increment_retain_score 3140-retain-score 982597cab8b0a26ddade62369017df89a6de3f3af64d1c3995085133b18e8aea 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+check_result online_current_increment_retain_folds 3146-retain-folds 342e1f478cfba96be92c554a065528c1c677bdee135779c5867a8998f1ee9262
+python research/evaluations/rtm_carry_online_current_increment_retain_folds_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
