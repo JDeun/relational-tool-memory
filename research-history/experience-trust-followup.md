@@ -14553,3 +14553,17 @@ R2760보다 두 일정 모두 전체 평균 오차가 낮고 규칙 복귀 오�
 기록은 지우지 않는다. 확인 결과가 다른 기록과 현재 예측에 미친 변화 전체를 이번 요청에서 보류할 수 있게 한다. 새 관측으로 복귀 가능성이 사라지면 확인 결과를 다시 반영한다. G의 확인 후 확률 z가 0일 때는 공동 갱신 f, 그 외에는 f+λ(b−f)를 사용한다. b는 원본 확인을 사용하지 않은 예측이다. λ는 0.5+0.25 log(z/(1−z))+s를 0과 1 사이로 제한한 값으로 한다. z=1이면 λ=1이다. s는 R2793과 같은 20개 공통 특징의 선형 판독과 내부 상호작용의 합이다. 학습할 때 작은 z에서도 기울기를 받도록 초기 s의 절편은 1, 나머지 공통 계수는 0으로 두고 기울기는 실제 제한 함수의 것을 사용한다. z가 정확히 0인 경우에는 항상 f로 고정한다. 확인 지연 동안에는 f=b다.
 
 R2793 재시도와 같은 두 쓰기, 시드 248701, 기준 입력 여덟 개, 훈련 128개 이력 두 순회, 학습률과 손실을 사용한다. 공통 판독 학습 뒤 고정하며 각 대조와 같은 입력을 준다. 개발 이력 384개, 경보와 넷째 일정에서 직접 결합, 쌍선형, MLP 6과 64, 관계 제거, 절편만 학습, z로 보류, G가 가능하면 무조건 보류, f, b, R2796, R2760과 비교한다. 전체와 출처 일치 규칙 복귀에 대해 48개 단측 동시 95% 하한이 모두 양수이고 두 일정의 미확인 대비 다섯 보호 조건에서 평균 손해가 없어야 독립 시험 후보로 삼는다. 같은 관측 접두와 일반 입력 회귀, 두 쓰기 변화, 보류와 재반영 빈도도 확인한다. R2796보다 경보 복귀 오차를 줄이지만 두 일정 모두에서 공동 갱신의 전체 평균 오차를 줄이지는 못할 것으로 예상한다.
+
+### R2801–2807 구현과 재사용 집계 방식
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/bfd417da) · [학습](../research/evaluations/rtm_carry_online_current_pool_withhold_fit.py) · [판독과 가중치](../research/results/rtm-autoresearch-2804-withhold.npz) · [시간](../research/results/rtm-autoresearch-2804-withhold.json) · [검사](../research/evaluations/rtm_carry_online_current_pool_withhold_checks.py) · [채점](../research/evaluations/rtm_carry_online_current_pool_withhold_score.py)
+
+원본이 도착했고 확인 전후 예측 차이가 10⁻¹²를 넘는 요청에서만 보류 및 재사용을 집계한다. λ=1은 확인 결과를 전부 보류하는 경우다. 그 뒤 같은 이력과 오류 경로의 유효한 요청에서 λ가 1 미만이면 다시 일부 이상 사용했고, 0이면 다시 전부 사용했다. 경로 하나에서 여러 차례 재개해도 한 번만 센다. 원본이 그대로 전달되는 경로 가중치는 1/2, 한 관측이 바뀌는 여덟 경로의 가중치는 각각 1/16이다. 경로 수를 더할 때도 같은 가중치를 사용하므로 합계는 정수가 아닐 수 있다. 새 원본을 더 요청하거나 기록을 삭제하지 않는다.
+
+재학습은 저장소 루트에서 기존 연구 환경과 Qwen3.5-0.8B 가중치 디렉터리를 사용한다. 출력 덮어쓰기를 막으므로 재학습할 때는 해당 출력 파일이 없는 별도 복사본을 쓴다. 저장 결과의 재채점은 [재현 절차](carry-memory.md#저장한-자료로-재현)를 따른다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_pool_withhold_fit.py "$QWEN35_08B"
+```
