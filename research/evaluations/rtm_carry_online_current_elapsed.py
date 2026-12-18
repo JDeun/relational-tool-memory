@@ -47,7 +47,9 @@ def prepare(path, lock):
     doc = trial.data.load(previous.controls.gate.scalar.LOCK)
     pairs = trial.pairs(doc["test_x"], doc["test_use"])
     b = time_only(pairs)
-    reader = model.net.Reader(path)
+    # The frozen reader uses input gradients for initialization.
+    with torch.enable_grad():
+        reader = model.net.Reader(path)
     before = reader.base.net.ordinary()
     idx = torch.linspace(0, len(b) - 1, 32).long()
     values = []
