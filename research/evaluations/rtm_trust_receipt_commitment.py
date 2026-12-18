@@ -39,6 +39,8 @@ def paths():
         "commitment",
         "holdout_trial",
         "holdout_trial_checks",
+        "ceiling",
+        "ceiling_checks",
     )
     files = [p for p in prior.paths() if p.suffix == ".py"]
     files.extend(here / ("rtm_trust_receipt_" + m + ".py") for m in modules)
@@ -92,14 +94,16 @@ def verify(f, doc, steps, z, q):
 
 def load(create=False):
     doc, steps, z, q = frozen.inputs()
-    prior_ids = panel.history()
-    assert (
-        len(prior_ids) == doc["priorCount"]
-        and panel.digest(sorted(prior_ids)) == doc["prior"]
-    )
-    assert all(
-        prior_ids.isdisjoint(panel.prev.panel.attempts(t)) for t in doc["entries"]
-    )
+    if create:
+        # At replay, file hashes bind the archive and prior digest validated at creation.
+        prior_ids = panel.history()
+        assert (
+            len(prior_ids) == doc["priorCount"]
+            and panel.digest(sorted(prior_ids)) == doc["prior"]
+        )
+        assert all(
+            prior_ids.isdisjoint(panel.prev.panel.attempts(t)) for t in doc["entries"]
+        )
     with np.load(frozen.PATH, allow_pickle=False) as f:
         p, extra = verify(f, doc, steps, z, q)
     record = {
@@ -108,7 +112,7 @@ def load(create=False):
         "attempts": doc["ids"],
         "archive": panel.digest(doc),
         "prior": doc["prior"],
-        "priorCount": len(prior_ids),
+        "priorCount": doc["priorCount"],
         "primary": "internal",
         "rates": list(score.tool.RATES),
         "primaryRate": 0.1,

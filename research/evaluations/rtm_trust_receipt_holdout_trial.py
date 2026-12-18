@@ -147,11 +147,15 @@ def report(items, key, steps, p, extra):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--acquire", metavar="COMMITMENT")
+    parser.add_argument("--cohort", type=int, choices=panel.VERSIONS, action="append")
     args = parser.parse_args()
+    if args.cohort:
+        assert args.acquire and len(set(args.cohort)) == len(args.cohort)
     torch.set_num_threads(1)
     data = seal.load()
     if args.acquire:
         assert args.acquire == data[1]
-        acquire(*data[:2])
+        versions = set(args.cohort or panel.VERSIONS)
+        acquire([item for item in data[0] if item["version"] in versions], data[1])
     else:
         print(json.dumps(report(*data), sort_keys=True, indent=2, allow_nan=False))
