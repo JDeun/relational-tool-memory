@@ -295,6 +295,14 @@ python research/evaluations/rtm_carry_transfer_prospective.py 29c12d135848a211a9
 python research/evaluations/rtm_carry_transfer_prospective_large.py "$QWEN_2B" "$work/large.npz" 29c12d135848a211a9767d44b026583d55c23a41da99ca798d91ee63d8f7c920
 ```
 
+## 예전 규칙으로 돌아왔다는 판단을 누적하면
+
+[복원과 초기화](experience-trust-followup.md#r20852086-실제-도구-예측에서-복원과-초기화의-차이) · [두 쓰기를 학습한 0.8B](experience-trust-followup.md#r2091-내부-복귀-판단-누적의-개발-결과) · [확인 순번만 쓴 대조](experience-trust-followup.md#r2097-순번별-평균-대조가-내부-누적을-앞선-개발-결과) · [모델 크기와 배율 비교](../research/results/rtm-autoresearch-2094-scale.json).
+
+과거 규칙을 기록해 둔 뒤 회복했다는 가설에 다시 연결할지, 회복하면 공통 사전분포로 초기화할지 비교했다. 같은 384개 이력과 8회 확인으로 계산했다. 어느 쪽에도 실제 회복 시점을 알려 주지 않았다. 원래 규칙을 기억한 직접 계산이 초기화보다 전체 오차가 작았다. 규칙이 아직 바뀐 상태에서 원래 규칙으로 일찍 돌아가면 손해였다.
+
+다음으로 Qwen 내부에서 각 확인의 경험과 관계 상태를 결합해 이미 복귀한 가설의 비중을 조정했다. 실제로 복귀한 구간 3,027건에서 0.8B의 모든 확인 점수를 누적하면 관계 제거보다 Brier가 .00006579 낮았다. 같은 기본 필터 위에 훈련 시 구한 여덟 순번의 평균 점수를 쓰자 약 .00009500 낮았다. 개별 상황을 읽은 보정이 더 유리하다는 가설을 지지하지 않는다. 개발 이력을 반복 사용한 분석이며, 여러 전달 경로가 같은 도구 응답을 공유한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -529,6 +537,14 @@ check_result transfer_prospective_trial 2077-transfer-trial
 python research/evaluations/rtm_carry_online_audit.py
 check_result online_compact_trial 2081-compact
 check_result online_original 2082-original-readouts
+python research/evaluations/rtm_carry_online_partition.py
+python research/evaluations/rtm_carry_online_recovery.py
+check_result online_recovery_score 2086-recovery ea3fad226f23a4e2296309bfec9407d6431d3c9a1919ab39116188b895475fb8
+python research/evaluations/rtm_carry_online_timeline.py
+check_result online_adapter_score 2091-adapter 734f9d869a305fc647449e32820080986e7c9ce4285bc0169682d30940cb7d03
+python research/evaluations/rtm_carry_online_scale.py 15f5748d93b464d08a5a40b8ae2722412428079d0b8d8ecfec1ec308d4d793eb
+check_result online_scale_score 2094-scale ff5631e58ccd12431ff6bcfff2b0fb3d3092e8f6d9bee9c76961b3472ef41e8a
+check_result online_bias_score 2097-bias 1d666e7a1d9d6f029101570289f4d2e50717d5bda9828b3d799cdd2713364fae
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
