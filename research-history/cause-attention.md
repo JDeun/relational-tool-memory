@@ -344,6 +344,14 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [평가 환경이 정한 실제 원인별 집계](../research/results/rtm-autoresearch-1841-phase.json)에서 규칙이 바뀐 동안 원인과 도구의 오차는 여섯 곳 모두 줄었지만 검사기만 고장 난 동안에는 두 오차 모두 여섯 곳에서 커졌다. 고장 구간에 모델이 실제 고장 가설에 준 확률은 평균 5.5~9.4%p 낮아졌다. 구간당 실제 고장 상태에 해당한 사건은 22~50건이었다. 전체 원인 오차가 줄어든 곳은 한 곳뿐이었다. 이 판독은 채택하지 않는다.
 
+## 훈련 중 원인 정답까지 주면 고장을 더 잘 알아차릴까
+
+[훈련](../research/evaluations/rtm_trust_analog_supervise.py)에서 도구의 성공 여부에 더해 네 가지 원인 상태의 확률 오차도 ¼의 가중치로 반영했다. 규칙 변화와 검사 오류는 각각 69건이었다. 평가 시에는 원인을 알려주지 않았다. [결과](../research/results/rtm-autoresearch-1843-supervise.json)는 위와 같은 개발 자료 세 벌의 두 시기씩을 사용했다. 현재 응답이 뒤집힐 확률 10%, 과거 조회 기록이 오염된 경우와 깨끗한 경우의 비중은 각각 절반이다. 출처가 맞는 이력 64개씩을 비교했다.
+
+- 이전 내부 방식보다 전체 원인 오차가 줄어든 곳과 고장 중 도구 오차가 줄어든 곳은 각각 여섯 곳 중 네 곳이었다.
+- 같은 응답 오류율을 적용한 직접 계산 q보다 전체 도구 오차가 줄어든 곳은 다섯 곳이었다. 여섯 곳 모두 차이의 95% 구간에 0이 포함됐다. 같은 입력을 학습한 직접 곱보다 나은 곳은 세 곳이었다.
+- 실제 규칙 변화에서는 여섯 곳 모두 q보다 도구 오차가 작았다. 검사기가 고장 난 경우에는 다섯 곳에서 더 컸다. 실제 고장일 때 고장 가설에 부여한 확률은 여섯 곳 모두 q보다 낮았다. 이번 후보도 채택하지 않았다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -496,6 +504,8 @@ python research/evaluations/rtm_trust_analog_tilt_score.py a75473f753c8ead5b2842
 cmp "$work/1840-tilt.json" research/results/rtm-autoresearch-1840-tilt.json
 python research/evaluations/rtm_trust_analog_phase.py > "$work/1841-phase.json"
 cmp "$work/1841-phase.json" research/results/rtm-autoresearch-1841-phase.json
+python research/evaluations/rtm_trust_analog_supervise_score.py 2366e02c95001c9c1dfd859f232ecf6a443625d68de0caf7769a61f3020de783 > "$work/1843-supervise.json"
+cmp "$work/1843-supervise.json" research/results/rtm-autoresearch-1843-supervise.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -544,5 +554,6 @@ python research/evaluations/rtm_trust_analog_verify.py "$MODEL"
 python research/evaluations/rtm_trust_analog_learn_fit.py "$MODEL"
 python research/evaluations/rtm_trust_analog_locations.py "$MODEL"
 python research/evaluations/rtm_trust_analog_tilt_fit.py "$MODEL"
+python research/evaluations/rtm_trust_analog_supervise.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
