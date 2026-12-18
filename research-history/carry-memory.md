@@ -1106,6 +1106,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 다음 관측 전까지 확인의 영
 
 기존 다섯 시험에서 모든 확인 결과를 절반만 반영하면 네 복귀에서 모두 개선됐다. 그러나 통상 경보의 전체 성능을 유지하려면 100%를 반영해야 하고, 이동 넷째 고장에서 확인 무시보다 나빠지지 않으려면 최대 48.73%까지만 반영할 수 있었다. 이 두 기준을 동시에 만족하는 하나의 고정 비율은 없었다.
 
+## 확인 직후 관계 기억을 읽어 기록마다 반영 비율을 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/3d3f7b94) · [학습 계수와 비교](../research/results/rtm-autoresearch-3000-neutral.json)
+
+기존 다섯 시험에서 일치와 오류에 서로 다른 고정 비율을 써도 전체 성능과 고장 보호를 함께 달성할 수 없었다. 기록별로 학습하니 내부 방식이 기존보다 네 복귀에서 나아졌지만 전체 세 곳에서 밀렸다. 같은 계수에서 관계를 끈 대조보다는 네 전체에서 앞섰고 네 복귀에서는 뒤졌다. 공통 입력만 따로 학습한 대조와 비교하면 전체 두 곳에서 앞섰다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1660,6 +1666,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_deferral_chec
 check_result online_current_pool_response_deferral 2986-deferral 64775d20d5b4e031d1f2fe10ff30aa1fb4752048a4b27daf4493e74affeec5b9
 python research/evaluations/rtm_carry_online_current_pool_response_partial_checks.py
 check_result online_current_pool_response_partial 2992-partial de3c26e8d576471c463de257daab0001877a142aa8d56568c61e9d1d21b57415
+python research/evaluations/rtm_carry_online_current_pool_response_neutral_checks.py
+check_result online_current_pool_response_neutral 3000-neutral 0585785efe1b2d311849728d8815c131cd9e804b713020c00d019947a939977d
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
