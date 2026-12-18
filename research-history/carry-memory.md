@@ -817,6 +817,12 @@ python "${s}_reply_score.py" "$trained"
 
 [학습과 추론의 입력을 교차](experience-trust-followup.md#r26242627-갱신-효과를-학습과-추론으로-나눈-결과)했다. Qwen3.5-0.8B에서 추론 시 갱신의 평균 효과는 네 지표 모두 손해였다. 학습 시 갱신의 평균 효과는 전체에서는 손해, 규칙 복귀 구간에서는 이득이었다. 직접 계산을 포함한 32개 양측 동시 구간이 모두 0을 포함해 어느 쪽이 손해의 원인인지는 확정하지 못했다.
 
+## 확인한 사실을 다른 기록에 얼마나 넓게 적용할까
+
+[원본을 확인한 기록을 보존하는 세 방식](experience-trust-followup.md#r26282635-확인한-사실을-다른-기록에-전파하는-범위를-학습한-결과)을 Qwen3.5-0.8B에서 비교했다. 확인한 기록만 고치는 방식보다 RTM이 개발 이력의 전체 평균 Brier를 경보 0.00007117, 넷째 0.00003478 낮췄다. 두 차이는 60개 비교의 동시 하한이 양수였다. 공동 갱신을 그대로 적용하면 두 일정 모두 평균 오차가 더 낮았다. 규칙 복귀 구간의 보호 조건에도 미달해 채택하지 않았다.
+
+재현 목록은 세 예측이 담긴 R2630을 읽는다. 원본에서 확률을 다시 계산해 검산하려면 같은 환경으로 `python research/evaluations/rtm_carry_online_current_pool_propagate.py`를 실행한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1263,6 +1269,9 @@ check_result online_current_pool_posterior_fit 2621-posterior 10780dd49346b9f78d
 check_result online_current_pool_posterior_score 2623-posterior a2104a096e9c8af3e0433c03c5d879f559d7dec2fd4c3ec9144231a11f3d021c
 python research/evaluations/rtm_carry_online_current_pool_crossed_checks.py
 check_result online_current_pool_crossed 2627-crossed 272e5101679f93edfac66021102a3f952303ed62c777c76ddee6c13272a23775
+python research/evaluations/rtm_carry_online_current_pool_propagate_checks.py
+check_result online_current_pool_propagate_fit 2633-propagate e51f1bdf8ab293cc3bd8db5a6e81fbfc0c61cab49052c8fd271ab302ccb5e8b7
+check_result online_current_pool_propagate_score 2635-propagate 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
