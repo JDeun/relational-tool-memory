@@ -25,12 +25,12 @@ class Joint(timeline.Timeline):
             )
 
 
-def prefix(args, slots, received, verified=None):
+def prefix(args, slots, received, verified=None, *, tracker=Joint):
     # The reader only sees the first len(received) replies and their observations.
     first, rule, rows, steps, hazards = args
     n = len(received)
     end = int(steps[n - 1]) + 1
-    trace = Joint(len(first), slots[:n], received)
+    trace = tracker(len(first), slots[:n], received)
     timeline.old.compact(
         (first, rule, rows[:end], steps[:n], hazards[: end - 1]),
         slots[:n],
@@ -88,21 +88,25 @@ def verify(joint, x, flips):
     return np.array(errors)
 
 
-def build(rows, flips):
-    out = np.empty((len(flips), 9, 3, 2, 4))
+def build(rows, flips, *, tracker=Joint):
+    out = None
     checks = []
     for i, ((args, slots, bits), masks) in enumerate(zip(rows, flips, strict=True)):
         seen = masks % 8
         for mask in np.unique(seen):
             received = bits[:3] ^ timeline.old.mix.MASKS[mask, :3]
-            joint = prefix(args, slots, received)
+            joint = prefix(args, slots, received, tracker=tracker)
+            if out is None:
+                out = np.empty((*flips.shape, *joint.shape))
             out[i, seen == mask] = joint
             if i % 32 == 0 and mask == seen[0]:
                 for j in range(3):
                     for e in (0, 1):
                         # Try each possible original, never look up which one was delivered incorrectly.
                         known = (j, int(received[j]) ^ e)
-                        actual = prefix(args, slots, received[: j + 1], known)[-1]
+                        actual = prefix(
+                            args, slots, received[: j + 1], known, tracker=tracker
+                        )[-1]
                         expected = joint[j, e] / joint[j, e].sum()
                         checks.append(abs(actual.sum(0) - expected).max())
                         assert not actual[1 - e].any()
