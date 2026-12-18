@@ -866,6 +866,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 
 [개발 이력 384개에서 확인한 결과](experience-trust-followup.md#r26752680-충돌할-때만-갱신-범위를-조절한-결과), 충돌할 때만 RTM의 전파 비율을 쓰면 항상 쓸 때보다 오차가 줄었다. 하지만 규칙 복귀 때는 고장 때보다 두 배 이상 자주 충돌했다. 두 일정의 전체 및 복귀에서 관련 기록을 항상 함께 갱신하는 직접 계산의 평균 오차가 더 작았다.
 
+## 변화나 고장이 진행 중일 가능성이 낮으면 어떻게 할까
+
+[훈련 이력에서 반영 비중을 학습](experience-trust-followup.md#r26812688-추정한-변화와-고장-확률에-따라-전파-범위를-조절한-결과)하자 이전에 충돌할 때마다 썼던 내부 조정을 전체 요청의 1.81%와 1.34%에서만 사용했다. 두 일정에서 공동 갱신보다 규칙 복귀 오차가 소폭 작고 전체 오차는 컸다. 관계 제거와의 차이는 불확실했고, 경보로 확인하면 복귀 구간에서 추가 확인을 무시할 때보다 손해가 남았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1329,6 +1333,9 @@ python research/evaluations/rtm_carry_online_current_spread_fault_checks.py
 check_result online_current_spread_fault 2674-fault 5d3e01054e606e1e45c32657989ed46ea739d8d46ce97d73d139eb64fe3301a2
 python research/evaluations/rtm_carry_online_current_pool_conflict_checks.py
 check_result online_current_pool_conflict 2680-conflict 2dea84aa911a7ff7305ccffb2829ce95bd2a02e2a39c81656815cc15c6c16349
+python research/evaluations/rtm_carry_online_current_pool_isotonic_checks.py
+check_result online_current_pool_isotonic_fit 2685-isotonic 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
+check_result online_current_pool_isotonic_score 2688-isotonic a945f1e37fd2a22fa58f4310332d230d6eabc3a2991473abcbf820149f0af878
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
