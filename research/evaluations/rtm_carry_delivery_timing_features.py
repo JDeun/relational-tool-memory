@@ -36,7 +36,7 @@ def prepare(lock):
         rank, slot = study.choose(impact[:, positions].transpose(2, 1, 0))
         np.testing.assert_array_equal(slot[4:], targets)
         pred = study.forecast(base, p, i, rank, slot)
-        same = data.review.actions(ref, base, i)[0][0]
+        same = study.review.actions(ref, base, i)[0][0]
         np.testing.assert_allclose(pred[7], same, rtol=0, atol=2e-12)
         parts.append(x)
         decisions.append(np.stack([rank, slot]).astype(np.uint8))
