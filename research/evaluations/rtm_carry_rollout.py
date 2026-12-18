@@ -36,6 +36,7 @@ def trace(
     record=None,
     selector=None,
     evidence=None,
+    track_return=None,
 ):
     """Each check receives one response selected before reading its value."""
     n = len(rows)
@@ -103,6 +104,9 @@ def trace(
         norm = temp[:, :t].sum(-1, keepdims=True)
         np.divide(temp[:, :t], norm, out=temp[:, :t], where=norm > 0)
         move = end[:t][::-1, None]
+        if track_return is not None:
+            # Posterior mass moving to the original rule after this prediction.
+            track_return(t, t in checks, normal.sum(-1) / total, span * move)
         fixed += (span * move).sum((0, 1))
         span *= 1 - move
         if t < n - 1:
