@@ -998,6 +998,12 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 다섯 시험 재생에서 후속 내부 판독이 필요한 경로의 가중 비중이 18.83~19.58%였다. 변화 시점을 옮긴 환경에선 두 일정 모두 전체와 복귀 평균 오차가 항상 켜거나 끈 경우보다 작았다. 통상 환경에서는 방향이 엇갈렸고 이 차이는 통계적으로 불확실했다. 시점 이동 넷째 일정의 검사 장치 고장 중에는 확인 무시보다 오차가 여전히 컸다.
 
+## 오류가 없는 경로의 후속 판독을 실제로 생략하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/e2f2618f) · [시간 원본](../research/results/rtm-autoresearch-2866-skip.json) · [검산](../research/results/rtm-autoresearch-2868-skip.json)
+
+오류 경로를 실험 확률에 맞춰 펼쳐 실행했다. Qwen3.5-0.8B의 후속 판독 구간에서 항상 내부 36.58초, 조건부 내부 7.43초, 같은 조건의 직접 결합 0.00350초였다. 세 번 측정한 중앙값이다. 모든 계산 뒤에 선택한 R2862와 같은 예측을 유지하면서 조건부 내부의 판독 시간을 79.7% 줄였다. 전체 모델의 응답 시간은 측정하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1513,6 +1519,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_panel_influen
 check_result online_current_pool_response_panel_influence 2858-influence 8d19275dfe7d9b17791005f61a82f91b4bad371d18656884c379e219b91979bc
 python research/evaluations/rtm_carry_online_current_pool_response_panel_confirmed_checks.py
 check_result online_current_pool_response_panel_confirmed 2862-confirmed 8fb80effe25545abcbec89f8e52259546f1d6a4e29a7df0bf04086ee05e50001
+python research/evaluations/rtm_carry_online_current_pool_response_panel_skip_checks.py
+check_result online_current_pool_response_panel_skip_score 2868-skip dfd06fa6783412c1ceee9e05aeed691a37f1c493f7e83e8c1ff62e2843d34f90 63769047695dae55ffd131661d55c1a958500f0d24a37e8f1d7cb6b71b2b8cb1
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
