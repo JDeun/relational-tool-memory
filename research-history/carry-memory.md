@@ -878,6 +878,16 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 
 [두 시점의 규칙이 다를 가능성을 함께 계산한 결과](experience-trust-followup.md#r26942703-규칙이-다른-경우에만-확인-효과를-제한한-결과), 다른 규칙일 때의 조건부 예측을 유지하면 공동 갱신보다 규칙 복귀 오차가 두 일정에서 소폭 줄었다. 전체 오차는 한 일정에서만 줄었다. 현재까지는 직접 계산의 효과다.
 
+## 세 가지 신뢰 비중을 모델 내부의 두 쓰기와 함께 학습하면?
+
+[Qwen3.5-0.8B에 학습한 338개 매개변수](experience-trust-followup.md#r27042712-규칙-차이와-두-조건부-예측의-반영-비중을-분리해-학습한-결과)는 규칙 차이의 확률, 다른 규칙일 때의 예측, 같은 규칙일 때의 예측을 각각 조절한다. 한 비중을 쓰는 내부 대조보다 규칙 복귀 평균 오차가 두 일정 모두 줄었다. 공동 갱신과 같은 크기의 직접 결합보다 전체 평균 오차가 두 일정 모두 컸다. 관계 쓰기를 제거해도 효과가 거의 같았다.
+
+저장한 가중치와 점수로 아래 목록에서 채점을 재현할 수 있다. 가중치를 다시 학습할 때는 Qwen3.5-0.8B의 기존 체크포인트 경로를 `QWEN_08`로 두고 아래 명령을 쓴다. 입력·가중치·출력 배열을 기존 파일과 비교한다. 시간은 장비에 따라 달라진다.
+
+```sh
+python research/evaluations/rtm_carry_online_current_pool_conditional_fit.py "$QWEN_08"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1350,6 +1360,8 @@ python research/evaluations/rtm_carry_online_current_pool_regimes_checks.py
 python research/evaluations/rtm_carry_online_current_pool_regimes.py
 python research/evaluations/rtm_carry_online_current_pool_regimes_score_checks.py
 check_result online_current_pool_regimes_score 2703-regimes a468de899a2bace1a78fe3b2244f058afab377db2c2e49e9f67fb54e170a4ccb
+python research/evaluations/rtm_carry_online_current_pool_conditional_checks.py
+check_result online_current_pool_conditional_score 2712-conditional d1d3ea9fe10546c7cfaf81c5b83072e55bc7abd0f791c8cf6b4bc9562f87e2f0
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
