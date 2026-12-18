@@ -1522,6 +1522,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R3744에서 기존 세 시험의 보호 구간 60개](../research/results/rtm-autoresearch-3744-reachability.json)를 분석했다. R3456에서 변화 시점을 옮긴 환경의 규칙 변경 구간은 두 일정 모두 같은 입력에 같은 반영률을 쓰는 제약 아래에서 첫 확인보다 오차가 컸다. 정답을 알고 최선의 비율을 골라도 그랬다. 반영률을 매 요청마다 자유롭게 고르면 두 구간 모두 첫 확인보다 오차가 작아질 수 있었다. 이는 원인별 결과는 무조건 바꾸고 원인 확률만 조절하는 현재 판독의 한계다. 이 결과만으로 다른 구조까지 결론지을 수 없다.
 
+## 같은 신뢰도를 오래 유지하는 것이 원인이었을까
+
+[두 구간을 다시 나눠 본 R3756](../research/results/rtm-autoresearch-3756-persistence.json)에서 이력과 전달 경로마다 서로 다른 신뢰도를 주더라도 판독 사이에 한 비율을 유지하면 상한은 여전히 음수였다. 반면 판독 직후의 요청 한 건과 그 뒤의 요청을 구분할 수 있으면 두 구간 모두 양수로 바뀌었다. 정답을 알고 정한 상한이다. 정답 없이 어떤 비율을 써야 할지 배우는 문제는 남아 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2277,6 +2281,7 @@ python research/evaluations/rtm_carry_online_budget_accumulated_score.py --check
 check_result online_budget_accumulated_score 3732-accumulated-score
 python research/evaluations/rtm_carry_online_budget_reachability.py --check
 check_result online_budget_reachability 3744-reachability
+check_result online_budget_persistence 3756-persistence
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
