@@ -1335,6 +1335,12 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 어떤 기록을 재확인할지와 그 답을 얼마나 믿을지는 따로 판단해야 한다. 이 여섯 시험에서 고정 비율을 적용한 내부 배정은 분산 감소 배정을 24개 중 13개 조건에서 앞섰다. 시험별로는 4개 조건을 모두 앞선 경우와 모두 뒤진 경우가 있었다. 고정 비율은 채택하지 않았다.
 
+## 새 증거와 이전 정정의 방향을 비교하면
+
+[일곱 시험 교차 검증 R3276](../research/results/rtm-autoresearch-3276-direction.json)에서 두 번째 확인 결과를 받은 뒤 예측이 정정과 반대 방향으로 움직였는지 구분했다. 한 시험을 빼고 반영 비율을 학습한 뒤 그 시험에서만 평가했다. Qwen 0.8B 내부 배정에서 방향까지 구분한 방식은 구분하지 않은 방식보다 28개 조건 중 6개에서만 오차가 작았다. 전부 반영보다 개선된 조건도 4개뿐이었다. 140개 보호 구간 중 손해가 난 구간은 전부 반영 34개, 방향 구분 35개, 공통 20% 반영 19개였다.
+
+이력 1,792개 중 1,050개에서 다음 관측이 확인 응답보다 먼저 또는 동시에 도착했다. 답을 받은 직후의 예측을 기준으로 삼으면 이미 들어온 증거의 방향이 묻힌다. 시간 순서가 실패의 원인인지는 별도로 검증한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1987,6 +1993,10 @@ check_result online_budget_backbones 3254-budget-comparison
 python research/evaluations/rtm_carry_online_budget_backbones_checks.py
 check_result online_budget_reliance 3262-reliance
 check_result online_budget_history 3268-history
+python research/evaluations/rtm_carry_online_budget_replies.py "$work/3270-replies.npz"
+cmp "$work/3270-replies.npz" research/results/rtm-autoresearch-3270-replies.npz
+check_result online_budget_direction 3276-direction
+python research/evaluations/rtm_carry_online_budget_direction_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
