@@ -854,6 +854,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 
 [마지막 계수를 여덟 번 나누어 학습한 결과](experience-trust-followup.md#r26602666-훈련-이력으로-결정한-조정-폭과-개발-결과), Qwen3.5-0.8B의 내부 판독에 따라 갱신 범위를 조절하는 비중은 0이었다. 확인한 원본은 유지했다. 개발 이력 384개에서 두 일정 모두 이전보다 평균 오차가 줄었지만 이 단계의 관계 판독을 끈 경우와 예측이 같았다. 관련 기록의 오류 가능성을 함께 계산하는 방식보다 전체와 규칙 복귀 오차가 컸다.
 
+## 조정 폭만 바꾸면 공동 갱신을 따라갈 수 있을까
+
+[개발 정답을 본 뒤 가장 유리한 폭을 계산해도](experience-trust-followup.md#r26672670-네-조정-방향에서-가능한-최저-오차), 두 일정에서 전체와 규칙 복귀의 최선은 경험별 조정을 끈 지점이었다. 내부 판독을 포함한 네 방식 모두 그 지점에서도 공동 갱신보다 오차가 컸다. 반대로 검사 장치 고장 중에는 내부 조정을 가장 크게 할 때 그 구간의 오차가 가장 작았다. 실제 고장을 미리 알 수 있는지는 별도 문제다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1311,6 +1315,8 @@ check_result online_current_spread_project 2659-project 5d3e01054e606e1e45c32657
 python research/evaluations/rtm_carry_online_current_pool_calibrate_checks.py
 check_result online_current_pool_calibrate_fit 2663-calibrate 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
 check_result online_current_pool_calibrate_score 2666-calibrate c4f8e86365d5d68afe0e86cd3dd81105d169c4103c65e3740bf721bfae7b490d
+python research/evaluations/rtm_carry_online_current_pool_interval_checks.py
+check_result online_current_pool_interval 2670-interval 2869f316144f3f1d318d04a6167469791571521a06990957a62e53a3f6e65ccf
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
