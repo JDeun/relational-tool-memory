@@ -1442,6 +1442,20 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [이력별 손해에 벌점을 준 R3420](../research/results/rtm-autoresearch-3420-netloss-score.json)에서는 내부 방식의 첫 반영률이 요청별 벌점의 0.84%에서 50.94%로 회복됐다. 같은 벌점을 준 직접 학습을 8개 조건 모두에서 앞섰으나, 벌점 없는 기존 내부 방식과 작은 신경망 대조에는 8개 조건 모두에서 뒤졌다. 이 변경은 채택하지 않았다.
 
+## 새 이력에서 추가 확인을 얼마나 믿어야 했을까
+
+[새 요청 16,384건의 독립 시험 R3456](../research/results/rtm-autoresearch-3456-trust-trial.json)은 **미통과**였다. 내부 RTM은 학습한 직접 계산을 네 조건에서 모두 앞섰지만 관계 쓰기를 끈 동일 모델과 20% 고정 반영에는 모두 뒤졌다. 한 번 확인한 상태에서 추가 확인 결과를 얼마나 반영할지 비교했다. 아래 값은 한 번만 확인한 예측 대비 Brier 감소량의 10⁶배로, 양수가 개선이다.
+
+| 환경과 첫 확인 시점 | 내부 RTM | 직접 학습 | 관계 쓰기 제거 | 20% 반영 |
+|---|---:|---:|---:|---:|
+| 통상·경보 | −23.501 | −27.878 | −15.548 | +1.369 |
+| 통상·넷째 | +2.051 | −0.016 | +5.530 | +5.598 |
+| 이동·경보 | −7.873 | −9.978 | −4.920 | +1.406 |
+| 이동·넷째 | −8.358 | −10.488 | −5.352 | +1.281 |
+| 평균 | −9.420 | −12.090 | −5.072 | +2.414 |
+
+36개 동시 하한이 모두 0 이하였다. 보호 구간 20개 중 9개에서 내부 방식이 한 번만 확인했을 때보다 나빠졌다. 20% 반영도 8개 구간에서 손해를 봤다. [처음 판단을 맞춘 R3464](../research/results/rtm-autoresearch-3464-matched.json)에서 마지막 판독만 내부로 바꿀 때 평균 이득은 +1.142였지만 하한은 −1.248이었다. 내부 방식이 첫 비율을 그대로 유지했을 때보다 재판독해서 얻은 이득은 −0.307이었다. 개발 시험의 평균 개선이 반복되지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2162,6 +2176,11 @@ check_result online_budget_increment 3428-increment
 python research/evaluations/rtm_carry_online_budget_increment_checks.py
 check_result online_budget_exchange 3436-exchange
 python research/evaluations/rtm_carry_online_budget_exchange_checks.py
+python research/evaluations/rtm_carry_online_budget_replay.py
+python research/evaluations/rtm_carry_online_budget_seal.py
+check_result online_budget_trial 3456-trust-trial
+python research/evaluations/rtm_carry_online_budget_trial_checks.py
+check_result online_budget_matched 3464-matched
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
