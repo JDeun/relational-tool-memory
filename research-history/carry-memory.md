@@ -180,6 +180,7 @@ python research/evaluations/rtm_carry_probe_reopen.py
 check_result probe_reopen_score 1874-reopen c43d3b70b26a90c21c4b1fcf5c11fd2966ae77aa91939d5c6963b2d68eb1c37b
 python research/evaluations/rtm_carry_probe_shelter.py
 check_result probe_shelter_score 1876-shelter ac6ccb278f71090cebf700be231275f671364764eab2e2d89d9e339de23696d5
+check_result probe_shelter_parts 1877-shelter-parts
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
