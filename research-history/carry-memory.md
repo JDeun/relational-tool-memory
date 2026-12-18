@@ -1186,6 +1186,12 @@ R3086과 같은 요청에서 내부 판독이 자기 수식 근사를 앞선 조
 
 변화 시점을 옮기고 넷째 기회에 확인했을 때 두 손해가 생긴 시점은 달랐다. 원본과 일치한 기록의 반영을 다음 관측까지 보류하면 네 모델 모두 미경험 이력의 평균 손해가 사라졌다. 검사 장치 고장 중에는 손해의 약 85%가 다음 관측부터 발생해 이 방식으로 해결되지 않았다. R3086의 같은 자료를 다시 분석했으며, 다른 구간에서는 보류하면 이득이 줄기도 했다.
 
+## 추가 관측을 몇 번 기다린 뒤에 정정된 기억을 다시 쓸까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/8766763b) · [정책별 결과](../research/results/rtm-autoresearch-3104-delay.json)
+
+잘못 전달된 기록을 정정한 뒤 첫 관측에서 다시 쓰던 것을 둘째 관측까지 미루면, 변화 시점을 옮기고 넷째 기회에 확인한 경우 고장 구간의 평균 손해가 네 모델에서 약 33% 줄었다. 셋째까지 미루면 약 53% 줄었지만 두 정책 모두 다른 세 조건에서 전체 오차가 늘었다. 세 가지 보류 대상과 세 가지 재사용 시점을 조합한 아홉 정책 모두 기존 전체 성능과 보호 기준을 함께 충족하지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1767,6 +1773,8 @@ python research/evaluations/rtm_carry_online_current_increment_variance_checks.p
 check_result online_current_increment_variance 3092-variance 721b4463dbe4eff8863b5b677336ea6b7d7d35f6bc71a9d30f9846c1ead320fe
 python research/evaluations/rtm_carry_online_current_increment_timing_checks.py
 check_result online_current_increment_timing 3098-timing 721b4463dbe4eff8863b5b677336ea6b7d7d35f6bc71a9d30f9846c1ead320fe
+python research/evaluations/rtm_carry_online_current_increment_delay_checks.py
+check_result online_current_increment_delay 3104-delay 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
