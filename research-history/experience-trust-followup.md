@@ -14914,3 +14914,15 @@ python research/evaluations/rtm_carry_online_current_pool_response_transfer.py "
 R2878에서 재사용한 이력과 분리해 로컬 HTTP·MCP 도구 네 계열에서 통상 128개, 시점 이동 128개 이력을 수집한다. 요청 ID 16,384개를 과거 422,144개와 대조한다. 같은 생성 계열의 새 이력이며 고객 트래픽은 없다. R2739와 같이 전달 경로 아홉 개를 시드 288801로 만들고 Qwen3.5-0.8B 경보와 넷째 일정, 원본 확인 한 번과 두 요청 지연을 고정한다. R2830의 가중치, R2862의 조건과 R2878의 네 백본 및 다섯 대조를 그대로 쓴다. 예측과 채점 코드를 연구 브랜치에 고정한 다음 서명된 정답을 수집한다.
 
 환경별 네 계열 안에서 이력을 묶어 시드 289801, 289802로 20,000회 재표집한다. 네 모델 × 두 환경 × 두 일정 × 전체와 출처 일치 규칙 복귀 × 같은 조건의 직접 결합·관계 제거·공동 갱신·미확인·같은 백본의 혼합 미분 근사에 대해 160개 단측 동시 95% 하한을 구한다. 빈 구간과 분산 0은 판정 보류다. 각 모델의 고유 이득을 인정하려면 해당 모델의 모든 하한이 양수이고, 미확인 대비 변화·고장·출처 일치 규칙 복귀·고장 복구·새 대상에서 각 일정과 환경에 평균 손해가 없어야 한다. 네 모델 중 이 기준을 통과하는 모델이 없고, 시점 이동의 넷째 확인 중 고장에서 적어도 두 모델이 미확인보다 평균 오차가 클 것으로 예상한다. Gemma의 복귀 평균 오차는 네 조건 중 적어도 두 곳에서 같은 조건의 직접 결합보다 작을 것으로 예상한다. 개별 방향 예측으로 판정을 바꾸지 않는다.
+
+### R2879–2898 독립 시험의 예측과 판정 구현
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/b688e8f2) · [관측](../research/evaluations/rtm_carry_online_current_confirmed_domains.py) · [검사](../research/evaluations/rtm_carry_online_current_confirmed_panel.py) · [입력](../research/evaluations/rtm_carry_online_current_confirmed_inputs.py) · [후속 증거](../research/evaluations/rtm_carry_online_current_confirmed_evidence.py) · [Qwen 경보와 판독](../research/evaluations/rtm_carry_online_current_confirmed_read.py) · [세 백본 이식](../research/evaluations/rtm_carry_online_current_confirmed_transfer.py) · [예측](../research/evaluations/rtm_carry_online_current_confirmed_frozen.py) · [예측 고정](../research/evaluations/rtm_carry_online_current_confirmed_seal.py) · [채점](../research/evaluations/rtm_carry_online_current_confirmed_trial.py) · [검사 코드](../research/evaluations/rtm_carry_online_current_confirmed_trial_checks.py)
+
+[과거 시험 R2739 재생](../research/evaluations/rtm_carry_online_current_confirmed_replay.py)에서 2개 일정 × 12개 예측 × 256개 이력 × 9개 전달 경로 × 64개 요청의 확률 3,538,944개가 R2878 구현과 완전히 같았다. 이 검산은 이전 계산을 유지했는지만 확인한다. 새 시험에서 원본이 맞았던 경로에는 공통 판독을 사용한다. 오류가 발견된 경로에서도 후속 증거가 오기 전까지는 내부 모델과 직접 결합이 공통 판독과 정확히 같아야 한다. 모든 예측은 원본 확인의 두 요청 지연과 동일 관측 접두 제약을 검사한다. 채점 시 네 모델 모두 같은 이력 재표집을 사용한다.
+
+### R2899–2902 오류 뒤에만 조절하는 방식의 수학적 한계 진단 등록
+
+R2878과 같은 기존 다섯 시험에서 Qwen3.5-0.8B의 선택적 갱신을 출발점으로 한다. 통상·시점 이동 및 경보·넷째별 전체, 규칙 변경, 고장, 출처 일치 규칙 복귀, 고장 복구, 새 대상을 분석한다. 미확인 b와 공동 갱신 f 사이에서 정답을 알고 매번 가장 좋은 값을 골라도 피할 수 없는 오차를 계산한다. 현재 정책에서 조절 가능한 범위를 넓게 잡아 오류를 확인하고 후속 증거까지 온 요청을 전부 허용한다. 그다음 오류만 확인, 후속 증거만 도착, 원본 확인만 완료한 경우로 각각 완화한다. 범위 밖은 R2862의 예측을 유지한다. b와 f는 확률이고 정답은 이진이므로 구간에서 최소 제곱 오차는 두 끝점의 오차 중 작은 값이다. 실제 판독과 학습의 제약을 무시하므로 얻을 수 있는 이득의 상한이다. 정답을 쓰는 이 분석은 실제 예측 방식이 될 수 없다.
+
+시점 이동 넷째 확인의 고장 중에는 현재 범위에서 최선의 값을 골라도 미확인보다 평균 오차가 클 것으로 예상한다. 후속 증거를 기다릴 필요를 없애면 이 손해가 줄어들 것으로 예상한다. 손해를 상쇄하려면 어떤 제약을 완화해야 하는지 확인한다. 기존 Qwen 평균을 R2878과 검산하고 손해를 전달 오류 유무와 후속 관측 전후로 합산해 복원한다. 이 분석에 R2898 자료를 섞지 않는다. 독립 시험 판정에도 영향을 주지 않는다.
