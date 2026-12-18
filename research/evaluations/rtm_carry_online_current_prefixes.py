@@ -1,8 +1,5 @@
 """R2173. Build independent observable prefixes and all delayed verification branches."""
 
-import argparse
-from pathlib import Path
-from time import monotonic, sleep
 from unittest.mock import patch
 
 import numpy as np
@@ -17,21 +14,7 @@ PATH = panel.PATH.with_name("rtm-autoresearch-2173-prefixes.npz")
 SEED = 217301
 
 
-def from_receipts(folder, v, weights, hazard, deadline):
-    # Only reuse completed non-target receipts from R2172.
-    path = folder / f"r{v}-unlabelled.json.gz"
-    checks = [folder / f"r{v}-group-{j}.json.gz" for j in range(32)]
-    while not all(p.exists() for p in [path, *checks]):
-        if monotonic() >= deadline:
-            raise TimeoutError(v)
-        sleep(2)
-    sleep(1)
-    item = {
-        "version": v,
-        "data": panel.b.fresh.read(path),
-        "checks": [panel.b.fresh.read(p) for p in checks],
-    }
-    return panel.prior.checked(item, weights, hazard)
+PANEL = "7aadac63acc572e3818381d8fd9c813867567a902c2c2d894d9eff021ae8e2c9"
 
 
 def evaluate(args, slots, bits, flips, check):
@@ -77,21 +60,20 @@ def verify(d):
         assert inputs.twin.prior.prefix.audit(a, steps, flips)[1] < 1e-10
 
 
-def prepare(folder=None, wait=0):
+def prepare():
+    assert model.sha(panel.PATH) == PANEL
+    doc = panel.b.fresh.read(panel.PATH)
+    assert doc["run"] == 2172 and doc["priorCount"] == 291072
+    saved = doc["entries"]
+    assert len(saved) == 8
     weights = panel.b.decoder.RevisionWeights.load(panel.b.decoder.plan.WEIGHTS)
     hazard = panel.prior.training_hazard()
-    saved = panel.b.fresh.read(panel.PATH)["entries"] if panel.PATH.exists() else None
-    deadline = monotonic() + wait
     flips = trial.old.data.sample(256, SEED)
     results = []
     digests = []
     with patch.object(panel.prior, "fresh", panel.fresh):
         for i, v in enumerate(panel.fresh.VERSIONS):
-            item = (
-                saved[i]
-                if saved
-                else from_receipts(folder, v, weights, hazard, deadline)
-            )
+            item = saved[i]
             assert item["version"] == v
             digests.append(panel.digest(item))
             for j, _, args, _ in panel.prior.histories(item, weights, hazard):
@@ -101,13 +83,7 @@ def prepare(folder=None, wait=0):
                 bits = np.array([r["bit"] for r in checks], int)
                 results.append(evaluate(args, slots, bits, flips[len(results)], j == 0))
             print(v, len(results), digests[-1], flush=True)
-    while not panel.PATH.exists() and monotonic() < deadline:
-        sleep(2)
-    if not saved:
-        sleep(1)
-    doc = panel.b.fresh.read(panel.PATH)
-    assert doc["run"] == 2172 and doc["priorCount"] == 291072
-    assert digests == [panel.digest(item) for item in doc["entries"]]
+    assert model.sha(panel.PATH) == PANEL
     fields = ("x", "steps", "base", "verified", "audit")
     d = {
         k: np.stack(a) for k, a in zip(fields, zip(*results, strict=True), strict=True)
@@ -119,9 +95,4 @@ def prepare(folder=None, wait=0):
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--folder", type=Path)
-    parser.add_argument("--wait", type=int, default=0)
-    args = parser.parse_args()
-    assert panel.PATH.exists() or args.folder
-    model.save(PATH, prepare(args.folder, args.wait))
+    model.save(PATH, prepare())
