@@ -1142,6 +1142,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 첫 후속 관측 전까지만 작은
 
 작은 MLP의 신호로 선형 예측되는 부분을 빼니 내부 신호의 가중 제곱합은 약 23~25% 남았다. 그 차이를 학습해 MLP에 더하면 네 조건 모두에서 규칙 복귀 오차는 줄고 전체 오차는 커졌다. 복귀의 평균 개선이 다섯 시험에 일관되게 나타나지는 않았다.
 
+## 복귀 가능성이 높을 때만 내부 기억을 더 믿으면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/c7ce6c1d) · [추정치와 시험별 결과](../research/results/rtm-autoresearch-3043-return-weight.json)
+
+실제 복귀 여부를 알려주지 않고 그 시점에 추정한 복귀 확률만큼 내부 신호를 더했다. 기존 다섯 시험에서 작은 MLP 단독보다 규칙 복귀는 네 조건 모두, 전체는 두 조건에서 평균 오차가 줄었다. 경보 일정의 전체 오차는 두 조건 모두 소폭 늘었다. 차이는 작고 동일 자료에서 반복 탐색해 얻은 결과다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1708,6 +1714,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_nested_checks
 check_result online_current_pool_response_nested 3030-nested 3b199f36b2a33911a21b9622c9e95f306f49f5729e8e3e0e6ec946bd56f6e56d
 python research/evaluations/rtm_carry_online_current_pool_response_projection_checks.py
 check_result online_current_pool_response_projection 3037-projection e03a6419b94fab2b8259b78ed0c7d19d76d328abc6b7f655eacc69445b399d33
+python research/evaluations/rtm_carry_online_current_pool_response_return_weight_checks.py
+check_result online_current_pool_response_return_weight 3043-return-weight 65361c1816b2c72eabfa51e7b970b35091feec398b50fe07c962f8f7766611fe
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
