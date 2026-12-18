@@ -1540,6 +1540,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정정과 재판독 R3672](../research/results/rtm-autoresearch-3672-replication-hold.json)에서 원본을 정정한 경로는 후속 관측 때 반영률을 다시 계산해도 네 조건 모두 평균 오차가 줄지 않았다. [선택적 조절 R3680](../research/results/rtm-autoresearch-3680-replication-attribution.json)에서 각 방법의 평균 반영률을 맞춰 보면 이력별 조절의 기여는 직접 학습이 네 조건 모두 더 컸다. 두 추가 시험의 통계 검정에서도 내부 우위를 입증하지 못했다.
 
+## 모델을 한 번 읽어 두 개의 신뢰도를 내면
+
+[R3776에서 판독 직후와 이후의 반영률을 분리](../research/results/rtm-autoresearch-3776-two-rates-score.json)하자 R3732의 한 비율보다 세 시험의 평균 오차가 각각 줄었다. 12개 조건 중 8곳에서 앞섰다. 같은 두 출력을 계산한 뒤 직후 값만 계속 사용하는 대조보다 나은 조건은 5곳이었다. 직접 학습과의 비교에서는 6곳에서 앞섰다. 개선의 원인이 두 값을 나눠 쓰는 데 있다고 단정할 수 없다. R3756에서 이론상 개선 여지가 보였던 두 구간 모두 첫 확인보다 오차가 컸다. 기존 개발 자료에서 후보를 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2302,6 +2306,8 @@ python research/evaluations/rtm_carry_online_budget_replication_checks.py --actu
 check_result online_budget_replication_hold 3672-replication-hold
 check_result online_budget_replication_attribution 3680-replication-attribution
 check_result online_budget_attribution_null 3680-attribution-null
+python research/evaluations/rtm_carry_online_budget_two_rates_score.py --check
+check_result online_budget_two_rates_score 3776-two-rates-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
