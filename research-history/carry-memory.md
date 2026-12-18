@@ -108,6 +108,8 @@
 
 [Qwen 내부에서 원본을 확인할 기록을 고른 결과](../research/results/rtm-autoresearch-1913-policy.json), 네 번째 확인부터 10,167건의 오차는 내부 .149963, 학습한 직접 곱 .149923, 확인 결과의 즉시 영향을 계산한 방식 .149921이었다. 다음 요청부터 관찰된 작은 개선은 확인 시점의 손해를 상쇄하지 못했다. `python research/evaluations/rtm_carry_delivery_policy.py "$MODEL"`로 다시 훈련한다.
 
+[첫 시점만 조건부 기대 손실로 바꾼 실험](../research/results/rtm-autoresearch-1916-expected.json)에서는 앞선 내부 모델보다 바로 그 시점의 오차는 줄었고 이후에는 늘었다. 전체 20개 방식 가운데 즉시 영향이 가장 낮은 평균 오차를 보였다. [기존 후보만 섞는 상한](../research/results/rtm-autoresearch-1914-policy-bound.json)과 별도로 평가했다. 재훈련은 `python research/evaluations/rtm_carry_delivery_expected.py "$MODEL"`로 실행한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -234,6 +236,8 @@ check_result delivery_review_bound 1909-review-bound
 python research/evaluations/rtm_carry_delivery_training_receipts.py
 python research/evaluations/rtm_carry_delivery_review_data.py
 check_result delivery_policy_score 1913-policy 34b9b7665cf1c792607b1e5231ad9fbab3f8ad822f3521eedd95032c051cb0dd
+check_result delivery_policy_bound 1914-policy-bound
+check_result delivery_expected_score 1916-expected cb22e7212e45fdc4aa23960827bfee333a51964ac0ebaf161c61310b9e227d67
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
