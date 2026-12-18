@@ -1260,6 +1260,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 첫 확인 대상을 고르도록 학습한 Qwen 0.8B 내부 판독을 두 번째 확인에 적용했다. 오류 확률만 쓸 때와 30~39%의 선택이 달랐다. 다섯 시험을 묶은 네 조건과 별도 R3086의 네 조건에서 최근 기록을 확인할 때의 평균 오차가 모두 더 작았다. 32개 비교에서 내부 판독 우위를 확인한 경우는 없었다. 기존 이력을 재사용한 이 결과로 첫 확인 방식이나 RTM 전체의 실패를 판정할 수 없다.
 
+## 두 번째 확인의 이득을 직접 학습하면 선택이 나아지나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/77ae4f8b) · [전체 결과](../research/results/rtm-autoresearch-3194-second-refit.json) · [계산 시간](../research/results/rtm-autoresearch-3191-second-fit.json)
+
+첫 답을 이미 알고 있을 때 다른 원본을 확인하면 이후 오차가 얼마나 줄어드는지 학습했다. 다섯 시험에서 이전 내부 판독보다 좋아진 두 조건이 별도 R3086에서는 나빠졌다. 양쪽 모두 최근 기록 확인을 이긴 조건은 없었다. 36개 비교에서 내부 경로의 이득을 입증하지 못했다. 이 방식은 채택하지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1874,6 +1880,11 @@ python research/evaluations/rtm_carry_online_current_second_receipt.py 2397 2465
 # python research/evaluations/rtm_carry_online_current_second_rank.py "$QWEN_08"
 check_result online_current_second_transfer 3186-second-transfer 0007c352f3c08abd864dac87957343faf6df8e8cb5977b4a2a3aee86af2cbc70
 python research/evaluations/rtm_carry_online_current_second_transfer_checks.py
+python research/evaluations/rtm_carry_online_current_second_train.py
+# Qwen 0.8B로 훈련과 판독을 다시 할 때만 다음 줄을 실행한다.
+# python research/evaluations/rtm_carry_online_current_second_fit.py "$QWEN_08"
+check_result online_current_second_refit 3194-second-refit 24695dc98fd5a152d6af66207054a82f8110198a038a2dc1afc044cc009020e7
+python research/evaluations/rtm_carry_online_current_second_refit_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
