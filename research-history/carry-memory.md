@@ -1508,6 +1508,12 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [반영률의 변화폭을 줄이는 실험](../research/results/rtm-autoresearch-3712-deviation-scale.json)으로 원인을 구분했다. R3086과 R3456에서는 변화폭을 원래의 약 65%, 50%로 줄일 때 사후 평균 오차가 가장 작았다. 반면 R3246에서는 기본값에서 조금이라도 움직이면 더 나빠졌다. 다른 두 시험으로 정한 변화폭은 어느 시험에서도 채택 기준을 통과하지 못했다.
 
+## 다른 백본에서도 원인 추정치를 다시 쓰는 편이 나았을까
+
+[Qwen3.5-2B, OLMo 2 1B, Gemma 4 E2B로 옮긴 결과](../research/results/rtm-autoresearch-3540-port-score.json)에서 OLMo는 12개 조건 중 9개에서 원인 추정치를 갱신할 때 처음 값을 유지하는 경우보다 평균 오차가 작았다. Qwen과 Gemma는 각각 6개였다. 세 모델 모두 같은 입력의 직접 학습보다 나은 경우는 4개였다. 관계 쓰기를 껐을 때보다 나은 조건은 Qwen 8개, OLMo와 Gemma는 0개였다. 108개 비교에서 통계적 우위를 확인한 경우는 없었다.
+
+R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 추가 확인 배정도 바꾸지 않았다. 이 결과는 추가 확인을 얼마나 반영할지 정하는 부분에 한정된다. 개별 백본을 다시 학습한 결과나 R3700의 새 쓰기를 옮긴 결과로 해석할 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2257,6 +2263,8 @@ python research/evaluations/rtm_carry_online_budget_deviation_score.py --check
 check_result online_budget_deviation_score 3700-deviation-score
 python research/evaluations/rtm_carry_online_budget_deviation_scale.py --check
 check_result online_budget_deviation_scale 3712-deviation-scale
+python research/evaluations/rtm_carry_online_budget_port_score.py --check
+check_result online_budget_port_score 3540-port-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
