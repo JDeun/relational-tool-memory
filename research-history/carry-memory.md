@@ -932,6 +932,12 @@ R2739에서 변화 시점을 옮겼을 때 확인을 무시하는 편이 나았�
 
 원래 규칙으로 돌아왔을 가능성에 따라 임시 규칙 때 만든 기록의 영향을 줄였다. 개발 이력 384개에서 모든 관련 기록을 함께 갱신할 때와 비교해 전체 평균 오차는 두 일정 모두 소폭 줄었다. 복귀 구간은 경보 때 확인하면 개선되고 넷째 기회에 확인하면 악화됐다. 공동 갱신에 대한 네 차이 모두 동시 신뢰하한이 0 이하였다. 직접 계산의 진단이다.
 
+## 복귀 뒤 임시 경험의 영향을 얼마나 줄일지 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/cdaf6a7d) · [학습 중단과 수정](https://github.com/JDeun/relational-tool-memory/commit/34323336) · [채점](../research/evaluations/rtm_carry_online_current_pool_reversion_score.py) · [결과](../research/results/rtm-autoresearch-2796-reversion.json)
+
+Qwen3.5-0.8B의 새 내부 어댑터는 이전 R2760보다 두 일정에서 전체 평균 오차가 줄고 규칙 복귀 오차가 늘었다. 관계 기억을 끄거나 직접 계산으로 대체했을 때보다 두 일정 모두 전체 평균 오차가 약간 컸다. 이 차이들은 통계적으로 확실하지 않았다. 경보 일정에서 확인을 무시할 때보다 복귀 오차가 커 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1424,6 +1430,8 @@ python research/evaluations/rtm_carry_online_current_verification_checks.py
 check_result online_current_verification_score 2779-verification 88a2fa5189b3a637026a145ca38736a4a47e76c4dcd7bf8ecd95804d62894b66
 python research/evaluations/rtm_carry_online_current_pool_regime_paths_checks.py
 check_result online_current_pool_regime_paths_score 2788-direction da54b239211a1936fa4db6f50875ee251051b70902a8b45cdfc9a44c0864ad9d de04814bf15ee7d2dbbeaa78fdc7972dcc180bf4d7fccc46d961c2f1f12416b1
+python research/evaluations/rtm_carry_online_current_pool_reversion_checks.py
+check_result online_current_pool_reversion_score 2796-reversion 3016a7b0b918d596582bfe95725038586dbee6ae702df0adeba48ecb914b646f
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
