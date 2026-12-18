@@ -86,6 +86,8 @@
 
 [Qwen3.5-0.8B-Base의 어텐션에 두 시점의 정보를 따로 쓴 결과](../research/results/rtm-autoresearch-1883-temporal.json), 10% 반전 혼합에서 쓰기 제거 대비 실제 고장과 규칙 복귀 시 오차가 줄고 규칙 변화 시에는 늘었다. 전체 도구 이득은 −0.0000016이었다. [같은 행렬의 직접 근사](../research/results/rtm-autoresearch-1885-temporal-cross.json)와 실제 판독 가운데 정답에 따라 고를 때에도 근사 대비 집합별 최대 이득은 0.000026 미만이었다. 실제 모델로 학습을 재현하려면 [Qwen 체크포인트](cause-attention.md)를 지정해 `python research/evaluations/rtm_carry_probe_temporal.py "$MODEL"`과 `python research/evaluations/rtm_carry_probe_temporal_cross.py "$MODEL"`을 실행한다.
 
+[훈련 때도 평가와 같은 방식으로 확인 대상을 고른 실험](../research/results/rtm-autoresearch-1889-aligned-fit.json)에서 규칙 변화 시 손실이 일부 줄었지만 여전히 내부 기억 제거보다 불리했다. 후속 요청 15,746건에서 확인 응답 하나가 뒤집힐 확률을 10%로 둔 평균 제곱 오차는 내부 0.170313, 직접 곱 0.170309, 고정 20% 약화 0.170261이었다. [정답을 미리 가정한 상한](../research/results/rtm-autoresearch-1890-temporal-bound.json)은 가중치 범위의 제약만으로 실패가 설명되지는 않음을 보인다. 이 상한은 학습 가능한 성능을 뜻하지 않는다. 새 가중치의 재현 명령은 `python research/evaluations/rtm_carry_probe_aligned_fit.py "$MODEL"`이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -193,6 +195,8 @@ check_result probe_temporal_score 1883-temporal 4edaad708d7b865539561b32be86f8e0
 check_result probe_temporal_cross_score 1885-temporal-cross fdb557fa1bb92a20678271704a4467566d42fb4c4530fd540c966c7bc3b44c19
 python research/evaluations/rtm_carry_probe_aligned_receipts.py
 python research/evaluations/rtm_carry_probe_aligned_data.py
+check_result probe_aligned_score 1889-aligned-fit fe9cf3b957bb3aea106ac6a9ed05145f744721e54b24d1f52b2dbb3e0aabe5be
+check_result probe_temporal_bound 1890-temporal-bound
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
