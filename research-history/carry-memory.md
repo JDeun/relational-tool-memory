@@ -1474,6 +1474,10 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [여섯째 관측 시점의 고장 추정치로 반영률을 낮춘 R3504](../research/results/rtm-autoresearch-3504-attenuation.json)는 R3456의 네 조건에서 모두 평균 오차를 낮췄다. 하지만 앞선 두 시험의 여덟 조건에서는 모두 오차가 커졌다. R3456에서도 이력 77을 가상으로 제외하면 기존 내부 방식보다 오차가 컸다. 이 규칙은 채택하지 않았다.
 
+## 고장 확률을 최신 관측으로 갱신하면 회복할까
+
+[배율의 갱신 시점을 바꾼 R3512](../research/results/rtm-autoresearch-3512-alignment.json)에서 매 요청에 고장 확률을 새로 적용하자 R3456의 평균 이득이 −9.420에서 +0.272로 바뀌었다. 단위는 한 번 확인한 경우 대비 Brier 감소량의 10⁶배다. R3086과 R3246은 기존 내부 RTM보다 나빠졌고, R3456에서 이력 77을 제외해도 기존 내부보다 낮았다. 배율 갱신은 외부 계산이며 이 변경은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2206,6 +2210,7 @@ check_result online_budget_split 3480-reliance-split
 check_result online_budget_deletion 3488-deletion
 check_result online_budget_impact 3496-impact
 check_result online_budget_attenuation 3504-attenuation
+check_result online_budget_alignment 3512-alignment
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
