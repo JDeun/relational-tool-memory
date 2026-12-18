@@ -1464,6 +1464,12 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [이력 256개를 하나씩 제외해 본 R3488](../research/results/rtm-autoresearch-3488-deletion.json)에서 한 이력을 제외하면 20% 고정 반영과 전부 반영의 순위가 뒤집혔다. 정답을 보고 고른 공통 최적 비율은 전체 29.67%, 한 이력을 제외한 경우 18.00~69.16%였다. 한 비율을 모든 환경에 쓸 근거는 부족하다. 주 시험에서는 모든 이력을 유지했다.
 
+## 한 이력이 두 고정 비율의 순위를 바꾼 이유
+
+[영향이 가장 컸던 이력의 계산 R3496](../research/results/rtm-autoresearch-3496-impact.json)에서 확인 응답은 검사 장치가 고장 난 동안 도착했다. 이 이력에서 추가 확인을 20%만 반영하는 것이 전부 반영하는 것보다 고장 중에는 유리했고, 고장이 끝난 뒤에는 불리했다. 최초 기록이 원본과 일치한 경로와 정정된 경로에서 방향이 같았다.
+
+두 일정 평균에서 한 이력을 제외할 때 변하는 차이는 +18.530이었다. 이 가운데 +18.418은 이력 자체에서 발생했다. 단위는 Brier 감소량의 10⁶배다. 정답으로 고른 한 사례여서 고장 중에는 항상 덜 믿어야 한다고 결론낼 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2194,6 +2200,7 @@ check_result online_budget_matched 3464-matched
 check_result online_budget_centroid_score 3472-centroid-score
 check_result online_budget_split 3480-reliance-split
 check_result online_budget_deletion 3488-deletion
+check_result online_budget_impact 3496-impact
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
