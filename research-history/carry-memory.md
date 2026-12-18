@@ -1088,6 +1088,12 @@ Qwen3.5-0.8B에서 전달 내용이 원본과 일치할 때도 경험의 비중�
 
 분산 벌점을 두 배로 높이자 변화 시점을 옮긴 두 일정에서는 전체와 규칙 복귀 모두 내부 방식이 같은 학습을 한 직접 결합과 관계 제거보다 평균적으로 앞섰다. 그러나 넷째 기회에 확인하면 고장 중의 손해가 더 커졌고 통상 조건에서는 기존 판독을 이기지 못했다. 개발 자료에서 나온 차이로 두 후보 모두 채택하지 않았다.
 
+## 요청마다 가장 유리한 신뢰 판단을 골라도 손해가 남을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/9b5bf2df) · [구간별 상한](../research/results/rtm-autoresearch-2980-routing-bound.json)
+
+변화 시점을 옮기고 넷째 기회에 확인한 고장 구간에서, 정답을 보고 다섯 내부 방식의 예측을 요청마다 자유롭게 섞어도 확인 무시보다 오차가 컸다. 다섯 예측이 같은 경로의 손해 262.190을 나머지 경로에서 얻을 수 있는 최대 이득 257.175로 상쇄할 수 없었다. 단위는 Brier 차이의 백만 배다. 이 결과는 다섯 예측 사이에서만 고르는 방법에 한정된다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1636,6 +1642,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_dispersion_ch
 check_result online_current_pool_response_dispersion 2968-dispersion 281ab778637d2fc6f5d982f84ececa5e045d6c9e4fc3cecf72feea2f5fb9ab21
 python research/evaluations/rtm_carry_online_current_pool_response_paired_cost_checks.py
 check_result online_current_pool_response_paired_cost 2975-paired-cost ed5c960d0a366f2144db970bf260a033214666e8bcb691509085fe634d94dd20
+python research/evaluations/rtm_carry_online_current_pool_response_routing_bound_checks.py
+check_result online_current_pool_response_routing_bound 2980-routing-bound da31df4753ca14d19c1d3e2f6e411291beaf808adcfabe172d117c083f3904cd
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
