@@ -9791,3 +9791,7 @@ R1963과 R1966의 내부·직접 신경망 네 가지에서 이미 학습된 방
 ### R1639 Gemma E2B 원본과 중간 검산
 
 [Gemma 원본](../research/results/rtm-autoresearch-1639-gemma-e2b.json.gz)의 SHA-256 `8300e478346ad24b781c65ba40375acc70c1e91dc48ecfa544f8f496aeb3c16e`이 GB10과 일치했다. 새 학습 없이 24,576건을 판독하는 데 2,335.71초가 걸렸으며 최대 할당은 11,595,166,720바이트였다. 23,018건에서 내부 쓰기로 점수가 변했다. 입력과 고정 행렬을 대조했고 여섯 검사 및 일반 입력 612건의 최대 로짓 차이는 모두 0이다. 세 백본의 원본 검산을 마쳤다. 이 단계에서는 도구 정답을 사용한 공동 채점을 하지 않았다.
+
+### R1639 세 백본의 예측 공동 고정
+
+[공동 예측](../research/results/rtm-autoresearch-1639-internal.json.gz) · [재구성](../research/evaluations/rtm_carry_rollout_seal.py). 세 원본에서 원인만·결과만·결합 판독을 두 번 재구성해 일치를 확인했다. 내용 해시는 `60bcc59b3d569ee55579aa0aa8d453d5caf90d724f4ac53f60cc2033bd8e41c6`, 압축 파일의 SHA-256은 `c55dc51b0b2e6101b722ac65e57bd606dd3fe3d7981df5c19b6b766c38e5cd91`이다. R1637 입력, R1638 직접 판독과 제거 예측을 대조했다. R1639와 R1870–1871의 성능 판정에 이 자료를 사용한다.
