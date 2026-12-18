@@ -1379,6 +1379,10 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 [R3312의 우세](#다음-관측이-오면-신뢰도를-다시-계산하는-게-나았을까)는 훈련 순서에 민감했다. 두 시험의 기존 평가 이력으로 반복한 결과다. 이 비교에서 재판독 자체는 추적할 가치가 있지만, 비용이 높은 모델 내부 경로를 우선할 근거는 부족하다.
 
+## 재판독할 때까지의 결과만 첫 판단에 반영해 학습하면
+
+[사용 기간을 나눈 R3336](../research/results/rtm-autoresearch-3336-interval-score.json)에서는 첫 판단을 유지하는 동안의 결과로 첫 반영 비율을 학습했다. 새 관측이 들어와 다시 판단하면 그 뒤의 결과는 두 번째 판단에 반영했다. 기존 학습과 순서를 맞춰 비교한 결과 8개 중 4개 조건에서만 개선됐다. 첫 확인 대비 평균 Brier 감소량은 10⁶배 단위로 41.751에서 41.607로 줄었다. 손해 구간은 40개 중 10개로 같았다. 이 변경은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2056,6 +2060,10 @@ python research/evaluations/rtm_carry_online_budget_refresh_checks.py
 # done
 check_result online_budget_order_score 3324-orders
 python research/evaluations/rtm_carry_online_budget_order_checks.py
+# 실제 사용 기간으로 학습한 가중치를 재현하려면 아래 두 줄도 실행한다.
+# python research/evaluations/rtm_carry_online_budget_interval.py "$QWEN_08" "$work/3333-interval.npz"
+# cmp "$work/3333-interval.npz" research/results/rtm-autoresearch-3333-interval.npz
+check_result online_budget_interval_score 3336-interval-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
