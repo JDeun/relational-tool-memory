@@ -1112,6 +1112,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 다음 관측 전까지 확인의 영
 
 기존 다섯 시험에서 일치와 오류에 서로 다른 고정 비율을 써도 전체 성능과 고장 보호를 함께 달성할 수 없었다. 기록별로 학습하니 내부 방식이 기존보다 네 복귀에서 나아졌지만 전체 세 곳에서 밀렸다. 같은 계수에서 관계를 끈 대조보다는 네 전체에서 앞섰고 네 복귀에서는 뒤졌다. 공통 입력만 따로 학습한 대조와 비교하면 전체 두 곳에서 앞섰다.
 
+## 확인 직후에 개별 기록의 신호가 꼭 필요할까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/bb5d9b4d) · [평균과 시험별 결과](../research/results/rtm-autoresearch-3007-neutral-cells.json)
+
+첫 후속 관측 이후의 판독을 같게 두고 확인 직후의 내부 신호만 바꿨다. 신호를 0으로 바꾸면 네 조건 모두 전체 성능이 떨어졌지만, 일치 여부와 확인 순번별 평균으로 바꾸면 경보 일정 두 곳의 전체 오차가 오히려 줄었다. 관계 신호가 0보다 좋다는 사실만으로 개별 기록이 유용하다고 볼 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1668,6 +1674,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_partial_check
 check_result online_current_pool_response_partial 2992-partial de3c26e8d576471c463de257daab0001877a142aa8d56568c61e9d1d21b57415
 python research/evaluations/rtm_carry_online_current_pool_response_neutral_checks.py
 check_result online_current_pool_response_neutral 3000-neutral 0585785efe1b2d311849728d8815c131cd9e804b713020c00d019947a939977d
+python research/evaluations/rtm_carry_online_current_pool_response_neutral_cells_checks.py
+check_result online_current_pool_response_neutral_cells 3007-neutral-cells e2fe86d89cd911ae4b9d608d76c959a310c79796915905276823cb961bb775e3
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
