@@ -14,12 +14,16 @@ REF = "8b14a56a786253e4e9d5c73931e2cb41186c6ce340a8a42b288853143593d26b"
 
 def load(lock):
     pred, later = previous.load(run.LOCK)
-    assert study.sha(run.PATH) == lock
+    return extend(pred, later, run.PATH, lock, run.fit.PATH, run.LOCK, "invariant_", 33)
+
+
+def extend(pred, later, path, lock, prior_path, prior_lock, prefix, size):
+    assert study.sha(path) == lock and study.sha(prior_path) == prior_lock
     with (
-        np.load(run.PATH, allow_pickle=False) as f,
-        np.load(run.fit.PATH, allow_pickle=False) as old,
+        np.load(path, allow_pickle=False) as f,
+        np.load(prior_path, allow_pickle=False) as old,
     ):
-        assert str(f["prior"]) == run.LOCK
+        assert str(f["prior"]) == prior_lock
         for k in (
             "source",
             "held",
@@ -37,8 +41,8 @@ def load(lock):
             assert 0 <= v.min() <= v.max() <= 1
             p = pred["update"].copy()
             p[:, later] = v
-            pred["invariant_" + k] = p
-    assert len(pred) == 33
+            pred[prefix + k] = p
+    assert len(pred) == size
     return pred, later
 
 

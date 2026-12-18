@@ -89,7 +89,7 @@ def predict(b, s):
     return y[..., 1].sum(-1) / y.sum((-2, -1))
 
 
-def fit(reader, kind, inputs, schedule):
+def fit(reader, kind, inputs, schedule, sample_weight=None):
     x, b, y = inputs
     w = net.initial().requires_grad_()
     optimizer = torch.optim.Adam([w], lr=0.01)
@@ -99,7 +99,10 @@ def fit(reader, kind, inputs, schedule):
         z = write(x[:, idx].reshape(-1, 2, 8), w)
         score = reader.score(z, kind).reshape(2, -1, 4)
         p = predict(b[:, idx], score)
-        err = (p - y[idx]).square().mean(1)
+        losses = (p - y[idx]).square()
+        if sample_weight is not None:
+            losses = losses * sample_weight[:, idx]
+        err = losses.mean(1)
         value = 0.9 * err[0] + 0.1 * err[1]
         value.backward()
         assert torch.isfinite(w.grad).all()
@@ -129,9 +132,14 @@ def check(reader, x, b, w):
 
 
 def prepare(
-    path, *, training_data=(train.PATH, TRAIN, train.timing.TRAIN), transform=None
+    path,
+    *,
+    training_data=(train.PATH, TRAIN, train.timing.TRAIN),
+    transform=None,
+    weight_fn=None,
 ):
     inputs = training(*training_data)
+    sample_weight = weight_fn(inputs[1]) if weight_fn is not None else None
     x, b, lag = held()
     if transform is not None:
         inputs = (transform(inputs[0]), *inputs[1:])
@@ -147,7 +155,7 @@ def prepare(
     losses = []
     for k in KINDS:
         start = perf_counter()
-        w, loss = fit(reader, k, inputs, schedule)
+        w, loss = fit(reader, k, inputs, schedule, sample_weight)
         times["train"][k] = perf_counter() - start
         weights.append(w.numpy())
         losses.append(loss)
@@ -167,6 +175,11 @@ def prepare(
     assert before.shape == (6, 248320) and torch.equal(before, after)
     assert all(v.grad is None for v in reader.base.net.model.parameters())
     return {
+        **(
+            {"sample_weight": sample_weight.numpy()}
+            if sample_weight is not None
+            else {}
+        ),
         "source": np.array(training_data[1]),
         "held": np.array(HELD),
         "names": np.array(KINDS),
