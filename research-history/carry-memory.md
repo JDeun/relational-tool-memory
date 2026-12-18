@@ -156,6 +156,22 @@
 
 재학습하려면 Qwen3.5-0.8B-Base의 로컬 경로를 `MODEL`에 넣고 아래 재현 환경에서 `python research/evaluations/rtm_carry_delivery_contrast_policy.py "$MODEL"`과 `python research/evaluations/rtm_carry_delivery_duration_policy.py "$MODEL"`을 사용한다. 저장한 예측의 검산에는 모델이 필요하지 않다.
 
+## 연속 오류와 독립 오류의 차이
+
+같은 기계가 연속으로 잘못된 값을 보냈다면 인접한 기록도 다시 볼 이유가 생긴다. 서로 독립적인 입력 실수라면 이 추론의 근거가 약하다. [새 이력 256개와 로컬 도구 요청 16,384건](../research/results/rtm-autoresearch-1988-revision-transfer.json)에서 오류율을 20%로 맞추고 오류가 이어지는 정도만 바꿨다. 전달 오류는 모의했고, 같은 기록을 같은 시점에 한 번 확인했다.
+
+| 관련 기록까지 재평가한 Brier 이득 | 기존 시기 | 변경 시기 |
+|---|---:|---:|
+| 지속 오류 | +.00023064 | +.00004579 |
+| 독립 오류 | −.00000346 | −.00004901 |
+| 두 이득의 차이와 95% 구간 | +.00023411 [+.00015590, +.00031661] | +.00009480 [+.00002960, +.00016167] |
+
+두 조건의 차이가 재현됐다. 독립 오류에서 개별 손해의 구간은 모두 0을 포함했다. [개발 이력에서 확인한 차이](../research/results/rtm-autoresearch-1986-propagation.json)와 방향이 같다. [전달 과정과 위치별 영향](../research/results/rtm-autoresearch-1990-channel-effects.json)을 나눠 보니 독립 오류에서 인접한 기록까지 연관 지은 단계의 손해가 컸다. [관측으로 두 과정을 구분한 개발 실험](../research/results/rtm-autoresearch-1992-persistence-gate.json)에서 오류 유형의 추정은 나아졌지만, 그 확률이 절반을 넘을 때만 공동 갱신하면 항상 공동 갱신할 때보다 최종 예측 오차가 늘었다.
+
+[같은 새 이력에서 52개 방식을 비교](../research/results/rtm-autoresearch-1983-duration-transfer.json)했다. Qwen 내부가 재확인 시점을 고르면 같은 학습 목표의 직접 계산보다 평균 오차가 .00002159, .00001459 컸다. 두 차이의 95% 구간 모두 0을 포함했다. [학습 목표 변경 효과](../research/results/rtm-autoresearch-1984-objective-difference.json)에서도 내부 판독이 더 나아졌다는 근거는 없었다. 이 후보는 채택하지 않았다.
+
+예측을 직접 다시 생성하려면 R1981은 `python research/evaluations/rtm_carry_delivery_duration_features.py a2c51f1f7c241fc5a6ef8534d10ba4592c2e226730327dd8296aec9cac191629`, R1982는 `python research/evaluations/rtm_carry_delivery_duration_frozen.py "$MODEL" 283aa537c5e763b3f2f671f4ffe629bf3c2d3bdcf6daccd8dd544a84f03a2da5`을 사용한다. 아래 검산은 저장한 예측을 읽어 채점한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -322,6 +338,16 @@ python research/evaluations/rtm_carry_delivery_duration.py
 check_result delivery_duration_score 1967-duration 468ddaa9372111139f6fecec047df549d13129b06dc02ef26cee486fa8b1cd31
 check_result delivery_scale_sweep 1968-scale-sweep 2f788d7099e76ab67b63c74e989c0fc317b5b6c65ba4cac91caef25951223ffc
 python research/evaluations/rtm_carry_retained_checks_trial.py
+python research/evaluations/rtm_carry_delivery_propagation.py
+check_result delivery_propagation_score 1986-propagation
+python research/evaluations/rtm_carry_delivery_revision_frozen.py
+check_result delivery_duration_trial 1983-duration-transfer
+check_result delivery_duration_difference 1984-objective-difference 60fa7cf8ff153fe0270d1b1eea2c088f4949883b1c45030e3e319080f0e585c2
+check_result delivery_revision_trial 1988-revision-transfer 60fa7cf8ff153fe0270d1b1eea2c088f4949883b1c45030e3e319080f0e585c2
+python research/evaluations/rtm_carry_delivery_channel.py
+check_result delivery_channel_score 1990-channel-effects
+python research/evaluations/rtm_carry_delivery_persistence.py
+check_result delivery_persistence_score 1992-persistence-gate a62826ab97e6c88284f24cf41a70182b195d44f468290548d02047e7dcab4b5c
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
