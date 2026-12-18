@@ -44,8 +44,8 @@ def select(values, cuts):
     return np.stack([*first, fixed, np.full_like(fixed, -1)])
 
 
-def validate_policy(choices, values, flips):
-    assert choices.shape == (len(POLICIES), len(flips), 9)
+def validate_policy(choices, values, flips, names=POLICIES):
+    assert choices.shape == (len(names), len(flips), 9)
     assert choices.min() >= -1 and choices.max() <= 7
     for j in range(8):
         prefix = flips % (1 << (j + 1))

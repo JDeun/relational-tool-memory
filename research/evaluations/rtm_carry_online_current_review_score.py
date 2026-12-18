@@ -18,12 +18,13 @@ PRICE = 0.0001
 def load(lock):
     assert model.sha(verify.PATH) == lock
     with np.load(verify.PATH) as f:
-        data = trial.prepare(str(f["source"]))
+        assert model.sha(trial.PATH) == str(f["source"])
         with np.load(trial.PATH) as g:
+            data = trial.prepare(str(g["source"]))
             assert set(data) == set(g.files)
             for k, v in data.items():
                 np.testing.assert_array_equal(v, g[k])
-        check = verify.validate(data, f)
+        check = verify.validate(data, {k: f[k] for k in f.files})
         n = len(f["history"])
     with np.load(select.PATH) as f:
         cuts = f["cuts"].tolist()
@@ -38,12 +39,12 @@ def paid(raw, start):
     return raw + PRICE * charges.reshape(-1, 3, 128, 64)[None]
 
 
-def frequencies(doc):
+def frequencies(doc, names=select.POLICIES):
     def rate(mask):
         return float((mask @ select.WEIGHT).mean())
 
     rows = {}
-    for i, k in enumerate(select.POLICIES):
+    for i, k in enumerate(names):
         selected = doc["choices"][i]
         call = selected >= 0
         wrong = (((doc["flips"] >> np.maximum(selected, 0)) & 1) > 0) & call
