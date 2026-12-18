@@ -1427,6 +1427,21 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [수식과 두 시험의 예측값으로 검산한 R3408](../research/results/rtm-autoresearch-3408-veto.json)에서 두 번째 예측이 실제 확률이라고 가정하면, 답 도착 후 예측이 바뀐 요청의 가중 비중 98.84%에서 아예 반영하지 않는 것이 벌점 기준의 최적해였다. 이 요청들은 추가 정보로 얻을 수 있는 기대 오차 감소량의 30.88%를 차지했다. 실제 확률을 알아낸 결과가 아니다. 벌점 자체가 작은 교정을 거부하도록 유도할 수 있다는 뜻이다.
 
+## 처음 판단을 맞추고 마지막 선택만 비교하면
+
+새 증거가 도착한 뒤 내부 RTM의 오차가 더 많이 줄어도, 처음부터 더 많이 틀렸다면 마지막 선택이 더 정확하다는 뜻은 아니다. [방식별 재판독 효과 R3428](../research/results/rtm-autoresearch-3428-increment.json)과 [마지막 선택만 바꾼 R3436](../research/results/rtm-autoresearch-3436-exchange.json)에서 이를 분리했다. 아래 수치는 8개 조건의 평균 Brier 감소량을 10⁶배 한 값이다. 양수가 개선이다.
+
+| 학습 구성 | 내부 재판독 효과 | 직접 학습의 재판독 효과 | 직접 학습에서 마지막 판독만 내부로 교체 |
+|---|---:|---:|---:|
+| 기존 입력 | +0.403 | +0.841 | −0.218 |
+| 원인 확률 | +1.200 | +1.059 | −0.207 |
+| 요청별 손해 벌점 | −0.147 | −0.077 | −0.011 |
+| 이력별 손해 벌점 | −0.094 | −0.665 | +0.744 |
+
+원인 확률을 쓰면 내부 방식이 더 많이 만회했다. 그래도 마지막 선택의 평균 오차는 직접 학습이 더 작았다. 방식별 효과와 차이 252개, 마지막 판독을 교체한 효과 108개에서 각각 동시 95% 하한이 0보다 높은 비교는 없었다.
+
+[이력별 손해에 벌점을 준 R3420](../research/results/rtm-autoresearch-3420-netloss-score.json)에서는 내부 방식의 첫 반영률이 요청별 벌점의 0.84%에서 50.94%로 회복됐다. 같은 벌점을 준 직접 학습을 8개 조건 모두에서 앞섰으나, 벌점 없는 기존 내부 방식과 작은 신경망 대조에는 8개 조건 모두에서 뒤졌다. 이 변경은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2134,6 +2149,19 @@ python research/evaluations/rtm_carry_online_budget_downside_checks.py
 check_result online_budget_rate 3392-rates
 check_result online_budget_joint 3400-joint
 check_result online_budget_veto 3408-veto
+# R3411~3415를 다시 훈련할 때는 새 폴더를 지정한다.
+# folder=$(mktemp -d)
+# python research/evaluations/rtm_carry_online_budget_netloss.py "$QWEN_08" "$folder"
+# for f in "$folder"/*.npz
+# do
+#   cmp "$f" "research/results/$(basename "$f")"
+# done
+check_result online_budget_netloss_score 3420-netloss-score
+python research/evaluations/rtm_carry_online_budget_netloss_checks.py
+check_result online_budget_increment 3428-increment
+python research/evaluations/rtm_carry_online_budget_increment_checks.py
+check_result online_budget_exchange 3436-exchange
+python research/evaluations/rtm_carry_online_budget_exchange_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
