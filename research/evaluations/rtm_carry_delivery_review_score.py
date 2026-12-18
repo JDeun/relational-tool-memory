@@ -50,9 +50,10 @@ def actions(doc, base, j):
 
 
 def risks(doc, base, y):
+    actions_n = len(doc["choice"])
     q = trial.scenarios()
-    values = np.empty((len(q), len(NAMES), 384, 64))
-    rates = np.zeros((len(q), len(study.RULES)))
+    values = np.empty((len(q), actions_n + 3, 384, 64))
+    rates = np.zeros((len(q), actions_n))
     for j, outcome in enumerate(y.reshape(-1, 64)):
         out, prior, _, flag = actions(doc, base, j)
         loss = (out - outcome) ** 2
@@ -65,11 +66,33 @@ def risks(doc, base, y):
     np.testing.assert_allclose(
         values[-1], 0.5 * values[0] + 0.25 * (values[4] + values[5]), atol=1e-12, rtol=0
     )
-    return values.reshape(len(q), len(NAMES), 3, 128, 64), rates
+    return values.reshape(len(q), actions_n + 3, 3, 128, 64), rates
 
 
 def report(lock):
     doc, base = load(lock)
+    rows, gates = grade(doc, base)
+    main = rows["mixture"]["effects"]
+    predicted = (
+        main["likely"]["current"]["mean"] > 0 and min(main["latest"]["panels"]) < 0.0005
+    )
+    return {
+        "run": 1908,
+        "source": lock,
+        "newTargets": 0,
+        "development": True,
+        "rows": rows,
+        "predictionMet": predicted,
+        "gates": gates,
+        "pass": all(gates.values()),
+    }
+
+
+def grade(doc, base, extra=()):
+    rules = study.RULES + extra
+    names = rules + NAMES[-3:]
+    assert len(doc["choice"]) == len(rules) and len(set(names)) == len(names)
+    index = len(study.RULES) if extra else 0
     _, _, matched, y, phase, novel = trial.prior.prev.source.direct.load()
     groups = trial.masks(base, matched, phase, novel)
     t = base["steps"][:, 3].reshape(3, 128, 1)
@@ -87,8 +110,10 @@ def report(lock):
     rows = {}
     for case, risk, rate in zip(trial.CASES, values, rates, strict=True):
         effects = {}
-        for k, v in zip(NAMES[1:], risk[1:], strict=True):
-            d = v - risk[0]
+        for i, (k, v) in enumerate(zip(names, risk, strict=True)):
+            if i == index:
+                continue
+            d = v - risk[index]
             effects[k] = {
                 s: trial.prior.prev.paired.estimate(d, draws, m)
                 for s, m in groups.items()
@@ -99,15 +124,12 @@ def report(lock):
             effects[k]["panels"] = ((d * m).sum((1, 2)) / m.sum((1, 2))).tolist()
         rows[case] = {
             "effects": effects,
-            "correctedFraction": dict(zip(study.RULES, rate.tolist(), strict=True)),
+            "correctedFraction": dict(zip(rules, rate.tolist(), strict=True)),
             "reviewedBrier": dict(
-                zip(NAMES, risk[:, groups["reviewed"]].mean(1).tolist(), strict=True)
+                zip(names, risk[:, groups["reviewed"]].mean(1).tolist(), strict=True)
             ),
         }
     main = rows["mixture"]["effects"]
-    predicted = (
-        main["likely"]["current"]["mean"] > 0 and min(main["latest"]["panels"]) < 0.0005
-    )
     gates = {
         "panels": min(min(v["panels"]) for v in main.values()) >= 0.0005,
         "paired": all(v["reviewed"]["bounds"][0] > 0 for v in main.values()),
@@ -117,16 +139,7 @@ def report(lock):
         "original": rows["original"]["effects"]["mixture"]["reviewed"]["mean"]
         >= -0.0005,
     }
-    return {
-        "run": 1908,
-        "source": lock,
-        "newTargets": 0,
-        "development": True,
-        "rows": rows,
-        "predictionMet": predicted,
-        "gates": gates,
-        "pass": all(gates.values()),
-    }
+    return rows, gates
 
 
 if __name__ == "__main__":
