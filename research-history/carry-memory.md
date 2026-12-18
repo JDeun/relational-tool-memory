@@ -1351,6 +1351,12 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 관계 쓰기를 끄면 반영 비율이 80%로 고정된다. 이 대조보다는 8개 조건 중 6개에서 평균 오차가 작았지만, 전부 반영과 작은 신경망에 대해서는 각각 2개 조건만 앞섰다. 첫 확인만 했을 때보다 손해가 난 구간은 관계 쓰기를 끄면 7개, 켜면 10개였다. 내부 판독의 고유 이득은 아직 확인되지 않았다. 다섯 시험으로 학습하고 나머지 두 시험에서 채점했으며, 모두 과거에 분석한 개발 자료다.
 
+## 기록별로 신뢰도를 달리한 효과가 남았을까
+
+[평균 비율을 맞춘 R3304](../research/results/rtm-autoresearch-3304-individual.json)에서 Qwen 내부 판독은 각 조건의 평균 비율을 일괄 적용하는 경우보다 8개 중 6개 조건에서 오차가 작았다. 하지만 나머지 두 조건의 손해가 더 커서 전체 평균은 나빠졌다. 전부 반영을 기준으로 시점을 나누면 일곱째 관측 전에는 이득이 있었고 이후에는 손해가 더 컸다. 일곱째 관측이 답보다 앞선 이력도 포함하므로 처음 정한 비율을 오래 유지한 탓이라고 단정할 수 없다.
+
+작은 신경망만 평균 비율과 집단별 비율 대조를 모두 통과했다. 평균 이득 차이가 작고 앞선 실험에서 전부 반영보다 전체 평균이 낮았다. 이 결과만으로 작은 신경망을 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2013,6 +2019,7 @@ check_result online_budget_request 3284-request
 # cmp "$work/3293-trust.npz" research/results/rtm-autoresearch-3293-trust.npz
 check_result online_budget_trust_score 3296-trust-score
 python research/evaluations/rtm_carry_online_budget_trust_checks.py
+check_result online_budget_individual 3304-individual
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
