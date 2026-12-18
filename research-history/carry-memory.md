@@ -862,6 +862,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 
 [기존 네 모델 시험의 원인별 재분석](experience-trust-followup.md#r26712674-검사-장치-고장과-규칙-변경에서-반대로-나타난-평균-차이)에서 검사 장치 고장 중에는 네 모델 모두 공동 갱신보다 평균 오차가 작았다. 실제 규칙 변경과 복귀에서는 모두 컸다. 고장 중에도 확인 시점이 달라진 환경에서 넷째 기록을 확인하면 네 모델 모두 뒤졌다. 48개 동시 구간이 모두 0을 포함했고, 실제 고장 여부는 채점에만 썼다.
 
+## 확인한 기록과 관련 기록의 영향이 충돌하면 어떻게 할까
+
+[개발 이력 384개에서 확인한 결과](experience-trust-followup.md#r26752680-충돌할-때만-갱신-범위를-조절한-결과), 충돌할 때만 RTM의 전파 비율을 쓰면 항상 쓸 때보다 오차가 줄었다. 하지만 규칙 복귀 때는 고장 때보다 두 배 이상 자주 충돌했다. 두 일정의 전체 및 복귀에서 관련 기록을 항상 함께 갱신하는 직접 계산의 평균 오차가 더 작았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1323,6 +1327,8 @@ python research/evaluations/rtm_carry_online_current_pool_interval_checks.py
 check_result online_current_pool_interval 2670-interval 2869f316144f3f1d318d04a6167469791571521a06990957a62e53a3f6e65ccf
 python research/evaluations/rtm_carry_online_current_spread_fault_checks.py
 check_result online_current_spread_fault 2674-fault 5d3e01054e606e1e45c32657989ed46ea739d8d46ce97d73d139eb64fe3301a2
+python research/evaluations/rtm_carry_online_current_pool_conflict_checks.py
+check_result online_current_pool_conflict 2680-conflict 2dea84aa911a7ff7305ccffb2829ce95bd2a02e2a39c81656815cc15c6c16349
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
