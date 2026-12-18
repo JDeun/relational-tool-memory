@@ -776,6 +776,25 @@ python "${s}_refresh_score.py" "$hash"
 
 [직접 계산으로 설명되는 부분을 뺀 실험](experience-trust-followup.md#r25772583-직접-계산에-내부-출력을-추가한-결과)에서 Qwen3.5-0.8B의 보정은 두 일정 모두 규칙 복귀 후 평균 오차를 줄였지만 전체 평균 오차는 늘렸다. [비중을 올리거나 내린 효과를 분리](experience-trust-followup.md#r25842587-신뢰도-조정을-방향별로-분리한-결과)하자 낮추는 쪽에서 이 차이가 나타났다. [상향만 적용한 개발 비교](experience-trust-followup.md#r25882592-개별-상향과-일괄-상향의-비교-결과)에서 네 평균이 공통 직접 계산보다 좋았지만 훈련에서 상향 폭을 맞춘 일괄 조정에는 세 지표만 앞섰다. 동시 하한은 모두 0 이하였다.
 
+## 원본을 확인한 뒤 새로 얻은 정보가 도움이 될까
+
+[Qwen3.5-0.8B에서 두 응답을 가정한 실험](experience-trust-followup.md#r25932600-원본을-확인한-뒤-새로-알게-된-값의-효과)에서 원본을 확인하기 전의 예상과 실제 응답의 차이만 따로 반영했다. 도구 원본은 한 번만 확인했다. 기존 내부 보정보다 개발 이력 384개의 전체 평균 오차는 두 일정에서 각각 0.00001766, 0.00000530 낮았고, 출처가 맞고 규칙이 돌아온 구간에서는 0.00003473, 0.00005232 높았다. 같은 두 입력을 쓰는 직접 계산과 비교하면 전체 오차는 조금 높고 복귀 구간의 오차는 낮았다. 60개 비교에서 동시 하한이 양수인 경우가 없어 채택하지 않았다.
+
+아래 재현 목록의 `check_result`는 저장된 두 응답의 판독을 쓴다. 판독 자체를 다시 만들려면 연구용 환경에서 R2595와 R2598 출력이 없는 별도 복제본과 Qwen3.5-0.8B 체크포인트를 사용한다. 시간 측정 때문에 파일 해시는 달라질 수 있어 입력·점수·검사 오차를 대조한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_pool
+r=research/results/rtm-autoresearch
+python "${s}_replies.py" "$QWEN_08"
+reads=$(shasum -a 256 "$r-2595-replies.npz" | cut -c1-64)
+python "${s}_reply_fit.py" "$reads" > "$r-2598-replies.json"
+trained=$(shasum -a 256 "$r-2598-replies.json" | cut -c1-64)
+python "${s}_reply_score.py" "$trained"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1207,6 +1226,9 @@ check_result online_current_pool_direction 2587-direction
 python research/evaluations/rtm_carry_online_current_pool_uniform_checks.py
 check_result online_current_pool_uniform 2590-uniform
 check_result online_current_pool_uniform_score 2592-uniform 5a1283a8882c87facc644eb067c7487471f71dfa7953bdf74df32a38fcb9da07
+python research/evaluations/rtm_carry_online_current_pool_reply_checks.py
+check_result online_current_pool_reply_fit 2598-replies c5cbb80ea55f49998e4cab8ef654d547f3938c11608b56183e65eecaec5f4c79
+check_result online_current_pool_reply_score 2600-replies 89cc4ee38658b275342a1163f2cd38479df33ec6855a7eacdc1e42dbb38f3c66
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
