@@ -86,7 +86,7 @@ def check_axes():
     assert not score.summarize(rows)["conditionPass"]
 
 
-def audit(path=PATH, output=train.output, stages=None, prior=None):
+def audit(path=PATH, output=train.output, stages=None, prior=None, fewer_losses=False):
     check_axes()
     doc = json.loads(path.read_text())
     if stages is None:
@@ -177,6 +177,7 @@ def audit(path=PATH, output=train.output, stages=None, prior=None):
             and wins >= 5
             and means[:, 0].mean() > original.mean()
             and sum(v[0] < 0 for k, v in avg.items() if not k.endswith("/all"))
+            + int(fewer_losses)
             <= sum(v[0] < 0 for k, v in old.items() if not k.endswith("/all"))
         )
     assert bool(passed) == doc["pass"]

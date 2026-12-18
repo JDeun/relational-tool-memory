@@ -1411,6 +1411,10 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [다섯 반영 비율을 먼저 평균한 R3380](../research/results/rtm-autoresearch-3380-ensemble.json)에서는 학습 순서에 따른 예측 변동만큼 평균 제곱 오차가 줄었다. 그러나 원인 확률을 사용한 경우에도 내부 방식의 첫 확인 대비 Brier 감소량은 10⁶배 단위로 41.260, 직접 학습은 41.821이었다. 내부 방식의 손해 구간은 9개로 그대로였다. 다섯 번 판독하는 비용을 들여도 이 차이가 해소되지 않았다.
 
+## 예측을 악화시킨 변경에 벌점을 더 주면
+
+[추가 손해를 두 배로 계산한 R3392](../research/results/rtm-autoresearch-3392-downside-score.json)에서 평균 오차와 손해 구간 수가 모두 나빠졌다. 두 번째 확인을 한 뒤 내부 RTM이 반영한 비율은 [별도 진단](../research/results/rtm-autoresearch-3392-rates.json)에서 평균 91.05%에서 0.84%로 떨어졌다. 확인이 필요한 경우까지 대부분 무시했다. 40개 중 손해를 본 구간은 9개에서 16개로 늘었다. 직접 학습과 작은 신경망의 반영률도 1% 미만이었다. 개별 요청에 손해가 나면 벌점을 두 배로 주는 방식은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2106,6 +2110,16 @@ check_result online_budget_return 3360-return
 check_result online_budget_cause_score 3372-cause-score
 python research/evaluations/rtm_carry_online_budget_cause_checks.py
 check_result online_budget_ensemble 3380-ensemble
+# 같은 평가 입력으로 다섯 순서의 훈련을 재현할 수 있다.
+# folder=$(mktemp -d)
+# python research/evaluations/rtm_carry_online_budget_downside.py "$QWEN_08" "$folder"
+# for f in "$folder"/*.npz
+# do
+#   cmp "$f" "research/results/$(basename "$f")"
+# done
+check_result online_budget_downside_score 3392-downside-score
+python research/evaluations/rtm_carry_online_budget_downside_checks.py
+check_result online_budget_rate 3392-rates
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
