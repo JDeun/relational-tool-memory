@@ -1166,6 +1166,14 @@ Qwen3.5-0.8B의 계수를 고정하고 확인 직후에 읽는 내부 신호만 
 
 기존 다섯 시험에서 각 모델의 내부 신호와 그 신호의 쌍선형 근사에 같은 방식으로 별도 계수를 학습했다. 내부가 근사보다 평균 오차가 작았던 조건은 네 모델 합계 32개 중 30개였다. 그러나 MLP6 단독과 다른 대조까지 모두 이긴 조건은 11개였다. 네 모델은 같은 요청을 사용하고 전체와 복귀 구간이 겹친다. 이 개수는 독립적인 성공 횟수가 아니다.
 
+## 새 요청에서도 내부 판독이 같은 모델의 수식 근사보다 나았을까?
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/892f5c1d) · [예측 공개](https://github.com/JDeun/relational-tool-memory/commit/71fc647d) · [독립 시험 결과](../research/results/rtm-autoresearch-3086-increment.json)
+
+새 요청 16,384건에서 내부 판독이 같은 모델의 근사보다 평균 오차가 작았던 조건은 32개 중 24개였다. Qwen 2B가 8개 중 8개로 가장 많았고 다섯 대조를 모두 이긴 조건은 6개였다. 이 모델이 전체 요청에서 근사보다 줄인 Brier 오차는 약 0.00000010~0.00000045였다. 160개 비교의 동시 95% 하한은 하나도 양수가 아니었다.
+
+네 모델 모두 확인을 무시할 때보다 전체 평균 오차는 줄었다. 그러나 변화 시점을 옮기고 넷째 기회에 확인하면 검사 장치 고장 구간과 미경험 이력 구간에서 오차가 늘었다. 경보에 맞춰 확인했을 때는 이 두 구간에서도 평균 오차가 줄었다. 기존 경험을 확인하고 쓰는 시점과 모델 내부 계산의 추가 이득을 구별해야 한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1740,6 +1748,9 @@ python research/evaluations/rtm_carry_online_current_pool_response_early_score_c
 check_result online_current_pool_response_early_score 3058-early-score 59bef405c6cf6fbd04f3cdd0a8258539dabd4243f6881bbf8864f92f0895d244 4d60210bf3d008e14b9c501feac90ba272fbdfda30278f2f556b3e6a9592c6fc 67e86780a3fd462db9778945446fffefecd74be3ad3a6b41f8bb89bdc2ef85c5 0b4b3c44535165df51ab073c1ca0e5572a93758d0b09f6329d052daff73825f8
 python research/evaluations/rtm_carry_online_current_pool_response_early_refit_checks.py
 check_result online_current_pool_response_early_refit 3066-early-refit 896f4365e0ac7b4e57b02c7bad7dc2c1f32a7c72d96416ad66d3151fd2e2f75e
+python research/evaluations/rtm_carry_online_current_increment_trial_checks.py
+check_result online_current_increment_trial 3086-increment
+python research/evaluations/rtm_carry_online_current_increment_audit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
