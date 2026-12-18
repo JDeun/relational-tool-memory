@@ -631,6 +631,10 @@ python "${s}_train.py" "$QWEN_08"
 python "${s}_isotonic.py" 427de9a177e187381175414ab8662404334c1503d399789d5ee5204220be8dad
 ```
 
+## 각 경험을 구분해서 믿는 데서 이득이 나왔을까
+
+[같은 확인 순번과 원본 일치 여부 안에서 비교](experience-trust-followup.md#r24332436-같은-시점과-확인-결과-안에서-비중을-다르게-주는-효과)했다. Gemma의 경보 시점 이득은 같은 집단에 평균적으로 더 높은 비중을 준 효과로 설명할 수 있었다. 집단 안에서 사례별로 비중을 다르게 준 이득은 네 백본 모두 두 일정에서 불확실했다. 다른 개발 사례로 집단 평균을 구한 분석이라 새 사례에 바로 쓰는 예측 규칙으로 볼 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1008,6 +1012,8 @@ python research/evaluations/rtm_carry_online_current_trust_port_checks.py
 check_result online_current_trust_port_score 2425-transfer f0dff9736c5e642f350bc9f1364e72ddfc5a6df1db53e5ac374ebef050e904f1 a3a3cc92c8d699040bcadecbbc93849b5a04c3c78acf286bf50fcaed92ffadb8 9e562b7fed552a5e8dd41c76c4a58a2583d09c6db59aa07ebf52047c36ade25c
 python research/evaluations/rtm_carry_online_current_trust_isotonic_checks.py
 check_result online_current_trust_isotonic_score 2432-isotonic 692091a2cc1317ddd2620117a44a38125c0d9ceba085cbe577e1920a129700c6
+python research/evaluations/rtm_carry_online_current_trust_allocation_checks.py
+check_result online_current_trust_allocation 2436-allocation
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
