@@ -1070,6 +1070,12 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 기존 다섯 시험의 통상 경보에서 추가 학습 전보다 늘어난 오차의 약 93%는 확인 결과를 전부 반영하던 경로에서 나왔다. 이동 넷째 고장 중에는 정답을 보고 원래 보류 수준별로 가장 좋은 축소율을 골라도 내부 방식의 미확인 대비 손해가 30.036 남았다. 단위는 Brier 차이의 백만 배다.
 
+## 과거 경험의 비중을 늘리거나 줄일 때의 손익을 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/9c223215) · [계수와 결과](../research/results/rtm-autoresearch-2962-signed.json)
+
+Qwen3.5-0.8B에서 전달 내용이 원본과 일치할 때도 경험의 비중을 양쪽으로 조절하도록 학습했다. 기존 다섯 시험의 이동 경보에서 규칙 복귀 예측은 개선됐지만, 전체 오차는 네 조건 모두 추가 학습 전보다 커졌다. 통상 넷째 기회에 확인하면 복귀 때 확인을 무시한 경우에도 밀렸다. 이 변경은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1612,6 +1618,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_reconsider_ch
 check_result online_current_pool_response_reconsider 2950-reconsider 78b0ebc621086cf5f974202a51af2f9255d6809a795a407a37d0a2562353a349
 python research/evaluations/rtm_carry_online_current_pool_response_reconsider_parts_checks.py
 check_result online_current_pool_response_reconsider_parts 2955-parts 2d4138dda42ea88afd1ede0f4ae03c32ceb5254398442bc0d5d7ebbf1a5cbeb0
+python research/evaluations/rtm_carry_online_current_pool_response_signed_checks.py
+check_result online_current_pool_response_signed 2962-signed 2d4138dda42ea88afd1ede0f4ae03c32ceb5254398442bc0d5d7ebbf1a5cbeb0
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
