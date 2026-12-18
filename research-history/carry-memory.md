@@ -1094,6 +1094,12 @@ Qwen3.5-0.8B에서 전달 내용이 원본과 일치할 때도 경험의 비중�
 
 변화 시점을 옮기고 넷째 기회에 확인한 고장 구간에서, 정답을 보고 다섯 내부 방식의 예측을 요청마다 자유롭게 섞어도 확인 무시보다 오차가 컸다. 다섯 예측이 같은 경로의 손해 262.190을 나머지 경로에서 얻을 수 있는 최대 이득 257.175로 상쇄할 수 없었다. 단위는 Brier 차이의 백만 배다. 이 결과는 다섯 예측 사이에서만 고르는 방법에 한정된다.
 
+## 확인 결과를 다음 관측 전까지 보류하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/fdbd9453) · [구간별 손익과 기여](../research/results/rtm-autoresearch-2986-deferral.json)
+
+Qwen3.5-0.8B의 기존 다섯 시험에서 다음 관측 전까지 확인의 영향을 빼자 규칙 복귀 오차가 네 조건 모두 줄었다. 변화 시점을 옮겨 넷째 기회에 확인한 고장 구간에서도 확인 무시 대비 손해 30.237이 이득 22.965로 바뀌었다. 그러나 전체 오차는 기존 방식보다 네 조건 모두 늘었다. 단위는 Brier 차이의 백만 배다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1644,6 +1650,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_paired_cost_c
 check_result online_current_pool_response_paired_cost 2975-paired-cost ed5c960d0a366f2144db970bf260a033214666e8bcb691509085fe634d94dd20
 python research/evaluations/rtm_carry_online_current_pool_response_routing_bound_checks.py
 check_result online_current_pool_response_routing_bound 2980-routing-bound da31df4753ca14d19c1d3e2f6e411291beaf808adcfabe172d117c083f3904cd
+python research/evaluations/rtm_carry_online_current_pool_response_deferral_checks.py
+check_result online_current_pool_response_deferral 2986-deferral 64775d20d5b4e031d1f2fe10ff30aa1fb4752048a4b27daf4493e74affeec5b9
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
