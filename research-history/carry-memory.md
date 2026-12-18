@@ -123,6 +123,8 @@
 
 [시점을 바꾼 실험](../research/results/rtm-autoresearch-1931-stopping.json)은 기존 개발 384개 이력의 전체 24,576건으로 돌아갔다. 즉시 영향이 .01 이상이면 확인하고 기회가 없으면 마지막에 확인했다. 고정된 여덟 시점 각각보다 오차가 작았지만 현재 들어온 응답만 고려한 규칙과는 우열이 불확실했다. [정답을 아는 낙관적 상한](../research/results/rtm-autoresearch-1932-stopping-bound.json)에서도 이 시점을 고정하고 확인 대상만 바꾸면 개선 폭이 .000322였다. 채택 기준 .0005에 미달하므로 시점 선택 자체를 학습한다.
 
+[Qwen 내부에서 재확인 시점을 학습](../research/results/rtm-autoresearch-1935-stopping-policy.json)하자 기존 규칙과 비교해 13.45%의 경로에서 시점이 바뀌었다. 네 번째 고정보다 오차가 .000329 작았지만 내부 보정을 끄고 직접 규칙만 쓸 때보다 평균 오차가 .000011 컸다. 후자의 차이는 불확실했다. [한 개의 공통 기준값을 최적화](../research/results/rtm-autoresearch-1937-threshold.json)해도 개발 정답을 아는 경우의 이득 상한이 .000029였다. 재학습은 `python research/evaluations/rtm_carry_delivery_stopping_policy.py "$MODEL"`로 실행한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -259,6 +261,9 @@ python research/evaluations/rtm_carry_delivery_stopping.py
 check_result delivery_stopping_score 1931-stopping 3081d905ac8cfb0a05d6d2d08cda81b20b7a8433ac7657d4d49b71850d9a8b4d
 check_result delivery_stopping_bound 1932-stopping-bound
 python research/evaluations/rtm_carry_delivery_stopping_data.py
+check_result delivery_stopping_policy_score 1935-stopping-policy cda06b2a45109a4b33fd8c887cdf2faf2bbc4ec1d4004df28e5303edc7d02b35
+python research/evaluations/rtm_carry_delivery_threshold.py
+check_result delivery_threshold_score 1937-threshold cda06b2a45109a4b33fd8c887cdf2faf2bbc4ec1d4004df28e5303edc7d02b35 bc709cfbc64258596c05cd9d2abae4f700c496bcf2319aca1fb78f40ecfe21d0
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
