@@ -9673,3 +9673,7 @@ R1951 첫 실행은 고정 시점과의 대조 코드에서 존재하지 않는 
 두 내부 정책에서 전체 모델 대비 정규화한 동시 효과의 최대 차이는 2.24×10⁻¹⁰ 이하였다. 쓰기 둘의 개별·공동 철회, 복원 및 일반 입력 6건의 로짓 변화는 0이었다. 로컬에서 65,024개 접두에 대한 주 후보 판독은 29.90초, 같은 목적으로 학습한 직접 곱 .014초, 소형 직접 신경망 .023초였다. 입력 준비와 초기화를 제외한 한 번의 일괄 측정이다. 연구 검사 1,288개와 기본 검사 125개가 통과했다.
 
 재현은 `python research/evaluations/rtm_carry_delivery_timing_frozen.py "$MODEL" 81d92b30715e0da2978cddaa31fed7d16ecb9424ed5a6acf801f4d8aee818ce2 b3ac0a396f63894c209519e23f4c2a8e771417d9734cbb04708c8b3a9a5867e0`과 `python research/evaluations/rtm_carry_delivery_timing_commitment.py`를 쓴다. 평가 목표는 아직 요청하지 않았다.
+
+### R1957 두 위치의 입력에서 평균을 뺀 개발 예측 고정
+
+[가중치와 정지 시점](../research/results/rtm-autoresearch-1957-centered.npz) · [시간](../research/results/rtm-autoresearch-1957-times.json). SHA-256 `274da8dca7f81ae07c02e78aabf169735d722ad6dec4cf0476e17a8c784529db`. R1940의 일정과 보정 제거 선택이 모두 같았다. 16개 접두에서 정규화한 동시 효과 차이는 2.77×10⁻¹⁰ 이하였다. 철회와 복원 검사, 일반 입력 여섯 건에서 차이는 0이었다. 내부 학습·판독 시간은 34.63초·46.96초, 직접 신경망은 .043초·.034초였다. 재현은 `python research/evaluations/rtm_carry_delivery_center_policy.py "$MODEL"`로 한다. 이 개발 정책은 R1953의 독립 평가에 포함되지 않았다.
