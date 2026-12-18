@@ -16851,3 +16851,17 @@ R3324와 R3372에서 직접 학습도 각각 6/8 조건에서 개선됐다. R337
 | R3420 | 0.173 | 0.744 | −1.088 | 1.047 | −1.762 |
 
 R3372에서는 최초 비율을 계속 쓸 때 내부 방식이 0.348 뒤졌고 재판독 후 0.207 뒤졌다. 따라서 R3428의 추가 개선량 0.141은 기존 격차가 줄어든 양이다. 예측을 직접 교체한 108개 평균 검산의 최대 차이는 4.97×10⁻²⁰ 미만이었다. 이 차이들로 R3428의 해당 값을 3.76×10⁻²⁰ 이내에서 복원했다. 108개 동시 하한 중 양수는 없었고 예상과 일치했다. 세 실험 모두 두 평가 자료를 재사용했으며 두 재표집 검증은 서로 다른 비교 집합 안에서만 다중 비교를 조정했다.
+
+### R3437–3446 독립 시험용 관측 수집 절차
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/5c1c3b60) · [로컬 도구 관측](../research/evaluations/rtm_carry_online_budget_domains.py) · [확인과 중복 검사](../research/evaluations/rtm_carry_online_budget_fresh.py) · [예측 입력](../research/evaluations/rtm_carry_online_budget_inputs.py)
+
+기존 R3235의 관측 해시와 과거 식별자 집합을 재검증한다. 확인 대상은 도구의 중간 관측이며 성능을 채점할 대상 요청의 결과는 이 단계에서 수집하지 않는다. 아래는 빈 임시 폴더에서 순서대로 실행하는 방법이다. 실제 수집에서는 앞 단계가 저장한 집합을 다음 단계에서 읽도록 두 번째 명령에 `--wait 1800`을 추가했다. 세 번째 명령에 앞서 같은 스크립트의 `--precompute "$folder"`로 입력 계산을 시작했다. 캐시는 관측별 해시, 입력 코드 해시, 전달 오류 표본을 검증하고 사용한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+folder=$(mktemp -d)
+python research/evaluations/rtm_carry_online_budget_domains.py --folder "$folder"
+python research/evaluations/rtm_carry_online_budget_fresh.py --folder "$folder"
+python research/evaluations/rtm_carry_online_budget_inputs.py --folder "$folder"
+```
