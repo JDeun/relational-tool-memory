@@ -12590,3 +12590,7 @@ R2397의 두 재현 판정과 일곱 대조는 유지한다. 목표 응답 전 �
 모델 감사의 최대 오차는 3.93e−12 미만, 전달 접두에 관한 주 예측 검산은 8.89e−16 미만이었다. 준비와 공통 계산을 뺀 9,216개 입력의 판독은 내부 4.16초, 직접 결합 0.0022초, 관계 제거 3.99초였다. 독립 시험 전체에서 원본 확인은 한 경로에 한 번이다. 계산 시간은 같은 조건이 아니다. 파일 목록을 처음 생성할 때 상대 경로였던 공통 모델 가중치를 저장소 기준으로 변환할 수 없어 중단됐다. 모두 절대 경로로 해석한 뒤 동일한 예측 파일의 해시를 다시 확인했다. 변경 전후 예측 파일의 SHA-256은 `bf308fbc94a6958bdeb949593c6a70d9ad464cfe8fdbd130cbbd43327c0b758e`이다.
 
 874개 파일의 해시와 목표 응답 파일 부재를 확인했다. 서명에 사용하는 공개 목록 식별자는 `d95bf0038dd056c2441074db8c20b117c927690386c568f94644744ecf4e7240`이다.
+
+### R2396 독립 응답 수집
+
+[정답 전 공개 커밋](https://github.com/JDeun/relational-tool-memory/commit/ecf07b7f7da8ca186ac6485c60fc42194cc89e09)의 원격 해시와 등록된 모든 파일을 확인한 뒤 로컬 도구에 목표 요청을 보냈다. 통상 일정 [R2382](../research/results/rtm-autoresearch-2382-recall-outcomes.json.gz) · [R2383](../research/results/rtm-autoresearch-2383-recall-outcomes.json.gz) · [R2384](../research/results/rtm-autoresearch-2384-recall-outcomes.json.gz) · [R2385](../research/results/rtm-autoresearch-2385-recall-outcomes.json.gz)과 변화 시점 이동 [R2386](../research/results/rtm-autoresearch-2386-recall-outcomes.json.gz) · [R2387](../research/results/rtm-autoresearch-2387-recall-outcomes.json.gz) · [R2388](../research/results/rtm-autoresearch-2388-recall-outcomes.json.gz) · [R2389](../research/results/rtm-autoresearch-2389-recall-outcomes.json.gz)에서 서명과 16,384개 요청 식별자를 검산했다. 모든 응답은 같은 예측 공개 커밋과 파일 목록 식별자에 연결된다.
