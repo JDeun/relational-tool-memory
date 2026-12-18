@@ -1526,6 +1526,20 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 구간을 다시 나눠 본 R3756](../research/results/rtm-autoresearch-3756-persistence.json)에서 이력과 전달 경로마다 서로 다른 신뢰도를 주더라도 판독 사이에 한 비율을 유지하면 상한은 여전히 음수였다. 반면 판독 직후의 요청 한 건과 그 뒤의 요청을 구분할 수 있으면 두 구간 모두 양수로 바뀌었다. 정답을 알고 정한 상한이다. 정답 없이 어떤 비율을 써야 할지 배우는 문제는 남아 있다.
 
+## 65,536개 새 요청에서 추가 확인과 내부 기억은 각각 얼마나 도움이 됐을까
+
+**두 번째 확인을 한 번 더 받은 방식은 첫 확인만 쓸 때보다 네 조건 모두 평균 오차가 작았다.** [독립 시험 R3664](../research/results/rtm-autoresearch-3664-replication.json)의 44개 비교 중 동시 하한이 양수인 경우는 두 곳이었다. 둘 다 변화가 일어나는 시점을 옮긴 시험에서 첫 확인만 한 대조를 상대로 얻은 결과다. 두 번째 확인 자체의 이득을 포함한다.
+
+| 네 조건에서 평균 오차를 비교한 대상 | 내부 RTM이 앞선 조건 | 단측 동시 하한이 양수인 조건 |
+|---|---:|---:|
+| 첫 확인만 사용 | 4/4 | 2/4 |
+| 같은 관측으로 직접 학습 | 2/4 | 0/4 |
+| 같은 모델의 관계 쓰기 제거 | 2/4 | 0/4 |
+
+직접 학습을 앞선 두 조건에서 관계 쓰기 제거에는 뒤졌다. 보호 구간 20개 중 두 곳에서 첫 확인보다 오차가 커졌다. 둘 다 통상 환경에서 원래 규칙으로 돌아온 뒤였다. 추가 확인 반영 여부를 판단하는 Qwen3.5-0.8B 내부 방식의 채택 기준을 충족하지 못했다.
+
+[정정과 재판독 R3672](../research/results/rtm-autoresearch-3672-replication-hold.json)에서 원본을 정정한 경로는 후속 관측 때 반영률을 다시 계산해도 네 조건 모두 평균 오차가 줄지 않았다. [선택적 조절 R3680](../research/results/rtm-autoresearch-3680-replication-attribution.json)에서 각 방법의 평균 반영률을 맞춰 보면 이력별 조절의 기여는 직접 학습이 네 조건 모두 더 컸다. 두 추가 시험의 통계 검정에서도 내부 우위를 입증하지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2282,6 +2296,12 @@ check_result online_budget_accumulated_score 3732-accumulated-score
 python research/evaluations/rtm_carry_online_budget_reachability.py --check
 check_result online_budget_reachability 3744-reachability
 check_result online_budget_persistence 3756-persistence
+python research/evaluations/rtm_carry_online_budget_replication_seal.py
+check_result online_budget_replication_trial 3664-replication
+python research/evaluations/rtm_carry_online_budget_replication_checks.py --actual
+check_result online_budget_replication_hold 3672-replication-hold
+check_result online_budget_replication_attribution 3680-replication-attribution
+check_result online_budget_attribution_null 3680-attribution-null
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

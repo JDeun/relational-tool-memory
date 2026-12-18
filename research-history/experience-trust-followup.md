@@ -17637,3 +17637,68 @@ R3756의 두 이진 구분 중 두 일정 모두 상한이 더 높고 현재 본
 학습은 R3732와 동일한 32,742행 판독, 다섯 순서, 640개 묶음과 80회 갱신을 적용한다. 현재와 이후의 Brier 기여를 합쳐 학습하고 분해한 계수의 합이 R3732의 계수와 일치하는지 확인한다. 내부, 직접 결합, 쌍선형은 기존 128개 가중치를 쓰며 내부 선형 근사와 관계 제거를 대조한다. 작은 신경망은 같은 은닉 7개에 독립 출력 하나를 더해 135개 파라미터를 허용한다. 추가 대조는 같은 내부 출력의 첫 비율만 유지, 유지 비율만 사용, 두 비율의 적용 순서를 거꾸로 바꾼 경우다. 전체 블록·캐시·제거·중립·일반 문장 여섯 개와 직접 계산 재현을 확인한다.
 
 R3086·3246·3456의 기존 개발 이력만 쓴다. 세 시험 각각에서 새 내부가 R3732 내부 및 같은 입력의 다섯 대조와 세 추가 대조보다 평균 이득이 크고, R3732 내부보다 손해 구간 수가 늘지 않으며, 12개 중 8개 이상에서 R3732 내부를 개선해야 한다. R3756의 두 구간 모두 첫 확인 대비 손해가 없어야 한다. 12개 전체 조건에서 직접 결합, 관계 제거, 첫 비율만 사용, R3732 내부 대비 차이 48개를 시드 377601~377606으로 기존 이력 쌍 적분과 동일한 20,000회 층화 재표집으로 검정한다. 첫 비율을 유지하는 경우보다 적어도 절반의 전체 조건에서 좋아지지만 R3756의 두 구간을 모두 보호하지 못할 것으로 예상한다. 이번 개발 시험에는 R3664 입력·정답을 사용하지 않는다.
+
+### R3660·3664 네 번의 독립 반복에서 확인한 추가 확인의 이득과 한계
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/03027f2a) · [예측 게시](https://github.com/JDeun/relational-tool-memory/commit/9666b723) · [예측과 의존 파일 해시](../research/results/rtm-autoresearch-3660-replication-commitment.json) · [채점](../research/evaluations/rtm_carry_online_budget_replication_trial.py) · [독립 계산](../research/evaluations/rtm_carry_online_budget_replication_checks.py) · [결과](../research/results/rtm-autoresearch-3664-replication.json)
+
+네 번째 반복의 [분해](../research/results/rtm-autoresearch-3652-replication-cross.npz) · [판독](../research/results/rtm-autoresearch-3656-replication-scores.npz) · [시간](../research/results/rtm-autoresearch-3656-replication-scores.json)
+
+Qwen3.5-0.8B의 R3590~3594 가중치를 그대로 사용했다. 학습 중인 후속 후보를 이 시험에 넣지 않았다. 32개 집합, 이력 1,024개, 로컬 HTTP·MCP 요청 65,536개다. 기존 네 도구 계열을 다시 생성했다. 새로운 계열과 고객 트래픽을 평가한 결과가 아니다.
+
+네 반복에서 다음 관측이 재확인 응답보다 늦은 이력은 각각 109, 111, 101, 102개였다. 두 일정과 다섯 순서의 예측 해시 및 의존 파일 1,189개의 해시를 고정했다. 이후 관측에 따른 동일 과거 예측의 최대 차이는 1.41×10⁻¹³ 미만이었다. 모든 대상 결과의 수집은 GitHub 게시 및 로컬 파일 일치 확인 뒤 시작했다. 32개 원본에 동일한 게시 커밋과 예측 해시가 들어 있으며 실행 ID 65,536개가 중복되지 않는다. 각 응답의 서명과 실행 ID를 검증했다. 검산용 코드로 1,152개 점수와 44개 비교를 재구성했다.
+
+| 환경 | 첫 확인 일정 | 내부 | 직접 학습 | 관계 제거 | 추가 정보 전부 반영 | 첫 확인 대비 내부 이득의 동시 하한 |
+|---|---|---:|---:|---:|---:|---:|
+| 통상 | 경보 | 21.4930 | 20.4680 | 22.9941 | 20.1759 | −27.5224 |
+| 통상 | 넷째 | 22.3313 | 21.4431 | 23.5863 | 21.1529 | −26.7978 |
+| 변화 시점 이동 | 경보 | 51.1428 | 52.4408 | 48.9179 | 52.5756 | 9.6537 |
+| 변화 시점 이동 | 넷째 | 42.1622 | 43.1935 | 40.4000 | 43.3000 | 10.1847 |
+
+각 열은 첫 확인 대비 Brier 감소량의 10⁶배다. 네 반복과 다섯 학습 순서를 같은 비중으로 평균했다. 도구 가족·반복을 유지한 채 이력을 재표집했다. 단측 동시 95% 하한 44개 중 2개만 양수였다. 두 곳 모두 변화 시점을 옮긴 조건에서 첫 확인만 할 때와 비교한 결과다. 이 비교에는 두 번째 확인의 추가 관측 효과가 포함된다. 직접 학습 대비 내부 판독의 이득은 통상 환경에서 양수, 변화 시점 이동 환경에서 음수였다. 관계 쓰기 제거와 비교하면 방향이 반대였다. 내부가 두 대조 모두를 앞선 조건은 없었다.
+
+보호 구간 20개 중 18개는 첫 확인 대비 손해가 없었다. 통상 환경에서 출처가 일치한 규칙 복귀 구간은 경보 −49.3826, 넷째 −52.5614였다. 네 반복별 손해 구간 수는 7, 3, 2, 8개였다. 예상대로 내부가 같은 정보의 직접 학습을 네 조건 중 두 곳에서 앞섰지만 전체 채택 기준에는 미달했다. 기존 시험의 수치는 합치지 않았다.
+
+공통 원인 계산과 모델 초기화를 제외한 판독 시간 합계는 내부 28.51초, 관계 제거 28.61초, 직접 학습 0.0658초였다. 모델 판독 횟수와 정보 예산을 통제했어도 계산 비용은 다르다. 두 번째 반복에서 메모리 경합이 있었다.
+
+저장된 예측을 재검증할 때는 저장소 루트에서 앞서 기록한 환경 변수와 연구 의존성을 설정하고 `python research/evaluations/rtm_carry_online_budget_replication_seal.py`를 실행한다. 이미 게시한 대상 정답은 다시 수집하지 않는다. 정답 원본은 아래와 같다.
+
+반복 1 · [R3609](../research/results/rtm-autoresearch-3609-replication-outcomes.json.gz) · [R3610](../research/results/rtm-autoresearch-3610-replication-outcomes.json.gz) · [R3611](../research/results/rtm-autoresearch-3611-replication-outcomes.json.gz) · [R3612](../research/results/rtm-autoresearch-3612-replication-outcomes.json.gz) · [R3613](../research/results/rtm-autoresearch-3613-replication-outcomes.json.gz) · [R3614](../research/results/rtm-autoresearch-3614-replication-outcomes.json.gz) · [R3615](../research/results/rtm-autoresearch-3615-replication-outcomes.json.gz) · [R3616](../research/results/rtm-autoresearch-3616-replication-outcomes.json.gz)
+
+반복 2 · [R3617](../research/results/rtm-autoresearch-3617-replication-outcomes.json.gz) · [R3618](../research/results/rtm-autoresearch-3618-replication-outcomes.json.gz) · [R3619](../research/results/rtm-autoresearch-3619-replication-outcomes.json.gz) · [R3620](../research/results/rtm-autoresearch-3620-replication-outcomes.json.gz) · [R3621](../research/results/rtm-autoresearch-3621-replication-outcomes.json.gz) · [R3622](../research/results/rtm-autoresearch-3622-replication-outcomes.json.gz) · [R3623](../research/results/rtm-autoresearch-3623-replication-outcomes.json.gz) · [R3624](../research/results/rtm-autoresearch-3624-replication-outcomes.json.gz)
+
+반복 3 · [R3625](../research/results/rtm-autoresearch-3625-replication-outcomes.json.gz) · [R3626](../research/results/rtm-autoresearch-3626-replication-outcomes.json.gz) · [R3627](../research/results/rtm-autoresearch-3627-replication-outcomes.json.gz) · [R3628](../research/results/rtm-autoresearch-3628-replication-outcomes.json.gz) · [R3629](../research/results/rtm-autoresearch-3629-replication-outcomes.json.gz) · [R3630](../research/results/rtm-autoresearch-3630-replication-outcomes.json.gz) · [R3631](../research/results/rtm-autoresearch-3631-replication-outcomes.json.gz) · [R3632](../research/results/rtm-autoresearch-3632-replication-outcomes.json.gz)
+
+반복 4 · [R3633](../research/results/rtm-autoresearch-3633-replication-outcomes.json.gz) · [R3634](../research/results/rtm-autoresearch-3634-replication-outcomes.json.gz) · [R3635](../research/results/rtm-autoresearch-3635-replication-outcomes.json.gz) · [R3636](../research/results/rtm-autoresearch-3636-replication-outcomes.json.gz) · [R3637](../research/results/rtm-autoresearch-3637-replication-outcomes.json.gz) · [R3638](../research/results/rtm-autoresearch-3638-replication-outcomes.json.gz) · [R3639](../research/results/rtm-autoresearch-3639-replication-outcomes.json.gz) · [R3640](../research/results/rtm-autoresearch-3640-replication-outcomes.json.gz)
+
+### R3672 정정한 원본을 다음 관측 이후 다시 읽은 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/924032db) · [검산과 계산](../research/evaluations/rtm_carry_online_budget_replication_hold.py) · [결과와 32개 하한](../research/results/rtm-autoresearch-3672-replication-hold.json)
+
+아래는 추가 확인 응답이 도착했을 때 정한 반영률을 유지하는 경우 대비 그 뒤에 들어온 일곱째 관측과 함께 비율을 갱신할 때의 Brier 감소량이다. 원인별 결과와 원인 확률의 기초 예측 두 가지는 양쪽 모두 최신 상태다. 수치는 10⁶배로 표시했고 구간의 노출 비율을 반영하기 위해 집합 전체의 요청 수로 나눈 기여다.
+
+| 환경 | 일정 | 전달 오류 정정 경로의 노출 | 정정 시 내부 | 정정 시 직접 | 원래 맞았을 때 내부 | 원래 맞았을 때 직접 |
+|---|---|---:|---:|---:|---:|---:|
+| 통상 | 경보 | 0.615% | −0.01892 | −0.01451 | 0.07623 | 0.05406 |
+| 통상 | 넷째 | 0.615% | −0.01926 | −0.01500 | 0.07665 | 0.05438 |
+| 이동 | 경보 | 0.560% | −0.00151 | 0.01034 | −0.01519 | −0.01229 |
+| 이동 | 넷째 | 0.562% | −0.00177 | 0.01185 | −0.00040 | −0.00298 |
+
+정정 경로에서 내부 재판독이 적어도 두 조건에서 평균 이득을 낼 것이라는 예측은 틀렸다. 네 조건에서 모두 음수였고 직접 학습보다 개선폭도 작았다. 원래 전달이 맞았을 때는 통상 환경 두 조건에서만 평균 이득이 있었다. 32개 비교 중 단측 동시 하한이 양수인 경우는 없었다. 내부 재판독의 우위를 인정하지 않는다. 이것으로 손해가 통계적으로 확정된 것도 아니다. 최대 검산 차이는 4.00×10⁻¹⁶ 미만이고 두 채점 결과가 일치했다.
+
+### R3680 평균 반영률과 개별 이력에 따른 조절의 기여
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/3fb95281) · [계산](../research/evaluations/rtm_carry_online_budget_replication_attribution.py) · [결과](../research/results/rtm-autoresearch-3680-replication-attribution.json)
+
+각 방법에 대해 같은 평균 반영률을 모든 이력에서 사용할 때보다 이력별로 조절하면 얼마나 유리한지 계산했다. 반영률은 각 학습 순서에서 원인 판단에 따른 예측 이동의 제곱을 가중치로 사용했다. 아래 비율은 다섯 순서의 단순 평균이다. 기여는 실제 이득에서 순서별 공통 비율을 썼을 때의 이득을 빼서 평균한 Brier 단위의 10⁶배다. 공통 비율은 네 반복에 걸쳐 계산하는 진단 기준으로 미래에 그대로 쓸 수 있는 예측이 아니다.
+
+| 환경 | 일정 | 내부 비율 | 직접 비율 | 내부 조절 기여 | 직접 조절 기여 | 내부와 직접의 기여 차이 |
+|---|---|---:|---:|---:|---:|---:|
+| 통상 | 경보 | 91.961% | 98.919% | 0.010145 | 0.099876 | −0.089731 |
+| 통상 | 넷째 | 91.950% | 98.900% | 0.028975 | 0.116917 | −0.087942 |
+| 이동 | 경보 | 92.060% | 99.041% | −0.085297 | 0.018953 | −0.104250 |
+| 이동 | 넷째 | 92.081% | 99.042% | −0.078455 | 0.014050 | −0.092505 |
+
+내부가 적어도 한 조건에서 직접 학습의 조절 기여를 앞설 것이라는 예측은 틀렸다. 통상 환경에서 내부가 직접 학습보다 평균 오차가 작았던 것은 평균 반영률 차이의 기여로 설명된다. 이력별 조절 차이는 그 이득을 줄였다. 20개 동시 하한 중 양수인 경우는 없었고 모든 재표집의 분모가 양수였다. 원래 확률로 검산한 최대 차이는 8.90×10⁻²⁰ 미만이었고 두 채점 파일이 일치했다.
+
+관계 쓰기 제거 대조는 모든 반영률이 0.8이라 이력별 기여가 수학적으로 0이다. 원래 계산은 부동소수점 뺄셈 때문에 이 열에도 작은 표준오차가 생겼다. 사전 등록된 결과를 보존한 채 [수치 검산](../research/evaluations/rtm_carry_online_budget_attribution_null.py)과 [검산 결과](../research/results/rtm-autoresearch-3680-attribution-null.json)를 추가했다. 20,000회 재표집에서 이 열의 최대 잔차는 2.11×10⁻¹⁹ 미만이었다. 상수 네 열을 정확히 0으로 두고 이들과의 차이를 내부 기여로 치환했다. 중복을 제외한 열 12개로 동시 임계값을 다시 구하면 2.7612에서 2.2715로 낮아지지만 양의 하한은 여전히 0개였다. 주 시험 R3664에는 이 문제가 없다.
