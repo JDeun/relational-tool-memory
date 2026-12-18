@@ -1242,6 +1242,12 @@ R3086 자료에서 네 모델 모두 변화 시점을 옮긴 두 조건에서는
 
 학습 결과들이 모두 같은 방향을 가리킬 때만 추가 조정을 적용했다. 단순 평균보다 전체 오차가 작은 경우는 다섯 시험 합계에서 13/16, R3086에서 10/16이었다. 추가 조정을 하지 않은 시작점보다 나은 경우는 각각 1/16과 7/16이었다. 변화 시점을 옮기고 넷째 기회에 확인한 고장 구간은 두 평가의 여덟 비교 모두 추가 관계 신호를 끈 쪽이 우세했다. 채택하지 않았다.
 
+## 다른 원본을 한 번 더 확인하면 첫 확인의 손해가 줄어들까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/ce36719e) · [확인 후보별 예측](../research/results/rtm-autoresearch-3167-second.npz) · [비교](../research/results/rtm-autoresearch-3170-second-score.json)
+
+R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 것으로 기대되는 다른 기록을 골랐다. 첫 원본만 쓸 때보다 네 조건 모두 전체 평균 오차가 줄었다. 네 차이의 개별 95% 구간은 모두 0을 포함했다. 변화 시점을 옮기고 넷째 기회에 처음 확인한 경우 고장 구간의 평균 손해가 사라졌지만 규칙 복귀 구간은 손해로 바뀌었다. 같은 예산에서 가장 최근 기록을 고르는 방법도 경쟁력이 있었다. 이전 응답을 재생한 직접 계산이며 RTM 고유의 이득으로 세지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1845,6 +1851,9 @@ check_result online_current_increment_signed 3151-signed 6f7d71624f4f67d1bdd83d1
 check_result online_current_increment_signed_score 3154-signed-score 0d423834e759b16873a9da7c3541e380231a3b3724e1d4295e2831deb1c7b011 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
 python research/evaluations/rtm_carry_online_current_increment_agree_checks.py
 check_result online_current_increment_agree 3162-agree f54c2bf97dadd8d8b71cbcb6274a850e7c21f0b503819776e062432974aa36cf
+python research/evaluations/rtm_carry_online_current_second_panel.py
+python research/evaluations/rtm_carry_online_current_second_checks.py
+check_result online_current_second_score 3170-second-score d2d286bc14017777571b185f1b176b3c18fb60086f82c6963d479b81b6bb500d 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
