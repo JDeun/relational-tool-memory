@@ -9135,3 +9135,15 @@ R1888은 R1882의 다섯 학습을 그대로 재실행한다. 시점 순서, 초
 [실험](../research/evaluations/rtm_carry_probe_temporal_cross.py) · [예측](../research/results/rtm-autoresearch-1884-temporal-cross.npz) · [채점](../research/evaluations/rtm_carry_probe_temporal_cross_score.py). SHA-256 `fdb557fa1bb92a20678271704a4467566d42fb4c4530fd540c966c7bc3b44c19`. 15,746개 후속 요청에서 같은 순번의 다른 이력을 연결했다. 교환 순서를 되돌려 내부 판독을 다시 실행하자 원래 예측과 정확히 같았다. 내부 행렬과 내부 판독, 혼합 미분 행렬과 혼합 미분 판독의 두 대각선이 R1882와 10⁻¹¹ 이내로 일치했다. R1882의 다섯 학습을 별도로 다시 실행해 모든 배열이 같았고 R1883의 채점 파일도 일치했다.
 
 R1887의 시점 표현을 명확히 한다. 한 확인 직전까지 원래 경로를 유지하고, 해당 확인부터 다음 확인 직전까지 그 답을 바꾼 결과만 사용한다. 다음 확인에서는 원래 경로로 돌아간다.
+
+### R1885 실제 어텐션과 미분 근사의 분해
+
+[채점 결과](../research/results/rtm-autoresearch-1885-temporal-cross.json). 같은 내부 학습 행렬을 쓴 도구 오차에서 혼합 미분 대비 내부 방식의 혼합 이득은 .00000201 [−.00000311, .00000736]이다. 두 방식 중 정답에 맞춰 매 전달·요청마다 고를 수 있어도 미분 대비 세 집합 상한은 .00002302, .00002534, .00002205에 그쳤다. 혼합 미분 전용으로 학습한 행렬과 판독에서 둘 다 내부로 바꾼 총 이득 .00000443 중 적용 순서를 평균한 판독 기여는 .00000263, 행렬 학습 기여는 .00000180이다.
+
+경험을 다른 이력과 바꾼 대조 대비 원래 경험의 이득은 고장 중 .00003651 [−.00036649, .00054369], 변화 중 −.00010250 [−.00030466, .00008205], 후속 전체 −.00000376 [−.00002590, .00001642]였다. 예상 방향과 맞았지만 정확한 연결의 이득이 확인되지 않았다. 현재 관계를 다른 이력과 바꾼 대조 대비 규칙 변화에서 오히려 .00021680 악화했다. R1883의 미분 대조 차이와 R1885 채점 파일 재생성 일치를 확인했다.
+
+### R1886–1887 훈련 영역의 확인 위치를 맞춘 개입과 복원
+
+[위치 결정과 서명 검산](../research/evaluations/rtm_carry_probe_aligned_receipts.py) · [응답](../research/results/rtm-autoresearch-1886-aligned.json.gz) · [재생](../research/evaluations/rtm_carry_probe_aligned_data.py) · [입력 분포](../research/results/rtm-autoresearch-1887-aligned-data.npz) · [검사](../research/evaluations/rtm_carry_probe_aligned_checks.py).
+
+훈련 이력 128개에서 1,024번 중 기존 위치를 314번 택했고 나머지 두 위치를 각각 385번, 325번 택했다. 다른 위치 710번만 로컬 도구에 요청해 1,420개 패킷을 수집했다. 새 목표 요청은 없다. 서명 원본 SHA-256 `39f6f66cecad04ec29e5965ba34b311d4fd6ea28ed320ebbccd5cb338fed0402`, 분포 원본 SHA-256 `b02a6eb356e1d897f7fbe94dfe7b764c11fcabe7d02dd2f12794b9fe3ddf3177`. 저장한 응답을 재생했을 때 같은 위치와 값이 선택됐다. 시험에서 저장한 비트를 바꿔 검증 실패도 확인했다. R1881과 첫 검사 전 상태·이후 시점 집합 및 5,273건의 후속 요청이 같았다. 원본과 반전 혼합으로 가린 분포가 복원됐고 기존 및 변경 입력을 각각 다시 생성해 일치를 확인했다. [재현](carry-memory.md#저장한-자료로-재현)은 저장한 응답을 사용한다. 새로 수집할 때는 원본이 아직 없는 체크아웃에서 `python research/evaluations/rtm_carry_probe_aligned_receipts.py --collect "$work"`를 실행한다.

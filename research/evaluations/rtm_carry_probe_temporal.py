@@ -52,11 +52,11 @@ def encode(raw, m, u, lag):
     return torch.from_numpy(np.stack([x, y], -2)), torch.from_numpy(updated)
 
 
-def training():
-    assert sha(train.PATH) == TRAIN
+def training(path=train.PATH, lock=TRAIN, source_key=train.timing.TRAIN):
+    assert sha(path) == lock
     data, _ = train.timing.read()
-    with np.load(train.PATH, allow_pickle=False) as f:
-        assert str(f["source"]) == train.timing.TRAIN
+    with np.load(path, allow_pickle=False) as f:
+        assert str(f["source"]) == source_key
         lag = f["lag"]
         x, b = encode(f["raw"], f["m"], f["u"], lag)
     y = np.asarray([v["y"] for v in data["sets"][:4]], dtype=float).reshape(128, 64)[
@@ -128,8 +128,8 @@ def check(reader, x, b, w):
     return checks
 
 
-def prepare(path):
-    inputs = training()
+def prepare(path, *, training_data=(train.PATH, TRAIN, train.timing.TRAIN)):
+    inputs = training(*training_data)
     x, b, lag = held()
     start = perf_counter()
     reader = net.Reader(path)
@@ -162,7 +162,7 @@ def prepare(path):
     assert before.shape == (6, 248320) and torch.equal(before, after)
     assert all(v.grad is None for v in reader.base.net.model.parameters())
     return {
-        "source": np.array(TRAIN),
+        "source": np.array(training_data[1]),
         "held": np.array(HELD),
         "names": np.array(KINDS),
         "weights": np.stack(weights),

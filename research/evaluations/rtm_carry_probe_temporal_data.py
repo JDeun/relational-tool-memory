@@ -24,9 +24,9 @@ def trace(args, ledger, error):
     return a, x, np.log(evidence)
 
 
-def pairs(args, ledger):
+def pairs(args, ledger, *, replay=trace):
     steps = args[3]
-    _, orig, ef = trace(args, ledger, 0.05)
+    _, orig, ef = replay(args, ledger, 0.05)
     raw = np.stack([orig, orig])
     m = orig.copy()
     u = np.full((2, 64), 0.5)
@@ -34,8 +34,8 @@ def pairs(args, ledger):
         end = steps[j + 1] if j < 7 else 64
         sl = slice(t, end)
         prefix = {s: v for s, v in ledger.items() if s < t}
-        _, blank, em = trace(args, prefix, 0.05)
-        _, other, eo = trace(args, prefix | {t: 1 - ledger[t]}, 0.05)
+        _, blank, em = replay(args, prefix, 0.05)
+        _, other, eo = replay(args, prefix | {t: 1 - ledger[t]}, 0.05)
         np.testing.assert_array_equal(orig[:t], other[:t])
         np.testing.assert_array_equal(orig[:t], blank[:t])
         raw[1, sl] = other[sl]

@@ -84,6 +84,8 @@
 
 [최근 전달값을 가린 상태에서 고장 확률을 추정](../research/results/rtm-autoresearch-1879-relative.json)하면 두 전달 조건에 같은 보호율을 적용할 수 있다. 혼합 고장 구간에서 일반 갱신 대비 0.000928 개선했지만 후속 전체에서 20% 고정 약화보다 0.000037 악화했다. [정답을 보고 보호율을 고른 상한](../research/results/rtm-autoresearch-1880-relative-bound.json)도 항상 수용 대비 세 집합 모두 0.0004 미만이었다. 이 한계는 일반 갱신과 고장 확률 보존 예측 사이를 섞는 경우에 해당한다.
 
+[Qwen3.5-0.8B-Base의 어텐션에 두 시점의 정보를 따로 쓴 결과](../research/results/rtm-autoresearch-1883-temporal.json), 10% 반전 혼합에서 쓰기 제거 대비 실제 고장과 규칙 복귀 시 오차가 줄고 규칙 변화 시에는 늘었다. 전체 도구 이득은 −0.0000016이었다. [같은 행렬의 직접 근사](../research/results/rtm-autoresearch-1885-temporal-cross.json)와 실제 판독 가운데 정답에 따라 고를 때에도 근사 대비 집합별 최대 이득은 0.000026 미만이었다. 실제 모델로 학습을 재현하려면 [Qwen 체크포인트](cause-attention.md)를 지정해 `python research/evaluations/rtm_carry_probe_temporal.py "$MODEL"`과 `python research/evaluations/rtm_carry_probe_temporal_cross.py "$MODEL"`을 실행한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -188,6 +190,9 @@ check_result probe_relative_score 1879-relative 1e1d4769fac778e6eac3fa9c80d979cd
 check_result probe_relative_bound 1880-relative-bound
 python research/evaluations/rtm_carry_probe_temporal_data.py
 check_result probe_temporal_score 1883-temporal 4edaad708d7b865539561b32be86f8e08181c352dcd0c778b3603091c4319c62
+check_result probe_temporal_cross_score 1885-temporal-cross fdb557fa1bb92a20678271704a4467566d42fb4c4530fd540c966c7bc3b44c19
+python research/evaluations/rtm_carry_probe_aligned_receipts.py
+python research/evaluations/rtm_carry_probe_aligned_data.py
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
