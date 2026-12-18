@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import rtm_carry_delivery_duration_frozen as frozen
+import rtm_carry_delivery_revision_frozen as revision
 import rtm_carry_delivery_timing_commitment as parent
 import torch
 
@@ -51,9 +52,22 @@ def paths():
             "duration_trial_checks",
             "duration_difference",
             "duration_difference_checks",
+            "propagation",
+            "revision_frozen",
+            "revision_trial",
+            "revision_trial_checks",
         )
     )
-    files.update([panel.PATH, source.PATH, frozen.PATH, frozen.TIMES, *frozen.WEIGHTS])
+    files.update(
+        [
+            revision.PATH,
+            panel.PATH,
+            source.PATH,
+            frozen.PATH,
+            frozen.TIMES,
+            *frozen.WEIGHTS,
+        ]
+    )
     assert len({p.name for p in files}) == len(files)
     return sorted(files)
 
@@ -96,6 +110,15 @@ def load(create=False):
     assert scores.shape == (30, 256, 254) and np.isfinite(scores).all()
     decisions = frozen.decide(torch.from_numpy(doc["x"]), scores, doc["decisions"])
     np.testing.assert_array_equal(decisions, sel["decisions"])
+    assert (
+        sha(revision.PATH)
+        == "97ff4c4cb778aa00b9fc5f3b36df35089cd650e238c340af3415ee975ddd8589"
+    )
+    extra, *_ = revision.prepare()
+    revision.verify(extra)
+    np.testing.assert_array_equal(
+        extra["decisions"], decisions[:, :, NAMES.index("adaptive")]
+    )
     forecast = frozen.digests(doc, decisions)
     assert forecast == str(sel["forecasts"])
     record = {
@@ -105,6 +128,7 @@ def load(create=False):
         "prior": raw["prior"],
         "priorCount": raw["priorCount"],
         "forecasts": forecast,
+        "revisionForecasts": str(extra["forecasts"]),
         "primary": NAMES[0],
         "names": list(NAMES),
         "cases": list(source.study.trial.CASES),
