@@ -356,6 +356,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [두 원인만 남긴 진단](../research/results/rtm-autoresearch-1844-contrast.json)에서는 규칙 변화와 고장이 실제로 일어난 사건에 같은 비중을 줬다. 규칙 변화가 맞을 때와 고장이 맞을 때의 보정량을 따로 계산했다. 두 평균의 중점은 여섯 곳 모두 원인 정답을 추가하기 전보다 작아졌지만 여전히 규칙 변화 쪽으로 기울었다. 여섯 곳 중 다섯 곳은 실제 규칙 변화일 때보다 실제 고장일 때 규칙 변화 쪽으로 더 강하게 보정했다. 이 역방향 차이의 95% 구간이 0을 제외한 곳은 두 곳이다. 두 원인 사이의 조건부 예측 오차가 q보다 작았던 곳은 두 곳이고, 여섯 구간 모두 0과 양립한다. 각 원인에 해당하는 이력은 조건당 6~16개였다. 이 진단은 이미 사용한 개발 자료에서 편향의 방향을 살피는 용도다.
 
+## 원인 사이의 판단만 직접 계산에 맡기면 어떨까
+
+[두 배수를 묶은 시험](../research/results/rtm-autoresearch-1845-tied.json)에서는 현재 응답을 보기 전에 모델이 두 원인에 나눠 준 확률의 합을 유지했다. 두 원인 사이의 상대적 확률만 직접 계산 q에 맡겼다. 앞선 내부 방식에 비해 고장 중 예측은 네 곳에서 좋아졌지만 실제 규칙 변화 중에는 여섯 곳 모두 나빠졌다. 전체 오차는 두 곳에서만 줄었다. 같은 제약을 적용한 직접 곱보다 나은 곳은 세 곳이었다. 원인을 구분할지 여부를 한 번 정해 모든 경험에 적용하는 방법으로는 두 경우를 모두 보호하지 못했다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -512,6 +516,8 @@ python research/evaluations/rtm_trust_analog_supervise_score.py 2366e02c95001c9c
 cmp "$work/1843-supervise.json" research/results/rtm-autoresearch-1843-supervise.json
 python research/evaluations/rtm_trust_analog_contrast.py > "$work/1844-contrast.json"
 cmp "$work/1844-contrast.json" research/results/rtm-autoresearch-1844-contrast.json
+python research/evaluations/rtm_trust_analog_tied.py > "$work/1845-tied.json"
+cmp "$work/1845-tied.json" research/results/rtm-autoresearch-1845-tied.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
