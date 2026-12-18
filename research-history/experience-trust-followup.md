@@ -9883,3 +9883,9 @@ R1953과 같은 여덟 전달 조건과 혼합 Brier를 쓴다. 256개 전달 �
 ### R1972–1980 새 관측 수집 시작과 개발 평가 재현
 
 [새 관측](../research/evaluations/rtm_carry_delivery_duration_domains.py) · [확인과 중복 검산](../research/evaluations/rtm_carry_delivery_duration_panel.py) · [개발 평가 재현](carry-memory.md#저장한-자료로-재현). R1971까지 연구 검사 1,309개와 기본 검사 125개를 통과했다. R1972에서 첫 관측이 생성됐고 여덟 도구 환경을 순차 수집 중이다. 별도 폴더를 정해 `python research/evaluations/rtm_carry_delivery_duration_domains.py --folder "$work"` 다음 `python research/evaluations/rtm_carry_delivery_duration_panel.py --folder "$work"`로 관측과 확인을 생성한다. 이번 단계에는 도구 목표 정답 요청이 없다.
+
+### R1981–1983 판독 순서 검산과 R1984 학습 효과의 차이 등록
+
+[입력](../research/evaluations/rtm_carry_delivery_duration_features.py) · [판독](../research/evaluations/rtm_carry_delivery_duration_frozen.py) · [고정](../research/evaluations/rtm_carry_delivery_duration_commitment.py) · [채점](../research/evaluations/rtm_carry_delivery_duration_trial.py) · [검사](../research/evaluations/rtm_carry_delivery_duration_trial_checks.py). R1967의 기존 개발 이력에서 처음 256개를 사용해 조회하는 50개 방식의 시점과 위치를 각각 256개 수신 경로에서 복원했다. 나머지 두 대조는 조회를 생략한다. 동률, 보호 구간 누락, 직접 계산이 더 나은 경우, 미래 응답이 앞선 조회 위치를 바꾸는 경우를 검사했다. 새 자료의 도구 목표는 아직 요청하지 않았다.
+
+R1984는 R1983 판정을 바꾸지 않는 부가 분석이다. 훈련 목표 변경이 내부 판독에 더 도움이 되는지를 같은 이력에서 비교한다. 방식별 이득을 R1963의 혼합 Brier에서 R1966의 혼합 Brier를 뺀 값으로 정의한다. 내부 이득에서 직접 내적 이득을 빼고 별도로 직접 신경망 이득도 뺀다. 내부에서만 효과가 더 크다는 근거로 인정하려면 두 차이 모두 두 시기 각각 R1983과 같은 짝 재표집의 95% 하한이 양수여야 한다. 이 네 조건 중 하나 이상이 실패할 것으로 예상한다. 내부 판독·직접 내적·직접 신경망 각각 R1930과 다른 시점을 고른 경로의 확률 및 선택을 앞당기거나 늦춘 경로의 전체 이득 기여도 함께 기록한다. 이때는 같은 R1966의 이득을 R1930 대비 측정하며 같은 시점이면 전체 예측도 같아야 한다.
