@@ -29,7 +29,8 @@ def evaluate(model, views, weights, times):
     w = weights["internal"]
     errors = []
     for i, view in enumerate(views):
-        idx = torch.arange(8) * 223
+        assert view.shape[1] in (896, 1792)
+        idx = torch.arange(8) * (view.shape[1] // 8 - 1)
         sample = view[torch.arange(8), idx]
         z = net.corners(exp.writes(sample, w, "internal"))
         raw = model.full(z)
