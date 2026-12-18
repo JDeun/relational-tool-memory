@@ -699,6 +699,10 @@ export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python research/evaluations/rtm_carry_online_current_trust_folded.py "$QWEN_08"
 ```
 
+## 내부 점수가 경험마다 달라야 도움이 될까
+
+[개발 자료 세 묶음을 번갈아 제외](experience-trust-followup.md#r25012505-공동-학습에서-경험마다-판독을-달리한-효과)하고 다른 두 묶음의 평균 점수와 비교했다. 전체 이득은 상당 부분 공통 점수로도 얻었다. 출처가 맞고 규칙이 원래대로 돌아온 구간에서는 공통 점수가 오차를 키웠고 개별 점수가 평균적으로 오차를 줄였다. 개별 점수의 추가 이득은 불확실했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1097,6 +1101,8 @@ python research/evaluations/rtm_carry_online_current_trust_joint_checks.py
 check_result online_current_trust_joint_score 2494-joint 18c4c457f62a3d2399905ae01346847a66227c431365652f950c67ddd199d05b
 python research/evaluations/rtm_carry_online_current_trust_folded_checks.py
 check_result online_current_trust_folded_score 2500-folded 4880d71da0f71f46e57f3744334bdec4c5bcb0db0076bc44b808a8335da9a65d ce15fefc307f7fdd08f79cbbf85d9cd83548f6d5d1c52f45dba850efc9b86cb2
+python research/evaluations/rtm_carry_online_current_trust_crossfit_checks.py
+check_result online_current_trust_crossfit 2505-crossfit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
