@@ -266,6 +266,20 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 10%에서 같은 행렬의 이계 근사로 계산하면 네 곳 모두 내부 보정보다 오차가 작았다. 이 결과에 따라 학습 방법을 채택하지 않았다. 1%의 경향은 별도 시험에서 다시 검증할 가설이다.
 
+## 새 요청에서도 도구 오차를 직접 학습한 방식이 유리했을까
+
+[독립 시험의 사전 계획](https://github.com/JDeun/relational-tool-memory/commit/8ce1207e)에 따라 가중치와 [24가지 예측](../research/results/rtm-autoresearch-1809-frozen.npz)을 고정하고 [서명된 정답으로 채점](../research/results/rtm-autoresearch-1810-holdout.json)했다. 이전 176,384건과 겹치지 않는 로컬 HTTP·MCP 요청 16,384건에서 256개 이력의 처음 일곱 확인 1,792건을 사용했다. 출처가 맞는 448건씩을 시기별 주 평가로 삼았다. 한 사건의 두 전달 조건은 같은 도구 정답을 갖는다. 검사 환경의 규칙이 바뀌는 시점은 시기별로 다르다.
+
+| 반전율 | 평상에서 내부 보정의 Brier 이득 [95% 구간] | 변화 시점 이동 후 이득 [95% 구간] |
+|---|---:|---:|
+| 1% | −.001149 [−.003599, .001067] | −.000409 [−.001592, .000667] |
+| 10% | −.002396 [−.005000, −.000084] | −.002622 [−.004282, −.001278] |
+| 25% | −.001644 [−.004057, .000576] | −.001493 [−.002894, −.000213] |
+
+여기서 이득은 같은 관측의 응답 가능성 q를 사용하는 직접 계산의 오차에서 Qwen 내부 보정을 켠 오차를 뺀 값이다. 주 조건인 10%에서 보정을 더하면 오차가 상대적으로 2.14%, 2.64% 증가했다. 1%에서도 개발 결과가 재현되지 않았다. 이 시험은 마지막 확인에 단일 보정을 하는 방식의 결과다. RTM 전체의 가치를 판정하는 시험으로 확장하지 않는다.
+
+[정답을 열기 전의 공동 상한](../research/results/rtm-autoresearch-1811-ceiling.json)은 문턱보다 높아 실패를 미리 판정할 수 없었다. [실제 반전율을 바꿔 본 사후 분석](../research/results/rtm-autoresearch-1812-break-even.json)에서 출처가 맞아도 응답을 그대로 쓰는 편이 항상 제외보다 평균상 유리한 구간은 평상에서는 약 6.90% 미만, 변화 시점 이동 후에는 약 0.29% 미만이었다. 같은 생성기의 표본 안에서도 손익분기점이 달라졌다. 실제 시스템에 공통으로 쓸 임계값으로 해석할 수 없다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -369,6 +383,13 @@ python research/evaluations/rtm_trust_receipt_calibrate_score.py aa0a1d17cd5523a
 cmp "$work/1798-transfer.json" research/results/rtm-autoresearch-1798-transfer.json
 python research/evaluations/rtm_trust_receipt_objective_score.py 0e04210a62770c7416087ceadc405f6514d4de0c33126bbe7a1f3af540c06905 > "$work/1800-objective.json"
 cmp "$work/1800-objective.json" research/results/rtm-autoresearch-1800-objective.json
+python research/evaluations/rtm_trust_receipt_commitment.py
+python research/evaluations/rtm_trust_receipt_ceiling.py > "$work/1811-ceiling.json"
+cmp "$work/1811-ceiling.json" research/results/rtm-autoresearch-1811-ceiling.json
+python research/evaluations/rtm_trust_receipt_holdout_trial.py > "$work/1810-holdout.json"
+cmp "$work/1810-holdout.json" research/results/rtm-autoresearch-1810-holdout.json
+python research/evaluations/rtm_trust_receipt_break_even.py > "$work/1812-break-even.json"
+cmp "$work/1812-break-even.json" research/results/rtm-autoresearch-1812-break-even.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -408,5 +429,7 @@ python research/evaluations/rtm_trust_cause_slot_damage.py "$MODEL"
 python research/evaluations/rtm_trust_receipt_single.py
 python research/evaluations/rtm_trust_receipt_head.py "$MODEL"
 python research/evaluations/rtm_trust_receipt_objective.py "$MODEL"
+python research/evaluations/rtm_trust_receipt_holdout.py "$work/receipt" --replay
+python research/evaluations/rtm_trust_receipt_frozen.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
