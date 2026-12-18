@@ -12818,3 +12818,9 @@ R2445–2452는 R2382와 같은 네 종류의 로컬 HTTP·MCP 도구에서 각 
 ### R2445–2455 독립 관측 자료
 
 [서명된 관측과 시간별 확인 기록](../research/results/rtm-autoresearch-2453-observations.json.gz)에는 통상과 시점 이동 각 128개 이력이 있다. 요청 식별자 16,384개가 중복 없이 이전 356,608개와 분리됐다. [경로별 입력](../research/results/rtm-autoresearch-2454-trust-inputs.npz)은 시드 245401로 만든 전달 오류 아홉 경로를 사용한다. 통계 단위는 원래 이력이다. [확인 후보](../research/results/rtm-autoresearch-2455-responses.npz) 9,216개 중 값이 다른 입력은 3,140개다. 각 일정에서 네 후보 중 하나만 노출한다. 세 전이 백본에 보내는 입력에는 시점별 확인 후 특징과 선택 순번, 입력 파일 해시만 담았다. 정답은 수집하지 않은 상태다.
+
+### R2456–2463 네 모델의 예측 공개
+
+[0.8B](../research/results/rtm-autoresearch-2456-response-08.npz), [2B](../research/results/rtm-autoresearch-2457-response-2b.npz), [OLMo](../research/results/rtm-autoresearch-2458-response-olmo.npz), [Gemma](../research/results/rtm-autoresearch-2459-response-gemma.npz) 모두 개발 가중치와 척도를 고정했다. 관계 쓰기를 끈 값과 일반 입력 여섯 건의 로짓 보존을 확인했다. [0.8B 판독 시간](../research/results/rtm-autoresearch-2456-response-08.json)은 원래 내부가 4.22초, 쌍 훈련 내부가 4.14초였다. Mac에서 9,216개를 모두 읽었다. GB10 CPU에서는 중복을 뺀 3,140개에 대해 2B 6.40초, OLMo 10.52초, Gemma 12.48초가 걸렸다. GB10의 같은 쓰기 근사 판독은 세 경우 각각 0.001초 미만이었다. 모델 준비와 공통 계산을 제외한 일괄 측정이므로 장치 간 속도 비교나 동일 연산량 실험으로 해석하지 않는다.
+
+[두 일정의 예측과 비중 전부](../research/results/rtm-autoresearch-2462-trust-frozen.npz) 및 [검증 파일 목록](../research/results/rtm-autoresearch-2463-trust-commitment.json)을 공개한다. 정답 수집 전에 27개 방식의 지연과 접두 일치를 검사하고 예측을 다시 생성해 같은지 확인했다. 연구 검사 1,612개와 프로젝트 검사 125개가 통과했다. 공개 문서 식별자는 `5487a76df0f2e9b691343bf660d379188b6a5d80ee0aea2409335eccc9b019e1`다.
