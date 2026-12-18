@@ -723,6 +723,10 @@ python research/evaluations/rtm_carry_online_current_trust_centers.py "$QWEN_08"
 
 [최종 예측의 비중을 0에서 1까지 허용](experience-trust-followup.md#r25192524-최종-예측의-반영-범위를-넓힌-사후-상한)해도 복귀 가능성만 구분하면 네 기준을 동시에 넘을 수 없었다. 원본 일치 여부까지 구분하자 이 개발 표본에서 네 기준을 모두 넘는 비중이 존재했다. 정답을 보고 계산한 결과여서 새 요청에서 그런 비중을 찾을 수 있는지는 따로 검증해야 한다.
 
+## 집단 비중과 개별 경험의 효과를 따로 학습하면
+
+[훈련 이력 128개로 추정한 비중](experience-trust-followup.md#r25252531-훈련-이력에서-집단-비중과-개별-조정을-분리한-결과)을 개발 이력 384개에 적용했다. 집단 비중에 내부 판독을 더하면 규칙 복귀 구간에서 두 일정 모두 평균 오차가 작아졌지만 경보 일정의 전체 오차가 커졌다. 48개 동시 하한 중 양수인 경우가 없어 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1129,6 +1133,9 @@ python research/evaluations/rtm_carry_online_current_trust_monotone_checks.py
 check_result online_current_trust_monotone 2518-monotone
 python research/evaluations/rtm_carry_online_current_trust_range_checks.py
 check_result online_current_trust_range 2524-range
+python research/evaluations/rtm_carry_online_current_trust_pooling_checks.py
+check_result online_current_trust_pooling 2528-pooling
+check_result online_current_trust_pooling_score 2531-pooling 9f0018254b13663c2e415442c90cab2f70c6f167be7f090a5fe71a191b59d730
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
