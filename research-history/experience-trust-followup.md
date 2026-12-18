@@ -12814,3 +12814,7 @@ R2445–2452는 R2382와 같은 네 종류의 로컬 HTTP·MCP 도구에서 각 
 [입력](../research/evaluations/rtm_carry_online_current_trust_responses.py)은 네 시점 각각에서 조회 전까지의 오류 확률만으로 원본 하나를 선택한다. 같은 점수에서는 최근 기록이 우선이다. 실제 조회 후에만 새 비중과 예측을 노출한다. [0.8B 판독](../research/evaluations/rtm_carry_online_current_trust_read.py)과 [세 백본 판독](../research/evaluations/rtm_carry_online_current_trust_transferred.py) 모두 개발 단계의 행렬을 고정한다. [예측 생성](../research/evaluations/rtm_carry_online_current_trust_frozen.py)에서 훈련 최적 상수 1과 전부 반영은 같은 방식으로 센다. 서로 다른 입력 비중 방식은 27개다. 두 확인 일정 안에서 여섯 내부 후보를 각각 나머지 26개와 비교한다.
 
 [판정 코드](../research/evaluations/rtm_carry_online_current_trust_trial.py)는 통상과 시점 이동 환경을 나눠 사례 효과를 계산한다. 집단 평균은 해당 환경과 일정 안에서 확인 순번과 원본 일치 여부를 맞춰 계산하고 재표집 시 고정한다. 예측을 생성하는 데 이 평균을 쓰지 않는다. [합성 검사](../research/evaluations/rtm_carry_online_current_trust_trial_checks.py) 네 가지로 최소 변경 비율, 빈 구간, 두 요청 지연, 공동 재현 조건과 이전 재표집 계산과의 일치를 점검했다. 초기 검사의 참조 모듈 오류는 기존 계산 함수를 직접 가져오도록 수정했다. [파일 목록과 해시](../research/evaluations/rtm_carry_online_current_trust_seal.py)는 예측과 채점 코드를 묶어 연구 브랜치에 공개한 후에만 서명된 정답을 받도록 연결한다.
+
+### R2445–2455 독립 관측 자료
+
+[서명된 관측과 시간별 확인 기록](../research/results/rtm-autoresearch-2453-observations.json.gz)에는 통상과 시점 이동 각 128개 이력이 있다. 요청 식별자 16,384개가 중복 없이 이전 356,608개와 분리됐다. [경로별 입력](../research/results/rtm-autoresearch-2454-trust-inputs.npz)은 시드 245401로 만든 전달 오류 아홉 경로를 사용한다. 통계 단위는 원래 이력이다. [확인 후보](../research/results/rtm-autoresearch-2455-responses.npz) 9,216개 중 값이 다른 입력은 3,140개다. 각 일정에서 네 후보 중 하나만 노출한다. 세 전이 백본에 보내는 입력에는 시점별 확인 후 특징과 선택 순번, 입력 파일 해시만 담았다. 정답은 수집하지 않은 상태다.
