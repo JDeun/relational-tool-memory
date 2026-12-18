@@ -944,6 +944,12 @@ Qwen3.5-0.8B의 새 내부 어댑터는 이전 R2760보다 두 일정에서 전�
 
 개발 이력의 경보 일정에서 원래 규칙이 돌아온 뒤의 요청 1,423개를 따로 봤다. 정답을 미리 알고 매번 가장 좋은 비중을 골라도 임시 규칙에 해당하는 조건부 예측만 되돌리는 방법은 확인을 무시할 때보다 평균 오차가 컸다. 반대 방향까지 조절해도 같았다. 이 표본과 일정에서 해당 조정 범위가 좁다는 증거다. RTM 전체의 한계로 확대하지 않는다.
 
+## 확인 결과를 이번 요청에서만 빼고 다시 쓸 수 있게 하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/bfd417da) · [판독](../research/results/rtm-autoresearch-2804-withhold.npz) · [결과](../research/results/rtm-autoresearch-2808-withhold.json)
+
+개발 이력 384개에서 Qwen3.5-0.8B의 내부 RTM이 직접 결합과 관계 제거보다 두 일정의 전체와 규칙 복귀 네 지표 모두 평균 오차가 작았다. 공동 갱신보다 앞선 지표는 하나였다. 이 차이들은 통계적으로 확실하지 않았다. 확인 결과를 완전히 보류한 비율은 약 0.30%였다. 경보 뒤 규칙 복귀를 보호하지 못해 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1440,6 +1446,8 @@ python research/evaluations/rtm_carry_online_current_pool_reversion_checks.py
 check_result online_current_pool_reversion_score 2796-reversion 3016a7b0b918d596582bfe95725038586dbee6ae702df0adeba48ecb914b646f
 python research/evaluations/rtm_carry_online_current_pool_reversion_limit_checks.py
 check_result online_current_pool_reversion_limit 2800-limit 63ea82f5d7014c5bdf7be18b4c33d829d2458e968be1bc1a59ad026918598de4
+python research/evaluations/rtm_carry_online_current_pool_withhold_checks.py
+check_result online_current_pool_withhold_score 2808-withhold b61a4d61d02efefc9349e97e6d511e42adb9a4313026f88949a47490b4cabe38
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
