@@ -1498,6 +1498,10 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [다섯 시험에서 고정한 배율](../research/results/rtm-autoresearch-3582-calibration.json)을 공통으로 써서 [다른 세 시험](../research/results/rtm-autoresearch-3588-calibration-score.json)을 다시 평가했다. 후속 관측과 충돌 여부에 따라 나눈 네 배율은 1, 1, 1, 0.942였다. 내부 방식은 기존 전체 조절보다 5/12 조건에서 나아졌다. 48개 동시 하한은 모두 0 이하였다. 정답을 본 뒤 계산한 가능성이 과거 자료만으로 학습한 성능으로 이어지지는 않았다.
 
+## 원인 확률만 조절하도록 다시 학습하면 어떨까
+
+[R3608](../research/results/rtm-autoresearch-3608-component-score.json)에서 원인 확률을 바꿀 때의 손익을 직접 학습했다. 기존 전체 조절과 기존 원인 조절에 비해 각각 6/12 조건에서 개선됐다. 새 입력을 가려도 시험별 평균 변화는 Brier 단위로 3×10⁻⁹ 미만이었다. 48개 비교에서 양수인 동시 하한은 없었고 직접 계산보다 비용이 컸다. 이 결과에는 개발용으로 다시 본 세 시험만 들어 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2241,6 +2245,8 @@ python research/evaluations/rtm_carry_online_budget_conflict_checks.py
 check_result online_budget_partition 3576-partition
 check_result online_budget_calibration 3582-calibration
 check_result online_budget_calibration_score 3588-calibration-score
+check_result online_budget_component_score 3608-component-score
+python research/evaluations/rtm_carry_online_budget_replication_predict.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

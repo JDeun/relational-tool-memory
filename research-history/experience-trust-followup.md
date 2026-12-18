@@ -17322,3 +17322,49 @@ R3456과 같은 첫 확인 일정 두 개, 이력 쌍당 여섯째 기록 재확
 전체 네 반복의 관측, 입력, 원본 판독, 예측 해시, 배정 및 채점 코드와 가중치 해시를 연구 브랜치에 고정하고 원격 게시를 검증한 뒤에만 새 대상 결과를 수집한다. 서명과 시도 식별자를 검증한다. 기존 이력의 점수는 새 결과와 합치지 않는다. 부가 대조를 포함한 방법 순서는 내부, 직접 학습, 쌍선형, 작은 신경망, 내부 선형 근사, 관계 제거, 새 좌표 가림, R3588 후속 관측 배율만 적용, 전체 갱신 Bb, 원인별 예측만 갱신 Ab, 충돌 때 원인 확률 갱신을 보류하고 그 외에는 전부 갱신, 첫 확인만 사용 Aa로 고정한다. 각 대조의 평균 Brier는 각 학습 순서의 확률 예측을 채점한 후 평균한다.
 
 주 비교는 네 반복에 동일 가중을 준 통상·이동과 두 일정의 네 조건에서 나머지 열한 방법 대비 내부의 Brier 감소량 44개다. R3400과 같이 모든 상대에 대해 재확인 배정을 적분하고 각 32개 집합의 한 이력 제외 의사값으로 시드 366401과 366402를 써서 환경별 16개 집합 안에서 20,000회 재표집한다. 일정과 판독에 같은 재표집을 적용한다. 44개 단측 동시 95% 하한이 모두 양수이고, 4개 조건의 다섯 보호 구간을 반복별 동일 가중으로 평균한 20개에서 첫 확인 대비 손해가 없어야 통과다. 각 반복도 따로 공개한다. 통과하지 못하면 특정 비교의 개선을 전체 우위로 해석하지 않는다. 같은 정보의 직접 학습보다 내부가 네 조건 중 두 곳 이상에서 평균상 앞서더라도 44개 하한을 모두 통과하지 못할 것으로 예상한다.
+
+### R3608 원인 판단만 조절하도록 다시 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/70a296a7) · [학습](../research/evaluations/rtm_carry_online_budget_component.py) · [채점](../research/evaluations/rtm_carry_online_budget_component_score.py) · [결과와 하한](../research/results/rtm-autoresearch-3608-component-score.json)
+
+[순서 331301 원본](../research/results/rtm-autoresearch-3590-component.npz) · [시간](../research/results/rtm-autoresearch-3590-component.json)
+
+[순서 331302 원본](../research/results/rtm-autoresearch-3591-component.npz) · [시간](../research/results/rtm-autoresearch-3591-component.json)
+
+[순서 331303 원본](../research/results/rtm-autoresearch-3592-component.npz) · [시간](../research/results/rtm-autoresearch-3592-component.json)
+
+[순서 331304 원본](../research/results/rtm-autoresearch-3593-component.npz) · [시간](../research/results/rtm-autoresearch-3593-component.json)
+
+[순서 331305 원본](../research/results/rtm-autoresearch-3594-component.npz) · [시간](../research/results/rtm-autoresearch-3594-component.json)
+
+기존 원인 조절은 R3560에서 전체 예측 변화에 맞춰 학습한 신뢰도를 원인 확률에만 적용한 경우다. 이번에는 학습 손실도 원인 확률을 바꾸는 효과에 맞췄다. 새 좌표를 가린 대조는 같은 내부 판독의 두 번째 쓰기에서 원인별 결과 예측의 변화량만 0으로 만들었다. 단위는 첫 확인 대비 Brier 감소량의 10⁶배다.
+
+| 시험 | 기존 원인 조절 | 재학습 내부 | 새 좌표 가림 | 직접 학습 | 관계 제거 | 재학습 내부가 기존 원인 조절보다 나은 조건 |
+|---|---:|---:|---:|---:|---:|---:|
+| R3086 | 45.7273 | 45.4883 | 45.4859 | 45.5911 | 44.6121 | 0/4 |
+| R3246 | 36.7832 | 36.6529 | 36.6558 | 37.7092 | 33.9697 | 2/4 |
+| R3456 | −9.7992 | −9.4306 | −9.4328 | −12.0124 | −5.4752 | 4/4 |
+| R3456 이력 77 가상 제외 | 10.4457 | 10.6333 | 10.6321 | 9.8133 | 11.6360 | 해당 없음 |
+
+예상대로 기존 원인 조절보다 6/12에서 개선됐다. 기존 전체 조절보다 나은 조건도 6/12로 채택선 8/12에 못 미쳤다. 손해 구간은 6, 3, 9개로 유지됐다. 이력 77을 가상 제외한 점수도 기존 전체 10.6604보다 낮았다. 같은 정보의 직접 학습과 새 좌표 가림을 각각 7/12, 관계 제거와 R3588 신뢰도 1을 각각 8/12에서 앞섰다. 단측 동시 95% 하한은 48개 모두 양수가 아니었다. 채택하지 않았다.
+
+다섯 순서의 학습 시간 합계는 내부 188.66초, 직접 학습 0.93초였다. 판독 시간 합계는 내부 17.14초, 직접 학습 0.0076초, 관계 제거 16.30초였다. 이 값은 로컬에서 공통 원인 계산과 모델 초기화를 제외한 측정이다. 일반 문장 여섯 개의 전후 로짓은 다섯 실행에서 같았다. 기존 점수 144개 검산의 최대 오차는 3.66×10⁻¹⁹ 미만이며 두 번 채점한 파일이 일치했다.
+
+### R3609–3656 독립 시험의 비채점 관측과 판독 절차
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/03027f2a) · [도구](../research/evaluations/rtm_carry_online_budget_replication.py) · [검증](../research/evaluations/rtm_carry_online_budget_replication_panel.py) · [입력](../research/evaluations/rtm_carry_online_budget_replication_inputs.py) · [예측](../research/evaluations/rtm_carry_online_budget_replication_predict.py)
+
+등록 시점은 R3608 마지막 순서의 학습과 채점 전이다. 배율과 다섯 순서의 가중치 파일 해시를 검사한다. 직전 시험 R3456의 응답과 재판독에서 고유 입력 2,379행의 위치별 값이 R3589에 저장한 것과 일치했다. 아래는 새 실험을 위해 결과가 없는 환경에서 실행하는 순서다. 실제 실행에서는 먼저 저장된 집합을 읽을 수 있도록 두 번째와 세 번째 명령에 `--wait 2400`을 주고 첫 명령과 겹쳐 실행했다. 최종 대상의 결과 수집은 여기 포함되지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+folder=$(mktemp -d)
+python research/evaluations/rtm_carry_online_budget_replication.py --folder "$folder"
+python research/evaluations/rtm_carry_online_budget_replication_panel.py --folder "$folder"
+python research/evaluations/rtm_carry_online_budget_replication_inputs.py --folder "$folder"
+for panel in 0 1 2 3
+do
+  python research/evaluations/rtm_carry_online_budget_replication_predict.py --model "$MODEL" --panel "$panel"
+done
+```
