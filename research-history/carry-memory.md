@@ -1034,6 +1034,12 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 기존 다섯 시험 중 네 개로 학습하고 하나로 평가하는 과정을 다섯 번 반복했다. 이동 넷째의 고장 중 단일 비율의 손해는 7.720, 원인별 비율의 손해는 1.110이었다. 같은 조건의 규칙 복귀는 이득 4.417에서 손해 3.037로 바뀌었다. 단위는 미확인 대비 Brier 차이의 백만 배다. 학습된 세 비율 가운데 고장에 대한 완화 계수는 다섯 번 모두 0이었다.
 
+## 오류가 확인된 뒤에만 조절하는 구조로 피할 수 없는 손해가 있을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7628d0f3) · [구간별 계산](../research/results/rtm-autoresearch-2924-limits.json)
+
+새 시험에서 변화 시점을 옮기고 경보 때 확인한 뒤 검사 장치가 복구된 865개 요청을 분석했다. 전달 오류가 발견되고 후속 증거까지 온 경우만 조절하면 정답을 미리 알고도 네 모델 모두 미확인보다 Brier가 최소 0.00000878 컸다. 현재 정책에서 바꿀 수 없는 경로의 손해 때문이다. 이 결과는 해당 표본과 조절 범위에 한정된다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1564,6 +1570,8 @@ check_result online_current_confirmed_attenuation_score 2912-attenuation
 python research/evaluations/rtm_carry_online_current_confirmed_audit.py
 python research/evaluations/rtm_carry_online_current_pool_response_causes_checks.py
 check_result online_current_pool_response_causes 2919-causes aa8039b9617300ed4507606dc37b376c38921d506d18500e69243011c7f09699
+python research/evaluations/rtm_carry_online_current_confirmed_limits_checks.py
+check_result online_current_confirmed_limits 2924-limits e91faf4ffeb42eff6d2cc17b240b2d16f35251e287d5e336f44f1485832d12ef 4ac88bf10e41ba5858058adb15d8ddfc75ae17f0e8c6c0b5198a32495544fecc
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
