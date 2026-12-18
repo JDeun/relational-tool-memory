@@ -1308,6 +1308,21 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 공통 Qwen 0.8B가 처음 확인할 기록을 정하고 두 번째 확인을 맡는 내부 경로만 바꿨다. Qwen 2B, OLMo 2 1B, Gemma 4 E2B에서 관계 경로를 끄면 보정이 0이었다. 세 모델의 기존 척도와 선형 근사를 다시 대입해도 각 모델의 642,816개 쌍·일정·경로 조합에서 배정이 같았다. 이 검산은 채점 전 절차다.
 
+## 새 이력에서 어떤 기록을 한 번 더 확인하는 게 좋았을까
+
+[주 결과 R3246](../research/results/rtm-autoresearch-3246-second-trial.json) · [네 모델 R3254](../research/results/rtm-autoresearch-3254-budget-comparison.json) · [예측을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/45eb64b6)
+
+두 이력 중 한쪽 기록만 한 번 더 확인할 수 있게 했다. 첫 확인까지는 모두 같은 Qwen 0.8B를 사용했다. 새 요청 16,384건에서 두 번째 확인을 Qwen 0.8B의 내부 기억으로 배정하면 네 조건 모두 무작위 배정보다 평균 오차가 작았다. 확인으로 줄어들 분산을 직접 계산해 배정하면 네 조건 모두 내부 기억을 사용한 네 모델 각각보다 평균 오차가 더 작았다.
+
+| 두 번째 확인에 쓴 모델 | 관계를 끈 경우보다 앞선 조건 | 직접 학습보다 앞선 조건 | 같은 모델의 선형 근사보다 앞선 조건 | 한 번 확인보다 손해가 없는 구간 |
+|---|---:|---:|---:|---:|
+| Qwen 0.8B | 2/4 | 0/4 | 0/4 | 16/20 |
+| Qwen 2B | 2/4 | 0/4 | 0/4 | 16/20 |
+| OLMo 2 1B | 0/4 | 0/4 | 2/4 | 16/20 |
+| Gemma 4 E2B | 4/4 | 2/4 | 2/4 | 16/20 |
+
+표는 평균의 방향이다. 동시 95% 하한이 양수인 비교는 주 시험 36개와 전이 시험 80개에서 각각 0개였다. 네 모델의 공통 손해는 규칙 복귀와 고장 종료 뒤에 나타났다. 분산 감소로 배정해도 세 구간에서 손해가 났다. 배정과 답을 반영하는 비율을 분리해 조사한다. 두 시험은 같은 요청을 썼고, 기존 네 도구 계열의 통제 시험이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1953,6 +1968,11 @@ lock=92ad1b7d26eb4ec4f216efcb93cb90557ed8030128b0482ce887e360705e2bfd
 # python ${p}_transfer.py "$OLMO_1B" olmo-1b "$work/3249.npz" "$lock"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python ${p}_mmap.py "$GEMMA_E2B" gemma-e2b "$work/3250.npz" "$lock"
 check_result online_budget_precision 3252-budget-precision
+check_result online_current_second_trial 3246-second-trial
+python research/evaluations/rtm_carry_online_current_second_trial_checks.py
+python research/evaluations/rtm_carry_online_budget_audit.py
+check_result online_budget_backbones 3254-budget-comparison
+python research/evaluations/rtm_carry_online_budget_backbones_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
