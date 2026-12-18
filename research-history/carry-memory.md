@@ -74,6 +74,8 @@
 
 [이전 이력을 고정하고 검사 하나만 바꾼 결과](../research/results/rtm-autoresearch-1866-fork.json), 원인 우선 선택이 검사 다음부터 다음 검사 직전까지 출처가 맞는 변화·고장 836건의 조건부 원인 오차를 0.023068 줄였다. 반면 후속 15,746건의 도구 오차 개선은 0.000073으로 불확실하고 현재 검사한 3,072건의 도구 오차는 0.016895 늘었다. 도구 기준으로 선택한 마지막 답을 가리면 규칙 변화와 고장 중에는 후속 도구 오차가 커지고 규칙 복귀 뒤에는 줄었다. 실제 복귀 시점은 사후 분석에만 쓰며 예측할 때는 알 수 없다.
 
+[복귀를 추정해 마지막 답을 약화한 실험](../research/results/rtm-autoresearch-1868-return.json)에서 임시 규칙 종료 확률만큼 마지막 답의 효과를 줄였다. 실제로 규칙이 복귀한 요청에서 평균 22.27% 약화했고 도구 오차가 0.000053 줄었지만, 후속 전체에서는 0.000003 늘었다. 두 추정의 95% 구간이 모두 0을 포함해 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -164,6 +166,8 @@ python research/evaluations/rtm_carry_probe_later.py
 check_result probe_later_score 1864-later be2402bf280fb5d21aa3bf742134ee3400c2e49c104e5713da2ca89ac0d00579
 python research/evaluations/rtm_carry_probe_fork.py
 check_result probe_fork_score 1866-fork d016add4d468fac8745551148393aff20a5356f210ecba7a22c925b71f550d0e
+python research/evaluations/rtm_carry_probe_return.py
+check_result probe_return_score 1868-return aff8359f5cb44417ca1a802d933f34592b348634c48a35ecbeaec599d7c107da
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
