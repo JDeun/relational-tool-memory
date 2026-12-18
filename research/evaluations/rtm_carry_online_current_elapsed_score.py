@@ -40,8 +40,12 @@ def validate(lock):
         np.testing.assert_array_equal(f["ordinary"], [6, 0])
         extra = f["timeOnly"]
         assert np.isfinite(extra).all()
-        for j, k in enumerate(trial.NAMES[1:], 1):
-            ref = trial.trial.data.fit.scores(None, b, k, torch.from_numpy(w[k]))
+        z = trial.model.write(b, torch.from_numpy(w["direct"]))
+        product = z[..., 0] * z[..., 1]
+        diff = product[:, ::2] - product[:, 1::2]
+        direct = diff[:, 3] - diff.mean(-1)
+        mlp = trial.trial.data.fit.scores(None, b, "mlp", torch.from_numpy(w["mlp"]))
+        for j, ref in enumerate((direct, mlp), 1):
             np.testing.assert_allclose(extra[j], ref.numpy(), atol=1e-10, rtol=0)
         s, p = trial.rebuild(doc, g["raw"][:3], extra)
         np.testing.assert_array_equal(p, f["forecast"])

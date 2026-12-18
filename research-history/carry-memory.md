@@ -404,6 +404,12 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 [현재까지의 관측에서 추정한 복귀 가능성으로 강도를 바꾼 네 가지 직접 계산](experience-trust-followup.md#r22042205-복귀-가능성으로만-조절한-결과)도 개발 표본에서 확인 효과를 유지하는 방식보다 전체 평균은 좋았지만, 규칙 복귀 평균은 나빴다. 네 방식 모두 채택하지 않았다.
 
+## 한 경험을 다시 쓰면서 신뢰를 높였다 낮출 수 있을까
+
+[확인 직후와 현재의 판독을 비교한 실험](experience-trust-followup.md#r2209-확인-직후와-현재의-판독-차이-결과)에서는 내부 보정도 일치 확인의 효과를 강화하거나 약화했다. 같은 입력을 사용한 MLP의 전체 오차가 더 작았다. [경과 시간만 바꾼 대조](experience-trust-followup.md#r2212-같은-경로에서-조절-방향이-바뀌는가)에서 한 경로 안의 양방향 조절은 관찰되지 않았다. 다른 관측 정보까지 갱신하면 내부 75.78%, 직접 결합 74.02%, MLP 77.32%의 가중 경로에서 두 방향이 모두 나타났다. 이 수치는 정확도가 아니다.
+
+별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_arrival.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 두 판독을 학습하고 `python research/evaluations/rtm_carry_online_current_elapsed.py "$QWEN_08" 99eb45bb94c821ed3a75adff19680e327ad448fdc47a7154ea089119b4a20b17`로 경과 시간 대조를 생성한다. 두 번째 명령은 보관본과 같은 R2208 해시를 요구한다. 시간 측정은 실행마다 달라진다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -711,6 +717,8 @@ python research/evaluations/rtm_carry_online_current_scalar.py
 check_result online_current_scalar_score 2201-scalar 3f2f8c47c3feef10948a72163c59d1d0c16f2e36e1105fa46c92dfb19e3a442d
 python research/evaluations/rtm_carry_online_current_recovery_gate.py
 check_result online_current_recovery_gate_score 2205-gate e83c2620b2fa674376a40d8ef9adf40a9c91824a6d1694af98e1ac727e4322c4
+check_result online_current_arrival_score 2209-arrival 99eb45bb94c821ed3a75adff19680e327ad448fdc47a7154ea089119b4a20b17
+check_result online_current_elapsed_score 2212-elapsed a0eb6871c686a05f510f815923f4166537904ffc4ce70a9d89b00b763366ec89
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
