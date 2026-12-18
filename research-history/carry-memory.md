@@ -184,6 +184,14 @@
 
 R1997을 재학습하려면 아래 환경에서 `python research/evaluations/rtm_carry_delivery_withdrawal_policy.py "$MODEL"`을 실행한다. R1996 입력은 먼저 생성하거나 저장된 파일을 사용한다.
 
+## 기록 제외와 반대 가설을 학습한 결과
+
+[Qwen의 내부 판독과 대조군을 합친 24개 방식](../research/results/rtm-autoresearch-2004-replay-trial.json)에서 기존 기록을 잠시 제외하거나 반대 내용이 맞는다고 가정했다. 훈련 목표는 실제 훈련 정답 또는 모든 원본이 온전할 때 계산한 확률이었다. 개발 중에는 원본 한 개만 재확인했다.
+
+주 후보인 반대 가설·원본 확률 학습은 기록을 유지할 때보다 평균 Brier가 .00000094 낮았다. 95% 구간은 −.00000154부터 +.00000338까지였다. 세 집합 모두 이득이 .0005에 미달했고 고장 구간에서 오차가 늘었다. [학습 목표를 바꾼 효과](../research/results/rtm-autoresearch-2005-replay-difference.json)가 내부에서 더 컸다는 근거는 직접 내적과 비교할 때만 보였고 직접 신경망과 비교하면 불확실했다. [직접 회귀](../research/results/rtm-autoresearch-2007-replay-ridge-comparison.json)는 항상 유지를 골랐다.
+
+재학습에는 R1997 가중치와 R2002 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_replay_policy.py "$MODEL"`을 쓴다. 파일이 이미 있으면 검증 후 해당 훈련을 건너뛴다.
+
 ## 오류를 잘 찾으면 정정도 잘할까
 
 [개발 이력 384개에서 각 기록의 오류 확률을 갱신](../research/results/rtm-autoresearch-2009-endpoint-score.json)했다. 원본 하나를 재확인하고 이후 관측까지 반영하자 오류 확률의 Brier가 .08519에서 .06685로 개선됐다. 오류 확률이 절반을 넘는 기록 중 가장 의심스러운 것을 골랐을 때 실제로 틀린 비율은 처음 받았을 때의 추정을 쓰면 58.8%, 갱신한 추정을 쓰면 76.4%였다. 두 방식이 선택한 기록은 서로 다르다.
@@ -384,9 +392,14 @@ check_result delivery_repair 2001-repair
 python research/evaluations/rtm_carry_delivery_replay_data.py
 python research/evaluations/rtm_carry_delivery_replay_ridge.py
 python research/evaluations/rtm_carry_delivery_endpoint.py
+check_result delivery_replay_trial 2004-replay-trial --verify fc0020f2a24f146854684d054226807470e4e15a30fc051962e8145a8e5bd7e5
+check_result delivery_replay_difference 2005-replay-difference eb7782ad094c0115cdae6b4a4ee653863f656c577a8ae1eb61b01b1986dfcfd1
+check_result delivery_replay_ridge_score 2007-replay-ridge-comparison eb7782ad094c0115cdae6b4a4ee653863f656c577a8ae1eb61b01b1986dfcfd1
 check_result delivery_endpoint_score 2009-endpoint-score
 python research/evaluations/rtm_carry_delivery_conditioning.py
 check_result delivery_conditioning_score 2011-conditioning-effects
+python research/evaluations/rtm_carry_delivery_reliability.py
+check_result delivery_reliability_bound 2013-reliability-bound ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
