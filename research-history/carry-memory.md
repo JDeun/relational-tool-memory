@@ -1192,6 +1192,12 @@ R3086과 같은 요청에서 내부 판독이 자기 수식 근사를 앞선 조
 
 잘못 전달된 기록을 정정한 뒤 첫 관측에서 다시 쓰던 것을 둘째 관측까지 미루면, 변화 시점을 옮기고 넷째 기회에 확인한 경우 고장 구간의 평균 손해가 네 모델에서 약 33% 줄었다. 셋째까지 미루면 약 53% 줄었지만 두 정책 모두 다른 세 조건에서 전체 오차가 늘었다. 세 가지 보류 대상과 세 가지 재사용 시점을 조합한 아홉 정책 모두 기존 전체 성능과 보호 기준을 함께 충족하지 못했다.
 
+## 관측 횟수에 따라 반영 비율을 자유롭게 정하면 될까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/f351f666) · [계수와 상하한](../research/results/rtm-autoresearch-3110-bounds.json)
+
+R3086 자료에서 기존 예측과 확인 미반영 예측을 섞는 비율을 0부터 1까지 허용했다. 관측 횟수, 원본 일치 여부, 이후 예측의 움직임이 정정을 지지하는지까지 구분해도 네 모델과 MLP6 단독 모두 기존 전체 성능과 보호 기준을 함께 만족할 수 없었다. 정답을 보고 비율을 정해도 성립하는 한계다. 이 계산은 여기서 구분한 정보와 기존 두 예측의 조합에만 적용된다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1775,6 +1781,8 @@ python research/evaluations/rtm_carry_online_current_increment_timing_checks.py
 check_result online_current_increment_timing 3098-timing 721b4463dbe4eff8863b5b677336ea6b7d7d35f6bc71a9d30f9846c1ead320fe
 python research/evaluations/rtm_carry_online_current_increment_delay_checks.py
 check_result online_current_increment_delay 3104-delay 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+check_result online_current_increment_bounds 3110-bounds afaaac904efac73eb34228e10b4a3906c6ec59683e15cf8d0f5489292339509b
+python research/evaluations/rtm_carry_online_current_increment_bounds_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
