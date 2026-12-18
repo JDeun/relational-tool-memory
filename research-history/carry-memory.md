@@ -325,6 +325,14 @@ python research/evaluations/rtm_carry_transfer_prospective_large.py "$QWEN_2B" "
 
 아래 재생에서는 저장된 판독을 검증한다. Qwen을 다시 학습하려면 별도 복제본의 빈 R2127 출력 경로에서 `python research/evaluations/rtm_carry_online_current.py "$QWEN_08"`을 사용한다. 시간은 기기에 따라 달라진다.
 
+## 반대 응답까지 비교해 기억을 정정하면
+
+[두 방향의 학습 결과](experience-trust-followup.md#r21412142-양방향-보정과-거의-사라진-예측-효과) · [정정 후 복원](../research/results/rtm-autoresearch-2145-repair.json) · [분기 계산 검산](experience-trust-followup.md#r2146-분기-직전-상태를-보존한-입력-검산).
+
+실제 확인 결과와 그 반대 결과를 가정해 두 점수의 차이를 사용했다. 추가 도구 호출은 없었다. 복귀 가설의 비중을 내리는 비율은 0%에서 47.03%로 바뀌었지만 조정 폭이 작아 전체 오차는 관계 쓰기를 끌 때와 거의 같았다. 한 번 잘못 전달된 응답이 다음 확인 전에 정정된 경우, 원본 경로의 예측은 1e−9 이내로 복구됐다. 정정을 무시할 때보다는 나았으나 기본 필터에 더해 내부 점수까지 정정한 이득은 불확실했다. 모두 개발 이력에서의 결과다.
+
+저장된 예측으로 아래 채점을 재생할 수 있다. 별도 복제본에서 판독을 다시 생성할 경우 R2141과 R2144의 출력 경로를 비우고 R2139를 생성한 뒤 `python research/evaluations/rtm_carry_online_current_pair.py "$QWEN_08" 6f1088fd926a6a734d0873d66400e4080a6a10271db94e81719ec652c15fa44c`을 실행한다. R2143 생성 뒤 `python research/evaluations/rtm_carry_online_current_repair.py "$QWEN_08" 9dfbfac8127b6828074b68ec0ef492a5519f9c5617c17d1d7ab8ab52311973ba`을 실행한다. 원본 해시를 검증하는 채점에는 저장된 파일을 사용한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -590,6 +598,11 @@ python research/evaluations/rtm_carry_online_current_valid.py 5b9a67a81a1c820de7
 check_result online_current_valid_score 2135-valid 6f9ef3702f9e26c59d00fe42cb3c49491e64497dfe449818a612e502a7a554ce
 python research/evaluations/rtm_carry_online_current_constant.py
 check_result online_current_constant_score 2138-constant 215106c54b68b5243b96090530441144a9da9f82f3fd64583f4a36a4e25d9d14
+python research/evaluations/rtm_carry_online_current_twins.py
+check_result online_current_pair_score 2142-pair 01e18051af27c7c9fd00ccfea10ea8290aa7810cb4ffc6d88c6963048781046e
+python research/evaluations/rtm_carry_online_current_repair_inputs.py
+check_result online_current_repair_score 2145-repair 6042991e8d6b406e4086328eebee3db3ade598c0f693d36ce247993bd7ae78b7
+check_result online_current_preserved 2146-preserved 9dfbfac8127b6828074b68ec0ef492a5519f9c5617c17d1d7ab8ab52311973ba
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

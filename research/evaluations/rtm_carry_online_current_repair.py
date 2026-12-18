@@ -63,7 +63,9 @@ def run(path, lock):
         assert str(f["source"]) == inputs.LOCK
         rows = torch.from_numpy(f["x"]).reshape(-1, 2, 8)
         stats, prob, steps = f["stats"], f["q"], f["steps"]
-    reader = model.net.Reader(path)
+    # Reader initialization differentiates a frozen attention probe.
+    with torch.enable_grad():
+        reader = model.net.Reader(path)
     before = reader.base.net.ordinary()
     out = []
     times = {}
