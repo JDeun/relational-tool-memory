@@ -68,6 +68,8 @@
 
 [사전 선택](../research/results/rtm-autoresearch-1859-excursion.npz)에서 두 원인이 서로 다른 응답을 낼 것으로 기대되는 위치를 고르고, [한 위치의 답만 사용한 결과](../research/results/rtm-autoresearch-1860-excursion.json)를 도구 예측 오차 감소가 가장 클 것으로 기대되는 위치와 비교했다. 동일한 로컬 검사 기록 3,072건을 재사용했다. 5% 오류를 가정했을 때 출처가 맞고 실제로 두 원인 중 하나가 발생한 200건에서 조건부 원인 Brier가 0.129250에서 0.107123으로 줄었다. 전체 검사 기회의 도구 Brier는 0.102012에서 0.118932로 늘었다. 두 지표의 대상이 다르다. 한 단계의 직접 선택 실험이며 장기간 누적이나 내부 RTM의 이득은 검증하지 않았다.
 
+[도구 예측 손해를 제한한 선택](../research/results/rtm-autoresearch-1861-allowance.npz)은 예상 Brier 손해가 0.00025 이내인 후보 중 두 원인을 더 잘 가르는 지점을 골랐다. [실제 차이](../research/results/rtm-autoresearch-1862-allowance.json)는 5% 오류로 다시 계산한 도구 정책보다 전체 도구 오차가 0.000159 작고, 기존 정책보다는 0.000144 컸다. 두 차이의 95% 구간 모두 0을 포함했다. 예상 손해를 제한한 것만으로 원인 구분과 도구 예측이 함께 개선되지는 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -150,6 +152,8 @@ python research/evaluations/rtm_carry_probe_policy.py
 check_result probe_policy_score 1634-probe
 python research/evaluations/rtm_carry_probe_excursion.py
 check_result probe_excursion_score 1860-excursion
+python research/evaluations/rtm_carry_probe_allowance.py
+check_result probe_allowance_score 1862-allowance
 python research/evaluations/rtm_carry_rollout.py
 check_result rollout_score 1636-rollout
 python research/evaluations/rtm_carry_retained_checks_trial.py
