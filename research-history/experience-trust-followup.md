@@ -11397,3 +11397,15 @@ R2184는 같은 384개 이력의 검증 선택과 예측을 고정하고 R2185�
 8개 선택과 일치한 원본 확인만 버리는 3개 대조를 고정했다. 256개 이력에 대한 9가지 전달 경로는 독립 표본으로 세지 않는다. 원본을 알고 난 뒤에도 시점 선택 자체는 바꾸지 않는다. 두 Qwen 판독의 검산 오차는 최대 5.34e−12 미만이었다. 일반 문구 6개에 대한 기본 출력이 판독 전후 같았다. R2162 가중치의 내부 판독은 9.14초, 직접 결합 .0045초, MLP .0031초였다. CPU 일괄 판독 수치다. 질문당 비용 .0001은 추가 원본 검증 요청에만 부과한다. 모델 실행 시간은 이 비용에 포함되지 않는다.
 
 재생성에 사용하는 Qwen 명령은 별도 복제본에서 R2174 출력이 비어 있을 때 `python research/evaluations/rtm_carry_online_current_prospective_read.py "$QWEN_08" 3c59cf2445f70a5e42b8129cbfa215aaf47b188c7733dac777e1141930fc6b1c`이다. 시간과 파일 해시가 묶인 독립 확인에는 보관 원본을 사용한다. 목표 정답을 수집하기 전에 이 예측과 분석 코드를 함께 공개한다.
+
+### R2178 목표 수집과 R2184의 개발 비교 분리
+
+[목표 수집 전 공개한 예측과 304개 파일의 식별자](https://github.com/JDeun/relational-tool-memory/commit/0a34af321ada0387c1be6a50f163347e13b486b7)를 확인하고, 로컬 시험 도구에서 새 응답 16,384개를 받았다. 수집 코드는 모든 응답 서명과 요청의 일치를 확인했다. 아래 각 응답 파일은 같은 공개 커밋을 참조한다.
+
+[R2164](../research/results/rtm-autoresearch-2164-trust-outcomes.json.gz) · [R2165](../research/results/rtm-autoresearch-2165-trust-outcomes.json.gz) · [R2166](../research/results/rtm-autoresearch-2166-trust-outcomes.json.gz) · [R2167](../research/results/rtm-autoresearch-2167-trust-outcomes.json.gz) · [R2168](../research/results/rtm-autoresearch-2168-trust-outcomes.json.gz) · [R2169](../research/results/rtm-autoresearch-2169-trust-outcomes.json.gz) · [R2170](../research/results/rtm-autoresearch-2170-trust-outcomes.json.gz) · [R2171](../research/results/rtm-autoresearch-2171-trust-outcomes.json.gz).
+
+### R2182–2184 판독 평균과 표 대조의 예측 고정
+
+[훈련 입력의 내부 점수](../research/results/rtm-autoresearch-2182-adjustment.npz) · [표와 개발 예측](../research/results/rtm-autoresearch-2184-tables.npz) · [구성 코드](../research/evaluations/rtm_carry_online_current_distill_delayed.py).
+
+동결한 R2162의 내부 점수를 훈련 이력 128개에서 다시 계산하고 상수 하나, 순번별 8개, 오류 확률 구간별 8개, 조합별 64개 값으로 요약했다. 동일한 학습 문턱과 같은 입력 시점에서 이 값으로만 추가 보정을 했다. 현재 오류 확률을 만드는 공통 필터는 유지한다. 관계와 경험을 집계하는 모든 연산을 제거한 대조가 아니다. 내부 판독 대신 표만 조회해도 되는지 검사한다. R2178의 독립 시험에는 포함하지 않는다.
