@@ -8355,3 +8355,7 @@ R1826에서 R1823의 개발 평가를 유지하고 기존 R1822 내부도 대조
 ### R1825 과거의 실제 결과가 예상과 달랐을 때만 쓰는 입력
 
 [새 입력과 실행](../research/evaluations/rtm_trust_analog_residual.py)은 R1822 실행에서 경험 특징을 만드는 함수만 교체한다. [두 검사](../research/evaluations/rtm_trust_analog_residual_checks.py)에서 대체 후 56개 값이 모두 0이고 현재 관계는 그대로이며, 여덟 특징의 계산식과 첫 경험 반전 시 나머지 위치의 불변을 확인했다. 실행은 `python research/evaluations/rtm_trust_analog_residual.py "$MODEL"`이다. R1822와 모델과 훈련 자료를 공유한다. 이 시점에 학습 및 판독을 진행 중이며 채점하지 않았다.
+
+### R1825 예측 고정
+
+[가중치와 예측](../research/results/rtm-autoresearch-1825-residual.npz) SHA-256은 `7c5f87ce410bca222c9a0425d0dd21b72a61a09d30ae7137a9fe5024b2b450e9`이다. 과거 결과를 예상값으로 대체하거나 경험 또는 관계를 제거하면 모든 자료와 세 반전율에서 q와 차이가 10⁻¹⁰ 이하다. 전체 모델과 대조한 최대 로짓 및 점수 차이는 각각 1.78×10⁻¹⁴, 6.81×10⁻¹² 미만이다. 첫 결과 정정 후 전체 점수가 복원됐고 일반 여섯 입력의 로짓은 변하지 않았다. [소요 시간](../research/results/rtm-autoresearch-1825-times.json)은 내부·연결 순열·직접 내적 순서로 학습 12.366, 13.244, 0.113초, 판독 2.547, 2.536, 0.00309초다. 적용한 비용 범위는 R1822와 같다.
