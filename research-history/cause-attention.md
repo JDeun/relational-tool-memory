@@ -338,6 +338,12 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 기존에는 현재 답의 영향만 조절했다. 이제 과거 경험이 뒷받침하는 가설에 따라 안정, 규칙 변화, 검사 오류, 복귀의 비중을 각각 조정한다. [가중치를 정답으로 고른 사후 계산](../research/results/rtm-autoresearch-1838-causes.json)에서 네 비중의 배수를 각각 0.5 또는 2로 제한해도 여섯 조건 모두 .0094 이상 개선할 수 있었다. 이 계산은 가설을 잘 고를 때의 가능성을 나타낸다. 어떤 가설을 지지할지 미리 알아내는 능력은 별도 학습으로 검증해야 한다.
 
+### 실제 규칙 변화와 검사 오류를 더 잘 구별했을까
+
+[Qwen의 원인별 판독](../research/results/rtm-autoresearch-1839-tilt.npz)을 학습할 때 실제 도구 결과만 목표로 썼다. [도구 예측](../research/results/rtm-autoresearch-1840-tilt.json)은 기록의 출처가 맞고 절반의 사례에 과거 오류 한 개가 있으며 현재 응답이 10% 뒤집히는 조건에서 q보다 여섯 곳 중 세 곳에서 좋았다. [학습과 판독 시간](../research/results/rtm-autoresearch-1839-times.json)은 내부와 연결 순열에서 비슷했으며, 직접 곱이 훨씬 짧았다.
+
+[평가 환경이 정한 실제 원인별 집계](../research/results/rtm-autoresearch-1841-phase.json)에서 규칙이 바뀐 동안 원인과 도구의 오차는 여섯 곳 모두 줄었지만 검사기만 고장 난 동안에는 두 오차 모두 여섯 곳에서 커졌다. 고장 구간에 모델이 실제 고장 가설에 준 확률은 평균 5.5~9.4%p 낮아졌다. 구간당 실제 고장 상태에 해당한 사건은 22~50건이었다. 전체 원인 오차가 줄어든 곳은 한 곳뿐이었다. 이 판독은 채택하지 않는다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -486,6 +492,10 @@ python research/evaluations/rtm_trust_analog_location_bound.py c4197b4e1c94fdbe1
 cmp "$work/1837-locations.json" research/results/rtm-autoresearch-1837-locations.json
 python research/evaluations/rtm_trust_analog_causes.py > "$work/1838-causes.json"
 cmp "$work/1838-causes.json" research/results/rtm-autoresearch-1838-causes.json
+python research/evaluations/rtm_trust_analog_tilt_score.py a75473f753c8ead5b284299c551d5f1717e54114011be800e68582a7aa34fe95 > "$work/1840-tilt.json"
+cmp "$work/1840-tilt.json" research/results/rtm-autoresearch-1840-tilt.json
+python research/evaluations/rtm_trust_analog_phase.py > "$work/1841-phase.json"
+cmp "$work/1841-phase.json" research/results/rtm-autoresearch-1841-phase.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -533,5 +543,6 @@ python research/evaluations/rtm_trust_analog_residual.py "$MODEL"
 python research/evaluations/rtm_trust_analog_verify.py "$MODEL"
 python research/evaluations/rtm_trust_analog_learn_fit.py "$MODEL"
 python research/evaluations/rtm_trust_analog_locations.py "$MODEL"
+python research/evaluations/rtm_trust_analog_tilt_fit.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
