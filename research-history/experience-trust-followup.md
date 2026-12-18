@@ -15714,3 +15714,35 @@ R3066의 다섯 평가 분할에 저장한 학습 결과만 사용한다. 각 �
 원본과 다른 기록은 첫 후속 관측의 실제 증거와 중립 증거를 모두 계산한다. 일치한 기록은 첫 후속 관측 전 판독을 위해 중립 증거만 계산하며 그 뒤의 공통 MLP6 예측에는 후속 증거 차이가 0이다. 새 자료에서 실제 구간이나 성적을 보고 분할을 선택하지 않도록 다섯 분할의 확률을 같은 비중으로 평균한다. 비교 방식 모두 첫 후속 관측부터 공통 MLP6 판독으로 돌아간다.
 
 새 예측 구현으로 과거 다섯 시험의 이력별 12가지 판독을 각각 그 시험을 제외한 계수로 재생했다. R3066의 네 백본, 네 근사, MLP6 단독과 R3043의 세 추가 대조에 대해 시험별 24구간의 Brier 이득을 절대 오차 10⁻¹³ 이내로 복원했다. 예측 코드의 일관성을 검산한 것으로 새 표본의 결과는 포함하지 않는다. 입력 경로, 동시 비교 수, 손익 부호, 보호 실패, 빈 구간과 분산 0에 대한 판정 검사 세 개가 통과했다.
+
+### R3084 정답 요청 전 고정한 자료와 재현 절차
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/892f5c1d) · [예측과 판정 구현](https://github.com/JDeun/relational-tool-memory/commit/e2c57df8) · [서명된 로컬 관측](../research/results/rtm-autoresearch-3075-observations.json.gz) · [입력](../research/results/rtm-autoresearch-3076-pool-inputs.npz) · [조건부 증거](../research/results/rtm-autoresearch-3077-evidence.npz) · [모델 입력](../research/results/rtm-autoresearch-3077-transfer-input.npz)
+
+새 이력 256개의 요청 ID 16,384개는 과거 438,528개와 겹치지 않았다. 같은 계열의 새 로컬 시험이며 운영 데이터는 없다. 고객 자료를 쓰지 않는다. 예측과 채점 구현을 포함한 회귀 검사 1,879개가 통과했다.
+
+[Qwen 0.8B](../research/results/rtm-autoresearch-3078-response-08.npz) · [Qwen 2B](../research/results/rtm-autoresearch-3079-response-2b.npz) · [OLMo 2 1B](../research/results/rtm-autoresearch-3080-response-olmo.npz) · [Gemma 4 E2B](../research/results/rtm-autoresearch-3081-response-gemma.npz) · [전체 예측](../research/results/rtm-autoresearch-3083-increment-frozen.npz) · [고정 내역](../research/results/rtm-autoresearch-3084-increment-commitment.json)
+
+아래는 저장된 모델 판독으로 예측을 검산하는 순서다. 고정 내역 검사는 원본 예측을 메모리에서 다시 만들어 대조한다. 정답을 요청하지 않는다.
+
+```sh
+r=research/evaluations/rtm_carry_online_current_increment
+python ${r}_trial_checks.py
+python ${r}_replay.py
+python ${r}_seal.py
+```
+
+모델 판독부터 재실행하려면 원본을 보존하고 출력 경로가 비어 있는 별도 사본에서 아래 명령을 사용한다. 시간이 포함된 새 판독 파일의 해시는 달라질 수 있다. 새 해시는 채점용 원본의 고정 내역에 쓸 수 없다.
+
+```sh
+r=research/evaluations/rtm_carry_online_current_increment
+out=research/results/rtm-autoresearch
+lock=113b880fd06f5ebdb482dcdfef6fa913610392dca81efea670b837cd60b49b69
+python ${r}_read.py "$QWEN_08B" "$lock"
+python ${r}_transfer.py "$QWEN_2B" 2B "$out-3079-response-2b.npz" "$lock"
+python ${r}_transfer.py "$OLMO_1B" olmo-1b "$out-3080-response-olmo.npz" "$lock"
+python ${r}_transfer.py "$GEMMA_E2B" gemma-e2b "$out-3081-response-gemma.npz" "$lock"
+python ${r}_frozen.py $(shasum -a 256 "$out-3078-response-08.npz" "$out-3079-response-2b.npz" "$out-3080-response-olmo.npz" "$out-3081-response-gemma.npz" | cut -d' ' -f1)
+```
+
+고정한 확률은 2개 일정 × 13개 방식 × 256개 이력 × 9개 전달 경로 × 64개 요청으로 3,833,856개다. 경로별 관측 접두 검사에서 최대 절대 차이는 7.78×10⁻¹⁶ 미만이었다. 고정 내역의 식별값은 `57dbddedbd700a0fb126e6991bc8adf008920a3151204655a3161c0392e0e898`이다.
