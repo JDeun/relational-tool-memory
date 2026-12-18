@@ -1,0 +1,596 @@
+{
+  "belowAtTen": 6,
+  "newTargets": 0,
+  "panels": {
+    "fresh_shifted": {
+      "0.01": {
+        "constant": {
+          "fixed": 0.003318753038631446,
+          "infeasible": false,
+          "scaled": 0.0033635868079474247
+        },
+        "direct": {
+          "fixed": 0.0004036061651821188,
+          "infeasible": true,
+          "scaled": 0.0004045928337289393
+        },
+        "nonlinear": {
+          "fixed": 0.0003039608926619049,
+          "infeasible": true,
+          "scaled": 0.00030494579637286104
+        },
+        "off": {
+          "fixed": 0.0034540955934404677,
+          "infeasible": false,
+          "scaled": 0.003457628659984546
+        },
+        "permuted": {
+          "fixed": 0.00010771039157369842,
+          "infeasible": true,
+          "scaled": 0.00010809176156704831
+        },
+        "same_mixed": {
+          "fixed": 0.00194289186169679,
+          "infeasible": false,
+          "scaled": 0.0019429021872795003
+        }
+      },
+      "0.1": {
+        "constant": {
+          "fixed": 0.0012544947331933412,
+          "infeasible": false,
+          "scaled": 0.0014571563116699473
+        },
+        "direct": {
+          "fixed": 0.00034639460430471253,
+          "infeasible": true,
+          "scaled": 0.00034639461495640815
+        },
+        "nonlinear": {
+          "fixed": 0.00019329073427393757,
+          "infeasible": true,
+          "scaled": 0.00019499008590841653
+        },
+        "off": {
+          "fixed": 0.0012416526519240557,
+          "infeasible": false,
+          "scaled": 0.0013695127697762992
+        },
+        "permuted": {
+          "fixed": 6.760370308388497e-05,
+          "infeasible": true,
+          "scaled": 6.837302471280176e-05
+        },
+        "same_mixed": {
+          "fixed": 0.0005994313311991625,
+          "infeasible": false,
+          "scaled": 0.0006150349259963869
+        }
+      },
+      "0.25": {
+        "constant": {
+          "fixed": 0.00039619374468642475,
+          "infeasible": false,
+          "scaled": 0.0005234646271412826
+        },
+        "direct": {
+          "fixed": 0.0016206817639190915,
+          "infeasible": false,
+          "scaled": 0.0016206817662881127
+        },
+        "nonlinear": {
+          "fixed": 0.00073580809312043,
+          "infeasible": false,
+          "scaled": 0.0007368933409976382
+        },
+        "off": {
+          "fixed": 0.00036594578678435203,
+          "infeasible": true,
+          "scaled": 0.00045694685105958116
+        },
+        "permuted": {
+          "fixed": 4.0355715004715586e-05,
+          "infeasible": true,
+          "scaled": 4.337069542348575e-05
+        },
+        "same_mixed": {
+          "fixed": 0.00016852363532390832,
+          "infeasible": true,
+          "scaled": 0.0001974325658237759
+        }
+      }
+    },
+    "fresh_usual": {
+      "0.01": {
+        "constant": {
+          "fixed": 0.0054596480280866755,
+          "infeasible": false,
+          "scaled": 0.005494717951312664
+        },
+        "direct": {
+          "fixed": 0.0008428768735631292,
+          "infeasible": false,
+          "scaled": 0.000847645725812845
+        },
+        "nonlinear": {
+          "fixed": 0.0006159217062231686,
+          "infeasible": false,
+          "scaled": 0.0006216973717818123
+        },
+        "off": {
+          "fixed": 0.005722954196011148,
+          "infeasible": false,
+          "scaled": 0.005726104128450414
+        },
+        "permuted": {
+          "fixed": 0.00021805242979344619,
+          "infeasible": true,
+          "scaled": 0.00021825496059719405
+        },
+        "same_mixed": {
+          "fixed": 0.003170024167414962,
+          "infeasible": false,
+          "scaled": 0.0031722660422041386
+        }
+      },
+      "0.1": {
+        "constant": {
+          "fixed": 0.002339203075440247,
+          "infeasible": false,
+          "scaled": 0.0026825609723169115
+        },
+        "direct": {
+          "fixed": 0.0007732815725370895,
+          "infeasible": false,
+          "scaled": 0.0007733751394150105
+        },
+        "nonlinear": {
+          "fixed": 0.0004606432346246168,
+          "infeasible": true,
+          "scaled": 0.0004626165239529617
+        },
+        "off": {
+          "fixed": 0.002154927008473144,
+          "infeasible": false,
+          "scaled": 0.002352876006073454
+        },
+        "permuted": {
+          "fixed": 0.0001257228475897746,
+          "infeasible": true,
+          "scaled": 0.00012631280651828584
+        },
+        "same_mixed": {
+          "fixed": 0.001062621752077094,
+          "infeasible": false,
+          "scaled": 0.0010659223655141439
+        }
+      },
+      "0.25": {
+        "constant": {
+          "fixed": 0.0006764554324893312,
+          "infeasible": false,
+          "scaled": 0.0009687671411617115
+        },
+        "direct": {
+          "fixed": 0.002361612161406424,
+          "infeasible": false,
+          "scaled": 0.0023616121616387284
+        },
+        "nonlinear": {
+          "fixed": 0.0010908744299407331,
+          "infeasible": false,
+          "scaled": 0.001092455576762338
+        },
+        "off": {
+          "fixed": 0.0005927853569606733,
+          "infeasible": false,
+          "scaled": 0.000804062056636804
+        },
+        "permuted": {
+          "fixed": 8.630021024870686e-05,
+          "infeasible": true,
+          "scaled": 9.018381268471878e-05
+        },
+        "same_mixed": {
+          "fixed": 0.0003041792006710147,
+          "infeasible": true,
+          "scaled": 0.00036968704123723064
+        }
+      }
+    },
+    "new_shifted": {
+      "0.01": {
+        "constant": {
+          "fixed": 0.004890348052416745,
+          "infeasible": false,
+          "scaled": 0.004925425440833316
+        },
+        "direct": {
+          "fixed": 0.001010065011638715,
+          "infeasible": false,
+          "scaled": 0.0010109355958472174
+        },
+        "nonlinear": {
+          "fixed": 0.000563072149172395,
+          "infeasible": false,
+          "scaled": 0.000563741914157676
+        },
+        "off": {
+          "fixed": 0.0054572530598919556,
+          "infeasible": false,
+          "scaled": 0.005460360168670462
+        },
+        "permuted": {
+          "fixed": 0.00019143677865011288,
+          "infeasible": true,
+          "scaled": 0.00019167054871611967
+        },
+        "same_mixed": {
+          "fixed": 0.003015444816559272,
+          "infeasible": false,
+          "scaled": 0.003015444816559281
+        }
+      },
+      "0.1": {
+        "constant": {
+          "fixed": 0.0015893484245167503,
+          "infeasible": false,
+          "scaled": 0.0018753007982863174
+        },
+        "direct": {
+          "fixed": 0.0007830934351931282,
+          "infeasible": false,
+          "scaled": 0.0007830934423769645
+        },
+        "nonlinear": {
+          "fixed": 0.0002773109909242739,
+          "infeasible": true,
+          "scaled": 0.00028126727295579916
+        },
+        "off": {
+          "fixed": 0.0017823737572040266,
+          "infeasible": false,
+          "scaled": 0.0019437887474518603
+        },
+        "permuted": {
+          "fixed": 0.0001054323612542521,
+          "infeasible": true,
+          "scaled": 0.00010671635107325808
+        },
+        "same_mixed": {
+          "fixed": 0.0009377725179159781,
+          "infeasible": false,
+          "scaled": 0.0009488303543629519
+        }
+      },
+      "0.25": {
+        "constant": {
+          "fixed": 0.0003262087473918687,
+          "infeasible": false,
+          "scaled": 0.0005225697247066694
+        },
+        "direct": {
+          "fixed": 0.0013304881982761395,
+          "infeasible": false,
+          "scaled": 0.0013304881998310156
+        },
+        "nonlinear": {
+          "fixed": 0.0005811171635989397,
+          "infeasible": false,
+          "scaled": 0.0005839084460042816
+        },
+        "off": {
+          "fixed": 0.0003985482764176029,
+          "infeasible": false,
+          "scaled": 0.0005309232694817337
+        },
+        "permuted": {
+          "fixed": 5.9145237428307765e-05,
+          "infeasible": true,
+          "scaled": 5.9875554224191055e-05
+        },
+        "same_mixed": {
+          "fixed": 0.00022720452341296412,
+          "infeasible": true,
+          "scaled": 0.0002679968451448051
+        }
+      }
+    },
+    "new_usual": {
+      "0.01": {
+        "constant": {
+          "fixed": 0.0055091026557210964,
+          "infeasible": false,
+          "scaled": 0.0055407487593262
+        },
+        "direct": {
+          "fixed": 0.0012215651196965536,
+          "infeasible": false,
+          "scaled": 0.0012318597244453475
+        },
+        "nonlinear": {
+          "fixed": 0.000562766457726196,
+          "infeasible": false,
+          "scaled": 0.0005832994678038776
+        },
+        "off": {
+          "fixed": 0.006084921093378687,
+          "infeasible": false,
+          "scaled": 0.006087501796394622
+        },
+        "permuted": {
+          "fixed": 0.00026002955530095875,
+          "infeasible": true,
+          "scaled": 0.00026030412046885667
+        },
+        "same_mixed": {
+          "fixed": 0.0033462318435236943,
+          "infeasible": false,
+          "scaled": 0.0033669574667651537
+        }
+      },
+      "0.1": {
+        "constant": {
+          "fixed": 0.0023957146093632436,
+          "infeasible": false,
+          "scaled": 0.0026068170449137615
+        },
+        "direct": {
+          "fixed": 0.0012962619316250444,
+          "infeasible": false,
+          "scaled": 0.0012970040217951007
+        },
+        "nonlinear": {
+          "fixed": 0.0007219557324497197,
+          "infeasible": false,
+          "scaled": 0.0007250167313074021
+        },
+        "off": {
+          "fixed": 0.002574350201519231,
+          "infeasible": false,
+          "scaled": 0.002691849783935176
+        },
+        "permuted": {
+          "fixed": 0.00018721582382631366,
+          "infeasible": true,
+          "scaled": 0.00018836656342155478
+        },
+        "same_mixed": {
+          "fixed": 0.0013428548576232039,
+          "infeasible": false,
+          "scaled": 0.0013540641525967103
+        }
+      },
+      "0.25": {
+        "constant": {
+          "fixed": 0.0007707029998030641,
+          "infeasible": false,
+          "scaled": 0.000922894527660221
+        },
+        "direct": {
+          "fixed": 0.0018480135046504695,
+          "infeasible": false,
+          "scaled": 0.0018481885802518997
+        },
+        "nonlinear": {
+          "fixed": 0.000763993959708032,
+          "infeasible": false,
+          "scaled": 0.0007650883426223722
+        },
+        "off": {
+          "fixed": 0.000815030843084031,
+          "infeasible": false,
+          "scaled": 0.0009156358869441921
+        },
+        "permuted": {
+          "fixed": 0.00010682443683769973,
+          "infeasible": true,
+          "scaled": 0.00010729272819061794
+        },
+        "same_mixed": {
+          "fixed": 0.0004348709724478614,
+          "infeasible": true,
+          "scaled": 0.00046487087362816535
+        }
+      }
+    },
+    "old_shifted": {
+      "0.01": {
+        "constant": {
+          "fixed": 0.006679209527951563,
+          "infeasible": false,
+          "scaled": 0.006716229277650294
+        },
+        "direct": {
+          "fixed": 0.0013874854933209335,
+          "infeasible": false,
+          "scaled": 0.0013886518045059556
+        },
+        "nonlinear": {
+          "fixed": 0.0005342318159201677,
+          "infeasible": false,
+          "scaled": 0.0005360514393039836
+        },
+        "off": {
+          "fixed": 0.008643010603019198,
+          "infeasible": false,
+          "scaled": 0.008646298800952645
+        },
+        "permuted": {
+          "fixed": 0.00023294834218581985,
+          "infeasible": true,
+          "scaled": 0.0002331868980040711
+        },
+        "same_mixed": {
+          "fixed": 0.004692508510143088,
+          "infeasible": false,
+          "scaled": 0.004692567270685623
+        }
+      },
+      "0.1": {
+        "constant": {
+          "fixed": 0.0026809130865300184,
+          "infeasible": false,
+          "scaled": 0.0028763974169029546
+        },
+        "direct": {
+          "fixed": 0.0007865729587735675,
+          "infeasible": false,
+          "scaled": 0.0007865735283386445
+        },
+        "nonlinear": {
+          "fixed": 0.00021483852483046684,
+          "infeasible": true,
+          "scaled": 0.0002216714930635483
+        },
+        "off": {
+          "fixed": 0.003322848005474856,
+          "infeasible": false,
+          "scaled": 0.0034299385867870924
+        },
+        "permuted": {
+          "fixed": 0.00011138204056249231,
+          "infeasible": true,
+          "scaled": 0.00011204980052783423
+        },
+        "same_mixed": {
+          "fixed": 0.0016491031525005654,
+          "infeasible": false,
+          "scaled": 0.001650228967240153
+        }
+      },
+      "0.25": {
+        "constant": {
+          "fixed": 0.0008735033579198881,
+          "infeasible": false,
+          "scaled": 0.0010039756877150646
+        },
+        "direct": {
+          "fixed": 0.0011793887517342326,
+          "infeasible": false,
+          "scaled": 0.0011793892090983843
+        },
+        "nonlinear": {
+          "fixed": 0.0005832874542867339,
+          "infeasible": false,
+          "scaled": 0.0005865109827285168
+        },
+        "off": {
+          "fixed": 0.0010491707734538796,
+          "infeasible": false,
+          "scaled": 0.0011411727754349998
+        },
+        "permuted": {
+          "fixed": 6.170406476676872e-05,
+          "infeasible": true,
+          "scaled": 6.323650853675378e-05
+        },
+        "same_mixed": {
+          "fixed": 0.0005051681070994861,
+          "infeasible": false,
+          "scaled": 0.0005312774473146678
+        }
+      }
+    },
+    "old_usual": {
+      "0.01": {
+        "constant": {
+          "fixed": 0.004022643250677969,
+          "infeasible": false,
+          "scaled": 0.0040490327985651655
+        },
+        "direct": {
+          "fixed": 0.0007690156424325012,
+          "infeasible": false,
+          "scaled": 0.0007697589462126996
+        },
+        "nonlinear": {
+          "fixed": 0.0004407489652396946,
+          "infeasible": true,
+          "scaled": 0.0004414878481659628
+        },
+        "off": {
+          "fixed": 0.003752462802656961,
+          "infeasible": false,
+          "scaled": 0.003755026112338068
+        },
+        "permuted": {
+          "fixed": 0.00017423380262424824,
+          "infeasible": true,
+          "scaled": 0.00017455883450086203
+        },
+        "same_mixed": {
+          "fixed": 0.002083977183900856,
+          "infeasible": false,
+          "scaled": 0.002084009975330339
+        }
+      },
+      "0.1": {
+        "constant": {
+          "fixed": 0.002263407289256378,
+          "infeasible": false,
+          "scaled": 0.0025035622627970315
+        },
+        "direct": {
+          "fixed": 0.0007639211623042049,
+          "infeasible": false,
+          "scaled": 0.0007639211637529703
+        },
+        "nonlinear": {
+          "fixed": 0.0003653425890212869,
+          "infeasible": true,
+          "scaled": 0.00037000852839227493
+        },
+        "off": {
+          "fixed": 0.0019539656095160186,
+          "infeasible": false,
+          "scaled": 0.0021001317780991705
+        },
+        "permuted": {
+          "fixed": 0.00016160762495524378,
+          "infeasible": true,
+          "scaled": 0.00016217691377773839
+        },
+        "same_mixed": {
+          "fixed": 0.0008932160203491145,
+          "infeasible": false,
+          "scaled": 0.000909346168811586
+        }
+      },
+      "0.25": {
+        "constant": {
+          "fixed": 0.0006926076169114702,
+          "infeasible": false,
+          "scaled": 0.0009069902948251545
+        },
+        "direct": {
+          "fixed": 0.0027877978217081705,
+          "infeasible": false,
+          "scaled": 0.002787797822047175
+        },
+        "nonlinear": {
+          "fixed": 0.0012747431587142206,
+          "infeasible": false,
+          "scaled": 0.0012773092215089797
+        },
+        "off": {
+          "fixed": 0.0005869266245949195,
+          "infeasible": false,
+          "scaled": 0.0007445731296863387
+        },
+        "permuted": {
+          "fixed": 8.603500462402852e-05,
+          "infeasible": true,
+          "scaled": 9.159649853626943e-05
+        },
+        "same_mixed": {
+          "fixed": 0.00027973156754378846,
+          "infeasible": true,
+          "scaled": 0.00033102281802215326
+        }
+      }
+    }
+  },
+  "run": 1816,
+  "source": "3fbfb29b76898a120522ac720fdffcc6f03c3628b98488892b1a8534451ca4a4"
+}

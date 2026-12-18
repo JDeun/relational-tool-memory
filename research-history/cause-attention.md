@@ -280,6 +280,14 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [정답을 열기 전의 공동 상한](../research/results/rtm-autoresearch-1811-ceiling.json)은 문턱보다 높아 실패를 미리 판정할 수 없었다. [실제 반전율을 바꿔 본 사후 분석](../research/results/rtm-autoresearch-1812-break-even.json)에서 출처가 맞아도 응답을 그대로 쓰는 편이 항상 제외보다 평균상 유리한 구간은 평상에서는 약 6.90% 미만, 변화 시점 이동 후에는 약 0.29% 미만이었다. 같은 생성기의 표본 안에서도 손익분기점이 달라졌다. 실제 시스템에 공통으로 쓸 임계값으로 해석할 수 없다.
 
+## 보정 강도와 보정 방향을 분리한 결과
+
+[강도를 따로 선택한 사후 분석](../research/results/rtm-autoresearch-1813-direction.json)에서 R1809 두 시기 모두 기존 내부 보정을 공통 비율로 아무리 줄여도 10% 반전에서 q보다 이길 수 없었다. 이 시점부터 R1809도 개발 자료로 사용했다.
+
+[새 입력과 쓰기 방식](../research/results/rtm-autoresearch-1814-preserve.npz)은 현재 응답과 가린 상태에서 두 답이 예측을 바꾸는 정도를 계산한다. 두 답에 같은 강도를 쓰면 필터의 가정 아래에서 두 답의 예측을 평균했을 때 가린 상태의 예측이 복원된다. [35가지 방식의 개발 결과](../research/results/rtm-autoresearch-1815-preserve.json)에서 10% 반전 시 이전 내부 방식보다 여섯 패널 중 다섯 곳에서 평균 오차가 작아졌다. q와는 세 곳씩으로 나뉘었고 여섯 구간 모두 0을 포함했다.
+
+[내부 연결을 섞은 대조와의 차이 상한](../research/results/rtm-autoresearch-1816-ceiling.json)은 더 엄격한 한계를 보였다. 두 판독에 공통으로 적용하는 비율과 도구 정답을 사건마다 가장 유리하게 고르더라도 세 반전율과 여섯 패널에서 얻을 수 있는 최대 이득은 0.000261 미만이다. 이 예측을 고정한 채 비율만 바꾸는 방법으로는 채택 기준 0.0005를 넘을 수 없다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -390,6 +398,12 @@ python research/evaluations/rtm_trust_receipt_holdout_trial.py > "$work/1810-hol
 cmp "$work/1810-holdout.json" research/results/rtm-autoresearch-1810-holdout.json
 python research/evaluations/rtm_trust_receipt_break_even.py > "$work/1812-break-even.json"
 cmp "$work/1812-break-even.json" research/results/rtm-autoresearch-1812-break-even.json
+python research/evaluations/rtm_trust_receipt_direction.py > "$work/1813-direction.json"
+cmp "$work/1813-direction.json" research/results/rtm-autoresearch-1813-direction.json
+python research/evaluations/rtm_trust_receipt_preserve_score.py 3fbfb29b76898a120522ac720fdffcc6f03c3628b98488892b1a8534451ca4a4 > "$work/1815-preserve.json"
+cmp "$work/1815-preserve.json" research/results/rtm-autoresearch-1815-preserve.json
+python research/evaluations/rtm_trust_receipt_preserve_bound.py > "$work/1816-ceiling.json"
+cmp "$work/1816-ceiling.json" research/results/rtm-autoresearch-1816-ceiling.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -431,5 +445,6 @@ python research/evaluations/rtm_trust_receipt_head.py "$MODEL"
 python research/evaluations/rtm_trust_receipt_objective.py "$MODEL"
 python research/evaluations/rtm_trust_receipt_holdout.py "$work/receipt" --replay
 python research/evaluations/rtm_trust_receipt_frozen.py "$MODEL"
+python research/evaluations/rtm_trust_receipt_preserve.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
