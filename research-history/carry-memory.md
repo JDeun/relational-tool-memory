@@ -635,6 +635,12 @@ python "${s}_isotonic.py" 427de9a177e187381175414ab8662404334c1503d399789d5ee520
 
 [같은 확인 순번과 원본 일치 여부 안에서 비교](experience-trust-followup.md#r24332436-같은-시점과-확인-결과-안에서-비중을-다르게-주는-효과)했다. Gemma의 경보 시점 이득은 같은 집단에 평균적으로 더 높은 비중을 준 효과로 설명할 수 있었다. 집단 안에서 사례별로 비중을 다르게 준 이득은 네 백본 모두 두 일정에서 불확실했다. 다른 개발 사례로 집단 평균을 구한 분석이라 새 사례에 바로 쓰는 예측 규칙으로 볼 수 없다.
 
+## 비슷한 경험 사이의 차이만 학습한다면
+
+[두 이력을 짝지은 개발 실험](experience-trust-followup.md#r24432444-사례별-편차에-집중한-개발-결과)에서 집단 평균을 훈련 중 고정하고 각 사례에 비중을 조금씩 다르게 주도록 학습했다. 두 일정 모두 약 32%에서 비중을 0.01 이상 바꿨다. 집단 평균 대비 전체 Brier 감소는 각각 0.00000034, 0.00000042로 불확실했고 같은 가중치의 쌍선형 근사와도 거의 같았다.
+
+훈련은 R2441 출력이 없는 별도 복제본에서 R2412의 자료와 Qwen3.5-0.8B-Base를 사용한다. 연구용 환경에서 `python research/evaluations/rtm_carry_online_current_trust_centered.py "$QWEN_08"`을 실행한다. 아래 채점은 저장된 가중치를 사용한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1014,6 +1020,8 @@ python research/evaluations/rtm_carry_online_current_trust_isotonic_checks.py
 check_result online_current_trust_isotonic_score 2432-isotonic 692091a2cc1317ddd2620117a44a38125c0d9ceba085cbe577e1920a129700c6
 python research/evaluations/rtm_carry_online_current_trust_allocation_checks.py
 check_result online_current_trust_allocation 2436-allocation
+python research/evaluations/rtm_carry_online_current_trust_centered_checks.py
+check_result online_current_trust_centered_score 2444-centered 6484767f6710b43e48cff41d897606c235bc1d07a0d5b425a0530d2595d2c8d7
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
