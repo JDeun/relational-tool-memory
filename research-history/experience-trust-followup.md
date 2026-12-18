@@ -10140,3 +10140,7 @@ R2007은 R2004 고정 뒤 채점한다. 주 질문은 반대 가설·원본 예�
 [훈련](../research/evaluations/rtm_carry_delivery_replay_ridge.py) · [가중치와 예측](../research/results/rtm-autoresearch-2006-replay-ridge.npz) · [검사](../research/evaluations/rtm_carry_delivery_replay_ridge_checks.py) · [비교](../research/evaluations/rtm_carry_delivery_replay_ridge_score.py). 네 조건에서 λ는 모두 1로 선택됐다. 같은 입력으로 두 번 훈련한 파일과 저장한 계수로 복원한 점수 및 행동을 대조했다. 네 조건 모두 개발 이력에서 선택을 변경한 횟수는 0이었다. 이 대조와 유지 대조는 같은 예측을 내므로 우위가 여러 번 재현된 것으로 셀 수 없다. R2003이 진행 중이고 새 조건의 개발 채점은 아직 하지 않았다.
 
 `python research/evaluations/rtm_carry_delivery_replay_ridge.py`로 검증하고 재현할 수 있다. SHA-256은 `18c13415d4a173c48f886f91c7e72e14ad95c42acb85ffac900f923b589711ef`이다.
+
+### R2003 제외와 원본 예측 학습의 여섯 판독
+
+[점수·행동·가중치](../research/results/rtm-autoresearch-2003-withdraw_soft.npz) · [시간](../research/results/rtm-autoresearch-2003-withdraw_soft.json). SHA-256 `e5bc58bde9a4bf8f40527e208ac269dee68c2b92268df79dd464da1cb83d13e4`을 확인하고 저장한 점수로 행동과 위치를 다시 계산했다. 원래 예측과 달라진 비가중 횟수는 내부 3,420, 직접 내적 10,389, 혼합 미분 13,836, 회전 882, 순열 1,070, 직접 신경망 0이었다. 경험·관계·두 쓰기 제거와 복원 검사의 차이는 모두 0, 전체 판독 대비 상호작용 최대 차이는 1.44×10⁻¹⁰ 미만이었다. 일반 입력 여섯 개에서 훈련 전후 로짓이 일치했다. 연구 검사 1,330개, 기본 검사 125개와 새 코드 정적 검사가 통과했다. 반대 가설 두 조건이 끝나기 전이며 개발 성능은 아직 채점하지 않았다.
