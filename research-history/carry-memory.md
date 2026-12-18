@@ -347,6 +347,12 @@ python research/evaluations/rtm_carry_online_current_review_verify.py "$QWEN_08"
 python research/evaluations/rtm_carry_online_current_utility_fit.py "$QWEN_08" de90a995e4333a88d0cb8742acad64bff71f77769aeb1f9f55d385afdc31b7fd
 ```
 
+## 확인 이후의 이득을 다시 학습하면
+
+[개발 평가](experience-trust-followup.md#r2160-확인-보상을-바꾼-뒤의-선택-비교)에서 내부 선택은 원본 확인을 69.1% 요청한 반면, 전달 오류 확률을 기준으로 정한 규칙은 51.4% 요청했다. 두 방식 모두 확인을 생략할 때보다 평균 오차가 줄었다. 적게 확인한 규칙이 더 정확했다. 내부 선택을 채택하지 않았다.
+
+R2158 생성 후 판독을 별도로 재현하려면 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_conditional_fit.py "$QWEN_08" 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21`을 실행한다. 아래 채점은 저장한 판독을 사용한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -627,6 +633,9 @@ python research/evaluations/rtm_carry_online_current_utility_audit.py 3ad249ac31
 check_result online_current_utility_score 2154-utility 986436020cf18e66e4e693522b5f47de0b641cc83980665a475f8289843f88df
 python research/evaluations/rtm_carry_online_current_verified.py
 check_result online_current_verified_score 2157-verified 513532d7169e4c53bee989356b930836872532a2317de89e66f4e25dedface46
+python research/evaluations/rtm_carry_online_current_conditional.py
+python research/evaluations/rtm_carry_online_current_conditional_delayed.py 61324d74e74b30ee412deeb6637418c52bea603f8ce46ee56c1be16b26ed7922
+check_result online_current_conditional_score 2160-conditional 86c1d5432c4f637b4b7d39ba19df3d77f746cff8c88b5aa8b076e4dace9e6621
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
