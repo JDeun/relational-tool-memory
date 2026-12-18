@@ -1154,6 +1154,12 @@ Qwen3.5-0.8B의 기존 다섯 시험에서 첫 후속 관측 전까지만 작은
 
 경보 일정에서 규칙 복귀의 평균 개선은 두 환경 모두 넷째 기회에 확인한 경로에서 나왔다. 첫 세 기회에 확인한 경로는 오히려 평균 손해가 있었다. 넷째 기회에만 추가 판독을 쓰면 통상 경보의 전체 오차가 줄었지만 이동 경보의 전체 오차가 늘었다. 확인 시점과 이력의 차이가 함께 반영돼 있다.
 
+## 같은 판단 방식을 다른 모델의 관계 신호로 바꾸면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/0e3d439b) · [네 모델의 시험별 비교](../research/results/rtm-autoresearch-3058-early-score.json)
+
+Qwen3.5-0.8B의 계수를 고정하고 확인 직후에 읽는 내부 신호만 바꿨다. 기존 다섯 시험에서 OLMo 2 1B 신호는 네 전체와 네 복귀에서 모두 작은 신경망 단독보다 평균 오차가 작았다. 같은 모델의 두 쓰기를 직접 계산한 쌍선형 근사보다 나은 곳은 여덟 곳 중 네 곳이었다. 실제 내부 계산의 고유한 이득은 아직 불확실하다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1724,6 +1730,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_return_weight
 check_result online_current_pool_response_return_weight 3043-return-weight 65361c1816b2c72eabfa51e7b970b35091feec398b50fe07c962f8f7766611fe
 python research/evaluations/rtm_carry_online_current_pool_response_opportunity_checks.py
 check_result online_current_pool_response_opportunity 3050-opportunity 9e521492ebfe54ddef3f8ad1360917687350f8014b28061c85c8fc0990c8b7be
+python research/evaluations/rtm_carry_online_current_pool_response_early_score_checks.py
+check_result online_current_pool_response_early_score 3058-early-score 59bef405c6cf6fbd04f3cdd0a8258539dabd4243f6881bbf8864f92f0895d244 4d60210bf3d008e14b9c501feac90ba272fbdfda30278f2f556b3e6a9592c6fc 67e86780a3fd462db9778945446fffefecd74be3ad3a6b41f8bb89bdc2ef85c5 0b4b3c44535165df51ab073c1ca0e5572a93758d0b09f6329d052daff73825f8
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
