@@ -10424,3 +10424,9 @@ R2020–2021은 처음과 현재 중 한 시점의 판독만 사용했다. R2032
 R2026과 같은 잔차 예측, 현재 훈련 입력으로 측정한 눈금, 동일 초기화·순서·예산과 모든 대조를 사용한다. 훈련 후 가중치와 눈금을 고정해 두 변화만 0으로 둔 내부 판독도 모든 유효 위치에서 다시 실행한다. 이는 추가 기억의 판독 효과에 대한 진단이다. 전체 입력의 변경과 재학습 효과는 R2026과 비교한다. R2033은 같은 새 16개 좌표에서 R2025의 훈련 전용 회귀를 다시 맞춘다.
 
 R2034는 세 개발 집합에서 R2015의 채택 기준과 R2033, R2026, 두 변화 제거 대비 각각 .0005 이상 및 짝 재표집 하한 양수를 요구한다. 추가로 최초 선택 이후 원본 조회가 아닌 도구 확인이 더 들어온 위치에서 두 변화 제거와의 차이를 계산한다. 이 위치의 내부 예측이 변화 제거보다 평균 오차가 작지만 세 집합 모두 채택되지는 못할 것으로 예상한다. 원본 확인과 전달 경로는 그대로 유지한다. 예측을 고정하기 전 개발 정답으로 고르는 단계는 없다.
+
+### R2032 입력과 R2033 회귀 대조 공개
+
+[훈련](../research/evaluations/rtm_carry_delivery_reliability_drift.py) · [검사](../research/evaluations/rtm_carry_delivery_reliability_drift_checks.py) · [채점](../research/evaluations/rtm_carry_delivery_reliability_drift_trial.py) · [회귀 대조](../research/results/rtm-autoresearch-2033-reliability-drift-ridge.npz). 회귀 파일 SHA-256 `7498879c58b527b7bb31979e3c3754561ef64adbaef3608ed77cc9394bf4b4a1`. 두 차례 계산한 모든 배열이 일치했다. 두 시점의 차이를 기록별로 분리하는 작은 예제와 모든 훈련·개발 입력에서 기존 두 좌표를 복원하는 검사를 통과했다. 복원 오차는 10⁻¹⁴ 이내였다.
+
+회귀는 `python research/evaluations/rtm_carry_delivery_reliability_drift.py --ridge`, 내부 후보는 `python research/evaluations/rtm_carry_delivery_reliability_drift.py "$MODEL"`을 쓴다. R2032는 실행 중이다. R2034 채점은 두 예측을 모두 공개한 뒤 진행한다.
