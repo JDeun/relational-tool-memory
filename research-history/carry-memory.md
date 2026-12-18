@@ -98,6 +98,8 @@
 
 [동사 한 토큰과 문장 위치를 통제한 비교](../research/results/rtm-autoresearch-1902-paraphrase.json)에서 내부 가중치는 고정했다. 앞 문장을 올바른 방향으로 주면 반대 방향 대비 후속 이득이 .00000005였다. 95% 구간에 0이 들어가며 유지 문장과도 차이가 작았다. `python research/evaluations/rtm_carry_probe_paraphrase.py "$MODEL"`로 다시 읽을 수 있다.
 
+[과거 오류가 누적되는 조건](../research/results/rtm-autoresearch-1905-delivery.json)은 24,576개 요청에서 여덟 번 받은 응답의 해석 256개를 모두 비교한다. 10% 혼합 가정에서 독립 반전을 가정할 때보다 오류가 이어지는 경우를 고려한 직접 계산의 Brier가 .000220 줄었다. 한 구간만 오류일 수 있다고 가정한 대조가 더 낮은 평균 오차를 냈다. 같은 목표를 반복 채점했고 내부 모델의 이득은 별도 검증 대상이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -214,6 +216,9 @@ check_result probe_context_bound 1897-context-bound d929d09fcd8bbbf9ec596f6ba344
 check_result probe_prefix_score 1899-prefix becd9f70dfe545a36ab0c1d467d9fb4767eedcf5c4cbc1362d342864c62291df score
 check_result probe_prefix_score 1900-prefix-bound becd9f70dfe545a36ab0c1d467d9fb4767eedcf5c4cbc1362d342864c62291df bound
 check_result probe_paraphrase_score 1902-paraphrase b7665f9b1ad513fdb1b7fc160522c4976f0a1ba0ccf373b10e579a4ce13e1d76
+python research/evaluations/rtm_carry_delivery_tree.py
+python research/evaluations/rtm_carry_delivery_mixture.py
+check_result delivery_mixture_score 1905-delivery 8951d4b60c36c5e4ef4f82603c9c31fcc28db1bf92cb0b8c9e27e5e9477f3302
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
