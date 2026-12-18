@@ -992,6 +992,12 @@ Qwen3.5-0.8B의 개발 이력 384개에서 첫 후속 응답의 증거 강도를
 
 R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았던 여덟 비교 중 두 개는 시험 하나를 제외하면 방향이 바뀌었다. 각 비교에서 양의 기여가 큰 다섯 이력이 양의 기여 합의 70.3~99.4%를 차지했다. 변화 시점을 옮긴 환경에서는 확인한 기록에 오류가 있을 때만 내부 방식의 복귀 평균 오차가 작았다. 조건별 32개 동시 구간 모두 0을 포함했다.
 
+## 확인한 기록이 틀렸을 때만 후속 관계 쓰기를 켜면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/590b3b46) · [계산](../research/evaluations/rtm_carry_online_current_pool_response_panel_confirmed.py) · [결과](../research/results/rtm-autoresearch-2862-confirmed.json)
+
+다섯 시험 재생에서 후속 내부 판독이 필요한 경로의 가중 비중이 18.83~19.58%였다. 변화 시점을 옮긴 환경에선 두 일정 모두 전체와 복귀 평균 오차가 항상 켜거나 끈 경우보다 작았다. 통상 환경에서는 방향이 엇갈렸고 이 차이는 통계적으로 불확실했다. 시점 이동 넷째 일정의 검사 장치 고장 중에는 확인 무시보다 오차가 여전히 컸다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1505,6 +1511,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_panel_checks.
 check_result online_current_pool_response_panel_score 2853-response-panel 204fe67ee3e342e207e5478e9f67d6e3964136c38ad358a9e108cab98237e7f9
 python research/evaluations/rtm_carry_online_current_pool_response_panel_influence_checks.py
 check_result online_current_pool_response_panel_influence 2858-influence 8d19275dfe7d9b17791005f61a82f91b4bad371d18656884c379e219b91979bc
+python research/evaluations/rtm_carry_online_current_pool_response_panel_confirmed_checks.py
+check_result online_current_pool_response_panel_confirmed 2862-confirmed 8fb80effe25545abcbec89f8e52259546f1d6a4e29a7df0bf04086ee05e50001
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
