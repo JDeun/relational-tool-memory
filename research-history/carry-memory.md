@@ -823,6 +823,29 @@ python "${s}_reply_score.py" "$trained"
 
 재현 목록은 세 예측이 담긴 R2630을 읽는다. 원본에서 확률을 다시 계산해 검산하려면 같은 환경으로 `python research/evaluations/rtm_carry_online_current_pool_propagate.py`를 실행한다.
 
+## 확인한 기록에서 다른 기록으로 전파하는 효과가 네 모델에서 재현됐을까
+
+[새 로컬 HTTP·MCP 요청 16,384건](experience-trust-followup.md#r26532655-네-모델에서-확인한-사실의-전파-효과를-검증한-결과)에서 네 모델은 같은 방식으로 학습한 직접 결합보다 16개 조건 모두 전체 평균 Brier가 작았다. 인접한 오류까지 반영한 공동 갱신 f와 비교하면 2개 조건에서만 평균상 앞섰고 규칙 복귀에서는 0개였다. 136개 동시 하한 중 양수는 없었다. 네 모델 모두 시점 이동과 넷째 확인이 겹친 조건에서 규칙 복귀 보호 기준에 미달했다.
+
+저장한 자료로 재채점할 때는 아래 재현 목록의 `check_result`와 검산을 사용한다. 원본 관측에서 모델 판독을 다시 만들 때는 측정 결과 파일이 없는 별도 복제본과 같은 체크포인트를 쓴다. 시간 정보가 달라질 수 있으므로 판독 점수와 오차를 비교한다. 아래 절차는 새 목표 응답을 조회하지 않는다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_spread
+r=research/results/rtm-autoresearch
+python "${s}_inputs.py"
+python "${s}_responses.py"
+python "${s}_laws.py"
+hash=$(shasum -a 256 "$r-2646-responses.npz" | cut -c1-64)
+python "${s}_read.py" "$QWEN_08" "$hash"
+python "${s}_transfer.py" "$QWEN_2B" 2B "$r-2648-response-2b.npz" "$hash"
+python "${s}_transfer.py" "$OLMO_1" olmo-1b "$r-2649-response-olmo.npz" "$hash"
+python "${s}_transfer.py" "$GEMMA_E2B" gemma-e2b "$r-2650-response-gemma.npz" "$hash"
+python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-response-2b.npz" "$r-2649-response-olmo.npz" "$r-2650-response-gemma.npz" | cut -c1-64)
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1272,6 +1295,9 @@ check_result online_current_pool_crossed 2627-crossed 272e5101679f93edfac6602110
 python research/evaluations/rtm_carry_online_current_pool_propagate_checks.py
 check_result online_current_pool_propagate_fit 2633-propagate e51f1bdf8ab293cc3bd8db5a6e81fbfc0c61cab49052c8fd271ab302ccb5e8b7
 check_result online_current_pool_propagate_score 2635-propagate 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
+python research/evaluations/rtm_carry_online_current_spread_trial_checks.py
+check_result online_current_spread_trial 2654-spread
+python research/evaluations/rtm_carry_online_current_spread_audit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
