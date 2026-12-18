@@ -1174,6 +1174,12 @@ Qwen3.5-0.8B의 계수를 고정하고 확인 직후에 읽는 내부 신호만 
 
 네 모델 모두 확인을 무시할 때보다 전체 평균 오차는 줄었다. 그러나 변화 시점을 옮기고 넷째 기회에 확인하면 검사 장치 고장 구간과 미경험 이력 구간에서 오차가 늘었다. 경보에 맞춰 확인했을 때는 이 두 구간에서도 평균 오차가 줄었다. 기존 경험을 확인하고 쓰는 시점과 모델 내부 계산의 추가 이득을 구별해야 한다.
 
+## 다섯 번의 학습에서 내부 판독이 매번 앞섰을까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/ba41f91f) · [분할별 결과](../research/results/rtm-autoresearch-3092-variance.json)
+
+R3086과 같은 요청에서 내부 판독이 자기 수식 근사를 앞선 조건은 평균 예측 기준 24/32였지만, 다섯 학습 결과에서 매번 앞선 조건은 13/32였다. Qwen 2B에서는 각각 8/8과 4/8이었다. 학습 결과에 따라 승패가 바뀐 조건이 17개였다. 다섯 오차의 평균을 비교해도 다섯 확률을 먼저 평균해 비교해도 승패는 같았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1751,6 +1757,8 @@ check_result online_current_pool_response_early_refit 3066-early-refit 896f4365e
 python research/evaluations/rtm_carry_online_current_increment_trial_checks.py
 check_result online_current_increment_trial 3086-increment
 python research/evaluations/rtm_carry_online_current_increment_audit.py
+python research/evaluations/rtm_carry_online_current_increment_variance_checks.py
+check_result online_current_increment_variance 3092-variance 721b4463dbe4eff8863b5b677336ea6b7d7d35f6bc71a9d30f9846c1ead320fe
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
