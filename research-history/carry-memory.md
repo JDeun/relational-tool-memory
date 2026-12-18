@@ -94,6 +94,8 @@
 
 [후속 증거의 방향을 문장으로도 준 실험](../research/results/rtm-autoresearch-1896-context.json)은 후속 예측 오차 0.1703064로 같은 방향을 쓴 직접 곱보다 평균 .0000130 작았다. 95% 구간은 0을 포함했고 고정 20% 약화보다 오차가 컸다. [문장 선택만 바꾸는 상한](../research/results/rtm-autoresearch-1897-context-bound.json)은 같은 행렬에서 후속 .00000072였다. 학습은 `python research/evaluations/rtm_carry_probe_context.py "$MODEL"`로 재현한다.
 
+[증거 문장을 두 기억 위치보다 앞에 둔 실험](../research/results/rtm-autoresearch-1899-prefix.json)에서는 기억 위치의 은닉 상태가 달라졌지만 후속 예측 오차가 이전보다 .00000187 커졌다. [세 경로 선택 상한](../research/results/rtm-autoresearch-1900-prefix-bound.json)은 1.89배로 늘어도 .00000136에 그쳤다. 학습은 `python research/evaluations/rtm_carry_probe_prefix.py "$MODEL"`로 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -207,6 +209,8 @@ check_result probe_invariant_score 1892-invariant e601498eaa44c3e10d50805485ea3a
 check_result probe_impact_score 1894-impact 94708ca2069b3f8fbac3e1ae23ea9d3563ed94c0b973dbed469426990fca4c9d
 check_result probe_context_score 1896-context d929d09fcd8bbbf9ec596f6ba3442f9eda0b9b71077fa4e0c7e79536f47a0372
 check_result probe_context_bound 1897-context-bound d929d09fcd8bbbf9ec596f6ba3442f9eda0b9b71077fa4e0c7e79536f47a0372
+check_result probe_prefix_score 1899-prefix becd9f70dfe545a36ab0c1d467d9fb4767eedcf5c4cbc1362d342864c62291df score
+check_result probe_prefix_score 1900-prefix-bound becd9f70dfe545a36ab0c1d467d9fb4767eedcf5c4cbc1362d342864c62291df bound
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
