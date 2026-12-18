@@ -703,6 +703,18 @@ python research/evaluations/rtm_carry_online_current_trust_folded.py "$QWEN_08"
 
 [개발 자료 세 묶음을 번갈아 제외](experience-trust-followup.md#r25012505-공동-학습에서-경험마다-판독을-달리한-효과)하고 다른 두 묶음의 평균 점수와 비교했다. 전체 이득은 상당 부분 공통 점수로도 얻었다. 출처가 맞고 규칙이 원래대로 돌아온 구간에서는 공통 점수가 오차를 키웠고 개별 점수가 평균적으로 오차를 줄였다. 개별 점수의 추가 이득은 불확실했다.
 
+## 복귀할 가능성이 높을 때 개별 경험을 더 믿으면
+
+[관측에서 추정한 복귀 가능성](experience-trust-followup.md#r25062512-추정한-복귀-가능성에-따라-개별-경험을-반영한-결과)으로 훈련 이력의 평균과 현재 경험의 판독을 섞었다. 개발 이력에서 개별 경험의 판독을 그대로 쓸 때보다 규칙 복귀 오차가 두 일정 모두 커졌다. 반대로 섞는 경우와의 차이도 불확실해 채택하지 않았다.
+
+훈련 이력의 기준 벡터를 다시 만들 때 다음 명령을 쓴다. 보관된 벡터를 쓰면 재현 절차의 채점 명령만 실행한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_trust_centers.py "$QWEN_08"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1103,6 +1115,8 @@ python research/evaluations/rtm_carry_online_current_trust_folded_checks.py
 check_result online_current_trust_folded_score 2500-folded 4880d71da0f71f46e57f3744334bdec4c5bcb0db0076bc44b808a8335da9a65d ce15fefc307f7fdd08f79cbbf85d9cd83548f6d5d1c52f45dba850efc9b86cb2
 python research/evaluations/rtm_carry_online_current_trust_crossfit_checks.py
 check_result online_current_trust_crossfit 2505-crossfit
+python research/evaluations/rtm_carry_online_current_trust_recovery_gate_checks.py
+check_result online_current_trust_recovery_gate 2512-gate d95a31286e87425bb370367daea9e6de79e2c3eac8add25e45b06d8278942960
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
