@@ -304,6 +304,18 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [사건마다 정답을 미리 보고 비율을 고르는 상한](../research/results/rtm-autoresearch-1824-bound.json)을 구했다. 일곱 과거 결과를 그대로 쓰는 예측과 가린 예측을 섞을 때, 가린 경우 대비 Brier 이득은 10% 반전에서 최대 .000029 미만이다. 반전율 세 개와 평가 조건 여섯 개의 조합 모두 .0005에 못 미쳤다. 기존 두 예측을 고르고 섞는 것만으로는 해결되지 않는다. 이 한계는 다른 가중치로 다시 학습하면 달라질 수 있다.
 
+### 실제 결과가 예상과 달랐을 때만 경험을 쓰면 어떨까
+
+[예상과 실제 결과의 차이로 학습한 후보](../research/results/rtm-autoresearch-1825-residual.npz)는 과거 일곱 결과를 가리면 모든 조건에서 q를 복원한다. [10% 반전과 출처 일치에서 가장 가까운 과거 결과를 뒤집었을 때](../research/results/rtm-autoresearch-1826-residual.json) 예측은 이전보다 약 12~41배 크게 변했다. 올바른 결과를 기억할 때 오차가 더 작은 곳은 3/6이었다. q보다 작은 곳은 2/6이었고 여섯 구간 모두 0을 포함했다. [판독에 쓴 시간](../research/results/rtm-autoresearch-1825-times.json)은 내부 2.547초, 직접 내적 0.00309초였다. 이 후보도 채택하지 않는다.
+
+## 과거 일곱 건 중 하나만 원본과 대조한다면
+
+훈련 저장소에서 검색한 일곱 기록을 복사해 하나를 뒤집었다. 어느 위치가 잘못됐는지 숨긴 채 [후보별 예측](../research/results/rtm-autoresearch-1827-verify.npz)으로 [확인할 위치](../research/results/rtm-autoresearch-1828-choices.npz)를 먼저 정하고 저장된 결과로 대조했다. 실제 오류율을 추정한 시험이 아니다. 일곱 위치는 한 사건에 합쳤다.
+
+[10% 반전·출처 일치에서](../research/results/rtm-autoresearch-1828-verify.json) 예상과 어긋날 가능성이 가장 큰 기록을 확인하면 잘못된 위치를 60.2~65.2% 찾았다. 내부 판독의 변화까지 곱하면 48.7~52.4%, 무작위는 14.3%였다. 내부 방식에서 확인 전보다 Brier가 줄어든 곳은 여섯 곳 중 네 곳이지만 여섯 곳 모두 구간이 0을 포함했다. [시간 기록](../research/results/rtm-autoresearch-1827-times.json)은 세 자료의 모든 반전 상태를 계산한 시간이다.
+
+[정답과 오염 위치를 안다고 가정한 경우](../research/results/rtm-autoresearch-1829-check-bound.json)에도 미확인 대비 최대 개선은 여섯 곳에서 .000118~.000380이었다. 확인 후 오염을 찾아 복원하거나 못 찾아 원래 판독을 유지하는 두 선택지만으로는 이번 모델에서 목표 .0005를 얻을 수 없다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -432,6 +444,13 @@ python research/evaluations/rtm_trust_analog_assess.py 1982c884f29b78d51c31056c2
 cmp "$work/1823-writes.json" research/results/rtm-autoresearch-1823-writes.json
 python research/evaluations/rtm_trust_analog_bound.py > "$work/1824-bound.json"
 cmp "$work/1824-bound.json" research/results/rtm-autoresearch-1824-bound.json
+python research/evaluations/rtm_trust_analog_residual_score.py 7c5f87ce410bca222c9a0425d0dd21b72a61a09d30ae7137a9fe5024b2b450e9 > "$work/1826-residual.json"
+cmp "$work/1826-residual.json" research/results/rtm-autoresearch-1826-residual.json
+python research/evaluations/rtm_trust_analog_policy.py 0a93df9944f201b94bce9c27d19c31fa9773ca68f87b2260669477440fca352e
+python research/evaluations/rtm_trust_analog_check_score.py 0a93df9944f201b94bce9c27d19c31fa9773ca68f87b2260669477440fca352e eb2c536ee49b2908489d1601a3a3202a2eda46e14af3730e6eba2bd4a99cbd9a > "$work/1828-verify.json"
+cmp "$work/1828-verify.json" research/results/rtm-autoresearch-1828-verify.json
+python research/evaluations/rtm_trust_analog_check_bound.py cfcb36a97f290b4e5e8e2b08783fe84b28cf70bcd63cadc9969fd24e6d4c01a3 > "$work/1829-check-bound.json"
+cmp "$work/1829-check-bound.json" research/results/rtm-autoresearch-1829-check-bound.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
@@ -475,5 +494,7 @@ python research/evaluations/rtm_trust_receipt_holdout.py "$work/receipt" --repla
 python research/evaluations/rtm_trust_receipt_frozen.py "$MODEL"
 python research/evaluations/rtm_trust_receipt_preserve.py "$MODEL"
 python research/evaluations/rtm_trust_analog_fit.py "$MODEL"
+python research/evaluations/rtm_trust_analog_residual.py "$MODEL"
+python research/evaluations/rtm_trust_analog_verify.py "$MODEL"
 replay_cause_result grid 1689-grid "$MODEL"
 ```
