@@ -430,6 +430,16 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 빈 출력 경로가 있는 복제본에서 `python research/evaluations/rtm_carry_online_current_explore.py`로 훈련 입력을 만든 뒤 `python research/evaluations/rtm_carry_online_current_explore_fit.py "$QWEN_08" 489417574a7d3af8af882ac0dcb36d723fedcd2936b76bc91e44d3183b34d455`로 학습한다. 2B 전이는 R2192와 R2214를 두고 `python research/evaluations/rtm_carry_online_current_age_transfer.py "$QWEN_2B" "$work/r2233-new.npz"`로 판독한다.
 
+## 확인 시점을 다양화한 독립 시험
+
+[새 요청 16,384건](experience-trust-followup.md#r2250-확인-시점-다양화의-독립-시험-결과)에서 훈련 때 더 다양한 시점의 경험을 확인한 Qwen3.5-0.8B를 평가했다. 같은 정보를 쓴 직접 결합에 비해 내부의 Brier가 통상 일정에서 0.00002645 낮았지만, 변화 시점을 옮기면 0.00002268 높았다. 두 차이의 95% 구간 모두 0을 포함했다. 같은 모델에서 관계 쓰기를 끈 대조에도 일관된 우위가 없었다. 이 후보는 채택하지 않았다.
+
+[강화와 약화의 기여](experience-trust-followup.md#r22512252-강화와-약화의-기여도-결과)를 나누면 조절 가능한 경로의 90% 이상에서 두 방향을 모두 사용했다. 확인의 영향을 키운 부분은 두 일정 모두 전체 평균 오차를 높였다. [한 이력씩 제외](experience-trust-followup.md#r22532255-이력을-하나씩-제외한-결과)해도 직접 결합과의 전체 순위는 그대로였다. 출처가 맞고 규칙이 돌아온 구간은 각 일정의 16개 이력 중 4개에서만 두 예측이 달랐다. 통상 일정에서는 이력 하나가 그 구간의 순위를 바꿀 수 있었다.
+
+[사전 등록](experience-trust-followup.md#r22362250-확인-시점-확장이-새-이력에서도-유리한지-독립-반증-시험-등록) · [목표 정답 전에 공개한 커밋](https://github.com/JDeun/relational-tool-memory/commit/ba493b0b6cb51aeaf88be4498976bd3d013adb58) · [13개 방식의 예측](../research/results/rtm-autoresearch-2248-explore-frozen.npz) · [채점](../research/results/rtm-autoresearch-2250-exposure.json) · [방향별 기여](../research/results/rtm-autoresearch-2252-parts.json)
+
+아래 재현 명령은 이미 수집한 목표 응답을 사용할 때의 절차다. 직접 판독을 재현하려면 R2244 관측과 R2245 입력을 두고 R2246 출력만 별도 복제본의 빈 경로에 생성한다. R2246을 직접 계산하는 명령은 `python research/evaluations/rtm_carry_online_current_explore_read.py "$QWEN_08" 9752c4536cf5b2b19acde4d9bd30b5be37211b529e611cc451b847d059d0f8e3`다. 판독 시간 파일은 환경에 따라 다르다. R2249의 파일 일치 검사에는 원래 시간 파일을 사용한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -748,6 +758,13 @@ python research/evaluations/rtm_carry_online_current_weakening.py b0845fab814e05
 check_result online_current_weakening_score 2226-weakening 498517697191a8b6ab3915626655f9e595ee1d17f650eeadba9d1a34bbf2767a
 check_result online_current_explore_score 2231-explore 87782006cdbc277f37beaae22907b971c8e2bcb14121cb5bb7f44b485e9f21e9
 check_result online_current_age_transfer_score 2235-age-transfer 0f3feb95f3a3da11677e2fbe15fdb5398c2d3bab077daf6dcbee152f5dd8404d
+python research/evaluations/rtm_carry_online_current_explore_panel.py
+python research/evaluations/rtm_carry_online_current_explore_inputs.py
+python research/evaluations/rtm_carry_online_current_explore_frozen.py 186f9fc4bd84256527a8399ccbc820af11a1f87ed1dccaff5baa0ec00ab44c4b
+python research/evaluations/rtm_carry_online_current_explore_seal.py
+check_result online_current_explore_trial 2250-exposure
+check_result online_current_explore_parts 2252-parts
+check_result online_current_explore_influence 2255-influence
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
