@@ -888,6 +888,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 python research/evaluations/rtm_carry_online_current_pool_conditional_fit.py "$QWEN_08"
 ```
 
+## 다른 규칙의 경험을 약하게 반영하는 방향을 스스로 배울까
+
+[초기값만 바꾼 개발 시험](experience-trust-followup.md#r27132720-중립과-반대-초기값으로-학습한-결과)에서 중립으로 출발한 RTM은 같은 규칙의 경험을 더 강하게 반영했다. 직접 결합과 시간 특징만 쓰는 대조도 같은 방향을 배웠다. 반대 초기값의 내부 후보는 평균에서 이 방향을 회복하지 못했다. 두 초기화 모두 경보에서 관계 제거보다 전체 오차가 작고 복귀 오차는 컸다. 재학습에는 `python research/evaluations/rtm_carry_online_current_pool_intercepts_fit.py "$QWEN_08"`를 쓴다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1362,6 +1366,8 @@ python research/evaluations/rtm_carry_online_current_pool_regimes_score_checks.p
 check_result online_current_pool_regimes_score 2703-regimes a468de899a2bace1a78fe3b2244f058afab377db2c2e49e9f67fb54e170a4ccb
 python research/evaluations/rtm_carry_online_current_pool_conditional_checks.py
 check_result online_current_pool_conditional_score 2712-conditional d1d3ea9fe10546c7cfaf81c5b83072e55bc7abd0f791c8cf6b4bc9562f87e2f0
+python research/evaluations/rtm_carry_online_current_pool_intercepts_checks.py
+check_result online_current_pool_intercepts_score 2720-intercepts 7dc10c9578cd1808baefb64e2ca52a37b432367e4d65ac1ff05f42e74f0af176
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
