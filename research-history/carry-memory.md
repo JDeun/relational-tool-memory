@@ -264,6 +264,14 @@ R2012 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_re
 
 기존 관측에서 판독을 새로 계산하려면 같은 0.8B 모델로 `python research/evaluations/rtm_carry_delivery_surrogate_frozen.py "$MODEL" 2968955482ce4e8e9cbffb4c41c567ae6a3a3781ee06c97258b8b6b8200dd39f`를 사용한다. 아래 재채점은 저장된 예측과 서명된 응답을 읽는다. 최초 수집에만 사용한 `--acquire`는 재채점에 필요하지 않다.
 
+## 백본 크기를 키우면 같은 기억을 더 잘 읽을까
+
+Qwen3.5-0.8B에서 학습한 경험과 관계의 쓰기 행렬을 Qwen3.5-2B에 옮겼다. [이력 384개를 다시 평가](../research/results/rtm-autoresearch-2051-size-transfer.json)했을 때 전체 도구 Brier는 0.8B .171027, 2B .171015, 관계 쓰기 제거 .171045였다. 2B가 앞선 평균 차이는 작았고 세 집합에서 0.8B와의 차이 구간은 모두 0을 포함했다. 2B의 64계수 모사는 전체 오차가 가까워도 개별 예측 차이가 보정 크기의 약 17%여서 10% 기준에 미달했다.
+
+[두 크기의 현재 예측과 보정 생략을 섞는 상한](../research/results/rtm-autoresearch-2053-size-bound.json)은 정답을 미리 알고 요청별로 최선의 비중을 정해도 세 집합 각각 .000434, .000375, .000401이었다. 같은 비중을 적용해 [내부 판독만 모사식으로 바꾸는 비교](../research/results/rtm-autoresearch-2052-size-bound.json)에서도 내부 판독의 최대 이득은 .000180 미만이었다. 두 상한은 현재 가중치와 입력에만 해당한다.
+
+[잔차의 방향과 크기를 바꾼 교차 검증](../research/results/rtm-autoresearch-2056-size-crossfit.json)도 채택 기준에 도달하지 못했다. 2B에서는 모사식이 설명하지 못하는 신호를 남겨 두면 세 집합 모두 최초 선택에서 오차가 줄고, 추가 확인을 받은 뒤에는 오차가 늘었다. 두 상황 모두 구간에 0이 포함됐다. [계산 방법과 재현 환경](experience-trust-followup.md#r2051-채점기-대조-검사)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -477,6 +485,13 @@ python research/evaluations/rtm_carry_delivery_surrogate_panel.py
 python research/evaluations/rtm_carry_delivery_surrogate_features.py d0ff3f2ec68c6a1668f16cf3c813114f6b2462f1b14fd07709909ba0edbc8e99
 test "$(python research/evaluations/rtm_carry_delivery_surrogate_commitment.py)" = "6d8e6d877fb0c1943f589ca02fe1be4594922c6bfef6bb00730e422a2ec971c4"
 check_result delivery_surrogate_trial 2048-surrogate-transfer
+size_read=b26b1f54f930cdacc6cd03da06fa35054f01e6ad13ade29e4997ab9d21016f3e
+check_result transfer_size_trial 2051-size-transfer "$size_read"
+check_result transfer_envelope 2052-size-bound "$size_read"
+check_result transfer_clock 2053-size-bound "$size_read"
+python research/evaluations/rtm_carry_transfer_basis.py "$size_read"
+python research/evaluations/rtm_carry_transfer_calibration.py 2cf3d7c91258e60103b8cc911fe86f69fe4463cbaade81b6533741df965f34db
+check_result transfer_calibration_trial 2056-size-crossfit e4887cf777c233a1a2c7cefa8289d6b1b5a2609e33ca33196dc502ef867990cc
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
