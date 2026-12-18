@@ -90,6 +90,8 @@
 
 [성공과 실패의 표기를 바꿔도 원인별 신뢰도를 유지한 실험](../research/results/rtm-autoresearch-1892-invariant.json)은 같은 자료에서 내부 판독 0.170310, 직접 곱 0.170307이었다. 내부 판독은 일반 갱신보다 검사 장치 고장 시 오차가 작았지만 실제 규칙 변경 시에는 컸다. 직접 곱과의 전체 차이는 불확실했고 채택 기준에 미달했다. 훈련은 `python research/evaluations/rtm_carry_probe_invariant.py "$MODEL"`로 재현한다.
 
+[예측에 미치는 영향으로 훈련 가중치를 바꾼 실험](../research/results/rtm-autoresearch-1894-impact.json)은 같은 개발 자료의 세 집합 모두에서 이전 내부 판독과 직접 곱보다 오차가 소폭 늘었다. 학습은 `python research/evaluations/rtm_carry_probe_impact.py "$MODEL"`로 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -200,6 +202,7 @@ python research/evaluations/rtm_carry_probe_aligned_data.py
 check_result probe_aligned_score 1889-aligned-fit fe9cf3b957bb3aea106ac6a9ed05145f744721e54b24d1f52b2dbb3e0aabe5be
 check_result probe_temporal_bound 1890-temporal-bound
 check_result probe_invariant_score 1892-invariant e601498eaa44c3e10d50805485ea3aad407d88f29dc42a3704161875fc56c119
+check_result probe_impact_score 1894-impact 94708ca2069b3f8fbac3e1ae23ea9d3563ed94c0b973dbed469426990fca4c9d
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
