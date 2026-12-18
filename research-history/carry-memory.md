@@ -1100,6 +1100,12 @@ Qwen3.5-0.8B에서 전달 내용이 원본과 일치할 때도 경험의 비중�
 
 Qwen3.5-0.8B의 기존 다섯 시험에서 다음 관측 전까지 확인의 영향을 빼자 규칙 복귀 오차가 네 조건 모두 줄었다. 변화 시점을 옮겨 넷째 기회에 확인한 고장 구간에서도 확인 무시 대비 손해 30.237이 이득 22.965로 바뀌었다. 그러나 전체 오차는 기존 방식보다 네 조건 모두 늘었다. 단위는 Brier 차이의 백만 배다.
 
+## 다음 관측 전까지 몇 퍼센트를 믿어야 할까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/3ed9c647) · [반영 가능 범위](../research/results/rtm-autoresearch-2992-partial.json)
+
+기존 다섯 시험에서 모든 확인 결과를 절반만 반영하면 네 복귀에서 모두 개선됐다. 그러나 통상 경보의 전체 성능을 유지하려면 100%를 반영해야 하고, 이동 넷째 고장에서 확인 무시보다 나빠지지 않으려면 최대 48.73%까지만 반영할 수 있었다. 이 두 기준을 동시에 만족하는 하나의 고정 비율은 없었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1652,6 +1658,8 @@ python research/evaluations/rtm_carry_online_current_pool_response_routing_bound
 check_result online_current_pool_response_routing_bound 2980-routing-bound da31df4753ca14d19c1d3e2f6e411291beaf808adcfabe172d117c083f3904cd
 python research/evaluations/rtm_carry_online_current_pool_response_deferral_checks.py
 check_result online_current_pool_response_deferral 2986-deferral 64775d20d5b4e031d1f2fe10ff30aa1fb4752048a4b27daf4493e74affeec5b9
+python research/evaluations/rtm_carry_online_current_pool_response_partial_checks.py
+check_result online_current_pool_response_partial 2992-partial de3c26e8d576471c463de257daab0001877a142aa8d56568c61e9d1d21b57415
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
