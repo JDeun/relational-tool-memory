@@ -1,0 +1,3196 @@
+{
+  "decision": {
+    "0.8B": {
+      "internalAdvantage": false,
+      "protected": false
+    },
+    "2B": {
+      "internalAdvantage": false,
+      "protected": false
+    },
+    "gemma-e2b": {
+      "internalAdvantage": false,
+      "protected": false
+    },
+    "olmo-1b": {
+      "internalAdvantage": false,
+      "protected": false
+    }
+  },
+  "primary": {
+    "contrasts": {
+      "shifted/alarm/0.8B/0.8B-fast/all": {
+        "lower": -1.559522951026553e-06,
+        "mean": 1.493997062374165e-07
+      },
+      "shifted/alarm/0.8B/0.8B-fast/matchedReturn": {
+        "lower": -2.081313148455291e-05,
+        "mean": -4.396797647684974e-06
+      },
+      "shifted/alarm/0.8B/full/all": {
+        "lower": -4.252516079514057e-06,
+        "mean": 4.3382349313102157e-07
+      },
+      "shifted/alarm/0.8B/full/matchedReturn": {
+        "lower": -5.494300463473755e-05,
+        "mean": -5.555151599727496e-06
+      },
+      "shifted/alarm/0.8B/gatedDirect/all": {
+        "lower": -2.1645952979387952e-07,
+        "mean": 5.9055125919298144e-08
+      },
+      "shifted/alarm/0.8B/gatedDirect/matchedReturn": {
+        "lower": -5.114180820300991e-07,
+        "mean": 3.527026832573381e-07
+      },
+      "shifted/alarm/0.8B/none/all": {
+        "lower": -0.00018846739278550442,
+        "mean": 7.135038252173275e-05
+      },
+      "shifted/alarm/0.8B/none/matchedReturn": {
+        "lower": -0.0006042158964487146,
+        "mean": 8.673690101575713e-05
+      },
+      "shifted/alarm/0.8B/relationOff/all": {
+        "lower": -1.97044474305651e-06,
+        "mean": 3.0974058203027795e-07
+      },
+      "shifted/alarm/0.8B/relationOff/matchedReturn": {
+        "lower": -2.3203637412022488e-05,
+        "mean": -4.903583924406752e-06
+      },
+      "shifted/alarm/2B/2B-fast/all": {
+        "lower": -1.1427277825630332e-06,
+        "mean": 3.090388510222012e-07
+      },
+      "shifted/alarm/2B/2B-fast/matchedReturn": {
+        "lower": -1.2655075047145588e-05,
+        "mean": -2.535186725189513e-06
+      },
+      "shifted/alarm/2B/full/all": {
+        "lower": -3.8427545821953864e-06,
+        "mean": 6.174584296397897e-07
+      },
+      "shifted/alarm/2B/full/matchedReturn": {
+        "lower": -4.7152170738182814e-05,
+        "mean": -3.5840547812582255e-06
+      },
+      "shifted/alarm/2B/gatedDirect/all": {
+        "lower": -2.941119212728875e-07,
+        "mean": 2.42690062428066e-07
+      },
+      "shifted/alarm/2B/gatedDirect/matchedReturn": {
+        "lower": -5.09572350740031e-06,
+        "mean": 2.3237995017266076e-06
+      },
+      "shifted/alarm/2B/none/all": {
+        "lower": -0.00018833909745175574,
+        "mean": 7.153401745824151e-05
+      },
+      "shifted/alarm/2B/none/matchedReturn": {
+        "lower": -0.0006041055712196824,
+        "mean": 8.870799783422637e-05
+      },
+      "shifted/alarm/2B/relationOff/all": {
+        "lower": -1.5999583393459887e-06,
+        "mean": 4.933755185390458e-07
+      },
+      "shifted/alarm/2B/relationOff/matchedReturn": {
+        "lower": -1.4640051333154204e-05,
+        "mean": -2.932487105937482e-06
+      },
+      "shifted/alarm/gemma-e2b/full/all": {
+        "lower": -1.472358413122716e-05,
+        "mean": -2.7994445922403797e-06
+      },
+      "shifted/alarm/gemma-e2b/full/matchedReturn": {
+        "lower": -0.00016884821746095948,
+        "mean": -3.132003377890983e-05
+      },
+      "shifted/alarm/gemma-e2b/gatedDirect/all": {
+        "lower": -1.1611904931529204e-05,
+        "mean": -3.174212959452103e-06
+      },
+      "shifted/alarm/gemma-e2b/gatedDirect/matchedReturn": {
+        "lower": -0.00011575795049850322,
+        "mean": -2.5412179495924993e-05
+      },
+      "shifted/alarm/gemma-e2b/gemma-e2b-fast/all": {
+        "lower": -1.335563919330844e-05,
+        "mean": -1.9496334065489305e-06
+      },
+      "shifted/alarm/gemma-e2b/gemma-e2b-fast/matchedReturn": {
+        "lower": -0.00015234729842119785,
+        "mean": -3.329442398977458e-05
+      },
+      "shifted/alarm/gemma-e2b/none/all": {
+        "lower": -0.00019080557057083694,
+        "mean": 6.811711443636135e-05
+      },
+      "shifted/alarm/gemma-e2b/none/matchedReturn": {
+        "lower": -0.0006081236695829676,
+        "mean": 6.0972018836574754e-05
+      },
+      "shifted/alarm/gemma-e2b/relationOff/all": {
+        "lower": -1.2752017563159102e-05,
+        "mean": -2.9235275033411234e-06
+      },
+      "shifted/alarm/gemma-e2b/relationOff/matchedReturn": {
+        "lower": -0.00014006289094883903,
+        "mean": -3.066846610358908e-05
+      },
+      "shifted/alarm/olmo-1b/full/all": {
+        "lower": -5.001118676809532e-06,
+        "mean": 3.9062722918712536e-08
+      },
+      "shifted/alarm/olmo-1b/full/matchedReturn": {
+        "lower": -3.2688124720667465e-05,
+        "mean": -3.649659658662293e-07
+      },
+      "shifted/alarm/olmo-1b/gatedDirect/all": {
+        "lower": -2.8716214524344932e-06,
+        "mean": -3.357056442930111e-07
+      },
+      "shifted/alarm/olmo-1b/gatedDirect/matchedReturn": {
+        "lower": -1.464326705614619e-05,
+        "mean": 5.542888317118601e-06
+      },
+      "shifted/alarm/olmo-1b/none/all": {
+        "lower": -0.00018869664819814156,
+        "mean": 7.095562175152044e-05
+      },
+      "shifted/alarm/olmo-1b/none/matchedReturn": {
+        "lower": -0.0006056738533036464,
+        "mean": 9.192708664961839e-05
+      },
+      "shifted/alarm/olmo-1b/olmo-1b-fast/all": {
+        "lower": -1.7613783812227902e-06,
+        "mean": -3.9397162947185517e-07
+      },
+      "shifted/alarm/olmo-1b/olmo-1b-fast/matchedReturn": {
+        "lower": -1.8638722726981833e-06,
+        "mean": 5.08416174213195e-07
+      },
+      "shifted/alarm/olmo-1b/relationOff/all": {
+        "lower": -5.11461165087977e-07,
+        "mean": -8.502018818203135e-08
+      },
+      "shifted/alarm/olmo-1b/relationOff/matchedReturn": {
+        "lower": -8.51926373983931e-07,
+        "mean": 2.8660170945451173e-07
+      },
+      "shifted/fourth/0.8B/0.8B-fast/all": {
+        "lower": -9.068846349824354e-07,
+        "mean": -6.405763043135689e-08
+      },
+      "shifted/fourth/0.8B/0.8B-fast/matchedReturn": {
+        "lower": -1.4344972611674528e-05,
+        "mean": -3.169813835602076e-06
+      },
+      "shifted/fourth/0.8B/full/all": {
+        "lower": -4.506066029370952e-06,
+        "mean": -1.0421465109990666e-06
+      },
+      "shifted/fourth/0.8B/full/matchedReturn": {
+        "lower": -4.753033101073736e-05,
+        "mean": -8.407218384031325e-06
+      },
+      "shifted/fourth/0.8B/gatedDirect/all": {
+        "lower": -5.258498011796275e-07,
+        "mean": -8.533376996604163e-08
+      },
+      "shifted/fourth/0.8B/gatedDirect/matchedReturn": {
+        "lower": -7.542927969590648e-06,
+        "mean": -1.6849425502477916e-06
+      },
+      "shifted/fourth/0.8B/none/all": {
+        "lower": -2.932864280295869e-05,
+        "mean": 0.00011563440532321985
+      },
+      "shifted/fourth/0.8B/none/matchedReturn": {
+        "lower": -0.0001243211287844044,
+        "mean": 0.00015004132224315936
+      },
+      "shifted/fourth/0.8B/relationOff/all": {
+        "lower": -1.0799465185724706e-06,
+        "mean": -9.144512697765765e-08
+      },
+      "shifted/fourth/0.8B/relationOff/matchedReturn": {
+        "lower": -1.678818405664657e-05,
+        "mean": -3.7302455824713334e-06
+      },
+      "shifted/fourth/2B/2B-fast/all": {
+        "lower": -7.718950215113694e-07,
+        "mean": -3.759668563486848e-08
+      },
+      "shifted/fourth/2B/2B-fast/matchedReturn": {
+        "lower": -1.197032574699699e-05,
+        "mean": -2.596393524128901e-06
+      },
+      "shifted/fourth/2B/full/all": {
+        "lower": -4.401670990795816e-06,
+        "mean": -1.0140684491578492e-06
+      },
+      "shifted/fourth/2B/full/matchedReturn": {
+        "lower": -4.499349382840844e-05,
+        "mean": -7.768562802107677e-06
+      },
+      "shifted/fourth/2B/gatedDirect/all": {
+        "lower": -3.7297518986175863e-07,
+        "mean": -5.725570812482418e-08
+      },
+      "shifted/fourth/2B/gatedDirect/matchedReturn": {
+        "lower": -4.9121868613630915e-06,
+        "mean": -1.0462869683241426e-06
+      },
+      "shifted/fourth/2B/none/all": {
+        "lower": -2.932938530006761e-05,
+        "mean": 0.00011566248338506107
+      },
+      "shifted/fourth/2B/none/matchedReturn": {
+        "lower": -0.00012513288709563433,
+        "mean": 0.00015067997782508303
+      },
+      "shifted/fourth/2B/relationOff/all": {
+        "lower": -9.234812669194339e-07,
+        "mean": -6.336706513644018e-08
+      },
+      "shifted/fourth/2B/relationOff/matchedReturn": {
+        "lower": -1.4156171024670925e-05,
+        "mean": -3.091590000547684e-06
+      },
+      "shifted/fourth/gemma-e2b/full/all": {
+        "lower": -8.518734695282488e-06,
+        "mean": -3.107089888357801e-06
+      },
+      "shifted/fourth/gemma-e2b/full/matchedReturn": {
+        "lower": -5.976682496644826e-05,
+        "mean": -1.1343949283802267e-05
+      },
+      "shifted/fourth/gemma-e2b/gatedDirect/all": {
+        "lower": -6.484667675174415e-06,
+        "mean": -2.150277147324776e-06
+      },
+      "shifted/fourth/gemma-e2b/gatedDirect/matchedReturn": {
+        "lower": -2.003623996508626e-05,
+        "mean": -4.621673450018735e-06
+      },
+      "shifted/fourth/gemma-e2b/gemma-e2b-fast/all": {
+        "lower": -6.876836057883755e-06,
+        "mean": -2.237187799407954e-06
+      },
+      "shifted/fourth/gemma-e2b/gemma-e2b-fast/matchedReturn": {
+        "lower": -3.847678382023237e-05,
+        "mean": -8.738171792787701e-06
+      },
+      "shifted/fourth/gemma-e2b/none/all": {
+        "lower": -3.0896399826053434e-05,
+        "mean": 0.00011356946194586112
+      },
+      "shifted/fourth/gemma-e2b/none/matchedReturn": {
+        "lower": -0.00012031934819841172,
+        "mean": 0.0001471045913433884
+      },
+      "shifted/fourth/gemma-e2b/relationOff/all": {
+        "lower": -6.596995151533413e-06,
+        "mean": -2.156388504336392e-06
+      },
+      "shifted/fourth/gemma-e2b/relationOff/matchedReturn": {
+        "lower": -2.9275914175683104e-05,
+        "mean": -6.6669764822422776e-06
+      },
+      "shifted/fourth/olmo-1b/full/all": {
+        "lower": -3.879504845218517e-06,
+        "mean": -9.403198130174546e-07
+      },
+      "shifted/fourth/olmo-1b/full/matchedReturn": {
+        "lower": -3.0073436089777152e-05,
+        "mean": -4.308879266671818e-06
+      },
+      "shifted/fourth/olmo-1b/gatedDirect/all": {
+        "lower": -6.479002856085337e-07,
+        "mean": 1.649292801557052e-08
+      },
+      "shifted/fourth/olmo-1b/gatedDirect/matchedReturn": {
+        "lower": -5.954500577954121e-06,
+        "mean": 2.413396567111715e-06
+      },
+      "shifted/fourth/olmo-1b/none/all": {
+        "lower": -2.9306083375834808e-05,
+        "mean": 0.00011573623202120146
+      },
+      "shifted/fourth/olmo-1b/none/matchedReturn": {
+        "lower": -0.0001308769845241342,
+        "mean": 0.00015413966136051886
+      },
+      "shifted/fourth/olmo-1b/olmo-1b-fast/all": {
+        "lower": -1.9217434478481995e-07,
+        "mean": 1.3919213580501628e-08
+      },
+      "shifted/fourth/olmo-1b/olmo-1b-fast/matchedReturn": {
+        "lower": -1.6483646219737953e-06,
+        "mean": 6.861376279347457e-07
+      },
+      "shifted/fourth/olmo-1b/relationOff/all": {
+        "lower": -1.2926506451892193e-07,
+        "mean": 1.0381571003954504e-08
+      },
+      "shifted/fourth/olmo-1b/relationOff/matchedReturn": {
+        "lower": -8.018993869270221e-07,
+        "mean": 3.680935348881735e-07
+      },
+      "usual/alarm/0.8B/0.8B-fast/all": {
+        "lower": -7.384918446166998e-07,
+        "mean": -2.529692297187014e-08
+      },
+      "usual/alarm/0.8B/0.8B-fast/matchedReturn": {
+        "lower": -2.2291774420609475e-05,
+        "mean": -4.708740907032438e-06
+      },
+      "usual/alarm/0.8B/full/all": {
+        "lower": -2.6847448094627273e-05,
+        "mean": -7.99190368167083e-06
+      },
+      "usual/alarm/0.8B/full/matchedReturn": {
+        "lower": -0.00020488120121656464,
+        "mean": -4.526247734511103e-05
+      },
+      "usual/alarm/0.8B/gatedDirect/all": {
+        "lower": -4.3785697418946466e-07,
+        "mean": -9.487537759295966e-08
+      },
+      "usual/alarm/0.8B/gatedDirect/matchedReturn": {
+        "lower": -1.533574665481825e-05,
+        "mean": -3.491025648821542e-06
+      },
+      "usual/alarm/0.8B/none/all": {
+        "lower": -0.00013390883208334495,
+        "mean": 0.00011726185613340389
+      },
+      "usual/alarm/0.8B/none/matchedReturn": {
+        "lower": -0.0004093041037088234,
+        "mean": -3.146601449006949e-05
+      },
+      "usual/alarm/0.8B/relationOff/all": {
+        "lower": -8.07376302300818e-07,
+        "mean": 1.6216164963711157e-08
+      },
+      "usual/alarm/0.8B/relationOff/matchedReturn": {
+        "lower": -2.175484634523115e-05,
+        "mean": -4.317098923275413e-06
+      },
+      "usual/alarm/2B/2B-fast/all": {
+        "lower": -5.490922128937426e-07,
+        "mean": -7.171936920825442e-08
+      },
+      "usual/alarm/2B/2B-fast/matchedReturn": {
+        "lower": -1.554041878745752e-05,
+        "mean": -3.520562412332397e-06
+      },
+      "usual/alarm/2B/full/all": {
+        "lower": -2.6866466236718412e-05,
+        "mean": -8.0362446321817e-06
+      },
+      "usual/alarm/2B/full/matchedReturn": {
+        "lower": -0.00020339053094105654,
+        "mean": -4.4124179537789915e-05
+      },
+      "usual/alarm/2B/gatedDirect/all": {
+        "lower": -5.246883014388415e-07,
+        "mean": -1.392163281038303e-07
+      },
+      "usual/alarm/2B/gatedDirect/matchedReturn": {
+        "lower": -8.898369538605355e-06,
+        "mean": -2.3527278415004334e-06
+      },
+      "usual/alarm/2B/none/all": {
+        "lower": -0.00013392606540946314,
+        "mean": 0.00011721751518289301
+      },
+      "usual/alarm/2B/none/matchedReturn": {
+        "lower": -0.0004046929199237296,
+        "mean": -3.0327716682748364e-05
+      },
+      "usual/alarm/2B/relationOff/all": {
+        "lower": -5.133545410312801e-07,
+        "mean": -2.8124785547159418e-08
+      },
+      "usual/alarm/2B/relationOff/matchedReturn": {
+        "lower": -1.504691462376635e-05,
+        "mean": -3.178801115954303e-06
+      },
+      "usual/alarm/gemma-e2b/full/all": {
+        "lower": -2.651836402781353e-05,
+        "mean": -7.322328424755381e-06
+      },
+      "usual/alarm/gemma-e2b/full/matchedReturn": {
+        "lower": -0.0002073312695892535,
+        "mean": -4.508598041135129e-05
+      },
+      "usual/alarm/gemma-e2b/gatedDirect/all": {
+        "lower": -1.7408658630609464e-06,
+        "mean": 5.746998793224892e-07
+      },
+      "usual/alarm/gemma-e2b/gatedDirect/matchedReturn": {
+        "lower": -2.384879120120236e-05,
+        "mean": -3.3145287150618036e-06
+      },
+      "usual/alarm/gemma-e2b/gemma-e2b-fast/all": {
+        "lower": -2.2945917764129335e-06,
+        "mean": 9.727153111438653e-07
+      },
+      "usual/alarm/gemma-e2b/gemma-e2b-fast/matchedReturn": {
+        "lower": -2.9589777637659575e-05,
+        "mean": -2.7753360621123023e-06
+      },
+      "usual/alarm/gemma-e2b/none/all": {
+        "lower": -0.00013332028631480488,
+        "mean": 0.00011793143139031932
+      },
+      "usual/alarm/gemma-e2b/none/matchedReturn": {
+        "lower": -0.0004145194268798516,
+        "mean": -3.128951755630972e-05
+      },
+      "usual/alarm/gemma-e2b/relationOff/all": {
+        "lower": -2.0885134938684855e-06,
+        "mean": 6.8579142187916e-07
+      },
+      "usual/alarm/gemma-e2b/relationOff/matchedReturn": {
+        "lower": -3.048385037806282e-05,
+        "mean": -4.140601989515674e-06
+      },
+      "usual/alarm/olmo-1b/full/all": {
+        "lower": -2.6822258036833716e-05,
+        "mean": -7.95964853145593e-06
+      },
+      "usual/alarm/olmo-1b/full/matchedReturn": {
+        "lower": -0.0002011464310039344,
+        "mean": -4.1133859400351095e-05
+      },
+      "usual/alarm/olmo-1b/gatedDirect/all": {
+        "lower": -7.559369119959518e-07,
+        "mean": -6.262022737806018e-08
+      },
+      "usual/alarm/olmo-1b/gatedDirect/matchedReturn": {
+        "lower": -5.034796432873375e-06,
+        "mean": 6.375922959383914e-07
+      },
+      "usual/alarm/olmo-1b/none/all": {
+        "lower": -0.00013384077871364652,
+        "mean": 0.00011729411128361879
+      },
+      "usual/alarm/olmo-1b/none/matchedReturn": {
+        "lower": -0.0003947406768768402,
+        "mean": -2.733739654530954e-05
+      },
+      "usual/alarm/olmo-1b/olmo-1b-fast/all": {
+        "lower": -2.6701418228249214e-07,
+        "mean": -1.6755005684767201e-09
+      },
+      "usual/alarm/olmo-1b/olmo-1b-fast/matchedReturn": {
+        "lower": -1.0710601758382232e-06,
+        "mean": -3.713196481358922e-07
+      },
+      "usual/alarm/olmo-1b/relationOff/all": {
+        "lower": -1.4975763469257112e-07,
+        "mean": 4.8471315178610677e-08
+      },
+      "usual/alarm/olmo-1b/relationOff/matchedReturn": {
+        "lower": -5.47486567054172e-07,
+        "mean": -1.8848097851547816e-07
+      },
+      "usual/fourth/0.8B/0.8B-fast/all": {
+        "lower": -1.3126728745666043e-06,
+        "mean": -9.300582566667269e-08
+      },
+      "usual/fourth/0.8B/0.8B-fast/matchedReturn": {
+        "lower": -4.179397431173275e-05,
+        "mean": -9.437829202035909e-06
+      },
+      "usual/fourth/0.8B/full/all": {
+        "lower": -1.483541323531342e-05,
+        "mean": -3.2520955420750055e-06
+      },
+      "usual/fourth/0.8B/full/matchedReturn": {
+        "lower": -0.00012984133942759885,
+        "mean": -2.407558663005273e-05
+      },
+      "usual/fourth/0.8B/gatedDirect/all": {
+        "lower": -6.237321912294585e-07,
+        "mean": 8.603619895239524e-08
+      },
+      "usual/fourth/0.8B/gatedDirect/matchedReturn": {
+        "lower": -2.8479826842373245e-05,
+        "mean": -6.5954358316300515e-06
+      },
+      "usual/fourth/0.8B/none/all": {
+        "lower": -9.350985313225698e-05,
+        "mean": 0.00012235721538221474
+      },
+      "usual/fourth/0.8B/none/matchedReturn": {
+        "lower": -0.00041440716416078755,
+        "mean": -3.714559930533086e-05
+      },
+      "usual/fourth/0.8B/relationOff/all": {
+        "lower": -1.5359479593756007e-06,
+        "mean": -1.3239070123704713e-07
+      },
+      "usual/fourth/0.8B/relationOff/matchedReturn": {
+        "lower": -4.106211933175377e-05,
+        "mean": -9.048235945668875e-06
+      },
+      "usual/fourth/2B/2B-fast/all": {
+        "lower": -1.0074606680818087e-06,
+        "mean": -1.1340285368936366e-08
+      },
+      "usual/fourth/2B/2B-fast/matchedReturn": {
+        "lower": -2.8972652541650783e-05,
+        "mean": -6.807324744848585e-06
+      },
+      "usual/fourth/2B/full/all": {
+        "lower": -1.4801655403292869e-05,
+        "mean": -3.1853462977451115e-06
+      },
+      "usual/fourth/2B/full/matchedReturn": {
+        "lower": -0.00012558198269597412,
+        "mean": -2.1508285854992534e-05
+      },
+      "usual/fourth/2B/gatedDirect/all": {
+        "lower": -7.562008385955777e-07,
+        "mean": 1.5278544328228923e-07
+      },
+      "usual/fourth/2B/gatedDirect/matchedReturn": {
+        "lower": -1.596663919088009e-05,
+        "mean": -4.028135056569859e-06
+      },
+      "usual/fourth/2B/none/all": {
+        "lower": -9.327672125454577e-05,
+        "mean": 0.00012242396462654466
+      },
+      "usual/fourth/2B/none/matchedReturn": {
+        "lower": -0.00040815840971369336,
+        "mean": -3.457829853027066e-05
+      },
+      "usual/fourth/2B/relationOff/all": {
+        "lower": -9.423420707091352e-07,
+        "mean": -6.564145690715303e-08
+      },
+      "usual/fourth/2B/relationOff/matchedReturn": {
+        "lower": -2.8399149228279365e-05,
+        "mean": -6.4809351706086825e-06
+      },
+      "usual/fourth/gemma-e2b/full/all": {
+        "lower": -1.5188033699846859e-05,
+        "mean": -3.1537382533526797e-06
+      },
+      "usual/fourth/gemma-e2b/full/matchedReturn": {
+        "lower": -0.00013845905552585134,
+        "mean": -2.621758621521871e-05
+      },
+      "usual/fourth/gemma-e2b/gatedDirect/all": {
+        "lower": -2.4282426220636458e-06,
+        "mean": 1.8439348767472116e-07
+      },
+      "usual/fourth/gemma-e2b/gatedDirect/matchedReturn": {
+        "lower": -4.581799023795116e-05,
+        "mean": -8.737435416796032e-06
+      },
+      "usual/fourth/gemma-e2b/gemma-e2b-fast/all": {
+        "lower": -5.438313680648386e-06,
+        "mean": -2.702226317355726e-07
+      },
+      "usual/fourth/gemma-e2b/gemma-e2b-fast/matchedReturn": {
+        "lower": -5.790837888001402e-05,
+        "mean": -1.0187474074404788e-05
+      },
+      "usual/fourth/gemma-e2b/none/all": {
+        "lower": -9.359470815336181e-05,
+        "mean": 0.00012245557267093708
+      },
+      "usual/fourth/gemma-e2b/none/matchedReturn": {
+        "lower": -0.0004229439594632055,
+        "mean": -3.928759889049683e-05
+      },
+      "usual/fourth/gemma-e2b/relationOff/all": {
+        "lower": -3.406250365972116e-06,
+        "mean": -3.4033412514721206e-08
+      },
+      "usual/fourth/gemma-e2b/relationOff/matchedReturn": {
+        "lower": -5.8523498322349865e-05,
+        "mean": -1.1190235530834858e-05
+      },
+      "usual/fourth/olmo-1b/full/all": {
+        "lower": -1.4909510965695965e-05,
+        "mean": -3.17327718651787e-06
+      },
+      "usual/fourth/olmo-1b/full/matchedReturn": {
+        "lower": -0.00012006952338344881,
+        "mean": -1.5194305627757384e-05
+      },
+      "usual/fourth/olmo-1b/gatedDirect/all": {
+        "lower": -1.0921231928978125e-06,
+        "mean": 1.6485455450953034e-07
+      },
+      "usual/fourth/olmo-1b/gatedDirect/matchedReturn": {
+        "lower": -7.678026700075727e-06,
+        "mean": 2.2858451706652922e-06
+      },
+      "usual/fourth/olmo-1b/none/all": {
+        "lower": -9.325323647983152e-05,
+        "mean": 0.0001224360337377719
+      },
+      "usual/fourth/olmo-1b/none/matchedReturn": {
+        "lower": -0.0003950659629804384,
+        "mean": -2.8264318303035512e-05
+      },
+      "usual/fourth/olmo-1b/olmo-1b-fast/all": {
+        "lower": -4.573472906541123e-07,
+        "mean": 2.0665660507311314e-08
+      },
+      "usual/fourth/olmo-1b/olmo-1b-fast/matchedReturn": {
+        "lower": -1.109680266201348e-06,
+        "mean": -3.2981876093051453e-07
+      },
+      "usual/fourth/olmo-1b/relationOff/all": {
+        "lower": -3.92984207966984e-07,
+        "mean": -5.3572345679911956e-08
+      },
+      "usual/fourth/olmo-1b/relationOff/matchedReturn": {
+        "lower": -5.650572535276427e-07,
+        "mean": -1.6695494337353217e-07
+      }
+    },
+    "critical": 3.2787610053247134
+  },
+  "requests": 16384,
+  "rows": {
+    "shifted": {
+      "alarm": {
+        "brier": {
+          "0.8B": 0.17123382982537677,
+          "0.8B-fast": 0.17123397922508302,
+          "2B": 0.17123364619044026,
+          "2B-fast": 0.1712339552292913,
+          "full": 0.1712342636488699,
+          "gatedDirect": 0.17123388888050267,
+          "gemma-e2b": 0.17123706309346215,
+          "gemma-e2b-fast": 0.1712351134600556,
+          "none": 0.17130518020789848,
+          "olmo-1b": 0.17123422458614698,
+          "olmo-1b-fast": 0.17123383061451752,
+          "relationOff": 0.1712341395659588
+        },
+        "candidates": {
+          "0.8B": {
+            "gains": {
+              "0.8B-fast": {
+                "all": {
+                  "bounds": [
+                    -8.829601776673745e-07,
+                    1.3005624181686762e-06
+                  ],
+                  "mean": 1.493997062374165e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.6713288862645925e-05,
+                    5.731749412886682e-07
+                  ],
+                  "mean": -4.396797647684974e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "full": {
+                "all": {
+                  "bounds": [
+                    -2.477370194529973e-06,
+                    3.1055800564519645e-06
+                  ],
+                  "mean": 4.3382349313102157e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -4.107452990742605e-05,
+                    1.6936783750653758e-05
+                  ],
+                  "mean": -5.555151599727496e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -1.0563497104843328e-07,
+                    2.2827660776943904e-07
+                  ],
+                  "mean": 5.9055125919298144e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    4.4013947427482366e-10,
+                    9.666590158684896e-07
+                  ],
+                  "mean": 3.527026832573381e-07,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -9.380157289022894e-05,
+                    0.00021853756579535071
+                  ],
+                  "mean": 7.135038252173275e-05,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00031184116190909083,
+                    0.0005252654973929338
+                  ],
+                  "mean": 8.673690101575713e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -9.568504775698951e-07,
+                    1.8796313415249881e-06
+                  ],
+                  "mean": 3.0974058203027795e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.8633602955488482e-05,
+                    6.336899224453454e-07
+                  ],
+                  "mean": -4.903583924406752e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0006415490411053657,
+                  0.0015401426962890793
+                ],
+                "mean": 0.000395623577558406,
+                "n": 296,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0010675765551654058,
+                  0.0006577323963862896
+                ],
+                "mean": -0.0002006030853019479,
+                "n": 326,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.00031184116190909083,
+                  0.0005252654973929338
+                ],
+                "mean": 8.673690101575713e-05,
+                "n": 591,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -5.460713931015955e-05,
+                  0.0002724068220932552
+                ],
+                "mean": 0.00010703142102982281,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  -0.0015355195519682948,
+                  0.0004682961226147825
+                ],
+                "mean": -0.0003523760826202604,
+                "n": 865,
+                "valid": 20000
+              }
+            }
+          },
+          "2B": {
+            "gains": {
+              "2B-fast": {
+                "all": {
+                  "bounds": [
+                    -4.233001018660692e-07,
+                    1.3151335846308642e-06
+                  ],
+                  "mean": 3.090388510222012e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.0154935852836664e-05,
+                    7.623762692755552e-07
+                  ],
+                  "mean": -2.535186725189513e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "full": {
+                "all": {
+                  "bounds": [
+                    -2.1270207556775223e-06,
+                    3.211290429531162e-06
+                  ],
+                  "mean": 6.174584296397897e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.447866234817368e-05,
+                    1.72236082062107e-05
+                  ],
+                  "mean": -3.5840547812582255e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -7.039467573668483e-09,
+                    6.08824752520967e-07
+                  ],
+                  "mean": 2.42690062428066e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    1.1629884178666352e-09,
+                    7.891852573465424e-06
+                  ],
+                  "mean": 2.3237995017266076e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -9.371020220706765e-05,
+                    0.00021863990392623046
+                  ],
+                  "mean": 7.153401745824151e-05,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00031109104256616315,
+                    0.0005290945776230727
+                  ],
+                  "mean": 8.870799783422637e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -4.841899847769582e-07,
+                    1.956106195866349e-06
+                  ],
+                  "mean": 4.933755185390458e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.1747012276087923e-05,
+                    8.833347108555074e-07
+                  ],
+                  "mean": -2.932487105937482e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0006415490245783015,
+                  0.0015401426976354982
+                ],
+                "mean": 0.0003956235953893586,
+                "n": 296,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0010675765551654058,
+                  0.0006577323963862896
+                ],
+                "mean": -0.0002006030853019479,
+                "n": 326,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.00031109104256616315,
+                  0.0005290945776230727
+                ],
+                "mean": 8.870799783422637e-05,
+                "n": 591,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -5.4579773878440416e-05,
+                  0.0002724379125096551
+                ],
+                "mean": 0.0001070879624665811,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  -0.0015355201428900107,
+                  0.0004682930656159538
+                ],
+                "mean": -0.00035237456449764413,
+                "n": 865,
+                "valid": 20000
+              }
+            }
+          },
+          "gemma-e2b": {
+            "gains": {
+              "full": {
+                "all": {
+                  "bounds": [
+                    -1.0914636069378677e-05,
+                    2.4844554530066786e-06
+                  ],
+                  "mean": -2.7994445922403797e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00013513560494851445,
+                    1.6786501117245876e-05
+                  ],
+                  "mean": -3.132003377890983e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -8.750102683314382e-06,
+                    -5.35476790688524e-08
+                  ],
+                  "mean": -3.174212959452103e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -9.327482420637965e-05,
+                    1.98782551594125e-07
+                  ],
+                  "mean": -2.5412179495924993e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gemma-e2b-fast": {
+                "all": {
+                  "bounds": [
+                    -9.87536952417844e-06,
+                    4.11948557594091e-06
+                  ],
+                  "mean": -1.9496334065489305e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00012286821926898352,
+                    7.370653837489176e-07
+                  ],
+                  "mean": -3.329442398977458e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -9.647203221582068e-05,
+                    0.0002146999426782367
+                  ],
+                  "mean": 6.811711443636135e-05,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00032441787686675,
+                    0.0004841901243035204
+                  ],
+                  "mean": 6.0972018836574754e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -9.583916661342246e-06,
+                    1.1774629048873655e-06
+                  ],
+                  "mean": -2.9235275033411234e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00011291881859845002,
+                    4.923797400396813e-07
+                  ],
+                  "mean": -3.066846610358908e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0006530104950558981,
+                  0.0015195365898116493
+                ],
+                "mean": 0.0003745146036049071,
+                "n": 296,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0010675765551654058,
+                  0.0006577323963862896
+                ],
+                "mean": -0.0002006030853019479,
+                "n": 326,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.00032441787686675,
+                  0.0004841901243035204
+                ],
+                "mean": 6.0972018836574754e-05,
+                "n": 591,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -5.521195193305129e-05,
+                  0.00027132504236651876
+                ],
+                "mean": 0.00010612214971449982,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  -0.0015359412828307424,
+                  0.00046782708244913674
+                ],
+                "mean": -0.0003527928073134394,
+                "n": 865,
+                "valid": 20000
+              }
+            }
+          },
+          "olmo-1b": {
+            "gains": {
+              "full": {
+                "all": {
+                  "bounds": [
+                    -3.118213758337927e-06,
+                    2.9208270484640647e-06
+                  ],
+                  "mean": 3.9062722918712536e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.245510794556776e-05,
+                    1.6581245018755738e-05
+                  ],
+                  "mean": -3.649659658662293e-07,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -2.0942985764148885e-06,
+                    1.090485837971157e-06
+                  ],
+                  "mean": -3.357056442930111e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.800405309446061e-07,
+                    2.069855033042829e-05
+                  ],
+                  "mean": 5.542888317118601e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -9.436454507449734e-05,
+                    0.00021811247741925852
+                  ],
+                  "mean": 7.095562175152044e-05,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00031091485652004014,
+                    0.0005357547326377186
+                  ],
+                  "mean": 9.192708664961839e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "olmo-1b-fast": {
+                "all": {
+                  "bounds": [
+                    -1.2915613805917147e-06,
+                    1.0656251500825389e-07
+                  ],
+                  "mean": -3.9397162947185517e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.7165206533864763e-07,
+                    2.289636518818979e-06
+                  ],
+                  "mean": 5.08416174213195e-07,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -3.7877120052225744e-07,
+                    9.712231845826447e-08
+                  ],
+                  "mean": -8.502018818203135e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -8.58791488817804e-08,
+                    1.145636014283444e-06
+                  ],
+                  "mean": 2.8660170945451173e-07,
+                  "n": 591,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0006415490093653097,
+                  0.001540142698874863
+                ],
+                "mean": 0.0003956236118025661,
+                "n": 296,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0010675765551654058,
+                  0.0006577323963862896
+                ],
+                "mean": -0.0002006030853019479,
+                "n": 326,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.00031091485652004014,
+                  0.0005357547326377186
+                ],
+                "mean": 9.192708664961839e-05,
+                "n": 591,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -5.5507506927451787e-05,
+                  0.000270489365225799
+                ],
+                "mean": 0.00010553281676521345,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  -0.0015359740793999678,
+                  0.00046769489594848754
+                ],
+                "mean": -0.00035302777742583037,
+                "n": 865,
+                "valid": 20000
+              }
+            }
+          }
+        }
+      },
+      "fourth": {
+        "brier": {
+          "0.8B": 0.17118954580257528,
+          "0.8B-fast": 0.17118948174494486,
+          "2B": 0.17118951772451343,
+          "2B-fast": 0.1711894801278278,
+          "full": 0.1711885036560643,
+          "gatedDirect": 0.17118946046880532,
+          "gemma-e2b": 0.17119161074595263,
+          "gemma-e2b-fast": 0.17118937355815325,
+          "none": 0.17130518020789848,
+          "olmo-1b": 0.17118944397587732,
+          "olmo-1b-fast": 0.17118945789509088,
+          "relationOff": 0.1711894543574483
+        },
+        "candidates": {
+          "0.8B": {
+            "gains": {
+              "0.8B-fast": {
+                "all": {
+                  "bounds": [
+                    -6.426722345591957e-07,
+                    3.876234490704443e-07
+                  ],
+                  "mean": -6.405763043135689e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.1550042672811781e-05,
+                    5.015425375294357e-10
+                  ],
+                  "mean": -3.169813835602076e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "full": {
+                "all": {
+                  "bounds": [
+                    -3.2844993444569067e-06,
+                    8.155199965013827e-07
+                  ],
+                  "mean": -1.0421465109990666e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.729340385234473e-05,
+                    7.442309420243393e-06
+                  ],
+                  "mean": -8.407218384031325e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -3.7831439030564013e-07,
+                    1.4388241482389556e-07
+                  ],
+                  "mean": -8.533376996604163e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -6.076408613824913e-06,
+                    3.896248346985283e-10
+                  ],
+                  "mean": -1.6849425502477916e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    3.889449816464414e-05,
+                    0.00021063748442680556
+                  ],
+                  "mean": 0.00011563440532321985,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    7.5870644157190276e-06,
+                    0.00033516536980726506
+                  ],
+                  "mean": 0.00015004132224315936,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -7.643912819540563e-07,
+                    4.386139193341839e-07
+                  ],
+                  "mean": -9.144512697765765e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.351678381734484e-05,
+                    7.677230192672522e-10
+                  ],
+                  "mean": -3.7302455824713334e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0005588968201057673,
+                  0.00014469032977780156
+                ],
+                "mean": -0.000195149702403263,
+                "n": 296,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.00025768109203359586,
+                  0.00056504421088892
+                ],
+                "mean": 7.172441838279768e-05,
+                "n": 326,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  7.5870644157190276e-06,
+                  0.00033516536980726506
+                ],
+                "mean": 0.00015004132224315936,
+                "n": 591,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  5.590644031319016e-06,
+                  0.00021429529781442466
+                ],
+                "mean": 0.00010512790452752517,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  1.941656038798758e-05,
+                  0.0005714906441129494
+                ],
+                "mean": 0.00028832344370674544,
+                "n": 865,
+                "valid": 20000
+              }
+            }
+          },
+          "2B": {
+            "gains": {
+              "2B-fast": {
+                "all": {
+                  "bounds": [
+                    -5.214069859393467e-07,
+                    3.6669859905425767e-07
+                  ],
+                  "mean": -3.759668563486848e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -9.640734396434147e-06,
+                    1.0127115986846921e-07
+                  ],
+                  "mean": -2.596393524128901e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "full": {
+                "all": {
+                  "bounds": [
+                    -3.198063794488162e-06,
+                    8.169777051082922e-07
+                  ],
+                  "mean": -1.0140684491578492e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.517008586921437e-05,
+                    7.522430270722939e-06
+                  ],
+                  "mean": -7.768562802107677e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -2.6222134356135724e-07,
+                    1.163988229413447e-07
+                  ],
+                  "mean": -5.725570812482418e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.946104365954363e-06,
+                    9.589941196232731e-08
+                  ],
+                  "mean": -1.0462869683241426e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    3.89072962408719e-05,
+                    0.00021060806183573089
+                  ],
+                  "mean": 0.00011566248338506107,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    7.791697353082481e-06,
+                    0.00033721822756572974
+                  ],
+                  "mean": 0.00015067997782508303,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -6.332559971515562e-07,
+                    4.1032210216665785e-07
+                  ],
+                  "mean": -6.336706513644018e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.139677736498194e-05,
+                    6.029126955837198e-08
+                  ],
+                  "mean": -3.091590000547684e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0005589327346926914,
+                  0.00014468930238469867
+                ],
+                "mean": -0.0001951809407070691,
+                "n": 296,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.00025849868956656527,
+                  0.0005643777458593107
+                ],
+                "mean": 7.115918260678062e-05,
+                "n": 326,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  7.791697353082481e-06,
+                  0.00033721822756572974
+                ],
+                "mean": 0.00015067997782508303,
+                "n": 591,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  5.571083495629363e-06,
+                  0.00021432240138980206
+                ],
+                "mean": 0.00010514498142373093,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  1.9354604348198687e-05,
+                  0.0005713807732111525
+                ],
+                "mean": 0.0002882332861951071,
+                "n": 865,
+                "valid": 20000
+              }
+            }
+          },
+          "gemma-e2b": {
+            "gains": {
+              "full": {
+                "all": {
+                  "bounds": [
+                    -6.644955672781081e-06,
+                    -2.1847023799653213e-07
+                  ],
+                  "mean": -3.107089888357801e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -4.720667228128168e-05,
+                    7.346264912564947e-06
+                  ],
+                  "mean": -1.1343949283802267e-05,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -5.1875183321890695e-06,
+                    -1.6675629965947215e-07
+                  ],
+                  "mean": -2.150277147324776e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.6186687233468863e-05,
+                    3.0963875307491914e-08
+                  ],
+                  "mean": -4.621673450018735e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gemma-e2b-fast": {
+                "all": {
+                  "bounds": [
+                    -5.3790647628243026e-06,
+                    7.452071694055154e-08
+                  ],
+                  "mean": -2.237187799407954e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.103007903154977e-05,
+                    4.048136532012599e-08
+                  ],
+                  "mean": -8.738171792787701e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    3.708272403751175e-05,
+                    0.00020817144703941433
+                  ],
+                  "mean": 0.00011356946194586112,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    7.017975739151542e-06,
+                    0.0003271357747122904
+                  ],
+                  "mean": 0.0001471045913433884,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -5.234920985699987e-06,
+                    -2.8008749601045612e-08
+                  ],
+                  "mean": -2.156388504336392e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.361586140189052e-05,
+                    3.8094091838475244e-08
+                  ],
+                  "mean": -6.6669764822422776e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0005450206906810224,
+                  0.00014483679070095677
+                ],
+                "mean": -0.00018813071658519413,
+                "n": 296,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.00025767730451059056,
+                  0.0005651409886319185
+                ],
+                "mean": 7.182154627336377e-05,
+                "n": 326,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  7.017975739151542e-06,
+                  0.0003271357747122904
+                ],
+                "mean": 0.0001471045913433884,
+                "n": 591,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  5.109916836139928e-06,
+                  0.00021361018179857498
+                ],
+                "mean": 0.00010442717078953067,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  1.9747963687937022e-05,
+                  0.0005723068693216343
+                ],
+                "mean": 0.0002887971040674219,
+                "n": 865,
+                "valid": 20000
+              }
+            }
+          },
+          "olmo-1b": {
+            "gains": {
+              "full": {
+                "all": {
+                  "bounds": [
+                    -2.8123581683858598e-06,
+                    6.749730151191676e-07
+                  ],
+                  "mean": -9.403198130174546e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.2682793509468014e-05,
+                    7.5564316962718366e-06
+                  ],
+                  "mean": -4.308879266671818e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -3.5119226349165266e-07,
+                    4.5525314905618575e-07
+                  ],
+                  "mean": 1.649292801557052e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -5.19425702147055e-10,
+                    8.678372833305592e-06
+                  ],
+                  "mean": 2.413396567111715e-06,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    3.8917422917425845e-05,
+                    0.00021062354338618943
+                  ],
+                  "mean": 0.00011573623202120146,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    8.003958366208517e-06,
+                    0.00034922428327375865
+                  ],
+                  "mean": 0.00015413966136051886,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "olmo-1b-fast": {
+                "all": {
+                  "bounds": [
+                    -1.0495843201203262e-07,
+                    1.431643186420732e-07
+                  ],
+                  "mean": 1.3919213580501628e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.5257659298015095e-10,
+                    2.43157617105224e-06
+                  ],
+                  "mean": 6.861376279347457e-07,
+                  "n": 591,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -6.934557697420338e-08,
+                    9.837750641646542e-08
+                  ],
+                  "mean": 1.0381571003954504e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.3318592205365318e-10,
+                    1.2429685379553063e-06
+                  ],
+                  "mean": 3.680935348881735e-07,
+                  "n": 591,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0005589578120763035,
+                  0.0001446885850067983
+                ],
+                "mean": -0.0001952027528729612,
+                "n": 296,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.00025767730451059056,
+                  0.0005651409886319185
+                ],
+                "mean": 7.182154627336377e-05,
+                "n": 326,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  8.003958366208517e-06,
+                  0.00034922428327375865
+                ],
+                "mean": 0.00015413966136051886,
+                "n": 591,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  5.5538136062384174e-06,
+                  0.0002140933482161568
+                ],
+                "mean": 0.00010504192117384207,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  1.8234759341851477e-05,
+                  0.0005698796612569814
+                ],
+                "mean": 0.00028675409151842604,
+                "n": 865,
+                "valid": 20000
+              }
+            }
+          }
+        }
+      }
+    },
+    "usual": {
+      "alarm": {
+        "brier": {
+          "0.8B": 0.17356702311842684,
+          "0.8B-fast": 0.17356699782150387,
+          "2B": 0.17356706745937733,
+          "2B-fast": 0.17356699574000814,
+          "full": 0.17355903121474517,
+          "gatedDirect": 0.17356692824304926,
+          "gemma-e2b": 0.17356635354316993,
+          "gemma-e2b-fast": 0.1735673262584811,
+          "none": 0.17368428497456023,
+          "olmo-1b": 0.17356699086327665,
+          "olmo-1b-fast": 0.17356698918777608,
+          "relationOff": 0.1735670393345918
+        },
+        "candidates": {
+          "0.8B": {
+            "gains": {
+              "0.8B-fast": {
+                "all": {
+                  "bounds": [
+                    -5.06920335790731e-07,
+                    3.309416321452981e-07
+                  ],
+                  "mean": -2.529692297187014e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.72813369657934e-05,
+                    1.3711703620049231e-06
+                  ],
+                  "mean": -4.708740907032438e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "full": {
+                "all": {
+                  "bounds": [
+                    -2.026379056168744e-05,
+                    1.9589997760799818e-06
+                  ],
+                  "mean": -7.99190368167083e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.0001525317675724705,
+                    2.92156036248133e-05
+                  ],
+                  "mean": -4.526247734511103e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -3.3042467294545317e-07,
+                    7.057089473549442e-08
+                  ],
+                  "mean": -9.487537759295966e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.1957446646017652e-05,
+                    2.2916480698961515e-07
+                  ],
+                  "mean": -3.491025648821542e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -3.135899119942097e-05,
+                    0.00026971776522815563
+                  ],
+                  "mean": 0.00011726185613340389,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.0002666104224640623,
+                    0.00019052383893348117
+                  ],
+                  "mean": -3.146601449006949e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -5.15851059813075e-07,
+                    4.688236679431731e-07
+                  ],
+                  "mean": 1.6216164963711157e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.676637631679359e-05,
+                    2.1624945407242726e-06
+                  ],
+                  "mean": -4.317098923275413e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0014673677392635879,
+                  0.0015715827718952337
+                ],
+                "mean": 7.88941003411746e-05,
+                "n": 467,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0019575281066027557,
+                  0.0014289255394023391
+                ],
+                "mean": -0.00023804621717168602,
+                "n": 421,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.0002666104224640623,
+                  0.00019052383893348117
+                ],
+                "mean": -3.146601449006949e-05,
+                "n": 471,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -0.0001895484109361931,
+                  0.00024090240248600953
+                ],
+                "mean": 3.4916891345175555e-05,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  -0.00015188107208111116,
+                  0.0008303585560630174
+                ],
+                "mean": 0.00025945414091030334,
+                "n": 957,
+                "valid": 20000
+              }
+            }
+          },
+          "2B": {
+            "gains": {
+              "2B-fast": {
+                "all": {
+                  "bounds": [
+                    -4.0262769697585936e-07,
+                    1.454414853449915e-07
+                  ],
+                  "mean": -7.171936920825442e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.2133777824128064e-05,
+                    4.4916105236786353e-07
+                  ],
+                  "mean": -3.520562412332397e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "full": {
+                "all": {
+                  "bounds": [
+                    -2.0296424636480807e-05,
+                    1.896715915185842e-06
+                  ],
+                  "mean": -8.0362446321817e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00015150705835062912,
+                    2.933731274638657e-05
+                  ],
+                  "mean": -4.4124179537789915e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -3.7667868381457046e-07,
+                    8.593444299196221e-08
+                  ],
+                  "mean": -1.392163281038303e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -6.997628564338022e-06,
+                    2.897379960448881e-08
+                  ],
+                  "mean": -2.3527278415004334e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -3.140271279236777e-05,
+                    0.00026978715236949924
+                  ],
+                  "mean": 0.00011721751518289301,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00026220353221722664,
+                    0.0001900874798774277
+                  ],
+                  "mean": -3.0327716682748364e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -3.611165378295826e-07,
+                    2.0908944433388156e-07
+                  ],
+                  "mean": -2.8124785547159418e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.1681781399679134e-05,
+                    8.956200592284918e-07
+                  ],
+                  "mean": -3.178801115954303e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0014680145932080744,
+                  0.0015725953983360401
+                ],
+                "mean": 7.847404197963173e-05,
+                "n": 467,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0019578038212918806,
+                  0.00142807134910419
+                ],
+                "mean": -0.00023873175285810813,
+                "n": 421,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.00026220353221722664,
+                  0.0001900874798774277
+                ],
+                "mean": -3.0327716682748364e-05,
+                "n": 471,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -0.00018969976864393435,
+                  0.00024073926908036112
+                ],
+                "mean": 3.48272866718982e-05,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  -0.00015173284701936417,
+                  0.0008308801270251808
+                ],
+                "mean": 0.0002594813777385415,
+                "n": 957,
+                "valid": 20000
+              }
+            }
+          },
+          "gemma-e2b": {
+            "gains": {
+              "full": {
+                "all": {
+                  "bounds": [
+                    -1.9799740888004374e-05,
+                    2.9653978658866934e-06
+                  ],
+                  "mean": -7.322328424755381e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00015331927650227706,
+                    3.419553947799141e-05
+                  ],
+                  "mean": -4.508598041135129e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -7.530037072507703e-07,
+                    2.0109802886726652e-06
+                  ],
+                  "mean": 5.746998793224892e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.746759874076353e-05,
+                    6.644565385112366e-06
+                  ],
+                  "mean": -3.3145287150618036e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gemma-e2b-fast": {
+                "all": {
+                  "bounds": [
+                    -8.785328018343904e-07,
+                    2.993173410616433e-06
+                  ],
+                  "mean": 9.727153111438653e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.0685868595347878e-05,
+                    1.137938521449751e-05
+                  ],
+                  "mean": -2.7753360621123023e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -3.069783957819142e-05,
+                    0.0002703352054630566
+                  ],
+                  "mean": 0.00011793143139031932,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.0002704123540804335,
+                    0.0001927377458326685
+                  ],
+                  "mean": -3.128951755630972e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -9.05155195727261e-07,
+                    2.408864040372032e-06
+                  ],
+                  "mean": 6.8579142187916e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.228036993236832e-05,
+                    8.564450438408449e-06
+                  ],
+                  "mean": -4.140601989515674e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0014647324518192492,
+                  0.0015687592677548759
+                ],
+                "mean": 7.965474682917795e-05,
+                "n": 467,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.001954133502102724,
+                  0.0014343877425913088
+                ],
+                "mean": -0.0002340893147872577,
+                "n": 421,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.0002704123540804335,
+                  0.0001927377458326685
+                ],
+                "mean": -3.128951755630972e-05,
+                "n": 471,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -0.00018807895136913435,
+                  0.0002421885066937935
+                ],
+                "mean": 3.6278341664807036e-05,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  -0.00014914795181641908,
+                  0.0008341497549993897
+                ],
+                "mean": 0.00026243503327201084,
+                "n": 957,
+                "valid": 20000
+              }
+            }
+          },
+          "olmo-1b": {
+            "gains": {
+              "full": {
+                "all": {
+                  "bounds": [
+                    -2.0235456701126334e-05,
+                    1.975897430497931e-06
+                  ],
+                  "mean": -7.95964853145593e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00014903498738491193,
+                    3.2535523176866487e-05
+                  ],
+                  "mean": -4.1133859400351095e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -4.6829852538295643e-07,
+                    3.6078431552689776e-07
+                  ],
+                  "mean": -6.262022737806018e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.1822268991150346e-06,
+                    4.517018032025075e-06
+                  ],
+                  "mean": 6.375922959383914e-07,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -3.1290336522918656e-05,
+                    0.0002699862278137643
+                  ],
+                  "mean": 0.00011729411128361879,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.0002536717771774176,
+                    0.00018992282042107247
+                  ],
+                  "mean": -2.733739654530954e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "olmo-1b-fast": {
+                "all": {
+                  "bounds": [
+                    -1.4121169143583995e-07,
+                    1.7461540179154345e-07
+                  ],
+                  "mean": -1.6755005684767201e-09,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -8.475842834452956e-07,
+                    -7.533347556759913e-10
+                  ],
+                  "mean": -3.713196481358922e-07,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -5.74089010501944e-08,
+                    1.7906331879561168e-07
+                  ],
+                  "mean": 4.8471315178610677e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -4.343625611557555e-07,
+                    -9.094923817751292e-10
+                  ],
+                  "mean": -1.8848097851547816e-07,
+                  "n": 471,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  -0.0014681278130350523,
+                  0.0015717712885270285
+                ],
+                "mean": 7.694733054055369e-05,
+                "n": 467,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0019573971199868595,
+                  0.001428187084439477
+                ],
+                "mean": -0.0002385906717203971,
+                "n": 421,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.0002536717771774176,
+                  0.00018992282042107247
+                ],
+                "mean": -2.733739654530954e-05,
+                "n": 471,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -0.00018979364543238197,
+                  0.00024094939386210023
+                ],
+                "mean": 3.4987766101930845e-05,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  -0.00015153619816731987,
+                  0.0008307577169114791
+                ],
+                "mean": 0.00025979067811870965,
+                "n": 957,
+                "valid": 20000
+              }
+            }
+          }
+        }
+      },
+      "fourth": {
+        "brier": {
+          "0.8B": 0.17356192775917806,
+          "0.8B-fast": 0.17356183475335235,
+          "2B": 0.1735618610099337,
+          "2B-fast": 0.17356184966964833,
+          "full": 0.17355867566363598,
+          "gatedDirect": 0.173562013795377,
+          "gemma-e2b": 0.1735618294018893,
+          "gemma-e2b-fast": 0.17356155917925759,
+          "none": 0.17368428497456023,
+          "olmo-1b": 0.17356184894082247,
+          "olmo-1b-fast": 0.173561869606483,
+          "relationOff": 0.1735617953684768
+        },
+        "candidates": {
+          "0.8B": {
+            "gains": {
+              "0.8B-fast": {
+                "all": {
+                  "bounds": [
+                    -9.312051452208707e-07,
+                    5.018076932142148e-07
+                  ],
+                  "mean": -9.300582566667269e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.250543842462599e-05,
+                    1.0846718015110822e-06
+                  ],
+                  "mean": -9.437829202035909e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "full": {
+                "all": {
+                  "bounds": [
+                    -1.0752621357992448e-05,
+                    2.969852249874122e-06
+                  ],
+                  "mean": -3.2520955420750055e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -9.305266109003358e-05,
+                    3.1858038934674236e-05
+                  ],
+                  "mean": -2.407558663005273e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -3.5415900369954866e-07,
+                    4.982499815930839e-07
+                  ],
+                  "mean": 8.603619895239524e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.2198869881606566e-05,
+                    1.4645581058359553e-07
+                  ],
+                  "mean": -6.5954358316300515e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -3.264361402756207e-07,
+                    0.0002581614313901874
+                  ],
+                  "mean": 0.00012235721538221474,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00025000478758680785,
+                    0.00020079541741651125
+                  ],
+                  "mean": -3.714559930533086e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -1.0644197638349845e-06,
+                    6.061724826037815e-07
+                  ],
+                  "mean": -1.3239070123704713e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.188679751956017e-05,
+                    1.8516117206759257e-06
+                  ],
+                  "mean": -9.048235945668875e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  0.00010312013977616567,
+                  0.0016629793144585505
+                ],
+                "mean": 0.0006776908959909748,
+                "n": 467,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0017753158226085123,
+                  0.002283173245581811
+                ],
+                "mean": 3.215406222761401e-05,
+                "n": 421,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.00025000478758680785,
+                  0.00020079541741651125
+                ],
+                "mean": -3.714559930533086e-05,
+                "n": 471,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -5.921892306082379e-05,
+                  0.00037634363063648245
+                ],
+                "mean": 0.0001428899550174895,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  5.377356264383729e-05,
+                  0.0003249850726558672
+                ],
+                "mean": 0.00017855130083505909,
+                "n": 957,
+                "valid": 20000
+              }
+            }
+          },
+          "2B": {
+            "gains": {
+              "2B-fast": {
+                "all": {
+                  "bounds": [
+                    -6.472928587692676e-07,
+                    5.37335412506687e-07
+                  ],
+                  "mean": -1.1340285368936366e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.260431741703602e-05,
+                    -1.6225179095012042e-13
+                  ],
+                  "mean": -6.807324744848585e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "full": {
+                "all": {
+                  "bounds": [
+                    -1.0729884549801708e-05,
+                    3.0448032164295358e-06
+                  ],
+                  "mean": -3.1853462977451115e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -9.002886929873067e-05,
+                    3.2458335575948004e-05
+                  ],
+                  "mean": -2.1508285854992534e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -3.8335082565772074e-07,
+                    7.08862724221374e-07
+                  ],
+                  "mean": 1.5278544328228923e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.2563239747536519e-05,
+                    -3.6280368661476325e-13
+                  ],
+                  "mean": -4.028135056569859e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -1.291463644640224e-07,
+                    0.0002580997613552744
+                  ],
+                  "mean": 0.00012242396462654466,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00024369783106625953,
+                    0.0002023337391766129
+                  ],
+                  "mean": -3.457829853027066e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -6.535750960507338e-07,
+                    3.929336786788371e-07
+                  ],
+                  "mean": -6.564145690715303e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -2.212950335285971e-05,
+                    4.944275932888177e-07
+                  ],
+                  "mean": -6.4809351706086825e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  0.00010209065895463147,
+                  0.0016616803429531206
+                ],
+                "mean": 0.0006759078198908467,
+                "n": 467,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0017757654983085762,
+                  0.0022832464054980918
+                ],
+                "mean": 3.170542907936091e-05,
+                "n": 421,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.00024369783106625953,
+                  0.0002023337391766129
+                ],
+                "mean": -3.457829853027066e-05,
+                "n": 471,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -5.859536770778756e-05,
+                  0.00037647257088001615
+                ],
+                "mean": 0.0001430288473554915,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  5.411473231107039e-05,
+                  0.000324759309463054
+                ],
+                "mean": 0.00017832471592435463,
+                "n": 957,
+                "valid": 20000
+              }
+            }
+          },
+          "gemma-e2b": {
+            "gains": {
+              "full": {
+                "all": {
+                  "bounds": [
+                    -1.0840919019956281e-05,
+                    3.406959250663335e-06
+                  ],
+                  "mean": -3.1537382533526797e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -9.736150123905523e-05,
+                    3.620638713479708e-05
+                  ],
+                  "mean": -2.621758621521871e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -1.4239543268283135e-06,
+                    1.694824345878695e-06
+                  ],
+                  "mean": 1.8439348767472116e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -3.4698823086061404e-05,
+                    6.478200491861057e-06
+                  ],
+                  "mean": -8.737435416796032e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gemma-e2b-fast": {
+                "all": {
+                  "bounds": [
+                    -3.532657451842188e-06,
+                    2.701182713431143e-06
+                  ],
+                  "mean": -2.702226317355726e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -4.342796390329505e-05,
+                    1.0746809065621114e-05
+                  ],
+                  "mean": -1.0187474074404788e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -3.554581263484194e-07,
+                    0.00025852207463744267
+                  ],
+                  "mean": 0.00012245557267093708,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.0002574284506867396,
+                    0.00020095861490918292
+                  ],
+                  "mean": -3.928759889049683e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -2.1541476823406485e-06,
+                    1.8754792840704523e-06
+                  ],
+                  "mean": -3.4033412514721206e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -4.4365422855064365e-05,
+                    8.183457384406197e-06
+                  ],
+                  "mean": -1.1190235530834858e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  0.00011013065067446555,
+                  0.0016644629958651538
+                ],
+                "mean": 0.0006854587022357834,
+                "n": 467,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.0017833313658833516,
+                  0.0022755512481512437
+                ],
+                "mean": 2.4682288806917802e-05,
+                "n": 421,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.0002574284506867396,
+                  0.00020095861490918292
+                ],
+                "mean": -3.928759889049683e-05,
+                "n": 471,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -5.842341147823824e-05,
+                  0.00037724834276536774
+                ],
+                "mean": 0.00014390939631301578,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  5.969181707172077e-05,
+                  0.0003317837341990277
+                ],
+                "mean": 0.00018591570700777672,
+                "n": 957,
+                "valid": 20000
+              }
+            }
+          },
+          "olmo-1b": {
+            "gains": {
+              "full": {
+                "all": {
+                  "bounds": [
+                    -1.0809612962475874e-05,
+                    3.11383699378228e-06
+                  ],
+                  "mean": -3.17327718651787e-06,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -8.49325374059276e-05,
+                    3.8029993616514646e-05
+                  ],
+                  "mean": -1.5194305627757384e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "gatedDirect": {
+                "all": {
+                  "bounds": [
+                    -5.43912265029394e-07,
+                    9.649068090758023e-07
+                  ],
+                  "mean": 1.6485455450953034e-07,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -1.8824521065970986e-06,
+                    9.26696039475155e-06
+                  ],
+                  "mean": 2.2858451706652922e-06,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "none": {
+                "all": {
+                  "bounds": [
+                    -1.9310074145993086e-07,
+                    0.0002580375044907704
+                  ],
+                  "mean": 0.0001224360337377719,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -0.00023044992666926994,
+                    0.00020482660061822987
+                  ],
+                  "mean": -2.8264318303035512e-05,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "olmo-1b-fast": {
+                "all": {
+                  "bounds": [
+                    -2.2565791335756336e-07,
+                    3.4246927147680233e-07
+                  ],
+                  "mean": 2.0665660507311314e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -8.761186838493415e-07,
+                    -1.4894226203254172e-13
+                  ],
+                  "mean": -3.2981876093051453e-07,
+                  "n": 471,
+                  "valid": 20000
+                }
+              },
+              "relationOff": {
+                "all": {
+                  "bounds": [
+                    -2.537888170926378e-07,
+                    1.524974069523661e-07
+                  ],
+                  "mean": -5.3572345679911956e-08,
+                  "n": 8192,
+                  "valid": 20000
+                },
+                "matchedReturn": {
+                  "bounds": [
+                    -4.466533206150407e-07,
+                    1.2878523861105994e-14
+                  ],
+                  "mean": -1.6695494337353217e-07,
+                  "n": 471,
+                  "valid": 20000
+                }
+              }
+            },
+            "protect": {
+              "change": {
+                "bounds": [
+                  0.00010037164175674878,
+                  0.0016593714809698956
+                ],
+                "mean": 0.0006725707881315235,
+                "n": 467,
+                "valid": 20000
+              },
+              "fault": {
+                "bounds": [
+                  -0.001780783419966494,
+                  0.0022808635750853354
+                ],
+                "mean": 2.8961243401402955e-05,
+                "n": 421,
+                "valid": 20000
+              },
+              "matchedReturn": {
+                "bounds": [
+                  -0.00023044992666926994,
+                  0.00020482660061822987
+                ],
+                "mean": -2.8264318303035512e-05,
+                "n": 471,
+                "valid": 20000
+              },
+              "novel": {
+                "bounds": [
+                  -5.813166139574055e-05,
+                  0.0003764227099743104
+                ],
+                "mean": 0.00014326213370907995,
+                "n": 4096,
+                "valid": 20000
+              },
+              "returnedFault": {
+                "bounds": [
+                  5.460891567114834e-05,
+                  0.0003241072497051424
+                ],
+                "mean": 0.00017818997321083894,
+                "n": 957,
+                "valid": 20000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "run": 2898,
+  "seal": "c0c3c0283571304b3713f9467d45144aaf3d591e9110ef384150718a75d1b3b3",
+  "sources": {
+    "2879": {
+      "publication": "09e6541f058b053e589246f6b2021f62eb084531",
+      "sha256": "f5823f1371f380b96c5ef9c6bf320acdd692a2901ad69d908ec95bf6e5cdf947"
+    },
+    "2880": {
+      "publication": "09e6541f058b053e589246f6b2021f62eb084531",
+      "sha256": "5cd848dfea1899b19a4ab2e3f419c86578c46d469b85c341d95038944e04beee"
+    },
+    "2881": {
+      "publication": "09e6541f058b053e589246f6b2021f62eb084531",
+      "sha256": "26f573864450f8ae2117113ad191eaf0786ce05f25fc6595ae92c1eed17f58fe"
+    },
+    "2882": {
+      "publication": "09e6541f058b053e589246f6b2021f62eb084531",
+      "sha256": "a671f1d5087aa5fb0848fa6f0299bc8b9aaf53924a5dccdfdc333c55b4031206"
+    },
+    "2883": {
+      "publication": "09e6541f058b053e589246f6b2021f62eb084531",
+      "sha256": "cd08e3cc4cbeae1f1c36aaa1f267c60b9736a60316311e4c90f292cecbea0e34"
+    },
+    "2884": {
+      "publication": "09e6541f058b053e589246f6b2021f62eb084531",
+      "sha256": "0d80d210242b67852a1f0c01344c1bff1c933859b3d9c066210d73cc73ac3eda"
+    },
+    "2885": {
+      "publication": "09e6541f058b053e589246f6b2021f62eb084531",
+      "sha256": "1fa3d2546be6c5c382b94f5991c0c86864b55cdb3d66477ccb49c788941c111a"
+    },
+    "2886": {
+      "publication": "09e6541f058b053e589246f6b2021f62eb084531",
+      "sha256": "09d74c1eb90eb6f13fe36b5a1e6c5e367d8ad2c61bf8be1a9bd99fcb7c94ea58"
+    }
+  }
+}

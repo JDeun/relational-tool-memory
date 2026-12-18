@@ -1022,6 +1022,18 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 기존 다섯 시험에서 오류를 확인하고 후속 증거를 받으면 확인의 영향을 20% 줄였다. 고장 중의 손해는 사라졌지만 통상 넷째에서 규칙 복귀 손해가 새로 생겼다. 모든 보호 조건을 평균으로 만족하는 완화율은 내부 10.75~17.29%, 직접 결합 10.77~11.90%, 관계 제거 10.48~13.84%였다. 이 구간은 기존 자료에 맞춘 결과다.
 
+## 오류를 확인한 때만 관계를 쓰는 효과가 새 시험에서 반복됐을까?
+
+[주 등록](https://github.com/JDeun/relational-tool-memory/commit/b688e8f2) · [보조 등록](https://github.com/JDeun/relational-tool-memory/commit/6b13637f) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/09e6541f) · [주 결과](../research/results/rtm-autoresearch-2898-confirmed.json) · [보조 결과](../research/results/rtm-autoresearch-2912-attenuation.json)
+
+기존 422,144개와 ID가 겹치지 않는 새 로컬 요청 16,384개를 사용했다. 확인을 무시했을 때보다 네 모델의 전체 평균 오차는 네 조건 모두 0.040~0.071% 작았다. 160개 주 비교에서 양수인 동시 하한은 없었다. 규칙 복귀에서 Gemma가 같은 조건의 직접 결합보다 앞서던 이전 방향은 네 조건 모두 뒤집혔다. 완화 비율을 조절한 두 보조 후보도 각각 보호 조건 20개 중 여섯 개에서 평균 손해가 있었다. [독립 시험과 같은 자료의 보조 분석](experience-trust-followup.md#r2898r2912-오류-확인-후-쓰기와-완화의-독립-시험-결과)
+
+## 신뢰 비중을 고장과 규칙 변경에 따로 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/dd1f8a2d) · [학습한 계수와 평가](../research/results/rtm-autoresearch-2919-causes.json)
+
+기존 다섯 시험 중 네 개로 학습하고 하나로 평가하는 과정을 다섯 번 반복했다. 이동 넷째의 고장 중 단일 비율의 손해는 7.720, 원인별 비율의 손해는 1.110이었다. 같은 조건의 규칙 복귀는 이득 4.417에서 손해 3.037로 바뀌었다. 단위는 미확인 대비 Brier 차이의 백만 배다. 학습된 세 비율 가운데 고장에 대한 완화 계수는 다섯 번 모두 0이었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1545,6 +1557,13 @@ python research/evaluations/rtm_carry_online_current_pool_response_limits_checks
 check_result online_current_pool_response_limits 2902-limits cd7314204c1868698f96b2541fbd4dfd3e458a0ce2278e1e76b26a33b52e93a7
 python research/evaluations/rtm_carry_online_current_pool_response_shrink_checks.py
 check_result online_current_pool_response_shrink 2907-shrink ff5496bf01ce4fa214b543f1846657fd55a1a3776e5af45f8572cfa32129ff7e
+python research/evaluations/rtm_carry_online_current_confirmed_trial_checks.py
+python research/evaluations/rtm_carry_online_current_confirmed_attenuation_checks.py
+check_result online_current_confirmed_trial 2898-confirmed
+check_result online_current_confirmed_attenuation_score 2912-attenuation
+python research/evaluations/rtm_carry_online_current_confirmed_audit.py
+python research/evaluations/rtm_carry_online_current_pool_response_causes_checks.py
+check_result online_current_pool_response_causes 2919-causes aa8039b9617300ed4507606dc37b376c38921d506d18500e69243011c7f09699
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
