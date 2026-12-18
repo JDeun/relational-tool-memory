@@ -252,6 +252,12 @@ R2012 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_re
 
 이 후보에서는 Qwen의 훈련 판독을 이용해 추론 시 내부 판독을 대체할 수 있었다. 모사 회귀를 학습할 때는 여전히 Qwen을 사용했다. 다른 환경에서의 재현이나 이 방법으로 전체 어댑터를 대체할 수 있는지는 확인하지 않았다. `python research/evaluations/rtm_carry_delivery_reliability_collapse.py "$MODEL"`로 두 계산식과 예측을 만든다.
 
+## 최초 판단 이후 달라진 증거를 기억하면 도움이 될까
+
+오류 확률과 두 조건부 예측의 차이가 최초 선택 이후 얼마나 바뀌었는지를 기존 크기의 입력에 담았다. [같은 가중치에서 이 두 값만 지운 비교](../research/results/rtm-autoresearch-2034-reliability-drift-trial.json)에서 세 개발 집합 모두 두 값을 지운 쪽의 오차가 더 작았다. 추가 도구 확인을 받은 뒤에는 두 값을 쓴 쪽이 요청당 .00001300만큼 오차가 컸다. 이 차이의 95% 구간은 +.00000181부터 +.00002555까지였다. 현재 인코딩을 기각했다. 이 결과는 증거의 변화를 활용하는 모든 방법에 적용되지는 않는다.
+
+내부 후보와 변화량 제거는 `python research/evaluations/rtm_carry_delivery_reliability_drift.py "$MODEL"`로 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -460,6 +466,7 @@ check_result delivery_reliability_coverage 2028-reliability-coverage 4b5ba9c6d76
 check_result delivery_reliability_symmetric 2029-reliability-symmetric a6ca77091017dc77ace8e1df2b13b25567beee2752af6f9fb186c50b6f7687e9
 check_result delivery_reliability_collapse_trial 2031-reliability-collapse-trial 8e048b42a39f8f895b1ee8529ff23c6690587264611fc3b82eb248b0358d6112
 python research/evaluations/rtm_carry_delivery_reliability_drift.py --ridge
+check_result delivery_reliability_drift_trial 2034-reliability-drift-trial 699b8a2a709ecc3a1a5ac1e3dd255a4747a354177de4af06b72c15aaedba95d1
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
