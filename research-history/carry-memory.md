@@ -460,6 +460,14 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 아래 명령은 저장된 관측과 응답을 검증하며 새 목표 요청을 만들지 않는다. Qwen 판독까지 재현하려면 별도 복제본에서 R2276 출력만 빈 경로로 준비하고 `python research/evaluations/rtm_carry_online_current_alarm_read.py "$QWEN_08" 4452243668feb865d157eb74c9695e44cea3e6cfd2aaf058360755b767e6f7b2`를 실행한다. 판독 시간은 환경에 따라 달라진다. R2279의 파일 검사에는 공개한 원래 시간 파일을 사용한다.
 
+## 확인 시점의 차이와 기록 선택을 분리하면
+
+[훈련에서 순번별 확인 비율을 맞추자](experience-trust-followup.md#r22842287-확인-순번별-비율을-맞춘-결과) 개발에서 직접 결합과 내부가 다른 기록을 고른 비율이 9.83%에서 2.15%로 줄었다. 직접 결합 대비 복귀 구간의 평균 이득도 사라졌다.
+
+[넷째까지 반드시 확인하도록 다시 학습한 내부](experience-trust-followup.md#r22882291-넷째까지-확인하도록-훈련한-결과)는 기존 내부보다 전체 오차가 평균 0.00000640 낮았다. 차이의 95% 구간은 0을 포함했다. 같은 모델에서 관계 쓰기를 제거한 대조보다 전체 오차는 낮았으나 규칙 복귀에서는 오히려 높았다. 같은 훈련의 MLP와 기존 순번별 평균에도 전체 오차에서 뒤져 채택하지 않았다. 두 실험은 같은 개발 자료를 사용했다.
+
+별도 복제본에서 R2289 출력을 생성하려면 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_deadline_fit.py "$QWEN_08"`을 실행한다. 아래 명령은 이미 저장한 가중치와 판독을 쓴다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -795,6 +803,8 @@ python research/evaluations/rtm_carry_online_current_alarm_seal.py
 check_result online_current_alarm_trial 2280-alarms
 check_result online_current_alarm_parts 2283-parts
 python research/evaluations/rtm_carry_online_current_alarm_crosscheck.py
+check_result online_current_matched_alarm 2287-matched-alarms
+check_result online_current_deadline_fit_score 2291-deadline 01897a7d372a7203c82e4d000874869bb1d6523c6a8db55b2ea41dcd9b51e046
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
