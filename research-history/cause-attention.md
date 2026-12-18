@@ -300,6 +300,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [같은 일곱 건을 내부 어텐션에 쓴 판독](../research/results/rtm-autoresearch-1822-writes.npz)은 [과거 정답을 가린 대조](../research/results/rtm-autoresearch-1823-writes.json)를 여섯 곳 중 다섯 곳에서 앞섰다. 최대 이득은 Brier .000020 미만이었다. q를 이긴 네 곳을 포함해 q와 비교한 여섯 구간 모두 0을 포함했다. 같은 입력과 192개 가중치를 쓴 직접 내적이나 모델 연결을 섞은 대조보다 좋은 곳은 각각 한 곳이었다. [판독 시간](../research/results/rtm-autoresearch-1822-times.json)은 내부 2.607초, 연결 순열 2.729초, 직접 내적 0.00321초였다. 이 방식은 채택하지 않는다.
 
+### 선택을 더 잘하면 이 모델을 살릴 수 있을까
+
+[사건마다 정답을 미리 보고 비율을 고르는 상한](../research/results/rtm-autoresearch-1824-bound.json)을 구했다. 일곱 과거 결과를 그대로 쓰는 예측과 가린 예측을 섞을 때, 가린 경우 대비 Brier 이득은 10% 반전에서 최대 .000029 미만이다. 반전율 세 개와 평가 조건 여섯 개의 조합 모두 .0005에 못 미쳤다. 기존 두 예측을 고르고 섞는 것만으로는 해결되지 않는다. 이 한계는 다른 가중치로 다시 학습하면 달라질 수 있다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -426,6 +430,8 @@ python research/evaluations/rtm_trust_analog_score.py 17ebab619291342252c40bec32
 cmp "$work/1821-analog.json" research/results/rtm-autoresearch-1821-analog.json
 python research/evaluations/rtm_trust_analog_assess.py 1982c884f29b78d51c31056c2af2cb27b4b627e876a469c8ba14e7409a132913 > "$work/1823-writes.json"
 cmp "$work/1823-writes.json" research/results/rtm-autoresearch-1823-writes.json
+python research/evaluations/rtm_trust_analog_bound.py > "$work/1824-bound.json"
+cmp "$work/1824-bound.json" research/results/rtm-autoresearch-1824-bound.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
