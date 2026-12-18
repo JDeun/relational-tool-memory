@@ -57,7 +57,7 @@ def files():
             panel.b.decoder.plan.WEIGHTS,
         ]
     )
-    return deps
+    return {p.resolve() for p in deps}
 
 
 def loaded():

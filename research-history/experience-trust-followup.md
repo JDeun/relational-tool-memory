@@ -12578,3 +12578,15 @@ R2397의 두 재현 판정과 일곱 대조는 유지한다. 목표 응답 전 �
 [관측](../research/evaluations/rtm_carry_online_current_recall_domains.py) · [중복 검사](../research/evaluations/rtm_carry_online_current_recall_panel.py) · [입력](../research/evaluations/rtm_carry_online_current_recall_inputs.py) · [내부 판독](../research/evaluations/rtm_carry_online_current_recall_read.py) · [예측](../research/evaluations/rtm_carry_online_current_recall_frozen.py) · [공개 절차](../research/evaluations/rtm_carry_online_current_recall_seal.py) · [채점](../research/evaluations/rtm_carry_online_current_recall_trial.py) · [합성 검사](../research/evaluations/rtm_carry_online_current_recall_trial_checks.py).
 
 목표 응답을 얻기 전에 R2381의 개발 자료를 새 예측 함수로 다시 계산했다. 확인 시점 두 일정과 여덟 후보의 전체 Brier 16개 모두 1e−13 이내로 일치했다. 같은 관측 접두에서 확인 기록과 예측의 최대 차이는 1.23e−15 미만이었다. 합성 시험 세 개에서 같은 기록 선택의 무차별, 평가할 구간이 없을 때 보류, 두 환경의 공동 판정, 보호 구간 손실 및 쌍선형 비교를 확인했다. 채점 때 계산하는 같은 확인 시점 안의 선택 변경률은 전달 경로의 확률로 가중한다. 아홉 경로는 독립 표본 수에 더하지 않는다.
+
+### R2390–2395 독립 시험 관측과 목표 정답 전 예측 고정
+
+[서명된 관측](../research/results/rtm-autoresearch-2390-observations.json.gz) · [전달 경로와 확인 전 입력](../research/results/rtm-autoresearch-2391-recall-inputs.npz) · [Qwen 판독](../research/results/rtm-autoresearch-2392-recall-read.npz) · [측정 시간](../research/results/rtm-autoresearch-2392-recall-read.json) · [예측과 확인 기록](../research/results/rtm-autoresearch-2394-recall-frozen.npz) · [파일 목록](../research/results/rtm-autoresearch-2395-recall-commitment.json).
+
+통상과 변화 시점 이동의 두 환경에서 각각 네 계열과 계열당 32개 이력을 수집했다. 256개 이력은 64개 요청씩 총 16,384건이다. 새 요청의 식별자는 모두 고유하고 기존 340,224개와도 겹치지 않았다. 식별자 목록의 SHA-256은 `7bda9d71a0d609ac830352987b52608238b439e044510feae7cfce61105d487d`이다. 이미 알려진 도구 계열에서 새 이력과 전달 경로를 시험한다.
+
+조회 시점 두 방식에 기록 선택 여덟 방식씩, 같은 시점의 쌍선형 근사 두 방식과 공통 미확인의 예측을 고정했다. 확인 전에는 전달된 기록으로만 계산했다. 정정에 쓰일 원본이 들어 있는 재생 자료는 시점이나 기록 선택에 전달하지 않았다. 닫힌 로컬 시험에서 목표 정답은 이 예측을 공개한 뒤 별도 요청으로 얻는다.
+
+모델 감사의 최대 오차는 3.93e−12 미만, 전달 접두에 관한 주 예측 검산은 8.89e−16 미만이었다. 준비와 공통 계산을 뺀 9,216개 입력의 판독은 내부 4.16초, 직접 결합 0.0022초, 관계 제거 3.99초였다. 독립 시험 전체에서 원본 확인은 한 경로에 한 번이다. 계산 시간은 같은 조건이 아니다. 파일 목록을 처음 생성할 때 상대 경로였던 공통 모델 가중치를 저장소 기준으로 변환할 수 없어 중단됐다. 모두 절대 경로로 해석한 뒤 동일한 예측 파일의 해시를 다시 확인했다. 변경 전후 예측 파일의 SHA-256은 `bf308fbc94a6958bdeb949593c6a70d9ad464cfe8fdbd130cbbd43327c0b758e`이다.
+
+874개 파일의 해시와 목표 응답 파일 부재를 확인했다. 서명에 사용하는 공개 목록 식별자는 `d95bf0038dd056c2441074db8c20b117c927690386c568f94644744ecf4e7240`이다.
