@@ -125,6 +125,8 @@
 
 [Qwen 내부에서 재확인 시점을 학습](../research/results/rtm-autoresearch-1935-stopping-policy.json)하자 기존 규칙과 비교해 13.45%의 경로에서 시점이 바뀌었다. 네 번째 고정보다 오차가 .000329 작았지만 내부 보정을 끄고 직접 규칙만 쓸 때보다 평균 오차가 .000011 컸다. 후자의 차이는 불확실했다. [한 개의 공통 기준값을 최적화](../research/results/rtm-autoresearch-1937-threshold.json)해도 개발 정답을 아는 경우의 이득 상한이 .000029였다. 재학습은 `python research/evaluations/rtm_carry_delivery_stopping_policy.py "$MODEL"`로 실행한다.
 
+[지금 확인할 때와 기다릴 때의 차이를 직접 학습](../research/results/rtm-autoresearch-1941-advantage.json)하자 이전 내부 정책보다 오차가 .000012 줄었지만 불확실했다. 같은 목적의 소형 직접 신경망이 새 내부 정책보다 .000025 낮은 평균 오차를 보였다. [조정 크기별 상한](../research/results/rtm-autoresearch-1938-stopping-range.json)은 이전 정책을 그대로 켜거나 끌 때의 개선 여지가 .000109에 그쳤음을 보여 준다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -264,6 +266,9 @@ python research/evaluations/rtm_carry_delivery_stopping_data.py
 check_result delivery_stopping_policy_score 1935-stopping-policy cda06b2a45109a4b33fd8c887cdf2faf2bbc4ec1d4004df28e5303edc7d02b35
 python research/evaluations/rtm_carry_delivery_threshold.py
 check_result delivery_threshold_score 1937-threshold cda06b2a45109a4b33fd8c887cdf2faf2bbc4ec1d4004df28e5303edc7d02b35 bc709cfbc64258596c05cd9d2abae4f700c496bcf2319aca1fb78f40ecfe21d0
+check_result delivery_stopping_range 1938-stopping-range
+python research/evaluations/rtm_carry_delivery_advantage.py
+check_result delivery_advantage_score 1941-advantage b3ac0a396f63894c209519e23f4c2a8e771417d9734cbb04708c8b3a9a5867e0
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
