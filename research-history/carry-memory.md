@@ -333,6 +333,20 @@ python research/evaluations/rtm_carry_transfer_prospective_large.py "$QWEN_2B" "
 
 저장된 예측으로 아래 채점을 재생할 수 있다. 별도 복제본에서 판독을 다시 생성할 경우 R2141과 R2144의 출력 경로를 비우고 R2139를 생성한 뒤 `python research/evaluations/rtm_carry_online_current_pair.py "$QWEN_08" 6f1088fd926a6a734d0873d66400e4080a6a10271db94e81719ec652c15fa44c`을 실행한다. R2143 생성 뒤 `python research/evaluations/rtm_carry_online_current_repair.py "$QWEN_08" 9dfbfac8127b6828074b68ec0ef492a5519f9c5617c17d1d7ab8ab52311973ba`을 실행한다. 원본 해시를 검증하는 채점에는 저장된 파일을 사용한다.
 
+## 원본을 확인한 뒤 주변 기록을 다시 평가하면
+
+[검증 시점 학습](experience-trust-followup.md#r2154-검증-시점을-정정의-효과로-학습한-결과)에서 Qwen3.5-0.8B의 관계 쓰기를 끄면 검증 여부나 시점이 달라지는 비율은 0.03%에서 7.68%로 늘었다. 내부 판단이 달라져도 직접 계산보다 오차가 작다는 근거는 부족했다.
+
+[원본을 한 번 확인하는 개발 평가](experience-trust-followup.md#r2157-원본-확인-결과를-신뢰-분포에-반영한-결과)는 384개 이력, 24,576개 요청에서 확인 대상을 고정했다. 틀린 기록만 교체할 때보다 확인 결과에 따라 주변 전달 기록의 신뢰도까지 다시 계산할 때 전체 Brier가 .171627에서 .171501로 약 0.074% 줄었다. 맞았다는 확인만으로도 개선되는지는 불확실했다. 같은 처리를 쓰면 오류 가능성 기준으로 시점을 고르는 규칙이 내부 선택보다 나았다. 이 결과는 직접 계산을 포함하므로 내부 어댑터 단독의 우위를 뜻하지 않는다.
+
+아래 재현 절차는 저장한 판독을 쓴다. 별도 복제본에서 Qwen을 다시 실행할 때는 해당 출력이 비어 있는 상태로 다음 명령을 각각 R2147 입력 생성 뒤, R2148 지연 예측 생성 뒤, R2151 훈련 입력 생성 뒤에 넣는다. 시간은 달라질 수 있다.
+
+```sh
+python research/evaluations/rtm_carry_online_current_review_read.py "$QWEN_08" 16f1cb7b7857ddcc4e68cd40624b2ace18b3ba6cf3d541fc023f625a95a903ad
+python research/evaluations/rtm_carry_online_current_review_verify.py "$QWEN_08" ca41e1ebee0cc4ed060e40172c99c5251c5497922d5450c458cf161bf8648891
+python research/evaluations/rtm_carry_online_current_utility_fit.py "$QWEN_08" de90a995e4333a88d0cb8742acad64bff71f77769aeb1f9f55d385afdc31b7fd
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -603,6 +617,16 @@ check_result online_current_pair_score 2142-pair 01e18051af27c7c9fd00ccfea10ea82
 python research/evaluations/rtm_carry_online_current_repair_inputs.py
 check_result online_current_repair_score 2145-repair 6042991e8d6b406e4086328eebee3db3ade598c0f693d36ce247993bd7ae78b7
 check_result online_current_preserved 2146-preserved 9dfbfac8127b6828074b68ec0ef492a5519f9c5617c17d1d7ab8ab52311973ba
+python research/evaluations/rtm_carry_online_current_review_inputs.py
+python research/evaluations/rtm_carry_online_current_review_selection.py 12e333a3b9e6ff42be04b6836ce0b610c74d4d6daeed6457a65088b20d12600b
+python research/evaluations/rtm_carry_online_current_review_delayed.py d1b26fd48d8c4b5d584f5aae475945cba28c87c91e14a6209c976975dcd9ebdd
+check_result online_current_review_score 2149-review 745cd2dee44d09d438d0685e62b5585ff65f5ffbc1558a8921b98a909f7e695f
+python research/evaluations/rtm_carry_online_current_utility.py
+python research/evaluations/rtm_carry_online_current_utility_delayed.py 9deeb3ced80be630b3dd01928846356dd12b3db118b2c80ba6d01b060fb84ceb
+python research/evaluations/rtm_carry_online_current_utility_audit.py 3ad249ac31f0e2b20441cb1c6ebfb5984f87f53bffe0184040a69975c6c59a7b
+check_result online_current_utility_score 2154-utility 986436020cf18e66e4e693522b5f47de0b641cc83980665a475f8289843f88df
+python research/evaluations/rtm_carry_online_current_verified.py
+check_result online_current_verified_score 2157-verified 513532d7169e4c53bee989356b930836872532a2317de89e66f4e25dedface46
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
