@@ -10335,3 +10335,7 @@ R2027에서 주 후보는 내부 잔차 방식이다. 세 집합에서 R2015의 
 ### R2025 직접 잔차 회귀의 예측 고정
 
 [회귀와 구간 제한](../research/evaluations/rtm_carry_delivery_reliability_regression.py) · [예측과 계열별 검증 비용](../research/results/rtm-autoresearch-2025-reliability-regression.npz) · [내부 학습](../research/evaluations/rtm_carry_delivery_reliability_residual.py) · [검사](../research/evaluations/rtm_carry_delivery_reliability_residual_checks.py) · [채점](../research/evaluations/rtm_carry_delivery_reliability_residual_trial.py). 네 계열을 하나씩 제외해 계산한 평균 비용 최솟값은 정규화 강도 1에서 .17319636이었다. 훈련 안에서 계산한 값이다. 두 번 훈련해 예측과 모든 배열이 일치했다. SHA-256 `307c6d1132570e88b057a85840f53c4c4816d9556f066953eb74ef3a8657417f`. R2024까지 연구 검사 1,351개와 기본 검사 125개가 통과했다. 이후 가중 회귀의 독립 계산, 두 방향에서의 구간 제한, 잔차 기울기 및 제한 범위 포함 관계 검사 네 건을 추가해 통과했다. 개발 집합에 대한 잔차 방식 성능은 아직 채점하지 않았다.
+
+### R2021 매 요청에서 다시 판독한 예측 공개
+
+[가중치와 예측](../research/results/rtm-autoresearch-2021-reliability-current.npz) · [실행 시간](../research/results/rtm-autoresearch-2021-times.json). SHA-256 `76191c00d876314c0466369c6852b1475f8755b9e385cfff2b04dac7b1e81526`. 훈련 입력에서 계산한 여섯 눈금은 R2020과 정확히 일치했다. 전체 모델 검산 시 눈금 적용 전 동시 효과 차이는 최대 1.79×10⁻¹⁰ 이내였다. 두 쓰기의 개별·동시 제거, 복원과 일반 입력 여섯 개의 검산 오차는 0이었다. 내부 판독 32.43초, 같은 연산의 관계 제거 30.77초, 직접 신경망 .016초였다. 훈련 및 초기화를 제외한 일괄 측정이다. 두 후보의 예측을 고정했으며 R2022–2024 채점 전이다.
