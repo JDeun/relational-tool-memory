@@ -388,6 +388,12 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 [나중 관측이 과거 확인과 잘 맞지 않을 때 그 영향만 낮춘 실험](experience-trust-followup.md#r2191-일치-확인-이후의-가중치를-되돌릴-수-있게-한-결과)에서는 일치 확인을 시간에 따라 약화할 때보다 전체 오차가 작았다. 계속 유지할 때보다 규칙 복귀에서 확실히 낫다고 보기 어려웠고 전체 허용 한계도 통과하지 못했다. 확인을 약화하고 되돌리는 계산은 직접 계산으로 했다.
 
+## 확인 뒤에 모델이 스스로 영향력을 조절하면
+
+[오류 확률로 같은 시점을 고정한 개발 비교](experience-trust-followup.md#r2195-확인-효과를-학습한-내부-후보의-개발-결과)에서 Qwen3.5-0.8B의 내부 보정과 직접 결합, 작은 신경망은 모두 원본 일치 확인의 영향을 강화했다. 일부 입력에서 약화하는 행동은 나타나지 않았다. 훈련 128개 이력 중 판단을 바꿀 기회가 있었던 이력은 46개였다.
+
+별도 복제본의 빈 출력 경로에서 R2192 생성 후 `python research/evaluations/rtm_carry_online_current_postcheck_fit.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`으로 학습한다. 아래 채점은 보관된 가중치와 예측을 사용한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -688,6 +694,8 @@ python research/evaluations/rtm_carry_online_current_decay.py
 check_result online_current_decay_score 2188-decay c79b802324c20eaeea9d34f6ab7cdce8c685776f097b0ad6333958bb66ef24bc
 python research/evaluations/rtm_carry_online_current_evidence.py
 check_result online_current_evidence_score 2191-evidence 58c0f0c63feef98071ce3da41706cfda21a4965a020d0ed8dd3e8ff7bc6821c5
+python research/evaluations/rtm_carry_online_current_postcheck.py
+check_result online_current_postcheck_score 2195-postcheck 10b190dabaefcc40bff03d4e3ac15529456e7c0be9cc3abd2ee65b5cf0ea0804
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
