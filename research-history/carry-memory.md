@@ -900,6 +900,12 @@ python research/evaluations/rtm_carry_online_current_pool_conditional_fit.py "$Q
 
 관련 기록의 오류까지 함께 갱신하는 직접 계산보다 RTM의 평균 오차가 작은 조건은 전체에서 12/16, 원래 규칙이 돌아온 뒤에는 4/16이었다. 주 비교 136개와 중립 초기화 보조 비교 32개에서 각각 동시 하한이 양수인 경우가 없었다. 주 후보에서 관계 쓰기 자체가 바꿀 수 있는 Brier 차이의 최대 절댓값은 모든 조건에서 확인 반영과 무시 사이의 기준 폭의 0.14% 미만이었다. 중립 초기화는 영향력을 키웠으나 규칙 복귀 평균 오차가 네 조건에서 모두 관계 제거보다 컸다. 네 모델 모두 미채택이다.
 
+## 경험마다 계산한 값을 훈련 평균으로 바꾸면?
+
+[개발 진단 등록](https://github.com/JDeun/relational-tool-memory/commit/a20976f9) · [훈련 판독](../research/results/rtm-autoresearch-2747-training-readouts.npz) · [개발 결과](../research/results/rtm-autoresearch-2750-average.json)
+
+Qwen3.5-0.8B의 중립 초기화에서 관계 쓰기를 끌 때 사라지는 전체 평균 이득의 98.65%와 97.69%가 각각 경보와 넷째 일정에서 훈련 평균만으로도 남았다. 네 내부 상호작용 출력을 고정해도 시간과 확인 결과를 처리하는 다른 계산은 유지했다. 개별 경험에 맞춰 내부 출력을 달리한 이득은 48개 비교에서 입증되지 않았다. 개발 이력 384개에서 얻은 진단으로, 이 비율은 모델 전체의 정확도가 아니다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1382,6 +1388,8 @@ python research/evaluations/rtm_carry_online_current_boundary_audit.py
 check_result online_current_boundary_limits 2743-limits
 python research/evaluations/rtm_carry_online_current_boundary_limits_checks.py
 python research/evaluations/rtm_carry_online_current_boundary_limits_checks.py --compare
+python research/evaluations/rtm_carry_online_current_pool_training_average_checks.py
+check_result online_current_pool_training_average 2750-average b1b29c6b40f64eeeb76ae5ecac4dac711d94bb2f6bcfa9fb17699fae609d9489
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
