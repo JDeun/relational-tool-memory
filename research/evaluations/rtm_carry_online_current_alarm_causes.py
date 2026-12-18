@@ -48,7 +48,7 @@ def tokens(reader, rows, w, kind):
     return reader.score(z, kind)
 
 
-def train(reader, x, r, cut, kind):
+def train(reader, x, r, cut, kind, pool=None):
     w = model.policy.policy.initial(kind).requires_grad_()
     assert w.numel() == 128 and torch.equal(w, model.policy.policy.initial("internal"))
     opt = torch.optim.Adam([w], lr=0.01)
@@ -57,7 +57,8 @@ def train(reader, x, r, cut, kind):
     for i in model.order().tolist():
         opt.zero_grad(set_to_none=True)
         rows = x[i].reshape(-1, 2, 8)
-        scores = combine(masses(rows), tokens(reader, rows, w, kind)).reshape(9, 3)
+        p = masses(rows) if pool is None else pool[i].reshape(-1, 4)
+        scores = combine(p, tokens(reader, rows, w, kind)).reshape(9, 3)
         logits = base.fit.logits(x[i], scores, cut, True)
         loss = -(weights @ base.expected(logits, r[i], 2))
         loss.backward()
@@ -84,7 +85,7 @@ def audit(reader, rows, w):
     return checks.numpy()
 
 
-def run(path):
+def run(path, *, pooling=None, output=PATH):
     assert (
         model.sha(study.INPUT) == study.SOURCE
         and model.sha(study.WEIGHTS) == study.LOCK
@@ -96,6 +97,14 @@ def run(path):
         np.testing.assert_array_equal(held[..., :3, :, :].numpy(), f["x"])
         rows = torch.from_numpy(f["x"].reshape(-1, 2, 8))
     errs = [validate(x), validate(rows)]
+    train_pool = None
+    read_pool = masses(rows)
+    if pooling is not None:
+        train_pool, read_pool, key = pooling
+        for p, shape in [(train_pool, (128, 9, 3, 4)), (read_pool, (384, 9, 3, 4))]:
+            assert p.shape == shape and p.isfinite().all()
+            assert p.min() >= 0 and p.sum(-1).max() <= 1 + 1e-12
+        read_pool = read_pool.reshape(-1, 4)
     start = perf_counter()
     reader = model.net.Reader(path)
     before = reader.base.net.ordinary()
@@ -114,10 +123,12 @@ def run(path):
         "scale": np.array(scale),
         "h": h.numpy(),
     }
+    if pooling is not None:
+        out["pooling"] = np.array(key)
     times = {"setup": perf_counter() - start, "train": {}, "read": {}}
     for k in FIT:
         start = perf_counter()
-        w, loss = train(reader, x, reward, cut, k)
+        w, loss = train(reader, x, reward, cut, k, train_pool)
         times["train"][k] = perf_counter() - start
         out[k], out[k + "_loss"] = w.numpy(), loss
         print(k, times["train"][k], flush=True)
@@ -150,13 +161,14 @@ def run(path):
         out["ordinary"] = np.array([6, 0])
         out["tokens"] = torch.stack(values).reshape(len(READ), 384, 9, 3, 4).numpy()
         out["scores"] = (
-            torch.stack([combine(masses(rows), v) for v in values])
+            torch.stack([combine(read_pool, v) for v in values])
             .reshape(len(READ), 384, 9, 3)
             .numpy()
         )
-    model.save(PATH, out)
-    if not TIME.exists():
-        with TIME.open("x") as f:
+    model.save(output, out)
+    timing = output.with_suffix(".json")
+    if not timing.exists():
+        with timing.open("x") as f:
             print(json.dumps(times, sort_keys=True, indent=2, allow_nan=False), file=f)
 
 

@@ -19,10 +19,10 @@ def weighted(x, values):
     return (p * values).sum(-1)
 
 
-def validate(lock, x, offset):
-    assert model.sha(fit.PATH) == lock
+def validate(lock, x, offset, *, path=fit.PATH, projection=weighted):
+    assert model.sha(path) == lock
     with (
-        np.load(fit.PATH) as f,
+        np.load(path) as f,
         np.load(old.study.WEIGHTS) as orig,
         np.load(test.PATHS["0.8B"]) as base,
     ):
@@ -45,7 +45,7 @@ def validate(lock, x, offset):
         assert v.shape == (len(fit.READ), 384, 9, 3, 4) and s.shape == v.shape[:-1]
         assert np.isfinite(v).all() and np.isfinite(s).all()
         np.testing.assert_allclose(v.mean(-1), 0, rtol=0, atol=1e-10)
-        np.testing.assert_allclose(weighted(x, v), s, rtol=0, atol=1e-12)
+        np.testing.assert_allclose(projection(x, v), s, rtol=0, atol=1e-12)
         data = dict(zip(fit.READ, v, strict=True))
         assert not data["relationOff"].any()
         np.testing.assert_allclose(
@@ -66,7 +66,7 @@ def validate(lock, x, offset):
             raw = np.einsum("...i,kij,...j->...k", a, matrix, b)
             np.testing.assert_allclose(data[k], raw, rtol=0, atol=1e-10)
             np.testing.assert_array_equal(
-                offset + 2 * np.tanh(weighted(x, raw)) >= 0,
+                offset + 2 * np.tanh(projection(x, raw)) >= 0,
                 offset + 2 * np.tanh(s[fit.READ.index(k)]) >= 0,
             )
         return dict(zip(fit.READ, s, strict=True))
