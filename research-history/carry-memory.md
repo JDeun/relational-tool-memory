@@ -205,6 +205,12 @@ R1997을 재학습하려면 아래 환경에서 `python research/evaluations/rtm
 
 여기서 실제 도구의 정답과 전달 중 오류가 생겼는지는 서로 다른 질문이다. 후속 실험에서는 오류 여부가 불확실하고 두 가설의 도구 예측이 크게 갈리는 기록을 우선한다. 이 직접 계산 결과로 내부 어댑터의 우위를 판단할 수 없다.
 
+## 오류 확률을 조금씩 바꾸면 어떤가
+
+Qwen3.5-0.8B-Base 내부에서 경험과 관계를 함께 읽고 한 기록의 오류 확률을 조정했다. [세 개발 집합의 채점](../research/results/rtm-autoresearch-2015-reliability-trial.json)에서 같은 연산을 하며 관계 쓰기만 끈 경우의 평균 오차는 .17104493, 켠 경우 .17104489, 직접 신경망 .17104379였다. 두 비교 모두 95% 구간이 0을 포함한다. [조정 방향을 고정한 상한](../research/results/rtm-autoresearch-2016-reliability-range.json)은 로그 오즈 ±1 이내에서 세 집합 모두 채택 기준 .0005 미만이었다. 이 신호의 크기만 키워서는 부족하다.
+
+R2012 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_reliability_policy.py "$MODEL"`로 훈련과 예측을 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -400,6 +406,8 @@ python research/evaluations/rtm_carry_delivery_conditioning.py
 check_result delivery_conditioning_score 2011-conditioning-effects
 python research/evaluations/rtm_carry_delivery_reliability.py
 check_result delivery_reliability_bound 2013-reliability-bound ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f
+check_result delivery_reliability_trial 2015-reliability-trial fe4eb1e89d4481241c6e8ce97d7a8ed1ec0bb33c413022bb2d0e9cced71f63c3
+check_result delivery_reliability_range 2016-reliability-range 78079bd7ebdfa632a9f65f3cf962a1223c773fe271aa757538cf4dd843d38e97
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
