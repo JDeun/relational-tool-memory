@@ -1230,6 +1230,12 @@ R3086 자료에서 네 모델 모두 변화 시점을 옮긴 두 조건에서는
 
 이전 다섯 시험에서 한 시험씩 제외하고 다시 학습했다. R3140에서 나타난 통상 두 조건의 손해와 시점 이동 두 조건의 이득이 함께 반복된 경우는 모델과 시험 20개 조합 중 한 번이었다. 다섯 시험을 합치면 네 모델 모두 네 조건의 전체 오차가 커졌다. 같은 모델의 수식 근사와 관계 판독을 제거한 대조를 함께 앞선 조건은 10/32였다. 이 조정은 채택하지 않았다.
 
+## 정정된 기억을 더 믿는 방향도 허용하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/8ca1b22d) · [다섯 시험 재학습](../research/results/rtm-autoresearch-3151-signed.json) · [R3086 적용](../research/results/rtm-autoresearch-3154-signed-score.json)
+
+정정의 영향을 늘리거나 줄이는 방식은 기존 다섯 시험에서 약화만 허용했던 R3146보다 16개 전체 비교 모두 나았다. 하지만 조정을 추가하기 전보다 나은 경우는 한 건도 없었다. R3086에서도 네 모델 전부 통상 두 조건에서 손해를 봤다. 두 자료에서 모두 변화 시점을 옮기고 넷째 기회에 확인한 고장 구간은 같은 계수에서 추가 관계 신호를 지웠을 때 오차가 더 작았다. 양방향 변경은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1828,6 +1834,9 @@ check_result online_current_increment_retain 3137-retain 4ce6c57de9c64165707198f
 check_result online_current_increment_retain_score 3140-retain-score 982597cab8b0a26ddade62369017df89a6de3f3af64d1c3995085133b18e8aea 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
 check_result online_current_increment_retain_folds 3146-retain-folds 342e1f478cfba96be92c554a065528c1c677bdee135779c5867a8998f1ee9262
 python research/evaluations/rtm_carry_online_current_increment_retain_folds_checks.py
+python research/evaluations/rtm_carry_online_current_increment_signed_checks.py
+check_result online_current_increment_signed 3151-signed 6f7d71624f4f67d1bdd83d1fbf8ef70a5845a7e298dec47f7f19f0123662c4fc
+check_result online_current_increment_signed_score 3154-signed-score 0d423834e759b16873a9da7c3541e380231a3b3724e1d4295e2831deb1c7b011 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
