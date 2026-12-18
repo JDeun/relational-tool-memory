@@ -313,6 +313,10 @@ python research/evaluations/rtm_carry_transfer_prospective_large.py "$QWEN_2B" "
 
 저장한 모델 판독을 쓰면 아래와 같이 오프라인에서 채점할 수 있다. 모델 판독 자체를 다시 생성하려면 별도 복제본에서 출력 경로가 비어 있는 상태로 `python research/evaluations/rtm_carry_online_read.py "$QWEN_08" 4c1f7b5e33c1b6acc8af18a17ce17488af9eddba9671b8a08962476043f59b26`을 실행한다. 2B는 체크포인트를 `"$QWEN_2B"`로 바꾸고 `--large-output "$work/new.npz"`를 추가한다. 시간 필드가 달라질 수 있어 예측 배열을 비교한다. 정답 수집은 반복하지 않는다.
 
+## 다음 확인까지 기다리는 동안
+
+[판단이 늦어질 때의 손실](experience-trust-followup.md#r21192121-다음-확인을-기다리는-동안의-손실)과 [실제 복귀 여부를 가린 실험](experience-trust-followup.md#r21222124-실제-복귀-여부를-가린-채-적용-범위를-넓힌-결과)을 비교했다. 개발 자료에서 마지막 확인 이후에 복귀한 가설까지 조정하면 기존 0.8B보다 다음 확인 전 오차가 줄었다. 같은 변경을 작은 신경망에 적용하면 복귀 구간에서 0.8B보다 정확했다. 이전 경험을 무조건 더 믿으면 규칙이 바뀌어 있는 동안 손해가 났다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -565,6 +569,8 @@ check_result online_envelope_score 2118-envelope 4675b1da958407afdca040c5cc7bf83
 python research/evaluations/rtm_carry_online_delay.py
 python research/evaluations/rtm_carry_online_timing.py c51404599615e8b2091922e5c451280b176cd4b7b122b045713f11f723454057
 check_result online_timing_score 2121-timing ec7fce3328e17fe44eb7f823717deae2ec025d263367a63d1b1a8c9001ad6261
+python research/evaluations/rtm_carry_online_broadcast.py
+check_result online_broadcast_score 2124-broadcast 8bc1652d261938dbc06ee1720d375b15a9cfb0e694753db3ba844172b95831df
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
