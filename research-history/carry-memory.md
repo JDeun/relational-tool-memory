@@ -174,6 +174,16 @@
 
 예측을 직접 다시 생성하려면 R1981은 `python research/evaluations/rtm_carry_delivery_duration_features.py a2c51f1f7c241fc5a6ef8534d10ba4592c2e226730327dd8296aec9cac191629`, R1982는 `python research/evaluations/rtm_carry_delivery_duration_frozen.py "$MODEL" 283aa537c5e763b3f2f671f4ffe629bf3c2d3bdcf6daccd8dd544a84f03a2da5`을 사용한다. 아래 검산은 저장한 예측을 읽어 채점한다.
 
+## 한 기록만 제외하면 얼마나 나아질까
+
+[개발 기록 384개에서 정답을 보고 제외할 위치를 고르는 진단](../research/results/rtm-autoresearch-1995-withdrawal-bound.json)에서는 평균 Brier를 최대 .001611 줄일 수 있었다. 하지만 [실제로 잘못 전달된 위치만 제외](../research/results/rtm-autoresearch-1999-withdrawal-status.json)하면 정답까지 알아도 원래 혼합의 세 집합 모두 .0005에 미달했다. 위 첫 상한에는 올바르게 전달된 기록을 버려 우연히 정답을 맞히는 경우도 있다.
+
+[Qwen이 원본을 한 번 재확인한 뒤 다른 기록을 잠시 제외하도록 학습](../research/results/rtm-autoresearch-1998-withdrawal-trial.json)했다. 집합별 128개 이력에서 원본과 여덟 개 모의 오류 경로를 사용했다. 같은 요청에서 나온 여러 경로는 이력 안에서 먼저 평균했다. 내부 판독은 직접 내적보다 오차가 작았지만, 유지 대비 전체 Brier 이득은 −.00000204 [−.00000592, +.00000128]이었다. [한 문턱 최적화](../research/results/rtm-autoresearch-2000-withdrawal-range.json)만으로는 기준에 도달하지 못했다.
+
+[실제 오류 위치 하나를 원본으로 복원하는 진단](../research/results/rtm-autoresearch-2001-repair.json)에서 정답을 보고 고른 경우 세 집합 모두 .0005를 넘었다. 원본을 모두 수용할 때의 예측에 가장 가깝게 고르면 세 집합 모두 미달했다. 실제 판단에서는 원본이 숨겨져 있으므로 두 수치 모두 추가 정보가 있는 진단으로만 해석한다.
+
+R1997을 재학습하려면 아래 환경에서 `python research/evaluations/rtm_carry_delivery_withdrawal_policy.py "$MODEL"`을 실행한다. R1996 입력은 먼저 생성하거나 저장된 파일을 사용한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -351,6 +361,13 @@ check_result delivery_channel_score 1990-channel-effects
 python research/evaluations/rtm_carry_delivery_persistence.py
 check_result delivery_persistence_score 1992-persistence-gate a62826ab97e6c88284f24cf41a70182b195d44f468290548d02047e7dcab4b5c
 check_result delivery_persistence_bound 1993-persistence-bound
+python research/evaluations/rtm_carry_delivery_withdrawal.py
+check_result delivery_withdrawal_score 1995-withdrawal-bound
+python research/evaluations/rtm_carry_delivery_withdrawal_data.py
+check_result delivery_withdrawal_trial 1998-withdrawal-trial 906fca10d7190f6f62e9b0a311f85207230faec6324d550265f72795e9c79230
+check_result delivery_withdrawal_status 1999-withdrawal-status
+check_result delivery_withdrawal_range 2000-withdrawal-range 7c2c33b9b0ca23923eca2b5fd2fcf3d9f62cac1c21c6c9d92dbdcc6c83e88d02
+check_result delivery_repair 2001-repair
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
