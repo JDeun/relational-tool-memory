@@ -49,6 +49,7 @@ def paths():
         "explore_frozen",
         "explore_seal",
         "explore_trial",
+        "explore_parts",
         "explore_trial_checks",
         "explore_checks",
         "elapsed_score",

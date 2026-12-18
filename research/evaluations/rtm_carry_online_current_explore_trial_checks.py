@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 
 import numpy as np
+import rtm_carry_online_current_explore_parts as split
 import rtm_carry_online_current_explore_trial as trial
 
 seal = trial.seal
@@ -109,3 +110,14 @@ class ExplorationTrial(unittest.TestCase):
         )
         self.assertIsNone(d["replicated"])
         self.assertIsNone(d["specific"])
+
+    def test_separate_gains(self):
+        p = np.array([[[0.8, 0.2, 0.5], [0.4, 0.6, 0.5]]])
+        q = np.full_like(p, 0.5)
+        w = np.array([0.75, 0.25])
+        y = np.array([[1.0, 0.0, 1.0]])
+        s = np.array([[[1.0, -1.0, 0.0], [-1.0, 1.0, 0.0]]])
+        d = split.parts(p, q, s, y, w)
+        np.testing.assert_allclose(
+            d[:, 0], [[0.1575, -0.0275, 0.0], [-0.0275, 0.1575, 0.0], [0.0, 0.0, 0.0]]
+        )
