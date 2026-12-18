@@ -98,7 +98,7 @@ def prepare(lock):
     assert basis.sha(read.PATH) == lock and basis.sha(basis.PATH) == BASIS
     assert panel.sha(panel.PATH) == PREVIOUS
     _, d = read.size.params()
-    _, inverse, valid = read.inputs()
+    unique_inputs, inverse, valid = read.inputs()
     doc = panel.read(features.PATH)
     x, state, keep, mask = features.batch(doc)
     assert torch.equal(mask, valid)
@@ -110,7 +110,7 @@ def prepare(lock):
     assert str(z["revision"]) == read.size.REVISION and float(z["divisor"]) == d
     assert z["checks"].shape == (6,) and abs(z["checks"]).max() < 1e-8
     assert (
-        z["internal"].shape == z["relationOff"].shape == (52463,)
+        z["internal"].shape == z["relationOff"].shape == (len(unique_inputs),)
         and not z["relationOff"].any()
     )
     np.testing.assert_array_equal(z["ordinary"], [6, 0])
