@@ -612,6 +612,25 @@ python research/evaluations/rtm_carry_online_current_trust_data.py
 python research/evaluations/rtm_carry_online_current_trust_fit.py "$QWEN_08" 81123ce1a680121c7e26a32f890744a5281becc10dfc07ed66eca166fcbd6d9a
 ```
 
+## 같은 가중치로 확인 결과를 얼마나 믿을까
+
+[세 모델의 전이 결과](experience-trust-followup.md#r24232425-같은-비중-조절-가중치를-옮긴-결과)에서 같은 확인에 따른 예측 변화를 Qwen 2B는 약 59%, OLMo는 47%, Gemma는 84~85% 반영했다. Gemma의 경보 시점에서는 모델 내부 판독이 같은 가중치의 쌍선형 근사보다 정확했다. 별도 학습한 직접 계산에는 뒤졌다. 백본 셋과 두 일정을 조합한 여섯 경우에서 공통 직접 계산의 전체 평균 오차가 모두 낮았다. 모델별 재학습은 하지 않았다.
+
+[Qwen 0.8B에서 반영 비중을 보정](experience-trust-followup.md#r24312432-순서를-유지하고-반영-비중을-보정한-결과)하면 원래 내부 방식보다 두 일정의 전체 오차가 0.000047, 0.000025 줄었다. 같은 보정을 적용한 직접 계산과 차이는 불확실했다. 모두 기존 개발 이력 384개를 사용한 결과다.
+
+원점수 생성은 R2297·R2300과 같은 모델 경로 및 연구 환경에서 다음과 같이 실행한다. 실행 시간이 원본에 들어가므로 다시 생성한 파일은 별도 디렉터리에 둔다. 저장 원본으로 채점할 때는 아래의 `check_result` 명령과 공개 해시를 사용한다. 0.8B 훈련 점수와 보정 함수 재생성은 해당 출력이 없는 별도 복제본에서 한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+work=$(mktemp -d)
+s=research/evaluations/rtm_carry_online_current_trust
+python "${s}_port.py" "$QWEN_2B" 2B "$work/2b.npz"
+python "${s}_port.py" "$OLMO_1" olmo-1b "$work/olmo.npz"
+python "${s}_port.py" "$GEMMA_E2B" gemma-e2b "$work/gemma.npz"
+python "${s}_train.py" "$QWEN_08"
+python "${s}_isotonic.py" 427de9a177e187381175414ab8662404334c1503d399789d5ee5204220be8dad
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -985,6 +1004,10 @@ python research/evaluations/rtm_carry_online_current_rank_sweep_checks.py
 check_result online_current_rank_sweep 2411-sweep
 python research/evaluations/rtm_carry_online_current_trust_checks.py
 check_result online_current_trust_score 2418-trust 5d43451a5057dcb6f8a720e02ff8d71f7bf83142f9f99b37c948eef98f375687
+python research/evaluations/rtm_carry_online_current_trust_port_checks.py
+check_result online_current_trust_port_score 2425-transfer f0dff9736c5e642f350bc9f1364e72ddfc5a6df1db53e5ac374ebef050e904f1 a3a3cc92c8d699040bcadecbbc93849b5a04c3c78acf286bf50fcaed92ffadb8 9e562b7fed552a5e8dd41c76c4a58a2583d09c6db59aa07ebf52047c36ade25c
+python research/evaluations/rtm_carry_online_current_trust_isotonic_checks.py
+check_result online_current_trust_isotonic_score 2432-isotonic 692091a2cc1317ddd2620117a44a38125c0d9ceba085cbe577e1920a129700c6
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
