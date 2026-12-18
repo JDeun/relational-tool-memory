@@ -1046,6 +1046,12 @@ R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았
 
 확인한 과거 기록 때보다 지금의 복구 추정치가 높아지면 그 차이만큼 확인의 영향을 줄였다. 정작 바꾸려던 고장 복구 구간에서 미확인 대비 손해가 352.376에서 373.632로 늘었다. 단위는 Brier 차이의 백만 배다. 이전 다섯 시험과 새 시험 각각에서 네 조건의 전체 오차도 모두 커져 이 규칙을 채택하지 않았다.
 
+## 원본과 일치하는 경로만 별도로 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/27bb473e) · [교차 학습한 계수와 결과](../research/results/rtm-autoresearch-2938-agreement-fit.json)
+
+기존 다섯 시험에서 한 시험씩 제외하고, 기록이 맞아도 후속 증거에 따라 확인 결과의 영향을 다시 학습했다. 내부 RTM에서 이를 끈 경우보다 전체 평균 오차가 감소한 곳은 네 조건 중 한 곳이고 복귀에서는 두 곳이었다. 고장 중 손해도 남아 미채택했다. [학습 방법과 대조별 차이](experience-trust-followup.md#r29312938-원본과-일치한-경험에-대한-별도-판독-학습-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1580,6 +1586,8 @@ python research/evaluations/rtm_carry_online_current_confirmed_limits_checks.py
 check_result online_current_confirmed_limits 2924-limits e91faf4ffeb42eff6d2cc17b240b2d16f35251e287d5e336f44f1485832d12ef 4ac88bf10e41ba5858058adb15d8ddfc75ae17f0e8c6c0b5198a32495544fecc
 python research/evaluations/rtm_carry_online_current_confirmed_agreement_checks.py
 check_result online_current_confirmed_agreement 2930-agreement ff5496bf01ce4fa214b543f1846657fd55a1a3776e5af45f8572cfa32129ff7e 4ea7b4bc8ceab7684145c374d92ce5f7df78560c50b24ec80d870f48fb4176cc
+python research/evaluations/rtm_carry_online_current_pool_response_agreement_fit_checks.py
+check_result online_current_pool_response_agreement_fit 2938-agreement-fit 7391c09c4ef72a20b892323363c2ae4a776ccc997812bb5f248ee78010482283
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
