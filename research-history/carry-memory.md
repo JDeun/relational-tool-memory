@@ -1482,6 +1482,10 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 [Qwen3.5-0.8B의 R3524](../research/results/rtm-autoresearch-3524-rewrite-score.json)에서 도구 변경·검사 고장·복귀 확률만 최신 값으로 바꿨다. 요청 때의 값을 유지하는 방법보다 나아진 조건은 세 시험에서 각각 4/4, 2/4, 0/4였다. 같은 관측으로 직접 학습한 방법보다 앞선 시험은 하나였고, 그 시험에서는 추가 확인 결과를 일괄 80% 반영하는 쪽이 더 나았다. 이 갱신은 채택하지 않았다. 세 시험을 다시 사용했으므로 새 독립 증거로 세지 않는다.
 
+## 정정된 정보로 무엇을 바꿔야 할까
+
+[원인 판단과 원인별 예측을 분리한 R3552](../research/results/rtm-autoresearch-3552-factor-score.json)에서 원인의 확률을 유지하고 원인별 예측만 바꿨다. R3456에서는 전부 바꾸는 것보다 네 조건 모두에서 나았고, 이전 두 시험의 여덟 조건에서는 모두 나빴다. [R3560](../research/results/rtm-autoresearch-3560-selective.json)에서 기존 내부 신뢰도를 원인 확률에만 적용하면 기존 내부보다 4/12, 원인별 예측에만 적용하면 5/12에서 개선됐다. 두 방법 모두 채택하지 않았다. 관측 필터를 분해하는 계산은 모델 밖에서 수행했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2217,6 +2221,9 @@ check_result online_budget_attenuation 3504-attenuation
 check_result online_budget_alignment 3512-alignment
 python research/evaluations/rtm_carry_online_budget_rewrite_checks.py
 check_result online_budget_rewrite_score 3524-rewrite-score
+python research/evaluations/rtm_carry_online_budget_factor_checks.py
+check_result online_budget_factor_score 3552-factor-score
+check_result online_budget_selective 3560-selective
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

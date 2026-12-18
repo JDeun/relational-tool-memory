@@ -59,7 +59,21 @@ def cross_predictions(r):
         and cross.min() >= 0
         and cross.max() <= 1 + 1e-12
     )
-    return cross
+    # R3270 stores no pre-reply forecasts, while R3449 retains the full history.
+    num, lock = factor.alignment.SOURCES[r]
+    data = factor.ROOT / f"rtm-autoresearch-{num}-pool-inputs.npz"
+    assert factor.seal.sha(data) == lock
+    with np.load(data) as d:
+        before = np.arange(64) < d["steps"][:, 5, None, None] + 2
+    if r == 0:
+        one = factor.panel.inputs()[-1]
+    else:
+        src = (factor.seal.previous.frozen.PATH, factor.seal.frozen.PATH)[r - 1]
+        assert factor.seal.sha(src) == factor.LOCKS[r]
+        with np.load(src) as f:
+            one = f["one"]
+    assert not np.where(before, cross - one, 0).any()
+    return np.where(before, 0.0, cross) if r < 2 else cross
 
 
 def report():
