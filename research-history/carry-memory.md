@@ -1389,6 +1389,12 @@ Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었
 
 R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에서 최선의 이득은 16.910이었다. 기록 정정 여부와 다음 관측 전후로 나눠 194,481개 배율 조합을 비교하면 38.929였다. 직접 전부 반영의 비율을 같은 방식으로 나누면 38.834였다. 세 방식 모두 격자에서 두 요구를 함께 만족하지 못했다. 평가 정답을 이용한 진단이어서 실제로 사용할 배율을 결정하는 실험은 아니다.
 
+## 네 집단의 비율을 더 세밀하게 고르면 달라질까
+
+[연속 범위 검증 R3352](../research/results/rtm-autoresearch-3352-certificate.json)에서 앞선 격자 사이의 값까지 검사했다. R3312와 R3336의 두 내부 후보, 전부 반영 대조에서 네 집단별로 기존 신뢰도를 0~100% 사이로 줄이는 방법은 두 요구를 함께 만족할 수 없었다. 가장 강한 직접 학습만큼 평균 오차를 낮추면서 20% 반영만큼 손해 구간 수를 줄이는 것이 두 요구다.
+
+이 결과는 저장한 두 시험의 계수와 정해진 네 집단에 한정된다. 기록마다 다른 단서를 추가하거나 새로운 가중치를 학습할 가능성은 열려 있다. [분할 근거와 검산](experience-trust-followup.md#r3352-네-배율의-연속-범위-검증-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2071,6 +2077,8 @@ python research/evaluations/rtm_carry_online_budget_order_checks.py
 # cmp "$work/3333-interval.npz" research/results/rtm-autoresearch-3333-interval.npz
 check_result online_budget_interval_score 3336-interval-score
 check_result online_budget_frontier 3344-frontier
+check_result online_budget_certificate 3352-certificate
+python research/evaluations/rtm_carry_online_budget_certificate_checks.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
