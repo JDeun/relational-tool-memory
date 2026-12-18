@@ -1470,6 +1470,10 @@ R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에�
 
 두 일정 평균에서 한 이력을 제외할 때 변하는 차이는 +18.530이었다. 이 가운데 +18.418은 이력 자체에서 발생했다. 단위는 Brier 감소량의 10⁶배다. 정답으로 고른 한 사례여서 고장 중에는 항상 덜 믿어야 한다고 결론낼 수 없다.
 
+## 고장 확률에 비례해서 덜 믿으면 나아질까
+
+[여섯째 관측 시점의 고장 추정치로 반영률을 낮춘 R3504](../research/results/rtm-autoresearch-3504-attenuation.json)는 R3456의 네 조건에서 모두 평균 오차를 낮췄다. 하지만 앞선 두 시험의 여덟 조건에서는 모두 오차가 커졌다. R3456에서도 이력 77을 가상으로 제외하면 기존 내부 방식보다 오차가 컸다. 이 규칙은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2201,6 +2205,7 @@ check_result online_budget_centroid_score 3472-centroid-score
 check_result online_budget_split 3480-reliance-split
 check_result online_budget_deletion 3488-deletion
 check_result online_budget_impact 3496-impact
+check_result online_budget_attenuation 3504-attenuation
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
