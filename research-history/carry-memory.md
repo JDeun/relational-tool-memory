@@ -394,6 +394,14 @@ python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384a
 
 별도 복제본의 빈 출력 경로에서 R2192 생성 후 `python research/evaluations/rtm_carry_online_current_postcheck_fit.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`으로 학습한다. 아래 채점은 보관된 가중치와 예측을 사용한다.
 
+## 확인의 강도를 한 값으로 정할 수 있을까
+
+[같은 가중치로 2B에서 다시 판독](experience-trust-followup.md#r2197-같은-내부-가중치의-크기-전이-결과)하면 모든 입력에서 일치 확인의 효과가 약해졌다. 0.8B에서 관찰한 강화와 반대 방향이었다. 두 크기 모두 같은 모델에서 관계 쓰기를 제거한 대조를 확실하게 넘지 못했다.
+
+[단일 계수의 범위를 전부 검사](experience-trust-followup.md#r22002201-단일-계수로-두-구간을-모두-개선할-수-있는가)하자 기존 확인 효과를 그대로 유지할 때보다 전체 평균과 규칙 복귀 평균을 동시에 개선할 값이 없었다. 개발 표본에서 두 목표는 서로 다른 조절을 요구했다.
+
+별도 경로에 2B 판독을 생성하려면 R2192와 R2193을 두고 `python research/evaluations/rtm_carry_online_current_postcheck_large.py "$QWEN_2B" "$work/r2196-new.npz"`를 실행한다. 판독 파일에는 측정 시간도 담긴다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -696,6 +704,9 @@ python research/evaluations/rtm_carry_online_current_evidence.py
 check_result online_current_evidence_score 2191-evidence 58c0f0c63feef98071ce3da41706cfda21a4965a020d0ed8dd3e8ff7bc6821c5
 python research/evaluations/rtm_carry_online_current_postcheck.py
 check_result online_current_postcheck_score 2195-postcheck 10b190dabaefcc40bff03d4e3ac15529456e7c0be9cc3abd2ee65b5cf0ea0804
+check_result online_current_postcheck_large_score 2197-transfer 3aad58251aebd0179b83ec8252e0919ffc55637f35d598b26f0cd5e03031d081
+python research/evaluations/rtm_carry_online_current_scalar.py
+check_result online_current_scalar_score 2201-scalar 3f2f8c47c3feef10948a72163c59d1d0c16f2e36e1105fa46c92dfb19e3a442d
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
