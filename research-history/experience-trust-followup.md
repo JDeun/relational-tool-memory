@@ -10203,3 +10203,9 @@ R2013은 원래 혼합과 반반 혼합에서 이 후보의 비중을 정답을 
 ### R2012 확률을 조정할 위치 선택과 입력 공개
 
 [입력 생성](../research/evaluations/rtm_carry_delivery_reliability.py) · [저장된 후보](../research/results/rtm-autoresearch-2012-reliability.npz) · [검사](../research/evaluations/rtm_carry_delivery_reliability_checks.py) · [상한 계산](../research/evaluations/rtm_carry_delivery_reliability_bound.py). R2008의 개발 입력을 다시 계산했다. 훈련의 경로별 요청 25,462곳, 개발의 경로별 요청 69,211곳에 조정할 후보가 있었다. 현재 관계 입력의 변경량과 부호를 두 조건부 예측 차이와 현재 오류 확률로 대체했다. 동률, 빈 후보, 로그 오즈 조정 방향, 참값을 알려 준 경우와 단일 배율의 닫힌 해를 검사했다. SHA-256 `ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f`이 두 번 생성한 결과에서 같았다.
+
+### R2003 주 후보의 여섯 판독과 공동 예측 공개
+
+[주 후보와 대조](../research/results/rtm-autoresearch-2003-replay_soft.npz) · [시간](../research/results/rtm-autoresearch-2003-replay_soft.json) · [공동 고정 목록](../research/results/rtm-autoresearch-2003-replay-commitment.json). 주 후보와 대조 파일의 SHA-256은 `ecd71d0ac718b8fcba47d4a9a288fd6a07b34d16a909b363804cc7d918932bc1`이다. 내부 상호작용 검산 차이는 2.47×10⁻¹⁰ 미만, 제거·복원 검사 차이는 0이었다. 여섯 일반 입력에서 로짓이 같았다. 가중치 적용 전 유지와 다른 횟수는 내부 1,163, 직접 내적 20,334, 혼합 미분 2,987, 회전 2,418, 순열 31, 직접 신경망 906이었다.
+
+총 24개 판독과 유지 대조에서 확률과 선택 위치를 두 번 복원했다. 공동 고정 파일의 SHA-256은 `fc0020f2a24f146854684d054226807470e4e15a30fc051962e8145a8e5bd7e5`, 예측과 위치 해시는 `f3e819eb0873a8df826a251101f5499b8e3e59a7ae9676bb23ca2a81128f966e`다. 원격에서 이 커밋을 확인한 뒤 R2004·2005·2007을 계산한다.
