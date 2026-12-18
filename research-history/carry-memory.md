@@ -920,6 +920,12 @@ R2739에서 변화 시점을 옮겼을 때 확인을 무시하는 편이 나았�
 
 개발 이력에서 공통 계산을 고정하고 각 경험과 대표 입력의 차이를 학습한 Qwen3.5-0.8B는 같은 절차로 학습한 직접 결합보다 네 평균 오차가 작았다. 직접 결합과 관계 제거에 대한 동시 우위가 없고 경보 일정의 복귀 보호 기준에 미달했다.
 
+## 같은 가중치를 다섯 시험에 적용하면 내부 기억의 이득이 남을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ab06ae8e) · [전체 결과](../research/results/rtm-autoresearch-2779-verification.json)
+
+다섯 시험의 관측으로 Qwen3.5-0.8B와 대조군을 다시 계산했다. R2760의 내부 어댑터는 두 환경과 두 일정 네 조건 모두에서 관계 쓰기를 끌 때보다 전체 평균 오차가 컸다. 원래 규칙이 돌아온 뒤에는 공동 갱신보다 네 조건 모두에서 평균 오차가 작았다. 어느 쪽도 32개 동시 구간에서 통계적으로 입증되지 않았다. 같은 절차로 학습한 직접 결합에 비해서는 전체 3/4, 복귀 1/4에서 내부 평균 오차가 작았다. 기존 자료를 이용한 사후 진단이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1408,6 +1414,8 @@ check_result online_current_boundary_average 2755-average
 python research/evaluations/rtm_carry_online_current_pool_reference_checks.py
 check_result online_current_pool_reference_score 2764-reference af51e394d2396ff14f7a8abf6abe0e399775e69590d6d4f8c30d2d35751df400
 check_result online_current_verification_cohorts 2769-verification
+python research/evaluations/rtm_carry_online_current_verification_checks.py
+check_result online_current_verification_score 2779-verification 88a2fa5189b3a637026a145ca38736a4a47e76c4dcd7bf8ecd95804d62894b66
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
