@@ -10178,3 +10178,7 @@ R2008의 갱신 확률 z로 고른 위치를 고정한다. 오류를 확정하�
 ### R2003 반대 가설과 실제 정답 학습의 여섯 판독
 
 [점수·행동·가중치](../research/results/rtm-autoresearch-2003-replay_y.npz) · [시간](../research/results/rtm-autoresearch-2003-replay_y.json). 파일의 SHA-256은 `d99b86dc36ec586898718679c88e2b22fb0dbcbbab47112b7f945467eb0a676d`다. 저장한 점수를 읽어 유지와 다른 비가중 선택이 내부 1,057, 직접 내적 25,600, 혼합 미분 915, 회전 8,783, 순열 299, 직접 신경망 0개임을 확인했다. 선택 위치와 복원된 예측을 검산했다. 상호작용 오차는 2.05×10⁻¹⁰ 미만, 제거·복원 오차는 0이었다. 일반 입력 여섯 개에서 훈련 전후 로짓 차이는 0이었다. 반대 가설과 원본 예측 학습이 남았고 통합 채점은 아직 시작하지 않았다.
+
+### R2010 같은 위치에 대한 세 예측
+
+[입력과 위치](../research/evaluations/rtm_carry_delivery_conditioning.py) · [점수 고정](../research/results/rtm-autoresearch-2010-conditioning.npz) · [채점](../research/evaluations/rtm_carry_delivery_conditioning_score.py). R2008의 확률과 선택을 다시 계산했다. 선택하지 않은 요청은 세 예측이 같고 선택한 요청은 두 조건부 예측의 가중 평균이 유지 예측이 되는지 확인했다. SHA-256 `b968f69cab6486364716d9285514ea60fc17ce9b6bbf2bba4d7fe5dbab76757c`을 두 번 재현했다.
