@@ -1329,6 +1329,12 @@ R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 
 
 Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었다. 분산 감소를 직접 계산한 배정도 같은 조절로 20/20을 지켰고 전체 평균은 네 조건 모두 더 좋았다. 같은 자료에서 625개 조합을 비교해 선택한 결과라 다른 이력에서 재현되는지 확인해야 한다.
 
+## 같은 신뢰 비율을 과거 여섯 시험에 적용하면
+
+[후향 검증 R3268](../research/results/rtm-autoresearch-3268-history.json)에서 위 비율을 그대로 적용하자 Qwen 0.8B 내부 배정에서 전부 반영하는 것보다 오차가 작은 조건이 24개 중 8개였다. 한 번만 확인했을 때보다 손해를 본 구간은 120개 중 30개에서 37개로 늘었다. 항상 20%만 반영하면 손해 구간이 19개로 줄었지만 전부 반영할 때의 평균 이득 중 약 34%만 남았다.
+
+어떤 기록을 재확인할지와 그 답을 얼마나 믿을지는 따로 판단해야 한다. 이 여섯 시험에서 고정 비율을 적용한 내부 배정은 분산 감소 배정을 24개 중 13개 조건에서 앞섰다. 시험별로는 4개 조건을 모두 앞선 경우와 모두 뒤진 경우가 있었다. 고정 비율은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1980,6 +1986,7 @@ python research/evaluations/rtm_carry_online_budget_audit.py
 check_result online_budget_backbones 3254-budget-comparison
 python research/evaluations/rtm_carry_online_budget_backbones_checks.py
 check_result online_budget_reliance 3262-reliance
+check_result online_budget_history 3268-history
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
