@@ -104,6 +104,8 @@
 
 [네 번째 확인 시점에 원본 한 건만 재검증한 모의 시험](../research/results/rtm-autoresearch-1908-review.json)에서 가장 의심스러운 기록은 19.63%가 실제로 뒤집혀 있었다. 현재 예측에 영향이 큰 기록은 10.62%만 뒤집혀 있었지만 이를 확인할 때 이후를 포함한 오차가 .000184 작았다. 최신 기록을 확인하는 방식과는 우열이 불확실했다. 이 결과는 직접 계산의 개발 시험이다.
 
+[조회 위치 선택의 한계](../research/results/rtm-autoresearch-1909-review-bound.json)는 같은 네 번째 확인 시점에 한 번 고르되 미래 정답까지 알 때, 예측 영향 기준 대비 .000778이었다. 이는 실제 모형이 관측만으로 달성한 성능을 뜻하지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -226,6 +228,7 @@ check_result delivery_mixture_score 1905-delivery 8951d4b60c36c5e4ef4f82603c9c31
 check_result delivery_oracle 1906-delivery-oracle
 python research/evaluations/rtm_carry_delivery_review.py
 check_result delivery_review_score 1908-review bbe9a16306cf87f3cec133db27d439017d3475421fad7cc69fd63466462fd942
+check_result delivery_review_bound 1909-review-bound
 python research/evaluations/rtm_carry_retained_checks_trial.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
