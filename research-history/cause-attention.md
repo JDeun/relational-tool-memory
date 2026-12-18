@@ -320,6 +320,10 @@ F(경험, 관계) − F(경험, 0) − F(0, 관계) + F(0, 0)
 
 [오염 가능성에 따라 확인 위치를 정하고](../research/results/rtm-autoresearch-1830-posterior.npz), 확인한 기록이 맞으면 그 위치가 잘못됐다는 가설을 버렸다. [평가](../research/results/rtm-autoresearch-1831-posterior.json)에서 과거 일곱 기록 중 정확히 하나가 뒤집힌 경우, 갱신 전 가설 평균보다 실제 도구 오차가 줄어든 곳은 2/6이었다. 절반의 사례가 깨끗한 조건에서도 2/6이었다. 그중 깨끗한 사례만 따로 보면 0/6이었다. 모두 현재 응답의 반전 확률이 10%이고 출처가 맞는 개발 비교이며, 이 차이들의 95% 구간은 0을 포함했다.
 
+### 원래 기억을 되찾는 데 성공해도 왜 예측이 빗나갈까
+
+[조회 효과를 두 항으로 나눈 결과](../research/results/rtm-autoresearch-1832-recovery.json), 한 건 오염과 10% 반전에서 원본 대조 후 예측은 여섯 곳 모두 오염 전 모델의 예측에 가까워졌다. 그 거리의 감소량은 여섯 곳 모두 이력 단위 95% 구간이 양수였다. 실제 도구 결과와의 오차는 평균상 두 곳에서 줄고 네 곳에서 늘었다. 실제 결과에 대한 이득 구간은 모두 0을 포함했다. 오염 전 모델의 예측 자체가 틀릴 수 있으므로 복원만으로 최종 성능 개선을 판정할 수 없다.
+
 ## 재현 방법
 
 저장소 루트의 연구용 Python 환경에서 아래를 실행한다. 커밋된 예측의 채점은 모델 없이 가능하다. 결과를 다시 계산해 저장본과 비교한다.
@@ -458,6 +462,8 @@ cmp "$work/1829-check-bound.json" research/results/rtm-autoresearch-1829-check-b
 python research/evaluations/rtm_trust_analog_posterior.py
 python research/evaluations/rtm_trust_analog_posterior_score.py > "$work/1831-posterior.json"
 cmp "$work/1831-posterior.json" research/results/rtm-autoresearch-1831-posterior.json
+python research/evaluations/rtm_trust_analog_recovery.py > "$work/1832-recovery.json"
+cmp "$work/1832-recovery.json" research/results/rtm-autoresearch-1832-recovery.json
 replay_cause_result scalar 1687-scalar
 replay_cause_result certificate 1688-certificate
 ```
