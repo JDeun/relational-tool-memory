@@ -870,6 +870,10 @@ python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-respo
 
 [훈련 이력에서 반영 비중을 학습](experience-trust-followup.md#r26812688-추정한-변화와-고장-확률에-따라-전파-범위를-조절한-결과)하자 이전에 충돌할 때마다 썼던 내부 조정을 전체 요청의 1.81%와 1.34%에서만 사용했다. 두 일정에서 공동 갱신보다 규칙 복귀 오차가 소폭 작고 전체 오차는 컸다. 관계 제거와의 차이는 불확실했고, 경보로 확인하면 복귀 구간에서 추가 확인을 무시할 때보다 손해가 남았다.
 
+## 네 모델의 차이는 판독과 외부 비중 중 어디서 생겼을까
+
+[기존 네 모델 시험에서 반영 비중을 맞춰 다시 비교](experience-trust-followup.md#r26892693-반영-비중과-내부-판독을-나눠서-비교한-결과)했다. 네 모델 모두 이전 내부 방식보다 전체 오차가 줄었지만 공동 갱신보다 전체와 복귀 오차가 컸다. 직접 결합에 같은 비중을 적용하면 전체의 평균 이득은 모델에 따라 부호가 달랐다. 40개 동시 구간은 모두 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1336,6 +1340,8 @@ check_result online_current_pool_conflict 2680-conflict 2dea84aa911a7ff7305ccffb
 python research/evaluations/rtm_carry_online_current_pool_isotonic_checks.py
 check_result online_current_pool_isotonic_fit 2685-isotonic 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
 check_result online_current_pool_isotonic_score 2688-isotonic a945f1e37fd2a22fa58f4310332d230d6eabc3a2991473abcbf820149f0af878
+python research/evaluations/rtm_carry_online_current_spread_strength_checks.py
+check_result online_current_spread_strength 2693-strength a945f1e37fd2a22fa58f4310332d230d6eabc3a2991473abcbf820149f0af878
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
