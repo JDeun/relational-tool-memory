@@ -749,6 +749,25 @@ python "${s}_transfer.py" "$GEMMA_E2B" gemma-e2b "$r-2546-response-gemma.npz" "$
 python "${s}_frozen.py" $(shasum -a 256 "$r-2543-response-08.npz" "$r-2544-response-2b.npz" "$r-2545-response-olmo.npz" "$r-2546-response-gemma.npz" | cut -c1-64)
 ```
 
+## 새 관측을 받을 때 관계를 다시 읽으면 좋을까
+
+[훈련 이력을 바꿔 가며 여덟 번 계산](experience-trust-followup.md#r25552560-여덟-번의-방향-일치-검사-결과)하고 모두 같은 방향일 때만 조정했다. 경보 일정에서 전체 평균 오차가 줄었지만 원래 규칙으로 돌아온 뒤에는 두 일정 모두 이전 방식보다 오차가 커졌다.
+
+[확인한 경험을 유지하면서 관계를 갱신](experience-trust-followup.md#r25612568-같은-경험에-새-관계를-쓴-결과)하면 두 일정 모두 복귀 평균 오차는 줄고 전체 평균 오차는 늘었다. 도구 확인은 한 번으로 같았지만 내부 판독은 4.4~5.5배로 늘었다. 두 개발 실험 각각 48개 비교에서 양수인 동시 하한이 없어 채택하지 않았다.
+
+아래 재현 목록은 저장된 판독을 사용한다. 비중의 처리 시간과 모델 원본 판독을 다시 측정하려면 연구용 Python 환경을 쓰고 R2564 출력 파일이 없는 별도 복제본에서 실행한다. 측정 시간이 바뀌므로 전체 파일 해시 대신 점수와 입력 배열을 비교한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_pool
+python "${s}_stability_time.py" 946486b03712e34bf98ef4909c938ee82c1516782fd3c3ccd12bdead7921084f
+python "${s}_refresh.py" "$QWEN_08"
+hash=$(shasum -a 256 research/results/rtm-autoresearch-2564-refresh.npz | cut -c1-64)
+python "${s}_refresh_score.py" "$hash"
+```
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1163,6 +1182,11 @@ check_result online_current_pool_trial 2550-pool
 python research/evaluations/rtm_carry_online_current_pool_audit.py
 python research/evaluations/rtm_carry_online_current_pool_shrink_checks.py
 check_result online_current_pool_shrink 2554-shrink
+python research/evaluations/rtm_carry_online_current_pool_stability_checks.py
+check_result online_current_pool_stability 2557-stability
+check_result online_current_pool_stability_score 2560-stability 946486b03712e34bf98ef4909c938ee82c1516782fd3c3ccd12bdead7921084f
+python research/evaluations/rtm_carry_online_current_pool_refresh_checks.py
+check_result online_current_pool_refresh_score 2568-refresh 73a27ddd2f7d2d00edc2ab6f084914379a015cbcd6b2fd1586771c878cdcb477
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
