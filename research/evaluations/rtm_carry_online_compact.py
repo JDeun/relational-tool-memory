@@ -26,7 +26,9 @@ def update(old, temp, alt, sensor, normal, positive, altpos):
     return old_obs * tmp_coef, tmp_obs * old_coef, hit
 
 
-def compact(args, slots, received, verified=None, *, forget=False):
+def compact(
+    args, slots, received, verified=None, *, forget=False, buckets=1, assign=None
+):
     first, rule, rows, steps, hazards = args
     checks = dict(zip(steps, range(len(steps)), strict=True))
     if (
@@ -41,8 +43,8 @@ def compact(args, slots, received, verified=None, *, forget=False):
         raise ValueError("invalid observations")
     wait = exact.START[:, None] * first
     fixed = np.zeros_like(wait)
-    # Channel, type (change or fault), phase, rule.
-    old = np.zeros((5, 2, 4, len(first)))
+    # Channel, type (change or fault), flattened (phase, onset bucket), rule.
+    old = np.zeros((5, 2, 4 * buckets, len(first)))
     temp = np.zeros_like(old)
     state_bytes = sum(v.nbytes for v in (wait, fixed, old, temp))
     out = []
@@ -77,14 +79,18 @@ def compact(args, slots, received, verified=None, *, forget=False):
             break
         for v in (wait, fixed, old, temp):
             v /= total
-        recovered = 0.25 * old[:, :, -1].sum(1)
+        recovered = 0.25 * old[:, :, -buckets:].sum((1, 2))
         prior = recovered.sum(-1, keepdims=True) * rule
         fixed += prior if forget else recovered
         for x in (old, temp):
-            x[:, :, 1:] = 0.75 * x[:, :, 1:] + 0.25 * x[:, :, :-1]
-            x[:, :, 0] *= 0.75
+            x[:, :, buckets:] = 0.75 * x[:, :, buckets:] + 0.25 * x[:, :, :-buckets]
+            x[:, :, :buckets] *= 0.75
+        # The hazard after row t starts an episode on row t+1.
+        index = 0 if assign is None else assign(t + 1)
+        if not 0 <= index < buckets:
+            raise ValueError("invalid onset bucket")
         arriving = hazards[t, :, None] * wait[:, None]
-        old[:, :, 0] += arriving
-        temp[:, :, 0] += arriving.sum(-1, keepdims=True) * rule
+        old[:, :, index] += arriving
+        temp[:, :, index] += arriving.sum(-1, keepdims=True) * rule
         wait *= 1 - hazards[t].sum()
     return np.array(out).T, state_bytes

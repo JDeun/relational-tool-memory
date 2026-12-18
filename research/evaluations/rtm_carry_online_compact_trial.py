@@ -35,7 +35,7 @@ def compare(p, truth):
     return results
 
 
-def run():
+def collect(variants_spec):
     assert tree.sha(audit.PATH) == LOCK and tree.sha(tree.PATH) == audit.mix.LOCK
     with np.load(audit.PATH) as f:
         np.testing.assert_array_equal(f["groups"], audit.GROUPS)
@@ -71,9 +71,9 @@ def run():
             group = []
             for case in cases:
                 variants = []
-                for forget in (False, True):
+                for options in variants_spec:
                     start = perf_counter()
-                    p, n = compact(*case, forget=forget)
+                    p, n = compact(*case, **options)
                     times[k].append(perf_counter() - start)
                     sizes.add(n)
                     variants.append(p)
@@ -82,7 +82,11 @@ def run():
         if g == audit.GROUPS[-1]:
             break
     assert len(sizes) == 1
-    n = sizes.pop()
+    return outputs, baseline, sizes.pop(), budget, times
+
+
+def run():
+    outputs, baseline, n, budget, times = collect(({}, {"forget": True}))
     doc = {
         "run": 2081,
         "source": LOCK,
