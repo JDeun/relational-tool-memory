@@ -715,6 +715,10 @@ export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python research/evaluations/rtm_carry_online_current_trust_centers.py "$QWEN_08"
 ```
 
+## 공통 점수와 개별 점수를 섞는 것만으로 충분할까
+
+[복귀 가능성을 열 구간으로 나누어 최적화](experience-trust-followup.md#r25132518-복귀-가능성을-열-구간으로-나눈-비중의-상한)했다. 정답을 알고 구간별 비중을 자유롭게 정하더라도 경보 일정의 규칙 복귀 구간에서 확인 미반영보다 평균 오차가 최소 약 0.00004216 컸다. 이 계산은 현재 개발 표본과 동결한 두 점수를 섞는 범위에만 적용된다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -1117,6 +1121,8 @@ python research/evaluations/rtm_carry_online_current_trust_crossfit_checks.py
 check_result online_current_trust_crossfit 2505-crossfit
 python research/evaluations/rtm_carry_online_current_trust_recovery_gate_checks.py
 check_result online_current_trust_recovery_gate 2512-gate d95a31286e87425bb370367daea9e6de79e2c3eac8add25e45b06d8278942960
+python research/evaluations/rtm_carry_online_current_trust_monotone_checks.py
+check_result online_current_trust_monotone 2518-monotone
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
