@@ -2580,6 +2580,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [네 묶음에서 보호 구간 손해를 먼저 비교](experience-trust-followup.md#r5381-공통-예측과-원인-순서의-반영률을-함께-학습한-결과)하니 모두 손해가 없어 평균 오차가 정규화 강도를 결정했다. 내부 보정은 정규화를 사용하지 않았다.
 
+## 과거 자료에서 학습한 두 비율의 전이
+
+[같은 PyTorch 모듈을 두 백본에 적용](experience-trust-followup.md#r5382-두-기간의-비율을-과거-이력에서-학습해-적용한-결과)하니 이전 내부 단독보다 16개 조건에서 오차가 작았지만 이전 혼합과 두 번째 직접 보정에는 전체 평균으로 뒤졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3709,6 +3713,7 @@ check_result online_budget_stream_ceiling 5378-stream-ceiling
 check_result online_budget_stream_shared 5379-stream-shared
 check_result online_budget_stream_archive 5380-stream-archive
 check_result online_budget_stream_regularized 5381-stream-regularized
+check_result online_budget_stream_transfer 5382-stream-transfer
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
