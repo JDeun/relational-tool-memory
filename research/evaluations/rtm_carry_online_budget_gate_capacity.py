@@ -25,13 +25,13 @@ def project(x):
 
 
 def margin(b, c, target, x):
-    v = x.reshape(12, -1)
+    v = x.reshape(b.shape[1], -1)
     grad = b - (c @ v[..., None]).squeeze(-1)
     return (grad * v).sum((1, 2)) - target
 
 
 def tangent(b, c, target, x):
-    v = x.reshape(12, -1)
+    v = x.reshape(b.shape[1], -1)
     g = (c @ v[..., None]).squeeze(-1)
     slope = b - 2 * g
     intercept = (v * g).sum((1, 2)) - target
@@ -75,7 +75,7 @@ def solve(b, c, target, *, iterations=64):
     b = b * SCALE
     target = target * SCALE
     n = int(np.prod(b.shape[1:]))
-    assert n in (300, 600)
+    assert n in (300, 540, 600)
     eig = float(np.linalg.eigvalsh(c).min())
     assert eig >= -1e-7
     # Any two points in each action simplex are at squared distance <=2.

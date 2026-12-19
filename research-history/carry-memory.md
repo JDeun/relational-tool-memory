@@ -2016,6 +2016,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R4920에서 두 좌표를 조합한 검사](../research/results/rtm-autoresearch-5154-gate-jointsign.json)에서 내부 세 후보는 여전히 불가능했다. Qwen R4476의 직접 계산과 독립 행렬에서는 부호를 조합하면 정답을 미리 아는 조건에서 해가 있었다. [재검산한 상한과 적용 범위](experience-trust-followup.md#r5153과-r5154-두-신호의-조합을-읽은-결과)
 
+## 약한 관계 신호를 구분하면 실제로 학습할 수 있을까
+
+[두 좌표의 강도를 세 단계로 나눈 검사](../research/results/rtm-autoresearch-5155-gate-ternary.json)에서 R4920의 내부와 직접, 독립 행렬에는 이론상 해가 있었고 관계를 끈 경우에는 없었다. [실제 학습](../research/results/rtm-autoresearch-5156-gate-ternaryfit.json)에서는 Gemma R4388과 Qwen R4476이 12개 중 여덟 조건에서 이전 구조보다 좋아졌다. 약화 F의 평균 이득을 앞선 후보는 없었다. [경계와 비교 결과](experience-trust-followup.md#r5155와-r5156-약한-두-좌표를-구분해-학습한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2990,6 +2994,8 @@ check_result online_budget_gate_witness 5151-gate-witness
 check_result online_budget_gate_agreement 5152-gate-agreement
 check_result online_budget_gate_extended 5153-gate-extended
 check_result online_budget_gate_jointsign 5154-gate-jointsign
+check_result online_budget_gate_ternary 5155-gate-ternary
+check_result online_budget_gate_ternaryfit 5156-gate-ternaryfit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
