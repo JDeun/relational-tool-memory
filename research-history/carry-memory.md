@@ -2312,6 +2312,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5297의 방향 일치 시험](experience-trust-followup.md#r5297-두-판정이-같은-방향을-지지할-때만-정정한-결과)에서 R4388 내부와 R4476 직접 조합은 하락 직후 두 묶음에서 연결 정확도가 0.222%p 개선됐다. 1% 유지에서 두 직접 판정보다 좋은 결과는 통상 환경에만 남았다.
 
+## 혼합 판정은 무엇을 더 잘했을까
+
+[R5298의 기여 분석](experience-trust-followup.md#r5298-현재의-배정과-주입-오류를-적분해-이득을-나눈-결과)에서 통상 환경의 오류율 1% 유지 이득은 정상 기억을 덜 바꾼 덕분이었다. 이동 환경에서는 이득이 없고 두 환경에서 오류 복구 기여가 줄었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3360,6 +3364,7 @@ check_result online_budget_agreement_blend 5294-agreement-transfer
 check_result online_budget_agreement_bound 5295-agreement-bound
 check_result online_budget_margin_frontier 5296-margin-frontier
 check_result online_budget_repair_consensus 5297-repair-consensus
+check_result online_budget_repair_attribution 5298-repair-attribution
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
