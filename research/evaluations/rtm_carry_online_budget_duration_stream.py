@@ -14,14 +14,19 @@ f, prior = direct.f, direct.prior
 REPEATS = 128
 
 
-def sequences(x, seed):
-    assert x.shape == (2, 8, 32, 9) and np.isfinite(x).all()
+def paths(seed):
     rng = np.random.default_rng(seed)
     w = direct.matching.W
     assert w.shape == (9,) and (w > 0).all() and abs(w.sum() - 1) < 1e-14
     draw = rng.choice(9, (8, REPEATS, 32), p=w)
     order = rng.random(draw.shape).argsort(axis=-1)
     draw = np.take_along_axis(draw, order, axis=-1)
+    return order, draw
+
+
+def sequences(x, seed):
+    assert x.shape == (2, 8, 32, 9) and np.isfinite(x).all()
+    order, draw = paths(seed)
     r = x[:, np.arange(8)[:, None, None], order, draw]
     assert r.shape == (2, 8, REPEATS, 32)
     return r

@@ -2480,6 +2480,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [예측 성적을 반영한 가중 평균](experience-trust-followup.md#r5350-과거-예측-성적으로-기억-방식을-조절한-결과)은 약화 누적에 비해 이동 환경에서 개선됐으나 통상 환경에서는 뒤졌다. 이동 환경에서 초기화보다 우수한지는 확인하지 못했다.
 
+## 과거 이력의 도움은 도구 성공 예측에도 이어질까
+
+[추가 확인을 쌍마다 한 번 배정한 결과](experience-trust-followup.md#r5351-이전-이력을-참고해-도구-성공을-예측한-결과) 과거 성적에 따라 기억 방식을 조절하면 통상 환경에서 초기화보다 평균 오차가 줄었다. 이동 환경에서는 늘었고 두 환경 모두 초기화 대비 동시 구간이 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3577,6 +3581,7 @@ check_result online_budget_factored_fit 5347-factored-fit
 check_result online_budget_factored_score 5348-factored-score
 check_result online_budget_duration_stream 5349-duration-stream
 check_result online_budget_duration_hedge 5350-duration-hedge
+check_result online_budget_stream_outcomes 5351-stream-outcomes
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
