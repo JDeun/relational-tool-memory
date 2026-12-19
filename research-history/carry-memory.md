@@ -2488,6 +2488,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 모델의 선택 실험](experience-trust-followup.md#r5352-완료된-이력으로-내부-보정을-선택한-결과)에서 항상 R5348을 쓸 때보다 첫 확인에 뒤진 구간이 각각 12개에서 4개로 줄었다. 관계 보정을 제거해도 4개였다. 이동 환경 평균은 항상 R5348을 쓰는 편이 더 좋았다.
 
+## 같은 도구의 경험을 써야 보정 시점을 잘 고를까
+
+[시점과 총횟수를 맞춘 교환](experience-trust-followup.md#r5353-도구-사이에서-보정-결정을-교환한-결과)에서 같은 도구의 기록이 통상 환경 8조건에서 유리했지만 이동 환경 8조건에서는 불리했다. 관계 보정을 제거했을 때보다 같은 도구 기록의 상대 효과는 16조건 모두에서 더 좋았다. 네 반복의 방향은 일정하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3587,6 +3591,7 @@ check_result online_budget_duration_stream 5349-duration-stream
 check_result online_budget_duration_hedge 5350-duration-hedge
 check_result online_budget_stream_outcomes 5351-stream-outcomes
 check_result online_budget_stream_gate 5352-stream-gate
+check_result online_budget_stream_exchange 5353-stream-exchange
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

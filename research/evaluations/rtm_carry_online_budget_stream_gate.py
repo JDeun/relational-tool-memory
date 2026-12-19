@@ -42,7 +42,7 @@ def compress(h, b, w, p):
     )
 
 
-def routes(i, t, doc):
+def routing_inputs(i, t, doc):
     order, b = pairs.stream.paths((5336 + i) * 100 + 1)
     h = order + 32 * np.arange(8)[:, None, None]
     with np.load(direct.evidence.path(5336 + i)) as z:
@@ -51,7 +51,11 @@ def routes(i, t, doc):
     np.testing.assert_array_equal(p[..., ::2], p[..., 1::2])
     np.testing.assert_allclose(p[..., 0], 0.5, rtol=0, atol=1e-14)
     w = pairs.allocation(doc["error"][t, h, b])
-    result = compress(h, b, w, p)
+    return h, b, w, p
+
+
+def routes(i, t, doc):
+    result = compress(*routing_inputs(i, t, doc))
     np.testing.assert_array_equal(result[0].reshape(8, -1).sum(-1), 16.0)
     assert (result[1:] <= result[0]).all()
     return result
@@ -72,6 +76,8 @@ def weighted(gain, weights):
 
 
 class Study(model.Study):
+    route = staticmethod(routes)
+
     def __init__(self, models, gates, src, layers):
         super().__init__(models, gates, src, layers)
         self.docs = src[1]
@@ -79,7 +85,7 @@ class Study(model.Study):
 
     def __call__(self, i, name, j, seed, obs, one, y, raw, test, tables, cuts):
         if self.key != (i, name):
-            self.weights = routes(i, f.SCHEDULES.index(name), self.docs[i])
+            self.weights = self.route(i, f.SCHEDULES.index(name), self.docs[i])
         pred = self.forecasts(i, name, obs, raw)
         h, b, q = obs[0]
         actual = y[h, q]
@@ -158,7 +164,7 @@ def check(study, old):
 
 
 @torch.no_grad()
-def report(path=f.ROOT / "rtm-autoresearch-5351-stream-outcomes.json"):
+def run_study(study_type, path):
     assert f.pred.sha(path) == LOCK
     params = f.ROOT / "rtm-autoresearch-5347-factored-fit.json"
     assert f.pred.sha(params) == model.LOCK
@@ -171,7 +177,9 @@ def report(path=f.ROOT / "rtm-autoresearch-5351-stream-outcomes.json"):
         learned["train"] == ref["train"] == previous["train"]
         and src[-1] == previous["test"]
     )
-    study = Study(model.internal.restore(previous), gates, src, model.restore(learned))
+    study = study_type(
+        model.internal.restore(previous), gates, src, model.restore(learned)
+    )
     replay = prior.Study(gates, observer=study.reader)
     prior.partial.report(observer=replay, source=src)
     old = json.loads(path.read_text())
@@ -180,6 +188,11 @@ def report(path=f.ROOT / "rtm-autoresearch-5351-stream-outcomes.json"):
         and study.reader.hashes == old["hashes"]
         and old["test"] == src[-1]
     )
+    return study, ref, src[-1], old
+
+
+def report(path=f.ROOT / "rtm-autoresearch-5351-stream-outcomes.json"):
+    study, ref, test, old = run_study(Study, path)
     blocks, windows, error = check(study, old)
     summary = prior.summarize(blocks, NAMES)
     assert len(NAMES) == 19
@@ -196,7 +209,7 @@ def report(path=f.ROOT / "rtm-autoresearch-5351-stream-outcomes.json"):
         "sources": [LOCK, model.LOCK, direct.LOCK, model.joint.bound.LOCK],
         "hashes": study.reader.hashes,
         "train": ref["train"],
-        "test": src[-1],
+        "test": test,
         "exploratory": True,
         "methods": NAMES,
         "arms": ref["arms"],
