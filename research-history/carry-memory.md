@@ -1920,6 +1920,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [40개 구간에서 실제로 움직일 수 있는 범위를 계산한 R5016](../research/results/rtm-autoresearch-5016-finite-step.json)에서 추가 판독 없이 답의 확률과 전달 오류 여부만 사용해도 기존의 모든 보호 구간에서 이득이 양수가 되는 정정 비율을 찾았다. 이때 두 기간 가정과 관측 시기 구분은 모든 방법에 공통이다. 적용 가능한 최소 이득은 매우 작고, 동일 자료에 적합한 값이다. [수학적 한계와 해석](experience-trust-followup.md#r5016-공통-신호-두-개로-가능한-정정)
 
+## 원인과 결과의 정정을 분리하면 남은 한계가 사라질까
+
+[여섯 가지 정정을 허용한 R5028](../research/results/rtm-autoresearch-5028-causal-ceiling.json)에서 두 자료의 기존 고정 갱신을 그대로 선택할 수 있게 했다. 공통 정보에 내부 신호를 더한 세 후보 모두 통상 환경의 네 조건에서 보호 기준을 지키면서 고정 갱신에 도달할 수 없었다. 판독과 일정을 자유롭게 섞고 구분할 수 있는 가장 넓은 경우에도 한 조건은 불가능했다. 다른 일곱 조건은 미판정이다. [상한과 행동별 결과](experience-trust-followup.md#r50205028-원인과-결과를-따로-정정할-때의-한계)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2859,6 +2863,7 @@ check_result online_budget_paired_guards 5017-paired-guards
 check_result online_budget_paired_replay 5018-paired-replay
 check_result online_budget_fixed_ceiling 5019-fixed-ceiling
 check_result online_budget_finite_step 5016-finite-step
+check_result online_budget_causal_ceiling 5028-causal-ceiling
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
