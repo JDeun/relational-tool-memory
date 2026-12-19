@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 import rtm_carry_online_budget_duration_evidence as evidence
+import rtm_carry_online_budget_short_rematch as matching
 import rtm_carry_online_budget_two_gain as local
 import torch
 
@@ -64,14 +65,11 @@ def accumulate(w, ix, masks, gain):
     return blocks, sums, counts
 
 
-def score(train, folder, old):
+def score(train, folder, old, *, additional=None):
     src = risk.load(train)
     assert src[-1] == old["train" if train else "test"]
-    paths = (
-        prior.pair.prior.calibration() if train else prior.pair.prior.base.prepare()[0]
-    )
     blocks, sums, counts, hashes = {}, {}, {}, []
-    for i, t, name, _, (y, masks), _, obs in risk.panels(train, src):
+    for i, t, name, doc, (y, masks), _, obs in risk.panels(train, src):
         if t == 0:
             assert i == len(hashes)
             data = panel((5332 if train else 5336) + i, folder)
@@ -80,9 +78,17 @@ def score(train, folder, old):
         h, b, q = obs[0]
         target = y[h, q]
         gain = (pred[6] - target) ** 2 - (pred - target) ** 2
+        if additional is not None:
+            gain = np.concatenate([gain, additional(data, t, obs, target)], axis=0)
         for e, env in enumerate(risk.ENVS):
             key = env + "/" + name + "/initial"
-            w = paths[key][0][128 * i : 128 * (i + 1)]
+            # Recover the original matched paths without refitting the unused order scorers.
+            w = doc["prob"][t, 128 * e : 128 * (e + 1)]
+            err = doc["error"][t, 128 * e : 128 * (e + 1)]
+            for start in range(0, 128, 32):
+                sl = slice(start, start + 32)
+                expected = matching.allocation(err[sl]).sum(1) / 31
+                np.testing.assert_allclose(w[sl], expected, atol=1e-14, rtol=0)
             v = h // 128 == e
             windows = np.stack([masks[k][128 * e : 128 * (e + 1)] for k in WINDOWS])
             block, parts, n = accumulate(

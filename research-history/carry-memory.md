@@ -2436,6 +2436,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기간 가정의 사후 확률 검산](experience-trust-followup.md#r53325339-추가-확인으로-단기-고장-가중치가-달라진-결과)에서 과거와 평가 이력 2,048개 중 2,044개는 적어도 한 경로에서 판단이 달라졌다. 발생 가능성이 낮은 응답 경로도 포함하며 실제 성능은 별도 채점한다.
 
+## 확인한 결과에 따라 고장 기간의 가중치도 바꾸면 나을까
+
+[두 기간을 섞는 방식의 비교](experience-trust-followup.md#r5340-기간-가중치를-다시-계산한-직접-정정-결과)에서 가중치를 그대로 둔 경우와 비교하면 통상 환경은 두 일정 모두 개선됐고 이동 환경은 두 일정 모두 악화됐다. 약화 F와 비교하면 네 조건 모두 뒤졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3522,6 +3526,7 @@ do
   file=rtm-autoresearch-$n-duration-evidence.npz
   cmp "$work/$file" "research/results/$file"
 done
+check_result online_budget_duration_reweight 5340-duration-reweight
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
