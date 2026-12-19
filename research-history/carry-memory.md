@@ -2524,6 +2524,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [현재 요청까지의 근거에 따른 전환](experience-trust-followup.md#r5364-고장-기간-가설에-따라-내부-예측을-선택한-결과)은 약화 F를 계속 쓴 경우보다 이동 환경의 전달 고장 손해를 줄이지 못했다. 반대 선택은 보호 구간에 손해가 없었지만 통상 환경 평균이 낮았다.
 
+## 같은 비율로 사용해도 시점에 따라 달라질까
+
+[사용량을 맞춘 대조](experience-trust-followup.md#r5365-내부-예측-사용량을-맞추고-선택-시점만-비교한-결과)에서 단기 우세 시 내부 예측을 쓰는 선택은 통상 환경 8조건에서 유리하고 이동 환경 8조건에서 불리했다. 손해 구간 수는 두 백본 모두 무작위와 같았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3636,6 +3640,7 @@ check_result online_budget_stream_information_score 5360-stream-information-scor
 check_result online_budget_stream_suffix 5362-stream-suffix
 check_result online_budget_stream_bound 5363-stream-bound
 check_result online_budget_stream_switch 5364-stream-switch
+check_result online_budget_stream_timing 5365-stream-timing
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
