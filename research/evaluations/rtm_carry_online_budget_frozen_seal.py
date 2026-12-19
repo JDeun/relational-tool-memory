@@ -31,6 +31,7 @@ def required():
     deps = {
         root / f"rtm_carry_online_budget_frozen_{stem}.py"
         for stem in (
+            "budget_audit",
             "domains",
             "panel",
             "inputs",
@@ -48,6 +49,7 @@ def required():
         [
             root / "rtm_carry_online_budget_clock_table.py",
             root / "rtm_carry_online_budget_clock_score.py",
+            panels.ROOT / "rtm-autoresearch-4119-budget-audit.json",
             clock.PATH,
             old.SEAL,
             panels.earlier.earlier.PATH,

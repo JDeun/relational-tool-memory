@@ -1628,6 +1628,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [다섯 학습 시험과 세 개발 시험의 노출 진단 R4064](../research/results/rtm-autoresearch-4064-opportunity.json)에서 R3456의 변화 시점을 옮긴 규칙 변경 구간에는 32개 이력의 312개 요청이 있었다. 두 일정 모두 첫 확인과 고정 갱신이 다른 경우는 5개 이력의 21개 요청이었다. 그중 후속 판독 뒤에 바꿀 수 있었던 요청은 없었다. 하나의 이력이 경로 확률로 가중한 예측 변화량 제곱합의 약 56%를 차지했다. 드문 상황을 더 폭넓게 확인하기 위해 새 이력을 수집한다.
 
+## 경험을 읽어도 판단이 같을 때 판독을 미루면 비용이 줄어들까
+
+[개발 자료와 새 요청 65,536건의 판독 지연 검사](../research/results/rtm-autoresearch-4144-deferred-read.json)에서 두 예측이 같은 동안 기다려도 20개 조건 모두에서 판독 횟수는 줄지 않았다. 한 회차 안에서 나중에라도 예측이 달라지면 그때 판독해야 했다. 10⁻¹² 이하의 차이도 무시하는 경우까지 검사했지만 절감률은 같았다. 두 방식 모두 시간 시험 후보에서 제외했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2431,6 +2435,8 @@ python research/evaluations/rtm_carry_online_budget_learn_sign_score.py --check
 check_result online_budget_learn_sign_score 4052-learn-sign
 python research/evaluations/rtm_carry_online_budget_contrast_audit.py 4052
 check_result online_budget_opportunity 4064-opportunity
+check_result online_budget_frozen_budget_audit 4119-budget-audit
+check_result online_budget_deferred_read 4144-deferred-read
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
