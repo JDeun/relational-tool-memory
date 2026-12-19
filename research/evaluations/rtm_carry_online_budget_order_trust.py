@@ -110,9 +110,12 @@ def training_panels(src, models):
                 p, m = base.decisions(data, *params, seed, sl)
                 weights.append(w[sl, :, None] * mass(p[1], m[1], np.mean(base.RATES)))
             weights = np.concatenate(weights)[h, b].T
-            a = anchor(orders, obs, models[1, seed, 1], reads[:, 1, seed, 1], one)
             raw1 = raw[:, :2, h, b, q] + one[h, b, q]
             raw2 = other[:, 1, h, b, q] + one[h, b, q]
+            if models is None:
+                yield obs, ctx, (raw1[:, 0], raw1[:, 1], raw2), y[h, q], weights
+                continue
+            a = anchor(orders, obs, models[1, seed, 1], reads[:, 1, seed, 1], one)
             variants = (
                 corrected(a, raw1[:, 0]),
                 a,
