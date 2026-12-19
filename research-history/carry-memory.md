@@ -1956,6 +1956,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [개발 자료의 상수 비율 분석 R5125](../research/results/rtm-autoresearch-5125-gate-envelope.json)에서 원인별 결과 정정과 약화 F를 반반 섞으면 세 후보보다 여덟 전체 조건에서 오차가 작고 최대 손해도 작았다. 반면 R4540의 짧은 규칙 변화 중 경보 일정에서는 어떤 비율도 세 후보를 따라잡지 못했다. [이차식 해와 해석](experience-trust-followup.md#r5125-고정-비율이-내부-후보를-따라잡는-범위)
 
+## 두 규칙이 놓친 구간은 내부 관계 기억 덕분에 개선됐을까
+
+[R5126에서 요청을 다시 계산한 결과](../research/results/rtm-autoresearch-5126-gate-local.json) 세 내부 후보는 두 규칙을 가장 유리하게 섞은 경우보다 각각 5~6개 구간에서 앞섰다. 그중 다른 학습 대조 열 개도 모두 이긴 구간은 없었다. [구간별 비교](experience-trust-followup.md#r5126-고정-비율이-놓친-구간을-분리한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2908,6 +2912,7 @@ check_result online_budget_gate_switch 5054-gate-switch
 check_result online_budget_gate_wait 5055-gate-wait
 check_result online_budget_gate_conditional 5056-gate-conditional
 check_result online_budget_gate_envelope 5125-gate-envelope
+check_result online_budget_gate_local 5126-gate-local
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
