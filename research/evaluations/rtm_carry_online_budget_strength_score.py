@@ -87,13 +87,13 @@ def measure(pred, obs, y, one):
     return np.array(totals).reshape(3, len(METHODS), 256, 9) / 64, gain[:, [0, 1, 2]]
 
 
-def collect(doc0, archive, gate):
+def collect(doc0, archive, gate, *, alternate=None):
     models = bound.routed.anchor.restore(doc0)
     tables, cuts = prior.pair.calibrate(prior.pair.prior.calibration())
     test, _, _ = prior.pair.prior.base.prepare()
     src = risk.load(False)
     assert doc0["test"] == src[-1]
-    linear = bound.routed.linear.inputs()
+    linear = bound.routed.linear.inputs() if alternate is None else None
     with np.load(risk.transfer.QWEN) as ar:
         writes = [ar[f"writes{i}"] for i in range(4)]
     blocks = {}
@@ -113,9 +113,9 @@ def collect(doc0, archive, gate):
             )
             signals = channels(
                 archive[f"inside{i}"],
-                reads[:, 1, :, 0],
+                reads[:, 1, :, 0] if alternate is None else alternate[i][:, :, 0],
                 reads[:, 1, :, 1],
-                linear[i, 1],
+                linear[i, 1] if alternate is None else alternate[i][:, :, 2],
                 strength,
             )
         orders = prior.prev.aligned(obs, writes[i])

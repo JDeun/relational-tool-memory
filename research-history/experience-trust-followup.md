@@ -25610,3 +25610,16 @@ cmp "$TMPDIR/attention5317.npz" research/results/rtm-autoresearch-5317-attention
 |일반 F|−14.368517|4/8|0/8|
 
 80개 동시 95% 구간 중 하한이 양수인 비교는 8개, 상한이 음수인 비교는 0개였다. 내부 조절, 판독 뒤 곱, 기존 내부 판독 모두 보호 구간 40개에서 첫 확인보다 10⁻¹²을 넘는 손해가 없었다. R5308과 R5309 검산의 최대 차이는 3.26×10⁻¹⁹ 미만이었다. 두 번의 채점 파일이 일치했다. 관계를 읽는 위치가 결과를 바꿨으나 내부 조절의 고유 이득을 확인하지 못해 채택하지 않았다. 이 비교의 직접 판독은 R4476의 같은 보정에 해당하며 다른 직접 계산 전체를 대표하지 않는다.
+
+### R5319 입력 검산과 R5321 채점 검산
+
+[입력 생성](../research/evaluations/rtm_carry_online_budget_strength_transfer.py) · [정답 없는 입력](../research/results/rtm-autoresearch-5319-strength-input.npz) · [두 백본 채점](../research/evaluations/rtm_carry_online_budget_strength_transfer_score.py) · [짝 검산](../tests/test_strength_transfer_score.py)
+
+원본 29,283개에서 관계 쪽 입력을 줄인 뒤 투영한 값과 투영 후 줄인 값의 최대 차이는 3.34×10⁻¹⁶ 미만이었다. 경험 쪽 투영은 정확히 일치했다. 원본 48개를 더한 29,331개 쓰기 쌍에 중복은 없었다. 전송한 파일에는 두 쓰기 입력, 투영 가중치, 가중치 파일 해시만 들어 있다.
+
+백본을 교체할 수 있게 한 뒤 R5318을 다시 실행해 기존 결과와 바이트 단위 일치를 확인했다. Gemma의 새 내부 판독 자리에 과거 판독과 강도의 곱을 넣는 대조 시험에서는 사후 곱과의 예측 차이가 10⁻¹²을 넘은 경우가 0개였다. 두 백본에 같은 묶음을 넣으면 양쪽 점추정과 표준오차가 같고 R5318과 동시 구간이 일치했다. 이 대조는 채점 프로그램을 확인한 것으로 새 Gemma 성능 판정에서 제외한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python -m unittest test_strength_score test_strength_transfer test_strength_transfer_score
+```
