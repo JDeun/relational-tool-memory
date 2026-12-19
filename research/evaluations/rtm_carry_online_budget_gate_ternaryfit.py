@@ -76,7 +76,17 @@ def fit(data, main, gate_type=ternary.Gate, penalty=None):
     return gate.logits.detach().clone(), trace
 
 
-def evaluate(panels, a, arm, main, prev, frozen, gate_type=ternary.Gate, penalty=None):
+def evaluate(
+    panels,
+    a,
+    arm,
+    main,
+    prev,
+    frozen,
+    gate_type=ternary.Gate,
+    penalty=None,
+    unsplit=None,
+):
     def compress(panel, info, cuts):
         _, q, group, b, c = ternary.observations(panel, info, cuts)
         return ternary.compress(
@@ -88,7 +98,19 @@ def evaluate(panels, a, arm, main, prev, frozen, gate_type=ternary.Gate, penalty
     checks = []
     for mode in basis.MODES:
         reuse = mode in ("off", "initial", "current")
-        reads = ternary.signals(panels, a, "relationOff" if mode == "off" else mode)
+        original = ternary.signals(
+            panels if unsplit is None else unsplit,
+            a,
+            "relationOff" if mode == "off" else mode,
+        )
+        # Both elapsed-time buckets share the same original read and calibration.
+        reads = (
+            original
+            if unsplit is None
+            else [
+                (state.repeat(2), signal.repeat(2, 1, 1)) for state, signal in original
+            ]
+        )
         values = []
         weights[mode] = []
         for h in range(3):
@@ -102,7 +124,7 @@ def evaluate(panels, a, arm, main, prev, frozen, gate_type=ternary.Gate, penalty
                 ]
                 weights[mode].append({"held": held, "reuse": "internal"})
             else:
-                cuts = ternary.calibrate(reads, h)
+                cuts = ternary.calibrate(original, h)
                 if h == 1 and mode in ternary.MODES:
                     assert (
                         cuts.tolist()

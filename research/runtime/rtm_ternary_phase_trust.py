@@ -42,7 +42,7 @@ class TernaryPhaseTrust(PhaseTrustGate):
             raise ValueError("Mismatched observation batch")
         state = self.state(common)
         signal = self.signal(common, initial, current)
-        idx = self.index(signal, self.thresholds[state // 4])
+        idx = self.index(signal, self.thresholds[(state % 12) // 4])
         return state, torch.nn.functional.one_hot(idx, 9).to(initial.dtype)
 
 
@@ -56,10 +56,17 @@ class ConfidencePhaseTrust(TernaryPhaseTrust):
         strong = common[..., 5].abs() >= 0.5
         return PhaseTrustGate.state(common) + 12 * strong.long()
 
-    def encode(self, common, initial, current):
-        if common.shape[:-1] != initial.shape[:-1]:
-            raise ValueError("Mismatched observation batch")
-        state = self.state(common)
-        signal = self.signal(common, initial, current)
-        idx = self.index(signal, self.thresholds[(state % 12) // 4])
-        return state, torch.nn.functional.one_hot(idx, 9).to(initial.dtype)
+
+class ElapsedPhaseTrust(TernaryPhaseTrust):
+    """The eighth input counts requests since the second reply, starting at zero."""
+
+    state_count = 24
+
+    @staticmethod
+    def state(common):
+        if common.shape[-1] != 8:
+            raise ValueError("Expected seven observations and an elapsed request count")
+        age = common[..., 7]
+        if not (torch.isfinite(age) & (age >= 0) & (age == age.floor())).all():
+            raise ValueError("Elapsed requests must be nonnegative integers")
+        return PhaseTrustGate.state(common[..., :7]) + 12 * (age >= 2).long()

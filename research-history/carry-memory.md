@@ -2040,6 +2040,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 구간의 행동 차이에 벌점을 준 학습](../research/results/rtm-autoresearch-5161-gate-coupled.json)에서는 세 후보 모두 별도로 학습한 R5159보다 평균 오차와 최악 손해가 작았다. 구간을 합친 R5156과 비교하면 평균 오차가 더 작고 최악 손해는 더 컸다. [대조군 비교와 판정](experience-trust-followup.md#r5161-두-확신-구간을-함께-학습한-결과)
 
+## 답이 도착한 직후와 나중에 신뢰도를 달리하면 어떨까
+
+[시점별로 손해를 다시 계산](../research/results/rtm-autoresearch-5162-gate-elapsed.json)하니 가장 취약한 한 고장 구간에서 손해의 95.9~97.8%가 답이 도착한 요청과 다음 요청에 집중됐다. [확신의 강도 대신 두 요청이 지났는지를 학습에 쓴 결과](../research/results/rtm-autoresearch-5163-gate-clockfit.json)에서는 세 후보 모두 R5161보다 평균 오차와 최악의 손해가 줄었다. 약화 F보다 평균 오차가 작은 후보는 없었다. [비교와 검산](experience-trust-followup.md#r5162와-r5163-답이-도착한-뒤의-시간을-구분한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3021,6 +3025,8 @@ check_result online_budget_gate_rotate 5158-gate-rotate
 check_result online_budget_gate_confidence 5159-gate-confidence
 check_result online_budget_gate_timing 5160-gate-timing
 check_result online_budget_gate_coupled 5161-gate-coupled
+check_result online_budget_gate_elapsed 5162-gate-elapsed --folder "$work/elapsed5162"
+check_result online_budget_gate_clockfit 5163-gate-clockfit --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

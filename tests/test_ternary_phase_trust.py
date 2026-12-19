@@ -87,3 +87,37 @@ class TestTernaryTrust(unittest.TestCase):
         self.assertTrue(
             torch.equal(before, layer.probabilities(x, self.first, self.last))
         )
+
+    def test_elapsed_only_uses_current_clock(self):
+        from research.runtime.rtm_ternary_phase_trust import ElapsedPhaseTrust
+
+        layer = ElapsedPhaseTrust(self.cuts)
+        self.assertEqual(layer.logits.numel(), 1296)
+        with torch.no_grad():
+            layer.logits.copy_(self.gate.logits.repeat(2, 1, 1))
+            layer.logits[12:, :, 0] += 2
+
+        def at(age):
+            return torch.cat([self.common, self.common.new_full((3, 1), age)], -1)
+
+        def forecast(age):
+            return layer.probabilities(at(age), self.first, self.last)
+
+        self.assertTrue(torch.equal(forecast(0), forecast(1)))
+        self.assertFalse(torch.equal(forecast(1), forecast(2)))
+        self.assertTrue(torch.equal(forecast(2), forecast(20)))
+        self.assertTrue(
+            torch.equal(
+                forecast(0), self.gate.probabilities(self.common, self.first, self.last)
+            )
+        )
+        self.assertTrue(
+            torch.equal(
+                forecast(2)[:2], layer.probabilities(at(2), self.first, -self.last)[:2]
+            )
+        )
+        for bad in [-1, 0.5, float("nan"), float("inf")]:
+            with self.assertRaises(ValueError):
+                forecast(bad)
+        with self.assertRaises(ValueError):
+            layer.state(self.common)
