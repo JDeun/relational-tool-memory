@@ -2528,6 +2528,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [사용량을 맞춘 대조](experience-trust-followup.md#r5365-내부-예측-사용량을-맞추고-선택-시점만-비교한-결과)에서 단기 우세 시 내부 예측을 쓰는 선택은 통상 환경 8조건에서 유리하고 이동 환경 8조건에서 불리했다. 손해 구간 수는 두 백본 모두 무작위와 같았다.
 
+## 두 가지 사용 확률만으로 고장 구간을 보호할 수 있을까
+
+[보호 조건을 모두 만족하는 두 확률의 상한](experience-trust-followup.md#r5366-두-가지-사용-확률로-달성할-수-있는-평균-이득)에서 하나의 확률만 쓸 때보다 평균은 개선됐다. 정답에 맞춰 조절해도 두 모델 모두 단일 대조 목표에 못 미쳤다. 예측 확률을 직접 섞는 경우는 이 상한에 포함되지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3641,6 +3645,7 @@ check_result online_budget_stream_suffix 5362-stream-suffix
 check_result online_budget_stream_bound 5363-stream-bound
 check_result online_budget_stream_switch 5364-stream-switch
 check_result online_budget_stream_timing 5365-stream-timing
+check_result online_budget_stream_frontier 5366-stream-frontier
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
