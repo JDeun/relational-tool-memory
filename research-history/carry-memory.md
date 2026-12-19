@@ -1802,6 +1802,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [원인 확률의 변화량을 새로 학습한 R4812](../research/results/rtm-autoresearch-4812-evidence-score.json)는 기존 R4664보다 전체 12개 조건 중 9개에서 오차가 작았다. 그러나 같은 내부 가중치에서 변화량 세 개를 0으로 지운 경우보다 좋은 조건은 4개였다. 직접 계산에는 3개, 관계 쓰기를 끈 대조에는 2개에서만 앞섰다. 새로 쓴 변화량의 이점이 확인되지 않아 채택하지 않았다.
 
+## 예상한 답의 반영률을 낮추면 짧은 변화에도 도움이 될까
+
+[기존 R4540을 다시 평가한 R4852](../research/results/rtm-autoresearch-4852-short-odds.json)에서 세 후보 모두 짧은 변화가 있는 두 조건의 평균 손해가 이득으로 바뀌었다. Qwen R4476에서 첫 확인보다 손해인 구간은 20개 중 11개에서 7개로 줄었다. 통상 환경에서는 이득이 줄었다. 같은 조절을 적용한 고정 갱신이 네 조건 모두 세 후보보다 오차가 작았다. [세부 결과](experience-trust-followup.md#r4852-기존-단기-변화-자료에서-반영률을-조절한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2694,6 +2698,12 @@ check_result online_budget_reply_odds 4832-reply-odds
 python research/evaluations/rtm_carry_online_budget_evidence_fit.py check
 python research/evaluations/rtm_carry_online_budget_evidence_score.py --check
 check_result online_budget_evidence_score 4812-evidence-score
+python research/evaluations/rtm_carry_online_budget_short_value.py 0 1 2 3 --folder "$work"
+for i in 4833 4834 4835 4836
+do
+  cmp "$work/rtm-autoresearch-$i-short-value.npz" "research/results/rtm-autoresearch-$i-short-value.npz"
+done
+check_result online_budget_short_odds 4852-short-odds
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
