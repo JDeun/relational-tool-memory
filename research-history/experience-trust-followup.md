@@ -19675,3 +19675,45 @@ R4540 정답 수집 전 등록한다. R4592에서 규칙 변경 손해가 작아
 R4617은 R4577 훈련 표를 적용하기 전과 후의 Qwen 내부 I, 직접 D, 관계 쓰기 제거 O의 여섯 예측이다. R4164 원래 반영률에 첫 판단 구간에서만 R4592의 상한을 적용한다. 원래 내부는 R4531의 R4164와 일치해야 한다. 후속 판독부터 원래 반영률을 유지한다. 정답을 요청하기 전에 R4531과 별도로 여섯 예측과 코드 해시를 고정해 같은 연구 브랜치에 게시한다.
 
 R4628의 g는 첫 확인 대비 Brier 감소량이고 Δ는 제한 후 g에서 제한 전 g를 뺀 값이다. 네 조건에서 ΔI, ΔD, ΔO, ΔI−ΔD, ΔI−ΔO, 제한 후 gI−gD, 제한 후 gI−gO를 비교한다. 28개 비교에 양측 95% 동시 구간을 구한다. R4540과 같은 네 반복 및 다섯 순서 평균, 32개 묶음별 이력 제외 의사값과 20,000회 층화 재표집, 시드 462801과 462802를 사용한다. 표준오차가 0인 비교는 우위로 세지 않는다. 20개 보호 구간의 점추정과 실제 제한으로 바뀐 요청 수도 기록한다. 두 시점 이동 규칙 변경 구간 중 하나 이상에서 ΔI가 양수일 수 있으나, 네 전체 조건에서 ΔI−ΔO와 ΔI−ΔD의 동시 하한이 모두 양수가 되지는 않을 것으로 예상한다.
+
+### R4616 제한을 풀거나 더 낮추도록 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/bb88efdc) · [학습](../research/evaluations/rtm_carry_online_budget_initial_release.py) · [채점](../research/evaluations/rtm_carry_online_budget_initial_release_score.py) · [원본](../research/results/rtm-autoresearch-4616-initial-release.json) · [독립 행렬의 시간](../research/results/rtm-autoresearch-4602-release-times.json)
+
+| 순서 | Qwen 및 대조 | 시간 | 독립 행렬 |
+|---|---|---|---|
+| 331301 | [학습과 판독](../research/results/rtm-autoresearch-4593-release.npz) | [실행 시간](../research/results/rtm-autoresearch-4593-release.json) | [행렬과 판독](../research/results/rtm-autoresearch-4598-release-direct.npz) |
+| 331302 | [학습과 판독](../research/results/rtm-autoresearch-4594-release.npz) | [실행 시간](../research/results/rtm-autoresearch-4594-release.json) | [행렬과 판독](../research/results/rtm-autoresearch-4599-release-direct.npz) |
+| 331303 | [학습과 판독](../research/results/rtm-autoresearch-4595-release.npz) | [실행 시간](../research/results/rtm-autoresearch-4595-release.json) | [행렬과 판독](../research/results/rtm-autoresearch-4600-release-direct.npz) |
+| 331304 | [학습과 판독](../research/results/rtm-autoresearch-4596-release.npz) | [실행 시간](../research/results/rtm-autoresearch-4596-release.json) | [행렬과 판독](../research/results/rtm-autoresearch-4601-release-direct.npz) |
+| 331305 | [학습과 판독](../research/results/rtm-autoresearch-4597-release.npz) | [실행 시간](../research/results/rtm-autoresearch-4597-release.json) | [행렬과 판독](../research/results/rtm-autoresearch-4602-release-direct.npz) |
+
+첫 확인 대비 Brier 감소량의 10⁶배다. 클수록 좋다. 재제한은 같은 가중치에서 상한을 넘지 못하게 한 대조, 기준 복원은 같은 가중치로 초기 반영률에 상한을 적용하지 않은 대조다. 각 개발 시험의 네 조건을 균등하게 평균했다.
+
+| 시험 | 내부 | 직접 | 관계 제거 | 독립 행렬 | 재제한 | 기준 복원 | R4592 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 41.5663 | 38.8686 | 41.3254 | 39.6230 | 41.0237 | 44.4410 | 41.5905 |
+| R3246 | 27.8087 | 33.6163 | 33.0053 | 31.9557 | 27.3613 | 29.7614 | 33.3361 |
+| R3456 | 7.9273 | 11.2161 | 13.9486 | 7.4359 | 8.4974 | 2.2654 | 14.1213 |
+| 전체 | 25.7674 | 27.9004 | 29.4264 | 26.3382 | 25.6275 | 25.4893 | 29.6826 |
+
+배정 확률이 양수이고 상한을 완전히 풀면 예측이 10⁻¹²보다 많이 바뀔 수 있는 6,739개 요청·일정 조합 중 6,348개에서 한 번 이상 해제로 예측이 달라졌다. 다섯 순서 모두에서 바뀐 경우는 2,029개였다. 순서별로 4,204개, 4,391개, 4,978개, 4,880개, 5,038개였다. 같은 가중치에 재제한을 걸었을 때와 비교한 내부 해제의 이득은 전체 0.1400, 출처 일치 복귀 11.2893, 고장 후 복귀 2.5456이었다. 규칙 변경은 −10.1386, 고장은 −2.2711이었다.
+
+출처 일치 복귀에서 R4592보다 12개 중 8개에서 나았고 평균 이득은 11.9118에서 22.5247로 늘었다. 그러나 같은 구간에서 독립 행렬은 23.1195였다. 규칙 변경은 12개 모두에서 R4592보다 뒤졌다. R3456 시점 이동 규칙 변경의 두 일정은 −73.0064와 −72.8394에서 −134.0354와 −133.6396으로 손해가 커졌다. 두 예상과 일치했다. 첫 확인보다 나쁜 보호 구간은 14개에서 12개로 줄었지만 내부는 직접보다 4개, 관계 제거보다 2개, R4592보다 2개 전체 조건에서만 앞섰다. 단측 95% 동시 하한이 양수인 비교가 168개 중 0개라 채택하지 않았다.
+
+다섯 순서의 훈련 시간 합은 내부 186.603초, 직접 0.878초, 독립 행렬 0.643초였다. 공통 계산을 제외한 판독 시간 합은 내부 17.052초, 관계 제거 16.130초, 직접 0.0105초, 독립 행렬 0.00444초였다. 여섯 일반 문장의 로짓에 변화가 없었다. 판독 검산 오차는 8.32×10⁻¹², 동일 관측 경로의 예측 차이는 1.75×10⁻¹³ 미만이었다. 채점 파일이 두 번 일치했다. 집계와 하한을 다시 계산한 오차는 1.38×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_initial_release
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "$p.py" --independent
+python "${p}_score.py" --check
+python "${p}_score.py"
+python -m unittest test_persistent_probes test_schema_discovery test_schema_journal
+node --test research/reference/integrated-memory.test.mjs
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장한 가중치를 쓸 때는 훈련 두 명령을 생략한다. 별도로 실행한 기존 개입·스키마·기록 검사 118개와 통합 검사 4개가 통과했다. 이들은 이번 가중치의 일반 대화 성능이나 미경험 도구 전이를 판정하지 않는다.

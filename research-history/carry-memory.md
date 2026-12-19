@@ -1722,6 +1722,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [훈련 이력을 하나씩 제외해 계산한 상한](../research/results/rtm-autoresearch-4577-initial-limits.json)을 [R4164에 적용한 R4592](../research/results/rtm-autoresearch-4592-initial-limit-score.json)에서 R3456의 시점 이동 규칙 변경 두 조건의 손해가 각각 약 57% 줄었다. 같은 제한을 적용한 직접 계산과 관계 제거도 비슷하게 개선됐다. 규칙 복귀에서 손해가 늘어 60개 보호 구간 중 첫 확인에 뒤진 곳은 12개에서 14개로 늘었다. 168개 동시 비교 중 유의한 우위가 없었다. 개발 시험에서 이 제한을 채택하지 않았다.
 
+## 확인을 믿어도 될 때 내부 기억이 제한을 풀게 하면 나아질까
+
+[제한 해제를 학습한 R4616](../research/results/rtm-autoresearch-4616-initial-release.json)은 출처 일치 복귀에서 앞선 R4592보다 12개 개발 조건 중 8개에서 오차가 작았다. 규칙 변경에서는 12개 모두 오차가 커졌다. 같은 가중치에 다시 제한을 걸면 복귀 이득과 규칙 변경 손해가 함께 작아졌다. 전체 평균 오차가 직접 계산과 관계 쓰기를 끈 경우보다 컸고, 168개 비교에서 동시 하한이 양수인 경우가 없었다. 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2579,6 +2583,9 @@ python research/evaluations/rtm_carry_online_budget_posterior_innovation_score.p
 check_result online_budget_posterior_innovation_score 4564-posterior-innovation
 check_result online_budget_initial_limits 4577-initial-limits
 check_result online_budget_initial_limit_score 4592-initial-limit-score
+python research/evaluations/rtm_carry_online_budget_initial_release.py --check
+python research/evaluations/rtm_carry_online_budget_initial_release_score.py --check
+check_result online_budget_initial_release_score 4616-initial-release
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
