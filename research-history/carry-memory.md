@@ -2564,6 +2564,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [과거 기록에서 선택한 단일 신뢰도](experience-trust-followup.md#r5377-하나의-신뢰도를-적용한-두-모델의-결과)는 이전 혼합보다 16조건 전부에서 악화됐다. 같은 단일 신뢰도를 쓴 직접 보정과 비교하면 두 백본의 평균은 소폭 앞섰다.
 
+## 신뢰도를 바꿀 때 어느 정도의 개선이 가능할까
+
+[두 기간 가정과 24개 상황별로 조절한 상한](experience-trust-followup.md#r5378-보호-조건을-지키며-상황별-신뢰도를-조절할-때의-상한)은 두 모델 모두에서 같은 자유도의 두 직접 보정 상한을 소폭 넘었다. 평가 정답에 맞춘 수치이며 학습으로 재현하지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3689,6 +3693,7 @@ check_result online_budget_stream_matched 5374-stream-matched
 check_result online_budget_stream_contribution 5375-stream-contribution
 check_result online_budget_stream_shrinkage 5376-stream-shrinkage
 check_result online_budget_stream_pooled 5377-stream-pooled
+check_result online_budget_stream_ceiling 5378-stream-ceiling
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
