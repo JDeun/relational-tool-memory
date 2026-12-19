@@ -1928,6 +1928,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5037의 상한](../research/results/rtm-autoresearch-5037-magnitude-ceiling.json)만 보면 앞서 불가능했던 조건들이 미판정으로 바뀌었다. [훈련에서 한 묶음씩 뺀 R5038](../research/results/rtm-autoresearch-5038-branch-step.json)에서 기존 두 정정만 허용하면 40개 중 16~17개 구간에서 손해가 확정됐다. 여섯 정정을 허용하면 6개로 줄었지만, 변화 크기까지 구분하면 다시 8~10개로 늘었다. 내부 기억을 허용해도 실제로 그 신호가 선택되지 않는 경우가 많았다. [계산과 평가표](experience-trust-followup.md#r5038-반영-폭을-늘려-평가한-결과)
 
+## 요청을 하나씩 다시 계산하면 여섯 가지 정정이 얼마나 도움이 됐을까
+
+[186개 정책을 재생한 R5039](../research/results/rtm-autoresearch-5039-branch-replay.json)에서 여섯 정정과 새 이동 폭을 쓰면 손해 구간은 40개 중 6~7개였다. 이 중 Qwen R4388과 Gemma R4388은 두 표현 모두 여덟 전체 조건에서 공통 신호만 준 경우와 동률이었다. 크기 비교를 추가하면 여섯 조합 중 다섯 조합의 평균 이득이 커졌으나 손해 구간 수는 모든 조합에서 늘었다. [결과와 검산](experience-trust-followup.md#r5039-186개-정책을-요청별로-재계산한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2870,6 +2874,7 @@ check_result online_budget_finite_step 5016-finite-step
 check_result online_budget_causal_ceiling 5028-causal-ceiling
 check_result online_budget_magnitude_ceiling 5037-magnitude-ceiling
 check_result online_budget_branch_step 5038-branch-step
+check_result online_budget_branch_replay 5039-branch-replay
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
