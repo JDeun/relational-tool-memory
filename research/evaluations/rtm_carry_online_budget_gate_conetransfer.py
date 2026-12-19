@@ -22,9 +22,10 @@ NAMES = ("product", "difference")
 
 
 @torch.no_grad()
-def runtime(panel, a, mode, cuts, x, product):
+def runtime(panel, a, mode, cuts, x, product, gate_factory=None):
     common, ix, read, group, b, c = panel
-    gate = (ThreeStageTrust if product else ElapsedPhaseTrust)(cuts[:, 0])
+    factory = gate_factory or (ThreeStageTrust if product else ElapsedPhaseTrust)
+    gate = factory(cuts[:, 0])
     prob = torch.cat(((1 - x.sum(-1, keepdim=True)).clamp_min(0), x), -1)
     gate.logits.copy_(prob.clamp_min(torch.finfo(prob.dtype).tiny).log())
     r, k = group.T
@@ -38,7 +39,19 @@ def runtime(panel, a, mode, cuts, x, product):
     return b.new_zeros(24).index_add_(0, k, -loss)
 
 
-def run(hold, expanded, targets, reads, a, mode, product, bank, certificates):
+def run(
+    hold,
+    expanded,
+    targets,
+    reads,
+    a,
+    mode,
+    product,
+    bank,
+    certificates,
+    *,
+    gate_factory=None,
+):
     train = [j for j in range(3) if j != hold]
     fit = [4 * j + h for j in train for h in range(4)]
     test = list(range(4 * hold, 4 * hold + 4))
@@ -74,7 +87,10 @@ def run(hold, expanded, targets, reads, a, mode, product, bank, certificates):
     error = float((raw.mean(0) - value).abs().max())
     if mode in ("internal", "off"):
         actual = torch.stack(
-            [runtime(expanded[h], a, mode, cuts, x, product) for h in test]
+            [
+                runtime(expanded[h], a, mode, cuts, x, product, gate_factory)
+                for h in test
+            ]
         )
         error = max(error, float((actual - raw).abs().max()))
     assert error < 1e-12
