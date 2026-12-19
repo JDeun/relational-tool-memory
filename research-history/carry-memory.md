@@ -1814,6 +1814,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [확인을 기다리는 사이에 달라진 답의 확률을 사용한 R4936](../research/results/rtm-autoresearch-4936-corroboration.json)에서 손해 구간 수는 Gemma R4388에서 10개에서 7개로 줄고 Qwen R4476에서는 7개에서 9개로 늘었다. 같은 조절을 적용한 고정 갱신이 네 조건 모두 세 내부 후보보다 정확했다. [기존 이력의 고장과 복귀 분석](experience-trust-followup.md#r4936-추가-관측과-맞지-않는-답의-반영률을-낮춘-결과)
 
+## 같은 시간 계산을 쓴 앞선 개발 시험도 영향이 있었을까
+
+[R4937 재검산](../research/results/rtm-autoresearch-4937-clock-audit.json)에서 R4832의 세 개발 시험과 두 일정, 다섯 학습 순서를 다시 계산했다. 도착 전 예측은 첫 확인과 같았다. R4832와 재채점 결과 전체가 일치했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2714,6 +2718,7 @@ done
 check_result online_budget_short_odds 4852-short-odds
 check_result online_budget_odds_replay 4908-clock-replay
 check_result online_budget_corroboration 4936-corroboration
+check_result online_budget_odds_clock_audit 4937-clock-audit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
