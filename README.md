@@ -27,6 +27,8 @@ RTM은 도구 경험에서 관계를 학습하는 LLM 어댑터입니다. 개별
 
 |질문|관찰|
 |---|---|
+|[같은 도구의 지난 이력을 계속 믿을까](research-history/experience-trust-followup.md#r5498-앞서-끝난-쌍의-증거를-누적한-결과)|과거 기록으로 기간 보정을 조절한 Qwen의 점수는 R5264에서 39.98, [R5473 후속 분석](research-history/experience-trust-followup.md#r54995502-누적-기간-증거를-새-이력에-적용한-결과)에서 21.58이었습니다. 두 자료 모두 첫 확인보다 손해가 난 구간이 4/40이었습니다.|
+|[다른 도구의 기록을 함께 쓰면 나아질까](research-history/experience-trust-followup.md#r5503-환경을-가린-도구-사이의-경험-공유)|어떤 도구가 같은 환경인지 가리고 여덟 버전의 증거를 합치면 두 자료에서 모두 자기 버전의 이력만 사용할 때보다 평균 이득이 낮았습니다.|
 |[정정을 더 강하게 반영하면 될까](research-history/experience-trust-followup.md#r54805481-정정을-강화한-결과)|약 1.4배로 키우자 Qwen과 Gemma 모두 평균 이득이 커졌지만, 환경을 바꾼 전달 고장 구간 4개에서 첫 판단보다 나빠졌습니다.|
 |[직접 계산에 내부 판독을 더하면 어떨까](research-history/experience-trust-followup.md#r5484-직접-계산과-내부-판독의-결합-결과)|직접 재학습 대비 Qwen −0.0143, Gemma +0.0067이었습니다. 환경이 바뀌면 두 모델 모두 뒤졌습니다. 수치는 Brier 오차 감소량의 10⁶배입니다.|
 |[고정된 세 계수로 어디까지 개선할 수 있을까](research-history/experience-trust-followup.md#r5486-정수-산술로-확인한-고정-결합의-한계)|과거 정답을 알고 계수를 골라도 등록 범위의 상한은 Qwen 38.2300, Gemma 38.4006으로 목표 39.2456보다 낮습니다. [내부 원인 기록을 새로 쓰는 시험](research-history/experience-trust-followup.md#r54875489-확인한-근거로-내부-원인-기억을-얼마나-다시-쓸까)을 별도로 등록했습니다.|
