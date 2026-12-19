@@ -1560,6 +1560,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [학습 순서별 복귀 비율 검산](../research/results/rtm-autoresearch-3828-fallback-orders.json)에서 R3808 내부 방식이 직접 학습을 다섯 번 모두 앞선 전체 조건은 12개 중 없었다. 첫 확인을 매번 앞선 조건은 9개였다. 문제가 된 두 규칙 변경 구간에서는 다섯 순서 모두 첫 확인에 뒤졌다. 다섯 번의 예측을 먼저 평균해도 두 구간에서 손해의 0.02% 미만만 줄었다.
 
+## 과거 자료에서 학습한 이동 방향 규칙은 어땠을까
+
+[이전 다섯 시험으로 학습한 외부 대조](../research/results/rtm-autoresearch-3836-direction-fit.json)에서 판독 회차와 경과 시간에 예측의 이동 방향을 추가해도 12개 중 6개 조건에서만 오차가 줄었다. 앞의 수학적 분석에서는 정답을 미리 아는 비율로 다섯 목표를 모두 달성할 수 있었다. 학습한 규칙이 달성한 목표는 두 개였다. 이 규칙은 모델 내부의 기억을 읽지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2330,6 +2334,7 @@ check_result online_budget_fallback_score 3808-fallback-score
 python research/evaluations/rtm_carry_online_budget_shared_fallback.py --check
 check_result online_budget_shared_fallback 3820-shared-fallback
 check_result online_budget_fallback_orders 3828-fallback-orders
+check_result online_budget_direction_fit 3836-direction-fit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
