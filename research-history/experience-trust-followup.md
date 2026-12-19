@@ -28117,3 +28117,38 @@ R5478의 통상 환경 손해와 이동 환경 개선이 갈린 뒤 등록한다
 약화 전후 이득 차이를 두 집단으로 분해해 더하면 R5478의 전체 차이와 10⁻¹² 이내로 같아야 한다. 로그 우도비와 12칸의 조합만으로 α를 정할 때 각 칸에서 정답을 전부 알고 최적 상수를 고른 상한도 구한다. 백본과 판독별로 24개 상수만 허용하며 일정과 오류율에 따라 계수를 바꿀 수 없다. 합산한 A가 0이면 1을 사용하고 그 외에는 B/A를 0~1로 제한한다. 비슷한 이력에 같은 계수를 부여하는 이 집합의 한계만 판단한다.
 
 두 모델 모두 주 후보의 통상 환경 손해가 R5478보다 작지만 전체 이득은 목표에 미달할 것으로 예상한다. 두 모델에서 주 후보가 항상 반영과 R5478, 반대 선택, 직접 보정 2 주 후보, 관계 제거 주 후보를 모두 이기고 보호 구간 손해 0/40, 목표 초과일 때만 새 독립 시험의 후보로 남긴다. 같은 자료의 탐색이며 기존 R5399의 채택 기준과 판정에는 영향을 주지 않는다.
+### R5476 내부 판독의 고정 투영을 재사용한 결과
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/dc5d97e41cafee7464f294db6b1c0ab913272460) · [판독 모듈](../research/runtime/rtm_projected_interaction.py) · [측정](../research/evaluations/rtm_carry_online_budget_confirmation_projected.py) · [시험](../tests/test_confirmation_projected.py) · [원본](../research/results/rtm-autoresearch-5476-confirmation-projected.json)
+
+**같은 고정 문맥과 가중치에서 내부 판독의 속도와 수치 재현 기준을 통과했다.** 네 패널과 다섯 학습 순서 각각에서 원래 판독 시간과 개선한 판독 시간의 비율을 계산했다. 20개 비율의 중앙값은 2.658배였다. 추가 준비 0.538초를 포함한 전체 판독 시간은 41.491초에서 16.463초로 줄어 2.520배 빨라졌다. 추가로 저장한 투영과 빈 쓰기 로짓은 974,880바이트였다. 이 값에는 공용 모델 가중치, 임시 텐서와 Python 객체가 포함되지 않는다.
+
+|방식|행당 0.25ms 내 완료|0.5ms 내 완료|1ms 내 완료|0.5ms 한도 미달 실행|기존 예측과 최대 차이|
+|---|---:|---:|---:|---:|---:|
+|내부|28.32%|61.54%|93.23%|18/20|0|
+|내부 투영 재사용|74.99%|96.91%|100%|3/20|1.87×10⁻¹¹|
+|관계 제거|25.70%|59.26%|90.37%|17/20|0|
+|관계 제거 투영 재사용|81.39%|98.29%|100%|2/20|5.34×10⁻¹² 미만|
+|직접 계산|100%|100%|100%|0/20|0|
+|쌍선형 근사|100%|100%|100%|0/20|0|
+
+각 방식이 처리한 48,805행 전체를 기존 방식별 예측과 비교했다. 고정 일반 문항 여섯 개의 로짓은 실행 전후 동일했다. 프로그램의 편향 거부, 관계 또는 경험을 제거했을 때의 결합 신호, 극단적인 입력에서의 수치 일치도 별도로 확인했다. 일반 질의 전체에 대한 성능이나 모델의 예측력 향상은 이 측정으로 판정할 수 없다.
+
+R5474와 동일하게 로컬 CPU에서 다른 연구 작업이 실행 중이었다. 두 시험의 원래 내부 판독 한도 충족률은 각각 58.32%, 61.54%였다. 속도 배율은 R5476에서 같은 패널·학습 순서끼리만 비교했다. 직접 계산과 쌍선형 근사는 여전히 더 빨랐다. 이 구현은 고정된 Qwen 판독 문맥에 한정한다. 문맥과 가중치가 달라지면 저장한 투영을 다시 계산해야 한다. 사전 등록대로 R5399의 독립 시험에서는 기존 판독기를 유지한다.
+
+저장한 측정 기록은 다음 명령으로 다시 집계한다. 가중치를 사용하는 새 측정에는 이전 출력 파일이 없는 별도 실행 폴더에서 마지막 명령에 `--model "$QWEN"`을 붙인다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=4
+python -m unittest test_confirmation_projected
+python research/evaluations/rtm_carry_online_budget_confirmation_projected.py
+```
+
+### R5479 기간 근거의 분리 검산과 독립 자료 수집
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/b5620637ca9c738b1a5f35ace43ec8c8a3f03f1e) · [계산](../research/evaluations/rtm_carry_online_budget_confirmation_duration_trust.py) · [시험](../tests/test_confirmation_duration_trust.py)
+
+두 기간 가정 중 짧은 기간을 지지하는 집단과 나머지를 분리했다. 세 검사를 통해 양쪽 선택의 상보성, 학습에서 제외한 패널의 영향, 최적 계수와 빈 칸 처리를 검증했다. 이 후속 탐색은 과거 R5264에만 적용한다.
+
+독립 시험은 [네 번째 관측](../research/results/rtm-autoresearch-5435-observations.json.gz)과 [입력](../research/results/rtm-autoresearch-5439-replication-inputs.npz)까지 준비했다. 누적 요청 식별자는 946,432개다. 새 요청 65,536건은 서로 다르고 기존 880,896건과 겹치지 않는다. 새 도구 이력의 정답은 아직 요청하지 않았다.
