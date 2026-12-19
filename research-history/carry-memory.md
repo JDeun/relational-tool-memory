@@ -2048,6 +2048,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [가중치를 고정하고 시간 정보만 교체](../research/results/rtm-autoresearch-5164-gate-clockswap.json)하니 세 후보 모두 항상 직후라고 알려 준 경우가 실제 시간보다 평균 오차와 최악 손해가 작았다. 반대로 시간을 바꾸면 평균은 더 좋고 최악 손해는 컸다. R5163의 개선이 정확한 시간 판독에서 왔다는 해석은 지지되지 않았다. [대조별 점수](experience-trust-followup.md#r5164-학습한-시계를-고정하거나-뒤집은-결과)
 
+## 시간 정보를 숨기고 같은 표 두 개를 학습하면 어떨까
+
+[두 표에 같은 손실을 절반씩 배정한 대조](../research/results/rtm-autoresearch-5165-gate-notime.json)에서 세 후보 모두 실제 시간으로 학습하고 평가한 R5163보다 평균 오차는 작았고 최악 손해는 더 컸다. 두 표가 학습한 값은 초기값에서 멀어지는 벌점과 Adam의 ε을 두 배로 둔 단일 표와 정확히 같았다. [검산과 해석](experience-trust-followup.md#r5165-시간을-숨긴-두-표와-한-표의-일치)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3032,6 +3036,7 @@ check_result online_budget_gate_coupled 5161-gate-coupled
 check_result online_budget_gate_elapsed 5162-gate-elapsed --folder "$work/elapsed5162"
 check_result online_budget_gate_clockfit 5163-gate-clockfit --folder "$work/elapsed5162"
 check_result online_budget_gate_clockswap 5164-gate-clockswap --folder "$work/elapsed5162"
+check_result online_budget_gate_notime 5165-gate-notime --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
