@@ -20165,3 +20165,49 @@ R4754에서 직접 계산을 크게 줄일 수 있어야 하는 경우를 확인
 관계 제거는 항상 E를 사용한다. 직접·독립 행렬·작은 신경망·쌍선형 근사·혼합 미분의 같은 철회 규칙, 반대 부호에서 철회, 같은 내부 가중치의 첫 확인 또는 기존 시점 원인 추정, R4700 내부와 직접, 첫 확인, 고정 갱신 F와도 비교한다. 예측 변화가 가능한 양의 확률 경로에서 철회 비중을 기록한다. 같은 관측이면 철회 후 예측이 일치해야 한다.
 
 개발 자료 R3086·R3246·R3456에서 12개 조건과 13개 대조의 156개 단측 95% 동시 하한이 전부 양수이고 첫 확인보다 오차가 큰 보호 구간이 60개 중 없어야 통과한다. 학습 순서 5개의 평균 손실을 쓰고 R4700과 같은 이력 제외 및 층화 재표집을 20,000회 실시한다. 시드는 476801~476806이다. R3456의 시점 이동 규칙 변경 두 구간은 E보다 나아지지만 전체 12개 조건 중 절반 이상에서는 E보다 나빠질 것으로 예상한다. 개발 자료를 재사용하므로 통과해도 새 독립 시험이 필요하다.
+
+### R4768 내부 판독의 부호로 추가 확인을 철회한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/db98de62) · [코드](../research/evaluations/rtm_carry_online_budget_signed_withdrawal.py) · [결과](../research/results/rtm-autoresearch-4768-signed-withdrawal.json)
+
+E가 첫 확인 예측을 10⁻¹² 넘게 바꾸는 경로에서 배정 확률을 합하면 7,899.30이었다. 그중 내부 판독은 평균 49.8461%, 직접 판독은 53.4920%에서 E 대신 첫 확인을 썼다. 아래는 첫 확인 대비 Brier 감소량의 10⁶배다. 반대 부호에서는 양수일 때만 철회했다.
+
+| 구간 | 내부 | 같은 규칙의 직접 | 철회 없는 E | 반대 부호 | R4700 내부 |
+|---|---:|---:|---:|---:|---:|
+| 전체 평균 | 12.5897 | 20.1975 | 27.2091 | 14.6194 | 28.5257 |
+| R3456 시점 이동 규칙 변경 경보 | −109.7366 | −141.0339 | −149.7638 | −40.0271 | −127.4897 |
+| R3456 시점 이동 규칙 변경 넷째 | −110.4889 | −140.6893 | −149.5555 | −39.0666 | −127.2647 |
+
+두 예상이 모두 맞았다. 두 규칙 변경 구간의 손해는 줄었으나 반대 부호에서 철회하면 더 많이 줄었다. 전체 조건에서 E를 앞선 곳은 0개, 같은 규칙의 직접을 앞선 곳은 2개였다. 첫 확인보다 손해인 보호 구간은 E의 14개에서 18개로 늘었다. 156개 단측 95% 동시 하한 중 양수는 없었고 채택하지 않았다. 같은 관측에서 예측 차이는 7.78×10⁻¹⁶ 미만이었다. 대조 점수와 동시 하한 검산 차이는 1.97×10⁻¹⁹ 미만이었고 계산 두 번의 파일이 같았다.
+
+### R4752 복귀 가능성을 학습에 반영한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/eaf7cbe7) · [학습과 평가 코드 고정](https://github.com/JDeun/relational-tool-memory/commit/f16e8ff9) · [결과](../research/results/rtm-autoresearch-4752-recovery-score.json) · [대조 판독 시간](../research/results/rtm-autoresearch-4735-recovery-times.json)
+
+| 순서 | 학습과 판독 | 시간 | 독립 행렬 | 입력 교체 |
+|---|---|---|---|---|
+| 331301 | [R4721](../research/results/rtm-autoresearch-4721-recovery-write.npz) | [R4721](../research/results/rtm-autoresearch-4721-recovery-write.json) | [R4726](../research/results/rtm-autoresearch-4726-recovery-untied.npz) | [R4731](../research/results/rtm-autoresearch-4731-recovery-replay.npz) |
+| 331302 | [R4722](../research/results/rtm-autoresearch-4722-recovery-write.npz) | [R4722](../research/results/rtm-autoresearch-4722-recovery-write.json) | [R4727](../research/results/rtm-autoresearch-4727-recovery-untied.npz) | [R4732](../research/results/rtm-autoresearch-4732-recovery-replay.npz) |
+| 331303 | [R4723](../research/results/rtm-autoresearch-4723-recovery-write.npz) | [R4723](../research/results/rtm-autoresearch-4723-recovery-write.json) | [R4728](../research/results/rtm-autoresearch-4728-recovery-untied.npz) | [R4733](../research/results/rtm-autoresearch-4733-recovery-replay.npz) |
+| 331304 | [R4724](../research/results/rtm-autoresearch-4724-recovery-write.npz) | [R4724](../research/results/rtm-autoresearch-4724-recovery-write.json) | [R4729](../research/results/rtm-autoresearch-4729-recovery-untied.npz) | [R4734](../research/results/rtm-autoresearch-4734-recovery-replay.npz) |
+| 331305 | [R4725](../research/results/rtm-autoresearch-4725-recovery-write.npz) | [R4725](../research/results/rtm-autoresearch-4725-recovery-write.json) | [R4730](../research/results/rtm-autoresearch-4730-recovery-untied.npz) | [R4735](../research/results/rtm-autoresearch-4735-recovery-replay.npz) |
+
+첫 확인 대비 Brier 감소량의 10⁶배다. Qwen3.5-0.8B 다섯 학습 순서의 손실을 평균했다. 항상 내부는 같은 가중치로 복귀 선택을 풀었다.
+
+| 개발 시험 | 내부 | 관계 제거 | 직접 | 작은 신경망 | R4700 내부 | R4700 직접 | 항상 내부 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 42.8936 | 42.8272 | 42.5848 | 42.7462 | 42.9735 | 42.9140 | 41.4987 |
+| R3246 | 33.7879 | 33.7753 | 33.8655 | 34.1420 | 33.7389 | 34.0152 | 32.1499 |
+| R3456 | 9.0081 | 8.7212 | 8.9440 | 8.9735 | 8.8647 | 8.9947 | 6.8885 |
+| 평균 | 28.5632 | 28.4412 | 28.4648 | 28.6206 | 28.5257 | 28.6413 | 26.8457 |
+
+두 예상이 맞았다. 출처 일치 복귀의 평균 이득은 R4700 내부의 19.0020에서 19.4881로 늘었다. 같은 학습의 직접은 19.2901이었다. 복귀 구간에서 직접을 앞선 곳은 12개 중 4개, 전체에서는 5개였다. 전체에서 관계 제거에 앞선 곳은 6개, 항상 내부에 앞선 곳은 12개였다. R4753의 상한과 일치하게 보호 구간 12개에서 손해가 남았다. 168개 단측 95% 동시 하한 중 양수는 없었고 채택하지 않았다.
+
+다섯 순서의 판독 구간 시간 합계는 내부 17.2603초, 직접 0.0090초였다. 로컬에서 공통 준비를 제외하고 측정한 값으로, 서비스 응답 시간이나 GB10 성능을 뜻하지 않는다. 일반 입력 6개의 로짓은 그대로였다. 같은 관측에서 예측 차이는 4.31×10⁻¹⁴ 미만이고, 대조 재현과 동시 하한 검산 차이는 2.17×10⁻¹⁹ 미만이었다. 입력 파일 15개의 해시를 대조했고 두 채점 파일이 같았다.
+
+저장한 결과는 재현 목록의 명령으로 검산할 수 있다. 재학습은 기존 산출물이 없는 별도 복제본에서 로컬 Qwen3.5-0.8B 체크포인트 경로를 지정한다.
+
+```bash
+python research/evaluations/rtm_carry_online_budget_recovery_fit.py train "$model"
+python research/evaluations/rtm_carry_online_budget_recovery_fit.py controls "$model"
+```

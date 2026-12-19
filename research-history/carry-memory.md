@@ -1774,6 +1774,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [요청마다 정답을 미리 아는 경우의 필요조건 R4754](../research/results/rtm-autoresearch-4754-override-range.json)에서 조절 가능한 비중이 적어도 약 70.70%여야 모든 구간에서 첫 확인과 같거나 더 좋아질 가능성이 있었다. 직접 계산을 줄이기만 하면 약 76.39%가 필요했고 늘리기만 하면 12개 구간에서 손해가 남았다. 이 수치만큼 바꾸면 실제로 개선된다는 보장은 없다.
 
+## 내부 신호가 음수이면 추가 확인을 무시해도 될까
+
+[철회 규칙을 적용한 개발 시험 R4768](../research/results/rtm-autoresearch-4768-signed-withdrawal.json)에서 예측이 바뀔 수 있는 경로의 배정 질량 중 49.85%가 첫 확인으로 돌아갔다. R3456 시점 이동 규칙 변경 두 구간의 손해가 줄었지만 전체 12개 조건 모두 직접 계산 평균 E를 유지하는 편이 좋았다. 내부 판독의 부호만으로 반영을 철회하는 방식은 채택하지 않았다.
+
+## 복귀할 때 쓰는 기억을 복귀가 유력할 때만 학습하면 좋아질까
+
+[선택 학습 R4752](../research/results/rtm-autoresearch-4752-recovery-score.json)에서 복귀 가능성이 가장 클 때만 내부 판독을 반영하면 같은 가중치를 항상 반영하는 경우보다 12개 전체 조건 모두에서 오차가 줄었다. 같은 방식으로 학습한 직접 계산에는 5개 조건에서 앞섰다. 60개 보호 구간 중 12개에서 손해가 남았고 168개 비교 모두 통계적 우위가 확인되지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2655,6 +2663,10 @@ python research/evaluations/rtm_carry_online_budget_arrival_hold.py --check
 check_result online_budget_arrival_hold 4720-arrival-hold
 check_result online_budget_recovery_gate_bound 4753-recovery-bound
 check_result online_budget_override_range 4754-override-range
+check_result online_budget_signed_withdrawal 4768-signed-withdrawal
+python research/evaluations/rtm_carry_online_budget_recovery_fit.py check
+python research/evaluations/rtm_carry_online_budget_recovery_score.py --check
+check_result online_budget_recovery_score 4752-recovery-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
