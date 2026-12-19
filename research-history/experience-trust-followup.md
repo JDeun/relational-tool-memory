@@ -19607,3 +19607,28 @@ export PYTHONPATH=.:tests:research/runtime:research/evaluations
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python research/evaluations/rtm_carry_online_budget_initial_limits.py
 ```
+
+### R4520·R4524·R4525 네 번째 판독과 전체 예산 검산
+
+[네 번째 교차 예측](../research/results/rtm-autoresearch-4520-short-cross.npz) · [Qwen 판독](../research/results/rtm-autoresearch-4524-short-scores.npz) · [실행 시간](../research/results/rtm-autoresearch-4524-short-scores.json) · [네 반복의 검산](../research/results/rtm-autoresearch-4531-budget-audit.json) · [Gemma 입력](../research/results/rtm-autoresearch-4525-short-input.npz)
+
+네 번째 반복은 이력 256개 중 100개에서 후속 판독이 가능했다. 입력 2,441개의 판독 검산 오차는 9.26×10⁻¹² 미만이었고 일반 문장 여섯 개의 로짓은 그대로였다. 처음 판독 시 같은 정보를 받은 경로 1,818쌍과 후속 판독 시의 666쌍은 판독 차이가 4.55×10⁻¹² 미만이었다. 네 반복에서 여섯째 관측까지 같은 경로 8,962쌍의 배정 기준은 정확히 일치했다. 초기와 후속 판독 검산에 각각 7,526쌍과 2,832쌍을 사용했다. 두 번 검산한 예산 파일이 일치했고 배정 확률의 최대 차이는 2.23×10⁻¹⁶ 미만이었다.
+
+전체 이력 1,024개 중 후속 판독이 가능한 이력은 388개다. GB10으로 보낸 압축 파일은 정답 없이 9,429개 고유 입력, R4388의 학습 순서별 가중치 다섯 세트와 각 원본의 해시로 구성했다. 전송 전후 SHA-256은 `f9ed095a6870cda755e58aa3f9f7b6037e676f4155f85bb0b805d9e8f375fe83`으로 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_short
+python "${p}_budget_audit.py"
+```
+
+저장된 판독이 없는 깨끗한 생성 환경에서는 위 검산 전에 다음 명령으로 Qwen 계산과 Gemma 입력 생성을 재현한다. MODEL은 Qwen3.5-0.8B 경로다.
+
+```sh
+for i in 0 1 2 3
+do
+  python "${p}_predict.py" --panel "$i" --model "$MODEL"
+done
+python "${p}_export.py"
+```
