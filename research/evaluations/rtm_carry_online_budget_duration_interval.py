@@ -62,6 +62,9 @@ class Study(joint.Study):
             self.band = DurationInterval(obs[3][:, 8], estimates)
             self.update = direct.predict(self.reader.data, t, obs)[0]
         pred = super().forecasts(i, name, obs, raw)
+        return self.transform(obs, pred)
+
+    def transform(self, obs, pred):
         return project(self.band, pred, self.update)
 
     def details(self, pred, first, target):

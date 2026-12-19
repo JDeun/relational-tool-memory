@@ -2440,6 +2440,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 기간을 섞는 방식의 비교](experience-trust-followup.md#r5340-기간-가중치를-다시-계산한-직접-정정-결과)에서 가중치를 그대로 둔 경우와 비교하면 통상 환경은 두 일정 모두 개선됐고 이동 환경은 두 일정 모두 악화됐다. 약화 F와 비교하면 네 조건 모두 뒤졌다.
 
+## 고장 기간을 다시 추정해 내부 기억과 결합한 결과
+
+[Qwen과 Gemma에 같은 갱신을 넣은 결과](experience-trust-followup.md#r5341-기간-판단을-내부-보정에-반영한-결과)에서 두 모델 모두 이동 환경의 고장 중 손해는 줄고 복구 후 손해는 늘었다. 전체 오차는 R5331보다 여덟 조건 모두에서 컸다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3527,6 +3531,7 @@ do
   cmp "$work/$file" "research/results/$file"
 done
 check_result online_budget_duration_reweight 5340-duration-reweight
+check_result online_budget_duration_internal 5341-duration-internal
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
