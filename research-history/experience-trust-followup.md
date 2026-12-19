@@ -21246,3 +21246,76 @@ python "${p}_transfer_duration.py" --folder "$work" --build 0 1 2 3
 python "${p}_transfer_duration.py" --folder "$work" | cmp - research/results/rtm-autoresearch-4995-transfer-duration-checks.json
 python "${p}_constant_imitation.py" --fit | cmp - research/results/rtm-autoresearch-5003-imitation-fit.json
 ```
+
+### R5000 다른 이력에서 정정 시점을 검증한 결과
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/7f59b0bf) · [144개 정책 고정](https://github.com/JDeun/relational-tool-memory/commit/8ad76a38) · [이전 결과](../research/results/rtm-autoresearch-5000-transfer-game.json) · [요청별 재계산](../research/evaluations/rtm_carry_online_budget_transfer_checks.py) · [검산 결과](../research/results/rtm-autoresearch-5002-transfer-checks.json)
+
+R4540 네 반복에서 학습한 정책을 R4920의 별도 이력 1,024개, 요청 65,536건에서 다시 학습하지 않고 평가했다. 두 표본의 요청은 겹치지 않지만 R4920은 다른 정책으로 결과를 이미 확인한 자료다. 새로운 확증 시험으로 세지 않는다.
+
+후속 관측을 기다리는 정책에서 첫 확인 대비 네 조건 평균 Brier 감소량에 10⁶을 곱했다. 손해는 20개 보호 구간 중 첫 확인보다 오차가 커진 곳의 수다. 동시 우위는 내부 후보가 같은 방식의 직접 계산과 관계 제거를 모두 앞선 전체 조건 수다.
+
+| 후보 | 표현 | 내부 | 직접 계산 | 관계 제거 | 쌍선형 근사 | 손해 | 동시 우위 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Qwen R4388 | 평균 복제 | 2.118432 | 1.789412 | 1.880124 | 1.925586 | 10 | 2/4 |
+| Gemma R4388 | 평균 복제 | 2.190457 | 1.789412 | 1.880124 | 1.924449 | 10 | 4/4 |
+| Qwen R4476 | 평균 복제 | 1.414164 | 1.652180 | 1.880124 | 1.582581 | 6 | 2/4 |
+| Qwen R4388 | 두 좌표 | 1.630532 | 2.086315 | 1.880124 | 1.691216 | 6 | 2/4 |
+| Gemma R4388 | 두 좌표 | 0.800030 | 2.086315 | 1.880124 | 1.920526 | 6 | 0/4 |
+| Qwen R4476 | 두 좌표 | 0.816362 | 1.546238 | 1.880124 | 1.181946 | 6 | 0/4 |
+
+등록한 세 예상에 부합했다. 평균 복제에서 두 R4388 후보가 직접 계산과 관계 제거를 평균으로 앞섰다. 그러나 손해 구간 한 곳이라는 결과는 재현되지 않았다. 같은 대기 조건에서 답의 확률 대조는 2.732361에 손해 6개였다. 기존 R4920의 별도 고정 갱신 F는 28.404802에 손해 8개였다. 첫 확인과 비교한 평균 이득이 양수여도 더 강한 정책에는 뒤질 수 있다.
+
+초기에만 정정을 허용한 내부 정책은 모두 첫 확인을 그대로 유지했다. 두 시기 모두 허용해도 내부 후보 여섯 조합 중 다섯 조합은 후속 전용과 네 반복 전체에서 같은 구간별 이득을 냈다. 예외인 Qwen R4476 두 좌표는 두 시기에서 0.540507, 후속만 허용했을 때 0.816362였다. 정정 시기를 바꾸는 것만으로 손해를 없애지 못했다.
+
+R5000의 144가지, R5001의 신호 교체 36가지, R5002의 48가지에 대해 모서리 가중치에서 요청별 예측을 직접 재구성했다. 고정 정책과 신호 교체는 반복별로, R5002는 네 반복의 평균을 대조했다. 정정량을 모은 행렬에서 구한 결과와의 최대 차이는 7.29×10⁻¹⁹ 미만이었다. 네 행렬과 각 채점 파일을 두 번 생성해 파일별로 일치하는지 확인했다.
+
+### R5001–5003 기억 신호의 기여와 고정 비율로 설명되는 부분
+
+[같은 정정 함수에서 신호만 교체](../research/results/rtm-autoresearch-5001-fixed-head.json) · [공통 기준에서 학습한 정정](../research/results/rtm-autoresearch-5002-anchor-score.json) · [고정 비율로 모방](../research/results/rtm-autoresearch-5003-imitation-score.json)
+
+R5001에서는 반영 규칙을 고정한 채 판독 신호를 교체했다. 후속 관측만 쓰는 평균 복제에서 R4920의 세 후보 모두 같은 함수의 관계 제거와 쌍선형 근사를 동시에 앞선 조건은 네 개 중 두 곳이었다. Gemma R4388과 Qwen R4476은 R4540에서는 신호를 지우면 오차가 줄었다. R4920에서는 Gemma의 방향이 바뀌고 Qwen R4476은 그대로였다. 세 예상에 부합했다. 두 자료에서 동시에 모든 대조와 구간 조건을 통과한 후보가 없었다.
+
+R5002에서는 신호가 없을 때 동일한 기준 정책을 복원하도록 학습했다. R5003에서는 R4540의 정답을 새로 참조하지 않고 이 정책의 출력을 최대한 가깝게 모방하는 고정 비율을 구했다. 아래는 R4920에서 관계 신호를 지운 기준 대비 Brier 이득 차이의 10⁶배다. 고정 비율의 이득과 이력별 조절의 추가 이득을 더하면 전체 이득이 된다. 반올림으로 마지막 자리 차이가 있다.
+
+| 후보 | 표현 | 고정 비율 | 이력별 조절 | 전체 |
+|---|---|---:|---:|---:|
+| Qwen R4388 | 평균 복제 | 0.023475 | −0.004270 | 0.019205 |
+| Qwen R4388 | 두 좌표 | 0.023475 | −0.004270 | 0.019205 |
+| Gemma R4388 | 평균 복제 | 0.068695 | −0.007983 | 0.060712 |
+| Gemma R4388 | 두 좌표 | 0.088923 | −0.036354 | 0.052569 |
+| Qwen R4476 | 평균 복제 | 0.017845 | 0.001360 | 0.019204 |
+| Qwen R4476 | 두 좌표 | 0.114422 | −0.091380 | 0.023042 |
+
+R5002의 첫 예상은 틀렸다. 기준을 앞선 조합은 R4540과 R4920에서 공통으로 여섯 중 다섯이었다. R4920만 보면 여섯 모두였다. 다만 첫 확인보다 손해인 구간은 모두 10개로 늘었다. 이력이 바뀌어도 네 조건과 보호 구간의 기준을 모두 만족하는 조합은 없을 것이라는 예상은 맞았다.
+
+R5003은 두 예상 모두 맞았다. 모방보다 평균 이득이 큰 조합은 R4540에서 세 개, R4920에서 한 개뿐이었다. 공통으로 앞선 것은 Qwen R4476 평균 복제 한 조합이었고 R4920의 네 조건 중 두 곳에서만 모방을 앞섰다. 전체 이득의 상당 부분은 고정 비율로도 얻을 수 있었다. 이 결과로 다른 형태의 모델 내부 기억 가능성을 배제할 수 없다. R5000~5003은 모두 공개된 두 표본을 재사용한 진단이다.
+
+아래 명령은 저장한 기간 필터와 기존 학습 자료에서 평가 행렬 및 결과를 다시 만든다. 처음부터 생성하려면 R4992~4995의 명령으로 기간 필터부터 복원한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget
+work=$(mktemp -d)
+python "${p}_transfer_matrix.py" --folder "$work"
+for i in 4996 4997 4998 4999
+do
+  f=rtm-autoresearch-$i-transfer-matrix.npz
+  cmp "$work/$f" "research/results/$f"
+done
+python "${p}_transfer_game.py" --folder "$work" | cmp - research/results/rtm-autoresearch-5000-transfer-game.json
+python "${p}_fixed_head.py" | cmp - research/results/rtm-autoresearch-5001-fixed-head.json
+python "${p}_anchor_read.py" | cmp - research/results/rtm-autoresearch-5002-anchor-score.json
+python "${p}_constant_imitation.py" | cmp - research/results/rtm-autoresearch-5003-imitation-score.json
+python "${p}_transfer_checks.py" > "$work/requests.json"
+python "${p}_transfer_checks.py" --audit "$work/requests.json" | cmp - research/results/rtm-autoresearch-5002-transfer-checks.json
+```
+
+### R5004 두 자료에서 모든 보호 구간의 손해를 함께 없앨 수 있을까
+
+R4540에서 1개였던 평균 복제 후속 정책의 손해 구간이 R4920으로 옮기자 6~10개가 됐다. 학습 표본의 차이와 정책 구조의 한계를 분리한다. 이미 공개된 두 자료 각각의 네 반복을 균등 평균한다. 각 자료의 보호 구간 20개를 따로 유지해 총 40개다. 자료에 따라 정책을 다르게 정하지 않는다. 자료 하나만 쓰는 경우도 각각 판정해 두 자료를 합칠 때의 차이를 검사한다. 새 이력의 성능을 추정하는 시험으로 쓰지 않는다.
+
+R4990의 두 시기 정책과 R4991의 후속 전용 정책을 각각 대상으로 한다. 세 후보, 두 표현, 여덟 신호에 대해 R4980과 같은 방향 미분 선형계획으로 40개 구간에서 가장 작은 기울기를 최대화한다. 각 정정 방향의 비중은 음수가 아니며 합은 1이다. 훈련 행렬의 배정밀도 값을 유리수로 읽는다. 이득의 선형항에서 구한 최대 최소 기울기가 −10⁻¹²보다 작으면 모든 보호 구간에서 손해를 피하는 자명하지 않은 정정이 불가능하다. 구간별 비중과 미분을 함께 저장한다. 10⁻¹²보다 크면 R4980과 같은 방식으로 실제 이동량을 구해 양쪽 자료의 모든 구간에 양의 이득이 있는지 검산한다. 그 사이 값은 미판정으로 둔다. 곡률이 모든 구간에서 0인 방향은 전체 조건에서도 신호가 없는지 별도로 확인한다.
+
+후속 관측 뒤에만 정정하는 내부 후보와 표현 여섯 조합 중 넷 이상에서 두 자료를 함께 지키는 해가 없을 것으로 예상한다. 초기와 후속을 함께 허용한 경우에도 여섯 조합 중 셋 이상이 불가능할 것으로 예상한다. 관계 제거 정책은 두 방식에서 모두 한계가 드러날 것으로 예상한다. 이 판정은 고정한 신호와 주어진 행동의 조합에만 적용된다.
