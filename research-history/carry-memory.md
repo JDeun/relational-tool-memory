@@ -2144,6 +2144,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [훈련 여유를 남긴 혼합과 고정 절반 혼합](../research/results/rtm-autoresearch-5188-gate-fallback.json)에서 세 후보 모두 평균 오차가 줄었지만 최악의 손해가 커졌다. 특히 Qwen R4388에서 절반 혼합은 직접 계산과 관계 제거 재학습을 평균으로 앞섰으나 약화 F에 미달했다. [비율과 손해](experience-trust-followup.md#r5188-훈련-기준을-지키며-약화-f를-섞은-결과)
 
+## 시험마다 혼합 비율을 최적으로 고르면 해결될까
+
+[전체 비율의 수치 상한](../research/results/rtm-autoresearch-5189-gate-raybound.json)을 구했다. 정답을 알고 시험마다 다른 비율을 허용해도 R5186 주 후보와 약화 F를 하나의 비율로 섞는 방식은 세 후보와 세 환경의 아홉 조합에서 모두 기준에 미달했다. [해당 구간과 한계](experience-trust-followup.md#r5189-공통-혼합-비율의-한계)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3154,6 +3158,7 @@ check_result online_budget_gate_phaseablation 5185-gate-phaseablation --folder "
 check_result online_budget_gate_maskfit 5186-gate-maskfit --folder "$work/elapsed5162"
 check_result online_budget_gate_rescore 5187-gate-rescore --folder "$work/elapsed5162"
 check_result online_budget_gate_fallback 5188-gate-fallback --folder "$work/elapsed5162"
+check_result online_budget_gate_raybound 5189-gate-raybound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
