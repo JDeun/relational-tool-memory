@@ -41,8 +41,12 @@ def solve(stats):
     return beta[..., 0]
 
 
+def reference(q, direct, bd):
+    return q + 0.1 * (np.clip(q + (direct @ bd).numpy(), 0, 1) - q)
+
+
 def anchor(q, u, v, direct, base, bd, br):
-    c = q + 0.1 * (np.clip(q + (direct @ bd).numpy(), 0, 1) - q)
+    c = reference(q, direct, bd)
     proposal = np.clip(q + (base @ br).numpy(), 0, 1)
     return r.old.project_revision(
         c, r.old.old.minimax_revision(q, proposal, u, v), u, v
@@ -108,11 +112,12 @@ class Study:
                 at = torch.from_numpy(a)
                 ctx = cues(at, first, torch.from_numpy(u), torch.from_numpy(v))
                 choices = variants(raw, extras, ctx)
+                shift, context = self.action(at, first, q, x[..., -12:], bd, u, v)
                 if train:
                     for n, design in enumerate(choices):
                         r.base.add(
                             self.stats[fold, n],
-                            design * (first - at).unsqueeze(-1),
+                            design * shift.unsqueeze(-1),
                             a,
                             w,
                             y,
@@ -121,20 +126,26 @@ class Study:
                 coeff = torch.from_numpy(
                     self.beta.mean(0) if self.new else self.beta[i]
                 )
-                preds = []
-                for n, design in enumerate(choices):
-                    pred, rate = FirstFallback(coeff[n])(at, first, design)
-                    preds.append(pred.numpy())
-                    self.counts[n] += tally(w.sum(0), rate.numpy(), a != p, cur)
-                # The raw-only variant pads the last 48 coordinates with zeros.
-                assert n == 5 and not design[..., 58:].any()
-                pred, rate = FirstFallback(coeff[0])(at, first, design)
-                self.counts[6] += tally(w.sum(0), rate.numpy(), a != p, cur)
-                forecasts = np.stack(
-                    [*preds, pred.numpy(), a, np.broadcast_to(p, a.shape)]
-                )
+                forecasts = self.predictions(coeff, choices, at, first, w, cur, context)
                 self.measure(i, t, forecasts, p, y, u, v, w, sel)
         print("fit" if train else "eval", i, t, flush=True)
+
+    def action(self, at, first, q, direct, bd, u, v):
+        return first - at, None
+
+    def predictions(self, coeff, choices, at, first, w, cur, context):
+        a, p = at.numpy(), first.numpy()
+        preds = []
+        for n, design in enumerate(choices):
+            pred, rate = FirstFallback(coeff[n])(at, first, design)
+            preds.append(pred.numpy())
+            self.counts[n] += tally(w.sum(0), rate.numpy(), a != p, cur)
+        # The raw-only variant pads the last 48 coordinates with zeros.
+        assert n == 5 and not design[..., 58:].any()
+        pred, rate = FirstFallback(coeff[0])(at, first, design)
+        self.counts[6] += tally(w.sum(0), rate.numpy(), a != p, cur)
+        forecasts = np.stack([*preds, pred.numpy(), a, np.broadcast_to(p, a.shape)])
+        return forecasts
 
     def measure(self, i, t, forecasts, p, y, u, v, w, sel):
         gain = (forecasts - p) * (2 * y - p - forecasts)
@@ -152,7 +163,7 @@ class Study:
     def finish(self, labs, ref):
         self.check(False)
         den = sum(l["windows"].reshape(6, 2, -1).sum(-1).T for l in labs)
-        n = len(NAMES)
+        n = self.out.shape[-1]
         blocks = self.out[..., :8, :].reshape(4, 2, 2, 2, 4, n).transpose(
             0, 3, 1, 2, 4, 5
         ) / (32 * 64)
@@ -186,7 +197,7 @@ class Study:
 
 
 @torch.no_grad()
-def report(root):
+def evaluate(root, study_type):
     assert r.source.sha(r.DEST) == LOCK and r.source.sha(r.base.DEST) == DIRECT
     ref = json.loads(r.DEST.read_text())
     prior = json.loads(r.base.DEST.read_text())
@@ -199,7 +210,7 @@ def report(root):
     args = locks, ws, torch.from_numpy(bd[:, -12:]), torch.from_numpy(br[:, :54])
     assert r.source.sha(r.source.DEST) == r.hidden.LOCKS[0][0]
     with np.load(r.source.DEST) as z:
-        study = Study(0, z, *args)
+        study = study_type(0, z, *args)
         r.pool.replay(0, root, r.source.ROOT, study)
         study.check(True)
         beta = solve(study.stats)
@@ -208,9 +219,14 @@ def report(root):
         path = r.source.ROOT / r.pool.fixed.transfer.INPUT if new else r.source.DEST
         assert r.source.sha(path) == r.hidden.LOCKS[new][0]
         with np.load(path) as z:
-            test = Study(new, z, *args, beta)
+            test = study_type(new, z, *args, beta)
             labs, _ = r.pool.replay(new, root, r.source.ROOT, test)
             results[name] = test.finish(labs, ref[name])
+    return results, beta, ref
+
+
+def report(root):
+    results, beta, ref = evaluate(root, Study)
     return {
         "run": 5520,
         "registration": REG,
