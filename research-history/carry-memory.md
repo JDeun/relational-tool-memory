@@ -1596,6 +1596,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [개별 이력에 맞춘 교정](../research/results/rtm-autoresearch-3944-centered-score.json)은 직전 방식보다 세 개발 시험 모두에서 평균 오차가 줄었다. 자기 이력에 맞는 신호가 교환 평균보다 유리한 조건도 12개 중 2개에서 6개로 늘었다. 같은 학습 목표를 쓴 직접 계산보다 나은 조건은 6개, 관계 쓰기를 끈 대조보다 나은 조건은 5개였다. 규칙 변경 중 두 구간은 오히려 손해가 커졌다. 60개 비교에서 양의 동시 하한이 없어 채택하지 않았다.
 
+## 요청과 응답이 같은 이력에서 왔을 때 서로 도움이 됐을까
+
+[두 입력을 따로 바꿔 본 R3972](../research/results/rtm-autoresearch-3972-crossed-writes.json)에서 같은 이력의 두 입력을 유지한 내부 방식은 한쪽만 유지한 두 대조를 12개 조건 중 4개에서 모두 앞섰다. 직접 계산도 4개였다. 규칙 변경 시점을 옮긴 R3456의 변경 구간에서는 요청보다 응답 쪽 입력을 바꿀 때 손해가 크게 달라졌다. 입력을 한쪽만 바꾸면 실제로 없었던 조합이 만들어질 수 있다. 이 비교는 모델의 입력 사용 방식을 진단하며 실제 도구의 인과 효과는 측정하지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2381,6 +2385,9 @@ python research/evaluations/rtm_carry_online_budget_centered_correction_score.py
 check_result online_budget_centered_correction_score 3944-centered-score
 python research/evaluations/rtm_carry_online_budget_centered_export.py "$work/3945-centered-input.npz"
 cmp "$work/3945-centered-input.npz" research/results/rtm-autoresearch-3945-centered-input.npz
+python research/evaluations/rtm_carry_online_budget_crossed_writes.py --check
+python research/evaluations/rtm_carry_online_budget_crossed_writes_score.py --check
+check_result online_budget_crossed_writes_score 3972-crossed-writes
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

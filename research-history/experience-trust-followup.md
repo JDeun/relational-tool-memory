@@ -18144,3 +18144,27 @@ R3972 전체 점수 확인 전에 등록한다. 동일 가중치로 얻은 내�
 R3944는 응답에서만 훈련 평균을 뺐다. 요청 쪽의 상수 좌표와 평균 수준이 남아 있으면 요청이 거의 달라지지 않아도 응답에 따라 큰 보정이 가능하다. R3972와 R3984의 채점 전에 다음 변경을 정한다. 훈련에서 실제로 읽힌 32,742행의 첫 쓰기 각 열에서 평균을 빼고 모집단 표준편차와 0.05 중 큰 값으로 나눈다. 응답 쓰기, 두 방향 출력, R3944의 보상 중심화, 교차 적합, 학습 순서 다섯 개, 80회 갱신, 재판독 시점 및 관측량은 유지한다. 직접 결합, 혼합 미분 학습, MLP에도 똑같이 적용한다. 어느 한 쓰기라도 훈련 평균과 같으면 내부의 혼합 판독과 직접 곱이 0으로 돌아가는지 검산한다. 평균을 뺀 것만으로 통계적 독립이나 순수한 상호작용이 보장되지는 않는다.
 
 R3944의 12개 전체 조건, 60개 보호 구간, 교환 기준, R3820의 다섯 목표와 시험별 대조를 유지한다. R3944 내부도 대조에 넣고 그보다 8개 조건 이상 및 세 시험별 평균에서 모두 개선돼야 한다. 같은 새 입력의 직접, 관계 제거, R3856, 방향 반전, R3904 내부, R3944 내부와의 차이 72개에 시드 400401~400406으로 층화 재표집 20,000회와 단측 95% 동시 하한을 적용한다. 직접 및 관계 제거에 대해 양의 하한을 각각 하나 이상 요구한다. 자기 이력의 배정 이득은 6개보다 늘 수 있지만 두 강한 대조에 모두 안정적으로 앞서지는 못할 것으로 예상한다. 총비용과 검산 오차를 함께 남긴다. 세 개발 시험만 쓰며 R3664는 열지 않는다.
+
+### R3972 같은 이력의 두 쓰기에서 일관된 상호작용을 확인하지 못했다
+
+[계획](https://github.com/JDeun/relational-tool-memory/commit/1215a7f6) · [채점](../research/evaluations/rtm_carry_online_budget_crossed_writes_score.py) · [72개 구간의 네 조합](../research/results/rtm-autoresearch-3972-crossed-writes.json)
+
+[판독 3962](../research/results/rtm-autoresearch-3962-crossed-writes.npz) · [시간](../research/results/rtm-autoresearch-3962-crossed-writes.json)
+
+[판독 3963](../research/results/rtm-autoresearch-3963-crossed-writes.npz) · [시간](../research/results/rtm-autoresearch-3963-crossed-writes.json)
+
+[판독 3964](../research/results/rtm-autoresearch-3964-crossed-writes.npz) · [시간](../research/results/rtm-autoresearch-3964-crossed-writes.json)
+
+[판독 3965](../research/results/rtm-autoresearch-3965-crossed-writes.npz) · [시간](../research/results/rtm-autoresearch-3965-crossed-writes.json)
+
+[판독 3966](../research/results/rtm-autoresearch-3966-crossed-writes.npz) · [시간](../research/results/rtm-autoresearch-3966-crossed-writes.json)
+
+| 개발 시험 | 내부 첫 쓰기 | 내부 둘째 쓰기 | 내부 상호작용 | 직접 상호작용 |
+|---|---:|---:|---:|---:|
+| R3086 | 0.0713 | 2.3142 | −0.1915 | −0.00004 |
+| R3246 | −0.2362 | 0.1063 | 0.0371 | −0.3073 |
+| R3456 | −0.0738 | −1.4869 | 0.0755 | 0.3196 |
+
+단위는 Brier 감소량 차이의 10⁶배다. 처음 두 열의 합이 두 쓰기 모두 원래 이력에 속한 경우와 둘 다 같은 임의 이력에서 가져온 경우의 차이다. 상호작용은 AA − AB − BA + BB이며 합에 다시 더하지 않는다. 내부 상호작용이 양수인 조건은 4/12, 직접보다 큰 조건은 6/12였다. 두 쓰기가 모두 맞는 경우가 한쪽만 맞는 두 대조보다 나은 조건은 내부와 직접 모두 4/12였다. 두 지표 모두 등록 기준에 미달했다.
+
+R3456의 시점 이동 환경에서 규칙 변경 중 첫 쓰기의 기여는 두 일정에서 −0.1062, −0.1010이고 둘째는 −11.2032, −11.1786이었다. 둘째에는 이전 예측과 연관된 정보도 있어 응답 자체가 원인이라고 해석할 수 없다. 151,736개 입력 조합을 순서별로 읽었다. 검산 최대 오차는 3.34×10⁻¹⁶ 미만이고 두 번 채점한 파일이 일치했다. 이력 수는 늘지 않았다.
