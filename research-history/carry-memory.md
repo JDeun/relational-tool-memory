@@ -1850,6 +1850,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기존 자료를 다시 계산한 R4968](../research/results/rtm-autoresearch-4968-duration-score.json)에서 두 필터의 정정 방향이 같을 때만 새 답을 반영했다. Qwen R4476은 네 조건 모두에서 직접 계산과 관계 쓰기 제거보다 평균 오차가 작았지만 같은 제한의 고정 갱신 F에는 모두 뒤졌다. 손해 구간도 7개에서 8개로 늘었다. 전달 오류까지 확인됐을 때만 반영하면 Gemma는 두 대조를 네 조건에서 앞섰지만 고정 갱신을 앞선 조건은 두 곳이었다. [반복별 민감도와 검산](experience-trust-followup.md#r4968-두-기간-가정의-정정-방향을-비교한-결과)
 
+## 두 가지 정정 방법 중 하나를 고르는 데 내부 기억이 도움이 됐을까
+
+[평가할 반복을 빼고 학습한 R4973](../research/results/rtm-autoresearch-4973-clock-score.json)에서 세 후보 모두 내부 신호가 관계 쓰기 제거보다 네 조건 평균 이득이 컸다. 그러나 전달이 잘못됐는지만 보고 정정 비율을 정했을 때가 더 좋았다. 세 내부 후보 모두 짧은 변화에서 보호 구간 열 곳 전부 손해를 봤다. [방법별 결과](experience-trust-followup.md#r4973-어떤-신호로-정정-기간을-선택해야-할까)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2761,6 +2765,7 @@ check_result online_budget_guard_repeats 4963-guard-repeats
 check_result online_budget_duration_checks 4968-duration-checks
 check_result online_budget_duration_score 4968-duration-score
 check_result online_budget_duration_repeats 4968-duration-repeats
+check_result online_budget_clock_head_score 4973-clock-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
