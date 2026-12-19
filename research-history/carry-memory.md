@@ -2268,6 +2268,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5288의 확률 갱신 결과](experience-trust-followup.md#r5288-오류율-분포를-갱신해-수정-기준을-고른-결과)에서 두 후보 모두 네 일정의 평균 연결 정확도가 R5281보다 높아졌지만 오류율 하락 직후 두 묶음의 손해가 더 커졌다. [R5289 계획](experience-trust-followup.md#r5289-과거-관측만으로-선택한-수정-기준이-하락-직후-손해를-피할-수-있을까)은 두 일정의 과거 관측이 동일한 시점에서 손해를 피하기 위한 비용을 구한다.
 
+## 드문 오류에서 손해를 막으려면 얼마나 양보해야 할까
+
+[R5289 상한](experience-trust-followup.md#r5289-같은-과거를-본-뒤-하락-직후-손해를-피하는-데-드는-비용)에서 R4476 내부의 최대 이득은 0.305%p 줄었으나 직접 계산에서는 줄지 않았다. [R5290의 두 백본 비교 계획](experience-trust-followup.md#r5290-고장에-대비한-공통-기준-위에서-r4476의-효과가-두-백본에-모두-남을까)은 같은 이력에 대한 내부 보정 효과를 따로 측정한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3306,6 +3310,7 @@ check_result online_budget_paired_anchor 5282-paired-anchor
 check_result online_budget_paired_bilinear 5286-paired-bilinear
 check_result online_budget_paired_blocks 5287-paired-blocks
 check_result online_budget_delayed_posterior 5288-delayed-posterior
+check_result online_budget_proposal_bound 5289-proposal-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
