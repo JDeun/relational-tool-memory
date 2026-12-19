@@ -2612,6 +2612,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [남은 요청을 고려한 배정](experience-trust-followup.md#r5389-남은-요청-수에-따라-확인-대상을-바꾼-결과)에서 답을 활용할 수 있는 요청 수가 평균 12.96에서 14.14로 늘었다. 확인 횟수는 같다.
 
+## 확인 배정과 예측 방식을 함께 비교한 결과
+
+[다섯 배정과 열두 예측 방식](experience-trust-followup.md#r5390-확인-대상과-예측-방식을-교차해-채점한-결과)을 비교했다. 남은 요청 수를 반영하자 기존 배정에 비해 통상 환경은 나아지고 고장 양상을 바꾼 환경은 악화됐다. 평균은 두 백본 모두 낮아졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3751,6 +3755,7 @@ cmp "$work/check.npz" research/results/rtm-autoresearch-5387-stream-feedback-pat
 check_result online_budget_stream_feedback_score 5388-stream-feedback-score
 python research/evaluations/rtm_carry_online_budget_stream_horizon.py --output "$work/check.npz"
 cmp "$work/check.npz" research/results/rtm-autoresearch-5389-stream-horizon.npz
+check_result online_budget_stream_horizon_score 5390-stream-horizon-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
