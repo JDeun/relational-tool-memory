@@ -9,6 +9,8 @@ from .rtm_phase_trust import PhaseTrustGate
 class TernaryPhaseTrust(PhaseTrustGate):
     """A nine-way read of weak and signed coordinates for one frozen reader."""
 
+    state_count = 12
+
     def __init__(self, thresholds):
         nn.Module.__init__(self)
         if (
@@ -19,7 +21,7 @@ class TernaryPhaseTrust(PhaseTrustGate):
             raise ValueError("Expected three pairs of nonnegative thresholds")
         self.register_buffer("thresholds", thresholds.detach().clone())
         logits = torch.zeros(
-            (12, 9, 6), device=thresholds.device, dtype=thresholds.dtype
+            (self.state_count, 9, 6), device=thresholds.device, dtype=thresholds.dtype
         )
         logits[..., 5] = 3.0
         self.logits = nn.Parameter(logits)
@@ -41,4 +43,23 @@ class TernaryPhaseTrust(PhaseTrustGate):
         state = self.state(common)
         signal = self.signal(common, initial, current)
         idx = self.index(signal, self.thresholds[state // 4])
+        return state, torch.nn.functional.one_hot(idx, 9).to(initial.dtype)
+
+
+class ConfidencePhaseTrust(TernaryPhaseTrust):
+    """Split the states by whether the last observed odds reach three to one."""
+
+    state_count = 24
+
+    @staticmethod
+    def state(common):
+        strong = common[..., 5].abs() >= 0.5
+        return PhaseTrustGate.state(common) + 12 * strong.long()
+
+    def encode(self, common, initial, current):
+        if common.shape[:-1] != initial.shape[:-1]:
+            raise ValueError("Mismatched observation batch")
+        state = self.state(common)
+        signal = self.signal(common, initial, current)
+        idx = self.index(signal, self.thresholds[(state % 12) // 4])
         return state, torch.nn.functional.one_hot(idx, 9).to(initial.dtype)

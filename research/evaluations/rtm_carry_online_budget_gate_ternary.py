@@ -67,17 +67,18 @@ def observations(panel, info, thresholds):
     return state, q, group, b[:, 1:], c[:, 1:, 1:]
 
 
-def compress(item):
+def compress(item, states=12):
     state, q, group, b, c = item
     r, key = group.T
-    pos = (key * 12 + state[r]) * 9
+    size = states * 9
+    pos = (key * states + state[r]) * 9
     codes = q.argmax(-1)[r]
-    linear = b.new_zeros(24 * 108, 5)
-    square = c.new_zeros(24 * 108, 5, 5)
+    linear = b.new_zeros(24 * size, 5)
+    square = c.new_zeros(24 * size, 5, 5)
     for col in codes.T:
         linear.index_add_(0, pos + col, b)
         square.index_add_(0, pos + col, c)
-    return linear.reshape(24, 108, 5) / 5, square.reshape(24, 108, 5, 5) / 5
+    return linear.reshape(24, size, 5) / 5, square.reshape(24, size, 5, 5) / 5
 
 
 def report():

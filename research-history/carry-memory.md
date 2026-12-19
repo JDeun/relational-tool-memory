@@ -2028,6 +2028,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [같은 수의 신호 구간을 사용한 검사](../research/results/rtm-autoresearch-5158-gate-rotate.json)에서는 여덟 경로 모두 세 시험에 공통으로 쓸 규칙이 없었다. 변환 전 공통 해가 있던 두 외부 경로도 해가 사라졌다. [방법과 기각한 예측](experience-trust-followup.md#r5158-두-신호를-회전한-결과)
 
+## 확신의 강도에 따라 기억을 다르게 쓰면 더 안전할까
+
+[새 정정 층을 학습한 결과](../research/results/rtm-autoresearch-5159-gate-confidence.json)에서 세 후보 모두 이전 구조보다 평균 오차와 최악의 손해가 커졌다. Gemma는 같은 크기의 직접 계산과 같은 가중치의 관계 제거보다 평균 오차가 작았지만, 기존 약화 F에 뒤졌다. [비교표와 재현 방법](experience-trust-followup.md#r5159-예상한-답의-확률을-네-구간으로-나눈-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3006,6 +3010,7 @@ check_result online_budget_gate_ternary 5155-gate-ternary
 check_result online_budget_gate_ternaryfit 5156-gate-ternaryfit
 check_result online_budget_gate_pooled 5157-gate-pooled
 check_result online_budget_gate_rotate 5158-gate-rotate
+check_result online_budget_gate_confidence 5159-gate-confidence
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -14,16 +14,16 @@ PREV = "d4194bb5c2bacb51a953c3bc17f71870be341941972a4adf1de3812629d083e3"
 
 
 def score(b, c, logits):
-    z = logits.softmax(-1)[..., 1:].reshape(108, 5)
+    z = logits.softmax(-1)[..., 1:].reshape(-1, 5)
     return ((b - (c @ z[..., None]).squeeze(-1)) * z).sum((-2, -1))
 
 
-def check(panel, info, thresholds, a, mode, compressed, logits):
+def check(panel, info, thresholds, a, mode, compressed, logits, gate_type=ternary.Gate):
     # Use the runtime API for each seed, independent of the shortcut table index.
     common, idx, read, group, b, c = panel
     r, k = group.T
     m = basis.MODES.index(mode)
-    gate = ternary.Gate(thresholds[:, 0])
+    gate = gate_type(thresholds[:, 0])
     with torch.no_grad():
         gate.logits.copy_(logits)
     dist = []
@@ -34,7 +34,8 @@ def check(panel, info, thresholds, a, mode, compressed, logits):
     prob = torch.stack(dist, dim=1)
     state, signal = info
     direct = gate.logits.softmax(-1)[
-        state[:, None], ternary.Gate.index(signal, thresholds[state // 4])
+        gate_type.state(common)[:, None],
+        ternary.Gate.index(signal, thresholds[state // 4]),
     ]
     assert torch.equal(prob, direct)
     actual = -basis.archive.fit.losses(prob[r, :, 1:], b[:, 1:], c[:, 1:, 1:])
@@ -50,13 +51,13 @@ def check(panel, info, thresholds, a, mode, compressed, logits):
     return errors
 
 
-def fit(data, main):
+def fit(data, main, gate_type=ternary.Gate):
     assert len(data) == 8
     b, c = [
         torch.stack(v).reshape(2, 4, *v[0].shape).mean(1).flatten(0, 1)
         for v in zip(*data, strict=True)
     ]
-    gate = ternary.Gate(b.new_zeros(3, 2))
+    gate = gate_type(b.new_zeros(3, 2))
     init = gate.logits.detach().clone()
     opt = torch.optim.Adam(gate.parameters(), lr=0.05)
     trace = []
@@ -73,7 +74,13 @@ def fit(data, main):
     return gate.logits.detach().clone(), trace
 
 
-def evaluate(panels, a, arm, main, prev, frozen):
+def evaluate(panels, a, arm, main, prev, frozen, gate_type=ternary.Gate):
+    def compress(panel, info, cuts):
+        _, q, group, b, c = ternary.observations(panel, info, cuts)
+        return ternary.compress(
+            (gate_type.state(panel[0]), q, group, b, c), gate_type.state_count
+        )
+
     raw = {}
     weights = {}
     checks = []
@@ -99,11 +106,8 @@ def evaluate(panels, a, arm, main, prev, frozen):
                         cuts.tolist()
                         == frozen["results"][f"{arm}/{mode}"]["thresholds"]
                     )
-                train_data = [
-                    ternary.compress(ternary.observations(panels[i], reads[i], cuts))
-                    for i in train
-                ]
-                logits, trace = fit(train_data, main)
+                train_data = [compress(panels[i], reads[i], cuts) for i in train]
+                logits, trace = fit(train_data, main, gate_type)
                 weights[mode].append(
                     {
                         "train": train,
@@ -114,10 +118,12 @@ def evaluate(panels, a, arm, main, prev, frozen):
                     }
                 )
             for n in held:
-                pair = ternary.compress(ternary.observations(panels[n], reads[n], cuts))
+                pair = compress(panels[n], reads[n], cuts)
                 if not reuse:
                     checks.append(
-                        check(panels[n], reads[n], cuts, a, mode, pair, logits)
+                        check(
+                            panels[n], reads[n], cuts, a, mode, pair, logits, gate_type
+                        )
                     )
                 values.append(score(*pair, logits).numpy())
         raw[mode] = np.stack(values)

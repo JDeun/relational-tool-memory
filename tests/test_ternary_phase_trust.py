@@ -55,3 +55,35 @@ class TestTernaryTrust(unittest.TestCase):
         self.assertTrue(torch.equal(a, f(self.common, self.first, self.last)))
         a[:, 1].sum().backward()
         self.assertGreater(self.gate.logits.grad.abs().sum().item(), 0)
+
+    def test_confidence_cutoffs_and_phase(self):
+        from research.runtime.rtm_ternary_phase_trust import ConfidencePhaseTrust
+
+        layer = ConfidencePhaseTrust(self.cuts)
+        self.assertEqual(layer.logits.numel(), 1296)
+        x = self.common.clone()
+        x[:, 5] = x.new_tensor([-0.5, 0.4999, 0.5])
+        state, q = layer.encode(x, self.first, self.last)
+        self.assertEqual(state.tolist(), [13, 4, 22])
+        old = self.gate.encode(x, self.first, self.last)
+        self.assertTrue(torch.equal(q, old[1]))
+        with torch.no_grad():
+            layer.logits.copy_(self.gate.logits.repeat(2, 1, 1))
+        self.assertTrue(
+            torch.equal(
+                layer.probabilities(x, self.first, self.last),
+                self.gate.probabilities(x, self.first, self.last),
+            )
+        )
+        with torch.no_grad():
+            layer.logits[12:, :, 0] += 2
+        before = layer.probabilities(x, self.first, self.last)
+        self.assertTrue(
+            torch.equal(before[:2], layer.probabilities(x, self.first, -self.last)[:2])
+        )
+        self.assertFalse(
+            torch.equal(before, self.gate.probabilities(x, self.first, self.last))
+        )
+        self.assertTrue(
+            torch.equal(before, layer.probabilities(x, self.first, self.last))
+        )
