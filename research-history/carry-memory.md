@@ -1548,6 +1548,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R3664의 정답을 보고 수행한 추가 분석](../research/results/rtm-autoresearch-3788-recovery-bound.json)에서 통상 환경의 규칙 복귀 구간을 살펴봤다. 넷째 기록을 확인한 경우 이력과 판독 회차마다 다른 비율을 허용하더라도 한 번 정한 값을 유지하면 첫 확인보다 오차가 커졌다. 판독 직후와 그 뒤를 나누면 두 일정에서 이론적으로 손해를 피할 수 있었다. 기존 입력으로 첫 확인 예측까지 되돌릴 수 있을 때 개선 여지가 더 컸다. 이 수치는 정답이 있어야 구할 수 있는 상한이며 학습한 성능과 구분한다.
 
+## 첫 판단까지 되돌릴 수 있게 하면 규칙이 바뀌었을 때의 손해가 줄어들까
+
+[학습한 복귀 비율의 개발 시험](../research/results/rtm-autoresearch-3808-fallback-score.json)에서 첫 확인 이후의 변화를 통째로 줄일 수 있게 했다. R3456에서 변화 시점을 옮긴 두 규칙 변경 구간의 손해가 직전 방식보다 약 23% 줄었다. 여전히 첫 확인만 쓸 때보다 두 구간 모두 오차가 더 컸다. R3086과 R3246의 평균도 악화됐다. 앞선 내부 방식보다 나은 조건은 12개 중 4개였고, 60개 비교에서 동시 하한이 양수인 경우는 없었다. 이 후보는 채택하지 않았다.
+
+## 지난 시간에 더해 예측이 움직인 방향도 볼 필요가 있을까
+
+[첫 판단과 고정 갱신 사이에서 고를 수 있는 가장 유리한 비율](../research/results/rtm-autoresearch-3820-shared-fallback.json)을 계산했다. 세 시험의 평균과 두 규칙 변경 구간에 같은 규칙을 적용했다. 판독 회차와 경과 시간만 구분하면 정답을 알고 규칙을 정하더라도 다섯 목표를 동시에 만족할 수 없었다. 여기에 새 정보가 예측을 높였는지 낮췄는지를 더하자 다섯 목표를 모두 넘는 선택이 존재했다. 정답을 보지 않고 학습한 방식이 이 선택을 알아낼 수 있는지는 별도 문제다.
+
+## 다섯 학습 순서가 같은 결론을 냈을까
+
+[학습 순서별 복귀 비율 검산](../research/results/rtm-autoresearch-3828-fallback-orders.json)에서 R3808 내부 방식이 직접 학습을 다섯 번 모두 앞선 전체 조건은 12개 중 없었다. 첫 확인을 매번 앞선 조건은 9개였다. 문제가 된 두 규칙 변경 구간에서는 다섯 순서 모두 첫 확인에 뒤졌다. 다섯 번의 예측을 먼저 평균해도 두 구간에서 손해의 0.02% 미만만 줄었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2313,6 +2325,11 @@ check_result online_budget_attribution_null 3680-attribution-null
 python research/evaluations/rtm_carry_online_budget_two_rates_score.py --check
 check_result online_budget_two_rates_score 3776-two-rates-score
 check_result online_budget_recovery_bound 3788-recovery-bound
+python research/evaluations/rtm_carry_online_budget_fallback_score.py --check
+check_result online_budget_fallback_score 3808-fallback-score
+python research/evaluations/rtm_carry_online_budget_shared_fallback.py --check
+check_result online_budget_shared_fallback 3820-shared-fallback
+check_result online_budget_fallback_orders 3828-fallback-orders
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
