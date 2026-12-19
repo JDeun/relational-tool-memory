@@ -1564,6 +1564,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [이전 다섯 시험으로 학습한 외부 대조](../research/results/rtm-autoresearch-3836-direction-fit.json)에서 판독 회차와 경과 시간에 예측의 이동 방향을 추가해도 12개 중 6개 조건에서만 오차가 줄었다. 앞의 수학적 분석에서는 정답을 미리 아는 비율로 다섯 목표를 모두 달성할 수 있었다. 학습한 규칙이 달성한 목표는 두 개였다. 이 규칙은 모델 내부의 기억을 읽지 않는다.
 
+## 학습할 때 규칙 변경과 복귀 구간의 손해부터 줄이면 될까
+
+[취약한 구간을 따로 평가한 외부 규칙](../research/results/rtm-autoresearch-3868-protected-fit.json)은 훈련 시험 다섯 개를 합쳤을 때 규칙 변경의 두 일정에서 첫 확인보다 오차가 작았다. R3456에서는 두 일정 모두 오차가 커졌다. 다섯 목표의 최솟값을 높이도록 학습해도 이전 방향 규칙을 앞선 조건은 12개 중 7개였다. 특히 훈련 다섯 개의 평균이 이미 좋았던 두 규칙 변경 구간에는 학습 과정에서 추가 비중이 거의 배정되지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2335,6 +2339,7 @@ python research/evaluations/rtm_carry_online_budget_shared_fallback.py --check
 check_result online_budget_shared_fallback 3820-shared-fallback
 check_result online_budget_fallback_orders 3828-fallback-orders
 check_result online_budget_direction_fit 3836-direction-fit
+check_result online_budget_protected_fit 3868-protected-fit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
