@@ -18404,3 +18404,25 @@ python ${p}_frozen_export.py
 python ${p}_centered_port.py --frozen-gemma "$CHECKPOINT" "$INPUT" "$OUTPUT/rtm-autoresearch-4114-frozen-gemma.npz" "$SHA256" "$ROWS"
 python ${p}_frozen_export.py --verify "$OUTPUT/rtm-autoresearch-4114-frozen-gemma.npz"
 ```
+
+### R4105·4109 첫 반복의 예측과 R4115–4124 채점 코드 검산
+
+[Qwen 실행](../research/evaluations/rtm_carry_online_budget_frozen_predict.py) · [원인별 교차 예측](../research/results/rtm-autoresearch-4105-frozen-cross.npz) · [첫 판독](../research/results/rtm-autoresearch-4109-frozen-scores.npz) · [처리 시간](../research/results/rtm-autoresearch-4109-frozen-scores.json) · [Gemma 입력과 검산](../research/evaluations/rtm_carry_online_budget_frozen_export.py)
+
+첫 반복의 256개 이력에서 두 Qwen 후보가 2,397개 고유 입력을 읽었다. 각 후보의 다섯 학습 순서를 모두 사용했다. 원인별 교차 예측의 재구성 오차는 2.11×10⁻¹⁵ 미만, 경보 및 내부 판독의 검산 오차는 8.63×10⁻¹² 미만이었다. 같은 모델에서 판독 전후에 일반 문장 여섯 개의 로짓이 일치했다. 전반적인 일반 능력 보존을 판정하기에는 범위가 좁다. 두 후보와 다섯 순서를 합쳐 내부 판독 13.250초, 관계 쓰기를 끈 판독 13.078초, 직접 계산 0.00664초였다. 공통 처리와 모델 초기화를 제외한 이 구현의 경과 시간이다.
+
+[시점별 예측](../research/evaluations/rtm_carry_online_budget_frozen_forecasts.py) · [채점과 독립 계산](../research/evaluations/rtm_carry_online_budget_frozen_score.py) · [예측 고정](../research/evaluations/rtm_carry_online_budget_frozen_seal.py) · [게시 확인과 정답 검증](../research/evaluations/rtm_carry_online_budget_frozen_trial.py)
+
+개발 자료 R3456을 다시 계산해 후보 셋의 72개 행을 대조했다. 최대 차이는 5.56×10⁻¹⁹ 미만이었다. 같은 시점까지 동일한 관측을 받은 경로 간 차이는 7.79×10⁻¹⁴ 미만이었다. 별도로 Brier 차이를 전개하고 이력 쌍을 열거해 검산했다. R3456을 네 위치에 반복해서 넣는 검사는 비교 열의 이름과 순서를 확인하기 위한 것이다. 새 시험의 표본이나 근거에 포함하지 않는다. 이 기록 시점에는 새 시험의 정답을 수집하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python research/evaluations/rtm_carry_online_budget_frozen_forecasts.py
+python research/evaluations/rtm_carry_online_budget_frozen_score.py
+python research/evaluations/rtm_carry_online_budget_frozen_export.py --check
+```
+
+[두 번째 반복의 관측과 개입](../research/results/rtm-autoresearch-4098-observations.json.gz) · [두 번째 반복의 입력](../research/results/rtm-autoresearch-4102-replication-inputs.npz)
+
+두 번째 반복까지 새 요청은 32,768개였다. 과거 553,216개를 포함한 585,984개 시도 식별자 사이에 중복이 없었다. 식별자가 다른 요청도 같은 이력이나 도구를 공유한다. 통계 검정은 요청별 독립을 가정하지 않는다.
