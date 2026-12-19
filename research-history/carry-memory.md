@@ -2484,6 +2484,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [추가 확인을 쌍마다 한 번 배정한 결과](experience-trust-followup.md#r5351-이전-이력을-참고해-도구-성공을-예측한-결과) 과거 성적에 따라 기억 방식을 조절하면 통상 환경에서 초기화보다 평균 오차가 줄었다. 이동 환경에서는 늘었고 두 환경 모두 초기화 대비 동시 구간이 0을 포함했다.
 
+## 과거 이력으로 내부 보정을 켜고 끄면 손해를 줄일 수 있을까
+
+[두 모델의 선택 실험](experience-trust-followup.md#r5352-완료된-이력으로-내부-보정을-선택한-결과)에서 항상 R5348을 쓸 때보다 첫 확인에 뒤진 구간이 각각 12개에서 4개로 줄었다. 관계 보정을 제거해도 4개였다. 이동 환경 평균은 항상 R5348을 쓰는 편이 더 좋았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3582,6 +3586,7 @@ check_result online_budget_factored_score 5348-factored-score
 check_result online_budget_duration_stream 5349-duration-stream
 check_result online_budget_duration_hedge 5350-duration-hedge
 check_result online_budget_stream_outcomes 5351-stream-outcomes
+check_result online_budget_stream_gate 5352-stream-gate
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
