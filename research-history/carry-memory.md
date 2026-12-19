@@ -1822,6 +1822,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [공개 자료에서 정답을 미리 보고 구한 상한](../research/results/rtm-autoresearch-4938-trust-envelope.json)에서 매 요청마다 유리한 규칙을 선택해도 세 후보 모두 짧은 고장의 두 일정에서 손해였다. Qwen R4476에서는 시점 이동 미경험 도구에서도 손해가 남았다. [두 규칙만 섞을 때의 한계](experience-trust-followup.md#r4938-두-규칙을-최적으로-섞어도-피할-수-없는-손해)는 다른 예측을 허용하는 구조에는 적용되지 않는다.
 
+## 실제로 전달 오류가 확인된 경우에만 반영하면 어떨까
+
+[R4939 개발 진단](../research/results/rtm-autoresearch-4939-rollback-window.json)에서 Qwen R4476의 손해 구간은 7개에서 4개로 줄었다. 네 조건 평균 이득은 커졌지만 여전히 같은 선택을 적용한 고정 갱신의 평균보다 작았다. [구간별 상한과 단순 대조](experience-trust-followup.md#r4939-첫-판단으로-복귀할-기회를-주는-시점과-실제-복귀-규칙)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2724,6 +2728,7 @@ check_result online_budget_odds_replay 4908-clock-replay
 check_result online_budget_corroboration 4936-corroboration
 check_result online_budget_odds_clock_audit 4937-clock-audit
 check_result online_budget_trust_envelope 4938-trust-envelope
+check_result online_budget_rollback_window 4939-rollback-window
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
