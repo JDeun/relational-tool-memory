@@ -2132,6 +2132,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [세 단계별로 학습한 두 표를 조합한 실험](../research/results/rtm-autoresearch-5185-gate-phaseablation.json)에서 처음 단계만 관계를 쓰면 세 후보와 세 시험 모두 관계 제거 재학습보다 평균 오차가 컸다. 재판독 이후에만 쓰면 세 단계 모두 쓰는 방식보다 평균 오차가 줄었으나 관계 제거 재학습에는 미달했다. [여덟 조합과 한계](experience-trust-followup.md#r5185-단계별로-관계-신호를-제거한-결과)
 
+## 후속 관측부터 관계를 쓰도록 함께 학습하면 나아질까
+
+[처음 단계의 관계 신호를 막고 훈련한 R5186](../research/results/rtm-autoresearch-5186-gate-maskfit.json)에서 세 후보 중 두 후보의 평균 오차가 전 단계 사용보다 줄었다. 관계 제거 재학습을 이긴 조건은 각 후보에서 12개 중 4개였다. [단계별 비교](experience-trust-followup.md#r5186-관계를-쓸-시점을-정하고-공동-학습한-결과)
+
+## GB10에서 계산 정밀도가 기억 선택을 바꿀까
+
+[R5187의 CUDA 정정 층](../research/results/rtm-autoresearch-5187-gate-rescore.json)에서 FP32는 FP64와 같은 칸을 선택했다. BF16에서는 소수의 선택이 바뀌었고 일부 행동 확률이 크게 달라졌다. [원본과 재현](experience-trust-followup.md#r5187-gb10에서-정정-층의-정밀도를-바꾼-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3139,6 +3147,8 @@ check_result online_budget_gate_guardpool 5182-gate-guardpool --folder "$work/el
 check_result online_budget_gate_coneverify 5183-gate-coneverify --folder "$work/elapsed5162"
 check_result online_budget_gate_conetransfer 5184-gate-conetransfer --folder "$work/elapsed5162"
 check_result online_budget_gate_phaseablation 5185-gate-phaseablation --folder "$work/elapsed5162"
+check_result online_budget_gate_maskfit 5186-gate-maskfit --folder "$work/elapsed5162"
+check_result online_budget_gate_rescore 5187-gate-rescore --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
