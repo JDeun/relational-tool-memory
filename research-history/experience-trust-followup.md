@@ -24746,3 +24746,27 @@ R5293 첫 계산에서 일반 F와 R5292의 내부 보정을 포함한 예측 �
 d=D−F로 두고 각 칸에 A=Σwd², B=Σwd(y−F)를 누적한다. 두 일정과 다섯 학습 순서는 동일 비중, 배정 경로는 기록 확률 w로 반영한다. 전체 비율 g는 ΣB/ΣA를 0~1로 자른 값이며 전체 A가 0이면 0이다. λ=ΣA/24로 정하고 각 칸에서는 (B+λg)/(A+λ)를 0~1로 자른다. 분모가 0이면 g를 쓴다. 이 비율 t로 R5292의 내부 후보 P를 F+t(P−F)로 바꾼다. 같은 t를 공통 예측과 두 직접 보정, 가짜 정정, 쌍선형 보정에도 적용한다. 첫 확인, 일반 F, 약화 F는 그대로 둔다. 새 도구 호출과 추가 관계 판독은 없다.
 
 R5292 원래 예측 해시 80개를 확인한다. 환경별 시드 529401·529402로 짝을 유지해 20,000회 재표집하고 R5292와 같은 80개 동시 95% 구간을 구한다. 두 모델 각각 32개 조건별 하한이 모두 양수이고 보호 구간 20개에서 손해가 10⁻¹⁴ 이하여야 다음 독립 시험을 검토한다. 두 모델 모두 통상 환경 평균에서 R5292보다 좋아지지만 이동 환경의 전달 고장 또는 복구 후 손해가 적어도 한 구간에서 발생할 것으로 예상한다.
+
+### R5293 일반 F와 내부 보정의 고정 비율을 전 구간에서 검사한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ac99ec8c) · [이차식과 근 검사](../research/evaluations/rtm_carry_online_budget_constant_blend.py) · [경계 시험](../tests/test_constant_blend.py) · [원본](../research/results/rtm-autoresearch-5293-constant-blend.json)
+
+R5292의 80개 예측 해시와 끝점 평균이 일치했다. 내부 보정까지 적용한 예측의 비율을 t, 일반 F의 비율을 1−t로 두었다. 첫 확인 대비 Brier 이득에 10⁶을 곱한 값이다. t=0.5의 직접 채점과 이차식 등 검산에서 최대 차이는 원 단위로 5.02×10⁻¹⁹ 미만이었다.
+
+|환경과 일정|일반 F|Qwen 절반 혼합|Gemma 절반 혼합|Qwen R5292|Gemma R5292|양쪽 최적 t|
+|---|---:|---:|---:|---:|---:|---:|
+|통상 alarm|58.342|49.246|49.249|36.012|35.994|0|
+|통상 fourth|59.769|49.658|49.723|35.564|35.680|0|
+|이동 alarm|7.017|11.879|11.890|13.755|13.812|1|
+|이동 fourth|4.967|10.324|10.336|12.740|12.785|1|
+
+두 모델 모두 통상 환경에서 t=0일 때 기울기가 음수였고, 이동 환경에서는 t=1에서도 양수였다. Brier 이득이 오목한 이차식이므로 통상 환경에서 어떤 양의 t로도 일반 F를 이길 수 없다. Qwen에서 보호 구간 20개 모두의 손해를 허용치 이내로 제한하려면 t가 약 0.938275 이상이어야 했다. Gemma는 이동 환경 fourth의 전달 고장 복구 후 구간에서 최선인 t=1을 써도 이득이 −1.285였다.
+
+두 모델 모두 정답을 알고 골라도 보호와 두 고정 규칙 대비 우위를 동시에 달성하는 상수는 없었다. 같은 비율을 적용한 모든 대조와의 비교도 통과할 수 없다. 이 결론은 R5264 이력에서 이 두 예측을 상수로 섞는 범위에 한정된다. 반복 계산 결과는 바이트 단위로 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_constant_blend test_direct_anchor
+python research/evaluations/rtm_carry_online_budget_constant_blend.py | cmp - research/results/rtm-autoresearch-5293-constant-blend.json
+```
