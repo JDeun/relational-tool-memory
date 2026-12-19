@@ -28595,3 +28595,18 @@ R5474~5495의 탐색은 R5399의 고정된 확인 배정과 내부 예측을 바
 python -m unittest test_confirmation_threshold
 python research/evaluations/rtm_carry_online_budget_confirmation_threshold.py "$RTM_PATHS" "$RTM_FORECASTS"
 ```
+### R5472 새 이력의 예측과 판정 기준 고정
+
+[시험 등록](https://github.com/JDeun/relational-tool-memory/commit/7d2c36b2abebf2032ed83b6327054b54c7736fa7) · [검사 코드](../research/evaluations/rtm_carry_online_budget_confirmation_seal.py) · [예측 및 코드 목록](../research/results/rtm-autoresearch-5472-confirmation-commitment.json)
+
+R5399에 등록한 26개 방법의 예측을 정답 요청 전에 고정했다. 로컬 HTTP·MCP 네 도구 계열, 두 환경과 네 반복에서 1,024개 이력을 얻었다. 요청 65,536개의 식별자는 이전 880,896개와 겹치지 않았다. 각 요청의 두 가지 결과에 대해 예측 오차 차이를 미리 기록했다. 두 일정과 정정 오류율 1%·10%, 다섯 학습 순서와 128회 재배열은 별도의 독립 표본으로 세지 않는다.
+
+GB10에서 Gemma 4 E2B의 세 묶음을 판독했다. 모델 리비전은 `433813a669639fd7eaa83155828e9000ed357d53`이다. [R5449](../research/results/rtm-autoresearch-5449-confirmation-gemma.npz)는 9,589행에 563.259초, [R5460](../research/results/rtm-autoresearch-5460-confirmation-gemma.npz)과 [R5462](../research/results/rtm-autoresearch-5462-confirmation-gemma.npz)는 각각 28,767행에 921.103초와 934.690초가 걸렸다. 세 묶음에서 각각 일반 입력 여섯 건의 변화가 없었다. 일반 능력 보존에 관한 광범위한 검증은 이 검사로 대체할 수 없다.
+
+R5467~5470의 네 예측 묶음에서 방법 순서, 입력 해시, 정정 도착 전 변화 부재, 첫 확인 대비 손익의 기준값과 배정 확률 합을 검사했다. 파일 1,340개의 해시를 포함한 기록을 다시 계산해 같은 값 `a86ea9ea84407766caf7d40c0eca410444a4141414cf70f40ae84c901b2ef815`을 얻었다. R5474 이후 기존 자료를 사용해 탐색한 후보는 이 시험에 추가하지 않았다.
+
+### R5496 확인한 답을 사용할 때의 이득이 한 도구 계열에 집중되는지 점검
+
+R5399의 판정 규칙은 유지한다. 정답 공개 전에 정한 별도 진단이다. 두 D가 모두 작은 쌍에서 R5385로 새 답을 사용하는 효과를 전체 R5385에서 그 쌍의 답을 무시한 경우를 빼서 계산한다. 나머지 쌍의 R5374 내부 기여는 R5398 주 후보에서 앞의 효과를 뺀 값이다. 첫 확인을 유지했을 때를 기준으로 하며 각 기여의 분모는 전체 요청 수다. 두 분기를 반대로 둔 대조와 주 후보의 합이 R5385와 R5374 내부의 합과 10⁻¹² 안에서 같은지 네 판독 모두에서 검산한다.
+
+환경별로 네 계열의 평균과 한 계열씩 제외한 네 평균을 구한다. 일정과 오류율은 동일 가중한다. 두 D가 작아도 반영하는 편의 기여가 통상 환경에서 두 모델의 모든 계열 제외 평균에서 양수이고, 같은 분기의 내부 판독과 직접 보정 2의 차이는 통상 환경에서 모두 음수로 예상한다. 관계 제거 대비 차이와 분기 결정 자체의 효과도 같은 방식으로 기록한다. 이 진단은 독립 표본을 늘리거나 주 비교를 대체하지 않는다.
