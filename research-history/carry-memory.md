@@ -1790,6 +1790,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답을 미리 허용한 R4785](../research/results/rtm-autoresearch-4785-monotone-bound.json)에서 내부 신호가 약할수록 더 많이 줄이는 모든 단조 함수를 시험 구간별로 최적화했다. R4768과 R4784에서 허용한 경로만 바꾸면 각각 60개 보호 구간 중 10개에서 여전히 손해였다. 모든 경로를 허용한 상한도 직접 신호의 상한을 앞선 전체 조건은 3개였다.
 
+## 추가 확인이 유용하리라는 예상은 실제 이득과 맞았을까
+
+[두 가지 답을 재구성한 R4816](../research/results/rtm-autoresearch-4816-reply-value.json)에서 필터의 전체 평균 기대 이득은 30.6540, 실제 이득은 23.5651이었다. 첫 확인 대비 Brier 감소량을 10⁶배로 표시했다. 실제 정답을 대입했을 때 60개 보호 구간 중 19개에서 오차가 커졌다. 이 중 12개는 같은 구간에서 두 번째 확인을 아무리 약하게 반영해도 양의 공통 비율로는 오차를 줄일 수 없었다. 추가 확인을 전부 반영하는 필터의 진단이며 내부 RTM의 고유 성과와 구분한다.
+
+## 예상과 다른 답변을 더 반영하면 손해가 줄어들까
+
+[답변의 확률로 조절한 R4832](../research/results/rtm-autoresearch-4832-reply-odds.json)에서 기존 내부 판독보다 손해인 보호 구간은 12개에서 10개로 줄었다. 손해가 사라진 두 구간은 모두 R3086에서 같은 이력에 적용한 두 일정이었다. 전체 평균 이득이 줄었고 같은 규칙으로 조절한 직접 계산에 앞선 조건은 5개였다. 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2677,6 +2685,8 @@ python research/evaluations/rtm_carry_online_budget_recovery_score.py --check
 check_result online_budget_recovery_score 4752-recovery-score
 check_result online_budget_disagreement 4784-disagreement
 check_result online_budget_monotone_bound 4785-monotone-bound
+check_result online_budget_reply_value_score 4816-reply-value
+check_result online_budget_reply_odds 4832-reply-odds
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
