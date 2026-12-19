@@ -2160,6 +2160,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [과거와 최근 판독을 따로 바꾼 R5192](../research/results/rtm-autoresearch-5192-gate-cellswap.json)에서 Qwen R4388은 과거만 바꾸면 세 시험 중 두 시험에서 오차가 줄었다. Gemma는 한쪽만 바꾸면 세 시험 모두 오차가 늘었으나 양쪽을 함께 바꾸면 한 시험에서 줄었다. [교체와 복구](experience-trust-followup.md#r5192-같은-관측-그룹에서-판독을-교체한-결과)
 
+## 과거와 최근 판독이 맞는 짝이기만 하면 될까
+
+[모든 조합으로 계산한 R5193](../research/results/rtm-autoresearch-5193-gate-pairidentity.json)에서 Gemma의 두 판독을 같은 경험에서 가져오는 이득은 한 시험에서만 양수였다. 올바른 경험을 가져오는 이득은 Gemma 두 시험, Qwen 두 후보는 각각 한 시험에서만 양수였다. [기여 분해와 반증](experience-trust-followup.md#r5193-경험-선택과-짝의-기여를-분리한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3174,6 +3178,7 @@ check_result online_budget_gate_raybound 5189-gate-raybound
 check_result online_budget_gate_phasebound 5190-gate-phasebound --folder "$work/elapsed5162"
 check_result online_budget_gate_cellfit 5191-gate-cellfit --folder "$work/elapsed5162"
 check_result online_budget_gate_cellswap 5192-gate-cellswap --folder "$work/elapsed5162"
+check_result online_budget_gate_pairidentity 5193-gate-pairidentity --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
