@@ -27922,3 +27922,40 @@ done
 ```
 
 기존 자료로 시험 세 개를 통과했다. 네 패널의 세 방식별 배정과 첫 이력에서의 확률 및 로그 비율이 이전 결과와 일치했다. Qwen 첫 시도는 로컬 설정 파일이 없어 가중치 로드 전에 중단됐다. 기존 사본에서 SHA-256을 검증한 JSON 네 개를 복원한 뒤 동결 가중치를 읽었다. GB10 호스트와 격리된 이미지의 첫 환경 점검에서는 MCP 모듈을 찾지 못했다. 기존 MCP 의존성을 읽기 전용으로 연결한 이전 시험 이미지 `e0f52cf7291c`에서 네트워크를 끄고 PyTorch 2.15.0+cpu 판독기 점검을 통과했다. Gemma 실행에는 `HF_DEACTIVATE_ASYNC_LOAD=1`을 설정한다. 이 점검에는 새 Gemma 출력이 포함되지 않는다.
+### R5467–5473 확인한 답의 사용 여부와 내부 기억을 분리하는 검산
+
+[예측](../research/evaluations/rtm_carry_online_budget_confirmation_choices.py) · [과거 자료 재현](../research/evaluations/rtm_carry_online_budget_confirmation_replay.py) · [채점](../research/evaluations/rtm_carry_online_budget_confirmation_score.py) · [공개 전 검산](../research/evaluations/rtm_carry_online_budget_confirmation_seal.py) · [공개 확인과 정답 수집](../research/evaluations/rtm_carry_online_budget_confirmation_trial.py)
+
+R5399에 등록한 26개 방식의 예측을 정답 없이 저장한다. 한 쌍에서 확인 기회는 한 번이다. 두 이력에서 모두 원인 가설 간 답의 확률 차이가 작을 때도 추가 확인을 한 뒤 그 답을 그대로 쓰는 경우와 버리는 경우를 비교한다. 별도로 확인 대상을 고르는 방식의 효과, 모델 내부 관계 기억을 제거한 효과, 직접 계산으로 대체한 효과를 측정한다.
+
+첫 패널의 [판독](../research/results/rtm-autoresearch-5444-confirmation-scores.npz)에서 Qwen 입력은 중복을 제외하고 2,431개였다. [교차 예측](../research/results/rtm-autoresearch-5440-confirmation-cross.npz), [답에 따른 두 경로](../research/results/rtm-autoresearch-5450-confirmation-value.npz), [기간 가정](../research/results/rtm-autoresearch-5454-confirmation-duration.npz), [확인 대상 선택](../research/results/rtm-autoresearch-5463-confirmation-evidence.npz)을 저장했다. 이후 관측을 뒤집거나 기존 계산과 대조한 세 검산의 최대 차이는 3.11×10⁻¹⁵ 이하였다. 두 이력 모두 차이가 작은 쌍은 두 일정에서 각각 128쌍 중 평균 86.086쌍과 86.719쌍이다. 경로와 쌍을 128회 바꾼 평균이다. [두 번째 관측](../research/results/rtm-autoresearch-5433-observations.json.gz)과 [입력](../research/results/rtm-autoresearch-5437-replication-inputs.npz)까지 이전 자료와 겹치지 않는 새 요청 32,768건을 확인했다.
+
+[첫 패널 시간 기록](../research/results/rtm-autoresearch-5444-confirmation-scores.json)에서 Qwen의 세 가중치 계열과 다섯 학습 순서에 걸친 15회 판독의 중앙값은 내부 1.201초, 관계 제거 1.193초, 직접 0.000668초였다. 이 값은 입력 전체에 대한 한 번의 판독 시간이다. 공통 준비, 도구 관측, 이후 원인 판정과 정정 비용은 빠져 있다. 학습한 직접 판독기 하나와 R5374의 전체 의사 결정 과정도 구별해야 한다. 같은 입력 수와 관측 예산으로 실행해도 계산 비용은 다르다. 이 수치로 전체 지연이나 같은 시간 내 성능을 추정하지 않는다.
+
+R5467~5470에서는 답이 0일 때와 1일 때의 첫 확인 대비 제곱 오차 감소량을 모두 기록한다. 가능한 각 경로에서 먼저 제곱한 뒤 해당 경로의 확률로 평균한다. 경로별 확률 예측을 먼저 평균하면 상반된 예측의 오차가 사라질 수 있다. 관계 순서를 임의로 바꾼 두 대조에도 같은 원칙을 적용한다. 이후 채점기는 정답에 대응하는 열만 고른다. 원인 정정 후의 경로 확률과 판독별 예측 해시도 함께 남긴다.
+
+[R5471 재현 기록](../research/results/rtm-autoresearch-5471-confirmation-replay.json)에서 R5398의 21개 방식과 R5394·R5397의 다섯 대조를 과거 65,536건으로 검산했다. 26개 방식의 버전별 이득 최대 차이는 7.59×10⁻¹⁹, 기존 21개 방식의 구간별 최대 차이는 2.72×10⁻¹⁹ 미만이었다. 기존 21개 방식에서 손해가 난 구간 수가 모두 일치했다. 새 464개 비교 규칙을 이 과거 자료에 적용한 결과 주 후보의 동시 구간 하한은 모델당 200개 중 4개만 양수였다.
+
+이전 자료에서 두 가설의 차이가 작을 때 답을 버리면 R5385의 오차 감소량은 Qwen 29.910에서 25.606으로, Gemma 29.878에서 25.595로 줄었다. 첫 확인 대비 Brier 감소량에 10⁶을 곱한 수치다. 두 가설이 비슷한 답을 예측해도 확인한 답이 이후 예측에 도움을 줄 수 있다. 이 해석을 새 자료에서 검증한다.
+
+[배정과 경로](../tests/test_confirmation_choices.py), [채택 조건](../tests/test_confirmation_score.py), [공개 검사](../tests/test_confirmation_seal.py)를 포함해 여섯 모듈의 시험 17개가 통과했다. 최초 파일 목록 시험은 상대 경로를 절대 경로 집합과 비교해 실패했다. 시험의 양쪽 경로를 절대 경로로 맞추고, 원격 게시 여부를 확인하지 못할 때 정답 요청이 일어나지 않는지 점검했다. 읽기 전용 배열에 대한 PyTorch 경고는 변환 전에 복사해 해결했다.
+
+기존 R5264 자료만으로 아래 검산을 실행할 수 있다. R5471은 재현용 자료이며 새 시험에서 나온 효과 추정에 넣지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_confirmation
+python -m unittest test_confirmation_inputs test_confirmation_binding test_confirmation_evidence test_confirmation_choices test_confirmation_score test_confirmation_seal
+python "${p}_replay.py" 0 1 2 3
+```
+
+독립 시험의 실행 순서는 R5466까지 모든 관측과 판독을 검증한 뒤 `python "${p}_choices.py" 0 1 2 3`, `python "${p}_seal.py"`다. 예측과 모든 코드의 해시를 포함한 R5472를 연구 브랜치에 게시한다. 그 커밋과 원격 브랜치가 일치하고 파일 검사를 통과한 경우에만 `python "${p}_trial.py" --acquire "$key"`로 정답을 받는다. 여기서 `key`는 봉인 명령이 출력한 값이다. 이후 `python "${p}_trial.py"`로 고정한 464개 구간과 40개 보호 구간의 손해를 모델별로 계산한다. 정답 요청 전의 진행 기록에는 새 성능 판정을 포함하지 않는다.
+
+### R5474 고정 시간에 같은 입력을 읽을 수 있는지 별도 시험 등록
+
+첫 패널의 실행 시간 기록을 본 뒤 등록한다. R5399의 정답, 채점, 채택 기준은 변경하지 않는다. 이 시험은 정답을 쓰지 않는다. 이미 공개한 과거 R5264의 네 패널에서 Qwen3.5-0.8B-Base와 R4476의 다섯 학습 순서를 사용한다. 내부, 관계 제거, 직접 계산, 같은 내부 가중치의 쌍선형 근사에 동일한 입력과 CPU 스레드 네 개를 준다. 각 방식은 256행씩 원래 순서로 읽는다. 준비된 모델에서 네 방식 각각 한 배치를 예열한 뒤 실행 순서를 시드 547401로 섞는다. 매 순서마다 각 방식은 한 번씩 모든 행을 읽는다.
+
+각 256행 묶음 크기에 비례해 패널별 시간 한도를 정한다. 행당 0.25·0.5·1.0밀리초에 해당하는 누적 시간 안에 끝난 묶음의 행 수와 전체 처리 시간을 남긴다. 주 측정값은 행당 0.5밀리초의 한도에서 처리한 행 비율이다. 중앙값과 순서별 원본을 공개한다. 모두 같은 입력을 끝까지 실행해 시한 내 처리한 행과 시한 후 처리한 행을 구분한다. 모델 준비·디스크 입력과 후속 정책 계산은 제외한다. 전체 배포 속도나 예측 정확도에 대한 판정에는 쓰지 않는다.
+
+이전 판독과 최대 절대 차이 10⁻⁸ 미만, 관계 제거 출력 10⁻¹⁰ 미만, 일반 문항 로짓 변화 0을 요구한다. 같은 쌍선형 구현에 대해서도 원본과 대조한다. 직접 계산과 쌍선형 근사는 주 시간 한도 내 모든 행을 처리하고, 내부와 관계 제거 중 적어도 하나는 일부 실행에서 시한을 넘길 것으로 예상한다. 판독 비용을 줄일 실험이 필요한지 판단하는 자료다.

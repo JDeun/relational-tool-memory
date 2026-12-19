@@ -2656,6 +2656,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [첫 16,384건과 과거 자료 재현](experience-trust-followup.md#r54635466-확인-대상-선택과-답을-받는-시점)을 기록했다. 새 자료는 정답을 요청하기 전 단계다.
 
+## 확인한 답을 언제 무시해야 하는가
+
+[26개 비교 방식과 사전 검산](experience-trust-followup.md#r54675473-확인한-답의-사용-여부와-내부-기억을-분리하는-검산)에서 추가 확인 횟수를 그대로 두고 답을 사용한 경우와 버린 경우를 구분한다. 과거 수치의 재현 여부와 독립 시험 성능은 따로 기록한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3807,6 +3811,7 @@ check_result online_budget_stream_check_value_ignore 5397-stream-check-value-ign
 check_result online_budget_stream_check_value_readout 5398-stream-check-value-readout
 python -m unittest test_confirmation_inputs test_confirmation_binding
 python -m unittest test_confirmation_evidence
+python -m unittest test_confirmation_choices test_confirmation_score test_confirmation_seal
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
