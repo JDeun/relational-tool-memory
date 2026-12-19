@@ -2076,6 +2076,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 검증 시험에서 모두 허용한 만큼만 반영](../research/results/rtm-autoresearch-5171-gate-fraction.json)하면 세 후보 모두 R5170의 이진 선택보다 평균 오차가 약간 줄었다. 검증에서 정정 크기를 맞춘 균일 비율보다 평균이 좋은 내부 후보는 Qwen R4476 하나였다. [반영률 계산과 대조](experience-trust-followup.md#r5171-정정-크기를-맞춰-상태별-선택을-평가한-결과)
 
+## 기본 판단을 이긴 경우에만 기억을 적용하면 어떨까
+
+[관측과 시간으로 정한 기본 판단을 관계 기억이 바꾸게 한 시험](../research/results/rtm-autoresearch-5172-gate-override.json)에서 세 내부 후보가 모두 기본 판단과 세부 판단 단독보다 평균 오차가 컸다. 두 검증 시험에서 모두 유리하다고 골랐어도 제외한 시험에서 이득이 보장되지 않았다. [행동 선택과 검산](experience-trust-followup.md#r5172-기본-규칙을-관계-기억으로-교체한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3068,6 +3072,7 @@ check_result online_budget_gate_support 5169-gate-support --folder "$work/elapse
 check_result online_budget_gate_crossfit 5170-gate-crossfit --folder "$work/elapsed5162"
 check_result online_budget_gate_crosscheck 5170-gate-crosscheck --folder "$work/elapsed5162"
 check_result online_budget_gate_fraction 5171-gate-fraction --folder "$work/elapsed5162"
+check_result online_budget_gate_override 5172-gate-override --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
