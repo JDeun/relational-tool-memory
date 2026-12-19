@@ -83,7 +83,7 @@ def paths(gain, p, m, rate):
     return avg, float(abs(avg - ref).max())
 
 
-def run(models):
+def run(models, observer=None):
     test, _, _ = prior.pair.prior.base.prepare()
     tables, cuts = prior.pair.calibrate(prior.pair.prior.calibration())
     src = risk.load(False)
@@ -119,7 +119,24 @@ def run(models):
             for k, raw in enumerate(
                 routed.prior.proposals(doc, t, prob[t], values, coeff, reads, g, 1)
             ):
-                pred = forecast(obs, raw[:, :, h, b, q], other[k], models)
+                raw_selected = raw[:, :, h, b, q]
+                pred = forecast(obs, raw_selected, other[k], models)
+                if observer is not None:
+                    observer(
+                        i,
+                        name,
+                        j,
+                        k,
+                        obs,
+                        one,
+                        y,
+                        raw_selected,
+                        other[k],
+                        models,
+                        test,
+                        tables,
+                        cuts,
+                    )
                 gain = prior.aggregate(pred, obs[0], y, one, 4)
                 detail = (one[obs[0]] - y[h, q]) ** 2 - (pred[:, 0] - y[h, q]) ** 2
                 for e, env in enumerate(risk.ENVS):

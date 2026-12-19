@@ -2364,6 +2364,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5310의 보정 계수 학습](experience-trust-followup.md#r5310-새-관측과-원인-순서의-기여를-분리한-결과)에서 두 백본 모두 R5308보다 여덟 조합 모두 오차가 커졌고 첫 확인보다 손해를 본 보호 구간이 0개에서 20개로 늘었다.
 
+## 중간 예측기를 빼면 관계 기억이 유리할까
+
+[R5311 결과](experience-trust-followup.md#r5311-제거한-중간-예측기와-남은-입력-효과)는 두 직접 보정에 여덟 조합 모두 앞섰다. 두 백본 모두 관계를 끈 대조보다 평균 오차가 컸고 208개 동시 구간이 모두 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3425,6 +3429,7 @@ check_result online_budget_repair_consistent 5307-repair-consistent
 check_result online_budget_order_trust 5308-order-trust
 check_result online_budget_order_bound 5309-order-bound
 check_result online_budget_observation_order 5310-observation-order
+check_result online_budget_raw_observation 5311-raw-observation
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

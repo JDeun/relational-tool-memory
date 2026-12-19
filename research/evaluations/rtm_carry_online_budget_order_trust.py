@@ -287,14 +287,8 @@ def report():
     }
 
 
-def summarize(blocks, methods=NAMES):
-    assert len(methods) == 14
-    x = np.stack(
-        [[blocks[e + "/" + s + "/initial"] for s in f.SCHEDULES] for e in risk.ENVS]
-    )
-    assert x.shape == (2, 2, 16, 2, 2, 14)
-    x = x.transpose(0, 2, 1, 3, 4, 5).reshape(2, 4, 4, 2, 2, 2, 14)
-    x = x[..., :1] - x[..., 1:]
+def simultaneous(x):
+    assert x.shape[:3] == (2, 4, 4)
     avg = x.mean((1, 2))
     both = []
     for seed, v in zip(partial.SEEDS, x, strict=True):
@@ -310,8 +304,20 @@ def summarize(blocks, methods=NAMES):
     se = boot.std(0, ddof=1)
     ok = (np.ptp(x, axis=1).max(1) > 0) & (se > 0)
     z = np.divide(abs(boot - avg), se, out=np.zeros_like(boot), where=ok)
+    c = float(np.quantile(z.reshape(-1, avg.size).max(1), 0.95, method="higher"))
+    return avg, se, ok, c
+
+
+def summarize(blocks, methods=NAMES):
+    assert len(methods) == 14
+    x = np.stack(
+        [[blocks[e + "/" + s + "/initial"] for s in f.SCHEDULES] for e in risk.ENVS]
+    )
+    assert x.shape == (2, 2, 16, 2, 2, 14)
+    x = x.transpose(0, 2, 1, 3, 4, 5).reshape(2, 4, 4, 2, 2, 2, 14)
+    x = x[..., :1] - x[..., 1:]
+    avg, se, ok, c = simultaneous(x)
     assert avg.size == 208
-    c = float(np.quantile(z.reshape(-1, 208).max(1), 0.95, method="higher"))
     wins = {}
     results = {}
     for j, arm in enumerate(partial.routed.ARMS):
