@@ -1,0 +1,50 @@
+{
+  "changedWhenReversed": 51,
+  "changedWhenZeroed": 51,
+  "complete": true,
+  "matching": 612,
+  "maxReaderError": 9.412914891981927e-12,
+  "reads": 51,
+  "registration": "10ba61e507837ee059933f1c433c8b07d8e7fa2b",
+  "run": 4853,
+  "seeds": [
+    331301,
+    331302,
+    331303,
+    331304,
+    331305
+  ],
+  "source": "001adb8fc9205480e178e123912afef78d42e6a37928b311f64e971c070efcb9",
+  "suites": {
+    "ARC-Challenge": {
+      "baseline": 128,
+      "correct": 84,
+      "verified": 128
+    },
+    "Belebele/eng_Latn": {
+      "baseline": 64,
+      "correct": 46,
+      "verified": 64
+    },
+    "Belebele/jpn_Jpan": {
+      "baseline": 64,
+      "correct": 35,
+      "verified": 64
+    },
+    "Belebele/kor_Hang": {
+      "baseline": 64,
+      "correct": 32,
+      "verified": 64
+    },
+    "Belebele/spa_Latn": {
+      "baseline": 64,
+      "correct": 36,
+      "verified": 64
+    },
+    "MMLU": {
+      "baseline": 228,
+      "correct": 112,
+      "verified": 228
+    }
+  }
+}

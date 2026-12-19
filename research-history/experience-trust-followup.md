@@ -21042,3 +21042,35 @@ R4985에서는 추가 확인이 도착한 뒤부터 신호를 갱신해도 같�
 R4540의 네 반복만 사용한다. R4981~4984의 두 좌표와 평균 복제, 여덟 신호, 네 모서리의 두 정정 행동을 모두 유지한다. 전달 오류 여부와 후속 관측 도착 여부를 교차한 네 분기에서 분모를 전체 요청으로 유지하고 합산하면 기존 2분기 행렬이 복원돼야 한다. 이력별 관측 순서, 미래 입력 차단, 같은 접두 관측의 출력 일치를 확인한다. R4985와 같은 정확한 선형계획으로 32개 방향 중 유효한 방향을 사용해 전체 기울기의 부호를 판정한다. 방향 수와 정규화가 바뀌므로 기울기의 크기로 방법을 비교하지 않는다.
 
 한 반복을 통째로 제외해 R4985와 똑같은 방식으로 평가한다. 세 내부 후보 중 하나 이상은 두 좌표를 따로 쓸 때 네 반복을 합친 양의 해가 있고 적어도 두 번의 제외 평가에서 정정을 사용할 것으로 예상한다. 다만 평균 복제보다 네 전체 조건 평균으로 앞서는 내부 후보는 하나 이하이며 모든 보호 구간에서 이득을 얻고 네 전체 조건에서 직접 계산과 관계 제거를 앞서는 내부 후보는 없을 것으로 예상한다. 이 시험은 정책 구조의 가능성과 한계를 살피는 진단이다. 신규 독립 시험에 포함하지 않는다.
+
+### R4853 일반 문항 612개와 예외 후 복원 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/10ba61e5) · [전체 모델 실행](../research/evaluations/rtm_carry_online_budget_evidence_ordinary.py) · [응답과 판독 기록](../research/results/rtm-autoresearch-4853-ordinary.jsonl) · [검산 코드](../research/evaluations/rtm_carry_online_budget_ordinary_checks.py) · [집계](../research/results/rtm-autoresearch-4853-ordinary-checks.json)
+
+Qwen3.5-0.8B-Base의 동결 체크포인트 하나에 일반 입력 612개를 먼저 실행했다. 같은 모델에 R4786~4790의 내부 판독기를 적용하고 12개 일반 문항마다 내부 쓰기와 원상 복원을 반복했다. 일반 문항은 도구 기억을 쓰지 않는 경로로 한 번에 한 개씩 실행했다. R4920이 사용한 R4388 및 R4476 가중치와는 별도 시험이다.
+
+| 공개 표본 | 문항 | 사용 전 정답 | 사용 후 정답 | 선택 변경 |
+|---|---:|---:|---:|---:|
+| ARC-Challenge | 128 | 84 | 84 | 0 |
+| MMLU | 228 | 112 | 112 | 0 |
+| Belebele 영어 | 64 | 46 | 46 | 0 |
+| Belebele 일본어 | 64 | 35 | 35 | 0 |
+| Belebele 한국어 | 64 | 32 | 32 | 0 |
+| Belebele 스페인어 | 64 | 36 | 36 | 0 |
+| 합계 | 612 | 345 | 345 | 0 |
+
+각 문항의 마지막 위치 어휘 248,320개 로짓에서 계산한 바이트 해시가 전후 모두 같았다. A~D 점수와 선택, 정답 여부도 일치했다. 다섯 학습 순서를 돌며 51번의 내부 검사에서 102개 행을 사용했다. 근거 차이를 지우거나 반전하면 각 검사에서 내부 판독 점수가 변했다. 두 입력 중 최대 변화량의 최솟값은 지울 때 3.11×10⁻⁸, 반전할 때 6.22×10⁻⁸보다 컸다. 실제 판독과 저장 예측의 차이는 최대 9.42×10⁻¹² 미만으로 기준 10⁻⁸을 만족했다. 기존 입력을 복원하면 같은 출력이 나왔다. 첫 번째 검사에서 의도적으로 예외를 발생시킨 뒤 마지막 층, 정규화, 출력 헤드, 후크 및 softmax 복원을 확인했다.
+
+원래 입력의 정답을 참조한 검산과 저장된 기록만 사용한 검산이 일치했다. 검산기의 동작도 확인했다. 완료 표시 누락, 로짓 해시 변경, 예외 검사 생략, 허용 오차 경계 위반, 순서 교환, 잘못된 학습 순서를 각각 넣은 사본 여섯 개를 모두 거부했다. 질문 원문을 재배포하지 않는다.
+
+등록한 순차 호출 보존 기준을 통과했다. 도구 사용 중 일반 문항을 동시에 실행할 때의 격리, 일반 생성의 품질, 응답 성능 향상은 평가하지 않았다. 아래에서 model은 고정한 로컬 체크포인트 경로, fixture는 R671의 원본 입력 파일 경로다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=4
+p=research/evaluations/rtm_carry_online_budget
+work=$(mktemp -d)
+python "${p}_ordinary_checks.py" | cmp - research/results/rtm-autoresearch-4853-ordinary-checks.json
+python "${p}_evidence_ordinary.py" "$model" "$fixture" > "$work/run4853.jsonl"
+python "${p}_ordinary_checks.py" --fixture "$fixture" --path "$work/run4853.jsonl"
+```

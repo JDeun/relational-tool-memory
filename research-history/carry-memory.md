@@ -1876,6 +1876,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 출력을 따로 사용한 R4985](../research/results/rtm-autoresearch-4985-coordinate-game.json)에서 Qwen R4476은 네 조건 평균에서 직접 계산과 관계 제거를 모두 앞섰다. 하지만 두 출력을 평균한 값을 양쪽에 넣어도 같은 비교를 이겼다. 두 방법 모두 네 평가 중 한 번만 정정했고 첫 확인보다 손해인 구간이 여섯 곳이었다. [모서리별 검산](../research/results/rtm-autoresearch-4985-coordinate-checks.json) · [한계와 조건별 결과](experience-trust-followup.md#r4985-두-출력을-따로-보존한-결과)
 
+## 내부 기억을 여러 번 쓴 뒤 일반 문항 응답은 보존됐을까
+
+[Qwen3.5-0.8B-Base 순차 호출 시험](../research/results/rtm-autoresearch-4853-ordinary-checks.json)에서 ARC-Challenge, MMLU, 네 언어 Belebele 표본 612개 모두 RTM을 사용하기 전후로 마지막 위치의 전체 어휘 점수와 선택지가 같았다. 정답은 두 번 모두 345개였다. 도구 검사가 일반 응답까지 바꾸지 않는지 확인한 결과다. 도구 판단과 일반 생성을 동시에 실행하는 경우나 자유 생성 성능은 확인하지 않았다. [판독 및 예외 복원](experience-trust-followup.md#r4853-일반-문항-612개와-예외-후-복원-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2797,6 +2801,7 @@ check_result online_budget_split_bound 4979-split-bound
 check_result online_budget_split_game 4980-split-game
 check_result online_budget_coordinate_game 4985-coordinate-game
 check_result online_budget_coordinate_checks 4985-coordinate-checks
+check_result online_budget_ordinary_checks 4853-ordinary-checks
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
