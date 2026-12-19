@@ -2300,6 +2300,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5294의 과거 자료 전이](experience-trust-followup.md#r5294-과거-관측의-일치-여부로-비율을-학습한-결과)에서 두 모델 모두 평균 오차는 줄었지만 이동 환경의 전달 고장 중과 복구 후에 첫 확인보다 오차가 컸다. 두 모델 모두 손해 구간이 4/20으로 늘었다.
 
+## 학습을 더 하면 관측 24칸으로 충분할까
+
+[R5295의 상한 검산](experience-trust-followup.md#r5295-관측-24칸에서-비율을-자유롭게-골라도-양립할-수-없는-두-조건)에서 정답을 보고 비율을 정해도 통상 환경에서 일반 F를 이기는 조건과 이동 환경 고장 중 첫 확인을 보호하는 조건이 충돌했다. 두 모델에서 같은 한계가 있었다.
+
+## 연속 점수를 쓰면 오류율 하락 직후에도 정상 기억을 지킬까
+
+[R5296의 문턱 선택](experience-trust-followup.md#r5296-연속-점수에서-과거의-훼손과-복구를-함께-고려한-결과)에서 오류율 하락 직후 두 묶음의 R4476 손해는 줄었고 R4388 손해는 늘었다. 첫 묶음에는 두 내부 후보와 두 직접 방식 모두 손해를 봤다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3345,6 +3353,8 @@ check_result online_budget_backbone_anchor 5290-backbone-anchor
 check_result online_budget_direct_anchor 5292-direct-anchor
 check_result online_budget_constant_blend 5293-constant-blend
 check_result online_budget_agreement_blend 5294-agreement-transfer
+check_result online_budget_agreement_bound 5295-agreement-bound
+check_result online_budget_margin_frontier 5296-margin-frontier
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

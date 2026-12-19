@@ -24814,3 +24814,59 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python -m unittest test_agreement_blend test_paired_trust
 python research/evaluations/rtm_carry_online_budget_agreement_blend.py | cmp - research/results/rtm-autoresearch-5294-agreement-transfer.json
 ```
+
+### R5295 관측 24칸에서 비율을 자유롭게 골라도 양립할 수 없는 두 조건
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/407e8838) · [계수와 상한 계산](../research/evaluations/rtm_carry_online_budget_agreement_bound.py) · [최적화 시험](../tests/test_agreement_bound.py) · [유리수 검산](../tests/test_agreement_witness.py) · [원본](../research/results/rtm-autoresearch-5295-agreement-bound.json)
+
+예상과 달리 각 모델에 별도의 비율표를 허용해도 기본 요건을 함께 충족할 수 없었다. 정답을 사용해 24칸마다 비율을 고를 기회를 줬다. R5293의 계수와 R5294의 학습 비율을 대입한 평균의 검산 오차는 4.87×10⁻¹⁹ 미만이었다. 두 번의 실행 결과가 일치했다.
+
+다음은 모든 요건 중 가장 작은 여유량의 **상한**에 10⁶을 곱한 값이다. 상한 하나가 음수이면 조건 전체를 만족하는 표가 없다는 뜻이다. 계산은 부호를 확정하면 종료하므로 열별 상한의 차이를 성능 차이로 해석할 수 없다.
+
+|적용 범위|기본 요건 상한|전체 요건 상한|
+|---|---:|---:|
+|Qwen|−5.114|−3.347|
+|Gemma|−4.558|−2.922|
+|두 모델 공통 표|−5.008|−3.361|
+
+더 간단한 사후 검산도 가능하다. 통상 환경 alarm 전체에서 일반 F 대비 이득을 A, 이동 환경 alarm 전달 고장 중 첫 확인 대비 이득을 B라 두자. 어느 비율표든 최악의 이득은 (3A+B)/4 이하이다. 이 식은 24개 독립적인 이차식과 상수의 합이다. 각 칸에서 두 끝점과 구간 안의 꼭짓점을 비교하면 최댓값을 계산할 수 있다. 저장한 소수 계수를 유리수로 읽어 검산한 최댓값은 같은 단위에서 Qwen −5.101, Gemma −4.461이었다. 두 요건만으로도 모순이다.
+
+이 한계는 R5264 이력과 R5292의 두 예측, R5294의 관측 구분에만 해당한다. 두 예측 자체를 바꾸거나 다른 근거를 관측할 수 있는 경우까지 배제하지 않는다. 유리수 검산은 저장된 계수에 적용한다. 원래 예측과 평균은 부동소수점으로 계산했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_agreement_bound test_agreement_witness
+python research/evaluations/rtm_carry_online_budget_agreement_bound.py | cmp - research/results/rtm-autoresearch-5295-agreement-bound.json
+```
+
+### R5296 연속 점수에서 과거의 훼손과 복구를 함께 고려한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ee8dc04c) · [문턱 계산](../research/runtime/rtm_margin_frontier.py) · [실험](../research/evaluations/rtm_carry_online_budget_margin_frontier.py) · [시험](../tests/test_margin_frontier.py) · [원본](../research/results/rtm-autoresearch-5296-margin-frontier.json)
+
+R5124에서 제시 순서를 바꿔 얻은 모든 후보 문턱을 비교했다. 추정 오류율별로 네 과거 조건에서 1% 오류일 때 손해가 없는 문턱 중 평균 이득이 가장 큰 것을 썼다. 원본 문턱 표의 null은 무조건 유지다. R5264에 순환 오류를 주입한 모의 실험이며 512번의 반복은 이력 수에 더하지 않는다. 수치는 연결을 그대로 둘 때 대비 정확도 변화(%p)다.
+
+|후보|오류 10% 유지|오류 1% 유지|10%에서 1% 하락 직후 첫 묶음|직후 두 묶음 R5291|직후 두 묶음 R5296|직후 두 묶음 오류율 1% 고정|
+|---|---:|---:|---:|---:|---:|---:|
+|R4388 내부|+3.647|+0.073|−0.552|−0.077|−0.139|+0.147|
+|R4388 직접|+3.575|+0.027|−0.347|+0.184|+0.006|+0.177|
+|R4476 내부|+3.202|+0.110|−0.311|−0.212|−0.083|+0.075|
+|R4476 직접|+3.113|+0.140|−0.247|+0.143|+0.020|+0.241|
+|원시 조건부|+3.906|−0.003|−0.717|−0.251|−0.147|−0.198|
+
+직후 두 묶음에서 R4476 내부는 정상 연결을 훼손해 0.413%p를 잃고 오류를 복구해 0.330%p를 얻었다. R4388 내부는 R5291보다 손해가 늘었다. 오류율을 항상 1%로 가정한 대조는 두 내부 후보에서 하락 직후 손해를 피했지만, 10%가 유지될 때 이득이 각각 3.024와 2.925%p로 줄었다. 두 내부 후보 모두 전체 비교를 통과한 일정은 0/4였다. 앞선 네 비교 점수의 최대 재현 오차는 0이었다. 두 실행 결과가 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_margin_frontier
+python research/evaluations/rtm_carry_online_budget_margin_frontier.py | cmp - research/results/rtm-autoresearch-5296-margin-frontier.json
+```
+
+### R5297 두 판정이 같은 방향의 복구를 지지할 때 내부 기억이 추가로 도움이 될까
+
+R5296에서 R4476 내부는 오류율 하락 직후 두 묶음에서 정상 훼손율이 복구 기여보다 높았다. 같은 요청에 대해 가중치가 다른 두 판정이 동의할 때만 과거 원인 연결을 바꾼다. R5272의 고정 판정 동의와 달리 각 판정은 R5296에서 학습한 과거 오류율별 문턱을 독립적으로 적용한다. 평가 환경은 R5264 재사용이다.
+
+각 학습 순서에서 R4388과 R4476의 판정을 각각 한 번씩 사용한다. 두 내부, 내부와 직접, 직접과 내부, 두 직접의 네 쌍을 비교한다. 양쪽 판정은 각각 제시된 순서와 두 순환 순서의 세 점수만 볼 수 있다. 같은 상대 방향을 제안하면 채택하고 불일치 또는 보류가 있으면 유지한다. 원시 조건부로 한쪽을 대체한 네 쌍과 두 방식을 단독으로 사용한 결과도 기록한다. 내부와 직접의 학습 순서는 일대일로 대응시키고 이력, 일정, 주입 오류, 배정 난수를 유지한다. 새로운 관측이나 두 판정의 독립성을 가정하지 않는다. 판독 수는 최대 여섯이며 실제 연산량이 같다는 뜻은 아니다.
+
+R5296의 주 후보 단독 정확도, 정상 훼손, 오류 복구를 모든 구간에서 10⁻¹² 이내로 재현한다. 정확도 이득과 더불어 제안이 겹쳐 남은 정상 훼손 및 복구, 두 판정 사이의 불일치 비율을 보고한다. 내부가 하나 이상인 세 쌍 각각 네 일정 전체에서 유지, 두 단독, 두 직접의 동의 및 각 내부를 직접이나 원시 조건부로 바꾼 동의 방식보다 10⁻¹² 초과 좋아야 한다. 하락 직후 첫 묶음과 첫 두 묶음에서 손해가 10⁻¹² 이하여야 다음 검증을 검토한다. 혼합 쌍 중 하나 이상에서 하락 직후 두 묶음 순이득이 양수지만 네 일정 모두의 우위는 없을 것으로 예상한다.
