@@ -18631,3 +18631,19 @@ MODEL은 같은 Qwen3.5-0.8B 경로다. 가중치가 있는 경우 학습을 건
 ```sh
 python research/evaluations/rtm_carry_online_budget_reward_factor_score.py 10
 ```
+
+### R4114 Gemma E2B 판독과 R4119 사전 예측 고정
+
+[시험 등록](https://github.com/JDeun/relational-tool-memory/commit/f50a5c87) · [보조 등록](https://github.com/JDeun/relational-tool-memory/commit/235ea5ac) · [전달 입력](../research/results/rtm-autoresearch-4113-frozen-input.npz) · [Gemma 원본](../research/results/rtm-autoresearch-4114-frozen-gemma.npz) · [검산과 고정](../research/evaluations/rtm_carry_online_budget_frozen_seal.py) · [공개할 해시와 비교 순서](../research/results/rtm-autoresearch-4119-frozen-commitment.json)
+
+GB10의 CPU에서 Gemma E2B 리비전 `433813a669639fd7eaa83155828e9000ed357d53`으로 9,484개 입력을 읽었다. Qwen에서 학습한 R3944의 다섯 가중치와 원래 출력 두 좌표를 사용했다. 전달된 입력에 정답은 들어 있지 않다. GB10과 로컬 원본의 SHA-256은 `d5fda38ecfc7d11ce46c7837ef543f899fb26fa77272ca8bf77246b14a4b02ce`로 일치했다.
+
+다섯 순서 합계는 내부 판독 106.081초, 같은 모델에서 관계 제거 105.642초, 같은 가중치의 쌍선형 근사 0.02269초였다. 초기화 106.314초를 포함한 해당 실행의 전체 시간은 798.347초였다. 일반 문장 여섯 개의 로짓은 판독 전후 그대로였다. 관계 쓰기를 끈 결과는 모두 0이었으며 전체 계산, 캐시, 중립 입력과 제거 대조의 최대 검산 오차는 1.13×10⁻¹² 미만이었다. 같은 장치에서의 두 내부 판독 비용만 직접 비교한다.
+
+네 반복의 정답을 수집하기 전에 주 시험 40개와 보조 시험 40개의 예측 배열 해시, 배정 확률, 학습 순서와 시드, 코드와 자료 1,239개 파일의 해시를 고정했다. 주 시험의 각 배열은 후보 3개 × 방법 7개 × 이력 256개 × 경로 9개 × 요청 64개다. 같은 관측을 공유하는 경로의 예측 차이는 주 시험 2.35×10⁻¹³ 미만, 보조 시험 5.56×10⁻¹⁶ 미만이었다. 후속 관측 때 다시 읽는 이력은 각각 102, 104, 105, 109개였다. 고정 기록의 키는 `63dcbf22c055cae2e504dc06f665c457647e55dbded6c22e3dd1ff962e9bc946`이다. 기존 파일에서 아래 명령은 예측을 다시 계산해 키 일치 여부를 검사한다. 정답은 요청하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python research/evaluations/rtm_carry_online_budget_frozen_seal.py
+```
