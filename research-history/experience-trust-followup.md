@@ -20423,3 +20423,32 @@ R4894~4897은 원인별 교차 예측, R4898~4901은 Qwen 판독이다. R4902~49
 R4852와 같이 첫 확인 대비 예측 변화에 λ = min(1, (1−s)/s)를 곱한다. s는 두 번째 답을 가린 필터로 추정한 실제 답의 확률이다. 같은 조절을 적용한 직접·관계 제거·쌍선형 근사·작은 신경망·독립 행렬·F, 첫 확인, 조절 전 내부·직접·관계 제거·F, 반대 오즈·이진 선택·매 요청 갱신을 비교한다. Brier 손실을 다섯 학습 순서와 네 반복에 균등 평균한다. 한 이력을 뺄 때 배정을 재계산하는 의사값과 20,000회 층화 재표집에 시드 492001·492002를 사용한다. 세 후보 × 네 조건 × 열네 대조의 168개 하한을 공동 보정한다. 후보별 단측 95% 동시 하한 56개가 모두 양수이고 첫 확인보다 손해인 보호 구간이 20개 중 0개일 때 채택한다. 두 백본의 R4388이 모두 통과해야 백본 전이를 주장한다.
 
 짧은 변화의 두 일정 모두에서 세 후보 중 적어도 둘은 첫 확인보다 평균 오차가 작고, Qwen R4476은 조절 전보다 손해 구간 수가 줄 것으로 예상한다. 같은 조절의 고정 갱신 F를 앞선 전체 조건은 각 후보가 네 개 중 최대 하나로 예상한다. 전체 채택 기준을 통과할 후보는 없을 것으로 예상한다.
+
+### R4854–4907 관측부터 정답 공개 전까지의 재현 절차
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/2451f40d) · [로컬 시험 도구](../research/evaluations/rtm_carry_online_budget_odds_domains.py) · [과거 요청과 중복 검사](../research/evaluations/rtm_carry_online_budget_odds_panel.py) · [입력](../research/evaluations/rtm_carry_online_budget_odds_inputs.py) · [Qwen 판독](../research/evaluations/rtm_carry_online_budget_odds_predict.py) · [Gemma 전송용 입력](../research/evaluations/rtm_carry_online_budget_odds_export.py) · [답변 분기 복원](../research/evaluations/rtm_carry_online_budget_odds_value.py)
+
+새 원본을 만들 때는 사전 등록 시점의 결과 디렉터리에 위 여섯 스크립트를 추가한 환경을 쓴다. 모델 경로는 Qwen3.5-0.8B-Base의 고정 스냅숏이다. 이전 R3456의 입력 2,379개에서 세 가중치 집합과 각 다섯 학습 순서의 일치 여부를 확인했다. Gemma용 내보내기 사전 검사에서는 기존 6,971개 입력을 확인했다. 새 시험 점수는 아직 열지 않았다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+p=research/evaluations/rtm_carry_online_budget_odds
+folder=$(mktemp -d)
+python "${p}_domains.py" --folder "$folder"
+python "${p}_panel.py" --folder "$folder"
+python "${p}_inputs.py" --folder "$folder"
+python "${p}_predict.py"
+python "${p}_export.py" --check
+export OMP_NUM_THREADS=4
+for i in 0 1 2 3
+do
+  python "${p}_predict.py" --panel "$i" --model "$model"
+  python "${p}_value.py" "$i"
+done
+python "${p}_export.py"
+```
+
+실제 실행에서는 수집과 검산, 입력 생성을 겹쳐 진행했다. 검산과 입력 생성에 각각 `--wait 7200`을 주고 입력 파일이 완성되면 SHA-256을 확인한 후 해당 반복의 판독을 시작한다. Gemma 입력에는 중복을 제거한 특징과 R4388 가중치 및 그 해시만 담는다. 위 명령은 정답을 수집하지 않는다.
