@@ -18092,3 +18092,29 @@ R3944의 채점을 보기 전 등록한다. 결과와 무관하게 R3925~3929 �
 [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/db2d30d5) · [내보내기](../research/evaluations/rtm_carry_online_budget_centered_export.py) · [입력](../research/results/rtm-autoresearch-3945-centered-input.npz) · [백본 판독](../research/evaluations/rtm_carry_online_budget_centered_port.py)
 
 Qwen3.5-0.8B의 다섯 가중치와 출처 파일 해시, 중복을 제거한 입력 6,971개만 담았다. 원래 시험의 정답과 입력의 배치 정보는 포함하지 않았다. GB10에 보낸 입력의 SHA-256은 `ad2fa366354d62175adbba76190249347fbba0594904dcc0cc87940dc792b57e`이다. 네트워크를 끈 CPU 컨테이너마다 CPU 4개와 메모리 7 GiB를 할당하고 체크포인트를 읽기 전용으로 열었다. R3526과 같은 파일 기반 로더를 검산했다. 고유 입력 순서와 판독 순서를 복원하는 검사는 로컬에서 수행한다.
+
+### R3949–3960 전이 채점기의 원래 백본 재현
+
+[채점 코드](../research/evaluations/rtm_carry_online_budget_centered_port_score.py)의 `--check`는 원래 Qwen3.5-0.8B의 두 출력과 선형 근사 및 제거 대조를 새 백본 입력 형식으로 넣는다. R3944의 72개 구간과 이력 교환 차이를 재현하고 쌍별로 직접 계산한 값과 비교했다. 최대 차이는 2.50×10⁻¹⁶ 미만이었다. 전송용 입력도 다시 생성해 파일 단위로 일치했다. 이 검사는 다른 백본에서 이득이 나온다는 증거와 구분한다.
+
+```sh
+export HF_HUB_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 OMP_NUM_THREADS=4
+p=research/evaluations/rtm_carry_online_budget_centered_port.py
+lock=ad2fa366354d62175adbba76190249347fbba0594904dcc0cc87940dc792b57e
+python "$p" --probe
+for item in 'qwen-2b 2B 3946-centered-2b' 'olmo-1b olmo-1b 3947-centered-olmo' 'gemma-e2b gemma-e2b 3948-centered-gemma'
+do
+  set -- $item
+  python "$p" "$CHECKPOINTS/$1" "$2" research/results/rtm-autoresearch-3945-centered-input.npz "$OUTPUT/rtm-autoresearch-$3.npz" "$lock"
+done
+```
+
+백본 판독 결과를 로컬 연구 폴더의 `research/results`에 둔 후 채점 코드를 실행한다. 개별 파일의 백본, 리비전, 해시 연결, 출력, 선형 근사, 일반 문장 검산은 `--verify 2B`, `--verify olmo-1b`, `--verify gemma-e2b`로 할 수 있다. 전체 비교는 세 파일이 모두 있어야 한다.
+
+### R3961–3972 확인 전후의 두 쓰기를 분리해 교환하는 진단 등록
+
+R3944의 실제 이력과 교환 평균의 차이가 12개 중 6개 조건에서 양수였다. 두 쓰기의 기여를 분리한다. 첫 쓰기는 요청 시점의 정보와 원인 추정을 담고, 둘째는 응답이 온 뒤의 관측과 변경량을 담는다. 둘째에 첫 예측과 연관된 차이도 들어 있으므로 두 입력은 통계적으로 독립이지 않다. 한쪽만 바꾼 조합은 현실에 없을 수 있는 내부 조작이며 실제 개입 효과로 해석하지 않는다.
+
+같은 32개 단위 집합, 재판독 여부와 일정 안에서 모든 이력 쌍을 사용하고 경로 번호, 판독 회차 및 학습 순서는 맞춘다. 수신 이력에서 두 쓰기를 모두 유지한 이득을 AA, 첫 쓰기만 유지한 이득을 AB, 둘째만 유지한 경우를 BA, 둘 다 같은 다른 이력에서 가져온 경우를 BB라고 쓴다. 자기 자신도 포함해 균일 평균한다. Qwen3.5-0.8B 내부와 같은 학습 목표의 직접 결합을 모두 평가한다. R3944의 실제 이득 및 교환 차이를 재현한다. 12개 전체 조건과 60개 보호 구간에서 첫 쓰기의 평균 기여 (AA − BA + AB − BB)/2, 둘째의 기여 (AA − AB + BA − BB)/2, 상호작용 AA − AB − BA + BB를 기록한다. 기여 합이 AA − BB가 되는지 확인한다.
+
+내부 상호작용이 양수인 조건과 직접 결합보다 상호작용이 큰 조건이 각각 8개 이상이고 두 차이의 시험별 평균이 모두 양수여야 두 쓰기를 맞물린 효과가 있다는 단서로 인정한다. 두 쓰기를 같이 쓰는 것이 어느 한쪽만 맞추는 두 대조를 모두 앞선 조건 수도 기록한다. 일관된 상호작용 우위는 보이지 않을 것으로 예상한다. 기존 다섯 가중치를 고정한 채 모든 서로 다른 입력 쌍의 출력을 한 번씩 구하고 중간 가중치나 결과로 쌍을 골라내지 않는다. R3664의 이력은 사용하지 않는다. 이 대량 교환은 진단용이며 실제 판독 예산으로 간주하지 않는다.
