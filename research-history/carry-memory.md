@@ -1584,6 +1584,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Qwen3.5-0.8B 교정 실험](../research/results/rtm-autoresearch-3904-correction-score.json)은 이전 내부 방식 R3856보다 12개 전체 조건 모두에서 평균 오차가 작았다. 같은 모델의 관계 쓰기를 끈 대조는 R3880 외부 규칙과 일치했고 12개 중 10개에서 내부 교정보다 나았다. 직접 학습보다 내부 교정이 나은 조건도 3개에 그쳤다. 두 변경 구간의 손해가 커져 이 교정은 채택하지 않았다. 이 결과는 외부의 판단을 바꾸는 단계와 내부 교정의 기여를 따로 평가해야 함을 보여 준다.
 
+## 모든 이력에서 같은 비율로 섞는 것보다 나았을까
+
+[세 예측을 한 비율로 결합한 대조](../research/results/rtm-autoresearch-3912-common-blend.json)는 교차 적합한 학습 자료에서 고정 갱신 F만 사용하는 해를 택했다. R3904 내부 교정이 이 대조보다 나은 조건은 8/12였지만, 세 시험 중 하나에서 평균 오차가 더 컸고 12개 비교 중 통계적으로 확실한 우위는 없었다. 이 대조를 앞선 결과에는 외부 규칙의 기여도 포함된다.
+
+## 같은 이력에서 읽은 신호여야 더 잘 고쳤을까
+
+[판독 결과를 이력 사이에서 교환한 검사](../research/results/rtm-autoresearch-3924-history-swap.json)에서 실제 짝이 같은 집단 안의 무작위 짝보다 평균 오차가 작은 조건은 내부 교정 기준 2/12였다. 교환에 따른 손해가 직접 학습보다 큰 조건은 1/12였다. 이 방식은 개별 경험에 맞춘 내부 신호가 유용하다는 근거를 제공하지 못했다. 교환은 신호와 추가 확인 배정 확률의 연관도 바꾸므로 원인의 범위를 이 실험으로 한정한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2362,6 +2370,9 @@ check_result online_budget_trial_minimum 3880-trial-minimum
 check_result online_budget_cross_fit 3881-cross-fit
 python research/evaluations/rtm_carry_online_budget_correction_score.py --check
 check_result online_budget_correction_score 3904-correction-score
+python research/evaluations/rtm_carry_online_budget_common_blend.py --check
+check_result online_budget_common_blend 3912-common-blend
+check_result online_budget_history_swap 3924-history-swap
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
