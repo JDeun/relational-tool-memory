@@ -2104,6 +2104,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [관측 조건이 비슷한 행에서 판독을 교체](../research/results/rtm-autoresearch-5179-gate-linkswap.json)하면 Qwen R4388의 평균 오차가 과거 판독만 바꿀 때보다 최근 판독만 바꿀 때 더 커졌다. 과거 판독만 바꾸면 세 시험 중 두 곳에서는 오히려 평균 오차가 줄었다. [교체와 복원 결과](experience-trust-followup.md#r5179-과거와-최근-판독을-따로-교체한-결과)
 
+## 재판독을 완벽하게 하면 앞선 손해까지 복구할 수 있을까
+
+[정답을 아는 선택기의 시점별 상한](../research/results/rtm-autoresearch-5178-gate-timingbound.json)에서 재판독 전에 약화 F로 고정하면 뒤에 매번 최선의 행동을 골라도 손해가 남은 보호 구간이 여섯 곳이었다. 재판독 전까지 첫 확인을 유지하는 경우에는 같은 한계가 나타나지 않았다. [계산과 적용 범위](experience-trust-followup.md#r5178-정답을-아는-선택기로-계산한-시점별-한계)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3103,6 +3107,7 @@ check_result online_budget_gate_intersection 5175-gate-intersection --folder "$w
 check_result online_budget_gate_poolphase 5176-gate-poolphase --folder "$work/elapsed5162"
 check_result online_budget_gate_reinforcement 5177-gate-reinforcement --folder "$work/elapsed5162"
 check_result online_budget_gate_linkswap 5179-gate-linkswap --folder "$work/elapsed5162"
+check_result online_budget_gate_timingbound 5178-gate-timingbound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
