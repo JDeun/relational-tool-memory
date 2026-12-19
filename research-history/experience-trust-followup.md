@@ -18515,3 +18515,9 @@ python ${p}_exposure.py --audit
 python ${p}_exposure.py --check
 python ${p}_exposure_score.py --check
 ```
+
+### R4100·4104 독립 시험의 마지막 관측 묶음과 입력
+
+[관측과 개입](../research/results/rtm-autoresearch-4100-observations.json.gz) · [네 번째 입력](../research/results/rtm-autoresearch-4104-replication-inputs.npz) · [식별자와 이력 검증](../research/evaluations/rtm_carry_online_budget_frozen_panel.py) · [입력 재검증](../research/evaluations/rtm_carry_online_budget_frozen_inputs.py)
+
+네 반복의 관측과 입력을 다시 열어 집합 순서, 원본 해시, 확인 기록, 시점과 경로를 대조했다. 과거 553,216개 식별자에 각 반복을 더한 뒤 중복 없이 569,600개, 585,984개, 602,368개, 618,752개였다. 새 식별자 65,536개만 모아 정렬하고 `panels.digest`로 계산한 값은 `98335b05b51f087c418edb9e70ad13da4f43a84f9194356f4e499146f57ac333`이다. 1,024개 이력 각각의 64개 요청은 독립 표본으로 세지 않는다. 네 번째 입력은 시드 410104를 사용했다. 관측과 개입이 끝났을 때도 최종 정답 파일이나 예측 고정 파일은 아직 생성하지 않았다.
