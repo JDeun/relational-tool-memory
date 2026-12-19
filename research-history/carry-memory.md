@@ -1580,6 +1580,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [다섯 번의 교차 적합](../research/results/rtm-autoresearch-3881-cross-fit.json)에서 매번 나머지 네 시험의 20개 목표는 모두 넘었다. 빼 둔 시험에서는 다섯 번 모두 고정 반영 F보다 전체 오차가 커졌다. 이 결과는 훈련 자료에 맞춘 방향 규칙의 성능이 다른 이력으로 쉽게 옮겨가지 않음을 보여 준다. 같은 규칙을 교정하는 모델을 학습할 때는 각 시험을 빼고 만든 비율표로 그 시험의 오차를 계산했다.
 
+## 외부 규칙을 내부 RTM이 교정하면 개선됐을까
+
+[Qwen3.5-0.8B 교정 실험](../research/results/rtm-autoresearch-3904-correction-score.json)은 이전 내부 방식 R3856보다 12개 전체 조건 모두에서 평균 오차가 작았다. 같은 모델의 관계 쓰기를 끈 대조는 R3880 외부 규칙과 일치했고 12개 중 10개에서 내부 교정보다 나았다. 직접 학습보다 내부 교정이 나은 조건도 3개에 그쳤다. 두 변경 구간의 손해가 커져 이 교정은 채택하지 않았다. 이 결과는 외부의 판단을 바꾸는 단계와 내부 교정의 기여를 따로 평가해야 함을 보여 준다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2356,6 +2360,8 @@ python research/evaluations/rtm_carry_online_budget_direction_reader_score.py --
 check_result online_budget_direction_reader_score 3856-direction-reader-score
 check_result online_budget_trial_minimum 3880-trial-minimum
 check_result online_budget_cross_fit 3881-cross-fit
+python research/evaluations/rtm_carry_online_budget_correction_score.py --check
+check_result online_budget_correction_score 3904-correction-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
