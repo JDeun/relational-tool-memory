@@ -2184,6 +2184,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5265의 사전 검사](experience-trust-followup.md#r5265-보조-분석의-사전-검사)에서 기존 R5124 이력으로 150개 추정치의 계산을 점검했다. 같은 이력의 두 확인 일정은 함께 재표집한다. 새 독립 시험의 판정은 R5264 기준을 따른다.
 
+## 오류 위치를 모를 때 원인 연결을 되찾을 수 있을까
+
+[R5269의 개발 시험](experience-trust-followup.md#r5269-원인-연결을-알려-주지-않고-판별한-결과)에서 정상 기록만 학습한 조건부 추정기는 첫 판독 때 순환 오류의 53.82%를 고쳤고 정상 연결의 0.83%를 잘못 바꿨다. 오류율 10%를 가정한 연결 정확도 이득은 4.64%포인트였다. 원시 좌표만 사용했다. 내부 관계 판독의 기여와 도구 결과의 예측 성능은 별도 검증 대상이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3204,6 +3208,7 @@ check_result online_budget_gate_cellslope 5195-gate-cellslope --folder "$work/el
 check_result online_budget_gate_cellvariance 5196-gate-cellvariance --folder "$work/elapsed5162"
 check_result online_budget_variance_precheck 5255-variance-precheck
 check_result online_budget_variance_increment 5265-variance-precheck --archive
+check_result online_budget_binding_context 5269-binding-context
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
