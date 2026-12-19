@@ -26354,3 +26354,43 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python -m unittest test_factored_trust test_two_gain
 python research/evaluations/rtm_carry_online_budget_factored_fit.py | cmp - research/results/rtm-autoresearch-5347-factored-fit.json
 ```
+### R5348 두 기간 효과를 따로 학습한 뒤 두 모델에서 평가한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/44156d01) · [학습 계수](../research/results/rtm-autoresearch-5347-factored-fit.json) · [채점](../research/evaluations/rtm_carry_online_budget_factored_score.py) · [시험](../tests/test_factored_score.py) · [원본](../research/results/rtm-autoresearch-5348-factored-score.json)
+
+**두 모델에서 이동 환경의 평균 오차가 줄었다. 그러나 통상 환경에서 더 큰 손해를 봤다.** Qwen의 과거 이력에서 학습한 계수를 Gemma에도 그대로 적용했다. 저장한 백본 판독과 같은 R5264 이력에 대한 탐색이다. 아래는 첫 확인을 유지한 경우에 비해 감소한 Brier 오차에 10⁶을 곱한 값이다. 각 환경에서 두 일정과 두 오류율에 같은 비중을 뒀다.
+
+|백본·환경|R5341|새 후보|기간 변경 없이 재학습|확인 효과 변화 없이 재학습|새 후보 전달 고장|새 후보 전달 복구|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen 통상|87.375|30.134|81.256|34.609|−491.279|222.422|
+|Qwen 이동|17.792|51.359|18.204|51.402|−410.000|171.725|
+|Gemma 통상|87.097|29.818|80.916|34.282|−493.078|216.541|
+|Gemma 이동|19.066|52.548|19.442|52.639|−411.541|170.023|
+
+R5341과 비교한 이동 환경 평균은 예상대로 개선됐다. 그러나 이동 환경에서도 전달 고장 중에는 손해가 더 커졌다. 첫 확인에 뒤진 보호 구간은 두 백본 각각 12/40이었다. 전달 고장은 두 환경의 여덟 조건, 전달 이외의 변화는 통상 환경 네 조건에서 손해가 발생했다.
+
+대조의 오차에서 새 후보의 오차를 뺀 여덟 조건 평균에 10⁶을 곱했다. 괄호는 새 후보의 오차가 더 작은 조건 수다.
+
+|대조|Qwen|Gemma|
+|---|---:|---:|
+|추가 관계 보정만 제거|−0.340 (2)|+0.097 (4)|
+|관계 보정 없이 재학습|−0.220 (4)|+0.217 (4)|
+|같은 계수로 직접 보정|+1.822 (6)|+2.259 (8)|
+|따로 학습한 R4476 직접 보정|+1.039 (6)|+1.476 (8)|
+|따로 학습한 R4388 직접 보정|−0.754 (2)|−0.317 (4)|
+|두 계수를 묶어 재학습|+2.691 (8)|+2.689 (8)|
+|기간 변경 제거 후 재학습|−8.983 (4)|−8.996 (4)|
+|확인 효과 변화 제거 후 재학습|−2.259 (0)|−2.278 (0)|
+|혼합 필터의 두 확인 뒤 예측|−5.266 (0)|−4.829 (0)|
+|R5341 내부|−11.837 (4)|−11.898 (4)|
+
+두 계수를 묶는 것보다 분리하는 쪽이 여덟 조건 모두에서 나았다. 그러나 기간 가정에 따라 확인 효과를 바꾸는 항을 아예 빼고 학습한 쪽에는 모두 뒤졌다. 두 비교 모두 동시 구간이 0을 포함했다. 예상대로 같은 가중치에서 추가 관계 보정을 뺀 대조에 일관되게 앞서지 못했다.
+
+320개 동시 95% 구간 중 하한이 양수인 경우는 모델별 28개씩이었다. 모두 이동 환경에서 첫 확인, 일반 F, 약화 F, R5331, R5340 갱신, R5341, 기간 변경을 제거하고 재학습한 대조와 비교한 결과였다. 상한 음수는 없었다. 내부 판독의 고유한 이득을 확인하지 못했고 채택하지 않았다. 기존 이득의 최대 검산 차이는 3.05×10⁻¹⁸ 미만이었고 두 번의 파일이 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_factored_trust test_factored_score
+python research/evaluations/rtm_carry_online_budget_factored_score.py | cmp - research/results/rtm-autoresearch-5348-factored-score.json
+```

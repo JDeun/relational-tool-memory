@@ -2468,6 +2468,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [과거 이력에 맞춘 네 계수](experience-trust-followup.md#r5347-기간-가정과-확인-효과를-분리해-학습한-결과)에서 Qwen 내부가 학습한 288개 관측 조합 중 95개는 기간 변경량과 추가 확인 효과의 변화에 서로 다른 값을 썼다. 이는 학습 단계의 결과다.
 
+## 분리한 두 신뢰도를 Gemma로 옮겨도 유효할까
+
+[두 모델의 평가 결과](experience-trust-followup.md#r5348-두-기간-효과를-따로-학습한-뒤-두-모델에서-평가한-결과)에서 이동 환경은 네 조건 모두 R5341과 두 고정 규칙을 앞섰다. 통상 환경에서 오차가 커졌고 추가 관계 판독의 고유한 이득은 확인되지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3562,6 +3566,7 @@ check_result online_budget_duration_trigger 5344-duration-trigger
 check_result online_budget_timing_limit 5345-timing-limit
 check_result online_budget_timing_mixture 5346-timing-mixture
 check_result online_budget_factored_fit 5347-factored-fit
+check_result online_budget_factored_score 5348-factored-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
