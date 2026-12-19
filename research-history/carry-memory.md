@@ -2328,6 +2328,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5301의 복구율 비교](experience-trust-followup.md#r5301-과거의-정상-훼손율을-맞춰-복구율을-비교한-결과)에서 내부 판정은 같은 계열의 직접 계산보다 네 조건 모두 복구율이 높았다. 다른 대조의 복구율은 더 높았고 새 자료에서 정상 기록의 훼손율도 달라졌다.
 
+## 두 판정 중 약한 근거의 순위를 써도 이득이 남을까
+
+[R5302의 순위 결합](experience-trust-followup.md#r5302-원시-조건부와-두-점수의-순위로-정정한-결과)에서 R4388 내부와 원시 조건부를 결합하면 같은 절차의 직접 조합보다 여덟 조건에서 앞섰다. 이동 환경에서는 원시 조건부 단독보다 낮았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3380,6 +3384,7 @@ check_result online_budget_repair_attribution 5298-repair-attribution
 check_result online_budget_repair_crossed 5299-repair-crossed
 check_result online_budget_repair_signal 5300-repair-signal
 check_result online_budget_repair_equal_mass 5301-repair-equal-mass
+check_result online_budget_repair_midrank 5302-repair-midrank
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

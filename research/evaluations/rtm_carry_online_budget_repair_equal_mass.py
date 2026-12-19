@@ -52,7 +52,7 @@ def keys(seed):
     return [(n, 0 if n == base.C else seed) for n in NAMES]
 
 
-def fit():
+def calibration():
     x, signals, _, _ = old.ctx.train_rows()
     model = old.ctx.fit(x, signals, True)
     score = old.margin.scores
@@ -63,6 +63,11 @@ def fit():
     dummy = {n: [0.0] * 5 for n in (*NAMES, base.COMMON, base.cons.model(1, "I"))}
     with patch.object(old.margin, "scores", all_scores):
         cal, _ = base.margin.records(model, dummy, True)
+    return cal
+
+
+def fit():
+    cal = calibration()
     out = {}
     for key in dict.fromkeys(k for j in range(5) for k in keys(j)):
         w = np.concatenate([a.ravel() / a.sum() for a, _, _ in cal.values()])
