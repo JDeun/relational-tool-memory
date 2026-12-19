@@ -196,7 +196,7 @@ class Study:
 
 
 @torch.no_grad()
-def evaluate(root, study_type):
+def evaluate(root, study_type, *, fit=solve):
     assert r.source.sha(r.DEST) == LOCK and r.source.sha(r.base.DEST) == DIRECT
     ref = json.loads(r.DEST.read_text())
     prior = json.loads(r.base.DEST.read_text())
@@ -212,7 +212,7 @@ def evaluate(root, study_type):
         study = study_type(0, z, *args)
         r.pool.replay(0, root, r.source.ROOT, study)
         study.check(True)
-        beta = solve(study.stats)
+        beta = fit(study.stats)
     results = {}
     for new, name in enumerate(("R5264", "R5473")):
         path = r.source.ROOT / r.pool.fixed.transfer.INPUT if new else r.source.DEST

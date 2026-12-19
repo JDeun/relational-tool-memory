@@ -2832,6 +2832,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [발생 확률을 보존하고 시점 분포를 바꾸는 절차](experience-trust-followup.md#r55275535-시작-시점-분포를-바꾸는-계산과-검산-방법)를 기간별로 교차 검산한다.
 
+## 원인 기억과 기존 판단을 함께 갱신하기
+
+[원인 확률 복원과 신뢰 비율 학습](experience-trust-followup.md#r55365552-원인-기억-갱신과-신뢰-비율-학습-방법)에서 첫 판단, 보호 보정, 새 시작 가설의 혼합 예측 사이에 줄 가중치를 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4049,6 +4053,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_penalty_moments
 python research/evaluations/rtm_carry_online_budget_confirmation_penalty.py
 python research/evaluations/rtm_carry_online_budget_confirmation_penalized.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_onset_score.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_onset_trust.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
