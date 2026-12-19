@@ -19717,3 +19717,38 @@ node --test research/reference/integrated-memory.test.mjs
 ```
 
 MODEL은 Qwen3.5-0.8B 경로다. 저장한 가중치를 쓸 때는 훈련 두 명령을 생략한다. 별도로 실행한 기존 개입·스키마·기록 검사 118개와 통합 검사 4개가 통과했다. 이들은 이번 가중치의 일반 대화 성능이나 미경험 도구 전이를 판정하지 않는다.
+
+### R4526·R4531 두 백본의 독립 시험 예측 고정
+
+[실험 등록](https://github.com/JDeun/relational-tool-memory/commit/fd93cd0a) · [GB10 판독 코드](../research/evaluations/rtm_carry_online_budget_centered_port.py) · [Gemma 원본](../research/results/rtm-autoresearch-4526-short-gemma.npz) · [예측과 원본 해시](../research/results/rtm-autoresearch-4531-short-commitment.json)
+
+R4388의 5개 가중치를 Gemma 4 E2B 리비전 `433813a669639fd7eaa83155828e9000ed357d53`으로 옮겼다. GB10에서 CPU 4개, 메모리 한도 7GiB, 네트워크 차단 조건으로 9,429개 고유 입력을 판독했다. 저장된 출력 SHA-256은 `522b4c75b9006a2f50e257994dcfbf538b4060290b9ff53e0894cee8d253682b`이다. 판독 검산 최대 오차는 1.19×10⁻¹² 미만이었고 관계 제거 점수는 모두 0이었다. 일반 문장 여섯 개의 로짓에 변화가 없었다.
+
+Gemma 판독 시간 합은 내부 75.848초, 관계 제거 76.231초, 같은 가중치의 쌍선형 근사 0.0883초였다. 초기화와 설정, 검증을 포함한 실행 시간은 547.772초였다. 맥의 Qwen 네 반복 판독 시간 합은 R4388에서 내부 27.603초, 관계 제거 27.001초, 직접 0.0312초였고 R4476에서는 차례대로 27.572초, 24.753초, 0.0164초였다. 이 판독 시간은 공통 관측과 원인 추정, 설정 시간을 제외했다. 관측과 판독 시점을 맞췄지만 직접 계산과 모델 내부 판독의 연산 비용은 다르다. 기기·중복 제거 범위·동시 실행 조건도 달라 두 백본의 속도 순위를 추론할 수 없다.
+
+네 반복에서 일정 두 가지와 학습 순서 다섯 개의 조합마다 주 후보·대조·첫 판독 유지의 예측을 고정했다. 같은 관측을 받은 경로의 예측 차이는 9.45×10⁻¹⁴ 미만이었다. 검산한 파일은 1,280개였다. 두 번 재생한 정답 수집용 식별자는 `5efdcf4cc480acd5f37ce223c5dbec1deb655fd38dff1e9448a45c67340117f0`이고 고정 파일 SHA-256은 `7dde33707fcdbf7a1007e8d640fbab9fcf1e4c8f003064b5b8ed2103d99d39ed`다. 새 정답은 사용하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_short
+python "${p}_export.py" --verify research/results/rtm-autoresearch-4526-short-gemma.npz
+python "${p}_seal.py"
+```
+
+Gemma 출력을 처음 생성하는 환경에서는 GEMMA에 해당 리비전의 경로를 지정하고 다음 명령을 사용한다. 다른 기기에서 측정한 실행 시간이 달라질 수 있다.
+
+```sh
+python research/evaluations/rtm_carry_online_budget_centered_port.py --frozen-gemma "$GEMMA" research/results/rtm-autoresearch-4525-short-input.npz research/results/rtm-autoresearch-4526-short-gemma.npz f9ed095a6870cda755e58aa3f9f7b6037e676f4155f85bb0b805d9e8f375fe83 9429
+```
+
+### R4617 첫 판단 제한 전후의 예측 고정
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/d4e90bed) · [계산](../research/evaluations/rtm_carry_online_budget_short_limits.py) · [예측 고정](../research/results/rtm-autoresearch-4617-limits-commitment.json)
+
+R4531 식별자에 내부 판독, 직접 계산, 관계 쓰기 제거의 첫 판단 제한 전후 예측을 연결했다. 네 반복의 동일 관측 경로에서 최대 차이는 9.45×10⁻¹⁴ 미만이었다. 정답 수집 전에 별도로 재생해 SHA-256 `f6dac6ae62ec98badd775b8169f9cf8c1377edfedd462638c5daf83ae3548063`과 다섯 의존 파일을 확인했다. R3456 개발 자료에서 기존 예측과의 차이는 0이었고 짝지은 점수 계산의 최대 오차는 2.52×10⁻¹⁶ 이하였다. 이 자료를 반복해 28개 비교의 출력 구조도 확인했다. 독립 표본 수에는 포함하지 않는다.
+
+```sh
+python "${p}_limits.py" check
+python "${p}_limits.py" verify
+```
