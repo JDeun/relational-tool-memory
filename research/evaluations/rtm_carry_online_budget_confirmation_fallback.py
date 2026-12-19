@@ -133,9 +133,12 @@ class Study:
                 forecasts = np.stack(
                     [*preds, pred.numpy(), a, np.broadcast_to(p, a.shape)]
                 )
-                gain = (forecasts - p) * (2 * y - p - forecasts)
-                self.out[i, t] += sel @ np.einsum("urn,lrn->unl", w, gain)
+                self.measure(i, t, forecasts, p, y, u, v, w, sel)
         print("fit" if train else "eval", i, t, flush=True)
+
+    def measure(self, i, t, forecasts, p, y, u, v, w, sel):
+        gain = (forecasts - p) * (2 * y - p - forecasts)
+        self.out[i, t] += sel @ np.einsum("urn,lrn->unl", w, gain)
 
     def check(self, training):
         pattern = np.eye(4, dtype=int)[:, None, :]
