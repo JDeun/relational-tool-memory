@@ -2068,6 +2068,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [216개 상태를 훈련 중 관측 여부와 이득에 따라 분류](../research/results/rtm-autoresearch-5169-gate-support.json)했다. 약화 F 대비 R5168의 평균 순손해는 거의 전부 양쪽 훈련에서 등장한 상태에서 발생했다. 두 훈련 시험에서 모두 유리했던 상태만 학습 규칙을 적용하면 각 후보가 직전보다 11~12개 조건에서 개선됐지만 최악의 손해가 커졌다. [기여와 선택 규칙](experience-trust-followup.md#r5169-이미-겪은-상태와-낯선-상태의-손해)
 
+## 기억을 선택하는 기록과 검증하는 기록을 분리하면 어떨까
+
+[같은 행동 분포에서 신뢰도 검증 자료만 바꾼 실험](../research/results/rtm-autoresearch-5170-gate-crossfit.json)에서 Qwen 두 후보와 Gemma 모두 평균 오차가 줄었다. 별도 검증을 하면 기억을 적용할 상태가 줄었다. 세 후보 모두 약화 F의 평균 이득에는 미달했다. [비교와 층 검산](experience-trust-followup.md#r5170-행동-학습과-신뢰도-검증을-분리한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3057,6 +3061,8 @@ check_result online_budget_gate_clockbound 5166-gate-clockbound --folder "$work/
 check_result online_budget_gate_margins 5167-gate-margins --folder "$work/elapsed5162"
 check_result online_budget_gate_transferfit 5168-gate-transferfit --folder "$work/elapsed5162"
 check_result online_budget_gate_support 5169-gate-support --folder "$work/elapsed5162"
+check_result online_budget_gate_crossfit 5170-gate-crossfit --folder "$work/elapsed5162"
+check_result online_budget_gate_crosscheck 5170-gate-crosscheck --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
