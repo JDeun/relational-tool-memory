@@ -19520,3 +19520,43 @@ R4493~4500에서 세 번째 반복의 관측과 입력 구성을 마쳤다. 과�
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
 python research/evaluations/rtm_carry_online_budget_short_budget_audit.py --panels 2
 ```
+
+### R4564 후속 관측에서 점수 차이만 쓰도록 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7f8b2d22) · [학습](../research/evaluations/rtm_carry_online_budget_posterior_innovation.py) · [채점](../research/evaluations/rtm_carry_online_budget_posterior_innovation_score.py) · [결과](../research/results/rtm-autoresearch-4564-posterior-innovation.json) · [독립 행렬의 실행 시간](../research/results/rtm-autoresearch-4550-innovation-times.json)
+
+| 학습 순서 | Qwen 및 대조 | 시간 | 독립 행렬 |
+|---|---|---|---|
+| 331301 | [학습과 판독](../research/results/rtm-autoresearch-4541-innovation.npz) | [실행 시간](../research/results/rtm-autoresearch-4541-innovation.json) | [행렬과 판독](../research/results/rtm-autoresearch-4546-innovation-direct.npz) |
+| 331302 | [학습과 판독](../research/results/rtm-autoresearch-4542-innovation.npz) | [실행 시간](../research/results/rtm-autoresearch-4542-innovation.json) | [행렬과 판독](../research/results/rtm-autoresearch-4547-innovation-direct.npz) |
+| 331303 | [학습과 판독](../research/results/rtm-autoresearch-4543-innovation.npz) | [실행 시간](../research/results/rtm-autoresearch-4543-innovation.json) | [행렬과 판독](../research/results/rtm-autoresearch-4548-innovation-direct.npz) |
+| 331304 | [학습과 판독](../research/results/rtm-autoresearch-4544-innovation.npz) | [실행 시간](../research/results/rtm-autoresearch-4544-innovation.json) | [행렬과 판독](../research/results/rtm-autoresearch-4549-innovation-direct.npz) |
+| 331305 | [학습과 판독](../research/results/rtm-autoresearch-4545-innovation.npz) | [실행 시간](../research/results/rtm-autoresearch-4545-innovation.json) | [행렬과 판독](../research/results/rtm-autoresearch-4550-innovation-direct.npz) |
+
+첫 확인 대비 Brier 감소량의 10⁶배다. 클수록 좋다. ‘교체’는 새 점수, ‘유지’는 첫 점수를 쓰는 대조다. 둘 다 새로 훈련한 내부 가중치로 판독하고 주변 증거를 갱신한다. ‘관계 제거’는 같은 Qwen에서 쓰기를 끄고 두 반영률을 1로 둔다.
+
+| 개발 시험 | 내부 차분 | 직접 차분 | 관계 제거 | 교체 | 유지 | R4388 | R4164 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 43.8076 | 44.3906 | 45.3533 | 44.9757 | 45.2521 | 44.8429 | 45.3644 |
+| R3246 | 37.7533 | 36.2423 | 37.8189 | 37.6868 | 37.7578 | 36.5818 | 35.7824 |
+| R3456 | −11.2304 | −11.1323 | −12.4770 | −11.8393 | −12.1343 | −10.9073 | 8.1589 |
+| 전체 평균 | 23.4435 | 23.1669 | 23.5651 | 23.6077 | 23.6252 | 23.5058 | 29.7685 |
+
+고장 후 복귀에서 R4388보다 나은 조건은 12개 중 6개로 등록한 7개 이상에 미달했다. 이때 평균은 내부 31.8755, 직접 33.2314, 내부 교체 32.2548, 내부 유지 33.0208이었다. 출처 일치 복귀에서 내부 18.9820, 직접 16.9391, 내부 교체 16.9132, 내부 유지 16.1274였다. 이 구간에서는 독립 행렬이 20.2842로 더 좋았다. 전체에서 차분을 쓰면 유지보다 내부는 0.1817 손해였고 직접은 0.2823 이득이었다. 교체에 비해서는 내부와 직접이 각각 0.1643과 0.0974 손해였다.
+
+내부는 직접 결합보다 4개, 혼합 미분보다 4개, 작은 신경망과 쌍선형 근사 및 독립 행렬보다 각각 7개, 관계 제거와 R4388 및 유지·교체보다 각각 6개, 고정 F와 R4164보다 각각 4개, 첫 확인보다 9개에서 앞섰다. 단측 95% 동시 하한이 양수인 비교는 144개 중 0개였다. 첫 확인보다 손해가 난 보호 구간은 내부와 직접이 각각 60개 중 18개였다. 채택하지 않았다.
+
+각 학습 순서에서 일반 문장 여섯 개의 로짓은 그대로였다. 판독 검산 최대 오차는 9.34×10⁻¹², 동일 관측 경로의 최대 차이는 1.86×10⁻¹³ 미만이었다. 두 번 채점한 파일이 일치했다. 대조와 비교 평균, 동시 하한을 재계산한 차이는 2.06×10⁻¹⁹ 미만이었다. 다섯 순서의 훈련 시간 합은 내부 240.470초, 직접 1.541초, 독립 행렬 0.979초였다. 판독 시간은 내부 23.602초, 관계 제거 25.760초, 직접 0.0126초, 독립 행렬 0.00484초였다. 동시 실행과 대기 영향이 있고 이 수치에는 공통 계산과 일반 문장 검증이 포함되지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_posterior_innovation
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "$p.py" --independent
+python "${p}_score.py" --check
+python "${p}_score.py"
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치로 검산할 때 두 훈련 명령은 생략한다.

@@ -1714,6 +1714,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기존 개발 자료 R3456을 다시 계산한 R4565](../research/results/rtm-autoresearch-4565-ceiling-fixture.json)에서 Qwen의 두 후보와 각각의 직접 대조는 첫 확인에 비해 20개 보호 구간 중 9개에서 손해를 봤다. 정답을 알고 후속 관측 때부터 매 요청에 첫 판독과 새 판독 중 유리한 쪽을 골라도 9개 모두 손해가 남았다. 원인과 결과의 반영률을 자유롭게 선택해도 3개 구간은 회복할 수 없었다. 이 중 2개에서는 후속 판독으로 바꿀 수 있는 손해가 아예 없었다. 확인이 들어온 직후 내린 판단도 연구할 필요가 있다. [계산과 한계](experience-trust-followup.md#r4565-기존-개발-자료에서-후속-판독의-복구-한계)
 
+## 두 판독의 점수 차이만으로 새 확인을 얼마나 믿을지 정하면 어떨까
+
+[점수 변화를 학습한 R4564](../research/results/rtm-autoresearch-4564-posterior-innovation.json)에서는 Qwen3.5-0.8B 내부 RTM의 전체 평균 오차가 직접 결합보다 작았지만 관계 쓰기를 끈 방식이나 첫 점수를 유지한 방식보다 컸다. 고장 후 복귀에서는 처음 정한 반영률을 그대로 둘 때, 출처가 일치한 복귀에서는 점수 차이를 쓸 때 평균 오차가 더 작았다. 144개 비교에서 동시 하한이 양수인 경우는 없었다. 기존 세 개발 시험에서 얻은 결과로, 이 변경은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2566,6 +2570,9 @@ python research/evaluations/rtm_carry_online_budget_posterior_routed_score.py --
 check_result online_budget_posterior_routed_score 4476-posterior-routed
 check_result online_budget_short_falsify 4531-short-falsify
 check_result online_budget_short_ceiling 4565-ceiling-fixture --check
+python research/evaluations/rtm_carry_online_budget_posterior_innovation.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_innovation_score.py --check
+check_result online_budget_posterior_innovation_score 4564-posterior-innovation
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
