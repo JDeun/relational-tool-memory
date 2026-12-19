@@ -27,6 +27,8 @@ RTM은 도구 경험에서 관계를 학습하는 LLM 어댑터입니다. 개별
 
 |질문|관찰|
 |---|---|
+|[학습한 계수를 그대로 두고 내부 신호를 빼면 어떻게 될까](research-history/experience-trust-followup.md#r5507-계수-고정-후-관계-신호-제거)|Qwen의 추가 관계 판독을 제거하면 R5264에서 36.31→36.81, R5473에서 19.57→19.90으로 평균 이득이 늘었습니다. 이 결과는 기간 보정에 사용한 판독에 한정됩니다.|
+|[잘못된 기억이 미치는 영향을 제한할 수 있을까](research-history/experience-trust-followup.md#r5506-두-가설로-내부-제안의-반영-범위를-제한한-결과)|[두 가설의 후회를 줄인 방식](research-history/experience-trust-followup.md#r5505-두-가설의-후회를-줄인-결과)에 제한을 두자 손해 구간이 6→4개와 12→2개로 줄었습니다. 남은 손해는 모두 응답 전달 고장 중에 발생했습니다.|
 |[같은 도구의 지난 이력을 계속 믿을까](research-history/experience-trust-followup.md#r5498-앞서-끝난-쌍의-증거를-누적한-결과)|과거 기록으로 기간 보정을 조절한 Qwen의 점수는 R5264에서 39.98, [R5473 후속 분석](research-history/experience-trust-followup.md#r54995502-누적-기간-증거를-새-이력에-적용한-결과)에서 21.58이었습니다. 두 자료 모두 첫 확인보다 손해가 난 구간이 4/40이었습니다.|
 |[다른 도구의 기록을 함께 쓰면 나아질까](research-history/experience-trust-followup.md#r5503-환경을-가린-도구-사이의-경험-공유)|어떤 도구가 같은 환경인지 가리고 여덟 버전의 증거를 합치면 두 자료에서 모두 자기 버전의 이력만 사용할 때보다 평균 이득이 낮았습니다.|
 |[정정을 더 강하게 반영하면 될까](research-history/experience-trust-followup.md#r54805481-정정을-강화한-결과)|약 1.4배로 키우자 Qwen과 Gemma 모두 평균 이득이 커졌지만, 환경을 바꾼 전달 고장 구간 4개에서 첫 판단보다 나빠졌습니다.|
