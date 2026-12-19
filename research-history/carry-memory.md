@@ -2212,6 +2212,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5279 계획](experience-trust-followup.md#r5279-오류가-드문-환경에서는-정상-기록에서-관찰한-점수-차이로-수정-문턱을-정할-수-있을까)은 오류가 1%일 때를 다룬다. 정상 기록에서 보통 얼마나 큰 차이가 생기는지 먼저 재고, 그 차이를 넘을 때만 기존 연결을 바꾼다.
 
+## 독립 시험에서도 매번 관계를 읽는 편이 나았을까
+
+[R5264의 새 요청 65,536건](experience-trust-followup.md#r5264-독립-시험에서-요청별-관계-판독을-검증한-결과)에서 세 후보 모두 첫 확인을 유지했을 때보다 네 조건 모두에서 평균 오차가 작았다. 세 후보 모두 직접 계산과 내부 표의 훈련 평균보다 평균 오차가 컸다. 전달 고장 도중과 복구 후에 공통으로 손해를 봤다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3240,6 +3244,7 @@ check_result online_budget_cause_repair_score 5267-cause-repair-score
 check_result online_budget_cause_residual 5268-cause-residual
 check_result online_budget_binding_outcome 5273-binding-outcome
 check_result online_budget_binding_bound 5274-binding-bound
+check_result online_budget_variance_trial 5264-variance-trial
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
