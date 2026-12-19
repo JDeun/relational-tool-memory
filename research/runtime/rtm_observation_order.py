@@ -66,7 +66,7 @@ def accumulate(obs, z, y, w):
 
 
 class ObservationOrder(nn.Module):
-    def __init__(self, stats, include_order=True):
+    def __init__(self, stats, include_order=True, penalty=0.1):
         super().__init__()
         if stats.shape != (36, 37) or not torch.isfinite(stats).all():
             raise ValueError("Invalid training moments")
@@ -78,11 +78,13 @@ class ObservationOrder(nn.Module):
         if not include_order:
             active[24:] = False
         coef = torch.zeros_like(diag)
-        if active.any():
+        if penalty is not None and not (0 < penalty < float("inf")):
+            raise ValueError("Invalid regularization")
+        if penalty is not None and active.any():
             scale = diag[active].sqrt()
             matrix = gram[active][:, active] / scale[:, None] / scale
             rhs = stats[active, -1] / scale
-            matrix.diagonal().add_(0.1)
+            matrix.diagonal().add_(penalty)
             coef[active] = torch.linalg.solve(matrix, rhs) / scale
         self.register_buffer("coefficient", coef.reshape(6, 6))
 

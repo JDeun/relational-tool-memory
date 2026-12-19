@@ -70,7 +70,7 @@ def corrected(direct, raw):
     )
 
 
-def training_panels(src, models):
+def training_panels(src, models, grouped=False):
     tables = pair.prior.calibration()
     params = pair.calibrate(tables)
     with np.load(risk.repair.run.PATH) as ar:
@@ -113,7 +113,8 @@ def training_panels(src, models):
             raw1 = raw[:, :2, h, b, q] + one[h, b, q]
             raw2 = other[:, 1, h, b, q] + one[h, b, q]
             if models is None:
-                yield obs, ctx, (raw1[:, 0], raw1[:, 1], raw2), y[h, q], weights
+                out = obs, ctx, (raw1[:, 0], raw1[:, 1], raw2), y[h, q], weights
+                yield ((i, t, seed), out) if grouped else out
                 continue
             a = anchor(orders, obs, models[1, seed, 1], reads[:, 1, seed, 1], one)
             variants = (

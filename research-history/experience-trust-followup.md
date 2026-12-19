@@ -25352,3 +25352,27 @@ R5310이 보호 구간의 절반에서 첫 확인보다 나쁜 결과를 냈다.
 R5311의 계수 제곱 벌점 0.1과 1, 10, 100, 보정을 전혀 하지 않는 경우를 후보로 둔다. 보류한 네 묶음에서 일반 F 대비 확률을 자르기 전의 제곱 오차 변화량을 훈련 때와 같은 경로 확률로 합친다. 계수를 β, 가중 입력 제곱합 행렬을 G, 정답과 일반 F의 차이에 대한 가중 교차합을 b로 두면 변화량은 βᵀGβ − 2βᵀb다. 최솟값과 10⁻¹² 이내이면 벌점이 큰 것을 선택한다. 전체 자료로 다시 맞추고 평가에서는 R5311처럼 확률을 [0, 1]로 자른다. 신뢰도를 낮춘 결과가 일반 F와 같으면 동점으로 남긴다.
 
 내부 후보, 두 직접 보정, 순서 입력을 뺀 후보의 벌점 선택은 각각 따로 한다. 모든 방식에 똑같은 계산 기회를 주고 내부 판독 제거, 어긋난 순서, 쌍선형 대체에는 내부 후보의 계수를 쓴다. R5311의 일곱 저장 대조 중 R5310의 세 대조를 R5311의 세 대조로 교체하며 나머지 판정은 유지한다. 0.1로 다시 계산한 계수가 R5311과 최대 10⁻⁹ 이내에서 일치해야 한다. 내부 후보에서 0.1보다 큰 벌점이 선택돼 양쪽 백본에서 R5311보다 평균 오차는 줄더라도 이동 환경의 전달 고장 손해가 남을 것으로 예상한다.
+
+### R5310 새 관측과 원인 순서의 기여를 분리한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/e7ca0a3e) · [모듈](../research/runtime/rtm_observation_order.py) · [채점](../research/evaluations/rtm_carry_online_budget_observation_order.py) · [시험](../tests/test_observation_order.py) · [원본](../research/results/rtm-autoresearch-5310-observation-order.json)
+
+R5309의 상한을 벗어나도록 세 순서에 공통인 예측까지 일반 F를 기준으로 바꿨다. R5124에서 학습한 계수 36개를 고정했다. 다음은 첫 확인 대비 줄인 Brier 오차에 10⁶을 곱한 값이다. 환경별 두 일정과 두 모의 오류율을 같은 비중으로 평균했다. 보호 구간은 첫 확인 대비 손해가 난 수를 센다.
+
+|백본|후보|통상 환경|이동 환경|여덟 조합 평균|보호 구간 손해|
+|---|---|---:|---:|---:|---:|
+|Qwen|R5308|73.94|27.82|50.88|0/40|
+|Qwen|R5310|24.95|−2.04|11.45|20/40|
+|Gemma|R5308|74.07|27.88|50.98|0/40|
+|Gemma|R5310|26.55|0.63|13.59|20/40|
+
+기대와 달리 두 백본 모두 통상 환경의 손해가 커졌고, 여덟 조합 모두 R5308과 일반 F에 뒤졌다. 두 백본에서 모두 통상 환경에서는 전달 고장 중 네 조합, 이동 환경에서는 고장 중, 고장 복구 후, 규칙 변화, `novel` 구간의 각 네 조합에서 손해가 있었다. R4476의 같은 방식으로 학습한 직접 보정에는 Qwen이 2/8, Gemma가 8/8에서 앞섰지만 양의 동시 하한은 없었다. 하한이 양수인 경우는 Qwen 0/104, Gemma 2/104였고 두 건 모두 공통 직접 예측과의 비교였다. 채택하지 않았다.
+
+입력과 평가 코드를 공유하기 위해 R5308의 학습 자료 생성과 계산을 분리했다. 분리한 코드로 R5308을 다시 실행해 기존 파일과 일치했다. R5310에서 묶음별 이득과 보호 구간을 검산한 최대 차이는 4.07×10⁻¹⁹ 미만이었다. 두 실행 결과가 일치했다. 저장된 판독 이후의 계산법에 대한 시험으로 백본에서 관계를 다시 학습한 결과로 볼 수 없다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_observation_order test_order_trust
+python research/evaluations/rtm_carry_online_budget_observation_order.py | cmp - research/results/rtm-autoresearch-5310-observation-order.json
+```
