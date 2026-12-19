@@ -20,10 +20,12 @@ LABELS = [
 ]
 
 
-def solve(b, c, keys, train):
+def solve(b, c, keys, train, labels=LABELS):
+    groups = b.shape[1]
+    assert len(labels) == groups * 8 and len(set(labels)) == len(labels)
     guard = [k for k, key in enumerate(keys) if not key.endswith("/all")]
     assert len(guard) == 20
-    coords = [(s, d) for s in range(2) for d in range(8)]
+    coords = [(s, d) for s in range(groups) for d in range(8)]
     active = []
     for j, (s, d) in enumerate(coords):
         diag = c[train, s, :, d, d]
@@ -41,7 +43,7 @@ def solve(b, c, keys, train):
         for k in guard
     ]
     margin, u, v, lower, pivots = game.game(slopes)
-    direction = [F(0)] * 16
+    direction = [F(0)] * len(coords)
     for j, x in zip(active, v, strict=True):
         direction[j] = x
     t = F(0)
@@ -63,8 +65,10 @@ def solve(b, c, keys, train):
             [F(1)] + [l / (2 * q) for l, q in zip(lower, curvature, strict=True) if q]
         )
         assert all(t * l - t * t * q > 0 for l, q in zip(lower, curvature, strict=True))
-    weights = np.array([float(t * x) for x in direction]).reshape(2, 8)
-    assert weights.min() >= 0 and weights.reshape(2, 4, 2).sum(-1).max() <= 1 + 1e-14
+    weights = np.array([float(t * x) for x in direction]).reshape(groups, 8)
+    assert (
+        weights.min() >= 0 and weights.reshape(groups, 4, 2).sum(-1).max() <= 1 + 1e-14
+    )
     raw = np.einsum("ngki,gi->nk", b, weights) - np.einsum(
         "gi,ngkij,gj->nk", weights, c, weights
     )
@@ -85,19 +89,20 @@ def solve(b, c, keys, train):
         "exactStep": str(t),
         "margin": float(margin),
         "exactMargin": str(margin),
-        "direction": {LABELS[j]: str(x) for j, x in enumerate(direction) if x},
+        "direction": {labels[j]: str(x) for j, x in enumerate(direction) if x},
         "guards": {keys[k]: str(x) for k, x in zip(guard, u, strict=True) if x},
         "trainMin": float(raw[train].mean(0)[guard].min()),
     }, raw
 
 
-def scores(b, c, keys):
-    assert b.shape == (4, 2, 24, 8) and c.shape == (4, 2, 24, 8, 8)
+def scores(b, c, keys, labels=LABELS):
+    groups = len(labels) // 8
+    assert b.shape == (4, groups, 24, 8) and c.shape == (4, groups, 24, 8, 8)
     assert np.linalg.eigvalsh(c).min() > -1e-14
-    pooled, _ = solve(b, c, keys, list(range(4)))
+    pooled, _ = solve(b, c, keys, list(range(4)), labels)
     folds = []
     for j in range(4):
-        pred, raw = solve(b, c, keys, [k for k in range(4) if k != j])
+        pred, raw = solve(b, c, keys, [k for k in range(4) if k != j], labels)
         folds.append({**pred, "held": j, "gains": raw[j].tolist()})
     avg = np.mean([r["gains"] for r in folds], 0)
     main = np.array([k.endswith("/all") for k in keys])
