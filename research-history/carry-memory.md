@@ -2256,6 +2256,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5287 계획](experience-trust-followup.md#r5287-r4476의-네-조건-우세가-소수-이력-묶음에-의존할까)에서 확인 배정 단위인 이력 32개 묶음을 하나씩 제외하고 직접 계산과 쌍선형 계산에 대한 우위가 유지되는지 검사한다.
 
+## 같은 가중치의 쌍선형 대조와 이력 묶음별 점검
+
+[R5286](experience-trust-followup.md#r5286-가중치를-유지하고-내부-판독만-쌍선형-계산으로-교체한-결과)에서 R4476이 네 조건에서 쌍선형 계산보다 오차가 작았지만 동시 구간에 0이 포함됐다. [R5287](experience-trust-followup.md#r5287-이력-묶음을-제외해-우위가-유지되는지-측정한-결과)에서 한 묶음을 제외해도 내부의 우위가 남은 조건은 같은 보정의 직접 계산 대비 4/4, 쌍선형 계산 대비 3/4였다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3291,6 +3295,8 @@ check_result online_budget_proposal_rate 5281-proposal-rate
 check_result online_budget_paired_trust 5280-paired-trust
 check_result online_budget_binding_transfer_score 5278-binding-transfer
 check_result online_budget_paired_anchor 5282-paired-anchor
+check_result online_budget_paired_bilinear 5286-paired-bilinear
+check_result online_budget_paired_blocks 5287-paired-blocks
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
