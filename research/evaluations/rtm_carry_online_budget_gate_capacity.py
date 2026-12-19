@@ -75,7 +75,7 @@ def solve(b, c, target, *, iterations=64):
     b = b * SCALE
     target = target * SCALE
     n = int(np.prod(b.shape[1:]))
-    assert n in (300, 540, 600)
+    assert n in (300, 540, 600, 1080)
     eig = float(np.linalg.eigvalsh(c).min())
     assert eig >= -1e-7
     # Any two points in each action simplex are at squared distance <=2.

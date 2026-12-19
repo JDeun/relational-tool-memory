@@ -25,22 +25,22 @@ def calibration(reads):
     return torch.stack(points)
 
 
-def verify(result, parts, target):
+def verify(result, parts, target, states=12):
     if result["status"] == "feasible":
-        x = witness.point(result["point"], 12, 9)
+        x = witness.point(result["point"], states, 9)
         value = float(
             (torch.cat([witness.evaluate(p, x) for p in parts]) - target).min()
         )
         assert value > witness.LIMIT
         return abs(value - result["lower"])
     assert result["status"] == "infeasible"
-    linear = torch.zeros((12, 9, 5), dtype=torch.float64)
+    linear = torch.zeros((states, 9, 5), dtype=torch.float64)
     total = mass = 0.0
     for row in result["proof"]:
         weight = row["weight"]
         i, j = divmod(row["row"], 24)
         assert weight > 0 and i in (0, 1, 2)
-        x = witness.point(row["point"], 12, 9).requires_grad_()
+        x = witness.point(row["point"], states, 9).requires_grad_()
         gap = witness.evaluate(parts[i], x, j)[j] - target[row["row"]]
         gradient = torch.autograd.grad(gap, x)[0]
         total += weight * float(gap.detach() - (gradient * x.detach()).sum())
