@@ -2608,6 +2608,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [과거 확인 답을 누적한 결과](experience-trust-followup.md#r5388-확인한-답을-누적해-도구-성공을-예측한-결과)는 매번 초기화할 때와 거의 같았다. 고장 양상이 바뀌면 초기화가 8조건 모두에서 앞섰다.
 
+## 확인 답을 사용할 수 있는 시간
+
+[남은 요청을 고려한 배정](experience-trust-followup.md#r5389-남은-요청-수에-따라-확인-대상을-바꾼-결과)에서 답을 활용할 수 있는 요청 수가 평균 12.96에서 14.14로 늘었다. 확인 횟수는 같다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3745,6 +3749,8 @@ check_result online_budget_stream_feedback 5386-stream-feedback
 python research/evaluations/rtm_carry_online_budget_stream_feedback_paths.py --output "$work/check.npz"
 cmp "$work/check.npz" research/results/rtm-autoresearch-5387-stream-feedback-paths.npz
 check_result online_budget_stream_feedback_score 5388-stream-feedback-score
+python research/evaluations/rtm_carry_online_budget_stream_horizon.py --output "$work/check.npz"
+cmp "$work/check.npz" research/results/rtm-autoresearch-5389-stream-horizon.npz
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
