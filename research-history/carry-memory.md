@@ -2696,6 +2696,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정정 강도를 높인 결과](experience-trust-followup.md#r54805481-정정을-강화한-결과)와 [방향이 바뀌었다가 다시 일치하는 경우의 시험](experience-trust-followup.md#r5482-정정-방향이-유지되거나-바뀔-때-기존-경험을-얼마나-신뢰할까)을 기록했다.
 
+## 정정 방향이 뒤집히면 덜 믿어야 할까
+
+[반전과 재일치의 결과](experience-trust-followup.md#r5482-정정-방향의-이력으로-신뢰를-조정한-결과)와 [첫 판단 방향의 영향에 대한 시험](experience-trust-followup.md#r5483-첫-판단의-방향이-달라진-경우를-구분하는-시험-등록)을 기록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3860,6 +3864,8 @@ python -m unittest test_confirmation_paths test_confirmation_reinforcement
 RTM_PATHS=$(mktemp -d)
 python research/evaluations/rtm_carry_online_budget_confirmation_paths.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_reinforcement.py "$RTM_PATHS"
+python -m unittest test_confirmation_temporal
+python research/evaluations/rtm_carry_online_budget_confirmation_temporal.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
