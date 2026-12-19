@@ -2736,6 +2736,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [훈련 조합별 결정과 손해](experience-trust-followup.md#r5492-무시-판단의-일치와-손해)와 [두 가설의 기대 손실 비교](experience-trust-followup.md#r5493-두-기간-가설에서-기대-손실이-모두-줄어들-때만-기억을-믿을까)를 기록했다.
 
+## 두 가설이 갈리는 요청에서의 신뢰
+
+[두 기간 가설의 결과](experience-trust-followup.md#r5493-두-가설이-갈릴-때-추가-답의-가치)와 [첫 판단의 차이를 분리하는 시험](experience-trust-followup.md#r5494-첫-판단을-맞추면-두-가설이-추가-답의-가치에-동의할까)을 기록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3923,6 +3927,8 @@ python -m unittest test_confirmation_trust
 python research/evaluations/rtm_carry_online_budget_confirmation_trust.py "$RTM_PATHS" "$RTM_FORECASTS"
 python -m unittest test_confirmation_consensus
 python research/evaluations/rtm_carry_online_budget_confirmation_consensus.py "$RTM_PATHS" "$RTM_FORECASTS"
+python -m unittest test_confirmation_robust
+python research/evaluations/rtm_carry_online_budget_confirmation_robust.py "$RTM_PATHS" "$RTM_FORECASTS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
