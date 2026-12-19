@@ -2596,6 +2596,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [같은 분기 규칙으로 학습한 두 직접 보정](experience-trust-followup.md#r5385-범위에-따라-두-표를-사용한-두-모델의-결과)에는 16조건에서 앞섰지만 기존 혼합에는 평균으로 뒤졌다. 미분기에 비해 통상 환경은 개선되고 고장 양상을 바꾼 환경은 악화됐다.
 
+## 앞선 확인에서 받은 답을 다음 쌍에 쓰는 효과
+
+[다음 확인의 전달 오류를 예측](experience-trust-followup.md#r5386-선택된-확인의-답으로-다음-전달-오류를-예측한-결과)할 때 초기화보다 통상 환경에서 평균 오차가 작고 이동 환경에서는 컸다. 28개 동시 구간 모두 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3729,6 +3733,7 @@ check_result online_budget_stream_transfer 5382-stream-transfer
 check_result online_budget_stream_interval 5383-stream-interval
 check_result online_budget_stream_interval_fit 5384-stream-interval-fit
 check_result online_budget_stream_interval_score 5385-stream-interval-score
+check_result online_budget_stream_feedback 5386-stream-feedback
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
