@@ -2780,6 +2780,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [요청마다 보정을 보류하거나 다시 반영한 결과](experience-trust-followup.md#r5505-두-가설의-후회를-줄인-결과)를 기록했다.
 
+## 두 가설에 따른 기대 오차 제한
+
+[직접 판독을 기준으로 보정 범위를 제한한 시험](experience-trust-followup.md#r5506-두-가설로-내부-제안의-반영-범위를-제한한-결과)에서 실제 손해가 남은 구간을 구분했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3982,6 +3986,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_secondary.py
 python research/evaluations/rtm_carry_online_budget_confirmation_pooling.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_frontier.py
 python research/evaluations/rtm_carry_online_budget_confirmation_regret.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_protected.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
