@@ -2196,6 +2196,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5272의 개발 시험](experience-trust-followup.md#r5272-별도-판정기의-동의와-점수-차이를-요구한-결과)에서 재판독 때 정상 훼손율이 1.22%에서 0.51%로 줄었다. 오류 복구율도 26.17%에서 22.13%로 낮아졌다. 실제로 오류가 1%뿐이라면 이 규칙으로도 재판독에서 손해가 남는다.
 
+## 내부 판독까지 주면 어느 연결이 잘못됐는지 더 잘 찾는가
+
+[R5270의 개발 결과](experience-trust-followup.md#r5270-내부-판독을-추가한-원인-연결-판별-결과)에서 Qwen 두 후보 모두 직접 계산한 판독을 붙인 경우보다 평균 순이득이 컸다. 그러나 원시 좌표만 쓴 경우에 뒤졌다. 재판독 때 정상 훼손율도 두 후보 모두 평균 1%를 초과했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3219,6 +3223,7 @@ check_result online_budget_variance_increment 5265-variance-precheck --archive
 check_result online_budget_binding_context 5269-binding-context
 check_result online_budget_binding_paired 5271-binding-paired
 check_result online_budget_binding_veto 5272-binding-veto
+check_result online_budget_binding_context 5270-binding-context --internal
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
