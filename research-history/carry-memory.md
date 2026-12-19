@@ -2124,6 +2124,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [이차원뿔 최적화와 원래 행 검산](../research/results/rtm-autoresearch-5183-gate-coneverify.json)으로 R5180의 미결 두 건을 판정했다. 두 시점 차이 방식은 Qwen R4388에서 공통 규칙이 있었고 Gemma R4388에서는 불가능했다. [기존 판정 대조와 수치 범위](experience-trust-followup.md#r5183-두-미결-구조의-상한과-하한)
 
+## 훈련에서 가장 약한 조건을 강화하면 다른 환경에도 통할까
+
+[세 단계에서 결정하는 층](../research/runtime/rtm_three_stage_trust.py)은 곱 방식의 내부 아홉 분할에서 각각 훈련 기준 48개를 모두 만족했다. [제외한 시험](../research/results/rtm-autoresearch-5184-gate-conetransfer.json)에서는 각 분할이 24개 중 5~14개에 미달했다. 직접 계산보다 앞선 조건이 7~8개였지만 관계 쓰기를 끄고 다시 학습한 대조보다 앞선 조건은 세 후보 모두 두 개였다. [훈련과 전이 비교](experience-trust-followup.md#r5184-훈련의-가장-작은-여유를-최대화한-결과)
+
+## 처음에는 관계 기억을 무시하고 다시 읽은 뒤에만 쓰면 어떨까
+
+[세 단계별로 학습한 두 표를 조합한 실험](../research/results/rtm-autoresearch-5185-gate-phaseablation.json)에서 처음 단계만 관계를 쓰면 세 후보와 세 시험 모두 관계 제거 재학습보다 평균 오차가 컸다. 재판독 이후에만 쓰면 세 단계 모두 쓰는 방식보다 평균 오차가 줄었으나 관계 제거 재학습에는 미달했다. [여덟 조합과 한계](experience-trust-followup.md#r5185-단계별로-관계-신호를-제거한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3129,6 +3137,8 @@ check_result online_budget_gate_protected 5181-gate-protected --folder "$work/el
 check_result online_budget_gate_guardpool 5182-gate-guardpool --folder "$work/elapsed5162"
 # R5183 requires clarabel==0.11.1 in addition to SciPy.
 check_result online_budget_gate_coneverify 5183-gate-coneverify --folder "$work/elapsed5162"
+check_result online_budget_gate_conetransfer 5184-gate-conetransfer --folder "$work/elapsed5162"
+check_result online_budget_gate_phaseablation 5185-gate-phaseablation --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
