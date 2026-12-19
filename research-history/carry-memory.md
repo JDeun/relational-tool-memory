@@ -1846,6 +1846,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [한 묶음씩 뺀 R4963](../research/results/rtm-autoresearch-4963-guard-repeats.json)에서 고정 비율의 한계는 네 번 중 세 번 확인됐다. 두 고장 구간만으로 같은 결론이 나온 건 두 번이었다. 전달 오류와 고장 근거를 조합한 16개 반영 정책에서 전체 성능과 구간 보호 조건을 모두 충족한 경우는 없었다. [세부 결과](experience-trust-followup.md#r4963-특정-반복을-빼도-고정-비율의-한계가-남을까)
 
+## 짧은 고장과 긴 고장을 가정해도 같은 방향으로 바뀔 때만 믿으면 어떨까
+
+[기존 자료를 다시 계산한 R4968](../research/results/rtm-autoresearch-4968-duration-score.json)에서 두 필터의 정정 방향이 같을 때만 새 답을 반영했다. Qwen R4476은 네 조건 모두에서 직접 계산과 관계 쓰기 제거보다 평균 오차가 작았지만 같은 제한의 고정 갱신 F에는 모두 뒤졌다. 손해 구간도 7개에서 8개로 늘었다. 전달 오류까지 확인됐을 때만 반영하면 Gemma는 두 대조를 네 조건에서 앞섰지만 고정 갱신을 앞선 조건은 두 곳이었다. [반복별 민감도와 검산](experience-trust-followup.md#r4968-두-기간-가정의-정정-방향을-비교한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2754,6 +2758,9 @@ check_result online_budget_correction_stack 4960-mixture-score
 check_result online_budget_guard_directions 4961-guard-directions
 check_result online_budget_fault_gate 4962-fault-gate
 check_result online_budget_guard_repeats 4963-guard-repeats
+check_result online_budget_duration_checks 4968-duration-checks
+check_result online_budget_duration_score 4968-duration-score
+check_result online_budget_duration_repeats 4968-duration-repeats
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
