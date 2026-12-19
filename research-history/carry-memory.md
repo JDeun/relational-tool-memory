@@ -2620,6 +2620,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 기준이 엇갈릴 때마다 정답을 보고 고른 상한](experience-trust-followup.md#r5391-두-기준이-모두-앞서는-이력을-우선할-때의-상한)도 두 백본 모두 목표에 미달했다. 모든 쌍의 선택을 풀면 상한이 목표를 넘는다.
 
+## 이미 저장한 기록에 대한 의심
+
+[오류 확률과 불확실성을 함께 고려한 상한](experience-trust-followup.md#r5392-오류-가능성과-불확실성에-따라-우선순위를-뒤집을-수-있는-경우)은 목표를 넘었다. 실제로 어느 쪽을 확인할지 결정하려면 관측만으로 이득을 예측해야 한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3761,6 +3765,7 @@ python research/evaluations/rtm_carry_online_budget_stream_horizon.py --output "
 cmp "$work/check.npz" research/results/rtm-autoresearch-5389-stream-horizon.npz
 check_result online_budget_stream_horizon_score 5390-stream-horizon-score
 check_result online_budget_stream_horizon_bound 5391-stream-horizon-bound
+check_result online_budget_stream_horizon_uncertainty 5392-stream-horizon-uncertainty
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
