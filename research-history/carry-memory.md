@@ -2804,6 +2804,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답을 아는 경우의 상한](experience-trust-followup.md#r5519-기존-보정값을-고르는-규칙의-한계)을 첫 확인 유지와 비교했다.
 
+## 추가 확인을 약화하고 다시 쓰기
+
+[첫 확인으로 돌아갈 비율을 학습한 결과](experience-trust-followup.md#r5520-첫-확인으로-돌아갈-비율을-학습한-결과)에서 보류와 재사용 빈도를 정리했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4012,6 +4016,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_width.py "$RTM_
 python research/evaluations/rtm_carry_online_budget_confirmation_wide.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_retain.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_switch_bound.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_fallback.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
