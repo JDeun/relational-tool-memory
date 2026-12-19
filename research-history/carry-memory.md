@@ -1572,6 +1572,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Qwen 내부의 방향별 반영률](../research/results/rtm-autoresearch-3856-direction-reader-score.json)을 학습했다. 첫 확인과 갱신 예측이 어느 방향으로 다른지에 따라 한 번의 판독에서 나오는 두 값 중 하나를 골랐다. 이전 내부 방식과 외부 방향 규칙을 각각 12개 조건 중 4개에서 앞섰다. 같은 방향을 사용하는 직접 학습을 앞선 조건은 2개였다. 두 출력을 바꿔 써도 더 나은 경우가 많아 이 배치를 채택하지 않았다.
 
+## 훈련에서 모두 보호했던 구간이 새 자료에서도 안전했을까
+
+[시험별로 다섯 구간을 따로 보호한 외부 규칙](../research/results/rtm-autoresearch-3880-trial-minimum.json)은 방향까지 구분할 때 25개 훈련 목표를 모두 넘었다. 개발에서는 직전 방식보다 12개 중 8개 조건에서 평균 오차가 줄었지만 다섯 목표 중 두 개만 충족했다. 특히 훈련 시험 다섯 개 모두 첫 확인보다 이득이 났던 규칙 변경 구간이 R3456에서 손해로 바뀌었다. 시험별 평균에 가려진 훈련 손해만으로 이 반전을 설명할 수 없었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2346,6 +2350,7 @@ check_result online_budget_direction_fit 3836-direction-fit
 check_result online_budget_protected_fit 3868-protected-fit
 python research/evaluations/rtm_carry_online_budget_direction_reader_score.py --check
 check_result online_budget_direction_reader_score 3856-direction-reader-score
+check_result online_budget_trial_minimum 3880-trial-minimum
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
