@@ -20338,3 +20338,37 @@ R4833~4836에서 1,024개 이력에 대한 두 답변의 필터 확률과 조건
 R4852에서 R4540의 Qwen3.5-0.8B R4388, 그 가중치를 옮긴 Gemma 4 E2B, Qwen3.5-0.8B R4476을 모두 다시 평가한다. R4832와 똑같은 λ를 같은 두 판독 시점에서 계산해 첫 확인 대비 각 후보의 예측 변화를 줄인다. 후보마다 같은 조절을 적용한 직접·관계 제거·쌍선형 근사·작은 신경망·독립 행렬·F, 첫 확인, 원래 내부·직접·관계 제거·F, 반대 오즈로 조절한 내부, 확률 ½ 미만에서만 반영한 내부, 같은 내부에서 필터만 매 요청 갱신한 경우를 비교한다. 각 후보의 전체 네 조건과 대조 열네 개, 총 168개 비교에 공동으로 단측 95% 동시 하한을 적용한다. 이력 배정을 다시 계산하는 R4540의 의사값과 20,000회 층화 재표집에 시드 485201·485202를 쓴다. 네 반복과 학습 순서 다섯 개의 손실을 각각 균등 평균한다. 후보별 56개 하한이 모두 양수이고 20개 보호 구간에서 첫 확인 대비 손해가 없어야 통과한다.
 
 기존 내부와 비교해 세 후보 중 둘 이상에서 손해인 보호 구간 수가 줄지만, 통상 환경 두 일정의 평균 이득은 세 후보 모두 감소할 것으로 예상한다. 보조 분석은 R4816과 같은 세 항으로 B의 이득을 구간별로 분해한다. 시점 이동 규칙 변경에서 두 일정 모두 실제 이득이 음수일 것으로 예상한다.
+
+### R4812 같은 시점의 원인 확률 차이를 기억에 쓴 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/21ee32a6) · [학습과 채점 코드](https://github.com/JDeun/relational-tool-memory/commit/30dd9fae) · [결과](../research/results/rtm-autoresearch-4812-evidence-score.json) · [대조 시간](../research/results/rtm-autoresearch-4800-evidence-times.json)
+
+| 순서 | 학습과 판독 | 시간 | 독립 행렬 | 입력 교체 |
+|---|---|---|---|---|
+| 331301 | [R4786](../research/results/rtm-autoresearch-4786-evidence-write.npz) | [R4786](../research/results/rtm-autoresearch-4786-evidence-write.json) | [R4791](../research/results/rtm-autoresearch-4791-evidence-untied.npz) | [R4796](../research/results/rtm-autoresearch-4796-evidence-replay.npz) |
+| 331302 | [R4787](../research/results/rtm-autoresearch-4787-evidence-write.npz) | [R4787](../research/results/rtm-autoresearch-4787-evidence-write.json) | [R4792](../research/results/rtm-autoresearch-4792-evidence-untied.npz) | [R4797](../research/results/rtm-autoresearch-4797-evidence-replay.npz) |
+| 331303 | [R4788](../research/results/rtm-autoresearch-4788-evidence-write.npz) | [R4788](../research/results/rtm-autoresearch-4788-evidence-write.json) | [R4793](../research/results/rtm-autoresearch-4793-evidence-untied.npz) | [R4798](../research/results/rtm-autoresearch-4798-evidence-replay.npz) |
+| 331304 | [R4789](../research/results/rtm-autoresearch-4789-evidence-write.npz) | [R4789](../research/results/rtm-autoresearch-4789-evidence-write.json) | [R4794](../research/results/rtm-autoresearch-4794-evidence-untied.npz) | [R4799](../research/results/rtm-autoresearch-4799-evidence-replay.npz) |
+| 331305 | [R4790](../research/results/rtm-autoresearch-4790-evidence-write.npz) | [R4790](../research/results/rtm-autoresearch-4790-evidence-write.json) | [R4795](../research/results/rtm-autoresearch-4795-evidence-untied.npz) | [R4800](../research/results/rtm-autoresearch-4800-evidence-replay.npz) |
+
+Qwen3.5-0.8B의 다섯 학습 순서별 손실을 평균했다. 아래 값은 첫 확인 대비 Brier 감소량의 10⁶배다. 차이 제거와 반전은 새 가중치에 넣는 왼쪽 쓰기 세 좌표만 바꿨다. 관계 제거는 오른쪽 쓰기 전체를 끈다.
+
+| 시험 | 내부 | 직접 | 관계 제거 | 차이 제거 | 차이 반전 | 기존 R4664 내부 | 새 직접 15개 평균 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 41.5545 | 39.6279 | 41.3254 | 41.9027 | 41.7665 | 41.4853 | 42.2437 |
+| R3246 | 30.7852 | 33.4723 | 33.0053 | 30.4725 | 28.8563 | 27.9271 | 34.1965 |
+| R3456 | 7.6068 | 10.5435 | 13.9486 | 8.8015 | 10.0403 | 7.2337 | 5.5292 |
+| 평균 | 26.6488 | 27.8813 | 29.4264 | 27.0589 | 26.8877 | 25.5487 | 27.3231 |
+
+기존 R4664 내부보다 전체 조건 12개 중 9개에서 앞섰다. 그러나 같은 가중치에 차이를 쓰지 않는 경우에는 4개에서만 앞섰고 평균 이득이 0.4101 작았다. 첫 예상은 틀렸다. 두 번째 예상대로 같은 학습의 직접을 앞선 조건은 3개였다. 직접도 차이를 지우면 평균 이득이 0.3988 커졌다. 강한 대조 R4700 내부의 평균 28.5257에도 못 미쳤다. 첫 확인보다 나쁜 보호 구간은 12개였고 216개 단측 95% 동시 하한 중 양수는 없었다. 채택하지 않았다.
+
+전체 98,304개 요청·일정 조합 중 차이를 지울 때 양의 확률 경로에서 예측이 10⁻¹² 넘게 바뀌는 조합은 내부에서 한 순서 이상 15,795개, 다섯 순서 전부 11,029개였다. 입력이 결과에 영향을 미쳤으나 그 자체로 이득을 입증하지 못했다. 다섯 순서의 판독 시간 합은 내부 18.8399초, 직접 0.0114초였다. 공통 조건부 분포 계산과 입력 구성을 제외한 로컬 판독 구간이다.
+
+기존 일반 입력 여섯 개의 로짓은 학습 전후와 입력 교체 전후에 같았다. 일반 대화 전반의 보존을 입증하는 범위는 아니다. 같은 관측의 예측 차이는 3.25×10⁻¹⁴ 미만이었다. 기존 대조 및 동시 하한 검산 오차는 2.17×10⁻¹⁹ 미만이고 가중치와 대조 파일 15개의 해시와 두 채점 파일을 확인했다.
+
+저장한 결과는 재현 목록의 명령으로 검산할 수 있다. 재학습은 기존 산출물이 없는 별도 복제본에서 로컬 Qwen3.5-0.8B 체크포인트 경로를 지정한다.
+
+```bash
+python research/evaluations/rtm_carry_online_budget_evidence_fit.py train "$model"
+python research/evaluations/rtm_carry_online_budget_evidence_fit.py controls "$model"
+```

@@ -1798,6 +1798,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [답변의 확률로 조절한 R4832](../research/results/rtm-autoresearch-4832-reply-odds.json)에서 기존 내부 판독보다 손해인 보호 구간은 12개에서 10개로 줄었다. 손해가 사라진 두 구간은 모두 R3086에서 같은 이력에 적용한 두 일정이었다. 전체 평균 이득이 줄었고 같은 규칙으로 조절한 직접 계산에 앞선 조건은 5개였다. 채택하지 않았다.
 
+## 확인 뒤의 원인 확률과 확인 때문에 바뀐 확률 중 무엇을 써야 할까
+
+[원인 확률의 변화량을 새로 학습한 R4812](../research/results/rtm-autoresearch-4812-evidence-score.json)는 기존 R4664보다 전체 12개 조건 중 9개에서 오차가 작았다. 그러나 같은 내부 가중치에서 변화량 세 개를 0으로 지운 경우보다 좋은 조건은 4개였다. 직접 계산에는 3개, 관계 쓰기를 끈 대조에는 2개에서만 앞섰다. 새로 쓴 변화량의 이점이 확인되지 않아 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2687,6 +2691,9 @@ check_result online_budget_disagreement 4784-disagreement
 check_result online_budget_monotone_bound 4785-monotone-bound
 check_result online_budget_reply_value_score 4816-reply-value
 check_result online_budget_reply_odds 4832-reply-odds
+python research/evaluations/rtm_carry_online_budget_evidence_fit.py check
+python research/evaluations/rtm_carry_online_budget_evidence_score.py --check
+check_result online_budget_evidence_score 4812-evidence-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
