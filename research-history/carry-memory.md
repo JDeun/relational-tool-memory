@@ -2592,6 +2592,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [학습 기록을 나눈 보류 평가](experience-trust-followup.md#r5384-세-예측의-범위-안팎을-나눠-학습한-결과)에서는 내부 보정의 평균 오차가 미분기와 반대 분기보다 작았다. 신뢰도를 별도 학습한 공통 예측에서는 미분기가 나았다.
 
+## 범위별 신뢰도를 두 모델에 적용한 결과
+
+[같은 분기 규칙으로 학습한 두 직접 보정](experience-trust-followup.md#r5385-범위에-따라-두-표를-사용한-두-모델의-결과)에는 16조건에서 앞섰지만 기존 혼합에는 평균으로 뒤졌다. 미분기에 비해 통상 환경은 개선되고 고장 양상을 바꾼 환경은 악화됐다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3724,6 +3728,7 @@ check_result online_budget_stream_regularized 5381-stream-regularized
 check_result online_budget_stream_transfer 5382-stream-transfer
 check_result online_budget_stream_interval 5383-stream-interval
 check_result online_budget_stream_interval_fit 5384-stream-interval-fit
+check_result online_budget_stream_interval_score 5385-stream-interval-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
