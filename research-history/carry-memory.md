@@ -2472,6 +2472,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 모델의 평가 결과](experience-trust-followup.md#r5348-두-기간-효과를-따로-학습한-뒤-두-모델에서-평가한-결과)에서 이동 환경은 네 조건 모두 R5341과 두 고정 규칙을 앞섰다. 통상 환경에서 오차가 커졌고 추가 관계 판독의 고유한 이득은 확인되지 않았다.
 
+## 같은 버전에서 이미 끝난 이력은 다음 이력에도 유용할까
+
+[이력 사이의 근거 누적](experience-trust-followup.md#r5349-이전에-끝난-이력의-기간-근거를-유지한-결과)에서 통상 환경에서는 초기화보다 나았지만 이동 환경에서는 평균 이득이 남지 않았다. 가상의 순서로 재생한 관측 예측 검사다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3567,6 +3571,7 @@ check_result online_budget_timing_limit 5345-timing-limit
 check_result online_budget_timing_mixture 5346-timing-mixture
 check_result online_budget_factored_fit 5347-factored-fit
 check_result online_budget_factored_score 5348-factored-score
+check_result online_budget_duration_stream 5349-duration-stream
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
