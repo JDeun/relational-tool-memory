@@ -2744,6 +2744,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [첫 판단을 맞춘 결과](experience-trust-followup.md#r5494-첫-판단의-차이를-제거한-결과)와 [조건부 문턱 시험](experience-trust-followup.md#r5495-첫-판단의-차이-때문에-선택이-바뀌는-경우에만-기간-증거를-요구할까)을 기록했다.
 
+## 기간 증거의 문턱과 전달 고장
+
+[가설이 달라진 사례에 문턱을 적용한 결과](experience-trust-followup.md#r5495-기간-증거에-문턱을-둔-결과)를 기록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3935,6 +3939,8 @@ python -m unittest test_confirmation_robust
 python research/evaluations/rtm_carry_online_budget_confirmation_robust.py "$RTM_PATHS" "$RTM_FORECASTS"
 python -m unittest test_confirmation_centered
 python research/evaluations/rtm_carry_online_budget_confirmation_centered.py "$RTM_PATHS" "$RTM_FORECASTS"
+python -m unittest test_confirmation_threshold
+python research/evaluations/rtm_carry_online_budget_confirmation_threshold.py "$RTM_PATHS" "$RTM_FORECASTS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
