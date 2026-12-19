@@ -1826,6 +1826,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R4939 개발 진단](../research/results/rtm-autoresearch-4939-rollback-window.json)에서 Qwen R4476의 손해 구간은 7개에서 4개로 줄었다. 네 조건 평균 이득은 커졌지만 여전히 같은 선택을 적용한 고정 갱신의 평균보다 작았다. [구간별 상한과 단순 대조](experience-trust-followup.md#r4939-첫-판단으로-복귀할-기회를-주는-시점과-실제-복귀-규칙)
 
+## 전달 오류를 고친 효과와 내부 기억의 기여를 구분할 수 있을까
+
+[공개 자료에서 주 시험과 보조 시험을 함께 재생한 결과](../research/results/rtm-autoresearch-4940-archive-comparisons.json)에서 동시 하한이 양수인 여섯 비교는 모두 첫 확인과 비교한 것이었다. 같은 방식으로 전달 오류를 고친 직접 계산, 관계 제거 또는 고정 규칙을 앞선다는 근거는 부족했다. [비교 대상과 효과 크기](experience-trust-followup.md#r4940-공개-자료에서-양수인-여섯-비교의-대상)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2729,6 +2733,7 @@ check_result online_budget_corroboration 4936-corroboration
 check_result online_budget_odds_clock_audit 4937-clock-audit
 check_result online_budget_trust_envelope 4938-trust-envelope
 check_result online_budget_rollback_window 4939-rollback-window
+check_result online_budget_correction_archive 4940-archive-comparisons
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
