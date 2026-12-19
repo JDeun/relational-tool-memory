@@ -2624,6 +2624,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [오류 확률과 불확실성을 함께 고려한 상한](experience-trust-followup.md#r5392-오류-가능성과-불확실성에-따라-우선순위를-뒤집을-수-있는-경우)은 목표를 넘었다. 실제로 어느 쪽을 확인할지 결정하려면 관측만으로 이득을 예측해야 한다.
 
+## 과거에 효과가 있었던 확인에서 배운 배정
+
+[이력 쌍에서 확인의 가치 차이를 학습](experience-trust-followup.md#r5393-과거-이득으로-학습한-추가-확인-배정)하자 기존 배정에서 38.51%가 바뀌었다. 평가 이력의 확인 답과 성공값은 배정에 쓰지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3766,6 +3770,8 @@ cmp "$work/check.npz" research/results/rtm-autoresearch-5389-stream-horizon.npz
 check_result online_budget_stream_horizon_score 5390-stream-horizon-score
 check_result online_budget_stream_horizon_bound 5391-stream-horizon-bound
 check_result online_budget_stream_horizon_uncertainty 5392-stream-horizon-uncertainty
+python research/evaluations/rtm_carry_online_budget_stream_check_value.py --output "$work/check.npz"
+cmp "$work/check.npz" research/results/rtm-autoresearch-5393-stream-check-value.npz
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
