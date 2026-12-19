@@ -2012,6 +2012,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [36개 경우의 가능성 분석](../research/results/rtm-autoresearch-5150-gate-capacity.json)에서 R4540과 R5124에는 완화한 기준을 만족하는 행동 분포가 있었다. R4920에서는 단일 내부, 직접, 독립 행렬, 두 경로를 합친 방식 모두 해가 없었다. [원래 손실로 검산](../research/results/rtm-autoresearch-5151-gate-witness.json)한 뒤 [두 기간 가설의 충돌로 상태를 분리](../research/results/rtm-autoresearch-5152-gate-agreement.json)해도 세 내부 후보 모두 불가능했다. [상한 검증 방법과 범위](experience-trust-followup.md#r5150부터-r5152까지-판독-구조가-허용하는-범위)
 
+## 두 관계 신호의 부호를 함께 보면 한계를 넘을까
+
+[R4920에서 두 좌표를 조합한 검사](../research/results/rtm-autoresearch-5154-gate-jointsign.json)에서 내부 세 후보는 여전히 불가능했다. Qwen R4476의 직접 계산과 독립 행렬에서는 부호를 조합하면 정답을 미리 아는 조건에서 해가 있었다. [재검산한 상한과 적용 범위](experience-trust-followup.md#r5153과-r5154-두-신호의-조합을-읽은-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2984,6 +2988,8 @@ check_result online_budget_gate_pairedfit 5149-gate-pairedfit
 check_result online_budget_gate_capacity 5150-gate-capacity
 check_result online_budget_gate_witness 5151-gate-witness
 check_result online_budget_gate_agreement 5152-gate-agreement
+check_result online_budget_gate_extended 5153-gate-extended
+check_result online_budget_gate_jointsign 5154-gate-jointsign
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

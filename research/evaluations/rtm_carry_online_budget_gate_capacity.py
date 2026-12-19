@@ -68,7 +68,7 @@ def verify(b, c, target, proof, correction):
     )
 
 
-def solve(b, c, target):
+def solve(b, c, target, *, iterations=64):
     asymmetry = float(np.abs(c - c.swapaxes(-1, -2)).max())
     assert asymmetry < 1e-12
     c = (c + c.swapaxes(-1, -2)) * (0.5 * SCALE)
@@ -101,7 +101,7 @@ def solve(b, c, target):
     best_proof = []
     mismatch = 0.0
     status = "unresolved"
-    for j in range(64):
+    for j in range(iterations):
         slopes = np.array([a[2] for a in cuts])
         offsets = np.array([a[3] for a in cuts])
         matrix = np.vstack([np.column_stack((-slopes, np.ones(len(cuts)))), cap])
