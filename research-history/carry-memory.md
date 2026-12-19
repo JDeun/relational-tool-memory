@@ -1612,6 +1612,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 시점의 부호를 확인한 R4020](../research/results/rtm-autoresearch-4020-confirm-sign.json)에서 새 입력을 쓴 R4004는 바로 보정할 때보다 12개 중 10개 조건에서 오차가 작았다. 같은 규칙을 쓴 직접 계산보다 나은 경우도 10개였지만, 관계 기억을 끄면 10개에서 오차가 더 작아졌다. 같은 묶음에서 허용 여부를 무작위로 돌려 쓴 경우를 앞선 조건은 7개였다. 두 계열 모두 사전 기준에 못 미쳤다.
 
+## 보정을 쓸 시점을 완벽하게 골라도 손해가 남을까
+
+[정답을 사용한 상한 R4032](../research/results/rtm-autoresearch-4032-sign-bound.json)에서 R3456의 변화 시점을 옮긴 규칙 변경 구간은 일정마다 312개 요청이 있었다. 후속 판독 이후에 보정으로 예측을 바꿀 수 있었던 요청은 두 일정 모두 0개였다. 초기 판독부터 허용해도 기존 신호의 방향을 유지하면 크기를 정답에 맞게 조절해도 손해가 남았다. 첫 확인과 고정 갱신 중 정답에 가까운 쪽을 처음부터 자유롭게 고를 때는 손해를 피할 수 있었다. 이미 학습한 두 계열에서 단순히 기다리거나 신호를 줄이는 방식의 한계다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2406,6 +2410,7 @@ python research/evaluations/rtm_carry_online_budget_both_writes_score.py --check
 check_result online_budget_both_writes_score 4004-both-writes
 python research/evaluations/rtm_carry_online_budget_confirm_sign.py --check
 check_result online_budget_confirm_sign 4020-confirm-sign
+check_result online_budget_sign_bound 4032-sign-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
