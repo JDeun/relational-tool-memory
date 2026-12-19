@@ -73,12 +73,13 @@ def search(base, guards, mask):
 def proof(raw, main, rows, weights, readers):
     use = [(main, F(1))] + [(i, F(v)) for i, v in zip(rows, weights, strict=True) if v]
     assert all(x >= 0 for _, x in use)
+    actions = raw.shape[-1] // 4
     result = []
     for g in range(8):
         candidates = []
         for a, m, r in readers:
             values = []
-            for j in range(8):
+            for j in range(raw.shape[-1]):
                 s = sum(
                     x
                     * sum(
@@ -101,8 +102,8 @@ def proof(raw, main, rows, weights, readers):
                 values.append(s)
             candidates.append(
                 sum(
-                    max(F(0), x, y)
-                    for x, y in zip(values[::2], values[1::2], strict=True)
+                    max(F(0), *values[i : i + actions])
+                    for i in range(0, len(values), actions)
                 )
             )
         result.append(max(candidates))
@@ -116,11 +117,18 @@ def report():
     keys, b, _, files = game.load(t.ROOT)
     assert ref["source"] == paired.finite.LOCK == t.sha(t.path("5014-sign-bound.json"))
     assert files == json.loads(t.path("5014-sign-bound.json").read_text())["files"]
+    results = bounds(ref, keys, b)
+    return {"run": 5019, "registration": REG, "source": LOCK, "results": results}
+
+
+def bounds(ref, keys, b):
+    dim = b.shape[-1]
+    assert dim % 4 == 0 and b.shape == (8, 2, 8, 24, 3, 8, dim)
     raw = (
         b.transpose(0, 3, 1, 2, 4, 5, 6)
-        .reshape(2, 4, 24, 2, 8, 3, 8, 8)
+        .reshape(2, 4, 24, 2, 8, 3, 8, dim)
         .swapaxes(1, 2)
-        .reshape(48, 4, 2, 8, 3, 8, 8)
+        .reshape(48, 4, 2, 8, 3, 8, dim)
     )
     labels = ref["keys"]
     assert labels == [p + "/" + k for p in game.PANELS for k in keys]
@@ -136,7 +144,7 @@ def report():
                 for a, m, r in readers
             ],
             axis=2,
-        ).reshape(48, 8, len(readers), 4, 2)
+        ).reshape(48, 8, len(readers), 4, dim // 4)
         assert np.isfinite(z).all()
         allowed = np.array(
             [
@@ -167,16 +175,16 @@ def report():
                 "noConstraints": float(start[n] * 1e-6),
                 "status": "excluded" if bound < f - LIMIT else "unresolved",
             }
-    return {"run": 5019, "registration": REG, "source": LOCK, "results": results}
+    return results
 
 
-def test():
+def test(actions=2):
     # Enumerate all legal corner policies for two readers in one branch.
     rng = np.random.default_rng(501901)
-    z = rng.normal(size=(5, 8, 2, 4, 2))
+    z = rng.normal(size=(5, 8, 2, 4, actions))
     val, r, use, act = support(z)
     scores = np.concatenate([z, np.zeros((*z.shape[:-1], 1))], -1)
-    choices = np.indices((3,) * 4).reshape(4, -1)
+    choices = np.indices((actions + 1,) * 4).reshape(4, -1)
     brute = scores[:, :, :, np.arange(4)[:, None], choices].sum(3).max((2, 3)).sum(1)
     assert abs(val - brute).max() < 1e-12
     selected = z[

@@ -1916,6 +1916,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [성능 상한을 계산한 R5019](../research/results/rtm-autoresearch-5019-fixed-ceiling.json)에서는 첫 확인보다 40개 보호 구간 어느 곳도 나빠지지 않아야 한다는 조건을 유지했다. 각 분기에서 Qwen, Gemma와 직접 계산 등 모든 신호를 자유롭게 섞고 일정에 따라 계수를 따로 골라도 여덟 조건 중 여섯 곳은 기존 고정 갱신 F의 이득에 도달할 수 없었다. 이 제한은 두 가지 갱신량을 현재 함수로 섞는 경우에 해당한다. [계산과 적용 범위](experience-trust-followup.md#r5019-비율을-바꾸는-것만으로는-넘지-못하는-상한)
 
+## 전체 자료를 보며 고른 비율에는 내부 신호가 꼭 필요했을까
+
+[40개 구간에서 실제로 움직일 수 있는 범위를 계산한 R5016](../research/results/rtm-autoresearch-5016-finite-step.json)에서 추가 판독 없이 답의 확률과 전달 오류 여부만 사용해도 기존의 모든 보호 구간에서 이득이 양수가 되는 정정 비율을 찾았다. 이때 두 기간 가정과 관측 시기 구분은 모든 방법에 공통이다. 적용 가능한 최소 이득은 매우 작고, 동일 자료에 적합한 값이다. [수학적 한계와 해석](experience-trust-followup.md#r5016-공통-신호-두-개로-가능한-정정)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2854,6 +2858,7 @@ check_result online_budget_agreement_transfer 5015-agreement-transfer
 check_result online_budget_paired_guards 5017-paired-guards
 check_result online_budget_paired_replay 5018-paired-replay
 check_result online_budget_fixed_ceiling 5019-fixed-ceiling
+check_result online_budget_finite_step 5016-finite-step
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
