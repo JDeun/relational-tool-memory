@@ -1758,6 +1758,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [큰 손해를 보인 두 이력의 사후 분석 R4685](../research/results/rtm-autoresearch-4685-short-cases.json)에서 고장 중 손해 대부분이 한 이력의 마지막 고장 요청에서 발생했다. 확인과 새 관측이 동시에 들어왔고, 여섯째 기록이 원본과 일치하는 전달 경로의 손해가 컸다. 기록의 전달이 정확한 것과 도구가 정상인 것은 별도로 판단해야 한다.
 
+## 복귀할 가능성이 높을 때만 내부 기억을 쓰면 나아질까
+
+[복귀가 가장 유력한 경우만 반영한 R4700](../research/results/rtm-autoresearch-4700-verified-return.json)은 항상 반영한 조합보다 12개 개발 조건 모두에서 평균 오차가 작았다. 관계를 모두 끄는 것만으로도 그 이득 대부분이 나왔다. 같은 조건을 적용한 직접 계산에는 2개 조건에서만 앞섰다. 보호 구간 12개에서 첫 확인보다 손해가 나서 채택하지 않았다.
+
+## 확인과 새 관측이 동시에 오면 한 번 기다려야 할까
+
+[동시 도착과 원본 일치 때 한 요청 보류한 R4720](../research/results/rtm-autoresearch-4720-arrival-hold.json)은 R4685의 사례를 제외한 자료에서 이전 내부 방식보다 12개 개발 조건 중 10개에서 전체 오차가 작았다. 고장 구간은 2개 조건에서만 나아졌고 같은 규칙을 적용한 직접 계산보다 전체 평균 오차가 컸다. 손해인 보호 구간이 18개라 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2633,6 +2641,10 @@ check_result online_budget_verified_score 4664-verified-score
 python research/evaluations/rtm_carry_online_budget_verified_blend.py --check
 check_result online_budget_verified_blend 4676-verified-blend
 check_result online_budget_short_cases 4685-short-cases
+python research/evaluations/rtm_carry_online_budget_verified_return.py --check
+check_result online_budget_verified_return 4700-verified-return
+python research/evaluations/rtm_carry_online_budget_arrival_hold.py --check
+check_result online_budget_arrival_hold 4720-arrival-hold
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
