@@ -2188,6 +2188,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5269의 개발 시험](experience-trust-followup.md#r5269-원인-연결을-알려-주지-않고-판별한-결과)에서 정상 기록만 학습한 조건부 추정기는 첫 판독 때 순환 오류의 53.82%를 고쳤고 정상 연결의 0.83%를 잘못 바꿨다. 오류율 10%를 가정한 연결 정확도 이득은 4.64%포인트였다. 원시 좌표만 사용했다. 내부 관계 판독의 기여와 도구 결과의 예측 성능은 별도 검증 대상이다.
 
+## 같은 이력의 새 판단으로 이전 판단을 교체해야 할까
+
+[R5271의 짝지은 비교](experience-trust-followup.md#r5271-재판독이-있던-이력만-비교한-결과)에서 433개 이력의 첫 판단을 새 판단으로 교체한 순이득 차이는 −0.040%포인트였다. 두 시점의 점수를 평균하면 +0.049%포인트였다. 두 차이 모두 동시 구간에 0을 포함했다. 오류율 1%에서는 네 방식 모두 연결 정확도를 낮췄다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3209,6 +3213,7 @@ check_result online_budget_gate_cellvariance 5196-gate-cellvariance --folder "$w
 check_result online_budget_variance_precheck 5255-variance-precheck
 check_result online_budget_variance_increment 5265-variance-precheck --archive
 check_result online_budget_binding_context 5269-binding-context
+check_result online_budget_binding_paired 5271-binding-paired
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
