@@ -29300,3 +29300,26 @@ R5552가 예측과 점수를 확정한 뒤 그때 사용한 비율을 별도로 
 |2|[R5528](../research/results/rtm-autoresearch-5528-confirmation-onset.npz)|[R5537](../research/results/rtm-autoresearch-5537-confirmation-cause-mix.npz)|[R5545](../research/results/rtm-autoresearch-5545-confirmation-onset-hidden.npz)|
 |3|[R5529](../research/results/rtm-autoresearch-5529-confirmation-onset.npz)|[R5538](../research/results/rtm-autoresearch-5538-confirmation-cause-mix.npz)|[R5546](../research/results/rtm-autoresearch-5546-confirmation-onset-hidden.npz)|
 |4|[R5530](../research/results/rtm-autoresearch-5530-confirmation-onset.npz)|[R5539](../research/results/rtm-autoresearch-5539-confirmation-cause-mix.npz)|[R5547](../research/results/rtm-autoresearch-5547-confirmation-onset-hidden.npz)|
+
+### R5535 변화 시작 시점을 다시 추정한 결과
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/74b7ef22532f71dc03c96774e8eb654e4c69bc78) · [계산 절차](https://github.com/JDeun/relational-tool-memory/commit/5ce3517136f1ce3586f34e643e11a90aa5e0359f) · [전체 결과](../research/results/rtm-autoresearch-5535-confirmation-onset-score.json)
+
+**같은 관측을 보고 변화가 시작된 시점을 다시 추정해도 두 자료를 일관되게 개선하지 못했다.** 긴 기간에서 두 답을 쓴 주 대조는 과거 시작 가정에 비해 R5264에서 16.30 낮고 R5473에서 1.70 높았다. 사전 예상과 달리 R5264의 이동 환경은 2.3991에서 −2.8186으로 악화됐고 R5473의 통상 환경은 16.1106에서 16.2634로 소폭 개선됐다. R5473의 이동 환경은 예상대로 18.2666에서 21.5117로 개선됐다.
+
+|방식|R5264|손해|R5473|손해|
+|---|---:|---:|---:|---:|
+|긴 기간·두 답으로 시작 가중|21.9406|16/40|18.8875|8/40|
+|긴 기간·과거 시작|38.2428|12/40|17.1886|4/40|
+|긴 기간·균등 시작|4.3900|16/40|18.5327|8/40|
+|긴 기간·절반씩 혼합|24.0979|16/40|19.6435|4/40|
+|긴 기간·첫 답으로 시작 가중|21.8251|16/40|19.0813|8/40|
+|짧은 기간·두 답으로 시작 가중|−14.1506|24/40|−8.9719|22/40|
+|네 가지 가정으로 가중|21.0148|12/40|22.6161|12/40|
+|기존 보호 보정 a|38.9271|0/40|22.7083|0/40|
+
+점수는 첫 확인을 유지한 경우와 비교한 Brier 오차 감소량의 10⁶배다. 두 자료 모두 긴 기간의 단순 평균이 주 대조보다 높았다. 주 대조는 기존 보호 보정 a와 목표 39.2456을 넘지 못했다. R5473의 손해는 모두 matchedReturn 구간에 집중됐다. 새 시작 가설을 일괄 적용하지 않는다. 이 실험은 직접 계산 방식만 비교했으며 모델 내부에 원인을 다시 쓴 효과는 R5552에서 다룬다.
+
+정정 방향을 입력으로 받지 않는 11가지 직접 계산에서는 두 정정 오류율의 점수 차이가 원래 단위로 6.83×10⁻¹⁹ 미만이었다. 40개 보호 조건 중 이 대조들에 대해 서로 다른 조합은 20개다. 8묶음에서 동일 관측 접두사 검산 760,097건의 최대 차이는 1.43×10⁻¹⁴ 미만이었다. 미래 응답 비트를 바꿔도 앞선 예측의 변화는 0이었다. R5524의 기존 점수와의 최대 차이는 7.32×10⁻¹⁹ 미만이었다. 재실행한 JSON은 바이트 단위로 일치했다. SHA-256은 `bef764ef4f94d5da77ec5f2dea8ffead9a0311f97b9163913ec6805d57f40944`이다.
+
+[첫 자료의 원본](#r5553-신뢰-조절의-기여-계산과-첫-자료의-원본) · 두 번째 자료의 시점별 원본 [R5531](../research/results/rtm-autoresearch-5531-confirmation-onset.npz) · [R5532](../research/results/rtm-autoresearch-5532-confirmation-onset.npz) · [R5533](../research/results/rtm-autoresearch-5533-confirmation-onset.npz) · [R5534](../research/results/rtm-autoresearch-5534-confirmation-onset.npz)
