@@ -2008,6 +2008,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 경로를 함께 학습한 결과](../research/results/rtm-autoresearch-5149-gate-pairedfit.json)에서 내부 기억을 더하면 직접 계산만 쓴 경우보다 12개 조건 중 7개, 8개, 2개에서 오차가 작았다. 두 번째 경로에 독립 행렬을 쓴 경우보다 평균 오차가 작은 후보는 없었다. [공동 학습과 대조](experience-trust-followup.md#r5148과-r5149-직접-경로와-내부-경로의-공동-학습)
 
+## 정답을 미리 보고 가장 유리한 행동을 고를 수 있어도 한계가 남을까
+
+[36개 경우의 가능성 분석](../research/results/rtm-autoresearch-5150-gate-capacity.json)에서 R4540과 R5124에는 완화한 기준을 만족하는 행동 분포가 있었다. R4920에서는 단일 내부, 직접, 독립 행렬, 두 경로를 합친 방식 모두 해가 없었다. [원래 손실로 검산](../research/results/rtm-autoresearch-5151-gate-witness.json)한 뒤 [두 기간 가설의 충돌로 상태를 분리](../research/results/rtm-autoresearch-5152-gate-agreement.json)해도 세 내부 후보 모두 불가능했다. [상한 검증 방법과 범위](experience-trust-followup.md#r5150부터-r5152까지-판독-구조가-허용하는-범위)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2977,6 +2981,9 @@ check_result online_budget_gate_phasefit 5146-gate-phasefit
 check_result online_budget_gate_alignment 5147-gate-alignment
 check_result online_budget_gate_combined 5148-gate-combined
 check_result online_budget_gate_pairedfit 5149-gate-pairedfit
+check_result online_budget_gate_capacity 5150-gate-capacity
+check_result online_budget_gate_witness 5151-gate-witness
+check_result online_budget_gate_agreement 5152-gate-agreement
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
