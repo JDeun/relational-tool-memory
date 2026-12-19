@@ -1860,6 +1860,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [같은 표본의 보조 시험 R4955](../research/results/rtm-autoresearch-4955-correction-trial.json)에서 전달 오류가 드러난 경우에만 정정을 반영하자 세 후보 모두 네 조건에서 주 시험보다 예측 오차가 커졌다. 전달이 정확했다는 확인에도 예측에 유용한 정보가 있었다. 두 시험 모두 세 후보 각각 첫 확인보다 손해인 보호 구간이 20개 중 8개였다. [조건별 판정](../research/results/rtm-autoresearch-4955-joint-check.json) · [절대 오차](../research/results/rtm-autoresearch-4955-absolute-brier.json) · [등록과 결과 비교](experience-trust-followup.md#r4920과-r4955-새-이력에서-검증한-경험의-신뢰도)
 
+## 전달 오류 여부에 따라 반영 비율을 따로 학습하면 어떨까
+
+[기존 이력을 네 번 나눠 평가한 R4978](../research/results/rtm-autoresearch-4978-split-score.json)에서 세 후보 모두 전달 오류 여부를 별도로 주기 전보다 평균 오차가 줄었다. 관계 쓰기를 끈 대조까지 앞선 후보는 Qwen R4388 하나였다. 이 후보도 두 필터 중 어떤 정정을 얼마나 쓸지 답의 확률로 결정한 대조에는 뒤졌다. 모든 후보에서 첫 확인보다 손해인 보호 구간이 20개 중 10개였다. [조건과 검산](experience-trust-followup.md#r4978-전달-오류-여부와-내부-기억을-함께-사용한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2776,6 +2780,7 @@ check_result online_budget_odds_trial 4920-odds-trial
 check_result online_budget_correction_only 4955-correction-trial
 check_result online_budget_joint_results 4955-joint-check
 check_result online_budget_absolute_brier 4955-absolute-brier
+check_result online_budget_clock_split 4978-split-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
