@@ -1640,6 +1640,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 변경을 분리해 본 R4200](../research/results/rtm-autoresearch-4200-reward-factor.json)에서 예측이 움직이는 위치의 공통 보상을 다르게 뺀 효과는 내부와 직접 계산 모두 12개 조건 중 10개에서 좋은 방향이었다. [이 변경만 적용한 R4192](../research/results/rtm-autoresearch-4192-factor-01.json)는 직접 계산에 6개, 관계 쓰기 제거에 6개에서 앞섰다. [나머지 변경만 적용한 R4184](../research/results/rtm-autoresearch-4184-factor-10.json)는 각각 4개, 3개였다. 두 변경의 효과와 상호작용을 합친 108개 동시 신뢰구간 모두 0을 포함했다. 학습법이 두 방식에 공통으로 도움을 줄 가능성이 있으며 내부 기억만의 개선으로 판단할 근거는 부족하다.
 
+## 방향마다 독립된 행렬을 쓰는 직접 계산과 비교하면
+
+[개발 시험 R4224](../research/results/rtm-autoresearch-4224-untied.json)에서 두 방향을 따로 학습한 직접 계산은 네 학습법 모두 기존 직접 계산보다 조건별 평균에서 앞선 경우가 절반 이하였다. R4164 내부는 새 대조보다 12개 조건 중 10개에서 평균 오차가 작았다. 그러나 시점이 달라진 R3456의 두 규칙 변경 구간에서는 새 대조가 더 적게 손해를 봤다. 96개 양측 동시 신뢰구간이 모두 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2452,6 +2456,8 @@ python -c 'import rtm_carry_online_budget_contrast_audit as audit; assert max(au
 check_result online_budget_reward_factor_score 4184-factor-10 10
 check_result online_budget_reward_factor_score 4192-factor-01 01
 check_result online_budget_reward_factor_joint 4200-reward-factor
+python research/evaluations/rtm_carry_online_budget_untied.py --check
+check_result online_budget_untied_score 4224-untied
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

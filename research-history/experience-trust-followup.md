@@ -18713,3 +18713,36 @@ R4164는 예측이 움직이는 방향에 따라 두 출력을 쓰고 다음 판
 R4164 학습의 두 계수를 해당 판독 직후와 나머지 요청으로 나눈다. 합이 원래 값인지 확인한다. Qwen3.5-0.8B, 같은 두 쓰기와 128개 학습 값, 순서 331301~331305, Adam 0.01의 80회 갱신, 32,742행, 6,971개 개발 판독을 유지한다. 직접 결합과 혼합 미분 근사에도 같은 연산을 쓴다. 작은 신경망은 일곱 은닉 값에서 네 출력을 내도록 151개로 늘린다. 매개변수 수가 다른 대조로 명시한다. R4225~4229에 저장한다. 새 독립 시험의 정답은 사용하지 않는다.
 
 R4244에서는 세 개발 시험과 각 네 조건에서 내부 방식을 동일 학습의 직접 결합, 관계 제거, 별도 학습 혼합 미분, 작은 신경망, 같은 내부 쓰기의 쌍선형 근사, 이번 학습에서 직후 효과만 끈 판독, R4164 내부, R4224의 11 독립 행렬과 비교한다. 96개 비교의 단측 95% 동시 하한을 R4200과 같은 묶음으로 20,000회 재표집한다. 시드는 424401~424406이다. R4164와 직후 효과를 끈 대조보다 각각 과반에서 앞설 수 있으나 규칙 변경 손해가 남을 것으로 예상한다. 96개 하한이 양수이고 60개 보호 구간에서 첫 확인 대비 손해가 없어야 개발 기준을 통과한다. 이후 별도 시험을 거쳐야 채택할 수 있다.
+
+### R4224 서로 다른 두 관계 행렬을 직접 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/a338782b) · [학습과 등가 변환](../research/evaluations/rtm_carry_online_budget_untied.py) · [채점](../research/evaluations/rtm_carry_online_budget_untied_score.py) · [원본](../research/results/rtm-autoresearch-4224-untied.json) · [학습과 판독 시간](../research/results/rtm-autoresearch-4220-untied-times.json)
+
+R4200의 학습법마다 12개 조건에 동일 가중을 준 평균이다. 첫 세 수치는 첫 확인 대비 Brier 감소량의 10⁶배다. 두 승수는 각 방식이 새 직접 계산보다 평균 오차가 작은 조건 수다.
+
+| 학습법 | 내부 | 기존 직접 | 새 직접 | 내부 승수 | 기존 직접 승수 | 보호 구간 손실 수 순서대로 |
+|---|---:|---:|---:|---:|---:|---|
+| 00 기존 | 28.6912 | 28.1076 | 27.8596 | 7 | 6 | 12, 12, 10 |
+| 10 이차 항 없는 보상 제거 | 28.0093 | 28.3611 | 27.9104 | 8 | 8 | 12, 10, 10 |
+| 01 나머지 공통 보상 변경 | 29.3439 | 29.3330 | 29.2345 | 7 | 7 | 13, 12, 10 |
+| 11 두 변경 | 29.7685 | 28.9057 | 27.8257 | 10 | 8 | 12, 10, 10 |
+
+새 직접 계산이 적어도 한 학습법에서 기존 직접 계산을 과반에서 이길 것이라는 예상은 빗나갔다. R3456 시점 이동 규칙 변경에서 두 변경을 모두 쓴 새 직접의 이득은 −157.904와 −157.626으로 내부의 −171.866과 −171.168보다 손해가 작았다. 모든 학습법에서 보호 구간 60개 중 적어도 10개에 손실이 있었다. 96개 양측 95% 동시 구간은 모두 0을 포함했다. 내부 우위를 인정한 학습법은 없다. 새 대조에서 두 행렬을 독립적으로 조절할 수 있지만 같은 Adam 학습률과 갱신 횟수가 두 매개변수화에 똑같이 적합한지는 알 수 없다.
+
+| 가중치와 학습 기록 | 331301 | 331302 | 331303 | 331304 | 331305 |
+|---|---|---|---|---|---|
+| 00 | [R4201](../research/results/rtm-autoresearch-4201-untied.npz) | [R4202](../research/results/rtm-autoresearch-4202-untied.npz) | [R4203](../research/results/rtm-autoresearch-4203-untied.npz) | [R4204](../research/results/rtm-autoresearch-4204-untied.npz) | [R4205](../research/results/rtm-autoresearch-4205-untied.npz) |
+| 10 | [R4206](../research/results/rtm-autoresearch-4206-untied.npz) | [R4207](../research/results/rtm-autoresearch-4207-untied.npz) | [R4208](../research/results/rtm-autoresearch-4208-untied.npz) | [R4209](../research/results/rtm-autoresearch-4209-untied.npz) | [R4210](../research/results/rtm-autoresearch-4210-untied.npz) |
+| 01 | [R4211](../research/results/rtm-autoresearch-4211-untied.npz) | [R4212](../research/results/rtm-autoresearch-4212-untied.npz) | [R4213](../research/results/rtm-autoresearch-4213-untied.npz) | [R4214](../research/results/rtm-autoresearch-4214-untied.npz) | [R4215](../research/results/rtm-autoresearch-4215-untied.npz) |
+| 11 | [R4216](../research/results/rtm-autoresearch-4216-untied.npz) | [R4217](../research/results/rtm-autoresearch-4217-untied.npz) | [R4218](../research/results/rtm-autoresearch-4218-untied.npz) | [R4219](../research/results/rtm-autoresearch-4219-untied.npz) | [R4220](../research/results/rtm-autoresearch-4220-untied.npz) |
+
+20회 전체의 학습 시간은 3.095초, 판독은 0.0363초였다. 공통 처리와 초기화는 제외했다. 초기 출력은 일치했고 기존 학습 가중치를 변환한 판독과 원본 차이는 8.89×10⁻¹⁶ 미만이었다. 새 판독과 독립적인 행렬곱의 차이는 3.11×10⁻¹⁵ 미만이었다. 수치 미분과 두 입력을 각각 0으로 만든 대조를 통과했다. 두 채점 파일은 일치했고 R4200에서 대응하는 72개 행을 확인했다. 96개 비교의 이름별 추정치와 구간을 검산한 최대 차이는 1.68×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_untied
+python "$p.py" --check
+python "$p.py"
+python "${p}_score.py"
+```
