@@ -21975,3 +21975,31 @@ python research/evaluations/rtm_carry_online_budget_gate_envelope.py | cmp - res
 R5125와 동일한 두 개발 자료에서 실제 요청을 하나씩 재생한다. 첫 확인 유지와 두 규칙 및 반반 혼합을 세 시점에서 다시 계산하고 R5125 계수와 10⁻¹² 이내로 일치하는지 확인한다. R5056의 각 후보와 모든 학습 대조에 대해 구간별로 두 규칙을 가장 유리하게 섞은 이득보다 10⁻¹⁴ 넘게 나은 구간을 센다. 이 중 내부 판단이 같은 가중치의 관계 제거, 관계 없는 재학습, 직접 계산을 모두 앞선 구간과 나머지 일곱 대조까지 모두 앞선 구간을 따로 표시한다. 사후에 구간을 고르므로 새 증거로서 유의성을 주장하지 않는다.
 
 R4540의 짧은 규칙 변화 중 경보 일정에서 세 후보 중 둘 이상은 관계를 제거하고 다시 학습한 대조도 두 규칙의 최선보다 나을 것으로 예상한다. 세 후보가 모두 두 규칙의 최선과 나머지 학습 대조를 전부 앞서는 공통 구간은 없을 것으로 예상한다.
+
+### R5090·5094 두 번째 반복과 첫 Qwen 판독 및 Gemma 실행 환경 검산
+
+[두 번째 관측](../research/results/rtm-autoresearch-5090-observations.json.gz) · [추가 확인 전 입력](../research/results/rtm-autoresearch-5094-replication-inputs.npz) · [첫 교차 예측](../research/results/rtm-autoresearch-5097-wait-cross.npz) · [첫 Qwen 판독](../research/results/rtm-autoresearch-5101-wait-scores.npz) · [시간 기록](../research/results/rtm-autoresearch-5101-wait-scores.json) · [답의 조건별 예측](../research/results/rtm-autoresearch-5107-wait-value.npz)
+
+두 번째 반복까지 32,768개 요청을 수집하고 식별자 중복 여부와 개입 기록을 검산했다. 첫 반복의 Qwen 입력은 중복 제거 후 2,428개다. 배정 확률의 직접 대조 차이는 1.67×10⁻¹⁶ 미만, 초기와 추가 판독에서 관측한 내용이 같은 경로의 판독 차이는 4.16×10⁻¹² 미만이었다. 두 번째 답이 도착한 뒤 다시 읽는 이력은 256개 중 104개다. Qwen의 세 가중치 집합과 다섯 순서에서 각각 2,428개 입력을 일괄 처리한 판독 시간의 중앙값은 내부 1.232초, 관계 제거 1.307초, 직접 계산 0.000637초였다. 공통 입력 생성과 도구 호출 시간은 제외했다. 전용 성능 측정 환경에서 반복한 지연 시간 시험으로 해석할 수 없다.
+
+[기존 R4902의 첫 64개 입력과 가중치](../research/results/rtm-autoresearch-5105-gemma-precheck.npz) · [재현 실패 출력](../research/results/rtm-autoresearch-5106-gemma-probe.npz) · [이전 환경에서 재현한 출력](../research/results/rtm-autoresearch-5106-gemma-pinned.npz)
+
+GB10의 인터넷 연결을 끈 CPU 컨테이너에서 이전 R4903 Gemma 4 E2B 판독을 검산했다. 처음에 사용한 rtm:prefix-7be408d 이미지와 7 GiB 메모리 설정에서 최대 점수 차이가 8.41×10⁻⁶으로 10⁻⁸ 허용 폭보다 컸다. 같은 모델 리비전과 같은 판독 코드로 전체 순전파와 캐시를 비교하는 내부 검사는 통과했지만, 이전 판독을 복원하지 못했다. 이 실행은 새 이력에 사용하지 않는다. 이전 실행의 vllm/vllm-openai:v0.32.0 이미지와 CPU 4개, 40 GiB 설정 및 경로를 복원했을 때 다섯 순서에서 세 방식의 전체 점수 차이가 0이었다. 여러 설정을 함께 복원했으므로 어느 하나를 원인으로 단정하지 않는다.
+
+- 처음 사용한 이미지의 SHA-256은 `e0f52cf7291c0ef6bdb2aa44fc0082b778b6360db6e92846e092b8d5ac398515`이다.
+- 복원한 이미지의 SHA-256은 `befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34`이다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export HF_HUB_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+base=research/results/rtm-autoresearch
+python research/evaluations/rtm_carry_online_budget_centered_port.py --frozen-gemma "$GEMMA" "$base-5105-gemma-precheck.npz" "$OUTPUT/probe.npz" 156e51a714f933599504bf2f46b84179c3ed6517c7b7bac99c240f8b7acff4a5 64
+python - "$base-4903-odds-gemma.npz" "$OUTPUT/probe.npz" <<'PY'
+import numpy as np
+import sys
+with np.load(sys.argv[1]) as a, np.load(sys.argv[2]) as b:
+    for k in ("revision", "weights", "names", "ordinary", "mixed"):
+        np.testing.assert_array_equal(a[k], b[k])
+    np.testing.assert_allclose(a["scores"][:,:,:64], b["scores"], atol=1e-8, rtol=0)
+PY
+```
