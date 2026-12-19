@@ -25406,3 +25406,66 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python -m unittest test_raw_observation
 python research/evaluations/rtm_carry_online_budget_raw_observation.py | cmp - research/results/rtm-autoresearch-5311-raw-observation.json
 ```
+
+### R5312 보정 강도를 과거 묶음에서 선택한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/b116ae96) · [보정 선택](../research/evaluations/rtm_carry_online_budget_order_penalty.py) · [시험](../tests/test_order_penalty.py) · [원본](../research/results/rtm-autoresearch-5312-order-penalty.json) · [동점 검산](../research/evaluations/rtm_carry_online_budget_order_ties.py) · [동점 시험](../tests/test_order_ties.py) · [정정 결과](../research/results/rtm-autoresearch-5312-order-ties.json)
+
+과거 R5124의 네 반복을 하나씩 보류하면 내부 판독과 두 직접 보정, 순서 입력 제거 방식 모두 일반 F에 보정을 더하지 않는 경우를 골랐다. 표는 보류한 네 묶음의 일반 F 대비 가중 제곱 오차 증가량을 합친 값이다. 작을수록 좋고, 보정하지 않을 때는 0이다.
+
+|입력|0.1|1|10|100|보정 없음|
+|---|---:|---:|---:|---:|---:|
+|내부|20.794|8.230|1.827|0.220|0|
+|R4476 직접|23.172|8.920|1.870|0.221|0|
+|R4388 직접|21.124|8.278|1.789|0.213|0|
+|순서 차이 제거|20.530|8.443|1.889|0.227|0|
+
+R5264에서 첫 확인 대비 Brier 오차 감소량에 10⁶을 곱한 여덟 조합 평균은 두 백본 모두 65.047이었다. R5311보다 Qwen은 27.284, Gemma는 26.016 높았다. 이득은 내부 판독을 예측에 반영하지 않은 일반 F에서 나왔다. 두 백본 모두 통상 환경에서는 첫 확인보다 나빠진 보호 구간이 없었지만 이동 환경의 고장 중과 복구 후 여덟 구간 모두에서 손해가 있었다. 채택하지 않았다.
+
+**수치 검산과 정정.** R5311 계수 재현의 최대 차이는 3.20×10⁻¹⁴ 미만이었다. 계수가 모두 0이므로 후보와 여섯 대조는 일반 F와 요청별로 같다. 합산 순서 때문에 저장한 일반 F와 최대 2.72×10⁻²⁰ 미만의 차이가 났다. 원본에서 그 차이를 표준화하면서 동시 구간의 임계값이 2.879로 커졌다. 계수가 전부 0이고 묶음별 차이가 10⁻¹² 이내인 것을 확인해 일곱 방식의 점수를 일반 F와 같게 두고 사전 등록한 동점 규칙을 적용했다. 정정 후 임계값은 2.704였다. 하한이 양수인 비교는 백본별 4/104에서 6/104로 바뀌었다. 통상 환경의 첫 확인 대비 네 건과 같은 환경의 fourth 일정에서 R5308 대비 두 건이다. 내부 판독의 우위에 해당하는 비교는 없다.
+
+동점 검산을 처음 호출할 때 임시 입력과 출력 경로가 겹쳐 첫 채점 파일이 비워졌다. 해시 검사가 실패해 해당 시도를 중단했다. 별도 경로에서 다시 실행한 두 파일이 서로 일치했고 두 파일의 SHA-256 모두 첫 실행 직후 기록한 `cfd8c801c6d667a781affd9fcd44ac1ea8d76328dd073b5f32350e8144ceb92e`와 같았다. 동점 검산도 별도 파일로 두 차례 확인했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_order_penalty test_order_ties
+python research/evaluations/rtm_carry_online_budget_order_penalty.py | cmp - research/results/rtm-autoresearch-5312-order-penalty.json
+python research/evaluations/rtm_carry_online_budget_order_ties.py | cmp - research/results/rtm-autoresearch-5312-order-ties.json
+```
+
+### R5313 판독 입력과 보정 계수를 따로 교체한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/2f2b5d33) · [교차 계산](../research/evaluations/rtm_carry_online_budget_order_crossed.py) · [시험](../tests/test_order_crossed.py) · [원본](../research/results/rtm-autoresearch-5313-order-crossed.json)
+
+**R5311에서 두 직접 보정을 앞선 평균 차이에는 마지막 보정 계수의 기여가 더 컸다.** 입력을 먼저 바꾸고 계수를 바꾼 경우와 그 반대 순서의 기여를 평균했다. 값은 첫 확인 대비 줄인 Brier 오차의 차이에 10⁶을 곱한 여덟 조합의 평균이다. 양수는 내부 방식 쪽의 이득을 뜻한다.
+
+|백본|대조|전체 이득|판독 입력의 기여|마지막 보정 계수의 기여|
+|---|---|---:|---:|---:|
+|Qwen|R4476 직접|+2.791|−0.815|+3.606|
+|Qwen|R4388 직접|+11.547|+0.763|+10.784|
+|Gemma|R4476 직접|+4.060|+1.501|+2.559|
+|Gemma|R4388 직접|+12.815|+3.600|+9.215|
+
+여기서 입력은 각 판독 방식의 앞단 학습을 거친 확률이다. 마지막 계수도 각 입력으로 훈련했다. 이 분해는 두 교체 순서에서 상호작용을 반씩 나눈 값이며 내부 기억 자체의 인과 효과로 해석하지 않는다.
+
+같은 계수에서 입력만 교체한 256개 동시 양측 95% 구간 중 내부 방식이 앞선 하한은 없었다. 반대로 상한이 음수인 네 비교는 모두 Qwen에서 R4476 직접 보정 계수를 사용한 이동 환경이었다. 이때 관계를 끄면 네 조합 전부 오차가 줄었다. 내부용 계수를 유지하고 관계만 끈 비교에서는 두 백본 모두 동시 구간이 0을 포함했다. 어떤 계수도 채택 기준을 통과하지 못했다.
+
+R5311에서 비교한 조합을 같은 경로에서 검산한 최대 차이는 3.47×10⁻¹⁸ 미만이었다. 순서 차이 입력을 제거한 계수에서는 세 방향의 출력이 같았다. 두 실행이 일치했다. 원본 배열은 환경, 일정, 오류율, 백본, 계수, 대조 입력 순이며 마지막 축의 첫 대조는 R4476 직접 판독이다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_order_crossed
+python research/evaluations/rtm_carry_online_budget_order_crossed.py | cmp - research/results/rtm-autoresearch-5313-order-crossed.json
+```
+
+### R5314 새 관측이 기존 설명과 어긋날 때만 보정을 줄이면 어떨까
+
+R5308의 신뢰도 표는 확인이 배정된 경로의 보호 구간에서 첫 확인보다 손해가 없었고, R5312의 일반 F는 통상 환경의 평균 이득이 컸다. 두 방식 중 어느 쪽의 조언을 따를지 결정하는 데 원인 순서별 판독이 추가로 필요한지 시험한다. R5294의 단계와 응답 일치만으로 혼합한 방법에 관측을 갱신할 때 생긴 변화를 추가한다. R5308과 일반 F를 끝점으로 두고 과거 오차를 이용해 두 값 사이에서 선택한다. 기존 실험에 사용한 자료로 탐색하며 독립 검증으로 세지 않는다.
+
+일반 F에서 시작해 R5308 쪽으로 움직이는 비율을 학습한다. ① 관측 단계 세 가지, ② 여섯 번째 확인 결과, ③ 그 결과에 부여한 현재 확률이 0.5 초과인지, ④ 일반 F와 빠른 갱신이 첫 확인에서 같은 방향으로 움직이는지, ⑤ 해당 결과의 확률이 처음보다 감소·동일·증가했는지로 72칸을 구성한다. ⑤의 경계는 ±10⁻¹²이다. 각 칸에서 d를 R5308 예측에서 일반 F를 뺀 값으로 놓고 R5308과 같은 A와 B를 계산하되 y에서 빼는 기준도 일반 F다. g와 λ는 R5308의 방식에서 칸 수만 72로 바꿔 정한다. 입력 확률이 바뀌기 전에는 변화가 없다고 표시한다. 미래 정답, 환경 이름, 변화 시점, 모의 오류율은 입력에서 제외한다. 매번 실제로 선택한 순서별 손실을 계산하고 마지막에 경로와 모의 오류에 대해 평균한다.
+
+교차 시험에서 마지막 계수의 기여가 컸으므로 주 비교에서는 72칸 비율을 공통 직접 예측에 내부 보정용 24칸 표를 적용한 출력으로 한 번만 학습한 뒤 모든 방식에 공유한다. 이전 R5308의 24칸 표도 내부 보정에서 학습한 것을 공통으로 쓴다. Qwen에서 학습한 표를 Gemma로 그대로 이전한다. 계수와 표가 같은 상태에서 내부 판독, 두 직접 보정, 관계 제거, 두 어긋난 방향의 평균 손실, 쌍선형 대체를 비교한다. 내부 후보의 변화 입력을 뺀 24칸 재학습, R5308 내부와 학습형 직접 보정 두 가지, R5311 내부, 첫 확인, 약화 F, 일반 F도 대조한다. R5308의 공통 직접 예측에는 R5280에서 학습한 원인 정보가 남는다. 관계 제거는 추가 내부 보정에 한정한다.
+
+R5124로 두 비율 표를 학습하고 R5264로 탐색한다. R5308 내부와 R5308의 두 학습형 직접 보정, 공통 직접 방식의 신뢰도 학습, 첫 확인, 약화 F, 일반 F의 묶음별 이득을 10⁻¹² 이내에서 검산한다. R5310과 같은 208개 동시 하한과 40개 보호 구간을 적용한다. 신뢰도 표를 공유해도 R5308보다 통상 환경의 평균 오차가 줄고 이동 환경의 고장 또는 복구 구간 중 적어도 한 곳에서 첫 확인에 뒤질 것으로 예상한다.

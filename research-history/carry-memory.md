@@ -2368,6 +2368,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5311 결과](experience-trust-followup.md#r5311-제거한-중간-예측기와-남은-입력-효과)는 두 직접 보정에 여덟 조합 모두 앞섰다. 두 백본 모두 관계를 끈 대조보다 평균 오차가 컸고 208개 동시 구간이 모두 0을 포함했다.
 
+## 보정 강도를 과거 이력에서 고르면 어떻게 될까
+
+[R5312의 보류 묶음 검증](experience-trust-followup.md#r5312-보정-강도를-과거-묶음에서-선택한-결과)에서는 네 후보 모두 보정 없이 일반 F를 쓰는 것이 가장 유리했다. 이동 환경에서 고장과 복구 구간의 손해는 남았다.
+
+## 직접 계산보다 앞선 이유가 내부 판독인가
+
+[R5313의 교차 시험](experience-trust-followup.md#r5313-판독-입력과-보정-계수를-따로-교체한-결과)에서는 두 백본, 두 직접 보정 모두 마지막 보정 계수의 기여가 입력의 기여보다 컸다. 같은 계수에서 내부 입력의 우위를 확정한 비교는 0/256이었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3430,6 +3438,9 @@ check_result online_budget_order_trust 5308-order-trust
 check_result online_budget_order_bound 5309-order-bound
 check_result online_budget_observation_order 5310-observation-order
 check_result online_budget_raw_observation 5311-raw-observation
+check_result online_budget_order_penalty 5312-order-penalty
+check_result online_budget_order_ties 5312-order-ties
+check_result online_budget_order_crossed 5313-order-crossed
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
