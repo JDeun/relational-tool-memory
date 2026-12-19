@@ -1670,6 +1670,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [개발 비교 R4308](../research/results/rtm-autoresearch-4308-trace-control.json)에서 충돌 신호를 사용한 내부 방식은 판독 회차와 방향만 구분한 대조에 8/12에서 앞섰다. 직접 계산도 같은 조절을 쓰면 10/12에서 개선됐다. 개선 폭이 직접 계산보다 큰 조건은 2개였고 96개 양측 동시 구간이 모두 0을 포함했다. 충돌 신호가 모델 내부의 관계 기억에 특별히 도움이 된다는 근거는 부족하다.
 
+## 충돌할 때의 신뢰도를 별도로 학습하면 나아질까
+
+[같은 내부 판독에서 평소와 충돌 시 반영률을 함께 학습한 R4296](../research/results/rtm-autoresearch-4296-trace-mixture.json)에서는 충돌 입력을 비활성화한 대조보다 12개 중 5개 조건에서만 오차가 작았다. 직접 계산과 관계 쓰기를 끈 대조보다 나은 경우는 각각 3개였다. 억제를 푼 요청의 이득보다 억제를 강화한 요청의 손해가 컸다. 108개 비교 중 동시 하한이 양수인 경우가 없어 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2494,6 +2498,9 @@ check_result online_budget_retreat_score 4264-retreat
 python research/evaluations/rtm_carry_online_budget_reversal_trace.py --check
 check_result online_budget_reversal_trace 4276-reversal-trace
 check_result online_budget_trace_control 4308-trace-control
+python research/evaluations/rtm_carry_online_budget_trace_mixture.py --check
+python research/evaluations/rtm_carry_online_budget_trace_mixture_score.py --check
+check_result online_budget_trace_mixture_score 4296-trace-mixture
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -18972,3 +18972,45 @@ R4308의 내부와 직접 계산 모두에서 H를 사용해 F 쪽으로 돌아�
 R4296에서 검산한 두 반영률의 이차 손실에 두 번째 값 1을 대입한다. 항별 직접 계산과 미분을 대조한다. 두 출력과 128개 학습 값을 쓰는 내부와 직접, 혼합 미분과 135개 학습 값의 작은 신경망에 같은 규칙을 적용한다. Qwen3.5-0.8B의 같은 두 쓰기, 순서 331301~331305, Adam 0.01, 80회 갱신, 32,742행과 6,971개 판독을 유지한다. R4309~4313에 저장한다.
 
 R4328에서 12개 개발 조건의 내부와 같은 학습의 직접, 혼합 미분, 작은 신경망, 같은 가중치의 쌍선형 근사, 관계 제거 F, 첫 확인 A, H를 끈 동일 가중치, R4276에서 학습 후에만 H로 억제를 푼 내부, R4296 내부, R4164 내부를 비교한다. 120개 단측 95% 동시 하한은 시드 432801~432806의 20,000회 짝지은 재표집으로 구한다. 학습 후에만 적용한 경우에 비해 과반에서 좋아질 수 있지만 R4164를 모든 조건에서 넘기는 어려울 것으로 예상한다. 모든 하한이 양수이고 보호 구간 60개에서 첫 확인에 손해가 없을 때만 새 독립 시험 후보로 본다.
+
+### R4296 하나의 내부 판독으로 평소와 충돌 시의 반영률을 함께 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ebd9a082) · [학습](../research/evaluations/rtm_carry_online_budget_trace_mixture.py) · [채점](../research/evaluations/rtm_carry_online_budget_trace_mixture_score.py) · [원본](../research/results/rtm-autoresearch-4296-trace-mixture.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4277-conflict.npz) · [처리 시간](../research/results/rtm-autoresearch-4277-conflict.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4278-conflict.npz) · [처리 시간](../research/results/rtm-autoresearch-4278-conflict.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4279-conflict.npz) · [처리 시간](../research/results/rtm-autoresearch-4279-conflict.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4280-conflict.npz) · [처리 시간](../research/results/rtm-autoresearch-4280-conflict.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4281-conflict.npz) · [처리 시간](../research/results/rtm-autoresearch-4281-conflict.json)
+
+기존 판독의 네 좌표에서 기본 반영률과 충돌 시의 반영률을 얻고 외부에서 계산한 H를 사용해 섞었다. 같은 학습에서도 H를 0으로 놓으면 평소 값만 사용한다. 아래 값은 첫 확인 대비 Brier 감소량의 10⁶배다. 네 조건에 같은 가중치를 줬다.
+
+| 개발 시험 | 내부 | H 제거 | 직접 | 관계 제거 F | 이전 R4264 | R4276 일괄 후퇴 |
+|---|---:|---:|---:|---:|---:|---:|
+| R3086 | 44.4286 | 44.5445 | 44.3708 | 44.6121 | 44.7156 | 35.1860 |
+| R3246 | 32.5913 | 32.7881 | 32.5722 | 33.9697 | 33.6936 | 22.8488 |
+| R3456 | −5.3670 | −5.4536 | −4.5640 | −5.4752 | −5.5145 | −8.9563 |
+
+일괄 후퇴보다는 12개 조건 모두에서 나았지만 H 제거보다 좋은 경우는 5개로 과반이라는 예상은 빗나갔다. 직접과 관계 제거 각각 3개, R4264에 4개, 같은 쓰기의 쌍선형 근사에 6개, 별도 학습한 혼합 미분과 작은 신경망에는 각각 1개, 첫 확인에 9개에서 앞섰다. R3456 시점 이동 규칙 변경에서 −188.729와 −187.856이었고 60개 보호 구간 중 16개에서 첫 확인보다 손해를 봤다. 108개 단측 95% 동시 하한이 모두 0 이하였다. 채택하지 않았다.
+
+원본 contributions의 순서는 반영률이 높아진 경우와 낮아진 경우의 이득 기여, 실제 예측 차이가 있는 경우 중 반영률이 높아진 요청과 낮아진 요청이 전체에서 차지한 비중이다. 12개 조건에서 각각 평균 0.09704와 −0.17238, 0.776%와 1.647%였다. 두 이득 기여를 합하면 H 제거와의 차이 −0.07534를 복원한다. 이 결과는 같은 가중치에서 조절이 작동한 방식을 설명하며 새 독립 시험으로 세지 않는다.
+
+훈련의 두 비율 사이 교차 항을 포함해 전체 요청에서 직접 계산한 손실과 미분의 차이는 각각 6.67×10⁻¹⁶과 1.39×10⁻¹⁷ 미만이었다. 학습 시간 합계는 내부 183.908초와 직접 1.035초였다. 초기화와 공통 처리 제외 판독은 내부 16.555초, 관계 제거 15.716초, 직접 0.00975초였다. 여섯 일반 문장의 로짓과 관계 제거 중립성을 확인했고 판독 검산의 최대 오차는 8.71×10⁻¹² 미만이었다.
+
+채점 코드 점검에서 입력 행 번호마다 독립 난수를 쓰자 관측이 같은 경로의 예측이 최대 0.02745만큼 달라져 시간 순서 검사를 통과하지 못했다. 이 가상 입력을 오류 검출용으로 남겼다. 같은 관측 특징에 같은 선형 변환을 적용한 가상 입력은 검사를 통과했다. 실제 학습한 모델의 경로 간 최대 차이는 1.11×10⁻¹³ 미만이었다. 두 번 채점한 파일이 같았고 각 비교의 평균과 하한, 기여도 합의 검산 차이는 3.26×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_trace_mixture
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "${p}_score.py" --check
+python "${p}_score.py"
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치를 쓰면 학습 명령을 생략한다.
