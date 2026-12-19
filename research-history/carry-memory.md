@@ -1604,6 +1604,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [같은 가중치의 두 판독을 비교한 R3984](../research/results/rtm-autoresearch-3984-nonlinear-swap.json)에서 내부 계산 전체가 두 입력의 곱으로 근사한 방식보다 오차가 작았던 조건은 5/12였다. 두 쓰기의 상호작용이 더 큰 조건은 6/12였다. 특히 R3456에서는 원점수의 비선형 성분과 그 값을 제한하는 후처리의 영향이 서로 반대여서, 상호작용만 보고 실제 이득을 예상하기 어려웠다.
 
+## 요청에서도 평소 수준을 빼면 관계 기억이 더 도움이 될까
+
+[양쪽 쓰기를 표준화한 R4004](../research/results/rtm-autoresearch-4004-both-writes.json)는 같은 입력의 직접 결합보다 12개 조건 중 8개에서 오차가 작았다. 관계 기억을 끈 같은 모델에는 12개 모두 뒤졌다. 직전 내부 방식보다 나은 경우도 3개에 그쳤다. R3456에서 변화 시점을 옮긴 두 규칙 변경 구간의 손해는 약 12% 줄었지만 첫 확인보다 오차가 컸다. 이 변경은 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2393,6 +2397,9 @@ python research/evaluations/rtm_carry_online_budget_crossed_writes.py --check
 python research/evaluations/rtm_carry_online_budget_crossed_writes_score.py --check
 check_result online_budget_crossed_writes_score 3972-crossed-writes
 check_result online_budget_nonlinear_swap 3984-nonlinear-swap
+python research/evaluations/rtm_carry_online_budget_both_writes.py --check
+python research/evaluations/rtm_carry_online_budget_both_writes_score.py --check
+check_result online_budget_both_writes_score 4004-both-writes
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
