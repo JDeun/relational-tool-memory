@@ -1738,6 +1738,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [독립 시험의 복구 상한 R4576](../research/results/rtm-autoresearch-4576-short-ceiling.json)에서 후속 관측부터 매번 정답을 알고 원인과 결과의 반영률을 골라도 시점 이동의 두 고장 구간에서 첫 확인보다 손해였다. 두 Qwen 후보와 Gemma, 각각의 직접 계산에서 공통으로 나타났다. 첫 판단을 그대로 두고 이후의 두 반영률만 개선하는 것으로는 이 손해를 없앨 수 없다.
 
+## 추가 확인을 처음부터 덜 믿으면 짧은 변화에 강해질까
+
+[첫 판단을 제한한 R4628](../research/results/rtm-autoresearch-4628-short-limits.json)에서 짧은 규칙 변경 동안은 두 일정에서 모두 개선됐지만 원래 규칙으로 복귀한 뒤에는 손해로 바뀌었다. 네 조건 모두 내부·직접·관계 쓰기 제거의 전체 평균 오차가 늘었다. 내부의 효과를 구분하는 28개 비교에서 0을 벗어난 동시 구간은 없었다. R4540 응답을 사용한 보조 분석이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2603,6 +2607,8 @@ check_result online_budget_short_joint 4629-short-joint
 python research/evaluations/rtm_carry_online_budget_short_score.py
 check_result online_budget_short_trial 4540-short-trial
 check_result online_budget_short_ceiling 4576-short-ceiling
+python research/evaluations/rtm_carry_online_budget_short_limits.py check
+check_result online_budget_short_limits 4628-short-limits report
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
