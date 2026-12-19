@@ -1746,6 +1746,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 이력씩 제외한 R4684](../research/results/rtm-autoresearch-4684-short-rematch.json)에서 7,936개 경우 중 한 쌍을 빼면 세 후보 모두 시점 이동의 고장과 전체 평균에서 두 일정 모두 손해가 사라졌다. Qwen R4476은 어떤 쌍을 빼도 전체 평균이 고정 갱신보다 나빠서 탈락 판정은 유지했다. 정답을 본 뒤 큰 영향을 준 사례를 찾는 진단이다.
 
+## 확인한 답변에 맞춰 내부 원인 확률을 갱신하면 나아질까
+
+[세 입력을 같은 가중치에서 비교한 R4664](../research/results/rtm-autoresearch-4664-verified-score.json)에서 두 답변을 반영한 내부 예측은 첫 답변만 쓴 대조보다 평균 오차가 소폭 작았다. 개선은 세 개발 시험 중 하나에 집중됐다. 새로 학습한 내부는 이전 R4616보다 전체 평균 오차가 컸고 직접 계산에 앞선 조건은 12개 중 3개였다. 보호 구간 60개 중 12개에서 손해가 나서 채택하지 않았다.
+
+## 직접 계산 15개의 평균에 내부 RTM을 더할 가치가 있을까
+
+[같은 자료에서 비교한 R4676](../research/results/rtm-autoresearch-4676-verified-blend.json)에서 내부 RTM을 25% 반영하면 직접 계산 15개의 평균보다 나은 조건은 12개 중 4개였고 관계 쓰기를 끈 조합보다 나은 조건은 한 개였다. 20개 계산을 모두 적용한 시간도 측정한 학습·판독 구간에서 내부 한 순서보다 짧았다. 출처 일치 복귀 구간에서 나타난 개선이 전체 조건까지 이어지지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2615,6 +2623,11 @@ python research/evaluations/rtm_carry_online_budget_short_limits.py check
 check_result online_budget_short_limits 4628-short-limits report
 python research/evaluations/rtm_carry_online_budget_short_rematch.py --check
 check_result online_budget_short_rematch 4684-short-rematch
+python research/evaluations/rtm_carry_online_budget_verified_write.py check
+python research/evaluations/rtm_carry_online_budget_verified_score.py --check
+check_result online_budget_verified_score 4664-verified-score
+python research/evaluations/rtm_carry_online_budget_verified_blend.py --check
+check_result online_budget_verified_blend 4676-verified-blend
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
