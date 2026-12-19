@@ -2584,6 +2584,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [같은 PyTorch 모듈을 두 백본에 적용](experience-trust-followup.md#r5382-두-기간의-비율을-과거-이력에서-학습해-적용한-결과)하니 이전 내부 단독보다 16개 조건에서 오차가 작았지만 이전 혼합과 두 번째 직접 보정에는 전체 평균으로 뒤졌다.
 
+## 원인 순서가 바뀔 때 예측 방향도 바뀔 수 있을까
+
+[학습 이력에서 세 예측의 범위를 측정](experience-trust-followup.md#r5383-약화-f가-세-예측의-범위에-들어오는-비중)하니 내부 보정의 74.67%에서 약화 F가 범위 안에 있었다. 이때 순서 편차 제곱의 가중 평균은 범위 밖보다 작았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3714,6 +3718,7 @@ check_result online_budget_stream_shared 5379-stream-shared
 check_result online_budget_stream_archive 5380-stream-archive
 check_result online_budget_stream_regularized 5381-stream-regularized
 check_result online_budget_stream_transfer 5382-stream-transfer
+check_result online_budget_stream_interval 5383-stream-interval
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

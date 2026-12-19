@@ -42,7 +42,8 @@ def gain(first, o, z, k, y, rates):
 
 
 class Archive:
-    def __init__(self, rates):
+    def __init__(self, rates, split=None):
+        self.split = split
         self.rates = rates
         self.terms = np.zeros((4, 2, 2, 2, 6, 4, 2, 74))
         self.scores = np.zeros((4, 2, 2, 2, 6, 4, 5))
@@ -87,13 +88,24 @@ class Archive:
                     )
                     v = vals[:, :, valid] * w
                     key = k[:, valid]
+                    if self.split is not None:
+                        self.split(
+                            (i, e, t, r, j),
+                            variants[j][:, valid],
+                            odds[0, valid],
+                            key,
+                            v,
+                            scores[:, :, valid],
+                            w,
+                            window,
+                        )
                     for l, mask in enumerate(window):
                         self.terms[i, e, t, r, l, j] += pooled.reduce_terms(
                             key, v, mask
                         )
 
 
-def report():
+def report(split=None):
     learned = pooled.matched.envelope.read(
         f.ROOT / "rtm-autoresearch-5373-stream-refit.json", pooled.matched.LOCK
     )
@@ -102,7 +114,7 @@ def report():
     )
     assert learned["train"] == selected["train"]
     rates = np.array([learned["rates"][1], selected["rates"]])
-    archive = Archive(rates)
+    archive = Archive(rates, split)
     result = refit.report(collect=archive)
     assert (
         hashlib.sha256(
