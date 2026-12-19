@@ -23873,3 +23873,15 @@ R5264의 사전 등록과 후보, 144개 비교 및 판정 규칙을 유지한�
 0부터 1 사이의 각 단계 비율에 대해 D의 상한과 V의 음수가 아닌 하한으로 이득의 상한을 계산한다. 여기에 훈련 평균과 약화 F의 차이의 상한을 더한다. 이 값조차 음수라면 그 범위의 비율을 고르는 것만으로는 약화 F에 도달하기 어렵다는 근거다. 추정 구간은 해당 생성 과정의 표본 오차를 근사하며 수학적 불가능성 증명이 아니다.
 
 네 조건을 합친 점추정치에서 10% 반영 이득이 내부 후보 둘 이상에서 음수이며, 실제 판독의 추가 기여가 직접 계산의 추가 기여보다 크다는 양의 동시 하한은 세 후보 모두에서 얻지 못할 것으로 예상한다. 두 단계 비율을 따로 고른 점추정 최댓값도 적어도 두 후보에서는 약화 F에 미달할 것으로 예상한다. 10⁻¹⁴ 이내는 동률로 처리한다. 보조 분석의 해시와 채점 코드는 정답 조회 전에 연구 브랜치에 고정한다.
+
+### R5265 보조 분석의 사전 검사
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/1621638f) · [계산 코드](../research/evaluations/rtm_carry_online_budget_variance_increment.py) · [단위 시험](../tests/test_variance_increment.py) · [검산 기록](../research/results/rtm-autoresearch-5265-variance-precheck.json)
+
+공개된 R5124의 정답과 이력에 R5196의 예측 방식을 적용했다. 같은 이력에서 나온 두 확인 일정은 함께 재표집했다. 150개 추정치 모두 표준오차가 양수였다. 예측 이득을 이차식과 대조하고, 주요 차이를 R5196에 저장된 점수와 대조했을 때 최대 차이는 2.91×10⁻¹⁶ 미만이었다. 두 번 실행한 검산 기록이 일치했다. 이 단계에서는 새 이력의 정답을 사용하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_budget_variance_increment.py --archive | cmp - research/results/rtm-autoresearch-5265-variance-precheck.json
+```

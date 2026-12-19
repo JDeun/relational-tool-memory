@@ -2180,6 +2180,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5197~5264 독립 시험](experience-trust-followup.md#r51975264-시점과-지속-기간이-달라져도-요청별-관계-판독이-훈련-평균을-이길까)에 사용할 실행과 채점 경로를 기존 R5124 자료로 확인했다. 3,312개 점수의 최대 차이는 1.28×10⁻¹⁸ 미만이었다. [사전 검사](experience-trust-followup.md#r5255-채점기와-실제-정정-층의-사전-검사)
 
+## 요청별 기억 판독의 기여를 어떻게 따로 측정하는가
+
+[R5265의 사전 검사](experience-trust-followup.md#r5265-보조-분석의-사전-검사)에서 기존 R5124 이력으로 150개 추정치의 계산을 점검했다. 같은 이력의 두 확인 일정은 함께 재표집한다. 새 독립 시험의 판정은 R5264 기준을 따른다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3199,6 +3203,7 @@ check_result online_budget_gate_cellaverage 5194-gate-cellaverage --folder "$wor
 check_result online_budget_gate_cellslope 5195-gate-cellslope --folder "$work/elapsed5162"
 check_result online_budget_gate_cellvariance 5196-gate-cellvariance --folder "$work/elapsed5162"
 check_result online_budget_variance_precheck 5255-variance-precheck
+check_result online_budget_variance_increment 5265-variance-precheck --archive
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
