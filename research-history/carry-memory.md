@@ -1660,6 +1660,12 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [개발 시험 R4244](../research/results/rtm-autoresearch-4244-pulse.json)에서는 같은 모델 판독의 남은 두 출력 차이를 확인 직후에만 반영했다. 이 조절을 껐을 때보다 좋은 조건은 3/12였고, 이전 내부 R4164보다 좋은 조건은 4/12였다. 첫 확인보다 손해를 본 보호 구간은 12개에서 14개로 늘었다. 96개 비교의 동시 하한에서 양수인 경우가 없어 채택하지 않았다.
 
+## 과거와 반대로 예측이 움직일 때 어느 판단을 믿어야 할까
+
+[고정 갱신에서 필요할 때만 물러난 R4264](../research/results/rtm-autoresearch-4264-retreat.json)는 같은 입력의 직접 계산에 12개 개발 조건 중 10개에서 앞섰다. 관계 쓰기를 끄면 고정 갱신으로 돌아간다. 이를 이긴 조건은 6개였고 전체 평균에서 미세하게 뒤졌다. 신호가 음수인 경우가 많아도 실제로 바뀐 예측의 크기는 작았다.
+
+[현재 예측 차이가 과거 누적 차이와 반대일 때를 검사한 R4276](../research/results/rtm-autoresearch-4276-reversal-trace.json)에서 첫 확인 쪽으로 더 물러나면 내부 방식의 평균 오차가 12개 조건 모두에서 커졌다. 반대로 고정 갱신을 더 반영하면 12개 모두에서 줄었다. 기존 자료에 대한 비교이며 96개 양측 동시 신뢰구간 모두 0을 포함했다. 이 차이만으로 충돌 시점을 알아보는 능력이 생겼다고 판단할 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2479,6 +2485,10 @@ check_result online_budget_clock_score 4136-clock-score
 python research/evaluations/rtm_carry_online_budget_pulse.py --check
 python research/evaluations/rtm_carry_online_budget_pulse_score.py --check
 check_result online_budget_pulse_score 4244-pulse
+python research/evaluations/rtm_carry_online_budget_retreat.py --check
+check_result online_budget_retreat_score 4264-retreat
+python research/evaluations/rtm_carry_online_budget_reversal_trace.py --check
+check_result online_budget_reversal_trace 4276-reversal-trace
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
