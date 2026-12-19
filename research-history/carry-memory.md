@@ -2704,6 +2704,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [첫 판단이 바뀐 경우를 분리한 결과](experience-trust-followup.md#r5483-첫-판단과-정정이-함께-뒤집힌-경우)와 [직접 계산 후 내부 기억 기여 시험](experience-trust-followup.md#r5484-직접-계산이-설명하고-남은-오차에-내부-기억이-도움이-될까)을 기록했다.
 
+## 직접 계산의 오차에 내부 판독을 더하면 도움이 될까
+
+[세 계수로 결합한 결과](experience-trust-followup.md#r5484-직접-계산과-내부-판독의-결합-결과)와 [확률 절단을 포함한 상한 계산](experience-trust-followup.md#r5485-세-계수로-가능한-평균-이득의-수치-상한-등록)을 기록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3872,6 +3876,8 @@ python -m unittest test_confirmation_temporal
 python research/evaluations/rtm_carry_online_budget_confirmation_temporal.py "$RTM_PATHS"
 python -m unittest test_confirmation_side
 python research/evaluations/rtm_carry_online_budget_confirmation_side.py "$RTM_PATHS"
+python -m unittest test_confirmation_increment
+python research/evaluations/rtm_carry_online_budget_confirmation_increment.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
