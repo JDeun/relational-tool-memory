@@ -1838,6 +1838,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [공개 자료의 고정 비율 검산 R4961](../research/results/rtm-autoresearch-4961-guard-directions.json)에서 넷째 일정의 두 고장 구간은 서로 다른 처리가 필요했다. 기존 열 예측 중 첫 확인 이외의 예측에 조금이라도 비중을 두는 모든 고정 조합에서 둘 중 적어도 하나는 손해였다. 환경을 미리 알고 각각 다른 비율을 허용하면 두 환경 모두 보호 구간을 동시에 개선하는 조합이 있었다. 이 결과는 공개한 이력과 지정한 예측에 한정된다. [계산 근거](experience-trust-followup.md#r4961-넷째-일정의-두-고장-구간이-요구하는-비율이-다르다)
 
+## 고장 쪽으로 기우는 증거가 들어오면 무시해야 할까
+
+[R4962의 개발 분석](../research/results/rtm-autoresearch-4962-fault-gate.json)에서 추가 확인이 규칙 변경보다 고장 가설을 더 지지할 때 첫 판단으로 돌아가면 넷째 일정에서 짧은 고장에 따른 손해가 사라졌다. 같은 세 후보 모두 통상 고장에서는 손해가 커졌다. [두 구간 비교와 주의점](experience-trust-followup.md#r4962-고장-근거가-강해지면-일단-무시한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2744,6 +2748,7 @@ check_result online_budget_rollback_window 4939-rollback-window
 check_result online_budget_correction_archive 4940-archive-comparisons
 check_result online_budget_correction_stack 4960-mixture-score
 check_result online_budget_guard_directions 4961-guard-directions
+check_result online_budget_fault_gate 4962-fault-gate
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
