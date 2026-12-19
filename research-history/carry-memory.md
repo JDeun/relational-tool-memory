@@ -1908,6 +1908,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [네 번에 걸쳐 일부 이력을 제외한 R5017](../research/results/rtm-autoresearch-5017-paired-guards.json)에서 Gemma R4388 평균 복제는 같은 방식으로 학습한 직접 계산보다 여덟 조건 모두 예측 오차가 작았다. 그러나 기존 고정 갱신을 확실히 앞선 조건은 두 개였고, 한 번 확인한 경우에 비해 40개 구간 중 14개에서 오차가 커졌다. 이 비교는 기존 표본에서 계산한 이득 범위에 근거한다. [평가 방법과 한계](experience-trust-followup.md#r5017-두-자료에서-한-묶음씩-뺀-결과)
 
+## 내부 신호를 상수로 바꿔도 같은 이득이 남을까
+
+[기존 요청을 정책별로 다시 계산한 R5018](../research/results/rtm-autoresearch-5018-paired-replay.json)에서 Gemma 평균 복제는 직접 계산과 관계를 끈 대조를 여덟 전체 조건 모두에서 앞섰다. 그러나 개별 이력의 내부 판독을 훈련 자료에서 구한 상수로 대체했을 때보다 나은 곳은 네 곳이었다. 여덟 조건 평균으로 상수 대비 Brier 오차가 약 1.18×10⁻¹¹ 줄었다. [이력별 조절의 효과](experience-trust-followup.md#r5018-같은-요청에서-내부-신호를-상수로-대체한-결과)
+
+## 같은 정정 방식에서 비율만 바꿔 고정 갱신을 앞설 수 있을까
+
+[성능 상한을 계산한 R5019](../research/results/rtm-autoresearch-5019-fixed-ceiling.json)에서는 첫 확인보다 40개 보호 구간 어느 곳도 나빠지지 않아야 한다는 조건을 유지했다. 각 분기에서 Qwen, Gemma와 직접 계산 등 모든 신호를 자유롭게 섞고 일정에 따라 계수를 따로 골라도 여덟 조건 중 여섯 곳은 기존 고정 갱신 F의 이득에 도달할 수 없었다. 이 제한은 두 가지 갱신량을 현재 함수로 섞는 경우에 해당한다. [계산과 적용 범위](experience-trust-followup.md#r5019-비율을-바꾸는-것만으로는-넘지-못하는-상한)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2844,6 +2852,8 @@ check_result online_budget_shared_conflict 5005-shared-conflict
 check_result online_budget_agreement_game 5014-sign-bound
 check_result online_budget_agreement_transfer 5015-agreement-transfer
 check_result online_budget_paired_guards 5017-paired-guards
+check_result online_budget_paired_replay 5018-paired-replay
+check_result online_budget_fixed_ceiling 5019-fixed-ceiling
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
