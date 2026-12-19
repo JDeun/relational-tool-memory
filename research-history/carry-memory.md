@@ -1854,6 +1854,12 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [평가할 반복을 빼고 학습한 R4973](../research/results/rtm-autoresearch-4973-clock-score.json)에서 세 후보 모두 내부 신호가 관계 쓰기 제거보다 네 조건 평균 이득이 컸다. 그러나 전달이 잘못됐는지만 보고 정정 비율을 정했을 때가 더 좋았다. 세 내부 후보 모두 짧은 변화에서 보호 구간 열 곳 전부 손해를 봤다. [방법별 결과](experience-trust-followup.md#r4973-어떤-신호로-정정-기간을-선택해야-할까)
 
+## 새 이력에서 전달 오류가 확인된 경험만 반영하면 더 정확할까
+
+[주 시험 R4920](../research/results/rtm-autoresearch-4920-odds-trial.json)에서 새 요청 65,536건의 평균 Brier 오차는 첫 확인만 쓴 경우 0.16933261에서 Gemma 4 E2B의 내부 RTM을 쓴 경우 0.16930475로 줄었다. 같은 확인 결과에 같은 신뢰도 조절을 적용한 고정 갱신은 0.16930420, 관계 쓰기를 끈 대조는 0.16930358이었다. 작은 차이에서 내부 기억의 우위를 확인할 수 없었다.
+
+[같은 표본의 보조 시험 R4955](../research/results/rtm-autoresearch-4955-correction-trial.json)에서 전달 오류가 드러난 경우에만 정정을 반영하자 세 후보 모두 네 조건에서 주 시험보다 예측 오차가 커졌다. 전달이 정확했다는 확인에도 예측에 유용한 정보가 있었다. 두 시험 모두 세 후보 각각 첫 확인보다 손해인 보호 구간이 20개 중 8개였다. [조건별 판정](../research/results/rtm-autoresearch-4955-joint-check.json) · [절대 오차](../research/results/rtm-autoresearch-4955-absolute-brier.json) · [등록과 결과 비교](experience-trust-followup.md#r4920과-r4955-새-이력에서-검증한-경험의-신뢰도)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2766,6 +2772,10 @@ check_result online_budget_duration_checks 4968-duration-checks
 check_result online_budget_duration_score 4968-duration-score
 check_result online_budget_duration_repeats 4968-duration-repeats
 check_result online_budget_clock_head_score 4973-clock-score
+check_result online_budget_odds_trial 4920-odds-trial
+check_result online_budget_correction_only 4955-correction-trial
+check_result online_budget_joint_results 4955-joint-check
+check_result online_budget_absolute_brier 4955-absolute-brier
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
