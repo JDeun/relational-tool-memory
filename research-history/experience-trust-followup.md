@@ -18374,3 +18374,33 @@ python research/evaluations/rtm_carry_online_budget_frozen_inputs.py --folder "$
 ```
 
 실제 수집은 두 번째와 세 번째 명령에 각각 `--wait 3600`을 추가하고 선행 자료가 준비된 집합부터 처리했다. 이 세 명령은 최종 대상의 정답 실행을 포함하지 않는다.
+
+### R4097·4101 첫 반복의 관측과 사전 예측 입력
+
+[새 이력 256개](../research/results/rtm-autoresearch-4097-observations.json.gz) · [입력](../research/results/rtm-autoresearch-4101-replication-inputs.npz) · [등록](https://github.com/JDeun/relational-tool-memory/commit/f50a5c87)
+
+첫 8개 집합의 요청 식별자 16,384개는 서로 다르고 이전 553,216개와 겹치지 않았다. 관측 파일의 SHA-256은 `803f8b7fe580408fc4ef147ac82ac4f94a41d8fe92611c14baa0391cf69ba3da`이고, 전달 경로 시드 410101의 입력 파일은 `49a5b6026ce6f9af7f247cca28eb278237c4dd9d120e3993942232112b3963d0`이다. 이 단계는 최종 대상의 정답을 수집하거나 점수를 계산하지 않는다.
+
+### R4105–4114 정답을 제외한 두 Qwen 판독과 Gemma 전달 준비
+
+[표준화 값 및 가중치 해시](../research/results/rtm-autoresearch-4105-normalization.npz) · [두 계열의 예측 코드](../research/evaluations/rtm_carry_online_budget_frozen_predict.py) · [전달 입력 생성 및 검산](../research/evaluations/rtm_carry_online_budget_frozen_export.py) · [GB10 판독](../research/evaluations/rtm_carry_online_budget_centered_port.py)
+
+두 계열의 표준화 좌표를 훈련의 32,742행에서 복원했다. R3456의 고유 입력 2,379개를 각 위치에 대입하여 양쪽 쓰기를 검산했다. Gemma 입력 검산 첫 시도는 표준화 뒤의 정렬이 과거 저장 순서와 같다고 가정해 실패했다. 중복 제거 때 얻은 실제 위치 인덱스로 복원하도록 고쳤다. R3960의 입력 6,971개를 순방향과 역방향으로 이어 붙여 복원한 입력과 두 방향 판독값은 원본과 완전히 일치했다. Gemma E2B의 검산 오차는 9.98×10⁻¹³ 미만이었다.
+
+```sh
+p=research/evaluations/rtm_carry_online_budget
+python ${p}_frozen_predict.py
+python ${p}_frozen_export.py --check
+for i in 0 1 2 3
+do
+  python ${p}_frozen_predict.py --model "$MODEL" --panel "$i"
+done
+python ${p}_frozen_export.py
+```
+
+새 출력 파일이 없는 환경에서 실행한다. GB10에 전달하는 R4113 입력은 네 반복의 중복을 제거한 두 쓰기, R3944의 다섯 내부 가중치와 출처 해시로 제한한다. 전체 입력의 SHA-256과 행 수를 확인한 뒤 아래처럼 판독한다. 이전과 같이 인터넷 연결을 끈 CPU 컨테이너에 코어 4개와 메모리 7 GiB를 할당한다. 검산은 판독 파일을 로컬로 복사한 뒤 진행한다.
+
+```sh
+python ${p}_centered_port.py --frozen-gemma "$CHECKPOINT" "$INPUT" "$OUTPUT/rtm-autoresearch-4114-frozen-gemma.npz" "$SHA256" "$ROWS"
+python ${p}_frozen_export.py --verify "$OUTPUT/rtm-autoresearch-4114-frozen-gemma.npz"
+```

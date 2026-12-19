@@ -18,12 +18,13 @@ FILES = {
 }
 
 
-def run(path, name, source, dest, lock):
+def run(path, name, source, dest, lock, rows=6971):
     assert name in FILES and not dest.exists() and reader.model.sha(source) == lock
     with np.load(source) as f:
         assert set(f.files) == {"x", "w", "weights"}
         x, w, locks = f["x"], f["w"], f["weights"]
-        assert x.shape == (6971, 2, 8) and w.shape == (5, 2, 8, 8)
+        assert 0 < rows <= 4 * 2 * 256 * 9 * 2
+        assert x.shape == (rows, 2, 8) and w.shape == (5, 2, 8, 8)
         assert np.isfinite(x).all() and np.isfinite(w).all()
     start = perf_counter()
     assert os.environ["HF_DEACTIVATE_ASYNC_LOAD"] == "1"
@@ -72,6 +73,9 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--probe"]:
         mapping.test()
         print("reader ready", torch.__version__)
+    elif sys.argv[1:2] == ["--frozen-gemma"]:
+        _, path, source, dest, lock, rows = sys.argv[1:]
+        run(Path(path), "gemma-e2b", Path(source), Path(dest), lock, int(rows))
     else:
         path, name, source, dest, lock = sys.argv[1:]
         run(Path(path), name, Path(source), Path(dest), lock)
