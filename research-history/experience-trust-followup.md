@@ -19577,3 +19577,9 @@ p=research/evaluations/rtm_carry_online_budget_short
 python "${p}_panel.py" --folder "$work"
 python "${p}_inputs.py" --folder "$work"
 ```
+
+### R4519·R4523 세 번째 반복의 Qwen 판독 검증
+
+[교차 예측](../research/results/rtm-autoresearch-4519-short-cross.npz) · [판독](../research/results/rtm-autoresearch-4523-short-scores.npz) · [실행 시간](../research/results/rtm-autoresearch-4523-short-scores.json)
+
+훈련과 메모리 경합을 피하기 위해 약 197초 대기한 뒤 같은 프로세스에서 계산을 재개했다. 2,312개 입력의 판독 검산 오차는 1.01×10⁻¹¹ 미만이었고 일반 문장 여섯 개의 로짓이 같았다. 배정 확률의 독립 검산 오차는 2.23×10⁻¹⁶ 미만이었다. 같은 여섯째 기록까지 관측한 2,271쌍의 배정 기준은 같았다. 처음 판독할 때 동일한 관측을 받은 1,933쌍과 후속 판독 때의 729쌍 사이의 판독 차이는 3.93×10⁻¹² 미만이었다. 후속 판독이 가능한 이력은 이번 반복에서 95개, 세 반복 합계 768개 중 288개였다. 아직 정답을 사용하지 않았다.
