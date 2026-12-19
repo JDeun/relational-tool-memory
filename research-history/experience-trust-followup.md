@@ -24355,3 +24355,33 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python -m unittest test_proposal_rate
 python research/evaluations/rtm_carry_online_budget_proposal_rate.py | cmp - research/results/rtm-autoresearch-5281-proposal-rate.json
 ```
+
+### R5280 도구 예측 오차에서 반영률을 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/aa9fde05) · [반영률 계산](../research/runtime/rtm_paired_trust.py) · [과거 학습과 적용](../research/evaluations/rtm_carry_online_budget_paired_trust.py) · [시험](../tests/test_paired_trust.py) · [계수와 원본](../research/results/rtm-autoresearch-5280-paired-trust.json)
+
+R5124에서 학습하고 R5264의 공개된 이력에 적용했다. 과거의 배정 확률을 사용해 정정했을 때와 하지 않았을 때의 오차를 비교했다. 약화 F가 제안하는 정정의 0~100%를 반영한다. 같은 반영률 계산을 세 원인 순서에서 얻은 내부 신호와 직접 계산 신호에 똑같이 적용했다. 아래 수치는 네 조건을 평균한 Brier 이득에 10⁶을 곱한 값이다. 대괄호는 70개 추정치에 대한 양측 동시 95% 구간이다.
+
+|내부 후보|첫 확인 대비|같은 가중치 관계 제거 대비|직접 계산 대비|공통 입력 재학습 대비|약화 F 대비|순환 대비|
+|---|---:|---:|---:|---:|---:|---:|
+|R4388|+22.411|−1.755|−1.248 [−3.498, +1.003]|+0.597|−9.745|−2.862|
+|R4476|+22.907|−0.829|−1.353 [−3.851, +1.145]|+1.093|−9.249|−0.258|
+
+|이동 환경에서 첫 확인 대비 이득|고장 alarm|고장 fourth|복구 후 alarm|복구 후 fourth|전체 보호 구간 손해|
+|---|---:|---:|---:|---:|---:|
+|약화 F|−98.089|−95.512|−2.657|−4.075|4/20|
+|R4388 내부|−4.477|−2.399|+6.234|+5.416|2/20|
+|R4476 내부|+6.210|+8.018|+1.450|+0.314|0/20|
+|R4476 같은 가중치 관계 제거|+2.210|+4.198|+4.263|+2.719|0/20|
+|R4476 직접|+9.675|+11.627|+3.041|+2.019|0/20|
+
+두 내부 후보 모두 해당 고장 구간에서 약화 F의 손해를 줄였다. 약화 F에 이동 환경의 두 전체 조건에서 앞섰으나 통상 환경의 두 조건에서 뒤졌다. R4476이 손해를 보인 보호 구간 수는 R5264의 5개에서 0개로 줄었다. 이 차이는 같은 시험 자료를 본 뒤 설계를 바꾸고 R5124로 추가 학습해 얻은 탐색 결과다. 두 내부 후보 모두 네 조건에서 직접 계산과 같은 가중치 관계 제거에 뒤졌고 양의 동시 하한은 0/28이었다. 채택하지 않는다.
+
+정규화한 최소제곱 풀이로 계수를 대조했다. 향후 관측과 판독을 바꾸는 단위 시험에서 앞선 신호가 유지됐다. R5264의 세 고정 대조와 24개 구간의 점수를 비교했다. 두 번의 출력이 바이트 단위로 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_paired_trust
+python research/evaluations/rtm_carry_online_budget_paired_trust.py | cmp - research/results/rtm-autoresearch-5280-paired-trust.json
+```

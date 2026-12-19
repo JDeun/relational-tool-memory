@@ -2232,6 +2232,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5281 결과](experience-trust-followup.md#r5281-수정-제안-빈도로-다음-행동을-고른-결과)에서 오류율이 내려간 직후 두 내부 후보 모두 정상 연결을 과하게 수정했다. 마지막 두 묶음에는 순이득이 양수로 바뀌었다. 고정 기준과 직접 계산을 모두 이기는 일정은 없었다.
 
+## 도구 오차로 정정 반영률을 학습하면 고장에 강해질까
+
+[R5280의 과거 정정 이득 학습](experience-trust-followup.md#r5280-도구-예측-오차에서-반영률을-학습한-결과)에서 Qwen R4476은 첫 확인보다 손해가 난 보호 구간이 없었다. 같은 가중치에서 관계를 끈 대조와 직접 계산도 손해가 없었고 네 조건에서 오차가 더 작았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3264,6 +3268,7 @@ check_result online_budget_variance_trial 5264-variance-trial
 check_result online_budget_binding_margin 5279-binding-margin
 check_result online_budget_variance_increment 5265-variance-increment
 check_result online_budget_proposal_rate 5281-proposal-rate
+check_result online_budget_paired_trust 5280-paired-trust
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
