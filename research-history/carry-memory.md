@@ -2544,6 +2544,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [과거 학습 자료의 확인 대상](experience-trust-followup.md#r53695372-과거-이력에서-두-기간-가정에-따라-확인할-기록을-고른-결과)은 두 가설이 갈리는 쪽을 우선하면 통상 환경에서 약 30%, 이동 환경에서 약 31% 달라졌다.
 
+## 확인 대상에 맞춰 다시 학습한 효과
+
+[같은 예측과 정답으로 신뢰도를 다시 학습](experience-trust-followup.md#r5373-확인-대상에-맞춰-학습한-신뢰도-표)했다. 내부 보정의 24칸 중 6칸에서 신뢰도가 0.01 넘게 변했고 새 배정에서 네 방식의 가중 학습 오차가 모두 커졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3664,6 +3668,7 @@ python research/evaluations/rtm_carry_online_budget_stream_training.py 5369 5370
 for run in 5369 5370 5371 5372; do
   cmp "$work/rtm-autoresearch-$run-stream-training.npz" "research/results/rtm-autoresearch-$run-stream-training.npz"
 done
+check_result online_budget_stream_refit 5373-stream-refit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
