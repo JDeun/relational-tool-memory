@@ -1944,6 +1944,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [손해가 큰 구간에 비중을 둔 R5052](../research/results/rtm-autoresearch-5052-gate-worst.json)는 세 후보의 최악 구간에서 첫 확인보다 늘어난 오차를 46~48% 줄였다. 평균 이득은 13~14% 작아졌다. [시점별 분해 R5053](../research/results/rtm-autoresearch-5053-gate-phase.json)에서는 여섯 조합 모두 손해가 가장 큰 구간에서 새 관측이 오기 전에 손해를 보고 재판독 후 일부 만회했다. [시점별 정정을 고른 R5054](../research/results/rtm-autoresearch-5054-gate-switch.json)에서 손해인 구간은 12~14개로 줄었지만 고정 행동만 고른 대조는 10개였다. [훈련과 결과](experience-trust-followup.md#r5052-가장-큰-손해에-비중을-둔-결과)
 
+## 한 번 더 관측할 때까지 기다리면 손해가 줄어들까
+
+[대기 규칙을 고정한 R5055](../research/results/rtm-autoresearch-5055-gate-wait.json)에서 새 관측이 올 때까지 첫 판단을 유지한 R5052 세 후보 모두 40개 구간 중 손해인 곳이 17개에서 10개로 줄었다. 같은 시간까지 기다린 약화 F도 10개였다. 내부 후보는 약화 F보다 최악의 손해가 작았지만 평균 오차에서 앞선 전체 조건은 여덟 중 한 곳도 없었다. [방법과 비교표](experience-trust-followup.md#r5055-관측-또는-재판독까지-기다린-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2893,6 +2897,7 @@ check_result online_budget_gate_replay 5050-gate-replay
 check_result online_budget_gate_worst 5052-gate-worst
 check_result online_budget_gate_phase 5053-gate-phase
 check_result online_budget_gate_switch 5054-gate-switch
+check_result online_budget_gate_wait 5055-gate-wait
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
