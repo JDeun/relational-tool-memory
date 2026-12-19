@@ -2604,6 +2604,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [답을 확인한 뒤의 단기 가정 확률](experience-trust-followup.md#r5387-선택된-답에-따른-사전-확률의-변화)은 일반 관측과 첫 확인을 모두 썼을 때보다 초기값 근처에 머물렀다.
 
+## 이전에 확인한 답의 예측 가치
+
+[과거 확인 답을 누적한 결과](experience-trust-followup.md#r5388-확인한-답을-누적해-도구-성공을-예측한-결과)는 매번 초기화할 때와 거의 같았다. 고장 양상이 바뀌면 초기화가 8조건 모두에서 앞섰다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3740,6 +3744,7 @@ check_result online_budget_stream_interval_score 5385-stream-interval-score
 check_result online_budget_stream_feedback 5386-stream-feedback
 python research/evaluations/rtm_carry_online_budget_stream_feedback_paths.py --output "$work/check.npz"
 cmp "$work/check.npz" research/results/rtm-autoresearch-5387-stream-feedback-paths.npz
+check_result online_budget_stream_feedback_score 5388-stream-feedback-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
