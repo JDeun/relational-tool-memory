@@ -1960,6 +1960,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5126에서 요청을 다시 계산한 결과](../research/results/rtm-autoresearch-5126-gate-local.json) 세 내부 후보는 두 규칙을 가장 유리하게 섞은 경우보다 각각 5~6개 구간에서 앞섰다. 그중 다른 학습 대조 열 개도 모두 이긴 구간은 없었다. [구간별 비교](experience-trust-followup.md#r5126-고정-비율이-놓친-구간을-분리한-결과)
 
+## 다음 관측 뒤에 두 규칙의 비율만 학습하면 충분할까
+
+[두 정정 사이의 비율을 학습한 R5127](../research/results/rtm-autoresearch-5127-gate-mix.json) 세 후보 모두 앞선 내부 방식보다 평균 오차가 줄었지만 반반 섞은 규칙에는 뒤졌다. [훈련 결과](experience-trust-followup.md#r5127-두-정정의-비율만-학습한-결과)
+
+## 정답을 보고 정정 비중을 정해도 손해가 남을까
+
+[두 행동만 허용한 상한 R5128](../research/results/rtm-autoresearch-5128-gate-oracle.json)에서 R4920의 짧은 고장과 통상 변화 후 복귀 두 일정씩에 손해가 남았다. 첫 확인을 유지하는 선택지도 주면 이론상 피할 수 있었다. 정답과 평가 구간을 아는 선택자가 계산한 상한이다. [상한과 필요한 유지 횟수](experience-trust-followup.md#r5128-두-행동을-강제할-때-생기는-손해)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2913,6 +2921,8 @@ check_result online_budget_gate_wait 5055-gate-wait
 check_result online_budget_gate_conditional 5056-gate-conditional
 check_result online_budget_gate_envelope 5125-gate-envelope
 check_result online_budget_gate_local 5126-gate-local
+check_result online_budget_gate_mix 5127-gate-mix
+check_result online_budget_gate_oracle 5128-gate-oracle
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
