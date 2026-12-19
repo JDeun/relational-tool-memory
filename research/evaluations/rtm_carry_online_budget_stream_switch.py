@@ -78,6 +78,8 @@ def predict(gates, obs, raw, pred, select):
 
 
 class Study(gate.Study):
+    projection = None
+
     def __init__(self, *args):
         super().__init__(*args)
         self.population = {}
@@ -143,6 +145,8 @@ class Study(gate.Study):
             reduce = np.vstack([np.eye(4)[idx[0] // 32].T, window])
             for u, rate in enumerate(base.RATES):
                 mass = prior.mass(p[1], m[1], rate)[idx].T
+                if self.projection is not None:
+                    self.projection(key, u, j, valid, mass, w, window)
                 mean = np.einsum("rn,rmn->mn", mass, g)
                 weighted = self.weight(mean, w, enabled)
                 agg = reduce @ weighted.T / 5
