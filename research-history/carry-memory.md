@@ -2020,6 +2020,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 좌표의 강도를 세 단계로 나눈 검사](../research/results/rtm-autoresearch-5155-gate-ternary.json)에서 R4920의 내부와 직접, 독립 행렬에는 이론상 해가 있었고 관계를 끈 경우에는 없었다. [실제 학습](../research/results/rtm-autoresearch-5156-gate-ternaryfit.json)에서는 Gemma R4388과 Qwen R4476이 12개 중 여덟 조건에서 이전 구조보다 좋아졌다. 약화 F의 평균 이득을 앞선 후보는 없었다. [경계와 비교 결과](experience-trust-followup.md#r5155와-r5156-약한-두-좌표를-구분해-학습한-결과)
 
+## 세 환경에서 같은 기억 사용 규칙이 통할까
+
+[공통 경계와 행동 분포를 적용한 검사](../research/results/rtm-autoresearch-5157-gate-pooled.json)에서 내부 세 후보는 각각 한 시험씩 보면 정답을 아는 경우에 해가 있었다. 세 시험의 72개 기준을 한꺼번에 만족하는 공통 규칙은 없었다. 일부 외부 계산에서는 공통 규칙이 존재했다. 이 결론은 현재 판독 값과 구간을 고정한 경우에만 적용된다. [검산과 판정 범위](experience-trust-followup.md#r5157-세-시험에-같은-기억-사용-규칙을-적용한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2996,6 +3000,7 @@ check_result online_budget_gate_extended 5153-gate-extended
 check_result online_budget_gate_jointsign 5154-gate-jointsign
 check_result online_budget_gate_ternary 5155-gate-ternary
 check_result online_budget_gate_ternaryfit 5156-gate-ternaryfit
+check_result online_budget_gate_pooled 5157-gate-pooled
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

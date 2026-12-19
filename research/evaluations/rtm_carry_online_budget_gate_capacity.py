@@ -39,7 +39,7 @@ def tangent(b, c, target, x):
         np.max(abs((v * slope).sum((1, 2)) + intercept - margin(b, c, target, x)))
         < 1e-9
     )
-    return slope.reshape(24, -1), intercept
+    return slope.reshape(len(target), -1), intercept
 
 
 def sparse(x):
@@ -53,7 +53,7 @@ def verify(b, c, target, proof, correction):
     weight = np.longdouble(0)
     for rec in proof:
         idx, w = rec["row"], np.longdouble(rec["weight"])
-        assert 0 <= idx < 24 and w > 0
+        assert 0 <= idx < len(target) and w > 0
         x = np.zeros_like(gain)
         for i, value in rec["point"]:
             x.flat[i] = value
@@ -90,10 +90,10 @@ def solve(b, c, target, *, iterations=64):
         for i in ix:
             cuts.append((int(i), x, slope[i], base[i]))
 
-    add(np.zeros(n), range(24))
+    add(np.zeros(n), range(len(target)))
     start = np.zeros(n)
     start[4::5] = 1.0
-    add(start, range(24))
+    add(start, range(len(target)))
     best = -np.inf
     lower_x = None
     upper = np.inf
