@@ -27855,3 +27855,52 @@ R5432~5435는 관측 확인, R5436~5439는 시드 543601~543604의 입력 생성
 주 후보의 채택은 주 비교 400개 하한이 모두 양수이고, 두 모델 모두 첫 확인 대비 보호 구간 손해가 0/40이며, 두 모델 각각 평균 이득이 R5363 기준 39.24562571581676을 초과하는 경우에 한한다. 오차 감소는 첫 확인 대비 Brier 감소량의 10⁶배다. 보호 구간의 수치 허용치는 10⁻¹²이다. 사전 예상은 두 모델 모두 세 입력이 D보다 R5385에서 평균 이득이 크지만 주 후보는 R5374의 직접 보정 2 혼합에 평균으로 뒤지고 채택 기준에 미달한다는 것이다. 두 모델의 가설 차이가 작아도 답을 반영한 전체 평균이 무시한 경우보다 좋을 것으로 예상한다.
 
 새 정답의 요청 전까지 예측, 분기, 배정, 채점 코드와 해시를 연구 브랜치에 게시하고 원격 일치를 확인한다. 그 후에만 서명된 정답을 수집한다. 관측 수집이나 입력 검산 실패는 따로 기록하고 정답을 보고 표·문턱·비교군을 조정하지 않는다.
+### R5400–5462 관측 수집과 모델별 판독 절차
+
+[기준과 예측을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/7d2c36b2) · [수집](../research/evaluations/rtm_carry_online_budget_confirmation_domains.py) · [검증](../research/evaluations/rtm_carry_online_budget_confirmation_panel.py) · [입력](../research/evaluations/rtm_carry_online_budget_confirmation_inputs.py) · [Qwen](../research/evaluations/rtm_carry_online_budget_confirmation_predict.py) · [Gemma](../research/evaluations/rtm_carry_online_budget_confirmation_export.py) · [순서별 판독](../research/evaluations/rtm_carry_online_budget_confirmation_binding.py)
+
+관측과 검사 응답만 수집하는 첫 단계다. 확인 이후의 실제 도구 성공값은 요청하지 않는다. 기존 880,896개 식별자와의 중복 검사는 R5264까지의 네 패널을 이전 목록에 합쳐 진행한다. 이 단계에서는 성능을 판단하지 않는다.
+
+|기록|준비하거나 검산하는 항목|
+|---|---|
+|R5400–5431|도구 계열별 환경, 규칙 변화와 전달 오류가 적용된 별도 관측|
+|R5432–5435|첫 확인과 대상 외 검사 응답, 이전 요청과의 중복|
+|R5436–5439|첫 관측과 경로 입력 및 시드|
+|R5440–5447|교차 예측, Qwen 판독, 일반 입력 여섯 건의 일치, 경과 시간|
+|R5448–5449|기본 순서의 중복을 제거한 판독 입력과 Gemma 이전 결과|
+|R5450–5457|[확인 답의 두 경로](../research/evaluations/rtm_carry_online_budget_confirmation_value.py)와 [기간 가정별 예측](../research/evaluations/rtm_carry_online_budget_confirmation_duration.py)|
+|R5458–5462|세 가지 원인 순서에 대한 Qwen 판독, R4388·R4476 각각의 Gemma 입력과 출력|
+
+[입력 시험](../tests/test_confirmation_inputs.py)과 [기존 입력을 쓴 Gemma 검증 시험](../tests/test_confirmation_binding.py) 5개가 통과했다. 처음에는 시험 코드가 고정된 설정 객체의 필드를 바꾸려 해서 중단됐다. 시험에서만 임시 설정 객체를 전달해 다시 확인했다. 과거에 봉인한 입력에서 두 Gemma 판독의 입력·가중치와 관계 제거·쌍선형 검산을 재실행했다. GB10의 기존 PyTorch 환경에서 CUDA 텐서 연산을 확인했다. 새 시험의 모델 실행 결과는 별도로 기록한다.
+
+다음은 새 작업 폴더와 이 시험의 출력 파일이 아직 없는 저장소에서 실행하는 순서다. 모델 경로는 각각 동결 가중치가 있는 폴더다. 로컬 HTTP 서버와 MCP 표준 입출력을 사용한다. Gemma 판독은 GB10에서 같은 코드와 고정한 입력으로 실행한다. 마지막 검증은 결과 파일을 연구 폴더로 모은 뒤 실행한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_confirmation
+out=research/results/rtm-autoresearch
+work=$(mktemp -d)
+python -m unittest test_confirmation_inputs test_confirmation_binding
+python "${p}_domains.py" --folder "$work"
+python "${p}_panel.py" --folder "$work"
+python "${p}_inputs.py" --folder "$work"
+for i in 0 1 2 3
+do
+  OMP_NUM_THREADS=4 python "${p}_predict.py" --panel "$i" --model "$QWEN"
+  python "${p}_value.py" "$i"
+  python "${p}_duration.py" "$i"
+done
+python "${p}_export.py"
+OMP_NUM_THREADS=4 python "${p}_binding.py" --model "$QWEN"
+python "${p}_binding.py" --export
+for n in 5448 5459 5461
+do
+  input="$out-$n-confirmation-input.npz"
+  hash=$(python -c 'import sys,hashlib,pathlib; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' "$input")
+  rows=$(python -c 'import sys,numpy as np; print(len(np.load(sys.argv[1])["x"]))' "$input")
+  OMP_NUM_THREADS=4 python research/evaluations/rtm_carry_online_budget_centered_port.py --frozen-gemma "$GEMMA" "$input" "$out-$((n+1))-confirmation-gemma.npz" "$hash" "$rows"
+done
+python "${p}_export.py" --verify "$out-5449-confirmation-gemma.npz"
+python "${p}_binding.py" --verify research/results
+```
