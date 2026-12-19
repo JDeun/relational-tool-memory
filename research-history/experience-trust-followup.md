@@ -19032,3 +19032,41 @@ R4352의 훈련 자료에서 공통 반영률 10,201쌍 중 (1,1)이 선택됐�
 저장된 Aa, Ba, Ab, Bb와 경로 배정 확률을 정확한 이진 유리수로 읽는다. u와 v에 대한 손실은 다른 변수를 고정하면 각각 볼록인 이차식이다. u = 1에서 u 방향 편미분의 v에 대한 최댓값과 v = 1에서 v 방향 편미분의 u에 대한 최댓값을 끝점과 내부 꼭짓점에서 구한다. 둘 다 음수이면 [0,1]²에서 두 축을 각각 늘릴 때마다 손실이 줄므로 (1,1)이 유일한 최솟값이다. 이 충분조건이 실패하면 각 축을 따라 더 좋은 점을 찾거나, 이변수 이차 베른슈타인 계수로 (1,1) 대비 손실 차이의 부호를 검산한다. 필요하면 양 축 중점을 기준으로 최대 12회 세분화하고 한 사례에 최대 4096개 사각형에서 멈춘다. 정확한 반례도 비음수 증명도 없으면 미판정이다. 실제 값이 달라지는 경로가 없는 경우도 따로 표시한다.
 
 훈련 전체에서 (1,1)이 연속 범위의 최적일 것으로 예상한다. 하나씩 뺀 다섯 경우에서 같은 결론이 모두 성립해야 특정 훈련 시험 한 개에 의존하지 않는다고 본다. 개발 보호 구간에는 (1,1)이 최적이 아닌 반례가 적어도 하나 있을 것으로 예상한다. 이 검사는 정해진 자료에서 공통인 두 값에 한정된다. 입력에 따라 다른 비율을 내는 RTM의 한계로 확대하지 않는다.
+
+### R4328 충돌할 때 추가 확인의 반영률을 높이도록 훈련한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/497cbc4d) · [학습](../research/evaluations/rtm_carry_online_budget_trace_release.py) · [채점](../research/evaluations/rtm_carry_online_budget_trace_release_score.py) · [원본](../research/results/rtm-autoresearch-4328-trace-release.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4309-release.npz) · [처리 시간](../research/results/rtm-autoresearch-4309-release.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4310-release.npz) · [처리 시간](../research/results/rtm-autoresearch-4310-release.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4311-release.npz) · [처리 시간](../research/results/rtm-autoresearch-4311-release.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4312-release.npz) · [처리 시간](../research/results/rtm-autoresearch-4312-release.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4313-release.npz) · [처리 시간](../research/results/rtm-autoresearch-4313-release.json)
+
+처음 확인과 고정 갱신 F의 예측 차이가 이전과 반대로 움직이면 H가 커지고, 반영률 H + (1 − H)r이 1에 가까워진다. 이때의 상한은 F다. 아래 값은 첫 확인 대비 Brier 감소량의 10⁶배로, 시험별 네 조건을 똑같이 가중했다.
+
+| 개발 시험 | 내부 | H 제거 | 직접 | 관계 제거 F | 학습 후에만 적용 R4276 | R4164 |
+|---|---:|---:|---:|---:|---:|---:|
+| R3086 | 44.4892 | 44.3894 | 44.4513 | 44.6121 | 44.8125 | 45.3644 |
+| R3246 | 33.6415 | 32.9797 | 32.5898 | 33.9697 | 33.8574 | 35.7824 |
+| R3456 | −4.7609 | −4.7533 | −4.7114 | −5.4752 | −5.4546 | 8.1589 |
+
+학습 후에만 적용한 R4276에 6개 조건에서 앞서 과반을 예상한 가설은 맞지 않았다. 같은 가중치의 H 제거와 관계 제거에 각각 8개, 직접에 7개, 쌍선형 근사와 혼합 미분에 각각 6개, 작은 신경망에 4개, 첫 확인에 9개, R4296에 10개, R4164에 3개에서 앞섰다. 시점이 바뀐 R3456 규칙 변경 구간에서 −186.200과 −185.333으로 첫 확인보다 나빴다. 전체 60개 보호 구간 중 내부에서 16개, 직접에서 15개, R4164에서 12개가 손해였다. 120개 단측 95% 동시 하한이 모두 0 이하였다. 채택하지 않았다.
+
+학습 손실과 미분의 검산 오차는 각각 8.89×10⁻¹⁶과 6.94×10⁻¹⁸ 미만이었다. 다섯 순서의 학습 시간 합은 내부 183.005초와 직접 0.752초였다. 초기화와 공통 처리 제외 판독은 내부 17.237초, 관계 제거 16.340초, 직접 0.00936초였다. 여섯 일반 문장의 로짓과 관계 제거 중립성을 확인했다. 판독 검산의 최대 오차는 8.40×10⁻¹², 같은 관측 경로의 차이는 2.08×10⁻¹³ 미만이었다. 두 번 채점한 파일이 같았고 이전 대조 원본과 각 비교의 평균 및 하한을 재계산한 차이는 4.88×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_trace_release
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "${p}_score.py" --check
+python "${p}_score.py"
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치를 쓰면 학습 명령을 생략한다.

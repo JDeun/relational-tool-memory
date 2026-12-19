@@ -1674,6 +1674,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [같은 내부 판독에서 평소와 충돌 시 반영률을 함께 학습한 R4296](../research/results/rtm-autoresearch-4296-trace-mixture.json)에서는 충돌 입력을 비활성화한 대조보다 12개 중 5개 조건에서만 오차가 작았다. 직접 계산과 관계 쓰기를 끈 대조보다 나은 경우는 각각 3개였다. 억제를 푼 요청의 이득보다 억제를 강화한 요청의 손해가 컸다. 108개 비교 중 동시 하한이 양수인 경우가 없어 채택하지 않았다.
 
+## 과거와 새 예측이 충돌하면 추가 확인을 더 반영해도 될까
+
+[충돌이 클수록 추가 확인을 고정 갱신 F만큼 반영하도록 학습한 R4328](../research/results/rtm-autoresearch-4328-trace-release.json)은 같은 가중치로 충돌을 무시했을 때보다 12개 중 8개 조건에서 오차가 작았다. 직접 계산보다 나은 경우는 7개, 이전 R4164보다 나은 경우는 3개였다. 120개 비교에서 동시 하한이 양수인 경우가 없었고 60개 보호 구간 중 16개에서 첫 확인보다 나빠 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2501,6 +2505,9 @@ check_result online_budget_trace_control 4308-trace-control
 python research/evaluations/rtm_carry_online_budget_trace_mixture.py --check
 python research/evaluations/rtm_carry_online_budget_trace_mixture_score.py --check
 check_result online_budget_trace_mixture_score 4296-trace-mixture
+python research/evaluations/rtm_carry_online_budget_trace_release.py --check
+python research/evaluations/rtm_carry_online_budget_trace_release_score.py --check
+check_result online_budget_trace_release_score 4328-trace-release
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
