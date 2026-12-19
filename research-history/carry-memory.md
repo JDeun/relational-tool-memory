@@ -2228,6 +2228,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5281 계획](experience-trust-followup.md#r5281-이전-이력에서-의심스러운-경험이-얼마나-자주-나타났는지로-수정-기준을-바꿀-수-있을까)은 최근 경험에서 수정을 제안한 빈도로 다음 묶음의 기준을 정한다. 실제 오류율을 판정기에 주지 않는다.
 
+## 수정 제안이 늘고 줄 때 기준을 바꾸면 어떨까
+
+[R5281 결과](experience-trust-followup.md#r5281-수정-제안-빈도로-다음-행동을-고른-결과)에서 오류율이 내려간 직후 두 내부 후보 모두 정상 연결을 과하게 수정했다. 마지막 두 묶음에는 순이득이 양수로 바뀌었다. 고정 기준과 직접 계산을 모두 이기는 일정은 없었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3259,6 +3263,7 @@ check_result online_budget_binding_bound 5274-binding-bound
 check_result online_budget_variance_trial 5264-variance-trial
 check_result online_budget_binding_margin 5279-binding-margin
 check_result online_budget_variance_increment 5265-variance-increment
+check_result online_budget_proposal_rate 5281-proposal-rate
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
