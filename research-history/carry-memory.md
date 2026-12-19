@@ -1686,6 +1686,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [원인 확률과 원인별 예측의 반영률을 한 번에 학습한 R4352](../research/results/rtm-autoresearch-4352-posterior-pair.json)에서 고장 후 복귀 구간의 오차는 전부 반영하는 규칙보다 12곳 중 10곳에서 작았다. 같은 정보를 직접 계산해 두 반영률을 학습한 대조보다 나은 곳은 2곳이었다. 전체 조건에서는 직접 계산보다 6곳에서 앞섰다. 144개 비교에서 양의 동시 하한이 없었고 60개 보호 구간 중 18개에서 첫 확인에 뒤져 채택하지 않았다.
 
+## 전부 반영하는 상태에서 필요할 때만 줄이면 나아질까
+
+[두 반영률 모두 1에서 출발한 R4388](../research/results/rtm-autoresearch-4388-posterior-selective.json)은 고장 후 복귀 12곳 중 8곳에서 전부 반영하는 규칙을 앞섰지만, 나머지 손해가 커서 12곳 평균 오차는 오히려 늘었다. 전체 12개 조건에서는 직접 계산보다 4곳에서만 나았고 첫 확인보다 손해인 보호 구간도 18개였다. 144개 비교 중 동시 하한이 양수인 경우가 없어 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2521,6 +2525,9 @@ check_result online_budget_posterior_certificate 4364-posterior-certificate
 python research/evaluations/rtm_carry_online_budget_posterior_pair.py --check
 python research/evaluations/rtm_carry_online_budget_posterior_pair_score.py --check
 check_result online_budget_posterior_pair_score 4352-posterior-pair
+python research/evaluations/rtm_carry_online_budget_posterior_selective.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_selective_score.py --check
+check_result online_budget_posterior_selective_score 4388-posterior-selective
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -19167,3 +19167,48 @@ R4388과 R4400의 결과를 확인하기 전 등록한다. R4164는 한 방향�
 R4401~4405는 R4388과 같은 Qwen3.5-0.8B 내부와 직접, 혼합 미분, 작은 신경망을 훈련한다. R4406~4410은 독립 행렬을 훈련한다. 같은 입력 32,742행, 6,971개 판독, 같은 초기값과 순서 331301~331305, Adam 0.01, 80회 갱신을 유지한다. 입력과 순서, 이차 항이 R4388과 일치해야 한다. R4424는 R4388의 12개 대조 중 R4352를 R4388로 교체한다. 12개 개발 조건에서 시드 442401~442406의 20,000회 짝지은 묶음 재표집을 적용한다. 144개 단측 95% 동시 하한이 전부 양수이고 60개 보호 구간에 첫 확인 대비 손해가 없어야 채택 후보가 된다.
 
 R4400 방식으로 실제 이력 배정의 이득을 따로 확인한다. R4388보다 전체 12개 조건 중 과반에서 실제 이력 배정 이득이 커지지만 전면 갱신보다 평균 오차가 작은 조건의 수는 늘지 않을 것으로 예상한다. R4400의 배정 개선 판정도 그대로 보고한다. 개발 자료를 재사용하므로 이 결과로 독립 우위를 선언하지 않는다.
+
+### R4388 두 반영률을 필요할 때만 낮추는 훈련 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/96021e3e) · [학습](../research/evaluations/rtm_carry_online_budget_posterior_selective.py) · [채점](../research/evaluations/rtm_carry_online_budget_posterior_selective_score.py) · [원본](../research/results/rtm-autoresearch-4388-posterior-selective.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4365-selective.npz) · [처리 시간](../research/results/rtm-autoresearch-4365-selective.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4366-selective.npz) · [처리 시간](../research/results/rtm-autoresearch-4366-selective.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4367-selective.npz) · [처리 시간](../research/results/rtm-autoresearch-4367-selective.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4368-selective.npz) · [처리 시간](../research/results/rtm-autoresearch-4368-selective.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4369-selective.npz) · [처리 시간](../research/results/rtm-autoresearch-4369-selective.json)
+
+독립 행렬의 [순서 331301](../research/results/rtm-autoresearch-4370-selective-direct.npz) · [순서 331302](../research/results/rtm-autoresearch-4371-selective-direct.npz) · [순서 331303](../research/results/rtm-autoresearch-4372-selective-direct.npz) · [순서 331304](../research/results/rtm-autoresearch-4373-selective-direct.npz) · [순서 331305](../research/results/rtm-autoresearch-4374-selective-direct.npz) · [처리 시간](../research/results/rtm-autoresearch-4374-selective-times.json)
+
+이번 실험에서는 관계 쓰기를 끄면 원인 확률과 원인별 예측의 반영률이 모두 1이다. 아래 값은 첫 확인 대비 Brier 감소량의 10⁶배로 시험별 네 조건에 같은 가중치를 줬다.
+
+| 개발 시험 | 내부 | 직접 | 독립 행렬 | 관계 제거 | u 고정 1 | v 고정 1 | R4352 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 44.8429 | 44.7909 | 45.9820 | 45.3533 | 45.4151 | 44.7787 | 44.0694 |
+| R3246 | 36.5818 | 37.3496 | 38.1569 | 37.8189 | 37.7309 | 36.6696 | 33.9459 |
+| R3456 | −10.9073 | −10.8595 | −8.9139 | −12.4769 | −12.2610 | −11.1345 | −5.7483 |
+
+고장 후 복귀에서 예상대로 관계 제거보다 8곳에서 나았지만 12곳 평균은 내부 30.552, 관계 제거 32.117로 역전됐다. 직접보다 나은 곳은 5곳, R4352보다 나은 곳은 1곳이었다. 반면 출처가 일치한 복귀에서는 F보다 12곳 모두에서 나았고 평균도 18.896으로 F의 16.235보다 컸다. 독립 행렬 평균은 19.853이었다. 두 복귀 상황을 합쳐서 개선됐다고 볼 수 없다.
+
+전체 조건에서 직접과 독립 행렬, R4164에 각각 4곳, 혼합 미분과 작은 신경망, 관계 제거와 u 고정에 각각 6곳, 쌍선형 근사에 5곳, v 고정과 F, R4352에 각각 7곳, 첫 확인에 9곳에서 앞섰다. 첫 확인에 뒤진 보호 구간은 내부와 직접 각각 18개, 관계 제거 19개였다. R3456 시점 이동 규칙 변경의 값은 −239.399와 −238.818이었다. 144개 단측 95% 동시 하한이 모두 0 이하였다. 채택하지 않았다.
+
+다른 값은 유지하고 한 축을 0에서 1로 바꾸면 예측이 달라지는 경로와 시점만 분모에 넣었다. 전달 확률로 가중한 뒤 다섯 학습 순서와 전체 조건을 합쳤을 때 u를 낮춘 비중은 51.35%, v는 47.40%였다. 고장 후 복귀에서는 61.29%와 43.12%였다. 원본 discountedAndExposed에는 축마다 반영률을 낮춘 가중 건수와 낮출 기회가 있던 가중 건수를 순서대로 저장했다.
+
+훈련 손실과 미분 검산 오차는 각각 8.61×10⁻¹⁶과 1.76×10⁻¹⁶ 미만이었다. 다섯 순서의 학습 시간 합은 내부 182.152초, 직접 0.903초, 독립 행렬 0.692초였다. 공통 처리와 초기화 제외 판독 시간은 내부 16.174초, 관계 제거 15.405초, 직접 0.00794초, 독립 행렬 0.00458초였다. 여섯 일반 문장의 로짓과 관계 제거 중립성을 점검했다. 판독 검산 최대 오차는 8.79×10⁻¹², 같은 관측 경로의 최대 차이는 1.75×10⁻¹³ 미만이었다. 두 채점 파일이 같았다. R4352와 R4364의 대조값, 각 비교 평균과 하한을 다시 계산한 최대 차이는 6.51×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_posterior_selective
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "$p.py" --independent
+python "${p}_score.py" --check
+python "${p}_score.py"
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치를 쓰면 학습 명령을 생략한다.
