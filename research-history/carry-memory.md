@@ -1632,6 +1632,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [개발 자료와 새 요청 65,536건의 판독 지연 검사](../research/results/rtm-autoresearch-4144-deferred-read.json)에서 두 예측이 같은 동안 기다려도 20개 조건 모두에서 판독 횟수는 줄지 않았다. 한 회차 안에서 나중에라도 예측이 달라지면 그때 판독해야 했다. 10⁻¹² 이하의 차이도 무시하는 경우까지 검사했지만 절감률은 같았다. 두 방식 모두 시간 시험 후보에서 제외했다.
 
+## 예측을 실제로 바꿀 수 있는 위치에 학습 보상을 모으면
+
+[새 학습식 R4164](../research/results/rtm-autoresearch-4164-exposure-score.json)은 개발 조건 12개 중 9개에서 이전 내부 방식 R3944보다 오차가 작았다. 같은 묶음에서 이력 신호를 교환했을 때보다 원래 이력을 사용한 경우가 나았던 조건은 6개에서 10개로 늘었다. 같은 학습식의 직접 계산을 앞선 조건은 6개, 같은 모델의 관계 쓰기를 끈 대조를 앞선 조건은 7개였다. 세 개발 시험의 평균은 각각 두 대조보다 좋았지만, 72개 비교의 동시 하한이 양수인 곳은 없었다. 규칙이 바뀌는 시점을 옮긴 두 구간에서는 첫 확인만 쓸 때보다 여전히 손해가 컸다. 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2437,6 +2441,10 @@ python research/evaluations/rtm_carry_online_budget_contrast_audit.py 4052
 check_result online_budget_opportunity 4064-opportunity
 check_result online_budget_frozen_budget_audit 4119-budget-audit
 check_result online_budget_deferred_read 4144-deferred-read
+python research/evaluations/rtm_carry_online_budget_exposure.py --check
+python research/evaluations/rtm_carry_online_budget_exposure_score.py --check
+check_result online_budget_exposure_score 4164-exposure-score
+python -c 'import rtm_carry_online_budget_contrast_audit as audit; assert max(audit.audit("4164-exposure-score",72)) < 2e-15'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

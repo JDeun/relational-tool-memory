@@ -18567,3 +18567,39 @@ python "${p}_joint.py" --check
 ```
 
 학습을 재현하려면 위 반복 안에서 첫 명령 뒤에 `python "$p.py" "$arm" "$MODEL"`을 실행한다. 기존 학습 파일이 있으면 저장한 입력과 판독을 대조하고 건너뛴다. MODEL은 앞서 사용한 Qwen3.5-0.8B 체크포인트 경로다.
+
+### R4164 예측 변화량을 반영한 학습의 개발 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/e54354a9) · [입력과 보상 검사](../research/results/rtm-autoresearch-4145-exposure-audit.json) · [훈련](../research/evaluations/rtm_carry_online_budget_exposure.py) · [채점](../research/evaluations/rtm_carry_online_budget_exposure_score.py) · [채점 원본](../research/results/rtm-autoresearch-4164-exposure-score.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4145-exposure.npz) · [처리 시간](../research/results/rtm-autoresearch-4145-exposure.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4146-exposure.npz) · [처리 시간](../research/results/rtm-autoresearch-4146-exposure.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4147-exposure.npz) · [처리 시간](../research/results/rtm-autoresearch-4147-exposure.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4148-exposure.npz) · [처리 시간](../research/results/rtm-autoresearch-4148-exposure.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4149-exposure.npz) · [처리 시간](../research/results/rtm-autoresearch-4149-exposure.json)
+
+| 개발 시험 | R3944 내부 | 이번 내부 | 이번 직접 | 관계 쓰기 제거 | 이번 내부의 실제 이력 − 교환 평균 |
+|---|---:|---:|---:|---:|---:|
+| R3086 | 46.0036 | 45.3643 | 44.0850 | 45.2322 | 1.8165 |
+| R3246 | 35.1219 | 35.7824 | 34.8737 | 35.1625 | 1.1420 |
+| R3456 | 4.9480 | 8.1589 | 7.7583 | 7.7646 | 0.2546 |
+
+첫 네 수치는 첫 확인 대비 Brier 감소량의 10⁶배다. 마지막 열도 같은 단위로 환산한 이득 차이다. R3944보다 평균 오차가 작은 조건은 9/12였지만 R3086의 전체 평균은 악화됐다. 세 시험별 평균은 각각 같은 학습식의 직접 계산과 관계 쓰기 제거보다 나았다. 조건별로는 직접보다 6/12, 관계 제거보다 7/12에서 앞섰다. 실제 이력을 쓴 효과가 양수인 조건은 R3944의 6/12에서 10/12로 늘었다. 그 효과가 직접 계산보다 큰 경우는 6/12였고 R3246에서 이 차이의 평균은 −0.2710이었다.
+
+R3456 시점 이동 규칙 변경에서 경보와 넷째 기록 일정의 이득은 R3944의 −182.5443, −181.7061에서 −171.8664, −171.1676으로 바뀌었다. 첫 확인만 했을 때보다 두 경우 모두 오차가 컸다. 첫 확인에 뒤진 보호 구간은 시험별 0개, 2개, 10개였다. 72개 비교 중 단측 95% 동시 하한이 양수인 곳은 없었다. 사전 기준에 따라 채택하지 않았고 다른 백본의 점수로 확대해 해석하지 않는다.
+
+다섯 순서를 합쳐 학습은 내부 183.582초와 직접 0.787초, 초기화와 공통 처리 제외 판독은 내부 16.039초, 관계 제거 15.750초, 직접 0.00785초였다. 새 파일과 R3944의 훈련 입력, 사용 표시, 이차 항, 학습 순서 및 두 슬롯이 같았다. 관계 제거의 보정값은 모두 0이었고 학습 전후 여섯 일반 문장의 로짓은 그대로였다. 판독 검산의 최대 차이는 9.42×10⁻¹² 미만이었다. 두 번의 채점 파일이 일치했다. 채점 검산은 2.50×10⁻¹⁶ 미만, 비교 이름을 이용해 해당 원본 행에서 다시 계산한 차이는 9.60×10⁻²⁰ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_exposure
+python "$p.py" "$MODEL"
+python "${p}_score.py"
+```
+
+MODEL은 같은 Qwen3.5-0.8B 경로다. 가중치가 있는 경우 학습을 건너뛴다. 채점만 재현할 때는 마지막 명령으로 충분하다.
