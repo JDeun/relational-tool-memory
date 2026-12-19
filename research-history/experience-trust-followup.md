@@ -28074,3 +28074,20 @@ R5477의 상한을 보고 등록한다. 과거 R5264 자료의 패널 하나를 
 각 칸의 이득은 2αB − α²A다. B는 (정답 − p)d의 가중합이고 A는 d²의 가중합이다. 항상 반영에 대한 이차 벌점 0.05(1 − α)²을 빼면 최적 α는 (B + 0.05)/(A + 0.05)를 0~1로 제한한 값이다. 자료가 없는 칸은 항상 반영한다. 실제 출력은 p + αd다. 미리 고정한 세 대조는 항상 반영, α가 0.5 이상인 경우만 반영, 12칸을 합쳐 하나의 계수만 학습하는 방식이다. 첫 확인 유지도 비교한다. 신뢰도 선택은 R5374로 예측을 만든 뒤 수행하므로 내부 계산량 절감은 주장하지 않는다.
 
 기존 R5471의 항상 반영 버전별 이득을 10⁻¹² 이내로 재현하고 제외 패널의 통계량을 바꿔도 그 패널에 적용할 학습 결과는 같아야 한다. 사전 예상은 두 모델 모두 내부의 부드러운 약화가 항상 반영보다 평균 이득이 크고 목표에는 미달한다는 것이다. 평균, 40개 보호 구간별 손해와 직접 보정 2 및 관계 제거 대비 차이를 공개한다. 탐색을 통과하려면 두 모델 모두 내부 약화가 항상 반영, 단일 계수, 이진 선택, 관계 제거 약화, 직접 보정 2 약화와 목표 39.24562571581676을 넘고 손해가 없어야 한다.
+### R5478 신뢰도 계산과 정보 분리 검산
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/508617e2e3cca2e6dd6ac46b98a81ed06429f215) · [경로별 계산과 평가](../research/evaluations/rtm_carry_online_budget_confirmation_attenuation.py) · [시험](../tests/test_confirmation_attenuation.py)
+
+과거 R5264의 판독을 다시 계산하면서 정정 후 각 경로에서 신뢰도 칸을 고른다. 정답을 평가하는 함수에서만 칸별 가중합을 계산한다. 평가할 패널의 통계량은 나머지 패널의 합을 구하는 과정에서 제외한다. 훈련 자료의 A와 B에는 확인할 기회를 받은 각 경로의 확률을 곱하며 같은 이력의 두 일정과 두 오류율을 합쳐 4로 나눈다.
+
+시험 네 개를 통과했다. 제외한 패널의 통계량을 전부 결측값으로 바꿔도 그 패널에 적용한 계수는 바뀌지 않았다. 학습에 포함된 패널에 결측값이 있으면 거부했다. 신뢰도 계수는 0~1 사이의 1,001개 후보를 직접 비교했고, 여러 경로를 가진 예에서 일차항·이차항으로 계산한 이득을 직접 제곱한 오차와 비교했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_confirmation
+python -m unittest test_confirmation_attenuation
+python "${p}_attenuation.py"
+```
+
+별도로 새 독립 시험의 세 번째 패널에서 [관측](../research/results/rtm-autoresearch-5434-observations.json.gz), [입력](../research/results/rtm-autoresearch-5438-replication-inputs.npz), [교차 예측](../research/results/rtm-autoresearch-5442-confirmation-cross.npz), [Qwen 판독](../research/results/rtm-autoresearch-5446-confirmation-scores.npz), [시간](../research/results/rtm-autoresearch-5446-confirmation-scores.json), [답에 따른 두 경로](../research/results/rtm-autoresearch-5452-confirmation-value.npz)를 보존했다. R5478에는 이 자료가 들어가지 않는다.
