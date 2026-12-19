@@ -94,7 +94,7 @@ def summarize(avg, jack):
     }
 
 
-def report():
+def report(observer=None):
     assert f.pred.sha(SOURCE) == LOCK and f.pred.sha(anchor.BASE) == anchor.LOCK
     base = json.loads(SOURCE.read_text())
     assert tuple(base["sources"]) == prior.LOCKS
@@ -145,6 +145,8 @@ def report():
                 past[j] += anchor.score(y[:, None], one, old) / 5
                 updated = combine(stacks[k], raw, other[k])
                 hashes.append(f.raw.digest(updated))
+                if observer is not None:
+                    observer(i, name, j, k, updated, y, one, w, masks)
                 gain[j] += anchor.score(y[:, None], one, updated) / 5
             assert k == 4
         np.testing.assert_array_equal(
