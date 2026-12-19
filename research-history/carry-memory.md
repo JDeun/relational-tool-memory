@@ -2024,6 +2024,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [공통 경계와 행동 분포를 적용한 검사](../research/results/rtm-autoresearch-5157-gate-pooled.json)에서 내부 세 후보는 각각 한 시험씩 보면 정답을 아는 경우에 해가 있었다. 세 시험의 72개 기준을 한꺼번에 만족하는 공통 규칙은 없었다. 일부 외부 계산에서는 공통 규칙이 존재했다. 이 결론은 현재 판독 값과 구간을 고정한 경우에만 적용된다. [검산과 판정 범위](experience-trust-followup.md#r5157-세-시험에-같은-기억-사용-규칙을-적용한-결과)
 
+## 두 신호를 합과 차로 읽으면 함께 만족할 수 있을까
+
+[같은 수의 신호 구간을 사용한 검사](../research/results/rtm-autoresearch-5158-gate-rotate.json)에서는 여덟 경로 모두 세 시험에 공통으로 쓸 규칙이 없었다. 변환 전 공통 해가 있던 두 외부 경로도 해가 사라졌다. [방법과 기각한 예측](experience-trust-followup.md#r5158-두-신호를-회전한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3001,6 +3005,7 @@ check_result online_budget_gate_jointsign 5154-gate-jointsign
 check_result online_budget_gate_ternary 5155-gate-ternary
 check_result online_budget_gate_ternaryfit 5156-gate-ternaryfit
 check_result online_budget_gate_pooled 5157-gate-pooled
+check_result online_budget_gate_rotate 5158-gate-rotate
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
