@@ -1806,6 +1806,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기존 R4540을 다시 평가한 R4852](../research/results/rtm-autoresearch-4852-short-odds.json)에서 세 후보 모두 짧은 변화가 있는 두 조건의 평균 손해가 이득으로 바뀌었다. Qwen R4476에서 첫 확인보다 손해인 구간은 20개 중 11개에서 7개로 줄었다. 통상 환경에서는 이득이 줄었다. 같은 조절을 적용한 고정 갱신이 네 조건 모두 세 후보보다 오차가 작았다. [세부 결과](experience-trust-followup.md#r4852-기존-단기-변화-자료에서-반영률을-조절한-결과)
 
+## 추가 확인이 도착하기 전에 정보가 섞였을까
+
+[공개 자료 재채점](../research/results/rtm-autoresearch-4908-clock-replay.json)에서 기존 계산은 답이 도착하기 전에도 향후 배율을 읽어 혼합식의 반올림 잔차에 영향을 줬다. 새 계산은 도착 전 첫 확인과 정확히 같은 값을 유지한다. 최대 예측 차이는 2.23×10⁻¹⁶ 미만이고 채택 여부는 같았다. [시점별 검증 결과](experience-trust-followup.md#r4908-공개-시험의-도착-전-예측과-시간-순서-재검산)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2704,6 +2708,7 @@ do
   cmp "$work/rtm-autoresearch-$i-short-value.npz" "research/results/rtm-autoresearch-$i-short-value.npz"
 done
 check_result online_budget_short_odds 4852-short-odds
+check_result online_budget_odds_replay 4908-clock-replay
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
