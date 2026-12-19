@@ -1976,6 +1976,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기존 두 시험의 기억 교체 결과](../research/results/rtm-autoresearch-5134-gate-replacement.json)에서 Qwen R4476은 통상 환경 두 조건에서 원래 기억이 제거와 교체 양쪽보다 정확했다. 변화 시점과 기간을 바꾸면 두 조건 모두 교체와 제거가 더 정확했다. Qwen R4388은 네 조건 모두 교체가 더 정확했다. 원래 입력을 복원하면 이전 계산이 재현됐다. [교체 대상과 비교 수치](experience-trust-followup.md#r5134-다른-이력으로-두-번째-쓰기를-교체한-결과)
 
+## 새 65536건에서 항상 기다리는 편이 나았을까
+
+[독립 시험 결과](../research/results/rtm-autoresearch-5124-wait-trial.json)에서 Qwen과 Gemma 세 후보는 다음 관측을 기다렸을 때 즉시 반영하는 같은 후보보다 최악의 구간 손해가 49~51% 작았다. 대신 네 조건 모두에서 평균 오차가 더 컸다. 같은 시간만큼 기다린 약화 F를 네 조건 모두 이긴 점은 개발 시험과 달랐다. 직접 계산을 이긴 조건은 후보마다 두 개였고, 같은 모델의 관계 쓰기를 껐을 때보다 나은 조건은 각각 두 개, 두 개, 없었다. 통계적 우위를 확인한 비교는 204개 중 없었다. [결과 해석과 재현](experience-trust-followup.md#r5124-새-시점과-지속-기간에서-대기-정책을-검증한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2933,6 +2937,8 @@ check_result online_budget_gate_mix 5127-gate-mix
 check_result online_budget_gate_oracle 5128-gate-oracle
 check_result online_budget_gate_hold 5129-gate-hold
 check_result online_budget_gate_replace_score 5134-gate-replacement
+check_result online_budget_wait_trial 5124-wait-trial
+check_result online_budget_gate_absolute 5136-gate-absolute
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -22176,3 +22176,89 @@ export PYTHONPATH=.:tests:research/runtime:research/evaluations
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python research/evaluations/rtm_carry_online_budget_gate_replace_score.py | cmp - research/results/rtm-autoresearch-5134-gate-replacement.json
 ```
+
+### R5097–5119 두 백본의 판독과 예측 검산
+
+[Qwen 판독](../research/evaluations/rtm_carry_online_budget_wait_predict.py) · [Gemma 입력과 검증](../research/evaluations/rtm_carry_online_budget_wait_export.py) · [시점별 예측](../research/evaluations/rtm_carry_online_budget_wait_forecasts.py) · [예측과 코드의 해시](../research/results/rtm-autoresearch-5119-wait-commitment.json)
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/fdeebffb) 뒤 [예측과 채점 코드](https://github.com/JDeun/relational-tool-memory/commit/fac8837d)를 게시했다. 1,387개 파일의 해시를 대조하고 원격 브랜치의 커밋 일치를 확인한 뒤에 정답을 요청했다. 이후 관측이 이전 예측에 영향을 주는지 확인한 네 반복의 최대 차이는 3.71×10⁻¹⁴ 이하였다. GB10의 Gemma 4 E2B에서 판독한 [결과](../research/results/rtm-autoresearch-5106-wait-gemma.npz)는 9,664개 입력에 다섯 판독 가중치를 적용한 것이다. 판독기 검산의 최대 오차는 1.25×10⁻¹² 미만이었다. 일반 입력 여섯 개의 불변성은 두 모델에서 모두 확인했다. 현재 시험에서 일반 대화 능력의 보존 범위를 확장하지는 않았다.
+
+네 반복에서 중복 제거 후 Qwen 입력은 각각 2,428개, 2,480개, 2,440개, 2,316개였다. 저장한 [첫 번째](../research/results/rtm-autoresearch-5101-wait-scores.json)·[두 번째](../research/results/rtm-autoresearch-5102-wait-scores.json)·[세 번째](../research/results/rtm-autoresearch-5103-wait-scores.json)·[네 번째](../research/results/rtm-autoresearch-5104-wait-scores.json) 시간 기록에서 세 판독 가중치와 다섯 학습 순서를 포함한 60건의 판독 중앙값은 내부 1.19564초, 같은 백본 관계 제거 1.21184초, 직접 계산 0.000630초였다. 각 수치는 한 반복에 해당하는 입력 묶음의 판독 시간이다. 도구 요청 시간과 모델 적재 등은 포함하지 않는다. 이 자료는 정확히 같은 비용을 들인 비교나 서비스 응답 속도 측정에 쓸 수 없다.
+
+원본을 다시 생성할 때는 해당 출력이 아직 없는 별도 작업 공간에서 앞 절의 입력을 준비하고 아래 순서를 따른다. `QWEN`과 `GEMMA`는 각 모델의 로컬 경로다. Gemma는 GB10에서 기존 판독 환경과 같은 고정 이미지의 CPU 네 코어로 실행했다. Qwen의 선택적 가속 라이브러리가 없어 기본 PyTorch 연산을 사용했다. 이식 시 R5105의 입력과 학습한 가중치만 전달한다. 원본 보존을 위해 기존 출력과 같은 경로에 덮어쓰지 않는다. 시간 측정값까지 같아야 하는 재생성 검사는 하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_wait
+out=research/results/rtm-autoresearch
+for i in 0 1 2 3
+do
+  OMP_NUM_THREADS=4 python "${p}_predict.py" --panel "$i" --model "$QWEN"
+  python "${p}_value.py" "$i"
+  python "${p}_duration.py" "$i"
+done
+python "${p}_export.py"
+input="$out-5105-wait-input.npz"
+hash=$(python -c 'import sys,hashlib,pathlib; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' "$input")
+rows=$(python -c 'import sys,numpy as np; print(len(np.load(sys.argv[1])["x"]))' "$input")
+OMP_NUM_THREADS=4 python research/evaluations/rtm_carry_online_budget_centered_port.py --frozen-gemma "$GEMMA" "$input" "$out-5106-wait-gemma.npz" "$hash" "$rows"
+python "${p}_export.py" --verify "$out-5106-wait-gemma.npz"
+python "${p}_forecasts.py" --create
+```
+
+기존 결과를 재현할 때는 위 생성 단계를 건너뛴다. 저장한 해시를 대조하고 공개된 서명 정답으로 채점한다. 새 예측을 등록하거나 정답을 재요청할 필요가 없다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_wait
+python "${p}_forecasts.py"
+python "${p}_seal.py"
+python "${p}_trial.py" | cmp - research/results/rtm-autoresearch-5124-wait-trial.json
+```
+
+### R5124 새 시점과 지속 기간에서 대기 정책을 검증한 결과
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/fdeebffb) · [예측 게시](https://github.com/JDeun/relational-tool-memory/commit/fac8837d) · [서명된 정답 32묶음](https://github.com/JDeun/relational-tool-memory/commit/8e89644b) · [채점 코드](../research/evaluations/rtm_carry_online_budget_wait_score.py) · [반복별 결과와 204개 비교](../research/results/rtm-autoresearch-5124-wait-trial.json)
+
+로컬 HTTP·MCP 시험에서 겹치지 않는 1,024개 이력과 65,536개 요청을 평가했다. 추가 확인은 이력 한 쌍에 한 번, 두 요청 뒤에 도착한다. 대기 정책은 그 답을 받은 뒤 다음 관측이나 다시 판독할 기회까지 첫 확인을 유지한다. 즉시 반영 정책도 추가 답이 도착하기 전에는 첫 확인을 유지한다. 네 전체 조건은 두 환경에 두 일정을 적용한 것이고 각 조건에서 다섯 학습 순서와 네 반복의 손실을 평균했다.
+
+표에서 이득은 첫 확인을 유지한 경우 대비 Brier 오차 감소에 10⁶을 곱한 값이다. 최악 손해는 20개 보호 구간 중 첫 확인보다 오차가 가장 많이 증가한 양에 같은 배율을 적용했다. 대기와 즉시 반영에는 같은 가중치를 썼다. 관계 제거는 그 가중치를 유지하고 관계 쓰기만 껐다.
+
+|후보|대기 이득|즉시 이득|직접 계산 이득|관계 제거 이득|대기 최악 손해|즉시 최악 손해|대기 손해 구간|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Qwen R4388|4.76150|15.95727|4.80715|4.80680|33.3330|65.5938|5/20|
+|Gemma R4388|4.82144|16.09396|4.80715|4.81722|32.2706|66.1336|5/20|
+|Qwen R4476|4.74114|15.86521|4.74123|4.83092|34.1078|68.1745|5/20|
+
+세 후보에서 최악의 손해가 49.18%, 51.20%, 49.97% 줄었다. 이는 특정 구간에서의 첫 확인 대비 초과 오차가 줄어든 비율이다. 평균 오차는 네 조건 모두 즉시 반영보다 컸다. 손해 구간 수도 즉시 반영 4개에서 대기 5개로 늘었다. 세 후보 모두 통상 환경에서 두 일정의 고장과 정상 복귀 일부 구간에 손해가 남았다. 이동 환경에서는 다섯 구간 모두 두 일정에서 손해가 없었다.
+
+같이 기다린 약화 F의 이득은 3.92933으로, 세 후보가 각각 네 조건 모두 이겼다. 후보마다 두 개 이하일 것이라는 예상은 틀렸다. 기다리지 않은 약화 F의 이득은 15.86977이고 최악 손해는 19.1887이었다. 이 규칙은 대기한 내부 후보 셋보다 평균 이득이 크고 최악 손해도 작았다. 세 후보 모두 직접 계산을 이긴 조건은 네 개 중 두 개였다. 같은 가중치에서 관계 쓰기를 제거한 대조보다 좋은 조건은 각각 두 개, 두 개, 없었다. 별도로 관계 쓰기를 끄고 다시 학습한 대조의 평균 이득은 4.84812였다.
+
+배정을 다시 계산한 이력별 의사값으로 층화 재표집을 20,000번 수행했다. 204개 비교를 함께 보정한 단측 95% 하한이 양수인 비교는 후보별 68개 중 모두 0개였다. 채택 기준은 세 후보 모두 미달했다. 동등성이 입증됐다는 뜻은 아니다. 주 시험을 두 번 실행해 결과가 바이트 단위로 일치했다. 고객 트래픽과 일반 질의 정확도는 이번 시험에 포함되지 않는다.
+
+### R5136 절대 오차와 채택 판정 검산
+
+[대조 계산](../research/evaluations/rtm_carry_online_budget_gate_absolute.py) · [전체 오차와 조건별 결과](../research/results/rtm-autoresearch-5136-gate-absolute.json)
+
+저장한 예측, 요청 식별자와 서명 정답을 다시 대조했다. 추가 확인을 받지 않은 요청도 포함해 첫 경로 1/2, 나머지 여덟 경로는 각 1/16로 첫 확인 오차를 계산했다. R5124의 반복별 개선량을 빼고 204개 비교의 차이, 하한 계산과 판정을 검산했다. 같은 채점 자료를 사용했으므로 독립 표본은 추가되지 않는다. 두 번의 출력이 일치했다.
+
+|후보|첫 확인|대기한 내부 후보|즉시 반영한 내부 후보|대기한 내부 후보의 상대 오차 감소|
+|---|---:|---:|---:|---:|
+|Qwen R4388|0.1705052491|0.1705004876|0.1704892918|0.002793%|
+|Gemma R4388|0.1705052491|0.1705004276|0.1704891551|0.002828%|
+|Qwen R4476|0.1705052491|0.1705005079|0.1704893839|0.002781%|
+
+상대 감소율은 첫 확인의 평균 제곱 오차를 기준으로 계산했다. 베이스 모델과의 정답률 차이로 해석할 수 없다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python research/evaluations/rtm_carry_online_budget_gate_absolute.py | cmp - research/results/rtm-autoresearch-5136-gate-absolute.json
+```
+
+### R5137 새 관측이 올 때까지만 반영률을 낮추면 두 목표를 동시에 달성할까
+
+R5124에서 즉시 반영은 평균 오차가 작고 대기는 최악 손해가 작았다. 공개한 R5124를 사용한 후속 개발 분석이다. 새 관측이 오기 전에는 두 번째 확인으로 제안된 확률 변화를 λ만큼 반영하고 그 뒤에는 전부 반영한다. λ는 모든 이력에 공통인 [0,1]의 연속값이다. 같은 가중치를 이용한 대기와 즉시 반영의 예측 사이를 선형 보간한다. 첫 확인 대비 Brier 이득은 (1−λ)대기 이득 + λ즉시 이득 + λ(1−λ)두 예측 차이의 평균 제곱이다. R5119의 예측 해시를 재검사하고 양 끝과 중점을 원래 예측에 직접 대입해 10⁻¹² 이내로 대조한다.
+
+세 내부 후보 외에 일반 F와 약화 F에도 같은 검사를 적용한다. 각 후보에서 즉시 반영 약화 F의 전체 평균 이득 이상이면서, 20개 보호 구간 중 최악 손해가 즉시 반영 약화 F보다 크지 않은 λ의 교집합을 구한다. 별도로 모든 보호 구간 손해가 10⁻¹⁴ 이하인 λ의 존재 여부를 계산한다. 각 조건은 오목 이차식의 상위 수준 집합으로 풀고 경계와 불가능한 제약을 기록한다. 즉시 반영 약화 F는 첫 조건을 λ=1에서 만족해야 한다. 세 내부 후보 모두 첫 조건을 만족하지 못하고 다섯 방법 모두 두 번째 조건을 만족하지 못할 것으로 예상한다. 단일 비율의 가능 범위만 다루며 이력별 반영과 다른 내부 설계는 별도 과제다.
