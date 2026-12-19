@@ -51,12 +51,7 @@ def test():
     return True
 
 
-def collect(i, doc, y, masks, ref, folder):
-    source = head.protocol.duration.path(i)
-    assert head.sha(source) == ref["hash"]
-    with np.load(source) as z:
-        values = z["values"]
-    reply, _ = old.inputs(i, doc)
+def matrices(doc, y, masks, values, reply):
     keys = []
     linear = []
     quadratic = []
@@ -121,6 +116,16 @@ def collect(i, doc, y, masks, ref, folder):
     order = np.argsort(keys)
     b = np.concatenate(linear, axis=2)[:, :, order]
     c = np.concatenate(quadratic, axis=2)[:, :, order]
+    return sorted(keys), b, c, counts, peak, prefix
+
+
+def collect(i, doc, y, masks, ref, folder):
+    source = head.protocol.duration.path(i)
+    assert head.sha(source) == ref["hash"]
+    with np.load(source) as z:
+        values = z["values"]
+    reply, _ = old.inputs(i, doc)
+    keys, b, c, counts, peak, prefix = matrices(doc, y, masks, values, reply)
     prev = head.ROOT / "rtm-autoresearch-4985-coordinate-game.json"
     parent = origin.path(head.ROOT, i)
     assert (
