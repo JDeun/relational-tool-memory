@@ -2244,6 +2244,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5283–5285 이전 계획](experience-trust-followup.md#r52835285-qwen-r4476에서-보인-원인-연결의-이득이-gemma에도-남을까)에서는 같은 세 순서의 입력과 같은 R4476 가중치를 Gemma에 옮긴다. 직접 계산과 R4388의 두 백본은 고정해 비교한다.
 
+## 고장에 대비한 기준 위에서도 원인 연결이 도움이 될까
+
+[R5282 결합 실험](experience-trust-followup.md#r5282-고장을-고려한-공통-예측에-관계-보정을-더한-결과)에서 R4476은 네 조건에서 공통 예측과 같은 보정의 직접 계산을 앞섰고 보호 구간 손해도 없었다. R5280의 직접 계산에는 두 조건에서만 앞섰고 평균에서 뒤졌다. 관계를 추가한 이득의 동시 구간은 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3278,6 +3282,7 @@ check_result online_budget_variance_increment 5265-variance-increment
 check_result online_budget_proposal_rate 5281-proposal-rate
 check_result online_budget_paired_trust 5280-paired-trust
 check_result online_budget_binding_transfer_score 5278-binding-transfer
+check_result online_budget_paired_anchor 5282-paired-anchor
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
