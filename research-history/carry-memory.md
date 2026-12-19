@@ -1786,6 +1786,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [불일치에 한정한 R4784](../research/results/rtm-autoresearch-4784-disagreement.json)에서 철회 비중은 49.85%에서 25.14%로 줄었다. 전체 12개 조건 모두 이전 철회 규칙보다 나아졌으나 E를 그대로 쓰는 경우에는 2개 조건에서만 앞섰다. 60개 보호 구간 중 12개에서 손해가 남았다.
 
+## 무시하는 대신 신호에 따라 일부만 반영하면 충분할까
+
+[정답을 미리 허용한 R4785](../research/results/rtm-autoresearch-4785-monotone-bound.json)에서 내부 신호가 약할수록 더 많이 줄이는 모든 단조 함수를 시험 구간별로 최적화했다. R4768과 R4784에서 허용한 경로만 바꾸면 각각 60개 보호 구간 중 10개에서 여전히 손해였다. 모든 경로를 허용한 상한도 직접 신호의 상한을 앞선 전체 조건은 3개였다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2672,6 +2676,7 @@ python research/evaluations/rtm_carry_online_budget_recovery_fit.py check
 python research/evaluations/rtm_carry_online_budget_recovery_score.py --check
 check_result online_budget_recovery_score 4752-recovery-score
 check_result online_budget_disagreement 4784-disagreement
+check_result online_budget_monotone_bound 4785-monotone-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
