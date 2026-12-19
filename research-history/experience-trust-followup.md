@@ -18062,3 +18062,33 @@ R3944의 채점을 보기 전 등록한다. 결과와 무관하게 R3925~3929 �
 개발 시험 세 개의 12개 조건과 60개 보호 구간에서 R3944의 직접 학습, 관계 제거인 R3880, 각 백본의 선형 근사, 원래 Qwen3.5-0.8B 교정, 고정 갱신 F, 첫 확인과 비교한다. 내부 대 직접·관계 제거·선형 근사·Qwen3.5-0.8B의 144개 차이에 공동으로 시드 396001~396006의 층화 재표집 20,000회를 적용하고 단측 95% 동시 하한을 구한다. R3924 방식으로 각 백본의 실제 이력과 순열 평균 차이도 비교한다.
 
 각 백본에서 직접 학습과 관계 제거 각각에 대해 12개 중 8개 이상 개선, 세 시험마다 직접·관계 제거·선형 근사·F·첫 확인보다 높은 평균, 관계 제거보다 많은 보호 구간 손해가 없고 R3820의 다섯 목표 달성, 실제 이력 배정 이득과 직접 학습 대비 배정 기여가 각각 8개 이상 양수 및 세 시험 평균 모두 양수여야 한다. 백본별로 직접·관계 제거 대비 양의 동시 하한이 각각 하나 이상이어야 한다. 이전 백본까지 함께 기준을 달성해야 이 방식의 전이 근거로 인정한다. 세 백본 모두 전체 기준에 미달하고 직접 학습에 일관되게 앞서지 못할 것으로 예상한다. 이 실험은 동일 자료에서 가중치를 옮긴 평가이며 새로운 독립 표본을 추가하지 않는다. R3664는 사용하지 않는다.
+
+### R3944 집단 공통 보상을 뺀 교정은 평균 오차를 줄였지만 조건별 우위에는 미달했다
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/65bbccc1) · [학습](../research/evaluations/rtm_carry_online_budget_centered_correction.py) · [채점과 교환 검산](../research/evaluations/rtm_carry_online_budget_centered_correction_score.py) · [60개 비교와 구간별 결과](../research/results/rtm-autoresearch-3944-centered-score.json)
+
+[순서 331301](../research/results/rtm-autoresearch-3925-centered.npz) · [시간](../research/results/rtm-autoresearch-3925-centered.json)
+
+[순서 331302](../research/results/rtm-autoresearch-3926-centered.npz) · [시간](../research/results/rtm-autoresearch-3926-centered.json)
+
+[순서 331303](../research/results/rtm-autoresearch-3927-centered.npz) · [시간](../research/results/rtm-autoresearch-3927-centered.json)
+
+[순서 331304](../research/results/rtm-autoresearch-3928-centered.npz) · [시간](../research/results/rtm-autoresearch-3928-centered.json)
+
+[순서 331305](../research/results/rtm-autoresearch-3929-centered.npz) · [시간](../research/results/rtm-autoresearch-3929-centered.json)
+
+| 개발 시험 | R3904 내부 | 이번 내부 | 이번 직접 | 관계 제거 | 원래 이력 − 교환 평균 | 이 차이의 내부 − 직접 |
+|---|---:|---:|---:|---:|---:|---:|
+| R3086 | 45.3362 | 46.0036 | 44.7298 | 45.2322 | 2.3855 | −0.5505 |
+| R3246 | 31.3864 | 35.1219 | 32.4512 | 35.1625 | −0.1299 | 1.6374 |
+| R3456 | 3.8221 | 4.9480 | 7.1419 | 7.7646 | −1.5606 | −1.6618 |
+
+처음 네 열은 첫 확인 대비 Brier 감소량의 10⁶배다. 뒤 두 열은 같은 단위의 이득 차이다. 다섯 순서의 평균으로 R3904보다 8/12에서 오차가 작았다. 교환보다 실제 배정이 나은 조건은 2개에서 6개로, 내부의 배정 기여가 직접보다 큰 조건은 1개에서 6개로 늘었지만 둘 다 8개에 못 미쳤다. 같은 목표로 훈련한 직접과 관계 제거를 앞선 조건은 각각 6개와 5개였다. 보호 구간별 손해 수는 내부와 관계 제거 모두 0·2·10개였다. R3456의 시점 이동 규칙 변경 중에는 −182.5443과 −181.7061로 R3904보다 나빠졌다. 단측 95% 동시 하한 60개 중 양수는 없었고 후보를 채택하지 않았다.
+
+각 순서에서 32,742개 행을 읽고 80회 갱신했다. 학습 시간 합계는 내부 182.71초, 직접 0.798초였다. 공통 계산과 초기화를 뺀 판독은 내부 15.49초, 관계 제거 15.43초, 직접 0.00968초였다. 여섯 문장의 일반 로짓은 각 학습 전후에 같았다. 학습 검산 차이는 1.02×10⁻¹¹ 미만이고 채점 검산 차이는 2.50×10⁻¹⁶ 미만이었다. 두 채점 파일은 같았다.
+
+### R3945 전이용 입력 고정
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/db2d30d5) · [내보내기](../research/evaluations/rtm_carry_online_budget_centered_export.py) · [입력](../research/results/rtm-autoresearch-3945-centered-input.npz) · [백본 판독](../research/evaluations/rtm_carry_online_budget_centered_port.py)
+
+Qwen3.5-0.8B의 다섯 가중치와 출처 파일 해시, 중복을 제거한 입력 6,971개만 담았다. 원래 시험의 정답과 입력의 배치 정보는 포함하지 않았다. GB10에 보낸 입력의 SHA-256은 `ad2fa366354d62175adbba76190249347fbba0594904dcc0cc87940dc792b57e`이다. 네트워크를 끈 CPU 컨테이너마다 CPU 4개와 메모리 7 GiB를 할당하고 체크포인트를 읽기 전용으로 열었다. R3526과 같은 파일 기반 로더를 검산했다. 고유 입력 순서와 판독 순서를 복원하는 검사는 로컬에서 수행한다.

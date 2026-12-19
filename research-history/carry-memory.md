@@ -1592,6 +1592,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [판독 결과를 이력 사이에서 교환한 검사](../research/results/rtm-autoresearch-3924-history-swap.json)에서 실제 짝이 같은 집단 안의 무작위 짝보다 평균 오차가 작은 조건은 내부 교정 기준 2/12였다. 교환에 따른 손해가 직접 학습보다 큰 조건은 1/12였다. 이 방식은 개별 경험에 맞춘 내부 신호가 유용하다는 근거를 제공하지 못했다. 교환은 신호와 추가 확인 배정 확률의 연관도 바꾸므로 원인의 범위를 이 실험으로 한정한다.
 
+## 집단에 공통인 보상을 빼고 학습하면 자기 이력에 맞게 판단할까
+
+[개별 이력에 맞춘 교정](../research/results/rtm-autoresearch-3944-centered-score.json)은 직전 방식보다 세 개발 시험 모두에서 평균 오차가 줄었다. 자기 이력에 맞는 신호가 교환 평균보다 유리한 조건도 12개 중 2개에서 6개로 늘었다. 같은 학습 목표를 쓴 직접 계산보다 나은 조건은 6개, 관계 쓰기를 끈 대조보다 나은 조건은 5개였다. 규칙 변경 중 두 구간은 오히려 손해가 커졌다. 60개 비교에서 양의 동시 하한이 없어 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2373,6 +2377,10 @@ check_result online_budget_correction_score 3904-correction-score
 python research/evaluations/rtm_carry_online_budget_common_blend.py --check
 check_result online_budget_common_blend 3912-common-blend
 check_result online_budget_history_swap 3924-history-swap
+python research/evaluations/rtm_carry_online_budget_centered_correction_score.py --check
+check_result online_budget_centered_correction_score 3944-centered-score
+python research/evaluations/rtm_carry_online_budget_centered_export.py "$work/3945-centered-input.npz"
+cmp "$work/3945-centered-input.npz" research/results/rtm-autoresearch-3945-centered-input.npz
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
