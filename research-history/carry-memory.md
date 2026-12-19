@@ -2496,6 +2496,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [요청 직전까지의 근거를 복원](experience-trust-followup.md#r53545357-추가-확인을-요청할-이력을-다시-선택한-결과)하니 과거 성적을 반영한 배정은 매번 초기화한 배정과 131,072쌍 중 345쌍에서 달랐다. 같은 이력을 여러 번 짝지은 모의 재생이다.
 
+## 과거 성적으로 확인할 이력을 바꾸면 도구 예측도 나아질까
+
+[두 이력을 모두 채점한 결과](experience-trust-followup.md#r5358-추가-확인-대상을-바꾼-뒤-쌍의-양쪽을-채점한-결과) 과거 성적을 반영해 확인 대상을 고르면 16조건 모두 표준 고정 배정보다 평균 오차가 컸다. 배정 차이의 동시 구간은 모두 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3600,6 +3604,7 @@ python research/evaluations/rtm_carry_online_budget_stream_request.py 5354 5355 
 for run in 5354 5355 5356 5357; do
   cmp "$work/rtm-autoresearch-$run-stream-request.npz" "research/results/rtm-autoresearch-$run-stream-request.npz"
 done
+check_result online_budget_stream_allocation 5358-stream-allocation
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
