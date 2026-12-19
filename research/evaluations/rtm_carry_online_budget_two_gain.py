@@ -46,10 +46,18 @@ def train(gates, ref):
     return stats
 
 
-def forecast(obs, raw, models, gates):
+def forecast(obs, raw, models, gates, *, replacement=None):
     shared, fixed = map(torch.from_numpy, (obs[3], obs[5]))
     ctx = prior.context(shared)
     k = indices(shared, fixed)
+    original = fixed
+    if replacement is not None:
+        if (
+            replacement.shape != fixed.shape
+            or not ((replacement >= 0) & (replacement <= 1)).all()
+        ):
+            raise ValueError("Invalid alternative forecast")
+        fixed = replacement
     z = torch.from_numpy(raw)
     a = z[:, 1]
     p = gates[1](ctx, a)
@@ -64,7 +72,12 @@ def forecast(obs, raw, models, gates):
     torch.testing.assert_close(
         off, p + models[0].table[0, k] * (fixed - p), rtol=0, atol=1e-14
     )
-    unit = models[0](k, p, fixed, d, refit=True)
+    if replacement is None:
+        unit = models[0](k, p, fixed, d, refit=True)
+    else:
+        unit = models[0](k, p, original, d)
+        inactive = models[0].table[0, k] == 0
+        assert torch.equal(own[0][:, inactive], unit[:, inactive])
     prev = [gates[u](ctx, z[:, r]) for u, r in ((0, 0), (2, 2), (3, 4))]
     return torch.stack(
         [
