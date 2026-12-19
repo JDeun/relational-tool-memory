@@ -2000,6 +2000,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [학습한 어댑터](../research/runtime/rtm_phase_trust.py)는 관측 시점과 관계 판독의 변화에 따라 첫 확인을 유지하거나 다섯 가지 정정 중 무엇을 얼마나 쓸지 선택한다. [세 시험 중 한 시험씩 제외하고 학습한 결과](../research/results/rtm-autoresearch-5146-gate-phasefit.json)에서 세 후보가 각각 12개 전체 조건 모두 같은 가중치의 관계 제거보다 나았다. 직접 계산보다 좋은 조건은 8개, 8개, 2개였다. 최악 구간의 손해가 남아 채택하지 않았다. [비교와 재현](experience-trust-followup.md#r5145와-r5146-관측-시점별로-경험을-선택하는-층의-결과)
 
+## 상태가 같은 다른 경험에서도 같은 이득을 얻을까
+
+[상태별 평균과 무작위 교체에 따른 결과](../research/results/rtm-autoresearch-5147-gate-alignment.json)에서 같은 상태의 판독을 무작위로 섞었을 때의 기대 오차보다 원래 내부 판독의 오차가 작은 조건은 10개, 12개, 12개였다. 직접 계산도 세 후보에서 모두 12개였다. [선택한 이력의 기여](experience-trust-followup.md#r5147-상태별-평균과-무작위-교체-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2966,6 +2970,7 @@ check_result online_budget_gate_continuous 5139-gate-continuous
 check_result online_budget_gate_archive 5144-gate-archive
 check_result online_budget_gate_basis 5145-gate-basis
 check_result online_budget_gate_phasefit 5146-gate-phasefit
+check_result online_budget_gate_alignment 5147-gate-alignment
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
