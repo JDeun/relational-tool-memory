@@ -1734,6 +1734,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [새 요청 65,536개의 독립 시험 R4540](../research/results/rtm-autoresearch-4540-short-trial.json)에서 Qwen R4476은 네 조건 모두 직접 계산과 관계 쓰기를 끈 경우보다 평균 오차가 작았다. 고정 갱신 F에는 한 조건에서만 앞섰고, 짧은 변화가 일어난 두 조건에서 한 번만 확인한 경우보다 오차가 컸다. Qwen R4388과 같은 가중치를 적용한 Gemma도 이 두 조건에서는 손해였다. 96개 비교 중 통계적 우위를 확인한 경우는 없었다. 세 후보 모두 20개 보호 구간 중 11개에서 손해가 나서 채택하지 않았다. [구간과 판독 효과](experience-trust-followup.md#r4540-짧은-변화에-대한-독립-시험-결과)
 
+## 짧은 고장에서 다음 관측을 기다려도 만회할 수 있을까
+
+[독립 시험의 복구 상한 R4576](../research/results/rtm-autoresearch-4576-short-ceiling.json)에서 후속 관측부터 매번 정답을 알고 원인과 결과의 반영률을 골라도 시점 이동의 두 고장 구간에서 첫 확인보다 손해였다. 두 Qwen 후보와 Gemma, 각각의 직접 계산에서 공통으로 나타났다. 첫 판단을 그대로 두고 이후의 두 반영률만 개선하는 것으로는 이 손해를 없앨 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2598,6 +2602,7 @@ python research/evaluations/rtm_carry_online_budget_short_joint.py --check
 check_result online_budget_short_joint 4629-short-joint
 python research/evaluations/rtm_carry_online_budget_short_score.py
 check_result online_budget_short_trial 4540-short-trial
+check_result online_budget_short_ceiling 4576-short-ceiling
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
