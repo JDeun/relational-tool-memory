@@ -19051,7 +19051,7 @@ R4352의 훈련 자료에서 공통 반영률 10,201쌍 중 (1,1)이 선택됐�
 
 | 개발 시험 | 내부 | H 제거 | 직접 | 관계 제거 F | 학습 후에만 적용 R4276 | R4164 |
 |---|---:|---:|---:|---:|---:|---:|
-| R3086 | 44.4892 | 44.3894 | 44.4513 | 44.6121 | 44.8125 | 45.3644 |
+| R3086 | 44.4892 | 44.3893 | 44.4513 | 44.6121 | 44.8125 | 45.3643 |
 | R3246 | 33.6415 | 32.9797 | 32.5898 | 33.9697 | 33.8574 | 35.7824 |
 | R3456 | −4.7609 | −4.7533 | −4.7114 | −5.4752 | −5.4546 | 8.1589 |
 
@@ -19106,3 +19106,46 @@ R4364에서 두 반영률 모두 1일 때 훈련 전체에서 최적이었지만
 R4365~4369에서 Qwen3.5-0.8B 내부, 직접, 혼합 미분과 작은 신경망을 훈련한다. R4370~4374에서 독립 행렬을 훈련한다. 입력과 판독 시점, 초기값과 순서 331301~331305, Adam 0.01, 80회 갱신, 32,742행, 6,971개 판독과 비용 기록 방식은 R4352를 유지한다. 손실과 미분은 원래 예측식에서 다시 계산해 검산한다. 발동률은 예측 차이가 있는 시점에 해당 축이 1보다 작아진 가중 비율로 보고한다. 사후 구간 표지와 정답은 판독에 제공하지 않는다.
 
 R4388은 내부 대 직접, 혼합 미분, 작은 신경망, 같은 가중치의 쌍선형 근사, 관계 제거 (1,1), 첫 확인, 원인만 1로 고정, 원인별 결과만 1로 고정, F, 독립 행렬, R4164 내부, R4352 내부를 비교한다. R3086·3246·3456의 12개 개발 조건에서 시드 438801~438806의 20,000회 짝지은 묶음 재표집으로 144개 단측 95% 동시 하한을 구한다. 전부 양수이고 첫 확인보다 손해인 보호 구간이 60개 중 하나도 없어야 통과다. 고장 후 복귀 12곳 중 과반에서 (1,1)보다 나아지되 전체 조건에서는 R4164의 우위를 뒤집지 못할 것으로 예상한다. 개발 결과는 새 독립 증거로 쓰지 않는다.
+
+### R4352 원인 확률과 원인별 예측을 따로 조절한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/617fd36b) · [학습](../research/evaluations/rtm_carry_online_budget_posterior_pair.py) · [채점](../research/evaluations/rtm_carry_online_budget_posterior_pair_score.py) · [원본](../research/results/rtm-autoresearch-4352-posterior-pair.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4329-posterior.npz) · [처리 시간](../research/results/rtm-autoresearch-4329-posterior.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4330-posterior.npz) · [처리 시간](../research/results/rtm-autoresearch-4330-posterior.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4331-posterior.npz) · [처리 시간](../research/results/rtm-autoresearch-4331-posterior.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4332-posterior.npz) · [처리 시간](../research/results/rtm-autoresearch-4332-posterior.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4333-posterior.npz) · [처리 시간](../research/results/rtm-autoresearch-4333-posterior.json)
+
+독립 행렬의 [순서 331301](../research/results/rtm-autoresearch-4334-posterior-direct.npz) · [순서 331302](../research/results/rtm-autoresearch-4335-posterior-direct.npz) · [순서 331303](../research/results/rtm-autoresearch-4336-posterior-direct.npz) · [순서 331304](../research/results/rtm-autoresearch-4337-posterior-direct.npz) · [순서 331305](../research/results/rtm-autoresearch-4338-posterior-direct.npz) · [처리 시간](../research/results/rtm-autoresearch-4338-posterior-times.json)
+
+원인 확률의 반영률 u와 원인별 예측의 반영률 v를 서로 다른 좌표에서 얻었다. 아래는 네 개발 조건의 첫 확인 대비 Brier 감소량에 10⁶을 곱한 평균이다. 한 축을 고정하는 대조는 다른 축에 같은 내부 판독값을 썼다.
+
+| 개발 시험 | 내부 | 직접 | 독립 행렬 | 관계 제거 F | u 고정 0.8 | v 고정 1 | 두 값 모두 1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 44.0694 | 43.8636 | 43.0881 | 44.6121 | 44.4513 | 44.2240 | 45.3533 |
+| R3246 | 33.9459 | 34.8294 | 36.6684 | 33.9697 | 33.8029 | 34.0926 | 37.8189 |
+| R3456 | −5.7483 | −6.2709 | −7.0543 | −5.4752 | −5.2706 | −5.9541 | −12.4769 |
+
+v를 고정한 경우보다 12개 조건 중 6개에서만 나아 과반이라는 예측이 빗나갔다. u 고정 및 관계 제거에 각각 4개, 직접과 독립 행렬에 각각 6개, 혼합 미분에 3개, 작은 신경망과 쌍선형 근사에 각각 4개, 첫 확인에 9개, 두 값 모두 1인 경우와 R4328에 각각 5개, R4164에 3개에서 앞섰다. 144개 단측 95% 동시 하한이 모두 0 이하였다. 첫 확인보다 손해인 구간은 내부와 직접이 각각 18개, 독립 행렬과 F가 각각 16개였다. 채택하지 않았다.
+
+R4364에 이어 고장 후 복귀 구간을 따로 살폈다. 전부 반영하는 규칙보다 12곳 중 10곳에서 나았지만 직접보다 나은 곳은 2곳이었다. 평균은 내부 36.906, 직접 38.915, 전부 반영 32.117, F 37.422, R4164는 52.191이었다. 부분 반영의 이득을 내부 기억만의 성과로 볼 수 없다. R3456 시점 이동 규칙 변경에서는 −195.459와 −194.902였다.
+
+훈련 손실과 미분 검산의 차이는 각각 1.06×10⁻¹⁵과 1.66×10⁻¹⁶ 미만이었다. 다섯 순서의 학습 시간 합은 내부 181.854초, 직접 0.985초, 독립 행렬 0.726초였다. 공통 처리와 초기화 제외 판독은 내부 15.939초, 관계 제거 16.748초, 직접 0.00938초, 독립 행렬 0.00457초였다. 여섯 일반 문장의 로짓과 관계 제거 중립성을 점검했다. 판독 검산은 8.79×10⁻¹², 같은 관측 경로 간 차이는 2.08×10⁻¹³ 미만이었다. 두 번 채점한 결과가 같았다. R4364와 R4328에서 대조값을 읽어 재계산하고 144개 평균과 하한을 검산한 최대 차이는 7.59×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_posterior_pair
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "$p.py" --independent
+python "${p}_score.py" --check
+python "${p}_score.py"
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치를 쓰면 학습 명령을 생략한다.
