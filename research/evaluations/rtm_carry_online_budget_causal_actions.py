@@ -56,25 +56,18 @@ def events(doc, values, reply, sched):
     return h, f, k, groups, changed, err
 
 
-def collect(i, doc, y, masks, ref, folder, held=False):
-    n = i + 4 * int(held)
-    dest = path(n, folder)
-    assert not dest.exists()
-    source = s.transfer.duration.path(i) if held else s.head.protocol.duration.path(i)
-    assert t.sha(source) == ref["hash"]
-    with np.load(source) as z:
-        values = z["values"]
-    reply, _ = (s.transfer.trial.forecast if held else s.old).inputs(i, doc)
-    with np.load(s.path(n)) as z:
-        assert str(z["duration"]) == ref["hash"]
-        keys = z["keys"].tolist()
-        original = z["b"]
-    b = np.zeros((*original.shape[:-1], 4, len(ACTIONS)))
+def matrices(doc, y, masks, values, reply, keys, original, split=None):
+    count = 8 if split is None else 16
+    b = np.zeros((2, count, 24, 3, 8, 4, len(ACTIONS)))
     c = np.zeros_like(b)
     actual = np.zeros((len(keys), len(ACTIONS)))
     prefix = 0.0
     for sched, name in enumerate(s.old.forecast.SCHEDULES):
         h, f, k, group, d, e = events(doc, values, reply[sched], sched)
+        if split is not None:
+            extra, err = split(doc, sched)
+            group = group + 8 * extra[h, f, k].astype(int)
+            e = max(e, err)
         prefix = max(prefix, e)
         w = doc["prob"][sched, h, f]
         err = y[h, k] - doc["one"][sched, h, f, k]
@@ -93,7 +86,7 @@ def collect(i, doc, y, masks, ref, folder, held=False):
         actual[pos] = weights @ (err[:, None] ** 2 - (err[:, None] - d) ** 2)
         for x, z, pe in s.origin.axes(doc, sched, reply[sched]):
             prefix = max(prefix, pe)
-            for g in range(8):
+            for g in range(count):
                 use = group == g
                 if not use.any():
                     continue
@@ -119,12 +112,32 @@ def collect(i, doc, y, masks, ref, folder, held=False):
     assert (
         prefix < 1e-8 and np.isfinite(b).all() and np.isfinite(c).all() and c.min() >= 0
     )
-    projection = float(abs(b[..., :2].reshape(original.shape) - original).max())
+    totals = b if split is None else b[:, :8] + b[:, 8:]
+    projection = float(abs(totals[..., :2].reshape(original.shape) - original).max())
     assert projection < 1e-14, projection
     # The corrected indicator always lands on a vertex, so cross-corner terms vanish.
     restored = (b - c).sum((1, -2))[:, :, :, t.METHODS.index("corrected")]
     error = float(abs(restored - actual[None, :, None, :]).max())
     assert error < 1e-14, error
+    return b, c, actual, prefix, projection, error
+
+
+def collect(i, doc, y, masks, ref, folder, held=False):
+    n = i + 4 * int(held)
+    dest = path(n, folder)
+    assert not dest.exists()
+    source = s.transfer.duration.path(i) if held else s.head.protocol.duration.path(i)
+    assert t.sha(source) == ref["hash"]
+    with np.load(source) as z:
+        values = z["values"]
+    reply, _ = (s.transfer.trial.forecast if held else s.old).inputs(i, doc)
+    with np.load(s.path(n)) as z:
+        assert str(z["duration"]) == ref["hash"]
+        keys = z["keys"].tolist()
+        original = z["b"]
+    b, c, actual, prefix, projection, error = matrices(
+        doc, y, masks, values, reply, keys, original
+    )
     np.savez_compressed(
         dest,
         run=5020 + n,

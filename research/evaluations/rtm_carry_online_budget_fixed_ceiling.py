@@ -28,7 +28,7 @@ def support(z):
     # One read per branch. Its four corners each choose a separate action.
     best = z.max(axis=-1).clip(min=0).sum(axis=-1)
     choice = best.argmax(axis=-1)
-    selected = z[np.arange(len(z))[:, None], np.arange(8), choice]
+    selected = z[np.arange(len(z))[:, None], np.arange(z.shape[1]), choice]
     active = selected.max(-1) > 0
     action = selected.argmax(-1)
     return best.max(-1).sum(-1), choice, active, action
@@ -53,7 +53,11 @@ def search(base, guards, mask):
         grad = (
             (
                 guards[
-                    :, np.arange(8)[None, :, None], read[:, :, None], np.arange(4), act
+                    :,
+                    np.arange(base.shape[1])[None, :, None],
+                    read[:, :, None],
+                    np.arange(4),
+                    act,
                 ]
                 * use
             )
@@ -75,7 +79,7 @@ def proof(raw, main, rows, weights, readers):
     assert all(x >= 0 for _, x in use)
     actions = raw.shape[-1] // 4
     result = []
-    for g in range(8):
+    for g in range(raw.shape[3]):
         candidates = []
         for a, m, r in readers:
             values = []
@@ -122,13 +126,13 @@ def report():
 
 
 def bounds(ref, keys, b):
-    dim = b.shape[-1]
-    assert dim % 4 == 0 and b.shape == (8, 2, 8, 24, 3, 8, dim)
+    groups, dim = b.shape[2], b.shape[-1]
+    assert dim % 4 == 0 and b.shape == (8, 2, groups, 24, 3, 8, dim)
     raw = (
         b.transpose(0, 3, 1, 2, 4, 5, 6)
-        .reshape(2, 4, 24, 2, 8, 3, 8, dim)
+        .reshape(2, 4, 24, 2, groups, 3, 8, dim)
         .swapaxes(1, 2)
-        .reshape(48, 4, 2, 8, 3, 8, dim)
+        .reshape(48, 4, 2, groups, 3, 8, dim)
     )
     labels = ref["keys"]
     assert labels == [p + "/" + k for p in game.PANELS for k in keys]
@@ -144,7 +148,7 @@ def bounds(ref, keys, b):
                 for a, m, r in readers
             ],
             axis=2,
-        ).reshape(48, 8, len(readers), 4, dim // 4)
+        ).reshape(48, groups, len(readers), 4, dim // 4)
         assert np.isfinite(z).all()
         allowed = np.array(
             [
@@ -178,10 +182,10 @@ def bounds(ref, keys, b):
     return results
 
 
-def test(actions=2):
+def test(actions=2, groups=8):
     # Enumerate all legal corner policies for two readers in one branch.
     rng = np.random.default_rng(501901)
-    z = rng.normal(size=(5, 8, 2, 4, actions))
+    z = rng.normal(size=(5, groups, 2, 4, actions))
     val, r, use, act = support(z)
     scores = np.concatenate([z, np.zeros((*z.shape[:-1], 1))], -1)
     choices = np.indices((actions + 1,) * 4).reshape(4, -1)
@@ -189,7 +193,7 @@ def test(actions=2):
     assert abs(val - brute).max() < 1e-12
     selected = z[
         np.arange(5)[:, None, None],
-        np.arange(8)[None, :, None],
+        np.arange(groups)[None, :, None],
         r[:, :, None],
         np.arange(4),
         act,
