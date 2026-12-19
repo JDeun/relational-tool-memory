@@ -2280,6 +2280,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5291 계획](experience-trust-followup.md#r5291-과거-자료에서-손해를-막는-조건을-학습하면-급격한-오류율-하락에도-안전할까)은 1% 오류에서 손해를 막는 행동 조합을 과거 자료에서 고른 뒤 다음 자료로 옮긴다.
 
+## 과거에 손해가 없던 행동이 다음 경험도 보호할까
+
+[R5291 결과](experience-trust-followup.md#r5291-학습-자료의-손해-제한을-다음-이력으로-옮긴-결과)에서 내부 두 후보 모두 하락 직후 손해를 줄였으나 직접 계산만 두 후보에서 순이득을 냈다. [R5292 계획](experience-trust-followup.md#r5292-가장-강한-학습형-직접-계산에-내부-관계-보정이-추가-이득을-줄까)은 강한 직접 계산을 그대로 두고 내부 판독의 추가 가치를 측정한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3320,6 +3324,7 @@ check_result online_budget_paired_blocks 5287-paired-blocks
 check_result online_budget_delayed_posterior 5288-delayed-posterior
 check_result online_budget_proposal_bound 5289-proposal-bound
 check_result online_budget_routed_transfer_score 5285-routed-transfer
+check_result online_budget_calibrated_safety 5291-calibrated-safety
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
