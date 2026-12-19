@@ -29286,3 +29286,17 @@ R5535와 R5552를 채점하기 전에 다음 진단을 등록한다. 추가 확�
 a에서 p 방향으로 움직인 양을 d₁, a에서 m 방향으로 움직인 양을 d₂라 두면 주 예측 x의 오차 감소량은 (d₁+d₂)(2y−x−a)다. 이 식으로 두 방향의 기여를 나누고, 각 방향만 썼을 때의 오차 감소량에서 d₁d₂를 뺀 값과의 일치도 검사한다. 이 분해는 두 방향 중 어느 것을 먼저 적용하는지에 따른 추가 효과를 대칭으로 평균한다. 모델 내부 반응이 제공한 이득은 같은 요청에서 계수를 유지한 채 내부 공동 반응을 끈 대조와의 차이로 별도 측정한다. 직접 계산한 주의 계수, 기존 은닉 반응으로 복원한 대조, 첫 확인과도 비교한다.
 
 두 자료 모두에서 새 가정으로 전환할 때가 0 이하에 머물 때보다 m 방향의 평균 가중치와 요청당 기여가 클 것으로 예상한다. 복귀할 때는 양수에 머물 때보다 p 방향의 기여가 클 것으로 예상한다. 경로 가중치가 0인 비교는 판정하지 않는다. 가중치 합, 절대 이동량, 기여, 대조 차이를 보관한다. 적용 가능한 요청에 조건부인 평균과 전체 요청당 기여를 구분하고 R5552의 전체 비율, 패널별 점수와 대조 차이를 10⁻¹² 이내로 재현한다. 이 진단에는 새 학습과 후보 선택이 없다. 같은 자료에서 나온 구간 간 차이는 독립적인 인과 효과로 해석하지 않는다.
+### R5553 신뢰 조절의 기여 계산과 첫 자료의 원본
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/44093dbf183a892faffbde0203bb381757c49664) · [기여 계산](../research/evaluations/rtm_carry_online_budget_confirmation_attribution.py) · [분류와 기여 검산](../tests/test_confirmation_attribution.py)
+
+R5552가 예측과 점수를 확정한 뒤 그때 사용한 비율을 별도로 집계한다. 새 모형을 적합하지 않고 저장된 계수를 사용한다. 두 방향의 이동이 서로 상쇄되면 최종 예측의 차이는 0이더라도 각 기여는 양수와 음수로 나뉠 수 있다. 이동한 크기와 오차를 줄인 정도를 구분한다.
+
+아래 R5264 자료의 원본 12개는 생성 로그의 SHA-256과 대조했다. 같은 관측을 공유하는 경로의 검산 오차는 최대 1.43×10⁻¹⁴ 미만이었다. 원인별 확률 합과 예측을 검산한 최대 오차는 4.89×10⁻¹⁵ 미만이었다. Qwen의 서로 다른 입력은 총 9,771행이다. 표본에서 전체 판독과 단축 판독의 차이는 1.31×10⁻¹¹ 미만, 경험 또는 관계를 제거한 공동 반응의 크기는 2.59×10⁻¹³ 미만이었다. 원본과 기존 정정 상태를 복원한 표본은 모두 이전 판독과 일치했다. 네 묶음 모두 일반 입력 여섯 건의 로짓이 유지됐다. 동일한 일반 입력을 반복한 결과다.
+
+|묶음|시작 시점|원인 확률|Qwen 내부 반응|
+|---|---|---|---|
+|1|[R5527](../research/results/rtm-autoresearch-5527-confirmation-onset.npz)|[R5536](../research/results/rtm-autoresearch-5536-confirmation-cause-mix.npz)|[R5544](../research/results/rtm-autoresearch-5544-confirmation-onset-hidden.npz)|
+|2|[R5528](../research/results/rtm-autoresearch-5528-confirmation-onset.npz)|[R5537](../research/results/rtm-autoresearch-5537-confirmation-cause-mix.npz)|[R5545](../research/results/rtm-autoresearch-5545-confirmation-onset-hidden.npz)|
+|3|[R5529](../research/results/rtm-autoresearch-5529-confirmation-onset.npz)|[R5538](../research/results/rtm-autoresearch-5538-confirmation-cause-mix.npz)|[R5546](../research/results/rtm-autoresearch-5546-confirmation-onset-hidden.npz)|
+|4|[R5530](../research/results/rtm-autoresearch-5530-confirmation-onset.npz)|[R5539](../research/results/rtm-autoresearch-5539-confirmation-cause-mix.npz)|[R5547](../research/results/rtm-autoresearch-5547-confirmation-onset-hidden.npz)|

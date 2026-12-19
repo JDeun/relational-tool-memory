@@ -182,9 +182,13 @@ class Study(g.Study):
                 )
                 pred, rates = predictions(choices, coeff, at, pt, mt)
                 self.measure(i, t, pred, p, y, u, v, w, sel)
+                self.record(i, t, d, active, pred, rates, y, w, sel)
                 detail = np.concatenate([np.ones_like(rates[..., :1]), rates], axis=-1)
                 self.rates[i, t] += sel @ np.einsum("urn,rnd->und", w, detail)
         print("fit" if train else "eval", i, t, flush=True)
+
+    def record(self, i, t, d, active, pred, rates, y, w, sel):
+        """Optional diagnostics after the forecast and main score are fixed."""
 
     def finish(self, labs, ref):
         result = super().finish(labs, ref)
