@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 
@@ -112,7 +113,7 @@ def aggregate(out, labs, ref, new):
 
 
 @torch.no_grad()
-def evaluate(new, root, dest):
+def replay(new, root, dest, measure=None):
     path = dest / (secondary.DEST.name if new else prev.DEST.name)
     ref = json.loads(path.read_text())
     assert source.sha(dest / base.DEST.name) == prev.LOCK
@@ -131,11 +132,15 @@ def evaluate(new, root, dest):
         assert source.sha(files[0]) == base.src.refresh.LOCK
         assert source.sha(files[1]) == json.loads(base.src.DEST.read_text())["reads"]
         _, _, _, labs, load = base.src.side.dataset(root)
-    out = np.zeros((4, 2, 2, 20, fixed.N, 8))
+    pooling = measure is None
+    if pooling:
+        out = np.zeros((4, 2, 2, 20, fixed.N, 8))
     with (
         np.load(files[0]) as z,
         np.load(files[1]) as f,
-        patch.multiple(prev, past=policies, compress=compress),
+        patch.multiple(prev, past=policies, compress=compress)
+        if pooling
+        else nullcontext(),
     ):
         for i in range(4):
             heads = [
@@ -156,7 +161,7 @@ def evaluate(new, root, dest):
                 with source.read(f"{5251 + i}-variance-duration") as r:
                     values = r["values"]
                 schedule = prev.allocation(i)
-            for t, stats in enumerate(schedule):
+            for t, stats in enumerate(schedule if pooling else (None, None)):
                 d = (
                     fixed.fixed(i, t, data, params, gemma[0][i], mass)
                     if new
@@ -168,8 +173,13 @@ def evaluate(new, root, dest):
                 streams = base.inputs(
                     d, values, t, context, f[f"scores{i}"], z[f"table{i}"]
                 )
-                out[i, t] = prev.evaluate(d, labs[i], streams, heads, stats)
+                if pooling:
+                    out[i, t] = prev.evaluate(d, labs[i], streams, heads, stats)
+                else:
+                    measure(i, t, d, labs[i], streams, heads, values)
             print(new, i, flush=True)
+    if not pooling:
+        return labs, ref
     return {
         "source": source.sha(path),
         "target": ref["target"],
@@ -185,7 +195,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     torch.set_num_threads(1)
     data = {
-        key: evaluate(j, args.root, source.ROOT)
+        key: replay(j, args.root, source.ROOT)
         for j, key in enumerate(("R5264", "R5473"))
     }
     doc = {
