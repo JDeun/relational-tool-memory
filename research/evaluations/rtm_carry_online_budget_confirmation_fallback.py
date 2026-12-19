@@ -115,12 +115,8 @@ class Study:
                 shift, context = self.action(at, first, q, x[..., -12:], bd, u, v)
                 if train:
                     for n, design in enumerate(choices):
-                        r.base.add(
-                            self.stats[fold, n],
-                            design * shift.unsqueeze(-1),
-                            a,
-                            w,
-                            y,
+                        self.accumulate(
+                            fold, n, design * shift.unsqueeze(-1), a, w, y, sel, t
                         )
                     continue
                 coeff = torch.from_numpy(
@@ -129,6 +125,9 @@ class Study:
                 forecasts = self.predictions(coeff, choices, at, first, w, cur, context)
                 self.measure(i, t, forecasts, p, y, u, v, w, sel)
         print("fit" if train else "eval", i, t, flush=True)
+
+    def accumulate(self, fold, n, x, a, w, y, sel, t):
+        r.base.add(self.stats[fold, n], x, a, w, y)
 
     def action(self, at, first, q, direct, bd, u, v):
         return first - at, None
