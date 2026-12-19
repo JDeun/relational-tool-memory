@@ -103,7 +103,7 @@ def summarize(blocks):
 
 
 @torch.no_grad()
-def report():
+def report(observer=None):
     path = f.ROOT / "rtm-autoresearch-5305-repair-routed-outcomes.json"
     srcpath = f.ROOT / "rtm-autoresearch-5292-direct-anchor.json"
     assert f.pred.sha(path) == LOCK and f.pred.sha(srcpath) == prev.LOCKS[1]
@@ -152,6 +152,25 @@ def report():
                     raw,
                     other[seed],
                 )
+                if observer is not None:
+                    observer(
+                        i,
+                        name,
+                        j,
+                        seed,
+                        obs,
+                        models,
+                        reads,
+                        one,
+                        y,
+                        stacks[seed],
+                        raw,
+                        other[seed],
+                        v,
+                        test,
+                        tables,
+                        cuts,
+                    )
                 regular[j] += v[0] / 5
                 for e, env in enumerate(risk.ENVS):
                     key = env + "/" + name + "/initial"

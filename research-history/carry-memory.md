@@ -2344,6 +2344,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5305의 두 단계 비교](experience-trust-followup.md#r5305-r4476에서-직접-예측과-보정의-원인-순서를-함께-바꾼-결과)에서 R4476 내부 보정 예측기도 내부 정정이 직접 정정보다 여덟 조합 모두 뒤졌다. 예측기별 오류 유지 기준이 달라 예측기 사이의 절대 성능은 별도로 비교한다.
 
+## 직접 정정 뒤 내부 판독의 이득이 남을까
+
+[R5306의 부분 개입](experience-trust-followup.md#r5306-직접-정정-뒤-두-백본을-비교한-부분-개입-결과)에서는 두 백본 모두 학습형 직접 계산 대비 유의한 우위를 확인하지 못했다. [R5307 재검사](experience-trust-followup.md#r5307-공통-예측기의-원인-입력까지-일관되게-바꾼-재검사)는 원래 순서로 남아 있던 입력도 바꾼다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3400,6 +3404,7 @@ check_result online_budget_repair_midrank 5302-repair-midrank
 check_result online_budget_midrank_blocks 5303-midrank-blocks
 check_result online_budget_repair_outcomes 5304-repair-outcomes
 check_result online_budget_repair_routed_outcomes 5305-repair-routed-outcomes
+check_result online_budget_repair_common 5306-repair-common
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
