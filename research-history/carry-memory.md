@@ -1608,6 +1608,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [양쪽 쓰기를 표준화한 R4004](../research/results/rtm-autoresearch-4004-both-writes.json)는 같은 입력의 직접 결합보다 12개 조건 중 8개에서 오차가 작았다. 관계 기억을 끈 같은 모델에는 12개 모두 뒤졌다. 직전 내부 방식보다 나은 경우도 3개에 그쳤다. R3456에서 변화 시점을 옮긴 두 규칙 변경 구간의 손해는 약 12% 줄었지만 첫 확인보다 오차가 컸다. 이 변경은 채택하지 않았다.
 
+## 후속 관측이 첫 판단을 지지할 때만 보정하면 나아질까
+
+[두 시점의 부호를 확인한 R4020](../research/results/rtm-autoresearch-4020-confirm-sign.json)에서 새 입력을 쓴 R4004는 바로 보정할 때보다 12개 중 10개 조건에서 오차가 작았다. 같은 규칙을 쓴 직접 계산보다 나은 경우도 10개였지만, 관계 기억을 끄면 10개에서 오차가 더 작아졌다. 같은 묶음에서 허용 여부를 무작위로 돌려 쓴 경우를 앞선 조건은 7개였다. 두 계열 모두 사전 기준에 못 미쳤다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2400,6 +2404,8 @@ check_result online_budget_nonlinear_swap 3984-nonlinear-swap
 python research/evaluations/rtm_carry_online_budget_both_writes.py --check
 python research/evaluations/rtm_carry_online_budget_both_writes_score.py --check
 check_result online_budget_both_writes_score 4004-both-writes
+python research/evaluations/rtm_carry_online_budget_confirm_sign.py --check
+check_result online_budget_confirm_sign 4020-confirm-sign
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

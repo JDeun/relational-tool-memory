@@ -153,6 +153,7 @@ def family(model, ref, features, external, errdata):
     table = np.array(external["development"]["direction"]["beta"])
     labels = []
     draws = []
+    means_by_column = []
     rows = {}
     stats = {}
     errors = []
@@ -200,6 +201,7 @@ def family(model, ref, features, external, errdata):
                     )
                 b = np.concatenate(blocks)
                 errors.append(abs(b.mean(0) - (rows[key][0] - rows[key][1:])).max())
+                means_by_column.extend(b.mean(0))
                 columns.append(b)
                 labels.extend(f"{ref['run']}/{key}/{name}" for name in NAMES[1:])
             ns = np.random.default_rng(SEEDS[2 * i + j]).multinomial(
@@ -233,7 +235,13 @@ def family(model, ref, features, external, errdata):
     full = np.stack([v for k, v in rows.items() if k.endswith("/all")])
     means = full.reshape(3, 4, 7).mean(1)
     wins = (full[:, :1] > full[:, 1:]).sum(0)
-    point = (full[:, :1] - full[:, 1:]).ravel()
+    # Columns iterate environments before schedules. Rows were inserted in the reverse order.
+    point = np.array(means_by_column)
+    for label, value in zip(labels, point, strict=True):
+        _, rest = label.split("/", 1)
+        tag, name = rest.rsplit("/", 1)
+        expected = rows[tag][0] - rows[tag][NAMES.index(name)]
+        np.testing.assert_allclose(value, expected, atol=1e-15, rtol=0)
     info = {
         "source": ref["run"],
         "weights": ref["weights"],
