@@ -1834,6 +1834,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기존 자료에 대한 교차 검증 R4960](../research/results/rtm-autoresearch-4960-mixture-score.json)에서 Qwen 두 후보와 Gemma 한 후보 모두 네 번의 학습에서 내부 판독에 준 가중치가 0이었다. 일곱 공통 예측에 내부 판독을 더해도 이득이 같았다. 네 조건 모두 첫 확인보다 평균 오차는 작았지만 20개 보호 구간 중 7개에서 오차가 커졌다. 한 가지 비율을 모든 이력에 공유한 실험이다. [가중치와 검산](experience-trust-followup.md#r4960-내부-판독을-선택한-조합은-없었다)
 
+## 비율만 바꿔서 두 종류의 고장에 모두 대처할 수 있을까
+
+[공개 자료의 고정 비율 검산 R4961](../research/results/rtm-autoresearch-4961-guard-directions.json)에서 넷째 일정의 두 고장 구간은 서로 다른 처리가 필요했다. 기존 열 예측 중 첫 확인 이외의 예측에 조금이라도 비중을 두는 모든 고정 조합에서 둘 중 적어도 하나는 손해였다. 환경을 미리 알고 각각 다른 비율을 허용하면 두 환경 모두 보호 구간을 동시에 개선하는 조합이 있었다. 이 결과는 공개한 이력과 지정한 예측에 한정된다. [계산 근거](experience-trust-followup.md#r4961-넷째-일정의-두-고장-구간이-요구하는-비율이-다르다)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2739,6 +2743,7 @@ check_result online_budget_trust_envelope 4938-trust-envelope
 check_result online_budget_rollback_window 4939-rollback-window
 check_result online_budget_correction_archive 4940-archive-comparisons
 check_result online_budget_correction_stack 4960-mixture-score
+check_result online_budget_guard_directions 4961-guard-directions
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
