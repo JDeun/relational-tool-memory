@@ -1972,6 +1972,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [유지 확률을 추가한 R5129](../research/results/rtm-autoresearch-5129-gate-hold.json)에서 비율만 조절하면 손해를 피할 수 없던 네 구간의 평균 손해가 세 후보 모두 약 8% 감소했다. 네 구간 모두 첫 판단을 계속 유지한 경우보다 오차가 컸다. 여덟 조건 평균 이득은 줄었다. [훈련과 비교표](experience-trust-followup.md#r5129-확인-후에도-유지-비중을-학습한-결과)
 
+## 자기 이력의 기억을 다른 이력의 기억으로 바꾸면 성능이 떨어질까
+
+[기존 두 시험의 기억 교체 결과](../research/results/rtm-autoresearch-5134-gate-replacement.json)에서 Qwen R4476은 통상 환경 두 조건에서 원래 기억이 제거와 교체 양쪽보다 정확했다. 변화 시점과 기간을 바꾸면 두 조건 모두 교체와 제거가 더 정확했다. Qwen R4388은 네 조건 모두 교체가 더 정확했다. 원래 입력을 복원하면 이전 계산이 재현됐다. [교체 대상과 비교 수치](experience-trust-followup.md#r5134-다른-이력으로-두-번째-쓰기를-교체한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2928,6 +2932,7 @@ check_result online_budget_gate_local 5126-gate-local
 check_result online_budget_gate_mix 5127-gate-mix
 check_result online_budget_gate_oracle 5128-gate-oracle
 check_result online_budget_gate_hold 5129-gate-hold
+check_result online_budget_gate_replace_score 5134-gate-replacement
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
