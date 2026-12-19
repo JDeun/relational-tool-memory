@@ -2420,6 +2420,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [초기 요청의 신뢰도 표를 바꾼 시험](experience-trust-followup.md#r5328-단기-민감도가-큰-초기-요청만-바꾼-결과)에서 두 백본 모두 고장 중 손해는 줄고 복구 후 손해는 늘었다. 두 학습형 직접 보정에 평균으로 뒤졌다.
 
+## 원인 순서의 영향만 따로 학습하면 어떨까
+
+[보정 세기를 분리한 실험](experience-trust-followup.md#r5329-공통-예측과-원인-순서-보정의-세기를-분리한-결과)에서 보호 구간 손해가 Qwen 0개, Gemma 2개였다. 내부 후보는 같은 비율의 R4476 직접 보정에는 모든 조합에서 앞섰고 일반 F에는 평균으로 뒤졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3497,6 +3501,7 @@ check_result online_budget_matched_limit 5326-matched-limit
 check_result online_budget_group_shift 5327-group-shift
 check_result online_budget_strength_transfer_score 5321-strength-transfer-score
 check_result online_budget_early_trust 5328-early-trust
+check_result online_budget_centered_scale 5329-centered-scale
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
