@@ -19463,3 +19463,18 @@ Qwen3.5-0.8B에서 R4388·R4476·R4164의 다섯 학습 순서를 각각 실행�
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
 python research/evaluations/rtm_carry_online_budget_short_budget_audit.py --panels 1
 ```
+
+### R4510·R4514 두 번째 반복과 R4531의 시간 순서 검사
+
+[두 번째 관측](../research/results/rtm-autoresearch-4510-observations.json.gz) · [입력](../research/results/rtm-autoresearch-4514-replication-inputs.npz) · [의도적으로 미래 관측을 노출하는 검사](../research/evaluations/rtm_carry_online_budget_short_falsify.py) · [검사 결과](../research/results/rtm-autoresearch-4531-short-falsify.json)
+
+R4485~4492의 요청 16,384개를 추가해 과거 자료와 앞선 반복을 합친 식별자 651,520개의 고유성을 확인했다. 두 번째 반복의 관측과 입력 SHA-256은 각각 `622af0574058f14c474c60c735bba3eef7c7b6a0835af49013b9e0e133428c0f`, `980bc6fe70ff99556fd846ff4fa962ef620ab70c3371cda695ab3f680e2f87ea`이다. 이후 R4494에서 로컬 MCP 프로세스 종료 시 권한 경고가 있었다. 수집 프로세스가 계속 실행돼 R4494와 다음 묶음을 저장했고 R4494의 관측·개입과 입력 검사를 통과했다. 경고를 실패로 해석해 종료된 두 대기 작업은 예산 검산과 GB10 실행이 시작되지 않은 것을 확인한 뒤 입력 완성을 재확인하도록 바꿨다.
+
+시간 순서 검사는 새 자료와 별개로 R3456을 사용했다. 경보·넷째 일정과 다섯 학습 순서에서 일곱째 전달 오류를 여섯째 시점에 인위적으로 노출했다. 같은 관측을 받은 경로를 비교하는 검사는 열 번 모두 최대 차이 1로 누출을 감지했다. 후속 판독을 첫 판독으로 교체하면 후속 관측이 도착하기 전 예측은 정확히 같았다. 배정 확률이 양수인 경로에서 하나라도 예측이 10⁻¹²보다 많이 달라진 요청은 내부 R4388에서 1,158~1,173개, 내부 R4476에서 1,132~1,169개였다. 첫 판독 유지와 재판독을 구분할 수 있음을 확인한 검사다. 변화의 방향이나 성능을 평가하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python research/evaluations/rtm_carry_online_budget_short_falsify.py
+```
+
+R4564 개발용 [채점 코드](../research/evaluations/rtm_carry_online_budget_posterior_innovation_score.py)는 기존 R4388을 대입해 후속 점수로 교체한 내부와 직접의 성적을 재구성했다. 대조 검산 오차는 2.55×10⁻¹⁹ 미만이었다. [훈련 코드](../research/evaluations/rtm_carry_online_budget_posterior_innovation.py)에서 후속 관측이 항상 있거나 전혀 없거나 섞인 조건의 미분을 검산했다. 훈련 중 64개 이력을 별도로 뽑아 작은 신경망의 개별 계산과 묶음 계산을 비교한 최대 손실 및 기울기 오차는 5.70×10⁻¹⁹과 2.72×10⁻²⁰ 미만이었다.
