@@ -1666,6 +1666,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [현재 예측 차이가 과거 누적 차이와 반대일 때를 검사한 R4276](../research/results/rtm-autoresearch-4276-reversal-trace.json)에서 첫 확인 쪽으로 더 물러나면 내부 방식의 평균 오차가 12개 조건 모두에서 커졌다. 반대로 고정 갱신을 더 반영하면 12개 모두에서 줄었다. 기존 자료에 대한 비교이며 96개 양측 동시 신뢰구간 모두 0을 포함했다. 이 차이만으로 충돌 시점을 알아보는 능력이 생겼다고 판단할 수 없다.
 
+## 충돌 시점에 억제를 푸는 것과 항상 조금씩 푸는 것의 차이
+
+[개발 비교 R4308](../research/results/rtm-autoresearch-4308-trace-control.json)에서 충돌 신호를 사용한 내부 방식은 판독 회차와 방향만 구분한 대조에 8/12에서 앞섰다. 직접 계산도 같은 조절을 쓰면 10/12에서 개선됐다. 개선 폭이 직접 계산보다 큰 조건은 2개였고 96개 양측 동시 구간이 모두 0을 포함했다. 충돌 신호가 모델 내부의 관계 기억에 특별히 도움이 된다는 근거는 부족하다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2489,6 +2493,7 @@ python research/evaluations/rtm_carry_online_budget_retreat.py --check
 check_result online_budget_retreat_score 4264-retreat
 python research/evaluations/rtm_carry_online_budget_reversal_trace.py --check
 check_result online_budget_reversal_trace 4276-reversal-trace
+check_result online_budget_trace_control 4308-trace-control
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
