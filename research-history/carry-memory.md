@@ -1706,6 +1706,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [이미 학습한 두 반영률 중 하나를 선택한 R4452](../research/results/rtm-autoresearch-4452-posterior-route.json)는 전체 12개 개발 조건 중 9곳에서 전부 반영하는 규칙보다 나았다. 같은 선택 규칙을 쓰는 직접 계산보다 나은 곳은 5곳이었다. 168개 단측 동시 하한이 모두 0 이하고 보호 구간 19개에서 첫 확인보다 손해를 봐 채택하지 않았다.
 
+## 충돌 여부를 훈련 때부터 반영하면 두 고정 비율을 이길까
+
+[두 고정 비율을 기준으로 보정한 R4476](../research/results/rtm-autoresearch-4476-posterior-routed.json)은 12개 개발 조건 중 7개에서 고정 비율보다 오차가 작았지만 앞선 R4452보다 나은 곳은 4개뿐이었다. 직접 계산과 비교해도 7개에서 앞섰지만 전체 평균 오차는 더 컸다. 168개 비교 중 동시 하한이 양수인 경우는 없었다. 채택하지 않았고 사전 등록한 새 시험에서 성능을 다시 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2553,6 +2557,9 @@ python research/evaluations/rtm_carry_online_budget_posterior_permutation.py --c
 check_result online_budget_posterior_permutation 4436-posterior-permutation
 python research/evaluations/rtm_carry_online_budget_posterior_route.py --check
 check_result online_budget_posterior_route 4452-posterior-route
+python research/evaluations/rtm_carry_online_budget_posterior_routed.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_routed_score.py --check
+check_result online_budget_posterior_routed_score 4476-posterior-routed
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

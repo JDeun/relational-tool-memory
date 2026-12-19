@@ -19379,3 +19379,46 @@ R4509~4512에서 관측과 개입을 검산하고 R4513~4516에서 전달 경로
 주 시험은 각 후보와 같은 훈련의 직접 결합, 관계 쓰기를 끈 동일 모델, 쌍선형 근사, 작은 신경망, 독립 행렬, F, 첫 확인 A, 이전 R4164의 Qwen 내부 판독을 비교한다. 관계 제거는 R4388에서 Bb이고 R4476에서 R4452의 두 고정 비율이다. R4527~4531에서 네 반복의 예측과 배정 확률, 코드와 원본의 해시 및 채점 코드를 연구 브랜치에 고정하고 원격 게시를 확인한 뒤에만 R4532~4540에서 정답을 요청한다. 식별자와 서명을 검산한다. 조건별로 다섯 순서의 Brier 손실을 따로 계산해 평균하고 네 반복에 같은 가중치를 준다. 세 후보 × 네 조건 × 여덟 대조의 96개 비교에 시드 454001, 454002의 20,000회 층화 재표집과 R4124의 묶음 내 한 이력 제외 의사값을 적용한다. 각 후보의 단측 95% 동시 하한이 32개 모두 양수이고 20개 보호 구간에서 첫 확인보다 손해가 없어야 해당 후보가 통과한다. 전이 주장은 두 백본 모두 통과할 때만 한다.
 
 보조 시험은 추가 관측이 늦게 들어온 경우 새 판독을 적용한 정책과 첫 판독을 그대로 유지한 정책을 내부와 직접에 각각 적용한다. 이후 관측으로 네 가지 예측 자체를 갱신하는 경로는 유지하고 두 조절값만 고정한다. 새 판독 이득과 그 이득의 내부 대 직접 차이를 전체 및 고장 후 복귀, 출처 일치 복귀에 대해 기록한다. 보조 결과로 주 시험 판정을 대체하지 않는다. 짧은 변화 뒤의 고장 후 복귀에서 R4388 내부의 재판독 효과가 적어도 한 백본에서 두 일정 모두 양수일 수 있지만 세 후보 모두 주 시험 기준에 미달할 것으로 예상한다.
+
+### R4476 원인 판단과 결과 예측의 충돌 여부를 훈련에 포함한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/568a9ec2) · [훈련](../research/evaluations/rtm_carry_online_budget_posterior_routed.py) · [채점](../research/evaluations/rtm_carry_online_budget_posterior_routed_score.py) · [원본](../research/results/rtm-autoresearch-4476-posterior-routed.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4453-routed.npz) · [처리 시간](../research/results/rtm-autoresearch-4453-routed.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4454-routed.npz) · [처리 시간](../research/results/rtm-autoresearch-4454-routed.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4455-routed.npz) · [처리 시간](../research/results/rtm-autoresearch-4455-routed.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4456-routed.npz) · [처리 시간](../research/results/rtm-autoresearch-4456-routed.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4457-routed.npz) · [처리 시간](../research/results/rtm-autoresearch-4457-routed.json)
+
+독립 행렬의 [순서 331301](../research/results/rtm-autoresearch-4458-routed-direct.npz) · [순서 331302](../research/results/rtm-autoresearch-4459-routed-direct.npz) · [순서 331303](../research/results/rtm-autoresearch-4460-routed-direct.npz) · [순서 331304](../research/results/rtm-autoresearch-4461-routed-direct.npz) · [순서 331305](../research/results/rtm-autoresearch-4462-routed-direct.npz) · [처리 시간](../research/results/rtm-autoresearch-4462-routed-times.json)
+
+관계 쓰기를 막으면 충돌 때 원인 반영을 그대로 두고, 나머지 시점에서 원인별 결과 반영을 약 39.93% 줄인다. 두 기준은 R4452에서 다섯 훈련 시험만으로 정했다. 아래는 첫 확인 대비 Brier 감소량에 10⁶을 곱한 값이다. 각 개발 시험의 네 조건에 같은 가중치를 줬다.
+
+| 시험 | 내부 | 직접 | 독립 행렬 | 관계 제거 | 충돌 때 보정 제거 | 그 외 보정 제거 | R4452 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 42.1159 | 42.5486 | 43.0771 | 41.5965 | 41.7109 | 42.0015 | 45.9169 |
+| R3246 | 35.1939 | 35.1163 | 34.9229 | 35.6131 | 35.3326 | 35.4744 | 37.4137 |
+| R3456 | −10.5465 | −10.1754 | −10.8688 | −10.6299 | −10.7272 | −10.4492 | −12.1583 |
+
+예상과 반대로 R4452보다 4개, 관계 제거보다 7개 조건에서 나았다. 충돌 때만 보정을 제거한 대조에 10개, 그 밖에만 제거한 대조에 5개에서 앞섰다. 내부와 관계 제거의 합은 두 부분 제거의 합과 같았다. 같은 배율로 12개 평균에서 충돌 때 보정의 이득 0.1490과 나머지에서의 손해 0.0879가 대부분 상쇄됐다. 직접과 독립 행렬, 작은 신경망에 각각 7개, 혼합 미분 6개, 쌍선형 근사 5개, 전면 갱신과 F 및 R4388에 각각 4개, 첫 확인 9개, R4164에 2개에서 앞섰다. 전체 평균은 내부 22.2544, 직접 22.4965, 관계 제거 22.1932, R4164는 29.7685였다.
+
+고장 후 복귀에서 내부 32.501, 직접 33.391, 출처 일치 복귀에서는 내부 8.922와 직접 10.340이었다. 첫 확인보다 뒤진 보호 구간은 내부 21개, 직접 20개였다. R3456 시점 이동 규칙 변경에서는 −236.215와 −235.281이었다. 168개 단측 95% 동시 하한은 모두 0 이하였다. 채택하지 않았다. 새 단기 변화 시험의 후보는 이 결과를 열기 전 지정했다.
+
+훈련 손실과 미분 검산 오차는 1.14×10⁻¹⁵과 1.36×10⁻¹⁶ 미만이었다. 다섯 순서의 학습 시간 합은 내부 182.263초, 직접 0.752초, 독립 행렬 0.583초였다. 공통 처리와 초기화 제외 판독은 내부 17.270초, 관계 제거 17.111초, 직접 0.00899초, 독립 행렬 0.00432초였다. 여섯 일반 문장의 로짓과 관계 제거 중립성을 확인했다. 판독 검산 오차는 7.93×10⁻¹², 같은 관측 경로의 차이는 1.75×10⁻¹³ 미만이었다. 두 채점 파일이 같았다. 대조값과 부분 제거의 합, 각 평균 및 하한을 다시 계산한 최대 차이는 6.51×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_posterior_routed
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "$p.py" --independent
+python "${p}_score.py" --check
+python "${p}_score.py"
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치를 쓰면 학습 명령을 생략한다.
