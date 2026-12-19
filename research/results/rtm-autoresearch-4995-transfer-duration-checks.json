@@ -1,0 +1,22 @@
+[
+  {
+    "hash": "516832ee1dbcbd8021a245f830a4538ff23a9882faa60474eae263627ba66849",
+    "maxError": 1.9984014443252818e-15,
+    "prefix": 4.440892098500626e-16
+  },
+  {
+    "hash": "c84240fd4dce089e6e686cd9c3b6ab1b3f775bb27c7dedc0ba38be6dc8cb61fb",
+    "maxError": 2.1094237467877974e-15,
+    "prefix": 5.551115123125783e-16
+  },
+  {
+    "hash": "9bbc099d570a2bd8875384f6c8f05eb63258b5aaa1fe177db4f25e856e96ac45",
+    "maxError": 2.4424906541753444e-15,
+    "prefix": 6.661338147750939e-16
+  },
+  {
+    "hash": "2d626290c3f7d4e9e13b2c4b69bcf4121e9d386c4d4ae1d2db0d2b3eccec6f64",
+    "maxError": 1.887379141862766e-15,
+    "prefix": 2.7755575615628914e-16
+  }
+]

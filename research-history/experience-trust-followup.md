@@ -21228,3 +21228,21 @@ R5002 각 후보와 표현, 여덟 신호에 대해 학습 정책의 요청별 �
 R4540에서 한 반복씩 뺀 평가와 전체를 학습한 후 R4920으로 이전한 평가를 모두 실시한다. 원 정책과 모방 정책의 제곱 차이, 첫 확인 대비 각각의 Brier 이득, 모방 정책과 관계 제거 정책 차이, 원 정책과 모방 정책 차이를 구분한다. 마지막 두 항의 합이 R5002의 차이와 같아야 한다. 관계 제거 정책은 고정 비율이므로 모방 오차가 없어야 한다. 부동소수점 차이는 10⁻¹⁴까지 0으로 구분한다.
 
 두 자료에서 각각 내부 신호를 쓴 정책이 고정 모방보다 전체 평균으로 나은 경우는 여섯 조합 중 세 조합 이하일 것으로 예상한다. 두 자료 모두 네 전체 조건 각각의 모방 정책, 관계 제거, 직접 계산 및 쌍선형 근사보다 좋고 보호 구간 손해가 없는 조합은 없을 것으로 예상한다. 고정 모방에는 정답을 써서 최적화한 일반적인 고정 정책의 상한이라는 의미를 부여하지 않는다.
+
+### R4992–4995 기간 필터 복원 및 R5003 고정 모방 정책
+
+[기간별 예측 재현 코드](../research/evaluations/rtm_carry_online_budget_transfer_duration.py) · [네 묶음의 입력 검산](../research/results/rtm-autoresearch-4995-transfer-duration-checks.json) · [모방 정책 등록](https://github.com/JDeun/relational-tool-memory/commit/7c79cbb6) · [비율 계산](../research/evaluations/rtm_carry_online_budget_constant_imitation.py) · [모방 비율](../research/results/rtm-autoresearch-5003-imitation-fit.json)
+
+R4920의 1,024개 이력에서 두 가지 기간 가정으로 예측을 복원했다. 기존 첫 확인 및 두 번째 확인 예측과의 최대 차이는 2.45×10⁻¹⁵ 미만이었다. 이후에 들어올 관측 비트를 바꿔도 이전 예측은 같았다. 같은 관측까지의 최대 차이는 6.67×10⁻¹⁶ 미만이었다. 네 묶음과 검산 출력은 두 번 실행해 모두 일치했다.
+
+R5003은 R4540에서 R5002의 학습된 비율을 입력으로 받아 예측의 차이를 최소화했다. 고정 비율의 허용 범위는 세 행동의 확률 합이 1인 삼각형이다. 꼭짓점, 각 변의 최적점과 내부의 정상점을 검사했다. 특이한 이차식에서는 경계까지 같은 값을 갖는 해가 존재한다. 해의 접평면에서 계산한 추가 개선량 상한은 3.99×10⁻²² 미만이었다. 학습에서 제외한 반복과 보호 구간의 행렬을 바꾸는 합성 검사 및 랭크가 낮은 행렬 검사를 통과했다. 두 번 일치한 모방 정책 파일의 SHA-256은 `b14fb8193862569303f3443b315422f64565bf23bbeffe7ab70bc8211524858d`이다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget
+work=$(mktemp -d)
+python "${p}_transfer_duration.py" --folder "$work" --build 0 1 2 3
+python "${p}_transfer_duration.py" --folder "$work" | cmp - research/results/rtm-autoresearch-4995-transfer-duration-checks.json
+python "${p}_constant_imitation.py" --fit | cmp - research/results/rtm-autoresearch-5003-imitation-fit.json
+```
