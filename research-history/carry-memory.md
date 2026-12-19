@@ -2332,6 +2332,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5302의 순위 결합](experience-trust-followup.md#r5302-원시-조건부와-두-점수의-순위로-정정한-결과)에서 R4388 내부와 원시 조건부를 결합하면 같은 절차의 직접 조합보다 여덟 조건에서 앞섰다. 이동 환경에서는 원시 조건부 단독보다 낮았다.
 
+## 직접 판정 대비 여덟 차이는 얼마나 안정적일까
+
+[R5303의 도구 계열별 재표집](experience-trust-followup.md#r5303-도구-계열별-재표집과-묶음-제외-결과)에서 여덟 차이의 동시 95% 구간 모두 0을 포함했다. 수집 반복을 하나씩 빼면 여섯 조건에서 방향이 바뀔 수 있었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3385,6 +3389,7 @@ check_result online_budget_repair_crossed 5299-repair-crossed
 check_result online_budget_repair_signal 5300-repair-signal
 check_result online_budget_repair_equal_mass 5301-repair-equal-mass
 check_result online_budget_repair_midrank 5302-repair-midrank
+check_result online_budget_midrank_blocks 5303-midrank-blocks
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
