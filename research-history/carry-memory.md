@@ -2356,6 +2356,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5308 신뢰도 학습](experience-trust-followup.md#r5308-정정한-원인-순서의-신뢰도를-학습한-결과)은 두 백본 모두 여덟 조합에서 순서를 항상 유지하거나 항상 무시할 때보다 오차가 작았다. 강한 직접 계산에도 같은 학습법을 적용하면 절반에서 뒤졌고 평균 우위도 얻지 못했다.
 
+## 정답을 알고 순서를 골라도 한계가 있을까
+
+[R5309 상한](experience-trust-followup.md#r5309-정답을-미리-알아도-순서-신뢰도만으로-넘지-못한-한계)에서 두 백본 모두 통상 환경의 네 조합은 요청마다 정답을 보고 신뢰도를 골라도 최선의 대조에 못 미쳤다. 세 순서에 공통인 예측도 바꿀 필요가 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3415,6 +3419,7 @@ check_result online_budget_repair_routed_outcomes 5305-repair-routed-outcomes
 check_result online_budget_repair_common 5306-repair-common
 check_result online_budget_repair_consistent 5307-repair-consistent
 check_result online_budget_order_trust 5308-order-trust
+check_result online_budget_order_bound 5309-order-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
