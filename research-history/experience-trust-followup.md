@@ -19422,3 +19422,21 @@ python "${p}_score.py"
 ```
 
 MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치를 쓰면 학습 명령을 생략한다.
+
+### R4509·R4513 첫 반복의 관측과 채점 코드 검증
+
+[독립 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/fd93cd0a) · [관측 및 개입 기록](../research/results/rtm-autoresearch-4509-observations.json.gz) · [입력](../research/results/rtm-autoresearch-4513-replication-inputs.npz) · [예측](../research/evaluations/rtm_carry_online_budget_short_forecasts.py) · [확인 예산 검산](../research/evaluations/rtm_carry_online_budget_short_budget_audit.py) · [예측 고정](../research/evaluations/rtm_carry_online_budget_short_seal.py) · [채점](../research/evaluations/rtm_carry_online_budget_short_score.py) · [정답 수집과 검증](../research/evaluations/rtm_carry_online_budget_short_trial.py)
+
+R4477~4484에서 이력 256개에 걸쳐 수집한 요청 16,384개의 식별자는 서로 다르고 과거 618,752개와도 겹치지 않았다. 관측 파일의 SHA-256은 `6e4cc599afa007b820178fb8748f7717f426c9d998c09f7493bd4788844691e4`이고 입력은 `10ca0fc7d9a78bd8c3314e666f3a8dd97870a5b31efbc1e6fb3515714bfa8611`이다. 아직 새 시험의 정답을 요청하지 않았다.
+
+아래 검산은 기존 개발 자료로 했다. R3456에서 Qwen 두 후보와 대조의 48개 결과 행을 재구성했다. 검산에서만 Gemma 자리에 Qwen을 복제해 배열 구조와 공통 대조의 일치를 확인했다. 96개 비교 위치를 점검하기 위한 반복 역시 같은 개발 자료의 복사본이다. 이전 결과와의 최대 차이는 8.14×10⁻¹⁹ 미만, 같은 관측을 받은 경로의 최대 차이는 4.65×10⁻¹⁴ 미만이었다. 채점 검산 오차는 2.63×10⁻¹⁶ 미만이었다. 본 시험에서는 GB10에서 별도로 계산한 Gemma 출력과 네 반복의 원본을 검증한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_short
+python "${p}_forecasts.py"
+python "${p}_score.py"
+python "${p}_predict.py"
+python "${p}_export.py" --check
+```
