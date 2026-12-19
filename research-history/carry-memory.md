@@ -2520,6 +2520,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [144개 조합의 평균 상한](experience-trust-followup.md#r5363-하나의-보호-구간으로-구한-고정-확률-선택의-상한)을 계산했다. 이동 환경의 특정 전달 고장 구간 하나만 보호해도 고정 확률 선택으로 가장 좋은 단일 대조의 전체 평균에 도달하지 못했다. 비교 대상 자체도 이 보호 구간에 손해가 있었다.
 
+## 고장 기간에 관한 판단이 바뀔 때 예측도 바꿀까
+
+[현재 요청까지의 근거에 따른 전환](experience-trust-followup.md#r5364-고장-기간-가설에-따라-내부-예측을-선택한-결과)은 약화 F를 계속 쓴 경우보다 이동 환경의 전달 고장 손해를 줄이지 못했다. 반대 선택은 보호 구간에 손해가 없었지만 통상 환경 평균이 낮았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3631,6 +3635,7 @@ check_result online_budget_stream_information_score 5360-stream-information-scor
 # R5361 stopped before scoring. The corrected check is documented in the follow-up.
 check_result online_budget_stream_suffix 5362-stream-suffix
 check_result online_budget_stream_bound 5363-stream-bound
+check_result online_budget_stream_switch 5364-stream-switch
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
