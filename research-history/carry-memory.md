@@ -1952,6 +1952,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [학습 시점도 제한한 R5056](../research/results/rtm-autoresearch-5056-gate-conditional.json)에서 세 후보 모두 R5055의 같은 대기 규칙보다 여덟 조건 평균 오차와 최대 손해가 작아졌다. 그러나 첫 확인보다 손해를 본 구간은 모두 10개로 그대로였으며, 같은 만큼 기다린 약화 F에 여덟 조건 모두 뒤졌다. [검산과 비교표](experience-trust-followup.md#r5056-대기를-학습에도-적용한-결과)
 
+## 두 규칙을 절반씩 쓰면 내부 기억의 평균 성적을 따라잡을까
+
+[개발 자료의 상수 비율 분석 R5125](../research/results/rtm-autoresearch-5125-gate-envelope.json)에서 원인별 결과 정정과 약화 F를 반반 섞으면 세 후보보다 여덟 전체 조건에서 오차가 작고 최대 손해도 작았다. 반면 R4540의 짧은 규칙 변화 중 경보 일정에서는 어떤 비율도 세 후보를 따라잡지 못했다. [이차식 해와 해석](experience-trust-followup.md#r5125-고정-비율이-내부-후보를-따라잡는-범위)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2903,6 +2907,7 @@ check_result online_budget_gate_phase 5053-gate-phase
 check_result online_budget_gate_switch 5054-gate-switch
 check_result online_budget_gate_wait 5055-gate-wait
 check_result online_budget_gate_conditional 5056-gate-conditional
+check_result online_budget_gate_envelope 5125-gate-envelope
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
