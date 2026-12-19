@@ -19560,3 +19560,20 @@ python "${p}_score.py"
 ```
 
 MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치로 검산할 때 두 훈련 명령은 생략한다.
+
+### R4512·R4516 네 반복의 정답 제외 관측과 입력 완성
+
+[마지막 반복 관측](../research/results/rtm-autoresearch-4512-observations.json.gz) · [입력](../research/results/rtm-autoresearch-4516-replication-inputs.npz) · [관측 수집](../research/evaluations/rtm_carry_online_budget_short_domains.py) · [개입 및 중복 검산](../research/evaluations/rtm_carry_online_budget_short_panel.py) · [입력 재생](../research/evaluations/rtm_carry_online_budget_short_inputs.py)
+
+R4501~4508의 마지막 16,384건까지 32개 묶음의 관측 및 확인 기록을 수집했다. 1,024개 이력의 요청 식별자 65,536개는 서로 달랐고, 과거 618,752개와 겹치지 않았다. 합계는 684,288개다. 네 도구 계열은 기존과 같으므로 새로운 도구 계열로의 전이를 입증하는 자료는 아니다. 마지막 관측과 입력의 SHA-256은 각각 `f9633d038b40c663d7c7edde09ad670b16b1c877c569cb507f80a751b7dc2e15`와 `04c235eab2202b50872dbd82502c1660e1598600479b04faaf4a9f1f8b539461`이다. 수집, 개입 검산 및 입력 구성 작업은 모두 정상 종료했고 처음 기록한 소스 해시와 일치했다.
+
+저장한 관측 파일을 사용해 입력을 재생하려면 아래 두 명령을 실행한다. 비어 있는 별도 실험 환경에서 새로 수집하는 경우에만 같은 작업 폴더에서 먼저 `python "${p}_domains.py" --folder "$work"`를 실행한다. 정답을 수집하는 단계는 포함하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+work=$(mktemp -d)
+p=research/evaluations/rtm_carry_online_budget_short
+python "${p}_panel.py" --folder "$work"
+python "${p}_inputs.py" --folder "$work"
+```
