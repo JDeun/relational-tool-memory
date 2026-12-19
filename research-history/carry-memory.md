@@ -1742,6 +1742,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [첫 판단을 제한한 R4628](../research/results/rtm-autoresearch-4628-short-limits.json)에서 짧은 규칙 변경 동안은 두 일정에서 모두 개선됐지만 원래 규칙으로 복귀한 뒤에는 손해로 바뀌었다. 네 조건 모두 내부·직접·관계 쓰기 제거의 전체 평균 오차가 늘었다. 내부의 효과를 구분하는 28개 비교에서 0을 벗어난 동시 구간은 없었다. R4540 응답을 사용한 보조 분석이다.
 
+## 짧은 고장의 큰 손해는 몇 개 이력에 몰렸을까
+
+[두 이력씩 제외한 R4684](../research/results/rtm-autoresearch-4684-short-rematch.json)에서 7,936개 경우 중 한 쌍을 빼면 세 후보 모두 시점 이동의 고장과 전체 평균에서 두 일정 모두 손해가 사라졌다. Qwen R4476은 어떤 쌍을 빼도 전체 평균이 고정 갱신보다 나빠서 탈락 판정은 유지했다. 정답을 본 뒤 큰 영향을 준 사례를 찾는 진단이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2609,6 +2613,8 @@ check_result online_budget_short_trial 4540-short-trial
 check_result online_budget_short_ceiling 4576-short-ceiling
 python research/evaluations/rtm_carry_online_budget_short_limits.py check
 check_result online_budget_short_limits 4628-short-limits report
+python research/evaluations/rtm_carry_online_budget_short_rematch.py --check
+check_result online_budget_short_rematch 4684-short-rematch
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
