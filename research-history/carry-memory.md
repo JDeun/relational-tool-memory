@@ -2112,6 +2112,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [처음에는 기존 판단에서 출발하고 재판독 뒤 다시 정정하는 층](../research/runtime/rtm_two_stage_trust.py)은 R5177 대비 최악 손해를 약 82~84% 줄였다. 처음 판단을 거의 바꾸지 않게 됐고 약화 F를 앞선 전체 조건은 세 후보 모두 없었다. [제약을 빼거나 결정을 보류한 대조](experience-trust-followup.md#r5181-처음-판단에-보호-조건을-걸고-재판독-후-다시-쓴-결과)
 
+## 상태마다 보류하지 않고 구간의 손해를 함께 제한하면 어떨까
+
+[검증 구간 전체의 손해만 제한](../research/results/rtm-autoresearch-5182-gate-guardpool.json)하자 세 후보 모두 12개 전체 조건에서 상태별 보호보다 평균 오차가 작았다. 같은 가중치에서 관계 쓰기를 끈 경우보다 모두 8개 조건에서 앞섰다. 강한 고정 규칙은 평균으로 이기지 못했고 손해 구간도 남았다. [학습과 대조 결과](experience-trust-followup.md#r5182-상태별-손해를-보호-구간-안에서-합산한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3113,6 +3117,7 @@ check_result online_budget_gate_reinforcement 5177-gate-reinforcement --folder "
 check_result online_budget_gate_linkswap 5179-gate-linkswap --folder "$work/elapsed5162"
 check_result online_budget_gate_timingbound 5178-gate-timingbound
 check_result online_budget_gate_protected 5181-gate-protected --folder "$work/elapsed5162"
+check_result online_budget_gate_guardpool 5182-gate-guardpool --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
