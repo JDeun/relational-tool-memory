@@ -1600,6 +1600,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 입력을 따로 바꿔 본 R3972](../research/results/rtm-autoresearch-3972-crossed-writes.json)에서 같은 이력의 두 입력을 유지한 내부 방식은 한쪽만 유지한 두 대조를 12개 조건 중 4개에서 모두 앞섰다. 직접 계산도 4개였다. 규칙 변경 시점을 옮긴 R3456의 변경 구간에서는 요청보다 응답 쪽 입력을 바꿀 때 손해가 크게 달라졌다. 입력을 한쪽만 바꾸면 실제로 없었던 조합이 만들어질 수 있다. 이 비교는 모델의 입력 사용 방식을 진단하며 실제 도구의 인과 효과는 측정하지 않는다.
 
+## 모델 내부의 복잡한 계산이 단순 근사보다 나았을까
+
+[같은 가중치의 두 판독을 비교한 R3984](../research/results/rtm-autoresearch-3984-nonlinear-swap.json)에서 내부 계산 전체가 두 입력의 곱으로 근사한 방식보다 오차가 작았던 조건은 5/12였다. 두 쓰기의 상호작용이 더 큰 조건은 6/12였다. 특히 R3456에서는 원점수의 비선형 성분과 그 값을 제한하는 후처리의 영향이 서로 반대여서, 상호작용만 보고 실제 이득을 예상하기 어려웠다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2388,6 +2392,7 @@ cmp "$work/3945-centered-input.npz" research/results/rtm-autoresearch-3945-cente
 python research/evaluations/rtm_carry_online_budget_crossed_writes.py --check
 python research/evaluations/rtm_carry_online_budget_crossed_writes_score.py --check
 check_result online_budget_crossed_writes_score 3972-crossed-writes
+check_result online_budget_nonlinear_swap 3984-nonlinear-swap
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
