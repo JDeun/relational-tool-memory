@@ -2396,6 +2396,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5322와 R5324](experience-trust-followup.md#r5322와-r5324-경과-시간이-필요한-조합)에서 평가 정답을 보고 신뢰도를 맞추면 경과 시간과 단기 민감도 또는 경과 시간과 원인 순서의 방향을 함께 쓴 표가 96개 기준을 모두 넘었다. 시험한 분할에서 경과 시간을 빼면 불가능했다.
 
+## 가능한 신뢰도 표를 과거 자료에서 학습할 수 있을까
+
+[세분화한 신뢰도 학습](experience-trust-followup.md#r5323-과거-자료로-학습한-세분화된-신뢰도의-성능)에서 두 백본 모두 첫 확인보다 여덟 조합의 평균 오차가 작았다. 이동 환경에서 고장과 복구 후 손해가 남았고 학습한 두 직접 보정에 평균으로 뒤졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3467,6 +3471,7 @@ check_result online_budget_change_limit 5316-change-limit
 check_result online_budget_strength_score 5318-strength-score
 check_result online_budget_observable_limit 5322-observable-limit
 check_result online_budget_observable_pairs 5324-observable-pairs
+check_result online_budget_split_trust 5323-split-trust
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

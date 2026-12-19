@@ -28,7 +28,7 @@ def coefficients(row, target, cells):
     )
 
 
-def exact_bounds(system, table, dual):
+def exact_bounds(system, table, dual, *, contrasts=False):
     t = list(map(Q, table))
     if (
         not t
@@ -60,7 +60,7 @@ def exact_bounds(system, table, dual):
     lower = min(values.values())
     upper = coeff[0]
     for b, a in zip(coeff[1 : 1 + len(t)], coeff[1 + len(t) :], strict=True):
-        if a > 0:
+        if a > 0 and not contrasts:
             raise ValueError("Expected concavity")
         opts = [Q(0), a + b]
         if a < 0 and 0 < b < -2 * a:
@@ -71,11 +71,13 @@ def exact_bounds(system, table, dual):
     return lower, upper, min(values, key=values.get)
 
 
-def decide(system):
+def decide(system, *, contrasts=False):
     candidate = solver.solve(
         {name: np.array(row, dtype=float) for name, row in system.items()}
     )
-    lo, hi, active = exact_bounds(system, candidate["table"], candidate["dual"])
+    lo, hi, active = exact_bounds(
+        system, candidate["table"], candidate["dual"], contrasts=contrasts
+    )
     assert (
         max(abs(float(lo) - candidate["lower"]), abs(float(hi) - candidate["upper"]))
         < 1e-12
