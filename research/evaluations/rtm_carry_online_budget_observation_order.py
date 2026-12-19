@@ -96,7 +96,8 @@ def forecast(obs, raw, models, gates):
 
 
 class Study:
-    def __init__(self, models, gates, source):
+    def __init__(self, models, gates, source, predictor=forecast):
+        self.predictor = predictor
         self.models = models
         self.gates = gates
         self.masks = [row[1] for row in source[2]]
@@ -105,7 +106,7 @@ class Study:
         self.counts = {}
 
     def __call__(self, i, name, j, seed, obs, one, y, raw, test, tables, cuts):
-        pred = forecast(obs, raw, self.models, self.gates)
+        pred = self.predictor(obs, raw, self.models, self.gates)
         h, b, q = obs[0]
         gain = prior.aggregate(pred, obs[0], y, one, 5)
         target = y[h, q]
