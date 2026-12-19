@@ -1988,6 +1988,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [한 가지 고정 비율의 허용 범위](../research/results/rtm-autoresearch-5137-gate-damping.json)를 계산했다. R4388 두 후보가 즉시 반영하는 약화 F의 평균 이득을 맞추려면 새 관측 전에도 약 96~98% 이상 반영해야 했다. 최악 손해를 맞추려면 약 55% 이하여야 했다. Qwen R4476은 평균 기준을 맞출 수 없었다. [조건별 경계와 적용 범위](experience-trust-followup.md#r5137-새-관측-전까지-같은-비율을-쓰는-방식의-한계)
 
+## 예상 밖의 답과 전달 오류를 나눠도 즉시 갱신을 앞서지 못한 이유는 무엇일까
+
+[다섯 방식의 417,605개 조합](../research/results/rtm-autoresearch-5138-gate-conditionalgrid.json)을 평가하고 [연속 비율에서도 가능한 범위](../research/results/rtm-autoresearch-5139-gate-continuous.json)를 검증했다. R5124의 세 내부 후보 모두 이 두 단서로 새 관측 전의 반영률만 조절하면 약화 F의 평균 이득과 최악 손해를 동시에 맞출 수 없었다. [계수와 제약별 증명](experience-trust-followup.md#r5138과-r5139-네-조합별-반영률의-한계)
+
+## 이전 세 시험을 같은 기준으로 재학습할 수 있을까
+
+[입력 및 손실 재계산](../research/results/rtm-autoresearch-5144-gate-archive.json)에서 R5124의 4,896개 이득을 재현하고 R4540·R4920과 자료 형식을 대조했다. 세 시험은 이후 모두 개발 자료로 사용한다. [계산과 확인 범위](experience-trust-followup.md#r5144-세-시험의-판독과-손실-검산)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2949,6 +2957,9 @@ check_result online_budget_wait_trial 5124-wait-trial
 check_result online_budget_gate_absolute 5136-gate-absolute
 check_result online_budget_gate_strength 5135-gate-strength
 check_result online_budget_gate_damping 5137-gate-damping
+check_result online_budget_gate_conditionalgrid 5138-gate-conditionalgrid
+check_result online_budget_gate_continuous 5139-gate-continuous
+check_result online_budget_gate_archive 5144-gate-archive
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
