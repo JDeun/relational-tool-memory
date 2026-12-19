@@ -2036,6 +2036,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 학습 결과를 시점과 확률 구간별로 다시 계산](../research/results/rtm-autoresearch-5160-gate-timing.json)했다. 세 후보 모두 최악 구간에서 늘어난 손해 대부분이 후속 관측 전에, 확인한 답을 50% 이상 75% 미만으로 예상했던 경우에 발생했다. 전체 평균에서는 오히려 양 끝 확률 구간에서 손해가 늘었다. [시점별 분해와 한계](experience-trust-followup.md#r5160-최악-구간과-전체-평균에서-추가-손해가-생긴-시점)
 
+## 확신이 다른 경험이 함께 학습하면 손해가 줄어들까
+
+[두 구간의 행동 차이에 벌점을 준 학습](../research/results/rtm-autoresearch-5161-gate-coupled.json)에서는 세 후보 모두 별도로 학습한 R5159보다 평균 오차와 최악 손해가 작았다. 구간을 합친 R5156과 비교하면 평균 오차가 더 작고 최악 손해는 더 컸다. [대조군 비교와 판정](experience-trust-followup.md#r5161-두-확신-구간을-함께-학습한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3016,6 +3020,7 @@ check_result online_budget_gate_pooled 5157-gate-pooled
 check_result online_budget_gate_rotate 5158-gate-rotate
 check_result online_budget_gate_confidence 5159-gate-confidence
 check_result online_budget_gate_timing 5160-gate-timing
+check_result online_budget_gate_coupled 5161-gate-coupled
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -51,7 +51,7 @@ def check(panel, info, thresholds, a, mode, compressed, logits, gate_type=ternar
     return errors
 
 
-def fit(data, main, gate_type=ternary.Gate):
+def fit(data, main, gate_type=ternary.Gate, penalty=None):
     assert len(data) == 8
     b, c = [
         torch.stack(v).reshape(2, 4, *v[0].shape).mean(1).flatten(0, 1)
@@ -66,6 +66,8 @@ def fit(data, main, gate_type=ternary.Gate):
         error = -score(b, c, gate.logits)
         obj = basis.archive.conditional.robust.objective(error, main.repeat(2))
         loss = obj + 1e-8 * (gate.logits - init).square().sum()
+        if penalty is not None:
+            loss = loss + penalty(gate.logits)
         loss.backward()
         assert torch.isfinite(loss) and torch.isfinite(gate.logits.grad).all()
         if j in (0, 39, 79, 119):
@@ -74,7 +76,7 @@ def fit(data, main, gate_type=ternary.Gate):
     return gate.logits.detach().clone(), trace
 
 
-def evaluate(panels, a, arm, main, prev, frozen, gate_type=ternary.Gate):
+def evaluate(panels, a, arm, main, prev, frozen, gate_type=ternary.Gate, penalty=None):
     def compress(panel, info, cuts):
         _, q, group, b, c = ternary.observations(panel, info, cuts)
         return ternary.compress(
@@ -107,7 +109,7 @@ def evaluate(panels, a, arm, main, prev, frozen, gate_type=ternary.Gate):
                         == frozen["results"][f"{arm}/{mode}"]["thresholds"]
                     )
                 train_data = [compress(panels[i], reads[i], cuts) for i in train]
-                logits, trace = fit(train_data, main, gate_type)
+                logits, trace = fit(train_data, main, gate_type, penalty)
                 weights[mode].append(
                     {
                         "train": train,

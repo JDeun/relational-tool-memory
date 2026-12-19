@@ -13,7 +13,7 @@ LOCK = "7d3d98abd6cef83d097052cb31fb7799ebb1cf177c3a523b8294a611cbd1f32b"
 basis = fit.basis
 
 
-def report():
+def evaluate(penalty=None):
     source = basis.t.path("5156-gate-ternaryfit.json")
     calibration = basis.t.path("5155-gate-ternary.json")
     assert basis.t.sha(source) == LOCK and basis.t.sha(calibration) == fit.LOCK
@@ -29,7 +29,9 @@ def report():
         assert torch.equal(state >= 12, (centered <= -0.5) | (centered >= 0.5))
     results = {}
     for i, arm in enumerate(basis.ARMS):
-        r = fit.evaluate(panels, i, arm, main, prev, frozen, ConfidencePhaseTrust)
+        r = fit.evaluate(
+            panels, i, arm, main, prev, frozen, ConfidencePhaseTrust, penalty
+        )
         old = prev["results"][arm]
         assert r["means"]["previous"] == old["means"]["internal"]
         for mode in basis.MODES[:6]:
@@ -51,6 +53,11 @@ def report():
         np.testing.assert_array_equal(
             results["Qwen4388"]["panels"][mode], results["Gemma4388"]["panels"][mode]
         )
+    return prev, results
+
+
+def report():
+    prev, results = evaluate()
     return {
         "run": 5159,
         "registration": REG,
