@@ -1,0 +1,117 @@
+{
+  "choices": "1609e3f9f8823211ef1b6585e55ef147eed89130e4c7b2dd508c51c091d84daf",
+  "heldTargets": 12288,
+  "mixed": {
+    "accuracyPass": false,
+    "detectionPass": false,
+    "policies": {
+      "combined": {
+        "detection": 0.23225044152627078,
+        "falseCost": 0.14875024332692532,
+        "gain_off": -5.884322871216803e-06,
+        "gain_olmo-1b": -5.269621703124582e-06,
+        "gain_time_bilinear": -5.7683797939680405e-06,
+        "gain_time_linear": -6.254315460251682e-06,
+        "gain_time_reverse": -6.056093341089445e-06,
+        "hit": 0.552734375,
+        "missCost": 0.3157506397256162,
+        "rate": 0.01180344216583693
+      },
+      "path": {
+        "detection": 0.2515256971935971,
+        "falseCost": 0.28081891585173235,
+        "gain_off": -2.954735975830396e-06,
+        "gain_olmo-1b": -2.5521429510576594e-06,
+        "gain_time_bilinear": -3.053972548588836e-06,
+        "gain_time_linear": -3.2306495700317325e-06,
+        "gain_time_reverse": -3.177553446663513e-06,
+        "hit": 0.08203125,
+        "missCost": 0.2222324785354618,
+        "rate": 0.0022087952960950187
+      },
+      "sign": {
+        "detection": 0.23581514047956864,
+        "falseCost": 0.13034905236995797,
+        "gain_off": -4.914719344744612e-06,
+        "gain_olmo-1b": -4.354289588541643e-06,
+        "gain_time_bilinear": -4.345615032477085e-06,
+        "gain_time_linear": -4.8242720599998505e-06,
+        "gain_time_reverse": -4.542333404328714e-06,
+        "hit": 0.6211588541666666,
+        "missCost": 0.3412812285891794,
+        "rate": 0.013432989668876936
+      },
+      "uniform": {
+        "detection": 0.25,
+        "falseCost": 0.25,
+        "gain_off": -5.0483314302178015e-08,
+        "gain_olmo-1b": -4.293827707408572e-08,
+        "gain_time_bilinear": -3.145427993517185e-08,
+        "gain_time_linear": -4.31817222213801e-08,
+        "gain_time_reverse": -4.236617626235705e-08,
+        "hit": 0.0625,
+        "missCost": 0.25,
+        "rate": 0.001149773186016604
+      }
+    }
+  },
+  "model": "olmo-1b",
+  "newTargets": 0,
+  "pairs": {
+    "accuracyPass": true,
+    "detectionPass": true,
+    "policies": {
+      "combined": {
+        "detection": 0.15034762240891691,
+        "falseCost": 0.07820946828598252,
+        "gain_off": 1.1929934702432072e-05,
+        "gain_olmo-1b": 8.743900161767866e-06,
+        "gain_time_bilinear": 2.1668149721273746e-05,
+        "gain_time_linear": 1.6414475804366832e-05,
+        "gain_time_reverse": 2.0032351950819655e-05,
+        "hit": 0.7421875,
+        "missCost": 0.22248577653185128,
+        "rate": 0.02850047336690113
+      },
+      "path": {
+        "detection": 0.20786148601229187,
+        "falseCost": 0.13039492079246962,
+        "gain_off": 1.1826175270027248e-05,
+        "gain_olmo-1b": 8.478486742622118e-06,
+        "gain_time_bilinear": 2.1596897927021292e-05,
+        "gain_time_linear": 1.6247890909121377e-05,
+        "gain_time_reverse": 1.9938538444382395e-05,
+        "hit": 0.7236328125,
+        "missCost": 0.28532805123211413,
+        "rate": 0.02808645129054587
+      },
+      "sign": {
+        "detection": 0.22698748508774994,
+        "falseCost": 0.14685549771643924,
+        "gain_off": 1.1472282810776968e-05,
+        "gain_olmo-1b": 8.522365997087706e-06,
+        "gain_time_bilinear": 2.0232255627302517e-05,
+        "gain_time_linear": 1.5500601239496107e-05,
+        "gain_time_reverse": 1.8776092225790445e-05,
+        "hit": 0.663818359375,
+        "missCost": 0.30711947245906057,
+        "rate": 0.026193211969675795
+      },
+      "uniform": {
+        "detection": 0.25,
+        "falseCost": 0.25,
+        "gain_off": 7.606305894743112e-07,
+        "gain_olmo-1b": 5.664120897159088e-07,
+        "gain_time_bilinear": 1.371045056002382e-06,
+        "gain_time_linear": 1.0436947951770986e-06,
+        "gain_time_reverse": 1.2692739597159054e-06,
+        "hit": 0.0625,
+        "missCost": 0.25,
+        "rate": 0.0018939379562594196
+      }
+    }
+  },
+  "pass": false,
+  "run": 1155,
+  "source": "7766ae2d451a77abe4bff0c59d8bc2f2686c6944d56a89cdf32ad318d2fc82dc"
+}

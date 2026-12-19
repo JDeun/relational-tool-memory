@@ -1,0 +1,118 @@
+{
+  "advance": null,
+  "brierActionByForecast": [
+    [
+      0.17260374982060378,
+      0.17211999166454506
+    ],
+    [
+      0.1726407195463922,
+      0.17207337301138997
+    ]
+  ],
+  "comparisons": {
+    "actionGivenIgnore": {
+      "advance": null,
+      "gain": -3.6969725788569156e-05,
+      "interval": [
+        -9.89279836857555e-05,
+        2.2656867457629722e-05
+      ],
+      "novel": -1.0250600061910939e-05,
+      "original": 3.208605697110088e-05,
+      "perRun": [
+        2.344874922027373e-05,
+        -9.738820079741203e-05
+      ],
+      "swapped": -0.00010602550854823921
+    },
+    "actionGivenTrust": {
+      "advance": null,
+      "gain": 4.661865315511681e-05,
+      "interval": [
+        -4.757680792789032e-05,
+        0.00014080503790503721
+      ],
+      "novel": 0.00017917046167289968,
+      "original": 7.67147474481122e-06,
+      "perRun": [
+        9.546549079761977e-05,
+        -2.2281844873861478e-06
+      ],
+      "swapped": 8.556583156542244e-05
+    },
+    "forecastGivenIgnore": {
+      "advance": null,
+      "gain": 0.00048375815605906306,
+      "interval": [
+        -0.0013126363305441206,
+        0.002253528500266479
+      ],
+      "novel": -0.0003805161735087614,
+      "original": 0.004015543023673003,
+      "perRun": [
+        -0.00044490228714131534,
+        0.0014124185992594415
+      ],
+      "swapped": -0.0030480267115548768
+    },
+    "forecastGivenTrust": {
+      "advance": null,
+      "gain": 0.000567346535002749,
+      "interval": [
+        -0.001201003494751246,
+        0.0022992663395936946
+      ],
+      "novel": -0.00019109511177395084,
+      "original": 0.0039911284414467126,
+      "perRun": [
+        -0.0003728855455639693,
+        0.0015075786155694672
+      ],
+      "swapped": -0.0028564353714412155
+    }
+  },
+  "divergentScopes": 8,
+  "divergentSlots": 14,
+  "firstDivergence": [
+    null,
+    null,
+    null,
+    17,
+    null,
+    null,
+    null,
+    5,
+    null,
+    null,
+    null,
+    null,
+    null,
+    32,
+    16,
+    null,
+    null,
+    null,
+    54,
+    null,
+    null,
+    null,
+    null,
+    null,
+    5,
+    null,
+    null,
+    14,
+    null,
+    null,
+    null,
+    5
+  ],
+  "newTargets": 0,
+  "order": [
+    "ignore",
+    "trust"
+  ],
+  "run": 785,
+  "source": "8b742d303daac5569846928a8fee70e6712c404162d6ae8b9ff4591b32716e60"
+}

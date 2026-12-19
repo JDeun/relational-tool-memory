@@ -1,0 +1,18 @@
+{
+  "checks": 3072,
+  "histories": 384,
+  "maxError": {
+    "alternative": 0.0,
+    "original": 0.0
+  },
+  "oldAudit": [
+    3.0,
+    2.1094526125864377e-07,
+    3.3306690738754696e-16,
+    1.7407601360375224e-08
+  ],
+  "pass": true,
+  "probabilityError": 2.220446049250313e-16,
+  "run": 2146,
+  "source": "9dfbfac8127b6828074b68ec0ef492a5519f9c5617c17d1d7ab8ab52311973ba"
+}

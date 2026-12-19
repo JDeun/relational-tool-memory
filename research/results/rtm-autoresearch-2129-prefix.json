@@ -1,0 +1,34 @@
+{
+  "results": {
+    "test_": {
+      "forecast": {
+        "comparisons": 140761,
+        "maxError": 0.0
+      },
+      "scores": {
+        "comparisons": 140761,
+        "maxError": 0.0
+      },
+      "stats": {
+        "comparisons": 140761,
+        "maxError": 0.0
+      },
+      "x": {
+        "comparisons": 140761,
+        "maxError": 0.0
+      }
+    },
+    "train": {
+      "stats": {
+        "comparisons": 47030,
+        "maxError": 0.0
+      },
+      "x": {
+        "comparisons": 47030,
+        "maxError": 0.0
+      }
+    }
+  },
+  "run": 2129,
+  "source": "b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1"
+}

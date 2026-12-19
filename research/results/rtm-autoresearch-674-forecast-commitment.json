@@ -1,0 +1,41 @@
+{
+  "archiveSha256": "6d81958d6ad3ef79fac62c7aa4f82f32a85af748f44f8134e62533af623ba9de",
+  "candidates": [
+    {
+      "bridgeSha256": "7c26ea36057040c4873a0d3801f84ebbea28a1deab2a42c12f154a67f7594f04",
+      "coverage": 1024,
+      "forecastInputs": "95a4970a55007831db4a78baed28a2cfc40f801a10ad8615309c170c099cdb83",
+      "forecastSha256": "848b8283cb1b62fd068b643b7cb5f649e1417db5b5f018266761de257f267272",
+      "model": "gemma-e2b",
+      "predictorSha256": "57215a9bca0963cb0b8532a4fb7e7390b639703627676aa3edd1ae6d16911881",
+      "revision": "433813a669639fd7eaa83155828e9000ed357d53",
+      "sourceReportSha256": "40f236f1cd7772f25c677679fdc075dc81445203ace3a39de0e058c66f4f23c5"
+    },
+    {
+      "bridgeSha256": "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840",
+      "coverage": 1024,
+      "forecastInputs": "95a4970a55007831db4a78baed28a2cfc40f801a10ad8615309c170c099cdb83",
+      "forecastSha256": "12a5f8c8d6834912a7aed474f3a4cd25531f7aca0e018fef864c12bba3827714",
+      "model": "olmo-1b",
+      "predictorSha256": "57215a9bca0963cb0b8532a4fb7e7390b639703627676aa3edd1ae6d16911881",
+      "revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+      "sourceReportSha256": "0ed43566fcbe807f1f7ec30214a93074611abe4dbdad8f9bc572d890581ad5a7"
+    },
+    {
+      "bridgeSha256": "8135fc2cc5d5fe4ae1516cf300cc50123f525d2668e77fdb76e90533f68ff548",
+      "coverage": 1024,
+      "forecastInputs": "95a4970a55007831db4a78baed28a2cfc40f801a10ad8615309c170c099cdb83",
+      "forecastSha256": "6845804dbc85e313d2e509f5ddd25f090dd923e62ace1e724fbeb65360ed1510",
+      "model": "qwen-2b",
+      "predictorSha256": "57215a9bca0963cb0b8532a4fb7e7390b639703627676aa3edd1ae6d16911881",
+      "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+      "sourceReportSha256": "b7f69a65e1cc4ae14e38bd91010d2b5c5b01fce1cd7fd90724633e1d5c0147d0"
+    }
+  ],
+  "cases": 1024,
+  "commitment": "7d65fbe68feca615ba0e47160d99036b30d7e135df3228f01f40f48d7e188cce",
+  "evidenceRelease": "dd257c0e332b27e874b9e86771daaed1a7cdbcfc",
+  "evidenceSeal": "95a4970a55007831db4a78baed28a2cfc40f801a10ad8615309c170c099cdb83",
+  "run": 674,
+  "scopes": 16
+}

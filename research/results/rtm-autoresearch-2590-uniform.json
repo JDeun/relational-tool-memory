@@ -1,0 +1,14 @@
+{
+  "constants": {
+    "best": 0.0,
+    "capacity": 0.21779319086791837,
+    "denominator": 0.14289664824483925,
+    "increment": 0.025304002845890575,
+    "match": 0.11618362697682454,
+    "numerator": -0.08208773958965307,
+    "weightedLift": 0.032219488616049334
+  },
+  "input": "81123ce1a680121c7e26a32f890744a5281becc10dfc07ed66eca166fcbd6d9a",
+  "run": 2590,
+  "source": "5dfe834222339b80cef52eacf2bdfe5b51e658977b8cac83aec8751784719aee"
+}

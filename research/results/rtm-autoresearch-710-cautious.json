@@ -1,0 +1,162 @@
+{
+  "cases": 6144,
+  "comparisons": {
+    "696": {
+      "adaptive": {
+        "detection": {
+          "activeStepsDetected": 61,
+          "detected": {
+            "count": 8,
+            "meanSteps": 7.875,
+            "medianSteps": 7.0
+          },
+          "firstBelowAfterReturnAmongDetected": {
+            "count": 8,
+            "meanSteps": 1.75,
+            "medianSteps": 0.5
+          },
+          "precision": 0.7922077922077922,
+          "recall": 0.21554770318021202,
+          "stableFalseAlarms": 0,
+          "stableScopesWithAnyAlarm": 0,
+          "stepsFlagged": 77,
+          "threshold": 0.5
+        },
+        "stable": 0.15554069790865066,
+        "state": 0.09402422038126583,
+        "target": 0.17063489827063913
+      },
+      "duration": {
+        "detection": {
+          "activeStepsDetected": 90,
+          "detected": {
+            "count": 9,
+            "meanSteps": 7.0,
+            "medianSteps": 6.0
+          },
+          "firstBelowAfterReturnAmongDetected": {
+            "count": 9,
+            "meanSteps": 0.8888888888888888,
+            "medianSteps": 0.0
+          },
+          "precision": 0.8737864077669902,
+          "recall": 0.31802120141342755,
+          "stableFalseAlarms": 0,
+          "stableScopesWithAnyAlarm": 0,
+          "stepsFlagged": 103,
+          "threshold": 0.5
+        },
+        "stable": 0.15572854448960632,
+        "state": 0.08184509434899392,
+        "target": 0.1702997657755062
+      }
+    },
+    "701": {
+      "adaptive": {
+        "detection": {
+          "activeStepsDetected": 61,
+          "detected": {
+            "count": 10,
+            "meanSteps": 7.8,
+            "medianSteps": 8.0
+          },
+          "firstBelowAfterReturnAmongDetected": {
+            "count": 10,
+            "meanSteps": 0.6,
+            "medianSteps": 0.0
+          },
+          "precision": 0.8714285714285714,
+          "recall": 0.21863799283154123,
+          "stableFalseAlarms": 0,
+          "stableScopesWithAnyAlarm": 0,
+          "stepsFlagged": 70,
+          "threshold": 0.5
+        },
+        "stable": 0.15513662004567905,
+        "state": 0.09101090709314227,
+        "target": 0.16545940994715927
+      },
+      "duration": {
+        "detection": {
+          "activeStepsDetected": 82,
+          "detected": {
+            "count": 10,
+            "meanSteps": 6.2,
+            "medianSteps": 4.5
+          },
+          "firstBelowAfterReturnAmongDetected": {
+            "count": 10,
+            "meanSteps": 0.7,
+            "medianSteps": 0.0
+          },
+          "precision": 0.8541666666666666,
+          "recall": 0.2939068100358423,
+          "stableFalseAlarms": 0,
+          "stableScopesWithAnyAlarm": 0,
+          "stepsFlagged": 96,
+          "threshold": 0.5
+        },
+        "stable": 0.15471168599560495,
+        "state": 0.0802903227945394,
+        "target": 0.16415136102899822
+      }
+    },
+    "705": {
+      "adaptive": {
+        "detection": {
+          "activeStepsDetected": 47,
+          "detected": {
+            "count": 6,
+            "meanSteps": 6.0,
+            "medianSteps": 6.5
+          },
+          "firstBelowAfterReturnAmongDetected": {
+            "count": 6,
+            "meanSteps": 0.6666666666666666,
+            "medianSteps": 0.0
+          },
+          "precision": 0.7966101694915254,
+          "recall": 0.2017167381974249,
+          "stableFalseAlarms": 3,
+          "stableScopesWithAnyAlarm": 1,
+          "stepsFlagged": 59,
+          "threshold": 0.5
+        },
+        "stable": 0.15276510021763184,
+        "state": 0.07611733972156792,
+        "target": 0.16779872126854609
+      },
+      "duration": {
+        "detection": {
+          "activeStepsDetected": 64,
+          "detected": {
+            "count": 12,
+            "meanSteps": 6.833333333333333,
+            "medianSteps": 6.5
+          },
+          "firstBelowAfterReturnAmongDetected": {
+            "count": 12,
+            "meanSteps": 0.75,
+            "medianSteps": 0.0
+          },
+          "precision": 0.7804878048780488,
+          "recall": 0.27467811158798283,
+          "stableFalseAlarms": 4,
+          "stableScopesWithAnyAlarm": 2,
+          "stepsFlagged": 82,
+          "threshold": 0.5
+        },
+        "stable": 0.1526925971111678,
+        "state": 0.06682483292299986,
+        "target": 0.1677919056117682
+      }
+    }
+  },
+  "gains": {
+    "stable": 0.00010319685852748968,
+    "state": 0.010730739043147614,
+    "target": 0.0005499990233572838
+  },
+  "replayPass": true,
+  "run": 710
+}

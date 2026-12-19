@@ -1,0 +1,60 @@
+{
+  "advance": false,
+  "cohorts": {
+    "803": {
+      "bound": {
+        "best": 0.18725544051957646,
+        "distinct": 215,
+        "gain": 2.7755575615628914e-17,
+        "possible": false
+      },
+      "brier": {
+        "candidate": 0.18786002077260439,
+        "full": 0.1872554405195765,
+        "hold": 0.18787193630985416,
+        "none": 0.1905263167463741
+      },
+      "gain": {
+        "full": -0.0006045802530278976,
+        "hold": 1.1915537249773678e-05,
+        "none": 0.0026662959737697167
+      },
+      "heldRequestsPerOrder": 4.91796875,
+      "holdTransitionsPerOrder": 1.232421875,
+      "novel": 5.743773949535258e-05,
+      "pass": false,
+      "returnTransitionsPerOrder": 2.6376953125,
+      "selectedOriginalPerOrder": 3.2255859375,
+      "source": "1e10c531c8a5a63108e6185f6f1a8ab5d6505dfb685203983716c1d3a1803f1b"
+    },
+    "806": {
+      "bound": {
+        "best": 0.19381282823040039,
+        "distinct": 194,
+        "gain": 0.0005865085219971811,
+        "possible": true
+      },
+      "brier": {
+        "candidate": 0.19425160703836195,
+        "full": 0.19517481493873298,
+        "hold": 0.19439933675239757,
+        "none": 0.1954353195334858
+      },
+      "gain": {
+        "full": 0.000923207900371037,
+        "hold": 0.00014772971403562152,
+        "none": 0.001183712495123862
+      },
+      "heldRequestsPerOrder": 11.8515625,
+      "holdTransitionsPerOrder": 2.9833984375,
+      "novel": 0.0020458851478216715,
+      "pass": false,
+      "returnTransitionsPerOrder": 3.8017578125,
+      "selectedOriginalPerOrder": 4.4541015625,
+      "source": "86fa2be23b7ff04f786726c686f5a48cefe179dddb6eb28d8aa73fdb2aa2bc3f"
+    }
+  },
+  "newTargets": 0,
+  "run": 812,
+  "stopThresholdSearch": true
+}

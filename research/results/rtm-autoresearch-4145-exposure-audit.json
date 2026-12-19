@@ -1,0 +1,13 @@
+{
+  "maxCellLossGradient": [
+    1.6229030666459084e-16,
+    1.3877787807814457e-16,
+    5.117434254131581e-17
+  ],
+  "maxQuadratic": 6.938893903907228e-18,
+  "newNonzeroAtZero": 0,
+  "previousAbsoluteShare": 0.12554215662926962,
+  "previousNonzeroAtZero": 43238,
+  "usedCoefficients": 130968,
+  "zeroQuadratic": 43602
+}

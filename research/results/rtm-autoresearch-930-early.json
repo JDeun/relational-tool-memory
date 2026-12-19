@@ -1,0 +1,133 @@
+{
+  "excluded": true,
+  "heldTargets": 32768,
+  "lock": "321897c8e8ca23dad68bdb75672aab6b509338a5994f6f376e87fda0ee9ca718",
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "after": 1074,
+      "before": 1030,
+      "bounds": [
+        1.3239791589664822e-05,
+        6.929639149411291e-05
+      ],
+      "brier": 0.17538839051050018,
+      "changes": 10,
+      "gain": 3.95074691843225e-05,
+      "median": 1.0,
+      "novel": 5.6512678656846874e-06,
+      "oracle": {
+        "checked": 2989,
+        "distinct": 503,
+        "gain": 0.0003500138905517258,
+        "loss": 0.17507788408913277,
+        "rate": 0.6213449894824699
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": -2.4404608977137603e-05,
+        "inspectionFault": 0.00036889719681230406,
+        "returnedInspection": -8.529785365008197e-05,
+        "returnedRule": 2.213233353951822e-05,
+        "stableOrBefore": 4.237061101611438e-05
+      },
+      "vsBest": -3.4919007066980257e-05
+    },
+    "848": {
+      "after": 1072,
+      "before": 1056,
+      "bounds": [
+        -0.0002521174800961439,
+        2.473972235419097e-05
+      ],
+      "brier": 0.1732774417274907,
+      "changes": 9,
+      "gain": -7.965510514133246e-05,
+      "median": 1.0,
+      "novel": -0.00018687562694123596,
+      "oracle": {
+        "checked": 2988,
+        "distinct": 456,
+        "gain": 0.0,
+        "loss": 0.1731977866223494,
+        "rate": 1.0
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 0.0,
+        "inspectionFault": -0.0017969482988690944,
+        "returnedInspection": 2.623321515774429e-05,
+        "returnedRule": 0.0,
+        "stableOrBefore": 1.156399815352562e-05
+      },
+      "vsBest": -0.00021110388267567282
+    },
+    "886": {
+      "after": 1082,
+      "before": 1028,
+      "bounds": [
+        2.0308563497416166e-06,
+        7.1560169794568e-05
+      ],
+      "brier": 0.17110156264745624,
+      "changes": 12,
+      "gain": 3.181918493305692e-05,
+      "median": 1.0,
+      "novel": 2.4624581124360506e-05,
+      "oracle": {
+        "checked": 3004,
+        "distinct": 498,
+        "gain": 0.0001403015109180672,
+        "loss": 0.17099308032147123,
+        "rate": 0.008231894632262975
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 0.0005222670417853764,
+        "inspectionFault": 8.36118525562674e-05,
+        "returnedInspection": 2.395570441590166e-06,
+        "returnedRule": -2.841001528624117e-05,
+        "stableOrBefore": 3.8607389165297023e-07
+      },
+      "vsBest": -4.8835429109328476e-05
+    },
+    "923": {
+      "after": 1108,
+      "before": 1028,
+      "bounds": [
+        -1.0350792572744864e-05,
+        0.00012305109278917155
+      ],
+      "brier": 0.17451588490194864,
+      "changes": 6,
+      "gain": 3.8808973343612644e-05,
+      "median": 1.0,
+      "novel": 8.420756534687798e-05,
+      "oracle": {
+        "checked": 2971,
+        "distinct": 454,
+        "gain": 0.00042153203578271237,
+        "loss": 0.1741331618395095,
+        "rate": 0.19948459344690433
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 6.539092477278008e-06,
+        "inspectionFault": -0.00023647660883048275,
+        "returnedInspection": 6.869365350531552e-05,
+        "returnedRule": 0.0003571371926453395,
+        "stableOrBefore": 2.7554188912665244e-06
+      },
+      "vsBest": -9.11226835160206e-05
+    }
+  },
+  "pass": false,
+  "run": 930,
+  "training": {
+    "checked": 2906,
+    "distinct": 490,
+    "gain": 0.00024983987291976595,
+    "loss": 0.1750881508665979,
+    "rate": 0.8891587855333868
+  }
+}

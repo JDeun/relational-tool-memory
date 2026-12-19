@@ -1,0 +1,45 @@
+{
+  "controls": [
+    "error",
+    "direct",
+    "mixed",
+    "mlp",
+    "linearized"
+  ],
+  "files": {
+    "rtm-autoresearch-3207-second-compete.npz": "09b2e9e6623d525538f6524c630ed98ab07b7f1e8b8bba09062f6862fb329211",
+    "rtm-autoresearch-3238-second-predictions.npz": "3faca510590153931e08fd64dfdc532e75fa76535a46bc997933ba0bd044242a",
+    "rtm-autoresearch-3244-second-commitment.json": "0c6a2f1cc738ebe3aefdab99af8dcc398782cbe81589be9e50cff2640b7340ac",
+    "rtm-autoresearch-3247-budget-input.npz": "92ad1b7d26eb4ec4f216efcb93cb90557ed8030128b0482ce887e360705e2bfd",
+    "rtm-autoresearch-3248-budget-2b.npz": "b1caddde7e3494ef33508d31c9374597a203e1ed53e61796246d00e2ed0d2efe",
+    "rtm-autoresearch-3249-budget-olmo.npz": "0f5f16f9aed86334c6276ecc7ec154874430af0d5d897ca7a0f08318c66fe696",
+    "rtm-autoresearch-3250-budget-gemma.npz": "895dd4aed1af685217b7f3d419a1ffdfcfd4d5a73ead10b9e784ebb540559b10",
+    "rtm_carry_online_budget_backbones.py": "0d70c5a38df9b528b54ba4be7c2c2a60c1706532765579ed165d127b9963b17b",
+    "rtm_carry_online_budget_transfer.py": "9bafc3ef15d8696f00084a4e06c6beaf65995f94c02c7198ef9bfe3214203217"
+  },
+  "models": {
+    "0.8B": {
+      "decisions": "2ecaefdec6e8fcbfcce667cc83b4f225f9259409083ec5b5e1f85516756d6bcf",
+      "scores": "3faca510590153931e08fd64dfdc532e75fa76535a46bc997933ba0bd044242a"
+    },
+    "2B": {
+      "decisions": "888a214da936270e642df4045fc7ed86c0608956c5d0e21632dccd05802f3758",
+      "scores": "b1caddde7e3494ef33508d31c9374597a203e1ed53e61796246d00e2ed0d2efe"
+    },
+    "gemma-e2b": {
+      "decisions": "a1f533f6c6523c50c73fd9be71e87e31d3db4c2fed318bd69829410d64f29783",
+      "scores": "895dd4aed1af685217b7f3d419a1ffdfcfd4d5a73ead10b9e784ebb540559b10"
+    },
+    "olmo-1b": {
+      "decisions": "f87038d8bee693b48d72da35c55e15e2c76a84912578674fcd71cde64c5cddb6",
+      "scores": "0f5f16f9aed86334c6276ecc7ec154874430af0d5d897ca7a0f08318c66fe696"
+    }
+  },
+  "primary": "6172b46bb3ee1f3a15f09844807fa91f9cf707eea25634f194187e07a23202b1",
+  "registration": "9fa666c3eb6f47d5a9cd410f3c270656cf91fad0",
+  "run": 3251,
+  "seeds": [
+    325401,
+    325402
+  ]
+}

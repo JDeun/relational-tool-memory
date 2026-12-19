@@ -1,0 +1,137 @@
+{
+  "arms": [
+    "Qwen4388",
+    "Gemma4388",
+    "Qwen4476"
+  ],
+  "checks": [
+    {
+      "audit": [
+        [
+          94869.0,
+          4.155630700664048e-12,
+          6.505213034913027e-19,
+          21487.0
+        ],
+        [
+          94869.0,
+          4.155630700664048e-12,
+          7.589415207398531e-19,
+          21487.0
+        ]
+      ],
+      "count": 1224,
+      "error": 4.336808689942018e-19
+    },
+    {
+      "audit": [
+        [
+          94294.0,
+          4.767547467920963e-12,
+          4.438452643612534e-19,
+          23483.0
+        ],
+        [
+          94294.0,
+          4.767547467920963e-12,
+          5.658180087658726e-19,
+          23483.0
+        ]
+      ],
+      "count": 1224,
+      "error": 4.2351647362715017e-19
+    },
+    {
+      "audit": [
+        [
+          95039.0,
+          4.39230075921504e-12,
+          8.605854744103691e-19,
+          22168.0
+        ],
+        [
+          95039.0,
+          4.39230075921504e-12,
+          8.538092108323347e-19,
+          22168.0
+        ]
+      ],
+      "count": 1224,
+      "error": 6.640738306473715e-19
+    },
+    {
+      "audit": [
+        [
+          96407.0,
+          3.833489081728203e-12,
+          5.963111948670274e-19,
+          23649.0
+        ],
+        [
+          96407.0,
+          3.833489081728203e-12,
+          7.589415207398531e-19,
+          23649.0
+        ]
+      ],
+      "count": 1224,
+      "error": 6.2341624917916505e-19
+    }
+  ],
+  "files": [
+    "5049b5c466b6c17e8e9c5b22bcbc78cde3c3e1f49f286cb79bfbfa53eaea67e9",
+    "90aa7b6f69212505a1248657e0c5768834f45ebb5aefa91e596c6906866d41fd",
+    "4137df089a80b9032549dd63b65d2ad5f0a13cfc688afcc7fbca57607fafff93",
+    "7d17fde109aabbf2711c3b5f01aad583fef345b3c276f2bf4d04b15b9d245c1b",
+    "08cd396b5abac94d30a5b1bac49b90e1f52df6471b6110fb41e7b3fe8ebbe00a",
+    "92757ddde916510ecbbcf0356b0987d026cde89e86ff1bc4d135e373d1e2c4e6",
+    "ea400f7359193167ebcaa8c8d2801ab9d1bc49e848850ce86b6eec51d23fa1c1",
+    "3b30a0f4b290bd15c65a55e32023af8d5506f0fb085653cb5d77fe6d742a6a1a",
+    "ac71e5d1e4c5762866df770838e21f693247616ec7ad4431c9eaba262e8f62aa",
+    "7f6afec1da51bb52ac350a6e237c9a4a6650d18a5b776cd46bbab725870027d2",
+    "86177b12635cf662bcbfef198b419d3cf0ee2bf98a69079052fc62a3f31c00cb",
+    "d9eede421a5b230c37b889c03615e33e02ead4a1e0cbd12989596246754aac89"
+  ],
+  "keys": [
+    "shifted/alarm/all",
+    "shifted/alarm/change",
+    "shifted/alarm/fault",
+    "shifted/alarm/matchedReturn",
+    "shifted/alarm/novel",
+    "shifted/alarm/returnedFault",
+    "shifted/fourth/all",
+    "shifted/fourth/change",
+    "shifted/fourth/fault",
+    "shifted/fourth/matchedReturn",
+    "shifted/fourth/novel",
+    "shifted/fourth/returnedFault",
+    "usual/alarm/all",
+    "usual/alarm/change",
+    "usual/alarm/fault",
+    "usual/alarm/matchedReturn",
+    "usual/alarm/novel",
+    "usual/alarm/returnedFault",
+    "usual/fourth/all",
+    "usual/fourth/change",
+    "usual/fourth/fault",
+    "usual/fourth/matchedReturn",
+    "usual/fourth/novel",
+    "usual/fourth/returnedFault"
+  ],
+  "methods": [
+    "internal",
+    "direct",
+    "relationOff",
+    "linearized",
+    "mlp",
+    "untied"
+  ],
+  "registration": "5f65c6a5eb3d239c7d38cbc00126de17710ea2ef",
+  "run": 5144,
+  "series": [
+    4540,
+    4920,
+    5124
+  ],
+  "source": "6a715343eee50df8868263ebe513322862aa326b51dbbcd3d7ba16564cfedf7c"
+}

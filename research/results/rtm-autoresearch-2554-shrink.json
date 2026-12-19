@@ -1,0 +1,757 @@
+{
+  "rows": {
+    "2B": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 3,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": 3.5421219304700494e-07,
+        "lambda": 0.2866249360308372,
+        "nonpositive": 0,
+        "positive": true,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -4.489847627902518e-05,
+          4.554240773162276e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          3.492811257169593e-05,
+          9.626138160783826e-06
+        ],
+        "shifted/fourth/all": [
+          6.2907865460389865e-06,
+          9.840259201055785e-06
+        ],
+        "shifted/fourth/matchedReturn": [
+          2.4716076553011157e-06,
+          4.311571228811722e-06
+        ],
+        "usual/alarm/all": [
+          -4.618700500273908e-05,
+          3.265027973371626e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          1.637578194189637e-05,
+          8.813518889068782e-06
+        ],
+        "usual/fourth/all": [
+          -4.110473398874974e-06,
+          1.0604346850727255e-05
+        ],
+        "usual/fourth/matchedReturn": [
+          3.289656687130239e-05,
+          4.787477434957057e-06
+        ]
+      }
+    },
+    "2B-fast": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 4,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 1,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -4.7828661586591e-05,
+          2.8364365508214896e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          5.4137823941467044e-06,
+          2.915283847113703e-06
+        ],
+        "shifted/fourth/all": [
+          7.583292849361756e-06,
+          5.993831615600051e-06
+        ],
+        "shifted/fourth/matchedReturn": [
+          -2.811411901743993e-06,
+          1.1206327054285e-06
+        ],
+        "usual/alarm/all": [
+          -7.756698469433664e-05,
+          2.1952004989345236e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          1.2268500825403388e-05,
+          1.4395002574128321e-06
+        ],
+        "usual/fourth/all": [
+          -1.1694050240299371e-05,
+          4.817093680140108e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          1.1868489472881652e-05,
+          7.977679034310478e-07
+        ]
+      }
+    },
+    "direct": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 6,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 2,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -8.637579410103276e-05,
+          2.5139241089025453e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          1.1411620022956557e-05,
+          4.557043426495062e-06
+        ],
+        "shifted/fourth/all": [
+          -1.0608420576801102e-05,
+          6.045586133084255e-06
+        ],
+        "shifted/fourth/matchedReturn": [
+          1.0039158028641822e-06,
+          2.1042131636164127e-06
+        ],
+        "usual/alarm/all": [
+          -6.858295641052085e-05,
+          2.276392222023899e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          -1.7331215324602882e-05,
+          1.7447479563099625e-06
+        ],
+        "usual/fourth/all": [
+          -1.5099315982381288e-05,
+          6.184413819642788e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          -1.6645357573541788e-05,
+          1.3041536546526191e-06
+        ]
+      }
+    },
+    "gemma-e2b": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 5,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 1,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -2.6107413153252772e-05,
+          3.634347967508535e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          -2.4580579000762776e-05,
+          2.3453562144888768e-05
+        ],
+        "shifted/fourth/all": [
+          -1.1435873278199972e-06,
+          2.4467483301949217e-05
+        ],
+        "shifted/fourth/matchedReturn": [
+          2.9230046008953655e-06,
+          2.099935415988721e-06
+        ],
+        "usual/alarm/all": [
+          -3.6747088065303773e-05,
+          6.198495133796505e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          1.1215256035042094e-05,
+          1.226490892761154e-05
+        ],
+        "usual/fourth/all": [
+          -3.5045298495856275e-05,
+          2.6125851728704053e-05
+        ],
+        "usual/fourth/matchedReturn": [
+          6.315247379522021e-05,
+          6.5555853428906026e-06
+        ]
+      }
+    },
+    "gemma-e2b-fast": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 7,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 4,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -3.8333811645618527e-05,
+          1.6710402649799178e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          -1.1106299933309873e-06,
+          4.973230654238256e-06
+        ],
+        "shifted/fourth/all": [
+          5.343709784645941e-06,
+          1.1089189237023189e-05
+        ],
+        "shifted/fourth/matchedReturn": [
+          -1.102730359796124e-06,
+          3.902328868036885e-07
+        ],
+        "usual/alarm/all": [
+          -4.049499334170828e-05,
+          1.4795024675990473e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          -2.2968227414396574e-05,
+          1.0702089109011531e-06
+        ],
+        "usual/fourth/all": [
+          -2.06252860768146e-05,
+          6.045023078198648e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          -6.073050608482189e-06,
+          5.794390919476711e-07
+        ]
+      }
+    },
+    "internal": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 3,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": 4.512584656310745e-07,
+        "lambda": 0.35181610931762886,
+        "nonpositive": 0,
+        "positive": true,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -5.090879270548289e-05,
+          4.207264257315187e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          3.6709812953125814e-05,
+          8.56600143233082e-06
+        ],
+        "shifted/fourth/all": [
+          8.667472450835166e-06,
+          9.315031694829454e-06
+        ],
+        "shifted/fourth/matchedReturn": [
+          2.565308714864256e-06,
+          3.6458090561001393e-06
+        ],
+        "usual/alarm/all": [
+          -4.775335812733926e-05,
+          3.141905677550229e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          7.904532270318311e-06,
+          7.2508856143525995e-06
+        ],
+        "usual/fourth/all": [
+          -4.690958342846511e-06,
+          9.747068003417645e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          3.4484545448121833e-05,
+          2.733190636628523e-06
+        ]
+      }
+    },
+    "internal-fast": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 4,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 1,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -4.355829973886889e-05,
+          2.620754499368879e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          1.2192919627205266e-07,
+          3.0978699390271825e-06
+        ],
+        "shifted/fourth/all": [
+          6.729607019797577e-06,
+          4.827004482158554e-06
+        ],
+        "shifted/fourth/matchedReturn": [
+          -2.445483033437131e-06,
+          1.6782945716161243e-06
+        ],
+        "usual/alarm/all": [
+          -6.193979901017019e-05,
+          2.1420025731452086e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          6.399946345597839e-06,
+          1.709654175074045e-06
+        ],
+        "usual/fourth/all": [
+          -7.119542187391137e-06,
+          4.750183236914185e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          9.485566811102084e-06,
+          8.490042932794629e-07
+        ]
+      }
+    },
+    "mixed": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 5,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 2,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -6.436543665039844e-05,
+          3.120778397297701e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          2.025783933650488e-05,
+          1.5881783467622603e-06
+        ],
+        "shifted/fourth/all": [
+          5.865036558324728e-06,
+          5.160972488936896e-06
+        ],
+        "shifted/fourth/matchedReturn": [
+          6.011246816002428e-06,
+          5.3460334801355e-07
+        ],
+        "usual/alarm/all": [
+          -6.541016311856515e-05,
+          2.36877190696245e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          -1.2605387952446656e-05,
+          9.050554510955264e-07
+        ],
+        "usual/fourth/all": [
+          -1.1849171923855612e-05,
+          5.249811857659893e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          -1.234918465278654e-05,
+          6.419284748526819e-07
+        ]
+      }
+    },
+    "mlp6": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 5,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 2,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -4.422586736631454e-05,
+          8.788167894582068e-06
+        ],
+        "shifted/alarm/matchedReturn": [
+          -1.4622969105024755e-08,
+          1.778988330975064e-07
+        ],
+        "shifted/fourth/all": [
+          2.981834034267152e-06,
+          6.930754592809784e-07
+        ],
+        "shifted/fourth/matchedReturn": [
+          -2.5647380654100305e-06,
+          1.37431120909958e-07
+        ],
+        "usual/alarm/all": [
+          -4.352542131632199e-05,
+          9.984230032825446e-06
+        ],
+        "usual/alarm/matchedReturn": [
+          1.0464089110427287e-06,
+          5.7844459055341264e-08
+        ],
+        "usual/fourth/all": [
+          -5.9850736701612404e-06,
+          1.0995595706236806e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          2.289209637902693e-07,
+          2.6743298912363876e-08
+        ]
+      }
+    },
+    "mlp64": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 6,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 3,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -4.099360228997102e-09,
+          4.739955292964409e-10
+        ],
+        "shifted/alarm/matchedReturn": [
+          1.2774527789985199e-08,
+          1.3396219028546076e-10
+        ],
+        "shifted/fourth/all": [
+          1.4855304437418144e-08,
+          2.2555515316505007e-10
+        ],
+        "shifted/fourth/matchedReturn": [
+          -4.396309167075549e-08,
+          1.0809003156953315e-10
+        ],
+        "usual/alarm/all": [
+          -1.0979284831487144e-07,
+          7.336079003315279e-10
+        ],
+        "usual/alarm/matchedReturn": [
+          -3.583038783634667e-07,
+          1.8363845048508145e-10
+        ],
+        "usual/fourth/all": [
+          -1.1882072978790027e-07,
+          3.763145792512471e-10
+        ],
+        "usual/fourth/matchedReturn": [
+          -5.105117977663876e-07,
+          2.7318707304625147e-10
+        ]
+      }
+    },
+    "olmo-1b": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 5,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 2,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -2.512958083478681e-05,
+          3.930061390434034e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          -3.0642830291777297e-06,
+          1.2024656851751995e-05
+        ],
+        "shifted/fourth/all": [
+          1.0623717596656775e-05,
+          1.978684073886394e-05
+        ],
+        "shifted/fourth/matchedReturn": [
+          -2.1461752578840913e-06,
+          1.4908250479122192e-06
+        ],
+        "usual/alarm/all": [
+          -5.3622692575987285e-05,
+          5.3344743670260283e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          1.4768638809877627e-05,
+          9.123230190510108e-06
+        ],
+        "usual/fourth/all": [
+          -2.842734889525713e-05,
+          2.1351574688314212e-05
+        ],
+        "usual/fourth/matchedReturn": [
+          5.803317987407207e-05,
+          5.694221219983305e-06
+        ]
+      }
+    },
+    "olmo-1b-fast": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 5,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 2,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -1.1477007004465259e-05,
+          2.665366396380317e-06
+        ],
+        "shifted/alarm/matchedReturn": [
+          4.190230013956265e-06,
+          1.4517382271668664e-06
+        ],
+        "shifted/fourth/all": [
+          -5.5951234543770006e-06,
+          1.025152047562434e-06
+        ],
+        "shifted/fourth/matchedReturn": [
+          -3.222536617195637e-06,
+          4.313543085693433e-07
+        ],
+        "usual/alarm/all": [
+          -1.281164940516052e-05,
+          5.330956539193183e-06
+        ],
+        "usual/alarm/matchedReturn": [
+          -3.6056188766648503e-06,
+          5.028040048307501e-07
+        ],
+        "usual/fourth/all": [
+          5.344487230546312e-07,
+          2.5210383460770902e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          4.711998120105367e-06,
+          4.060501632030089e-07
+        ]
+      }
+    },
+    "permuted": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 7,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 3,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -5.126096309577552e-05,
+          3.231510869107744e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          -1.8881653881904762e-05,
+          4.888602187972495e-06
+        ],
+        "shifted/fourth/all": [
+          -9.298865744846358e-07,
+          6.484582384716747e-06
+        ],
+        "shifted/fourth/matchedReturn": [
+          -8.518903180141231e-07,
+          2.202905836225748e-06
+        ],
+        "usual/alarm/all": [
+          -3.366572782420853e-05,
+          2.2713948972136902e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          -1.2400196588542892e-05,
+          4.107023554653904e-06
+        ],
+        "usual/fourth/all": [
+          -6.995171637594437e-06,
+          6.512154733506986e-06
+        ],
+        "usual/fourth/matchedReturn": [
+          4.441292935834287e-06,
+          1.8911183981704012e-06
+        ]
+      }
+    },
+    "raw": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 7,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 3,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -0.00010977369291625537,
+          4.171280204741291e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          -4.623109241233128e-05,
+          2.4311384498301055e-05
+        ],
+        "shifted/fourth/all": [
+          -1.2073262720360943e-05,
+          1.6815111894870676e-05
+        ],
+        "shifted/fourth/matchedReturn": [
+          -3.636102347905436e-05,
+          8.878349951984516e-06
+        ],
+        "usual/alarm/all": [
+          -5.294500997783115e-05,
+          4.160412037264698e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          -1.2758363520434094e-05,
+          1.590890278691329e-05
+        ],
+        "usual/fourth/all": [
+          -9.809498640625876e-06,
+          1.5967849032210007e-05
+        ],
+        "usual/fourth/matchedReturn": [
+          1.1851082077403661e-05,
+          1.144258471459103e-05
+        ]
+      }
+    },
+    "relationOff": {
+      "both": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 6,
+        "positive": false,
+        "zero": 0
+      },
+      "return": {
+        "gain": -0.0,
+        "lambda": 0.0,
+        "nonpositive": 2,
+        "positive": false,
+        "zero": 0
+      },
+      "terms": {
+        "shifted/alarm/all": [
+          -4.1329970825564156e-05,
+          2.4509052953343762e-05
+        ],
+        "shifted/alarm/matchedReturn": [
+          -4.465087296112502e-05,
+          2.4152704478840083e-05
+        ],
+        "shifted/fourth/all": [
+          -5.699664871572885e-06,
+          1.0428590931276303e-05
+        ],
+        "shifted/fourth/matchedReturn": [
+          -6.121958111867e-06,
+          3.3690661173466896e-06
+        ],
+        "usual/alarm/all": [
+          -5.070726649126815e-05,
+          3.2999931709127575e-05
+        ],
+        "usual/alarm/matchedReturn": [
+          3.719664996006876e-06,
+          1.5008593363362674e-05
+        ],
+        "usual/fourth/all": [
+          -3.401765278903488e-05,
+          1.237960421481545e-05
+        ],
+        "usual/fourth/matchedReturn": [
+          4.8735201016391595e-05,
+          5.660366889004882e-06
+        ]
+      }
+    }
+  },
+  "run": 2554,
+  "seal": "168f25fe0a23a297e7d44aa4e92b3ebb6a6c9571d2aa2f5670158e7eb6ba0bef",
+  "source": "786220b9fdf16bac2026102eb66a2cee26e9bdbe1c61cdd6d4d884f738037888"
+}

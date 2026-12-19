@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "forecast": 1.2001510896197942e-13,
+    "logits": 1.5987211554602254e-14,
+    "remove": 2.220446049250313e-16,
+    "restore": 0.0,
+    "zero": 2.220446049250313e-16
+  },
+  "derivativeError": 1.532799739933337e-07,
+  "ids": [
+    14733,
+    5324,
+    55639,
+    26137
+  ],
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "ordinary": {
+    "count": 6,
+    "logits": 248320,
+    "max": 0.0
+  },
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "run": 1668,
+  "scale": [
+    0.020708260787055753,
+    0.011732816521661584
+  ],
+  "words": [
+    " stable",
+    " changed",
+    " faulty",
+    " restored"
+  ]
+}

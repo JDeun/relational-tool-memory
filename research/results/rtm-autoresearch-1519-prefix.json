@@ -1,0 +1,16 @@
+{
+  "actions": "df70956ca7decc4c2bea1b6344f463c323bbb41d9e8339d03dcb56c52a8da307",
+  "active": 13577,
+  "cuts": [
+    1,
+    4,
+    16,
+    32,
+    48,
+    63
+  ],
+  "different": 26694,
+  "inputs": "ab7ae92d85a0072ddf384a92377bd9ea2e4225bbebf756bb16d0de7c3bd55380",
+  "maxError": 7.494005416219807e-16,
+  "x": "d5c55de140c4aa71570fce89496482bd3e6cf33b7afed2ad55efbd62de89245a"
+}

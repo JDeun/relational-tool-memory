@@ -1,0 +1,63 @@
+{
+  "advance": true,
+  "pairsPerSplit": 256,
+  "passed": 2,
+  "results": {
+    "gemma-e2b": {
+      "balanced": {
+        "dMSE": 0.039573170303306815,
+        "qMSE": 0.00841456611947413,
+        "signAccuracy": 0.5078125
+      },
+      "ordinaryPreserved": true,
+      "original": {
+        "dMSE": 0.04211822041610504,
+        "qMSE": 0.006566428619145293,
+        "signAccuracy": 0.515625
+      },
+      "pass": false,
+      "sha256": "451a10500c363ee8d17c0c707f683da4773039d44b31c7c284417b857fad22c4"
+    },
+    "memory": {
+      "dMSE": 0.008938541195683113,
+      "qMSE": 7.37583817699265e-07,
+      "signAccuracy": 0.919921875
+    },
+    "olmo-1b": {
+      "balanced": {
+        "dMSE": 0.033107243290379715,
+        "qMSE": 0.00026496888711113165,
+        "signAccuracy": 0.61328125
+      },
+      "ordinaryPreserved": true,
+      "original": {
+        "dMSE": 0.03804799076780882,
+        "qMSE": 0.00013378365448055949,
+        "signAccuracy": 0.537109375
+      },
+      "pass": true,
+      "sha256": "93e8242c4c1c77838ed8df5f2b2eeff9ab4d375cc340dfebde9e48b57648d08d"
+    },
+    "qOnly": {
+      "dMSE": 0.03647040964503996,
+      "qMSE": 2.050895089254416e-06,
+      "signAccuracy": 0.5
+    },
+    "qwen-2b": {
+      "balanced": {
+        "dMSE": 0.028243093083204975,
+        "qMSE": 0.00012744008351424775,
+        "signAccuracy": 0.712890625
+      },
+      "ordinaryPreserved": true,
+      "original": {
+        "dMSE": 0.03757626487811096,
+        "qMSE": 7.824613570550709e-05,
+        "signAccuracy": 0.546875
+      },
+      "pass": true,
+      "sha256": "0786012503abdc6fd66a8a19ccb7128727be4b8c491a9e74e086ae3bc526fd92"
+    }
+  },
+  "run": 744
+}

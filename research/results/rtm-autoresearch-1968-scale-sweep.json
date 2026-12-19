@@ -1,0 +1,130 @@
+{
+  "development": true,
+  "hindsight": true,
+  "newTargets": 0,
+  "predictionMet": true,
+  "results": {
+    "contrast_internal": {
+      "all": {
+        "actual": 1.5724947226579568e-07,
+        "boundary": 66.27302060285085,
+        "gain": 3.918233236462166e-05,
+        "rightLimit": false,
+        "states": 26435
+      },
+      "first": {
+        "actual": 3.86128205685747e-07,
+        "boundary": 83.77955233582684,
+        "gain": 7.468117557852009e-05,
+        "rightLimit": true,
+        "states": 8582
+      },
+      "second": {
+        "actual": 5.8712711414603796e-08,
+        "boundary": 64.68018177507761,
+        "gain": 4.016569921789332e-05,
+        "rightLimit": true,
+        "states": 8472
+      },
+      "third": {
+        "actual": 2.6907499697036238e-08,
+        "boundary": 183.69448380114972,
+        "gain": 6.0099431716626405e-05,
+        "rightLimit": false,
+        "states": 9383
+      }
+    },
+    "contrast_mlp": {
+      "all": {
+        "actual": 9.124768961959398e-07,
+        "boundary": 2.442911804876648,
+        "gain": 2.0002217271435953e-05,
+        "rightLimit": true,
+        "states": 26601
+      },
+      "first": {
+        "actual": -5.785040144741037e-06,
+        "boundary": 2.5345565549641136,
+        "gain": 5.3101666014451006e-05,
+        "rightLimit": false,
+        "states": 8603
+      },
+      "second": {
+        "actual": -6.301543716066114e-06,
+        "boundary": 4.332005906853224,
+        "gain": 4.639576523665179e-05,
+        "rightLimit": true,
+        "states": 8545
+      },
+      "third": {
+        "actual": 1.482401454939497e-05,
+        "boundary": 8.451565638300897,
+        "gain": 5.219987892727336e-05,
+        "rightLimit": true,
+        "states": 9455
+      }
+    },
+    "duration_internal": {
+      "all": {
+        "actual": 2.3101164891654223e-05,
+        "boundary": 3.5570535989895946,
+        "gain": 3.4926866722536126e-05,
+        "rightLimit": true,
+        "states": 23525
+      },
+      "first": {
+        "actual": 3.395318590545587e-05,
+        "boundary": 3.5363550068921943,
+        "gain": 7.631319159028004e-05,
+        "rightLimit": true,
+        "states": 8090
+      },
+      "second": {
+        "actual": -1.6601063115355736e-06,
+        "boundary": 2.16619452507594,
+        "gain": 2.6450370154942524e-06,
+        "rightLimit": true,
+        "states": 7200
+      },
+      "third": {
+        "actual": 3.701041508104237e-05,
+        "boundary": 13.41513346013092,
+        "gain": 5.3553710654473006e-05,
+        "rightLimit": true,
+        "states": 8237
+      }
+    },
+    "duration_mlp": {
+      "all": {
+        "actual": 3.246912687778192e-05,
+        "boundary": 1.4244888303209062,
+        "gain": 4.0687230923481046e-05,
+        "rightLimit": true,
+        "states": 23310
+      },
+      "first": {
+        "actual": 6.594925407705611e-05,
+        "boundary": 1.060842134321106,
+        "gain": 8.609717013278518e-05,
+        "rightLimit": false,
+        "states": 7996
+      },
+      "second": {
+        "actual": -4.092765973555909e-06,
+        "boundary": 1.639404255881617,
+        "gain": 1.713647115042299e-05,
+        "rightLimit": true,
+        "states": 7129
+      },
+      "third": {
+        "actual": 3.555089252984558e-05,
+        "boundary": 2.9687162086656143,
+        "gain": 7.665058052222561e-05,
+        "rightLimit": false,
+        "states": 8187
+      }
+    }
+  },
+  "run": 1968,
+  "source": "2f788d7099e76ab67b63c74e989c0fc317b5b6c65ba4cac91caef25951223ffc"
+}

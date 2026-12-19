@@ -1,0 +1,19 @@
+{
+  "archiveSha256": "e8e80c299980a8fda961f28c57065b9de813f748ab80abbfdecb0ca8650e4370",
+  "bridgeSha256": "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840",
+  "cases": 1024,
+  "commitment": "a8d9251ec17a1548dbbe686f36fb0eeb4e70fe1847cd87009ae35176b510e2aa",
+  "controlSha256": "127af8d216c3ef501b61ea3a1d2b4f8509cbd2cbbb15a4b91c56aff64f39af7e",
+  "coverage": {
+    "corrected": 1024,
+    "original": 960
+  },
+  "evidenceSeal": "65813dc24fe42b06394b1e885f56903bffe9e2fa5b2c0cd558842fedfa496e7c",
+  "forecastSha256": "4e8921899dbf1ebf89f39ea34c7d0f51b491020fb2f8a821377cb81db2a06519",
+  "model": "olmo-1b",
+  "predictorSha256": "1ae9ce099759d2b236fc6f76cf6935c3a857c20a2494155bcf8cda021efd8335",
+  "publicCases": 612,
+  "run": 683,
+  "scopes": 16,
+  "sourceReportSha256": "edbf081aaa520190edfa5956ca055734d377fca459161fe28a97113b792a70ce"
+}

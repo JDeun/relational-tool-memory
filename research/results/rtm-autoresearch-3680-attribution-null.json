@@ -1,0 +1,29 @@
+{
+  "critical": 2.2714833630485907,
+  "lower": {
+    "shifted/alarm/direct": -1.42689858991916e-07,
+    "shifted/alarm/internal": -2.9006470071959064e-07,
+    "shifted/alarm/overDirect": -1.9155977328696587e-07,
+    "shifted/alarm/overRelationOff": -2.9006470071959064e-07,
+    "shifted/alarm/relationOff": 0.0,
+    "shifted/fourth/direct": -1.443872893289226e-07,
+    "shifted/fourth/internal": -2.778853784398992e-07,
+    "shifted/fourth/overDirect": -1.7188233349557973e-07,
+    "shifted/fourth/overRelationOff": -2.778853784398992e-07,
+    "shifted/fourth/relationOff": 0.0,
+    "usual/alarm/direct": -3.168514350441405e-07,
+    "usual/alarm/internal": -4.592044757530865e-07,
+    "usual/alarm/overDirect": -2.424041182383256e-07,
+    "usual/alarm/overRelationOff": -4.592044757530865e-07,
+    "usual/alarm/relationOff": 0.0,
+    "usual/fourth/direct": -3.026178801989688e-07,
+    "usual/fourth/internal": -4.401597481794459e-07,
+    "usual/fourth/overDirect": -2.3807146423779897e-07,
+    "usual/fourth/overRelationOff": -4.401597481794459e-07,
+    "usual/fourth/relationOff": 0.0
+  },
+  "maxZeroResidual": 2.1006417091906648e-19,
+  "pass": false,
+  "positive": 0,
+  "source": "d1026c40333b1b5fafd0ae32bd2212613a93a681ecf7c6926060a567f4fafcb3"
+}

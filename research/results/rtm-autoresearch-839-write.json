@@ -1,0 +1,50 @@
+{
+  "newTargets": 0,
+  "reports": [
+    {
+      "after": 0.21579709649085999,
+      "before": 0.21899379789829254,
+      "bridge": "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840",
+      "errors": {
+        "initial": 0.0,
+        "restore": 0.0,
+        "withdraw": 0.0
+      },
+      "frozen": true,
+      "inputs": "e86d02abb0272c489c579318f030005b0f7af9147306c1b03c1fd1fbd4d471e5",
+      "layer": "model.layers.7",
+      "model": "olmo-1b",
+      "norm": 0.042956866323947906,
+      "pass": true,
+      "peakBytes": 3816824832,
+      "run": 839,
+      "seconds": 0.228776466101408,
+      "sha256": "e7e46a0625414fb2a9d3e4638b2b67f95db5a7da046b0385c86b9fa9e58b4772",
+      "stepLogitChange": 0.21145880222320557
+    },
+    {
+      "after": 0.19073423743247986,
+      "before": 0.19164425134658813,
+      "bridge": "8135fc2cc5d5fe4ae1516cf300cc50123f525d2668e77fdb76e90533f68ff548",
+      "errors": {
+        "initial": 0.0,
+        "restore": 0.0,
+        "withdraw": 0.0
+      },
+      "frozen": true,
+      "inputs": "e86d02abb0272c489c579318f030005b0f7af9147306c1b03c1fd1fbd4d471e5",
+      "layer": "model.language_model.layers.11",
+      "model": "qwen-2b",
+      "norm": 0.0220147967338562,
+      "pass": true,
+      "peakBytes": 9365704704,
+      "run": 839,
+      "seconds": 0.9134692079387605,
+      "sha256": "89ef24b5c8fc181a67f21a848b9f5073728d6737df1fd1d25df203682a44acb9",
+      "stepLogitChange": 0.11153030395507812
+    }
+  ],
+  "reversible": true,
+  "run": 839,
+  "trainingTargets": 32
+}

@@ -1,0 +1,108 @@
+{
+  "active": 229,
+  "counterfactual": true,
+  "meanAcrossStream": 0.0057532955335657075,
+  "meanWhenActive": 0.025726526752713034,
+  "meetsValueThreshold": true,
+  "requests": 1024,
+  "run": 732,
+  "scopes": [
+    {
+      "active": 14,
+      "meanAbsoluteDifference": 0.327935240836117,
+      "meanGap": 0.029397825498323794,
+      "scope": "r729-a-openapi-0"
+    },
+    {
+      "active": 10,
+      "meanAbsoluteDifference": 0.2424382343657901,
+      "meanGap": 0.017940792095965264,
+      "scope": "r729-a-mcp-1"
+    },
+    {
+      "active": 14,
+      "meanAbsoluteDifference": 0.15704302640918325,
+      "meanGap": 0.009709298644715866,
+      "scope": "r729-a-openapi-2"
+    },
+    {
+      "active": 20,
+      "meanAbsoluteDifference": 0.1944423638758614,
+      "meanGap": 0.015412942028906076,
+      "scope": "r729-a-mcp-3"
+    },
+    {
+      "active": 16,
+      "meanAbsoluteDifference": 0.2492246240601504,
+      "meanGap": 0.019005503411250315,
+      "scope": "r729-a-openapi-4"
+    },
+    {
+      "active": 8,
+      "meanAbsoluteDifference": 0.269036769327467,
+      "meanGap": 0.02182208048558313,
+      "scope": "r729-a-mcp-5"
+    },
+    {
+      "active": 10,
+      "meanAbsoluteDifference": 0.16563063063063063,
+      "meanGap": 0.011575891770148528,
+      "scope": "r729-a-openapi-6"
+    },
+    {
+      "active": 17,
+      "meanAbsoluteDifference": 0.20077331377602387,
+      "meanGap": 0.016865390347077163,
+      "scope": "r729-a-mcp-7"
+    },
+    {
+      "active": 20,
+      "meanAbsoluteDifference": 0.27423227773126685,
+      "meanGap": 0.025587090842053045,
+      "scope": "r729-b-mcp-0"
+    },
+    {
+      "active": 19,
+      "meanAbsoluteDifference": 0.22504560915661367,
+      "meanGap": 0.020449555192382333,
+      "scope": "r729-b-openapi-1"
+    },
+    {
+      "active": 11,
+      "meanAbsoluteDifference": 0.17561775612351796,
+      "meanGap": 0.01016652605324869,
+      "scope": "r729-b-mcp-2"
+    },
+    {
+      "active": 19,
+      "meanAbsoluteDifference": 0.16069103257468909,
+      "meanGap": 0.013774277034816582,
+      "scope": "r729-b-openapi-3"
+    },
+    {
+      "active": 13,
+      "meanAbsoluteDifference": 0.6732155232155232,
+      "meanGap": 0.12408376801957885,
+      "scope": "r729-b-mcp-4"
+    },
+    {
+      "active": 8,
+      "meanAbsoluteDifference": 0.2071449739212897,
+      "meanGap": 0.020824637496624793,
+      "scope": "r729-b-openapi-5"
+    },
+    {
+      "active": 16,
+      "meanAbsoluteDifference": 0.337322235513025,
+      "meanGap": 0.04635052251620565,
+      "scope": "r729-b-mcp-6"
+    },
+    {
+      "active": 14,
+      "meanAbsoluteDifference": 0.20870113056073647,
+      "meanGap": 0.012853715323864173,
+      "scope": "r729-b-openapi-7"
+    }
+  ],
+  "seal": "5978d7ecb2227e15e4fe7c6aaf98a2274db973c6444a172cc8cfb7d2a530491c"
+}

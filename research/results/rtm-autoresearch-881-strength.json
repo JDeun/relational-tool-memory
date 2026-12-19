@@ -1,0 +1,37 @@
+{
+  "heldTargets": 2048,
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "amplify": {
+        "belowGate": false,
+        "brier": 0.19352837187202693,
+        "oracleGain": 0.0013293974340334311,
+        "range": 0.0037138327552080266
+      },
+      "defer": {
+        "belowGate": true,
+        "brier": 0.19390736591208974,
+        "oracleGain": 0.0009504033939706331,
+        "range": 0.002529164508041635
+      }
+    },
+    "848": {
+      "amplify": {
+        "belowGate": false,
+        "brier": 0.1945537138262468,
+        "oracleGain": 0.001184242084462132,
+        "range": 0.0030850580831555505
+      },
+      "defer": {
+        "belowGate": true,
+        "brier": 0.19513648143496484,
+        "oracleGain": 0.0006014744757440792,
+        "range": 0.0019994226323460655
+      }
+    }
+  },
+  "run": 881,
+  "simulated": true,
+  "usesHeldLabels": true
+}

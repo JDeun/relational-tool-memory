@@ -1,0 +1,36 @@
+{
+  "limit": 4,
+  "proofs": {
+    "3312": {
+      "byLoss": 1,
+      "byMean": 6,
+      "depth": 6,
+      "excluded": true,
+      "nodes": 13,
+      "tree": "STSTSTSTSTSTG",
+      "unresolved": 0
+    },
+    "3336": {
+      "byLoss": 0,
+      "byMean": 1,
+      "depth": 0,
+      "excluded": true,
+      "nodes": 1,
+      "tree": "T",
+      "unresolved": 0
+    },
+    "full": {
+      "byLoss": 0,
+      "byMean": 1,
+      "depth": 0,
+      "excluded": true,
+      "nodes": 1,
+      "tree": "T",
+      "unresolved": 0
+    }
+  },
+  "run": 3352,
+  "source": "8a5dd7ed890f829e7dc21d154b185f2df15f106123e3d84b7dd2abe30ae8a770",
+  "target": "6152528805790277/147573952589676412928",
+  "tolerance": "1/1000000000000"
+}

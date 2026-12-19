@@ -1,0 +1,220 @@
+{
+  "closeCommonThreshold": {
+    "bilinear": true,
+    "gemma-e2b": true,
+    "linear": true,
+    "olmo-1b": true,
+    "qwen-2b": true,
+    "removed": true
+  },
+  "heldTargets": 3072,
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "bilinear": {
+        "belowThreshold": true,
+        "best": 0.19110650104013685,
+        "bestThreshold": 0.007176235401323163,
+        "fixed": 0.19311243163744451,
+        "gain": 0.0020059305973076647,
+        "gainVsBestFixed": 0.0004954924498184465,
+        "gainVsBestTunedDirect": -0.00030472190061081594,
+        "perBlock": 0.19006377091426974,
+        "thresholdCount": 570
+      },
+      "gemma-e2b": {
+        "belowThreshold": true,
+        "best": 0.19125666420319354,
+        "bestThreshold": 0.013121109015695348,
+        "fixed": 0.1924295753629614,
+        "gain": 0.0011729111597678643,
+        "gainVsBestFixed": 0.00034532928676175856,
+        "gainVsBestTunedDirect": -0.0004548850636675039,
+        "perBlock": 0.1898985435731811,
+        "thresholdCount": 543
+      },
+      "linear": {
+        "belowThreshold": true,
+        "best": 0.19140699691461266,
+        "bestThreshold": 0.022787523575354456,
+        "fixed": 0.1931399214528589,
+        "gain": 0.00173292453824625,
+        "gainVsBestFixed": 0.00019499657534263748,
+        "gainVsBestTunedDirect": -0.000605217775086625,
+        "perBlock": 0.19066599636008386,
+        "thresholdCount": 518
+      },
+      "olmo-1b": {
+        "belowThreshold": true,
+        "best": 0.19143241349846368,
+        "bestThreshold": 0.01847148932941983,
+        "fixed": 0.19315120622843018,
+        "gain": 0.0017187927299665007,
+        "gainVsBestFixed": 0.00016957999149161407,
+        "gainVsBestTunedDirect": -0.0006306343589376484,
+        "perBlock": 0.19041878974034504,
+        "thresholdCount": 479
+      },
+      "qwen-2b": {
+        "belowThreshold": true,
+        "best": 0.19144970790540317,
+        "bestThreshold": 0.024899586845924526,
+        "fixed": 0.1930310972688487,
+        "gain": 0.00158138936344554,
+        "gainVsBestFixed": 0.00015228558455213093,
+        "gainVsBestTunedDirect": -0.0006479287658771316,
+        "perBlock": 0.19049457387651436,
+        "thresholdCount": 456
+      },
+      "removed": {
+        "belowThreshold": false,
+        "best": 0.19080177913952603,
+        "bestThreshold": 0.009280948810768474,
+        "fixed": 0.19291220568783118,
+        "gain": 0.00211042654830515,
+        "gainVsBestFixed": 0.0008002143504292625,
+        "gainVsBestTunedDirect": 0.0,
+        "perBlock": 0.1899245923550921,
+        "thresholdCount": 897
+      }
+    },
+    "848": {
+      "bilinear": {
+        "belowThreshold": true,
+        "best": 0.19425286410945763,
+        "bestThreshold": 0.0,
+        "fixed": 0.19425286410945763,
+        "gain": 0.0,
+        "gainVsBestFixed": -0.00045201446945525303,
+        "gainVsBestTunedDirect": -0.0005391549929276152,
+        "perBlock": 0.19328691219294944,
+        "thresholdCount": 507
+      },
+      "gemma-e2b": {
+        "belowThreshold": true,
+        "best": 0.19398238906951001,
+        "bestThreshold": 0.005683118220289584,
+        "fixed": 0.1942337068487756,
+        "gain": 0.0002513177792655974,
+        "gainVsBestFixed": -0.00018153942950763224,
+        "gainVsBestTunedDirect": -0.00026867995297999436,
+        "perBlock": 0.19304144745390076,
+        "thresholdCount": 591
+      },
+      "linear": {
+        "belowThreshold": true,
+        "best": 0.1941374551660602,
+        "bestThreshold": 0.0,
+        "fixed": 0.19413745516606024,
+        "gain": 2.7755575615628914e-17,
+        "gainVsBestFixed": -0.000336605526057826,
+        "gainVsBestTunedDirect": -0.00042374604953018813,
+        "perBlock": 0.1932330524996556,
+        "thresholdCount": 516
+      },
+      "olmo-1b": {
+        "belowThreshold": true,
+        "best": 0.19425037015713703,
+        "bestThreshold": 0.007931223127327839,
+        "fixed": 0.19453312536510245,
+        "gain": 0.0002827552079654183,
+        "gainVsBestFixed": -0.00044952051713464947,
+        "gainVsBestTunedDirect": -0.0005366610406070116,
+        "perBlock": 0.1933038550880639,
+        "thresholdCount": 461
+      },
+      "qwen-2b": {
+        "belowThreshold": true,
+        "best": 0.19395521962936518,
+        "bestThreshold": 0.012320026465294573,
+        "fixed": 0.1942945039641908,
+        "gain": 0.00033928433482560694,
+        "gainVsBestFixed": -0.00015436998936280144,
+        "gainVsBestTunedDirect": -0.00024151051283516356,
+        "perBlock": 0.19311019119084166,
+        "thresholdCount": 471
+      },
+      "removed": {
+        "belowThreshold": true,
+        "best": 0.19371370911653002,
+        "bestThreshold": 0.0016576875173692786,
+        "fixed": 0.19420389033215163,
+        "gain": 0.0004901812156216101,
+        "gainVsBestFixed": 8.714052347236212e-05,
+        "gainVsBestTunedDirect": 0.0,
+        "perBlock": 0.19303300031363427,
+        "thresholdCount": 897
+      }
+    },
+    "886": {
+      "bilinear": {
+        "belowThreshold": true,
+        "best": 0.18158955637948923,
+        "bestThreshold": 0.003995466799153758,
+        "fixed": 0.18209644216421855,
+        "gain": 0.0005068857847293218,
+        "gainVsBestFixed": 0.00028804132030021967,
+        "gainVsBestTunedDirect": 0.0,
+        "perBlock": 0.18100297340204408,
+        "thresholdCount": 580
+      },
+      "gemma-e2b": {
+        "belowThreshold": true,
+        "best": 0.18162449647575127,
+        "bestThreshold": 0.0054420602605383195,
+        "fixed": 0.1821529645989966,
+        "gain": 0.0005284681232453348,
+        "gainVsBestFixed": 0.00025310122403818247,
+        "gainVsBestTunedDirect": -3.49400962620372e-05,
+        "perBlock": 0.18106857448154554,
+        "thresholdCount": 496
+      },
+      "linear": {
+        "belowThreshold": true,
+        "best": 0.18162770006458304,
+        "bestThreshold": 0.0194094494901666,
+        "fixed": 0.18199288888522713,
+        "gain": 0.00036518882064409675,
+        "gainVsBestFixed": 0.00024989763520641417,
+        "gainVsBestTunedDirect": -3.81436850938055e-05,
+        "perBlock": 0.18103983006339858,
+        "thresholdCount": 604
+      },
+      "olmo-1b": {
+        "belowThreshold": true,
+        "best": 0.18167228887929926,
+        "bestThreshold": 0.010015770931166238,
+        "fixed": 0.18208131743716538,
+        "gain": 0.00040902855786612013,
+        "gainVsBestFixed": 0.00020530882049019095,
+        "gainVsBestTunedDirect": -8.273249981002873e-05,
+        "perBlock": 0.1808135008019197,
+        "thresholdCount": 504
+      },
+      "qwen-2b": {
+        "belowThreshold": true,
+        "best": 0.18152701199322455,
+        "bestThreshold": 0.013871205475598242,
+        "fixed": 0.18205030686605034,
+        "gain": 0.0005232948728257913,
+        "gainVsBestFixed": 0.0003505857065649043,
+        "gainVsBestTunedDirect": 6.254438626468461e-05,
+        "perBlock": 0.18101434743576322,
+        "thresholdCount": 492
+      },
+      "removed": {
+        "belowThreshold": true,
+        "best": 0.1815987585291717,
+        "bestThreshold": 0.0031957732752399817,
+        "fixed": 0.18212349161595387,
+        "gain": 0.0005247330867821642,
+        "gainVsBestFixed": 0.0002788391706177451,
+        "gainVsBestTunedDirect": -9.20214968247457e-06,
+        "perBlock": 0.1806864170830618,
+        "thresholdCount": 897
+      }
+    }
+  },
+  "run": 895,
+  "usesHeldLabels": true
+}

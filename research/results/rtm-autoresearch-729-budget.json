@@ -1,0 +1,172 @@
+{
+  "brier": {
+    "all": 0.16728095723016678,
+    "gain": 0.1694488792541894,
+    "offMatched": 0.44492819399495714,
+    "old": 0.17253983217213836,
+    "on": 0.16956393371068096,
+    "pair": 0.17700855501623391,
+    "uncertainty": 0.18467213441710495
+  },
+  "cases": 2048,
+  "internal": {
+    "729": {
+      "gain": {
+        "gain": -0.0003488473344743669,
+        "interval": [
+          -0.0006768698523022113,
+          -2.164642185499148e-05
+        ],
+        "novel": 7.404239460567625e-06,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.268483481327223,
+        "interval": [
+          0.24254118594388652,
+          0.2943801504885432
+        ],
+        "novel": 0.29071367612122895,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.002327358358819725,
+        "interval": [
+          0.0013999471215703566,
+          0.003274750071085541
+        ],
+        "novel": 0.003165782058643661,
+        "pass": true
+      }
+    },
+    "730": {
+      "gain": {
+        "gain": 0.00011873842149126588,
+        "interval": [
+          -0.0003124057650385823,
+          0.0005504023487845937
+        ],
+        "novel": -9.75070444405014e-05,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.28224503924132943,
+        "interval": [
+          0.2627373316896895,
+          0.30164400148979315
+        ],
+        "novel": 0.29695921811673565,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.003624438564095138,
+        "interval": [
+          0.002602432557937624,
+          0.004626038212694798
+        ],
+        "novel": 0.005402405146143084,
+        "pass": true
+      }
+    }
+  },
+  "internalPass": false,
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 41,
+      "afterLogLoss": 1.3165276646614075,
+      "beforeCorrect": 41,
+      "beforeLogLoss": 1.3165276646614075,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 27,
+      "afterLogLoss": 1.2534287571907043,
+      "beforeCorrect": 27,
+      "beforeLogLoss": 1.2534287571907043,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 17,
+      "afterLogLoss": 1.4527498483657837,
+      "beforeCorrect": 17,
+      "beforeLogLoss": 1.4527498483657837,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 20,
+      "afterLogLoss": 1.3918286263942719,
+      "beforeCorrect": 20,
+      "beforeLogLoss": 1.3918286263942719,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 19,
+      "afterLogLoss": 1.3880422413349152,
+      "beforeCorrect": 19,
+      "beforeLogLoss": 1.3880422413349152,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 82,
+      "afterLogLoss": 1.2896144620159216,
+      "beforeCorrect": 82,
+      "beforeLogLoss": 1.2896144620159216,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "ordinaryPreserved": true,
+  "policy": {
+    "pair": {
+      "gain": 0.007559675762044527,
+      "interval": [
+        0.005199032810583673,
+        0.009935569609179665
+      ],
+      "novel": 0.010655155332228581,
+      "pass": true,
+      "perRun": [
+        0.0073631578465242434,
+        0.007756193677564811
+      ]
+    },
+    "uncertainty": {
+      "gain": 0.01522325516291559,
+      "interval": [
+        0.011443852496975632,
+        0.018975149634637745
+      ],
+      "novel": 0.021467388520665886,
+      "pass": true,
+      "perRun": [
+        0.013948857415168332,
+        0.01649765291066285
+      ]
+    }
+  },
+  "policyPass": true,
+  "releaseEligible": false,
+  "runs": [
+    729,
+    730
+  ],
+  "seal": "5978d7ecb2227e15e4fe7c6aaf98a2274db973c6444a172cc8cfb7d2a530491c",
+  "selected": {
+    "all": 2048,
+    "gain": 1024,
+    "pair": 1024,
+    "uncertainty": 1024
+  },
+  "uniqueProbes": 2048
+}

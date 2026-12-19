@@ -1,0 +1,1314 @@
+{
+  "forecasts": "6eb103bc950deb4ee29f7b5220645fd449be0f5cd21c6a87d80421db2148e585",
+  "heldTargets": 24576,
+  "models": {
+    "gemma-e2b": {
+      "controls": 70,
+      "panels": {
+        "827": {
+          "best": "reverse",
+          "bounds": [
+            -0.00014489035083882794,
+            0.0001284706789116939
+          ],
+          "brier": 0.17470073307086126,
+          "gain": -9.396962943249948e-06,
+          "margins": {
+            "alignedBilinear": -5.0920712346580466e-05,
+            "alignedBilinear_gate": -9.149697172028404e-06,
+            "alignedBilinear_memory": -1.283161721482573e-05,
+            "alignedBilinear_observation": -5.1544510812018274e-05,
+            "alignedLinear": 2.4445447096732575e-05,
+            "alignedLinear_gate": -1.6104680906903202e-06,
+            "alignedLinear_memory": 3.130014674057602e-05,
+            "alignedLinear_observation": -6.643940327893949e-05,
+            "best908": -3.912551611667814e-05,
+            "bilinear": 2.5760890184911567e-07,
+            "bilinear_carry": -4.441067761595807e-06,
+            "bilinear_current": -3.240660970788012e-05,
+            "bilinear_half": -1.0997481793839636e-05,
+            "bilinear_history": 1.3018147127397128e-05,
+            "bilinear_negative": 2.456578467027737e-05,
+            "canonicalBilinear": -3.342931011524053e-05,
+            "canonicalCause": -4.098344839703616e-05,
+            "canonicalLinear": -2.322850565980583e-05,
+            "canonicalOutcome": -1.1734072555835695e-05,
+            "canonical_both": -6.620706687177069e-05,
+            "canonical_cause": -6.129827672052279e-05,
+            "canonical_outcome": -1.5792037672823778e-05,
+            "constant": -2.637480241723944e-05,
+            "current": 1.729224658997275e-05,
+            "endpoint": 0.0007417029441835199,
+            "evenOnly": -1.7168427492053606e-05,
+            "gemma-e2b_current": -6.129827672049504e-05,
+            "gemma-e2b_half": -1.647927225539858e-05,
+            "gemma-e2b_history": 3.503667360774121e-05,
+            "gemma-e2b_negative": 0.0001015021920067194,
+            "halfPrior": 0.012049880013201092,
+            "internal912": 2.90639741965526e-05,
+            "internal983": -4.965028833314733e-05,
+            "jointBilinear": -2.276621923608113e-05,
+            "jointLinear": -4.651456433635293e-06,
+            "linear": 0.00025849173432382355,
+            "linear_carry": 0.00016526043599576767,
+            "linear_current": -2.969532375973749e-05,
+            "linear_half": 4.9182790243407215e-05,
+            "linear_history": 0.0001427271173841671,
+            "linear_negative": 0.000456942605129379,
+            "memory": -1.2919946506539937e-05,
+            "observation": -5.660798502138409e-05,
+            "oddOnly": -1.3111831806772445e-05,
+            "original_bilinear_carry": -3.87632383793135e-05,
+            "original_bilinear_current": -5.0920712346580466e-05,
+            "original_bilinear_half": -2.746659184799105e-05,
+            "original_bilinear_history": 4.1892629686623994e-06,
+            "original_bilinear_negative": 5.906058971394401e-05,
+            "original_gemma-e2b_carry": -3.417750883707993e-05,
+            "original_gemma-e2b_current": -4.965028833314733e-05,
+            "original_gemma-e2b_half": -3.350915629624085e-05,
+            "original_gemma-e2b_history": 9.266755120584946e-06,
+            "original_gemma-e2b_negative": 0.0001244530545485012,
+            "original_linear_carry": 6.267099748830107e-05,
+            "original_linear_current": 2.4445447096732575e-05,
+            "original_linear_half": -1.6160373429413566e-05,
+            "original_linear_history": 6.420354259595307e-05,
+            "original_linear_negative": 0.0004473182966249212,
+            "outcomeBilinear": -2.194333703778306e-05,
+            "outcomeLinear": -7.194898087869994e-06,
+            "outcomeShared": -2.215905390462458e-05,
+            "primary": -4.641097693935947e-07,
+            "prior": 0.04985955211320087,
+            "removed": -9.39696294322001e-06,
+            "reverse": -7.25096190692387e-05,
+            "trainedCause_carry": 7.090647388352522e-05,
+            "trainedCause_current": -4.098344839703616e-05,
+            "trainedCause_half": 1.6196781660010595e-05,
+            "trainedCause_history": 8.309909382236969e-05,
+            "trainedCause_negative": 0.0001889680787792447
+          },
+          "matched": -9.967323404227415e-05,
+          "novel": -8.29199894410091e-05,
+          "pass": false,
+          "unmatched": 8.087930815577418e-05
+        },
+        "848": {
+          "best": "constant",
+          "bounds": [
+            -0.00017372430811285323,
+            0.00026425812448794926
+          ],
+          "brier": 0.1734464953614609,
+          "gain": 4.312908640416183e-05,
+          "margins": {
+            "alignedBilinear": 2.7888560395206152e-05,
+            "alignedBilinear_gate": 6.3118901643483e-05,
+            "alignedBilinear_memory": 5.646862786473639e-05,
+            "alignedBilinear_observation": 2.448013718359121e-05,
+            "alignedLinear": 0.00013274109371735898,
+            "alignedLinear_gate": 0.00014332931978222607,
+            "alignedLinear_memory": 0.00013614109612819503,
+            "alignedLinear_observation": 3.0515911038364596e-05,
+            "best908": 4.312908640413671e-05,
+            "bilinear": 1.8007564918265384e-05,
+            "bilinear_carry": -3.846946686963948e-05,
+            "bilinear_current": 1.0266655423141202e-05,
+            "bilinear_half": -4.629685995100052e-06,
+            "bilinear_history": -1.3064251855321452e-05,
+            "bilinear_negative": 0.00018977876198478238,
+            "canonicalBilinear": 6.57924157995704e-06,
+            "canonicalCause": 5.182828510003068e-06,
+            "canonicalLinear": -1.3385847164842923e-05,
+            "canonicalOutcome": 3.609672996832125e-05,
+            "canonical_both": 3.896337658326754e-05,
+            "canonical_cause": 6.855420338069962e-06,
+            "canonical_outcome": 7.433211994639644e-05,
+            "constant": -7.785983910602035e-05,
+            "current": 0.0001003148263705178,
+            "endpoint": 0.0010166614185340705,
+            "evenOnly": -1.1417982816674943e-05,
+            "gemma-e2b_current": 6.855420338069962e-06,
+            "gemma-e2b_half": 7.717792001593615e-06,
+            "gemma-e2b_history": 2.5727751256310327e-05,
+            "gemma-e2b_negative": 0.00024992515264310455,
+            "halfPrior": 0.012999025382663176,
+            "internal912": 4.4398376941812145e-05,
+            "internal983": 8.782870763157646e-05,
+            "jointBilinear": -5.319686663340928e-06,
+            "jointLinear": -4.158932440678775e-05,
+            "linear": 0.00011973148326258065,
+            "linear_carry": -2.5152661426108835e-05,
+            "linear_current": -1.22869644194612e-05,
+            "linear_half": -4.1924718369168446e-05,
+            "linear_history": -2.1897944109727785e-05,
+            "linear_negative": 0.0011424913663483083,
+            "memory": 0.0001002139825441728,
+            "observation": 3.375734014265941e-05,
+            "oddOnly": 2.9623767280412272e-05,
+            "original_bilinear_carry": 2.193131541258775e-05,
+            "original_bilinear_current": 2.7888560395206152e-05,
+            "original_bilinear_half": 2.60208603088119e-05,
+            "original_bilinear_history": 3.5390277867086706e-05,
+            "original_bilinear_negative": 0.0001139268962974116,
+            "original_gemma-e2b_carry": -2.3345901466298447e-05,
+            "original_gemma-e2b_current": 8.782870763157646e-05,
+            "original_gemma-e2b_half": -2.8446315540053835e-06,
+            "original_gemma-e2b_history": -7.275462627556739e-05,
+            "original_gemma-e2b_negative": 0.00020051463622502985,
+            "original_linear_carry": 0.0003221712281886169,
+            "original_linear_current": 0.00013274109371735898,
+            "original_linear_half": 8.38292486384784e-05,
+            "original_linear_history": 0.00021838053364348076,
+            "original_linear_negative": 0.00035644857782696215,
+            "outcomeBilinear": 2.604295055658179e-05,
+            "outcomeLinear": 5.5306612578881476e-05,
+            "outcomeShared": 2.601801812168736e-05,
+            "primary": 9.081789847509292e-05,
+            "prior": 0.05216718661951256,
+            "removed": 4.312908640413671e-05,
+            "reverse": 2.7449683470237574e-05,
+            "trainedCause_carry": -4.238946375928476e-05,
+            "trainedCause_current": 5.182828510003068e-06,
+            "trainedCause_half": -2.9860488311828082e-05,
+            "trainedCause_history": -3.74569609190023e-05,
+            "trainedCause_negative": 0.0005807395737720267
+          },
+          "matched": -9.39633078109341e-06,
+          "novel": 0.00012750630233575945,
+          "pass": false,
+          "unmatched": 9.565450358941709e-05
+        },
+        "886": {
+          "best": "canonical_outcome",
+          "bounds": [
+            -9.62749028626638e-05,
+            0.00016330919319263403
+          ],
+          "brier": 0.17052822874971613,
+          "gain": 3.9985873610038135e-05,
+          "margins": {
+            "alignedBilinear": 2.1551923614915314e-05,
+            "alignedBilinear_gate": 3.863370083415085e-05,
+            "alignedBilinear_memory": 2.6218377283532268e-05,
+            "alignedBilinear_observation": 4.5490464380820717e-05,
+            "alignedLinear": 5.3795307034365525e-05,
+            "alignedLinear_gate": 5.731493572741497e-05,
+            "alignedLinear_memory": 3.457194772749084e-05,
+            "alignedLinear_observation": 6.662058196788001e-05,
+            "best908": 3.998587361001005e-05,
+            "bilinear": 6.278073682647323e-05,
+            "bilinear_carry": -1.689042687780251e-05,
+            "bilinear_current": 1.8911004348476368e-05,
+            "bilinear_half": 4.741141918174208e-06,
+            "bilinear_history": -9.034553231923592e-07,
+            "bilinear_negative": 0.00015140949255398883,
+            "canonicalBilinear": 1.9512769294960375e-05,
+            "canonicalCause": 1.4958029094791492e-05,
+            "canonicalLinear": 1.5115072927840423e-05,
+            "canonicalOutcome": 4.123517632129148e-05,
+            "canonical_both": -2.3154082767651296e-05,
+            "canonical_cause": 3.9175078801023666e-05,
+            "canonical_outcome": -2.336643119929538e-05,
+            "constant": -1.2463067922574567e-05,
+            "current": 5.996893837439954e-05,
+            "endpoint": 0.0006110251200956984,
+            "evenOnly": 2.8352760423067114e-06,
+            "gemma-e2b_current": 3.9175078801023666e-05,
+            "gemma-e2b_half": 9.940144951647856e-06,
+            "gemma-e2b_history": -4.066599624263922e-06,
+            "gemma-e2b_negative": 0.00017675518370610654,
+            "halfPrior": 0.013553376917392002,
+            "internal912": 7.692827104210931e-05,
+            "internal983": 3.6080801532778484e-05,
+            "jointBilinear": 1.2904174749556185e-05,
+            "jointLinear": 1.0804174541495515e-05,
+            "linear": 0.00025335725424402433,
+            "linear_carry": 9.498746887515175e-05,
+            "linear_current": -1.9566371942114635e-06,
+            "linear_half": -5.110865869462078e-06,
+            "linear_history": 7.912441405621973e-05,
+            "linear_negative": 0.0008484934913549347,
+            "memory": 5.103143149259859e-05,
+            "observation": 3.759353816479294e-05,
+            "oddOnly": 3.641438548740439e-05,
+            "original_bilinear_carry": 1.0879550615794376e-05,
+            "original_bilinear_current": 2.1551923614915314e-05,
+            "original_bilinear_half": 2.209950203177491e-05,
+            "original_bilinear_history": 2.917489835102538e-05,
+            "original_bilinear_negative": 9.845168514596714e-05,
+            "original_gemma-e2b_carry": 4.766148176810203e-05,
+            "original_gemma-e2b_current": 3.6080801532778484e-05,
+            "original_gemma-e2b_half": 3.544837242389076e-05,
+            "original_gemma-e2b_history": 5.6914237969107884e-05,
+            "original_gemma-e2b_negative": 0.00010651621748924978,
+            "original_linear_carry": 0.0001267246967364133,
+            "original_linear_current": 5.3795307034365525e-05,
+            "original_linear_half": 3.5159268077622485e-05,
+            "original_linear_history": 8.157306344896975e-05,
+            "original_linear_negative": 0.00036654534759880675,
+            "outcomeBilinear": 4.3568503488189414e-05,
+            "outcomeLinear": 7.34248656784342e-05,
+            "outcomeShared": 4.296175335199992e-05,
+            "primary": 5.4506456091202304e-05,
+            "prior": 0.05438643960987252,
+            "removed": 3.99858736100378e-05,
+            "reverse": 3.9053641451486376e-05,
+            "trainedCause_carry": -1.7068650624008086e-06,
+            "trainedCause_current": 1.4958029094791492e-05,
+            "trainedCause_half": -1.947048986108979e-05,
+            "trainedCause_history": -1.7035153080380283e-06,
+            "trainedCause_negative": 0.0004878138817927258
+          },
+          "matched": -1.7173589020898e-05,
+          "novel": 0.00016344054930652057,
+          "pass": false,
+          "unmatched": 9.714533624097428e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": {
+          "all": -0.00011374060922442895,
+          "matched": -5.20979087850258e-05,
+          "matchedPanels": [
+            -0.0008116929005515766,
+            0.0008905947266597906,
+            -0.000166353457771676
+          ]
+        },
+        "changedRuleFirst4": {
+          "all": -0.001010985820125825,
+          "matched": -0.0013322189958758595,
+          "matchedPanels": [
+            -0.003931432688091239,
+            -0.0005027415714789301,
+            0.000437517271942592
+          ]
+        },
+        "inspectionFault": {
+          "all": -0.0018930239169023756,
+          "matched": -0.002021801064329301,
+          "matchedPanels": [
+            -0.002155288316308472,
+            -0.002201314942844221,
+            -0.001688546712905656
+          ]
+        },
+        "inspectionFaultFirst4": {
+          "all": -0.002268139327335646,
+          "matched": -0.0029143987959411206,
+          "matchedPanels": [
+            -0.0036735394147391956,
+            -0.002774211050146385,
+            -0.0022954459229377814
+          ]
+        },
+        "returnedInspection": {
+          "all": 5.392203509079667e-06,
+          "matched": 0.00022200835724956282,
+          "matchedPanels": [
+            0.00041772920524571814,
+            -1.3369644566518429e-05,
+            0.00026010040988428974
+          ]
+        },
+        "returnedInspectionFirst4": {
+          "all": 9.131129834794186e-05,
+          "matched": 0.001192602771591458,
+          "matchedPanels": [
+            0.001618668168688657,
+            0.0003902505636841769,
+            0.0015688895824015401
+          ]
+        },
+        "returnedRule": {
+          "all": -4.373699141187675e-05,
+          "matched": -0.0001727462422815159,
+          "matchedPanels": [
+            -0.00047927928352577566,
+            -8.14313983230392e-06,
+            -8.341396465266724e-05
+          ]
+        },
+        "returnedRuleFirst4": {
+          "all": -0.0005593897818332185,
+          "matched": -0.0010760544746146901,
+          "matchedPanels": [
+            -0.0028687497369576523,
+            -0.0007472824928838996,
+            0.00038786880599748065
+          ]
+        },
+        "stableOrBefore": {
+          "all": 0.00020723370106690155,
+          "matched": 8.541981528563973e-05,
+          "matchedPanels": [
+            9.166054420854884e-05,
+            8.648901591818348e-05,
+            7.779243326519186e-05
+          ]
+        }
+      },
+      "vsCurrent": [
+        -6.129827672052512e-05,
+        6.8554203380847206e-06,
+        3.917507880105455e-05
+      ],
+      "vsCurrentByPhase": {
+        "changedRule": {
+          "all": -0.0001752456069202842,
+          "matched": -4.059435189747241e-05,
+          "matchedPanels": [
+            -0.0006848340771211936,
+            0.00046206498501849807,
+            0.00012738295955968388
+          ]
+        },
+        "changedRuleFirst4": {
+          "all": -0.0006428643308488888,
+          "matched": -0.0007158390572499325,
+          "matchedPanels": [
+            -0.002054515511413039,
+            -0.00020859833619170043,
+            0.00011559667585494212
+          ]
+        },
+        "inspectionFault": {
+          "all": -0.001075680122166016,
+          "matched": -0.0009486483657407267,
+          "matchedPanels": [
+            -0.0012151522631103097,
+            -0.0009222186808263053,
+            -0.0006700632365915479
+          ]
+        },
+        "inspectionFaultFirst4": {
+          "all": -0.0011056662800802122,
+          "matched": -0.0009219086097050083,
+          "matchedPanels": [
+            -0.001157200733056836,
+            -0.0011878940621069941,
+            -0.0004206310339511948
+          ]
+        },
+        "returnedInspection": {
+          "all": -1.960570363735278e-05,
+          "matched": 0.00012565903274228365,
+          "matchedPanels": [
+            0.0002499267181636829,
+            -4.9056600383401895e-05,
+            0.00017323154948576416
+          ]
+        },
+        "returnedInspectionFirst4": {
+          "all": 0.00020591721554023837,
+          "matched": 0.0009240682540898907,
+          "matchedPanels": [
+            0.0016597384790832542,
+            -1.663879361852975e-05,
+            0.0011291050768049479
+          ]
+        },
+        "returnedRule": {
+          "all": -5.222455724891527e-05,
+          "matched": -0.00015396237135494235,
+          "matchedPanels": [
+            -0.0003676548565035466,
+            -0.0001070078939423482,
+            -2.5092706801920966e-05
+          ]
+        },
+        "returnedRuleFirst4": {
+          "all": -0.00038037112067509953,
+          "matched": -0.0006276930835552218,
+          "matchedPanels": [
+            -0.0020573163080846316,
+            -0.00018152235164665918,
+            0.00035575940906562554
+          ]
+        },
+        "stableOrBefore": {
+          "all": 0.00010708565756355437,
+          "matched": 6.408156350816252e-06,
+          "matchedPanels": [
+            -1.805586515050263e-05,
+            3.39312306622199e-06,
+            3.509760699128246e-05
+          ]
+        }
+      }
+    },
+    "olmo-1b": {
+      "controls": 70,
+      "panels": {
+        "827": {
+          "best": "reverse",
+          "bounds": [
+            -0.0013127998720533294,
+            0.00022695252600211932
+          ],
+          "brier": 0.1752058562410801,
+          "gain": -0.0005145201331620507,
+          "margins": {
+            "alignedBilinear": -0.0005560438825654157,
+            "alignedBilinear_gate": -0.0005142728673908636,
+            "alignedBilinear_memory": -0.000517954787433661,
+            "alignedBilinear_observation": -0.0005566676810308535,
+            "alignedLinear": -0.00048067772312210266,
+            "alignedLinear_gate": -0.0005067336383095256,
+            "alignedLinear_memory": -0.0004738230234782592,
+            "alignedLinear_observation": -0.0005715625734977747,
+            "best908": -0.0005442486863355134,
+            "bilinear": -0.0005048655613169861,
+            "bilinear_carry": -0.000509564237980431,
+            "bilinear_current": -0.0005375297799267154,
+            "bilinear_half": -0.0005161206520126749,
+            "bilinear_history": -0.0004921050230914381,
+            "bilinear_negative": -0.00048055738554855787,
+            "canonicalBilinear": -0.0005385524803340758,
+            "canonicalCause": -0.0005461066186158714,
+            "canonicalLinear": -0.0005283516758786411,
+            "canonicalOutcome": -0.0005168572427746709,
+            "canonical_both": -0.0003822177981088193,
+            "canonical_cause": -0.0004689426021482479,
+            "canonical_outcome": -0.0004544407603574996,
+            "constant": -0.0005314979726360747,
+            "current": -0.00045909016131387426,
+            "endpoint": 0.00023657977396468466,
+            "evenOnly": -0.0005222915977108888,
+            "halfPrior": 0.011544756842982257,
+            "internal912": -1.3872218715405005e-05,
+            "internal983": -0.0003227586301523533,
+            "jointBilinear": -0.0005278893894549164,
+            "jointLinear": -0.0005097746266524705,
+            "linear": -0.0002466314358950117,
+            "linear_carry": -0.00033986273422306756,
+            "linear_current": -0.0005348184939785727,
+            "linear_half": -0.000455940379975428,
+            "linear_history": -0.00036239605283466814,
+            "linear_negative": -4.818056508945623e-05,
+            "memory": -0.0004121860860887838,
+            "observation": -0.0005446501166436191,
+            "oddOnly": -0.0005182350020256077,
+            "olmo-1b_current": -0.0004689426021482479,
+            "olmo-1b_half": -0.00033148792351078704,
+            "olmo-1b_history": -0.0001512342277248946,
+            "olmo-1b_negative": 0.0034958489840413165,
+            "original_bilinear_carry": -0.0005438864085981487,
+            "original_bilinear_current": -0.0005560438825654157,
+            "original_bilinear_half": -0.0005325897620668263,
+            "original_bilinear_history": -0.0005009339072501728,
+            "original_bilinear_negative": -0.0004460625805048912,
+            "original_linear_carry": -0.00044245217273053417,
+            "original_linear_current": -0.00048067772312210266,
+            "original_linear_half": -0.0005212835436482488,
+            "original_linear_history": -0.00044091962762288217,
+            "original_linear_negative": -5.7804873593914063e-05,
+            "original_olmo-1b_carry": 1.7505577102616687e-05,
+            "original_olmo-1b_current": -0.0003227586301523533,
+            "original_olmo-1b_half": -0.0004775459996475828,
+            "original_olmo-1b_history": -0.00016361673771603247,
+            "original_olmo-1b_negative": 0.0005327105436159774,
+            "outcomeBilinear": -0.0005270665072566183,
+            "outcomeLinear": -0.0005123180683067052,
+            "outcomeShared": -0.0005272822241234598,
+            "primary": -0.00049687034242063,
+            "prior": 0.04935442894298203,
+            "removed": -0.0005145201331620552,
+            "reverse": -0.0006112279351402627,
+            "trainedCause_carry": -0.00043421669633531,
+            "trainedCause_current": -0.0005461066186158714,
+            "trainedCause_half": -0.0004889263885588246,
+            "trainedCause_history": -0.00042202407639646555,
+            "trainedCause_negative": -0.00031615509143959053
+          },
+          "matched": -0.0005405345939725574,
+          "novel": -0.0009082446374016016,
+          "pass": false,
+          "unmatched": -0.000488505672351544
+        },
+        "848": {
+          "best": "constant",
+          "bounds": [
+            -0.0006657935973457657,
+            0.0004109690401589728
+          ],
+          "brier": 0.17360535838416374,
+          "gain": -0.000115733936298718,
+          "margins": {
+            "alignedBilinear": -0.00013097446230764254,
+            "alignedBilinear_gate": -9.57441210593657e-05,
+            "alignedBilinear_memory": -0.0001023943948381123,
+            "alignedBilinear_observation": -0.00013438288551925748,
+            "alignedLinear": -2.6121928985489706e-05,
+            "alignedLinear_gate": -1.5533702920622616e-05,
+            "alignedLinear_memory": -2.272192657465366e-05,
+            "alignedLinear_observation": -0.0001283471116644841,
+            "best908": -0.00011573393629871198,
+            "bilinear": -0.0001408554577845833,
+            "bilinear_carry": -0.00019733248957248817,
+            "bilinear_current": -0.00014859636727970749,
+            "bilinear_half": -0.00016349270869794874,
+            "bilinear_history": -0.00017192727455817014,
+            "bilinear_negative": 3.0915739281933696e-05,
+            "canonicalBilinear": -0.00015228378112289165,
+            "canonicalCause": -0.00015368019419284562,
+            "canonicalLinear": -0.0001722488698676916,
+            "canonicalOutcome": -0.00012276629273452744,
+            "canonical_both": -6.993266092658601e-05,
+            "canonical_cause": -0.00016790680729844576,
+            "canonical_outcome": -4.270635432238046e-05,
+            "constant": -0.00023672286180886903,
+            "current": 5.117396526588269e-05,
+            "endpoint": 0.0008577983958312219,
+            "evenOnly": -0.00017028100551952363,
+            "halfPrior": 0.012840162359960328,
+            "internal912": 9.014724686590148e-05,
+            "internal983": 7.922223885192814e-05,
+            "jointBilinear": -0.00016418270936618962,
+            "jointLinear": -0.00020045234710963644,
+            "linear": -3.913153944026804e-05,
+            "linear_carry": -0.00018401568412895752,
+            "linear_current": -0.0001711499871223099,
+            "linear_half": -0.00020078774107201713,
+            "linear_history": -0.00018076096681257647,
+            "linear_negative": 0.0009836283436454596,
+            "memory": 3.344214363876219e-06,
+            "observation": -0.00011038516190192693,
+            "oddOnly": -0.00012923925542243642,
+            "olmo-1b_current": -0.00016790680729844576,
+            "olmo-1b_half": -0.0001786438972276594,
+            "olmo-1b_history": -3.93462529199029e-05,
+            "olmo-1b_negative": 0.006783088455896258,
+            "original_bilinear_carry": -0.00013693170729026094,
+            "original_bilinear_current": -0.00013097446230764254,
+            "original_bilinear_half": -0.0001328421623940368,
+            "original_bilinear_history": -0.00012347274483576198,
+            "original_bilinear_negative": -4.4936126405437093e-05,
+            "original_linear_carry": 0.0001633082054857682,
+            "original_linear_current": -2.6121928985489706e-05,
+            "original_linear_half": -7.503377406437028e-05,
+            "original_linear_history": 5.951751094063207e-05,
+            "original_linear_negative": 0.00019758555512411347,
+            "original_olmo-1b_carry": 0.0005414569217116472,
+            "original_olmo-1b_current": 7.922223885192814e-05,
+            "original_olmo-1b_half": 8.799850825247368e-07,
+            "original_olmo-1b_history": 0.00032331921330491786,
+            "original_olmo-1b_negative": 0.00048105818971444503,
+            "outcomeBilinear": -0.0001328200721462669,
+            "outcomeLinear": -0.00010355641012396721,
+            "outcomeShared": -0.00013284500458116133,
+            "primary": -6.790042450244282e-07,
+            "prior": 0.05200832359680971,
+            "removed": -0.00011573393629871198,
+            "reverse": -0.00016389236295921705,
+            "trainedCause_carry": -0.00020125248646213345,
+            "trainedCause_current": -0.00015368019419284562,
+            "trainedCause_half": -0.00018872351101467677,
+            "trainedCause_history": -0.000196319983621851,
+            "trainedCause_negative": 0.000421876551069178
+          },
+          "matched": -0.00028408575112369027,
+          "novel": 0.00032404605362116874,
+          "pass": false,
+          "unmatched": 5.261787852625427e-05
+        },
+        "886": {
+          "best": "canonical_cause",
+          "bounds": [
+            -0.0012435732291652464,
+            0.0001767622408021081
+          ],
+          "brier": 0.17104824342334807,
+          "gain": -0.000480028800021942,
+          "margins": {
+            "alignedBilinear": -0.0004984627500170258,
+            "alignedBilinear_gate": -0.00048138097279779024,
+            "alignedBilinear_memory": -0.0004937962963484088,
+            "alignedBilinear_observation": -0.0004745242092511204,
+            "alignedLinear": -0.00046621936659757557,
+            "alignedLinear_gate": -0.0004626997379045261,
+            "alignedLinear_memory": -0.00048544272590445026,
+            "alignedLinear_observation": -0.0004533940916640611,
+            "best908": -0.00048002880002193105,
+            "bilinear": -0.00045723393680546787,
+            "bilinear_carry": -0.0005369051005097436,
+            "bilinear_current": -0.0005011036692834647,
+            "bilinear_half": -0.0005152735317137669,
+            "bilinear_history": -0.0005209181289551335,
+            "bilinear_negative": -0.00036860518107795226,
+            "canonicalBilinear": -0.0005005019043369807,
+            "canonicalCause": -0.0005050566445371496,
+            "canonicalLinear": -0.0005048996007041007,
+            "canonicalOutcome": -0.0004787794973106496,
+            "canonical_both": -0.0004483911391287565,
+            "canonical_cause": -0.0005413249132261155,
+            "canonical_outcome": -0.00040375522322938506,
+            "constant": -0.0005324777415545157,
+            "current": -0.0004324476352534634,
+            "endpoint": 9.101044646375733e-05,
+            "evenOnly": -0.0005171793975896344,
+            "halfPrior": 0.01303336224376006,
+            "internal912": -2.6716981878477375e-05,
+            "internal983": -0.00042258938555445047,
+            "jointBilinear": -0.0005071104988823849,
+            "jointLinear": -0.0005092104990904456,
+            "linear": -0.00026665741938791676,
+            "linear_carry": -0.00042502720475678935,
+            "linear_current": -0.0005219713108261526,
+            "linear_half": -0.0005251255395014032,
+            "linear_history": -0.00044089025957572137,
+            "linear_negative": 0.0003284788177229936,
+            "memory": -0.0004775850094069778,
+            "observation": -0.0004224990464742895,
+            "oddOnly": -0.0004836002881445367,
+            "olmo-1b_current": -0.0005413249132261155,
+            "olmo-1b_half": -0.00041224971922343423,
+            "olmo-1b_history": -0.00010965408580304592,
+            "olmo-1b_negative": 0.004643864059896363,
+            "original_bilinear_carry": -0.0005091351230161467,
+            "original_bilinear_current": -0.0004984627500170258,
+            "original_bilinear_half": -0.0004979151716001662,
+            "original_bilinear_history": -0.0004908397752809157,
+            "original_bilinear_negative": -0.00042156298848597396,
+            "original_linear_carry": -0.0003932899768955278,
+            "original_linear_current": -0.00046621936659757557,
+            "original_linear_half": -0.0004848554055543186,
+            "original_linear_history": -0.00043844161018297134,
+            "original_linear_negative": -0.00015346932603313435,
+            "original_olmo-1b_carry": 7.78807318531638e-05,
+            "original_olmo-1b_current": -0.00042258938555445047,
+            "original_olmo-1b_half": -0.0004260689009834562,
+            "original_olmo-1b_history": -0.00014182187028599635,
+            "original_olmo-1b_negative": 0.00030495705185246136,
+            "outcomeBilinear": -0.0004764461701437517,
+            "outcomeLinear": -0.0004465898079535069,
+            "outcomeShared": -0.00047705292027994117,
+            "primary": -0.0004730830311687195,
+            "prior": 0.05386642493624058,
+            "removed": -0.0004800288000219033,
+            "reverse": -0.0004969480412619631,
+            "trainedCause_carry": -0.0005217215386943419,
+            "trainedCause_current": -0.0005050566445371496,
+            "trainedCause_half": -0.0005394851634930309,
+            "trainedCause_history": -0.0005217181889399791,
+            "trainedCause_negative": -3.2200791839215315e-05
+          },
+          "matched": -0.00048220913562531213,
+          "novel": -0.0003691752539704432,
+          "pass": false,
+          "unmatched": -0.00047784846441857186
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": {
+          "all": -0.0035226881749154284,
+          "matched": -0.002540872355961543,
+          "matchedPanels": [
+            -0.0041401101435414745,
+            -0.001814387580509058,
+            -0.0016587670097370567
+          ]
+        },
+        "changedRuleFirst4": {
+          "all": -0.004483532926012896,
+          "matched": -0.004954885476746219,
+          "matchedPanels": [
+            -0.013552715590084745,
+            -0.0021016051086729594,
+            0.0007896642685190471
+          ]
+        },
+        "inspectionFault": {
+          "all": -0.009867355621149926,
+          "matched": -0.011172879978584873,
+          "matchedPanels": [
+            -0.015101206905241232,
+            -0.007783521295127151,
+            -0.010081251124438357
+          ]
+        },
+        "inspectionFaultFirst4": {
+          "all": -0.010625298576286309,
+          "matched": -0.014160508575226648,
+          "matchedPanels": [
+            -0.018255587587450897,
+            -0.016795452377346733,
+            -0.0074304857608823134
+          ]
+        },
+        "returnedInspection": {
+          "all": -2.2542225910170587e-05,
+          "matched": 0.0011112322705443404,
+          "matchedPanels": [
+            0.002327812328156376,
+            6.0175016602723915e-05,
+            0.0009666638604636479
+          ]
+        },
+        "returnedInspectionFirst4": {
+          "all": 0.0005498219277047713,
+          "matched": 0.004594713853385935,
+          "matchedPanels": [
+            0.007252926676841227,
+            0.0015904535333748932,
+            0.004940761349941685
+          ]
+        },
+        "returnedRule": {
+          "all": -0.000678136257569257,
+          "matched": -0.0012829610524538707,
+          "matchedPanels": [
+            -0.0018806919890585723,
+            -0.0004151146554927655,
+            -0.0016459517659500032
+          ]
+        },
+        "returnedRuleFirst4": {
+          "all": -0.002961160696377625,
+          "matched": -0.006716834501732445,
+          "matchedPanels": [
+            -0.01100692890184254,
+            -0.00424797234334714,
+            -0.004895602260007652
+          ]
+        },
+        "stableOrBefore": {
+          "all": 0.0006537399001030362,
+          "matched": 0.0004277157435950158,
+          "matchedPanels": [
+            0.0006417603163844398,
+            0.00035702348230504875,
+            0.00027658203372935735
+          ]
+        }
+      },
+      "vsCurrent": [
+        -0.0004689426021482338,
+        -0.00016790680729844085,
+        -0.00054132491322614
+      ],
+      "vsCurrentByPhase": {
+        "changedRule": {
+          "all": -0.002524008062693277,
+          "matched": -0.0009306156412125366,
+          "matchedPanels": [
+            -0.0010391630894581827,
+            -0.00019825151868852297,
+            -0.001480192537126061
+          ]
+        },
+        "changedRuleFirst4": {
+          "all": -0.001970672750410305,
+          "matched": -0.0013929156527045837,
+          "matchedPanels": [
+            -0.00390832053048751,
+            -0.00019908771604998282,
+            -7.133871157625864e-05
+          ]
+        },
+        "inspectionFault": {
+          "all": -0.006336132862374404,
+          "matched": -0.006690731960199996,
+          "matchedPanels": [
+            -0.010021192009397164,
+            -0.004847747463935953,
+            -0.004729554622614599
+          ]
+        },
+        "inspectionFaultFirst4": {
+          "all": -0.0046698752544105885,
+          "matched": -0.0048949694625373035,
+          "matchedPanels": [
+            -0.0056361473428783405,
+            -0.008969372896634992,
+            -7.938814809857974e-05
+          ]
+        },
+        "returnedInspection": {
+          "all": -0.00025844155320144585,
+          "matched": 0.0007536629021298737,
+          "matchedPanels": [
+            0.0018559323037732418,
+            -0.00011692141438899445,
+            0.0005470484751291372
+          ]
+        },
+        "returnedInspectionFirst4": {
+          "all": -8.018882988896194e-05,
+          "matched": 0.0030315775512380037,
+          "matchedPanels": [
+            0.006967942675637627,
+            0.00044887014304289543,
+            0.0016779198350334906
+          ]
+        },
+        "returnedRule": {
+          "all": -0.0005838422276963196,
+          "matched": -0.0010019588794226851,
+          "matchedPanels": [
+            -0.0016124493717748457,
+            -0.0003914106562553829,
+            -0.0011017610812769864
+          ]
+        },
+        "returnedRuleFirst4": {
+          "all": -0.0020170145652617763,
+          "matched": -0.004538184731860392,
+          "matchedPanels": [
+            -0.009021839944402872,
+            -0.0013867899111982154,
+            -0.0032059243399800924
+          ]
+        },
+        "stableOrBefore": {
+          "all": 0.0002768216143201043,
+          "matched": 0.0001291670323044688,
+          "matchedPanels": [
+            0.0002455333921717173,
+            6.553704677061437e-05,
+            7.292936633945303e-05
+          ]
+        }
+      }
+    },
+    "qwen-2b": {
+      "controls": 70,
+      "panels": {
+        "827": {
+          "best": "reverse",
+          "bounds": [
+            -0.0011486792726306528,
+            0.00020946284068369553
+          ],
+          "brier": 0.17513781557752928,
+          "gain": -0.0004464794696112539,
+          "margins": {
+            "alignedBilinear": -0.00048800321901459887,
+            "alignedBilinear_gate": -0.0004462322038400468,
+            "alignedBilinear_memory": -0.00044991412388284413,
+            "alignedBilinear_observation": -0.0004886270174800367,
+            "alignedLinear": -0.0004126370595712858,
+            "alignedLinear_gate": -0.0004386929747587087,
+            "alignedLinear_memory": -0.0004057823599274424,
+            "alignedLinear_observation": -0.0005035219099469579,
+            "best908": -0.00047620802278469654,
+            "bilinear": -0.0004368248977661693,
+            "bilinear_carry": -0.0004415235744296142,
+            "bilinear_current": -0.0004694891163758985,
+            "bilinear_half": -0.00044807998846185804,
+            "bilinear_history": -0.00042406435954062127,
+            "bilinear_negative": -0.00041251672199774103,
+            "canonicalBilinear": -0.00047051181678325893,
+            "canonicalCause": -0.00047806595506505456,
+            "canonicalLinear": -0.00046031101232782423,
+            "canonicalOutcome": -0.0004488165792238541,
+            "canonical_both": -0.0003294732727961158,
+            "canonical_cause": -0.00041460770348325515,
+            "canonical_outcome": -0.0003874788939271512,
+            "constant": -0.00046345730908525784,
+            "current": -0.00040029633082411253,
+            "endpoint": 0.0003046204375155015,
+            "evenOnly": -0.000454250934160072,
+            "halfPrior": 0.011612797506533074,
+            "internal912": 0.00017398918533861885,
+            "internal983": -0.00026064781828899486,
+            "jointBilinear": -0.00045984872590409953,
+            "jointLinear": -0.0004417339631016537,
+            "linear": -0.00017859077234419485,
+            "linear_carry": -0.0002718220706722507,
+            "linear_current": -0.0004667778304277559,
+            "linear_half": -0.0003878997164246112,
+            "linear_history": -0.0002943553892838513,
+            "linear_negative": 1.986009846136061e-05,
+            "memory": -0.00035771017508048897,
+            "observation": -0.0004839465214113159,
+            "oddOnly": -0.00045019433847479084,
+            "original_bilinear_carry": -0.0004758457450473319,
+            "original_bilinear_current": -0.00048800321901459887,
+            "original_bilinear_half": -0.00046454909851600945,
+            "original_bilinear_history": -0.000432893243699356,
+            "original_bilinear_negative": -0.0003780219169540744,
+            "original_linear_carry": -0.00037441150917971733,
+            "original_linear_current": -0.0004126370595712858,
+            "original_linear_half": -0.00045324288009743197,
+            "original_linear_history": -0.00037287896407206533,
+            "original_linear_negative": 1.0235789956902774e-05,
+            "original_qwen-2b_carry": 0.00014772736952195498,
+            "original_qwen-2b_current": -0.00026064781828899486,
+            "original_qwen-2b_half": -0.00041024317156640455,
+            "original_qwen-2b_history": -2.2239271560697826e-05,
+            "original_qwen-2b_negative": 0.00045865639441952655,
+            "outcomeBilinear": -0.00045902584370580146,
+            "outcomeLinear": -0.0004442774047558884,
+            "outcomeShared": -0.000459241560572643,
+            "primary": -0.0004321345781869712,
+            "prior": 0.04942246960653285,
+            "qwen-2b_current": -0.00041460770348325515,
+            "qwen-2b_half": -0.0003035378767365371,
+            "qwen-2b_history": -0.0001295653942365027,
+            "qwen-2b_negative": 0.0019693156650107124,
+            "removed": -0.0004464794696112384,
+            "reverse": -0.0005401886988119498,
+            "trainedCause_carry": -0.0003661760327844932,
+            "trainedCause_current": -0.00047806595506505456,
+            "trainedCause_half": -0.0004208857250080078,
+            "trainedCause_history": -0.0003539834128456487,
+            "trainedCause_negative": -0.0002481144278887737
+          },
+          "matched": -0.0004875683825331299,
+          "novel": -0.0008251260910778338,
+          "pass": false,
+          "unmatched": -0.0004053905566893776
+        },
+        "848": {
+          "best": "constant",
+          "bounds": [
+            -0.0005860879761085715,
+            0.00045551172018356184
+          ],
+          "brier": 0.17354514252665598,
+          "gain": -5.551807879094497e-05,
+          "margins": {
+            "alignedBilinear": -7.075860479988094e-05,
+            "alignedBilinear_gate": -3.55282635516041e-05,
+            "alignedBilinear_memory": -4.217853733035071e-05,
+            "alignedBilinear_observation": -7.416702801149588e-05,
+            "alignedLinear": 3.409392852227189e-05,
+            "alignedLinear_gate": 4.468215458713898e-05,
+            "alignedLinear_memory": 3.749393093310793e-05,
+            "alignedLinear_observation": -6.81312541567225e-05,
+            "best908": -5.551807879095039e-05,
+            "bilinear": -8.063960027682171e-05,
+            "bilinear_carry": -0.00013711663206472657,
+            "bilinear_current": -8.838050977194589e-05,
+            "bilinear_half": -0.00010327685119018715,
+            "bilinear_history": -0.00011171141705040855,
+            "bilinear_negative": 9.113159678969529e-05,
+            "canonicalBilinear": -9.206792361513005e-05,
+            "canonicalCause": -9.346433668508403e-05,
+            "canonicalLinear": -0.00011203301235993002,
+            "canonicalOutcome": -6.255043522676584e-05,
+            "canonical_both": -4.234421821719403e-05,
+            "canonical_cause": -0.00012557389407291675,
+            "canonical_outcome": 3.376036265101412e-06,
+            "constant": -0.00017650700430110744,
+            "current": 0.00010409103878644688,
+            "endpoint": 0.0009180142533389835,
+            "evenOnly": -0.00011006514801176204,
+            "halfPrior": 0.01290037821746809,
+            "internal912": 0.0001908837921711648,
+            "internal983": 0.00014354147592610111,
+            "jointBilinear": -0.00010396685185842802,
+            "jointLinear": -0.00014023648960187485,
+            "linear": 2.1084318067493557e-05,
+            "linear_carry": -0.00012379982662119593,
+            "linear_current": -0.0001109341296145483,
+            "linear_half": -0.00014057188356425554,
+            "linear_history": -0.00012054510930481488,
+            "linear_negative": 0.0010438442011532212,
+            "memory": 6.471424014711791e-05,
+            "observation": -5.0263120268345673e-05,
+            "oddOnly": -6.902339791467482e-05,
+            "original_bilinear_carry": -7.671584978249935e-05,
+            "original_bilinear_current": -7.075860479988094e-05,
+            "original_bilinear_half": -7.26263048862752e-05,
+            "original_bilinear_history": -6.325688732800039e-05,
+            "original_bilinear_negative": 1.52797311023245e-05,
+            "original_linear_carry": 0.00022352406299352978,
+            "original_linear_current": 3.409392852227189e-05,
+            "original_linear_half": -1.481791655660869e-05,
+            "original_linear_history": 0.00011973336844839366,
+            "original_linear_negative": 0.00025780141263187506,
+            "original_qwen-2b_carry": 0.0005962439599010438,
+            "original_qwen-2b_current": 0.00014354147592610111,
+            "original_qwen-2b_half": 4.128103847234055e-05,
+            "original_qwen-2b_history": 0.0003545603417368648,
+            "original_qwen-2b_negative": 0.0004697450262600711,
+            "outcomeBilinear": -7.26042146385053e-05,
+            "outcomeLinear": -4.334055261620562e-05,
+            "outcomeShared": -7.262914707339974e-05,
+            "primary": 5.0341346987586855e-05,
+            "prior": 0.05206853945431747,
+            "qwen-2b_current": -0.00012557389407291675,
+            "qwen-2b_half": -0.00014138660408308246,
+            "qwen-2b_history": -2.788986090623835e-05,
+            "qwen-2b_negative": 0.0047745361625546046,
+            "removed": -5.551807879095039e-05,
+            "reverse": -0.00010224763469404707,
+            "trainedCause_carry": -0.00014103662895437186,
+            "trainedCause_current": -9.346433668508403e-05,
+            "trainedCause_half": -0.00012850765350691518,
+            "trainedCause_history": -0.0001361041261140894,
+            "trainedCause_negative": 0.0004820924085769396
+          },
+          "matched": -0.00020935885555992123,
+          "novel": 0.00033254908256849985,
+          "pass": false,
+          "unmatched": 9.832269797803125e-05
+        },
+        "886": {
+          "best": "qwen-2b_current",
+          "bounds": [
+            -0.0011962026994911724,
+            0.0002423545680304801
+          ],
+          "brier": 0.17098303330653636,
+          "gain": -0.000414818683210217,
+          "margins": {
+            "alignedBilinear": -0.0004332526332053166,
+            "alignedBilinear_gate": -0.00041617085598608106,
+            "alignedBilinear_memory": -0.00042858617953669964,
+            "alignedBilinear_observation": -0.0004093140924394112,
+            "alignedLinear": -0.0004010092497858664,
+            "alignedLinear_gate": -0.00039748962109281694,
+            "alignedLinear_memory": -0.00042023260909274107,
+            "alignedLinear_observation": -0.0003881839748523519,
+            "best908": -0.00041481868321022186,
+            "bilinear": -0.0003920238199937587,
+            "bilinear_carry": -0.0004716949836980344,
+            "bilinear_current": -0.00043589355247175554,
+            "bilinear_half": -0.0004500634149020577,
+            "bilinear_history": -0.00045570801214342427,
+            "bilinear_negative": -0.0003033950642662431,
+            "canonicalBilinear": -0.00043529178752527153,
+            "canonicalCause": -0.0004398465277254404,
+            "canonicalLinear": -0.0004396894838923915,
+            "canonicalOutcome": -0.00041356938049894043,
+            "canonical_both": -0.00036275302344651594,
+            "canonical_cause": -0.00048059505838984884,
+            "canonical_outcome": -0.0003158045673096743,
+            "constant": -0.0004672676247428065,
+            "current": -0.00036705412595539055,
+            "endpoint": 0.00015622056327546652,
+            "evenOnly": -0.0004519692807779252,
+            "halfPrior": 0.01309857236057177,
+            "internal912": 3.8318916593643726e-05,
+            "internal983": -0.00033272579582277473,
+            "jointBilinear": -0.0004419003820706757,
+            "jointLinear": -0.0004440003822787364,
+            "linear": -0.00020144730257620758,
+            "linear_carry": -0.00035981708794508016,
+            "linear_current": -0.00045676119401444337,
+            "linear_half": -0.000459915422689694,
+            "linear_history": -0.0003756801427640122,
+            "linear_negative": 0.00039368893453470277,
+            "memory": -0.0004029732577267575,
+            "observation": -0.0003512309402318725,
+            "oddOnly": -0.0004183901713328275,
+            "original_bilinear_carry": -0.00044392500620443753,
+            "original_bilinear_current": -0.0004332526332053166,
+            "original_bilinear_half": -0.000432705054788457,
+            "original_bilinear_history": -0.00042562965846920653,
+            "original_bilinear_negative": -0.00035635287167426477,
+            "original_linear_carry": -0.0003280798600838186,
+            "original_linear_current": -0.0004010092497858664,
+            "original_linear_half": -0.0004196452887426094,
+            "original_linear_history": -0.00037323149337126216,
+            "original_linear_negative": -8.825920922142516e-05,
+            "original_qwen-2b_carry": 0.0002133683076528392,
+            "original_qwen-2b_current": -0.00033272579582277473,
+            "original_qwen-2b_half": -0.00036866560997717013,
+            "original_qwen-2b_history": -2.2115875389805417e-05,
+            "original_qwen-2b_negative": 0.0002933491766862195,
+            "outcomeBilinear": -0.0004112360533320425,
+            "outcomeLinear": -0.0003813796911417977,
+            "outcomeShared": -0.000411842803468232,
+            "primary": -0.00041017090385039867,
+            "prior": 0.05393163505305229,
+            "qwen-2b_current": -0.0004805950583898766,
+            "qwen-2b_half": -0.0003760486480203773,
+            "qwen-2b_history": -7.909609676645668e-05,
+            "qwen-2b_negative": 0.0031294262787213145,
+            "removed": -0.0004148186832101941,
+            "reverse": -0.00043115737433935264,
+            "trainedCause_carry": -0.0004565114218826327,
+            "trainedCause_current": -0.0004398465277254404,
+            "trainedCause_half": -0.0004742750466813217,
+            "trainedCause_history": -0.00045650807212826994,
+            "trainedCause_negative": 3.300932497249387e-05
+          },
+          "matched": -0.00035977205720073065,
+          "novel": -0.00031273179679975726,
+          "pass": false,
+          "unmatched": -0.00046986530921970326
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": {
+          "all": -0.002656475490608036,
+          "matched": -0.0014709096322839202,
+          "matchedPanels": [
+            -0.0036573491671309088,
+            -0.0006119496951240061,
+            -0.00014511277993939844
+          ]
+        },
+        "changedRuleFirst4": {
+          "all": -0.004095841705813991,
+          "matched": -0.004547158151989117,
+          "matchedPanels": [
+            -0.01254904782556504,
+            -0.0018976697227767584,
+            0.0008052430923744438
+          ]
+        },
+        "inspectionFault": {
+          "all": -0.009565610030230867,
+          "matched": -0.010726895982368067,
+          "matchedPanels": [
+            -0.013800235679247734,
+            -0.007683973513561116,
+            -0.010266059110591832
+          ]
+        },
+        "inspectionFaultFirst4": {
+          "all": -0.010358555799895239,
+          "matched": -0.013910178810451465,
+          "matchedPanels": [
+            -0.017678677065185118,
+            -0.016241405902003403,
+            -0.007810453464165869
+          ]
+        },
+        "returnedInspection": {
+          "all": 3.0959019333384977e-05,
+          "matched": 0.0011713050932211635,
+          "matchedPanels": [
+            0.002278514604101244,
+            1.598300892464698e-06,
+            0.001237000871518502
+          ]
+        },
+        "returnedInspectionFirst4": {
+          "all": 0.0007468800964506378,
+          "matched": 0.004656852056867997,
+          "matchedPanels": [
+            0.007139226960546655,
+            0.0010713857652941783,
+            0.005759943444763157
+          ]
+        },
+        "returnedRule": {
+          "all": -0.0005322370505911412,
+          "matched": -0.001170466348184683,
+          "matchedPanels": [
+            -0.001741658350468706,
+            -0.00041136589599311305,
+            -0.0014483703889197998
+          ]
+        },
+        "returnedRuleFirst4": {
+          "all": -0.0027076987293140477,
+          "matched": -0.005967443680231807,
+          "matchedPanels": [
+            -0.010153136448943927,
+            -0.004545013129140002,
+            -0.003204181462611492
+          ]
+        },
+        "stableOrBefore": {
+          "all": 0.0006187106068703972,
+          "matched": 0.000400097323243197,
+          "matchedPanels": [
+            0.0005604443746461194,
+            0.00038172315702201474,
+            0.0002512944856500531
+          ]
+        }
+      },
+      "vsCurrent": [
+        -0.00041460770348326166,
+        -0.00012557389407288745,
+        -0.000480595058389853
+      ],
+      "vsCurrentByPhase": {
+        "changedRule": {
+          "all": -0.001843691279664887,
+          "matched": -7.539880719609217e-05,
+          "matchedPanels": [
+            -0.0008014423097280268,
+            0.0005938454256383968,
+            2.222231937869198e-05
+          ]
+        },
+        "changedRuleFirst4": {
+          "all": -0.0018063621605022406,
+          "matched": -0.0012805751622694756,
+          "matchedPanels": [
+            -0.0035054290871191773,
+            -0.00021767184009518944,
+            -0.00011862455959406082
+          ]
+        },
+        "inspectionFault": {
+          "all": -0.006148194476142646,
+          "matched": -0.00633579263874206,
+          "matchedPanels": [
+            -0.008803306820838736,
+            -0.004702052316380028,
+            -0.005152397924215212
+          ]
+        },
+        "inspectionFaultFirst4": {
+          "all": -0.004496539080753411,
+          "matched": -0.004829066579929122,
+          "matchedPanels": [
+            -0.005045067709792286,
+            -0.008344493142025846,
+            -0.0010976388879692387
+          ]
+        },
+        "returnedInspection": {
+          "all": -0.00022870431030542533,
+          "matched": 0.0007867510810593364,
+          "matchedPanels": [
+            0.0018207311439439964,
+            -0.00018055957786322982,
+            0.0007323796118808355
+          ]
+        },
+        "returnedInspectionFirst4": {
+          "all": -7.864464585308206e-05,
+          "matched": 0.0028223566797487463,
+          "matchedPanels": [
+            0.006579592103561371,
+            -0.0001341705827884363,
+            0.002021648518473303
+          ]
+        },
+        "returnedRule": {
+          "all": -0.00044134451322420427,
+          "matched": -0.0008971823351826358,
+          "matchedPanels": [
+            -0.0014710987511501598,
+            -0.0003302816869580535,
+            -0.0009840606706581804
+          ]
+        },
+        "returnedRuleFirst4": {
+          "all": -0.0018516508058890452,
+          "matched": -0.00387395830824859,
+          "matchedPanels": [
+            -0.008199593896326443,
+            -0.0013410270361953374,
+            -0.0020812539922239882
+          ]
+        },
+        "stableOrBefore": {
+          "all": 0.0002533467197148738,
+          "matched": 0.00011174197932691055,
+          "matchedPanels": [
+            0.00017937252257056358,
+            8.973165525719347e-05,
+            6.365368131780267e-05
+          ]
+        }
+      }
+    }
+  },
+  "newTargets": 0,
+  "pass": false,
+  "run": 1102
+}

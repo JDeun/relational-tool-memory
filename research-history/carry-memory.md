@@ -1,0 +1,3724 @@
+# 과거 판단을 언제 다시 쓸까
+
+[연구 개요](../README.md) · [내부 신호의 방향](sign-transfer.md) · [추가 확인이 잘못된 경우](audit-memory.md) · [실험 등록과 결과 원장](experience-trust-followup.md#r1105-세-모델의-누적-학습과-판독-결과)
+
+과거 경험에 근거한 **판단을 얼마나 오래 유지할지** 살펴본 개발 실험이다. 도구가 달라진 상황과 검사 장치가 고장 난 상황은 처음에는 비슷해 보일 수 있다. 실제 규칙이 바뀌었다면 이전 규칙을 고집하면 손해다. 검사 장치가 고장 났다면 이전 규칙을 유지하는 편이 유리할 수 있다.
+
+## 결과를 읽는 법
+
+새 관측이 과거와 다를 때는 두 질문을 구분해야 한다. 실제로 변화가 생겼는가? 그 변화가 이번 도구의 결과까지 바꾸는가? 변화 여부를 잘 맞혀도 도구의 결과에 영향이 거의 없는 요청에서만 맞히면 최종 오차는 커질 수 있다.
+
+쌍선형 직접 계산에서 두 번째 질문을 학습에 반영하자 16가지 학습 순서 모두에서 단순 감지 학습보다 전체 오차가 줄었다. 규칙이 바뀐 동안에는 16회 모두 오차가 커졌다. 이 차이는 같은 384개 이력에서 훈련 순서만 바꿔 측정했다. 모델 내부 보정의 우위는 아직 입증되지 않았다.
+
+## 실험 범위
+
+- OLMo 1B, Qwen 2B, Gemma E2B에서 모델 내부 쓰기가 만들어 낸 세 원인 점수를 고정했다. 같은 관측을 사용한 선형·쌍선형 직접 학습에도 같은 후속 처리를 적용했다.
+- 세 집합은 총 384개 이력, 이력마다 64개 요청과 추가 확인 8개로 구성된다. 같은 24,576개 요청을 재사용했다. 반복 실험이 독립 표본을 늘리지는 않는다.
+- 과거 관측과 개별 판단을 분리했다. 하나의 판단을 철회해도 원관측은 남는다. 이 실험에서 점수의 기간을 정하는 계산은 모델 외부에서 수행했다.
+- 양수인 Brier 이득은 대조보다 확률 예측 오차가 작다는 뜻이다. 채택에는 각 집합에서 모든 대조보다 0.0005 이상 개선, 보정 제거 대비 95% 구간 하한 양수, 미학습 조건과 변화·복귀 구간별 기준 통과가 필요하다.
+
+## 측정한 결과와 수학적 한계
+
+| 질문 | 관찰 또는 결론 | 근거 |
+|---|---|---|
+| 이전 점수를 계속 누적해도 되는가? | 출처가 맞은 구간에서 검사 고장 중에는 세 모델 모두 제거 대비 평균 오차가 줄었다. 규칙 변경 중에는 OLMo와 Qwen에서 오차가 커졌다. | [누적과 제거](../research/results/rtm-autoresearch-1105-internal.json) |
+| 이전 점수를 나중에 빼면 효과도 없어지는가? | 이미 바뀐 상태에 영향이 남았다. 최근 네 번의 보정만 적용해 재계산하자 만기 후 철회 유무에 따른 차이가 사라졌다. 이 조치만으로 최선의 직접 계산을 앞서지는 못했다. | [차분](../research/results/rtm-autoresearch-1569-expiry.json) · [재계산](../research/results/rtm-autoresearch-1571-window.json) |
+| 추가 확인 때만 기억 비중을 바꾸면 충분한가? | 네 가지 고정 예측에 한해 정답을 아는 최적 비중도 아홉 비교 모두 기준 미달이었다. | [변경 빈도별 상한](../research/results/rtm-autoresearch-1572-limits.json) |
+| 개별 판단을 골라 두면 가능한가? | 매 요청에 최근 네 판단을 독립적으로 약화하고 전 구간 누적도 고를 수 있으면 세 모델 모두 이론적 여지가 있다. 실제로 정답 없이 이런 선택이 가능한지는 별도 문제다. | [쓰기별 상한](../research/results/rtm-autoresearch-1574-corners.json) |
+| 새 관측이 누적을 지지할 때 다시 읽으면? | 중지 후 처음 다시 읽은 위치에서 세 모델 모두 단기 대비 평균 오차가 줄었다. 이력별 재표집 구간은 모두 0을 포함했다. 같은 위치에서 두 직접 학습의 누적 예측이 세 모델보다 평균 오차가 작았다. | [재사용](../research/results/rtm-autoresearch-1576-reuse.json) · [지속 시간](../research/results/rtm-autoresearch-1579-duration.json) |
+| 관측 우도비 기준점을 바꾸면 되는가? | 단기와 누적 두 예측이 고정된 경우 우도비에 따른 모든 단조 가중치의 이득 상한이 음수였다. | [단조 정책 상한](../research/results/rtm-autoresearch-1577-calibration.json) |
+| 원인별로 과거 판단을 다시 검토하면? | 출처 일치 시 규칙 변경과 검사 고장 두 구간에서 세 모델 모두 내부 보정 제거 대비 평균 오차가 줄었다. 전체 아홉 비교에서 보정 제거 대비 95% 구간은 0을 포함했고 최선의 직접 계산이 앞섰다. | [원인별 재검토](../research/results/rtm-autoresearch-1581-review.json) |
+| 시작 시점 분포도 개선하면? | 기존 검토와 비교하면 아홉 경우 모두 오차가 줄었다. 같은 시점 분포에서 내부 보정을 끄면 세 모델 모두 전체 평균 오차가 더 낮았다. | [상태 분포를 맞춘 대조](../research/results/rtm-autoresearch-1583-onset.json) |
+| 이전 버전보다 나아진 이유는? | 시점 분포만 바꾼 이득은 +0.00009043이었다. 같은 분포에서 내부 보정의 기여가 달라진 정도는 세 모델 모두 절댓값 0.0000031 미만이었다. | [이득 분해](../research/results/rtm-autoresearch-1584-attribution.json) |
+| 변화가 일어났을 확률을 유지하고 원인만 바꾸면? | 이전 방식보다 안정 구간의 손해는 세 모델에서 줄었다. 반면 실제 규칙 변경 중 출처가 맞을 때는 세 모델 모두 보정을 끈 쪽이 평균상 나았다. | [구간별 확률 보존](../research/results/rtm-autoresearch-1586-preserve.json) |
+| 현재의 원인별 검토를 거친 점수만 골라 약화하면? | 정답을 알고 구간별로 독립 선택해도 아홉 비교 중 일곱 곳에서 상한이 목표에 못 미쳤다. 세 모델 모두 최소 한 집합에서 미달했다. | [조합별 상한](../research/results/rtm-autoresearch-1588-range.json) |
+| 실제 원인만 정확히 알려 주면 충분한가? | 변화 시점을 완벽히 알고 현재 구간별 확률을 보존할 때, 원인을 100% 맞혀도 최고 대조를 0.0005 이상 앞선 것은 한 집합이다. | [원인 정보의 가치](../research/results/rtm-autoresearch-1590-cause.json) · [판별 정확도와 강도](../research/results/rtm-autoresearch-1591-threshold.json) |
+| 변화 자체를 알아차리면? | 실제 변화가 진행 중일 때 그 사실을 정확히 알려 주는 진단에서는 원인을 숨겨도 세 집합 모두 평균 이득 0.0005를 넘었다. 실제 모델의 감지 능력은 별도 검증 대상이다. | [활성 여부와 원인 분리](../research/results/rtm-autoresearch-1593-condition.json) |
+| 실제 변화를 알려 주지 않으면? | 내부 점수로 활성 확률만 바꾸자 세 모델 모두 변화 여부 오차는 평균상 작아졌고 도구 오차는 커졌다. 두 지표의 전체 95% 구간은 모두 0을 포함했다. | [활성 확률만 조절](../research/results/rtm-autoresearch-1595-activity.json) |
+| 변화 감지가 나아져도 도구 예측에 도움이 안 된 이유는? | 정상과 변화 중의 예측 차이가 큰 요청에 더 큰 비중을 주면 세 모델에서 감지 이득의 평균이 음수였다. 두 예측을 정답에 맞춰 매번 섞어도 아홉 조건 중 여덟 곳은 기준 미달이다. | [오차 분해와 상한](../research/results/rtm-autoresearch-1596-detection.json) |
+| 변화 판단의 학습 목표를 바꾸면? | 도구 예측 차이의 제곱을 가중치로 쓴 쌍선형 직접 계산은 단순 감지 학습보다 세 집합에서 모두 도구 오차를 줄였다. 기존 최선 대조에는 세 집합 모두 미달했다. | [학습 목표 비교](../research/results/rtm-autoresearch-1599-utility.json) |
+| 같은 가중 학습을 모델 내부에서 실행하면? | 세 모델 모두 내부 보정을 끄면 평균 도구 오차가 조금 커졌지만 세 구간 모두 0을 포함했다. 같은 가중 쌍선형 계산보다 오차가 줄어든 모델은 OLMo 하나였다. | [세 모델 비교](../research/results/rtm-autoresearch-1600-utility.json) |
+| 민감도와 요청의 대응이 중요했나? | 쌍선형 직접 계산에서 대응을 유지하면 전체 도구 오차가 임의 배정 31개 중 30개보다 작았다. 이득은 주로 안정 구간에서 나왔고 집합별로 순위 차이가 컸다. | [가중치 순열 비교](../research/results/rtm-autoresearch-1602-permutation.json) |
+| 학습 순서가 달라도 이득이 유지되나? | 16개 순서 모두 단순 감지와 균등 배정보다 전체 오차가 줄었다. 단순 감지와 비교하면 규칙 변경 중에는 16회, 검사 고장 중에는 15회 오차가 커졌다. 기존 최선에는 모두 미달했다. | [순서별 비교](../research/results/rtm-autoresearch-1604-order.json) |
+| 변화 중 감지 손실을 늘리는 방향을 학습에서 줄이면? | 가중 학습 대비 변화 중 도구 오차를 줄인 경우가 16회 중 2회였다. 무작위로 보호 위치를 고른 대조 대비 평균 이득도 음수였다. | [갱신 제약 검증](../research/results/rtm-autoresearch-1606-guard.json) |
+| 새 관측이 원인 판단을 바꿀 때 과거 쓰기를 약화하면? | 변화 중 OLMo와 Qwen의 평균 오차가 같은 감쇠를 쓴 쌍선형 직접 계산보다 작았다. 전체 평균에서는 세 모델 모두 쌍선형보다 오차가 컸다. | [관측 기반 감쇠](../research/results/rtm-autoresearch-1608-decay.json) |
+| 변화 확률 50% 이상에서만 내부 쓰기를 고르면? | 요청 1,267개 중 954개는 실제 변화 중이었다. 세 모델 모두 선택된 요청과 전체 요청에서 쌍선형만 쓸 때보다 오차가 컸다. | [선택적 쓰기](../research/results/rtm-autoresearch-1610-select.json) |
+| 선택 규칙의 손해는 언제 생겼나? | 50% 기준에 새로 진입한 222개 요청의 현재 쓰기에 전체 순손해 중 약 70%가 귀속됐다. 한 단계 지연의 전체 이득 구간은 세 모델 모두 0을 포함했다. | [현재·과거 분리](../research/results/rtm-autoresearch-1612-split.json) |
+| 진입할 때만 내부 신호의 방향을 바꾸면? | Qwen의 전체 평균은 쌍선형보다 소폭 나아졌지만 구간이 0을 포함했다. 변화 중에는 세 모델 모두 쌍선형보다 오차가 컸다. | [진입 방향 비교](../research/results/rtm-autoresearch-1614-entry.json) |
+| 진입할 때만 최적으로 조절해도 될까? | 고정한 신호들의 부호와 크기를 정답에 맞출 수 있어도 진입에 한정하면 아홉 비교 모두 목표 미달이다. 활성 확률 50% 이상인 모든 시점까지 넓히면 상한만으로는 판단할 수 없다. | [변경 위치별 상한](../research/results/rtm-autoresearch-1616-envelope.json) |
+| 시점 분포를 반영해 재학습한 뒤 원인만 조정하면? | 세 모델 모두 내부 쓰기를 끈 경우보다 전체 평균은 나아졌다. 출처가 맞은 규칙 변경과 검사 고장 중에는 모두 오차가 커졌다. 강한 대조를 넘는 일관된 이득은 없었다. | [같은 행렬의 원인 보정](../research/results/rtm-autoresearch-1617-timed-cause.json) |
+| 한 번만 쓸 판단과 누적할 판단을 나누면? | OLMo와 Qwen의 전체 평균은 같은 선택 조건을 쓴 네 직접 계산 조합보다 나아졌지만 95% 구간은 모두 0을 포함했다. 실제 변경과 고장 중에는 세 모델 모두 내부 보정을 끈 쪽이 더 정확했다. | [두 경로 비교](../research/results/rtm-autoresearch-1619-dual.json) |
+| 변화 확률이 50%를 넘을 때만 보정을 끄면? | 검사 고장 시 출처가 일치한 OLMo와 Qwen의 초과 오차는 약 절반 줄었다. 안정·복귀 구간에 손해가 생겨 세 모델 모두 전체 평균 오차가 커졌다. | [통과 시점 분해](../research/results/rtm-autoresearch-1621-transition.json) |
+| 관측이 검사 고장을 더 지지할 때만 끄면? | OLMo와 Qwen에서 고장 때 개선의 약 88%를 보존했지만 안정 구간 손해도 약 90% 남았다. 전체 평균 오차는 세 모델 모두 커졌다. | [원인 방향 대조](../research/results/rtm-autoresearch-1623-fault.json) |
+| 선택한 출력의 강도만 줄이면 충분한가? | 매 요청 정답으로 강도를 정해도 최선 대조 대비 이득 상한은 0.000490 미만이었다. R1618에서 선택한 판독과 저장 상태를 고정한 경우다. | [강도 상한](../research/results/rtm-autoresearch-1624-attenuation.json) |
+| 임시 규칙이 적용되는 동안에만 보정을 누적하면? | 종료 후에도 계속 남기는 경우보다 OLMo와 Qwen의 복귀 구간 오차는 작아졌다. 실제 변경 중에는 현재 점수만 쓸 때보다 오차가 커졌다. | [규칙별 만료](../research/results/rtm-autoresearch-1626-rule.json) |
+| 추가 확인이 과거 판단을 지지할 때만 다시 쓰면? | 출처 일치 규칙 변경 중에는 세 모델 모두 전부 누적보다 나았지만 전체 평균은 현재만 사용하거나 확인 시각만 이용할 때보다 나빴다. | [추가 확인의 방향과 재사용](../research/results/rtm-autoresearch-1628-confirmation.json) |
+| 동일 지점의 재확인으로 실제 변경과 정상을 구별할 수 있는가? | 현재 필터에서 원검사 결과를 고정하면 3,072회 모두 두 가설의 상대 가능도가 유지됐다. 원검사의 방향만으로 바꿔도 전체 도구 오차는 줄지 않았다. | [조건부 구분 한계](../research/results/rtm-autoresearch-1630-identify.json) |
+| 같은 횟수로 다른 지점을 확인하면? | 3,072회 중 2,303회에서 정상과 규칙 변경을 구별할 정보가 있는 다른 지점이 있었다. 이 결과는 필터의 기대치다. | [지점별 기대 정보량](../research/results/rtm-autoresearch-1631-alternative.json) |
+| 확인 지점을 실제로 바꾸면? | 통제된 파서에서 확인한 3,072건은 같은 지점의 오차 0.12084에서 정상 대 변경 구분 0.10870, 예상 도구 오차 기준 0.10319로 낮아졌다. 검사 고장 중에는 반대 방향이었다. | [지점별 실측](../research/results/rtm-autoresearch-1634-probe.json) |
+| 확인 결과를 다음 요청에도 계속 반영하면? | 5% 오류율을 가정한 24,576건에서 오차가 0.172736에서 0.170194로 낮아졌다. 평균 개선의 약 93%는 확인 시점 자체에서 생겼다. 내부 어댑터 고유 효과는 별도다. | [연속 확인 결과](../research/results/rtm-autoresearch-1636-rollout.json) |
+| 과거 확인 자체를 저장하면 다음 요청에 도움이 되는가? | 도구 오차 기준에서 첫 확인 뒤 현재 확인이 없는 15,746건의 Brier가 과거 확인을 지웠을 때보다 0.000848 낮았다. 두 지점 선택법 사이의 저장 효과 차이는 불확실하다. | [저장과 선택 분리](../research/results/rtm-autoresearch-1641-retained.json) |
+| 과거 확인을 위치 선택과 예측 양쪽에 다 써야 할까? | 확인 위치를 고를 때 과거 답을 숨겨도 이후 확인이 없는 요청에서 예측에 과거 답을 쓴 이득은 +0.000784였다. 위치 선택에 과거 답을 쓴 추가 이득은 불확실했다. | [두 사용처의 교차 비교](../research/results/rtm-autoresearch-1643-crossed.json) |
+| 확인 답이 연속으로 세 번 뒤집히면 알아차릴까? | 반전 가능성을 추정하면 무조건 수용보다 전체 오차가 줄고 정상화 뒤 무시보다 나았다. 산발 오류와 전부 반전에서는 무시가 나았다. 같은 위치에서 전달만 바꾼 개발 실험이다. | [전달 오류와 복귀](../research/results/rtm-autoresearch-1645-reversals.json) |
+| 오류 감지에 유리한 곳을 다시 확인하면? | 연속 오류 중 반전 감지와 도구 예측이 나아졌다. 원본에서는 손해가 났고 네 조건 평균은 고정 위치에 미달했다. | [진단용 확인 위치 비교](../research/results/rtm-autoresearch-1647-diagnostic.json) |
+
+상한은 매 요청의 정답이나 이후 정보를 볼 수 있도록 완화한 조건이다. 상한이 작아도 이 한계는 해당 후보 집합과 개발 자료에만 적용된다. 개발 평가에서 보인 부분 이득은 독립 시험에 성공했다는 근거가 될 수 없다.
+
+## 규칙 변화와 검사 고장을 구별하는 검사를 고르면 어떨까
+
+[사전 선택](../research/results/rtm-autoresearch-1859-excursion.npz)에서 두 원인이 서로 다른 응답을 낼 것으로 기대되는 위치를 고르고, [한 위치의 답만 사용한 결과](../research/results/rtm-autoresearch-1860-excursion.json)를 도구 예측 오차 감소가 가장 클 것으로 기대되는 위치와 비교했다. 동일한 로컬 검사 기록 3,072건을 재사용했다. 5% 오류를 가정했을 때 출처가 맞고 실제로 두 원인 중 하나가 발생한 200건에서 조건부 원인 Brier가 0.129250에서 0.107123으로 줄었다. 전체 검사 기회의 도구 Brier는 0.102012에서 0.118932로 늘었다. 두 지표의 대상이 다르다. 한 단계의 직접 선택 실험이며 장기간 누적이나 내부 RTM의 이득은 검증하지 않았다.
+
+[도구 예측 손해를 제한한 선택](../research/results/rtm-autoresearch-1861-allowance.npz)은 예상 Brier 손해가 0.00025 이내인 후보 중 두 원인을 더 잘 가르는 지점을 골랐다. [실제 차이](../research/results/rtm-autoresearch-1862-allowance.json)는 5% 오류로 다시 계산한 도구 정책보다 전체 도구 오차가 0.000159 작고, 기존 정책보다는 0.000144 컸다. 두 차이의 95% 구간 모두 0을 포함했다. 예상 손해를 제한한 것만으로 원인 구분과 도구 예측이 함께 개선되지는 않았다.
+
+[이력당 여덟 번씩 답을 누적한 실험](../research/results/rtm-autoresearch-1864-later.json)에서도 두 목표가 갈렸다. 원인 구분을 우선하면 출처가 맞고 규칙 변화나 고장이 발생한 1,291건에서 조건부 원인 Brier가 0.197181에서 0.171360으로 줄었다. 전체 24,576건의 도구 Brier는 0.170194에서 0.172465로 늘었다. 도구 손해를 제한한 방식은 0.170120으로 차이가 불확실했다. 기존 개발 기록에 직접 계산을 적용한 결과다. 세 방식 모두 과거 답을 유지하므로 기억을 지운 대조는 R1641을 참조한다.
+
+[이전 이력을 고정하고 검사 하나만 바꾼 결과](../research/results/rtm-autoresearch-1866-fork.json), 원인 우선 선택이 검사 다음부터 다음 검사 직전까지 출처가 맞는 변화·고장 836건의 조건부 원인 오차를 0.023068 줄였다. 반면 후속 15,746건의 도구 오차 개선은 0.000073으로 불확실하고 현재 검사한 3,072건의 도구 오차는 0.016895 늘었다. 도구 기준으로 선택한 마지막 답을 가리면 규칙 변화와 고장 중에는 후속 도구 오차가 커지고 규칙 복귀 뒤에는 줄었다. 실제 복귀 시점은 사후 분석에만 쓰며 예측할 때는 알 수 없다.
+
+[복귀를 추정해 마지막 답을 약화한 실험](../research/results/rtm-autoresearch-1868-return.json)에서 임시 규칙 종료 확률만큼 마지막 답의 효과를 줄였다. 실제로 규칙이 복귀한 요청에서 평균 22.27% 약화했고 도구 오차가 0.000053 줄었지만, 후속 전체에서는 0.000003 늘었다. 두 추정의 95% 구간이 모두 0을 포함해 채택하지 않았다.
+
+[약화율 보정의 상한](../research/results/rtm-autoresearch-1869-return-bound.json)을 계산할 때는 개발 정답을 모두 사용했다. 복귀 확률 세 가지와 경과 시간 각각에 비감소 함수를 적용하고 고정 가중치로 혼합하면 세 집합의 개선 상한은 0.000082, 0.000090, 0.000224다. 이 자료에서 채택 기준 0.0005를 넘으려면 해당 함수군 밖의 판단이 필요하다. 요청별로 정답을 보고 두 방식 중 하나를 고르면 세 집합에서 모두 0.0012 이상이 가능하나 실제로 그런 판단을 학습할 수 있는지는 별도 문제다.
+
+[검사마다 한 번씩 신뢰 여부를 정하는 상한](../research/results/rtm-autoresearch-1872-interval-bound.json)은 개발 정답을 보고 유지 또는 무시만 골라도 세 집합 모두 0.0005를 넘었다. [실제 갱신 실험](../research/results/rtm-autoresearch-1874-reopen.json)에서는 새 관측이 최근 전달값을 얼마나 뒷받침하는지에 따라 답을 약화하거나 다시 썼다. 전달값을 일부러 뒤집은 경우 항상 믿는 것보다 후속 오차가 0.000521 줄었다. 원본과 반전을 9 대 1로 섞은 기대 오차는 오히려 0.000023 늘었다. 이 비율은 실험 가정이다.
+
+[고장 가설을 보호한 결과](../research/results/rtm-autoresearch-1876-shelter.json), 10% 반전 혼합 조건에서 최근 답을 일괄적으로 약화하는 갱신 방식보다 실제 고장 중의 후속 오차가 0.002070 줄었다. 그러나 항상 답을 수용하는 대조보다 아직 0.000315 컸다. 고장일 때 도구가 성공할 확률만 보호하는 것보다 고장 가설 자체의 확률까지 보존하는 조치가 중요했다. 전체 후속 개선은 불확실해 채택하지 않았다.
+
+[최근 전달값을 가린 상태에서 고장 확률을 추정](../research/results/rtm-autoresearch-1879-relative.json)하면 두 전달 조건에 같은 보호율을 적용할 수 있다. 혼합 고장 구간에서 일반 갱신 대비 0.000928 개선했지만 후속 전체에서 20% 고정 약화보다 0.000037 악화했다. [정답을 보고 보호율을 고른 상한](../research/results/rtm-autoresearch-1880-relative-bound.json)도 항상 수용 대비 세 집합 모두 0.0004 미만이었다. 이 한계는 일반 갱신과 고장 확률 보존 예측 사이를 섞는 경우에 해당한다.
+
+[Qwen3.5-0.8B-Base의 어텐션에 두 시점의 정보를 따로 쓴 결과](../research/results/rtm-autoresearch-1883-temporal.json), 10% 반전 혼합에서 쓰기 제거 대비 실제 고장과 규칙 복귀 시 오차가 줄고 규칙 변화 시에는 늘었다. 전체 도구 이득은 −0.0000016이었다. [같은 행렬의 직접 근사](../research/results/rtm-autoresearch-1885-temporal-cross.json)와 실제 판독 가운데 정답에 따라 고를 때에도 근사 대비 집합별 최대 이득은 0.000026 미만이었다. 실제 모델로 학습을 재현하려면 [Qwen 체크포인트](cause-attention.md)를 지정해 `python research/evaluations/rtm_carry_probe_temporal.py "$MODEL"`과 `python research/evaluations/rtm_carry_probe_temporal_cross.py "$MODEL"`을 실행한다.
+
+[훈련 때도 평가와 같은 방식으로 확인 대상을 고른 실험](../research/results/rtm-autoresearch-1889-aligned-fit.json)에서 규칙 변화 시 손실이 일부 줄었지만 여전히 내부 기억 제거보다 불리했다. 후속 요청 15,746건에서 확인 응답 하나가 뒤집힐 확률을 10%로 둔 평균 제곱 오차는 내부 0.170313, 직접 곱 0.170309, 고정 20% 약화 0.170261이었다. [정답을 미리 가정한 상한](../research/results/rtm-autoresearch-1890-temporal-bound.json)은 가중치 범위의 제약만으로 실패가 설명되지는 않음을 보인다. 이 상한은 학습 가능한 성능을 뜻하지 않는다. 새 가중치의 재현 명령은 `python research/evaluations/rtm_carry_probe_aligned_fit.py "$MODEL"`이다.
+
+[성공과 실패의 표기를 바꿔도 원인별 신뢰도를 유지한 실험](../research/results/rtm-autoresearch-1892-invariant.json)은 같은 자료에서 내부 판독 0.170310, 직접 곱 0.170307이었다. 내부 판독은 일반 갱신보다 검사 장치 고장 시 오차가 작았지만 실제 규칙 변경 시에는 컸다. 직접 곱과의 전체 차이는 불확실했고 채택 기준에 미달했다. 훈련은 `python research/evaluations/rtm_carry_probe_invariant.py "$MODEL"`로 재현한다.
+
+[예측에 미치는 영향으로 훈련 가중치를 바꾼 실험](../research/results/rtm-autoresearch-1894-impact.json)은 같은 개발 자료의 세 집합 모두에서 이전 내부 판독과 직접 곱보다 오차가 소폭 늘었다. 학습은 `python research/evaluations/rtm_carry_probe_impact.py "$MODEL"`로 재현한다.
+
+[후속 증거의 방향을 문장으로도 준 실험](../research/results/rtm-autoresearch-1896-context.json)은 후속 예측 오차 0.1703064로 같은 방향을 쓴 직접 곱보다 평균 .0000130 작았다. 95% 구간은 0을 포함했고 고정 20% 약화보다 오차가 컸다. [문장 선택만 바꾸는 상한](../research/results/rtm-autoresearch-1897-context-bound.json)은 같은 행렬에서 후속 .00000072였다. 학습은 `python research/evaluations/rtm_carry_probe_context.py "$MODEL"`로 재현한다.
+
+[증거 문장을 두 기억 위치보다 앞에 둔 실험](../research/results/rtm-autoresearch-1899-prefix.json)에서는 기억 위치의 은닉 상태가 달라졌지만 후속 예측 오차가 이전보다 .00000187 커졌다. [세 경로 선택 상한](../research/results/rtm-autoresearch-1900-prefix-bound.json)은 1.89배로 늘어도 .00000136에 그쳤다. 학습은 `python research/evaluations/rtm_carry_probe_prefix.py "$MODEL"`로 재현한다.
+
+[동사 한 토큰과 문장 위치를 통제한 비교](../research/results/rtm-autoresearch-1902-paraphrase.json)에서 내부 가중치는 고정했다. 앞 문장을 올바른 방향으로 주면 반대 방향 대비 후속 이득이 .00000005였다. 95% 구간에 0이 들어가며 유지 문장과도 차이가 작았다. `python research/evaluations/rtm_carry_probe_paraphrase.py "$MODEL"`로 다시 읽을 수 있다.
+
+[과거 오류가 누적되는 조건](../research/results/rtm-autoresearch-1905-delivery.json)은 24,576개 요청에서 여덟 번 받은 응답의 해석 256개를 모두 비교한다. 10% 혼합 가정에서 독립 반전을 가정할 때보다 오류가 이어지는 경우를 고려한 직접 계산의 Brier가 .000220 줄었다. 한 구간만 오류일 수 있다고 가정한 대조가 더 낮은 평균 오차를 냈다. 같은 목표를 반복 채점했고 내부 모델의 이득은 별도 검증 대상이다.
+
+[오류 과정을 미리 안다면](../research/results/rtm-autoresearch-1906-delivery-oracle.json) 해당 과정의 직접 필터로 얻는 혼합 대비 이득은 .000294였다. 모든 오류 위치를 알고 원본을 사용할 경우 .001437이었다. 실제로 얻을 수 있는 정보량을 확인하는 데는 개별 기록을 다시 조회하는 시험이 필요하다.
+
+[네 번째 확인 시점에 원본 한 건만 재검증한 모의 시험](../research/results/rtm-autoresearch-1908-review.json)에서 가장 의심스러운 기록은 19.63%가 실제로 뒤집혀 있었다. 현재 예측에 영향이 큰 기록은 10.62%만 뒤집혀 있었지만 이를 확인할 때 이후를 포함한 오차가 .000184 작았다. 최신 기록을 확인하는 방식과는 우열이 불확실했다. 이 결과는 직접 계산의 개발 시험이다.
+
+[조회 위치 선택의 한계](../research/results/rtm-autoresearch-1909-review-bound.json)는 같은 네 번째 확인 시점에 한 번 고르되 미래 정답까지 알 때, 예측 영향 기준 대비 .000778이었다. 이는 실제 모형이 관측만으로 달성한 성능을 뜻하지 않는다.
+
+[Qwen 내부에서 원본을 확인할 기록을 고른 결과](../research/results/rtm-autoresearch-1913-policy.json), 네 번째 확인부터 10,167건의 오차는 내부 .149963, 학습한 직접 곱 .149923, 확인 결과의 즉시 영향을 계산한 방식 .149921이었다. 다음 요청부터 관찰된 작은 개선은 확인 시점의 손해를 상쇄하지 못했다. `python research/evaluations/rtm_carry_delivery_policy.py "$MODEL"`로 다시 훈련한다.
+
+[첫 시점만 조건부 기대 손실로 바꾼 실험](../research/results/rtm-autoresearch-1916-expected.json)에서는 앞선 내부 모델보다 바로 그 시점의 오차는 줄었고 이후에는 늘었다. 전체 20개 방식 가운데 즉시 영향이 가장 낮은 평균 오차를 보였다. [기존 후보만 섞는 상한](../research/results/rtm-autoresearch-1914-policy-bound.json)과 별도로 평가했다. 재훈련은 `python research/evaluations/rtm_carry_delivery_expected.py "$MODEL"`로 실행한다.
+
+## 원본을 한 번만 확인한다면
+
+[독립 시험](../research/results/rtm-autoresearch-1929-transfer.json)에서는 로컬 HTTP·MCP 도구에서 256개 새 이력의 요청 16,384건을 받았다. 네 번째 확인 시점부터 남은 6,576건이 주 평가 대상이었다. 각 이력에서 전달 오류의 가능한 256가지 조합을 먼저 확률로 합쳤다. 실제 고객의 오류 빈도를 추정한 결과는 아니다.
+
+| 네 번째에 확인한 기록 | 기존 시기의 실제 오류 비율 | 변경 시기의 실제 오류 비율 |
+|---|---:|---:|
+| 틀렸을 확률이 가장 큰 기록 | 19.30% | 20.45% |
+| 현재 예측에 미치는 영향이 가장 큰 기록 | 10.77% | 10.92% |
+
+두 번째 방식은 오류를 더 적게 찾았지만 확인 직후의 확률 예측 오차를 각각 .005896과 .003622만큼 줄였다. 두 시기 모두 이득의 95% 구간 하한이 양수였다. 그 다음 요청부터의 이득은 불확실했다. Qwen 내부에서 대상을 고른 주 후보는 같은 훈련 목적의 직접 곱보다 평균 오차가 각각 .000164와 .000125 컸다. [사전 등록과 판정](experience-trust-followup.md#r1929-독립-시험에서-확인할-기록의-선택-효과는-재현됐고-내부-후보는-탈락했다)에 구간과 원본을 정리했다.
+
+[시점을 바꾼 실험](../research/results/rtm-autoresearch-1931-stopping.json)은 기존 개발 384개 이력의 전체 24,576건으로 돌아갔다. 즉시 영향이 .01 이상이면 확인하고 기회가 없으면 마지막에 확인했다. 고정된 여덟 시점 각각보다 오차가 작았지만 현재 들어온 응답만 고려한 규칙과는 우열이 불확실했다. [정답을 아는 낙관적 상한](../research/results/rtm-autoresearch-1932-stopping-bound.json)에서도 이 시점을 고정하고 확인 대상만 바꾸면 개선 폭이 .000322였다. 채택 기준 .0005에 미달하므로 시점 선택 자체를 학습한다.
+
+[Qwen 내부에서 재확인 시점을 학습](../research/results/rtm-autoresearch-1935-stopping-policy.json)하자 기존 규칙과 비교해 13.45%의 경로에서 시점이 바뀌었다. 네 번째 고정보다 오차가 .000329 작았지만 내부 보정을 끄고 직접 규칙만 쓸 때보다 평균 오차가 .000011 컸다. 후자의 차이는 불확실했다. [한 개의 공통 기준값을 최적화](../research/results/rtm-autoresearch-1937-threshold.json)해도 개발 정답을 아는 경우의 이득 상한이 .000029였다. 재학습은 `python research/evaluations/rtm_carry_delivery_stopping_policy.py "$MODEL"`로 실행한다.
+
+[지금 확인할 때와 기다릴 때의 차이를 직접 학습](../research/results/rtm-autoresearch-1941-advantage.json)하자 이전 내부 정책보다 오차가 .000012 줄었지만 불확실했다. 같은 목적의 소형 직접 신경망이 새 내부 정책보다 .000025 낮은 평균 오차를 보였다. [조정 크기별 상한](../research/results/rtm-autoresearch-1938-stopping-range.json)은 이전 정책을 그대로 켜거나 끌 때의 개선 여지가 .000109에 그쳤음을 보여 준다.
+
+## 재확인 시점의 독립 시험
+
+[새 요청 16,384건의 시험](../research/results/rtm-autoresearch-1953-timing-transfer.json)에서 주 후보와 직접 규칙에 동일한 한 번의 원본 조회를 허용했다. 평균 Brier는 작을수록 좋다.
+
+| 방법 | 기존 시기 | 변경 시기 |
+|---|---:|---:|
+| 재확인 생략 | .173421 | .173509 |
+| 네 번째 고정 | .173106 | .173300 |
+| 직접 규칙 및 내부 제거 | .172914 | .172983 |
+| Qwen 내부에서 시점 조정 | .172907 | .172978 |
+
+내부 후보는 재확인을 생략할 때보다 오차를 줄였지만, 내부 보정을 끈 방식과의 차이는 두 시기 모두 불확실했다. 직접 규칙을 네 번째 고정과 비교하면 두 시기 모두 평균이 나아졌으나 95% 구간 하한이 양수인 경우는 변경 시기 하나였다. [사전 공개와 두 가설의 판정](experience-trust-followup.md#r1953-재확인-시점의-독립-시험-결과)에 전체 대조를 기록했다.
+
+[개발 자료의 판독 방향 분석](../research/results/rtm-autoresearch-1955-advantage-direction.json)에서 내부 후보는 선택을 바꿀 수 있는 범위에서 99.64%의 가중 비율로 기다리는 방향의 신호를 냈다. [평균을 뺀 후속 개발 실험](../research/results/rtm-autoresearch-1958-centered.json)에서도 앞당기는 비율이 4.21%에 그쳤고 내부 제거 대비 우위를 얻지 못했다. 이 비율은 각 시점에서 나온 신호의 부호이며 실제로 기다린 경로의 비율과 다르다.
+
+## 관측 이력이 바뀐 세 모델에서의 검증
+
+[과거에 학습한 내부 가중치를 그대로 옮긴 실험](../research/results/rtm-autoresearch-1639-transfer.json)에서 OLMo 1B·Qwen 2B·Gemma E2B 모두 내부 원인 보정을 끈 쪽이 더 정확했다. 각각 24,576건의 **동일한** 개발 요청을 사용했다. 모델별 일반 입력 612건에서 최대 로짓 차이가 0이었으나 일반 능력 전체에 대한 보장은 아니다.
+
+[최근 확인을 그대로 쓰거나 약화하는 범위로 제한](../research/results/rtm-autoresearch-1871-projection.json)하자 고장 복귀 구간에서 이득이 보였다. 이 구간 1,280건 중 고장 중에 마지막 확인을 한 요청 461건에 순이득의 [94% 이상](../research/results/rtm-autoresearch-1969-recovery-origin.json)이 집중됐다. 선형과 쌍선형 계산에도 같은 현상이 있었다. 실제 고장 상태를 숨기고 [관측으로 종료 확률을 추정](../research/results/rtm-autoresearch-1971-recovery.json)하면 두 그룹의 평균은 49.48%와 2.53%로 갈렸다. 후속 15,746건에서 내부 후보 세 개 모두 유지 대비 이득의 95% 구간이 0을 포함했다. 이 두 예측 사이에서 정답을 보고 최적으로 골라도 모든 모델과 집합에서 이득 상한이 .000103 미만이었다.
+
+## 재확인 시점 학습의 후속 개발 실험
+
+[확인을 미룬 손익을 분리](../research/results/rtm-autoresearch-1959-attribution.json)하자 이득과 손해가 대부분 상쇄됐다. [이번 응답만 뒤집어 비교](../research/results/rtm-autoresearch-1961-paired.json)하면 앞당기는 신호가 48.12%로 늘었지만 평균 오차는 커졌다. [기존 방향을 유지한 상한](../research/results/rtm-autoresearch-1962-paired-bound.json)이 첫 집합에서 목표에 미달했다. [두 응답을 함께 학습](../research/results/rtm-autoresearch-1964-contrast.json)하자 기존 규칙과 시점이 달라진 비율이 0.026%로 줄었다.
+
+[확인의 효과가 지속되는 기간까지 기대 손실에 반영](../research/results/rtm-autoresearch-1967-duration.json)한 Qwen은 기존 규칙 대비 평균 Brier를 .00002310 줄였다. 세 집합 중 둘째에서는 손해였다. 같은 목표로 학습한 직접 내적이 평균 .00001373 더 낮았고 차이는 불확실했다. [공통 배율만 조절](../research/results/rtm-autoresearch-1968-scale-sweep.json)해서는 개발 정답을 보고 골라도 채택할 수 없다. 이 결과와 앞선 독립 시험은 자료가 다르다.
+
+재학습하려면 Qwen3.5-0.8B-Base의 로컬 경로를 `MODEL`에 넣고 아래 재현 환경에서 `python research/evaluations/rtm_carry_delivery_contrast_policy.py "$MODEL"`과 `python research/evaluations/rtm_carry_delivery_duration_policy.py "$MODEL"`을 사용한다. 저장한 예측의 검산에는 모델이 필요하지 않다.
+
+## 연속 오류와 독립 오류의 차이
+
+같은 기계가 연속으로 잘못된 값을 보냈다면 인접한 기록도 다시 볼 이유가 생긴다. 서로 독립적인 입력 실수라면 이 추론의 근거가 약하다. [새 이력 256개와 로컬 도구 요청 16,384건](../research/results/rtm-autoresearch-1988-revision-transfer.json)에서 오류율을 20%로 맞추고 오류가 이어지는 정도만 바꿨다. 전달 오류는 모의했고, 같은 기록을 같은 시점에 한 번 확인했다.
+
+| 관련 기록까지 재평가한 Brier 이득 | 기존 시기 | 변경 시기 |
+|---|---:|---:|
+| 지속 오류 | +.00023064 | +.00004579 |
+| 독립 오류 | −.00000346 | −.00004901 |
+| 두 이득의 차이와 95% 구간 | +.00023411 [+.00015590, +.00031661] | +.00009480 [+.00002960, +.00016167] |
+
+두 조건의 차이가 재현됐다. 독립 오류에서 개별 손해의 구간은 모두 0을 포함했다. [개발 이력에서 확인한 차이](../research/results/rtm-autoresearch-1986-propagation.json)와 방향이 같다. [전달 과정과 위치별 영향](../research/results/rtm-autoresearch-1990-channel-effects.json)을 나눠 보니 독립 오류에서 인접한 기록까지 연관 지은 단계의 손해가 컸다. [관측으로 두 과정을 구분한 개발 실험](../research/results/rtm-autoresearch-1992-persistence-gate.json)에서 오류 유형의 추정은 나아졌지만, 그 확률이 절반을 넘을 때만 공동 갱신하면 항상 공동 갱신할 때보다 최종 예측 오차가 늘었다.
+
+[두 갱신 방식 사이에서 정답을 보고 고르는 경우](../research/results/rtm-autoresearch-1993-persistence-bound.json)도 여섯 개발 조건에서 최대 이득이 .000313 미만이었다. 이 두 예측만 섞는 방법은 .0005 기준에 도달할 수 없다.
+
+[같은 새 이력에서 52개 방식을 비교](../research/results/rtm-autoresearch-1983-duration-transfer.json)했다. Qwen 내부가 재확인 시점을 고르면 같은 학습 목표의 직접 계산보다 평균 오차가 .00002159, .00001459 컸다. 두 차이의 95% 구간 모두 0을 포함했다. [학습 목표 변경 효과](../research/results/rtm-autoresearch-1984-objective-difference.json)에서도 내부 판독이 더 나아졌다는 근거는 없었다. 이 후보는 채택하지 않았다.
+
+예측을 직접 다시 생성하려면 R1981은 `python research/evaluations/rtm_carry_delivery_duration_features.py a2c51f1f7c241fc5a6ef8534d10ba4592c2e226730327dd8296aec9cac191629`, R1982는 `python research/evaluations/rtm_carry_delivery_duration_frozen.py "$MODEL" 283aa537c5e763b3f2f671f4ffe629bf3c2d3bdcf6daccd8dd544a84f03a2da5`을 사용한다. 아래 검산은 저장한 예측을 읽어 채점한다.
+
+## 한 기록만 제외하면 얼마나 나아질까
+
+[개발 기록 384개에서 정답을 보고 제외할 위치를 고르는 진단](../research/results/rtm-autoresearch-1995-withdrawal-bound.json)에서는 평균 Brier를 최대 .001611 줄일 수 있었다. 하지만 [실제로 잘못 전달된 위치만 제외](../research/results/rtm-autoresearch-1999-withdrawal-status.json)하면 정답까지 알아도 원래 혼합의 세 집합 모두 .0005에 미달했다. 위 첫 상한에는 올바르게 전달된 기록을 버려 우연히 정답을 맞히는 경우도 있다.
+
+[Qwen이 원본을 한 번 재확인한 뒤 다른 기록을 잠시 제외하도록 학습](../research/results/rtm-autoresearch-1998-withdrawal-trial.json)했다. 집합별 128개 이력에서 원본과 여덟 개 모의 오류 경로를 사용했다. 같은 요청에서 나온 여러 경로는 이력 안에서 먼저 평균했다. 내부 판독은 직접 내적보다 오차가 작았지만, 유지 대비 전체 Brier 이득은 −.00000204 [−.00000592, +.00000128]이었다. [한 문턱 최적화](../research/results/rtm-autoresearch-2000-withdrawal-range.json)만으로는 기준에 도달하지 못했다.
+
+[실제 오류 위치 하나를 원본으로 복원하는 진단](../research/results/rtm-autoresearch-2001-repair.json)에서 정답을 보고 고른 경우 세 집합 모두 .0005를 넘었다. 원본을 모두 수용할 때의 예측에 가장 가깝게 고르면 세 집합 모두 미달했다. 실제 판단에서는 원본이 숨겨져 있으므로 두 수치 모두 추가 정보가 있는 진단으로만 해석한다.
+
+R1997을 재학습하려면 아래 환경에서 `python research/evaluations/rtm_carry_delivery_withdrawal_policy.py "$MODEL"`을 실행한다. R1996 입력은 먼저 생성하거나 저장된 파일을 사용한다.
+
+## 기록 제외와 반대 가설을 학습한 결과
+
+[Qwen의 내부 판독과 대조군을 합친 24개 방식](../research/results/rtm-autoresearch-2004-replay-trial.json)에서 기존 기록을 잠시 제외하거나 반대 내용이 맞는다고 가정했다. 훈련 목표는 실제 훈련 정답 또는 모든 원본이 온전할 때 계산한 확률이었다. 개발 중에는 원본 한 개만 재확인했다.
+
+주 후보인 반대 가설·원본 확률 학습은 기록을 유지할 때보다 평균 Brier가 .00000094 낮았다. 95% 구간은 −.00000154부터 +.00000338까지였다. 세 집합 모두 이득이 .0005에 미달했고 고장 구간에서 오차가 늘었다. [학습 목표를 바꾼 효과](../research/results/rtm-autoresearch-2005-replay-difference.json)가 내부에서 더 컸다는 근거는 직접 내적과 비교할 때만 보였고 직접 신경망과 비교하면 불확실했다. [직접 회귀](../research/results/rtm-autoresearch-2007-replay-ridge-comparison.json)는 항상 유지를 골랐다.
+
+재학습에는 R1997 가중치와 R2002 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_replay_policy.py "$MODEL"`을 쓴다. 파일이 이미 있으면 검증 후 해당 훈련을 건너뛴다.
+
+## 오류를 잘 찾으면 정정도 잘할까
+
+[개발 이력 384개에서 각 기록의 오류 확률을 갱신](../research/results/rtm-autoresearch-2009-endpoint-score.json)했다. 원본 하나를 재확인하고 이후 관측까지 반영하자 오류 확률의 Brier가 .08519에서 .06685로 개선됐다. 오류 확률이 절반을 넘는 기록 중 가장 의심스러운 것을 골랐을 때 실제로 틀린 비율은 처음 받았을 때의 추정을 쓰면 58.8%, 갱신한 추정을 쓰면 76.4%였다. 두 방식이 선택한 기록은 서로 다르다.
+
+그렇다면 이 기록을 곧바로 고쳐도 될까? [같은 선택을 고정한 비교](../research/results/rtm-autoresearch-2011-conditioning-effects.json)에서는 오류 가능성을 이미 반영한 예측을 유지하는 편이 나았다. 아래는 전달 오류를 모의한 원래 혼합 조건의 결과다. 음수는 전체 도구 예측의 오차가 커졌다는 뜻이다.
+
+| 선택한 기록을 다루는 방식 | 유지 대비 Brier 이득 | 95% 구간 |
+|---|---:|---:|
+| 수신값이 틀렸다고 확정해 관련 기록의 신뢰도도 변경 | −.00004947 | [−.00008049, −.00002262] |
+| 반대 값을 입력해 같은 계산 반복 | −.00006734 | [−.00009960, −.00003674] |
+
+여기서 실제 도구의 정답과 전달 중 오류가 생겼는지는 서로 다른 질문이다. 후속 실험에서는 오류 여부가 불확실하고 두 가설의 도구 예측이 크게 갈리는 기록을 우선한다. 이 직접 계산 결과로 내부 어댑터의 우위를 판단할 수 없다.
+
+## 오류 확률을 조금씩 바꾸면 어떤가
+
+Qwen3.5-0.8B-Base 내부에서 경험과 관계를 함께 읽고 한 기록의 오류 확률을 조정했다. [세 개발 집합의 채점](../research/results/rtm-autoresearch-2015-reliability-trial.json)에서 같은 연산을 하며 관계 쓰기만 끈 경우의 평균 오차는 .17104493, 켠 경우 .17104489, 직접 신경망 .17104379였다. 두 비교 모두 95% 구간이 0을 포함한다. [조정 방향을 고정한 상한](../research/results/rtm-autoresearch-2016-reliability-range.json)은 로그 오즈 ±1 이내에서 세 집합 모두 채택 기준 .0005 미만이었다. 이 신호의 크기만 키워서는 부족하다.
+
+R2012 입력을 준비한 뒤 `python research/evaluations/rtm_carry_delivery_reliability_policy.py "$MODEL"`로 훈련과 예측을 재현한다.
+
+## 정확한 기록과 유용한 기록은 같은가
+
+[훈련 때만 전달 오류의 실제 위치를 알려 준 결과](../research/results/rtm-autoresearch-2018-reliability-teacher-trial.json), 선택한 기록의 오류 확률을 추정할 때와 최종 도구 결과를 예측할 때 모두 평균 오차가 미세하게 커졌다. 두 차이의 95% 구간 모두 0을 포함했다. 전달 오류와 도구의 최종 정답은 다르다. 예를 들어, 고장 난 검사 장치에서 온 응답은 정확하게 전달돼도 틀릴 수 있다.
+
+[정답을 미리 활용한 진단](../research/results/rtm-autoresearch-2019-reliability-consistency.json)에서 한 기록의 로그 오즈를 ±1 범위로 바꿀 때 실제 전달 오류를 바로잡는 방향만 허용하면 세 집합 중 두 집합에서 .0005를 달성할 수 없었다. 최종 도구 정답에 유리한 방향을 선택하면 기록마다 한 번 정한 보정량을 계속 유지해도 세 집합 모두 .0005를 넘는 조합이 있었다. 이 계산은 실제 모델이 그 선택을 할 수 있는지 알려 주지 않는다.
+
+학습과 예측은 `python research/evaluations/rtm_carry_delivery_reliability_teacher.py "$MODEL"`로 재현한다.
+
+## 같은 기록을 다시 쓸 때 처음 내린 판단도 유지해야 할까
+
+[두 정책을 따로 학습한 개발 실험](../research/results/rtm-autoresearch-2022-reliability-retention.json)에서는 세 집합 모두 다시 판단한 쪽의 평균 오차가 작았다. 전체 차이는 0.00000022였고 95% 구간에는 0이 포함됐다. [가중치를 같게 두고 최초 판단만 다시 사용](../research/results/rtm-autoresearch-2023-reliability-reuse.json)해도 추가 확인 이후에는 평균 오차가 조금 커졌지만 역시 불확실했다.
+
+[정답을 보고 두 정책, 최초 판단 재사용과 보정 생략 중 고르는 경우](../research/results/rtm-autoresearch-2024-reliability-router.json)에도 개선 폭은 집합별로 최대 약 0.0000021이었다. 현재 예측을 조합하는 것만으로는 0.0005에 도달할 수 없다. 신뢰도 조정의 방향과 크기를 바꾼 방법은 이 한계에 포함되지 않는다.
+
+두 후보의 학습과 예측은 `python research/evaluations/rtm_carry_delivery_reliability_retention.py "$MODEL"`로 재현한다.
+
+## 기록의 진위와 별개로 도구 오차를 직접 줄이면
+
+[잔차를 직접 학습한 실험](../research/results/rtm-autoresearch-2027-reliability-residual-trial.json)에서는 현재 예측이 얼마나 빗나갈지 배운 뒤 해당 기록이 맞는 경우와 틀린 경우의 두 예측 사이로 보정 결과를 제한했다. 같은 개발 이력 384개에서 측정했다. 아래 오차는 낮을수록 좋다.
+
+| 방식 | 도구 Brier |
+|---|---:|
+| Qwen 내부에서 두 쓰기의 상호작용을 판독 | .17102698 |
+| 관계 쓰기 제거 | .17104493 |
+| 직접 내적 | .17108129 |
+| 직접 신경망 | .17115564 |
+| 계열별 교차 검증을 한 직접 회귀 | .17103471 |
+| 출력 위치를 회전한 내부 대조 | .17102646 |
+
+내부 방식이 직접 내적과 직접 신경망을 앞섰다. 관계 쓰기 제거와 직접 회귀에 비해 평균 오차가 작았으나 두 차이 모두 95% 구간에 0이 포함됐다. 세 집합 중 둘째에서는 관계 쓰기를 끄는 편이 나았다. 현재까지 내부 계산의 고유한 이득을 확인하지 못했다.
+
+[여러 판단이 같은 방향일 때만 조정](../research/results/rtm-autoresearch-2028-reliability-coverage.json)하거나 [올리고 내리는 확률 폭을 같게 맞춘 경우](../research/results/rtm-autoresearch-2029-reliability-symmetric.json)도 조사했다. 두 경우 모두 둘째 집합에서 보정한 쪽의 오차가 컸다. 이 두 진단에서는 앞 절의 최초 판단과 재판단을 사용했다.
+
+회귀는 `python research/evaluations/rtm_carry_delivery_reliability_regression.py`, 내부 잔차 학습은 `python research/evaluations/rtm_carry_delivery_reliability_residual.py "$MODEL"`로 재현한다.
+
+## 추론에서 Qwen 내부 판독이 꼭 필요했을까
+
+[내부 판독을 두 가지 직접 계산으로 교체](../research/results/rtm-autoresearch-2031-reliability-collapse-trial.json)했다. 원점에서의 혼합 미분을 그대로 쓰면 도구 오차가 .00008100 증가했다. 훈련 입력에서 Qwen의 판독을 모사한 64계수 계산식은 내부 판독과 도구 Brier 차이가 .00000112였다. 차이의 95% 구간은 −.00000208부터 +.00000428까지였고 세 개발 집합 모두 미리 정한 동등 범위 ±.00005 안에 들었다.
+
+이 후보에서는 Qwen의 훈련 판독을 이용해 추론 시 내부 판독을 대체할 수 있었다. 모사 회귀를 학습할 때는 여전히 Qwen을 사용했다. 다른 환경에서의 재현이나 이 방법으로 전체 어댑터를 대체할 수 있는지는 확인하지 않았다. `python research/evaluations/rtm_carry_delivery_reliability_collapse.py "$MODEL"`로 두 계산식과 예측을 만든다.
+
+## 최초 판단 이후 달라진 증거를 기억하면 도움이 될까
+
+오류 확률과 두 조건부 예측의 차이가 최초 선택 이후 얼마나 바뀌었는지를 기존 크기의 입력에 담았다. [같은 가중치에서 이 두 값만 지운 비교](../research/results/rtm-autoresearch-2034-reliability-drift-trial.json)에서 세 개발 집합 모두 두 값을 지운 쪽의 오차가 더 작았다. 추가 도구 확인을 받은 뒤에는 두 값을 쓴 쪽이 요청당 .00001300만큼 오차가 컸다. 이 차이의 95% 구간은 +.00000181부터 +.00002555까지였다. 현재 인코딩을 기각했다. 이 결과는 증거의 변화를 활용하는 모든 방법에 적용되지는 않는다.
+
+내부 후보와 변화량 제거는 `python research/evaluations/rtm_carry_delivery_reliability_drift.py "$MODEL"`로 재현한다.
+
+## 내부 판독의 직접 모사와 독립 시험
+
+도구 정답을 받기 전에 [예측과 채점 기준](../research/results/rtm-autoresearch-2046-commitment.json)을 고정했다. [새 요청 16,384건의 결과](../research/results/rtm-autoresearch-2048-surrogate-transfer.json)에서 계수 64개로 Qwen의 훈련 판독을 모사한 식과 원래 판독의 Brier 차이는 통상 시기 +.00000278, 변화 시점을 옮기면 −.00000486이었다. 양수면 내부 판독이 우세하다. 두 95% 구간 모두 ±.00005 안에 들었다. 평균 절대 예측 차이는 내부 보정 크기의 9.20%, 9.43%였다. 두 연속 응답을 손상시킨 추가 시험에서는 통상 시기에 이 비율이 10.014%여서 10% 미만 기준에 미달했다. [시기별 수치와 변화량 후보의 실패](experience-trust-followup.md#r20472048-새-요청에서-내부-판독과-직접-모사-비교)
+
+기존 관측에서 판독을 새로 계산하려면 같은 0.8B 모델로 `python research/evaluations/rtm_carry_delivery_surrogate_frozen.py "$MODEL" 2968955482ce4e8e9cbffb4c41c567ae6a3a3781ee06c97258b8b6b8200dd39f`를 사용한다. 아래 재채점은 저장된 예측과 서명된 응답을 읽는다. 최초 수집에만 사용한 `--acquire`는 재채점에 필요하지 않다.
+
+## 백본 크기를 키우면 같은 기억을 더 잘 읽을까
+
+Qwen3.5-0.8B에서 학습한 경험과 관계의 쓰기 행렬을 Qwen3.5-2B에 옮겼다. [이력 384개를 다시 평가](../research/results/rtm-autoresearch-2051-size-transfer.json)했을 때 전체 도구 Brier는 0.8B .171027, 2B .171015, 관계 쓰기 제거 .171045였다. 2B가 앞선 평균 차이는 작았고 세 집합에서 0.8B와의 차이 구간은 모두 0을 포함했다. 2B의 64계수 모사는 전체 오차가 가까워도 개별 예측 차이가 보정 크기의 약 17%여서 10% 기준에 미달했다.
+
+[두 크기의 현재 예측과 보정 생략을 섞는 상한](../research/results/rtm-autoresearch-2053-size-bound.json)은 정답을 미리 알고 요청별로 최선의 비중을 정해도 세 집합 각각 .000434, .000375, .000401이었다. 같은 비중을 적용해 [내부 판독만 모사식으로 바꾸는 비교](../research/results/rtm-autoresearch-2052-size-bound.json)에서도 내부 판독의 최대 이득은 .000180 미만이었다. 두 상한은 현재 가중치와 입력에만 해당한다.
+
+[잔차의 방향과 크기를 바꾼 교차 검증](../research/results/rtm-autoresearch-2056-size-crossfit.json)도 채택 기준에 도달하지 못했다. 2B에서는 모사식이 설명하지 못하는 신호를 남겨 두면 세 집합 모두 최초 선택에서 오차가 줄고, 추가 확인을 받은 뒤에는 오차가 늘었다. 두 상황 모두 구간에 0이 포함됐다. [계산 방법과 재현 환경](experience-trust-followup.md#r2051-채점기-대조-검사)
+
+## 새 확인이 도착하면 이전 판단을 중단해야 할까
+
+두 크기의 Qwen에서 직접 모사식으로 설명하기 어려운 내부 신호만 따로 떼었다. 한 기록을 처음 사용한 뒤 도구에서 확인을 더 받으면 그 기록의 내부 신호 사용을 멈췄다. [이전에 0.8B로 조사한 256개 이력의 재분석](../research/results/rtm-autoresearch-2059-expire-trial.json)에서 2B는 내부 신호를 계속 쓰는 경우보다 통상 시기에 오차가 .00000335 늘고, 변화 시점을 옮기면 .00000118 줄었다. 두 구간 모두 0을 포함했다. 새 확인이 왔다는 사실 하나로 중단 시점을 정하기 어려웠다.
+
+[같은 기록을 고른 채 마지막 확인의 전달값만 바꾼 1,547쌍](../research/results/rtm-autoresearch-2061-twins-trial.json)을 비교했다. 정상 전달에서 내부 신호가 더 유리하리라는 예상은 빗나갔다. 2B의 통상 시기에는 반전된 경우에 내부 신호가 주는 상대적 이득이 더 컸고 이동 시기에는 차이가 불확실했다. [두 시기의 차이를 나눠 본 진단](../research/results/rtm-autoresearch-2062-twins-decomposition.json)에서는 두 예측의 중점보다 보정량이 달라진 항의 기여가 컸다. 이미 결과를 본 자료에서 나온 가설이므로 실제로 전달 오류가 발생하면 이득이라는 뜻으로 해석할 수 없다.
+
+2B 판독 재생성에는 2B 체크포인트 디렉터리와 새 출력 파일을 지정해 `python research/evaluations/rtm_carry_transfer_read.py "$QWEN_2B" "$work/read.npz"`를 쓴다.
+
+## 두 크기에서 추가 확인 뒤 보정을 끄는 독립 시험
+
+[정답 실행 전 예측](../research/results/rtm-autoresearch-2076-commitment.json) · [채점 및 원본](experience-trust-followup.md#r2077-새-도구-요청에서-만료와-마지막-반전-가설의-독립-시험-결과) · [기존 판독의 추가 비교](../research/results/rtm-autoresearch-2082-original-readouts.json).
+
+개발 자료에서 마지막 전달 하나를 바꾸면 2B의 내부 보정이 유리한 정도가 두 시기에서 다르게 나타났다. 서로 다른 새 요청 16,384개를 사용해 재시험하자 두 시기 차이의 95% 구간에 0이 포함됐다. 추가 확인이 오면 내부 보정 일부를 중지하는 방식도 두 크기 모두 채택 기준을 넘지 못했다. 2B의 기존 판독은 관계 쓰기를 껐을 때보다 Brier가 약 0.000009, 0.000002 낮았지만 두 차이는 불확실하다. 로컬 HTTP·MCP 실행과 모의 전달 오류를 사용했다.
+
+[긴 확인 이력에서 직접 계산의 검산](experience-trust-followup.md#r20782079-전달-횟수와-무관한-신뢰도-상태의-검증)에서는 여덟 번의 전달을 전부 전개한 경우와 같은 답을 얻었다. [작은 상태 실험](experience-trust-followup.md#r20802081-회복할-때-기존-규칙을-복원하는-작은-기억의-한계)에서 예전 규칙을 유지하면 초기화보다 원래 계산에 가까웠으나 32회와 64회 확인에서는 일부 예측이 크게 달라졌다.
+
+아래 재현은 보관된 판독과 서명된 정답을 사용한다. 별도로 모델 판독을 재생성하려면 연구 환경에서 다음 명령으로 원래 체크포인트를 지정한다. 2B 출력은 새 파일을 지정한다. 장비와 라이브러리에 따라 부동소수점 차이가 있을 수 있다.
+
+```sh
+python research/evaluations/rtm_carry_transfer_prospective.py 29c12d135848a211a9767d44b026583d55c23a41da99ca798d91ee63d8f7c920 --checkpoint "$QWEN_08"
+python research/evaluations/rtm_carry_transfer_prospective_large.py "$QWEN_2B" "$work/large.npz" 29c12d135848a211a9767d44b026583d55c23a41da99ca798d91ee63d8f7c920
+```
+
+## 예전 규칙으로 돌아왔다는 판단을 누적하면
+
+[복원과 초기화](experience-trust-followup.md#r20852086-실제-도구-예측에서-복원과-초기화의-차이) · [두 쓰기를 학습한 0.8B](experience-trust-followup.md#r2091-내부-복귀-판단-누적의-개발-결과) · [확인 순번만 쓴 대조](experience-trust-followup.md#r2097-순번별-평균-대조가-내부-누적을-앞선-개발-결과) · [모델 크기와 배율 비교](../research/results/rtm-autoresearch-2094-scale.json).
+
+과거 규칙을 기록해 둔 뒤 회복했다는 가설에 다시 연결할지, 회복하면 공통 사전분포로 초기화할지 비교했다. 같은 384개 이력과 8회 확인으로 계산했다. 어느 쪽에도 실제 회복 시점을 알려 주지 않았다. 원래 규칙을 기억한 직접 계산이 초기화보다 전체 오차가 작았다. 규칙이 아직 바뀐 상태에서 원래 규칙으로 일찍 돌아가면 손해였다.
+
+다음으로 Qwen 내부에서 각 확인의 경험과 관계 상태를 결합해 이미 복귀한 가설의 비중을 조정했다. 실제로 복귀한 구간 3,027건에서 0.8B의 모든 확인 점수를 누적하면 관계 제거보다 Brier가 .00006579 낮았다. 같은 기본 필터 위에 훈련 시 구한 여덟 순번의 평균 점수를 쓰자 약 .00009500 낮았다. 개별 상황을 읽은 보정이 더 유리하다는 가설을 지지하지 않는다. 개발 이력을 반복 사용한 분석이며, 여러 전달 경로가 같은 도구 응답을 공유한다.
+
+## 새 이력에서 확인 결과를 누적하면
+
+[독립 시험의 비교표와 원본](experience-trust-followup.md#r2115-새-이력에서-복귀-판단을-누적한-결과) · [예측 고정 목록](../research/results/rtm-autoresearch-2114-commitment.json) · [전체 채점 결과](../research/results/rtm-autoresearch-2115-online-trial.json).
+
+이전 네 계열에서 새로 만든 이력 256개를 사용했다. 이력당 64개 요청 중 8번 도구를 확인했다. 정답을 요청하기 전에 24가지 예측을 고정했다. 규칙이나 검사기가 원래 상태로 돌아온 구간의 2,011건이 주 비교 대상이었다. 두 시기에서 각각 32개 이력이 이 비교에 기여했다.
+
+0.8B에서 내부 보정이 관계 쓰기 제거보다 확실히 나은 경우는 변화 시기를 옮겼을 때였다. 훈련 순번 평균이 내부 보정보다 확실히 나은 경우는 기본 시기였다. 개발 자료의 순위는 두 조건에서 일관되게 재현되지 않았다. 마지막 확인만 쓸 때보다 누적이 나았지만 이동 시기에는 0.8B와 2B 모두 기본 MLP의 직접 계산에 뒤졌다. 이 비교는 복귀 구간에 한정된다.
+
+저장한 모델 판독을 쓰면 아래와 같이 오프라인에서 채점할 수 있다. 모델 판독 자체를 다시 생성하려면 별도 복제본에서 출력 경로가 비어 있는 상태로 `python research/evaluations/rtm_carry_online_read.py "$QWEN_08" 4c1f7b5e33c1b6acc8af18a17ce17488af9eddba9671b8a08962476043f59b26`을 실행한다. 2B는 체크포인트를 `"$QWEN_2B"`로 바꾸고 `--large-output "$work/new.npz"`를 추가한다. 시간 필드가 달라질 수 있어 예측 배열을 비교한다. 정답 수집은 반복하지 않는다.
+
+## 다음 확인까지 기다리는 동안
+
+[판단이 늦어질 때의 손실](experience-trust-followup.md#r21192121-다음-확인을-기다리는-동안의-손실)과 [실제 복귀 여부를 가린 실험](experience-trust-followup.md#r21222124-실제-복귀-여부를-가린-채-적용-범위를-넓힌-결과)을 비교했다. 개발 자료에서 마지막 확인 이후에 복귀한 가설까지 조정하면 기존 0.8B보다 다음 확인 전 오차가 줄었다. 같은 변경을 작은 신경망에 적용하면 복귀 구간에서 0.8B보다 정확했다. 이전 경험을 무조건 더 믿으면 규칙이 바뀌어 있는 동안 손해가 났다.
+
+## 매번 다시 판단해도 같은 답을 한다면
+
+[매 요청 판독](experience-trust-followup.md#r21272129-매-요청의-복귀-판단에서-얻은-이득과-손해) · [8회 제한](experience-trust-followup.md#r21302131-판독-횟수를-줄였을-때의-손실) · [검사기 고장과 규칙 변경의 구분](experience-trust-followup.md#r21322135-이전-규칙이-유효한-모든-경우에-적용한-결과) · [고정값 비교](experience-trust-followup.md#r21362138-거의-항상-복귀-가설을-높인-내부-판독).
+
+이미 사용한 개발 요청 24,576건에서 마지막 확인과 현재 증거를 함께 읽었다. 복귀한 3,027건에서 Qwen3.5-0.8B의 내부 보정이 같은 입력의 작은 신경망보다 Brier .00007138만큼 앞섰다. 그러나 같은 시점부터 무조건 복귀 가설의 비중을 최대한 높이는 방식보다는 .00000339 뒤졌다. 첫 확인 뒤 내부 보정의 87.97%가 상한의 95% 이상이었다. 기본 필터는 관측에 따라 비중을 조절한다. 그 위에 더한 내부 보정에서 신뢰도 조절의 고유 이득을 확인하지 못했다.
+
+아래 재생에서는 저장된 판독을 검증한다. Qwen을 다시 학습하려면 별도 복제본의 빈 R2127 출력 경로에서 `python research/evaluations/rtm_carry_online_current.py "$QWEN_08"`을 사용한다. 시간은 기기에 따라 달라진다.
+
+## 반대 응답까지 비교해 기억을 정정하면
+
+[두 방향의 학습 결과](experience-trust-followup.md#r21412142-양방향-보정과-거의-사라진-예측-효과) · [정정 후 복원](../research/results/rtm-autoresearch-2145-repair.json) · [분기 계산 검산](experience-trust-followup.md#r2146-분기-직전-상태를-보존한-입력-검산).
+
+실제 확인 결과와 그 반대 결과를 가정해 두 점수의 차이를 사용했다. 추가 도구 호출은 없었다. 복귀 가설의 비중을 내리는 비율은 0%에서 47.03%로 바뀌었지만 조정 폭이 작아 전체 오차는 관계 쓰기를 끌 때와 거의 같았다. 한 번 잘못 전달된 응답이 다음 확인 전에 정정된 경우, 원본 경로의 예측은 1e−9 이내로 복구됐다. 정정을 무시할 때보다는 나았으나 기본 필터에 더해 내부 점수까지 정정한 이득은 불확실했다. 모두 개발 이력에서의 결과다.
+
+저장된 예측으로 아래 채점을 재생할 수 있다. 별도 복제본에서 판독을 다시 생성할 경우 R2141과 R2144의 출력 경로를 비우고 R2139를 생성한 뒤 `python research/evaluations/rtm_carry_online_current_pair.py "$QWEN_08" 6f1088fd926a6a734d0873d66400e4080a6a10271db94e81719ec652c15fa44c`을 실행한다. R2143 생성 뒤 `python research/evaluations/rtm_carry_online_current_repair.py "$QWEN_08" 9dfbfac8127b6828074b68ec0ef492a5519f9c5617c17d1d7ab8ab52311973ba`을 실행한다. 원본 해시를 검증하는 채점에는 저장된 파일을 사용한다.
+
+## 원본을 확인한 뒤 주변 기록을 다시 평가하면
+
+[검증 시점 학습](experience-trust-followup.md#r2154-검증-시점을-정정의-효과로-학습한-결과)에서 Qwen3.5-0.8B의 관계 쓰기를 끄면 검증 여부나 시점이 달라지는 비율은 0.03%에서 7.68%로 늘었다. 내부 판단이 달라져도 직접 계산보다 오차가 작다는 근거는 부족했다.
+
+[원본을 한 번 확인하는 개발 평가](experience-trust-followup.md#r2157-원본-확인-결과를-신뢰-분포에-반영한-결과)는 384개 이력, 24,576개 요청에서 확인 대상을 고정했다. 틀린 기록만 교체할 때보다 확인 결과에 따라 주변 전달 기록의 신뢰도까지 다시 계산할 때 전체 Brier가 .171627에서 .171501로 약 0.074% 줄었다. 맞았다는 확인만으로도 개선되는지는 불확실했다. 같은 처리를 쓰면 오류 가능성 기준으로 시점을 고르는 규칙이 내부 선택보다 나았다. 이 결과는 직접 계산을 포함하므로 내부 어댑터 단독의 우위를 뜻하지 않는다.
+
+아래 재현 절차는 저장한 판독을 쓴다. 별도 복제본에서 Qwen을 다시 실행할 때는 해당 출력이 비어 있는 상태로 다음 명령을 각각 R2147 입력 생성 뒤, R2148 지연 예측 생성 뒤, R2151 훈련 입력 생성 뒤에 넣는다. 시간은 달라질 수 있다.
+
+```sh
+python research/evaluations/rtm_carry_online_current_review_read.py "$QWEN_08" 16f1cb7b7857ddcc4e68cd40624b2ace18b3ba6cf3d541fc023f625a95a903ad
+python research/evaluations/rtm_carry_online_current_review_verify.py "$QWEN_08" ca41e1ebee0cc4ed060e40172c99c5251c5497922d5450c458cf161bf8648891
+python research/evaluations/rtm_carry_online_current_utility_fit.py "$QWEN_08" de90a995e4333a88d0cb8742acad64bff71f77769aeb1f9f55d385afdc31b7fd
+```
+
+## 확인 이후의 이득을 다시 학습하면
+
+[개발 평가](experience-trust-followup.md#r2160-확인-보상을-바꾼-뒤의-선택-비교)에서 내부 선택은 원본 확인을 69.1% 요청한 반면, 전달 오류 확률을 기준으로 정한 규칙은 51.4% 요청했다. 두 방식 모두 확인을 생략할 때보다 평균 오차가 줄었다. 적게 확인한 규칙이 더 정확했다. 내부 선택을 채택하지 않았다.
+
+R2158 생성 후 판독을 별도로 재현하려면 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_conditional_fit.py "$QWEN_08" 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21`을 실행한다. 아래 채점은 저장한 판독을 사용한다.
+
+## 맞았다는 확인이 중요한 이유
+
+[개발 이력에서 차이가 생긴 시점](experience-trust-followup.md#r2161-단순-규칙이-앞선-이유의-분해)을 보면, 오류 확률 규칙이 이전 내부 선택에 앞선 오차 차이 중 98.6%가 의심했던 기록이 맞았음을 확인한 뒤에 발생했다. 서로 다른 시점에 확인한 정책의 비교라서 맞았다는 사실 자체의 효과는 별도로 검사해야 한다.
+
+[같은 오류 확률에서 출발한 후보](experience-trust-followup.md#r2163-오류-확률을-기준으로-바꾼-결과)는 이전 내부 선택과 관계 제거보다 비용 포함 오차가 작았다. 같은 기준에서 출발한 작은 신경망과는 차이가 불확실했다. 판독 재현은 별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_anchor_fit.py "$QWEN_08" 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21`으로 한다.
+
+## 확인 횟수를 맞춰도 내부 선택이 앞설까
+
+[같은 개발 이력에서 검증 요청률을 맞춘 비교](experience-trust-followup.md#r2181-요청률을-맞춘-단일-문턱과의-비교)에서 오류 확률의 문턱만 바꾼 대조의 평균 오차가 내부 선택보다 조금 작았다. 95% 구간은 0을 포함했다. 평균 확인 횟수를 맞추기 위해 관측 자료를 쓴 사후 비교다.
+
+## 원본이 맞았다는 확인만 따로 측정하면
+
+[독립 시험 결과와 불확실성](experience-trust-followup.md#r2178-독립-시험에서-맞았다는-확인의-가치) · [고정한 예측](../research/results/rtm-autoresearch-2177-commitment.json) · [채점 원본](../research/results/rtm-autoresearch-2178-trust.json).
+
+네 계열의 로컬 HTTP·MCP 도구에 새 요청 16,384건을 보냈다. 전달 오류만 모의했다. 이력당 8개 확인 기록 중 원본을 한 번까지 다시 요청하고 두 요청 뒤에 결과를 받았다. 의심한 기록이 실제로 틀리면 두 대조 모두 동일하게 정정했다. 원본이 맞았다는 확인까지 반영하자 오류 확률 규칙의 전체 Brier가 두 일정에서 각각 0.109%, 0.115% 줄었다. 시점을 고정한 이 비교에서는 두 개선의 95% 구간 모두 0보다 컸다.
+
+Qwen3.5-0.8B 내부 선택은 재확인을 생략할 때보다 비용 포함 오차가 작았지만, 동일한 검증을 허용한 직접 결합보다 두 일정 모두 평균 오차가 조금 컸다. 이 차이는 불확실했다. 규칙 복귀 후에는 미확인 대비 평균 오차도 커졌다. 내부 선택의 우위와 보호 조건은 충족하지 못했다.
+
+[별도 개발 자료의 판독 모사](experience-trust-followup.md#r2185-내부-판독을-훈련-평균으로-바꾼-결과)에서는 오류 확률에 순번별 훈련 평균만 더해도 내부 선택과 94.14% 일치했다. 순번과 확률을 함께 쓴 표는 일치율과 실용 동등성 기준에 미달했다.
+
+아래 명령은 보관한 도구 응답을 사용한다. 새로운 정답을 요청하지 않는다. 별도 복제본에서 Qwen 판독을 재현하려면 해당 출력 경로가 비어 있는 상태에서 R2173 생성 뒤 첫 명령을 실행한다. 둘째 명령은 별도 개발 이력에서 R2184 생성 전에 실행한다. 시간 파일과 연결된 원본 식별자는 보관한 결과에 맞춰져 있다.
+
+```sh
+python research/evaluations/rtm_carry_online_current_prospective_read.py "$QWEN_08" 3c59cf2445f70a5e42b8129cbfa215aaf47b188c7733dac777e1141930fc6b1c
+python research/evaluations/rtm_carry_online_current_distill.py "$QWEN_08" 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21
+```
+
+## 확인한 정보를 시간이 지나면 덜 믿어야 할까
+
+[개발 이력에서 원본 확인 효과를 8개 요청마다 절반으로 줄인 결과](experience-trust-followup.md#r21862188-확인-정보의-시간-약화-결과), 맞았다는 확인에만 적용하면 규칙 복귀 뒤 평균 손해가 줄었다. 복귀 이득은 불확실했고 전체 오차는 커졌다. 같은 시간 규칙을 내부 선택과 관계 제거에 각각 적용해도 전체 악화가 나타났다.
+
+## 확인 이후 새 관측이 들어오면
+
+[나중 관측이 과거 확인과 잘 맞지 않을 때 그 영향만 낮춘 실험](experience-trust-followup.md#r2191-일치-확인-이후의-가중치를-되돌릴-수-있게-한-결과)에서는 일치 확인을 시간에 따라 약화할 때보다 전체 오차가 작았다. 계속 유지할 때보다 규칙 복귀에서 확실히 낫다고 보기 어려웠고 전체 허용 한계도 통과하지 못했다. 확인을 약화하고 되돌리는 계산은 직접 계산으로 했다.
+
+## 확인 뒤에 모델이 스스로 영향력을 조절하면
+
+[오류 확률로 같은 시점을 고정한 개발 비교](experience-trust-followup.md#r2195-확인-효과를-학습한-내부-후보의-개발-결과)에서 Qwen3.5-0.8B의 내부 보정과 직접 결합, 작은 신경망은 모두 원본 일치 확인의 영향을 강화했다. 일부 입력에서 약화하는 행동은 나타나지 않았다. 훈련 128개 이력 중 판단을 바꿀 기회가 있었던 이력은 46개였다.
+
+별도 복제본의 빈 출력 경로에서 R2192 생성 후 `python research/evaluations/rtm_carry_online_current_postcheck_fit.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`으로 학습한다. 아래 채점은 보관된 가중치와 예측을 사용한다.
+
+## 확인의 강도를 한 값으로 정할 수 있을까
+
+[같은 가중치로 2B에서 다시 판독](experience-trust-followup.md#r2197-같은-내부-가중치의-크기-전이-결과)하면 모든 입력에서 일치 확인의 효과가 약해졌다. 0.8B에서 관찰한 강화와 반대 방향이었다. 두 크기 모두 같은 모델에서 관계 쓰기를 제거한 대조를 확실하게 넘지 못했다.
+
+[단일 계수의 범위를 전부 검사](experience-trust-followup.md#r22002201-단일-계수로-두-구간을-모두-개선할-수-있는가)하자 기존 확인 효과를 그대로 유지할 때보다 전체 평균과 규칙 복귀 평균을 동시에 개선할 값이 없었다. 개발 표본에서 두 목표는 서로 다른 조절을 요구했다.
+
+별도 경로에 2B 판독을 생성하려면 R2192와 R2193을 두고 `python research/evaluations/rtm_carry_online_current_postcheck_large.py "$QWEN_2B" "$work/r2196-new.npz"`를 실행한다. 판독 파일에는 측정 시간도 담긴다.
+
+[현재까지의 관측에서 추정한 복귀 가능성으로 강도를 바꾼 네 가지 직접 계산](experience-trust-followup.md#r22042205-복귀-가능성으로만-조절한-결과)도 개발 표본에서 확인 효과를 유지하는 방식보다 전체 평균은 좋았지만, 규칙 복귀 평균은 나빴다. 네 방식 모두 채택하지 않았다.
+
+## 한 경험을 다시 쓰면서 신뢰를 높였다 낮출 수 있을까
+
+[확인 직후와 현재의 판독을 비교한 실험](experience-trust-followup.md#r2209-확인-직후와-현재의-판독-차이-결과)에서는 내부 보정도 일치 확인의 효과를 강화하거나 약화했다. 같은 입력을 사용한 MLP의 전체 오차가 더 작았다. [경과 시간만 바꾼 대조](experience-trust-followup.md#r2212-같은-경로에서-조절-방향이-바뀌는가)에서 한 경로 안의 양방향 조절은 관찰되지 않았다. 다른 관측 정보까지 갱신하면 내부 75.78%, 직접 결합 74.02%, MLP 77.32%의 가중 경로에서 두 방향이 모두 나타났다. 이 수치는 정확도가 아니다.
+
+별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_arrival.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 두 판독을 학습하고 `python research/evaluations/rtm_carry_online_current_elapsed.py "$QWEN_08" 99eb45bb94c821ed3a75adff19680e327ad448fdc47a7154ea089119b4a20b17`로 경과 시간 대조를 생성한다. 두 번째 명령은 보관본과 같은 R2208 해시를 요구한다. 시간 측정은 실행마다 달라진다.
+
+## 조절 방향이 바뀌면 예측도 좋아질까
+
+[학습에서부터 경과 시간을 맞춘 실험](experience-trust-followup.md#r2216-시간-정렬을-학습에-포함한-결과)에서 관계 쓰기를 제거했을 때보다 내부 방식의 전체와 규칙 복귀 평균 오차가 동시에 줄었다. 개선폭은 .000003030과 .000003937로 작고 각각의 95% 구간은 0을 포함했다. 같은 두 입력의 직접 결합과 MLP도 두 평균을 함께 개선했다. [정답을 아는 경우의 상한 분해](experience-trust-followup.md#r2219-신뢰-조절의-방향과-강도에-따른-오차-분해)에서도 내부 방식이 방향을 더 잘 선택했다는 근거는 부족했다.
+
+학습은 별도 출력 경로가 비어 있는 복제본에서 `python research/evaluations/rtm_carry_online_current_matched_age.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 실행한다.
+
+## 강화와 약화 강도를 따로 정하면
+
+[훈련에서 두 크기를 따로 최적화](experience-trust-followup.md#r2223-두-폭을-학습한-개발-결과)한 여섯 후보 모두 강화 신호에서는 확인 효과를 두 배로 키우고 약화 신호에서는 변화 없이 유지했다. 시간 정렬 내부의 개발 전체 오차는 연속 보정보다 줄었지만 규칙 복귀 오차가 늘어 채택하지 않았다. [훈련 이력 재표집](experience-trust-followup.md#r2226-약화-폭의-훈련-이력-재표집-결과)에서는 시간 정렬 내부의 약화 폭이 양수가 되는 경우가 26.39%였다. 이 비율은 판독 가중치를 고정한 상태에서 이력 구성에 따른 민감도를 나타낸다.
+
+별도 복제본의 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_asymmetric.py "$QWEN_08" 6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005`로 훈련 판독과 강도를 계산한다. 판독 시간도 저장하므로 아래 해시는 보관한 파일에 해당한다.
+
+## 훈련에서 더 많은 경험을 확인하면
+
+[첫 순회에 확인 시점을 다양화](experience-trust-followup.md#r2231-첫-순회-확인-시점을-넓힌-개발-결과)해 같은 9,403쌍에서 46개 대신 105개 이력을 사용했다. 0.8B 내부는 같은 훈련의 직접 결합과 MLP보다 전체와 규칙 복귀의 평균 오차가 모두 작았다. 각 차이의 95% 구간이 0을 포함했고 다른 직접 계산 중 전체 오차가 더 낮은 후보도 있었다. 개발에서 채택하지 않았다. [새 로컬 HTTP·MCP 이력의 독립 반증 시험](experience-trust-followup.md#r22362250-확인-시점-확장이-새-이력에서도-유리한지-독립-반증-시험-등록)은 별도로 등록했다.
+
+[확인 시점 다양화 전의 시간 정렬 가중치를 2B로 옮긴 비교](experience-trust-followup.md#r22342235-같은-가중치와-경과-시간을-쓴-2b-판독-결과)에서는 두 모델 모두 양방향으로 조절했다. 두 모델의 조절이 모두 0이 아닌 행에서 방향은 44.63%만 일치했다. 정확도 우위도 확인하지 못했다.
+
+빈 출력 경로가 있는 복제본에서 `python research/evaluations/rtm_carry_online_current_explore.py`로 훈련 입력을 만든 뒤 `python research/evaluations/rtm_carry_online_current_explore_fit.py "$QWEN_08" 489417574a7d3af8af882ac0dcb36d723fedcd2936b76bc91e44d3183b34d455`로 학습한다. 2B 전이는 R2192와 R2214를 두고 `python research/evaluations/rtm_carry_online_current_age_transfer.py "$QWEN_2B" "$work/r2233-new.npz"`로 판독한다.
+
+## 확인 시점을 다양화한 독립 시험
+
+[새 요청 16,384건](experience-trust-followup.md#r2250-확인-시점-다양화의-독립-시험-결과)에서 훈련 때 더 다양한 시점의 경험을 확인한 Qwen3.5-0.8B를 평가했다. 같은 정보를 쓴 직접 결합에 비해 내부의 Brier가 통상 일정에서 0.00002645 낮았지만, 변화 시점을 옮기면 0.00002268 높았다. 두 차이의 95% 구간 모두 0을 포함했다. 같은 모델에서 관계 쓰기를 끈 대조에도 일관된 우위가 없었다. 이 후보는 채택하지 않았다.
+
+[강화와 약화의 기여](experience-trust-followup.md#r22512252-강화와-약화의-기여도-결과)를 나누면 조절 가능한 경로의 90% 이상에서 두 방향을 모두 사용했다. 확인의 영향을 키운 부분은 두 일정 모두 전체 평균 오차를 높였다. [한 이력씩 제외](experience-trust-followup.md#r22532255-이력을-하나씩-제외한-결과)해도 직접 결합과의 전체 순위는 그대로였다. 출처가 맞고 규칙이 돌아온 구간은 각 일정의 16개 이력 중 4개에서만 두 예측이 달랐다. 통상 일정에서는 이력 하나가 그 구간의 순위를 바꿀 수 있었다.
+
+[사전 등록](experience-trust-followup.md#r22362250-확인-시점-확장이-새-이력에서도-유리한지-독립-반증-시험-등록) · [목표 정답 전에 공개한 커밋](https://github.com/JDeun/relational-tool-memory/commit/ba493b0b6cb51aeaf88be4498976bd3d013adb58) · [13개 방식의 예측](../research/results/rtm-autoresearch-2248-explore-frozen.npz) · [채점](../research/results/rtm-autoresearch-2250-exposure.json) · [방향별 기여](../research/results/rtm-autoresearch-2252-parts.json)
+
+아래 재현 명령은 이미 수집한 목표 응답을 사용할 때의 절차다. 직접 판독을 재현하려면 R2244 관측과 R2245 입력을 두고 R2246 출력만 별도 복제본의 빈 경로에 생성한다. R2246을 직접 계산하는 명령은 `python research/evaluations/rtm_carry_online_current_explore_read.py "$QWEN_08" 9752c4536cf5b2b19acde4d9bd30b5be37211b529e611cc451b847d059d0f8e3`다. 판독 시간 파일은 환경에 따라 다르다. R2249의 파일 일치 검사에는 원래 시간 파일을 사용한다.
+
+## 확인을 앞당기면 규칙 복귀에 도움이 될까
+
+[384개 개발 이력에서 확인 순번을 바꾼 결과](experience-trust-followup.md#r22562259-확인할-기회와-확인의-가치-결과), 첫 번째 기록을 항상 확인하면 복귀 시점에 일치 확인을 반영할 수 있는 이력이 48개 중 20개에서 48개로 늘었다. 하지만 두 방식 모두 복귀 구간에서 미확인보다 평균 오차가 높았다. 전체에서는 오류가 의심될 때 확인한 방식이 평균 절반 정도만 조회하고도 첫 번째를 항상 확인하는 방식보다 오차가 낮았다. 이 비교는 직접 계산에서 확인 시점만 바꾼 개발 진단이다.
+
+## 넷째까지 확인하면 내부 경보가 유리할까
+
+[오류 확률로 확인 시점을 정하면](experience-trust-followup.md#r22602262-조기-경보와-확인-기한-조합-결과), 넷째에만 확인할 때보다 평균 오차가 줄었다. 복귀 시 세 개발 묶음 중 한 곳은 미확인보다 나빠져 채택하지 않았다.
+
+[같은 조회 횟수에서 경보를 비교한 개발 시험](experience-trust-followup.md#r22632265-같은-조회-횟수에서-내부-경보의-기여-결과)에서는 모든 방식이 1~3번째 중 첫 경보 또는 넷째에서 확인했다. Qwen 내부 경보는 학습한 직접 결합보다 전체와 복귀에서 모두 평균 오차가 작았지만, 훈련 때의 내부 판독을 순번별로 평균한 간단한 대조에 뒤졌다. 같은 Qwen에서 관계 쓰기를 제거하면 복귀 오차가 오히려 작아졌다. 개발 과정에서 기한을 선택했으므로 [새 이력의 독립 검증](experience-trust-followup.md#r22662280-넷째-기한에서-내부-경보와-단순-판독의-독립-시험-등록)을 따로 등록했다.
+
+## 내부 경보가 확인 시점을 더 잘 골랐을까
+
+[새 요청 16,384건의 독립 결과](experience-trust-followup.md#r2280-넷째-기한의-독립-경보-시험-결과)에서 개발 때의 우위를 재현하지 못했다. 같은 조회 한 번을 쓴 직접 결합과 비교해 내부 경보의 전체 Brier는 통상에서 0.00000015 높고, 변화 시점을 옮기면 0.00000501 낮았다. 두 구간 모두 0을 포함했다. 후자의 규칙 복귀 550건에서는 두 방식이 모두 같은 예측을 냈다. 관계 쓰기 제거 대비 결정은 일정별로 4.10%, 5.08% 바뀌었지만 일관된 오차 감소는 없었다. 훈련 때의 순번별 평균을 섞는 방식도 채택하지 않았다.
+
+[시점별 기여](experience-trust-followup.md#r22812283-확인을-먼저-한-구간과-양쪽이-확인한-뒤의-기여)를 보면, 직접 결합보다 늦게 확인할 때 그동안의 손해와 양쪽이 확인한 뒤의 이득이 통상 일정에서 거의 상쇄됐다. 6,912개 입력의 판독 시간은 로컬 PyTorch에서 내부 3.064초, 관계 쓰기 제거 3.075초, 직접 결합 0.00152초였다. 모델 초기화와 공통 계산을 뺀 단일 실행이다.
+
+[독립 시험 등록](experience-trust-followup.md#r22662280-넷째-기한에서-내부-경보와-단순-판독의-독립-시험-등록) · [정답 수집 전 공개한 예측과 채점 코드](https://github.com/JDeun/relational-tool-memory/commit/5473aaa7b7aad77530a97d9103494f73b0fd1565) · [입력과 파일 목록](experience-trust-followup.md#r22742279-독립-경보-입력과-예측-고정) · [주 결과](../research/results/rtm-autoresearch-2280-alarms.json) · [시점별 분해](../research/results/rtm-autoresearch-2283-parts.json)
+
+아래 명령은 저장된 관측과 응답을 검증하며 새 목표 요청을 만들지 않는다. Qwen 판독까지 재현하려면 별도 복제본에서 R2276 출력만 빈 경로로 준비하고 `python research/evaluations/rtm_carry_online_current_alarm_read.py "$QWEN_08" 4452243668feb865d157eb74c9695e44cea3e6cfd2aaf058360755b767e6f7b2`를 실행한다. 판독 시간은 환경에 따라 달라진다. R2279의 파일 검사에는 공개한 원래 시간 파일을 사용한다.
+
+## 확인 시점의 차이와 기록 선택을 분리하면
+
+[훈련에서 순번별 확인 비율을 맞추자](experience-trust-followup.md#r22842287-확인-순번별-비율을-맞춘-결과) 개발에서 직접 결합과 내부가 다른 기록을 고른 비율이 9.83%에서 2.15%로 줄었다. 직접 결합 대비 복귀 구간의 평균 이득도 사라졌다.
+
+[넷째까지 반드시 확인하도록 다시 학습한 내부](experience-trust-followup.md#r22882291-넷째까지-확인하도록-훈련한-결과)는 기존 내부보다 전체 오차가 평균 0.00000640 낮았다. 차이의 95% 구간은 0을 포함했다. 같은 모델에서 관계 쓰기를 제거한 대조보다 전체 오차는 낮았으나 규칙 복귀에서는 오히려 높았다. 같은 훈련의 MLP와 기존 순번별 평균에도 전체 오차에서 뒤져 채택하지 않았다. 두 실험은 같은 개발 자료를 사용했다.
+
+별도 복제본에서 R2289 출력을 생성하려면 빈 출력 경로에서 `python research/evaluations/rtm_carry_online_current_deadline_fit.py "$QWEN_08"`을 실행한다. 아래 명령은 이미 저장한 가중치와 판독을 쓴다.
+
+## 관계 기억이 확인 순번을 바꾸는 경우
+
+[확률에 따라 확인하는 실험](experience-trust-followup.md#r22922294-확률에-따라-한-번-확인한-결과)에서 다섯 방식 모두 경보가 기준을 넘는 즉시 확인할 때보다 평균 오차가 컸다. Qwen 내부 RTM의 전체 Brier는 확률을 따라 선택하면 0.00004393 커졌다.
+
+[Qwen 두 크기](experience-trust-followup.md#r22952299-크기-전이와-비선형-상호작용-결과)에서 모델별로 내부 상호작용을 8×8 행렬로 근사했다. 0.8B와 2B에서 원래 내부와 근사가 같은 기록을 선택한 비율은 각각 99.40%, 99.46%였다. 행렬을 만들려면 모델과 학습한 쓰기 가중치가 필요하다. 이 비교는 행렬을 만든 뒤에도 매번 전체 내부 계산을 거칠 가치가 있는지 묻는다.
+
+[OLMo와 Gemma로 이식](experience-trust-followup.md#r23002305-olmo와-gemma의-확인-순번-비교)한 뒤 Qwen 0.8B와 같은 기록을 고른 비율은 각각 98.45%, 91.52%였다. 둘 중 하나라도 관계 쓰기를 끈 규칙과 다른 순번을 고른 경우에는 45.71%, 21.77%로 내려갔다. Gemma에서는 예전 규칙이 돌아왔을 때 내부가 자체 8×8 근사보다 예측 오차가 컸다. 네 모델 모두 같은 개발 요청 24,576건에서 사전 기준을 통과하지 못했다.
+
+다음 명령은 로컬에 준비한 체크포인트에서 판독을 다시 만든다. 입력 경로에는 코드에 명시한 체크포인트 파일과 출처 기록이 있어야 한다. 실행 시간과 장치별 반올림에 따라 파일 해시가 달라질 수 있다. 아래의 저장 자료 재현 명령은 공개한 원본의 해시를 검사한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+tmp=$(mktemp -d)
+script=research/evaluations/rtm_carry_online_current_alarm
+python "${script}_size.py" "$QWEN_08" 0.8B "$tmp/q08.npz"
+python "${script}_size.py" "$QWEN_2" 2B "$tmp/q2.npz"
+python "${script}_port.py" "$OLMO_1" olmo-1b "$tmp/olmo.npz"
+python "${script}_port.py" "$GEMMA_E2B" gemma-e2b "$tmp/gemma.npz"
+```
+
+## 여러 경보가 동의할 때도 판단을 바꿔야 할까
+
+[내부와 자체 근사가 다르면 관계의 영향을 보류](experience-trust-followup.md#r23062308-불일치-때-관계-효과를-보류한-결과)하자 Gemma의 규칙 복귀 오차가 원래 내부보다 0.000146 줄었다. 자체 근사만 쓸 때도 최종 확인 순번이 전부 같았다. Qwen 0.8B에서는 원래 내부보다 전체 오차가 커졌다.
+
+[정답을 아는 가상의 선택자](experience-trust-followup.md#r23092311-기존-경보의-조합-상한-결과)에게 전달 경로별 최적 순번을 고르게 했다. 원래 내부, 자체 근사, 관계 제거, 학습 직접 결합 네 경보가 모두 같은 판단을 하면 반드시 따른다는 제약만으로도 네 백본 모두 두 번째 개발 묶음의 규칙 복귀 보호 기준이 불가능했다. 이 결론은 이 네 경보와 개발 자료에 한정된다.
+
+[직전 관계와의 차이만 내부에 썼을 때](experience-trust-followup.md#r23122318-관계-변화량을-내부에-쓴-결과) Gemma의 규칙 복귀 오차는 줄었지만 네 모델 모두 전체 평균 오차가 기존 내부보다 컸다. [만장일치 결정을 번복한 효과](experience-trust-followup.md#r23192320-기존-네-경보의-만장일치를-뒤집은-효과)만 분리하면 Gemma의 복귀 이득은 0이었다. 개발 이력 384개를 재사용했다.
+
+네 모델의 차분 판독을 새로 생성하는 명령이다. 체크포인트와 실행 환경은 위와 같다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+tmp=$(mktemp -d)
+script=research/evaluations/rtm_carry_online_current_alarm_change.py
+python "$script"
+hash=7b3763abb965c78cbf7b617b7b5e9d4fb923ccc22694c7b0e7a34dd5d64a7cf8
+python "$script" "$QWEN_08" 0.8B "$tmp/change08.npz" "$hash"
+python "$script" "$QWEN_2" 2B "$tmp/change2.npz" "$hash"
+python "$script" "$OLMO_1" olmo-1b "$tmp/change-olmo.npz" "$hash"
+python "$script" "$GEMMA_E2B" gemma-e2b "$tmp/change-gemma.npz" "$hash"
+```
+
+## 첫 확인에서 더 강한 근거를 요구하면
+
+[훈련 이력 128개에서 정한 대기 기준](experience-trust-followup.md#r23232324-첫-확인을-보수적으로-고른-결과)은 개발에서 5.19~7.16%의 확인을 늦췄다. 네 모델 모두 기존 내부보다 규칙 복귀 평균 오차가 줄었지만 그 차이의 구간은 0을 포함했다. 전체 오차는 네 모델 모두 커졌다. 같은 개발 자료에서 이 보정은 채택하지 않았다.
+
+## 내부에서 배울 때와 내부에서 읽을 때의 효과
+
+[같은 초기값으로 내부와 쌍선형을 따로 학습](experience-trust-followup.md#r23252326-두-번째-순회의-결정-경계를-바꾼-학습)한 뒤 [학습과 추론 네 조합을 비교](experience-trust-followup.md#r23292332-학습과-추론을-따로-바꾼-결과)했다. Qwen 0.8B에서 학습 방법을 바꾸면 확인 순번이 평균 0.334%, 추론 방법을 바꾸면 0.122% 달라졌다. 내부 학습이 전체 평균에서 앞선 경우는 384개 중 3~4개 이력의 차이였다. 이득의 95% 구간은 0을 포함했고 내부 추론은 두 학습 모두에서 전체 오차를 줄이지 못했다. 같은 개발 이력을 썼다.
+
+원본이 없는 별도 복제본에서 R2326과 R2330을 다시 생성하려면 저장소 루트에서 다음을 실행한다. 아래 재생 명령은 공개한 원본 해시를 검사한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_alarm_sharp.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_current_alarm_cross.py "$QWEN_08"
+```
+
+## 네 원인 신호를 어떻게 섞어야 할까
+
+Qwen3.5-0.8B-Base가 한 번만 원본을 확인할 수 있을 때 안정·규칙 변경·검사기 고장·복귀 신호를 함께 읽었다. [원인의 현재 확률](experience-trust-followup.md#r23332338-네-가설의-현재-확률로-판독한-결과)이나 [확인으로 원인을 구별할 수 있는 정도](experience-trust-followup.md#r23462347-현재-가설을-가려낼-만한-기록을-고른-결과)로 가중하면 관계 기억을 끈 경우보다 전체 Brier가 각각 0.000018, 0.000084 커졌다. [단어 순서를 바꾼 비교](experience-trust-followup.md#r23392341-단어-배정과-현재-확률의-효과)에서도 전체와 복귀에 유리한 배정이 달랐다.
+
+[훈련 이력 128개의 지연 손익으로 고른 비율](experience-trust-followup.md#r23522354-지연-손익으로-고른-가중치-동결)은 변경과 고장이 절반씩이었다. [개발 24,576건](experience-trust-followup.md#r23552356-지연-손익으로-고른-가중치의-개발-결과)에서 기존 직접 계산보다 규칙 복귀 오차가 0.000070 줄었지만 전체 오차가 0.000037 커졌다. 관계 기억을 껐을 때보다도 전체 오차가 0.000030 커졌다. 이 방식을 채택하지 않았다.
+
+[관측별로 결정을 달리할 수 있을 때의 상한](experience-trust-followup.md#r23482351-동일-관측에서-같은-판단을-강제한-상한)과 [모든 이력에 같은 비율을 적용할 때의 상한](experience-trust-followup.md#r23572360-공통-가중치의-한계)을 비교했다. 두 번째 개발 묶음의 복귀 499건에서 네 단어·현재 확률·확인 가치·보정 생략을 어떤 공통 비율로 섞어도 미확인보다 손해였다. 이 결론은 R2345의 학습된 쓰기와 해당 자료에 한정한다. [순번별로 다른 비율을 쓴 0.25 간격의 조합](experience-trust-followup.md#r23612362-분할-경계-검산과-순번별-조합)도 모두 실패했다.
+
+기존 R2335·R2345·R2353 출력이 없는 별도 복제본에서 같은 Qwen3.5-0.8B-Base 가중치 경로를 QWEN_08에 지정하고 다음을 실행한다. 공개한 R2343 입력과 훈련 자료가 필요하다. 생성한 파일이 공개 해시와 다르면 공개 원본으로 재생하고 수치 차이를 따로 확인한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_alarm_causes.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_current_alarm_value.py "$QWEN_08" 6fcadc87701d6f703abd93ac78b6d9d8f4644743b72404b24ba2d0340817c4d3
+python research/evaluations/rtm_carry_online_current_alarm_training.py "$QWEN_08"
+```
+
+## 원인을 구별하는 정보와 복원할 규칙을 찾는 정보
+
+원본을 확인했을 때 네 원인 중 어느 것이 더 유력해질지 [방향을 계산](experience-trust-followup.md#r23632364-확인-결과에-따라-달라질-가설의-방향)했다. [Qwen 0.8B의 내부 보정](experience-trust-followup.md#r23672368-방향을-보존한-판독의-개발-결과)은 관계 기억을 끈 대조보다 전체 Brier가 0.000103, 규칙 복귀 Brier가 0.000134 높았다.
+
+[과거 규칙 후보 99개](experience-trust-followup.md#r23692371-기록-확인으로-알-수-있는-원래-규칙의-정보량)를 따로 추적하면 원인은 이미 명확하고 규칙만 불명확한 상황도 표현할 수 있다. [이 정보로 학습](experience-trust-followup.md#r23742375-복원할-규칙의-정보량으로-확인을-고른-결과)하자 같은 개발 24,576건에서 직전 후보보다 전체 Brier가 0.000085, 복귀 Brier가 0.000134 낮아졌다. 관계 기억을 끄면 전체 Brier가 다시 0.000018 낮아져 새 후보를 채택하지 않았다.
+
+공개된 R2364와 R2371은 두고 R2366과 R2373의 출력 경로가 비어 있는 별도 복제본에서 다음과 같이 훈련한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_alarm_signed.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_current_alarm_rule_fit.py "$QWEN_08" 493a37d2033e2074dc6e7f9c00f332575d3ecedd8a0338c110dd1af51bee43b3
+```
+
+## 언제 이전 기록을 다시 확인할까
+
+[이미 받은 기록의 오류 확률을 갱신](experience-trust-followup.md#r23762378-지난-기록을-다시-확인하기-위한-확률과-지연-검산)하고 과거 원본 하나를 골라 볼 수 있게 했다. 첫 네 번 중 한 번만 확인한다. 세 번째 시점에서 첫 기록을 다시 확인해도 결과는 세 번째 시점에서 두 요청이 지나야 쓴다.
+
+[개발 이력에서 확인 시점을 고정한 비교](experience-trust-followup.md#r23792381-확인-시점을-고정하고-과거-기록을-고른-결과)에서 Qwen 경보가 울릴 때 수신 당시의 오류 확률보다 이후 관측까지 반영한 확률을 쓰면 전체 Brier가 0.000017, 복귀 구간은 0.000045 줄었다. 하지만 최신 기록을 확인하는 대조보다 복귀 오차가 컸다. 넷째에서만 조회하면 내부 보정을 더한 방식이 갱신한 확률만 쓸 때보다 전체 오차를 0.000015 줄였고 복귀 평균은 나빠졌다. 두 일정 모두 채택 기준에 미달했다. 이 두 부분 결과에 대한 [별도의 독립 반증 시험](experience-trust-followup.md#r23822397-이전-기록-선택의-독립-반증-시험)을 등록했다.
+
+## 확인할 과거 기록을 고른 독립 시험
+
+[새 요청 16,384건에서](experience-trust-followup.md#r23962399-지난-기록-선택의-독립-시험-결과) 넷째에 원본을 한 번 확인할 때 갱신한 오류 확률에 내부 보정을 더했다. 전체 Brier가 통상 일정에서 0.00003554 낮아지고 변화 시점이 달라지면 0.00000838 높아졌다. 두 경우 모두 95% 구간이 0을 포함했다. Qwen 경보가 정한 시점에서도 갱신한 확률이 수신 때의 확률보다 두 환경에서 모두 앞서지 못했다. 내부 판독과 같은 쓰기의 쌍선형 근사 사이에도 일관된 우위가 없었다. 이 실험은 기록 선택의 효과를 비교했다. 원본 확인 자체의 이득이나 모든 내부 기억의 효용에 대한 결론으로 확대할 수 없다.
+
+[시험 등록](experience-trust-followup.md#r23822397-이전-기록-선택의-독립-반증-시험) · [쌍선형 비교 등록](experience-trust-followup.md#r23982399-같은-쓰기-가중치의-쌍선형-근사와-독립-비교-등록) · [정답 전 예측 공개](https://github.com/JDeun/relational-tool-memory/commit/ecf07b7f7da8ca186ac6485c60fc42194cc89e09) · [채점과 독립 검산](experience-trust-followup.md#r23962399-지난-기록-선택의-독립-시험-결과)
+
+보관된 관측, 네 번째까지의 내부 판독, 고정한 예측, 서명 응답으로 재현한다. 아래 채점은 새 요청을 보내지 않는다. 공개 커밋의 파일 대조에는 해당 커밋을 포함하는 Git 이력이 필요하다. 독립 시험용 입력과 판독을 다시 계산하려면 별도 복제본에서 R2390을 보존하고 R2391·R2392·R2394의 출력 경로를 비워 다음을 실행한다. 실행 시간은 환경에 따라 변하므로 공개 해시 검산은 원래 파일을 둔 복제본에서 한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+d=research/evaluations/rtm_carry_online_current_recall
+python "${d}_inputs.py"
+python "${d}_read.py" "$QWEN_08" 0b4e74df177bbb2fb9477aad03d8b749a0fa8904b848718d78b41f990e1ba895
+python "${d}_frozen.py" 348df09e22ee51bb8f6777f99c62f205228ba9395a0f39e4612489835f5c0013
+```
+
+## 지금까지의 단서로 어떤 기록을 확인할지 다시 배운다면
+
+[개발 이력 384개의 결과](experience-trust-followup.md#r24072408-지금-다시-읽어서-고른-결과)에서 과거의 경험은 유지하고 지금까지 관측한 변화와 고장, 복귀 가능성을 다시 읽었다. 확인할 기록에 따라 두 요청 뒤부터 예측 오차가 얼마나 달라지는지 학습했다. 갱신한 오류 확률에 Qwen 내부 보정을 더하면 두 일정에서 선택은 23.47%, 34.10% 바뀌었지만 전체 오차가 각각 0.000023, 0.000018 커졌다. 새 후보를 채택하지 않았다.
+
+훈련 재현에는 R2406 출력이 없는 별도 복제본에서 QWEN_08에 같은 Qwen3.5-0.8B-Base 경로를 지정한다. 다른 기기에서 다시 만든 가중치의 해시가 다르면 차이를 별도 검토한다. 아래 저장 자료 채점에는 공개 원본을 쓴다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python research/evaluations/rtm_carry_online_current_rank_data.py
+python research/evaluations/rtm_carry_online_current_rank_fit.py "$QWEN_08" 2cc1bb2572cf875584fcf2e613dfa2910c8923042d8c053de7fcc7275854e646
+```
+
+## 확인할 기록을 바꾸는 보정을 약하게 한다면
+
+[보정의 강도를 0부터 1까지 조사한 결과](experience-trust-followup.md#r24092411-고정-강도의-한계)에서 어느 한 강도로도 전체와 복귀 오차를 모두 가장 좋은 대조보다 낮출 수 없었다. 이 결론은 개발 자료와 이번 가중치에 한정된다. 다음 비교에서는 같은 기록을 골라 같은 응답을 받은 뒤 예측에 반영할 비중을 학습한다.
+
+## 같은 기록을 확인했다면 얼마나 반영해야 할까
+
+[개발 요청 24,576건](experience-trust-followup.md#r24172418-원본-확인이-같은-경우의-결과)에서 같은 원본을 한 번 확인해 같은 시점에 받았다. Qwen 내부 RTM은 그 확인으로 생긴 예측 변화의 평균 약 59%를 반영했다. 두 일정에서 관계 쓰기를 끄고 절반만 반영할 때보다 전체 오차가 줄었다. 하지만 직접 계산과 전부 반영이 모두 더 정확했다. 넷째 확인에서는 세 묶음 모두 규칙 변경, 검사기 고장과 규칙 복귀에서 미반영보다 평균 오차가 작았다.
+
+훈련 재현은 R2415 출력이 없는 별도 복제본과 같은 Qwen3.5-0.8B-Base 경로를 쓴다. 저장한 결과를 대조할 때는 아래 공개 원본을 사용한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python research/evaluations/rtm_carry_online_current_trust_data.py
+python research/evaluations/rtm_carry_online_current_trust_fit.py "$QWEN_08" 81123ce1a680121c7e26a32f890744a5281becc10dfc07ed66eca166fcbd6d9a
+```
+
+## 같은 가중치로 확인 결과를 얼마나 믿을까
+
+[세 모델의 전이 결과](experience-trust-followup.md#r24232425-같은-비중-조절-가중치를-옮긴-결과)에서 같은 확인에 따른 예측 변화를 Qwen 2B는 약 59%, OLMo는 47%, Gemma는 84~85% 반영했다. Gemma의 경보 시점에서는 모델 내부 판독이 같은 가중치의 쌍선형 근사보다 정확했다. 별도 학습한 직접 계산에는 뒤졌다. 백본 셋과 두 일정을 조합한 여섯 경우에서 공통 직접 계산의 전체 평균 오차가 모두 낮았다. 모델별 재학습은 하지 않았다.
+
+[Qwen 0.8B에서 반영 비중을 보정](experience-trust-followup.md#r24312432-순서를-유지하고-반영-비중을-보정한-결과)하면 원래 내부 방식보다 두 일정의 전체 오차가 0.000047, 0.000025 줄었다. 같은 보정을 적용한 직접 계산과 차이는 불확실했다. 모두 기존 개발 이력 384개를 사용한 결과다.
+
+원점수 생성은 R2297·R2300과 같은 모델 경로 및 연구 환경에서 다음과 같이 실행한다. 실행 시간이 원본에 들어가므로 다시 생성한 파일은 별도 디렉터리에 둔다. 저장 원본으로 채점할 때는 아래의 `check_result` 명령과 공개 해시를 사용한다. 0.8B 훈련 점수와 보정 함수 재생성은 해당 출력이 없는 별도 복제본에서 한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+work=$(mktemp -d)
+s=research/evaluations/rtm_carry_online_current_trust
+python "${s}_port.py" "$QWEN_2B" 2B "$work/2b.npz"
+python "${s}_port.py" "$OLMO_1" olmo-1b "$work/olmo.npz"
+python "${s}_port.py" "$GEMMA_E2B" gemma-e2b "$work/gemma.npz"
+python "${s}_train.py" "$QWEN_08"
+python "${s}_isotonic.py" 427de9a177e187381175414ab8662404334c1503d399789d5ee5204220be8dad
+```
+
+## 각 경험을 구분해서 믿는 데서 이득이 나왔을까
+
+[같은 확인 순번과 원본 일치 여부 안에서 비교](experience-trust-followup.md#r24332436-같은-시점과-확인-결과-안에서-비중을-다르게-주는-효과)했다. Gemma의 경보 시점 이득은 같은 집단에 평균적으로 더 높은 비중을 준 효과로 설명할 수 있었다. 집단 안에서 사례별로 비중을 다르게 준 이득은 네 백본 모두 두 일정에서 불확실했다. 다른 개발 사례로 집단 평균을 구한 분석이라 새 사례에 바로 쓰는 예측 규칙으로 볼 수 없다.
+
+## 비슷한 경험 사이의 차이만 학습한다면
+
+[두 이력을 짝지은 개발 실험](experience-trust-followup.md#r24432444-사례별-편차에-집중한-개발-결과)에서 집단 평균을 훈련 중 고정하고 각 사례에 비중을 조금씩 다르게 주도록 학습했다. 두 일정 모두 약 32%에서 비중을 0.01 이상 바꿨다. 집단 평균 대비 전체 Brier 감소는 각각 0.00000034, 0.00000042로 불확실했고 같은 가중치의 쌍선형 근사와도 거의 같았다.
+
+훈련은 R2441 출력이 없는 별도 복제본에서 R2412의 자료와 Qwen3.5-0.8B-Base를 사용한다. 연구용 환경에서 `python research/evaluations/rtm_carry_online_current_trust_centered.py "$QWEN_08"`을 실행한다. 아래 채점은 저장된 가중치를 사용한다.
+
+## 확인한 경험의 비중을 네 모델에서 독립 시험하면
+
+[새 요청 16,384건의 독립 시험](experience-trust-followup.md#r24652466-독립-시험-판정과-검산)에서 Qwen 0.8B와 2B, OLMo 1B, Gemma E2B를 비교했다. 확인한 내용을 쓸 때 오차가 줄어드는 경우가 있었지만, 같은 내용으로 직접 계산한 방식보다 내부 기억이 일관되게 앞서지 못했다. 특히 시점 이동 환경에서는 확인 결과 전부 반영이 전체에서 가장 좋았고, 출처가 맞고 규칙이 복귀한 구간에서는 확인 미반영이 가장 좋았다. [정답을 알고 계산한 상한](experience-trust-followup.md#r24672470-비중-조절의-사후-상한)에서는 확인 당시 한 번 정한 비중을 유지할 때보다 요청별로 바꿀 때 개선 여지가 더 컸다.
+
+재현에는 저장소 루트의 연구용 Python 환경을 쓴다. 공개한 입력과 모델 판독을 재사용하는 경우 아래 `check_result`와 검산만 실행한다. 판독 원본을 다시 만들려면 해당 출력이 없는 별도 복제본에서 연구 환경과 같은 체크포인트 경로를 지정한다. 모델별 판독 시간도 원본 파일에 들어가므로 다른 실행에서 나온 파일 전체의 해시가 달라질 수 있다. 이 경우 점수 배열과 검사 오차를 비교한다. 아래 명령은 서명된 목표 응답을 새로 요청하지 않는다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_trust
+r=research/results/rtm-autoresearch
+python "${s}_inputs.py"
+python "${s}_responses.py"
+hash=$(shasum -a 256 "$r-2455-responses.npz" | cut -c1-64)
+python "${s}_read.py" "$QWEN_08" "$hash"
+python "${s}_transferred.py" "$QWEN_2B" 2B "$r-2457-response-2b.npz" "$hash"
+python "${s}_transferred.py" "$OLMO_1" olmo-1b "$r-2458-response-olmo.npz" "$hash"
+python "${s}_transferred.py" "$GEMMA_E2B" gemma-e2b "$r-2459-response-gemma.npz" "$hash"
+python "${s}_frozen.py" $(shasum -a 256 "$r-2456-response-08.npz" "$r-2457-response-2b.npz" "$r-2458-response-olmo.npz" "$r-2459-response-gemma.npz" | cut -c1-64)
+```
+
+## 원본을 확인한 뒤 요청마다 비중을 바꾸면
+
+[Qwen 0.8B 개발 비교](experience-trust-followup.md#r24712477-확인한-사실의-비중을-매번-다시-계산한-결과)에서는 같은 원본을 한 번 확인하고 이후 요청마다 현재 예측과 경과 시간을 보고 비중을 다시 정했다. 원래 규칙이 돌아온 구간에서 두 일정 모두 MLP보다 평균 오차가 줄었다. 경보 일정에서는 전체 오차가 커졌다. 같은 방식에서 내부 관계 쓰기를 제거한 대조와 비교한 차이도 불확실했다. 이 후보는 채택하지 않았다.
+
+## 이력 하나가 복귀 구간의 이득을 설명할까
+
+[이력 384개를 하나씩 제외](experience-trust-followup.md#r24782480-이력-제외와-동시-하한)해도 규칙 복귀 구간에서 내부 갱신이 MLP보다 평균 오차가 낮았다. 두 일정과 전체·복귀 구간, 여덟 대조를 함께 고려한 95% 하한은 모두 0 이하였다. 이 신호만으로는 후보를 채택할 수 없다.
+
+## 과거 경험의 영향이 지속되는지 추적하면
+
+[시간에 따른 차이를 사용한 개발 비교](experience-trust-followup.md#r24812486-두-예측의-차이가-지속되는-정도를-사용한-결과)에서는 확인 사실을 쓸 때와 쓰지 않을 때의 예측 차이가 얼마나 지속됐는지 기록했다. 기존 내부 후보보다 전체와 규칙 복귀 평균 오차가 두 일정에서 조금 줄었다. 전체 오차는 시간 정보를 동일하게 쓴 MLP와 같은 쓰기의 쌍선형 근사보다 컸다. 미리 정한 32개 비교 중 동시 하한이 양수인 경우는 없었다.
+
+## 내부 쓰기와 확인 결과의 반영 비중을 함께 학습하면
+
+[Qwen3.5-0.8B의 네 출력으로 학습](experience-trust-followup.md#r24872494-네-출력으로-내부-쓰기와-신뢰도를-함께-학습한-결과)하자 두 일정 모두에서 관계 쓰기를 끌 때보다 평균 오차가 작았다. 다만 직접 계산을 포함한 48개 비교 중 동시 하한이 양수인 경우가 없었다. 이전 내부 후보보다 규칙 복귀 오차도 커져 채택하지 않았다.
+
+아래 명령으로 가중치를 다시 만들 수 있다. 모델 경로에는 앞선 0.8B와 같은 체크포인트를 쓴다. 저장된 판독만 재사용할 때는 아래 재현 절차의 채점 명령만 실행한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_trust_joint.py "$QWEN_08"
+```
+
+## 입력 문장이 고정된 내부 판독을 줄일 수 있을까
+
+[수식과 검산](experience-trust-followup.md#r24952500-미리-계산한-투영으로-같은-판독을-얻은-결과)에서 Qwen3.5-0.8B의 마지막 질의가 쓰는 두 위치를 고정했다. 입력 문장이 같으면 주의 점수에 따른 마지막 블록 잔차의 변화는 16개 방향에 머문다. 이 방향과 기준점 하나에 필요한 두 투영을 한 번만 계산해 쓴다. 같은 개발 입력 13,824개에서 판독 중앙 시간은 6.26초에서 2.86초로 줄었다. 최종 예측 확률의 최대 차이는 2.27×10⁻¹³ 이하였다. 채점 결과와 정확도 판정은 유지됐다.
+
+아래는 시간 측정을 포함한 재실행 명령이다. 새 실행은 시간과 파일 해시가 달라질 수 있으므로 새 출력 파일이 없는 복제본에서 실행한다. 기존 측정의 재채점은 아래 재현 절차에 별도로 수록했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_trust_folded.py "$QWEN_08"
+```
+
+## 내부 점수가 경험마다 달라야 도움이 될까
+
+[개발 자료 세 묶음을 번갈아 제외](experience-trust-followup.md#r25012505-공동-학습에서-경험마다-판독을-달리한-효과)하고 다른 두 묶음의 평균 점수와 비교했다. 전체 이득은 상당 부분 공통 점수로도 얻었다. 출처가 맞고 규칙이 원래대로 돌아온 구간에서는 공통 점수가 오차를 키웠고 개별 점수가 평균적으로 오차를 줄였다. 개별 점수의 추가 이득은 불확실했다.
+
+## 복귀할 가능성이 높을 때 개별 경험을 더 믿으면
+
+[관측에서 추정한 복귀 가능성](experience-trust-followup.md#r25062512-추정한-복귀-가능성에-따라-개별-경험을-반영한-결과)으로 훈련 이력의 평균과 현재 경험의 판독을 섞었다. 개발 이력에서 개별 경험의 판독을 그대로 쓸 때보다 규칙 복귀 오차가 두 일정 모두 커졌다. 반대로 섞는 경우와의 차이도 불확실해 채택하지 않았다.
+
+훈련 이력의 기준 벡터를 다시 만들 때 다음 명령을 쓴다. 보관된 벡터를 쓰면 재현 절차의 채점 명령만 실행한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_current_trust_centers.py "$QWEN_08"
+```
+
+## 공통 점수와 개별 점수를 섞는 것만으로 충분할까
+
+[복귀 가능성을 열 구간으로 나누어 최적화](experience-trust-followup.md#r25132518-복귀-가능성을-열-구간으로-나눈-비중의-상한)했다. 정답을 알고 구간별 비중을 자유롭게 정하더라도 경보 일정의 규칙 복귀 구간에서 확인 미반영보다 평균 오차가 최소 약 0.00004216 컸다. 이 계산은 현재 개발 표본과 동결한 두 점수를 섞는 범위에만 적용된다.
+
+## 확인을 완전히 무시할 수 있다면 무엇을 구분해야 할까
+
+[최종 예측의 비중을 0에서 1까지 허용](experience-trust-followup.md#r25192524-최종-예측의-반영-범위를-넓힌-사후-상한)해도 복귀 가능성만 구분하면 네 기준을 동시에 넘을 수 없었다. 원본 일치 여부까지 구분하자 이 개발 표본에서 네 기준을 모두 넘는 비중이 존재했다. 정답을 보고 계산한 결과여서 새 요청에서 그런 비중을 찾을 수 있는지는 따로 검증해야 한다.
+
+## 집단 비중과 개별 경험의 효과를 따로 학습하면
+
+[훈련 이력 128개로 추정한 비중](experience-trust-followup.md#r25252531-훈련-이력에서-집단-비중과-개별-조정을-분리한-결과)을 개발 이력 384개에 적용했다. 집단 비중에 내부 판독을 더하면 규칙 복귀 구간에서 두 일정 모두 평균 오차가 작아졌지만 경보 일정의 전체 오차가 커졌다. 48개 동시 하한 중 양수인 경우가 없어 채택하지 않았다.
+
+## 같은 상황에서도 경험마다 비중을 조절하면 더 정확할까
+
+[새 요청 16,384건](experience-trust-followup.md#r25492551-독립-복귀-시험과-검산)에서 Qwen 두 크기, OLMo, Gemma를 비교했다. 확인 시점과 정보가 같을 때 네 모델 모두 확인 결과를 무시하는 것보다 전체 평균 오차가 작았다. 상황별 공통 비중만 적용하거나 확인 결과를 전부 쓰는 쪽이 네 모델 모두보다 정확했다. 규칙 복귀 후의 개별 조정은 16개 중 10개에서 평균상 앞섰지만 동시 하한은 모두 0 이하였다. [조정 강도를 줄이는 계산](experience-trust-followup.md#r25522554-개별-조정을-약화하면-해결될까)에서도 전체와 복귀의 모든 조건을 함께 개선하는 공통 강도는 없었다.
+
+재현에는 저장소 루트의 연구용 Python 환경을 쓴다. 공개한 입력과 모델 판독을 재사용하는 경우 아래 `check_result`와 검산만 실행한다. 판독 원본을 다시 만들려면 해당 출력이 없는 별도 복제본에서 연구 환경과 같은 체크포인트 경로를 지정한다. 모델별 판독 시간도 원본 파일에 들어가므로 다른 실행에서 나온 파일 전체의 해시가 달라질 수 있다. 이 경우 점수 배열과 검사 오차를 비교한다. 아래 명령은 서명된 목표 응답을 새로 요청하지 않는다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_pool
+r=research/results/rtm-autoresearch
+python "${s}_inputs.py"
+python "${s}_responses.py"
+hash=$(shasum -a 256 "$r-2542-responses.npz" | cut -c1-64)
+python "${s}_read.py" "$QWEN_08" "$hash"
+python "${s}_transfer.py" "$QWEN_2B" 2B "$r-2544-response-2b.npz" "$hash"
+python "${s}_transfer.py" "$OLMO_1" olmo-1b "$r-2545-response-olmo.npz" "$hash"
+python "${s}_transfer.py" "$GEMMA_E2B" gemma-e2b "$r-2546-response-gemma.npz" "$hash"
+python "${s}_frozen.py" $(shasum -a 256 "$r-2543-response-08.npz" "$r-2544-response-2b.npz" "$r-2545-response-olmo.npz" "$r-2546-response-gemma.npz" | cut -c1-64)
+```
+
+## 새 관측을 받을 때 관계를 다시 읽으면 좋을까
+
+[훈련 이력을 바꿔 가며 여덟 번 계산](experience-trust-followup.md#r25552560-여덟-번의-방향-일치-검사-결과)하고 모두 같은 방향일 때만 조정했다. 경보 일정에서 전체 평균 오차가 줄었지만 원래 규칙으로 돌아온 뒤에는 두 일정 모두 이전 방식보다 오차가 커졌다.
+
+[확인한 경험을 유지하면서 관계를 갱신](experience-trust-followup.md#r25612568-같은-경험에-새-관계를-쓴-결과)하면 두 일정 모두 복귀 평균 오차는 줄고 전체 평균 오차는 늘었다. 도구 확인은 한 번으로 같았지만 내부 판독은 4.4~5.5배로 늘었다. 두 개발 실험 각각 48개 비교에서 양수인 동시 하한이 없어 채택하지 않았다.
+
+아래 재현 목록은 저장된 판독을 사용한다. 비중의 처리 시간과 모델 원본 판독을 다시 측정하려면 연구용 Python 환경을 쓰고 R2564 출력 파일이 없는 별도 복제본에서 실행한다. 측정 시간이 바뀌므로 전체 파일 해시 대신 점수와 입력 배열을 비교한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_pool
+python "${s}_stability_time.py" 946486b03712e34bf98ef4909c938ee82c1516782fd3c3ccd12bdead7921084f
+python "${s}_refresh.py" "$QWEN_08"
+hash=$(shasum -a 256 research/results/rtm-autoresearch-2564-refresh.npz | cut -c1-64)
+python "${s}_refresh_score.py" "$hash"
+```
+
+## 한 번 더 읽을 시점을 바꾸면 해결될까
+
+[우세한 원인 추정이 바뀌는 순간](experience-trust-followup.md#r25692572-한-번만-관계를-갱신한-결과)에 한 번 더 읽는 방식은 바로 다음 관측에서 다시 읽는 방식보다 개발 지표 네 개 모두 평균 오차가 컸다. [정답을 알고 최적의 시점을 골라도](experience-trust-followup.md#r25732576-판독-시점만-바꾸는-방법의-한계) 두 일정 모두 가장 좋은 대조의 전체 평균 오차에 도달할 수 없었다. 동결한 쓰기와 비중 계산을 유지하며 한 번 더 읽는 경우에 해당한다.
+
+## 직접 계산에 없는 내부 출력이 예측을 개선할까
+
+[직접 계산으로 설명되는 부분을 뺀 실험](experience-trust-followup.md#r25772583-직접-계산에-내부-출력을-추가한-결과)에서 Qwen3.5-0.8B의 보정은 두 일정 모두 규칙 복귀 후 평균 오차를 줄였지만 전체 평균 오차는 늘렸다. [비중을 올리거나 내린 효과를 분리](experience-trust-followup.md#r25842587-신뢰도-조정을-방향별로-분리한-결과)하자 낮추는 쪽에서 이 차이가 나타났다. [상향만 적용한 개발 비교](experience-trust-followup.md#r25882592-개별-상향과-일괄-상향의-비교-결과)에서 네 평균이 공통 직접 계산보다 좋았지만 훈련에서 상향 폭을 맞춘 일괄 조정에는 세 지표만 앞섰다. 동시 하한은 모두 0 이하였다.
+
+## 원본을 확인한 뒤 새로 얻은 정보가 도움이 될까
+
+[Qwen3.5-0.8B에서 두 응답을 가정한 실험](experience-trust-followup.md#r25932600-원본을-확인한-뒤-새로-알게-된-값의-효과)에서 원본을 확인하기 전의 예상과 실제 응답의 차이만 따로 반영했다. 도구 원본은 한 번만 확인했다. 기존 내부 보정보다 개발 이력 384개의 전체 평균 오차는 두 일정에서 각각 0.00001766, 0.00000530 낮았고, 출처가 맞고 규칙이 돌아온 구간에서는 0.00003473, 0.00005232 높았다. 같은 두 입력을 쓰는 직접 계산과 비교하면 전체 오차는 조금 높고 복귀 구간의 오차는 낮았다. 60개 비교에서 동시 하한이 양수인 경우가 없어 채택하지 않았다.
+
+아래 재현 목록의 `check_result`는 저장된 두 응답의 판독을 쓴다. 판독 자체를 다시 만들려면 연구용 환경에서 R2595와 R2598 출력이 없는 별도 복제본과 Qwen3.5-0.8B 체크포인트를 사용한다. 시간 측정 때문에 파일 해시는 달라질 수 있어 입력·점수·검사 오차를 대조한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_pool
+r=research/results/rtm-autoresearch
+python "${s}_replies.py" "$QWEN_08"
+reads=$(shasum -a 256 "$r-2595-replies.npz" | cut -c1-64)
+python "${s}_reply_fit.py" "$reads" > "$r-2598-replies.json"
+trained=$(shasum -a 256 "$r-2598-replies.json" | cut -c1-64)
+python "${s}_reply_score.py" "$trained"
+```
+
+## 원본 확인 전의 예상과 새 사실을 따로 학습하면
+
+[두 항의 가중치를 분리한 개발 비교](experience-trust-followup.md#r26012607-예상과-새-정보를-따로-학습한-결과)에서 새 정보만 쓸 때보다 규칙 복귀 구간의 평균 오차가 두 일정에서 각각 0.00003451, 0.00005844 줄었다. 전체 평균 오차는 0.00001666, 0.00000852 늘었다. 두 항을 분리한 직접 결합과 비교해도 같은 방향이었다. 두 신호를 따로 학습하는 방식은 채택하지 않았다.
+
+## 기존 내부 후보들을 섞으면 전체와 복귀 오차를 함께 줄일 수 있을까
+
+[정답까지 이용한 개발 이력의 상한](experience-trust-followup.md#r26082611-기존-후보를-섞을-때의-상한)에서 여섯 내부 후보의 예측을 어떤 고정 비율로 섞어도 두 일정 모두 지표별 최선의 대조를 함께 넘지 못했다. 원본 일치, 두 예측의 충돌, 확인 후 경과 시간에 따라 여덟 조합으로 나누어도 마찬가지였다. 확인 무시·전부 반영과 직접 계산 두 가지까지 추가하면 두 일정에 동시 개선 예가 있었다. 정답을 보고 고른 예여서 실제 성능을 나타내지 않는다.
+
+## 확인한 뒤 비중을 정할 때 내부 판독이 꼭 필요했을까
+
+[내부 후보를 빼고 다시 계산한 상한](experience-trust-followup.md#r26122615-내부-후보를-뺀-사후-비교)에서 같은 확인 시점과 대상을 유지하면 내부 후보 없이도 두 일정에서 전체와 복귀 오차를 함께 줄이는 예가 있었다. 원본 일치, 예측 충돌, 확인 후 경과 시간에 따라 조합을 바꿀 수 있을 때, 내부 여섯 후보를 더해 높일 수 있는 최적값의 차이는 경보 약 0.000000088, 넷째 약 0.000002207이었다. 두 최적값 모두 정답으로 계산했다. 학습된 정책의 효과나 다른 구조의 한계로 해석하지 않는다.
+
+## 이후 관측으로 이미 확인한 경험의 가치를 다시 계산하면
+
+[확인 당시와 이후의 오류 확률을 비교](experience-trust-followup.md#r26162623-확인-당시와-이후의-오류-확률로-새-정보의-비중을-바꾼-결과)했다. 원본 응답은 유지한 채 이후 관측에서 같은 사실을 얼마나 예상할 수 있는지 다시 계산했다. 확인 여부에 따라 예측이 달라지는 요청 중 오류 확률이 1%포인트 넘게 변한 가중 비율은 경보 65.83%, 넷째 52.81%였다. 확인 당시 확률을 고정한 R2600보다 네 지표의 평균 오차가 모두 조금 늘었다. 60개 동시 하한 중 양수가 없어 채택하지 않았다.
+
+아래 재현 목록은 R2618의 저장된 확률을 사용한다. 확률을 처음부터 만들려면 R2618 출력이 없는 별도 복제본에서 같은 환경으로 `python research/evaluations/rtm_carry_online_current_pool_posterior.py`를 실행한다.
+
+## 기록의 오류 확률을 언제 갱신하면 손해가 생겼을까
+
+[학습과 추론의 입력을 교차](experience-trust-followup.md#r26242627-갱신-효과를-학습과-추론으로-나눈-결과)했다. Qwen3.5-0.8B에서 추론 시 갱신의 평균 효과는 네 지표 모두 손해였다. 학습 시 갱신의 평균 효과는 전체에서는 손해, 규칙 복귀 구간에서는 이득이었다. 직접 계산을 포함한 32개 양측 동시 구간이 모두 0을 포함해 어느 쪽이 손해의 원인인지는 확정하지 못했다.
+
+## 확인한 사실을 다른 기록에 얼마나 넓게 적용할까
+
+[원본을 확인한 기록을 보존하는 세 방식](experience-trust-followup.md#r26282635-확인한-사실을-다른-기록에-전파하는-범위를-학습한-결과)을 Qwen3.5-0.8B에서 비교했다. 확인한 기록만 고치는 방식보다 RTM이 개발 이력의 전체 평균 Brier를 경보 0.00007117, 넷째 0.00003478 낮췄다. 두 차이는 60개 비교의 동시 하한이 양수였다. 공동 갱신을 그대로 적용하면 두 일정 모두 평균 오차가 더 낮았다. 규칙 복귀 구간의 보호 조건에도 미달해 채택하지 않았다.
+
+재현 목록은 세 예측이 담긴 R2630을 읽는다. 원본에서 확률을 다시 계산해 검산하려면 같은 환경으로 `python research/evaluations/rtm_carry_online_current_pool_propagate.py`를 실행한다.
+
+## 확인한 기록에서 다른 기록으로 전파하는 효과가 네 모델에서 재현됐을까
+
+[새 로컬 HTTP·MCP 요청 16,384건](experience-trust-followup.md#r26532655-네-모델에서-확인한-사실의-전파-효과를-검증한-결과)에서 네 모델은 같은 방식으로 학습한 직접 결합보다 16개 조건 모두 전체 평균 Brier가 작았다. 인접한 오류까지 반영한 공동 갱신 f와 비교하면 2개 조건에서만 평균상 앞섰고 규칙 복귀에서는 0개였다. 136개 동시 하한 중 양수는 없었다. 네 모델 모두 시점 이동과 넷째 확인이 겹친 조건에서 규칙 복귀 보호 기준에 미달했다.
+
+저장한 자료로 재채점할 때는 아래 재현 목록의 `check_result`와 검산을 사용한다. 원본 관측에서 모델 판독을 다시 만들 때는 측정 결과 파일이 없는 별도 복제본과 같은 체크포인트를 쓴다. 시간 정보가 달라질 수 있으므로 판독 점수와 오차를 비교한다. 아래 절차는 새 목표 응답을 조회하지 않는다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+s=research/evaluations/rtm_carry_online_current_spread
+r=research/results/rtm-autoresearch
+python "${s}_inputs.py"
+python "${s}_responses.py"
+python "${s}_laws.py"
+hash=$(shasum -a 256 "$r-2646-responses.npz" | cut -c1-64)
+python "${s}_read.py" "$QWEN_08" "$hash"
+python "${s}_transfer.py" "$QWEN_2B" 2B "$r-2648-response-2b.npz" "$hash"
+python "${s}_transfer.py" "$OLMO_1" olmo-1b "$r-2649-response-olmo.npz" "$hash"
+python "${s}_transfer.py" "$GEMMA_E2B" gemma-e2b "$r-2650-response-gemma.npz" "$hash"
+python "${s}_frozen.py" $(shasum -a 256 "$r-2647-response-08.npz" "$r-2648-response-2b.npz" "$r-2649-response-olmo.npz" "$r-2650-response-gemma.npz" | cut -c1-64)
+```
+
+## 직접 결합의 조정 폭을 줄이면 내부 판독의 이득이 남을까
+
+[같은 시험에서 예측의 폭을 맞춘 사후 진단](experience-trust-followup.md#r26562659-직접-결합의-조정-폭을-줄인-비교)에서는 네 모델 모두 내부 후보의 전체 평균 이득이 사라졌다. 네 모델에 걸쳐 원래 직접 결합보다 내부 후보가 평균 Brier를 0.00000524 낮췄고, 직접 결합을 상수 비중 쪽으로 당긴 방식은 0.00000658 낮췄다. 후자는 시험 입력에서 내부 모델의 예측을 사용해 조정 폭을 정했다. 독립적으로 검증한 직접 계산 정책은 아니다.
+
+## 훈련 이력만으로 정하면 경험마다 갱신 범위를 다르게 할까
+
+[마지막 계수를 여덟 번 나누어 학습한 결과](experience-trust-followup.md#r26602666-훈련-이력으로-결정한-조정-폭과-개발-결과), Qwen3.5-0.8B의 내부 판독에 따라 갱신 범위를 조절하는 비중은 0이었다. 확인한 원본은 유지했다. 개발 이력 384개에서 두 일정 모두 이전보다 평균 오차가 줄었지만 이 단계의 관계 판독을 끈 경우와 예측이 같았다. 관련 기록의 오류 가능성을 함께 계산하는 방식보다 전체와 규칙 복귀 오차가 컸다.
+
+## 조정 폭만 바꾸면 공동 갱신을 따라갈 수 있을까
+
+[개발 정답을 본 뒤 가장 유리한 폭을 계산해도](experience-trust-followup.md#r26672670-네-조정-방향에서-가능한-최저-오차), 두 일정에서 전체와 규칙 복귀의 최선은 경험별 조정을 끈 지점이었다. 내부 판독을 포함한 네 방식 모두 그 지점에서도 공동 갱신보다 오차가 컸다. 반대로 검사 장치 고장 중에는 내부 조정을 가장 크게 할 때 그 구간의 오차가 가장 작았다. 실제 고장을 미리 알 수 있는지는 별도 문제다.
+
+## 검사 장치가 고장 난 동안에는 경험별 판단이 도움이 됐을까
+
+[기존 네 모델 시험의 원인별 재분석](experience-trust-followup.md#r26712674-검사-장치-고장과-규칙-변경에서-반대로-나타난-평균-차이)에서 검사 장치 고장 중에는 네 모델 모두 공동 갱신보다 평균 오차가 작았다. 실제 규칙 변경과 복귀에서는 모두 컸다. 고장 중에도 확인 시점이 달라진 환경에서 넷째 기록을 확인하면 네 모델 모두 뒤졌다. 48개 동시 구간이 모두 0을 포함했고, 실제 고장 여부는 채점에만 썼다.
+
+## 확인한 기록과 관련 기록의 영향이 충돌하면 어떻게 할까
+
+[개발 이력 384개에서 확인한 결과](experience-trust-followup.md#r26752680-충돌할-때만-갱신-범위를-조절한-결과), 충돌할 때만 RTM의 전파 비율을 쓰면 항상 쓸 때보다 오차가 줄었다. 하지만 규칙 복귀 때는 고장 때보다 두 배 이상 자주 충돌했다. 두 일정의 전체 및 복귀에서 관련 기록을 항상 함께 갱신하는 직접 계산의 평균 오차가 더 작았다.
+
+## 변화나 고장이 진행 중일 가능성이 낮으면 어떻게 할까
+
+[훈련 이력에서 반영 비중을 학습](experience-trust-followup.md#r26812688-추정한-변화와-고장-확률에-따라-전파-범위를-조절한-결과)하자 이전에 충돌할 때마다 썼던 내부 조정을 전체 요청의 1.81%와 1.34%에서만 사용했다. 두 일정에서 공동 갱신보다 규칙 복귀 오차가 소폭 작고 전체 오차는 컸다. 관계 제거와의 차이는 불확실했고, 경보로 확인하면 복귀 구간에서 추가 확인을 무시할 때보다 손해가 남았다.
+
+## 네 모델의 차이는 판독과 외부 비중 중 어디서 생겼을까
+
+[기존 네 모델 시험에서 반영 비중을 맞춰 다시 비교](experience-trust-followup.md#r26892693-반영-비중과-내부-판독을-나눠서-비교한-결과)했다. 네 모델 모두 이전 내부 방식보다 전체 오차가 줄었지만 공동 갱신보다 전체와 복귀 오차가 컸다. 직접 결합에 같은 비중을 적용하면 전체의 평균 이득은 모델에 따라 부호가 달랐다. 40개 동시 구간은 모두 0을 포함했다.
+
+## 과거와 지금의 규칙이 다를 때 확인한 사실을 어디까지 적용할까
+
+[두 시점의 규칙이 다를 가능성을 함께 계산한 결과](experience-trust-followup.md#r26942703-규칙이-다른-경우에만-확인-효과를-제한한-결과), 다른 규칙일 때의 조건부 예측을 유지하면 공동 갱신보다 규칙 복귀 오차가 두 일정에서 소폭 줄었다. 전체 오차는 한 일정에서만 줄었다. 현재까지는 직접 계산의 효과다.
+
+## 세 가지 신뢰 비중을 모델 내부의 두 쓰기와 함께 학습하면?
+
+[Qwen3.5-0.8B에 학습한 338개 매개변수](experience-trust-followup.md#r27042712-규칙-차이와-두-조건부-예측의-반영-비중을-분리해-학습한-결과)는 규칙 차이의 확률, 다른 규칙일 때의 예측, 같은 규칙일 때의 예측을 각각 조절한다. 한 비중을 쓰는 내부 대조보다 규칙 복귀 평균 오차가 두 일정 모두 줄었다. 공동 갱신과 같은 크기의 직접 결합보다 전체 평균 오차가 두 일정 모두 컸다. 관계 쓰기를 제거해도 효과가 거의 같았다.
+
+저장한 가중치와 점수로 아래 목록에서 채점을 재현할 수 있다. 가중치를 다시 학습할 때는 Qwen3.5-0.8B의 기존 체크포인트 경로를 `QWEN_08`로 두고 아래 명령을 쓴다. 입력·가중치·출력 배열을 기존 파일과 비교한다. 시간은 장비에 따라 달라진다.
+
+```sh
+python research/evaluations/rtm_carry_online_current_pool_conditional_fit.py "$QWEN_08"
+```
+
+## 다른 규칙의 경험을 약하게 반영하는 방향을 스스로 배울까
+
+[초기값만 바꾼 개발 시험](experience-trust-followup.md#r27132720-중립과-반대-초기값으로-학습한-결과)에서 중립으로 출발한 RTM은 같은 규칙의 경험을 더 강하게 반영했다. 직접 결합과 시간 특징만 쓰는 대조도 같은 방향을 배웠다. 반대 초기값의 내부 후보는 평균에서 이 방향을 회복하지 못했다. 두 초기화 모두 경보에서 관계 제거보다 전체 오차가 작고 복귀 오차는 컸다. 재학습에는 `python research/evaluations/rtm_carry_online_current_pool_intercepts_fit.py "$QWEN_08"`를 쓴다.
+
+## 변화 시점이 달라져도 기존 경험을 믿어야 할까?
+
+[독립 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/bc558582) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/0bc73750) · [결과](../research/results/rtm-autoresearch-2739-boundary.json) · [관계 쓰기의 영향 범위](../research/results/rtm-autoresearch-2743-limits.json)
+
+기존 네 계열의 새 HTTP·MCP 요청 16,384건에서 한 번 확인한 기록을 반영하는 내부 RTM과 무시하는 방식을 비교했다. 통상 시점에서는 네 모델 모두 두 일정에서 전체 평균 오차가 작았다. 변화 시점을 옮긴 환경에서는 네 모델 모두 두 일정에서 오차가 커졌다. 두 환경은 별도 이력을 사용했다. 시점만 바꾼 동일 요청의 인과 비교로 해석하지 않는다.
+
+관련 기록의 오류까지 함께 갱신하는 직접 계산보다 RTM의 평균 오차가 작은 조건은 전체에서 12/16, 원래 규칙이 돌아온 뒤에는 4/16이었다. 주 비교 136개와 중립 초기화 보조 비교 32개에서 각각 동시 하한이 양수인 경우가 없었다. 주 후보에서 관계 쓰기 자체가 바꿀 수 있는 Brier 차이의 최대 절댓값은 모든 조건에서 확인 반영과 무시 사이의 기준 폭의 0.14% 미만이었다. 중립 초기화는 영향력을 키웠으나 규칙 복귀 평균 오차가 네 조건에서 모두 관계 제거보다 컸다. 네 모델 모두 미채택이다.
+
+## 경험마다 계산한 값을 훈련 평균으로 바꾸면?
+
+[개발 진단 등록](https://github.com/JDeun/relational-tool-memory/commit/a20976f9) · [훈련 판독](../research/results/rtm-autoresearch-2747-training-readouts.npz) · [개발 결과](../research/results/rtm-autoresearch-2750-average.json)
+
+Qwen3.5-0.8B의 중립 초기화에서 관계 쓰기를 끌 때 사라지는 전체 평균 이득의 98.65%와 97.69%가 각각 경보와 넷째 일정에서 훈련 평균만으로도 남았다. 네 내부 상호작용 출력을 고정해도 시간과 확인 결과를 처리하는 다른 계산은 유지했다. 개별 경험에 맞춰 내부 출력을 달리한 이득은 48개 비교에서 입증되지 않았다. 개발 이력 384개에서 얻은 진단으로, 이 비율은 모델 전체의 정확도가 아니다.
+
+## 환경이 바뀔 때 생기는 손해도 공통 보정으로 설명될까?
+
+[사후 진단 등록](https://github.com/JDeun/relational-tool-memory/commit/bdf6cc0d) · [재분석](../research/results/rtm-autoresearch-2755-average.json)
+
+이미 채점한 16,384건에 훈련 평균 대체를 적용했다. Qwen 0.8B 중립 후보가 변화 시점을 옮긴 환경에서 관계 제거보다 보인 전체 평균 손해의 99.50%, 100.10%가 개별 판독을 고정해도 남았다. 통상 환경에서 이득이 남은 비율은 96.71%, 39.90%였다. 개별 조정의 이득을 공통 보정과 분리할 필요가 있다. 새 독립 시험으로 세지 않는다.
+
+## 변화 시점을 옮기면 확인 결과를 무시해야 할까?
+
+[다섯 시험의 공통 계산](../research/results/rtm-autoresearch-2769-verification.json) · [공통 보정 고정 실험](../research/results/rtm-autoresearch-2764-reference.json)
+
+R2739에서 변화 시점을 옮겼을 때 확인을 무시하는 편이 나았던 현상은 앞선 네 시험에서는 나타나지 않았다. 총 1,280개 이력과 81,920건의 요청에 같은 직접 계산을 대조했다. 경보 일정에서는 두 환경 모두 원본 확인을 반영하면 전체 평균 오차가 줄었고 동시 95% 구간도 양수였다. 규칙 복귀만 보면 두 일정, 두 환경 모두 차이가 불확실했다. 여러 시험의 어댑터 점수를 합치지 않았다.
+
+개발 이력에서 공통 계산을 고정하고 각 경험과 대표 입력의 차이를 학습한 Qwen3.5-0.8B는 같은 절차로 학습한 직접 결합보다 네 평균 오차가 작았다. 직접 결합과 관계 제거에 대한 동시 우위가 없고 경보 일정의 복귀 보호 기준에 미달했다.
+
+## 같은 가중치를 다섯 시험에 적용하면 내부 기억의 이득이 남을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ab06ae8e) · [전체 결과](../research/results/rtm-autoresearch-2779-verification.json)
+
+다섯 시험의 관측으로 Qwen3.5-0.8B와 대조군을 다시 계산했다. R2760의 내부 어댑터는 두 환경과 두 일정 네 조건 모두에서 관계 쓰기를 끌 때보다 전체 평균 오차가 컸다. 원래 규칙이 돌아온 뒤에는 공동 갱신보다 네 조건 모두에서 평균 오차가 작았다. 어느 쪽도 32개 동시 구간에서 통계적으로 입증되지 않았다. 같은 절차로 학습한 직접 결합에 비해서는 전체 3/4, 복귀 1/4에서 내부 평균 오차가 작았다. 기존 자료를 이용한 사후 진단이다.
+
+## 임시 규칙에서 얻은 경험만 복귀 뒤에 약하게 쓰면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/25f6670a) · [계산과 채점](../research/evaluations/rtm_carry_online_current_pool_regime_paths_score.py) · [결과](../research/results/rtm-autoresearch-2788-direction.json)
+
+원래 규칙으로 돌아왔을 가능성에 따라 임시 규칙 때 만든 기록의 영향을 줄였다. 개발 이력 384개에서 모든 관련 기록을 함께 갱신할 때와 비교해 전체 평균 오차는 두 일정 모두 소폭 줄었다. 복귀 구간은 경보 때 확인하면 개선되고 넷째 기회에 확인하면 악화됐다. 공동 갱신에 대한 네 차이 모두 동시 신뢰하한이 0 이하였다. 직접 계산의 진단이다.
+
+## 복귀 뒤 임시 경험의 영향을 얼마나 줄일지 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/cdaf6a7d) · [학습 중단과 수정](https://github.com/JDeun/relational-tool-memory/commit/34323336) · [채점](../research/evaluations/rtm_carry_online_current_pool_reversion_score.py) · [결과](../research/results/rtm-autoresearch-2796-reversion.json)
+
+Qwen3.5-0.8B의 새 내부 어댑터는 이전 R2760보다 두 일정에서 전체 평균 오차가 줄고 규칙 복귀 오차가 늘었다. 관계 기억을 끄거나 직접 계산으로 대체했을 때보다 두 일정 모두 전체 평균 오차가 약간 컸다. 이 차이들은 통계적으로 확실하지 않았다. 경보 일정에서 확인을 무시할 때보다 복귀 오차가 커 채택하지 않았다.
+
+## 조정 폭을 아무리 잘 골라도 복귀 손해가 남을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/52d27a0c) · [하한 계산](../research/evaluations/rtm_carry_online_current_pool_reversion_limit.py) · [결과](../research/results/rtm-autoresearch-2800-limit.json)
+
+개발 이력의 경보 일정에서 원래 규칙이 돌아온 뒤의 요청 1,423개를 따로 봤다. 정답을 미리 알고 매번 가장 좋은 비중을 골라도 임시 규칙에 해당하는 조건부 예측만 되돌리는 방법은 확인을 무시할 때보다 평균 오차가 컸다. 반대 방향까지 조절해도 같았다. 이 표본과 일정에서 해당 조정 범위가 좁다는 증거다. RTM 전체의 한계로 확대하지 않는다.
+
+## 확인 결과를 이번 요청에서만 빼고 다시 쓸 수 있게 하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/bfd417da) · [판독](../research/results/rtm-autoresearch-2804-withhold.npz) · [결과](../research/results/rtm-autoresearch-2808-withhold.json)
+
+개발 이력 384개에서 Qwen3.5-0.8B의 내부 RTM이 직접 결합과 관계 제거보다 두 일정의 전체와 규칙 복귀 네 지표 모두 평균 오차가 작았다. 공동 갱신보다 앞선 지표는 하나였다. 이 차이들은 통계적으로 확실하지 않았다. 확인 결과를 완전히 보류한 비율은 약 0.30%였다. 경보 뒤 규칙 복귀를 보호하지 못해 채택하지 않았다.
+
+## 한번 낮춘 신뢰를 회복할 수 있게 하면 예측이 좋아질까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/e6ee7209) · [계산](../research/evaluations/rtm_carry_online_current_pool_withhold_resume.py) · [결과](../research/results/rtm-autoresearch-2812-resume.json)
+
+같은 가중치로 한 번 낮춘 신뢰를 다시 높이지 못하게 했을 때와 비교했다. 부분 보류도 포함하면 유효 요청의 약 22~23%에서 내부 RTM의 예측이 달라졌다. 경보 일정은 전체 평균 오차가 줄고 규칙 복귀 평균 오차가 커졌다. 넷째 일정은 반대 방향이었다. 스무 개 동시 구간 모두 0을 포함했다.
+
+## 새 관측이 들어올 때까지만 기다리면 어떨까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/0cff0766) · [계산](../research/evaluations/rtm_carry_online_current_pool_withhold_release.py) · [결과](../research/results/rtm-autoresearch-2816-release.json)
+
+새 관측이 있을 때만 보류를 풀 수 있게 하자 매 요청 재사용 대비 두 일정에서 전체와 규칙 복귀 오차가 모두 커졌다. 네 차이의 동시 구간 모두 0을 포함했다. 경보 때 규칙 복귀를 보호하지 못했다. 검사 응답의 내용이 기존 경험을 지지하는지는 별도로 살펴야 한다.
+
+## 새 응답이 과거 경험의 재사용을 지지할 때만 보류를 풀면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/085b201d) · [가린 응답 복원](../research/evaluations/rtm_carry_online_current_pool_withhold_evidence.py) · [결과](../research/results/rtm-autoresearch-2824-evidence.json)
+
+개발 이력 384개에서 새 응답이 과거 기록의 만료 가능성을 낮출 때만 신뢰를 다시 높였다. 새 응답이 올 때마다 해제하는 경우보다 경보 일정의 규칙 복귀 평균 오차가 작았고 넷째 일정에서는 컸다. 두 차이 모두 불확실했고 확인을 무시한 경우보다 두 일정 모두 복귀 평균 오차가 컸다.
+
+## 첫 후속 응답의 증거 강도를 관계 기억에 직접 쓰면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/a62e62ca) · [학습](../research/evaluations/rtm_carry_online_current_pool_response_write_fit.py) · [결과](../research/results/rtm-autoresearch-2834-response-write.json)
+
+Qwen3.5-0.8B의 개발 이력 384개에서 첫 후속 응답의 증거 강도를 관계 쓰기에 넣었다. 두 일정의 전체와 규칙 복귀 네 지표 모두에서 관계 제거, 직접 결합, 공동 갱신과 부호 반전 대조보다 평균 오차가 컸다. 이 차이들은 통계적으로 확실하지 않았다. 두 일정 모두 복귀 보호에 실패해 채택하지 않았다.
+
+## 실제 응답을 넣어야 두 번 읽는 비용만큼 나아질까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7fab197a) · [같은 횟수로 판독](../research/evaluations/rtm_carry_online_current_pool_response_write_slopes.py) · [결과](../research/results/rtm-autoresearch-2840-slopes.json)
+
+같은 모델에서 실제 응답을 넣어 두 번 읽는 방식과 미리 정한 두 값을 읽고 나중에 응답에 따라 선형으로 계산하는 방식을 비교했다. 실제 응답을 넣었을 때 두 일정 모두 전체 평균 오차가 컸고 복귀 오차는 작았다. 외부 대조 다섯 가지의 평균에는 네 지표 모두 뒤졌다. 16개 차이의 동시 구간이 모두 0을 포함했다.
+
+## 후속 응답의 증거 방향을 뒤집는 편이 나을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/06aeea80) · [저장한 판독](../research/results/rtm-autoresearch-2848-response-read.npz) · [결과](../research/results/rtm-autoresearch-2853-response-panel.json)
+
+기존 다섯 시험의 81,920개 요청에서 부호 반전은 변화 시점을 옮긴 두 일정에서만 전체 평균 오차가 작았다. 원래 부호로 쓴 내부 RTM은 규칙 복귀에서 관계 제거와 직접 결합보다 네 조건 모두 평균 오차가 작았다. 전체에서는 관계 제거보다 한 조건에서만 앞섰다. 이 차이들은 통계적으로 확실하지 않았고 시점을 옮긴 넷째 일정에서 검사 장치 고장 중 보호에 실패했다. 기존 자료를 다시 분석한 결과다.
+
+## 규칙 복귀 이득은 일부 이력에 집중됐을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/1b8e2573) · [계산](../research/evaluations/rtm_carry_online_current_pool_response_panel_influence.py) · [결과](../research/results/rtm-autoresearch-2858-influence.json)
+
+R2853에서 내부 RTM이 두 대조보다 규칙 복귀 평균 오차가 작았던 여덟 비교 중 두 개는 시험 하나를 제외하면 방향이 바뀌었다. 각 비교에서 양의 기여가 큰 다섯 이력이 양의 기여 합의 70.3~99.4%를 차지했다. 변화 시점을 옮긴 환경에서는 확인한 기록에 오류가 있을 때만 내부 방식의 복귀 평균 오차가 작았다. 조건별 32개 동시 구간 모두 0을 포함했다.
+
+## 확인한 기록이 틀렸을 때만 후속 관계 쓰기를 켜면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/590b3b46) · [계산](../research/evaluations/rtm_carry_online_current_pool_response_panel_confirmed.py) · [결과](../research/results/rtm-autoresearch-2862-confirmed.json)
+
+다섯 시험 재생에서 후속 내부 판독이 필요한 경로의 가중 비중이 18.83~19.58%였다. 변화 시점을 옮긴 환경에선 두 일정 모두 전체와 복귀 평균 오차가 항상 켜거나 끈 경우보다 작았다. 통상 환경에서는 방향이 엇갈렸고 이 차이는 통계적으로 불확실했다. 시점 이동 넷째 일정의 검사 장치 고장 중에는 확인 무시보다 오차가 여전히 컸다.
+
+## 오류가 없는 경로의 후속 판독을 실제로 생략하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/e2f2618f) · [시간 원본](../research/results/rtm-autoresearch-2866-skip.json) · [검산](../research/results/rtm-autoresearch-2868-skip.json)
+
+오류 경로를 실험 확률에 맞춰 펼쳐 실행했다. Qwen3.5-0.8B의 후속 판독 구간에서 항상 내부 36.58초, 조건부 내부 7.43초, 같은 조건의 직접 결합 0.00350초였다. 세 번 측정한 중앙값이다. 모든 계산 뒤에 선택한 R2862와 같은 예측을 유지하면서 조건부 내부의 판독 시간을 79.7% 줄였다. 전체 모델의 응답 시간은 측정하지 않았다.
+
+## 오류를 확인한 뒤에만 관계를 쓰면 다른 모델에도 도움이 될까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/5e2b2c37) · [네 모델 비교](../research/results/rtm-autoresearch-2878-transfer.json) · [모델별 표와 재현](experience-trust-followup.md#r28692878-오류-확인-후-쓰기의-네-모델-비교-결과)
+
+같은 다섯 시험의 81,920개 요청에서 네 모델 모두 통상 조건의 전체 오차가 확인을 무시했을 때보다 작았다. 같은 조건의 직접 계산과 관계 제거 대비 유의한 개선은 없었다. 시점 이동 때 두 일정의 전체와 복귀에서 두 대조 모두보다 평균 오차가 작았던 모델은 Qwen3.5-0.8B 하나였다. 넷째 기회에 확인하면 이 환경의 검사 장치 고장 구간에서 네 모델 모두 보호 기준을 통과하지 못했다.
+
+## 손해를 피하려면 반드시 조절 시점을 앞당겨야 할까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/b9ec2d53) · [상한과 기여도](../research/results/rtm-autoresearch-2902-limits.json)
+
+기존 다섯 시험에서 변화 시점을 옮기고 넷째 기회에 확인했을 때, 고장 중 실제 이득은 미확인 대비 −30.237이었다. 정답을 미리 알고 고르면 현재 허용한 순간에만 비중을 바꿔도 상한이 +446.837이었다. 단위는 Brier 차이의 백만 배다. 이 결과만으로 조절 시점이 너무 늦다고 결론낼 수 없다. 정답을 쓰는 상한은 실현 가능한 개선량을 의미하지 않는다.
+
+## 오류 후에 확인의 영향을 일괄적으로 줄이면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/4b951ab2) · [이차식과 구간](../research/results/rtm-autoresearch-2907-shrink.json)
+
+기존 다섯 시험에서 오류를 확인하고 후속 증거를 받으면 확인의 영향을 20% 줄였다. 고장 중의 손해는 사라졌지만 통상 넷째에서 규칙 복귀 손해가 새로 생겼다. 모든 보호 조건을 평균으로 만족하는 완화율은 내부 10.75~17.29%, 직접 결합 10.77~11.90%, 관계 제거 10.48~13.84%였다. 이 구간은 기존 자료에 맞춘 결과다.
+
+## 오류를 확인한 때만 관계를 쓰는 효과가 새 시험에서 반복됐을까?
+
+[주 등록](https://github.com/JDeun/relational-tool-memory/commit/b688e8f2) · [보조 등록](https://github.com/JDeun/relational-tool-memory/commit/6b13637f) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/09e6541f) · [주 결과](../research/results/rtm-autoresearch-2898-confirmed.json) · [보조 결과](../research/results/rtm-autoresearch-2912-attenuation.json)
+
+기존 422,144개와 ID가 겹치지 않는 새 로컬 요청 16,384개를 사용했다. 확인을 무시했을 때보다 네 모델의 전체 평균 오차는 네 조건 모두 0.040~0.071% 작았다. 160개 주 비교에서 양수인 동시 하한은 없었다. 규칙 복귀에서 Gemma가 같은 조건의 직접 결합보다 앞서던 이전 방향은 네 조건 모두 뒤집혔다. 완화 비율을 조절한 두 보조 후보도 각각 보호 조건 20개 중 여섯 개에서 평균 손해가 있었다. [독립 시험과 같은 자료의 보조 분석](experience-trust-followup.md#r2898r2912-오류-확인-후-쓰기와-완화의-독립-시험-결과)
+
+## 신뢰 비중을 고장과 규칙 변경에 따로 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/dd1f8a2d) · [학습한 계수와 평가](../research/results/rtm-autoresearch-2919-causes.json)
+
+기존 다섯 시험 중 네 개로 학습하고 하나로 평가하는 과정을 다섯 번 반복했다. 이동 넷째의 고장 중 단일 비율의 손해는 7.720, 원인별 비율의 손해는 1.110이었다. 같은 조건의 규칙 복귀는 이득 4.417에서 손해 3.037로 바뀌었다. 단위는 미확인 대비 Brier 차이의 백만 배다. 학습된 세 비율 가운데 고장에 대한 완화 계수는 다섯 번 모두 0이었다.
+
+## 오류가 확인된 뒤에만 조절하는 구조로 피할 수 없는 손해가 있을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7628d0f3) · [구간별 계산](../research/results/rtm-autoresearch-2924-limits.json)
+
+새 시험에서 변화 시점을 옮기고 경보 때 확인한 뒤 검사 장치가 복구된 865개 요청을 분석했다. 전달 오류가 발견되고 후속 증거까지 온 경우만 조절하면 정답을 미리 알고도 네 모델 모두 미확인보다 Brier가 최소 0.00000878 컸다. 현재 정책에서 바꿀 수 없는 경로의 손해 때문이다. 이 결과는 해당 표본과 조절 범위에 한정된다.
+
+## 전달이 정확한 기록의 영향도 복구 추정치에 따라 줄이면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/463e581a) · [여섯 시험의 사후 분석](../research/results/rtm-autoresearch-2930-agreement.json)
+
+확인한 과거 기록 때보다 지금의 복구 추정치가 높아지면 그 차이만큼 확인의 영향을 줄였다. 정작 바꾸려던 고장 복구 구간에서 미확인 대비 손해가 352.376에서 373.632로 늘었다. 단위는 Brier 차이의 백만 배다. 이전 다섯 시험과 새 시험 각각에서 네 조건의 전체 오차도 모두 커져 이 규칙을 채택하지 않았다.
+
+## 원본과 일치하는 경로만 별도로 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/27bb473e) · [교차 학습한 계수와 결과](../research/results/rtm-autoresearch-2938-agreement-fit.json)
+
+기존 다섯 시험에서 한 시험씩 제외하고, 기록이 맞아도 후속 증거에 따라 확인 결과의 영향을 다시 학습했다. 내부 RTM에서 이를 끈 경우보다 전체 평균 오차가 감소한 곳은 네 조건 중 한 곳이고 복귀에서는 두 곳이었다. 고장 중 손해도 남아 미채택했다. [학습 방법과 대조별 차이](experience-trust-followup.md#r29312938-원본과-일치한-경험에-대한-별도-판독-학습-결과)
+
+## 기존 비중이 0이나 1이면 추가 학습으로 바꿀 수 있을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/e6d0924b) · [계산](../research/results/rtm-autoresearch-2944-capacity.json)
+
+기존 다섯 시험에서 일치 경로의 추가 판독 대상 중 82.0~90.6%는 R2938이 보류 비중을 바꿀 수 없었다. 시점 이동 넷째의 고장 구간에서는 정답을 알아도 미확인보다 Brier가 최소 0.00002850가량 컸다. 기존 계수만 더 학습해서 이 구간의 손해를 없앨 수 없다.
+
+## 한 번 전부 믿거나 무시한 경험도 다시 판단하게 하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/59034df2) · [학습과 결과](../research/results/rtm-autoresearch-2950-reconsider.json)
+
+기존 신뢰 결정이 0이나 1일 때도 후속 관측에 따라 바꿀 수 있게 했다. 기존 다섯 시험에서 Qwen3.5-0.8B의 이동 넷째 고장 중 손해는 기존 학습 30.259, 양 끝에서만 수정 35.696, 모든 비중에서 수정 33.094였다. 단위는 미확인 대비 Brier 차이의 백만 배다. 두 수정안 모두 기존 학습보다 전체에서 네 조건 중 한 곳만 유리했다. [구간별 비교](experience-trust-followup.md#r29452950-포화된-경험의-재검토와-두-학습-규칙-비교)
+
+## 새 결정의 폭만 줄이면 해결될까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/d6b9aeb4) · [상태별 결과](../research/results/rtm-autoresearch-2955-parts.json)
+
+기존 다섯 시험의 통상 경보에서 추가 학습 전보다 늘어난 오차의 약 93%는 확인 결과를 전부 반영하던 경로에서 나왔다. 이동 넷째 고장 중에는 정답을 보고 원래 보류 수준별로 가장 좋은 축소율을 골라도 내부 방식의 미확인 대비 손해가 30.036 남았다. 단위는 Brier 차이의 백만 배다.
+
+## 과거 경험의 비중을 늘리거나 줄일 때의 손익을 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/9c223215) · [계수와 결과](../research/results/rtm-autoresearch-2962-signed.json)
+
+Qwen3.5-0.8B에서 전달 내용이 원본과 일치할 때도 경험의 비중을 양쪽으로 조절하도록 학습했다. 기존 다섯 시험의 이동 경보에서 규칙 복귀 예측은 개선됐지만, 전체 오차는 네 조건 모두 추가 학습 전보다 커졌다. 통상 넷째 기회에 확인하면 복귀 때 확인을 무시한 경우에도 밀렸다. 이 변경은 채택하지 않았다.
+
+## 같은 요청에서 기억이 다르게 전달되면 판단도 흔들릴까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/d6575f7a) · [경로별 분산과 평균 오차](../research/results/rtm-autoresearch-2968-dispersion.json)
+
+과거 경험의 비중을 양방향으로 조절하자 네 조건 모두 전달 방식에 따른 예측 차이가 줄었지만 평균 예측이 정답에서 더 멀어졌다. 반대로 변화 시점을 옮기고 넷째 기회에 확인한 경우, 기존 방식이 고장 중에 손해를 본 이유는 경로에 따라 예측이 크게 달라졌기 때문이다. 같은 요청의 여러 경로를 비교한 사후 분석이며 실제 예측에는 한 경로만 쓴다.
+
+## 학습할 때만 전달 경로 차이에 벌점을 주면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/15fa3262) · [계수와 시험별 결과](../research/results/rtm-autoresearch-2975-paired-cost.json)
+
+분산 벌점을 두 배로 높이자 변화 시점을 옮긴 두 일정에서는 전체와 규칙 복귀 모두 내부 방식이 같은 학습을 한 직접 결합과 관계 제거보다 평균적으로 앞섰다. 그러나 넷째 기회에 확인하면 고장 중의 손해가 더 커졌고 통상 조건에서는 기존 판독을 이기지 못했다. 개발 자료에서 나온 차이로 두 후보 모두 채택하지 않았다.
+
+## 요청마다 가장 유리한 신뢰 판단을 골라도 손해가 남을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/9b5bf2df) · [구간별 상한](../research/results/rtm-autoresearch-2980-routing-bound.json)
+
+변화 시점을 옮기고 넷째 기회에 확인한 고장 구간에서, 정답을 보고 다섯 내부 방식의 예측을 요청마다 자유롭게 섞어도 확인 무시보다 오차가 컸다. 다섯 예측이 같은 경로의 손해 262.190을 나머지 경로에서 얻을 수 있는 최대 이득 257.175로 상쇄할 수 없었다. 단위는 Brier 차이의 백만 배다. 이 결과는 다섯 예측 사이에서만 고르는 방법에 한정된다.
+
+## 확인 결과를 다음 관측 전까지 보류하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/fdbd9453) · [구간별 손익과 기여](../research/results/rtm-autoresearch-2986-deferral.json)
+
+Qwen3.5-0.8B의 기존 다섯 시험에서 다음 관측 전까지 확인의 영향을 빼자 규칙 복귀 오차가 네 조건 모두 줄었다. 변화 시점을 옮겨 넷째 기회에 확인한 고장 구간에서도 확인 무시 대비 손해 30.237이 이득 22.965로 바뀌었다. 그러나 전체 오차는 기존 방식보다 네 조건 모두 늘었다. 단위는 Brier 차이의 백만 배다.
+
+## 다음 관측 전까지 몇 퍼센트를 믿어야 할까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/3ed9c647) · [반영 가능 범위](../research/results/rtm-autoresearch-2992-partial.json)
+
+기존 다섯 시험에서 모든 확인 결과를 절반만 반영하면 네 복귀에서 모두 개선됐다. 그러나 통상 경보의 전체 성능을 유지하려면 100%를 반영해야 하고, 이동 넷째 고장에서 확인 무시보다 나빠지지 않으려면 최대 48.73%까지만 반영할 수 있었다. 이 두 기준을 동시에 만족하는 하나의 고정 비율은 없었다.
+
+## 확인 직후 관계 기억을 읽어 기록마다 반영 비율을 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/3d3f7b94) · [학습 계수와 비교](../research/results/rtm-autoresearch-3000-neutral.json)
+
+기존 다섯 시험에서 일치와 오류에 서로 다른 고정 비율을 써도 전체 성능과 고장 보호를 함께 달성할 수 없었다. 기록별로 학습하니 내부 방식이 기존보다 네 복귀에서 나아졌지만 전체 세 곳에서 밀렸다. 같은 계수에서 관계를 끈 대조보다는 네 전체에서 앞섰고 네 복귀에서는 뒤졌다. 공통 입력만 따로 학습한 대조와 비교하면 전체 두 곳에서 앞섰다.
+
+## 확인 직후에 개별 기록의 신호가 꼭 필요할까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/bb5d9b4d) · [평균과 시험별 결과](../research/results/rtm-autoresearch-3007-neutral-cells.json)
+
+첫 후속 관측 이후의 판독을 같게 두고 확인 직후의 내부 신호만 바꿨다. 신호를 0으로 바꾸면 네 조건 모두 전체 성능이 떨어졌지만, 일치 여부와 확인 순번별 평균으로 바꾸면 경보 일정 두 곳의 전체 오차가 오히려 줄었다. 관계 신호가 0보다 좋다는 사실만으로 개별 기록이 유용하다고 볼 수 없다.
+
+## 공통 판단을 고정하고 기록별 차이만 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/d2c22258) · [계수와 시험별 결과](../research/results/rtm-autoresearch-3015-centered.json)
+
+기존 다섯 시험에서 Qwen3.5-0.8B의 내부 판독이 네 전체에서 기존 판독, 직접 결합과 관계 제거보다 평균 오차가 작았다. 첫 후속 관측 이후를 동일하게 맞춰도 직접 결합보다 앞섰다. 그러나 작은 MLP가 네 전체에서 내부 판독을 이겼다. 이동 넷째의 고장 구간에서는 확인 무시보다 손해가 남았다. 독립 시험 후보 기준에 미달했다.
+
+## 작은 신경망이 판단한 뒤 내부 관계 기억을 더하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/655cebb9) · [시험별 계수와 결과](../research/results/rtm-autoresearch-3022-extra.json)
+
+Qwen3.5-0.8B의 기존 다섯 시험에서 첫 후속 관측 전까지만 작은 MLP 판단에 내부 기억을 더했다. 규칙 복귀 네 조건 중 세 곳에서 평균 오차가 줄었지만 전체 오차는 네 곳 모두 커졌다. 같은 MLP에 두 번째 판독을 더하는 대조도 전체 네 곳 중 세 곳에서 내부 판독을 앞섰다.
+
+## 첫 판독이 보지 못한 기록으로 두 번째 판독을 훈련하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/c16216f4) · [20개 조합과 결과](../research/results/rtm-autoresearch-3030-nested.json)
+
+첫 단계에서 본 기록을 다시 채점하는 영향을 없애기 위해 학습 자료를 한 번 더 나눴다. 기존 다섯 시험에서 내부 판독을 추가한 조합은 이전 학습법보다 전체 네 조건 중 세 곳에서 개선됐지만, 작은 MLP 하나만 쓸 때보다 전체 네 곳에서 모두 오차가 컸다. 복귀에서는 세 곳이 나아졌다.
+
+## 작은 신경망과 겹치는 정보를 빼면 어떤 효과가 남을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/caad189a) · [신호별 잔여량과 결과](../research/results/rtm-autoresearch-3037-projection.json)
+
+작은 MLP의 신호로 선형 예측되는 부분을 빼니 내부 신호의 가중 제곱합은 약 23~25% 남았다. 그 차이를 학습해 MLP에 더하면 네 조건 모두에서 규칙 복귀 오차는 줄고 전체 오차는 커졌다. 복귀의 평균 개선이 다섯 시험에 일관되게 나타나지는 않았다.
+
+## 복귀 가능성이 높을 때만 내부 기억을 더 믿으면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/c7ce6c1d) · [추정치와 시험별 결과](../research/results/rtm-autoresearch-3043-return-weight.json)
+
+실제 복귀 여부를 알려주지 않고 그 시점에 추정한 복귀 확률만큼 내부 신호를 더했다. 기존 다섯 시험에서 작은 MLP 단독보다 규칙 복귀는 네 조건 모두, 전체는 두 조건에서 평균 오차가 줄었다. 경보 일정의 전체 오차는 두 조건 모두 소폭 늘었다. 차이는 작고 동일 자료에서 반복 탐색해 얻은 결과다.
+
+## 규칙이 복귀했을 때의 이득은 언제 확인한 기록에서 나왔을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/988e33a0) · [순번별 기여](../research/results/rtm-autoresearch-3050-opportunity.json)
+
+경보 일정에서 규칙 복귀의 평균 개선은 두 환경 모두 넷째 기회에 확인한 경로에서 나왔다. 첫 세 기회에 확인한 경로는 오히려 평균 손해가 있었다. 넷째 기회에만 추가 판독을 쓰면 통상 경보의 전체 오차가 줄었지만 이동 경보의 전체 오차가 늘었다. 확인 시점과 이력의 차이가 함께 반영돼 있다.
+
+## 같은 판단 방식을 다른 모델의 관계 신호로 바꾸면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/0e3d439b) · [네 모델의 시험별 비교](../research/results/rtm-autoresearch-3058-early-score.json)
+
+Qwen3.5-0.8B의 계수를 고정하고 확인 직후에 읽는 내부 신호만 바꿨다. 기존 다섯 시험에서 OLMo 2 1B 신호는 네 전체와 네 복귀에서 모두 작은 신경망 단독보다 평균 오차가 작았다. 같은 모델의 두 쓰기를 직접 계산한 쌍선형 근사보다 나은 곳은 여덟 곳 중 네 곳이었다. 실제 내부 계산의 고유한 이득은 아직 불확실하다.
+
+## 내부 판독과 수식 근사 양쪽을 모델마다 따로 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ccab8232) · [계수와 시험별 결과](../research/results/rtm-autoresearch-3066-early-refit.json)
+
+기존 다섯 시험에서 각 모델의 내부 신호와 그 신호의 쌍선형 근사에 같은 방식으로 별도 계수를 학습했다. 내부가 근사보다 평균 오차가 작았던 조건은 네 모델 합계 32개 중 30개였다. 그러나 MLP6 단독과 다른 대조까지 모두 이긴 조건은 11개였다. 네 모델은 같은 요청을 사용하고 전체와 복귀 구간이 겹친다. 이 개수는 독립적인 성공 횟수가 아니다.
+
+## 새 요청에서도 내부 판독이 같은 모델의 수식 근사보다 나았을까?
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/892f5c1d) · [예측 공개](https://github.com/JDeun/relational-tool-memory/commit/71fc647d) · [독립 시험 결과](../research/results/rtm-autoresearch-3086-increment.json)
+
+새 요청 16,384건에서 내부 판독이 같은 모델의 근사보다 평균 오차가 작았던 조건은 32개 중 24개였다. Qwen 2B가 8개 중 8개로 가장 많았고 다섯 대조를 모두 이긴 조건은 6개였다. 이 모델이 전체 요청에서 근사보다 줄인 Brier 오차는 약 0.00000010~0.00000045였다. 160개 비교의 동시 95% 하한은 하나도 양수가 아니었다.
+
+네 모델 모두 확인을 무시할 때보다 전체 평균 오차는 줄었다. 그러나 변화 시점을 옮기고 넷째 기회에 확인하면 검사 장치 고장 구간과 미경험 이력 구간에서 오차가 늘었다. 경보에 맞춰 확인했을 때는 이 두 구간에서도 평균 오차가 줄었다. 기존 경험을 확인하고 쓰는 시점과 모델 내부 계산의 추가 이득을 구별해야 한다.
+
+## 다섯 번의 학습에서 내부 판독이 매번 앞섰을까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/ba41f91f) · [분할별 결과](../research/results/rtm-autoresearch-3092-variance.json)
+
+R3086과 같은 요청에서 내부 판독이 자기 수식 근사를 앞선 조건은 평균 예측 기준 24/32였지만, 다섯 학습 결과에서 매번 앞선 조건은 13/32였다. Qwen 2B에서는 각각 8/8과 4/8이었다. 학습 결과에 따라 승패가 바뀐 조건이 17개였다. 다섯 오차의 평균을 비교해도 다섯 확률을 먼저 평균해 비교해도 승패는 같았다.
+
+## 과거 경험을 잠시 보류하면 두 종류의 손해가 모두 사라질까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/80ebc23b) · [시점별 기여량](../research/results/rtm-autoresearch-3098-timing.json)
+
+변화 시점을 옮기고 넷째 기회에 확인했을 때 두 손해가 생긴 시점은 달랐다. 원본과 일치한 기록의 반영을 다음 관측까지 보류하면 네 모델 모두 미경험 이력의 평균 손해가 사라졌다. 검사 장치 고장 중에는 손해의 약 85%가 다음 관측부터 발생해 이 방식으로 해결되지 않았다. R3086의 같은 자료를 다시 분석했으며, 다른 구간에서는 보류하면 이득이 줄기도 했다.
+
+## 추가 관측을 몇 번 기다린 뒤에 정정된 기억을 다시 쓸까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/8766763b) · [정책별 결과](../research/results/rtm-autoresearch-3104-delay.json)
+
+잘못 전달된 기록을 정정한 뒤 첫 관측에서 다시 쓰던 것을 둘째 관측까지 미루면, 변화 시점을 옮기고 넷째 기회에 확인한 경우 고장 구간의 평균 손해가 네 모델에서 약 33% 줄었다. 셋째까지 미루면 약 53% 줄었지만 두 정책 모두 다른 세 조건에서 전체 오차가 늘었다. 세 가지 보류 대상과 세 가지 재사용 시점을 조합한 아홉 정책 모두 기존 전체 성능과 보호 기준을 함께 충족하지 못했다.
+
+## 관측 횟수에 따라 반영 비율을 자유롭게 정하면 될까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/f351f666) · [계수와 상하한](../research/results/rtm-autoresearch-3110-bounds.json)
+
+R3086 자료에서 기존 예측과 확인 미반영 예측을 섞는 비율을 0부터 1까지 허용했다. 관측 횟수, 원본 일치 여부, 이후 예측의 움직임이 정정을 지지하는지까지 구분해도 네 모델과 MLP6 단독 모두 기존 전체 성능과 보호 기준을 함께 만족할 수 없었다. 정답을 보고 비율을 정해도 성립하는 한계다. 이 계산은 여기서 구분한 정보와 기존 두 예측의 조합에만 적용된다.
+
+## 증거가 움직인 크기까지 구분하면 가능해질까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/1ceaa7da) · [계수와 예시](../research/results/rtm-autoresearch-3116-strength.json)
+
+같은 시험에서 원본 확인의 영향과 이후 예측 변화의 크기를 구분하면, 정답을 아는 경우 네 모델 모두에서 전체와 보호 구간 24개를 동시에 개선할 수 있었다. MLP6 단독도 가능했다. 크기를 둘 다 구분한 표에는 실제 자료가 들어간 칸이 434개였다. 이처럼 세분화하면 특정 이력에 맞출 수 있으므로 다른 이력만 보고 비율을 학습하는 검증이 필요하다.
+
+## 정답을 모를 때도 증거의 크기를 활용할 수 있을까?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7b03b43b) · [학습 결과](../research/results/rtm-autoresearch-3121-table.json) · [적용 결과](../research/results/rtm-autoresearch-3124-table-score.json)
+
+기존 다섯 시험의 요청 81,920건에서 배운 비율을 R3086의 16,384건에 적용했다. 두 크기를 함께 쓴 경우 Qwen 2B에서 변화 시점을 옮기고 넷째에 확인할 때의 고장 손해는 약 6.4% 줄었다. 다른 세 조건의 전체 오차가 커졌고 네 모델 모두 고장과 미경험 이력에서 손해가 남았다. 내부 판독이 자기 수식 근사를 앞선 조건 수도 24/32 그대로였다. 이번 변경은 채택하지 않았다.
+
+## 가장 불리한 구간을 먼저 개선하도록 학습하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/52c57ba1) · [학습](../research/results/rtm-autoresearch-3129-robust.json) · [적용과 상하한](../research/results/rtm-autoresearch-3132-robust-score.json)
+
+두 크기를 함께 쓰면 학습 자료에서 가장 불리한 기준의 이득은 0.00000979에서 0.00001646으로 늘었다. R3086에서 네 모델 모두 세 조건의 전체 오차가 늘고 보호 구간 두 곳에 손해가 남았다. 이 변경은 채택하지 않았다.
+
+정답을 본 MLP6 단독의 사후 분석에서는 두 크기를 함께 쓰는 비율표 하나로 개발 자료와 R3086의 48개 기준을 동시에 개선할 수 있었다. 한쪽 크기만 쓰면 수학적으로 불가능했다. 다른 이력에서 얻은 비율표가 실제로 그런 성능을 낼 수 있다는 뜻은 아니다.
+
+## 정정 직후에 읽은 관계를 후속 관측 뒤에도 계속 쓰면?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/5e901395) · [학습된 계수](../research/results/rtm-autoresearch-3137-retain.json) · [결과](../research/results/rtm-autoresearch-3140-retain-score.json)
+
+R3086 자료에서 네 모델 모두 변화 시점을 옮긴 두 조건에서는 전체 오차가 줄었고, 통상 시점의 두 조건에서는 늘었다. 기준은 같은 MLP6 예측에서 출발해 후속 관측 뒤에 추가 조정을 하지 않는 경우다. 내부 판독이 자기 수식 근사보다 나았던 조건은 19/32, 계수를 고정하고 해당 판독만 제거한 경우보다 나았던 조건은 15/32였다. 판독을 유지하는 방법의 일관된 우위를 확인하지 못했다.
+
+## 변화 시점이 달라질 때의 이득은 다른 시험에서도 반복됐을까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/22626e2d) · [시험별 재학습과 결과](../research/results/rtm-autoresearch-3146-retain-folds.json)
+
+이전 다섯 시험에서 한 시험씩 제외하고 다시 학습했다. R3140에서 나타난 통상 두 조건의 손해와 시점 이동 두 조건의 이득이 함께 반복된 경우는 모델과 시험 20개 조합 중 한 번이었다. 다섯 시험을 합치면 네 모델 모두 네 조건의 전체 오차가 커졌다. 같은 모델의 수식 근사와 관계 판독을 제거한 대조를 함께 앞선 조건은 10/32였다. 이 조정은 채택하지 않았다.
+
+## 정정된 기억을 더 믿는 방향도 허용하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/8ca1b22d) · [다섯 시험 재학습](../research/results/rtm-autoresearch-3151-signed.json) · [R3086 적용](../research/results/rtm-autoresearch-3154-signed-score.json)
+
+정정의 영향을 늘리거나 줄이는 방식은 기존 다섯 시험에서 약화만 허용했던 R3146보다 16개 전체 비교 모두 나았다. 하지만 조정을 추가하기 전보다 나은 경우는 한 건도 없었다. R3086에서도 네 모델 전부 통상 두 조건에서 손해를 봤다. 두 자료에서 모두 변화 시점을 옮기고 넷째 기회에 확인한 고장 구간은 같은 계수에서 추가 관계 신호를 지웠을 때 오차가 더 작았다. 양방향 변경은 채택하지 않았다.
+
+## 학습할 때마다 정정 방향이 달라지는 경우에만 보류하면?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/d4a7a874) · [결과와 학습 계수](../research/results/rtm-autoresearch-3162-agree.json)
+
+학습 결과들이 모두 같은 방향을 가리킬 때만 추가 조정을 적용했다. 단순 평균보다 전체 오차가 작은 경우는 다섯 시험 합계에서 13/16, R3086에서 10/16이었다. 추가 조정을 하지 않은 시작점보다 나은 경우는 각각 1/16과 7/16이었다. 변화 시점을 옮기고 넷째 기회에 확인한 고장 구간은 두 평가의 여덟 비교 모두 추가 관계 신호를 끈 쪽이 우세했다. 채택하지 않았다.
+
+## 다른 원본을 한 번 더 확인하면 첫 확인의 손해가 줄어들까?
+
+[분석 등록](https://github.com/JDeun/relational-tool-memory/commit/ce36719e) · [확인 후보별 예측](../research/results/rtm-autoresearch-3167-second.npz) · [비교](../research/results/rtm-autoresearch-3170-second-score.json)
+
+R3086 자료에서 여섯째 검사 때 예측의 불확실성을 가장 줄일 것으로 기대되는 다른 기록을 골랐다. 첫 원본만 쓸 때보다 네 조건 모두 전체 평균 오차가 줄었다. 네 차이의 개별 95% 구간은 모두 0을 포함했다. 변화 시점을 옮기고 넷째 기회에 처음 확인한 경우 고장 구간의 평균 손해가 사라졌지만 규칙 복귀 구간은 손해로 바뀌었다. 같은 예산에서 가장 최근 기록을 고르는 방법도 경쟁력이 있었다. 이전 응답을 재생한 직접 계산이며 RTM 고유의 이득으로 세지 않는다.
+
+## 두 번째 확인은 언제 도움이 됐나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/1b909647) · [시험별 결과](../research/results/rtm-autoresearch-3178-second-replication.json) · [별도 이력](../research/results/rtm-autoresearch-3170-second-score.json)
+
+기존 다섯 시험에서 두 번째 확인으로 현재 예측의 분산을 가장 많이 줄일 기록을 골랐다. 한 번만 확인할 때보다 다섯 시험 각각의 네 조건에서 평균 오차가 작았다. 같은 이력을 공유하는 16개 비교를 함께 보정하면 통상 환경 두 조건에서만 한 번 대비 이득이 뚜렷했다. 두 번 확인할 때 가장 최근 기록을 고르는 방법은 네 조건 모두에서 평균 오차가 더 작았다. 두 선택법의 차이는 불확실하다. 확인이 추가로 주는 정보와 내부 기억의 성능을 구분해야 한다.
+
+## 첫 확인용 RTM으로 두 번째 기록까지 잘 고를 수 있나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/aa769ab5) · [결과](../research/results/rtm-autoresearch-3186-second-transfer.json) · [계산 시간](../research/results/rtm-autoresearch-3182-second-rank.json)
+
+첫 확인 대상을 고르도록 학습한 Qwen 0.8B 내부 판독을 두 번째 확인에 적용했다. 오류 확률만 쓸 때와 30~39%의 선택이 달랐다. 다섯 시험을 묶은 네 조건과 별도 R3086의 네 조건에서 최근 기록을 확인할 때의 평균 오차가 모두 더 작았다. 32개 비교에서 내부 판독 우위를 확인한 경우는 없었다. 기존 이력을 재사용한 이 결과로 첫 확인 방식이나 RTM 전체의 실패를 판정할 수 없다.
+
+## 두 번째 확인의 이득을 직접 학습하면 선택이 나아지나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/77ae4f8b) · [전체 결과](../research/results/rtm-autoresearch-3194-second-refit.json) · [계산 시간](../research/results/rtm-autoresearch-3191-second-fit.json)
+
+첫 답을 이미 알고 있을 때 다른 원본을 확인하면 이후 오차가 얼마나 줄어드는지 학습했다. 다섯 시험에서 이전 내부 판독보다 좋아진 두 조건이 별도 R3086에서는 나빠졌다. 양쪽 모두 최근 기록 확인을 이긴 조건은 없었다. 36개 비교에서 내부 경로의 이득을 입증하지 못했다. 이 방식은 채택하지 않는다.
+
+## 추가 확인 한 번을 어느 쪽에 써야 하나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/66953036) · [결과](../research/results/rtm-autoresearch-3202-second-allocation.json)
+
+두 이력에서 한쪽의 최근 기록만 더 확인했다. 분산 감소에 R3191의 내부 점수를 더하면 두 자료의 네 조건씩 총 여덟 곳에서 무작위 배정보다 평균 오차가 작았다. 오류 확률이 더 높은 쪽을 고르는 규칙이 여덟 곳 중 여섯 곳에서 내부 방식보다 앞섰다. 다섯 시험의 32개 동시 하한은 모두 0 이하였다. 이득은 두 이력 모두에서 한 번 확인한 경우를 기준으로 한다.
+
+## 오류 확률에 내부 점수를 더하면 배정이 더 정확해지나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/e9c6ebcd) · [결과](../research/results/rtm-autoresearch-3210-second-competition.json)
+
+오류 확률을 기준으로 삼고 두 이력의 우선순위를 보정하도록 훈련했다. 다섯 시험의 36개 비교 중 35개에서 평균 이득이 양수였다. 동시 95% 하한이 양수인 경우는 없었다. 별도 자료의 네 조건에서는 직접 학습이 모두 내부 방식보다 앞섰다. 내부 보정이 오류 확률 기준을 바꾼 비율은 0.05~0.31%에 그쳤다.
+
+## 누구와 짝을 이루는지에 따라 우위가 달라지나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/7c58fabb) · [결과](../research/results/rtm-autoresearch-3218-second-exhaustive.json)
+
+각 이력을 같은 묶음의 다른 31개와 모두 짝지었다. 오류 확률 기준에서 내부 보정이 바꾼 배정은 0.23~0.29%였다. 다섯 시험에서 36개 중 34개 비교의 평균은 내부가 앞섰지만 근사 동시 하한이 양수인 것은 통상 경보의 무작위 대조 하나였다. 별도 자료에서는 직접 학습과 MLP가 각각 네 곳 모두 앞섰다. 새로운 이력을 확보한 시험은 아니다.
+
+## 두 이력의 우선순위가 비슷할 때만 모델을 실행해도 되나?
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/cbb906a7) · [전체 결과](../research/results/rtm-autoresearch-3226-second-bounded.json) · [실측](../research/results/rtm-autoresearch-3222-second-skip.json)
+
+새 보정의 크기를 0.08 이하로 제한했다. 기본 점수 차이가 이 한도를 넘는 경우에는 내부 판독 없이 같은 결과를 보장한다. 실제 Qwen 0.8B로 재생한 1,536쌍 중 98쌍만 판독해도 배정이 같았다. 판독 시간 중앙값은 1.379초에서 0.110초로 줄었으나 같은 절차의 직접 학습은 0.000083초였다. 예측 성능에서 강한 대조를 일관되게 앞서지 못했다.
+
+## 새 이력을 예측하기 전에 확인한 항목
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/32080974) · [관측 수집](../research/evaluations/rtm_carry_online_current_second_domains.py) · [예측](../research/evaluations/rtm_carry_online_current_second_prospective.py) · [채점 코드](../research/evaluations/rtm_carry_online_current_second_trial.py)
+
+이전 이력으로 새 예측 코드를 시험했다. Qwen 0.8B의 경보 시점, 첫 확인 기록, 조건부 예측과 모든 쌍의 배정을 재현했다. 새 이력의 예측과 정답은 분리한다. 정답을 요청하려면 먼저 관측과 후보 예측, 비교 규칙과 코드를 연구 브랜치에 고정한다.
+
+## 정답을 요청하기 전에 무엇을 고정했나?
+
+[주 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/32080974) · [백본 전이 등록](https://github.com/JDeun/relational-tool-memory/commit/9fa666c3) · [주 시험 고정 내역](../research/results/rtm-autoresearch-3244-second-commitment.json) · [별도 검산 코드](../research/evaluations/rtm_carry_online_budget_audit.py)
+
+이전 요청 454,912개와 식별자가 겹치지 않는 로컬 시험 요청 16,384개를 수집했다. 새 이력 256개로 두 번째 확인 대상을 고르는 방법을 비교한다. 보정한 선택을 쓰려면 약 4.0~4.7%의 경우에 내부 판독이 필요했다. 이 값은 판독 비율이고 예측 정확도는 정답과 대조해야 알 수 있다.
+
+## 네 백본에 같은 확인 판단을 맡겼을 때의 검산
+
+[비교 등록](https://github.com/JDeun/relational-tool-memory/commit/9fa666c3) · [판독 고정 내역](../research/results/rtm-autoresearch-3251-budget-lock.json) · [척도 점검](../research/results/rtm-autoresearch-3252-budget-precision.json)
+
+공통 Qwen 0.8B가 처음 확인할 기록을 정하고 두 번째 확인을 맡는 내부 경로만 바꿨다. Qwen 2B, OLMo 2 1B, Gemma 4 E2B에서 관계 경로를 끄면 보정이 0이었다. 세 모델의 기존 척도와 선형 근사를 다시 대입해도 각 모델의 642,816개 쌍·일정·경로 조합에서 배정이 같았다. 이 검산은 채점 전 절차다.
+
+## 새 이력에서 어떤 기록을 한 번 더 확인하는 게 좋았을까
+
+[주 결과 R3246](../research/results/rtm-autoresearch-3246-second-trial.json) · [네 모델 R3254](../research/results/rtm-autoresearch-3254-budget-comparison.json) · [예측을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/45eb64b6)
+
+두 이력 중 한쪽 기록만 한 번 더 확인할 수 있게 했다. 첫 확인까지는 모두 같은 Qwen 0.8B를 사용했다. 새 요청 16,384건에서 두 번째 확인을 Qwen 0.8B의 내부 기억으로 배정하면 네 조건 모두 무작위 배정보다 평균 오차가 작았다. 확인으로 줄어들 분산을 직접 계산해 배정하면 네 조건 모두 내부 기억을 사용한 네 모델 각각보다 평균 오차가 더 작았다.
+
+| 두 번째 확인에 쓴 모델 | 관계를 끈 경우보다 앞선 조건 | 직접 학습보다 앞선 조건 | 같은 모델의 선형 근사보다 앞선 조건 | 한 번 확인보다 손해가 없는 구간 |
+|---|---:|---:|---:|---:|
+| Qwen 0.8B | 2/4 | 0/4 | 0/4 | 16/20 |
+| Qwen 2B | 2/4 | 0/4 | 0/4 | 16/20 |
+| OLMo 2 1B | 0/4 | 0/4 | 2/4 | 16/20 |
+| Gemma 4 E2B | 4/4 | 2/4 | 2/4 | 16/20 |
+
+표는 평균의 방향이다. 동시 95% 하한이 양수인 비교는 주 시험 36개와 전이 시험 80개에서 각각 0개였다. 네 모델의 공통 손해는 규칙 복귀와 고장 종료 뒤에 나타났다. 분산 감소로 배정해도 세 구간에서 손해가 났다. 배정과 답을 반영하는 비율을 분리해 조사한다. 두 시험은 같은 요청을 썼고, 기존 네 도구 계열의 통제 시험이다.
+
+## 확인한 내용을 나중에도 같은 비중으로 믿어야 할까
+
+[탐색 R3262](../research/results/rtm-autoresearch-3262-reliance.json)는 R3246에서 이미 채점한 자료를 사용했다. 전달된 기록에 오류가 없었다면 다음 관측부터는 두 번째 확인의 추가 영향을 없애고, 오류를 바로잡았다면 다음 관측부터는 추가 영향의 75%를 유지하는 조합이 네 배정 방식 모두에서 가장 불리한 조건을 가장 많이 개선했다. 그 전에는 두 경우 모두 전부 반영했다. 원본 기록과 첫 확인은 그대로 보존했다.
+
+Qwen 0.8B 내부 배정에서 보호한 구간은 16/20에서 20/20으로 늘었다. 분산 감소를 직접 계산한 배정도 같은 조절로 20/20을 지켰고 전체 평균은 네 조건 모두 더 좋았다. 같은 자료에서 625개 조합을 비교해 선택한 결과라 다른 이력에서 재현되는지 확인해야 한다.
+
+## 같은 신뢰 비율을 과거 여섯 시험에 적용하면
+
+[후향 검증 R3268](../research/results/rtm-autoresearch-3268-history.json)에서 위 비율을 그대로 적용하자 Qwen 0.8B 내부 배정에서 전부 반영하는 것보다 오차가 작은 조건이 24개 중 8개였다. 한 번만 확인했을 때보다 손해를 본 구간은 120개 중 30개에서 37개로 늘었다. 항상 20%만 반영하면 손해 구간이 19개로 줄었지만 전부 반영할 때의 평균 이득 중 약 34%만 남았다.
+
+어떤 기록을 재확인할지와 그 답을 얼마나 믿을지는 따로 판단해야 한다. 이 여섯 시험에서 고정 비율을 적용한 내부 배정은 분산 감소 배정을 24개 중 13개 조건에서 앞섰다. 시험별로는 4개 조건을 모두 앞선 경우와 모두 뒤진 경우가 있었다. 고정 비율은 채택하지 않았다.
+
+## 새 증거와 이전 정정의 방향을 비교하면
+
+[일곱 시험 교차 검증 R3276](../research/results/rtm-autoresearch-3276-direction.json)에서 두 번째 확인 결과를 받은 뒤 예측이 정정과 반대 방향으로 움직였는지 구분했다. 한 시험을 빼고 반영 비율을 학습한 뒤 그 시험에서만 평가했다. Qwen 0.8B 내부 배정에서 방향까지 구분한 방식은 구분하지 않은 방식보다 28개 조건 중 6개에서만 오차가 작았다. 전부 반영보다 개선된 조건도 4개뿐이었다. 140개 보호 구간 중 손해가 난 구간은 전부 반영 34개, 방향 구분 35개, 공통 20% 반영 19개였다.
+
+이력 1,792개 중 1,050개에서 다음 관측이 확인 응답보다 먼저 또는 동시에 도착했다. 답을 받은 직후의 예측을 기준으로 삼으면 이미 들어온 증거의 방향이 묻힌다. 시간 순서가 실패의 원인인지는 별도로 검증한다.
+
+## 확인을 기다리는 동안 들어온 증거도 반영하면
+
+[요청 당시 예상 효과와 현재 효과를 비교한 R3284](../research/results/rtm-autoresearch-3284-request.json)에서 Qwen 0.8B 내부 배정은 답 도착 이후의 방향만 구분한 경우보다 28개 중 17개 조건에서 나았다. 하지만 개선 폭보다 손해 폭이 컸다. 다음 관측이 답보다 늦지 않았던 이력에서는 평균 오차가 줄었고, 더 늦었던 이력에서는 늘었다. 전체 평균 이득은 38.370에서 37.918로 줄었다. 단위는 첫 확인 대비 Brier 감소량의 10⁶배다. 손해 구간도 35개에서 37개로 늘어 채택하지 않았다.
+
+## 확인한 내용을 얼마나 반영할지 Qwen이 직접 학습하면
+
+[두 번째 답이 도착할 때 신뢰도를 한 번 정한 실험 R3296](../research/results/rtm-autoresearch-3296-trust-score.json)에서 어느 쪽을 확인할지는 모든 방식이 똑같이 정했다. Qwen 내부 RTM은 전달된 기록이 맞았을 때 추가 예측 변화의 98.23%, 틀렸을 때 99.33%를 평균적으로 유지했다. 정정 여부에 따른 조절 폭이 작았다.
+
+관계 쓰기를 끄면 반영 비율이 80%로 고정된다. 이 대조보다는 8개 조건 중 6개에서 평균 오차가 작았지만, 전부 반영과 작은 신경망에 대해서는 각각 2개 조건만 앞섰다. 첫 확인만 했을 때보다 손해가 난 구간은 관계 쓰기를 끄면 7개, 켜면 10개였다. 내부 판독의 고유 이득은 아직 확인되지 않았다. 다섯 시험으로 학습하고 나머지 두 시험에서 채점했으며, 모두 과거에 분석한 개발 자료다.
+
+## 기록별로 신뢰도를 달리한 효과가 남았을까
+
+[평균 비율을 맞춘 R3304](../research/results/rtm-autoresearch-3304-individual.json)에서 Qwen 내부 판독은 각 조건의 평균 비율을 일괄 적용하는 경우보다 8개 중 6개 조건에서 오차가 작았다. 하지만 나머지 두 조건의 손해가 더 커서 전체 평균은 나빠졌다. 전부 반영을 기준으로 시점을 나누면 일곱째 관측 전에는 이득이 있었고 이후에는 손해가 더 컸다. 일곱째 관측이 답보다 앞선 이력도 포함하므로 처음 정한 비율을 오래 유지한 탓이라고 단정할 수 없다.
+
+작은 신경망만 평균 비율과 집단별 비율 대조를 모두 통과했다. 평균 이득 차이가 작고 앞선 실험에서 전부 반영보다 전체 평균이 낮았다. 이 결과만으로 작은 신경망을 채택하지 않았다.
+
+## 다음 관측이 오면 신뢰도를 다시 계산하는 게 나았을까
+
+[Qwen 0.8B 재판독 실험 R3312](../research/results/rtm-autoresearch-3312-refresh.json)에서는 답을 받은 뒤 다음 관측이 새로 들어온 203개 이력에서만 같은 가중치로 반영 비율을 갱신했다. 309개 이력은 그대로였다. 추가 도구 호출은 없었다. 처음 정한 비율을 유지할 때보다 8개 조건 중 6개에서 평균 오차가 줄었다.
+
+| 재판독 대조 | 내부 판독이 우세한 조건 | 첫 확인 대비 평균 Brier 감소량 × 10⁶ |
+|---|---:|---:|
+| 내부 Qwen | — | 41.751 |
+| 직접 학습 | 6/8 | 41.691 |
+| 별도 쌍선형 | 6/8 | 41.678 |
+| 작은 신경망 | 8/8 | 41.545 |
+| 내부 선형 근사 | 6/8 | 41.414 |
+| 관계 쓰기 제거 | 8/8 | 38.413 |
+| 처음부터 전부 반영 | 4/8 | 41.586 |
+
+내부 방식이 직접 학습보다 평균적으로 줄인 Brier는 약 0.000000059다. 전부 반영에 대한 우세 조건 수가 기준에 미달했다. 40개 보호 구간 중 손해가 난 곳도 내부 방식 10개, 관계 쓰기 제거 7개, 공통 20% 반영 4개였다. 두 개발 시험의 평균만으로 우위를 확정할 수 없다.
+
+## 학습 순서를 바꿔도 재판독의 이득이 남았을까
+
+[다섯 순서를 새로 고정한 R3324](../research/results/rtm-autoresearch-3324-orders.json)에서 Qwen 내부 재판독은 같은 가중치로 첫 비율을 유지한 경우보다 다섯 순서 모두 평균 오차가 작았다. 그러나 직접 학습보다 평균적으로 우세한 순서는 2개, 작은 신경망과 선형 근사보다 우세한 순서는 각각 3개였다. 다섯 순서를 조건별로 평균하면 내부 방식은 직접 학습을 8개 중 한 조건에서도 앞서지 못했고 작은 신경망보다 2개에서만 앞섰다.
+
+[R3312의 우세](#다음-관측이-오면-신뢰도를-다시-계산하는-게-나았을까)는 훈련 순서에 민감했다. 두 시험의 기존 평가 이력으로 반복한 결과다. 이 비교에서 재판독 자체는 추적할 가치가 있지만, 비용이 높은 모델 내부 경로를 우선할 근거는 부족하다.
+
+## 재판독할 때까지의 결과만 첫 판단에 반영해 학습하면
+
+[사용 기간을 나눈 R3336](../research/results/rtm-autoresearch-3336-interval-score.json)에서는 첫 판단을 유지하는 동안의 결과로 첫 반영 비율을 학습했다. 새 관측이 들어와 다시 판단하면 그 뒤의 결과는 두 번째 판단에 반영했다. 기존 학습과 순서를 맞춰 비교한 결과 8개 중 4개 조건에서만 개선됐다. 첫 확인 대비 평균 Brier 감소량은 10⁶배 단위로 41.751에서 41.607로 줄었다. 손해 구간은 40개 중 10개로 같았다. 이 변경은 채택하지 않았다.
+
+## 네 집단별로 신뢰도를 낮추면 전체 이득과 보호를 함께 얻을까
+
+[두 시험의 탐색 R3344](../research/results/rtm-autoresearch-3344-frontier.json)는 가장 좋은 대조의 평균 이득과 가장 적은 손해 구간 수를 동시에 달성할 수 있는지 살폈다. 첫 확인 대비 평균 Brier 감소량이 10⁶배 단위로 41.691 이상이고 40개 중 손해가 난 구간이 4개 이하여야 한다. 이는 두 대조에서 각각 가져온 조건이다.
+
+R3312의 내부 반영률을 모두 같은 배율로 줄이면 보호 조건에서 최선의 이득은 16.910이었다. 기록 정정 여부와 다음 관측 전후로 나눠 194,481개 배율 조합을 비교하면 38.929였다. 직접 전부 반영의 비율을 같은 방식으로 나누면 38.834였다. 세 방식 모두 격자에서 두 요구를 함께 만족하지 못했다. 평가 정답을 이용한 진단이어서 실제로 사용할 배율을 결정하는 실험은 아니다.
+
+## 네 집단의 비율을 더 세밀하게 고르면 달라질까
+
+[연속 범위 검증 R3352](../research/results/rtm-autoresearch-3352-certificate.json)에서 앞선 격자 사이의 값까지 검사했다. R3312와 R3336의 두 내부 후보, 전부 반영 대조에서 네 집단별로 기존 신뢰도를 0~100% 사이로 줄이는 방법은 두 요구를 함께 만족할 수 없었다. 가장 강한 직접 학습만큼 평균 오차를 낮추면서 20% 반영만큼 손해 구간 수를 줄이는 것이 두 요구다.
+
+이 결과는 저장한 두 시험의 계수와 정해진 네 집단에 한정된다. 기록마다 다른 단서를 추가하거나 새로운 가중치를 학습할 가능성은 열려 있다. [분할 근거와 검산](experience-trust-followup.md#r3352-네-배율의-연속-범위-검증-결과)
+
+## 복귀 가능성까지 반영하면 두 기준을 만족할 수 있을까
+
+[복귀 가능성으로 나눈 여덟 집단 R3360](../research/results/rtm-autoresearch-3360-return.json)에서는 확인 요청 당시 추정한 복귀 확률이 진행 중인 변경과 고장 확률의 합보다 높은지도 구분했다. R3312 내부 후보에서 보호 조건을 지키는 격자 최선의 이득은 38.929에서 39.341로 늘었지만 목표 41.691에 미달했다. 두 격자의 간격이 달라 연속 최댓값의 차이로 볼 수 없다.
+
+모든 연속 배율을 검사해도 세 후보 모두 두 기준을 동시에 만족할 수 없었다. 기존 비율을 집단별로 약화하는 방법의 한계다. 다음 검증은 변경·고장·복귀 추정치를 판독 입력으로 제공하고 모델의 쓰기 가중치부터 다시 학습한다.
+
+## 원인 추정치를 내부 기억에 직접 쓰면
+
+[변경·고장·복귀 확률을 함께 쓴 R3372](../research/results/rtm-autoresearch-3372-cause-score.json)에서 Qwen 내부 재판독은 기존 입력보다 다섯 학습 순서 중 네 번 개선됐다. 순서를 평균한 평가 조건으로는 8개 중 3개만 나아졌다. 첫 확인 대비 평균 Brier 감소량의 10⁶배는 내부 방식에서 41.150에서 41.209로, 같은 정보를 받은 직접 학습에서 41.648에서 41.816으로 바뀌었다.
+
+원인 추정치를 추가한 뒤에도 내부 재판독은 첫 반영 비율을 계속 유지할 때보다 다섯 순서 모두에서 평균 오차가 작았다. 그러나 직접 학습보다 앞선 조건은 8개 중 2개였다. 앞선 두 입력 구성 모두에서 재판독의 효과와 내부 구조 자체의 이득을 구분해야 한다.
+
+## 다섯 판독을 평균하면 순서에 따른 차이가 사라질까
+
+[다섯 반영 비율을 먼저 평균한 R3380](../research/results/rtm-autoresearch-3380-ensemble.json)에서는 학습 순서에 따른 예측 변동만큼 평균 제곱 오차가 줄었다. 그러나 원인 확률을 사용한 경우에도 내부 방식의 첫 확인 대비 Brier 감소량은 10⁶배 단위로 41.260, 직접 학습은 41.821이었다. 내부 방식의 손해 구간은 9개로 그대로였다. 다섯 번 판독하는 비용을 들여도 이 차이가 해소되지 않았다.
+
+## 예측을 악화시킨 변경에 벌점을 더 주면
+
+[추가 손해를 두 배로 계산한 R3392](../research/results/rtm-autoresearch-3392-downside-score.json)에서 평균 오차와 손해 구간 수가 모두 나빠졌다. 두 번째 확인을 한 뒤 내부 RTM이 반영한 비율은 [별도 진단](../research/results/rtm-autoresearch-3392-rates.json)에서 평균 91.05%에서 0.84%로 떨어졌다. 확인이 필요한 경우까지 대부분 무시했다. 40개 중 손해를 본 구간은 9개에서 16개로 늘었다. 직접 학습과 작은 신경망의 반영률도 1% 미만이었다. 개별 요청에 손해가 나면 벌점을 두 배로 주는 방식은 채택하지 않았다.
+
+## 재판독 효과를 이력 단위로 다시 검증하면
+
+[세 학습 구성의 동시 비교 R3400](../research/results/rtm-autoresearch-3400-joint.json)에서 추가 벌점을 사용하지 않은 두 구성은 첫 신뢰도를 계속 유지한 경우보다 각각 8개 중 6개 조건에서 평균 오차가 줄었다. 같은 모델에서 관계 쓰기를 끈 경우와 비교하면 각각 8개 모두 개선됐다. 반면 같은 입력으로 직접 학습한 방식보다 앞선 조건은 각각 0개와 2개였다.
+
+어떤 대조에도 통계적 우위를 확인하지 못했다. 세 구성의 144개 차이 중 단측 동시 95% 하한이 양수인 차이는 0개였다. 이는 효과가 0이라는 증명이 아니다. 같은 이력에서 여러 일정과 대조를 반복한 자료이므로 이력 단위로 불확실성을 계산했다.
+
+## 손해에 벌점을 더 주면 정확한 새 정보도 무시할까
+
+새 증거로 예측이 50%에서 60%로 바뀌고 실제 확률도 60%라고 가정하자. 평균 제곱 오차를 최소화하려면 60%를 써야 한다. 하지만 결과가 빗나간 요청에서 늘어난 오차를 두 배로 세면 50%를 고수하는 쪽이 최적이다.
+
+[수식과 두 시험의 예측값으로 검산한 R3408](../research/results/rtm-autoresearch-3408-veto.json)에서 두 번째 예측이 실제 확률이라고 가정하면, 답 도착 후 예측이 바뀐 요청의 가중 비중 98.84%에서 아예 반영하지 않는 것이 벌점 기준의 최적해였다. 이 요청들은 추가 정보로 얻을 수 있는 기대 오차 감소량의 30.88%를 차지했다. 실제 확률을 알아낸 결과가 아니다. 벌점 자체가 작은 교정을 거부하도록 유도할 수 있다는 뜻이다.
+
+## 처음 판단을 맞추고 마지막 선택만 비교하면
+
+새 증거가 도착한 뒤 내부 RTM의 오차가 더 많이 줄어도, 처음부터 더 많이 틀렸다면 마지막 선택이 더 정확하다는 뜻은 아니다. [방식별 재판독 효과 R3428](../research/results/rtm-autoresearch-3428-increment.json)과 [마지막 선택만 바꾼 R3436](../research/results/rtm-autoresearch-3436-exchange.json)에서 이를 분리했다. 아래 수치는 8개 조건의 평균 Brier 감소량을 10⁶배 한 값이다. 양수가 개선이다.
+
+| 학습 구성 | 내부 재판독 효과 | 직접 학습의 재판독 효과 | 직접 학습에서 마지막 판독만 내부로 교체 |
+|---|---:|---:|---:|
+| 기존 입력 | +0.403 | +0.841 | −0.218 |
+| 원인 확률 | +1.200 | +1.059 | −0.207 |
+| 요청별 손해 벌점 | −0.147 | −0.077 | −0.011 |
+| 이력별 손해 벌점 | −0.094 | −0.665 | +0.744 |
+
+원인 확률을 쓰면 내부 방식이 더 많이 만회했다. 그래도 마지막 선택의 평균 오차는 직접 학습이 더 작았다. 방식별 효과와 차이 252개, 마지막 판독을 교체한 효과 108개에서 각각 동시 95% 하한이 0보다 높은 비교는 없었다.
+
+[이력별 손해에 벌점을 준 R3420](../research/results/rtm-autoresearch-3420-netloss-score.json)에서는 내부 방식의 첫 반영률이 요청별 벌점의 0.84%에서 50.94%로 회복됐다. 같은 벌점을 준 직접 학습을 8개 조건 모두에서 앞섰으나, 벌점 없는 기존 내부 방식과 작은 신경망 대조에는 8개 조건 모두에서 뒤졌다. 이 변경은 채택하지 않았다.
+
+## 새 이력에서 추가 확인을 얼마나 믿어야 했을까
+
+[새 요청 16,384건의 독립 시험 R3456](../research/results/rtm-autoresearch-3456-trust-trial.json)은 **미통과**였다. 내부 RTM은 학습한 직접 계산을 네 조건에서 모두 앞섰지만 관계 쓰기를 끈 동일 모델과 20% 고정 반영에는 모두 뒤졌다. 한 번 확인한 상태에서 추가 확인 결과를 얼마나 반영할지 비교했다. 아래 값은 한 번만 확인한 예측 대비 Brier 감소량의 10⁶배로, 양수가 개선이다.
+
+| 환경과 첫 확인 시점 | 내부 RTM | 직접 학습 | 관계 쓰기 제거 | 20% 반영 |
+|---|---:|---:|---:|---:|
+| 통상·경보 | −23.501 | −27.878 | −15.548 | +1.369 |
+| 통상·넷째 | +2.051 | −0.016 | +5.530 | +5.598 |
+| 이동·경보 | −7.873 | −9.978 | −4.920 | +1.406 |
+| 이동·넷째 | −8.358 | −10.488 | −5.352 | +1.281 |
+| 평균 | −9.420 | −12.090 | −5.072 | +2.414 |
+
+36개 동시 하한이 모두 0 이하였다. 보호 구간 20개 중 9개에서 내부 방식이 한 번만 확인했을 때보다 나빠졌다. 20% 반영도 8개 구간에서 손해를 봤다. [처음 판단을 맞춘 R3464](../research/results/rtm-autoresearch-3464-matched.json)에서 마지막 판독만 내부로 바꿀 때 평균 이득은 +1.142였지만 하한은 −1.248이었다. 내부 방식이 첫 비율을 그대로 유지했을 때보다 재판독해서 얻은 이득은 −0.307이었다. 개발 시험의 평균 개선이 반복되지 않았다.
+
+## 내부 RTM이 직접 학습보다 앞선 이유는 무엇이었을까
+
+[세 가지 원인 확률만 훈련 평균으로 교체한 R3472](../research/results/rtm-autoresearch-3472-centroid-score.json)에서 이력에 맞는 원인 확률을 넣은 내부 방식은 기존 두 시험에서 소폭 좋아졌지만 새 시험 R3456에서는 나빠졌다. 12개 조건 중 8개가 개선돼 사전에 정한 9개에 미달했다.
+
+[반영률의 기여를 나눈 R3480](../research/results/rtm-autoresearch-3480-reliance-split.json)에서 새 시험의 내부 RTM과 직접 학습 사이의 이득 차이 +2.670은 평균 반영률 차이 +2.787과 이력별 추가 조절 차이 −0.117로 나뉘었다. 단위는 Brier 감소량의 10⁶배다. 새 정보가 예측을 크게 바꾼 요청에 더 큰 가중을 두면 내부는 평균 92.23%, 직접 학습은 99.09%를 반영했다. 새 시험에서 덜 반영한 것이 유리했다.
+
+[이력 256개를 하나씩 제외해 본 R3488](../research/results/rtm-autoresearch-3488-deletion.json)에서 한 이력을 제외하면 20% 고정 반영과 전부 반영의 순위가 뒤집혔다. 정답을 보고 고른 공통 최적 비율은 전체 29.67%, 한 이력을 제외한 경우 18.00~69.16%였다. 한 비율을 모든 환경에 쓸 근거는 부족하다. 주 시험에서는 모든 이력을 유지했다.
+
+## 한 이력이 두 고정 비율의 순위를 바꾼 이유
+
+[영향이 가장 컸던 이력의 계산 R3496](../research/results/rtm-autoresearch-3496-impact.json)에서 확인 응답은 검사 장치가 고장 난 동안 도착했다. 이 이력에서 추가 확인을 20%만 반영하는 것이 전부 반영하는 것보다 고장 중에는 유리했고, 고장이 끝난 뒤에는 불리했다. 최초 기록이 원본과 일치한 경로와 정정된 경로에서 방향이 같았다.
+
+두 일정 평균에서 한 이력을 제외할 때 변하는 차이는 +18.530이었다. 이 가운데 +18.418은 이력 자체에서 발생했다. 단위는 Brier 감소량의 10⁶배다. 정답으로 고른 한 사례여서 고장 중에는 항상 덜 믿어야 한다고 결론낼 수 없다.
+
+## 고장 확률에 비례해서 덜 믿으면 나아질까
+
+[여섯째 관측 시점의 고장 추정치로 반영률을 낮춘 R3504](../research/results/rtm-autoresearch-3504-attenuation.json)는 R3456의 네 조건에서 모두 평균 오차를 낮췄다. 하지만 앞선 두 시험의 여덟 조건에서는 모두 오차가 커졌다. R3456에서도 이력 77을 가상으로 제외하면 기존 내부 방식보다 오차가 컸다. 이 규칙은 채택하지 않았다.
+
+## 고장 확률을 최신 관측으로 갱신하면 회복할까
+
+[배율의 갱신 시점을 바꾼 R3512](../research/results/rtm-autoresearch-3512-alignment.json)에서 매 요청에 고장 확률을 새로 적용하자 R3456의 평균 이득이 −9.420에서 +0.272로 바뀌었다. 단위는 한 번 확인한 경우 대비 Brier 감소량의 10⁶배다. R3086과 R3246은 기존 내부 RTM보다 나빠졌고, R3456에서 이력 77을 제외해도 기존 내부보다 낮았다. 배율 갱신은 외부 계산이며 이 변경은 채택하지 않았다.
+
+## 답이 올 때 원인 추정치를 기억에 다시 쓰면 어떨까
+
+[Qwen3.5-0.8B의 R3524](../research/results/rtm-autoresearch-3524-rewrite-score.json)에서 도구 변경·검사 고장·복귀 확률만 최신 값으로 바꿨다. 요청 때의 값을 유지하는 방법보다 나아진 조건은 세 시험에서 각각 4/4, 2/4, 0/4였다. 같은 관측으로 직접 학습한 방법보다 앞선 시험은 하나였고, 그 시험에서는 추가 확인 결과를 일괄 80% 반영하는 쪽이 더 나았다. 이 갱신은 채택하지 않았다. 세 시험을 다시 사용했으므로 새 독립 증거로 세지 않는다.
+
+## 정정된 정보로 무엇을 바꿔야 할까
+
+[원인 판단과 원인별 예측을 분리한 R3552](../research/results/rtm-autoresearch-3552-factor-score.json)에서 원인의 확률을 유지하고 원인별 예측만 바꿨다. R3456에서는 전부 바꾸는 것보다 네 조건 모두에서 나았고, 이전 두 시험의 여덟 조건에서는 모두 나빴다. [R3560](../research/results/rtm-autoresearch-3560-selective.json)에서 기존 내부 신뢰도를 원인 확률에만 적용하면 기존 내부보다 4/12, 원인별 예측에만 적용하면 5/12에서 개선됐다. 두 방법 모두 채택하지 않았다. 관측 필터를 분해하는 계산은 모델 밖에서 수행했다.
+
+## 두 변화가 충돌할 때 원인 판단을 유지하면 어떨까
+
+[R3568](../research/results/rtm-autoresearch-3568-conflict.json)에서 원인별 결론을 바꾼 방향과 원인 확률을 추가로 갱신하는 방향이 반대일 때 원인 확률만 유지했다. 내부 RTM의 평균 오차가 이전 전체 조절보다 세 시험 모두 줄었고 12개 조건 중 8개에서 나아졌다. 같은 규칙을 적용한 직접 학습에는 세 시험 중 두 곳에서 졌다. 충돌 여부로만 두 배율을 정하는 일곱 판독은 정답을 보고 조정해도 세 시험의 사전 지정 기준을 동시에 넘을 수 없었다. 이 결론은 해당 자료와 두 배율의 범위에만 적용된다.
+
+## 정정 여부와 새 관측의 시점까지 고려하면 가능할까
+
+[R3576의 수학적 범위](../research/results/rtm-autoresearch-3576-partition.json)에서 충돌 여부에 정정 여부만 더하면 내부 방식은 세 시험의 기존 최고 평균을 함께 넘지 못했다. 후속 관측 도착 여부를 더하면 세 기준을 넘는 비율이 존재했다. 직접 계산도 가능했다. 정답을 보고 고른 비율이므로 실제 성능을 입증하는 결과로 쓰지 않는다.
+
+## 앞선 시험에서 학습한 비율로도 가능할까
+
+[다섯 시험에서 고정한 배율](../research/results/rtm-autoresearch-3582-calibration.json)을 공통으로 써서 [다른 세 시험](../research/results/rtm-autoresearch-3588-calibration-score.json)을 다시 평가했다. 후속 관측과 충돌 여부에 따라 나눈 네 배율은 1, 1, 1, 0.942였다. 내부 방식은 기존 전체 조절보다 5/12 조건에서 나아졌다. 48개 동시 하한은 모두 0 이하였다. 정답을 본 뒤 계산한 가능성이 과거 자료만으로 학습한 성능으로 이어지지는 않았다.
+
+## 원인 확률만 조절하도록 다시 학습하면 어떨까
+
+[R3608](../research/results/rtm-autoresearch-3608-component-score.json)에서 원인 확률을 바꿀 때의 손익을 직접 학습했다. 기존 전체 조절과 기존 원인 조절에 비해 각각 6/12 조건에서 개선됐다. 새 입력을 가려도 시험별 평균 변화는 Brier 단위로 3×10⁻⁹ 미만이었다. 48개 비교에서 양수인 동시 하한은 없었고 직접 계산보다 비용이 컸다. 이 결과에는 개발용으로 다시 본 세 시험만 들어 있다.
+
+## 평소와 다른 근거에만 반응하도록 학습하면
+
+[R3700의 두 번째 쓰기 변경](../research/results/rtm-autoresearch-3700-deviation-score.json)에서 첫 쓰기와 모델은 유지했다. 새 근거에서 학습 자료의 평균을 빼고 평소와 똑같을 때는 원인 확률의 변화를 80% 반영하게 했다. 반영률이 50% 미만인 입력이 많아졌지만, 이전 내부 방식보다 평균 오차가 작은 조건은 5/12였다. R3456에서는 4개 조건 모두 개선된 반면 R3246에서는 모두 악화됐다. 같은 입력의 직접 학습보다 나은 조건은 6/12, 관계 쓰기를 껐을 때보다 나은 조건은 4/12였다. 60개 비교에서 양의 동시 하한은 없었다. 세 시험을 다시 활용한 개발 결과다.
+
+[반영률의 변화폭을 줄이는 실험](../research/results/rtm-autoresearch-3712-deviation-scale.json)으로 원인을 구분했다. R3086과 R3456에서는 변화폭을 원래의 약 65%, 50%로 줄일 때 사후 평균 오차가 가장 작았다. 반면 R3246에서는 기본값에서 조금이라도 움직이면 더 나빠졌다. 다른 두 시험으로 정한 변화폭은 어느 시험에서도 채택 기준을 통과하지 못했다.
+
+## 다른 백본에서도 원인 추정치를 다시 쓰는 편이 나았을까
+
+[Qwen3.5-2B, OLMo 2 1B, Gemma 4 E2B로 옮긴 결과](../research/results/rtm-autoresearch-3540-port-score.json)에서 OLMo는 12개 조건 중 9개에서 원인 추정치를 갱신할 때 처음 값을 유지하는 경우보다 평균 오차가 작았다. Qwen과 Gemma는 각각 6개였다. 세 모델 모두 같은 입력의 직접 학습보다 나은 경우는 4개였다. 관계 쓰기를 껐을 때보다 나은 조건은 Qwen 8개, OLMo와 Gemma는 0개였다. 108개 비교에서 통계적 우위를 확인한 경우는 없었다.
+
+R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 추가 확인 배정도 바꾸지 않았다. 이 결과는 추가 확인을 얼마나 반영할지 정하는 부분에 한정된다. 개별 백본을 다시 학습한 결과나 R3700의 새 쓰기를 옮긴 결과로 해석할 수 없다.
+
+## 학습 순서를 바꿔도 비슷한 선택을 할까
+
+[R3732의 누적 기울기 실험](../research/results/rtm-autoresearch-3732-accumulated-score.json)에서 같은 입력을 봐도 학습 순서에 따라 달라지는 반영률의 분산이 43.85% 줄었다. 서로 다른 입력에 대한 반응의 분산도 44.32% 줄었다. 순서에 덜 민감해졌지만 다른 상황에 대한 반응도 함께 작아졌다. 12개 조건 중 기존 내부 방식보다 나은 경우는 6개, 직접 학습보다 나은 경우는 4개였다. 72개 비교에서 동시 하한이 양수인 경우는 없었다.
+
+## 첫 판단으로 돌아갈 수 없는 경우
+
+[R3744에서 기존 세 시험의 보호 구간 60개](../research/results/rtm-autoresearch-3744-reachability.json)를 분석했다. R3456에서 변화 시점을 옮긴 환경의 규칙 변경 구간은 두 일정 모두 같은 입력에 같은 반영률을 쓰는 제약 아래에서 첫 확인보다 오차가 컸다. 정답을 알고 최선의 비율을 골라도 그랬다. 반영률을 매 요청마다 자유롭게 고르면 두 구간 모두 첫 확인보다 오차가 작아질 수 있었다. 이는 원인별 결과는 무조건 바꾸고 원인 확률만 조절하는 현재 판독의 한계다. 이 결과만으로 다른 구조까지 결론지을 수 없다.
+
+## 같은 신뢰도를 오래 유지하는 것이 원인이었을까
+
+[두 구간을 다시 나눠 본 R3756](../research/results/rtm-autoresearch-3756-persistence.json)에서 이력과 전달 경로마다 서로 다른 신뢰도를 주더라도 판독 사이에 한 비율을 유지하면 상한은 여전히 음수였다. 반면 판독 직후의 요청 한 건과 그 뒤의 요청을 구분할 수 있으면 두 구간 모두 양수로 바뀌었다. 정답을 알고 정한 상한이다. 정답 없이 어떤 비율을 써야 할지 배우는 문제는 남아 있다.
+
+## 65,536개 새 요청에서 추가 확인과 내부 기억은 각각 얼마나 도움이 됐을까
+
+**두 번째 확인을 한 번 더 받은 방식은 첫 확인만 쓸 때보다 네 조건 모두 평균 오차가 작았다.** [독립 시험 R3664](../research/results/rtm-autoresearch-3664-replication.json)의 44개 비교 중 동시 하한이 양수인 경우는 두 곳이었다. 둘 다 변화가 일어나는 시점을 옮긴 시험에서 첫 확인만 한 대조를 상대로 얻은 결과다. 두 번째 확인 자체의 이득을 포함한다.
+
+| 네 조건에서 평균 오차를 비교한 대상 | 내부 RTM이 앞선 조건 | 단측 동시 하한이 양수인 조건 |
+|---|---:|---:|
+| 첫 확인만 사용 | 4/4 | 2/4 |
+| 같은 관측으로 직접 학습 | 2/4 | 0/4 |
+| 같은 모델의 관계 쓰기 제거 | 2/4 | 0/4 |
+
+직접 학습을 앞선 두 조건에서 관계 쓰기 제거에는 뒤졌다. 보호 구간 20개 중 두 곳에서 첫 확인보다 오차가 커졌다. 둘 다 통상 환경에서 원래 규칙으로 돌아온 뒤였다. 추가 확인 반영 여부를 판단하는 Qwen3.5-0.8B 내부 방식의 채택 기준을 충족하지 못했다.
+
+[정정과 재판독 R3672](../research/results/rtm-autoresearch-3672-replication-hold.json)에서 원본을 정정한 경로는 후속 관측 때 반영률을 다시 계산해도 네 조건 모두 평균 오차가 줄지 않았다. [선택적 조절 R3680](../research/results/rtm-autoresearch-3680-replication-attribution.json)에서 각 방법의 평균 반영률을 맞춰 보면 이력별 조절의 기여는 직접 학습이 네 조건 모두 더 컸다. 두 추가 시험의 통계 검정에서도 내부 우위를 입증하지 못했다.
+
+## 모델을 한 번 읽어 두 개의 신뢰도를 내면
+
+[R3776에서 판독 직후와 이후의 반영률을 분리](../research/results/rtm-autoresearch-3776-two-rates-score.json)하자 R3732의 한 비율보다 세 시험의 평균 오차가 각각 줄었다. 12개 조건 중 8곳에서 앞섰다. 같은 두 출력을 계산한 뒤 직후 값만 계속 사용하는 대조보다 나은 조건은 5곳이었다. 직접 학습과의 비교에서는 6곳에서 앞섰다. 개선의 원인이 두 값을 나눠 쓰는 데 있다고 단정할 수 없다. R3756에서 이론상 개선 여지가 보였던 두 구간 모두 첫 확인보다 오차가 컸다. 기존 개발 자료에서 후보를 채택하지 않았다.
+
+## 독립 시험에서 원래 규칙으로 돌아왔을 때의 손해는 피할 수 있었을까
+
+[R3664의 정답을 보고 수행한 추가 분석](../research/results/rtm-autoresearch-3788-recovery-bound.json)에서 통상 환경의 규칙 복귀 구간을 살펴봤다. 넷째 기록을 확인한 경우 이력과 판독 회차마다 다른 비율을 허용하더라도 한 번 정한 값을 유지하면 첫 확인보다 오차가 커졌다. 판독 직후와 그 뒤를 나누면 두 일정에서 이론적으로 손해를 피할 수 있었다. 기존 입력으로 첫 확인 예측까지 되돌릴 수 있을 때 개선 여지가 더 컸다. 이 수치는 정답이 있어야 구할 수 있는 상한이며 학습한 성능과 구분한다.
+
+## 첫 판단까지 되돌릴 수 있게 하면 규칙이 바뀌었을 때의 손해가 줄어들까
+
+[학습한 복귀 비율의 개발 시험](../research/results/rtm-autoresearch-3808-fallback-score.json)에서 첫 확인 이후의 변화를 통째로 줄일 수 있게 했다. R3456에서 변화 시점을 옮긴 두 규칙 변경 구간의 손해가 직전 방식보다 약 23% 줄었다. 여전히 첫 확인만 쓸 때보다 두 구간 모두 오차가 더 컸다. R3086과 R3246의 평균도 악화됐다. 앞선 내부 방식보다 나은 조건은 12개 중 4개였고, 60개 비교에서 동시 하한이 양수인 경우는 없었다. 이 후보는 채택하지 않았다.
+
+## 지난 시간에 더해 예측이 움직인 방향도 볼 필요가 있을까
+
+[첫 판단과 고정 갱신 사이에서 고를 수 있는 가장 유리한 비율](../research/results/rtm-autoresearch-3820-shared-fallback.json)을 계산했다. 세 시험의 평균과 두 규칙 변경 구간에 같은 규칙을 적용했다. 판독 회차와 경과 시간만 구분하면 정답을 알고 규칙을 정하더라도 다섯 목표를 동시에 만족할 수 없었다. 여기에 새 정보가 예측을 높였는지 낮췄는지를 더하자 다섯 목표를 모두 넘는 선택이 존재했다. 정답을 보지 않고 학습한 방식이 이 선택을 알아낼 수 있는지는 별도 문제다.
+
+## 다섯 학습 순서가 같은 결론을 냈을까
+
+[학습 순서별 복귀 비율 검산](../research/results/rtm-autoresearch-3828-fallback-orders.json)에서 R3808 내부 방식이 직접 학습을 다섯 번 모두 앞선 전체 조건은 12개 중 없었다. 첫 확인을 매번 앞선 조건은 9개였다. 문제가 된 두 규칙 변경 구간에서는 다섯 순서 모두 첫 확인에 뒤졌다. 다섯 번의 예측을 먼저 평균해도 두 구간에서 손해의 0.02% 미만만 줄었다.
+
+## 과거 자료에서 학습한 이동 방향 규칙은 어땠을까
+
+[이전 다섯 시험으로 학습한 외부 대조](../research/results/rtm-autoresearch-3836-direction-fit.json)에서 판독 회차와 경과 시간에 예측의 이동 방향을 추가해도 12개 중 6개 조건에서만 오차가 줄었다. 앞의 수학적 분석에서는 정답을 미리 아는 비율로 다섯 목표를 모두 달성할 수 있었다. 학습한 규칙이 달성한 목표는 두 개였다. 이 규칙은 모델 내부의 기억을 읽지 않는다.
+
+## 학습할 때 규칙 변경과 복귀 구간의 손해부터 줄이면 될까
+
+[취약한 구간을 따로 평가한 외부 규칙](../research/results/rtm-autoresearch-3868-protected-fit.json)은 훈련 시험 다섯 개를 합쳤을 때 규칙 변경의 두 일정에서 첫 확인보다 오차가 작았다. R3456에서는 두 일정 모두 오차가 커졌다. 다섯 목표의 최솟값을 높이도록 학습해도 이전 방향 규칙을 앞선 조건은 12개 중 7개였다. 특히 훈련 다섯 개의 평균이 이미 좋았던 두 규칙 변경 구간에는 학습 과정에서 추가 비중이 거의 배정되지 않았다.
+
+## 예측이 높아지는 경우와 낮아지는 경우에 내부 기억을 다르게 읽으면 어떨까
+
+[Qwen 내부의 방향별 반영률](../research/results/rtm-autoresearch-3856-direction-reader-score.json)을 학습했다. 첫 확인과 갱신 예측이 어느 방향으로 다른지에 따라 한 번의 판독에서 나오는 두 값 중 하나를 골랐다. 이전 내부 방식과 외부 방향 규칙을 각각 12개 조건 중 4개에서 앞섰다. 같은 방향을 사용하는 직접 학습을 앞선 조건은 2개였다. 두 출력을 바꿔 써도 더 나은 경우가 많아 이 배치를 채택하지 않았다.
+
+## 훈련에서 모두 보호했던 구간이 새 자료에서도 안전했을까
+
+[시험별로 다섯 구간을 따로 보호한 외부 규칙](../research/results/rtm-autoresearch-3880-trial-minimum.json)은 방향까지 구분할 때 25개 훈련 목표를 모두 넘었다. 개발에서는 직전 방식보다 12개 중 8개 조건에서 평균 오차가 줄었지만 다섯 목표 중 두 개만 충족했다. 특히 훈련 시험 다섯 개 모두 첫 확인보다 이득이 났던 규칙 변경 구간이 R3456에서 손해로 바뀌었다. 시험별 평균에 가려진 훈련 손해만으로 이 반전을 설명할 수 없었다.
+
+## 한 시험을 빼고 학습했을 때도 규칙이 통했을까
+
+[다섯 번의 교차 적합](../research/results/rtm-autoresearch-3881-cross-fit.json)에서 매번 나머지 네 시험의 20개 목표는 모두 넘었다. 빼 둔 시험에서는 다섯 번 모두 고정 반영 F보다 전체 오차가 커졌다. 이 결과는 훈련 자료에 맞춘 방향 규칙의 성능이 다른 이력으로 쉽게 옮겨가지 않음을 보여 준다. 같은 규칙을 교정하는 모델을 학습할 때는 각 시험을 빼고 만든 비율표로 그 시험의 오차를 계산했다.
+
+## 외부 규칙을 내부 RTM이 교정하면 개선됐을까
+
+[Qwen3.5-0.8B 교정 실험](../research/results/rtm-autoresearch-3904-correction-score.json)은 이전 내부 방식 R3856보다 12개 전체 조건 모두에서 평균 오차가 작았다. 같은 모델의 관계 쓰기를 끈 대조는 R3880 외부 규칙과 일치했고 12개 중 10개에서 내부 교정보다 나았다. 직접 학습보다 내부 교정이 나은 조건도 3개에 그쳤다. 두 변경 구간의 손해가 커져 이 교정은 채택하지 않았다. 이 결과는 외부의 판단을 바꾸는 단계와 내부 교정의 기여를 따로 평가해야 함을 보여 준다.
+
+## 모든 이력에서 같은 비율로 섞는 것보다 나았을까
+
+[세 예측을 한 비율로 결합한 대조](../research/results/rtm-autoresearch-3912-common-blend.json)는 교차 적합한 학습 자료에서 고정 갱신 F만 사용하는 해를 택했다. R3904 내부 교정이 이 대조보다 나은 조건은 8/12였지만, 세 시험 중 하나에서 평균 오차가 더 컸고 12개 비교 중 통계적으로 확실한 우위는 없었다. 이 대조를 앞선 결과에는 외부 규칙의 기여도 포함된다.
+
+## 같은 이력에서 읽은 신호여야 더 잘 고쳤을까
+
+[판독 결과를 이력 사이에서 교환한 검사](../research/results/rtm-autoresearch-3924-history-swap.json)에서 실제 짝이 같은 집단 안의 무작위 짝보다 평균 오차가 작은 조건은 내부 교정 기준 2/12였다. 교환에 따른 손해가 직접 학습보다 큰 조건은 1/12였다. 이 방식은 개별 경험에 맞춘 내부 신호가 유용하다는 근거를 제공하지 못했다. 교환은 신호와 추가 확인 배정 확률의 연관도 바꾸므로 원인의 범위를 이 실험으로 한정한다.
+
+## 집단에 공통인 보상을 빼고 학습하면 자기 이력에 맞게 판단할까
+
+[개별 이력에 맞춘 교정](../research/results/rtm-autoresearch-3944-centered-score.json)은 직전 방식보다 세 개발 시험 모두에서 평균 오차가 줄었다. 자기 이력에 맞는 신호가 교환 평균보다 유리한 조건도 12개 중 2개에서 6개로 늘었다. 같은 학습 목표를 쓴 직접 계산보다 나은 조건은 6개, 관계 쓰기를 끈 대조보다 나은 조건은 5개였다. 규칙 변경 중 두 구간은 오히려 손해가 커졌다. 60개 비교에서 양의 동시 하한이 없어 채택하지 않았다.
+
+## 요청과 응답이 같은 이력에서 왔을 때 서로 도움이 됐을까
+
+[두 입력을 따로 바꿔 본 R3972](../research/results/rtm-autoresearch-3972-crossed-writes.json)에서 같은 이력의 두 입력을 유지한 내부 방식은 한쪽만 유지한 두 대조를 12개 조건 중 4개에서 모두 앞섰다. 직접 계산도 4개였다. 규칙 변경 시점을 옮긴 R3456의 변경 구간에서는 요청보다 응답 쪽 입력을 바꿀 때 손해가 크게 달라졌다. 입력을 한쪽만 바꾸면 실제로 없었던 조합이 만들어질 수 있다. 이 비교는 모델의 입력 사용 방식을 진단하며 실제 도구의 인과 효과는 측정하지 않는다.
+
+## 모델 내부의 복잡한 계산이 단순 근사보다 나았을까
+
+[같은 가중치의 두 판독을 비교한 R3984](../research/results/rtm-autoresearch-3984-nonlinear-swap.json)에서 내부 계산 전체가 두 입력의 곱으로 근사한 방식보다 오차가 작았던 조건은 5/12였다. 두 쓰기의 상호작용이 더 큰 조건은 6/12였다. 특히 R3456에서는 원점수의 비선형 성분과 그 값을 제한하는 후처리의 영향이 서로 반대여서, 상호작용만 보고 실제 이득을 예상하기 어려웠다.
+
+## 요청에서도 평소 수준을 빼면 관계 기억이 더 도움이 될까
+
+[양쪽 쓰기를 표준화한 R4004](../research/results/rtm-autoresearch-4004-both-writes.json)는 같은 입력의 직접 결합보다 12개 조건 중 8개에서 오차가 작았다. 관계 기억을 끈 같은 모델에는 12개 모두 뒤졌다. 직전 내부 방식보다 나은 경우도 3개에 그쳤다. R3456에서 변화 시점을 옮긴 두 규칙 변경 구간의 손해는 약 12% 줄었지만 첫 확인보다 오차가 컸다. 이 변경은 채택하지 않았다.
+
+## 후속 관측이 첫 판단을 지지할 때만 보정하면 나아질까
+
+[두 시점의 부호를 확인한 R4020](../research/results/rtm-autoresearch-4020-confirm-sign.json)에서 새 입력을 쓴 R4004는 바로 보정할 때보다 12개 중 10개 조건에서 오차가 작았다. 같은 규칙을 쓴 직접 계산보다 나은 경우도 10개였지만, 관계 기억을 끄면 10개에서 오차가 더 작아졌다. 같은 묶음에서 허용 여부를 무작위로 돌려 쓴 경우를 앞선 조건은 7개였다. 두 계열 모두 사전 기준에 못 미쳤다.
+
+## 보정을 쓸 시점을 완벽하게 골라도 손해가 남을까
+
+[정답을 사용한 상한 R4032](../research/results/rtm-autoresearch-4032-sign-bound.json)에서 R3456의 변화 시점을 옮긴 규칙 변경 구간은 일정마다 312개 요청이 있었다. 후속 판독 이후에 보정으로 예측을 바꿀 수 있었던 요청은 두 일정 모두 0개였다. 초기 판독부터 허용해도 기존 신호의 방향을 유지하면 크기를 정답에 맞게 조절해도 손해가 남았다. 첫 확인과 고정 갱신 중 정답에 가까운 쪽을 처음부터 자유롭게 고를 때는 손해를 피할 수 있었다. 이미 학습한 두 계열에서 단순히 기다리거나 신호를 줄이는 방식의 한계다.
+
+## 같은 교정을 Qwen 2B, OLMo, Gemma에서 읽으면
+
+[Qwen3.5-0.8B에서 학습한 교정을 그대로 옮긴 R3960](../research/results/rtm-autoresearch-3960-centered-port.json)에서 Gemma E2B는 직접 계산보다 12개 조건 중 10개에서 오차가 작았다. 관계 쓰기를 끈 대조보다 나은 경우는 6개였다. Qwen3.5-2B는 두 대조 각각에 0개, OLMo 2 1B는 각각 2개에서 앞섰다. 세 모델 144개 비교의 동시 하한 중 양수는 없었다. 이 시험은 같은 개발 이력과 고정한 가중치를 사용했다. 백본별 재학습의 효과는 측정하지 않았다.
+
+## 초기 보정 방향을 직접 학습하면 규칙 변경에 대응할 수 있을까
+
+[처음부터 반영률을 높일지 낮출지 학습한 R4052](../research/results/rtm-autoresearch-4052-learn-sign.json)는 같은 입력을 쓰는 직전 R4004보다 12개 조건 중 11개에서 오차가 작았다. 같은 방식으로 학습한 직접 결합에는 8개, 관계 쓰기를 끈 대조에는 4개에서 앞섰다. 변화 시점을 옮긴 R3456의 두 규칙 변경 구간에서 손해가 커졌다. 새 신호의 부호를 고정하면 정답을 알고 크기를 조절해도 두 손해를 모두 피할 수 없었다.
+
+## 312개 요청에서 실제로 판단이 달라지는 기회는 몇 번이었을까
+
+[다섯 학습 시험과 세 개발 시험의 노출 진단 R4064](../research/results/rtm-autoresearch-4064-opportunity.json)에서 R3456의 변화 시점을 옮긴 규칙 변경 구간에는 32개 이력의 312개 요청이 있었다. 두 일정 모두 첫 확인과 고정 갱신이 다른 경우는 5개 이력의 21개 요청이었다. 그중 후속 판독 뒤에 바꿀 수 있었던 요청은 없었다. 하나의 이력이 경로 확률로 가중한 예측 변화량 제곱합의 약 56%를 차지했다. 드문 상황을 더 폭넓게 확인하기 위해 새 이력을 수집한다.
+
+## 경험을 읽어도 판단이 같을 때 판독을 미루면 비용이 줄어들까
+
+[개발 자료와 새 요청 65,536건의 판독 지연 검사](../research/results/rtm-autoresearch-4144-deferred-read.json)에서 두 예측이 같은 동안 기다려도 20개 조건 모두에서 판독 횟수는 줄지 않았다. 한 회차 안에서 나중에라도 예측이 달라지면 그때 판독해야 했다. 10⁻¹² 이하의 차이도 무시하는 경우까지 검사했지만 절감률은 같았다. 두 방식 모두 시간 시험 후보에서 제외했다.
+
+## 예측을 실제로 바꿀 수 있는 위치에 학습 보상을 모으면
+
+[새 학습식 R4164](../research/results/rtm-autoresearch-4164-exposure-score.json)은 개발 조건 12개 중 9개에서 이전 내부 방식 R3944보다 오차가 작았다. 같은 묶음에서 이력 신호를 교환했을 때보다 원래 이력을 사용한 경우가 나았던 조건은 6개에서 10개로 늘었다. 같은 학습식의 직접 계산을 앞선 조건은 6개, 같은 모델의 관계 쓰기를 끈 대조를 앞선 조건은 7개였다. 세 개발 시험의 평균은 각각 두 대조보다 좋았지만, 72개 비교의 동시 하한이 양수인 곳은 없었다. 규칙이 바뀌는 시점을 옮긴 두 구간에서는 첫 확인만 쓸 때보다 여전히 손해가 컸다. 채택하지 않았다.
+
+## 어떤 학습 변경이 과거 경험을 활용하는 데 도움이 됐을까
+
+[두 변경을 분리해 본 R4200](../research/results/rtm-autoresearch-4200-reward-factor.json)에서 예측이 움직이는 위치의 공통 보상을 다르게 뺀 효과는 내부와 직접 계산 모두 12개 조건 중 10개에서 좋은 방향이었다. [이 변경만 적용한 R4192](../research/results/rtm-autoresearch-4192-factor-01.json)는 직접 계산에 6개, 관계 쓰기 제거에 6개에서 앞섰다. [나머지 변경만 적용한 R4184](../research/results/rtm-autoresearch-4184-factor-10.json)는 각각 4개, 3개였다. 두 변경의 효과와 상호작용을 합친 108개 동시 신뢰구간 모두 0을 포함했다. 학습법이 두 방식에 공통으로 도움을 줄 가능성이 있으며 내부 기억만의 개선으로 판단할 근거는 부족하다.
+
+## 방향마다 독립된 행렬을 쓰는 직접 계산과 비교하면
+
+[개발 시험 R4224](../research/results/rtm-autoresearch-4224-untied.json)에서 두 방향을 따로 학습한 직접 계산은 네 학습법 모두 기존 직접 계산보다 조건별 평균에서 앞선 경우가 절반 이하였다. R4164 내부는 새 대조보다 12개 조건 중 10개에서 평균 오차가 작았다. 그러나 시점이 달라진 R3456의 두 규칙 변경 구간에서는 새 대조가 더 적게 손해를 봤다. 96개 양측 동시 신뢰구간이 모두 0을 포함했다.
+
+## 새 요청 65,536건에서 내부 기억이 직접 계산을 앞섰을까
+
+[독립 시험 R4124](../research/results/rtm-autoresearch-4124-frozen-trial.json)에서 R3944를 적용한 Qwen3.5-0.8B와 Gemma 4 E2B가 네 조건 모두 같은 입력의 직접 계산과 관계 쓰기 제거보다 평균 오차가 작았다. 같은 이력에 두 모델을 적용한 결과다. 두 모델 모두 네 조건에서 고정 갱신보다 오차가 컸다. 통상 환경에서 원래 규칙이 돌아온 두 구간에서는 첫 확인보다도 나빴다. 세 후보 72개 비교에서 통계적 우위가 확인된 경우는 없었다.
+
+| 내부 후보 | 직접보다 나은 조건 | 관계 제거보다 나은 조건 | 고정 갱신보다 나은 조건 | 첫 확인에 뒤지지 않은 보호 구간 |
+|---|---:|---:|---:|---:|
+| Qwen R3944 | 4/4 | 4/4 | 0/4 | 18/20 |
+| Gemma R3944 | 4/4 | 4/4 | 0/4 | 18/20 |
+| Qwen R4052 | 2/4 | 4/4 | 0/4 | 18/20 |
+
+[같은 시험에서 이력별 조절을 검사한 R4136](../research/results/rtm-autoresearch-4136-clock-score.json)에서는 경과 시간과 변화 방향에 맞춰 평균 반영률을 모방한 표와 비교했다. 내부가 표보다 나은 조건은 순서대로 0개, 1개, 0개였다. 추가 판독으로 각 경험을 얼마나 믿을지 더 잘 구별했다는 근거는 부족하다. 세 후보와 R3944의 백본 전이 모두 채택하지 않았다. [사전 예측](https://github.com/JDeun/relational-tool-memory/commit/e065b25d) · [원본과 검산](experience-trust-followup.md#r4124와-r4136의-독립-시험-결과)
+
+## 확인 직후 한 번만 신뢰도를 다르게 주면
+
+[개발 시험 R4244](../research/results/rtm-autoresearch-4244-pulse.json)에서는 같은 모델 판독의 남은 두 출력 차이를 확인 직후에만 반영했다. 이 조절을 껐을 때보다 좋은 조건은 3/12였고, 이전 내부 R4164보다 좋은 조건은 4/12였다. 첫 확인보다 손해를 본 보호 구간은 12개에서 14개로 늘었다. 96개 비교의 동시 하한에서 양수인 경우가 없어 채택하지 않았다.
+
+## 과거와 반대로 예측이 움직일 때 어느 판단을 믿어야 할까
+
+[고정 갱신에서 필요할 때만 물러난 R4264](../research/results/rtm-autoresearch-4264-retreat.json)는 같은 입력의 직접 계산에 12개 개발 조건 중 10개에서 앞섰다. 관계 쓰기를 끄면 고정 갱신으로 돌아간다. 이를 이긴 조건은 6개였고 전체 평균에서 미세하게 뒤졌다. 신호가 음수인 경우가 많아도 실제로 바뀐 예측의 크기는 작았다.
+
+[현재 예측 차이가 과거 누적 차이와 반대일 때를 검사한 R4276](../research/results/rtm-autoresearch-4276-reversal-trace.json)에서 첫 확인 쪽으로 더 물러나면 내부 방식의 평균 오차가 12개 조건 모두에서 커졌다. 반대로 고정 갱신을 더 반영하면 12개 모두에서 줄었다. 기존 자료에 대한 비교이며 96개 양측 동시 신뢰구간 모두 0을 포함했다. 이 차이만으로 충돌 시점을 알아보는 능력이 생겼다고 판단할 수 없다.
+
+## 충돌 시점에 억제를 푸는 것과 항상 조금씩 푸는 것의 차이
+
+[개발 비교 R4308](../research/results/rtm-autoresearch-4308-trace-control.json)에서 충돌 신호를 사용한 내부 방식은 판독 회차와 방향만 구분한 대조에 8/12에서 앞섰다. 직접 계산도 같은 조절을 쓰면 10/12에서 개선됐다. 개선 폭이 직접 계산보다 큰 조건은 2개였고 96개 양측 동시 구간이 모두 0을 포함했다. 충돌 신호가 모델 내부의 관계 기억에 특별히 도움이 된다는 근거는 부족하다.
+
+## 충돌할 때의 신뢰도를 별도로 학습하면 나아질까
+
+[같은 내부 판독에서 평소와 충돌 시 반영률을 함께 학습한 R4296](../research/results/rtm-autoresearch-4296-trace-mixture.json)에서는 충돌 입력을 비활성화한 대조보다 12개 중 5개 조건에서만 오차가 작았다. 직접 계산과 관계 쓰기를 끈 대조보다 나은 경우는 각각 3개였다. 억제를 푼 요청의 이득보다 억제를 강화한 요청의 손해가 컸다. 108개 비교 중 동시 하한이 양수인 경우가 없어 채택하지 않았다.
+
+## 과거와 새 예측이 충돌하면 추가 확인을 더 반영해도 될까
+
+[충돌이 클수록 추가 확인을 고정 갱신 F만큼 반영하도록 학습한 R4328](../research/results/rtm-autoresearch-4328-trace-release.json)은 같은 가중치로 충돌을 무시했을 때보다 12개 중 8개 조건에서 오차가 작았다. 직접 계산보다 나은 경우는 7개, 이전 R4164보다 나은 경우는 3개였다. 120개 비교에서 동시 하한이 양수인 경우가 없었고 60개 보호 구간 중 16개에서 첫 확인보다 나빠 채택하지 않았다.
+
+## 새 정보를 항상 전부 반영하면 최적일까
+
+[연속 범위의 손실을 정확한 유리수로 검사한 R4364](../research/results/rtm-autoresearch-4364-posterior-certificate.json)에서는 다섯 훈련 시험에 공통으로 적용할 때 두 값 모두 1인 경우만 최적이었다. R2739를 제외하면 미세하게 더 좋은 조합이 있었다. 12개 개발 조건 중 8개와 60개 보호 구간 중 44개에서도 전부 반영하는 것보다 나은 조합이 있었다. 고장 후 복귀 구간에서는 12개 모두에서 반례가 있었다. 각 구간의 정답을 보고 구한 결과여서 모델이 미리 구분할 수 있는지는 별도로 검증해야 한다.
+
+## 원인과 결과를 따로 조절하면 복귀 후 예측이 나아질까
+
+[원인 확률과 원인별 예측의 반영률을 한 번에 학습한 R4352](../research/results/rtm-autoresearch-4352-posterior-pair.json)에서 고장 후 복귀 구간의 오차는 전부 반영하는 규칙보다 12곳 중 10곳에서 작았다. 같은 정보를 직접 계산해 두 반영률을 학습한 대조보다 나은 곳은 2곳이었다. 전체 조건에서는 직접 계산보다 6곳에서 앞섰다. 144개 비교에서 양의 동시 하한이 없었고 60개 보호 구간 중 18개에서 첫 확인에 뒤져 채택하지 않았다.
+
+## 전부 반영하는 상태에서 필요할 때만 줄이면 나아질까
+
+[두 반영률 모두 1에서 출발한 R4388](../research/results/rtm-autoresearch-4388-posterior-selective.json)은 고장 후 복귀 12곳 중 8곳에서 전부 반영하는 규칙을 앞섰지만, 나머지 손해가 커서 12곳 평균 오차는 오히려 늘었다. 전체 12개 조건에서는 직접 계산보다 4곳에서만 나았고 첫 확인보다 손해인 보호 구간도 18개였다. 144개 비교 중 동시 하한이 양수인 경우가 없어 채택하지 않았다.
+
+## 적절한 이력에 반영률을 배정해서 나아졌을까
+
+[두 반영률을 함께 교환한 R4400](../research/results/rtm-autoresearch-4400-posterior-exchange.json)에서 R4352가 고장 후 복귀 때 전면 갱신보다 나았던 이유는 집단 공통 효과로 설명됐다. 올바른 이력에 배정한 이득은 12곳 중 4곳에서만 양수였고 평균은 음수였다. R4388도 이 검사를 통과하지 못했다. 다만 규칙 변경과 출처 일치 복귀에서는 R4388의 실제 배정이 각각 10곳에서 교환보다 나았다. 새 자료에서 확인하기 전까지는 탐색 결과다.
+
+## 집단 공통 효과를 빼고 학습하면 이력에 더 알맞은 판단을 할까
+
+[세 가지 변화의 공통 효과를 훈련에서 제거한 R4424](../research/results/rtm-autoresearch-4424-posterior-projected.json)에서는 12개 중 8개 조건에서 실제 이력 배정이 무작위 배정보다 나았다. 고장 후 복귀에서는 4개에 그쳤다. 최종 오차는 6개 조건에서 직접 계산보다 작았지만 관계를 끄면 7개 조건에서 더 좋았다. 144개 비교에서 양의 동시 하한은 없었다.
+
+## 배정 효과가 이력 하나에 좌우됐을까
+
+[이력 768개를 하나씩 빼고 20,000회 순열을 비교한 R4436](../research/results/rtm-autoresearch-4436-posterior-permutation.json)에서 R4388의 규칙 변경과 출처 일치 복귀의 배정 이득은 어느 한 이력을 빼도 양수였다. 그러나 무작위 배정과 비교해 보정 기준을 통과한 구간은 세 후보 모두 없었다. R4424의 전체 배정 이득은 이력 하나를 빼는 768가지 경우 중 9가지에서 0 이하였다.
+
+## 원인과 결과의 예측 방향이 반대일 때만 원인 반영을 줄이면 어떨까
+
+[이미 학습한 두 반영률 중 하나를 선택한 R4452](../research/results/rtm-autoresearch-4452-posterior-route.json)는 전체 12개 개발 조건 중 9곳에서 전부 반영하는 규칙보다 나았다. 같은 선택 규칙을 쓰는 직접 계산보다 나은 곳은 5곳이었다. 168개 단측 동시 하한이 모두 0 이하고 보호 구간 19개에서 첫 확인보다 손해를 봐 채택하지 않았다.
+
+## 충돌 여부를 훈련 때부터 반영하면 두 고정 비율을 이길까
+
+[두 고정 비율을 기준으로 보정한 R4476](../research/results/rtm-autoresearch-4476-posterior-routed.json)은 12개 개발 조건 중 7개에서 고정 비율보다 오차가 작았지만 앞선 R4452보다 나은 곳은 4개뿐이었다. 직접 계산과 비교해도 7개에서 앞섰지만 전체 평균 오차는 더 컸다. 168개 비교 중 동시 하한이 양수인 경우는 없었다. 채택하지 않았고 사전 등록한 새 시험에서 성능을 다시 확인한다.
+
+## 후속 증거를 완벽하게 활용하면 이전 손해까지 만회할 수 있을까
+
+[기존 개발 자료 R3456을 다시 계산한 R4565](../research/results/rtm-autoresearch-4565-ceiling-fixture.json)에서 Qwen의 두 후보와 각각의 직접 대조는 첫 확인에 비해 20개 보호 구간 중 9개에서 손해를 봤다. 정답을 알고 후속 관측 때부터 매 요청에 첫 판독과 새 판독 중 유리한 쪽을 골라도 9개 모두 손해가 남았다. 원인과 결과의 반영률을 자유롭게 선택해도 3개 구간은 회복할 수 없었다. 이 중 2개에서는 후속 판독으로 바꿀 수 있는 손해가 아예 없었다. 확인이 들어온 직후 내린 판단도 연구할 필요가 있다. [계산과 한계](experience-trust-followup.md#r4565-기존-개발-자료에서-후속-판독의-복구-한계)
+
+## 두 판독의 점수 차이만으로 새 확인을 얼마나 믿을지 정하면 어떨까
+
+[점수 변화를 학습한 R4564](../research/results/rtm-autoresearch-4564-posterior-innovation.json)에서는 Qwen3.5-0.8B 내부 RTM의 전체 평균 오차가 직접 결합보다 작았지만 관계 쓰기를 끈 방식이나 첫 점수를 유지한 방식보다 컸다. 고장 후 복귀에서는 처음 정한 반영률을 그대로 둘 때, 출처가 일치한 복귀에서는 점수 차이를 쓸 때 평균 오차가 더 작았다. 144개 비교에서 동시 하한이 양수인 경우는 없었다. 기존 세 개발 시험에서 얻은 결과로, 이 변경은 채택하지 않았다.
+
+## 첫 판단 때 과거 이력 하나의 영향이 너무 크면 신뢰를 제한할까
+
+[훈련 이력을 하나씩 제외해 계산한 상한](../research/results/rtm-autoresearch-4577-initial-limits.json)을 [R4164에 적용한 R4592](../research/results/rtm-autoresearch-4592-initial-limit-score.json)에서 R3456의 시점 이동 규칙 변경 두 조건의 손해가 각각 약 57% 줄었다. 같은 제한을 적용한 직접 계산과 관계 제거도 비슷하게 개선됐다. 규칙 복귀에서 손해가 늘어 60개 보호 구간 중 첫 확인에 뒤진 곳은 12개에서 14개로 늘었다. 168개 동시 비교 중 유의한 우위가 없었다. 개발 시험에서 이 제한을 채택하지 않았다.
+
+## 확인을 믿어도 될 때 내부 기억이 제한을 풀게 하면 나아질까
+
+[제한 해제를 학습한 R4616](../research/results/rtm-autoresearch-4616-initial-release.json)은 출처 일치 복귀에서 앞선 R4592보다 12개 개발 조건 중 8개에서 오차가 작았다. 규칙 변경에서는 12개 모두 오차가 커졌다. 같은 가중치에 다시 제한을 걸면 복귀 이득과 규칙 변경 손해가 함께 작아졌다. 전체 평균 오차가 직접 계산과 관계 쓰기를 끈 경우보다 컸고, 168개 비교에서 동시 하한이 양수인 경우가 없었다. 채택하지 않았다.
+
+## 두 백본이 같은 방향으로 예측을 고칠까
+
+[예측으로만 계산한 R4629](../research/results/rtm-autoresearch-4629-short-joint.json)에서 관계 쓰기를 켰을 때 두 백본에서 모두 확률이 바뀐 요청 중 86.62~90.24%가 같은 방향으로 움직였다. 직접 계산에서 내부 RTM으로 바꾸면 64.10~64.80%였다. 두 백본에 같은 가상 정답을 부여해도 각각의 조건에서 두 백본이 함께 이길 가능성은 있었다. 실제 성능 판정은 별도로 한다.
+
+## 짧게 바뀌는 규칙과 고장에서도 추가 확인을 믿어야 할까
+
+[새 요청 65,536개의 독립 시험 R4540](../research/results/rtm-autoresearch-4540-short-trial.json)에서 Qwen R4476은 네 조건 모두 직접 계산과 관계 쓰기를 끈 경우보다 평균 오차가 작았다. 고정 갱신 F에는 한 조건에서만 앞섰고, 짧은 변화가 일어난 두 조건에서 한 번만 확인한 경우보다 오차가 컸다. Qwen R4388과 같은 가중치를 적용한 Gemma도 이 두 조건에서는 손해였다. 96개 비교 중 통계적 우위를 확인한 경우는 없었다. 세 후보 모두 20개 보호 구간 중 11개에서 손해가 나서 채택하지 않았다. [구간과 판독 효과](experience-trust-followup.md#r4540-짧은-변화에-대한-독립-시험-결과)
+
+## 짧은 고장에서 다음 관측을 기다려도 만회할 수 있을까
+
+[독립 시험의 복구 상한 R4576](../research/results/rtm-autoresearch-4576-short-ceiling.json)에서 후속 관측부터 매번 정답을 알고 원인과 결과의 반영률을 골라도 시점 이동의 두 고장 구간에서 첫 확인보다 손해였다. 두 Qwen 후보와 Gemma, 각각의 직접 계산에서 공통으로 나타났다. 첫 판단을 그대로 두고 이후의 두 반영률만 개선하는 것으로는 이 손해를 없앨 수 없다.
+
+## 추가 확인을 처음부터 덜 믿으면 짧은 변화에 강해질까
+
+[첫 판단을 제한한 R4628](../research/results/rtm-autoresearch-4628-short-limits.json)에서 짧은 규칙 변경 동안은 두 일정에서 모두 개선됐지만 원래 규칙으로 복귀한 뒤에는 손해로 바뀌었다. 네 조건 모두 내부·직접·관계 쓰기 제거의 전체 평균 오차가 늘었다. 내부의 효과를 구분하는 28개 비교에서 0을 벗어난 동시 구간은 없었다. R4540 응답을 사용한 보조 분석이다.
+
+## 짧은 고장의 큰 손해는 몇 개 이력에 몰렸을까
+
+[두 이력씩 제외한 R4684](../research/results/rtm-autoresearch-4684-short-rematch.json)에서 7,936개 경우 중 한 쌍을 빼면 세 후보 모두 시점 이동의 고장과 전체 평균에서 두 일정 모두 손해가 사라졌다. Qwen R4476은 어떤 쌍을 빼도 전체 평균이 고정 갱신보다 나빠서 탈락 판정은 유지했다. 정답을 본 뒤 큰 영향을 준 사례를 찾는 진단이다.
+
+## 확인한 답변에 맞춰 내부 원인 확률을 갱신하면 나아질까
+
+[세 입력을 같은 가중치에서 비교한 R4664](../research/results/rtm-autoresearch-4664-verified-score.json)에서 두 답변을 반영한 내부 예측은 첫 답변만 쓴 대조보다 평균 오차가 소폭 작았다. 개선은 세 개발 시험 중 하나에 집중됐다. 새로 학습한 내부는 이전 R4616보다 전체 평균 오차가 컸고 직접 계산에 앞선 조건은 12개 중 3개였다. 보호 구간 60개 중 12개에서 손해가 나서 채택하지 않았다.
+
+## 직접 계산 15개의 평균에 내부 RTM을 더할 가치가 있을까
+
+[같은 자료에서 비교한 R4676](../research/results/rtm-autoresearch-4676-verified-blend.json)에서 내부 RTM을 25% 반영하면 직접 계산 15개의 평균보다 나은 조건은 12개 중 4개였고 관계 쓰기를 끈 조합보다 나은 조건은 한 개였다. 20개 계산을 모두 적용한 시간도 측정한 학습·판독 구간에서 내부 한 순서보다 짧았다. 출처 일치 복귀 구간에서 나타난 개선이 전체 조건까지 이어지지 않았다.
+
+## 기록이 정확했어도 확인을 신뢰하면 불리할까
+
+[큰 손해를 보인 두 이력의 사후 분석 R4685](../research/results/rtm-autoresearch-4685-short-cases.json)에서 고장 중 손해 대부분이 한 이력의 마지막 고장 요청에서 발생했다. 확인과 새 관측이 동시에 들어왔고, 여섯째 기록이 원본과 일치하는 전달 경로의 손해가 컸다. 기록의 전달이 정확한 것과 도구가 정상인 것은 별도로 판단해야 한다.
+
+## 복귀할 가능성이 높을 때만 내부 기억을 쓰면 나아질까
+
+[복귀가 가장 유력한 경우만 반영한 R4700](../research/results/rtm-autoresearch-4700-verified-return.json)은 항상 반영한 조합보다 12개 개발 조건 모두에서 평균 오차가 작았다. 관계를 모두 끄는 것만으로도 그 이득 대부분이 나왔다. 같은 조건을 적용한 직접 계산에는 2개 조건에서만 앞섰다. 보호 구간 12개에서 첫 확인보다 손해가 나서 채택하지 않았다.
+
+## 확인과 새 관측이 동시에 오면 한 번 기다려야 할까
+
+[동시 도착과 원본 일치 때 한 요청 보류한 R4720](../research/results/rtm-autoresearch-4720-arrival-hold.json)은 R4685의 사례를 제외한 자료에서 이전 내부 방식보다 12개 개발 조건 중 10개에서 전체 오차가 작았다. 고장 구간은 2개 조건에서만 나아졌고 같은 규칙을 적용한 직접 계산보다 전체 평균 오차가 컸다. 손해인 보호 구간이 18개라 채택하지 않았다.
+
+## 복귀가 유력할 때만 기억을 쓰면 손해를 어디까지 만회할 수 있을까
+
+[정답을 미리 허용한 개발 자료 계산 R4753](../research/results/rtm-autoresearch-4753-recovery-bound.json)에서 직접 계산 평균 E를 75%로 고정했다. 복귀가 유력한 경로에서만 내부 판독을 바꿀 수 있으면 기존에 손해가 난 12개 보호 구간 모두에서 손해가 남았다. 모든 경로에서 매 요청마다 가장 좋은 값을 고르도록 해도 6개가 남았다. 이 조합은 내부 가중치만 다시 학습해서는 채택 기준에 도달할 수 없다.
+
+## 직접 계산을 얼마나 줄일 수 있어야 할까
+
+[요청마다 정답을 미리 아는 경우의 필요조건 R4754](../research/results/rtm-autoresearch-4754-override-range.json)에서 조절 가능한 비중이 적어도 약 70.70%여야 모든 구간에서 첫 확인과 같거나 더 좋아질 가능성이 있었다. 직접 계산을 줄이기만 하면 약 76.39%가 필요했고 늘리기만 하면 12개 구간에서 손해가 남았다. 이 수치만큼 바꾸면 실제로 개선된다는 보장은 없다.
+
+## 내부 신호가 음수이면 추가 확인을 무시해도 될까
+
+[철회 규칙을 적용한 개발 시험 R4768](../research/results/rtm-autoresearch-4768-signed-withdrawal.json)에서 예측이 바뀔 수 있는 경로의 배정 질량 중 49.85%가 첫 확인으로 돌아갔다. R3456 시점 이동 규칙 변경 두 구간의 손해가 줄었지만 전체 12개 조건 모두 직접 계산 평균 E를 유지하는 편이 좋았다. 내부 판독의 부호만으로 반영을 철회하는 방식은 채택하지 않았다.
+
+## 복귀할 때 쓰는 기억을 복귀가 유력할 때만 학습하면 좋아질까
+
+[선택 학습 R4752](../research/results/rtm-autoresearch-4752-recovery-score.json)에서 복귀 가능성이 가장 클 때만 내부 판독을 반영하면 같은 가중치를 항상 반영하는 경우보다 12개 전체 조건 모두에서 오차가 줄었다. 같은 방식으로 학습한 직접 계산에는 5개 조건에서 앞섰다. 60개 보호 구간 중 12개에서 손해가 남았고 168개 비교 모두 통계적 우위가 확인되지 않았다.
+
+## 직접 계산과 내부 신호가 엇갈릴 때만 취소하면 나을까
+
+[불일치에 한정한 R4784](../research/results/rtm-autoresearch-4784-disagreement.json)에서 철회 비중은 49.85%에서 25.14%로 줄었다. 전체 12개 조건 모두 이전 철회 규칙보다 나아졌으나 E를 그대로 쓰는 경우에는 2개 조건에서만 앞섰다. 60개 보호 구간 중 12개에서 손해가 남았다.
+
+## 무시하는 대신 신호에 따라 일부만 반영하면 충분할까
+
+[정답을 미리 허용한 R4785](../research/results/rtm-autoresearch-4785-monotone-bound.json)에서 내부 신호가 약할수록 더 많이 줄이는 모든 단조 함수를 시험 구간별로 최적화했다. R4768과 R4784에서 허용한 경로만 바꾸면 각각 60개 보호 구간 중 10개에서 여전히 손해였다. 모든 경로를 허용한 상한도 직접 신호의 상한을 앞선 전체 조건은 3개였다.
+
+## 추가 확인이 유용하리라는 예상은 실제 이득과 맞았을까
+
+[두 가지 답을 재구성한 R4816](../research/results/rtm-autoresearch-4816-reply-value.json)에서 필터의 전체 평균 기대 이득은 30.6540, 실제 이득은 23.5651이었다. 첫 확인 대비 Brier 감소량을 10⁶배로 표시했다. 실제 정답을 대입했을 때 60개 보호 구간 중 19개에서 오차가 커졌다. 이 중 12개는 같은 구간에서 두 번째 확인을 아무리 약하게 반영해도 양의 공통 비율로는 오차를 줄일 수 없었다. 추가 확인을 전부 반영하는 필터의 진단이며 내부 RTM의 고유 성과와 구분한다.
+
+## 예상과 다른 답변을 더 반영하면 손해가 줄어들까
+
+[답변의 확률로 조절한 R4832](../research/results/rtm-autoresearch-4832-reply-odds.json)에서 기존 내부 판독보다 손해인 보호 구간은 12개에서 10개로 줄었다. 손해가 사라진 두 구간은 모두 R3086에서 같은 이력에 적용한 두 일정이었다. 전체 평균 이득이 줄었고 같은 규칙으로 조절한 직접 계산에 앞선 조건은 5개였다. 채택하지 않았다.
+
+## 확인 뒤의 원인 확률과 확인 때문에 바뀐 확률 중 무엇을 써야 할까
+
+[원인 확률의 변화량을 새로 학습한 R4812](../research/results/rtm-autoresearch-4812-evidence-score.json)는 기존 R4664보다 전체 12개 조건 중 9개에서 오차가 작았다. 그러나 같은 내부 가중치에서 변화량 세 개를 0으로 지운 경우보다 좋은 조건은 4개였다. 직접 계산에는 3개, 관계 쓰기를 끈 대조에는 2개에서만 앞섰다. 새로 쓴 변화량의 이점이 확인되지 않아 채택하지 않았다.
+
+## 예상한 답의 반영률을 낮추면 짧은 변화에도 도움이 될까
+
+[기존 R4540을 다시 평가한 R4852](../research/results/rtm-autoresearch-4852-short-odds.json)에서 세 후보 모두 짧은 변화가 있는 두 조건의 평균 손해가 이득으로 바뀌었다. Qwen R4476에서 첫 확인보다 손해인 구간은 20개 중 11개에서 7개로 줄었다. 통상 환경에서는 이득이 줄었다. 같은 조절을 적용한 고정 갱신이 네 조건 모두 세 후보보다 오차가 작았다. [세부 결과](experience-trust-followup.md#r4852-기존-단기-변화-자료에서-반영률을-조절한-결과)
+
+## 추가 확인이 도착하기 전에 정보가 섞였을까
+
+[공개 자료 재채점](../research/results/rtm-autoresearch-4908-clock-replay.json)에서 기존 계산은 답이 도착하기 전에도 향후 배율을 읽어 혼합식의 반올림 잔차에 영향을 줬다. 새 계산은 도착 전 첫 확인과 정확히 같은 값을 유지한다. 최대 예측 차이는 2.23×10⁻¹⁶ 미만이고 채택 여부는 같았다. [시점별 검증 결과](experience-trust-followup.md#r4908-공개-시험의-도착-전-예측과-시간-순서-재검산)
+
+## 추가 관측이 기억과 어긋날 때 반영률을 더 줄이면 나아질까
+
+[확인을 기다리는 사이에 달라진 답의 확률을 사용한 R4936](../research/results/rtm-autoresearch-4936-corroboration.json)에서 손해 구간 수는 Gemma R4388에서 10개에서 7개로 줄고 Qwen R4476에서는 7개에서 9개로 늘었다. 같은 조절을 적용한 고정 갱신이 네 조건 모두 세 내부 후보보다 정확했다. [기존 이력의 고장과 복귀 분석](experience-trust-followup.md#r4936-추가-관측과-맞지-않는-답의-반영률을-낮춘-결과)
+
+## 같은 시간 계산을 쓴 앞선 개발 시험도 영향이 있었을까
+
+[R4937 재검산](../research/results/rtm-autoresearch-4937-clock-audit.json)에서 R4832의 세 개발 시험과 두 일정, 다섯 학습 순서를 다시 계산했다. 도착 전 예측은 첫 확인과 같았다. R4832와 재채점 결과 전체가 일치했다.
+
+## 두 신뢰도 규칙을 완벽하게 섞으면 손해가 사라질까
+
+[공개 자료에서 정답을 미리 보고 구한 상한](../research/results/rtm-autoresearch-4938-trust-envelope.json)에서 매 요청마다 유리한 규칙을 선택해도 세 후보 모두 짧은 고장의 두 일정에서 손해였다. Qwen R4476에서는 시점 이동 미경험 도구에서도 손해가 남았다. [두 규칙만 섞을 때의 한계](experience-trust-followup.md#r4938-두-규칙을-최적으로-섞어도-피할-수-없는-손해)는 다른 예측을 허용하는 구조에는 적용되지 않는다.
+
+## 실제로 전달 오류가 확인된 경우에만 반영하면 어떨까
+
+[R4939 개발 진단](../research/results/rtm-autoresearch-4939-rollback-window.json)에서 Qwen R4476의 손해 구간은 7개에서 4개로 줄었다. 네 조건 평균 이득은 커졌지만 여전히 같은 선택을 적용한 고정 갱신의 평균보다 작았다. [구간별 상한과 단순 대조](experience-trust-followup.md#r4939-첫-판단으로-복귀할-기회를-주는-시점과-실제-복귀-규칙)
+
+## 전달 오류를 고친 효과와 내부 기억의 기여를 구분할 수 있을까
+
+[공개 자료에서 주 시험과 보조 시험을 함께 재생한 결과](../research/results/rtm-autoresearch-4940-archive-comparisons.json)에서 동시 하한이 양수인 여섯 비교는 모두 첫 확인과 비교한 것이었다. 같은 방식으로 전달 오류를 고친 직접 계산, 관계 제거 또는 고정 규칙을 앞선다는 근거는 부족했다. [비교 대상과 효과 크기](experience-trust-followup.md#r4940-공개-자료에서-양수인-여섯-비교의-대상)
+
+## 여러 예측을 섞을 때 내부 기억의 비중은 얼마나 됐을까
+
+[기존 자료에 대한 교차 검증 R4960](../research/results/rtm-autoresearch-4960-mixture-score.json)에서 Qwen 두 후보와 Gemma 한 후보 모두 네 번의 학습에서 내부 판독에 준 가중치가 0이었다. 일곱 공통 예측에 내부 판독을 더해도 이득이 같았다. 네 조건 모두 첫 확인보다 평균 오차는 작았지만 20개 보호 구간 중 7개에서 오차가 커졌다. 한 가지 비율을 모든 이력에 공유한 실험이다. [가중치와 검산](experience-trust-followup.md#r4960-내부-판독을-선택한-조합은-없었다)
+
+## 비율만 바꿔서 두 종류의 고장에 모두 대처할 수 있을까
+
+[공개 자료의 고정 비율 검산 R4961](../research/results/rtm-autoresearch-4961-guard-directions.json)에서 넷째 일정의 두 고장 구간은 서로 다른 처리가 필요했다. 기존 열 예측 중 첫 확인 이외의 예측에 조금이라도 비중을 두는 모든 고정 조합에서 둘 중 적어도 하나는 손해였다. 환경을 미리 알고 각각 다른 비율을 허용하면 두 환경 모두 보호 구간을 동시에 개선하는 조합이 있었다. 이 결과는 공개한 이력과 지정한 예측에 한정된다. [계산 근거](experience-trust-followup.md#r4961-넷째-일정의-두-고장-구간이-요구하는-비율이-다르다)
+
+## 고장 쪽으로 기우는 증거가 들어오면 무시해야 할까
+
+[R4962의 개발 분석](../research/results/rtm-autoresearch-4962-fault-gate.json)에서 추가 확인이 규칙 변경보다 고장 가설을 더 지지할 때 첫 판단으로 돌아가면 넷째 일정에서 짧은 고장에 따른 손해가 사라졌다. 같은 세 후보 모두 통상 고장에서는 손해가 커졌다. [두 구간 비교와 주의점](experience-trust-followup.md#r4962-고장-근거가-강해지면-일단-무시한-결과)
+
+## 특정 반복을 빼도 같은 결론이 나올까
+
+[한 묶음씩 뺀 R4963](../research/results/rtm-autoresearch-4963-guard-repeats.json)에서 고정 비율의 한계는 네 번 중 세 번 확인됐다. 두 고장 구간만으로 같은 결론이 나온 건 두 번이었다. 전달 오류와 고장 근거를 조합한 16개 반영 정책에서 전체 성능과 구간 보호 조건을 모두 충족한 경우는 없었다. [세부 결과](experience-trust-followup.md#r4963-특정-반복을-빼도-고정-비율의-한계가-남을까)
+
+## 짧은 고장과 긴 고장을 가정해도 같은 방향으로 바뀔 때만 믿으면 어떨까
+
+[기존 자료를 다시 계산한 R4968](../research/results/rtm-autoresearch-4968-duration-score.json)에서 두 필터의 정정 방향이 같을 때만 새 답을 반영했다. Qwen R4476은 네 조건 모두에서 직접 계산과 관계 쓰기 제거보다 평균 오차가 작았지만 같은 제한의 고정 갱신 F에는 모두 뒤졌다. 손해 구간도 7개에서 8개로 늘었다. 전달 오류까지 확인됐을 때만 반영하면 Gemma는 두 대조를 네 조건에서 앞섰지만 고정 갱신을 앞선 조건은 두 곳이었다. [반복별 민감도와 검산](experience-trust-followup.md#r4968-두-기간-가정의-정정-방향을-비교한-결과)
+
+## 두 가지 정정 방법 중 하나를 고르는 데 내부 기억이 도움이 됐을까
+
+[평가할 반복을 빼고 학습한 R4973](../research/results/rtm-autoresearch-4973-clock-score.json)에서 세 후보 모두 내부 신호가 관계 쓰기 제거보다 네 조건 평균 이득이 컸다. 그러나 전달이 잘못됐는지만 보고 정정 비율을 정했을 때가 더 좋았다. 세 내부 후보 모두 짧은 변화에서 보호 구간 열 곳 전부 손해를 봤다. [방법별 결과](experience-trust-followup.md#r4973-어떤-신호로-정정-기간을-선택해야-할까)
+
+## 새 이력에서 전달 오류가 확인된 경험만 반영하면 더 정확할까
+
+[주 시험 R4920](../research/results/rtm-autoresearch-4920-odds-trial.json)에서 새 요청 65,536건의 평균 Brier 오차는 첫 확인만 쓴 경우 0.16933261에서 Gemma 4 E2B의 내부 RTM을 쓴 경우 0.16930475로 줄었다. 같은 확인 결과에 같은 신뢰도 조절을 적용한 고정 갱신은 0.16930420, 관계 쓰기를 끈 대조는 0.16930358이었다. 작은 차이에서 내부 기억의 우위를 확인할 수 없었다.
+
+[같은 표본의 보조 시험 R4955](../research/results/rtm-autoresearch-4955-correction-trial.json)에서 전달 오류가 드러난 경우에만 정정을 반영하자 세 후보 모두 네 조건에서 주 시험보다 예측 오차가 커졌다. 전달이 정확했다는 확인에도 예측에 유용한 정보가 있었다. 두 시험 모두 세 후보 각각 첫 확인보다 손해인 보호 구간이 20개 중 8개였다. [조건별 판정](../research/results/rtm-autoresearch-4955-joint-check.json) · [절대 오차](../research/results/rtm-autoresearch-4955-absolute-brier.json) · [등록과 결과 비교](experience-trust-followup.md#r4920과-r4955-새-이력에서-검증한-경험의-신뢰도)
+
+## 전달 오류 여부에 따라 반영 비율을 따로 학습하면 어떨까
+
+[기존 이력을 네 번 나눠 평가한 R4978](../research/results/rtm-autoresearch-4978-split-score.json)에서 세 후보 모두 전달 오류 여부를 별도로 주기 전보다 평균 오차가 줄었다. 관계 쓰기를 끈 대조까지 앞선 후보는 Qwen R4388 하나였다. 이 후보도 두 필터 중 어떤 정정을 얼마나 쓸지 답의 확률로 결정한 대조에는 뒤졌다. 모든 후보에서 첫 확인보다 손해인 보호 구간이 20개 중 10개였다. [조건과 검산](experience-trust-followup.md#r4978-전달-오류-여부와-내부-기억을-함께-사용한-결과)
+
+## 비율을 더 잘 학습하면 모든 구간에서 손해를 막을 수 있을까
+
+[R4979의 수학 검사](../research/results/rtm-autoresearch-4979-split-bound.json)에서 R4978의 세 내부 후보 모두 짧은 고장과 통상 고장의 요구가 충돌했다. 전달 오류 여부로 나눠 비율을 다르게 학습해도 같은 판독 신호를 계속 쓰면서 정정을 반영하면 두 구간 중 한 곳에서 첫 확인보다 손해를 봤다. 답의 확률 자체를 쓴 대조만 이 검사에서 판정이 나지 않았다. [적용 범위와 검산](experience-trust-followup.md#r4979-현재-판독기로-정정을-반영할-때-피할-수-없는-손해)
+
+## 20개 구간을 동시에 고려하면 어떤 신호가 남을까
+
+[모든 구간을 함께 푼 R4980](../research/results/rtm-autoresearch-4980-split-game.json)에서 답의 확률 신호도 같은 한계가 있었다. 네 구간을 가중평균하면 가능한 정정 방향이 모두 불리했다. 각 반복을 한 번씩 학습에서 빼고 나머지로 안전한 비율을 학습해도 세 번은 첫 확인을 그대로 유지했고 한 번만 정정을 반영했다. 평가에서 모든 신호가 여섯 구간에서 손해를 봤다. [계산과 적용 범위](experience-trust-followup.md#r4980-보호-구간-전체를-고려한-판정)
+
+## 두 가지 판독을 평균하면서 잃은 정보가 원인이었을까
+
+[두 출력을 따로 사용한 R4985](../research/results/rtm-autoresearch-4985-coordinate-game.json)에서 Qwen R4476은 네 조건 평균에서 직접 계산과 관계 제거를 모두 앞섰다. 하지만 두 출력을 평균한 값을 양쪽에 넣어도 같은 비교를 이겼다. 두 방법 모두 네 평가 중 한 번만 정정했고 첫 확인보다 손해인 구간이 여섯 곳이었다. [모서리별 검산](../research/results/rtm-autoresearch-4985-coordinate-checks.json) · [한계와 조건별 결과](experience-trust-followup.md#r4985-두-출력을-따로-보존한-결과)
+
+## 내부 기억을 여러 번 쓴 뒤 일반 문항 응답은 보존됐을까
+
+[Qwen3.5-0.8B-Base 순차 호출 시험](../research/results/rtm-autoresearch-4853-ordinary-checks.json)에서 ARC-Challenge, MMLU, 네 언어 Belebele 표본 612개 모두 RTM을 사용하기 전후로 마지막 위치의 전체 어휘 점수와 선택지가 같았다. 정답은 두 번 모두 345개였다. 도구 검사가 일반 응답까지 바꾸지 않는지 확인한 결과다. 도구 판단과 일반 생성을 동시에 실행하는 경우나 자유 생성 성능은 확인하지 않았다. [판독 및 예외 복원](experience-trust-followup.md#r4853-일반-문항-612개와-예외-후-복원-결과)
+
+## 새 관측의 도착에 맞춰 정정 방식을 바꾸면 어떨까
+
+[후속 관측 전후를 구분한 R4990](../research/results/rtm-autoresearch-4990-later-game.json)에서 처음으로 이 정책군의 세 내부 후보 모두 기존 네 반복을 합쳤을 때 20개 보호 구간에서 함께 이득을 내는 비율이 존재했다. 같은 변화가 직접 계산과 관계 제거에서도 나타났다. 한 번에 한 반복을 학습에서 제외해 평가하니 두 출력을 보존한 내부 후보의 손해는 2~5개 구간에 남았다. 답의 확률만 쓴 대조의 평균 이득이 세 내부 후보 모두보다 컸다. [계산과 해석](experience-trust-followup.md#r4990-후속-관측-전후를-구분한-결과)
+
+## 다음 관측을 기다린 뒤에만 정정하면 더 안전할까
+
+[정정 시점별 기여와 재학습](../research/results/rtm-autoresearch-4991-later-components.json)에서 후속 관측이 들어온 뒤에만 정정을 허용하자 세 내부 후보 모두 손해 구간이 20개 중 한 곳으로 줄었다. 평균을 두 입력에 넣은 경우에만 세 후보 모두 네 조건에서 직접 계산과 관계 제거를 앞섰다. 세 후보가 공통으로 손해를 본 곳은 통상 환경의 넷째 일정 고장이었다. [평가와 한계](experience-trust-followup.md#r4991-기다린-뒤에만-정정하는-방법의-결과)
+
+## 후속 관측을 기다리는 정책이 다른 이력에서도 통했을까
+
+[다른 65,536건에 고정한 정책을 적용한 R5000](../research/results/rtm-autoresearch-5000-transfer-game.json)에서 세 후보의 손해 구간은 20개 중 6~10개였다. 이전 자료에서 한 곳으로 줄었던 결과가 재현되지 않았다. [같은 함수에서 기억 신호를 바꾼 R5001](../research/results/rtm-autoresearch-5001-fixed-head.json), [기준 정책을 고정한 R5002](../research/results/rtm-autoresearch-5002-anchor-score.json)와 [고정 비율 모방 R5003](../research/results/rtm-autoresearch-5003-imitation-score.json)으로 차이를 분리했다. R5002에서는 여섯 조합 모두 기억 신호를 끈 경우보다 평균 오차가 작았지만, 그중 다섯 조합은 이력에 따라 바꾸지 않는 모방 정책이 더 정확했다. [결과와 해석](experience-trust-followup.md#r5000-다른-이력에서-정정-시점을-검증한-결과)
+
+## 같은 정정 방식으로 두 자료의 손해를 모두 피할 수 있을까
+
+[두 자료의 구간별 한계를 계산한 R5004](../research/results/rtm-autoresearch-5004-joint-bound.json)에서 첫 자료의 20개 구간을 모두 개선하는 정정은 96개 조합 모두에서 가능했다. 두 번째 자료에서는 96개 모두 적어도 한 구간에서 손해가 불가피했다. 두 자료를 동시에 지키는 정정도 없었다. 여기서 정정은 한 번 확인한 예측을 실제로 바꾸는 경우다. 내부 기억과 직접 계산에 공통으로 적용한 두 가지 갱신 방식과 반영 함수에 한정된 결론이다. [판정 근거와 범위](experience-trust-followup.md#r5004-두-자료의-구간별-한계)
+
+## 내부 기억과 직접 계산을 섞으면 충돌이 사라질까
+
+[R5005의 세 구간 검사](../research/results/rtm-autoresearch-5005-shared-conflict.json)에서는 두 번째 자료의 통상 환경에서 규칙 변화와 복귀 구간을 동시에 개선할 방향이 있었다. 변화 시점을 옮기고 기간을 줄인 환경의 변화 구간까지 포함하면 여덟 신호의 정정 방향을 자유롭게 섞어도 적어도 한 구간에서 손해를 봤다. [구간별 계산과 적용 범위](experience-trust-followup.md#r5005-세-구간에서-드러난-정정-방향의-충돌)
+
+## 두 예측의 방향이 다를 때 따로 판단하면 더 안전할까
+
+[서로 다른 기간을 가정한 두 예측의 방향을 구분한 R5014](../research/results/rtm-autoresearch-5014-sign-bound.json)에서 이전의 세 구간 충돌을 풀 방향이 생겼다. 두 자료 40개 구간을 함께 개선할 방향은 여러 신호를 섞을 때만 찾았으며 그 해에는 내부 기억 신호가 없었다. [자료를 서로 바꿔 가며 시험한 R5015](../research/results/rtm-autoresearch-5015-agreement-transfer.json)에서는 Qwen과 Gemma 후보 여섯 조합 모두 손해 구간이 남았다. 첫 방향에서 20개 중 6~10개, 반대 방향에서 10~12개였다. [실험 설계와 비교 수치](experience-trust-followup.md#r5015-자료를-바꿔-학습한-결과)
+
+## 두 자료에서 한 묶음씩 뺀 뒤에도 정정이 도움이 될까
+
+[네 번에 걸쳐 일부 이력을 제외한 R5017](../research/results/rtm-autoresearch-5017-paired-guards.json)에서 Gemma R4388 평균 복제는 같은 방식으로 학습한 직접 계산보다 여덟 조건 모두 예측 오차가 작았다. 그러나 기존 고정 갱신을 확실히 앞선 조건은 두 개였고, 한 번 확인한 경우에 비해 40개 구간 중 14개에서 오차가 커졌다. 이 비교는 기존 표본에서 계산한 이득 범위에 근거한다. [평가 방법과 한계](experience-trust-followup.md#r5017-두-자료에서-한-묶음씩-뺀-결과)
+
+## 내부 신호를 상수로 바꿔도 같은 이득이 남을까
+
+[기존 요청을 정책별로 다시 계산한 R5018](../research/results/rtm-autoresearch-5018-paired-replay.json)에서 Gemma 평균 복제는 직접 계산과 관계를 끈 대조를 여덟 전체 조건 모두에서 앞섰다. 그러나 개별 이력의 내부 판독을 훈련 자료에서 구한 상수로 대체했을 때보다 나은 곳은 네 곳이었다. 여덟 조건 평균으로 상수 대비 Brier 오차가 약 1.18×10⁻¹¹ 줄었다. [이력별 조절의 효과](experience-trust-followup.md#r5018-같은-요청에서-내부-신호를-상수로-대체한-결과)
+
+## 같은 정정 방식에서 비율만 바꿔 고정 갱신을 앞설 수 있을까
+
+[성능 상한을 계산한 R5019](../research/results/rtm-autoresearch-5019-fixed-ceiling.json)에서는 첫 확인보다 40개 보호 구간 어느 곳도 나빠지지 않아야 한다는 조건을 유지했다. 각 분기에서 Qwen, Gemma와 직접 계산 등 모든 신호를 자유롭게 섞고 일정에 따라 계수를 따로 골라도 여덟 조건 중 여섯 곳은 기존 고정 갱신 F의 이득에 도달할 수 없었다. 이 제한은 두 가지 갱신량을 현재 함수로 섞는 경우에 해당한다. [계산과 적용 범위](experience-trust-followup.md#r5019-비율을-바꾸는-것만으로는-넘지-못하는-상한)
+
+## 전체 자료를 보며 고른 비율에는 내부 신호가 꼭 필요했을까
+
+[40개 구간에서 실제로 움직일 수 있는 범위를 계산한 R5016](../research/results/rtm-autoresearch-5016-finite-step.json)에서 추가 판독 없이 답의 확률과 전달 오류 여부만 사용해도 기존의 모든 보호 구간에서 이득이 양수가 되는 정정 비율을 찾았다. 이때 두 기간 가정과 관측 시기 구분은 모든 방법에 공통이다. 적용 가능한 최소 이득은 매우 작고, 동일 자료에 적합한 값이다. [수학적 한계와 해석](experience-trust-followup.md#r5016-공통-신호-두-개로-가능한-정정)
+
+## 원인과 결과의 정정을 분리하면 남은 한계가 사라질까
+
+[여섯 가지 정정을 허용한 R5028](../research/results/rtm-autoresearch-5028-causal-ceiling.json)에서 두 자료의 기존 고정 갱신을 그대로 선택할 수 있게 했다. 공통 정보에 내부 신호를 더한 세 후보 모두 통상 환경의 네 조건에서 보호 기준을 지키면서 고정 갱신에 도달할 수 없었다. 판독과 일정을 자유롭게 섞고 구분할 수 있는 가장 넓은 경우에도 한 조건은 불가능했다. 다른 일곱 조건은 미판정이다. [상한과 행동별 결과](experience-trust-followup.md#r50205028-원인과-결과를-따로-정정할-때의-한계)
+
+## 원인과 결과의 변화 크기를 구분하면 다른 이력에도 통할까
+
+[R5037의 상한](../research/results/rtm-autoresearch-5037-magnitude-ceiling.json)만 보면 앞서 불가능했던 조건들이 미판정으로 바뀌었다. [훈련에서 한 묶음씩 뺀 R5038](../research/results/rtm-autoresearch-5038-branch-step.json)에서 기존 두 정정만 허용하면 40개 중 16~17개 구간에서 손해가 확정됐다. 여섯 정정을 허용하면 6개로 줄었지만, 변화 크기까지 구분하면 다시 8~10개로 늘었다. 내부 기억을 허용해도 실제로 그 신호가 선택되지 않는 경우가 많았다. [계산과 평가표](experience-trust-followup.md#r5038-반영-폭을-늘려-평가한-결과)
+
+## 요청을 하나씩 다시 계산하면 여섯 가지 정정이 얼마나 도움이 됐을까
+
+[186개 정책을 재생한 R5039](../research/results/rtm-autoresearch-5039-branch-replay.json)에서 여섯 정정과 새 이동 폭을 쓰면 손해 구간은 40개 중 6~7개였다. 이 중 Qwen R4388과 Gemma R4388은 두 표현 모두 여덟 전체 조건에서 공통 신호만 준 경우와 동률이었다. 크기 비교를 추가하면 여섯 조합 중 다섯 조합의 평균 이득이 커졌으나 손해 구간 수는 모든 조합에서 늘었다. [결과와 검산](experience-trust-followup.md#r5039-186개-정책을-요청별로-재계산한-결과)
+
+## 이전 기억과 새 판독의 차이를 학습하면 고정 규칙을 앞설까
+
+[정정 비중을 학습한 R5049](../research/results/rtm-autoresearch-5049-gate-fit.json)에서 Qwen R4476은 여덟 조건 모두 직접 계산보다 오차가 작았다. 같은 가중치로 관계 쓰기를 끈 경우보다 나은 곳은 네 곳이었다. Qwen 두 후보와 Gemma 한 후보 모두 각 자료의 고정 규칙에 여덟 번 모두 뒤졌고 첫 확인보다 손해인 구간은 40개 중 17~19개였다. [학습과 비교표](experience-trust-followup.md#r5049-정정-비중을-학습한-결과) · [자료 검산](../research/results/rtm-autoresearch-5048-gate-audit.json)
+
+## 관계 기억을 지우고 다시 쓰면 모델의 판단이 돌아올까
+
+[Qwen3.5-0.8B-Base의 두 후보를 실행한 R5051](../research/results/rtm-autoresearch-5051-gate-live.json)에서 64개 입력 묶음을 각각 시험했다. 128회 모두 관계 쓰기를 끄면 정정 비중이 바뀌었다. 원래 입력을 다시 쓰면 모든 비중이 정확히 돌아왔다. 정답을 보지 않은 연결 검사다. [33개 비교의 요청별 검산 R5050](../research/results/rtm-autoresearch-5050-gate-replay.json)에서도 R5049의 승수와 손해 구간이 재현됐다. [검사 범위와 재현](experience-trust-followup.md#r5051-실제-qwen에서-관계를-지웠다가-복원한-결과)
+
+## 짧은 고장의 손해는 새 근거를 다시 읽기 전에 생겼을까
+
+[손해가 큰 구간에 비중을 둔 R5052](../research/results/rtm-autoresearch-5052-gate-worst.json)는 세 후보의 최악 구간에서 첫 확인보다 늘어난 오차를 46~48% 줄였다. 평균 이득은 13~14% 작아졌다. [시점별 분해 R5053](../research/results/rtm-autoresearch-5053-gate-phase.json)에서는 여섯 조합 모두 손해가 가장 큰 구간에서 새 관측이 오기 전에 손해를 보고 재판독 후 일부 만회했다. [시점별 정정을 고른 R5054](../research/results/rtm-autoresearch-5054-gate-switch.json)에서 손해인 구간은 12~14개로 줄었지만 고정 행동만 고른 대조는 10개였다. [훈련과 결과](experience-trust-followup.md#r5052-가장-큰-손해에-비중을-둔-결과)
+
+## 한 번 더 관측할 때까지 기다리면 손해가 줄어들까
+
+[대기 규칙을 고정한 R5055](../research/results/rtm-autoresearch-5055-gate-wait.json)에서 새 관측이 올 때까지 첫 판단을 유지한 R5052 세 후보 모두 40개 구간 중 손해인 곳이 17개에서 10개로 줄었다. 같은 시간까지 기다린 약화 F도 10개였다. 내부 후보는 약화 F보다 최악의 손해가 작았지만 평균 오차에서 앞선 전체 조건은 여덟 중 한 곳도 없었다. [방법과 비교표](experience-trust-followup.md#r5055-관측-또는-재판독까지-기다린-결과)
+
+## 기다린 뒤의 판단만 학습하면 개선될까
+
+[학습 시점도 제한한 R5056](../research/results/rtm-autoresearch-5056-gate-conditional.json)에서 세 후보 모두 R5055의 같은 대기 규칙보다 여덟 조건 평균 오차와 최대 손해가 작아졌다. 그러나 첫 확인보다 손해를 본 구간은 모두 10개로 그대로였으며, 같은 만큼 기다린 약화 F에 여덟 조건 모두 뒤졌다. [검산과 비교표](experience-trust-followup.md#r5056-대기를-학습에도-적용한-결과)
+
+## 두 규칙을 절반씩 쓰면 내부 기억의 평균 성적을 따라잡을까
+
+[개발 자료의 상수 비율 분석 R5125](../research/results/rtm-autoresearch-5125-gate-envelope.json)에서 원인별 결과 정정과 약화 F를 반반 섞으면 세 후보보다 여덟 전체 조건에서 오차가 작고 최대 손해도 작았다. 반면 R4540의 짧은 규칙 변화 중 경보 일정에서는 어떤 비율도 세 후보를 따라잡지 못했다. [이차식 해와 해석](experience-trust-followup.md#r5125-고정-비율이-내부-후보를-따라잡는-범위)
+
+## 두 규칙이 놓친 구간은 내부 관계 기억 덕분에 개선됐을까
+
+[R5126에서 요청을 다시 계산한 결과](../research/results/rtm-autoresearch-5126-gate-local.json) 세 내부 후보는 두 규칙을 가장 유리하게 섞은 경우보다 각각 5~6개 구간에서 앞섰다. 그중 다른 학습 대조 열 개도 모두 이긴 구간은 없었다. [구간별 비교](experience-trust-followup.md#r5126-고정-비율이-놓친-구간을-분리한-결과)
+
+## 다음 관측 뒤에 두 규칙의 비율만 학습하면 충분할까
+
+[두 정정 사이의 비율을 학습한 R5127](../research/results/rtm-autoresearch-5127-gate-mix.json) 세 후보 모두 앞선 내부 방식보다 평균 오차가 줄었지만 반반 섞은 규칙에는 뒤졌다. [훈련 결과](experience-trust-followup.md#r5127-두-정정의-비율만-학습한-결과)
+
+## 정답을 보고 정정 비중을 정해도 손해가 남을까
+
+[두 행동만 허용한 상한 R5128](../research/results/rtm-autoresearch-5128-gate-oracle.json)에서 R4920의 짧은 고장과 통상 변화 후 복귀 두 일정씩에 손해가 남았다. 첫 확인을 유지하는 선택지도 주면 이론상 피할 수 있었다. 정답과 평가 구간을 아는 선택자가 계산한 상한이다. [상한과 필요한 유지 횟수](experience-trust-followup.md#r5128-두-행동을-강제할-때-생기는-손해)
+
+## 새 관측 뒤에도 처음 판단을 유지할 수 있으면 나아질까
+
+[유지 확률을 추가한 R5129](../research/results/rtm-autoresearch-5129-gate-hold.json)에서 비율만 조절하면 손해를 피할 수 없던 네 구간의 평균 손해가 세 후보 모두 약 8% 감소했다. 네 구간 모두 첫 판단을 계속 유지한 경우보다 오차가 컸다. 여덟 조건 평균 이득은 줄었다. [훈련과 비교표](experience-trust-followup.md#r5129-확인-후에도-유지-비중을-학습한-결과)
+
+## 자기 이력의 기억을 다른 이력의 기억으로 바꾸면 성능이 떨어질까
+
+[기존 두 시험의 기억 교체 결과](../research/results/rtm-autoresearch-5134-gate-replacement.json)에서 Qwen R4476은 통상 환경 두 조건에서 원래 기억이 제거와 교체 양쪽보다 정확했다. 변화 시점과 기간을 바꾸면 두 조건 모두 교체와 제거가 더 정확했다. Qwen R4388은 네 조건 모두 교체가 더 정확했다. 원래 입력을 복원하면 이전 계산이 재현됐다. [교체 대상과 비교 수치](experience-trust-followup.md#r5134-다른-이력으로-두-번째-쓰기를-교체한-결과)
+
+## 새 65536건에서 항상 기다리는 편이 나았을까
+
+[독립 시험 결과](../research/results/rtm-autoresearch-5124-wait-trial.json)에서 Qwen과 Gemma 세 후보는 다음 관측을 기다렸을 때 즉시 반영하는 같은 후보보다 최악의 구간 손해가 49~51% 작았다. 대신 네 조건 모두에서 평균 오차가 더 컸다. 같은 시간만큼 기다린 약화 F를 네 조건 모두 이긴 점은 개발 시험과 달랐다. 직접 계산을 이긴 조건은 후보마다 두 개였고, 같은 모델의 관계 쓰기를 껐을 때보다 나은 조건은 각각 두 개, 두 개, 없었다. 통계적 우위를 확인한 비교는 204개 중 없었다. [결과 해석과 재현](experience-trust-followup.md#r5124-새-시점과-지속-기간에서-대기-정책을-검증한-결과)
+
+## 관계를 반영한 예측을 조금만 섞으면 도움이 될까
+
+[예측 비중의 수학적 상한](../research/results/rtm-autoresearch-5135-gate-strength.json)을 계산했다. R5124에서 Qwen 두 후보는 같은 가중치로 관계 쓰기를 끈 예측에 켠 예측을 어떤 양의 고정 비중으로 섞어도 평균 오차가 증가했다. Gemma에서는 켠 예측을 전부 쓰는 쪽의 평균 오차가 약 4.23×10⁻⁹ 작았다. [환경과 백본에 따라 달라진 방향](experience-trust-followup.md#r5135-관계-쓰기를-살린-예측의-비중과-오차-방향)
+
+## 추가 확인을 일단 조금만 믿으면 평균과 최악의 손해를 함께 개선할까
+
+[한 가지 고정 비율의 허용 범위](../research/results/rtm-autoresearch-5137-gate-damping.json)를 계산했다. R4388 두 후보가 즉시 반영하는 약화 F의 평균 이득을 맞추려면 새 관측 전에도 약 96~98% 이상 반영해야 했다. 최악 손해를 맞추려면 약 55% 이하여야 했다. Qwen R4476은 평균 기준을 맞출 수 없었다. [조건별 경계와 적용 범위](experience-trust-followup.md#r5137-새-관측-전까지-같은-비율을-쓰는-방식의-한계)
+
+## 예상 밖의 답과 전달 오류를 나눠도 즉시 갱신을 앞서지 못한 이유는 무엇일까
+
+[다섯 방식의 417,605개 조합](../research/results/rtm-autoresearch-5138-gate-conditionalgrid.json)을 평가하고 [연속 비율에서도 가능한 범위](../research/results/rtm-autoresearch-5139-gate-continuous.json)를 검증했다. R5124의 세 내부 후보 모두 이 두 단서로 새 관측 전의 반영률만 조절하면 약화 F의 평균 이득과 최악 손해를 동시에 맞출 수 없었다. [계수와 제약별 증명](experience-trust-followup.md#r5138과-r5139-네-조합별-반영률의-한계)
+
+## 이전 세 시험을 같은 기준으로 재학습할 수 있을까
+
+[입력 및 손실 재계산](../research/results/rtm-autoresearch-5144-gate-archive.json)에서 R5124의 4,896개 이득을 재현하고 R4540·R4920과 자료 형식을 대조했다. 세 시험은 이후 모두 개발 자료로 사용한다. [계산과 확인 범위](experience-trust-followup.md#r5144-세-시험의-판독과-손실-검산)
+
+## 다음 관측 뒤 기억의 변화를 읽는 층은 무엇을 개선했을까
+
+[학습한 어댑터](../research/runtime/rtm_phase_trust.py)는 관측 시점과 관계 판독의 변화에 따라 첫 확인을 유지하거나 다섯 가지 정정 중 무엇을 얼마나 쓸지 선택한다. [세 시험 중 한 시험씩 제외하고 학습한 결과](../research/results/rtm-autoresearch-5146-gate-phasefit.json)에서 세 후보가 각각 12개 전체 조건 모두 같은 가중치의 관계 제거보다 나았다. 직접 계산보다 좋은 조건은 8개, 8개, 2개였다. 최악 구간의 손해가 남아 채택하지 않았다. [비교와 재현](experience-trust-followup.md#r5145와-r5146-관측-시점별로-경험을-선택하는-층의-결과)
+
+## 상태가 같은 다른 경험에서도 같은 이득을 얻을까
+
+[상태별 평균과 무작위 교체에 따른 결과](../research/results/rtm-autoresearch-5147-gate-alignment.json)에서 같은 상태의 판독을 무작위로 섞었을 때의 기대 오차보다 원래 내부 판독의 오차가 작은 조건은 10개, 12개, 12개였다. 직접 계산도 세 후보에서 모두 12개였다. [선택한 이력의 기여](experience-trust-followup.md#r5147-상태별-평균과-무작위-교체-결과)
+
+## 직접 계산을 유지하고 내부 기억을 더하면 나아질까
+
+[두 경로를 함께 학습한 결과](../research/results/rtm-autoresearch-5149-gate-pairedfit.json)에서 내부 기억을 더하면 직접 계산만 쓴 경우보다 12개 조건 중 7개, 8개, 2개에서 오차가 작았다. 두 번째 경로에 독립 행렬을 쓴 경우보다 평균 오차가 작은 후보는 없었다. [공동 학습과 대조](experience-trust-followup.md#r5148과-r5149-직접-경로와-내부-경로의-공동-학습)
+
+## 정답을 미리 보고 가장 유리한 행동을 고를 수 있어도 한계가 남을까
+
+[36개 경우의 가능성 분석](../research/results/rtm-autoresearch-5150-gate-capacity.json)에서 R4540과 R5124에는 완화한 기준을 만족하는 행동 분포가 있었다. R4920에서는 단일 내부, 직접, 독립 행렬, 두 경로를 합친 방식 모두 해가 없었다. [원래 손실로 검산](../research/results/rtm-autoresearch-5151-gate-witness.json)한 뒤 [두 기간 가설의 충돌로 상태를 분리](../research/results/rtm-autoresearch-5152-gate-agreement.json)해도 세 내부 후보 모두 불가능했다. [상한 검증 방법과 범위](experience-trust-followup.md#r5150부터-r5152까지-판독-구조가-허용하는-범위)
+
+## 두 관계 신호의 부호를 함께 보면 한계를 넘을까
+
+[R4920에서 두 좌표를 조합한 검사](../research/results/rtm-autoresearch-5154-gate-jointsign.json)에서 내부 세 후보는 여전히 불가능했다. Qwen R4476의 직접 계산과 독립 행렬에서는 부호를 조합하면 정답을 미리 아는 조건에서 해가 있었다. [재검산한 상한과 적용 범위](experience-trust-followup.md#r5153과-r5154-두-신호의-조합을-읽은-결과)
+
+## 약한 관계 신호를 구분하면 실제로 학습할 수 있을까
+
+[두 좌표의 강도를 세 단계로 나눈 검사](../research/results/rtm-autoresearch-5155-gate-ternary.json)에서 R4920의 내부와 직접, 독립 행렬에는 이론상 해가 있었고 관계를 끈 경우에는 없었다. [실제 학습](../research/results/rtm-autoresearch-5156-gate-ternaryfit.json)에서는 Gemma R4388과 Qwen R4476이 12개 중 여덟 조건에서 이전 구조보다 좋아졌다. 약화 F의 평균 이득을 앞선 후보는 없었다. [경계와 비교 결과](experience-trust-followup.md#r5155와-r5156-약한-두-좌표를-구분해-학습한-결과)
+
+## 세 환경에서 같은 기억 사용 규칙이 통할까
+
+[공통 경계와 행동 분포를 적용한 검사](../research/results/rtm-autoresearch-5157-gate-pooled.json)에서 내부 세 후보는 각각 한 시험씩 보면 정답을 아는 경우에 해가 있었다. 세 시험의 72개 기준을 한꺼번에 만족하는 공통 규칙은 없었다. 일부 외부 계산에서는 공통 규칙이 존재했다. 이 결론은 현재 판독 값과 구간을 고정한 경우에만 적용된다. [검산과 판정 범위](experience-trust-followup.md#r5157-세-시험에-같은-기억-사용-규칙을-적용한-결과)
+
+## 두 신호를 합과 차로 읽으면 함께 만족할 수 있을까
+
+[같은 수의 신호 구간을 사용한 검사](../research/results/rtm-autoresearch-5158-gate-rotate.json)에서는 여덟 경로 모두 세 시험에 공통으로 쓸 규칙이 없었다. 변환 전 공통 해가 있던 두 외부 경로도 해가 사라졌다. [방법과 기각한 예측](experience-trust-followup.md#r5158-두-신호를-회전한-결과)
+
+## 확신의 강도에 따라 기억을 다르게 쓰면 더 안전할까
+
+[새 정정 층을 학습한 결과](../research/results/rtm-autoresearch-5159-gate-confidence.json)에서 세 후보 모두 이전 구조보다 평균 오차와 최악의 손해가 커졌다. Gemma는 같은 크기의 직접 계산과 같은 가중치의 관계 제거보다 평균 오차가 작았지만, 기존 약화 F에 뒤졌다. [비교표와 재현 방법](experience-trust-followup.md#r5159-예상한-답의-확률을-네-구간으로-나눈-결과)
+
+## 최악의 고장 구간에서 손해가 언제 커졌을까
+
+[두 학습 결과를 시점과 확률 구간별로 다시 계산](../research/results/rtm-autoresearch-5160-gate-timing.json)했다. 세 후보 모두 최악 구간에서 늘어난 손해 대부분이 후속 관측 전에, 확인한 답을 50% 이상 75% 미만으로 예상했던 경우에 발생했다. 전체 평균에서는 오히려 양 끝 확률 구간에서 손해가 늘었다. [시점별 분해와 한계](experience-trust-followup.md#r5160-최악-구간과-전체-평균에서-추가-손해가-생긴-시점)
+
+## 확신이 다른 경험이 함께 학습하면 손해가 줄어들까
+
+[두 구간의 행동 차이에 벌점을 준 학습](../research/results/rtm-autoresearch-5161-gate-coupled.json)에서는 세 후보 모두 별도로 학습한 R5159보다 평균 오차와 최악 손해가 작았다. 구간을 합친 R5156과 비교하면 평균 오차가 더 작고 최악 손해는 더 컸다. [대조군 비교와 판정](experience-trust-followup.md#r5161-두-확신-구간을-함께-학습한-결과)
+
+## 답이 도착한 직후와 나중에 신뢰도를 달리하면 어떨까
+
+[시점별로 손해를 다시 계산](../research/results/rtm-autoresearch-5162-gate-elapsed.json)하니 가장 취약한 한 고장 구간에서 손해의 95.9~97.8%가 답이 도착한 요청과 다음 요청에 집중됐다. [확신의 강도 대신 두 요청이 지났는지를 학습에 쓴 결과](../research/results/rtm-autoresearch-5163-gate-clockfit.json)에서는 세 후보 모두 R5161보다 평균 오차와 최악의 손해가 줄었다. 약화 F보다 평균 오차가 작은 후보는 없었다. [비교와 검산](experience-trust-followup.md#r5162와-r5163-답이-도착한-뒤의-시간을-구분한-결과)
+
+## 경과 시간을 바꿔 넣어도 성능이 좋아질까
+
+[가중치를 고정하고 시간 정보만 교체](../research/results/rtm-autoresearch-5164-gate-clockswap.json)하니 세 후보 모두 항상 직후라고 알려 준 경우가 실제 시간보다 평균 오차와 최악 손해가 작았다. 반대로 시간을 바꾸면 평균은 더 좋고 최악 손해는 컸다. R5163의 개선이 정확한 시간 판독에서 왔다는 해석은 지지되지 않았다. [대조별 점수](experience-trust-followup.md#r5164-학습한-시계를-고정하거나-뒤집은-결과)
+
+## 시간 정보를 숨기고 같은 표 두 개를 학습하면 어떨까
+
+[두 표에 같은 손실을 절반씩 배정한 대조](../research/results/rtm-autoresearch-5165-gate-notime.json)에서 세 후보 모두 실제 시간으로 학습하고 평가한 R5163보다 평균 오차는 작았고 최악 손해는 더 컸다. 두 표가 학습한 값은 초기값에서 멀어지는 벌점과 Adam의 ε을 두 배로 둔 단일 표와 정확히 같았다. [검산과 해석](experience-trust-followup.md#r5165-시간을-숨긴-두-표와-한-표의-일치)
+
+## 두 시간대로 나누면 세 시험의 기준을 함께 만족시킬 수 있을까
+
+[정답을 미리 보고 공통 규칙을 고른 검사](../research/results/rtm-autoresearch-5166-gate-clockbound.json)에서 이전에 불가능하던 내부 세 후보에 모두 해가 있었다. 직접 계산과 독립 행렬도 가능했고 관계 쓰기를 끄면 불가능했다. 학습이나 독립 시험에서의 우위를 보장하지 않는다. [경계와 검산](experience-trust-followup.md#r5166-두-시간대의-공통-규칙을-검산한-결과)
+
+## 가장 많이 놓친 기준을 중심으로 학습하면 일반화될까
+
+[목표와의 차이를 줄인 학습](../research/results/rtm-autoresearch-5167-gate-margins.json)에서 세 후보 모두 훈련 자료의 최대 미달 폭을 평균 76~79% 줄였다. 그러나 한 시험씩 제외한 평가에서는 세 후보 모두 평균 오차가 증가했다. [학습과 평가의 차이](experience-trust-followup.md#r5167-가장-많이-미달한-조건을-우선해-학습한-결과)
+
+## 훈련에서 기준을 모두 만족시키면 다른 시험에서도 통할까
+
+[두 시험에서 찾은 규칙을 실제 층에 넣고 남은 시험을 평가](../research/results/rtm-autoresearch-5168-gate-transferfit.json)했다. 내부 세 후보의 아홉 분할 모두 훈련 기준 48개를 만족했지만, 제외한 시험의 24개를 전부 만족한 분할은 없었다. Gemma는 직접 계산에 10/12, 관계 쓰기를 끄고 재학습한 대조에는 3/12에서 앞섰다. [분할별 실패와 해석](experience-trust-followup.md#r5168-훈련에서-찾은-해를-다른-시험으로-옮긴-결과)
+
+## 두 환경에서 모두 도움 됐던 기억만 다시 쓰면 어떨까
+
+[216개 상태를 훈련 중 관측 여부와 이득에 따라 분류](../research/results/rtm-autoresearch-5169-gate-support.json)했다. 약화 F 대비 R5168의 평균 순손해는 거의 전부 양쪽 훈련에서 등장한 상태에서 발생했다. 두 훈련 시험에서 모두 유리했던 상태만 학습 규칙을 적용하면 각 후보가 직전보다 11~12개 조건에서 개선됐지만 최악의 손해가 커졌다. [기여와 선택 규칙](experience-trust-followup.md#r5169-이미-겪은-상태와-낯선-상태의-손해)
+
+## 기억을 선택하는 기록과 검증하는 기록을 분리하면 어떨까
+
+[같은 행동 분포에서 신뢰도 검증 자료만 바꾼 실험](../research/results/rtm-autoresearch-5170-gate-crossfit.json)에서 Qwen 두 후보와 Gemma 모두 평균 오차가 줄었다. 별도 검증을 하면 기억을 적용할 상태가 줄었다. 세 후보 모두 약화 F의 평균 이득에는 미달했다. [비교와 층 검산](experience-trust-followup.md#r5170-행동-학습과-신뢰도-검증을-분리한-결과)
+
+## 일부만 믿는 규칙이 정정 크기를 맞춘 대조를 이길까
+
+[두 검증 시험에서 모두 허용한 만큼만 반영](../research/results/rtm-autoresearch-5171-gate-fraction.json)하면 세 후보 모두 R5170의 이진 선택보다 평균 오차가 약간 줄었다. 검증에서 정정 크기를 맞춘 균일 비율보다 평균이 좋은 내부 후보는 Qwen R4476 하나였다. [반영률 계산과 대조](experience-trust-followup.md#r5171-정정-크기를-맞춰-상태별-선택을-평가한-결과)
+
+## 기본 판단을 이긴 경우에만 기억을 적용하면 어떨까
+
+[관측과 시간으로 정한 기본 판단을 관계 기억이 바꾸게 한 시험](../research/results/rtm-autoresearch-5172-gate-override.json)에서 세 내부 후보가 모두 기본 판단과 세부 판단 단독보다 평균 오차가 컸다. 두 검증 시험에서 모두 유리하다고 골랐어도 제외한 시험에서 이득이 보장되지 않았다. [행동 선택과 검산](experience-trust-followup.md#r5172-기본-규칙을-관계-기억으로-교체한-결과)
+
+## 기억을 얼마나 반영할지 정한 기록에서 바로 채택해도 될까
+
+[반영률과 채택에 서로 다른 기록을 사용한 실험](../research/results/rtm-autoresearch-5173-gate-splitselect.json)에서 기억이 기본 판단을 바꾼 상태 수가 절반가량 줄었다. 내부 세 후보 모두 같은 기록을 쓴 경우보다 평균 오차가 줄었지만, 직접 계산과 관측·시간만 쓰는 규칙이 평균에서 앞섰다. [분할별 기여와 검산](experience-trust-followup.md#r5173-반영률과-채택-판단을-분리한-결과)
+
+## 같은 환경에서도 경험을 골라 쓰면 손해가 생길까
+
+[선택에 쓰지 않은 같은 환경의 기록](../research/results/rtm-autoresearch-5174-gate-repeatgap.json)에서는 세 내부 후보 모두 세부 규칙만 쓰면 기본 규칙보다 평균 오차가 작았다. 이전에 기본보다 좋았던 상태만 골라 쓰면 세 후보 모두 오차가 더 컸다. 다른 환경에서는 두 방법 모두 평균 이득이 사라졌다. 직접 계산에서도 관측된 현상이다. [비교 표와 한계](experience-trust-followup.md#r5174-같은-환경과-다른-환경에서-발생한-손해)
+
+## 같은 수의 상태를 무작위로 남겼을 때보다 나을까
+
+[검증 기록 두 곳이 모두 승인한 경우만 기억을 쓴 실험](../research/results/rtm-autoresearch-5175-gate-intersection.json)에서 세 후보 중 둘은 직전 분리 방식보다 평균 오차가 줄었다. 그러나 분리 방식이 승인한 상태에서 같은 수를 무작위로 남긴 기대 점수가 세 후보 모두에서 더 좋았다. [채택 수를 맞춘 비교와 한계](experience-trust-followup.md#r5175-두-번-승인한-경험과-무작위-선택의-비교)
+
+## 새 관측과 재판독 여부에 따라 기억을 선택하면 나아질까
+
+[세 단계에서 각각 판단한 결과](../research/results/rtm-autoresearch-5176-gate-poolphase.json)에서 Gemma만 216개 상태에서 따로 선택할 때보다 평균 오차가 작았다. 재판독한 뒤 관계 신호를 쓰기로 한 결정은 기본 규칙에 비해 내부 세 후보에서 평균 손해였고 직접 계산에서는 이득이었다. [단계별 기여와 적용 범위](experience-trust-followup.md#r5176-세-단계별로-관계-기억을-채택한-결과)
+
+## 새 판독이 처음 신호를 강화했는지 읽으면 어떨까
+
+[처음 신호와 변화량을 곱하는 층](../research/runtime/rtm_reinforcement_trust.py)은 재판독 이후에만 정정한다. 내부 세 후보가 모두 변화량만 읽을 때보다 평균 오차가 작았다. [Qwen R4388](../research/results/rtm-autoresearch-5177-gate-reinforcement.json)이 직접 계산보다 10/12개 조건에서 앞섰지만 같은 가중치 관계 제거와 약화 F에는 각각 6/12개였다. [시험별 이득과 검산](experience-trust-followup.md#r5177-처음-신호와-변화량을-곱한-결과)
+
+## 재판독을 완벽하게 하면 앞선 손해까지 복구할 수 있을까
+
+[정답을 아는 선택기의 시점별 상한](../research/results/rtm-autoresearch-5178-gate-timingbound.json)에서 재판독 전에 약화 F로 고정하면 뒤에 매번 최선의 행동을 골라도 손해가 남은 보호 구간이 여섯 곳이었다. 재판독 전까지 첫 확인을 유지하는 경우에는 같은 한계가 나타나지 않았다. [계산과 적용 범위](experience-trust-followup.md#r5178-정답을-아는-선택기로-계산한-시점별-한계)
+
+## 과거 판독과 최근 판독 중 어느 쪽을 바꾸면 이득이 사라질까
+
+[관측 조건이 비슷한 행에서 판독을 교체](../research/results/rtm-autoresearch-5179-gate-linkswap.json)하면 Qwen R4388의 평균 오차가 과거 판독만 바꿀 때보다 최근 판독만 바꿀 때 더 커졌다. 과거 판독만 바꾸면 세 시험 중 두 곳에서는 오히려 평균 오차가 줄었다. [교체와 복원 결과](experience-trust-followup.md#r5179-과거와-최근-판독을-따로-교체한-결과)
+
+## 첫 판단과 재판독 후의 두 시점에서만 바꿔도 공통 규칙이 있을까
+
+[정답으로 구한 공통 규칙](../research/results/rtm-autoresearch-5180-gate-twostage.json)에서 두 Qwen에는 처음 신호와 변화량의 곱으로 가능한 해가 있었다. 같은 구분을 쓴 Gemma는 중간에도 개입해야 가능했다. 관계 쓰기를 제거하면 세 경우 모두 불가능했지만 직접 계산과 독립 행렬에는 해가 있었다. [수치와 적용 범위](experience-trust-followup.md#r5180-두-시점과-세-시점의-공통-규칙-검사)
+
+## 처음 판단을 보수적으로 바꾸면 손해를 막을 수 있을까
+
+[처음에는 기존 판단에서 출발하고 재판독 뒤 다시 정정하는 층](../research/runtime/rtm_two_stage_trust.py)은 R5177 대비 최악 손해를 약 82~84% 줄였다. 처음 판단을 거의 바꾸지 않게 됐고 약화 F를 앞선 전체 조건은 세 후보 모두 없었다. [제약을 빼거나 결정을 보류한 대조](experience-trust-followup.md#r5181-처음-판단에-보호-조건을-걸고-재판독-후-다시-쓴-결과)
+
+## 상태마다 보류하지 않고 구간의 손해를 함께 제한하면 어떨까
+
+[검증 구간 전체의 손해만 제한](../research/results/rtm-autoresearch-5182-gate-guardpool.json)하자 세 후보 모두 12개 전체 조건에서 상태별 보호보다 평균 오차가 작았다. 같은 가중치에서 관계 쓰기를 끈 경우보다 모두 8개 조건에서 앞섰다. 강한 고정 규칙은 평균으로 이기지 못했고 손해 구간도 남았다. [학습과 대조 결과](experience-trust-followup.md#r5182-상태별-손해를-보호-구간-안에서-합산한-결과)
+
+## 미결로 남은 두 구조도 판정할 수 있을까
+
+[이차원뿔 최적화와 원래 행 검산](../research/results/rtm-autoresearch-5183-gate-coneverify.json)으로 R5180의 미결 두 건을 판정했다. 두 시점 차이 방식은 Qwen R4388에서 공통 규칙이 있었고 Gemma R4388에서는 불가능했다. [기존 판정 대조와 수치 범위](experience-trust-followup.md#r5183-두-미결-구조의-상한과-하한)
+
+## 훈련에서 가장 약한 조건을 강화하면 다른 환경에도 통할까
+
+[세 단계에서 결정하는 층](../research/runtime/rtm_three_stage_trust.py)은 곱 방식의 내부 아홉 분할에서 각각 훈련 기준 48개를 모두 만족했다. [제외한 시험](../research/results/rtm-autoresearch-5184-gate-conetransfer.json)에서는 각 분할이 24개 중 5~14개에 미달했다. 직접 계산보다 앞선 조건이 7~8개였지만 관계 쓰기를 끄고 다시 학습한 대조보다 앞선 조건은 세 후보 모두 두 개였다. [훈련과 전이 비교](experience-trust-followup.md#r5184-훈련의-가장-작은-여유를-최대화한-결과)
+
+## 처음에는 관계 기억을 무시하고 다시 읽은 뒤에만 쓰면 어떨까
+
+[세 단계별로 학습한 두 표를 조합한 실험](../research/results/rtm-autoresearch-5185-gate-phaseablation.json)에서 처음 단계만 관계를 쓰면 세 후보와 세 시험 모두 관계 제거 재학습보다 평균 오차가 컸다. 재판독 이후에만 쓰면 세 단계 모두 쓰는 방식보다 평균 오차가 줄었으나 관계 제거 재학습에는 미달했다. [여덟 조합과 한계](experience-trust-followup.md#r5185-단계별로-관계-신호를-제거한-결과)
+
+## 후속 관측부터 관계를 쓰도록 함께 학습하면 나아질까
+
+[처음 단계의 관계 신호를 막고 훈련한 R5186](../research/results/rtm-autoresearch-5186-gate-maskfit.json)에서 세 후보 중 두 후보의 평균 오차가 전 단계 사용보다 줄었다. 관계 제거 재학습을 이긴 조건은 각 후보에서 12개 중 4개였다. [단계별 비교](experience-trust-followup.md#r5186-관계를-쓸-시점을-정하고-공동-학습한-결과)
+
+## GB10에서 계산 정밀도가 기억 선택을 바꿀까
+
+[R5187의 CUDA 정정 층](../research/results/rtm-autoresearch-5187-gate-rescore.json)에서 FP32는 FP64와 같은 칸을 선택했다. BF16에서는 소수의 선택이 바뀌었고 일부 행동 확률이 크게 달라졌다. [원본과 재현](experience-trust-followup.md#r5187-gb10에서-정정-층의-정밀도를-바꾼-결과)
+
+## 학습한 판단과 강한 기본 규칙을 섞으면 나아질까
+
+[훈련 여유를 남긴 혼합과 고정 절반 혼합](../research/results/rtm-autoresearch-5188-gate-fallback.json)에서 세 후보 모두 평균 오차가 줄었지만 최악의 손해가 커졌다. 특히 Qwen R4388에서 절반 혼합은 직접 계산과 관계 제거 재학습을 평균으로 앞섰으나 약화 F에 미달했다. [비율과 손해](experience-trust-followup.md#r5188-훈련-기준을-지키며-약화-f를-섞은-결과)
+
+## 시험마다 혼합 비율을 최적으로 고르면 해결될까
+
+[전체 비율의 수치 상한](../research/results/rtm-autoresearch-5189-gate-raybound.json)을 구했다. 정답을 알고 시험마다 다른 비율을 허용해도 R5186 주 후보와 약화 F를 하나의 비율로 섞는 방식은 세 후보와 세 환경의 아홉 조합에서 모두 기준에 미달했다. [해당 구간과 한계](experience-trust-followup.md#r5189-공통-혼합-비율의-한계)
+
+## 세 시점의 비율을 따로 고르면 손해를 피할 수 있을까
+
+[시점과 구간별로 최적 비율을 허용한 계산](../research/results/rtm-autoresearch-5190-gate-phasebound.json)에서도 보호 구간 60개 중 Qwen 두 후보는 각각 12개, Gemma는 14개에서 손해를 막을 수 없었다. [남은 손해의 위치](experience-trust-followup.md#r5190-시점별로-허용한-혼합의-한계)
+
+## 관측과 기억에 따라 섞는 비율을 학습하면 나아질까
+
+[상황별 비율을 학습한 R5191](../research/results/rtm-autoresearch-5191-gate-cellfit.json)에서 세 후보 모두 R5188의 제약 혼합보다 평균 오차가 줄었다. Qwen R4388은 직접 계산과 동일 가중치 관계 제거에 각각 8/12로 앞섰지만 약화 F에는 2/12에 그쳤다. 세 후보 모두 최악의 손해가 증가했다. [결과와 수치 오차](experience-trust-followup.md#r5191-관측과-판독-칸에-따라-비율을-학습한-결과)
+
+## 비슷한 상황에서 가져온 다른 기억으로 바꿔도 될까
+
+[과거와 최근 판독을 따로 바꾼 R5192](../research/results/rtm-autoresearch-5192-gate-cellswap.json)에서 Qwen R4388은 과거만 바꾸면 세 시험 중 두 시험에서 오차가 줄었다. Gemma는 한쪽만 바꾸면 세 시험 모두 오차가 늘었으나 양쪽을 함께 바꾸면 한 시험에서 줄었다. [교체와 복구](experience-trust-followup.md#r5192-같은-관측-그룹에서-판독을-교체한-결과)
+
+## 과거와 최근 판독이 맞는 짝이기만 하면 될까
+
+[모든 조합으로 계산한 R5193](../research/results/rtm-autoresearch-5193-gate-pairidentity.json)에서 Gemma의 두 판독을 같은 경험에서 가져오는 이득은 한 시험에서만 양수였다. 올바른 경험을 가져오는 이득은 Gemma 두 시험, Qwen 두 후보는 각각 한 시험에서만 양수였다. [기여 분해와 반증](experience-trust-followup.md#r5193-경험-선택과-짝의-기여를-분리한-결과)
+
+## 새 요청에서 기억을 직접 읽는 편이 훈련 평균보다 좋을까
+
+[훈련 자료만으로 평균 행동을 만든 R5194](../research/results/rtm-autoresearch-5194-gate-cellaverage.json)에서 내부 세 후보와 세 시험의 아홉 조합 모두 요청별 관계 판독을 쓸 때 평균 오차가 더 컸다. 직접 계산도 같은 방향이었다. [단계별 대조](experience-trust-followup.md#r5194-훈련-평균과-요청별-판독을-비교한-결과)
+
+## 실제 판독을 조금만 반영하면 평균 행동을 이길까
+
+[10% 반영과 가능한 최댓값을 비교한 R5195](../research/results/rtm-autoresearch-5195-gate-cellslope.json)에서 내부 아홉 조합 중 세 곳은 10%만 반영하면 개선됐다. 나머지 여섯 곳은 두 단계에 같은 비율을 쓰는 한 양의 비율에서 개선할 수 없었다. [이유와 범위](experience-trust-followup.md#r5195-기억을-반영하는-방향과-크기를-분리한-결과)
+
+## 학습 도중 기억에 따른 예측 변동을 억제하면 나아질까
+
+[분산 벌점을 추가한 R5196](../research/results/rtm-autoresearch-5196-gate-cellvariance.json)에서 세 후보의 평균 오차가 조금 줄었다. 그러나 내부 판독은 세 시험과 세 후보 모두 훈련 평균에 뒤졌다. [훈련 검산과 독립 시험 계획](experience-trust-followup.md#r5196-예측-변동에-벌점을-준-결과)
+
+## 새 이력에서 확인하기 전에 채점기를 검산했는가
+
+[R5197~5264 독립 시험](experience-trust-followup.md#r51975264-시점과-지속-기간이-달라져도-요청별-관계-판독이-훈련-평균을-이길까)에 사용할 실행과 채점 경로를 기존 R5124 자료로 확인했다. 3,312개 점수의 최대 차이는 1.28×10⁻¹⁸ 미만이었다. [사전 검사](experience-trust-followup.md#r5255-채점기와-실제-정정-층의-사전-검사)
+
+## 요청별 기억 판독의 기여를 어떻게 따로 측정하는가
+
+[R5265의 사전 검사](experience-trust-followup.md#r5265-보조-분석의-사전-검사)에서 기존 R5124 이력으로 150개 추정치의 계산을 점검했다. 같은 이력의 두 확인 일정은 함께 재표집한다. 새 독립 시험의 판정은 R5264 기준을 따른다.
+
+## 오류 위치를 모를 때 원인 연결을 되찾을 수 있을까
+
+[R5269의 개발 시험](experience-trust-followup.md#r5269-원인-연결을-알려-주지-않고-판별한-결과)에서 정상 기록만 학습한 조건부 추정기는 첫 판독 때 순환 오류의 53.82%를 고쳤고 정상 연결의 0.83%를 잘못 바꿨다. 오류율 10%를 가정한 연결 정확도 이득은 4.64%포인트였다. 원시 좌표만 사용했다. 내부 관계 판독의 기여와 도구 결과의 예측 성능은 별도 검증 대상이다.
+
+## 같은 이력의 새 판단으로 이전 판단을 교체해야 할까
+
+[R5271의 짝지은 비교](experience-trust-followup.md#r5271-재판독이-있던-이력만-비교한-결과)에서 433개 이력의 첫 판단을 새 판단으로 교체한 순이득 차이는 −0.040%포인트였다. 두 시점의 점수를 평균하면 +0.049%포인트였다. 두 차이 모두 동시 구간에 0을 포함했다. 오류율 1%에서는 네 방식 모두 연결 정확도를 낮췄다.
+
+## 다른 판정기가 동의해야 고치면 정상 기억을 더 잘 보존할까
+
+[R5272의 개발 시험](experience-trust-followup.md#r5272-별도-판정기의-동의와-점수-차이를-요구한-결과)에서 재판독 때 정상 훼손율이 1.22%에서 0.51%로 줄었다. 오류 복구율도 26.17%에서 22.13%로 낮아졌다. 실제로 오류가 1%뿐이라면 이 규칙으로도 재판독에서 손해가 남는다.
+
+## 내부 판독까지 주면 어느 연결이 잘못됐는지 더 잘 찾는가
+
+[R5270의 개발 결과](experience-trust-followup.md#r5270-내부-판독을-추가한-원인-연결-판별-결과)에서 Qwen 두 후보 모두 직접 계산한 판독을 붙인 경우보다 평균 순이득이 컸다. 그러나 원시 좌표만 쓴 경우에 뒤졌다. 재판독 때 정상 훼손율도 두 후보 모두 평균 1%를 초과했다.
+
+## 원인 순서에 민감한 예측만 반영하면 개선되는가
+
+[R5267과 R5268의 개발 진단](experience-trust-followup.md#r5267-현재-쓰기만-복구한-경우와-과거까지-복구한-경우)에서 R4476은 원인 순서를 바로잡을 때 과거와 현재를 함께 복구해야 이득이 났다. 원인 순서에 따라 달라진 부분만 약화 F에 더하면 R4476은 네 전체 조건에서 약화 F를 앞섰지만 동시 하한과 보호 기준은 충족하지 못했다. R4388에서는 오히려 약화 F가 더 좋았다.
+
+## 잘못된 연결을 알려 주지 않아도 도구 예측까지 회복되는가
+
+[R5273의 자동 복구](experience-trust-followup.md#r5273-잘못된-연결을-스스로-고른-후-도구-결과를-예측한-결과)에서 Qwen 내부 두 후보의 평균 오차가 무수정 대비 소폭 감소했다. 네 조건에서 일관된 이득의 양의 동시 하한은 확보하지 못했다. [R5274의 점수 상한](experience-trust-followup.md#r5274-세-순서를-완벽하게-골라도-남는-손해)에서 원래 세 순서만 고르는 방식으로는 두 후보 모두 첫 확인보다 손해를 피할 수 없는 보호 구간이 남았다.
+
+## 정상 경험을 잘못 고치는 비율을 낮출 수 있을까
+
+[R5279 계획](experience-trust-followup.md#r5279-오류가-드문-환경에서는-정상-기록에서-관찰한-점수-차이로-수정-문턱을-정할-수-있을까)은 오류가 1%일 때를 다룬다. 정상 기록에서 보통 얼마나 큰 차이가 생기는지 먼저 재고, 그 차이를 넘을 때만 기존 연결을 바꾼다.
+
+## 독립 시험에서도 매번 관계를 읽는 편이 나았을까
+
+[R5264의 새 요청 65,536건](experience-trust-followup.md#r5264-독립-시험에서-요청별-관계-판독을-검증한-결과)에서 세 후보 모두 첫 확인을 유지했을 때보다 네 조건 모두에서 평균 오차가 작았다. 세 후보 모두 직접 계산과 내부 표의 훈련 평균보다 평균 오차가 컸다. 전달 고장 도중과 복구 후에 공통으로 손해를 봤다.
+
+## 드문 오류를 고칠 때 얻은 것과 잃은 것
+
+[R5279 판정 결과](experience-trust-followup.md#r5279-정상-경험으로-수정-문턱을-정한-결과)에서 두 내부 후보 모두 오류율 1%를 가정한 첫 판독의 평균 순이득이 양수로 바뀌었지만 직접 계산에는 미달했다. [R5280 계획](experience-trust-followup.md#r5280-직접-규칙으로-정정했을-때의-실제-오차를-경험으로-학습하면-고장에-더-잘-대응할까)은 과거의 도구 예측 오차에서 정정의 가치를 학습한다.
+
+## 기억을 조금만 반영하면 나을까
+
+[R5265의 요청별 기여도](experience-trust-followup.md#r5265-요청마다-관계를-다시-읽을-때-추가되는-이득)에서 내부 판독을 10% 반영한 세 후보 중 둘이 자기 훈련 평균보다 뒤졌다. 두 단계에서 쓸 비율을 정답에 맞춰 골라도 세 후보 모두 약화 F보다 평균 오차가 컸다. 표본 오차를 고려하면 우위 가능성을 배제할 수는 없다.
+
+## 잘못된 연결이 잦아진 것을 정답 없이 알아낼 수 있을까
+
+[R5281 계획](experience-trust-followup.md#r5281-이전-이력에서-의심스러운-경험이-얼마나-자주-나타났는지로-수정-기준을-바꿀-수-있을까)은 최근 경험에서 수정을 제안한 빈도로 다음 묶음의 기준을 정한다. 실제 오류율을 판정기에 주지 않는다.
+
+## 수정 제안이 늘고 줄 때 기준을 바꾸면 어떨까
+
+[R5281 결과](experience-trust-followup.md#r5281-수정-제안-빈도로-다음-행동을-고른-결과)에서 오류율이 내려간 직후 두 내부 후보 모두 정상 연결을 과하게 수정했다. 마지막 두 묶음에는 순이득이 양수로 바뀌었다. 고정 기준과 직접 계산을 모두 이기는 일정은 없었다.
+
+## 도구 오차로 정정 반영률을 학습하면 고장에 강해질까
+
+[R5280의 과거 정정 이득 학습](experience-trust-followup.md#r5280-도구-예측-오차에서-반영률을-학습한-결과)에서 Qwen R4476은 첫 확인보다 손해가 난 보호 구간이 없었다. 같은 가중치에서 관계를 끈 대조와 직접 계산도 손해가 없었고 네 조건에서 오차가 더 작았다.
+
+## 원인 순서를 바꿔 얻은 차이가 다른 자료에서도 유용할까
+
+[R5278의 Qwen과 Gemma 비교](experience-trust-followup.md#r5278-원인-순서에-민감한-보정량을-이전한-결과)에서 R4476은 같은 방식의 직접 계산을 네 조건에서 앞섰다. 다른 두 후보에서는 반복되지 않았고 세 후보 모두 동시 하한 기준에 미달했다. [R5282 계획](experience-trust-followup.md#r5282-고장에-대비한-공통-예측에-원인-순서에-민감한-성분을-더하면-이득이-남을까)은 고장에 대비한 공통 예측 위에서 추가 이득을 측정한다.
+
+## R4476 가중치 자체를 다른 백본에 붙이면 어떨까
+
+[R5283–5285 이전 계획](experience-trust-followup.md#r52835285-qwen-r4476에서-보인-원인-연결의-이득이-gemma에도-남을까)에서는 같은 세 순서의 입력과 같은 R4476 가중치를 Gemma에 옮긴다. 직접 계산과 R4388의 두 백본은 고정해 비교한다.
+
+## 고장에 대비한 기준 위에서도 원인 연결이 도움이 될까
+
+[R5282 결합 실험](experience-trust-followup.md#r5282-고장을-고려한-공통-예측에-관계-보정을-더한-결과)에서 R4476은 네 조건에서 공통 예측과 같은 보정의 직접 계산을 앞섰고 보호 구간 손해도 없었다. R5280의 직접 계산에는 두 조건에서만 앞섰고 평균에서 뒤졌다. 관계를 추가한 이득의 동시 구간은 0을 포함했다.
+
+## 내부 판독만 같은 가중치의 쌍선형 계산으로 바꾼다면
+
+[R5286 계획](experience-trust-followup.md#r5286-같은-가중치로-내부-판독을-쌍선형-계산으로-바꿔도-r5282의-이득이-남을까)은 학습한 가중치와 정정 표를 동일하게 고정해 모델 내부 판독이 별도로 필요한지 검사한다.
+
+## 소수 이력 묶음에만 의존하는 이득일까
+
+[R5287 계획](experience-trust-followup.md#r5287-r4476의-네-조건-우세가-소수-이력-묶음에-의존할까)에서 확인 배정 단위인 이력 32개 묶음을 하나씩 제외하고 직접 계산과 쌍선형 계산에 대한 우위가 유지되는지 검사한다.
+
+## 같은 가중치의 쌍선형 대조와 이력 묶음별 점검
+
+[R5286](experience-trust-followup.md#r5286-가중치를-유지하고-내부-판독만-쌍선형-계산으로-교체한-결과)에서 R4476이 네 조건에서 쌍선형 계산보다 오차가 작았지만 동시 구간에 0이 포함됐다. [R5287](experience-trust-followup.md#r5287-이력-묶음을-제외해-우위가-유지되는지-측정한-결과)에서 한 묶음을 제외해도 내부의 우위가 남은 조건은 같은 보정의 직접 계산 대비 4/4, 쌍선형 계산 대비 3/4였다.
+
+## 최근 수정 제안이 적을 때도 오류율을 추정할 수 있을까
+
+[R5288 계획](experience-trust-followup.md#r5288-오류율의-불확실성을-유지하면-정상-기억을-과하게-고치는-일을-줄일-수-있을까)은 두 수정 기준이 남긴 제안을 함께 보고 다음 묶음의 오류율 분포를 갱신한다.
+
+## 오류율 추정이 좋아져도 변화 직후 손해를 볼까
+
+[R5288의 확률 갱신 결과](experience-trust-followup.md#r5288-오류율-분포를-갱신해-수정-기준을-고른-결과)에서 두 후보 모두 네 일정의 평균 연결 정확도가 R5281보다 높아졌지만 오류율 하락 직후 두 묶음의 손해가 더 커졌다. [R5289 계획](experience-trust-followup.md#r5289-과거-관측만으로-선택한-수정-기준이-하락-직후-손해를-피할-수-있을까)은 두 일정의 과거 관측이 동일한 시점에서 손해를 피하기 위한 비용을 구한다.
+
+## 드문 오류에서 손해를 막으려면 얼마나 양보해야 할까
+
+[R5289 상한](experience-trust-followup.md#r5289-같은-과거를-본-뒤-하락-직후-손해를-피하는-데-드는-비용)에서 R4476 내부의 최대 이득은 0.305%p 줄었으나 직접 계산에서는 줄지 않았다. [R5290의 두 백본 비교 계획](experience-trust-followup.md#r5290-고장에-대비한-공통-기준-위에서-r4476의-효과가-두-백본에-모두-남을까)은 같은 이력에 대한 내부 보정 효과를 따로 측정한다.
+
+## 같은 R4476 가중치를 Gemma에 옮겨도 좋아질까
+
+[R5285의 이전 결과](experience-trust-followup.md#r5285-gemma에서-r4476의-세-원인-순서를-비교한-결과)에서 Qwen과 Gemma 모두 R4476이 같은 보정의 직접 계산보다 네 조건에서 앞섰다. 두 백본 모두 동시 구간이 0을 포함했고 보호 구간 네 곳에서 첫 확인보다 손해를 봤다.
+
+## 정답을 보기 전에도 손해를 제한할 수 있을까
+
+[R5291 계획](experience-trust-followup.md#r5291-과거-자료에서-손해를-막는-조건을-학습하면-급격한-오류율-하락에도-안전할까)은 1% 오류에서 손해를 막는 행동 조합을 과거 자료에서 고른 뒤 다음 자료로 옮긴다.
+
+## 과거에 손해가 없던 행동이 다음 경험도 보호할까
+
+[R5291 결과](experience-trust-followup.md#r5291-학습-자료의-손해-제한을-다음-이력으로-옮긴-결과)에서 내부 두 후보 모두 하락 직후 손해를 줄였으나 직접 계산만 두 후보에서 순이득을 냈다. [R5292 계획](experience-trust-followup.md#r5292-가장-강한-학습형-직접-계산에-내부-관계-보정이-추가-이득을-줄까)은 강한 직접 계산을 그대로 두고 내부 판독의 추가 가치를 측정한다.
+
+## 같은 공통 예측 위에서 두 모델의 개선이 일치할까
+
+[R5290의 짝지은 비교](experience-trust-followup.md#r5290-두-백본에서-공통-예측-위에-원인-순서의-차이를-더한-결과)에서 Qwen과 Gemma의 R4476은 같은 보정의 직접 계산에 네 조건 모두 앞섰다. 학습형 직접 계산에는 평균으로 뒤졌고 모든 평균 차이의 동시 구간에 0이 포함됐다.
+
+## 학습형 직접 계산에 내부 기억을 추가하면 얼마나 더 좋아질까
+
+[R5292의 추가 보정](experience-trust-followup.md#r5292-학습형-직접-계산에-내부-판독을-추가한-결과)에서 두 모델 모두 네 조건에서 공통 예측보다 오차가 작았다. 다른 가중치의 직접 보정을 한 번 더 쓰면 내부 기억의 우세가 두 조건으로 줄었다. 동시 구간으로 유의한 이득을 확인하지 못했다.
+
+## 일반 F와 내부 보정을 고정 비율로 섞으면 충분할까
+
+[R5293의 이차식 검증](experience-trust-followup.md#r5293-일반-f와-내부-보정의-고정-비율을-전-구간에서-검사한-결과)에서 두 모델 모두 통상 환경의 최적 비율은 일반 F 100%, 이동 환경의 최적 비율은 R5292 예측 100%였다. 모든 조건을 통과하는 고정 비율은 없었다.
+
+## 관측의 일치 여부에 따라 믿는 정도를 바꾸면 어떨까
+
+[R5294의 과거 자료 전이](experience-trust-followup.md#r5294-과거-관측의-일치-여부로-비율을-학습한-결과)에서 두 모델 모두 평균 오차는 줄었지만 이동 환경의 전달 고장 중과 복구 후에 첫 확인보다 오차가 컸다. 두 모델 모두 손해 구간이 4/20으로 늘었다.
+
+## 학습을 더 하면 관측 24칸으로 충분할까
+
+[R5295의 상한 검산](experience-trust-followup.md#r5295-관측-24칸에서-비율을-자유롭게-골라도-양립할-수-없는-두-조건)에서 정답을 보고 비율을 정해도 통상 환경에서 일반 F를 이기는 조건과 이동 환경 고장 중 첫 확인을 보호하는 조건이 충돌했다. 두 모델에서 같은 한계가 있었다.
+
+## 연속 점수를 쓰면 오류율 하락 직후에도 정상 기억을 지킬까
+
+[R5296의 문턱 선택](experience-trust-followup.md#r5296-연속-점수에서-과거의-훼손과-복구를-함께-고려한-결과)에서 오류율 하락 직후 두 묶음의 R4476 손해는 줄었고 R4388 손해는 늘었다. 첫 묶음에는 두 내부 후보와 두 직접 방식 모두 손해를 봤다.
+
+## 서로 다른 두 판정이 일치해야 기억을 고치면 어떨까
+
+[R5297의 방향 일치 시험](experience-trust-followup.md#r5297-두-판정이-같은-방향을-지지할-때만-정정한-결과)에서 R4388 내부와 R4476 직접 조합은 하락 직후 두 묶음에서 연결 정확도가 0.222%p 개선됐다. 1% 유지에서 두 직접 판정보다 좋은 결과는 통상 환경에만 남았다.
+
+## 혼합 판정은 무엇을 더 잘했을까
+
+[R5298의 기여 분석](experience-trust-followup.md#r5298-현재의-배정과-주입-오류를-적분해-이득을-나눈-결과)에서 통상 환경의 오류율 1% 유지 이득은 정상 기억을 덜 바꾼 덕분이었다. 이동 환경에서는 이득이 없고 두 환경에서 오류 복구 기여가 줄었다.
+
+## 과거 추정 출처가 달라서 혼합 판정이 유리했을까
+
+[R5299의 교차 비교](experience-trust-followup.md#r5299-과거-추정과-현재-판정을-교차한-결과)에서 과거 오류율 추정을 공통으로 써도 두 방식의 차이가 남았다. 현재 판정과 문턱 표의 영향을 분리할 필요가 있다.
+
+## 같은 판정기에서 내부 신호를 지우면 차이가 남을까
+
+[R5300의 판독 제거와 문턱 교환](experience-trust-followup.md#r5300-내부-판독과-수정-문턱을-분리한-결과)에서 오류율 1% 유지 시 내부 판정은 통상 환경에서 여섯 대조 모두에 앞섰다. 이동 환경에서는 하나도 앞서지 못했다. 문턱만 바꿔도 두 방식의 격차가 달라졌다.
+
+## 정상 기록을 잘못 고치는 비율을 과거 자료에서 맞추면 어떨까
+
+[R5301의 복구율 비교](experience-trust-followup.md#r5301-과거의-정상-훼손율을-맞춰-복구율을-비교한-결과)에서 내부 판정은 같은 계열의 직접 계산보다 네 조건 모두 복구율이 높았다. 다른 대조의 복구율은 더 높았고 새 자료에서 정상 기록의 훼손율도 달라졌다.
+
+## 두 판정 중 약한 근거의 순위를 써도 이득이 남을까
+
+[R5302의 순위 결합](experience-trust-followup.md#r5302-원시-조건부와-두-점수의-순위로-정정한-결과)에서 R4388 내부와 원시 조건부를 결합하면 같은 절차의 직접 조합보다 여덟 조건에서 앞섰다. 이동 환경에서는 원시 조건부 단독보다 낮았다.
+
+## 직접 판정 대비 여덟 차이는 얼마나 안정적일까
+
+[R5303의 도구 계열별 재표집](experience-trust-followup.md#r5303-도구-계열별-재표집과-묶음-제외-결과)에서 여덟 차이의 동시 95% 구간 모두 0을 포함했다. 수집 반복을 하나씩 빼면 여섯 조건에서 방향이 바뀔 수 있었다.
+
+## 원인 연결을 잘 고치면 실제 예측도 좋아질까
+
+[R5304의 도구 결과 재생](experience-trust-followup.md#r5304-연결-복구가-실제-도구-결과-예측에-미친-영향)에서 Qwen R4388의 내부 예측기에 내부 정정을 적용하면 직접 정정보다 여덟 조건 모두 오차가 컸다. 원인 연결 정확도의 이득은 이 예측기의 성능으로 이어지지 않았다.
+
+## 정정 뒤 예측기를 바꾸면 결과가 달라질까
+
+[R5305의 두 단계 비교](experience-trust-followup.md#r5305-r4476에서-직접-예측과-보정의-원인-순서를-함께-바꾼-결과)에서 R4476 내부 보정 예측기도 내부 정정이 직접 정정보다 여덟 조합 모두 뒤졌다. 예측기별 오류 유지 기준이 달라 예측기 사이의 절대 성능은 별도로 비교한다.
+
+## 직접 정정 뒤 내부 판독의 이득이 남을까
+
+[R5306의 부분 개입](experience-trust-followup.md#r5306-직접-정정-뒤-두-백본을-비교한-부분-개입-결과)에서는 두 백본 모두 학습형 직접 계산 대비 유의한 우위를 확인하지 못했다. [R5307 재검사](experience-trust-followup.md#r5307-공통-예측기의-원인-입력까지-일관되게-바꾼-재검사)는 원래 순서로 남아 있던 입력도 바꾼다.
+
+## 원인 순서를 모두 고쳐 다시 계산하면 달라질까
+
+[R5307 재검사 결과](experience-trust-followup.md#r5307-원인-순서를-일관되게-바꾼-뒤의-결과)에서 Qwen 내부 정정은 유지보다 여덟 조합 모두 유리했고 직접 정정보다 여덟 조합 모두 불리했다. 공통 정정 뒤 두 백본에서 내부 보정이 직접 계산보다 우수하다는 통계적 근거는 확보하지 못했다.
+
+## 정정한 순서를 항상 믿어야 할까
+
+[R5308 신뢰도 학습](experience-trust-followup.md#r5308-정정한-원인-순서의-신뢰도를-학습한-결과)은 두 백본 모두 여덟 조합에서 순서를 항상 유지하거나 항상 무시할 때보다 오차가 작았다. 강한 직접 계산에도 같은 학습법을 적용하면 절반에서 뒤졌고 평균 우위도 얻지 못했다.
+
+## 정답을 알고 순서를 골라도 한계가 있을까
+
+[R5309 상한](experience-trust-followup.md#r5309-정답을-미리-알아도-순서-신뢰도만으로-넘지-못한-한계)에서 두 백본 모두 통상 환경의 네 조합은 요청마다 정답을 보고 신뢰도를 골라도 최선의 대조에 못 미쳤다. 세 순서에 공통인 예측도 바꿀 필요가 있다.
+
+## 새 관측까지 더 자유롭게 반영하면 개선될까
+
+[R5310의 보정 계수 학습](experience-trust-followup.md#r5310-새-관측과-원인-순서의-기여를-분리한-결과)에서 두 백본 모두 R5308보다 여덟 조합 모두 오차가 커졌고 첫 확인보다 손해를 본 보호 구간이 0개에서 20개로 늘었다.
+
+## 중간 예측기를 빼면 관계 기억이 유리할까
+
+[R5311 결과](experience-trust-followup.md#r5311-제거한-중간-예측기와-남은-입력-효과)는 두 직접 보정에 여덟 조합 모두 앞섰다. 두 백본 모두 관계를 끈 대조보다 평균 오차가 컸고 208개 동시 구간이 모두 0을 포함했다.
+
+## 보정 강도를 과거 이력에서 고르면 어떻게 될까
+
+[R5312의 보류 묶음 검증](experience-trust-followup.md#r5312-보정-강도를-과거-묶음에서-선택한-결과)에서는 네 후보 모두 보정 없이 일반 F를 쓰는 것이 가장 유리했다. 이동 환경에서 고장과 복구 구간의 손해는 남았다.
+
+## 직접 계산보다 앞선 이유가 내부 판독인가
+
+[R5313의 교차 시험](experience-trust-followup.md#r5313-판독-입력과-보정-계수를-따로-교체한-결과)에서는 두 백본, 두 직접 보정 모두 마지막 보정 계수의 기여가 입력의 기여보다 컸다. 같은 계수에서 내부 입력의 우위를 확정한 비교는 0/256이었다.
+
+## 새 관측으로 신뢰도를 조정하면 두 환경에서 모두 좋아질까
+
+[R5314의 학습 결과](experience-trust-followup.md#r5314-관측-확률의-변화를-반영한-신뢰도-표의-결과)에서 두 백본 모두 통상 환경의 평균 오차가 줄었지만 이동 환경에서는 전달 고장 중과 복구 후 모두 손해가 났다.
+
+## 관측 변화 자체가 이득을 주는가
+
+[R5315 교차 시험](experience-trust-followup.md#r5315-관측-변화와-평균-쪽으로-당기는-강도를-따로-바꾼-결과)에서 학습 강도를 맞추면 변화 입력을 추가한 32개 비교 모두 점추정 오차가 커졌다. 동시 구간으로는 차이를 확정하지 못했다.
+
+## 두 환경에서 같은 신뢰도 표를 사용할 수 있을까
+
+[R5316의 수학적 한계](experience-trust-followup.md#r5316-환경을-구분하지-않는-신뢰도-표의-한계)에서는 72칸을 자유롭게 골라도 두 환경의 기준을 함께 달성할 수 없었다. 정답과 환경을 알고 따로 고르면 두 백본이 표를 공유하면서도 각 환경에서 기준을 넘길 수 있었다.
+
+## 원인 후보가 비슷하게 유력하면 관계를 약하게 써야 할까
+
+[Qwen 내부 판독](experience-trust-followup.md#r5317-내부에서-관계-쓰기의-세기를-바꾼-결과)을 바꾸자 예측도 바뀌었다. [도구 오차 비교](experience-trust-followup.md#r5318-내부-조절-뒤의-도구-예측-오차)에서 내부 조절은 같은 비율을 출력에 곱할 때보다 여덟 조합 모두 조금 뒤졌다. 차이의 동시 구간은 모두 0을 포함했다.
+
+## 두 환경에서 모두 통하는 신뢰도 표에는 어떤 관측이 필요할까
+
+[R5322와 R5324](experience-trust-followup.md#r5322와-r5324-경과-시간이-필요한-조합)에서 평가 정답을 보고 신뢰도를 맞추면 경과 시간과 단기 민감도 또는 경과 시간과 원인 순서의 방향을 함께 쓴 표가 96개 기준을 모두 넘었다. 시험한 분할에서 경과 시간을 빼면 불가능했다.
+
+## 가능한 신뢰도 표를 과거 자료에서 학습할 수 있을까
+
+[세분화한 신뢰도 학습](experience-trust-followup.md#r5323-과거-자료로-학습한-세분화된-신뢰도의-성능)에서 두 백본 모두 첫 확인보다 여덟 조합의 평균 오차가 작았다. 이동 환경에서 고장과 복구 후 손해가 남았고 학습한 두 직접 보정에 평균으로 뒤졌다.
+
+## 과거의 최악 구간을 보호하면 새 고장까지 보호할 수 있을까
+
+[집단별 최소 이득을 높인 학습](experience-trust-followup.md#r5325-과거의-최악-구간을-보호한-학습-결과)에서 Qwen의 복구 후 손해는 사라졌으나 두 백본 모두 이전 576칸 표보다 이동 환경의 고장 중 손해가 커졌다.
+
+## 같은 비율을 쓰는 다섯 대조를 내부 판독이 모두 앞설 수 있을까
+
+[평가 자료를 이용한 수학적 진단](experience-trust-followup.md#r5326-신뢰도가-같을-때-내부-보정-우위의-수학적-한계)에서는 176개 기준을 동시에 넘는 표가 있었다. 기준 전체의 최소 여유를 최대화해도 Brier 단위로 1.312×10⁻⁷ 이하였다.
+
+## 고장 중의 손해는 언제 커졌을까
+
+[시점과 단기 민감도에 따른 비교](experience-trust-followup.md#r5327-고장-중-손해가-늘어난-요청)에서 이전보다 오차가 늘어난 가장 큰 항은 확인 결과를 받은 뒤 여덟 간격 미만이고 단기 민감도가 높은 요청이었다.
+
+## 내부 조절의 결과가 Gemma에서도 재현될까
+
+[두 모델의 이전 시험](experience-trust-followup.md#r5320과-r5321-두-백본에서-관계-쓰기의-세기를-바꾼-결과)에서 Qwen과 Gemma 모두 내부에서 관계를 약하게 쓰면 출력에 같은 비율을 곱할 때보다 여덟 조합에서 오차가 조금 더 컸다. 차이의 동시 구간은 모두 0을 포함했다.
+
+## 짧은 고장에 민감한 초기 요청에서만 순서를 참고하면 어떨까
+
+[초기 요청의 신뢰도 표를 바꾼 시험](experience-trust-followup.md#r5328-단기-민감도가-큰-초기-요청만-바꾼-결과)에서 두 백본 모두 고장 중 손해는 줄고 복구 후 손해는 늘었다. 두 학습형 직접 보정에 평균으로 뒤졌다.
+
+## 원인 순서의 영향만 따로 학습하면 어떨까
+
+[보정 세기를 분리한 실험](experience-trust-followup.md#r5329-공통-예측과-원인-순서-보정의-세기를-분리한-결과)에서 보호 구간 손해가 Qwen 0개, Gemma 2개였다. 내부 후보는 같은 비율의 R4476 직접 보정에는 모든 조합에서 앞섰고 일반 F에는 평균으로 뒤졌다.
+
+## 순서별 보정만 바꾸면 충분할까
+
+[확률 경계를 포함한 상한 계산](experience-trust-followup.md#r5330-공통-예측을-고정한-보정으로-달성할-수-없는-조건)에서 정답을 보고 요청마다 비율을 −4에서 4까지 골라도 두 모델 모두 통상 환경의 네 조합에서 일반 F를 따라잡을 수 없었다.
+
+## 공통 예측과 원인 순서를 함께 조절하면 환경 변화도 견딜까
+
+[두 계수를 함께 학습한 결과](experience-trust-followup.md#r5331-공통-예측과-순서-보정을-분리해-함께-학습한-결과)에서 Qwen과 Gemma 모두 통상 환경의 네 조합에서 R5329보다 오차가 작았다. 고장 시점과 기간을 바꾼 환경의 네 조합에서는 오차가 컸다.
+
+## 추가 확인이 단기 고장에 대한 판단을 바꿀까
+
+[기간 가정의 사후 확률 검산](experience-trust-followup.md#r53325339-추가-확인으로-단기-고장-가중치가-달라진-결과)에서 과거와 평가 이력 2,048개 중 2,044개는 적어도 한 경로에서 판단이 달라졌다. 발생 가능성이 낮은 응답 경로도 포함하며 실제 성능은 별도 채점한다.
+
+## 확인한 결과에 따라 고장 기간의 가중치도 바꾸면 나을까
+
+[두 기간을 섞는 방식의 비교](experience-trust-followup.md#r5340-기간-가중치를-다시-계산한-직접-정정-결과)에서 가중치를 그대로 둔 경우와 비교하면 통상 환경은 두 일정 모두 개선됐고 이동 환경은 두 일정 모두 악화됐다. 약화 F와 비교하면 네 조건 모두 뒤졌다.
+
+## 고장 기간을 다시 추정해 내부 기억과 결합한 결과
+
+[Qwen과 Gemma에 같은 갱신을 넣은 결과](experience-trust-followup.md#r5341-기간-판단을-내부-보정에-반영한-결과)에서 두 모델 모두 이동 환경의 고장 중 손해는 줄고 복구 후 손해는 늘었다. 전체 오차는 R5331보다 여덟 조건 모두에서 컸다.
+
+## 두 기간 가정에 맞춰 정정 폭을 제한하면 손해가 사라질까
+
+[기대 오차의 구간과 실제 성능](experience-trust-followup.md#r5342-두-기간을-고려해-정정-폭을-제한한-결과)에서 이동 환경 복구 후의 손해가 사라졌고 통상 환경 고장 중에 새 손해가 생겼다. 두 백본 모두 손해 구간은 여전히 8/40이었다.
+
+## 추가 확인과 기간 가정 변경이 각각 얼마나 기여했을까
+
+[두 변화의 기여를 분리한 결과](experience-trust-followup.md#r5343-고장-기간-변경과-추가-확인의-기여를-분리한-결과)에서 통상 환경에서는 추가 확인의 기여가 더 컸다. 이동 환경에서는 기간 가정 변경의 평균 기여가 더 컸으나 두 기여의 차이에 대한 동시 구간은 0을 포함했다.
+
+## 새 관측 뒤에만 정정을 제한하면 나아질까
+
+[관측 전후를 맞바꾼 실험](experience-trust-followup.md#r5344-새-관측이-도착한-뒤에만-정정을-제한한-결과)에서 이동 환경의 복구 후 평균이 양수로 돌아섰지만 넷째 일정에서는 손해가 남았다. 두 백본 모두 첫 확인에 뒤진 구간 수가 8개에서 10개로 늘었다.
+
+## 새 관측 전후의 선택 확률만 조절하면 충분할까
+
+[두 정책의 무작위 선택 한계](experience-trust-followup.md#r5345-정정-제한-시점을-무작위로-선택할-때의-한계)에서 R5341과 R5342의 선택 확률을 정답에 맞춰도 두 모델 모두 전달 고장 중 손해를 피하지 못했다.
+
+## 두 예측 사이를 연속으로 조절하면 한계가 풀릴까
+
+[시점별 연속 혼합의 한계](experience-trust-followup.md#r5346-두-예측을-연속으로-섞는-방식의-상한)는 16개 조합 모두에서 음수였다. 매 요청의 정답을 보고 고른 상한은 16개에서 양수였다. 관측만으로 그 선택을 학습할 수 있는지는 별도의 문제다.
+
+## 기간과 확인의 영향을 따로 학습할 수 있을까
+
+[과거 이력에 맞춘 네 계수](experience-trust-followup.md#r5347-기간-가정과-확인-효과를-분리해-학습한-결과)에서 Qwen 내부가 학습한 288개 관측 조합 중 95개는 기간 변경량과 추가 확인 효과의 변화에 서로 다른 값을 썼다. 이는 학습 단계의 결과다.
+
+## 분리한 두 신뢰도를 Gemma로 옮겨도 유효할까
+
+[두 모델의 평가 결과](experience-trust-followup.md#r5348-두-기간-효과를-따로-학습한-뒤-두-모델에서-평가한-결과)에서 이동 환경은 네 조건 모두 R5341과 두 고정 규칙을 앞섰다. 통상 환경에서 오차가 커졌고 추가 관계 판독의 고유한 이득은 확인되지 않았다.
+
+## 같은 버전에서 이미 끝난 이력은 다음 이력에도 유용할까
+
+[이력 사이의 근거 누적](experience-trust-followup.md#r5349-이전에-끝난-이력의-기간-근거를-유지한-결과)에서 통상 환경에서는 초기화보다 나았지만 이동 환경에서는 평균 이득이 남지 않았다. 가상의 순서로 재생한 관측 예측 검사다.
+
+## 과거 예측 성적을 보고 기억 방식을 선택하면 나을까
+
+[예측 성적을 반영한 가중 평균](experience-trust-followup.md#r5350-과거-예측-성적으로-기억-방식을-조절한-결과)은 약화 누적에 비해 이동 환경에서 개선됐으나 통상 환경에서는 뒤졌다. 이동 환경에서 초기화보다 우수한지는 확인하지 못했다.
+
+## 과거 이력의 도움은 도구 성공 예측에도 이어질까
+
+[추가 확인을 쌍마다 한 번 배정한 결과](experience-trust-followup.md#r5351-이전-이력을-참고해-도구-성공을-예측한-결과) 과거 성적에 따라 기억 방식을 조절하면 통상 환경에서 초기화보다 평균 오차가 줄었다. 이동 환경에서는 늘었고 두 환경 모두 초기화 대비 동시 구간이 0을 포함했다.
+
+## 과거 이력으로 내부 보정을 켜고 끄면 손해를 줄일 수 있을까
+
+[두 모델의 선택 실험](experience-trust-followup.md#r5352-완료된-이력으로-내부-보정을-선택한-결과)에서 항상 R5348을 쓸 때보다 첫 확인에 뒤진 구간이 각각 12개에서 4개로 줄었다. 관계 보정을 제거해도 4개였다. 이동 환경 평균은 항상 R5348을 쓰는 편이 더 좋았다.
+
+## 같은 도구의 경험을 써야 보정 시점을 잘 고를까
+
+[시점과 총횟수를 맞춘 교환](experience-trust-followup.md#r5353-도구-사이에서-보정-결정을-교환한-결과)에서 같은 도구의 기록이 통상 환경 8조건에서 유리했지만 이동 환경 8조건에서는 불리했다. 관계 보정을 제거했을 때보다 같은 도구 기록의 상대 효과는 16조건 모두에서 더 좋았다. 네 반복의 방향은 일정하지 않았다.
+
+## 과거 경험으로 추가 확인 대상을 고르면 얼마나 바뀔까
+
+[요청 직전까지의 근거를 복원](experience-trust-followup.md#r53545357-추가-확인을-요청할-이력을-다시-선택한-결과)하니 과거 성적을 반영한 배정은 매번 초기화한 배정과 131,072쌍 중 345쌍에서 달랐다. 같은 이력을 여러 번 짝지은 모의 재생이다.
+
+## 과거 성적으로 확인할 이력을 바꾸면 도구 예측도 나아질까
+
+[두 이력을 모두 채점한 결과](experience-trust-followup.md#r5358-추가-확인-대상을-바꾼-뒤-쌍의-양쪽을-채점한-결과) 과거 성적을 반영해 확인 대상을 고르면 16조건 모두 표준 고정 배정보다 평균 오차가 컸다. 배정 차이의 동시 구간은 모두 0을 포함했다.
+
+## 두 가설을 구분하는 질문을 고르면 얼마나 달라질까
+
+[기간 가정의 예상 불확실성 감소](experience-trust-followup.md#r5359-기간-가정을-구분할-확인-대상을-고른-결과)를 최대화하면 표준 고정 오류 확률을 쓸 때와 41.34%에서 선택이 달랐다. 이 수치는 확인 대상의 변화율이다.
+
+## 원인 가설을 구분하는 질문이 실제 성공 예측에도 도움이 될까
+
+[여덟 배정의 비교](experience-trust-followup.md#r5360-두-기간-가정을-구분하는-배정으로-실제-예측을-채점한-결과)에서 정보 가치 기준은 기존 표준 오류 확률 기준보다 16조건 모두에서 평균 오차가 작았다. 과거 기록을 초기화하거나 두 오류 확률의 차이만 사용하면 16조건 모두에서 더 나았다. 세 비교의 동시 구간은 0을 포함했다.
+
+## 마지막 검사 뒤에도 일반 관측이 남아 있을까
+
+[후속 기록 검산 실패](experience-trust-followup.md#r5361-검사-시점과-일반-관측을-혼동한-검산-실패)는 여덟 번째 검사 뒤에 남은 일반 관측을 무시한 데서 발생했다. 이 실행은 성능 판정에서 제외했다.
+
+## 추가 확인 뒤 들어오는 관측도 더 잘 예측할까
+
+[답변이 도착한 뒤의 관측](experience-trust-followup.md#r5362-일반-관측을-포함한-후속-기록의-로그-점수)에서는 이동 환경의 두 일정 모두에서 정보 가치 배정이 무작위보다 좋았다. 통상 환경에서는 두 가정의 오류 확률 차이만 쓴 배정에 뒤졌다.
+
+## 기존 방식을 고정 비율로 섞을 때의 한계
+
+[144개 조합의 평균 상한](experience-trust-followup.md#r5363-하나의-보호-구간으로-구한-고정-확률-선택의-상한)을 계산했다. 이동 환경의 특정 전달 고장 구간 하나만 보호해도 고정 확률 선택으로 가장 좋은 단일 대조의 전체 평균에 도달하지 못했다. 비교 대상 자체도 이 보호 구간에 손해가 있었다.
+
+## 고장 기간에 관한 판단이 바뀔 때 예측도 바꿀까
+
+[현재 요청까지의 근거에 따른 전환](experience-trust-followup.md#r5364-고장-기간-가설에-따라-내부-예측을-선택한-결과)은 약화 F를 계속 쓴 경우보다 이동 환경의 전달 고장 손해를 줄이지 못했다. 반대 선택은 보호 구간에 손해가 없었지만 통상 환경 평균이 낮았다.
+
+## 같은 비율로 사용해도 시점에 따라 달라질까
+
+[사용량을 맞춘 대조](experience-trust-followup.md#r5365-내부-예측-사용량을-맞추고-선택-시점만-비교한-결과)에서 단기 우세 시 내부 예측을 쓰는 선택은 통상 환경 8조건에서 유리하고 이동 환경 8조건에서 불리했다. 손해 구간 수는 두 백본 모두 무작위와 같았다.
+
+## 두 가지 사용 확률만으로 고장 구간을 보호할 수 있을까
+
+[보호 조건을 모두 만족하는 두 확률의 상한](experience-trust-followup.md#r5366-두-가지-사용-확률로-달성할-수-있는-평균-이득)에서 하나의 확률만 쓸 때보다 평균은 개선됐다. 정답에 맞춰 조절해도 두 모델 모두 단일 대조 목표에 못 미쳤다. 예측 확률을 직접 섞는 경우는 이 상한에 포함되지 않는다.
+
+## 기존 기억을 얼마나 반영할까
+
+[내부 예측을 일부만 섞은 결과](experience-trust-followup.md#r5367-한-요청에서-두-예측을-섞은-결과)는 두 예측 중 하나를 무작위로 쓰는 방법보다 좋았다. 같은 혼합에서 관계 보정을 제거해도 차이가 뚜렷하지 않았다.
+
+## 신뢰 비율만으로 해결할 수 있는 범위
+
+[모든 비율의 상한](experience-trust-followup.md#r5368-고장-기간에-따라-두-예측을-섞을-때의-상한)을 계산했다. 두 모델 모두 보호 조건을 유지하면서 가장 높은 단일 대조 평균을 넘기려면 지금의 두 비율 외에도 바꿔야 할 것이 있다.
+
+## 학습할 때와 평가할 때 같은 기록을 확인했을까
+
+[과거 학습 자료의 확인 대상](experience-trust-followup.md#r53695372-과거-이력에서-두-기간-가정에-따라-확인할-기록을-고른-결과)은 두 가설이 갈리는 쪽을 우선하면 통상 환경에서 약 30%, 이동 환경에서 약 31% 달라졌다.
+
+## 확인 대상에 맞춰 다시 학습한 효과
+
+[같은 예측과 정답으로 신뢰도를 다시 학습](experience-trust-followup.md#r5373-확인-대상에-맞춰-학습한-신뢰도-표)했다. 내부 보정의 24칸 중 6칸에서 신뢰도가 0.01 넘게 변했고 새 배정에서 네 방식의 가중 학습 오차가 모두 커졌다.
+
+## 학습과 평가에서 추가 확인 대상을 같은 기준으로 고른 효과
+
+[기존 혼합을 다시 학습한 결과](experience-trust-followup.md#r5374-확인할-기록을-고르는-규칙을-학습과-평가에서-맞춘-결과)는 Qwen 8조건과 Gemma 4조건에서 나아졌다. 양쪽 모두 두 번째 직접 보정의 평균에는 뒤졌다.
+
+## 재학습이 내부 관계에 준 이득
+
+[같은 표로 관계 보정만 제거해 비교한 결과](experience-trust-followup.md#r5375-재학습-전후-내부-관계의-기여-변화)는 Qwen과 Gemma의 방향이 달랐고 두 모델 모두 변화의 동시 구간에 0이 포함됐다.
+
+## 경험이 적을 때 전체 신뢰도에 의존하는 정도
+
+[학습 기록을 네 묶음으로 나눠 검증](experience-trust-followup.md#r5376-네-묶음에서-선택한-전체-경험의-반영-강도)하니 네 방식 모두 단일 신뢰도를 골랐다. 한 묶음의 영향이 커서 나머지 세 묶음만 합치면 이득의 부호가 바뀌었다.
+
+## 하나의 신뢰도를 두 모델에 적용한 결과
+
+[과거 기록에서 선택한 단일 신뢰도](experience-trust-followup.md#r5377-하나의-신뢰도를-적용한-두-모델의-결과)는 이전 혼합보다 16조건 전부에서 악화됐다. 같은 단일 신뢰도를 쓴 직접 보정과 비교하면 두 백본의 평균은 소폭 앞섰다.
+
+## 신뢰도를 바꿀 때 어느 정도의 개선이 가능할까
+
+[두 기간 가정과 24개 상황별로 조절한 상한](experience-trust-followup.md#r5378-보호-조건을-지키며-상황별-신뢰도를-조절할-때의-상한)은 두 모델 모두에서 같은 자유도의 두 직접 보정 상한을 소폭 넘었다. 평가 정답에 맞춘 수치이며 학습으로 재현하지 못했다.
+
+## 같은 표로 두 모델이 각각 앞설 가능성
+
+[공통 표의 작은 쪽 이득을 최대화](experience-trust-followup.md#r5379-같은-표로-두-모델이-동시에-앞설-수-있는-여유)하면 두 모델 모두 같은 범위의 최적 직접 보정을 넘는 해가 있었다. 최대 여유는 Brier 오차 약 1.04×10⁻⁸로 작고, 평가 정답에 의존했다.
+
+## 평가 정답을 빼고 과거 기록에서 다시 계산한 계수
+
+[학습 자료의 두 기간 가정과 24칸별 통계](experience-trust-followup.md#r5380-과거-학습-기록으로-복원한-오차-계수)를 검산했다. 하나로 합친 신뢰도보다 24칸을 쓴 경우의 학습 오차가 네 방식 모두 작았다.
+
+## 과거 이력으로 두 비율을 함께 학습한 결과
+
+[네 묶음에서 보호 구간 손해를 먼저 비교](experience-trust-followup.md#r5381-공통-예측과-원인-순서의-반영률을-함께-학습한-결과)하니 모두 손해가 없어 평균 오차가 정규화 강도를 결정했다. 내부 보정은 정규화를 사용하지 않았다.
+
+## 과거 자료에서 학습한 두 비율의 전이
+
+[같은 PyTorch 모듈을 두 백본에 적용](experience-trust-followup.md#r5382-두-기간의-비율을-과거-이력에서-학습해-적용한-결과)하니 이전 내부 단독보다 16개 조건에서 오차가 작았지만 이전 혼합과 두 번째 직접 보정에는 전체 평균으로 뒤졌다.
+
+## 저장한 자료로 재현
+
+저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+work=$(mktemp -d)
+python research/evaluations/rtm_carry_factors.py --folder "$work"
+for m in olmo-1b qwen-2b gemma-e2b
+do
+  cp "research/results/rtm-autoresearch-1105-$m.json.gz" "$work/r1105-$m.json.gz"
+done
+check_result() {
+  script=$1
+  result=$2
+  shift 2
+  python "research/evaluations/rtm_carry_$script.py" "$@" > "$work/$result.json"
+  cmp "$work/$result.json" "research/results/rtm-autoresearch-$result.json"
+}
+check_result window_score 1571-window --folder "$work" --proofs "$work"
+check_result limits 1572-limits --folder "$work"
+check_result corners_score 1574-corners --folder "$work"
+check_result reuse_score 1576-reuse --folder "$work"
+check_result calibration 1577-calibration
+check_result duration_score 1579-duration
+check_result review_score 1581-review --folder "$work"
+check_result onset_score 1583-onset --folder "$work"
+check_result attribution 1584-attribution
+check_result preserve_score 1586-preserve --folder "$work"
+check_result range_score 1588-range
+check_result oracle_score 1590-cause
+check_result threshold 1591-threshold
+check_result conditional_score 1593-condition
+check_result activity_score 1595-activity --folder "$work"
+check_result detection 1596-detection
+python research/evaluations/rtm_carry_blocks.py --folder "$work"
+python research/evaluations/rtm_carry_utility.py --folder "$work"
+check_result utility_score 1599-utility --folder "$work"
+for m in olmo-1b qwen-2b gemma-e2b
+do
+  cp "research/results/rtm-autoresearch-1600-$m.json.gz" "$work/r1600-$m.json.gz"
+done
+check_result utility_internal 1600-utility --folder "$work" --score 986d43dd232e36bc4be19d6498a1b1c3b59ed98709118ec6a489f5ccf02f3583
+python research/evaluations/rtm_carry_permutation.py --folder "$work"
+check_result permutation_score 1602-permutation
+python research/evaluations/rtm_carry_order.py --folder "$work"
+check_result order_score 1604-order
+python research/evaluations/rtm_carry_guard.py --folder "$work"
+check_result guard_score 1606-guard
+python research/evaluations/rtm_carry_decay.py --folder "$work"
+check_result decay_score 1608-decay --folder "$work"
+python research/evaluations/rtm_carry_select.py --folder "$work"
+check_result select_score 1610-select --folder "$work"
+python research/evaluations/rtm_carry_split.py --folder "$work"
+check_result split_score 1612-split
+python research/evaluations/rtm_carry_entry.py --folder "$work"
+check_result entry_score 1614-entry
+python research/evaluations/rtm_carry_envelope.py --folder "$work"
+check_result envelope_score 1616-envelope
+check_result timed_cause 1617-timed-cause
+python research/evaluations/rtm_carry_dual.py --folder "$work"
+check_result dual_score 1619-dual
+python research/evaluations/rtm_carry_transition.py
+check_result transition_score 1621-transition
+python research/evaluations/rtm_carry_fault.py
+check_result fault_score 1623-fault
+check_result attenuation 1624-attenuation
+python research/evaluations/rtm_carry_rule.py --folder "$work"
+check_result rule_score 1626-rule
+python research/evaluations/rtm_carry_confirmation.py --folder "$work"
+check_result confirmation_score 1628-confirmation
+python research/evaluations/rtm_carry_identify.py --folder "$work"
+check_result identify_score 1630-identify
+python research/evaluations/rtm_carry_alternative.py
+check_result alternative_score 1631-alternative
+python research/evaluations/rtm_carry_probe_receipts.py
+python research/evaluations/rtm_carry_probe_policy.py
+check_result probe_policy_score 1634-probe
+python research/evaluations/rtm_carry_probe_excursion.py
+check_result probe_excursion_score 1860-excursion
+python research/evaluations/rtm_carry_probe_allowance.py
+check_result probe_allowance_score 1862-allowance
+python research/evaluations/rtm_carry_rollout.py
+check_result rollout_score 1636-rollout
+python research/evaluations/rtm_carry_probe_later.py
+check_result probe_later_score 1864-later be2402bf280fb5d21aa3bf742134ee3400c2e49c104e5713da2ca89ac0d00579
+python research/evaluations/rtm_carry_probe_fork.py
+check_result probe_fork_score 1866-fork d016add4d468fac8745551148393aff20a5356f210ecba7a22c925b71f550d0e
+python research/evaluations/rtm_carry_probe_return.py
+check_result probe_return_score 1868-return aff8359f5cb44417ca1a802d933f34592b348634c48a35ecbeaec599d7c107da
+check_result probe_return_bound 1869-return-bound
+python research/evaluations/rtm_carry_rollout_seal.py
+check_result rollout_transfer_score 1639-transfer 60bcc59b3d569ee55579aa0aa8d453d5caf90d724f4ac53f60cc2033bd8e41c6
+python research/evaluations/rtm_carry_probe_projection.py 60bcc59b3d569ee55579aa0aa8d453d5caf90d724f4ac53f60cc2033bd8e41c6
+check_result probe_projection_score 1871-projection 974b6ba61069b195413f8bf43c4cc290c2c29d9c9d3b33f50edf1ad3719b5359
+check_result probe_recovery_origin 1969-recovery-origin
+python research/evaluations/rtm_carry_probe_recovery.py
+check_result probe_recovery_score 1971-recovery ca4c8db954b2740b614404b501c573fb03bb6dafbb24f809193088ecca8d1222
+check_result probe_interval_bound 1872-interval-bound
+python research/evaluations/rtm_carry_probe_reopen.py
+check_result probe_reopen_score 1874-reopen c43d3b70b26a90c21c4b1fcf5c11fd2966ae77aa91939d5c6963b2d68eb1c37b
+python research/evaluations/rtm_carry_probe_shelter.py
+check_result probe_shelter_score 1876-shelter ac6ccb278f71090cebf700be231275f671364764eab2e2d89d9e339de23696d5
+check_result probe_shelter_parts 1877-shelter-parts
+python research/evaluations/rtm_carry_probe_relative.py
+check_result probe_relative_score 1879-relative 1e1d4769fac778e6eac3fa9c80d979cd0b898a6294ca4c532c37fec1fd38c60e
+check_result probe_relative_bound 1880-relative-bound
+python research/evaluations/rtm_carry_probe_temporal_data.py
+check_result probe_temporal_score 1883-temporal 4edaad708d7b865539561b32be86f8e08181c352dcd0c778b3603091c4319c62
+check_result probe_temporal_cross_score 1885-temporal-cross fdb557fa1bb92a20678271704a4467566d42fb4c4530fd540c966c7bc3b44c19
+python research/evaluations/rtm_carry_probe_aligned_receipts.py
+python research/evaluations/rtm_carry_probe_aligned_data.py
+check_result probe_aligned_score 1889-aligned-fit fe9cf3b957bb3aea106ac6a9ed05145f744721e54b24d1f52b2dbb3e0aabe5be
+check_result probe_temporal_bound 1890-temporal-bound
+check_result probe_invariant_score 1892-invariant e601498eaa44c3e10d50805485ea3aad407d88f29dc42a3704161875fc56c119
+check_result probe_impact_score 1894-impact 94708ca2069b3f8fbac3e1ae23ea9d3563ed94c0b973dbed469426990fca4c9d
+check_result probe_context_score 1896-context d929d09fcd8bbbf9ec596f6ba3442f9eda0b9b71077fa4e0c7e79536f47a0372
+check_result probe_context_bound 1897-context-bound d929d09fcd8bbbf9ec596f6ba3442f9eda0b9b71077fa4e0c7e79536f47a0372
+check_result probe_prefix_score 1899-prefix becd9f70dfe545a36ab0c1d467d9fb4767eedcf5c4cbc1362d342864c62291df score
+check_result probe_prefix_score 1900-prefix-bound becd9f70dfe545a36ab0c1d467d9fb4767eedcf5c4cbc1362d342864c62291df bound
+check_result probe_paraphrase_score 1902-paraphrase b7665f9b1ad513fdb1b7fc160522c4976f0a1ba0ccf373b10e579a4ce13e1d76
+python research/evaluations/rtm_carry_delivery_tree.py
+python research/evaluations/rtm_carry_delivery_mixture.py
+check_result delivery_mixture_score 1905-delivery 8951d4b60c36c5e4ef4f82603c9c31fcc28db1bf92cb0b8c9e27e5e9477f3302
+check_result delivery_oracle 1906-delivery-oracle
+python research/evaluations/rtm_carry_delivery_review.py
+check_result delivery_review_score 1908-review bbe9a16306cf87f3cec133db27d439017d3475421fad7cc69fd63466462fd942
+check_result delivery_review_bound 1909-review-bound
+python research/evaluations/rtm_carry_delivery_training_receipts.py
+python research/evaluations/rtm_carry_delivery_review_data.py
+check_result delivery_policy_score 1913-policy 34b9b7665cf1c792607b1e5231ad9fbab3f8ad822f3521eedd95032c051cb0dd
+check_result delivery_policy_bound 1914-policy-bound
+check_result delivery_expected_score 1916-expected cb22e7212e45fdc4aa23960827bfee333a51964ac0ebaf161c61310b9e227d67
+python research/evaluations/rtm_carry_delivery_panel.py
+python research/evaluations/rtm_carry_delivery_fresh.py cecab66ceca2e9318facb181207d2d01f01dee9e31cd6129ca3932a8caf27387
+python research/evaluations/rtm_carry_delivery_commitment.py
+check_result delivery_transfer 1929-transfer
+python research/evaluations/rtm_carry_delivery_stopping.py
+check_result delivery_stopping_score 1931-stopping 3081d905ac8cfb0a05d6d2d08cda81b20b7a8433ac7657d4d49b71850d9a8b4d
+check_result delivery_stopping_bound 1932-stopping-bound
+python research/evaluations/rtm_carry_delivery_stopping_data.py
+check_result delivery_stopping_policy_score 1935-stopping-policy cda06b2a45109a4b33fd8c887cdf2faf2bbc4ec1d4004df28e5303edc7d02b35
+python research/evaluations/rtm_carry_delivery_threshold.py
+check_result delivery_threshold_score 1937-threshold cda06b2a45109a4b33fd8c887cdf2faf2bbc4ec1d4004df28e5303edc7d02b35 bc709cfbc64258596c05cd9d2abae4f700c496bcf2319aca1fb78f40ecfe21d0
+check_result delivery_stopping_range 1938-stopping-range
+python research/evaluations/rtm_carry_delivery_advantage.py
+check_result delivery_advantage_score 1941-advantage b3ac0a396f63894c209519e23f4c2a8e771417d9734cbb04708c8b3a9a5867e0
+python research/evaluations/rtm_carry_delivery_timing_panel.py
+python research/evaluations/rtm_carry_delivery_timing_features.py 79f44b0d3d763d00c27cd9368d6233daea32133e0e75899e99e7faf175ebec37
+python research/evaluations/rtm_carry_delivery_timing_commitment.py
+check_result delivery_timing_trial 1953-timing-transfer
+check_result delivery_advantage_range 1954-advantage-range
+check_result delivery_advantage_direction 1955-advantage-direction
+python research/evaluations/rtm_carry_delivery_center.py
+check_result delivery_center_score 1958-centered 274da8dca7f81ae07c02e78aabf169735d722ad6dec4cf0476e17a8c784529db
+check_result delivery_attribution 1959-attribution
+python research/evaluations/rtm_carry_delivery_paired.py
+check_result delivery_paired_score 1961-paired
+check_result delivery_paired_bound 1962-paired-bound
+check_result delivery_contrast_score 1964-contrast e449d561f08f92f1e8183dda695f78d51f3c9e6a17bb9d93eb2bc60e450d51ca
+python research/evaluations/rtm_carry_delivery_duration.py
+check_result delivery_duration_score 1967-duration 468ddaa9372111139f6fecec047df549d13129b06dc02ef26cee486fa8b1cd31
+check_result delivery_scale_sweep 1968-scale-sweep 2f788d7099e76ab67b63c74e989c0fc317b5b6c65ba4cac91caef25951223ffc
+python research/evaluations/rtm_carry_retained_checks_trial.py
+python research/evaluations/rtm_carry_delivery_propagation.py
+check_result delivery_propagation_score 1986-propagation
+python research/evaluations/rtm_carry_delivery_revision_frozen.py
+check_result delivery_duration_trial 1983-duration-transfer
+check_result delivery_duration_difference 1984-objective-difference 60fa7cf8ff153fe0270d1b1eea2c088f4949883b1c45030e3e319080f0e585c2
+check_result delivery_revision_trial 1988-revision-transfer 60fa7cf8ff153fe0270d1b1eea2c088f4949883b1c45030e3e319080f0e585c2
+python research/evaluations/rtm_carry_delivery_channel.py
+check_result delivery_channel_score 1990-channel-effects
+python research/evaluations/rtm_carry_delivery_persistence.py
+check_result delivery_persistence_score 1992-persistence-gate a62826ab97e6c88284f24cf41a70182b195d44f468290548d02047e7dcab4b5c
+check_result delivery_persistence_bound 1993-persistence-bound
+python research/evaluations/rtm_carry_delivery_withdrawal.py
+check_result delivery_withdrawal_score 1995-withdrawal-bound
+python research/evaluations/rtm_carry_delivery_withdrawal_data.py
+check_result delivery_withdrawal_trial 1998-withdrawal-trial 906fca10d7190f6f62e9b0a311f85207230faec6324d550265f72795e9c79230
+check_result delivery_withdrawal_status 1999-withdrawal-status
+check_result delivery_withdrawal_range 2000-withdrawal-range 7c2c33b9b0ca23923eca2b5fd2fcf3d9f62cac1c21c6c9d92dbdcc6c83e88d02
+check_result delivery_repair 2001-repair
+python research/evaluations/rtm_carry_delivery_replay_data.py
+python research/evaluations/rtm_carry_delivery_replay_ridge.py
+python research/evaluations/rtm_carry_delivery_endpoint.py
+check_result delivery_replay_trial 2004-replay-trial --verify fc0020f2a24f146854684d054226807470e4e15a30fc051962e8145a8e5bd7e5
+check_result delivery_replay_difference 2005-replay-difference eb7782ad094c0115cdae6b4a4ee653863f656c577a8ae1eb61b01b1986dfcfd1
+check_result delivery_replay_ridge_score 2007-replay-ridge-comparison eb7782ad094c0115cdae6b4a4ee653863f656c577a8ae1eb61b01b1986dfcfd1
+check_result delivery_endpoint_score 2009-endpoint-score
+python research/evaluations/rtm_carry_delivery_conditioning.py
+check_result delivery_conditioning_score 2011-conditioning-effects
+python research/evaluations/rtm_carry_delivery_reliability.py
+check_result delivery_reliability_bound 2013-reliability-bound ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f
+check_result delivery_reliability_trial 2015-reliability-trial fe4eb1e89d4481241c6e8ce97d7a8ed1ec0bb33c413022bb2d0e9cced71f63c3
+check_result delivery_reliability_range 2016-reliability-range 78079bd7ebdfa632a9f65f3cf962a1223c773fe271aa757538cf4dd843d38e97
+check_result delivery_reliability_teacher_trial 2018-reliability-teacher-trial 136ac3c9458f80751d188bf9f8e2ae0a7f2d316fae28562158edad7da5795f91
+check_result delivery_reliability_consistency 2019-reliability-consistency ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f
+check_result delivery_reliability_retention_trial 2022-reliability-retention d849067d6ba7a25c2bca4f42d7e031c584f74fd650447f48dce260168fd8f5e7 76191c00d876314c0466369c6852b1475f8755b9e385cfff2b04dac7b1e81526
+check_result delivery_reliability_reuse 2023-reliability-reuse 8cd6d54c7905ea9caf2552b8398871e9d3cc2363aef0fe8d86b88f12a5a3c663
+check_result delivery_reliability_router 2024-reliability-router 8cd6d54c7905ea9caf2552b8398871e9d3cc2363aef0fe8d86b88f12a5a3c663
+python research/evaluations/rtm_carry_delivery_reliability_regression.py
+check_result delivery_reliability_residual_trial 2027-reliability-residual-trial 3ee8c64c8c36ea4eaaf19aace9744b0a1e1fe9d30ea513977770ca66ef21b7b2 8cd6d54c7905ea9caf2552b8398871e9d3cc2363aef0fe8d86b88f12a5a3c663
+check_result delivery_reliability_coverage 2028-reliability-coverage 4b5ba9c6d763aa72e1d16e1b3d93d22b5186eceecaa61f651f13ba3a5599a10e
+check_result delivery_reliability_symmetric 2029-reliability-symmetric a6ca77091017dc77ace8e1df2b13b25567beee2752af6f9fb186c50b6f7687e9
+check_result delivery_reliability_collapse_trial 2031-reliability-collapse-trial 8e048b42a39f8f895b1ee8529ff23c6690587264611fc3b82eb248b0358d6112
+python research/evaluations/rtm_carry_delivery_reliability_drift.py --ridge
+check_result delivery_reliability_drift_trial 2034-reliability-drift-trial 699b8a2a709ecc3a1a5ac1e3dd255a4747a354177de4af06b72c15aaedba95d1
+python research/evaluations/rtm_carry_delivery_surrogate_panel.py
+python research/evaluations/rtm_carry_delivery_surrogate_features.py d0ff3f2ec68c6a1668f16cf3c813114f6b2462f1b14fd07709909ba0edbc8e99
+test "$(python research/evaluations/rtm_carry_delivery_surrogate_commitment.py)" = "6d8e6d877fb0c1943f589ca02fe1be4594922c6bfef6bb00730e422a2ec971c4"
+check_result delivery_surrogate_trial 2048-surrogate-transfer
+size_read=b26b1f54f930cdacc6cd03da06fa35054f01e6ad13ade29e4997ab9d21016f3e
+check_result transfer_size_trial 2051-size-transfer "$size_read"
+check_result transfer_envelope 2052-size-bound "$size_read"
+check_result transfer_clock 2053-size-bound "$size_read"
+python research/evaluations/rtm_carry_transfer_basis.py "$size_read"
+python research/evaluations/rtm_carry_transfer_calibration.py 2cf3d7c91258e60103b8cc911fe86f69fe4463cbaade81b6533741df965f34db
+check_result transfer_calibration_trial 2056-size-crossfit e4887cf777c233a1a2c7cefa8289d6b1b5a2609e33ca33196dc502ef867990cc
+python research/evaluations/rtm_carry_transfer_expire.py 304a9875bf7cd72806aa1fe99e57b7f47a9a9768085c89940899c3835515ac26
+expiration=ca46adedc4dba289979f5c7ca77a78570ade552d8cb3365b84816bb19c3b21f5
+check_result transfer_expire_trial 2059-expire-trial "$expiration"
+python research/evaluations/rtm_carry_transfer_twins.py
+check_result transfer_twins_trial 2061-twins-trial "$expiration"
+check_result transfer_decompose 2062-twins-decomposition
+python research/evaluations/rtm_carry_transfer_panel.py
+python research/evaluations/rtm_carry_transfer_prospective.py acaec09e4ba97f252d169d51a9c08b5404c089d06a6e9327100799eba79fde22
+python research/evaluations/rtm_carry_transfer_prospective_frozen.py d13728e89463ef6299d60d8bde0f54d0e2593c25506cacd609ed9aaf9515f567 90157fb51fc26a0d9421f42f912c4b82afb7262e6d6b6cd11b4f0328104441a9
+test "$(python research/evaluations/rtm_carry_transfer_prospective_seal.py)" = "c9a71a90f3b6f0b964026f89d38b0f37193a525a85102ea41116fd0c6d03be3b"
+check_result transfer_prospective_trial 2077-transfer-trial
+python research/evaluations/rtm_carry_online_audit.py
+check_result online_compact_trial 2081-compact
+check_result online_original 2082-original-readouts
+python research/evaluations/rtm_carry_online_partition.py
+python research/evaluations/rtm_carry_online_recovery.py
+check_result online_recovery_score 2086-recovery ea3fad226f23a4e2296309bfec9407d6431d3c9a1919ab39116188b895475fb8
+python research/evaluations/rtm_carry_online_timeline.py
+check_result online_adapter_score 2091-adapter 734f9d869a305fc647449e32820080986e7c9ce4285bc0169682d30940cb7d03
+python research/evaluations/rtm_carry_online_scale.py 15f5748d93b464d08a5a40b8ae2722412428079d0b8d8ecfec1ec308d4d793eb
+check_result online_scale_score 2094-scale ff5631e58ccd12431ff6bcfff2b0fb3d3092e8f6d9bee9c76961b3472ef41e8a
+check_result online_bias_score 2097-bias 1d666e7a1d9d6f029101570289f4d2e50717d5bda9828b3d799cdd2713364fae
+python research/evaluations/rtm_carry_online_panel.py
+python research/evaluations/rtm_carry_online_inputs.py 91ef806e64e7992ebca20a275754f440e15b4dbf48f246b429e4242fc76f5501
+python research/evaluations/rtm_carry_online_frozen.py 5d8434d216f9c42d96b33e1eae431a6915b92d7662f7cb3c3cdd1c978af4d3a1 5b7d7c0206d191b96d700c0306604b11db870e6be35db7183525f7370f0a702d
+test "$(python research/evaluations/rtm_carry_online_seal.py)" = "293489a26a631234d1bdc8b1e47e6f58d0d89a9afcaffd620e77e46d1490bf22"
+check_result online_trial 2115-online-trial
+python research/evaluations/rtm_carry_online_envelope.py
+check_result online_envelope_score 2118-envelope 4675b1da958407afdca040c5cc7bf830640ebb7a828f2723d05ac5364e37ad74
+python research/evaluations/rtm_carry_online_delay.py
+python research/evaluations/rtm_carry_online_timing.py c51404599615e8b2091922e5c451280b176cd4b7b122b045713f11f723454057
+check_result online_timing_score 2121-timing ec7fce3328e17fe44eb7f823717deae2ec025d263367a63d1b1a8c9001ad6261
+python research/evaluations/rtm_carry_online_broadcast.py
+check_result online_broadcast_score 2124-broadcast 8bc1652d261938dbc06ee1720d375b15a9cfb0e694753db3ba844172b95831df
+python research/evaluations/rtm_carry_online_current_train.py
+python research/evaluations/rtm_carry_online_current_inputs.py 73e42be0cfade2c7e2241304c454ecdba9825c09ea9e9921b62a9d2e46e27f23
+check_result online_current_score 2128-current b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1
+check_result online_current_prefix 2129-prefix b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1
+python research/evaluations/rtm_carry_online_current_sparse.py b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1
+check_result online_current_sparse_score 2131-sparse fb9a089e5a212cdef6fb2958ac16dab8de40d582f87089c60b7eff183085c613
+python research/evaluations/rtm_carry_online_current_states.py
+python research/evaluations/rtm_carry_online_current_valid.py 5b9a67a81a1c820de733841a6b1833849687359d31e49b0c36c1fb1550bccd2c b0d08b6e10f1bc0e7015b2e31795204710bc5414bb308570a8209576069717a1
+check_result online_current_valid_score 2135-valid 6f9ef3702f9e26c59d00fe42cb3c49491e64497dfe449818a612e502a7a554ce
+python research/evaluations/rtm_carry_online_current_constant.py
+check_result online_current_constant_score 2138-constant 215106c54b68b5243b96090530441144a9da9f82f3fd64583f4a36a4e25d9d14
+python research/evaluations/rtm_carry_online_current_twins.py
+check_result online_current_pair_score 2142-pair 01e18051af27c7c9fd00ccfea10ea8290aa7810cb4ffc6d88c6963048781046e
+python research/evaluations/rtm_carry_online_current_repair_inputs.py
+check_result online_current_repair_score 2145-repair 6042991e8d6b406e4086328eebee3db3ade598c0f693d36ce247993bd7ae78b7
+check_result online_current_preserved 2146-preserved 9dfbfac8127b6828074b68ec0ef492a5519f9c5617c17d1d7ab8ab52311973ba
+python research/evaluations/rtm_carry_online_current_review_inputs.py
+python research/evaluations/rtm_carry_online_current_review_selection.py 12e333a3b9e6ff42be04b6836ce0b610c74d4d6daeed6457a65088b20d12600b
+python research/evaluations/rtm_carry_online_current_review_delayed.py d1b26fd48d8c4b5d584f5aae475945cba28c87c91e14a6209c976975dcd9ebdd
+check_result online_current_review_score 2149-review 745cd2dee44d09d438d0685e62b5585ff65f5ffbc1558a8921b98a909f7e695f
+python research/evaluations/rtm_carry_online_current_utility.py
+python research/evaluations/rtm_carry_online_current_utility_delayed.py 9deeb3ced80be630b3dd01928846356dd12b3db118b2c80ba6d01b060fb84ceb
+python research/evaluations/rtm_carry_online_current_utility_audit.py 3ad249ac31f0e2b20441cb1c6ebfb5984f87f53bffe0184040a69975c6c59a7b
+check_result online_current_utility_score 2154-utility 986436020cf18e66e4e693522b5f47de0b641cc83980665a475f8289843f88df
+python research/evaluations/rtm_carry_online_current_verified.py
+check_result online_current_verified_score 2157-verified 513532d7169e4c53bee989356b930836872532a2317de89e66f4e25dedface46
+python research/evaluations/rtm_carry_online_current_conditional.py
+python research/evaluations/rtm_carry_online_current_conditional_delayed.py 61324d74e74b30ee412deeb6637418c52bea603f8ce46ee56c1be16b26ed7922
+check_result online_current_conditional_score 2160-conditional 86c1d5432c4f637b4b7d39ba19df3d77f746cff8c88b5aa8b076e4dace9e6621
+check_result online_current_anchor_gap 2161-gap 86c1d5432c4f637b4b7d39ba19df3d77f746cff8c88b5aa8b076e4dace9e6621
+python research/evaluations/rtm_carry_online_current_anchor_delayed.py f70cbdb18a0fb35da3777d87616ef9c79403e82a82003641954d4017e04464ff
+check_result online_current_anchor_score 2163-anchor 191e13f8a9c872f3a6859cf48cc88ce925152c2db6ab7a36458a2ee0ed7a19de
+check_result online_current_threshold 2179-threshold 2384abc0453f9606df8b2388bd7c03e596c8e74ee34e5eb3a442bfe5bd91ce21
+python research/evaluations/rtm_carry_online_current_threshold_delayed.py ee9cc65b026863595b1792b034ab853cce7f143752a7b6628d6ea241e37dd2c5
+check_result online_current_threshold_score 2181-matched ecbab070cbac92005986de5ec8b70e8a0b2381bda62031b541147e835d3c1247
+python research/evaluations/rtm_carry_online_current_panel.py
+python research/evaluations/rtm_carry_online_current_prefixes.py
+python research/evaluations/rtm_carry_online_current_prospective_frozen.py 1a228821f40d110306c1be26ededdb6aa2185af9854aba1a545be4fc19ae1947
+python research/evaluations/rtm_carry_online_current_prospective_seal.py
+check_result online_current_prospective_trial 2178-trust
+python research/evaluations/rtm_carry_online_current_distill_delayed.py 0209ed9a6be2d83e7a3fd58c9909c2035c10f1fca9abccb91e50e6fdd1e64172
+check_result online_current_distill_score 2185-tables 97fd86f6272c7ea9975130e14e8b96c47ece25b2c881bbfca367ea89a46fb7a5
+python research/evaluations/rtm_carry_online_current_decay.py
+check_result online_current_decay_score 2188-decay c79b802324c20eaeea9d34f6ab7cdce8c685776f097b0ad6333958bb66ef24bc
+python research/evaluations/rtm_carry_online_current_evidence.py
+check_result online_current_evidence_score 2191-evidence 58c0f0c63feef98071ce3da41706cfda21a4965a020d0ed8dd3e8ff7bc6821c5
+python research/evaluations/rtm_carry_online_current_postcheck.py
+check_result online_current_postcheck_score 2195-postcheck 10b190dabaefcc40bff03d4e3ac15529456e7c0be9cc3abd2ee65b5cf0ea0804
+check_result online_current_postcheck_large_score 2197-transfer 3aad58251aebd0179b83ec8252e0919ffc55637f35d598b26f0cd5e03031d081
+python research/evaluations/rtm_carry_online_current_scalar.py
+check_result online_current_scalar_score 2201-scalar 3f2f8c47c3feef10948a72163c59d1d0c16f2e36e1105fa46c92dfb19e3a442d
+python research/evaluations/rtm_carry_online_current_recovery_gate.py
+check_result online_current_recovery_gate_score 2205-gate e83c2620b2fa674376a40d8ef9adf40a9c91824a6d1694af98e1ac727e4322c4
+check_result online_current_arrival_score 2209-arrival 99eb45bb94c821ed3a75adff19680e327ad448fdc47a7154ea089119b4a20b17
+check_result online_current_elapsed_score 2212-elapsed a0eb6871c686a05f510f815923f4166537904ffc4ce70a9d89b00b763366ec89
+check_result online_current_matched_age_score 2216-age abc1e3508c43b14e5f042fe49a2a9a7d415f92097e7b0bdc75f72c170cd7fbe1
+python research/evaluations/rtm_carry_online_current_direction.py abc1e3508c43b14e5f042fe49a2a9a7d415f92097e7b0bdc75f72c170cd7fbe1
+check_result online_current_direction_score 2219-direction e1965f24ba9973c8f75812ec46c0353ebe6fc91301343fa24663c531e55230f5
+python research/evaluations/rtm_carry_online_current_asymmetric_freeze.py b0845fab814e05182dcb65a3297c5f1a144e29726723f14185b09036f8bf9037
+check_result online_current_asymmetric_score 2223-asymmetric 754cd2c984187ff614e7f04acb729fe56ae84fe36660f6ad60cf07941ef682e8
+python research/evaluations/rtm_carry_online_current_weakening.py b0845fab814e05182dcb65a3297c5f1a144e29726723f14185b09036f8bf9037
+check_result online_current_weakening_score 2226-weakening 498517697191a8b6ab3915626655f9e595ee1d17f650eeadba9d1a34bbf2767a
+check_result online_current_explore_score 2231-explore 87782006cdbc277f37beaae22907b971c8e2bcb14121cb5bb7f44b485e9f21e9
+check_result online_current_age_transfer_score 2235-age-transfer 0f3feb95f3a3da11677e2fbe15fdb5398c2d3bab077daf6dcbee152f5dd8404d
+python research/evaluations/rtm_carry_online_current_explore_panel.py
+python research/evaluations/rtm_carry_online_current_explore_inputs.py
+python research/evaluations/rtm_carry_online_current_explore_frozen.py 186f9fc4bd84256527a8399ccbc820af11a1f87ed1dccaff5baa0ec00ab44c4b
+python research/evaluations/rtm_carry_online_current_explore_seal.py
+check_result online_current_explore_trial 2250-exposure
+check_result online_current_explore_parts 2252-parts
+check_result online_current_explore_influence 2255-influence
+check_result online_current_opportunity 2259-opportunity
+check_result online_current_deadline 2262-deadline
+check_result online_current_alarms 2265-alarms
+python research/evaluations/rtm_carry_online_current_alarm_panel.py
+python research/evaluations/rtm_carry_online_current_alarm_inputs.py
+python research/evaluations/rtm_carry_online_current_alarm_frozen.py 12fdac53f68e99884acf8a77196c65e1b61b959759c38fe1da0bf51e4285a653
+python research/evaluations/rtm_carry_online_current_alarm_seal.py
+check_result online_current_alarm_trial 2280-alarms
+check_result online_current_alarm_parts 2283-parts
+python research/evaluations/rtm_carry_online_current_alarm_crosscheck.py
+check_result online_current_matched_alarm 2287-matched-alarms
+check_result online_current_deadline_fit_score 2291-deadline 01897a7d372a7203c82e4d000874869bb1d6523c6a8db55b2ea41dcd9b51e046
+check_result online_current_random_stop 2294-random-stop
+python research/evaluations/rtm_carry_online_current_deadline_inputs.py
+check_result online_current_alarm_size_score 2299-alarm-size 6a215776ffad3ef10ed36cde8ffef836d5d0ee8ad6f48c56ecb29d89f107ba5a 83b1418ed79e15ae85d3677c80aa8a4a5ad5459387ecb6eb30974eb48bcb2b3f
+check_result online_current_alarm_family_score 2305-alarm-family 84585cd5a5e48b3032524358ecc260e2c9093bffa7da1cc441ebaaad14dfeeb6 338997cd74782b5a3568c6698d4e11f4f2af6d97b9c22b862cce7f034614b1e6
+check_result online_current_alarm_fallback 2308-fallback
+check_result online_current_alarm_bound 2311-bound
+python research/evaluations/rtm_carry_online_current_alarm_change.py
+check_result online_current_alarm_change_score 2318-change b3b6ac19819122b409fe606686700e7cc531c1b5f1fcc4d8af2f5fb8450662df 16781635453a9b6b8176efb5b74dcf8961cbff97257589b5c56d468d3e9ea93d 7262f5c058da52c572b6d228367d4aabf075527b2a43ab041021874f1edbf90b 760a99e3237d4a83c168ddbfac389b8c8bccfac0065d6e164a385f72da082cc3
+check_result online_current_alarm_override 2320-override b3b6ac19819122b409fe606686700e7cc531c1b5f1fcc4d8af2f5fb8450662df 16781635453a9b6b8176efb5b74dcf8961cbff97257589b5c56d468d3e9ea93d 7262f5c058da52c572b6d228367d4aabf075527b2a43ab041021874f1edbf90b 760a99e3237d4a83c168ddbfac389b8c8bccfac0065d6e164a385f72da082cc3
+python research/evaluations/rtm_carry_online_current_alarm_wait.py
+check_result online_current_alarm_wait_score 2324-wait
+check_result online_current_alarm_sharp_score 2328-sharp 8141ba20ff583183bf6844fdc4faf75732ef46b56999fb62295a7b6069eceaef
+check_result online_current_alarm_cross_score 2332-cross 1efffd905629c681ba2bc4910974770caa8aa6caa13ea8ef2f5653717d77029b
+check_result online_current_alarm_causes_score 2338-causes fda587f6d7ed25ffc555f674f4a4e7890dfee3f5322b9eb57f3c497f47bf2b4d
+check_result online_current_alarm_assignment 2341-assignment
+python research/evaluations/rtm_carry_online_current_alarm_resolution.py
+check_result online_current_alarm_value_score 2347-value 4694c3355baf3eebbac025328eec0bd8d1a790f52d7fef488003a6d2b3c90c66 6fcadc87701d6f703abd93ac78b6d9d8f4644743b72404b24ba2d0340817c4d3
+check_result online_current_alarm_tree_score 2351-tree
+python research/evaluations/rtm_carry_online_current_alarm_calibration.py
+check_result online_current_alarm_calibration_score 2356-calibration 646655e9ce39fee77eb09b289cec8c57d4b2227074667a3b9ce1a4025693640a
+check_result online_current_alarm_simplex_score 2360-simplex
+check_result online_current_alarm_cover 2362-cover
+python research/evaluations/rtm_carry_online_current_alarm_direction.py
+check_result online_current_alarm_signed_score 2368-signed e32b9e0797393a07574f2bb8aea561cb3a6c7cc9a113bbbc4584d09dbc01fb8a
+python research/evaluations/rtm_carry_online_current_alarm_rule.py
+check_result online_current_alarm_rule_score 2375-rule 70489ee69a085543a1b9f14728fb1ec8796f19fb63e2fd7f43cbd57067473f3d 493a37d2033e2074dc6e7f9c00f332575d3ecedd8a0338c110dd1af51bee43b3
+python research/evaluations/rtm_carry_online_current_recall.py
+check_result online_current_recall_score 2381-recall
+check_result online_current_recall_trial 2397-recall
+python research/evaluations/rtm_carry_online_current_recall_audit.py
+python research/evaluations/rtm_carry_online_current_rank_checks.py
+check_result online_current_rank_score 2408-rank 003cf0cd69404d3bc6ece1d2c614b0d899d4c7fa9f929ba8d8a6e1da2401a39b
+python research/evaluations/rtm_carry_online_current_rank_sweep_checks.py
+check_result online_current_rank_sweep 2411-sweep
+python research/evaluations/rtm_carry_online_current_trust_checks.py
+check_result online_current_trust_score 2418-trust 5d43451a5057dcb6f8a720e02ff8d71f7bf83142f9f99b37c948eef98f375687
+python research/evaluations/rtm_carry_online_current_trust_port_checks.py
+check_result online_current_trust_port_score 2425-transfer f0dff9736c5e642f350bc9f1364e72ddfc5a6df1db53e5ac374ebef050e904f1 a3a3cc92c8d699040bcadecbbc93849b5a04c3c78acf286bf50fcaed92ffadb8 9e562b7fed552a5e8dd41c76c4a58a2583d09c6db59aa07ebf52047c36ade25c
+python research/evaluations/rtm_carry_online_current_trust_isotonic_checks.py
+check_result online_current_trust_isotonic_score 2432-isotonic 692091a2cc1317ddd2620117a44a38125c0d9ceba085cbe577e1920a129700c6
+python research/evaluations/rtm_carry_online_current_trust_allocation_checks.py
+check_result online_current_trust_allocation 2436-allocation
+python research/evaluations/rtm_carry_online_current_trust_centered_checks.py
+check_result online_current_trust_centered_score 2444-centered 6484767f6710b43e48cff41d897606c235bc1d07a0d5b425a0530d2595d2c8d7
+python research/evaluations/rtm_carry_online_current_trust_trial_checks.py
+check_result online_current_trust_trial 2465-trust
+python research/evaluations/rtm_carry_online_current_trust_audit.py
+python research/evaluations/rtm_carry_online_current_trust_bounds_checks.py
+check_result online_current_trust_bounds 2470-bounds
+python research/evaluations/rtm_carry_online_current_trust_revise_checks.py
+check_result online_current_trust_revise 2474-revise
+check_result online_current_trust_revise_score 2477-revise
+python research/evaluations/rtm_carry_online_current_trust_sensitivity_checks.py
+check_result online_current_trust_sensitivity 2480-sensitivity
+python research/evaluations/rtm_carry_online_current_trust_traces_checks.py
+check_result online_current_trust_traces 2484-traces
+check_result online_current_trust_traces_score 2486-traces
+python research/evaluations/rtm_carry_online_current_trust_joint_checks.py
+check_result online_current_trust_joint_score 2494-joint 18c4c457f62a3d2399905ae01346847a66227c431365652f950c67ddd199d05b
+python research/evaluations/rtm_carry_online_current_trust_folded_checks.py
+check_result online_current_trust_folded_score 2500-folded 4880d71da0f71f46e57f3744334bdec4c5bcb0db0076bc44b808a8335da9a65d ce15fefc307f7fdd08f79cbbf85d9cd83548f6d5d1c52f45dba850efc9b86cb2
+python research/evaluations/rtm_carry_online_current_trust_crossfit_checks.py
+check_result online_current_trust_crossfit 2505-crossfit
+python research/evaluations/rtm_carry_online_current_trust_recovery_gate_checks.py
+check_result online_current_trust_recovery_gate 2512-gate d95a31286e87425bb370367daea9e6de79e2c3eac8add25e45b06d8278942960
+python research/evaluations/rtm_carry_online_current_trust_monotone_checks.py
+check_result online_current_trust_monotone 2518-monotone
+python research/evaluations/rtm_carry_online_current_trust_range_checks.py
+check_result online_current_trust_range 2524-range
+python research/evaluations/rtm_carry_online_current_trust_pooling_checks.py
+check_result online_current_trust_pooling 2528-pooling
+check_result online_current_trust_pooling_score 2531-pooling 9f0018254b13663c2e415442c90cab2f70c6f167be7f090a5fe71a191b59d730
+python research/evaluations/rtm_carry_online_current_pool_trial_checks.py
+check_result online_current_pool_trial 2550-pool
+python research/evaluations/rtm_carry_online_current_pool_audit.py
+python research/evaluations/rtm_carry_online_current_pool_shrink_checks.py
+check_result online_current_pool_shrink 2554-shrink
+python research/evaluations/rtm_carry_online_current_pool_stability_checks.py
+check_result online_current_pool_stability 2557-stability
+check_result online_current_pool_stability_score 2560-stability 946486b03712e34bf98ef4909c938ee82c1516782fd3c3ccd12bdead7921084f
+python research/evaluations/rtm_carry_online_current_pool_refresh_checks.py
+check_result online_current_pool_refresh_score 2568-refresh 73a27ddd2f7d2d00edc2ab6f084914379a015cbcd6b2fd1586771c878cdcb477
+python research/evaluations/rtm_carry_online_current_pool_switch_checks.py
+check_result online_current_pool_switch 2572-switch 73a27ddd2f7d2d00edc2ab6f084914379a015cbcd6b2fd1586771c878cdcb477
+python research/evaluations/rtm_carry_online_current_pool_ceiling_checks.py
+check_result online_current_pool_ceiling 2576-ceiling
+python research/evaluations/rtm_carry_online_current_pool_residual_checks.py
+check_result online_current_pool_residual 2580-residual
+check_result online_current_pool_residual_score 2583-residual 5dfe834222339b80cef52eacf2bdfe5b51e658977b8cac83aec8751784719aee
+python research/evaluations/rtm_carry_online_current_pool_direction_checks.py
+check_result online_current_pool_direction 2587-direction
+python research/evaluations/rtm_carry_online_current_pool_uniform_checks.py
+check_result online_current_pool_uniform 2590-uniform
+check_result online_current_pool_uniform_score 2592-uniform 5a1283a8882c87facc644eb067c7487471f71dfa7953bdf74df32a38fcb9da07
+python research/evaluations/rtm_carry_online_current_pool_reply_checks.py
+check_result online_current_pool_reply_fit 2598-replies c5cbb80ea55f49998e4cab8ef654d547f3938c11608b56183e65eecaec5f4c79
+check_result online_current_pool_reply_score 2600-replies 89cc4ee38658b275342a1163f2cd38479df33ec6855a7eacdc1e42dbb38f3c66
+python research/evaluations/rtm_carry_online_current_pool_separate_checks.py
+check_result online_current_pool_separate_fit 2604-separate c5cbb80ea55f49998e4cab8ef654d547f3938c11608b56183e65eecaec5f4c79
+check_result online_current_pool_separate_score 2607-separate fa3bd8126d3fe2e801b66d5f467b0bc534e1090ab82576b60c8fdbcce4cd8852
+python research/evaluations/rtm_carry_online_current_pool_hull_checks.py
+check_result online_current_pool_hull 2611-hull 0a2277003db8622fb4f9d6cb6828bd657cfb279263d0891bd1e9899102fa788c
+python research/evaluations/rtm_carry_online_current_pool_hull_ablation_checks.py
+check_result online_current_pool_hull_ablation 2615-hull_ablation 1eb1eed28022803c246ff24064a22da56db0df3a3b9c38c815a7d74380193ac8
+python research/evaluations/rtm_carry_online_current_pool_posterior_checks.py
+check_result online_current_pool_posterior_fit 2621-posterior 10780dd49346b9f78df3db8c00f75a53024a9b6e50969a78699ae7df522bcdf2
+check_result online_current_pool_posterior_score 2623-posterior a2104a096e9c8af3e0433c03c5d879f559d7dec2fd4c3ec9144231a11f3d021c
+python research/evaluations/rtm_carry_online_current_pool_crossed_checks.py
+check_result online_current_pool_crossed 2627-crossed 272e5101679f93edfac66021102a3f952303ed62c777c76ddee6c13272a23775
+python research/evaluations/rtm_carry_online_current_pool_propagate_checks.py
+check_result online_current_pool_propagate_fit 2633-propagate e51f1bdf8ab293cc3bd8db5a6e81fbfc0c61cab49052c8fd271ab302ccb5e8b7
+check_result online_current_pool_propagate_score 2635-propagate 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
+python research/evaluations/rtm_carry_online_current_spread_trial_checks.py
+check_result online_current_spread_trial 2654-spread
+python research/evaluations/rtm_carry_online_current_spread_audit.py
+python research/evaluations/rtm_carry_online_current_spread_project_checks.py
+check_result online_current_spread_project 2659-project 5d3e01054e606e1e45c32657989ed46ea739d8d46ce97d73d139eb64fe3301a2
+python research/evaluations/rtm_carry_online_current_pool_calibrate_checks.py
+check_result online_current_pool_calibrate_fit 2663-calibrate 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
+check_result online_current_pool_calibrate_score 2666-calibrate c4f8e86365d5d68afe0e86cd3dd81105d169c4103c65e3740bf721bfae7b490d
+python research/evaluations/rtm_carry_online_current_pool_interval_checks.py
+check_result online_current_pool_interval 2670-interval 2869f316144f3f1d318d04a6167469791571521a06990957a62e53a3f6e65ccf
+python research/evaluations/rtm_carry_online_current_spread_fault_checks.py
+check_result online_current_spread_fault 2674-fault 5d3e01054e606e1e45c32657989ed46ea739d8d46ce97d73d139eb64fe3301a2
+python research/evaluations/rtm_carry_online_current_pool_conflict_checks.py
+check_result online_current_pool_conflict 2680-conflict 2dea84aa911a7ff7305ccffb2829ce95bd2a02e2a39c81656815cc15c6c16349
+python research/evaluations/rtm_carry_online_current_pool_isotonic_checks.py
+check_result online_current_pool_isotonic_fit 2685-isotonic 6479823628abda626636b73ae6a67a8111d2164eb62a8d30719641f4791125ba
+check_result online_current_pool_isotonic_score 2688-isotonic a945f1e37fd2a22fa58f4310332d230d6eabc3a2991473abcbf820149f0af878
+python research/evaluations/rtm_carry_online_current_spread_strength_checks.py
+check_result online_current_spread_strength 2693-strength a945f1e37fd2a22fa58f4310332d230d6eabc3a2991473abcbf820149f0af878
+python research/evaluations/rtm_carry_online_current_pool_regimes_checks.py
+python research/evaluations/rtm_carry_online_current_pool_regimes.py
+python research/evaluations/rtm_carry_online_current_pool_regimes_score_checks.py
+check_result online_current_pool_regimes_score 2703-regimes a468de899a2bace1a78fe3b2244f058afab377db2c2e49e9f67fb54e170a4ccb
+python research/evaluations/rtm_carry_online_current_pool_conditional_checks.py
+check_result online_current_pool_conditional_score 2712-conditional d1d3ea9fe10546c7cfaf81c5b83072e55bc7abd0f791c8cf6b4bc9562f87e2f0
+python research/evaluations/rtm_carry_online_current_pool_intercepts_checks.py
+check_result online_current_pool_intercepts_score 2720-intercepts 7dc10c9578cd1808baefb64e2ca52a37b432367e4d65ac1ff05f42e74f0af176
+python research/evaluations/rtm_carry_online_current_boundary_trial_checks.py
+check_result online_current_boundary_trial 2739-boundary
+python research/evaluations/rtm_carry_online_current_boundary_audit.py
+check_result online_current_boundary_limits 2743-limits
+python research/evaluations/rtm_carry_online_current_boundary_limits_checks.py
+python research/evaluations/rtm_carry_online_current_boundary_limits_checks.py --compare
+python research/evaluations/rtm_carry_online_current_pool_training_average_checks.py
+check_result online_current_pool_training_average 2750-average b1b29c6b40f64eeeb76ae5ecac4dac711d94bb2f6bcfa9fb17699fae609d9489
+check_result online_current_boundary_average 2755-average
+python research/evaluations/rtm_carry_online_current_pool_reference_checks.py
+check_result online_current_pool_reference_score 2764-reference af51e394d2396ff14f7a8abf6abe0e399775e69590d6d4f8c30d2d35751df400
+check_result online_current_verification_cohorts 2769-verification
+python research/evaluations/rtm_carry_online_current_verification_checks.py
+check_result online_current_verification_score 2779-verification 88a2fa5189b3a637026a145ca38736a4a47e76c4dcd7bf8ecd95804d62894b66
+python research/evaluations/rtm_carry_online_current_pool_regime_paths_checks.py
+check_result online_current_pool_regime_paths_score 2788-direction da54b239211a1936fa4db6f50875ee251051b70902a8b45cdfc9a44c0864ad9d de04814bf15ee7d2dbbeaa78fdc7972dcc180bf4d7fccc46d961c2f1f12416b1
+python research/evaluations/rtm_carry_online_current_pool_reversion_checks.py
+check_result online_current_pool_reversion_score 2796-reversion 3016a7b0b918d596582bfe95725038586dbee6ae702df0adeba48ecb914b646f
+python research/evaluations/rtm_carry_online_current_pool_reversion_limit_checks.py
+check_result online_current_pool_reversion_limit 2800-limit 63ea82f5d7014c5bdf7be18b4c33d829d2458e968be1bc1a59ad026918598de4
+python research/evaluations/rtm_carry_online_current_pool_withhold_checks.py
+check_result online_current_pool_withhold_score 2808-withhold b61a4d61d02efefc9349e97e6d511e42adb9a4313026f88949a47490b4cabe38
+python research/evaluations/rtm_carry_online_current_pool_withhold_resume_checks.py
+check_result online_current_pool_withhold_resume 2812-resume 3d7e20004fc3c5388bad8356dc9ba09fe2742aefb74931342eb00401026298a3
+python research/evaluations/rtm_carry_online_current_pool_withhold_release_checks.py
+check_result online_current_pool_withhold_release 2816-release 048b69c1423ee8a18d25dd9cd4b656226e915a7de84e8ed6a4502b7b9de69ec7
+python research/evaluations/rtm_carry_online_current_pool_withhold_evidence_checks.py
+python research/evaluations/rtm_carry_online_current_pool_withhold_evidence_score_checks.py
+check_result online_current_pool_withhold_evidence_score 2824-evidence 53e2f39672b7f7ec5ebf0259d26b32f008fec691d68f11847bed1f8bdede3049
+python research/evaluations/rtm_carry_online_current_pool_response_write_checks.py
+check_result online_current_pool_response_write_score 2834-response-write 0ddd55ed541f040e59e74e68116e893a9f8eea02da88f1e689b3b6a2b89d1ece
+python research/evaluations/rtm_carry_online_current_pool_response_write_slopes_checks.py
+check_result online_current_pool_response_write_slopes_score 2840-slopes b58a18f0dc58ab65bc81ecf15e9ddc4a113f6bc8967ca5e87f879bd67d674a0f
+python research/evaluations/rtm_carry_online_current_pool_response_panel_checks.py
+check_result online_current_pool_response_panel_score 2853-response-panel 204fe67ee3e342e207e5478e9f67d6e3964136c38ad358a9e108cab98237e7f9
+python research/evaluations/rtm_carry_online_current_pool_response_panel_influence_checks.py
+check_result online_current_pool_response_panel_influence 2858-influence 8d19275dfe7d9b17791005f61a82f91b4bad371d18656884c379e219b91979bc
+python research/evaluations/rtm_carry_online_current_pool_response_panel_confirmed_checks.py
+check_result online_current_pool_response_panel_confirmed 2862-confirmed 8fb80effe25545abcbec89f8e52259546f1d6a4e29a7df0bf04086ee05e50001
+python research/evaluations/rtm_carry_online_current_pool_response_panel_skip_checks.py
+check_result online_current_pool_response_panel_skip_score 2868-skip dfd06fa6783412c1ceee9e05aeed691a37f1c493f7e83e8c1ff62e2843d34f90 63769047695dae55ffd131661d55c1a958500f0d24a37e8f1d7cb6b71b2b8cb1
+python research/evaluations/rtm_carry_online_current_pool_response_transfer_checks.py
+check_result online_current_pool_response_transfer_score 2878-transfer a969aacd4dab690970809235c12bd3b524926c487510e04b46e568e520bb9db1 0876bac54666a849e9b179aab0edfabe4b0b39c05206ebe7f26015758a7ca051 be3d86187f6f9a0dbaa2cbc7c45fe8f910b9acb660cbbd03b90de972d9e55143
+python research/evaluations/rtm_carry_online_current_pool_response_limits_checks.py
+check_result online_current_pool_response_limits 2902-limits cd7314204c1868698f96b2541fbd4dfd3e458a0ce2278e1e76b26a33b52e93a7
+python research/evaluations/rtm_carry_online_current_pool_response_shrink_checks.py
+check_result online_current_pool_response_shrink 2907-shrink ff5496bf01ce4fa214b543f1846657fd55a1a3776e5af45f8572cfa32129ff7e
+python research/evaluations/rtm_carry_online_current_confirmed_trial_checks.py
+python research/evaluations/rtm_carry_online_current_confirmed_attenuation_checks.py
+check_result online_current_confirmed_trial 2898-confirmed
+check_result online_current_confirmed_attenuation_score 2912-attenuation
+python research/evaluations/rtm_carry_online_current_confirmed_audit.py
+python research/evaluations/rtm_carry_online_current_pool_response_causes_checks.py
+check_result online_current_pool_response_causes 2919-causes aa8039b9617300ed4507606dc37b376c38921d506d18500e69243011c7f09699
+python research/evaluations/rtm_carry_online_current_confirmed_limits_checks.py
+check_result online_current_confirmed_limits 2924-limits e91faf4ffeb42eff6d2cc17b240b2d16f35251e287d5e336f44f1485832d12ef 4ac88bf10e41ba5858058adb15d8ddfc75ae17f0e8c6c0b5198a32495544fecc
+python research/evaluations/rtm_carry_online_current_confirmed_agreement_checks.py
+check_result online_current_confirmed_agreement 2930-agreement ff5496bf01ce4fa214b543f1846657fd55a1a3776e5af45f8572cfa32129ff7e 4ea7b4bc8ceab7684145c374d92ce5f7df78560c50b24ec80d870f48fb4176cc
+python research/evaluations/rtm_carry_online_current_pool_response_agreement_fit_checks.py
+check_result online_current_pool_response_agreement_fit 2938-agreement-fit 7391c09c4ef72a20b892323363c2ae4a776ccc997812bb5f248ee78010482283
+python research/evaluations/rtm_carry_online_current_pool_response_agreement_capacity_checks.py
+check_result online_current_pool_response_agreement_capacity 2944-capacity 78b0ebc621086cf5f974202a51af2f9255d6809a795a407a37d0a2562353a349
+python research/evaluations/rtm_carry_online_current_pool_response_reconsider_checks.py
+check_result online_current_pool_response_reconsider 2950-reconsider 78b0ebc621086cf5f974202a51af2f9255d6809a795a407a37d0a2562353a349
+python research/evaluations/rtm_carry_online_current_pool_response_reconsider_parts_checks.py
+check_result online_current_pool_response_reconsider_parts 2955-parts 2d4138dda42ea88afd1ede0f4ae03c32ceb5254398442bc0d5d7ebbf1a5cbeb0
+python research/evaluations/rtm_carry_online_current_pool_response_signed_checks.py
+check_result online_current_pool_response_signed 2962-signed 2d4138dda42ea88afd1ede0f4ae03c32ceb5254398442bc0d5d7ebbf1a5cbeb0
+python research/evaluations/rtm_carry_online_current_pool_response_dispersion_checks.py
+check_result online_current_pool_response_dispersion 2968-dispersion 281ab778637d2fc6f5d982f84ececa5e045d6c9e4fc3cecf72feea2f5fb9ab21
+python research/evaluations/rtm_carry_online_current_pool_response_paired_cost_checks.py
+check_result online_current_pool_response_paired_cost 2975-paired-cost ed5c960d0a366f2144db970bf260a033214666e8bcb691509085fe634d94dd20
+python research/evaluations/rtm_carry_online_current_pool_response_routing_bound_checks.py
+check_result online_current_pool_response_routing_bound 2980-routing-bound da31df4753ca14d19c1d3e2f6e411291beaf808adcfabe172d117c083f3904cd
+python research/evaluations/rtm_carry_online_current_pool_response_deferral_checks.py
+check_result online_current_pool_response_deferral 2986-deferral 64775d20d5b4e031d1f2fe10ff30aa1fb4752048a4b27daf4493e74affeec5b9
+python research/evaluations/rtm_carry_online_current_pool_response_partial_checks.py
+check_result online_current_pool_response_partial 2992-partial de3c26e8d576471c463de257daab0001877a142aa8d56568c61e9d1d21b57415
+python research/evaluations/rtm_carry_online_current_pool_response_neutral_checks.py
+check_result online_current_pool_response_neutral 3000-neutral 0585785efe1b2d311849728d8815c131cd9e804b713020c00d019947a939977d
+python research/evaluations/rtm_carry_online_current_pool_response_neutral_cells_checks.py
+check_result online_current_pool_response_neutral_cells 3007-neutral-cells e2fe86d89cd911ae4b9d608d76c959a310c79796915905276823cb961bb775e3
+python research/evaluations/rtm_carry_online_current_pool_response_centered_checks.py
+check_result online_current_pool_response_centered 3015-centered 0dca124cfec160fdf264cb2ebd02ff23b2d31c00e1d9ed1350af625490188817
+python research/evaluations/rtm_carry_online_current_pool_response_extra_checks.py
+check_result online_current_pool_response_extra 3022-extra 51f209f6c3661562f05ab75cb49851acd1d8ee0ef19df464ad100c310591de35
+python research/evaluations/rtm_carry_online_current_pool_response_nested_checks.py
+check_result online_current_pool_response_nested 3030-nested 3b199f36b2a33911a21b9622c9e95f306f49f5729e8e3e0e6ec946bd56f6e56d
+python research/evaluations/rtm_carry_online_current_pool_response_projection_checks.py
+check_result online_current_pool_response_projection 3037-projection e03a6419b94fab2b8259b78ed0c7d19d76d328abc6b7f655eacc69445b399d33
+python research/evaluations/rtm_carry_online_current_pool_response_return_weight_checks.py
+check_result online_current_pool_response_return_weight 3043-return-weight 65361c1816b2c72eabfa51e7b970b35091feec398b50fe07c962f8f7766611fe
+python research/evaluations/rtm_carry_online_current_pool_response_opportunity_checks.py
+check_result online_current_pool_response_opportunity 3050-opportunity 9e521492ebfe54ddef3f8ad1360917687350f8014b28061c85c8fc0990c8b7be
+python research/evaluations/rtm_carry_online_current_pool_response_early_score_checks.py
+check_result online_current_pool_response_early_score 3058-early-score 59bef405c6cf6fbd04f3cdd0a8258539dabd4243f6881bbf8864f92f0895d244 4d60210bf3d008e14b9c501feac90ba272fbdfda30278f2f556b3e6a9592c6fc 67e86780a3fd462db9778945446fffefecd74be3ad3a6b41f8bb89bdc2ef85c5 0b4b3c44535165df51ab073c1ca0e5572a93758d0b09f6329d052daff73825f8
+python research/evaluations/rtm_carry_online_current_pool_response_early_refit_checks.py
+check_result online_current_pool_response_early_refit 3066-early-refit 896f4365e0ac7b4e57b02c7bad7dc2c1f32a7c72d96416ad66d3151fd2e2f75e
+python research/evaluations/rtm_carry_online_current_increment_trial_checks.py
+check_result online_current_increment_trial 3086-increment
+python research/evaluations/rtm_carry_online_current_increment_audit.py
+python research/evaluations/rtm_carry_online_current_increment_variance_checks.py
+check_result online_current_increment_variance 3092-variance 721b4463dbe4eff8863b5b677336ea6b7d7d35f6bc71a9d30f9846c1ead320fe
+python research/evaluations/rtm_carry_online_current_increment_timing_checks.py
+check_result online_current_increment_timing 3098-timing 721b4463dbe4eff8863b5b677336ea6b7d7d35f6bc71a9d30f9846c1ead320fe
+python research/evaluations/rtm_carry_online_current_increment_delay_checks.py
+check_result online_current_increment_delay 3104-delay 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+check_result online_current_increment_bounds 3110-bounds afaaac904efac73eb34228e10b4a3906c6ec59683e15cf8d0f5489292339509b
+python research/evaluations/rtm_carry_online_current_increment_bounds_checks.py
+check_result online_current_increment_strength 3116-strength c6d521cd8676050194db69f44b2c79de054e9341880d614ec7f0e80c5d8803d7
+python research/evaluations/rtm_carry_online_current_increment_strength_checks.py
+python research/evaluations/rtm_carry_online_current_increment_table_checks.py
+check_result online_current_increment_table 3121-table 59e519e9a9cf4efabca41eeaacef8f37807fc494ffa1e8ce3eece06c78cba94d
+check_result online_current_increment_table_score 3124-table-score 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+check_result online_current_increment_robust 3129-robust 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87
+check_result online_current_increment_robust_score 3132-robust-score 8d62bc5544aab6a57f8832d4af1673de6cbb3746542f6be105d815ab428f8aee c141b3fb89bce5d665c63a2c2c926f6f8fdc892c415558d8975e9910e9cda4c0 509d2bc230d4d035603eb9f1ab3403bf75fe342c2ceef56ed1b005a377180421
+python research/evaluations/rtm_carry_online_current_increment_robust_checks.py
+python research/evaluations/rtm_carry_online_current_increment_retain_checks.py
+check_result online_current_increment_retain 3137-retain 4ce6c57de9c64165707198f2cf8a8131ce820e47fe6d0a0d90a7c8435d696a87
+check_result online_current_increment_retain_score 3140-retain-score 982597cab8b0a26ddade62369017df89a6de3f3af64d1c3995085133b18e8aea 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+check_result online_current_increment_retain_folds 3146-retain-folds 342e1f478cfba96be92c554a065528c1c677bdee135779c5867a8998f1ee9262
+python research/evaluations/rtm_carry_online_current_increment_retain_folds_checks.py
+python research/evaluations/rtm_carry_online_current_increment_signed_checks.py
+check_result online_current_increment_signed 3151-signed 6f7d71624f4f67d1bdd83d1fbf8ef70a5845a7e298dec47f7f19f0123662c4fc
+check_result online_current_increment_signed_score 3154-signed-score 0d423834e759b16873a9da7c3541e380231a3b3724e1d4295e2831deb1c7b011 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+python research/evaluations/rtm_carry_online_current_increment_agree_checks.py
+check_result online_current_increment_agree 3162-agree f54c2bf97dadd8d8b71cbcb6274a850e7c21f0b503819776e062432974aa36cf
+python research/evaluations/rtm_carry_online_current_second_panel.py
+python research/evaluations/rtm_carry_online_current_second_checks.py
+check_result online_current_second_score 3170-second-score d2d286bc14017777571b185f1b176b3c18fb60086f82c6963d479b81b6bb500d 9b435bad00dc7b295a981438436065f6dc431bd7dbf6e3e065ed270335374579
+python research/evaluations/rtm_carry_online_current_second_archive.py 2397 2465 2550 2654 2739
+check_result online_current_second_replication 3178-second-replication 62d66075edd08cdd7eba6fed753690930aab79ddd60ca21abd7b8b53b7758e87 fcb24d626ad1dd2dc3a8b9c68c36e79c6afae736498e8bf7657bf3e75f685162 10940ec64b88adf6e7f3821bfd3b7c4851dff9d842cc0a8672a747c0ec17d5ab d8d45c67acde8b21b0f0e4b8dde8463d0feba393b98b60d7318e157109db3acc b0ed716ce423680536cdb50ce5a9f7f56efef7a2bbbfa266f5cd8a9d4beacc31 6164a910a2ba1c50d36fc500e70938742f6aa992ab9cac3797df4f07eb89846b
+python research/evaluations/rtm_carry_online_current_second_replication_checks.py
+python research/evaluations/rtm_carry_online_current_second_receipt.py 2397 2465 2550 2654 2739 3086
+# Qwen 0.8B로 내부 점수까지 다시 만들 때만 다음 줄을 실행한다.
+# python research/evaluations/rtm_carry_online_current_second_rank.py "$QWEN_08"
+check_result online_current_second_transfer 3186-second-transfer 0007c352f3c08abd864dac87957343faf6df8e8cb5977b4a2a3aee86af2cbc70
+python research/evaluations/rtm_carry_online_current_second_transfer_checks.py
+python research/evaluations/rtm_carry_online_current_second_train.py
+# Qwen 0.8B로 훈련과 판독을 다시 할 때만 다음 줄을 실행한다.
+# python research/evaluations/rtm_carry_online_current_second_fit.py "$QWEN_08"
+check_result online_current_second_refit 3194-second-refit 24695dc98fd5a152d6af66207054a82f8110198a038a2dc1afc044cc009020e7
+python research/evaluations/rtm_carry_online_current_second_refit_checks.py
+check_result online_current_second_allocation 3202-second-allocation 24695dc98fd5a152d6af66207054a82f8110198a038a2dc1afc044cc009020e7
+python research/evaluations/rtm_carry_online_current_second_allocation_checks.py
+# Qwen 0.8B로 배정 학습과 판독을 다시 할 때만 다음 줄을 실행한다.
+# python research/evaluations/rtm_carry_online_current_second_compete.py "$QWEN_08"
+check_result online_current_second_competition 3210-second-competition 09b2e9e6623d525538f6524c630ed98ab07b7f1e8b8bba09062f6862fb329211
+python research/evaluations/rtm_carry_online_current_second_competition_checks.py
+python research/evaluations/rtm_carry_online_current_second_loss.py
+check_result online_current_second_exhaustive 3218-second-exhaustive 26f1b3da040a524f5513425be39a5117ec81700e3841dd8da0d2dcad7010150d
+python research/evaluations/rtm_carry_online_current_second_exhaustive_checks.py
+# Qwen 0.8B의 조건부 실행 시간을 다시 재려면 다음 줄을 실행한다.
+# python research/evaluations/rtm_carry_online_current_second_skip.py "$QWEN_08"
+check_result online_current_second_bounded 3226-second-bounded 26f1b3da040a524f5513425be39a5117ec81700e3841dd8da0d2dcad7010150d 2416a36aee0c9512b83afa1410165f8327dd22fa2abcad10eb3be6e6286b45ff
+python research/evaluations/rtm_carry_online_current_second_bounded_checks.py
+python research/evaluations/rtm_carry_online_current_second_trial_checks.py
+# 이전 시험을 모델부터 다시 재현하는 선택 명령
+# python research/evaluations/rtm_carry_online_current_second_prospective_replay.py "$QWEN_08"
+python research/evaluations/rtm_carry_online_current_second_seal.py
+python research/evaluations/rtm_carry_online_budget_transfer.py
+python research/evaluations/rtm_carry_online_budget_backbones_checks.py
+# 원본 가중치에서 세 백본을 다시 계산할 때만 아래 세 줄을 별도 출력 경로로 실행한다.
+p=research/evaluations/rtm_carry_online_budget
+lock=92ad1b7d26eb4ec4f216efcb93cb90557ed8030128b0482ce887e360705e2bfd
+# python ${p}_transfer.py "$QWEN_2B" 2B "$work/3248.npz" "$lock"
+# python ${p}_transfer.py "$OLMO_1B" olmo-1b "$work/3249.npz" "$lock"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python ${p}_mmap.py "$GEMMA_E2B" gemma-e2b "$work/3250.npz" "$lock"
+check_result online_budget_precision 3252-budget-precision
+check_result online_current_second_trial 3246-second-trial
+python research/evaluations/rtm_carry_online_current_second_trial_checks.py
+python research/evaluations/rtm_carry_online_budget_audit.py
+check_result online_budget_backbones 3254-budget-comparison
+python research/evaluations/rtm_carry_online_budget_backbones_checks.py
+check_result online_budget_reliance 3262-reliance
+check_result online_budget_history 3268-history
+python research/evaluations/rtm_carry_online_budget_replies.py "$work/3270-replies.npz"
+cmp "$work/3270-replies.npz" research/results/rtm-autoresearch-3270-replies.npz
+check_result online_budget_direction 3276-direction
+python research/evaluations/rtm_carry_online_budget_direction_checks.py
+check_result online_budget_request 3284-request
+# 저장된 가중치를 사용한다. Qwen 0.8B가 있을 때 훈련을 재현하려면 아래 두 줄도 실행한다.
+# python research/evaluations/rtm_carry_online_budget_trust.py "$QWEN_08" "$work/3293-trust.npz"
+# cmp "$work/3293-trust.npz" research/results/rtm-autoresearch-3293-trust.npz
+check_result online_budget_trust_score 3296-trust-score
+python research/evaluations/rtm_carry_online_budget_trust_checks.py
+check_result online_budget_individual 3304-individual
+# 새 시점의 판독을 직접 재현할 경우 아래 두 줄도 실행한다.
+# python research/evaluations/rtm_carry_online_budget_update.py "$QWEN_08" "$work/3309-update.npz"
+# cmp "$work/3309-update.npz" research/results/rtm-autoresearch-3309-update.npz
+check_result online_budget_refresh 3312-refresh
+python research/evaluations/rtm_carry_online_budget_refresh_checks.py
+# 다섯 순서를 다시 학습하려면 새 디렉터리를 사용한다.
+# repeats=$(mktemp -d)
+# python research/evaluations/rtm_carry_online_budget_orders.py "$QWEN_08" "$repeats"
+# for n in 3315 3316 3317 3318 3319
+# do
+#   cmp "$repeats/rtm-autoresearch-$n-order.npz" "research/results/rtm-autoresearch-$n-order.npz"
+# done
+check_result online_budget_order_score 3324-orders
+python research/evaluations/rtm_carry_online_budget_order_checks.py
+# 실제 사용 기간으로 학습한 가중치를 재현하려면 아래 두 줄도 실행한다.
+# python research/evaluations/rtm_carry_online_budget_interval.py "$QWEN_08" "$work/3333-interval.npz"
+# cmp "$work/3333-interval.npz" research/results/rtm-autoresearch-3333-interval.npz
+check_result online_budget_interval_score 3336-interval-score
+check_result online_budget_frontier 3344-frontier
+check_result online_budget_certificate 3352-certificate
+python research/evaluations/rtm_carry_online_budget_certificate_checks.py
+check_result online_budget_return 3360-return
+# 원인 추정치 검증의 다섯 학습을 재현할 경우 새 디렉터리를 쓴다.
+# folder=$(mktemp -d)
+# python research/evaluations/rtm_carry_online_budget_cause.py "$QWEN_08" "$folder"
+# for f in "$folder"/*.npz
+# do
+#   cmp "$f" "research/results/$(basename "$f")"
+# done
+check_result online_budget_cause_score 3372-cause-score
+python research/evaluations/rtm_carry_online_budget_cause_checks.py
+check_result online_budget_ensemble 3380-ensemble
+# 같은 평가 입력으로 다섯 순서의 훈련을 재현할 수 있다.
+# folder=$(mktemp -d)
+# python research/evaluations/rtm_carry_online_budget_downside.py "$QWEN_08" "$folder"
+# for f in "$folder"/*.npz
+# do
+#   cmp "$f" "research/results/$(basename "$f")"
+# done
+check_result online_budget_downside_score 3392-downside-score
+python research/evaluations/rtm_carry_online_budget_downside_checks.py
+check_result online_budget_rate 3392-rates
+check_result online_budget_joint 3400-joint
+check_result online_budget_veto 3408-veto
+# R3411~3415를 다시 훈련할 때는 새 폴더를 지정한다.
+# folder=$(mktemp -d)
+# python research/evaluations/rtm_carry_online_budget_netloss.py "$QWEN_08" "$folder"
+# for f in "$folder"/*.npz
+# do
+#   cmp "$f" "research/results/$(basename "$f")"
+# done
+check_result online_budget_netloss_score 3420-netloss-score
+python research/evaluations/rtm_carry_online_budget_netloss_checks.py
+check_result online_budget_increment 3428-increment
+python research/evaluations/rtm_carry_online_budget_increment_checks.py
+check_result online_budget_exchange 3436-exchange
+python research/evaluations/rtm_carry_online_budget_exchange_checks.py
+python research/evaluations/rtm_carry_online_budget_replay.py
+python research/evaluations/rtm_carry_online_budget_seal.py
+check_result online_budget_trial 3456-trust-trial
+python research/evaluations/rtm_carry_online_budget_trial_checks.py
+check_result online_budget_matched 3464-matched
+# 같은 시점과 입력 수로 원인 확률 세 항목만 바꾸는 실험
+# python research/evaluations/rtm_carry_online_budget_centroid.py "$QWEN_08"
+check_result online_budget_centroid_score 3472-centroid-score
+check_result online_budget_split 3480-reliance-split
+check_result online_budget_deletion 3488-deletion
+check_result online_budget_impact 3496-impact
+check_result online_budget_attenuation 3504-attenuation
+check_result online_budget_alignment 3512-alignment
+python research/evaluations/rtm_carry_online_budget_rewrite_checks.py
+check_result online_budget_rewrite_score 3524-rewrite-score
+python research/evaluations/rtm_carry_online_budget_factor_checks.py
+check_result online_budget_factor_score 3552-factor-score
+check_result online_budget_selective 3560-selective
+check_result online_budget_conflict 3568-conflict
+python research/evaluations/rtm_carry_online_budget_conflict_checks.py
+check_result online_budget_partition 3576-partition
+check_result online_budget_calibration 3582-calibration
+check_result online_budget_calibration_score 3588-calibration-score
+check_result online_budget_component_score 3608-component-score
+python research/evaluations/rtm_carry_online_budget_replication_predict.py
+python research/evaluations/rtm_carry_online_budget_deviation_score.py --check
+check_result online_budget_deviation_score 3700-deviation-score
+python research/evaluations/rtm_carry_online_budget_deviation_scale.py --check
+check_result online_budget_deviation_scale 3712-deviation-scale
+python research/evaluations/rtm_carry_online_budget_port_score.py --check
+check_result online_budget_port_score 3540-port-score
+python research/evaluations/rtm_carry_online_budget_accumulated_score.py --check
+check_result online_budget_accumulated_score 3732-accumulated-score
+python research/evaluations/rtm_carry_online_budget_reachability.py --check
+check_result online_budget_reachability 3744-reachability
+check_result online_budget_persistence 3756-persistence
+python research/evaluations/rtm_carry_online_budget_replication_seal.py
+check_result online_budget_replication_trial 3664-replication
+python research/evaluations/rtm_carry_online_budget_replication_checks.py --actual
+check_result online_budget_replication_hold 3672-replication-hold
+check_result online_budget_replication_attribution 3680-replication-attribution
+check_result online_budget_attribution_null 3680-attribution-null
+python research/evaluations/rtm_carry_online_budget_two_rates_score.py --check
+check_result online_budget_two_rates_score 3776-two-rates-score
+check_result online_budget_recovery_bound 3788-recovery-bound
+python research/evaluations/rtm_carry_online_budget_fallback_score.py --check
+check_result online_budget_fallback_score 3808-fallback-score
+python research/evaluations/rtm_carry_online_budget_shared_fallback.py --check
+check_result online_budget_shared_fallback 3820-shared-fallback
+check_result online_budget_fallback_orders 3828-fallback-orders
+check_result online_budget_direction_fit 3836-direction-fit
+check_result online_budget_protected_fit 3868-protected-fit
+python research/evaluations/rtm_carry_online_budget_direction_reader_score.py --check
+check_result online_budget_direction_reader_score 3856-direction-reader-score
+check_result online_budget_trial_minimum 3880-trial-minimum
+check_result online_budget_cross_fit 3881-cross-fit
+python research/evaluations/rtm_carry_online_budget_correction_score.py --check
+check_result online_budget_correction_score 3904-correction-score
+python research/evaluations/rtm_carry_online_budget_common_blend.py --check
+check_result online_budget_common_blend 3912-common-blend
+check_result online_budget_history_swap 3924-history-swap
+python research/evaluations/rtm_carry_online_budget_centered_correction_score.py --check
+check_result online_budget_centered_correction_score 3944-centered-score
+python research/evaluations/rtm_carry_online_budget_centered_export.py "$work/3945-centered-input.npz"
+cmp "$work/3945-centered-input.npz" research/results/rtm-autoresearch-3945-centered-input.npz
+python research/evaluations/rtm_carry_online_budget_crossed_writes.py --check
+python research/evaluations/rtm_carry_online_budget_crossed_writes_score.py --check
+check_result online_budget_crossed_writes_score 3972-crossed-writes
+check_result online_budget_nonlinear_swap 3984-nonlinear-swap
+python research/evaluations/rtm_carry_online_budget_both_writes.py --check
+python research/evaluations/rtm_carry_online_budget_both_writes_score.py --check
+check_result online_budget_both_writes_score 4004-both-writes
+python research/evaluations/rtm_carry_online_budget_confirm_sign.py --check
+check_result online_budget_confirm_sign 4020-confirm-sign
+check_result online_budget_sign_bound 4032-sign-bound
+python research/evaluations/rtm_carry_online_budget_centered_port_score.py --check
+check_result online_budget_centered_port_score 3960-centered-port
+python research/evaluations/rtm_carry_online_budget_contrast_audit.py 3960
+python research/evaluations/rtm_carry_online_budget_learn_sign.py --check
+python research/evaluations/rtm_carry_online_budget_learn_sign_score.py --check
+check_result online_budget_learn_sign_score 4052-learn-sign
+python research/evaluations/rtm_carry_online_budget_contrast_audit.py 4052
+check_result online_budget_opportunity 4064-opportunity
+check_result online_budget_frozen_budget_audit 4119-budget-audit
+check_result online_budget_deferred_read 4144-deferred-read
+python research/evaluations/rtm_carry_online_budget_exposure.py --check
+python research/evaluations/rtm_carry_online_budget_exposure_score.py --check
+check_result online_budget_exposure_score 4164-exposure-score
+python -c 'import rtm_carry_online_budget_contrast_audit as audit; assert max(audit.audit("4164-exposure-score",72)) < 2e-15'
+check_result online_budget_reward_factor_score 4184-factor-10 10
+check_result online_budget_reward_factor_score 4192-factor-01 01
+check_result online_budget_reward_factor_joint 4200-reward-factor
+python research/evaluations/rtm_carry_online_budget_untied.py --check
+check_result online_budget_untied_score 4224-untied
+check_result online_budget_frozen_trial 4124-frozen-trial
+check_result online_budget_clock_score 4136-clock-score
+python research/evaluations/rtm_carry_online_budget_pulse.py --check
+python research/evaluations/rtm_carry_online_budget_pulse_score.py --check
+check_result online_budget_pulse_score 4244-pulse
+python research/evaluations/rtm_carry_online_budget_retreat.py --check
+check_result online_budget_retreat_score 4264-retreat
+python research/evaluations/rtm_carry_online_budget_reversal_trace.py --check
+check_result online_budget_reversal_trace 4276-reversal-trace
+check_result online_budget_trace_control 4308-trace-control
+python research/evaluations/rtm_carry_online_budget_trace_mixture.py --check
+python research/evaluations/rtm_carry_online_budget_trace_mixture_score.py --check
+check_result online_budget_trace_mixture_score 4296-trace-mixture
+python research/evaluations/rtm_carry_online_budget_trace_release.py --check
+python research/evaluations/rtm_carry_online_budget_trace_release_score.py --check
+check_result online_budget_trace_release_score 4328-trace-release
+python research/evaluations/rtm_carry_online_budget_posterior_certificate.py --check
+check_result online_budget_posterior_certificate 4364-posterior-certificate
+python research/evaluations/rtm_carry_online_budget_posterior_pair.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_pair_score.py --check
+check_result online_budget_posterior_pair_score 4352-posterior-pair
+python research/evaluations/rtm_carry_online_budget_posterior_selective.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_selective_score.py --check
+check_result online_budget_posterior_selective_score 4388-posterior-selective
+python research/evaluations/rtm_carry_online_budget_posterior_exchange.py --check
+check_result online_budget_posterior_exchange 4400-posterior-exchange
+python research/evaluations/rtm_carry_online_budget_posterior_projected.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_projected_score.py --check
+check_result online_budget_posterior_projected_score 4424-posterior-projected
+python research/evaluations/rtm_carry_online_budget_posterior_permutation.py --check
+check_result online_budget_posterior_permutation 4436-posterior-permutation
+python research/evaluations/rtm_carry_online_budget_posterior_route.py --check
+check_result online_budget_posterior_route 4452-posterior-route
+python research/evaluations/rtm_carry_online_budget_posterior_routed.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_routed_score.py --check
+check_result online_budget_posterior_routed_score 4476-posterior-routed
+check_result online_budget_short_falsify 4531-short-falsify
+check_result online_budget_short_ceiling 4565-ceiling-fixture --check
+python research/evaluations/rtm_carry_online_budget_posterior_innovation.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_innovation_score.py --check
+check_result online_budget_posterior_innovation_score 4564-posterior-innovation
+check_result online_budget_initial_limits 4577-initial-limits
+check_result online_budget_initial_limit_score 4592-initial-limit-score
+python research/evaluations/rtm_carry_online_budget_initial_release.py --check
+python research/evaluations/rtm_carry_online_budget_initial_release_score.py --check
+check_result online_budget_initial_release_score 4616-initial-release
+python research/evaluations/rtm_carry_online_budget_short_joint.py --check
+check_result online_budget_short_joint 4629-short-joint
+python research/evaluations/rtm_carry_online_budget_short_score.py
+check_result online_budget_short_trial 4540-short-trial
+check_result online_budget_short_ceiling 4576-short-ceiling
+python research/evaluations/rtm_carry_online_budget_short_limits.py check
+check_result online_budget_short_limits 4628-short-limits report
+python research/evaluations/rtm_carry_online_budget_short_rematch.py --check
+check_result online_budget_short_rematch 4684-short-rematch
+python research/evaluations/rtm_carry_online_budget_verified_write.py check
+python research/evaluations/rtm_carry_online_budget_verified_score.py --check
+check_result online_budget_verified_score 4664-verified-score
+python research/evaluations/rtm_carry_online_budget_verified_blend.py --check
+check_result online_budget_verified_blend 4676-verified-blend
+check_result online_budget_short_cases 4685-short-cases
+python research/evaluations/rtm_carry_online_budget_verified_return.py --check
+check_result online_budget_verified_return 4700-verified-return
+python research/evaluations/rtm_carry_online_budget_arrival_hold.py --check
+check_result online_budget_arrival_hold 4720-arrival-hold
+check_result online_budget_recovery_gate_bound 4753-recovery-bound
+check_result online_budget_override_range 4754-override-range
+check_result online_budget_signed_withdrawal 4768-signed-withdrawal
+python research/evaluations/rtm_carry_online_budget_recovery_fit.py check
+python research/evaluations/rtm_carry_online_budget_recovery_score.py --check
+check_result online_budget_recovery_score 4752-recovery-score
+check_result online_budget_disagreement 4784-disagreement
+check_result online_budget_monotone_bound 4785-monotone-bound
+check_result online_budget_reply_value_score 4816-reply-value
+check_result online_budget_reply_odds 4832-reply-odds
+python research/evaluations/rtm_carry_online_budget_evidence_fit.py check
+python research/evaluations/rtm_carry_online_budget_evidence_score.py --check
+check_result online_budget_evidence_score 4812-evidence-score
+python research/evaluations/rtm_carry_online_budget_short_value.py 0 1 2 3 --folder "$work"
+for i in 4833 4834 4835 4836
+do
+  cmp "$work/rtm-autoresearch-$i-short-value.npz" "research/results/rtm-autoresearch-$i-short-value.npz"
+done
+check_result online_budget_short_odds 4852-short-odds
+check_result online_budget_odds_replay 4908-clock-replay
+check_result online_budget_corroboration 4936-corroboration
+check_result online_budget_odds_clock_audit 4937-clock-audit
+check_result online_budget_trust_envelope 4938-trust-envelope
+check_result online_budget_rollback_window 4939-rollback-window
+check_result online_budget_correction_archive 4940-archive-comparisons
+check_result online_budget_correction_stack 4960-mixture-score
+check_result online_budget_guard_directions 4961-guard-directions
+check_result online_budget_fault_gate 4962-fault-gate
+check_result online_budget_guard_repeats 4963-guard-repeats
+check_result online_budget_duration_checks 4968-duration-checks
+check_result online_budget_duration_score 4968-duration-score
+check_result online_budget_duration_repeats 4968-duration-repeats
+check_result online_budget_clock_head_score 4973-clock-score
+check_result online_budget_odds_trial 4920-odds-trial
+check_result online_budget_correction_only 4955-correction-trial
+check_result online_budget_joint_results 4955-joint-check
+check_result online_budget_absolute_brier 4955-absolute-brier
+check_result online_budget_clock_split 4978-split-score
+check_result online_budget_split_bound 4979-split-bound
+check_result online_budget_split_game 4980-split-game
+check_result online_budget_coordinate_game 4985-coordinate-game
+check_result online_budget_coordinate_checks 4985-coordinate-checks
+check_result online_budget_ordinary_checks 4853-ordinary-checks
+check_result online_budget_later_game 4990-later-game
+check_result online_budget_later_components 4991-later-components
+check_result online_budget_transfer_duration 4995-transfer-duration-checks
+check_result online_budget_transfer_game 5000-transfer-game
+check_result online_budget_fixed_head 5001-fixed-head
+check_result online_budget_anchor_read 5002-anchor-fit --fit
+check_result online_budget_anchor_read 5002-anchor-score
+check_result online_budget_constant_imitation 5003-imitation-fit --fit
+check_result online_budget_constant_imitation 5003-imitation-score
+check_result online_budget_joint_bound 5004-joint-bound
+check_result online_budget_shared_conflict 5005-shared-conflict
+check_result online_budget_agreement_game 5014-sign-bound
+check_result online_budget_agreement_transfer 5015-agreement-transfer
+check_result online_budget_paired_guards 5017-paired-guards
+check_result online_budget_paired_replay 5018-paired-replay
+check_result online_budget_fixed_ceiling 5019-fixed-ceiling
+check_result online_budget_finite_step 5016-finite-step
+check_result online_budget_causal_ceiling 5028-causal-ceiling
+check_result online_budget_magnitude_ceiling 5037-magnitude-ceiling
+check_result online_budget_branch_step 5038-branch-step
+check_result online_budget_branch_replay 5039-branch-replay
+check_result online_budget_gate_moments 5048-gate-audit
+check_result online_budget_gate_fit 5049-gate-fit
+check_result online_budget_gate_replay 5050-gate-replay
+check_result online_budget_gate_worst 5052-gate-worst
+check_result online_budget_gate_phase 5053-gate-phase
+check_result online_budget_gate_switch 5054-gate-switch
+check_result online_budget_gate_wait 5055-gate-wait
+check_result online_budget_gate_conditional 5056-gate-conditional
+check_result online_budget_gate_envelope 5125-gate-envelope
+check_result online_budget_gate_local 5126-gate-local
+check_result online_budget_gate_mix 5127-gate-mix
+check_result online_budget_gate_oracle 5128-gate-oracle
+check_result online_budget_gate_hold 5129-gate-hold
+check_result online_budget_gate_replace_score 5134-gate-replacement
+check_result online_budget_wait_trial 5124-wait-trial
+check_result online_budget_gate_absolute 5136-gate-absolute
+check_result online_budget_gate_strength 5135-gate-strength
+check_result online_budget_gate_damping 5137-gate-damping
+check_result online_budget_gate_conditionalgrid 5138-gate-conditionalgrid
+check_result online_budget_gate_continuous 5139-gate-continuous
+check_result online_budget_gate_archive 5144-gate-archive
+check_result online_budget_gate_basis 5145-gate-basis
+check_result online_budget_gate_phasefit 5146-gate-phasefit
+check_result online_budget_gate_alignment 5147-gate-alignment
+check_result online_budget_gate_combined 5148-gate-combined
+check_result online_budget_gate_pairedfit 5149-gate-pairedfit
+check_result online_budget_gate_capacity 5150-gate-capacity
+check_result online_budget_gate_witness 5151-gate-witness
+check_result online_budget_gate_agreement 5152-gate-agreement
+check_result online_budget_gate_extended 5153-gate-extended
+check_result online_budget_gate_jointsign 5154-gate-jointsign
+check_result online_budget_gate_ternary 5155-gate-ternary
+check_result online_budget_gate_ternaryfit 5156-gate-ternaryfit
+check_result online_budget_gate_pooled 5157-gate-pooled
+check_result online_budget_gate_rotate 5158-gate-rotate
+check_result online_budget_gate_confidence 5159-gate-confidence
+check_result online_budget_gate_timing 5160-gate-timing
+check_result online_budget_gate_coupled 5161-gate-coupled
+check_result online_budget_gate_elapsed 5162-gate-elapsed --folder "$work/elapsed5162"
+check_result online_budget_gate_clockfit 5163-gate-clockfit --folder "$work/elapsed5162"
+check_result online_budget_gate_clockswap 5164-gate-clockswap --folder "$work/elapsed5162"
+check_result online_budget_gate_notime 5165-gate-notime --folder "$work/elapsed5162"
+check_result online_budget_gate_clockbound 5166-gate-clockbound --folder "$work/elapsed5162"
+check_result online_budget_gate_margins 5167-gate-margins --folder "$work/elapsed5162"
+check_result online_budget_gate_transferfit 5168-gate-transferfit --folder "$work/elapsed5162"
+check_result online_budget_gate_support 5169-gate-support --folder "$work/elapsed5162"
+check_result online_budget_gate_crossfit 5170-gate-crossfit --folder "$work/elapsed5162"
+check_result online_budget_gate_crosscheck 5170-gate-crosscheck --folder "$work/elapsed5162"
+check_result online_budget_gate_fraction 5171-gate-fraction --folder "$work/elapsed5162"
+check_result online_budget_gate_override 5172-gate-override --folder "$work/elapsed5162"
+check_result online_budget_gate_splitselect 5173-gate-splitselect --folder "$work/elapsed5162"
+check_result online_budget_gate_repeatgap 5174-gate-repeatgap --folder "$work/elapsed5162"
+check_result online_budget_gate_intersection 5175-gate-intersection --folder "$work/elapsed5162"
+check_result online_budget_gate_poolphase 5176-gate-poolphase --folder "$work/elapsed5162"
+check_result online_budget_gate_reinforcement 5177-gate-reinforcement --folder "$work/elapsed5162"
+check_result online_budget_gate_timingbound 5178-gate-timingbound
+check_result online_budget_gate_linkswap 5179-gate-linkswap --folder "$work/elapsed5162"
+check_result online_budget_gate_twostage 5180-gate-twostage --folder "$work/elapsed5162"
+check_result online_budget_gate_protected 5181-gate-protected --folder "$work/elapsed5162"
+check_result online_budget_gate_guardpool 5182-gate-guardpool --folder "$work/elapsed5162"
+# R5183 requires clarabel==0.11.1 in addition to SciPy.
+check_result online_budget_gate_coneverify 5183-gate-coneverify --folder "$work/elapsed5162"
+check_result online_budget_gate_conetransfer 5184-gate-conetransfer --folder "$work/elapsed5162"
+check_result online_budget_gate_phaseablation 5185-gate-phaseablation --folder "$work/elapsed5162"
+check_result online_budget_gate_maskfit 5186-gate-maskfit --folder "$work/elapsed5162"
+check_result online_budget_gate_rescore 5187-gate-rescore --folder "$work/elapsed5162"
+check_result online_budget_gate_fallback 5188-gate-fallback --folder "$work/elapsed5162"
+check_result online_budget_gate_raybound 5189-gate-raybound
+check_result online_budget_gate_phasebound 5190-gate-phasebound --folder "$work/elapsed5162"
+check_result online_budget_gate_cellfit 5191-gate-cellfit --folder "$work/elapsed5162"
+check_result online_budget_gate_cellswap 5192-gate-cellswap --folder "$work/elapsed5162"
+check_result online_budget_gate_pairidentity 5193-gate-pairidentity --folder "$work/elapsed5162"
+check_result online_budget_gate_cellaverage 5194-gate-cellaverage --folder "$work/elapsed5162"
+check_result online_budget_gate_cellslope 5195-gate-cellslope --folder "$work/elapsed5162"
+check_result online_budget_gate_cellvariance 5196-gate-cellvariance --folder "$work/elapsed5162"
+check_result online_budget_variance_precheck 5255-variance-precheck
+check_result online_budget_variance_increment 5265-variance-precheck --archive
+check_result online_budget_binding_context 5269-binding-context
+check_result online_budget_binding_paired 5271-binding-paired
+check_result online_budget_binding_veto 5272-binding-veto
+check_result online_budget_binding_context 5270-binding-context --internal
+check_result online_budget_cause_repair_score 5267-cause-repair-score
+check_result online_budget_cause_residual 5268-cause-residual
+check_result online_budget_binding_outcome 5273-binding-outcome
+check_result online_budget_binding_bound 5274-binding-bound
+check_result online_budget_variance_trial 5264-variance-trial
+check_result online_budget_binding_margin 5279-binding-margin
+check_result online_budget_variance_increment 5265-variance-increment
+check_result online_budget_proposal_rate 5281-proposal-rate
+check_result online_budget_paired_trust 5280-paired-trust
+check_result online_budget_binding_transfer_score 5278-binding-transfer
+check_result online_budget_paired_anchor 5282-paired-anchor
+check_result online_budget_paired_bilinear 5286-paired-bilinear
+check_result online_budget_paired_blocks 5287-paired-blocks
+check_result online_budget_delayed_posterior 5288-delayed-posterior
+check_result online_budget_proposal_bound 5289-proposal-bound
+check_result online_budget_routed_transfer_score 5285-routed-transfer
+check_result online_budget_calibrated_safety 5291-calibrated-safety
+check_result online_budget_backbone_anchor 5290-backbone-anchor
+check_result online_budget_direct_anchor 5292-direct-anchor
+check_result online_budget_constant_blend 5293-constant-blend
+check_result online_budget_agreement_blend 5294-agreement-transfer
+check_result online_budget_agreement_bound 5295-agreement-bound
+check_result online_budget_margin_frontier 5296-margin-frontier
+check_result online_budget_repair_consensus 5297-repair-consensus
+check_result online_budget_repair_attribution 5298-repair-attribution
+check_result online_budget_repair_crossed 5299-repair-crossed
+check_result online_budget_repair_signal 5300-repair-signal
+check_result online_budget_repair_equal_mass 5301-repair-equal-mass
+check_result online_budget_repair_midrank 5302-repair-midrank
+check_result online_budget_midrank_blocks 5303-midrank-blocks
+check_result online_budget_repair_outcomes 5304-repair-outcomes
+check_result online_budget_repair_routed_outcomes 5305-repair-routed-outcomes
+check_result online_budget_repair_common 5306-repair-common
+check_result online_budget_repair_consistent 5307-repair-consistent
+check_result online_budget_order_trust 5308-order-trust
+check_result online_budget_order_bound 5309-order-bound
+check_result online_budget_observation_order 5310-observation-order
+check_result online_budget_raw_observation 5311-raw-observation
+check_result online_budget_order_penalty 5312-order-penalty
+check_result online_budget_order_ties 5312-order-ties
+check_result online_budget_order_crossed 5313-order-crossed
+check_result online_budget_change_trust 5314-change-trust
+check_result online_budget_change_factor 5315-change-factor
+check_result online_budget_change_limit 5316-change-limit
+check_result online_budget_strength_score 5318-strength-score
+check_result online_budget_observable_limit 5322-observable-limit
+check_result online_budget_observable_pairs 5324-observable-pairs
+check_result online_budget_split_trust 5323-split-trust
+check_result online_budget_group_trust 5325-group-trust
+check_result online_budget_matched_limit 5326-matched-limit
+check_result online_budget_group_shift 5327-group-shift
+check_result online_budget_strength_transfer_score 5321-strength-transfer-score
+check_result online_budget_early_trust 5328-early-trust
+check_result online_budget_centered_scale 5329-centered-scale
+check_result online_budget_scale_limit 5330-scale-limit
+check_result online_budget_two_gain 5331-two-gain
+python research/evaluations/rtm_carry_online_budget_duration_evidence.py 5332 5333 5334 5335 5336 5337 5338 5339 --folder "$work"
+for n in 5332 5333 5334 5335 5336 5337 5338 5339
+do
+  file=rtm-autoresearch-$n-duration-evidence.npz
+  cmp "$work/$file" "research/results/$file"
+done
+check_result online_budget_duration_reweight 5340-duration-reweight
+check_result online_budget_duration_internal 5341-duration-internal
+check_result online_budget_duration_interval 5342-duration-interval
+check_result online_budget_duration_value 5343-duration-value
+check_result online_budget_duration_trigger 5344-duration-trigger
+check_result online_budget_timing_limit 5345-timing-limit
+check_result online_budget_timing_mixture 5346-timing-mixture
+check_result online_budget_factored_fit 5347-factored-fit
+check_result online_budget_factored_score 5348-factored-score
+check_result online_budget_duration_stream 5349-duration-stream
+check_result online_budget_duration_hedge 5350-duration-hedge
+check_result online_budget_stream_outcomes 5351-stream-outcomes
+check_result online_budget_stream_gate 5352-stream-gate
+check_result online_budget_stream_exchange 5353-stream-exchange
+python research/evaluations/rtm_carry_online_budget_stream_request.py 5354 5355 5356 5357 --folder "$work"
+for run in 5354 5355 5356 5357; do
+  cmp "$work/rtm-autoresearch-$run-stream-request.npz" "research/results/rtm-autoresearch-$run-stream-request.npz"
+done
+check_result online_budget_stream_allocation 5358-stream-allocation
+python research/evaluations/rtm_carry_online_budget_stream_information.py --folder "$work"
+cmp "$work/rtm-autoresearch-5359-stream-information.npz" research/results/rtm-autoresearch-5359-stream-information.npz
+check_result online_budget_stream_information_score 5360-stream-information-score
+# R5361 stopped before scoring. The corrected check is documented in the follow-up.
+check_result online_budget_stream_suffix 5362-stream-suffix
+check_result online_budget_stream_bound 5363-stream-bound
+check_result online_budget_stream_switch 5364-stream-switch
+check_result online_budget_stream_timing 5365-stream-timing
+check_result online_budget_stream_frontier 5366-stream-frontier
+check_result online_budget_stream_blend 5367-stream-blend
+check_result online_budget_stream_envelope 5368-stream-envelope
+python research/evaluations/rtm_carry_online_budget_stream_training.py 5369 5370 5371 5372 --folder "$work"
+for run in 5369 5370 5371 5372; do
+  cmp "$work/rtm-autoresearch-$run-stream-training.npz" "research/results/rtm-autoresearch-$run-stream-training.npz"
+done
+check_result online_budget_stream_refit 5373-stream-refit
+check_result online_budget_stream_matched 5374-stream-matched
+check_result online_budget_stream_contribution 5375-stream-contribution
+check_result online_budget_stream_shrinkage 5376-stream-shrinkage
+check_result online_budget_stream_pooled 5377-stream-pooled
+check_result online_budget_stream_ceiling 5378-stream-ceiling
+check_result online_budget_stream_shared 5379-stream-shared
+check_result online_budget_stream_archive 5380-stream-archive
+check_result online_budget_stream_regularized 5381-stream-regularized
+check_result online_budget_stream_transfer 5382-stream-transfer
+check_result retained_score 1641-retained
+python research/evaluations/rtm_carry_crossed.py
+check_result crossed_score 1643-crossed
+python research/evaluations/rtm_carry_reversals.py
+check_result reversals_score 1645-reversals 416fc9280c3426d11fd5650c0a3e3b1fc2f139ad1a27db9681bcfb84cdbb4909
+python research/evaluations/rtm_carry_diagnostic.py
+check_result diagnostic_score 1647-diagnostic 05c4518d19efaa9ca636ebf145aca456521da5148819e0f6aff774d0e76c68b1
+```

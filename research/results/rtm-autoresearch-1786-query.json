@@ -1,0 +1,44 @@
+{
+  "cacheAndDerivativeErrors": [
+    1.4210854715202004e-14,
+    8.37223272437057e-09,
+    8.94096325481427e-09
+  ],
+  "formula": {
+    "plain": {
+      "maxAtZero": 4.052715746872705,
+      "maxFormulaError": 4.884981308350689e-15,
+      "maxLogOddsChange": 1.7763568394002505e-15,
+      "maxProbabilityError": 1.6653345369377348e-16
+    },
+    "product": {
+      "maxAtZero": 0.0,
+      "maxFormulaError": 3.1086244689504383e-15,
+      "maxLogOddsChange": 4.873318759720118,
+      "maxProbabilityError": 1.6653345369377348e-16
+    }
+  },
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "newTargets": 0,
+  "ordinary": [
+    6,
+    248320
+  ],
+  "positions": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31
+  ],
+  "prompt": "Given the latest experience, the preceding experience, the third experience, the fourth experience, the fifth experience, the sixth experience, the seventh experience and a current relation, classify the tool state as stable, changed, faulty or restored. State:",
+  "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+  "run": 1786,
+  "scale": [
+    0.021690985271309783,
+    0.013175737121293035
+  ]
+}

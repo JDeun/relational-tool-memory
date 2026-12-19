@@ -1,0 +1,97 @@
+{
+  "draws": 20000,
+  "files": {
+    "research/evaluations/rtm_carry_online_budget_initial_limits.py": "80b88923a41eb2f477c1f83cfabed1c24afad4992ea4bac610c712d0445d6b2c",
+    "research/evaluations/rtm_carry_online_budget_posterior_route.py": "387cec071f8950b6d611db2582b367f67bd654a4128bcd16c2981aebe50f157f",
+    "research/evaluations/rtm_carry_online_budget_short_limits.py": "c58073db29b06b2fbdbe3944658e2de0bb06c92ba0af7f48b8a4175c63fb5fe7",
+    "research/results/rtm-autoresearch-4531-short-commitment.json": "7dde33707fcdbf7a1007e8d640fbab9fcf1e4c8f003064b5b8ed2103d99d39ed",
+    "research/results/rtm-autoresearch-4577-initial-limits.json": "01aefc1410b54bce34ebc9fc6bd93b587a72c6a9b7796db2b4965313453452b8"
+  },
+  "methods": [
+    "internal",
+    "direct",
+    "off",
+    "cappedInternal",
+    "cappedDirect",
+    "cappedOff"
+  ],
+  "order": "panel, schedule, training order, method, history, delivery path, request",
+  "panels": [
+    {
+      "hashes": [
+        "d414fe2c8ff1d63a5b750e8db45b5af5ad9955fef6ad23ff5fb82c0f1ab24ad7",
+        "d16d16fdf7186e181b593601ece0c7d53447ebcb9bc7ca00e16031367a461cab",
+        "2f855e5fac0691ce72b4b6225160b0b438012107f1251bea83c7e6e39e5cbf89",
+        "06d15595121e7f6e6a9604c3c97b31c55dfa4bb5473ddcaccf93ac2a032997f6",
+        "c3b41604e28ee57d76f2e8955fe785d28fc3b61896fd1122a08bf0dd90126272",
+        "96b384b7e8d01759e27ea4175545247f31a35fbc6660f393aaced3c4ed6843b0",
+        "e34d2111f92248698db67f4a6f5f623b079c618f64616c13c194b15cfbeb789f",
+        "f6dff6f849a1b80bac4884063329b23382d6b2a08d8270276bae56cbc373172d",
+        "c4431b57ca4ea39628c97d3d847a0acddbda6fe91cb86b1c652572a77365cf03",
+        "9da1f4d9a46990846f31a72656007cf559d1fdf30b8c5e0120d13ec85235ab8f"
+      ],
+      "prefixMax": 9.445222381998519e-14
+    },
+    {
+      "hashes": [
+        "3feeda339512d1ab3c203dc9fc3e9a92006cbab593e71b4cdd31d5fed9a6b88e",
+        "e6494404b2646ba7b98c6786f01adc8dab9bbd7fc1d516f342523510a9694d8e",
+        "f5f991f5604698b52ff15c81f4b31aa4a1709e31ba5661f0f03428a865442156",
+        "c922905e90919ab379189850b60f496003533c4ddfac5d9fe8027eb53711eab4",
+        "e6b88a297a5381fcec75fd84f5fc6f05473fa5808d95c65ec32bedf3a8d21039",
+        "6eac76ae60c084a3ef6c6ffa61648cbdf61c3121ff49ad32bb9ee9e91ff28f4b",
+        "8ee993b4032bb3742b3aa97b9450815e3ec7fc0dbdb803559294f4c098724bca",
+        "7411662bea2503b0f01bf46990f40afd74357e78984ae41382bb248ccc48f986",
+        "644e225751618a80aa2a60751e4c89c342223e15deb302560dd4cd6c94e5bb66",
+        "7b20f67b76d89c5930c36f5bb98c32d5991b660cdadfa4982e92962ea5346c8d"
+      ],
+      "prefixMax": 3.697042672001771e-14
+    },
+    {
+      "hashes": [
+        "801cadfb402f8ab5a5c286a88b12d14774bca809224032668cd859d821444560",
+        "28908b086b13add0f671d96ff264477631ad3bd1e0ec53082483d9e75a0b35f2",
+        "961528fed48cc4197e9bf7e4fc1981bd9c4065cdb2bb1f5c0a4e81f5cec121f6",
+        "3f6cc1a5f72aaf2af58535e10abd1605fe3394860036d2de56a530bde6182855",
+        "f19d5e76b2ac50130ff06c48fcede23a471e01a9ef67e2b35b749c7b5aa9bc6c",
+        "aace6f2f78a5c26e59fffb7ef36a2a447362308c5c0cbdc3cf9235ad4daaefb0",
+        "c6a7e1437507b5d201040792d576b94d7072ebebd1ecd0e953fb35df1a9dd231",
+        "ba4622b1e22e846faa46a16299c8d5c7b41c01615fefa690b7d2496e6e431039",
+        "3c803dc708f64e98f0f982e1cdbd9544653b40b656aea38bb1a16413ce60b413",
+        "7410c9eea40e143f13a7bacf7d538935f3a0e6a4354e6bcfbf7f864ed5d612d0"
+      ],
+      "prefixMax": 1.887379141862766e-14
+    },
+    {
+      "hashes": [
+        "530e28f70967a3706a10bf7cbb4c97f11fd11fd94f0d52361010eb399138d96b",
+        "501f8cbae08a395b8270b7cb9b3a239d737ae14cfdf449a03fe01f5e69639e8d",
+        "9368cc1cd027b44feff1b36c8c03eb73779f744a12b5a823f93dc317ca9f624a",
+        "85596220e7a6accd470608c03d423ad47c22d752d7aeb977e99d91eb7506bb56",
+        "0c2b9589e256211ff2f340d97a8aab45145c25c488959a6e4a009847dbcf04dd",
+        "7a9df377155dd875e6922d8a934ab64fd324d5b3e73ff6ef8bbf7b5d60a8eafc",
+        "79491afc50fc4bba0da196c63fb45380f6ffe4e4f2308d73e42ab8e1214fb55f",
+        "f40d5faabadd7ce13d7d583b7cc2e216cd38262b07ee0989f75c75c89bbd87a8",
+        "b1773332974360c50ed67c590e427b301972d2189571ee715a73ad1e9e7d6b9f",
+        "93102380f2fdc607aaa4ddad2531186af331b5c3d3b0e649cb754d9804c8ab94"
+      ],
+      "prefixMax": 8.36067326481782e-14
+    }
+  ],
+  "parent": "5efdcf4cc480acd5f37ce223c5dbec1deb655fd38dff1e9448a45c67340117f0",
+  "registration": "d4e90bedc0137079f2d4c4c9b903043f4a7e21b0",
+  "run": 4617,
+  "seeds": [
+    462801,
+    462802
+  ],
+  "tests": [
+    "deltaI",
+    "deltaD",
+    "deltaO",
+    "deltaIminusD",
+    "deltaIminusO",
+    "cappedIminusD",
+    "cappedIminusO"
+  ]
+}

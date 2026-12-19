@@ -1,0 +1,24 @@
+{
+  "fit": "9cf512e1ef0ae23bcbbed1a28870a050c9ba4546dd6cfb5c600e18b9427d9f12",
+  "identicalBlocks": 64,
+  "identicalSteps": 2048,
+  "mixed": {
+    "gain": 0.0001500373084191431,
+    "vsNoBit": 9.315518526006872e-05,
+    "vsPrior": 0.0,
+    "winsPrior": 0
+  },
+  "model": "gemma-e2b",
+  "newTargets": 0,
+  "original": "11c7af3aaf63a7647477aafc1ca9d43e3ce75ee5c5c2d6970d5e0faf0b9ee5e7",
+  "pairs": {
+    "gain": 0.00012419663562396321,
+    "vsNoBit": 1.1531522954799645e-05,
+    "vsPrior": 0.0,
+    "winsPrior": 0
+  },
+  "pass": false,
+  "priorDrift": 2.220446049250313e-16,
+  "run": 1197,
+  "source": "b0a4160d61c3b1bbd5299edc22ee07f2d0652355de1b37e7b7826da2f36d132b"
+}

@@ -1,0 +1,163 @@
+{
+  "analyses": {
+    "1040_bilinear": {
+      "held": {
+        "count": 192,
+        "drift": 4.6163220100703395e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": false,
+        "globalLower": -1.4602901339530945,
+        "localLower": -0.9004319290321109,
+        "locallyProtected": 192,
+        "roundingChanges": 0
+      },
+      "train": {
+        "count": 128,
+        "drift": 4.6207963289024434e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": false,
+        "globalLower": -1.4602901339530945,
+        "localLower": -0.8862892507166782,
+        "locallyProtected": 128,
+        "roundingChanges": 0
+      }
+    },
+    "1040_linear": {
+      "held": {
+        "count": 192,
+        "drift": 4.386652091223353e-08,
+        "flips": 5,
+        "floatFlips": 5,
+        "global": false,
+        "globalLower": -1.5391575396060944,
+        "localLower": -1.493146404338038,
+        "locallyProtected": 148,
+        "roundingChanges": 0
+      },
+      "train": {
+        "count": 128,
+        "drift": 5.096915668342805e-08,
+        "flips": 9,
+        "floatFlips": 9,
+        "global": false,
+        "globalLower": -1.5391575396060944,
+        "localLower": -1.5278570310759398,
+        "locallyProtected": 94,
+        "roundingChanges": 0
+      }
+    },
+    "1040_reverse": {
+      "held": {
+        "count": 192,
+        "drift": 5.366703923620486e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": false,
+        "globalLower": -1.4535105228424072,
+        "localLower": -0.908576667979015,
+        "locallyProtected": 192,
+        "roundingChanges": 0
+      },
+      "train": {
+        "count": 128,
+        "drift": 5.3359946373347095e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": false,
+        "globalLower": -1.4535105228424072,
+        "localLower": -0.9161084694634518,
+        "locallyProtected": 128,
+        "roundingChanges": 0
+      }
+    },
+    "1167_bilinear": {
+      "held": {
+        "count": 192,
+        "drift": 5.5935790874150904e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": true,
+        "globalLower": 0.12236731126904488,
+        "localLower": 0.27365499904083596,
+        "locallyProtected": 192,
+        "roundingChanges": 0
+      },
+      "train": {
+        "count": 128,
+        "drift": 5.0658107406814645e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": true,
+        "globalLower": 0.12236731126904488,
+        "localLower": 0.2527944054575898,
+        "locallyProtected": 128,
+        "roundingChanges": 0
+      }
+    },
+    "1167_linear": {
+      "held": {
+        "count": 192,
+        "drift": 5.5787877123458784e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": true,
+        "globalLower": 0.36666886508464813,
+        "localLower": 0.57774400331801,
+        "locallyProtected": 192,
+        "roundingChanges": 0
+      },
+      "train": {
+        "count": 128,
+        "drift": 5.638330048685081e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": true,
+        "globalLower": 0.36666886508464813,
+        "localLower": 0.6441467997680274,
+        "locallyProtected": 128,
+        "roundingChanges": 0
+      }
+    },
+    "1167_reverse": {
+      "held": {
+        "count": 192,
+        "drift": 5.5074367996676976e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": true,
+        "globalLower": -0.44252410531044006,
+        "localLower": -0.24702814309675036,
+        "locallyProtected": 192,
+        "roundingChanges": 0
+      },
+      "train": {
+        "count": 128,
+        "drift": 5.0475700051969e-08,
+        "flips": 0,
+        "floatFlips": 0,
+        "global": true,
+        "globalLower": -0.44252410531044006,
+        "localLower": 0.005874258553678779,
+        "locallyProtected": 128,
+        "roundingChanges": 0
+      }
+    }
+  },
+  "codebook": {
+    "alignedFrozen": [
+      0.2654253472222222,
+      0.42573784722222235
+    ],
+    "flipped": true,
+    "heldDifferent": 24,
+    "own": [
+      0.3825217013888888,
+      0.5067925347222221
+    ]
+  },
+  "direct": "e2f6d1e2acc2f1bff70b9223834cafc8395836a34b29aa35e15cbb5b6a80703a",
+  "newTargets": 0,
+  "run": 1169
+}

@@ -1,0 +1,115 @@
+{
+  "development": {
+    "accuracy": {
+      "gemma-12b": {
+        "correct": 1668,
+        "count": 3072
+      },
+      "olmo-1b": {
+        "correct": 1570,
+        "count": 3072
+      },
+      "olmo3-7b": {
+        "correct": 2289,
+        "count": 3072
+      },
+      "qwen-2b": {
+        "correct": 2103,
+        "count": 3072
+      }
+    },
+    "expectedReduction": {
+      "direct": 0.03530664330488925,
+      "gemma-12b/external/0.5": 0.03566973495790696,
+      "gemma-12b/external/1.0": 0.03568188015826421,
+      "gemma-12b/external/2.0": 0.035712548232361155,
+      "gemma-12b/internal/0.5": 0.035287610621463024,
+      "gemma-12b/internal/1.0": 0.034909243370294135,
+      "gemma-12b/internal/2.0": 0.03519686039955364,
+      "olmo-1b/external/0.5": 0.03487098054542967,
+      "olmo-1b/external/1.0": 0.03484957523432435,
+      "olmo-1b/external/2.0": 0.034839391794795865,
+      "olmo-1b/internal/0.5": 0.03390862452075829,
+      "olmo-1b/internal/1.0": 0.03408248038719993,
+      "olmo-1b/internal/2.0": 0.03397243299730264,
+      "olmo3-7b/external/0.5": 0.04626728864739627,
+      "olmo3-7b/external/1.0": 0.045974236144007974,
+      "olmo3-7b/external/2.0": 0.045812238727153023,
+      "olmo3-7b/internal/0.5": 0.046072437866882976,
+      "olmo3-7b/internal/1.0": 0.04577397556116369,
+      "olmo3-7b/internal/2.0": 0.04536346346636604,
+      "qwen-2b/external/0.5": 0.04261018861588697,
+      "qwen-2b/external/1.0": 0.04256176819300736,
+      "qwen-2b/external/2.0": 0.04246639907676488,
+      "qwen-2b/internal/0.5": 0.04239758279340806,
+      "qwen-2b/internal/1.0": 0.04221327811701308,
+      "qwen-2b/internal/2.0": 0.042115707358209624,
+      "rule": 0.04833222055218598
+    }
+  },
+  "run": 686,
+  "selected": {
+    "external": {
+      "development": 0.04626728864739627,
+      "key": "olmo3-7b/external/0.5",
+      "transfer": 0.04111142251023739
+    },
+    "internal": {
+      "development": 0.046072437866882976,
+      "key": "olmo3-7b/internal/0.5",
+      "transfer": 0.04075529038979261
+    }
+  },
+  "semanticProof": {
+    "gemma-12b": "8fef6739cb23cca9a097804b3f78eca8f937bde7a77e34991931dc68cabef203",
+    "olmo3-7b": "efa156df1b345e65745f19d7af247e19359d0b9b6115057d97ecfcf3bfd27c17"
+  },
+  "transfer": {
+    "accuracy": {
+      "gemma-12b": {
+        "correct": 1787,
+        "count": 3072
+      },
+      "olmo-1b": {
+        "correct": 1668,
+        "count": 3072
+      },
+      "olmo3-7b": {
+        "correct": 2118,
+        "count": 3072
+      },
+      "qwen-2b": {
+        "correct": 2300,
+        "count": 3072
+      }
+    },
+    "expectedReduction": {
+      "direct": 0.03611844976160418,
+      "gemma-12b/external/0.5": 0.038625213348672284,
+      "gemma-12b/external/1.0": 0.038659637405005484,
+      "gemma-12b/external/2.0": 0.03867960670586911,
+      "gemma-12b/internal/0.5": 0.03811364240364273,
+      "gemma-12b/internal/1.0": 0.038056011567442725,
+      "gemma-12b/internal/2.0": 0.037958093772415505,
+      "olmo-1b/external/0.5": 0.0351605087378754,
+      "olmo-1b/external/1.0": 0.035156844446106485,
+      "olmo-1b/external/2.0": 0.03514363363883523,
+      "olmo-1b/internal/0.5": 0.034723349807874344,
+      "olmo-1b/internal/1.0": 0.034473449637890397,
+      "olmo-1b/internal/2.0": 0.03474527765615398,
+      "olmo3-7b/external/0.5": 0.04111142251023739,
+      "olmo3-7b/external/1.0": 0.041118873134360155,
+      "olmo3-7b/external/2.0": 0.041029955534958897,
+      "olmo3-7b/internal/0.5": 0.04075529038979261,
+      "olmo3-7b/internal/1.0": 0.04070151318378816,
+      "olmo3-7b/internal/2.0": 0.04053893118101828,
+      "qwen-2b/external/0.5": 0.04342622799555441,
+      "qwen-2b/external/1.0": 0.04335362297528592,
+      "qwen-2b/external/2.0": 0.04325793169852085,
+      "qwen-2b/internal/0.5": 0.043136713930852166,
+      "qwen-2b/internal/1.0": 0.04273043228109562,
+      "qwen-2b/internal/2.0": 0.042968557954854956,
+      "rule": 0.0484832727815005
+    }
+  }
+}
