@@ -2200,6 +2200,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5270의 개발 결과](experience-trust-followup.md#r5270-내부-판독을-추가한-원인-연결-판별-결과)에서 Qwen 두 후보 모두 직접 계산한 판독을 붙인 경우보다 평균 순이득이 컸다. 그러나 원시 좌표만 쓴 경우에 뒤졌다. 재판독 때 정상 훼손율도 두 후보 모두 평균 1%를 초과했다.
 
+## 원인 순서에 민감한 예측만 반영하면 개선되는가
+
+[R5267과 R5268의 개발 진단](experience-trust-followup.md#r5267-현재-쓰기만-복구한-경우와-과거까지-복구한-경우)에서 R4476은 원인 순서를 바로잡을 때 과거와 현재를 함께 복구해야 이득이 났다. 원인 순서에 따라 달라진 부분만 약화 F에 더하면 R4476은 네 전체 조건에서 약화 F를 앞섰지만 동시 하한과 보호 기준은 충족하지 못했다. R4388에서는 오히려 약화 F가 더 좋았다.
+
+## 잘못된 연결을 알려 주지 않아도 도구 예측까지 회복되는가
+
+[R5273의 자동 복구](experience-trust-followup.md#r5273-잘못된-연결을-스스로-고른-후-도구-결과를-예측한-결과)에서 Qwen 내부 두 후보의 평균 오차가 무수정 대비 소폭 감소했다. 네 조건에서 일관된 이득의 양의 동시 하한은 확보하지 못했다. [R5274의 점수 상한](experience-trust-followup.md#r5274-세-순서를-완벽하게-골라도-남는-손해)에서 원래 세 순서만 고르는 방식으로는 두 후보 모두 첫 확인보다 손해를 피할 수 없는 보호 구간이 남았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3224,6 +3232,10 @@ check_result online_budget_binding_context 5269-binding-context
 check_result online_budget_binding_paired 5271-binding-paired
 check_result online_budget_binding_veto 5272-binding-veto
 check_result online_budget_binding_context 5270-binding-context --internal
+check_result online_budget_cause_repair_score 5267-cause-repair-score
+check_result online_budget_cause_residual 5268-cause-residual
+check_result online_budget_binding_outcome 5273-binding-outcome
+check_result online_budget_binding_bound 5274-binding-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
