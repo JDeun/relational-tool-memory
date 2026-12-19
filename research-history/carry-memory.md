@@ -1904,6 +1904,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [서로 다른 기간을 가정한 두 예측의 방향을 구분한 R5014](../research/results/rtm-autoresearch-5014-sign-bound.json)에서 이전의 세 구간 충돌을 풀 방향이 생겼다. 두 자료 40개 구간을 함께 개선할 방향은 여러 신호를 섞을 때만 찾았으며 그 해에는 내부 기억 신호가 없었다. [자료를 서로 바꿔 가며 시험한 R5015](../research/results/rtm-autoresearch-5015-agreement-transfer.json)에서는 Qwen과 Gemma 후보 여섯 조합 모두 손해 구간이 남았다. 첫 방향에서 20개 중 6~10개, 반대 방향에서 10~12개였다. [실험 설계와 비교 수치](experience-trust-followup.md#r5015-자료를-바꿔-학습한-결과)
 
+## 두 자료에서 한 묶음씩 뺀 뒤에도 정정이 도움이 될까
+
+[네 번에 걸쳐 일부 이력을 제외한 R5017](../research/results/rtm-autoresearch-5017-paired-guards.json)에서 Gemma R4388 평균 복제는 같은 방식으로 학습한 직접 계산보다 여덟 조건 모두 예측 오차가 작았다. 그러나 기존 고정 갱신을 확실히 앞선 조건은 두 개였고, 한 번 확인한 경우에 비해 40개 구간 중 14개에서 오차가 커졌다. 이 비교는 기존 표본에서 계산한 이득 범위에 근거한다. [평가 방법과 한계](experience-trust-followup.md#r5017-두-자료에서-한-묶음씩-뺀-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2839,6 +2843,7 @@ check_result online_budget_joint_bound 5004-joint-bound
 check_result online_budget_shared_conflict 5005-shared-conflict
 check_result online_budget_agreement_game 5014-sign-bound
 check_result online_budget_agreement_transfer 5015-agreement-transfer
+check_result online_budget_paired_guards 5017-paired-guards
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
