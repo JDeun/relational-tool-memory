@@ -14,7 +14,7 @@ f, prior = direct.f, direct.prior
 REPEATS = 128
 
 
-def simulate(x, seed):
+def sequences(x, seed):
     assert x.shape == (2, 8, 32, 9) and np.isfinite(x).all()
     rng = np.random.default_rng(seed)
     w = direct.matching.W
@@ -24,6 +24,11 @@ def simulate(x, seed):
     draw = np.take_along_axis(draw, order, axis=-1)
     r = x[:, np.arange(8)[:, None, None], order, draw]
     assert r.shape == (2, 8, REPEATS, 32)
+    return r
+
+
+def simulate(x, seed):
+    r = sequences(x, seed)
     q, g = replay(r)
     assert (q[:4, ..., 0] == 0.5).all()
     joint = np.logaddexp(0.0, r.sum(-1)) - np.log(2.0)
@@ -43,7 +48,7 @@ def simulate(x, seed):
     )
 
 
-def phase(start, hashes):
+def phase(start, hashes, simulator=simulate, names=NAMES):
     series = []
     probabilities = []
     errors = []
@@ -56,22 +61,22 @@ def phase(start, hashes):
         with np.load(path) as z:
             assert z["run"] == run and z["source"] == direct.evidence.LOCKS[run - 5332]
             x = z["logRatio"][0, ..., -1].reshape(2, 8, 32, 9)
-        g, q, error = simulate(x, run * 100 + 1)
+        g, q, error = simulator(x, run * 100 + 1)
         series.append(g)
         probabilities.append(q)
         errors.append(error)
 
     def blocks(v):
-        return np.stack(v).reshape(4, 2, 2, 4, 6).transpose(2, 0, 3, 1, 4)
+        return np.stack(v).reshape(4, 2, 2, 4, len(names)).transpose(2, 0, 3, 1, 4)
 
     values = blocks(series)
     avg, se, ok, c = prior.simultaneous(values[..., :1] - values[..., 1:])
-    assert avg.size == 20
+    assert avg.size == 4 * (len(names) - 1)
     results = {}
     for e, env in enumerate(direct.risk.ENVS):
         for t, name in enumerate(f.SCHEDULES):
             row = {}
-            for j, method in enumerate(NAMES[1:]):
+            for j, method in enumerate(names[1:]):
                 ix = e, t, j
                 a, d = avg[ix], c * se[ix]
                 row[method] = [
@@ -87,7 +92,15 @@ def phase(start, hashes):
         "error": max(errors),
         "wins": int((ok & (avg > c * se)).sum()),
         "critical": c,
-        "aboveReset": bool((ok[..., 0] & (avg[..., 0] > c * se[..., 0])).all()),
+        "aboveReset": bool(
+            (
+                ok[..., names[1:].index("reset")]
+                & (
+                    avg[..., names[1:].index("reset")]
+                    > c * se[..., names[1:].index("reset")]
+                )
+            ).all()
+        ),
     }
 
 
