@@ -20,19 +20,53 @@ NAMES = (*base.NAMES, "R3904")
 IDS = [*base.IDS, 13]
 
 
-def report(check):
+def report(
+    check,
+    *,
+    candidate=training,
+    run=3944,
+    registration="65bbccc1",
+    seeds=SEEDS,
+    extra=None,
+):
+    ids = list(IDS)
+    names = NAMES
+    if extra is not None:
+        names = (*NAMES, "R3944")
+        ids.append(14)
+        saved, centered, digest, check_inputs = extra
+
     assert swap.sha(PATH) == LOCK
     previous = json.loads(PATH.read_text())
     ref, features, original, baseline, oldhash = base.load(False)
     assert oldhash == previous["weights"]
-    with patch.object(base, "training", training):
-        _, data, _, rates, hashes = base.load(check)
+    if extra is None or check:
+        with patch.object(base, "training", candidate):
+            _, data, _, rates, hashes = base.load(check)
+        if extra is not None:
+            data = candidate.prepare()[2]
+    else:
+        with (
+            patch.object(base.train, "output", candidate.output),
+            patch.object(base.train, "prepare", candidate.prepare),
+        ):
+            _, data, rates, hashes = base.previous.load(False)
     for k in features:
-        np.testing.assert_array_equal(data[k], features[k])
+        if extra is None or k != "x":
+            np.testing.assert_array_equal(data[k], features[k])
+    if extra is not None:
+        check_inputs(data, features, check)
     outputs = []
-    for seed in training.dual.train.SEEDS:
-        path = base.training.output(seed) if check else training.output(seed)
+    for index, seed in enumerate(candidate.dual.train.SEEDS):
+        path = base.training.output(seed) if check else candidate.output(seed)
         with np.load(path) as z:
+            if not check:
+                np.testing.assert_allclose(
+                    base.signed(rates[index, :6]),
+                    np.tanh(z["scores"]),
+                    atol=4e-15,
+                    rtol=0,
+                )
             outputs.append(np.tanh(z["scores"][swap.IDS]))
     raw = np.stack(outputs)
     exchange = {}
@@ -64,6 +98,12 @@ def report(check):
                 features, panel, original, baseline, i, t, table
             )
             g = np.concatenate([new, reference[:1]])
+            if extra is not None:
+                earlier, residual = base.effects(
+                    features, panel, original, centered, i, t, table
+                )
+                audit.append(residual)
+                g = np.concatenate([g, earlier[:1]])
             switched, _, swap_error = swap.compare(panel, i, t, features, raw, table)
             audit.extend((err, swap_error))
             gains.append(g.mean(-1))
@@ -78,6 +118,9 @@ def report(check):
                     audit.append(abs(row[12] - external["rows"][f"{n}/{k}"][4] * 1e-6))
                     prev = np.array(previous["trials"][str(n)]["rows"][k])
                     audit.append(abs(row[13] - prev[0]))
+                    if extra is not None:
+                        value = saved["trials"][str(n)]["rows"][k][0]
+                        audit.append(abs(row[14] - value))
                     own, moved = switched[:, :, sl][:, :, mask[sl]].mean(-1)
                     expected = prev if check else row
                     audit.append(abs(own - expected[swap.IDS]).max())
@@ -95,7 +138,7 @@ def report(check):
             for t, schedule in enumerate(score.factor.seal.SCHEDULES):
                 blocks = []
                 k = f"{env}/{schedule}/all"
-                diff = gains[t][:1] - gains[t][IDS]
+                diff = gains[t][:1] - gains[t][ids]
                 for h in range(128 * j, 128 * (j + 1), 32):
                     sl = slice(h, h + 32)
                     e = errs[i, t, sl]
@@ -105,11 +148,11 @@ def report(check):
                     )
                     blocks.append(x)
                 b = np.concatenate(blocks)
-                audit.append(abs(b.mean(0) - (rows[k][0] - rows[k][IDS])).max())
+                audit.append(abs(b.mean(0) - (rows[k][0] - rows[k][ids])).max())
                 cols.append(b)
-                labels.extend(f"{n}/{env}/{schedule}/{NAMES[m]}" for m in IDS)
+                labels.extend(f"{n}/{env}/{schedule}/{names[m]}" for m in ids)
             paired = np.column_stack(cols)
-            ns = np.random.default_rng(SEEDS[2 * i + j]).multinomial(
+            ns = np.random.default_rng(seeds[2 * i + j]).multinomial(
                 32, [1 / 32] * 32, (20000, 4)
             )
             mu.extend(paired.mean(0))
@@ -118,7 +161,7 @@ def report(check):
             np.stack([v for k, v in rows.items() if k.endswith("/all") == flag])
             for flag in (True, False)
         ]
-        assert full.shape == (4, 14) and guards.shape == (20, 14)
+        assert full.shape == (4, len(names)) and guards.shape == (20, len(names))
         avg = full.mean(0)
         losses = (guards < 0).sum(0)
         protected = (
@@ -146,7 +189,11 @@ def report(check):
         }
     matrix = np.column_stack(samples)
     point = np.array(mu)
-    assert len(set(labels)) == 60 and matrix.shape == (20000, 60) and max(audit) < 2e-15
+    assert (
+        len(set(labels)) == 12 * len(ids)
+        and matrix.shape == (20000, 12 * len(ids))
+        and max(audit) < 2e-15
+    )
     critical, lo = score.study.joint.simultaneous.simultaneous(point, matrix)
     gaps = np.array([v for k, v in exchange.items() if k.endswith("/all")])
     effects = np.column_stack([gaps[:, 0], gaps[:, 0] - gaps[:, 1]])
@@ -171,8 +218,8 @@ def report(check):
         for i, k in enumerate(labels)
     }
     doc = {
-        "run": 3944,
-        "registration": "65bbccc1",
+        "run": run,
+        "registration": registration,
         "vsPrevious": improved,
         "swaps": {
             "counts": counts.tolist(),
@@ -184,10 +231,10 @@ def report(check):
         "directionTable": TABLE_LOCK,
         "source": LOCK,
         "weights": hashes,
-        "seeds": SEEDS,
+        "seeds": seeds,
         "draws": 20000,
         "trials": trials,
-        "names": NAMES,
+        "names": names,
         "wins": wins,
         "vsDirect": hold,
         "critical": critical,
@@ -200,6 +247,16 @@ def report(check):
         and hold >= 8
         and all(r["pass"] for r in trials.values()),
     }
+    if extra is not None:
+        vs_centered = sum(v["wins"][14] for v in trials.values())
+        positive = [
+            int((lo[j :: len(ids)] > 0).sum()) if lo is not None else 0 for j in (0, 1)
+        ]
+        assert ids[:2] == [1, 5]
+        doc.update(
+            centered=digest, vsCentered=vs_centered, positiveVsDirectAndOff=positive
+        )
+        doc["pass"] = doc["pass"] and vs_centered >= 8 and min(positive) > 0
     print(json.dumps(doc, indent=2, sort_keys=True, allow_nan=False))
 
 
