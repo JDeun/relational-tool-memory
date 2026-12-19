@@ -2572,6 +2572,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [공통 표의 작은 쪽 이득을 최대화](experience-trust-followup.md#r5379-같은-표로-두-모델이-동시에-앞설-수-있는-여유)하면 두 모델 모두 같은 범위의 최적 직접 보정을 넘는 해가 있었다. 최대 여유는 Brier 오차 약 1.04×10⁻⁸로 작고, 평가 정답에 의존했다.
 
+## 평가 정답을 빼고 과거 기록에서 다시 계산한 계수
+
+[학습 자료의 두 기간 가정과 24칸별 통계](experience-trust-followup.md#r5380-과거-학습-기록으로-복원한-오차-계수)를 검산했다. 하나로 합친 신뢰도보다 24칸을 쓴 경우의 학습 오차가 네 방식 모두 작았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3699,6 +3703,7 @@ check_result online_budget_stream_shrinkage 5376-stream-shrinkage
 check_result online_budget_stream_pooled 5377-stream-pooled
 check_result online_budget_stream_ceiling 5378-stream-ceiling
 check_result online_budget_stream_shared 5379-stream-shared
+check_result online_budget_stream_archive 5380-stream-archive
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

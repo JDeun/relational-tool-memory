@@ -58,7 +58,7 @@ def benefit(stats, before, after):
 
 
 @torch.no_grad()
-def report(observe=None):
+def report(observe=None, collect=None):
     module = joint.bound.routed.anchor
     assert f.pred.sha(module.BASE) == module.LOCK
     data = json.loads(module.BASE.read_text())
@@ -107,6 +107,20 @@ def report(observe=None):
                         stats[a, u] += contribution
                         if observe is not None:
                             observe(i, a, u, contribution)
+            if collect is not None:
+                collect(
+                    i,
+                    t,
+                    seed,
+                    obs,
+                    ctx,
+                    variants,
+                    y,
+                    src[2][i][1],
+                    panel[i, 1, t],
+                    tables,
+                    params,
+                )
             n += 1
     assert n == 40
     rates = np.stack([pooled(x) for x in stats])
