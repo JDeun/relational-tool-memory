@@ -2060,6 +2060,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [목표와의 차이를 줄인 학습](../research/results/rtm-autoresearch-5167-gate-margins.json)에서 세 후보 모두 훈련 자료의 최대 미달 폭을 평균 76~79% 줄였다. 그러나 한 시험씩 제외한 평가에서는 세 후보 모두 평균 오차가 증가했다. [학습과 평가의 차이](experience-trust-followup.md#r5167-가장-많이-미달한-조건을-우선해-학습한-결과)
 
+## 훈련에서 기준을 모두 만족시키면 다른 시험에서도 통할까
+
+[두 시험에서 찾은 규칙을 실제 층에 넣고 남은 시험을 평가](../research/results/rtm-autoresearch-5168-gate-transferfit.json)했다. 내부 세 후보의 아홉 분할 모두 훈련 기준 48개를 만족했지만, 제외한 시험의 24개를 전부 만족한 분할은 없었다. Gemma는 직접 계산에 10/12, 관계 쓰기를 끄고 재학습한 대조에는 3/12에서 앞섰다. [분할별 실패와 해석](experience-trust-followup.md#r5168-훈련에서-찾은-해를-다른-시험으로-옮긴-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3047,6 +3051,7 @@ check_result online_budget_gate_clockswap 5164-gate-clockswap --folder "$work/el
 check_result online_budget_gate_notime 5165-gate-notime --folder "$work/elapsed5162"
 check_result online_budget_gate_clockbound 5166-gate-clockbound --folder "$work/elapsed5162"
 check_result online_budget_gate_margins 5167-gate-margins --folder "$work/elapsed5162"
+check_result online_budget_gate_transferfit 5168-gate-transferfit --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
