@@ -2100,13 +2100,17 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [처음 신호와 변화량을 곱하는 층](../research/runtime/rtm_reinforcement_trust.py)은 재판독 이후에만 정정한다. 내부 세 후보가 모두 변화량만 읽을 때보다 평균 오차가 작았다. [Qwen R4388](../research/results/rtm-autoresearch-5177-gate-reinforcement.json)이 직접 계산보다 10/12개 조건에서 앞섰지만 같은 가중치 관계 제거와 약화 F에는 각각 6/12개였다. [시험별 이득과 검산](experience-trust-followup.md#r5177-처음-신호와-변화량을-곱한-결과)
 
+## 재판독을 완벽하게 하면 앞선 손해까지 복구할 수 있을까
+
+[정답을 아는 선택기의 시점별 상한](../research/results/rtm-autoresearch-5178-gate-timingbound.json)에서 재판독 전에 약화 F로 고정하면 뒤에 매번 최선의 행동을 골라도 손해가 남은 보호 구간이 여섯 곳이었다. 재판독 전까지 첫 확인을 유지하는 경우에는 같은 한계가 나타나지 않았다. [계산과 적용 범위](experience-trust-followup.md#r5178-정답을-아는-선택기로-계산한-시점별-한계)
+
 ## 과거 판독과 최근 판독 중 어느 쪽을 바꾸면 이득이 사라질까
 
 [관측 조건이 비슷한 행에서 판독을 교체](../research/results/rtm-autoresearch-5179-gate-linkswap.json)하면 Qwen R4388의 평균 오차가 과거 판독만 바꿀 때보다 최근 판독만 바꿀 때 더 커졌다. 과거 판독만 바꾸면 세 시험 중 두 곳에서는 오히려 평균 오차가 줄었다. [교체와 복원 결과](experience-trust-followup.md#r5179-과거와-최근-판독을-따로-교체한-결과)
 
-## 재판독을 완벽하게 하면 앞선 손해까지 복구할 수 있을까
+## 첫 판단과 재판독 후의 두 시점에서만 바꿔도 공통 규칙이 있을까
 
-[정답을 아는 선택기의 시점별 상한](../research/results/rtm-autoresearch-5178-gate-timingbound.json)에서 재판독 전에 약화 F로 고정하면 뒤에 매번 최선의 행동을 골라도 손해가 남은 보호 구간이 여섯 곳이었다. 재판독 전까지 첫 확인을 유지하는 경우에는 같은 한계가 나타나지 않았다. [계산과 적용 범위](experience-trust-followup.md#r5178-정답을-아는-선택기로-계산한-시점별-한계)
+[정답으로 구한 공통 규칙](../research/results/rtm-autoresearch-5180-gate-twostage.json)에서 두 Qwen에는 처음 신호와 변화량의 곱으로 가능한 해가 있었다. 같은 구분을 쓴 Gemma는 중간에도 개입해야 가능했다. 관계 쓰기를 제거하면 세 경우 모두 불가능했지만 직접 계산과 독립 행렬에는 해가 있었다. [수치와 적용 범위](experience-trust-followup.md#r5180-두-시점과-세-시점의-공통-규칙-검사)
 
 ## 처음 판단을 보수적으로 바꾸면 손해를 막을 수 있을까
 
@@ -2115,6 +2119,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## 상태마다 보류하지 않고 구간의 손해를 함께 제한하면 어떨까
 
 [검증 구간 전체의 손해만 제한](../research/results/rtm-autoresearch-5182-gate-guardpool.json)하자 세 후보 모두 12개 전체 조건에서 상태별 보호보다 평균 오차가 작았다. 같은 가중치에서 관계 쓰기를 끈 경우보다 모두 8개 조건에서 앞섰다. 강한 고정 규칙은 평균으로 이기지 못했고 손해 구간도 남았다. [학습과 대조 결과](experience-trust-followup.md#r5182-상태별-손해를-보호-구간-안에서-합산한-결과)
+
+## 미결로 남은 두 구조도 판정할 수 있을까
+
+[이차원뿔 최적화와 원래 행 검산](../research/results/rtm-autoresearch-5183-gate-coneverify.json)으로 R5180의 미결 두 건을 판정했다. 두 시점 차이 방식은 Qwen R4388에서 공통 규칙이 있었고 Gemma R4388에서는 불가능했다. [기존 판정 대조와 수치 범위](experience-trust-followup.md#r5183-두-미결-구조의-상한과-하한)
 
 ## 저장한 자료로 재현
 
@@ -3114,10 +3122,13 @@ check_result online_budget_gate_repeatgap 5174-gate-repeatgap --folder "$work/el
 check_result online_budget_gate_intersection 5175-gate-intersection --folder "$work/elapsed5162"
 check_result online_budget_gate_poolphase 5176-gate-poolphase --folder "$work/elapsed5162"
 check_result online_budget_gate_reinforcement 5177-gate-reinforcement --folder "$work/elapsed5162"
-check_result online_budget_gate_linkswap 5179-gate-linkswap --folder "$work/elapsed5162"
 check_result online_budget_gate_timingbound 5178-gate-timingbound
+check_result online_budget_gate_linkswap 5179-gate-linkswap --folder "$work/elapsed5162"
+check_result online_budget_gate_twostage 5180-gate-twostage --folder "$work/elapsed5162"
 check_result online_budget_gate_protected 5181-gate-protected --folder "$work/elapsed5162"
 check_result online_budget_gate_guardpool 5182-gate-guardpool --folder "$work/elapsed5162"
+# R5183 requires clarabel==0.11.1 in addition to SciPy.
+check_result online_budget_gate_coneverify 5183-gate-coneverify --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
