@@ -18603,3 +18603,31 @@ python "${p}_score.py"
 ```
 
 MODEL은 같은 Qwen3.5-0.8B 경로다. 가중치가 있는 경우 학습을 건너뛴다. 채점만 재현할 때는 마지막 명령으로 충분하다.
+
+### R4184 이차 계수가 없는 위치의 선형 보상만 없앤 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/38fd7058) · [원본과 채점](../research/results/rtm-autoresearch-4184-factor-10.json) · [검증 코드](../research/evaluations/rtm_carry_online_budget_reward_factor_score.py)
+
+[순서 331301](../research/results/rtm-autoresearch-4165-factor-10.npz) · [처리 시간](../research/results/rtm-autoresearch-4165-factor-10.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4166-factor-10.npz) · [처리 시간](../research/results/rtm-autoresearch-4166-factor-10.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4167-factor-10.npz) · [처리 시간](../research/results/rtm-autoresearch-4167-factor-10.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4168-factor-10.npz) · [처리 시간](../research/results/rtm-autoresearch-4168-factor-10.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4169-factor-10.npz) · [처리 시간](../research/results/rtm-autoresearch-4169-factor-10.json)
+
+| 개발 시험 | 기존 R3944 | 보상 제거만 적용 | 같은 학습의 직접 계산 | 관계 제거 |
+|---|---:|---:|---:|---:|
+| R3086 | 46.0036 | 46.2578 | 44.9316 | 45.2322 |
+| R3246 | 35.1219 | 33.5502 | 32.9425 | 35.1625 |
+| R3456 | 4.9480 | 4.2199 | 7.2092 | 7.7646 |
+
+첫 확인 대비 Brier 감소량의 10⁶배다. 첫 시험의 평균만 이전 내부 방식보다 좋아졌다. 12개 조건 중 R3944보다 나은 경우는 3개였고 직접 계산보다 4개, 관계 제거보다 3개에서 앞섰다. 원래 이력을 사용한 이득은 6개에서 양수였고 그 효과가 직접보다 큰 조건은 0개였다. 시점 이동 규칙 변경 구간의 두 이득은 −184.1304와 −183.4069였다. 72개 동시 하한 중 양수는 없었다. 채택하지 않았다. 보상 제거만으로 R4164의 개선을 재현할 수 없었다. 둘째 변경의 주효과와 상호작용은 남은 학습 대조까지 필요하다.
+
+같은 학습 순서에서 R4164와 입력, 사용 표시, 이차 계수의 해시가 일치했다. 일반 문장 여섯 개의 로짓은 그대로였다. 학습 판독 검산 오차는 8.87×10⁻¹² 미만, 두 번 일치한 채점 결과의 검산 오차는 2.50×10⁻¹⁶ 미만이었다. 비교 이름으로 다시 찾은 원본 행과의 차이는 2.84×10⁻¹⁹ 미만이었다.
+
+```sh
+python research/evaluations/rtm_carry_online_budget_reward_factor_score.py 10
+```
