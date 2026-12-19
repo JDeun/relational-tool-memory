@@ -1690,6 +1690,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 반영률 모두 1에서 출발한 R4388](../research/results/rtm-autoresearch-4388-posterior-selective.json)은 고장 후 복귀 12곳 중 8곳에서 전부 반영하는 규칙을 앞섰지만, 나머지 손해가 커서 12곳 평균 오차는 오히려 늘었다. 전체 12개 조건에서는 직접 계산보다 4곳에서만 나았고 첫 확인보다 손해인 보호 구간도 18개였다. 144개 비교 중 동시 하한이 양수인 경우가 없어 채택하지 않았다.
 
+## 적절한 이력에 반영률을 배정해서 나아졌을까
+
+[두 반영률을 함께 교환한 R4400](../research/results/rtm-autoresearch-4400-posterior-exchange.json)에서 R4352가 고장 후 복귀 때 전면 갱신보다 나았던 이유는 집단 공통 효과로 설명됐다. 올바른 이력에 배정한 이득은 12곳 중 4곳에서만 양수였고 평균은 음수였다. R4388도 이 검사를 통과하지 못했다. 다만 규칙 변경과 출처 일치 복귀에서는 R4388의 실제 배정이 각각 10곳에서 교환보다 나았다. 새 자료에서 확인하기 전까지는 탐색 결과다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2528,6 +2532,8 @@ check_result online_budget_posterior_pair_score 4352-posterior-pair
 python research/evaluations/rtm_carry_online_budget_posterior_selective.py --check
 python research/evaluations/rtm_carry_online_budget_posterior_selective_score.py --check
 check_result online_budget_posterior_selective_score 4388-posterior-selective
+python research/evaluations/rtm_carry_online_budget_posterior_exchange.py --check
+check_result online_budget_posterior_exchange 4400-posterior-exchange
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
