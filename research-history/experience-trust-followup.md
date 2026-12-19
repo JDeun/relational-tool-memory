@@ -18314,3 +18314,63 @@ R4065~4096은 기존 로컬 HTTP·MCP 도구의 새 집합 32개다. 이전 R366
 각 열은 개발 조건 12개 중 해당한 수다. Qwen3.5-0.8B에서 학습한 R3944의 다섯 가중치와 슬롯을 그대로 썼다. 세 개발 시험 R3086, R3246, R3456에서 첫 확인 대비 Brier 감소량의 10⁶배는 Qwen 2B에서 40.9032, 18.9809, 0.9023이고 OLMo에서 44.8029, 27.8894, 1.6842였다. Gemma는 46.6665, 33.9695, 4.2876이었다. 직접은 각각 44.7298, 32.4512, 7.1418이며 관계 제거는 45.2322, 35.1625, 7.7646이다. 세 백본 모두 R3456에서 변화 시점을 옮긴 두 규칙 변경 구간에 손해가 남았다. 144개 단측 95% 동시 하한 중 양수는 0개였다. 후보를 채택하지 않았다.
 
 GB10의 CPU에서 내부 판독 시간 합은 Qwen 43.73초, OLMo 64.91초, Gemma 77.55초였다. 공통 전처리와 초기화가 제외된 시간으로 로컬 직접 계산과 동일 장치에서의 속도 비교는 아니다. 여섯 일반 문장의 로짓은 각 백본의 판독 전후에 같았다. 원본 파일 해시와 모델 리비전을 확인했다. 판독 검산 오차는 2.50×10⁻¹² 미만, 채점 검산 오차는 2.50×10⁻¹⁶ 미만이었다. 두 채점 파일이 일치했고 144개 비교 이름으로 다시 찾은 원본 행과 차이는 1.51×10⁻¹⁹ 미만이었다.
+
+### R4052 보정 방향의 손실을 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/6e9bbb96) · [학습](../research/evaluations/rtm_carry_online_budget_learn_sign.py) · [채점과 부호 상한](../research/evaluations/rtm_carry_online_budget_learn_sign_score.py) · [결과](../research/results/rtm-autoresearch-4052-learn-sign.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4033-learn-sign.npz) · [시간](../research/results/rtm-autoresearch-4033-learn-sign.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4034-learn-sign.npz) · [시간](../research/results/rtm-autoresearch-4034-learn-sign.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4035-learn-sign.npz) · [시간](../research/results/rtm-autoresearch-4035-learn-sign.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4036-learn-sign.npz) · [시간](../research/results/rtm-autoresearch-4036-learn-sign.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4037-learn-sign.npz) · [시간](../research/results/rtm-autoresearch-4037-learn-sign.json)
+
+| 개발 시험 | R4004 내부 | 이번 내부 | 이번 직접 | 관계 제거 | 이번 내부의 원래 이력 − 교환 평균 |
+|---|---:|---:|---:|---:|---:|
+| R3086 | 44.9806 | 45.3143 | 44.5309 | 45.2322 | 0.3767 |
+| R3246 | 28.7995 | 35.4997 | 35.5377 | 35.1625 | 1.0435 |
+| R3456 | 5.9006 | 7.1320 | 7.1718 | 7.7646 | −0.6228 |
+
+첫 네 열은 첫 확인 대비 Brier 감소량의 10⁶배다. R4004보다 개선된 조건은 11/12였지만 R3944보다 나은 조건은 6/12였다. 직접 결합보다 나은 경우는 8/12, 관계 제거보다 나은 경우는 4/12였다. 원래 배정의 이득이 양수인 조건은 7/12, 그 효과가 직접보다 큰 조건은 8/12였다. 84개 비교의 단측 95% 동시 하한 중 양수는 없었다. 채택하지 않았다.
+
+R3456의 시점 이동 규칙 변경에서 경보와 넷째 기록 일정의 이득은 −169.1440, −168.3119였다. R4004의 −160.1201과 −159.2527보다 나빴다. 정답을 보고 현재 신호의 방향 안에서 반영률을 자유롭게 고른 상한은 내부에서 −51.0268과 −50.0003, 직접에서 −117.9877과 −116.1920이었다. 이 구간만 놓고 신호 강도를 바꾸는 일은 해결책이 되지 못한다.
+
+다섯 순서의 합으로 내부와 직접 학습은 각각 186.017초와 0.773초, 공통 처리와 초기화 제외 판독은 17.439초와 0.00822초였다. 여섯 일반 문장 로짓은 학습 전후에 같았으며 중립 입력의 출력은 0이었다. 학습 검산 오차는 1.24×10⁻¹¹ 미만, 채점 검산 오차는 2.50×10⁻¹⁶ 미만이었다. 독립된 두 채점 실행이 같은 파일을 만들었다. 비교 이름으로 원본 두 행을 찾아 검산한 차이는 1.50×10⁻¹⁹ 미만이었다.
+
+### R4064 규칙 변경 중 첫 확인과 고정 갱신이 다른 요청이 소수 이력에 집중됐다
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/58e3ae3f) · [코드](../research/evaluations/rtm_carry_online_budget_opportunity.py) · [전체 수치와 이력별 기여](../research/results/rtm-autoresearch-4064-opportunity.json)
+
+| 시점 이동, 규칙 변경 | 요청 수 | 예측이 달라진 이력 / 32 | 예측이 달라진 요청 | 그중 후속 판독 이후 | 최대 이력 비중, 경보 / 넷째 |
+|---|---:|---:|---:|---:|---:|
+| 훈련 R2397 | 305 | 6 | 48 | 23 | 47.40% / 46.81% |
+| 훈련 R2465 | 313 | 9 | 37 | 3 | 41.26% / 41.11% |
+| 훈련 R2550 | 312 | 7 | 59 | 26 | 67.30% / 68.33% |
+| 훈련 R2654 | 318 | 3 | 31 | 17 | 98.55% / 98.55% |
+| 훈련 R2739 | 311 | 9 | 81 | 26 | 52.39% / 52.40% |
+| 개발 R3086 | 311 | 9 | 63 | 20 | 42.49% / 42.59% |
+| 개발 R3246 | 300 | 2 | 8 | 1 | 86.98% / 87.58% |
+| 개발 R3456 | 312 | 5 | 21 | 0 | 55.99% / 55.88% |
+
+두 일정은 같은 이력에서 시험했다. 0과 10⁻¹²의 두 절댓값 기준에서 이력과 요청의 수가 같았다. 마지막 열은 배정 확률로 가중한 (F − A)²의 합 중 가장 큰 이력 하나의 비중이다. 손해의 비중과는 구분한다. R3456 시점 이동 전체에서는 8,192개 중 1,239개 요청의 예측이 달랐고 504개가 후속 판독 이후였다. 최대 이력 비중은 17.29%, 17.37%였다. 변경 구간에서는 두 일정 모두 절반을 넘어 사전 예측과 일치했다. 같은 기여량을 가진 이력 수로 환산하면 전체 11.33, 11.25와 변경 중 2.27, 2.28이다. 독립 표본 수로 해석할 수 없다.
+
+R3456의 규칙 변경에서 경로 가중치와 고정한 입력은 그대로 사용했다. 첫 확인 대비 F의 Brier 감소량의 10⁶배는 −190.42와 −189.54였고 외부 표는 −172.35와 −171.55였다. 훈련의 외부 표는 각 시험을 빼고 적합한 R3881을 사용했다. R3881의 해당 구간과 개발의 R4004 및 R4032 수치를 재현했다. 최대 오차는 2.31×10⁻¹⁹ 미만이고 두 번 생성한 파일이 같았다.
+
+### R4065–4104 새 시험의 관측과 입력 재현
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/f50a5c87) · [새 집합 생성](../research/evaluations/rtm_carry_online_budget_frozen_domains.py) · [개입 기록과 중복 검사](../research/evaluations/rtm_carry_online_budget_frozen_panel.py) · [시점별 입력](../research/evaluations/rtm_carry_online_budget_frozen_inputs.py)
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+folder=$(mktemp -d)
+python research/evaluations/rtm_carry_online_budget_frozen_domains.py --folder "$folder"
+python research/evaluations/rtm_carry_online_budget_frozen_panel.py --folder "$folder"
+python research/evaluations/rtm_carry_online_budget_frozen_inputs.py --folder "$folder"
+```
+
+실제 수집은 두 번째와 세 번째 명령에 각각 `--wait 3600`을 추가하고 선행 자료가 준비된 집합부터 처리했다. 이 세 명령은 최종 대상의 정답 실행을 포함하지 않는다.

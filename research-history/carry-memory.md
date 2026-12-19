@@ -1620,6 +1620,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Qwen3.5-0.8B에서 학습한 교정을 그대로 옮긴 R3960](../research/results/rtm-autoresearch-3960-centered-port.json)에서 Gemma E2B는 직접 계산보다 12개 조건 중 10개에서 오차가 작았다. 관계 쓰기를 끈 대조보다 나은 경우는 6개였다. Qwen3.5-2B는 두 대조 각각에 0개, OLMo 2 1B는 각각 2개에서 앞섰다. 세 모델 144개 비교의 동시 하한 중 양수는 없었다. 이 시험은 같은 개발 이력과 고정한 가중치를 사용했다. 백본별 재학습의 효과는 측정하지 않았다.
 
+## 초기 보정 방향을 직접 학습하면 규칙 변경에 대응할 수 있을까
+
+[처음부터 반영률을 높일지 낮출지 학습한 R4052](../research/results/rtm-autoresearch-4052-learn-sign.json)는 같은 입력을 쓰는 직전 R4004보다 12개 조건 중 11개에서 오차가 작았다. 같은 방식으로 학습한 직접 결합에는 8개, 관계 쓰기를 끈 대조에는 4개에서 앞섰다. 변화 시점을 옮긴 R3456의 두 규칙 변경 구간에서 손해가 커졌다. 새 신호의 부호를 고정하면 정답을 알고 크기를 조절해도 두 손해를 모두 피할 수 없었다.
+
+## 312개 요청에서 실제로 판단이 달라지는 기회는 몇 번이었을까
+
+[다섯 학습 시험과 세 개발 시험의 노출 진단 R4064](../research/results/rtm-autoresearch-4064-opportunity.json)에서 R3456의 변화 시점을 옮긴 규칙 변경 구간에는 32개 이력의 312개 요청이 있었다. 두 일정 모두 첫 확인과 고정 갱신이 다른 경우는 5개 이력의 21개 요청이었다. 그중 후속 판독 뒤에 바꿀 수 있었던 요청은 없었다. 하나의 이력이 경로 확률로 가중한 예측 변화량 제곱합의 약 56%를 차지했다. 드문 상황을 더 폭넓게 확인하기 위해 새 이력을 수집한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2418,6 +2426,11 @@ check_result online_budget_sign_bound 4032-sign-bound
 python research/evaluations/rtm_carry_online_budget_centered_port_score.py --check
 check_result online_budget_centered_port_score 3960-centered-port
 python research/evaluations/rtm_carry_online_budget_contrast_audit.py 3960
+python research/evaluations/rtm_carry_online_budget_learn_sign.py --check
+python research/evaluations/rtm_carry_online_budget_learn_sign_score.py --check
+check_result online_budget_learn_sign_score 4052-learn-sign
+python research/evaluations/rtm_carry_online_budget_contrast_audit.py 4052
+check_result online_budget_opportunity 4064-opportunity
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
