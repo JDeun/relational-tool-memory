@@ -26330,3 +26330,27 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python -m unittest test_timing_limit test_timing_mixture
 python research/evaluations/rtm_carry_online_budget_timing_mixture.py | cmp - research/results/rtm-autoresearch-5346-timing-mixture.json
 ```
+### R5347 기간 가정과 확인 효과를 분리해 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/44156d01) · [모듈](../research/runtime/rtm_factored_trust.py) · [학습](../research/evaluations/rtm_carry_online_budget_factored_fit.py) · [시험](../tests/test_factored_trust.py) · [원본](../research/results/rtm-autoresearch-5347-factored-fit.json)
+
+**내부 판독을 사용한 288칸 중 95칸에서 기간 가정의 영향과 추가 확인 효과의 변화에 대한 계수 차이가 10⁻⁶을 넘었다.** 두 직접 계산에서도 95칸이었다. 각 칸의 요청 빈도는 다르다. 이 결과만으로 내부 판독의 이점을 확인할 수 없다.
+
+R5124 과거 이력에서 직접 공통 예측과 일반 F의 차이, 첫 확인에서 이미 바뀌는 기간 가정의 영향, 기간 가정에 따른 추가 확인 효과의 차이, 원인 순서 보정을 분리해 네 계수를 학습했다. 각 축의 양수 계수 수를 표시한다.
+
+|학습에 쓴 판독|일반 F 방향|기간 변경|확인 효과 변화|원인 순서|
+|---|---:|---:|---:|---:|
+|Qwen 내부|58|79|65|57|
+|R4476 직접|58|79|65|41|
+|R4388 직접|58|79|65|48|
+
+Qwen 내부에서 네 계수를 각각 학습한 목적값은 6860.514였다. 기간 변경과 확인 효과 변화의 계수를 묶으면 1.812 증가했다. 기간 변경만 제거하면 11.194, 확인 효과 변화만 제거하면 1.063, 원인 순서만 제거하면 0.633 증가했다. 학습 목표는 절단 전 가중 제곱 오차와 계수 벌점의 합이다. 이 수치는 새 요청의 평균 Brier 이득과 직접 비교할 수 없다.
+
+예상대로 두 계수를 묶는 제약을 풀면 학습 목적값이 작아졌다. 두 기간 관련 계수를 0으로 고정해 R5331의 충분 통계와 표를 복원했다. 최적성까지 포함한 최대 검산 차이는 3.19×10⁻¹¹ 미만이었다. 파일 두 개가 바이트 단위로 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_factored_trust test_two_gain
+python research/evaluations/rtm_carry_online_budget_factored_fit.py | cmp - research/results/rtm-autoresearch-5347-factored-fit.json
+```

@@ -123,7 +123,8 @@ def training_panels(src, models, grouped=False):
                 corrected(a, raw1[:, 1]),
                 corrected(a, raw2),
             )
-            yield obs, ctx, variants, y[h, q], weights
+            out = obs, ctx, variants, y[h, q], weights
+            yield ((i, t, seed), out) if grouped else out
         assert seed == 4
 
 

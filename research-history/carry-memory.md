@@ -2464,6 +2464,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [시점별 연속 혼합의 한계](experience-trust-followup.md#r5346-두-예측을-연속으로-섞는-방식의-상한)는 16개 조합 모두에서 음수였다. 매 요청의 정답을 보고 고른 상한은 16개에서 양수였다. 관측만으로 그 선택을 학습할 수 있는지는 별도의 문제다.
 
+## 기간과 확인의 영향을 따로 학습할 수 있을까
+
+[과거 이력에 맞춘 네 계수](experience-trust-followup.md#r5347-기간-가정과-확인-효과를-분리해-학습한-결과)에서 Qwen 내부가 학습한 288개 관측 조합 중 95개는 기간 변경량과 추가 확인 효과의 변화에 서로 다른 값을 썼다. 이는 학습 단계의 결과다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3557,6 +3561,7 @@ check_result online_budget_duration_value 5343-duration-value
 check_result online_budget_duration_trigger 5344-duration-trigger
 check_result online_budget_timing_limit 5345-timing-limit
 check_result online_budget_timing_mixture 5346-timing-mixture
+check_result online_budget_factored_fit 5347-factored-fit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
