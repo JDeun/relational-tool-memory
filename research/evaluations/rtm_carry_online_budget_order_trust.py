@@ -309,15 +309,16 @@ def simultaneous(x):
 
 
 def summarize(blocks, methods=NAMES):
-    assert len(methods) == 14
+    width = len(methods)
+    assert width >= 2 and len(set(methods)) == width
     x = np.stack(
         [[blocks[e + "/" + s + "/initial"] for s in f.SCHEDULES] for e in risk.ENVS]
     )
-    assert x.shape == (2, 2, 16, 2, 2, 14)
-    x = x.transpose(0, 2, 1, 3, 4, 5).reshape(2, 4, 4, 2, 2, 2, 14)
+    assert x.shape == (2, 2, 16, 2, 2, width)
+    x = x.transpose(0, 2, 1, 3, 4, 5).reshape(2, 4, 4, 2, 2, 2, width)
     x = x[..., :1] - x[..., 1:]
     avg, se, ok, c = simultaneous(x)
-    assert avg.size == 208
+    assert avg.size == 16 * (width - 1)
     wins = {}
     results = {}
     for j, arm in enumerate(partial.routed.ARMS):
@@ -340,7 +341,7 @@ def summarize(blocks, methods=NAMES):
         "results": results,
         "critical": c,
         "wins": wins,
-        "pass": all(v == 104 for v in wins.values()),
+        "pass": all(v == 8 * (width - 1) for v in wins.values()),
     }
 
 

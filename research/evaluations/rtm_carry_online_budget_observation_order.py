@@ -105,12 +105,19 @@ class Study:
         self.windows = {}
         self.counts = {}
 
+    def forecasts(self, i, name, obs, raw):
+        return self.predictor(obs, raw, self.models, self.gates)
+
+    def details(self, pred, first, target):
+        return (first - target) ** 2 - (pred[:, [0, 8]] - target) ** 2
+
     def __call__(self, i, name, j, seed, obs, one, y, raw, test, tables, cuts):
-        pred = self.predictor(obs, raw, self.models, self.gates)
+        pred = self.forecasts(i, name, obs, raw)
         h, b, q = obs[0]
         gain = prior.aggregate(pred, obs[0], y, one, 5)
         target = y[h, q]
-        detail = (one[obs[0]] - target) ** 2 - (pred[:, [0, 8]] - target) ** 2
+        detail = self.details(pred, one[obs[0]], target)
+        width = gain.shape[1]
         masks = self.masks[i]
         for e, env in enumerate(risk.ENVS):
             key = env + "/" + name + "/initial"
@@ -118,8 +125,8 @@ class Study:
             sl = slice(e * 128, (e + 1) * 128)
             p, m = base.decisions(test[key][1], tables, cuts, seed, part)
             w = test[key][0][part]
-            block = self.blocks.setdefault(key, np.zeros((16, 2, 2, 14)))
-            sums = self.windows.setdefault(key, np.zeros((6, 2, 2, 2)))
+            block = self.blocks.setdefault(key, np.zeros((16, 2, 2, width)))
+            sums = self.windows.setdefault(key, np.zeros((6, 2, 2, detail.shape[1])))
             counts = self.counts.setdefault(key, np.zeros(6))
             valid = h // 128 == e
             selected = h[valid] - 128 * e, b[valid]
@@ -132,7 +139,7 @@ class Study:
                 )
             for u, rate in enumerate(base.RATES):
                 v, _ = prior.partial.corrected(gain[:, :, sl], p[1], m[1], rate)
-                block[4 * i : 4 * i + 4, u, j] += (v * w).reshape(14, 4, 32, 9).sum(
+                block[4 * i : 4 * i + 4, u, j] += (v * w).reshape(width, 4, 32, 9).sum(
                     (2, 3)
                 ).T / (5 * 16)
                 mass = prior.mass(p[1], m[1], rate)[selected].T * w[selected]
@@ -145,7 +152,7 @@ def check(study, ref, ceiling):
     windows = {}
     for key, v in study.blocks.items():
         old = np.array(ref["blocks"][key])
-        err = max(err, float(abs(v[..., 8:] - old[..., [0, 2, 3, 8, 9, 10]]).max()))
+        err = max(err, float(abs(v[..., 8:14] - old[..., [0, 2, 3, 8, 9, 10]]).max()))
         counts = study.counts[key]
         assert (counts > 0).all()
         np.testing.assert_allclose(
@@ -154,7 +161,7 @@ def check(study, ref, ceiling):
         score = study.windows[key] / counts[:, None, None, None]
         err = max(
             err,
-            float(abs(score[0] - v.mean(0)[..., [0, 8]]).max()),
+            float(abs(score[0, ..., :2] - v.mean(0)[..., [0, 8]]).max()),
             float(
                 abs(
                     score[..., 1] - np.array(ceiling["results"][key]["gain"])[..., 0]
