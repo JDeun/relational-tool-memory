@@ -2108,6 +2108,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답을 아는 선택기의 시점별 상한](../research/results/rtm-autoresearch-5178-gate-timingbound.json)에서 재판독 전에 약화 F로 고정하면 뒤에 매번 최선의 행동을 골라도 손해가 남은 보호 구간이 여섯 곳이었다. 재판독 전까지 첫 확인을 유지하는 경우에는 같은 한계가 나타나지 않았다. [계산과 적용 범위](experience-trust-followup.md#r5178-정답을-아는-선택기로-계산한-시점별-한계)
 
+## 처음 판단을 보수적으로 바꾸면 손해를 막을 수 있을까
+
+[처음에는 기존 판단에서 출발하고 재판독 뒤 다시 정정하는 층](../research/runtime/rtm_two_stage_trust.py)은 R5177 대비 최악 손해를 약 82~84% 줄였다. 처음 판단을 거의 바꾸지 않게 됐고 약화 F를 앞선 전체 조건은 세 후보 모두 없었다. [제약을 빼거나 결정을 보류한 대조](experience-trust-followup.md#r5181-처음-판단에-보호-조건을-걸고-재판독-후-다시-쓴-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3108,6 +3112,7 @@ check_result online_budget_gate_poolphase 5176-gate-poolphase --folder "$work/el
 check_result online_budget_gate_reinforcement 5177-gate-reinforcement --folder "$work/elapsed5162"
 check_result online_budget_gate_linkswap 5179-gate-linkswap --folder "$work/elapsed5162"
 check_result online_budget_gate_timingbound 5178-gate-timingbound
+check_result online_budget_gate_protected 5181-gate-protected --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
