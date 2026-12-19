@@ -2400,6 +2400,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [세분화한 신뢰도 학습](experience-trust-followup.md#r5323-과거-자료로-학습한-세분화된-신뢰도의-성능)에서 두 백본 모두 첫 확인보다 여덟 조합의 평균 오차가 작았다. 이동 환경에서 고장과 복구 후 손해가 남았고 학습한 두 직접 보정에 평균으로 뒤졌다.
 
+## 과거의 최악 구간을 보호하면 새 고장까지 보호할 수 있을까
+
+[집단별 최소 이득을 높인 학습](experience-trust-followup.md#r5325-과거의-최악-구간을-보호한-학습-결과)에서 Qwen의 복구 후 손해는 사라졌으나 두 백본 모두 이전 576칸 표보다 이동 환경의 고장 중 손해가 커졌다.
+
+## 같은 비율을 쓰는 다섯 대조를 내부 판독이 모두 앞설 수 있을까
+
+[평가 자료를 이용한 수학적 진단](experience-trust-followup.md#r5326-신뢰도가-같을-때-내부-보정-우위의-수학적-한계)에서는 176개 기준을 동시에 넘는 표가 있었다. 기준 전체의 최소 여유를 최대화해도 Brier 단위로 1.312×10⁻⁷ 이하였다.
+
+## 고장 중의 손해는 언제 커졌을까
+
+[시점과 단기 민감도에 따른 비교](experience-trust-followup.md#r5327-고장-중-손해가-늘어난-요청)에서 이전보다 오차가 늘어난 가장 큰 항은 확인 결과를 받은 뒤 여덟 간격 미만이고 단기 민감도가 높은 요청이었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3472,6 +3484,9 @@ check_result online_budget_strength_score 5318-strength-score
 check_result online_budget_observable_limit 5322-observable-limit
 check_result online_budget_observable_pairs 5324-observable-pairs
 check_result online_budget_split_trust 5323-split-trust
+check_result online_budget_group_trust 5325-group-trust
+check_result online_budget_matched_limit 5326-matched-limit
+check_result online_budget_group_shift 5327-group-shift
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
