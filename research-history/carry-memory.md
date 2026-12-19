@@ -2708,6 +2708,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [세 계수로 결합한 결과](experience-trust-followup.md#r5484-직접-계산과-내부-판독의-결합-결과)와 [확률 절단을 포함한 상한 계산](experience-trust-followup.md#r5485-세-계수로-가능한-평균-이득의-수치-상한-등록)을 기록했다.
 
+## 고정 결합의 한계
+
+[절단 후 확률의 상한](experience-trust-followup.md#r5485-세-계수의-고정-결합으로-도달할-수-있는-범위)과 [정수 산술 검산 등록](experience-trust-followup.md#r5486-고정-결합-상한을-정수-산술로-독립-검산한다)을 기록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3878,6 +3882,8 @@ python -m unittest test_confirmation_side
 python research/evaluations/rtm_carry_online_budget_confirmation_side.py "$RTM_PATHS"
 python -m unittest test_confirmation_increment
 python research/evaluations/rtm_carry_online_budget_confirmation_increment.py "$RTM_PATHS"
+python -m unittest test_confirmation_bound
+python research/evaluations/rtm_carry_online_budget_confirmation_bound.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
