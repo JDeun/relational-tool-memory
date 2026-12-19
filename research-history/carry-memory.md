@@ -1980,6 +1980,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [독립 시험 결과](../research/results/rtm-autoresearch-5124-wait-trial.json)에서 Qwen과 Gemma 세 후보는 다음 관측을 기다렸을 때 즉시 반영하는 같은 후보보다 최악의 구간 손해가 49~51% 작았다. 대신 네 조건 모두에서 평균 오차가 더 컸다. 같은 시간만큼 기다린 약화 F를 네 조건 모두 이긴 점은 개발 시험과 달랐다. 직접 계산을 이긴 조건은 후보마다 두 개였고, 같은 모델의 관계 쓰기를 껐을 때보다 나은 조건은 각각 두 개, 두 개, 없었다. 통계적 우위를 확인한 비교는 204개 중 없었다. [결과 해석과 재현](experience-trust-followup.md#r5124-새-시점과-지속-기간에서-대기-정책을-검증한-결과)
 
+## 관계를 반영한 예측을 조금만 섞으면 도움이 될까
+
+[예측 비중의 수학적 상한](../research/results/rtm-autoresearch-5135-gate-strength.json)을 계산했다. R5124에서 Qwen 두 후보는 같은 가중치로 관계 쓰기를 끈 예측에 켠 예측을 어떤 양의 고정 비중으로 섞어도 평균 오차가 증가했다. Gemma에서는 켠 예측을 전부 쓰는 쪽의 평균 오차가 약 4.23×10⁻⁹ 작았다. [환경과 백본에 따라 달라진 방향](experience-trust-followup.md#r5135-관계-쓰기를-살린-예측의-비중과-오차-방향)
+
+## 추가 확인을 일단 조금만 믿으면 평균과 최악의 손해를 함께 개선할까
+
+[한 가지 고정 비율의 허용 범위](../research/results/rtm-autoresearch-5137-gate-damping.json)를 계산했다. R4388 두 후보가 즉시 반영하는 약화 F의 평균 이득을 맞추려면 새 관측 전에도 약 96~98% 이상 반영해야 했다. 최악 손해를 맞추려면 약 55% 이하여야 했다. Qwen R4476은 평균 기준을 맞출 수 없었다. [조건별 경계와 적용 범위](experience-trust-followup.md#r5137-새-관측-전까지-같은-비율을-쓰는-방식의-한계)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2939,6 +2947,8 @@ check_result online_budget_gate_hold 5129-gate-hold
 check_result online_budget_gate_replace_score 5134-gate-replacement
 check_result online_budget_wait_trial 5124-wait-trial
 check_result online_budget_gate_absolute 5136-gate-absolute
+check_result online_budget_gate_strength 5135-gate-strength
+check_result online_budget_gate_damping 5137-gate-damping
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
