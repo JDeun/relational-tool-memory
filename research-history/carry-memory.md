@@ -2080,6 +2080,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [관측과 시간으로 정한 기본 판단을 관계 기억이 바꾸게 한 시험](../research/results/rtm-autoresearch-5172-gate-override.json)에서 세 내부 후보가 모두 기본 판단과 세부 판단 단독보다 평균 오차가 컸다. 두 검증 시험에서 모두 유리하다고 골랐어도 제외한 시험에서 이득이 보장되지 않았다. [행동 선택과 검산](experience-trust-followup.md#r5172-기본-규칙을-관계-기억으로-교체한-결과)
 
+## 기억을 얼마나 반영할지 정한 기록에서 바로 채택해도 될까
+
+[반영률과 채택에 서로 다른 기록을 사용한 실험](../research/results/rtm-autoresearch-5173-gate-splitselect.json)에서 기억이 기본 판단을 바꾼 상태 수가 절반가량 줄었다. 내부 세 후보 모두 같은 기록을 쓴 경우보다 평균 오차가 줄었지만, 직접 계산과 관측·시간만 쓰는 규칙이 평균에서 앞섰다. [분할별 기여와 검산](experience-trust-followup.md#r5173-반영률과-채택-판단을-분리한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3073,6 +3077,7 @@ check_result online_budget_gate_crossfit 5170-gate-crossfit --folder "$work/elap
 check_result online_budget_gate_crosscheck 5170-gate-crosscheck --folder "$work/elapsed5162"
 check_result online_budget_gate_fraction 5171-gate-fraction --folder "$work/elapsed5162"
 check_result online_budget_gate_override 5172-gate-override --folder "$work/elapsed5162"
+check_result online_budget_gate_splitselect 5173-gate-splitselect --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
