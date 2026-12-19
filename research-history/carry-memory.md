@@ -2412,6 +2412,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [시점과 단기 민감도에 따른 비교](experience-trust-followup.md#r5327-고장-중-손해가-늘어난-요청)에서 이전보다 오차가 늘어난 가장 큰 항은 확인 결과를 받은 뒤 여덟 간격 미만이고 단기 민감도가 높은 요청이었다.
 
+## 내부 조절의 결과가 Gemma에서도 재현될까
+
+[두 모델의 이전 시험](experience-trust-followup.md#r5320과-r5321-두-백본에서-관계-쓰기의-세기를-바꾼-결과)에서 Qwen과 Gemma 모두 내부에서 관계를 약하게 쓰면 출력에 같은 비율을 곱할 때보다 여덟 조합에서 오차가 조금 더 컸다. 차이의 동시 구간은 모두 0을 포함했다.
+
+## 짧은 고장에 민감한 초기 요청에서만 순서를 참고하면 어떨까
+
+[초기 요청의 신뢰도 표를 바꾼 시험](experience-trust-followup.md#r5328-단기-민감도가-큰-초기-요청만-바꾼-결과)에서 두 백본 모두 고장 중 손해는 줄고 복구 후 손해는 늘었다. 두 학습형 직접 보정에 평균으로 뒤졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3487,6 +3495,8 @@ check_result online_budget_split_trust 5323-split-trust
 check_result online_budget_group_trust 5325-group-trust
 check_result online_budget_matched_limit 5326-matched-limit
 check_result online_budget_group_shift 5327-group-shift
+check_result online_budget_strength_transfer_score 5321-strength-transfer-score
+check_result online_budget_early_trust 5328-early-trust
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

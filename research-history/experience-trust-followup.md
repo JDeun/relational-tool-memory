@@ -25825,3 +25825,69 @@ R5308의 공통 직접 예측에 자신의 신뢰도 표를 적용한 값을 p�
 과거 R5124 자료에서만 관측 단계 세 개, 확인 결과 도착 후 여덟 간격 경과 여부, R5322의 단기 민감도 여부를 조합한 12칸을 사용한다. 각 칸에서 A = Σwd², B = Σwd(y − p)로 두고 g = clip(ΣB / ΣA), λ = ΣA / 12, t = clip((B + λg) / (A + λ))로 계산한다. 비율은 [0, 4]에 제한하고 전체 A가 0이면 비율은 0으로 한다. 제한 전 확률에 대한 제곱 오차로 학습한 뒤 평가에서 확률을 제한한다. R4476 내부와 두 직접 보정은 같은 방법으로 따로 학습한다. Qwen 내부 계수를 Gemma에 그대로 적용한다.
 
 R5328과 같은 열세 대조에서 R5325 대조를 t = 1인 내부 보정으로 바꾼다. 추가 보정 제거는 p이고, 동일한 계수로 R4476 직접 보정, 쌍선형 대체, 어긋난 순서 두 방향의 평균 손실을 비교한다. 관측 및 순서 수를 유지한다. R5308의 기존 여섯 대조와 공통 직접 예측의 묶음 이득, 내부 보호 구간을 10⁻¹² 이내로 대조한다. 208개 양측 동시 95% 구간 하한이 전부 양수이고 백본별 보호 구간 40개에 손해가 없어야 채택한다. 두 모델에서 내부 계수가 하나 이상 1을 넘더라도 추가 보정을 껐을 때보다 모든 조합에서 앞서지는 못할 것으로 예상한다. R5264 재사용 탐색이다.
+
+### R5320과 R5321 두 백본에서 관계 쓰기의 세기를 바꾼 결과
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/1242c3fb) · [판독과 이전 판독 대조](../research/evaluations/rtm_carry_online_budget_strength_transfer.py) · [채점](../research/evaluations/rtm_carry_online_budget_strength_transfer_score.py) · [Gemma 원본](../research/results/rtm-autoresearch-5320-strength-gemma.npz) · [비교 원본](../research/results/rtm-autoresearch-5321-strength-transfer-score.json)
+
+**두 모델 모두 어텐션 안에서 관계를 약하게 쓰면 같은 비율을 출력에 곱할 때보다 여덟 조합 모두에서 오차가 조금 컸다.** 동시 구간은 모두 0을 포함했다. 단순 출력 곱 대비 내부 조절만의 우위를 확인하지 못해 채택하지 않았다.
+
+GB10에서 Gemma 4 E2B 리비전 `433813a669639fd7eaa83155828e9000ed357d53`을 고정했다. [첫 환경의 실패](#r5320-첫-실행-제외와-이전-판독-확인) 뒤 원본 48개를 재현한 이미지에서 동일한 29,331개 입력을 846.38초 동안 판독했다. 전체 실행에서도 원본 48개와의 최대 차이는 0이었다. 선형 대체의 세기 검산 최대 차이는 2.23×10⁻¹⁶ 미만이었다. 전체 순전파와 내부 검사의 최대 오차는 1.38×10⁻¹² 미만이었고 일반 문장 여섯 개의 로짓은 전후에 일치했다. 이 검사는 언어 능력 전체를 평가하지 않는다.
+
+Gemma에서 세 순서와 다섯 가중치를 포함한 146,415개 판독 중 145,839개가 단순 출력 곱과 10⁻⁸을 넘게 달랐다. 경로별 예측에서 10⁻¹²을 넘는 차이는 Qwen 75,800개, Gemma 89,515개였다. 같은 이력을 여러 번 쓴 횟수이므로 독립 표본 수로 해석하지 않는다.
+
+대조의 Brier 오차에서 내부 조절의 오차를 빼고 10⁶을 곱했다. 여덟 조합 평균과 내부 조절이 앞선 조합 수를 함께 표시한다.
+
+|대조|Qwen|Gemma|
+|---|---:|---:|
+|판독 뒤 곱|−0.1421 (0)|−0.0948 (0)|
+|기존 내부 판독|−0.1981 (4)|−0.1311 (4)|
+|추가 관계 보정 제거|−0.0555 (2)|+0.1123 (4)|
+|같은 세기의 직접 판독|−0.2874 (4)|−0.1195 (4)|
+|같은 세기의 쌍선형 대체|+0.0398 (4)|+0.2000 (4)|
+|기존 직접 판독|+0.3300 (8)|+0.4978 (8)|
+|기존 쌍선형 대체|+0.3823 (4)|+0.6992 (5)|
+|첫 확인|+50.6787 (8)|+50.8465 (8)|
+|약화 F|−13.6337 (4)|−13.4658 (4)|
+|일반 F|−14.3685 (4)|−14.2007 (4)|
+
+두 백본을 같은 이력으로 묶은 160개 동시 95% 구간에서 11개 하한이 양수였다. 첫 확인 대비 백본마다 네 건, Qwen의 기존 쌍선형 대체 대비 세 건이었다. 상한이 음수인 경우는 없었다. 각 백본의 내부 조절과 출력 곱, 기존 내부 모두 첫 확인보다 오차가 커진 보호 구간이 0/40이었다. 과거 묶음과 점추정의 검산 오차는 4.07×10⁻¹⁹ 미만이었다. 두 번의 채점 파일은 바이트 단위로 일치했다.
+
+저장한 입력과 원본을 이용해 검산할 수 있다. GB10 재판독은 별도 출력 디렉터리와 기존 체크포인트가 있는 격리된 환경에서 마지막 명령을 사용한다. 채택한 이미지 ID는 `sha256:e0f52cf7291c0ef6bdb2aa44fc0082b778b6360db6e92846e092b8d5ac398515`이며 이전 R5284 판독 코드와 의존성을 읽기 전용으로 연결했다. 파일 매핑에 쓸 디스크 공간이 필요하다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget
+out=research/results/rtm-autoresearch
+python -m unittest test_strength_transfer test_strength_transfer_score
+python "${p}_strength_transfer.py" --verify "$out-5320-strength-gemma.npz"
+python "${p}_strength_transfer_score.py" | cmp - "$out-5321-strength-transfer-score.json"
+# GB10
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 OMP_NUM_THREADS=4
+python "${p}_centered_port.py" --frozen-gemma "$GEMMA" "$out-5319-strength-input.npz" \
+  "$DEST/rtm-autoresearch-5320-strength-gemma.npz" \
+  b698bd0b1c7bbdca209ca7d891c0dab7206eeb1b4c9f49bd87eb64ef88f30f43 29331
+```
+
+### R5328 단기 민감도가 큰 초기 요청만 바꾼 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/94155b2b) · [모듈](../research/runtime/rtm_early_trust.py) · [평가](../research/evaluations/rtm_carry_online_budget_early_trust.py) · [시험](../tests/test_early_trust.py) · [원본](../research/results/rtm-autoresearch-5328-early-trust.json)
+
+R5327에서 고장 중 손해가 커진 항을 골라 R5323의 표를 적용하고 나머지는 R5325에 맡겼다. 이동 환경에서 첫 확인 대비 Brier 이득에 10⁶을 곱해 평균했다.
+
+|백본|고장 중 R5325|고장 중 R5328|복구 후 R5325|복구 후 R5328|
+|---|---:|---:|---:|---:|
+|Qwen|−225.35|−148.76|+1.70|−6.68|
+|Gemma|−222.11|−144.78|−2.78|−11.58|
+
+고장 중 이득이 개선된 것은 구간을 고를 때 이미 알 수 있었다. 새로 확인한 학습형 직접 보정과의 비교는 예상과 달랐다. R4476 대비 여덟 조합 평균 이득은 Qwen −0.353, Gemma −0.186이었고 R4388 대비 −1.765와 −1.598이었다. Qwen은 두 직접 보정 모두에 모든 조합에서 뒤졌다. Gemma도 R4388에 모든 조합에서 뒤졌다. 이 비교의 95% 동시 구간은 모두 0을 포함했다.
+
+두 백본 모두 R5325보다 여덟 조합 중 여섯 개에서 앞섰고 평균 이득이 각각 +0.937과 +1.074였다. 첫 확인 대비 손해 구간은 각각 8/40이었다. 양의 동시 하한은 첫 확인 대비 백본별 네 개와 Qwen의 원인 순서 어긋남 대비 두 개로 총 10/208이었다. 채택하지 않았다. 검산 오차는 최대 6.78×10⁻¹⁹ 미만이었으며 두 번의 채점 파일이 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_early_trust
+python research/evaluations/rtm_carry_online_budget_early_trust.py | cmp - research/results/rtm-autoresearch-5328-early-trust.json
+```
