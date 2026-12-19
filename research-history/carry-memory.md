@@ -2728,6 +2728,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Qwen 판독](experience-trust-followup.md#r5488-다시-쓴-원인-좌표를-qwen에서-판독한-결과), [실제 예측](experience-trust-followup.md#r5489-부분-갱신이-실제-예측에-미친-영향), [선택의 상한](experience-trust-followup.md#r5490-쓰기-선택에-첫-판단-유지를-더했을-때의-상한)과 [관측으로 답의 사용 여부를 학습하는 시험](experience-trust-followup.md#r5491-내부-판독으로-추가-확인을-아예-무시할-때를-배울-수-있을까)을 기록했다.
 
+## 확인한 답을 무시하고 다시 쓸 때
+
+[관측만 쓴 선택 결과](experience-trust-followup.md#r5491-관측만으로-반영과-무시를-결정한-결과)와 [훈련 자료에 따른 판단 차이 시험](experience-trust-followup.md#r5492-훈련-이력을-바꿔도-무시하라는-판단이-유지될-때만-답을-버릴까)을 기록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3910,6 +3914,9 @@ RTM_REFRESH=$(mktemp -d)
 python research/evaluations/rtm_carry_online_budget_confirmation_refresh.py "$RTM_QWEN" "$RTM_REFRESH"
 python research/evaluations/rtm_carry_online_budget_confirmation_revision.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_envelope.py "$RTM_PATHS"
+RTM_FORECASTS=$(mktemp -d)
+python -m unittest test_confirmation_trust
+python research/evaluations/rtm_carry_online_budget_confirmation_trust.py "$RTM_PATHS" "$RTM_FORECASTS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
