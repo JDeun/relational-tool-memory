@@ -2500,6 +2500,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 이력을 모두 채점한 결과](experience-trust-followup.md#r5358-추가-확인-대상을-바꾼-뒤-쌍의-양쪽을-채점한-결과) 과거 성적을 반영해 확인 대상을 고르면 16조건 모두 표준 고정 배정보다 평균 오차가 컸다. 배정 차이의 동시 구간은 모두 0을 포함했다.
 
+## 두 가설을 구분하는 질문을 고르면 얼마나 달라질까
+
+[기간 가정의 예상 불확실성 감소](experience-trust-followup.md#r5359-기간-가정을-구분할-확인-대상을-고른-결과)를 최대화하면 표준 고정 오류 확률을 쓸 때와 41.34%에서 선택이 달랐다. 이 수치는 확인 대상의 변화율이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3605,6 +3609,8 @@ for run in 5354 5355 5356 5357; do
   cmp "$work/rtm-autoresearch-$run-stream-request.npz" "research/results/rtm-autoresearch-$run-stream-request.npz"
 done
 check_result online_budget_stream_allocation 5358-stream-allocation
+python research/evaluations/rtm_carry_online_budget_stream_information.py --folder "$work"
+cmp "$work/rtm-autoresearch-5359-stream-information.npz" research/results/rtm-autoresearch-5359-stream-information.npz
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
