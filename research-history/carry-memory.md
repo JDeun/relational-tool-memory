@@ -1568,6 +1568,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [취약한 구간을 따로 평가한 외부 규칙](../research/results/rtm-autoresearch-3868-protected-fit.json)은 훈련 시험 다섯 개를 합쳤을 때 규칙 변경의 두 일정에서 첫 확인보다 오차가 작았다. R3456에서는 두 일정 모두 오차가 커졌다. 다섯 목표의 최솟값을 높이도록 학습해도 이전 방향 규칙을 앞선 조건은 12개 중 7개였다. 특히 훈련 다섯 개의 평균이 이미 좋았던 두 규칙 변경 구간에는 학습 과정에서 추가 비중이 거의 배정되지 않았다.
 
+## 예측이 높아지는 경우와 낮아지는 경우에 내부 기억을 다르게 읽으면 어떨까
+
+[Qwen 내부의 방향별 반영률](../research/results/rtm-autoresearch-3856-direction-reader-score.json)을 학습했다. 첫 확인과 갱신 예측이 어느 방향으로 다른지에 따라 한 번의 판독에서 나오는 두 값 중 하나를 골랐다. 이전 내부 방식과 외부 방향 규칙을 각각 12개 조건 중 4개에서 앞섰다. 같은 방향을 사용하는 직접 학습을 앞선 조건은 2개였다. 두 출력을 바꿔 써도 더 나은 경우가 많아 이 배치를 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2340,6 +2344,8 @@ check_result online_budget_shared_fallback 3820-shared-fallback
 check_result online_budget_fallback_orders 3828-fallback-orders
 check_result online_budget_direction_fit 3836-direction-fit
 check_result online_budget_protected_fit 3868-protected-fit
+python research/evaluations/rtm_carry_online_budget_direction_reader_score.py --check
+check_result online_budget_direction_reader_score 3856-direction-reader-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -17911,3 +17911,27 @@ R3836과 같은 여섯 구분에서 가중평균의 이차식을 쓰고 R3820의
 R3868의 다섯 목표 각각을 훈련 시험별로 계산해 25개 목표로 나눈다. 전체는 각 시험의 F, 취약 구간은 각각 첫 확인을 기준으로 유지한다. 동일한 목적의 평균과 R3868의 다섯 값이 일치하는지 확인한다. 방향을 포함한 주 후보에서 훈련 시험 중 하나 이상의 규칙 변경 이득이 음수인데도 평균이 양수인지 확인한다. 시험별 부호가 다를 것으로 예상한다.
 
 R3836의 여섯 구분에서 25개 차이의 최솟값을 최대화한다. 가중평균 최적화와 직접 계산의 상하한을 기록하고 방향과 크기를 구분한 두 방식의 달성 가능성을 비교한다. 이동 방향만 구분하면 훈련 목표 25개를 모두 달성하지 못할 것으로 예상한다. 최고 하한을 달성한 표를 고정해 개발 시험에서 R3868 방향 방식 대비 12개 중 8개 이상 우위와 기존 R3820 목표 다섯 개 전부를 요구한다. 학습 중 보지 못한 조합은 0.8로 둔다. 훈련에 개발 정답을 넣지 않으며 새로운 독립 시험으로 해석하지 않는다.
+
+### R3856 방향별 내부 판독을 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/0f48419c) · [학습](../research/evaluations/rtm_carry_online_budget_direction_reader.py) · [채점](../research/evaluations/rtm_carry_online_budget_direction_reader_score.py) · [48개 비교 및 구간별 결과](../research/results/rtm-autoresearch-3856-direction-reader-score.json)
+
+[순서 331301](../research/results/rtm-autoresearch-3837-direction.npz) · [시간](../research/results/rtm-autoresearch-3837-direction.json)
+
+[순서 331302](../research/results/rtm-autoresearch-3838-direction.npz) · [시간](../research/results/rtm-autoresearch-3838-direction.json)
+
+[순서 331303](../research/results/rtm-autoresearch-3839-direction.npz) · [시간](../research/results/rtm-autoresearch-3839-direction.json)
+
+[순서 331304](../research/results/rtm-autoresearch-3840-direction.npz) · [시간](../research/results/rtm-autoresearch-3840-direction.json)
+
+[순서 331305](../research/results/rtm-autoresearch-3841-direction.npz) · [시간](../research/results/rtm-autoresearch-3841-direction.json)
+
+| 개발 시험 | 내부 | 직접 학습 | 관계 제거 | 두 출력 반전 | R3808 내부 | R3836 외부 |
+|---|---:|---:|---:|---:|---:|---:|
+| R3086 | 41.7128 | 41.9148 | 40.5255 | 37.2634 | 40.0187 | 45.7789 |
+| R3246 | 27.2175 | 28.4532 | 30.1329 | 34.3234 | 31.7251 | 36.1914 |
+| R3456 | −1.7772 | −0.9035 | −0.4078 | 0.0113 | 0.4733 | −0.2162 |
+
+첫 확인 대비 Brier 감소량의 10⁶배다. 6,971개 입력의 평균 반영률은 다섯 학습 순서 중 네 번 하락 방향에서 더 높았다. 두 출력을 뒤집은 대조보다 나은 조건은 4/12였다. R3808과 R3836을 각각 4/12에서 앞섰고 직접 학습 및 관계 제거보다는 각각 2/12에서 앞섰다. 보호 구간별 손해 수는 4·2·9개로 R3808과 같았다. R3456 시점 이동 규칙 변경 구간은 −168.5948과 −167.9087로 예상대로 R3808보다 손해가 줄지 않았다. 동시 하한이 양수인 비교는 0/48이었다. 이 후보를 채택하지 않았다.
+
+시간 합계는 내부 학습 182.02초, 직접 학습 0.753초였다. 공통 계산과 초기화를 뺀 판독 합계는 내부 15.57초, 관계 제거 15.77초, 직접 0.00785초였다. 일반 문장 여섯 개의 로짓은 매번 같았다. 내부 판독 검산 차이는 9.10×10⁻¹² 미만이었다. 두 채점 파일이 같았고, 채점 검산의 최대 차이는 2.79×10⁻¹⁶ 미만이었다. 다섯 학습 순서는 같은 자료를 공유하므로 독립 시험 수를 늘리지 않는다.
