@@ -2452,6 +2452,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 변화의 기여를 분리한 결과](experience-trust-followup.md#r5343-고장-기간-변경과-추가-확인의-기여를-분리한-결과)에서 통상 환경에서는 추가 확인의 기여가 더 컸다. 이동 환경에서는 기간 가정 변경의 평균 기여가 더 컸으나 두 기여의 차이에 대한 동시 구간은 0을 포함했다.
 
+## 새 관측 뒤에만 정정을 제한하면 나아질까
+
+[관측 전후를 맞바꾼 실험](experience-trust-followup.md#r5344-새-관측이-도착한-뒤에만-정정을-제한한-결과)에서 이동 환경의 복구 후 평균이 양수로 돌아섰지만 넷째 일정에서는 손해가 남았다. 두 백본 모두 첫 확인에 뒤진 구간 수가 8개에서 10개로 늘었다.
+
+## 새 관측 전후의 선택 확률만 조절하면 충분할까
+
+[두 정책의 무작위 선택 한계](experience-trust-followup.md#r5345-정정-제한-시점을-무작위로-선택할-때의-한계)에서 R5341과 R5342의 선택 확률을 정답에 맞춰도 두 모델 모두 전달 고장 중 손해를 피하지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3542,6 +3550,8 @@ check_result online_budget_duration_reweight 5340-duration-reweight
 check_result online_budget_duration_internal 5341-duration-internal
 check_result online_budget_duration_interval 5342-duration-interval
 check_result online_budget_duration_value 5343-duration-value
+check_result online_budget_duration_trigger 5344-duration-trigger
+check_result online_budget_timing_limit 5345-timing-limit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
