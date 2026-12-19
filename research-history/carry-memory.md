@@ -2600,6 +2600,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [다음 확인의 전달 오류를 예측](experience-trust-followup.md#r5386-선택된-확인의-답으로-다음-전달-오류를-예측한-결과)할 때 초기화보다 통상 환경에서 평균 오차가 작고 이동 환경에서는 컸다. 28개 동시 구간 모두 0을 포함했다.
 
+## 앞선 답이 다음 쌍의 신뢰도를 얼마나 바꾸는가
+
+[답을 확인한 뒤의 단기 가정 확률](experience-trust-followup.md#r5387-선택된-답에-따른-사전-확률의-변화)은 일반 관측과 첫 확인을 모두 썼을 때보다 초기값 근처에 머물렀다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3734,6 +3738,8 @@ check_result online_budget_stream_interval 5383-stream-interval
 check_result online_budget_stream_interval_fit 5384-stream-interval-fit
 check_result online_budget_stream_interval_score 5385-stream-interval-score
 check_result online_budget_stream_feedback 5386-stream-feedback
+python research/evaluations/rtm_carry_online_budget_stream_feedback_paths.py --output "$work/check.npz"
+cmp "$work/check.npz" research/results/rtm-autoresearch-5387-stream-feedback-paths.npz
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
