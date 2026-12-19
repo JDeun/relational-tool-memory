@@ -24247,3 +24247,69 @@ R5264의 공통 실패와 R5279의 오류율별 차이를 보고 정한 탐색 �
 공통 입력은 상수, 답이 도착한 뒤의 세 단계, 도착 후 경과 시간, 확인된 답의 방향, 당시와 현재의 답 확률, p, d, 짧은 지속 기간 가설에 따른 변화, 원래와 현재 쓰기 쌍의 각 16개 값이다. 답이 도착하기 전에는 d가 0이다. 재판독 전에는 현재 쓰기에 처음 쓰기를 사용한다. 새 관측과 재판독을 소급해 쓰지 않는다. 관계 판독은 Qwen R4388과 R4476에서 각 세 원인 순서에 대해 두 값씩 tanh를 적용한 뒤 세 순서 평균을 뺀다. 첫 판독과 현재 판독을 모두 사용한다. 직접 계산도 같은 입력과 세 번의 판독 기회를 받는다. 공통 입력만으로 재학습한 대조, 같은 가중치에서 관계 신호만 0으로 바꾼 대조, 두 판독을 함께 한 칸 순환한 대조를 둔다. 추가 도구 호출은 없다. 각 학습 순서를 따로 적합하고 예측별 손실을 다섯 순서에서 평균한다.
 
 두 후보, 네 조건과 평균 각각에서 직접 계산, 공통 입력 재학습, 관계 제거, 순환, 첫 확인, 약화 F, 일반 F에 대한 일곱 Brier 이득을 보고한다. 이력별 배정을 재계산하고 동일 이력의 두 일정을 공유한다. 환경별 시드 528001·528002로 층화 재표집 20,000회, 70개 차이에 대한 표준화 절대편차 최댓값의 양측 동시 95% 구간을 쓴다. 다음 독립 시험 진입에는 각 후보의 네 조건에서 양의 동시 하한 28개와 첫 확인 대비 20개 보호 구간 손해 10⁻¹⁴ 이하를 요구한다. 두 후보 중 하나 이상이 이동 환경의 두 고장 구간에서 약화 F보다 손해를 줄이지만 두 후보 모두 네 조건에서 직접 계산에 우세하지 못할 것으로 예상한다. 고장 구간은 고장 도중 두 일정으로 정하며 복구 뒤의 두 일정은 별도로 보고한다.
+
+### R5265 요청마다 관계를 다시 읽을 때 추가되는 이득
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/1621638f) · [계산](../research/evaluations/rtm_carry_online_budget_variance_increment.py) · [원본](../research/results/rtm-autoresearch-5265-variance-increment.json)
+
+R5264의 고정된 예측과 같은 이력에서 요청별 판독으로 바뀐 부분만 분리했다. 자기 훈련 평균에 비해 Brier 오차가 줄어든 양에 10⁶을 곱했다. 양수이면 개선이다. 대괄호는 150개 추정치에 대한 양측 동시 95% 구간이다.
+
+|후보|내부 판독 100%|직접 계산 100%|두 방식의 추가 이득 차이|내부 판독 10%|
+|---|---:|---:|---:|---:|
+|Qwen R4388|−1.262 [−3.696, +1.173]|−1.993|+0.731 [−2.082, +3.545]|−0.025 [−0.251, +0.200]|
+|Gemma R4388|−1.445 [−3.771, +0.882]|−1.993|+0.548 [−2.240, +3.337]|+0.004 [−0.187, +0.195]|
+|Qwen R4476|−2.225 [−8.240, +3.790]|−1.748|−0.477 [−5.100, +4.145]|−0.071 [−0.623, +0.480]|
+
+정답을 보고 두 단계에서 공통으로 쓸 비율을 각각 고른 경우도 계산했다. 이 값은 배포할 규칙의 검증 점수가 아니다. 아래 두 오른쪽 열의 단위는 앞 표와 같다.
+
+|후보|중간 반영률|재판독 후 반영률|최적 비율에서 약화 F 대비 이득|동시 구간으로 계산한 이득 상한|
+|---|---:|---:|---:|---:|
+|Qwen R4388|0%|5.23%|−14.724|+11.950|
+|Gemma R4388|0%|17.31%|−14.687|+9.915|
+|Qwen R4476|55.77%|0%|−14.102|+14.448|
+
+예상대로 10%만 반영해도 두 후보의 점추정치가 음수였다. 내부 판독의 추가 이득이 직접 계산보다 크다는 양의 동시 하한은 없었다. 두 단계의 비율을 각각 최적화한 점추정치도 세 후보 모두 약화 F에 미달했다. 세 상한은 모두 양수이므로 이 방식의 우위가 불가능하다고 단정할 수 없다. 원본 채점과 분해식의 최대 검산 오차는 2.87×10⁻¹⁶ 미만이었고 두 번의 실행 결과가 바이트 단위로 일치했다.
+
+
+### R5264 독립 시험 재현 순서
+
+기존 결과 검산은 저장된 관측과 서명된 정답으로 실행한다. 아래 경로에는 새 정답을 요청하는 명령이 없다. R5265의 사전 검사는 별도로 R5124 자료를 읽는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_variance
+out=research/results/rtm-autoresearch
+python "${p}_forecasts.py"
+python "${p}_seal.py"
+python "${p}_trial.py" | cmp - "$out-5264-variance-trial.json"
+python "${p}_increment.py" | cmp - "$out-5265-variance-increment.json"
+```
+
+관측부터 별도로 재실행하려면 이번 시험의 출력이 아직 없는 작업 공간에서 시작한다. 빈 임시 폴더를 지정하고 Qwen과 Gemma의 기존 모델 경로를 사용한다. 아래 마지막 명령까지는 새 시험의 정답을 읽지 않는다. 출력이 달라지면 기존 정답 봉인과 같은 실험으로 간주할 수 없다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_variance
+out=research/results/rtm-autoresearch
+work=$(mktemp -d)
+python "${p}_precheck.py" > "$out-5255-variance-precheck.json"
+python "${p}_domains.py" --folder "$work"
+python "${p}_panel.py" --folder "$work"
+python "${p}_inputs.py" --folder "$work"
+for i in 0 1 2 3
+do
+  OMP_NUM_THREADS=4 python "${p}_predict.py" --panel "$i" --model "$QWEN"
+  python "${p}_value.py" "$i"
+  python "${p}_duration.py" "$i"
+done
+python "${p}_export.py"
+input="$out-5245-variance-input.npz"
+hash=$(python -c 'import sys,hashlib,pathlib; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' "$input")
+rows=$(python -c 'import sys,numpy as np; print(len(np.load(sys.argv[1])["x"]))' "$input")
+OMP_NUM_THREADS=4 python research/evaluations/rtm_carry_online_budget_centered_port.py --frozen-gemma "$GEMMA" "$input" "$out-5246-variance-gemma.npz" "$hash" "$rows"
+python "${p}_export.py" --verify "$out-5246-variance-gemma.npz"
+python "${p}_forecasts.py" --create
+python "${p}_seal.py"
+```

@@ -2220,6 +2220,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5279 판정 결과](experience-trust-followup.md#r5279-정상-경험으로-수정-문턱을-정한-결과)에서 두 내부 후보 모두 오류율 1%를 가정한 첫 판독의 평균 순이득이 양수로 바뀌었지만 직접 계산에는 미달했다. [R5280 계획](experience-trust-followup.md#r5280-직접-규칙으로-정정했을-때의-실제-오차를-경험으로-학습하면-고장에-더-잘-대응할까)은 과거의 도구 예측 오차에서 정정의 가치를 학습한다.
 
+## 기억을 조금만 반영하면 나을까
+
+[R5265의 요청별 기여도](experience-trust-followup.md#r5265-요청마다-관계를-다시-읽을-때-추가되는-이득)에서 내부 판독을 10% 반영한 세 후보 중 둘이 자기 훈련 평균보다 뒤졌다. 두 단계에서 쓸 비율을 정답에 맞춰 골라도 세 후보 모두 약화 F보다 평균 오차가 컸다. 표본 오차를 고려하면 우위 가능성을 배제할 수는 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3250,6 +3254,7 @@ check_result online_budget_binding_outcome 5273-binding-outcome
 check_result online_budget_binding_bound 5274-binding-bound
 check_result online_budget_variance_trial 5264-variance-trial
 check_result online_budget_binding_margin 5279-binding-margin
+check_result online_budget_variance_increment 5265-variance-increment
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
