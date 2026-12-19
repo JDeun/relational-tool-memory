@@ -2044,6 +2044,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [시점별로 손해를 다시 계산](../research/results/rtm-autoresearch-5162-gate-elapsed.json)하니 가장 취약한 한 고장 구간에서 손해의 95.9~97.8%가 답이 도착한 요청과 다음 요청에 집중됐다. [확신의 강도 대신 두 요청이 지났는지를 학습에 쓴 결과](../research/results/rtm-autoresearch-5163-gate-clockfit.json)에서는 세 후보 모두 R5161보다 평균 오차와 최악의 손해가 줄었다. 약화 F보다 평균 오차가 작은 후보는 없었다. [비교와 검산](experience-trust-followup.md#r5162와-r5163-답이-도착한-뒤의-시간을-구분한-결과)
 
+## 경과 시간을 바꿔 넣어도 성능이 좋아질까
+
+[가중치를 고정하고 시간 정보만 교체](../research/results/rtm-autoresearch-5164-gate-clockswap.json)하니 세 후보 모두 항상 직후라고 알려 준 경우가 실제 시간보다 평균 오차와 최악 손해가 작았다. 반대로 시간을 바꾸면 평균은 더 좋고 최악 손해는 컸다. R5163의 개선이 정확한 시간 판독에서 왔다는 해석은 지지되지 않았다. [대조별 점수](experience-trust-followup.md#r5164-학습한-시계를-고정하거나-뒤집은-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3027,6 +3031,7 @@ check_result online_budget_gate_timing 5160-gate-timing
 check_result online_budget_gate_coupled 5161-gate-coupled
 check_result online_budget_gate_elapsed 5162-gate-elapsed --folder "$work/elapsed5162"
 check_result online_budget_gate_clockfit 5163-gate-clockfit --folder "$work/elapsed5162"
+check_result online_budget_gate_clockswap 5164-gate-clockswap --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
