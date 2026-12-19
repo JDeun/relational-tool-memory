@@ -22119,3 +22119,27 @@ python research/evaluations/rtm_carry_online_budget_gate_hold.py | cmp - researc
 [관측](../research/results/rtm-autoresearch-5091-observations.json.gz) · [모델 입력](../research/results/rtm-autoresearch-5095-replication-inputs.npz) · [두 번째 추가 답 분포](../research/results/rtm-autoresearch-5108-wait-value.npz) · [두 번째 지속 기간 비교](../research/results/rtm-autoresearch-5112-wait-duration.npz)
 
 세 번째 반복까지 49,152개 요청을 검산했다. 기존 이력을 포함한 누적 식별자는 798,976개였다. 두 번째 반복에서도 예측에 쓰인 추가 답의 두 가능성을 계산하고 이후 관측을 바꿨을 때 앞선 예측이 달라지지 않는지 점검했다. 새 정답은 요청하지 않았다.
+
+### R5092·5096 네 반복 관측 완료와 재현 절차
+
+[관측 코드](../research/evaluations/rtm_carry_online_budget_wait_domains.py) · [개입 및 중복 검사](../research/evaluations/rtm_carry_online_budget_wait_panel.py) · [전달 경로 입력](../research/evaluations/rtm_carry_online_budget_wait_inputs.py) · [네 번째 관측 원본](../research/results/rtm-autoresearch-5092-observations.json.gz) · [네 번째 입력](../research/results/rtm-autoresearch-5096-replication-inputs.npz)
+
+32개 로컬 HTTP·MCP 집합에서 1,024개 이력, 65,536개 요청을 수집했다. 기존 749,824개에 이번 요청을 포함한 식별자 집합 크기는 815,360이었다. 네 반복에서 입력을 구성하고 각 집합의 원본과 검산한 이력의 해시를 대조했다. 이 단계에서는 정답을 요청하지 않았다.
+
+|반복|집합 번호|관측|경로 입력|검산 후 누적 식별자|
+|---|---|---|---|---:|
+|0|5057~5064|R5089|R5093|766,208|
+|1|5065~5072|R5090|R5094|782,592|
+|2|5073~5080|R5091|R5095|798,976|
+|3|5081~5088|R5092|R5096|815,360|
+
+저장된 네 반복을 재검산하려면 아래 두 명령을 실행한다. 원본 생성은 R5057을 등록한 시점의 결과 디렉터리와 새 시험 스크립트가 있는 별도 작업 공간에서 먼저 `python "${p}_domains.py" --folder "$folder"`를 실행한다. 실행 시 로컬 HTTP 및 MCP 표준 입출력 도구를 사용한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_wait
+folder=$(mktemp -d)
+python "${p}_panel.py" --folder "$folder"
+python "${p}_inputs.py" --folder "$folder"
+```
