@@ -86,6 +86,7 @@ def evaluate(
     gate_type=ternary.Gate,
     penalty=None,
     unsplit=None,
+    trainer=None,
 ):
     def compress(panel, info, cuts):
         _, q, group, b, c = ternary.observations(panel, info, cuts)
@@ -131,7 +132,12 @@ def evaluate(
                         == frozen["results"][f"{arm}/{mode}"]["thresholds"]
                     )
                 train_data = [compress(panels[i], reads[i], cuts) for i in train]
-                logits, trace = fit(train_data, main, gate_type, penalty)
+                if trainer is None:
+                    logits, trace = fit(train_data, main, gate_type, penalty)
+                else:
+                    logits, trace = trainer(
+                        train_data, main, gate_type, penalty, mode, train
+                    )
                 weights[mode].append(
                     {
                         "train": train,

@@ -2056,6 +2056,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답을 미리 보고 공통 규칙을 고른 검사](../research/results/rtm-autoresearch-5166-gate-clockbound.json)에서 이전에 불가능하던 내부 세 후보에 모두 해가 있었다. 직접 계산과 독립 행렬도 가능했고 관계 쓰기를 끄면 불가능했다. 학습이나 독립 시험에서의 우위를 보장하지 않는다. [경계와 검산](experience-trust-followup.md#r5166-두-시간대의-공통-규칙을-검산한-결과)
 
+## 가장 많이 놓친 기준을 중심으로 학습하면 일반화될까
+
+[목표와의 차이를 줄인 학습](../research/results/rtm-autoresearch-5167-gate-margins.json)에서 세 후보 모두 훈련 자료의 최대 미달 폭을 평균 76~79% 줄였다. 그러나 한 시험씩 제외한 평가에서는 세 후보 모두 평균 오차가 증가했다. [학습과 평가의 차이](experience-trust-followup.md#r5167-가장-많이-미달한-조건을-우선해-학습한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3042,6 +3046,7 @@ check_result online_budget_gate_clockfit 5163-gate-clockfit --folder "$work/elap
 check_result online_budget_gate_clockswap 5164-gate-clockswap --folder "$work/elapsed5162"
 check_result online_budget_gate_notime 5165-gate-notime --folder "$work/elapsed5162"
 check_result online_budget_gate_clockbound 5166-gate-clockbound --folder "$work/elapsed5162"
+check_result online_budget_gate_margins 5167-gate-margins --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
