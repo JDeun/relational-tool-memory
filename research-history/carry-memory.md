@@ -2336,6 +2336,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5303의 도구 계열별 재표집](experience-trust-followup.md#r5303-도구-계열별-재표집과-묶음-제외-결과)에서 여덟 차이의 동시 95% 구간 모두 0을 포함했다. 수집 반복을 하나씩 빼면 여섯 조건에서 방향이 바뀔 수 있었다.
 
+## 원인 연결을 잘 고치면 실제 예측도 좋아질까
+
+[R5304의 도구 결과 재생](experience-trust-followup.md#r5304-연결-복구가-실제-도구-결과-예측에-미친-영향)에서 Qwen R4388의 내부 예측기에 내부 정정을 적용하면 직접 정정보다 여덟 조건 모두 오차가 컸다. 원인 연결 정확도의 이득은 이 예측기의 성능으로 이어지지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3390,6 +3394,7 @@ check_result online_budget_repair_signal 5300-repair-signal
 check_result online_budget_repair_equal_mass 5301-repair-equal-mass
 check_result online_budget_repair_midrank 5302-repair-midrank
 check_result online_budget_midrank_blocks 5303-midrank-blocks
+check_result online_budget_repair_outcomes 5304-repair-outcomes
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
