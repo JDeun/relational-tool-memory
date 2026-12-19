@@ -2192,6 +2192,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5271의 짝지은 비교](experience-trust-followup.md#r5271-재판독이-있던-이력만-비교한-결과)에서 433개 이력의 첫 판단을 새 판단으로 교체한 순이득 차이는 −0.040%포인트였다. 두 시점의 점수를 평균하면 +0.049%포인트였다. 두 차이 모두 동시 구간에 0을 포함했다. 오류율 1%에서는 네 방식 모두 연결 정확도를 낮췄다.
 
+## 다른 판정기가 동의해야 고치면 정상 기억을 더 잘 보존할까
+
+[R5272의 개발 시험](experience-trust-followup.md#r5272-별도-판정기의-동의와-점수-차이를-요구한-결과)에서 재판독 때 정상 훼손율이 1.22%에서 0.51%로 줄었다. 오류 복구율도 26.17%에서 22.13%로 낮아졌다. 실제로 오류가 1%뿐이라면 이 규칙으로도 재판독에서 손해가 남는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3214,6 +3218,7 @@ check_result online_budget_variance_precheck 5255-variance-precheck
 check_result online_budget_variance_increment 5265-variance-precheck --archive
 check_result online_budget_binding_context 5269-binding-context
 check_result online_budget_binding_paired 5271-binding-paired
+check_result online_budget_binding_veto 5272-binding-veto
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
