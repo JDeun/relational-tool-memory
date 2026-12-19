@@ -25647,3 +25647,40 @@ Qwen 내부, R4476 직접 보정, R4388 직접 보정은 각각 자신의 R5308 
 R5322 첫 실행에서 각각의 정보만 쓸 때는 두 기준 모두 불가능했고 세 정보를 함께 쓰면 모두 가능했다. R5323의 실제 학습 결과를 읽기 전에 나머지 세 쌍을 등록한다. 경과 시간과 단기 민감도, 경과 시간과 원인 순서의 방향, 단기 민감도와 원인 순서의 방향으로 72칸을 네 개씩 세분한다. 각 288칸 표에 R5322와 같은 두 기준과 96개 제약을 적용한다. 선택한 두 정보가 모두 같은 576칸의 이차식을 합치고, 72칸으로 다시 합치면 R5315와 10⁻¹² 이내로 같아야 한다. 모든 후보 표와 상한의 가중치를 유리수로 검산한다.
 
 경과 시간과 단기 민감도를 쓰면 원인 순서의 방향으로 칸을 나누지 않아도 두 기준이 가능할 것으로 예상한다. 나머지 두 쌍에서는 적어도 하나가 일반 F 기준에 미달할 것으로 예상한다. 이 판정은 R5308의 내부 판독을 포함한 예측값을 고정한 채 칸 선택에만 정보를 더하거나 뺀다. 내부 판독을 제거한 시험과는 구분한다. 정답을 본 계수를 학습에 넘기지 않는다.
+
+### R5322와 R5324 경과 시간이 필요한 조합
+
+[단일·전체 분할 등록](https://github.com/JDeun/relational-tool-memory/commit/5f9e2f3e) · [쌍 등록](https://github.com/JDeun/relational-tool-memory/commit/a6d20881) · [계수 계산](../research/evaluations/rtm_carry_online_budget_observable_limit.py) · [쌍 검산](../research/evaluations/rtm_carry_online_budget_observable_pairs.py) · [R5322 원본](../research/results/rtm-autoresearch-5322-observable-limit.json) · [R5324 원본](../research/results/rtm-autoresearch-5324-observable-pairs.json)
+
+**확인 후 지난 시간과 단기 민감도를 함께 구분하면 두 환경의 기준을 모두 만족하는 표가 존재했다.** 경과 시간과 원인 순서의 방향을 함께 구분해도 가능했다. 반면 경과 시간을 빼고 나머지 두 정보만으로 칸을 구분하면 정답을 미리 알아도 불가능했다. 이 결론은 시간 경계가 여덟 요청 간격이고 두 끝점과 관측 분할이 고정된 이번 실험에 한정한다.
+
+기존의 72칸을 더 나눈 뒤 두 백본이 하나의 표를 공유했다. 기준은 여덟 조합, 두 백본, 전체와 다섯 보호 구간의 총 96개다. 아래 수치는 Brier 오차 기준을 넘긴 최소 여유에 10⁶을 곱했다. 음수는 어떤 표도 넘을 수 없는 상한이며 양수는 실제로 찾은 표의 하한이다. 양수끼리의 크기로 최적 성능의 순위를 정할 수 없다.
+
+|추가한 정보|칸 수|일반 F 기준|R5314 최선 대조 기준|판정|
+|---|---:|---:|---:|---|
+|없음|72|−4.80934|−4.80934|불가능|
+|경과 시간|144|−0.00499|−0.00116|불가능|
+|단기 민감도|144|−0.68653|−0.67643|불가능|
+|원인 순서의 방향|144|−6.97459|−6.97459|불가능|
+|경과 시간과 단기 민감도|288|+4.06474|+1.83202|가능|
+|경과 시간과 원인 순서의 방향|288|+0.41796|+0.37135|가능|
+|단기 민감도와 원인 순서의 방향|288|−0.03460|−0.03460|불가능|
+|세 정보 모두|576|+3.97154|+1.60095|가능|
+
+R5315의 이차식 계수와 대조한 최대 차이는 8.14×10⁻²⁰ 미만이었다. R5322와 R5324를 각각 두 번 실행해 원본이 일치했다. 모든 판정에서 표와 가중치에 대한 유리수 검산을 통과했다. 사전 예상과 일치했다. 이력과 보호 구간의 정답을 사용한 계산이다. 실제 신뢰도 학습에는 이 계수를 쓰지 않았다. 원인 순서의 방향을 칸 선택에서 뺀 경우에도 R5308의 내부 판독은 예측에 남는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_observable_limit test_observable_pairs
+python research/evaluations/rtm_carry_online_budget_observable_limit.py | cmp - research/results/rtm-autoresearch-5322-observable-limit.json
+python research/evaluations/rtm_carry_online_budget_observable_pairs.py | cmp - research/results/rtm-autoresearch-5324-observable-pairs.json
+```
+
+### R5320 첫 실행 제외와 이전 판독 확인
+
+[제외한 전체 출력](../research/results/rtm-autoresearch-5320-strength-rejected.npz) · [원본 48개 입력](../research/results/rtm-autoresearch-5320-control-input.npz) · [재검산 출력](../research/results/rtm-autoresearch-5320-strength-controls.npz)
+
+GB10에서 첫 컨테이너의 python 실행 파일이 없어 python3으로 실행했다. vllm/vllm-openai:v0.32.0 이미지(`befccf0e7e40`)에서 전체 순전파 검산 오차는 최대 1.31×10⁻¹² 미만이었으나 R5284와 대조한 48개 원본의 최대 차이는 내부 판독 4.73×10⁻⁵, 쌍선형 대체 3.20×10⁻⁶ 수준이었다. 세기를 조절한 입력의 쌍선형 검산도 최대 5.88×10⁻⁶ 수준으로 등록한 10⁻⁸을 넘었다. 이 판독은 채점에 사용하지 않는다.
+
+같은 모델과 코드를 rtm:prefix-7be408d 이미지(`e0f52cf7291c`)에서 원본 48개만으로 실행했다. R5284의 다섯 가중치와 세 판독, 네 출력에서 최대 차이는 정확히 0이었다. 두 실행은 네트워크를 차단한 컨테이너에 CPU 네 개, 메모리 7GiB 한도를 적용했다. 이미지 내부의 어느 차이가 원인인지는 분리하지 않았다.
