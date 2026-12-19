@@ -21926,3 +21926,16 @@ R5057~5088에서 네 도구 종류 × 두 환경 × 네 반복을 로컬 HTTP·M
 주 후보는 다음 관측 또는 재판독이 있을 때까지 첫 확인을 유지한다. 대조 17개는 같은 방식으로 훈련한 직접·관계 제거·쌍선형 근사·작은 신경망·독립 행렬·초기 전용·현재 전용, 같은 가중치에서 관계 쓰기 제거·변화량 제거·현재로 대체, 첫 확인 유지, 같은 시점까지 기다린 일반 F·약화 F·원인별 결과만 정정, 기다리지 않은 일반 F·약화 F·동일한 R5056 내부 후보이다. 기다리지 않은 내부 후보도 두 번째 답이 도착하기 전에는 첫 확인을 유지한다. 같은 입력에 따른 관측과 도구 개입, 판독 기회, 학습 예산을 맞추고 백본 자체의 비용은 별도 기록한다. 시간·장비 비용이 같다고 주장하지 않는다.
 
 R4920처럼 이력을 하나씩 빼고 배정을 다시 계산한 의사값과 층화 재표집 20,000회로 단측 95% 하한을 구한다. 환경별 시드는 512401·512402다. 세 후보 × 네 전체 조건 × 17개 대조의 204개 비교를 함께 보정한다. 후보별 68개 하한이 전부 양수이며 첫 확인 대비 보호 구간 20개에서 10⁻¹⁴ 초과 손해가 없어야 한다. 사전 예상은 세 후보 중 둘 이상에서 기다리지 않은 같은 계수보다 최악의 보호 구간 손해가 작고, 같은 시간까지 기다린 약화 F를 이기는 전체 조건은 각 후보 두 개 이하이며, 전체 통과가 없다는 것이다. 이 시험은 로컬 도구 생성 과정에서의 새 이력과 시간 변화에 한정한다.
+
+### R5057–5064 첫 반복과 R5115 채점 사전 검사
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/fdeebffb) · [관측과 개입](../research/evaluations/rtm_carry_online_budget_wait_domains.py) · [중복 검사](../research/evaluations/rtm_carry_online_budget_wait_panel.py) · [첫 반복](../research/results/rtm-autoresearch-5089-observations.json.gz) · [입력](../research/results/rtm-autoresearch-5093-replication-inputs.npz) · [사전 검사 원본](../research/results/rtm-autoresearch-5115-wait-precheck.json)
+
+첫 여덟 집합의 요청 16,384건은 기존 749,824개와 식별자가 모두 달랐다. 첫 검사 시점에서 새 정답을 요청하지 않았다. 과거 R4920에서 R5056의 3개 후보 × 11개 학습 및 입력 제거 방식 × 4개 반복 × 24개 점수를 새 예측·채점 코드로 복원했다. 3,168개 값의 최대 차이는 7.05×10⁻¹⁹ 이하였다. 관측한 부분이 같은 경로의 예측 차이는 7.36×10⁻¹⁴ 이하, 이력 제외와 직접적인 쌍 열거를 포함한 수치 대조의 최대 차이는 3.08×10⁻¹⁶ 이하였다. 204개 비교의 공동 보정도 같은 과거 자료로 시험했다. 이 검산에 새 시험의 정답이나 예측을 사용하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_wait
+python "${p}_precheck.py" | cmp - research/results/rtm-autoresearch-5115-wait-precheck.json
+```
