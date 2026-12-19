@@ -1936,6 +1936,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정정 비중을 학습한 R5049](../research/results/rtm-autoresearch-5049-gate-fit.json)에서 Qwen R4476은 여덟 조건 모두 직접 계산보다 오차가 작았다. 같은 가중치로 관계 쓰기를 끈 경우보다 나은 곳은 네 곳이었다. Qwen 두 후보와 Gemma 한 후보 모두 각 자료의 고정 규칙에 여덟 번 모두 뒤졌고 첫 확인보다 손해인 구간은 40개 중 17~19개였다. [학습과 비교표](experience-trust-followup.md#r5049-정정-비중을-학습한-결과) · [자료 검산](../research/results/rtm-autoresearch-5048-gate-audit.json)
 
+## 관계 기억을 지우고 다시 쓰면 모델의 판단이 돌아올까
+
+[Qwen3.5-0.8B-Base의 두 후보를 실행한 R5051](../research/results/rtm-autoresearch-5051-gate-live.json)에서 64개 입력 묶음을 각각 시험했다. 128회 모두 관계 쓰기를 끄면 정정 비중이 바뀌었다. 원래 입력을 다시 쓰면 모든 비중이 정확히 돌아왔다. 정답을 보지 않은 연결 검사다. [33개 비교의 요청별 검산 R5050](../research/results/rtm-autoresearch-5050-gate-replay.json)에서도 R5049의 승수와 손해 구간이 재현됐다. [검사 범위와 재현](experience-trust-followup.md#r5051-실제-qwen에서-관계를-지웠다가-복원한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2881,6 +2885,7 @@ check_result online_budget_branch_step 5038-branch-step
 check_result online_budget_branch_replay 5039-branch-replay
 check_result online_budget_gate_moments 5048-gate-audit
 check_result online_budget_gate_fit 5049-gate-fit
+check_result online_budget_gate_replay 5050-gate-replay
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
