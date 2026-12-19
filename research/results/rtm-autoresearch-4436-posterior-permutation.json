@@ -1,0 +1,475 @@
+{
+  "draws": 20000,
+  "maxError": 3.3881317890172014e-20,
+  "records": {
+    "4352/all/difference": {
+      "adjusted": 1.0,
+      "count": 13555,
+      "max": -5.617774160523522e-09,
+      "maxAt": [
+        3086,
+        110
+      ],
+      "min": -2.2482749210134232e-07,
+      "minAt": [
+        3456,
+        77
+      ],
+      "nonpositive": 768,
+      "p": 0.6777661116944153,
+      "point": -8.75994804496294e-08,
+      "positiveStable": false,
+      "sd": 1.8899976079728862e-07
+    },
+    "4352/all/internal": {
+      "adjusted": 1.0,
+      "count": 17274,
+      "max": 1.1904708324689936e-08,
+      "maxAt": [
+        3456,
+        77
+      ],
+      "min": -3.9991903141601767e-07,
+      "minAt": [
+        3456,
+        159
+      ],
+      "nonpositive": 767,
+      "p": 0.863706814659267,
+      "point": -3.0330208645547425e-07,
+      "positiveStable": false,
+      "sd": 2.762847311471269e-07
+    },
+    "4352/change/difference": {
+      "adjusted": 1.0,
+      "count": 13732,
+      "max": 6.538899048521662e-07,
+      "maxAt": [
+        3086,
+        110
+      ],
+      "min": -1.5001933460129067e-06,
+      "minAt": [
+        3086,
+        143
+      ],
+      "nonpositive": 767,
+      "p": 0.6866156692165392,
+      "point": -7.456281635570873e-07,
+      "positiveStable": false,
+      "sd": 1.4719994436058111e-06
+    },
+    "4352/change/internal": {
+      "adjusted": 1.0,
+      "count": 3259,
+      "max": 2.45133894183022e-06,
+      "maxAt": [
+        3086,
+        6
+      ],
+      "min": 4.254649638773373e-07,
+      "minAt": [
+        3086,
+        110
+      ],
+      "nonpositive": 0,
+      "p": 0.16299185040747963,
+      "point": 1.7758354169144887e-06,
+      "positiveStable": false,
+      "sd": 1.7923820848940778e-06
+    },
+    "4352/matchedReturn/difference": {
+      "adjusted": 0.9155542222888856,
+      "count": 762,
+      "max": 1.5134752843827692e-06,
+      "maxAt": [
+        3086,
+        110
+      ],
+      "min": 5.33907470636748e-07,
+      "minAt": [
+        3086,
+        134
+      ],
+      "nonpositive": 0,
+      "p": 0.038148092595370234,
+      "point": 1.2855066902513263e-06,
+      "positiveStable": false,
+      "sd": 6.691747669061915e-07
+    },
+    "4352/matchedReturn/internal": {
+      "adjusted": 1.0,
+      "count": 1277,
+      "max": 1.9442404848274697e-06,
+      "maxAt": [
+        3086,
+        35
+      ],
+      "min": 1.9780206948505196e-07,
+      "minAt": [
+        3086,
+        134
+      ],
+      "nonpositive": 0,
+      "p": 0.06389680515974201,
+      "point": 1.4070793480035591e-06,
+      "positiveStable": false,
+      "sd": 8.462750835850048e-07
+    },
+    "4352/returnedFault/difference": {
+      "adjusted": 1.0,
+      "count": 19951,
+      "max": -1.3362621900570122e-06,
+      "maxAt": [
+        3086,
+        132
+      ],
+      "min": -2.1283529280058815e-06,
+      "minAt": [
+        3086,
+        135
+      ],
+      "nonpositive": 768,
+      "p": 0.9975501224938753,
+      "point": -2.013099911221683e-06,
+      "positiveStable": false,
+      "sd": 7.282445009784535e-07
+    },
+    "4352/returnedFault/internal": {
+      "adjusted": 1.0,
+      "count": 10515,
+      "max": 1.0452562650802515e-06,
+      "maxAt": [
+        3086,
+        132
+      ],
+      "min": -3.758350079210307e-07,
+      "minAt": [
+        3246,
+        68
+      ],
+      "nonpositive": 756,
+      "p": 0.5257737113144343,
+      "point": -7.106417868037662e-08,
+      "positiveStable": false,
+      "sd": 1.136381769821876e-06
+    },
+    "4388/all/difference": {
+      "adjusted": 1.0,
+      "count": 16662,
+      "max": -8.195399969047645e-08,
+      "maxAt": [
+        3086,
+        132
+      ],
+      "min": -3.942699329932832e-07,
+      "minAt": [
+        3456,
+        159
+      ],
+      "nonpositive": 768,
+      "p": 0.8331083445827708,
+      "point": -2.861397992974391e-07,
+      "positiveStable": false,
+      "sd": 2.9786563541040684e-07
+    },
+    "4388/all/internal": {
+      "adjusted": 1.0,
+      "count": 14687,
+      "max": 1.1996418915874813e-07,
+      "maxAt": [
+        3246,
+        13
+      ],
+      "min": -5.032410938467888e-07,
+      "minAt": [
+        3456,
+        159
+      ],
+      "nonpositive": 766,
+      "p": 0.7343632818359082,
+      "point": -2.8090078710637636e-07,
+      "positiveStable": false,
+      "sd": 4.472356089436735e-07
+    },
+    "4388/change/difference": {
+      "adjusted": 1.0,
+      "count": 3954,
+      "max": 2.445235073078521e-06,
+      "maxAt": [
+        3086,
+        110
+      ],
+      "min": 9.126626396327773e-07,
+      "minAt": [
+        3086,
+        143
+      ],
+      "nonpositive": 0,
+      "p": 0.1977401129943503,
+      "point": 1.9020455567066402e-06,
+      "positiveStable": false,
+      "sd": 2.2123198449393743e-06
+    },
+    "4388/change/internal": {
+      "adjusted": 1.0,
+      "count": 1811,
+      "max": 5.127634899560458e-06,
+      "maxAt": [
+        3456,
+        71
+      ],
+      "min": 3.4548444558369214e-06,
+      "minAt": [
+        3086,
+        143
+      ],
+      "nonpositive": 0,
+      "p": 0.09059547022648867,
+      "point": 4.710988090348881e-06,
+      "positiveStable": false,
+      "sd": 3.3085046424936053e-06
+    },
+    "4388/matchedReturn/difference": {
+      "adjusted": 1.0,
+      "count": 1265,
+      "max": 1.8706739345968904e-06,
+      "maxAt": [
+        3086,
+        12
+      ],
+      "min": 4.367218296364439e-07,
+      "minAt": [
+        3086,
+        134
+      ],
+      "nonpositive": 0,
+      "p": 0.06329683515824208,
+      "point": 1.7011291831900689e-06,
+      "positiveStable": false,
+      "sd": 9.881310668923856e-07
+    },
+    "4388/matchedReturn/internal": {
+      "adjusted": 1.0,
+      "count": 1872,
+      "max": 2.9080389106759694e-06,
+      "maxAt": [
+        3086,
+        35
+      ],
+      "min": 1.6536416908611538e-08,
+      "minAt": [
+        3086,
+        134
+      ],
+      "nonpositive": 0,
+      "p": 0.09364531773411329,
+      "point": 2.355344995698434e-06,
+      "positiveStable": false,
+      "sd": 1.4949694949901095e-06
+    },
+    "4388/returnedFault/difference": {
+      "adjusted": 1.0,
+      "count": 17884,
+      "max": -1.271309126874129e-07,
+      "maxAt": [
+        3086,
+        132
+      ],
+      "min": -2.1159825291366148e-06,
+      "minAt": [
+        3246,
+        45
+      ],
+      "nonpositive": 768,
+      "p": 0.8942052897355133,
+      "point": -1.7937190294575974e-06,
+      "positiveStable": false,
+      "sd": 1.400544951013685e-06
+    },
+    "4388/returnedFault/internal": {
+      "adjusted": 1.0,
+      "count": 16044,
+      "max": 7.803856686672986e-07,
+      "maxAt": [
+        3086,
+        132
+      ],
+      "min": -2.2941202719289306e-06,
+      "minAt": [
+        3246,
+        45
+      ],
+      "nonpositive": 767,
+      "p": 0.8022098895055247,
+      "point": -1.7058447215254484e-06,
+      "positiveStable": false,
+      "sd": 2.0478166164652877e-06
+    },
+    "4424/all/difference": {
+      "adjusted": 1.0,
+      "count": 6518,
+      "max": 2.214616509876313e-07,
+      "maxAt": [
+        3246,
+        13
+      ],
+      "min": -3.7120645511230932e-09,
+      "minAt": [
+        3246,
+        228
+      ],
+      "nonpositive": 1,
+      "p": 0.32593370331483423,
+      "point": 1.1512796389149807e-07,
+      "positiveStable": false,
+      "sd": 2.558761367274347e-07
+    },
+    "4424/all/internal": {
+      "adjusted": 1.0,
+      "count": 8844,
+      "max": 4.8969611146163184e-08,
+      "maxAt": [
+        3246,
+        228
+      ],
+      "min": -1.027929626326836e-08,
+      "minAt": [
+        3086,
+        205
+      ],
+      "nonpositive": 9,
+      "p": 0.4422278886055697,
+      "point": 1.3112681606085716e-08,
+      "positiveStable": false,
+      "sd": 9.48839324482543e-08
+    },
+    "4424/change/difference": {
+      "adjusted": 1.0,
+      "count": 13030,
+      "max": -3.2047291399802614e-07,
+      "maxAt": [
+        3246,
+        105
+      ],
+      "min": -1.083911416556271e-06,
+      "minAt": [
+        3246,
+        5
+      ],
+      "nonpositive": 768,
+      "p": 0.6515174241287935,
+      "point": -8.676687230329068e-07,
+      "positiveStable": false,
+      "sd": 1.666275673514763e-06
+    },
+    "4424/change/internal": {
+      "adjusted": 1.0,
+      "count": 4626,
+      "max": 5.74237277059149e-07,
+      "maxAt": [
+        3456,
+        71
+      ],
+      "min": -8.638458729151997e-08,
+      "minAt": [
+        3086,
+        205
+      ],
+      "nonpositive": 1,
+      "p": 0.2313384330783461,
+      "point": 3.528730137782039e-07,
+      "positiveStable": false,
+      "sd": 5.052340208727784e-07
+    },
+    "4424/matchedReturn/difference": {
+      "adjusted": 1.0,
+      "count": 14969,
+      "max": -8.135756558527837e-08,
+      "maxAt": [
+        3086,
+        70
+      ],
+      "min": -1.2138514170555766e-06,
+      "minAt": [
+        3086,
+        44
+      ],
+      "nonpositive": 768,
+      "p": 0.7484625768711565,
+      "point": -3.537358316711428e-07,
+      "positiveStable": false,
+      "sd": 5.268603253847757e-07
+    },
+    "4424/matchedReturn/internal": {
+      "adjusted": 1.0,
+      "count": 16103,
+      "max": -3.515082074248018e-09,
+      "maxAt": [
+        3086,
+        35
+      ],
+      "min": -4.029988093351399e-07,
+      "minAt": [
+        3246,
+        1
+      ],
+      "nonpositive": 768,
+      "p": 0.8051597420128993,
+      "point": -3.0779077689116563e-07,
+      "positiveStable": false,
+      "sd": 3.531091612485508e-07
+    },
+    "4424/returnedFault/difference": {
+      "adjusted": 1.0,
+      "count": 14703,
+      "max": -2.443996881853994e-08,
+      "maxAt": [
+        3246,
+        205
+      ],
+      "min": -6.994969976022672e-07,
+      "minAt": [
+        3456,
+        79
+      ],
+      "nonpositive": 768,
+      "p": 0.7351632418379082,
+      "point": -4.0535935316749955e-07,
+      "positiveStable": false,
+      "sd": 8.15963617338765e-07
+    },
+    "4424/returnedFault/internal": {
+      "adjusted": 1.0,
+      "count": 14089,
+      "max": -4.2876460189500614e-08,
+      "maxAt": [
+        3246,
+        228
+      ],
+      "min": -2.4262362712308094e-07,
+      "minAt": [
+        3456,
+        64
+      ],
+      "nonpositive": 768,
+      "p": 0.7044647767611619,
+      "point": -1.680356079679253e-07,
+      "positiveStable": false,
+      "sd": 3.1497821367536574e-07
+    }
+  },
+  "registration": "911c068cccb1224652cc50bafb0b42c128014976",
+  "run": 4436,
+  "sdRatioRange": [
+    0.992494259322452,
+    1.0093774283460073
+  ],
+  "seed": 443601,
+  "sources": {
+    "4352": "cf0007087864402ea89f82e0047a4a613aa2503652b183c09fd9810d4b676c56",
+    "4388": "d06f1d6cebf874cc120cbefb5f853846413a5f6b67be393db62b2f337ba272d3",
+    "4424": "c6c55b3c500d91c4a63c9d031f0bce94186de68b77974ea2a03737cfb82a97ca"
+  },
+  "stable": []
+}

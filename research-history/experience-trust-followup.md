@@ -19269,3 +19269,101 @@ R4452의 개발 점수를 열기 전 훈련 계산에서 전면 갱신으로부�
 R4453~4457은 동일한 Qwen3.5-0.8B 내부와 직접 결합, 혼합 미분, 작은 신경망을 비교한다. R4458~4462는 독립 행렬이다. 추가 관측, 판독 수, 가중치 수, 초기값과 순서 331301~331305, 32,742행, 6,971개 판독 및 Adam 0.01의 80회 갱신을 유지한다. 훈련 Brier 차이와 미분을 축별 이차식과 요청별 예측식으로 검산한다. 별도의 집단 보상 제거는 하지 않는다.
 
 R4476의 내부와 직접, 혼합 미분, 작은 신경망, 같은 가중치의 쌍선형 근사, 관계 제거, 독립 행렬, 충돌 좌표만 0, 비충돌 좌표만 0, 전면 갱신, 첫 확인, F, R4164 내부, R4388 내부, R4452 내부를 비교한다. 시드 447601~447606의 20,000회 짝지은 묶음 재표집을 세 개발 시험에서 적용한다. 168개 단측 95% 동시 하한이 모두 양수이고 60개 보호 구간 모두 첫 확인에 손해가 없어야 후보가 된다. R4452 내부보다 과반에서 나아지되 관계 쓰기를 끈 두 고정 비율보다 과반에서 나아지지 못할 것으로 예상한다.
+
+### R4424 공통 효과를 제거한 훈련의 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/c15b65ca) · [훈련](../research/evaluations/rtm_carry_online_budget_posterior_projected.py) · [채점](../research/evaluations/rtm_carry_online_budget_posterior_projected_score.py) · [원본](../research/results/rtm-autoresearch-4424-posterior-projected.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4401-projected.npz) · [처리 시간](../research/results/rtm-autoresearch-4401-projected.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4402-projected.npz) · [처리 시간](../research/results/rtm-autoresearch-4402-projected.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4403-projected.npz) · [처리 시간](../research/results/rtm-autoresearch-4403-projected.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4404-projected.npz) · [처리 시간](../research/results/rtm-autoresearch-4404-projected.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4405-projected.npz) · [처리 시간](../research/results/rtm-autoresearch-4405-projected.json)
+
+독립 행렬의 [순서 331301](../research/results/rtm-autoresearch-4406-projected-direct.npz) · [순서 331302](../research/results/rtm-autoresearch-4407-projected-direct.npz) · [순서 331303](../research/results/rtm-autoresearch-4408-projected-direct.npz) · [순서 331304](../research/results/rtm-autoresearch-4409-projected-direct.npz) · [순서 331305](../research/results/rtm-autoresearch-4410-projected-direct.npz) · [처리 시간](../research/results/rtm-autoresearch-4410-projected-times.json)
+
+전체 2,880개 집단 중 720개는 변화량 행렬의 계수가 0이고 2,160개는 유효 차원이 3이었다. 공통 효과 제거 후 선형 계수 절댓값의 합은 24.8785에서 8.7173으로 줄었고 집단별 선형 계수 합의 최대 절댓값은 5.32×10⁻¹³ 미만이었다. 공통 효과를 뺀 요청별 계산과 훈련 손실 및 미분의 차이는 각각 5.03×10⁻¹⁵과 1.24×10⁻¹⁴ 미만이었다. R4388과 입력, 사용 여부, 이차 항, 순서가 일치했다.
+
+첫 확인 대비 Brier 감소량과 R4400에서 정의한 실제 이력 배정 이득 D에 10⁶을 곱했다. 시험별 네 조건을 동일하게 가중했다.
+
+| 시험 | 내부 | 직접 | 독립 행렬 | 관계 제거 | R4388 | 내부 D | 내부 D − 직접 D |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 45.2861 | 44.8667 | 43.6315 | 45.3533 | 44.8429 | −0.0360 | 0.2793 |
+| R3246 | 37.6829 | 37.7926 | 38.4401 | 37.8189 | 36.5818 | −0.0067 | −0.3803 |
+| R3456 | −12.1381 | −11.7013 | −9.4443 | −12.4769 | −10.9073 | 0.0821 | 0.4463 |
+
+예상대로 12개 조건 중 7개에서 내부 D가 R4388보다 커졌고 전면 갱신을 앞선 조건은 6개에서 5개로 줄었다. 내부 D가 양수인 곳은 8개, 직접의 D보다 큰 곳은 10개였다. 세 시험의 평균이 모두 양수여야 한다는 요건에 미달했다. 고장 후 복귀에서는 내부 D가 양수인 곳이 4개였고 직접의 D를 이긴 곳이 6개였다. 평균 D는 내부 −0.1680과 직접 0.2373이었다. 전체 조건에서 조절할 때 예측이 달라지는 경우 중 원인 확률 반영을 줄인 비중은 38.48%, 원인별 결과는 44.80%였다.
+
+전체 오차는 직접보다 6곳, 혼합 미분·쌍선형 근사·R4164에 각각 4곳, 독립 행렬·R4388에 각각 5곳, 작은 신경망·원인 반영률 고정·F에 각각 8곳, 원인별 결과 반영률 고정에 7곳, 첫 확인에 9곳에서 작았다. 첫 확인에 뒤진 보호 구간은 내부 19개와 직접 18개였다. R3456 시점 이동 규칙 변경에서 −238.189와 −237.443이었다. 144개 단측 95% 동시 하한이 모두 0 이하였다. 채택하지 않았다.
+
+다섯 순서의 학습 시간 합은 내부 185.158초, 직접 0.931초, 독립 행렬 0.715초였다. 공통 처리와 초기화 제외 판독은 내부 15.785초, 관계 제거 16.034초, 직접 0.00808초, 독립 행렬 0.00447초였다. 여섯 일반 문장의 로짓과 관계 제거 중립성을 확인했다. 판독 검산 오차는 8.87×10⁻¹², 같은 관측 경로 사이의 차이는 3.09×10⁻¹³ 미만이었다. 두 번의 채점 결과가 같았다. 각 비교의 평균과 하한, 이력 배정 분해, 기존 대조값을 재계산한 최대 오차는 7.59×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_posterior_projected
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "$p.py" --independent
+python "${p}_score.py" --check
+python "${p}_score.py"
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치를 쓰면 학습 명령을 생략한다.
+
+### R4436 배정 이득의 이력별 민감도와 무작위 배정 비교
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/911c068c) · [코드](../research/evaluations/rtm_carry_online_budget_posterior_permutation.py) · [원본](../research/results/rtm-autoresearch-4436-posterior-permutation.json)
+
+같은 집단 안에서 각 이력이 다른 이력의 두 판독값을 받을 때의 오차를 행렬로 구했다. 두 일정과 모든 방법에 같은 일대일 순열을 썼다. 아래는 12개 조건 평균의 내부 배정 이득 D와 직접 계산의 배정 이득을 뺀 차이다. 이득과 최솟값에 10⁶을 곱했다. 최솟값은 같은 이력 하나를 행과 열에서 모두 뺀 768가지 경우 중 가장 작은 값이다. p는 무작위 순열 20,000회 중 관측값 이상이 나오는 비중에 한 번의 관측을 더해 계산한 단측 값이며 표에는 다중 비교 보정 전 값을 적었다.
+
+| 후보와 구간 | D | 최솟값 | p | 직접 대비 차이 | 최솟값 | p |
+|---|---:|---:|---:|---:|---:|---:|
+| R4352 전체 | −0.3033 | −0.3999 | 0.8637 | −0.0876 | −0.2248 | 0.6778 |
+| R4388 전체 | −0.2809 | −0.5032 | 0.7344 | −0.2861 | −0.3943 | 0.8331 |
+| R4424 전체 | 0.0131 | −0.0103 | 0.4422 | 0.1151 | −0.0037 | 0.3259 |
+| R4388 규칙 변경 | 4.7110 | 3.4548 | 0.0906 | 1.9020 | 0.9127 | 0.1977 |
+| R4388 출처 일치 복귀 | 2.3553 | 0.0165 | 0.0936 | 1.7011 | 0.4367 | 0.0633 |
+| R4388 고장 후 복귀 | −1.7058 | −2.2941 | 0.8022 | −1.7937 | −2.1160 | 0.8942 |
+
+R4388의 규칙 변경과 출처 일치 복귀에서 이력 하나로 부호가 바뀐다는 예상은 빗나갔다. 다만 출처 일치 복귀의 내부 D는 R3086 이력 134를 빼면 0.0165까지 줄었다. R4424의 전체 D는 9가지 경우에 0 이하였고 직접 대비 차이는 R3246 이력 228을 뺀 한 경우에만 0 이하였다. 24개 중 가장 작은 보정 전 p는 R4352 출처 일치 복귀의 직접 대비 차이에서 0.03815였다. 본페로니 보정 후 최솟값은 0.91555였다. 안정적인 배정 효과의 기준을 통과한 후보와 구간은 없었다. 교환 가능성 자체는 입증되지 않았고 구간도 같은 자료를 보고 골랐으므로 독립 검정이 아니다.
+
+크기 1부터 7까지 가상 행렬의 모든 순열에서 구한 평균과 분산을 계산식과 비교했다. 모든 행과 열을 하나씩 직접 제외한 값도 검산했다. 실제 자료에서 순열 표준편차와 정확한 식의 비율은 0.99249~1.00938이었고 기존 배정 효과와 비교한 최대 오차는 3.39×10⁻²⁰ 미만이었다. 두 번 계산한 파일이 같았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_posterior_permutation.py
+python "$p" --check
+python "$p"
+```
+
+### R4452 원인 판단과 원인별 결과의 변화 방향으로 조절할 축을 결정한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/a00cd58f) · [계산](../research/evaluations/rtm_carry_online_budget_posterior_route.py) · [원본](../research/results/rtm-autoresearch-4452-posterior-route.json)
+
+R4388의 판독과 학습 순서를 유지했다. 원인 판단과 원인별 결과의 변화가 반대 방향일 때 원인 반영률만 조절하고, 그 밖에는 결과 반영률만 조절했다. 두 방향을 정하는 계산은 모델 밖에서 수행했다. 훈련 자료에서 전부 반영한 예측으로부터 각 축을 따라 움직일 고정 비중은 충돌 때 0, 그 밖에 0.39930이었다. 각각 예측 차이와 전달 확률이 0이 아닌 89,149개와 152,057개 경로 시점을 썼다.
+
+| 시험 | 내부 | 직접 | 독립 행렬 | 두 고정 비율 | 반대 선택 | 전면 갱신 | 충돌 비중 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| R3086 | 45.9169 | 45.6466 | 47.1785 | 41.5965 | 44.2769 | 45.3533 | 3.2524% |
+| R3246 | 37.4137 | 37.6323 | 36.8589 | 35.6131 | 36.9868 | 37.8189 | 2.7069% |
+| R3456 | −12.1583 | −12.0734 | −11.4896 | −10.6299 | −11.2372 | −12.4769 | 2.8545% |
+
+마지막 열은 전체 요청에서 전달 확률로 가중한 충돌 비중이다. 나머지는 첫 확인 대비 Brier 감소량의 10⁶배이며 네 조건을 동일 가중했다. 12개 조건 평균에서 충돌 비중은 2.9379%였다. 첫 확인 대비 충돌 시점과 나머지 시점의 기여가 각각 −1.5017과 25.2258이었다. 전면 갱신을 기준으로 바꾸면 0.0988과 0.0602였다. 원본 contributions는 이 다섯 값을 배율 적용 전 순서대로 저장했다.
+
+예상과 달리 고장 후 복귀 구간에서 반대 선택보다 나은 곳은 5개뿐이었다. 전체 조건에서는 두 고정 비율을 8곳에서 앞서 이 예상도 빗나갔다. 전체 오차가 전면 갱신, 반대 선택, 혼합 미분, 작은 신경망, 첫 확인보다 작은 경우는 각각 9곳이었다. 직접에 5곳, 독립 행렬과 R4164에 각각 4곳, 쌍선형 근사·R4388·결과만 조절·F에 각각 8곳, 원인만 조절에 6곳에서 앞섰다. 첫 확인보다 뒤진 보호 구간은 내부와 직접이 각각 19개였다. 168개 단측 95% 동시 하한이 모두 0 이하였다. 채택하지 않았다.
+
+동일한 관측 경로에서 판독 후 예측 차이는 1.75×10⁻¹³ 미만이었다. 두 번의 결과가 같았고 기존 대조, 축을 반대로 선택했을 때의 항등식, 기여도 합, 비교 평균과 하한을 재계산한 오차는 5.17×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_posterior_route.py
+python "$p" --check
+python "$p"
+```

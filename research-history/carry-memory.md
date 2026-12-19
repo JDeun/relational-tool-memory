@@ -1694,6 +1694,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 반영률을 함께 교환한 R4400](../research/results/rtm-autoresearch-4400-posterior-exchange.json)에서 R4352가 고장 후 복귀 때 전면 갱신보다 나았던 이유는 집단 공통 효과로 설명됐다. 올바른 이력에 배정한 이득은 12곳 중 4곳에서만 양수였고 평균은 음수였다. R4388도 이 검사를 통과하지 못했다. 다만 규칙 변경과 출처 일치 복귀에서는 R4388의 실제 배정이 각각 10곳에서 교환보다 나았다. 새 자료에서 확인하기 전까지는 탐색 결과다.
 
+## 집단 공통 효과를 빼고 학습하면 이력에 더 알맞은 판단을 할까
+
+[세 가지 변화의 공통 효과를 훈련에서 제거한 R4424](../research/results/rtm-autoresearch-4424-posterior-projected.json)에서는 12개 중 8개 조건에서 실제 이력 배정이 무작위 배정보다 나았다. 고장 후 복귀에서는 4개에 그쳤다. 최종 오차는 6개 조건에서 직접 계산보다 작았지만 관계를 끄면 7개 조건에서 더 좋았다. 144개 비교에서 양의 동시 하한은 없었다.
+
+## 배정 효과가 이력 하나에 좌우됐을까
+
+[이력 768개를 하나씩 빼고 20,000회 순열을 비교한 R4436](../research/results/rtm-autoresearch-4436-posterior-permutation.json)에서 R4388의 규칙 변경과 출처 일치 복귀의 배정 이득은 어느 한 이력을 빼도 양수였다. 그러나 무작위 배정과 비교해 보정 기준을 통과한 구간은 세 후보 모두 없었다. R4424의 전체 배정 이득은 이력 하나를 빼는 768가지 경우 중 9가지에서 0 이하였다.
+
+## 원인과 결과의 예측 방향이 반대일 때만 원인 반영을 줄이면 어떨까
+
+[이미 학습한 두 반영률 중 하나를 선택한 R4452](../research/results/rtm-autoresearch-4452-posterior-route.json)는 전체 12개 개발 조건 중 9곳에서 전부 반영하는 규칙보다 나았다. 같은 선택 규칙을 쓰는 직접 계산보다 나은 곳은 5곳이었다. 168개 단측 동시 하한이 모두 0 이하고 보호 구간 19개에서 첫 확인보다 손해를 봐 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2534,6 +2546,13 @@ python research/evaluations/rtm_carry_online_budget_posterior_selective_score.py
 check_result online_budget_posterior_selective_score 4388-posterior-selective
 python research/evaluations/rtm_carry_online_budget_posterior_exchange.py --check
 check_result online_budget_posterior_exchange 4400-posterior-exchange
+python research/evaluations/rtm_carry_online_budget_posterior_projected.py --check
+python research/evaluations/rtm_carry_online_budget_posterior_projected_score.py --check
+check_result online_budget_posterior_projected_score 4424-posterior-projected
+python research/evaluations/rtm_carry_online_budget_posterior_permutation.py --check
+check_result online_budget_posterior_permutation 4436-posterior-permutation
+python research/evaluations/rtm_carry_online_budget_posterior_route.py --check
+check_result online_budget_posterior_route 4452-posterior-route
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
