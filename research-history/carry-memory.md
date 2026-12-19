@@ -2664,6 +2664,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [사전 등록](experience-trust-followup.md#r5475-직접-계산을-유지하고-일부-이력에서만-내부-판독을-쓰면-충분할까)에서 기존 자료에 한정해 계산 비용을 고려한 이력별 선택의 가능성을 점검한다.
 
+## 같은 시간 안에 처리한 입력 수
+
+[Qwen 판독 시간 결과](experience-trust-followup.md#r5474-같은-시간-한도에서의-판독-결과)와 [같은 내부 계산을 더 빠르게 하는 실험](experience-trust-followup.md#r5476-고정된-마지막-층의-두-선형-연산을-미리-계산하면-내부-판독이-빨라질까)을 구분해 기록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3817,6 +3821,7 @@ python -m unittest test_confirmation_inputs test_confirmation_binding
 python -m unittest test_confirmation_evidence
 python -m unittest test_confirmation_choices test_confirmation_score test_confirmation_seal
 python -m unittest test_confirmation_timing
+python research/evaluations/rtm_carry_online_budget_confirmation_timing.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
