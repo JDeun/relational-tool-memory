@@ -1,4 +1,4 @@
-"""R5361. Measure the predictive gain for observations strictly after reply arrival."""
+"""R5362. Measure the predictive gain for observations strictly after reply arrival."""
 
 import json
 
@@ -6,7 +6,7 @@ import numpy as np
 import rtm_carry_online_budget_stream_information_score as study
 import torch
 
-REG = "c2e1d9255bbf678e3acb8be29fd7b7441c5b74cf"
+REG = "df904785063186e68afdaa0f7e96e16c8482ab9e"
 VALUES = (
     "ac5cbf47cc88c983797fa5568fdc754fe9c21e6265c5e54fba7947a1a9049d7f",
     "61e4197d14228316fc61f32e2b1101b5b999445cd6aa52092cb116e603b8915c",
@@ -54,13 +54,16 @@ def score(i, t, old, steps, flips, prob, values, log, ratio, archive):
     start = at(u)
     end = at(63)
     delta = end - start
-    unexpected = steps[h, 6] > u
-    expected = request.choices(x, z, p[0])[0]
-    check = np.where(bit, expected, 1 - expected)
-    err = float(abs(np.exp(start) - check)[unexpected].max(initial=0))
-    empty = steps[h, 7] <= u
-    err = max(err, float(abs(delta[empty]).max(initial=0)))
+    # Ordinary observations continue between and after the eight checks.
+    total = np.zeros_like(delta)
+    previous = start
+    for k in range(int(u.min()) + 1, 64):
+        current = at(np.maximum(k, u))
+        total += current - previous
+        previous = current
+    err = float(abs(total - delta).max())
     assert err < 1e-10 and np.isfinite(delta).all(), err
+    np.testing.assert_array_equal(delta[u == 63], 0.0)
     block = (alloc * delta).mean((-2, -1)) * 2
     np.testing.assert_allclose(block[3], delta.mean((-2, -1)), atol=1e-12, rtol=0)
     return np.column_stack((block.T, np.zeros(8))), err
@@ -73,6 +76,7 @@ def report(path=info.DEST):
     panels = []
     error = 0.0
     counts = []
+    empty = 0
     for i in range(4):
         data = request.pred.inputs.path(i)
         val = request.evidence.held.value.path(i)
@@ -98,6 +102,7 @@ def report(path=info.DEST):
                 past["logRatio"],
                 z["weights"],
             )
+        empty += int((steps[:, 5] + 2 == 63).sum())
         counts.append((steps[:, 6:] <= steps[:, 5, None] + 2).sum(0).tolist())
         rows = []
         for t in range(2):
@@ -107,6 +112,7 @@ def report(path=info.DEST):
             error = max(error, err)
             rows.append(block)
         panels.append(np.stack(rows, axis=1))
+    assert empty == 385
     blocks = np.stack(panels).reshape(4, 2, 4, 2, len(METHODS)).transpose(1, 0, 2, 3, 4)
     avg, se, ok, c = prior.simultaneous(blocks[..., :1] - blocks[..., 1:])
     assert avg.size == 32
@@ -125,7 +131,7 @@ def report(path=info.DEST):
                 ]
             results[env + "/" + name] = row
     return {
-        "run": 5361,
+        "run": 5362,
         "registration": REG,
         "values": VALUES,
         "weights": study.PACK,
@@ -134,6 +140,7 @@ def report(path=info.DEST):
         "exploratory": True,
         "methods": METHODS,
         "alreadyReceived": counts,
+        "emptySuffix": empty,
         "draws": prior.partial.DRAWS,
         "seeds": prior.partial.SEEDS,
         "blocks": blocks.tolist(),

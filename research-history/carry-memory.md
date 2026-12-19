@@ -2512,6 +2512,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [후속 기록 검산 실패](experience-trust-followup.md#r5361-검사-시점과-일반-관측을-혼동한-검산-실패)는 여덟 번째 검사 뒤에 남은 일반 관측을 무시한 데서 발생했다. 이 실행은 성능 판정에서 제외했다.
 
+## 추가 확인 뒤 들어오는 관측도 더 잘 예측할까
+
+[답변이 도착한 뒤의 관측](experience-trust-followup.md#r5362-일반-관측을-포함한-후속-기록의-로그-점수)에서는 이동 환경의 두 일정 모두에서 정보 가치 배정이 무작위보다 좋았다. 통상 환경에서는 두 가정의 오류 확률 차이만 쓴 배정에 뒤졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3621,6 +3625,7 @@ python research/evaluations/rtm_carry_online_budget_stream_information.py --fold
 cmp "$work/rtm-autoresearch-5359-stream-information.npz" research/results/rtm-autoresearch-5359-stream-information.npz
 check_result online_budget_stream_information_score 5360-stream-information-score
 # R5361 stopped before scoring. The corrected check is documented in the follow-up.
+check_result online_budget_stream_suffix 5362-stream-suffix
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
