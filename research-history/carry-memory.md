@@ -2100,6 +2100,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [처음 신호와 변화량을 곱하는 층](../research/runtime/rtm_reinforcement_trust.py)은 재판독 이후에만 정정한다. 내부 세 후보가 모두 변화량만 읽을 때보다 평균 오차가 작았다. [Qwen R4388](../research/results/rtm-autoresearch-5177-gate-reinforcement.json)이 직접 계산보다 10/12개 조건에서 앞섰지만 같은 가중치 관계 제거와 약화 F에는 각각 6/12개였다. [시험별 이득과 검산](experience-trust-followup.md#r5177-처음-신호와-변화량을-곱한-결과)
 
+## 과거 판독과 최근 판독 중 어느 쪽을 바꾸면 이득이 사라질까
+
+[관측 조건이 비슷한 행에서 판독을 교체](../research/results/rtm-autoresearch-5179-gate-linkswap.json)하면 Qwen R4388의 평균 오차가 과거 판독만 바꿀 때보다 최근 판독만 바꿀 때 더 커졌다. 과거 판독만 바꾸면 세 시험 중 두 곳에서는 오히려 평균 오차가 줄었다. [교체와 복원 결과](experience-trust-followup.md#r5179-과거와-최근-판독을-따로-교체한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3098,6 +3102,7 @@ check_result online_budget_gate_repeatgap 5174-gate-repeatgap --folder "$work/el
 check_result online_budget_gate_intersection 5175-gate-intersection --folder "$work/elapsed5162"
 check_result online_budget_gate_poolphase 5176-gate-poolphase --folder "$work/elapsed5162"
 check_result online_budget_gate_reinforcement 5177-gate-reinforcement --folder "$work/elapsed5162"
+check_result online_budget_gate_linkswap 5179-gate-linkswap --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
