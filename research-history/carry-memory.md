@@ -1616,6 +1616,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답을 사용한 상한 R4032](../research/results/rtm-autoresearch-4032-sign-bound.json)에서 R3456의 변화 시점을 옮긴 규칙 변경 구간은 일정마다 312개 요청이 있었다. 후속 판독 이후에 보정으로 예측을 바꿀 수 있었던 요청은 두 일정 모두 0개였다. 초기 판독부터 허용해도 기존 신호의 방향을 유지하면 크기를 정답에 맞게 조절해도 손해가 남았다. 첫 확인과 고정 갱신 중 정답에 가까운 쪽을 처음부터 자유롭게 고를 때는 손해를 피할 수 있었다. 이미 학습한 두 계열에서 단순히 기다리거나 신호를 줄이는 방식의 한계다.
 
+## 같은 교정을 Qwen 2B, OLMo, Gemma에서 읽으면
+
+[Qwen3.5-0.8B에서 학습한 교정을 그대로 옮긴 R3960](../research/results/rtm-autoresearch-3960-centered-port.json)에서 Gemma E2B는 직접 계산보다 12개 조건 중 10개에서 오차가 작았다. 관계 쓰기를 끈 대조보다 나은 경우는 6개였다. Qwen3.5-2B는 두 대조 각각에 0개, OLMo 2 1B는 각각 2개에서 앞섰다. 세 모델 144개 비교의 동시 하한 중 양수는 없었다. 이 시험은 같은 개발 이력과 고정한 가중치를 사용했다. 백본별 재학습의 효과는 측정하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2411,6 +2415,9 @@ check_result online_budget_both_writes_score 4004-both-writes
 python research/evaluations/rtm_carry_online_budget_confirm_sign.py --check
 check_result online_budget_confirm_sign 4020-confirm-sign
 check_result online_budget_sign_bound 4032-sign-bound
+python research/evaluations/rtm_carry_online_budget_centered_port_score.py --check
+check_result online_budget_centered_port_score 3960-centered-port
+python research/evaluations/rtm_carry_online_budget_contrast_audit.py 3960
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
