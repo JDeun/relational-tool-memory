@@ -2536,6 +2536,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [내부 예측을 일부만 섞은 결과](experience-trust-followup.md#r5367-한-요청에서-두-예측을-섞은-결과)는 두 예측 중 하나를 무작위로 쓰는 방법보다 좋았다. 같은 혼합에서 관계 보정을 제거해도 차이가 뚜렷하지 않았다.
 
+## 신뢰 비율만으로 해결할 수 있는 범위
+
+[모든 비율의 상한](experience-trust-followup.md#r5368-고장-기간에-따라-두-예측을-섞을-때의-상한)을 계산했다. 두 모델 모두 보호 조건을 유지하면서 가장 높은 단일 대조 평균을 넘기려면 지금의 두 비율 외에도 바꿔야 할 것이 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3651,6 +3655,7 @@ check_result online_budget_stream_switch 5364-stream-switch
 check_result online_budget_stream_timing 5365-stream-timing
 check_result online_budget_stream_frontier 5366-stream-frontier
 check_result online_budget_stream_blend 5367-stream-blend
+check_result online_budget_stream_envelope 5368-stream-envelope
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
