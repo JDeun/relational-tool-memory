@@ -77,9 +77,9 @@ class Study(gate.Study):
             ).astype(float)
             window = masks[:, idx[0], q[valid]]
             shape = (2, 2, len(METHODS))
-            block = self.blocks.setdefault(key, np.zeros((4, 16, *shape)))
-            sums = self.windows.setdefault(key, np.zeros((4, 6, *shape)))
-            count = self.counts.setdefault(key, np.zeros((4, 6)))
+            block = self.blocks.setdefault(key, np.zeros((len(routes), 16, *shape)))
+            sums = self.windows.setdefault(key, np.zeros((len(routes), 6, *shape)))
+            count = self.counts.setdefault(key, np.zeros((len(routes), 6)))
             population = self.population.setdefault(key, np.zeros(6))
             if j == 0 and seed == 0:
                 count += weights[:, 0].sum(-1) @ masks.sum(2).T
