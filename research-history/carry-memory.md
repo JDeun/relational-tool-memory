@@ -2680,6 +2680,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [훈련과 평가의 분리](experience-trust-followup.md#r5478-신뢰도-계산과-정보-분리-검산)를 시험하고 신뢰도별 기대 이득을 직접 계산한 오차와 대조했다.
 
+## 확인한 답을 덜 믿을 때의 손익
+
+[관측에서 신뢰도를 학습한 결과](experience-trust-followup.md#r5478-관측만으로-답의-신뢰도를-학습한-결과)를 전체 평균과 고장 구간으로 나눴다. [변화 기간의 근거에 따른 약화](experience-trust-followup.md#r5479-짧은-변화의-근거가-있을-때만-답을-약화할까)를 후속 시험으로 등록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3837,6 +3841,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_timing.py
 python -m unittest test_confirmation_ceiling test_confirmation_projected
 python -m unittest test_confirmation_switch
 python -m unittest test_confirmation_attenuation
+test -s research/results/rtm-autoresearch-5478-confirmation-attenuation.json
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
