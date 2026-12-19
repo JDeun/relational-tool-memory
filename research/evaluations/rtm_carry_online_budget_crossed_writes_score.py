@@ -16,7 +16,17 @@ LOCK = "960aae8605df23942f9f5d5aeeacec102c0732c55d35e8f7aa611b511719f6c3"
 BANK = "9a2d59553634853567aa713d3a2fc0463912c22455d905273b1d0e192aaafbac"
 
 
-def evaluate(panel, i, t, features, keys, codes, signals, table):
+def gains(signed, baseline, start, target, d):
+    rate = baseline + signed * np.where(signed < 0, baseline, 1 - baseline)
+    forecast = start + rate * d
+    value = ((target - start) ** 2 - (target - forecast) ** 2).mean(0)
+    check = 2 * (target - start) * d * rate.mean(0) - d**2 * (rate**2).mean(0)
+    return value, float(abs(check - value).max())
+
+
+def evaluate(
+    panel, i, t, features, keys, codes, signals, table, *, measure=gains, channels=2
+):
     n, p, q, w, y, v, *_ = panel
     num, lock = score.factor.alignment.SOURCES[i]
     source = bank.ROOT / f"rtm-autoresearch-{num}-pool-inputs.npz"
@@ -28,7 +38,7 @@ def evaluate(panel, i, t, features, keys, codes, signals, table):
     ab = score.study.cross_predictions(i)[0, t]
     delta = ab + 0.8 * (q[t] - ab) - p[t]
     h, r, k = np.where((delta != 0) & (w[t, :, :, None] > 0))
-    sums = np.zeros((2, 4, 256, 64))
+    sums = np.zeros((channels, 4, 256, 64))
     covered = 0
     error = 0.0
     for block in range(8):
@@ -52,7 +62,7 @@ def evaluate(panel, i, t, features, keys, codes, signals, table):
             target = y[a, b]
             own = ids[stage, a, j]
             ranges = np.searchsorted(members, a)
-            total = np.zeros((2, 4, len(a)))
+            total = np.zeros((channels, 4, len(a)))
             for shift in range(len(members)):
                 donor = members[(ranges + shift) % len(members)]
                 other = ids[stage, donor, j]
@@ -61,20 +71,16 @@ def evaluate(panel, i, t, features, keys, codes, signals, table):
                 code = codes[left] * len(codes) + right
                 pos = np.searchsorted(keys, code)
                 np.testing.assert_array_equal(keys[pos], code)
-                signed = signals[:, :, pos, side]
-                rate = baseline + signed * np.where(signed < 0, baseline, 1 - baseline)
-                forecast = start + rate * d
-                value = ((target - start) ** 2 - (target - forecast) ** 2).mean(0)
-                check = 2 * (target - start) * d * rate.mean(0) - d**2 * (rate**2).mean(
-                    0
+                value, err = measure(
+                    signals[:, :, pos, side], baseline, start, target, d
                 )
-                error = max(error, float(abs(check - value).max()))
+                error = max(error, err)
                 if shift == 0:
                     np.testing.assert_array_equal(
                         value, np.repeat(value[:, :1], 4, axis=1)
                     )
                 total += value / len(members)
-            for method in range(2):
+            for method in range(channels):
                 for cell in range(4):
                     np.add.at(
                         sums[method, cell], (a, b), total[method, cell] * w[t, a, j]
