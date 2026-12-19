@@ -1892,6 +1892,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [다른 65,536건에 고정한 정책을 적용한 R5000](../research/results/rtm-autoresearch-5000-transfer-game.json)에서 세 후보의 손해 구간은 20개 중 6~10개였다. 이전 자료에서 한 곳으로 줄었던 결과가 재현되지 않았다. [같은 함수에서 기억 신호를 바꾼 R5001](../research/results/rtm-autoresearch-5001-fixed-head.json), [기준 정책을 고정한 R5002](../research/results/rtm-autoresearch-5002-anchor-score.json)와 [고정 비율 모방 R5003](../research/results/rtm-autoresearch-5003-imitation-score.json)으로 차이를 분리했다. R5002에서는 여섯 조합 모두 기억 신호를 끈 경우보다 평균 오차가 작았지만, 그중 다섯 조합은 이력에 따라 바꾸지 않는 모방 정책이 더 정확했다. [결과와 해석](experience-trust-followup.md#r5000-다른-이력에서-정정-시점을-검증한-결과)
 
+## 같은 정정 방식으로 두 자료의 손해를 모두 피할 수 있을까
+
+[두 자료의 구간별 한계를 계산한 R5004](../research/results/rtm-autoresearch-5004-joint-bound.json)에서 첫 자료의 20개 구간을 모두 개선하는 정정은 96개 조합 모두에서 가능했다. 두 번째 자료에서는 96개 모두 적어도 한 구간에서 손해가 불가피했다. 두 자료를 동시에 지키는 정정도 없었다. 여기서 정정은 한 번 확인한 예측을 실제로 바꾸는 경우다. 내부 기억과 직접 계산에 공통으로 적용한 두 가지 갱신 방식과 반영 함수에 한정된 결론이다. [판정 근거와 범위](experience-trust-followup.md#r5004-두-자료의-구간별-한계)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2823,6 +2827,7 @@ check_result online_budget_anchor_read 5002-anchor-fit --fit
 check_result online_budget_anchor_read 5002-anchor-score
 check_result online_budget_constant_imitation 5003-imitation-fit --fit
 check_result online_budget_constant_imitation 5003-imitation-score
+check_result online_budget_joint_bound 5004-joint-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
