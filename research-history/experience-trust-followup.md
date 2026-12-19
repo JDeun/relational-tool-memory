@@ -21731,3 +21731,39 @@ export PYTHONPATH=.:tests:research/runtime:research/evaluations
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python research/evaluations/rtm_carry_online_budget_branch_replay.py | cmp - research/results/rtm-autoresearch-5039-branch-replay.json
 ```
+
+### R5040–5048 여덟 묶음에서 정정 행동별 오차와 기울기 검산
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/b7627396) · [계산 코드](../research/evaluations/rtm_carry_online_budget_gate_moments.py) · [검산과 파일 해시](../research/results/rtm-autoresearch-5048-gate-audit.json)
+
+R4540과 R4920의 로컬 HTTP·MCP 요청과 기존 판독을 다시 사용했다. 학습에 사용할 72,603개 입력 묶음을 두 번 생성해 여덟 파일이 각각 일치함을 확인했다. 관측한 내용이 같은 경로에서 비교한 값의 최대 차이는 4.55×10⁻¹² 이하였다. 요청별로 계산한 오차 및 기울기와 집계식의 최대 차이는 1.14×10⁻¹⁸ 이하, 고정 규칙 이득의 차이는 2.72×10⁻¹⁹ 이하였다.
+
+### R5049 정정 비중을 학습한 결과
+
+[학습 코드](../research/evaluations/rtm_carry_online_budget_gate_fit.py) · [정정 층](../research/runtime/rtm_revision_gate.py) · [훈련 가중치와 반복별 점수](../research/results/rtm-autoresearch-5049-gate-fit.json)
+
+측정 단위는 한 번만 확인한 예측에서 줄어든 평균 Brier 오차에 10⁶을 곱한 값이다. 큰 값이 좋다. 승수는 전체 여덟 조건에서 해당 대조를 앞선 횟수다. 관계 제거는 같은 가중치에서 관계 쓰기만 껐다. 시간 대조는 변화량만 지운 경우, 초기 또는 현재 판독만으로 각각 학습한 경우를 모두 앞선 횟수다. 손해는 첫 확인보다 오차가 커진 보호 구간 수다.
+
+|후보|평균 이득|직접 계산 대비 승수|관계 제거 대비 승수|시간 대조 승수|고정 규칙 대비 승수|손해 / 40|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen R4388|17.162|2|4|3|0|19|
+|Gemma R4388|17.305|4|2|0|0|17|
+|Qwen R4476|17.267|8|4|1|0|18|
+|자료별 고정 규칙|20.580|—|—|—|—|18|
+
+세 후보 모두 R5039의 여섯 정정 방식보다 평균 이득이 컸다. 반대로 손해 구간은 당시 6~7개에서 17~19개로 늘었다. 관계를 끄고 정정 층을 다시 학습한 대조의 평균 이득은 17.441이었다. 내부 후보 모두 이보다 작았다. 사전 예측과 같이 채택 후보는 없었다. 두 번 훈련한 결과 파일이 일치했다. 평균은 서로 다른 조건에 동일한 비중을 주었으며 승수는 통계적 유의성을 뜻하지 않는다. 66개 계수만 학습했다. 새 요청에서의 일반화나 백본 추론 비용의 동등성은 이 비교로 판단할 수 없다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest discover -s tests -p test_revision_gate.py
+work=$(mktemp -d)
+base=research/evaluations/rtm_carry_online_budget
+python "${base}_gate_moments.py" --build --folder "$work" > "$work/audit.json"
+cmp "$work/audit.json" research/results/rtm-autoresearch-5048-gate-audit.json
+python "${base}_gate_fit.py" --folder "$work" | cmp - research/results/rtm-autoresearch-5049-gate-fit.json
+```
+
+### R5050 원래 요청에서 학습한 정정 층을 다시 계산하면 같은 결론일까
+
+R5049의 3개 후보와 각 11개 조건의 네 폴드 가중치를 동결한다. R5040~5047의 학습용 집계나 정정 층 구현을 사용하지 않고 원래 요청의 시점별 관측, 판독과 여섯 행동에서 예측을 다시 조립한다. 학습에서 제외한 반복 두 개만 각각 평가한다. 다섯 순서의 오차를 따로 구한 뒤 평균하고 묶음별 24개 값과 평균값 모두 R5049와 10⁻¹² 이내로 일치해야 한다. 상한과 하한은 예측 확률 1과 0이다. 결과가 일치하고 채택 결론이 그대로일 것으로 예상한다. 실패하면 구현 차이부터 조사한다. 재생은 새 독립 표본으로 세지 않는다.

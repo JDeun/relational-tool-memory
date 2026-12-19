@@ -1932,6 +1932,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [186개 정책을 재생한 R5039](../research/results/rtm-autoresearch-5039-branch-replay.json)에서 여섯 정정과 새 이동 폭을 쓰면 손해 구간은 40개 중 6~7개였다. 이 중 Qwen R4388과 Gemma R4388은 두 표현 모두 여덟 전체 조건에서 공통 신호만 준 경우와 동률이었다. 크기 비교를 추가하면 여섯 조합 중 다섯 조합의 평균 이득이 커졌으나 손해 구간 수는 모든 조합에서 늘었다. [결과와 검산](experience-trust-followup.md#r5039-186개-정책을-요청별로-재계산한-결과)
 
+## 이전 기억과 새 판독의 차이를 학습하면 고정 규칙을 앞설까
+
+[정정 비중을 학습한 R5049](../research/results/rtm-autoresearch-5049-gate-fit.json)에서 Qwen R4476은 여덟 조건 모두 직접 계산보다 오차가 작았다. 같은 가중치로 관계 쓰기를 끈 경우보다 나은 곳은 네 곳이었다. Qwen 두 후보와 Gemma 한 후보 모두 각 자료의 고정 규칙에 여덟 번 모두 뒤졌고 첫 확인보다 손해인 구간은 40개 중 17~19개였다. [학습과 비교표](experience-trust-followup.md#r5049-정정-비중을-학습한-결과) · [자료 검산](../research/results/rtm-autoresearch-5048-gate-audit.json)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2875,6 +2879,8 @@ check_result online_budget_causal_ceiling 5028-causal-ceiling
 check_result online_budget_magnitude_ceiling 5037-magnitude-ceiling
 check_result online_budget_branch_step 5038-branch-step
 check_result online_budget_branch_replay 5039-branch-replay
+check_result online_budget_gate_moments 5048-gate-audit
+check_result online_budget_gate_fit 5049-gate-fit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
