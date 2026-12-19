@@ -2752,6 +2752,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답 수집 전 예측과 판정 기준 고정](experience-trust-followup.md#r5472-새-이력의-예측과-판정-기준-고정)에서 두 모델의 입력과 예측 검사를 기록했다.
 
+## 경험을 보존한 채 정정의 영향만 읽기
+
+[원본과 교체 상태를 함께 읽은 실험](experience-trust-followup.md#r5497-정정-전후-판독으로-직접-계산의-오차를-학습한-결과)에서 추가 확인과 기간 가정의 효과를 분리했다.
+
+## 앞서 끝난 이력으로 새 경험의 반영률 정하기
+
+[과거 이력의 기간 증거를 누적한 결과](experience-trust-followup.md#r5498-앞서-끝난-쌍의-증거를-누적한-결과)에서 도구 사이에 기록을 바꿔도 효과가 남는지 검사했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3946,6 +3954,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_centered.py "$R
 python -m unittest test_confirmation_threshold
 python research/evaluations/rtm_carry_online_budget_confirmation_threshold.py "$RTM_PATHS" "$RTM_FORECASTS"
 python research/evaluations/rtm_carry_online_budget_confirmation_seal.py
+python research/evaluations/rtm_carry_online_budget_confirmation_paired.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_past.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
