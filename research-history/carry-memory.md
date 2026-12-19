@@ -1818,6 +1818,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R4937 재검산](../research/results/rtm-autoresearch-4937-clock-audit.json)에서 R4832의 세 개발 시험과 두 일정, 다섯 학습 순서를 다시 계산했다. 도착 전 예측은 첫 확인과 같았다. R4832와 재채점 결과 전체가 일치했다.
 
+## 두 신뢰도 규칙을 완벽하게 섞으면 손해가 사라질까
+
+[공개 자료에서 정답을 미리 보고 구한 상한](../research/results/rtm-autoresearch-4938-trust-envelope.json)에서 매 요청마다 유리한 규칙을 선택해도 세 후보 모두 짧은 고장의 두 일정에서 손해였다. Qwen R4476에서는 시점 이동 미경험 도구에서도 손해가 남았다. [두 규칙만 섞을 때의 한계](experience-trust-followup.md#r4938-두-규칙을-최적으로-섞어도-피할-수-없는-손해)는 다른 예측을 허용하는 구조에는 적용되지 않는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2719,6 +2723,7 @@ check_result online_budget_short_odds 4852-short-odds
 check_result online_budget_odds_replay 4908-clock-replay
 check_result online_budget_corroboration 4936-corroboration
 check_result online_budget_odds_clock_audit 4937-clock-audit
+check_result online_budget_trust_envelope 4938-trust-envelope
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
