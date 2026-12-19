@@ -24706,3 +24706,33 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python -m unittest test_backbone_anchor
 python research/evaluations/rtm_carry_online_budget_backbone_anchor.py | cmp - research/results/rtm-autoresearch-5290-backbone-anchor.json
 ```
+
+### R5292 학습형 직접 계산에 내부 판독을 추가한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/4fa7fe70) · [평가](../research/evaluations/rtm_carry_online_budget_direct_anchor.py) · [시험](../tests/test_direct_anchor.py) · [원본](../research/results/rtm-autoresearch-5292-direct-anchor.json)
+
+R5280의 R4476 직접 계산을 공통 예측으로 두고 내부 판독에 따른 보정을 더했다. 비교 대상의 Brier 오차에서 내부 보정 후 오차를 뺀 뒤 10⁶을 곱했다. 괄호는 80개 차이의 동시 95% 구간이다. 두 모델은 같은 R5264 자료를 사용했다.
+
+|후보|공통 예측 대비|R4476 직접 보정 추가 대비|R4388 직접 보정 추가 대비|일반 F 대비|
+|---|---:|---:|---:|---:|
+|Qwen R4476|+0.258 (−0.721 ~ 1.237)|+0.663 (−0.400 ~ 1.726)|+0.026 (−1.288 ~ 1.340)|−8.006 (−27.884 ~ 11.873)|
+|Gemma R4476|+0.308 (−0.448 ~ 1.064)|+0.713 (−0.328 ~ 1.755)|+0.076 (−1.142 ~ 1.294)|−7.956 (−27.913 ~ 12.001)|
+
+두 모델에서 네 조건 모두 공통 예측, R4476 직접 보정, 쌍선형 보정, 가짜 정정, 첫 확인보다 오차가 작았다. R4388 직접 보정과 일반 F, 약화 F에 대해서는 각각 두 조건에서만 앞섰다. 일반 F 대비 통상 환경의 두 일정에서 Qwen은 −22.329와 −24.206, Gemma는 −22.347과 −24.090이었다. 이동 환경에서는 Qwen이 +6.738과 +7.773, Gemma가 +6.795와 +7.818이었다.
+
+조건별 양의 하한은 두 모델 모두 0/32였다. 첫 확인보다 손해인 보호 구간은 Qwen에서 0/20, Gemma에서 1/20이었다. Gemma의 손해는 이동 환경에서 네 번째 확인 일정의 전달 고장 복구 후 구간에 남았다(−1.285). 두 모델 모두 채택 기준에 미달했다. R5290 평균 재생 오차는 0이었고 두 실행은 일치했다. 추가 보정에는 최대 세 번의 추가 판독을 허용했다. 실제 계산 비용 대비 우위는 확인하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_direct_anchor
+python research/evaluations/rtm_carry_online_budget_direct_anchor.py | cmp - research/results/rtm-autoresearch-5292-direct-anchor.json
+```
+
+### R5293 환경을 모른 채 고정 비율로 섞어도 보호와 성능을 함께 얻을 수 있을까
+
+R5292의 통상 환경에서는 일반 F가, 이동 환경에서는 내부 보정이 앞섰다. 알 수 없는 환경에 같은 비율을 적용할 때 생기는 한계를 확인한다. 기존 평가 자료의 정답을 사용한 탐색적 상한이다.
+
+R5292의 각 예측 P와 일반 F를 (1−t)F+tP로 직접 섞는다. t는 0 이상 1 이하이며 환경, 일정, 요청, 학습 순서에 걸쳐 고정한다. 첫 확인 대비 Brier 이득은 (1−t)G(F)+tG(P)+t(1−t)평균[(P−F)²]이다. 두 가짜 정정은 각각 섞고 오차를 평균한다. R5292의 끝점 평균을 10⁻¹² 이내로 재현하고 t=0.5에서 직접 채점한 값과 이차식의 차이를 같은 허용치로 검산한다.
+
+두 모델별로 보호 구간 20개에서 첫 확인 대비 손해가 10⁻¹⁴ 이하이고 네 조건 각각 일반 F와 약화 F보다 10⁻¹⁴ 초과 우수한 비율이 존재하는지 이차식의 근과 구간 내부를 모두 검사한다. 그다음 같은 비율을 쓴 공통 예측, 두 직접 보정, 가짜 정정 및 쌍선형 보정까지 네 조건에서 10⁻¹⁴ 초과 앞설 수 있는지 확인한다. 가능한 경우 공통 비율이 두 모델에 존재하는지도 보고한다. 고정 비율 0.5와 각 조건을 따로 최적화한 경우를 함께 기록한다. 두 모델 모두 첫 단계에서 공통 비율이 없을 것으로 예상한다. 가능한 비율이 있어도 채택하지 않는다. 불가능하다는 결과는 이 두 예측의 고정 비율 혼합과 현재 평가 자료에만 적용한다.
