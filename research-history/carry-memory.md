@@ -1884,6 +1884,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [후속 관측 전후를 구분한 R4990](../research/results/rtm-autoresearch-4990-later-game.json)에서 처음으로 이 정책군의 세 내부 후보 모두 기존 네 반복을 합쳤을 때 20개 보호 구간에서 함께 이득을 내는 비율이 존재했다. 같은 변화가 직접 계산과 관계 제거에서도 나타났다. 한 번에 한 반복을 학습에서 제외해 평가하니 두 출력을 보존한 내부 후보의 손해는 2~5개 구간에 남았다. 답의 확률만 쓴 대조의 평균 이득이 세 내부 후보 모두보다 컸다. [계산과 해석](experience-trust-followup.md#r4990-후속-관측-전후를-구분한-결과)
 
+## 다음 관측을 기다린 뒤에만 정정하면 더 안전할까
+
+[정정 시점별 기여와 재학습](../research/results/rtm-autoresearch-4991-later-components.json)에서 후속 관측이 들어온 뒤에만 정정을 허용하자 세 내부 후보 모두 손해 구간이 20개 중 한 곳으로 줄었다. 평균을 두 입력에 넣은 경우에만 세 후보 모두 네 조건에서 직접 계산과 관계 제거를 앞섰다. 세 후보가 공통으로 손해를 본 곳은 통상 환경의 넷째 일정 고장이었다. [평가와 한계](experience-trust-followup.md#r4991-기다린-뒤에만-정정하는-방법의-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2807,6 +2811,7 @@ check_result online_budget_coordinate_game 4985-coordinate-game
 check_result online_budget_coordinate_checks 4985-coordinate-checks
 check_result online_budget_ordinary_checks 4853-ordinary-checks
 check_result online_budget_later_game 4990-later-game
+check_result online_budget_later_components 4991-later-components
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
