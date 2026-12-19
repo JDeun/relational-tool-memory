@@ -2236,6 +2236,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5280의 과거 정정 이득 학습](experience-trust-followup.md#r5280-도구-예측-오차에서-반영률을-학습한-결과)에서 Qwen R4476은 첫 확인보다 손해가 난 보호 구간이 없었다. 같은 가중치에서 관계를 끈 대조와 직접 계산도 손해가 없었고 네 조건에서 오차가 더 작았다.
 
+## 원인 순서를 바꿔 얻은 차이가 다른 자료에서도 유용할까
+
+[R5278의 Qwen과 Gemma 비교](experience-trust-followup.md#r5278-원인-순서에-민감한-보정량을-이전한-결과)에서 R4476은 같은 방식의 직접 계산을 네 조건에서 앞섰다. 다른 두 후보에서는 반복되지 않았고 세 후보 모두 동시 하한 기준에 미달했다. [R5282 계획](experience-trust-followup.md#r5282-고장에-대비한-공통-예측에-원인-순서에-민감한-성분을-더하면-이득이-남을까)은 고장에 대비한 공통 예측 위에서 추가 이득을 측정한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3269,6 +3273,7 @@ check_result online_budget_binding_margin 5279-binding-margin
 check_result online_budget_variance_increment 5265-variance-increment
 check_result online_budget_proposal_rate 5281-proposal-rate
 check_result online_budget_paired_trust 5280-paired-trust
+check_result online_budget_binding_transfer_score 5278-binding-transfer
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

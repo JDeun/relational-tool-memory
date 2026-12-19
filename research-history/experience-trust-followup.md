@@ -24385,3 +24385,45 @@ export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
 python -m unittest test_paired_trust
 python research/evaluations/rtm_carry_online_budget_paired_trust.py | cmp - research/results/rtm-autoresearch-5280-paired-trust.json
 ```
+
+### R5278 원인 순서에 민감한 보정량을 이전한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/b0f9639f) · [Qwen과 Gemma 판독](../research/evaluations/rtm_carry_online_budget_binding_transfer.py) · [채점](../research/evaluations/rtm_carry_online_budget_binding_transfer_score.py) · [Qwen](../research/results/rtm-autoresearch-5275-binding-transfer.npz) · [입력](../research/results/rtm-autoresearch-5276-binding-input.npz) · [Gemma](../research/results/rtm-autoresearch-5277-binding-gemma.npz) · [원본](../research/results/rtm-autoresearch-5278-binding-transfer.json)
+
+세 순서에 걸쳐 중복을 제거한 29,283행에 대해 Qwen3.5-0.8B-Base와 Gemma 4 E2B를 비교했다. GB10에서 Gemma는 CPU 네 개, 메모리 한도 7GiB, 네트워크 차단 환경에서 856.87초가 걸렸다. 검산 오차는 Gemma에서 1.06×10⁻¹², Qwen에서 1.06×10⁻¹¹ 미만이었다. 두 모델 모두 일반 입력 여섯 개의 실행 전후 로짓은 같았다. 이는 제한된 회귀 시험이다.
+
+R5264의 이력을 재사용하고 R5268의 계산을 유지했다. 원래 원인 순서를 아는 조건이다. 세 순서 평균에서 벗어난 만큼을 약화 F에 더했다. 단위는 Brier 이득에 10⁶을 곱한 값이다. 대괄호는 105개 추정치에 대한 양측 동시 95% 구간이다.
+
+|후보|약화 F 대비|같은 보정의 직접 계산 대비|가짜 보정 대비|약화 F 우세 횟수|직접 계산 우세 횟수|
+|---|---:|---:|---:|---:|---:|
+|Qwen R4388|−0.339|−0.579 [−1.595, +0.438]|−0.200|0/4|1/4|
+|Gemma R4388|−0.415|−0.654 [−1.749, +0.440]|−0.175|0/4|0/4|
+|Qwen R4476|+0.129|+0.519 [−0.331, +1.369]|+0.465|3/4|4/4|
+
+우세 횟수는 내부 방식의 점추정치가 대조보다 좋았던 조건 수다. 예상대로 R4476이 약화 F를 네 조건 모두에서 이기던 R5268의 결과는 반복되지 않았다. 이동 환경의 fourth 일정에서 약화 F 대비 이득은 −0.018이었다. 같은 보정을 한 직접 계산에는 네 조건 모두 앞섰으나 양의 동시 하한을 얻지 못했다. R4388의 두 백본과 R4476 모두 요구한 양의 하한은 0/16이고 손해 구간은 4/20이었다. 두 번 실행한 결과가 같았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_binding_transfer
+out=research/results/rtm-autoresearch
+python -m unittest test_binding_transfer
+python "$p.py" --verify "$out-5277-binding-gemma.npz"
+python "${p}_score.py" | cmp - "$out-5278-binding-transfer.json"
+```
+
+저장된 판독을 새로 생성할 때는 세 npz 출력이 없는 별도 작업 공간에서 아래 순서로 실행한다.
+
+```sh
+python "$p.py" --export
+python "$p.py" --model "$QWEN"
+OMP_NUM_THREADS=4 python research/evaluations/rtm_carry_online_budget_centered_port.py --frozen-gemma "$GEMMA" "$out-5276-binding-input.npz" "$out-5277-binding-gemma.npz" c904c4cc55895c717139b1b30f2005487aa3f33e1137428eba5c871a28dbad7c 29283
+```
+
+### R5282 고장에 대비한 공통 예측에 원인 순서에 민감한 성분을 더하면 이득이 남을까
+
+R5280의 R4476에서 같은 가중치로 관계 신호를 0으로 둔 방법은 손해 구간이 없었다. R5278에서 R4476의 세 원인 판독을 사용한 정정은 동일한 직접 정정보다 네 조건의 점추정치가 좋았다. 두 장점을 결합해 본다. 두 결과를 본 뒤 같은 R5264 자료를 재사용하므로 탐색으로만 다룬다. R4388도 같은 방법으로 평가한다.
+
+R5280의 내부 훈련 계수에서 관계 신호를 0으로 둔 예측을 공통 기준으로 고정한다. 여기에 R5196의 원래 순서 예측에서 두 방향의 순환과 원래 순서 세 예측의 평균을 뺀 값을 더하고 0~1로 제한한다. 두 방향의 가짜 정정도 같은 방식으로 만든다. R5278에서 쓰던 약화 F 중심만 교체하고 크기를 조절하지 않는다. 직접 계산은 같은 공통 기준과 같은 세 방향에서 자기 예측의 편차를 더한다. 같은 가중치에서 관계를 끄면 공통 기준이 복원되어야 한다. 초기 학습과 쓰기, 관측 기회와 추가 확인 예산을 유지한다. 보조 대조로 R5280의 직접 계산 결과도 포함한다.
+
+각 내부 후보에서 공통 기준, 동일 정정의 직접 계산, 두 가짜 정정 오차의 평균, R5280 직접 계산, 첫 확인, 약화 F, 일반 F에 대한 일곱 이득을 구한다. 두 후보와 네 조건 및 평균에 대한 70개 추정치에 R5280과 같은 재표집을 시드 528201·528202로 20,000회 적용한다. 독립 시험 후보가 되려면 네 조건에서 양의 양측 동시 95% 하한 28개와 첫 확인 대비 보호 구간 20개 모두의 손해 10⁻¹⁴ 이하가 필요하다. R4476은 동일 정정의 직접 계산에 세 조건 이상 앞서고 보호 구간 손해가 한 곳 이하이나 R5280 직접 계산에는 네 조건 모두 앞서지 못할 것으로 예상한다. R4388은 공통 기준보다 평균 오차가 클 것으로 예상한다.
