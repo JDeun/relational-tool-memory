@@ -1636,6 +1636,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [새 학습식 R4164](../research/results/rtm-autoresearch-4164-exposure-score.json)은 개발 조건 12개 중 9개에서 이전 내부 방식 R3944보다 오차가 작았다. 같은 묶음에서 이력 신호를 교환했을 때보다 원래 이력을 사용한 경우가 나았던 조건은 6개에서 10개로 늘었다. 같은 학습식의 직접 계산을 앞선 조건은 6개, 같은 모델의 관계 쓰기를 끈 대조를 앞선 조건은 7개였다. 세 개발 시험의 평균은 각각 두 대조보다 좋았지만, 72개 비교의 동시 하한이 양수인 곳은 없었다. 규칙이 바뀌는 시점을 옮긴 두 구간에서는 첫 확인만 쓸 때보다 여전히 손해가 컸다. 채택하지 않았다.
 
+## 어떤 학습 변경이 과거 경험을 활용하는 데 도움이 됐을까
+
+[두 변경을 분리해 본 R4200](../research/results/rtm-autoresearch-4200-reward-factor.json)에서 예측이 움직이는 위치의 공통 보상을 다르게 뺀 효과는 내부와 직접 계산 모두 12개 조건 중 10개에서 좋은 방향이었다. [이 변경만 적용한 R4192](../research/results/rtm-autoresearch-4192-factor-01.json)는 직접 계산에 6개, 관계 쓰기 제거에 6개에서 앞섰다. [나머지 변경만 적용한 R4184](../research/results/rtm-autoresearch-4184-factor-10.json)는 각각 4개, 3개였다. 두 변경의 효과와 상호작용을 합친 108개 동시 신뢰구간 모두 0을 포함했다. 학습법이 두 방식에 공통으로 도움을 줄 가능성이 있으며 내부 기억만의 개선으로 판단할 근거는 부족하다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2445,6 +2449,9 @@ python research/evaluations/rtm_carry_online_budget_exposure.py --check
 python research/evaluations/rtm_carry_online_budget_exposure_score.py --check
 check_result online_budget_exposure_score 4164-exposure-score
 python -c 'import rtm_carry_online_budget_contrast_audit as audit; assert max(audit.audit("4164-exposure-score",72)) < 2e-15'
+check_result online_budget_reward_factor_score 4184-factor-10 10
+check_result online_budget_reward_factor_score 4192-factor-01 01
+check_result online_budget_reward_factor_joint 4200-reward-factor
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
