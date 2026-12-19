@@ -2816,6 +2816,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기존 예측을 강화하거나 약화한 결과](experience-trust-followup.md#r5522-공통-기준에서-보정-강도를-학습한-결과)와 최악의 기대 이득을 최대화하는 직접 계산을 비교했다.
 
+## 기간 가정과 관측 손익 비교
+
+[조건부 평균에 대한 점검](experience-trust-followup.md#r5523-두-기간-가설과-관측-손익의-차이)에서 관측한 점수와 두 가설로 계산한 기대 이득 범위를 분리했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4027,6 +4031,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_switch_bound.py
 python research/evaluations/rtm_carry_online_budget_confirmation_fallback.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_bounded_fallback.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_directional.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_mean_audit.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
