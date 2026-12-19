@@ -2376,6 +2376,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5313의 교차 시험](experience-trust-followup.md#r5313-판독-입력과-보정-계수를-따로-교체한-결과)에서는 두 백본, 두 직접 보정 모두 마지막 보정 계수의 기여가 입력의 기여보다 컸다. 같은 계수에서 내부 입력의 우위를 확정한 비교는 0/256이었다.
 
+## 새 관측으로 신뢰도를 조정하면 두 환경에서 모두 좋아질까
+
+[R5314의 학습 결과](experience-trust-followup.md#r5314-관측-확률의-변화를-반영한-신뢰도-표의-결과)에서 두 백본 모두 통상 환경의 평균 오차가 줄었지만 이동 환경에서는 전달 고장 중과 복구 후 모두 손해가 났다.
+
+## 관측 변화 자체가 이득을 주는가
+
+[R5315 교차 시험](experience-trust-followup.md#r5315-관측-변화와-평균-쪽으로-당기는-강도를-따로-바꾼-결과)에서 학습 강도를 맞추면 변화 입력을 추가한 32개 비교 모두 점추정 오차가 커졌다. 동시 구간으로는 차이를 확정하지 못했다.
+
+## 두 환경에서 같은 신뢰도 표를 사용할 수 있을까
+
+[R5316의 수학적 한계](experience-trust-followup.md#r5316-환경을-구분하지-않는-신뢰도-표의-한계)에서는 72칸을 자유롭게 골라도 두 환경의 기준을 함께 달성할 수 없었다. 정답과 환경을 알고 따로 고르면 두 백본이 표를 공유하면서도 각 환경에서 기준을 넘길 수 있었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3441,6 +3453,9 @@ check_result online_budget_raw_observation 5311-raw-observation
 check_result online_budget_order_penalty 5312-order-penalty
 check_result online_budget_order_ties 5312-order-ties
 check_result online_budget_order_crossed 5313-order-crossed
+check_result online_budget_change_trust 5314-change-trust
+check_result online_budget_change_factor 5315-change-factor
+check_result online_budget_change_limit 5316-change-limit
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

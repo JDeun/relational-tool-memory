@@ -25495,3 +25495,74 @@ R5317에서는 경험 투영은 그대로 두고 관계 투영만 s배로 줄인
 R5318은 R5308의 직접 정정, 경로 및 공통 예측을 고정한다. R5196의 R4476 판독을 거친 뒤 세 순서에 걸쳐 중심화한 보정을 공통 예측에 더하고 R5308 내부 신뢰도 표를 공통으로 사용한다. s를 내부에 적용한 후보를 사후 곱, 기존 내부 판독, 관계 제거, s를 적용한 직접 판독과 쌍선형 대체, 기존 직접 판독과 쌍선형 대체, 첫 확인, 약화 F, 일반 F와 비교한다. 직접 판독과 쌍선형 판독은 관계 투영에 선형이라 s를 내부에 적용한 결과와 출력 곱을 검산한다. 추가 검사 없이 세 순서를 같은 수로 계산한다. 실제 연산량과 실행 시간 동등성은 주장하지 않는다.
 
 R5308 내부 예측, 첫 확인, 약화 F, 일반 F의 묶음별 이득과 내부 예측의 보호 구간 이득을 10⁻¹² 이내로 재현한다. 네 조건과 두 오류율, 열 대조에 R5308의 재표집으로 80개 양측 95% 동시 구간을 계산한다. 모든 하한이 양수이고 40개 보호 구간 모두 첫 확인보다 10⁻¹² 초과 손해가 없어야 다음 독립 시험 후보로 올린다. 내부와 사후 곱의 평균 예측 오차가 다르지만 그 차이의 동시 하한이 모두 양수이지는 않을 것으로 예상한다. 기존 이력을 쓴 탐색이며 다른 백본의 결과를 대신하지 않는다.
+
+### R5314 관측 확률의 변화를 반영한 신뢰도 표의 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/2386e42c) · [모듈](../research/runtime/rtm_change_trust.py) · [채점](../research/evaluations/rtm_carry_online_budget_change_trust.py) · [시험](../tests/test_change_trust.py) · [원본](../research/results/rtm-autoresearch-5314-change-trust.json)
+
+일반 F와 R5308 사이의 반영률을 과거 R5124에서 학습했다. 같은 반영률 표를 쓰고 판독만 달리했다. 아래 값은 추가 확인이 배정된 요청에서 첫 확인 대비 줄인 Brier 오차에 10⁶을 곱한 것이다. 각 환경의 두 일정과 두 모의 오류율을 같은 비중으로 합쳤다.
+
+|백본|방법|통상|이동|전체|보호 구간 손해|
+|---|---|---:|---:|---:|---:|
+|Qwen|R5308|73.94|27.82|50.88|0/40|
+|Qwen|R5314|83.02|23.80|53.41|8/40|
+|Gemma|R5308|74.07|27.88|50.98|0/40|
+|Gemma|R5314|82.84|23.50|53.17|8/40|
+
+통상 환경에서는 예상대로 평균 오차가 줄었다. 반면 이동 환경에서는 고장 중과 복구 후 네 조합씩 모두 첫 확인보다 손해가 났다. 이전 R5308에서 손해가 없던 구간이다. 두 백본 모두 일반 F보다 평균 오차가 컸고, 변화 입력이 없는 24칸 방식에도 평균으로 뒤졌다. 24칸과 72칸은 칸별 계수 제한도 달라 이 비교만으로는 관측 변화의 기여를 따로 알 수 없다.
+
+208개 동시 양측 95% 구간에서 Qwen 8/104, Gemma 4/104의 하한이 양수였다. 양쪽 모두 첫 확인과의 비교가 네 건씩이었다. 추가로 Qwen은 이동 환경 네 조합에서 쌍선형 대체보다 앞섰다. 관계 제거와 두 직접 보정에 대한 양의 하한은 없었다. 채택하지 않았다. R5308의 기존 점수와 보호 구간을 검산한 오차는 최대 4.07×10⁻¹⁹ 미만이었다. 두 번의 실행이 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_change_trust
+python research/evaluations/rtm_carry_online_budget_change_trust.py | cmp - research/results/rtm-autoresearch-5314-change-trust.json
+```
+
+### R5315 관측 변화와 평균 쪽으로 당기는 강도를 따로 바꾼 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/c3643c04) · [교차 계산](../research/evaluations/rtm_carry_online_budget_change_factor.py) · [시험](../tests/test_change_factor.py) · [원본과 이득식](../research/results/rtm-autoresearch-5315-change-factor.json)
+
+24칸에서 72칸으로 늘리면 확률의 변화 방향을 입력할 수 있고, 칸별 반영률을 전체 평균 쪽으로 당기는 강도 λ도 3분의 1이 된다. 두 효과를 구분하기 위해 두 표에서 각각 같은 두 λ를 사용했다. 각 값은 비교 방식에 비해 줄인 Brier 오차에 10⁶을 곱한 여덟 조합의 평균이다. 입력과 강도의 기여는 두 변경 순서의 평균이다.
+
+|백본|분모 24에서 변화 입력 추가|분모 72에서 변화 입력 추가|입력 기여|강도 기여|총 차이|
+|---|---:|---:|---:|---:|---:|
+|Qwen|−0.392|−0.426|−0.409|+0.033|−0.376|
+|Gemma|−0.532|−0.597|−0.565|−0.041|−0.606|
+
+예상과 달리 두 백본에서 모두 입력 효과의 절댓값이 더 컸다. 같은 강도에서 변화 입력을 추가하면 32개 비교 모두 점추정 오차가 커졌다. 112개 동시 구간에서 양수나 음수로 확정된 효과는 없었다. 두 일정과 오류율이 같은 이력을 사용하므로 32개를 독립 시험으로 세지 않는다.
+
+같은 λ에서 갱신 전의 예측 차이는 0이었다. 두 일정에서 합한 갱신 후 요청의 경로 가중치는 확률 감소 1,151.14, 동일 0, 증가 2,481.76이었다. 학습 순서와 백본은 더하지 않았다. R5314 묶음별 점수와 보호 구간의 최대 검산 차이는 7.05×10⁻¹⁹ 미만이었다. 두 실행 결과가 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_change_factor
+python research/evaluations/rtm_carry_online_budget_change_factor.py | cmp - research/results/rtm-autoresearch-5315-change-factor.json
+```
+
+### R5316 환경을 구분하지 않는 신뢰도 표의 한계
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/be7dd332) · [검산 코드](../research/evaluations/rtm_carry_online_budget_change_limit.py) · [시험](../tests/test_change_limit.py) · [표와 제약 가중치](../research/results/rtm-autoresearch-5316-change-limit.json)
+
+**각 백본에서 72칸 표 하나로 두 환경의 기준을 함께 달성할 수 없었다.** 목표는 여덟 조합 각각에서 일반 F의 전체 이득과 같거나 더 좋은 성능을 내고, 각 조합의 다섯 보호 구간에서 첫 확인보다 손해를 내지 않는 것이다. 이득은 첫 확인에서 줄인 Brier 오차다. 전체 기준을 각 조합에서 R5314의 열세 대조 중 최선으로 높여도 판정은 같았다.
+
+아래 값은 각 기준을 넘긴 여유 중 가장 작은 값에 10⁶을 곱한 것이다. 음수인 상한은 정답을 미리 알아도 어느 한 기준에는 미달한다는 뜻이다. 양수인 하한은 해당 자료에서 기준을 넘기는 표를 하나 찾았다는 뜻이다. 환경을 구분한 두 열에는 더 강한 최선 대조 기준을 적용했다.
+
+|표를 공유하는 범위|24칸 일반 F 기준 상한|72칸 일반 F 기준 상한|통상 전용 72칸 하한|이동 전용 72칸 하한|
+|---|---:|---:|---:|---:|
+|Qwen|−4.672|−4.827|+5.011|+3.339|
+|Gemma|−3.708|−4.418|+4.970|+2.736|
+|두 백본 공통|−4.672|−4.809|+4.973|+3.055|
+
+각 열의 상한은 독립적으로 얻은 보수적인 한계값이므로 72칸의 최적 성능이 24칸보다 낮다는 뜻이 아니다. 72칸은 24칸의 선택을 그대로 표현할 수 있다. R5315에 저장한 이득식의 수를 유리수로 변환해 후보 표의 최소 여유를 계산했다. 제약 가중치의 합을 1로 정규화하고 가중합의 칸별 최대를 끝점과 구간 내부 꼭짓점에서 검산했다. 두 실행 결과가 일치했다.
+
+이 결과는 고정한 R5308과 일반 F 사이에서 지정한 관측으로만 움직이는 표, 보관된 이력과 계산된 이득식에 한정한다. 환경을 알고 정답까지 본 표의 존재가 실제 환경 변화 감지 능력이나 모델 내부 기억의 우위를 입증하지 않는다. 표는 실제 예측에 사용하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_change_limit
+python research/evaluations/rtm_carry_online_budget_change_limit.py | cmp - research/results/rtm-autoresearch-5316-change-limit.json
+```
