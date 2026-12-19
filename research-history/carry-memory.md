@@ -2652,6 +2652,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [사전 등록](experience-trust-followup.md#r5399-새-도구-이력에-대한-확인-배정과-내부-기억의-독립-시험-등록)에 따라 [HTTP·MCP 관측 수집과 판독](experience-trust-followup.md#r54005462-관측-수집과-모델별-판독-절차)을 준비했다. 기존 자료의 탐색과 독립 시험을 구분한다.
 
+## 첫 독립 자료와 확인 시점 검산
+
+[첫 16,384건과 과거 자료 재현](experience-trust-followup.md#r54635466-확인-대상-선택과-답을-받는-시점)을 기록했다. 새 자료는 정답을 요청하기 전 단계다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3802,6 +3806,7 @@ check_result online_budget_stream_check_value_slope 5396-stream-check-value-slop
 check_result online_budget_stream_check_value_ignore 5397-stream-check-value-ignore
 check_result online_budget_stream_check_value_readout 5398-stream-check-value-readout
 python -m unittest test_confirmation_inputs test_confirmation_binding
+python -m unittest test_confirmation_evidence
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -27904,3 +27904,21 @@ done
 python "${p}_export.py" --verify "$out-5449-confirmation-gemma.npz"
 python "${p}_binding.py" --verify research/results
 ```
+### R5463–5466 확인 대상 선택과 답을 받는 시점
+
+[배정 코드](../research/evaluations/rtm_carry_online_budget_confirmation_evidence.py) · [검산](../tests/test_confirmation_evidence.py) · [R5432 관측](../research/results/rtm-autoresearch-5432-observations.json.gz) · [R5436 입력](../research/results/rtm-autoresearch-5436-replication-inputs.npz)
+
+R5400~5407의 첫 패널 16,384건을 기존 880,896건과 대조해 중복이 없음을 확인했다. 관측 파일 SHA-256은 `2a924b54408bd27e4541ae070d78d0ca5b8b258fc078a9889b6eb69ed821c923`, 입력은 `ee2899306ad81b9ae942743d1488ebbadcfab0d17f3d484d8d7562543dc2eaf5`다. 이 단계에서 새 정답을 요청하거나 성능을 채점하지 않았다.
+
+여섯째 검사에서 두 기간 가정이 내놓은 답의 확률을 계산한다. 뒤의 두 검사 값을 바꿔도 이 확률은 같아야 한다. 쌍마다 한 이력만 확인한다. 세 입력 배정에서 두 차이가 모두 작은 경우를 따로 기록해 같은 배정에서 답을 버린 경우와 비교할 수 있게 했다. 답이 도착하기 전 두 요청 동안 확인 결과를 적용하지 않는다. R5454~5457의 각 패널 출력이 준비되면 아래 순서로 검산한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python -m unittest test_confirmation_evidence
+for i in 0 1 2 3
+do
+  python research/evaluations/rtm_carry_online_budget_confirmation_evidence.py "$i"
+done
+```
+
+기존 자료로 시험 세 개를 통과했다. 네 패널의 세 방식별 배정과 첫 이력에서의 확률 및 로그 비율이 이전 결과와 일치했다. Qwen 첫 시도는 로컬 설정 파일이 없어 가중치 로드 전에 중단됐다. 기존 사본에서 SHA-256을 검증한 JSON 네 개를 복원한 뒤 동결 가중치를 읽었다. GB10 호스트와 격리된 이미지의 첫 환경 점검에서는 MCP 모듈을 찾지 못했다. 기존 MCP 의존성을 읽기 전용으로 연결한 이전 시험 이미지 `e0f52cf7291c`에서 네트워크를 끄고 PyTorch 2.15.0+cpu 판독기 점검을 통과했다. Gemma 실행에는 `HF_DEACTIVATE_ASYNC_LOAD=1`을 설정한다. 이 점검에는 새 Gemma 출력이 포함되지 않는다.
