@@ -2760,6 +2760,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [과거 이력의 기간 증거를 누적한 결과](experience-trust-followup.md#r5498-앞서-끝난-쌍의-증거를-누적한-결과)에서 도구 사이에 기록을 바꿔도 효과가 남는지 검사했다.
 
+## 독립 시험에서 확인 배정과 내부 보정의 효과
+
+[두 모델의 26가지 방식 비교](experience-trust-followup.md#r5473-새-이력에서-확인-배정과-내부-보정을-시험한-결과)와 [도구 계열별 민감도](experience-trust-followup.md#r5496-도구-계열을-하나씩-제외한-검산)를 기록했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3956,6 +3960,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_threshold.py "$
 python research/evaluations/rtm_carry_online_budget_confirmation_seal.py
 python research/evaluations/rtm_carry_online_budget_confirmation_paired.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_past.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_trial.py
+python research/evaluations/rtm_carry_online_budget_confirmation_family.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
