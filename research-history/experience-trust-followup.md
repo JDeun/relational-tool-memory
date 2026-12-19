@@ -22093,3 +22093,29 @@ R4540과 R4920 기존 자료만 쓴다. 내부 판독을 지우면 입력 규모
 R5130~5133에서 실제 Qwen의 원래 쓰기, 관계 제거, 두 번째 쓰기 교체, 원래 쓰기 복원을 같은 입력 개수와 256개 묶음 크기로 계산한다. 직접 계산도 동일한 원본과 교체 입력에서 확인한다. 첫 쓰기의 불변성, 교체한 두 번째 쓰기의 출처, 원래 보관한 판독과의 차이 10⁻⁸ 미만, 관계 제거 시 두 좌표가 10⁻⁸ 미만, 복원 시 10⁻¹² 미만 및 일반 입력 여섯 개의 전체 점수 불변을 검사한다. 같은 횟수와 같은 백본을 쓰는 세 조건의 계산 시간을 별도 기록한다. 직접 계산의 실제 비용은 다르다.
 
 R5134에서 R5056의 동결한 대기 정책을 사용한다. 각 반복의 동일한 제외 폴드와 학습 순서별 오차 평균을 쓴다. 원래 입력과 제거 입력, 원래 직접 계산의 24개 이득은 R5056에 10⁻¹² 이내로 일치해야 한다. 교체 시 내부 및 직접 계산의 이득을 네 전체 조건과 20개 보호 구간에 대해 각각 비교한다. 정정 층은 방법별로 고정한다. 두 내부 후보 모두 원래 입력이 교체한 경우와 제거한 경우를 동시에 앞서는 전체 조건이 두 개 이하이며, 내부가 교체로 입은 손해가 직접 계산이 교체로 입은 손해보다 큰 조건은 적어도 한 후보에서 두 개 이하로 예상한다. 비교 폭은 10⁻¹⁴이다. 단일 기증 시드의 탐색 검사이며 자체로 채택하지 않는다.
+
+### R5129 확인 후에도 유지 비중을 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/43e33007) · [정정 층](../research/evaluations/rtm_carry_online_budget_gate_hold.py) · [학습 및 평가](../research/results/rtm-autoresearch-5129-gate-hold.json)
+
+R5127에서 유지 비중을 추가했다. 두 행동을 강제했을 때 이론상 손해를 피할 수 없던 네 구간의 평균 손해와 여덟 전체 조건의 평균 이득을 각각 비교했다. 단위는 첫 확인 대비 Brier 오차 차이에 10⁶을 곱했다.
+
+|후보|네 구간 평균 손해 변화|전체 평균 이득 변화|최대 손해 변화|
+|---|---:|---:|---:|
+|Qwen R4388|24.295 → 22.393|12.843 → 12.289|33.000 → 29.724|
+|Gemma R4388|24.246 → 22.350|12.902 → 12.328|32.883 → 29.643|
+|Qwen R4476|24.327 → 22.282|12.755 → 12.147|32.914 → 29.426|
+
+세 후보 모두 네 구간의 평균 손해는 줄었지만 네 구간 전부 손해가 남았다. 40개 중 손해 구간 수는 각각 10개로 유지됐다. 전체 조건에서 절반씩 섞는 고정 규칙을 이긴 경우는 없었다. 사전 예상에 맞았고 채택 후보는 없다. 두 번 학습한 결과가 일치했고 초기값 직접 대조 차이는 5.43×10⁻²⁰ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_budget_gate_hold.py | cmp - research/results/rtm-autoresearch-5129-gate-hold.json
+```
+
+### R5091·5095 세 번째 반복과 두 번째 Qwen 예측 검산
+
+[관측](../research/results/rtm-autoresearch-5091-observations.json.gz) · [모델 입력](../research/results/rtm-autoresearch-5095-replication-inputs.npz) · [두 번째 추가 답 분포](../research/results/rtm-autoresearch-5108-wait-value.npz) · [두 번째 지속 기간 비교](../research/results/rtm-autoresearch-5112-wait-duration.npz)
+
+세 번째 반복까지 49,152개 요청을 검산했다. 기존 이력을 포함한 누적 식별자는 798,976개였다. 두 번째 반복에서도 예측에 쓰인 추가 답의 두 가능성을 계산하고 이후 관측을 바꿨을 때 앞선 예측이 달라지지 않는지 점검했다. 새 정답은 요청하지 않았다.

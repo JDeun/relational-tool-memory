@@ -1968,6 +1968,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 행동만 허용한 상한 R5128](../research/results/rtm-autoresearch-5128-gate-oracle.json)에서 R4920의 짧은 고장과 통상 변화 후 복귀 두 일정씩에 손해가 남았다. 첫 확인을 유지하는 선택지도 주면 이론상 피할 수 있었다. 정답과 평가 구간을 아는 선택자가 계산한 상한이다. [상한과 필요한 유지 횟수](experience-trust-followup.md#r5128-두-행동을-강제할-때-생기는-손해)
 
+## 새 관측 뒤에도 처음 판단을 유지할 수 있으면 나아질까
+
+[유지 확률을 추가한 R5129](../research/results/rtm-autoresearch-5129-gate-hold.json)에서 비율만 조절하면 손해를 피할 수 없던 네 구간의 평균 손해가 세 후보 모두 약 8% 감소했다. 네 구간 모두 첫 판단을 계속 유지한 경우보다 오차가 컸다. 여덟 조건 평균 이득은 줄었다. [훈련과 비교표](experience-trust-followup.md#r5129-확인-후에도-유지-비중을-학습한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2923,6 +2927,7 @@ check_result online_budget_gate_envelope 5125-gate-envelope
 check_result online_budget_gate_local 5126-gate-local
 check_result online_budget_gate_mix 5127-gate-mix
 check_result online_budget_gate_oracle 5128-gate-oracle
+check_result online_budget_gate_hold 5129-gate-hold
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
