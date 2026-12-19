@@ -1730,6 +1730,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [예측으로만 계산한 R4629](../research/results/rtm-autoresearch-4629-short-joint.json)에서 관계 쓰기를 켰을 때 두 백본에서 모두 확률이 바뀐 요청 중 86.62~90.24%가 같은 방향으로 움직였다. 직접 계산에서 내부 RTM으로 바꾸면 64.10~64.80%였다. 두 백본에 같은 가상 정답을 부여해도 각각의 조건에서 두 백본이 함께 이길 가능성은 있었다. 실제 성능 판정은 별도로 한다.
 
+## 짧게 바뀌는 규칙과 고장에서도 추가 확인을 믿어야 할까
+
+[새 요청 65,536개의 독립 시험 R4540](../research/results/rtm-autoresearch-4540-short-trial.json)에서 Qwen R4476은 네 조건 모두 직접 계산과 관계 쓰기를 끈 경우보다 평균 오차가 작았다. 고정 갱신 F에는 한 조건에서만 앞섰고, 짧은 변화가 일어난 두 조건에서 한 번만 확인한 경우보다 오차가 컸다. Qwen R4388과 같은 가중치를 적용한 Gemma도 이 두 조건에서는 손해였다. 96개 비교 중 통계적 우위를 확인한 경우는 없었다. 세 후보 모두 20개 보호 구간 중 11개에서 손해가 나서 채택하지 않았다. [구간과 판독 효과](experience-trust-followup.md#r4540-짧은-변화에-대한-독립-시험-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2592,6 +2596,8 @@ python research/evaluations/rtm_carry_online_budget_initial_release_score.py --c
 check_result online_budget_initial_release_score 4616-initial-release
 python research/evaluations/rtm_carry_online_budget_short_joint.py --check
 check_result online_budget_short_joint 4629-short-joint
+python research/evaluations/rtm_carry_online_budget_short_score.py
+check_result online_budget_short_trial 4540-short-trial
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
