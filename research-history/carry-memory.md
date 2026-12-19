@@ -2152,6 +2152,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [시점과 구간별로 최적 비율을 허용한 계산](../research/results/rtm-autoresearch-5190-gate-phasebound.json)에서도 보호 구간 60개 중 Qwen 두 후보는 각각 12개, Gemma는 14개에서 손해를 막을 수 없었다. [남은 손해의 위치](experience-trust-followup.md#r5190-시점별로-허용한-혼합의-한계)
 
+## 관측과 기억에 따라 섞는 비율을 학습하면 나아질까
+
+[상황별 비율을 학습한 R5191](../research/results/rtm-autoresearch-5191-gate-cellfit.json)에서 세 후보 모두 R5188의 제약 혼합보다 평균 오차가 줄었다. Qwen R4388은 직접 계산과 동일 가중치 관계 제거에 각각 8/12로 앞섰지만 약화 F에는 2/12에 그쳤다. 세 후보 모두 최악의 손해가 증가했다. [결과와 수치 오차](experience-trust-followup.md#r5191-관측과-판독-칸에-따라-비율을-학습한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3164,6 +3168,7 @@ check_result online_budget_gate_rescore 5187-gate-rescore --folder "$work/elapse
 check_result online_budget_gate_fallback 5188-gate-fallback --folder "$work/elapsed5162"
 check_result online_budget_gate_raybound 5189-gate-raybound
 check_result online_budget_gate_phasebound 5190-gate-phasebound --folder "$work/elapsed5162"
+check_result online_budget_gate_cellfit 5191-gate-cellfit --folder "$work/elapsed5162"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
