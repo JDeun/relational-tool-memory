@@ -2508,6 +2508,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [여덟 배정의 비교](experience-trust-followup.md#r5360-두-기간-가정을-구분하는-배정으로-실제-예측을-채점한-결과)에서 정보 가치 기준은 기존 표준 오류 확률 기준보다 16조건 모두에서 평균 오차가 작았다. 과거 기록을 초기화하거나 두 오류 확률의 차이만 사용하면 16조건 모두에서 더 나았다. 세 비교의 동시 구간은 0을 포함했다.
 
+## 마지막 검사 뒤에도 일반 관측이 남아 있을까
+
+[후속 기록 검산 실패](experience-trust-followup.md#r5361-검사-시점과-일반-관측을-혼동한-검산-실패)는 여덟 번째 검사 뒤에 남은 일반 관측을 무시한 데서 발생했다. 이 실행은 성능 판정에서 제외했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3616,6 +3620,7 @@ check_result online_budget_stream_allocation 5358-stream-allocation
 python research/evaluations/rtm_carry_online_budget_stream_information.py --folder "$work"
 cmp "$work/rtm-autoresearch-5359-stream-information.npz" research/results/rtm-autoresearch-5359-stream-information.npz
 check_result online_budget_stream_information_score 5360-stream-information-score
+# R5361 stopped before scoring. The corrected check is documented in the follow-up.
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
