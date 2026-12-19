@@ -2796,6 +2796,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Qwen 내부 신호와 직접 계산의 비교](experience-trust-followup.md#r55095517-마지막-층의-공동-반응을-넓게-읽은-결과)에서 경험과 관계가 함께 있을 때 나타나는 신호를 16개 좌표로 읽었다.
 
+## 원자료와 내부 신호를 함께 유지하기
+
+[입력 원자료에 내부 판독을 더한 결과](experience-trust-followup.md#r5518-원자료에-내부-판독을-더한-결과)를 계수 고정 대조와 비교했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4002,6 +4006,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_protected.py "$
 python research/evaluations/rtm_carry_online_budget_confirmation_ablation.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_width.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_wide.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_retain.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
