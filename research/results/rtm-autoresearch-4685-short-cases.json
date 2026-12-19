@@ -1,0 +1,250 @@
+{
+  "maxError": 6.2002811739014785e-19,
+  "registration": "04fe543ffb44537bc726d9cdc6bb5c80f1de4c9c",
+  "run": 4685,
+  "schedules": {
+    "alarm": {
+      "after": -1.3579733245691239e-05,
+      "before": -0.0018512401834147889,
+      "cases": {
+        "4": {
+          "fault": [
+            44,
+            45,
+            46,
+            47
+          ],
+          "matchedHistory": false,
+          "novel": true,
+          "rows": {
+            "corrected": {
+              "gain": {
+                "early": {
+                  "F": -1.287466860782239e-05,
+                  "direct": -1.6107046044962653e-05,
+                  "internal": -1.598794748122206e-05,
+                  "relationOff": -1.6107237802930214e-05
+                },
+                "late": {
+                  "F": 0.0,
+                  "direct": 0.0,
+                  "internal": 0.0,
+                  "relationOff": 0.0
+                }
+              },
+              "weight": 0.11139112903225806
+            },
+            "matched": {
+              "gain": {
+                "early": {
+                  "F": -2.607922711592688e-07,
+                  "direct": -3.2459657878647693e-07,
+                  "internal": -3.2534823688087254e-07,
+                  "relationOff": -3.253785084963395e-07
+                },
+                "late": {
+                  "F": 0.0,
+                  "direct": 0.0,
+                  "internal": 0.0,
+                  "relationOff": 0.0
+                }
+              },
+              "weight": 0.15221774193548387
+            }
+          },
+          "source": "openapi",
+          "timing": [
+            39,
+            55
+          ],
+          "total": {
+            "F": -1.3135460878981658e-05,
+            "direct": -1.6431642623749128e-05,
+            "internal": -1.631329571810293e-05,
+            "relationOff": -1.6432616311426554e-05
+          }
+        },
+        "13": {
+          "fault": [
+            47,
+            48,
+            49
+          ],
+          "matchedHistory": true,
+          "novel": true,
+          "rows": {
+            "corrected": {
+              "gain": {
+                "early": {
+                  "F": -6.0026848511503346e-05,
+                  "direct": -6.817458627021147e-05,
+                  "internal": -6.739349417897867e-05,
+                  "relationOff": -6.992526439033759e-05
+                },
+                "late": {
+                  "F": 0.0,
+                  "direct": 0.0,
+                  "internal": 0.0,
+                  "relationOff": 0.0
+                }
+              },
+              "weight": 0.05115927419354839
+            },
+            "matched": {
+              "gain": {
+                "early": {
+                  "F": -0.0014437215135174326,
+                  "direct": -0.0017571312423867408,
+                  "internal": -0.001754810039846069,
+                  "relationOff": -0.001758602272805685
+                },
+                "late": {
+                  "F": 0.0,
+                  "direct": 0.0,
+                  "internal": 0.0,
+                  "relationOff": 0.0
+                }
+              },
+              "weight": 0.8460181451612903
+            }
+          },
+          "source": "openapi",
+          "timing": [
+            49,
+            49
+          ],
+          "total": {
+            "F": -0.001503748362028936,
+            "direct": -0.0018253058286569522,
+            "internal": -0.0018222035340250478,
+            "relationOff": -0.0018285275371960224
+          }
+        }
+      },
+      "count": 111,
+      "remaining": 104
+    },
+    "fourth": {
+      "after": -1.2933344544413873e-05,
+      "before": -0.0018533390791096527,
+      "cases": {
+        "4": {
+          "fault": [
+            44,
+            45,
+            46,
+            47
+          ],
+          "matchedHistory": false,
+          "novel": true,
+          "rows": {
+            "corrected": {
+              "gain": {
+                "early": {
+                  "F": -1.287466860782239e-05,
+                  "direct": -1.6107046044962653e-05,
+                  "internal": -1.598794748122206e-05,
+                  "relationOff": -1.6107237802930214e-05
+                },
+                "late": {
+                  "F": 0.0,
+                  "direct": 0.0,
+                  "internal": 0.0,
+                  "relationOff": 0.0
+                }
+              },
+              "weight": 0.11139112903225806
+            },
+            "matched": {
+              "gain": {
+                "early": {
+                  "F": -2.6035236789551185e-07,
+                  "direct": -3.2404972897452285e-07,
+                  "internal": -3.248001818921309e-07,
+                  "relationOff": -3.2483041488248964e-07
+                },
+                "late": {
+                  "F": 0.0,
+                  "direct": 0.0,
+                  "internal": 0.0,
+                  "relationOff": 0.0
+                }
+              },
+              "weight": 0.15209173387096775
+            }
+          },
+          "source": "openapi",
+          "timing": [
+            39,
+            55
+          ],
+          "total": {
+            "F": -1.3135020975717901e-05,
+            "direct": -1.6431095773937174e-05,
+            "internal": -1.631274766311419e-05,
+            "relationOff": -1.6432068217812704e-05
+          }
+        },
+        "13": {
+          "fault": [
+            47,
+            48,
+            49
+          ],
+          "matchedHistory": true,
+          "novel": true,
+          "rows": {
+            "corrected": {
+              "gain": {
+                "early": {
+                  "F": -5.9878999130933145e-05,
+                  "direct": -6.800666857003854e-05,
+                  "internal": -6.722750035095163e-05,
+                  "relationOff": -6.975303467509044e-05
+                },
+                "late": {
+                  "F": 0.0,
+                  "direct": 0.0,
+                  "internal": 0.0,
+                  "relationOff": 0.0
+                }
+              },
+              "weight": 0.05103326612903226
+            },
+            "matched": {
+              "gain": {
+                "early": {
+                  "F": -0.0014461209102132654,
+                  "direct": -0.0017600026442570987,
+                  "internal": -0.0017576811028737938,
+                  "relationOff": -0.001761480152371182
+                },
+                "late": {
+                  "F": 0.0,
+                  "direct": 0.0,
+                  "internal": 0.0,
+                  "relationOff": 0.0
+                }
+              },
+              "weight": 0.84765625
+            }
+          },
+          "source": "openapi",
+          "timing": [
+            49,
+            49
+          ],
+          "total": {
+            "F": -0.0015059999093441985,
+            "direct": -0.0018280093128271373,
+            "internal": -0.0018249086032247454,
+            "relationOff": -0.0018312331870462724
+          }
+        }
+      },
+      "count": 111,
+      "remaining": 104
+    }
+  },
+  "source": "f4615d450407a08171a8a6fc4a32798745890ceceaf60ee4f8c7f107cf2600cb"
+}
