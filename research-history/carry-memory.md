@@ -2516,6 +2516,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [답변이 도착한 뒤의 관측](experience-trust-followup.md#r5362-일반-관측을-포함한-후속-기록의-로그-점수)에서는 이동 환경의 두 일정 모두에서 정보 가치 배정이 무작위보다 좋았다. 통상 환경에서는 두 가정의 오류 확률 차이만 쓴 배정에 뒤졌다.
 
+## 기존 방식을 고정 비율로 섞을 때의 한계
+
+[144개 조합의 평균 상한](experience-trust-followup.md#r5363-하나의-보호-구간으로-구한-고정-확률-선택의-상한)을 계산했다. 이동 환경의 특정 전달 고장 구간 하나만 보호해도 고정 확률 선택으로 가장 좋은 단일 대조의 전체 평균에 도달하지 못했다. 비교 대상 자체도 이 보호 구간에 손해가 있었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3626,6 +3630,7 @@ cmp "$work/rtm-autoresearch-5359-stream-information.npz" research/results/rtm-au
 check_result online_budget_stream_information_score 5360-stream-information-score
 # R5361 stopped before scoring. The corrected check is documented in the follow-up.
 check_result online_budget_stream_suffix 5362-stream-suffix
+check_result online_budget_stream_bound 5363-stream-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
