@@ -1726,6 +1726,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [제한 해제를 학습한 R4616](../research/results/rtm-autoresearch-4616-initial-release.json)은 출처 일치 복귀에서 앞선 R4592보다 12개 개발 조건 중 8개에서 오차가 작았다. 규칙 변경에서는 12개 모두 오차가 커졌다. 같은 가중치에 다시 제한을 걸면 복귀 이득과 규칙 변경 손해가 함께 작아졌다. 전체 평균 오차가 직접 계산과 관계 쓰기를 끈 경우보다 컸고, 168개 비교에서 동시 하한이 양수인 경우가 없었다. 채택하지 않았다.
 
+## 두 백본이 같은 방향으로 예측을 고칠까
+
+[예측으로만 계산한 R4629](../research/results/rtm-autoresearch-4629-short-joint.json)에서 관계 쓰기를 켰을 때 두 백본에서 모두 확률이 바뀐 요청 중 86.62~90.24%가 같은 방향으로 움직였다. 직접 계산에서 내부 RTM으로 바꾸면 64.10~64.80%였다. 두 백본에 같은 가상 정답을 부여해도 각각의 조건에서 두 백본이 함께 이길 가능성은 있었다. 실제 성능 판정은 별도로 한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2586,6 +2590,8 @@ check_result online_budget_initial_limit_score 4592-initial-limit-score
 python research/evaluations/rtm_carry_online_budget_initial_release.py --check
 python research/evaluations/rtm_carry_online_budget_initial_release_score.py --check
 check_result online_budget_initial_release_score 4616-initial-release
+python research/evaluations/rtm_carry_online_budget_short_joint.py --check
+check_result online_budget_short_joint 4629-short-joint
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

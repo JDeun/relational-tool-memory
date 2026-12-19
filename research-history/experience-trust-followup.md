@@ -19752,3 +19752,95 @@ R4531 식별자에 내부 판독, 직접 계산, 관계 쓰기 제거의 첫 판
 python "${p}_limits.py" check
 python "${p}_limits.py" verify
 ```
+
+### R4629 두 백본의 공통 정답이 허용하는 이득의 범위
+
+R4540 채점과 별개로 R4531에 고정한 두 R4388 예측과 대조만 쓰는 수학적 진단이다. 정답 수집 절차를 시작한 뒤 계획했다. 실제 정답을 입력하지 않으며 채택 판정이나 성능 추정에 쓰지 않는다. 일정과 환경마다 같은 직접 계산 또는 관계 쓰기 제거를 기준으로 두 내부 예측의 이동 방향이 일치하는지 본다. 한 요청의 가상 이진 정답은 두 백본, 다섯 학습 순서와 아홉 전달 경로에서 같아야 한다. 서로 다른 일정이나 대조끼리도 정답을 공유할 때의 동시 달성 가능성은 주장하지 않는다.
+
+각 백본의 이득은 대조의 Brier 오차에서 내부 오차를 뺀 값이다. 두 백본의 평균 이득을 최대화할 때 정답을 따로 고르는 경우와 하나로 공유하는 경우의 차이를 계산한다. 또 두 이득 중 작은 쪽이 얼마나 커질 수 있는지 가상의 이진 배정 하나로 하한을 구하고 가중 평균의 최댓값을 최소화해 상한을 구한다. 관계 쓰기 제거 대비 이동 방향이 두 백본에서 같은 요청이 서로 다른 요청보다 네 조건 모두 많을 것으로 예상한다. 10⁻¹² 이내의 이동은 방향 집계에서만 제외한다. 결과는 실제 관측 가능성이나 유의성을 보장하지 않는다.
+
+[고정 예측](../research/results/rtm-autoresearch-4531-short-commitment.json) · [계산과 전수 검사](../research/evaluations/rtm_carry_online_budget_short_joint.py) · [범위 원본](../research/results/rtm-autoresearch-4629-short-joint.json)
+
+내부 확률 p와 대조 확률 c에 대해 요청별 이득은 E[c²−p²] + 2y E[p−c]다. E는 경로의 배정 확률과 다섯 학습 순서를 반영한다. 확인 미배정 때는 같은 예측이므로 차이가 0이다. 두 백본에서 y의 계수 부호가 반대이면 공통 정답 제약으로 잃는 최대 평균 이득은 두 계수 절댓값 중 작은 값의 절반이다. 이 값은 각 요청에서 예측을 따로 최적화한 뒤 평균한 상한과 공유 정답으로 평균을 최적화한 상한의 차이다.
+
+두 이득 중 작은 값은 임의의 가중 평균 이하다. 가중 평균에서 정답을 먼저 최적화하면 가중치에 대해 구간별 선형인 볼록 함수가 된다. 그 기울기의 부호가 바뀌는 경계 또는 양 끝점에서 최솟값을 찾아 상한을 얻었다. 하한은 해당 경계의 양쪽, 균등 가중치, 양 끝점에서 얻은 이진 배정 중 가장 좋은 값이다. 하한과 상한은 통계적 신뢰구간이 아니다.
+
+| 환경과 일정 | 대조 | 같은 방향 | 반대 방향 | 별도 최댓값 평균 | 공통 평균 최댓값 | 둘 중 작은 이득의 최대치 범위 |
+|---|---|---:|---:|---:|---:|---:|
+| 통상 경보 | 관계 제거 | 4,753 | 514 | 18.3272 | 18.2333 | 14.6591~14.6591 |
+| 통상 넷째 | 관계 제거 | 4,726 | 542 | 18.3740 | 18.2849 | 14.5349~14.5349 |
+| 시점 이동 경보 | 관계 제거 | 3,800 | 587 | 6.2742 | 6.1692 | 5.5229~5.5229 |
+| 시점 이동 넷째 | 관계 제거 | 3,792 | 583 | 6.2794 | 6.2062 | 5.5770~5.5770 |
+| 통상 경보 | 직접 | 3,385 | 1,885 | 9.9909 | 9.2893 | 6.3259~6.3259 |
+| 통상 넷째 | 직접 | 3,378 | 1,892 | 10.0866 | 9.4215 | 6.1901~6.1901 |
+| 시점 이동 경보 | 직접 | 2,852 | 1,549 | 3.3480 | 3.0039 | 2.4653~2.4703 |
+| 시점 이동 넷째 | 직접 | 2,848 | 1,551 | 3.3520 | 3.0135 | 2.5198~2.5210 |
+
+이득은 전체 32,768개 요청 평균의 10⁶배다. 양쪽의 예측이 모두 바뀐 요청 중 관계 제거 기준 일치율은 86.62~90.24%이고 직접 기준은 64.10~64.80%였다. 예상한 방향과 일치했다. 정답 공유로 낮아지는 이론상 평균 최대치는 각각 0.48~1.67%와 6.59~10.28%였다. 두 모델이 동시에 유리한 방향으로 움직일 가능성은 남아 있지만 정답을 맞혔는지는 별도 문제다. 여덟 요청으로 구성한 예제 256개에서 이진 정답 256개를 전수 검사했고 실제 고정 예측에 대한 계산은 두 번 일치했다.
+
+### R4630–4664 원본을 확인한 뒤 원인 확률을 다시 써야 하는가
+
+R4616의 첫 판단 제한 해제를 그대로 두고 입력을 한 가지 바꾼다. 이전 왼쪽 쓰기는 여섯째 기록을 확인하러 갈 때의 변경·고장·복귀 추정치다. 오른쪽 쓰기의 예측은 확인에 따라 갱신되므로 두 쓰기가 서로 다른 근거에 의존한다. R3519의 시간 갱신과 달리 두 번의 원본 답변을 조건으로 삼아 R3541의 네 원인 사후분포를 계산한다. 확인 도착과 그 뒤 첫 재판독에서만 해당 세 좌표를 바꾼다. 후속 판독이 없는 이력은 도착 시점 값을 유지한다. 개별 경험, 관계 쓰기, 교차 원인 예측, 출력 두 개, 첫 판단 상한, 손실과 읽기 시점은 유지한다.
+
+R4630~4637에서 훈련 다섯 시험과 개발 세 시험의 첫 확인만 반영한 값과 두 확인을 반영한 값을 재구성한다. 기존 교차 예측 재현, 미래 응답 반전, 같은 관측 경로 일치, 합과 범위 검사를 통과해야 한다. R4638~4642에서는 R4616의 다섯 순서 331301~331305로 Qwen3.5-0.8B 내부와 직접, 혼합, 작은 신경망을 다시 학습하고 같은 가중치의 근사와 관계 제거를 계산한다. R4643~4647에서 독립 행렬을 학습한다. R4648~4652는 새 가중치를 유지하고 왼쪽 쓰기의 세 값만 첫 확인 조건 또는 기존 요청 시점 값으로 돌린다. 세 입력은 같은 요청과 경로 수로 판독하고, 직접 계산에도 동일하게 제공한다. 판독 시간, 여섯 일반 문장 로짓, 같은 관측 경로와 관계 제거의 중립성을 검산한다. 실제 개입 횟수는 그대로이며 추가 모델 판독은 대조군을 위한 비용으로 구분한다.
+
+R4664는 R3086·R3246·R3456에서 내부를 직접, 혼합, 작은 신경망, 쌍선형 근사, 관계 제거, 독립 행렬, 첫 확인, 고정 갱신 F, R4616 내부와 직접, 첫 확인 조건의 내부와 직접, 기존 요청 시점 값의 내부와 직접에 비교한다. 각 방식은 학습 순서별 Brier를 균등 평균한다. 열두 전체 조건과 열네 대조의 168개 비교에서 R4616과 같은 32개 이력 묶음 내 한 이력 제외 의사값, 20,000회 층화 재표집, 시드 466401~466406을 적용한다. 단측 95% 동시 하한이 모두 양수이고 첫 확인보다 손해인 보호 구간이 60개 중 하나도 없어야 통과한다. 내부와 직접 각각에서 두 답변을 조건으로 삼을 때 첫 확인만 썼을 때보다 바뀌는 예측 수와 그 구간의 기여를 기록한다. 시점 이동 규칙 변경 두 조건의 R3456 평균에서 기존 R4616보다 오차가 작아지지만 출처 일치 복귀 열두 조건 평균에서 새 가중치의 내부가 직접을 이기지 못할 것으로 예상한다. 이전 개발 시험을 다시 쓰는 탐색이다. 독립 시험 R4540의 자료와 판정에는 영향을 주지 않는다.
+
+### R4630–4637 입력 재구성과 R4653 훈련 이력 진단
+
+[재구성](../research/evaluations/rtm_carry_online_budget_verified_state.py) · [판독과 학습](../research/evaluations/rtm_carry_online_budget_verified_write.py) · [채점](../research/evaluations/rtm_carry_online_budget_verified_score.py) · [경로 가중치](../research/evaluations/rtm_carry_online_budget_verified_exposure.py) · [가중치 적용 결과](../research/results/rtm-autoresearch-4653-verified-exposure.json)
+
+| 구분 | 이전 시험 | 판독 입력 |
+|---|---|---|
+| 훈련 | R2397 | [R4630](../research/results/rtm-autoresearch-4630-verified-state.npz) |
+| 훈련 | R2465 | [R4631](../research/results/rtm-autoresearch-4631-verified-state.npz) |
+| 훈련 | R2550 | [R4632](../research/results/rtm-autoresearch-4632-verified-state.npz) |
+| 훈련 | R2654 | [R4633](../research/results/rtm-autoresearch-4633-verified-state.npz) |
+| 훈련 | R2739 | [R4634](../research/results/rtm-autoresearch-4634-verified-state.npz) |
+| 개발 | R3086 | [R4635](../research/results/rtm-autoresearch-4635-verified-state.npz) |
+| 개발 | R3246 | [R4636](../research/results/rtm-autoresearch-4636-verified-state.npz) |
+| 개발 | R3456 | [R4637](../research/results/rtm-autoresearch-4637-verified-state.npz) |
+
+학습 전 로컬에서 계획을 고정한 뒤 원인 확률을 계산했다. 계획 파일 SHA-256은 `b38ead9c6d0a4250d07f9756ca3cb6ce16d22e249f7dde22f999afc1599fe368`이다. GitHub에는 재구성 뒤 학습 전에 게시한다. R4540에서 수집 중인 정답은 쓰지 않는다. 이전 교차 예측을 쓰던 함수가 기존 파일 경로에 쓰는 것을 방지하면서 개발 입력 구성이 중단됐다. 기존 파일을 보존하고 임시 디렉터리로 출력 경로를 분리한 뒤 세 개발 자료만 다시 처리했다.
+
+훈련과 개발의 2,048개 이력에서 두 확인을 조건으로 쓴 경우와 첫 확인만 쓴 경우의 원인 확률을 저장했다. 시간에 따른 원인 상태를 직접 열거한 예제와의 최대 차이는 2.85×10⁻¹⁴, 전달 경로 전수 계산과의 차이는 1.00×10⁻¹⁵ 미만이었다. 앞선 네 가지 예측과의 차이는 2.45×10⁻¹⁵ 미만이었다. 일곱째와 여덟째 관측 비트를 각각 뒤집어 그 이전까지 변화가 없음을 검산했다. 같은 관측 경로 쌍 30,213개에서 원인 확률 차이는 6.67×10⁻¹⁶ 미만이었다. 같은 시각에 두 판독 위치가 겹치는 경우도 포함하므로 이 수를 독립 표본 수로 해석하지 않는다.
+
+R4653은 훈련 상태 계산 뒤 추가한 기술 통계다. 추가 확인이 도착할 때 첫 확인만 반영한 상태와 두 확인을 반영한 상태에서 복귀와 규칙 변경의 확률 순서가 달라지는지 본다. 양쪽의 확률 차이가 10⁻¹²를 초과해야 하는 엄격한 기준을 적용해도 횟수는 같았다. 같은 이력의 두 일정과 아홉 경로를 포함한다. 아래 가중 횟수는 한 쌍에 한 번인 추가 확인의 배정 확률과 경로 확률을 곱해 합산했다.
+
+| 확인의 효과 | 경로·일정 수 | 순서 반전 | 가중 배정 횟수 | 가중 반전 횟수 | 가중 반전 비율 |
+|---|---:|---:|---:|---:|---:|
+| 원본이 기록을 정정 | 4,074 | 157 | 225.335 | 8.524 | 3.78% |
+| 원본과 기록이 일치 | 18,966 | 76 | 1,054.665 | 6.275 | 0.60% |
+| 전체 | 23,040 | 233 | 1,280.000 | 14.800 | 1.16% |
+
+규칙 변경과 복귀의 순서가 달라져도 고장이나 미변경 가설이 더 높을 수 있다. 어느 판단이 옳았는지, 손실이 줄었는지는 이 빈도로 알 수 없다. 판독 입력은 세 방식의 조합을 기준으로 중복을 제거해 각각 6,986개로 맞췄다. R4616의 훈련 32,742행과 손실 계수를 유지했다. 기존 R4616 점수와 대조한 최대 집계 오차는 1.38×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget
+python "${p}_factor_checks.py"
+tmp=$(mktemp -d)
+python "${p}_verified_state.py" 0 1 2 3 4 5 6 7 --folder "$tmp"
+for n in 4630 4631 4632 4633 4634 4635 4636 4637
+do
+  f="rtm-autoresearch-$n-verified-state.npz"
+  cmp "$tmp/$f" "research/results/$f"
+done
+python "${p}_verified_exposure.py"
+python "${p}_verified_write.py" check
+python "${p}_verified_score.py" --check
+```
+
+### R4532–4540 독립 시험의 정답 수집 기록
+
+[정답 요청 전 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/af0868fe3a894f5970bd862fdaa80a6b87b8e1e6) · [수집과 검산](../research/evaluations/rtm_carry_online_budget_short_trial.py) · [채점](../research/evaluations/rtm_carry_online_budget_short_score.py)
+
+게시된 예측과 관련 파일 1,280개를 재검증하고 로컬 HTTP·MCP 응답의 요청 식별자, 서명, 순서를 확인했다. 아래 32개 원본은 하나의 커밋과 하나의 예측 식별자를 공유한다. 64개 수집 중간 기록과 각각 대조했고 서로 다른 요청 식별자는 65,536개였다. 네 반복에서 같은 이력을 공유하는 일정·경로·후보를 별도 표본으로 세지 않는다.
+
+| 반복 | 통상 원본 | 시점 이동 원본 |
+|---|---|---|
+| 1 | [4477](../research/results/rtm-autoresearch-4477-short-outcomes.json.gz) · [4478](../research/results/rtm-autoresearch-4478-short-outcomes.json.gz) · [4479](../research/results/rtm-autoresearch-4479-short-outcomes.json.gz) · [4480](../research/results/rtm-autoresearch-4480-short-outcomes.json.gz) | [4481](../research/results/rtm-autoresearch-4481-short-outcomes.json.gz) · [4482](../research/results/rtm-autoresearch-4482-short-outcomes.json.gz) · [4483](../research/results/rtm-autoresearch-4483-short-outcomes.json.gz) · [4484](../research/results/rtm-autoresearch-4484-short-outcomes.json.gz) |
+| 2 | [4485](../research/results/rtm-autoresearch-4485-short-outcomes.json.gz) · [4486](../research/results/rtm-autoresearch-4486-short-outcomes.json.gz) · [4487](../research/results/rtm-autoresearch-4487-short-outcomes.json.gz) · [4488](../research/results/rtm-autoresearch-4488-short-outcomes.json.gz) | [4489](../research/results/rtm-autoresearch-4489-short-outcomes.json.gz) · [4490](../research/results/rtm-autoresearch-4490-short-outcomes.json.gz) · [4491](../research/results/rtm-autoresearch-4491-short-outcomes.json.gz) · [4492](../research/results/rtm-autoresearch-4492-short-outcomes.json.gz) |
+| 3 | [4493](../research/results/rtm-autoresearch-4493-short-outcomes.json.gz) · [4494](../research/results/rtm-autoresearch-4494-short-outcomes.json.gz) · [4495](../research/results/rtm-autoresearch-4495-short-outcomes.json.gz) · [4496](../research/results/rtm-autoresearch-4496-short-outcomes.json.gz) | [4497](../research/results/rtm-autoresearch-4497-short-outcomes.json.gz) · [4498](../research/results/rtm-autoresearch-4498-short-outcomes.json.gz) · [4499](../research/results/rtm-autoresearch-4499-short-outcomes.json.gz) · [4500](../research/results/rtm-autoresearch-4500-short-outcomes.json.gz) |
+| 4 | [4501](../research/results/rtm-autoresearch-4501-short-outcomes.json.gz) · [4502](../research/results/rtm-autoresearch-4502-short-outcomes.json.gz) · [4503](../research/results/rtm-autoresearch-4503-short-outcomes.json.gz) · [4504](../research/results/rtm-autoresearch-4504-short-outcomes.json.gz) | [4505](../research/results/rtm-autoresearch-4505-short-outcomes.json.gz) · [4506](../research/results/rtm-autoresearch-4506-short-outcomes.json.gz) · [4507](../research/results/rtm-autoresearch-4507-short-outcomes.json.gz) · [4508](../research/results/rtm-autoresearch-4508-short-outcomes.json.gz) |
