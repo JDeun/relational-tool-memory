@@ -86,6 +86,21 @@ class Study(gate.Study):
         with np.load(past.info.DEST) as z:
             self.pack = z["weights"][:, :, 2]
 
+    def measure(self, obs, raw, prev, one, y):
+        h, _, q = obs[0]
+        pred = predict(self.gates, obs, raw, prev, self.select)
+        assert pred.shape == (3, 17, len(h)) and np.isfinite(pred).all()
+        actual = y[h, q]
+        err = (pred - actual) ** 2
+        err[:, 5] = (err[:, 5] + err[:, -1]) / 2
+        gain = (one[obs[0]] - actual) ** 2 - err[:, :-1]
+        return gain
+
+    def weight(self, mean, w, enabled):
+        weighted = mean * w
+        weighted[14:] = mean[14:] * enabled + mean[12] * (w - enabled)
+        return weighted
+
     def __call__(self, i, name, j, seed, obs, one, y, raw, test, tables, cuts):
         h, b, q = obs[0]
         t = f.SCHEDULES.index(name)
@@ -95,12 +110,8 @@ class Study(gate.Study):
             with np.load(request.evidence.path(5336 + i)) as z:
                 self.select = masks(z["logRatio"][:, t], self.docs[i]["steps"], obs[0])
         prev = self.forecasts(i, name, obs, raw)
-        pred = predict(self.gates, obs, raw, prev, self.select)
-        assert pred.shape == (3, 17, len(h)) and np.isfinite(pred).all()
-        actual = y[h, q]
-        err = (pred - actual) ** 2
-        err[:, 5] = (err[:, 5] + err[:, -1]) / 2
-        gain = (one[obs[0]] - actual) ** 2 - err[:, :-1]
+        gain = self.measure(obs, raw, prev, one, y)
+        width = gain.shape[1]
         for e, env in enumerate(gate.risk.ENVS):
             key = env + "/" + name + "/initial"
             part = slice(i * 128, (i + 1) * 128)
@@ -113,8 +124,8 @@ class Study(gate.Study):
                 [self.masks[i][k][sl] for k in gate.direct.WINDOWS]
             ).astype(float)
             window = masks_here[:, idx[0], q[valid]]
-            block = self.blocks.setdefault(key, np.zeros((16, 2, 2, len(NAMES))))
-            sums = self.windows.setdefault(key, np.zeros((6, 2, 2, len(NAMES))))
+            block = self.blocks.setdefault(key, np.zeros((16, 2, 2, width)))
+            sums = self.windows.setdefault(key, np.zeros((6, 2, 2, width)))
             pop = self.population.setdefault(key, np.zeros(6))
             totals = self.totals.setdefault(key, np.zeros(4))
             if j == 0 and seed == 0:
@@ -133,8 +144,7 @@ class Study(gate.Study):
             for u, rate in enumerate(base.RATES):
                 mass = prior.mass(p[1], m[1], rate)[idx].T
                 mean = np.einsum("rn,rmn->mn", mass, g)
-                weighted = mean * w
-                weighted[14:] = mean[14:] * enabled + mean[12] * (w - enabled)
+                weighted = self.weight(mean, w, enabled)
                 agg = reduce @ weighted.T / 5
                 block[4 * i : 4 * i + 4, u, j] += agg[:4] / (32 * 64)
                 sums[:, u, j] += agg[4:]
