@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import rtm_carry_online_budget_clock_table as clock
 import rtm_carry_online_budget_frozen_score as score
 import torch
 
@@ -45,6 +46,9 @@ def required():
     trigger = predict.common.old.old.old.prior
     deps.update(
         [
+            root / "rtm_carry_online_budget_clock_table.py",
+            root / "rtm_carry_online_budget_clock_score.py",
+            clock.PATH,
             old.SEAL,
             panels.earlier.earlier.PATH,
             predict.NORMAL,
@@ -90,6 +94,11 @@ def load(create=False):
     history = panels.archive()
     initial = panels.digest(sorted(history))
     records, docs, entries = [], [], []
+    assert (
+        sha(clock.PATH)
+        == "1b4c8918166920338457c38d42bf84ca5165cc2ad9ef672835af9cc3601434f0"
+    )
+    table = clock.read()
     gemma, meta = export.verify()
     assert meta["sha256"] == sha(export.RESULT)
     for i in range(4):
@@ -100,7 +109,12 @@ def load(create=False):
         d, f, ab, _ = export.load(i)
         doc = forecast.combine(d, f, ab, gemma[i])
         records.append(
-            {"ids": item["ids"], "prior": item["prior"], **forecast.commitment(doc)}
+            {
+                "ids": item["ids"],
+                "prior": item["prior"],
+                "clock": clock.commitment(doc, table),
+                **forecast.commitment(doc),
+            }
         )
         entries.extend(item["entries"])
         docs.append(doc)
@@ -114,6 +128,13 @@ def load(create=False):
     record = {
         "run": 4119,
         "registration": REGISTER,
+        "secondary": {
+            "registration": clock.REGISTER,
+            "seeds": list(clock.SEEDS),
+            "methods": ["internal", "direct"],
+            "draws": 20000,
+            "comparisons": 36,
+        },
         "predictions": records,
         "prior": initial,
         "files": {str(p.relative_to(REPO)): sha(p) for p in deps},
