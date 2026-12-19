@@ -1842,6 +1842,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R4962의 개발 분석](../research/results/rtm-autoresearch-4962-fault-gate.json)에서 추가 확인이 규칙 변경보다 고장 가설을 더 지지할 때 첫 판단으로 돌아가면 넷째 일정에서 짧은 고장에 따른 손해가 사라졌다. 같은 세 후보 모두 통상 고장에서는 손해가 커졌다. [두 구간 비교와 주의점](experience-trust-followup.md#r4962-고장-근거가-강해지면-일단-무시한-결과)
 
+## 특정 반복을 빼도 같은 결론이 나올까
+
+[한 묶음씩 뺀 R4963](../research/results/rtm-autoresearch-4963-guard-repeats.json)에서 고정 비율의 한계는 네 번 중 세 번 확인됐다. 두 고장 구간만으로 같은 결론이 나온 건 두 번이었다. 전달 오류와 고장 근거를 조합한 16개 반영 정책에서 전체 성능과 구간 보호 조건을 모두 충족한 경우는 없었다. [세부 결과](experience-trust-followup.md#r4963-특정-반복을-빼도-고정-비율의-한계가-남을까)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2749,6 +2753,7 @@ check_result online_budget_correction_archive 4940-archive-comparisons
 check_result online_budget_correction_stack 4960-mixture-score
 check_result online_budget_guard_directions 4961-guard-directions
 check_result online_budget_fault_gate 4962-fault-gate
+check_result online_budget_guard_repeats 4963-guard-repeats
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
