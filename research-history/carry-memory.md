@@ -1896,6 +1896,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 자료의 구간별 한계를 계산한 R5004](../research/results/rtm-autoresearch-5004-joint-bound.json)에서 첫 자료의 20개 구간을 모두 개선하는 정정은 96개 조합 모두에서 가능했다. 두 번째 자료에서는 96개 모두 적어도 한 구간에서 손해가 불가피했다. 두 자료를 동시에 지키는 정정도 없었다. 여기서 정정은 한 번 확인한 예측을 실제로 바꾸는 경우다. 내부 기억과 직접 계산에 공통으로 적용한 두 가지 갱신 방식과 반영 함수에 한정된 결론이다. [판정 근거와 범위](experience-trust-followup.md#r5004-두-자료의-구간별-한계)
 
+## 내부 기억과 직접 계산을 섞으면 충돌이 사라질까
+
+[R5005의 세 구간 검사](../research/results/rtm-autoresearch-5005-shared-conflict.json)에서는 두 번째 자료의 통상 환경에서 규칙 변화와 복귀 구간을 동시에 개선할 방향이 있었다. 변화 시점을 옮기고 기간을 줄인 환경의 변화 구간까지 포함하면 여덟 신호의 정정 방향을 자유롭게 섞어도 적어도 한 구간에서 손해를 봤다. [구간별 계산과 적용 범위](experience-trust-followup.md#r5005-세-구간에서-드러난-정정-방향의-충돌)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2828,6 +2832,7 @@ check_result online_budget_anchor_read 5002-anchor-score
 check_result online_budget_constant_imitation 5003-imitation-fit --fit
 check_result online_budget_constant_imitation 5003-imitation-score
 check_result online_budget_joint_bound 5004-joint-bound
+check_result online_budget_shared_conflict 5005-shared-conflict
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
