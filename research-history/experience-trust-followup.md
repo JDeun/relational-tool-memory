@@ -18746,3 +18746,77 @@ python "$p.py" --check
 python "$p.py"
 python "${p}_score.py"
 ```
+
+### R4124와 R4136의 독립 시험 결과
+
+[주 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/f50a5c87) · [보조 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/235ea5ac) · [정답 수집 전 게시](https://github.com/JDeun/relational-tool-memory/commit/e065b25d9cd42390f1c3fd2fc240b27d95d4ce1a) · [예측과 입력 해시](../research/results/rtm-autoresearch-4119-frozen-commitment.json) · [주 시험 원본](../research/results/rtm-autoresearch-4124-frozen-trial.json) · [보조 시험 원본](../research/results/rtm-autoresearch-4136-clock-score.json)
+
+과거 553,216개와 겹치지 않는 로컬 HTTP·MCP 요청 65,536개를 사용했다. 1,024개 이력을 256개씩 네 번으로 나눴다. 같은 이력 쌍에 여섯째 기록 추가 확인 한 번을 배정하고 응답을 두 요청 뒤에 반영했다. 시점 이동은 변화가 발생하는 시점을 바꾼 환경이다. 경보와 넷째 기록은 첫 확인 일정이다. 두 일정과 세 후보가 같은 이력을 공유한다. 실제 고객 요청이나 미지의 도구 계열로 해석하지 않는다.
+
+다섯 학습 순서의 Brier를 먼저 평균하고 네 반복에 같은 가중치를 줬다. 값은 첫 확인 대비 Brier 감소량의 10⁶배다. 클수록 좋고 정확도 백분율과 구분한다. R3944의 가중치는 Qwen3.5-0.8B에서 학습해 Gemma 4 E2B로 옮겼다. 두 백본의 직접 계산과 관계 제거 예측은 같다. F는 교차 원인 예측에서 두 번째 확인 예측으로 80% 이동한 고정 갱신이다.
+
+| 환경과 일정 | Qwen R3944 | Gemma R3944 | R3944 직접 | Qwen R4052 | R4052 직접 | 관계 제거 | F |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 통상 경보 | 29.6710 | 29.0038 | 26.9857 | 28.1224 | 27.4825 | 27.9594 | 38.8579 |
+| 통상 넷째 | 30.0994 | 29.2871 | 27.4047 | 28.7871 | 28.0636 | 28.6482 | 38.8598 |
+| 시점 이동 경보 | 32.9916 | 32.7053 | 31.2462 | 32.0918 | 32.5622 | 32.0227 | 37.0800 |
+| 시점 이동 넷째 | 31.4701 | 31.1609 | 29.8224 | 30.8216 | 31.2186 | 30.7556 | 35.8727 |
+
+R3944에서는 두 백본 모두 네 조건에서 직접과 관계 제거, 같은 가중치의 쌍선형 근사, 작은 신경망보다 평균 오차가 작았다. 직접 대비 네 조건 평균 이득은 Qwen 2.1933, Gemma 1.6745였고 F 대비로는 −6.6096과 −7.1283이었다. R4052는 직접과 쌍선형을 각각 두 조건에서 앞섰지만 작은 신경망에는 모두 뒤졌다. 네 조건은 서로 독립인 네 성공으로 셀 수 없다. 첫 반복의 통상 환경에서는 두 일정 모두 세 후보가 첫 확인보다 손해를 봤다.
+
+세 후보 모두 보호 구간 20개 중 18개에서 첫 확인에 뒤지지 않았다. 통상 환경의 규칙 복귀에서 경보와 넷째 일정의 이득은 Qwen R3944가 −19.3061과 −17.7777, Gemma R3944가 −21.1244와 −19.7066, Qwen R4052가 −19.0241과 −17.5119였다. F도 이 구간에서는 −14.4662와 −12.5951이었다. 전체 평균이 가장 좋은 F도 복귀를 해결하지 못했다.
+
+시점 이동 규칙 변경에 속한 요청과 그중 실제로 첫 확인과 F가 달라지는 기회는 아래와 같다. 두 일정의 요청 및 이력 수는 같다. 마지막 열은 예측 이동량 제곱에 배정 확률을 곱한 값 중 한 이력의 최대 비중이다.
+
+| 반복 | 요청 | 달라진 요청 | 달라진 이력 | 후속 판독 이후 달라진 요청 | 최대 비중 경보 / 넷째 |
+|---|---:|---:|---:|---:|---:|
+| 1 | 325 | 23 | 3 | 4 | 90.61% / 90.61% |
+| 2 | 322 | 27 | 6 | 13 | 53.93% / 54.26% |
+| 3 | 315 | 30 | 7 | 16 | 62.50% / 62.40% |
+| 4 | 322 | 34 | 7 | 13 | 47.83% / 55.81% |
+
+보조 시험의 표는 R3456 예측만으로 시점과 방향에 맞춰 각 방법의 평균 반영률을 모방한다. 표에도 두 확인과 교차 원인 예측이 들어간다. 아래는 네 조건 평균이다. 더 반영과 덜 반영은 각각 해당하는 요청이 전체에 기여한 값이다. 같은 칸 안의 이력 차이와 표 이동은 사후에 새 환경과 반복별로 다시 투영해 계산했으므로 운영 가능한 대조가 아니다.
+
+| 후보 | 내부 − 모방 표 | 더 반영 | 덜 반영 | 같은 칸 안의 차이 | 표 이동 | 내부가 모방 표에 앞선 조건 |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen R3944 | −1.1747 | 0.8871 | −2.0618 | −0.4295 | −0.7452 | 0/4 |
+| Gemma R3944 | −1.2098 | 1.9115 | −3.1213 | −0.5716 | −0.6381 | 1/4 |
+| Qwen R4052 | −0.4480 | 0.1362 | −0.5842 | 0.2005 | −0.6485 | 0/4 |
+
+Gemma가 표보다 좋았던 한 곳은 시점 이동 경보로 차이는 0.0284였다. 세 후보 모두 표보다 덜 반영한 요청의 손해가 더 반영한 요청의 이득보다 컸다. 관측 후 나눈 기여도여서 무조건 더 믿으면 좋아진다는 결론은 낼 수 없다. Qwen R4052의 같은 칸 안의 이득은 양수였지만 표 이동으로 인한 손해가 더 컸다.
+
+묶음별 20,000회 재표집에서 주 시험 72개와 보조 시험 36개의 단측 95% 동시 하한 중 양수인 경우는 각각 0개였다. 예상대로 세 후보 모두 탈락했고 백본 전이 기준도 충족하지 못했다. 보조 시험은 같은 정답을 사용한 기전 검사다. 모델 가중치나 보정 비율 학습에는 이 정답을 쓰지 않는다.
+
+#### 서명된 정답과 재현
+
+반복 1 · [4065](../research/results/rtm-autoresearch-4065-frozen-outcomes.json.gz) · [4066](../research/results/rtm-autoresearch-4066-frozen-outcomes.json.gz) · [4067](../research/results/rtm-autoresearch-4067-frozen-outcomes.json.gz) · [4068](../research/results/rtm-autoresearch-4068-frozen-outcomes.json.gz) · [4069](../research/results/rtm-autoresearch-4069-frozen-outcomes.json.gz) · [4070](../research/results/rtm-autoresearch-4070-frozen-outcomes.json.gz) · [4071](../research/results/rtm-autoresearch-4071-frozen-outcomes.json.gz) · [4072](../research/results/rtm-autoresearch-4072-frozen-outcomes.json.gz)
+
+반복 2 · [4073](../research/results/rtm-autoresearch-4073-frozen-outcomes.json.gz) · [4074](../research/results/rtm-autoresearch-4074-frozen-outcomes.json.gz) · [4075](../research/results/rtm-autoresearch-4075-frozen-outcomes.json.gz) · [4076](../research/results/rtm-autoresearch-4076-frozen-outcomes.json.gz) · [4077](../research/results/rtm-autoresearch-4077-frozen-outcomes.json.gz) · [4078](../research/results/rtm-autoresearch-4078-frozen-outcomes.json.gz) · [4079](../research/results/rtm-autoresearch-4079-frozen-outcomes.json.gz) · [4080](../research/results/rtm-autoresearch-4080-frozen-outcomes.json.gz)
+
+반복 3 · [4081](../research/results/rtm-autoresearch-4081-frozen-outcomes.json.gz) · [4082](../research/results/rtm-autoresearch-4082-frozen-outcomes.json.gz) · [4083](../research/results/rtm-autoresearch-4083-frozen-outcomes.json.gz) · [4084](../research/results/rtm-autoresearch-4084-frozen-outcomes.json.gz) · [4085](../research/results/rtm-autoresearch-4085-frozen-outcomes.json.gz) · [4086](../research/results/rtm-autoresearch-4086-frozen-outcomes.json.gz) · [4087](../research/results/rtm-autoresearch-4087-frozen-outcomes.json.gz) · [4088](../research/results/rtm-autoresearch-4088-frozen-outcomes.json.gz)
+
+반복 4 · [4089](../research/results/rtm-autoresearch-4089-frozen-outcomes.json.gz) · [4090](../research/results/rtm-autoresearch-4090-frozen-outcomes.json.gz) · [4091](../research/results/rtm-autoresearch-4091-frozen-outcomes.json.gz) · [4092](../research/results/rtm-autoresearch-4092-frozen-outcomes.json.gz) · [4093](../research/results/rtm-autoresearch-4093-frozen-outcomes.json.gz) · [4094](../research/results/rtm-autoresearch-4094-frozen-outcomes.json.gz) · [4095](../research/results/rtm-autoresearch-4095-frozen-outcomes.json.gz) · [4096](../research/results/rtm-autoresearch-4096-frozen-outcomes.json.gz)
+
+[정답 검증과 채점](../research/evaluations/rtm_carry_online_budget_frozen_trial.py) · [대조 표](../research/results/rtm-autoresearch-4125-clock-table.npz) · [보조 채점](../research/evaluations/rtm_carry_online_budget_clock_score.py)
+
+원격 게시 커밋과 고정 키, 32개 원본의 해시와 서명, 주 시험과 보조 시험의 연결을 확인했다. 두 번씩 독립 실행한 채점 파일은 각각 바이트까지 같았다. 주 시험의 반복별 최대 검산 차이는 2.64×10⁻¹⁶ 미만, 보조 투영은 1.23×10⁻¹⁶ 미만이었다. 비교 이름별로 평균과 하한, 네 반복의 평균과 보조 효과 분해를 재계산한 최대 차이는 2.44×10⁻¹⁹ 미만이었다. 아래 명령은 저장된 원본을 사용하며 정답 수집을 다시 실행하지 않는다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget
+work=$(mktemp -d)
+python "${p}_frozen_trial.py" > "$work/main.json"
+cmp "$work/main.json" research/results/rtm-autoresearch-4124-frozen-trial.json
+python "${p}_clock_score.py" > "$work/clock.json"
+cmp "$work/clock.json" research/results/rtm-autoresearch-4136-clock-score.json
+```
+
+### R4245–4264 고정 갱신에서 필요할 때만 물러나는 학습 등록
+
+R4124와 R4136에서 고정 갱신 F가 모든 내부 후보보다 전체 오차가 작았고 단순 모방 표보다 반영을 줄인 요청의 손해가 컸다. 통상 환경에서 원래 규칙이 돌아오면 F도 손해를 봤다. 여기서 다음 가설을 얻었으므로 이 두 시험으로 다시 확인하지 않는다. R4244 채점 전에 별도 개발 비교를 고정한다.
+
+R3856과 같은 입력과 방향별 두 출력을 쓴다. 첫 확인을 A라고 할 때 F − A의 부호로 선택한 원점수 z에서 반영률을 1 + min(0, tanh z)로 정한다. 관계 쓰기를 없애면 F로 돌아간다. 시간표를 기준으로 삼지 않고 내부 근거가 음수일 때만 A 쪽으로 물러난다. 훈련 오차를 Brier로 직접 최소화하고 0의 미분은 음수 쪽을 사용한다. 이 함수는 양수에서 기울기가 없으므로 갱신을 유지하기만 하는지 확인하기 위해 각 방법의 개발 판독에서 신호가 음수인 비중도 공개한다.
+
+순서 331301~331305, 32,742행, Adam 0.01, 80회 갱신, Qwen3.5-0.8B를 유지한다. R4245~4249에 가중치와 원본을 저장한다. R4264에서 R3086·3246·3456의 12개 조건으로 내부와 동일 학습의 직접 결합, 별도 학습 혼합 미분, 작은 신경망, 내부와 같은 쓰기의 쌍선형 근사, 관계 제거 F, 첫 확인 A, R3856 내부, R4164 내부의 차이를 계산한다. 단측 95% 동시 하한 96개를 20,000회 묶음별 재표집과 시드 426401~426406으로 계산한다. 96개 모두 양수이고 60개 보호 구간에서 첫 확인에 뒤지지 않아야 개발 기준을 통과한다. R3856보다 과반에서 앞서더라도 F와 직접을 모두 이기기는 어려울 것으로 예상한다.

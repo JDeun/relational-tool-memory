@@ -1644,6 +1644,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [개발 시험 R4224](../research/results/rtm-autoresearch-4224-untied.json)에서 두 방향을 따로 학습한 직접 계산은 네 학습법 모두 기존 직접 계산보다 조건별 평균에서 앞선 경우가 절반 이하였다. R4164 내부는 새 대조보다 12개 조건 중 10개에서 평균 오차가 작았다. 그러나 시점이 달라진 R3456의 두 규칙 변경 구간에서는 새 대조가 더 적게 손해를 봤다. 96개 양측 동시 신뢰구간이 모두 0을 포함했다.
 
+## 새 요청 65,536건에서 내부 기억이 직접 계산을 앞섰을까
+
+[독립 시험 R4124](../research/results/rtm-autoresearch-4124-frozen-trial.json)에서 R3944를 적용한 Qwen3.5-0.8B와 Gemma 4 E2B가 네 조건 모두 같은 입력의 직접 계산과 관계 쓰기 제거보다 평균 오차가 작았다. 같은 이력에 두 모델을 적용한 결과다. 두 모델 모두 네 조건에서 고정 갱신보다 오차가 컸다. 통상 환경에서 원래 규칙이 돌아온 두 구간에서는 첫 확인보다도 나빴다. 세 후보 72개 비교에서 통계적 우위가 확인된 경우는 없었다.
+
+| 내부 후보 | 직접보다 나은 조건 | 관계 제거보다 나은 조건 | 고정 갱신보다 나은 조건 | 첫 확인에 뒤지지 않은 보호 구간 |
+|---|---:|---:|---:|---:|
+| Qwen R3944 | 4/4 | 4/4 | 0/4 | 18/20 |
+| Gemma R3944 | 4/4 | 4/4 | 0/4 | 18/20 |
+| Qwen R4052 | 2/4 | 4/4 | 0/4 | 18/20 |
+
+[같은 시험에서 이력별 조절을 검사한 R4136](../research/results/rtm-autoresearch-4136-clock-score.json)에서는 경과 시간과 변화 방향에 맞춰 평균 반영률을 모방한 표와 비교했다. 내부가 표보다 나은 조건은 순서대로 0개, 1개, 0개였다. 추가 판독으로 각 경험을 얼마나 믿을지 더 잘 구별했다는 근거는 부족하다. 세 후보와 R3944의 백본 전이 모두 채택하지 않았다. [사전 예측](https://github.com/JDeun/relational-tool-memory/commit/e065b25d) · [원본과 검산](experience-trust-followup.md#r4124와-r4136의-독립-시험-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2458,6 +2470,8 @@ check_result online_budget_reward_factor_score 4192-factor-01 01
 check_result online_budget_reward_factor_joint 4200-reward-factor
 python research/evaluations/rtm_carry_online_budget_untied.py --check
 check_result online_budget_untied_score 4224-untied
+check_result online_budget_frozen_trial 4124-frozen-trial
+check_result online_budget_clock_score 4136-clock-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
