@@ -28,13 +28,19 @@ def report(
     registration="65bbccc1",
     seeds=SEEDS,
     extra=None,
+    additional=(),
+    annotate=None,
 ):
     ids = list(IDS)
     names = NAMES
+    references = []
     if extra is not None:
-        names = (*NAMES, "R3944")
-        ids.append(14)
         saved, centered, digest, check_inputs = extra
+        references = [(saved, centered, digest), *additional]
+        for source, _, _ in references:
+            ids.append(len(names))
+            names = (*names, f"R{source['run']}")
+    assert len(set(names)) == len(names)
 
     assert swap.sha(PATH) == LOCK
     previous = json.loads(PATH.read_text())
@@ -98,9 +104,9 @@ def report(
                 features, panel, original, baseline, i, t, table
             )
             g = np.concatenate([new, reference[:1]])
-            if extra is not None:
+            for _, previous_rates, _ in references:
                 earlier, residual = base.effects(
-                    features, panel, original, centered, i, t, table
+                    features, panel, original, previous_rates, i, t, table
                 )
                 audit.append(residual)
                 g = np.concatenate([g, earlier[:1]])
@@ -118,9 +124,9 @@ def report(
                     audit.append(abs(row[12] - external["rows"][f"{n}/{k}"][4] * 1e-6))
                     prev = np.array(previous["trials"][str(n)]["rows"][k])
                     audit.append(abs(row[13] - prev[0]))
-                    if extra is not None:
-                        value = saved["trials"][str(n)]["rows"][k][0]
-                        audit.append(abs(row[14] - value))
+                    for idx, (doc, _, _) in enumerate(references, 14):
+                        value = doc["trials"][str(n)]["rows"][k][0]
+                        audit.append(abs(row[idx] - value))
                     own, moved = switched[:, :, sl][:, :, mask[sl]].mean(-1)
                     expected = prev if check else row
                     audit.append(abs(own - expected[swap.IDS]).max())
@@ -194,6 +200,10 @@ def report(
         and matrix.shape == (20000, 12 * len(ids))
         and max(audit) < 2e-15
     )
+    for key, value in zip(labels, point, strict=True):
+        trial, env, schedule, method = key.split("/")
+        row = trials[int(trial)]["rows"][f"{env}/{schedule}/all"]
+        assert abs(value - (row[0] - row[names.index(method)])) < 2e-15
     critical, lo = score.study.joint.simultaneous.simultaneous(point, matrix)
     gaps = np.array([v for k, v in exchange.items() if k.endswith("/all")])
     effects = np.column_stack([gaps[:, 0], gaps[:, 0] - gaps[:, 1]])
@@ -257,6 +267,13 @@ def report(
             centered=digest, vsCentered=vs_centered, positiveVsDirectAndOff=positive
         )
         doc["pass"] = doc["pass"] and vs_centered >= 8 and min(positive) > 0
+    for idx, (result, _, lock) in enumerate(additional, 15):
+        count = sum(v["wins"][idx] for v in trials.values())
+        doc[f"vsR{result['run']}"] = count
+        doc[f"sourceR{result['run']}"] = lock
+        doc["pass"] = doc["pass"] and count >= 8
+    if annotate is not None:
+        annotate(doc, data, raw, table)
     print(json.dumps(doc, indent=2, sort_keys=True, allow_nan=False))
 
 
