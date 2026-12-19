@@ -2628,6 +2628,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [이력 쌍에서 확인의 가치 차이를 학습](experience-trust-followup.md#r5393-과거-이득으로-학습한-추가-확인-배정)하자 기존 배정에서 38.51%가 바뀌었다. 평가 이력의 확인 답과 성공값은 배정에 쓰지 않았다.
 
+## 과거의 확인 이득을 학습해 두 모델에 적용한 결과
+
+[아홉 입력의 주 후보와 세 입력의 비교 후보](experience-trust-followup.md#r5394-확인-가치를-학습해-두-모델에-적용한-결과) 중 세 입력의 평균이 높았다. 같은 배정의 강한 직접 계산 혼합이 더 높았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3772,6 +3776,7 @@ check_result online_budget_stream_horizon_bound 5391-stream-horizon-bound
 check_result online_budget_stream_horizon_uncertainty 5392-stream-horizon-uncertainty
 python research/evaluations/rtm_carry_online_budget_stream_check_value.py --output "$work/check.npz"
 cmp "$work/check.npz" research/results/rtm-autoresearch-5393-stream-check-value.npz
+check_result online_budget_stream_check_value_score 5394-stream-check-value-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
