@@ -26040,3 +26040,36 @@ p는 표준 기간의 첫 확인이다. R5341의 내부 예측을 이 구간의 
 R5341의 독립 학습 직접 대조 둘, 추가 보정 제거, 쌍선형, 순서 교환 두 방향과 공통 계수 직접 대조에 같은 제한을 적용한다. R5331 내부와 R5308에서 온 여섯 대조는 그대로 둔다. 여기에 제한 전 R5341 내부, 최악 기대 감소를 최대화한 직접 대조, 같은 제한을 건 일반 F와 R5340 갱신, 제한 전 R5340 갱신을 추가한다. 모두 같은 관측과 두 필터를 사용하며 추가 도구 호출과 재학습은 없다. 순서 교환 대조는 두 방향의 오차 평균이다. R5331과 기존 여섯 대조, R5341 내부, R5340 갱신의 묶음 이득을 10⁻¹² 이내로 검산한다.
 
 각 보호 구간에서 제한 전후 실제 Brier 이득, 두 끝점 중 작은 기대 이득, 예측 변경과 첫 확인 복귀 비율을 같은 경로 가중치로 기록한다. 추가 확인 도착 전에는 이득과 변경을 0으로 센다. 모형의 최소 기대 이득이 −10⁻¹²보다 작으면 구현 오류로 중단한다. 첫 확인과 비교해 R5331의 손해 8개보다 각 모델의 손해가 줄지만, 보수적인 직접 대조에는 두 백본 모두 적어도 한 조건에서 뒤질 것으로 예상한다. R5264를 재사용하는 탐색이다. R5308의 20,000회 재표집과 18대조 × 8조건 × 2백본의 양측 95% 동시 구간을 사용한다. 288개 하한 양수와 두 모델 각각 보호 구간 40개 무손해를 모두 요구한다.
+### R5332–5339 추가 확인으로 단기 고장 가중치가 달라진 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/2c71d542) · [계산](../research/evaluations/rtm_carry_online_budget_duration_evidence.py) · [시험](../tests/test_duration_evidence.py)
+
+**2,048개 이력 중 2,044개에서 한 번 이상 단기 고장 가중치가 달라졌다.** 확인 뒤 시점별로 현재까지의 관측은 그대로 두고 추가 확인 결과를 포함한 경우와 제외한 경우를 비교했다. 가중치의 절대 차이가 10⁻⁶보다 크면 변화로 셌다. 각 이력에서 일정 두 개와 응답 오류 경로 아홉 개를 모두 살펴봤다. 아래의 경로·시점 수는 같은 이력이 여러 번 포함되며 실제 배정이나 발생 확률로 가중하지 않았다.
+
+|원본|이력 출처|변화가 있는 이력 / 256|달라진 일정·경로·시점 수|최대 절대 변화(%p)|
+|---|---|---:|---:|---:|
+|[R5332](../research/results/rtm-autoresearch-5332-duration-evidence.npz)|R5124|256|42,084|22.4841|
+|[R5333](../research/results/rtm-autoresearch-5333-duration-evidence.npz)|R5124|256|46,105|26.1738|
+|[R5334](../research/results/rtm-autoresearch-5334-duration-evidence.npz)|R5124|255|43,547|26.0352|
+|[R5335](../research/results/rtm-autoresearch-5335-duration-evidence.npz)|R5124|256|46,708|24.2876|
+|[R5336](../research/results/rtm-autoresearch-5336-duration-evidence.npz)|R5264|255|44,262|25.9575|
+|[R5337](../research/results/rtm-autoresearch-5337-duration-evidence.npz)|R5264|256|46,489|29.6495|
+|[R5338](../research/results/rtm-autoresearch-5338-duration-evidence.npz)|R5264|256|44,561|28.6499|
+|[R5339](../research/results/rtm-autoresearch-5339-duration-evidence.npz)|R5264|254|45,792|24.0934|
+
+예상대로 여덟 묶음 모두 가중치가 바뀌었다. 전체 359,548곳의 변화는 두 가정의 상대적 설명력이 달라졌다는 뜻이다. 어느 가정이 실제 고장 시간을 맞혔는지 또는 다음 성공을 더 잘 예측했는지 이 검사만으로 판단할 수 없다.
+
+이후 관측 두 개를 각각 뒤집었을 때 그 관측 이전의 최대 차이는 0이었다. 필터별 기존 예측과의 최대 차이는 4.34×10⁻¹⁵ 미만이었고 경로 합산과 사후 평균의 검산 오차는 3.56×10⁻¹⁵ 미만이었다. 각 묶음의 첫 이력에서는 같은 필터를 두 번 넣어 가중치가 정확히 ½임을 확인했다. 두 실행에서 여덟 파일이 각각 바이트 단위로 같았다. 파일의 `logRatio`는 단기와 표준 가정의 로그 주변 가능도 차이다. 추가 확인이 도착하기 전에는 모든 저장 위치를 0으로 채웠다. 이 구간은 가중치 변환 뒤에도 예측에 쓰지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_duration_evidence
+work=$(mktemp -d)
+python research/evaluations/rtm_carry_online_budget_duration_evidence.py 5332 5333 5334 5335 5336 5337 5338 5339 --folder "$work"
+for n in 5332 5333 5334 5335 5336 5337 5338 5339
+do
+  file=rtm-autoresearch-$n-duration-evidence.npz
+  cmp "$work/$file" "research/results/$file"
+done
+```

@@ -2432,6 +2432,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 계수를 함께 학습한 결과](experience-trust-followup.md#r5331-공통-예측과-순서-보정을-분리해-함께-학습한-결과)에서 Qwen과 Gemma 모두 통상 환경의 네 조합에서 R5329보다 오차가 작았다. 고장 시점과 기간을 바꾼 환경의 네 조합에서는 오차가 컸다.
 
+## 추가 확인이 단기 고장에 대한 판단을 바꿀까
+
+[기간 가정의 사후 확률 검산](experience-trust-followup.md#r53325339-추가-확인으로-단기-고장-가중치가-달라진-결과)에서 과거와 평가 이력 2,048개 중 2,044개는 적어도 한 경로에서 판단이 달라졌다. 발생 가능성이 낮은 응답 경로도 포함하며 실제 성능은 별도 채점한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3512,6 +3516,12 @@ check_result online_budget_early_trust 5328-early-trust
 check_result online_budget_centered_scale 5329-centered-scale
 check_result online_budget_scale_limit 5330-scale-limit
 check_result online_budget_two_gain 5331-two-gain
+python research/evaluations/rtm_carry_online_budget_duration_evidence.py 5332 5333 5334 5335 5336 5337 5338 5339 --folder "$work"
+for n in 5332 5333 5334 5335 5336 5337 5338 5339
+do
+  file=rtm-autoresearch-$n-duration-evidence.npz
+  cmp "$work/$file" "research/results/$file"
+done
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
