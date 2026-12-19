@@ -24609,3 +24609,35 @@ R5280에서 학습한 계수의 관계 입력을 0으로 둔 기준을 두 백�
 두 백본과 두 가중치의 각 조합에서 네 조건과 평균 및 여덟 차이의 총 160개 추정치에 동시 양측 95% 구간을 적용한다. 환경별 시드 529001·529002로 20,000회 층화 재표집하며 이력, 일정, 백본의 짝을 보존한다. 각 조합은 양의 조건별 하한 32개와 첫 확인 대비 손해 10⁻¹⁴ 초과 보호 구간 0개를 모두 충족해야 한다. 동일 가중치가 두 백본 모두에서 이 요건을 만족할 때만 독립 시험 진입을 허용한다.
 
 Gemma R4476은 보정한 직접 계산에 적어도 세 조건에서 앞서지만 더 강한 R5280 직접 계산에 네 조건에서 모두 앞서지 못할 것으로 예상한다. Gemma R4388은 공통 기준보다 평균 오차가 클 것으로 예상한다. 이 실험은 같은 판독 기회에서 점수를 비교한다. 실행 시간과 연산량의 동등성을 주장하지 않는다.
+
+### R5285 Gemma에서 R4476의 세 원인 순서를 비교한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/374bc69b) · [이전과 검증](../research/evaluations/rtm_carry_online_budget_routed_transfer.py) · [채점](../research/evaluations/rtm_carry_online_budget_routed_transfer_score.py) · [입력](../research/results/rtm-autoresearch-5283-routed-input.npz) · [Gemma 판독](../research/results/rtm-autoresearch-5284-routed-gemma.npz) · [원본](../research/results/rtm-autoresearch-5285-routed-transfer.json)
+
+R5276과 동일한 29,283개 쓰기 쌍에서 다섯 가중치만 R4476으로 교체했다. GB10에서 CPU 네 개, 메모리 한도 7GiB, 네트워크를 차단한 환경으로 Gemma 4 E2B 리비전 `433813a669639fd7eaa83155828e9000ed357d53`을 판독했다. 870.90초가 걸렸고 최대 검산 오차는 1.13×10⁻¹² 미만이었다. 실행 전후 일반 문장 여섯 개의 로짓이 일치했다. 이 결과는 일반 능력 전반의 보존을 확인하기에 충분하지 않다.
+
+다음 표는 약화 F를 기준으로 세 원인 순서에 따라 달라진 부분만 더한 뒤의 Brier 이득에 10⁶을 곱한 값이다. 두 R4476 행은 같은 도구 이력을 사용했다. 각 행의 구간은 해당 실험에서 보정한 105개 차이에 대한 동시 95% 구간이다. 두 행의 차이에 대한 구간으로 사용할 수 없다.
+
+|R4476|약화 F 대비|같은 보정의 직접 계산 대비|가짜 정정 대비|직접 계산보다 우세|양의 동시 하한|손해 구간|
+|---|---:|---:|---:|---:|---:|---:|
+|R5278 Qwen|+0.129|+0.519 [−0.331, +1.369]|+0.465|4/4|0/16|4/20|
+|R5285 Gemma|+0.186|+0.577 [−0.381, +1.535]|+0.551|4/4|0/16|4/20|
+
+Gemma의 같은 보정 직접 계산 대비 이득은 통상 환경의 두 일정에서 +0.881·+0.965, 이동 환경에서 +0.206·+0.254였다. 약화 F에는 이동 환경의 fourth 일정에서 −0.013으로 뒤졌다. 예상한 두 조건 이상에서의 우세와 채택 미달을 확인했다. 두 R4388의 점추정치와 R4476의 직접 계산은 R5278과 10⁻¹² 이내에서 일치했다. R4476 내부의 원래 예측은 Gemma 판독으로 다시 계산했다. 이 절차에 Qwen 판독을 넣은 검산에서 R5264와의 최대 차이는 2.72×10⁻²⁰ 미만이었다. 두 차례 채점한 파일은 일치했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_routed_transfer
+out=research/results/rtm-autoresearch
+python -m unittest test_routed_transfer test_binding_transfer
+python "$p.py" --verify "$out-5284-routed-gemma.npz"
+python "${p}_score.py" | cmp - "$out-5285-routed-transfer.json"
+```
+
+두 npz 파일을 새로 만들 때는 해당 출력이 없는 작업 공간에서 R5276과 기존 학습 가중치를 사용한다. 지정한 모델 리비전과 판독 환경을 유지한다.
+
+```sh
+python "$p.py" --export
+HF_DEACTIVATE_ASYNC_LOAD=1 OMP_NUM_THREADS=4 python research/evaluations/rtm_carry_online_budget_centered_port.py --frozen-gemma "$GEMMA" "$out-5283-routed-input.npz" "$out-5284-routed-gemma.npz" cd2c086019673112625436fa352372b0df73e4408ee17a2d04487c246827b6ab 29283
+```

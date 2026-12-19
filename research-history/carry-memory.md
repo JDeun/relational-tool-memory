@@ -2272,6 +2272,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5289 상한](experience-trust-followup.md#r5289-같은-과거를-본-뒤-하락-직후-손해를-피하는-데-드는-비용)에서 R4476 내부의 최대 이득은 0.305%p 줄었으나 직접 계산에서는 줄지 않았다. [R5290의 두 백본 비교 계획](experience-trust-followup.md#r5290-고장에-대비한-공통-기준-위에서-r4476의-효과가-두-백본에-모두-남을까)은 같은 이력에 대한 내부 보정 효과를 따로 측정한다.
 
+## 같은 R4476 가중치를 Gemma에 옮겨도 좋아질까
+
+[R5285의 이전 결과](experience-trust-followup.md#r5285-gemma에서-r4476의-세-원인-순서를-비교한-결과)에서 Qwen과 Gemma 모두 R4476이 같은 보정의 직접 계산보다 네 조건에서 앞섰다. 두 백본 모두 동시 구간이 0을 포함했고 보호 구간 네 곳에서 첫 확인보다 손해를 봤다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3311,6 +3315,7 @@ check_result online_budget_paired_bilinear 5286-paired-bilinear
 check_result online_budget_paired_blocks 5287-paired-blocks
 check_result online_budget_delayed_posterior 5288-delayed-posterior
 check_result online_budget_proposal_bound 5289-proposal-bound
+check_result online_budget_routed_transfer_score 5285-routed-transfer
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
