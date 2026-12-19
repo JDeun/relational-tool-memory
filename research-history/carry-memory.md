@@ -1924,6 +1924,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [여섯 가지 정정을 허용한 R5028](../research/results/rtm-autoresearch-5028-causal-ceiling.json)에서 두 자료의 기존 고정 갱신을 그대로 선택할 수 있게 했다. 공통 정보에 내부 신호를 더한 세 후보 모두 통상 환경의 네 조건에서 보호 기준을 지키면서 고정 갱신에 도달할 수 없었다. 판독과 일정을 자유롭게 섞고 구분할 수 있는 가장 넓은 경우에도 한 조건은 불가능했다. 다른 일곱 조건은 미판정이다. [상한과 행동별 결과](experience-trust-followup.md#r50205028-원인과-결과를-따로-정정할-때의-한계)
 
+## 원인과 결과의 변화 크기를 구분하면 다른 이력에도 통할까
+
+[R5037의 상한](../research/results/rtm-autoresearch-5037-magnitude-ceiling.json)만 보면 앞서 불가능했던 조건들이 미판정으로 바뀌었다. [훈련에서 한 묶음씩 뺀 R5038](../research/results/rtm-autoresearch-5038-branch-step.json)에서 기존 두 정정만 허용하면 40개 중 16~17개 구간에서 손해가 확정됐다. 여섯 정정을 허용하면 6개로 줄었지만, 변화 크기까지 구분하면 다시 8~10개로 늘었다. 내부 기억을 허용해도 실제로 그 신호가 선택되지 않는 경우가 많았다. [계산과 평가표](experience-trust-followup.md#r5038-반영-폭을-늘려-평가한-결과)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2864,6 +2868,8 @@ check_result online_budget_paired_replay 5018-paired-replay
 check_result online_budget_fixed_ceiling 5019-fixed-ceiling
 check_result online_budget_finite_step 5016-finite-step
 check_result online_budget_causal_ceiling 5028-causal-ceiling
+check_result online_budget_magnitude_ceiling 5037-magnitude-ceiling
+check_result online_budget_branch_step 5038-branch-step
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
