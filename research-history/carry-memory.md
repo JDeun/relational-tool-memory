@@ -2320,6 +2320,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5299의 교차 비교](experience-trust-followup.md#r5299-과거-추정과-현재-판정을-교차한-결과)에서 과거 오류율 추정을 공통으로 써도 두 방식의 차이가 남았다. 현재 판정과 문턱 표의 영향을 분리할 필요가 있다.
 
+## 같은 판정기에서 내부 신호를 지우면 차이가 남을까
+
+[R5300의 판독 제거와 문턱 교환](experience-trust-followup.md#r5300-내부-판독과-수정-문턱을-분리한-결과)에서 오류율 1% 유지 시 내부 판정은 통상 환경에서 여섯 대조 모두에 앞섰다. 이동 환경에서는 하나도 앞서지 못했다. 문턱만 바꿔도 두 방식의 격차가 달라졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3370,6 +3374,7 @@ check_result online_budget_margin_frontier 5296-margin-frontier
 check_result online_budget_repair_consensus 5297-repair-consensus
 check_result online_budget_repair_attribution 5298-repair-attribution
 check_result online_budget_repair_crossed 5299-repair-crossed
+check_result online_budget_repair_signal 5300-repair-signal
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
