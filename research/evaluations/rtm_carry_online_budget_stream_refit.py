@@ -58,7 +58,7 @@ def benefit(stats, before, after):
 
 
 @torch.no_grad()
-def report():
+def report(observe=None):
     module = joint.bound.routed.anchor
     assert f.pred.sha(module.BASE) == module.LOCK
     data = json.loads(module.BASE.read_text())
@@ -101,9 +101,12 @@ def report():
                 key, mu = prior.features(ctx, torch.from_numpy(z))
                 for r in range(3):
                     for a in range(2):
-                        stats[a, u] += prior.moments(
+                        contribution = prior.moments(
                             key[r].numpy(), z[r], mu[0].numpy(), y, both[a, r]
                         )
+                        stats[a, u] += contribution
+                        if observe is not None:
+                            observe(i, a, u, contribution)
             n += 1
     assert n == 40
     rates = np.stack([pooled(x) for x in stats])
