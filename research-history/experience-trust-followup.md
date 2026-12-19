@@ -23845,3 +23845,19 @@ R5255~5258은 정답 접근 전 예측, 코드, 배정, 시간, 점수 계산 �
 각 이력을 하나씩 빼서 배정을 다시 계산한 의사값에 층화 재표집 20,000회를 적용한다. 두 환경의 시드는 526401과 526402다. 세 후보 × 네 전체 조건 × 12개 대조의 144개 비교를 함께 보정한다. 후보별 단측 95% 하한 48개가 모두 양수이고 첫 확인 대비 20개 보호 구간에 10⁻¹⁴ 초과 손해가 없어야 한다. 사전 예상은 세 후보 중 적어도 두 후보에서 내부가 자기 훈련 평균에 이기는 전체 조건이 두 개 이하이고, 세 후보 모두 약화 F에 전체 평균으로 뒤지며, 채택 기준 통과가 없다는 것이다. 고객 트래픽, 공개 모델 일반 능력, 상용 배포의 검증으로 해석하지 않는다.
 
 [고정한 표](../research/results/rtm-autoresearch-5196-gate-cellvariance.json)의 SHA-256은 `60146d07a0a2399a48aae5fc871dcad8a8b253b38e708992f5042a390f1f42c2`이다. [수집](../research/evaluations/rtm_carry_online_budget_variance_domains.py) · [관측 검산](../research/evaluations/rtm_carry_online_budget_variance_panel.py) · [예측 입력](../research/evaluations/rtm_carry_online_budget_variance_inputs.py) · [시점과 배정 검사](../tests/test_variance_domains.py)
+
+### R5255 채점기와 실제 정정 층의 사전 검사
+
+[독립 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/2ef38735) · [정정 층 실행](../research/evaluations/rtm_carry_online_budget_variance_forecasts.py) · [채점](../research/evaluations/rtm_carry_online_budget_variance_score.py) · [검산 코드](../research/evaluations/rtm_carry_online_budget_variance_precheck.py) · [결과](../research/results/rtm-autoresearch-5255-variance-precheck.json)
+
+새 정답을 요청하기 전에 R5124에서 보관한 판독, 관측과 서명 정답으로 R5196의 세 번째 표를 다시 실행했다. 실제 PyTorch 층은 각 요청에서 두 번째 답의 도착 시점, 그 뒤의 관측과 재판독 여부, 경과 시간을 사용한다. 관계 판독을 지운 대조에는 내부 표와 같은 가중치와 판독 경계를 사용했다. 훈련 평균 대조는 판독을 지워도 행동별 확률이 동일했다.
+
+네 패널, 24개 기준, 세 후보, 11개 방식의 3,168개 점수 및 두 고정 규칙의 패널 평균 144개를 대조했다. 최대 오차는 1.28×10⁻¹⁸ 미만이었다. 관측 이력이 같을 때의 예측 차이는 최대 1.00×10⁻¹⁵ 미만이었다. 이력 하나를 뺀 배정 검산 차이는 3.06×10⁻¹⁶ 미만이었다. 144개 비교를 함께 보정하는 코드도 실행했다. 두 번의 결과 파일이 일치했다. 이 수치는 기존 자료로 계산한 검산 결과다. 새 시험의 승패를 포함하지 않는다.
+
+[고정 표와 정답 분리 검사](../tests/test_variance_forecasts.py)에서 입력 패널을 바꿔도 같은 가중치를 사용하고 필수 파일 목록에 경계와 표가 포함되며 새 정답 파일은 제외되는지 확인한다. [예측 등록](../research/evaluations/rtm_carry_online_budget_variance_seal.py)과 [등록 후 검증](../research/evaluations/rtm_carry_online_budget_variance_trial.py)을 분리했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_budget_variance_precheck.py | cmp - research/results/rtm-autoresearch-5255-variance-precheck.json
+```
