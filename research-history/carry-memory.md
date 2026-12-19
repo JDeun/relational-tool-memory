@@ -1868,6 +1868,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R4979의 수학 검사](../research/results/rtm-autoresearch-4979-split-bound.json)에서 R4978의 세 내부 후보 모두 짧은 고장과 통상 고장의 요구가 충돌했다. 전달 오류 여부로 나눠 비율을 다르게 학습해도 같은 판독 신호를 계속 쓰면서 정정을 반영하면 두 구간 중 한 곳에서 첫 확인보다 손해를 봤다. 답의 확률 자체를 쓴 대조만 이 검사에서 판정이 나지 않았다. [적용 범위와 검산](experience-trust-followup.md#r4979-현재-판독기로-정정을-반영할-때-피할-수-없는-손해)
 
+## 20개 구간을 동시에 고려하면 어떤 신호가 남을까
+
+[모든 구간을 함께 푼 R4980](../research/results/rtm-autoresearch-4980-split-game.json)에서 답의 확률 신호도 같은 한계가 있었다. 네 구간을 가중평균하면 가능한 정정 방향이 모두 불리했다. 각 반복을 한 번씩 학습에서 빼고 나머지로 안전한 비율을 학습해도 세 번은 첫 확인을 그대로 유지했고 한 번만 정정을 반영했다. 평가에서 모든 신호가 여섯 구간에서 손해를 봤다. [계산과 적용 범위](experience-trust-followup.md#r4980-보호-구간-전체를-고려한-판정)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2786,6 +2790,7 @@ check_result online_budget_joint_results 4955-joint-check
 check_result online_budget_absolute_brier 4955-absolute-brier
 check_result online_budget_clock_split 4978-split-score
 check_result online_budget_split_bound 4979-split-bound
+check_result online_budget_split_game 4980-split-game
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
