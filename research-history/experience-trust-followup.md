@@ -18547,3 +18547,23 @@ R4184와 R4192에서 각각 R4164와 같은 개발 기준을 적용한다. 각 7
 [등록](https://github.com/JDeun/relational-tool-memory/commit/e7fda267) · [검산 코드](../research/evaluations/rtm_carry_online_budget_deferred_read.py) · [네 반복과 개발 결과](../research/results/rtm-autoresearch-4144-deferred-read.json)
 
 개발 시험과 네 새 반복의 20개 조건 모두에서 두 문턱의 기대 판독 절감률은 0%였다. 고유 입력 수도 모두 그대로였다. 정확히 같은 동안 미루면 예측과 Brier 차이는 모두 0이었다. 10⁻¹²를 허용하자 네 번째 반복에서 예측 차이가 최대 8.67×10⁻¹⁴ 미만, Brier 차이가 1.73×10⁻¹³ 미만이었다. 두 경우 모두 동일 관측 경로 사이에 호출 여부가 일치했다. 최초 변경이 잠시 늦어져도 한 회차 안에 한 번이라도 변경되면 판독이 필요했다. 별도 시간 시험 후보로 올리지 않았다. 두 실행 파일은 동일했고 앞선 중간 기록과도 일치했다. 이 진단에는 정답을 사용하지 않았다.
+
+### R4165–4200 개발용 학습 대조 검산
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/38fd7058) · [두 변경을 나눈 학습](../research/evaluations/rtm_carry_online_budget_reward_factor.py) · [후보별 채점](../research/evaluations/rtm_carry_online_budget_reward_factor_score.py) · [두 변경과 상호작용](../research/evaluations/rtm_carry_online_budget_reward_factor_joint.py)
+
+네 방식의 훈련 입력, 사용 표시와 이차 계수는 각각 같은 해시였다. 선형 보상의 해시는 모두 달랐다. 10과 01의 두 선형 보상을 더하면 00과 11을 더한 값과 각 위치에서 정확히 같았다. 10과 01 각각에서 보조 신경망 80회 갱신과 이전 개발 수치 검산을 마쳤다. R3944를 사용한 108개 비교 열의 구조 검사에서 최대 차이는 4.34×10⁻¹⁹ 미만이었다. 이 검사에 쓰인 변형 수치는 모의 입력으로만 쓰며 학습 후보의 성능으로 보고하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_reward_factor
+for arm in 10 01
+do
+  python "$p.py" "$arm"
+  python "${p}_score.py" "$arm" --check
+done
+python "${p}_joint.py" --check
+```
+
+학습을 재현하려면 위 반복 안에서 첫 명령 뒤에 `python "$p.py" "$arm" "$MODEL"`을 실행한다. 기존 학습 파일이 있으면 저장한 입력과 판독을 대조하고 건너뛴다. MODEL은 앞서 사용한 Qwen3.5-0.8B 체크포인트 경로다.
