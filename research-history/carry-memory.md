@@ -2444,6 +2444,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Qwen과 Gemma에 같은 갱신을 넣은 결과](experience-trust-followup.md#r5341-기간-판단을-내부-보정에-반영한-결과)에서 두 모델 모두 이동 환경의 고장 중 손해는 줄고 복구 후 손해는 늘었다. 전체 오차는 R5331보다 여덟 조건 모두에서 컸다.
 
+## 두 기간 가정에 맞춰 정정 폭을 제한하면 손해가 사라질까
+
+[기대 오차의 구간과 실제 성능](experience-trust-followup.md#r5342-두-기간을-고려해-정정-폭을-제한한-결과)에서 이동 환경 복구 후의 손해가 사라졌고 통상 환경 고장 중에 새 손해가 생겼다. 두 백본 모두 손해 구간은 여전히 8/40이었다.
+
+## 추가 확인과 기간 가정 변경이 각각 얼마나 기여했을까
+
+[두 변화의 기여를 분리한 결과](experience-trust-followup.md#r5343-고장-기간-변경과-추가-확인의-기여를-분리한-결과)에서 통상 환경에서는 추가 확인의 기여가 더 컸다. 이동 환경에서는 기간 가정 변경의 평균 기여가 더 컸으나 두 기여의 차이에 대한 동시 구간은 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3532,6 +3540,8 @@ do
 done
 check_result online_budget_duration_reweight 5340-duration-reweight
 check_result online_budget_duration_internal 5341-duration-internal
+check_result online_budget_duration_interval 5342-duration-interval
+check_result online_budget_duration_value 5343-duration-value
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
