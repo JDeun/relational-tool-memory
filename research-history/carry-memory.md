@@ -2296,6 +2296,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5293의 이차식 검증](experience-trust-followup.md#r5293-일반-f와-내부-보정의-고정-비율을-전-구간에서-검사한-결과)에서 두 모델 모두 통상 환경의 최적 비율은 일반 F 100%, 이동 환경의 최적 비율은 R5292 예측 100%였다. 모든 조건을 통과하는 고정 비율은 없었다.
 
+## 관측의 일치 여부에 따라 믿는 정도를 바꾸면 어떨까
+
+[R5294의 과거 자료 전이](experience-trust-followup.md#r5294-과거-관측의-일치-여부로-비율을-학습한-결과)에서 두 모델 모두 평균 오차는 줄었지만 이동 환경의 전달 고장 중과 복구 후에 첫 확인보다 오차가 컸다. 두 모델 모두 손해 구간이 4/20으로 늘었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3340,6 +3344,7 @@ check_result online_budget_calibrated_safety 5291-calibrated-safety
 check_result online_budget_backbone_anchor 5290-backbone-anchor
 check_result online_budget_direct_anchor 5292-direct-anchor
 check_result online_budget_constant_blend 5293-constant-blend
+check_result online_budget_agreement_blend 5294-agreement-transfer
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

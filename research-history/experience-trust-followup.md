@@ -24790,3 +24790,27 @@ R5279의 판정 점수, R5281의 배정·오류·방향·일정·난수, R5288�
 각 문턱마다 네 조건별 정상 훼손율과 두 오류 방향 평균 복구율을 배정 확률로 계산한다. 주 후보는 오류율 1%에서 네 조건 각각의 기대 손해가 10⁻¹² 이하인 문턱으로 제한한다. 같은 조건의 제한을 제거한 방식과 오류율을 항상 1%로 가정하는 방식도 비교한다. 제한 내에서 추정 오류율에 따른 네 조건 평균 정확도 순이득을 최대화하고 동률이면 높은 문턱을 택한다. 추정 오류율은 가장 가까운 0.1%p 단위로 반올림한다. 평가 이력의 정답은 선택에 쓰지 않는다.
 
 R5291의 네 구간과 네 일정, 같은 512회 모의 반복을 유지한다. 각 모델의 R5279 고정 판정과 기존 90% 판정의 연결 정확도 변화를 R5291과 10⁻¹² 이내로 대조한다. 두 내부 후보 각각에서 네 일정 평균 모두 유지, 두 고정 판정, R5288 결합, R5291 조건별 제한, 이번 동일 방식의 두 직접 후보와 원시 조건부보다 10⁻¹² 초과 좋아야 하고 하락 직후 첫 묶음과 첫 두 묶음에서 손해가 10⁻¹² 이하여야 다음 검증으로 보낸다. 적어도 한 내부 후보가 하락 직후 두 묶음에서 R5291보다 좋아지되 전체 기준을 통과하지 못할 것으로 예상한다.
+
+### R5294 과거 관측의 일치 여부로 비율을 학습한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/39800a80) · [비율 계산](../research/runtime/rtm_agreement_blend.py) · [학습과 전이](../research/evaluations/rtm_carry_online_budget_agreement_blend.py) · [시험](../tests/test_agreement_blend.py) · [원본](../research/results/rtm-autoresearch-5294-agreement-transfer.json)
+
+R5124에서 학습한 전체 반영률은 0.898, 관측별 반영률은 0.021~1.000이었다. 이 표를 R5264에서 두 모델과 대조에 공통으로 적용했다. 표는 첫 확인 대비 Brier 오차 감소량에 10⁶을 곱했다. 양수면 첫 확인보다 개선됐다.
+
+|모델과 방법|통상 alarm|통상 fourth|이동 alarm|이동 fourth|전체 평균|손해 구간|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen R5292|36.012|35.564|13.755|12.740|24.518|0/20|
+|Qwen R5294|41.669|41.940|13.047|11.742|27.099|4/20|
+|Gemma R5292|35.994|35.680|13.812|12.785|24.568|1/20|
+|Gemma R5294|41.669|42.030|13.029|11.714|27.111|4/20|
+
+두 모델 모두 통상 환경에서 나아졌고 이동 환경에서 나빠졌다. 이동 환경의 전달 고장 중에는 Qwen −7.082와 −4.588, Gemma −6.270과 −4.187이었다. 복구 후에는 Qwen −5.927과 −7.343, Gemma −8.195와 −9.890이었다. 각 쌍은 alarm과 fourth 순서다.
+
+같은 비율을 사용하고 내부 보정만 끈 공통 예측 대비 이득은 Qwen +0.222, Gemma +0.233이었다. 다른 R4388 직접 보정을 추가한 방식 대비 이득은 각각 +0.011, +0.023으로 줄었다. 일반 F 대비 평균은 각각 −5.424, −5.413이었다. 두 모델 모두 32개 조건별 비교 중 동시 95% 구간 하한이 양수인 경우가 없었다. 둘 다 채택하지 않는다. R5292의 원래 예측 해시 80개와 혼합하지 않은 세 대조의 평균이 일치했다. 두 번의 실행 결과가 같았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest test_agreement_blend test_paired_trust
+python research/evaluations/rtm_carry_online_budget_agreement_blend.py | cmp - research/results/rtm-autoresearch-5294-agreement-transfer.json
+```

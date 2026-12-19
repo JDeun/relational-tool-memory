@@ -146,7 +146,7 @@ def report(observer=None, transform=None):
                 updated = combine(stacks[k], raw, other[k])
                 hashes.append(f.raw.digest(updated))
                 if observer is not None:
-                    observer(i, name, j, k, updated, y, one, w, masks)
+                    observer(i, name, j, k, updated, y, one, w, masks, obs)
                 if transform is not None:
                     updated = transform(obs, updated)
                 gain[j] += anchor.score(y[:, None], one, updated) / 5

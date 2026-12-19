@@ -18,7 +18,7 @@ class Collect:
         self.rows = {}
         self.seen = set()
 
-    def __call__(self, i, name, j, k, pred, y, one, w, masks):
+    def __call__(self, i, name, j, k, pred, y, one, w, masks, obs=None):
         token = (i, name, j, k)
         assert token not in self.seen
         self.seen.add(token)
