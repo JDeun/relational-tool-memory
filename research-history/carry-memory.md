@@ -2540,6 +2540,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [모든 비율의 상한](experience-trust-followup.md#r5368-고장-기간에-따라-두-예측을-섞을-때의-상한)을 계산했다. 두 모델 모두 보호 조건을 유지하면서 가장 높은 단일 대조 평균을 넘기려면 지금의 두 비율 외에도 바꿔야 할 것이 있다.
 
+## 학습할 때와 평가할 때 같은 기록을 확인했을까
+
+[과거 학습 자료의 확인 대상](experience-trust-followup.md#r53695372-과거-이력에서-두-기간-가정에-따라-확인할-기록을-고른-결과)은 두 가설이 갈리는 쪽을 우선하면 통상 환경에서 약 30%, 이동 환경에서 약 31% 달라졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3656,6 +3660,10 @@ check_result online_budget_stream_timing 5365-stream-timing
 check_result online_budget_stream_frontier 5366-stream-frontier
 check_result online_budget_stream_blend 5367-stream-blend
 check_result online_budget_stream_envelope 5368-stream-envelope
+python research/evaluations/rtm_carry_online_budget_stream_training.py 5369 5370 5371 5372 --folder "$work"
+for run in 5369 5370 5371 5372; do
+  cmp "$work/rtm-autoresearch-$run-stream-training.npz" "research/results/rtm-autoresearch-$run-stream-training.npz"
+done
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
