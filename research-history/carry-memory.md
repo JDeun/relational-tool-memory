@@ -1830,6 +1830,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [공개 자료에서 주 시험과 보조 시험을 함께 재생한 결과](../research/results/rtm-autoresearch-4940-archive-comparisons.json)에서 동시 하한이 양수인 여섯 비교는 모두 첫 확인과 비교한 것이었다. 같은 방식으로 전달 오류를 고친 직접 계산, 관계 제거 또는 고정 규칙을 앞선다는 근거는 부족했다. [비교 대상과 효과 크기](experience-trust-followup.md#r4940-공개-자료에서-양수인-여섯-비교의-대상)
 
+## 여러 예측을 섞을 때 내부 기억의 비중은 얼마나 됐을까
+
+[기존 자료에 대한 교차 검증 R4960](../research/results/rtm-autoresearch-4960-mixture-score.json)에서 Qwen 두 후보와 Gemma 한 후보 모두 네 번의 학습에서 내부 판독에 준 가중치가 0이었다. 일곱 공통 예측에 내부 판독을 더해도 이득이 같았다. 네 조건 모두 첫 확인보다 평균 오차는 작았지만 20개 보호 구간 중 7개에서 오차가 커졌다. 한 가지 비율을 모든 이력에 공유한 실험이다. [가중치와 검산](experience-trust-followup.md#r4960-내부-판독을-선택한-조합은-없었다)
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2734,6 +2738,7 @@ check_result online_budget_odds_clock_audit 4937-clock-audit
 check_result online_budget_trust_envelope 4938-trust-envelope
 check_result online_budget_rollback_window 4939-rollback-window
 check_result online_budget_correction_archive 4940-archive-comparisons
+check_result online_budget_correction_stack 4960-mixture-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
