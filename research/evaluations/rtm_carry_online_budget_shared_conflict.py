@@ -12,7 +12,7 @@ LOCK = "5dd7d6e954e89a474a446fcbd2b487c066b2a00a7b7c0a9f0affdafba856df73"
 ROWS = ("usual/fourth/change", "usual/fourth/matchedReturn", "shifted/fourth/change")
 
 
-def solve(cols):
+def solve(cols, rows=ROWS):
     # Add the most violated direction until the exact dual covers every column.
     labels = list(cols)
     basis = [labels[0]]
@@ -21,7 +21,8 @@ def solve(cols):
             list(zip(*(cols[k] for k in basis), strict=True))
         )
         upper = {
-            k: sum(x * y for x, y in zip(u, c, strict=True)) for k, c in cols.items()
+            k: sum(x * y for x, y in zip(u, c, strict=True) if x and y)
+            for k, c in cols.items()
         }
         worst = max(upper, key=upper.get)
         if upper[worst] == value:
@@ -44,7 +45,7 @@ def solve(cols):
         else "unresolved",
         "margin": float(value),
         "exactMargin": str(value),
-        "guards": dict(zip(ROWS[: len(u)], map(str, u), strict=True)),
+        "guards": dict(zip(rows[: len(u)], map(str, u), strict=True)),
         "direction": {k: str(x) for k, x in move.items()},
         "tested": len(cols),
         "distinct": len(set(cols.values())),
