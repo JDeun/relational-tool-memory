@@ -1656,6 +1656,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [같은 시험에서 이력별 조절을 검사한 R4136](../research/results/rtm-autoresearch-4136-clock-score.json)에서는 경과 시간과 변화 방향에 맞춰 평균 반영률을 모방한 표와 비교했다. 내부가 표보다 나은 조건은 순서대로 0개, 1개, 0개였다. 추가 판독으로 각 경험을 얼마나 믿을지 더 잘 구별했다는 근거는 부족하다. 세 후보와 R3944의 백본 전이 모두 채택하지 않았다. [사전 예측](https://github.com/JDeun/relational-tool-memory/commit/e065b25d) · [원본과 검산](experience-trust-followup.md#r4124와-r4136의-독립-시험-결과)
 
+## 확인 직후 한 번만 신뢰도를 다르게 주면
+
+[개발 시험 R4244](../research/results/rtm-autoresearch-4244-pulse.json)에서는 같은 모델 판독의 남은 두 출력 차이를 확인 직후에만 반영했다. 이 조절을 껐을 때보다 좋은 조건은 3/12였고, 이전 내부 R4164보다 좋은 조건은 4/12였다. 첫 확인보다 손해를 본 보호 구간은 12개에서 14개로 늘었다. 96개 비교의 동시 하한에서 양수인 경우가 없어 채택하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2472,6 +2476,9 @@ python research/evaluations/rtm_carry_online_budget_untied.py --check
 check_result online_budget_untied_score 4224-untied
 check_result online_budget_frozen_trial 4124-frozen-trial
 check_result online_budget_clock_score 4136-clock-score
+python research/evaluations/rtm_carry_online_budget_pulse.py --check
+python research/evaluations/rtm_carry_online_budget_pulse_score.py --check
+check_result online_budget_pulse_score 4244-pulse
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

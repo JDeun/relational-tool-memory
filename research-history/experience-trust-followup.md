@@ -18820,3 +18820,43 @@ R4124와 R4136에서 고정 갱신 F가 모든 내부 후보보다 전체 오차
 R3856과 같은 입력과 방향별 두 출력을 쓴다. 첫 확인을 A라고 할 때 F − A의 부호로 선택한 원점수 z에서 반영률을 1 + min(0, tanh z)로 정한다. 관계 쓰기를 없애면 F로 돌아간다. 시간표를 기준으로 삼지 않고 내부 근거가 음수일 때만 A 쪽으로 물러난다. 훈련 오차를 Brier로 직접 최소화하고 0의 미분은 음수 쪽을 사용한다. 이 함수는 양수에서 기울기가 없으므로 갱신을 유지하기만 하는지 확인하기 위해 각 방법의 개발 판독에서 신호가 음수인 비중도 공개한다.
 
 순서 331301~331305, 32,742행, Adam 0.01, 80회 갱신, Qwen3.5-0.8B를 유지한다. R4245~4249에 가중치와 원본을 저장한다. R4264에서 R3086·3246·3456의 12개 조건으로 내부와 동일 학습의 직접 결합, 별도 학습 혼합 미분, 작은 신경망, 내부와 같은 쓰기의 쌍선형 근사, 관계 제거 F, 첫 확인 A, R3856 내부, R4164 내부의 차이를 계산한다. 단측 95% 동시 하한 96개를 20,000회 묶음별 재표집과 시드 426401~426406으로 계산한다. 96개 모두 양수이고 60개 보호 구간에서 첫 확인에 뒤지지 않아야 개발 기준을 통과한다. R3856보다 과반에서 앞서더라도 F와 직접을 모두 이기기는 어려울 것으로 예상한다.
+
+### R4244 새 관측을 받은 직후에만 반영률을 바꾼 결과
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/a338782b) · [학습](../research/evaluations/rtm_carry_online_budget_pulse.py) · [채점](../research/evaluations/rtm_carry_online_budget_pulse_score.py) · [원본](../research/results/rtm-autoresearch-4244-pulse.json)
+
+[순서 331301](../research/results/rtm-autoresearch-4225-pulse.npz) · [처리 시간](../research/results/rtm-autoresearch-4225-pulse.json)
+
+[순서 331302](../research/results/rtm-autoresearch-4226-pulse.npz) · [처리 시간](../research/results/rtm-autoresearch-4226-pulse.json)
+
+[순서 331303](../research/results/rtm-autoresearch-4227-pulse.npz) · [처리 시간](../research/results/rtm-autoresearch-4227-pulse.json)
+
+[순서 331304](../research/results/rtm-autoresearch-4228-pulse.npz) · [처리 시간](../research/results/rtm-autoresearch-4228-pulse.json)
+
+[순서 331305](../research/results/rtm-autoresearch-4229-pulse.npz) · [처리 시간](../research/results/rtm-autoresearch-4229-pulse.json)
+
+Qwen3.5-0.8B 내부의 한 번의 판독에서 방향 두 값과 확인 직후의 공통 조절 값을 함께 학습했다. 직후 효과 제거는 같은 가중치에서 공통 조절 값만 0으로 놓는다. 첫 확인 대비 Brier 감소량의 10⁶배를 환경과 일정에 같은 가중치를 줘 평균했다.
+
+| 개발 시험 | 내부 | 직후 효과 제거 | R4164 | 관계 제거 | 같은 학습의 직접 | R4224 독립 행렬 11 |
+|---|---:|---:|---:|---:|---:|---:|
+| R3086 | 44.8806 | 44.6594 | 45.3643 | 45.2322 | 44.0852 | 43.7336 |
+| R3246 | 35.0229 | 35.3093 | 35.7824 | 35.1625 | 35.2115 | 33.3344 |
+| R3456 | 7.5866 | 7.4618 | 8.1589 | 7.7646 | 7.2583 | 6.4091 |
+
+내부가 직후 효과 제거에 앞선 조건은 3개, R4164에 앞선 조건은 4개로 과반이라는 두 예상이 빗나갔다. 같은 학습의 직접과 독립 행렬에 각각 7개, 별도 학습 혼합 미분에 5개, 같은 쓰기의 쌍선형 근사에 6개, 151개 학습 값을 쓴 작은 신경망에 7개, 관계 제거에 3개에서 앞섰다. 내부의 학습 값은 128개였다. 직후 효과를 끈 경우 12개 조건 평균은 29.1435였고 켠 경우 29.1634였다. 이 작은 평균 이득은 세 시험 모두에서 R4164를 따라잡지 못했다.
+
+R3456 시점 이동 규칙 변경에서 −171.1278과 −170.3340으로 여전히 손해를 봤다. 첫 확인보다 오차가 큰 보호 구간은 14/60으로 R4164와 직후 효과 제거의 12/60보다 많았다. 96개 단측 95% 동시 하한이 모두 0 이하였다. 개발 후보로 채택하지 않았다.
+
+다섯 학습 순서를 합쳐 내부 194.466초와 직접 1.014초, 초기화와 공통 처리를 뺀 판독은 내부 15.966초, 관계 제거 16.737초, 직접 0.00806초였다. 직후와 나머지의 계수 합, 학습 미분, 동일 가중치에서 직후를 제외한 결과의 일치를 확인했다. 일반 문장 여섯 개의 로짓은 그대로였고 관계 제거 신호는 0이었다. 판독 최대 오차는 9.10×10⁻¹² 미만, 채점 최대 오차는 4.34×10⁻¹⁹ 미만이었다. 두 번째 채점 파일과 첫 번째 파일이 일치했다. 96개 이름별 평균과 하한의 재계산 차이는 1.33×10⁻¹⁹ 미만이었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+p=research/evaluations/rtm_carry_online_budget_pulse
+python "$p.py" --check
+python "$p.py" "$MODEL"
+python "${p}_score.py" --check
+python "${p}_score.py"
+```
+
+MODEL은 Qwen3.5-0.8B 경로다. 저장된 가중치를 쓰면 학습을 생략할 수 있다.
