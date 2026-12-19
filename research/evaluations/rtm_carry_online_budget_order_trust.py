@@ -70,10 +70,9 @@ def corrected(direct, raw):
     )
 
 
-def train(src, models):
+def training_panels(src, models):
     tables = pair.prior.calibration()
     params = pair.calibrate(tables)
-    stats = np.zeros((4, 2, 24))
     with np.load(risk.repair.run.PATH) as ar:
         writes = [ar[f"writes{i}"] for i in range(4)]
     for i, t, name, doc, (y, _), reads, obs in risk.panels(True, src):
@@ -114,20 +113,25 @@ def train(src, models):
             a = anchor(orders, obs, models[1, seed, 1], reads[:, 1, seed, 1], one)
             raw1 = raw[:, :2, h, b, q] + one[h, b, q]
             raw2 = other[:, 1, h, b, q] + one[h, b, q]
-            for u, z in enumerate(
-                (
-                    corrected(a, raw1[:, 0]),
-                    a,
-                    corrected(a, raw1[:, 1]),
-                    corrected(a, raw2),
-                )
-            ):
-                key, mu = features(ctx, torch.from_numpy(z))
-                for r in range(3):
-                    stats[u] += moments(
-                        key[r].numpy(), z[r], mu[0].numpy(), y[h, q], weights[r]
-                    )
+            variants = (
+                corrected(a, raw1[:, 0]),
+                a,
+                corrected(a, raw1[:, 1]),
+                corrected(a, raw2),
+            )
+            yield obs, ctx, variants, y[h, q], weights
         assert seed == 4
+
+
+def train(src, models):
+    stats = np.zeros((4, 2, 24))
+    for _, ctx, variants, target, weights in training_panels(src, models):
+        for u, z in enumerate(variants):
+            key, mu = features(ctx, torch.from_numpy(z))
+            for r in range(3):
+                stats[u] += moments(
+                    key[r].numpy(), z[r], mu[0].numpy(), target, weights[r]
+                )
     return stats
 
 
@@ -163,7 +167,8 @@ def aggregate(pred, ix, y, one, sham):
 
 
 class Study:
-    def __init__(self, gates):
+    def __init__(self, gates, observer=None):
+        self.observer = observer
         self.gates = gates
         self.key = None
         self.blocks = {}
@@ -214,6 +219,8 @@ class Study:
             ],
             axis=1,
         )
+        if self.observer is not None:
+            self.observer(i, name, j, k, obs, one, y, orig, test, tables, cuts)
         replay = aggregate(orig, ix, y, one, 3)
         np.testing.assert_allclose(replay[0], old[0], atol=1e-12, rtol=0)
         new = aggregate(forecast(self.gates, self.ctx, orig), ix, y, one, 6)
@@ -276,7 +283,8 @@ def report():
     }
 
 
-def summarize(blocks):
+def summarize(blocks, methods=NAMES):
+    assert len(methods) == 14
     x = np.stack(
         [[blocks[e + "/" + s + "/initial"] for s in f.SCHEDULES] for e in risk.ENVS]
     )
@@ -308,7 +316,7 @@ def summarize(blocks):
             for t, name in enumerate(f.SCHEDULES):
                 for a, rate in enumerate(base.RATES):
                     group = {}
-                    for h, method in enumerate(NAMES[1:]):
+                    for h, method in enumerate(methods[1:]):
                         ix = (i, t, a, j, h)
                         m = avg[ix]
                         r = c * se[ix]

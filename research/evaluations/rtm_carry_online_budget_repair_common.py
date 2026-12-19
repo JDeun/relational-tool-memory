@@ -103,7 +103,7 @@ def summarize(blocks):
 
 
 @torch.no_grad()
-def report(observer=None):
+def report(observer=None, source=None):
     path = f.ROOT / "rtm-autoresearch-5305-repair-routed-outcomes.json"
     srcpath = f.ROOT / "rtm-autoresearch-5292-direct-anchor.json"
     assert f.pred.sha(path) == LOCK and f.pred.sha(srcpath) == prev.LOCKS[1]
@@ -115,7 +115,7 @@ def report(observer=None):
     test, _, _ = pair.prior.base.prepare()
     gemma = routed.prior.gemma()
     linear = routed.linear.inputs()
-    src = risk.load(False)
+    src = risk.load(False) if source is None else source
     assert src[-1] == previous["outcomes"]
     replay = {}
     blocks = {}
