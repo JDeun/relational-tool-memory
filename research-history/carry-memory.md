@@ -2388,6 +2388,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5316의 수학적 한계](experience-trust-followup.md#r5316-환경을-구분하지-않는-신뢰도-표의-한계)에서는 72칸을 자유롭게 골라도 두 환경의 기준을 함께 달성할 수 없었다. 정답과 환경을 알고 따로 고르면 두 백본이 표를 공유하면서도 각 환경에서 기준을 넘길 수 있었다.
 
+## 원인 후보가 비슷하게 유력하면 관계를 약하게 써야 할까
+
+[Qwen 내부 판독](experience-trust-followup.md#r5317-내부에서-관계-쓰기의-세기를-바꾼-결과)을 바꾸자 예측도 바뀌었다. [도구 오차 비교](experience-trust-followup.md#r5318-내부-조절-뒤의-도구-예측-오차)에서 내부 조절은 같은 비율을 출력에 곱할 때보다 여덟 조합 모두 조금 뒤졌다. 차이의 동시 구간은 모두 0을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -3456,6 +3460,7 @@ check_result online_budget_order_crossed 5313-order-crossed
 check_result online_budget_change_trust 5314-change-trust
 check_result online_budget_change_factor 5315-change-factor
 check_result online_budget_change_limit 5316-change-limit
+check_result online_budget_strength_score 5318-strength-score
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
