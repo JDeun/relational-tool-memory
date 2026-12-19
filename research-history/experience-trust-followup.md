@@ -23905,3 +23905,15 @@ Qwen R4388과 R4476 각각에서 내부 방식과 직접 계산에 같은 세 �
 두 환경과 두 일정 각각에서 첫 확인 대비 전체와 다섯 보호 구간 이득을 기록한다. 네 전체 조건과 그 평균에서 내부의 약화 F 대비 이득, 직접 계산의 약화 F 대비 이득, 그 차이, 각 방식의 가짜 정정 대비 이득, 각 방식의 기존 R5196 예측 대비 이득을 계산한다. 배정을 다시 계산한 이력별 의사값과 두 일정을 함께 뽑는 20,000회 층화 재표집을 쓴다. 환경별 시드는 526801과 526802다. 70개 추정치에 표준화 절대편차 최댓값의 양측 동시 95% 구간을 적용한다.
 
 개발 통과에는 네 조건 모두에서 내부가 약화 F, 동일 개입을 쓴 직접 계산, 가짜 정정, 원래 내부 예측을 이기는 양의 하한이 필요하다. 첫 확인 대비 20개 보호 구간에 10⁻¹⁴ 초과 손해도 없어야 한다. 적어도 한 후보에서 원래 내부 예측보다 평균 오차가 줄지만, 두 후보 모두 약화 F에 대한 양의 평균 하한을 얻지 못하고 개발 기준에도 미달할 것으로 예상한다. 통과해도 새 자료의 독립 검증이 필요하다.
+
+### R5267–5268 원인 연결을 그대로 두었을 때의 검산
+
+[개입 정의](https://github.com/JDeun/relational-tool-memory/commit/321bcb9a) · [정정 방식 등록](https://github.com/JDeun/relational-tool-memory/commit/8902f4be) · [정정 층](../research/runtime/rtm_cause_residual.py) · [무개입 대조](../research/evaluations/rtm_carry_online_budget_cause_identity.py)
+
+R5124의 첫 패널에 공개된 R5115 예측 해시를 검산하고 두 오류 경로와 복구 경로에 모두 원본 판독을 넣었다. 이 시험에서는 모든 정답을 0으로 놓아도 성립해야 하는 항등식을 검사했다. R5267의 복구 전후 예측 차이와 복구 이득은 0이었다. R5268의 정정 예측과 약화 F의 오차 차이, 내부 정정과 직접 정정의 오차 차이, 두 가짜 정정 대비 오차 차이의 절댓값도 모든 학습 순서와 두 일정에서 10⁻¹⁴ 미만이었다. 실제 원인을 바꾼 시험의 성능은 이 대조에서 알 수 없다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python research/evaluations/rtm_carry_online_budget_cause_identity.py
+```
