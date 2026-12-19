@@ -1766,6 +1766,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [동시 도착과 원본 일치 때 한 요청 보류한 R4720](../research/results/rtm-autoresearch-4720-arrival-hold.json)은 R4685의 사례를 제외한 자료에서 이전 내부 방식보다 12개 개발 조건 중 10개에서 전체 오차가 작았다. 고장 구간은 2개 조건에서만 나아졌고 같은 규칙을 적용한 직접 계산보다 전체 평균 오차가 컸다. 손해인 보호 구간이 18개라 채택하지 않았다.
 
+## 복귀가 유력할 때만 기억을 쓰면 손해를 어디까지 만회할 수 있을까
+
+[정답을 미리 허용한 개발 자료 계산 R4753](../research/results/rtm-autoresearch-4753-recovery-bound.json)에서 직접 계산 평균 E를 75%로 고정했다. 복귀가 유력한 경로에서만 내부 판독을 바꿀 수 있으면 기존에 손해가 난 12개 보호 구간 모두에서 손해가 남았다. 모든 경로에서 매 요청마다 가장 좋은 값을 고르도록 해도 6개가 남았다. 이 조합은 내부 가중치만 다시 학습해서는 채택 기준에 도달할 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -2645,6 +2649,7 @@ python research/evaluations/rtm_carry_online_budget_verified_return.py --check
 check_result online_budget_verified_return 4700-verified-return
 python research/evaluations/rtm_carry_online_budget_arrival_hold.py --check
 check_result online_budget_arrival_hold 4720-arrival-hold
+check_result online_budget_recovery_gate_bound 4753-recovery-bound
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
