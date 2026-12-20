@@ -3640,6 +3640,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [동결 모델에서 네 구현으로 옮긴 시험](experience-trust-followup.md#r5811-오류-문구만-보고-처음-보는-구현에서-설정을-구분하는-기준에-두-모델-모두-미달했다)에서 두 모델이 각각 두 쌍만 구분했다. 답을 나열한 순서에 따른 차이가 컸다.
 
+## 답변 일관성을 이용한 유보 규칙
+
+[같은 시험에 적용한 유보 기준](experience-trust-followup.md#r5812-두-순서의-답이-일치할-때만-문구를-쓰면-대부분의-정보를-버렸다)에서 Qwen은 0개, Gemma는 1개 문구만 반영했다. 출처 오류를 가려내기에는 부족했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5164,6 +5168,8 @@ python research/evaluations/rtm_failure_log_read.py qwen "$QWEN" research/result
 python research/evaluations/rtm_failure_log_read.py gemma "$GEMMA" research/results/rtm-autoresearch-5808-failure-log-prompts.json "$NEW_GEMMA_OUT"
 python research/evaluations/rtm_failure_log_score.py
 python -m unittest discover -s tests -p 'test_failure_log*.py'
+python research/evaluations/rtm_failure_log_abstain.py
+python -m unittest discover -s tests -p 'test_failure_log_abstain.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
