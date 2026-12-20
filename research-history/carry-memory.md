@@ -2872,6 +2872,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기록 연결 정답률과 확률 오차](experience-trust-followup.md#r5571-관계-기록과-연결된-원인-기록을-다시-찾은-결과)를 후속 예측의 오차와 구분한다.
 
+## 두 답을 가정한 후속 예측을 비교하기
+
+[반대 답과 실제 답을 함께 판독한 예측](experience-trust-followup.md#r5570-반대-답과-실제-답의-차이를-이용한-후속-예측)에서 대조 조건과 원본을 확인한다.
+
+## 연결 복원 후의 예측 성능 비교하기
+
+[두 순서의 예측 확률을 조합한 결과](experience-trust-followup.md#r5572-연결을-복원한-뒤-후속-예측을-다시-평가한-결과)에서 대조 조건과 원본을 확인한다.
+
+## 도구 계열이나 패널을 뺀 평균 비교하기
+
+[공통 입력과 내부 반응의 효과 분해](experience-trust-followup.md#r5573-내부-판독의-이득이-특정-도구-계열에-의존하는지-확인한-결과)에서 대조 조건과 원본을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4101,6 +4113,9 @@ python research/evaluations/rtm_carry_online_budget_confirmation_read_support.py
 python research/evaluations/rtm_carry_online_budget_confirmation_alternative_causes.py
 python research/evaluations/rtm_carry_online_budget_confirmation_alternative_hidden.py "$RTM_QWEN" 0 1 2 3 4 5 6 7
 python research/evaluations/rtm_carry_online_budget_confirmation_record_match.py
+python research/evaluations/rtm_carry_online_budget_confirmation_alternative_score.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_order_recovery.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_read_decomposition.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
