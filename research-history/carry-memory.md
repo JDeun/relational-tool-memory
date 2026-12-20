@@ -3592,6 +3592,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [세 원인과 한 번의 검사](experience-trust-followup.md#r5798-과거와-현재-중-무엇을-확인할지-고르면-손실이-약-13퍼센트-줄었지만-직접-계산이-더-좋았다)에서 검사 대상 선택은 두 백본과 세 개발 표본 모두 고정 방식을 이겼다. 내부 재기록의 추가 이득과 직접 계산보다 높은 성능은 입증하지 못했다.
 
+## 같은 정보로 검사 선택과 예측을 맞바꾼 결과
+
+[직접 계산과 내부 판독의 차이](experience-trust-followup.md#r5800-직접-계산과의-차이는-검사-선택에서-더-컸다)에서 두 백본 모두 평균 격차의 약 60%가 확인할 시점의 선택에서 생겼다. 같은 이력을 재분석한 결과다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5090,6 +5094,8 @@ python research/evaluations/rtm_regex_alert_backbone.py gemma "$GEMMA" research/
 python research/evaluations/rtm_regex_alert_verify.py research/results/rtm-autoresearch-5797-regex-alert-gemma.json d30d7c436b66055705ffd974090b21aab8842d6979b44df66090619233cca774
 python research/evaluations/rtm_regex_alert_score.py
 python -m unittest discover -s tests -p 'test_regex_alert_score.py'
+python research/evaluations/rtm_regex_alert_swap.py
+python -m unittest discover -s tests -p 'test_regex_alert_swap.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
