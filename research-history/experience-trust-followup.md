@@ -35790,3 +35790,7 @@ R5890의 외부 혼합은 가중치가 적용된 점수 자체를 사용했다. 
 [사전등록](https://github.com/JDeun/relational-tool-memory/commit/a99cbd4201b40536fbac2a2a4e2af43687658000)에 맞춰 R5887의 자료에 개발 도구 16개의 표시 쌍과 학습에서 제외할 도구 번호만 추가했다. 평가용 표시 96개에는 모두 같은 번호를 준다. [실행 코드](../research/evaluations/rtm_direction_run.py)는 표시별 방향을 마지막 차원에서 정규화한다. 기존 방향 하나를 쓰는 경우는 같은 축을 사용한다. [독립 검산기](../research/evaluations/rtm_direction_audit.py)는 두 배치 간 상태 차이와 모든 방향, 쓰기 제거 출력을 확인한다. [외부 혼합](../research/evaluations/rtm_direction_mix.py)은 개발 자료에서 567개 조합을 평가한다.
 
 [계산 코드](../research/evaluations/rtm_direction_data.py) · [실험 정보](../research/results/rtm-autoresearch-5903-prefix-direction-text.json) · [원본 배열](../research/results/rtm-autoresearch-5903-prefix-direction-text.npz)
+
+#### R5904·5905 추론 중 고정한 평가 절차
+
+[예측](../research/evaluations/rtm_direction_plan.py)은 과거의 쓰기 제거, 선형 혼합, 무정보, 출력층 방향 주입, 비선형 혼합을 이전 파일과 대조한다. [채점](../research/evaluations/rtm_direction_score.py)은 두 백본에 각각 여덟 방법과 두 확인 방식을 적용한다. 각 방법에는 스스로 선택한 검사 결과만 전달한다. [재현](../research/evaluations/rtm_direction_verify.py)은 원시 모델 출력을 고정한 상태에서 방향 추정, 검사 선택, 도구 응답과 채점을 다시 계산한다. [합성 검사](../tests/test_direction_score.py)는 표시별 코사인을 합치는 순서, 무정보 비용, 구매하지 않은 응답 거부를 포함한다. 새 추론 결과를 읽기 전에 실행 절차를 고정했다.
