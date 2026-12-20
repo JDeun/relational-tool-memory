@@ -34879,3 +34879,9 @@ R5829에서 세 가설은 평균 성능을 개선했지만 무정보 조건을 �
 새 평가 자료에서 각 모델의 주 후보는 8,192개 묶음 중 공동 순서 검사를 한 번도 구입하지 않았다. 개별 상태 검사와 다르다. Qwen은 328개에서 문구의 영향을 없애고 4,364개에서 원래 영향을 유지했다. 나머지 3,500개는 25%, 50%, 75% 중 하나로 낮췄다. Gemma는 각각 329개와 4,355개에서 없애거나 유지했다. 처음 64개에서 최신 기록을 바꾸면 두 모델 모두 37개에서 가중치 선택이 바뀌었다. 정정하자 두 모델의 가중치, 검사 선택과 예상 비용이 모두 복원됐다. 공동 확인이 사라지는 부작용을 따로 기록한다.
 
 [제약을 적용한 선택](../research/evaluations/rtm_failure_log_budget.py), [독립 계산 검산](../tests/test_failure_log_budget.py), [실행 요약](../research/results/rtm-autoresearch-5830-failure-log-budget.json), [사례별 한도와 결정](../research/results/rtm-autoresearch-5830-failure-log-budget.npz)을 저장했다.
+
+### R5831 손실 한도를 둔 경우와 두지 않은 경우에 구입한 관측을 분리했다
+
+[고정한 결정](https://github.com/JDeun/relational-tool-memory/commit/712f1f1ce68b7902529b09cf7313e8cb1049c8aa)에서 19가지 방법의 한도 적용 전후를 모두 합쳐 순서 검사 4,245건을 실행했다. 응답을 받은 방법에서만 해당 순서의 조건부 예측에 선택한 가중치를 적용했다. 나머지 방법은 순서를 모르는 상태의 원인 확률로 각 건의 검사를 정했다. 구입한 개별 검사의 설정별 분기 157,078개를 실행했다.
+
+[개입 코드](../research/evaluations/rtm_failure_log_budget_probes.py), [호출 수](../research/results/rtm-autoresearch-5831-failure-log-budget-probes.json), [선택별 응답](../research/results/rtm-autoresearch-5831-failure-log-budget-probes.npz)을 채점 전에 보관했다.

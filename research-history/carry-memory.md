@@ -3720,6 +3720,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5830의 조건부 비용 제한](experience-trust-followup.md#r5830-256가지-문구의-무정보-위험을-합산하고-손실-한도를-적용했다)에서 64개 합성 조건을 전수 확인했고 실제 평가할 때 주 후보의 공동 확인이 사라진 점을 기록했다.
 
+## 신뢰도 가중치를 정한 뒤 필요한 검사만 관측하기
+
+[R5831의 실제 라이브러리 실행](experience-trust-followup.md#r5831-손실-한도를-둔-경우와-두지-않은-경우에-구입한-관측을-분리했다)에서 구매 전 결정을 재현하고 38개 방법이 구입한 답만 각각 제공했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5279,6 +5283,7 @@ python research/evaluations/rtm_failure_log_mixture_score.py
 python -m unittest discover -s tests -p 'test_failure_log_mixture*.py'
 python research/evaluations/rtm_failure_log_budget.py
 python -m unittest discover -s tests -p 'test_failure_log_budget.py'
+python research/evaluations/rtm_failure_log_budget_probes.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
