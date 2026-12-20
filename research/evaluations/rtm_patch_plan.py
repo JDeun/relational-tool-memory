@@ -31,7 +31,7 @@ def external(raw, bank, axes):
     return (y @ bank["ext_2_weight"].T + bank["ext_2_bias"])[..., 0]
 
 
-def select(y, axes, z, scales, factor, outside):
+def select(y, axes, z, scales, factor, outside, strength=0.8):
     joint, off, role, event = np.moveaxis(p.balance(y), 2, 0)
 
     def read(m, scale):
@@ -50,7 +50,7 @@ def select(y, axes, z, scales, factor, outside):
             read(joint, scales[0]),
             read(off, scales[3]),
             exact(a * t),
-            exact(np.array([-0.8, 0.8])[:, None] * t),
+            exact(np.array([-strength, strength])[:, None] * t),
             exact(z * t),
             read(oriented(a * t), 8.0),
             read(oriented(outside), scales[5]),
@@ -67,17 +67,27 @@ def select(y, axes, z, scales, factor, outside):
     return {"sender": probs, **out}
 
 
-def one(i, x, scale, factor):
+def one(
+    i,
+    x,
+    scale,
+    factor,
+    *,
+    start=6006,
+    label="patch",
+    registration=feed.REG,
+    strength=0.8,
+):
     name = d.feed.MODELS[i]
-    path = d.file(6006 + i, "patch-" + name)
+    path = d.file(start + i, label + "-" + name)
     m = json.loads(path.read_text())
-    raw = d.io.load(path, d.PINS[6006 + i])
+    raw = d.io.load(path, d.PINS[start + i])
     f = d.file(5979 + i, "binding-" + name)
     bank = d.io.load(f, d.PINS[5979 + i])
     if not (
         m["revision"] == json.loads(f.read_text())["revision"]
-        and m["source"] == d.PINS[6005]
-        and m["registration"] == feed.REG
+        and m["source"] == d.PINS[start - 1]
+        and m["registration"] == registration
         and m["ordinary"] == [6, 0]
         and m["changed"] == 384
         and m["offGap"] <= 1e-3
@@ -91,7 +101,7 @@ def one(i, x, scale, factor):
     z = x[name + "_prior"]
     pred = external(raw, bank, axes)
     a, b = [
-        select(raw["logitsTail"][[phase, 1]], axes, z, scale, factor, pred)
+        select(raw["logitsTail"][[phase, 1]], axes, z, scale, factor, pred, strength)
         for phase in (0, 2)
     ]
     for k, v in a.items():

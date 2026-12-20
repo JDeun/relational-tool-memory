@@ -4452,6 +4452,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [재보정](experience-trust-followup.md#r6012-검사-오류-25를-판독-시점에-반영했다)에서 이전 근거를 고정한 범위를 확인한다.
 
+## R6013 Qwen의 역할 쓰기에 검사 신뢰도 75%를 적용했다
+
+[재보정 쓰기](experience-trust-followup.md#r6013-qwen의-역할-쓰기에-검사-신뢰도-75를-적용했다)에서 복구와 전체 재실행 범위를 확인한다.
+
+## R6014 Gemma의 역할 쓰기에 검사 신뢰도 75%를 적용했다
+
+[재보정 쓰기](experience-trust-followup.md#r6014-gemma의-역할-쓰기에-검사-신뢰도-75를-적용했다)에서 복구와 전체 재실행 범위를 확인한다.
+
+## R6015 검사 결과를 받지 않는 대조의 행동이 같음을 확인했다
+
+[행동 고정](experience-trust-followup.md#r6015-검사-결과를-받지-않는-대조의-행동이-같음을-확인했다)에서 비교군 사이의 차이를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6218,6 +6230,9 @@ python research/evaluations/rtm_patch_score.py
 python research/evaluations/rtm_patch_breakdown.py
 python research/evaluations/rtm_patch_verify.py
 python research/evaluations/rtm_doubt_feed.py
+# python research/evaluations/rtm_doubt_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6012-prefix-doubt-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_doubt_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6012-prefix-doubt-feed.json "$NEW_OUTPUT"
+python research/evaluations/rtm_doubt_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

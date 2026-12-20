@@ -37056,3 +37056,21 @@ R6010에서는 관측이 너무 강해 과거 판단이 확률만 바꿨다. 같
 [후속 실험 등록](https://github.com/JDeun/relational-tool-memory/commit/2caafd0b95e6bfecd37fe741f7221479b1d29950) 뒤 R6005와 같은 주체 및 사건의 점수와 방향을 썼다. 검사 결과의 우도비만 9에서 3으로 바꿨다. 과거 판단을 제외한 대조의 검사 신뢰도도 같이 바꾼다.
 
 [계산 코드](../research/evaluations/rtm_doubt_feed.py) · [실험 정보](../research/results/rtm-autoresearch-6012-prefix-doubt-feed.json) · [원본 배열](../research/results/rtm-autoresearch-6012-prefix-doubt-feed.npz)
+
+### R6013 Qwen의 역할 쓰기에 검사 신뢰도 75%를 적용했다
+
+[입력 고정](https://github.com/JDeun/relational-tool-memory/commit/f611e470fb9d4a332a666b4daf78edfb0ec54601) 뒤 로컬 CPU에서 같은 모델과 쓰기 방향을 사용했다. 이전과 같은 범위의 실행 시간은 26.54초, 최대 수정 크기는 13.34% 이하였다. 검사 변경 시 384개 결합 상태가 모두 변했고 복원 시 이전 상태와 점수가 같았다. 검사 결과별 8개 전체 모델 실행과의 차이는 0.000022 미만이었다. 일반 문항 여섯 개와 가중치 버전은 같았다.
+
+[계산 코드](../research/evaluations/rtm_doubt_run.py) · [실험 정보](../research/results/rtm-autoresearch-6013-prefix-doubt-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6013-prefix-doubt-qwen.npz)
+
+### R6014 Gemma의 역할 쓰기에 검사 신뢰도 75%를 적용했다
+
+[입력 고정](https://github.com/JDeun/relational-tool-memory/commit/f611e470fb9d4a332a666b4daf78edfb0ec54601) 뒤 GB10 CPU에서 같은 모델과 쓰기 방향을 사용했다. 이전과 같은 범위의 실행 시간은 24.77초, 최대 수정 크기는 13.83% 이하였다. 검사 변경 시 384개 결합 상태가 모두 변했고 복원 시 이전 상태와 점수가 같았다. 검사 결과별 8개 전체 모델 실행과의 차이는 0.000014 미만이었다. 일반 문항 여섯 개와 가중치 버전은 같았다.
+
+[계산 코드](../research/evaluations/rtm_doubt_run.py) · [실험 정보](../research/results/rtm-autoresearch-6014-prefix-doubt-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6014-prefix-doubt-gemma.npz)
+
+### R6015 검사 결과를 받지 않는 대조의 행동이 같음을 확인했다
+
+R6008의 쓰기 제거·검사 전 추정·공지 무시와 새 판정표의 세 방식에서 각각 입력 확률·선택·예상 비용이 같았다. R6008 전체도 변경된 공용 코드로 재계산해 기존 원본과 대조했다. 검사 결과를 쓰는 방식에는 모두 신뢰도 75%를 적용했다.
+
+[계산 코드](../research/evaluations/rtm_doubt_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6015-prefix-doubt-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6015-prefix-doubt-plan.npz)
