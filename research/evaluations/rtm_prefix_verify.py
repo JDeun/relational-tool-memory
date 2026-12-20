@@ -141,7 +141,7 @@ def main():
                 np.testing.assert_array_equal(ref[k], current[k])
         if "mean" in meta:
             np.testing.assert_allclose(meta["mean"], old["mean"], rtol=0, atol=1e-10)
-    print("Verified 16 archives and replayed the decisions. No model inference.")
+    print("Verified 18 archives and replayed the decisions. No model inference.")
 
 
 if __name__ == "__main__":
