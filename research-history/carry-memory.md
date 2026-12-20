@@ -3136,6 +3136,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5664의 전체 상태 복원](experience-trust-followup.md#r5664-여덟-상태에서-구간별-기록을-복원해-읽으면-손실이-줄어도-원래-합계의-정확도에는-미달한다)에서 모든 구간의 평균 복원 오차가 줄었으나 세 구간이 함께 기준을 충족한 반복은 없었다.
 
+## 원래 관계 슬롯의 검산과 도구 예측
+
+[R5665–5666의 출처 연결 시험](experience-trust-followup.md#r56655666-개별-기억을-고정하고-관계-슬롯만-바꾸자-예측도-바뀌었다)에서 관계만 바꾼 대조를 검산하고 현재 질의의 정답 호출 전에 관측과 예측을 저장했다. 정상 재현은 저장한 호출을 재사용한다. 별도 빈 출력 위치에서 새 호출을 하려면 binding_forecast.py에 --collect를 사용한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4460,6 +4464,9 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_componen
 python research/evaluations/rtm_carry_online_budget_confirmation_source_component_shift.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_directions.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_decoded.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_binding.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_binding_tool.py --smoke
+python research/evaluations/rtm_carry_online_budget_confirmation_source_binding_forecast.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
