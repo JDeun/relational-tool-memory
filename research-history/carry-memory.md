@@ -4332,6 +4332,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [추가 확인](experience-trust-followup.md#r5984-공유-확인-결과-두-가지-모두에-대한-행동을-미리-고정했다)에서 한 건의 추가 검사를 어디에 쓰는지 확인한다.
 
+## R5982 주체와 사건이 내부에서 상호작용했지만 직접 곱보다 더 나은 수리는 하지 못했다
+
+[주 시험](experience-trust-followup.md#r5982-주체와-사건이-내부에서-상호작용했지만-직접-곱보다-더-나은-수리는-하지-못했다)에서 구절별 판단과 원본 복구를 구분해 확인한다.
+
+## R5983 네 순서의 실제 수리 결과와 방향의 상호작용을 대조했다
+
+[검산](experience-trust-followup.md#r5983-네-순서의-실제-수리-결과와-방향의-상호작용을-대조했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
+## R5985 표준 요청 공유의 이득은 판독 방법과 모델에 따라 달랐다
+
+[공유 확인](experience-trust-followup.md#r5985-표준-요청-공유의-이득은-판독-방법과-모델에-따라-달랐다)에서 동일한 검사 수에서 성능을 확인한다.
+
+## R5986 두 표준 검사 결과의 조건부 비용과 공유 크기를 다시 계산했다
+
+[검산](experience-trust-followup.md#r5986-두-표준-검사-결과의-조건부-비용과-공유-크기를-다시-계산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6067,6 +6083,10 @@ python research/evaluations/rtm_clause_run.py
 python research/evaluations/rtm_clause_run.py
 python research/evaluations/rtm_clause_decision.py
 python research/evaluations/rtm_clause_reference.py
+python research/evaluations/rtm_clause_outcome.py
+python research/evaluations/rtm_clause_verify.py
+python research/evaluations/rtm_clause_reference_score.py
+python research/evaluations/rtm_clause_reference_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
