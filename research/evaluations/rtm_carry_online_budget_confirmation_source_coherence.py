@@ -1,4 +1,4 @@
-"""R5639. Estimate squared mean segment class from unlabeled mismatch counts."""
+"""R5639 segment moments and R5672 archive posterior diagnostics."""
 
 import numpy as np
 
@@ -39,3 +39,57 @@ def estimate(counts, t, fitted):
     if not np.isfinite(moment).all() or not np.isfinite(raw).all():
         raise ArithmeticError("Nonfinite coherence estimate")
     return np.stack((moment, raw, np.clip(raw, 0, 1)), axis=-1)
+
+
+def diagnostic(states, child, p, reference, mass):
+    """Check the fixed-K mismatch rate and one-inspection posterior averages.
+
+    Branch order is mismatch, match. The reference changes only the weights
+    assigned to the two outcomes, never the parent or child predictions.
+    """
+    from rtm_carry_online_budget_confirmation_source_archive_policy import graph
+
+    states, child = map(np.asarray, (states, child))
+    if child.dtype.kind != "i" or not np.array_equal(child, graph(states)):
+        raise ValueError("Expected the complete archive inspection graph")
+    p, reference, mass = (np.asarray(x, dtype=np.float64) for x in (p, reference, mass))
+    if (
+        any(
+            x.shape != (len(states), 4)
+            or not (x > 0).all()
+            or not (abs(x.sum(1) - 1) <= 1e-12).all()
+            for x in (p, reference)
+        )
+        or mass.shape != (len(states),)
+        or not (mass >= 0).all()
+        or not abs(mass.sum() - 1) <= 1e-12
+    ):
+        raise ValueError(
+            "Expected positive four-cell posteriors and normalized state mass"
+        )
+
+    k = states[:, 0]
+    mismatch = p[:, 1] + p[:, 2]
+    span = max(float(np.ptp(mismatch[k == value])) for value in np.unique(k))
+    result = {
+        "mRange": span,
+        "residualMax": [],
+        "residualRMS": [],
+        "referenceMax": [],
+        "referenceRMS": [],
+    }
+    for branch, (no, yes) in enumerate(((1, 2), (0, 3))):
+        rows = child[:, branch, 0] >= 0
+        weights = mass[rows]
+        if weights.sum() <= 0:
+            raise ValueError("Each inspection requires positive available state mass")
+        zero, one = child[rows, branch].T
+        base = p[zero]
+        step = p[one] - base
+        for label, q in (("residual", p), ("reference", reference)):
+            rate = q[rows, yes] / (q[rows, no] + q[rows, yes])
+            error = p[rows] - (base + rate[:, None] * step)
+            rms = np.sqrt(np.average((error**2).mean(1), weights=weights))
+            result[label + "Max"].append(float(np.max(abs(error))))
+            result[label + "RMS"].append(float(rms))
+    return result

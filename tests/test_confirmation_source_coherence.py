@@ -1,8 +1,10 @@
-"""Synthetic checks for the R5639 coherence moment."""
+"""Synthetic checks for the R5639 moment and R5672 archive diagnostics."""
 
+import json
 import unittest
 
 import numpy as np
+import rtm_carry_online_budget_confirmation_source_archive_policy as planner
 import rtm_carry_online_budget_confirmation_source_coherence as m
 
 
@@ -79,3 +81,85 @@ class Coherence(unittest.TestCase):
         for rates in ([0.2], [0.2, 1.1], [0.2, np.nan], [-0.1, 0.5]):
             with self.assertRaises(ValueError):
                 m.estimate([1, 2], [0, 1], rates)
+
+
+class PosteriorDiagnostic(unittest.TestCase):
+    def setUp(self):
+        self.states = np.array(
+            [
+                (k, a, x, c, z)
+                for k in range(3)
+                for a in range(k + 1)
+                for x in range(a + 1)
+                for c in range(3 - k)
+                for z in range(c + 1)
+            ][::-1]
+        )
+        self.child = planner.graph(self.states)
+        self.mass = np.arange(1, len(self.states) + 1, dtype=float)
+        self.mass /= self.mass.sum()
+        k, a, x, c, z = self.states.T
+        # Independent uniform priors give closed-form beta posterior means.
+        rate = (k + 1) / 4
+        t, v = (x + 1) / (a + 2), (z + 1) / (c + 2)
+        self.p = np.column_stack(
+            ((1 - rate) * (1 - v), rate * (1 - t), rate * t, (1 - rate) * v)
+        )
+        self.ref = np.tile([0.125, 0.125, 0.375, 0.375], (len(k), 1))
+
+    def test_coherent_forecasts_can_disagree_under_external_weights(self):
+        args = (self.states, self.child, self.p, self.ref, self.mass)
+        copies = [a.copy() for a in args]
+        d = m.diagnostic(*args)
+        json.dumps(d, allow_nan=False)
+        self.assertLess(d["mRange"], 1e-15)
+        for field in ("Max", "RMS"):
+            self.assertLess(max(d["residual" + field]), 1e-15)
+            self.assertGreater(min(d["reference" + field]), 0.001)
+        for x, y in zip(args, copies, strict=True):
+            np.testing.assert_array_equal(x, y)
+
+    def test_constant_forecast_can_be_biased_and_consistent(self):
+        self.assertGreater(np.max(abs(self.ref - self.p)), 0.1)
+        d = m.diagnostic(self.states, self.child, self.ref, self.p, self.mass)
+        self.assertEqual(d.pop("mRange"), 0)
+        for field in d.values():
+            self.assertEqual(field, [0, 0])
+
+    def test_incoherent_forecast_and_conditional_weighting(self):
+        p = self.p.copy()
+        p[0, :2] += [0.04, -0.04]
+        d = m.diagnostic(self.states, self.child, p, self.ref, self.mass)
+        self.assertAlmostEqual(d["mRange"], 0.04)
+        self.assertGreater(d["residualMax"][0], 0)
+        for branch, (j, k) in enumerate(((1, 2), (0, 3))):
+            for label, q in (("residual", p), ("reference", self.ref)):
+                total = square = largest = 0.0
+                for i, (left, right) in enumerate(self.child[:, branch]):
+                    if left < 0:
+                        continue
+                    predicted = (q[i, j] * p[left] + q[i, k] * p[right]) / (
+                        q[i, j] + q[i, k]
+                    )
+                    for error in p[i] - predicted:
+                        total += self.mass[i]
+                        square += self.mass[i] * error**2
+                        largest = max(largest, abs(error))
+                self.assertAlmostEqual(d[label + "Max"][branch], largest)
+                self.assertAlmostEqual(
+                    d[label + "RMS"][branch], np.sqrt(square / total)
+                )
+
+    def test_invalid_graph_probabilities_and_unavailable_mass(self):
+        terminal = (self.child < 0).all((1, 2)).astype(float)
+        args = [self.states, self.child, self.p, self.ref, self.mass]
+        for i, bad in (
+            (0, self.states[::-1]),
+            (1, self.child[:, :, ::-1]),
+            (2, self.p * np.nan),
+            (3, np.tile([0, 0.5, 0.25, 0.25], (len(self.states), 1))),
+            (4, terminal / terminal.sum()),
+            (4, self.mass * 0.5),
+        ):
+            with self.assertRaises(ValueError):
+                m.diagnostic(*args[:i], bad, *args[i + 1 :])

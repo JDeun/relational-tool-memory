@@ -3152,6 +3152,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5670–5671의 순차 확인](experience-trust-followup.md#r56705671-필요한-과거-기록만-확인하면-평균-비용은-줄지만-오래-재사용할-때는-전수-확인이-앞선다)에서 새 질의 수에 따라 과거 기록을 열거나 중단하는 방법을 비교했다. 전체 확인 비용을 반영해도 평균 손실이 줄었지만 직접 계산은 더 적게 확인했다.
 
+## 확인 전후 신뢰도 일관성
+
+[R5672–5673의 제약을 둔 학습](experience-trust-followup.md#r56725673-출처-확인-전후의-확률을-일관되게-학습하자-검사-수는-줄었지만-새-환경의-손실-개선은-작았다)에서 불일치율과 원인 구성을 분리해 검사 횟수를 줄였다. 새 20개 환경에서는 이전 방식보다 비용을 줄이는 기준에 미달했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4484,6 +4488,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_cause_fi
 python research/evaluations/rtm_carry_online_budget_confirmation_source_cause_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_archive_fit.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_archive_score.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_structured.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_structured_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
