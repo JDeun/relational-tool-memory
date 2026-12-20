@@ -40200,3 +40200,50 @@ R6341을 본 뒤 정한 개발용 재사용 시험이다. 새로운 독립 검�
 - R6342/43에서 같은 입력을 동결된 선형 및 tanh 대조에도 준다. 내부 단일 기억과 두 기억 결합, 변경 전 내부 쓰기, 쓰기 제거, 외부 평균 차감도 비교한다. R6344에서 선택을 저장한 후 R6345에서 기존 검사 및 목표 출력으로 채점한다. R6346에서 동일한 점수로 외부 결정을 재구성하고 첫 검사 성과를 독립 검산한다.
 - 첫 검사만으로 두 출력이 맞을 확률을 네 변화율과 모든 48개 요청, 연결 4개 및 R6311의 이력 분포에서 평균한다. 결과를 바꿀 수 있는 재검사 배분은 여기서 제외한다. 답을 바꿔 말한 24쌍의 동시 정답 수와 각 언어별 적중 수도 별도로 센다.
 - 예측은 Qwen의 첫 선택 개선이 Gemma보다 크고 단순 외부 평균 차감을 두 모델에서 넘기 어렵다는 것이다. 다음 독립 확인 후보가 되려면 두 모델 두 시드에서 기존 내부보다 첫 검사 평균 +0.5%p 이상, 각 언어의 손실 한 건 이하, 쌍 동시 적중 한 쌍 이상 증가, 두 단일 기억 중 최고 이상을 모두 만족해야 한다. 외부 대조 최고보다 +1%p 이상이면 별도 표시한다. 전체 모델 24건 재실행과 일반 문항 비활성 경로의 최대 오차 0.001 이내 및 비활성 경로 선택 불변을 유지한다.
+
+### R6342 Qwen에서 두 예시의 공통 편향을 뺀 뒤 기억을 썼다
+
+[진단 계획](https://github.com/JDeun/relational-tool-memory/commit/17789bb104a337977e551efbddde30e8464c727f)에 따라 R6331의 동결 가중치와 R6329의 문장 상태를 재사용했다. 각 기억에서 과거 두 동작의 중점과 현재의 차이만 남겼다. 현재 점수 차이, 두 예시의 간격과 곱한 값, 중점 기준 투영을 같은 척도로 정규화해 이전 가중치에 넣었다. 외부 선형·tanh에도 같은 변경을 적용했다.
+
+두 시드 실행에 73.59초가 걸렸다. 시드별 24건을 전체 모델로 재실행했을 때 최대 로짓 오차는 0.000036 이하였다. 비활성 경로에서는 일반 문항 24건에서 선택이 바뀌지 않았고, 이 쓰기를 강제하면 17건과 12건 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_midpoint_run.py) · [실험 정보](../research/results/rtm-autoresearch-6342-prefix-repair-midpoint-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6342-prefix-repair-midpoint-apply-qwen.npz)
+
+### R6343 Gemma에서 두 예시의 공통 편향을 뺀 뒤 기억을 썼다
+
+[진단 계획](https://github.com/JDeun/relational-tool-memory/commit/17789bb104a337977e551efbddde30e8464c727f)에 따라 R6332의 동결 가중치와 R6330의 문장 상태를 재사용했다. 각 기억에서 과거 두 동작의 중점과 현재의 차이만 남겼다. 현재 점수 차이, 두 예시의 간격과 곱한 값, 중점 기준 투영을 같은 척도로 정규화해 이전 가중치에 넣었다. 외부 선형·tanh에도 같은 변경을 적용했다.
+
+두 시드 실행에 70.91초가 걸렸다. 시드별 24건을 전체 모델로 재실행했을 때 최대 로짓 오차는 0.000016 이하였다. 비활성 경로에서는 일반 문항 24건에서 선택이 바뀌지 않았고, 이 쓰기를 강제하면 9건씩 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_midpoint_run.py) · [실험 정보](../research/results/rtm-autoresearch-6343-prefix-repair-midpoint-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6343-prefix-repair-midpoint-apply-gemma.npz)
+
+### R6344 중점을 뺀 다섯 가지 방법과 이전 열 가지 방법을 묶었다
+
+두 기억을 함께 쓰거나 각각 하나씩 쓰는 방법, 외부 선형·tanh의 첫 선택을 기존 R6333의 선택과 [함께 저장했다](https://github.com/JDeun/relational-tool-memory/commit/7aa6b28f07a6c86c3bfd305e7213458e01bd5c55). 그대로 두기로 한 내부 이전 방식과 쓰기 제거, 세 가지 직접 계산의 점수가 동일한지도 대조했다. 이미 공개한 요청을 사용한 개발 시험이다.
+
+[계산 코드](../research/evaluations/rtm_repair_midpoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6344-prefix-repair-midpoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6344-prefix-repair-midpoint-policy.npz)
+
+### R6345 첫 선택 평균은 올랐지만 네 실행 중 두 번만 후속 기준을 넘었다
+
+R6338의 프로브 출력과 R6339의 목표 출력을 재사용했다. 각 요청을 한 번만 확인하고 두 출력을 모두 맞힐 확률을 계산했다. 48개 문장과 과거 설정, 연결 네 가지씩을 고르게 쓰고 여섯 관측 이력 64개를 발생 확률로 가중했다. R6339의 묶음 표본과 추가 검사 예산을 사용하지 않았다.
+
+|첫 검사 한 번 기준|Qwen|Gemma|
+|---|---:|---:|
+|쓰기 제거|61.38%|61.38%|
+|기존 두 기억 결합|62.12%|65.30%|
+|중점 제거 후 개별 기억만|62.27%|65.16%|
+|중점 제거 후 관계 기억만|61.60%|64.71%|
+|중점 제거 후 두 기억 결합|62.84%|65.66%|
+|외부 평균 차감|63.09%|65.99%|
+
+중점 제거 후 두 기억을 결합한 변화는 Qwen에서 시드별 +1.90%p와 −0.47%p, Gemma에서 +0.14%p와 +0.57%p였다. Qwen 두 번째 시드의 한국어 정답 수는 24건 중 13건에서 11건으로 줄었다. Gemma 첫 시드는 개선 폭이 0.5%p에 미달했다. 두 문장을 모두 맞힌 수는 Qwen에서 1·2쌍에서 6·3쌍으로, Gemma에서 10·8쌍에서 11·10쌍으로 늘었다. **두 모델과 두 시드에 공통인 개선으로 채택하지 않았다.**
+
+[계산 코드](../research/evaluations/rtm_repair_midpoint_score.py) · [실험 정보](../research/results/rtm-autoresearch-6345-prefix-repair-midpoint-score.json) · [원본 배열](../research/results/rtm-autoresearch-6345-prefix-repair-midpoint-score.npz)
+
+### R6346 동시에 바뀌는 확률이 첫 검사 성과에서 사라지는 이유를 검산했다
+
+더 자주 바뀌는 쪽을 먼저 선택할 확률을 $s$, 높은 변화율과 낮은 변화율을 각각 $h,l$이라 하자. 한 동작은 검사로 항상 복구되고 나머지는 이전 설정을 유지한다. 둘을 모두 맞힐 확률은 $s(1-l)+(1-s)(1-h)$다. 두 동작의 동시 변화율은 이 식에서 사라진다. 추가 검사 대상이 첫 응답에 따라 달라지면 그 조건부 확률에는 동시 변화율이 필요하다.
+
+위 식과 출력 전수 채점의 차이는 최대 $3.34 × 10^{-16}$ 이하였다. 기존 외부 선형과 tanh의 점수를 독립 계산한 오차는 최대 0.00000136 이하였다. [중점 이동, 두 극단의 검사 선택 및 판정 기준 시험](../tests/test_repair_midpoint.py)을 함께 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_midpoint_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6346-prefix-repair-midpoint-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6346-prefix-repair-midpoint-verify.npz)

@@ -5768,6 +5768,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6341-과거-기록과-방금-받은-응답을-각각-바꿔-보았다)에서 과거와 현재의 입력 오류 및 단계별 차이를 확인한다.
 
+## R6342 Qwen에서 두 예시의 공통 편향을 뺀 뒤 기억을 썼다
+
+[검증 기록](experience-trust-followup.md#r6342-qwen에서-두-예시의-공통-편향을-뺀-뒤-기억을-썼다)에서 공통 편향 제거와 일반 문항 변화를 확인한다.
+
+## R6343 Gemma에서 두 예시의 공통 편향을 뺀 뒤 기억을 썼다
+
+[검증 기록](experience-trust-followup.md#r6343-gemma에서-두-예시의-공통-편향을-뺀-뒤-기억을-썼다)에서 공통 편향 제거와 일반 문항 변화를 확인한다.
+
+## R6344 중점을 뺀 다섯 가지 방법과 이전 열 가지 방법을 묶었다
+
+[검증 기록](experience-trust-followup.md#r6344-중점을-뺀-다섯-가지-방법과-이전-열-가지-방법을-묶었다)에서 첫 검사만을 위한 비교 구성을 확인한다.
+
+## R6345 첫 선택 평균은 올랐지만 네 실행 중 두 번만 후속 기준을 넘었다
+
+[검증 기록](experience-trust-followup.md#r6345-첫-선택-평균은-올랐지만-네-실행-중-두-번만-후속-기준을-넘었다)에서 모든 이력을 합산한 첫 선택과 실패한 기준을 확인한다.
+
+## R6346 동시에 바뀌는 확률이 첫 검사 성과에서 사라지는 이유를 검산했다
+
+[검증 기록](experience-trust-followup.md#r6346-동시에-바뀌는-확률이-첫-검사-성과에서-사라지는-이유를-검산했다)에서 동시 변화율과 첫 검사 확률의 관계를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7866,6 +7886,11 @@ python research/evaluations/rtm_repair_follow_probe.py
 python research/evaluations/rtm_repair_follow_score.py
 python research/evaluations/rtm_repair_follow_verify.py
 python research/evaluations/rtm_repair_follow_damage.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_midpoint_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_midpoint_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_midpoint_policy.py
+python research/evaluations/rtm_repair_midpoint_score.py
+python research/evaluations/rtm_repair_midpoint_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
