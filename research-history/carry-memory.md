@@ -3748,6 +3748,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5836 입력](experience-trust-followup.md#r5836-독립-무정보-표본-16384묶음의-입력-고정)에서 이력 16,384묶음의 중복 여부를 확인했다.
 
+## 무정보 문구의 과신 손해가 별도 자료에서도 작았는가
+
+[R5837 독립 재검산](experience-trust-followup.md#r5837-독립-무정보-이력에서-표본-오차를-고려한-손실-기준을-통과했다)에서 두 모델과 내부 쓰기 없는 대조가 모두 표준오차를 더한 기준을 통과했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5317,6 +5321,8 @@ python research/evaluations/rtm_failure_log_adjusted_probes.py
 python research/evaluations/rtm_failure_log_adjusted_score.py
 python -m unittest discover -s tests -p 'test_failure_log_adjusted*.py'
 python research/evaluations/rtm_failure_log_independent.py
+python research/evaluations/rtm_failure_log_null_score.py
+python -m unittest discover -s tests -p 'test_failure_log*.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

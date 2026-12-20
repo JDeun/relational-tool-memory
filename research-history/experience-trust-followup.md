@@ -34973,3 +34973,20 @@ R5835에서 평균 비용을 적용한 내부 상호작용, 내부 쓰기 제거
 [등록](https://github.com/JDeun/relational-tool-memory/commit/3cc7c606058aedddad1be2eaa687a11b7b490fc3) 후 네 전이 도구마다 독립적으로 생성한 일치 기록과 문구를 4,096묶음씩 배정했다. 16,384개 이력 묶음은 모두 다르며 R5826, R5829, R5832, R5835와 같은 묶음은 없었다. 무정보 문구 자체는 반복될 수 있다. 원인 분포는 채점 단계에서만 복원한다.
 
 [생성기](../research/evaluations/rtm_failure_log_independent.py), [생성 조건](../research/results/rtm-autoresearch-5836-failure-log-independent.json), [입력 자료](../research/results/rtm-autoresearch-5836-failure-log-independent.npz)를 고정했다.
+
+### R5837 독립 무정보 이력에서 표본 오차를 고려한 손실 기준을 통과했다
+
+[판정 등록](https://github.com/JDeun/relational-tool-memory/commit/3cc7c606058aedddad1be2eaa687a11b7b490fc3)과 [독립 입력 고정](https://github.com/JDeun/relational-tool-memory/commit/2bfb93562cb87308dcd7b0e1fa507f83900af86d) 뒤 16,384개 새 묶음에서 모형과 가격을 바꾸지 않고 검산했다. 이 시험에서 문구는 과거 상태에 대한 정보가 전혀 없고 순서를 확인하면 절반씩 두 답이 나온다. 구매한 묶음에만 검사비를 더하고 가능한 두 답을 실제 확률로 평균했다. 새 실시간 도구 호출 없이 조건부 비용을 적분했다.
+
+|방식|기록 무시 대비 추가 손실|짝 차이 표준오차|평균 + 표준오차 세 배|
+|---|---:|---:|---:|
+|Qwen 단일 추정|0.004926|0.000075|0.005150|
+|Qwen 평균 비용 조절|0.000802|0.000032|0.000897|
+|Gemma 단일 추정|0.004952|0.000075|0.005177|
+|Gemma 평균 비용 조절|0.000801|0.000031|0.000895|
+|같은 정책에서 내부 쓰기 제거|0.000803|0.000031|0.000897|
+|평균 비용을 조절한 직접 적분|0.000865|0.000033|0.000965|
+
+단일 신뢰도 대비 추가 손실은 Qwen 83.71%, Gemma 83.83% 줄었다. 두 상단 값이 모두 등록한 0.001 아래였다. 개발 자료에서 가중치를 고른 기준 0.0008은 이 시험의 합격선과 구분한다. 이 범위는 등록한 통계량이며 모든 분포에서 손실을 제한하는 보증은 아니다. 내부 쓰기 없는 방식도 같은 손실 조건을 만족했다. 주 후보의 내부 쓰기 이득은 Qwen 0.00000037, Gemma 0.00000214로 구조 우위 기준 0.0001보다 작았다.
+
+[수식과 독립 적분](../research/evaluations/rtm_failure_log_null_score.py), [관측 확률과 판정 검사](../tests/test_failure_log_null_score.py), [요약](../research/results/rtm-autoresearch-5837-failure-log-null-score.json), [개별 손실](../research/results/rtm-autoresearch-5837-failure-log-null-score.npz), [전체 해석과 재현](../docs/experience-trust.md)을 기록했다.
