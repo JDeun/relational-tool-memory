@@ -3160,6 +3160,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [동결된 마지막 블록의 두 가지 기억 결합](experience-trust-followup.md#r56745676-두-백본에서-관계를-사용했지만-같은-관계를-보고한-출처를-늘리자-성능이-떨어졌다)에서 두 백본 모두 기본 사례의 관계를 사용했지만 출처를 추가하자 정확도가 100%에서 77.08%로 하락했다. 개별 경험만 쓴 대조와 비용의 순위도 바뀌었다.
 
+## 출처가 늘 때 기억의 내용과 지지 수를 분리하면 어떨까
+
+[반복된 보고의 가중치와 관계 쌍을 보정한 시험](experience-trust-followup.md#r56775680-같은-관계를-반복해도-판독이-유지됐지만-의견이-갈릴-때는-투표가-나았다)에서 같은 보고에는 두 백본의 원래 예측이 복원됐다. 상충하는 보고에서는 단순 투표가 더 정확했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4497,6 +4501,10 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_structur
 python research/evaluations/rtm_carry_online_budget_confirmation_source_fusion.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5665-confirmation-source-binding.npz research/results
 python research/evaluations/rtm_carry_online_budget_confirmation_source_fusion.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5665-confirmation-source-binding.npz research/results
 python research/evaluations/rtm_carry_online_budget_confirmation_source_fusion_score.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_profile.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_profile_live.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5677-confirmation-source-profile.npz research/results/rtm-autoresearch-5674-confirmation-source-fusion-qwen.npz research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_profile_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5677-confirmation-source-profile.npz research/results/rtm-autoresearch-5675-confirmation-source-fusion-gemma.npz research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_profile_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
