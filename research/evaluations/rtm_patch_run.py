@@ -81,13 +81,23 @@ def evaluate(net, tok, name, x):
     }
 
 
-def run(name, model, path, out):
+def run(
+    name,
+    model,
+    path,
+    out,
+    *,
+    start=6006,
+    label="patch",
+    source=SOURCE,
+    registration=REG,
+):
     torch.set_num_threads(4)
-    n = {"qwen": 6006, "gemma": 6007}[name]
-    x = io.load(path, SOURCE)
+    n = {"qwen": start, "gemma": start + 1}[name]
+    x = io.load(path, source)
     m = json.loads(path.read_text())
     out.mkdir(exist_ok=True, parents=True)
-    dest = out / f"rtm-autoresearch-{n}-prefix-patch-{name}.json"
+    dest = out / f"rtm-autoresearch-{n}-prefix-{label}-{name}.json"
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
     net, tok, rev, mapped = read.reader(name, model, out)
@@ -95,7 +105,7 @@ def run(name, model, path, out):
         net.training
         or any(p.requires_grad for p in net.parameters())
         or rev != m["revisions"][m["models"].index(name)]
-        or m["registration"] != REG
+        or m["registration"] != registration
     ):
         raise ValueError("Invalid model or feed")
     versions = [p._version for p in net.parameters()]
@@ -114,8 +124,8 @@ def run(name, model, path, out):
         {
             **meta,
             "seconds": seconds,
-            "source": SOURCE,
-            "registration": REG,
+            "source": source,
+            "registration": registration,
             "run": n,
             "revision": rev,
             "name": name,
