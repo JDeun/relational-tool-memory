@@ -180,12 +180,14 @@ class Study(g.Study):
                 coeff = torch.from_numpy(
                     self.beta.mean(0) if self.new else self.beta[i]
                 )
-                pred, rates = predictions(choices, coeff, at, pt, mt)
+                pred, rates = self.forecast(choices, coeff, at, pt, mt)
                 self.measure(i, t, pred, p, y, u, v, w, sel)
                 self.record(i, t, d, active, pred, rates, y, w, sel)
                 detail = np.concatenate([np.ones_like(rates[..., :1]), rates], axis=-1)
                 self.rates[i, t] += sel @ np.einsum("urn,rnd->und", w, detail)
         print("fit" if train else "eval", i, t, flush=True)
+
+    forecast = staticmethod(predictions)
 
     def endpoint(self, t, h, b, k, u, v):
         return score.span.blend(

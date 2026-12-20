@@ -2848,6 +2848,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기간과 시작 시점의 혼합 비교](experience-trust-followup.md#r55555556-유효-기간-선택을-바꾸는-검산-절차)는 짧은 기간 대조를 먼저 계산한 다음 네 가지 가설을 쓰는 주 실험을 채점한다.
 
+## 신뢰 가중치와 출력 확률의 관계
+
+[학습한 이동량의 확률 구간 투영](experience-trust-followup.md#r5557-회귀-출력과의-거리를-줄인-결과)에서 학습 목표와 실제 예측 사이의 차이를 측정한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4070,6 +4074,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_attribution.py 
 python research/evaluations/rtm_carry_online_budget_confirmation_reversal.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_horizon.py "$RTM_PATHS" 5556
 python research/evaluations/rtm_carry_online_budget_confirmation_horizon.py "$RTM_PATHS" 5555
+python research/evaluations/rtm_carry_online_budget_confirmation_probability_projection.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
