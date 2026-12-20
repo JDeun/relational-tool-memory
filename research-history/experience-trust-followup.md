@@ -37157,3 +37157,21 @@ R6008의 쓰기 제거·검사 전 추정·공지 무시와 새 판정표의 세
 추정 함수는 과거 역할 판단과 당시 검사, 실제 역할을 확인한 값만 읽는다. 두 판단이 일치하는지에 따라 확인된 검사 적중률을 평활하고 독립된 주변 적중률을 사용한 오즈 대조도 계산했다. [별도의 순회 검산](../research/evaluations/rtm_blind_audit.py)과의 최대 차이는 1.12×10⁻¹⁶ 미만이다. 추정치와 동결 가중치로 각 이력에서 가능한 부호 조합의 입력을 만들었다.
 
 [계산 코드](../research/evaluations/rtm_blind_feed.py) · [실험 정보](../research/results/rtm-autoresearch-6023-prefix-blind-feed.json) · [원본 배열](../research/results/rtm-autoresearch-6023-prefix-blind-feed.npz)
+
+### R6024 Qwen에 검증 이력에서 추정한 역할 신뢰도를 기록했다
+
+[입력 및 방향 고정](https://github.com/JDeun/relational-tool-memory/commit/b554df84d381dc3f6f7448a842d0ba21ee7c12f5) 후 로컬 CPU에서 모델 적재와 일반 문항을 빼고 25.86초 동안 읽었다. 결합·단일 축·쓰기 제거를 두 부호에서 세 단계로 확인해 마지막 층 9,216행을 계산했다. 상대 수정 크기는 13.86% 이내였다. 참조 결과를 바꾸면 결합 상태 384개 중 368개가 바뀌었다. 신뢰 추정치가 같은 입력에서는 상태가 같았다. 원래 참조 결과로 돌리면 상태와 점수가 동일했다. 검사 결과별 전체 모델 8개 표시의 오차는 0.000033 미만이었고 일반 문항 6개와 가중치 버전은 같았다.
+
+[계산 코드](../research/evaluations/rtm_blind_run.py) · [실험 정보](../research/results/rtm-autoresearch-6024-prefix-blindread-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6024-prefix-blindread-qwen.npz)
+
+### R6025 Gemma에 검증 이력에서 추정한 역할 신뢰도를 기록했다
+
+[입력 및 방향 고정](https://github.com/JDeun/relational-tool-memory/commit/b554df84d381dc3f6f7448a842d0ba21ee7c12f5) 후 GB10 CPU에서 모델 적재와 일반 문항을 빼고 24.82초 동안 읽었다. 결합·단일 축·쓰기 제거를 두 부호에서 세 단계로 확인해 마지막 층 9,216행을 계산했다. 상대 수정 크기는 14.24% 이내였다. 참조 결과를 바꾸면 결합 상태 384개 중 376개가 바뀌었다. 신뢰 추정치가 같은 입력에서는 상태가 같았다. 원래 참조 결과로 돌리면 상태와 점수가 동일했다. 검사 결과별 전체 모델 8개 표시의 오차는 0.000011 미만이었고 일반 문항 6개와 가중치 버전은 같았다.
+
+[계산 코드](../research/evaluations/rtm_blind_run.py) · [실험 정보](../research/results/rtm-autoresearch-6025-prefix-blindread-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6025-prefix-blindread-gemma.npz)
+
+### R6026 숨긴 네 환경과 과거 이력별로 가능한 수리 선택을 고정했다
+
+두 모델에서 10개 방식의 122,880개 결정표를 고정했다. 추정 오즈와 적중률은 독립 구현과 대조하고 결과를 정정한 뒤 모든 판독의 원래 행동이 복구됨을 확인했다. 채점 전 합성시험에서 불리언 배열 축약으로 네 도구의 같은 결과가 한 건으로 합쳐지는 오류를 발견해 실수 배열에서 합산하도록 수정했다. 모든 결과가 같을 때와 관측에 따라 달라질 때 모두 합성시험을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_blind_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6026-prefix-blind-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6026-prefix-blind-plan.npz)

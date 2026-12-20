@@ -4496,6 +4496,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [적중률 추정](experience-trust-followup.md#r6023-과거와-검사의-일치-및-충돌-빈도에서-역할-추정치를-고정했다)에서 미래 상황을 보지 않고 가능한 조합의 출력을 만드는 방법을 확인한다.
 
+## R6024 Qwen에 검증 이력에서 추정한 역할 신뢰도를 기록했다
+
+[내부 쓰기](experience-trust-followup.md#r6024-qwen에-검증-이력에서-추정한-역할-신뢰도를-기록했다)에서 추정치와 검사 결과가 상태를 바꾼 입력 수를 확인한다.
+
+## R6025 Gemma에 검증 이력에서 추정한 역할 신뢰도를 기록했다
+
+[내부 쓰기](experience-trust-followup.md#r6025-gemma에-검증-이력에서-추정한-역할-신뢰도를-기록했다)에서 추정치와 검사 결과가 상태를 바꾼 입력 수를 확인한다.
+
+## R6026 숨긴 네 환경과 과거 이력별로 가능한 수리 선택을 고정했다
+
+[행동 고정](experience-trust-followup.md#r6026-숨긴-네-환경과-과거-이력별로-가능한-수리-선택을-고정했다)에서 판독 방식과 채점 전 검사를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6273,6 +6285,9 @@ python research/evaluations/rtm_blind_text.py
 # python research/evaluations/rtm_blind_read.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6019-prefix-blind-text.json "$NEW_OUTPUT"
 python research/evaluations/rtm_blind_observe.py
 python research/evaluations/rtm_blind_feed.py
+# python research/evaluations/rtm_blind_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6023-prefix-blind-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_blind_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6023-prefix-blind-feed.json "$NEW_OUTPUT"
+python research/evaluations/rtm_blind_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
