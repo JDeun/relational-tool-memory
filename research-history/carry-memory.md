@@ -3928,6 +3928,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [한 도구의 네 요청](experience-trust-followup.md#r5880-요청들이-같은-변경을-겪을-가능성에-따라-검사-결과를-공유할-가치가-달라졌다)에서 모의 배포 방식별 재사용의 득실을 확인한다.
 
+## R5882 Gemma에서 뒤의 토큰에 영향을 미치는 마지막 키 투영 위치
+
+[공유 층의 정보 전달 경로](experience-trust-followup.md#r5882-gemma에서-설명의-변경을-답변으로-전달할-수-있는-위치를-확인했다)에서 같은 최종 로짓이 나온 이유를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5557,6 +5561,7 @@ python research/evaluations/rtm_prefix_score.py
 python research/evaluations/rtm_prefix_signal.py
 python research/evaluations/rtm_prefix_blend_score.py
 python research/evaluations/rtm_prefix_scope_score.py
+# R5882 runs the topology check before R5883 inference.
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
