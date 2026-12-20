@@ -3888,6 +3888,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [여섯 쌍의 이력](experience-trust-followup.md#r5878-다른-요청에-확인-결과를-얼마나-적용할-수-있는지-이력에서-추정했다)에서 관측 범위와 적용 강도의 관계를 검산한다.
 
+## R5872 Gemma 4 E2B의 질문 처리 중 두 기억을 조회했다
+
+[Gemma 4 E2B의 중간층 시험](experience-trust-followup.md#r5872-gemma-4-e2b에서-질문-설명을-읽는-동안-두-기억을-조회했다)에서 키 비용과 주소 교환의 복구 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5507,6 +5511,7 @@ python research/evaluations/rtm_prefix_transfer_data.py
 python research/evaluations/rtm_prefix_run.py qwen "$QWEN" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
 python research/evaluations/rtm_prefix_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
 python research/evaluations/rtm_prefix_scope.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_prefix_intervene.py gemma "$GEMMA" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

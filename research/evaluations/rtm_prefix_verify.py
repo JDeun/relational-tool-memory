@@ -1,10 +1,11 @@
-"""Replay R5865–5880 on CPU using archived frozen-backbone reads and fresh tool calls."""
+"""Replay R5865–5881 on CPU using archived frozen-backbone reads and fresh tool calls."""
 
 import json
 
 import numpy as np
 import rtm_identifier_verify as replay
 import rtm_prefix_blend_score as extra
+import rtm_prefix_bounds as bounds
 import rtm_prefix_data as pilot
 import rtm_prefix_locks as locks
 import rtm_prefix_scope_score as scope_test
@@ -100,6 +101,7 @@ def main():
         (extra.blend, extra.LOCK),
         (scope_test.scope, scope_test.frozen.GRID),
         (scope_test.frozen, scope_test.LOCK),
+        (bounds, locks.PINS.get(5881)),
         (score, signal.LOCK),
         (signal, SIGNAL),
         (extra, FINAL),
@@ -120,13 +122,26 @@ def main():
         ):
             if k in meta:
                 assert json.loads(json.dumps(meta[k])) == old[k]
+        if module is score:
+            cap = io.load(bounds.DEST, locks.PINS[5881])
+            actual = current["delta"][:, :, 1:3]
+            assert (actual >= cap["lower"] - 1e-12).all() and (
+                actual <= cap["upper"] + 1e-12
+            ).all()
+            labels = current["truth"][0, 0].astype(int)
+            exact = np.take_along_axis(
+                cap["gain"], labels[None, None, None, :, None], axis=-1
+            )
+            np.testing.assert_allclose(
+                actual, exact.mean(axis=(-2, -1)), atol=1e-12, rtol=0
+            )
         if module is scope_test:
             ref = io.load(score.DEST, signal.LOCK)
             for k in ("truth", "targets"):
                 np.testing.assert_array_equal(ref[k], current[k])
         if "mean" in meta:
             np.testing.assert_allclose(meta["mean"], old["mean"], rtol=0, atol=1e-10)
-    print("Verified 15 archives and replayed the decisions. No model inference.")
+    print("Verified 16 archives and replayed the decisions. No model inference.")
 
 
 if __name__ == "__main__":
