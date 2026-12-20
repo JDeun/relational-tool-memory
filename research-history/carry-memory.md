@@ -4360,6 +4360,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검산](experience-trust-followup.md#r5989-방향-일치와-보정-확률-및-수리-선택을-검산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
 
+## R5990 두 기억의 일치 여부로 과거 방향 판단을 얼마나 신뢰할지 정했다
+
+[보정표](experience-trust-followup.md#r5990-두-기억의-일치-여부로-과거-방향-판단을-얼마나-신뢰할지-정했다)에서 여덟 상황만으로 정한 구간별 적중률을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6102,6 +6106,7 @@ python research/evaluations/rtm_clause_reference_verify.py
 python research/evaluations/rtm_clause_isolate.py
 python research/evaluations/rtm_clause_isolate_score.py
 python research/evaluations/rtm_clause_isolate_verify.py
+python research/evaluations/rtm_clause_agreement.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
