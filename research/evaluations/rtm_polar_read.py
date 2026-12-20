@@ -11,12 +11,23 @@ REG = "103a148b372911cd34886f913f39136e6c90431f"
 SOURCE = "fba32119b0d9a71f91c1fcb42de94a25566e67e2b4ca076ed16968982f7ea7a2"
 
 
-def run(name, model, data, out):
-    x = read.io.load(data, SOURCE)
-    n = {"qwen": 6000, "gemma": 6001}[name]
+def run(
+    name,
+    model,
+    data,
+    out,
+    *,
+    source=SOURCE,
+    registration=REG,
+    start=6000,
+    label="polar",
+    count=192,
+):
+    x = read.io.load(data, source)
+    n = {"qwen": start, "gemma": start + 1}[name]
     out.mkdir(exist_ok=True, parents=True)
-    dest = out / f"rtm-autoresearch-{n}-prefix-polar-{name}.json"
-    if set(x) != {"records"} or x["records"].shape != (192,):
+    dest = out / f"rtm-autoresearch-{n}-prefix-{label}-{name}.json"
+    if set(x) != {"records"} or x["records"].shape != (count,):
         raise ValueError("Only isolated records expected")
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
@@ -40,8 +51,8 @@ def run(name, model, data, out):
         {
             "records": meta,
             "run": n,
-            "source": SOURCE,
-            "registration": REG,
+            "source": source,
+            "registration": registration,
             "name": name,
             "revision": revision,
             "mapped": mapped,
