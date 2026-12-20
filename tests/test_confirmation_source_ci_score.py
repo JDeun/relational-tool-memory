@@ -5,6 +5,11 @@ import rtm_carry_online_budget_confirmation_source_ci_score as m
 
 
 class TestCIReplay(unittest.TestCase):
+    def test_archived_predictors(self):
+        m.source.prev.verify(m.fit.DEST, m.FITTED)
+        for i, name in enumerate(m.BONES):
+            m.source.prev.verify(m.path(5729 + i, "live-" + name), m.TRAINED[i])
+
     def test_holdout_selection(self):
         pts = np.zeros((2, 3, len(m.ARMS), 6))
         pts[:, :, m.ARMS.index("linear"), 0] = -0.1

@@ -15,7 +15,7 @@ source, check = train.source, train.check
 REG = fit.REG
 FITTED = "7823b068d9cd870819593fa7e8c31b10a309aac6688c47b7624d44717d6858cd"
 TRAINED = (
-    "qwen 570302 coefficients 0.056151751428842545 0.9483044525367051",
+    "82b7839390eb4bb29c7ce7a4ecd20ceb303f21c322516daa4c5c55908194414b",
     "f7ed699e1177187725c3d0c8f2dc415bd3ab85ffe12ca54f3ef645dd1e2df41b",
 )
 BONES = ("qwen", "gemma")
@@ -42,6 +42,7 @@ KEYS = (
 WINDOW = {5731: "validation", 5732: "test"}
 MARGIN = 0.001
 ROOT = check.ROOT
+VALIDATION = None  # Set to the archived R5731 digest before opening R5732.
 
 
 def path(n, label):
@@ -61,12 +62,27 @@ def pack(x):
     return buf.getvalue()
 
 
+def locked_validation():
+    p = path(5731, "validation")
+    if not VALIDATION or check.sha(p) != VALIDATION:
+        raise ValueError("Unpinned validation")
+    meta = verify_pair(p)
+    with np.load(p.with_suffix(".npz")) as v:
+        if (
+            meta["selected"] != v["selected"].item()
+            or meta["selected"] != select(v["means"])
+        ):
+            raise ValueError("Validation selection mismatch")
+        np.testing.assert_array_equal(v["means"], meta["means"])
+    return meta
+
+
 def cohort(n):
     source.prev.verify(train.DEST, fit.LOCK)
     source.prev.verify(fit.DEST, FITTED)
     originally = train.read("train", train.RUNS, train.DIGEST)
     if n == 5732:
-        validation = verify_pair(path(5731, "validation"))
+        validation = locked_validation()
         originally += train.read(
             "validation", path(5731, "validation_runs"), validation["metadata"]
         )
@@ -235,7 +251,7 @@ def report(n):
     probs = np.stack([np.concatenate((p, direct), 2) for p in predictions], 1)
     choice = None
     if n == 5732:
-        choice = verify_pair(path(5731, "validation"))["selected"]
+        choice = locked_validation()["selected"]
     selected, results = metrics(probs, v["y"], v["start"], v["pr"], choice)
     doc = {
         "run": n,
