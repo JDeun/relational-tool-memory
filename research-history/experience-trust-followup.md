@@ -34759,3 +34759,17 @@ R5820 방식으로 각 추정 신뢰도와 현재 여덟 문구에서 두 순서
 [백본 실행 기록](../research/results/rtm-autoresearch-5823-failure-log-gemma.json), [원본 내부 값](../research/results/rtm-autoresearch-5823-failure-log-gemma.npz)을 남겼다.
 
 이어서 [질문 순서 복원](../research/evaluations/rtm_failure_log_packed.py)으로 두 모델의 입력과 개발 자료만 한 묶음으로 만들었다. [어댑터 입력 설명](../research/results/rtm-autoresearch-5824-failure-log-packed.json), [학습용 자료](../research/results/rtm-autoresearch-5824-failure-log-packed.npz), [전이 자료 생성](../research/evaluations/rtm_failure_log_blind.py), [미공개 변수 없는 관측 입력 설명](../research/results/rtm-autoresearch-5824-failure-log-blind.json), [관측 8,192묶음](../research/results/rtm-autoresearch-5824-failure-log-blind.npz)을 고정했다. [동결 층 실행](../research/evaluations/rtm_failure_log_inject.py), [기억 계산과 판독](../research/evaluations/rtm_failure_log_kernel.py), [선택 정책](../research/evaluations/rtm_failure_log_transfer.py), [가중 학습 검산](../tests/test_failure_log_kernel.py), [원인 조합 전수 검산](../tests/test_failure_log_transfer.py)도 평가 전에 고정했다.
+
+### R5824 Qwen3.5 0.8B의 동결 층에서 40개 경험 상태를 판독했다
+
+[고정한 구현](https://github.com/JDeun/relational-tool-memory/commit/9a26021e46c3bab73e4f75a0c99eda847450b650)으로 각 도구의 여덟 일치 비트를 초반 네 건과 다음 세 건의 일치 횟수, 마지막 한 건의 값으로 나눴다. 같은 상태는 압축하고 학습 시 표본 수로 가중했다. 각 도구와 상태에서 두 기억을 동시에 쓰거나 각각 쓰거나 모두 끄는 네 번의 MLP 실행이 필요했다. 같은 네 번을 좌표 순열 대조에도 사용했다. 원소별 곱 대조는 MLP 없이 같은 쓰기 벡터를 사용하고 기본 커널은 세 값만으로 계산한다. 추가 예산을 허용했어도 실제 계산량은 다르다.
+
+실제 체크포인트의 마지막 MLP에서 일괄 계산과 37행마다 추출한 단일 계산의 최대 오차는 1.34×10⁻¹⁴ 이하였다. 최신 기록을 뒤집자 주 후보의 추정 신뢰도가 최대 0.213318만큼 바뀌었고 기록을 바로잡으면 모든 신뢰도와 공동 검사 선택이 정확히 돌아왔다. [13가지 추정법 설명](../research/results/rtm-autoresearch-5824-failure-log-inject-qwen.json)과 [내부 출력 및 판독표](../research/results/rtm-autoresearch-5824-failure-log-inject-qwen.npz)를 저장했다.
+
+### R5825 Gemma 4 E2B의 동결 층에서 40개 경험 상태를 판독했다
+
+[고정한 구현](https://github.com/JDeun/relational-tool-memory/commit/9a26021e46c3bab73e4f75a0c99eda847450b650)으로 각 도구의 여덟 일치 비트를 초반 네 건과 다음 세 건의 일치 횟수, 마지막 한 건의 값으로 나눴다. 같은 상태는 압축하고 학습 시 표본 수로 가중했다. 각 도구와 상태에서 두 기억을 동시에 쓰거나 각각 쓰거나 모두 끄는 네 번의 MLP 실행이 필요했다. 같은 네 번을 좌표 순열 대조에도 사용했다. 원소별 곱 대조는 MLP 없이 같은 쓰기 벡터를 사용하고 기본 커널은 세 값만으로 계산한다. 추가 예산을 허용했어도 실제 계산량은 다르다.
+
+실제 체크포인트의 마지막 MLP에서 일괄 계산과 37행마다 추출한 단일 계산의 최대 오차는 2.76×10⁻¹⁴ 이하였다. 최신 기록을 뒤집자 주 후보의 추정 신뢰도가 최대 0.220517만큼 바뀌었고 기록을 바로잡으면 모든 신뢰도와 공동 검사 선택이 정확히 돌아왔다. [13가지 추정법 설명](../research/results/rtm-autoresearch-5825-failure-log-inject-gemma.json)과 [내부 출력 및 판독표](../research/results/rtm-autoresearch-5825-failure-log-inject-gemma.npz)를 저장했다.
+
+[공동 검사 선택](../research/evaluations/rtm_failure_log_plan.py)은 도구 번호와 과거 일치 기록, 상태 이력, 현재 오류 문구를 원래 대응표로 인덱싱한 값만 사용했다. 두 백본의 내적과 학습 결과를 다시 검산하고 기본 커널 이하 여섯 대조의 결과가 일치하는지 확인했다. 검사 결과를 열기 전에 [결정 설명](../research/results/rtm-autoresearch-5825-failure-log-plan.json)과 [묶음별 선택 및 정정 전후 추정치](../research/results/rtm-autoresearch-5825-failure-log-plan.npz)를 고정했다.
