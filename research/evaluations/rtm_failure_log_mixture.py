@@ -85,6 +85,7 @@ def combine(prior, z, rates, weights):
         "pay": check < skip,
         "posterior": post,
         "mixed": mixed,
+        "evidence": mass.sum(-1) / 2,
         "yes": yes,
         "no": no,
     }
