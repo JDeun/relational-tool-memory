@@ -4192,6 +4192,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답 할당 상한](experience-trust-followup.md#r5949-정답을-보기-전에-이번-출력으로-가능한-최대-이득을-계산했다)에서 한 도구의 네 정답을 모든 이력에서 일관되게 유지한 범위를 확인한다.
 
+## R5947 신뢰도가 유지될 때 도움이 된 확인이 반전 직후에는 손해가 됐다
+
+[새 도구의 확인 비용](experience-trust-followup.md#r5947-신뢰도가-유지될-때-도움이-된-확인이-반전-직후에는-손해가-됐다)에서 분리한 표본과 모의 이력에서의 손익을 확인한다.
+
+## R5948 구매 결정과 문항당 비용을 다른 계산 순서로 검산했다
+
+[검산](experience-trust-followup.md#r5948-구매-결정과-문항당-비용을-다른-계산-순서로-검산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
+## R5950 미리 계산한 여섯 할당 중 실제 응답의 비용을 다시 찾았다
+
+[검산](experience-trust-followup.md#r5950-미리-계산한-여섯-할당-중-실제-응답의-비용을-다시-찾았다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5892,6 +5904,9 @@ python research/evaluations/rtm_reliance_source.py gemma "$OUT/feed5944"
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_reliance_run.py gemma "$GEMMA" "$OUT/feed5944/gemma.json" "$OUT"
 python research/evaluations/rtm_reliance_plan.py
 python research/evaluations/rtm_reliance_bound.py
+python research/evaluations/rtm_reliance_score.py
+python research/evaluations/rtm_reliance_verify.py
+python research/evaluations/rtm_reliance_bound_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
