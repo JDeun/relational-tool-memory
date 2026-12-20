@@ -5172,6 +5172,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6192-내부-쓰기와-비용-하한을-다른-계산으로-검산했다)에서 재계산과 합성 시험을 확인한다.
 
+## R6193 환경이 바뀌는 시점을 숨기고 확인 여부를 먼저 정했다
+
+[검증 기록](experience-trust-followup.md#r6193-환경이-바뀌는-시점을-숨기고-확인-여부를-먼저-정했다)에서 관측 범위와 행동을 확인한다.
+
+## R6194 지불한 검사 응답만 다음 판단에 넘겼다
+
+[검증 기록](experience-trust-followup.md#r6194-지불한-검사-응답만-다음-판단에-넘겼다)에서 응답이 전달되는 조건을 확인한다.
+
+## R6195 반전 직후에 과거 판단을 지나치게 오래 믿었다
+
+[검증 기록](experience-trust-followup.md#r6195-반전-직후에-과거-판단을-지나치게-오래-믿었다)에서 전환 전후 실패율을 확인한다.
+
+## R6196 더 세밀한 확률을 유지하면 같은 판독도 개선됐다
+
+[검증 기록](experience-trust-followup.md#r6196-더-세밀한-확률을-유지하면-같은-판독도-개선됐다)에서 입력 확률의 해상도에 따른 차이를 확인한다.
+
+## R6197 초기 검사 열두 건만 유지하면 중간 변화에 대응하지 못했다
+
+[검증 기록](experience-trust-followup.md#r6197-초기-검사-열두-건만-유지하면-중간-변화에-대응하지-못했다)에서 고정과 갱신의 손익을 확인한다.
+
+## R6198 초기 고정보다 나았지만 매번 검사하는 방법을 넘지 못했다
+
+[검증 기록](experience-trust-followup.md#r6198-초기-고정보다-나았지만-매번-검사하는-방법을-넘지-못했다)에서 조건별 탈락 사유를 확인한다.
+
+## R6199 환경 전환 전의 판단이 미래에 영향받지 않는지 검산했다
+
+[검증 기록](experience-trust-followup.md#r6199-환경-전환-전의-판단이-미래에-영향받지-않는지-검산했다)에서 시점별 검산과 경계 시험을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7121,6 +7149,13 @@ python research/evaluations/rtm_repair_write_score.py
 python research/evaluations/rtm_repair_write_correction.py
 python research/evaluations/rtm_repair_write_detail.py
 python research/evaluations/rtm_repair_write_verify.py
+python research/evaluations/rtm_repair_switch_plan.py
+python research/evaluations/rtm_repair_switch_kernel.py
+python research/evaluations/rtm_repair_switch_online.py
+python research/evaluations/rtm_repair_switch_dense.py
+python research/evaluations/rtm_repair_switch_fixed.py
+python research/evaluations/rtm_repair_switch_detail.py
+python research/evaluations/rtm_repair_switch_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
