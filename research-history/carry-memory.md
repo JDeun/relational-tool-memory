@@ -4508,6 +4508,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [행동 고정](experience-trust-followup.md#r6026-숨긴-네-환경과-과거-이력별로-가능한-수리-선택을-고정했다)에서 판독 방식과 채점 전 검사를 확인한다.
 
+## R6027 신뢰도를 숨겨도 더 나은 신호를 가려냈지만 검증 비용을 회수하지 못했다
+
+[결과](experience-trust-followup.md#r6027-신뢰도를-숨겨도-더-나은-신호를-가려냈지만-검증-비용을-회수하지-못했다)에서 추정된 신뢰의 변화와 같은 검사 예산의 최종 손실을 구분한다.
+
+## R6028 네 환경의 검증 이력과 실제 복구 상태를 독립적으로 재구성했다
+
+[검산](experience-trust-followup.md#r6028-네-환경의-검증-이력과-실제-복구-상태를-독립적으로-재구성했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6288,6 +6296,8 @@ python research/evaluations/rtm_blind_feed.py
 # python research/evaluations/rtm_blind_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6023-prefix-blind-feed.json "$NEW_OUTPUT"
 # python research/evaluations/rtm_blind_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6023-prefix-blind-feed.json "$NEW_OUTPUT"
 python research/evaluations/rtm_blind_plan.py
+python research/evaluations/rtm_blind_score.py
+python research/evaluations/rtm_blind_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
