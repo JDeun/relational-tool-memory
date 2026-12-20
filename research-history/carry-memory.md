@@ -3412,6 +3412,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5754 조건별 감쇠](experience-trust-followup.md#r5754-과거-쓰기의-비중을-조건별로-고르면-조금-나아졌지만-두-결과를-섞는-쪽이-더-정확한-확률을-냈다)에서 과거 제외와 일괄 비율을 앞섰으나 두 출력을 섞은 방식이 더 작은 오차를 냈다.
 
+## 실제 두 작업에서 세 가지 비중 선택의 한계
+
+[R5755 사후 하한](experience-trust-followup.md#r5755-서비스-작업에서는-정답을-보고-세-비중-중-하나를-골라도-직접-집계를-이길-수-없었다)에서 서비스의 기존 판독에서는 어떤 선택기도 최근 직접 집계를 앞설 수 없었다. 연구 작업에는 수치상 여지가 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4827,6 +4831,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_f
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_value.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_attenuation.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_limit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
