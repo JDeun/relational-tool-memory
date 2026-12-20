@@ -3700,6 +3700,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5826의 검사 자료](experience-trust-followup.md#r5826-검사한-도구의-응답만-선택-정책에-공개했다)에서 공동 확인을 건너뛴 방법은 설정 순서를 읽지 못하게 했다.
 
+## 기록의 신뢰도를 알려주지 않으면 내부 계산이 유리한가
+
+[R5826의 새 도구 네 가지](experience-trust-followup.md#r5826-신뢰도-학습은-고정-75보다-나았지만-최근-네-건의-직접-계산에-뒤졌다)에서 두 모델의 손실이 고정 75%보다 약 3.10% 낮았으나 최근 네 건을 직접 계산한 결과보다 약 2.61% 높았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5250,6 +5254,8 @@ python research/evaluations/rtm_failure_log_inject.py qwen "$QWEN" research/resu
 python research/evaluations/rtm_failure_log_inject.py gemma "$GEMMA" research/results/rtm-autoresearch-5824-failure-log-packed.json "$NEW_GEMMA_OUT"
 python research/evaluations/rtm_failure_log_plan.py
 python research/evaluations/rtm_failure_log_probes.py
+python research/evaluations/rtm_failure_log_transfer_score.py
+python -m unittest discover -s tests -p 'test_failure_log_transfer*.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
