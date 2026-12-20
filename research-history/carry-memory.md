@@ -2968,6 +2968,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [판독 크기와 분기별 수치 상한](experience-trust-followup.md#r55965597-관측-단계와-확인-답으로-나누면-직접-계산과-내부-판독의-한계가-갈린다)에서 학습된 점수와 정답으로 가능한 최대값을 구분한다.
 
+## 확인한 답을 반영해 두 시점의 가설 비중을 학습하기
+
+[네 분기의 훈련과 전이](experience-trust-followup.md#r5598-확인-시점과-답에-맞춰-학습한-규칙은-두-자료에서-다른-결과를-냈다)에서 실제 학습 점수와 R5597 상한의 차이를 확인한다.
+
+## 고정한 직접 계산에 내부 판독을 더하기
+
+[추가 판독과 제거 시험](experience-trust-followup.md#r5599-직접-계산을-보존하고-내부-기억으로-보완해도-새-조건에서-이득이-사라졌다)에서 복원 검산과 도구 계열을 빼고 비교한 값을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4225,6 +4233,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_hypothesis_prec
 python research/evaluations/rtm_carry_online_budget_confirmation_training_phase.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_representation_bound.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_conditional_bound.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_branch_trust.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_additive_trust.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
