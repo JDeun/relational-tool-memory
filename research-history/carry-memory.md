@@ -3144,6 +3144,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5667의 조건별 비용과 오차](experience-trust-followup.md#r5667-관계-슬롯은-출처를-구별하지-않는-두-방식보다-정확했고-직접-계산과-같은-검사를-선택했다)에서 정답 공개 전 고정한 예측을 검산했다. 정상 재현은 저장한 정답을 사용한다. 새로 실행하려면 별도 복제본에서 기존 R5667 출력 두 파일을 다른 위치에 보존하고 --collect로 실행한다.
 
+## 오류율을 제공하지 않은 원인 분리
+
+[R5668–5669의 공동 발생 학습](experience-trust-followup.md#r56685669-과거에-왜-틀렸는지-알면-현재-검사-선택이-개선되지만-과거-확인-비용이-남는다)에서 과거 소속 검사로 알 수 있는 정보와 재확인 비용을 분석했다. 전체 시험 분포를 적분했으며 실제 사용자 트래픽은 사용하지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4472,6 +4476,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_binding.
 python research/evaluations/rtm_carry_online_budget_confirmation_source_binding_tool.py --smoke
 python research/evaluations/rtm_carry_online_budget_confirmation_source_binding_forecast.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_binding_outcome.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_cause_fit.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_cause_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
