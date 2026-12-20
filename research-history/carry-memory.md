@@ -3108,6 +3108,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [세 위험 비율의 48개 조건](experience-trust-followup.md#r5652-새-변화-조합의-고위험-비율을-바꾸면-단순-빈도-대조가-앞서는-경우가-있다)에서 강도 추정과 최근 구간, 단순 빈도의 조건별 차이를 비교한다.
 
+## 확인 횟수를 고정한 기본 위험 비율 추정
+
+[이력당 확인 횟수의 영향](experience-trust-followup.md#r5653-같은-예산에서-일부-이력을-반복-확인하자-기본-위험도-추정-오차가-줄었다)에서 확인 대상 수와 반복 횟수가 추정 오차에 미친 영향을 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4418,6 +4422,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_switch.p
 python research/evaluations/rtm_carry_online_budget_confirmation_source_offset.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_expanded.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_prevalence.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_groups.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
