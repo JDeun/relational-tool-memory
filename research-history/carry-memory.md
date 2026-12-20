@@ -3380,6 +3380,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5746 조기 종료](experience-trust-followup.md#r5746-목표의-변화-여부만-확인하니-검사-25를-줄이고-기존-경험을-더-많이-살렸다)에서 앞선 응답만으로 멈출 수 있는지 재생한다.
 
+## 같은 관측으로 구별할 수 없는 변화
+
+[R5747 대응 시험](experience-trust-followup.md#r5747-같은-관측이-반대-정답을-가리키는-경우를-둘씩-짝지었다)에서 목표에만 예외가 있는 경우와 없는 경우를 짝지었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4787,6 +4791,7 @@ python -m unittest discover -s tests -p 'test_confirmation_source_scope*.py'
 python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_run.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_stop.py
+python -m unittest discover -s tests -p 'test_confirmation_source_scope_twin*.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

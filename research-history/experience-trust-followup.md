@@ -33353,3 +33353,9 @@ T에 변화가 없다고 판단한 경우 이전 9개 기록을 그대로 쓰고
 #### 판정
 
 기존 관측만 사용한 쌍의 입력과 예측 일치, 목표의 반대 레이블, C 검사 방식의 평균 오차 하한과 정답률을 확인한다. 같은 한 번의 비용으로 T를 확인하면 독립 기억 모듈의 손실이 C 검사, T 검사 후 관계 제거, 무검사 보류보다 낮아질 것으로 예상한다. 주 판정은 비용 포함 손실 차이 0.001 이상, 정책 64개 단위 대응 재표집 5,000회(PCG64 574900)의 95% 하한 양수다. 두 번째 목표도 따로 보고한다. 예외 비트별 정답률과 두 검사로 예외 여부를 구별하는 비율, 직접 계산의 상한을 함께 보고한다. 이 과제에서 반전 비율은 한계 검증을 위해 정확히 절반으로 뒀다. 실제 환경의 예외 발생률은 추정하지 않는다.
+
+### R5747 같은 관측이 반대 정답을 가리키는 경우를 둘씩 짝지었다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/21a750210a4a3bd2c9ab1298922a2f3529c26bc1)에 따라 [호출기](../research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twins.py), [기억 판독](../research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twin_forecast.py), [대응 분석](../research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twin_metrics.py)을 분리했다. 각 쌍의 한쪽만 현재 목표 기능 T의 동작이 한 번 더 반전된다. C의 결과가 T에도 적용될지 알 수 없는 경우다. 예측 시에는 과거 9건과 경보, 해당 방식에 허용한 검사 응답만 쓴다. 입력을 고르는 규칙은 외부에서 정했고, 기존 관계 기억의 가중치는 동결했다. 두 구현 모두 이번 정책을 따르도록 설계한 통제 시험이다.
+
+실제 호출 전 합성 시험 11개를 통과했다. 예외 비트를 열기 전의 접근 제한, 허용하지 않은 검사 응답에 대한 불변성, 쌍별 검산, 정책별 대응 재표집을 포함한다.
