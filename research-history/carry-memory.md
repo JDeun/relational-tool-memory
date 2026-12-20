@@ -3864,6 +3864,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 개발 도구의 검산](experience-trust-followup.md#r5865-분할-읽기-검산에-쓸-두-도구를-고정했다)에서 동일 토큰의 전체 읽기와 이어 읽기를 대조한다.
 
+## R5866 Qwen3.5 0.8B 캐시 검산
+
+[Qwen3.5 0.8B에서 분리한 과거 기록](experience-trust-followup.md#r5866-qwen35-08b에서-표를-먼저-읽고-같은-상태로-분기했다)에서 복사 전후의 상태와 처리한 토큰 수를 확인한다.
+
+## R5867 Gemma 4 E2B 캐시 검산
+
+[Gemma 4 E2B에서 분리한 과거 기록](experience-trust-followup.md#r5867-gemma-4-e2b에서-표를-먼저-읽고-같은-상태로-분기했다)에서 복사 전후의 상태와 처리한 토큰 수를 확인한다.
+
+## R5868 독립 모듈 기록과 질문
+
+[열두 새 도구의 입력 구성](experience-trust-followup.md#r5868-별도의-열두-모듈로-질문-처리-중-기억-접근-시험을-고정했다)에서 공통 과거 관측과 두 기억 주소를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5477,6 +5489,9 @@ python research/evaluations/rtm_identifier_once.py
 python research/evaluations/rtm_identifier_once_score.py
 python research/evaluations/rtm_identifier_verify.py
 python research/evaluations/rtm_prefix_data.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_prefix_cache.py qwen "$QWEN" research/results/rtm-autoresearch-5865-prefix-text.json "$OUT"
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_prefix_cache.py gemma "$GEMMA" research/results/rtm-autoresearch-5865-prefix-text.json "$OUT"
+python research/evaluations/rtm_prefix_transfer_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
