@@ -3072,6 +3072,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [확인 없이 과거 기록을 재사용한 시험](experience-trust-followup.md#r5639-최근-일치도를-쓰면-두-모델이-보존과-개선-기준을-통과했으나-고유-이득은-없었다)에서 같은 표본을 쓴 선택 확인과 일치도 계산의 비용 포함 손실을 비교한다.
 
+## 같은 관측과 반대 위험 등급
+
+[순서가 사라지는 반례](experience-trust-followup.md#r5640-세-구간-합계가-같아도-마지막-위험-등급이-반대일-수-있다)에서 세 구간 합계와 한 번의 확인만 허용할 때 도달할 수 있는 오차 하한을 계산한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4369,6 +4373,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_attenuat
 python research/evaluations/rtm_carry_online_budget_confirmation_source_feedback.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_selection.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_consistency.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_twins.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
