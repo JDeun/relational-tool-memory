@@ -4140,6 +4140,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [경험의 전이](experience-trust-followup.md#r5934-어떤-설명을-확인해도-나머지-세-문항에-대한-두-보고별-예측을-고정했다)에서 여섯 할당 가설과 대조별 보정 결과를 확인한다.
 
+## R5935 확인할 설명 하나에 응답 하나를 얻었다
+
+[한 요청의 관측](experience-trust-followup.md#r5935-확인할-설명-하나에-응답-하나를-얻었다)에서 조건별로 공개하는 응답 수를 확인한다.
+
+## R5936 오보율을 반영하는 편이 유리했지만 내부에 더 쓰는 이득은 작거나 음수였다
+
+[다른 요청에 적용한 결과](experience-trust-followup.md#r5936-오보율을-반영하는-편이-유리했지만-내부에-더-쓰는-이득은-작거나-음수였다)에서 정확한 검사와 잘못된 검사를 반영한 비용을 확인한다.
+
+## R5937 24개 도구의 1920개 비용을 독립적으로 합산했다
+
+[검산](experience-trust-followup.md#r5937-24개-도구의-1920개-비용을-독립적으로-합산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5825,6 +5837,9 @@ python research/evaluations/rtm_concordance_verify.py
 python research/evaluations/rtm_mirror_score.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_exemplar_run.py qwen "$QWEN" "$OUT/feed5931/qwen.json" "$OUT"
 python research/evaluations/rtm_exemplar_plan.py
+python research/evaluations/rtm_exemplar_observe.py
+python research/evaluations/rtm_exemplar_score.py
+python research/evaluations/rtm_exemplar_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
