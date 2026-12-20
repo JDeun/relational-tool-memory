@@ -3304,6 +3304,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5724 시간순 기억 검증](experience-trust-followup.md#r5724-세-사건을-함께-읽자-결합-제거-대조를-이겼지만-순서-패턴-직접-집계가-더-나았다)에서 과거를 함께 읽는 효과와 일치 패턴을 직접 세는 대조의 결과를 비교한다.
 
+## 같은 의미를 가진 기록을 평균한 효과
+
+[R5725 대칭성 검산](experience-trust-followup.md#r5725-의미가-같은-기록의-예측을-평균하면-추정-오차는-줄지만-비용-개선-기준에는-미달했다)에서 관계의 표기만 바뀌었을 때 예측과 검사 행동의 변화를 계산한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4687,6 +4691,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_te
 # R5723. Replay from committed model artifacts.
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_timeforecast.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_timescore.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_symmetry.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
