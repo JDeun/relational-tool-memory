@@ -5484,6 +5484,54 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6270-동일한-직접-계산이-내부-방식의-모든-선택을-재현했다)에서 독립 검산과 성능 상한을 확인한다.
 
+## R6271 과거 검사 순서로 신뢰도를 학습할 자료를 만들었다
+
+[검증 기록](experience-trust-followup.md#r6271-과거-검사-순서로-신뢰도를-학습할-자료를-만들었다)에서 시간 순서 자료와 관측을 확인한다.
+
+## R6272 Qwen에서 새 문구와 과거 기록을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6272-qwen에서-새-문구와-과거-기록을-읽었다)에서 동결 공지 판독을 확인한다.
+
+## R6273 Gemma에서 새 문구와 과거 기록을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6273-gemma에서-새-문구와-과거-기록을-읽었다)에서 동결 공지 판독을 확인한다.
+
+## R6274 같은 두 번의 성공도 언제 있었는지에 따라 다르게 읽었다
+
+[검증 기록](experience-trust-followup.md#r6274-같은-두-번의-성공도-언제-있었는지에-따라-다르게-읽었다)에서 다음 관측 예측을 확인한다.
+
+## R6275 맥의 Qwen에 학습된 신뢰도와 이전 쓰기 방향을 적용했다
+
+[검증 기록](experience-trust-followup.md#r6275-맥의-qwen에-학습된-신뢰도와-이전-쓰기-방향을-적용했다)에서 동결된 내부 개입을 확인한다.
+
+## R6276 GB10의 Gemma에 학습된 신뢰도와 이전 쓰기 방향을 적용했다
+
+[검증 기록](experience-trust-followup.md#r6276-gb10의-gemma에-학습된-신뢰도와-이전-쓰기-방향을-적용했다)에서 동결된 내부 개입을 확인한다.
+
+## R6277 열세 가지 방법이 어느 동작을 검사할지 미리 고정했다
+
+[검증 기록](experience-trust-followup.md#r6277-열세-가지-방법이-어느-동작을-검사할지-미리-고정했다)에서 검사 선택을 고정한 순서를 확인한다.
+
+## R6278 검사 한 번으로 예측한 새 설정 두 개를 먼저 기록했다
+
+[검증 기록](experience-trust-followup.md#r6278-검사-한-번으로-예측한-새-설정-두-개를-먼저-기록했다)에서 공개한 예측과 검사 예산을 확인한다.
+
+## R6279 새 입력을 실행하고 세 변화 환경을 정확한 발생 확률로 채점했다
+
+[검증 기록](experience-trust-followup.md#r6279-새-입력을-실행하고-세-변화-환경을-정확한-발생-확률로-채점했다)에서 실측 출력과 환경별 채점을 확인한다.
+
+## R6280 순서를 학습한 신뢰도는 누적 횟수보다 좋았지만 두 모델의 통과 여부는 달랐다
+
+[검증 기록](experience-trust-followup.md#r6280-순서를-학습한-신뢰도는-누적-횟수보다-좋았지만-두-모델의-통과-여부는-달랐다)에서 세 환경의 손익과 전체 채택 기준을 확인한다.
+
+## R6281 공지의 대상이 틀리면 신뢰도를 더 잘 계산해도 한계가 있다
+
+[검증 기록](experience-trust-followup.md#r6281-공지의-대상이-틀리면-신뢰도를-더-잘-계산해도-한계가-있다)에서 정보의 한계와 정정 효과를 확인한다.
+
+## R6282 기록별 신뢰도와 두 실제 출력의 성공률을 독립 계산으로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6282-기록별-신뢰도와-두-실제-출력의-성공률을-독립-계산으로-검산했다)에서 전수 검산과 평가 단위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7511,6 +7559,18 @@ python research/evaluations/rtm_repair_credit_score.py
 python research/evaluations/rtm_repair_credit_detail.py
 python research/evaluations/rtm_repair_credit_counter.py
 python research/evaluations/rtm_repair_credit_verify.py
+python research/evaluations/rtm_repair_stream_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_stream_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_stream_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_stream_train.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_stream_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_stream_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_stream_policy.py
+python research/evaluations/rtm_repair_stream_probe.py
+python research/evaluations/rtm_repair_stream_score.py
+python research/evaluations/rtm_repair_stream_detail.py
+python research/evaluations/rtm_repair_stream_damage.py
+python research/evaluations/rtm_repair_stream_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

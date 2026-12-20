@@ -39476,3 +39476,90 @@ R6259에서 얻은 목표 연산의 실제 값과 예측한 두 반환값을 모
 ### R6274 구현 세부 조건
 
 언어모델 출력과 보류 문구를 채점하기 전에 보조 대조의 수치 설정도 고정한다. 시차 로지스틱 회귀는 절편을 제외하고 L2 계수 1을 준 합계 손실을 뉴턴 갱신 20회로 최소화한다. 여섯 관측이 같은 학습 이력의 빈도에는 양쪽 하나씩 더한다. 과거 횟수가 같을 땐 최근 관측으로 동점을 푸는 누적 대조를 추가한다. 외부 선형과 tanh 한 층 학습기는 시드마다 4,096개 학습 이력에 훈련용 문구와 연결을 균등 무작위로 붙인다. 8회 순회와 배치 64, Adam 0.01을 쓰며 은닉 폭은 이전 두 방향의 학습 파라미터 수 이내다. 이 대조는 신뢰도 학습용 이력의 일곱 번째 관측과 문구의 알려진 주제를 사용하므로 관측 예산 안에서 같은 자료를 재사용한다. 검사 점수가 정확히 0이면 첫 동작을 검사한다. 출력은 환경마다 과거 발생 확률을 곱해 계산한다. 충돌에서 우선순위가 바뀐 정도와 직접 계산의 선택 일치율도 기록한다.
+
+### R6271 과거 검사 순서로 신뢰도를 학습할 자료를 만들었다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/56b49ccdf112ba004661649ce2a6fa03913f07eb)대로 [실제 동작 열두 가지](../research/evaluations/rtm_repair_stream_tools.py)와 [영어 공지 72개](../research/evaluations/rtm_repair_stream_text.py)를 고정했다. JSON·HTML·유니코드로 학습하고 shlex·textwrap·itertools는 시험용으로 남겼다. 공지 24개는 과거 경험과 관계에 연결하고 나머지는 학습 24개와 보류 24개로 분리했다. 실제 과거 입출력 864개와 설정별 24개 기준값을 구했다. 동일 입력을 반복하는 감사 이력은 기준값을 재사용해 구성했다. 4,096개 학습 이력의 상태와 변화 확률을 숨기고 앞의 여섯 관측에서 일곱 번째 관측을 예측하게 했다. 시험 이력 파일에는 일곱 번째 관측을 넣지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_data.py) · [실험 정보](../research/results/rtm-autoresearch-6271-prefix-repair-stream-data.json) · [원본 배열](../research/results/rtm-autoresearch-6271-prefix-repair-stream-data.npz)
+
+### R6272 Qwen에서 새 문구와 과거 기록을 읽었다
+
+Qwen3.5 0.8B의 가중치를 고정하고 새 문구 48개, 과거 설명 24개와 무관한 일반 문항 24개를 각각 보기 순서를 바꿔 두 번 읽었다. 원 모델 로짓과 마지막 은닉 상태에서 재구성한 보기 점수의 최대 차이는 0.000031 미만이었다. 이 단계에서는 보류 도구의 공지 대상과 진단·목표 결과를 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6272-prefix-repair-stream-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6272-prefix-repair-stream-qwen.npz)
+
+### R6273 Gemma에서 새 문구와 과거 기록을 읽었다
+
+Gemma 4 E2B의 가중치를 고정하고 새 문구 48개, 과거 설명 24개와 무관한 일반 문항 24개를 각각 보기 순서를 바꿔 두 번 읽었다. 원 모델 로짓과 마지막 은닉 상태에서 재구성한 보기 점수의 최대 차이는 0.000018 미만이었다. 이 단계에서는 보류 도구의 공지 대상과 진단·목표 결과를 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6273-prefix-repair-stream-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6273-prefix-repair-stream-gemma.npz)
+
+### R6274 같은 두 번의 성공도 언제 있었는지에 따라 다르게 읽었다
+
+[학습 입력과 추가 대조를 고정](https://github.com/JDeun/relational-tool-memory/commit/4c98476a14e64dc2498d8fa9880c8249b6ffe623)했다. 여섯 관측에서 다음에 어느 예측이 맞을지를 8차원 GRU에 학습시켰다. 최근 경험의 예측이 앞 두 번만 맞았을 때 다음에 맞을 확률은 두 시드에서 26.24%, 24.80%였다. 마지막 두 번만 맞았다면 64.44%, 60.64%였다. 순서와 결과 외에 생성 확률과 정답 확률은 입력하지 않았다. 어느 기록이 관측과 일치하는지 비교하는 절차와 두 기억의 구분은 미리 주었다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_train.py) · [실험 정보](../research/results/rtm-autoresearch-6274-prefix-repair-stream-train.json) · [원본 배열](../research/results/rtm-autoresearch-6274-prefix-repair-stream-train.npz)
+
+### R6275 맥의 Qwen에 학습된 신뢰도와 이전 쓰기 방향을 적용했다
+
+맥의 Qwen에서 R6263~64의 쓰기 방향을 동결하고, 공지를 읽은 원 모델 점수에 실제로 관측한 두 연결과 학습된 신뢰도를 적용했다. 최종 MLP를 한 번 더 실행해 개입 전후 점수 차이를 구했다. 두 시드 합계 48개 실제 주입 표본의 최대 점수 차이는 0.000025 미만이었다. 최신 관측을 바꾼 경우와 원상 복구를 포함해 과거 순서 64가지를 계산했다. 일반 문항 24개에서 쓰기를 끄면 선택이 보존됐다. 강제로 개입하면 두 시드 모두 15문항에서 한 가지 이상의 보기 순서에 대한 선택이 바뀌고 양쪽 순서에서 모두 맞혔던 6문항을 잃었다. 일반 대화에서 자동으로 개입을 차단하는 검증은 별도로 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_run.py) · [실험 정보](../research/results/rtm-autoresearch-6275-prefix-repair-stream-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6275-prefix-repair-stream-apply-qwen.npz)
+
+### R6276 GB10의 Gemma에 학습된 신뢰도와 이전 쓰기 방향을 적용했다
+
+GB10의 Gemma에서 R6263~64의 쓰기 방향을 동결하고, 공지를 읽은 원 모델 점수에 실제로 관측한 두 연결과 학습된 신뢰도를 적용했다. 최종 MLP를 한 번 더 실행해 개입 전후 점수 차이를 구했다. 두 시드 합계 48개 실제 주입 표본의 최대 점수 차이는 0.000015 미만이었다. 최신 관측을 바꾼 경우와 원상 복구를 포함해 과거 순서 64가지를 계산했다. 일반 문항 24개에서 쓰기를 끄면 선택이 보존됐다. 강제로 개입하면 두 시드 모두 17문항에서 한 가지 이상의 보기 순서에 대한 선택이 바뀌고 양쪽 순서에서 모두 맞혔던 2문항을 잃었다. 일반 대화에서 자동으로 개입을 차단하는 검증은 별도로 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_run.py) · [실험 정보](../research/results/rtm-autoresearch-6276-prefix-repair-stream-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6276-prefix-repair-stream-apply-gemma.npz)
+
+### R6277 열세 가지 방법이 어느 동작을 검사할지 미리 고정했다
+
+[검사 대상 공개](https://github.com/JDeun/relational-tool-memory/commit/1ca62fa69dd52da98df49227dfcfc5973b9d479e) 전에는 진단용 입력을 실행하지 않았다. 내부 방법은 쓰기 전후 점수 차이, 기억별 단독, 개입 후 절대 점수, 쓰기 제거다. 외부 방법은 같은 GRU, 시차별 회귀, 같은 이력의 관측 빈도, 단순 누적, 최신 관측, 누적 동점에서 최신을 택하는 방법, 선형과 비선형 학습기다. 직접 계산도 동일한 동결 언어모델과 관측을 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6277-prefix-repair-stream-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6277-prefix-repair-stream-policy.npz)
+
+### R6278 검사 한 번으로 예측한 새 설정 두 개를 먼저 기록했다
+
+기준값 24개를 실행한 뒤 보류 도구 3개와 가능한 검사 두 가지, 실제 설정 네 가지에서 24개의 검사 응답을 얻었다. 각 결정에서는 선택한 한 가지 응답만 보게 했다. 관측하지 않은 쪽은 직전 설정을 유지하고 [최종 설정 예측](https://github.com/JDeun/relational-tool-memory/commit/62cb0f4748bc632ff536d9a892d45935d5f4faf2)을 공개했다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_probe.py) · [실험 정보](../research/results/rtm-autoresearch-6278-prefix-repair-stream-probe.json) · [원본 배열](../research/results/rtm-autoresearch-6278-prefix-repair-stream-probe.npz)
+
+### R6279 새 입력을 실행하고 세 변화 환경을 정확한 발생 확률로 채점했다
+
+보류 도구에서 과거 및 진단과 다른 입력을 실행해 얻은 실제 출력값 열두 개로 채점했다. 각 요청의 두 결과가 모두 일치해야 성공이다. 상태를 유지하는 환경, 매회 12% 확률로 바뀌는 환경, 다섯 번째 관측 직전에 한 번만 뒤집히는 환경에 대해 각각 이력과 다음 관측의 결합 확률을 구했다. 세 환경 모두 관측은 80% 확률로 상태와 일치한다. 소프트웨어의 입출력은 실제 값이고 변화 과정은 합성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_score.py) · [실험 정보](../research/results/rtm-autoresearch-6279-prefix-repair-stream-score.json) · [원본 배열](../research/results/rtm-autoresearch-6279-prefix-repair-stream-score.npz)
+
+### R6280 순서를 학습한 신뢰도는 누적 횟수보다 좋았지만 두 모델의 통과 여부는 달랐다
+
+평균은 세 환경과 두 학습 시드에 같은 비중을 주었다. 각 환경에서는 관측 이력과 다음 결과를 발생 확률에 맞게 가중했다.
+
+| 검사 방법 | Qwen | Gemma |
+|---|---:|---:|
+| 쓰기 제거 | 68.75% | 68.75% |
+| 누적 횟수 | 72.39% | 70.57% |
+| 최신 관측 | 72.91% | 70.83% |
+| 시차 로지스틱 회귀 | 72.93% | 70.84% |
+| 같은 GRU로 직접 계산 | 72.92% | 70.84% |
+| GRU와 내부 쓰기 | 72.92% | 70.84% |
+| 외부 선형 학습기 | 72.19% | 71.32% |
+| 외부 비선형 학습기 | 71.45% | 70.09% |
+
+누적보다 평균 성공률이 Qwen 0.53%p, Gemma 0.27%p 올랐다. 다섯 번째 직전의 반전에서는 각각 1.50%p와 0.74%p 올랐다. 변화가 없으면 오히려 0.09%p와 0.04%p 떨어졌다. Qwen은 두 시드 모두 개선 기준을 통과했다. Gemma는 쓰기 제거 대비 3%p와 일회 반전에서 누적 대비 1%p라는 기준에 둘 다 못 미쳤다. 두 모델 모두 같은 GRU를 적용한 직접 계산과 소수점 둘째 자리까지 같았으나 일부 선택은 달랐다. **전체 개선 기준 2/4, 내부 고유 우위 0/4다.**
+
+다음 관측을 예측하는 평균 Brier 손실은 누적 0.24522, GRU 0.21860, 시차 로지스틱 회귀 0.21689였다. 낮을수록 좋다. 단순 이력 수보다 관측 순서가 유용했다. GRU가 더 단순한 시차 회귀보다 일관되게 우수하다는 근거는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6280-prefix-repair-stream-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6280-prefix-repair-stream-detail.npz)
+
+### R6281 공지의 대상이 틀리면 신뢰도를 더 잘 계산해도 한계가 있다
+
+원 모델은 공지 24개 중 Qwen 16개, Gemma 14개의 대상을 맞혔다. 참고로 정답 주제를 직접 주고 학습한 신뢰도로 검사하면 두 모델 모두 평균 81.27%였다. 정답 주제 대신 실제 환경의 변화 법칙만 알려 주고 공지는 원 모델이 읽을 경우 Qwen 73.28%, Gemma 71.02%였다. 둘 다 사후 분석 전용이며 채택 점수에는 포함하지 않았다. 두 정보를 모두 제공해도 다음 변화 자체가 확률적이어서 상한은 82.35%다.
+
+최근 감사 하나의 결과를 반대로 바꾸면 평균 성공률이 Qwen 72.92%에서 71.76%, Gemma 70.84%에서 70.26%로 떨어졌다. 정정 후 내부 상태와 보기 점수 및 선택이 복원됐다. 내부 방식과 같은 GRU를 쓴 직접 방식의 검사 대상이 다른 확률은 Qwen 0.81%, Gemma 0.34%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_stream_damage.py) · [실험 정보](../research/results/rtm-autoresearch-6281-prefix-repair-stream-damage.json) · [원본 배열](../research/results/rtm-autoresearch-6281-prefix-repair-stream-damage.npz)
+
+### R6282 기록별 신뢰도와 두 실제 출력의 성공률을 독립 계산으로 검산했다
+
+[상태 경로 전수 계산](../research/evaluations/rtm_repair_stream_check.py)에서 가능한 숨은 상태 경로 128개를 정수 가중치로 집계했다. [검산기](../research/evaluations/rtm_repair_stream_verify.py)는 GRU를 NumPy로 다시 계산하고 외부 판독 가중치, 입력 분리, 실제 출력 성공 여부, 이력별 확률과 채택 결과를 확인했다. 319,488개 결정은 서로 다른 공지 24개에 두 모델, 두 시드, 열세 방법, 연결 네 개와 관측 이력 64개를 반복 적용한 경우다. 새 환경에서 완전히 독립적인 표본 수로 해석할 수 없다.
