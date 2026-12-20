@@ -36487,3 +36487,39 @@ p는 첫 메시지가 참일 검사 전 확률, u는 나머지 세 요청에 대
 [사전등록](https://github.com/JDeun/relational-tool-memory/commit/8a75dbbbd314391533c09f0b5b5393ed333c6ae6)에 맞춰 [학습과 보정](../research/evaluations/rtm_dispatch_examples.py) 28쌍, [별도 작성한 시험](../research/evaluations/rtm_dispatch_holdout.py) 24쌍을 고정했다. 중복 없는 104개 공지를 개별 기록으로 읽고, 같은 문장을 선택지 순서만 바꿔 208번 표시한다. 두 목록을 별도로 섞고 실행에는 정답과 이력 없이 문자열만 제공한다. [직접 결정 검산기](../research/evaluations/rtm_dispatch_choice_audit.py)는 두 분기에서 복구할 수 있는 확률과 비용으로 64가지 조합의 최적성을 확인한다.
 
 [계산 코드](../research/evaluations/rtm_dispatch_text.py) · [실험 정보](../research/results/rtm-autoresearch-5961-prefix-dispatch-text.json) · [원본 배열](../research/results/rtm-autoresearch-5961-prefix-dispatch-text.npz)
+
+### R5962 Qwen에서 변경 공지와 질문을 별개로 인코딩했다
+
+[고정 자료](https://github.com/JDeun/relational-tool-memory/commit/b10918d83f3e1b54e0a87319d6194e5c5fd1f319)를 로컬 CPU에서 읽었다. 208개 질문 표시 7,382토큰과 104개 개별 공지 2,443토큰 처리에 239.56초가 걸렸다. 출력 가중치로 다시 구한 두 점수의 최대 차이는 0.000053 미만이었다. 일반 문항 여섯 개의 전후 출력과 가중치 버전이 같았다. 이 제한된 검사에서 일반 능력 보존 전체를 판단하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_dispatch_read.py) · [실험 정보](../research/results/rtm-autoresearch-5962-prefix-dispatch-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5962-prefix-dispatch-qwen.npz)
+
+### R5963 Gemma에서 변경 공지와 질문을 별개로 인코딩했다
+
+[고정 자료](https://github.com/JDeun/relational-tool-memory/commit/b10918d83f3e1b54e0a87319d6194e5c5fd1f319)를 GB10 CPU에서 읽었다. 208개 질문 표시 7,580토큰과 104개 개별 공지 2,542토큰 처리에 241.99초가 걸렸다. 출력 가중치로 다시 구한 두 점수의 최대 차이는 0.000020 미만이었다. 일반 문항 여섯 개의 전후 출력과 가중치 버전이 같았다. 이 제한된 검사에서 일반 능력 보존 전체를 판단하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_dispatch_read.py) · [실험 정보](../research/results/rtm-autoresearch-5963-prefix-dispatch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5963-prefix-dispatch-gemma.npz)
+
+### R5964 Qwen에서 같은 입력을 내부 쓰기와 외부 판독에 각각 학습했다
+
+[판독기와 학습 조건 고정](https://github.com/JDeun/relational-tool-memory/commit/5eadcc4981a410f214411e6d049172e019724da6) 후 [개별 검색과 쌍 차이의 릿지 계수](../research/evaluations/rtm_dispatch_memory.py)를 구성했다. 개별 공지와 해당 쌍을 학습 중 조회에서 뺐다. [학습 외 순서를 다시 섞은 입력](../research/evaluations/rtm_dispatch_feed.py)에 대해 [33개 학습 매개변수](../research/evaluations/rtm_dispatch_adapter.py)와 학습용 80개 표시의 평균 미분 방향으로 내부 쓰기를 구현했다. 쓰기는 원래 벡터 크기의 10%로 제한했다. 외부 방식은 같은 33개 매개변수 구조를 출력에 직접 학습했다.
+
+내부 32회 학습 0.6204초, 외부 32회 학습 0.0255초였다. 입력 인코딩·준비와 재실행을 뺀 단일 실행이다. 내부 방식은 마지막 층에서 미분 방향 계산에 80행, 학습에 5,120행, 네 방식·세 단계 재실행에 2,496행을 사용했다. 전체 모델을 통한 실제 쓰기를 6개 표시에서 재실행하고 저장 상태로 재계산한 로짓과의 차이가 0.000028 미만임을 확인했다. 결합 방식의 이력 방향을 뒤집자 208개 표시 모두에서 은닉 상태가 바뀌었고 되돌리자 정확히 복원됐다. 일반 질문 여섯 개의 전후 출력과 가중치 버전이 같았다.
+
+[계산 코드](../research/evaluations/rtm_dispatch_run.py) · [실험 정보](../research/results/rtm-autoresearch-5964-prefix-adapter-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5964-prefix-adapter-qwen.npz)
+
+### R5965 Gemma에서 같은 입력을 내부 쓰기와 외부 판독에 각각 학습했다
+
+[판독기와 학습 조건 고정](https://github.com/JDeun/relational-tool-memory/commit/5eadcc4981a410f214411e6d049172e019724da6) 후 [개별 검색과 쌍 차이의 릿지 계수](../research/evaluations/rtm_dispatch_memory.py)를 구성했다. 개별 공지와 해당 쌍을 학습 중 조회에서 뺐다. [학습 외 순서를 다시 섞은 입력](../research/evaluations/rtm_dispatch_feed.py)에 대해 [33개 학습 매개변수](../research/evaluations/rtm_dispatch_adapter.py)와 학습용 80개 표시의 평균 미분 방향으로 내부 쓰기를 구현했다. 쓰기는 원래 벡터 크기의 10%로 제한했다. 외부 방식은 같은 33개 매개변수 구조를 출력에 직접 학습했다.
+
+내부 32회 학습 2.8543초, 외부 32회 학습 0.0202초였다. 입력 인코딩·준비와 재실행을 뺀 단일 실행이다. 내부 방식은 마지막 층에서 미분 방향 계산에 80행, 학습에 5,120행, 네 방식·세 단계 재실행에 2,496행을 사용했다. 전체 모델을 통한 실제 쓰기를 4개 표시에서 재실행하고 저장 상태로 재계산한 로짓과의 차이가 0.000006 미만임을 확인했다. 결합 방식의 이력 방향을 뒤집자 208개 표시 모두에서 은닉 상태가 바뀌었고 되돌리자 정확히 복원됐다. 일반 질문 여섯 개의 전후 출력과 가중치 버전이 같았다.
+
+[계산 코드](../research/evaluations/rtm_dispatch_run.py) · [실험 정보](../research/results/rtm-autoresearch-5965-prefix-adapter-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5965-prefix-adapter-gemma.npz)
+
+### R5966 두 가지 검사 결과에 따른 복구 행동을 모델별로 확정했다
+
+[별도 QR 분해](../research/evaluations/rtm_dispatch_memory_audit.py)로 두 기억의 출력이 6×10⁻¹⁵ 이내에서 일치함을 확인했다. 보정용 8쌍에서 [점수 배수](../research/evaluations/rtm_dispatch_policy.py)를 정했다. 내부 결합, 개별만, 관계만, 쓰기 제거, 외부 학습, 선형 결합, 내부 점수 직접 사용 순으로 Qwen은 0.5, 1, 0.5, 8, 0.5, 2, 0.5였고 Gemma는 개별만 0.5로 달랐다. 개별만과 관계만은 같은 결합 모형에서 해당하지 않는 입력을 0으로 한 검사다.
+
+선택표의 예측 비용과 별도 최적성 계산의 차이는 최대 2.23×10⁻¹⁶ 미만이었다. 수정 후 저장한 출력으로 모든 결정을 다시 만들어 원래와 같음을 확인했다. 정답 채점에는 기존 네 변환기를 쓰고 각 평가 쌍마다 1번부터 24번까지 별도의 레코드를 배정한다. 같은 쌍·도구의 두 설명은 같은 레코드를 쓴다. 검사 입력은 0번이다. 실제 동작 하나와 필요 시 검사 하나를 실행한다.
+
+[계산 코드](../research/evaluations/rtm_dispatch_decision.py) · [실험 정보](../research/results/rtm-autoresearch-5966-prefix-decision-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5966-prefix-decision-plan.npz)
