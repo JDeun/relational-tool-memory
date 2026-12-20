@@ -3516,6 +3516,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [새로운 변화 속도와 시점](experience-trust-followup.md#r5780-과거-이력으로-먼저-묶고-다음-결과를-따로-추정한-대조의-평균-손실이-가장-낮았다)에서 기록을 먼저 묶고 나중에 결과를 연결한 대조의 평균 총손실이 가장 낮았다.
 
+## 익명 정규식 환경의 관측과 개입
+
+[실제 검색 결과](experience-trust-followup.md#r5781-일곱-개-검색-응답만으로-구분되는-여덟-유형을-찾았다)에서 여덟 응답 집단을 구분했다. 다른 입력에 대한 검사와 정정을 검산했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4971,6 +4975,8 @@ python research/evaluations/rtm_rounding_mixture.py
 python -m unittest discover -s tests -p 'test_rounding_mixture*.py'
 python research/evaluations/rtm_rounding_mixture_score.py
 python -m unittest discover -s tests -p 'test_rounding_mixture_score.py'
+python research/evaluations/rtm_regex_interventions.py
+python -m unittest discover -s tests -p 'test_regex*.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
