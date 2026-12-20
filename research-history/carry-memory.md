@@ -3212,6 +3212,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5695의 로컬 도구 채점](experience-trust-followup.md#r5695-관계를-쓰면-개별-기록-대조보다-손실이-약-55-줄었고-직접-계산과의-차이는-불확실했다)에서 관계 사용과 과거 활용을 분리했다. 관계를 쓰면 개별 기록 대조보다 손실이 약 55% 줄었으나 직접 투표와의 차이는 확정할 수 없었다.
 
+## 언제 과거 기록을 완전히 빼는 편이 좋은가
+
+[R5696의 전체 경로 계산](experience-trust-followup.md#r5696-과거를-양-단계에-쓰면-평균-손실은-58-낮지만-반전-환경에서-178-높았다)에서 과거를 중단 판단과 마지막 예측에서 따로 뺐다. 기존 정책은 평균적으로 이득이 있었지만 반전 환경에서는 손해가 컸다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4568,6 +4572,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_liv
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_forecast.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_outcome.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_population.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
