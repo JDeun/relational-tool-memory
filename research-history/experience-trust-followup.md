@@ -36083,3 +36083,11 @@ R5929에 원래 역할의 내부 확률 a와 정확한 반전 1−a를 추가로
 모델 실행에는 숫자 배열 여섯 개만 사용한다. Qwen 3,607,040바이트, Gemma 5,736,960바이트다. 원본 저장소 파일과 수치 배열의 해시를 기록하고, 중복되는 임시 입력은 코드의 경로 인수로 재생성한다. 과거 원문, 구두점과 2대2 구성이 유지되는 재분석이다.
 
 [계산 코드](../research/evaluations/rtm_exemplar_source.py) · [실험 정보](../research/results/rtm-autoresearch-5931-prefix-exemplar-input.json) · [원본 배열](../research/results/rtm-autoresearch-5931-prefix-exemplar-input.npz)
+
+### R5933 Gemma에서 실제 마지막 층에 관측 가능한 두 방향을 각각 썼다
+
+[확정한 입력](https://github.com/JDeun/relational-tool-memory/commit/b71661486ceee325f8daffe79889fec653f1017c)으로 GB10 CPU에서 실행했다. 첫 컨테이너는 모델 적재 전에 `mcp` 모듈을 찾지 못해 종료됐다. 같은 실행 이미지에 기존 mcp 2.3.0 환경을 읽기 전용으로 연결하고 입력과 코드 해시를 다시 확인해 실행했다. 외부 인터넷 연결은 차단했다.
+
+원래 최종 MLP 입력부터 시작해 9,600행과 교환·복원 검사 960행을 합쳐 3.47초가 걸렸다. 모델 적재, 일반 질문 여섯 개와 앞선 층 실행 시간은 별도다. 쓰지 않은 경우 예전 전체 실행과 로짓 최대 차이 0.00001962, 처음과 마지막 도구에서 역할 교환 및 복원 오차 0이었다. 전체 모형의 일반 질문 전후 로짓도 같았다. 점수 전용 머리나 기존 가중치를 학습하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_exemplar_run.py) · [실험 정보](../research/results/rtm-autoresearch-5933-prefix-exemplar-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5933-prefix-exemplar-gemma.npz)

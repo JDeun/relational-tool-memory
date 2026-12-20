@@ -4104,6 +4104,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [표현 전이](experience-trust-followup.md#r5931-이전-40개-도구의-설명과-실제-오류를-도구-안에서-다시-섞었다)에서 녹화 입력과 오류 대응 순서가 분리되는지 확인한다.
 
+## R5933 Gemma에서 실제 마지막 층에 관측 가능한 두 방향을 각각 썼다
+
+[마지막 층 재실행](experience-trust-followup.md#r5933-gemma에서-실제-마지막-층에-관측-가능한-두-방향을-각각-썼다)에서 보고 방향과 선택지 순서를 독립적으로 바꿔도 원본을 복원하는지 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5780,6 +5784,7 @@ python research/evaluations/rtm_amplitude_limits.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_concordance_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5922-prefix-concordance-text.json "$OUT"
 python research/evaluations/rtm_exemplar_source.py
 python research/evaluations/rtm_exemplar_source.py "$OUT/feed5931"
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_exemplar_run.py gemma "$GEMMA" "$OUT/feed5931/gemma.json" "$OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
