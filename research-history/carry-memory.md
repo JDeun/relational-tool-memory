@@ -3892,6 +3892,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Gemma 4 E2B의 중간층 시험](experience-trust-followup.md#r5872-gemma-4-e2b에서-질문-설명을-읽는-동안-두-기억을-조회했다)에서 키 비용과 주소 교환의 복구 범위를 확인한다.
 
+## R5871 Qwen3.5 0.8B의 질문 처리 중 두 기억을 조회했다
+
+[Qwen3.5 0.8B의 중간층 시험](experience-trust-followup.md#r5871-qwen35-08b에서-질문-설명을-읽는-동안-두-기억을-조회했다)에서 키 비용과 주소 교환의 복구 범위를 확인한다.
+
+## R5873 두 모델의 중간층 판독과 다섯 대조의 검사표를 고정했다
+
+[질문별 예측과 검사 선택](experience-trust-followup.md#r5873-두-모델의-중간층-판독과-다섯-대조의-검사표를-고정했다)에서 두 가지 검사 규칙과 32회 단일 추출을 확인한다.
+
+## R5876 외부에서 같은 기억 신호를 더하는 대조를 고정했다
+
+[신호를 직접 더한 대조](experience-trust-followup.md#r5876-외부에서-같은-기억-신호를-더하는-대조를-고정했다)에서 보정과 혼합 계수를 확인한다.
+
+## R5879 공유 범위에 따른 검사와 두 가지 응답 후의 예측을 고정했다
+
+[도구당 한 번의 확인표](experience-trust-followup.md#r5879-공유-범위에-따른-검사와-두-가지-응답-후의-예측을-고정했다)에서 정책마다 구매와 재사용 강도를 확인한다.
+
+## R5881 채점 전 이번 내부 쓰기의 개선폭이 기준에 미달함을 확인했다
+
+[정답을 쓰지 않는 상한](experience-trust-followup.md#r5881-채점-전-이번-내부-쓰기의-개선폭이-기준에-미달함을-확인했다)에서 주 설정의 최대 개선폭을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5512,6 +5532,11 @@ python research/evaluations/rtm_prefix_run.py qwen "$QWEN" research/results/rtm-
 python research/evaluations/rtm_prefix_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
 python research/evaluations/rtm_prefix_scope.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_prefix_intervene.py gemma "$GEMMA" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_prefix_intervene.py qwen "$QWEN" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
+python research/evaluations/rtm_prefix_plan.py
+python research/evaluations/rtm_prefix_blend.py
+python research/evaluations/rtm_prefix_scope_plan.py
+python research/evaluations/rtm_prefix_bounds.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -1,5 +1,10 @@
 """Manifest SHA-256 by experiment. Missing entries cannot be used for evaluation."""
 
 PINS: dict[int, str] = {
+    5871: "6c68f8ed091f458c12121c3bebc1a9f560e5f2225b1e258d5dcab15b67688df9",
     5872: "d351110219fc1d61772ff4888a25fc3acafdabee4c810aaa4c344c2ed10be566",
+    5873: "c50729e4201b095b3b3e1522a3137dc1b49bae3c18b8180423b049cc9948bbdc",
+    5876: "2cea43ca02e206fa43e7d0b744d08b746a7b83d8ba1a87e3b2d010789c745387",
+    5879: "24b99151519fd8cef77ff86fd63c35ebe37a4ab339e7d17219bc5ad038ff00e6",
+    5881: "a963c6d97e11579c10af558fd7d242e006be917ecf94abae47207abd0a0394e1",
 }
