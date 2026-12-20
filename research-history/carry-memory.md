@@ -3012,6 +3012,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [로컬 OpenAPI와 MCP의 관측과 예측](experience-trust-followup.md#r56175618-현재-기준-판정을-요청하기-전에-고정한-예측)에서 관측 검산 기록과 예측 원본을 확인한다. 실제 전송을 재현하려면 관측 명령에 `--collect`를 붙인다.
 
+## 새 도구 이력에서 과거를 쓴 효과
+
+[현재 기준 결과와의 비교](experience-trust-followup.md#r5619-새-이력에서-과거를-참고하면-예측이-개선됐고-직접-계산과의-우열은-불확실했다)에서 오차와 하한, 복원 결과를 확인한다. 로컬 전송을 재현할 때는 예측 검산 후 아래 명령에 `--collect`를 붙인다.
+
+## 관측한 성공과 실패 빈도로 학습
+
+[로그우도 학습 결과](experience-trust-followup.md#r5620-관측-빈도를-그대로-학습하자-너무-이른-전환이-사라졌다)에서 이른 전환이 줄어든 표본 크기를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4288,6 +4296,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_sample.p
 python research/evaluations/rtm_carry_online_budget_confirmation_source_additive.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_evidence.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_predictions.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_outcomes.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_likelihood.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
