@@ -4036,6 +4036,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [과거 이력의 비중](experience-trust-followup.md#r5912-과거-신뢰도를-반영할-비중을-정답-없이-선택했다)에서 최악의 초과 손실을 줄이도록 선택한 여섯 비중을 확인한다.
 
+## R5913 과거 비중을 낮추면 오보율 변화의 손해와 유지 조건의 이득이 함께 줄었다
+
+[오보율 변화와 절충](experience-trust-followup.md#r5913-과거-비중을-낮추면-오보율-변화의-손해와-유지-조건의-이득이-함께-줄었다)에서 독립 조건의 손실을 줄이는 데 드는 대가를 비교한다.
+
+## R5914 보고의 확률을 먼저 적분해 비용을 검산했다
+
+[재현과 검산](experience-trust-followup.md#r5914-과거-오보-건수마다-보고의-확률을-먼저-합쳐-초과-비용을-검산했다)에서 최악의 초과 비용 계산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5693,6 +5701,8 @@ python research/evaluations/rtm_noisy_score.py
 python research/evaluations/rtm_noisy_verify.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_direction_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5903-prefix-direction-text.json "$OUT"
 python research/evaluations/rtm_discount_plan.py
+python research/evaluations/rtm_discount_score.py
+python research/evaluations/rtm_discount_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

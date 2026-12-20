@@ -35865,3 +35865,22 @@ R5910에서 검사 오보율을 과거와 공유하는지에 따라 이력 활�
 [사전등록](https://github.com/JDeun/relational-tool-memory/commit/7aa09fe043f246d2be69833de8427104e71bffab)에 따라 세 묶음의 직접 판독에서 선택한 과거 이력 비중은 Qwen 0.50·0.38·0.48, Gemma 0.62·0.51·0.46이다. 검사 결과가 보고된 뒤의 [사후확률 편차에 의한 별도 계산](../research/evaluations/rtm_discount_audit.py)으로 모형상 예상 절감 2,424개를 대조했다. 최대 절대 오차는 4 × 10⁻¹⁸ 미만이었다. 이는 실제 목표의 절감액을 보증하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_discount_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5912-prefix-discount-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5912-prefix-discount-plan.npz)
+
+### R5913 과거 비중을 낮추면 오보율 변화의 손해와 유지 조건의 이득이 함께 줄었다
+
+[사전에 확정한 예측](https://github.com/JDeun/relational-tool-memory/commit/6db5b2afaa4f2b493c3572707659e29b8bb0cbce)으로 R5910과 같은 기록을 다시 평가했다. 비중 1이면 과거 8회의 정보로 오보율을 추정하고, 비중 0이면 과거를 보지 않고 여섯 오보율의 평균을 쓴다. 아래에서 최악의 초과 비용은 유지 조건에서 비중 1에 비해 더 든 비용과 독립 조건에서 비중 0에 비해 더 든 비용 중 큰 값이다.
+
+|과거 비중|유지 Qwen|독립 Qwen|최악 Qwen|유지 Gemma|독립 Gemma|최악 Gemma|
+|---|---:|---:|---:|---:|---:|---:|
+|0|0.228328|0.228328|0.006296|0.231540|0.231540|0.004236|
+|0.5|0.224343|0.228534|0.002311|0.229445|0.232038|0.002141|
+|1|0.222032|0.229900|0.001572|0.227304|0.233610|0.002070|
+|정답 없이 선택|0.224488|0.228475|0.002456|0.229282|0.232053|0.001978|
+
+각 묶음에서 비중을 고르면 비중 1보다 독립 조건에서 0.001425, 0.001558씩 덜 들고 유지 조건에서 0.002456, 0.001978씩 더 들었다. 직접 판독에서 두 환경의 최대 초과 비용이 비중 0과 1, 단순 절반보다 모두 작은 모델은 Gemma뿐이다. 각 대조의 비용 절감 기준을 통과하지 못했다. 정답 없이 계산한 최적 비중은 모형이 가정한 확률을 기준으로 한다. 실제 정답에서 같은 순위를 보장하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_discount_score.py) · [실험 정보](../research/results/rtm-autoresearch-5913-prefix-discount-score.json) · [원본 배열](../research/results/rtm-autoresearch-5913-prefix-discount-score.npz)
+
+### R5914 과거 오보 건수마다 보고의 확률을 먼저 합쳐 초과 비용을 검산했다
+
+[재현 코드](../research/evaluations/rtm_discount_verify.py)는 보고의 오류율을 여섯 값으로 나눠 계산한 결과를 이력별 조건부 평균으로 재계산했다. 도구 비용 1,152개의 최대 절대 오차는 3.61 × 10⁻¹⁶ 미만이었다. [비중 선택과 구매 검사](../tests/test_discount_score.py), [별도 사후확률 계산](../tests/test_discount_audit.py)을 합성 입력에서도 확인했다.
