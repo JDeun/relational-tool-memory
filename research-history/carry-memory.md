@@ -4304,6 +4304,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검산](experience-trust-followup.md#r5975-추가-확인의-최소-공유-크기와-비용을-검산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
 
+## R5976 주체와 사건의 순서를 독립적으로 바꾼 영어 공지 192건을 만들었다
+
+[공지와 구절](experience-trust-followup.md#r5976-주체와-사건의-순서를-독립적으로-바꾼-영어-공지-192건을-만들었다)에서 전자 기록의 순서와 구성을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6032,6 +6036,7 @@ python research/evaluations/rtm_dispatch_mirror.py
 python research/evaluations/rtm_dispatch_witness.py
 python research/evaluations/rtm_dispatch_witness_score.py
 python research/evaluations/rtm_dispatch_witness_verify.py
+python research/evaluations/rtm_clause_text.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
