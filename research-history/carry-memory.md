@@ -3724,6 +3724,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5831의 실제 라이브러리 실행](experience-trust-followup.md#r5831-손실-한도를-둔-경우와-두지-않은-경우에-구입한-관측을-분리했다)에서 구매 전 결정을 재현하고 38개 방법이 구입한 답만 각각 제공했다.
 
+## 문구별 한도가 실제 손실과 검증에 미친 영향
+
+[R5832의 새 8,192묶음 비교](experience-trust-followup.md#r5832-무의미한-기록에-의한-손실은-줄었지만-묶음별-한도-때문에-적응의-이득도-줄었다)에서 무정보 손해가 약 93% 감소했으나 평균 손실 개선과 구조 우위를 모두 얻지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5284,6 +5288,8 @@ python -m unittest discover -s tests -p 'test_failure_log_mixture*.py'
 python research/evaluations/rtm_failure_log_budget.py
 python -m unittest discover -s tests -p 'test_failure_log_budget.py'
 python research/evaluations/rtm_failure_log_budget_probes.py
+python research/evaluations/rtm_failure_log_budget_score.py
+python -m unittest discover -s tests -p 'test_failure_log_budget*.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
