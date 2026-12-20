@@ -3324,6 +3324,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5729~5730 모델 학습](experience-trust-followup.md#r57295730-공개-ci에서-두-백본과-직접-대조를-같은-표본으로-학습했다)에서 실제 백본과 직접 대조가 동일한 배치를 사용했는지 검사한다. 첫 두 명령에는 해당 모델과 빈 출력 디렉터리가 필요하다.
 
+## 공개 CI에서 비교할 직접 계산 방식 선정
+
+[R5731 검증](experience-trust-followup.md#r5731-공개-ci-검증에서는-훈련-빈도를-쓰고-매번-확인하는-대조가-가장-좋았다)에서 검증 대조를 훈련 전체 빈도로 고정했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4714,6 +4718,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_train
 python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_live.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5728-confirmation-source-ci_train.npz "$QWEN_OUT"
 python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5728-confirmation-source-ci_train.npz "$GEMMA_OUT"
 python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_fit.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_score.py 5731
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

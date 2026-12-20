@@ -5,6 +5,13 @@ import rtm_carry_online_budget_confirmation_source_ci_score as m
 
 
 class TestCIReplay(unittest.TestCase):
+    def test_validation_selection_pinned(self):
+        from unittest.mock import patch
+
+        self.assertEqual(m.locked_validation()["selected"], "frequency")
+        with patch.object(m, "VALIDATION", None), self.assertRaises(ValueError):
+            m.locked_validation()
+
     def test_archived_predictors(self):
         m.source.prev.verify(m.fit.DEST, m.FITTED)
         for i, name in enumerate(m.BONES):

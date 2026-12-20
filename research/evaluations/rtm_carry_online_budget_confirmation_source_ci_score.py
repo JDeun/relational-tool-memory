@@ -42,7 +42,7 @@ KEYS = (
 WINDOW = {5731: "validation", 5732: "test"}
 MARGIN = 0.001
 ROOT = check.ROOT
-VALIDATION = None  # Set to the archived R5731 digest before opening R5732.
+VALIDATION = "fac148774ae18ee185e61ec7c6cef676aeb896218bf64f52053968f2d9ad1787"
 
 
 def path(n, label):
