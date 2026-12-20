@@ -41,18 +41,18 @@ def stack(rows):
     return {k: np.stack([r[k] for r in rows]) for k in rows[0]}
 
 
-def read_states(reader, h, action=0, reply=None):
-    s, p = task.encode(h, action, reply)
+def read_states(reader, h, action=0, reply=None, *, encode=task.encode):
+    s, p = encode(h, action, reply)
     z = net.writes(s)
     shared = net.extract(reader, z)
     return shared, p, z
 
 
-def first(reader, v):
+def first(reader, v, *, read=read_states):
     rows = []
     for i, x in enumerate(v["history"]):
         h = np.concatenate((x, v["test"]))
-        f, p, z = read_states(reader, h)
+        f, p, z = read(reader, h)
         rows.append(
             {"features": f, **stack([fit(f, p, v["labels"][i], j) for j in HEADS])}
         )
@@ -65,7 +65,7 @@ def first(reader, v):
     return r, z[[0, 17, task.D - 1, task.D, task.D + 137, -101, -2, -1]]
 
 
-def answered(reader, v, response):
+def answered(reader, v, response, *, read=read_states):
     # All worlds give the same alert. Only one answer at a time can enter a write.
     if response.shape != (task.N, 3, 2) or not np.array_equal(
         response, np.broadcast_to(task.PAIRS, response.shape)
@@ -80,10 +80,10 @@ def answered(reader, v, response):
         # The middle world always leaves exactly two candidates.
         reply = response[:, 1, action - 1].copy()
         ledger = reply.copy()
-        v1, p1, z1 = read_states(reader, v["test"], action, ledger)
+        v1, p1, z1 = read(reader, v["test"], action, ledger)
         # Independently rewrite an opposite reply. It selects a singleton.
         ledger[:] = 1 - reply
-        wrong, pbad, zbad = read_states(reader, v["test"], action, ledger)
+        wrong, pbad, zbad = read(reader, v["test"], action, ledger)
         assert (pbad[:, 2 - kind] == 1).all()
         different = np.max(np.abs(v1[:, 0] - wrong[:, 0]), axis=-1) > 1e-12
         changed.append(int(different.sum()))
@@ -91,7 +91,7 @@ def answered(reader, v, response):
             raise ArithmeticError("Unresponsive hidden state")
         ledger[:] = response[:, 1, action - 1]
         assert (ledger == reply).all()
-        back, pback, zback = read_states(reader, v["test"], action, ledger)
+        back, pback, zback = read(reader, v["test"], action, ledger)
         traces.append(np.stack([v1[:, 0], wrong[:, 0], back[:, 0]]))
         np.testing.assert_array_equal(pback, p1)
         np.testing.assert_array_equal(zback, z1)
@@ -102,7 +102,7 @@ def answered(reader, v, response):
         checks.extend([z1[7], zbad[15], zback[-1], z1[-16]])
         group = []
         for i, x in enumerate(v["history"]):
-            train, p, _ = read_states(reader, x, action, int(task.PAIRS[1, action - 1]))
+            train, p, _ = read(reader, x, action, int(task.PAIRS[1, action - 1]))
             features = np.concatenate([train, v1])
             prior = np.concatenate([p, p1])
             result = fit(features, prior, v["labels"][i], kind)

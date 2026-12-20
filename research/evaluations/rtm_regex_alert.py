@@ -84,8 +84,8 @@ def prior(history):
     return w * (a + b + 1) / 15 + (1 - w) * (b + 1) / 9
 
 
-def encode(history, action=0, reply=None):
-    p = prior(history)
+def encode(history, action=0, reply=None, *, prior_fn=prior):
+    p = prior_fn(history)
     episode = history[:, -6:].astype(float) - 1
     freq = np.eye(3)[history[:, -6:]].mean(1)
     audit = np.zeros((len(p), 2))
@@ -102,7 +102,7 @@ def encode(history, action=0, reply=None):
     return np.column_stack([episode, audit, 2 * r - 1]), p
 
 
-def choose(prob):
+def choose(prob, *, tie_tolerance=0.0):
     if (
         not np.isfinite(prob).all()
         or np.min(prob) < 0
@@ -121,7 +121,12 @@ def choose(prob):
             / 2
         )
 
-    return np.stack((skip, cost(c), cost(e)), axis=-1).argmin(-1).astype(np.uint8)
+    risks = np.stack((skip, cost(c), cost(e)), axis=-1)
+    return (
+        (risks <= risks.min(-1, keepdims=True) + tie_tolerance)
+        .argmax(-1)
+        .astype(np.uint8)
+    )
 
 
 def draw(rng, n, alpha, k):

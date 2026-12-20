@@ -34377,3 +34377,11 @@ R5801은 시험 자료를 열기 전, 3¹²개 관측열을 전수 계산한다.
 기존 대비 기대 손실은 0.002448 낮아졌다. 이 시험의 농도 0.18과 1.7, 실제 변동 경계 3과 9는 두 직접 계산의 사전 가정에 없다. R5799와는 시험 분포가 다르므로 이전 절대 손실과 대조하지 않는다. 새 방법에서도 검사 선택만 최적화하면 0.001 미만이지만 전체 개선 여지는 0.001보다 크다. 이는 **직접 계산의 개선**이다. 두 백본의 절반 보정과 전체 보정, 기억 제거, 정정 후 복원은 R5802–5806의 독립 검증에 남아 있다.
 
 [전수 계산](../research/evaluations/rtm_regex_adaptive_ceiling.py)의 주변 확률과 손실을 [관측 순서대로 갱신한 별도 계산](../tests/test_regex_adaptive_ceiling.py)과 비교했다. 12개 비용의 차이가 전부 10⁻¹² 이하였다. [요약](../research/results/rtm-autoresearch-5801-regex-adaptive-ceiling.json)과 [구간별 합계 및 검사 비중](../research/results/rtm-autoresearch-5801-regex-adaptive-ceiling.npz)을 기록했다.
+
+### R5802 변화 시점과 빈도를 학습 자료에서 가정한 범위 밖으로 옮겼다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/51685bcea759820b1f8c48a7f39906a4c29af240)과 [모집단 계산](https://github.com/JDeun/relational-tool-memory/commit/8ad4ab6fecaff121e415e80b42587af353365b3b)을 고정한 뒤 새 개발 자료 세 개와 시험 자료 한 개를 생성했다. 개발 표본별 기록 오류·일시적 이탈·지속 전환의 수는 1,408·1,349·1,339건, 1,321·1,374·1,401건, 1,310·1,415·1,371건이다. 시험 이력 2,048건에서 서로 다른 관측열은 1,609개다. 세 개발 자료에서 한 번도 보지 못한 1,361건에는 서로 다른 관측열 1,328개가 있다. 배포한 입력 파일에는 시험의 실제 확률과 유형, 변화 시점, 검사 응답을 넣지 않았다.
+
+주 후보는 내부 판독이 제안한 로그 오즈 변화량의 절반을 적용한다. 동일한 특징과 학습된 계수로 전체 변화량도 계산한다. 16가지 중 전체 내부 보정은 진단용이며, 나머지 14가지 대조 모두에 대해 0.001 이상 이겨야 한다. 두 장비에서 계산 순서로 인한 차이가 선택을 뒤집지 않도록 기대 비용 차이 10⁻¹² 이내에서는 생략, 과거 검사, 현재 검사 순서로 정한다. 두 직접 계산에는 각자 추정한 원래 확률을 그대로 사용한다. 기존 실험의 기본 계산식은 유지했다.
+
+[입력 생성과 검사 선택](../research/evaluations/rtm_regex_adaptive.py), [판독과 보정](../research/evaluations/rtm_regex_adaptive_backbone.py), [독립 검산기](../research/evaluations/rtm_regex_adaptive_verify.py), [표본 정보](../research/results/rtm-autoresearch-5802-regex-adaptive.json), [식별 정보 없는 입력](../research/results/rtm-autoresearch-5802-regex-adaptive.npz)을 기록했다. [15개 성분의 우도와 검사 선택](../tests/test_regex_adaptive_inputs.py), [보정식과 정정 후 재계산](../tests/test_regex_adaptive_backbone.py)을 포함해 관련 테스트 26건을 통과했다.
