@@ -3172,6 +3172,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [관측을 고정한 최적 손실 계산](experience-trust-followup.md#r5683-같은-관측으로-유지와-반전-기준을-함께-만족할-여지가-있었다)에서 모의 적중률 분포를 알면 유지와 반전 환경의 기준을 동시에 달성할 수 있었다. 같은 환경에 균등한 비중을 줄 때 이론 하한은 0.130219다.
 
+## 환경이 유지될 가능성을 높게 두면 어떨까
+
+[유지 비중 80%의 신뢰도 시험](experience-trust-followup.md#r5684-과거-유지에-더-큰-비중을-두자-기존-기준은-통과했으나-새로운-조건에선-미달했다)에서 기존 조건은 통과했지만 새 출처 수와 적중률에서 개선 폭이 작았고 무관한 과거에 취약했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4516,6 +4520,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_profile_
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_pool.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_trust.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_bound.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_prior.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
