@@ -3604,6 +3604,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [확률 보정 강도의 비교](experience-trust-followup.md#r5802-변화-시점과-빈도를-학습-자료에서-가정한-범위-밖으로-옮겼다)에서 학습과 다른 변화 시점 및 빈도를 적용하고, 보정 비율과 14개 대조를 고정했다.
 
+## 검사 전 확률 보정의 강도와 선택
+
+[두 모델의 확인 결정](experience-trust-followup.md#r5803-절반-보정에서-직접-계산과-다른-선택이-줄었다)에서 확률을 절반만 보정하면 새 직접 계산과 다른 행동이 24~39건이었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5108,6 +5112,10 @@ python research/evaluations/rtm_regex_adaptive_ceiling.py
 python -m unittest discover -s tests -p 'test_regex_adaptive_ceiling.py'
 python research/evaluations/rtm_regex_adaptive.py
 python -m unittest discover -s tests -p 'test_regex_adaptive*.py'
+python research/evaluations/rtm_regex_adaptive_backbone.py qwen "$QWEN" research/results/rtm-autoresearch-5802-regex-adaptive.json "$NEW_QWEN_OUT"
+python research/evaluations/rtm_regex_adaptive_verify.py research/results/rtm-autoresearch-5803-regex-adaptive-qwen.json 526af1867d5b586d0077f2efe4c3761acabd2bf4a4c9516db670982ed359c492
+python research/evaluations/rtm_regex_adaptive_backbone.py gemma "$GEMMA" research/results/rtm-autoresearch-5802-regex-adaptive.json "$NEW_GEMMA_OUT"
+python research/evaluations/rtm_regex_adaptive_verify.py research/results/rtm-autoresearch-5803-regex-adaptive-gemma.json 25d8e79a3faaaa098e90e6e81f373554f4282e8b27f9272dc787af3064823edc
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

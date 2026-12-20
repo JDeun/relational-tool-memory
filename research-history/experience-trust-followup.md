@@ -34385,3 +34385,20 @@ R5801은 시험 자료를 열기 전, 3¹²개 관측열을 전수 계산한다.
 주 후보는 내부 판독이 제안한 로그 오즈 변화량의 절반을 적용한다. 동일한 특징과 학습된 계수로 전체 변화량도 계산한다. 16가지 중 전체 내부 보정은 진단용이며, 나머지 14가지 대조 모두에 대해 0.001 이상 이겨야 한다. 두 장비에서 계산 순서로 인한 차이가 선택을 뒤집지 않도록 기대 비용 차이 10⁻¹² 이내에서는 생략, 과거 검사, 현재 검사 순서로 정한다. 두 직접 계산에는 각자 추정한 원래 확률을 그대로 사용한다. 기존 실험의 기본 계산식은 유지했다.
 
 [입력 생성과 검사 선택](../research/evaluations/rtm_regex_adaptive.py), [판독과 보정](../research/evaluations/rtm_regex_adaptive_backbone.py), [독립 검산기](../research/evaluations/rtm_regex_adaptive_verify.py), [표본 정보](../research/results/rtm-autoresearch-5802-regex-adaptive.json), [식별 정보 없는 입력](../research/results/rtm-autoresearch-5802-regex-adaptive.npz)을 기록했다. [15개 성분의 우도와 검사 선택](../tests/test_regex_adaptive_inputs.py), [보정식과 정정 후 재계산](../tests/test_regex_adaptive_backbone.py)을 포함해 관련 테스트 26건을 통과했다.
+
+### R5803 절반 보정에서 직접 계산과 다른 선택이 줄었다
+
+[등록한 입력과 두 보정 강도](https://github.com/JDeun/relational-tool-memory/commit/742b7c79b7c9382d9965d0b86e137a8ad2ffcf69)를 사용했다. 과거와 현재에 대한 검사 결과를 실행하기 전의 선택이다. 각 칸은 세 개발 표본에서 얻은 건수다.
+
+|방법|생략|과거 검사|현재 검사|새 직접 계산과 다른 행동|
+|---|---:|---:|---:|---:|
+|기존 직접 계산|77|1,020|951|311|
+|새 직접 계산|264|924|860|0|
+|Qwen 절반 보정|249 · 263 · 262|936 · 908 · 916|863 · 877 · 870|35 · 24 · 33|
+|Qwen 전체 보정|169 · 266 · 262|940 · 895 · 904|939 · 887 · 882|131 · 52 · 59|
+|Gemma 절반 보정|264 · 263 · 262|929 · 911 · 921|855 · 874 · 865|24 · 39 · 24|
+|Gemma 전체 보정|264 · 267 · 177|937 · 906 · 991|847 · 875 · 880|44 · 72 · 134|
+
+각 백본에서 18,432개 쓰기와 55,296개 블록 계산을 수행했다. 내부 판독은 맥 CPU의 Qwen 3.10초, GB10 오프라인 CPU 컨테이너의 Gemma 47.91초였다. 초기화와 전수 예측 검산은 제외했다. 전체 순전파 표본, 캐시, 기울기와 일반 입력 6건을 점검했다. 별도 구현이 15개 성분의 증거를 순차 재구성하고 16가지 방식의 선택을 다시 계산했으며 최대 수치 차이는 2.56×10⁻¹⁵ 이하였다. [일부 값이 달라진 파일을 거부하는 검사](../tests/test_regex_adaptive_verify.py)를 통과했다.
+
+[Qwen 기록](../research/results/rtm-autoresearch-5803-regex-adaptive-qwen.json), [Qwen 원본](../research/results/rtm-autoresearch-5803-regex-adaptive-qwen.npz), [Gemma 기록](../research/results/rtm-autoresearch-5803-regex-adaptive-gemma.json), [Gemma 원본](../research/results/rtm-autoresearch-5803-regex-adaptive-gemma.npz)을 고정했다. 덜 자주 선택을 바꿨다는 사실만으로 성능 개선을 판단하지 않는다.
