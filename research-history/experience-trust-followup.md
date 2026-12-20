@@ -35012,3 +35012,9 @@ H는 실제 동결 마지막 MLP를 거쳐 잔차, 모델별 게이트와 최종
 같은 48문항에서 방법마다 확률이 0.5에 가장 가까운 12문항만 실제 검사를 구입한다. 동률은 583801 시드의 순열을 문항별 보조 정렬키로 쓴다. 구입한 답은 새로운 표식으로 엄격 설정을 실행해 확인하고 별도 표식에 대한 예측을 수정한다. 첫 검사에 쓴 문자열을 목표로 재사용하지 않는다. 회당 0.04와 이진 예측의 제곱 오차를 더한다. 실험은 확인이 완전한 경우에 한정한다. 개입 전 손실, 두 표현의 일관성, 최신 기록을 잘못 연결했다가 원래대로 고친 후의 복원, 일반 질문 6개의 기존 로짓 보존도 확인한다.
 
 주 후보의 의미 구분은 두 백본 각각에서 중립 대비 검사 전 평균 손실 0.01 이상 감소와 12개 전이 도구 중 9개 이상에서 상반된 두 설명의 평균 순위가 맞아야 한다. 내부 구조의 고유 우위는 각 모델이 모든 대조 대비 검사 후 평균 비용을 0.005 이상 줄이고 도구별 짝 차이 평균에서 표준오차 두 배를 빼도 양수일 때만 인정한다. 개발 자료와 전이 예외의 중복과 순서 누출을 검사한다. 설명이 바뀌면 예측도 달라질 것으로 보지만, 직접 언어 모델과 동일 백본의 내부 쓰기 제거를 모두 이기기는 어려울 것으로 예상한다.
+
+### R5838 설명이 바뀌면 과거 오류와의 대응도 달라지는 도구 문항을 고정했다
+
+[등록한 설계](https://github.com/JDeun/relational-tool-memory/commit/09f53ac5be48e3000a3f4b282342b67e05497977)에 따라 [기존 16개 구현](../research/evaluations/rtm_context_development.py)으로 개발하고 [새 표준 라이브러리 도구 12개](../research/evaluations/rtm_context_native.py)에서 전이를 평가한다. 문자 표식을 바꿔 실제 연산을 실행하고 예외 종류와 원문을 남겼다. 서로 다른 56개 오류가 개발과 전이에 겹치지 않았다. 112개 설명은 연산마다 영어 두 표현으로 작성한 실험 자료다. 각 질문에서 두 오류의 위치를 바꿔 총 224개 입력을 만들었다. 모델에는 [개별 표현과 질문](../research/results/rtm-autoresearch-5838-context-text.npz) 및 [형식](../research/results/rtm-autoresearch-5838-context-text.json)만 전달한다. 답의 인덱스, 도구와 연산 이름을 전달하지 않는다.
+
+[구성 코드](../research/evaluations/rtm_context_data.py), [실제 실행 원문과 설명](../research/results/rtm-autoresearch-5838-context-observations.npz), [자료 설명](../research/results/rtm-autoresearch-5838-context-observations.json), [모델 판독](../research/evaluations/rtm_context_read.py), [개발](../tests/test_context_development.py) 및 [전이 연산 검사](../tests/test_context_native.py)를 보관했다.
