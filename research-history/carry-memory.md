@@ -2864,6 +2864,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 답에 따른 원인 확률 분해와 복원](experience-trust-followup.md#r5561-반대-답을-가정한-원인-확률의-검산)에서 관측 이력을 어떻게 고정했는지 확인할 수 있다.
 
+## 두 답을 가정한 Qwen 내부 판독과 원본 복원
+
+[여덟 패널의 원본과 수치 검사](experience-trust-followup.md#r55625569-두-답에-따른-qwen-내부-반응과-원본-복원)를 확인한다. 기존 판독을 사용해 점수만 재현할 때는 모델을 다시 실행할 필요가 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4091,6 +4095,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_support.py "$RT
 python research/evaluations/rtm_carry_online_budget_confirmation_support_audit.py
 python research/evaluations/rtm_carry_online_budget_confirmation_read_support.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_alternative_causes.py
+python research/evaluations/rtm_carry_online_budget_confirmation_alternative_hidden.py "$RTM_QWEN" 0 1 2 3 4 5 6 7
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

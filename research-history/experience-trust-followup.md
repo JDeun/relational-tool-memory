@@ -29570,3 +29570,15 @@ R5570의 점수를 열기 전에 정한다. 두 원인 기록의 연결 정보�
 **R5572 후속 예측.** 두 기록의 순서가 불명확할 때 R5570에서 학습한 계수와 예측 후보를 고정하고 두 순서의 예측을 연결 확률로 평균한다. 주 후보는 내부 판독으로 순서를 판단하고 내부 판독을 쓰는 예측을 조합한다. 같은 예측에 R5571의 다른 모든 연결 판정을 적용한 경우, 각 직접 판독의 연결 판정과 해당 직접 예측을 같이 쓴 경우, 원자료 외적 판정과 원자료 전용 예측을 함께 쓴 경우와 비교한다. 실제 순서를 아는 대조와 반대로 확정한 대조는 분리한다. 두 순서의 예측을 평균하는 값은 동전 던지기의 기대 손실과 다를 수 있다. 후보 순서를 맞바꿔도 혼합 예측 차이가 10⁻¹² 미만이며 연결 정보가 복원되면 원래 R5570 주 후보의 전체 블록과 보호 구간 점수 차이가 10⁻¹² 미만이어야 한다.
 
 두 자료 모두 무조건 절반씩 섞는 경우보다 주 후보가 좋겠지만 직접 비교까지 넘기는 어려울 것으로 예상한다. 두 자료 모두 순서를 모르는 모든 대조와 R5570까지의 기존 비교 기준, 평균 39.24562571581676을 넘고 손해 0/40이어야 후속 예측 후보로 남긴다. 기존 자료로 하는 탐색이다. 연결 복원이 쉬워도 후속 예측 개선을 자동으로 인정하지 않는다.
+### R5562–5569 두 답에 따른 Qwen 내부 반응과 원본 복원
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/26ec6d2c745b1b6fc913d0938b72471ce75aeea8) · [동결 백본 판독](../research/evaluations/rtm_carry_online_budget_confirmation_alternative_hidden.py) · [공통 판독과 복원 검사](../research/evaluations/rtm_carry_online_budget_confirmation_onset_hidden.py) · [행 대응 시험](../tests/test_confirmation_alternative_hidden.py)
+
+Qwen3.5-0.8B-Base의 마지막 블록을 사용했다. 실제 확인 답 C와 반대 답 가정 D를 같은 원본 행에 연결했다. D의 원인 세 칸이 같더라도 원본이나 C가 다르면 합치지 않았다. 실제 관계 기록과 나머지 입력은 고정했다. 여덟 패널 안에서 중복을 합친 행은 총 19,374개다. 원인 방향 세 가지와 시드 다섯 개를 적용해 D의 판독 290,610개를 저장했다. 서로 독립적인 표본 수는 이보다 작다.
+
+각 패널에서 미리 고른 여덟 행을 세 방향과 다섯 시드로 검사했다. 전체 판독과 빠른 판독의 차이는 기존 출력에서 최대 1.71×10⁻¹¹ 미만, 16개 확장 출력에서 최대 1.08×10⁻¹² 미만이었다. 개별 경험이나 관계 행 중 하나를 비우면 공동 반응의 최대 절댓값은 2.59×10⁻¹³ 미만이었다. 기존 원본과 이전 검증 상태의 판독 복원 오차는 0이었고 C의 복원 오차는 2.12×10⁻¹³ 미만이었다. 일반 입력 여섯 건의 로짓이 각 패널 전후 완전히 일치했다. 이 검사는 일반 능력을 포괄적으로 측정하지 않는다.
+
+다시 실행하면 기존 원본을 덮어쓰지 않고 소요 시간 외의 배열을 비교한다. 모델 파일은 같은 리비전을 사용해야 한다. R5570 주 후보는 D와 C 두 판독을 이용한다. 복원 검사와 대조 계산은 별도로 수행한다. 판독 수가 같아도 직접 계산과 내부 판독의 실행 시간은 다를 수 있다.
+
+- R5264의 패널별 원본 [R5562](../research/results/rtm-autoresearch-5562-confirmation-alternative-hidden.npz) · [R5563](../research/results/rtm-autoresearch-5563-confirmation-alternative-hidden.npz) · [R5564](../research/results/rtm-autoresearch-5564-confirmation-alternative-hidden.npz) · [R5565](../research/results/rtm-autoresearch-5565-confirmation-alternative-hidden.npz)
+- R5473의 패널별 원본 [R5566](../research/results/rtm-autoresearch-5566-confirmation-alternative-hidden.npz) · [R5567](../research/results/rtm-autoresearch-5567-confirmation-alternative-hidden.npz) · [R5568](../research/results/rtm-autoresearch-5568-confirmation-alternative-hidden.npz) · [R5569](../research/results/rtm-autoresearch-5569-confirmation-alternative-hidden.npz)
