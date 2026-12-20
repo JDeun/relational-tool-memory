@@ -4120,6 +4120,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [대칭성 진단](experience-trust-followup.md#r5929-두-역할의-어긋남만-없앤-예측을-정답-조회-전에-고정했다)에서 보정 배수와 검사표의 통제를 확인한다.
 
+## R5927 원점수를 뜻대로 움직여도 두 모델 모두 새 도구의 오답을 고치지 못했다
+
+[새 도구의 결과](experience-trust-followup.md#r5927-원점수를-뜻대로-움직여도-두-모델-모두-새-도구의-오답을-고치지-못했다)에서 원래 역할과 코드 변경 뒤의 성능을 확인한다.
+
+## R5928 두 모델과 일곱 방식의 도구별 비용 672개를 독립 적분했다
+
+[검산](experience-trust-followup.md#r5928-두-모델과-일곱-방식의-도구별-비용-672개를-독립-적분했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
+## R5930 코드 교환의 불일치를 강제로 없애면 Qwen의 비용이 오히려 늘었다
+
+[역할별 편향 분석](experience-trust-followup.md#r5930-코드-교환의-불일치를-강제로-없애면-qwen의-비용이-오히려-늘었다)에서 정확한 외부 반전과 양쪽 평균의 차이를 확인한다.
+
+## R5932 Qwen에서 두 보고 방향을 모두 최종 MLP부터 다시 계산했다
+
+[Qwen 재실행](experience-trust-followup.md#r5932-qwen에서-두-보고-방향을-모두-최종-mlp부터-다시-계산했다)에서 마지막 층의 원래 응답과 교환 후 응답의 일치를 확인한다.
+
+## R5934 어떤 설명을 확인해도 나머지 세 문항에 대한 두 보고별 예측을 고정했다
+
+[경험의 전이](experience-trust-followup.md#r5934-어떤-설명을-확인해도-나머지-세-문항에-대한-두-보고별-예측을-고정했다)에서 여섯 할당 가설과 대조별 보정 결과를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5800,6 +5820,11 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python resear
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_concordance_run.py qwen "$QWEN" research/results/rtm-autoresearch-5922-prefix-concordance-text.json "$OUT"
 python research/evaluations/rtm_concordance_plan.py
 python research/evaluations/rtm_mirror_plan.py
+python research/evaluations/rtm_concordance_score.py
+python research/evaluations/rtm_concordance_verify.py
+python research/evaluations/rtm_mirror_score.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_exemplar_run.py qwen "$QWEN" "$OUT/feed5931/qwen.json" "$OUT"
+python research/evaluations/rtm_exemplar_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
