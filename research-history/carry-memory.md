@@ -3608,6 +3608,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 모델의 확인 결정](experience-trust-followup.md#r5803-절반-보정에서-직접-계산과-다른-선택이-줄었다)에서 확률을 절반만 보정하면 새 직접 계산과 다른 행동이 24~39건이었다.
 
+## 선택한 시점의 응답만 사용하는 검사
+
+[새 정규식 입력](experience-trust-followup.md#r5804-새-정규식에서-선택한-검사-결과만-허용했다)에서 기대 응답과 12,288번의 실제 결과가 일치했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5116,6 +5120,8 @@ python research/evaluations/rtm_regex_adaptive_backbone.py qwen "$QWEN" research
 python research/evaluations/rtm_regex_adaptive_verify.py research/results/rtm-autoresearch-5803-regex-adaptive-qwen.json 526af1867d5b586d0077f2efe4c3761acabd2bf4a4c9516db670982ed359c492
 python research/evaluations/rtm_regex_adaptive_backbone.py gemma "$GEMMA" research/results/rtm-autoresearch-5802-regex-adaptive.json "$NEW_GEMMA_OUT"
 python research/evaluations/rtm_regex_adaptive_verify.py research/results/rtm-autoresearch-5803-regex-adaptive-gemma.json 25d8e79a3faaaa098e90e6e81f373554f4282e8b27f9272dc787af3064823edc
+python research/evaluations/rtm_regex_adaptive_intervene.py
+python -m unittest discover -s tests -p 'test_regex_adaptive_intervene.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

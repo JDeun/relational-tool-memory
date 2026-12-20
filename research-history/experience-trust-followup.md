@@ -34402,3 +34402,9 @@ R5801은 시험 자료를 열기 전, 3¹²개 관측열을 전수 계산한다.
 각 백본에서 18,432개 쓰기와 55,296개 블록 계산을 수행했다. 내부 판독은 맥 CPU의 Qwen 3.10초, GB10 오프라인 CPU 컨테이너의 Gemma 47.91초였다. 초기화와 전수 예측 검산은 제외했다. 전체 순전파 표본, 캐시, 기울기와 일반 입력 6건을 점검했다. 별도 구현이 15개 성분의 증거를 순차 재구성하고 16가지 방식의 선택을 다시 계산했으며 최대 수치 차이는 2.56×10⁻¹⁵ 이하였다. [일부 값이 달라진 파일을 거부하는 검사](../tests/test_regex_adaptive_verify.py)를 통과했다.
 
 [Qwen 기록](../research/results/rtm-autoresearch-5803-regex-adaptive-qwen.json), [Qwen 원본](../research/results/rtm-autoresearch-5803-regex-adaptive-qwen.npz), [Gemma 기록](../research/results/rtm-autoresearch-5803-regex-adaptive-gemma.json), [Gemma 원본](../research/results/rtm-autoresearch-5803-regex-adaptive-gemma.npz)을 고정했다. 덜 자주 선택을 바꿨다는 사실만으로 성능 개선을 판단하지 않는다.
+
+### R5804 새 정규식에서 선택한 검사 결과만 허용했다
+
+[두 모델의 선택을 공개](https://github.com/JDeun/relational-tool-memory/commit/19e51807f97fd9fce4faeb8ae9ad832b6e328e68)한 뒤 과거에는 대소문자, 현재에는 여러 줄에서의 시작과 끝 처리에 민감한 검사를 실행했다. 각 이력의 세 원인에 대해 두 시점의 정규식 응답을 얻었다. 실제 검색 12,288회의 응답은 설계한 00·10·11 조합과 일치했다. 이력과 검사 시점별로 문자열이 다르더라도 설정을 구분하는 정보량은 같은 한 비트다. 시험의 단위는 2,048개 이력이다.
+
+[실행 코드](../research/evaluations/rtm_regex_adaptive_intervene.py), [미선택 응답의 영향 검사](../tests/test_regex_adaptive_intervene.py), [응답 고정값](../research/evaluations/rtm_regex_adaptive_reply.py), [기록](../research/results/rtm-autoresearch-5804-regex-adaptive.json), [원본 및 각 정책의 관측값](../research/results/rtm-autoresearch-5804-regex-adaptive.npz)을 저장했다. 검사를 생략하면 −1, 검사하면 선택한 시점의 0 또는 1만 후속 예측을 고르는 데 사용할 수 있다.
