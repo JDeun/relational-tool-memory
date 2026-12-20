@@ -35945,3 +35945,7 @@ R5910에서 검사 오보율을 과거와 공유하는지에 따라 이력 활�
 [강도 실험](../research/evaluations/rtm_amplitude_run.py)은 R5903과 같은 모델 입력을 재사용하고 신뢰 결정 자체는 전달하지 않는다. [실행 후 판독](../research/evaluations/rtm_amplitude_plan.py)에서 각 표시의 쓰기 여부를 적용한다. [합성 실험](../tests/test_amplitude_run.py)에서 신호를 네 배로 키울 때 같은 위치 이외의 상태가 달라지지 않고, [선택기 검사](../tests/test_amplitude_gate.py)에서 과거와 평가 자료가 구분됨을 확인했다.
 
 [계산 코드](../research/evaluations/rtm_amplitude_selection.py) · [실험 정보](../research/results/rtm-autoresearch-5915-prefix-amplitude-selection.json) · [원본 배열](../research/results/rtm-autoresearch-5915-prefix-amplitude-selection.npz)
+
+#### R5916·5917 실행 중 고정한 채점 절차
+
+[채점](../research/evaluations/rtm_amplitude_score.py)은 쓰지 않는 대조의 위치를 여섯 번째로 고정하고 두 표시를 합치기 전의 결정부터 검사한다. [재현](../research/evaluations/rtm_amplitude_verify.py)은 고정한 각 표시의 선택에 따라 해당 로짓을 직접 찾아 보정 전 점수와 대조한다. [합성 시험](../tests/test_amplitude_score.py)에는 항상 보류하거나 항상 쓰는 선택기, 강도 변경, 미승인 검사 거부가 포함된다. 두 백본의 새 원시 출력이 모두 도착한 뒤 R5918의 확인표와 예측을 별도로 고정하고 R5919를 평가한다.
