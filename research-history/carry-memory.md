@@ -5272,6 +5272,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6217-확인-위치와-선택이-갈린-경우의-승률을-검산했다)에서 계산 복원과 회귀 시험을 확인한다.
 
+## R6218 확인할 수 없을 때 더 유력한 해석만 썼다
+
+[검증 기록](experience-trust-followup.md#r6218-확인할-수-없을-때-더-유력한-해석만-썼다)에서 해석 선택과 판독 횟수를 확인한다.
+
+## R6219 검사하지 않은 시점의 방향과 상태를 함께 집계했다
+
+[검증 기록](experience-trust-followup.md#r6219-검사하지-않은-시점의-방향과-상태를-함께-집계했다)에서 시점과 확률 질량을 확인한다.
+
+## R6220 같은 관측과 상태에서 가능한 최소 비용을 계산했다
+
+[검증 기록](experience-trust-followup.md#r6220-같은-관측과-상태에서-가능한-최소-비용을-계산했다)에서 제한된 정보의 비용 하한을 확인한다.
+
+## R6221 한 번의 내부 쓰기로 외부 계산과의 차이를 대부분 줄였다
+
+[검증 기록](experience-trust-followup.md#r6221-한-번의-내부-쓰기로-외부-계산과의-차이를-대부분-줄였다)에서 판독별 비용과 개선 기준을 확인한다.
+
+## R6222 부호와 절댓값을 이용해 최소 비용을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6222-부호와-절댓값을-이용해-최소-비용을-검산했다)에서 두 계산의 일치를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7246,6 +7266,11 @@ python research/evaluations/rtm_repair_quota_risk.py
 python research/evaluations/rtm_repair_quota_path.py
 python research/evaluations/rtm_repair_quota_detail.py
 python research/evaluations/rtm_repair_quota_verify.py
+python research/evaluations/rtm_repair_axis_plan.py
+python research/evaluations/rtm_repair_axis_mass.py
+python research/evaluations/rtm_repair_axis_risk.py
+python research/evaluations/rtm_repair_axis_detail.py
+python research/evaluations/rtm_repair_axis_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
