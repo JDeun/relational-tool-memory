@@ -3576,6 +3576,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 모델의 사전 결정](experience-trust-followup.md#r5795-같은-경보에-대해-두-백본이-과거와-현재-중-어느-쪽을-검사할지-고정했다)에서 확인을 생략하는 이력은 베이즈 추정과 같았고, 검사 대상은 최대 93건 달랐다.
 
+## 과거와 현재 중 한 비트의 관측
+
+[12,288개 정규식 응답](experience-trust-followup.md#r5796-과거를-확인하면-기록-오류를-현재를-확인하면-지속-전환을-분리했다)에서 한 이력에 한 검사만 허용했다. 확인하지 않은 다른 비트로는 결정을 바꿀 수 없다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5064,6 +5068,8 @@ python research/evaluations/rtm_regex_alert_backbone.py qwen "$QWEN" research/re
 python research/evaluations/rtm_regex_alert_backbone.py gemma "$GEMMA" research/results/rtm-autoresearch-5794-regex-alert.json "$NEW_GEMMA_OUT"
 python research/evaluations/rtm_regex_alert_verify.py research/results/rtm-autoresearch-5795-regex-alert-qwen.json 06652468ead642f71870fcd0740c654c018020196872d03d817bda8d75145eb5
 python research/evaluations/rtm_regex_alert_verify.py research/results/rtm-autoresearch-5795-regex-alert-gemma.json b671b3f338735b5e8a0e5087d092cb0211e0cedf034290ad51d58d9ac61cd829
+python research/evaluations/rtm_regex_alert_intervene.py
+python -m unittest discover -s tests -p 'test_regex_alert_intervene.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

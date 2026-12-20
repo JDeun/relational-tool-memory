@@ -171,6 +171,12 @@ def verify(v, rows, post):
             check("bayes", conditional[i, j, 7], bayes)
     check("conditional", conditional, np.exp(-np.logaddexp(0, -scores)))
     if post:
+        trace = _get(rows, "trace", (2, 3, n, 16))
+        np.testing.assert_array_equal(trace[:, 0], trace[:, 2])
+        np.testing.assert_array_equal(
+            rows["features"][:, :, -n:, 0], np.stack([trace[:, 0]] * 3)
+        )
+        assert (np.abs(trace[:, 0] - trace[:, 1]).max(-1) > 1e-12).all()
         changed = _get(rows, "changed", (2,), np.int64)
         np.testing.assert_array_equal(changed, [n, n])
         restored = _get(rows, "restored", (2,))

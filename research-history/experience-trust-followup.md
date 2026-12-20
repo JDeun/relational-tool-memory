@@ -34264,3 +34264,11 @@ R5792 채점 전에 기전 분석을 고정한다. 같은 시험 이력과 이�
 각 모델에서 시험과 훈련을 합해 18,432개 쓰기, 55,296개 블록 계산을 수행했다. 마지막 블록의 내부 판독은 맥 CPU의 Qwen 약 4.21초, GB10의 오프라인 CPU 컨테이너에서 Gemma 약 46.41초였다. 캐시와 전체 순전파 표본, 기울기, 일반 입력 6건의 로짓 검사를 통과했다. [독립 검산](../research/evaluations/rtm_regex_alert_verify.py)은 감사 기록을 한 건씩 처리해 사전확률을 다시 계산했고 세 경우의 비용을 열거했다. 최대 수치 차이는 2.45×10⁻¹⁵ 이하였다.
 
 [Qwen 기록](../research/results/rtm-autoresearch-5795-regex-alert-qwen.json)과 [원본 판독·선택](../research/results/rtm-autoresearch-5795-regex-alert-qwen.npz), [Gemma 기록](../research/results/rtm-autoresearch-5795-regex-alert-gemma.json)과 [원본 판독·선택](../research/results/rtm-autoresearch-5795-regex-alert-gemma.npz)을 확인 응답 생성 전에 고정했다.
+
+### R5796 과거를 확인하면 기록 오류를 현재를 확인하면 지속 전환을 분리했다
+
+[두 모델의 사전 행동](https://github.com/JDeun/relational-tool-memory/commit/5c872ee0e2482eefa4cd498d3e80859d8cf495d8)을 고정하고 과거에는 대소문자, 현재에는 줄바꿈에 민감한 정규식을 검사했다. 2,048개 이력에 세 원인과 두 시점을 적용해 12,288번 실행했다. 세 원인의 응답이 00, 10, 11이었고 불일치는 없었다. 이 중 정책이 선택한 응답 하나만 사용할 수 있고, 검사를 생략한 경우 −1을 기록했다. 동일한 검사 결과는 모든 방법이 공유하며 여섯 가지 가능성을 독립 표본으로 세지 않는다.
+
+[실행](../research/evaluations/rtm_regex_alert_intervene.py), [선택하지 않은 비트의 영향 검산](../tests/test_regex_alert_intervene.py), [고정 기록](../research/results/rtm-autoresearch-5796-regex-alert.json), [질의와 전체 응답 및 선택된 관측](../research/results/rtm-autoresearch-5796-regex-alert.npz)을 기록했다.
+
+검사 후에는 같은 비트에 남는 두 원인에 대해 판독을 공유한다. 확정 응답은 가능성이 1인 원인을 사용한다. 이력마다 확인한 실제 비트를 넣도록 입력 함수가 배열도 받게 했고, 정정 전·손상·복원 세 시점의 내부 판독을 보관해 재검산하도록 보완했다. [응답 파일 고정값](../research/evaluations/rtm_regex_alert_reply.py)을 사용한다. 입력이나 주 판정은 변경하지 않았다.

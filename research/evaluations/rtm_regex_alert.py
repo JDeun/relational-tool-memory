@@ -92,10 +92,11 @@ def encode(history, action=0, reply=None):
     if action not in (0, 1, 2) or (action == 0) != (reply is None):
         raise ValueError("A check needs its response")
     if action:
-        if reply not in (0, 1):
+        if not np.isin(reply, [0, 1]).all():
             raise ValueError("Expected binary reply")
-        audit[:, action - 1] = 2 * int(reply) - 1
-        p[:, PAIRS[:, action - 1] != reply] = 0
+        bit = np.broadcast_to(np.asarray(reply, dtype=int), (len(p),))
+        audit[:, action - 1] = 2 * bit - 1
+        p[PAIRS[None, :, action - 1] != bit[:, None]] = 0
         p /= p.sum(1, keepdims=True)
     r = np.column_stack([p, freq, p @ PAIRS])
     return np.column_stack([episode, audit, 2 * r - 1]), p

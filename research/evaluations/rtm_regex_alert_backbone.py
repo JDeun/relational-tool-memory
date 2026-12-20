@@ -74,23 +74,25 @@ def answered(reader, v, response):
     rows = []
     restored = []
     changed = []
+    traces = []
     checks = []
     for action, kind in ((2, 0), (1, 2)):
         # The middle world always leaves exactly two candidates.
-        reply = int(response[0, 1, action - 1])
-        v1, p1, z1 = read_states(reader, v["test"], action, reply)
+        reply = response[:, 1, action - 1].copy()
+        ledger = reply.copy()
+        v1, p1, z1 = read_states(reader, v["test"], action, ledger)
         # Independently rewrite an opposite reply. It selects a singleton.
-        wrong, pbad, zbad = read_states(reader, v["test"], action, 1 - reply)
+        ledger[:] = 1 - reply
+        wrong, pbad, zbad = read_states(reader, v["test"], action, ledger)
         assert (pbad[:, 2 - kind] == 1).all()
         different = np.max(np.abs(v1[:, 0] - wrong[:, 0]), axis=-1) > 1e-12
         changed.append(int(different.sum()))
         if not different.all():
             raise ArithmeticError("Unresponsive hidden state")
-        ledger = response[:, 1, action - 1].copy()
-        ledger[:] = 1 - reply
         ledger[:] = response[:, 1, action - 1]
         assert (ledger == reply).all()
-        back, pback, zback = read_states(reader, v["test"], action, int(ledger[0]))
+        back, pback, zback = read_states(reader, v["test"], action, ledger)
+        traces.append(np.stack([v1[:, 0], wrong[:, 0], back[:, 0]]))
         np.testing.assert_array_equal(pback, p1)
         np.testing.assert_array_equal(zback, z1)
         gap = float(abs(back - v1).max())
@@ -100,7 +102,7 @@ def answered(reader, v, response):
         checks.extend([z1[7], zbad[15], zback[-1], z1[-16]])
         group = []
         for i, x in enumerate(v["history"]):
-            train, p, _ = read_states(reader, x, action, reply)
+            train, p, _ = read_states(reader, x, action, int(task.PAIRS[1, action - 1]))
             features = np.concatenate([train, v1])
             prior = np.concatenate([p, p1])
             result = fit(features, prior, v["labels"][i], kind)
@@ -115,6 +117,7 @@ def answered(reader, v, response):
     return {
         **{k: np.stack([r[k] for r in rows], axis=1) for k in rows[0]},
         "restored": np.array(restored),
+        "trace": np.stack(traces),
         "changed": np.array(changed),
     }, np.stack(checks)
 
