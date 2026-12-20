@@ -40276,3 +40276,176 @@ R6358의 50% 오류에서 이력 대조가 충분히 큰 묶음에 유리했다.
 - R6357의 약화 점수로 확인 대상을 정한다. 두 연결 모두 원래 방향일 때의 점수에 sigmoid를 적용한 값을 문장의 첫 동작 확률로 추정한다. 이 대리값을 한 번 정하고 이력 대조 효과를 예측하는 동안 유지한다. 모형은 새 정답, 도구의 현재 설정, 실제 이력의 마지막 원본을 볼 수 없다. 이력 및 승자 분포와 오류 확률, 평균 주변 변화율은 모든 방법에 제공한다. 가정한 이력별로 점검할 동작이 더 자주 변할 확률을 계산해 성공률을 추정한다. 관측된 이력에서 가능한 두 원본에 대해 사후확률로 평균한다.
 - R6360에서 과거를 복구할 때의 예상 이익과 현재 위험 상위 하나를 검사할 때의 예상 이익을 비교한다. 현재 위험순으로 정렬한 누적확률의 거듭제곱 차이로 가장 높은 순위의 기대 이익을 구한다. 같은 값이면 현재 검사를 고른다. 모든 13개 방법에 적용하고 선택을 먼저 고정한다. R6361에서 실제 정답으로 계산한 평균을 항상 과거 확인, 항상 현재 상위 한 건 확인, 현재 무작위 확인과 비교한다. R6362에서 순위와 사후확률을 다른 식으로 검산한다. R6363에서 실제 정답으로 각 관측 이력마다 유리한 쪽을 고를 수 있다고 가정한 상한과의 차이를 구한다.
 - 예측은 16건에서는 대체로 현재 검사, 256건에서는 이력에 따라 두 선택이 갈린다는 것이다. 각 조건에서 유리한 고정 방식(항상 과거 또는 항상 현재 위험 상위)을 기준으로 내부 모델 두 종류와 두 시드 모두에서 아홉 조건 평균 +0.05%p 이상, 개별 조건 최대 손실 0.2%p 이내여야 선택적 대조의 개선으로 표시한다. 외부 대조 최고보다 평균 1%p 이상 높아야 내부 고유 이득으로 구분한다. 동일한 모의 환경에서 얻은 조건부 근거로 제한한다.
+
+### R6347 새 요청에서 확인할 동작과 미룰 동작을 각각 묻기로 했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/41d0549444cd2d6247eeb76584c880acc065c9ae)에 따라 [여섯 새 도구](../research/evaluations/rtm_repair_dual_tools.py)의 두 동작씩을 사용했다. bisect, heapq, struct, zlib, xml.etree, array는 이번 학습 도구와 겹치지 않는다. zlib에서는 실제 압축 결과 중 앞 두 바이트와 끝 네 바이트를 기록했다. [영어와 한국어 공지](../research/evaluations/rtm_repair_dual_text.py)는 각각 12쌍이다. 한 쌍의 두 문장에 같은 동작 두 가지를 같은 순서로 언급하고 확인할 대상을 뒤집었다. 예를 들어 정수를 저장할 바이트 순서와 필드 사이에 끼우는 패딩 중 어느 쪽을 지금 점검할지 다르게 말했다.
+
+각 공지는 독립적으로 섞었다. 다른 문장, 쌍 번호, 새 정답을 모델에 넣지 않았다. 질문 및 선택지는 영어로 유지했다. 과거 입력으로 모의 설정을 바꿔 가며 라이브러리 출력을 읽었다. 예전 R6293의 개발 48건과 당시 시험 48건을 합친 96건을 이번 개발 자료로 재분류했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_data.py) · [실험 정보](../research/results/rtm-autoresearch-6347-prefix-repair-dual-data.json) · [원본 배열](../research/results/rtm-autoresearch-6347-prefix-repair-dual-data.npz)
+
+### R6348 Qwen에서 확인과 보류의 두 질문을 모두 읽었다
+
+로컬 맥의 Qwen3.5 0.8B Base에서 확인 질문 96개, 과거 48개, 보류 질문 96개, 일반 문항 48개를 처리했다. 각 수에는 두 선택지 순서가 포함된다. 동결된 모델의 마지막 블록 상태와 두 선택지 로짓을 읽는 데 적재를 포함해 303.01초가 걸렸다. 도구를 호출하지 않고 같은 문장을 추가로 읽는 비용이 든다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6348-prefix-repair-dual-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6348-prefix-repair-dual-qwen.npz)
+
+### R6349 Gemma에서 확인과 보류의 두 질문을 모두 읽었다
+
+GB10의 Gemma 4 E2B에서 확인 질문 96개, 과거 48개, 보류 질문 96개, 일반 문항 48개를 처리했다. 각 수에는 두 선택지 순서가 포함된다. 동결된 모델의 마지막 블록 상태와 두 선택지 로짓을 읽는 데 적재를 포함해 75.39초가 걸렸다. 도구를 호출하지 않고 같은 문장을 추가로 읽는 비용이 든다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6349-prefix-repair-dual-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6349-prefix-repair-dual-gemma.npz)
+
+### R6350 Qwen에서 두 질문의 차이를 첫 검사로 연결했다
+
+기존 R6294에서 읽어 둔 문장 96개와 과거 개입 기록을 사용했다. 확인 점수에서 과거 두 동작의 중점을 뺀 값, 확인과 보류의 점수 차이 절반, 과거 방향으로의 투영 및 투영 차이 절반, 처음 두 값에 과거 점수 간격 절반을 곱한 값으로 기억별 특징 여섯 개를 만들었다. 훈련 자료에서만 척도를 추정했다. 이력에서 읽은 신뢰와 실제 과거 출력으로 구한 방향을 곱한 뒤, 두 기억의 열두 값에서 마지막 MLP 입력의 변경 벡터를 학습했다. 확인 질문의 두 표시 순서에서 쓰기 전후 점수 변화를 읽는다.
+
+각 시드에서 학습 예시 4,096개를 32건씩 128번 제시했다. 두 시드의 학습과 모든 대조 및 검증을 합쳐 78.78초였다. 입력 변경량은 원래 길이의 10% 이내였고 시드별 전체 모델 재실행 24건의 최대 로짓 오차는 0.000025 이하였다. 일반 문항에서 쓰기를 강제하면 24건 중 14건씩 선택이 바뀌었다. 비활성 경로에서는 바뀌지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_run.py) · [실험 정보](../research/results/rtm-autoresearch-6350-prefix-repair-dual-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6350-prefix-repair-dual-apply-qwen.npz)
+
+### R6351 Gemma에서 두 질문의 차이를 첫 검사로 연결했다
+
+기존 R6295에서 읽어 둔 문장 96개와 과거 개입 기록을 사용했다. 확인 점수에서 과거 두 동작의 중점을 뺀 값, 확인과 보류의 점수 차이 절반, 과거 방향으로의 투영 및 투영 차이 절반, 처음 두 값에 과거 점수 간격 절반을 곱한 값으로 기억별 특징 여섯 개를 만들었다. 훈련 자료에서만 척도를 추정했다. 이력에서 읽은 신뢰와 실제 과거 출력으로 구한 방향을 곱한 뒤, 두 기억의 열두 값에서 마지막 MLP 입력의 변경 벡터를 학습했다. 확인 질문의 두 표시 순서에서 쓰기 전후 점수 변화를 읽는다.
+
+각 시드에서 학습 예시 4,096개를 32건씩 128번 제시했다. 두 시드의 학습과 모든 대조 및 검증을 합쳐 108.01초였다. 입력 변경량은 원래 길이의 10% 이내였고 시드별 전체 모델 재실행 24건의 최대 로짓 오차는 0.000016 이하였다. 일반 문항에서 쓰기를 강제하면 24건 중 11건과 9건 선택이 바뀌었다. 비활성 경로에서는 바뀌지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_run.py) · [실험 정보](../research/results/rtm-autoresearch-6351-prefix-repair-dual-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6351-prefix-repair-dual-apply-gemma.npz)
+
+### R6352 정답을 보기 전에 한 시드에서 고유 이득 기준이 불가능함을 확인했다
+
+[열세 가지 선택을 저장했다](https://github.com/JDeun/relational-tool-memory/commit/8f1d57757b9b45dcd39ba5e676e480ee5e15fb3f). 모든 방법에 확인·보류와 보기 순서 두 가지를 제공했다. 외부는 확인 원점수, 과거 평균 차감, 확인·보류의 차이, 두 정규화 점수의 합, 문장 상태 차이를 읽는 ridge, 같은 특징을 쓰는 선형과 tanh를 포함한다. 내부는 동결된 마지막 층을 한 번 더 계산한다. 같은 정보원과 읽기 횟수를 허용했으며 계산량은 방법마다 다르다.
+
+[상한 코드](../research/evaluations/rtm_repair_dual_bound.py)는 이력과 두 기억의 연결마다 선택이 다른 경우에만 가능한 이익을 더한다. 두 연결이 반대이면 일곱 번째 결과의 양쪽 확률 차이를 반영한다. 이력과 연결이 달라도 같은 문장의 확인 대상은 고정된다는 조건으로 한 번 더 제한했다. 가장 작은 상한은 네 실행 모두 외부 tanh와 비교할 때 나왔다.
+
+|모델과 시드|선택 불일치|이력별 상한|문장별 상한|
+|---|---:|---:|---:|
+|Qwen 634702|9.10%|2.09%p|1.64%p|
+|Qwen 634703|5.03%|0.89%p|0.84%p|
+|Gemma 634702|9.98%|2.16%p|1.81%p|
+|Gemma 634703|13.16%|2.36%p|2.02%p|
+
+Qwen 두 번째 시드에서 이 선택 조합은 어떤 문장 정답을 넣어도 외부 tanh를 1%p 앞설 수 없다. 이는 이번 선택들의 한계다. [합성 자료 전수 시험](../tests/test_repair_dual_bound.py)으로 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6352-prefix-repair-dual-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6352-prefix-repair-dual-policy.npz)
+
+### R6353 선택한 동작의 응답만 반영해 두 설정 예측을 고정했다
+
+기준 입력 24회와 현재 네 설정 및 선택별 호출 48회의 실제 라이브러리 반환값을 읽었다. 한 요청에 노출되는 검사 결과는 한쪽뿐이다. 그 동작의 설정을 교체하고 다른 동작의 이전 설정을 유지했다. [분기별 예측을 저장한 커밋](https://github.com/JDeun/relational-tool-memory/commit/6ca265fe73f4544d3ed894349e17d5ab85b3ee8b) 뒤에 목표 입력을 호출했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_probe.py) · [실험 정보](../research/results/rtm-autoresearch-6353-prefix-repair-dual-probe.json) · [원본 배열](../research/results/rtm-autoresearch-6353-prefix-repair-dual-probe.npz)
+
+### R6354 두 질문의 차이가 도움을 주었지만 외부 계산을 앞서지 못했다
+
+목표 입력 24회를 실행했다. 두 동작 출력이 모두 맞아야 한다. 48건과 네 이전 설정, 네 연결, 이력 64개 및 세 환경의 확률을 합산했다. 주변 변화율 두 쌍마다 동시 변화율을 두 가지로 바꿨다. R6346에서 보였듯 한 번 검사하면 같은 주변 변화율에서 결과는 같다. 네 조건이 독립된 네 증거라는 뜻은 아니다.
+
+|첫 검사 한 번|Qwen|Gemma|
+|---|---:|---:|
+|쓰기 제거|61.38%|61.38%|
+|기존 중점 제거|65.37%|64.90%|
+|두 질문 차이 항 제거|64.87%|64.46%|
+|개별 기억만|66.05%|64.49%|
+|관계 기억만|65.38%|64.49%|
+|두 질문과 두 기억 결합|66.28%|65.46%|
+|외부 원점수|64.35%|66.73%|
+|외부 과거 평균 차감|65.13%|65.23%|
+|외부 두 질문 차이|66.13%|65.54%|
+|외부 두 정규화 점수의 합|66.64%|65.30%|
+|외부 ridge|60.78%|61.97%|
+|외부 선형|66.42%|66.37%|
+|외부 tanh|66.27%|66.02%|
+
+기존 내부 방식보다 Qwen +0.91%p, Gemma +0.55%p 올랐다. 질문 차이 항을 0으로 둔 대조보다도 네 실행 모두 0.5%p 이상 개선됐다. 두 연결이 원래 방향일 때 영어 24건과 한국어 24건의 적중은 Qwen 첫 시드 18·14건, 두 번째 17·15건, Gemma 첫 시드 15·15건, 두 번째 15·16건이다. 반대 요청을 모두 맞힌 쌍은 Qwen 8·8쌍, Gemma 7·7쌍이었다. 기존 내부는 각각 5·7쌍과 7·8쌍이었다.
+
+Qwen 두 번째 시드는 개별 기억만 쓰는 방법에 밀렸다. Gemma 두 시드는 두 문장을 모두 맞히는 수가 늘지 않았다. **네 실행 중 첫 Qwen만 여섯 개선 기준을 모두 통과했다.** 외부 최고 대비 격차 및 도구별 기준은 네 실행 모두 미달했다. 각 모델의 외부 최고 조합은 결과를 보고 고른 값이다. 한 방법으로 고정한 외부 선형도 두 시드 평균에서 양쪽 내부를 앞섰다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_score.py) · [실험 정보](../research/results/rtm-autoresearch-6354-prefix-repair-dual-score.json) · [원본 배열](../research/results/rtm-autoresearch-6354-prefix-repair-dual-score.npz)
+
+### R6355 두 질문과 과거 예시의 거리를 이용해 다시 계산했다
+
+투영 내적을 두 과거 예시까지의 제곱거리 차로 바꾸어 계산했다. 문장 차이의 ridge를 예시별 커널 대신 입력 차원의 연립방정식으로 풀고 외부 분류기와 직접 점수도 다시 만들었다. 외부 학습 로짓의 최대 차이는 0.00000116 이하였다. 어느 쪽이 더 자주 변하는지를 맞힐 확률로 재구성한 두 출력의 성공률은 실제 출력 대조와 최대 $3.34 × 10^{-16}$ 이내로 일치했다. [단위 시험](../tests/test_repair_dual.py)도 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6355-prefix-repair-dual-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6355-prefix-repair-dual-verify.npz)
+
+### R6356 가장 최근의 관측 한 건만 고치자 점수가 복원됐다
+
+이력의 마지막 비트를 반대로 읽으면 합산 점수가 Qwen에서 1.33%p, Gemma에서 1.41%p 내려갔다. 원래 기록을 다시 읽어 같은 이력의 선택을 적용하면 점수가 일치했다. R6350/51에서는 각 시드 48건의 쓰기 벡터를 대조하고 그중 여섯 건에서 잘못된 이력을 적용한 출력 및 정정 후 숨은 상태와 로짓까지 재실행했다. 마지막 비트는 과거의 관측이며 현재 도구 반환값과 구분한다. 저장 장치 장애 복구나 일반 대화에서의 자동 경로 판단은 시험하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6356-prefix-repair-dual-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6356-prefix-repair-dual-audit.npz)
+
+### R6357 최근 관측을 그대로 쓰거나 약화하거나 무시하는 결정을 비교했다
+
+[계획](https://github.com/JDeun/relational-tool-memory/commit/c4d5cc96361f2d6dd772a04b30e7db995b395407)은 R6354의 새 목표 채점 전에 고정했다. R6354의 결과와 같은 문장을 사용한 별도 조건 분석이다. 이력 여섯 건 중 마지막 관측이 각각 0%, 25%, 50% 확률로 뒤집힌다고 가정했다. 그대로 신뢰하거나, 앞선 다섯 관측만으로 점수를 평균하거나, 오류 확률을 반영해 두 원본 후보의 점수를 평균하거나, 추가 비용으로 원본을 정확히 복구한다. 세 환경을 섞은 분포와 각각의 오류 확률을 모든 방법에 제공했다. 약화는 0%에서 원본 신뢰, 50%에서 마지막 관측 무시와 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_trust.py) · [실험 정보](../research/results/rtm-autoresearch-6357-prefix-repair-dual-trust.json) · [원본 배열](../research/results/rtm-autoresearch-6357-prefix-repair-dual-trust.npz)
+
+### R6358 여러 요청이 공유하는 기록 한 건을 언제 다시 확인할까
+
+현재 요청마다 도구 한쪽은 이미 확인할 예산이 있다. 남은 한 번을 공통 이력의 원본 한 건에 쓰면 모든 요청에서 첫 선택을 바꿀 수 있다. 현재 요청 하나를 더 검사하면 그 요청의 두 결과를 모두 복구한다. 다른 요청은 바꾸지 못하므로 평균 개선의 상한은 요청당 $1/N$이다. 이력 조회가 완벽하고 비용이 현재 검사 한 번과 같다고 가정한다.
+
+|마지막 기록 오류 확률|모델|그대로 신뢰|무시|약화|과거 대조|현재 한 건의 이득 상한을 넘는 최소 공유 건수 두 시드|
+|---|---|---:|---:|---:|---:|---:|
+|25%|Qwen|65.95%|65.80%|65.90%|66.28%|340, 275|
+|25%|Gemma|65.10%|64.96%|65.10%|65.46%|267, 332|
+|50%|Qwen|65.62%|65.80%|65.80%|66.28%|198, 214|
+|50%|Gemma|64.75%|64.96%|64.96%|65.46%|189, 217|
+
+과거 대조의 이득 $d$는 대조 후 성공률에서 대조하지 않는 세 방법의 가장 높은 평균을 뺀다. $d>0$이면 $N>1/d$일 때 과거 대조가 위 상한까지 넘는다. 이 경계는 충분조건이다. 실제 현재 검사 이득이 더 작으면 더 적은 공유 건수에서도 과거 확인이 이길 수 있다.
+
+오류율 50%에서 한 건이면 현재 검사가 100%였다. 256건이면 내부 두 모델과 두 시드에서 이력 대조가 상한을 넘었다. 같은 현상은 외부 정규화 점수 합과 외부 선형에서도 네 번 모두 관찰됐다. 외부 과거 평균 차감은 네 번 모두 넘지 못했다. 오류율 25%에서 내부는 네 번 모두 256건으로는 상한을 넘지 못했다. 이 실험에는 기록 조회 오류와 비용의 차이, 다른 요청까지 동시에 바꾸는 현재 검사 정책은 포함되지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_reuse.py) · [실험 정보](../research/results/rtm-autoresearch-6358-prefix-repair-dual-reuse.json) · [원본 배열](../research/results/rtm-autoresearch-6358-prefix-repair-dual-reuse.npz)
+
+### R6359 숨은 상태 경로를 정수로 세어 공유 건수의 경계를 확인했다
+
+세 환경에서 일곱 번의 숨은 상태와 관측 경로를 열거했다. 전이는 25, 관측은 5를 공통 분모로 두었다. 고정한 선택에 대해 원본과 오염본의 성공 횟수를 정수 가중치로 더하고 경계는 분수로 계산했다. 모든 방식의 정수 경계가 일치했고 성공률 차이는 최대 $2.23 × 10^{-16}$ 이하였다. [공유 이력과 조건부 확률 시험](../tests/test_repair_dual_shared.py)을 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_exact.py) · [실험 정보](../research/results/rtm-autoresearch-6359-prefix-repair-dual-exact.json) · [원본 배열](../research/results/rtm-autoresearch-6359-prefix-repair-dual-exact.npz)
+
+### R6360 과거 원본과 현재 위험 상위 한 건 중 하나를 고르도록 했다
+
+[사후 탐색 계획](https://github.com/JDeun/relational-tool-memory/commit/689507f5f6103ba301568ee7e518fadba63fe724)에 따라 오류 확률을 10%, 35%, 45%, 묶음 크기를 16, 64, 256으로 바꿨다. 각 요청과 연결은 192가지에서 독립적으로 균등 추출한다. 같은 관측 이력에 대해 복구했을 때와 약화한 상태로 썼을 때 어느 쪽이 더 자주 변하는 동작을 맞힐지 추정한다. 두 기억이 모두 원래 방향일 때 얻은 점수에 sigmoid를 적용해 첫 동작을 가리킬 확률을 대신한다. 참조할 수 있는 이력 분포와 오류율을 제공한다. 학습한 확률 보정이나 자동 오류율 추정은 없다.
+
+현재 검사를 고르면 첫 응답을 받기 전에 남을 위험이 가장 높다고 추정한 요청을 고른다. 한 순위의 누적확률이 그 직전에 $a$, 그 순위까지 $b$이면 그 순위가 가장 높게 뽑힐 확률은 $b^N-a^N$이다. 동점은 균등 배정한다. 관측 이력별로 두 방식의 기대 이득을 비교해 [선택을 저장했다](https://github.com/JDeun/relational-tool-memory/commit/05379fa84fa25515600ce3c282cf047bf354528f). [작은 묶음 전수 시험](../tests/test_repair_dual_order.py)으로 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_select.py) · [실험 정보](../research/results/rtm-autoresearch-6360-prefix-repair-dual-select.json) · [원본 배열](../research/results/rtm-autoresearch-6360-prefix-repair-dual-select.npz)
+
+### R6361 선택적 검증은 한 모델에서만 개선 기준을 통과했다
+
+각 오류율과 묶음 크기에서 항상 과거를 확인하는 경우와 항상 현재 위험 상위 한 건을 확인하는 경우 중 더 높은 점수를 기준으로 삼았다. 표의 왼쪽은 이력 대조를 선택한 비율, 오른쪽은 이 기준 대비 두 시드 평균 변화다.
+
+|오류율과 묶음 크기|Qwen|Gemma|
+|---|---:|---:|
+|모든 오류율, 16건|0% / 0%p|0% / 0%p|
+|10%, 64건|1.89% / +0.001%p|6.88% / +0.002%p|
+|35%, 64건|31.80% / +0.159%p|19.00% / +0.096%p|
+|45%, 64건|33.29% / +0.188%p|19.90% / +0.099%p|
+|10%, 256건|36.98% / +0.087%p|26.48% / +0.063%p|
+|35%, 256건|62.47% / +0.140%p|50.43% / −0.007%p|
+|45%, 256건|60.98% / +0.152%p|55.38% / −0.014%p|
+
+아홉 조건에서 Qwen은 시드별 +0.072%p와 +0.090%p로 0.05%p를 넘었다. Gemma는 +0.044%p와 +0.009%p에 머물렀다. 조건별 손실 한도는 모두 지켰다. 내부 선택의 전체 평균은 Qwen 67.14%, Gemma 66.25%였고, 같은 선택 규칙을 허용한 외부 조합의 두 시드 평균 최고값은 67.47%, 67.50%였다. **공통 개선과 내부 고유 이득은 미달했다.**
+
+[계산 코드](../research/evaluations/rtm_repair_dual_utility.py) · [실험 정보](../research/results/rtm-autoresearch-6361-prefix-repair-dual-utility.json) · [원본 배열](../research/results/rtm-autoresearch-6361-prefix-repair-dual-utility.npz)
+
+### R6362 동점과 이력 확률을 두 번째 계산으로 검산했다
+
+R6359의 정수 경로 가중치로 실제 원본 후보와 관측 이력의 결합 확률을 다시 계산했다. 순위별로 요소를 정렬하는 대신 서로 다른 우선순위를 묶어 검사한 요청의 평균 이득을 구했다. 최초 검산에서 요청과 연결을 조합할 배열 축이 하나 부족해 중단했다. 요청·연결·승자 축을 분리한 뒤 재실행했다. 평균 성공률과 조건별 기대값, 검사 대상의 예상 이득이 최대 $6.67 × 10^{-16}$ 이내로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_check.py) · [실험 정보](../research/results/rtm-autoresearch-6362-prefix-repair-dual-check.json) · [원본 배열](../research/results/rtm-autoresearch-6362-prefix-repair-dual-check.npz)
+
+### R6363 두 선택을 유지하면 더 개선할 여지가 작았다
+
+실제 문장 정답을 알고 각 관측 이력·오류율·묶음 크기에서 두 검사 방식 중 기대 점수가 높은 쪽을 고를 수 있다고 가정했다. 첫 선택과 현재 추가 검사의 우선순위는 고정했다.
+
+|아홉 조건과 두 시드 평균|Qwen|Gemma|
+|---|---:|---:|
+|실제 선택|67.136%|66.251%|
+|정답을 보고 고르는 상한|67.152%|66.280%|
+|남는 개선 폭|0.017%p|0.029%p|
+|과거를 확인할 기회를 놓쳐 생긴 손실|0.016%p|0.023%p|
+
+이 두 방식 사이에서 선택만 개선해도 현재 외부 최고 점수에 이르기 어렵다. 첫 검사 대상을 고르는 방법, 현재 검사 배정, 동작 간 정보 공유를 바꾸면 적용되지 않는 상한이다.
+
+[계산 코드](../research/evaluations/rtm_repair_dual_regret.py) · [실험 정보](../research/results/rtm-autoresearch-6363-prefix-repair-dual-regret.json) · [원본 배열](../research/results/rtm-autoresearch-6363-prefix-repair-dual-regret.npz)

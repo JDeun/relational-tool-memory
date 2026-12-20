@@ -5788,6 +5788,74 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6346-동시에-바뀌는-확률이-첫-검사-성과에서-사라지는-이유를-검산했다)에서 동시 변화율과 첫 검사 확률의 관계를 확인한다.
 
+## R6347 새 요청에서 확인할 동작과 미룰 동작을 각각 묻기로 했다
+
+[검증 기록](experience-trust-followup.md#r6347-새-요청에서-확인할-동작과-미룰-동작을-각각-묻기로-했다)에서 문장 분리와 과거 개입의 구성 범위를 확인한다.
+
+## R6348 Qwen에서 확인과 보류의 두 질문을 모두 읽었다
+
+[검증 기록](experience-trust-followup.md#r6348-qwen에서-확인과-보류의-두-질문을-모두-읽었다)에서 두 질문의 배치와 실행 비용을 확인한다.
+
+## R6349 Gemma에서 확인과 보류의 두 질문을 모두 읽었다
+
+[검증 기록](experience-trust-followup.md#r6349-gemma에서-확인과-보류의-두-질문을-모두-읽었다)에서 두 질문의 배치와 실행 비용을 확인한다.
+
+## R6350 Qwen에서 두 질문의 차이를 첫 검사로 연결했다
+
+[검증 기록](experience-trust-followup.md#r6350-qwen에서-두-질문의-차이를-첫-검사로-연결했다)에서 동결 모델과 새 쓰기 행렬의 학습 및 일반 문항을 확인한다.
+
+## R6351 Gemma에서 두 질문의 차이를 첫 검사로 연결했다
+
+[검증 기록](experience-trust-followup.md#r6351-gemma에서-두-질문의-차이를-첫-검사로-연결했다)에서 동결 모델과 새 쓰기 행렬의 학습 및 일반 문항을 확인한다.
+
+## R6352 정답을 보기 전에 한 시드에서 고유 이득 기준이 불가능함을 확인했다
+
+[검증 기록](experience-trust-followup.md#r6352-정답을-보기-전에-한-시드에서-고유-이득-기준이-불가능함을-확인했다)에서 실제 선택과 정답 공개 전의 상한을 확인한다.
+
+## R6353 선택한 동작의 응답만 반영해 두 설정 예측을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6353-선택한-동작의-응답만-반영해-두-설정-예측을-고정했다)에서 실제 개입 응답과 예측 순서를 확인한다.
+
+## R6354 두 질문의 차이가 도움을 주었지만 외부 계산을 앞서지 못했다
+
+[검증 기록](experience-trust-followup.md#r6354-두-질문의-차이가-도움을-주었지만-외부-계산을-앞서지-못했다)에서 모든 대조와 사전 기준별 실패를 확인한다.
+
+## R6355 두 질문과 과거 예시의 거리를 이용해 다시 계산했다
+
+[검증 기록](experience-trust-followup.md#r6355-두-질문과-과거-예시의-거리를-이용해-다시-계산했다)에서 외부 계산과 성공률 검산을 확인한다.
+
+## R6356 가장 최근의 관측 한 건만 고치자 점수가 복원됐다
+
+[검증 기록](experience-trust-followup.md#r6356-가장-최근의-관측-한-건만-고치자-점수가-복원됐다)에서 잘못된 이력과 복원 범위를 확인한다.
+
+## R6357 최근 관측을 그대로 쓰거나 약화하거나 무시하는 결정을 비교했다
+
+[검증 기록](experience-trust-followup.md#r6357-최근-관측을-그대로-쓰거나-약화하거나-무시하는-결정을-비교했다)에서 관측을 약화하는 방식과 양쪽 경계를 확인한다.
+
+## R6358 여러 요청이 공유하는 기록 한 건을 언제 다시 확인할까
+
+[검증 기록](experience-trust-followup.md#r6358-여러-요청이-공유하는-기록-한-건을-언제-다시-확인할까)에서 공유 건수의 충분조건과 외부 대조를 확인한다.
+
+## R6359 숨은 상태 경로를 정수로 세어 공유 건수의 경계를 확인했다
+
+[검증 기록](experience-trust-followup.md#r6359-숨은-상태-경로를-정수로-세어-공유-건수의-경계를-확인했다)에서 정수 경계 검산을 확인한다.
+
+## R6360 과거 원본과 현재 위험 상위 한 건 중 하나를 고르도록 했다
+
+[검증 기록](experience-trust-followup.md#r6360-과거-원본과-현재-위험-상위-한-건-중-하나를-고르도록-했다)에서 첫 응답 전에 정한 두 가지 검사 정책을 확인한다.
+
+## R6361 선택적 검증은 한 모델에서만 개선 기준을 통과했다
+
+[검증 기록](experience-trust-followup.md#r6361-선택적-검증은-한-모델에서만-개선-기준을-통과했다)에서 조건별 과거 대조 비율과 개선 실패를 확인한다.
+
+## R6362 동점과 이력 확률을 두 번째 계산으로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6362-동점과-이력-확률을-두-번째-계산으로-검산했다)에서 묶음별 동점과 정수 경로 검산을 확인한다.
+
+## R6363 두 선택을 유지하면 더 개선할 여지가 작았다
+
+[검증 기록](experience-trust-followup.md#r6363-두-선택을-유지하면-더-개선할-여지가-작았다)에서 고정된 두 행동 사이의 선택에 남은 여지를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7891,6 +7959,23 @@ python research/evaluations/rtm_repair_follow_damage.py
 python research/evaluations/rtm_repair_midpoint_policy.py
 python research/evaluations/rtm_repair_midpoint_score.py
 python research/evaluations/rtm_repair_midpoint_verify.py
+python research/evaluations/rtm_repair_dual_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dual_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dual_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dual_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dual_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_dual_policy.py
+python research/evaluations/rtm_repair_dual_probe.py
+python research/evaluations/rtm_repair_dual_score.py
+python research/evaluations/rtm_repair_dual_verify.py
+python research/evaluations/rtm_repair_dual_audit.py
+python research/evaluations/rtm_repair_dual_trust.py
+python research/evaluations/rtm_repair_dual_reuse.py
+python research/evaluations/rtm_repair_dual_exact.py
+python research/evaluations/rtm_repair_dual_select.py
+python research/evaluations/rtm_repair_dual_utility.py
+python research/evaluations/rtm_repair_dual_check.py
+python research/evaluations/rtm_repair_dual_regret.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
