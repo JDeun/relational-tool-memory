@@ -14,8 +14,8 @@ MODELS = feed.MODELS
 DEST = data.data.file(6067, "return-feed")
 
 
-def held(table):
-    r = data.sample(table, 606701, N, True)
+def held(table, *, seed=606701):
+    r = data.sample(table, seed, N, True)
     # Use exactly the same loop failures, orientation draws and random quantiles.
     strong = r["error"][0, :, 16:] < 0.2
     other = r["error"][1, :, 16:] < 0.2
@@ -24,7 +24,7 @@ def held(table):
     error = np.tile(r["error"][0:1], (4, 1, 1))
     error[:, :, 8:] = 0.5
     error[1:, :, 16:] = np.where(np.stack([strong, ~strong, other]), 0.09, 0.47)
-    rng = np.random.default_rng([606701, 17])
+    rng = np.random.default_rng([seed, 17])
     state = np.tile(r["state"][0:1], (4, 1, 1, 1))
     tail = state[:, :, 8:]
     dominant = rng.integers(0, 2, (N, 16, 1))

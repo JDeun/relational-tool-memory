@@ -13,13 +13,23 @@ ARMS = ("joint", "uniformWake", "off", "outside", "previous", "formula", "traine
 
 
 @torch.no_grad()
-def execute(name, model, path, out):
+def execute(
+    name,
+    model,
+    path,
+    out,
+    *,
+    first=6068,
+    label="return",
+    source=SOURCE,
+    registration=REG,
+):
     torch.set_num_threads(4)
-    n = {"qwen": 6068, "gemma": 6069}[name]
-    dest = out / f"rtm-autoresearch-{n}-prefix-return-{name}.json"
+    n = {"qwen": first, "gemma": first + 1}[name]
+    dest = out / f"rtm-autoresearch-{n}-prefix-{label}-{name}.json"
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    raw = run.io.load(path, SOURCE)
+    raw = run.io.load(path, source)
     net, tok, rev, _ = run.base.capture.read.reader(name, model, out)
     if net.training or any(p.requires_grad for p in net.parameters()):
         raise ValueError("Expected frozen")
@@ -76,8 +86,8 @@ def execute(name, model, path, out):
             "run": n,
             "name": name,
             "revision": rev,
-            "registration": REG,
-            "source": SOURCE,
+            "registration": registration,
+            "source": source,
             "arms": ARMS,
             "layout": "Frozen final MLP margins and two direct probabilities, shuffled.",
         },
