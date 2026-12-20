@@ -51,7 +51,7 @@ def writer(theta, header, saved):
             last = h[:, -1].float()
             amp = 0.05 * torch.tanh(z).float() * last.norm(dim=-1)
             out = h.clone()
-            out[:, -1] = (last + amp[:, None] * F.normalize(value.float(), dim=0)).to(
+            out[:, -1] = (last + amp[:, None] * F.normalize(value.float(), dim=-1)).to(
                 h.dtype
             )
             return out, alpha

@@ -4012,6 +4012,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [14묶음 검산](experience-trust-followup.md#r5902-다른-도구에-결과를-적용하는-비용을-독립적으로-다시-계산했다)에서 재현 경로를 확인한다.
 
+## R5903 기존 개발 도구에서만 정답 방향을 추정하도록 입력을 고정했다
+
+[중간층 쓰기 방향의 학습 자료](experience-trust-followup.md#r5903-기존-개발-도구에서만-정답-방향을-추정하도록-입력을-고정했다)에서 개발 문항의 두 표시와 그 도구를 제외할 때의 구분을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5663,6 +5667,7 @@ python research/evaluations/rtm_priority_score.py
 PYTHONPATH=research/evaluations python research/evaluations/rtm_priority_verify.py
 python research/evaluations/rtm_priority_sharing_score.py
 PYTHONPATH=research/evaluations python research/evaluations/rtm_priority_sharing_verify.py
+python research/evaluations/rtm_direction_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
