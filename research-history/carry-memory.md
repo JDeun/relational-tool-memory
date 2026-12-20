@@ -3612,6 +3612,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [새 정규식 입력](experience-trust-followup.md#r5804-새-정규식에서-선택한-검사-결과만-허용했다)에서 기대 응답과 12,288번의 실제 결과가 일치했다.
 
+## 절반과 전체 보정에서 응답 정정 후 복원
+
+[두 백본에서 같은 증거를 재기록한 검사](experience-trust-followup.md#r5805-검사-응답을-정정한-뒤-두-보정-강도에서-모두-예측이-돌아왔다)에서 내부 판독값과 두 보정 확률이 원래 값으로 돌아왔다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5122,6 +5126,10 @@ python research/evaluations/rtm_regex_adaptive_backbone.py gemma "$GEMMA" resear
 python research/evaluations/rtm_regex_adaptive_verify.py research/results/rtm-autoresearch-5803-regex-adaptive-gemma.json 25d8e79a3faaaa098e90e6e81f373554f4282e8b27f9272dc787af3064823edc
 python research/evaluations/rtm_regex_adaptive_intervene.py
 python -m unittest discover -s tests -p 'test_regex_adaptive_intervene.py'
+python research/evaluations/rtm_regex_adaptive_backbone.py qwen "$QWEN" research/results/rtm-autoresearch-5802-regex-adaptive.json "$NEW_QWEN_OUT" --responses research/results/rtm-autoresearch-5804-regex-adaptive.json
+python research/evaluations/rtm_regex_adaptive_verify.py research/results/rtm-autoresearch-5805-regex-adaptive-qwen.json 5221be79b2948d33e36272de10d43ae5edb66ff0038db500b2054756dee15f38
+python research/evaluations/rtm_regex_adaptive_backbone.py gemma "$GEMMA" research/results/rtm-autoresearch-5802-regex-adaptive.json "$NEW_GEMMA_OUT" --responses research/results/rtm-autoresearch-5804-regex-adaptive.json
+python research/evaluations/rtm_regex_adaptive_verify.py research/results/rtm-autoresearch-5805-regex-adaptive-gemma.json 0515f4da78a9f948c2f14f815b8d64e0e855a66df3dde919cae0219af222f9a1
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
