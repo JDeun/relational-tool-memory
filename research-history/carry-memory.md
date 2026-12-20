@@ -3596,6 +3596,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [직접 계산과 내부 판독의 차이](experience-trust-followup.md#r5800-직접-계산과의-차이는-검사-선택에서-더-컸다)에서 두 백본 모두 평균 격차의 약 60%가 확인할 시점의 선택에서 생겼다. 같은 이력을 재분석한 결과다.
 
+## 최근 관측을 얼마나 신뢰할지 추정하는 직접 계산
+
+[새 변화 조건의 전수 평가](experience-trust-followup.md#r5801-경험의-유효-기간과-변화-빈도를-함께-추정한-직접-계산이-기대-손실을-303퍼센트-줄였다)에서 두 경우보다 15가지 경우를 함께 고려할 때 3.03% 낮은 평균 손실을 얻었다. 구조 비교는 남아 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5096,6 +5100,8 @@ python research/evaluations/rtm_regex_alert_score.py
 python -m unittest discover -s tests -p 'test_regex_alert_score.py'
 python research/evaluations/rtm_regex_alert_swap.py
 python -m unittest discover -s tests -p 'test_regex_alert_swap.py'
+python research/evaluations/rtm_regex_adaptive_ceiling.py
+python -m unittest discover -s tests -p 'test_regex_adaptive_ceiling.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
