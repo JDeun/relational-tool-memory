@@ -34505,3 +34505,9 @@ R5801은 시험 자료를 열기 전, 3¹²개 관측열을 전수 계산한다.
 [문구와 질문](https://github.com/JDeun/relational-tool-memory/commit/5bdabe8b936a1e375cdf3908e6cbda434ca05766)을 고정하고 맥 CPU에서 Qwen3.5-0.8B-Base를 실행했다. 공백 포함 A와 B의 토큰 번호는 357과 417이다. 79~87토큰의 입력 32개를 패딩 없이 10개 배치로 읽었다. 로딩과 별도 검사 시간을 뺀 질문 처리 시간은 약 45.83초였다. 마지막 은닉 벡터에서 두 선택지를 FP64로 다시 투영한 점수와 실제 로짓의 최대 차이는 0.000027 이하였다. 여섯 일반 입력의 전후 로짓은 일치했다.
 
 [실행 정보](../research/results/rtm-autoresearch-5809-failure-log-qwen.json)와 [입력 토큰·은닉 벡터·로짓 원본](../research/results/rtm-autoresearch-5809-failure-log-qwen.npz)을 채점 전에 고정했다. 모델의 출력 가중치는 포함하지 않는다.
+
+### R5810 Gemma에서 같은 문구를 두 순서로 읽은 출력을 고정했다
+
+[공통 입력](https://github.com/JDeun/relational-tool-memory/commit/5bdabe8b936a1e375cdf3908e6cbda434ca05766)을 GB10 오프라인 CPU 환경에서 Gemma 4 E2B로 실행했다. 공백 포함 A와 B의 토큰 번호는 562와 603이다. 79~88토큰의 질문 32개를 10개 배치로 읽었다. 모델 로딩과 별도 검사 시간을 제외한 판독에 약 71.64초가 걸렸다. 마지막 은닉 벡터에서 다시 계산한 로짓 차이는 최대 0.000015 이하였다. 여섯 일반 입력의 전후 로짓이 일치했다. 원격 파일의 해시와 맥에 저장한 [실행 기록](../research/results/rtm-autoresearch-5810-failure-log-gemma.json) 및 [원본](../research/results/rtm-autoresearch-5810-failure-log-gemma.npz)의 해시를 대조했다.
+
+두 모델의 출력은 같은 문구에 대한 반복 측정이다. 미학습 구현은 네 가지이고 메시지는 구현마다 두 개로 한정한다. 숫자 이력이나 선택지 순서를 독립적인 언어 문제로 더하지 않는다.

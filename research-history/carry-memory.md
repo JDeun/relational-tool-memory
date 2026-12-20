@@ -3632,6 +3632,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실제 오류 문구를 쓴 32개 질문](experience-trust-followup.md#r5809-qwen에서-원문-오류에-대한-두-선택지의-출력을-고정했다)에서 마지막 은닉 상태와 로짓을 채점 전에 저장했다.
 
+## 두 선택지를 읽은 Gemma의 동결 출력
+
+[Qwen과 같은 문구 및 규칙](experience-trust-followup.md#r5810-gemma에서-같은-문구를-두-순서로-읽은-출력을-고정했다)에서 16개 문구를 두 선택지 순서로 판독했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5153,6 +5157,7 @@ python -m unittest discover -s tests -p 'test_failure_log*.py'
 python research/evaluations/rtm_failure_log_prompt.py
 python -m unittest discover -s tests -p 'test_failure_log_prompt.py'
 python research/evaluations/rtm_failure_log_read.py qwen "$QWEN" research/results/rtm-autoresearch-5808-failure-log-prompts.json "$NEW_QWEN_OUT"
+python research/evaluations/rtm_failure_log_read.py gemma "$GEMMA" research/results/rtm-autoresearch-5808-failure-log-prompts.json "$NEW_GEMMA_OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
