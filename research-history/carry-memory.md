@@ -3176,6 +3176,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [유지 비중 80%의 신뢰도 시험](experience-trust-followup.md#r5684-과거-유지에-더-큰-비중을-두자-기존-기준은-통과했으나-새로운-조건에선-미달했다)에서 기존 조건은 통과했지만 새 출처 수와 적중률에서 개선 폭이 작았고 무관한 과거에 취약했다.
 
+## 오래된 적중 이력이 무관한 경우를 따로 처리하면 어떨까
+
+[세 가설 혼합 시험](experience-trust-followup.md#r5685-무관한-과거를-따로-고려하자-과신은-줄었지만-출처가-많아지면-최근만-쓰는-편이-나았다)에서 무관해진 과거의 손해는 줄었지만 새 출처 수에서는 전체 적응 기준을 만족하지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4521,6 +4525,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_poo
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_trust.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_bound.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_prior.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_unrelated.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
