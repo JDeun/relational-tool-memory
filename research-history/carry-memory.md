@@ -3116,6 +3116,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [반복 확인과 기억의 상대 기여](experience-trust-followup.md#r5654-반복-확인과-내부-기억을-함께-사용하면-기본-위험도보다-개선됐지만-직접-집계가-더-정확했다)에서 기본 비율과 최근 기록 대조를 모두 앞서는지 비교한다.
 
+## 경험을 쓰는 방법을 다시 학습하기
+
+[R5655–5657의 두 백본 비교](experience-trust-followup.md#r56555657-기억을-쓰는-방법까지-다시-학습하자-손해-제한을-통과했고-직접-계산과의-차이는-남았다)에서 내부 기억을 다시 학습하고 상태 초기화와 직접 계산을 비교했다. 기록한 환경에서 확인 전과 비용 포함 오차가 모두 줄었다. 모든 비교 방식에 대한 우위는 확인되지 않았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4428,6 +4432,11 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_expanded
 python research/evaluations/rtm_carry_online_budget_confirmation_source_prevalence.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_groups.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_adjusted.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_writer.py qwen "$QWEN_MODEL" research/results research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_writer.py gemma "$GEMMA_MODEL" research/results research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_writer_cost.py research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_learning.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_ablation.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
