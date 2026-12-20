@@ -3344,6 +3344,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5735 전이 시험](experience-trust-followup.md#r5735-서비스-작업-739건에서-최근-빈도가-내부-결합보다-정확했다)에서 모델에 전달한 과거 입력과 같은 기록으로 계산한 빈도를 비교한다.
 
+## 두 백본에서 소요시간만 가리기
+
+[R5736 같은 계수 비교](experience-trust-followup.md#r5736-같은-모델에서-과거-소요시간만-가리면-결과가-달라졌다)에서 기존 16개 입력 중 네 개의 기여를 살펴본다.
+
+## 완료한 예측의 오차에 따른 반영 비중
+
+[R5737 온라인 선택](experience-trust-followup.md#r5737-최근-완료한-예측의-오차로-과거-기록의-비중을-결정했다)에서 고정 비중과 같은 대조를 사용하며 시점별로 과거를 어디까지 볼 수 있었는지 검사한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4740,6 +4748,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_polic
 python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_policy.py test
 python research/evaluations/rtm_carry_online_budget_confirmation_source_service_calibrate.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_service_transfer.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_service_mask.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_service_feedback.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
