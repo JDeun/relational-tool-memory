@@ -34832,3 +34832,9 @@ R5826과 같은 생성기와 네 전이 도구로 시드 582701의 새 8,192묶�
 한 묶음에서 여덟 문구의 우도를 가설마다 곱했다. 세 신뢰도 가설과 두 순서를 고려했고 각 문구의 원인은 그 가설에서 조건화한 후 사후 가중치로 평균했다. 공동 검사를 구매하는 경우 순서에 맞는 가설만 유지한다. 강한 직접 계산도 같은 정보로 신뢰도의 여러 가능성을 남긴다. 이 방식은 1·4·8건에서 얻은 베타 분포와 무정보 가설을 적분한다. 평균 신뢰도 하나로 바꿔 대입하지 않았다.
 
 [혼합과 검사 선택](../research/evaluations/rtm_failure_log_mixture.py), [독립 적분과 전수 조합 검산](../tests/test_failure_log_mixture.py), [19개 방식 설명](../research/results/rtm-autoresearch-5827-failure-log-mixture.json), [검사 전 선택 자료](../research/results/rtm-autoresearch-5827-failure-log-mixture.npz)를 저장했다. 9점 적분과 21점 적분 및 베타 분포 모멘트가 서로 일치했다.
+
+### R5828 구입한 순서 정보만 반영해 가설을 정리하고 개별 검사를 선택했다
+
+[먼저 고정한 판단](https://github.com/JDeun/relational-tool-memory/commit/f5fb66facf048fcdc50bb74a03bfba8eb0f56f8a)을 재현한 후 19개 방법에서 적어도 하나가 구입한 4,358묶음에 대해서만 실제 순서 검사를 실행했다. 구매한 방법은 관측과 맞는 순서의 신뢰도 가설만 유지했다. 개별 검사의 가능한 설정별 응답 158,416개를 실제 연산으로 만들었다. 구매하지 않은 공동·개별 검사의 응답은 모두 별도의 결측 부호로 바꿨다.
+
+[관측과 사후분포](../research/evaluations/rtm_failure_log_mixture_probes.py), [설명](../research/results/rtm-autoresearch-5828-failure-log-mixture-probes.json)과 [구입한 응답 및 후속 선택](../research/results/rtm-autoresearch-5828-failure-log-mixture-probes.npz)을 고정했다.
