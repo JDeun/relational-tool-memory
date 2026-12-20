@@ -5712,6 +5712,62 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6327-판단-전환을-외부-방식에도-허용하자-내부-고유-우위는-남지-않았다)에서 전환 조건을 공유하는 외부 대조 결과를 확인한다.
 
+## R6328 새 도구 여섯 종류의 영어와 한국어 요청을 섞었다
+
+[검증 기록](experience-trust-followup.md#r6328-새-도구-여섯-종류의-영어와-한국어-요청을-섞었다)에서 입력 및 설명의 범위를 확인한다.
+
+## R6329 Qwen3.5 0.8B Base에서 두 선택지 순서를 모두 읽었다
+
+[검증 기록](experience-trust-followup.md#r6329-qwen35-08b-base에서-두-선택지-순서를-모두-읽었다)에서 모델 리비전과 입력 수를 확인한다.
+
+## R6330 Gemma 4 E2B에서 두 선택지 순서를 모두 읽었다
+
+[검증 기록](experience-trust-followup.md#r6330-gemma-4-e2b에서-두-선택지-순서를-모두-읽었다)에서 모델 리비전과 입력 수를 확인한다.
+
+## R6331 Qwen3.5 0.8B Base의 첫 선택 가중치를 고정해 옮겼다
+
+[검증 기록](experience-trust-followup.md#r6331-qwen35-08b-base의-첫-선택-가중치를-고정해-옮겼다)에서 이전 선택의 전이와 일반 문항의 영향을 확인한다.
+
+## R6332 Gemma 4 E2B의 첫 선택 가중치를 고정해 옮겼다
+
+[검증 기록](experience-trust-followup.md#r6332-gemma-4-e2b의-첫-선택-가중치를-고정해-옮겼다)에서 이전 선택의 전이와 일반 문항의 영향을 확인한다.
+
+## R6333 두 모델의 첫 검사 열 가지를 고정했다
+
+[검증 기록](experience-trust-followup.md#r6333-두-모델의-첫-검사-열-가지를-고정했다)에서 검사 선택과 동점 규칙을 확인한다.
+
+## R6334 완전한 과거 기록과 현재의 제한된 검사를 분리했다
+
+[검증 기록](experience-trust-followup.md#r6334-완전한-과거-기록과-현재의-제한된-검사를-분리했다)에서 묶음별 관측 예산과 분포를 확인한다.
+
+## R6335 Qwen3.5 0.8B Base에서 남아 있을 오류를 예측하도록 학습했다
+
+[검증 기록](experience-trust-followup.md#r6335-qwen35-08b-base에서-남아-있을-오류를-예측하도록-학습했다)에서 두 번째 쓰기의 목표와 복원 범위를 확인한다.
+
+## R6336 Gemma 4 E2B에서 남아 있을 오류를 예측하도록 학습했다
+
+[검증 기록](experience-trust-followup.md#r6336-gemma-4-e2b에서-남아-있을-오류를-예측하도록-학습했다)에서 두 번째 쓰기의 목표와 복원 범위를 확인한다.
+
+## R6337 첫 응답을 보기 전에 양쪽 분기의 우선순위를 저장했다
+
+[검증 기록](experience-trust-followup.md#r6337-첫-응답을-보기-전에-양쪽-분기의-우선순위를-저장했다)에서 배분 방식과 비교 한계를 확인한다.
+
+## R6338 검사한 쪽과 추가 검사 뒤의 두 설정을 따로 저장했다
+
+[검증 기록](experience-trust-followup.md#r6338-검사한-쪽과-추가-검사-뒤의-두-설정을-따로-저장했다)에서 두 검사 순서와 예측을 확인한다.
+
+## R6339 재검사 학습은 균등 배분을 이겼고 기존 전환 기준에 미달했다
+
+[검증 기록](experience-trust-followup.md#r6339-재검사-학습은-균등-배분을-이겼고-기존-전환-기준에-미달했다)에서 조건별 두 출력과 요청의 초점 판정을 확인한다.
+
+## R6340 실제 변화 조합을 모두 세어 두 출력의 성공률을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6340-실제-변화-조합을-모두-세어-두-출력의-성공률을-검산했다)에서 전수 검산과 짝지은 재표집 구간을 확인한다.
+
+## R6341 과거 기록과 방금 받은 응답을 각각 바꿔 보았다
+
+[검증 기록](experience-trust-followup.md#r6341-과거-기록과-방금-받은-응답을-각각-바꿔-보았다)에서 과거와 현재의 입력 오류 및 단계별 차이를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7796,6 +7852,20 @@ python research/evaluations/rtm_repair_fifth_switch.py
 python research/evaluations/rtm_repair_fifth_budget.py
 python research/evaluations/rtm_repair_fifth_confirm.py
 python research/evaluations/rtm_repair_fifth_matched.py
+python research/evaluations/rtm_repair_follow_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_follow_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_follow_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_follow_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_follow_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_follow_policy.py
+python research/evaluations/rtm_repair_follow_examples.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_follow_fit.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_follow_fit.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_follow_priority.py
+python research/evaluations/rtm_repair_follow_probe.py
+python research/evaluations/rtm_repair_follow_score.py
+python research/evaluations/rtm_repair_follow_verify.py
+python research/evaluations/rtm_repair_follow_damage.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

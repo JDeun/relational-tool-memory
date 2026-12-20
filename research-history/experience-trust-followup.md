@@ -40059,3 +40059,136 @@ R6339의 네 조건과 평균을 열람한 뒤 정한 진단이다. 두 모델 �
 - R6340에서 요청 네 건의 변화 상태 256가지를 모두 열거하고 R6339의 16가지 관측 방식과 그룹별로 대조한다. 차이가 $10^{-10}$을 넘으면 결과 해석을 중단하고 원인을 고친다. 632805로 256묶음을 짝지어 4096회 재표집한다. 시드, 조건에 같은 추출을 쓰며 문장 자체와 도구 모집단의 불확실성은 포함하지 않는다.
 - R6341에서 과거 32건만 다른 조건의 기록으로 바꾼다. 현재 요청과 이력은 그대로 두고, 같은 주변 변화율에서 동시 변화율이 낮은 환경과 높은 환경을 서로 뒤집는다. 첫 응답도 그대로 둔 채 재검사 우선순위만 다시 읽는다. 추가로 첫 응답만 뒤집는 경우와 둘 다 뒤집는 경우를 비교한다. 예상은 과거 기록만 바꿀 때보다 첫 응답을 잘못 읽을 때 손실이 크고, 두 모델 모두 과거가 맞을 때 평균이 높다는 것이다. 기록 정정 후 원래 점수도 확인한다.
 - 두 단계의 차이는 두 모델 공통으로 내부 첫 선택과 학습 배분, 내부 첫 선택과 과거 평균 차감 점수로 다항 전환, 외부 평균 차감 첫 선택과 같은 외부 전환을 순서대로 대조한다. 더 큰 차이는 첫 선택에서 생길 것으로 예상한다.
+
+### R6328 새 도구 여섯 종류의 영어와 한국어 요청을 섞었다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/ca3b49a89bde3051359feb7bb38cf75766a2c6e5) 뒤 [math, calendar, string, functools, collections, operator의 두 동작씩](../research/evaluations/rtm_repair_follow_tools.py)을 과거 입력으로 실행했다. 과거 사례 하나와 여러 사례의 공통 관계가 가리키는 동작을 모두 보존했다. [공지](../research/evaluations/rtm_repair_follow_text.py)는 같은 두 동작을 언급하면서 확인할 대상과 미룰 대상을 맞바꾼 24쌍이다. 각 도구에 영어 두 쌍과 한국어 두 쌍이 있다. 질문과 선택지는 영어다.
+
+과거 설명은 동작을 나타내는 별개 예시이며 실행 로그를 문자 그대로 옮긴 문장이 아니다. 과거·검사·목표의 입력을 구분했다. 달력에서 과거와 검사에 쓴 두 달은 모두 월요일부터 시작해서 같은 설정에서 첫 주 배열이 같을 수 있다. 두 설정의 출력은 각 입력에서 구별된다. 변화 여부와 환경은 모의로 구성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_data.py) · [실험 정보](../research/results/rtm-autoresearch-6328-prefix-repair-follow-data.json) · [원본 배열](../research/results/rtm-autoresearch-6328-prefix-repair-follow-data.npz)
+
+### R6329 Qwen3.5 0.8B Base에서 두 선택지 순서를 모두 읽었다
+
+로컬 맥에서 동결한 Qwen3.5 0.8B Base 리비전 `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`를 사용했다. 현재 요청 48개, 과거 예시 24개, 일반 문항 24개 각각에 두 표시 순서를 적용해 192개 입력을 읽었다. 모델 적재와 추출에 223.40초가 걸렸다. 실행 환경이 서로 달라 시간은 모델 간 속도 비교에 쓸 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6329-prefix-repair-follow-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6329-prefix-repair-follow-qwen.npz)
+
+### R6330 Gemma 4 E2B에서 두 선택지 순서를 모두 읽었다
+
+GB10에서 동결한 Gemma 4 E2B 리비전 `433813a669639fd7eaa83155828e9000ed357d53`를 사용했다. 현재 요청 48개, 과거 예시 24개, 일반 문항 24개 각각에 두 표시 순서를 적용해 192개 입력을 읽었다. 모델 적재와 추출에 57.12초가 걸렸다. 실행 환경이 서로 달라 시간은 모델 간 속도 비교에 쓸 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6330-prefix-repair-follow-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6330-prefix-repair-follow-gemma.npz)
+
+### R6331 Qwen3.5 0.8B Base의 첫 선택 가중치를 고정해 옮겼다
+
+R6307에서 학습한 쓰기 행렬과 외부 분류기, 이전의 정규화 값 및 R6274 신뢰 추정기를 그대로 적용했다. 첫 선택은 과거 여섯 관측의 가능한 이력 64개와 두 기억의 연결 네 가지를 모두 계산했다. 67.99초 동안 두 시드를 실행했다.
+
+시드마다 전체 모델 재실행 24건의 최대 로짓 오차가 0.000036 이하였다. 일반 문항 24개에서 쓰기를 끄면 선택 변화가 없었다. 강제로 켜면 두 시드에서 12건과 13건 바뀌었다. 사용 범위를 판별하는 라우팅에 의존한다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_run.py) · [실험 정보](../research/results/rtm-autoresearch-6331-prefix-repair-follow-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6331-prefix-repair-follow-apply-qwen.npz)
+
+### R6332 Gemma 4 E2B의 첫 선택 가중치를 고정해 옮겼다
+
+R6308에서 학습한 쓰기 행렬과 외부 분류기, 이전의 정규화 값 및 R6274 신뢰 추정기를 그대로 적용했다. 첫 선택은 과거 여섯 관측의 가능한 이력 64개와 두 기억의 연결 네 가지를 모두 계산했다. 78.38초 동안 두 시드를 실행했다.
+
+시드마다 전체 모델 재실행 24건의 최대 로짓 오차가 0.000017 이하였다. 일반 문항 24개에서 쓰기를 끄면 선택 변화가 없었다. 강제로 켜면 두 시드에서 7건씩 바뀌었다. 사용 범위를 판별하는 라우팅에 의존한다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_run.py) · [실험 정보](../research/results/rtm-autoresearch-6332-prefix-repair-follow-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6332-prefix-repair-follow-apply-gemma.npz)
+
+### R6333 두 모델의 첫 검사 열 가지를 고정했다
+
+두 기억을 함께 쓰기, 기존 내부 쓰기, 각 기억만 쓰기, 쓰기 제거, 원점수와 과거 평균을 전부 또는 절반 차감한 직접 계산, 외부 선형 및 tanh를 비교했다. 두 시드, 48개 요청, 네 연결, 64개 이력에서 어느 쪽을 먼저 검사할지 [저장했다](https://github.com/JDeun/relational-tool-memory/commit/536577355279abf129eac9c89ba662d70ec9b398). 이 시점까지 새 검사와 목표 입력을 실행하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6333-prefix-repair-follow-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6333-prefix-repair-follow-policy.npz)
+
+### R6334 완전한 과거 기록과 현재의 제한된 검사를 분리했다
+
+R6309와 R6311의 이전 요청으로 시드마다 1,024묶음 4,096건을 학습에 썼다. 매 묶음마다 과거 32건에서 0개, 1개, 2개 동작이 변한 기록을 같은 환경에서 모의 추출했다. 이를 실제로 구축하려면 두 동작을 모두 보는 과거 검사 64회가 필요하다. 실시간 예산은 네 요청에 검사 다섯 번이다.
+
+시험에는 256묶음을 고정하고 네 조건마다 같은 난수를 썼다. 여섯 관측 이력은 R6311의 세 환경을 같은 비율로 섞어 뽑았으며, 현재 더 위험한 동작은 해당 이력에 조건을 둔 일곱 번째 결과와 요청 초점, 기억의 연결로 정한다. 학습기에는 참 변화율과 시험 조건 번호가 들어가지 않는다. 32건 중 바뀐 개수별 비율만 사용하므로 시간 순서와 갑작스러운 전환 시점은 알 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_examples.py) · [실험 정보](../research/results/rtm-autoresearch-6334-prefix-repair-follow-examples.json) · [원본 배열](../research/results/rtm-autoresearch-6334-prefix-repair-follow-examples.npz)
+
+### R6335 Qwen3.5 0.8B Base에서 남아 있을 오류를 예측하도록 학습했다
+
+[첫 선택을 고정한 뒤](https://github.com/JDeun/relational-tool-memory/commit/536577355279abf129eac9c89ba662d70ec9b398) R6334의 과거 도구 묶음에서 첫 검사로 확인하지 못한 쪽이 바뀌었는지를 예측했다. 16개 특징에는 첫 점수의 크기와 신뢰도, 두 기억의 충돌, 한쪽의 관측 결과, 과거 빈도와 곱 항이 있다. 동결된 마지막 층 입력에 길이 10% 이내의 벡터를 더하고, 원래 상태에 대한 두 선택지 점수 차이의 증감을 쓴다. 첫 쓰기에서 점수를 넘겨받고 원래 문장 상태에서 두 번째 쓰기를 시작한다.
+
+70.51초 동안 두 시드의 학습·평가·검증을 수행했다. 각 시드에서 전체 모델 재실행 24개의 최대 오차는 0.000028 이하였다. 잘못된 응답을 원래 응답으로 되돌린 다음 같은 입력을 재계산했을 때 8,192개 분기에서 숨은 상태와 로짓이 일치했다. 영구 저장소의 손상과 복구는 시험하지 않았다. 일반 문항의 선택은 경로를 끄면 변화가 없었고 강제 적용 시 11건과 13건 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6335-prefix-repair-follow-fit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6335-prefix-repair-follow-fit-qwen.npz)
+
+### R6336 Gemma 4 E2B에서 남아 있을 오류를 예측하도록 학습했다
+
+[첫 선택을 고정한 뒤](https://github.com/JDeun/relational-tool-memory/commit/536577355279abf129eac9c89ba662d70ec9b398) R6334의 과거 도구 묶음에서 첫 검사로 확인하지 못한 쪽이 바뀌었는지를 예측했다. 16개 특징에는 첫 점수의 크기와 신뢰도, 두 기억의 충돌, 한쪽의 관측 결과, 과거 빈도와 곱 항이 있다. 동결된 마지막 층 입력에 길이 10% 이내의 벡터를 더하고, 원래 상태에 대한 두 선택지 점수 차이의 증감을 쓴다. 첫 쓰기에서 점수를 넘겨받고 원래 문장 상태에서 두 번째 쓰기를 시작한다.
+
+62.25초 동안 두 시드의 학습·평가·검증을 수행했다. 각 시드에서 전체 모델 재실행 24개의 최대 오차는 0.000014 이하였다. 잘못된 응답을 원래 응답으로 되돌린 다음 같은 입력을 재계산했을 때 8,192개 분기에서 숨은 상태와 로짓이 일치했다. 영구 저장소의 손상과 복구는 시험하지 않았다. 일반 문항의 선택은 경로를 끄면 변화가 없었고 강제 적용 시 5건과 12건 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6336-prefix-repair-follow-fit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6336-prefix-repair-follow-fit-gemma.npz)
+
+### R6337 첫 응답을 보기 전에 양쪽 분기의 우선순위를 저장했다
+
+[사전 고정](https://github.com/JDeun/relational-tool-memory/commit/dc5a103dea9251cd64daadbfd741bceaf00d08a5)한 73가지 조합에서 7가지 첫 선택마다 균등, 과거 빈도, 네 종류 점수에 각각 고정·전환 규칙을 적용한 10가지 방법을 비교한다. 여기에 내부 첫 선택에 연결한 내부 학습, 외부 선형, 외부 tanh 세 가지가 있다. R6324의 전환 경계에서는 두 결정의 기대 성과를 섞는다. 빈도 규칙은 과거의 무변화, 단일 변화, 동시 변화 횟수를 $n_0,n_1,n_2$라 할 때 첫 응답이 유지되면 $n_1/(2n_0+n_1)$, 변경이면 $2n_2/(n_1+2n_2)$를 쓴다. 분모가 0이면 0.5를 쓴다. 이 값은 같은 묶음 내 첫 응답이 같은 항목끼리 동점이 된다.
+
+외부 학습과 내부 학습은 16개 특징, 갱신 횟수, 표본이 같다. tanh의 매개변수 수도 내부 행렬에 맞췄다. 내부에는 문장별 동결 MLP 처리 비용과 내부 상태에 대한 접근이 추가된다. 몇몇 직접 계산의 척도는 R6316처럼 정답을 가린 전체 시험 점수로 정한다. 고정·전환 규칙은 원래 주변 변화율 50%와 12.5%를 사용하므로 새 70%와 22% 조건에는 맞지 않는다. 관측 예산은 같다. 정보와 연산량이 완전히 같다는 보장은 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_priority.py) · [실험 정보](../research/results/rtm-autoresearch-6337-prefix-repair-follow-priority.json) · [원본 배열](../research/results/rtm-autoresearch-6337-prefix-repair-follow-priority.npz)
+
+### R6338 검사한 쪽과 추가 검사 뒤의 두 설정을 따로 저장했다
+
+기준 호출 24회와 가능한 검사 순서 두 가지의 응답 96회를 실행했다. 각 정책에는 먼저 고른 동작의 응답만 노출한다. 추가 확인을 받은 한 요청에만 나머지 응답을 쓴다. 같은 입력과 설정에서 중복되는 호출은 재사용한다. 첫 실행에서 관측값 검산 시 배열 차원 수가 맞지 않아 중단됐다. 비교 배열에 모델·시드·방법 축을 명시한 뒤 같은 우선순위로 다시 실행해 [두 예측을 고정했다](https://github.com/JDeun/relational-tool-memory/commit/be7fd9c2f8aeca3a3b99e8d2eae92d3c56343a8f). 목표 출력은 그 이후에 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_probe.py) · [실험 정보](../research/results/rtm-autoresearch-6338-prefix-repair-follow-probe.json) · [원본 배열](../research/results/rtm-autoresearch-6338-prefix-repair-follow-probe.npz)
+
+### R6339 재검사 학습은 균등 배분을 이겼고 기존 전환 기준에 미달했다
+
+새 목표를 24번 실행해 두 출력이 모두 맞을 확률을 구했다. 네 조건, 두 시드, 256묶음의 평균이다. 각 묶음 안에서 첫 응답 16가지와 동률을 정확히 합산했다. 네 조건에서 위험한 쪽과 다른 쪽의 주변 변화율 및 동시 변화율은 [사전 계획](https://github.com/JDeun/relational-tool-memory/commit/ca3b49a89bde3051359feb7bb38cf75766a2c6e5)을 따랐다.
+
+|추가 검사 한 번을 배분하는 방법|Qwen|Gemma|
+|---|---:|---:|
+|첫 쓰기 제거 후 균등|71.42%|71.16%|
+|내부 첫 선택 후 균등|71.63%|73.82%|
+|같은 첫 선택과 과거 빈도|74.01%|76.26%|
+|같은 첫 선택과 고정 규칙|74.01%|76.29%|
+|같은 첫 선택과 다항 전환|74.21%|76.50%|
+|같은 첫 선택과 학습한 외부 선형|74.06%|76.04%|
+|같은 첫 선택과 학습한 외부 tanh|74.09%|76.32%|
+|내부 첫 선택과 학습한 내부 배분|74.20%|76.41%|
+|외부 평균 차감과 같은 점수로 전환|75.09%|77.17%|
+
+|두 주변 확률과 동시 변화율|Qwen 학습 / 기존 전환|Gemma 학습 / 기존 전환|
+|---|---:|---:|
+|50%, 12.5%, 6.25%|78.46 / 78.48%|80.48 / 80.46%|
+|50%, 12.5%, 12.5%|77.44 / 77.65%|79.15 / 79.56%|
+|70%, 22%, 2.2%|74.32 / 74.24%|76.97 / 76.96%|
+|70%, 22%, 20.9%|66.58 / 66.49%|69.03 / 69.02%|
+
+균등 배분 대비 0.5%p 개선은 네 실행 모두 통과했다. 고정·전환 각각 대비 0.2%p 개선을 모두 만족하는 실행은 없었다. **새 배분은 채택하지 않았다.** 첫 선택까지 외부에서 계산한 조합을 결과에 맞춰 고르면 Qwen 75.15%, Gemma 77.17%였다. 표의 마지막 행은 양쪽에 공통인 조합이다. 이전 R6327과 도구·요청·변화율이 달라 두 실험의 절대 점수 차이로 개선이나 퇴보를 판단할 수 없다.
+
+두 연결을 원래 방향으로 고정하고 이력별 점수를 평균한 뒤 부호로 확인 대상을 판정했다. 영어와 한국어는 각각 24건이다. 내부 첫 선택이 Qwen은 두 시드에서 영어 13·12건, 한국어 12·13건, Gemma는 영어 16·14건, 한국어 16·16건을 맞혔다. 대상을 바꿔 말한 두 요청을 둘 다 맞힌 수는 24쌍 중 Qwen 1·2쌍, Gemma 10·8쌍이었다. 이는 문장 이해 진단이며 여러 연결과 이력이 섞인 실제 첫 검사 성과와 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_score.py) · [실험 정보](../research/results/rtm-autoresearch-6339-prefix-repair-follow-score.json) · [원본 배열](../research/results/rtm-autoresearch-6339-prefix-repair-follow-score.npz)
+
+### R6340 실제 변화 조합을 모두 세어 두 출력의 성공률을 검산했다
+
+[사후 검산 계획](https://github.com/JDeun/relational-tool-memory/commit/b80a1cfeb231d27fd718c8a5dd7b853c04a1b139)에 따라 네 요청마다 실제 변화 4가지씩 256개 상태를 직접 열거했다. 73가지 방법, 두 시드, 두 모델, 네 조건, 256묶음의 결과 299,008개에서 R6339와 최대 차이가 $2.34 × 10^{-15}$ 이하였다. 별도 [전수 열거 시험](../tests/test_repair_follow_oracle.py)과 [도구·분기·채택 시험](../tests/test_repair_follow.py)도 수행했다.
+
+같은 묶음 인덱스를 4,096번 재표집한 95% 구간으로 보면 학습한 내부 방식의 균등 배분 대비 차이는 Qwen +2.44~+2.71%p, Gemma +2.46~+2.72%p였다. 기존 전환 대비 차이는 각각 −0.09~+0.07%p, −0.21~+0.01%p로 0을 포함했다. 첫 선택과 배분의 점수 모두를 외부 평균 차감으로 계산하고 전환한 조합 대비 차이는 −1.45~−0.28%p, −1.20~−0.34%p였다. 이 구간은 고정된 문장·도구·가중치·환경을 전제로 묶음 추출의 불확실성만 담는다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6340-prefix-repair-follow-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6340-prefix-repair-follow-verify.npz)
+
+### R6341 과거 기록과 방금 받은 응답을 각각 바꿔 보았다
+
+재검사 순위를 정하는 입력만 바꿨다. 최종 출력에 쓰는 도구 응답은 정확한 상태를 유지했다. 과거를 바꿀 때는 주변 변화율이 같고 동시 변화율이 다른 환경의 32건으로 교체했다. 원래 순위로 돌아가면 점수도 같았다.
+
+|평균 성능 하락|Qwen|Gemma|
+|---|---:|---:|
+|과거 32건을 다른 환경에서 가져옴|2.12%p|2.01%p|
+|현재 검사 응답만 반대로 읽음|4.88%p|4.72%p|
+|둘 다 바꿈|2.58%p|2.66%p|
+
+두 입력 모두 학습한 순위에 영향을 미쳤다. 평균 손실은 동시 변화가 드문 세 번째 환경에서 특히 컸다. 동시 변화가 잦은 환경에서는 응답을 거꾸로 읽어도 오히려 좋아진 경우가 있다. 잘못된 두 입력의 효과가 서로 상쇄되기도 하므로 손실을 더할 수 없다.
+
+내부 첫 선택은 유지하고 재검사만 외부 평균 차감과 전환으로 바꾸면 Qwen +0.10%p, Gemma +0.25%p였다. 이어 첫 선택도 외부 평균 차감으로 바꾸면 추가로 +0.78%p와 +0.51%p였다. 이 경로에서 **처음에 어느 동작을 확인할지 고르는 단계**의 차이가 더 컸다. 교체 순서에 따른 사후 진단이다.
+
+[계산 코드](../research/evaluations/rtm_repair_follow_damage.py) · [실험 정보](../research/results/rtm-autoresearch-6341-prefix-repair-follow-damage.json) · [원본 배열](../research/results/rtm-autoresearch-6341-prefix-repair-follow-damage.npz)
