@@ -34,9 +34,12 @@ def tensors(cache):
     for i, layer in enumerate(cache.layers):
         for name in ("keys", "values", "conv_states", "recurrent_states"):
             value = getattr(layer, name, None)
-            for j, t in enumerate(
-                value if isinstance(value, (list, tuple)) else (value,)
-            ):
+            entries = (
+                value.items()
+                if isinstance(value, dict)
+                else enumerate(value if isinstance(value, (list, tuple)) else (value,))
+            )
+            for j, t in entries:
                 if isinstance(t, torch.Tensor):
                     out[i, name, j] = t
     return out
