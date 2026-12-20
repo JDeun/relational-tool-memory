@@ -37989,3 +37989,71 @@ Qwen은 쓰기 제거 대비 오차가 0.08213 줄었다. 짝 표준오차는 0.
 **검사와 갱신**. 공통 출처 세 건 중 두 방향의 예측 차이가 가장 큰 한 건을 검사한다. 동률은 미리 섞인 순서를 따른다. R6093처럼 별도 입력의 첫 필드를 교체하고 그 결과의 우도가 높은 방향을 택한다. 동률은 기존 방향을 유지한다. 검사는 쌍당 한 번이다. 그 건만 정정, 전체 일괄 정정, 같은 출처만 정정, 같은 출처를 정정하고 별도 출처에서는 기본 모델로 돌아가는 방식을 비교한다. 마지막 방식이 주 후보다. 네 방식은 똑같은 관측을 쓴다. 결합, 문자 비교, 표현 투영, 로지스틱 회귀, 외부 신경망에 적용한다. 쓰기 끔과 R6093의 출처 무시 검사도 비교한다. 시험 선택을 고정한 뒤 검사와 실제 복구를 수행한다.
 
 **예측과 판정**. 주 후보가 일괄 정정보다 별도 출처만 반전된 경우의 정확도를 높이고, 전체 반전에서는 검사한 건만 고치는 방식보다 유리할 것으로 예상한다. 후보 채택에는 각각 0.10, 0.20 이상 향상과 두 짝 표준오차 초과가 필요하다. 정상과 공통 출처 내 한 건만 반전된 경우에는 검사한 건만 고칠 때보다 0.03 초과 손해가 없어야 한다. 두 백본 모두 별도로 통과해야 한다. 내부 고유 이득에는 다섯 조건 균등 평균에서 같은 검사·정정 정책의 모든 직접 대조보다 0.03 이상 높고 두 짝 표준오차를 초과하며 조건별 손해가 0.03 이하여야 한다. 독립 단위는 새 함수 12쌍이다. 기존 전체 연구의 채택 기준은 유지한다.
+
+### R6096 기존 연산을 제외하고 실제 예외와 과거 수리를 수집했다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/1dbd6317012523d28d6b0bf65893b39792055f38)에 따라 기존 48개와 이름이 다른 [수치 및 자료구조 12개](../research/evaluations/rtm_repair_fresh_values.py), [텍스트와 형식 처리 12개](../research/evaluations/rtm_repair_fresh_text.py)를 묶어 12쌍을 만들었다. 각 연산에는 과거와 비슷한 실패와 다른 종류의 실패가 하나씩 있다. 실패와 과거의 필드 교체는 실제 파이썬 호출로 확인했다. 예외의 종류나 패키지는 중복될 수 있다. Qwen과 Gemma의 이전 쓰기 방향을 고정하고 새 시험의 정답과 검사 결과를 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh.py) · [실험 정보](../research/results/rtm-autoresearch-6096-prefix-repair-fresh.json) · [원본 배열](../research/results/rtm-autoresearch-6096-prefix-repair-fresh.npz)
+
+### R6097 Qwen의 기존 어댑터를 그대로 새 연산에 적용했다
+
+Qwen3.5 0.8B에서 154개 고유 입력을 처리했다. 기존 두 방향으로 개입했을 때 입력 크기에 대한 최대 변화 비율은 0.1504였다. 원래 연결과 반전 연결에 대해 전체 모델로 각각 네 위치를 대조한 최대 로짓 차이는 0.000025 미만이었다. 백본을 동결하고 이전 어댑터를 그대로 사용했다. 실행 전후 일반 입력 6건에서 기본 모델 출력은 같았다. 이 검사는 메모리를 잘못 적용했을 때의 간섭을 측정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_run.py) · [실험 정보](../research/results/rtm-autoresearch-6097-prefix-repair-fresh-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6097-prefix-repair-fresh-qwen.npz)
+
+### R6098 Gemma의 기존 어댑터를 그대로 새 연산에 적용했다
+
+GB10에서 Gemma 4 E2B로 같은 154개 고유 입력을 처리했다. 최대 변화 비율은 0.1589 미만이고 두 방향별 네 위치를 전체 모델로 대조한 최대 로짓 차이는 0.000013 미만이었다. 백본을 동결하고 이전 어댑터를 그대로 사용했다. 실행 전후 일반 입력 6건에서 기본 모델 출력은 같았다. 이 검사는 메모리를 잘못 적용했을 때의 간섭을 측정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_run.py) · [실험 정보](../research/results/rtm-autoresearch-6098-prefix-repair-fresh-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6098-prefix-repair-fresh-gemma.npz)
+
+### R6099 새 학습 없이 수리 확률과 검사 위치를 확정했다
+
+[검사 전 고정한 선택](https://github.com/JDeun/relational-tool-memory/commit/ddac938cc110eadb1d38212b6e318ed3a828bd44)은 이전 32건의 학습 척도와 기울기, 가중치를 재사용한다. 원래의 여덟 판독과 충돌 우선 검사에 더해 다섯 판독에서 출처를 고려하거나 무시하는 검사 위치를 각각 정했다. 모델과 판독별로 검사 위치는 달라질 수 있다.
+
+정상에서 연결을 뒤집자 두 모델 모두 48건에서 내부 상태가 바뀌었고 되돌리면 상태와 예측 로짓이 원래와 일치했다. 무관한 과거 경험을 강제로 쓰면 한영 일반 문항 24개에서 적어도 한 보기 순서의 답이 Qwen 15개, Gemma 14개 바뀌었다. 두 순서 모두 맞힌 문항 중 각각 3개와 2개를 잃었고 새로 8개와 6개를 맞혔다. 쓰기를 끈 경우에는 변화가 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_source_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6099-prefix-repair-source-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6099-prefix-repair-source-plan.npz)
+
+### R6100 선택한 검사를 실행하고 새 연산에서 필드 교체를 확인했다
+
+이전 여덟 판독과 충돌 검사 조합에 대해 매번 각 쌍에서 한 건의 별도 입력만 검사했다. 실제 검사 1,056회와 수리 4,224회의 예외 문장을 남겼다. 같은 요청에 여러 결정을 적용했으므로 독립 표본은 12쌍이다. 수리 성공은 잘못된 필드를 정상 값으로 교체하여 오류 없이 호출을 마치는 것으로 정의했다.
+
+[계산 코드](../research/evaluations/rtm_repair_source_baseline.py) · [실험 정보](../research/results/rtm-autoresearch-6100-prefix-repair-fresh-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6100-prefix-repair-fresh-actions.npz)
+
+### R6101 새 연산에서도 비슷한 오류의 이득과 새로운 유형의 손해가 이어졌다
+
+과거와 비슷한 24건에서 쓰기를 켜자 두 모델 모두 첫 정답이 21→24건이었다. 다른 유형 24건에서는 Qwen 16→16건, Gemma 18→17건이었다. 전체 48건의 첫 정답은 Qwen 37→40건, Gemma 39→41건이었다. 개별 경험만 쓰면 각각 44건, 42건이었다.
+
+검사 후 전체 성공은 Qwen 44→45건, Gemma 42→44건이었지만 다른 유형에서는 각각 22→21건, 21→20건이었다. 결합은 두 모델 모두 12회의 검사를 전부 다른 유형에 썼다. 전체 확률 오차의 감소와 짝 표준오차는 각각 0.05327 ± 0.01567과 0.03430 ± 0.02800이었다. 다른 유형의 비용 증가로 양쪽 모두 채택을 보류했다.
+
+기억 연결이 모두 뒤집히면 첫 정답이 11건과 13건으로 떨어졌다. 충돌 우선 검사는 결합의 불확실성 우선 검사보다 Qwen 18→22건, Gemma 19→24건으로 개선됐다. 정상에서는 Qwen 45→43건, Gemma 44→46건이었다. 두 백본 모두에서 손해가 없어야 하는 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_source_replication.py) · [실험 정보](../research/results/rtm-autoresearch-6101-prefix-repair-fresh-score.json) · [원본 배열](../research/results/rtm-autoresearch-6101-prefix-repair-fresh-score.npz)
+
+### R6102 정정 범위만 달리하여 같은 관측을 활용했다
+
+한 건이 따로 보관된 출처와 나머지 세 건이 함께 보관된 출처를 가정했다. 다섯 조건의 위치 조합 28가지에서 출처를 고려하는 검사와 무시하는 검사를 따로 실행했다. 각 정책에는 자기 검사 한 건만 전달했다. 출처를 고려한 네 가지 갱신은 같은 판독의 같은 검사 결과를 공유한다. 검사 6,720회와 수리 94,080회는 위치 및 대조군 반복을 포함한다. 출처와 연결 반전은 모의 조건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_source_actions.py) · [실험 정보](../research/results/rtm-autoresearch-6102-prefix-repair-source-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6102-prefix-repair-source-actions.npz)
+
+### R6103 다른 출처를 분리해도 같은 출처 안의 오류가 번졌다
+
+주 후보는 검사 결과를 공통 출처 안에 전파하고 다른 출처에 대해서는 기억 쓰기를 끈다. 별도 출처만 반전하면 일괄 정정보다 두 모델 모두 13.54%p 개선됐다. 전부 반전하면 검사한 건만 고치는 방식보다 Qwen 33.85%p, Gemma 32.29%p 개선됐다. 두 비교는 각각 10%p, 20%p 기준과 짝 표준오차의 두 배를 넘었다.
+
+정상에서는 한 건만 고치는 방식보다 1.56%p, 1.04%p 낮았다. **공통 출처 세 건 중 한 건만 뒤집히면 8.33%p, 7.29%p 낮았다.** 사전 허용 손해는 3%p다. 다섯 조건을 같은 비중으로 평균하면 내부 결합은 Qwen 79.06%, Gemma 81.88%이고 외부 신경망은 83.44%, 85.69%였다. 출처별 정정과 내부 고유 이득 모두 두 모델에서 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_source_score.py) · [실험 정보](../research/results/rtm-autoresearch-6103-prefix-repair-source-score.json) · [원본 배열](../research/results/rtm-autoresearch-6103-prefix-repair-source-score.npz)
+
+### R6104 검사 위치와 메시지 반복을 분리해서 살펴봤다
+
+사후 진단이다. 과거와 같은 문장 19건을 제외한 29건에서 첫 정답은 Qwen 20→21건, Gemma 22→22건이었다. 검사 후에는 26→26건, 25→25건으로 추가 이득이 없었다. 과거와 다른 유형 24건 중 18건이 TypeError였고 수치 및 자료구조 쪽 12건은 모두 여기에 해당했다. 같은 쌍에서 문장이 같으면서 정답이 다른 사례는 없었지만 다른 연산에서도 똑같은 문장이 쓰인 요청은 6건이다.
+
+출처 안에서 한 건만 뒤집힌 12개 배치의 576개 반복 결정에서 공통 출처의 미검사 정상 요청이 정답에서 오답으로 바뀐 횟수는 Qwen 57회, Gemma 51회였고 반대 변화는 18회, 15회였다. 별도 출처를 쓰기 끔으로 돌린 데 따른 순손해도 각각 9회, 6회였다. 다른 판독에 결합의 검사 위치와 결과를 그대로 줘서 재계산한 경우에도 외부 신경망이 다섯 조건 평균 83.44%, 84.34%로 내부 결합을 앞섰다. 이 재계산은 저장한 성공 조건을 이용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_source_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6104-prefix-repair-source-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6104-prefix-repair-source-detail.npz)
+
+### R6105 모델의 표현과 갱신 결과를 독립 계산으로 대조했다
+
+[재현 코드](../research/evaluations/rtm_repair_source_verify.py)는 기존 두 모델의 외부 판독을 원래 학습 자료에서 다시 확인했다. 새 입력에서 두 과거 표현까지의 제곱거리 차이로 복원한 투영 신호의 최대 차이는 2.89×10⁻⁸ 미만이었다. 검사 위치가 정답 연결 반전 여부에 따라 바뀌지 않았고, 확인한 한 건으로 결정한 방향과 실제 수리 결과도 일치했다. 위치 반복을 쌍 안에서 먼저 평균하고 [정수 비교](../research/evaluations/rtm_repair_source_check.py)로 채택 여부를 별도 확인했다. 기본 모델 대비 개선, 출처별 갱신, 내부 고유 이득에 대해 정한 기준은 두 백본 모두 충족하지 못했다. 충돌 우선 검사는 Gemma에서만 통과했다. 관련 회귀 시험 506개와 Ruff 검사를 통과했다.

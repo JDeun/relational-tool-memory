@@ -4784,6 +4784,46 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6095-관측한-근거와-대조군별-비용을-독립-검산했다)에서 두 판정의 재현과 표본 단위를 확인한다.
 
+## R6096 기존 연산을 제외하고 실제 예외와 과거 수리를 수집했다
+
+[검증 기록](experience-trust-followup.md#r6096-기존-연산을-제외하고-실제-예외와-과거-수리를-수집했다)에서 새 연산의 이름과 관측 범위를 확인한다.
+
+## R6097 Qwen의 기존 어댑터를 그대로 새 연산에 적용했다
+
+[검증 기록](experience-trust-followup.md#r6097-qwen의-기존-어댑터를-그대로-새-연산에-적용했다)에서 동결한 방향과 전체 모델 대조를 확인한다.
+
+## R6098 Gemma의 기존 어댑터를 그대로 새 연산에 적용했다
+
+[검증 기록](experience-trust-followup.md#r6098-gemma의-기존-어댑터를-그대로-새-연산에-적용했다)에서 동결한 방향과 전체 모델 대조를 확인한다.
+
+## R6099 새 학습 없이 수리 확률과 검사 위치를 확정했다
+
+[검증 기록](experience-trust-followup.md#r6099-새-학습-없이-수리-확률과-검사-위치를-확정했다)에서 검사 위치와 무관한 기억의 영향을 확인한다.
+
+## R6100 선택한 검사를 실행하고 새 연산에서 필드 교체를 확인했다
+
+[검증 기록](experience-trust-followup.md#r6100-선택한-검사를-실행하고-새-연산에서-필드-교체를-확인했다)에서 실제 검사 및 수리의 범위를 확인한다.
+
+## R6101 새 연산에서도 비슷한 오류의 이득과 새로운 유형의 손해가 이어졌다
+
+[검증 기록](experience-trust-followup.md#r6101-새-연산에서도-비슷한-오류의-이득과-새로운-유형의-손해가-이어졌다)에서 첫 판단과 검사 후 성능을 확인한다.
+
+## R6102 정정 범위만 달리하여 같은 관측을 활용했다
+
+[검증 기록](experience-trust-followup.md#r6102-정정-범위만-달리하여-같은-관측을-활용했다)에서 근거 범위에 따른 실행 결과를 확인한다.
+
+## R6103 다른 출처를 분리해도 같은 출처 안의 오류가 번졌다
+
+[검증 기록](experience-trust-followup.md#r6103-다른-출처를-분리해도-같은-출처-안의-오류가-번졌다)에서 두 채택 조건과 실제 차이를 확인한다.
+
+## R6104 검사 위치와 메시지 반복을 분리해서 살펴봤다
+
+[검증 기록](experience-trust-followup.md#r6104-검사-위치와-메시지-반복을-분리해서-살펴봤다)에서 검사 위치가 같을 때의 차이를 확인한다.
+
+## R6105 모델의 표현과 갱신 결과를 독립 계산으로 대조했다
+
+[검증 기록](experience-trust-followup.md#r6105-모델의-표현과-갱신-결과를-독립-계산으로-대조했다)에서 관측과 독립 검산 결과를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6636,6 +6676,16 @@ python research/evaluations/rtm_repair_shared_plan.py
 python research/evaluations/rtm_repair_shared_actions.py
 python research/evaluations/rtm_repair_shared_score.py
 python research/evaluations/rtm_repair_shared_verify.py
+python research/evaluations/rtm_repair_fresh.py
+# python research/evaluations/rtm_repair_fresh_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6096-prefix-repair-fresh.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_fresh_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6096-prefix-repair-fresh.json "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_source_plan.py
+python research/evaluations/rtm_repair_source_baseline.py
+python research/evaluations/rtm_repair_source_replication.py
+python research/evaluations/rtm_repair_source_actions.py
+python research/evaluations/rtm_repair_source_score.py
+python research/evaluations/rtm_repair_source_detail.py
+python research/evaluations/rtm_repair_source_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
