@@ -35983,3 +35983,11 @@ R5910에서 검사 오보율을 과거와 공유하는지에 따라 이력 활�
 #### R5921 추가 검산의 범위
 
 R5918을 채점하기 전에 [상한 검산](../research/evaluations/rtm_amplitude_bound.py)을 정했다. 참값을 미리 알고 쓰기 제거, 두 강도, 교환한 두 강도 사이에서 각 표시를 독립적으로 선택할 때의 최대 적중과 최소 비용이다. 보정과 검사표는 직접 판독과 같다. 원래 채택 기준과는 별도인 추가 진단이다.
+
+### R5925 새 도구에서 서로 다른 원인이 같은 첫 오류를 내는 조건을 측정했다
+
+[입력 고정](https://github.com/JDeun/relational-tool-memory/commit/f5f33192c79da3a5d9d4e96d21df8fdff1543d3b) 후 12개 모듈, 두 초기 대응 방향, 두 처리 순서, 두 코드표에서 96개 복합 입력을 실행했다. 두 원인이 모두 바뀌거나 모두 유지되면 이전 코드와 같고 하나만 바뀌면 다르다. 사전분포에 따라 코드 변경의 조건부 확률은 각각 0.1, 0.5다. 이 분포는 측정한 실제 사용자 빈도를 뜻하지 않는다.
+
+[기울기와 역할 검산](../research/evaluations/rtm_concordance_audit.py), [보정과 구매 계획](../research/evaluations/rtm_concordance_plan.py), [조건별 채점](../research/evaluations/rtm_concordance_score.py), [독립 재현](../research/evaluations/rtm_concordance_verify.py)을 두 백본의 예측을 읽기 전에 작성했다. 확인 뒤의 응답만 구매한 문항에 반영하며 이력 철회 및 복원 시 가설 확률과 해당 예측을 재구성한다.
+
+[계산 코드](../research/evaluations/rtm_concordance_observe.py) · [실험 정보](../research/results/rtm-autoresearch-5925-prefix-concordance-alert.json) · [원본 배열](../research/results/rtm-autoresearch-5925-prefix-concordance-alert.npz)
