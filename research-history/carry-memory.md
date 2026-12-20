@@ -3064,6 +3064,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [기존 환경 보존과 새 환경 개선](experience-trust-followup.md#r5637-확인-기록으로-신뢰-강도를-조절하면-평균은-좋아져도-반복-기준에-미달했다)에서 과거 기록의 양과 시점에 따른 오차와 확인 비용 회수 조건을 비교한다.
 
+## 확인 대상을 고를 때 생기는 편향
+
+[네 건 중 한 건을 확인한 시험](experience-trust-followup.md#r5638-큰-편차를-우선-확인한-뒤-선택-편향을-보정해도-균등-확인을-일관되게-이기지-못했다)에서 같은 횟수로 큰 편차와 작은 편차를 우선할 때, 균등하게 확인할 때, 선택 확률을 보정할 때의 손실을 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4359,6 +4363,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_au
 python research/evaluations/rtm_carry_online_budget_confirmation_source_transfer.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_attenuation.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_feedback.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_selection.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
