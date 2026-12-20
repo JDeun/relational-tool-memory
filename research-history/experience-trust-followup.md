@@ -34007,3 +34007,11 @@ R5778에서 계산에 제공한 49개 경로를 제거한다. 훈련에 각 이�
 현재 설정 검사에는 다른 단어로 바꾼 입력을 사용했다. 과거 유지율 50%, 90%, 99%를 가정한 정책의 64쌍 전체 호출 수는 각각 181, 146, 0건이었다. 현재 검사를 생략한 마지막 정책을 제외하고 128개 경로에서 마지막 결과를 반전하자 모두 목표 확률이 달라졌다. 같은 ID의 기록을 정정하면 원인 확률과 목표 예측의 최대 오차는 0이었다. 총 527회 호출은 최종 평가 연산 전의 준비와 개입만 센 수다.
 
 [구현](../research/evaluations/rtm_regex_interventions.py), [설정 이름을 쓰지 않는 독립 정책 계산](../tests/test_regex_intervention_audit.py), [오염 및 모호성 시험](../tests/test_regex_interventions.py), [요약](../research/results/rtm-autoresearch-5781-regex-discovery.json), [실제 응답과 예측](../research/results/rtm-autoresearch-5781-regex-discovery.npz)을 공개했다.
+
+### R5782 반올림에서 배운 신뢰도 추정 18가지를 재학습 없이 정규식으로 옮겼다
+
+[개발 응답과 개입 고정](https://github.com/JDeun/relational-tool-memory/commit/b7ecf8c24e55c817c87ce5cbd9e6cce6d9cdaa54) 뒤 R5779의 가중치와 성분을 다시 읽었다. 먼저 원래 18개 방식의 반올림 예측을 10⁻⁸ 이내로 재현했다. 다음으로 서명 사전과 세 정책의 비용표를 정규식 도구에서 얻은 것으로 교체했다. 시험 이력은 실제 네 비트 응답 서명에서 새로 생성하고 섞었다. 원래 학습을 이어 가거나 시험에 맞춰 계수를 다시 추정하지 않았다.
+
+분리 추정에서 50%, 90%, 99% 정책을 고른 건수는 1,040·622·386건, 979·707·362건, 1,000·671·377건이다. 잘못된 마지막 응답이 확률을 바꾼 이력은 세 초기화 모두 2,048건이다. 검사 방식이 바뀐 이력은 각각 716, 747, 723건이다. 같은 ID를 정정한 뒤 성분별 확률, 추정 및 선택 최대 오차는 0이었다. [이전 성분과 새 서명의 독립 검산](../tests/test_regex_reliability.py)을 포함한 정규식 시험 9건을 통과했다.
+
+[전이 프로그램](../research/evaluations/rtm_regex_reliability.py), [요약](../research/results/rtm-autoresearch-5782-regex-reliability.json), [관측·추정·검사 선택과 새 패턴 42개](../research/results/rtm-autoresearch-5782-regex-reliability.npz)를 고정했다. 목표 연산은 아직 호출하지 않았다.
