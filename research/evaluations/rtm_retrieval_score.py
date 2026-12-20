@@ -64,6 +64,9 @@ def aggregate(v, events):
     raw["count"] = mask.sum(-1)
     raw["internalPass"] = raw["passes"][:, 0, 1:].all(-1)
     raw["decisions"] = np.array([raw["retrievalPass"].all(), raw["internalPass"].all()])
+    raw["calibratedHits"] = signal.align(
+        v["prob"][:, :, 0] - 0.5, 2 * truth[0, 0].astype(float) - 1
+    )
     raw["semanticHits"] = signal.align(
         v["score"][:, :, 64:], 2 * truth[0, 0].astype(float) - 1
     )
@@ -96,7 +99,7 @@ def report():
         "arms": frozen.ARMS,
         "rules": frozen.primary.RULES,
         "decisions": raw["decisions"].tolist(),
-        "axes": "decisions are retrieval and internal benefit. post, delta, se: model,inspection,method. count adds mapping orientation.",
+        "axes": "decisions are retrieval and internal benefit. post, delta, se: model,inspection,method. count adds mapping orientation. semanticHits compares raw score signs, calibratedHits compares probabilities to 0.5 with 0.5 credit for ties.",
     }, {**raw, **events}
 
 

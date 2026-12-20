@@ -1,9 +1,8 @@
 """R5890. Freeze the two-backbone test of the terminal-token readout."""
 
-import json
-
 import numpy as np
 import rtm_prefix_locks as locks
+import rtm_retrieval_audit as audit
 import rtm_retrieval_data as data
 
 center = data.center
@@ -20,23 +19,11 @@ def load(i):
     n = 5888 + i
     path = data.prior.file(n, "attention-" + primary.MODELS[i])
     v = io.load(path, locks.PINS[n])
-    m = json.loads(path.read_text())
-    old = json.loads(
-        data.prior.file(5871 + i, "attention-" + primary.MODELS[i]).read_text()
+    m = audit.manifest(path, locks.PINS[n])
+    old = audit.manifest(
+        data.prior.file(5871 + i, "attention-" + primary.MODELS[i]),
+        locks.PINS[5871 + i],
     )
-    for k in (
-        "name",
-        "labels",
-        "revision",
-        "depth",
-        "blockIndex",
-        "ordinary",
-        "restored",
-        "scale",
-        "keyBytes",
-    ):
-        if m[k] != old[k]:
-            raise ValueError("Changed setting: " + k)
     if (
         m["run"] != n
         or m["registration"] != data.REG
@@ -48,8 +35,9 @@ def load(i):
     if v["logits"].shape != (3, 224, 2) or v["signal"].shape != (224,):
         raise ValueError("Expected both displays of 112 questions")
     x = io.load(data.TEXT, SOURCE)
-    head, features = center.features(v)
     name = primary.MODELS[i]
+    audit.verify(name, x, v, m, old)
+    head, features = center.features(v)
     np.testing.assert_array_equal(head, x[name + "Header"])
     perm = data.prior.old.orders()[1]
     ids = np.argsort(perm).reshape(112, 2)
