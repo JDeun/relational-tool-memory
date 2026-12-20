@@ -3568,6 +3568,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [같은 시험에 대한 기여도 분석](experience-trust-followup.md#r5793-보정이-도움이-된-경우와-손해가-난-경우가-갈렸다)에서 이전과 일치했을 때의 후속 보정은 두 백본 모두 손실을 키웠다. 확인 결정을 바꾼 경우의 손해가 컸다.
 
+## 경보가 틀렸을 때와 실제 변화가 있을 때
+
+[세 가지 원인과 두 검사 시점](experience-trust-followup.md#r5794-동일한-경보에서-과거와-현재-중-어느-쪽을-검사할지-결정하는-입력을-고정했다)에서 한 번에 최대 두 부류를 나눌 수 있다. 남은 불확실성을 고려해 두 목표를 함께 예측한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5050,6 +5054,8 @@ python -m unittest discover -s tests -p 'test_regex_backbone_score.py'
 python research/evaluations/rtm_regex_attribution.py
 python -m unittest discover -s tests -p 'test_regex_attribution.py'
 python tests/test_regex_gate_bounds.py -v
+python research/evaluations/rtm_regex_alert.py
+python -m unittest discover -s tests -p 'test_regex_alert*.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
