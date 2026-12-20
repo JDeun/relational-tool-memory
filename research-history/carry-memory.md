@@ -2988,6 +2988,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [시점과 출처에 따른 최적 판단](experience-trust-followup.md#r5605-과거-16번을-모두-맞혔어도-이번에는-첫-답을-유지해야-할-때가-있다)에서 정확한 분수와 과거 횟수별 기준을 확인한다.
 
+## 출처의 정확도를 숨기고 과거 확인 횟수로 판단하기
+
+[신뢰도 추정과 전환 결과](experience-trust-followup.md#r56065609-출처를-모르는-상태에서-과거-성공-기록을-읽힌-결과)에서 학습에 사용하지 않은 4건과 16건의 성적을 확인한다. 저장된 판독을 사용하면 마지막 평가 명령만 실행한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4253,6 +4257,10 @@ HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_c
 python research/evaluations/rtm_carry_online_budget_confirmation_validity.py
 python research/evaluations/rtm_carry_online_budget_confirmation_validity_penalty.py
 python research/evaluations/rtm_carry_online_budget_confirmation_reliability_reference.py
+python research/evaluations/rtm_carry_online_budget_confirmation_reliability_input.py
+python research/evaluations/rtm_carry_online_budget_confirmation_reliability_read.py qwen "$RTM_QWEN" research/results/rtm-autoresearch-5606-confirmation-reliability-input.npz research/results
+HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_reliability_read.py gemma "$RTM_GEMMA" research/results/rtm-autoresearch-5606-confirmation-reliability-input.npz research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_reliability.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
