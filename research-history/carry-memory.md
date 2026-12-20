@@ -3292,6 +3292,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5719 배정 재분석](experience-trust-followup.md#r5719-검사-횟수를-같게-맞추자-관계에-따라-검사할-곳을-고르는-효과가-나타났다)에서 같은 과거 기록을 사용하고도 검사 대상을 고르는 방법에 따라 결과가 달라지는지 비교한다.
 
+## 전환 방향과 시점의 관계를 학습할 자료
+
+[R5720 시간순 이력](experience-trust-followup.md#r5720-세-시점의-검사와-대상-기록으로-다음-일치-여부를-학습할-자료를-고정했다)에서 세 시점과 다음 시점의 정답을 분리하고 64개 입력에 대한 학습 통계를 만든다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4668,6 +4672,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_fe
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_paired.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_scored.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_quota.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_temporal.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
