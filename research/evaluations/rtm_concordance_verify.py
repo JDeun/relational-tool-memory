@@ -31,6 +31,31 @@ def enumerate_cost(prob, mask, obs, truth):
     return tools
 
 
+def training_tokens(i, x, v):
+    data = plan.data
+    prev = plan.io.load(
+        data.prior.file(5904 + i, "attention-" + plan.p.MODELS[i]), pins[5904 + i]
+    )
+    spans = np.split(prev["tokens"], np.cumsum(prev["lengths"])[:-1])
+    indices = data.practice()[x["gradientMask"]]
+    np.testing.assert_array_equal(v["gradLengths"], prev["lengths"][indices])
+    np.testing.assert_array_equal(
+        v["gradTokens"], np.concatenate([spans[j] for j in indices])
+    )
+
+
+def audit_selection(p, mask, grid):
+    power = ((p[0] - p[1]) ** 2).reshape(12, 4).sum(-1)
+    criterion = np.array([0.1 * (1 - 0.1), 0.25])[grid] * power
+    for values, row in zip(criterion, mask, strict=True):
+        ids = sorted(
+            (j for j, value in enumerate(values) if value > 0.04),
+            key=lambda j: -values[j],
+        )
+        if sorted(ids[:3]) != np.flatnonzero(row).tolist():
+            raise ValueError("Unexpected inspection or tie order")
+
+
 def main():
     data = plan.data
     _, raw, _, x = data.report()
@@ -43,8 +68,10 @@ def main():
     _, r = score.report()
     replay.compare(score.DEST, pins[5927], r)
     for i in range(2):
+        training_tokens(i, x, plan.read(i, x)[0])
         print(5923 + i, pins[5923 + i])
         for j in range(len(plan.ARMS)):
+            audit_selection(v["prob"][i, j], v["mask"][i, j, 0], a["grid"])
             expected = enumerate_cost(v["prob"][i, j], v["mask"][i, j], a, r["truth"])
             np.testing.assert_allclose(expected, r["tool"][i, j], atol=1e-12, rtol=0)
     print(
