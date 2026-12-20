@@ -3508,6 +3508,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [49개 변화 경로를 알려 준 계산](experience-trust-followup.md#r5778-같은-관측에-변화-경로-가정을-더하면-신뢰도-예측에서-남은-격차의-절반-이상을-회복했다)에서 개별 이력의 유형을 숨겨도 두 시험에서 손실 격차의 절반 이상을 회복했다.
 
+## 잠재 변화 경로 학습
+
+[개발 관측에서 학습한 13개 성분](experience-trust-followup.md#r5779-변화-유형을-빼고-13개-성분을-적합한-뒤-새-시험-예측을-고정했다)에서 초기화 실패를 별도로 보존하고 세 번의 학습과 18개 방식의 선택을 고정했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4959,6 +4963,8 @@ python research/evaluations/rtm_rounding_backbone_score.py
 python -m unittest discover -s tests -p 'test_rounding_backbone_score.py'
 python research/evaluations/rtm_rounding_limit.py
 python -m unittest discover -s tests -p 'test_rounding_limit.py'
+python research/evaluations/rtm_rounding_mixture.py
+python -m unittest discover -s tests -p 'test_rounding_mixture*.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
