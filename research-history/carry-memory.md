@@ -3856,6 +3856,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [한 번 읽는 대조](experience-trust-followup.md#r5863-방식을-한-번만-읽도록-제한하고-검사-위치를-고정했다)에서 선택한 행만 참조하는지와 토큰 수를 확인한다.
 
+## R5864 단일 표시와 공통 검사
+
+[읽기 예산에 따른 비교](experience-trust-followup.md#r5864-한-번-읽는-직접-방식도-평균-비용은-낮았지만-두-모델의-동시-우위는-불확실했다)에서 두 모델의 비용 및 확인 수, 12개 도구의 불확실성을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5452,6 +5456,9 @@ python research/evaluations/rtm_context_novel_read.py gemma "$GEMMA" research/re
 python research/evaluations/rtm_context_novel_plan.py
 python research/evaluations/rtm_context_novel_score.py
 python research/evaluations/rtm_context_verify.py
+# R5853–5864. For an existing checkout, use only rtm_identifier_verify.py below.
+# The emitters require fresh destinations and do not replace published archives.
+# Model outputs include timings. Downstream replay pins the published hashes in research/results.
 python research/evaluations/rtm_identifier_data.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_identifier_read.py qwen "$QWEN" research/results/rtm-autoresearch-5853-identifier-text.json "$OUT"
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_identifier_read.py gemma "$GEMMA" research/results/rtm-autoresearch-5853-identifier-text.json "$OUT"
@@ -5462,8 +5469,9 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python resear
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_identifier_strength.py gemma "$GEMMA" research/results/rtm-autoresearch-5855-identifier-read-gemma.json "$OUT"
 python research/evaluations/rtm_identifier_strength_plan.py
 python research/evaluations/rtm_identifier_strength_score.py
-python research/evaluations/rtm_identifier_verify.py
 python research/evaluations/rtm_identifier_once.py
+python research/evaluations/rtm_identifier_once_score.py
+python research/evaluations/rtm_identifier_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

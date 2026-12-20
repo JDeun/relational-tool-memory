@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 import rtm_identifier_history as history
+import rtm_identifier_once_score as once
 import rtm_identifier_score as fixed
 import rtm_identifier_strength_score as signed
 
@@ -43,6 +44,12 @@ def main():
     compare(signed.DEST, FINAL, raw)
     if meta["adopt"] != json.loads(signed.DEST.read_text())["adopt"]:
         raise ValueError("Decision")
+    compare(once.frozen.DEST, once.LOCK, once.frozen.report()[1])
+    compare(
+        once.DEST,
+        "d06a4763c6a72f5048f7c5d9670bdde8bf95e99e9acf49d0a8e8640a15ec5563",
+        once.report()[1],
+    )
     print("Checks passed")
 
 
