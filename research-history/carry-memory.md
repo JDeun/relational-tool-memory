@@ -3764,6 +3764,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Gemma 4 E2B의 읽기 검사](experience-trust-followup.md#r5840-gemma-4-e2b의-개별-기록과-질문을-분리해-읽었다)에서 모델 리비전, 토큰, 잔차와 헤드 오차를 확인한다. 재현할 때 OUT은 실행별 새 디렉터리다.
 
+## R5841 Qwen3.5 0.8B 기억 쓰기
+
+[Qwen3.5 0.8B의 내부 기억 검사](experience-trust-followup.md#r5841-qwen35-08b-마지막-층-기억-결합과-잘못된-연결의-복원)에서 일반 질문과 직접 개입, 오류 연결을 복원한 상태를 확인한다.
+
+## R5842 Gemma 4 E2B 기억 쓰기
+
+[Gemma 4 E2B의 내부 기억 검사](experience-trust-followup.md#r5842-gemma-4-e2b-마지막-층-기억-결합과-잘못된-연결의-복원)에서 일반 질문과 직접 개입, 오류 연결을 복원한 상태를 확인한다.
+
+## R5843 원본 표현의 예측과 관측 선택 고정
+
+[채점 전 계획](experience-trust-followup.md#r5843-두-모델의-예측과-재검사-대상을-먼저-고정했다)에서 훈련과 전이의 경계, 관측 한도 및 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5340,6 +5352,11 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
 python research/evaluations/rtm_context_read.py qwen "$QWEN" research/results/rtm-autoresearch-5838-context-text.json "$OUT"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
 python research/evaluations/rtm_context_read.py gemma "$GEMMA" research/results/rtm-autoresearch-5838-context-text.json "$OUT"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
+python research/evaluations/rtm_context_bind.py qwen "$QWEN" research/results/rtm-autoresearch-5839-context-read-qwen.json "$OUT"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
+python research/evaluations/rtm_context_bind.py gemma "$GEMMA" research/results/rtm-autoresearch-5840-context-read-gemma.json "$OUT"
+python research/evaluations/rtm_context_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

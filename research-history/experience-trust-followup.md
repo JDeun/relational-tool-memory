@@ -35038,3 +35038,23 @@ H는 실제 동결 마지막 MLP를 거쳐 잔차, 모델별 게이트와 최종
 [동결 모델](../research/evaluations/rtm_context_read.py)이 개별 기록 168개와 질문 224개를 각각 읽었다. GB10 격리 컨테이너 CPU로 318.07초가 걸렸다. 마지막 MLP의 1536차원 입력 및 잔차와 256차원 층별 입력를 저장했다. 실제 헤드와 재계산한 두 토큰 점수의 최대 절대 차이가 0.00002366 이내였다. 일반 질문 6개의 실행 전후 점수 차이는 0이다. 이 값은 실행 무결성 검사이며 아직 새 도구의 예측 성능을 평가하지 않았다.
 
 [모델 리비전과 입력 해시](../research/results/rtm-autoresearch-5840-context-read-gemma.json) · [토큰과 표현 원본](../research/results/rtm-autoresearch-5840-context-read-gemma.npz) · [기억 결합과 복원 검사](../research/evaluations/rtm_context_bind.py) · [문장부호 대조](../research/evaluations/rtm_context_plain.py)
+
+### R5841 Qwen3.5 0.8B 마지막 층 기억 결합과 잘못된 연결의 복원
+
+질문 224개의 마지막 층에서 두 기억 동시 쓰기, 채널별 쓰기, 제거 및 좌표 순열을 비교했다. 저장한 잔차에서 되살린 계산과 모델 전체에 직접 쓰기를 적용한 첫 배치와 마지막 배치 6개 질문의 두 토큰 점수 차이가 최대 0.00001288 이내였다. 오류 연결을 뒤집었을 때 동시 쓰기의 최대 로짓 변화는 0.80042였다. 원래 연결을 다시 계산해 은닉 벡터와 로짓이 정확히 돌아왔고 일반 질문 여섯 개의 전후 차이도 0이었다. 연결의 영향과 가역성을 확인한 단계다. 단일 체크포인트에서 연결을 교체하며 가중치는 바꾸지 않았다.
+
+[코드](../research/evaluations/rtm_context_bind.py) · [실행 조건과 오차](../research/results/rtm-autoresearch-5841-context-bind-qwen.json) · [여덟 조합과 오류 상태 원본](../research/results/rtm-autoresearch-5841-context-bind-qwen.npz)
+
+### R5842 Gemma 4 E2B 마지막 층 기억 결합과 잘못된 연결의 복원
+
+질문 224개의 마지막 층에서 두 기억 동시 쓰기, 채널별 쓰기, 제거 및 좌표 순열을 비교했다. 저장한 잔차에서 되살린 계산과 모델 전체에 직접 쓰기를 적용한 첫 배치와 마지막 배치 10개 질문의 두 토큰 점수 차이가 최대 0.00001435 이내였다. 오류 연결을 뒤집었을 때 동시 쓰기의 최대 로짓 변화는 1.45842였다. 원래 연결을 다시 계산해 은닉 벡터와 로짓이 정확히 돌아왔고 일반 질문 여섯 개의 전후 차이도 0이었다. 연결의 영향과 가역성을 확인한 단계다. 단일 체크포인트에서 연결을 교체하며 가중치는 바꾸지 않았다.
+
+[코드](../research/evaluations/rtm_context_bind.py) · [실행 조건과 오차](../research/results/rtm-autoresearch-5842-context-bind-gemma.json) · [여덟 조합과 오류 상태 원본](../research/results/rtm-autoresearch-5842-context-bind-gemma.npz)
+
+### R5843 두 모델의 예측과 재검사 대상을 먼저 고정했다
+
+[개발 자료 판독](../research/evaluations/rtm_context_predict.py)과 [선택 고정](../research/evaluations/rtm_context_plan.py)을 실행했다. [원본](../research/results/rtm-autoresearch-5843-context-plan.npz)에 방법 18개와 모델 두 개의 예측, 확률, 배율, 각 48문항 중 12개 구매 대상을 담았다. 잘못된 연결은 전이 문항만 바꿨고 개발 예측과 배율은 유지했다. 연결 복구 후 확률과 검사 대상이 처음과 정확히 같았다. 기록 주소와 표시 순서, 전이 문항 순서를 독립적으로 바꿔 재계산한 점수 차이는 2.5×10⁻¹⁵ 이내였다. 외적의 직접 전개와 커널 계산의 동치 등 [합성 시험](../tests/test_context_predict.py)을 포함한 27개 시험이 통과했다. 마침표 없는 대조를 고정한 후 함께 평가한다.
+
+**채점 절차**는 정답을 열기 전에 정한다. 등록한 도구별 동작과 설명의 대응으로 실행할 버전을 고정한다. 각 방법은 자기 선택에 해당하는 문항만 도구의 엄격 모드로 실행하고 실제 오류 문구만 두 기존 오류와 비교해 읽는다. 목표는 별도 표식으로 해당 연산을 직접 실행해 얻은 예외다. 같은 문구의 두 표현 간에 관측을 전파하지 않는 단독 요청을 가정한다. 두 표현이 같은 연산을 가리키는 점, 한 도구의 두 연산이 상보적인 점 때문에 전체 표본 수는 12개로 집계한다. 사전에 동작 순서까지 완전히 공유하는 사용자라면 도구당 한 번씩만 실행해도 해결할 수 있다는 비용 하한도 함께 표시한다. 이 실험의 설명과 버전은 연구자가 구성하고 예외는 실제로 발생시킨다.
+
+[계획 해시와 순서](../research/results/rtm-autoresearch-5843-context-plan.json) · [원래 등록](https://github.com/JDeun/relational-tool-memory/commit/09f53ac5be48e3000a3f4b282342b67e05497977) · [추가 등록](https://github.com/JDeun/relational-tool-memory/commit/e4502f95045eacd0144638a05e17c5f771ba7541)
