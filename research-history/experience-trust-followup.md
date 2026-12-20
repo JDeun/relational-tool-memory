@@ -36675,3 +36675,45 @@ R5967의 유지와 반전을 같은 비율로 섞으면 모든 공지와 과거 
 동일한 추가 검사 한 번을 표준 요청에 쓰거나 임의의 목표 한 건의 두 번째 단말 확인에 쓴다. R5973–5975와 동일하게 묶음 크기 1, 8, 32, 표준 확인 오보율 0, 10, 25, 50, 90%이고, 정책은 10%를 가정한다. 표준 확인 결과가 반전을 가리키면 이력의 부호를 바꾸고 신호를 0.8배 한다. 별도 표준 표본 31번을 확인하고 24개 목표 표본에서 네 가지 문장 순서마다 한 번씩만 수리한다. 유지와 반전의 사전 비율은 반반이다. 검사 수를 같게 한 전환 비용과 조용한 오류를 함께 대조한다.
 
 R5982 채점 전 예상은 32건·오보율 10%에서 적어도 한 모델이 구절을 나눠 직접 곱한 결과를 쓰면 한 목표를 두 번 확인하는 방식보다 비용이 0.01 이상 줄어든다는 것이다. 내부 쓰기의 경우는 외부 곱과 비슷하거나 더 나쁠 것으로 예상한다. 내부 판독이 두 모델에서 모두 쓰기 제거, 외부 곱, 외부 신경망, 선형 결합에 각각 0.005 이상 이기고 24개 상황별 평균 차이가 표준오차의 두 배를 넘으며 조용한 오류가 증가하지 않을 때 후보로 남긴다. 비용 하한을 달성하는 공지 무시 정책과 의미를 아는 진단 대조도 같은 표에 기록한다.
+
+### R5977 Qwen으로 주체와 사건의 표현과 원래 선택 점수를 저장했다
+
+[고정 자료](https://github.com/JDeun/relational-tool-memory/commit/b3ff7e3f718c2d57b9f2efb64433b072e7dbdad6)를 로컬 CPU에서 읽었다. 384개 질문 표시 16,728토큰과 192개 분리 구절 2,091토큰 처리에 361.84초가 걸렸다. 마지막 은닉 상태와 출력 가중치에서 두 선택지 값을 복구한 최대 차이는 0.000033 미만이다. 순방향 신경망의 입력을 잔차에서 다시 계산한 오차는 0이었다. 여섯 일반 문항의 전후 로짓과 가중치 버전이 변하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_clause_read.py) · [실험 정보](../research/results/rtm-autoresearch-5977-prefix-clause-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5977-prefix-clause-qwen.npz)
+
+### R5978 Gemma으로 주체와 사건의 표현과 원래 선택 점수를 저장했다
+
+[고정 자료](https://github.com/JDeun/relational-tool-memory/commit/b3ff7e3f718c2d57b9f2efb64433b072e7dbdad6)를 GB10 CPU에서 읽었다. 384개 질문 표시 17,056토큰과 192개 분리 구절 2,276토큰 처리에 376.62초가 걸렸다. 마지막 은닉 상태와 출력 가중치에서 두 선택지 값을 복구한 최대 차이는 0.000028 미만이다. 순방향 신경망의 입력을 잔차에서 다시 계산한 오차는 0이었다. 여섯 일반 문항의 전후 로짓과 가중치 버전이 변하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_clause_read.py) · [실험 정보](../research/results/rtm-autoresearch-5978-prefix-clause-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5978-prefix-clause-gemma.npz)
+
+### R5979 Qwen에서 주체와 사건을 별개 방향으로 기록했다
+
+[학습과 채점 방식](https://github.com/JDeun/relational-tool-memory/commit/910fac3761f9400a9d869a1610d50cd9ab236523)을 고정한 후 [학습용 순서와 개별 인덱스](../research/evaluations/rtm_clause_feed.py)로 [독립 기억](../research/evaluations/rtm_clause_memory.py)을 구성했다. [두 쓰기 방향](../research/evaluations/rtm_clause_adapter.py)은 총 2,048개 매개변수, 같은 신호를 쓰는 외부 학습은 2,046개다. 48회 학습에 내부 방식은 1.208초, 외부 방식은 0.207초가 걸렸다. 사전 인코딩을 뺀 단일 CPU 실행이며 내부에서는 마지막 층 학습 12,288행과 6개 조건의 교환·복원 재실행 6,912행을 추가로 사용했다.
+
+두 방향의 코사인 유사도는 0.08746였다. 원래 입력 벡터 크기 대비 최대 수정 크기는 14.22%였다. 전체 모델에서 8개 표시의 입력을 실제로 바꿔 재실행한 점수와 마지막 층 재계산의 차이가 0.000014 미만이었다. 신뢰의 부호를 교환하자 384개 표시 모두에서 결합 은닉 상태가 바뀌었고 되돌리자 모든 상태와 점수가 복구됐다. 가중치와 일반 질문 여섯 개의 출력은 변하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_clause_run.py) · [실험 정보](../research/results/rtm-autoresearch-5979-prefix-binding-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5979-prefix-binding-qwen.npz)
+
+### R5980 Gemma에서 주체와 사건을 별개 방향으로 기록했다
+
+[학습과 채점 방식](https://github.com/JDeun/relational-tool-memory/commit/910fac3761f9400a9d869a1610d50cd9ab236523)을 고정한 후 [학습용 순서와 개별 인덱스](../research/evaluations/rtm_clause_feed.py)로 [독립 기억](../research/evaluations/rtm_clause_memory.py)을 구성했다. [두 쓰기 방향](../research/evaluations/rtm_clause_adapter.py)은 총 3,072개 매개변수, 같은 신호를 쓰는 외부 학습은 3,071개다. 48회 학습에 내부 방식은 6.181초, 외부 방식은 0.048초가 걸렸다. 사전 인코딩을 뺀 단일 CPU 실행이며 내부에서는 마지막 층 학습 12,288행과 6개 조건의 교환·복원 재실행 6,912행을 추가로 사용했다.
+
+두 방향의 코사인 유사도는 −0.17054였다. 원래 입력 벡터 크기 대비 최대 수정 크기는 14.32%였다. 전체 모델에서 8개 표시의 입력을 실제로 바꿔 재실행한 점수와 마지막 층 재계산의 차이가 0.000012 미만이었다. 신뢰의 부호를 교환하자 384개 표시 모두에서 결합 은닉 상태가 바뀌었고 되돌리자 모든 상태와 점수가 복구됐다. 가중치와 일반 질문 여섯 개의 출력은 변하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_clause_run.py) · [실험 정보](../research/results/rtm-autoresearch-5980-prefix-binding-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5980-prefix-binding-gemma.npz)
+
+### R5981 두 신호의 비가산적 효과와 보정한 선택을 고정했다
+
+[별도 구절 기억 검산](../research/evaluations/rtm_clause_memory_audit.py)에서 두 역할의 투표와 릿지 점수를 다시 계산한 최대 차이는 5×10⁻¹⁴ 이하였다. 쓰기 제거 점수와 원래 모델의 차이는 0.000033 이하였다. 신뢰의 부호를 정정한 뒤의 점수로 선택표를 다시 만들었고 모든 결정이 복구됐다.
+
+결합, 개별, 관계, 쓰기 제거, 직접 곱, 외부 신경망, 선형 순으로 보정 배수는 Qwen에서 4, 0.5, 8, 0, 8, 2, 8이고 Gemma에서 8, 2, 8, 0.25, 8, 0.5, 8이다. 배수 0은 공지를 무시한다. 보정용 8개 상황에서 방향 로그 손실은 관계만 썼을 때 0.09215, 0.10625로 가장 작았다. [검사 선택의 독립 계산](../research/evaluations/rtm_dispatch_choice_audit.py)과의 최대 차이는 2.23×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_clause_decision.py) · [실험 정보](../research/results/rtm-autoresearch-5981-prefix-binding-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5981-prefix-binding-plan.npz)
+
+### R5984 공유 확인 결과 두 가지 모두에 대한 행동을 미리 고정했다
+
+[추가 조건 등록](https://github.com/JDeun/relational-tool-memory/commit/c05841269e6b073c8ee7e812ce68f5911ba931d6)대로 R5981에 고정한 일곱 방식과 두 개의 대조에 대해 표준 요청이 유지 또는 반전을 가리킬 때의 확인 방법과 두 비트별 행동을 정했다. R5973의 이력 보정과 같은 결합 분포다. 주 시험과 추가 시험을 모두 채점하기 전에 두 표를 함께 기록했다.
+
+[계산 코드](../research/evaluations/rtm_clause_reference.py) · [실험 정보](../research/results/rtm-autoresearch-5984-prefix-clause-check-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5984-prefix-clause-check-plan.npz)

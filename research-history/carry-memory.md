@@ -4308,6 +4308,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [공지와 구절](experience-trust-followup.md#r5976-주체와-사건의-순서를-독립적으로-바꾼-영어-공지-192건을-만들었다)에서 전자 기록의 순서와 구성을 확인한다.
 
+## R5977 Qwen으로 주체와 사건의 표현과 원래 선택 점수를 저장했다
+
+[모델 입력](experience-trust-followup.md#r5977-qwen으로-주체와-사건의-표현과-원래-선택-점수를-저장했다)에서 선택지 순서별 점수와 별도 구절 표현을 확인한다.
+
+## R5978 Gemma으로 주체와 사건의 표현과 원래 선택 점수를 저장했다
+
+[모델 입력](experience-trust-followup.md#r5978-gemma으로-주체와-사건의-표현과-원래-선택-점수를-저장했다)에서 선택지 순서별 점수와 별도 구절 표현을 확인한다.
+
+## R5979 Qwen에서 주체와 사건을 별개 방향으로 기록했다
+
+[내부 학습](experience-trust-followup.md#r5979-qwen에서-주체와-사건을-별개-방향으로-기록했다)에서 최종 층의 실제 수정과 기록 정정 전후를 확인한다.
+
+## R5980 Gemma에서 주체와 사건을 별개 방향으로 기록했다
+
+[내부 학습](experience-trust-followup.md#r5980-gemma에서-주체와-사건을-별개-방향으로-기록했다)에서 최종 층의 실제 수정과 기록 정정 전후를 확인한다.
+
+## R5981 두 신호의 비가산적 효과와 보정한 선택을 고정했다
+
+[선택표](experience-trust-followup.md#r5981-두-신호의-비가산적-효과와-보정한-선택을-고정했다)에서 변경 공지에 대한 두 분기를 확인한다.
+
+## R5984 공유 확인 결과 두 가지 모두에 대한 행동을 미리 고정했다
+
+[추가 확인](experience-trust-followup.md#r5984-공유-확인-결과-두-가지-모두에-대한-행동을-미리-고정했다)에서 한 건의 추가 검사를 어디에 쓰는지 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6037,6 +6061,12 @@ python research/evaluations/rtm_dispatch_witness.py
 python research/evaluations/rtm_dispatch_witness_score.py
 python research/evaluations/rtm_dispatch_witness_verify.py
 python research/evaluations/rtm_clause_text.py
+python research/evaluations/rtm_clause_read.py
+python research/evaluations/rtm_clause_read.py
+python research/evaluations/rtm_clause_run.py
+python research/evaluations/rtm_clause_run.py
+python research/evaluations/rtm_clause_decision.py
+python research/evaluations/rtm_clause_reference.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
