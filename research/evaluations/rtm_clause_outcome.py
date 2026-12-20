@@ -61,7 +61,7 @@ def diagnostics(v, idx):
     return {"role": role, "semantic": semantic, "allFour": all_four, "effect": effect}
 
 
-def compute(v):
+def compute(v, diagnostic=diagnostics):
     idx = np.argsort(d.feed.shuffle())[96:]
     choice = np.take(v["decisions"], idx, axis=3)
     obs = execute(choice)
@@ -73,7 +73,7 @@ def compute(v):
         [means((status == j).astype(float), mass).mean(-1) for j in range(4)], -1
     )
     stats = old.compare(pair, rates)
-    diag = diagnostics(v, idx)
+    diag = diagnostic(v, idx)
     stats["prediction"] = (diag["semantic"][:, 0].mean(-1) >= 0.75) & (
         stats["delta"][:, 3, 0] >= 0.02
     )
