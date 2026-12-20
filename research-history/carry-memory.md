@@ -3040,6 +3040,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [시점과 현재 위험의 예측](experience-trust-followup.md#r5627-변화-시점의-불확실성을-반영하면-현재-위험-예측은-좋아지지만-시점-판별은-어렵다)에서 시점을 하나로 맞히는 능력과 확률 예측을 구분한다.
 
+## Qwen 마지막 블록으로 시간순 상태 갱신
+
+[순환 판독과 정정 검사](experience-trust-followup.md#r56285629-점검-기록을-qwen-마지막-블록에-순서대로-쓴-결과)에서 훈련 자료와 Qwen 판독을 확인한다. QWEN_MODEL에는 문서의 고정 버전 가중치 경로를 지정한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4325,6 +4329,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_hazard_f
 python research/evaluations/rtm_carry_online_budget_confirmation_source_chain.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_window.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_changepoint.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_stream.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_recurrent.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5628-confirmation-source-stream.npz research/results
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
