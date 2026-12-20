@@ -33628,3 +33628,16 @@ R5757의 외부 보정과 분리해 원래 관측에서 만든 관계를 Qwen과
 원래 일별 수집기에서 uv 원장이 완성됐으나 Ruff의 일별 페이지 검사에 실패했다. 날짜별 총 건수만 별도로 확인하니 12월 4일의 공개 실행 수가 1,281이었다. 사전등록의 일일 검색 상한 1,000건을 넘었다. 불완전한 Ruff 자료는 저장하거나 채점하지 않았다. 원래 양쪽을 모두 요구한 시험은 이 기준에서 판정할 수 없다. 이 시점까지 두 프로젝트의 예측 성적은 계산하지 않았다.
 
 R5762a에서 날짜, 시간대, 커밋, 정답 기준과 비교 방법은 그대로 고정한다. uv의 최초 완전 원장은 유지한다. Ruff는 하루 검색이 한도를 넘으면 UTC 6시간 단위의 네 구간으로 나눠 각 페이지가 완전한지 확인한다. 하루 합계가 일별 총 건수와 정확히 일치해야 하며 실행 ID 중복과 누락된 페이지가 없어야 한다. 다른 날짜도 같은 검사를 한다. 한 구간이 검색 상한을 넘거나 합계가 맞지 않으면 해당 자료는 사용하지 않는다. 이후 Ruff 결과는 별도로 표시하고 원래 등록의 통과로 세지 않는다. 실행 번호 5762는 입력 묶음에 사용한다.
+
+### R5762a 두 외부 프로젝트의 과거 관측으로 1519건을 고정했다
+
+[원래 계획](https://github.com/JDeun/relational-tool-memory/commit/845a36c6baf7b6ec6c80be07f15ee509313217d6)과 [수집 보완 등록](https://github.com/JDeun/relational-tool-memory/commit/9be9a3111c4fc42816ce655d5a886a6fcf5d471e)을 구분한다. 12월 1일부터 10일까지 공개 메타데이터를 수집했다. 전체 검색의 사전 추정치는 Ruff에서 실제 일별 합계보다 작았으므로 표본 수로 사용하지 않았다. 일별 요청별로 반환된 총 건수와 수집 페이지를 대조했다. Ruff의 12월 4일은 UTC 6시간 구간 네 개의 합이 원래 일별 조회의 1,281건과 일치했다. 각 원장에서 실행 ID가 모두 달랐다.
+
+|프로젝트|원장|첫 3일의 변환 기준 산출|이후 7일의 평가|UTC 시간대 수|확인 및 지연 기준 초|
+|---|---:|---:|---:|---:|---:|
+|uv|818|94/227|309/591|77|1,087 및 1,212|
+|Ruff 보완|3,500|444/920|1,210/2,580|125|624 및 679|
+
+기존 1,457개 커밋과 중복된 항목은 없었고 두 평가 집합 사이에도 같은 커밋은 없었다. 같은 조직의 도구들인 만큼 인프라와 시간대에 따른 상관은 남아 있을 수 있다. 대상은 관측 기간 끝까지 완료된 성공·실패 기록이다. 이 기준은 사후 표본 선택이며 취소, 재시도, 진행 중인 작업 전체에 대해 일반화하지 않는다. 각 저장소의 입력 척도와 지연 임계 시각만 정하고 모델의 가중치와 판단 기준은 그대로 뒀다.
+
+[출처와 제외 수](../research/results/rtm-autoresearch-5762-confirmation-source-ci_holdout_inputs.json), [레이블 열 없는 입력](../research/results/rtm-autoresearch-5762-confirmation-source-ci_holdout_inputs.npz), [수집기](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_capture.py), [재구성](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout.py), [동결 추론](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_transfer.py)을 고정했다. 원장의 해시는 이 단계에 기록하고 원장 자체는 예측 공개 뒤 채점 때 보관한다. 각 행의 상태에는 해당 시점보다 먼저 완료한 결과만 사용했다. 라벨 열을 입력하지 않아도 뒤 행에서 앞선 정답을 유추할 수 있으므로 추론은 다른 행과 상호작용하지 않게 구현했다.

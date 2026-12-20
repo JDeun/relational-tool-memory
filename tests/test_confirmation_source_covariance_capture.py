@@ -135,3 +135,23 @@ class CovarianceCapture(unittest.TestCase):
         with self.assertRaises(ValueError):
             capture.capture("other")
         request.assert_not_called()
+
+
+class TestSubdaily(unittest.TestCase):
+    def test_complete_and_incomplete_splits(self):
+        for size in (1001, 1000):
+            replies = [
+                capture.SearchLimit(1001),
+                list(range(400)),
+                list(range(400, 600)),
+                [],
+                list(range(600, size)),
+            ]
+            with patch.object(capture, "_complete", side_effect=replies) as f:
+                if size == 1001:
+                    self.assertEqual(len(capture._day("ruff", "2026-12-04")), size)
+                else:
+                    with self.assertRaises(ValueError):
+                        capture._day("ruff", "2026-12-04")
+                self.assertEqual(f.call_args_list[2].args[1], "2026-12-04T06:00:00Z")
+                self.assertEqual(f.call_args_list[4].args[2], "2026-12-04T23:59:59Z")

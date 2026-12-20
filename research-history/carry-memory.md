@@ -3440,6 +3440,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5761 두 백본 비교](experience-trust-followup.md#r5761-관계-쓰기가-복원됐지만-최근-빈도에서-출발한-이득을-유지하지-못했다)에서 기억 정정은 복원됐고 8개 대조 전체를 이긴 조합은 없었다.
 
+## uv와 Ruff의 고정된 외부 입력
+
+[R5762a 공개 실행 이력](experience-trust-followup.md#r5762a-두-외부-프로젝트의-과거-관측으로-1519건을-고정했다)에서 이전 작업과 커밋 중복이 없는 평가용 입력 1,519건을 준비했다. Ruff는 보완 시험이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4864,6 +4868,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_covarian
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5758-confirmation-source-ci_class_inputs.npz "$GEMMA_OUT"
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_verify.py gemma research/results/rtm-autoresearch-5760-confirmation-source-ci_class-gemma.json
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_score.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

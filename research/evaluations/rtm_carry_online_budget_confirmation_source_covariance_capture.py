@@ -84,10 +84,12 @@ def _page(repo, begin, end, page):
     if (
         not isinstance(data, dict)
         or type(data.get("total_count")) is not int
-        or not 0 <= data["total_count"] <= 1000
+        or data["total_count"] < 0
         or not isinstance(data.get("workflow_runs"), list)
     ):
         raise ValueError("Invalid page or daily count exceeds search limit")
+    if data["total_count"] > 1000:
+        raise SearchLimit(data["total_count"])
     rows = []
     for run in data["workflow_runs"]:
         if (
@@ -105,21 +107,47 @@ def _page(repo, begin, end, page):
     return data["total_count"], rows
 
 
+class SearchLimit(ValueError):
+    def __init__(self, count):
+        super().__init__("Over the workflow search limit")
+        self.count = count
+
+
+def _complete(repo, begin, end):
+    total = None
+    result = []
+    while total is None or len(result) < total:
+        reported, batch = _page(repo, begin, end, len(result) // 100 + 1)
+        if total is None:
+            total = reported
+        if reported != total or len(batch) != min(100, total - len(result)):
+            raise ValueError("Inconsistent workflow total or incomplete page")
+        result.extend(batch)
+    return result
+
+
+def _day(repo, date):
+    try:
+        return _complete(repo, f"{date}T00:00:00Z", f"{date}T23:59:59Z")
+    except SearchLimit as exc:
+        if repo != "ruff":
+            raise
+        expected = exc.count
+    # R5762a. The repeated intervals are disjoint at UTC second precision.
+    daily = []
+    for h in range(0, 24, 6):
+        daily.extend(
+            _complete(repo, f"{date}T{h:02d}:00:00Z", f"{date}T{h + 5:02d}:59:59Z")
+        )
+    if len(daily) != expected:
+        raise ValueError("Subdaily requests did not match the original daily total")
+    return daily
+
+
 def capture(repo):
-    """Retain all runs in both windows, with no outcome or event filtering."""
+    """Reconcile requested counts and unique IDs before returning any records."""
     _workflow(repo)
     rows = []
     for day in range(1, 11):
-        date = f"2026-12-{day:02d}"
-        begin, end = f"{date}T00:00:00Z", f"{date}T23:59:59Z"
-        total = None
-        fetched = 0
-        while total is None or fetched < total:
-            reported, batch = _page(repo, begin, end, fetched // 100 + 1)
-            if total is None:
-                total = reported
-            if reported != total or len(batch) != min(100, total - fetched):
-                raise ValueError("Inconsistent workflow total or incomplete page")
-            rows.extend(batch)
-            fetched += len(batch)
+        rows.extend(_day(repo, f"2026-12-{day:02d}"))
     return validate(repo, sorted(rows, key=ci._key))
