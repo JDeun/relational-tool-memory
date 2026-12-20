@@ -3044,6 +3044,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [순환 판독과 정정 검사](experience-trust-followup.md#r56285629-점검-기록을-qwen-마지막-블록에-순서대로-쓴-결과)에서 훈련 자료와 Qwen 판독을 확인한다. QWEN_MODEL에는 문서의 고정 버전 가중치 경로를 지정한다.
 
+## Gemma 순환 상태와 백본별 비교
+
+[이전 상태를 유지한 효과](experience-trust-followup.md#r56305631-내부-상태를-초기화하면-손해가-있었지만-더-작은-재학습-대조를-넘지-못했다)에서 각 대조와 추가 확인 비용의 차이를 확인한다. GEMMA_MODEL에 문서의 고정 버전 경로를 지정한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4331,6 +4335,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_window.p
 python research/evaluations/rtm_carry_online_budget_confirmation_source_changepoint.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stream.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_recurrent.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5628-confirmation-source-stream.npz research/results
+HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_source_recurrent.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5628-confirmation-source-stream.npz research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_recheck.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
