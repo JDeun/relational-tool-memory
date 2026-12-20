@@ -2908,6 +2908,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [순환에 불변인 회귀와 원인 좌표 합산](experience-trust-followup.md#r5582-원인-이름을-구별하지-않는-대조로-기존-점수를-복원한-결과)에서 원래 규제를 보존한 방법을 확인한다.
 
+## GB10에서 Gemma의 네 가지 연결 읽기
+
+[Gemma의 판독과 검산](experience-trust-followup.md#r5577-gemma-4-e2b에서-같은-네-조합을-판독한-결과)에서 모델 리비전과 토큰 보정을 확인한다. 원본을 재사용하면 두 판독 명령을 생략할 수 있다.
+
+## Gemma의 연결 복원과 다른 일정으로의 전이 평가하기
+
+[Gemma 대응과 방향 정보](experience-trust-followup.md#r5579와-r5581-gemma에서-연결-판독의-개선과-전이-실패를-확인한-결과)에서 Qwen과 같은 보정 및 대조를 적용한 결과를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4147,6 +4155,10 @@ python research/evaluations/rtm_carry_online_budget_confirmation_cross_reference
 python research/evaluations/rtm_carry_online_budget_confirmation_cross_match.py qwen
 python research/evaluations/rtm_carry_online_budget_confirmation_cross_direction.py qwen
 python research/evaluations/rtm_carry_online_budget_confirmation_cross_symmetry.py
+HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_cross_read.py gemma "$RTM_GEMMA" research/results/rtm-autoresearch-5575-confirmation-cross-input.npz research/results
+HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_cross_reference.py gemma "$RTM_GEMMA" research/results/rtm-autoresearch-5575-confirmation-cross-input.npz research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_cross_match.py gemma
+python research/evaluations/rtm_carry_online_budget_confirmation_cross_direction.py gemma
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
