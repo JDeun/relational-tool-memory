@@ -3328,6 +3328,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5731 검증](experience-trust-followup.md#r5731-공개-ci-검증에서는-훈련-빈도를-쓰고-매번-확인하는-대조가-가장-좋았다)에서 검증 대조를 훈련 전체 빈도로 고정했다.
 
+## 공개 CI의 다른 날짜와 요청 유형
+
+[R5732 시험](experience-trust-followup.md#r5732-공개-ci-시험은-55건이고-내부-결합이-훈련-빈도보다-부정확했다)에서 최소 표본수에 못 미친 결과와 단순 지연 예측 기준을 함께 확인한다.
+
+## 최근 네 소요시간을 무시하는 조건
+
+[R5733 선택 규칙](experience-trust-followup.md#r5733-최근-소요시간을-쓸-조건에-맞는-사례가-한-건뿐이었다)에서 이전 기록 전체를 지우지 않고 소요시간만 가렸을 때 손실 변화를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4719,6 +4727,9 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_live.
 python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5728-confirmation-source-ci_train.npz "$GEMMA_OUT"
 python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_fit.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_score.py 5731
+python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_score.py 5732
+python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_policy.py choose
+python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_policy.py test
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

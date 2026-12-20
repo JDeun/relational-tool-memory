@@ -12,7 +12,7 @@ REG = "6c5203647e1e3dd2c62391787bc26c0f5736addc"
 FIT = score.path(5733, "choice")
 DEST = score.path(5733, "trust")
 LOCK = "45887bb06249638fc917dc15e75de4da41f667ca75e31acb325c3e26f7a1cfe3"
-TEST = None
+TEST = "a9e3aea4fb8f68afdd28f18134275fbf190b237e80ca09397c45703935dca0be"
 KEYS = ("run", "registration", "validation", "training", "arms", "seeds")
 INPUTS = ("observations", "x", "start", "y", "probs")
 
