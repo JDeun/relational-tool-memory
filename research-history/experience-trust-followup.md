@@ -35965,3 +35965,21 @@ R5910에서 검사 오보율을 과거와 공유하는지에 따라 이력 활�
 내부 두 역할의 점수를 한 보정 배수로 맞춘다. 쓰기 제거와 정확한 외부 코드 반전, 같은 u를 모델 밖에서 더한 뒤 반전, 동일한 제한 적용 후 요청한 벡터 변화를 k로 환산해 더하는 방식, 같은 t와 c를 사용하는 R5906의 외부 혼합, 무정보를 대조한다. 외부에서 정답 순서 점수만 뒤집는 방식에도 같은 관측을 제공한다. 내부 표준 역할 점수에 외부 반전만 적용한 방식도 별도로 비교해 내부의 코드 대응 수정이 필요한지 본다. 보정은 양방향을 같은 비중으로 두고 0, 0.25, 0.5, 1, 2, 4, 8 중 보정 자료의 제곱 확률 오차가 최소인 첫 값을 택한다. 회귀 학습, 기울기, 각 분기 추론 비용은 따로 밝힌다.
 
 **예측과 판정**  기울기 방향으로 쓰면 원점수의 이동과 지정한 이동의 부호가 두 모델에서 90% 이상 일치할 것으로 예상한다. 이동 요청이 0인 표시는 제외한다. 내부 역할 변경이 정확한 외부 반전만큼 신뢰할 만한지는 불확실하다. 개별 확인과 공통 확인 양쪽 모두에서 두 모델이 내부 쓰기 없는 모든 대조보다 0.005 이상 절감하고 12개 모듈의 짝 차이에서 두 표준오차를 빼도 양수여야 내부 우위 후보로 남긴다. 내부 표준 역할과 외부 반전을 쓰는 대조까지 같은 기준으로 앞서야 내부 역할 수정의 고유 이득을 인정한다. 두 방향에서의 의미 적중, 실제 검사, 재현, 예측표, 실패 내역을 구분한다. 가설을 열거한 모의 환경과 도구 이름의 독립성만으로 일반 인과 발견이나 전 분야 전이를 주장하지 않는다.
+
+### R5917 Gemma의 기억 신호 배율만 0.20으로 바꿨다
+
+[구현과 신뢰 판단](https://github.com/JDeun/relational-tool-memory/commit/893638746fea44b01d8b79b9b703a6917a185d9e)을 고정한 뒤 R5905와 같은 GB10 CPU에서 실행했다. 쓰기 제거 로짓, 학습 방향, 상태, 키와 주소, 조회, 토큰이 전부 같았다. 6개 표시를 교환하고 복원했으며 일반 질문 6개의 전후 로짓이 같았다. 방향 계산 111.64초, 키 생성 68.90초, 세 분기 합동 계산 343.07초를 포함해 전체 567.40초다. 96개 평가 표시 중 94개에서 쓰도록 고정한 선택기는 이후 원시 로짓에서 적용한다.
+
+[계산 코드](../research/evaluations/rtm_amplitude_run.py) · [실험 정보](../research/results/rtm-autoresearch-5917-prefix-attention-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5917-prefix-attention-gemma.npz)
+
+### R5922 학습과 보정에 쓰지 않은 열두 모듈의 오류를 고정했다
+
+[등록한 설계](https://github.com/JDeun/relational-tool-memory/commit/d6aeb0ebfafdf71b252803f2938726407e5b9433)에서 학습은 기존 16개 모듈, 보정은 R5887의 12개와 R5868의 cmath·calendar·queue·sched로 나누었다. [새 평가 모듈](../research/evaluations/rtm_concordance_native.py)은 copyreg, dis, html, warnings, gc, glob, locale, timeit, doctest, stat, time, cmd다. [실제 오류](../research/results/rtm-autoresearch-5922-prefix-observations.npz)를 포함해 이전 묶음까지 88개 이름, 176개 오류와 352개 영어 설명이 중복되지 않았다. 같은 구현이나 유사한 오류 유형까지 배제하지는 않는다. 학습 표시 128개를 별도로 섞었고 그중 64개를 [미분](../research/evaluations/rtm_concordance_gradient.py)에 쓴다. 역할 정보와 정답의 조합은 학습 계수를 계산하는 로컬 단계에만 이용한다. 모델에는 정답 순서표를 넘기지 않는다.
+
+개발 자료를 다른 배치에서 처리했을 때 R5885와 R5904의 조회 계수가 달라지는 것을 확인했다. 예를 들어 Qwen에서 최대 0.00000387 차이가 났다. R5885의 고정 특성에서 원래 계수를 다시 적합하여 R5903 입력과 대조했다. [실행 코드](../research/evaluations/rtm_concordance_run.py)는 단일 표시에서 두 키가 원래 배치에 있는지 교환되었는지 확인하며, 외부의 관측에 따라 선택할 두 잠재 상태를 각각 보존한다. [선택과 복원](../research/evaluations/rtm_concordance_policy.py)은 관측 후 해당 분기의 예측을 사용한다.
+
+[계산 코드](../research/evaluations/rtm_concordance_data.py) · [실험 정보](../research/results/rtm-autoresearch-5922-prefix-concordance-text.json) · [원본 배열](../research/results/rtm-autoresearch-5922-prefix-concordance-text.npz)
+
+#### R5921 추가 검산의 범위
+
+R5918을 채점하기 전에 [상한 검산](../research/evaluations/rtm_amplitude_bound.py)을 정했다. 참값을 미리 알고 쓰기 제거, 두 강도, 교환한 두 강도 사이에서 각 표시를 독립적으로 선택할 때의 최대 적중과 최소 비용이다. 보정과 검사표는 직접 판독과 같다. 원래 채택 기준과는 별도인 추가 진단이다.

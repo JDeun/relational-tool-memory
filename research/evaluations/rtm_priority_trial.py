@@ -25,8 +25,8 @@ TARGET_COLUMNS = trial.TARGET_COLUMNS
 TOOLS = 12
 
 
-def _cases():
-    requests = base.cases(data.native, data.DEST, plan.OBS)
+def _cases(*, source=data, digest=plan.OBS):
+    requests = base.cases(source.native, source.DEST, digest)
     if len(requests) != 4 * TOOLS:
         raise ValueError("Expected four requests per tool")
     known = []
@@ -47,25 +47,25 @@ def _cases():
     return requests, known
 
 
-def _isolated(name, marker):
-    first = data.native.operations(name, marker)[0]
+def _isolated(name, marker, *, source=data):
+    first = source.native.operations(name, marker)[0]
     try:
         first()
-    except data.native.ERRORS as error:
+    except source.native.ERRORS as error:
         raw = str(error)
-        return 1, type(error).__name__, raw, data.native.redact(name, raw)
+        return 1, type(error).__name__, raw, source.native.redact(name, raw)
     raise ValueError("Isolated operation did not fail")
 
 
-def _event(known, direction, order, flip, tool, *, probe=None):
+def _event(known, direction, order, flip, tool, *, probe=None, source=data):
     name, pair = known[tool]
     index = ((2 * direction + order) * 2 + flip) * TOOLS + tool
     stem = "acorn" if probe is None else ("hazel", "juniper")[probe]
     marker = base.tag(stem, index)
     if probe == 0:
-        record = _isolated(name, marker)
+        record = _isolated(name, marker, source=source)
     else:
-        record = data.native.run(name, marker, reverse=bool(order), strict=True)
+        record = source.native.run(name, marker, reverse=bool(order), strict=True)
     if any(not isinstance(s, str) or not s.strip() for s in record[1:]):
         raise ValueError("Invalid diagnostic strings")
     code = trial._issue(pair, direction ^ flip, record, marker)
@@ -75,19 +75,19 @@ def _event(known, direction, order, flip, tool, *, probe=None):
     return direction, order, flip, tool, name, marker, *record, code, bit
 
 
-def observe():
+def observe(*, source=data, digest=plan.OBS):
     """Expose only the decoded change bit to the policy. Keep the trace for audit."""
-    _, known = _cases()
+    _, known = _cases(source=source, digest=digest)
     observed = np.empty((2, 2, 2, TOOLS), dtype=np.uint8)
     logs = []
     for key in np.ndindex(observed.shape):
-        event = _event(known, *key)
+        event = _event(known, *key, source=source)
         observed[key] = event[-1]
         logs.append(event)
     return {"observed": observed, "initialLog": np.asarray(logs, dtype=str)}
 
 
-def purchase(mask):
+def purchase(mask, *, source=data, digest=plan.OBS):
     """Execute the union across policies, retaining sentinel 2 for unrequested cells."""
     mask = np.asarray(mask)
     if mask.dtype != bool or mask.shape != (2, TOOLS):
@@ -95,12 +95,12 @@ def purchase(mask):
     replies = np.full((2, 2, 2, 2, TOOLS), 2, dtype=np.uint8)
     logs = []
     if mask.any():
-        _, known = _cases()
+        _, known = _cases(source=source, digest=digest)
         for probe, direction, order, flip, tool in np.ndindex(replies.shape):
             if not mask[probe, tool]:
                 continue
             key = direction, order, flip, tool
-            event = _event(known, *key, probe=probe)
+            event = _event(known, *key, probe=probe, source=source)
             replies[(probe, *key)] = event[-1]
             logs.append((probe, *event))
     return {
@@ -109,8 +109,8 @@ def purchase(mask):
     }
 
 
-def targets():
+def targets(*, source=data, digest=plan.OBS):
     """Run each single-condition request on the separate target markers."""
-    requests, _ = _cases()
-    truth, rows = trial._targets(requests, data)
+    requests, _ = _cases(source=source, digest=digest)
+    truth, rows = trial._targets(requests, source)
     return {"truth": truth, "targets": rows}

@@ -4064,6 +4064,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [신뢰 판단과 강도 분리](experience-trust-followup.md#r5915-같은-과거-경험-선택기에서-qwen은-19회-gemma는-94회-쓰기로-결정했다)에서 두 표시에서 기억을 믿기로 결정한 빈도를 확인한다.
 
+## R5917 Gemma의 기억 신호 배율만 0.20으로 바꿨다
+
+[강한 방향 주입](experience-trust-followup.md#r5917-gemma의-기억-신호-배율만-020으로-바꿨다)에서 약한 주입과 같은 조건이 유지됐는지 확인한다.
+
+## R5922 학습과 보정에 쓰지 않은 열두 모듈의 오류를 고정했다
+
+[새 독립 평가의 입력](experience-trust-followup.md#r5922-학습과-보정에-쓰지-않은-열두-모듈의-오류를-고정했다)에서 학습과 보정, 새 오류의 분리를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5729,6 +5737,8 @@ python research/evaluations/rtm_direction_score.py
 python research/evaluations/rtm_direction_verify.py
 python research/evaluations/rtm_direction_disagreement.py
 python research/evaluations/rtm_amplitude_selection.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_amplitude_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5903-prefix-direction-text.json "$OUT"
+python research/evaluations/rtm_concordance_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -79,7 +79,19 @@ def intervention(net, block, ids, keys, value, active, labels, *, writer=None):
     return out, seen[0]
 
 
-def attend(net, tok, name, text, labels, *, block_index=None, make_writer=None):
+def attend(
+    net,
+    tok,
+    name,
+    text,
+    labels,
+    *,
+    block_index=None,
+    make_writer=None,
+    linked_writer=None,
+):
+    if linked_writer is not None and make_writer is not None:
+        raise ValueError("Choose one writer")
     links, prefixes = core.links(text)
     record_ids, idx = np.unique(links.ravel(), return_inverse=True)
     if len(record_ids) != 56:
@@ -109,6 +121,8 @@ def attend(net, tok, name, text, labels, *, block_index=None, make_writer=None):
         active = torch.arange(ids.shape[-1])[None] < torch.from_numpy(counts[rows, :1])
         addresses = idx[rows].copy()
         writer = None if make_writer is None else make_writer(rows, ids, active)
+        if linked_writer is not None:
+            writer = linked_writer(rows, ids, active, keys[addresses].clone())
         start = perf_counter()
         out, margin = intervention(
             net, block, ids, keys[addresses], value, active, labels, writer=writer
