@@ -4840,6 +4840,46 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6109-같은-연결을-가려서-정정-전파가-중단되는지-확인했다)에서 사본을 식별할 수 없는 경우의 동작을 확인한다.
 
+## R6110 구별되지 않는 과거 경험을 포함한 새 연산을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6110-구별되지-않는-과거-경험을-포함한-새-연산을-고정했다)에서 세 번째 표본의 구성과 사전 기준을 확인한다.
+
+## R6111 Qwen에서 기억을 쓸지 먼저 결정한 뒤 마지막 층을 실행했다
+
+[검증 기록](experience-trust-followup.md#r6111-qwen에서-기억을-쓸지-먼저-결정한-뒤-마지막-층을-실행했다)에서 백본별 선택과 실제 내부 개입을 확인한다.
+
+## R6112 Gemma에서 기억을 쓸지 먼저 결정한 뒤 마지막 층을 실행했다
+
+[검증 기록](experience-trust-followup.md#r6112-gemma에서-기억을-쓸지-먼저-결정한-뒤-마지막-층을-실행했다)에서 백본별 선택과 실제 내부 개입을 확인한다.
+
+## R6113 열세 방식의 확률과 두 가지 검사 위치를 고정했다
+
+[검증 기록](experience-trust-followup.md#r6113-열세-방식의-확률과-두-가지-검사-위치를-고정했다)에서 선택과 검사 위치 및 일반 문항의 영향을 확인한다.
+
+## R6114 각자 고른 위치와 기본 모델이 고른 위치에서 수리 결과를 비교했다
+
+[검증 기록](experience-trust-followup.md#r6114-각자-고른-위치와-기본-모델이-고른-위치에서-수리-결과를-비교했다)에서 검사별 실제 성공과 예외 메시지를 확인한다.
+
+## R6115 선택적 결합은 처음 판단을 개선했지만 항상 결합할 때의 비용과 같았다
+
+[검증 기록](experience-trust-followup.md#r6115-선택적-결합은-처음-판단을-개선했지만-항상-결합할-때의-비용과-같았다)에서 확률 오차와 추가 검사 비용을 확인한다.
+
+## R6116 같은 문장을 구별할 수 없는 상태에서 정정 정책을 다시 실행했다
+
+[검증 기록](experience-trust-followup.md#r6116-같은-문장을-구별할-수-없는-상태에서-정정-정책을-다시-실행했다)에서 다섯 갱신 방식에서 공유한 관측을 확인한다.
+
+## R6117 기록 대조가 부분 오류를 줄였지만 정상 기록에서 한계를 보였다
+
+[검증 기록](experience-trust-followup.md#r6117-기록-대조가-부분-오류를-줄였지만-정상-기록에서-한계를-보였다)에서 새 연산에서의 정정 기준 통과 여부를 확인한다.
+
+## R6118 관측만으로 구별할 수 없는 오류와 추가 계산을 분리했다
+
+[검증 기록](experience-trust-followup.md#r6118-관측만으로-구별할-수-없는-오류와-추가-계산을-분리했다)에서 식별 한계와 관측별 비용을 확인한다.
+
+## R6119 임계값과 검사 응답 및 표본별 정정 판정을 독립 검산했다
+
+[검증 기록](experience-trust-followup.md#r6119-임계값과-검사-응답-및-표본별-정정-판정을-독립-검산했다)에서 관측 경계와 독립 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6706,6 +6746,16 @@ python research/evaluations/rtm_repair_align_plan.py
 python research/evaluations/rtm_repair_align_actions.py
 python research/evaluations/rtm_repair_align_score.py
 python research/evaluations/rtm_repair_align_verify.py
+python research/evaluations/rtm_repair_select_data.py
+# python research/evaluations/rtm_repair_select_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6110-prefix-repair-select.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_select_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6110-prefix-repair-select.json "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_select_plan.py
+python research/evaluations/rtm_repair_select_actions.py
+python research/evaluations/rtm_repair_select_score.py
+python research/evaluations/rtm_repair_select_copies.py
+python research/evaluations/rtm_repair_select_align.py
+python research/evaluations/rtm_repair_select_detail.py
+python research/evaluations/rtm_repair_select_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

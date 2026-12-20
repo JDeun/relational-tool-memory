@@ -38101,3 +38101,71 @@ GB10에서 Gemma 4 E2B로 같은 154개 고유 입력을 처리했다. 최대 �
 **판정**. 선택적 쓰기가 항상 함께 쓰는 방식보다 새 유형의 손해를 줄일 것으로 예상한다. 두 백본 각각에서 검사 전 확률 오차 감소가 쓰기 끔 대비 0.01 이상이고 짝 표준오차 두 배를 넘어야 한다. 전체와 다른 유형의 검사 후 평균 비용이 쓰기 끔 및 항상 결합보다 높지 않아야 하고 둘 중 한 집단에서 항상 결합보다 비용이 낮아야 한다. 내부 고유 이득은 기존 여덟 방법과 보류 규칙을 쓴 네 직접 대조 각각에 대해 R6086 기준을 통과하고 동일 검사 위치에서도 전체와 다른 유형의 비용 열세가 없어야 한다. 12쌍이 독립 단위다. 두 기억을 함께 쓴 건수가 0이면 내부 결합에 대한 긍정 판정을 내리지 않는다.
 
 **정정 재현**. 이와 별도로 R6106–6109의 판독과 동일 검사 규칙을 유지해 다섯 조건, 28개 배치에서 사본 대조를 독립 확인한다. 사본별 연결을 알 수 없을 때 미검사 공통 요청에 정정을 전파하지 않아야 한다. 동일 문장과 별개 문장 집단을 나누어 보고한다. 채택 기준은 R6108과 같다. 일반 능력 보존 및 다른 백본까지 포함하는 전체 연구의 기준은 그대로 유지한다.
+
+### R6110 구별되지 않는 과거 경험을 포함한 새 연산을 고정했다
+
+[사전 기준](https://github.com/JDeun/relational-tool-memory/commit/5e2a084198130cd667535e27cf1ea9de2ad997d2)대로 앞선 72개와 이름이 다른 [동일 문장 3쌍](../research/evaluations/rtm_repair_select_identical.py), [수치 및 경로 4쌍](../research/evaluations/rtm_repair_select_values.py), [형식 처리 5쌍](../research/evaluations/rtm_repair_select_text.py)을 구성했다. 각 연산의 정상값, 과거 실패, 비슷한 실패, 다른 유형의 실패와 별도 검사 입력 두 개가 모두 다르다. 과거 두 예외 문장이 같은 쌍은 3개다. 다른 유형 24건 중 TypeError는 2건이다. 이전 표본의 18건보다 적으므로 표본 간 점수를 곧바로 비교하기 어렵다. [입력 고정](https://github.com/JDeun/relational-tool-memory/commit/0000325a088be127f1e948b94770dbd16e22d494)
+
+[계산 코드](../research/evaluations/rtm_repair_select_data.py) · [실험 정보](../research/results/rtm-autoresearch-6110-prefix-repair-select.json) · [원본 배열](../research/results/rtm-autoresearch-6110-prefix-repair-select.npz)
+
+### R6111 Qwen에서 기억을 쓸지 먼저 결정한 뒤 마지막 층을 실행했다
+
+Qwen3.5 0.8B의 148개 고유 입력을 로컬에서 처리했다. 항상 결합한 상태와 반전 상태를 전체 모델로 각각 네 위치에서 재확인한 로짓 차이는 최대 0.000021 미만이었다. 과거 두 문장 중 현재와 더 비슷한 쪽의 유사도가 0.80 이상이고 두 유사도의 차이가 0.10 이상이어야 쓰기를 허용했다. 그때 문자 차이와 관계 투영의 부호가 같고 투영의 절댓값이 0.10 이상이면 두 기억을, 그 외에는 개별 기억만 썼다. 동결한 마지막 MLP 앞에서 비활성 신호를 0으로 설정했다. 선택한 상태는 과거 연결을 뒤집은 뒤 16건에서 바뀌었고 복원 후 48건 모두에서 상태와 점수가 원래와 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_select_run.py) · [실험 정보](../research/results/rtm-autoresearch-6111-prefix-repair-select-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6111-prefix-repair-select-qwen.npz)
+
+### R6112 Gemma에서 기억을 쓸지 먼저 결정한 뒤 마지막 층을 실행했다
+
+GB10의 격리된 CPU 환경에서 Gemma 4 E2B로 동일한 148개 고유 입력을 처리했다. 항상 결합한 상태와 반전 상태를 전체 모델로 각각 여섯 위치에서 재확인한 로짓 차이는 최대 0.000018 미만이었다. 과거 두 문장 중 현재와 더 비슷한 쪽의 유사도가 0.80 이상이고 두 유사도의 차이가 0.10 이상이어야 쓰기를 허용했다. 그때 문자 차이와 관계 투영의 부호가 같고 투영의 절댓값이 0.10 이상이면 두 기억을, 그 외에는 개별 기억만 썼다. 동결한 마지막 MLP 앞에서 비활성 신호를 0으로 설정했다. 선택한 상태는 과거 연결을 뒤집은 뒤 16건에서 바뀌었고 복원 후 48건 모두에서 상태와 점수가 원래와 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_select_run.py) · [실험 정보](../research/results/rtm-autoresearch-6112-prefix-repair-select-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6112-prefix-repair-select-gemma.npz)
+
+### R6113 열세 방식의 확률과 두 가지 검사 위치를 고정했다
+
+[검사 전 계획](https://github.com/JDeun/relational-tool-memory/commit/20f7d8e4b3c0035942bd936504fc62347e385b02)에는 기존 여덟 방식과 선택적 결합, 같은 선택 규칙을 적용한 네 직접 대조가 있다. 각 방식이 직접 정한 위치와 모두 기본 모델의 위치를 쓸 때를 분리했다. 사본 대조에는 기존 결합 판독이 고른 검사 한 건을 모든 방법에 똑같이 적용했다. 예외 문장을 가린 대조에는 연결 정보만 가렸고 원래 판독의 두 확률은 유지했다.
+
+두 모델 모두 32건은 끄고 16건은 결합했다. 개별만 쓰는 경우는 0건이었다. 16건은 모두 비슷한 오류였다. 일반 한영 24문항에서 강제로 과거 신호를 쓰면 각각 7문항의 답이 바뀌었고 두 순서 모두 정답이던 문항 중 각각 1개와 2개를 잃었다. 문항 텍스트로 선택 규칙을 실행하면 양쪽 모두 쓰기 0건, 답 변경 0건이었다. 보존을 확인한 범위는 이 24문항이다.
+
+합성 시험에서 1.0과 0.9의 차이가 0.10보다 작게 표현되는 경계 문제를 찾아 비교 오차만 보정했다. 실제 예외 48건에서는 가장 가까운 차이도 경계에서 0.00179 이상 떨어졌다. 두 원본에서 저장한 선택을 고친 코드로 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_select_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6113-prefix-repair-select-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6113-prefix-repair-select-plan.npz)
+
+### R6114 각자 고른 위치와 기본 모델이 고른 위치에서 수리 결과를 비교했다
+
+13개 방식과 두 백본, 12쌍에 대해 두 가지 검사 계획을 따로 실행했다. 검사 624회, 필드 교체 2,496회의 실제 응답을 저장했다. 어느 정책도 두 번 검사한 결과를 합쳐 쓰지 않았다. 위치가 같을 때 모든 방식이 받은 검사 응답도 일치했다. 검사 및 수리 반복 수와 독립 사례 수는 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_select_actions.py) · [실험 정보](../research/results/rtm-autoresearch-6114-prefix-repair-select-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6114-prefix-repair-select-actions.npz)
+
+### R6115 선택적 결합은 처음 판단을 개선했지만 항상 결합할 때의 비용과 같았다
+
+첫 정답은 쓰기 끔에서 선택적 결합으로 바꾸면 Qwen 38→40건, Gemma 35→39건이었다. 첫 확률 오차의 감소와 짝 표준오차는 Qwen 0.05193 ± 0.01447, Gemma 0.04505 ± 0.01573이었다. 검사 후 성공 수는 각각 43→45건, 43→46건이었다. 검사 위치를 모두 쓰기 끔과 같게 맞추면 43→45건, 43→45건이었다.
+
+항상 결합해도 검사 후 성공 수와 비용은 선택적 결합과 두 모델에서 각각 같았다. 다른 유형 24건에서 Qwen은 쓰기 끔과 선택적 결합 모두 23건을 성공했으나 검사가 8→11회로 늘어 비용이 0.10833→0.13333이었다. Gemma는 22→23건을 성공했고 비용은 0.13333→0.12500이었다. 두 백본 모두 선택적 쓰기의 사전 기준에 미달했다. 같은 규칙을 쓴 네 직접 대조와 선택적 내부 결합은 모든 요청에서 첫 수리 대상 및 검사 후 성공 여부가 같았다. 내부 고유 이득 기준에도 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_select_score.py) · [실험 정보](../research/results/rtm-autoresearch-6115-prefix-repair-select-score.json) · [원본 배열](../research/results/rtm-autoresearch-6115-prefix-repair-select-score.npz)
+
+### R6116 같은 문장을 구별할 수 없는 상태에서 정정 정책을 다시 실행했다
+
+다섯 판독과 다섯 정책에 같은 검사 한 건을 공유했다. 쌍별 검사를 28가지 위치 배치에서 각각 다시 실행하여 검사 672회와 필드 교체 67,200회를 남겼다. 원래부터 공통 출처의 두 문장이 같은 경우, 또는 사본을 가린 경우에는 검사하지 않은 공통 출처 요청의 기존 판단을 유지했다. 별도 출처는 앞선 후보처럼 기본 판독으로 복귀한다.
+
+[계산 코드](../research/evaluations/rtm_repair_select_copies.py) · [실험 정보](../research/results/rtm-autoresearch-6116-prefix-repair-select-copies.json) · [원본 배열](../research/results/rtm-autoresearch-6116-prefix-repair-select-copies.npz)
+
+### R6117 기록 대조가 부분 오류를 줄였지만 정상 기록에서 한계를 보였다
+
+공통 출처의 한 건만 뒤집힌 조건에서 기존 출처별 정정과 사본 대조의 정확도는 Qwen 73.44→85.94%, Gemma 69.79→86.46%였다. 증가분과 짝 표준오차는 각각 12.50 ± 3.77%p와 16.67 ± 3.77%p였다. 과거 두 문장이 다른 9쌍은 73.61→90.28%, 68.06→90.28%였다. 같은 3쌍은 72.92%, 75.00% 그대로였다.
+
+정상에서 검사한 건만 고치는 방식과 비교하면 Qwen은 1.04%p, Gemma는 3.125%p 떨어졌다. 손해 한도 3%p를 유지해 Qwen만 정정 기준을 통과했다. 다섯 조건 균등 평균에서 내부 판독은 85.94%, 86.46%였고 같은 정책을 쓴 외부 로지스틱 회귀는 87.50%, 88.02%였다. 두 모델 모두 내부 고유 이득은 확인하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_select_align.py) · [실험 정보](../research/results/rtm-autoresearch-6117-prefix-repair-select-align.json) · [원본 배열](../research/results/rtm-autoresearch-6117-prefix-repair-select-align.npz)
+
+### R6118 관측만으로 구별할 수 없는 오류와 추가 계산을 분리했다
+
+(연산 쌍, 오류 문장)이 같은 그룹에 첫째와 둘째 필드 정답이 각각 a, b건일 때 같은 입력을 똑같이 판독하면 최소 min(a,b)건이 틀린다. 최적 고정 확률의 그룹 내 제곱오차 합은 ab/(a+b)다. 48건 중 반대 정답이 붙은 동일 입력 세 그룹 때문에 첫 정답 상한은 45건, 평균 확률 오차 하한은 0.03125다. 추가 검사 뒤에는 이 상한을 적용하지 않는다.
+
+과거 문장과 같은 19건을 제외한 29건에서 쓰기 끔 대비 선택적 결합의 검사 후 성공은 Qwen 28→28건, Gemma 26→28건이었다. 검사 위치를 맞추면 28→28건, 26→27건이었다. 기억이 필요한 행만 다시 계산한다고 가정한 마지막 층의 추가 입력은 항상 결합 96개, 선택적 결합 32개다. 실제 재현은 둘 다 두 보기 순서 96개를 모두 처리했다. 직접 대조는 마지막 층을 다시 통과하지 않는다. 측정한 한 번의 선택 및 마지막 층 실행은 각각 0.0064초와 0.0251초로, 모델 로딩과 처음 표현 추출, 문자 유사도 계산은 제외했다. 서로 다른 장비에서의 처리 시간을 직접 비교하거나 속도 개선을 주장하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_select_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6118-prefix-repair-select-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6118-prefix-repair-select-detail.npz)
+
+### R6119 임계값과 검사 응답 및 표본별 정정 판정을 독립 검산했다
+
+[검산 코드](../research/evaluations/rtm_repair_select_verify.py)에서 문자 일치 길이의 비를 유리수로 계산하고 두 과거 상태까지의 제곱거리 차이로 투영을 다시 구했다. 최대 투영 차이는 2.92×10⁻⁸ 미만이었고 96개 모델별 선택과 고정·개별 검사 결과가 일치했다. [독립 비용 및 채택 판정](../research/evaluations/rtm_repair_select_check.py)과 [정수 단위의 정정 기준](../research/evaluations/rtm_repair_source_check.py)도 각각 일치했다. 선택적 결합은 두 모델에서 미달했고 사본 대조는 Qwen에서만 통과했다. 두 실험 모두 내부 고유 이득 기준에 미달했다. 관련 단위 시험 522개 및 Ruff 검사를 통과했다.
