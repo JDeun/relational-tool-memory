@@ -3456,6 +3456,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5765 공개 실행 전이](experience-trust-followup.md#r5765-uv-정답률은-올랐으나-잘못-연결한-대조를-이기지-못했고-ruff에서는-정답률도-낮아졌다)에서 uv 정답률이 올랐으나 아홉 대조를 통과하지 못했다. Ruff는 보완 수집으로 구분했다.
 
+## 근거를 신뢰하는 양과 수정 방향의 구분
+
+[R5766 공통 검사 조건](experience-trust-followup.md#r5766-과거-오차로-비중을-조절하면-두-작업에서-손실이-줄지만-직접-대조의-우위가-남았다)에서 완료 사례로 비중을 조절한 결과와 수정 방향의 한계를 분석했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4886,6 +4890,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_covarian
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_transfer.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5760-confirmation-source-ci_class-gemma.npz research/results/rtm-autoresearch-5762-confirmation-source-ci_holdout_inputs.npz "$GEMMA_HOLDOUT" --inputs-lock a59cdb8a99d4559bdb8faf0eb02d9caa9aef65d8e942703ddd4eed16b30ae314 --weights-lock 113acd41b05950813c4baee5c6f89c506c3298263ef69fc8772f55f0d821a056
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_verify.py gemma research/results/rtm-autoresearch-5764-confirmation-source-ci_holdout-gemma.json
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_score.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_shrink_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
