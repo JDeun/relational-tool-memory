@@ -4388,6 +4388,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [행동표](experience-trust-followup.md#r5996-선별과-무작위-배정에-필요한-신뢰도별-행동을-고정했다)에서 동일한 정보와 신뢰도를 적용한 조건을 확인한다.
 
+## R5997 두 기억이 엇갈릴 때만 신뢰를 낮춰도 무작위 선별을 이기지 못했다
+
+[선별 효과](experience-trust-followup.md#r5997-두-기억이-엇갈릴-때만-신뢰를-낮춰도-무작위-선별을-이기지-못했다)에서 정확한 무작위 배정과 신뢰 규칙의 성과를 비교한다.
+
+## R5998 선별 비용과 무작위 배정 수를 복원하고 두 기억의 동시 오답을 확인했다
+
+[검산](experience-trust-followup.md#r5998-선별-비용과-무작위-배정-수를-복원하고-두-기억의-동시-오답을-확인했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6134,9 +6142,12 @@ python research/evaluations/rtm_clause_agreement.py
 python research/evaluations/rtm_clause_agreement_score.py
 python research/evaluations/rtm_clause_agreement_verify.py
 python research/evaluations/rtm_target_text.py
-python research/evaluations/rtm_target_read.py
-python research/evaluations/rtm_target_read.py
+# 저장한 두 CPU 출력을 그대로 쓰면 아래 재추출 두 줄은 생략한다.
+# python research/evaluations/rtm_target_read.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-5993-prefix-target-text.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_target_read.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-5993-prefix-target-text.json "$NEW_OUTPUT"
 python research/evaluations/rtm_target_plan.py
+python research/evaluations/rtm_target_score.py
+python research/evaluations/rtm_target_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

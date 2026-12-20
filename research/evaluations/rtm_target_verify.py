@@ -83,12 +83,41 @@ def verify(v, r):
     return max(gaps)
 
 
+def breakdown(v, r):
+    """Post hoc diagnostic only. Count situations once, using the canonical order."""
+    out = []
+    for i in range(2):
+        for b in range(2):
+            x = np.take(v["axes"][i, b], np.argsort(p.mix()), axis=1)[:, ::4]
+            if np.any(x == 0):
+                raise ValueError("Tie in role or event")
+            correct = x.prod(-1) > 0
+            np.testing.assert_array_equal(
+                r["correct"][i, b], np.repeat(correct, 4, axis=-1)
+            )
+            agree = r["agree"][i, b]
+            out.append(
+                [
+                    *(x[0] > 0).sum(0),
+                    ((x[0] < 0).all(-1)).sum(),
+                    agree.sum(),
+                    (agree & ~correct.any(0)).sum(),
+                    correct[0, ~agree].sum(),
+                ]
+            )
+    return np.array(out)
+
+
 def main():
     for n, mod in ((5993, p.text), (5996, p), (5997, s)):
         replay.compare(mod.DEST, d.PINS[n], mod.report()[1])
     v = d.io.load(p.DEST, d.PINS[5996])
     r = d.io.load(s.DEST, d.PINS[5997])
     err = verify(v, r)
+    print(
+        "Role, event, two errors, agree, shared miss, correct in conflict",
+        breakdown(v, r).tolist(),
+    )
     print(
         "Checked",
         r["status"].size,
