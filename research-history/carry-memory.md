@@ -5024,6 +5024,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6155-독립-열거로-이득과-실패를-재검산했다)에서 모형과 독립인 계산 및 원본을 확인한다.
 
+## R6156 같은 보고를 믿어야 할 때와 뒤집어야 할 때를 짝지었다
+
+[검증 기록](experience-trust-followup.md#r6156-같은-보고를-믿어야-할-때와-뒤집어야-할-때를-짝지었다)에서 반전된 이력과 실제 필드 검증을 확인한다.
+
+## R6157 Qwen에서 같은 초기값과 갱신 횟수로 두 번 훈련했다
+
+[검증 기록](experience-trust-followup.md#r6157-qwen에서-같은-초기값과-갱신-횟수로-두-번-훈련했다)에서 원본과 대칭 학습을 확인한다.
+
+## R6158 Gemma에서 같은 초기값과 갱신 횟수로 두 번 훈련했다
+
+[검증 기록](experience-trust-followup.md#r6158-gemma에서-같은-초기값과-갱신-횟수로-두-번-훈련했다)에서 원본과 대칭 학습을 확인한다.
+
+## R6159 오류율을 알려주지 않고 검사 결정을 먼저 고정했다
+
+[검증 기록](experience-trust-followup.md#r6159-오류율을-알려주지-않고-검사-결정을-먼저-고정했다)에서 두 방식의 구매 확률과 결정을 확인한다.
+
+## R6160 구매한 응답과 실제 수리 결과를 분리했다
+
+[검증 기록](experience-trust-followup.md#r6160-구매한-응답과-실제-수리-결과를-분리했다)에서 새 연산의 개입 기록을 확인한다.
+
+## R6161 추가 반전이 늘면 항상 확인하는 쪽이 더 정확했다
+
+[검증 기록](experience-trust-followup.md#r6161-추가-반전이-늘면-항상-확인하는-쪽이-더-정확했다)에서 두 분포의 가중 결과와 평균을 확인한다.
+
+## R6162 방향에 따른 과잉 검사는 사라졌지만 변화를 놓쳤다
+
+[검증 기록](experience-trust-followup.md#r6162-방향에-따른-과잉-검사는-사라졌지만-변화를-놓쳤다)에서 방향별 검사율과 채택 기준을 확인한다.
+
+## R6163 반대 방향 짝과 오류율 변화의 손해를 재현했다
+
+[검증 기록](experience-trust-followup.md#r6163-반대-방향-짝과-오류율-변화의-손해를-재현했다)에서 학습 대조와 모든 검사 경로를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6936,6 +6968,14 @@ python research/evaluations/rtm_repair_bridge_actions.py
 python research/evaluations/rtm_repair_bridge_score.py
 python research/evaluations/rtm_repair_bridge_detail.py
 python research/evaluations/rtm_repair_bridge_verify.py
+python research/evaluations/rtm_repair_balance_data.py
+# python research/evaluations/rtm_repair_balance_fit.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_balance_fit.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_balance_policy.py
+python research/evaluations/rtm_repair_balance_actions.py
+python research/evaluations/rtm_repair_balance_score.py
+python research/evaluations/rtm_repair_balance_detail.py
+python research/evaluations/rtm_repair_balance_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

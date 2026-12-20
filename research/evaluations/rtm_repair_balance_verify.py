@@ -67,6 +67,7 @@ def main():
     for n, m in mods:
         replay.compare(m.DEST, PINS[n], m.report()[1])
     a, p, b, s, d = [io.load(m.DEST, PINS[n]) for n, m in mods]
+    np.testing.assert_allclose(d["avg"], np.einsum("rtmapk->rtmak", s["per"]) / 3)
     pairs(a)
     receipts(p, b)
     for i in range(2):
@@ -85,7 +86,7 @@ def main():
         ):
             np.testing.assert_allclose(old[key], z[key][0], rtol=1e-4, atol=1e-5)
     np.testing.assert_allclose(s["floor"], [0.08760938, 0.14])
-    np.testing.assert_allclose(s["avg"][:, :, :, 8, -1], 0.14)
+    np.testing.assert_allclose(d["avg"][:, :, :, 8, -1], 0.14)
     if not d["controls"].all() or np.max(s["error"]) > 1e-12:
         raise ValueError("Audit failed")
     print(

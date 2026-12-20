@@ -20,6 +20,16 @@ class BalanceTests(unittest.TestCase):
         self.assertEqual(b["train"].size, 1536)
         self.assertEqual(b["train"].sum(), 0)
 
+    def test_pair_axis(self):
+        x = np.zeros((2, 2, 2, 9, 3, 5))
+        x[:, :, :, 8, :, :] = [[1] * 5, [3] * 5, [8] * 5]
+        y = run.detail.by_arm(x)
+        self.assertEqual(y.shape, (2, 2, 2, 9, 5))
+        self.assertTrue((y[:, :, :, 8] == 4).all())
+        self.assertTrue((y[:, :, :, :8] == 0).all())
+        with self.assertRaises(ValueError):
+            run.detail.by_arm(x.swapaxes(3, 4))
+
     def test_pressure_gate(self):
         avg = np.zeros((2, 2, 2, 9, 5))
         avg[0, 0, :, 0, -1] = 0.1

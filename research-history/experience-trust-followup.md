@@ -38455,3 +38455,53 @@ GB10의 격리된 CPU 환경에서 Gemma의 학습 변수 수는 내부 3,072개
 **독립 적용과 민감도**. 학습 또는 앞 시험에서 사용하지 않은 세 연산 쌍을 정답 채점 전에 고정한다. 시드 615601로 새 시험 식별자와 순서를 만들고 384개 관측을 모두 열거한다. 훈련과 같은 독립 반전율 5%를 주 시험으로 두고 별도로 12%로 높인 분포로 재가중한다. 어느 쪽도 판독기에 오류율을 알려주지 않는다. 두 조건 모두 환경별 이론 하한, 같은 자료의 직접 집계, 미구매 응답 차단, 오기록 후 복원, 한영 일반 문항 24개를 검사한다. 같은 관측에 대한 확률 재가중은 독립 자료 두 벌로 세지 않는다.
 
 **기준**. 두 백본 각각에서 이전 결합보다 주 시험의 평균 비용을 0.005 이상 줄이고, 두 방향의 추가 검사율 차이를 0.10 이내로 줄이고, 첫 정확도 손실이 0.005 이하여야 한다. 이론 최저 비용과 차이는 0.01 이내여야 한다. 12% 조건에서는 기존 결합보다 비용이 0.005 넘게 오르면 채택하지 않는다. 이전과 같은 복원 및 쓰기 해제 기준을 유지한다. 직접 계산 또는 두 외부 학습기보다 0.005 이상 비용을 낮추지 못하면 내부 고유 우위로 인정하지 않는다. 분포를 아는 방식이 최적일 때는 이를 넘어설 수 없으므로 학습 개선과 고유 우위를 구분한다.
+
+### R6156 같은 보고를 믿어야 할 때와 뒤집어야 할 때를 짝지었다
+
+[계획](https://github.com/JDeun/relational-tool-memory/commit/237397b8ac490aa6f225ab9b4a7637a6afa8f49b)에 따라 문자열과 바이트열 분할, 빈 큐의 양끝 꺼내기, 최대공약수와 정수 제곱근의 [새 파이썬 연산 세 쌍](../research/evaluations/rtm_repair_balance_tools.py)을 유보했다. 각 쌍은 잘못된 필드를 양쪽으로 바꿔도 같은 예외를 낸다. 과거 여섯 보고를 모두 뒤집으면 세 기록씩 연결한 두 경로 모두 부호가 바뀐다. 실제 정답도 바꾸고 현재 보고는 유지했다. 원본 학습 1,536건과 원본 768건에 그 반대 상황을 붙인 1,536건을 비교한다. 각 묶음에서 보고가 맞고 틀리는 수는 정확히 16건씩이다. 증강은 숨은 속성이 대칭이라는 가정에 의존한다.
+
+[계산 코드](../research/evaluations/rtm_repair_balance_data.py) · [실험 정보](../research/results/rtm-autoresearch-6156-prefix-repair-balance-data.json) · [원본 배열](../research/results/rtm-autoresearch-6156-prefix-repair-balance-data.npz)
+
+### R6157 Qwen에서 같은 초기값과 갱신 횟수로 두 번 훈련했다
+
+[동일한 동결 표현과 학습 코드](https://github.com/JDeun/relational-tool-memory/commit/92e26ad55fdffeee99471179f172d3bf7c662481)를 사용했다. 원본 훈련에서 첫 시험과 같은 가중치가 재현되는지 검산하고, 짝지은 학습에서는 매번 반대 방향 16건을 뒤에 넣었다. 내부 학습 변수 2050개로 저장된 표현에서 48회 갱신만 각각 약 0.65초, 0.72초가 걸렸다. 두 방식 모두 전체 모델 주입 점검에서 정상과 오염 상태의 최대 오차가 0.000018 미만이었다. 전체 실행 시간 및 별도의 추론 비용과 구별한다.
+
+[계산 코드](../research/evaluations/rtm_repair_balance_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6157-prefix-repair-balance-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6157-prefix-repair-balance-qwen.npz)
+
+### R6158 Gemma에서 같은 초기값과 갱신 횟수로 두 번 훈련했다
+
+[동일한 동결 표현과 학습 코드](https://github.com/JDeun/relational-tool-memory/commit/92e26ad55fdffeee99471179f172d3bf7c662481)를 사용했다. 원본 훈련에서 첫 시험과 같은 가중치가 재현되는지 검산하고, 짝지은 학습에서는 매번 반대 방향 16건을 뒤에 넣었다. 내부 학습 변수 3074개로 저장된 표현에서 48회 갱신만 각각 약 2.15초, 2.25초가 걸렸다. 두 방식 모두 전체 모델 주입 점검에서 정상과 오염 상태의 최대 오차가 0.000013 미만이었다. 전체 실행 시간 및 별도의 추론 비용과 구별한다.
+
+[계산 코드](../research/evaluations/rtm_repair_balance_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6158-prefix-repair-balance-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6158-prefix-repair-balance-gemma.npz)
+
+### R6159 오류율을 알려주지 않고 검사 결정을 먼저 고정했다
+
+[사전 고정한 판정](https://github.com/JDeun/relational-tool-memory/commit/420856a4cfd158b61a47163386eb1a333cf954ca)에서 원본과 대칭 훈련 각각에 양쪽 모델의 네 가지 쓰기 조건, 외부 학습 둘, 훈련 집계, 원 보고 신뢰, 항상 검사를 적용했다. 집계도 같은 증강 자료를 사용한다. 유료 응답은 이 단계에 없다. 각 방식은 5%와 12%에서 같은 관측을 보면 반드시 같은 결정을 내린다.
+
+[계산 코드](../research/evaluations/rtm_repair_balance_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6159-prefix-repair-balance-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6159-prefix-repair-balance-policy.npz)
+
+### R6160 구매한 응답과 실제 수리 결과를 분리했다
+
+두 학습 방식에 대해 첫 교체와 최종 교체를 110,592번, 유료 검사를 38,116번 실제 호출했다. 검사 요청이 있을 때에만 첫 필드를 교체해 확인한 후, 기록이 틀릴 경우를 구분해 저장했다. 실제 수리는 직전 검사와 독립적으로 원래 오류 입력에서 시작했다. 참값과 기록 반전을 모두 열거해 호출 횟수는 독립된 오류 건수보다 크다.
+
+[계산 코드](../research/evaluations/rtm_repair_balance_actions.py) · [실험 정보](../research/results/rtm-autoresearch-6160-prefix-repair-balance-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6160-prefix-repair-balance-actions.npz)
+
+### R6161 추가 반전이 늘면 항상 확인하는 쪽이 더 정확했다
+
+출처와 상황의 속성이 다르면 반대로 보고한다. 여기에 더한 독립 반전의 확률이 5%에서 12%로 높아졌다. 보고 자체의 한계 정확도는 두 환경 모두 50%다. 경로가 일치할 때 올바른 방향의 신뢰도가 92.84%에서 약 78%로 낮아져, 12% 조건에서는 두 경로가 일치해도 90% 검사료 0.04를 내는 것이 이롭다. [독립 계산](../research/evaluations/rtm_repair_balance_check.py)에서 이론 최저 비용은 각각 0.08760938, 0.14였다.
+
+**집계 정정**. [처음 계산한 평균](../research/results/failed/balance-pair-axis/rtm-autoresearch-6161-prefix-repair-balance-score.json)은 연산 쌍 대신 비교 방식을 평균해 사용할 수 없다. 이 오류로 판정이 중단됐다. 해당 버전을 별도 보존하고 독립 검산한 연산별 원본에서 평균 축을 고쳤다. 지표별 평균을 다른 계산식으로 다시 구해 대조하고 [축을 확인하는 회귀 시험](../tests/test_repair_balance.py)을 추가했다. 훈련과 구매 결정, 개입 기록, 개별 연산별 지표는 바뀌지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_balance_score.py) · [실험 정보](../research/results/rtm-autoresearch-6161-prefix-repair-balance-score.json) · [원본 배열](../research/results/rtm-autoresearch-6161-prefix-repair-balance-score.npz)
+
+### R6162 방향에 따른 과잉 검사는 사라졌지만 변화를 놓쳤다
+
+추가 반전율 5%에서 현재 보고를 반대로 읽어야 할 때와 그대로 읽어야 할 때의 검사율 차이가 Qwen 33.33%p, Gemma 83.33%p에서 둘 다 0으로 줄었다. 두 모델 모두 대칭 학습 후 첫 정확도가 82.805%였고 추가 검사율 23.43%, 최종 정확도 92.18%였다. 비용은 Qwen 0.09634, Gemma 0.10944에서 모두 0.08761로 떨어져 훈련 통계와 같았다. 조정된 쓰기만 남겨도 같은 비용이었다.
+
+12%에서는 대칭 학습의 검사율이 40.36%에 그쳤다. 최종 정확도는 두 모델 모두 82.83%로 항상 검사의 90%보다 낮았다. 비용 0.18788은 기존 학습보다 각각 0.00798, 0.01995 높아 허용 손실 0.005를 넘었다. 같은 기록을 집계한 직접 계산도 0.18788이었다. 두 모델 모두 대칭 학습의 채택과 고유 우위를 보류한다. 강제 쓰기에서는 일반 문항 24개 중 각각 12개에서 적어도 한 순서의 선택이 달라졌다. 끄면 변화가 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_balance_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6162-prefix-repair-balance-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6162-prefix-repair-balance-detail.npz)
+
+### R6163 반대 방향 짝과 오류율 변화의 손해를 재현했다
+
+[검산기](../research/evaluations/rtm_repair_balance_verify.py)에서 짝의 관계 부호가 모두 반대인지, 연산과 원 보고가 같은지, 훈련과 시험이 분리됐는지 확인했다. 원본 자료 학습의 계수와 내부 방향, 학습 손실을 R6149와 R6150에 대조했다. 저장된 신호와 예측, 실제 구매한 응답 및 비용을 다시 계산했다. 대칭 훈련에서 오염 시 첫 정확도는 Qwen 48.97%, Gemma 50%였다. 두 모델에서 이력을 되돌리면 상태와 점수가 정확히 복원됐다. 두 환경의 관측 가능한 패턴은 모두 겹친다. 추가 정보가 없으면 어떤 고정 결정도 두 환경 모두에서 최적일 수 없다. 다음에는 직전 여러 사례에서 두 경로가 얼마나 자주 불일치했는지로 신뢰도 변화를 추정할 수 있다.

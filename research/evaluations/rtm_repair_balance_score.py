@@ -54,7 +54,9 @@ def report():
         floors.append(float(audit.optimum(q)["cost"]))
         errors.append(checks)
     per = np.stack(rows)
-    avg = per.mean(3)
+    avg = per.mean(axis=-2)
+    if avg.shape != (2, 2, 2, 9, 5):
+        raise ValueError("Unexpected arm or metric axis")
     return {
         "run": 6161,
         "sources": [PINS[n] for n in (6156, 6159, 6160)],

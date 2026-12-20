@@ -12,6 +12,13 @@ io = data.io
 DEST = data.file(6162, "balance-detail")
 
 
+def by_arm(per):
+    # The first draft averaged arms. Check the pair reduction independently.
+    if per.shape != (2, 2, 2, 9, 3, 5):
+        raise ValueError("Expected rate, training, model, arm, pair, metric")
+    return np.einsum("rtmapk->rtmak", per) / 3
+
+
 def gates(avg, control, direction, floor):
     first = avg[0, :, :, 0, 0]
     cost = avg[:, :, :, 0, -1]
@@ -76,13 +83,16 @@ def report():
     broken = np.stack(damaged, 1)
     truth = s["weights"][0, :, 1].sum(1) / s["weights"][0].sum((1, 2))
     accuracy = np.where(broken >= 0, truth, 1 - truth) @ w
-    rules, unique = gates(s["avg"], controls, direction, s["floor"])
+    avg = by_arm(s["per"])
+    np.testing.assert_allclose(avg, s["avg"], atol=1e-12)
+    rules, unique = gates(avg, controls, direction, s["floor"])
     return {
         "run": 6162,
         "sources": [PINS[n] for n in (6157, 6158, 6159, 6161)],
         "registration": data.REG,
-        "layout": "Direction rows training, model, then reversed/conflict/trusted. Controls training, model, then restored states, logits, live, off. Gates by model: main gain, directional gap, first loss, floor, shift, controls. Unique by rate and model.",
+        "layout": "Pair means independently cross-checked with R6161. Direction rows training, model, then reversed/conflict/trusted. Controls training, model, then restored states, logits, live, off. Gates by model: main gain, directional gap, first loss, floor, shift, controls. Unique by rate and model.",
     }, {
+        "avg": avg,
         "direction": direction,
         "controls": controls,
         "general": np.stack(general, 1),
