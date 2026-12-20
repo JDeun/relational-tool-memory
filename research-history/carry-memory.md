@@ -3056,6 +3056,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [새로운 전환 시점 시험](experience-trust-followup.md#r5635-시점이-달라지거나-두-번-바뀌면-더-강한-직접-계산이-앞섰다)에서 늦은 변화를 다룰 때 이전 기억의 영향을 확인한다.
 
+## 기억에 대한 확신을 일률적으로 약화한 결과
+
+[신뢰 강도 고정과 사후 최적값](experience-trust-followup.md#r5636-모든-과거-예측을-같은-비율로-약화하는-방법은-두-환경을-함께-개선하지-못했다)에서 두 환경에 같은 강도를 적용한 결과와 확인 비용을 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4349,6 +4353,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_recurren
 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_source_recurrent.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5628-confirmation-source-stream.npz research/results --distill
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_audit.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_transfer.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_attenuation.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
