@@ -2884,6 +2884,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [공통 입력과 내부 반응의 효과 분해](experience-trust-followup.md#r5573-내부-판독의-이득이-특정-도구-계열에-의존하는지-확인한-결과)에서 대조 조건과 원본을 확인한다.
 
+## 관측 확률로 반대 답의 비중 바꾸기
+
+[가중 판독의 비교 결과](experience-trust-followup.md#r5574-반대-답의-비중을-관측-확률로-조절한-결과)에서 표본과 조건을 확인한다.
+
+## 경험 두 개와 관계 두 개를 교차해 입력 구성하기
+
+[대응표와 관측 시점 검산](experience-trust-followup.md#r5575-같은-원인-기록을-정답과-오답에-한-번씩-사용한-시험-자료)에서 표본과 조건을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4116,6 +4124,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_record_match.py
 python research/evaluations/rtm_carry_online_budget_confirmation_alternative_score.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_order_recovery.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_read_decomposition.py
+python research/evaluations/rtm_carry_online_budget_confirmation_expected_read.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_cross_input.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
