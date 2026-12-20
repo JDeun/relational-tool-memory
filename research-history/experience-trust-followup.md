@@ -32431,3 +32431,20 @@ R5705의 예측과 호출을 원격에 고정한 뒤 R5706에서 대상 출력�
 [학습용 576쌍](../research/results/rtm-autoresearch-5702-confirmation-source-order_data.json)에는 같은 입력이 반복된다. 36가지 이전 출력 조합 중 24가지만 학습에 등장한다. 같은 순서 6종은 각 48회, 서로 다른 순서 18종은 각 16회다. 공동 변경을 관측한 도구의 이전 순서가 항상 같았으므로 출력을 직접 비교하는 강한 대조가 가능하다. 나머지 12개 조합은 공동 변경이 일어나지 않는 쌍이다. 따라서 긍정 사례의 새로운 순서 조합에 대한 일반화로 해석하지 않는다.
 
 [입력과 결과 문자열, 관측별 변경 여부와 횟수](../research/results/rtm-autoresearch-5702-confirmation-source-order_data.npz)를 보존했다. 관련 시험 859개와 Ruff가 통과했고 재실행 JSON SHA-256은 `d720a9cbdc9279427694abef0ac1cd21b3fcd3b39f4ae1ef0eb567e5a63337fb`로 같았다. 아직 시험용 대상의 실제 출력을 요청하지 않았다.
+### R5703–5705 두 백본에서 동반 변경을 학습하고 1,152개 출력의 예측을 봉인했다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/e5ba5797e7438deb46f34a3ac949afdba01bfdf4)과 [학습 자료 및 모델 코드](https://github.com/JDeun/relational-tool-memory/commit/23b887e9028daca40fc71bda82256bca9be833d5)를 고정했다. 맥에서 [Qwen](../research/results/rtm-autoresearch-5703-confirmation-source-order_live-qwen.json), GB10에서 [Gemma](../research/results/rtm-autoresearch-5704-confirmation-source-order_live-gemma.json)를 각각 CPU에서 실행했다. 두 모델 모두 원래 가중치를 동결하고 마지막 블록을 통과하는 두 개의 쓰기와 판독 계수를 학습했다. 쓰기 하나는 동료의 개별 기록, 다른 하나는 기준 도구의 기록이다. 두 입력이 함께 바꾸는 블록 출력으로 동반 변경을 학습했다. 도구가 어떻게 연결됐는지를 나타내는 이름이나 정답 플래그는 넣지 않았다. 세 선후 관계 비트로 바꾸는 과정, 두 후보의 점수를 정규화하는 과정과 검사 선택은 외부 계산이다.
+
+각 모델의 초기값 세 개에서 96단계 후 평균 학습 교차 엔트로피는 내부 결합 Qwen 0.003923, Gemma 0.002088이었다. 결합 없이 각 입력의 효과만 학습한 경우는 두 모델 모두 0.693147이었다. [Qwen 학습 계수와 상태](../research/results/rtm-autoresearch-5703-confirmation-source-order_live-qwen.npz)와 [Gemma 학습 계수와 상태](../research/results/rtm-autoresearch-5704-confirmation-source-order_live-gemma.npz)를 보존했다. Qwen은 재학습해 같은 배열을 얻었고 Gemma는 원격 결과와 내려받은 배열의 해시가 일치했다. 선택한 상태의 전체 블록과 계산을 줄인 판독의 정규화 오차는 9.01×10⁻¹¹ 이하였다. 두 모델 모두 일반 입력 6개는 실험 전후 출력이 비트 단위로 같았다. 일반 능력 전체의 평가로 볼 수는 없다.
+
+[고정한 예측](../research/results/rtm-autoresearch-5705-confirmation-source-order_forecast.json)은 576개 환경에서 공통 관측 3,456회와 검사 768회를 사용했다. 서로 다른 방법의 요청을 합쳐 실행했고 각 방법은 한 환경에서 0회 또는 1회만 자신의 응답을 관측했다. 검사 도구와 대상 도구의 연결 위치 두 가지씩, 공동 변경 유무 두 가지를 조합한 여덟 가설을 독립적으로 열거해 검사 선택과 전후 확률을 대조했다. 두 대상의 과거 출처를 맞바꿨다가 원래 ID에 따라 정정하자 검사 결정과 확률은 모두 복원됐다. 이 정정은 관측 기록을 바꾸고 학습한 입력별 판독을 재사용했다. 잘못된 귀속을 모델이 스스로 탐지한 것은 아니다.
+
+[관측, 실제 개입 응답과 모든 예측](../research/results/rtm-autoresearch-5705-confirmation-source-order_forecast.npz)을 보존했다. 아직 대상 출력은 요청하지 않았다. 관련 시험 873개와 Ruff가 통과했고 오프라인에서 다시 계산한 예측 JSON SHA-256은 `1542362796683409662551b08d8ee3b0b67ef4dc058bdb89cc2a5755499a2faa`로 일치했다.
+
+백본 재학습은 아래 명령에서 모델 경로와 별도의 빈 결과 폴더를 지정하면 된다. CPU 스레드는 4개다. Gemma는 가중치를 파일에 매핑하므로 넉넉한 임시 저장 공간이 필요하다. 코드의 모델 리비전은 각 JSON에 기록했다.
+
+```sh
+export PYTHONPATH=.:research/evaluations:research/runtime:tests
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_live.py qwen "$QWEN" research/results/rtm-autoresearch-5702-confirmation-source-order_data.npz "$QWEN_OUT"
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_live.py gemma "$GEMMA" research/results/rtm-autoresearch-5702-confirmation-source-order_data.npz "$GEMMA_OUT"
+```

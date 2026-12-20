@@ -3240,6 +3240,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5702의 문자열 관측](experience-trust-followup.md#r5702-세-문자열-변환의-출력으로-함께-달라진-도구의-학습-자료를-만들었다)에서 이전 순서 쌍 24종과 학습 대상 576건을 만들고 서로 다른 12개 조합을 시험에 남겼다.
 
+## 함께 바뀐 도구를 두 백본이 학습하고 검사를 고를 수 있는가
+
+[R5703–5705의 학습과 예측](experience-trust-followup.md#r57035705-두-백본에서-동반-변경을-학습하고-1152개-출력의-예측을-봉인했다)에서 두 마지막 블록에서 얻은 동반 변경 점수를 사용해 실제 검사 결과와 예측을 정답 수집 전에 고정했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4603,6 +4607,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_bli
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_strength.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_drift.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_data.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_forecast.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
