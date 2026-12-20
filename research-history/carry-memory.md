@@ -4156,6 +4156,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [구매 전 판단](experience-trust-followup.md#r5938-같은-예측기-안에서-확인할-가치가-높은-요청을-골랐다)에서 검사 가치와 96개 경우의 구매 건수를 확인한다.
 
+## R5939 검사가 정확하면 선별이 유리했지만 주요 대조를 모두 넘지는 못했다
+
+[검사 비용](experience-trust-followup.md#r5939-검사가-정확하면-선별이-유리했지만-주요-대조를-모두-넘지는-못했다)에서 같은 예측기 안에서 선별의 손익을 확인한다.
+
+## R5940 검사 가치 1152개와 문항 묶음별 비용 2880개를 검산했다
+
+[검산](experience-trust-followup.md#r5940-검사-가치-1152개와-문항-묶음별-비용-2880개를-검산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5845,6 +5853,8 @@ python research/evaluations/rtm_exemplar_observe.py
 python research/evaluations/rtm_exemplar_score.py
 python research/evaluations/rtm_exemplar_verify.py
 python research/evaluations/rtm_exemplar_value.py
+python research/evaluations/rtm_exemplar_inspection.py
+python research/evaluations/rtm_exemplar_value_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

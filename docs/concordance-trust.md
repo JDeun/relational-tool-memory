@@ -51,3 +51,19 @@ Gemma의 내부 방식은 보정 단계에서 확률을 항상 0.5로 만드는 
 두 모델에서 첫 도구와 마지막 도구의 실제 마지막 층 쓰기를 바꿨다가 복원하면 내부 상태와 로짓이 원상복구됐다. 나머지 증거 정정 시험은 먼저 계산한 예측표를 사용했다. 일반 질문 여섯 개의 전후 로짓 일치는 최소한의 검사다. 일반 대화 능력 보존이나 모델이 원인 후보를 스스로 찾아낸다는 결론을 내릴 수 없다. 직접 대조는 내부 결합에 필요한 여섯 행의 추가 MLP 계산을 생략할 수 있다.
 
 [사전등록](https://github.com/JDeun/relational-tool-memory/commit/14c56d13acb644b75f39dd438b2e34264667fe61) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/3469700f2fabfd4c6a1449643c916e47573ab918) · [전체 대조와 검산](../research-history/experience-trust-followup.md#r5936-오보율을-반영하는-편이-유리했지만-내부에-더-쓰는-이득은-작거나-음수였다) · [조건별 원본](../research/results/rtm-autoresearch-5936-prefix-exemplar-score.npz) · [재현 방법](../research-history/carry-memory.md#저장한-자료로-재현)
+
+## 같은 예측기에서 확인할지 말지 고르면
+
+위 표에서는 검사 전과 후의 예측 방식이 다른 대조도 있었다. [같은 예측기 안에서 검사 여부만 바꿔](../research-history/experience-trust-followup.md#r5939-검사가-정확하면-선별이-유리했지만-주요-대조를-모두-넘지는-못했다) 24개 도구를 다시 분석했다. 추가 확인으로 다른 세 요청의 확률 오차가 얼마나 줄 것으로 기대되는지 계산하고 그 값이 검사비를 넘을 때만 확인했다.
+
+|기본 모델 점수와 2대2 제약 사용|Qwen|Gemma|
+|---|---:|---:|
+|확인 생략|0.08502|0.08439|
+|항상 확인, 보고가 정확함|0.08202|0.08376|
+|선별 확인, 보고가 정확함|**0.07917**|**0.07849**|
+|항상 확인, 오보율 25%|0.09607|0.09534|
+|선별 확인, 오보율 25%|0.08502|0.08439|
+
+보고가 정확할 때 96가지 경우 중 Qwen은 72건, Gemma는 55건을 확인했다. 두 모델 모두 확인 생략보다 0.005 이상 절감했다. 항상 확인 대비 절감량은 Qwen 0.00286, Gemma 0.00527이어서 두 모델 모두에서 0.005 이상이어야 하는 [사전 기준](https://github.com/JDeun/relational-tool-memory/commit/4eb2868d6634ee439bd0c2636b4e15cd47a27b68)에는 미달했다. 오보율이 25%면 이 예측기는 모두 검사를 생략했다. 더 많은 특성을 쓰는 직접식에서도 오보율 25%에서는 생략이 유리했다.
+
+검사 여부와 직접식의 보정 배수를 고정하고 내부 기억을 추가해 본 결과, 정확한 보고를 선별했을 때 쓰기 제거 대비 Qwen은 0.00014 절감했고 Gemma는 0.00090 더 썼다. 오보율이 25%일 때 두 모델 모두 차이가 0.000012 미만이었다. 모델 내부에 쓰는 방식만의 우위를 확인하지 못했다. 이 수치는 미리 제공한 오보율, 검사 비용과 도구 조합에 따라 달라질 수 있다. [예측표](../research/results/rtm-autoresearch-5938-prefix-inspection-plan.npz) · [채점](../research/results/rtm-autoresearch-5939-prefix-inspection-score.npz) · [검산](../research/evaluations/rtm_exemplar_value_verify.py)
