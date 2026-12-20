@@ -3228,6 +3228,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5699의 정보 한계 계산](experience-trust-followup.md#r5699-과거-자료가-같은-두-환경을-구별할-수-없는-비용과-개선-여지가-모두-남았다)에서 두 환경 모두 방향을 아는 최적값에 0.001 이내로 접근할 수 없었다. 이전 손해 제한 후보를 개선할 여지는 남았다.
 
+## 과거의 성공과 실패 방향을 믿지 못해도 기억을 활용할 수 있는가
+
+[R5700의 방향을 제외한 학습](experience-trust-followup.md#r5700-과거의-방향을-몰라도-강도만-쓰면-최근-이력-대조보다-손실이-1427-줄었다)에서 과거 적중률이 50%에서 떨어진 거리를 반영하면 최근만 학습한 대조보다 손실이 1.4~2.7% 낮았다. 직접 계획에 대한 우위는 없었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4588,6 +4592,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_pop
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_cohort.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_guard.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_blind.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_strength.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
