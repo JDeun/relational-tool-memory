@@ -36091,3 +36091,25 @@ R5929에 원래 역할의 내부 확률 a와 정확한 반전 1−a를 추가로
 원래 최종 MLP 입력부터 시작해 9,600행과 교환·복원 검사 960행을 합쳐 3.47초가 걸렸다. 모델 적재, 일반 질문 여섯 개와 앞선 층 실행 시간은 별도다. 쓰지 않은 경우 예전 전체 실행과 로짓 최대 차이 0.00001962, 처음과 마지막 도구에서 역할 교환 및 복원 오차 0이었다. 전체 모형의 일반 질문 전후 로짓도 같았다. 점수 전용 머리나 기존 가중치를 학습하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_exemplar_run.py) · [실험 정보](../research/results/rtm-autoresearch-5933-prefix-exemplar-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5933-prefix-exemplar-gemma.npz)
+
+### R5923 Qwen의 64개 학습 표시로 중간 상태를 바꿀 방향을 구했다
+
+[등록한 개발 자료](https://github.com/JDeun/relational-tool-memory/commit/f5f33192c79da3a5d9d4e96d21df8fdff1543d3b)에서 골라 로컬 CPU로 실행했다. R5904와 학습 토큰 2,414개가 순서까지 일치했다. 중앙 블록 12번의 투영 민감도 중앙값은 6.988977이었다. 실제 쓰기 길이와 독립 계산의 차이는 최대 5.42×10⁻¹⁶이었다. 여섯 표시에서 연결을 바꿨다 복원했고, 일반 질문 여섯 개의 전후 로짓이 같았다.
+
+미분 101.07초, 키 생성 65.28초, 세 분기 합동 평가 792.16초를 포함한 모델 실행은 총 992.61초였다. 초기 회귀 계수 계산 시간은 계측하지 않았다. 두 실행은 하드웨어가 다르다. 합동 실행 시간으로 각 방법의 개별 속도를 비교할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_concordance_run.py) · [실험 정보](../research/results/rtm-autoresearch-5923-prefix-attention-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5923-prefix-attention-qwen.npz)
+
+### R5926 같은 모델의 직접 판독과 두 역할의 예측을 검사 전에 고정했다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/d6aeb0ebfafdf71b252803f2938726407e5b9433)대로 평가 정답을 따로 둔 채 보정용 16개 도구에서 배수를 정했다. 두 모델 모두 각 역할에서 96개 중 96개의 원점수가 요청한 방향으로 움직였다. 움직인 방향이 정답과 맞는지는 별도의 문제다. 두 역할을 함께 보정한 내부 방식의 배수는 Qwen 0.25, Gemma 0이고, 쓰기를 제거한 직접 판독은 각각 2와 8이었다. Gemma의 두 역할 예측은 보정 뒤 모두 0.5다. 채점 전에 이를 바꾸지 않는다.
+
+7개 방식마다 자체 검사, 직접 판독의 검사표 공유, 같은 복합 입력 반복, 검사 생략을 둔다. 경보 4,096가지 각각에서 최대 3개 도구까지 선택한다. 모든 경우를 합친 검사 합집합은 단일 연산 11개 도구, 복합 입력 반복 11개 도구이며 각 방식은 실제로 선택한 응답만 본다.
+
+[계산 코드](../research/evaluations/rtm_concordance_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5926-prefix-concordance-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5926-prefix-concordance-plan.npz)
+
+### R5929 두 역할의 어긋남만 없앤 예측을 정답 조회 전에 고정했다
+
+[추가 등록](https://github.com/JDeun/relational-tool-memory/commit/42ff2ad102fafa15d91f713b1482652265125c1a)에 따라 보정된 두 확률 a와 b를 m=(a+1−b)/2와 1−m으로 치환했다. 차이 a−b는 유지된다. 모든 대조에 같은 변환을 적용하고 원래 구매 마스크를 고정했다. 내부와 보정 배수까지 같은 추가 대조 a 및 1−a도 함께 저장했다. 별도 보정한 외부 반전은 원래 비교에 남겼다.
+
+[계산 코드](../research/evaluations/rtm_mirror_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5929-prefix-mirror-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5929-prefix-mirror-plan.npz)

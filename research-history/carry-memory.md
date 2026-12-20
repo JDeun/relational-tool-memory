@@ -4108,6 +4108,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [마지막 층 재실행](experience-trust-followup.md#r5933-gemma에서-실제-마지막-층에-관측-가능한-두-방향을-각각-썼다)에서 보고 방향과 선택지 순서를 독립적으로 바꿔도 원본을 복원하는지 확인한다.
 
+## R5923 Qwen의 64개 학습 표시로 중간 상태를 바꿀 방향을 구했다
+
+[Qwen 역전파](experience-trust-followup.md#r5923-qwen의-64개-학습-표시로-중간-상태를-바꿀-방향을-구했다)에서 학습 토큰과 실제 쓰기량의 검산을 확인한다.
+
+## R5926 같은 모델의 직접 판독과 두 역할의 예측을 검사 전에 고정했다
+
+[조건부 예측](experience-trust-followup.md#r5926-같은-모델의-직접-판독과-두-역할의-예측을-검사-전에-고정했다)에서 배수 선택과 구매 합집합을 확인한다.
+
+## R5929 두 역할의 어긋남만 없앤 예측을 정답 조회 전에 고정했다
+
+[대칭성 진단](experience-trust-followup.md#r5929-두-역할의-어긋남만-없앤-예측을-정답-조회-전에-고정했다)에서 보정 배수와 검사표의 통제를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5785,6 +5797,9 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python resear
 python research/evaluations/rtm_exemplar_source.py
 python research/evaluations/rtm_exemplar_source.py "$OUT/feed5931"
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_exemplar_run.py gemma "$GEMMA" "$OUT/feed5931/gemma.json" "$OUT"
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_concordance_run.py qwen "$QWEN" research/results/rtm-autoresearch-5922-prefix-concordance-text.json "$OUT"
+python research/evaluations/rtm_concordance_plan.py
+python research/evaluations/rtm_mirror_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
