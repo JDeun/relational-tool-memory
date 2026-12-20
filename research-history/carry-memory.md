@@ -5684,6 +5684,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6320-전수-계산을-별도-표본-추출로-검산했다)에서 검산 오차와 표본 범위를 확인한다.
 
+## R6321 동작이 함께 변할 수 있는 네 가지 환경을 비교했다
+
+[검증 기록](experience-trust-followup.md#r6321-동작이-함께-변할-수-있는-네-가지-환경을-비교했다)에서 각 동작의 변화 빈도를 통제한 비교를 확인한다.
+
+## R6322 동시 변화율이 높아지자 기존 재검사 규칙이 무작위보다 나빠졌다
+
+[검증 기록](experience-trust-followup.md#r6322-동시-변화율이-높아지자-기존-재검사-규칙이-무작위보다-나빠졌다)에서 기존 해법과 매번 보정하는 방식의 실패를 확인한다.
+
+## R6323 동시 변화율을 바꿔도 첫 선택의 결과는 유지됐다
+
+[검증 기록](experience-trust-followup.md#r6323-동시-변화율을-바꿔도-첫-선택의-결과는-유지됐다)에서 첫 선택과 재검사 결과의 독립 검산을 확인한다.
+
+## R6324 기본 가정을 버릴 근거가 있는지 과거 32건으로 검사했다
+
+[검증 기록](experience-trust-followup.md#r6324-기본-가정을-버릴-근거가-있는지-과거-32건으로-검사했다)에서 같은 오전환 확률에서의 탐지력을 확인한다.
+
+## R6325 변화가 충분히 확인된 뒤 전환한 규칙이 기준을 넘었다
+
+[검증 기록](experience-trust-followup.md#r6325-변화가-충분히-확인된-뒤-전환한-규칙이-기준을-넘었다)에서 환경별로 다르게 나타난 손익을 확인한다.
+
+## R6326 전환 확률과 실제 검사 배분을 두 가지 방법으로 계산했다
+
+[검증 기록](experience-trust-followup.md#r6326-전환-확률과-실제-검사-배분을-두-가지-방법으로-계산했다)에서 새 네 조건의 확률식과 판정 기준을 확인한다.
+
+## R6327 판단 전환을 외부 방식에도 허용하자 내부 고유 우위는 남지 않았다
+
+[검증 기록](experience-trust-followup.md#r6327-판단-전환을-외부-방식에도-허용하자-내부-고유-우위는-남지-않았다)에서 전환 조건을 공유하는 외부 대조 결과를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7761,6 +7789,13 @@ python research/evaluations/rtm_repair_fifth_world.py
 python research/evaluations/rtm_repair_fifth_score.py
 python research/evaluations/rtm_repair_fifth_detail.py
 python research/evaluations/rtm_repair_fifth_verify.py
+python research/evaluations/rtm_repair_fifth_depend.py
+python research/evaluations/rtm_repair_fifth_transfer.py
+python research/evaluations/rtm_repair_fifth_check.py
+python research/evaluations/rtm_repair_fifth_switch.py
+python research/evaluations/rtm_repair_fifth_budget.py
+python research/evaluations/rtm_repair_fifth_confirm.py
+python research/evaluations/rtm_repair_fifth_matched.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
