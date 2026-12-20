@@ -36862,3 +36862,21 @@ R5982에서 두 신호의 상호작용과 수리 성능을 구분하기 위한 �
 [시험 계획](https://github.com/JDeun/relational-tool-memory/commit/c2219afcbacf9f98bcc009c625e89ef90309f9b3)에 따라 [긍정 구절](../research/evaluations/rtm_target_plain.py)과 [부정 구절](../research/evaluations/rtm_target_negated.py)을 분리했다. 192개 구절 모두 서로 다르고 R5976과도 겹치지 않는다. 변경과 유지 중 하나만 가능하다는 조건을 둔다. 문장 전체 판독 없이 각 구절을 따로 읽도록 섞었다. 같은 목표 데이터에 과거 신뢰도를 반영하는 규칙을 시험한다.
 
 [계산 코드](../research/evaluations/rtm_target_text.py) · [실험 정보](../research/results/rtm-autoresearch-5993-prefix-target-text.json) · [원본 배열](../research/results/rtm-autoresearch-5993-prefix-target-text.npz)
+
+### R5994 Qwen의 독립 구절 표현을 저장했다
+
+[동결한 판독 코드](https://github.com/JDeun/relational-tool-memory/commit/2cf5f6dcdcca5e966116d397483f336910a1dbed)를 로컬 CPU에서 실행했다. 구절 192개, 2344토큰을 읽는 데 119.81초가 걸렸다. 두 선택지 점수를 다시 계산한 최대 오차는 0.0000210 미만이며 기본 가중치 버전과 일반 문항 여섯 개의 로짓이 바뀌지 않았다. `python research/evaluations/rtm_target_read.py qwen MODEL_DIR research/results/rtm-autoresearch-5993-prefix-target-text.json OUTPUT_DIR`에서 체크포인트 폴더와 빈 출력 폴더를 지정한다.
+
+[계산 코드](../research/evaluations/rtm_target_read.py) · [실험 정보](../research/results/rtm-autoresearch-5994-prefix-target-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5994-prefix-target-qwen.npz)
+
+### R5995 Gemma의 독립 구절 표현을 저장했다
+
+[동결한 판독 코드](https://github.com/JDeun/relational-tool-memory/commit/2cf5f6dcdcca5e966116d397483f336910a1dbed)를 GB10 CPU에서 실행했다. 구절 192개, 2499토큰을 읽는 데 104.76초가 걸렸다. 두 선택지 점수를 다시 계산한 최대 오차는 0.0000208 미만이며 기본 가중치 버전과 일반 문항 여섯 개의 로짓이 바뀌지 않았다. `python research/evaluations/rtm_target_read.py gemma MODEL_DIR research/results/rtm-autoresearch-5993-prefix-target-text.json OUTPUT_DIR`에서 체크포인트 폴더와 빈 출력 폴더를 지정한다.
+
+[계산 코드](../research/evaluations/rtm_target_read.py) · [실험 정보](../research/results/rtm-autoresearch-5995-prefix-target-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5995-prefix-target-gemma.npz)
+
+### R5996 선별과 무작위 배정에 필요한 신뢰도별 행동을 고정했다
+
+R5976의 학습 구절 표현과 새 구절을 동일한 체크포인트에서 얻었다. R5990에서 고정된 낮은 신뢰도와 높은 신뢰도를 Qwen은 60%·85.71%, Gemma는 50%·87.5%로 유지했다. 비교를 위해 두 모델의 일괄 보정 80%와 크기 보정 배수 8을 유지했다. 학습 기록과 구절 간 유사도 투표와 관계 점수를 따로 검산한 뒤 두 모델의 아홉 방식에서 55,296개 행동표를 고정했다. 예상 비용 최솟값과의 최대 차이는 2.23×10⁻¹⁶ 미만이다.
+
+[계산 코드](../research/evaluations/rtm_target_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5996-prefix-target-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5996-prefix-target-plan.npz)

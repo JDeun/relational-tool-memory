@@ -37,18 +37,18 @@ def run(name, model, data, out):
         raise ValueError("State drift")
     read.io.save(
         dest,
-        dict(
-            records=meta,
-            run=n,
-            source=SOURCE,
-            registration=REG,
-            name=name,
-            revision=revision,
-            mapped=mapped,
-            ordinary=[6, 0],
-            seconds=seconds,
-            axes="Shuffled records.",
-        ),
+        {
+            "records": meta,
+            "run": n,
+            "source": SOURCE,
+            "registration": REG,
+            "name": name,
+            "revision": revision,
+            "mapped": mapped,
+            "ordinary": [6, 0],
+            "seconds": seconds,
+            "axes": "Shuffled records.",
+        },
         raw,
     )
 
