@@ -4244,6 +4244,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검산](experience-trust-followup.md#r5960-가능한-수리-동작을-별도로-실행해-고정-정책-결과를-확인했다)에서 원본 대조와 별도 계산 범위를 확인한다.
 
+## R5961 변경 공지 52쌍을 학습과 보정과 평가로 분리했다
+
+[실험 입력](experience-trust-followup.md#r5961-변경-공지-52쌍을-학습과-보정과-평가로-분리했다)에서 모델에 전달한 두 순서의 표시와 개별 공지를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5957,6 +5961,7 @@ python research/evaluations/rtm_reliance_response_verify.py
 python research/evaluations/rtm_dispatch_plan.py
 python research/evaluations/rtm_dispatch_score.py
 python research/evaluations/rtm_dispatch_verify.py
+python research/evaluations/rtm_dispatch_text.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
