@@ -68,3 +68,30 @@ def features(h, e, r):
         joined(np.concatenate((e, r), axis=-1)),
         unit(interaction),
     )
+
+
+def strip(x):
+    records = np.setdiff1d(np.unique(x["ids"][:, 0]), x["devNotes"])
+    rows = np.flatnonzero(np.isin(x["ids"][:, 0], records))
+    if len(rows) != 96 or len(records) != 48:
+        raise ValueError("Unknown held notes")
+    values = x["records"].copy()
+    prompts = x["prompts"].copy()
+    for i in records:
+        s = str(values[i])
+        if not s.endswith(".\nMeaning:"):
+            raise ValueError("Unexpected punctuation")
+        values[i] = s.removesuffix(".\nMeaning:") + "\nMeaning:"
+    for i in rows:
+        s = str(prompts[i])
+        original = (
+            x["records"][x["ids"][i, 0]]
+            .removeprefix("Text: ")
+            .removesuffix("\nMeaning:")
+        )
+        if not s.startswith("Problem: " + original + "\n"):
+            raise ValueError("Prompt and note do not agree")
+        prompts[i] = s.replace(".\nWhich error", "\nWhich error", 1)
+        if len(prompts[i]) + 1 != len(s):
+            raise ValueError("Not a one-character edit")
+    return {**x, "records": values, "prompts": prompts}, rows, records
