@@ -3484,6 +3484,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [채점 전 고정](experience-trust-followup.md#r5772-학습한-신뢰도와-검사-선택을-채점-전에-고정했다)에서 학습과 시험 이력을 분리하고 6개 모델 가중치, 12개 방식의 예측과 정정 기록을 공개했다.
 
+## 안정과 변화, 복귀에서 신뢰도를 학습한 결과
+
+[2,048개 새 이력](experience-trust-followup.md#r5773-관계를-추가하면-같은-모델에서-검사-비용이-줄었지만-일반-순환망과-통계-필터가-더-낮은-손실을-냈다)에서 관계가 같은 모델의 검사 수를 줄였지만 일반 순환망과 필터가 평균 총손실을 더 낮췄다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4925,6 +4929,8 @@ python research/evaluations/rtm_rounding_objective.py
 python -m unittest discover -s tests -p 'test_rounding_objective.py'
 python research/evaluations/rtm_rounding_reliability.py
 python -m unittest discover -s tests -p 'test_rounding_reliability*.py'
+python research/evaluations/rtm_rounding_reliability_score.py
+python -m unittest discover -s tests -p 'test_rounding_reliability_score.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
