@@ -4964,6 +4964,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6140-새-검사-자체가-틀리면-결론이-뒤집히는-한계를-확인했다)에서 식별 가능성과 새 검사 오류의 영향을 확인한다.
 
+## R6141 구매한 검사만 보고 다음 행동을 정했다
+
+[검증 기록](experience-trust-followup.md#r6141-구매한-검사만-보고-다음-행동을-정했다)에서 구매 계획을 확인한다.
+
+## R6142 같은 오류를 공유하는 출처를 따로 구성했다
+
+[검증 기록](experience-trust-followup.md#r6142-같은-오류를-공유하는-출처를-따로-구성했다)에서 보고 반전 조합을 확인한다.
+
+## R6143 검사 순서를 따라가며 실제 필드를 교체했다
+
+[검증 기록](experience-trust-followup.md#r6143-검사-순서를-따라가며-실제-필드를-교체했다)에서 검사 순서와 수리 응답을 확인한다.
+
+## R6144 보고 오류율을 알 때는 필요한 만큼만 확인했다
+
+[검증 기록](experience-trust-followup.md#r6144-보고-오류율을-알-때는-필요한-만큼만-확인했다)에서 보정된 검사 비용을 확인한다.
+
+## R6145 신뢰도를 잘못 가정하면 평균 이득이 사라졌다
+
+[검증 기록](experience-trust-followup.md#r6145-신뢰도를-잘못-가정하면-평균-이득이-사라졌다)에서 오보정 손해를 확인한다.
+
+## R6146 복제된 보고는 오류를 낮추지 못했다
+
+[검증 기록](experience-trust-followup.md#r6146-복제된-보고는-오류를-낮추지-못했다)에서 출처별 민감도와 구매 수 분포를 확인한다.
+
+## R6147 모든 검사 중단 선택지와 실제 수리를 검산했다
+
+[검증 기록](experience-trust-followup.md#r6147-모든-검사-중단-선택지와-실제-수리를-검산했다)에서 직접 계산의 하한과 모든 경로를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6861,6 +6889,13 @@ python research/evaluations/rtm_repair_fork_plan.py
 python research/evaluations/rtm_repair_fork_actions.py
 python research/evaluations/rtm_repair_fork_score.py
 python research/evaluations/rtm_repair_fork_verify.py
+python research/evaluations/rtm_repair_vote_plan.py
+python research/evaluations/rtm_repair_vote_observe.py
+python research/evaluations/rtm_repair_vote_actions.py
+python research/evaluations/rtm_repair_vote_score.py
+python research/evaluations/rtm_repair_vote_transfer.py
+python research/evaluations/rtm_repair_vote_detail.py
+python research/evaluations/rtm_repair_vote_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
