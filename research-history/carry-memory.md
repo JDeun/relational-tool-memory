@@ -4612,6 +4612,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6052-소실과-복원-구간의-선택-및-비용을-다시-계산했다)에서 관측 시점과 복원 결과의 검산을 확인한다.
 
+## R6053 관계 소실 시작과 이전 관측을 맞춘 새 흐름을 만들었다
+
+[검증 기록](experience-trust-followup.md#r6053-관계-소실-시작과-이전-관측을-맞춘-새-흐름을-만들었다)에서 소실 시작점과 복원 직전 경험의 일치를 확인한다.
+
+## R6054 Qwen에서 저장한 두 어댑터로 마지막 여덟 묶음을 판독했다
+
+[검증 기록](experience-trust-followup.md#r6054-qwen에서-저장한-두-어댑터로-마지막-여덟-묶음을-판독했다)에서 Qwen의 고정 어댑터 실행을 확인한다.
+
+## R6055 Gemma에서 저장한 두 어댑터로 마지막 여덟 묶음을 판독했다
+
+[검증 기록](experience-trust-followup.md#r6055-gemma에서-저장한-두-어댑터로-마지막-여덟-묶음을-판독했다)에서 Gemma의 고정 어댑터 실행을 확인한다.
+
+## R6056 새 관측을 얻기 전 판단이 두 조건에서 일치했다
+
+[검증 기록](experience-trust-followup.md#r6056-새-관측을-얻기-전-판단이-두-조건에서-일치했다)에서 조건 사이의 최초 판단 검사를 확인한다.
+
+## R6057 관계가 돌아오면 공유가 늘었지만 여덟 묶음 평균이 기준에 미달했다
+
+[검증 기록](experience-trust-followup.md#r6057-관계가-돌아오면-공유가-늘었지만-여덟-묶음-평균이-기준에-미달했다)에서 다시 신뢰하기까지 걸리는 시간과 오판 비용을 확인한다.
+
+## R6058 복원 판단과 마지막 구간의 복구 비용을 독립 검산했다
+
+[검증 기록](experience-trust-followup.md#r6058-복원-판단과-마지막-구간의-복구-비용을-독립-검산했다)에서 새 표본에서의 독립 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6419,6 +6443,12 @@ python research/evaluations/rtm_trace_retire_plan.py
 python research/evaluations/rtm_trace_retire_score.py
 python research/evaluations/rtm_trace_retire_regret.py
 python research/evaluations/rtm_trace_retire_verify.py
+python research/evaluations/rtm_trace_restart_feed.py
+# python research/evaluations/rtm_trace_restart_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6053-prefix-restart-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_trace_restart_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6053-prefix-restart-feed.json "$NEW_OUTPUT"
+python research/evaluations/rtm_trace_restart_plan.py
+python research/evaluations/rtm_trace_restart_score.py
+python research/evaluations/rtm_trace_restart_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
