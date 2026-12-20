@@ -3268,6 +3268,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5713 예측 고정](experience-trust-followup.md#)에서 대상 출력을 보기 전 19개 방법의 검사와 갱신 확률을 고정했다. 아래 명령은 보존된 응답으로 재현한다.
 
+## 옛 연결이 바뀌었을 때의 검사 비용과 예측 오차
+
+[R5714 전환 시험](experience-trust-followup.md#)에서 전환율을 아는 참고 정책과 과거를 믿은 후보의 차이를 계산했다. 내부 후보와 두 가중치 대조의 손실은 같았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4638,6 +4642,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_tr
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_final.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_distance.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_stale.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_shift.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
