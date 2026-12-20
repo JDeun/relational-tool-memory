@@ -3004,6 +3004,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [한 판독과 유한 표본](experience-trust-followup.md#r56145615-판독을-한-번으로-줄인-영향보다-유한한-표본에서-학습한-영향이-컸다)에서 서로 다른 두 제한을 평가한 결과를 확인한다.
 
+## 한 사건씩 읽어 더한 결과
+
+[성공과 실패를 각각 합산한 시험](experience-trust-followup.md#r5616-단일-경험을-더하면-두-모델의-오차가-횟수-학습에-가까워진다)에서 유한 표본에서 빠른 판단 전환이 나타난 조건을 확인한다.
+
+## 현재 판정을 열기 전의 예측
+
+[로컬 OpenAPI와 MCP의 관측과 예측](experience-trust-followup.md#r56175618-현재-기준-판정을-요청하기-전에-고정한-예측)에서 관측 검산 기록과 예측 원본을 확인한다. 실제 전송을 재현하려면 관측 명령에 `--collect`를 붙인다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4277,6 +4285,9 @@ python research/evaluations/rtm_carry_online_budget_confirmation_reliability_sym
 python research/evaluations/rtm_carry_online_budget_confirmation_source_gate.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_single.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_sample.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_additive.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_evidence.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_predictions.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
