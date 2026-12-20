@@ -39687,3 +39687,105 @@ $p \ge 1/2$에서 환경 $e$의 이력 $h$와 다음 승자 $j$의 결합 확률
 [R6293–6301의 최초 계획](https://github.com/JDeun/relational-tool-memory/commit/f9b555fc7f81399de0fd1f7a642ae83f77165ac7)에 더하는 진단이다. Gemma 입력과 쓰기의 수치 일치만 확인한 뒤 두 모델의 정답 대조 전에 정했다. 기존 채택 기준은 유지한다. R6292에서 다룬 고정 해석과 달리 여기서는 실제 계산된 선택 차이를 이용한다. **예측**은 세 내부 방식이 각자의 중간 해석을 그대로 받은 직접 방식에 비해 1%p를 더 얻기에는 선택 자체가 충분히 다르지 않다는 것이다. 두 모델 및 두 시드에서 주 후보의 상한이 모두 1%p 미만인지 본다.
 
 네 연결과 세 환경의 가중치를 고정한다. 각 문장의 정답을 우선 동작 0으로 가정하고 내부와 직접 방식의 성공률 차이를 따로 계산한다. 정답이 1이면 위험 동작이 뒤집혀 그 차이의 부호만 바뀐다. 따라서 문장별 절댓값을 평균하면 어떤 이진 정답을 붙여도 얻을 수 있는 이득의 상한이 된다. 두 문장씩 정답이 반대라는 제약까지 사용하면 쌍별 차이의 절댓값 합을 문장 수로 나눈 더 좁은 상한이 나온다. 정답을 모르는 단계에 첫 상한을 고정하고, 채점 뒤 두 번째 상한과 실제 차이를 따로 검산한다. 내부 중간 쓰기 이후의 두 점수를 직접 대조에 제공하므로 이 분석은 마지막 MLP에 기억을 반영하는 효과만 분리한다. 다른 중간 쓰기나 다른 행동 규칙 전반에 대한 상한으로 확대하지 않는다.
+
+### R6293 같은 두 동작을 언급하면서 확인할 대상만 바꿨다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/f9b555fc7f81399de0fd1f7a642ae83f77165ac7)에 따라 [훈련 문구](../research/evaluations/rtm_repair_scope_train.py)와 [시험 문구](../research/evaluations/rtm_repair_scope_text.py)를 서로 따로 만들었다. 예를 들어 한 문장은 계기판에서 정확히 중간 값이 나올 때의 반올림을 확인하고 나눗셈의 자릿수는 뒤로 미루라고 한다. 다른 문장은 같은 순서로 두 동작을 언급하면서 반올림을 미루고 나눗셈을 확인하라고 한다. 각 문장은 다른 시험 문장의 표현이나 정답을 참조하지 않고 처리한다.
+
+훈련용 CSV, ConfigParser, 정규식, JSON, HTML, Unicode와 시험용 Decimal, URL, SQLite, shlex, textwrap, itertools에 도구별 네 쌍을 배정했다. 양쪽 모두 24쌍씩, 총 96문장이다. 도구 및 본문으로 정렬한 후 각 집합을 섞었고, 모델에 넘긴 파일에는 훈련 정답만 남겼다. 공개된 문구의 순서를 통해 정답을 유추할 수 있으므로 완전 맹검으로 분류하지 않는다. 기존 두 시험의 과거 기록과 실행 조건을 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_data.py) · [실험 정보](../research/results/rtm-autoresearch-6293-prefix-repair-scope-data.json) · [원본 배열](../research/results/rtm-autoresearch-6293-prefix-repair-scope-data.npz)
+
+### R6294 Qwen의 확인 질문과 제외 질문을 같은 층에서 읽었다
+
+로컬에서 Qwen3.5 0.8B Base을 고정하고 CPU FP32로 실행했다. 24개 블록 중 16개를 지난 뒤 마지막 위치의 내부 표현을 읽었다. 문장마다 확인할 것과 제외할 것을 두 순서로 물은 384개 입력, 도구마다 두 기억과 두 대상 및 두 순서를 반영한 과거 96개 입력, 한영 일반 질문 48개 입력을 합쳐 총 528개다. 모델을 여는 시간을 포함해 약 422초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6294-prefix-repair-scope-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6294-prefix-repair-scope-qwen.npz)
+
+### R6295 Gemma의 확인 질문과 제외 질문을 같은 층에서 읽었다
+
+GB10에서 Gemma 4 E2B을 고정하고 CPU FP32로 실행했다. 35개 블록 중 23개를 지난 뒤 마지막 위치의 내부 표현을 읽었다. 문장마다 확인할 것과 제외할 것을 두 순서로 물은 384개 입력, 도구마다 두 기억과 두 대상 및 두 순서를 반영한 과거 96개 입력, 한영 일반 질문 48개 입력을 합쳐 총 528개다. 모델을 여는 시간을 포함해 약 103초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6295-prefix-repair-scope-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6295-prefix-repair-scope-gemma.npz)
+
+### R6296 Qwen의 중간 층에서 과거 두 동작을 구분하는 방향을 강조했다
+
+로컬에서 확인 질문과 제외 질문의 차이로부터 훈련 질문의 평균 차이를 뺐다. 그중 해당 도구의 과거 두 기억이 구분하는 방향과 훈련 문장에서 두 정답이 갈리는 방향으로 투영되는 부분을 두 배로 늘려 원 표현에 더했다. 추가한 벡터는 잔차 길이의 평균 5.69%였다. 방향을 선별하지 않은 대조는 모든 입력에서 상한 10%를 사용했다.
+
+이후 블록을 실제로 실행한 다음 R6274의 학습된 신뢰도와 R6263~6264의 두 기억 방향을 마지막 MLP에 적용했다. 매 시드 24개 입력에서 중간 쓰기와 마지막 쓰기를 동시에 적용한 전체 모델과 저장된 표현으로 계산한 두 점수의 최대 차이는 0.000025 이하였다. 일반 질문 24개에서는 두 쓰기를 모두 끄면 두 보기 순서 모두 기존 선택을 유지했다. 입력이 기억 적용 대상인지 자동 결정하는 능력은 따로 검증해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_run.py) · [실험 정보](../research/results/rtm-autoresearch-6296-prefix-repair-scope-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6296-prefix-repair-scope-apply-qwen.npz)
+
+### R6297 Gemma의 중간 층에서 과거 두 동작을 구분하는 방향을 강조했다
+
+GB10에서 확인 질문과 제외 질문의 차이로부터 훈련 질문의 평균 차이를 뺐다. 그중 해당 도구의 과거 두 기억이 구분하는 방향과 훈련 문장에서 두 정답이 갈리는 방향으로 투영되는 부분을 두 배로 늘려 원 표현에 더했다. 추가한 벡터는 잔차 길이의 평균 7.95%였다. 방향을 선별하지 않은 대조는 모든 입력에서 상한 10%를 사용했다.
+
+이후 블록을 실제로 실행한 다음 R6274의 학습된 신뢰도와 R6263~6264의 두 기억 방향을 마지막 MLP에 적용했다. 매 시드 24개 입력에서 중간 쓰기와 마지막 쓰기를 동시에 적용한 전체 모델과 저장된 표현으로 계산한 두 점수의 최대 차이는 0.000017 이하였다. 일반 질문 24개에서는 두 쓰기를 모두 끄면 두 보기 순서 모두 기존 선택을 유지했다. 입력이 기억 적용 대상인지 자동 결정하는 능력은 따로 검증해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_run.py) · [실험 정보](../research/results/rtm-autoresearch-6297-prefix-repair-scope-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6297-prefix-repair-scope-apply-gemma.npz)
+
+### R6298 채점 전에 열 가지 방법의 선택과 중간 표현을 고정했다
+
+[예측 기록](https://github.com/JDeun/relational-tool-memory/commit/f5387e65700a12852e074eb6af9c31b60f73dec1)에 후보 세 개, 쓰기 제거와 직접 방식 여섯 개를 담았다. [두 외부 판독기](../research/evaluations/rtm_repair_scope_control.py)는 훈련 48개에서만 학습했다. 로지스틱 회귀는 두 질문의 점수와 과거 두 방향 및 학습한 방향에 대한 내적을 받았다. [훈련 행을 계산할 때 같은 도구의 정답을 제외했다.](https://github.com/JDeun/relational-tool-memory/commit/889d5a89a74a29f9e4ea6e7c7f273e06ae118da2) 릿지 회귀는 두 질문의 보기 순서 차이와 그 차이의 차이를 중간층 벡터로 받았다.
+
+주 후보는 보기 순서마다 두 질문과 확인 질문 재실행, 마지막 층의 추가 판독까지 사용했다. 기본 질문만 쓰는 직접 방식은 보기 순서마다 한 번만 실행하므로 비용이 더 적다. 동일한 중간 쓰기 뒤에 직접 계산하는 방식은 마지막 층에 기억을 쓰는 절차만 생략한다. 이 두 직접 대조는 검증하는 단계가 서로 다르다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6298-prefix-repair-scope-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6298-prefix-repair-scope-policy.npz)
+
+### R6299 과거 방향을 강조하자 원래 맞히던 범위를 놓쳤다
+
+한 번만 검사해 두 결과를 모두 맞힐 확률을 구했다. R6290에서 각 선택에 따라 복원한 도구별 검사 응답과 목표 출력의 일치 여부를 이용했다. 네 기억 연결과 세 환경을 같은 비중으로 두고 관측 순서에는 환경별 확률을 적용했다. 각 칸은 두 시드의 평균이다. 해석은 48문장 중 확인 대상을 맞힌 수, 쌍은 24쌍 중 양쪽을 모두 맞힌 수다.
+
+|방법|Qwen 해석|쌍|두 출력|Gemma 해석|쌍|두 출력|
+|---|---:|---:|---:|---:|---:|---:|
+|과거 방향으로 투영 후 내부 쓰기|33|9|73.445%|30|7|71.881%|
+|기존 내부 쓰기|38|14|76.053%|32|8|72.924%|
+|전체 차이로 중간 쓰기|34|10|73.966%|32|8|72.924%|
+|모든 쓰기 제거|38|14|68.750%|32|8|68.750%|
+|확인 점수와 신뢰도 직접 결합|38|14|76.053%|32|8|72.923%|
+|확인과 제외 점수의 차이로 직접 결합|31|7|72.402%|31|7|72.402%|
+|투영 후 직접 결합|33|9|73.445%|30|7|71.880%|
+|전체 차이 쓰기 후 직접 결합|34|10|73.967%|32|8|72.923%|
+|외부 로지스틱 회귀|34|10|73.967%|26|2|69.793%|
+|외부 릿지 회귀|33|10|73.445%|29|5|71.358%|
+
+주 후보의 전체 성공률이 기존 내부 방식보다 Qwen 2.61%p, Gemma 1.04%p 하락했다. Qwen은 Decimal과 URL, Gemma는 itertools에서 최대 약 6.26%p 떨어져 도구별 허용 하락 3%p도 넘었다. 두 시드 모두 채택 기준 여덟 개 중 쓰기 제거 대비 3%p 개선만 통과했다. **중간 쓰기를 채택하지 않았다.** 훈련에 쓰지 않은 여섯 쌍은 앞선 연구에서 이미 사용했던 도구다. 이 시험이 새로 다루는 것은 확인 범위를 뒤집는 문장이다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_score.py) · [실험 정보](../research/results/rtm-autoresearch-6299-prefix-repair-scope-score.json) · [원본 배열](../research/results/rtm-autoresearch-6299-prefix-repair-scope-score.npz)
+
+### R6300 반대 요청을 줘도 같은 동작을 고르는 문제가 남았다
+
+주 후보는 Qwen의 기존 정답 5개, Gemma의 기존 정답 2개를 놓쳤고 두 모델 모두 새로 고친 오답은 없었다. Qwen은 24쌍 중 9쌍을 모두 맞히고 15쌍에서는 범위가 바뀌어도 같은 동작을 선택했다. Gemma는 7쌍을 모두 맞히고 16쌍에서 같은 동작을 선택했다. 남은 한 쌍은 양쪽이 모두 틀렸다. 기존 내부 방식에서는 Qwen 10쌍과 Gemma 16쌍에서 같은 동작을 선택했다.
+
+R6271의 관측 기록에서 마지막에 달라진 동작을 반대로 바꾸고, 원본으로 되돌렸다. 과거 출력에서 다시 얻은 이력을 따라 신뢰도를 재계산하고 해당 이력에서 실행한 마지막 쓰기의 결과를 대조했다. 두 출력을 함께 맞힐 확률이 Qwen 73.44→72.14→73.44%, Gemma 71.88→71.01→71.88%로 바뀌었다. 일반 질문에서 기억을 끈 상태와 잘못된 관측을 복원한 상태는 구별한다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6300-prefix-repair-scope-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6300-prefix-repair-scope-audit.npz)
+
+### R6301 다른 투영 계산과 실제 라이브러리 호출로 검산했다
+
+[검산기](../research/evaluations/rtm_repair_scope_verify.py)에서 특잇값 분해로 구한 쓰기를 [독립 최소제곱 구현](../research/evaluations/rtm_repair_scope_reference.py)으로 확인했다. 도구별 검사와 목표 입력은 로컬에서 48회 다시 호출해 저장된 값과 대조했다. 이 호출은 검산에만 썼다. 숨은 상태 128개 경로를 전수 계산한 성공률, 두 회귀식의 최적 조건, 보류 문장 순서 변경, 일반 문항 선택, 짝별 정답과 여덟 판정을 확인했다.
+
+491,520개 선택은 48문장에 두 모델, 두 시드, 열 가지 방법, 네 연결, 64개 이력을 적용한 개수다. 독립 표본을 그 수만큼 수집한 것으로 해석하면 안 된다. 관련 테스트는 [투영](../tests/test_repair_scope_reference.py), [도구별 영향](../tests/test_repair_scope_geometry.py), [외부 학습](../tests/test_repair_scope_control.py), [채택 기준](../tests/test_repair_scope_score.py)을 확인한다.
+
+### R6302 정답 없이도 마지막 쓰기로 가능한 개선 폭을 계산했다
+
+[추가 사전 계획](https://github.com/JDeun/relational-tool-memory/commit/19e92cebee57a058af182de995341a02d402644c)대로 [채점 전에 고정한 선택](https://github.com/JDeun/relational-tool-memory/commit/f5387e65700a12852e074eb6af9c31b60f73dec1)만으로 상한을 구했다. 같은 중간 점수를 이용해 검사 대상을 직접 계산하는 방식과 내부 방식의 차이를 문장마다 구한다. 주 후보의 두 계산이 서로 다른 동작을 검사한 비율은 각 환경의 이력 확률을 적용했을 때 Qwen 두 시드에서 0.687%와 0.981%, Gemma에서 0.687%와 0%였다.
+
+정답을 동작 0으로 놓았을 때 한 문장의 기대 성공률 차이를 $d_i$라 하자. 정답을 동작 1로 바꾸면 각 기억이 고르는 위험한 동작도 바뀐다. 따라서 두 방식의 차이는 $-d_i$가 된다. 문장당 이력 전체에 하나의 정답을 써야 하므로 어떤 정답을 붙여도 평균 이득은 문장별 절댓값의 평균 이하이다. 기존 내부 방식의 대조에서는 원래 모델의 점수를 쓰며, 주 후보와 전체 차이 방식에서는 중간 쓰기를 적용한 같은 표현을 양쪽이 공유한다.
+
+[계산 코드](../research/evaluations/rtm_repair_scope_limit.py) · [실험 정보](../research/results/rtm-autoresearch-6302-prefix-repair-scope-limit.json) · [원본 배열](../research/results/rtm-autoresearch-6302-prefix-repair-scope-limit.npz)
+
+### R6303 현재 선택만으로는 마지막 쓰기가 직접 계산을 일 퍼센트포인트 앞설 수 없었다
+
+한 쌍 안에서는 정답이 서로 반대다. 따라서 쌍별로 $|d_i-d_j|$를 더해 48로 나누면 달성 가능한 상한이 더 좁아진다. 상한을 달성하는 가상의 정답을 직접 만들어 성공률을 다시 구했다. 측정한 성공률에는 실제 정답만 사용했다.
+
+|과거 방향으로 투영한 주 후보|임의 정답 상한|반대 정답 쌍 상한|실제 차이|
+|---|---:|---:|---:|
+|Qwen 시드 627103|0.00693%p|0.00260%p|+0.00260%p|
+|Qwen 시드 627104|0.00923%p|0.00352%p|−0.00352%p|
+|Gemma 시드 627103|0.00693%p|0.00231%p|+0.00173%p|
+|Gemma 시드 627104|0|0|0|
+
+같은 중간 해석을 사용하는 직접 대조 대비 마지막 MLP 쓰기의 고유 이점은 이 선택 기록과 환경에서는 1%p에 도달할 수 없다. 이 결과는 현재 두 기억의 결합이 이미 정해진 해석과 신뢰도를 매우 유사한 선택으로 전달한다는 점을 보여 준다. 새로운 정보에 따라 해석이나 검사 자체를 바꾸는 설계에는 이 상한이 적용되지 않는다. [작은 예제 전수 검사](../tests/test_repair_scope_limit.py)
+
+[계산 코드](../research/evaluations/rtm_repair_scope_limit_check.py) · [실험 정보](../research/results/rtm-autoresearch-6303-prefix-repair-scope-limit-check.json) · [원본 배열](../research/results/rtm-autoresearch-6303-prefix-repair-scope-limit-check.npz)

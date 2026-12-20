@@ -5572,6 +5572,50 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6292-두-기억-중-하나를-고르는-규칙만-바꿔서-얼마나-더-나아질까)에서 신뢰도만 바꾸는 선택 규칙의 상한을 확인한다.
 
+## R6293 같은 두 동작을 언급하면서 확인할 대상만 바꿨다
+
+[검증 기록](experience-trust-followup.md#r6293-같은-두-동작을-언급하면서-확인할-대상만-바꿨다)에서 두 동작과 범위를 구별하는 입력을 확인한다.
+
+## R6294 Qwen의 확인 질문과 제외 질문을 같은 층에서 읽었다
+
+[검증 기록](experience-trust-followup.md#r6294-qwen의-확인-질문과-제외-질문을-같은-층에서-읽었다)에서 표현의 위치와 보기 순서를 확인한다.
+
+## R6295 Gemma의 확인 질문과 제외 질문을 같은 층에서 읽었다
+
+[검증 기록](experience-trust-followup.md#r6295-gemma의-확인-질문과-제외-질문을-같은-층에서-읽었다)에서 표현의 위치와 보기 순서를 확인한다.
+
+## R6296 Qwen의 중간 층에서 과거 두 동작을 구분하는 방향을 강조했다
+
+[검증 기록](experience-trust-followup.md#r6296-qwen의-중간-층에서-과거-두-동작을-구분하는-방향을-강조했다)에서 실제 쓰기와 재계산의 차이를 확인한다.
+
+## R6297 Gemma의 중간 층에서 과거 두 동작을 구분하는 방향을 강조했다
+
+[검증 기록](experience-trust-followup.md#r6297-gemma의-중간-층에서-과거-두-동작을-구분하는-방향을-강조했다)에서 실제 쓰기와 재계산의 차이를 확인한다.
+
+## R6298 채점 전에 열 가지 방법의 선택과 중간 표현을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6298-채점-전에-열-가지-방법의-선택과-중간-표현을-고정했다)에서 선택과 외부 판독 학습 조건을 확인한다.
+
+## R6299 과거 방향을 강조하자 원래 맞히던 범위를 놓쳤다
+
+[검증 기록](experience-trust-followup.md#r6299-과거-방향을-강조하자-원래-맞히던-범위를-놓쳤다)에서 열 가지 방법의 정답 수와 채택 판정을 확인한다.
+
+## R6300 반대 요청을 줘도 같은 동작을 고르는 문제가 남았다
+
+[검증 기록](experience-trust-followup.md#r6300-반대-요청을-줘도-같은-동작을-고르는-문제가-남았다)에서 잘못된 선택과 정정 뒤 복원을 확인한다.
+
+## R6301 다른 투영 계산과 실제 라이브러리 호출로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6301-다른-투영-계산과-실제-라이브러리-호출로-검산했다)에서 투영과 실제 실행값이 일치하는지 확인한다.
+
+## R6302 정답 없이도 마지막 쓰기로 가능한 개선 폭을 계산했다
+
+[검증 기록](experience-trust-followup.md#r6302-정답-없이도-마지막-쓰기로-가능한-개선-폭을-계산했다)에서 마지막 쓰기 전후의 선택 차이 상한을 확인한다.
+
+## R6303 현재 선택만으로는 마지막 쓰기가 직접 계산을 일 퍼센트포인트 앞설 수 없었다
+
+[검증 기록](experience-trust-followup.md#r6303-현재-선택만으로는-마지막-쓰기가-직접-계산을-일-퍼센트포인트-앞설-수-없었다)에서 쌍 조건을 적용한 상한과 실제 차이를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7621,6 +7665,17 @@ python research/evaluations/rtm_repair_center_policy.py
 python research/evaluations/rtm_repair_center_score.py
 python research/evaluations/rtm_repair_center_verify.py
 python research/evaluations/rtm_repair_center_bound.py
+python research/evaluations/rtm_repair_scope_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_scope_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_scope_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_scope_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_scope_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_scope_policy.py
+python research/evaluations/rtm_repair_scope_score.py
+python research/evaluations/rtm_repair_scope_audit.py
+python research/evaluations/rtm_repair_scope_verify.py
+python research/evaluations/rtm_repair_scope_limit.py
+python research/evaluations/rtm_repair_scope_limit_check.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
