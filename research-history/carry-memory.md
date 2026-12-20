@@ -4084,6 +4084,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [아홉 가지 판독](experience-trust-followup.md#r5918-두-모델의-신뢰-판단과-두-강도를-아홉-조건으로-고정했다)에서 보정과 구매 선택이 채점에 앞서 결정됐는지 확인한다.
 
+## R5919 쓰기 강도를 네 배로 높여도 두 모델의 기존 오답을 고치지 못했다
+
+[신뢰와 세기 대조](experience-trust-followup.md#r5919-쓰기-강도를-네-배로-높여도-두-모델의-기존-오답을-고치지-못했다)에서 미리 고른 쓰기 조건의 효과와 오판 수를 확인한다.
+
+## R5920 신뢰 판단 재현
+
+[두 강도와 신뢰 판단 검산](experience-trust-followup.md#r5920-신뢰-결정과-강도별-예측을-다시-계산했다)에서 표시마다 선택한 출력이 일치하는지 확인한다.
+
+## R5921 정답에 맞춰 표시마다 골라도 같은 보정과 확인표에서 절감 기준에 못 미쳤다
+
+[두 강도의 선택 상한](experience-trust-followup.md#r5921-정답에-맞춰-표시마다-골라도-같은-보정과-확인표에서-절감-기준에-못-미쳤다)에서 후보의 범위와 보정 제약을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5754,6 +5766,9 @@ python research/evaluations/rtm_concordance_data.py
 python research/evaluations/rtm_concordance_observe.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_amplitude_run.py qwen "$QWEN" research/results/rtm-autoresearch-5903-prefix-direction-text.json "$OUT"
 python research/evaluations/rtm_amplitude_plan.py
+python research/evaluations/rtm_amplitude_score.py
+python research/evaluations/rtm_amplitude_verify.py
+python research/evaluations/rtm_amplitude_limits.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
