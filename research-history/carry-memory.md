@@ -4520,6 +4520,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [배정](experience-trust-followup.md#r6029-검사-결과를-보기-전에-확인-기회를-어느-쪽에-쓸지-정했다)에서 조건부 예상 비용과 검사 기회 배분을 확인한다.
 
+## R6030 공유할 검사를 미리 고르면 비용이 줄었으나 고비용 도구 우선 검사를 넘지 못했다
+
+[배정 성과](experience-trust-followup.md#r6030-공유할-검사를-미리-고르면-비용이-줄었으나-고비용-도구-우선-검사를-넘지-못했다)에서 선택적 검사의 손익과 같은 검사 대조를 확인한다.
+
+## R6031 고정된 두 복구 규칙 중 선택만 바꿔서는 채택 여지가 없었다
+
+[선택 한계](experience-trust-followup.md#r6031-고정된-두-복구-규칙-중-선택만-바꿔서는-채택-여지가-없었다)에서 사후에 더 유리한 선택을 했을 때의 비용 하한을 확인한다.
+
+## R6032 검사 배정과 두 선택의 손실 하한을 독립적으로 계산했다
+
+[검산](experience-trust-followup.md#r6032-검사-배정과-두-선택의-손실-하한을-독립적으로-계산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6303,6 +6315,9 @@ python research/evaluations/rtm_blind_plan.py
 python research/evaluations/rtm_blind_score.py
 python research/evaluations/rtm_blind_verify.py
 python research/evaluations/rtm_blind_allocate.py
+python research/evaluations/rtm_blind_allocate_score.py
+python research/evaluations/rtm_blind_allocate_limit.py
+python research/evaluations/rtm_blind_allocate_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

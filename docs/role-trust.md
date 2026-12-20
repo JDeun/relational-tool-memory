@@ -50,6 +50,6 @@
 
 ## 무엇이 아직 입증되지 않았나
 
-모델 안에 근거를 쓰고 잘못된 검사 결과를 되돌리면 [Qwen](../research-history/experience-trust-followup.md#r6013-qwen의-역할-쓰기에-검사-신뢰도-75를-적용했다)과 [Gemma](../research-history/experience-trust-followup.md#r6014-gemma의-역할-쓰기에-검사-신뢰도-75를-적용했다) 모두 확인한 상태와 점수, 선택을 그대로 복구했다. 같은 입력에서 상태를 재계산한 결과다. 전체 모델 재실행은 검사 결과별 8개 표시였고 일반 문항은 6개였다. 장기적인 정정, 일반 능력 보존, 새로운 문형과 도구에서의 성능은 이 자료에서 결론 내리기 어렵다. 다음 검증에서는 과거 명칭과 실제 역할의 일치율 및 검사 오류율을 미리 알려주지 않고, 제한된 검사로 둘을 구별할 수 있는지 확인해야 한다.
+모델 안에 근거를 쓰고 잘못된 검사 결과를 되돌리면 [Qwen](../research-history/experience-trust-followup.md#r6013-qwen의-역할-쓰기에-검사-신뢰도-75를-적용했다)과 [Gemma](../research-history/experience-trust-followup.md#r6014-gemma의-역할-쓰기에-검사-신뢰도-75를-적용했다) 모두 확인한 상태와 점수, 선택을 그대로 복구했다. 같은 입력에서 상태를 재계산한 결과다. 전체 모델 재실행은 검사 결과별 8개 표시였고 일반 문항은 6개였다. 장기적인 정정, 일반 능력 보존, 새로운 문형과 도구에서의 성능은 이 자료에서 결론 내리기 어렵다. [두 신뢰도를 가린 후속 실험](blind-trust.md)에서는 검증한 16건을 사용해 과거와 새 검사 중 어느 쪽을 믿을지 추정했다.
 
 [첫 계획](https://github.com/JDeun/relational-tool-memory/commit/9563b41c1d2a70b85e1a5dcb14573a94e1d6ebc0) · [신뢰도 재보정 계획](https://github.com/JDeun/relational-tool-memory/commit/2caafd0b95e6bfecd37fe741f7221479b1d29950) · [검산](../research-history/experience-trust-followup.md#r6017-충돌과-일치의-기여를-별도로-집계하고-확률과-행동을-검산했다) · [재현 순서](../research-history/carry-memory.md#저장한-자료로-재현)
