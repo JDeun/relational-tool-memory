@@ -3424,6 +3424,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5757 저장 특징의 방향](experience-trust-followup.md#r5757-완료-시점별로-관계를-갱신해도-이전에-저장한-모델-특징의-고유-이득이-없었다)에서 기존 결합 특징이 비교군보다 일관되게 유용하지 않았다.
 
+## 새 내부 기억에 쓸 조건과 결과의 관계
+
+[R5758 입력 확정](experience-trust-followup.md#r5758-분류별-관계와-현재-관측을-별도-채널로-쓰는-입력을-고정했다)에서 과거에 완료한 범주별 조건의 관계와 현재의 관측을 별도 채널에 쓴다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4842,6 +4846,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_a
 python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_limit.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_history.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_pack.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -33567,3 +33567,11 @@ R5757의 외부 보정과 분리해 원래 관측에서 만든 관계를 Qwen과
 - R5759와 R5760에서 각 범주 c에 0.15 tanh(8 C_c W₀), 0.15 tanh(4 q W₁)를 쓴다. 16차원 결합 출력과 공유 계수의 내적을 log b_c에 더한 뒤 세 범주에 softmax를 쓴다. 훈련 계수는 두 16×8 행렬과 길이 16의 판독 가중치로 272개다. 초기 표준편차는 0.25와 0.01이다. CPU FP64, 초기값 570300·570301·570302, PCG64 575900·575901·575902, 복원 추출 32건씩 48단계, Adam 0.02, 기울기 노름 제한 1, 세 범주의 교차 엔트로피를 쓴다.
 - 블록 내부 결합, MLP 이전, 주의 계수, 직접 곱과 곱의 제곱, tanh(a+b)−tanh(b)와 tanh(a−b)−tanh(−b)를 각각 같은 크기와 순서로 학습한다. 직접식에서 a와 b는 두 채널을 0.1로 나눈 값이다. 같은 모델에서 결합을 제거하면 최근 빈도만 남는다. 동결층 응답을 쓰는 방식은 요청당 세 범주에 세 번의 블록 행을 사용하므로 학습 계수와 관측 수가 같아도 연산량은 더 크다. 판독 수와 시간을 공개한다.
 - R5761에서는 전체 순전파와 캐시, 기울기, 일반 입력 6건의 출력 불변, 정정 시 확률과 검사 선택 복원을 검증한다. 복원 확률 최대 차이는 10⁻⁸ 이하, 잘못된 연결로 인한 확률 차이는 한 사례 이상에서 10⁻⁷ 초과다. R5742와 같은 비용을 쓴다. 내부 결합은 최근 빈도, 학습한 네 대조, 순환 이동, R5757 원시 입력 직접식과 최근 네 건 직접 집계보다 각각 비용 포함 손실이 0.001 이상 낮고 UTC 시간대별 대응 재표집 5,000회 95% 하한이 양수여야 한다. 흐름별 두 백본과 세 초기값 모두에서 확인한다. 채점 전에 학습 가중치와 예측을 고정한다.
+
+### R5758 분류별 관계와 현재 관측을 별도 채널로 쓰는 입력을 고정했다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/f7ca83028a591b1a7ca982d4a8ae65d9d1c241ab) 후 572개 훈련 행과 두 흐름의 평가 1,469개 행에서 최근 32개까지의 이력과 각 범주 안에서 중심을 뺀 조건 벡터의 합을 준비했다. 중심은 전체 최근 이력의 평균이다. 초기 빈도는 훈련 구간 안에서 균등, 이후 구간에서는 훈련 자료로 고정했다. 기존 구간별 입력 정규화와 세 범주 경계는 유지했다.
+
+평가 레이블 열을 학습 실행 파일에 넣지 않았다. 배치 실행용 입력에 완료된 과거의 결과에서 온 관계와 기초 확률은 들어간다. 각 시점 이후에야 알 수 있는 범주를 일괄 변경하고, 해당 시점에 허용된 근거를 다시 찾아 기준 확률과 정정 상태가 그대로인지 확인했다. 실제 원장에서 두 번 독립 실행한 입력 해시가 같다. 준비 및 판독층 단위시험 10개를 통과했다.
+
+[입력 생성](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_pack.py), [공유 판독층](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_layer.py), [동결 백본 실행](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_live.py), [입력 명세](../research/results/rtm-autoresearch-5758-confirmation-source-ci_class_inputs.json), [원본](../research/results/rtm-autoresearch-5758-confirmation-source-ci_class_inputs.npz)을 고정했다.
