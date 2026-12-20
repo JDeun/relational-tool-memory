@@ -4400,6 +4400,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [대응 구절](experience-trust-followup.md#r5999-두-분야-모두에서-동일한-사실을-두-방식으로-표현했다)에서 문구 대응과 순서를 확인한다.
 
+## R6000 Qwen에서 같은 사실을 말하는 긍정문과 부정문을 읽었다
+
+[표현 추출](experience-trust-followup.md#r6000-qwen에서-같은-사실을-말하는-긍정문과-부정문을-읽었다)에서 같은 모델의 두 표현과 실행 조건을 확인한다.
+
+## R6001 Gemma에서 같은 사실을 말하는 긍정문과 부정문을 읽었다
+
+[표현 추출](experience-trust-followup.md#r6001-gemma에서-같은-사실을-말하는-긍정문과-부정문을-읽었다)에서 같은 모델의 두 표현과 실행 조건을 확인한다.
+
+## R6002 같은 문구 조건과 양쪽 표현을 추가로 제공하는 대조를 고정했다
+
+[대응 분석](experience-trust-followup.md#r6002-같은-문구-조건과-양쪽-표현을-추가로-제공하는-대조를-고정했다)에서 주체 표현과 규칙별 가정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6153,6 +6165,9 @@ python research/evaluations/rtm_target_plan.py
 python research/evaluations/rtm_target_score.py
 python research/evaluations/rtm_target_verify.py
 python research/evaluations/rtm_polar_text.py
+# python research/evaluations/rtm_polar_read.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-5999-prefix-polar-text.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_polar_read.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-5999-prefix-polar-text.json "$NEW_OUTPUT"
+python research/evaluations/rtm_polar_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

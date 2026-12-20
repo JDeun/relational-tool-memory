@@ -36923,3 +36923,21 @@ R5976의 학습 구절 표현과 새 구절을 동일한 체크포인트에서 �
 [실험 등록](https://github.com/JDeun/relational-tool-memory/commit/103a148b372911cd34886f913f39136e6c90431f) 후 [산업](../research/evaluations/rtm_polar_industry.py)과 [서비스](../research/evaluations/rtm_polar_service.py) 각각 24개 상황에서 주제가 같은 두 버전의 구절을 만들었다. 각 쌍은 긍정문과 부정문에서 같은 사건이다. 입력 순서를 섞었으며 192개 모두 R5976·R5993의 문구와 겹치지 않는다. R5993의 주체 표현은 다시 쓴다.
 
 [계산 코드](../research/evaluations/rtm_polar_text.py) · [실험 정보](../research/results/rtm-autoresearch-5999-prefix-polar-text.json) · [원본 배열](../research/results/rtm-autoresearch-5999-prefix-polar-text.npz)
+
+### R6000 Qwen에서 같은 사실을 말하는 긍정문과 부정문을 읽었다
+
+[고정 자료](https://github.com/JDeun/relational-tool-memory/commit/063e11b061dae8c6f8f62a57005f7944f0a0a68d)를 로컬 CPU에서 읽었다. 192구절, 2448토큰 처리에 124.47초가 걸렸다. 두 출력의 재계산 오차는 0.000020 미만이다. 기본 가중치의 버전과 일반 문항 6개의 출력에 변화가 없었다.
+
+[계산 코드](../research/evaluations/rtm_polar_read.py) · [실험 정보](../research/results/rtm-autoresearch-6000-prefix-polar-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6000-prefix-polar-qwen.npz)
+
+### R6001 Gemma에서 같은 사실을 말하는 긍정문과 부정문을 읽었다
+
+[고정 자료](https://github.com/JDeun/relational-tool-memory/commit/063e11b061dae8c6f8f62a57005f7944f0a0a68d)를 GB10 CPU에서 읽었다. 192구절, 2620토큰 처리에 111.34초가 걸렸다. 두 출력의 재계산 오차는 0.000020 미만이다. 기본 가중치의 버전과 일반 문항 6개의 출력에 변화가 없었다.
+
+[계산 코드](../research/evaluations/rtm_polar_read.py) · [실험 정보](../research/results/rtm-autoresearch-6001-prefix-polar-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6001-prefix-polar-gemma.npz)
+
+### R6002 같은 문구 조건과 양쪽 표현을 추가로 제공하는 대조를 고정했다
+
+모든 주체 점수는 R5996과 10⁻¹² 이내로 같았다. 두 모델과 두 표현, 두 분야에 대해 110,592개 결정표를 고정했다. 추정한 최소 비용과의 최대 차이는 2.23×10⁻¹⁶ 미만이었다. 규칙으로 읽을 때는 첫 사건의 실제 문장에서 긍정과 부정 및 old와 new를 파싱한다. 두 표현 점수를 평균하는 조건만 양쪽 구절을 받는다.
+
+[계산 코드](../research/evaluations/rtm_polar_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6002-prefix-polar-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6002-prefix-polar-plan.npz)
