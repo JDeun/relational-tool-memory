@@ -3164,6 +3164,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [반복된 보고의 가중치와 관계 쌍을 보정한 시험](experience-trust-followup.md#r56775680-같은-관계를-반복해도-판독이-유지됐지만-의견이-갈릴-때는-투표가-나았다)에서 같은 보고에는 두 백본의 원래 예측이 복원됐다. 상충하는 보고에서는 단순 투표가 더 정확했다.
 
+## 오래된 적중률을 그대로 믿어도 될까
+
+[쌍별 판독과 적중률 반전 시험](experience-trust-followup.md#r56815682-출처별-판독은-과신을-줄였고-과거의-반전을-고려하면-유지-환경에서-손해가-남았다)에서 동률 과신은 해소됐고 반전 손해는 줄었다. 규칙이 그대로인 경우에는 전체 이력을 그대로 쓸 때보다 손실이 컸다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4505,6 +4509,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_profile.
 python research/evaluations/rtm_carry_online_budget_confirmation_source_profile_live.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5677-confirmation-source-profile.npz research/results/rtm-autoresearch-5674-confirmation-source-fusion-qwen.npz research/results
 python research/evaluations/rtm_carry_online_budget_confirmation_source_profile_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5677-confirmation-source-profile.npz research/results/rtm-autoresearch-5675-confirmation-source-fusion-gemma.npz research/results
 python research/evaluations/rtm_carry_online_budget_confirmation_source_profile_score.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_pool.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_trust.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
