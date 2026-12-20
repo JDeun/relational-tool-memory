@@ -33575,3 +33575,11 @@ R5757의 외부 보정과 분리해 원래 관측에서 만든 관계를 Qwen과
 평가 레이블 열을 학습 실행 파일에 넣지 않았다. 배치 실행용 입력에 완료된 과거의 결과에서 온 관계와 기초 확률은 들어간다. 각 시점 이후에야 알 수 있는 범주를 일괄 변경하고, 해당 시점에 허용된 근거를 다시 찾아 기준 확률과 정정 상태가 그대로인지 확인했다. 실제 원장에서 두 번 독립 실행한 입력 해시가 같다. 준비 및 판독층 단위시험 10개를 통과했다.
 
 [입력 생성](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_pack.py), [공유 판독층](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_layer.py), [동결 백본 실행](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_live.py), [입력 명세](../research/results/rtm-autoresearch-5758-confirmation-source-ci_class_inputs.json), [원본](../research/results/rtm-autoresearch-5758-confirmation-source-ci_class_inputs.npz)을 고정했다.
+
+### R5759 Qwen에서 새 관계 쓰기와 대조군의 예측을 고정했다
+
+[실행 코드와 입력](https://github.com/JDeun/relational-tool-memory/commit/3876806ebb35e67cf0f5435cbea9c609e396e242)을 고정하고 Qwen의 마지막 층을 동결해 FP64로 읽었다. 3개 초기값에 각각 다섯 방법을 48단계씩 학습했다. 연구 및 서비스 작업의 예측을 정답과 결합하기 전에 원본을 보관한다. 일반 입력 6건의 로짓이 바이트 단위로 일치했고 표본의 캐시와 전체 순전파, 기울기 검사를 통과했다. 일반 대화의 보존을 입증할 표본 크기는 아니다.
+
+[별도 검산](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_verify.py)으로 1,469건 전부의 채널 쓰기를 입력과 가중치에서 재구성했다. 최대 오차는 2.78×10⁻¹⁷ 이하였다. 보관한 내부 판독 특징과 가중치로 재구성한 분류 점수는 최대 4.45×10⁻¹⁶, 직접 계산 대조의 벡터는 최대 6.67×10⁻¹⁶ 차이가 났다. 정정한 경우의 쓰기, 판독 특징, 분류 점수는 모두 손상 전과 일치했다.
+
+[실행 정보](../research/results/rtm-autoresearch-5759-confirmation-source-ci_class-qwen.json)와 [학습 가중치·기억·예측](../research/results/rtm-autoresearch-5759-confirmation-source-ci_class-qwen.npz)을 보관했다. 학습과 정상·손상·정정 판독에 총 160,461개 블록 행을 사용했다.
