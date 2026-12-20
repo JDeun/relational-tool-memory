@@ -32960,3 +32960,19 @@ R5728에서 학습 자료와 전처리를 고정하고 R5729~5730에서 Qwen과 
 현재 워크플로가 만들어진 시점보다 앞서 최종 갱신된 서로 다른 커밋의 기록 네 개와 이전 생성 시각 세 개를 각 입력에 연결했다. 시각이 같은 경우를 제외했다. 이력을 다시 구성할 때 모든 출처의 실행 ID를 보관했다. 표준화는 학습에 포함된 572건에서만 계산했다. 25백분위와 중앙값은 각각 540초와 629초로 고정됐다. 540초까지 147건, 그 이후 629초까지 141건, 629초 초과 284건이다. 모의 확인은 생성 후 540초의 갱신 여부만 사용한다. 실제 종료와 마지막 갱신 시각이 항상 일치한다고 가정할 수 없으며 과거 API의 정확한 상태 전이를 복원할 수는 없다.
 
 [공개 메타데이터 8개 필드](../research/results/rtm-autoresearch-5728-confirmation-source-ci_train_runs.json), [전처리 요약](../research/results/rtm-autoresearch-5728-confirmation-source-ci_train.json), [입력과 출처](../research/results/rtm-autoresearch-5728-confirmation-source-ci_train.npz)를 보존했다. [학습 코드](../research/evaluations/rtm_carry_online_budget_confirmation_source_ci_live.py)는 훈련 NPZ 해시와 등록 커밋을 검사한다. 검증과 시험 구간의 개별 소요시간은 아직 열지 않았다. 재현한 JSON SHA-256은 `e8175785cd2e9943820188862d34d40565639a86e2f47dfa048aa6228e042370`로 일치했다. 관련 시험 1,001개와 Ruff가 통과했다.
+
+### R5729–5730 공개 CI에서 두 백본과 직접 대조를 같은 표본으로 학습했다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/823e60e275131eacad4b2b210dd6c0485c912043)과 [학습 구간 및 코드](https://github.com/JDeun/relational-tool-memory/commit/485a600cecd897d4c61a0a88789045431a414e38)를 고정했다. 훈련 572건에서 초기값 각각의 96단계, 단계당 64개 행의 인덱스가 Qwen, Gemma, 선형 대조와 폭 12의 tanh 신경망에서 일치했다. 학습 가능한 두 쓰기의 계수는 144개, 세 범주의 판독 가중치와 편향은 99개다. 직접 신경망은 폭 12에서 역시 243개, 선형은 51개다.
+
+|항목|Qwen|Gemma|
+|---|---:|---:|
+|내부 결합 학습 시간 합|7.74초|89.42초|
+|직접 곱과 합 학습 시간 합|0.108초|0.460초|
+|전체 블록 대비 최대 정규화 오차|8.24×10⁻¹¹ 이하|1.00×10⁻¹¹ 이하|
+|입력 기울기 최대 상대오차|3.21×10⁻⁸ 이하|1.37×10⁻⁹ 이하|
+|학습 전후 일반 입력 로짓 변화|0/6|0/6|
+
+시간은 맥과 GB10 각각의 CPU 네 스레드, 배정밀도, 세 초기값 합계다. 모델 로딩과 일반 입력 검산 시간은 따로 측정했다. [Qwen 기록](../research/results/rtm-autoresearch-5729-confirmation-source-ci_live-qwen.json)과 [배열](../research/results/rtm-autoresearch-5729-confirmation-source-ci_live-qwen.npz)은 재학습으로 검산했다. [Gemma 기록](../research/results/rtm-autoresearch-5730-confirmation-source-ci_live-gemma.json)과 [배열](../research/results/rtm-autoresearch-5730-confirmation-source-ci_live-gemma.npz)은 두 호스트에서 같은 해시임을 확인했다. [직접 대조](../research/results/rtm-autoresearch-5730-confirmation-source-ci_fit.json)의 [학습 원본](../research/results/rtm-autoresearch-5730-confirmation-source-ci_fit.npz)도 다시 학습해 같은 가중치를 얻었다. 선형 대조의 첫 호출에는 최적화기 초기화가 포함됐다. 동결 블록 연산이 들어가므로 계수와 표본 수의 일치가 계산 시간의 일치를 뜻하지 않는다.
+
+이 단계에서 아직 검증·시험 구간의 시각을 사용하지 않았다. 평가 때에는 현재 정답과 실행 ID를 제외하고 표준화한 16개 입력만 모델에 전달한다. 각 구간의 계산은 [백본 판독](../research/evaluations/rtm_carry_online_budget_confirmation_source_ci_infer.py)과 [시간순 재구성 및 채점](../research/evaluations/rtm_carry_online_budget_confirmation_source_ci_score.py)으로 분리했다. 직접 대조 중 검증 구간의 두 모델과 세 초기값 평균 손실이 가장 낮은 대조 한 가지를 골라 시험에 적용한다. 직접 곱과 합은 선정과 무관하게 별도 비교한다. 관련 시험 1,023개와 Ruff가 통과했다.
