@@ -3540,6 +3540,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [4,096개 확인 결과](experience-trust-followup.md#r5786-확인한-경험을-16회-재사용할-때-선택적-재검사가-두-고정-방식보다-총손실을-낮췄다)에서 16회 사용 시 평균 12.91%만 확인해 두 고정 방식보다 작은 총손실을 냈다.
 
+## 과거와 현재 검사가 한정된 예산을 공유하는 경우
+
+[총 세 번의 관측으로 제한한 실험](experience-trust-followup.md#r5787-과거-확인에-한-번을-쓰면-현재-검사-두-번만-남는-조건으로-예측을-고정했다)에서 확인 비용에 현재 검사 기회를 한 번 포기하는 비용을 포함했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5007,6 +5011,8 @@ python research/evaluations/rtm_regex_recheck.py
 python -m unittest discover -s tests -p 'test_regex_recheck.py'
 python research/evaluations/rtm_regex_recheck_score.py
 python -m unittest discover -s tests -p 'test_regex_recheck_score.py'
+python research/evaluations/rtm_regex_shared.py
+python -m unittest discover -s tests -p 'test_regex_shared.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
