@@ -3404,6 +3404,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5752 출처와 과거 변화](experience-trust-followup.md#r5752-출처를-구분해도-과거-변화-기록을-뺀-쪽이-더-정확했다)에서 원본별 처리의 효과를 확인했으며 과거 변화 축을 제외한 대조가 더 정확했다.
 
+## 과거 정보가 가장 유용한 조건
+
+[R5753 근거의 조건별 가치](experience-trust-followup.md#r5753-과거가-유용한-조건에서-기억-모듈이-그-효과를-놓쳤다)에서 과거와 새 검사 한 건만 일치할 때 직접 계산은 크게 개선됐고 동결 기억은 악화됐다.
+
+## 과거를 기억에 쓸 때의 비중
+
+[R5754 조건별 감쇠](experience-trust-followup.md#r5754-과거-쓰기의-비중을-조건별로-고르면-조금-나아졌지만-두-결과를-섞는-쪽이-더-정확한-확률을-냈다)에서 과거 제외와 일괄 비율을 앞섰으나 두 출력을 섞은 방식이 더 작은 오차를 냈다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4817,6 +4825,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_tw
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_bound.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_forecast.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_score.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_value.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_attenuation.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
