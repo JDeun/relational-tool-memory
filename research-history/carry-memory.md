@@ -3876,6 +3876,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [열두 새 도구의 입력 구성](experience-trust-followup.md#r5868-별도의-열두-모듈로-질문-처리-중-기억-접근-시험을-고정했다)에서 공통 과거 관측과 두 기억 주소를 확인한다.
 
+## R5869 Qwen3.5 0.8B에서 저장한 표 하나에 네 질문을 이어 붙였다
+
+[Qwen3.5 0.8B 표 재사용](experience-trust-followup.md#r5869-qwen35-08b에서-저장한-표-하나에-네-질문을-이어-붙였다)에서 복사본 검산과 사용한 토큰을 확인한다.
+
+## R5870 Gemma 4 E2B에서 저장한 표 하나에 네 질문을 이어 붙였다
+
+[Gemma 4 E2B 표 재사용](experience-trust-followup.md#r5870-gemma-4-e2b에서-저장한-표-하나에-네-질문을-이어-붙였다)에서 복사본 검산과 사용한 토큰을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5492,6 +5500,8 @@ python research/evaluations/rtm_prefix_data.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_prefix_cache.py qwen "$QWEN" research/results/rtm-autoresearch-5865-prefix-text.json "$OUT"
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_prefix_cache.py gemma "$GEMMA" research/results/rtm-autoresearch-5865-prefix-text.json "$OUT"
 python research/evaluations/rtm_prefix_transfer_data.py
+python research/evaluations/rtm_prefix_run.py qwen "$QWEN" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
+python research/evaluations/rtm_prefix_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
