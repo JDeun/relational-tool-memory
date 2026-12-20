@@ -41,7 +41,7 @@ class Transition(nn.Module):
             ]
         )
 
-    def forward(self, x, forget=False):
+    def forward(self, x, forget=False, *, hide=None):
         retain, flip, move, sleep, wake, power = self.dynamics().unbind()
         old = x[:, 75:].reshape(-1, 23, 6).long()
         a, b, valid = old[..., 3:].unbind(-1)
@@ -68,8 +68,10 @@ class Transition(nn.Module):
             updated = (posterior / posterior.sum(-1, keepdim=True)) @ matrix
             current = torch.where(valid[:, t, None].bool(), updated, current)
         active, dormant = current.chunk(2, dim=1)
-        if forget:
-            # Neither read nor wake-up retains the suspended identity.
+        # Reproduce the original combined control by default.
+        if hide is None:
+            hide = forget
+        if hide:
             dormant = dormant.mean(1, keepdim=True).expand_as(dormant)
             current = torch.cat([active, dormant], 1)
         slot = 2 * torch.arange(3) + x[:, 72:75].long()

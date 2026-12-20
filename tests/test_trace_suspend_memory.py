@@ -39,6 +39,26 @@ class TransitionTests(unittest.TestCase):
             self.assertEqual(x.shape, (96, 52))
             np.testing.assert_array_equal(self.x[:, :36], x[:, :36].detach())
 
+    def test_waking_only(self):
+        m = model.Transition()
+        x, _, _ = m(self.x)
+        a, d, b = m(self.x, forget=True, hide=False)
+        prior, direct = ref.reference(
+            self.keys, self.counts, [0.92, 0.025, 0.02, 0.035], 0.15, 1.0, forget=True
+        )
+        np.testing.assert_allclose(
+            prior, b.detach().numpy().reshape(-1, 24, 12), rtol=0, atol=1e-12
+        )
+        np.testing.assert_allclose(
+            direct, d.detach().numpy().reshape(-1, 24), rtol=0, atol=1e-12
+        )
+        self.assertTrue(
+            torch.equal(x.reshape(-1, 24, 52)[:, :2], a.reshape(-1, 24, 52)[:, :2])
+        )
+        self.assertFalse(torch.equal(x, a))
+        self.assertFalse(torch.equal(m(self.x, forget=True)[0], a))
+        self.assertFalse(torch.equal(m(self.x, hide=True)[0], x))
+
     def test_learns(self):
         for readout in (None, torch.nn.Linear(52, 1)):
             net = model.Learner(readout)
