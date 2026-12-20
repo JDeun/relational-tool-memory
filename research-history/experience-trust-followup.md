@@ -37133,3 +37133,27 @@ R6008의 쓰기 제거·검사 전 추정·공지 무시와 새 판정표의 세
 [실험 전 계획](https://github.com/JDeun/relational-tool-memory/commit/22de96eb8a6b53632fb8febb0a2a83dd4b359c33)에 맞춰 [과거 검증 16개](../research/evaluations/rtm_blind_calibration.py), [문화 24개](../research/evaluations/rtm_blind_culture.py), [자연 24개](../research/evaluations/rtm_blind_nature.py)를 따로 만들었다. 총 128구절을 섞고 원래의 순서와 정답을 제거했다. R5976과 R5993의 구절과도 겹치지 않는다.
 
 [계산 코드](../research/evaluations/rtm_blind_text.py) · [실험 정보](../research/results/rtm-autoresearch-6019-prefix-blind-text.json) · [원본 배열](../research/results/rtm-autoresearch-6019-prefix-blind-text.npz)
+
+### R6020 Qwen의 미학습 구절에서 주체 표현을 기록했다
+
+[자료와 코드 고정](https://github.com/JDeun/relational-tool-memory/commit/3a463e25bdeecee72c8b249507a00ac3f46349a4) 뒤 로컬 CPU에서 구절 128개, 1596토큰을 83.38초 동안 읽었다. 출력 재계산 최대 오차는 0.000034 미만이었고 기본 가중치 버전과 일반 문항 여섯 개의 출력은 같았다.
+
+[계산 코드](../research/evaluations/rtm_blind_read.py) · [실험 정보](../research/results/rtm-autoresearch-6020-prefix-blind-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6020-prefix-blind-qwen.npz)
+
+### R6021 Gemma의 미학습 구절에서 주체 표현을 기록했다
+
+[자료와 코드 고정](https://github.com/JDeun/relational-tool-memory/commit/3a463e25bdeecee72c8b249507a00ac3f46349a4) 뒤 GB10 CPU에서 구절 128개, 1681토큰을 76.06초 동안 읽었다. 출력 재계산 최대 오차는 0.000034 미만이었고 기본 가중치 버전과 일반 문항 여섯 개의 출력은 같았다.
+
+[계산 코드](../research/evaluations/rtm_blind_read.py) · [실험 정보](../research/results/rtm-autoresearch-6021-prefix-blind-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6021-prefix-blind-gemma.npz)
+
+### R6022 과거 기록과 참조 검사의 신뢰도를 분리하기 위한 검증 이력을 만들었다
+
+구절 순서를 바꾸면 역할 점수가 반대가 되는지 확인했다. 고정한 복제 환경의 두 단말을 각각 바꿔 관측한 비트를 사용해 경로 불일치가 있을 수 있는 검사와 실제 역할에 직접 연결한 확인 결과를 만들었다. 물리적 경로 불일치와 역할 변경은 난수로 만들었다. 네 환경에서 12회씩 총 48개의 과거 이력을 만들고 순서를 섞었다. 이력 하나마다 같은 16개 보정 쌍을 사용했다. 검증 환경의 확률이나 번호는 추정기에 전달하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_blind_observe.py) · [실험 정보](../research/results/rtm-autoresearch-6022-prefix-blind-observations.json) · [원본 배열](../research/results/rtm-autoresearch-6022-prefix-blind-observations.npz)
+
+### R6023 과거와 검사의 일치 및 충돌 빈도에서 역할 추정치를 고정했다
+
+추정 함수는 과거 역할 판단과 당시 검사, 실제 역할을 확인한 값만 읽는다. 두 판단이 일치하는지에 따라 확인된 검사 적중률을 평활하고 독립된 주변 적중률을 사용한 오즈 대조도 계산했다. [별도의 순회 검산](../research/evaluations/rtm_blind_audit.py)과의 최대 차이는 1.12×10⁻¹⁶ 미만이다. 추정치와 동결 가중치로 각 이력에서 가능한 부호 조합의 입력을 만들었다.
+
+[계산 코드](../research/evaluations/rtm_blind_feed.py) · [실험 정보](../research/results/rtm-autoresearch-6023-prefix-blind-feed.json) · [원본 배열](../research/results/rtm-autoresearch-6023-prefix-blind-feed.npz)

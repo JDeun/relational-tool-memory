@@ -64,7 +64,15 @@ def evaluate(net, tok, name, x):
     y = torch.stack(scores)
     gap = float((y[:, :, 1] - w.raw).abs().max())
     changed = int((hidden[0] != hidden[1]).any(-1).sum())
-    if changed != 384 or not y.isfinite().all() or gap > 1e-3 or max(ratios) > 0.20001:
+    # If a calibrated reader ignores a probe for a particular history,
+    # the two evidence branches can produce identical write vectors.
+    expected_change = int((axes[0] != axes[1]).any(-1).sum()) * 2
+    if (
+        changed != expected_change
+        or not y.isfinite().all()
+        or gap > 1e-3
+        or max(ratios) > 0.20001
+    ):
         raise ArithmeticError((changed, gap, max(ratios)))
     return {
         "capture": meta,
