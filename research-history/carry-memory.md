@@ -4756,6 +4756,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6088-동일한-검사-위치와-이전에-없던-문장으로-결과를-나눴다)에서 문장 중복과 과거 기억에 의한 오판을 확인한다.
 
+## R6089 처음 선택과 검사 대상을 분리했다
+
+[검증 기록](experience-trust-followup.md#r6089-처음-선택과-검사-대상을-분리했다)에서 선택과 검사 위치의 독립적인 변경을 확인한다.
+
+## R6090 잘못 연결한 기억에서는 충돌을 검사하는 편이 나았다
+
+[검증 기록](experience-trust-followup.md#r6090-잘못-연결한-기억에서는-충돌을-검사하는-편이-나았다)에서 잘못된 연결과 검사 규칙별 결과를 확인한다.
+
+## R6091 한 번의 검사로 가능한 수리 상한을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6091-한-번의-검사로-가능한-수리-상한을-검산했다)에서 위치에 따른 수리 상한과 정정 결과를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6601,6 +6613,9 @@ python research/evaluations/rtm_repair_actions.py
 python research/evaluations/rtm_repair_score.py
 python research/evaluations/rtm_repair_verify.py
 python research/evaluations/rtm_repair_matched.py
+python research/evaluations/rtm_repair_conflict_plan.py
+python research/evaluations/rtm_repair_conflict_score.py
+python research/evaluations/rtm_repair_conflict_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
