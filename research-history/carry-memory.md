@@ -5252,6 +5252,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6212-검사하지-않은-요청에서-누가-수리-위치를-다르게-골랐는지-전수-확인했다)에서 행동 일치와 비용 계산을 확인한다.
 
+## R6213 확인 가능한 요청을 네 건에 한 건으로 고정했다
+
+[검증 기록](experience-trust-followup.md#r6213-확인-가능한-요청을-네-건에-한-건으로-고정했다)에서 검사 위치와 횟수를 확인한다.
+
+## R6214 검사가 없을 때 두 방법이 서로 다른 답을 내는 경우를 집계했다
+
+[검증 기록](experience-trust-followup.md#r6214-검사가-없을-때-두-방법이-서로-다른-답을-내는-경우를-집계했다)에서 결정이 갈리는 상태를 확인한다.
+
+## R6215 모든 판독이 같은 서른두 응답을 사용했다
+
+[검증 기록](experience-trust-followup.md#r6215-모든-판독이-같은-서른두-응답을-사용했다)에서 응답 전파와 시점별 실패율을 확인한다.
+
+## R6216 검사 예산을 맞추면 기억이 없는 판독을 이겼지만 외부 계산에 뒤졌다
+
+[검증 기록](experience-trust-followup.md#r6216-검사-예산을-맞추면-기억이-없는-판독을-이겼지만-외부-계산에-뒤졌다)에서 동일한 검사 예산에서의 성능을 확인한다.
+
+## R6217 확인 위치와 선택이 갈린 경우의 승률을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6217-확인-위치와-선택이-갈린-경우의-승률을-검산했다)에서 계산 복원과 회귀 시험을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7221,6 +7241,11 @@ python research/evaluations/rtm_repair_match_risk.py
 python research/evaluations/rtm_repair_match_path.py
 python research/evaluations/rtm_repair_match_detail.py
 python research/evaluations/rtm_repair_match_verify.py
+python research/evaluations/rtm_repair_quota_plan.py
+python research/evaluations/rtm_repair_quota_risk.py
+python research/evaluations/rtm_repair_quota_path.py
+python research/evaluations/rtm_repair_quota_detail.py
+python research/evaluations/rtm_repair_quota_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
