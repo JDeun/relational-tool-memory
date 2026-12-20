@@ -4028,6 +4028,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [오보율 검산](experience-trust-followup.md#r5911-검사-결과를-직접-열거한-계산과-조건부-분산을-비교했다)에서 보고의 분산과 실제로 관측 가능한 조건을 확인한다.
 
+## R5905 Gemma 4 E2B의 중간층에서 개발 문항의 두 상태를 빼 방향을 정했다
+
+[Gemma 개발 방향](experience-trust-followup.md#r5905-gemma-4-e2b의-중간층에서-개발-문항의-두-상태를-빼-방향을-정했다)에서 주소·조회 신호·쓰기 제거 출력의 완전 일치와 방향의 재계산을 확인한다.
+
+## R5912 과거 신뢰도를 반영할 비중을 정답 없이 선택했다
+
+[과거 이력의 비중](experience-trust-followup.md#r5912-과거-신뢰도를-반영할-비중을-정답-없이-선택했다)에서 최악의 초과 손실을 줄이도록 선택한 여섯 비중을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5683,6 +5691,8 @@ python research/evaluations/rtm_direction_data.py
 python research/evaluations/rtm_noisy_plan.py
 python research/evaluations/rtm_noisy_score.py
 python research/evaluations/rtm_noisy_verify.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_direction_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5903-prefix-direction-text.json "$OUT"
+python research/evaluations/rtm_discount_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
