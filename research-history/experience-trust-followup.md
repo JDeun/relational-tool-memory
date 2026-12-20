@@ -35058,3 +35058,21 @@ H는 실제 동결 마지막 MLP를 거쳐 잔차, 모델별 게이트와 최종
 **채점 절차**는 정답을 열기 전에 정한다. 등록한 도구별 동작과 설명의 대응으로 실행할 버전을 고정한다. 각 방법은 자기 선택에 해당하는 문항만 도구의 엄격 모드로 실행하고 실제 오류 문구만 두 기존 오류와 비교해 읽는다. 목표는 별도 표식으로 해당 연산을 직접 실행해 얻은 예외다. 같은 문구의 두 표현 간에 관측을 전파하지 않는 단독 요청을 가정한다. 두 표현이 같은 연산을 가리키는 점, 한 도구의 두 연산이 상보적인 점 때문에 전체 표본 수는 12개로 집계한다. 사전에 동작 순서까지 완전히 공유하는 사용자라면 도구당 한 번씩만 실행해도 해결할 수 있다는 비용 하한도 함께 표시한다. 이 실험의 설명과 버전은 연구자가 구성하고 예외는 실제로 발생시킨다.
 
 [계획 해시와 순서](../research/results/rtm-autoresearch-5843-context-plan.json) · [원래 등록](https://github.com/JDeun/relational-tool-memory/commit/09f53ac5be48e3000a3f4b282342b67e05497977) · [추가 등록](https://github.com/JDeun/relational-tool-memory/commit/e4502f95045eacd0144638a05e17c5f771ba7541)
+
+### R5844 Qwen3.5 0.8B 전이 설명에서 마침표만 제거한 재실행
+
+전이 설명 48개와 질문 96개의 마침표만 제거하고 새로 읽었다. 다른 표현은 기존 자료를 사용했다. 질문 224개의 마지막 층에서 두 기억 동시 쓰기, 채널별 쓰기, 제거 및 좌표 순열을 비교했다. 저장한 잔차에서 되살린 계산과 모델 전체에 직접 쓰기를 적용한 첫 배치와 마지막 배치 12개 질문의 두 토큰 점수 차이가 최대 0.00001956 이내였다. 오류 연결을 뒤집었을 때 동시 쓰기의 최대 로짓 변화는 0.83311였다. 원래 연결을 다시 계산해 은닉 벡터와 로짓이 정확히 돌아왔고 일반 질문 여섯 개의 전후 차이도 0이었다. 연결의 영향과 가역성을 확인한 단계다. 단일 체크포인트에서 연결을 교체하며 가중치는 바꾸지 않았다.
+
+[코드](../research/evaluations/rtm_context_plain.py) · [실행 조건과 오차](../research/results/rtm-autoresearch-5844-context-plain-qwen.json) · [여덟 조합과 오류 상태 원본](../research/results/rtm-autoresearch-5844-context-plain-qwen.npz)
+
+### R5845 Gemma 4 E2B 전이 설명에서 마침표만 제거한 재실행
+
+전이 설명 48개와 질문 96개의 마침표만 제거하고 새로 읽었다. 다른 표현은 기존 자료를 사용했다. 질문 224개의 마지막 층에서 두 기억 동시 쓰기, 채널별 쓰기, 제거 및 좌표 순열을 비교했다. 저장한 잔차에서 되살린 계산과 모델 전체에 직접 쓰기를 적용한 첫 배치와 마지막 배치 10개 질문의 두 토큰 점수 차이가 최대 0.00001053 이내였다. 오류 연결을 뒤집었을 때 동시 쓰기의 최대 로짓 변화는 1.46222였다. 원래 연결을 다시 계산해 은닉 벡터와 로짓이 정확히 돌아왔고 일반 질문 여섯 개의 전후 차이도 0이었다. 연결의 영향과 가역성을 확인한 단계다. 단일 체크포인트에서 연결을 교체하며 가중치는 바꾸지 않았다.
+
+[코드](../research/evaluations/rtm_context_plain.py) · [실행 조건과 오차](../research/results/rtm-autoresearch-5845-context-plain-gemma.json) · [여덟 조합과 오류 상태 원본](../research/results/rtm-autoresearch-5845-context-plain-gemma.npz)
+
+### R5846 새 설명의 마침표만 뺀 비교도 정답 확인 전에 고정했다
+
+Qwen과 Gemma에서 [원래 절차](../research/evaluations/rtm_context_plan.py)를 [다시 실행](../research/evaluations/rtm_context_plain_plan.py)했다. 개발용 교차 예측 손실과 배율이 원문 조건과 정확히 같았다. 두 조건은 12개 도구를 공유하므로 독립 재현 횟수를 늘리지 않는다. [새 예측과 검사 대상](../research/results/rtm-autoresearch-5846-context-plan.npz) · [해시](../research/results/rtm-autoresearch-5846-context-plan.json)
+
+[도구 실행](../research/evaluations/rtm_context_trial.py)과 [채점](../research/evaluations/rtm_context_score.py), [도구별 통계](../research/evaluations/rtm_context_metrics.py)도 이 시점에 고정한다. 추가로 불확실한 문항을 골라 묻는 것이 무작위로 12개를 택하는 것보다 나은지 기술한다. 각 문항은 무작위 선택에서 1/4 확률로 검사를 받는다. 그러므로 이때의 기대 비용은 검사 전 손실 × 0.75 + 0.01이다. 예측 자체와 확인할 문항을 고르는 능력을 분리하는 보조 진단이다. 방향은 불확실성 기준이 유리할 것으로 예상하며 원래 판정 기준은 유지한다. 관측 결과로 바꾸는 것은 해당 문항의 예측 확률이다. 새 사실을 모델 가중치에 학습시키거나 장기 보존하는 실험은 여기 포함하지 않는다.
