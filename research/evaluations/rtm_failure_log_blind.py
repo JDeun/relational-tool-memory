@@ -10,8 +10,8 @@ CELLS = ("stable", "null", "switch4", "switch7")
 N = 8192
 
 
-def generate():
-    rng = np.random.default_rng(582102)
+def generate(seed=582102):
+    rng = np.random.default_rng(seed)
     tool, cell, _ = np.indices((4, 4, N // 16)).reshape(3, N)
     high = rng.random(N) < 0.5
     steady = np.where(high, 0.88, 0.65)
