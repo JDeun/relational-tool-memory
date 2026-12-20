@@ -40,9 +40,10 @@ def _rejections(state):
 def verify(state, high, choices, pair, rates):
     """Reconstruct all stream costs and pooled status rates from the decisions."""
     state, high, choices = map(np.asarray, (state, high, choices))
-    if state.shape != (4, 128, 24, 8) or high.shape != (128, 192):
+    w, n = state.shape[:2]
+    if state.shape != (w, n, 24, 8) or high.shape != (n, 192):
         raise ValueError("invalid stream shape")
-    if choices.shape != (2, 12, 4, 128, 24) or choices.dtype != np.bool_:
+    if choices.shape != (2, choices.shape[1], w, n, 24) or choices.dtype != np.bool_:
         raise ValueError("invalid decision table")
     for data in (state, high):
         if data.dtype.kind not in "iu" or np.any((data < 0) | (data > 3)):

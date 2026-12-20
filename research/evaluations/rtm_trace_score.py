@@ -48,10 +48,10 @@ def evaluate(choice, reject, high, bits):
     return price, rates, loss
 
 
-def compare(price, rates):
+def compare(price, rates, internal=INTERNAL):
     diff = price - price[:, :1]
     delta = diff.mean(-1)
-    se = diff.std(-1, ddof=1) / np.sqrt(128)
+    se = diff.std(-1, ddof=1) / np.sqrt(price.shape[-1])
     passed = (
         (delta[:, :, 0] >= 0.005)
         & (delta[:, :, 0] > 2 * se[:, :, 0])
@@ -62,7 +62,7 @@ def compare(price, rates):
         "delta": delta,
         "se": se,
         "relation": passed[:, REFERENCE].all(-1),
-        "unique": passed[:, INTERNAL].all(-1),
+        "unique": passed[:, internal].all(-1),
     }
 
 

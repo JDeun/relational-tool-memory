@@ -60,12 +60,16 @@ def predict(raw, ab):
 def neural(i, x):
     name = feed.MODELS[i]
     path = data.data.file(6041 + i, "trace-" + name)
-    m = json.loads(path.read_text())
     raw = io.load(path, PINS[6041 + i])
+    return readout(i, x, raw, path, feed, 6040, data.REG, 128)
+
+
+def readout(i, x, raw, path, source, start, reg, n):
+    m = json.loads(path.read_text())
     if not (
-        m["registration"] == data.REG
-        and m["source"] == PINS[6040]
-        and m["revision"] == json.loads(feed.DEST.read_text())["revisions"][i]
+        m["registration"] == reg
+        and m["source"] == PINS[start]
+        and m["revision"] == json.loads(source.DEST.read_text())["revisions"][i]
         and m["ordinary"] == [6, 0]
         and m["offGap"] < 1e-3
         and m["ratio"] <= 0.20001
@@ -79,13 +83,13 @@ def neural(i, x):
     for k in ("state", "replay"):
         np.testing.assert_array_equal(raw[k][0], raw[k][2])
     ab = np.stack([calibrate(z, x["devY"]) for z in raw["devX"]])
-    scores = predict(raw["query"], ab)[:, np.argsort(feed.order())].reshape(
-        5, 4, 128, 24
+    scores = predict(raw["query"], ab)[:, np.argsort(source.order())].reshape(
+        5, len(source.WORLDS), n, 24
     )
     gap = raw["replay"][..., 0] - raw["replay"][..., 1]
     alt = predict((gap[..., 0] - gap[..., 1]) / 2, ab[0])
     np.testing.assert_array_equal(alt[0], alt[2])
-    if not np.allclose(alt[0], scores[0, 0, :, 12], atol=1e-5, rtol=0):
+    if not np.allclose(alt[0], scores[0, 0, : alt.shape[1], 12], atol=1e-5, rtol=0):
         raise ValueError("Different replay at the original timestep")
     return scores, ab, alt
 
