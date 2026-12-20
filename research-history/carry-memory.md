@@ -3476,6 +3476,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실제 출력 640개](experience-trust-followup.md#r5770-과거가-90-유지되면-선택적-검사가-여섯-방법-중-가장-낮은-예측-비용을-냈다)에서 유지율에 따라 여섯 방식의 비용 순위가 달라졌다. 마지막 응답을 정정한 뒤 64쌍 모두에서 확률이 복원됐다.
 
+## 원인 구분과 예측에 필요한 검사의 차이
+
+[목표별 검사 선택](experience-trust-followup.md#r5771-예측에-필요한-만큼-확인하자-검사비는-줄었으나-과거를-과신하면-손실이-커졌다)에서 유지율을 정확히 가정하면 검사 비용을 줄였으나 과신하면 오히려 손실이 커졌다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4913,6 +4917,8 @@ python -m unittest discover -s tests -p 'test_rounding_interventions.py'
 python research/evaluations/rtm_rounding_predictions.py
 python research/evaluations/rtm_rounding_transfer.py
 python -m unittest discover -s tests -p 'test_rounding*.py'
+python research/evaluations/rtm_rounding_objective.py
+python -m unittest discover -s tests -p 'test_rounding_objective.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
