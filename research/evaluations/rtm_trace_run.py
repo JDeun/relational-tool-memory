@@ -104,19 +104,30 @@ def correction(net, tok, model, x, prompts):
     }, {"state": h.numpy(), "replay": y.numpy()}
 
 
-def run(name, model, path, out):
+def run(
+    name,
+    model,
+    path,
+    out,
+    *,
+    start=6041,
+    label="trace",
+    source=SOURCE,
+    registration=REG,
+    replay_prior=False,
+):
     torch.set_num_threads(4)
-    n = {"qwen": 6041, "gemma": 6042}[name]
+    n = {"qwen": start, "gemma": start + 1}[name]
     out.mkdir(exist_ok=True, parents=True)
-    dest = out / f"rtm-autoresearch-{n}-prefix-trace-{name}.json"
+    dest = out / f"rtm-autoresearch-{n}-prefix-{label}-{name}.json"
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    arrays = io.load(path, SOURCE)
+    arrays = io.load(path, source)
     m = json.loads(path.read_text())
     net, tok, rev, mapped = capture.read.reader(name, model, out)
     if (
-        m["registration"] != REG
-        or m["revisions"][n - 6041] != rev
+        m["registration"] != registration
+        or m["revisions"][n - start] != rev
         or net.training
         or any(t.requires_grad for t in net.parameters())
     ):
@@ -156,6 +167,15 @@ def run(name, model, path, out):
         times[field] = perf_counter() - tick
         if not np.isfinite(scores[field]).all():
             raise ValueError("Nonfinite readout")
+    if replay_prior:
+        previous = Writer(width, reader)
+        previous.load_state_dict({k: x[name + "_" + k] for k in previous.state_dict()})
+        tick = perf_counter()
+        with torch.no_grad():
+            scores["prior"] = (
+                torch.cat([previous(a) for a in x["query"].split(128)]).double().numpy()
+            )
+        times["prior"] = perf_counter() - tick
     status, changed = correction(net, tok, inside, x["revision"], arrays["prompts"])
     if (
         not torch.equal(before, capture.read.ordinary(net, tok))
@@ -171,8 +191,8 @@ def run(name, model, path, out):
             "name": name,
             "revision": rev,
             "mapped": mapped,
-            "registration": REG,
-            "source": SOURCE,
+            "registration": registration,
+            "source": source,
             "arms": ARMS,
             "ordinary": [6, 0],
             "steps": STEPS,
@@ -184,6 +204,7 @@ def run(name, model, path, out):
             "times": times,
             "question": meta["question"],
             "tailTrainRows": STEPS * BATCH * 2,
+            "priorRows": len(x["query"]) * 2 if replay_prior else 0,
             "tailScoreRows": (len(x["query"]) + len(x["devX"])) * 6,
             "layout": "Dev and query are arm x row of two-order raw margins. Replay is before/changed/rebuilt, stream, order, token.",
             **status,
