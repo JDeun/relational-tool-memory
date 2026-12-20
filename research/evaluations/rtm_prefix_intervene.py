@@ -78,14 +78,14 @@ def intervention(net, block, ids, keys, value, active, labels):
     return out, seen[0]
 
 
-def attend(net, tok, name, text, labels):
+def attend(net, tok, name, text, labels, *, block_index=None):
     links, prefixes = core.links(text)
     record_ids, idx = np.unique(links.ravel(), return_inverse=True)
     if len(record_ids) != 56:
         raise ValueError("Expected exactly two past errors per tool")
     idx = idx.reshape(links.shape)
     layers = net.model.language_model.layers
-    index = len(layers) // 2
+    index = len(layers) // 2 if block_index is None else block_index
     block = layers[index]
     value = (net.lm_head.weight[labels[0]] - net.lm_head.weight[labels[1]]).detach()
     clock = perf_counter()

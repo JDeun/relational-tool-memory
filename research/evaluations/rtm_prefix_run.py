@@ -14,9 +14,10 @@ REG = "18bcfbf2f83d521969a85e5de52b466700c734bf"
 
 
 @torch.no_grad()
-def run(name, model, data, out, kind="table", func=core.table):
+def run(name, model, data, out, kind="table", func=core.table, *, registered=None):
     torch.set_num_threads(4)
     n = {"table": 5869, "attention": 5871}[kind] + int(name == "gemma")
+    n, registration = (n, REG) if registered is None else registered
     x = io.load(data, SOURCE)
     dest = out / f"rtm-autoresearch-{n}-prefix-{kind}-{name}.json"
     out.mkdir(exist_ok=True, parents=True)
@@ -47,7 +48,7 @@ def run(name, model, data, out, kind="table", func=core.table):
         dest,
         {
             "run": n,
-            "registration": REG,
+            "registration": registration,
             "name": name,
             "revision": revision,
             "mapped": mapped,
