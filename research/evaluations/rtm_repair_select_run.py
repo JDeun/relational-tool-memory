@@ -39,7 +39,10 @@ def route(similarity, projection):
     ):
         raise ValueError("Two similarities and a bounded projection required")
     delta = similarity[..., 0] - similarity[..., 1]
-    allow = (similarity.max(-1) >= 0.8) & (abs(delta) >= 0.1)
+    # The difference of two rounded SequenceMatcher ratios can fall just
+    # below the inclusive cutoff (e.g. 1.0 minus 0.9). Only absorb roundoff.
+    threshold = 0.1 - 2 * np.finfo(np.float64).eps
+    allow = (similarity.max(-1) >= 0.8) & (abs(delta) >= threshold)
     joint = (delta * projection > 0) & (abs(projection) >= 0.1)
     return np.where(allow, 1 + joint.astype(np.int8), 0).astype(np.int8)
 

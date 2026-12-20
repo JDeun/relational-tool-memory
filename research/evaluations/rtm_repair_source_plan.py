@@ -37,16 +37,16 @@ def external(trained, signals, off):
     return np.stack(scores), scale.item()
 
 
-def forecasts(i, a, slopes):
+def forecasts(i, a, slopes, *, cohort=fresh, data_id=6096, tag="fresh"):
     name = fresh.MODELS[i]
     trained = io.load(fresh.file(6082 + i, "fit-" + name), PINS[6082 + i])
-    path = fresh.file(6097 + i, "fresh-" + name)
-    raw = io.load(path, PINS[6097 + i])
+    path = cohort.file(data_id + 1 + i, tag + "-" + name)
+    raw = io.load(path, PINS[data_id + 1 + i])
     info = json.loads(path.read_text())
     previous = json.loads(fresh.file(6082 + i, "fit-" + name).read_text())
     if not (
-        info["registration"] == fresh.REG
-        and info["source"] == PINS[6096]
+        info["registration"] == cohort.REG
+        and info["source"] == PINS[data_id]
         and info["name"] == name
         and info["revision"] == previous["revision"]
         and info["ordinary"] == [6, 0]
