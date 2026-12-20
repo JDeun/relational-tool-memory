@@ -3288,6 +3288,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5718 정답 채점](experience-trust-followup.md#r5718-과거를-반영하면-검사가-295-줄었지만-고정-대조보다-정답률이-조금-낮았다)에서 검사를 줄인 대가와 대조별 95% 구간을 함께 확인한다.
 
+## 같은 검사 수에서의 배정 효과
+
+[R5719 배정 재분석](experience-trust-followup.md#r5719-검사-횟수를-같게-맞추자-관계에-따라-검사할-곳을-고르는-효과가-나타났다)에서 같은 과거 기록을 사용하고도 검사 대상을 고르는 방법에 따라 결과가 달라지는지 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4663,6 +4667,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_bo
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_feedback.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_paired.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_scored.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_quota.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
