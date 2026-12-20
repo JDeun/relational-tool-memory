@@ -29582,3 +29582,22 @@ Qwen3.5-0.8B-Base의 마지막 블록을 사용했다. 실제 확인 답 C와 �
 
 - R5264의 패널별 원본 [R5562](../research/results/rtm-autoresearch-5562-confirmation-alternative-hidden.npz) · [R5563](../research/results/rtm-autoresearch-5563-confirmation-alternative-hidden.npz) · [R5564](../research/results/rtm-autoresearch-5564-confirmation-alternative-hidden.npz) · [R5565](../research/results/rtm-autoresearch-5565-confirmation-alternative-hidden.npz)
 - R5473의 패널별 원본 [R5566](../research/results/rtm-autoresearch-5566-confirmation-alternative-hidden.npz) · [R5567](../research/results/rtm-autoresearch-5567-confirmation-alternative-hidden.npz) · [R5568](../research/results/rtm-autoresearch-5568-confirmation-alternative-hidden.npz) · [R5569](../research/results/rtm-autoresearch-5569-confirmation-alternative-hidden.npz)
+### R5571 관계 기록과 연결된 원인 기록을 다시 찾은 결과
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/030f63593cc4aac93e91e262db9c716c0ac9c210) · [순서 판단](../research/runtime/rtm_cause_pair.py) · [학습과 채점](../research/evaluations/rtm_carry_online_budget_confirmation_record_match.py) · [순서·가중치·패널 분리 시험](../tests/test_confirmation_record_match.py) · [계수와 이력별 원본](../research/results/rtm-autoresearch-5571-confirmation-record-match.json)
+
+**원인 확률 세 칸만으로 77%를 맞혔다. Qwen 내부에서 개별 경험과 관계가 함께 있을 때 생기는 반응만 읽으면 약 52%였다.** 이 차이는 두 자료에서 비슷했다. 관계 행을 보지 않고도 맞힐 수 있으므로 이 과제의 정답률만으로 관계를 이해했다고 판단할 수 없다.
+
+|실제 답에 해당하는 기록을 고를 때 쓴 정보|R5264 정답률|Brier 오차|R5473 정답률|Brier 오차|
+|---|---:|---:|---:|---:|
+|Qwen 공동 반응|52.09%|0.24728|51.94%|0.24804|
+|MLP 직전|51.19%|0.24850|51.03%|0.24920|
+|주의 계수|51.50%|0.24856|51.15%|0.24916|
+|쓰기 직전|75.17%|0.21741|74.49%|0.21972|
+|원인 확률 세 칸|77.07%|0.21192|77.24%|0.21296|
+|원인 차이와 관계 행의 외적|59.97%|0.25074|61.86%|0.24951|
+|항상 반반|50.00%|0.25000|50.00%|0.25000|
+
+여기서 Brier 오차는 연결 여부에 대한 확률 오차 그대로이며 작을수록 좋다. 첫 확인 대비 후속 요청의 오차 감소량과 단위도 대상도 다르다. 주 후보는 두 자료 모두 반반보다 정답률이 높고 오차가 작았다. 외적 대조보다 정답률은 낮고 오차는 작았다. 주입 직전과 원인 세 칸 대조에는 두 지표 모두 뒤져 연결 복원 우위 기준에 미달했다.
+
+각 자료는 1,024개 이력이다. 중복을 제거한 행 수에 따라 가중치가 바뀌지 않도록 원래 이력으로 돌려서 평균했다. R5264에서 제외한 패널을 평가하고 R5473에는 네 계수의 평균을 적용했다. 순서를 바꿨을 때 두 선택 확률 합과 1의 최대 차이는 0이었다. 두 번 실행한 JSON의 SHA-256은 `7e6aa0dfaaa8b4d75af95f8d15b1ff03b19ceef4bfabf56fdf3f353a89a2e216`로 일치했다. 실제 답과 반대 답을 가정한 원인 기록에 분포 차이가 있을 수 있다. 연결이 맞아도 원인 가설이 참이라는 보장은 없으며 후속 예측의 손익은 R5572에서 따로 평가한다.
