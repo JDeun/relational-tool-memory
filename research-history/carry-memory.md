@@ -4668,6 +4668,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6066-기억-입력과-실제-검사-결과로-채택-판정을-재계산했다)에서 관측 시점과 판정을 확인한다.
 
+## R6067 같은 이력 뒤에 정반대 관계와 다른 속성을 배치했다
+
+[검증 기록](experience-trust-followup.md#r6067-같은-이력-뒤에-정반대-관계와-다른-속성을-배치했다)에서 관계 변경과 입력 자료를 확인한다.
+
+## R6068 동결한 Qwen에서 마지막 여덟 묶음만 다시 판독했다
+
+[검증 기록](experience-trust-followup.md#r6068-동결한-qwen에서-마지막-여덟-묶음만-다시-판독했다)에서 다시 학습하지 않은 Qwen의 출력을 확인한다.
+
+## R6069 동결한 Gemma에서 같은 과거를 입력했다
+
+[검증 기록](experience-trust-followup.md#r6069-동결한-gemma에서-같은-과거를-입력했다)에서 같은 기록을 입력한 Gemma의 출력을 확인한다.
+
+## R6070 같은 과거에 대한 아홉 방식의 첫 판단을 확인했다
+
+[검증 기록](experience-trust-followup.md#r6070-같은-과거에-대한-아홉-방식의-첫-판단을-확인했다)에서 첫 판단과 동결한 보정 계수를 확인한다.
+
+## R6071 원래 관계가 돌아오면 유리하고 새 관계가 생기면 불리했다
+
+[검증 기록](experience-trust-followup.md#r6071-원래-관계가-돌아오면-유리하고-새-관계가-생기면-불리했다)에서 옛 관계의 복귀와 새로운 관계 출현의 차이를 확인한다.
+
+## R6072 단말 상태부터 다시 계산해 복원의 이득과 손해를 확인했다
+
+[검증 기록](experience-trust-followup.md#r6072-단말-상태부터-다시-계산해-복원의-이득과-손해를-확인했다)에서 같은 이력과 독립 판정의 일치를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6491,6 +6515,12 @@ python research/evaluations/rtm_trace_suspend_plan.py
 python research/evaluations/rtm_trace_suspend_score.py
 python research/evaluations/rtm_trace_suspend_detail.py
 python research/evaluations/rtm_trace_suspend_verify.py
+python research/evaluations/rtm_trace_return_feed.py
+# python research/evaluations/rtm_trace_return_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6067-prefix-return-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_trace_return_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6067-prefix-return-feed.json "$NEW_OUTPUT"
+python research/evaluations/rtm_trace_return_plan.py
+python research/evaluations/rtm_trace_return_score.py
+python research/evaluations/rtm_trace_return_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
