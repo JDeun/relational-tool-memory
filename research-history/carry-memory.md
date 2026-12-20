@@ -2852,6 +2852,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [학습한 이동량의 확률 구간 투영](experience-trust-followup.md#r5557-회귀-출력과의-거리를-줄인-결과)에서 학습 목표와 실제 예측 사이의 차이를 측정한다.
 
+## 나중에 관측한 결과를 근거로 추가 답을 다시 쓰기
+
+[추가 확인의 보류와 재개](experience-trust-followup.md#r5558-추가-확인을-잠시-보류했다가-다시-사용한-결과)를 항상 반영하거나 영구 중지하는 대조와 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4075,6 +4079,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_reversal.py "$R
 python research/evaluations/rtm_carry_online_budget_confirmation_horizon.py "$RTM_PATHS" 5556
 python research/evaluations/rtm_carry_online_budget_confirmation_horizon.py "$RTM_PATHS" 5555
 python research/evaluations/rtm_carry_online_budget_confirmation_probability_projection.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_support.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
