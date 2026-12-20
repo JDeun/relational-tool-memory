@@ -3788,6 +3788,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [대조 계획](experience-trust-followup.md#r5846-새-설명의-마침표만-뺀-비교도-정답-확인-전에-고정했다)에서 원문과 같은 배율, 확인 시점과 비용 계산을 검토한다.
 
+## R5847 새 도구 설명의 의미 구분과 확인 비용
+
+[12개 도구의 전이 평가](experience-trust-followup.md#r5847-설명에-따라-기억의-신뢰를-바꿨지만-직접-읽은-점수보다-비용이-컸다)에서 설명에 따른 예측 이동과 두 모델의 직접 판독 대비 비용을 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5374,6 +5378,7 @@ python research/evaluations/rtm_context_plain.py qwen "$QWEN" research/results/r
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
 python research/evaluations/rtm_context_plain.py gemma "$GEMMA" research/results/rtm-autoresearch-5840-context-read-gemma.json "$OUT"
 python research/evaluations/rtm_context_plain_plan.py
+python research/evaluations/rtm_context_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
