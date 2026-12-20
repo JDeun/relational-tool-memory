@@ -138,15 +138,20 @@ def write_arrays(f, **data):
 
 
 @torch.no_grad()
-def run(name, model, p, out):
+def run(name, model, p, out, *, spec=None):
     import rtm_carry_online_adapter as adapter
 
     from research.runtime.rtm_wide_interaction import controls
 
     start = perf_counter()
     gemma = name == "gemma"
-    tag = basename(name)
-    x, w, weights, legacy, target = read_inputs(p)
+    run_id, registration, source = (
+        (RUN[name], REG, LOCK)
+        if spec is None
+        else (spec.run_id, spec.registration, spec.source)
+    )
+    tag = basename(name) if spec is None else spec.tag
+    x, w, weights, legacy, target = read_inputs(p) if spec is None else spec.inputs(p)
     flat = x.reshape(-1, 2, 8)
     probe = x[:, np.linspace(0, x.shape[1] - 1, 8, dtype=int)].reshape(-1, 2, 8)
     print("inputs", name, len(flat), flush=True)
@@ -157,7 +162,7 @@ def run(name, model, p, out):
     before = ordinary().clone()
     assert before.shape[0] == 6 and before.isfinite().all()
     mass = reader.mass if gemma else net.attention.mass
-    rms, scale = calibrate(net, gemma)
+    rms, scale = calibrate(net, gemma) if spec is None else spec.calibrate(net, gemma)
     assert np.isfinite(scale).all() and (scale > 0).all()
     init = perf_counter() - start
     print("ready", mapped, init, scale.tolist(), flush=True)
@@ -192,23 +197,25 @@ def run(name, model, p, out):
         f = out / f"{tag}-{k}.npz"
         digest = write_arrays(
             f,
-            run=RUN[name],
-            registration=REG,
-            source=LOCK,
+            run=run_id,
+            registration=registration,
+            source=source,
             revision=revision,
             seedIndex=k,
             weights=weights[k],
             reads=z,
             axes="view orientation record feature",
         )
+        if spec is not None:
+            err.update(spec.check(x, a, z, net, scale))
         digests.append(digest)
         print(f.name, digest, times[-1], flush=True)
     assert torch.equal(before, ordinary())
-    assert sha(p) == LOCK
+    assert sha(p) == source
     meta = {
-        "run": RUN[name],
-        "registration": REG,
-        "source": LOCK,
+        "run": run_id,
+        "registration": registration,
+        "source": source,
         "backbone": name,
         "weights": weights,
         "revision": revision,

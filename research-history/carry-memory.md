@@ -2916,6 +2916,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [Gemma 대응과 방향 정보](experience-trust-followup.md#r5579와-r5581-gemma에서-연결-판독의-개선과-전이-실패를-확인한-결과)에서 Qwen과 같은 보정 및 대조를 적용한 결과를 확인한다.
 
+## 한 이력에서 두 시점의 기억 교차하기
+
+[두 시점 검산](experience-trust-followup.md#r55835584-같은-이력의-두-시점에서-원인과-관계를-교차한-결과)에서 가린 좌표와 판독 원본을 확인한다.
+
+## 이후 요청에서 첫 확인으로 돌아갈 비율 학습하기
+
+[복귀 실험](experience-trust-followup.md#r5585-새-증거를-본-뒤-첫-확인으로-돌아갈-비율을-학습한-결과)에서 대상과 기준 예측의 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4159,6 +4167,9 @@ HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_c
 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_cross_reference.py gemma "$RTM_GEMMA" research/results/rtm-autoresearch-5575-confirmation-cross-input.npz research/results
 python research/evaluations/rtm_carry_online_budget_confirmation_cross_match.py gemma
 python research/evaluations/rtm_carry_online_budget_confirmation_cross_direction.py gemma
+python research/evaluations/rtm_carry_online_budget_confirmation_temporal_input.py
+python research/evaluations/rtm_carry_online_budget_confirmation_temporal_read.py "$RTM_QWEN"
+python research/evaluations/rtm_carry_online_budget_confirmation_temporal_trust.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
