@@ -3000,6 +3000,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [학습 목표와 전환 회복](experience-trust-followup.md#r56125613-출처의-신뢰도를-먼저-정하면-필요한-전환을-회복할-수-있다)에서 제공한 지식과 내부 반응의 기여를 확인한다.
 
+## 판독 횟수와 학습 표본 수 제한하기
+
+[한 판독과 유한 표본](experience-trust-followup.md#r56145615-판독을-한-번으로-줄인-영향보다-유한한-표본에서-학습한-영향이-컸다)에서 서로 다른 두 제한을 평가한 결과를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4271,6 +4275,8 @@ HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_c
 python research/evaluations/rtm_carry_online_budget_confirmation_reliability.py
 python research/evaluations/rtm_carry_online_budget_confirmation_reliability_symmetry.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_gate.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_single.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_sample.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
