@@ -4716,6 +4716,46 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6078-관측-전에-쓰인-비중과-채택-기준을-독립-검산했다)에서 사후 관측 차단과 비용 및 채택 판정을 확인한다.
 
+## R6079 두 필드 중 하나만 실패하는 실제 라이브러리 호출을 만들었다
+
+[검증 기록](experience-trust-followup.md#r6079-두-필드-중-하나만-실패하는-실제-라이브러리-호출을-만들었다)에서 실제 과거 수리와 보류된 시험 자료를 확인한다.
+
+## R6080 Qwen에서 오류 문장과 선택지 순서별로 내부 표현을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6080-qwen에서-오류-문장과-선택지-순서별로-내부-표현을-읽었다)에서 Qwen의 원래 입력과 점수를 확인한다.
+
+## R6081 Gemma에서 같은 문장의 기본 판독을 확보했다
+
+[검증 기록](experience-trust-followup.md#r6081-gemma에서-같은-문장의-기본-판독을-확보했다)에서 Gemma의 원래 입력과 점수를 확인한다.
+
+## R6082 개별 오류와 두 수리 기록의 관계를 Qwen에 따로 썼다
+
+[검증 기록](experience-trust-followup.md#r6082-개별-오류와-두-수리-기록의-관계를-qwen에-따로-썼다)에서 Qwen의 두 쓰기 방향과 실제 개입을 확인한다.
+
+## R6083 Gemma에서 같은 신호와 학습 일정으로 두 방향을 훈련했다
+
+[검증 기록](experience-trust-followup.md#r6083-gemma에서-같은-신호와-학습-일정으로-두-방향을-훈련했다)에서 Gemma의 훈련과 실제 개입을 확인한다.
+
+## R6084 여덟 방식의 예측과 검사 대상을 먼저 결정했다
+
+[검증 기록](experience-trust-followup.md#r6084-여덟-방식의-예측과-검사-대상을-먼저-결정했다)에서 보정과 검사 선택 및 일반 문항 간섭을 확인한다.
+
+## R6085 구매한 검사만 실행하고 실제 필드 교체 결과를 저장했다
+
+[검증 기록](experience-trust-followup.md#r6085-구매한-검사만-실행하고-실제-필드-교체-결과를-저장했다)에서 실제 검사 및 수리 응답을 확인한다.
+
+## R6086 기본 판독보다 첫 예측은 늘었지만 새 오류 비용과 외부 대조를 넘지 못했다
+
+[검증 기록](experience-trust-followup.md#r6086-기본-판독보다-첫-예측은-늘었지만-새-오류-비용과-외부-대조를-넘지-못했다)에서 여덟 방식의 오차와 새 오류 비용을 확인한다.
+
+## R6087 수리 대상과 상태 정정 및 검사 비용을 별도 계산으로 확인했다
+
+[검증 기록](experience-trust-followup.md#r6087-수리-대상과-상태-정정-및-검사-비용을-별도-계산으로-확인했다)에서 선택별 실제 결과와 독립 판정을 확인한다.
+
+## R6088 동일한 검사 위치와 이전에 없던 문장으로 결과를 나눴다
+
+[검증 기록](experience-trust-followup.md#r6088-동일한-검사-위치와-이전에-없던-문장으로-결과를-나눴다)에서 문장 중복과 과거 기억에 의한 오판을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6551,6 +6591,16 @@ python research/evaluations/rtm_trace_recheck_feed.py
 python research/evaluations/rtm_trace_recheck_plan.py
 python research/evaluations/rtm_trace_recheck_score.py
 python research/evaluations/rtm_trace_recheck_verify.py
+python research/evaluations/rtm_repair_data.py
+# python research/evaluations/rtm_repair_capture.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6079-prefix-repair-data.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_capture.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6079-prefix-repair-data.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_fit.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT" 7ed9d501044aeebce269678c05cdf74af88121b6f4aadb2a769ceda5d84630ff
+# python research/evaluations/rtm_repair_fit.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT" 14c82af495b3caee137d88231ea2a52d22f8d9188a12bb00a71e4945fd2b298d
+python research/evaluations/rtm_repair_plan.py
+python research/evaluations/rtm_repair_actions.py
+python research/evaluations/rtm_repair_score.py
+python research/evaluations/rtm_repair_verify.py
+python research/evaluations/rtm_repair_matched.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
