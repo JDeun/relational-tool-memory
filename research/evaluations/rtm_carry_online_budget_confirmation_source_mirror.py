@@ -20,14 +20,16 @@ ARMS = (*source.ARMS, "recent")
 GRID = np.indices(flips.SHAPE).reshape(3, -1).T
 
 
-def distributions(q):
-    signatures = np.array([[flips.signature(row) for row in paths] for paths in PATHS])
+def distributions(q, paths_by_env=PATHS):
+    signatures = np.array(
+        [[flips.signature(row) for row in paths] for paths in paths_by_env]
+    )
     np.testing.assert_array_equal(
         signatures[0] + signatures[1], np.tile(flips.LENGTHS, (3, 1))
     )
     if any(broad._prior()[tuple(sig)] != 0 for sig in signatures.reshape(-1, 3)):
         raise ValueError("In-support signature")
-    laws = np.stack([flips.law(GRID, paths, q) for paths in PATHS])
+    laws = np.stack([flips.law(GRID, paths, q) for paths in paths_by_env])
     np.testing.assert_allclose(laws[0], laws[1, :, :, ::-1], atol=1e-12, rtol=0)
     np.testing.assert_allclose(
         laws[0].sum((1, 2)), laws[1].sum((1, 2)), atol=1e-12, rtol=0
@@ -35,11 +37,11 @@ def distributions(q):
     return signatures, laws
 
 
-def generate(laws, q, fitted):
+def generate(laws, q, fitted, *, run=5658):
     pairs = np.empty((2, 2, 64, 128, 2), np.int64)
     hist = np.zeros((2, 2, 64, 257), np.int64)
     for e, n, r in np.ndindex(2, 2, 64):
-        x = flips.sample(laws[e], q, e, n, r)
+        x = flips.sample(laws[e], q, e, n, r, run=run)
         pairs[e, n, r] = x
         hist[e, n, r] = np.bincount(x[:, 1], minlength=257)
     np.testing.assert_array_equal(hist.sum(-1) * 256, 32768)

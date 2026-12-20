@@ -69,12 +69,13 @@ def law(grid, paths, q):
     return joint
 
 
-def sample(joint, q, env, noise, r):
+def sample(joint, q, env, noise, r, *, run=5658):
     """Draw 128 (row, check count) pairs. The latent class is never returned."""
     joint = np.asarray(joint, dtype=np.float64)
     q = _rates(q)
     if (
-        joint.shape != (ROWS, 3, 2)
+        run not in (5658, 5662)
+        or joint.shape != (ROWS, 3, 2)
         or not (joint >= 0).all()
         or not (abs(joint.sum((0, 1)) - 0.5) < 1e-12).all()
         or not all(_integer(x) for x in (env, noise, r))
@@ -85,7 +86,7 @@ def sample(joint, q, env, noise, r):
         raise ValueError(
             "Expected a balanced law and valid environment, noise and repeat"
         )
-    rng = np.random.default_rng(np.random.SeedSequence([5658, env, noise, r]))
+    rng = np.random.default_rng(np.random.SeedSequence([run, env, noise, r]))
     y = rng.integers(0, 2, HISTORIES)
     weights = joint.sum(1)
     rows = np.empty(HISTORIES, dtype=np.int64)
