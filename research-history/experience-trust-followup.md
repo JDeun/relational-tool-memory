@@ -36992,3 +36992,21 @@ R6003에서 부정문의 사건 오해가 컸다. 같은 48개 상황에서 사�
 [사전등록](https://github.com/JDeun/relational-tool-memory/commit/9563b41c1d2a70b85e1a5dcb14573a94e1d6ebc0)대로 주체의 이전 점수와 사건 방향을 분리했다. 문형 규칙으로 해석한 긍정·부정의 사건 방향은 모두 같았다. 과거와 가능한 검사 결과로 역할을 보정한 뒤, 학습된 두 쓰기 방향과 두 선택지 순서의 중립 질문을 묶었다. 문장 자체를 다시 읽는 방식이 주는 이득은 이 시험에 포함하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_patch_feed.py) · [실험 정보](../research/results/rtm-autoresearch-6005-prefix-patch-feed.json) · [원본 배열](../research/results/rtm-autoresearch-6005-prefix-patch-feed.npz)
+
+### R6006 Qwen에서 참조 결과를 반대로 썼다가 복구했다
+
+[입력과 쓰기 고정](https://github.com/JDeun/relational-tool-memory/commit/40385201295c3cef6ba892ff3337f5b0e2530c51) 후 로컬 CPU에서 실행했다. 가중치 적재와 일반 문항 전후 확인을 제외한 시간은 28.22초다. 두 부호와 결합·쓰기 제거·단일 축 두 가지를 세 단계로 확인하는 동안 마지막 층 9,216행을 재계산했다. 상대 수정 크기는 최대 14.23% 이하였다. 참조 결과를 바꾸면 양의 이력 방향에서 384개 표시의 결합 상태가 바뀌고, 원래 결과로 되돌리면 그 상태와 두 부호의 점수가 정확히 복구됐다. 각 참조 결과에서 전체 모델까지 확인한 8개 표시의 차이는 0.000025 미만이었다. 일반 질문 6개와 가중치 버전은 같았다.
+
+[계산 코드](../research/evaluations/rtm_patch_run.py) · [실험 정보](../research/results/rtm-autoresearch-6006-prefix-patch-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6006-prefix-patch-qwen.npz)
+
+### R6007 Gemma에서 참조 결과를 반대로 썼다가 복구했다
+
+[입력과 쓰기 고정](https://github.com/JDeun/relational-tool-memory/commit/40385201295c3cef6ba892ff3337f5b0e2530c51) 후 GB10 CPU에서 실행했다. 가중치 적재와 일반 문항 전후 확인을 제외한 시간은 24.03초다. 두 부호와 결합·쓰기 제거·단일 축 두 가지를 세 단계로 확인하는 동안 마지막 층 9,216행을 재계산했다. 상대 수정 크기는 최대 14.76% 이하였다. 참조 결과를 바꾸면 양의 이력 방향에서 384개 표시의 결합 상태가 바뀌고, 원래 결과로 되돌리면 그 상태와 두 부호의 점수가 정확히 복구됐다. 각 참조 결과에서 전체 모델까지 확인한 8개 표시의 차이는 0.000012 미만이었다. 일반 질문 6개와 가중치 버전은 같았다.
+
+[계산 코드](../research/evaluations/rtm_patch_run.py) · [실험 정보](../research/results/rtm-autoresearch-6007-prefix-patch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6007-prefix-patch-gemma.npz)
+
+### R6008 같은 정보로 두 검사 결과에 대한 수리 선택을 고정했다
+
+두 모델의 아홉 방식에 대해 110,592개 행동표를 저장했다. 결합 판독과 상호작용은 이전에 맞춘 배수를 사용했다. 검사 전 추정과 공지 무시는 한 건의 두 단말을 확인할 수 있어 다른 일곱 건에서는 참조 정보를 보지 않는다. 복원 시 원래 선택을 재현했고 최소 추정 비용과의 최대 오차는 2.23×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_patch_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6008-prefix-patch-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6008-prefix-patch-plan.npz)

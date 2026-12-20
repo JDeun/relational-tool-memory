@@ -4424,6 +4424,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [역할 검사](experience-trust-followup.md#r6005-실제-단말을-확인하기-전-두-관측-결과에-대한-역할-기억을-준비했다)에서 입력과 기대 신뢰도를 확인한다.
 
+## R6006 Qwen에서 참조 결과를 반대로 썼다가 복구했다
+
+[쓰기 재실행](experience-trust-followup.md#r6006-qwen에서-참조-결과를-반대로-썼다가-복구했다)에서 내부 상태의 복구와 실제 모델에서의 점검 범위를 확인한다.
+
+## R6007 Gemma에서 참조 결과를 반대로 썼다가 복구했다
+
+[쓰기 재실행](experience-trust-followup.md#r6007-gemma에서-참조-결과를-반대로-썼다가-복구했다)에서 내부 상태의 복구와 실제 모델에서의 점검 범위를 확인한다.
+
+## R6008 같은 정보로 두 검사 결과에 대한 수리 선택을 고정했다
+
+[예측](experience-trust-followup.md#r6008-같은-정보로-두-검사-결과에-대한-수리-선택을-고정했다)에서 직접 계산과 내부 읽기의 관측 예산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6183,6 +6195,9 @@ python research/evaluations/rtm_polar_plan.py
 python research/evaluations/rtm_polar_score.py
 python research/evaluations/rtm_polar_verify.py
 python research/evaluations/rtm_patch_feed.py
+# python research/evaluations/rtm_patch_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6005-prefix-patch-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_patch_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6005-prefix-patch-feed.json "$NEW_OUTPUT"
+python research/evaluations/rtm_patch_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
