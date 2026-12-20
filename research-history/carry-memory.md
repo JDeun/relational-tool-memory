@@ -3432,6 +3432,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5759 Qwen 예측](experience-trust-followup.md#r5759-qwen에서-새-관계-쓰기와-대조군의-예측을-고정했다)에서 새 쓰기와 분류 점수를 별도 구현으로 검산했다.
 
+## GB10에서 Gemma 범주별 관계 판독
+
+[R5760 Gemma 예측](experience-trust-followup.md#r5760-gb10에서-gemma의-범주별-기억과-대조-예측을-고정했다)에서 동일한 입력과 학습 조건의 판독을 확보했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4853,6 +4857,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_covarian
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_pack.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_live.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5758-confirmation-source-ci_class_inputs.npz "$QWEN_OUT"
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_verify.py qwen research/results/rtm-autoresearch-5759-confirmation-source-ci_class-qwen.json
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5758-confirmation-source-ci_class_inputs.npz "$GEMMA_OUT"
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_verify.py gemma research/results/rtm-autoresearch-5760-confirmation-source-ci_class-gemma.json
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
