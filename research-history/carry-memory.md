@@ -3208,6 +3208,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답을 요청하기 전에 고정한 예측](experience-trust-followup.md#r5694-로컬-도구에서-정답을-요청하기-전에-13600개-질의의-예측과-확인-이력을-고정했다)에서 640개 통제 환경의 13,600개 질의에 대해 방법별로 사용한 관측을 남겼다.
 
+## 추가 확인 결정을 실제 도구에서 채점하면 직접 계산과 차이가 있는가
+
+[R5695의 로컬 도구 채점](experience-trust-followup.md#r5695-관계를-쓰면-개별-기록-대조보다-손실이-약-55-줄었고-직접-계산과의-차이는-불확실했다)에서 관계 사용과 과거 활용을 분리했다. 관계를 쓰면 개별 기록 대조보다 손실이 약 55% 줄었으나 직접 투표와의 차이는 확정할 수 없었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4563,6 +4567,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_liv
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_live.py gemma "$GEMMA_MODEL" research/results
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_forecast.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_outcome.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
