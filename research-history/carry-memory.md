@@ -5116,6 +5116,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6178-연결-가중치와-실제-검사-기록을-독립적으로-재현했다)에서 판독 및 수리 기록 재현을 확인한다.
 
+## R6179 현재 보고의 의미만 반전된 상황에서 검사 결정을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6179-현재-보고의-의미만-반전된-상황에서-검사-결정을-고정했다)에서 유료 확인의 결정표를 확인한다.
+
+## R6180 확인한 첫 필드의 실제 교체 결과만 판독기로 돌려줬다
+
+[검증 기록](experience-trust-followup.md#r6180-확인한-첫-필드의-실제-교체-결과만-판독기로-돌려줬다)에서 관측 접근과 최종 교체를 확인한다.
+
+## R6181 초반 검사 비용을 포함해도 항상 확인할 때보다 성적이 올랐다
+
+[검증 기록](experience-trust-followup.md#r6181-초반-검사-비용을-포함해도-항상-확인할-때보다-성적이-올랐다)에서 묶음 전체의 비용과 방향 오류를 확인한다.
+
+## R6182 유료 개입의 이득은 확인했지만 내부 고유 우위는 없었다
+
+[검증 기록](experience-trust-followup.md#r6182-유료-개입의-이득은-확인했지만-내부-고유-우위는-없었다)에서 비용 및 외부 대조 우위를 확인한다.
+
+## R6183 검사를 사기 전에는 두 방향을 알아낼 수 없다
+
+[검증 기록](experience-trust-followup.md#r6183-검사를-사기-전에는-두-방향을-알아낼-수-없다)에서 관측 동등성과 독립 점화식을 확인한다.
+
+## R6184 검사 경로와 방향을 바꾼 반사실을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6184-검사-경로와-방향을-바꾼-반사실을-검산했다)에서 응답과 사전 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7051,6 +7075,12 @@ python research/evaluations/rtm_repair_triplet_score.py
 python research/evaluations/rtm_repair_triplet_rewire.py
 python research/evaluations/rtm_repair_triplet_detail.py
 python research/evaluations/rtm_repair_triplet_verify.py
+python research/evaluations/rtm_repair_invert_policy.py
+python research/evaluations/rtm_repair_invert_actions.py
+python research/evaluations/rtm_repair_invert_score.py
+python research/evaluations/rtm_repair_invert_detail.py
+python research/evaluations/rtm_repair_invert_limits.py
+python research/evaluations/rtm_repair_invert_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
