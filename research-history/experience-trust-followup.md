@@ -39315,3 +39315,65 @@ R6245의 선택표와 R6246의 전이를 그대로 사용했다. 새 학습이�
 실제 과거 호출 864회를 수집하고 보류 공지의 대상 번호를 제외했다. 각 공지는 보기를 바꿔 두 번 읽는다. 두 보기의 마지막 MLP 입력 평균을 이용해 현재 공지의 위치를 각 기억의 과거 두 공지 연결선에 투영하고 양 끝이 ±1이 되도록 맞춘 뒤 tanh를 적용한다. 변경된 출력으로부터 방향을 정한다. 모델 내부는 각 점수에 학습한 단위 방향 벡터를 곱하고 보기 순서에 따라 부호를 바꿔 입력 크기의 0.1배씩 더한다. 학습용 공지가 가리키는 동작과 과거 연결에 따른 고위험 동작 분포를 목표로 한다. 배치 16, Adam 0.03, 60단계, 두 시드 모두 고정하고 최종 가중치를 평가한다.
 
 외부 학습기는 동일한 두 점수, 원 모델의 두 순서 대조 점수와 각 과거 연결을 곱한 두 점수, 원 모델 대조 점수까지 다섯 값을 입력한다. 선형과 파라미터 수가 내부 쓰기 이하인 tanh 한 층을 같은 학습 순서로 비교한다. 외부 직접 계산에는 두 기억 점수의 65 대 35 조합, 같은 비율로 과거 연결을 반영한 원 모델 대조 점수, 공지 어휘 겹침을 포함한다. 동률은 첫 동작을 선택한다. 주 성능은 초기 상태와 변경 확률을 정확히 적분한 두 결과 동시 성공률이다. 동일 질의와 검사 횟수를 통제하고 실제 실행 시간과 계산량이 같다는 주장은 유보한다.
+
+### R6254 두 동작의 변경 여부를 출력값으로 확인했다
+
+[계획과 문구](https://github.com/JDeun/relational-tool-memory/commit/1ecbdf6840f09f8535d5f483520b8d19b046c341)를 먼저 고정했다. [여섯 도구](../research/evaluations/rtm_repair_notice_tools.py)의 동작마다 [영어 공지](../research/evaluations/rtm_repair_notice_text.py)를 여섯 개씩 작성했다. 설정이 다른 두 동작을 각각 실행해 864개 과거 입출력을 만들었다. 여섯 도구가 제공한 과거 문구는 24개다. 나머지 48개 중 앞선 세 도구의 24개만 학습에 쓰고 나머지 24개 공지의 대상 번호는 입력 파일에서 뺐다. 보류 도구의 이전 사례와 동작 설명은 허용했다. [학습 입력과 규칙](https://github.com/JDeun/relational-tool-memory/commit/82b4287ab1925359c3c220a9c791630a8f8a7433)을 두 실행 전에 공개했다.
+
+[계산 코드](../research/evaluations/rtm_repair_notice_data.py) · [실험 정보](../research/results/rtm-autoresearch-6254-prefix-repair-notice-data.json) · [원본 배열](../research/results/rtm-autoresearch-6254-prefix-repair-notice-data.npz)
+
+### R6255 맥의 Qwen3.5 0.8B에서 검사할 대상을 선택했다
+
+맥의 Qwen3.5 0.8B의 동결 가중치와 마지막 MLP 입력을 사용했다. 두 시드 각각 60단계를 학습했다. 새 도구의 질문에 직접 기억을 쓴 48개 실행과 저장한 중간 상태에서 다시 계산한 보기 점수의 최대 오차는 0.000029 미만이었다. 최근 사례를 반대 사례로 교환했다가 원상 복구했을 때 모든 내부 상태 검사가 통과했다. 한영 일반 문항 24개는 쓰기를 끄면 선택이 그대로였다. 관련 없는 쓰기를 강제하면 두 시드에서 각각 5개와 9개의 선택이 바뀌고 원래 두 순서 모두 맞힌 문항을 하나씩 잃었다. 무관한 입력에서 쓰기를 자동으로 차단하는 기능은 이 비교에서 시험하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_notice_run.py) · [실험 정보](../research/results/rtm-autoresearch-6255-prefix-repair-notice-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6255-prefix-repair-notice-qwen.npz)
+
+### R6256 GB10의 Gemma 4 E2B에서 검사할 대상을 선택했다
+
+GB10의 Gemma 4 E2B의 동결 가중치와 마지막 MLP 입력을 사용했다. 두 시드 각각 60단계를 학습했다. 새 도구의 질문에 직접 기억을 쓴 48개 실행과 저장한 중간 상태에서 다시 계산한 보기 점수의 최대 오차는 0.000013 미만이었다. 최근 사례를 반대 사례로 교환했다가 원상 복구했을 때 모든 내부 상태 검사가 통과했다. 한영 일반 문항 24개는 쓰기를 끄면 선택이 그대로였다. 관련 없는 쓰기를 강제하면 두 시드에서 각각 4개와 3개의 선택이 바뀌고 원래 두 순서 모두 맞힌 문항을 하나씩 잃었다. 무관한 입력에서 쓰기를 자동으로 차단하는 기능은 이 비교에서 시험하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_notice_run.py) · [실험 정보](../research/results/rtm-autoresearch-6256-prefix-repair-notice-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6256-prefix-repair-notice-gemma.npz)
+
+### R6257 같은 변경 공지로 아홉 가지 검사 선택을 고정했다
+
+[독립적인 기억 계산](../research/evaluations/rtm_repair_notice_reference.py)과 대조한 뒤 [모든 검사 선택](https://github.com/JDeun/relational-tool-memory/commit/54ddd36410531768cee81cb9b70cf4d7f52d1de9)을 실제 검사 전에 공개했다. 내부 쓰기 두 종류를 함께 사용하거나 하나씩 쓰거나 끈 네 방법을 비교했다. 외부 방법은 어휘, 과거 문구와의 투영, 동결 모델의 공지 판독에 과거 연결을 곱한 직접 계산, 선형과 비선형 학습기다. 직접 계산도 언어모델을 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_notice_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6257-prefix-repair-notice-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6257-prefix-repair-notice-policy.npz)
+
+### R6258 선택한 검사 응답 한 개로 두 설정을 예측했다
+
+진단 입력과 작동 방식의 대응은 알려진 설정에서 24번 실행해 확인했다. 여섯 도구에서 두 검사와 네 현재 상태의 조합 48개를 실행해 같은 경우에 재사용했다. 한 방법이 한 요청에서 보는 것은 선택한 한 동작의 응답뿐이다. 그 동작은 관측값으로 고치고 나머지는 직전 설정을 유지했다. 두 동작을 함께 맞힐 확률을 계산하기 전 [최종 설정 예측](https://github.com/JDeun/relational-tool-memory/commit/49bc6fd7dcb5f4ae0efe952d9d402a6e89b69628)을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_notice_probe.py) · [실험 정보](../research/results/rtm-autoresearch-6258-prefix-repair-notice-probe.json) · [원본 배열](../research/results/rtm-autoresearch-6258-prefix-repair-notice-probe.npz)
+
+### R6259 새 입력에서 두 실제 출력이 모두 맞는지 평가했다
+
+과거와 진단 단계 양쪽에 쓰지 않은 입력으로 실제 24개 반환값을 얻었다. 예측한 두 설정의 반환값이 정답 설정의 반환값과 모두 같아야 성공이다. 초기 설정 네 가지와 변경 네 가지에 각각 조건부 확률을 적용했다. 공지에 따라 위험이 높은 동작을 완벽히 구별해도 확인하지 않은 동작은 바뀔 수 있다. 의미와 과거 두 연결은 알되 새 고위험 출처는 가려진 조건에서 최적 평균은 80.9375%다.
+
+[계산 코드](../research/evaluations/rtm_repair_notice_target.py) · [실험 정보](../research/results/rtm-autoresearch-6259-prefix-repair-notice-target.json) · [원본 배열](../research/results/rtm-autoresearch-6259-prefix-repair-notice-target.npz)
+
+### R6260 새 도구의 공지를 읽고 확인할 대상을 고르는 데 직접 결합이 앞섰다
+
+보류 도구 세 개의 24개 공지에서 네 가지 과거 연결을 균등하게 반영했다. 각 수치는 두 시드의 평균이고 설정 두 개를 동시에 맞힐 확률이다.
+
+| 검사 선택 방식 | Qwen | Gemma |
+|---|---:|---:|
+| 내부 쓰기 제거 | 68.75% | 68.75% |
+| 내부 경험과 관계 | 70.35% | 71.66% |
+| 내부 경험만 | 70.27% | 71.54% |
+| 내부 관계만 | 68.48% | 68.34% |
+| 어휘 겹침 | 69.45% | 69.45% |
+| 과거 문구와의 투영 직접 결합 | 71.80% | 74.06% |
+| 동결 모델의 공지 판독 직접 결합 | **77.89%** | **75.86%** |
+| 외부 선형 | 75.53% | 75.39% |
+| 외부 비선형 | 75.53% | 74.51% |
+
+내부 쓰기의 두 시드 평균은 쓰기 제거보다 각각 1.60%p와 2.91%p 높았다. 모델과 시드 네 조합 가운데 쓰기 제거 대비 기준은 한 조합만 통과했고, 외부 대비 기준을 함께 통과한 조합은 없었다. 직접 결합은 원 모델의 공지 해석이 24개 중 Qwen 21개, Gemma 19개 맞는다는 점을 활용했다. 내부 쓰기에 사용한 과거 문구 투영은 최근 문구 기준 두 모델 모두 15개만 맞았다. 내부 모델은 원래 표현을 읽을 수 있지만 직접 결합의 최종 답변 점수는 명시적으로 입력받지 않았다.
+
+두 기억의 연결이 일치하면 내부 점수로 선택한 동작의 성공률은 Qwen 71.48%, Gemma 73.05%였다. 충돌하면 각각 69.22%, 70.27%였다. 전체 성공률의 차이에는 무엇을 검사했는지의 차이가 포함된다. **현재 내부 쓰기 후보는 폐기한다.**
+
+[계산 코드](../research/evaluations/rtm_repair_notice_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6260-prefix-repair-notice-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6260-prefix-repair-notice-detail.npz)
+
+### R6261 확률식과 도구 반환값을 별도로 검산했다
+
+[해석적 성공률](../research/evaluations/rtm_repair_notice_check.py)은 0.5에 최근 연결을 맞혔을 때 0.24375, 관계 연결을 맞혔을 때 0.13125를 더하면 된다. 실제 출력을 사용한 초기·현재 설정 전수 계산과 학습 조건을 포함한 6,912개 결정에서 일치했다. 이 수는 48개의 서로 다른 공지를 반복해서 계산한 것이다. 최근 연결의 가중치가 더 크므로 문구의 의미를 안다면 관계 연결이 답을 바꿀 수 없다. 이 구조적 한계 때문에 관계의 추가 가치가 낮은 결과를 모든 과제로 확대할 수 없다. [검산기](../research/evaluations/rtm_repair_notice_verify.py)는 개별·관계 연결의 독립 교환과 복원, 외부 가중치와 점수, 구간별 채택 기준도 비교했다.

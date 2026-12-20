@@ -5416,6 +5416,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6253-검사-횟수와-실패율을-분리해-다시-채점했다)에서 독립적인 구간 검산을 확인한다.
 
+## R6254 두 동작의 변경 여부를 출력값으로 확인했다
+
+[검증 기록](experience-trust-followup.md#r6254-두-동작의-변경-여부를-출력값으로-확인했다)에서 과거 호출과 가려진 입력을 확인한다.
+
+## R6255 맥의 Qwen3.5 0.8B에서 검사할 대상을 선택했다
+
+[검증 기록](experience-trust-followup.md#r6255-맥의-qwen35-08b에서-검사할-대상을-선택했다)에서 동결 모델의 위치 선택을 확인한다.
+
+## R6256 GB10의 Gemma 4 E2B에서 검사할 대상을 선택했다
+
+[검증 기록](experience-trust-followup.md#r6256-gb10의-gemma-4-e2b에서-검사할-대상을-선택했다)에서 동결 모델의 위치 선택을 확인한다.
+
+## R6257 같은 변경 공지로 아홉 가지 검사 선택을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6257-같은-변경-공지로-아홉-가지-검사-선택을-고정했다)에서 선택을 확정한 시점을 확인한다.
+
+## R6258 선택한 검사 응답 한 개로 두 설정을 예측했다
+
+[검증 기록](experience-trust-followup.md#r6258-선택한-검사-응답-한-개로-두-설정을-예측했다)에서 선택한 응답에 한정한 예측을 확인한다.
+
+## R6259 새 입력에서 두 실제 출력이 모두 맞는지 평가했다
+
+[검증 기록](experience-trust-followup.md#r6259-새-입력에서-두-실제-출력이-모두-맞는지-평가했다)에서 실제 반환값의 일치를 확인한다.
+
+## R6260 새 도구의 공지를 읽고 확인할 대상을 고르는 데 직접 결합이 앞섰다
+
+[검증 기록](experience-trust-followup.md#r6260-새-도구의-공지를-읽고-확인할-대상을-고르는-데-직접-결합이-앞섰다)에서 성공률과 세 가지 채택 기준을 확인한다.
+
+## R6261 확률식과 도구 반환값을 별도로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6261-확률식과-도구-반환값을-별도로-검산했다)에서 독립 검산과 구조적인 한계를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7426,6 +7458,14 @@ python research/evaluations/rtm_repair_phase_design.py
 python research/evaluations/rtm_repair_phase_path.py
 python research/evaluations/rtm_repair_phase_detail.py
 python research/evaluations/rtm_repair_phase_verify.py
+python research/evaluations/rtm_repair_notice_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_notice_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6254-prefix-repair-notice-data.json "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_notice_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6254-prefix-repair-notice-data.json "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_notice_policy.py
+python research/evaluations/rtm_repair_notice_probe.py
+python research/evaluations/rtm_repair_notice_target.py
+python research/evaluations/rtm_repair_notice_detail.py
+python research/evaluations/rtm_repair_notice_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
