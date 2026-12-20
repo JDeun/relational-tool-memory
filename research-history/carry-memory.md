@@ -4928,6 +4928,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6131-집단-투영과-열다섯-판독에서의-검사-및-판정을-검산했다)에서 투영과 예측 복원 및 독립 판정을 확인한다.
 
+## R6132 문자 유사도 차이가 작은 경우와 과거 문장이 같은 경우를 분리했다
+
+[검증 기록](experience-trust-followup.md#r6132-문자-유사도-차이가-작은-경우와-과거-문장이-같은-경우를-분리했다)에서 정답을 제외한 집단 분류를 확인한다.
+
+## R6133 관계 쓰기만 제거하고 첫 선택이 바뀐 방향을 집계했다
+
+[검증 기록](experience-trust-followup.md#r6133-관계-쓰기만-제거하고-첫-선택이-바뀐-방향을-집계했다)에서 첫 판단을 바로잡거나 놓친 수를 확인한다.
+
+## R6134 모호할 때 관계를 더 신뢰하자는 가설은 지지되지 않았다
+
+[검증 기록](experience-trust-followup.md#r6134-모호할-때-관계를-더-신뢰하자는-가설은-지지되지-않았다)에서 쌍별 첫 정확도 및 같은 위치 검사의 차이를 확인한다.
+
+## R6135 첫 선택과 실제 검사 영수증으로 관계 효과를 재계산했다
+
+[검증 기록](experience-trust-followup.md#r6135-첫-선택과-실제-검사-영수증으로-관계-효과를-재계산했다)에서 영수증 기반 집계와 임계값을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6816,6 +6832,10 @@ python research/evaluations/rtm_repair_group_actions.py
 python research/evaluations/rtm_repair_group_score.py
 python research/evaluations/rtm_repair_group_detail.py
 python research/evaluations/rtm_repair_group_verify.py
+python research/evaluations/rtm_repair_cue_data.py
+python research/evaluations/rtm_repair_cue_effects.py
+python research/evaluations/rtm_repair_cue_score.py
+python research/evaluations/rtm_repair_cue_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
