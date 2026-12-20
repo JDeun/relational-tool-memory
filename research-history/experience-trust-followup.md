@@ -35381,3 +35381,15 @@ Gemma의 20개 공유 어텐션 층과 35개 층별 입력을 확인했다. 각 
 [사전 기준](https://github.com/JDeun/relational-tool-memory/commit/18bcfbf2f83d521969a85e5de52b466700c734bf)에 따라 같은 개발용 16개와 처음 평가하는 12개를 묶었다. 이전 세 묶음을 포함한 64개 모듈에서 실제 예외 문구 128개와 설명 256개가 각각 서로 다르다. 새 모듈 중 수학과 압축 등의 분야는 이전과 겹친다. 검사와 목표의 기본 연산은 문자열 안정성 시험에서도 실행했다. 별도 코드 발급과 대응 정정은 정해 둔 조건에서 일어난다.
 
 [모듈](../research/evaluations/rtm_prefix_native.py) · [입력 구성](../research/evaluations/rtm_prefix_transfer_data.py) · [이전 기록](../research/results/rtm-autoresearch-5868-prefix-observations.npz) · [모델용 문자열과 주소](../research/results/rtm-autoresearch-5868-prefix-text.npz) · [표 캐시](../research/evaluations/rtm_prefix_table.py) · [두 슬롯 어텐션](../research/evaluations/rtm_prefix_attention.py)
+
+### R5873 공통 검사 추출 규칙과 R5875 신호 경로 진단 사전등록
+
+R5868의 공통 무작위 12건은 R5863에서 처음 생성한 배정표와 같다. 시드 586303에서 각 위치에 준 무작위 순위가 0부터 11인 곳을 사용한다(`rng.permutation(48) < 12`). 같은 표를 모든 방법과 두 모델에 적용한다. 주 판정은 각자 고른 검사 후의 비용으로 유지한다. 아직 새 표와 두 슬롯의 예측·채점 파일을 열지 않았다.
+
+R5875는 R5874의 채택 판정을 바꾸지 않는 경로 진단이다. 설명과 과거 오류를 따로 읽고 얻은 중간층 유사도가 의미를 충분히 구분하지 못하며, 출력층의 A와 B 차이 벡터를 중간층에서 더해도 방향이 그대로 전달되지 않을 수 있다고 예상한다. 새 48건에서 아래 값을 모두 기록하고 12개 모듈을 단위로 평균과 표준오차를 계산한다.
+
+- 각 설명의 활성 토큰 전체에서 두 기억 가중치의 차이를 평균한다. 원래 표시에서 반대 표시를 뺀 뒤 2로 나눈다. 로짓 차이에도 같은 처리를 한다.
+- 기억 가중치 차이의 부호, 추가 층을 켠 판독, 끈 판독과 뒤집은 판독의 부호가 정답 방향을 맞힌 비율을 각각 측정한다. 0은 절반으로 센다.
+- 켠 로짓에서 뒤집은 로짓을 뺀 값의 절반이 가중치 차이와 같은 부호인지, 실제 오류의 방향과 같은 부호인지 확인한다. 직접 판독에서 정답으로 전환한 수와 반대 수, 바뀐 로짓의 평균 절댓값도 남긴다. 보정과 검사 이전의 진단이다. 설명을 처리하는 중간 단계에서 생긴 변화의 크기와 최종 예측 개선을 분리한다.
+
+[개입 구현](../research/evaluations/rtm_prefix_intervene.py) · [합성 검산](../tests/test_prefix_intervene.py) · [직전 단일 표시 규약](../research/evaluations/rtm_identifier_once.py)
