@@ -35114,3 +35114,23 @@ R5847에서 기본 로짓이 강했고 검사 대상으로도 불확실한 문�
 개발 16개와 방금 평가한 12개 외에 [새로운 표준 라이브러리 12개](../research/evaluations/rtm_context_novel.py)를 사용한다. 합계 40개 구현에서 오류 문구 80개와 영어 설명 160개가 각각 겹치지 않는다. 설명에 사용한 단어와 주제는 겹칠 수 있다. 모델 실행 전 문안 검수에서 빈 문자열을 인자로 펼치는 operator 문구의 list를 sequence로 바로잡았다. 같은 개발 표현을 재사용하고 새 도구의 독립 기록 72개와 질문 96개만 새로 인코딩한다. 기본 모델은 도구의 영어 설명과 두 오류 문구 모두를 본다. 결과의 다른 조건에 맞춰 비율을 다시 고르지 않는다.
 
 [15개 조합별 비용 및 선택값](../research/results/rtm-autoresearch-5848-context-gate.npz) · [선택 해시](../research/results/rtm-autoresearch-5848-context-gate.json) · [선택 코드](../research/evaluations/rtm_context_gate.py) · [도구 실행 기록](../research/results/rtm-autoresearch-5848-context-observations.npz) · [입력 생성](../research/evaluations/rtm_context_novel_data.py) · [모델 입력](../research/results/rtm-autoresearch-5848-context-text.npz) · [실행 코드](../research/evaluations/rtm_context_novel_read.py)
+
+### R5849 Qwen3.5 0.8B에서 새 표준 라이브러리 12개를 읽고 기억을 복원했다
+
+[사전 고정한 입력](https://github.com/JDeun/relational-tool-memory/commit/c0cbbf9198cbadb500d95f0075fb1b34a0d89c78)에서 질문 96개와 독립 기록 72개를 읽었다. 과거 개발용 질문 128개와 기록 96개는 원본을 유지했다. 6개 질문에서 모델 전체에 직접 개입해 계산한 답변 점수와 마지막 층을 재실행한 점수의 차이는 최대 0.00001635 이내였다. 잘못된 연결에서 두 기억을 함께 쓴 로짓의 최대 변화가 0.75844였고, 연결을 복구하자 내부 표현과 로짓이 다시 일치했다. 일반 질문 6개도 실행 전후 점수가 같았다.
+
+[실행 정보](../research/results/rtm-autoresearch-5849-context-novel-qwen.json) · [표현과 로짓](../research/results/rtm-autoresearch-5849-context-novel-qwen.npz) · [입력 교체 및 복원 코드](../research/evaluations/rtm_context_novel_read.py)
+
+### R5850 Gemma 4 E2B에서 새 표준 라이브러리 12개를 읽고 기억을 복원했다
+
+[사전 고정한 입력](https://github.com/JDeun/relational-tool-memory/commit/c0cbbf9198cbadb500d95f0075fb1b34a0d89c78)에서 질문 96개와 독립 기록 72개를 읽었다. 과거 개발용 질문 128개와 기록 96개는 원본을 유지했다. 6개 질문에서 모델 전체에 직접 개입해 계산한 답변 점수와 마지막 층을 재실행한 점수의 차이는 최대 0.00001117 이내였다. 잘못된 연결에서 두 기억을 함께 쓴 로짓의 최대 변화가 1.13770였고, 연결을 복구하자 내부 표현과 로짓이 다시 일치했다. 일반 질문 6개도 실행 전후 점수가 같았다.
+
+[실행 정보](../research/results/rtm-autoresearch-5850-context-novel-gemma.json) · [표현과 로짓](../research/results/rtm-autoresearch-5850-context-novel-gemma.npz) · [입력 교체 및 복원 코드](../research/evaluations/rtm_context_novel_read.py)
+
+### R5851 새로운 도구의 검사 위치와 예측을 고정했다
+
+[고정한 비율](../research/results/rtm-autoresearch-5848-context-gate.json)을 써서 확률 보정과 충돌 우선순위를 적용했다. 각 방식에서 두 설정을 함께 사용, 확률 조정만 끔, 우선순위 조정만 끔, 보조 방식 단독 사용의 네 가지 조건을 준비했다. 각 조건에서 정상, 오류 연결 교환, 복원 후의 확률과 48개 검사 순서가 있으며 12개씩만 실행한다. 복원 후에는 처음과 확률 및 순서가 완전히 같으므로 중복 검사를 생략한다. 입력 인덱스 재배열과 과거 개발 점수도 확인했다. 공통 계산 함수를 분리한 뒤 R5843과 R5846의 예측을 전부 재현하고 R5847의 원본 27개 배열도 일치했다.
+
+[예측과 검사 순서](../research/results/rtm-autoresearch-5851-context-plan.npz) · [해시](../research/results/rtm-autoresearch-5851-context-plan.json) · [예측 코드](../research/evaluations/rtm_context_novel_plan.py) · [채점 코드](../research/evaluations/rtm_context_novel_score.py) · [합성 시험](../tests/test_context_novel_policy.py)
+
+**채점 전 검산 실패와 조치**. 기존 개발 문항의 점수가 모두 비트 단위로 같아야 한다는 구현 검사가 문자 3그램 대조에서 실패했다. 두 백본에서 최대 1.388×10⁻¹⁷ 차이였다. 전체 자료의 어휘가 바뀌면 희소 열의 위치와 벡터 합산 순서가 달라진다. 별도로 각 문자열의 문자 3개 묶음을 세고 두 문자열에만 의존하는 정수 내적을 구했다. 이 구현의 개발 점수는 두 자료에서 비트 단위로 같았다. 이 대조에 한해 각 원래 계산과 정수 내적의 차이가 10⁻¹⁴ 이내인지, 정상과 잘못된 연결 양쪽의 구매 집합이 일치하는지 확인했다. 다른 17개 방법의 개발 점수, 모든 배율과 교차 손실은 원래의 완전 일치 검사를 유지했다. 계산한 점수나 선택 순서, 사전등록 판정 기준은 변경하지 않았다.

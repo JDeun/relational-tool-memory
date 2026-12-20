@@ -85,6 +85,10 @@ def audit(text, read, write, perm, reference):
 
 def compute(i, plain, lock):
     text, read, write = load(i, plain, lock)
+    return from_arrays(text, read, write)
+
+
+def from_arrays(text, read, write):
     perm = data.orders()[1]
 
     def infer(bad=False):

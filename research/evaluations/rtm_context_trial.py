@@ -8,9 +8,9 @@ OLD = "5ea97982cfd1e2861fbf54995f8ba443d802a3388a29d1b934d3d29e34e26c17"
 native = data.native
 
 
-def cases():
+def cases(native=native, path=data.DEST, digest=OLD):
     # Independent of method, predicted direction, purchase status and displayed position.
-    historical = data.io.load(data.DEST, OLD)
+    historical = data.io.load(path, digest)
     routed = {
         description: (key, op)
         for key in native.NAMES
@@ -45,7 +45,7 @@ def identify(pair, record, marker):
     return int(clean == pair[0])
 
 
-def purchase(versions, mask):
+def purchase(versions, mask, native=native):
     if (
         mask.dtype != bool
         or mask.shape[-1] != len(versions)
@@ -64,7 +64,7 @@ def purchase(versions, mask):
     return answers.reshape(mask.shape), np.array(events, dtype=str)
 
 
-def targets(versions):
+def targets(versions, native=native):
     truth = []
     events = []
     for j, (name, version, pair) in enumerate(versions):

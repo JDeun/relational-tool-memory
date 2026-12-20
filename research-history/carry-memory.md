@@ -3796,6 +3796,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 계수 선택과 추가 입력](experience-trust-followup.md#r5848-기본-모델에-기억을-섞는-비율과-충돌-시-검사-우선순위를-고정했다)에서 도구를 새로 실행하기 전에 정한 비율과 이전 도구의 비용을 확인한다.
 
+## R5849 Qwen3.5 0.8B의 새 도구 12개 실행
+
+[Qwen3.5 0.8B의 독립 검산](experience-trust-followup.md#r5849-qwen35-08b에서-새-표준-라이브러리-12개를-읽고-기억을-복원했다)에서 개발 자료의 재사용 범위, 새 기록과 직접 개입 검사를 확인한다.
+
+## R5850 Gemma 4 E2B의 새 도구 12개 실행
+
+[Gemma 4 E2B의 독립 검산](experience-trust-followup.md#r5850-gemma-4-e2b에서-새-표준-라이브러리-12개를-읽고-기억을-복원했다)에서 개발 자료의 재사용 범위, 새 기록과 직접 개입 검사를 확인한다.
+
+## R5851 새 도구의 예측과 검사 순서
+
+[검사 대상 고정](experience-trust-followup.md#r5851-새로운-도구의-검사-위치와-예측을-고정했다)에서 평가 전에 확정한 예측과 네 조건을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5385,6 +5397,11 @@ python research/evaluations/rtm_context_plain_plan.py
 python research/evaluations/rtm_context_score.py
 python research/evaluations/rtm_context_gate.py
 python research/evaluations/rtm_context_novel_data.py
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
+python research/evaluations/rtm_context_novel_read.py qwen "$QWEN" research/results/rtm-autoresearch-5839-context-read-qwen.json "$OUT"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
+python research/evaluations/rtm_context_novel_read.py gemma "$GEMMA" research/results/rtm-autoresearch-5840-context-read-gemma.json "$OUT"
+python research/evaluations/rtm_context_novel_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
