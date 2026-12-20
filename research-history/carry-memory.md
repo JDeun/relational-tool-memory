@@ -3960,6 +3960,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [복합 입력을 실제 실행한 기록](experience-trust-followup.md#r5895-잘못된-대응표와-달라진-처리-순서가-첫-오류-코드만으로는-구분되지-않았다)에서 순서와 코드표의 구별 가능성을 확인한다.
 
+## R5888 Qwen3.5 0.8B에서 학습한 조회를 답변 직전에 적용했다
+
+[Qwen3.5 0.8B 원시 판독](experience-trust-followup.md#r5888-qwen35-08b에서-답변-직전에-이전-도구로-학습한-신호를-적용했다)에서 개별 기억의 주소와 실제 주입을 확인한다.
+
+## R5890 학습한 기억 선택과 내부 주입을 따로 평가할 예측을 고정했다
+
+[미사용 도구에서 선택한 검사표](experience-trust-followup.md#r5890-학습한-기억-선택과-내부-주입을-따로-평가할-예측을-고정했다)에서 직접 판독과 외부 혼합 대조를 확인한다.
+
+## R5893 표시별로 같은 비선형 함수를 적용한 외부 대조를 고정했다
+
+[같은 tanh 적용](experience-trust-followup.md#r5893-표시별로-같은-비선형-함수를-적용한-외부-대조를-고정했다)에서 내부 경로에서 쓴 정보에 맞춘 대조를 확인한다.
+
+## R5896 복합 입력의 코드만 보고 분리 확인을 배정했다
+
+[경보 조합별 사전 선택](experience-trust-followup.md#r5896-복합-입력의-코드만-보고-분리-확인을-배정했다)에서 다른 도구의 응답을 보기 전에 정해진 확인 범위를 점검한다.
+
+## R5899 초기 경보가 같아도 확인 결과의 적용 범위가 달라진다
+
+[공통 환경과 개별 환경](experience-trust-followup.md#r5899-초기-경보가-같아도-확인-결과의-적용-범위가-달라진다)에서 경보와 개입 후의 구분 범위를 확인한다.
+
+## R5900 확인 세 곳까지의 모든 응답 순서와 추가 예측을 고정했다
+
+[도구 간 정보 공유](experience-trust-followup.md#r5900-확인-세-곳까지의-모든-응답-순서와-추가-예측을-고정했다)에서 어느 도구에 실제로 개입하고 어떤 확률을 전파할지 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5598,6 +5622,12 @@ python research/evaluations/rtm_prefix_reach_score.py
 python research/evaluations/rtm_retrieval_data.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_retrieval_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5887-prefix-text.json "$OUT"
 python research/evaluations/rtm_priority_observe.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_retrieval_run.py qwen "$QWEN" research/results/rtm-autoresearch-5887-prefix-text.json "$OUT"
+python research/evaluations/rtm_retrieval_plan.py
+python research/evaluations/rtm_retrieval_nonlinear.py
+python research/evaluations/rtm_priority_plan.py
+python research/evaluations/rtm_priority_sharing.py
+python research/evaluations/rtm_priority_sharing_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

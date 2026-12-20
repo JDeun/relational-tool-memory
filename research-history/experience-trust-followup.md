@@ -35661,3 +35661,41 @@ R5895와 같은 두 연산과 가상 상태 네 가지를 사용한다. 경보�
 **예산과 정보**. 경보가 난 도구 중 R5896 판독의 Σ(2p−1)²가 큰 순서로 0, 1, 2, 3개까지 분리 확인한다. 동률은 도구 순서로 푼다. 모든 방식이 판독별로 같은 질문을 확인하며 새 도구 한 곳당 0.04다. 확인된 곳은 응답으로 코드를 정정한다. 경보가 없는 곳의 코드 반전 확률은 환경을 바꿔도 같다. 나머지 경보 도구에 한해 세 방법을 비교한다. 개별은 1/2로 보류한다. 공통은 두 환경의 우도 비로 갱신한다. 적응형은 공통과 개별에서 얻는 확인 응답의 우도를 사용해 공통일 사후확률까지 함께 갱신한다. 가림 처리된 두 변수나 새 목표의 답은 정책에 입력하지 않는다. 응답 순서와 한 건의 철회·복원, 경보 하나만 확인했을 때 공통성의 사후 확률이 변하지 않는 성질도 검사한다.
 
 **평가**. 사전 고정한 경보 4,096개와 최대 여덟 개 응답 분기를 모두 합산한다. R5895에서 관측한 대응, 분리 개입과 단일 조건의 목표 실행을 재검산한다. 주 비교는 최대 세 곳을 확인한 직접 판독이다. 세 조건을 균등 합산해 적응형이 무전파와 공통 전파 대비 각각 두 백본에서 평균 비용을 0.005 이상 낮추고 12개 도구의 짝 차이에서 두 표준오차를 빼도 양수인지 본다. 같은 적응형에서 내부가 나머지 네 판독에 대해 같은 기준을 충족하는지도 별도로 본다. 예산 공유로 도구별 수치는 기술적 선별 기준이다. 기존 도구를 공유하므로 별도의 독립 반복은 아니다. 이 검사는 가설의 사후확률을 제어기가 조정할 때 변화하는 범위를 밝히며, 그 자체로 모델 내부 갱신의 증거가 되지 않는다.
+
+### R5888 Qwen3.5 0.8B에서 답변 직전에 이전 도구로 학습한 신호를 적용했다
+
+[고정된 계수와 입력](https://github.com/JDeun/relational-tool-memory/commit/380f1ab955bcdebff1cdfdb4ed011ce7d7175ef9)으로 0부터 세어 12번 블록의 마지막 답변 유도 토큰에만 쓰기를 적용했다. 두 모델에서 위치를 중앙으로 정했다. 설명을 읽을 때 조회한 가중치를 세 구간으로 요약하고 전체 구간 적합값을 tanh로 제한했다. 경험 키 56개를 만드는 데 755토큰을 사용했다. 전체 키 텐서는 229,376바이트다. 본문은 조건당 9,434토큰이었다. CPU 처리 시간은 키 생성 67.07초, 세 조건 합동 실행 749.45초, 검산 포함 전체 855.40초였다. 조건별 지연 시간이나 연산량이 정확히 같다는 뜻은 아니다.
+
+224개 표시마다 토큰 가중치에서 신호를 독립적으로 재구성했고 원래 표시의 오류 문자열과 참조 주소가 일치했다. 처음과 마지막 배치의 총 8개 표시에서 쓰기 제거와 연결 교환, 정정 후 복원을 다시 검사했다. 일반 질문 여섯 개의 로짓 변화는 0이었다. 개발 문항과 새 시험의 목표를 분리하고 원시 입력과 출력만 저장했다.
+
+[실행 정보](../research/results/rtm-autoresearch-5888-prefix-attention-qwen.json) · [원본](../research/results/rtm-autoresearch-5888-prefix-attention-qwen.npz) · [신호와 주소 검산](../research/evaluations/rtm_retrieval_audit.py)
+
+### R5890 학습한 기억 선택과 내부 주입을 따로 평가할 예측을 고정했다
+
+이전 16개 모듈의 출력으로만 보정 배율과 외부 혼합 배수를 결정했다. 새 모듈 12개에서 표시 순서를 맞춘 두 의미 점수의 부호를 비교한다. 내부 쓰기, 쓰기 제거, 주소 교환, 같은 회귀 점수를 외부에서 혼합하는 경우와 무정보를 비교한다. [224개 표시 각각의 계산](../research/evaluations/rtm_retrieval_audit.py)과 두 방향의 차이를 별도로 검산했다. 검사 응답과 목표를 평가하기 전의 기록이다.
+
+[계산 코드](../research/evaluations/rtm_retrieval_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5890-prefix-retrieval-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5890-prefix-retrieval-plan.npz)
+
+### R5893 표시별로 같은 비선형 함수를 적용한 외부 대조를 고정했다
+
+R5890의 외부 혼합은 가중치가 적용된 점수 자체를 사용했다. 여기서는 표시마다 tanh를 적용한 후 반대 순서와의 차이를 2로 나눈다. 이 순서는 차이를 줄인 다음 tanh를 적용하는 것과 다르다. R5890의 내부 판독과 검사표는 그대로 둔다.
+
+[계산 코드](../research/evaluations/rtm_retrieval_nonlinear.py) · [실험 정보](../research/results/rtm-autoresearch-5893-prefix-nonlinear-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5893-prefix-nonlinear-plan.npz)
+
+### R5896 복합 입력의 코드만 보고 분리 확인을 배정했다
+
+초기 관측 4,096가지 각각에서 다섯 판독과 일곱 규칙의 확인표를 정했다. 최대 세 곳의 도구에서 한 연산을 분리하거나 같은 복합 입력을 반복할 수 있다. 판독별로 두 가지 확인 응답을 받았을 때의 예측과 미구매시 예측을 모두 고정했다. 같은 실험 조건에서 응답을 한 번만 측정해도 예산은 각 정책에 따로 부과한다.
+
+[계산 코드](../research/evaluations/rtm_priority_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5896-prefix-priority-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5896-prefix-priority-plan.npz)
+
+### R5899 초기 경보가 같아도 확인 결과의 적용 범위가 달라진다
+
+[시험 조건](https://github.com/JDeun/relational-tool-memory/commit/afe6d84964f746dd638980e7b90c1351559b2966)에 따라 코드 반전 5%와 순서 변경 45%인 환경, 그 반대인 환경을 비교한다. 관측 가능한 경보 확률은 어느 쪽도 45.5%다. 한 곳의 확인에서 코드 변경을 발견하면 다른 경보의 반전 확률은 공통 가정에서 88.64%, 개별 가정에서 50%, 두 가설에 같은 가중치를 준 경우 69.32%다. 두 곳에서 모두 코드 변경을 관측하면 공통일 사후확률은 63.94%, 엇갈리면 18.51%다. 관측 가능한 동일한 경보율과 분리된 응답 우도를 코드에서 별도로 열거했다.
+
+[계산 코드](../research/evaluations/rtm_priority_sharing.py) · [실험 정보](../research/results/rtm-autoresearch-5899-prefix-sharing.json) · [원본 배열](../research/results/rtm-autoresearch-5899-prefix-sharing.npz)
+
+### R5900 확인 세 곳까지의 모든 응답 순서와 추가 예측을 고정했다
+
+동일한 판독에서는 경보를 받은 도구 중 의미 확률이 1/2에서 멀리 떨어진 곳을 우선 확인한다. 최대 0~3건에서 예산만 바꾸고 같은 도구 순서로 선택했다. 다른 도구의 결과를 개별적으로 분리하거나 공통으로 적용하거나 공유 가능성까지 갱신하는 세 경우를 비교한다. 응답 조합별 다른 경보의 예측과 경보가 없는 곳의 예측을 분리했다.
+
+[계산 코드](../research/evaluations/rtm_priority_sharing_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5900-prefix-sharing-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5900-prefix-sharing-plan.npz)
