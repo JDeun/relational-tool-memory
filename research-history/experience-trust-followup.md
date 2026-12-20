@@ -34922,3 +34922,11 @@ R5832는 확인 자체가 비싸서 개별 묶음마다 엄격히 제한하면 �
 [등록한 후보](https://github.com/JDeun/relational-tool-memory/commit/850f634e81005c10644a5cb595ac3b1c838d5bfd)를 개발용 네 구현과 독립 무정보 이력 4,096묶음에서 비교했다. 기존 모형에 추가하는 무정보 가설의 상대 무게 λ를 Qwen과 Gemma 모두 주 후보에서 0.25로 정했다. 단일 내부 추정과 직접 적분에는 각각 1, 고정 75%에는 2가 선택됐다. 계산에 쓰는 가설의 우도는 관측에 따라 달라지므로 모든 문구의 신뢰도를 같은 비율로 줄이는 방식과 다르다.
 
 [보정 구현](../research/evaluations/rtm_failure_log_penalty.py), [무정보 가설을 명시적으로 더한 결과와의 대조](../tests/test_failure_log_penalty.py), [19개 방법별 선택](../research/results/rtm-autoresearch-5833-failure-log-penalty.json), [가중치 11개에서의 개발 묶음별 비용](../research/results/rtm-autoresearch-5833-failure-log-penalty.npz)을 새 시험 자료 생성 전에 고정했다.
+
+### R5834 평균 비용을 고려한 두 모델에서 공동 검사가 다시 선택됐다
+
+[개발에서 고정한 가중치](https://github.com/JDeun/relational-tool-memory/commit/14a94ea7f7f53317969f1f9ab0555f802b8f4d8b)로 이전 세 평가 자료에 없던 이력 8,192묶음을 읽었다. 같은 문구에 대해 Qwen은 163개, Gemma는 161개에서 공동 순서 검사를 구입했다. 이전의 묶음별 한도는 두 모델 모두 0개였다. 비용 조절을 하지 않은 세 가설에서는 각각 599개와 600개였다.
+
+같은 8,192개 묶음에서 최신 일치 기록 하나를 틀리게 입력하면 주 후보의 확인 결정이 Qwen 304개, Gemma 301개에서 달라졌다. 원래 근거를 다시 넣었을 때 순서 사후확률과 각 답에 대한 조건부 원인 확률, 검사 선택 및 예상 비용이 모두 복원됐다.
+
+[평가 전 선택 구현](../research/evaluations/rtm_failure_log_adjusted.py), [40개 방식 설명](../research/results/rtm-autoresearch-5834-failure-log-adjusted.json), [선택과 관측 입력](../research/results/rtm-autoresearch-5834-failure-log-adjusted.npz)을 기록했다.
