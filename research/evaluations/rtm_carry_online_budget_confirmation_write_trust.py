@@ -147,12 +147,15 @@ class Study(g.Study):
                 full = np.concatenate(
                     (pred, np.stack([ceiling, a, np.broadcast_to(p, a.shape)]))
                 )
-                self.measure(i, t, full, p, y, u, v, w, sel)
+                self.score(i, t, full, rates, h, refresh, p, y, u, v, w, sel)
                 gains = (pred - a) * (2 * y - a - pred)
                 measures = np.concatenate([np.ones_like(rates[:1]), rates, gains])
                 inc = np.einsum("urn,lrn->nl", w, measures) / (4 * 64)
                 np.add.at(self.info[i], (h, refresh.astype(int)), inc)
         print("fit" if train else "eval", i, t, flush=True)
+
+    def score(self, i, t, full, rates, h, refresh, p, y, u, v, w, sel):
+        self.measure(i, t, full, p, y, u, v, w, sel)
 
     def finish(self, labs, ref):
         v = super().finish(labs, ref)
