@@ -3316,6 +3316,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5727 단서 분리](experience-trust-followup.md#r5727-기록이-오래된-경우와-오류가-의심되는-경우에-검사-결정이-달라졌다)에서 시간과 오류율 정보를 각각 바꾸고 검사 여부와 손실에 미친 영향을 재현한다.
 
+## 공개 CI 실행 이력의 시간 분할
+
+[R5728 학습 자료](experience-trust-followup.md#r5728-공개-ci-실행-이력에서-학습용-572건의-예측-시점을-고정했다)에서 공개 기록을 이용해 예측 시점의 이력을 재구성한다. 기본 실행은 네트워크 없이 저장 자료만 읽는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4702,6 +4706,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_ti
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_symmetry.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_limit.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_elapsed.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_ci_train.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
