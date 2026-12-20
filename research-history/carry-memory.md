@@ -4532,6 +4532,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검산](experience-trust-followup.md#r6032-검사-배정과-두-선택의-손실-하한을-독립적으로-계산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
 
+## R6033 첫 실패를 확인한 후 적용할 과거와 새 근거의 조합을 정했다
+
+[검증 기록](experience-trust-followup.md#r6033-첫-실패를-확인한-후-적용할-과거와-새-근거의-조합을-정했다)에서 검증 이력과 첫 방향을 합친 역할 추정식을 확인한다.
+
+## R6034 Qwen에 첫 복구에서 얻은 역할 근거를 썼다가 바로잡았다
+
+[검증 기록](experience-trust-followup.md#r6034-qwen에-첫-복구에서-얻은-역할-근거를-썼다가-바로잡았다)에서 Qwen의 정정 및 전체 실행 비교를 확인한다.
+
+## R6035 Gemma에 첫 복구에서 얻은 역할 근거를 썼다가 바로잡았다
+
+[검증 기록](experience-trust-followup.md#r6035-gemma에-첫-복구에서-얻은-역할-근거를-썼다가-바로잡았다)에서 Gemma의 정정 및 전체 실행 비교를 확인한다.
+
+## R6036 추가로 확인하지 못한 실패에 대한 일곱 가지 행동을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6036-추가로-확인하지-못한-실패에-대한-일곱-가지-행동을-고정했다)에서 단순 선택과 직접 결합이 같은 조건을 확인한다.
+
+## R6037 첫 진단을 공유하면 나아졌지만 과거 검증 비용까지 회수하지는 못했다
+
+[검증 기록](experience-trust-followup.md#r6037-첫-진단을-공유하면-나아졌지만-과거-검증-비용까지-회수하지는-못했다)에서 첫 방향과 과거 검증의 추가 효과를 확인한다.
+
+## R6038 과거 역할을 완벽하게 알아도 검증 비용을 회수할 수 있는지 계산했다
+
+[검증 기록](experience-trust-followup.md#r6038-과거-역할을-완벽하게-알아도-검증-비용을-회수할-수-있는지-계산했다)에서 검증 비용의 영향과 공유 이득이 사라지는 조건을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6318,6 +6342,13 @@ python research/evaluations/rtm_blind_allocate.py
 python research/evaluations/rtm_blind_allocate_score.py
 python research/evaluations/rtm_blind_allocate_limit.py
 python research/evaluations/rtm_blind_allocate_verify.py
+python research/evaluations/rtm_peer_feed.py
+# python research/evaluations/rtm_peer_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6033-prefix-peer-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_peer_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6033-prefix-peer-feed.json "$NEW_OUTPUT"
+python research/evaluations/rtm_peer_plan.py
+python research/evaluations/rtm_peer_score.py
+python research/evaluations/rtm_peer_bound.py
+python research/evaluations/rtm_peer_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
