@@ -1,4 +1,4 @@
-"""Replay R5865–5877 on CPU using archived frozen-backbone reads and fresh tool calls."""
+"""Replay R5865–5880 on CPU using archived frozen-backbone reads and fresh tool calls."""
 
 import json
 
@@ -7,6 +7,7 @@ import rtm_identifier_verify as replay
 import rtm_prefix_blend_score as extra
 import rtm_prefix_data as pilot
 import rtm_prefix_locks as locks
+import rtm_prefix_scope_score as scope_test
 import rtm_prefix_signal as signal
 
 score = signal.score
@@ -97,19 +98,35 @@ def main():
     for module, digest in [
         (plan, score.LOCK),
         (extra.blend, extra.LOCK),
+        (scope_test.scope, scope_test.frozen.GRID),
+        (scope_test.frozen, scope_test.LOCK),
         (score, signal.LOCK),
         (signal, SIGNAL),
         (extra, FINAL),
+        (scope_test, locks.PINS.get(5880)),
     ]:
         meta, current = module.report()
         replay.compare(module.DEST, digest, current)
         old = json.loads(module.DEST.read_text())
-        for k in ("run", "registration", "adopt", "arms", "models", "rules", "columns"):
+        for k in (
+            "run",
+            "registration",
+            "adopt",
+            "decisions",
+            "arms",
+            "models",
+            "rules",
+            "columns",
+        ):
             if k in meta:
                 assert json.loads(json.dumps(meta[k])) == old[k]
+        if module is scope_test:
+            ref = io.load(score.DEST, signal.LOCK)
+            for k in ("truth", "targets"):
+                np.testing.assert_array_equal(ref[k], current[k])
         if "mean" in meta:
             np.testing.assert_allclose(meta["mean"], old["mean"], rtol=0, atol=1e-10)
-    print("Verified 12 archives and replayed the decisions. No model inference.")
+    print("Verified 15 archives and replayed the decisions. No model inference.")
 
 
 if __name__ == "__main__":
