@@ -3120,6 +3120,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5655–5657의 두 백본 비교](experience-trust-followup.md#r56555657-기억을-쓰는-방법까지-다시-학습하자-손해-제한을-통과했고-직접-계산과의-차이는-남았다)에서 내부 기억을 다시 학습하고 상태 초기화와 직접 계산을 비교했다. 기록한 환경에서 확인 전과 비용 포함 오차가 모두 줄었다. 모든 비교 방식에 대한 우위는 확인되지 않았다.
 
+## 같은 경험이 반대를 뜻할 때의 판단
+
+[R5658–5660의 대칭 환경 시험](experience-trust-followup.md#r56585660-같은-기록의-의미가-뒤집히면-추가-확인이-손해를-줄이지만-대부분-과거-판단을-보류한다)에서 같은 관측 분포의 한계, 확인 결과에 따른 방향 전환과 중간 기록 정정을 검증했다. 상당한 손해를 줄였지만 대부분 판단을 보류했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4437,6 +4441,9 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_writer.p
 python research/evaluations/rtm_carry_online_budget_confirmation_source_writer_cost.py research/results
 python research/evaluations/rtm_carry_online_budget_confirmation_source_learning.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_ablation.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_mirror.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_signed.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_recovery.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
