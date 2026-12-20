@@ -90,10 +90,17 @@ def _groups(use, advantage, start):
 
 def summarize(age_cut, validation, test, selected):
     """Evaluate fixed validation choices. The R5732 direct control stays required."""
-    if selected not in DIRECT:
-        raise ValueError("Expected the R5732 direct control name")
-    choices = choose(age_cut, validation)
+    return evaluate_choices(choose(age_cut, validation), test, selected)
+
+
+def evaluate_choices(choices, test, selected, additional=()):
+    """Use already frozen mixture weights without reading any selection data."""
+    age_cut = choices["ageCut"]
+    if any(a not in DIRECT for a in (selected, choices["selected"], *additional)):
+        raise ValueError("Expected direct controls")
     weights = np.asarray(choices["weights"])
+    if weights.shape != (len(ARMS),) or not np.isin(weights, GRID).all():
+        raise ValueError("Unexpected mixture weights")
     use, p, q, gated, y, start = _inputs(age_cut, test)
     fixed = _blend(p, q, weights[:, None])
     values = np.stack([loss.score(a, y) for a in (p, q, fixed, gated)], axis=-2)
@@ -121,6 +128,7 @@ def summarize(age_cut, validation, test, selected):
                 "direct",
                 selected,
                 choices["selected"],
+                *additional,
             )
         )
     )

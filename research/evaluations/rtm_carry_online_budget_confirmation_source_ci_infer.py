@@ -1,4 +1,4 @@
-"""R5731/32. Replay frozen CI readers using only the supplied feature matrix."""
+"""R5731/32/35. Replay frozen CI readers using only the supplied feature matrix."""
 
 import argparse
 import json
@@ -12,7 +12,7 @@ import numpy as np
 import rtm_carry_online_budget_confirmation_source_ci_live as live
 import torch
 
-RUNS = (5731, 5732)
+RUNS = (5731, 5732, 5735)
 _OUTPUT = (("logits", (3,), 1e-8), ("writes", (8, 2), 0), ("features", (16,), 1e-7))
 
 
