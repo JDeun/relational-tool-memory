@@ -3308,6 +3308,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5725 대칭성 검산](experience-trust-followup.md#r5725-의미가-같은-기록의-예측을-평균하면-추정-오차는-줄지만-비용-개선-기준에는-미달했다)에서 관계의 표기만 바뀌었을 때 예측과 검사 행동의 변화를 계산한다.
 
+## 세 시점의 정보로 가능한 최소 손실
+
+[R5726 관측 한도](experience-trust-followup.md#r5726-세-사건만-주어지면-직접-집계를-앞설-여지는-최대-0000250이다)에서 전환율이 보이지 않을 때의 최적 손실과 패턴 집계의 차이를 계산한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4692,6 +4696,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_te
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_timeforecast.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_timescore.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_symmetry.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_limit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
