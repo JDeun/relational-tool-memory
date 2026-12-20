@@ -3416,6 +3416,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5755 사후 하한](experience-trust-followup.md#r5755-서비스-작업에서는-정답을-보고-세-비중-중-하나를-골라도-직접-집계를-이길-수-없었다)에서 서비스의 기존 판독에서는 어떤 선택기도 최근 직접 집계를 앞설 수 없었다. 연구 작업에는 수치상 여지가 있다.
 
+## 이전에 완료한 작업에서만 신뢰 비율 선택
+
+[R5756 시간 순 재생](experience-trust-followup.md#r5756-끝난-작업만-보고-비중을-고른-결과도-최근-빈도보다-부정확했다)에서 선택 방식이 가림 대조와 최근 빈도를 한 번도 이기지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4832,6 +4836,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_s
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_value.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_attenuation.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_limit.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_history.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
