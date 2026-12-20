@@ -4220,6 +4220,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검산](experience-trust-followup.md#r5954-여섯-할당과-두-보고를-직접-합해-반영량-최적성을-검산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
 
+## R5955 보고 전 평균을 원래 확률로 되돌린 조건부 예측을 고정했다
+
+[보정 분리](experience-trust-followup.md#r5955-보고-전-평균을-원래-확률로-되돌린-조건부-예측을-고정했다)에서 두 조건의 확률 제약을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5927,6 +5931,7 @@ python research/evaluations/rtm_reliance_crossings.py
 python research/evaluations/rtm_reliance_guard.py
 python research/evaluations/rtm_reliance_guard_score.py
 python research/evaluations/rtm_reliance_guard_verify.py
+python research/evaluations/rtm_reliance_response.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
