@@ -5400,6 +5400,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6249-검사를-미룬-경로와-복귀-직후-비용을-독립-검산했다)에서 기회 보존과 복귀 비용 검산을 확인한다.
 
+## R6250 반전과 복귀가 묶음 속 어느 위치에 올지 모두 바꿨다
+
+[검증 기록](experience-trust-followup.md#r6250-반전과-복귀가-묶음-속-어느-위치에-올지-모두-바꿨다)에서 변화 시각의 조합을 확인한다.
+
+## R6251 검사 횟수와 규칙을 유지한 채 시간 순서만 바꿨다
+
+[검증 기록](experience-trust-followup.md#r6251-검사-횟수와-규칙을-유지한-채-시간-순서만-바꿨다)에서 16개 변화 순서별 원자료를 확인한다.
+
+## R6252 기록이 적을 때 복귀 시점에 따라 성능이 달라졌다
+
+[검증 기록](experience-trust-followup.md#r6252-기록이-적을-때-복귀-시점에-따라-성능이-달라졌다)에서 평균과 복귀 시점별 통과 여부를 확인한다.
+
+## R6253 검사 횟수와 실패율을 분리해 다시 채점했다
+
+[검증 기록](experience-trust-followup.md#r6253-검사-횟수와-실패율을-분리해-다시-채점했다)에서 독립적인 구간 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7406,6 +7422,10 @@ python research/evaluations/rtm_repair_timing_transition.py
 python research/evaluations/rtm_repair_timing_replay.py
 python research/evaluations/rtm_repair_timing_detail.py
 python research/evaluations/rtm_repair_timing_verify.py
+python research/evaluations/rtm_repair_phase_design.py
+python research/evaluations/rtm_repair_phase_path.py
+python research/evaluations/rtm_repair_phase_detail.py
+python research/evaluations/rtm_repair_phase_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -35,12 +35,12 @@ def simulate(k, c, r, world):
     return cost, purchase, normal, states
 
 
-def report_for(run, registration, source, source_run):
+def report_for(run, registration, source, source_run, windows=WINDOWS):
     q, z, r = [
         io.load(m.DEST, PINS[n])
         for n, m in ((source_run, source), (6227, fresh.actions), (6228, fresh))
     ]
-    world = np.stack([prior.shift(z["params"], a, b) for a, b in WINDOWS])
+    world = np.stack([prior.shift(z["params"], a, b) for a, b in windows])
     out = {"world": world}
     for pre in train.data.COHORTS:
         for arm, name in enumerate(kernel.plan.METHODS[:-1]):
@@ -70,7 +70,7 @@ def report_for(run, registration, source, source_run):
         "run": run,
         "registration": registration,
         "sources": [PINS[n] for n in (source_run, 6227, 6228)],
-        "windows": WINDOWS,
+        "windows": windows,
         "layout": "Timing, scenario (stable then one changed group, two starts each), cycle, tool. Cost adds seed, model and reader. Fixed averages all phases. Other methods choose online, so no phase average is needed. World retains four copies per start.",
     }, out
 

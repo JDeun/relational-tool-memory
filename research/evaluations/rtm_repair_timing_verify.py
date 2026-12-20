@@ -33,7 +33,7 @@ def check_fixed(world, z, r, y, t, pre):
     close(costs.reshape(8, 4, 64, 3, 2, 2, 11).mean(1), y[pre + "_fixed_cost"][t])
 
 
-def check_causal(world, y, k, pre, t, arm, name):
+def check_causal(world, y, k, pre, t, arm, name, windows=path.WINDOWS):
     key = pre + "_" + name + "_"
     matrix = k[pre + "_kernel"][arm]
     values = k[pre + "_cost"][arm]
@@ -51,7 +51,7 @@ def check_causal(world, y, k, pre, t, arm, name):
             visits @ rates[j, d, pos].reshape(-1), y[key + "purchase"][t, :, :, j][mask]
         )
     # A change in a tool cannot affect which request is inspected at onset.
-    lo = path.WINDOWS[t][0]
+    lo = windows[t][0]
     buy = y[key + "purchase"][t]
     for i in range(2, 8):
         close(buy[i, : lo + 1], buy[i % 2, : lo + 1])
