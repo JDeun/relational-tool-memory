@@ -2960,6 +2960,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [평가 패널을 제외한 재검사](experience-trust-followup.md#r5594-훈련-자료에서만-방향을-정해도-내부-판독을-그대로-쓸-때보다-나았다)에서 방향 고정과 단계별 상수 학습을 비교한다.
 
+## 입력 표현을 고정하고 계수로 가능한 상한 검산하기
+
+[정답을 알고도 넘지 못하는 평균](experience-trust-followup.md#r5595-현재-qwen-특징과-비중-계산법에서는-계수만-바꿔도-목표에-닿지-않는다)에서 첫 자료의 패널별 계수와 두 번째 자료의 공통 계수에 각각 적용되는 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4215,6 +4219,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_hypothesis_trus
 python research/evaluations/rtm_carry_online_budget_confirmation_hypothesis_direction.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_hypothesis_precision.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_training_phase.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_representation_bound.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
