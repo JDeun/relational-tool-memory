@@ -3672,6 +3672,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5819의 3,000등분 검산](experience-trust-followup.md#r5819-기록을-함께-읽을-때-추가-확인을-할-만한-범위는-비용과-불확실성에-따라-달라졌다)에서 384개 조건 중 기존 대응이 맞을 가능성이 반반이고 7~25건일 때만 사전 확인이 유리했다. 정해진 모의 분포의 계산이다.
 
+## 기존 로그를 먼저 읽고 확인 여부를 결정하면 얼마나 유리한가
+
+[R5820의 주 시험](experience-trust-followup.md#r5820-과거-기록을-먼저-읽고-필요할-때만-순서를-확인하자-손실이-202-줄었다)에서 공동 확인을 48.20%의 묶음에서만 실행해 예상 손실을 2.02% 줄였다. 분포를 아는 직접 계산의 결과다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5210,6 +5214,8 @@ python research/evaluations/rtm_failure_log_pool.py
 python -m unittest discover -s tests -p 'test_failure_log_pool.py'
 python research/evaluations/rtm_failure_log_refine.py
 python -m unittest discover -s tests -p 'test_failure_log_refine.py'
+python research/evaluations/rtm_failure_log_selective.py
+python -m unittest discover -s tests -p 'test_failure_log_selective.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
