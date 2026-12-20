@@ -189,7 +189,7 @@ def inputs(path):
     return data
 
 
-def run(name, model, path, out):
+def run(name, model, path, out, *, distill=False):
     from rtm_carry_online_budget_confirmation_source_live import Live
 
     data = inputs(path)
@@ -197,13 +197,21 @@ def run(name, model, path, out):
     live = Live(name, model, out)
     print("ready", name, live.rms, flush=True)
     start_time = perf_counter()
-    tag = f"rtm-autoresearch-{RUN[name]}-confirmation-source-recurrent-{name}"
+    if distill:
+        from rtm_carry_online_budget_confirmation_source_distill import fit as train
+
+        run_id = {"qwen": 5632, "gemma": 5633}[name]
+        registration = "248c5adae8ad10873c2edb074cf48b0a7888b00c"
+        variant = "distilled"
+    else:
+        train, run_id, registration, variant = fit, RUN[name], REG, "recurrent"
+    tag = f"rtm-autoresearch-{run_id}-confirmation-source-{variant}-{name}"
     dst = out / (tag + ".json")
     archive = dst.with_suffix(".npz")
     raw = {
-        "registration": REG,
+        "registration": registration,
         "name": name,
-        "run": RUN[name],
+        "run": run_id,
         "names": NAMES,
         "grid": grid.numpy(),
     }
@@ -218,7 +226,7 @@ def run(name, model, path, out):
         for k in NAMES:
             t = perf_counter()
             if k in TRAIN:
-                param, loss = fit(live, k, i, data)
+                param, loss = train(live, k, i, data)
                 raw[f"loss_{i}_{k}"] = loss
                 for j, v in enumerate(param):
                     raw[f"param_{i}_{k}_{j}"] = v.numpy()
@@ -251,9 +259,9 @@ def run(name, model, path, out):
         for key, value in raw.items():
             np.testing.assert_array_equal(f[key], value)
     doc = {
-        "run": RUN[name],
+        "run": run_id,
         "source": LOCK,
-        "registration": REG,
+        "registration": registration,
         "backbone": name,
         "raw": sha(archive),
         "arms": NAMES,
@@ -303,6 +311,7 @@ if __name__ == "__main__":
     parser.add_argument("name", choices=RUN)
     for arg in ("model", "input", "out"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--distill", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(4)
-    run(args.name, args.model, args.input, args.out)
+    run(args.name, args.model, args.input, args.out, distill=args.distill)

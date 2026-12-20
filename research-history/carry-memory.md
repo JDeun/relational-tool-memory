@@ -3048,6 +3048,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [이전 상태를 유지한 효과](experience-trust-followup.md#r56305631-내부-상태를-초기화하면-손해가-있었지만-더-작은-재학습-대조를-넘지-못했다)에서 각 대조와 추가 확인 비용의 차이를 확인한다. GEMMA_MODEL에 문서의 고정 버전 경로를 지정한다.
 
+## 확률을 학습한 모델의 시간순 판독
+
+[판독 순서와 확률 학습](experience-trust-followup.md#r56325634-가설별-확률을-가르치면-상태-갱신이-관측-순서를-더-잘-반영한다)에서 두 학습 방식의 시점·등급 오차와 순서에 따른 이득을 확인한다.
+
+## 구간 내부 또는 두 번의 변화
+
+[새로운 전환 시점 시험](experience-trust-followup.md#r5635-시점이-달라지거나-두-번-바뀌면-더-강한-직접-계산이-앞섰다)에서 늦은 변화를 다룰 때 이전 기억의 영향을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4337,6 +4345,10 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_stream.p
 python research/evaluations/rtm_carry_online_budget_confirmation_source_recurrent.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5628-confirmation-source-stream.npz research/results
 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_source_recurrent.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5628-confirmation-source-stream.npz research/results
 python research/evaluations/rtm_carry_online_budget_confirmation_source_recheck.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_recurrent.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5628-confirmation-source-stream.npz research/results --distill
+HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_source_recurrent.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5628-confirmation-source-stream.npz research/results --distill
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_audit.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_transfer.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
