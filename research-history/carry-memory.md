@@ -5448,6 +5448,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6261-확률식과-도구-반환값을-별도로-검산했다)에서 독립 검산과 구조적인 한계를 확인한다.
 
+## R6262 예측이 갈린 여섯 번의 기록으로 신뢰도를 계산했다
+
+[검증 기록](experience-trust-followup.md#r6262-예측이-갈린-여섯-번의-기록으로-신뢰도를-계산했다)에서 과거 예측의 실제 성적을 확인한다.
+
+## R6263 Qwen에서 기억이 바꾼 점수로 검사 대상을 골랐다
+
+[검증 기록](experience-trust-followup.md#r6263-qwen에서-기억이-바꾼-점수로-검사-대상을-골랐다)에서 내부 쓰기와 일반 문항의 결과를 확인한다.
+
+## R6264 Gemma에서 기억이 바꾼 점수로 검사 대상을 골랐다
+
+[검증 기록](experience-trust-followup.md#r6264-gemma에서-기억이-바꾼-점수로-검사-대상을-골랐다)에서 내부 쓰기와 일반 문항의 결과를 확인한다.
+
+## R6265 신뢰도에 따라 열두 방법이 고른 대상을 저장했다
+
+[검증 기록](experience-trust-followup.md#r6265-신뢰도에-따라-열두-방법이-고른-대상을-저장했다)에서 두 기억의 연결과 신뢰도별 선택을 확인한다.
+
+## R6266 이미 실행한 검사에서 한 동작의 응답만 사용했다
+
+[검증 기록](experience-trust-followup.md#r6266-이미-실행한-검사에서-한-동작의-응답만-사용했다)에서 같은 요청당 검사 예산을 확인한다.
+
+## R6267 위험 출처의 확률을 바꿔 두 결과를 함께 채점했다
+
+[검증 기록](experience-trust-followup.md#r6267-위험-출처의-확률을-바꿔-두-결과를-함께-채점했다)에서 변경 법칙과 실제 반환값을 확인한다.
+
+## R6268 우선순위를 바꾸자 이전 내부 판독과의 차이가 커졌다
+
+[검증 기록](experience-trust-followup.md#r6268-우선순위를-바꾸자-이전-내부-판독과의-차이가-커졌다)에서 개선과 내부 고유 우위 판정을 확인한다.
+
+## R6269 잘못된 과거 평가를 바로잡자 두 모델의 예측이 복원됐다
+
+[검증 기록](experience-trust-followup.md#r6269-잘못된-과거-평가를-바로잡자-두-모델의-예측이-복원됐다)에서 손상과 정정 전후의 성능을 확인한다.
+
+## R6270 동일한 직접 계산이 내부 방식의 모든 선택을 재현했다
+
+[검증 기록](experience-trust-followup.md#r6270-동일한-직접-계산이-내부-방식의-모든-선택을-재현했다)에서 독립 검산과 성능 상한을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7466,6 +7502,15 @@ python research/evaluations/rtm_repair_notice_probe.py
 python research/evaluations/rtm_repair_notice_target.py
 python research/evaluations/rtm_repair_notice_detail.py
 python research/evaluations/rtm_repair_notice_verify.py
+python research/evaluations/rtm_repair_credit_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_credit_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_credit_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_credit_policy.py
+python research/evaluations/rtm_repair_credit_probe.py
+python research/evaluations/rtm_repair_credit_score.py
+python research/evaluations/rtm_repair_credit_detail.py
+python research/evaluations/rtm_repair_credit_counter.py
+python research/evaluations/rtm_repair_credit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
