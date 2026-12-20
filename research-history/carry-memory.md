@@ -3372,6 +3372,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5744 예측 보관](experience-trust-followup.md#r5744-실제-파서-개입-뒤-4096개-목표에-대한-예측을-먼저-보관했다)에서 기존 영수증만 사용해 목표 호출 전 예측을 재생한다.
 
+## 선별한 개별 기록과 관계 슬롯의 기여
+
+[R5745 실제 파서 시험](experience-trust-followup.md#r5745-네-가설-안에서는-범위에-맞는-기록을-선별하자-정답률이-6067에서-8506로-올랐다)에서 원인별 비교와 정정 후 복원을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4777,6 +4781,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_liv
 python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_score.py
 python -m unittest discover -s tests -p 'test_confirmation_source_scope*.py'
 python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_run.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
