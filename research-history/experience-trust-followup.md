@@ -34930,3 +34930,9 @@ R5832는 확인 자체가 비싸서 개별 묶음마다 엄격히 제한하면 �
 같은 8,192개 묶음에서 최신 일치 기록 하나를 틀리게 입력하면 주 후보의 확인 결정이 Qwen 304개, Gemma 301개에서 달라졌다. 원래 근거를 다시 넣었을 때 순서 사후확률과 각 답에 대한 조건부 원인 확률, 검사 선택 및 예상 비용이 모두 복원됐다.
 
 [평가 전 선택 구현](../research/evaluations/rtm_failure_log_adjusted.py), [40개 방식 설명](../research/results/rtm-autoresearch-5834-failure-log-adjusted.json), [선택과 관측 입력](../research/results/rtm-autoresearch-5834-failure-log-adjusted.npz)을 기록했다.
+
+### R5835 평균 위험을 고려한 정책과 대조군이 직접 선택한 검사 자료
+
+[검사 전 고정 상태](https://github.com/JDeun/relational-tool-memory/commit/a512858ca163809437135858a2e4c3151b6ece79)를 재현하고 구매한 묶음에서만 순서 검사를 실행했다. 40개 방식 중 하나 이상에서 확인한 묶음은 4,323개다. 이후 각 방법이 관측한 순서 정보에 따라 선택한 개별 검사에서 설정별 분기 157,750개를 실행했다. 중복 요청은 공유하지만 비용과 응답 노출은 선택한 방법에만 적용한다.
+
+[실행](../research/evaluations/rtm_failure_log_adjusted_probes.py), [호출 수](../research/results/rtm-autoresearch-5835-failure-log-adjusted-probes.json), [응답과 선택](../research/results/rtm-autoresearch-5835-failure-log-adjusted-probes.npz)을 고정했다.

@@ -3736,6 +3736,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5834의 평가 전 결정](experience-trust-followup.md#r5834-평균-비용을-고려한-두-모델에서-공동-검사가-다시-선택됐다)에서 주 후보가 Qwen 163건, Gemma 161건에서 공동 순서 확인을 선택했다.
 
+## 평균 위험 비용을 적용한 정책의 관측 증거
+
+[R5835 검사 단계](experience-trust-followup.md#r5835-평균-위험을-고려한-정책과-대조군이-직접-선택한-검사-자료)에서 40개 방식의 선택과 실제 응답을 구분했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5301,6 +5305,7 @@ python -m unittest discover -s tests -p 'test_failure_log_budget*.py'
 python research/evaluations/rtm_failure_log_penalty.py
 python -m unittest discover -s tests -p 'test_failure_log_penalty.py'
 python research/evaluations/rtm_failure_log_adjusted.py
+python research/evaluations/rtm_failure_log_adjusted_probes.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
