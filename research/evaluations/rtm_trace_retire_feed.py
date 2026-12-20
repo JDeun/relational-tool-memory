@@ -15,7 +15,7 @@ WORLDS = prior.WORLDS + ("lossReturn",)
 MODELS = prior.MODELS
 
 
-def training(v, part, seed):
+def training_counts(v, part, seed):
     rng = np.random.default_rng(seed)
     state = v[part + "_state"][0].copy()
     n = len(state)
@@ -30,6 +30,11 @@ def training(v, part, seed):
     change = active[..., None] & np.isin(state, [1, 2])
     state = np.where(change, rng.integers(1, 3, state.shape), state)
     counts = data.history(v, state, v[part + "_family"])["counts"]
+    return counts
+
+
+def training(v, part, seed):
+    counts = training_counts(v, part, seed)
     y, ok = prior.targets(counts)
     np.testing.assert_array_equal(ok, prior.targets(v[part + "_counts"][0])[1])
     return prior.encode(v[part + "_keys"], counts)[ok], y[ok].astype(np.float32)
