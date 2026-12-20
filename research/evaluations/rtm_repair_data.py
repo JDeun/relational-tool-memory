@@ -18,6 +18,21 @@ import rtm_repair_held as held
 REG = "9db354aeaed9d37ba206fac732e71b8db09b871a"
 MODELS = ("qwen", "gemma")
 PAIRS = 24
+EXCEPTIONS = (
+    AttributeError,
+    EOFError,
+    LookupError,
+    ArithmeticError,
+    TypeError,
+    ValueError,
+    configparser.Error,
+    csv.Error,
+    gzip.BadGzipFile,
+    struct.error,
+    re.error,
+    zlib.error,
+    ParseError,
+)
 
 
 def file(n, label):
@@ -46,21 +61,7 @@ def observe(pair, bad, example, repair=None):
         value = values[example if i == bad and repair != i else 0]
         try:
             call(value)
-        except (
-            AttributeError,
-            EOFError,
-            LookupError,
-            ArithmeticError,
-            TypeError,
-            ValueError,
-            configparser.Error,
-            csv.Error,
-            gzip.BadGzipFile,
-            struct.error,
-            re.error,
-            zlib.error,
-            ParseError,
-        ) as exc:
+        except EXCEPTIONS as exc:
             # Strip process-specific object addresses, retain actual diagnostic text.
             msg = re.sub(r" at 0x[0-9a-fA-F]{6,}", " at <address>", str(exc))
             return type(exc).__name__ + ": " + msg
