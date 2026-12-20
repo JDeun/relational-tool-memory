@@ -1,4 +1,4 @@
-"""R6097/98. Frozen two-sign writes on previously unseen operations."""
+"""R6224–25. Evaluate sign-antisymmetric writes with frozen triplet learners."""
 
 import json
 import sys
@@ -6,149 +6,215 @@ from pathlib import Path
 from time import perf_counter
 
 import numpy as np
-import rtm_repair_fit as fit
+import rtm_repair_write_run as replay
 import torch
+from torch import nn
 
-reader = fit.reader
-io = reader.io
-REG = "1dbd6317012523d28d6b0bf65893b39792055f38"
-SOURCE = "d8d988d84df76be5d7af4319a0349029d337696904649e59f37ea4d4f46a1d60"
+base = replay.base
+io = base.io
+SOURCE = "5d78a5370e95900086fa7d59dceb60262bdf70a7117749f6a4ed5430e896988c"
+REG = "2d2994c2f8235b30d8fddca1aa04db3c974cd70a"
+MODES = (
+    "opposite",
+    "off",
+    "same",
+    "rawReverse",
+    "rawNormal",
+    "episodeReverse",
+    "episodeNormal",
+    "relationReverse",
+    "relationNormal",
+)
+
+
+class FreshWrite(nn.Module):
+    """Select the direction before writing. Mode 1 is a literal no-write."""
+
+    def __init__(self, directions):
+        super().__init__()
+        if (
+            directions.ndim != 2
+            or directions.shape[0] != 2
+            or not torch.allclose(
+                directions.norm(dim=1), directions.new_ones(2), atol=1e-5, rtol=0
+            )
+        ):
+            raise ValueError("Expected two unit vectors")
+        self.register_buffer("directions", directions.detach().clone())
+
+    @staticmethod
+    def signal(ends, mode):
+        if mode.dtype != torch.long or not ((mode >= 0) & (mode < 9)).all():
+            raise ValueError("Unknown read mode")
+        if ends.shape[-2:] != (2, 2) or not (ends.abs() <= 1.00001).all():
+            raise ValueError("Expected bounded write signals")
+        pos, neg = ends.unbind(-2)
+        delta = (pos - neg) * 0.5
+        m = mode[..., None]
+        sign = torch.where((m == 1), 0, torch.where(m % 2 == 1, -1, 1))
+        sign = torch.where(m == 0, -1, sign)
+        primary = sign * delta
+        raw = torch.where(m == 3, neg, pos)
+        masked = torch.where(m <= 6, delta.new_tensor([1, 0]), delta.new_tensor([0, 1]))
+        return torch.where(m <= 2, primary, torch.where(m <= 4, raw, primary * masked))
+
+    def forward(self, x, ends, mode, order):
+        shift = self.signal(ends, mode) @ self.directions
+        return (
+            x
+            + 0.1
+            * torch.linalg.vector_norm(x, dim=-1, keepdim=True)
+            * order[:, None]
+            * shift[..., None, :]
+        )
+
+
+def memory(fit, j, key):
+    m = base.memory.TripletMemory()
+    m.load_state_dict(
+        {k: torch.from_numpy(fit[key + "Mem_" + k][j]) for k in ("weight", "values")}
+    )
+    return m.eval()
+
+
+def external(fit, j, features, scaled):
+    keys, bins, raw = features
+    width = len(fit["outside_0.bias"][j])
+    views = []
+    for key, net in (
+        ("logistic", nn.Linear(3, 1)),
+        ("outside", nn.Sequential(nn.Linear(3, width), nn.Tanh(), nn.Linear(width, 1))),
+    ):
+        net.load_state_dict(
+            {k: torch.from_numpy(fit[key + "_" + k][j]) for k in net.state_dict()}
+        )
+        val, _ = memory(fit, j, key)(keys, bins)
+        x = torch.stack((raw, val, scaled.float()), 1)
+        views.append(net.eval()(x).flatten().double())
+    return torch.stack(views).numpy()
+
+
+def endpoints(fit, j, features):
+    keys, bins, raw = features
+    m = memory(fit, j, "joint")
+    pos, att = m(keys, bins)
+    neg = (att * m.values.tanh()[bins ^ 8]).sum(1)
+    return torch.stack([torch.stack([raw, pos], 1), torch.stack([-raw, neg], 1)], 1)
 
 
 @torch.no_grad()
-def run(
-    name,
-    model,
-    path,
-    out,
-    *,
-    start_id=6097,
-    tag="fresh",
-    registration=REG,
-    source=SOURCE,
-    extra=None,
-):
+def evaluate(net, tok, fit, j, a, pre, read):
+    t = perf_counter()
+    x = base.candidates(a, pre)
+    pair = a[pre + "_pair"]
+    module = FreshWrite(torch.from_numpy(fit["directions"][j]))
+    ends = endpoints(fit, j, x)
+    logits = []
+    hidden = []
+    raw = []
+    gap = ratio = 0.0
+    for i in range(0, len(pair), 16):
+        sl = slice(i, i + 16)
+        w = read(pair[sl])
+        u = module(w.x, ends[sl], torch.arange(9)[:, None], w.order)
+        h, y = w.read(u)
+        if not torch.isfinite(y).all() or not torch.equal(u[1], w.x):
+            raise ValueError("Invalid write control")
+        if i % 256 == 0:
+            restored = module(w.x, ends[sl], torch.arange(9)[:, None], w.order)
+            rh, ry = w.read(restored)
+            if not torch.equal(h, rh) or not torch.equal(y, ry):
+                raise ValueError("Inexact replay")
+            hidden.append(h[:3, 0])
+        gap = max(gap, float((y[1] - w.raw).abs().max()))
+        ratio = max(
+            ratio, float((torch.linalg.vector_norm(u - w.x, dim=-1) / w.norm).max())
+        )
+        logits.append(y)
+        raw.append(base.adapter.balance(w.raw))
+    if gap > 0.001 or ratio > 0.20001:
+        raise ValueError("Frozen baseline or write norm")
+    y = torch.cat(logits, 1).numpy()
+    ext = external(fit, j, x, torch.cat(raw) / float(fit["scale"]))
+    live = replay.live(net, tok, read, module, ends, pair, a["prompts"], y, (0, 1, 2))
+    arrays = {
+        "logits": y,
+        "endpoints": ends.numpy(),
+        "external": ext,
+        "hidden": torch.stack(hidden).numpy(),
+    }
+    return (
+        arrays,
+        {"offGap": gap, "ratio": ratio, "live": live, "seconds": perf_counter() - t},
+        module,
+        ends,
+    )
+
+
+def run(name, model, root, out):
     torch.set_num_threads(4)
-    i = {"qwen": 0, "gemma": 1}[name]
-    dest = out / f"rtm-autoresearch-{start_id + i}-prefix-repair-{tag}-{name}.json"
+    num, sha = replay.MODELS[name]
+    dest = out / f"rtm-autoresearch-{num + 53}-prefix-repair-fresh-{name}.json"
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    a = io.load(path, source)
-    m = json.loads(path.read_text())
+    a = io.load(root / "rtm-autoresearch-6223-prefix-repair-fresh-data.json", SOURCE)
+    src = root / f"rtm-autoresearch-{num}-prefix-repair-triplet-{name}.json"
+    fit = io.load(src, sha)
+    prev = json.loads(src.read_text())
+    cap = base.reader.capture
+    net, tok, rev, mapped = cap.read.reader(name, model, out)
     if (
-        m["registration"] != registration
-        or a["prompts"].shape != (12, 6, 2)
-        or "train" in a
-    ):
-        raise ValueError("Unexpected input")
-    net, tok, revision, mapped = reader.capture.read.reader(name, model, out)
-    if (
-        revision != m["revisions"][i]
+        rev != prev["revision"]
         or net.training
         or any(p.requires_grad for p in net.parameters())
     ):
-        raise ValueError("Backbone should be unchanged")
-    versions = [p._version for p in net.parameters()]
-    before = reader.capture.read.ordinary(net, tok)
-    ordinary = reader.ordinary.prompts().ravel()
-    prompts, inverse = np.unique(
-        np.concatenate([a["prompts"].ravel(), ordinary]), return_inverse=True
+        raise ValueError("Unexpected model")
+    before = [p._version for p in net.parameters()]
+    prompts = np.concatenate([a["prompts"], base.fit.ordinary.prompts()])
+    meta, rows = cap.capture(
+        net, tok, {"prompts": prompts.ravel(), "records": np.array(["Error:"])}, name
     )
-    start = perf_counter()
-    meta, rows = reader.capture.capture(
-        net, tok, {"prompts": prompts, "records": np.array(["Error:"])}, name
-    )
-    captured = perf_counter() - start
-    index = inverse[:144].reshape(12, 6, 2)
 
-    def read(idx):
-        return fit.adapter.TwoWrites(
-            net, name, {k: rows[k][idx] for k in reader.FIELDS}, meta
+    def read(ids):
+        idx = 2 * ids[:, None] + np.arange(2)
+        return base.adapter.TwoWrites(
+            net, name, {k: rows[k][idx] for k in base.reader.FIELDS}, meta
         )
 
-    w = read(index[:, 2:].reshape(48, 2))
-    directions = torch.from_numpy(a[name + "_directions"])
-    signals, broken, restored = [
-        torch.from_numpy(fit.memory(a, rows, index, b)).float()
-        for b in (False, True, False)
-    ]
-    torch.testing.assert_close(signals, -broken, atol=1e-6, rtol=0)
-    start = perf_counter()
-    logits, states, gap, ratio = fit.intervene(w, signals, broken, directions, restored)
-    elapsed = perf_counter() - start
-    # Pair two unrelated questions with the first two current records per pair.
-    general = read(inverse[144:].reshape(24, 2))
-    shifted = fit.inputs(
-        general, signals.reshape(12, 4, 2)[:, :2].reshape(24, 2), directions
-    )
-    ordinary_metrics = reader.ordinary.measure(
-        general.raw.numpy(),
-        general.read(general.x)[1].numpy(),
-        general.read(shifted)[1].numpy(),
-    )
-    if ordinary_metrics["flipCount"][1] or ordinary_metrics["maxLogit"][1] > 1e-3:
-        raise ValueError("Off condition changed ordinary choice")
-    details, arrays = (
-        ({}, {})
-        if extra is None
-        else extra(
-            a,
-            rows,
-            index,
-            inverse,
-            w,
-            general,
-            signals,
-            broken,
-            restored,
-            directions,
-            logits,
-        )
-    )
-    selected = [0, 15, 36, 47]
-    strings = a["prompts"][:, 2:].reshape(48, 2)[selected].ravel()
-    checks = []
-    for j, z in ((0, signals), (4, broken)):
-        u = fit.inputs(w, z, directions)[selected].flatten(0, 1).numpy()
-        ref = logits[j, selected].flatten(0, 1).numpy()
-        ids, errs = fit.adapter.tail.live(
-            net, tok, strings, np.stack([u, u]), np.stack([ref, ref]), w.ids
-        )
-        checks.append([len(set(ids)), max(errs)])
-    if min(t[0] for t in checks) < 1 or max(t[1] for t in checks) > 1e-3:
-        raise ValueError("Full-model mismatch")
-    if versions != [p._version for p in net.parameters()] or not torch.equal(
-        before, reader.capture.read.ordinary(net, tok)
+    output = []
+    details = []
+    for j, seed in enumerate(base.SEEDS):
+        stats = {"seed": seed}
+        saved = {}
+        for pre in base.PREFIX:
+            arrays, stats[pre], m, ends = evaluate(net, tok, fit, j, a, pre, read)
+            saved.update({pre + "_" + k: v for k, v in arrays.items()})
+            if pre == "two":
+                saved.update(replay.ordinary(read, m, ends, (0, 1, 2)))
+            print("read", seed, pre, flush=True)
+        output.append(saved)
+        details.append(stats)
+    if before != [p._version for p in net.parameters()] or any(
+        p.grad is not None for p in net.parameters()
     ):
-        raise ValueError("Backbone changed")
+        raise ValueError("Frozen weights changed")
     io.save(
         dest,
         {
-            "run": start_id + i,
+            "run": num + 53,
+            "registration": REG,
+            "sources": [SOURCE, sha],
             "name": name,
-            "registration": registration,
-            "source": source,
-            "revision": revision,
-            "ordinary": [len(before), 0],
-            "live": checks,
-            "captureTime": captured,
-            "interventionTime": elapsed,
-            "offGap": gap,
-            "ratio": ratio,
-            "unique": len(prompts),
+            "revision": rev,
+            "details": details,
             "mapped": mapped,
-            "layout": "R6082 logits order. Both histories and four incidents per pair. Original, reversed and restored states.",
+            "modes": MODES,
             **meta,
-            **details,
+            "layout": "Logits by seed, write mode, row, order, A/B. Endpoint coordinates: current or inverted report, two channels. Hidden states at stride 256 for main and off. External scores: logistic then outside. Ordinary at states reverse, off, normal.",
         },
         {
-            "reverse": inverse,
-            "signals": signals.numpy(),
-            "states": states,
-            "written": logits.numpy(),
-            **arrays,
-            **{k: rows[k] for k in (*reader.FIELDS, "tokens", "lengths")},
-            **{"general_" + k: v for k, v in ordinary_metrics.items()},
+            **{k: np.stack([v[k] for v in output]) for k in output[0]},
+            **{"capture_" + k: rows[k] for k in base.reader.FIELDS},
         },
     )
 
