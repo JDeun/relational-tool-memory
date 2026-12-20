@@ -5200,6 +5200,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6199-환경-전환-전의-판단이-미래에-영향받지-않는지-검산했다)에서 시점별 검산과 경계 시험을 확인한다.
 
+## R6200 판단 방향의 확률과 기억을 쓰는 강도를 분리했다
+
+[검증 기록](experience-trust-followup.md#r6200-판단-방향의-확률과-기억을-쓰는-강도를-분리했다)에서 가중치와 시간 순서를 확인한다.
+
+## R6201 Qwen에서 서른세 가지 기억 강도를 실제 마지막 층에 넣었다
+
+[검증 기록](experience-trust-followup.md#r6201-qwen에서-서른세-가지-기억-강도를-실제-마지막-층에-넣었다)에서 내부 강도별 점수와 실제 주입을 확인한다.
+
+## R6202 Gemma에서 서른세 가지 기억 강도를 실제 마지막 층에 넣었다
+
+[검증 기록](experience-trust-followup.md#r6202-gemma에서-서른세-가지-기억-강도를-실제-마지막-층에-넣었다)에서 내부 강도별 점수와 실제 주입을 확인한다.
+
+## R6203 상태 해상도와 쓰기 강도의 효과를 따로 비교했다
+
+[검증 기록](experience-trust-followup.md#r6203-상태-해상도와-쓰기-강도의-효과를-따로-비교했다)에서 선택과 대조를 확인한다.
+
+## R6204 반전 직후 오류가 줄었고 검사 횟수도 늘었다
+
+[검증 기록](experience-trust-followup.md#r6204-반전-직후-오류가-줄었고-검사-횟수도-늘었다)에서 비용과 검사율을 확인한다.
+
+## R6205 이른 반전과 늦은 반전에서 기존 후보를 같은 시간 순서로 다시 계산했다
+
+[검증 기록](experience-trust-followup.md#r6205-이른-반전과-늦은-반전에서-기존-후보를-같은-시간-순서로-다시-계산했다)에서 대조와 기존 결과 재현을 확인한다.
+
+## R6206 변화 대응은 개선됐지만 평상시 손실로 채택을 보류했다
+
+[검증 기록](experience-trust-followup.md#r6206-변화-대응은-개선됐지만-평상시-손실로-채택을-보류했다)에서 안정 손실과 채택 기준을 확인한다.
+
+## R6207 전환 시점과 모델의 각 강도별 판단을 독립 검산했다
+
+[검증 기록](experience-trust-followup.md#r6207-전환-시점과-모델의-각-강도별-판단을-독립-검산했다)에서 시간 순서와 강도 선택을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7156,6 +7188,14 @@ python research/evaluations/rtm_repair_switch_dense.py
 python research/evaluations/rtm_repair_switch_fixed.py
 python research/evaluations/rtm_repair_switch_detail.py
 python research/evaluations/rtm_repair_switch_verify.py
+python research/evaluations/rtm_repair_scale_plan.py
+# python research/evaluations/rtm_repair_scale_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_scale_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_scale_policy.py
+python research/evaluations/rtm_repair_scale_online.py
+python research/evaluations/rtm_repair_scale_reference.py
+python research/evaluations/rtm_repair_scale_detail.py
+python research/evaluations/rtm_repair_scale_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
