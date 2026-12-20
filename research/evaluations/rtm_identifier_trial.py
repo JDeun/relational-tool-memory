@@ -35,7 +35,7 @@ def _decode(direction, code):
     return int(code != 1 - direction)
 
 
-def _purchase(mask, known):
+def _purchase(mask, known, data):
     # Only the historical tool and its two diagnostics are available to the query.
     reply = np.full((*mask.shape[:2], 2, ITEMS), 2, dtype=np.uint8)
     events = []
@@ -50,7 +50,7 @@ def _purchase(mask, known):
     return reply, np.asarray(events, dtype=str).reshape(-1, len(CHECK_COLUMNS))
 
 
-def _targets(requests):
+def _targets(requests, data):
     truth = np.empty((2, 2, ITEMS), dtype=np.uint8)
     events = []
     for direction, flip, item in np.ndindex(truth.shape):
@@ -72,7 +72,7 @@ def _targets(requests):
     return truth, np.asarray(events, dtype=str)
 
 
-def execute(mask):
+def execute(mask, *, source=data, digest=OLD):
     """Freeze every check before executing any new target operation.
 
     Event rows retain branch identifiers for audit only. Policies receive the
@@ -87,12 +87,12 @@ def execute(mask):
         or (mask.sum(-1) > 12).any()
     ):
         raise ValueError("Expected at most twelve checks per method and direction")
-    requests = base.cases(data.native, data.DEST, OLD)
+    requests = base.cases(source.native, source.DEST, digest)
     if len(requests) != ITEMS or any(
         len(pair) != 2 or len(set(pair)) != 2 for _, _, pair in requests
     ):
         raise ValueError("Invalid historical release")
     known = [(name, pair) for name, _, pair in requests]
-    reply, checks = _purchase(mask, known)
-    truth, targets = _targets(requests)
+    reply, checks = _purchase(mask, known, source)
+    truth, targets = _targets(requests, source)
     return {"reply": reply, "truth": truth, "checks": checks, "targets": targets}
