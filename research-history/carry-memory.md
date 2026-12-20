@@ -4692,6 +4692,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6072-단말-상태부터-다시-계산해-복원의-이득과-손해를-확인했다)에서 같은 이력과 독립 판정의 일치를 확인한다.
 
+## R6073 복원 이후의 관측으로 두 예측을 비교할 새 표본을 만들었다
+
+[검증 기록](experience-trust-followup.md#r6073-복원-이후의-관측으로-두-예측을-비교할-새-표본을-만들었다)에서 과거와 새 이력의 분리를 확인한다.
+
+## R6074 Qwen에서 과거 우선과 균등 재활성화의 예측을 함께 얻었다
+
+[검증 기록](experience-trust-followup.md#r6074-qwen에서-과거-우선과-균등-재활성화의-예측을-함께-얻었다)에서 Qwen의 두 예측을 확인한다.
+
+## R6075 Gemma에서도 원래 전이와 내부 쓰기를 유지했다
+
+[검증 기록](experience-trust-followup.md#r6075-gemma에서도-원래-전이와-내부-쓰기를-유지했다)에서 Gemma의 두 예측을 확인한다.
+
+## R6076 현재까지 관측된 기록으로 두 예측에 줄 비중을 정했다
+
+[검증 기록](experience-trust-followup.md#r6076-현재까지-관측된-기록으로-두-예측에-줄-비중을-정했다)에서 실제 관측과 다음 선택 사이의 순서를 확인한다.
+
+## R6077 재검증은 교체 손해를 일부 줄였지만 고정 혼합 대비 이득이 작았다
+
+[검증 기록](experience-trust-followup.md#r6077-재검증은-교체-손해를-일부-줄였지만-고정-혼합-대비-이득이-작았다)에서 평균 절감과 조건별 손해를 확인한다.
+
+## R6078 관측 전에 쓰인 비중과 채택 기준을 독립 검산했다
+
+[검증 기록](experience-trust-followup.md#r6078-관측-전에-쓰인-비중과-채택-기준을-독립-검산했다)에서 사후 관측 차단과 비용 및 채택 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6521,6 +6545,12 @@ python research/evaluations/rtm_trace_return_feed.py
 python research/evaluations/rtm_trace_return_plan.py
 python research/evaluations/rtm_trace_return_score.py
 python research/evaluations/rtm_trace_return_verify.py
+python research/evaluations/rtm_trace_recheck_feed.py
+# python research/evaluations/rtm_trace_recheck_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6073-prefix-recheck-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_trace_recheck_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6073-prefix-recheck-feed.json "$NEW_OUTPUT"
+python research/evaluations/rtm_trace_recheck_plan.py
+python research/evaluations/rtm_trace_recheck_score.py
+python research/evaluations/rtm_trace_recheck_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
