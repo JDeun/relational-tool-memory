@@ -3184,6 +3184,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [많은 출처에서의 한계 검산](experience-trust-followup.md#r5686-최근-확인-네-건으로는-많은-출처의-유지와-반전-기준을-동시에-만족할-수-없었다)에서 최근에 확인한 기록이 네 건이면 유지와 반전 환경의 채택 조건을 동시에 만족할 수 없음이 드러났다. 결론은 해당 분포와 관측 예산으로 제한된다.
 
+## 신뢰도 검사를 추가하는 비용은 언제 회수되는가
+
+[추가 기록 수와 재사용 횟수별 하한](experience-trust-followup.md#r5687-검증-두-건을-더-얻으면-16회와-64회-재사용할-때-기존-손실-조건을-만족할-수-있었다)에서 분포를 아는 계산에서는 16회나 64회 재사용할 때 두 건을 더 확인하면 기준을 같이 만족할 수 있었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4531,6 +4535,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_bou
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_prior.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_unrelated.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_feasible.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_evidence.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
