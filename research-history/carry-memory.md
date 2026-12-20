@@ -4556,6 +4556,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6038-과거-역할을-완벽하게-알아도-검증-비용을-회수할-수-있는지-계산했다)에서 검증 비용의 영향과 공유 이득이 사라지는 조건을 확인한다.
 
+## R6039 어느 경로로 복구해도 다음 묶음에서 쓸 같은 관측을 얻었다
+
+[검증 기록](experience-trust-followup.md#r6039-어느-경로로-복구해도-다음-묶음에서-쓸-같은-관측을-얻었다)에서 검증 기회를 별도로 쓰지 않고 실제 복구 후 얻는 근거를 확인한다.
+
+## R6040 시간 순서를 지켜 개별 기록과 속성별 통계를 구성했다
+
+[검증 기록](experience-trust-followup.md#r6040-시간-순서를-지켜-개별-기록과-속성별-통계를-구성했다)에서 시점별로 쓴 증거와 자료 분리를 확인한다.
+
+## R6041 Qwen에서 보이지 않는 방향 신뢰도를 추정하도록 학습했다
+
+[검증 기록](experience-trust-followup.md#r6041-qwen에서-보이지-않는-방향-신뢰도를-추정하도록-학습했다)에서 Qwen의 학습 및 정정 결과를 확인한다.
+
+## R6042 Gemma에서 보이지 않는 방향 신뢰도를 추정하도록 학습했다
+
+[검증 기록](experience-trust-followup.md#r6042-gemma에서-보이지-않는-방향-신뢰도를-추정하도록-학습했다)에서 Gemma의 학습 및 정정 결과를 확인한다.
+
+## R6043 이전 묶음까지의 정보만 사용해 공유 여부를 고정했다
+
+[검증 기록](experience-trust-followup.md#r6043-이전-묶음까지의-정보만-사용해-공유-여부를-고정했다)에서 보정과 검사 선택식을 확인한다.
+
+## R6044 신뢰도를 가리자 관계를 구분했지만 관계가 사라진 뒤에도 과거를 썼다
+
+[검증 기록](experience-trust-followup.md#r6044-신뢰도를-가리자-관계를-구분했지만-관계가-사라진-뒤에도-과거를-썼다)에서 관계 판별의 이득과 과도한 공유 실패를 확인한다.
+
+## R6045 실제 거부를 이용한 관측과 미래 정보 차단을 따로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6045-실제-거부를-이용한-관측과-미래-정보-차단을-따로-검산했다)에서 시점과 비용의 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6349,6 +6377,13 @@ python research/evaluations/rtm_peer_plan.py
 python research/evaluations/rtm_peer_score.py
 python research/evaluations/rtm_peer_bound.py
 python research/evaluations/rtm_peer_verify.py
+python research/evaluations/rtm_trace_data.py
+python research/evaluations/rtm_trace_feed.py
+# python research/evaluations/rtm_trace_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6040-prefix-trace-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_trace_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6040-prefix-trace-feed.json "$NEW_OUTPUT"
+python research/evaluations/rtm_trace_plan.py
+python research/evaluations/rtm_trace_score.py
+python research/evaluations/rtm_trace_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
