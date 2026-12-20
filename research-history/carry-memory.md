@@ -3080,6 +3080,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [구간 배치에 따른 정보 차이](experience-trust-followup.md#r5641-같은-48회와-합계-세-개로도-최근-구간을-나누면-평균-오차가-줄었다)에서 세 합계와 네 합계의 예측 및 확인 비용을 비교한다.
 
+## 훈련을 고정하고 구간 길이를 바꾼 내부 순환층
+
+[두 모델의 최근 구간 분할 시험](experience-trust-followup.md#r56425644-최근-기록을-자세히-보존해도-기존-내부-판독은-과거-무시를-넘지-못했다)에서 가중치를 그대로 두고 과거를 더 자세히 기록할 때의 이득과 손해를 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4379,6 +4383,9 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_selectio
 python research/evaluations/rtm_carry_online_budget_confirmation_source_consistency.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_twins.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_resolution.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_layout.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5632-confirmation-source-distilled-qwen.npz research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_layout.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5633-confirmation-source-distilled-gemma.npz research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_layout_audit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
