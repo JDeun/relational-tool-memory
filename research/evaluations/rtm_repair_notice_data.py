@@ -19,13 +19,13 @@ def file(n, label):
 DEST = file(6254, "data")
 
 
-def prompts(f, note):
+def prompts(f, note, tools=tools):
     lead = f"{tools.FAMILIES[f]} update. {note}\nWhich behavior does the ticket ask to check?\n"
     a, b = tools.DESCRIPTIONS[f]
     return [lead + f"A. {x}\nB. {y}\nAnswer:" for x, y in ((a, b), (b, a))]
 
 
-def histories():
+def histories(tools=tools):
     # Two possible deployment histories per memory type. Learn which operation
     # changes from actual before/after receipts, with no future outputs.
     rows = []
@@ -47,28 +47,28 @@ def histories():
     return np.asarray(rows).reshape(6, 2, 2, 9, 2, 3)
 
 
-def report():
+def report_for(n, reg, seed, tools, language):
     text = np.asarray(language.NOTICES)
     if text.shape != (6, 2, 6) or len(np.unique(text)) != 72:
         raise ValueError("Expected distinct texts")
-    rng = np.random.default_rng(SEED)
-    histories_raw = histories()
+    rng = np.random.default_rng(seed)
+    histories_raw = histories(tools)
     past = np.array(
         [
-            [[prompts(f, text[f, j, s]) for j in range(2)] for s in range(2)]
+            [[prompts(f, text[f, j, s], tools) for j in range(2)] for s in range(2)]
             for f in range(6)
         ]
     )
     rows = [(f, j, t) for f, j, t in product(range(6), range(2), range(2, 6))]
     rng.shuffle(rows)
     family = np.array([f for f, j, t in rows])
-    current = np.array([prompts(f, text[f, j, t]) for f, j, t in rows])
+    current = np.array([prompts(f, text[f, j, t], tools) for f, j, t in rows])
     # Only upstream task labels for training families. Scoring joins on text later.
     training = np.array([j for f, j, t in rows if f < 3])
     return {
-        "run": 6254,
-        "registration": REG,
-        "seed": SEED,
+        "run": n,
+        "registration": reg,
+        "seed": seed,
         "families": tools.FAMILIES,
         "calls": histories_raw[..., 0].size * 2,
         "layout": "Shuffled current prompts in both orders and family codes. Training topics for family below three only. Past prompts by family, memory channel (episode, aggregate), historical topic and order. Past receipts by family, linkage, historical topic, trial (0 episode, 1..8 aggregate), operation, input/before/after.",
@@ -81,6 +81,10 @@ def report():
         "ordinary": general.prompts(),
         "cases": np.array(list(product((0, 1), repeat=2))),
     }
+
+
+def report():
+    return report_for(6254, REG, SEED, tools, language)
 
 
 if __name__ == "__main__":
