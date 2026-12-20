@@ -5380,6 +5380,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6244-미루면-남아-있어야-할-검사-기회를-잃어버렸다)에서 오류의 크기를 확인한다.
 
+## R6245 검사를 미룰 때 남은 기회의 가치를 보존했다
+
+[검증 기록](experience-trust-followup.md#r6245-검사를-미룰-때-남은-기회의-가치를-보존했다)에서 수정된 선택표를 확인한다.
+
+## R6246 한 번 검사하면 다음 묶음까지 기다린다
+
+[검증 기록](experience-trust-followup.md#r6246-한-번-검사하면-다음-묶음까지-기다린다)에서 검사 기회와 신뢰 상태의 전이를 확인한다.
+
+## R6247 같은 마흔여덟 번의 검사를 서로 다른 시점에 사용했다
+
+[검증 기록](experience-trust-followup.md#r6247-같은-마흔여덟-번의-검사를-서로-다른-시점에-사용했다)에서 시간 순서별 모의 경로를 확인한다.
+
+## R6248 검사 시점을 고르면 평균은 좋아져도 복귀에 실패할 수 있다
+
+[검증 기록](experience-trust-followup.md#r6248-검사-시점을-고르면-평균은-좋아져도-복귀에-실패할-수-있다)에서 16개 채택 판정을 확인한다.
+
+## R6249 검사를 미룬 경로와 복귀 직후 비용을 독립 검산했다
+
+[검증 기록](experience-trust-followup.md#r6249-검사를-미룬-경로와-복귀-직후-비용을-독립-검산했다)에서 기회 보존과 복귀 비용 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7381,6 +7401,11 @@ python research/evaluations/rtm_repair_timing_plan.py
 python research/evaluations/rtm_repair_timing_kernel.py
 python research/evaluations/rtm_repair_timing_path.py
 python research/evaluations/rtm_repair_timing_diagnose.py
+python research/evaluations/rtm_repair_timing_correct.py
+python research/evaluations/rtm_repair_timing_transition.py
+python research/evaluations/rtm_repair_timing_replay.py
+python research/evaluations/rtm_repair_timing_detail.py
+python research/evaluations/rtm_repair_timing_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

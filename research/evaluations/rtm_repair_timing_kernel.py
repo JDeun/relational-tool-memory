@@ -64,11 +64,11 @@ def paid_kernel(buy, mass, tr):
     return result
 
 
-def report():
+def report_for(run, registration, source, source_run):
     q, x, z, r = [
         io.load(m.DEST, PINS[n])
         for n, m in (
-            (6241, plan),
+            (source_run, source),
             (6226, fresh.policy),
             (6227, fresh.actions),
             (6228, fresh),
@@ -80,11 +80,15 @@ def report():
             pre, q, x, z, r
         )
     return {
-        "run": 6242,
-        "registration": train.REG,
-        "sources": [PINS[n] for n in (6241, 6226, 6227, 6228)],
+        "run": run,
+        "registration": registration,
+        "sources": [PINS[n] for n in (source_run, 6226, 6227, 6228)],
         "layout": "Method, tool, true direction, position, available, state. Kernel ends in next available and state. Costs end in seed, model, reader. Rate equals expected purchases.",
     }, out
+
+
+def report():
+    return report_for(6242, train.REG, plan, 6241)
 
 
 if __name__ == "__main__":

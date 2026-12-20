@@ -35,10 +35,10 @@ def simulate(k, c, r, world):
     return cost, purchase, normal, states
 
 
-def report():
+def report_for(run, registration, source, source_run):
     q, z, r = [
         io.load(m.DEST, PINS[n])
-        for n, m in ((6242, kernel), (6227, fresh.actions), (6228, fresh))
+        for n, m in ((source_run, source), (6227, fresh.actions), (6228, fresh))
     ]
     world = np.stack([prior.shift(z["params"], a, b) for a, b in WINDOWS])
     out = {"world": world}
@@ -67,12 +67,16 @@ def report():
             fixed.append(v.reshape(8, 4, *v.shape[1:]).mean(1))
         out[pre + "_fixed_cost"] = np.stack(fixed)
     return {
-        "run": 6243,
-        "registration": train.REG,
-        "sources": [PINS[n] for n in (6242, 6227, 6228)],
+        "run": run,
+        "registration": registration,
+        "sources": [PINS[n] for n in (source_run, 6227, 6228)],
         "windows": WINDOWS,
         "layout": "Timing, scenario (stable then one changed group, two starts each), cycle, tool. Cost adds seed, model and reader. Fixed averages all phases. Other methods choose online, so no phase average is needed. World retains four copies per start.",
     }, out
+
+
+def report():
+    return report_for(6243, train.REG, kernel, 6242)
 
 
 if __name__ == "__main__":

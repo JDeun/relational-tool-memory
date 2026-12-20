@@ -39216,3 +39216,42 @@ GB10의 Gemma 4 E2B에서 R6171~72의 동결 가중치와 학습된 관계표를
 ### R6245–6249 검사 기회를 정확히 보존한 뒤 같은 기준으로 다시 시험한다
 
 R6240–6243의 비용을 집계하거나 후보를 비교하기 전에 위 불일치를 발견했다. 이전 계획의 가설과 네 가지 방법, 시간 순서, 관측, 검사비, 모델, 16개 비교와 채택 기준을 모두 유지한다. 수정 범위는 검사 기회가 있는 상태에서 미룰 경우 다음 요청에도 기회가 남는다는 점이다. 새 선택표의 12단계와 4단계 기댓값과 절감액이 독립 계산과 일치해야 채점한다. 원래 계획처럼 검사 시점 선택으로 고정 방식보다 비용이 줄어들지만 내부 판독만의 이득은 작을 것으로 예상한다. 기존 경로와 원자료를 재사용하므로 추가 독립 표본으로 세지 않는다.
+
+### R6245 검사를 미룰 때 남은 기회의 가치를 보존했다
+
+[수정 계획](https://github.com/JDeun/relational-tool-memory/commit/7482b4c527e9d4c2d9eb38861771788fb06f8d04)에 따라 같은 학습 분포에서 다시 계산했다. 아직 검사하지 않은 채 이번 요청을 넘기면 다음 요청에도 검사할 수 있다. 검사 기회를 이미 썼다면 다음 네 요청 묶음까지 기다린다. 4단계와 12단계의 두 경우 모두 독립 재귀식의 기댓값과 절감액 차이가 2×10⁻¹² 이내였다. [검증한 선택표를 재실행 전에 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/784d848ba163400b2c2da1d32df8e4589ede43c9)
+
+[계산 코드](../research/evaluations/rtm_repair_timing_correct.py) · [실험 정보](../research/results/rtm-autoresearch-6245-prefix-repair-timing-correct.json) · [원본 배열](../research/results/rtm-autoresearch-6245-prefix-repair-timing-correct.npz)
+
+### R6246 한 번 검사하면 다음 묶음까지 기다린다
+
+R6242와 동일한 전이 계산에 R6245의 선택표를 넣었다. 가능한 모든 상태에서 첫 세 요청 중 검사하면 기회를 소진하고, 이전에 검사했다면 추가 검사가 불가능하다. 네 번째까지 기회를 남겨 두면 반드시 사용한다. 검사를 하면 모든 판독기가 같은 응답으로 수리한다. 응답을 기억에 반영하는 시점은 검사 결정을 내린 뒤다.
+
+[계산 코드](../research/evaluations/rtm_repair_timing_transition.py) · [실험 정보](../research/results/rtm-autoresearch-6246-prefix-repair-timing-transition.json) · [원본 배열](../research/results/rtm-autoresearch-6246-prefix-repair-timing-transition.npz)
+
+### R6247 같은 마흔여덟 번의 검사를 서로 다른 시점에 사용했다
+
+세 도구에 각각 64건을 보내는 과정에서 한 도구의 보고 방향만 13~40번째 또는 21~44번째에 뒤집었다. 검사 48회 중 네 번째 기회까지 미룬 비율은 열두 건을 내다본 규칙에서 53.86%, 네 건을 내다본 규칙에서 26.69%였다. 이 비율은 안정 시나리오 두 개와 변화 시나리오 여섯 개를 같은 비중으로 평균했다. 고정 대조는 검사 위치 네 가지를 균등하게 반영했다. R6224~R6228의 실제 모델 출력과 도구 호출을 재사용해 합성 시간 순서의 기댓값을 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_timing_replay.py) · [실험 정보](../research/results/rtm-autoresearch-6247-prefix-repair-timing-replay.json) · [원본 배열](../research/results/rtm-autoresearch-6247-prefix-repair-timing-replay.npz)
+
+### R6248 검사 시점을 고르면 평균은 좋아져도 복귀에 실패할 수 있다
+
+안정 조건과 변화 조건을 절반씩 반영했다. 요청당 비용은 수리 실패 확률과 검사비의 합이다. 모든 방법이 네 건당 한 번씩 검사하므로 평균 검사비는 0.01이다. 표는 두 시간 순서, 이력 두 길이, Qwen과 Gemma, 두 학습 시드의 16개 조건을 균등하게 평균한 결과다.
+
+| 검사 선택 규칙 | 내부 RTM 비용 | 수리 성공률 | 같은 규칙의 직접 집계 비용 |
+|---|---:|---:|---:|
+| 고정 위치 | 0.20697 | 80.30% | 0.20697 |
+| 불확실한 요청 먼저 | 0.22408 | 78.59% | 0.22408 |
+| 네 요청 예상 | 0.17677 | 83.32% | 0.17677 |
+| 열두 요청 예상, 사전 지정 후보 | 0.18040 | 82.96% | 0.18040 |
+
+주 후보의 평균 비용 절감은 0.02657이었다. 전체 비용, 안정 조건, 반전 구간 기준은 각각 16개 모두 통과했다. 복귀 직후 여덟 건에서 과거 기록이 여섯 개일 때 비용이 0.48079에서 0.50452로 늘어 **종합 8/16 통과**였다. 아홉 개일 때는 0.51705에서 0.49321로 줄었다. 가장 낮은 평균 비용을 낸 네 요청 대조를 사후에 주 후보로 바꾸지 않았다.
+
+같은 검사 정책을 쓴 직접 집계와 동률이어서 **내부 고유 우위는 0/16**이다. 네 정책 전체의 가장 강한 외부 방식보다 주 후보 비용이 평균 0.00363 높았다. 관계 기억만 쓴 경우와도 평균 비용이 같았다. 검사 요청은 공통의 외부 규칙이 골랐다. 이 시험으로 모델이 스스로 최적의 검사 시점을 학습했다고 결론내릴 수 없다. 16개 비교에는 동일한 연산과 응답 분포를 공유한 조건이 포함돼 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_timing_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6248-prefix-repair-timing-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6248-prefix-repair-timing-detail.npz)
+
+### R6249 검사를 미룬 경로와 복귀 직후 비용을 독립 검산했다
+
+[검산기](../research/evaluations/rtm_repair_timing_verify.py)로 무효인 최초 실행을 포함한 R6240~R6248의 저장 자료를 재계산했다. [계획 계산](../research/evaluations/rtm_repair_timing_bellman.py), [상태 분포 전파](../research/evaluations/rtm_repair_timing_check.py), [위치를 고정한 대조](../research/evaluations/rtm_repair_fresh_check.py)를 별도로 구현했다. 모든 도구에서 검사 횟수, 반전 첫 요청까지 사전 상태와 검사 확률, 나머지 도구의 상태와 비용, 구간별 채택 판정이 재현됐다. 같은 도구에서 보지 못한 시간 순서를 사용한 검증이며 새 백본과 새로운 도구군으로의 일반화를 확인한 시험은 아니다.
