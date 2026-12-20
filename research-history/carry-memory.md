@@ -4076,6 +4076,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [복합 오류 기록](experience-trust-followup.md#r5925-새-도구에서-서로-다른-원인이-같은-첫-오류를-내는-조건을-측정했다)에서 원인별 확률과 개별 확인 전의 경보를 확인한다.
 
+## R5916 Qwen에서 네 배로 키운 기억 신호를 측정했다
+
+[네 배의 Qwen 신호](experience-trust-followup.md#r5916-qwen에서-네-배로-키운-기억-신호를-측정했다)에서 주입 강도 이외의 조건이 유지되었는지 확인한다.
+
+## R5918 두 모델의 신뢰 판단과 두 강도를 아홉 조건으로 고정했다
+
+[아홉 가지 판독](experience-trust-followup.md#r5918-두-모델의-신뢰-판단과-두-강도를-아홉-조건으로-고정했다)에서 보정과 구매 선택이 채점에 앞서 결정됐는지 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5744,6 +5752,8 @@ python research/evaluations/rtm_amplitude_selection.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_amplitude_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5903-prefix-direction-text.json "$OUT"
 python research/evaluations/rtm_concordance_data.py
 python research/evaluations/rtm_concordance_observe.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_amplitude_run.py qwen "$QWEN" research/results/rtm-autoresearch-5903-prefix-direction-text.json "$OUT"
+python research/evaluations/rtm_amplitude_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

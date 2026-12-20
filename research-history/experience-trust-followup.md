@@ -35991,3 +35991,15 @@ R5918을 채점하기 전에 [상한 검산](../research/evaluations/rtm_amplitu
 [기울기와 역할 검산](../research/evaluations/rtm_concordance_audit.py), [보정과 구매 계획](../research/evaluations/rtm_concordance_plan.py), [조건별 채점](../research/evaluations/rtm_concordance_score.py), [독립 재현](../research/evaluations/rtm_concordance_verify.py)을 두 백본의 예측을 읽기 전에 작성했다. 확인 뒤의 응답만 구매한 문항에 반영하며 이력 철회 및 복원 시 가설 확률과 해당 예측을 재구성한다.
 
 [계산 코드](../research/evaluations/rtm_concordance_observe.py) · [실험 정보](../research/results/rtm-autoresearch-5925-prefix-concordance-alert.json) · [원본 배열](../research/results/rtm-autoresearch-5925-prefix-concordance-alert.npz)
+
+### R5916 Qwen에서 네 배로 키운 기억 신호를 측정했다
+
+[고정한 입력과 구현](https://github.com/JDeun/relational-tool-memory/commit/893638746fea44b01d8b79b9b703a6917a185d9e)으로 R5904의 신호에 곱하는 비율만 0.05에서 0.20으로 바꿨다. 모든 표시에서 쓰기 제거 로짓, 방향, 상태, 키와 주소, 조회 신호와 토큰이 같았다. 8개 표시에서 역할 교환과 복원, 일반 질문 6개의 로짓 불변을 확인했다. 방향 계산 123.32초, 키 생성 60.40초, 세 분기 계산 737.60초, 감사 포함 전체 955.76초다.
+
+[계산 코드](../research/evaluations/rtm_amplitude_run.py) · [실험 정보](../research/results/rtm-autoresearch-5916-prefix-attention-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5916-prefix-attention-qwen.npz)
+
+### R5918 두 모델의 신뢰 판단과 두 강도를 아홉 조건으로 고정했다
+
+[채점 코드 고정](https://github.com/JDeun/relational-tool-memory/commit/cc928e1d7bf44115dbbbc1f3cdb24455af17810c) 뒤 저장한 표시별 로짓에서 R5915의 신뢰 판단에 따라 쓰기 또는 쓰기 제거를 선택했다. 각자 구매에서 무정보는 생략하고 다른 여덟 방식은 12건씩 확인한다. 동일한 신뢰 판단을 받는 외부 혼합이 선택한 tanh 및 코사인 배수는 Qwen (0.25, 0.25), Gemma (0.25, 1)이다. 이전의 48문항에 대한 추가 실험으로, 새로 구성한 R5922의 48문항과 분리했다.
+
+[계산 코드](../research/evaluations/rtm_amplitude_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5918-prefix-amplitude-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5918-prefix-amplitude-plan.npz)
