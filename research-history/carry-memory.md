@@ -2976,6 +2976,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [추가 판독과 제거 시험](experience-trust-followup.md#r5599-직접-계산을-보존하고-내부-기억으로-보완해도-새-조건에서-이득이-사라졌다)에서 복원 검산과 도구 계열을 빼고 비교한 값을 확인한다.
 
+## 과거 규칙의 유효성을 새 관측으로 다시 판단하기
+
+[관측 신뢰도와 양방향 전환 시험](experience-trust-followup.md#r56005603-새-증거가-과거와-충돌할-때-두-모델은-믿음을-양방향으로-바꿀-수-있었다)에서 네 가지 경우와 두 모델의 원본을 확인한다. 저장된 입력과 판독을 사용할 때는 마지막 채점 명령만 실행한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4235,6 +4239,10 @@ python research/evaluations/rtm_carry_online_budget_confirmation_representation_
 python research/evaluations/rtm_carry_online_budget_confirmation_conditional_bound.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_branch_trust.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_additive_trust.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_validity_input.py
+python research/evaluations/rtm_carry_online_budget_confirmation_validity_read.py qwen "$RTM_QWEN" research/results/rtm-autoresearch-5600-confirmation-validity-input.npz research/results
+HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_carry_online_budget_confirmation_validity_read.py gemma "$RTM_GEMMA" research/results/rtm-autoresearch-5600-confirmation-validity-input.npz research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_validity.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
