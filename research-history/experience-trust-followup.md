@@ -34745,3 +34745,17 @@ R5820 방식으로 각 추정 신뢰도와 현재 여덟 문구에서 두 순서
 [등록](https://github.com/JDeun/relational-tool-memory/commit/2dda86f90202cdc7e46df4c9687b434aafdc4213) 후 서로 다른 두 입력과 두 연산 순서, 엄격 여부를 바꿔 64개 원문을 얻었다. 위치와 입력값을 제거했을 때 16개 문구가 서로 다르고 R5807과도 겹치지 않았다. 새 표식에서도 순서를 바꾸면 같은 문구가 반대 단계를 가리켰다. 개발 도구별로 여덟 번의 기록과 다음 일치 여부 4,096세트를 만들었다. 학습용 비트의 변화는 모의 생성했고 오류 문구는 표준 라이브러리에서 실제로 발생시켰다.
 
 [원문과 일치 기록](../research/results/rtm-autoresearch-5821-failure-log-calibration.npz), [설명](../research/results/rtm-autoresearch-5821-failure-log-calibration.json), [순서를 섞은 32개 질문](../research/results/rtm-autoresearch-5821-failure-log-text.npz), [질문 자료 설명](../research/results/rtm-autoresearch-5821-failure-log-text.json)을 보관했다. 모델에는 문구와 질문만 넘긴다. [오류 발생 코드](../research/evaluations/rtm_failure_log_fresh.py), [검산](../tests/test_failure_log_fresh.py), [자료 생성](../research/evaluations/rtm_failure_log_calibration.py)과 [기존 판독기 재사용](../research/evaluations/rtm_failure_log_fresh_read.py)을 고정했다.
+
+### R5822 Qwen3.5 0.8B에서 새 오류 16개의 내부 표현을 고정했다
+
+[동일하게 고정된 문구](https://github.com/JDeun/relational-tool-memory/commit/8fa046a65b789721134a07fad5ec70e3d44af729)에 두 가지 선택지 순서를 적용해 32개 질문을 읽었다. 마지막 MLP의 1024차원 입력과 언어 모델 출력 직전 값을 저장했다. 선택지 두 개의 로짓을 다시 계산한 최대 오차는 2.67×10⁻⁵ 이하였다. 일반 질문 여섯 개의 마지막 토큰 로짓은 실행 전후 같았다. 별도 내부 연산을 시작하기 전의 점검이며 광범위한 일반 능력 보존 시험으로 해석하지 않는다.
+
+[백본 실행 기록](../research/results/rtm-autoresearch-5822-failure-log-qwen.json), [원본 내부 값](../research/results/rtm-autoresearch-5822-failure-log-qwen.npz)을 남겼다.
+
+### R5823 Gemma 4 E2B에서 새 오류 16개의 내부 표현을 고정했다
+
+[동일하게 고정된 문구](https://github.com/JDeun/relational-tool-memory/commit/8fa046a65b789721134a07fad5ec70e3d44af729)에 두 가지 선택지 순서를 적용해 32개 질문을 읽었다. 마지막 MLP의 1536차원 입력과 언어 모델 출력 직전 값을 저장했다. 선택지 두 개의 로짓을 다시 계산한 최대 오차는 1.38×10⁻⁵ 이하였다. 일반 질문 여섯 개의 마지막 토큰 로짓은 실행 전후 같았다. 별도 내부 연산을 시작하기 전의 점검이며 광범위한 일반 능력 보존 시험으로 해석하지 않는다.
+
+[백본 실행 기록](../research/results/rtm-autoresearch-5823-failure-log-gemma.json), [원본 내부 값](../research/results/rtm-autoresearch-5823-failure-log-gemma.npz)을 남겼다.
+
+이어서 [질문 순서 복원](../research/evaluations/rtm_failure_log_packed.py)으로 두 모델의 입력과 개발 자료만 한 묶음으로 만들었다. [어댑터 입력 설명](../research/results/rtm-autoresearch-5824-failure-log-packed.json), [학습용 자료](../research/results/rtm-autoresearch-5824-failure-log-packed.npz), [전이 자료 생성](../research/evaluations/rtm_failure_log_blind.py), [미공개 변수 없는 관측 입력 설명](../research/results/rtm-autoresearch-5824-failure-log-blind.json), [관측 8,192묶음](../research/results/rtm-autoresearch-5824-failure-log-blind.npz)을 고정했다. [동결 층 실행](../research/evaluations/rtm_failure_log_inject.py), [기억 계산과 판독](../research/evaluations/rtm_failure_log_kernel.py), [선택 정책](../research/evaluations/rtm_failure_log_transfer.py), [가중 학습 검산](../tests/test_failure_log_kernel.py), [원인 조합 전수 검산](../tests/test_failure_log_transfer.py)도 평가 전에 고정했다.

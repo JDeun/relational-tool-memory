@@ -3680,6 +3680,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5821의 새 오류 쌍](experience-trust-followup.md#r5821-새-표준-라이브러리-오류와-신뢰도-학습-자료를-분리했다)에서 학습용 이력과 모델에 전달할 자료를 분리했다.
 
+## Qwen3.5 0.8B의 새 문구 판독
+
+[R5822 실행](experience-trust-followup.md#r5822-qwen35-08b에서-새-오류-16개의-내부-표현을-고정했다)에서 학습 자료와 분리해 16개 문구의 두 질문 순서를 읽었다.
+
+## Gemma 4 E2B의 새 문구 판독
+
+[R5823 실행](experience-trust-followup.md#r5823-gemma-4-e2b에서-새-오류-16개의-내부-표현을-고정했다)에서 학습 자료와 분리해 16개 문구의 두 질문 순서를 읽었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5222,6 +5230,10 @@ python research/evaluations/rtm_failure_log_selective.py
 python -m unittest discover -s tests -p 'test_failure_log_selective.py'
 python research/evaluations/rtm_failure_log_calibration.py
 python -m unittest discover -s tests -p 'test_failure_log_fresh.py'
+python research/evaluations/rtm_failure_log_fresh_read.py qwen "$QWEN" research/results/rtm-autoresearch-5821-failure-log-text.json "$NEW_QWEN_OUT"
+python research/evaluations/rtm_failure_log_fresh_read.py gemma "$GEMMA" research/results/rtm-autoresearch-5821-failure-log-text.json "$NEW_GEMMA_OUT"
+python research/evaluations/rtm_failure_log_packed.py
+python research/evaluations/rtm_failure_log_blind.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
