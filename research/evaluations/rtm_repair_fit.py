@@ -61,7 +61,7 @@ def inputs(w, signals, directions):
     )
 
 
-def train(w, signals, target):
+def train(w, signals, target, transform=inputs):
     torch.manual_seed(SEED)
     weight = nn.Parameter(torch.randn(2, w.x.shape[-1]) * 0.1)
     opt = torch.optim.Adam([weight], lr=0.04)
@@ -69,7 +69,7 @@ def train(w, signals, target):
     start = perf_counter()
     for _ in range(48):
         opt.zero_grad()
-        values = inputs(w, signals[:32], nn.functional.normalize(weight, dim=1))
+        values = transform(w, signals[:32], nn.functional.normalize(weight, dim=1))
         logits = adapter.balance(w.read(values)[1])
         loss = nn.functional.binary_cross_entropy_with_logits(logits, target.double())
         if not torch.isfinite(loss):
@@ -94,11 +94,12 @@ def external(w, signals, target):
     times = {}
     for name in ("logistic", "outside"):
         torch.manual_seed(SEED)
-        width = (2 * w.x.size(-1) - 1) // 5
+        size = x.shape[1]
+        width = (2 * w.x.size(-1) - 1) // (size + 2)
         model = (
-            nn.Linear(3, 1)
+            nn.Linear(size, 1)
             if name == "logistic"
-            else nn.Sequential(nn.Linear(3, width), nn.Tanh(), nn.Linear(width, 1))
+            else nn.Sequential(nn.Linear(size, width), nn.Tanh(), nn.Linear(width, 1))
         )
         opt = torch.optim.Adam(model.parameters(), lr=0.04)
         curve = []
