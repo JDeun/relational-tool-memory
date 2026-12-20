@@ -3624,6 +3624,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [여덟 구현의 실제 예외와 합성 출처 조건](experience-trust-followup.md#r5807-과거-실패-문구가-검사-대상-선택을-바꿀-수-있는-정보인지-확인했다)에서 문구의 의미를 정확히 알고 출처가 75% 일치한다면 0.010073 개선할 여지가 있다.
 
+## 오류의 의미를 묻는 두 선택지
+
+[두 모델에 제공할 문구](experience-trust-followup.md#r5808-두-선택지-순서를-바꿔도-같은-오류를-읽는지-확인할-입력을-고정했다)에서 구현 정보와 정답을 제외하고 각 문구를 두 순서로 읽는다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5142,6 +5146,8 @@ python research/evaluations/rtm_regex_adaptive_score.py
 python -m unittest discover -s tests -p 'test_regex_adaptive_score.py'
 python research/evaluations/rtm_failure_log_ceiling.py
 python -m unittest discover -s tests -p 'test_failure_log*.py'
+python research/evaluations/rtm_failure_log_prompt.py
+python -m unittest discover -s tests -p 'test_failure_log_prompt.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
