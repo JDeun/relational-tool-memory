@@ -4824,6 +4824,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6105-모델의-표현과-갱신-결과를-독립-계산으로-대조했다)에서 관측과 독립 검산 결과를 확인한다.
 
+## R6106 과거 예외와 수리 대상의 현재 연결만 대조에 제공했다
+
+[검증 기록](experience-trust-followup.md#r6106-과거-예외와-수리-대상의-현재-연결만-대조에-제공했다)에서 정책에 허용한 정보와 같은 검사 위치를 확인한다.
+
+## R6107 관측으로 지지된 연결에 다른 사본의 순서를 맞췄다
+
+[검증 기록](experience-trust-followup.md#r6107-관측으로-지지된-연결에-다른-사본의-순서를-맞췄다)에서 사본 대조와 정보 가림 조건을 확인한다.
+
+## R6108 같은 출처 안에서 부분 오류를 줄였지만 외부 판독도 개선됐다
+
+[검증 기록](experience-trust-followup.md#r6108-같은-출처-안에서-부분-오류를-줄였지만-외부-판독도-개선됐다)에서 부분 반전의 개선과 직접 대조를 확인한다.
+
+## R6109 같은 연결을 가려서 정정 전파가 중단되는지 확인했다
+
+[검증 기록](experience-trust-followup.md#r6109-같은-연결을-가려서-정정-전파가-중단되는지-확인했다)에서 사본을 식별할 수 없는 경우의 동작을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6686,6 +6702,10 @@ python research/evaluations/rtm_repair_source_actions.py
 python research/evaluations/rtm_repair_source_score.py
 python research/evaluations/rtm_repair_source_detail.py
 python research/evaluations/rtm_repair_source_verify.py
+python research/evaluations/rtm_repair_align_plan.py
+python research/evaluations/rtm_repair_align_actions.py
+python research/evaluations/rtm_repair_align_score.py
+python research/evaluations/rtm_repair_align_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
