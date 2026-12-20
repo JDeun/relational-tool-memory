@@ -3444,6 +3444,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5762a 공개 실행 이력](experience-trust-followup.md#r5762a-두-외부-프로젝트의-과거-관측으로-1519건을-고정했다)에서 이전 작업과 커밋 중복이 없는 평가용 입력 1,519건을 준비했다. Ruff는 보완 시험이다.
 
+## Qwen의 외부 프로젝트 예측
+
+[R5763 동결 전이](experience-trust-followup.md#r5763-qwen의-외부-프로젝트-예측을-고정했다)에서 두 프로젝트에서 가중치 변경 없이 1,519행의 예측을 고정했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4869,6 +4873,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_covarian
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_verify.py gemma research/results/rtm-autoresearch-5760-confirmation-source-ci_class-gemma.json
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_transfer.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5759-confirmation-source-ci_class-qwen.npz research/results/rtm-autoresearch-5762-confirmation-source-ci_holdout_inputs.npz "$QWEN_HOLDOUT" --inputs-lock a59cdb8a99d4559bdb8faf0eb02d9caa9aef65d8e942703ddd4eed16b30ae314 --weights-lock f32944a1a73f0d48a6f11a3df46744f3ead6c4e1e84f9323614a063deb7ca5c1
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_verify.py qwen research/results/rtm-autoresearch-5763-confirmation-source-ci_holdout-qwen.json
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

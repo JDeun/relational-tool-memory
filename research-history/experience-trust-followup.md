@@ -33641,3 +33641,9 @@ R5762a에서 날짜, 시간대, 커밋, 정답 기준과 비교 방법은 그대
 기존 1,457개 커밋과 중복된 항목은 없었고 두 평가 집합 사이에도 같은 커밋은 없었다. 같은 조직의 도구들인 만큼 인프라와 시간대에 따른 상관은 남아 있을 수 있다. 대상은 관측 기간 끝까지 완료된 성공·실패 기록이다. 이 기준은 사후 표본 선택이며 취소, 재시도, 진행 중인 작업 전체에 대해 일반화하지 않는다. 각 저장소의 입력 척도와 지연 임계 시각만 정하고 모델의 가중치와 판단 기준은 그대로 뒀다.
 
 [출처와 제외 수](../research/results/rtm-autoresearch-5762-confirmation-source-ci_holdout_inputs.json), [레이블 열 없는 입력](../research/results/rtm-autoresearch-5762-confirmation-source-ci_holdout_inputs.npz), [수집기](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_capture.py), [재구성](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout.py), [동결 추론](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_transfer.py)을 고정했다. 원장의 해시는 이 단계에 기록하고 원장 자체는 예측 공개 뒤 채점 때 보관한다. 각 행의 상태에는 해당 시점보다 먼저 완료한 결과만 사용했다. 라벨 열을 입력하지 않아도 뒤 행에서 앞선 정답을 유추할 수 있으므로 추론은 다른 행과 상호작용하지 않게 구현했다.
+
+### R5763 Qwen의 외부 프로젝트 예측을 고정했다
+
+[모델에 전달할 입력](https://github.com/JDeun/relational-tool-memory/commit/954c8fa61e5fc82a7eff218cafc73d197029caa0)을 공개한 뒤 R5759의 세 초기값별 가중치를 다시 학습하지 않고 적용했다. 1,519행에 대해 8가지 방식의 분류 점수와 내부 쓰기 및 판독 특징을 보관했다. 각 행은 공유 파라미터와 해당 행의 입력으로만 계산한다. 모델과 직접 대조의 가중치 파일 및 입력 파일 해시를 실행 전후 확인했다.
+
+[출력 검증](../research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_verify.py)에서 입력과 가중치로 재구성한 쓰기는 최대 9.72×10⁻¹⁷, 저장한 판독 특징으로부터 재구성한 분류 점수는 최대 8.89×10⁻¹⁶ 차이가 났다. 일반 입력 여섯 개의 출력이 일치했고 전체 순전파와 캐시 비교 및 기울기 검사를 통과했다. 채점 전에 [실행 기록](../research/results/rtm-autoresearch-5763-confirmation-source-ci_holdout-qwen.json)과 [예측](../research/results/rtm-autoresearch-5763-confirmation-source-ci_holdout-qwen.npz)을 고정한다.
