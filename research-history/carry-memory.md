@@ -3352,6 +3352,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5737 온라인 선택](experience-trust-followup.md#r5737-최근-완료한-예측의-오차로-과거-기록의-비중을-결정했다)에서 고정 비중과 같은 대조를 사용하며 시점별로 과거를 어디까지 볼 수 있었는지 검사한다.
 
+## 두 워크플로의 최근 지연 비율 반영
+
+[R5738 빈도 보정](experience-trust-followup.md#r5738-지연-비율을-바꾸자-예측이-회복됐지만-내부-판독의-추가-이득은-작았다)에서 최근 빈도를 맞춘 효과와 관계 판독의 추가 효과를 나눠 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4750,6 +4754,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_service_
 python research/evaluations/rtm_carry_online_budget_confirmation_source_service_transfer.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_service_mask.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_service_feedback.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_service_replay.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
