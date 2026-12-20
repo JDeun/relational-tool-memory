@@ -128,6 +128,11 @@ def predict(choices, beta, a, p, keep):
 
 
 class Study(g.Study):
+    designs = staticmethod(trust.designs)
+
+    def score(self, i, t, pred, rates, keep, h, p, y, u, v, w, sel):
+        self.measure(i, t, pred, p, y, u, v, w, sel)
+
     def __init__(self, *args):
         super().__init__(*args)
         self.out = np.zeros((*self.out.shape[:-1], len(NAMES)))
@@ -167,7 +172,7 @@ class Study(g.Study):
                 a = g.anchor(q, u, v, x[..., -12:], base, bd, br)
                 at, pt = map(torch.from_numpy, (a[:, keep], p[keep]))
                 common = trust.context(at, pt, age, elapsed)
-                xs = trust.designs(common, features[seed])
+                xs = self.designs(common, features[seed])
                 if train:
                     for n, z in enumerate(xs):
                         r.base.add(
@@ -180,7 +185,7 @@ class Study(g.Study):
                     continue
                 beta = torch.from_numpy(self.beta.mean(0) if self.new else self.beta[i])
                 pred, rates = predict(xs, beta, a, p, keep)
-                self.measure(i, t, pred, p, y, u, v, w, sel)
+                self.score(i, t, pred, rates, keep, h, p, y, u, v, w, sel)
                 act = pred[:-2][:, :, keep]
                 gain = (act - at.numpy()) * (2 * y[keep] - at.numpy() - act)
                 items = np.concatenate((np.ones_like(rates[:1]), rates, gain))

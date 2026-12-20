@@ -2924,6 +2924,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [복귀 실험](experience-trust-followup.md#r5585-새-증거를-본-뒤-첫-확인으로-돌아갈-비율을-학습한-결과)에서 대상과 기준 예측의 범위를 확인한다.
 
+## 늦은 복귀로 가능한 개선량의 상한 구하기
+
+[허용된 시점의 한계](experience-trust-followup.md#r5586-늦은-복귀만-허용하면-두-자료에서-모두-목표가-불가능하다)에서 미래 정답으로만 얻는 상한과 학습한 결과를 구분한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4170,6 +4174,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_cross_direction
 python research/evaluations/rtm_carry_online_budget_confirmation_temporal_input.py
 python research/evaluations/rtm_carry_online_budget_confirmation_temporal_read.py "$RTM_QWEN"
 python research/evaluations/rtm_carry_online_budget_confirmation_temporal_trust.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_temporal_bound.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
