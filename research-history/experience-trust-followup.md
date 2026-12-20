@@ -32774,3 +32774,21 @@ R5717과 동일한 최대 한 번의 검사와 비용 0.06, 관측과 사후 확
 16,384번의 단일 검사와 32,768개 대상의 실제 문자열을 이용했다. 첫 세 시점에서 확인한 검사 방향과 대상 방향을 시간순으로 묶은 64가지 모든 패턴이 나타났다. 패턴별 학습 표본 수는 12~292건이고 네 번째에 두 방향이 일치한 경우는 총 3,065건이다. 네 번째 방향은 학습 표적에만 사용했다. 백본의 학습 코드에는 64개 입력, 해당 패턴의 관측 수, 네 번째에 일치한 수만 전달한다.
 
 [확인 결과](../research/results/rtm-autoresearch-5720-confirmation-source-order_temporal.json)와 [실제 출력과 학습 통계](../research/results/rtm-autoresearch-5720-confirmation-source-order_temporal.npz)를 고정했다. 관련 시험 951개와 Ruff가 통과했고 재실행 JSON SHA-256은 `2ce41af9828c01a3c2d91e11c97425192532d2f146cd60035aa0ac44c5ebc5a7`로 일치했다. [두 모델의 학습 코드](../research/evaluations/rtm_carry_online_budget_confirmation_source_order_temporal_live.py)는 입력 NPZ의 SHA-256을 먼저 검사한다.
+
+### R5721–5723 두 모델에 세 시점을 한꺼번에 쓰고 새 시험의 예측을 고정했다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/d6abff95200d8aaf8d8ef9b88d860961f2ad6801)과 [학습 기록 및 코드](https://github.com/JDeun/relational-tool-memory/commit/679347c5dbdb808ae8027c5651df264f7445b79e)를 고정하고 맥의 Qwen과 GB10의 Gemma에서 동결한 마지막 블록에 두 방향 이력을 썼다. 초기값과 방식별로 각각 97개 계수를 96단계 학습했다. 입력 조합 64가지에 대한 결과를 한꺼번에 계산해 재사용했다.
+
+|확인 항목|Qwen|Gemma|
+|---|---:|---:|
+|내부 결합 학습 시간, 세 초기값 합|8.24초|88.43초|
+|직접 곱과 합 학습 시간, 세 초기값 합|0.095초|0.208초|
+|전체 블록과 단축 계산의 정규화 차이 최댓값|7.37×10⁻¹¹ 이하|1.00×10⁻¹¹ 이하|
+|입력 기울기 검산 최대 상대오차|3.21×10⁻⁸ 이하|1.14×10⁻⁹ 이하|
+|학습 전후 일반 입력 로짓이 달라진 수|0/6|0/6|
+
+같은 CPU 스레드 수 4개와 배정밀도 계산을 사용했다. 학습 시간에는 모델 초기화나 검산을 포함하지 않는다. 두 장치에서 서로 다른 모델을 실행했으므로 이 시간으로 장치의 속도를 비교할 수 없다. 내부 판독의 계산 비용은 같은 호스트의 직접 결합보다 컸다. 여섯 입력만으로 일반 능력 보존을 결론내릴 수 없다. [Qwen 결과](../research/results/rtm-autoresearch-5721-confirmation-source-order_temporal_live-qwen.json)와 [학습 원본](../research/results/rtm-autoresearch-5721-confirmation-source-order_temporal_live-qwen.npz)은 재학습 후 배열 일치를 확인했다. [Gemma 결과](../research/results/rtm-autoresearch-5722-confirmation-source-order_temporal_live-gemma.json)와 [학습 원본](../research/results/rtm-autoresearch-5722-confirmation-source-order_temporal_live-gemma.npz)은 GB10에서 가져온 뒤 양쪽 파일의 해시를 대조했다. 두 모델 모두 대상 방향의 첫 두 시점을 교환했다가 고치면 원래 로짓과의 최대 차이는 0이었다.
+
+전환율 세 조건 각각에 새 이력 2,048개씩을 생성했다. 확정된 과거 공동 변경 18,432건으로부터 각 이력의 세 쌍을 구성하고, 시점별 판독과 직접 계산 대조를 포함해 14개 방식의 검사와 예측을 기록했다. 49,152개 시험 사례에서 내부 후보는 조합에 따라 23,567~24,345번 검사했고, 모든 방식의 중복을 제거한 검사 수는 32,560번이었다. 첫 두 시점의 기록을 복구하면 시험 사례에서도 검사 결정과 예측이 모두 복원됐다. 이 단계에서는 현재 대상 98,304개를 조회하지 않았다.
+
+[고정 결과](../research/results/rtm-autoresearch-5723-confirmation-source-order_timeforecast.json)와 [실제 과거 입력, 검사 및 전체 예측](../research/results/rtm-autoresearch-5723-confirmation-source-order_timeforecast.npz)을 보존했다. 재실행한 예측 JSON SHA-256은 `1a819c2ba6cb86283f406cd0c7c79ea90e21e3121bce26d253b06491311def53`로 일치했다. 관련 시험 962개와 Ruff를 통과했다.

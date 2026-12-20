@@ -3296,6 +3296,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5720 시간순 이력](experience-trust-followup.md#r5720-세-시점의-검사와-대상-기록으로-다음-일치-여부를-학습할-자료를-고정했다)에서 세 시점과 다음 시점의 정답을 분리하고 64개 입력에 대한 학습 통계를 만든다.
 
+## 시간순으로 세 사건을 동시에 쓰는 학습과 예측
+
+[R5721~5723 학습 검산과 예측](experience-trust-followup.md#r57215723-두-모델에-세-시점을-한꺼번에-쓰고-새-시험의-예측을-고정했다)에서 Qwen과 Gemma 학습을 검산하고 새 정답을 보기 전에 예측을 고정했다. 학습 명령은 해당 모델의 로컬 체크포인트와 빈 출력 디렉터리를 지정해 사용한다. 저장한 예측 재현에는 마지막 명령만 필요하다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4673,6 +4677,11 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_pa
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_scored.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_quota.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_temporal.py
+# R5721–5722. Use separate empty output directories for training.
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_temporal_live.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5720-confirmation-source-order_temporal.npz "$QWEN_OUT"
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_temporal_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5720-confirmation-source-order_temporal.npz "$GEMMA_OUT"
+# R5723. Replay from committed model artifacts.
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_timeforecast.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
