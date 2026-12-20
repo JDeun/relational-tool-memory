@@ -5532,6 +5532,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6282-기록별-신뢰도와-두-실제-출력의-성공률을-독립-계산으로-검산했다)에서 전수 검산과 평가 단위를 확인한다.
 
+## R6283 여섯 도구에서 과거에 없던 공지 표현을 시험했다
+
+[검증 기록](experience-trust-followup.md#r6283-여섯-도구에서-과거에-없던-공지-표현을-시험했다)에서 질문의 구성과 재사용 범위를 확인한다.
+
+## R6284 Qwen에서 두 보기 순서의 원래 표현을 저장했다
+
+[검증 기록](experience-trust-followup.md#r6284-qwen에서-두-보기-순서의-원래-표현을-저장했다)에서 현재 공지의 원래 표현을 확인한다.
+
+## R6285 Gemma에서 두 보기 순서의 원래 표현을 저장했다
+
+[검증 기록](experience-trust-followup.md#r6285-gemma에서-두-보기-순서의-원래-표현을-저장했다)에서 현재 공지의 원래 표현을 확인한다.
+
+## R6286 과거 공지에서 외부 보정 강도를 선택했다
+
+[검증 기록](experience-trust-followup.md#r6286-과거-공지에서-외부-보정-강도를-선택했다)에서 이전 자료에서만 정한 비교 방법을 확인한다.
+
+## R6287 Qwen에서 과거 네 문구로 마지막 블록을 보정했다
+
+[검증 기록](experience-trust-followup.md#r6287-qwen에서-과거-네-문구로-마지막-블록을-보정했다)에서 내부 보정과 실제 실행의 일치를 확인한다.
+
+## R6288 Gemma에서 과거 네 문구로 마지막 블록을 보정했다
+
+[검증 기록](experience-trust-followup.md#r6288-gemma에서-과거-네-문구로-마지막-블록을-보정했다)에서 내부 보정과 실제 실행의 일치를 확인한다.
+
+## R6289 새 공지의 정답을 대조하기 전에 여덟 방식의 검사 대상을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6289-새-공지의-정답을-대조하기-전에-여덟-방식의-검사-대상을-고정했다)에서 채점 전 선택과 계산 한도를 확인한다.
+
+## R6290 내부 보정으로 맞힌 만큼 새 오류가 생겼다
+
+[검증 기록](experience-trust-followup.md#r6290-내부-보정으로-맞힌-만큼-새-오류가-생겼다)에서 기존 공지와 새 공지에서 보정 효과의 차이를 확인한다.
+
+## R6291 잘못된 경험을 정정한 뒤 점수와 선택이 돌아왔다
+
+[검증 기록](experience-trust-followup.md#r6291-잘못된-경험을-정정한-뒤-점수와-선택이-돌아왔다)에서 관측 기록 수정과 복원을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7571,6 +7607,15 @@ python research/evaluations/rtm_repair_stream_score.py
 python research/evaluations/rtm_repair_stream_detail.py
 python research/evaluations/rtm_repair_stream_damage.py
 python research/evaluations/rtm_repair_stream_verify.py
+python research/evaluations/rtm_repair_center_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_center_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_center_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_center_calibrate.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_center_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_center_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_center_policy.py
+python research/evaluations/rtm_repair_center_score.py
+python research/evaluations/rtm_repair_center_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -39575,3 +39575,70 @@ GB10의 Gemma에서 R6263~64의 쓰기 방향을 동결하고, 공지를 읽은 
 **비교**. 내부 보정을 생략한 기존 쓰기, 모든 쓰기 제거, 원래 공지 점수에 GRU를 직접 결합한 방법, 과거 네 문구의 평균 점수를 뺀 직접 결합, 보정한 내부 표현의 점수에 GRU를 직접 결합한 방법을 비교한다. 추가로 과거 문구 평균 점수에 곱할 계수를 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5 중에서 모델별로 이전 두 시험의 보류 공지 총 48개에서 해석 정답이 가장 많도록 고른다. 동점이면 작은 값을 쓴다. 이전 두 시험 자료에서 공지 점수·과거 평균·두 과거 문구 투영값에 시그모이드 선형 판독기를 학습하는 대조도 둔다. L2 계수 1, 절편 제외, 표준화 후 합계 손실 뉴턴 갱신 20회로 고정한다. 점수 동률은 첫 동작을 고른다. 모두 같은 관측과 원 모델 보기별 한 번, 추가 마지막 층 두 번 이내의 계산 한도를 둔다. 외부 방식이 추가 실행을 생략할 수 있다.
 
 **판정**. 두 모델에서 각각 주 후보의 공지 대상 해석이 기존보다 최소 2/48 개선되고, 두 시드 모두 검사 후 전체 성공률이 기존 내부 대비 0.01 이상 높고, 도구별 손실이 0.03 이하여야 편향 보정을 채택한다. 내부 고유 우위는 쓰기 제거 대비 0.03, 전체 외부 방법 중 최고 대비 0.01 이상 높고 도구별 외부 대비 손실이 0.02 이하인 경우만 인정한다. 동일한 GRU로 검사했을 때 차이가 없으면 그 사실을 기록한다. 정정 후 점수 복원과 일반 문항의 비활성 경로 보존을 확인한다. 진단용 이전 문구와 현재 문구는 모두 같은 도구의 서로 다른 입력이다.
+
+### R6283 여섯 도구에서 과거에 없던 공지 표현을 시험했다
+
+[실험 전 기준](https://github.com/JDeun/relational-tool-memory/commit/a1c1fd96c4014ff1a7d8566a9c8e4cbae72c8db6)에 따라 이전 두 시험의 보류 도구를 세 쌍씩 모았다. Decimal, URL, SQLite, shlex, textwrap, itertools의 동작을 묻는 [새 공지 48개](../research/evaluations/rtm_repair_center_text.py)를 사용했다. 24개는 사례를 들어 간접적으로 묻고 24개는 두 동작을 언급한다. 한 공지에 보기 순서를 바꾼 두 질문이 있다. 채점 전 입력에는 도구 번호와 질문만 넣었다. 문구 생성 순서와 셔플 시드가 공개되어 완전한 맹검은 아니다. 도구 여섯 쌍의 이전 경험과 실제 관측값을 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_center_data.py) · [실험 정보](../research/results/rtm-autoresearch-6283-prefix-repair-center-data.json) · [원본 배열](../research/results/rtm-autoresearch-6283-prefix-repair-center-data.npz)
+
+### R6284 Qwen에서 두 보기 순서의 원래 표현을 저장했다
+
+로컬에서 Qwen3.5 0.8B의 가중치를 고정하고 새 공지 48개를 두 순서로 읽었다. 한 질문마다 마지막 위치의 잔차, MLP 입력, 게이트와 두 보기 점수를 저장했다. 추가 학습 없이 기존 도구의 과거 표현과 연결할 수 있도록 이전 모델 버전을 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_center_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6284-prefix-repair-center-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6284-prefix-repair-center-qwen.npz)
+
+### R6285 Gemma에서 두 보기 순서의 원래 표현을 저장했다
+
+GB10에서 Gemma 4 E2B의 가중치를 고정하고 새 공지 48개를 두 순서로 읽었다. 한 질문마다 마지막 위치의 잔차, MLP 입력, 게이트와 두 보기 점수를 저장했다. 추가 학습 없이 기존 도구의 과거 표현과 연결할 수 있도록 이전 모델 버전을 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_center_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6285-prefix-repair-center-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6285-prefix-repair-center-gemma.npz)
+
+### R6286 과거 공지에서 외부 보정 강도를 선택했다
+
+이전 두 시험에서 보류했던 공지 48개만 사용했다. 원래 점수에서 과거 평균 점수를 빼는 비율을 모델별로 정했다. Qwen은 0.5를 써서 과거 정답이 37개에서 39개로, Gemma는 0.25를 써서 33개에서 35개로 늘었다. 같은 공지의 원래 점수와 과거 평균 점수, 두 채널의 유사도도 선형 판독기에 학습했다. 이 숫자는 계수를 선택하는 데 사용한 과거 공지의 성적이다.
+
+[계산 코드](../research/evaluations/rtm_repair_center_calibrate.py) · [실험 정보](../research/results/rtm-autoresearch-6286-prefix-repair-center-calibrate.json) · [원본 배열](../research/results/rtm-autoresearch-6286-prefix-repair-center-calibrate.npz)
+
+### R6287 Qwen에서 과거 네 문구로 마지막 블록을 보정했다
+
+로컬의 Qwen3.5 0.8B에서 과거 네 문구에 공통된 잔차 차이의 절반을 두 순서에 반대 부호로 적용했다. 잔차 길이 대비 최대 변화는 6.17%였다. 보정 뒤에는 R6274의 신뢰도에 따라 개별 경험과 관계 기억을 각각 반영했다. 시드별 24개 입력에서 모델 전체에 직접 적용한 점수와 마지막 부분을 다시 계산한 점수의 최대 차이는 0.000021 이하였다. 일반 문항 24개의 이전 캡처에서 두 쓰기를 모두 끄면 두 순서 모두 원래 선택을 유지했다. 자동으로 관련 없는 질문을 걸러내는 능력은 이 조건에서 평가하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_center_run.py) · [실험 정보](../research/results/rtm-autoresearch-6287-prefix-repair-center-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6287-prefix-repair-center-apply-qwen.npz)
+
+### R6288 Gemma에서 과거 네 문구로 마지막 블록을 보정했다
+
+GB10의 Gemma 4 E2B에서 과거 네 문구에 공통된 잔차 차이의 절반을 두 순서에 반대 부호로 적용했다. 잔차 길이 대비 최대 변화는 2.74%였다. 보정 뒤에는 R6274의 신뢰도에 따라 개별 경험과 관계 기억을 각각 반영했다. 시드별 24개 입력에서 모델 전체에 직접 적용한 점수와 마지막 부분을 다시 계산한 점수의 최대 차이는 0.000017 이하였다. 일반 문항 24개의 이전 캡처에서 두 쓰기를 모두 끄면 두 순서 모두 원래 선택을 유지했다. 자동으로 관련 없는 질문을 걸러내는 능력은 이 조건에서 평가하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_center_run.py) · [실험 정보](../research/results/rtm-autoresearch-6288-prefix-repair-center-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6288-prefix-repair-center-apply-gemma.npz)
+
+### R6289 새 공지의 정답을 대조하기 전에 여덟 방식의 검사 대상을 고정했다
+
+[검사 선택 기록](https://github.com/JDeun/relational-tool-memory/commit/2dd7c119e7d88390da733fd5b3b1cc0286e50d4b)에 내부 보정, 기존 내부 쓰기, 쓰기 제거와 외부 방식 다섯 개를 담았다. 내부 보정은 각 보기 순서의 기본 모델 실행 후 마지막 블록 일부를 보정과 쓰기에 한 번씩 더 계산했다. 직접 방식 중 가장 단순한 것은 기본 점수와 같은 신뢰도만 썼다. 계산 한도는 같아도 실제 계산량은 다르다. 수정 전후와 전체 실행을 대조한 비용은 별도 검산에 해당한다.
+
+[계산 코드](../research/evaluations/rtm_repair_center_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6289-prefix-repair-center-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6289-prefix-repair-center-policy.npz)
+
+### R6290 내부 보정으로 맞힌 만큼 새 오류가 생겼다
+
+두 동작 중 한 가지만 확인한 뒤 두 실행 결과를 모두 맞히는 확률을 계산했다. 각 선택에 맞는 이전 검사 응답만 사용했다. 공지별로 네 가지 기억 연결과 세 환경을 같은 비중으로 두고 여섯 번의 관측 순서에는 환경별 확률을 적용했다. 두 시드의 평균이다.
+
+|방법|Qwen 해석 /48|Qwen 두 출력|Gemma 해석 /48|Gemma 두 출력|
+|---|---:|---:|---:|---:|
+|내부 잔차 보정과 쓰기|34|73.9662%|31|72.4027%|
+|기존 내부 쓰기|34|73.9663%|32|72.9245%|
+|쓰기 제거|34|68.7500%|32|68.7500%|
+|원래 점수와 신뢰도 직접 결합|34|73.9667%|32|72.9233%|
+|과거 평균 차감|34|73.9667%|29|71.3583%|
+|과거에 맞춘 비율만큼 차감|33|73.4450%|32|72.9233%|
+|과거에 학습한 선형 판독|32|72.9233%|32|72.9233%|
+|보정된 점수와 신뢰도 직접 결합|34|73.9667%|31|72.4017%|
+
+보정으로 Qwen의 오답 3개를 고쳤으나 원래 맞았던 3개를 틀렸다. Gemma는 9개를 고치고 10개를 새로 틀렸다. 간접 표현과 두 동작이 나온 문구의 정답은 Qwen이 각각 18개와 16개로 유지됐다. Gemma는 각각 19→17개와 13→14개였다. 두 모델은 모두 도구별 최대 하락 폭이 약 3.13%p로 3%p 한도를 넘었다. **내부 보정은 채택하지 않았다.** 같은 조건의 원래 점수 직접 결합과 기존 내부 방식은 두 모델에서 0.002%p 이내였다. 이 정도 차이에 실용적 우위라는 의미를 두지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_center_score.py) · [실험 정보](../research/results/rtm-autoresearch-6290-prefix-repair-center-score.json) · [원본 배열](../research/results/rtm-autoresearch-6290-prefix-repair-center-score.npz)
+
+### R6291 잘못된 경험을 정정한 뒤 점수와 선택이 돌아왔다
+
+기존 R6271에 저장한 세 도구의 과거 검사에서 마지막에 바뀐 동작을 다른 동작으로 바꿨다. 실제 출력 표를 대조해 관측 이력을 다시 만들고 별도의 NumPy 구현으로 신뢰도를 재계산했다. 해당 이력에 맞는 내부 보정 방식의 출력에서 두 동작을 모두 맞힐 확률이 Qwen 73.97→72.52→73.97%, Gemma 72.40→71.39→72.40% 순서로 바뀌었다. 정정 뒤 두 시드 모두 선택과 점수가 원래 값으로 돌아왔다. 이 검사는 64개 이력의 사전 계산 결과를 이용한다. 모델 내부 쓰기를 되돌렸을 때의 은닉 상태와 점수 일치는 R6287~6288에서 별도로 검사했다.
+
+[검산기](../research/evaluations/rtm_repair_center_verify.py)에서 보기 토큰, 모델 버전, 입력 행 재배열, 잔차 보정량, 관측 순서에 따른 확률과 성공 조건을 대조했다. [합성 검사](../tests/test_repair_center.py)도 추가했다. 전체 393,216개 선택은 48개 공지에 두 모델, 두 시드, 여덟 방법, 네 관계 연결, 64개 관측 이력을 적용한 수다. 서로 독립적인 새 사례는 393,216개보다 훨씬 적다. 새 언어 표현에서의 결과만 평가하며 새 도구나 임의의 일반 대화로 확대하지 않는다.
