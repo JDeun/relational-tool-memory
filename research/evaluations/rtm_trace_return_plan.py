@@ -22,35 +22,36 @@ ARMS = (
 )
 
 
-def report():
-    _, k, c = feed.held(io.load(feed.data.DEST, PINS[6039]))
+def forecasts(data_source, k, c, first, label, input_run):
     ab = io.load(old.DEST, PINS[6063])["ab"]
-    fixed = old.control(k, c)[[1, 0], :, 16:].reshape(2, 4, feed.N, 8)
+    fixed = old.control(k, c)[[1, 0], :, 16:].reshape(2, 4, data_source.N, 8)
     results = []
-    for i, name in enumerate(feed.MODELS):
-        path = feed.data.data.file(6068 + i, "return-" + name)
-        raw = io.load(path, PINS[6068 + i])
+    for i, name in enumerate(data_source.MODELS):
+        path = data_source.data.data.file(first + i, label + "-" + name)
+        raw = io.load(path, PINS[first + i])
         meta = json.loads(path.read_text())
         previous, source = old.audit.archived(i)
         if (
             meta["revision"] != source["revision"]
             or meta["name"] != name
-            or meta["registration"] != feed.REG
-            or meta["source"] != PINS[6067]
+            or meta["registration"] != data_source.REG
+            or meta["source"] != PINS[input_run]
             or meta["arms"] != list(ARMS[:7])
         ):
             raise ValueError("Frozen model mismatch")
         for key in ("gate", "mlpInput", "residual", "logits"):
             np.testing.assert_allclose(previous[key], raw[key], rtol=0, atol=1e-5)
-        q = raw["query"][:, np.argsort(feed.order())].reshape(7, 4, feed.N, 8)
+        q = raw["query"][:, np.argsort(data_source.order())].reshape(
+            7, 4, data_source.N, 8
+        )
         for j, key in enumerate(("joint", "direct")):
             t = previous[key + "Dynamics"]
             _, p = old.audit.ref.reference(k, c, t[:4], *t[4:])
             np.testing.assert_allclose(
-                p[:, 16:].reshape(4, feed.N, 8), q[5 + j], atol=1e-11, rtol=0
+                p[:, 16:].reshape(4, data_source.N, 8), q[5 + j], atol=1e-11, rtol=0
             )
         p = old.old.old.predict(q[:5].reshape(5, -1), ab[i, [0, 0, 3, 4, 6]]).reshape(
-            5, 4, feed.N, 8
+            5, 4, data_source.N, 8
         )
         results.append(np.concatenate([p, q[5:], fixed]))
     prob = np.stack(results)
@@ -58,6 +59,12 @@ def report():
         np.testing.assert_array_equal(prob[:, :, 0, :, 0], prob[:, :, wi, :, 0])
     if not np.all((prob >= 0) & (prob <= 1)):
         raise ValueError("Invalid probabilities")
+    return prob
+
+
+def report():
+    _, k, c = feed.held(io.load(feed.data.DEST, PINS[6039]))
+    prob = forecasts(feed, k, c, 6068, "return", 6067)
     return {
         "run": 6070,
         "registration": feed.REG,
