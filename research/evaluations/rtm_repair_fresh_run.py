@@ -16,15 +16,30 @@ SOURCE = "d8d988d84df76be5d7af4319a0349029d337696904649e59f37ea4d4f46a1d60"
 
 
 @torch.no_grad()
-def run(name, model, path, out):
+def run(
+    name,
+    model,
+    path,
+    out,
+    *,
+    start_id=6097,
+    tag="fresh",
+    registration=REG,
+    source=SOURCE,
+    extra=None,
+):
     torch.set_num_threads(4)
     i = {"qwen": 0, "gemma": 1}[name]
-    dest = out / f"rtm-autoresearch-{6097 + i}-prefix-repair-fresh-{name}.json"
+    dest = out / f"rtm-autoresearch-{start_id + i}-prefix-repair-{tag}-{name}.json"
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    a = io.load(path, SOURCE)
+    a = io.load(path, source)
     m = json.loads(path.read_text())
-    if m["registration"] != REG or a["prompts"].shape != (12, 6, 2) or "train" in a:
+    if (
+        m["registration"] != registration
+        or a["prompts"].shape != (12, 6, 2)
+        or "train" in a
+    ):
         raise ValueError("Unexpected input")
     net, tok, revision, mapped = reader.capture.read.reader(name, model, out)
     if (
@@ -73,6 +88,23 @@ def run(name, model, path, out):
     )
     if ordinary_metrics["flipCount"][1] or ordinary_metrics["maxLogit"][1] > 1e-3:
         raise ValueError("Off condition changed ordinary choice")
+    details, arrays = (
+        ({}, {})
+        if extra is None
+        else extra(
+            a,
+            rows,
+            index,
+            inverse,
+            w,
+            general,
+            signals,
+            broken,
+            restored,
+            directions,
+            logits,
+        )
+    )
     selected = [0, 15, 36, 47]
     strings = a["prompts"][:, 2:].reshape(48, 2)[selected].ravel()
     checks = []
@@ -92,10 +124,10 @@ def run(name, model, path, out):
     io.save(
         dest,
         {
-            "run": 6097 + i,
+            "run": start_id + i,
             "name": name,
-            "registration": REG,
-            "source": SOURCE,
+            "registration": registration,
+            "source": source,
             "revision": revision,
             "ordinary": [len(before), 0],
             "live": checks,
@@ -107,12 +139,14 @@ def run(name, model, path, out):
             "mapped": mapped,
             "layout": "R6082 logits order. Both histories and four incidents per pair. Original, reversed and restored states.",
             **meta,
+            **details,
         },
         {
             "reverse": inverse,
             "signals": signals.numpy(),
             "states": states,
             "written": logits.numpy(),
+            **arrays,
             **{k: rows[k] for k in (*reader.FIELDS, "tokens", "lengths")},
             **{"general_" + k: v for k, v in ordinary_metrics.items()},
         },
