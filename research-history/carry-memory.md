@@ -4880,6 +4880,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6119-임계값과-검사-응답-및-표본별-정정-판정을-독립-검산했다)에서 관측 경계와 독립 판정을 확인한다.
 
+## R6120 세 묶음의 같은 여덟 판독을 한 번씩 모았다
+
+[검증 기록](experience-trust-followup.md#r6120-세-묶음의-같은-여덟-판독을-한-번씩-모았다)에서 세 표본에 사용한 판독과 이름을 확인한다.
+
+## R6121 정답을 미리 주고 기존 판독으로 가능한 최고 정답 수를 계산했다
+
+[검증 기록](experience-trust-followup.md#r6121-정답을-미리-주고-기존-판독으로-가능한-최고-정답-수를-계산했다)에서 같은 자료와 검사 횟수에서 이론적 상한을 확인한다.
+
+## R6122 첫 Gemma 시험에서는 네 판독을 어떻게 혼합해도 두 기준을 함께 넘지 못했다
+
+[검증 기록](experience-trust-followup.md#r6122-첫-gemma-시험에서는-네-판독을-어떻게-혼합해도-두-기준을-함께-넘지-못했다)에서 짝 표준오차까지 고려한 제한을 확인한다.
+
+## R6123 합을 기준으로 다시 최적화해 판독 한계를 검산했다
+
+[검증 기록](experience-trust-followup.md#r6123-합을-기준으로-다시-최적화해-판독-한계를-검산했다)에서 경계 사례와 두 최적화 계산의 일치를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6756,6 +6772,10 @@ python research/evaluations/rtm_repair_select_copies.py
 python research/evaluations/rtm_repair_select_align.py
 python research/evaluations/rtm_repair_select_detail.py
 python research/evaluations/rtm_repair_select_verify.py
+python research/evaluations/rtm_repair_oracle_data.py
+python research/evaluations/rtm_repair_oracle_score.py
+python research/evaluations/rtm_repair_oracle_bound.py
+python research/evaluations/rtm_repair_oracle_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
