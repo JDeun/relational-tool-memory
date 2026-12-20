@@ -3564,6 +3564,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [조건부 신뢰도 시험](experience-trust-followup.md#r5792-내부-기억으로-재확인이-늘었지만-보정-전보다-평균-손실이-컸다)에서 내부 보정은 선택적으로 확인할 때 고정 방식보다 좋았지만, 보정 전과 내부 교차항을 제거한 대조를 이기지 못했다.
 
+## 세 가지 신뢰도 보정의 효과
+
+[같은 시험에 대한 기여도 분석](experience-trust-followup.md#r5793-보정이-도움이-된-경우와-손해가-난-경우가-갈렸다)에서 이전과 일치했을 때의 후속 보정은 두 백본 모두 손실을 키웠다. 확인 결정을 바꾼 경우의 손해가 컸다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5043,6 +5047,9 @@ HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_regex_backbone.py gem
 python research/evaluations/rtm_regex_backbone_replay.py research/results/rtm-autoresearch-5791-regex-gemma.json 772f97891e0a0a62a184d71d891a922b959795756847643caa42852b4b5ef5e3
 python research/evaluations/rtm_regex_backbone_score.py
 python -m unittest discover -s tests -p 'test_regex_backbone_score.py'
+python research/evaluations/rtm_regex_attribution.py
+python -m unittest discover -s tests -p 'test_regex_attribution.py'
+python tests/test_regex_gate_bounds.py -v
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
