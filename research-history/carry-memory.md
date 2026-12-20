@@ -3300,6 +3300,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5721~5723 학습 검산과 예측](experience-trust-followup.md#r57215723-두-모델에-세-시점을-한꺼번에-쓰고-새-시험의-예측을-고정했다)에서 Qwen과 Gemma 학습을 검산하고 새 정답을 보기 전에 예측을 고정했다. 학습 명령은 해당 모델의 로컬 체크포인트와 빈 출력 디렉터리를 지정해 사용한다. 저장한 예측 재현에는 마지막 명령만 필요하다.
 
+## 과거 순서가 중요한 경우의 실제 판정
+
+[R5724 시간순 기억 검증](experience-trust-followup.md#r5724-세-사건을-함께-읽자-결합-제거-대조를-이겼지만-순서-패턴-직접-집계가-더-나았다)에서 과거를 함께 읽는 효과와 일치 패턴을 직접 세는 대조의 결과를 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4682,6 +4686,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_te
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_temporal_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5720-confirmation-source-order_temporal.npz "$GEMMA_OUT"
 # R5723. Replay from committed model artifacts.
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_timeforecast.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_timescore.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
