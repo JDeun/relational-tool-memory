@@ -5616,6 +5616,54 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6303-현재-선택만으로는-마지막-쓰기가-직접-계산을-일-퍼센트포인트-앞설-수-없었다)에서 쌍 조건을 적용한 상한과 실제 차이를 확인한다.
 
+## R6304 과거의 판정 기록과 범위가 뒤집히는 새 도구 공지를 분리했다
+
+[검증 기록](experience-trust-followup.md#r6304-과거의-판정-기록과-범위가-뒤집히는-새-도구-공지를-분리했다)에서 도구와 훈련 이력의 분리를 확인한다.
+
+## R6305 Qwen에서 여섯 도구의 두 동작을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6305-qwen에서-여섯-도구의-두-동작을-읽었다)에서 새 공지의 표현과 모델 버전을 확인한다.
+
+## R6306 Gemma에서 여섯 도구의 두 동작을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6306-gemma에서-여섯-도구의-두-동작을-읽었다)에서 새 공지의 표현과 모델 버전을 확인한다.
+
+## R6307 Qwen에 개별 경험과 관계 기억의 쓰기 행렬을 학습시켰다
+
+[검증 기록](experience-trust-followup.md#r6307-qwen에-개별-경험과-관계-기억의-쓰기-행렬을-학습시켰다)에서 두 채널의 학습과 단독 대조를 확인한다.
+
+## R6308 Gemma에 개별 경험과 관계 기억의 쓰기 행렬을 학습시켰다
+
+[검증 기록](experience-trust-followup.md#r6308-gemma에-개별-경험과-관계-기억의-쓰기-행렬을-학습시켰다)에서 두 채널의 학습과 단독 대조를 확인한다.
+
+## R6309 새 도구 응답을 보기 전에 열 가지 검사 방법을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6309-새-도구-응답을-보기-전에-열-가지-검사-방법을-고정했다)에서 검사 전 예측 기록을 확인한다.
+
+## R6310 관측한 동작만 갱신하고 두 동작의 예측을 기록했다
+
+[검증 기록](experience-trust-followup.md#r6310-관측한-동작만-갱신하고-두-동작의-예측을-기록했다)에서 검사 응답과 최종 입력 전 예측을 확인한다.
+
+## R6311 새 행렬은 첫 번째 Qwen 학습에서만 개선 기준에 도달했다
+
+[검증 기록](experience-trust-followup.md#r6311-새-행렬은-첫-번째-qwen-학습에서만-개선-기준에-도달했다)에서 실제 두 결과 및 시드별 개선 판정을 확인한다.
+
+## R6312 관측 정정으로 복원됐지만 무관한 기억을 강제로 쓰면 선택이 바뀌었다
+
+[검증 기록](experience-trust-followup.md#r6312-관측-정정으로-복원됐지만-무관한-기억을-강제로-쓰면-선택이-바뀌었다)에서 정정과 일반 질의 간섭의 차이를 확인한다.
+
+## R6313 검사 선택과 두 실제 출력의 일치를 독립적으로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6313-검사-선택과-두-실제-출력의-일치를-독립적으로-검산했다)에서 정보 분리와 독립 검산을 확인한다.
+
+## R6314 이전과 다른 선택이 늘어난 곳에서 이득과 손실을 나눴다
+
+[검증 기록](experience-trust-followup.md#r6314-이전과-다른-선택이-늘어난-곳에서-이득과-손실을-나눴다)에서 연결이 같은 경우와 다른 경우를 확인한다.
+
+## R6315 두 기억이 충돌할 때만 직접 계산으로 돌아가 봤다
+
+[검증 기록](experience-trust-followup.md#r6315-두-기억이-충돌할-때만-직접-계산으로-돌아가-봤다)에서 사후 분기와 공통 기준의 차이를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7676,6 +7724,18 @@ python research/evaluations/rtm_repair_scope_audit.py
 python research/evaluations/rtm_repair_scope_verify.py
 python research/evaluations/rtm_repair_scope_limit.py
 python research/evaluations/rtm_repair_scope_limit_check.py
+python research/evaluations/rtm_repair_offset_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_offset_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_offset_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_offset_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_offset_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_offset_policy.py
+python research/evaluations/rtm_repair_offset_probe.py
+python research/evaluations/rtm_repair_offset_score.py
+python research/evaluations/rtm_repair_offset_audit.py
+python research/evaluations/rtm_repair_offset_verify.py
+python research/evaluations/rtm_repair_offset_detail.py
+python research/evaluations/rtm_repair_offset_route.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

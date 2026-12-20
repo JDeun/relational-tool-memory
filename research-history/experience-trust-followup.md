@@ -39801,3 +39801,98 @@ R6271의 관측 기록에서 마지막에 달라진 동작을 반대로 바꾸�
 **학습과 대조**. 시드 630402와 630403을 각각 신뢰도 시드 627103, 627104에 붙인다. 시드별 4096개 훈련 문장 번호와 연결을 균등 복원 추출해 기록 순서대로 한 번 학습한다. 내부 행렬은 표준편차 0.01의 정규 초기화, Adam 학습률 0.003, 32건씩 128회 이진 교차 엔트로피로 고정한다. 같은 12개 특징과 배치로 선형층 및 tanh 은닉층 하나인 외부 신경망도 각각 학습한다. 외부 신경망은 내부 행렬의 변수 수를 넘지 않는 최대 너비로 한다. 비교에는 쓰기 제거, R6263~64의 이전 내부 쓰기, 원래 확인 점수 직접 결합, 채널마다 과거 평균을 전부 또는 절반 차감한 직접 결합도 포함한다. 기존 내부 쓰기의 점수 척도는 개발 96건의 제곱평균제곱근으로 한다. 추가로 개별 경험 또는 관계 채널 하나만 남겨 새 내부 쓰기를 분리한다. 검사 동점은 첫 동작이다. 내부 판독의 해석 평가는 두 기억 연결이 모두 정방향일 때 64개 이력의 검사 점수를 세 환경의 이력 확률로 평균해 판정한다.
 
 **기준**. 두 모델과 두 시드에서 각각 이전 내부 쓰기보다 문장 정답 2/48개와 양쪽 정답 2/24쌍 이상 증가, 두 출력 성공률 1%p 이상 상승, 도구별 손실 3%p 이내, 두 단독 채널보다 전체 성공률이 낮지 않아야 채택한다. 내부 고유 이득은 쓰기 제거보다 3%p, 가장 좋은 직접·외부 학습 대조보다 1%p 이상 높고 도구별 외부 손실 2%p 이내일 때만 인정한다. 최신 관측을 뒤집었다가 정정했을 때의 복원, 일반 한영 24문항의 비활성 경로와 무관 기억을 강제 적용했을 때의 영향도 확인한다. 반복 이력은 새로운 독립 표본 수로 세지 않는다.
+
+### R6304 과거의 판정 기록과 범위가 뒤집히는 새 도구 공지를 분리했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/87f2d2921d287d0a12d467b759f34188792eab6e)에 따라 앞선 시험 도구 12개의 공지 96개를 모두 개발용으로 전환했다. R6271에 저장한 과거 설정과 출력으로부터 4,096개 이력의 관측 승자를 다시 구했다. 여섯 번까지는 신뢰도 계산에 쓰고 일곱 번째는 연결 및 문구 정답과 조합해 그 시행에 검사해야 할 대상을 정했다. 이력과 문구를 재조합한 훈련 사례의 수는 독립적인 실제 도구 수와 다르다.
+
+새 [도구 모듈](../research/evaluations/rtm_repair_offset_tools.py)은 경로의 확장자와 공통 경로, 시간과 주 번호, 표준편차와 중앙값, 분수 근사와 표시 방식, 압축 헤더와 읽기 범위, 문자열 유사도와 차이 헤더를 다룬다. 열두 동작 모두 과거 설정에 따라 실제 반환값이 달라졌다. [각 도구의 과거 네 문구와 새 공지 네 쌍](../research/evaluations/rtm_repair_offset_text.py)은 훈련에 사용하지 않았다. 본문으로 정렬한 뒤 섞어서 시험 공지 48개의 정답과 짝 정보는 예측 입력에서 뺐다. 문구 자체는 공개되어 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_data.py) · [실험 정보](../research/results/rtm-autoresearch-6304-prefix-repair-offset-data.json) · [원본 배열](../research/results/rtm-autoresearch-6304-prefix-repair-offset-data.npz)
+
+### R6305 Qwen에서 여섯 도구의 두 동작을 읽었다
+
+로컬의 Qwen3.5 0.8B Base 가중치를 고정했다. 현재 공지 48개와 과거 문구 24개, 한영 일반 문항 24개를 두 보기 순서로 읽은 192개 입력을 저장했다. 확인할 대상만 질문했다. 모델 적재를 포함해 CPU FP32로 약 201초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6305-prefix-repair-offset-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6305-prefix-repair-offset-qwen.npz)
+
+### R6306 Gemma에서 여섯 도구의 두 동작을 읽었다
+
+GB10의 Gemma 4 E2B 가중치를 고정했다. 현재 공지 48개와 과거 문구 24개, 한영 일반 문항 24개를 두 보기 순서로 읽은 192개 입력을 저장했다. 확인할 대상만 질문했다. 모델 적재를 포함해 CPU FP32로 약 50초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6306-prefix-repair-offset-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6306-prefix-repair-offset-gemma.npz)
+
+### R6307 Qwen에 개별 경험과 관계 기억의 쓰기 행렬을 학습시켰다
+
+Qwen3.5 0.8B Base의 기존 개발용 표현에서 현재 점수, 각 기억의 과거 두 점수 평균과 차이의 절반, 과거 표현을 잇는 축에 대한 투영, 현재 점수와 과거 차이 절반의 곱, 상수까지 여섯 신호를 만들었다. 훈련 자료로 크기를 맞춘 뒤 신뢰도 및 과거 변화 방향을 곱했다. 개별 기억과 관계 기억에서 각각 학습한 벡터의 합을 마지막 MLP 입력에 반영했다. 학습한 쓰기 변수는 12,288개이고, 외부 비선형 대조의 은닉 너비는 877이다. 내부 방식과 두 외부 대조에 같은 128개 배치를 제공했다.
+
+두 시드에서 각각 24개 입력에 직접 주입한 전체 모델 출력과 저장된 입력부터 다시 계산한 점수의 최대 오차가 0.000027 이하였다. 두 채널을 하나씩 끌 때는 그대로 학습한 행렬 중 해당 채널을 제외하고 남은 벡터에 같은 길이 제한을 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_run.py) · [실험 정보](../research/results/rtm-autoresearch-6307-prefix-repair-offset-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6307-prefix-repair-offset-apply-qwen.npz)
+
+### R6308 Gemma에 개별 경험과 관계 기억의 쓰기 행렬을 학습시켰다
+
+Gemma 4 E2B의 기존 개발용 표현에서 현재 점수, 각 기억의 과거 두 점수 평균과 차이의 절반, 과거 표현을 잇는 축에 대한 투영, 현재 점수와 과거 차이 절반의 곱, 상수까지 여섯 신호를 만들었다. 훈련 자료로 크기를 맞춘 뒤 신뢰도 및 과거 변화 방향을 곱했다. 개별 기억과 관계 기억에서 각각 학습한 벡터의 합을 마지막 MLP 입력에 반영했다. 학습한 쓰기 변수는 18,432개이고, 외부 비선형 대조의 은닉 너비는 1316이다. 내부 방식과 두 외부 대조에 같은 128개 배치를 제공했다.
+
+두 시드에서 각각 24개 입력에 직접 주입한 전체 모델 출력과 저장된 입력부터 다시 계산한 점수의 최대 오차가 0.000017 이하였다. 두 채널을 하나씩 끌 때는 그대로 학습한 행렬 중 해당 채널을 제외하고 남은 벡터에 같은 길이 제한을 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_run.py) · [실험 정보](../research/results/rtm-autoresearch-6308-prefix-repair-offset-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6308-prefix-repair-offset-apply-gemma.npz)
+
+### R6309 새 도구 응답을 보기 전에 열 가지 검사 방법을 고정했다
+
+[검사 대상 고정](https://github.com/JDeun/relational-tool-memory/commit/1d1251c51156b175dd98854d03a07e2eaf45f46c) 시점에 새 쓰기, 이전 쓰기, 두 단독 기억, 쓰기 제거, 원래 확인 점수, 과거 평균 전부 차감과 절반 차감, 학습된 외부 선형 및 비선형 대조의 선택을 기록했다. 각 방식은 같은 문장, 과거 기록, 동일한 한 번의 검사 기회를 받았다. 두 보기 순서에서 한 번씩 읽고 내부 방식은 마지막 층을 추가로 실행했다. 외부 방식은 이 계산을 생략할 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6309-prefix-repair-offset-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6309-prefix-repair-offset-policy.npz)
+
+### R6310 관측한 동작만 갱신하고 두 동작의 예측을 기록했다
+
+설정별 로컬 기준 호출 24회와 가능한 한 번의 검사 응답 48개를 기록했다. 각 방법은 자신이 선택한 동작의 응답 한 개만 받아 해당 설정을 갱신하고 다른 설정은 이전 값을 유지했다. [두 동작의 설정 예측](https://github.com/JDeun/relational-tool-memory/commit/42acfca5fff5bfaeccebc1c8fc6fbfd216a84471)까지 저장한 뒤에 최종 입력을 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_probe.py) · [실험 정보](../research/results/rtm-autoresearch-6310-prefix-repair-offset-probe.json) · [원본 배열](../research/results/rtm-autoresearch-6310-prefix-repair-offset-probe.npz)
+
+### R6311 새 행렬은 첫 번째 Qwen 학습에서만 개선 기준에 도달했다
+
+새 목표 입력을 24회 실행했다. 검사하지 않은 쪽까지 두 출력이 모두 정확히 맞아야 성공이다. 표에서 각 시드의 문장 정답은 양쪽 기억이 모두 원래 방향일 때 이력별 확률을 적용한 점수의 부호로 판정했다. 쌍은 확인 대상을 뒤집은 문장 두 개를 모두 맞힌 경우다. 두 출력은 모든 연결과 환경을 사용한 두 시드 평균이다.
+
+|방법|Qwen 정답 /48|쌍 /24|두 출력|Gemma 정답 /48|쌍 /24|두 출력|
+|---|---:|---:|---:|---:|---:|---:|
+|새 쓰기 행렬|32, 29|8, 6|72.26%|31, 31|7, 7|71.60%|
+|기존 내부 방식|29, 29|5, 5|71.36%|30, 30|6, 6|71.88%|
+|새 행렬의 개별만|31, 29|8, 5|71.09%|30, 28|6, 4|70.70%|
+|새 행렬의 관계만|31, 32|8, 8|71.68%|29, 28|5, 4|70.51%|
+|쓰기 제거|29, 29|5, 5|68.75%|30, 30|6, 6|68.75%|
+|원래 점수 직접 결합|29, 29|5, 5|71.36%|30, 30|6, 6|71.88%|
+|과거 평균 차감|33, 33|10, 10|72.76%|30, 29|6, 5|70.98%|
+|과거 평균 절반 차감|29, 29|5, 5|71.54%|30, 29|6, 5|71.58%|
+|외부 선형|30, 30|7, 6|71.40%|28, 25|4, 2|70.77%|
+|외부 비선형|31, 31|7, 8|71.68%|28, 32|4, 8|70.83%|
+
+Qwen 첫 시드에서 기존 내부 방식보다 1.46%p 올랐다. 가장 높은 직접 계산과는 0.016%p 차이라 고유 이득 기준 1%p에 못 미쳤다. 두 번째 시드에서는 기존 내부 방식 대비 0.34%p, Gemma에서는 −0.27%p와 −0.28%p였다. 두 모델과 두 시드에 공통으로 적용할 변경은 채택하지 않았다.
+
+첫 채점에서 불리언 인덱스와 정수 인덱스를 한 번에 사용하자 도구별 문장 축이 앞으로 이동했다. 결과를 저장하기 전 중단하고 동작을 선택한 뒤 문장을 선택하도록 계산 순서를 수정했다. 고정한 예측과 판정 기준은 유지했다. 다시 호출한 목표는 같은 결정적 로컬 함수와 입력이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_score.py) · [실험 정보](../research/results/rtm-autoresearch-6311-prefix-repair-offset-score.json) · [원본 배열](../research/results/rtm-autoresearch-6311-prefix-repair-offset-score.npz)
+
+### R6312 관측 정정으로 복원됐지만 무관한 기억을 강제로 쓰면 선택이 바뀌었다
+
+과거의 최신 관측을 뒤집었다가 복구했다. 두 결과를 함께 맞힐 확률은 Qwen 72.26→71.28→72.26%, Gemma 71.60→71.26→71.60%가 됐다. 64개 이력 표에서 정정 후 모든 선택과 점수가 복원됐다. 최신 기록을 바꿔 만든 이력에서 GRU를 다시 계산해 해당 이력의 쓰기와 대응시켰다. 은닉 상태 복원은 표본 문장에서 별도 대조했다.
+
+한영 일반 질문의 두 보기 순서를 모두 맞힌 수는 Qwen 11/24, Gemma 7/24였다. 기억을 끄면 기존 선택이 모두 유지됐다. 도구 기억을 억지로 적용했을 때 두 시드에서 각각 Qwen 11개와 13개, Gemma 7개와 8개 문항의 선택이 한 번 이상 바뀌었다. 원래 두 순서에서 모두 맞힌 것 중 잃은 개수는 각각 1, 2, 0, 1개였다. 관련 없는 기억을 자동으로 걸러야 한다는 한계가 남아 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6312-prefix-repair-offset-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6312-prefix-repair-offset-audit.npz)
+
+### R6313 검사 선택과 두 실제 출력의 일치를 독립적으로 검산했다
+
+[검산기](../research/evaluations/rtm_repair_offset_verify.py)가 [독립 특징 계산](../research/evaluations/rtm_repair_offset_reference.py), 관측 승자와 훈련 목표, 두 외부 신경망과 내부 벡터 표본, 도구별 검사값 및 두 설정 예측, 숨은 상태 경로 전수 계산과 채택 기준을 대조했다. 491,520개 선택은 여섯 도구의 24개 문장 쌍을 반복한 경우다. [특징 시험](../tests/test_repair_offset_reference.py)과 [훈련·판정 시험](../tests/test_repair_offset.py)을 포함한다.
+
+### R6314 이전과 다른 선택이 늘어난 곳에서 이득과 손실을 나눴다
+
+채점 후의 진단이다. 원래 점수 직접 결합 대비 이력 확률을 반영한 선택 차이는 Qwen 27.17%, Gemma 32.22%였다. 이전 R6303과 달리 학습하면서 선택이 실제로 달라졌다. 두 기억의 연결이 일치할 때는 직접 결합 대비 두 출력 성공률이 두 시드 평균 Qwen 1.65%p, Gemma 0.39%p 올랐다. 충돌할 때는 Qwen 0.15%p 상승, Gemma 0.94%p 하락이었다. 연결 방향이 미리 주어진 사례를 쓴 진단이므로 실제로 어떤 기억이 옳은지까지 알려 준 것은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6314-prefix-repair-offset-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6314-prefix-repair-offset-detail.npz)
+
+### R6315 두 기억이 충돌할 때만 직접 계산으로 돌아가 봤다
+
+R6314를 본 뒤 같은 표본에서 갈등이 생긴 경우만 원래 확인 점수와 신뢰도를 직접 결합했다. 같은 규칙을 외부 대조에도 적용했다. Qwen은 새 쓰기만 쓴 72.26%에서 72.18%로 0.07%p 낮아졌고, Gemma는 71.60%에서 72.07%로 0.47%p 높아졌다. 반올림 전 값을 이용했다. 기존 및 같은 분기를 적용한 가장 높은 외부 대조와의 차이는 각각 −0.58%p, +0.19%p였다. 이 사후 결과로는 통과 판정을 변경하지 않는다. 충돌 여부 외에 각 기억이 잘못 연결됐을 가능성을 판단할 근거를 찾아야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_offset_route.py) · [실험 정보](../research/results/rtm-autoresearch-6315-prefix-repair-offset-route.json) · [원본 배열](../research/results/rtm-autoresearch-6315-prefix-repair-offset-route.npz)
