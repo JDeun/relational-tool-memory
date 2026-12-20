@@ -110,6 +110,13 @@ class RelianceTail(unittest.TestCase):
             self.assertEqual(status["totalRows"], 16832)
             self.assertGreater(min(status["gradientSeconds"], status["tailSeconds"]), 0)
             _, grad = _analytic(name, x["mlpInput"], x["residual"], x["gate"])
+            import rtm_reliance_audit as audit
+
+            self.assertGreater(audit.state_cycle(raw), 0)
+            bad = raw["exchangeTrace"].copy()
+            bad[1, 2, 0, 0, 0, 0, 0, 0] += 1
+            with self.assertRaises(AssertionError):
+                audit.state_cycle(dict(raw, exchangeTrace=bad))
             self.assertEqual(raw["grad"].dtype, np.float32)
             np.testing.assert_allclose(grad, raw["grad"], atol=4e-7, rtol=1e-6)
             train = grad[:16].reshape(128, 5)

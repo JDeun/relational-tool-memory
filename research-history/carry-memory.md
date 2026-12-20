@@ -4168,6 +4168,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [새 검사 이력 시험](experience-trust-followup.md#r5941-새-모듈-24개와-검사-이력-처리-규칙을-고정했다)에서 자료 분리와 이력의 생성 가정을 확인한다.
 
+## R5942 Qwen에서 새 도구의 표시와 개별 기록을 독립적으로 인코딩했다
+
+[Qwen 입력 검산](experience-trust-followup.md#r5942-qwen에서-새-도구의-표시와-개별-기록을-독립적으로-인코딩했다)에서 섞은 입력과 원래 로짓 재현을 확인한다.
+
+## R5943 Gemma에서 새 도구의 표시와 개별 기록을 독립적으로 인코딩했다
+
+[Gemma 입력 검산](experience-trust-followup.md#r5943-gemma에서-새-도구의-표시와-개별-기록을-독립적으로-인코딩했다)에서 섞은 입력과 원래 로짓 재현을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5860,6 +5868,8 @@ python research/evaluations/rtm_exemplar_value.py
 python research/evaluations/rtm_exemplar_inspection.py
 python research/evaluations/rtm_exemplar_value_verify.py
 python research/evaluations/rtm_reliance_data.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_reliance_read.py qwen "$QWEN" research/results/rtm-autoresearch-5941-prefix-reliance-text.json "$OUT"
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_reliance_read.py gemma "$GEMMA" research/results/rtm-autoresearch-5941-prefix-reliance-text.json "$OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -144,6 +144,7 @@ def evaluate(net, name, x, meta, related):
     main = extra = 0
     worst = grad_error
     checked = []
+    evidence = []
     for tool in range(_TOOLS):
         inputs = (net, name, x, question, tool, related, d, perm, k, scale)
         roles = np.arange(2)
@@ -152,15 +153,18 @@ def evaluate(net, name, x, meta, related):
         worst = max(worst, error)
         main += y.size // 2
         if tool in (40, 63):
+            states = [h.numpy().copy()]
             for swap in (True, False):
                 roles = roles[::-1].copy()
                 yy, hh, ss, error = _replay(*inputs, roles)
                 worst = max(worst, error)
+                states.append(hh.numpy().copy())
                 extra += yy.size // 2
                 if not torch.equal(hh, h.flip(2) if swap else h):
                     raise ArithmeticError("Failed exchange or restoration")
                 np.testing.assert_array_equal(yy, y[:, ::-1] if swap else y)
                 np.testing.assert_array_equal(ss, s[:, ::-1] if swap else s)
+            evidence.append(np.stack(states))
             checked.append(tool)
     status = {
         "replayError": worst,
@@ -176,6 +180,7 @@ def evaluate(net, name, x, meta, related):
     }
     return status, {
         "logits": logits,
+        "exchangeTrace": np.stack(evidence),
         "grad": grad,
         "sensitivity": k,
         "direction": d,

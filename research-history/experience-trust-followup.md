@@ -36258,3 +36258,17 @@ R5936의 결과를 본 뒤 같은 24개 도구를 다시 분석한다. 새로운
 모델에는 192개 질문 표시와 144개 개별 기록의 텍스트만 전달한다. [학습용 판독](../research/evaluations/rtm_reliance_links.py)과 [이력 필터](../research/evaluations/rtm_reliance_filter.py)를 구분했다. 여덟 번의 과거 보고가 모두 맞았을 때와 틀렸을 때를 포함해 일곱 정책과 256가지 이력 전부를 보존한다. [과거 관측 정보](../research/results/rtm-autoresearch-5941-prefix-observations.json)와 모델용 입력을 구분한다.
 
 [계산 코드](../research/evaluations/rtm_reliance_data.py) · [실험 정보](../research/results/rtm-autoresearch-5941-prefix-reliance-text.json) · [원본 배열](../research/results/rtm-autoresearch-5941-prefix-reliance-text.npz)
+
+### R5942 Qwen에서 새 도구의 표시와 개별 기록을 독립적으로 인코딩했다
+
+[고정된 입력](https://github.com/JDeun/relational-tool-memory/commit/64a43776d35d3ec8255184f59b26911b37267d3f)을 로컬 CPU에서 읽었다. 질문 192개 표시 8,964토큰과 개별 기록 144개 2,265토큰을 분리했다. 두 선택지 로짓과 원래 출력 가중치로 재계산한 값 사이의 최대 차이는 0.000029 이하였다. 모델 입력 처리에 257.62초가 걸렸고 여섯 개 일반 질문의 전후 로짓이 같았다. 저장한 모델 상태, 선택지 토큰과 모형 리비전을 기존 자료와 대조했다.
+
+[계산 코드](../research/evaluations/rtm_reliance_read.py) · [실험 정보](../research/results/rtm-autoresearch-5942-prefix-reliance-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5942-prefix-reliance-qwen.npz)
+
+### R5943 Gemma에서 새 도구의 표시와 개별 기록을 독립적으로 인코딩했다
+
+[고정된 입력](https://github.com/JDeun/relational-tool-memory/commit/64a43776d35d3ec8255184f59b26911b37267d3f)을 GB10 CPU에서 읽었다. 질문 192개 표시 9,266토큰과 개별 기록 144개 2,278토큰을 분리했다. 두 선택지 로짓과 원래 출력 가중치로 재계산한 값 사이의 최대 차이는 0.00002223 이하였다. 모델 입력 처리에 286.71초가 걸렸고 여섯 개 일반 질문의 전후 로짓이 같았다. 저장한 모델 상태, 선택지 토큰과 모형 리비전을 기존 자료와 대조했다.
+
+[추가 상태 검산](../research/evaluations/rtm_reliance_audit.py)에서 쓰기 전후와 연결 교환 후 복원을 독립 대조하도록 원본 내부 상태를 추가 저장한다. [검사 계획](../research/evaluations/rtm_reliance_plan.py), [채점](../research/evaluations/rtm_reliance_score.py) 및 [분기별 검산](../research/evaluations/rtm_reliance_enumerate.py)을 예측표를 만들기 전에 구현했다. 66개 파일에서 256개 단위시험과 이전 여덟 재현 절차를 통과했다. 컨테이너의 HTTP 상태 검사는 일괄 계산 시 서버를 띄우지 않아 실패했고, 모델 작업은 정상 종료했다.
+
+[계산 코드](../research/evaluations/rtm_reliance_read.py) · [실험 정보](../research/results/rtm-autoresearch-5943-prefix-reliance-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5943-prefix-reliance-gemma.npz)
