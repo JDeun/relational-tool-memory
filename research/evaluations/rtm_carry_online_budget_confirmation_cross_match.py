@@ -143,7 +143,7 @@ def fit(key, features):
     return coeff
 
 
-def evaluate(key, features, coeff, group, task):
+def evaluate(key, features, coeff, group, task, *, neutral=(3, 7, 8, 9)):
     ids = []
     values = []
     errors = []
@@ -162,7 +162,7 @@ def evaluate(key, features, coeff, group, task):
         values.append(np.stack(part, axis=1))
     rows = np.concatenate(values)
     means = rows.mean(0)
-    for index in (3, 7, 8, 9, *([4] if task else [])):
+    for index in (*neutral, *([4] if task else [])):
         np.testing.assert_allclose(
             rows[:, index],
             np.broadcast_to([0.25, 0.5, 1.0], rows[:, index].shape),

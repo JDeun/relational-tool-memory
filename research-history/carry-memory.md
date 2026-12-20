@@ -2892,6 +2892,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [대응표와 관측 시점 검산](experience-trust-followup.md#r5575-같은-원인-기록을-정답과-오답에-한-번씩-사용한-시험-자료)에서 표본과 조건을 확인한다.
 
+## Qwen 교차 판독을 재현하기
+
+[R5576 Qwen에서 원인 두 개와 관계 두 개를 교차해 읽은 결과](experience-trust-followup.md#r5576-qwen에서-원인-두-개와-관계-두-개를-교차해-읽은-결과)에서 원본과 대조 조건을 확인한다.
+
+## 대칭을 맞춘 연결을 채점하기
+
+[R5578 Qwen에서 원인 기록의 연결을 대칭으로 채점한 결과](experience-trust-followup.md#r5578-qwen에서-원인-기록의-연결을-대칭으로-채점한-결과)에서 원본과 대조 조건을 확인한다.
+
+## 같은 정규화를 두 방식에 적용하기
+
+[R5580 Qwen 내부 반응에 방향 정보를 추가한 결과](experience-trust-followup.md#r5580-qwen-내부-반응에-방향-정보를-추가한-결과)에서 원본과 대조 조건을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4126,6 +4138,10 @@ python research/evaluations/rtm_carry_online_budget_confirmation_order_recovery.
 python research/evaluations/rtm_carry_online_budget_confirmation_read_decomposition.py
 python research/evaluations/rtm_carry_online_budget_confirmation_expected_read.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_cross_input.py
+python research/evaluations/rtm_carry_online_budget_confirmation_cross_read.py qwen "$RTM_QWEN" "research/results/rtm-autoresearch-5575-confirmation-cross-input.npz" research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_cross_reference.py qwen "$RTM_QWEN" "research/results/rtm-autoresearch-5575-confirmation-cross-input.npz" research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_cross_match.py qwen
+python research/evaluations/rtm_carry_online_budget_confirmation_cross_direction.py qwen
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
