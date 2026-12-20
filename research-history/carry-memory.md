@@ -4436,6 +4436,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [예측](experience-trust-followup.md#r6008-같은-정보로-두-검사-결과에-대한-수리-선택을-고정했다)에서 직접 계산과 내부 읽기의 관측 예산을 확인한다.
 
+## R6009 참조 검사 한 번을 공유하면 복구 비용이 줄었지만 이전 경험은 행동을 바꾸지 않았다
+
+[검사 가치](experience-trust-followup.md#r6009-참조-검사-한-번을-공유하면-복구-비용이-줄었지만-이전-경험은-행동을-바꾸지-않았다)에서 과거와 검사 신호의 기여를 비교한다.
+
+## R6010 검사만 쓸 때와 과거를 함께 쓸 때의 확률 차이가 행동에 전해지지 않았다
+
+[사후 분해](experience-trust-followup.md#r6010-검사만-쓸-때와-과거를-함께-쓸-때의-확률-차이가-행동에-전해지지-않았다)에서 공유 검사 비용과 조건부 제곱오차를 확인한다.
+
+## R6011 역할 오즈와 검사 및 수리 결과를 다른 계산으로 검증했다
+
+[검산](experience-trust-followup.md#r6011-역할-오즈와-검사-및-수리-결과를-다른-계산으로-검증했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6198,6 +6210,9 @@ python research/evaluations/rtm_patch_feed.py
 # python research/evaluations/rtm_patch_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6005-prefix-patch-feed.json "$NEW_OUTPUT"
 # python research/evaluations/rtm_patch_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6005-prefix-patch-feed.json "$NEW_OUTPUT"
 python research/evaluations/rtm_patch_plan.py
+python research/evaluations/rtm_patch_score.py
+python research/evaluations/rtm_patch_breakdown.py
+python research/evaluations/rtm_patch_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
