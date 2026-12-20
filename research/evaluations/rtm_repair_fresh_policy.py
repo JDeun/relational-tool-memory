@@ -3,8 +3,8 @@
 import json
 
 import numpy as np
+import rtm_repair_fresh_contrast as run
 import rtm_repair_fresh_data as data
-import rtm_repair_fresh_run as run
 import rtm_repair_triplet_policy as old
 import rtm_repair_write_actions as writes
 
