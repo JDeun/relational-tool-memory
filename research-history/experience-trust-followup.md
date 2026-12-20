@@ -34773,3 +34773,9 @@ R5820 방식으로 각 추정 신뢰도와 현재 여덟 문구에서 두 순서
 실제 체크포인트의 마지막 MLP에서 일괄 계산과 37행마다 추출한 단일 계산의 최대 오차는 2.76×10⁻¹⁴ 이하였다. 최신 기록을 뒤집자 주 후보의 추정 신뢰도가 최대 0.220517만큼 바뀌었고 기록을 바로잡으면 모든 신뢰도와 공동 검사 선택이 정확히 돌아왔다. [13가지 추정법 설명](../research/results/rtm-autoresearch-5825-failure-log-inject-gemma.json)과 [내부 출력 및 판독표](../research/results/rtm-autoresearch-5825-failure-log-inject-gemma.npz)를 저장했다.
 
 [공동 검사 선택](../research/evaluations/rtm_failure_log_plan.py)은 도구 번호와 과거 일치 기록, 상태 이력, 현재 오류 문구를 원래 대응표로 인덱싱한 값만 사용했다. 두 백본의 내적과 학습 결과를 다시 검산하고 기본 커널 이하 여섯 대조의 결과가 일치하는지 확인했다. 검사 결과를 열기 전에 [결정 설명](../research/results/rtm-autoresearch-5825-failure-log-plan.json)과 [묶음별 선택 및 정정 전후 추정치](../research/results/rtm-autoresearch-5825-failure-log-plan.npz)를 고정했다.
+
+### R5826 검사한 도구의 응답만 선택 정책에 공개했다
+
+[사전에 고정한 공동 확인](https://github.com/JDeun/relational-tool-memory/commit/679fda8daf79530d9847e73457e020fb1c01498a)에 따라 기존 순서가 맞는지 새 입력으로 검사했다. 한 방법이라도 구입한 4,282묶음에서 실제 라이브러리를 실행했다. 구입하지 않은 방법에는 2를 넣어 답을 숨겼다. 이후 과거·현재·생략 중 하나를 고정하고 별도의 입력으로 과거 또는 현재 검사에 필요한 설정별 분기 156,914개를 실행했다. 같은 요청은 한 번만 실행하되 손실에는 요청한 각 방법별로 비용을 더한다. 각 분기는 가능한 설정에 따른 응답을 적분하기 위한 자료이며 독립 표본이 아니다.
+
+[실제 연산과 관측 제한](../research/evaluations/rtm_failure_log_probes.py), [실행 설명](../research/results/rtm-autoresearch-5826-failure-log-probes.json), [검사 선택과 분기별 응답](../research/results/rtm-autoresearch-5826-failure-log-probes.npz)을 채점 전에 고정했다.
