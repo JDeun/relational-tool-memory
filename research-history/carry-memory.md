@@ -3460,6 +3460,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5766 공통 검사 조건](experience-trust-followup.md#r5766-과거-오차로-비중을-조절하면-두-작업에서-손실이-줄지만-직접-대조의-우위가-남았다)에서 완료 사례로 비중을 조절한 결과와 수정 방향의 한계를 분석했다.
 
+## 직접 계산 다섯 개와 내부 판독의 추가 효과
+
+[R5767 신호 추가](experience-trust-followup.md#r5767-다섯-가지-직접-계산-위에-내부-결합을-더해도-두-프로젝트의-평균-손실이-줄지-않았다)에서 두 과제에서 확인된 추가 개선이 없어 이 표현의 외부 가중치 탐색을 마쳤다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4891,6 +4895,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_covarian
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_verify.py gemma research/results/rtm-autoresearch-5764-confirmation-source-ci_holdout-gemma.json
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_shrink_score.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_increment.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
