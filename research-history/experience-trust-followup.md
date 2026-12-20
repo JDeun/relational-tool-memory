@@ -35174,3 +35174,9 @@ R5847과 R5852에서는 기본 모델이 답을 고를 때 의미가 드러나�
 **정답과 검사의 분리**. 관측한 연결이 실제 현재 버전에서 바뀔 확률 q=0.25를 고정한다. 가정한 변화는 문장과 독립이다. 관측표 기준 A의 의미 예측을 p라 하면 사전 확률은 q+(1−2q)p다. 알려진 과거 연산을 실행해서 대응만 확인할 경우 p 또는 1−p로 돌아가며, 여전히 새 설명의 의미를 틀릴 수 있다. 확률이 보정됐다는 가정에서 기대 제곱 오차 감소는 q(1−q)(2p−1)²이다. 이 값이 비용 0.04를 넘는 요청을 큰 순서로 최대 12개까지 고른다. 비교는 소수 14자리로 반올림하며 동률은 시드 585301의 순열로 푼다. 기록 없는 질문과 중립은 표를 쓸 수 없으므로 검사하지 않는다. 같은 예산으로 효과가 반대일 수 있는 불확실한 순서의 검사도 진단한다. 과거 표와 다른 새 표가 관측된 경우 해당 기억을 고쳐 원래의 깨끗한 대응에 대한 예측과 순서로 복원되는지 확인한다.
 
 두 관측표 방향 각각에서 유지와 반전의 두 경우를 별도로 실행하고 유지 75%, 반전 25%로 정확히 가중한다. 각 분기의 새 설명이 가리키는 실제 연산은 모든 검사 응답을 얻은 후 별도 표식으로 실행한다. 방법별로 요청한 관측만 쓴다. 주 비용은 계산한 제곱 오차와 검사비의 문항 평균이다. 고유 우위는 두 백본 각각에서 강한 직접 방식들과 내부 쓰기 제거를 포함한 비내부 대조 모두에 대해 0.005 이상 줄이고 도구별 짝 차이에서 표준오차 두 배를 빼도 양수일 때만 인정한다. 대응 지식이 유용하고 확신이 큰 문항에서 검사하는 편이 나을 것으로 예상한다. 동일 정보의 직접 계산까지 넘어설지는 미정이다.
+
+### R5853 과거에 수집한 오류와 식별자 대응을 고정했다
+
+[등록한 설계](https://github.com/JDeun/relational-tool-memory/commit/2b84270aa16bba1405aa15d17e4e98439acb2fe0)에 사용한 새 모듈은 wave, weakref, types, dataclasses, contextlib, enum, logging, plistlib, tokenize, typing, abc, email이다. 앞의 40개 구현과 합쳐 예외 문구 104개와 영어 설명 208개는 각각 고유했다. 새 오류 24개는 검사와 목표의 표식에 쓰일 1,352개 입력에서 정제한 문구가 바뀌지 않았다. 개발용 16개와 이번 12개만 모델에 넣는다. 다른 24개의 중간 시험은 재학습에 활용하지 않는다. 실제 모듈은 메모리 안에서 실행하고 대응의 변화는 실험에서 조작한다.
+
+[연산과 설명](../research/evaluations/rtm_identifier_native.py) · [입력 구성](../research/evaluations/rtm_identifier_data.py) · [관측 원본](../research/results/rtm-autoresearch-5853-identifier-observations.npz) · [모델 입력](../research/results/rtm-autoresearch-5853-identifier-text.npz) · [입력 해시](../research/results/rtm-autoresearch-5853-identifier-text.json) · [검사 정책](../research/evaluations/rtm_identifier_policy.py) · [모델 실행](../research/evaluations/rtm_identifier_read.py)
