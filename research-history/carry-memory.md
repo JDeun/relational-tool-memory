@@ -3280,6 +3280,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5716 피드백 분석](experience-trust-followup.md#r5716-검사와-확정-결과를-짝지어-기억하면-전환-방식의-차이를-배울-수-있었다)에서 공동 변경을 확인한 과거 사례가 있을 때의 기대 손실과 과거 수집 비용을 구분한다.
 
+## 부분적으로 함께 변하는 도구의 예측
+
+[R5717 사전 예측](experience-trust-followup.md#r5717-실제-검사와-확정-이력으로-새-사례-32768건의-예측을-고정했다)에서 새 사례 32,768건의 검사와 예측, 과거 기록 정정 결과를 재현한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4653,6 +4657,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_order_st
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_shift.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_bound.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_feedback.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_paired.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
