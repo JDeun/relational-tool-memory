@@ -3648,6 +3648,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [모델 내부 입력과 개발 사례를 묶은 자료](experience-trust-followup.md#r5813-오류-문구를-읽은-모델-안에서-개별-기록과-설정-간-관계를-구성했다)에서 각각의 사례를 평가할 때 같은 구현의 다른 기록으로 정답을 유추하지 못하도록 했다.
 
+## Qwen3.5 0.8B에서 오류 기록을 정정하면 예측이 돌아오는가
+
+[R5814 동결 MLP 실험](experience-trust-followup.md#r5814-qwen35-08b의-기억-두-종류를-결합하고-정정한-출력을-고정했다)에서 잘못 쓴 개발 기록을 복구하자 모든 판독값이 원래 값과 일치했다.
+
+## Gemma 4 E2B에서 오류 기록을 정정하면 예측이 돌아오는가
+
+[R5815 동결 MLP 실험](experience-trust-followup.md#r5815-gemma-4-e2b의-기억-두-종류를-결합하고-정정한-출력을-고정했다)에서 잘못 쓴 개발 기록을 복구하자 모든 판독값이 원래 값과 일치했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5176,6 +5184,8 @@ python research/evaluations/rtm_failure_log_abstain.py
 python -m unittest discover -s tests -p 'test_failure_log_abstain.py'
 python research/evaluations/rtm_failure_log_memory.py
 python -m unittest discover -s tests -p 'test_failure_log_memory.py'
+python research/evaluations/rtm_failure_log_write.py qwen "$QWEN" research/results/rtm-autoresearch-5813-failure-log-memory.json "$NEW_QWEN_OUT"
+python research/evaluations/rtm_failure_log_write.py gemma "$GEMMA" research/results/rtm-autoresearch-5813-failure-log-memory.json "$NEW_GEMMA_OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

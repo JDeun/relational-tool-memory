@@ -34576,3 +34576,15 @@ F는 각 백본의 실제 동결 마지막 MLP다. 주 후보는 F(x+e+r)에서 
 정정 검사는 첫 개발 사례에 두 번째 문구의 내부 값을 잘못 쓰고 원래 ID에 올바른 벡터를 다시 쓴다. 검색과 두 쓰기, 학습된 판독을 모두 다시 만든다. 11개 판독은 같은 여덟 개 개발 사례와 같은 릿지 계수를 사용한다. F는 체크포인트에서 읽은 동결 마지막 MLP이며 FP64로 계산한다. 모델 전체의 다음 토큰 생성 시험과 구분한다.
 
 [기억 구성과 판독](../research/evaluations/rtm_failure_log_memory.py), [동결 MLP 실행과 정정](../research/evaluations/rtm_failure_log_write.py), [입력 설명](../research/results/rtm-autoresearch-5813-failure-log-memory.json), [순서를 섞은 내부 값](../research/results/rtm-autoresearch-5813-failure-log-memory.npz), [독립 검산](../tests/test_failure_log_memory.py)을 저장했다. 합성 테스트 5건에서 검색 범위, 두 채널의 크기, 입력 정정, 계수 공간과 표본 공간의 회귀 결과를 확인했다.
+
+### R5814 Qwen3.5 0.8B의 기억 두 종류를 결합하고 정정한 출력을 고정했다
+
+[고정한 입력과 실행 코드](https://github.com/JDeun/relational-tool-memory/commit/8984efec11ea9eee91e121153613e9a703534106)를 사용해 맥에서 Qwen3.5 0.8B의 설정과 가중치 해시를 확인하고 23번 층의 동결 MLP를 실행했다. 16개 문구와 두 선택지 순서마다 쓰기 네 조합의 1024차원 출력을 저장했다. 묶어서 계산한 값과 단일 계산의 최대 차이는 1.20×10⁻¹⁴ 이하다. 어느 기억이든 하나를 끄면 상호작용은 정확히 0이었다.
+
+첫 개발 사례를 다음 사례로 덮어쓰자 전이 문구에서 주 후보의 예측 확률이 최대 0.366163만큼 바뀌었다. 원래 기록으로 정정하자 모든 예측이 정확히 복원됐다. 전체 모델의 자유 생성과 분리된 이 검사에서는 입력부터 다시 만든 결과를 비교했다. [실행 기록](../research/results/rtm-autoresearch-5814-failure-log-write-qwen.json)과 [평가 전 출력](../research/results/rtm-autoresearch-5814-failure-log-write-qwen.npz)을 보관했다.
+
+### R5815 Gemma 4 E2B의 기억 두 종류를 결합하고 정정한 출력을 고정했다
+
+[고정한 입력과 실행 코드](https://github.com/JDeun/relational-tool-memory/commit/8984efec11ea9eee91e121153613e9a703534106)를 사용해 GB10에서 Gemma 4 E2B의 설정과 가중치 해시를 확인하고 34번 층의 동결 MLP를 실행했다. 16개 문구와 두 선택지 순서마다 쓰기 네 조합의 1536차원 출력을 저장했다. 묶어서 계산한 값과 단일 계산의 최대 차이는 3.02×10⁻¹⁴ 이하다. 어느 기억이든 하나를 끄면 상호작용은 정확히 0이었다.
+
+첫 개발 사례를 다음 사례로 덮어쓰자 전이 문구에서 주 후보의 예측 확률이 최대 0.156999만큼 바뀌었다. 원래 기록으로 정정하자 모든 예측이 정확히 복원됐다. 전체 모델의 자유 생성과 분리된 이 검사에서는 입력부터 다시 만든 결과를 비교했다. [실행 기록](../research/results/rtm-autoresearch-5815-failure-log-write-gemma.json)과 [평가 전 출력](../research/results/rtm-autoresearch-5815-failure-log-write-gemma.npz)을 보관했다.
