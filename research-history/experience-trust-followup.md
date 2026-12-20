@@ -34739,3 +34739,9 @@ R5820에서는 기록 자체가 과거 상태를 맞힐 확률을 알려줬다. 
 R5820 방식으로 각 추정 신뢰도와 현재 여덟 문구에서 두 순서의 사후확률을 구한다. 각 건마다 과거 또는 현재 검사 하나를 살 수 있다. 공동 검사로 절약될 것으로 예상하는 평균 손실이 0.04/8을 초과할 때만 한 번 더 실행해 실제 순서를 얻는다. 판단을 먼저 고정한 뒤 새 입력으로 실제 검사를 실행한다. 상태별 답은 허용한 항목에만 반영한다. 의사결정과 채점은 분리하며 모의 원인 분포, 실제 연산, 검사 비용을 구분한다. 상태 두 비트의 평균 제곱 오차와 건별 0.04, 공동 0.04/8을 합산한다. 실제 순서를 모른 채 선택한 정책에 대해 가능한 원인별 결과를 가중한다.
 
 두 백본 각각에서 주 후보가 모든 대조보다 건당 0.0001 이상 개선되고 각 짝 차이 평균에서 묶음 단위 표준오차 세 배를 빼도 양수여야 한다. 무정보에서 기록 무시보다 0.001 넘게 나빠지면 경고한다. 진단으로 신뢰도 오차, 검사율과 조건별 점수도 기록한다. 사전 예측은 신뢰도 학습이 고정 75%를 이기지만 동결 MLP 고유 이득은 작아 채택 기준을 통과하지 못할 가능성이 높다는 것이다. 네 구현의 결과를 임의 도구에 일반화하지 않는다.
+
+### R5821 새 표준 라이브러리 오류와 신뢰도 학습 자료를 분리했다
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/2dda86f90202cdc7e46df4c9687b434aafdc4213) 후 서로 다른 두 입력과 두 연산 순서, 엄격 여부를 바꿔 64개 원문을 얻었다. 위치와 입력값을 제거했을 때 16개 문구가 서로 다르고 R5807과도 겹치지 않았다. 새 표식에서도 순서를 바꾸면 같은 문구가 반대 단계를 가리켰다. 개발 도구별로 여덟 번의 기록과 다음 일치 여부 4,096세트를 만들었다. 학습용 비트의 변화는 모의 생성했고 오류 문구는 표준 라이브러리에서 실제로 발생시켰다.
+
+[원문과 일치 기록](../research/results/rtm-autoresearch-5821-failure-log-calibration.npz), [설명](../research/results/rtm-autoresearch-5821-failure-log-calibration.json), [순서를 섞은 32개 질문](../research/results/rtm-autoresearch-5821-failure-log-text.npz), [질문 자료 설명](../research/results/rtm-autoresearch-5821-failure-log-text.json)을 보관했다. 모델에는 문구와 질문만 넘긴다. [오류 발생 코드](../research/evaluations/rtm_failure_log_fresh.py), [검산](../tests/test_failure_log_fresh.py), [자료 생성](../research/evaluations/rtm_failure_log_calibration.py)과 [기존 판독기 재사용](../research/evaluations/rtm_failure_log_fresh_read.py)을 고정했다.

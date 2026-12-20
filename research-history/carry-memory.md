@@ -3676,6 +3676,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5820의 주 시험](experience-trust-followup.md#r5820-과거-기록을-먼저-읽고-필요할-때만-순서를-확인하자-손실이-202-줄었다)에서 공동 확인을 48.20%의 묶음에서만 실행해 예상 손실을 2.02% 줄였다. 분포를 아는 직접 계산의 결과다.
 
+## 한 번도 쓴 적 없는 오류와 제한된 일치 기록 준비
+
+[R5821의 새 오류 쌍](experience-trust-followup.md#r5821-새-표준-라이브러리-오류와-신뢰도-학습-자료를-분리했다)에서 학습용 이력과 모델에 전달할 자료를 분리했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5216,6 +5220,8 @@ python research/evaluations/rtm_failure_log_refine.py
 python -m unittest discover -s tests -p 'test_failure_log_refine.py'
 python research/evaluations/rtm_failure_log_selective.py
 python -m unittest discover -s tests -p 'test_failure_log_selective.py'
+python research/evaluations/rtm_failure_log_calibration.py
+python -m unittest discover -s tests -p 'test_failure_log_fresh.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
