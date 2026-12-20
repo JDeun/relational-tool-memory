@@ -33891,3 +33891,9 @@ R5773과 같은 총손실이 주 지표다. 내부 판독이 보정 전보다 �
 [사전등록](https://github.com/JDeun/relational-tool-memory/commit/4212ec482ae36fe2fee08fcb0270d8e29fa0f539)에 따라 새 개발 8,192건, 시험 2,048건을 만들었다. R5772 이력 10,240건과 새 이력은 중복이 없었다. 마지막 시점의 추정은 R5772에서 저장한 가중치로만 계산했다. 백본 실행 프로그램이 받는 배열은 두 기억의 상태, 관계·일반·제거 순환망 로짓, 개발 이력의 다음 일치 여부, 개발용 검사비 포함 비용표다. 시험의 다음 일치 여부나 유지율은 저장하지 않았다. 오염 및 정정은 새로 이력을 재생했다.
 
 [입력 준비](../research/evaluations/rtm_rounding_backbone_inputs.py)를 두 번 실행한 결과가 같았다. [모델과 보정](../research/evaluations/rtm_rounding_backbone.py), [별도 검산 코드](../research/evaluations/rtm_rounding_backbone_verify.py), [입력 명세](../research/results/rtm-autoresearch-5774-rounding-inputs.json), [고정 배열](../research/results/rtm-autoresearch-5774-rounding-inputs.npz)을 저장했다. [보정층 시험](../tests/test_rounding_backbone.py)과 [독립 검산 시험](../tests/test_rounding_backbone_verify.py)을 포함해 반올림 관련 시험 30건을 통과했다.
+
+### R5775 Qwen에서 기억 두 채널의 상호작용과 다섯 보정 대조를 고정했다
+
+[입력과 프로그램](https://github.com/JDeun/relational-tool-memory/commit/e9f925d2b1fcbca4d208e69eda1b29d75f79d4d6)을 고정하고 Qwen3.5-0.8B-Base의 마지막 블록을 동결해 실행했다. 43,008개 쓰기에서 두 채널을 함께 읽고 각각만 읽는 계산에 총 129,024개 블록 행을 썼다. FP64 내부 특징 계산은 보정과 표본 검산을 제외하고 이 맥에서 약 8.87초였다. 여섯 일반 입력의 로짓이 일치했고 전체 순전파 표본, 캐시, 기울기 검산을 통과했다.
+
+별도 계산으로 258,048개 확률과 검사 선택을 검산했다. 수치 최대 오차는 9.03×10⁻¹⁶ 이하였다. 손상 뒤 내부 판독의 검사 방식이 바뀐 경우는 초기화별로 986, 910, 1,011건이며 정정 후 원래 상태가 복원됐다. [판독과 가중치](../research/results/rtm-autoresearch-5775-rounding-qwen.npz) 및 [검증 내역](../research/results/rtm-autoresearch-5775-rounding-qwen.json)을 먼저 공개했다. 다음 시점의 유지율을 열기 전이다.
