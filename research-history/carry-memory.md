@@ -2856,6 +2856,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [추가 확인의 보류와 재개](experience-trust-followup.md#r5558-추가-확인을-잠시-보류했다가-다시-사용한-결과)를 항상 반영하거나 영구 중지하는 대조와 비교한다.
 
+## 갱신한 기억을 얼마나 반영할지 조절하기
+
+[가능도 검산과 판독 조절](experience-trust-followup.md#r55595560-갱신한-기억의-영향만-줄인-결과)에서 기억에 적용한 규칙을 확인할 수 있다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4080,6 +4084,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_horizon.py "$RT
 python research/evaluations/rtm_carry_online_budget_confirmation_horizon.py "$RTM_PATHS" 5555
 python research/evaluations/rtm_carry_online_budget_confirmation_probability_projection.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_support.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_support_audit.py
+python research/evaluations/rtm_carry_online_budget_confirmation_read_support.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
