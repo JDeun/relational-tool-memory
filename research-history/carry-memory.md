@@ -3020,6 +3020,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [로그우도 학습 결과](experience-trust-followup.md#r5620-관측-빈도를-그대로-학습하자-너무-이른-전환이-사라졌다)에서 이른 전환이 줄어든 표본 크기를 확인한다.
 
+## 새 학습 표본 256묶음
+
+[훈련 표본 재현](experience-trust-followup.md#r5621-새로운-훈련-표본-256묶음에서도-전환을-재현했다)에서 표본을 바꿔도 판단 전환을 재현하는지 확인한다.
+
+## 변화 위험을 잘못 가정한 영향
+
+[새 길이와 전환 위험](experience-trust-followup.md#r5622-위험을-알려-주면-새-열-조건을-통과했고-잘못-알려-주면-전환을-놓쳤다)에서 가정한 위험에 따른 판단 변화를 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4298,6 +4306,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_evidence
 python research/evaluations/rtm_carry_online_budget_confirmation_source_predictions.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_outcomes.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_likelihood.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_fresh.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_shift.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
