@@ -34296,3 +34296,11 @@ R5798을 채점하기 전에 같은 설계에 대한 별도 수학 검산을 등
 각 이력에서 세 원인에 대한 조건부 확률이 주어지면 제곱 손실을 최소화하는 예측은 관측 뒤 두 목표의 조건부 평균이다. 검사를 하지 않거나 둘 중 하나를 고르는 세 경우에서 가능한 응답별 최소 손실을 더해 가장 낮은 값을 택했다. 같은 정보에서 임의화한 정책의 비용은 이 세 비용의 가중평균보다 낮아질 수 없다. 같은 이력의 순서도 구간 안에서 순열을 바꾸면 혼합의 모든 성분에서 동일한 확률이 된다. [구간 도수 8,100개의 합](../research/evaluations/rtm_regex_alert_ceiling.py)과 [순서 있는 531,441건의 별도 전수 계산](../tests/test_regex_alert_ceiling.py) 차이는 10⁻¹² 미만이었다. 두 분포에서 전체 확률이 1이고 세 원인의 주변확률이 각각 1/3이었다. [수치 결과](../research/results/rtm-autoresearch-5799-regex-alert-ceiling.json)와 [가중치와 선택별 비용](../research/results/rtm-autoresearch-5799-regex-alert-ceiling.npz)을 저장했다.
 
 추가로 분해 순서를 뒤집어 보았다. 개발 법칙으로 만든 확률 예측을 전부 유지한 채 어떤 검사를 할지만 최적화하면 기대 손실은 0.086658968이다. 최대 개선 폭이 0.000493695에 그쳐 이 경우에는 검사 선택만 바꿔서 직접 계산보다 0.001 이상 좋아질 수 없다. 이 사후 진단도 두 방식으로 전수 계산했다.
+
+### R5797 실제 검사 응답으로 기억을 다시 쓴 뒤 두 원인이 남는 경우의 예측을 고정했다
+
+[응답과 재기록 방식](https://github.com/JDeun/relational-tool-memory/commit/49a12f7213bfc7c77bf46fe823812891c645c0ca)을 고정한 뒤 과거 검사에서 1을 얻은 경우와 현재 검사에서 0을 얻은 경우를 각각 판독했다. 전자는 일시적 이탈과 지속 전환, 후자는 기록 오류와 일시적 이탈을 구분하지 못한다. 이때 남은 두 원인의 조건부 확률을 읽는다. 가능성이 하나만 남는 다른 응답은 그 원인으로 확정한다. 가능한 응답을 모두 계산해 두되 이력별로 선택한 검사와 관측 비트 하나로 접근할 수 있는 예측만 사용한다.
+
+두 모델 모두 두 경로 각각 2,048건에서 검사 기록 한 비트를 뒤집자 내부 판독이 바뀌었다. 실제 비트를 다시 넣었을 때 판독과 상태가 정확히 복원됐다. [독립 검산](../research/evaluations/rtm_regex_alert_verify.py)에서 세 시점의 내부 판독과 각 보정 입력을 대조했다. 최대 오차는 2.11×10⁻¹⁵ 이하였다. 각각 110,592개 블록 계산을 했고 내부 판독에 Qwen 약 6.75초, Gemma 약 94.87초가 걸렸다. 일반 입력 6건의 로짓과 원래 계산도 일치했다. 측정 범위는 쓰기와 재계산의 일관성이며 다른 도구의 자동 오류 탐지나 일반 질의 전체의 성능 보존으로 확대하지 않는다.
+
+[Qwen 기록](../research/results/rtm-autoresearch-5797-regex-alert-qwen.json), [조건부 확률과 복원 전후 원본](../research/results/rtm-autoresearch-5797-regex-alert-qwen.npz), [Gemma 기록](../research/results/rtm-autoresearch-5797-regex-alert-gemma.json), [조건부 확률과 복원 전후 원본](../research/results/rtm-autoresearch-5797-regex-alert-gemma.npz)을 저장했다.
