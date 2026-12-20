@@ -3396,6 +3396,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5750 원본별 조건부 확률](experience-trust-followup.md#r5750-원본을-구분하면-단순-계산으로도-최적-오차에-도달한다)에서 정확한 직접 계산이 최적임을 검산했다. 중복과 정정 시험으로 한정한다.
 
+## 복제 횟수와 잘못 연결된 출처
+
+[R5751 기억 정정](experience-trust-followup.md#r5751-출처가-같으면-복제본이-늘어도-기억-모듈의-예측이-일치했다)에서 출처를 구분한 모듈의 예측이 반복에 불변이고, 잘못된 출처를 고치면 전체 상태가 복원됐다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4807,6 +4811,7 @@ python -m unittest discover -s tests -p 'test_confirmation_source_scope_twin*.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twin_forecast.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twin_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_bound.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_copies_forecast.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
