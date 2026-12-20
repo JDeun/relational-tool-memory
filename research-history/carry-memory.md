@@ -4096,6 +4096,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [두 강도의 선택 상한](experience-trust-followup.md#r5921-정답에-맞춰-표시마다-골라도-같은-보정과-확인표에서-절감-기준에-못-미쳤다)에서 후보의 범위와 보정 제약을 확인한다.
 
+## R5924 Gemma의 학습용 미분과 두 역할의 응답을 따로 보관했다
+
+[Gemma 역전파](experience-trust-followup.md#r5924-gemma의-학습용-미분과-두-역할의-응답을-따로-보관했다)에서 실제 학습 토큰과 역할 교환 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5769,6 +5773,7 @@ python research/evaluations/rtm_amplitude_plan.py
 python research/evaluations/rtm_amplitude_score.py
 python research/evaluations/rtm_amplitude_verify.py
 python research/evaluations/rtm_amplitude_limits.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_concordance_run.py gemma "$GEMMA" research/results/rtm-autoresearch-5922-prefix-concordance-text.json "$OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
