@@ -3188,6 +3188,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [추가 기록 수와 재사용 횟수별 하한](experience-trust-followup.md#r5687-검증-두-건을-더-얻으면-16회와-64회-재사용할-때-기존-손실-조건을-만족할-수-있었다)에서 분포를 아는 계산에서는 16회나 64회 재사용할 때 두 건을 더 확인하면 기준을 같이 만족할 수 있었다.
 
+## 검증 두 건을 추가하면 두 백본도 기준을 통과하는가
+
+[백본별 확인 비용과 직접 집계 비교](experience-trust-followup.md#r5688-두-모델-모두-검증-두-건을-16회-재사용하면-기준을-통과했고-직접-집계도-같은-개선을-보였다)에서 16회 재사용할 때 평균 총손실이 약 11% 줄었다. 직접 집계도 같은 개선을 보였다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4536,6 +4540,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_pri
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_unrelated.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_feasible.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_evidence.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_paid.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
