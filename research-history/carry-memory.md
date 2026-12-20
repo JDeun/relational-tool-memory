@@ -3464,6 +3464,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5767 신호 추가](experience-trust-followup.md#r5767-다섯-가지-직접-계산-위에-내부-결합을-더해도-두-프로젝트의-평균-손실이-줄지-않았다)에서 두 과제에서 확인된 추가 개선이 없어 이 표현의 외부 가중치 탐색을 마쳤다.
 
+## 반올림 설정을 가르는 실제 검사
+
+[R5768 실험 선택과 비용](experience-trust-followup.md#r5768-여덟-반올림-규칙은-미리-고른-네-검사-또는-반응에-맞춘-세-검사로-구별된다)에서 고정 입력 네 개가 필요했던 규칙을 반응에 맞춘 세 단계로 모두 구분했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4896,6 +4900,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_covarian
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_shrink_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_increment.py
+python research/evaluations/rtm_rounding_interventions.py
+python -m unittest discover -s tests -p 'test_rounding_interventions.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
