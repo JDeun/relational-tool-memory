@@ -38559,3 +38559,61 @@ GB10의 격리된 CPU 환경에서 Gemma의 학습 변수 수는 내부 3,072개
 **후보와 비교**. 순서가 있는 세 경험의 후보 120개 또는 504개를 모두 만든다. 현재 요청을 포함한 네 항목 간 출처의 일치 여섯 비트와 상황의 일치 여섯 비트로 후보의 점수를 선형 계산하고 소프트맥스로 가중한다. 각 후보의 과거 검증 부호 세 개와 현재 보고 부호를 색인으로 쓰는 16칸 표를 처음부터 학습한다. 가중 평균과 현재 보고를 별도 방향으로 동결한 Qwen 및 Gemma의 마지막 MLP 입력에 쓴다. 선택 가중치와 표는 모두 0에서 시작한다. 내부 결합과 동일한 후보를 쓰는 외부 로지스틱 및 매개변수 수를 맞춘 외부 신경망은 같은 순서로 32건씩 256회 Adam 학습률 0.03, 시드 617002와 617003을 사용한다. 같은 업데이트 예산과 시간·변수 수를 보고한다. 추가로 쓰기 제거, 현재 보고만, 조합만, 균일한 후보 가중치, 주소에 대해 검증 부호를 한 칸 순환 이동한 경우를 대조한다. 직접 계산은 같은 후보를 출처와 상황의 일치 모양으로 묶고 앞 6,144건의 부호 조합별 정답률을 양쪽에 한 번씩 더해 추정한다. 나머지 훈련 2,048건에서 확률 오차가 가장 낮은 모양을 하나 선택한다. 동률은 작은 색인 우선이며 시험 중 변경하지 않는다. 알려진 분포를 사용한 이론 하한도 병기한다. 확신 0.86 미만의 독립 검사, 0.04의 요금, 90%인 검사 정확도는 유지한다.
 
 **판정**. 두 경로에서 동일한 노드별 부호 건수와 같은 보고를 유지하고 두 중간 연결의 끝점만 바꿨을 때 최적 방향이 뒤집히는 이력 쌍을 전부 비교한다. 두 시드와 백본 각각에서 이 쌍의 양쪽을 모두 옳게 판단한 비율 90% 이상, 실제 경로를 이루는 세 기록의 순열에 모인 전체 가중치 75% 이상, 쓰기 제거·현재 보고 단독·균일 가중치·부호 이동 중 가장 좋은 대조보다 첫 정확도 0.10 이상 개선, 이론 하한 대비 비용 차이 0.02 이하를 요구한다. 아홉 기록에서도 가중치와 정확도 개선 및 비용 기준을 동일하게 적용한다. 과거 한 건을 반전했다 복원한 뒤 내부 상태와 점수 완전 일치, 전체 모델 주입 표본 최대 오차 0.001 이하, 한영 일반 문항 24건에 쓰기 해제 시 선택 변경 없음도 확인한다. 강제 쓰기 손해는 별도 보고한다. 두 내부 쓰기를 결합한 방식이 직접 학습 집계와 양쪽 외부 학습기보다 비용을 각각 0.005 이상 낮출 때만 내부 고유 우위로 판정한다. 단일 합성 생성 규칙에서의 결과를 일반적인 인과 발견으로 확대하지 않는다.
+
+### R6170 출처와 상황의 이름을 가리고 가능한 연결을 전부 제시했다
+
+[사전 기준](https://github.com/JDeun/relational-tool-memory/commit/e5b838a1d804370b058ac624370b8322254beef6)에서 후보 하나에 경험 세 건이 필요하다는 가정만 두고 실제 경로와 부호 곱셈은 학습기에 주지 않았다. 훈련 8,192건에는 여섯 경험이 있다. [처음 보는 연산 세 쌍](../research/evaluations/rtm_repair_triplet_tools.py)은 정수 바이트 변환, 달력 계산, 반복 처리다. 미리 정한 주소 구조 안에서 식별자와 저장 순서를 매번 섞었다. 시험은 여섯 기록 384가지와 아홉 기록 3,072가지다. 두 번째에는 훈련하지 않은 경로 수가 등장한다. 각 경로의 추가 반전율은 각 기록과 현재 보고에 개별적으로 적용되는 5%다. 생성 규칙은 하나만 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_triplet_data.py) · [실험 정보](../research/results/rtm-autoresearch-6170-prefix-repair-triplet-data.json) · [원본 배열](../research/results/rtm-autoresearch-6170-prefix-repair-triplet-data.npz)
+
+### R6171 Qwen의 마지막 층에서 세 기록의 선택과 해석을 학습했다
+
+[입력 및 구현 고정](https://github.com/JDeun/relational-tool-memory/commit/aca3785f3f7cc3fbaf1dac1413a4e6712945eba3) 후 [학습 모듈](../research/evaluations/rtm_repair_triplet_memory.py)에 모든 순서가 있는 세 기록 조합을 넣었다. 후보별 기록 세 건과 현재 질의 사이의 출처 일치 여섯 개, 상황 일치 여섯 개를 선형 결합해 가중치를 구했다. 과거 검증 부호와 현재 보고를 16개 조합으로 구분한 학습표를 그 가중치로 평균했다. 현재 보고와 평균을 각각 별도 방향으로 마지막 MLP 입력에 썼다. 훈련 중에는 과거 검증과 훈련 정답만 사용했다. 로컬에서 두 시드 각각 256회 갱신했다. 내부 2076개, 외부 신경망 2074개 변수를 학습했다. 내부 갱신 시간은 저장한 표현에서 2.62~3.01초이며 전체 모델 주입 표본의 최대 오차는 0.000024 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_triplet_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6171-prefix-repair-triplet-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6171-prefix-repair-triplet-qwen.npz)
+
+### R6172 Gemma의 마지막 층에서 세 기록의 선택과 해석을 학습했다
+
+[입력 및 구현 고정](https://github.com/JDeun/relational-tool-memory/commit/aca3785f3f7cc3fbaf1dac1413a4e6712945eba3) 후 [학습 모듈](../research/evaluations/rtm_repair_triplet_memory.py)에 모든 순서가 있는 세 기록 조합을 넣었다. 후보별 기록 세 건과 현재 질의 사이의 출처 일치 여섯 개, 상황 일치 여섯 개를 선형 결합해 가중치를 구했다. 과거 검증 부호와 현재 보고를 16개 조합으로 구분한 학습표를 그 가중치로 평균했다. 현재 보고와 평균을 각각 별도 방향으로 마지막 MLP 입력에 썼다. 훈련 중에는 과거 검증과 훈련 정답만 사용했다. GB10 CPU 컨테이너에서 두 시드 각각 256회 갱신했다. 내부 3100개, 외부 신경망 3099개 변수를 학습했다. 내부 갱신 시간은 저장한 표현에서 10.05~12.86초이며 전체 모델 주입 표본의 최대 오차는 0.000015 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_triplet_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6172-prefix-repair-triplet-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6172-prefix-repair-triplet-gemma.npz)
+
+### R6173 직접 집계도 검증 자료로 연결 모양을 선택했다
+
+[선택 및 평가 코드](https://github.com/JDeun/relational-tool-memory/commit/2f8dcac62a0b53661f996712db945740a6705dfc)를 고정했다. [직접 집계](../research/evaluations/rtm_repair_triplet_counts.py)는 처음 6,144건에 등장한 모양 54가지마다 부호 조합별로 정답률을 추정하고 두 결과에 1씩 더해 평활했다. 다음 2,048건에서 평균 제곱 확률 오차가 가장 작은 모양을 고르고 유리수 동점에서는 작은 번호를 택했다. 선택한 번호는 786, 검증 오차는 0.11231이었다. 해당 모양이 있으면 일치하는 세 기록 조합들의 예측을 단순 평균한다. 시험에서 우세한 쪽의 확률이 0.86보다 낮으면 독립 검사를 구매한다. 후속 행동에 유리한 확률 보정은 이 집계에 넣지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_triplet_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6173-prefix-repair-triplet-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6173-prefix-repair-triplet-policy.npz)
+
+### R6174 구매 결정 뒤에만 별도 필드 교체를 실행했다
+
+[실행기](../research/evaluations/rtm_repair_bridge_execute.py)로 두 시드와 두 백본, 아홉 방식, 고장 방향과 검사 반전을 전부 실행했다. 여섯 기록에서 처음과 마지막 수리 각각 55,296회, 추가 검사 40,584회를 실행했다. 아홉 기록에서는 처음과 마지막 수리 각각 442,368회, 추가 검사 385,552회다. 실제 필드 교체와 10% 보고 오류를 구분했다. 한 상황에 대한 여러 행동과 결과를 열거한 횟수라 독립 표본으로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_triplet_actions.py) · [실험 정보](../research/results/rtm-autoresearch-6174-prefix-repair-triplet-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6174-prefix-repair-triplet-actions.npz)
+
+### R6175 학습 때보다 후보가 많아져도 첫 판단 정확도를 유지했다
+
+[잠재 속성을 전수 열거](../research/evaluations/rtm_repair_triplet_oracle.py)한 확률로 가중했다. 훈련과 같은 여섯 경험에서 결합 방식의 첫 정확도는 두 백본과 두 시드 모두 82.805%였다. 쓰기를 끄거나 현재 보고만 쓰면 50%, 가중치를 균일하게 하면 58.20%였다. 훈련에 없던 아홉 경험에서는 결합이 90.31~90.49%, 균일 가중치가 52.24~56.64%였다. 미리 정한 네 대조 중 가장 높은 정확도와 비교해도 여섯 경험은 24.60%p, 아홉 경험은 최소 33.85%p 높았다.
+
+여섯 경험에서 검사 후 비용은 0.08761~0.08870, 아홉 경험은 0.08387~0.09417이다. 생성 분포를 아는 이론 하한은 각각 0.08761과 0.08387이다. 같은 조합을 학습한 외부 로지스틱 회귀의 비용은 각각 0.08761과 0.08387~0.08526이었다. 단순 집계도 첫 정확도는 82.805%, 90.49%로 높았지만 모든 경우 추가 검사를 구매해 비용은 0.14였다.
+
+[계산 코드](../research/evaluations/rtm_repair_triplet_score.py) · [실험 정보](../research/results/rtm-autoresearch-6175-prefix-repair-triplet-score.json) · [원본 배열](../research/results/rtm-autoresearch-6175-prefix-repair-triplet-score.npz)
+
+### R6176 노드별 기록 수를 유지한 연결 교환을 모두 구별했다
+
+두 경로의 가운데 부호가 같고 양 끝 부호가 각각 반대인 입력에서 두 가운데 기록의 상황 끝점을 교환했다. 동형 그래프를 정렬하면 각 경로 첫 기록의 부호를 교환한 것과 같다. 각 출처·상황의 양·음 건수는 같고 최적 해석 방향은 반대다. 같은 연산과 현재 보고를 유지한 24쌍에서 두 모델의 두 실행 모두 쌍 양쪽을 맞혔다. 실제 고장별 정답이 아닌 관측으로 판단할 수 있는 최적 방향을 비교했다. 균일 가중치와 현재 보고 단독은 0쌍, 부호를 한 칸 밀면 5쌍이었다. 외부 로지스틱과 직접 집계도 24쌍을 모두 맞혔다.
+
+실제 경로를 이룬 순열들의 총 가중치는 내부 모델에서 여섯 기록 91.41~94.68%, 아홉 기록 79.07~88.34%였다. [수학적 점검](../research/evaluations/rtm_repair_triplet_symmetry.py)에서 세 위치의 역할이 끝까지 대칭일 때 각각 최대 1/3, 1/5다. 초기값 0에서도 최종 가중치는 위치별로 달랐다. 초기 대칭이 어떤 계산 단계에서 깨졌는지와 다른 연산 환경에서의 재현성은 별도 확인 대상이다.
+
+[계산 코드](../research/evaluations/rtm_repair_triplet_rewire.py) · [실험 정보](../research/results/rtm-autoresearch-6176-prefix-repair-triplet-rewire.json) · [원본 배열](../research/results/rtm-autoresearch-6176-prefix-repair-triplet-rewire.npz)
+
+### R6177 관계 선택은 통과하고 내부 고유 우위는 통과하지 못했다
+
+선택한 경로의 가중치, 연결을 바꾼 쌍의 정답, 가장 좋은 제거 대조 대비 향상, 최저 비용과 격차 및 복원 기준을 두 백본과 두 시드에서 모두 충족했다. 외부 판독까지 포함하면 결합 내부 방식의 비용 우위는 어느 경우에도 0.005에 도달하지 못했다. 두 신호 중 조합만 써도 성적이 비슷했다. 현재 보고가 조합표에도 들어가므로 두 기억을 별도로 써야 하는 이유까지 확인할 수 없다.
+
+일반 문항 24개는 쓰기를 끄면 선택 변화가 없었다. 강제로 쓰면 두 시드 모두 Qwen에서 11문항, Gemma에서 12문항이 적어도 한 순서에서 바뀌었다. 기존에 두 순서 모두 맞혔다가 놓친 문항은 각각 3개와 1개였다. 일반 능력 보존에 관한 별도 검증이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_triplet_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6177-prefix-repair-triplet-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6177-prefix-repair-triplet-detail.npz)
+
+### R6178 연결 가중치와 실제 검사 기록을 독립적으로 재현했다
+
+[재계산 코드](../research/evaluations/rtm_repair_triplet_verify.py)에서는 저장한 모형 계수로 후보와 가중치, 학습표 평균, 외부 판독, 내부 점수를 검산했다. 실제 경로의 순열에 실린 가중치를 모든 행에서 다시 구하고 각 후보 조합의 좌표를 독립적으로 계산했다. 두 이력 크기에서 개입 전후의 실제 응답 및 확률 가중 지표도 확인했다. 모든 기록의 오염을 한꺼번에 바로잡는 시험은 하지 않았다. 한 기록을 바꿨다가 되돌릴 때 전체 내부 상태의 정확한 일치는 실행 시 검사하고 64개당 한 표본의 상태와 모든 점수를 저장했다. 단일 생성 규칙, 세 기록 후보와 두 종류의 주소를 미리 제공한 범위에서만 관계 발견 근거로 사용한다.

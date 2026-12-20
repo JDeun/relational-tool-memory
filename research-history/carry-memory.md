@@ -5080,6 +5080,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6169-과거-이력의-효과와-모델-내부-기억의-효과를-구분했다)에서 전체 이력에 대한 독립 검산을 확인한다.
 
+## R6170 출처와 상황의 이름을 가리고 가능한 연결을 전부 제시했다
+
+[검증 기록](experience-trust-followup.md#r6170-출처와-상황의-이름을-가리고-가능한-연결을-전부-제시했다)에서 데이터 분리와 새 연산 쌍을 확인한다.
+
+## R6171 Qwen의 마지막 층에서 세 기록의 선택과 해석을 학습했다
+
+[검증 기록](experience-trust-followup.md#r6171-qwen의-마지막-층에서-세-기록의-선택과-해석을-학습했다)에서 후보 선택과 쓰기를 확인한다.
+
+## R6172 Gemma의 마지막 층에서 세 기록의 선택과 해석을 학습했다
+
+[검증 기록](experience-trust-followup.md#r6172-gemma의-마지막-층에서-세-기록의-선택과-해석을-학습했다)에서 후보 선택과 쓰기를 확인한다.
+
+## R6173 직접 집계도 검증 자료로 연결 모양을 선택했다
+
+[검증 기록](experience-trust-followup.md#r6173-직접-집계도-검증-자료로-연결-모양을-선택했다)에서 직접 집계와 검사 결정을 확인한다.
+
+## R6174 구매 결정 뒤에만 별도 필드 교체를 실행했다
+
+[검증 기록](experience-trust-followup.md#r6174-구매-결정-뒤에만-별도-필드-교체를-실행했다)에서 응답 분리와 실제 개입을 확인한다.
+
+## R6175 학습 때보다 후보가 많아져도 첫 판단 정확도를 유지했다
+
+[검증 기록](experience-trust-followup.md#r6175-학습-때보다-후보가-많아져도-첫-판단-정확도를-유지했다)에서 전수 가중한 성적과 비용을 확인한다.
+
+## R6176 노드별 기록 수를 유지한 연결 교환을 모두 구별했다
+
+[검증 기록](experience-trust-followup.md#r6176-노드별-기록-수를-유지한-연결-교환을-모두-구별했다)에서 연결 교환과 위치 대칭의 한계를 확인한다.
+
+## R6177 관계 선택은 통과하고 내부 고유 우위는 통과하지 못했다
+
+[검증 기록](experience-trust-followup.md#r6177-관계-선택은-통과하고-내부-고유-우위는-통과하지-못했다)에서 사전 기준과 일반 문항 간섭을 확인한다.
+
+## R6178 연결 가중치와 실제 검사 기록을 독립적으로 재현했다
+
+[검증 기록](experience-trust-followup.md#r6178-연결-가중치와-실제-검사-기록을-독립적으로-재현했다)에서 판독 및 수리 기록 재현을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7006,6 +7042,15 @@ python research/evaluations/rtm_repair_window_history.py
 python research/evaluations/rtm_repair_window_score.py
 python research/evaluations/rtm_repair_window_detail.py
 python research/evaluations/rtm_repair_window_verify.py
+python research/evaluations/rtm_repair_triplet_data.py
+# python research/evaluations/rtm_repair_triplet_fit.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_triplet_fit.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_triplet_policy.py
+python research/evaluations/rtm_repair_triplet_actions.py
+python research/evaluations/rtm_repair_triplet_score.py
+python research/evaluations/rtm_repair_triplet_rewire.py
+python research/evaluations/rtm_repair_triplet_detail.py
+python research/evaluations/rtm_repair_triplet_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
