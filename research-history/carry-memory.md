@@ -3668,6 +3668,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5818 공동 판독](experience-trust-followup.md#r5818-여러-오류를-함께-읽으면-네-건에서는-추가-확인의-작은-이득이-사라진다)에서 서로 다른 건의 정보를 모으면 네 건에서 순서를 확인할 이유가 사라졌다. 다섯 조건은 미판정으로 남겼다.
 
+## 언제 추가 확인 비용을 회수하는가
+
+[R5819의 3,000등분 검산](experience-trust-followup.md#r5819-기록을-함께-읽을-때-추가-확인을-할-만한-범위는-비용과-불확실성에-따라-달라졌다)에서 384개 조건 중 기존 대응이 맞을 가능성이 반반이고 7~25건일 때만 사전 확인이 유리했다. 정해진 모의 분포의 계산이다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5204,6 +5208,8 @@ python research/evaluations/rtm_failure_log_orientation.py
 python -m unittest discover -s tests -p 'test_failure_log_orientation.py'
 python research/evaluations/rtm_failure_log_pool.py
 python -m unittest discover -s tests -p 'test_failure_log_pool.py'
+python research/evaluations/rtm_failure_log_refine.py
+python -m unittest discover -s tests -p 'test_failure_log_refine.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
