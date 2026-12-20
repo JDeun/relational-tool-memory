@@ -133,7 +133,7 @@ class Study(g.Study):
             sel = r.base.src.side.groups(d, lab)
         if t == 0:
             j = 4 * self.new + i
-            self.raw = panel(j, self.z, self.locks, self.ws)
+            self.raw = self.read_panel(j, self.z, self.locks, self.ws)
             self.flat, self.log, self.duration = score.read(j)
         idx, orig, pair, arms = self.raw
         flat = self.flat[0, 1, t, h, b, k]
@@ -148,7 +148,7 @@ class Study(g.Study):
         ).expand(3, -1, -1)
         raw = g.readout(*pair, ix, common)
         retained = g.readout(*r.base.rotate(self.z[f"table{i}"]), old, common)
-        np.testing.assert_array_equal(raw[..., :22], retained[..., :22])
+        self.validate_raw(raw, retained)
         base = retained * torch.from_numpy(short - p)[:, None]
         pt, mt, ut, ft, lt = map(torch.from_numpy, (p, m, u, flat, log))
         for s, j, x, q, w in streams:
@@ -186,6 +186,12 @@ class Study(g.Study):
                 detail = np.concatenate([np.ones_like(rates[..., :1]), rates], axis=-1)
                 self.rates[i, t] += sel @ np.einsum("urn,rnd->und", w, detail)
         print("fit" if train else "eval", i, t, flush=True)
+
+    read_panel = staticmethod(panel)
+
+    @staticmethod
+    def validate_raw(raw, retained):
+        np.testing.assert_array_equal(raw[..., :22], retained[..., :22])
 
     forecast = staticmethod(predictions)
 

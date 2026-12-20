@@ -79,10 +79,10 @@ def rotate(x):
     return torch.from_numpy(y)
 
 
-def panel(j, reader, net, locks, ws):
+def panel(j, reader, net, locks, ws, *, inputs=None):
     start = perf_counter()
     links = tuple(map(source.sha, (mix.path(j), hidden.path(j))))
-    table, (index, prior, records) = load(j)
+    table, (index, prior, records) = load(j) if inputs is None else inputs
     n = len(prior)
     raw = rotate(records)
     flat = raw.reshape(-1, 2, 8)
@@ -156,7 +156,7 @@ def panel(j, reader, net, locks, ws):
 
 
 @torch.no_grad()
-def run(model, indices):
+def run(model, indices, *, evaluate=panel, output=path):
     locks, ws = hidden.weights()
     with torch.enable_grad():
         reader = pred.model.net.Reader(model)
@@ -164,8 +164,8 @@ def run(model, indices):
     assert before.shape == (6, 248320)
     net = hidden.WideInteraction(reader)
     for j in indices:
-        dest = path(j)
-        data = panel(j, reader, net, locks, ws)
+        dest = output(j)
+        data = evaluate(j, reader, net, locks, ws)
         assert torch.equal(before, reader.base.net.ordinary())
         if not dest.exists():
             with dest.open("xb") as f:

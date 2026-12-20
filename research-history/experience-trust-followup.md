@@ -29547,3 +29547,12 @@ R5559는 72개 이력의 47,592개 지점을 원본에서 다시 계산했다. �
 
 - R5559 `4dd2f23b54e6cc5fb6ddd19a17f262045f0f799b9e6de6d94f68c3c3ee47c770`
 - R5560 `0185552986259a8ce5b884c2e2add8063bc8d72ac9c087bfcba31c2b91afac27`
+### R5561 반대 답을 가정한 원인 확률의 검산
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/26ec6d2c745b1b6fc913d0938b72471ce75aeea8) · [원인 확률 계산](../research/evaluations/rtm_carry_online_budget_confirmation_alternative_causes.py) · [분해 시험](../tests/test_confirmation_alternative_causes.py) · [여덟 패널의 원본](../research/results/rtm-autoresearch-5561-confirmation-alternative-causes.npz) · [Qwen 판독과 복원](../research/evaluations/rtm_carry_online_budget_confirmation_alternative_hidden.py) · [행 대응 시험](../tests/test_confirmation_alternative_hidden.py)
+
+실제 검증 답을 그대로 둔 채 **다른 답이었다면 어떤 원인을 더 신뢰했을지** 계산했다. 실제 답에 조건을 건 분포 C와 그 반대에 조건을 건 분포 D를 분리했다. 모델에 전달할 때는 개별 경험의 원인 세 칸만 다르게 하고 관계 행의 실제 관측은 보존한다. 이 비교는 같은 관측에서 원인 추정이 달라지는 정도를 이용한다. 반대 답이 실제로 관측됐거나 전체 도구 이력을 뒤집은 경우에 해당하지 않는다.
+
+여덟 패널에서 실제 답의 조건부 확률은 약 0.001304~0.998916이었다. 확률 합의 최대 오차는 1.25×10⁻¹³ 미만, 반올림 보정의 최대 크기는 1.11×10⁻¹³ 미만, 분해 전 분포를 복원한 최대 오차는 4.45×10⁻¹⁶ 미만이었다. 현재까지 관측이 같은 경로 28,763쌍의 최대 차이는 5.34×10⁻¹⁴ 미만이었다. R5559의 72개 이력에서 원래의 두 관측 모형에 반대 답을 직접 적용한 계산과 대조했을 때 최대 차이는 4.95×10⁻¹³ 미만이었다. 전부 등록 기준 10⁻¹⁰ 이내다. 수치 검산과 성능 판정은 분리한다.
+
+원본 SHA-256은 `3bc363d81bca64324ed18c342984997693cd82e790220bef5cf34d8bb60b6985`이다.
