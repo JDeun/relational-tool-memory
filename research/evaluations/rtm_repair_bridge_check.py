@@ -4,7 +4,7 @@ import numpy as np
 from rtm_repair_bridge_oracle import distribution, optimum
 
 
-def check(hist, raw, pair, prob, buy, metrics):
+def check(hist, raw, pair, prob, buy, metrics, percent=5):
     """Return maximum metric discrepancy or reject invalid coverage and scores."""
     hist, raw, pair, prob, buy, metrics = map(
         np.asarray, (hist, raw, pair, prob, buy, metrics)
@@ -36,8 +36,8 @@ def check(hist, raw, pair, prob, buy, metrics):
     if not np.array_equal(expected, buy):
         raise ValueError("Inspection decision does not follow the registered rule")
 
-    law = distribution()
-    floor = float(optimum()["cost"])
+    law = distribution(percent)
+    floor = float(optimum(percent)["cost"])
     recomputed = np.empty(metrics.shape, dtype=np.float64)
     for i in range(3):
         for direction in (-1, 1):

@@ -14,15 +14,15 @@ DEST = data.file(6153, "bridge-score")
 METRICS = ("first", "brier", "buy", "error", "cost")
 
 
-def distribution(a, p):
+def distribution(a, p, q=0.05):
     # Each triple of observed signs has four equiprobable realizations per parity.
     # Given the hidden query orientation, paths use independent interior endpoints.
     path = p["paths"][N:]
-    rate = (1 + 0.9**3) / 2
+    rate = (1 + (1 - 2 * q) ** 3) / 2
     pos = np.where(path == 1, rate, 1 - rate).prod(1)
     neg = np.where(path == -1, rate, 1 - rate).prod(1)
     mass = (pos + neg) / 64
-    trust = (0.95 * pos + 0.05 * neg) / (pos + neg)
+    trust = ((1 - q) * pos + q * neg) / (pos + neg)
     first = np.where(a["raw"][N:] == 1, trust, 1 - trust)
     w = (
         mass[:, None, None]
@@ -37,13 +37,9 @@ def history(a):
     return np.take_along_axis(sign, a["order"][N:].argsort(1), axis=1)
 
 
-def report():
-    a, p, b = [
-        io.load(m.DEST, PINS[n])
-        for n, m in ((6148, data), (6151, policy), (6152, actions))
-    ]
+def evaluate(a, p, b, q):
     pair = a["pair"][N:] - 3
-    w, trust = distribution(a, p)
+    w, trust = distribution(a, p, q)
     np.testing.assert_allclose([w[pair == i].sum() for i in range(3)], 1)
     fail = (~b["success"]).astype(float)
     loss = (p["prob"][..., None, None] - np.arange(2)[:, None]) ** 2
@@ -58,6 +54,16 @@ def report():
         ],
         2,
     )
+    return metrics, w, trust
+
+
+def report():
+    a, p, b = [
+        io.load(m.DEST, PINS[n])
+        for n, m in ((6148, data), (6151, policy), (6152, actions))
+    ]
+    pair = a["pair"][N:] - 3
+    metrics, w, trust = evaluate(a, p, b, 0.05)
     err = audit.check(history(a), a["raw"][N:], pair, p["prob"], p["buy"], metrics)
     opt = oracle.optimum()
     ref = float(opt["cost"])
