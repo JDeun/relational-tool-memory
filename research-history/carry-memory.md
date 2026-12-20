@@ -5292,6 +5292,46 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6222-부호와-절댓값을-이용해-최소-비용을-검산했다)에서 두 계산의 일치를 확인한다.
 
+## R6223 한 도구의 보고 방향만 바뀌는 새 연산을 만들었다
+
+[검증 기록](experience-trust-followup.md#r6223-한-도구의-보고-방향만-바뀌는-새-연산을-만들었다)에서 새 연산과 입력 범위를 확인한다.
+
+## R6224 Qwen에서 반대 해석의 차이를 한 번에 썼다
+
+[검증 기록](experience-trust-followup.md#r6224-qwen에서-반대-해석의-차이를-한-번에-썼다)에서 모델과 새 입력의 일치를 확인한다.
+
+## R6225 Gemma에서 반대 해석의 차이를 한 번에 썼다
+
+[검증 기록](experience-trust-followup.md#r6225-gemma에서-반대-해석의-차이를-한-번에-썼다)에서 모델과 새 입력의 일치를 확인한다.
+
+## R6226 도구별 상태와 같은 정보를 받는 대조를 고정했다
+
+[검증 기록](experience-trust-followup.md#r6226-도구별-상태와-같은-정보를-받는-대조를-고정했다)에서 판독과 공통 입력을 확인한다.
+
+## R6227 실제 두 가지 수리와 추가 확인의 결과를 저장했다
+
+[검증 기록](experience-trust-followup.md#r6227-실제-두-가지-수리와-추가-확인의-결과를-저장했다)에서 수리와 검사 기록을 확인한다.
+
+## R6228 상태를 공유할 때 근거를 천천히 약화하는 대조도 넣었다
+
+[검증 기록](experience-trust-followup.md#r6228-상태를-공유할-때-근거를-천천히-약화하는-대조도-넣었다)에서 전이와 검사 수를 확인한다.
+
+## R6229 도구별로 기억을 나누면 반전에 강했지만 복귀 초기에 손해를 봤다
+
+[검증 기록](experience-trust-followup.md#r6229-도구별로-기억을-나누면-반전에-강했지만-복귀-초기에-손해를-봤다)에서 구간별 비용과 다른 도구의 영향을 확인한다.
+
+## R6230 검사 응답 하나를 고친 뒤 다른 두 도구의 상태와 판단을 대조했다
+
+[검증 기록](experience-trust-followup.md#r6230-검사-응답-하나를-고친-뒤-다른-두-도구의-상태와-판단을-대조했다)에서 오염과 복원 결과를 확인한다.
+
+## R6231 도구별 분리는 여섯 기록에서 통과하고 아홉 기록에서 안정 비용을 초과했다
+
+[검증 기록](experience-trust-followup.md#r6231-도구별-분리는-여섯-기록에서-통과하고-아홉-기록에서-안정-비용을-초과했다)에서 채택 판정과 기억 제거 결과를 확인한다.
+
+## R6232 시점마다 같은 상태에 도달하는지 별도 계산으로 검증했다
+
+[검증 기록](experience-trust-followup.md#r6232-시점마다-같은-상태에-도달하는지-별도-계산으로-검증했다)에서 독립 재현과 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7271,6 +7311,16 @@ python research/evaluations/rtm_repair_axis_mass.py
 python research/evaluations/rtm_repair_axis_risk.py
 python research/evaluations/rtm_repair_axis_detail.py
 python research/evaluations/rtm_repair_axis_verify.py
+python research/evaluations/rtm_repair_fresh_data.py
+# python research/evaluations/rtm_repair_fresh_contrast.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_fresh_contrast.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_fresh_policy.py
+python research/evaluations/rtm_repair_fresh_actions.py
+python research/evaluations/rtm_repair_fresh_kernel.py
+python research/evaluations/rtm_repair_fresh_path.py
+python research/evaluations/rtm_repair_fresh_correct.py
+python research/evaluations/rtm_repair_fresh_detail.py
+python research/evaluations/rtm_repair_fresh_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

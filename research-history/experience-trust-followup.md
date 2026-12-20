@@ -39043,3 +39043,71 @@ R6215의 시점별 상태 확률을 첫 방향과 검사 위치에 대해 평균
 #### R6223–6232 정정과 판정 세부 고정
 
 정정 검사용 시드는 622302다. 두 이력 길이에서 각각 32개 시간 조건별로 192건의 행과 고장, 검사 잡음, 상태 반올림 난수를 조건에 따라 한 번씩 추출한다. 반전 시작 이후 첫 번째로 확인한 해당 도구의 응답 하나를 반대로 바꾸고 되돌린다. 안정 조건에서는 0번 도구의 같은 시점을 쓴다. 원래 상태 전체와 그에 따라 선택한 모델 점수의 정확한 복원, 다른 도구의 상태와 점수 불변을 확인한다. 이것은 정정 동작 확인용이다. 성능은 위 표본에 의존하지 않고 각 시점의 상태 확률을 모두 전파해 계산한다. 공통 상태 두 방식 중 비용이 작은 값을 구간별로 기준으로 삼는다. 각 구간 평균 비용에는 유료 검사 비용을 포함한다.
+
+### R6223 한 도구의 보고 방향만 바뀌는 새 연산을 만들었다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/2d2994c2f8235b30d8fddca1aa04db3c974cd70a)과 [정정 세부 기준](https://github.com/JDeun/relational-tool-memory/commit/43b49b4f5a7a01a159b043beb2c06d420e65d4e2)을 기록했다. [새 표준 라이브러리 연산](../research/evaluations/rtm_repair_fresh_tools.py)은 문자열 채우기, 힙과 통계, 십진수 계산의 세 쌍이다. 어느 필드가 틀려도 같은 실제 예외가 나오고 고장 필드만 바꾸면 성공한다. 각 쌍을 한 도구로 두고 64회씩 번갈아 호출한다. 정상 조건과 한 도구만 17~48번째에 방향이 바뀌는 조건을 둔다. 주소와 셔플 순서, 과거 수리와 도구 문장은 새로 만들었다. 관계 법칙과 검사 오보 분포는 이전과 같다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_data.py) · [실험 정보](../research/results/rtm-autoresearch-6223-prefix-repair-fresh-data.json) · [원본 배열](../research/results/rtm-autoresearch-6223-prefix-repair-fresh-data.npz)
+
+### R6224 Qwen에서 반대 해석의 차이를 한 번에 썼다
+
+로컬의 Qwen3.5 0.8B에서 R6171~72의 동결 가중치와 학습된 관계표를 그대로 썼다. 원래 보고와 반대로 읽은 보고의 신호 벡터 차이를 절반으로 줄였다. 도구별로 추정한 방향 부호를 곱해 마지막 MLP 입력에 썼다. 하나의 판단에 두 해석의 신호를 계산하고 마지막 층은 한 번 실행한다. 두 시드와 이력 두 길이에 걸쳐 전체 모델에 직접 넣어 본 표본 72개의 최대 오차는 0.000023 미만이었다. 쓰기를 끄면 한영 24문항의 선택은 바뀌지 않았다. 강제 쓰기에서 일부 정답을 잃는 문제는 남았다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_contrast.py) · [실험 정보](../research/results/rtm-autoresearch-6224-prefix-repair-fresh-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6224-prefix-repair-fresh-qwen.npz)
+
+### R6225 Gemma에서 반대 해석의 차이를 한 번에 썼다
+
+GB10의 Gemma 4 E2B에서 R6171~72의 동결 가중치와 학습된 관계표를 그대로 썼다. 원래 보고와 반대로 읽은 보고의 신호 벡터 차이를 절반으로 줄였다. 도구별로 추정한 방향 부호를 곱해 마지막 MLP 입력에 썼다. 하나의 판단에 두 해석의 신호를 계산하고 마지막 층은 한 번 실행한다. 두 시드와 이력 두 길이에 걸쳐 전체 모델에 직접 넣어 본 표본 72개의 최대 오차는 0.000020 미만이었다. 쓰기를 끄면 한영 24문항의 선택은 바뀌지 않았다. 강제 쓰기에서 일부 정답을 잃는 문제는 남았다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_contrast.py) · [실험 정보](../research/results/rtm-autoresearch-6225-prefix-repair-fresh-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6225-prefix-repair-fresh-gemma.npz)
+
+### R6226 도구별 상태와 같은 정보를 받는 대조를 고정했다
+
+[판독 코드](https://github.com/JDeun/relational-tool-memory/commit/7cfb3d1dd10c5f89695b68877c9096ff37fdc09a)에서 현재 보고와 관계 신호 중 하나만 쓴 경우, 두 쓰기 모두 끄기, 기존의 한 방향 선택, 현재 두 신호 차이의 내부 주입, 두 번 읽은 출력 점수의 차이를 구분했다. 외부는 같은 모델 판독의 보정, 로지스틱 회귀, 외부 신경망, 원 집계와 보정 집계를 둔다. 유료 응답에서 방향을 추정할 때는 모두 같은 외부 보정 집계값을 쓴다. 도구가 다른지를 구분하는 식별자도 모두에게 준다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6226-prefix-repair-fresh-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6226-prefix-repair-fresh-policy.npz)
+
+### R6227 실제 두 가지 수리와 추가 확인의 결과를 저장했다
+
+도구별로 고장 위치를 두 가지로 놓고 첫 필드를 시험해 얻은 응답과 양쪽 수리의 실제 성공 여부를 저장했다. 검사한 요청에서만 10% 확률의 합성 오보를 반영해 응답을 반환한다. 나머지 수리 결과는 채점에만 쓰인다. 관측의 수는 과거 여섯 기록에서 384개, 아홉 기록에서 3,072개다. 같은 연산의 수리 결과를 여러 관측에 재사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_actions.py) · [실험 정보](../research/results/rtm-autoresearch-6227-prefix-repair-fresh-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6227-prefix-repair-fresh-actions.npz)
+
+### R6228 상태를 공유할 때 근거를 천천히 약화하는 대조도 넣었다
+
+도구마다 129단계 중 하나의 현재 신뢰 상태를 둔다. 해당 도구가 호출될 때만 변화 확률 0.02를 적용한다. 모든 도구에서 상태 하나를 공유하는 두 대조는 매 요청 0.02 또는 그 3분의 1을 사용한다. 각 시점에서 행동 전에 방향 확률을 읽고, 유료 응답을 본 뒤 다음 상태를 결정한다. 모든 방법의 검사 수는 같은 48건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_kernel.py) · [실험 정보](../research/results/rtm-autoresearch-6228-prefix-repair-fresh-kernel.json) · [원본 배열](../research/results/rtm-autoresearch-6228-prefix-repair-fresh-kernel.npz)
+
+### R6229 도구별로 기억을 나누면 반전에 강했지만 복귀 초기에 손해를 봤다
+
+두 이력 길이와 모델 및 시드의 평균이다. 반전과 복귀 구간은 바뀐 도구에서만 계산했다. 비용은 실패율과 검사율의 0.04배의 합이다.
+
+|기억 범위|변화 없는 192건|한 도구만 변한 192건|반전 32건|복귀 16건|
+|---|---:|---:|---:|---:|
+|도구별 상태|0.18920|0.22474|0.27983|0.38203|
+|공통 상태|0.17632|0.27814|0.54480|0.18681|
+|천천히 약화하는 공통 상태|0.15894|0.26338|0.59068|0.16900|
+
+도구별 상태에서는 영향을 받지 않은 두 도구의 비용과 상태 확률이 대응하는 안정 경로와 같았다. 반면 방향이 복귀한 직후 8건에는 분리한 도구가 예전 관행을 다시 믿는 데 시간이 걸려 비용이 0.50541이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_path.py) · [실험 정보](../research/results/rtm-autoresearch-6229-prefix-repair-fresh-path.json) · [원본 배열](../research/results/rtm-autoresearch-6229-prefix-repair-fresh-path.npz)
+
+### R6230 검사 응답 하나를 고친 뒤 다른 두 도구의 상태와 판단을 대조했다
+
+[기록 재생](../research/evaluations/rtm_repair_fresh_ledger.py)에서 32가지 순서와 이력 길이 두 가지로 총 64개 묶음을 추출했다. 한 건을 뒤집었을 때 63개 묶음에서 상태가 바뀌었고 48개 묶음은 확인 없이 고른 답이 하나 이상 바뀌었다. 다른 도구의 상태와 점수는 바뀌지 않았다. 되돌리면 64개 모두 상태와 각 상태에서 읽은 모델 점수가 정확히 복원됐다. 재생 시 관측과 반올림 난수는 동일하게 유지했다. 상태별 실측 점수를 다시 선택해 비교했으며 모든 시점에 전체 모델을 새로 돌린 횟수로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_correct.py) · [실험 정보](../research/results/rtm-autoresearch-6230-prefix-repair-fresh-correct.json) · [원본 배열](../research/results/rtm-autoresearch-6230-prefix-repair-fresh-correct.npz)
+
+### R6231 도구별 분리는 여섯 기록에서 통과하고 아홉 기록에서 안정 비용을 초과했다
+
+전체 8개 조합에서 바뀐 도구의 반전 비용이 두 공통 대조 중 좋은 쪽보다 0.22845 또는 0.30149 낮았다. 변화가 없을 때 공통 상태 대비 손해는 여섯 기록 0.02982, 아홉 기록 0.03071이었다. 한도는 0.03이다. 따라서 **4개만 통과했고 전체 후보는 채택하지 않았다.**
+
+안정과 국소 변화의 비용을 절반씩 평균했다. 내부 결합 0.20697, 관계 신호만 쓰기 0.20697, 현재 보고만 쓰기 0.41000, 쓰기 해제 0.41000이었다. 직접 집계와 로지스틱 회귀도 0.20697이었다. 최선의 외부 방식과 8개 모두 수치상 동률이었다. 관계 신호 자체도 현재 보고를 이용하므로 이 결과는 별도 현재 보고 쓰기 경로를 추가해야 한다는 근거를 주지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_fresh_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6231-prefix-repair-fresh-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6231-prefix-repair-fresh-detail.npz)
+
+### R6232 시점마다 같은 상태에 도달하는지 별도 계산으로 검증했다
+
+[독립 상태 전파](../research/evaluations/rtm_repair_fresh_check.py)와 [검산기](../research/evaluations/rtm_repair_fresh_verify.py)로 신호, 행동, 경로와 채택 기준을 다시 계산했다. 시점별 비용의 최대 차이는 8.89×10⁻¹⁶ 미만이었다. 초기 통합 테스트에서 새 실행 파일이 R6097~98과 같은 이름을 써 이전 모듈을 불러오지 못했다. [기존 파일을 복원하고 새 실행 파일을 분리](https://github.com/JDeun/relational-tool-memory/commit/b71e7d602a5afb81c7a3760ec70f63b6b5fd515a)했다. 이전 파일과 새 실행 코드를 각각 원본과 대조했다. 관련 단위시험 729건, Ruff와 수리 실험 검산이 통과했다.
