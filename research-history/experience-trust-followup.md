@@ -35900,3 +35900,30 @@ R5910에서 검사 오보율을 과거와 공유하는지에 따라 이력 활�
 [고정한 비교 절차](https://github.com/JDeun/relational-tool-memory/commit/2de151c43be3712020ad40f1f4b9f19dbf37c6db)에 따라 외부 혼합은 개발용 자료에서 tanh와 코사인의 배수를 Qwen (0.25, 0), Gemma (0.25, 1)로 골랐다. 두 모델 모두 무정보만 자체 확인을 생략하고 나머지는 각자 12건을 선택했다. 모든 방법에 같은 12건을 주는 조건도 함께 저장했다.
 
 [계산 코드](../research/evaluations/rtm_direction_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5906-prefix-direction-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5906-prefix-direction-plan.npz)
+
+### R5907 개발 방향으로 바꿔도 Qwen은 정답 한 건을 잃고 Gemma는 맞힌 수가 같았다
+
+[모델별 예측과 확인표](https://github.com/JDeun/relational-tool-memory/commit/e9f324773aaa703332e92711cca71637bc150896)를 먼저 고정하고 실제 확인과 목표 연산을 재실행했다. R5891과 같은 도구 12개와 문항 48개다. 직접 판독과 비교한 원인 분석이다.
+
+|조건|Qwen 적중|Gemma 적중|Qwen 각자 확인|Gemma 각자 확인|Qwen 공통 확인|Gemma 공통 확인|
+|---|---:|---:|---:|---:|---:|---:|
+|개발 방향 쓰기|38|36|0.191796|0.213534|0.216234|0.225292|
+|쓰기 제거|39|36|0.191916|0.213506|0.216217|0.225258|
+|주소 교환|39|36|0.192007|0.213479|0.216224|0.225222|
+|외부 선형|37|36|0.191304|0.213506|0.218581|0.225258|
+|무정보|24 상당|24 상당|0.250000|0.250000|0.260000|0.260000|
+|출력층 방향 쓰기|38|35|0.191916|0.213993|0.216372|0.225994|
+|외부 tanh|36|36|0.191249|0.213506|0.218604|0.225258|
+|외부 tanh와 방향 투영|36|34|0.191249|0.194175|0.218604|0.221934|
+
+보정 전후 판정이 같았다. 내부 쓰기는 Qwen 정답 한 건을 잃었고 어느 모델에서도 오답을 고치지 못했다. 각자 검사에서 쓰기를 제거했을 때 대비 절감은 Qwen 0.000120과 Gemma −0.000027이며 짝 차이 표준오차는 0.003521과 0.000041이었다. 공통 확인에서 두 모델 모두 손해였다. 두 모델 모두 내부 방식 채택 기준 미달이다. 쓰기 제거가 선택한 확인표를 고정하고 정답을 미리 알고 세 출력 중 하나를 고르면 절감 상한은 각각 0.000767과 0.000139다. 이 제한은 주어진 세 확률에만 적용된다.
+
+외부에서 방향 투영과 tanh를 섞었을 때 Gemma의 비용이 0.019332 줄었지만 표준오차 0.013961의 두 배에 못 미쳤고 정답은 두 건 줄었다. Qwen은 투영 계수를 0으로 골랐다. 정확도와 검사비 포함 오차의 순위가 다를 수 있다.
+
+**사후 진단**  [표시별 tanh를 합친 조회가 맞는지와 직접 판독이 맞는지](../research/evaluations/rtm_direction_disagreement.py)를 교차해 봤다. Qwen은 양쪽 정답 24건, 조회만 정답 5건, 직접 판독만 정답 15건, 양쪽 오답 4건이다. Gemma는 17·10·19·2건이다. 내부 쓰기로 두 표시를 합친 원점수가 조회 쪽으로 이동한 문항은 Qwen 48건과 Gemma 30건이었다. Qwen은 전달 크기와 신뢰 판단이, Gemma는 전달 방향까지 추가로 검토할 대상이다. 맞는 쪽을 사전에 구분할 수 있다는 증거는 아직 없다.
+
+[계산 코드](../research/evaluations/rtm_direction_score.py) · [실험 정보](../research/results/rtm-autoresearch-5907-prefix-direction-score.json) · [원본 배열](../research/results/rtm-autoresearch-5907-prefix-direction-score.npz)
+
+### R5908 방향과 도구 응답을 다시 계산했다
+
+[검증 코드](../research/evaluations/rtm_direction_verify.py)는 보관본 5개, 두 방향 추정, 8개 판독의 예측과 구매, 연산별 응답, 도구 12개로 계산한 절감과 짝 차이 표준오차를 확인했다. 고정한 중간 상태와 모델 출력을 사용했다. [신호 주입](../tests/test_direction_run.py), [학습과 검산](../tests/test_direction_audit.py), [외부 대조](../tests/test_direction_mix.py), [구매와 채점](../tests/test_direction_score.py)의 합성 검사도 실행했다.

@@ -4052,6 +4052,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [여덟 방법의 예측](experience-trust-followup.md#r5906-방향을-바꾼-내부-쓰기와-동일한-방향을-받는-외부-대조의-예측을-고정했다)에서 보정과 두 검사 방식, 선택지의 두 표시를 확인한다.
 
+## R5907 개발 방향으로 바꿔도 Qwen은 정답 한 건을 잃고 Gemma는 맞힌 수가 같았다
+
+[개발 방향과 여덟 판독](experience-trust-followup.md#r5907-개발-방향으로-바꿔도-qwen은-정답-한-건을-잃고-gemma는-맞힌-수가-같았다)에서 답의 변화, 비용 차이와 보정한 출력의 한계를 확인한다.
+
+## R5908 개발 방향의 재생과 판정 확인
+
+[방향 검증](experience-trust-followup.md#r5908-방향과-도구-응답을-다시-계산했다)에서 두 방향 추정과 확인, 목표 실행의 일치를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5713,6 +5721,9 @@ python research/evaluations/rtm_discount_score.py
 python research/evaluations/rtm_discount_verify.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_direction_run.py qwen "$QWEN" research/results/rtm-autoresearch-5903-prefix-direction-text.json "$OUT"
 python research/evaluations/rtm_direction_plan.py
+python research/evaluations/rtm_direction_score.py
+python research/evaluations/rtm_direction_verify.py
+python research/evaluations/rtm_direction_disagreement.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
