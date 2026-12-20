@@ -33359,3 +33359,9 @@ T에 변화가 없다고 판단한 경우 이전 9개 기록을 그대로 쓰고
 [사전등록](https://github.com/JDeun/relational-tool-memory/commit/21a750210a4a3bd2c9ab1298922a2f3529c26bc1)에 따라 [호출기](../research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twins.py), [기억 판독](../research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twin_forecast.py), [대응 분석](../research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twin_metrics.py)을 분리했다. 각 쌍의 한쪽만 현재 목표 기능 T의 동작이 한 번 더 반전된다. C의 결과가 T에도 적용될지 알 수 없는 경우다. 예측 시에는 과거 9건과 경보, 해당 방식에 허용한 검사 응답만 쓴다. 입력을 고르는 규칙은 외부에서 정했고, 기존 관계 기억의 가중치는 동결했다. 두 구현 모두 이번 정책을 따르도록 설계한 통제 시험이다.
 
 실제 호출 전 합성 시험 11개를 통과했다. 예외 비트를 열기 전의 접근 제한, 허용하지 않은 검사 응답에 대한 불변성, 쌍별 검산, 정책별 대응 재표집을 포함한다.
+
+### R5748 두 가지 검사 위치와 두 가지 목표에 대한 예측을 고정했다
+
+[실행 코드 고정](https://github.com/JDeun/relational-tool-memory/commit/fc33634936f4a256d2449097aa7c442a7ac809b4) 후 실제 파서를 49,152회 호출했다. 4,096가지 상황마다 과거 9건과 경보 한 건, C와 T 검사 두 건이다. 11개 방식은 허용된 부분만 읽었다. T 검사는 첫 목표와 **동일한 기능 및 조건을 다른 구현에서** 실행하므로 매우 강한 정보다. 두 번째 목표는 여기에 다른 조건까지 켠다. 이 단계에서 두 목표의 실제 출력과 숨긴 예외는 읽지 않았다.
+
+[예측 메타데이터](../research/results/rtm-autoresearch-5748-confirmation-source-ci_twin_predictions.json)와 [관측 원본 및 예측](../research/results/rtm-autoresearch-5748-confirmation-source-ci_twin_predictions.npz)을 분리 보관한다. 저장된 관측만으로 다시 계산하면 모든 예측이 일치했다.

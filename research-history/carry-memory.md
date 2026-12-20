@@ -3384,6 +3384,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5747 대응 시험](experience-trust-followup.md#r5747-같은-관측이-반대-정답을-가리키는-경우를-둘씩-짝지었다)에서 목표에만 예외가 있는 경우와 없는 경우를 짝지었다.
 
+## 대응 시험의 사전 예측
+
+[R5748 개입 후 예측](experience-trust-followup.md#r5748-두-가지-검사-위치와-두-가지-목표에-대한-예측을-고정했다)에서 4,096가지 상황의 11개 방식을 정답 공개 전 고정했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4792,6 +4796,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_ru
 python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_score.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_stop.py
 python -m unittest discover -s tests -p 'test_confirmation_source_scope_twin*.py'
+python research/evaluations/rtm_carry_online_budget_confirmation_source_scope_twin_forecast.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
