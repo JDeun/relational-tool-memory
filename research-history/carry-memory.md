@@ -3200,6 +3200,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [미지의 적중률에서 중단을 계획한 시험](experience-trust-followup.md#r5690-적중률-후보를-숨겨도-확인을-한-건씩-선택하는-이득이-남았고-직접-집계와-중단-시점은-같았다)에서 두 모델 모두 이득을 보였지만 직접 계산과 중단 결정은 일치했다.
 
+## 백본이 추가 확인 시점을 학습할 수 있는가
+
+[실제 두 백본에 연결한 중단 헤드 시험](experience-trust-followup.md#r56915693-중단-판단을-학습한-두-백본은-학습에서-제외한-상태의-약-96에서-교사와-같은-결정을-내렸다)에서 학습에서 제외한 상태에서 교사와 96% 이상 같은 결정을 내렸다. 직접 결합으로도 비슷한 성능이 나왔다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4551,6 +4555,9 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_evi
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_paid.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_stop.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_pair_unknown.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_live.py qwen "$QWEN_MODEL" research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_live.py gemma "$GEMMA_MODEL" research/results
+python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
