@@ -4944,6 +4944,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6135-첫-선택과-실제-검사-영수증으로-관계-효과를-재계산했다)에서 영수증 기반 집계와 임계값을 확인한다.
 
+## R6136 같은 예외와 같은 관측을 만드는 경쟁 원인 두 개를 구성했다
+
+[검증 기록](experience-trust-followup.md#r6136-같은-예외와-같은-관측을-만드는-경쟁-원인-두-개를-구성했다)에서 예외가 동일한 환경의 구성과 실제 관측 범위를 확인한다.
+
+## R6137 이전 관측에서 구별할 수 없는 가설을 함께 유지했다
+
+[검증 기록](experience-trust-followup.md#r6137-이전-관측에서-구별할-수-없는-가설을-함께-유지했다)에서 최소 불일치 가설과 검사 선택을 확인한다.
+
+## R6138 검사 대상 한 건을 제외한 뒤 실제 수리를 실행했다
+
+[검증 기록](experience-trust-followup.md#r6138-검사-대상-한-건을-제외한-뒤-실제-수리를-실행했다)에서 실제 개입과 간접적으로 복구한 요청을 확인한다.
+
+## R6139 과거 재검사는 절반을 맞히고 구별 검사는 전부 복구했다
+
+[검증 기록](experience-trust-followup.md#r6139-과거-재검사는-절반을-맞히고-구별-검사는-전부-복구했다)에서 정상 기록과 한 건 오류에서 관측의 가치를 확인한다.
+
+## R6140 새 검사 자체가 틀리면 결론이 뒤집히는 한계를 확인했다
+
+[검증 기록](experience-trust-followup.md#r6140-새-검사-자체가-틀리면-결론이-뒤집히는-한계를-확인했다)에서 식별 가능성과 새 검사 오류의 영향을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6836,6 +6856,11 @@ python research/evaluations/rtm_repair_cue_data.py
 python research/evaluations/rtm_repair_cue_effects.py
 python research/evaluations/rtm_repair_cue_score.py
 python research/evaluations/rtm_repair_cue_verify.py
+python research/evaluations/rtm_repair_fork_data.py
+python research/evaluations/rtm_repair_fork_plan.py
+python research/evaluations/rtm_repair_fork_actions.py
+python research/evaluations/rtm_repair_fork_score.py
+python research/evaluations/rtm_repair_fork_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
