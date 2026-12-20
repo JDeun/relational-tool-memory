@@ -4636,6 +4636,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6058-복원-판단과-마지막-구간의-복구-비용을-독립-검산했다)에서 새 표본에서의 독립 검산을 확인한다.
 
+## R6059 새 이력에 활성 관계와 보류 관계를 함께 기록했다
+
+[검증 기록](experience-trust-followup.md#r6059-새-이력에-활성-관계와-보류-관계를-함께-기록했다)에서 복원 이전에 어떤 기록까지 볼 수 있는지 확인한다.
+
+## R6060 Qwen에서 갱신과 내부 쓰기를 같이 학습했다
+
+[검증 기록](experience-trust-followup.md#r6060-qwen에서-갱신과-내부-쓰기를-같이-학습했다)에서 Qwen의 가중치와 정정 후 복원을 확인한다.
+
+## R6061 Gemma에서도 같은 기록과 학습 순서를 사용했다
+
+[검증 기록](experience-trust-followup.md#r6061-gemma에서도-같은-기록과-학습-순서를-사용했다)에서 Gemma의 가중치와 정정 후 복원을 확인한다.
+
+## R6062 재활성화 효과와 일반 문항 간섭을 분리했다
+
+[검증 기록](experience-trust-followup.md#r6062-재활성화-효과와-일반-문항-간섭을-분리했다)에서 대조의 분리와 강제 적용의 간섭을 확인한다.
+
+## R6063 열여섯 방법의 재사용 결정을 채점 전에 고정했다
+
+[검증 기록](experience-trust-followup.md#r6063-열여섯-방법의-재사용-결정을-채점-전에-고정했다)에서 채점 전 선택과 보정 계수를 확인한다.
+
+## R6064 관계가 돌아온 경우와 사라진 경우의 구분이 두 모델에서 기준을 넘었다
+
+[검증 기록](experience-trust-followup.md#r6064-관계가-돌아온-경우와-사라진-경우의-구분이-두-모델에서-기준을-넘었다)에서 네 가지 사전 기준과 전체 복구 비용을 확인한다.
+
+## R6065 반응 차이가 커진 이유와 복원 비용을 나눠 봤다
+
+[검증 기록](experience-trust-followup.md#r6065-반응-차이가-커진-이유와-복원-비용을-나눠-봤다)에서 비용 변화가 어느 선택에서 생겼는지 확인한다.
+
+## R6066 기억 입력과 실제 검사 결과로 채택 판정을 재계산했다
+
+[검증 기록](experience-trust-followup.md#r6066-기억-입력과-실제-검사-결과로-채택-판정을-재계산했다)에서 관측 시점과 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6449,6 +6481,16 @@ python research/evaluations/rtm_trace_restart_feed.py
 python research/evaluations/rtm_trace_restart_plan.py
 python research/evaluations/rtm_trace_restart_score.py
 python research/evaluations/rtm_trace_restart_verify.py
+python research/evaluations/rtm_trace_suspend_feed.py
+# python research/evaluations/rtm_trace_suspend_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6059-prefix-suspend-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_trace_suspend_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6059-prefix-suspend-feed.json "$NEW_OUTPUT"
+# python research/evaluations/rtm_trace_suspend_wake.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT" 60007f438b148b2d7c685226fc35a8c01c4accdedee0b76c46d32c2b3d67eb6a
+# python research/evaluations/rtm_trace_suspend_wake.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT" 707fdf030800f251e5ccd0710f0d4ada54e5baf20ffd782037db2deb4ca81e0f
+python research/evaluations/rtm_trace_suspend_audit.py
+python research/evaluations/rtm_trace_suspend_plan.py
+python research/evaluations/rtm_trace_suspend_score.py
+python research/evaluations/rtm_trace_suspend_detail.py
+python research/evaluations/rtm_trace_suspend_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
