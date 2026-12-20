@@ -107,11 +107,11 @@ def posterior(mass, p):
     return x[..., 1] / (x[..., 0] + x[..., 1])
 
 
-def utility(table):
+def utility(table, rates=RATES):
     # Integrate prices and noisy probes after using each allowed prior.
-    out = np.zeros((len(GRID), len(D), len(RATES)))
+    out = np.zeros((len(GRID), len(D), len(rates)))
     for n in tool.SIZES:
-        x, w = pop.support(n, table, RATES)
+        x, w = pop.support(n, table, rates)
         u = likelihood(x, n)
         np.testing.assert_allclose(
             posterior(u, 0.2), pop.forecasts(x, n), rtol=0, atol=1e-12
@@ -129,13 +129,13 @@ def utility(table):
     return out
 
 
-def paths(policy, table, vote):
+def paths(policy, table, vote, rates=RATES):
     # Keep the three stopping policies frozen, including their verification costs.
     choices = policy[[0, pop.ARMS.index("recent"), frozen.VOTE]]
-    flow = old.propagate(choices, RATES)
+    flow = old.propagate(choices, rates)
     paid = (flow @ D.astype(float)) * old.COST[None, :, None, None]
-    base = utility(table)
-    recent = pop.utility(table, RATES, ("recent",))["recent"]
+    base = utility(table, rates)
+    recent = pop.utility(table, rates, ("recent",))["recent"]
 
     def total(m, stop):
         return np.einsum("lrqh,ghq->glrq", flow[m], stop, optimize=True) + paid[m]

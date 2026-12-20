@@ -3220,6 +3220,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5697의 반전 비중 추정](experience-trust-followup.md#r5697-다른-환경의-이력이-유용할-때와-오히려-손해를-키울-때가-갈렸다)에서 이전 환경과 같은 변화 패턴이면 약 6% 개선됐다. 변화 패턴이 반대면 더 많은 과거 기록이 손해를 키웠다.
 
+## 과거를 잘못 신뢰했을 때의 손해를 제한하면 충분한가
+
+[R5698의 제한 조건 시험](experience-trust-followup.md#r5698-손해를-제한했지만-평균-개선-기준에는-미달했고-최근-기록만-쓴-대조도-앞서지-못했다)에서 최대 추가 손실은 0.000657 미만이 됐으나 평균 개선 기준에는 미달했다. 최근만 쓰는 대조도 앞서지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4578,6 +4582,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_for
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_outcome.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_population.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_cohort.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_guard.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
