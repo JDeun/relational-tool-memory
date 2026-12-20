@@ -34250,3 +34250,17 @@ R5792 채점 전에 기전 분석을 고정한다. 같은 시험 이력과 이�
 현재 믿음에서 오류·일시적 이탈·지속 전환 확률을 각각 e, t, c라 하면 검사하지 않을 때 두 목표의 평균 기대 손실은 (e(1−e)+c(1−c))/2다. 과거 검사와 현재 검사의 기대 비용은 각각 0.04+tc/(2(t+c)), 0.04+et/(2(e+t))다. 확률이 0인 분기의 기여는 0이다. 검사 전에는 가능성 제약에 의한 조건부 확률로 이 비용을 정한다. 검사 뒤 새로 보정할 때 발생할 오차는 미리 알지 못한다.
 
 [입력 생성과 정책](../research/evaluations/rtm_regex_alert.py), [판독과 재기록](../research/evaluations/rtm_regex_alert_backbone.py), [입력 정보](../research/results/rtm-autoresearch-5794-regex-alert.json), [개발과 시험 입력](../research/results/rtm-autoresearch-5794-regex-alert.npz)을 고정했다. [정확한 분수와 561개 확률 조합으로 검산](../tests/test_regex_alert_inputs.py)하고 [개발 표본 분리와 합성 재기록](../tests/test_regex_alert_backbone.py)을 점검했다. 9건이 통과했다.
+
+### R5795 같은 경보에 대해 두 백본이 과거와 현재 중 어느 쪽을 검사할지 고정했다
+
+[입력과 판독 코드](https://github.com/JDeun/relational-tool-memory/commit/13605ca741f5f42c24f48ef2a98bddb7dfb08c29)를 사용했다. 세 개발 표본 모두 직접 계산과 두 내부 판독이 같은 48건에서 검사를 생략했다. 정책은 이력당 한 개다. 원인별로 행동을 따로 고르지 않는다.
+
+|방법|과거 재실행|현재 검사|직접 계산과 다른 선택|
+|---|---:|---:|---:|
+|개발 과정에 맞춘 베이즈 추정|1,017|983|0|
+|Qwen 내부 판독|962 · 1,011 · 1,007|1,038 · 989 · 993|63 · 38 · 82|
+|Gemma 내부 판독|950 · 982 · 1,000|1,050 · 1,018 · 1,000|93 · 45 · 69|
+
+각 모델에서 시험과 훈련을 합해 18,432개 쓰기, 55,296개 블록 계산을 수행했다. 마지막 블록의 내부 판독은 맥 CPU의 Qwen 약 4.21초, GB10의 오프라인 CPU 컨테이너에서 Gemma 약 46.41초였다. 캐시와 전체 순전파 표본, 기울기, 일반 입력 6건의 로짓 검사를 통과했다. [독립 검산](../research/evaluations/rtm_regex_alert_verify.py)은 감사 기록을 한 건씩 처리해 사전확률을 다시 계산했고 세 경우의 비용을 열거했다. 최대 수치 차이는 2.45×10⁻¹⁵ 이하였다.
+
+[Qwen 기록](../research/results/rtm-autoresearch-5795-regex-alert-qwen.json)과 [원본 판독·선택](../research/results/rtm-autoresearch-5795-regex-alert-qwen.npz), [Gemma 기록](../research/results/rtm-autoresearch-5795-regex-alert-gemma.json)과 [원본 판독·선택](../research/results/rtm-autoresearch-5795-regex-alert-gemma.npz)을 확인 응답 생성 전에 고정했다.
