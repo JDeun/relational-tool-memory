@@ -25,7 +25,10 @@ def signal(alpha, mask, n, coeff):
     return (torch.stack([content, bias, terminal], dim=1) * coeff.double()).sum(1)
 
 
-def writer(theta, header, saved):
+def writer(theta, header, saved, *, scale=0.05):
+    if scale not in (0.05, 0.20):
+        raise ValueError("Unregistered amplitude")
+
     def make(rows, ids, active):
         n = len(header)
         if not torch.equal(ids[:, :n], header.expand(len(ids), n)):
@@ -49,7 +52,7 @@ def writer(theta, header, saved):
             elif not (torch.equal(first, z) or torch.equal(first, -z)):
                 raise ValueError("Inconsistent reversal")
             last = h[:, -1].float()
-            amp = 0.05 * torch.tanh(z).float() * last.norm(dim=-1)
+            amp = scale * torch.tanh(z).float() * last.norm(dim=-1)
             out = h.clone()
             out[:, -1] = (last + amp[:, None] * F.normalize(value.float(), dim=-1)).to(
                 h.dtype

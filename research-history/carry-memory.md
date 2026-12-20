@@ -4060,6 +4060,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [방향 검증](experience-trust-followup.md#r5908-방향과-도구-응답을-다시-계산했다)에서 두 방향 추정과 확인, 목표 실행의 일치를 확인한다.
 
+## R5915 같은 과거 경험 선택기에서 Qwen은 19회, Gemma는 94회 쓰기로 결정했다
+
+[신뢰 판단과 강도 분리](experience-trust-followup.md#r5915-같은-과거-경험-선택기에서-qwen은-19회-gemma는-94회-쓰기로-결정했다)에서 두 표시에서 기억을 믿기로 결정한 빈도를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5724,6 +5728,7 @@ python research/evaluations/rtm_direction_plan.py
 python research/evaluations/rtm_direction_score.py
 python research/evaluations/rtm_direction_verify.py
 python research/evaluations/rtm_direction_disagreement.py
+python research/evaluations/rtm_amplitude_selection.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

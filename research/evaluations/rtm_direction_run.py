@@ -45,8 +45,8 @@ def directions(dev):
     return unit(torch.stack([diff[group != i].mean(0) for i in range(17)])).float()
 
 
-def writer(theta, header, saved, fold, d, states):
-    baseline = previous.writer(theta, header, saved)
+def writer(theta, header, saved, fold, d, states, *, scale=0.05):
+    baseline = previous.writer(theta, header, saved, scale=scale)
 
     def make(rows, ids, active):
         inner, allowed = baseline(rows, ids, active)
@@ -65,7 +65,7 @@ def writer(theta, header, saved, fold, d, states):
     return make
 
 
-def attend(net, tok, name, text, labels):
+def attend(net, tok, name, text, labels, *, scale=0.05):
     x = dict(text)
     pairs = torch.as_tensor(x.pop("trainPairs"))
     fold = torch.as_tensor(x.pop("fold"))
@@ -95,13 +95,14 @@ def attend(net, tok, name, text, labels):
         name,
         x,
         labels,
-        make_writer=writer(theta, header, saved, fold, d, states),
+        make_writer=writer(theta, header, saved, fold, d, states, scale=scale),
     )
     if not torch.isfinite(saved).all() or not torch.isfinite(states).all():
         raise ValueError("Incomplete trace")
     v["headReference"] = v.pop("value")
     return {
         **m,
+        "scale": scale,
         "write": "answer prompt token only",
         "direction": "mean unit development contrasts",
         "fitSeconds": seconds,
