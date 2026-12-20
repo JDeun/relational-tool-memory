@@ -5332,6 +5332,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6232-시점마다-같은-상태에-도달하는지-별도-계산으로-검증했다)에서 독립 재현과 검산을 확인한다.
 
+## R6233 확신 상한과 근거를 약화하는 속도 서른두 조합을 비교했다
+
+[검증 기록](experience-trust-followup.md#r6233-확신-상한과-근거를-약화하는-속도-서른두-조합을-비교했다)에서 개발용 비교의 범위를 확인한다.
+
+## R6234 개발 자료에서 과거 증거를 약화하지 않는 후보가 선택됐다
+
+[검증 기록](experience-trust-followup.md#r6234-개발-자료에서-과거-증거를-약화하지-않는-후보가-선택됐다)에서 선택 이유를 확인한다.
+
+## R6235 이른 반전과 늦은 반전의 두 시간 순서를 고정했다
+
+[검증 기록](experience-trust-followup.md#r6235-이른-반전과-늦은-반전의-두-시간-순서를-고정했다)에서 개발과 다른 시점을 확인한다.
+
+## R6236 늦게 바뀌면 이전 신뢰를 거둘 수 없는 경우가 늘었다
+
+[검증 기록](experience-trust-followup.md#r6236-늦게-바뀌면-이전-신뢰를-거둘-수-없는-경우가-늘었다)에서 양 끝의 확률 질량을 확인한다.
+
+## R6237 판단이 굳어도 기록 정정 자체는 재현됐다
+
+[검증 기록](experience-trust-followup.md#r6237-판단이-굳어도-기록-정정-자체는-재현됐다)에서 오염과 정정 전후의 차이를 확인한다.
+
+## R6238 복귀가 빨라 보인 후보는 실제 반전을 놓쳤다
+
+[검증 기록](experience-trust-followup.md#r6238-복귀가-빨라-보인-후보는-실제-반전을-놓쳤다)에서 탈락 이유를 확인한다.
+
+## R6239 확신을 되돌릴 수 없는 상태를 독립 전이로 확인했다
+
+[검증 기록](experience-trust-followup.md#r6239-확신을-되돌릴-수-없는-상태를-독립-전이로-확인했다)에서 양 끝 상태와 비용을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7321,6 +7349,13 @@ python research/evaluations/rtm_repair_fresh_path.py
 python research/evaluations/rtm_repair_fresh_correct.py
 python research/evaluations/rtm_repair_fresh_detail.py
 python research/evaluations/rtm_repair_fresh_verify.py
+python research/evaluations/rtm_repair_cap_grid.py
+python research/evaluations/rtm_repair_cap_select.py
+python research/evaluations/rtm_repair_cap_challenge.py
+python research/evaluations/rtm_repair_cap_path.py
+python research/evaluations/rtm_repair_cap_correct.py
+python research/evaluations/rtm_repair_cap_detail.py
+python research/evaluations/rtm_repair_cap_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

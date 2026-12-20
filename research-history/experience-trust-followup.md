@@ -39125,3 +39125,50 @@ GB10의 Gemma 4 E2B에서 R6171~72의 동결 가중치와 학습된 관계표를
 32개 조합 중 개발 기준을 모두 만족한 후보는 방향 전환 가정 0, b=0인 하나였다. 추가 상한도 시간에 따른 약화도 없는 설정이다. 개발 평균 비용은 0.20766으로 직전 0.20697보다 높고, 복귀 직후 비용은 0.50541에서 0.45110으로 낮아졌다. 단, 반전 중에도 옛 방향을 유지하면 겉으로는 복귀가 빨라 보인다. 새 시간 순서의 결과를 열기 전에 이 후보를 고정하고 다음 보조 검산을 추가한다.
 
 129상태 중 0과 128은 이 후보에서 새 응답을 받아도 벗어나지 못하는 상태다. 각 시점에 이 두 상태의 확률 질량, 반전 마지막 시점과 복귀 첫 시점의 실제 방향 쪽에 둔 평균 확률, 직전 방식 대비 반전 구간 비용 증가를 함께 기록한다. 이 진단으로 후보나 주 판정 기준을 바꾸지 않는다.
+
+### R6233 확신 상한과 근거를 약화하는 속도 서른두 조합을 비교했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/a9da9f309a7f1527d3d9e68429d4fdfec6808918)에 따라 R6232의 시간 순서에서 전환 확률 네 값과 확률 상한 여덟 값을 비교했다. 상태를 반올림하기 전에 신뢰 확률이 그 범위에 들도록 제한한다. 범위의 두 끝은 129개 격자 위에 있어 격자 전이 후 양 끝 질량을 합쳐도 같다. 기존 방식을 다시 실행해 같은 점수인지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cap_grid.py) · [실험 정보](../research/results/rtm-autoresearch-6233-prefix-repair-cap-grid.json) · [원본 배열](../research/results/rtm-autoresearch-6233-prefix-repair-cap-grid.npz)
+
+### R6234 개발 자료에서 과거 증거를 약화하지 않는 후보가 선택됐다
+
+안정 손해, 반전 이득, 복귀 직후 비용과 전체 손해의 네 조건을 통과한 후보는 하나였다. 전환 확률도 추가 제한도 없는 설정이다. 복귀 직후 비용이 0.50541에서 0.45110으로 낮아졌지만 전체 평균 비용은 0.20697에서 0.20766으로 조금 늘었다. [선택 결과와 추가 검산 기준](https://github.com/JDeun/relational-tool-memory/commit/fc17d1e38a4d9812a739945033d61769084a3988)을 별도 시간 시험 전에 고정했다. 반전 자체를 학습하지 않으면 복귀 지표가 좋아 보일 수 있어 양 끝 상태의 질량을 따로 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cap_select.py) · [실험 정보](../research/results/rtm-autoresearch-6234-prefix-repair-cap-select.json) · [원본 배열](../research/results/rtm-autoresearch-6234-prefix-repair-cap-select.npz)
+
+### R6235 이른 반전과 늦은 반전의 두 시간 순서를 고정했다
+
+도구별 요청 64건 중 9~32번째 또는 25~52번째 보고가 반대로 해석된다. 기존 연산, 수리 증거와 모델 점수는 그대로 썼다. 각 시간 순서에 안정 조건과 한 도구만 바뀌는 세 조건, 두 시작 방향과 네 검사 위치가 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_cap_challenge.py) · [실험 정보](../research/results/rtm-autoresearch-6235-prefix-repair-cap-challenge.json) · [원본 배열](../research/results/rtm-autoresearch-6235-prefix-repair-cap-challenge.npz)
+
+### R6236 늦게 바뀌면 이전 신뢰를 거둘 수 없는 경우가 늘었다
+
+선택된 방식에서는 신뢰도가 0이나 1에 이르면 양쪽 가설 중 하나의 확률이 영원히 0으로 남는다. 새 검사 응답이 와도 그 가설을 되살릴 수 없다. 이른 반전 구간 마지막 판단 직전에 잘못된 끝점에 있는 확률은 4.09%였고 늦은 반전에서는 **61.87%**였다. 두 이력 길이와 시작 방향, 검사 위치와 도구를 평균한 기댓값이다. 기존 방식에서는 양 끝에 도달하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_cap_path.py) · [실험 정보](../research/results/rtm-autoresearch-6236-prefix-repair-cap-path.json) · [원본 배열](../research/results/rtm-autoresearch-6236-prefix-repair-cap-path.npz)
+
+### R6237 판단이 굳어도 기록 정정 자체는 재현됐다
+
+과거 응답 하나를 뒤집었다가 되돌리는 128개 재생 묶음에서 상태와 판독이 전부 복원됐다. 상태가 실제로 달라진 묶음은 90개, 미검사 수리 선택까지 달라진 묶음은 68개였다. 반대로 읽은 기록을 고쳐 재생하는 기능과 이후 새 증거로 실시간 판단을 바꾸는 능력은 다르다.
+
+[계산 코드](../research/evaluations/rtm_repair_cap_correct.py) · [실험 정보](../research/results/rtm-autoresearch-6237-prefix-repair-cap-correct.json) · [원본 배열](../research/results/rtm-autoresearch-6237-prefix-repair-cap-correct.npz)
+
+### R6238 복귀가 빨라 보인 후보는 실제 반전을 놓쳤다
+
+|시간 조건과 구간|선택된 후보|기존 도구별 방식|
+|---|---:|---:|
+|이른 변화의 반전 구간|0.36346|0.29421|
+|이른 변화의 복귀 직후 8건|0.56205|0.49763|
+|늦은 변화의 반전 구간|0.56643|0.29927|
+|늦은 변화의 복귀 직후 8건|0.30698|0.50180|
+
+건당 비용은 낮을수록 낫다. 이른 변화에서는 복귀 직후 비용이 더 커졌고 늦은 변화에서는 반전 구간 성능이 공통 기억보다 낮았다. 늦은 반전 마지막에 실제 방향에 둔 확률은 0.327로 기존 0.819보다 낮았다. 복귀 직후 비용 감소만으로 회복을 주장할 수 없다. **16개 비교 전부 탈락**했다. 같은 상태를 쓴 직접 계산과 동률이었고 외부가 원래 갱신도 선택할 수 있으면 일부 조건에서 뒤졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_cap_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6238-prefix-repair-cap-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6238-prefix-repair-cap-detail.npz)
+
+### R6239 확신을 되돌릴 수 없는 상태를 독립 전이로 확인했다
+
+[독립 전이 계산](../research/evaluations/rtm_repair_cap_check.py)과 [검산기](../research/evaluations/rtm_repair_cap_verify.py)에서 양 끝 상태의 자기 전이 확률이 1인 것을 확인했다. 시점별 비용의 차이는 최대 1.0×10⁻¹⁵ 미만이었다. 개발 순위를 다시 계산하고 사전 기준, 다른 도구 보존과 상태 복원을 검산했다. 관련 시험 737건과 Ruff가 통과했다.
