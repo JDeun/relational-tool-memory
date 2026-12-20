@@ -4020,6 +4020,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [재검사 결과의 신뢰성](experience-trust-followup.md#r5909-검사에-오보가-섞일-때의-여섯-정책과-보고별-예측을-고정했다)에서 현재 검사비를 지불하는 조건과 두 보고에 대한 예측을 확인한다.
 
+## R5910 검사가 틀리는 비율이 유지될 때 도움이 된 과거 이력이 독립적으로 바뀌면 손해가 됐다
+
+[오보가 섞인 확인](experience-trust-followup.md#r5910-검사가-틀리는-비율이-유지될-때-도움이-된-과거-이력이-독립적으로-바뀌면-손해가-됐다)에서 36개 도구의 과거 예측에 결합한 모의 오보와 검사 비용을 비교한다.
+
+## R5911 검사 비용과 열람 범위를 다시 계산했다
+
+[오보율 검산](experience-trust-followup.md#r5911-검사-결과를-직접-열거한-계산과-조건부-분산을-비교했다)에서 보고의 분산과 실제로 관측 가능한 조건을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5673,6 +5681,8 @@ python research/evaluations/rtm_priority_sharing_score.py
 PYTHONPATH=research/evaluations python research/evaluations/rtm_priority_sharing_verify.py
 python research/evaluations/rtm_direction_data.py
 python research/evaluations/rtm_noisy_plan.py
+python research/evaluations/rtm_noisy_score.py
+python research/evaluations/rtm_noisy_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

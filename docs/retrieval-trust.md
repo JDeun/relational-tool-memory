@@ -76,3 +76,18 @@ Gemma에서는 개발 자료로 정한 외부 혼합 비중이 0이었다. 두 �
 |[R5899–5902](https://github.com/JDeun/relational-tool-memory/commit/afe6d84964f746dd638980e7b90c1351559b2966)|[환경](../research/results/rtm-autoresearch-5899-prefix-sharing.npz) · [공유 계획](../research/results/rtm-autoresearch-5900-prefix-sharing-plan.npz)|[R5901](../research/results/rtm-autoresearch-5901-prefix-sharing-score.npz) · [R5902 검산](../research/evaluations/rtm_priority_sharing_verify.py)|
 
 [실험별 기록](../research-history/experience-trust-followup.md#r5887-새-12개-모듈과-세-구간의-가중치를-고정했다)과 [재현 방법](../research-history/carry-memory.md#저장한-자료로-재현)을 함께 공개했다. R5902에서는 저장한 모델 출력부터 재계산하고 두 가지 방식으로 구한 도구별 비용 4,320개가 모두 절대 오차 10⁻¹² 이내에서 일치함을 확인했다. 모델 추론을 새로 반복하는 검사는 포함하지 않았다.
+
+## R5909–5911 · 도구를 다시 확인한 결과도 틀릴 수 있다면
+
+[서로 다른 도구 36개의 기존 기록을 다시 분석했다](../research-history/experience-trust-followup.md#r5910-검사가-틀리는-비율이-유지될-때-도움이-된-과거-이력이-독립적으로-바뀌면-손해가-됐다). 앞의 48문항과 이전 두 실험의 96문항을 합쳐, 과거에 검사 결과가 맞았는지 확인할 수 있었던 8회분의 이력과 이번 검사에서 잘못된 보고를 받을 가능성을 모의로 추가했다. 과거와 현재의 오보율은 같을 수도 있고, 서로 무관하게 달라질 수도 있다. 이번 검사를 살지 결정할 때와 결과를 받아들일 때 과거 이력을 반영했다.
+
+|직접 판독의 비용|검사 생략|항상 검사를 정확하다고 가정|과거에 따라 검사와 신뢰 조절|
+|---|---:|---:|---:|
+|오보율 유지 · Qwen|0.22833|0.24184|**0.22203**|
+|오보율 유지 · Gemma|0.23154|0.24623|**0.22730**|
+|오보율 독립 · Qwen|**0.22833**|0.24184|0.22990|
+|오보율 독립 · Gemma|**0.23154**|0.24623|0.23361|
+
+검사 신뢰도가 유지되면 항상 정확하다고 믿을 때보다 비용이 8.2%, 7.7% 줄었다. 오보율이 새로 결정되면 과거 기록에 따른 조절은 검사 생략보다 불리했다. 검사 결과를 얼마나 반영할지만 조절해도 유지 조건에서 두 모델의 비용은 0.22500과 0.23091이었다. 검사 여부까지 조절한 추가 이득은 모두 기준 0.005에 미달했다.
+
+[이 모의 조건](https://github.com/JDeun/relational-tool-memory/commit/c74ae3f1698d46b7a63c9feb3c9eeb4983e5cb56)에서는 예상 오보율이 약 24.2%에 이르면 가장 확신하는 문항도 검사 기대 이득이 비용을 넘지 못한다. 오류가 양방향에서 같은 확률로 나고 코드 반전 확률이 25%이며 검사 비용이 0.04일 때의 계산이다. 오보율을 실제 도구에서 측정하지 않았고 이력을 얻는 비용은 제외했다. [예측표](../research/results/rtm-autoresearch-5909-prefix-noisy-plan.npz)와 [비용 및 검산 결과](../research/results/rtm-autoresearch-5910-prefix-noisy-score.npz)를 공개했다.
