@@ -3360,6 +3360,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5739 입력 생성](experience-trust-followup.md#r5739-내부-쓰기를-조절하는-33개-계수와-두-단계-판독을-고정했다)에서 두 흐름에서 정답을 빼고 입력만 복원한다. GATE_INPUTS는 새 NPZ 파일 경로다.
 
+## 두 단계 내부 쓰기와 소요시간의 효과 대조
+
+[R5740~5742 게이트 시험](experience-trust-followup.md#r57405742-내부-게이트가-높은-비중을-준-사례에서도-소요시간을-가리는-편이-나았다)에서 두 백본의 반영 비중과 비용을 비교한다. 처음 두 명령은 새 경로에 예측을 재생하고 마지막 명령은 보관한 원본을 검증한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4760,6 +4764,9 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_service_
 python research/evaluations/rtm_carry_online_budget_confirmation_source_service_feedback.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_service_replay.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_inputs.py "$GATE_INPUTS"
+python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_live.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5729-confirmation-source-ci_live-qwen.npz research/results/rtm-autoresearch-5728-confirmation-source-ci_train.npz "$GATE_INPUTS" "$QWEN_OUT"
+python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_live.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5730-confirmation-source-ci_live-gemma.npz research/results/rtm-autoresearch-5728-confirmation-source-ci_train.npz "$GATE_INPUTS" "$GEMMA_OUT"
+python research/evaluations/rtm_carry_online_budget_confirmation_source_gate_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
