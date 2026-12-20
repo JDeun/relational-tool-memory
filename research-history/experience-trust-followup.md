@@ -35884,3 +35884,19 @@ R5910에서 검사 오보율을 과거와 공유하는지에 따라 이력 활�
 ### R5914 과거 오보 건수마다 보고의 확률을 먼저 합쳐 초과 비용을 검산했다
 
 [재현 코드](../research/evaluations/rtm_discount_verify.py)는 보고의 오류율을 여섯 값으로 나눠 계산한 결과를 이력별 조건부 평균으로 재계산했다. 도구 비용 1,152개의 최대 절대 오차는 3.61 × 10⁻¹⁶ 미만이었다. [비중 선택과 구매 검사](../tests/test_discount_score.py), [별도 사후확률 계산](../tests/test_discount_audit.py)을 합성 입력에서도 확인했다.
+
+### R5904 Qwen3.5 0.8B의 방향을 학습하고 쓰기 제거 출력을 확인했다
+
+[고정한 구현](https://github.com/JDeun/relational-tool-memory/commit/53665ba919c2c49ea7565485096359b91e9b0ce4)을 맥의 CPU에서 실행했다. 24개 중 12번 블록에 적용했다. 128개 개발 표시에서 방향을 얻는 데 117.55초, 키 생성에 67.31초, 세 조건 합동 실행에 752.13초가 들었다. 감사 포함 함수 실행 970.91초다. 개발 방향 하나는 4,096바이트, 키는 229,376바이트였다. 키 755토큰과 조건당 본문 9,434토큰을 사용했다.
+
+배치가 다른 개발 상태의 최대 상대 오차는 0.00000362 미만이었다. 방향의 독립 재계산과 이전 쓰기 제거 로짓에서 최대 차이는 각각 0이다. 모든 표시의 토큰, 키, 주소, 조회 신호를 대조했다. 처음과 마지막 묶음에서 8개 표시의 교환과 복원이 일치했다. 일반 질문 6개의 전후 로짓 변화는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_direction_run.py) · [실험 정보](../research/results/rtm-autoresearch-5904-prefix-attention-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-5904-prefix-attention-qwen.npz)
+
+### R5906 방향을 바꾼 내부 쓰기와 동일한 방향을 받는 외부 대조의 예측을 고정했다
+
+두 모델에서 48개 평가 문항을 기준으로 쓰기를 끈 확률과의 절대 차이를 평균했다. 기존 출력층 방향과 새 개발 방향 순서로 Qwen 0.002159와 0.003376, Gemma 0.003315와 0.000456이었다. 예측 이동은 적중을 뜻하지 않는다.
+
+[고정한 비교 절차](https://github.com/JDeun/relational-tool-memory/commit/2de151c43be3712020ad40f1f4b9f19dbf37c6db)에 따라 외부 혼합은 개발용 자료에서 tanh와 코사인의 배수를 Qwen (0.25, 0), Gemma (0.25, 1)로 골랐다. 두 모델 모두 무정보만 자체 확인을 생략하고 나머지는 각자 12건을 선택했다. 모든 방법에 같은 12건을 주는 조건도 함께 저장했다.
+
+[계산 코드](../research/evaluations/rtm_direction_plan.py) · [실험 정보](../research/results/rtm-autoresearch-5906-prefix-direction-plan.json) · [원본 배열](../research/results/rtm-autoresearch-5906-prefix-direction-plan.npz)

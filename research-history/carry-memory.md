@@ -4044,6 +4044,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [재현과 검산](experience-trust-followup.md#r5914-과거-오보-건수마다-보고의-확률을-먼저-합쳐-초과-비용을-검산했다)에서 최악의 초과 비용 계산을 확인한다.
 
+## R5904 Qwen3.5 0.8B의 방향을 학습하고 쓰기 제거 출력을 확인했다
+
+[Qwen 개발 방향](experience-trust-followup.md#r5904-qwen35-08b의-방향을-학습하고-쓰기-제거-출력을-확인했다)에서 교차 평가 때 달라진 배치와 키, 조회, 쓰기를 구분한다.
+
+## R5906 방향을 바꾼 내부 쓰기와 동일한 방향을 받는 외부 대조의 예측을 고정했다
+
+[여덟 방법의 예측](experience-trust-followup.md#r5906-방향을-바꾼-내부-쓰기와-동일한-방향을-받는-외부-대조의-예측을-고정했다)에서 보정과 두 검사 방식, 선택지의 두 표시를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5703,6 +5711,8 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python resear
 python research/evaluations/rtm_discount_plan.py
 python research/evaluations/rtm_discount_score.py
 python research/evaluations/rtm_discount_verify.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_direction_run.py qwen "$QWEN" research/results/rtm-autoresearch-5903-prefix-direction-text.json "$OUT"
+python research/evaluations/rtm_direction_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
