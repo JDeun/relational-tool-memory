@@ -4204,6 +4204,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검산](experience-trust-followup.md#r5950-미리-계산한-여섯-할당-중-실제-응답의-비용을-다시-찾았다)에서 원본 대조와 별도 계산 범위를 확인한다.
 
+## R5951 마지막 상태 변화 확률만 달리해 손익분기점을 계산했다
+
+[변화 확률](experience-trust-followup.md#r5951-마지막-상태-변화-확률만-달리해-손익분기점을-계산했다)에서 검사와 내부 쓰기의 경계를 구분한다.
+
+## R5952 마지막 변화 확률에 범위만 줬을 때의 검사 여부와 반영량을 고정했다
+
+[검사 보류](experience-trust-followup.md#r5952-마지막-변화-확률에-범위만-줬을-때의-검사-여부와-반영량을-고정했다)에서 두 끝에서 동시에 유리한지 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5907,6 +5915,8 @@ python research/evaluations/rtm_reliance_bound.py
 python research/evaluations/rtm_reliance_score.py
 python research/evaluations/rtm_reliance_verify.py
 python research/evaluations/rtm_reliance_bound_verify.py
+python research/evaluations/rtm_reliance_crossings.py
+python research/evaluations/rtm_reliance_guard.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
