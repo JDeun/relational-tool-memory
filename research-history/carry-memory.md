@@ -3728,6 +3728,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5832의 새 8,192묶음 비교](experience-trust-followup.md#r5832-무의미한-기록에-의한-손실은-줄었지만-묶음별-한도-때문에-적응의-이득도-줄었다)에서 무정보 손해가 약 93% 감소했으나 평균 손실 개선과 구조 우위를 모두 얻지 못했다.
 
+## 무정보 가설의 비중을 개발 사례에 맞춰 정하기
+
+[R5833의 독립 개발 자료](experience-trust-followup.md#r5833-평균-과신-비용을-줄일-가중치를-개발-이력에서만-정했다)에서 두 모델의 주 후보가 기존 확률 질량의 0.25배를 무정보 가설에 추가했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5290,6 +5294,8 @@ python -m unittest discover -s tests -p 'test_failure_log_budget.py'
 python research/evaluations/rtm_failure_log_budget_probes.py
 python research/evaluations/rtm_failure_log_budget_score.py
 python -m unittest discover -s tests -p 'test_failure_log_budget*.py'
+python research/evaluations/rtm_failure_log_penalty.py
+python -m unittest discover -s tests -p 'test_failure_log_penalty.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
