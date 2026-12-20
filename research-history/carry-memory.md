@@ -3660,6 +3660,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5816의 15가지 판독 비교](experience-trust-followup.md#r5816-gemma에서-두-기억의-결합은-쓰기를-끈-경우보다-나았지만-오류-문구를-무시하는-기준에-미달했다)에서 Gemma는 기억 쓰기를 끈 경우보다 손실이 줄었지만 두 모델 모두 문구를 무시한 경우보다 나빴다.
 
+## 오류의 의미가 뒤집힐 때 과거 경험을 다시 확인할 만한가
+
+[R5817의 검사 순서 반전](experience-trust-followup.md#r5817-같은-문구의-의미가-뒤집히면-과거-경험을-그대로-쓰는-데-손해가-생긴다)에서 같은 문구가 반대 단계를 뜻할 수 있음을 확인했다. 개별 기록만 쓸 때와 여러 건을 함께 읽을 때를 구분한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5192,6 +5196,8 @@ python research/evaluations/rtm_failure_log_write.py qwen "$QWEN" research/resul
 python research/evaluations/rtm_failure_log_write.py gemma "$GEMMA" research/results/rtm-autoresearch-5813-failure-log-memory.json "$NEW_GEMMA_OUT"
 python research/evaluations/rtm_failure_log_memory_score.py
 python -m unittest discover -s tests -p 'test_failure_log_memory_score.py'
+python research/evaluations/rtm_failure_log_orientation.py
+python -m unittest discover -s tests -p 'test_failure_log_orientation.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
