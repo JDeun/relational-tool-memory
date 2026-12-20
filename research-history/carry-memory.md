@@ -5568,6 +5568,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6291-잘못된-경험을-정정한-뒤-점수와-선택이-돌아왔다)에서 관측 기록 수정과 복원을 확인한다.
 
+## R6292 두 기억 중 하나를 고르는 규칙만 바꿔서 얼마나 더 나아질까
+
+[검증 기록](experience-trust-followup.md#r6292-두-기억-중-하나를-고르는-규칙만-바꿔서-얼마나-더-나아질까)에서 신뢰도만 바꾸는 선택 규칙의 상한을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7616,6 +7620,7 @@ python research/evaluations/rtm_repair_center_calibrate.py
 python research/evaluations/rtm_repair_center_policy.py
 python research/evaluations/rtm_repair_center_score.py
 python research/evaluations/rtm_repair_center_verify.py
+python research/evaluations/rtm_repair_center_bound.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
