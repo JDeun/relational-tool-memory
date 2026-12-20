@@ -5360,6 +5360,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6239-확신을-되돌릴-수-없는-상태를-독립-전이로-확인했다)에서 양 끝 상태와 비용을 확인한다.
 
+## R6240 최초 검사 계획의 기댓값 계산은 무효다
+
+[검증 기록](experience-trust-followup.md#r6240-최초-검사-계획의-기댓값-계산은-무효다)에서 최초 기댓값의 오류를 확인한다.
+
+## R6241 최초 선택표는 보존하고 채택에서 제외했다
+
+[검증 기록](experience-trust-followup.md#r6241-최초-선택표는-보존하고-채택에서-제외했다)에서 최초 선택표를 확인한다.
+
+## R6242 남은 검사 기회와 과거 신뢰를 함께 추적했다
+
+[검증 기록](experience-trust-followup.md#r6242-남은-검사-기회와-과거-신뢰를-함께-추적했다)에서 무효 선택표의 상태 전이를 확인한다.
+
+## R6243 수정 전 모의 경로는 채점에서 제외했다
+
+[검증 기록](experience-trust-followup.md#r6243-수정-전-모의-경로는-채점에서-제외했다)에서 폐기한 경로를 확인한다.
+
+## R6244 미루면 남아 있어야 할 검사 기회를 잃어버렸다
+
+[검증 기록](experience-trust-followup.md#r6244-미루면-남아-있어야-할-검사-기회를-잃어버렸다)에서 오류의 크기를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7356,6 +7376,11 @@ python research/evaluations/rtm_repair_cap_path.py
 python research/evaluations/rtm_repair_cap_correct.py
 python research/evaluations/rtm_repair_cap_detail.py
 python research/evaluations/rtm_repair_cap_verify.py
+python research/evaluations/rtm_repair_timing_train.py
+python research/evaluations/rtm_repair_timing_plan.py
+python research/evaluations/rtm_repair_timing_kernel.py
+python research/evaluations/rtm_repair_timing_path.py
+python research/evaluations/rtm_repair_timing_diagnose.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
