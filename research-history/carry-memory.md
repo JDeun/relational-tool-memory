@@ -3984,6 +3984,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [도구 간 정보 공유](experience-trust-followup.md#r5900-확인-세-곳까지의-모든-응답-순서와-추가-예측을-고정했다)에서 어느 도구에 실제로 개입하고 어떤 확률을 전파할지 확인한다.
 
+## R5891 새 도구에서 Qwen의 조회는 개선됐고 두 모델의 내부 쓰기는 한 건씩 잃었다
+
+[두 백본의 새 도구 48건](experience-trust-followup.md#r5891-새-도구에서-qwen의-조회는-개선됐고-두-모델의-내부-쓰기는-한-건씩-잃었다)에서 기억 신호의 개선과 최종 예측의 차이를 확인한다.
+
+## R5892 동일한 전이 시험을 재생하며 출력과 정정 기록을 확인했다
+
+[6묶음 검산](experience-trust-followup.md#r5892-동일한-전이-시험을-재생하며-출력과-정정-기록을-확인했다)에서 재현 경로를 확인한다.
+
+## R5894 세 출력 중 정답에 가장 가까운 것을 골라도 개선폭이 작았다
+
+[직접 혼합과 가상 선택자의 상한](experience-trust-followup.md#r5894-세-출력-중-정답에-가장-가까운-것을-골라도-개선폭이-작았다)에서 출력 선택만으로 가능한 이득을 확인한다.
+
+## R5897 첫 연산을 따로 검사하자 반복 확인보다 유리했지만 무작위 대조를 넘지 못했다
+
+[복합 입력과 분리 확인의 차이](experience-trust-followup.md#r5897-첫-연산을-따로-검사하자-반복-확인보다-유리했지만-무작위-대조를-넘지-못했다)에서 원인 구분과 선택 정책의 차이를 확인한다.
+
+## R5898 비선형 혼합과 처리 순서 대조를 추가로 재생했다
+
+[11묶음 검산](experience-trust-followup.md#r5898-비선형-혼합과-처리-순서-대조를-추가로-재생했다)에서 재현 경로를 확인한다.
+
+## R5901 다른 도구에 확인을 전파하면 원인을 공유하는 조건에 따라 손익이 뒤집혔다
+
+[보류와 공통 전파와 적응형](experience-trust-followup.md#r5901-다른-도구에-확인을-전파하면-원인을-공유하는-조건에-따라-손익이-뒤집혔다)에서 실제 공유 범위에 따라 오차가 달라지는 이유를 확인한다.
+
+## R5902 다른 도구에 결과를 적용하는 비용을 독립적으로 다시 계산했다
+
+[14묶음 검산](experience-trust-followup.md#r5902-다른-도구에-결과를-적용하는-비용을-독립적으로-다시-계산했다)에서 재현 경로를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5628,6 +5656,13 @@ python research/evaluations/rtm_retrieval_nonlinear.py
 python research/evaluations/rtm_priority_plan.py
 python research/evaluations/rtm_priority_sharing.py
 python research/evaluations/rtm_priority_sharing_plan.py
+python research/evaluations/rtm_retrieval_score.py
+PYTHONPATH=research/evaluations python research/evaluations/rtm_retrieval_verify.py
+python research/evaluations/rtm_retrieval_nonlinear_score.py
+python research/evaluations/rtm_priority_score.py
+PYTHONPATH=research/evaluations python research/evaluations/rtm_priority_verify.py
+python research/evaluations/rtm_priority_sharing_score.py
+PYTHONPATH=research/evaluations python research/evaluations/rtm_priority_sharing_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
