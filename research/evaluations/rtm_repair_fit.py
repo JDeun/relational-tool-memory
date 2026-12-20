@@ -50,7 +50,7 @@ def memory(a, rows, index, damaged=False):
         where=squared[:, None] > 1e-12,
     )
     episode = a["episode"] * (-1 if damaged else 1)
-    return np.stack((episode, proj.clip(-1, 1)), axis=-1).reshape(96, 2)
+    return np.stack((episode, proj.clip(-1, 1)), axis=-1).reshape(-1, 2)
 
 
 def inputs(w, signals, directions):

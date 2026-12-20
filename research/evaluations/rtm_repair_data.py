@@ -84,13 +84,13 @@ def lexical(x, y):
     return SequenceMatcher(None, x, y, autojunk=False).ratio()
 
 
-def report():
+def cases(operations, permutation):
     prompts = []
     messages = []
     names = []
     receipts = []
     episode = []
-    for pair, order in zip(tools(), schedule(), strict=True):
+    for pair, order in zip(operations, permutation, strict=True):
         pair_names = [v[0] for v in pair]
         old = [observe(pair, j, 1) for j in (0, 1)]
         outcomes = [[observe(pair, j, 1, fix) for fix in (0, 1)] for j in (0, 1)]
@@ -105,20 +105,24 @@ def report():
         receipts.append(outcomes)
         prompts.append([question(msg, pair_names) for msg in old + now])
         episode.append([lexical(msg, old[0]) - lexical(msg, old[1]) for msg in now])
+    return {
+        "names": np.array(names),
+        "messages": np.array(messages),
+        "history": np.array(receipts),
+        "prompts": np.array(prompts),
+        "episode": np.array(episode),
+    }
+
+
+def report():
+    v = cases(tools(), schedule())
     train = schedule()[:8].reshape(-1)
     return {
         "run": 6079,
         "registration": REG,
         "split": [8, 4, 12],
         "layout": "Each pair has two confirmed past errors and four shuffled current errors. Only 32 development labels. No probe or held repair results.",
-    }, {
-        "names": np.array(names),
-        "messages": np.array(messages),
-        "history": np.array(receipts),
-        "prompts": np.array(prompts),
-        "episode": np.array(episode),
-        "train": (train < 2).astype(np.int8),
-    }
+    }, {**v, "train": (train < 2).astype(np.int8)}
 
 
 if __name__ == "__main__":
