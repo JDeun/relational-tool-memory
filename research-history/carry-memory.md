@@ -3132,6 +3132,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5663의 세 방향 시험](experience-trust-followup.md#r5663-세-방향으로-줄였을-때-초기-기록을-읽는-오차가-최근-기록보다-컸다)에서 최근 구간이 가장 잘 복원됐다. 세 방향으로 줄이는 방법은 두 모델에서 고르게 개선되지 않았다.
 
+## 모든 성분으로 이전 기록 읽기
+
+[R5664의 전체 상태 복원](experience-trust-followup.md#r5664-여덟-상태에서-구간별-기록을-복원해-읽으면-손실이-줄어도-원래-합계의-정확도에는-미달한다)에서 모든 구간의 평균 복원 오차가 줄었으나 세 구간이 함께 기준을 충족한 반복은 없었다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4455,6 +4459,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_recovery
 python research/evaluations/rtm_carry_online_budget_confirmation_source_component.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_component_shift.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_directions.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_decoded.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
