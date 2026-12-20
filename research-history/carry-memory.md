@@ -3496,6 +3496,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [동결 백본 판독](experience-trust-followup.md#r5775-qwen에서-기억-두-채널의-상호작용과-다섯-보정-대조를-고정했다)에서 같은 이력의 여섯 보정과 기억 제거 경로를 새로 계산해 고정했다.
 
+## Gemma의 신뢰도 보정 예측
+
+[GB10 판독](experience-trust-followup.md#r5776-gemma의-신뢰도-예측과-검산을-채점-전에-고정했다)에서 Qwen과 같은 입력으로 여섯 보정을 독립 검산한 뒤 결과 공개 전 가중치를 고정했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4942,6 +4946,7 @@ python -m unittest discover -s tests -p 'test_rounding_reliability_score.py'
 python research/evaluations/rtm_rounding_backbone_inputs.py
 python -m unittest discover -s tests -p 'test_rounding_backbone*.py'
 python research/evaluations/rtm_rounding_backbone.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5774-rounding-inputs.npz "$QWEN_OUT"
+HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_rounding_backbone.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5774-rounding-inputs.npz "$GEMMA_OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
