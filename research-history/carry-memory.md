@@ -3524,6 +3524,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정규식 도구에서 시험 전 예측](experience-trust-followup.md#r5782-반올림에서-배운-신뢰도-추정-18가지를-재학습-없이-정규식으로-옮겼다)에서 반올림 가중치로 새 검사 예산을 선택하고 정정에 따른 변화를 검산했다.
 
+## 정규식 도구에서 다른 변화 유형으로 전이
+
+[새 연산 336건의 출력](experience-trust-followup.md#r5783-정규식으로-재학습-없이-옮긴-분리-추정은-세-번-모두-필터를-이겼으나-전체-기준에는-미달했다)에서 분리 추정이 필터를 세 번 모두 이겼으나 일반 순환망과의 차이가 작았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4983,6 +4987,8 @@ python research/evaluations/rtm_regex_interventions.py
 python -m unittest discover -s tests -p 'test_regex*.py'
 python research/evaluations/rtm_regex_reliability.py
 python -m unittest discover -s tests -p 'test_regex_reliability.py'
+python research/evaluations/rtm_regex_reliability_score.py
+python -m unittest discover -s tests -p 'test_regex_reliability_score.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
