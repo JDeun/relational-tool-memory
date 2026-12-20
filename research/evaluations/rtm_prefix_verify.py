@@ -1,4 +1,4 @@
-"""Replay R5865–5881 on CPU using archived frozen-backbone reads and fresh tool calls."""
+"""Replay R5865–5886 on CPU using archived frozen-backbone reads and fresh tool calls."""
 
 import json
 
@@ -6,8 +6,10 @@ import numpy as np
 import rtm_identifier_verify as replay
 import rtm_prefix_blend_score as extra
 import rtm_prefix_bounds as bounds
+import rtm_prefix_center_score as fitted
 import rtm_prefix_data as pilot
 import rtm_prefix_locks as locks
+import rtm_prefix_reach_score as position
 import rtm_prefix_scope_score as scope_test
 import rtm_prefix_signal as signal
 
@@ -96,7 +98,7 @@ def main():
         cache(i, name)
         reads(i, name)
     assert extra.blend.LOCK == score.LOCK and signal.LOCK == extra.PRIMARY
-    for module, digest in [
+    reports = [
         (plan, score.LOCK),
         (extra.blend, extra.LOCK),
         (scope_test.scope, scope_test.frozen.GRID),
@@ -106,7 +108,12 @@ def main():
         (signal, SIGNAL),
         (extra, FINAL),
         (scope_test, locks.PINS.get(5880)),
-    ]:
+        (position.candidate, position.LOCK),
+        (position, "fd541b10882d665ce2916c2ffa31ca305f988668887270fa627dd5a4a47af5ff"),
+        (fitted.frozen, fitted.LOCK),
+        (fitted, locks.PINS[5886]),
+    ]
+    for module, digest in reports:
         meta, current = module.report()
         replay.compare(module.DEST, digest, current)
         old = json.loads(module.DEST.read_text())
@@ -115,6 +122,9 @@ def main():
             "registration",
             "adopt",
             "decisions",
+            "reaches",
+            "headers",
+            "signals",
             "arms",
             "models",
             "rules",
@@ -141,7 +151,9 @@ def main():
                 np.testing.assert_array_equal(ref[k], current[k])
         if "mean" in meta:
             np.testing.assert_allclose(meta["mean"], old["mean"], rtol=0, atol=1e-10)
-    print("Verified 18 archives and replayed the decisions. No model inference.")
+    print(
+        f"Verified {3 + 3 * len(plan.MODELS) + 1 + len(reports)} archives and replayed the decisions. No model inference."
+    )
 
 
 if __name__ == "__main__":

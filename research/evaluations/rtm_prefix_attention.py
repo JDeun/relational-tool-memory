@@ -7,6 +7,16 @@ import torch
 from torch.nn import functional as F
 
 
+def read_weights(hidden, keys, active):
+    with torch.autocast(device_type=hidden.device.type, enabled=False):
+        h = hidden.float()
+        q = F.normalize(h, dim=-1)
+        k = F.normalize(keys.float(), dim=-1)
+        scores = torch.bmm(q, k.transpose(1, 2)) * math.sqrt(h.shape[-1])
+        weights = scores.softmax(dim=-1)
+        return (weights[..., 0] - weights[..., 1]).masked_fill(~active, 0)
+
+
 def apply_memory(hidden, keys, value, active, scale=0.05):
     """Return the edited stream in its original dtype and signed FP32 attention."""
     if hidden.ndim != 3:
@@ -24,11 +34,7 @@ def apply_memory(hidden, keys, value, active, scale=0.05):
         raise ValueError("Invalid attention inputs")
     with torch.autocast(device_type=hidden.device.type, enabled=False):
         h = hidden.float()
-        q = F.normalize(h, dim=-1)
-        k = F.normalize(keys.float(), dim=-1)
-        scores = torch.bmm(q, k.transpose(1, 2)) * math.sqrt(dim)
-        weights = scores.softmax(dim=-1)
-        margin = (weights[..., 0] - weights[..., 1]).masked_fill(~active, 0)
+        margin = read_weights(h, keys, active)
         strength = scale * h.norm(dim=-1) * margin
         shift = strength.unsqueeze(-1) * F.normalize(value.float(), dim=0)
         edited = (h + shift).to(hidden.dtype)

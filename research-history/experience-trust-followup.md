@@ -35596,3 +35596,19 @@ R5886의 탐색에서 구간별 정보를 적합한 조회는 두 모델 모두 
 [검사 전 확률과 검사표](../research/results/rtm-autoresearch-5884-prefix-reach-plan.npz)에서 직접 판독 대비 각자 확인 후 절감 가능 범위는 [−0.01487, 0.01498]이다. 정답에 관계없이 이득이 0인 이전 위치와 달리 손해와 개선이 모두 가능해졌다.
 
 [계산 코드](../research/evaluations/rtm_prefix_reach.py) · [실험 정보](../research/results/rtm-autoresearch-5883-prefix-attention-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-5883-prefix-attention-gemma.npz)
+
+### R5884 Gemma에서 응답 변화가 커졌지만 한 건을 고치고 세 건을 망쳤다
+
+[새 확률과 확인표](https://github.com/JDeun/relational-tool-memory/commit/ce0ed5155591419c4d57b5bffb36254330185d4a)를 먼저 기록하고 같은 48건에서 채점했다. 14번에서 쓰기를 끄면 39/48, 켜면 37/48이었다. 직접 판독의 오답 한 건을 고치고 정답 세 건을 오답으로 바꿨다. 가중치만의 의미 판정은 27/48이었다.
+
+각자 12건을 검사한 평균 비용은 내부 0.207123, 직접 0.196872였다. 비용 절감은 −0.010251이고 짝 비교 표준오차는 0.007986이었다. 공통 검사에서는 내부 0.228588, 직접 0.228744였다. 내부 절감은 0.000156이고 표준오차는 0.002360이었다. 출력이 바뀐다는 예측은 맞았고 해당 설정은 성능 기준에 미달했다. 키를 추출한 위치도 함께 바뀌었다. 이번 재시험을 독립 도구로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_prefix_reach_score.py) · [실험 정보](../research/results/rtm-autoresearch-5884-prefix-reach-score.json) · [원본 배열](../research/results/rtm-autoresearch-5884-prefix-reach-score.npz)
+
+### R5887 새 12개 모듈과 세 구간의 가중치를 고정했다
+
+[사전등록](https://github.com/JDeun/relational-tool-memory/commit/f950fa2d065ed801b65e44961cb8646c6f925b22)에 따라 12개 모듈을 추가했다. ast, zipfile, copy, traceback, reprlib, stringprep, zoneinfo, quopri, posixpath, builtins, unittest, symtable이다. 76개 모듈에서 총 152개 오류 문구와 304개 설명이 중복되지 않았다. 이전과 같은 분야나 내부 구현은 일부 공유한다. 예외 문자열의 표식과 코드 방향에 따른 동작을 별도로 검사했다. 도구 실행에서 얻은 오류와 영어 설명, 모의 발급 코드의 범위는 유지했다.
+
+R5885에 고정한 계수를 개발 입력에서 재계산해 일치함을 확인했다. 개발 64건에는 각각 그 도구를 뺀 15개 도구의 계수를 전달했다. 새 48건의 양쪽 표시에는 백본별로 똑같은 세 숫자를 전달했다. 학습 계수와 공통 머리글 이외에는 R5868과 같은 종류의 입력만 전달한다.
+
+[새 오류와 설명](../research/evaluations/rtm_retrieval_native.py) · [구성](../research/evaluations/rtm_retrieval_data.py) · [실제 예외](../research/results/rtm-autoresearch-5887-prefix-observations.npz) · [모델 입력](../research/results/rtm-autoresearch-5887-prefix-text.npz) · [마지막 위치 쓰기](../research/evaluations/rtm_retrieval_writer.py) · [합성 검사](../tests/test_retrieval_writer.py)

@@ -44,7 +44,7 @@ def boundary(tok, prefix, seq):
     return keep, len(ids) - keep
 
 
-def intervention(net, block, ids, keys, value, active, labels):
+def intervention(net, block, ids, keys, value, active, labels, *, writer=None):
     batch = ids.shape[0]
     all_ids = ids.repeat(3, 1)
     seen = []
@@ -56,12 +56,13 @@ def intervention(net, block, ids, keys, value, active, labels):
         ):
             raise ValueError("The three conditions received different hidden states")
         original = h[:batch]
-        joint, alpha = core.apply_memory(original, keys, value, active)
-        bad, rev = core.apply_memory(original, keys.flip(1), value, active)
+        apply, writable = (core.apply_memory, active) if writer is None else writer
+        joint, alpha = apply(original, keys, value, active)
+        bad, rev = apply(original, keys.flip(1), value, active)
         if not torch.equal(alpha, -rev):
             raise ValueError("Non-antisymmetric memory")
-        if not torch.equal(original[~active], joint[~active]) or not torch.equal(
-            original[~active], bad[~active]
+        if not torch.equal(original[~writable], joint[~writable]) or not torch.equal(
+            original[~writable], bad[~writable]
         ):
             raise ValueError("Inactive positions changed")
         seen.append(alpha)
@@ -78,7 +79,7 @@ def intervention(net, block, ids, keys, value, active, labels):
     return out, seen[0]
 
 
-def attend(net, tok, name, text, labels, *, block_index=None):
+def attend(net, tok, name, text, labels, *, block_index=None, make_writer=None):
     links, prefixes = core.links(text)
     record_ids, idx = np.unique(links.ravel(), return_inverse=True)
     if len(record_ids) != 56:
@@ -107,9 +108,10 @@ def attend(net, tok, name, text, labels, *, block_index=None):
         ]
         active = torch.arange(ids.shape[-1])[None] < torch.from_numpy(counts[rows, :1])
         addresses = idx[rows].copy()
+        writer = None if make_writer is None else make_writer(rows, ids, active)
         start = perf_counter()
         out, margin = intervention(
-            net, block, ids, keys[addresses], value, active, labels
+            net, block, ids, keys[addresses], value, active, labels, writer=writer
         )
         total += perf_counter() - start
         logits[:, rows] = out.numpy()
@@ -125,13 +127,13 @@ def attend(net, tok, name, text, labels, *, block_index=None):
             # Exchange only the assignment. Keep the same stored episode tensor.
             addresses = addresses[:, ::-1].copy()
             switched, _ = intervention(
-                net, block, ids, keys[addresses], value, active, labels
+                net, block, ids, keys[addresses], value, active, labels, writer=writer
             )
             if not torch.equal(switched, out[[2, 1, 0]]):
                 raise ArithmeticError("Swap failure")
             addresses = addresses[:, ::-1].copy()
             restored, _ = intervention(
-                net, block, ids, keys[addresses], value, active, labels
+                net, block, ids, keys[addresses], value, active, labels, writer=writer
             )
             if not torch.equal(restored, out):
                 raise ArithmeticError("Failed correction")

@@ -3944,6 +3944,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [마지막 키 투영 전의 개입](experience-trust-followup.md#r5883-gemma의-마지막-비공유-블록에서-224개-표시-모두-답변-점수가-바뀌었다)에서 직접 판독 일치와 응답 변화를 확인한다.
 
+## R5884 Gemma에서 응답 변화가 커졌지만 한 건을 고치고 세 건을 망쳤다
+
+[14번 블록의 재검사](experience-trust-followup.md#r5884-gemma에서-응답-변화가-커졌지만-한-건을-고치고-세-건을-망쳤다)에서 응답에 미치는 영향과 정확도 변화가 다른 점을 확인한다.
+
+## R5887 새 오류와 답변 위치 쓰기 계수를 고정했다
+
+[미사용 도구 12개](experience-trust-followup.md#r5887-새-12개-모듈과-세-구간의-가중치를-고정했다)에서 이전 도구와 분리한 범위와 고정 계수를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5578,6 +5586,8 @@ python research/evaluations/rtm_prefix_center.py
 python research/evaluations/rtm_prefix_center_score.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_prefix_reach.py gemma "$GEMMA" research/results/rtm-autoresearch-5868-prefix-text.json "$OUT"
 python research/evaluations/rtm_prefix_reach_plan.py
+python research/evaluations/rtm_prefix_reach_score.py
+python research/evaluations/rtm_retrieval_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
