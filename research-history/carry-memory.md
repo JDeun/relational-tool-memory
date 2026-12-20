@@ -3096,6 +3096,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [16개 분포에서의 예측](experience-trust-followup.md#r5647-새-변화와-관측-오류를-섞은-16조건에서-가장-최근-구간만-쓴-대조가-앞섰다)에서 과거를 무시하거나 최근에 집중하거나 전체 이력을 활용할 때의 이득을 비교한다.
 
+## 오래된 기록을 섞을 때의 한계와 실측
+
+[이론적 상한과 확인 기록으로 추정한 비중](experience-trust-followup.md#r56485649-최근-기록에-더-오래된-경험을-섞는-비율을-추정한-결과)에서 환경별로 최적인 값을 아는 경우와 과거 확인 결과만으로 비중을 추정한 경우를 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4401,6 +4405,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_layout_a
 python research/evaluations/rtm_carry_online_budget_confirmation_source_retune.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_protected.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_regimes.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_frontier.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_switch.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
