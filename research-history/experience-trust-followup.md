@@ -38681,3 +38681,64 @@ GB10의 격리된 CPU 환경에서 Gemma의 학습 변수 수는 내부 3,072개
 결과를 열기 전에 고정하는 해석이다. 내부 혼합, 강한 선택, 기존 방향 고정과 쓰기 해제는 같은 최초 결합 모델이 예측한 첫 12건의 유료 검사 결과와 일치 횟수를 공유한다. 기존 방향 고정은 확인한 정보를 쓰지 않고 원래 보고로 계산한 두 신호를 쓴다. 12회 비용을 모두 센다. 쓰기 해제는 후속 52건에 두 쓰기를 모두 지운다. 외부 방법과 직접 집계는 R6181의 각자 첫 판단에서 나온 일치 분포를 주 대조로 유지한다.
 
 보조 분석에서는 모든 판독에 결합 모델의 일치 분포를 적용해 방향 정보의 차이를 없앤다. 현재 보고와 반대 보고 각각을 실제로 주입한 뒤 두 예측 확률을 섞는 대조도 추가한다. 이는 마지막 층을 두 번 쓰므로 주 판정에는 넣지 않는다. 마지막으로 실제 분포를 안다고 가정하고 같은 일치 횟수에서 도달할 수 있는 비용 하한을 계산해 0.005의 우위가 가능한지 확인한다. 한 건 오염은 k를 고정하면 가능한 대표 이력에서 일치 상태를 한 번 뒤집는 방식이다. 전체 조합을 균등하게 본 점수 변화율 외에 실제 확률 가중치로 본 변화율도 남긴다.
+
+### R6185 판단 방향에 맞춰 두 기억 신호를 다시 계산했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/c2b77b9cf306cbdf7becdb803f6a9c3cf5fa57d0)과 [대조 보충](https://github.com/JDeun/relational-tool-memory/commit/c60ee56d)에 따라 R6170~72의 학습표와 가중치를 고정했다. 현재 보고만 뒤집었을 때도 과거 기록과 관계 선택을 유지하고 표에서 해당 값을 새로 읽었다. [내부 쓰기](../research/evaluations/rtm_repair_write_module.py)는 두 해석의 신호를 검사 근거에 따라 섞어 동결된 마지막 MLP에 전달한다. 어느 해석을 얼마나 신뢰할지는 공통 계산기가 정한다. 이전 시험 자료를 다시 사용한 기전 분석이다.
+
+[계산 코드](../research/evaluations/rtm_repair_write_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6185-prefix-repair-write-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6185-prefix-repair-write-plan.npz)
+
+### R6186 Qwen에서 검사 기록을 고친 뒤 내부 상태와 점수를 복원했다
+
+Qwen3.5 0.8B의 두 학습 시드와 이력 여섯 건 또는 아홉 건에서 13가지 일치 횟수를 시험했다. 한 건을 오염시켰다가 되돌리면 **89,856개 조합 모두** 쓰기 입력, 내부 상태와 점수가 정확히 복원됐다. 이 수는 관측 패턴과 일치 횟수를 조합한 수다. 독립 사례 수로 해석할 수 없다. 상태는 실행 중 전부 대조하고 일부 표본과 전체 점수를 저장했다. 전체 모델의 마지막 MLP에 직접 주입한 72개 표본에서 저장한 중간값을 이용한 계산과의 최대 점수 차이는 0.000028 미만이었다.
+
+첫 실행은 시드 축이 남아 입력 크기가 맞지 않아 채점 전에 중단됐다. [시드 선택과 회귀 시험을 수정](https://github.com/JDeun/relational-tool-memory/commit/8e1ddd63)한 뒤 두 모델을 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_write_run.py) · [실험 정보](../research/results/rtm-autoresearch-6186-prefix-repair-write-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6186-prefix-repair-write-qwen.npz)
+
+### R6187 Gemma 4 E2B에서 검사 기록을 고친 뒤 내부 상태와 점수를 복원했다
+
+Gemma 4 E2B의 두 학습 시드와 이력 여섯 건 또는 아홉 건에서 13가지 일치 횟수를 시험했다. 한 건을 오염시켰다가 되돌리면 **89,856개 조합 모두** 쓰기 입력, 내부 상태와 점수가 정확히 복원됐다. 이 수는 관측 패턴과 일치 횟수를 조합한 수다. 독립 사례 수로 해석할 수 없다. 상태는 실행 중 전부 대조하고 일부 표본과 전체 점수를 저장했다. 전체 모델의 마지막 MLP에 직접 주입한 72개 표본에서 저장한 중간값을 이용한 계산과의 최대 점수 차이는 0.000012 미만이었다. GB10에서 동일한 코드로 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_write_run.py) · [실험 정보](../research/results/rtm-autoresearch-6187-prefix-repair-write-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6187-prefix-repair-write-gemma.npz)
+
+### R6188 내부 혼합과 한쪽 선택 및 쓰기 해제를 비교했다
+
+원래 해석과 반대 해석을 내부에서 섞는 방법을 주 후보로 고정했다. 한쪽 해석만 선택하고 동률이면 쓰기를 끄는 대조와 원래 해석을 계속 쓰는 대조도 두었다. 추가 검사 문턱은 모두 0.86이다. 두 번 판독한 뒤 확률을 섞는 방법은 추가 계산이 필요하므로 참고로만 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_write_actions.py) · [실험 정보](../research/results/rtm-autoresearch-6188-prefix-repair-write-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6188-prefix-repair-write-actions.npz)
+
+### R6189 첫 열두 건의 검사비를 포함한 평균 비용을 구했다
+
+평균 비용은 실패율에 검사율의 0.04배를 더한 값이다. 64건 묶음 전체에서 주 후보가 맞힌 비율은 91.21~92.33%, 검사율은 41.35~58.46%였다. R6180의 파이썬 수리와 검사 기록에 합성한 조건의 확률을 적용했다.
+
+|과거 기록|내부 혼합|방향 하나 선택|쓰기 해제|같은 판독의 외부 확률 보정|가장 낮은 외부 비용|
+|---|---:|---:|---:|---:|---:|
+|6건|0.10437~0.10510|0.10451~0.10525|0.14000|0.10406~0.10483|0.10405~0.10406|
+|9건|0.09614~0.10445|0.09564~0.10383|0.14000|0.09683~0.10492|0.09623|
+
+시드와 모델을 짝지어서 비교하면 주 후보가 7번 뒤졌고 1번은 0.000089만큼 앞섰다. 방향을 하나만 선택하면 아홉 기록에서 네 번 모두 혼합보다 비용이 낮았고 여섯 기록에서는 네 번 모두 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_write_score.py) · [실험 정보](../research/results/rtm-autoresearch-6189-prefix-repair-write-score.json) · [원본 배열](../research/results/rtm-autoresearch-6189-prefix-repair-write-score.npz)
+
+### R6190 기록 한 건을 바꿨을 때 선택 변화와 간섭을 측정했다
+
+일치 횟수별 대표 이력에서 한 건을 바꿨다. 균등 가중한 조합 중 58.17~64.42%에서 점수 차이가 0.001을 넘었다. 관측과 일치 횟수의 발생 확률로 가중한 실제 행동 변화율은 2.89~7.73%였다. 이는 가능한 모든 개별 오염 경로를 평균한 값과는 다르다.
+
+한영 24문항에서 쓰기를 끄면 선택이 모두 같았다. 여섯 건 이력에서 가져온 수리 기억을 강제로 넣으면 일치 수가 0, 6, 12일 때 보기 순서 중 한쪽이라도 선택이 바뀐 문항은 Qwen 15, 9, 11개와 Gemma 13, 2, 12개였다. 원래 두 순서 모두 정답이었다가 잃은 문항은 각각 6, 3, 3개와 2, 0, 1개였다. 일반 질문에서 잘못 활성화되면 간섭이 생긴다. 자동으로 구분하거나 일반 능력을 보존한다고 결론지을 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_write_correction.py) · [실험 정보](../research/results/rtm-autoresearch-6190-prefix-repair-write-correction.json) · [원본 배열](../research/results/rtm-autoresearch-6190-prefix-repair-write-correction.npz)
+
+### R6191 내부에서 정정할 수 있지만 외부 계산을 이기는 기준에는 미달했다
+
+두 모델, 두 시드, 이력 두 길이의 **8개 조합 모두** 쓰기와 정정 기준을 통과했다. 반전 시 원 해석을 계속 쓰는 방법보다 평균 비용이 0.38254~0.52614 낮았다. 강한 대조를 0.005 이상 이긴 조합은 **0개**다.
+
+처음 12건은 항상 검사하고 그 일치 횟수만 기억한다. 나머지 52건에서는 현 관측과 일치 횟수별로 두 수리의 실패 질량과 검사 비용을 포함한 위험 중 최솟값을 합하면 평균 비용 하한이 나온다. 두 방향의 사전 확률은 절반씩이다. 여섯 기록에서 약 0.104055, 아홉 기록에서 0.095636~0.095695였다. 가장 강한 주 대조 비용에서 이 하한을 빼도 각각 최대 0.00000473, 0.000591 미만이다. 공통 일치 분포를 써도 최대 0.000599 미만이다. 배열의 `room`은 같은 내부 판독의 외부 보정만 비교한다. 최강 대조 대비 가능한 이득은 `advantage + gap`이다.
+
+따라서 이 정보를 고정하고 후속 검사를 새 근거로 쓰지 않는 조건에서는 내부 계산을 개선해도 고유 우위 기준에 도달할 수 없다. 다른 관측 방식이나 변화하는 환경에 그대로 적용할 수 있는 하한은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_write_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6191-prefix-repair-write-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6191-prefix-repair-write-detail.npz)
+
+### R6192 내부 쓰기와 비용 하한을 다른 계산으로 검산했다
+
+[검산기](../research/evaluations/rtm_repair_write_verify.py)가 [신호 재구성](../research/evaluations/rtm_repair_write_signal.py), 양쪽 보기 순서의 점수, 결정 문턱, 원래 가중치의 예측과 [비용 검산](../research/evaluations/rtm_repair_write_check.py)을 확인했다. 독립 비용 집계의 최대 차이는 5.2×10⁻¹⁴ 미만이었다. 정규화한 사후확률과 일치 횟수의 재귀 분포로 비용 하한도 다시 구했다. 완전 일치만 가능한 단위시험에서는 발생 확률이 0인 횟수의 분모가 사라져 검산식을 수정했다. 원본 결과는 그대로다. 관련 단위시험 671건과 Ruff가 통과했다.

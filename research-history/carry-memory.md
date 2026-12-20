@@ -5140,6 +5140,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6184-검사-경로와-방향을-바꾼-반사실을-검산했다)에서 응답과 사전 판정을 확인한다.
 
+## R6185 판단 방향에 맞춰 두 기억 신호를 다시 계산했다
+
+[검증 기록](experience-trust-followup.md#r6185-판단-방향에-맞춰-두-기억-신호를-다시-계산했다)에서 입력과 두 해석을 확인한다.
+
+## R6186 Qwen에서 검사 기록을 고친 뒤 내부 상태와 점수를 복원했다
+
+[검증 기록](experience-trust-followup.md#r6186-qwen에서-검사-기록을-고친-뒤-내부-상태와-점수를-복원했다)에서 복원과 직접 주입 오차를 확인한다.
+
+## R6187 Gemma 4 E2B에서 검사 기록을 고친 뒤 내부 상태와 점수를 복원했다
+
+[검증 기록](experience-trust-followup.md#r6187-gemma-4-e2b에서-검사-기록을-고친-뒤-내부-상태와-점수를-복원했다)에서 복원과 직접 주입 오차를 확인한다.
+
+## R6188 내부 혼합과 한쪽 선택 및 쓰기 해제를 비교했다
+
+[검증 기록](experience-trust-followup.md#r6188-내부-혼합과-한쪽-선택-및-쓰기-해제를-비교했다)에서 행동을 확인한다.
+
+## R6189 첫 열두 건의 검사비를 포함한 평균 비용을 구했다
+
+[검증 기록](experience-trust-followup.md#r6189-첫-열두-건의-검사비를-포함한-평균-비용을-구했다)에서 대조별 비용을 확인한다.
+
+## R6190 기록 한 건을 바꿨을 때 선택 변화와 간섭을 측정했다
+
+[검증 기록](experience-trust-followup.md#r6190-기록-한-건을-바꿨을-때-선택-변화와-간섭을-측정했다)에서 점수와 선택 변화를 확인한다.
+
+## R6191 내부에서 정정할 수 있지만 외부 계산을 이기는 기준에는 미달했다
+
+[검증 기록](experience-trust-followup.md#r6191-내부에서-정정할-수-있지만-외부-계산을-이기는-기준에는-미달했다)에서 비용 하한과 판정을 확인한다.
+
+## R6192 내부 쓰기와 비용 하한을 다른 계산으로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6192-내부-쓰기와-비용-하한을-다른-계산으로-검산했다)에서 재계산과 합성 시험을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7081,6 +7113,14 @@ python research/evaluations/rtm_repair_invert_score.py
 python research/evaluations/rtm_repair_invert_detail.py
 python research/evaluations/rtm_repair_invert_limits.py
 python research/evaluations/rtm_repair_invert_verify.py
+python research/evaluations/rtm_repair_write_plan.py
+# python research/evaluations/rtm_repair_write_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_write_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_write_actions.py
+python research/evaluations/rtm_repair_write_score.py
+python research/evaluations/rtm_repair_write_correction.py
+python research/evaluations/rtm_repair_write_detail.py
+python research/evaluations/rtm_repair_write_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
