@@ -3100,6 +3100,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [이론적 상한과 확인 기록으로 추정한 비중](experience-trust-followup.md#r56485649-최근-기록에-더-오래된-경험을-섞는-비율을-추정한-결과)에서 환경별로 최적인 값을 아는 경우와 과거 확인 결과만으로 비중을 추정한 경우를 비교한다.
 
+## 확인 결과의 평균과 내부 판독의 학습 목표를 나눈 실험
+
+[두 단계의 개선과 직접 집계 비교](experience-trust-followup.md#r56505651-확인-기록의-평균을-다시-추정하고-더-넓은-가설을-가르친-결과)에서 체크 결과의 평균을 재추정한 뒤 더 넓은 사전 분포를 가르쳐 예측과 손해를 다시 계산한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4407,6 +4411,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_protecte
 python research/evaluations/rtm_carry_online_budget_confirmation_source_regimes.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_frontier.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_switch.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_offset.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_expanded.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
