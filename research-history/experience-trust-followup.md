@@ -34499,3 +34499,9 @@ R5801은 시험 자료를 열기 전, 3¹²개 관측열을 전수 계산한다.
 토큰 수가 같은 질문을 최대 여덟 건씩 묶어 패딩 없이 실행한다. 한 토큰으로 읽을 수 있는 공백 포함 A와 B를 우선하고 두 선택지가 모두 한 토큰이 아니면 공백 없는 A와 B를 확인한다. 두 로짓을 계산한 뒤 마지막 은닉 벡터의 FP64 출력 투영을 별도로 계산해 차이가 0.001 이내인지 확인한다. 여섯 일반 입력은 전후 로짓이 같아야 한다. 언어 모델에 수치 기억을 추가하지 않는 단계다.
 
 [프롬프트](../research/evaluations/rtm_failure_log_prompt.py), [동결 모델 판독](../research/evaluations/rtm_failure_log_read.py), [순서 및 입력 검사](../tests/test_failure_log_prompt.py), [등록 정보](../research/results/rtm-autoresearch-5808-failure-log-prompts.json), [두 모델 공통 입력](../research/results/rtm-autoresearch-5808-failure-log-prompts.npz)을 공개한다.
+
+### R5809 Qwen에서 원문 오류에 대한 두 선택지의 출력을 고정했다
+
+[문구와 질문](https://github.com/JDeun/relational-tool-memory/commit/5bdabe8b936a1e375cdf3908e6cbda434ca05766)을 고정하고 맥 CPU에서 Qwen3.5-0.8B-Base를 실행했다. 공백 포함 A와 B의 토큰 번호는 357과 417이다. 79~87토큰의 입력 32개를 패딩 없이 10개 배치로 읽었다. 로딩과 별도 검사 시간을 뺀 질문 처리 시간은 약 45.83초였다. 마지막 은닉 벡터에서 두 선택지를 FP64로 다시 투영한 점수와 실제 로짓의 최대 차이는 0.000027 이하였다. 여섯 일반 입력의 전후 로짓은 일치했다.
+
+[실행 정보](../research/results/rtm-autoresearch-5809-failure-log-qwen.json)와 [입력 토큰·은닉 벡터·로짓 원본](../research/results/rtm-autoresearch-5809-failure-log-qwen.npz)을 채점 전에 고정했다. 모델의 출력 가중치는 포함하지 않는다.
