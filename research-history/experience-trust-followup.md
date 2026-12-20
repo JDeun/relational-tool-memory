@@ -38215,3 +38215,53 @@ GB10의 격리된 CPU 환경에서 Gemma 4 E2B로 동일한 148개 고유 입력
 **대조**. 기존 여덟 판독 외에 새 쓰기에서 개별 또는 관계를 각각 제거하고, 여덟 투영 대신 원래 단일 투영을 같은 새 방향에 넣거나 여덟 투영의 대응을 한 칸 순환시킨다. 개별 신호와 단일 및 여덟 투영과 기본 점수를 함께 본 외부 로지스틱 회귀와 외부 신경망을 같은 학습 일정으로 비교한다. 외부 신경망은 입력 11개, 은닉 폭 floor((2d−1)/13), tanh, 출력 한 개로 두고 d는 백본의 마지막 층 폭이다. 정보와 학습 횟수, 주 신경망의 학습 변수 수를 맞추고 동결 층의 추가 계산은 기록한다. 원래·반전·복원 및 동일 모델의 무개입, 전체 모델 실측과 일반 입력 간섭을 확인한다. 각 방식의 검사 위치는 가장 불확실한 한 건이다. 기본 모델 위치로 고정한 별도 비교도 유지한다.
 
 **판정**. 여덟 집단의 대응이 유용하다면 새 결합이 기존 결합보다 확률 오차가 작고 대응 순환에도 민감할 것이다. 각 백본에서 36쌍 전체의 평균 확률 오차를 기존 결합과 쓰기 끔 각각보다 0.01 이상 줄이고 짝 표준오차 두 배를 넘어야 한다. 검사 후 전체 및 다른 유형의 평균 비용에서 두 방식보다 손해가 없어야 한다. 단일 투영 대체와 순환 각각보다 0.005 이상, 짝 표준오차 두 배 초과 확률 오차를 줄여야 좌표별 대응 효과로 인정한다. 내부 고유 이득은 기존 여덟 방식과 새 개별·관계 단독, 새 외부 두 방식 각각보다 확률 오차 0.01 이상 및 두 짝 표준오차 초과 개선과 두 검사 정책에서 전체와 다른 유형의 비용 열세가 없어야 한다. 세 표본별 결과를 함께 공개한다. 탐색을 통과해도 독립 표본 없이는 채택하지 않는다.
+
+### R6124 마지막 층의 관계 정보를 여덟 좌표 집단으로 나눴다
+
+[사전 기록](https://github.com/JDeun/relational-tool-memory/commit/f7298b73ca40712de9597b0577657b1dfb1c6ce3)에 따라 기존 입력 192건의 표현을 재사용했다. 각 요청의 두 보기 순서를 평균했다. 좌표 번호를 8로 나눈 나머지에 따라 집단을 정하고 각 집단에서 두 과거 사례 사이의 투영값을 계산했다. 표현 차이가 없을 때는 0이고 그 외에는 ±1로 제한했다. 두 번째 학습 방향의 각 좌표에 자신이 속한 집단의 값만 곱했다. 개별 기억은 기존 문자 유사도 차이로 썼다. 학습용 32건, 확률 보정용 16건과 이전 시험 144건을 나눴고 [입력 파일](https://github.com/JDeun/relational-tool-memory/commit/1575470ee08fe1c9365ec9be5955de0d24dce779)에는 학습 정답만 넣었다. 이전 결과를 아는 탐색이다.
+
+[계산 코드](../research/evaluations/rtm_repair_group_data.py) · [실험 정보](../research/results/rtm-autoresearch-6124-prefix-repair-group-data.json) · [원본 배열](../research/results/rtm-autoresearch-6124-prefix-repair-group-data.npz)
+
+### R6125 Qwen에 집단별 관계 크기를 적용하고 외부 대조도 훈련했다
+
+Qwen의 학습 변수 수는 내부 2,048개와 외부 신경망 2,042개, 각각의 48회 학습 시간은 0.667초와 0.015초였다. 개입 크기 비율은 최대 0.16242였고 전체 모델 대조의 최대 차이는 0.000018 미만이었다. 원래 연결과 반전 연결 각각 네 위치를 전체 모델로 확인했다. 백본 가중치는 동결했다. 외부 신경망과 로지스틱 회귀는 개별 유사도, 전체 투영, 여덟 집단의 투영, 기본 점수를 모두 받았다. 내부 쓰기는 마지막 MLP를 통과하며 그 연산량까지 같지는 않다.
+
+[계산 코드](../research/evaluations/rtm_repair_group_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6125-prefix-repair-group-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6125-prefix-repair-group-qwen.npz)
+
+### R6126 Gemma에 집단별 관계 크기를 적용하고 외부 대조도 훈련했다
+
+GB10의 격리된 CPU 환경에서 Gemma의 학습 변수 수는 내부 3,072개와 외부 신경망 3,069개, 각각의 48회 학습 시간은 2.016초와 0.011초였다. 개입 크기 비율은 최대 0.17562 미만이었고 전체 모델 대조의 최대 차이는 0.000011 미만이었다. 원래 연결과 반전 연결 각각 네 위치를 전체 모델로 확인했다. 백본 가중치는 동결했다. 외부 신경망과 로지스틱 회귀는 개별 유사도, 전체 투영, 여덟 집단의 투영, 기본 점수를 모두 받았다. 내부 쓰기는 마지막 MLP를 통과하며 그 연산량까지 같지는 않다.
+
+[계산 코드](../research/evaluations/rtm_repair_group_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6126-prefix-repair-group-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6126-prefix-repair-group-gemma.npz)
+
+### R6127 새 판독 일곱 가지와 이전 여덟 가지의 검사 위치를 확정했다
+
+기존 16개 보정 정답을 사용해 각 새 방식에 하나의 기울기만 맞췄다. 보정 기울기의 단일 열 차원 처리에서 처음 배열 모양 오류가 발생해, 저장 전에 기존 방식과 같이 한 열을 추출하도록 고쳤다. 이후 [확률과 검사 위치](https://github.com/JDeun/relational-tool-memory/commit/86a7a16490b86aa939092b855f1d76124120addb)를 고정했다. 새 결합, 새 방향으로 개별만 또는 관계만, 전체 투영 하나로 대체, 집단 출력을 한 칸 순환, 외부 로지스틱 회귀와 신경망을 추가했다. 각 방식이 직접 고른 위치와 기본 모델의 위치를 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_group_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6127-prefix-repair-group-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6127-prefix-repair-group-plan.npz)
+
+### R6128 세 표본에서 열다섯 방식의 수리와 검사 위치 효과를 비교했다
+
+기존 세 표본을 순서대로 다시 실행했다. 검사 위치를 직접 고르는 시험과 기본 모델의 위치를 따르는 시험에서 각각 한 쌍당 한 번만 검사했다. 검사 2,160회와 실제 필드 교체 8,640회가 있다. 같은 36쌍에 대한 대조 반복이며 독립 표본 수는 그대로다. 기본 모델 위치에서는 모든 방식에 같은 응답이 전달됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_group_actions.py) · [실험 정보](../research/results/rtm-autoresearch-6128-prefix-repair-group-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6128-prefix-repair-group-actions.npz)
+
+### R6129 여덟 관계 값은 기존 결합보다 확률 오차를 낮추지 못했다
+
+기존 결합에서 집단별 결합으로 바꾸면 첫 정답은 Qwen 126→127건, Gemma 127→127건이었다. 검사 후에는 Qwen 137→137건, Gemma 137→139건이었다. 검사 위치를 기본 모델에 맞추면 Qwen 139→139건, Gemma 136→136건이었다. Gemma의 두 건 차이는 검사 위치가 바뀐 경우에만 관찰됐다.
+
+확률 오차는 Qwen 0.09817→0.09864, Gemma 0.10230→0.10435로 커졌다. 새로운 두 번째 방향에 단일 투영을 썼을 때 대비 감소는 −0.00007, 0.00079였고, 집단을 한 칸 순환한 경우 대비 0.00023, 0.00172였다. 각각 0.005 이상이어야 했다. 다른 유형에서 건당 비용은 쓰기 끔 대비 Qwen 0.11944→0.16667, Gemma 0.13889→0.15000이었다. 기존 방식 대비 개선과 좌표 대응 효과, 내부 고유 이득 기준에 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_group_score.py) · [실험 정보](../research/results/rtm-autoresearch-6129-prefix-repair-group-score.json) · [원본 배열](../research/results/rtm-autoresearch-6129-prefix-repair-group-score.npz)
+
+### R6130 세 표본의 점수와 기억 연결 복원을 나누어 확인했다
+
+표본별 집단 결합 첫 정답은 48건씩 Qwen 46·40·41건, Gemma 45·41·41건이었다. 검사 후 47·45·45건 및 47·46·46건, 확률 오차는 각각 0.06967·0.10623·0.12001, 0.07782·0.10798·0.12726이었다. 144건 가운데 여덟 투영이 전부 같은 건은 Qwen 58건, Gemma 55건이었다. 양수와 음수가 섞인 건은 19건과 29건이었다.
+
+과거 연결을 반전하면 132건씩 내부 상태가 바뀌었다. 첫 정답은 각각 127→34건, 127→33건이었다. 복원하면 두 모델 모두 144건의 상태와 점수가 원래와 정확히 같았다. 무관한 도구 신호를 한영 문항 24개에 강제로 쓰면 각각 14개에서 답이 달라졌고, 두 보기 순서 모두 맞춘 문항 중 3개와 1개가 그 조건을 잃었다. 일반 질의에 대한 무조건적인 주입은 지지되지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_group_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6130-prefix-repair-group-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6130-prefix-repair-group-detail.npz)
+
+### R6131 집단 투영과 열다섯 판독에서의 검사 및 판정을 검산했다
+
+[재현 코드](../research/evaluations/rtm_repair_group_verify.py)로 기울기의 최적 조건과 전체 보정 확률, 검사할 위치와 결과, 내부 상태 복원을 확인했다. [거리 기반 계산](../research/evaluations/rtm_repair_group_geometry.py)과 투영 차이는 최대 2.98×10⁻⁸ 미만이었다. [독립 정수 비용 및 채택 판정](../research/evaluations/rtm_repair_group_check.py)도 일치했다. 이 집단 분할은 양쪽에서 채택하지 않는다. 실제 학습한 관계나 다른 분할까지 배제한 결과는 아니다.

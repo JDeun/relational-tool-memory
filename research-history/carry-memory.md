@@ -4896,6 +4896,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6123-합을-기준으로-다시-최적화해-판독-한계를-검산했다)에서 경계 사례와 두 최적화 계산의 일치를 확인한다.
 
+## R6124 마지막 층의 관계 정보를 여덟 좌표 집단으로 나눴다
+
+[검증 기록](experience-trust-followup.md#r6124-마지막-층의-관계-정보를-여덟-좌표-집단으로-나눴다)에서 여덟 개의 관계 값과 자료 분리를 확인한다.
+
+## R6125 Qwen에 집단별 관계 크기를 적용하고 외부 대조도 훈련했다
+
+[검증 기록](experience-trust-followup.md#r6125-qwen에-집단별-관계-크기를-적용하고-외부-대조도-훈련했다)에서 변수 수와 실제 개입 및 학습 시간을 확인한다.
+
+## R6126 Gemma에 집단별 관계 크기를 적용하고 외부 대조도 훈련했다
+
+[검증 기록](experience-trust-followup.md#r6126-gemma에-집단별-관계-크기를-적용하고-외부-대조도-훈련했다)에서 변수 수와 실제 개입 및 학습 시간을 확인한다.
+
+## R6127 새 판독 일곱 가지와 이전 여덟 가지의 검사 위치를 확정했다
+
+[검증 기록](experience-trust-followup.md#r6127-새-판독-일곱-가지와-이전-여덟-가지의-검사-위치를-확정했다)에서 각 판독의 확률 보정과 검사 위치를 확인한다.
+
+## R6128 세 표본에서 열다섯 방식의 수리와 검사 위치 효과를 비교했다
+
+[검증 기록](experience-trust-followup.md#r6128-세-표본에서-열다섯-방식의-수리와-검사-위치-효과를-비교했다)에서 검사 응답과 필드별 교체 내역을 확인한다.
+
+## R6129 여덟 관계 값은 기존 결합보다 확률 오차를 낮추지 못했다
+
+[검증 기록](experience-trust-followup.md#r6129-여덟-관계-값은-기존-결합보다-확률-오차를-낮추지-못했다)에서 전체 성능과 각 대조 조건의 판정을 확인한다.
+
+## R6130 세 표본의 점수와 기억 연결 복원을 나누어 확인했다
+
+[검증 기록](experience-trust-followup.md#r6130-세-표본의-점수와-기억-연결-복원을-나누어-확인했다)에서 표본별 비용과 상태 복원 및 간섭을 확인한다.
+
+## R6131 집단 투영과 열다섯 판독에서의 검사 및 판정을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6131-집단-투영과-열다섯-판독에서의-검사-및-판정을-검산했다)에서 투영과 예측 복원 및 독립 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6776,6 +6808,14 @@ python research/evaluations/rtm_repair_oracle_data.py
 python research/evaluations/rtm_repair_oracle_score.py
 python research/evaluations/rtm_repair_oracle_bound.py
 python research/evaluations/rtm_repair_oracle_verify.py
+python research/evaluations/rtm_repair_group_data.py
+# python research/evaluations/rtm_repair_group_fit.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_group_fit.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_group_plan.py
+python research/evaluations/rtm_repair_group_actions.py
+python research/evaluations/rtm_repair_group_score.py
+python research/evaluations/rtm_repair_group_detail.py
+python research/evaluations/rtm_repair_group_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
