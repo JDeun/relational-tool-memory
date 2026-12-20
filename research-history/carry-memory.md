@@ -3248,6 +3248,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5706의 변환 순서 시험](experience-trust-followup.md#r5706-실제-검사-한-번으로-손실이-줄었지만-순서-한-쌍만-다를-때-검사할-도구를-놓쳤다)에서 검사로 평균 손실이 64.59% 줄었다. 순서가 한 쌍만 다른 경우에 검사 선택이 실패해 세 조합만 채택 기준을 충족했다.
 
+## 연산마다 따로 학습하지 않고 같은 방법으로 쌍을 비교할 수 있는가
+
+[R5707–5709 개발 시험](experience-trust-followup.md#r57075709-각-선후-관계를-같은-계수로-읽자-과거에-놓친-검사-대상을-모두-찾았다)에서 모든 조합이 이전에 놓친 검사 대상을 찾았다. 같은 원칙을 직접 적용해 학습한 대조도 비슷했다.
+
+## 새 처리 단계가 더해진 경우의 예측을 어떻게 고정했는가
+
+[R5710의 네 연산 예측](experience-trust-followup.md#r5710-새-연산을-추가한-2304개-환경에서-4608개-출력을-예측하고-정답을-분리했다)에서 4,608개 출력과 유료 검사 결정을 정답 확인 전에 고정했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4613,6 +4621,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_dri
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_data.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_forecast.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_result.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_replay.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_transfer.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
