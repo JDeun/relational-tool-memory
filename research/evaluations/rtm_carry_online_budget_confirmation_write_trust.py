@@ -106,8 +106,7 @@ class Study(g.Study):
             * torch.from_numpy(short - p)[:, None]
         )
         y = lab["y"][h, k].astype(float)
-        if not train:
-            sel = r.base.src.side.groups(d, lab)
+        sel = None if train else r.base.src.side.groups(d, lab)
         for seed, j, x, q, w in streams:
             if j != 1:
                 continue
@@ -128,31 +127,73 @@ class Study(g.Study):
                     self.errors[j0] = max(
                         self.errors[j0], check_prefix(view, reps, inverse)
                     )
-                if train:
-                    aa, bb = moments(a, p, y, w, ids)
-                    for n, view in enumerate(views):
-                        add(self.stats[fold, n], view[:, reps], aa, bb)
-                    continue
-                beta = self.beta.mean(0) if self.new else self.beta[fold]
-                z = policy.rates(views, beta)
-                err = float(abs(z - z[..., reps][..., inverse]).max())
-                assert err < 1e-7
-                self.errors[-1] = max(self.errors[-1], err)
-                # Causal execution uses each path's own arrival, not any other path or group.
-                rates = np.concatenate(
-                    (z[..., current], z[:, :1, ...][..., first]), axis=1
-                ).reshape(-1, *a.shape)
-                pred = a + rates * (p - a)
-                ceiling = timing.grouped(a, p, y, w.sum(0), ids)
-                full = np.concatenate(
-                    (pred, np.stack([ceiling, a, np.broadcast_to(p, a.shape)]))
+                self.observe(
+                    i,
+                    t,
+                    fold,
+                    views,
+                    a,
+                    p,
+                    y,
+                    w,
+                    h,
+                    ids,
+                    reps,
+                    inverse,
+                    current,
+                    first,
+                    refresh,
+                    u,
+                    v,
+                    sel,
                 )
-                self.score(i, t, full, rates, h, refresh, p, y, u, v, w, sel)
-                gains = (pred - a) * (2 * y - a - pred)
-                measures = np.concatenate([np.ones_like(rates[:1]), rates, gains])
-                inc = np.einsum("urn,lrn->nl", w, measures) / (4 * 64)
-                np.add.at(self.info[i], (h, refresh.astype(int)), inc)
         print("fit" if train else "eval", i, t, flush=True)
+
+    def observe(
+        self,
+        i,
+        t,
+        fold,
+        views,
+        a,
+        p,
+        y,
+        w,
+        h,
+        ids,
+        reps,
+        inverse,
+        current,
+        first,
+        refresh,
+        u,
+        v,
+        sel,
+    ):
+        if self.beta is None:
+            aa, bb = moments(a, p, y, w, ids)
+            for n, view in enumerate(views):
+                add(self.stats[fold, n], view[:, reps], aa, bb)
+            return
+        beta = self.beta.mean(0) if self.new else self.beta[fold]
+        z = policy.rates(views, beta)
+        err = float(abs(z - z[..., reps][..., inverse]).max())
+        assert err < 1e-7
+        self.errors[-1] = max(self.errors[-1], err)
+        # Causal execution uses each path's own arrival, not any other path or group.
+        rates = np.concatenate(
+            (z[..., current], z[:, :1, ...][..., first]), axis=1
+        ).reshape(-1, *a.shape)
+        pred = a + rates * (p - a)
+        ceiling = timing.grouped(a, p, y, w.sum(0), ids)
+        full = np.concatenate(
+            (pred, np.stack([ceiling, a, np.broadcast_to(p, a.shape)]))
+        )
+        self.score(i, t, full, rates, h, refresh, p, y, u, v, w, sel)
+        gains = (pred - a) * (2 * y - a - pred)
+        measures = np.concatenate([np.ones_like(rates[:1]), rates, gains])
+        inc = np.einsum("urn,lrn->nl", w, measures) / (4 * 64)
+        np.add.at(self.info[i], (h, refresh.astype(int)), inc)
 
     def score(self, i, t, full, rates, h, refresh, p, y, u, v, w, sel):
         self.measure(i, t, full, p, y, u, v, w, sel)

@@ -2944,6 +2944,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [여섯 예측의 사후 상한](experience-trust-followup.md#r5590-네-가설을-개별-선택지로-주면-가능한-개선의-상한이-높아진다)에서 여섯 개 중 하나를 고르는 경우와 섞는 경우의 수치 한계를 확인한다.
 
+## 여섯 예측에 줄 신뢰도 학습하기
+
+[가중치 학습 결과](experience-trust-followup.md#r5591-여섯-예측의-신뢰도를-학습했지만-고정-비중과-보호-기준을-넘지-못했다)에서 이전 두 예측 방식, 상수 학습과 판단 갱신을 비교한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4195,6 +4199,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_temporal_timing
 python research/evaluations/rtm_carry_online_budget_confirmation_write_trust.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_mean_match.py "$RTM_PATHS"
 python research/evaluations/rtm_carry_online_budget_confirmation_hypothesis_bound.py "$RTM_PATHS"
+python research/evaluations/rtm_carry_online_budget_confirmation_hypothesis_trust.py "$RTM_PATHS"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
