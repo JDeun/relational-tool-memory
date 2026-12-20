@@ -70,7 +70,7 @@ def run(name, model, path, out):
     sub = [0, 104, 2945, 8191]
     for p in (prior, new):
         inp = p.inputs(x[sub])
-        h, y = w.read(inp)
+        _, y = w.read(inp)
         check, err = adapter.tail.live(
             net,
             tok,
