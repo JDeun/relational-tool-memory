@@ -3836,6 +3836,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [64개 이력과 상태 추정](experience-trust-followup.md#r5858-여섯-번의-이력에서-연결을-뒤집을-확률을-계산했다)에서 관계 방향과 확인 임계값을 비교한다.
 
+## R5859 Qwen3.5 0.8B 이력별 내부 조절
+
+[Qwen3.5 0.8B의 강도 조절](experience-trust-followup.md#r5859-qwen35-08b-내부에-이력별로-다른-관계-강도를-적용했다)에서 실제 내부 활성, 직접 개입과 원상복구 검사를 확인한다.
+
+## R5860 Gemma 4 E2B 이력별 내부 조절
+
+[Gemma 4 E2B의 강도 조절](experience-trust-followup.md#r5860-gemma-4-e2b-내부에-이력별로-다른-관계-강도를-적용했다)에서 실제 내부 활성, 직접 개입과 원상복구 검사를 확인한다.
+
+## R5861 이력별 검사 순서 고정
+
+[확률 및 선택 기록](experience-trust-followup.md#r5861-이력별-확률과-검사-대상을-고정했다)에서 이전 판독기를 유지하면서 세 가지 조절 방식에 동일한 검사를 배정한 과정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5438,6 +5450,9 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python resear
 python research/evaluations/rtm_identifier_plan.py
 python research/evaluations/rtm_identifier_score.py
 python research/evaluations/rtm_identifier_history.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_identifier_strength.py qwen "$QWEN" research/results/rtm-autoresearch-5854-identifier-read-qwen.json "$OUT"
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_identifier_strength.py gemma "$GEMMA" research/results/rtm-autoresearch-5855-identifier-read-gemma.json "$OUT"
+python research/evaluations/rtm_identifier_strength_plan.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

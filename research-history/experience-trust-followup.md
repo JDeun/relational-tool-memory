@@ -35251,3 +35251,27 @@ R5854와 R5855가 실행 중이고 전이 예측과 시험 점수는 아직 얻�
 마지막 열은 비용 0.04에서 검사를 사려면 넘어야 하는 max(p,1−p)다. 확인은 대응만 알려 준다. 의미를 잘못 파악한 채 대응만 확신하면 오히려 손해다. 이 기준은 p가 보정됐을 때의 예상이며 모의 과정에서 얻은 확률을 운영 통계로 해석할 수 없다. 각 관측열에 대해 3⁷개 숨은 상태 경로를 정수로 합산한 검산과 필터의 오차가 10⁻¹⁵ 이내였다.
 
 [상태 추정](../research/evaluations/rtm_identifier_filter.py) · [계산 코드](../research/evaluations/rtm_identifier_history.py) · [이력별 원본](../research/results/rtm-autoresearch-5858-identifier-filter.npz) · [경로 검증](../tests/test_identifier_filter.py)
+
+### R5859 Qwen3.5 0.8B 내부에 이력별로 다른 관계 강도를 적용했다
+
+[동결 모델의 실제 마지막 층](../research/evaluations/rtm_identifier_strength.py)에서 64개 이력별로 질문 112개의 개별 경험을 유지하고 관계 벡터의 크기와 방향만 조절했다. 질문당 각 이력에서 마지막 MLP에 네 가지 입력을 넣었다. 모든 조합을 계산하는 연구용 실행이며 적용할 때는 관측한 이력 한 가지가 필요하다. 감사용 실행과 일반 질문을 포함해 모델 적재 후 계산 시간은 22.06초였다. 상태 전이 확률 추정은 외부 필터가 담당한다.
+
+기존 쓰기와의 끝점 검산 오차는 0.000e+0였다. 신뢰가 0일 때 상호작용은 0이며, 반대 이력에서 부호를 바꿨을 때의 최대 오차는 0.000e+0였다. 전체 순전파 4문항에서 직접 개입한 답변 점수와의 차이는 최대 1.897e-5였다. 최초 연결로 돌아왔을 때 내부 표현과 일반 질문 6개의 점수가 복원됐다. 저장한 32비트 실수 벡터의 최대 반올림 차이는 3.725e-9였다.
+
+[모델과 실행 조건](../research/results/rtm-autoresearch-5859-identifier-strength-qwen.json) · [이력과 내부 표현](../research/results/rtm-autoresearch-5859-identifier-strength-qwen.npz)
+
+### R5860 Gemma 4 E2B 내부에 이력별로 다른 관계 강도를 적용했다
+
+[동결 모델의 실제 마지막 층](../research/evaluations/rtm_identifier_strength.py)에서 64개 이력별로 질문 112개의 개별 경험을 유지하고 관계 벡터의 크기와 방향만 조절했다. 질문당 각 이력에서 마지막 MLP에 네 가지 입력을 넣었다. 모든 조합을 계산하는 연구용 실행이며 적용할 때는 관측한 이력 한 가지가 필요하다. 감사용 실행과 일반 질문을 포함해 모델 적재 후 계산 시간은 41.42초였다. 상태 전이 확률 추정은 외부 필터가 담당한다.
+
+기존 쓰기와의 끝점 검산 오차는 0.000e+0였다. 신뢰가 0일 때 상호작용은 0이며, 반대 이력에서 부호를 바꿨을 때의 최대 오차는 0.000e+0였다. 전체 순전파 4문항에서 직접 개입한 답변 점수와의 차이는 최대 1.064e-5였다. 최초 연결로 돌아왔을 때 내부 표현과 일반 질문 6개의 점수가 복원됐다. 저장한 32비트 실수 벡터의 최대 반올림 차이는 7.451e-9였다.
+
+[모델과 실행 조건](../research/results/rtm-autoresearch-5860-identifier-strength-gemma.json) · [이력과 내부 표현](../research/results/rtm-autoresearch-5860-identifier-strength-gemma.npz)
+
+### R5861 이력별 확률과 검사 대상을 고정했다
+
+[사전등록한 방식](https://github.com/JDeun/relational-tool-memory/commit/82f5403c112526453f39d3d43b2f6a96e61224c3)대로 강도를 바꾼 내부 벡터의 크기를 보존했다. 신뢰를 약화한 벡터를 다시 단위 길이로 만들면 크기 변화가 지워진다. 따라서 질문별 원래 강도에서 얻은 벡터의 길이로 나눴다. 같은 개발 판독기를 다시 읽었고 원래 예측과의 차이가 10⁻⁹ 이내였다.
+
+모델당 64개 이력과 10가지 방법에 대해 과거 대응 방향별 48개 요청의 확률과 확인 순서를 저장했다. 내부를 바꾼 경우와 같은 판독기의 확률 또는 로짓만 조절한 경우에는 확인할 대상과 확인 뒤의 확률이 같다. 세 방법의 최종 비용이 다르면 그 차이는 확인하지 않은 문항에서 발생한다. 과거 표와 반대였다고 관측된 기록은 현재 확인 응답으로 교정할 수 있다. 현재 확인 자체가 정확하다는 가정이다.
+
+[예측 및 선택 계산](../research/evaluations/rtm_identifier_strength_plan.py) · [이력별 선택 원본](../research/results/rtm-autoresearch-5861-identifier-plan.npz) · [입력 해시와 순서](../research/results/rtm-autoresearch-5861-identifier-plan.json) · [위험 계산](../research/evaluations/rtm_identifier_strength_score.py)
