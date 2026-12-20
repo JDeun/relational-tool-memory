@@ -5664,6 +5664,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6315-두-기억이-충돌할-때만-직접-계산으로-돌아가-봤다)에서 사후 분기와 공통 기준의 차이를 확인한다.
 
+## R6316 네 요청 중 하나만 더 확인할 수 있을 때의 우선순위를 정했다
+
+[검증 기록](experience-trust-followup.md#r6316-네-요청-중-하나만-더-확인할-수-있을-때의-우선순위를-정했다)에서 여덟 가지 추가 검사 우선순위를 확인한다.
+
+## R6317 첫 응답으로 아직 검사하지 않은 쪽의 변화 확률을 갱신했다
+
+[검증 기록](experience-trust-followup.md#r6317-첫-응답으로-아직-검사하지-않은-쪽의-변화-확률을-갱신했다)에서 첫 검사 응답과 미검사 오류의 관계를 확인한다.
+
+## R6318 한 묶음에서 정확히 한 번 더 확인하는 결과를 계산했다
+
+[검증 기록](experience-trust-followup.md#r6318-한-묶음에서-정확히-한-번-더-확인하는-결과를-계산했다)에서 동점과 검사 횟수 제약을 확인한다.
+
+## R6319 같은 다섯 번이라도 첫 응답을 이용해 검사하면 더 많은 요청을 복구했다
+
+[검증 기록](experience-trust-followup.md#r6319-같은-다섯-번이라도-첫-응답을-이용해-검사하면-더-많은-요청을-복구했다)에서 첫 응답 활용과 외부 방식의 차이를 확인한다.
+
+## R6320 전수 계산을 별도 표본 추출로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6320-전수-계산을-별도-표본-추출로-검산했다)에서 검산 오차와 표본 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7736,6 +7756,11 @@ python research/evaluations/rtm_repair_offset_audit.py
 python research/evaluations/rtm_repair_offset_verify.py
 python research/evaluations/rtm_repair_offset_detail.py
 python research/evaluations/rtm_repair_offset_route.py
+python research/evaluations/rtm_repair_fifth_policy.py
+python research/evaluations/rtm_repair_fifth_world.py
+python research/evaluations/rtm_repair_fifth_score.py
+python research/evaluations/rtm_repair_fifth_detail.py
+python research/evaluations/rtm_repair_fifth_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
