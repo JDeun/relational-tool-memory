@@ -30,7 +30,7 @@ def buffers():
     return [[one() for _ in VIEWS] for _ in range(4)], np.zeros((4, len(VIEWS)))
 
 
-def fit(stats, diagnostics):
+def fit(stats, diagnostics, *, tol=1e-6):
     pairs, loss = stats
     out = np.zeros((4, len(VIEWS), D, 6))
     out[..., 0] = 1
@@ -42,7 +42,9 @@ def fit(stats, diagnostics):
             live = np.flatnonzero(np.diag(h).reshape(D, 5).any(1) | q.any(1))
             col = (5 * live[:, None] + np.arange(5)).ravel()
             assert len(live) > 0
-            coeff, gap, it = policy.solve(h[np.ix_(col, col)], q[live], PENALTY)
+            coeff, gap, it = policy.solve(
+                h[np.ix_(col, col)], q[live], PENALTY, tol=tol
+            )
             out[fold, n, live] = coeff
             diagnostics.append(
                 {
