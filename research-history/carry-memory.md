@@ -3500,6 +3500,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [GB10 판독](experience-trust-followup.md#r5776-gemma의-신뢰도-예측과-검산을-채점-전에-고정했다)에서 Qwen과 같은 입력으로 여섯 보정을 독립 검산한 뒤 결과 공개 전 가중치를 고정했다.
 
+## 같은 이력에서 내부 보정과 직접 판독 비교
+
+[두 백본 채점](experience-trust-followup.md#r5777-두-백본의-신뢰도-보정이-여섯-번-모두-작게-개선됐으나-같은-입력의-직접-판독이-더-나았다)에서 보정 전보다 총손실은 낮아졌지만 같은 상태를 직접 읽는 쪽이 여섯 설정 모두에서 총손실이 더 낮았다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4947,6 +4951,8 @@ python research/evaluations/rtm_rounding_backbone_inputs.py
 python -m unittest discover -s tests -p 'test_rounding_backbone*.py'
 python research/evaluations/rtm_rounding_backbone.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5774-rounding-inputs.npz "$QWEN_OUT"
 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_rounding_backbone.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5774-rounding-inputs.npz "$GEMMA_OUT"
+python research/evaluations/rtm_rounding_backbone_score.py
+python -m unittest discover -s tests -p 'test_rounding_backbone_score.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
