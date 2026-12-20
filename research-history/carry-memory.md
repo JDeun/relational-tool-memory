@@ -5056,6 +5056,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6163-반대-방향-짝과-오류율-변화의-손해를-재현했다)에서 학습 대조와 모든 검사 경로를 확인한다.
 
+## R6164 현재 응답을 보기 전에 필요한 추가 검사 수를 정했다
+
+[검증 기록](experience-trust-followup.md#r6164-현재-응답을-보기-전에-필요한-추가-검사-수를-정했다)에서 응답을 구매하기 전 결정을 확인한다.
+
+## R6165 추가 구매할 때만 실제 첫 필드를 검사했다
+
+[검증 기록](experience-trust-followup.md#r6165-추가-구매할-때만-실제-첫-필드를-검사했다)에서 검사와 최종 개입을 확인한다.
+
+## R6166 과거만 사용해 전환 시점마다 불일치 수의 분포를 구했다
+
+[검증 기록](experience-trust-followup.md#r6166-과거만-사용해-전환-시점마다-불일치-수의-분포를-구했다)에서 미래 관측 차단과 확률 분포를 확인한다.
+
+## R6167 최근 32건으로 검사율을 약 61퍼센트까지 낮췄다
+
+[검증 기록](experience-trust-followup.md#r6167-최근-32건으로-검사율을-약-61퍼센트까지-낮췄다)에서 수리 성공률과 검사비를 확인한다.
+
+## R6168 신뢰도가 바뀐 직후에는 손해가 남고 이후 줄었다
+
+[검증 기록](experience-trust-followup.md#r6168-신뢰도가-바뀐-직후에는-손해가-남고-이후-줄었다)에서 전환 직후와 구간 말의 차이를 확인한다.
+
+## R6169 과거 이력의 효과와 모델 내부 기억의 효과를 구분했다
+
+[검증 기록](experience-trust-followup.md#r6169-과거-이력의-효과와-모델-내부-기억의-효과를-구분했다)에서 전체 이력에 대한 독립 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6976,6 +7000,12 @@ python research/evaluations/rtm_repair_balance_actions.py
 python research/evaluations/rtm_repair_balance_score.py
 python research/evaluations/rtm_repair_balance_detail.py
 python research/evaluations/rtm_repair_balance_verify.py
+python research/evaluations/rtm_repair_window_policy.py
+python research/evaluations/rtm_repair_window_actions.py
+python research/evaluations/rtm_repair_window_history.py
+python research/evaluations/rtm_repair_window_score.py
+python research/evaluations/rtm_repair_window_detail.py
+python research/evaluations/rtm_repair_window_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
