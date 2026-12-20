@@ -150,6 +150,25 @@ def run(name, model, root, out):
         net, tok, {"prompts": x.ravel(), "records": np.array(["Error:"])}, name
     )
 
+    meta_fit, arrays = fit_cohort(name, a, x, net, tok, meta, rows, versions, before)
+    io.save(
+        dest,
+        {
+            "run": n,
+            "name": name,
+            "registration": REG,
+            "source": SOURCE,
+            "revision": rev,
+            "mapped": mapped,
+            "seed": SEED,
+            "arms": ARMS,
+            **meta_fit,
+        },
+        arrays,
+    )
+
+
+def fit_cohort(name, a, x, net, tok, meta, rows, versions, before):
     def read(ids):
         j = 2 * ids[:, None] + np.arange(2)
         return adapter.TwoWrites(
@@ -200,17 +219,8 @@ def run(name, model, root, out):
         or not torch.equal(before, reader.capture.read.ordinary(net, tok))
     ):
         raise ValueError("Frozen reader audit failed")
-    io.save(
-        dest,
+    return (
         {
-            "run": n,
-            "name": name,
-            "registration": REG,
-            "source": SOURCE,
-            "revision": rev,
-            "mapped": mapped,
-            "seed": SEED,
-            "arms": ARMS,
             "times": times,
             "size": size,
             "live": checks,

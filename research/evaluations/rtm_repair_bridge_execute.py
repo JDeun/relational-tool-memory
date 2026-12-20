@@ -4,8 +4,10 @@ import numpy as np
 import rtm_repair_bridge_tools as tools
 
 
-def execute(pair, first, buy):
+def execute(pair, first, buy, run=None):
     """Append (bad first field, flipped report) axes, both ordered False then True."""
+    if run is None:
+        run = tools.run
     pair, first, buy = map(np.asarray, (pair, first, buy))
     if (
         pair.ndim != 1
@@ -27,7 +29,7 @@ def execute(pair, first, buy):
     messages = {}
 
     def call(operation, fault, fix):
-        ok, text = tools.run(operation, fault, fix)
+        ok, text = run(operation, fault, fix)
         return ok, messages.setdefault(text, len(messages))
 
     for key in np.ndindex(first.shape):
