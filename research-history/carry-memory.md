@@ -4768,6 +4768,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6091-한-번의-검사로-가능한-수리-상한을-검산했다)에서 위치에 따른 수리 상한과 정정 결과를 확인한다.
 
+## R6092 수리 기록이 연결된 방향을 구분할 검사를 정했다
+
+[검증 기록](experience-trust-followup.md#r6092-수리-기록이-연결된-방향을-구분할-검사를-정했다)에서 반전 전후의 두 확률과 검사 위치를 확인한다.
+
+## R6093 검사한 한 건의 결과를 다른 요청에 적용했다
+
+[검증 기록](experience-trust-followup.md#r6093-검사한-한-건의-결과를-다른-요청에-적용했다)에서 다른 세 수리에 반영한 조건을 확인한다.
+
+## R6094 공통 오류를 고치자 국소 오류가 다른 판단으로 번졌다
+
+[검증 기록](experience-trust-followup.md#r6094-공통-오류를-고치자-국소-오류가-다른-판단으로-번졌다)에서 전체 반전의 회복과 국소 반전의 손해를 확인한다.
+
+## R6095 관측한 근거와 대조군별 비용을 독립 검산했다
+
+[검증 기록](experience-trust-followup.md#r6095-관측한-근거와-대조군별-비용을-독립-검산했다)에서 두 판정의 재현과 표본 단위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6616,6 +6632,10 @@ python research/evaluations/rtm_repair_matched.py
 python research/evaluations/rtm_repair_conflict_plan.py
 python research/evaluations/rtm_repair_conflict_score.py
 python research/evaluations/rtm_repair_conflict_verify.py
+python research/evaluations/rtm_repair_shared_plan.py
+python research/evaluations/rtm_repair_shared_actions.py
+python research/evaluations/rtm_repair_shared_score.py
+python research/evaluations/rtm_repair_shared_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
