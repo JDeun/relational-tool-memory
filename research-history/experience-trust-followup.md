@@ -35018,3 +35018,11 @@ H는 실제 동결 마지막 MLP를 거쳐 잔차, 모델별 게이트와 최종
 [등록한 설계](https://github.com/JDeun/relational-tool-memory/commit/09f53ac5be48e3000a3f4b282342b67e05497977)에 따라 [기존 16개 구현](../research/evaluations/rtm_context_development.py)으로 개발하고 [새 표준 라이브러리 도구 12개](../research/evaluations/rtm_context_native.py)에서 전이를 평가한다. 문자 표식을 바꿔 실제 연산을 실행하고 예외 종류와 원문을 남겼다. 서로 다른 56개 오류가 개발과 전이에 겹치지 않았다. 112개 설명은 연산마다 영어 두 표현으로 작성한 실험 자료다. 각 질문에서 두 오류의 위치를 바꿔 총 224개 입력을 만들었다. 모델에는 [개별 표현과 질문](../research/results/rtm-autoresearch-5838-context-text.npz) 및 [형식](../research/results/rtm-autoresearch-5838-context-text.json)만 전달한다. 답의 인덱스, 도구와 연산 이름을 전달하지 않는다.
 
 [구성 코드](../research/evaluations/rtm_context_data.py), [실제 실행 원문과 설명](../research/results/rtm-autoresearch-5838-context-observations.npz), [자료 설명](../research/results/rtm-autoresearch-5838-context-observations.json), [모델 판독](../research/evaluations/rtm_context_read.py), [개발](../tests/test_context_development.py) 및 [전이 연산 검사](../tests/test_context_native.py)를 보관했다.
+
+### R5838 추가 대조 등록과 R5844 이후 문장부호 검산
+
+두 모델이 입력을 읽는 중이며 전이 문항의 점수와 예측은 아직 열지 않았다. [처음 고정한 자료](https://github.com/JDeun/relational-tool-memory/commit/b7681fb67a3a0217fa65220e57fe3a9c4e5b3826)를 따로 감사하니 개발용 64개 설명의 끝에는 마침표가 없고 전이용 48개에는 모두 있었다. 정답은 각 분할 안에서 균형을 이루므로 마침표에서 직접 정답을 알 수는 없지만 도구 전이와 문체 전이를 분리하기 어렵다. 원래 시험을 유지하고 전이 설명의 마지막 마침표만 제거한 비교를 추가한다. 해당 설명의 독립 기록 48개와 질문 96개만 다시 읽고 나머지 입력은 원본을 재사용한다. 예상은 정답률이 변할 수 있으나 직접 계산 대비 구조 우위의 판정은 유지된다는 것이다. 같은 문항의 민감도 시험으로만 집계한다.
+
+원래 대조에 더해 같은 두 기억의 외적을 직접 계산한 선형 커널과, 이 커널을 기존 은닉 벡터의 커널과 반반 더한 경우를 검사한다. 정규화한 두 입력의 내적을 각각 구해 곱하면 외적 전체를 만들지 않고도 같은 값을 얻는다. 같은 벌점과 개발용 배율, 같은 검사 예산을 적용한다. 모든 수치 ID는 문자열을 조회하거나 고정된 개발용 구분을 적용하는 데만 쓴다. 질문을 원래 축으로 복원하기 전후에 표시 위치 외의 행 번호·도구 번호·정답은 예측 특징에서 제외한다.
+
+주 지표는 처음 등록한 기준을 유지하며 두 추가 대조를 이겼는지도 별도 표시한다. 진단용으로 선택지 A·B에 무관한 중립 방식이 구입한 동일한 12개를 모든 방법에 적용하는 반사실 계산과, 도구별 손실 차이의 부호를 전부 뒤집어 보는 4,096개 패턴의 단측 비율도 기록한다. 부호 대칭 가정하에서만 해석한다. 서로 다른 백본은 같은 문항을 사용하므로 독립 표본으로 합치지 않는다.
