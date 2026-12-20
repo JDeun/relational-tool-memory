@@ -3448,6 +3448,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5763 동결 전이](experience-trust-followup.md#r5763-qwen의-외부-프로젝트-예측을-고정했다)에서 두 프로젝트에서 가중치 변경 없이 1,519행의 예측을 고정했다.
 
+## Gemma의 외부 프로젝트 예측
+
+[R5764 동결 전이](experience-trust-followup.md#r5764-gemma에서-두-프로젝트의-관측을-읽고-예측을-고정했다)에서 별도 하드웨어에서 동일 관측을 사용하고 예측을 고정했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4875,6 +4879,8 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_covarian
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_transfer.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5759-confirmation-source-ci_class-qwen.npz research/results/rtm-autoresearch-5762-confirmation-source-ci_holdout_inputs.npz "$QWEN_HOLDOUT" --inputs-lock a59cdb8a99d4559bdb8faf0eb02d9caa9aef65d8e942703ddd4eed16b30ae314 --weights-lock f32944a1a73f0d48a6f11a3df46744f3ead6c4e1e84f9323614a063deb7ca5c1
 python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_verify.py qwen research/results/rtm-autoresearch-5763-confirmation-source-ci_holdout-qwen.json
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_transfer.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5760-confirmation-source-ci_class-gemma.npz research/results/rtm-autoresearch-5762-confirmation-source-ci_holdout_inputs.npz "$GEMMA_HOLDOUT" --inputs-lock a59cdb8a99d4559bdb8faf0eb02d9caa9aef65d8e942703ddd4eed16b30ae314 --weights-lock 113acd41b05950813c4baee5c6f89c506c3298263ef69fc8772f55f0d821a056
+python research/evaluations/rtm_carry_online_budget_confirmation_source_covariance_holdout_verify.py gemma research/results/rtm-autoresearch-5764-confirmation-source-ci_holdout-gemma.json
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
