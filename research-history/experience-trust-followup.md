@@ -38397,3 +38397,51 @@ GB10의 격리된 CPU 환경에서 Gemma의 학습 변수 수는 내부 3,072개
 **대조**. 같은 모델에서 모든 쓰기 제거, 현재 보고만, 관계로 조정한 쓰기만 남긴 조건과 비교한다. 외부 로지스틱 회귀와 매개변수 수를 맞춘 외부 신경망에는 동일하게 학습 가능한 부호 계수와 쓰기 신호 두 개, 원래 모델 점수를 준다. Adam 48회, 매번 같은 32건씩, 시드 614802, 학습률 0.04로 고정한다. 직접 계산은 고정 부호로 같은 경로를 따라가고 경로 일치 여부와 방향별로 훈련 자료에서 원 보고의 정답률을 1씩 더해 평활한다. 분포를 아는 직접 열거는 이론적 하한으로 사용한다. 학습 시간과 매개변수 수를 기록한다. 갱신 횟수를 맞춰도 연산량은 다를 수 있다. 항상 검사와 원 보고만 믿는 경우도 비교한다.
 
 **예측과 기준**. 두 경로가 다를 때만 추가 확인이 이롭다고 예상한다. 두 백본 각각에서 첫 수리 성공률이 쓰기 제거와 현재 보고 단독보다 모두 0.10 이상 높고, 실패율에 확인 비용을 더한 값이 항상 확인보다 0.01 이상 낮고, 이론 최저 비용과 차이가 0.01 이내여야 한다. 개별 연산 쌍의 비용도 항상 검사보다 높지 않아야 한다. 섞은 첫 번째 과거 기록을 뒤집었다 되돌린 뒤 내부 상태와 점수가 정확히 복원돼야 한다. 전체 모델 주입 표본 오차는 0.001 이하로 제한한다. 한영 일반 문항 24개는 쓰기 해제 시 선택 변경이 없어야 하고 강제 쓰기의 손해도 남긴다. 독자적 우위는 백본별로 훈련 통계와 가장 좋은 외부 학습기 양쪽보다 평균 비용이 0.005 이상 낮아야 한다. 훈련 통계가 이론 하한에 도달하면 이 환경에서는 독자적 우위를 입증할 수 없다. 실패를 포함해 항목별 결과를 남긴다.
+
+### R6148 검증했던 여섯 보고를 처음 보는 조합에 연결했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/0aa5fea3834b2df1719eb20b5d0928cb578c1be5)에 따라 학습용 1,536건과 시험용 관측 384가지를 만들었다. 과거의 첫 필드 교체는 실제 실행했다. 새 조합은 과거에 없고 출처와 상황의 식별자를 매번 섞는다. 보고가 과거 교체와 일치하면 +1, 다르면 −1이다. 출처와 상황이 같은 곳을 이어 세 기록의 부호를 곱하면 중간 속성이 두 번 들어가 사라진다. [검산](../tests/test_repair_bridge_population.py)에서 임의의 한 기록이나 두 기록만 조건으로 잡아도 새 보고가 맞을 확률은 항상 50%였다. 시험의 세 연산 쌍은 훈련에 쓰지 않았다. [도구와 오류](../research/evaluations/rtm_repair_bridge_tools.py)
+
+[계산 코드](../research/evaluations/rtm_repair_bridge_data.py) · [실험 정보](../research/results/rtm-autoresearch-6148-prefix-repair-bridge-data.json) · [원본 배열](../research/results/rtm-autoresearch-6148-prefix-repair-bridge-data.npz)
+
+### R6149 Qwen3.5 0.8B 마지막 층에 보고와 관계를 썼다
+
+[이력과 판독 코드 고정](https://github.com/JDeun/relational-tool-memory/commit/0499036374157bbb9d9b124491ef69127c01878b) 후 로컬에서 동결한 백본에 두 쓰기 방향과 [두 부호 계수](../research/evaluations/rtm_repair_bridge_memory.py)를 학습했다. 양·음 계수는 각각 0.804, −0.816다. 현재 보고 방향과 두 경로 평균으로 조정한 보고 방향을 더해 마지막 MLP 입력에 쓴다. 별도 개입으로 각 쓰기만 남기고 모두 끄는 경우도 측정했다. 내부 2050개, 외부 신경망 2048개의 학습 매개변수로 각각 48번 갱신했다. 저장한 표현을 이용한 학습 구간만 약 0.68초, 0.04초였다. 전체 모델로 정상 및 오염 기록을 주입해 각각 순서 포함 8개 입력을 재검사했고 오차는 0.000024 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_bridge_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6149-prefix-repair-bridge-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6149-prefix-repair-bridge-qwen.npz)
+
+### R6150 Gemma 4 E2B 마지막 층에 보고와 관계를 썼다
+
+[이력과 판독 코드 고정](https://github.com/JDeun/relational-tool-memory/commit/0499036374157bbb9d9b124491ef69127c01878b) 후 GB10의 격리된 CPU 컨테이너에서 동결한 백본에 두 쓰기 방향과 [두 부호 계수](../research/evaluations/rtm_repair_bridge_memory.py)를 학습했다. 양·음 계수는 각각 0.879, −0.876다. 현재 보고 방향과 두 경로 평균으로 조정한 보고 방향을 더해 마지막 MLP 입력에 쓴다. 별도 개입으로 각 쓰기만 남기고 모두 끄는 경우도 측정했다. 내부 3074개, 외부 신경망 3073개의 학습 매개변수로 각각 48번 갱신했다. 저장한 표현을 이용한 학습 구간만 약 2.11초, 0.14초였다. 전체 모델로 정상 및 오염 기록을 주입해 각각 순서 포함 8개 입력을 재검사했고 오차는 0.000013 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_bridge_fit.py) · [실험 정보](../research/results/rtm-autoresearch-6150-prefix-repair-bridge-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6150-prefix-repair-bridge-gemma.npz)
+
+### R6151 훈련 기록만 집계한 대조와 구매 결정을 고정했다
+
+[판정 코드](https://github.com/JDeun/relational-tool-memory/commit/7a64b3ddd1e1a9c31745369347913ea6ccdc48b9)에서 내부 네 방식, 외부 학습기 둘, 훈련 통계, 현재 보고 신뢰, 항상 검사 등 아홉 방식을 비교한다. 직접 계산은 두 경로가 반전을 지지할 때 604건 중 39건, 서로 다를 때 381건 중 192건, 현재 보고를 지지할 때 551건 중 509건이 실제 보고와 맞았다는 훈련 기록만 이용했다. 양쪽에 1건씩 더해 확률을 추정했다. 우세한 필드의 확률이 0.86 미만일 때 검사한다. 검사에 드는 0.04와 검사 후의 실패율 0.10을 합친 값에서 나온 기준이다.
+
+[계산 코드](../research/evaluations/rtm_repair_bridge_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6151-prefix-repair-bridge-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6151-prefix-repair-bridge-policy.npz)
+
+### R6152 구매한 검사 결과로만 최종 수리를 실행했다
+
+두 모델, 아홉 방식, 관측 384가지에서 두 실제 고장 위치와 두 검사 오류 여부를 모두 순회했다. [실행기](../research/evaluations/rtm_repair_bridge_execute.py)는 처음과 마지막 교체를 총 55,296번, 구매한 검사를 19,740번 실행했다. 미구매 응답은 비워 두었다. 초기와 최종 행동은 같은 경우도 각각 실행한 반사실 비교이며 독립 시행 횟수가 아니다. 실제 오류 응답과 모의 보고 반전을 구분해 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_bridge_actions.py) · [실험 정보](../research/results/rtm-autoresearch-6152-prefix-repair-bridge-actions.json) · [원본 배열](../research/results/rtm-autoresearch-6152-prefix-repair-bridge-actions.npz)
+
+### R6153 관계를 쓰면 첫 판단이 좋아졌지만 추가 검사 비용이 남았다
+
+백본 두 종류 모두 첫 수리 성공률이 쓰기 끔 50%, 현재 보고만 50%, 결합 82.805%였다. 결합 시 Qwen은 45.36%를 확인하고 최종 91.55%를 복구했다. Gemma는 48.95%를 확인하고 91.45%를 복구했다. 항상 검사할 때는 90%다. 비용은 Qwen 0.10262, Gemma 0.10507로 항상 검사의 0.14보다 낮았다. 하지만 훈련 통계만으로도 23.43%만 확인하고 92.18%를 맞혔다. 비용 0.08760938로 [정확한 이론 하한](../research/evaluations/rtm_repair_bridge_oracle.py)에 도달했다. 결합은 두 백본 모두 이 하한과 허용 차이 0.01을 넘었다. 동일하게 학습한 결합에서 조정된 보고의 쓰기만 남기면 Gemma는 하한과 같았고 Qwen은 0.10944였다. 이 조건에서는 독자적 우위가 수학적으로 불가능하다.
+
+[계산 코드](../research/evaluations/rtm_repair_bridge_score.py) · [실험 정보](../research/results/rtm-autoresearch-6153-prefix-repair-bridge-score.json) · [원본 배열](../research/results/rtm-autoresearch-6153-prefix-repair-bridge-score.npz)
+
+### R6154 두 경로가 현재 보고를 지지할 때 확인이 지나쳤다
+
+두 경로 모두 현재 보고와 반대로 해석하라고 할 때는 두 모델 모두 추가 검사 없이 92.84%를 맞혔다. 두 경로가 다를 때는 전부 검사했다. 두 경로가 현재 보고를 지지할 때도 첫 판단은 92.84%를 맞혔다. 이때 Qwen은 57.29%, Gemma는 66.67%를 또 검사했다. 이 추가 확인이 비용 차이를 만들었다.
+
+과거 한 건을 뒤집자 첫 정확도는 Qwen 49.66%, Gemma 50.00%로 떨어졌다. 되돌린 뒤 내부 상태와 점수는 모두 정확히 복원됐다. 한영 문항 24개에서 쓰기를 끄면 두 모델 모두 선택 변화가 없었다. 강제로 쓰면 Qwen은 15문항, Gemma는 11문항에서 적어도 한 순서의 답이 바뀌었다. 두 순서 모두 맞히던 문항 중 Qwen은 4개를 놓쳤고 Gemma는 손실이 없었다. 강제 쓰기로 새로 두 순서 모두 맞힌 문항은 각각 8개였다. 일반 대화의 능력 보존까지 입증하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_bridge_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6154-prefix-repair-bridge-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6154-prefix-repair-bridge-detail.npz)
+
+### R6155 독립 열거로 이득과 실패를 재검산했다
+
+[검산기](../research/evaluations/rtm_repair_bridge_verify.py)에서 원본 이력, 쓰기 신호, 외부 학습기 가중치와 예측, 실제 수리 응답을 재구성했다. 한 경로의 올바른 방향 확률은 (1+0.9³)/2=0.8645이고 두 경로가 다른 확률은 0.2342795다. [독립적으로 여섯 속성의 숨은 값 64가지를 열거](../research/evaluations/rtm_repair_bridge_check.py)해 모든 연산 쌍별 지표를 대조했다. 두 백본에서 결합 구조의 사전 판정은 모두 실패다. 구조화된 관계를 쓰는 효과와 내부에 쓸 때만 더 좋아지는 효과를 구별해야 한다. 연산 쌍은 새것이지만 규칙과 잡음은 동일하고, 연결을 따라 곱하는 법을 사전에 넣었다. 일반 목적 관계 발견의 증거로 쓰지 않는다.

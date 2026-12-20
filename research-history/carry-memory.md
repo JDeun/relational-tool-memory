@@ -4992,6 +4992,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6147-모든-검사-중단-선택지와-실제-수리를-검산했다)에서 직접 계산의 하한과 모든 경로를 확인한다.
 
+## R6148 검증했던 여섯 보고를 처음 보는 조합에 연결했다
+
+[검증 기록](experience-trust-followup.md#r6148-검증했던-여섯-보고를-처음-보는-조합에-연결했다)에서 훈련과 시험 분리를 확인한다.
+
+## R6149 Qwen3.5 0.8B 마지막 층에 보고와 관계를 썼다
+
+[검증 기록](experience-trust-followup.md#r6149-qwen35-08b-마지막-층에-보고와-관계를-썼다)에서 내부 쓰기와 외부 신경망을 확인한다.
+
+## R6150 Gemma 4 E2B 마지막 층에 보고와 관계를 썼다
+
+[검증 기록](experience-trust-followup.md#r6150-gemma-4-e2b-마지막-층에-보고와-관계를-썼다)에서 내부 쓰기와 외부 신경망을 확인한다.
+
+## R6151 훈련 기록만 집계한 대조와 구매 결정을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6151-훈련-기록만-집계한-대조와-구매-결정을-고정했다)에서 보고 신뢰도와 구매 결정을 확인한다.
+
+## R6152 구매한 검사 결과로만 최종 수리를 실행했다
+
+[검증 기록](experience-trust-followup.md#r6152-구매한-검사-결과로만-최종-수리를-실행했다)에서 교체와 추가 검사 응답을 확인한다.
+
+## R6153 관계를 쓰면 첫 판단이 좋아졌지만 추가 검사 비용이 남았다
+
+[검증 기록](experience-trust-followup.md#r6153-관계를-쓰면-첫-판단이-좋아졌지만-추가-검사-비용이-남았다)에서 비용 및 사전 판정을 확인한다.
+
+## R6154 두 경로가 현재 보고를 지지할 때 확인이 지나쳤다
+
+[검증 기록](experience-trust-followup.md#r6154-두-경로가-현재-보고를-지지할-때-확인이-지나쳤다)에서 오염과 복원 및 일반 문항 손해를 확인한다.
+
+## R6155 독립 열거로 이득과 실패를 재검산했다
+
+[검증 기록](experience-trust-followup.md#r6155-독립-열거로-이득과-실패를-재검산했다)에서 모형과 독립인 계산 및 원본을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6896,6 +6928,14 @@ python research/evaluations/rtm_repair_vote_score.py
 python research/evaluations/rtm_repair_vote_transfer.py
 python research/evaluations/rtm_repair_vote_detail.py
 python research/evaluations/rtm_repair_vote_verify.py
+python research/evaluations/rtm_repair_bridge_data.py
+# python research/evaluations/rtm_repair_bridge_fit.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_bridge_fit.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_bridge_policy.py
+python research/evaluations/rtm_repair_bridge_actions.py
+python research/evaluations/rtm_repair_bridge_score.py
+python research/evaluations/rtm_repair_bridge_detail.py
+python research/evaluations/rtm_repair_bridge_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
