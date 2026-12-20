@@ -3560,6 +3560,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [GB10에서 저장한 세 확률](experience-trust-followup.md#r5791-gemma에서도-보고의-진위에-따른-두-후속-행동을-고정했다)에서 확인과 이후의 행동까지 별도의 계산으로 검산했다.
 
+## 두 백본의 재확인 비용과 복원
+
+[조건부 신뢰도 시험](experience-trust-followup.md#r5792-내부-기억으로-재확인이-늘었지만-보정-전보다-평균-손실이-컸다)에서 내부 보정은 선택적으로 확인할 때 고정 방식보다 좋았지만, 보정 전과 내부 교차항을 제거한 대조를 이기지 못했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5037,6 +5041,8 @@ python research/evaluations/rtm_regex_backbone.py qwen "$QWEN_MODEL" research/re
 python research/evaluations/rtm_regex_backbone_replay.py research/results/rtm-autoresearch-5790-regex-qwen.json 6b55c81c38c82b6e20db9532e6a467807a5935da79d00f4f19ae75003a116fa9
 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_regex_backbone.py gemma "$GEMMA_MODEL" research/results/rtm-autoresearch-5789-regex-inputs.npz "$GEMMA_REGEX_OUT"
 python research/evaluations/rtm_regex_backbone_replay.py research/results/rtm-autoresearch-5791-regex-gemma.json 772f97891e0a0a62a184d71d891a922b959795756847643caa42852b4b5ef5e3
+python research/evaluations/rtm_regex_backbone_score.py
+python -m unittest discover -s tests -p 'test_regex_backbone_score.py'
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
