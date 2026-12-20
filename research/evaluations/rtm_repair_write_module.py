@@ -7,17 +7,25 @@ from torch import nn
 class DirectionWrite(nn.Module):
     """Use an explicit count per stream so histories cannot leak across batches."""
 
+    levels = 13
+
     def __init__(self, directions, posterior):
         super().__init__()
-        if directions.ndim != 2 or directions.shape[0] != 2 or posterior.shape != (13,):
-            raise ValueError("Expected two directions and thirteen posterior levels")
+        if (
+            directions.ndim != 2
+            or directions.shape[0] != 2
+            or posterior.shape != (self.levels,)
+        ):
+            raise ValueError(
+                "Expected two directions and the configured probability grid"
+            )
         if not torch.isfinite(directions).all() or not torch.allclose(
             directions.norm(dim=1), directions.new_ones(2), atol=1e-5, rtol=0
         ):
             raise ValueError("Expected unit directions")
         if (
             not ((posterior >= 0) & (posterior <= 1)).all()
-            or posterior[6] != 0.5
+            or posterior[self.levels // 2] != 0.5
             or not (posterior[1:] > posterior[:-1]).all()
         ):
             raise ValueError("Invalid posterior")
@@ -36,8 +44,8 @@ class DirectionWrite(nn.Module):
         return (before == (reports > 0)).sum(-1)
 
     def signal(self, ends, k, hard=False):
-        if k.dtype != torch.long or not ((k >= 0) & (k <= 12)).all():
-            raise ValueError("Count outside [0,12]")
+        if k.dtype != torch.long or not ((k >= 0) & (k < self.levels)).all():
+            raise ValueError("Index outside probability grid")
         if ends.shape[-2:] != (2, 2) or not (ends.abs() <= 1.00001).all():
             raise ValueError("Invalid signed memory pair")
         w = self.posterior[k].unsqueeze(-1)

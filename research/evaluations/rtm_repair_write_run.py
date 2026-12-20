@@ -96,11 +96,11 @@ def replay(m, read, ends, pair, reports):
 
 
 @torch.no_grad()
-def live(net, tok, read, m, ends, pair, prompts, ref):
+def live(net, tok, read, m, ends, pair, prompts, ref, levels=(0, 6, 12)):
     # Inject using the live pre-hook tensor, never a captured replacement tensor.
     ids = np.array([np.flatnonzero(pair == j)[0] for j in (3, 4, 5)])
     rows = np.repeat(np.tile(ids, 3), 2)
-    ks = np.repeat([0, 6, 12], 6)
+    ks = np.repeat(levels, 6)
     order = torch.tensor([1.0, -1.0]).repeat(len(rows) // 2)
     strings = prompts[pair[rows], np.arange(len(rows)) % 2]
     ref = ref[ks, rows, np.arange(len(rows)) % 2]
@@ -136,11 +136,11 @@ def live(net, tok, read, m, ends, pair, prompts, ref):
 
 
 @torch.no_grad()
-def ordinary(read, m, ends):
+def ordinary(read, m, ends, levels=(0, 6, 12)):
     w = read(np.arange(6, 30))
     clean = w.read(w.x)[1].numpy()
     out = []
-    for k in (0, 6, 12):
+    for k in levels:
         forced = w.read(m(w.x, ends[::16], torch.tensor(k), w.order))[1].numpy()
         out.append(base.fit.ordinary.measure(w.raw.numpy(), clean, forced))
     if any(x["flipCount"][1] or x["maxLogit"][1] > 0.001 for x in out):
