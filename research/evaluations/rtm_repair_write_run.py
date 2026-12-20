@@ -21,6 +21,14 @@ adapter = base.adapter
 BATCH = 16
 
 
+def endpoints(v, name, pre, j):
+    pair = v[pre + "_pair"]
+    z = v[name + "_" + pre]
+    if z.shape != (2, len(pair), 2, 2):
+        raise ValueError("Unexpected endpoint axes")
+    return torch.from_numpy(z[j])
+
+
 def counted(m, reports):
     before = torch.zeros_like(reports, dtype=torch.bool)
     return m.count(before, reports)[:, None]
@@ -179,7 +187,7 @@ def run(name, folder, root, out):
             torch.from_numpy(z["directions"][j]), torch.from_numpy(v["posterior"])
         )
         for pre in base.PREFIX:
-            ends = torch.from_numpy(v[name + "_" + pre])
+            ends = endpoints(v, name, pre, j)
             pair = v[pre + "_pair"]
             np.testing.assert_array_equal(pair, a[pre + "_pair"])
             report, arrays = replay(m, read, ends, pair, reports)

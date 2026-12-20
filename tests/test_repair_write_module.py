@@ -44,3 +44,22 @@ class WriteTests(unittest.TestCase):
     def test_out_of_range(self):
         with self.assertRaises(ValueError):
             self.m.signal(self.ends, torch.tensor([-1, 13]))
+
+    def test_seed_isolation(self):
+        import numpy as np
+        import rtm_repair_write_run as runner
+
+        v = {
+            "two_pair": np.arange(16),
+            "qwen_two": np.stack(
+                (
+                    self.ends.numpy().repeat(8, axis=0),
+                    -self.ends.numpy().repeat(8, axis=0),
+                )
+            ),
+        }
+        for j in range(2):
+            ends = runner.endpoints(v, "qwen", "two", j)
+            y = self.m.signal(ends, torch.arange(13)[:, None])
+            self.assertEqual(y.shape, (13, 16, 2))
+            self.assertEqual(y[12, 0, 0].item(), 1 - 2 * j)
