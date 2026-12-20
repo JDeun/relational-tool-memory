@@ -10,15 +10,17 @@ s = breakdown.s
 d = s.d
 
 
-def check(v, r, diag):
+def check(v, r, diag, *, feed=s.plan.feed, number=6005, cases=s.CASES):
     order = np.argsort(s.plan.feed.source.base.mix())
     ids = np.r_[order, 96 + order]
     choice = np.take(v["decisions"], ids, axis=4)
     x = v["sender"][..., ids].reshape(2, 9, 2, 4, 48, 4)
-    fs = d.io.load(s.plan.feed.DEST, d.PINS[6005])
+    fs = d.io.load(feed.DEST, d.PINS[number])
+    error = cases[0][1]
+    ratio = (1 - error) / error
     for i, name in enumerate(d.feed.MODELS):
         baseline = (1 + fs[name + "_prior"]) / 2
-        for bit, likelihood in enumerate((1 / 9, 9)):
+        for bit, likelihood in enumerate((1 / ratio, ratio)):
             odds = baseline / (1 - baseline) * likelihood
             post = odds / (1 + odds)
             np.testing.assert_allclose(
@@ -58,7 +60,7 @@ def check(v, r, diag):
                 np.testing.assert_array_equal(
                     expected, r[key][:, :, field, ..., f, state]
                 )
-    mass = np.stack([profile.weights(*case) for case in s.CASES])
+    mass = np.stack([profile.weights(*case) for case in cases])
     np.testing.assert_allclose(mass, r["mass"], atol=1e-12, rtol=0)
     # Check the two-stage fees and probability scores without using the scorer.
     counts = np.zeros_like(r["freq"])
@@ -84,7 +86,9 @@ def check(v, r, diag):
     np.testing.assert_allclose(
         endpoint[:, 0] + diag["cross"] * (endpoint[:, 1] - endpoint[:, 0]), target
     )
-    np.testing.assert_allclose(endpoint @ np.array([0.9, 0.1]), pair[:, 0, 0].mean(-1))
+    np.testing.assert_allclose(
+        endpoint @ np.array([1 - error, error]), pair[:, 0, 0].mean(-1)
+    )
     rates = counts.mean(-2)
     for i in range(2):
 

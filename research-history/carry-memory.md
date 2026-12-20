@@ -4464,6 +4464,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [행동 고정](experience-trust-followup.md#r6015-검사-결과를-받지-않는-대조의-행동이-같음을-확인했다)에서 비교군 사이의 차이를 확인한다.
 
+## R6016 검사 오류를 알려주자 과거 기억은 충돌 상황에서 잘못된 처리를 막았다
+
+[재보정 결과](experience-trust-followup.md#r6016-검사-오류를-알려주자-과거-기억은-충돌-상황에서-잘못된-처리를-막았다)에서 선택 변화와 비용을 비교한다.
+
+## R6017 충돌과 일치의 기여를 별도로 집계하고 확률과 행동을 검산했다
+
+[검산](experience-trust-followup.md#r6017-충돌과-일치의-기여를-별도로-집계하고-확률과-행동을-검산했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
+## R6018 어떤 조건에서 과거 역할을 함께 쓰면 손해인지 계산했다
+
+[비용 경계](experience-trust-followup.md#r6018-어떤-조건에서-과거-역할을-함께-쓰면-손해인지-계산했다)에서 경계값과 적용 조건을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6233,6 +6245,9 @@ python research/evaluations/rtm_doubt_feed.py
 # python research/evaluations/rtm_doubt_run.py qwen "$QWEN_DIR" research/results/rtm-autoresearch-6012-prefix-doubt-feed.json "$NEW_OUTPUT"
 # python research/evaluations/rtm_doubt_run.py gemma "$GEMMA_DIR" research/results/rtm-autoresearch-6012-prefix-doubt-feed.json "$NEW_OUTPUT"
 python research/evaluations/rtm_doubt_plan.py
+python research/evaluations/rtm_doubt_score.py
+python research/evaluations/rtm_doubt_verify.py
+python research/evaluations/rtm_doubt_boundary.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
