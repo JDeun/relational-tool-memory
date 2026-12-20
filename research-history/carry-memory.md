@@ -3848,6 +3848,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [확률 및 선택 기록](experience-trust-followup.md#r5861-이력별-확률과-검사-대상을-고정했다)에서 이전 판독기를 유지하면서 세 가지 조절 방식에 동일한 검사를 배정한 과정을 확인한다.
 
+## R5862 내부 쓰기 조절과 로짓 조절
+
+[이력별 비용](experience-trust-followup.md#r5862-이력으로-내부-쓰기를-조절해도-최종-점수만-조절할-때와-차이가-작았다)에서 64개 이력에서 내부 조절과 직접 점수 조절의 차이를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5453,6 +5457,8 @@ python research/evaluations/rtm_identifier_history.py
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_identifier_strength.py qwen "$QWEN" research/results/rtm-autoresearch-5854-identifier-read-qwen.json "$OUT"
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_identifier_strength.py gemma "$GEMMA" research/results/rtm-autoresearch-5855-identifier-read-gemma.json "$OUT"
 python research/evaluations/rtm_identifier_strength_plan.py
+python research/evaluations/rtm_identifier_strength_score.py
+python research/evaluations/rtm_identifier_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
