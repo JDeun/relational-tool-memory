@@ -134,11 +134,11 @@ class Study(g.Study):
         if t == 0:
             j = 4 * self.new + i
             self.raw = panel(j, self.z, self.locks, self.ws)
-            self.flat, self.log, _ = score.read(j)
+            self.flat, self.log, self.duration = score.read(j)
         idx, orig, pair, arms = self.raw
         flat = self.flat[0, 1, t, h, b, k]
         log = self.log[0, 1, t, h, b, k]
-        m = score.span.blend(u, flat, log)
+        m = self.endpoint(t, h, b, k, u, v)
         gate, steps = self.z[f"gate{i}"], self.z[f"steps{i}"]
         _, ix, _, distance, active = r.base.prev.current(idx, gate, steps, t, d)
         _, old, _, _, _ = r.base.prev.current(self.z[f"index{i}"], gate, steps, t, d)
@@ -187,6 +187,11 @@ class Study(g.Study):
                 self.rates[i, t] += sel @ np.einsum("urn,rnd->und", w, detail)
         print("fit" if train else "eval", i, t, flush=True)
 
+    def endpoint(self, t, h, b, k, u, v):
+        return score.span.blend(
+            u, self.flat[0, 1, t, h, b, k], self.log[0, 1, t, h, b, k]
+        )
+
     def record(self, i, t, d, active, pred, rates, y, w, sel):
         """Optional diagnostics after the forecast and main score are fixed."""
 
@@ -208,9 +213,9 @@ class Study(g.Study):
         return result
 
 
-def audit(test, ref, old, penalty):
+def audit(test, ref, old, penalty, *, index=0):
     for key in ("blocks", "guards"):
-        target = np.asarray(ref[key])[..., [0, -2, -1]]
+        target = np.asarray(ref[key])[..., [index, -2, -1]]
         actual = np.asarray(test[key])[..., -3:]
         err = float(abs(target - actual).max())
         assert err < 1e-12
