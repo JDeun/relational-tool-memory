@@ -4268,6 +4268,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검사표](experience-trust-followup.md#r5966-두-가지-검사-결과에-따른-복구-행동을-모델별로-확정했다)에서 조건부 선택과 사전 검산을 확인한다.
 
+## R5967 이력으로 과신을 줄였지만 내부 쓰기는 학습한 점수를 직접 쓸 때보다 비쌌다
+
+[실제 실행](experience-trust-followup.md#r5967-이력으로-과신을-줄였지만-내부-쓰기는-학습한-점수를-직접-쓸-때보다-비쌌다)에서 복구율과 잘못된 데이터가 통과한 비율을 확인한다.
+
+## R5968 실제 복구 영수증과 확률 가중치를 별도로 대조했다
+
+[검산](experience-trust-followup.md#r5968-실제-복구-영수증과-확률-가중치를-별도로-대조했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5987,6 +5995,8 @@ python research/evaluations/rtm_dispatch_read.py
 python research/evaluations/rtm_dispatch_run.py
 python research/evaluations/rtm_dispatch_run.py
 python research/evaluations/rtm_dispatch_decision.py
+python research/evaluations/rtm_dispatch_outcome.py
+python research/evaluations/rtm_dispatch_transfer_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
