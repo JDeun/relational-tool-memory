@@ -4280,6 +4280,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [추가 판독](experience-trust-followup.md#r5969-은닉-상태-자체를-읽는-판독기의-검사와-행동을-고정했다)에서 훈련과 보정에 쓴 방법을 확인한다.
 
+## R5970 은닉 상태 전체를 읽자 두 모델 모두 이력 유지 비용이 커졌다
+
+[후속 비용](experience-trust-followup.md#r5970-은닉-상태-전체를-읽자-두-모델-모두-이력-유지-비용이-커졌다)에서 단어 점수와 전체 상태 및 동일한 외부 학습을 대조한다.
+
+## R5971 은닉 상태 판독기의 정상방정식과 복구 비용을 확인했다
+
+[검산](experience-trust-followup.md#r5971-은닉-상태-판독기의-정상방정식과-복구-비용을-확인했다)에서 원본 대조와 별도 계산 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -6002,6 +6010,8 @@ python research/evaluations/rtm_dispatch_decision.py
 python research/evaluations/rtm_dispatch_outcome.py
 python research/evaluations/rtm_dispatch_transfer_verify.py
 python research/evaluations/rtm_dispatch_hidden.py
+python research/evaluations/rtm_dispatch_hidden_score.py
+python research/evaluations/rtm_dispatch_hidden_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

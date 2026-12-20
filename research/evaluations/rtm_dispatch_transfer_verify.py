@@ -8,7 +8,7 @@ import rtm_identifier_verify as replay
 d = task.d
 
 
-def check(v, r):
+def check(v, r, controls=task.CONTROLS):
     index = np.argsort(d.feed.shuffle())[56:]
     choice = np.take(v["decisions"], index, axis=3)
     np.testing.assert_array_equal(choice, r["choice"])
@@ -45,7 +45,7 @@ def check(v, r):
     np.testing.assert_allclose(expenses, r["cost"], atol=1e-12, rtol=0)
     for i in (0, 1):
         passes = True
-        for m in (3, 4, 5, 6):
+        for m in controls:
             diff = part[i, m] - part[i, 0]
             se = np.sqrt(((diff[0] - diff[0].mean()) ** 2).sum() / (23 * 24))
             passes = (
