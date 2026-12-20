@@ -3912,6 +3912,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [정답을 쓰지 않는 상한](experience-trust-followup.md#r5881-채점-전-이번-내부-쓰기의-개선폭이-기준에-미달함을-확인했다)에서 주 설정의 최대 개선폭을 확인한다.
 
+## R5874 중간층 개입으로 직접 판독의 답을 고친 요청은 없었다
+
+[주 채점](experience-trust-followup.md#r5874-중간층-개입으로-직접-판독의-답을-고친-요청은-없었다)에서 각자 고른 검사와 공통 검사, 보정 전후의 비용을 확인한다.
+
+## R5875 두 모델 모두 기억의 가중치만으로는 48개 중 25개를 맞혔다
+
+[중간 단계와 최종 답의 방향](experience-trust-followup.md#r5875-두-모델-모두-기억의-가중치만으로는-48개-중-25개를-맞혔다)에서 정정과 손상의 수를 확인한다.
+
+## R5877 같은 중간층 가중치를 외부에서 섞어도 직접 판독을 개선하지 못했다
+
+[내부와 외부의 같은 신호](experience-trust-followup.md#r5877-같은-중간층-가중치를-외부에서-섞어도-직접-판독을-개선하지-못했다)에서 가중치를 직접 쓴 대조를 확인한다.
+
+## R5880 요청들이 같은 변경을 겪을 가능성에 따라 검사 결과를 공유할 가치가 달라졌다
+
+[한 도구의 네 요청](experience-trust-followup.md#r5880-요청들이-같은-변경을-겪을-가능성에-따라-검사-결과를-공유할-가치가-달라졌다)에서 모의 배포 방식별 재사용의 득실을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5537,6 +5553,10 @@ python research/evaluations/rtm_prefix_plan.py
 python research/evaluations/rtm_prefix_blend.py
 python research/evaluations/rtm_prefix_scope_plan.py
 python research/evaluations/rtm_prefix_bounds.py
+python research/evaluations/rtm_prefix_score.py
+python research/evaluations/rtm_prefix_signal.py
+python research/evaluations/rtm_prefix_blend_score.py
+python research/evaluations/rtm_prefix_scope_score.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
