@@ -3244,6 +3244,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [R5703–5705의 학습과 예측](experience-trust-followup.md#r57035705-두-백본에서-동반-변경을-학습하고-1152개-출력의-예측을-봉인했다)에서 두 마지막 블록에서 얻은 동반 변경 점수를 사용해 실제 검사 결과와 예측을 정답 수집 전에 고정했다.
 
+## 어떤 도구에서 추가 검사를 해야 하는지 학습했는가
+
+[R5706의 변환 순서 시험](experience-trust-followup.md#r5706-실제-검사-한-번으로-손실이-줄었지만-순서-한-쌍만-다를-때-검사할-도구를-놓쳤다)에서 검사로 평균 손실이 64.59% 줄었다. 순서가 한 쌍만 다른 경우에 검사 선택이 실패해 세 조합만 채택 기준을 충족했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -4608,6 +4612,7 @@ python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_str
 python research/evaluations/rtm_carry_online_budget_confirmation_source_stop_drift.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_data.py
 python research/evaluations/rtm_carry_online_budget_confirmation_source_order_forecast.py
+python research/evaluations/rtm_carry_online_budget_confirmation_source_order_result.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
