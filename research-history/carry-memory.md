@@ -3552,6 +3552,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [고정된 입력](experience-trust-followup.md#r5789-두-보고의-신뢰도와-각-응답-뒤의-확률을-새-자료에서-분리했다)에서 개발 자료와 겹치는 패턴을 확인하고 두 번의 학습에서 모두 새로운 부분집합을 정했다.
 
+## Qwen의 조건부 신뢰도 추정
+
+[세 조건부 보정](experience-trust-followup.md#r5790-qwen의-세-조건부-확률과-확인-행동을-정답-공개-전에-고정했다)에서 손상과 정정을 포함한 검사 결정을 다시 계산했다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -5025,6 +5029,8 @@ python research/evaluations/rtm_regex_shared_score.py
 python -m unittest discover -s tests -p 'test_regex_shared_score.py'
 python research/evaluations/rtm_regex_backbone_inputs.py
 python -m unittest discover -s tests -p 'test_regex_backbone*.py'
+python research/evaluations/rtm_regex_backbone.py qwen "$QWEN_MODEL" research/results/rtm-autoresearch-5789-regex-inputs.npz "$QWEN_REGEX_OUT"
+python research/evaluations/rtm_regex_backbone_replay.py research/results/rtm-autoresearch-5790-regex-qwen.json 6b55c81c38c82b6e20db9532e6a467807a5935da79d00f4f19ae75003a116fa9
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

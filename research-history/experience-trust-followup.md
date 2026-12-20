@@ -34168,3 +34168,11 @@ R5786과 R5788에서 두 보고에 동등한 비중을 놓은 대조가 자체 �
 비교 조합을 명확히 한다. 보정 6개, 같은 내부 보정층에서 교차항을 제거한 경우, 기존 추정 4개를 사용한다. 각 경우에 두 가지 보고 비중과 네 가지 검사 규칙을 적용한다. 88개 조합 중 주 후보는 내부 보정, 자체 비중, 공유 예산에 따른 선택적 검사다. 나머지 87개를 각각 대조한다. 같은 행동이 중복될 수 있다. 중복된 조합을 독립 시험으로 세지 않는다.
 
 [입력](../research/evaluations/rtm_regex_backbone_inputs.py), [백본 판독](../research/evaluations/rtm_regex_backbone.py), [수치 검산](../research/evaluations/rtm_regex_backbone_verify.py), [요약](../research/results/rtm-autoresearch-5789-regex-inputs.json), [고정 배열](../research/results/rtm-autoresearch-5789-regex-inputs.npz)을 공개한다. 입력 생성의 두 실행이 같았다. [단계별 사후확률 검산](../tests/test_regex_backbone_inputs_audit.py), [학습 자료 분리와 정책 검사](../tests/test_regex_backbone.py), [조건부 보정 검산](../tests/test_regex_backbone_verify.py) 13건을 통과했다.
+
+### R5790 Qwen의 세 조건부 확률과 확인 행동을 정답 공개 전에 고정했다
+
+[실행 조건과 입력](https://github.com/JDeun/relational-tool-memory/commit/24dafeaf4fb8792e1c6144af8c1aa5d1e21c6fba)을 고정한 뒤 Qwen3.5-0.8B-Base 마지막 블록에서 43,008개 기억 쓰기를 세 경로로 읽었다. 빈 입력은 공유했다. FP64 블록 계산 129,024행에 약 7.09초가 들었다. 보정과 초기화, 전체 순전파 검산은 제외했다. 검사 행동 계산은 16회 재사용과 첫 결정의 세 번 예산을 적용한다. 전체 순전파 표본, 캐시, 입력 기울기, 일반 입력 6건의 로짓 일치 검사를 통과했다.
+
+주 후보는 2,048건 중 각각 668, 738, 710건을 확인하기로 했다. 과거 31번째 서명을 잘못 바꿨을 때 각 초기화에서 2,048건 모두 세 확률 중 적어도 하나가 변했고 확인 여부 또는 후속 정책이 달라진 것은 1,225, 1,285, 1,157건이었다. 원래 응답을 다시 쓰면 내부 상태와 확률 및 선택은 모두 복원됐다. [기존 정책으로 독립 검산](../research/evaluations/rtm_regex_backbone_replay.py)한 1,622,016개 선택은 모두 일치했다. 여기에는 손상과 복원, 대조 조합이 포함되므로 표본 수로 쓰지 않는다. 수치 재계산의 최대 오차는 3.34×10⁻¹⁶ 이하였다.
+
+[검증 기록](../research/results/rtm-autoresearch-5790-regex-qwen.json)과 [출력·보정 계수·검사 입력에 따른 행동](../research/results/rtm-autoresearch-5790-regex-qwen.npz)을 공개했다.
