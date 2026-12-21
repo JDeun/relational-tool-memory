@@ -46428,3 +46428,27 @@ R6934와 R6935의 결과를 내려받거나 채점하기 전에 추가 비교를
 
 - 세 번째 위치를 쓴 벡터와 직접 입력한 u, uz를 함께 써서 [x, dx, d, u, uz]를 같은 벌점으로 학습한다. 그 가중치를 유지하고 세 번째 쓰기만 끄거나 반대 신호를 내부에 쓰는 비교도 한다. 추가 실행은 없으며 원래 판독과 동시에 예측을 고정한다.
 - 두 모델에서 직접 입력을 추가하면 내부만 사용한 원래 방식 이상이지만 세 번째 쓰기 없이 동일 형태로 학습한 대조보다 1%p 이상 높기는 어려울 것으로 예상한다. 고유 이득은 양 모델에서 원래의 직접 대조 전체와 새 쓰기 제거 대조 중 최고보다 1%p 이상 앞서며 기능별 삭제에서도 우세해야 한다. 원래 시험과 같은 조건부 평균으로 채점하고 잠재 설정을 열거해 최대 절대 오차 10⁻¹² 이내를 요구한다.
+
+### R6934 Qwen에서 질문 문장의 마지막 위치에 개입 증거를 기록했다
+
+GB10 CUDA에서 판독기 학습용 768행, 새 요청의 증거 쓰기 1,024행, 64건의 오류와 정정을 포함한 192행을 모델에 통과시켰다. 기존 독립 대조의 내부 쓰기, 쓰기 제거, 설정 텍스트, 도구 직접 지목과 일반 우회도 실행했다. 61.98초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_canary_run.py) · [실험 정보](../research/results/rtm-autoresearch-6934-prefix-repair-canary-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6934-prefix-repair-canary-qwen.npz)
+
+### R6935 Gemma에서 같은 개입 이력과 입력 조건을 실행했다
+
+GB10 CUDA에서 같은 행 수를 실행했고 70.49초가 걸렸다. 두 실행 모두 평가·학습 은닉 벡터와 학습한 가중치, 정정 실행과 대조를 저장하고 전송 전후의 해시를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_canary_run.py) · [실험 정보](../research/results/rtm-autoresearch-6935-prefix-repair-canary-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6935-prefix-repair-canary-gemma.npz)
+
+### R6936 개입 결과만 잘못 적은 경우의 선택 변화는 드물었다
+
+각 모델에서 64건의 증거를 반전해 기록하자 Qwen은 선택이 한 번도 달라지지 않았고 Gemma는 한 번 바뀌었다. 정정 후에는 원래 점수와 선택이 정확히 복원됐다. 여섯 우회 일반 질문의 최대 출력 차이도 0이었다. 개별 정정과 다른 배치로 실행한 상태별 점수는 최대 차이 0.000021 미만이며 선택 차이는 없었다. 판독기와 열두 대조·참고치의 예측을 채점 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_canary_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6936-prefix-repair-canary-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6936-prefix-repair-canary-policy.npz)
+
+### R6939 내부에 쓰는 동시에 같은 값을 명시적으로 주는 판독기를 고정했다
+
+학습 요청의 은닉 벡터에서 기존과 같은 벌점으로 판독기를 맞췄다. 판독기에 입력한 두 부호는 같은 상태에서 내부 증거를 쓰거나 생략하거나 반대로 썼다. 부호별 출력이 이미 있어 추가 모델 실행은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_canaryjoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6939-prefix-repair-canaryjoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6939-prefix-repair-canaryjoint-policy.npz)
