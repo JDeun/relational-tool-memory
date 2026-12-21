@@ -8440,6 +8440,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7009-과거의-도구-선택을-학습해-경험과-질문-해석의-신뢰도를-따로-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7010 개발용 시험에서 역할 확률을 반영하자 두 모델의 적중률이 올랐다
+
+[실험 기록](experience-trust-followup.md#r7010-개발용-시험에서-역할-확률을-반영하자-두-모델의-적중률이-올랐다)에서 입력과 검증 범위를 확인한다.
+
+## R7011 학습 최적 조건과 문항별 예측 및 실제 정정을 별도로 확인했다
+
+[실험 기록](experience-trust-followup.md#r7011-학습-최적-조건과-문항별-예측-및-실제-정정을-별도로-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## R7012 개발용 결과를 채점하기 전에 새 입력과 두 보정 계수를 함께 고정했다
 
 [실험 기록](experience-trust-followup.md#r7012-개발용-결과를-채점하기-전에-새-입력과-두-보정-계수를-함께-고정했다)에서 입력과 검증 범위를 확인한다.
@@ -11079,7 +11087,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7008 without modifying committed files.
+# Recompute R6879–7011 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11103,7 +11111,6 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_glass_run.py gemma "$GEMMA_DIR" research/results "$NEW_GLASS_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_transferpanel_run.py qwen "$QWEN_DIR" research/results "$NEW_TRANSFER_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_transferpanel_run.py gemma "$GEMMA_DIR" research/results "$NEW_TRANSFER_GEMMA_OUT"
-python research/evaluations/rtm_repair_roletrust_policy.py
 python research/evaluations/rtm_repair_rolepanel_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
