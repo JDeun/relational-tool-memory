@@ -7504,6 +7504,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6784-지난-작업에서-신뢰를-넘기는-네-방식의-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6785 각 작업과 변화에 실제 반환값을 대조했다
+
+[실험 기록](experience-trust-followup.md#r6785-각-작업과-변화에-실제-반환값을-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R6786 정정하면 다음 작업에 남은 오류까지 사라졌다
+
+[실험 기록](experience-trust-followup.md#r6786-정정하면-다음-작업에-남은-오류까지-사라졌다)에서 입력과 검증 범위를 확인한다.
+
+## R6787 작업마다 원인이 교대할 때 신뢰를 모두 넘기면 손해였다
+
+[실험 기록](experience-trust-followup.md#r6787-작업마다-원인이-교대할-때-신뢰를-모두-넘기면-손해였다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -10036,6 +10048,9 @@ python research/evaluations/rtm_repair_mixtrust_decision.py
 python research/evaluations/rtm_repair_cautious_data.py
 python research/evaluations/rtm_repair_handoff_data.py
 python research/evaluations/rtm_repair_handoff_predict.py
+python research/evaluations/rtm_repair_handoff_score.py
+python research/evaluations/rtm_repair_handoff_verify.py
+python research/evaluations/rtm_repair_handoff_decision.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
