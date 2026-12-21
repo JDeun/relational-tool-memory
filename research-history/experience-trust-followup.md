@@ -44035,3 +44035,56 @@ GB10에서 R6674와 같은 고정 모델에 학습 시드 두 개와 판독 방�
 R6702에서 고른 대조 2번과 후보 7번을 포함해 8개 방법의 선택, 실제로 받은 응답, 확인 전의 오류 확률과 각 모델의 기존 질문 판정을 사용한 행동을 저장했다. 720회 중 360번만 한 출처를 확인한다. 그 결과는 다음 요청부터 반영한다. 이번 단계에서 모델을 새로 실행하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_nextcheck_predict.py) · [실험 정보](../research/results/rtm-autoresearch-6704-prefix-repair-nextcheck-predict.json) · [원본 배열](../research/results/rtm-autoresearch-6704-prefix-repair-nextcheck-predict.npz)
+
+### R6696 Gemma에 기존 신뢰도와 새 신뢰도를 각각 적용했다
+
+GB10의 같은 Gemma 체크포인트에 R6694의 두 이력을 넣었다. 학습 시드 두 개와 7가지 판독을 8묶음에서 비교하도록 저장했다. 기억을 끄거나 비웠을 때 두 이력의 출력이 같은지 검사했다. 처음과 마지막 묶음에서 기존 신뢰도는 첫 시드, 후보는 두 번째 시드의 실제 실행을 대조했다. 203초가 걸렸고 원격과 회수본의 해시가 일치했다. R6697 정책 고정까지 채점을 보류한다.
+
+[계산 코드](../research/evaluations/rtm_repair_retime_run.py) · [실험 정보](../research/results/rtm-autoresearch-6696-prefix-repair-retime-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6696-prefix-repair-retime-gemma.npz)
+
+### R6705 연속 확인을 제한하면 장기간 방치되는 출처가 줄었다
+
+[선택을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/0758a74ddf8e0d5e8019cc44789146e773560a7b)에서 매 시점의 두 출처를 모두 채점했다. 출처별 확인 횟수는 네 환경과 64개 경로에 걸친 평균이다. 최장 미확인은 처음과 끝을 포함한 연속 요청 수의 전체 최댓값이다. 오른쪽 네 열은 손상 후 복구 조건에서 변한 한 출처의 수치다. Brier는 전환 후 첫 48회의 평균 제곱 오차이며 작을수록 좋다.
+
+|방법|출처 0 횟수|출처 1 횟수|최장 미확인|손상 Brier|복귀 Brier|불신 지연|재신뢰 지연|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|무작위|178.52|181.48|34|0.27949|0.13442|14.97|7.97|
+|교대|180|180|4|0.26763|0.12442|14.02|6.41|
+|다음 비트 분산|177.91|182.09|291|0.26499|0.10138|12.09|5.25|
+|잠재 오류율 분산|180.07|179.93|39|0.23834|0.10137|9.45|5.25|
+|제곱오차 감소|180.03|179.97|32|0.23921|0.10454|9.44|5.27|
+|행동 가치|178.62|181.38|87|0.23956|0.10292|9.73|5.45|
+|제곱오차 감소와 제한|180.01|179.99|8|0.24357|0.11059|9.97|5.63|
+|행동 가치와 제한|179.11|180.89|8|0.24286|0.10782|9.64|5.73|
+
+방향 오류가 50%를 엄격히 넘거나 밑돈 첫 시점까지를 지연으로 썼다. 각 구간 종료까지 도달하지 못한 경우는 8개 방법의 양쪽 전환에서 모두 0/64였다. 정상화 직전부터 이미 50% 아래인 경로는 무작위 2개와 교대 3개였다. 연속 제한은 다음 비트 분산과 달리 최장 미확인을 8회로 제한했지만 엄격 교대의 4회보다는 길었다.
+
+[계산 코드](../research/evaluations/rtm_repair_nextcheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-6705-prefix-repair-nextcheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-6705-prefix-repair-nextcheck-score.npz)
+
+### R6706 각 방법이 확인한 360개 응답만으로 판단을 검산했다
+
+시드로 생성 과정을 재구성하고 확인 기회, 선택, 받은 응답과 연속 횟수 제한을 대조했다. 확인 시점 사이의 간격으로 추정한 오류 확률의 최대 차이는 1.23×10⁻¹⁵ 이하였다. 행동 불일치는 없었고, 두 출처 전부의 Brier와 원래 복구표로 계산한 기대 확률의 최대 차이는 각각 8.33×10⁻¹⁷과 1.12×10⁻¹⁶ 이하였다. 매 시점 어떤 선택이 가장 유리한지에 관한 계산은 합성 입력으로 [별도 검사](../tests/test_repair_nextcheck_online.py)했다.
+
+[계산 코드](../research/evaluations/rtm_repair_nextcheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6706-prefix-repair-nextcheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6706-prefix-repair-nextcheck-verify.npz)
+
+### R6707 확인할 출처를 고른 효과가 비교 기준에 따라 달랐다
+
+두 집단과 초점 출처별로 경로를 복원 추출했다. 시드 670701로 10,000회 반복하며 네 조건과 두 판독, 모든 방법에 경로 가중치를 공유했다. 다음은 변화 세 조건의 기대 복구 확률에 대한 후보와 대조의 차이와 경로 재표집 95% 구간이다. 단위는 %p다.
+
+|대조|Qwen 판정|Gemma 판정|
+|---|---:|---:|
+|다음 비트 분산|+0.044 [−0.003, +0.092]|−0.007 [−0.050, +0.036]|
+|교대|+0.071 [+0.028, +0.114]|+0.101 [+0.056, +0.145]|
+|무작위|+0.146 [+0.096, +0.198]|+0.151 [+0.104, +0.198]|
+
+개발 자료에서 고른 단순 대조에 비해 변화 세 조건의 평균 Brier는 0.13250에서 0.12895로 줄었다. 손상 감지는 2.45회 빨라졌지만 정상화 감지는 0.48회 늦어졌다. 두 차이의 구간은 각각 [−4.36, −0.83]과 [+0.09, +0.89]였다. 이 구간들은 이전 질문 판정을 고정한 경로 변동만 반영한다.
+
+[계산 코드](../research/evaluations/rtm_repair_nextcheck_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6707-prefix-repair-nextcheck-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6707-prefix-repair-nextcheck-paths.npz)
+
+### R6708 행동 가치와 연속 제한을 합친 출처 선택법을 기각했다
+
+후보의 변화 세 조건 기대 복구 확률은 Qwen 판정 67.773%, Gemma 판정 67.847%였다. 다음 비트 분산 대비는 두 모델 모두 0.10%p 개선과 구간 하한 양수 기준에 미달했다. 교대 대비는 Qwen이 최소 개선 기준에 미달했다. 두 대조에 대한 정상 상태 복구 손실과 변화 조건의 제곱오차 기준은 지켰다. 비교 14개 중 5개가 실패해 채택하지 않는다. 무작위 대조는 진단용이다.
+
+이는 R6687의 신뢰도 추정기를 사용해 다음에 확인할 출처를 고르는 방법에 관한 결과다. R6692에서 고른 추정기의 판정은 유지한다. 모델 내부 쓰기의 효과는 별도 시험에서 판단한다.
+
+[계산 코드](../research/evaluations/rtm_repair_nextcheck_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6708-prefix-repair-nextcheck-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6708-prefix-repair-nextcheck-decision.npz)
