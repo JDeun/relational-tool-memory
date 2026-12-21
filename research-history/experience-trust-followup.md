@@ -46662,3 +46662,17 @@ R6957은 캐시 개입 신호의 전달이 완전하다고 가정했다. 이번�
 8쌍과 32쌍의 부호 이력을 합쳐 606개 집계표를 만들었다. 세 가지 검사 방법에 대해 A와 B의 가능성을 동등하게 놓고 부호의 영향력을 추정했다. 같은 기록의 오류가 지속되는 C는 사후확률 계산에 넣지 않았다. 환경을 미리 알려 준 두 참고치도 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_probequality_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6961-prefix-repair-probequality-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6961-prefix-repair-probequality-policy.npz)
+
+### R6962 환경 구분은 나아졌지만 내부 판독의 최종 적중률은 거의 달라지지 않았다
+
+32쌍에서 A와 B를 구분할 확률은 시간차 50%, 같은 시점의 독립 기록 82.29%, 같은 기록 반복 99.9999%였다. 오류가 고정되는 C에서 잘못 A를 선택할 확률은 각각 50%, 17.51%, 100%였다. 반복 검사에서 두 신호가 한 번도 다르지 않으면 판독기가 A로 결론을 내렸다. C와 A의 반복 신호 분포 자체가 같다.
+
+요청 대상을 정확히 알 때 A와 B 평균 설정 적중률은 70.70%에서 같은 시점의 독립 기록으로 70.94%가 됐다. 두 환경을 완벽히 구별해도 이 참고치에서 얻을 수 있는 개선은 3/700, 약 0.43%p였다. 반전 판독의 같은 시점 독립 기록 방식은 Qwen 63.49%, Gemma 61.57%로 시간차 대비 −0.11%p와 +0.10%p였다. 비교한 세 방법과 여섯 판독 중 가장 높은 대조보다 0.40%p와 2.32%p 낮았다. 내부 우위 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_probequality_score.py) · [실험 정보](../research/results/rtm-autoresearch-6962-prefix-repair-probequality-score.json) · [원본 배열](../research/results/rtm-autoresearch-6962-prefix-repair-probequality-score.npz)
+
+### R6963 원래 캐시 복사와 전달 오류를 직접 열거해 기대값을 검산했다
+
+두 원인의 정수 빈도에서 시작해 세 환경별 부호 쌍의 확률을 유리수로 다시 구했다. 사후확률, 환경 분류 결과와 문항별 기대 적중률 13,824개의 최대 차이는 3.56×10⁻¹⁵ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_probequality_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6963-prefix-repair-probequality-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6963-prefix-repair-probequality-verify.npz)
