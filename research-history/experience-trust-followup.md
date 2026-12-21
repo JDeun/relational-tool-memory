@@ -47151,3 +47151,19 @@ GB10에서 181.13초 동안 14번 블록에 기록하고 16번 블록에서 읽�
 두 백본과 21가지 판독, 25개 경로 신뢰도에서 선택과 역할 점수를 고정했다. 신뢰도 +0.9의 실제 부호 반전에서 Qwen은 38개, Gemma는 31개의 설정 선택이 달라졌다. 원래 질문의 대상은 변하지 않았지만 Gemma는 도구 선택도 한 건 달라졌다. 다시 정정하자 두 모델에서 도구와 설정이 원래대로 복원됐고 우회 질문 여섯 개의 선택과 로짓도 유지됐다.
 
 [계산 코드](../research/evaluations/rtm_repair_rolepanel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7015-prefix-repair-rolepanel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7015-prefix-repair-rolepanel-policy.npz)
+
+### R7016 별도 한영 문항의 평균은 개선됐지만 한국어 문항은 두 모델 모두 하락했다
+
+추가 공통 반전 확률 30%에서 기존의 부호 보정에 질문의 대상 확률을 더하자 Qwen 65.62%에서 66.65%, Gemma 58.07%에서 63.02%로 올랐다. 역할 브라이어 점수는 각각 0.03709와 0.16217 낮아졌다. 반전 위험이 0일 때의 적중률도 0.46%p와 3.46%p 올랐다. 여덟 도구별 제외에서 기존 부호 보정 대비 최소 개선은 0.31%p와 3.84%p였다. 사전 등록한 역할 보정의 평균 기준은 충족했다.
+
+직접 계산 최고는 Qwen에서 짧은 질문과 문자 유사도로 선택을 확정하면 67.89%, Gemma에서는 같은 입력으로 역할 확률을 쓰면 64.50%였다. 내부 주 방식은 각각 1.24%p와 1.49%p 낮았고 어느 도구를 빼도 우열이 바뀌지 않았다. 같은 본문과 같은 보정에서 내부 기록을 빼면 66.62%와 64.14%였다. 경로에 따른 부호 재기록을 빼면 66.66%와 63.03%였다. 주 방식에서 위험만큼 경로를 약화하면 유지보다 0.004%p와 0.706%p 낮았다. 고유 이득과 약화 효과 모두 기준에 미달했다.
+
+채점 후 언어별로 나눠 보니 영어는 Qwen +2.33%p, Gemma +11.35%p였고 한국어는 −0.27%p, −1.45%p였다. 각각 32문항이다. 전체 64개 중 기대 적중률이 오른 문항과 내린 문항은 Qwen 9개와 39개, Gemma 23개와 32개였다. 두 언어의 문항은 번역 쌍이 아니며 도구 설명은 영어였다. 언어 차이의 원인을 확정하지 않고 보편적 적용은 보류한다.
+
+[계산 코드](../research/evaluations/rtm_repair_rolepanel_score.py) · [실험 정보](../research/results/rtm-autoresearch-7016-prefix-repair-rolepanel-score.json) · [원본 배열](../research/results/rtm-autoresearch-7016-prefix-repair-rolepanel-score.npz)
+
+### R7017 고정한 두 계수와 시험 문항의 분리 및 개입 복원을 검산했다
+
+학습에 사용한 도구와 개발용 질문에서 입력, 출력 및 요청이 재사용되지 않았고 저장한 계수가 그대로였음을 확인했다. 1,075,200개 선택과 104,832개 문항별 설정 적중률 및 역할 브라이어 점수를 별도 구현으로 검산했다. 최대 오차는 4.45×10⁻¹⁵ 이하였다. Gemma에서 개입 부호만 바꿨을 때 도구가 바뀐 한 건은 바퀴마다 측정한 시간의 차이를 묻는 한국어 문항이었다. 처음과 정정 후에는 두 번째 후보를 택해 틀렸고 반전 중에만 첫 후보를 골랐다. 이 문항의 설정 선택은 세 단계에서 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_rolepanel_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7017-prefix-repair-rolepanel-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7017-prefix-repair-rolepanel-verify.npz)
