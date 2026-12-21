@@ -6228,6 +6228,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6456-두-방향을-따로-합산해-새-평가-결과를-검산했다)에서 두 방향별 계산과 최종 판정을 확인한다.
 
+## R6457 두 기록이 같은 동작을 지지할 때 반대 방향도 읽었다
+
+[검증 기록](experience-trust-followup.md#r6457-두-기록이-같은-동작을-지지할-때-반대-방향도-읽었다)에서 앞선 결과의 재사용과 추가 판독 방법을 확인한다.
+
+## R6458 선택적으로 한 번 더 읽을 때의 이득이 기준에 못 미쳤다
+
+[검증 기록](experience-trust-followup.md#r6458-선택적으로-한-번-더-읽을-때의-이득이-기준에-못-미쳤다)에서 평균 판독 비용과 개선 기준을 확인한다.
+
+## R6459 부호를 바꿔도 답이 유지되는 빈도를 측정했다
+
+[검증 기록](experience-trust-followup.md#r6459-부호를-바꿔도-답이-유지되는-빈도를-측정했다)에서 부호 일관성과 점수 분해를 확인한다.
+
+## R6460 일치하는 두 기록의 지시를 항상 따라도 남는 차이를 계산했다
+
+[검증 기록](experience-trust-followup.md#r6460-일치하는-두-기록의-지시를-항상-따라도-남는-차이를-계산했다)에서 일치하는 기록을 따른 뒤에도 남는 차이를 확인한다.
+
+## R6461 반전 입력과 원점수 복원 및 추가 비용을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6461-반전-입력과-원점수-복원-및-추가-비용을-검산했다)에서 원점수 복원과 실제 추가 판독 수를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8441,6 +8461,11 @@ python research/evaluations/rtm_repair_ordered_cluster.py
 python research/evaluations/rtm_repair_ordered_conflict.py
 python research/evaluations/rtm_repair_ordered_restore.py
 # PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_ordered_verify.py
+python research/evaluations/rtm_repair_odd_policy.py
+python research/evaluations/rtm_repair_odd_score.py
+python research/evaluations/rtm_repair_odd_response.py
+python research/evaluations/rtm_repair_odd_gap.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_odd_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
