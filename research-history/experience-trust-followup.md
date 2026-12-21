@@ -46814,3 +46814,23 @@ R6974의 관계 전환에서 과거 사례부터 읽으면 최근 증거를 확�
 GB10 CUDA에서 140.91초가 걸렸다. 도구별 예시를 미리 읽은 비용은 여덟 번에 430토큰이었다. 각 요청을 두 순서로 제시하는 데 총 18,906토큰이 들었다. 상태와 증거에 따라 달라지는 세 방법은 가능한 여덟 조합 모두 실행해 방법당 151,248토큰을 처리했다. 내용만 쓰거나 쓰기를 끈 경우에는 같은 두 순서의 결과를 모든 상태에서 재사용했다. 12번 블록에서 쓰고 14번 블록에서 증거를 읽었다. 저장한 여덟 벡터를 독립적인 최소제곱 투영으로 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_anchorkey_run.py) · [실험 정보](../research/results/rtm-autoresearch-6977-prefix-repair-anchorkey-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6977-prefix-repair-anchorkey-qwen.npz)
+
+### R6978 Gemma에서 같은 다섯 가지 쓰기와 네 번의 정정을 비교했다
+
+GB10 CUDA에서 377.49초가 걸렸다. 14번 블록에 쓰고 16번 블록에서 증거를 읽었다. 도구별 예시 여덟 건에 464토큰, 전체 문항을 두 순서로 제시하는 데 19,934토큰이 들었다. 두 모델 모두 GB10 결과를 전송한 뒤 메타데이터와 원본 해시를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchorkey_run.py) · [실험 정보](../research/results/rtm-autoresearch-6978-prefix-repair-anchorkey-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6978-prefix-repair-anchorkey-gemma.npz)
+
+### R6979 내용을 바꿀 때와 개입 신호를 바꿀 때의 선택을 분리해 고정했다
+
+내용을 맞바꾼 실제 64문항의 도구 선택은 양 모델에서 하나씩 바뀌었다. 이때 설정 선택은 Qwen 0개와 Gemma 1개가 달라졌다. 내용을 되돌린 뒤 개입 부호만 잘못 주면 각각 설정 선택 37개와 33개가 바뀌었다. 원래대로 바로잡자 최초와 마지막의 로짓, 증거 판독 및 선택 차이는 모두 0이었다. 우회한 여섯 질문에서도 차이가 없었다. 정답과 대조하기 전에 각 신뢰도와 표시 순서에서 도구 선택과 두 증거 및 설정 예측을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchorkey_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6979-prefix-repair-anchorkey-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6979-prefix-repair-anchorkey-policy.npz)
+
+### R6982 확인할 기록과 중단 시점을 모든 부분 관측에서 고정했다
+
+과거부터 최근까지 네 자리에 미확인, 반응 없음, 두 종류의 반응을 구분해 256개 상태를 만들었다. 현재 편집 경로가 캐시일 확률을 p라고 할 때 중단 비용은 p(1−p)다. 다음 한 쌍을 볼 때는 비용 0.01에 관측별 최소 잔여 비용의 가중 평균을 더했다. 세 순서 제약과 256개 상태의 선택 768개가 정수 가중치와 분수 계산으로도 같았다.
+
+이 비용과 사전 확률에서는 최근 두 쌍을 먼저 확인한다. 하나만 반응하면 그 방향을 90%, 둘이 같은 반응이면 약 96.85%로 믿는다. 둘이 상충하거나 모두 조용할 때만 오래된 두 쌍을 최근 순으로 확인하고 첫 반응에서 멈춘다. 이때 최근 신호가 상충했다면 과거 응답의 방향을 65.38%, 둘 다 조용했다면 70%로 믿는다. 보완 신호가 없으면 판단을 보류한다. 이렇게 줄인 규칙은 해를 구한 뒤 기술했고 81개 관측열에서 같음을 확인했다. 채점에는 원래 계산을 사용한다. 두 모델의 19가지 판독과 신뢰도 35개에서 설정 예측을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchorage_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6982-prefix-repair-anchorage-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6982-prefix-repair-anchorage-policy.npz)

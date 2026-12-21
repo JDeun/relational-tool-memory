@@ -45,3 +45,22 @@ class ValueOfEvidence(unittest.TestCase):
                 seen.append(j)
             match = (self.obs[:, seen] == self.obs[i, seen]).all(1)
             np.testing.assert_array_equal(out["h"][r, match], mean)
+
+    def test_compact_rule_for_this_prior_and_cost(self):
+        # A post-hoc description of the solved policy, not a scoring shortcut.
+        x = self.obs
+        h, stop = policy.trust.freeze(x)
+        out = policy.trace(x, {"h": h, "stop": stop})
+        order = out["sequence"][0]
+        recent = x[:, 2:].sum(1)
+        fallback = np.where(x[:, 1] != 0, x[:, 1], x[:, 0])
+        np.testing.assert_array_equal(order[:, 0], 3)
+        np.testing.assert_array_equal(order[:, 1], 2)
+        np.testing.assert_array_equal(order[:, 2], np.where(recent == 0, 1, -1))
+        last = (recent == 0) & (x[:, 1] == 0)
+        np.testing.assert_array_equal(order[:, 3], np.where(last, 0, -1))
+        old = fallback * np.where(x[:, 2] == 0, 2 / 5, 4 / 13)
+        current = np.sign(recent) * np.where(abs(recent) == 1, 4 / 5, 640 / 683)
+        np.testing.assert_allclose(
+            out["h"][0], np.where(recent != 0, current, old), atol=1e-12, rtol=0
+        )
