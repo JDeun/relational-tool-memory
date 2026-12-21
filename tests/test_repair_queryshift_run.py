@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import numpy as np
 import rtm_repair_queryshift_run as r
+import torch
 from test_repair_livevalue_run import _fixture
 from test_repair_reliant_run import Net, tok
 
@@ -35,3 +36,20 @@ class Capture(unittest.TestCase):
             r.collect("qwen", "net", "in", "out")
         self.assertEqual(base.call_args.kwargs["base"], 7252)
         self.assertIs(base.call_args.kwargs["source"], r.src)
+
+    def test_shared_kv_keeps_every_marker(self):
+        class SharedNet(Net):
+            def forward(self, input_ids, **kw):
+                keep = kw["logits_to_keep"]
+                if isinstance(keep, torch.Tensor):
+                    if keep.tolist() != [input_ids.size(1) - 1]:
+                        raise ValueError("Wrong logit position")
+                    self.full += 1
+                return super().forward(input_ids, **kw)
+
+        net = SharedNet()
+        net.model.language_model.first_kv_shared_layer_idx = 4
+        net.full = 0
+        with redirect_stdout(StringIO()):
+            r.capture(net, tok, [1, 2], _fixture()[0], "cpu")
+        self.assertEqual(net.full, 15 * 32)

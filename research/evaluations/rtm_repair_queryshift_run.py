@@ -44,6 +44,8 @@ def intervene(net, blocks, x, pos, labels, variant, d, axis, memory, stage):
         if "part" not in trace or "tail" in trace:
             raise ValueError("Invalid hook order")
         h = args[0]
+        if h.shape[:2] != x.shape or h.dtype != torch.float32:
+            raise ValueError("Late block discarded query markers")
         keys = h[rows[:, None], pos]
         parts, agree, e = memory.retrieve(keys, labels, variant, d)
         signal = d + e if stage else torch.zeros_like(d)
@@ -60,7 +62,16 @@ def intervene(net, blocks, x, pos, labels, variant, d, axis, memory, stage):
         blocks[0].register_forward_pre_hook(mid),
         blocks[1].register_forward_pre_hook(late),
     ):
-        out = net(input_ids=x, use_cache=False, logits_to_keep=1).logits[:, -1]
+        # An integer lets Gemma 4 truncate the residual stream before shared
+        # KV layers. Request one explicit position to preserve the full stream.
+        model = net.model.language_model
+        shared = getattr(model, "first_kv_shared_layer_idx", len(model.layers))
+        keep = (
+            torch.tensor([x.size(1) - 1], device=x.device)
+            if shared < len(model.layers)
+            else 1
+        )
+        out = net(input_ids=x, use_cache=False, logits_to_keep=keep).logits[:, -1]
     if "signal" not in trace:
         raise ValueError("Missing answer read")
     return trace, out
