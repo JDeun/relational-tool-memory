@@ -19,7 +19,9 @@ STAGES = (0, 1, 8, 8, 8, 8, 9, 10, 11, 12, 13, 14, 15)
 
 
 def assignments(stage, data):
-    code = STAGES[stage]
+    if not 0 <= stage < 16:
+        raise ValueError("Invalid intervention")
+    code = (STAGES + (12, 13, 15))[stage]
     y = labels(code, data["route"], data["order"], data["receipt"], data["variant"])
     # Obtain the same signed labels in canonical order without using the live outcome.
     route = np.array(list(np.ndindex(8, 2)))
@@ -27,6 +29,8 @@ def assignments(stage, data):
     receipt = labels(code, route, order, data["receipt"], data["variant"])[:, 0].ravel()
     if not np.array_equal(y[:, 0], receipt[data["order"]]):
         raise ValueError("Inconsistent visible assignments")
+    if stage in (13, 14):
+        return -y.reshape(-1, 4), -receipt
     return y.reshape(-1, 4), receipt
 
 
@@ -50,7 +54,8 @@ def coupled(block, late, strength, *args):
 
 
 @torch.no_grad()
-def capture(net, tok, ids, data, device):
+def capture(net, tok, ids, data, device, *, extended=False):
+    count = 16 if extended else len(STAGES)
     tags = markers(tok, ids)
     records, prompts, pos = encode(tok, data, tags)
     block = net.model.language_model.layers
@@ -87,12 +92,12 @@ def capture(net, tok, ids, data, device):
         head=head.cpu().numpy(),
         gain=gain.cpu().numpy(),
         axis=axis.cpu().numpy(),
-        read=np.zeros((13, 128, 4)),
-        weight=np.zeros((13, 16, 4)),
-        strength=np.zeros((13, 128)),
+        read=np.zeros((count, 128, 4)),
+        weight=np.zeros((count, 16, 4)),
+        strength=np.zeros((count, 128)),
     )
     stages = []
-    for stage in range(len(STAGES)):
+    for stage in range(count):
         y, receipt = assignments(stage, data)
         mode = "off" if stage in (0, 1, 3) else "contextual"
         if stage >= 3:
@@ -146,25 +151,23 @@ def capture(net, tok, ids, data, device):
         print("prompt", stage, flush=True)
     result["hidden"] = hidden.reshape(128, 2, 5, -1)
     for key in stages[0]:
-        result[key] = np.stack([z[key] for z in stages]).reshape(
-            len(STAGES), 128, 2, -1
-        )
+        result[key] = np.stack([z[key] for z in stages]).reshape(count, 128, 2, -1)
     return result
 
 
-def run(name, path, root, out, device="cuda"):
+def run(name, path, root, out, device="cuda", *, source=src, base=7108, extended=False):
 
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
     start = perf_counter()
-    j = src.MODELS.index(name)
-    n = 7109 + j
-    dest = out / src.file(n, name).name
+    j = source.MODELS.index(name)
+    n = base + 1 + j
+    dest = out / source.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    data = src.io.load(root / src.DEST.name, src.PINS[7108])
+    data = source.io.load(root / source.DEST.name, source.PINS[base])
     prior = root / f"rtm-autoresearch-{6899 + j}-prefix-repair-dispatch-{name}.json"
-    src.io.load(prior, src.PINS[6899 + j])
+    source.io.load(prior, source.PINS[6899 + j])
     meta = json.loads(prior.read_text())
     net, tok, rev, mapped = checkpoint.reader(name, path, out)
     ids, prefix = checkpoint.alternatives(tok)
@@ -196,7 +199,7 @@ def run(name, path, root, out, device="cuda"):
     }
     allowed["route"] = data["index"][:, :2].copy()
     allowed["variant"] = data["historyIndex"][:, 3].copy()
-    raw = capture(net, tok, ids, allowed, device)
+    raw = capture(net, tok, ids, allowed, device, extended=extended)
     after = general(net, tok, device, data["general"])
     raw.update(
         ordinaryError=(original - after).abs().amax(-1).numpy(),
@@ -207,12 +210,12 @@ def run(name, path, root, out, device="cuda"):
         np.isfinite(x).all() for x in raw.values()
     ):
         raise ValueError("Changed backbone or nonfinite output")
-    src.io.save(
+    source.io.save(
         dest,
         {
             "run": n,
-            "registration": src.REG,
-            "sources": [src.PINS[x] for x in (7108, 6899 + j)],
+            "registration": source.REG,
+            "sources": [source.PINS[x] for x in (base, 6899 + j)],
             "name": name,
             "device": device,
             "hardware": torch.cuda.get_device_name() if device == "cuda" else "CPU",
@@ -225,17 +228,22 @@ def run(name, path, root, out, device="cuda"):
             "block": write_block(net.model.language_model),
             "seconds": perf_counter() - start,
             "forwardRows": {
-                "paired": len(STAGES) * 256,
+                "paired": len(raw["logits"]) * 256,
                 "history": 192,
                 "ordinary": 2 * len(data["general"]),
             },
             "forwardTokens": {
-                "paired": len(STAGES) * int(raw["tokens"].sum()),
+                "paired": len(raw["logits"]) * int(raw["tokens"].sum()),
                 "history": int(raw["historyTokens"].sum()),
                 "ordinary": 2
                 * sum(len(tok(str(p)).input_ids) for p in data["general"]),
             },
-            "layout": "Stages blank, native, early, late, both unweighted, both in six receipt states, group two reversed, repaired. Read and strength by stage and ticket before option permutation. Weight by stage, slot and channel. Early metrics per episode and late relative norm and projection along the unit answer axis per display order.",
+            "layout": "Stages blank, native, early, late, both unweighted, both in six receipt states, group two reversed, repaired. Read and strength by stage and ticket before option permutation. Weight by stage, slot and channel. Early metrics per episode and late relative norm and projection along the unit answer axis per display order."
+            + (
+                " Extra stages 13 and 14 reverse the retained receipt of 9 and 10 respectively, then 15 restores clean."
+                if extended
+                else ""
+            ),
         },
         raw,
     )

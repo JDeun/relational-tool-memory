@@ -19,8 +19,9 @@ def literal(x, y):
     return f"`{x}` -> `{y}`:"
 
 
-def panel(values, *, seeds=(709601, 709602, 709603)):
-    from rtm_repair_tagbank_tools import NAMES, execute
+def panel(values, *, seeds=(709601, 709602, 709603), tools=None):
+    if tools is None:
+        import rtm_repair_tagbank_tools as tools
 
     if values.shape != (8, 20) or len(set(values.flat)) != 160:
         raise ValueError("Missing or repeated input")
@@ -29,7 +30,7 @@ def panel(values, *, seeds=(709601, 709602, 709603)):
     history = []
     for g, lng, side, v in history_index:
         x = values[g, 2 * lng + v]
-        history.append((x, execute(g, side, x)))
+        history.append((x, tools.execute(g, side, x)))
     idx, example, order = [], [], []
     for g in range(8):
         xset = value.permutation(values[g, 4:])
@@ -37,14 +38,14 @@ def panel(values, *, seeds=(709601, 709602, 709603)):
             roles.permutation(np.array(list(np.ndindex(2, 2, 4))))
         ):
             x = xset[j]
-            y = execute(g, side, x)
-            if y == execute(g, 1 - side, x):
+            y = tools.execute(g, side, x)
+            if y == tools.execute(g, 1 - side, x):
                 raise ValueError("Ambiguous example")
             idx.append((g, lng, side))
             order.append(display.permutation(4) + 4 * (2 * g + lng))
             example.append((x, y))
     return {
-        "description": np.asarray(NAMES),
+        "description": np.asarray(tools.NAMES),
         "order": np.array(order),
         "index": np.array(idx),
         "example": np.array(example),
