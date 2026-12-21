@@ -147,6 +147,9 @@ class Relay:
             h = h + layer.post_per_layer_input_norm(z)
         return h * layer.layer_scalar
 
+    def mix(self, mass):
+        return mass
+
     @contextmanager
     def _experience(self, e, fixed, replay):
         shape = (self.x.size(0), 2, self.heads)
@@ -164,7 +167,7 @@ class Relay:
             # Native probabilities include all non-option tokens in the denominator.
             mass = self.mask.to(weights.dtype) @ weights[:, :, -1].transpose(1, 2)
             masses.append(mass)
-            used = mass if fixed is None else fixed.to(mass)
+            used = self.mix(mass) if fixed is None else fixed.to(mass)
             change = (used[..., None] * e.to(out)).sum(1, keepdim=True)
             last = out[:, -1:] + change
             if not replay:
