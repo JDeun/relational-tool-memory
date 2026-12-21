@@ -43859,3 +43859,15 @@ R6672의 두 백본이 새 문장을 처리하는 동안 별개로, 입력이 �
 개발 자료에서 한 번 확인할 때의 평균 로그 손실은 기존 0.4279, 최소 0.4192, 최근 16회 0.4573, 누적 0.4949였다. 선택한 설정은 Beta(0.5, 1.5) 밀도를 20개 중점에서 정규화하고 매번 전체 확률의 1/96을 이 분포로 돌린다. 기존은 Beta(1, 3)이며 재시작 확률은 같다. 강한 변화와 빠른 변화에서 낮아졌지만 중간 변화에서는 0.4578에서 0.4588로 높아졌다. 독립 시험에 사용할 후보는 이 커밋의 설정 한 개로 제한한다.
 
 [계산 코드](../research/evaluations/rtm_repair_retrust_select.py) · [실험 정보](../research/results/rtm-autoresearch-6687-prefix-repair-retrust-select.json) · [원본 배열](../research/results/rtm-autoresearch-6687-prefix-repair-retrust-select.npz)
+
+### R6688 같은 관측을 주고 정상 유지와 손상 후 복구를 따로 만들었다
+
+[후보 고정](https://github.com/JDeun/relational-tool-memory/commit/74c27b7bcf6a2437d08a20be242a8233c4fef54b) 후 시드 668801로 새 경로를 만들었다. 각 조건은 두 집단에서 32개씩 720회 경로로 구성했고, 경로별로 360회만 한 출처를 무작위로 확인한다. 네 조건은 관측과 확인 일정, 오류 난수를 공유하므로 64개 대응 경로로 본다. 정상 유지, 한 차례 손상 후 복구, 90회마다 손상 출처 교환, 반전과 무관 기록 치환 교대의 순서다.
+
+[계산 코드](../research/evaluations/rtm_repair_retrust_stream.py) · [실험 정보](../research/results/rtm-autoresearch-6688-prefix-repair-retrust-stream.json) · [원본 배열](../research/results/rtm-autoresearch-6688-prefix-repair-retrust-stream.npz)
+
+### R6689 조회 직전에 추정한 신뢰도로 직접 판독의 결정을 고정했다
+
+출처 두 곳의 방향 불일치 확률 p를 조회 직전에 기록한 뒤, 확인된 비트는 그 다음 요청부터 반영했다. R6591의 기존 모델별 질문 판정 q에 따라 첫 기록의 가중치는 q, 둘째 기록은 −(1−q)로 두고, 각 기록의 점수에 해당 신뢰 계수 1−2p를 곱했다. 4가지 추정기와 후보의 음수 차단, 무조건 신뢰를 함께 고정했다. Qwen과 Gemma의 이전 출력은 재사용했으며 모델 내부에 새로 쓰는 단계는 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_retrust_predict.py) · [실험 정보](../research/results/rtm-autoresearch-6689-prefix-repair-retrust-predict.json) · [원본 배열](../research/results/rtm-autoresearch-6689-prefix-repair-retrust-predict.npz)

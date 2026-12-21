@@ -74,3 +74,39 @@ def simulate(d, v):
         "reply": reply,
         "ticket": shared(ticket.astype(np.int8)),
     }
+
+
+SELECTION = "74c27b7bcf6a2437d08a20be242a8233c4fef54b"
+
+
+def report():
+    import rtm_repair_retrust_select as prev
+
+    s = prev.search
+    chosen = s.io.load(prev.DEST, s.PINS[6687])
+    if not np.array_equal(chosen["setting"], s.CONFIG[int(chosen["winner"])]):
+        raise ValueError("Invalid selection")
+
+    def load(n, text):
+        return s.io.load(
+            s.io.ROOT / f"rtm-autoresearch-{n}-prefix-repair-{text}.json", s.PINS[n]
+        )
+
+    data = simulate(load(6441, "source-mass"), load(6412, "reweight-channel"))
+    if not ((data["selected"] >= 0).reshape(4, 2, 32, 360, 2).sum(-1) == 1).all():
+        raise ValueError("Unequal verification budget")
+    return {
+        "run": 6688,
+        "registration": s.REG,
+        "selection": SELECTION,
+        "sources": [s.PINS[i] for i in (6412, 6441, 6687)],
+        "scenarios": SCENARIOS,
+        "seed": SEED,
+        "layout": "Independent histories in four matched environments. The decision filter receives selected and reply only and may update on the next request. Clean and damage are evaluation keys.",
+    }, data
+
+
+if __name__ == "__main__":
+    import rtm_repair_retrust_search as s
+
+    s.io.save(s.file(6688, "stream"), *report())

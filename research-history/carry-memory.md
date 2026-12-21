@@ -7112,6 +7112,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6687-재시작-확률은-그대로-두고-초기-분포만-바꾸는-후보를-선택했다)에서 입력과 검증 범위를 확인한다.
 
+## R6688 같은 관측을 주고 정상 유지와 손상 후 복구를 따로 만들었다
+
+[실험 기록](experience-trust-followup.md#r6688-같은-관측을-주고-정상-유지와-손상-후-복구를-따로-만들었다)에서 입력과 검증 범위를 확인한다.
+
+## R6689 조회 직전에 추정한 신뢰도로 직접 판독의 결정을 고정했다
+
+[실험 기록](experience-trust-followup.md#r6689-조회-직전에-추정한-신뢰도로-직접-판독의-결정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9546,6 +9554,8 @@ python research/evaluations/rtm_repair_obedience_bound.py
 python research/evaluations/rtm_repair_obedience_check.py
 python research/evaluations/rtm_repair_retrust_search.py
 python research/evaluations/rtm_repair_retrust_select.py
+python research/evaluations/rtm_repair_retrust_stream.py
+python research/evaluations/rtm_repair_retrust_predict.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
