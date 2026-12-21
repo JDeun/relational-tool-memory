@@ -70,7 +70,7 @@ def report():
     return {
         "run": 6611,
         "registration": REG,
-        "sources": [PINS[6587]],
+        "sources": [PINS[6532], PINS[6605]],
         "layout": "Prompts in shuffled order. Restore gives original ticket, wording, criterion order and cue axes when indexing the prompt vector. R6532 issues, disjoint from R6605 training. No options.",
     }, {
         "prefix": prompts,
