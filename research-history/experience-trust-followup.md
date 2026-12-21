@@ -49086,3 +49086,61 @@ Gemma 4 E2B의 14번 블록에서 읽고 33번 블록에 썼다. 같은 과거�
 기준 검사에서 얻은 반복률 분포를 사용한다. 평균 반복률에서 정정을 권한 경우에만 다섯 반복률 각각에서의 결정을 추가로 확인한다. 정정을 권한 경우의 기준 검사 확률을 더해 75% 또는 90% 이상일 때 실행한다. 후자가 주 후보다. 두 검사 결과를 알기 전에 기준 검사만으로 정한 가중치를 사용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_guardedit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7198-prefix-repair-guardedit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7198-prefix-repair-guardedit-policy.npz)
+
+### R7190 새 결합은 관계만 쓸 때보다 양쪽에서 좋아졌지만 직접 계산 최고를 꾸준히 넘지 못했다
+
+주 후보 u+e는 Qwen 85개, Gemma 84개로 관계만 쓴 85개와 85개에 비해 이득이 없었다. 기억을 끄면 64개와 65개다. 사전 등록한 별도 후보 d+ed는 92개와 89개로, d만 쓸 때의 84개와 84개보다 8개와 5개가 늘었다. Qwen은 11개를 바로잡고 3개를 잃었다. Gemma는 10개를 바로잡고 5개를 잃었다. 사례 신호를 반대로 쓰면 84개와 77개였다.
+
+직접 계산 최고는 각각 90개였다. Qwen의 두 문항 이득은 분수 연산을 제외하고 대조를 다시 고르면 한 문항 손실로 바뀌었다. Gemma는 연산 하나를 제외한 여덟 경우 모두 1~2개 뒤졌다. 두 모델 모두 d+ed가 다른 내부 대조를 이겼으나 직접 대조 조건에서 탈락했다.
+
+[계산 코드](../research/evaluations/rtm_repair_latepair_score.py) · [실험 정보](../research/results/rtm-autoresearch-7190-prefix-repair-latepair-score.json) · [원본 배열](../research/results/rtm-autoresearch-7190-prefix-repair-latepair-score.npz)
+
+### R7191 44단계의 내부 쓰기와 네 표기 상태의 판정을 재구성했다
+
+[중간 상태에서 다시 계산한 결과](../research/evaluations/rtm_repair_latepair_check.py)와 정확한 표기의 선택 30,208개 및 네 상태 판정 69,632개가 일치했다. 같은 문항에 대한 조건별 판정이 중복된다. 새로 관측한 별도 문항 수는 128개다. 두 모델의 국소 반전, 복원 및 일반 질문 24개 우회에서 최대 로짓 차이는 0, 선택 차이도 0이었다. [별도 집계](../research/evaluations/rtm_repair_latepair_counts.py)로 대조 재선택과 모든 채택 판정을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_latepair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7191-prefix-repair-latepair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7191-prefix-repair-latepair-verify.npz)
+
+### R7193 오류가 있는 기록을 고친 뒤에도 새 결합의 직접 계산 대비 우위는 모델에 따라 달랐다
+
+확인된 기준을 쓰면 주 분포의 오표기는 20%에서 16.51%로 줄었다. 첫 입력만 확인하면 20.94%였다. d+ed의 기대 정답률은 검사 생략, 첫 검사만, 확인된 기준으로 양쪽 검사 순으로 Qwen 63.98%, 65.84%, 66.61%, Gemma 62.03%, 63.39%, 64.34%였다. 마지막 조건에서 d 단독 대비 각각 +4.23%p와 +2.88%p다. u+e는 62.34%와 61.64%였다.
+
+같은 교정의 직접 60종 중 최고는 65.14%와 64.95%였다. d+ed의 차이는 Qwen +1.47%p, Gemma −0.61%p다. 연산 한 쌍씩 제외하면 최소 −0.11%p와 −1.45%p다. 검사 규칙까지 바꿔 고른 대조에서도 전체 평균 차이가 같았다. 두 내부 후보 모두 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_latetrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-7193-prefix-repair-latetrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-7193-prefix-repair-latetrust-score.npz)
+
+### R7194 응답 일치 부호부터 교정 후 선택의 기대값까지 검산했다
+
+과거 입력의 가능한 응답 64개를 실제 함수로 확인했다. 관측된 부호 256개와 상대적 배정 확률 64개, 최종 배정 60,928개를 재구성했다. 각 문항의 정답과 동점에 정수 점수를 주고 사건별 빈도를 적용해 [기대값과 연산 제외 결과](../research/evaluations/rtm_repair_latepair_counts.py)를 검산했다. 독립적인 실제 사용 횟수를 나타내는 수치가 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_latetrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7194-prefix-repair-latetrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7194-prefix-repair-latetrust-verify.npz)
+
+### R7196 선택 검사는 대상 검사 수를 절반으로 줄이고 같은 예산의 고정 배분을 이겼다
+
+주 가격 0.01에서 0회, 1회, 2회 검사한 비중은 39.76%, 20.02%, 40.22%다. 대상 검사는 32회에서 평균 16.07회, 기준 검사 32회 포함 총 64회에서 48.07회로 줄었다. 오표기는 전수 검사 16.51%, 선택 검사 16.88%, 같은 비율로 무작위 배분 18.78%, 같은 기대 횟수에서 가능한 고정 배분 최저 18.25%였다. 대상 검사 20% 이상 절감, 전수 대비 오표기 증가 0.5%p 이내, 고정 최저 대비 1%p 이상 감소를 모두 통과했다. 가격 0에서도 통과했고 0.04에서는 탈락했다.
+
+d+ed의 기대 정답률은 Qwen 66.73%, Gemma 64.24%였다. 전수 대비 +0.13%p, −0.10%p이며 같은 비율로 무작위 배분한 경우보다 +1.32%p, +1.01%p다. 직접 계산 최고 대비 +1.54%p, −0.61%p라서 검사 중단 규칙의 성과를 모델 내부의 고유한 이득으로 확대할 수 없다. 기준 검사가 필요 없는 첫 입력만 검사하는 방식은 총 16회라는 비용 차이가 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_stopaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7196-prefix-repair-stopaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7196-prefix-repair-stopaudit-score.npz)
+
+### R7197 아직 관측하지 않은 응답이 검사 여부에 영향을 주지 않는지 검증했다
+
+[분기별 손실을 다시 계산](../research/evaluations/rtm_repair_stopaudit_check.py)해 검사 횟수와 교정 결과를 각각 26,112개씩 대조했다. [사건 빈도와 선택](../research/evaluations/rtm_repair_stopaudit_counts.py)으로 정답률 10,200개를 다시 계산했다. 기대 횟수가 같을 때 세 검사 수 중 두 가지를 섞는 모든 가능한 꼭짓점에서 최저 오표기를 구해 결과를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_stopaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7197-prefix-repair-stopaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7197-prefix-repair-stopaudit-verify.npz)
+
+### R7199 정정을 보류하면 맞던 기록을 더 잘 지켰지만 남겨 둔 오류도 늘었다
+
+처음 두 표기가 모두 정상일 때 오표기는 보류 없음, 75% 문턱, 90% 문턱 순서로 6.18%, 3.83%, 3.21%였다. 주 분포에서는 각각 16.51%, 16.93%, 17.15%였다. 90% 문턱은 정상 기록의 오표기를 절반 이하로 줄이지 못했고 주 분포의 증가도 0.64%p였다. 양쪽이 함께 잘못된 비중이 30%로 늘면 28.47%에서 34.42%로 악화됐다.
+
+d+ed의 주 분포 기대 정답률은 문턱을 두지 않을 때보다 Qwen −0.09%p, Gemma −0.13%p였다. 모두 정상인 경우에는 +1.21%p와 +1.00%p였다. 정상 보호만 보고 이 문턱을 채택할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_guardedit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7199-prefix-repair-guardedit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7199-prefix-repair-guardedit-score.npz)
+
+### R7200 두 검사 결과를 신뢰할 수 있는 범위를 식과 직접 열거로 확인했다
+
+첫 검사의 오류 여부가 두 번째에 그대로 이어질 확률을 c, 두 과거 표기의 상대적 배정이 맞을 확률을 q로 둔다. 두 검사 모두 어긋날 때 q가 양수이면 c가 3/8보다 작을 때만 두 표기를 뒤집는다. 한쪽만 어긋나면 q가 5/(13−8c)보다 작을 때 해당 표기를 뒤집는다. 동점 허용 오차와 불가능한 관측의 극한에는 R7162의 규칙을 쓴다. [경계 및 격자 검사](../tests/test_repair_guardedit_policy.py)에서 40만 조합 이상을 직접 계산했다.
+
+[네 가설의 사후확률을 독립적으로 열거](../research/evaluations/rtm_repair_guardedit_check.py)해 상태 26,112개, 교정 지지율 17,408개, 기대 정답률 10,200개가 일치함을 확인했다. 이 식은 현재 사전분포와 검사 오류율에서 한 표기의 기대 오차를 줄이는 결정이다.
+
+[계산 코드](../research/evaluations/rtm_repair_guardedit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7200-prefix-repair-guardedit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7200-prefix-repair-guardedit-verify.npz)

@@ -9172,6 +9172,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7198-반복률-가정에-민감한-정정을-보류하는-두-문턱을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7190 새 결합은 관계만 쓸 때보다 양쪽에서 좋아졌지만 직접 계산 최고를 꾸준히 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r7190-새-결합은-관계만-쓸-때보다-양쪽에서-좋아졌지만-직접-계산-최고를-꾸준히-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7191 44단계의 내부 쓰기와 네 표기 상태의 판정을 재구성했다
+
+[실험 기록](experience-trust-followup.md#r7191-44단계의-내부-쓰기와-네-표기-상태의-판정을-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R7193 오류가 있는 기록을 고친 뒤에도 새 결합의 직접 계산 대비 우위는 모델에 따라 달랐다
+
+[실험 기록](experience-trust-followup.md#r7193-오류가-있는-기록을-고친-뒤에도-새-결합의-직접-계산-대비-우위는-모델에-따라-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R7194 응답 일치 부호부터 교정 후 선택의 기대값까지 검산했다
+
+[실험 기록](experience-trust-followup.md#r7194-응답-일치-부호부터-교정-후-선택의-기대값까지-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7196 선택 검사는 대상 검사 수를 절반으로 줄이고 같은 예산의 고정 배분을 이겼다
+
+[실험 기록](experience-trust-followup.md#r7196-선택-검사는-대상-검사-수를-절반으로-줄이고-같은-예산의-고정-배분을-이겼다)에서 입력과 검증 범위를 확인한다.
+
+## R7197 아직 관측하지 않은 응답이 검사 여부에 영향을 주지 않는지 검증했다
+
+[실험 기록](experience-trust-followup.md#r7197-아직-관측하지-않은-응답이-검사-여부에-영향을-주지-않는지-검증했다)에서 입력과 검증 범위를 확인한다.
+
+## R7199 정정을 보류하면 맞던 기록을 더 잘 지켰지만 남겨 둔 오류도 늘었다
+
+[실험 기록](experience-trust-followup.md#r7199-정정을-보류하면-맞던-기록을-더-잘-지켰지만-남겨-둔-오류도-늘었다)에서 입력과 검증 범위를 확인한다.
+
+## R7200 두 검사 결과를 신뢰할 수 있는 범위를 식과 직접 열거로 확인했다
+
+[실험 기록](experience-trust-followup.md#r7200-두-검사-결과를-신뢰할-수-있는-범위를-식과-직접-열거로-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11807,7 +11839,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7185 without modifying committed files.
+# Recompute R6879–7200 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11863,13 +11895,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_blindpair_run.py gemma "$GEMMA_DIR" research/results "$NEW_BLINDPAIR_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_querybank_run.py qwen "$QWEN_DIR" research/results "$NEW_QUERYBANK_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_querybank_run.py gemma "$GEMMA_DIR" research/results "$NEW_QUERYBANK_GEMMA_OUT"
-python research/evaluations/rtm_repair_latepair_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py qwen "$QWEN_DIR" research/results "$NEW_LATEPAIR_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py gemma "$GEMMA_DIR" research/results "$NEW_LATEPAIR_GEMMA_OUT"
-python research/evaluations/rtm_repair_latepair_policy.py
-python research/evaluations/rtm_repair_latetrust_policy.py
-python research/evaluations/rtm_repair_stopaudit_policy.py
-python research/evaluations/rtm_repair_guardedit_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
