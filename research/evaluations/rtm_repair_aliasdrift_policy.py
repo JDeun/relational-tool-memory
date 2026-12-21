@@ -17,34 +17,51 @@ def file(n, label):
 DEST = file(7045, "policy")
 
 
-def transitions():
+def projection(grid=GRID):
     """Update from an observed outcome, then predict the next environment.
 
     Rows index P(high). Columns are no evidence, confirmation and contradiction.
     Apply half-up rounding on the exact fraction to avoid ambiguous floats.
     """
-    hi = np.arange(GRID + 1)[:, None] * np.array([1, 285, 125])
-    lo = (GRID - np.arange(GRID + 1)[:, None]) * np.array([1, 401, 9])
-    num = GRID * (lo + 63 * hi)
+    if not isinstance(grid, int) or grid < 2 or grid > 1000000:
+        raise ValueError("Expected a bounded integer grid")
+    hi = np.arange(grid + 1)[:, None] * np.array([1, 285, 125])
+    lo = (grid - np.arange(grid + 1)[:, None]) * np.array([1, 401, 9])
+    num = grid * (lo + 63 * hi)
     den = 64 * (lo + hi)
-    return (2 * num + den) // (2 * den)
+    return (2 * num + den) // (2 * den), num / den
 
 
-def plan(to):
+def transitions():
+    return projection()[0]
+
+
+def plan(to, *, grid=GRID, interpolation=None):
+    if interpolation is not None and (
+        interpolation.shape != to.shape
+        or not np.isfinite(interpolation).all()
+        or (interpolation < 0).any()
+        or (interpolation > grid).any()
+    ):
+        raise ValueError("Invalid fractional index")
     if (
-        to.shape != (GRID + 1, 3)
+        to.shape != (grid + 1, 3)
         or to.dtype.kind not in "iu"
         or (to < 0).any()
-        or (to > GRID).any()
+        or (to > grid).any()
     ):
         raise ValueError("Invalid belief transition")
-    p = np.arange(GRID + 1) / GRID
+    p = np.arange(grid + 1) / grid
     low, high = old.conditional(np.array([0.01, 0.3]))
     err = low + p * (high - low)
-    value = np.zeros((N + 1, GRID + 1))
-    buy = np.zeros((N, GRID + 1), bool)
+    value = np.zeros((N + 1, grid + 1))
+    buy = np.zeros((N, grid + 1), bool)
     for t in range(N - 1, -1, -1):
-        wait, success, failure = value[t + 1, to].T
+        if interpolation is None:
+            future = value[t + 1, to]
+        else:
+            future = np.interp(interpolation, np.arange(grid + 1), value[t + 1])
+        wait, success, failure = future.T
         skip = err + wait
         inspect = old.FEE + success + err * (failure - success)
         buy[t] = inspect < skip - 1e-12
