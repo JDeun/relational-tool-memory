@@ -50253,3 +50253,39 @@ R7324의 생성 코드를 검토하다가 각 언어의 과거 두 입력에서 
 R7321의 검사 16회, 검사 오류 20%, 네 환경을 유지하고 관계 추정치 q에 학습값, 사전순 규칙, 무정보 0.5, 사전순 규칙의 반대값을 각각 넣는다. 네 조건 각각에서 다른 기록에 따른 적응과 70% 고정을 비교한다. 운영용으로 사전순 규칙을 제안하지 않는다. 새 시험과 이전 일곱 시험을 별도로 보고한다. 기존 결합과 같은 정보를 직접 계산한 고정 배율 2·1 및 결합 단독의 기대 정답률, 정정 뒤 두 표기가 맞는 비율, 관계 방향 일치율을 기록한다. 연산 하나씩 제외할 때도 그 밖의 기록으로부터 얻는 불일치 수의 분포는 유지한다. 특히 25% 환경에서 사전순 규칙으로 오류를 구별하면 정정 효과가 클 것으로 예상한다.
 
 추가로 R7331과 R7334의 직접 대조에서 실제 환경별로 배율을 정할 때의 정보 차이를 줄인다. 평가할 시험을 제외한 일곱 시험의 주 12환경 전체 평균으로 모델당 배율 하나를 고른 뒤, 두 별도 환경까지 해당 배율을 재사용한다. 동점 오차 10⁻¹²에서 첫 배율을 고른다. 비교를 통과하려면 두 모델 모두 12환경 평균 1%p 이상 우세하고 집계에서 한 시험씩 빼도 우세해야 한다. 이 추가 대조 하나만 통과해도 내부 우위로 선언하지 않는다.
+
+### R7325 Qwen에서 기존 답변의 공통 성분과 순서별 차이를 나눠 기록했다
+
+블록 번호 12의 입력에서 과거 사례를 읽고 블록 번호 22의 입력에서 두 표시의 답변 벡터를 읽었다. 번호는 0부터 센다. 쓰기와 대조 23조건에서 5,888행과 1493114토큰을 실행했다. 과거 사례 192행, 개입 전후 일반 질의 48행, 일반 질의의 미설치·차단·강제 재사용 72행도 수집했다. 전체 수집 시간은 약 352초다.
+
+[계산 코드](../research/evaluations/rtm_repair_originprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-7325-prefix-repair-originprobe-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7325-prefix-repair-originprobe-qwen.npz)
+
+### R7326 Gemma에서 같은 23조건과 일반 질의의 세 가지 연결 상태를 실행했다
+
+블록 번호 14와 33에서 상태를 읽었다. 두 표시 순서를 같은 배치에 넣어 보기만 바뀐 쌍끼리 연산했다. 도구 질의 5,888행은 1480878토큰이다. 부가 행 수는 Qwen과 같다. 두 모델에서 추가한 일반 질의 72행의 토큰 수는 원본 liveTokens 합의 세 배다. 전체 수집 시간은 약 344초다.
+
+[계산 코드](../research/evaluations/rtm_repair_originprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-7326-prefix-repair-originprobe-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7326-prefix-repair-originprobe-gemma.npz)
+
+### R7327 새 도구에서 16회 검사와 내부 및 직접 계산의 선택을 고정했다
+
+이전 여덟 검사 규칙, 네 가지 표기, 내부 여섯 대조와 세 신호 조합에 대한 배율 81쌍 및 결합 단독을 저장했다. 직접 계산은 중립 실행에서 읽은 사례와 답변 위치만 쓴다. 현재 질의의 정답이 검사에 쓰이지 않도록 해당 열을 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_originprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7327-prefix-repair-originprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7327-prefix-repair-originprobe-policy.npz)
+
+### R7330 기준 응답과 대상 관측의 불일치 수로 기록과 검사 품질을 함께 추정했다
+
+이전 일곱 시험과 새 시험을 포함한다. 기준 16회와 다른 15개 묶음에서 가능한 272개 집계를 열거하고 현재 묶음의 관측은 마지막 수정에만 한 번 사용했다. 공동 추론은 두 비율의 곱의 기댓값을 유지한다. 두 기댓값을 곱하는 대조는 별도다. 독립 구현으로 정정 방향을 채점 전에 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_monitorfit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7330-prefix-repair-monitorfit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7330-prefix-repair-monitorfit-policy.npz)
+
+### R7333 기준 검사를 생략하고 두 과거 입력을 모두 확인할 때의 선택을 고정했다
+
+한 묶음에서 두 표기를 한 번씩 검사한다. 다른 15개 묶음에서 일치 여부의 세 범주가 136가지로 집계된다. 현재 두 응답의 가능도를 계산할 때도 환경에 대한 확률을 유지한다. 사후분포, 균등, 고정, 관측 우선, 기록 유지의 다섯 규칙을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_twinprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7333-prefix-repair-twinprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7333-prefix-repair-twinprobe-policy.npz)
+
+### R7336 사전순 단서와 반전 및 무정보 대조의 선택을 고정했다
+
+각 상태에서 표기를 적용한 과거 결과의 순서만으로 두 입력의 표기가 같은 방향인지 판정했다. 네 종류의 일치도마다 다른 묶음에 따른 적응과 고정을 각각 계산했다. 생성 규칙을 확인한 뒤 추가한 진단임을 구별한다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordercue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7336-prefix-repair-ordercue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7336-prefix-repair-ordercue-policy.npz)

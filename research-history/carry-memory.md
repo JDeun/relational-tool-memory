@@ -9700,6 +9700,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7324-새-도구-여덟-쌍과-답변-교정의-대조-조건을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7325 Qwen에서 기존 답변의 공통 성분과 순서별 차이를 나눠 기록했다
+
+[실험 기록](experience-trust-followup.md#r7325-qwen에서-기존-답변의-공통-성분과-순서별-차이를-나눠-기록했다)에서 입력과 검증 범위를 확인한다.
+
+## R7326 Gemma에서 같은 23조건과 일반 질의의 세 가지 연결 상태를 실행했다
+
+[실험 기록](experience-trust-followup.md#r7326-gemma에서-같은-23조건과-일반-질의의-세-가지-연결-상태를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R7327 새 도구에서 16회 검사와 내부 및 직접 계산의 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7327-새-도구에서-16회-검사와-내부-및-직접-계산의-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7330 기준 응답과 대상 관측의 불일치 수로 기록과 검사 품질을 함께 추정했다
+
+[실험 기록](experience-trust-followup.md#r7330-기준-응답과-대상-관측의-불일치-수로-기록과-검사-품질을-함께-추정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7333 기준 검사를 생략하고 두 과거 입력을 모두 확인할 때의 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7333-기준-검사를-생략하고-두-과거-입력을-모두-확인할-때의-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7336 사전순 단서와 반전 및 무정보 대조의 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7336-사전순-단서와-반전-및-무정보-대조의-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12420,6 +12444,12 @@ python research/evaluations/rtm_repair_breakpoint_verify.py
 python research/evaluations/rtm_repair_peercheck_score.py
 python research/evaluations/rtm_repair_peercheck_verify.py
 python research/evaluations/rtm_repair_originprobe_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_originprobe_run.py qwen "$QWEN_DIR" research/results "$NEW_ORIGINPROBE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_originprobe_run.py gemma "$GEMMA_DIR" research/results "$NEW_ORIGINPROBE_GEMMA_OUT"
+python research/evaluations/rtm_repair_originprobe_policy.py
+python research/evaluations/rtm_repair_monitorfit_policy.py
+python research/evaluations/rtm_repair_twinprobe_policy.py
+python research/evaluations/rtm_repair_ordercue_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
