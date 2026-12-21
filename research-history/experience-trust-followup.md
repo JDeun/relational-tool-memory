@@ -44710,3 +44710,29 @@ R6765에서 전체가 바뀌면 구조 우선 판독이, 일부만 바뀌면 개
 [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/754d810bf4bb062ad27023b0408c0b8c0c171aa7)대로 기존 R6760~62에서만 조정했다. 양쪽 판독만 각각 쓴 답이 저장된 두 대조와 모두 같았다. 구조 판독에 고정 70%를 주면 서비스 교환과 중첩의 평균이 90.29%로 고정 후보 11개 중 가장 높았다. 적응 후보 네 개에서는 매번 확인을 관측한 뒤 50% 쪽으로 되돌리는 비율이 0일 때 91.28%로 가장 높았다. 따라서 과거 가능도 비율을 처음부터 누적하고 시간 할인은 하지 않는다. 두 수치 모두 개발용이다. 새 경로를 만들기 전에 이 두 설정을 고정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_mixtrust_tune.py) · [실험 정보](../research/results/rtm-autoresearch-6766-prefix-repair-mixtrust-tune.json) · [원본 배열](../research/results/rtm-autoresearch-6766-prefix-repair-mixtrust-tune.npz)
+
+### R6767 새 경로와 다른 형태의 연결을 따로 뽑았다
+
+[개발 선택 고정](https://github.com/JDeun/relational-tool-memory/commit/9d50f5e3bb2296556cf73e6aec6312c9085f1166) 뒤에 5개 환경을 가진 두 묶음을 생성했다. 하나는 같은 규칙의 새 경로이고 다른 하나는 두 설정 종류가 섞이는 순열과 종류가 다른 두 번째 연결을 사용한다. 6개 라이브러리와 경로 12개를 묶음마다 새로 만들었다. 같은 묶음의 환경끼리는 과거 입력과 전환 시점을 공유한다.
+
+[계산 코드](../research/evaluations/rtm_repair_mixtrust_data.py) · [실험 정보](../research/results/rtm-autoresearch-6767-prefix-repair-mixtrust-data.json) · [원본 배열](../research/results/rtm-autoresearch-6767-prefix-repair-mixtrust-data.npz)
+
+### R6768 확인 응답 이전의 혼합비와 행동을 고정했다
+
+구조 판독과 독립 판독이 내는 서비스별 4가지 설정 확률과 한 비트 확인의 가능도를 기록했다. 두 묶음에 쓰인 확인 응답은 총 69,120개다. 시점 42의 비트를 잘못 입력해도 그 시점까지의 행동과 혼합비는 같았다. 원문으로 정정하면 이후의 모든 행동과 혼합비도 복원됐다. 서비스 정답은 아직 사용하지 않았다.
+
+이 실행에서 공통 판독 계산은 두 묶음 합계 약 563ms, 적응형의 비중 갱신은 약 1.72ms였다. 이미 구한 확률을 합치고 최종 행동을 고르는 시간은 적응형 8.45ms, 고정 5.73ms였다. 확인과 출력 생성, 파일 처리는 포함하지 않았다. 고정 비중은 시간 갱신이 필요하지 않다. 단일 실행이므로 처리량 비교에 사용하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_mixtrust_predict.py) · [실험 정보](../research/results/rtm-autoresearch-6768-prefix-repair-mixtrust-predict.json) · [원본 배열](../research/results/rtm-autoresearch-6768-prefix-repair-mixtrust-predict.npz)
+
+### R6739 Qwen에서 새 문구의 일곱 판독을 고정했다
+
+이전 행렬과 동일한 기본 가중치로 16개 묶음을 처리했다. 207초가 걸렸다. 전체 실행 144건과 로짓 차이는 절댓값 최대 0.0000251 미만이었다. 두 시드와 네 환경, 두 집단, 16경로에서 모든 판독의 선택 전 로짓 차이를 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_gatehold_run.py) · [실험 정보](../research/results/rtm-autoresearch-6739-prefix-repair-gatehold-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6739-prefix-repair-gatehold-apply-qwen.npz)
+
+### R6741 두 모델의 원문과 복구 선택을 함께 고정했다
+
+양쪽의 다섯 사용 규칙, 일반 질문 24건의 활성 여부, 두 시드의 일곱 판독 결과를 고정했다. 원본 로짓과 기억 끔을 비교했고, 이력을 비운 경우 경로가 달라져도 로짓 차이가 같았다. 각 모델의 144건 전체 실행과 재생 차이는 0.001 이하였다. 이 시점까지 원문 정답과 복구 보상표로 채점하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_gatehold_freeze.py) · [실험 정보](../research/results/rtm-autoresearch-6741-prefix-repair-gatehold-freeze.json) · [원본 배열](../research/results/rtm-autoresearch-6741-prefix-repair-gatehold-freeze.npz)

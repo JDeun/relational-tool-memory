@@ -7436,6 +7436,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6766-과거-확인에-대한-예측력으로-두-방법의-신뢰를-나눴다)에서 입력과 검증 범위를 확인한다.
 
+## R6767 새 경로와 다른 형태의 연결을 따로 뽑았다
+
+[실험 기록](experience-trust-followup.md#r6767-새-경로와-다른-형태의-연결을-따로-뽑았다)에서 입력과 검증 범위를 확인한다.
+
+## R6768 확인 응답 이전의 혼합비와 행동을 고정했다
+
+[실험 기록](experience-trust-followup.md#r6768-확인-응답-이전의-혼합비와-행동을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R6739 Qwen에서 새 문구의 일곱 판독을 고정했다
+
+[실험 기록](experience-trust-followup.md#r6739-qwen에서-새-문구의-일곱-판독을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R6741 두 모델의 원문과 복구 선택을 함께 고정했다
+
+[실험 기록](experience-trust-followup.md#r6741-두-모델의-원문과-복구-선택을-함께-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9951,6 +9967,10 @@ python research/evaluations/rtm_repair_partial_decision.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_gatehold_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_gatehold_policy.py
 python research/evaluations/rtm_repair_mixtrust_tune.py
+python research/evaluations/rtm_repair_mixtrust_data.py
+python research/evaluations/rtm_repair_mixtrust_predict.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_gatehold_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_gatehold_freeze.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
