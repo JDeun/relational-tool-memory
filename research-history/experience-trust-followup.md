@@ -45221,3 +45221,15 @@ R6805의 사후 상한은 정답을 알고 각 본문에 적합한 출처 비중
 두 출처를 각각 우선할 때의 성공과 실패 예측으로 과거 기록의 가능도를 구한 뒤 같은 본문에서 로그 가능도비를 더했다. 과거 추정치를 커밋한 다음 새 경로를 생성한다. 모든 방식의 선택 점수 절댓값이 10⁻¹² 이하일 때는 동률로 취급한다. 요청별 갱신은 해당 요청이 돌아왔을 때만 그 요청의 관측을 반영한다.
 
 [계산 코드](../research/evaluations/rtm_repair_outcome_past.py) · [실험 정보](../research/results/rtm-autoresearch-6806-prefix-repair-outcome-past.json) · [원본 배열](../research/results/rtm-autoresearch-6806-prefix-repair-outcome-past.npz)
+
+### R6807 새 경로 두 묶음의 공개 관측
+
+각 묶음에서 두 집단에 16경로씩 배정했다. 매 경로의 720단계에서 같은 본문 48개가 15번씩 등장하며 출처를 360번 확인한다. 원래 요청을 유지하거나 반대로 교환하거나 중간 240단계만 전부 또는 절반 교환하는 네 조건을 만들었다. 모형별 현재 문구 점수는 기존 세 번째 복구 지시문에서 측정한 값이다. 서로 다른 손상 조건과 두 모델은 같은 무작위 행동 및 사후 결과 비트를 받는다. 공개 관측 파일에는 정답 방향과 교환 목록이 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_outcome_stream.py) · [실험 정보](../research/results/rtm-autoresearch-6807-prefix-repair-outcome-stream.json) · [원본 배열](../research/results/rtm-autoresearch-6807-prefix-repair-outcome-stream.npz)
+
+### R6808 새 행동의 결과를 읽기 전에 일곱 방식의 선택 고정
+
+과거 우선순위, 뒤집힌 과거, 현재 문구를 추정하는 신뢰도 세 개를 경로마다 갱신했다. 한 번의 갱신을 마칠 때 신뢰도를 균등 분포 쪽으로 1/64만큼 옮겨 오래된 판단을 다시 검토할 여지를 뒀다. 일곱 방식의 선택 5,160,960개에는 같은 조건을 공유하는 비교가 포함된다. 단계 289의 결과 한 비트를 잘못 읽힌 뒤 달라진 선택은 2,493개였다. 정정 재생 후 선택과 주 후보 신뢰도의 차이는 없었다. 이 단계에서는 정답으로 채점하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_outcome_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6808-prefix-repair-outcome-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6808-prefix-repair-outcome-policy.npz)
