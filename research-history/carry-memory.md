@@ -6248,6 +6248,78 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6461-반전-입력과-원점수-복원-및-추가-비용을-검산했다)에서 원점수 복원과 실제 추가 판독 수를 확인한다.
 
+## R6462 어떤 기록이 질문과 관련 있는지 새 요청에서 시험했다
+
+[검증 기록](experience-trust-followup.md#r6462-어떤-기록이-질문과-관련-있는지-새-요청에서-시험했다)에서 새 입력의 구성과 이전 문장과의 분리를 확인한다.
+
+## R6463 맥에서 Qwen의 질문별 숨은 상태를 수집했다
+
+[검증 기록](experience-trust-followup.md#r6463-맥에서-qwen의-질문별-숨은-상태를-수집했다)에서 입력 순서와 동결 모델 버전을 확인한다.
+
+## R6464 GB10에서 Gemma의 질문별 숨은 상태를 수집했다
+
+[검증 기록](experience-trust-followup.md#r6464-gb10에서-gemma의-질문별-숨은-상태를-수집했다)에서 입력 순서와 동결 모델 버전을 확인한다.
+
+## R6465 같은 도구의 정답을 제외하고 관련성 신호를 학습했다
+
+[검증 기록](experience-trust-followup.md#r6465-같은-도구의-정답을-제외하고-관련성-신호를-학습했다)에서 같은 도구에서의 정답 유입 방지와 학습 방법을 확인한다.
+
+## R6466 훈련에 사용한 이력은 유지하고 평가 이력을 다시 뽑았다
+
+[검증 기록](experience-trust-followup.md#r6466-훈련에-사용한-이력은-유지하고-평가-이력을-다시-뽑았다)에서 동일한 학습 자료와 새 평가 표본을 확인한다.
+
+## R6467 Qwen에서 이전 어댑터와 관련성 어댑터를 같은 입력으로 비교했다
+
+[검증 기록](experience-trust-followup.md#r6467-qwen에서-이전-어댑터와-관련성-어댑터를-같은-입력으로-비교했다)에서 훈련 조건과 비교용 행렬을 확인한다.
+
+## R6468 Gemma에서 같은 두 어댑터를 다시 실행했다
+
+[검증 기록](experience-trust-followup.md#r6468-gemma에서-같은-두-어댑터를-다시-실행했다)에서 두 시드에서 새 행렬과 기존 행렬의 판독을 확인한다.
+
+## R6469 두 모델의 선택을 채점 전에 고정했다
+
+[검증 기록](experience-trust-followup.md#r6469-두-모델의-선택을-채점-전에-고정했다)에서 사전 고정한 내부 선택과 외부 대조를 확인한다.
+
+## R6470 관련성 입력으로 두 모델 모두 개선됐지만 직접 계산이 앞섰다
+
+[검증 기록](experience-trust-followup.md#r6470-관련성-입력으로-두-모델-모두-개선됐지만-직접-계산이-앞섰다)에서 환경군별 점수와 외부 비교 기준을 확인한다.
+
+## R6471 개선은 두 기록이 서로 다른 행동을 권할 때 더 컸다
+
+[검증 기록](experience-trust-followup.md#r6471-개선은-두-기록이-서로-다른-행동을-권할-때-더-컸다)에서 행동 충돌과 일치 구간별 개선 조건을 확인한다.
+
+## R6472 관련성 적중 횟수가 같아도 신뢰도를 조절하면 점수가 달라졌다
+
+[검증 기록](experience-trust-followup.md#r6472-관련성-적중-횟수가-같아도-신뢰도를-조절하면-점수가-달라졌다)에서 초점 적중과 과신 및 행동 전환을 확인한다.
+
+## R6473 도구를 하나씩 제외해도 외부 계산이 앞섰다
+
+[검증 기록](experience-trust-followup.md#r6473-도구를-하나씩-제외해도-외부-계산이-앞섰다)에서 도구 제외 결과와 이력 추출 오차 범위를 확인한다.
+
+## R6474 정정 복원과 비활성 문항 보존을 모두 확인했다
+
+[검증 기록](experience-trust-followup.md#r6474-정정-복원과-비활성-문항-보존을-모두-확인했다)에서 교차 예측 격리와 복원 및 일반 문항 간섭을 확인한다.
+
+## R6475 도구 출력표로 검산하고 새 쓰기의 채택을 보류했다
+
+[검증 기록](experience-trust-followup.md#r6475-도구-출력표로-검산하고-새-쓰기의-채택을-보류했다)에서 보상표 검산과 계산량 및 채택 판정을 확인한다.
+
+## R6476 개발 문장에서 관련성 신호를 줄일 배율을 정했다
+
+[검증 기록](experience-trust-followup.md#r6476-개발-문장에서-관련성-신호를-줄일-배율을-정했다)에서 배율의 계산과 보정 오차를 확인한다.
+
+## R6477 두 기록의 권고가 다를 때만 관련성 신호를 약화했다
+
+[검증 기록](experience-trust-followup.md#r6477-두-기록의-권고가-다를-때만-관련성-신호를-약화했다)에서 충돌 시 보간과 추가 판독 대조를 확인한다.
+
+## R6478 충돌할 때 관련성을 일괄적으로 약하게 만드는 방식은 채택하지 않았다
+
+[검증 기록](experience-trust-followup.md#r6478-충돌할-때-관련성을-일괄적으로-약하게-만드는-방식은-채택하지-않았다)에서 충돌 시 약화의 전체 효과와 기준 미달을 확인한다.
+
+## R6479 잘못 선택한 기록에서 얻은 이득과 맞는 기록에서 잃은 점수를 분리했다
+
+[검증 기록](experience-trust-followup.md#r6479-잘못-선택한-기록에서-얻은-이득과-맞는-기록에서-잃은-점수를-분리했다)에서 정답별 기여도와 독립 합산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8466,6 +8538,24 @@ python research/evaluations/rtm_repair_odd_score.py
 python research/evaluations/rtm_repair_odd_response.py
 python research/evaluations/rtm_repair_odd_gap.py
 # PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_odd_verify.py
+python research/evaluations/rtm_repair_routing_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_routing_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_routing_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_routing_probe.py
+python research/evaluations/rtm_repair_routing_sample.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_routing_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_routing_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_routing_policy.py
+python research/evaluations/rtm_repair_routing_score.py
+python research/evaluations/rtm_repair_routing_conflict.py
+python research/evaluations/rtm_repair_routing_focus.py
+python research/evaluations/rtm_repair_routing_cluster.py
+python research/evaluations/rtm_repair_routing_audit.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_routing_verify.py
+python research/evaluations/rtm_repair_temper_scale.py
+python research/evaluations/rtm_repair_temper_policy.py
+python research/evaluations/rtm_repair_temper_score.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_temper_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

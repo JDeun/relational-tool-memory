@@ -41569,3 +41569,153 @@ R6465의 개발 문장 144개를 도구별로 제외해 얻은 부호 예측은 
 - R6477에서는 관련성을 넣은 모델과 관련성만 0으로 만든 같은 모델의 쓰기 후 보기 점수 차를 배율에 따라 선형 보간한다. 주 진단은 두 기록이 다른 동작을 지지할 때만 이 보간을 적용한다. 같은 동작을 지지할 때만 적용하거나 항상 적용하는 방법도 기록한다. 두 판독을 함께 사용하는 방법이므로 평균 마지막 층 읽기 횟수는 선택적으로 쓰면 1.5회, 항상 쓰면 2회다. 외부 대조로는 초점 기댓값에 배율을 적용한 뒤 ±1 이내로 잘라 두 이력을 혼합한다. 고정 입력에서도 두 순수 입력의 점수 평균을 시그모이드에 넣어 혼합한 방법을 추가한다. 중립 입력에서 같은 숨은 상태 추정값을 구해 빼는 효과는 외부 대조에서만 별도로 본다.
 - R6478에서 관련성 신호에 과도하게 의존하는 경우를 예측한다. 다른 동작일 때만 보간하는 주 진단이 두 모델·시드·환경군 전체에서 평균 +0.10%p 이상이고, 같은 동작을 지지하는 모든 선택이 그대로여야 다음 학습 후보로 남긴다. 내부 고유 이득에는 R6470의 대조와 새 외부·고정 입력 대조를 모두 포함하고 기존 +3%p와 +1%p를 적용한다. 항상 두 번 읽는 고정 대조까지 넘는지는 별도 표시한다.
 - R6479에서 두 출처의 행동이 충돌할 때 초점을 맞힌 문장과 틀린 문장으로 나눠 이득과 손실을 구하고 R6402 응답표로 검산한다. 이 사후 분류는 판독기에 제공하지 않는다.
+
+### R6462 어떤 기록이 질문과 관련 있는지 새 요청에서 시험했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/91d924a67c2b1006df912da1d884e6a7e20f2c41)에서 새 요청과 새로운 두 이력 쌍을 사용하기로 했다. [요청 24쌍](../research/evaluations/rtm_repair_routing_text.py)은 여섯 도구에 각각 영어 두 쌍과 한국어 두 쌍씩이다. 이전 세 세트의 문장과 과거 예시 등 168개와 본문이 겹치지 않았다. 한 쌍 내에 두 기능의 언급 순서를 유지하면서 우선순위를 바꿨다. 쌍을 섞고 정답을 뺀 문장을 모델에 전달했다. 이전 R6445의 문장은 새 훈련에 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_data.py) · [실험 정보](../research/results/rtm-autoresearch-6462-prefix-repair-routing-data.json) · [원본 배열](../research/results/rtm-autoresearch-6462-prefix-repair-routing-data.npz)
+
+### R6463 맥에서 Qwen의 질문별 숨은 상태를 수집했다
+
+새 업무 문장 48개에 먼저와 나중을 묻고 두 가지 보기 순서로 모두 192개 입력을 실행했다. 모델 버전과 선택 토큰을 확인한 뒤 같은 도구의 과거 예시와 중립 문장, 일반 문항의 상태를 R6429에서 재사용했다. 모델 적재와 실행에 163.50초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6463-prefix-repair-routing-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6463-prefix-repair-routing-qwen.npz)
+
+### R6464 GB10에서 Gemma의 질문별 숨은 상태를 수집했다
+
+새 업무 문장 48개에 먼저와 나중을 묻고 두 가지 보기 순서로 모두 192개 입력을 실행했다. 모델 버전과 선택 토큰을 확인한 뒤 같은 도구의 과거 예시와 중립 문장, 일반 문항의 상태를 R6430에서 재사용했다. 모델 적재와 실행에 55.54초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6464-prefix-repair-routing-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6464-prefix-repair-routing-gemma.npz)
+
+### R6465 같은 도구의 정답을 제외하고 관련성 신호를 학습했다
+
+R6294/95와 R6429/30의 개발 문장 144개에서 첫 설정의 우선순위는 +1, 두 번째는 −1로 정했다. 중간층, 마지막 층의 잔차와 MLP 입력 각각에서 두 질문에 대한 벡터 차이를 구했다. 두 보기 순서에서 얻은 차이의 평균과 반차를 각각 정규화했다. 여섯 벡터를 이어 다시 정규화한 값을 $x$라 하고 $\sum_i(t_i-w^\top x_i-b)^2+0.1\|w\|^2$을 최소화했다.
+
+어댑터 훈련에 제공할 추정값은 문장과 같은 도구에 속한 8개를 모두 제외하고 다른 136개 문장에서 계산했다. 이때 Qwen은 90/144, Gemma는 88/144에서 우선순위를 맞혔다. 새 평가 문장에는 144개로 학습한 투영과 절편을 썼다. 모델이 갱신하는 쓰기 방향은 이 신호를 사용하며 외부 계산에도 같은 값을 준다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_probe.py) · [실험 정보](../research/results/rtm-autoresearch-6465-prefix-repair-routing-probe.json) · [원본 배열](../research/results/rtm-autoresearch-6465-prefix-repair-routing-probe.npz)
+
+### R6466 훈련에 사용한 이력은 유지하고 평가 이력을 다시 뽑았다
+
+R6448의 개발 문장 선택, 이력, 학습 표적과 두 시드 644801과 644802를 그대로 썼다. 시드 646603으로 R6441의 환경군마다 새 이력 쌍을 512개씩 독립 추출하고 각 쌍에서 네 부호를 구성했다. 이전과 같은 분포의 복원 추출이므로 개별 값이 겹칠 수 있다. 시드와 모델, 대조에 같은 평가 표본을 준다. 이전 문장과 새 문장의 점수를 직접 빼지 않고 이전 어댑터를 새 표본에서 다시 실행한다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_sample.py) · [실험 정보](../research/results/rtm-autoresearch-6466-prefix-repair-routing-sample.json) · [원본 배열](../research/results/rtm-autoresearch-6466-prefix-repair-routing-sample.npz)
+
+### R6467 Qwen에서 이전 어댑터와 관련성 어댑터를 같은 입력으로 비교했다
+
+R6449의 15개 입력에서 두 채널의 문장 특징 여섯 개 중 끝 두 개를 각각 관련성 추정값과 그 두 배의 tanh로 교체했다. 관련성 추정값은 ±3 이내로 잘랐다. 앞의 네 특징과 두 이력의 반차 두 값, 원래 보기 점수 차는 유지했다. 새 행렬을 학습하고 같은 행렬의 관련성 좌표만 0으로 만든 경우도 계산했다. 기존 R6449의 행렬과 외부 선형·tanh의 가중치는 그대로 재사용했다.
+
+두 시드에서 주 판독과 관련성 제거, 이전 판독과 양쪽 고정 입력 및 정정 검사를 함께 실행했다. Qwen3.5 0.8B Base의 전체 실행은 208.58초였다. 실행 시간에는 진단과 전체 모델 재실행이 섞여 있어 방법별 지연시간 비교에 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_run.py) · [실험 정보](../research/results/rtm-autoresearch-6467-prefix-repair-routing-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6467-prefix-repair-routing-apply-qwen.npz)
+
+### R6468 Gemma에서 같은 두 어댑터를 다시 실행했다
+
+GB10의 Gemma 4 E2B에서 새 행렬과 기존 R6450 행렬을 같은 48개 문장과 두 시드로 비교했다. 회귀의 차원은 모델의 숨은 상태 크기를 따른다. Qwen과 같은 개발 문장과 같은 이력을 주고 가중치는 따로 학습했다. 전체 526.43초에 고정 입력 대조와 복원 검사가 포함된다. GB10과 로컬에서 메타데이터와 원본 배열의 SHA-256이 각각 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_run.py) · [실험 정보](../research/results/rtm-autoresearch-6468-prefix-repair-routing-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6468-prefix-repair-routing-apply-gemma.npz)
+
+### R6469 두 모델의 선택을 채점 전에 고정했다
+
+[판독 고정 커밋](https://github.com/JDeun/relational-tool-memory/commit/6310016972acf38fecdcfd1baf9c25edb09662a0)에 R6477까지의 미채점 선택을 함께 보관했다. 모델별 두 시드와 48개 요청에 대해 각 방식은 4,096가지 이력 조건에서 동작을 골랐다. 주 판독, 비활성, 이전 행렬, 외부 계산 31개, 고정 입력 8개, 관련성만 끈 대조를 합쳐 43개다.
+
+회귀 출력 $s$로 첫 기록만 고르거나 두 기록을 혼합했다. 혼합 가중치 중 하나는 $q=(1+\tanh(s/2))/2$다. 다른 방법은 선형 절단, $s$와 $2s$의 쌍곡탄젠트, 이전 중립 차감 신호와의 혼합을 썼다. 외부 대조에 같은 회귀 출력을 줬고 고정 입력 방식은 마지막 층을 주 방법과 똑같이 한 번 읽었다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6469-prefix-repair-routing-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6469-prefix-repair-routing-policy.npz)
+
+### R6470 관련성 입력으로 두 모델 모두 개선됐지만 직접 계산이 앞섰다
+
+두 출력이 모두 맞을 확률을 실제 도구 출력표와 모의 이력의 조건부 확률로 계산했다. 아래는 두 시드를 같은 비중으로 평균한 값이다. 각 칸의 앞은 기본 환경군, 뒤는 추가 환경군이다.
+
+|방법|Qwen|Gemma|
+|---|---:|---:|
+|비활성|61.38 / 61.38%|61.38 / 61.38%|
+|질문을 무시하고 이력만 비교|69.89 / 69.57%|69.89 / 69.57%|
+|이전 내부 방식|70.20 / 69.84%|69.92 / 69.58%|
+|관련성 좌표만 제거|70.45 / 70.10%|70.13 / 69.79%|
+|새 내부 방식|70.54 / 70.18%|70.46 / 70.12%|
+|고정 입력 후 외부 적용 최고|70.67 / 70.33%|70.70 / 70.37%|
+|회귀 출력의 절반에 tanh로 혼합|70.80 / 70.46%|70.90 / 70.52%|
+|외부 계산 최고|70.83 / 70.48%|70.90 / 70.52%|
+
+최고 대조는 모델·시드·환경군별로 사후에 골랐다. 하나로 고정한 위의 혼합식도 두 모델에서 새 내부 방식의 평균을 넘었다. 8개 조건 모두 비활성 대비 +3%p를 넘었다. 두 종류의 강한 대조 대비 +1%p는 각각 0/8이다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_score.py) · [실험 정보](../research/results/rtm-autoresearch-6470-prefix-repair-routing-score.json) · [원본 배열](../research/results/rtm-autoresearch-6470-prefix-repair-routing-score.npz)
+
+### R6471 개선은 두 기록이 서로 다른 행동을 권할 때 더 컸다
+
+두 시드와 두 환경군을 같은 비중으로 평균했다. 두 기록이 반대 행동을 권하는 경우 Qwen은 65.72%에서 66.17%, Gemma는 65.04%에서 66.07%로 올랐다. 같은 행동을 권하는 경우 Qwen은 74.33%에서 74.55%, Gemma는 74.45%에서 74.51%로 올랐다. 두 기록이 가리키는 설정에서 행동의 부호가 반대이므로 두 이력 추정치의 부호가 같을 때가 행동 충돌이다.
+
+전체에서 이전 행렬 대비 +0.30%p는 6/8, 충돌 구간 +0.50%p는 4/8, 일치 구간 하락 0.20%p 이내는 8/8이다. 같은 새 행렬에서 관련성 좌표만 뺀 대조를 넘은 조건은 7/8이다. 전체 상승분 +0.34%p와 +0.54%p에는 재학습 효과도 섞여 있다. 관련성 좌표만 뺀 대조와의 차이는 +0.09%p와 +0.33%p다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_conflict.py) · [실험 정보](../research/results/rtm-autoresearch-6471-prefix-repair-routing-conflict.json) · [원본 배열](../research/results/rtm-autoresearch-6471-prefix-repair-routing-conflict.npz)
+
+### R6472 관련성 적중 횟수가 같아도 신뢰도를 조절하면 점수가 달라졌다
+
+두 모델 모두 가장 유력한 기록만 쓰는 방법과 $\tanh(s/2)$로 섞는 방법은 요청의 실제 우선순위를 30/48에서 맞혔다. 틀린 기록에 75% 이상을 부여한 건수는 Qwen 18건에서 2건, Gemma 18건에서 0건으로 줄었다. 첫 기록이 우선일 확률의 Brier 점수는 각각 0.375에서 0.219와 0.212로 내려갔다.
+
+혼합에 따라 행동이 Qwen에서 약 11%, Gemma에서 약 12% 바뀌었다. 평균 점수는 각각 +0.93%p와 +1.02%p 올랐다. 외부 혼합식들 사이의 차이다. 그 상승분을 내부 쓰기의 효과에 더하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_focus.py) · [실험 정보](../research/results/rtm-autoresearch-6472-prefix-repair-routing-focus.json) · [원본 배열](../research/results/rtm-autoresearch-6472-prefix-repair-routing-focus.npz)
+
+### R6473 도구를 하나씩 제외해도 외부 계산이 앞섰다
+
+여섯 도구 중 하나를 제외하고 나머지 다섯 도구에서 대조를 다시 고른 결과, 내부 방식과 외부 최고 점수의 차이는 Qwen −0.57~−0.07%p, Gemma −0.75~−0.21%p였다. 고정 입력 최고와의 차이는 Qwen −0.41~+0.02%p, Gemma −0.56~−0.12%p였다. 도구 하나의 영향만으로 외부 계산의 우위를 설명하기 어렵다.
+
+부호 네 가지와 요청을 같은 추출 단위로 묶었다. 512개 이력 쌍 추출에 따른 내부 점수의 표준오차는 0.109~0.126%p, 고정한 우승 대조와의 차이는 0.023~0.041%p였다. 이 값은 문장·도구를 새로 뽑거나 대조를 고르는 과정의 불확실성을 포함하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_cluster.py) · [실험 정보](../research/results/rtm-autoresearch-6473-prefix-repair-routing-cluster.json) · [원본 배열](../research/results/rtm-autoresearch-6473-prefix-repair-routing-cluster.npz)
+
+### R6474 정정 복원과 비활성 문항 보존을 모두 확인했다
+
+개발 도구 18개에서 한 도구의 표적을 모두 뒤집고 교차 예측을 다시 계산했다. 해당 도구에 제공한 값은 두 모델 모두 그대로였다. 모델·행렬 버전·시드마다 24건을 전체 모델로 다시 실행했고, 쓰기와 비활성 대조를 합친 최대 오차는 0.000039 미만이었다.
+
+새 행렬에서 2개 모델 × 2개 시드 × 6개 문장 × 2개 출처 × 128개 이력 쌍으로 6,144건을 검사했다. 한 출처를 바꾸면 매번 내부 상태와 로짓이 바뀌었고 원래 출처를 복구하면 두 배열이 정확히 같아졌다. 이전 행렬에서도 같은 검사를 통과했다. 복구할 근거는 실험에서 제공했다.
+
+일반 문항 24개에서 쓰기를 끄면 모든 선택이 같았다. 새 행렬을 강제로 쓰면 Qwen은 시드별로 10건과 11건, Gemma는 6건씩 선택이 바뀌었다. Qwen은 시드마다 원래 맞힌 문항 중 3개를 틀렸다. 일반 문항에서 언제 스스로 비활성화해야 하는지는 여전히 검증이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6474-prefix-repair-routing-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6474-prefix-repair-routing-audit.npz)
+
+### R6475 도구 출력표로 검산하고 새 쓰기의 채택을 보류했다
+
+R6402의 도구 출력표와 R6441의 방향별 빈도에서 문장과 동작별 성공 확률을 따로 더했다. R6470의 43개 방식과 최대 절대 오차는 $1.67\times 10^{-15}$ 미만이었다. 개선 기준과 내부 고유 이득 기준 모두 미달이다.
+
+새 관련성 계산은 요청당 Qwen 6,144회, Gemma 9,216회의 곱셈 누산과 가중치 6,145개, 9,217개를 추가한다. 이 특징을 쓰는 대조에도 같은 비용을 더한다. 기존 계산에서 내부 방식의 곱셈 누산은 22,039,552회와 114,848,256회, 외부 tanh 판독은 14,448회와 21,680회다. 공통 모델 실행과 정규화 등은 이 수에 들어 있지 않다. 관측을 맞췄어도 외부 방식이 훨씬 적은 추가 계산을 쓸 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_routing_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6475-prefix-repair-routing-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6475-prefix-repair-routing-verify.npz)
+
+### R6476 개발 문장에서 관련성 신호를 줄일 배율을 정했다
+
+[추가 계획](https://github.com/JDeun/relational-tool-memory/commit/f854a8c1d05cd80ee51458532663e7e45af5ea5b)은 개발용 교차 예측을 본 뒤 새 시험의 채점 전에 고정했다. R6465의 추정값 $s$를 ±3 이내로 자르고 초점 표적 $t$에 대한 배율 $\alpha=(s^\top t)/(s^\top s)$를 0과 1 사이로 제한했다. Qwen은 0.2202, Gemma는 0.3305였다. 개발 자료에서 평균 제곱 오차는 Qwen 1.6441에서 0.9442, Gemma 1.1509에서 0.9514가 됐다. 항상 0을 예측하면 1이다. 이 배율을 고른 자료에서 측정한 오차다.
+
+[계산 코드](../research/evaluations/rtm_repair_temper_scale.py) · [실험 정보](../research/results/rtm-autoresearch-6476-prefix-repair-temper-scale.json) · [원본 배열](../research/results/rtm-autoresearch-6476-prefix-repair-temper-scale.npz)
+
+### R6477 두 기록의 권고가 다를 때만 관련성 신호를 약화했다
+
+두 이력이 서로 다른 행동을 지지할 때 관련성 입력이 있는 판독과 그 좌표만 0으로 둔 판독의 보기 점수 차를 $\alpha$와 $1-\alpha$로 섞었다. 일치하면 원래 판독을 유지했다. 반대로 일치할 때만 약화하는 방식과 항상 약화하는 방식도 함께 고정했다. 주 방법의 평균 마지막 층 읽기는 1.5회다. 판독 결과를 저장한 뒤 조합하는 진단이다.
+
+같은 배율의 외부 계산, 중립 문장을 빼고 배율을 조절한 외부 계산, 두 고정 입력을 각각 한 번 읽고 합친 대조도 포함했다. 단일 시드 단위 시험에서 두 시드로 고정된 대조 배열의 크기 오류가 발견돼 실제 시드 수에 맞췄다. 두 시드의 저장된 선택 전체와 중립 점수를 재계산해 원본과 정확히 일치하는 것을 확인한 뒤 [함께 고정했다](https://github.com/JDeun/relational-tool-memory/commit/6310016972acf38fecdcfd1baf9c25edb09662a0).
+
+[계산 코드](../research/evaluations/rtm_repair_temper_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6477-prefix-repair-temper-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6477-prefix-repair-temper-policy.npz)
+
+### R6478 충돌할 때 관련성을 일괄적으로 약하게 만드는 방식은 채택하지 않았다
+
+일치하는 경우 행동은 한 건도 바뀌지 않았다. 두 시드·두 환경군의 평균은 Qwen 70.36%에서 70.28%, Gemma 70.29%에서 70.08%로 떨어졌다. 주 방법이 +0.10%p 개선한 조건은 0/8이다. 두 모델에서 같은 방향의 안정적인 개선을 보이지 못했다. 강한 대조를 넘는 조건과 두 번 읽는 고정 대조를 일관되게 앞서는 조건도 미달이다.
+
+일치할 때만 약화한 방식은 Qwen 70.37%, Gemma 70.33%였다. 항상 약화한 방식은 70.29%, 70.11%였다. 배율을 외부에서 직접 쓴 경우는 70.55%, 70.67%였다. 이들 진단은 같은 표본을 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_temper_score.py) · [실험 정보](../research/results/rtm-autoresearch-6478-prefix-repair-temper-score.json) · [원본 배열](../research/results/rtm-autoresearch-6478-prefix-repair-temper-score.npz)
+
+### R6479 잘못 선택한 기록에서 얻은 이득과 맞는 기록에서 잃은 점수를 분리했다
+
+충돌 구간에서 관련성 추정의 부호가 실제 우선순위와 맞는 요청 30개와 틀린 요청 18개를 사후에 나눴다. 동률은 없었다. 아래 기여도에 각 요청 비중과 충돌 비중 1/2를 모두 곱했다.
+
+|모델|맞힌 요청 내 변화|틀린 요청 내 변화|맞힌 요청의 전체 기여|틀린 요청의 전체 기여|전체 변화|
+|---|---:|---:|---:|---:|---:|
+|Qwen|+0.261%p|−0.857%p|+0.082%p|−0.161%p|−0.079%p|
+|Gemma|−2.337%p|+2.744%p|−0.730%p|+0.514%p|−0.216%p|
+
+Gemma에서는 잘못 짚은 기록에 대한 의존을 줄인 이득보다 제대로 짚은 기록에서의 손실이 더 컸다. Qwen에서는 두 구간의 효과 방향 자체가 달랐다. 관련성 추정기의 부호만으로 어댑터가 그 기록을 얼마나 사용했는지 알 수 없다. 정답으로 나눈 구간을 행동 선택에 쓰지 않았다. R6402로 따로 합산한 최대 오차는 $9\times10^{-16}$ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_temper_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6479-prefix-repair-temper-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6479-prefix-repair-temper-verify.npz)
