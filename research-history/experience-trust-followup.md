@@ -45747,3 +45747,17 @@ R6861은 첫 반전의 빈도를 제공했다. 이제 이전 응답과 검사 �
 과거의 변화 비트 쌍에서 네 가지 빈도를 세었다. 무작위 한 축을 반전시킨 가설과 기존 가설이 가장 다른 여덟 건, 순서상 처음 여덟 건, 모든 사례에서 한 기능씩을 고르는 방식을 비교한다. 앞 두 방식은 한 건에 두 기능을 모두 확인한다. 환경과 방법마다 16회를 썼다. 평가할 요청에서 한 기능을 검사하는 비용은 세 방식에서 추가로 같다.
 
 [계산 코드](../research/evaluations/rtm_repair_poolrisk_design.py) · [실험 정보](../research/results/rtm-autoresearch-6863-prefix-repair-poolrisk-design.json) · [원본 배열](../research/results/rtm-autoresearch-6863-prefix-repair-poolrisk-design.npz)
+
+### R6864 선행 응답으로 빈도를 추정하고 응답 하나를 정정한 뒤 다시 계산했다
+
+[검사 대상을 고정한 뒤](https://github.com/JDeun/relational-tool-memory/commit/fa1c4344eebfef58c84775d4b10aaabedbcec736) 각 방법이 고른 실제 라이브러리 응답에서 전환 비트를 얻었다. 미구매 비트는 −1로 가리고 그 비트의 가능성을 합산했다. 후보 빈도 33개의 우도에서 평균을 구했다. 평가 요청의 검사 대상은 기존 모델의 내부 우선순위를 따라 정했다. 검사 응답을 보기 전에 가능한 두 응답 모두에 대해 다른 기능의 예측을 저장했다.
+
+각 환경에서 상위 여덟 사례 중 행 번호가 가장 작은 건의 첫 기능 응답을 잘못 기록하면 512개 모두에서 평균이 달라졌다. 해당 방식의 두 모델과 두 응답을 합친 조건부 예측 16,384개 중 1,342개가 바뀌었다. 정정된 응답을 다시 읽자 예측과 추정 분포가 모두 원래대로 돌아왔다. 알려진 오류를 정정한 시험이다.
+
+[계산 코드](../research/evaluations/rtm_repair_poolrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6864-prefix-repair-poolrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6864-prefix-repair-poolrisk-policy.npz)
+
+### R6865 이전 빈도와 응답별 우도를 독립적으로 재구성했다
+
+선행 검사 선택 49,152개를 검산하고 공개된 24,576개 비트가 해당 위치에만 있는지 확인했다. 1,536개 변화율 추정의 최대 절대 오차는 3.34×10⁻¹⁶ 미만이다. 두 모델의 검사 대상 8,192개와 가능한 응답에 대한 예측 131,072개가 모두 일치했다. 이는 검산의 계산량이다. 독립 추출 단위는 묶음마다 256개 환경이다.
+
+[계산 코드](../research/evaluations/rtm_repair_poolrisk_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6865-prefix-repair-poolrisk-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6865-prefix-repair-poolrisk-verify.npz)
