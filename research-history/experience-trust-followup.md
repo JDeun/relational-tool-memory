@@ -49919,3 +49919,43 @@ Gemma 4 E2B의 전체 수집 시간은 약 328초였다. 같은 입력에 대해
 앞선 세 시험과 최근 두 시험의 물리적 실행에서 쓰기 위치와 강도가 같은 관계 및 사례 결합 조건을 추출했다. 각 요청과 기록 방향의 조합에 대해 내부 세 방법과 직접 82개 설정의 표결을 고정했다. 표시 순서와 검사 경로를 별도 문항으로 세지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_fiveway_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7294-prefix-repair-fiveway-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7294-prefix-repair-fiveway-policy.npz)
+
+### R7289 중간층에서 강조할 경험을 질문에 따라 골라도 균등 배분을 넘지 못했다
+
+R7285의 새 128문항에서 표기가 정확하면 미사용은 Qwen 66개와 Gemma 65개, 관계만 73개씩, 기존 결합은 77개와 74개, 매번 질문별 전달을 더하면 75개와 74개였다. 배율 2와 1을 고정한 직접 계산은 78개와 73개였다.
+
+오류 분포에서 평균 48.58회 검사했고 두 신뢰도가 모두 75% 이상인 비율은 80.38%였다. 새 방식은 57.24%와 55.74%로, 같은 조건의 균등 전달과의 차이는 −0.006%p와 0%p였다. 기존 결합과 비교하면 −0.658%p와 +0.117%p였고, 같은 관측과 두 순전파를 쓴 직접 대조 중 최고는 59.75%와 59.83%였다. 배율을 시험 뒤에 고른 값이다. 두 모델 모두 채택 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryfit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7289-prefix-repair-queryfit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7289-prefix-repair-queryfit-score.npz)
+
+### R7290 기록을 국소적으로 바꾸고 되돌리자 두 모델 모두 예측이 복원됐다
+
+두 모델에서 세 번째 도구 쌍의 기록만 반전하면 16문항 중 14문항의 선택이 달라졌고 나머지 도구에는 변화가 없었다. 기록을 되돌리면 원래 로짓과 일치했다. 비활성화 전후 일반 질문 24개도 두 모델 모두 같은 로짓이었다. 독립적으로 복원한 중간층과 뒤층 값의 최대 절대 오차는 5.2×10⁻⁹ 미만이었다. Qwen에서 새 방식의 손실 중 0.509%p는 두 표기가 모두 옳았던 경로에서 발생했다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryfit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7290-prefix-repair-queryfit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7290-prefix-repair-queryfit-verify.npz)
+
+### R7292 학습한 관계 특징이 새 도구에서 유용성 예측 오차를 늘렸다
+
+정확한 표기에서 사례가 옳은 방향을 가리키는지 예측할 때, 크기만 쓴 경우와 네 가지 관계 특징도 쓴 경우의 평균 제곱 오차는 Qwen 0.2511과 0.2633, Gemma 0.2490과 0.2627이었다. 가설과 반대로 두 모델 모두 오차가 커졌다. 검사 오류를 포함한 기대 정답률은 새 기준에서 57.45%와 55.69%였다. 크기만 학습한 경우와 차이는 +0.006%p와 −0.051%p였다. 새 기준을 따라가는 직접 대조 중 사후 최고는 60.23%와 60.36%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_fitcase_score.py) · [실험 정보](../research/results/rtm-autoresearch-7292-prefix-repair-fitcase-score.json) · [원본 배열](../research/results/rtm-autoresearch-7292-prefix-repair-fitcase-score.npz)
+
+### R7293 표시 순서별로 고른 실제 동작과 직접 대조를 다시 조합해 검산했다
+
+네 가지 표기 방향과 각 표시의 네 가지 쓰기를 조합한 64가지 경우로 544개 검사 경로의 표결을 대조했다. 계수 및 유용성 추정치 등의 계산 차이는 최대 2.2×10⁻¹⁴ 미만이었다. 네 가지 관계 특징을 더한 모형은 중간 전달을 Qwen 40.79%, Gemma 41.00%에서 생략했다. 이번 선택은 저장한 실제 실행을 재조합했으며 실시간 지연 개선을 보인 실험은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_fitcase_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7293-prefix-repair-fitcase-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7293-prefix-repair-fitcase-verify.npz)
+
+### R7295 과거 경험과 관계를 함께 쓴 효과가 다섯 시험에서 유지됐다
+
+기록이 정확할 때 640문항에서 쓰기를 끄면 Qwen은 327개, Gemma는 321개를 맞혔다. 관계만 쓰면 460개와 462개, 경험도 함께 쓰면 474개와 471개였다. 해당 시험을 뺀 네 시험으로 고른 직접 계산은 478개와 470개였다. 결합은 미사용보다 도구 40쌍 중 각각 29쌍과 31쌍에서 우세했고 각각 5쌍과 6쌍에서 열세였다.
+
+오류 분포에서 검사 없이 결합하면 65.00%와 64.22%, 검사 후 결합하면 67.70%와 66.91%였다. 검사 전후 차이는 다섯 시험 모두 양수였다. 검사 후 같은 자료를 쓴 직접 계산의 다른 네 시험 기반 선택은 68.29%와 66.90%였다. 내부 결합의 차이는 −0.589%p와 +0.011%p에 그쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_fiveway_score.py) · [실험 정보](../research/results/rtm-autoresearch-7295-prefix-repair-fiveway-score.json) · [원본 배열](../research/results/rtm-autoresearch-7295-prefix-repair-fiveway-score.npz)
+
+### R7296 시험을 하나씩 빼고도 검사 후 미사용 대비 이득이 남았다
+
+시험마다 128개 요청에 쓰는 16개 기록 묶음에서 기준 검사 32회를 포함해 평균 47.39회 확인했다. 표기를 바꾼 비율은 21.74%였고 두 표기가 옳을 확률은 가정한 70%에서 77.97%로 높아졌다. 검사 후 내부 결합과 미사용의 차이는 시험을 하나씩 빼도 Qwen 15.75~19.18%p, Gemma 15.30~19.73%p였다. 같은 방식으로 다른 네 시험에서 배율을 고른 직접 대조와 비교하면 Qwen −0.98~−0.23%p, Gemma −0.19~+0.20%p였다. 실행별 표결과 조건별 집계를 재계산했다. 이 범위는 신뢰구간이 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_fiveway_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7296-prefix-repair-fiveway-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7296-prefix-repair-fiveway-verify.npz)
