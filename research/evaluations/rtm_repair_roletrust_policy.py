@@ -93,8 +93,8 @@ def predict(raw, route, weights, coef, grid):
     d, u, z = base.read.layer.rows(64).T
     explicit = np.column_stack([u, u * z])
     plane = src.paired(raw["sharedPlane"])
-    calibrated = vote(plane @ weights)
-    original = vote(plane)
+    calibrated = np.sign(plane @ weights)
+    original = np.sign(plane)
     roles = []
     choices = []
     for h in grid:
@@ -139,7 +139,7 @@ def physical(raw, route, weights, coef):
     delta = margins[:, ::2] - margins[:, 1::2]
     lex = text.lexical(route[:, 0])
     role = np.tanh((coef[0, 0] * delta + coef[0, 3] * lex) / 2)
-    signs = vote(((plane[:, ::2] - plane[:, 1::2]) / 2) @ weights)
+    signs = np.sign(((plane[:, ::2] - plane[:, 1::2]) / 2) @ weights)
     choice = vote(base.old.judge(signs, role, raw["physicalState"][:, ::2, 0], 0.9))
     picked = vote(role)
     checks = np.array(
