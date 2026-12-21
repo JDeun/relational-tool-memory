@@ -46569,3 +46569,17 @@ GB10 CUDA에서 68.40초가 걸렸다. 1,024개 조건의 새 쓰기, 같은 수
 문항별 한 조건에서 개입 부호를 반전하자 64개 선택 중 Qwen은 12개, Gemma는 22개가 바뀌었다. 정정한 뒤 중간 투영, 최종 판독값과 선택이 모두 복원됐고 일반 질문 여섯 건의 우회 출력 차이는 없었다. 따로 계산한 전체 조건 배열과의 최대 점수 차이는 0.000027 미만이며 선택은 같았다.
 
 [계산 코드](../research/evaluations/rtm_repair_relaytest_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6951-prefix-repair-relaytest-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6951-prefix-repair-relaytest-policy.npz)
+
+### R6952 두 블록 뒤 판독은 새 문항에서 기존 기준값 판독보다 낮았다
+
+두 부호의 복원율은 Qwen 62.89%와 61.72%, Gemma 78.13%와 75.00%였다. 두 순서의 점수를 결합하면 요청한 도구를 맞히는 비율은 한 번 판독 대비 Qwen 53.71%에서 67.97%, Gemma 62.70%에서 80.86%로 올랐다. 그러나 최종 기대 적중률은 53.46%와 63.01%로 같은 질문의 기준을 뺀 기존 방식보다 9.78%p와 2.31%p 낮았다. 손상으로 인한 하락은 각각 3.11%p와 9.26%p였다. 사전 예측 중 두 모델 모두에서 충족한 것은 직접 대조보다 앞서기 어렵다는 부분뿐이었다.
+
+같은 질문의 쓰기 제거 출력을 뺀 방식은 부호를 Qwen 100%와 100%, Gemma 100%와 99.41%로 복원했다. 최종 적중률은 63.24%와 65.32%였다. 직접 대조 중 Qwen은 별도 도구 선택 질문이 67.43%, Gemma는 전체 쓰기 제거 후 두 순서 결합이 70.18%였다. 주 비교는 여덟 삭제 비교에서도 모두 열세였다.
+
+[계산 코드](../research/evaluations/rtm_repair_relaytest_score.py) · [실험 정보](../research/results/rtm-autoresearch-6952-prefix-repair-relaytest-score.json) · [원본 배열](../research/results/rtm-autoresearch-6952-prefix-repair-relaytest-score.npz)
+
+### R6953 새 문장의 요청 대상과 라이브러리 응답을 복원한 뒤 26624개 기대값을 검산했다
+
+두 표시에서 도구를 확인하고 실제 라이브러리 호출과 기록의 일치를 확인했다. 이전 설정과 현재 설정의 결합 확률로 잠재 상태를 열거했다. 열세 방식의 기대값, 부호 복원율과 기능별 삭제 비교의 최대 차이는 1.12×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_relaytest_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6953-prefix-repair-relaytest-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6953-prefix-repair-relaytest-verify.npz)
