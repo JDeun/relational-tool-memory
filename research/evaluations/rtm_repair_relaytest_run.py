@@ -102,12 +102,14 @@ def capture(net, tok, ids, prompts, device, adapter, ledger, mode):
     return raw
 
 
-def measure(net, tok, ids, data, device, adapter, tic):
+def measure(net, tok, ids, data, device, adapter, tic, reverse=False):
     out = {}
     ledger = layer.Evidence(adapter.unit).to(device)
     keys = layer.rows(64, data["receipt"])
     np.testing.assert_array_equal(keys, layer.rows(64))
     for mode, stride in (("project", 1), ("add", 1), ("off", 4), ("blank", 8)):
+        if reverse and mode == "project":
+            continue
         ledger.load(keys[::stride].copy())
         prompts = np.repeat(data["prompt"].ravel(), 8 // stride)
         raw = capture(net, tok, ids, prompts, device, adapter, ledger, mode)
@@ -116,7 +118,7 @@ def measure(net, tok, ids, data, device, adapter, tic):
 
     i = np.arange(64)
     first = i * 16 + i % 8
-    selected = np.column_stack([first, first ^ 12]).ravel()
+    selected = np.column_stack([first, first ^ (14 if reverse else 12)]).ravel()
     ledger.load(keys[selected])
     records = []
     snapshots = []
@@ -133,7 +135,7 @@ def measure(net, tok, ids, data, device, adapter, tic):
                 device,
                 adapter,
                 ledger,
-                "project",
+                "add" if reverse else "project",
             )
         )
     out["physicalState"] = np.stack(records)
@@ -143,16 +145,16 @@ def measure(net, tok, ids, data, device, adapter, tic):
     return out
 
 
-def run(name, path, root, out, device="cuda"):
+def run(name, path, root, out, device="cuda", *, study=src, start=6948, reverse=False):
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
     tic = perf_counter()
     j = src.MODELS.index(name)
-    n = 6949 + j
-    dest = out / src.file(n, name).name
+    n = start + 1 + j
+    dest = out / study.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    data = io.load(root / src.DEST.name, PINS[6948])
+    data = io.load(root / study.DEST.name, PINS[start])
     parent = src.base.old
     p = root / parent.file(6899 + j, name).name
     old = io.load(p, PINS[6899 + j])
@@ -174,7 +176,7 @@ def run(name, path, root, out, device="cuda"):
     np.testing.assert_array_equal(adapter.unit.cpu().numpy(), old["unit"])
     versions = [p._version for p in net.parameters()]
     original = before.ordinary(net, tok, device)
-    result = measure(net, tok, ids, data, device, adapter, tic)
+    result = measure(net, tok, ids, data, device, adapter, tic, reverse)
     after = before.ordinary(net, tok, device)
     result["routeLogits"] = before.collect(
         net, tok, ids, data["route"].ravel(), device
@@ -192,8 +194,8 @@ def run(name, path, root, out, device="cuda"):
         dest,
         {
             "run": n,
-            "registration": src.REG,
-            "sources": [PINS[x] for x in (6948, 6899 + j)],
+            "registration": study.REG,
+            "sources": [PINS[x] for x in (start, 6899 + j)],
             "name": name,
             "block": block,
             "read": block + 2,
@@ -206,7 +208,7 @@ def run(name, path, root, out, device="cuda"):
             "hardware": torch.cuda.get_device_name() if device == "cuda" else "CPU",
             "seconds": perf_counter() - tic,
             "forwardRows": {
-                "project": 1024,
+                **({} if reverse else {"project": 1024}),
                 "add": 1024,
                 "off": 256,
                 "blank": 128,
@@ -214,7 +216,12 @@ def run(name, path, root, out, device="cuda"):
                 "ordinary": 12,
                 "physical": 384,
             },
-            "layout": "Flat ticket, order, d, u, z as R6933. Off omits u,z and blank omits d,u,z. Plane after two blocks and hidden at the LM head. Both orders replayed for each of three physical states.",
+            "layout": "Flat ticket, order, d, u, z as R6933. Off omits u,z and blank omits d,u,z. Plane after two blocks and hidden at the LM head. Both orders replayed for each of three physical states."
+            + (
+                " Physical replay uses additive writes with both signs negated in the second display."
+                if reverse
+                else ""
+            ),
         },
         result,
     )
