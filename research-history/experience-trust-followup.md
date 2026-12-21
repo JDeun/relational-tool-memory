@@ -49731,3 +49731,15 @@ CSV·누적과 차분·평일·진법·행렬·문자·용량·파일명 연산�
 R7264의 두 모델 예측을 사용했다. 표기 변경은 검사 전과 채택안이 같은지만 비교했다. 네 가설에 준 확률에서 채택안의 확률을 읽었다. 이 두 값만으로 세 조건의 분기를 결정했다. 실제 정오와 답변 점수는 이 단계에서 쓰지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_retake_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7267-prefix-repair-retake-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7267-prefix-repair-retake-policy.npz)
+
+### R7268 관측한 변경과 신뢰도를 함께 쓰면 손실은 줄지만 항상 확정할 때를 넘지 못했다
+
+표기가 바뀌면 한 정정을 신뢰하고 나머지는 채택안의 확률에 따라 결정했다. 네 가설을 함께 쓴 비율은 7.38%였다. 기대 정답률은 Qwen 68.78%, Gemma 67.97%로 모든 경로에서 네 가설을 합칠 때보다 0.88%p와 0.29%p 높았다. 항상 확정할 때보다는 0.11%p와 0.03%p 낮았으며 같은 분기를 쓰는 직접 설정 최고 69.29%와 69.16%에 미치지 못했다. 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_retake_score.py) · [실험 정보](../research/results/rtm-autoresearch-7268-prefix-repair-retake-score.json) · [원본 배열](../research/results/rtm-autoresearch-7268-prefix-repair-retake-score.npz)
+
+### R7269 경로별 결정과 조건에 따른 비용을 별도 구현으로 확인했다
+
+변경 여부만 보면 네 가설을 유지하는 비율은 78.13%, 확률만 보면 19.57%였다. 두 조건을 함께 쓰면 표시 순서 두 가지를 포함해 질문당 모델 입력 행 수가 평균 2.44개로, 항상 합칠 때의 8개보다 적고 확정할 때의 2개보다 많다. 이미 수집한 표결의 경로별 필요량이며 실제 소요 시간은 측정하지 않았다. 분기 78,336개와 표결값 35,094,528개를 확인했고, 연산별 제외 비교와 점수를 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_retake_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7269-prefix-repair-retake-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7269-prefix-repair-retake-verify.npz)
