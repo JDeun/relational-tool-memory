@@ -42717,3 +42717,234 @@ R6556에서는 두 증분을 미리 합쳐 기존 행렬에 넣어도 비슷한 
 - R6581에서 두 모델의 선택을 고정한다. 주 후보는 방향 불일치에 R6546 갱신을 적용한 1−2q다. 같은 비트로 최근 16회, 전체 누적, 음수 차단과 비교한다. 표지에는 R6546 방식의 p를 적용하고 반전 가정, 치환 가정, 둘의 평균, 반전 후 음수 차단을 비교한다. 모든 출처를 그대로 믿는 경우도 둔다. 모든 방법은 같은 질문별 가중치로 두 출처를 결합한다.
 - R6582의 주 지표는 확인 기회가 없는 요청에서 두 출력이 모두 맞을 기대 확률이다. FRF와 RFR 모두에서 모델·환경군별로 표지를 항상 반전으로 해석하는 방식보다 +0.50%p 이상, FFF에서 −0.10%p 이상이면 방향 확인의 제한적 효과로 판정한다. 두 전환 조건에서 각각 네 표지 방식의 최고보다 +0.10%p 이상이면 더 강한 판정을 내린다. 방향 확인이 반전 고정보다 나을 것으로 예상한다. 같은 방향 비트를 쓰는 최근 16회·누적 방식까지 이길지는 불확실하다.
 - R6583–86은 표지의 식별 한계, 고율 출처에서 전환 후 계수 부호가 맞는 8건 연속 구간의 첫 시점(없으면 240), 구간별 성적, 경로 재표집과 독립 검산을 기록한다. FFF와 RRR은 같은 관측과 표지에서 선택이 완전히 같아야 한다. 이는 방향 확인이 두 기전의 이름을 식별하거나 치환 이전의 개별 경험을 복원한다는 주장이 아니다.
+
+### R6563 두 기억을 더하기 전에 문장을 읽을지 비교할 새 요청을 만들었다
+
+[가설과 채택 기준을 등록했다.](https://github.com/JDeun/relational-tool-memory/commit/095ea74739c283a1855942c5b181b2041d38dbec) 여섯 도구 각각에 [영어](../research/evaluations/rtm_repair_tied_en.py)와 [한국어](../research/evaluations/rtm_repair_tied_ko.py)로 두 쌍씩 썼다. 한 쌍은 같은 두 기능을 언급하면서 순서를 바꿔 우선할 기능이 달라진다. 새 요청은 24쌍 48개다. 시드 656301로 섞고 기존 312개와 같은 문장이 없음을 확인했다. 사전 정의한 문장 쌍의 정보는 학습용 배열에 제공하지 않았다. 도구와 질문 형식은 이전과 같다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_data.py) · [실험 정보](../research/results/rtm-autoresearch-6563-prefix-repair-tied-data.json) · [원본 배열](../research/results/rtm-autoresearch-6563-prefix-repair-tied-data.npz)
+
+### R6564 Qwen에서 새 한영 문장을 읽었다
+
+로컬의 Qwen3.5 0.8B Base에서 새 문장 48개에 먼저 할 일과 나중에 할 일, 두 보기 순서를 조합한 입력 192개를 읽었다. R6429의 가중치 버전과 보기 토큰을 확인하고 기존 기준 문장과 일반 문항의 상태를 재사용했다. CPU 스레드 4개를 사용한 실행 기록은 170.35초다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6564-prefix-repair-tied-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6564-prefix-repair-tied-qwen.npz)
+
+### R6565 Gemma에서 같은 질문 상태를 얻었다
+
+GB10의 Gemma 4 E2B에서 새 문장 48개에 먼저 할 일과 나중에 할 일, 두 보기 순서를 조합한 입력 192개를 읽었다. R6430의 가중치 버전과 보기 토큰을 확인하고 기존 기준 문장과 일반 문항의 상태를 재사용했다. CPU 스레드 4개를 사용한 실행 기록은 55.33초다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6565-prefix-repair-tied-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6565-prefix-repair-tied-gemma.npz)
+
+### R6566 두 출처의 오류율이 불규칙하게 바뀌는 조건을 추가했다
+
+시드 656601로 두 환경군에 16개씩 독립 경로를 그렸다. 한 경로는 48개 요청을 열다섯 번 다르게 섞은 720건이다. R6535와 같은 네 조건에 불규칙한 조건 하나를 더했다. 다섯 조건은 난수와 입력을 공유한다. 115,200건은 32개 경로를 다섯 조건에서 평가한 수다.
+
+|요청 순번을 0부터 셀 때|첫 출처 반전율|둘째 출처 반전율|
+|---|---:|---:|
+|0~130|10%|28%|
+|131~309|73%|7%|
+|310~396|9%|9%|
+|397~620|16%|68%|
+|621~719|6%|34%|
+
+홀수 경로는 두 출처를 맞바꿨다. 새 조건도 오류가 나면 방향이 뒤집힌다는 가정은 유지한다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_stream.py) · [실험 정보](../research/results/rtm-autoresearch-6566-prefix-repair-tied-stream.json) · [원본 배열](../research/results/rtm-autoresearch-6566-prefix-repair-tied-stream.npz)
+
+### R6567 확인한 원본과 신뢰도를 여섯 입력 방식에 똑같이 제공했다
+
+질문이 두 출처 중 어느 쪽을 더 필요로 하는지 R6465의 추정기를 거쳐 R6536과 같은 방식으로 읽었다. 두 요청마다 한 번, 한 출처의 원본을 확인했다. 최근 16회의 확인 이력과 질문을 보고 선택하되 25%는 무작위로 탐색하고 동률도 무작위로 정했다.
+
+확인한 출처는 곧바로 정정했다. 확인하지 못한 출처에는 R6546의 갱신을 적용했다. 매 요청마다 기존 분포를 95/96만큼 유지하고 1/96만큼 초기 분포로 되돌린 다음, 이전까지 얻은 정보로 추정한 오류율 q에 따라 기여를 1−2q배 했다. 이때 원본 확인 이력은 모델 안에서 모든 쓰기 방식과 대조군에 공통이다. 신뢰도는 모델 밖에서 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_trust.py) · [실험 정보](../research/results/rtm-autoresearch-6567-prefix-repair-tied-trust.json) · [원본 배열](../research/results/rtm-autoresearch-6567-prefix-repair-tied-trust.npz)
+
+### R6568 Qwen에서 두 가지 축약과 관련성 완화를 교차했다
+
+R6517의 분리된 15차원 입력과 기존 가중치를 유지한 대조를 두었다. [계산 순서 두 가지](../research/evaluations/rtm_repair_tied_fusion.py)를 추가했다. 한 방식은 개별 경험과 관계 기억 각각의 기여에 대응하는 문장 특징을 곱한 뒤 합한다. 다른 방식은 두 기억의 기여를 먼저 합하고 문장 특징의 평균을 곱한다. 둘은 차원이 같고 후자에만 두 기억의 교차항이 생긴다.
+
+세 입력 각각에서 관련성 z와 tanh(2z)를 쓰거나, z는 유지하고 마지막 특징을 tanh(z/2)로 바꿨다. 새 다섯 조합은 144개 훈련 문장과 시드별 4,096행으로 학습했다. 시드는 644801·644802, 배치는 32행, 갱신은 128번, Adam 학습률은 0.003이다. 각 조합의 외부 선형·tanh 대조도 동일 자료로 학습했다. 동결한 Qwen3.5 0.8B Base에서 총 441.28초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_run.py) · [실험 정보](../research/results/rtm-autoresearch-6568-prefix-repair-tied-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6568-prefix-repair-tied-apply-qwen.npz)
+
+### R6569 Gemma에 같은 여섯 가지 쓰기 방식을 적용했다
+
+GB10의 Gemma 4 E2B에서 기존 R6518의 가중치를 쓴 대조와 새 조합 다섯 가지를 평가했다. R6568과 같은 시드·학습 행·손실·예산을 사용했다. 두 모델은 질문별 가중치를 독립적으로 읽으므로 어떤 원본을 확인하는지는 다를 수 있다. 한 모델 내에서는 모든 후보와 대조가 동일한 관측에 접근했다. CPU 스레드 4개로 737.28초가 걸렸다. GB10과 로컬의 실험 메타데이터와 배열 해시를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_run.py) · [실험 정보](../research/results/rtm-autoresearch-6569-prefix-repair-tied-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6569-prefix-repair-tied-apply-gemma.npz)
+
+### R6570 두 모델에서 채점 전에 모든 조치 선택을 고정했다
+
+[두 시드와 여섯 쓰기 방식의 선택을 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/fea6eca7321d288afc192ff201690d19bfa4d3c9) 각각 모델 내부 쓰기, 비활성, 외부 직접 계산 29개와 고정 입력 대조 4개로 총 35개다. 질문별로 기록을 섞는 대조, 관련성을 무시하는 대조, 같은 입력의 학습형 선형·tanh 대조를 포함한다. 고정 입력 대조는 현재 기록을 내부에 쓰지 않고 같은 모델에서 고정 입력을 읽은 뒤 밖에서 현재 관측과 결합한다.
+
+R6567과 달리 채점에는 원본과 요청의 정답이 필요하다. 선택 단계와 채점 단계를 분리했다. 직접 계산과 고정 입력 최고치는 각 조건을 본 뒤 고른 비교 기준이다. 모든 조건에서 미리 한 정책을 골라 사용할 때의 점수로 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6570-prefix-repair-tied-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6570-prefix-repair-tied-policy.npz)
+
+### R6571 더 작은 쓰기 행렬의 성능이 안정 조건에서 흔들렸다
+
+주 후보는 두 기억의 기여를 합친 뒤 평균 문장 특징을 곱하고 관련성 특징을 완화한 8차원 입력이다. 같은 도구에서 두 출력이 모두 맞을 기대 확률을 두 학습 시드와 두 환경군에서 평균했다. 직접 계산 최고와 고정 입력 최고는 개별 셀마다 여섯 입력과 해당 대조 중 최고를 골라 평균했다.
+
+|모델과 방법|안정|완만|강한 변화|빠른 변화|불규칙|
+|---|---:|---:|---:|---:|---:|
+|Qwen 비활성|61.461%|61.461%|61.461%|61.461%|61.461%|
+|Qwen 기존 15차원|70.229%|68.780%|69.100%|67.401%|68.538%|
+|Qwen 주 후보|70.391%|68.911%|69.264%|67.475%|68.706%|
+|Qwen 직접 계산 최고|70.557%|69.026%|69.377%|67.531%|68.762%|
+|Qwen 고정 입력 최고|70.418%|68.934%|69.260%|67.538%|68.739%|
+|Gemma 비활성|61.478%|61.478%|61.478%|61.478%|61.478%|
+|Gemma 기존 15차원|69.092%|67.815%|68.168%|66.517%|67.501%|
+|Gemma 주 후보|68.993%|67.922%|68.222%|66.717%|67.662%|
+|Gemma 직접 계산 최고|69.850%|68.422%|68.715%|67.071%|68.123%|
+|Gemma 고정 입력 최고|69.624%|68.389%|68.652%|67.034%|68.087%|
+
+성능 개선 기준은 40개 셀 가운데 32개를 통과했다. 소형화 기준은 38개다. Gemma의 안정 조건에서 시드 644802의 두 환경군이 기존보다 각각 0.211%p, 0.123%p 낮았다. 따라서 주 후보는 두 판정 모두 미달이다.
+
+강한 변화와 불규칙 조건의 16개 셀에서 비활성 대비 +3%p 기준은 전부 통과했다. 직접 계산 최고와 고정 입력 최고 대비 각각 +1%p는 두 대조 모두 0/16이다. 주 후보와 같은 입력의 대조끼리만 비교해도 통과 수는 같았다. 단일 직접 방식 routeHalf로 고정하면 강한 변화에서 Qwen 69.217%, Gemma 68.567%다. 이 경우 Qwen의 평균은 주 후보가 0.047%p 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_score.py) · [실험 정보](../research/results/rtm-autoresearch-6571-prefix-repair-tied-score.json) · [원본 배열](../research/results/rtm-autoresearch-6571-prefix-repair-tied-score.npz)
+
+### R6572 같은 크기의 두 축약 방식은 모델별로 차이가 났다
+
+기존 15차원에서 출처별 반차와 기억별 곱을 각각 합치는 8차원 방식으로 바꾸면 강한 변화에서 Qwen +0.053%p, Gemma +0.059%p였다. 관련성 특징은 원래대로 유지한 비교다. 같은 8차원에서 기여를 먼저 합하도록 바꾸면 각각 +0.107%p, −0.012%p가 추가됐다. 여기서 관련성만 완화하면 각각 +0.005%p, +0.006%p였다. 불규칙한 변화에서 마지막 완화 효과는 +0.014%p와 +0.052%p였다.
+
+여섯 조합을 모두 본 뒤에 찾은 탐색 결과도 남긴다. 기억별로 문장 특징을 곱한 뒤 더한 8차원은 관련성 특징을 원래대로 두면 기존 대비 최악의 하락이 0.052%p, 완화하면 0.038%p였다. 둘 다 40개 셀에서 0.10%p 하락 한도 안이다. 사전에 정한 주 후보는 기여를 먼저 합치는 방식이었다. 다음 독립 시험에서 이 두 대조를 검증해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_factor.py) · [실험 정보](../research/results/rtm-autoresearch-6572-prefix-repair-tied-factor.json) · [원본 배열](../research/results/rtm-autoresearch-6572-prefix-repair-tied-factor.npz)
+
+### R6573 쓰기 방법에 따른 선택 변화가 두 출처의 충돌에 집중됐다
+
+강한 변화에서 두 출처가 서로 다른 동작을 지지한 요청은 Qwen 50.41%, Gemma 50.23%였다. 두 출처가 상충하면서 기존 15차원과 주 후보의 선택이 달랐던 요청은 전체의 각각 5.39%, 7.33%다. 일치한 요청에서 달라진 몫은 0.13%, 0.31%였다.
+
+Gemma의 상충 구간에서는 기대 성공률이 높아진 선택이 전체의 3.51%, 낮아진 선택이 3.82%였다. 바뀐 선택마다 정답 확률 차이가 달라 순효과는 +0.023%p였다. 불규칙한 변화에서도 상충 구간이 Qwen +0.146%p, Gemma +0.121%p를 기여했다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_conflict.py) · [실험 정보](../research/results/rtm-autoresearch-6573-prefix-repair-tied-conflict.json) · [원본 배열](../research/results/rtm-autoresearch-6573-prefix-repair-tied-conflict.npz)
+
+### R6574 미래의 결과와 확인하지 않은 기록을 바꿔 선택을 검산했다
+
+관측된 이력을 그대로 두고 원본을 열지 않은 곳의 손상 표지를 전부 바꿔도 확인 대상과 응답, 신뢰도가 같았다. 후반 360건의 응답을 바꾸어도 전반부는 같았다. 모든 경로에서 720건 중 정확히 360건을 확인했다. [순차 검산기](../tests/test_repair_drift_reference.py)와 [확인 간격을 이용한 확률 검산기](../tests/test_repair_drift_belief.py)로 다시 계산했을 때 최대 차이는 2.00×10⁻¹⁵ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6574-prefix-repair-tied-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6574-prefix-repair-tied-audit.npz)
+
+### R6575 도구 출력표로 모든 판독 경로의 보상을 다시 계산했다
+
+R6402의 도구 출력별 보상표와 R6441의 손상 전 이력별 방향 확률을 사용했다. [독립 검산기](../tests/test_repair_drift_reward.py)는 정답에 필요한 출처를 정하고 가능한 두 방향에서 동작별 보상을 평균한다. 동점은 양쪽을 절반씩 택한다.
+
+두 모델과 두 학습 시드, 여섯 입력, 35개 판독, 다섯 조건, 32개 경로의 조합 134,400개에서 R6571과의 차이는 최대 2.23×10⁻¹⁶ 미만이다. 실제 도구의 출력표를 재사용한 기대값 계산이며 독립 사용자 134,400명이 참여한 시험으로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6575-prefix-repair-tied-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6575-prefix-repair-tied-verify.npz)
+
+### R6576 직접 계산과의 차이는 Gemma에서 더 컸다
+
+같은 경로를 모든 후보에서 함께 뽑았다. 환경군과 첫 손상 출처를 구분해 10,000번 반복했다. 두 환경군을 평균한 뒤 모델·시드마다 가장 높은 직접 계산을 다시 고르고 시드를 평균했다. 따라서 R6571의 셀별 최고를 먼저 구하는 방식과 수치가 조금 다를 수 있다.
+
+|주 후보에서 뺀 방법|강한 변화 평균 차이와 95% 구간|불규칙한 변화 평균 차이와 95% 구간|
+|---|---:|---:|
+|Qwen 기존 15차원|+0.165%p [0.114, 0.216]|+0.168%p [0.122, 0.214]|
+|Gemma 기존 15차원|+0.054%p [−0.013, 0.122]|+0.161%p [0.102, 0.219]|
+|Qwen 직접 계산 최고|−0.112%p [−0.173, −0.047]|−0.057%p [−0.120, −0.008]|
+|Gemma 직접 계산 최고|−0.453%p [−0.555, −0.393]|−0.461%p [−0.572, −0.362]|
+
+구간은 고정한 문장·도구·학습 시드와 모의 오류 과정에서 경로를 바꾼 불확실성만 반영한다. 여러 비교를 동시에 보정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_uncertainty.py) · [실험 정보](../research/results/rtm-autoresearch-6576-prefix-repair-tied-uncertainty.json) · [원본 배열](../research/results/rtm-autoresearch-6576-prefix-repair-tied-uncertainty.npz)
+
+### R6577 쓰기 행렬은 작아졌고 마지막 층의 계산은 대부분 남았다
+
+저장한 가중치를 다시 불러와 내부 행렬의 원소 수와 외부 tanh의 가중치·편향을 셌다.
+
+|모델|내부 행렬 15차원 → 8차원|8차원 외부 tanh 파라미터|내부 밀집 곱누산 감소율|
+|---|---:|---:|---:|
+|Qwen|15,360 → 8,192|8,191|0.0325%|
+|Gemma|23,040 → 12,288|12,281|0.0094%|
+
+줄어든 46.7%는 쓰기 행렬의 파라미터 수에만 적용된다. 같은 두 보기 순서를 마지막 층에서 읽으므로 그 계산량은 그대로다. 공통 질문 처리, 신뢰도 갱신과 별도 관련성 추정 비용은 표에서 제외했다. 이 값만으로 전체 모델이 46.7% 빨라지거나 메모리 사용량이 그만큼 줄었다고 결론 낼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_budget.py) · [실험 정보](../research/results/rtm-autoresearch-6577-prefix-repair-tied-budget.json) · [원본 배열](../research/results/rtm-autoresearch-6577-prefix-repair-tied-budget.npz)
+
+### R6578 정정 후 복원과 일반 문항에서의 비활성 경로를 확인했다
+
+모델 2개·입력 6개·시드 2개 각각에서 전체 모델을 통해 24건을 재실행했다. 총 576건의 선택지 로짓과 저장된 마지막 층 계산의 최대 차이는 0.0000343 미만이었다. 입력 변화량과 원래 벡터 크기의 비율은 수치 오차를 포함해 최대 0.10000004였다.
+
+각 모델·입력·시드에서 여섯 요청을 골라 두 출처 각각 128회씩 바꿨다. 총 36,864건에서 잘못된 입력으로 은닉 상태와 로짓이 변했고 원래 근거로 정정하자 두 값이 모두 정확히 복원됐다. 일반 문항 24개에서 쓰기를 끄면 모든 설정의 선택이 그대로였다. 주 후보를 강제로 켜면 두 시드 합계 48회 중 Qwen 31회, Gemma 16회 선택이 달라졌다. 그중 기존에 맞다가 틀린 경우는 각각 9회와 3회였다. 어떤 요청에서 기억을 켜야 하는지 자동으로 가려내는 기능은 이 결과로 보장되지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_tied_general.py) · [실험 정보](../research/results/rtm-autoresearch-6578-prefix-repair-tied-general.json) · [원본 배열](../research/results/rtm-autoresearch-6578-prefix-repair-tied-general.npz)
+
+### R6579 재기록 사실은 같고 원본만 달라지는 네 조건을 만들었다
+
+[등록한 조건](https://github.com/JDeun/relational-tool-memory/commit/ac0bb55d25bc4beac0eb302c4afbdf883f104f69)에 따라 R6441의 두 환경군에서 각각 독립 경로 48개를 다시 뽑았다. 시드는 657901이다. R6532의 48개 문장을 매 경로에 15회씩 뒤섞어 720번 제시했다. 네 조건은 관측·재기록 여부·확인 기회·확인 출처·요청 순서를 공유했다. 한 출처의 재기록률은 82%, 다른 출처는 4%다. 어느 쪽이 자주 바뀌는지는 경로마다 교대했다.
+
+세 구간은 각 240건이다. F는 재기록 때 방향만 뒤집는 경우다. R은 재기록 때 같은 분포에서 독립적으로 이력을 다시 뽑는다. R에서는 원본과 방향이 우연히 같을 수도 있다. FFF·RRR은 방식이 고정되고 FRF·RFR은 두 번 바뀐다. 관측을 먼저 뽑고 가능한 원본을 역으로 구성했다. R6583에서 이 구성의 대칭성을 검산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_substitute_stream.py) · [실험 정보](../research/results/rtm-autoresearch-6579-prefix-repair-substitute-stream.json) · [원본 배열](../research/results/rtm-autoresearch-6579-prefix-repair-substitute-stream.npz)
+
+### R6580 한 출처에 한 가지 질문만 허용했다
+
+두 요청 중 임의의 한 요청에 대해서만 두 출처 중 하나를 균등하게 골랐다. 한 방법은 재기록이 있었는지, 다른 방법은 지금 보이는 방향이 원본과 다른지 확인했다. 두 질문을 동시에 쓰는 방법은 없다. 각 방법이 받은 결과는 경로당 360비트다. 표지와 방향 중 무엇을 확인할지에 따라 정보 내용이 달라지는 효과를 보려는 비교다. 같은 응답 크기로 실제 서비스에서 같은 비용이 든다고 가정할 근거는 없다.
+
+확인 대상은 모든 방법에서 같고 응답은 해당 요청의 선택 이후에 반영했다. 이 자료에는 미확인 원본과 기전의 변화 시점이 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_substitute_check.py) · [실험 정보](../research/results/rtm-autoresearch-6580-prefix-repair-substitute-check.json) · [원본 배열](../research/results/rtm-autoresearch-6580-prefix-repair-substitute-check.npz)
+
+### R6581 확인한 한 비트를 다음 요청부터 반영했다
+
+동결한 Qwen과 Gemma에서 R6536의 질문별 출처 가중치만 가져왔다. 방향 불일치 확률 q를 R6546으로 추적해 각 기록의 기여에 1−2q를 곱했다. 같은 비트로 최근 16회, 전체 이력, 음수 차단을 비교했다. 재기록 확률 p에는 1−2p, 1−p, 두 계수의 평균, 첫 계수의 음수 차단을 적용했다. 아홉 번째 방법은 원래 기록을 그대로 썼다.
+
+[여기서 모든 선택을 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/bf9460ddd149c30e781206afcbe69ebbd8b78eba) 이번 비교는 질문을 해석한 뒤 모델 밖에서 두 기록을 합친다. 내부 어댑터의 우열은 R6571에서 따로 다룬다.
+
+[계산 코드](../research/evaluations/rtm_repair_substitute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6581-prefix-repair-substitute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6581-prefix-repair-substitute-policy.npz)
+
+### R6582 방향 확인으로 평균 점수가 올랐지만 사전 기준에 미달했다
+
+확인 기회가 **없었던** 요청에서 두 출력이 모두 맞을 기대 확률이다. 경로당 360건이며 두 환경군을 평균했다.
+
+|확인 방법과 모델|FFF|RRR|FRF|RFR|
+|---|---:|---:|---:|---:|
+|Qwen 재기록을 반전으로 간주|68.242%|66.249%|67.532%|66.959%|
+|Qwen 방향 확인과 분포 갱신|68.242%|67.484%|67.887%|67.531%|
+|Qwen 방향 확인과 최근 16회|68.243%|67.466%|67.912%|67.593%|
+|Gemma 재기록을 반전으로 간주|68.149%|66.310%|67.517%|66.942%|
+|Gemma 방향 확인과 분포 갱신|68.149%|67.516%|67.858%|67.551%|
+|Gemma 방향 확인과 최근 16회|68.143%|67.523%|67.862%|67.606%|
+
+FRF와 RFR에서 방향 확인의 이득은 반전 가정 대비 8개 셀 모두 양수였다. +0.50%p를 넘은 곳은 3개였다. FFF에서 동률인 네 셀을 합쳐 첫 기준은 7/12다. 각 셀에서 네 표지 방식 중 최고보다 +0.10%p 높아야 하는 두 번째 기준은 7/8이다. RFR의 Qwen 한 환경군이 +0.060%p에 그쳤다. 어느 기준도 전부 통과하지 못했다. 최근 16회가 두 전환 조건의 모델별 평균 네 곳 모두에서 주 후보보다 조금 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_substitute_score.py) · [실험 정보](../research/results/rtm-autoresearch-6582-prefix-repair-substitute-score.json) · [원본 배열](../research/results/rtm-autoresearch-6582-prefix-repair-substitute-score.npz)
+
+### R6583 같은 재기록 표지가 반대 방향을 뜻할 수 있다
+
+관측 이력 h와 뒤집은 이력의 주변확률은 같다. 방향별 결합확률의 차이 D(h)는 뒤집으면 부호가 바뀌고 모든 이력에 대해 더하면 0이다. 재기록 확률 p가 관측과 독립일 때 F의 조건부 방향 평균에는 1−2p가 곱해진다. R의 독립 표본은 평균 0이므로 1−p가 곱해진다. 각 이력의 결합확률로 다시 계산한 최대 오차는 1.74×10⁻¹⁸ 미만이었다.
+
+p가 82%일 때 F는 −0.64, R은 +0.18이다. 재기록 표지와 관측만 같으면 임의의 동일한 결정 규칙에 같은 난수를 줄 때 매 시점의 선택도 같다. 실제 네 표지 방식은 네 조건에서 모두 같은 선택을 했다. 한편 고율 출처의 방향 불일치는 F에서 약 82%, R에서 약 41%였다. 방향을 물으면 믿을 정도를 추정할 수 있지만 이 비트 하나로 임의의 손상 원인을 확정할 수는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_substitute_identify.py) · [실험 정보](../research/results/rtm-autoresearch-6583-prefix-repair-substitute-identify.json) · [원본 배열](../research/results/rtm-autoresearch-6583-prefix-repair-substitute-identify.npz)
+
+### R6584 방향이 바뀐 뒤 다시 믿기까지 지연이 있었다
+
+전환 직후를 0으로 두고 고율 출처에 적용한 계수 부호가 8건 연속 맞는 첫 구간의 시작을 측정했다. 주 후보에서 FRF의 두 전환은 중앙값 17건과 26.5건, RFR은 26건과 23.5건이었다. 240건 안에 해당 구간이 없던 경로는 없었다. 각 전환 뒤 전체 구간에서 부호가 맞는 비율은 80.5~85.9%였다.
+
+이 수치는 고율 출처의 평균 방향에 관한 지표다. 8건 연속 기준을 채운 뒤에도 잘못된 방향을 사용할 수 있다. 무관한 기록으로 바뀌기 전의 원본을 복원한 횟수로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_substitute_phase.py) · [실험 정보](../research/results/rtm-autoresearch-6584-prefix-repair-substitute-phase.json) · [원본 배열](../research/results/rtm-autoresearch-6584-prefix-repair-substitute-phase.npz)
+
+### R6585 경로별로 다시 뽑아도 방향 확인의 평균 이득이 남았다
+
+환경군과 고율 출처별로 720건짜리 경로를 통째로 10,000번 재표집했다. 재기록을 항상 반전으로 간주한 방식과 비교한 평균 차이와 95% 백분위 구간은 다음과 같다.
+
+|모델|FRF|RFR|
+|---|---:|---:|
+|Qwen|+0.355%p [0.260, 0.452]|+0.573%p [0.464, 0.681]|
+|Gemma|+0.341%p [0.259, 0.421]|+0.609%p [0.498, 0.722]|
+
+두 환경군을 평균한 뒤 표지 방식 중 최고를 다시 고르면 RFR의 차이는 Qwen +0.095%p, Gemma +0.116%p였다. 이 구간은 문장과 도구를 고정한 개별 비교용이다. 환경군별로 적용한 R6582의 채택 기준을 대체하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_substitute_uncertainty.py) · [실험 정보](../research/results/rtm-autoresearch-6585-prefix-repair-substitute-uncertainty.json) · [원본 배열](../research/results/rtm-autoresearch-6585-prefix-repair-substitute-uncertainty.npz)
+
+### R6586 현재 답을 미리 쓰지 않았는지 독립적으로 검산했다
+
+재기록 여부와 방향 불일치를 각각 원본에서 다시 읽었다. [독립 검산기](../tests/test_repair_substitute_reference.py)는 출처별 확인 순번과 누적합, 마지막 확인 뒤 흐른 시간으로 신뢰도를 다시 계산했다. 가중치의 최대 차이는 2.00×10⁻¹⁵ 미만이다. 다섯 시점에서 현재와 이후의 응답을 모두 뒤집어도 그 시점까지 사용한 가중치는 그대로였다.
+
+R6402의 실제 도구 출력별 성공률과 R6441의 원본 방향 분포로 확인 기회가 없는 360건씩을 다시 계산했다. 전 경로 점수의 최대 차이는 1.12×10⁻¹⁶ 미만이다. 재기록 과정과 요청 순서는 모의 자료다.
+
+[계산 코드](../research/evaluations/rtm_repair_substitute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6586-prefix-repair-substitute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6586-prefix-repair-substitute-verify.npz)
