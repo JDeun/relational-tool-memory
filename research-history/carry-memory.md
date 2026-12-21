@@ -5932,6 +5932,50 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6382-가중된-개입의-동률과-성공-확률을-다시-계산했다)에서 검산 결과를 확인한다.
 
+## R6383 원인 후보를 늘린 뒤 가능한 쓰기 값을 계산했다
+
+[검증 기록](experience-trust-followup.md#r6383-원인-후보를-늘린-뒤-가능한-쓰기-값을-계산했다)에서 채널 계산을 확인한다.
+
+## R6384 여섯 패키지에서 업무 상황을 바꾼 새 요청을 준비했다
+
+[검증 기록](experience-trust-followup.md#r6384-여섯-패키지에서-업무-상황을-바꾼-새-요청을-준비했다)에서 문장 구성을 확인한다.
+
+## R6385 맥에서 Qwen3.5 0.8B Base의 쓰기를 다시 실행했다
+
+[검증 기록](experience-trust-followup.md#r6385-맥에서-qwen35-08b-base의-쓰기를-다시-실행했다)에서 동결 모델 실행을 확인한다.
+
+## R6386 GB10에서 Gemma 4 E2B의 쓰기를 다시 실행했다
+
+[검증 기록](experience-trust-followup.md#r6386-gb10에서-gemma-4-e2b의-쓰기를-다시-실행했다)에서 동결 모델 실행을 확인한다.
+
+## R6387 문장과 관측마다 내부와 외부의 선택을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6387-문장과-관측마다-내부와-외부의-선택을-고정했다)에서 판독별 선택을 확인한다.
+
+## R6388 결합으로 동시 성공 확률이 올랐지만 외부 최고에 미달했다
+
+[검증 기록](experience-trust-followup.md#r6388-결합으로-동시-성공-확률이-올랐지만-외부-최고에-미달했다)에서 결합 및 개입의 판정을 확인한다.
+
+## R6389 응답별 점수와 독립적인 확률 계산을 비교했다
+
+[검증 기록](experience-trust-followup.md#r6389-응답별-점수와-독립적인-확률-계산을-비교했다)에서 검산 결과를 확인한다.
+
+## R6390 같은 원인 구성에서 출처의 신뢰도만 바꿨다
+
+[검증 기록](experience-trust-followup.md#r6390-같은-원인-구성에서-출처의-신뢰도만-바꿨다)에서 신뢰도만 바꾼 차이를 확인한다.
+
+## R6391 같은 문장을 먼저 읽고 방향만 따로 적용하는 대조를 고정했다
+
+[검증 기록](experience-trust-followup.md#r6391-같은-문장을-먼저-읽고-방향만-따로-적용하는-대조를-고정했다)에서 분리 판독 대조를 확인한다.
+
+## R6392 문장과 경험을 분리한 대조에서 모델마다 다른 결과가 나왔다
+
+[검증 기록](experience-trust-followup.md#r6392-문장과-경험을-분리한-대조에서-모델마다-다른-결과가-나왔다)에서 분리 판독 결과를 확인한다.
+
+## R6393 검사 방향의 개선이 최종 출력에 얼마나 반영되는지 구했다
+
+[검증 기록](experience-trust-followup.md#r6393-검사-방향의-개선이-최종-출력에-얼마나-반영되는지-구했다)에서 현재 조건의 정보 한계를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8071,6 +8115,17 @@ python research/evaluations/rtm_repair_cause_confirm.py
 python research/evaluations/rtm_repair_cause_balance.py
 python research/evaluations/rtm_repair_cause_shift.py
 python research/evaluations/rtm_repair_cause_check.py
+python research/evaluations/rtm_repair_transfer_channel.py
+python research/evaluations/rtm_repair_transfer_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_transfer_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_transfer_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_transfer_policy.py
+python research/evaluations/rtm_repair_transfer_score.py
+python research/evaluations/rtm_repair_transfer_verify.py
+python research/evaluations/rtm_repair_transfer_trust.py
+python research/evaluations/rtm_repair_transfer_separate.py
+python research/evaluations/rtm_repair_transfer_product.py
+python research/evaluations/rtm_repair_transfer_bound.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
