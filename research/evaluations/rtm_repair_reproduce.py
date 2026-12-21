@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–7065 from the thirty-three frozen backbone captures."""
+"""Read-only replay of R6879–7071 from the thirty-five frozen backbone captures."""
 
 import json
 from importlib import import_module
@@ -54,6 +54,7 @@ ROUNDS = (
     ("casewrite", ("data", "qwen", "gemma", "policy", "score", "verify")),
     ("casetransfer", ("data", "qwen", "gemma", "policy", "score", "verify")),
     ("exampleprobe", ("policy", "score", "verify")),
+    ("iodelta", ("data", "qwen", "gemma", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -89,6 +90,8 @@ CAPTURES = {
     7053,
     7058,
     7059,
+    7067,
+    7068,
 }
 
 

@@ -47752,3 +47752,21 @@ GB10에서 22번 블록 직전의 상태를 썼다. 과거 10,446토큰, 보정 
 다섯째 쌍만 바꾸면 그 쌍의 여덟 선택만 바뀌었다. 국소 반전과 두 차례 복원에서 각 기준 로짓과 최대 차이는 0이었다. 여섯 우회 질문도 변화가 없었다. 시험당 표시 두 순서의 모델 출력을 허용하고 세 종류의 키를 같은 계산에서 읽었다. 문자 계산과 회귀 비용은 모델 토큰에 포함하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_iodelta_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7069-prefix-repair-iodelta-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7069-prefix-repair-iodelta-policy.npz)
+
+### R7070 입력과 결과의 차이를 읽을 수 있어도 쓰기 이득은 없었다
+
+주 조건의 쓰기 제거는 Qwen과 Gemma 모두 50.00%였다. 차이 키로 내부에 쓰자 Qwen은 48.59%, Gemma는 51.41%였다. 본문 키로 쓰면 둘 다 50.00%였다. 쓰기 자체의 유용성과 본문 대비 개선은 두 모델에서 사전 기준에 미달했다.
+
+차이 점수만으로 기능을 고른 경우 Qwen 66.88%, Gemma 61.25%였다. 본문 점수만 쓴 62.66%, 55.63%보다 각각 4.22%p와 5.63%p 높았다. 직접 대조에서 Qwen은 차이 점수가, Gemma는 문자 통계 64.06%가 최고였다. 내부 쓰기를 포함해 보정하면 62.66%, 61.25%로 각 최고 대조보다 4.22%p, 2.81%p 낮았다. 쓰기 전 로짓과 같은 네 점수로 보정한 직접 대조와 주 방식은 정확한 표기에서 두 모델 모두 64개 선택이 전부 일치했다. 고유 이득 기준도 통과하지 못했다.
+
+연결을 적용하기 전 동일 입력의 두 기능을 모두 맞힌 개수는 32쌍 중 쓰기 제거 0·1쌍, 내부 쓰기 0·3쌍, 차이 점수 14·10쌍, 문자 통계 15·15쌍, 주 방식 14·9쌍이었다. 역할 판별에 쓸 수 있는 관계 정보가 최종 답변으로 옮겨지지 않는 문제가 남았다. 이전 시험과는 입력과 과거 사례가 모두 다르므로 이전 시험에 대한 개선 폭으로 읽지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_iodelta_score.py) · [실험 정보](../research/results/rtm-autoresearch-7070-prefix-repair-iodelta-score.json) · [원본 배열](../research/results/rtm-autoresearch-7070-prefix-repair-iodelta-score.npz)
+
+### R7071 부호 있는 실제 쓰기와 짝지은 요청을 재구성했다
+
+[입력 묶음과 물리 계산 검산](../research/evaluations/rtm_repair_iodelta_check.py)은 실제 함수를 다시 실행하고, 저장한 토큰 구간별 평균에서 쌍을 제외한 쓰기 방향과 세 점수, 부동소수점 반올림을 거친 쓰기 크기 및 방향 성분을 계산했다. 두 모델 모두 국소 비교, 두 번의 복원, 우회 검사에서 로짓 오차가 0이었다.
+
+별도 구현으로 표시된 문자열의 통계, 보정 계수에서 나온 판정 2,560개와 조건별 기대 적중률 160,000개를 재구성했다. 두 요청을 모두 맞혔는지도 방법과 모델별로 다시 계산했다. 적중률과 비교의 최대 오차는 3.34×10⁻¹⁶ 미만이었다. 토큰별 활성값 전부를 따로 저장한 것은 아니며, 각 모델의 원본 추론을 재실행한 검증과도 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_iodelta_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7071-prefix-repair-iodelta-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7071-prefix-repair-iodelta-verify.npz)
