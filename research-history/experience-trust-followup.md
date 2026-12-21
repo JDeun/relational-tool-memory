@@ -46393,3 +46393,15 @@ R6928에서 초기 원인이 유지될 거라고 가정하면 원인이 바뀔 �
 기존의 B 요청 확률 추정값마다 [유한 게임 계산](../research/evaluations/rtm_repair_echotime_game.py)을 수행했다. 최악 시점을 가정한 두 방식 외에 원인 고정 가정과 시점 균등 가정도 사용한다. 검사를 고를 때와 이후 부호를 정할 때 무작위로 섞을 수 있다. 검사 전에는 신호가 어느 쪽일 때나 같은 답이다. 목표 도구별 성적을 비교하기 전에 검사 배정과 응답 및 상한을 확인할 분포를 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_echotime_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6930-prefix-repair-echotime-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6930-prefix-repair-echotime-policy.npz)
+
+### R6931 가장 불리한 전환 시점에서의 손해를 줄였고 검사를 미룰 수 있을 때 추가 이득이 있었다
+
+같은 원인이 이어진다고 가정하면 Qwen과 Gemma의 최악 적중률은 56.44%와 56.37%였다. 첫 건에서만 검사하되 전환에 대비하면 62.29%와 63.04%가 됐다. 나중에 검사할 수 있게 하니 62.80%와 63.34%가 됐다. 첫 건 검사에 전환을 고려한 경우보다 0.51%p와 0.30%p 더 올랐다. 반면 실제 원인이 그대로이면 고정 가정보다 4.17%p와 3.08%p를 잃었다. 내부의 최악 적중률은 최고 대조보다 0.65%p와 0.31%p 낮았다. 여덟 삭제 비교에서도 우위가 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_echotime_score.py) · [실험 정보](../research/results/rtm-autoresearch-6931-prefix-repair-echotime-score.json) · [원본 배열](../research/results/rtm-autoresearch-6931-prefix-repair-echotime-score.npz)
+
+### R6932 조회 이전의 정보 제약과 모든 시점의 기대 적중률 및 상한을 독립적으로 검산했다
+
+검사를 실행하기 전에 신호에 따라 답을 달리한 경우가 없는지 확인했다. 각 시점 분포에서 가능한 모든 동작에 대해 신호를 따르거나 무시하는 답의 최대 이득을 구했다. 추정 확률을 고정한 계산에서 최소 보장과 상한의 최대 차이는 6.67×10⁻¹⁶ 미만이었다. 정답 도구를 적용한 163,840개 조건별 점수도 같은 허용 범위로 복원했다. 수학적 최적성은 주어진 확률 모형과 행동 집합에서만 성립한다.
+
+[계산 코드](../research/evaluations/rtm_repair_echotime_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6932-prefix-repair-echotime-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6932-prefix-repair-echotime-verify.npz)
