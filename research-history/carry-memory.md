@@ -7020,6 +7020,74 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6654-원래-보기를-더-강하게-선호한-질문에서도-정답을-잃었다)에서 점수 차이와 기존 답의 보존을 확인한다.
 
+## R6655 본문을 빼고 어떤 순서를 묻는지 분류했다
+
+[검증 기록](experience-trust-followup.md#r6655-본문을-빼고-어떤-순서를-묻는지-분류했다)에서 기준과 실제 쓴 질문을 확인한다.
+
+## R6656 Qwen에서 두 보기의 위치를 바꿔 지시를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6656-qwen에서-두-보기의-위치를-바꿔-지시를-읽었다)에서 모델 입력 길이와 선택 점수를 확인한다.
+
+## R6657 Gemma에서 두 보기의 위치를 바꿔 지시를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6657-gemma에서-두-보기의-위치를-바꿔-지시를-읽었다)에서 모델 입력 길이와 선택 점수를 확인한다.
+
+## R6658 분류 점수의 언어별 중심을 학습 문구에서 정했다
+
+[검증 기록](experience-trust-followup.md#r6658-분류-점수의-언어별-중심을-학습-문구에서-정했다)에서 점수와 실제 기억 사용 판단을 확인한다.
+
+## R6659 새 질문에서 문구 대조를 앞섰지만 역할별 기준에는 못 미쳤다
+
+[검증 기록](experience-trust-followup.md#r6659-새-질문에서-문구-대조를-앞섰지만-역할별-기준에는-못-미쳤다)에서 새 문구와 기존 문구의 분리된 점수를 확인한다.
+
+## R6660 기억을 쓸지 다시 판정하자 두 모델의 점검 손익이 갈렸다
+
+[검증 기록](experience-trust-followup.md#r6660-기억을-쓸지-다시-판정하자-두-모델의-점검-손익이-갈렸다)에서 활성화 교체만의 이득과 손실을 확인한다.
+
+## R6661 보기 순서와 판정 연결을 바꿔 계산해도 일치했다
+
+[검증 기록](experience-trust-followup.md#r6661-보기-순서와-판정-연결을-바꿔-계산해도-일치했다)에서 응답 경로 재계산을 확인한다.
+
+## R6662 Gemma의 점검과 보존 개선이 Qwen에서 함께 재현되지 않았다
+
+[검증 기록](experience-trust-followup.md#r6662-gemma의-점검과-보존-개선이-qwen에서-함께-재현되지-않았다)에서 두 가지 비교와 채택 조건을 확인한다.
+
+## R6663 같은 손실에서 비교할 수 있게 문구별 기여를 나눴다
+
+[검증 기록](experience-trust-followup.md#r6663-같은-손실에서-비교할-수-있게-문구별-기여를-나눴다)에서 문턱별 전체 선택과 동일한 손실 계산을 확인한다.
+
+## R6664 기본 답과 직접 계산을 같은 손실 한도에서 섞었다
+
+[검증 기록](experience-trust-followup.md#r6664-기본-답과-직접-계산을-같은-손실-한도에서-섞었다)에서 동일한 원문 손실을 허용한 혼합 기준을 확인한다.
+
+## R6665 혼합 확률의 달성값과 수학적 상한을 대조했다
+
+[검증 기록](experience-trust-followup.md#r6665-혼합-확률의-달성값과-수학적-상한을-대조했다)에서 같은 혼합 확률과 쌍대 상한을 확인한다.
+
+## R6666 Gemma가 기억을 잘못 켠 글 순서 문구는 한 종류였다
+
+[검증 기록](experience-trust-followup.md#r6666-gemma가-기억을-잘못-켠-글-순서-문구는-한-종류였다)에서 문구별 사용 횟수와 손실 집중도를 확인한다.
+
+## R6667 같은 손실에서 Gemma가 유리한 비교를 찾았다
+
+[검증 기록](experience-trust-followup.md#r6667-같은-손실에서-gemma가-유리한-비교를-찾았다)에서 혼합만 허용한 대조의 한계를 확인한다.
+
+## R6668 직접 계산에도 답을 바꾸는 크기를 조정하게 했다
+
+[검증 기록](experience-trust-followup.md#r6668-직접-계산에도-답을-바꾸는-크기를-조정하게-했다)에서 잔차 배수를 바꾼 대조를 확인한다.
+
+## R6669 직접 계산 대조를 강화하자 Gemma의 이득이 작아졌다
+
+[검증 기록](experience-trust-followup.md#r6669-직접-계산-대조를-강화하자-gemma의-이득이-작아졌다)에서 배수와 문턱을 함께 고른 비교를 확인한다.
+
+## R6670 정렬 순서를 묻는 한 문구를 빼자 Gemma의 우위가 사라졌다
+
+[검증 기록](experience-trust-followup.md#r6670-정렬-순서를-묻는-한-문구를-빼자-gemma의-우위가-사라졌다)에서 문구 쌍 하나씩 제외한 비교를 확인한다.
+
+## R6671 현재 자료에서 손실을 맞춘 이득은 한 문구에 민감했다
+
+[검증 기록](experience-trust-followup.md#r6671-현재-자료에서-손실을-맞춘-이득은-한-문구에-민감했다)에서 진단 결과와 적용 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9431,6 +9499,23 @@ python research/evaluations/rtm_repair_guard_decision.py
 python research/evaluations/rtm_repair_guard_residual.py
 python research/evaluations/rtm_repair_guard_bound.py
 python research/evaluations/rtm_repair_guard_retention.py
+python research/evaluations/rtm_repair_orderprobe_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_orderprobe_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_orderprobe_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_orderprobe_gate.py
+python research/evaluations/rtm_repair_orderprobe_accuracy.py
+python research/evaluations/rtm_repair_orderprobe_replay.py
+python research/evaluations/rtm_repair_orderprobe_verify.py
+python research/evaluations/rtm_repair_orderprobe_decision.py
+python research/evaluations/rtm_repair_orderprobe_grid.py
+python research/evaluations/rtm_repair_orderprobe_frontier.py
+python research/evaluations/rtm_repair_orderprobe_dual.py
+python research/evaluations/rtm_repair_orderprobe_exposure.py
+python research/evaluations/rtm_repair_orderprobe_summary.py
+python research/evaluations/rtm_repair_orderprobe_strength.py
+python research/evaluations/rtm_repair_orderprobe_expanded.py
+python research/evaluations/rtm_repair_orderprobe_leave.py
+python research/evaluations/rtm_repair_orderprobe_challenge.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

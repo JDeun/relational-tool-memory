@@ -43642,3 +43642,129 @@ R6667에서 Gemma는 같은 손실 한도에서 직접 계산의 혼합보다 �
 다음은 같은 입력과 관측을 사용한 사후 반증이다. R6645/46의 직접 계산 두 방식에 대해 마지막 결정 전에 기본 보기 점수 차이에 잔차를 0, 0.05, …, 2배씩 더한다. 1배는 저장한 예측을 정확히 재사용한다. 이 배수는 두 역할 모두 동일하다. 점수의 부호가 바뀌는 문항이 달라지므로 기존 대조에 이 선택지를 추가한다. 0배와 1배 일치를 검사한다. 문구별로 다른 배수는 허용하지 않는다.
 
 R6664의 고정 및 가변 문턱, 같은 실제 정답 손실 및 1%를 다시 적용한다. 비교 상한이 낮아지면 구현 오류다. 기존 대조로는 남던 Gemma의 이득이 줄고 필수 셀 중 하나 이상에서는 사라질 것으로 예상한다. 문구 쌍을 한 개씩 제외한 뒤 원래의 고정 적용 판정에서 최적 혼합도 다시 구해 해당 문구가 격차에 끼친 영향을 본다. 제거한 문구에 따른 과거 조회 자체는 바꾸지 않는다. 진단용 정답을 사용한 상한으로서 채택 조건 변경이나 새 독립 시험으로 취급하지 않는다.
+
+### R6655 본문을 빼고 어떤 순서를 묻는지 분류했다
+
+[기준 등록](https://github.com/JDeun/relational-tool-memory/commit/d9015efa70aef7ea6cb18436b130374d4038ec5f) 후 실제 사용한 [영어](../research/evaluations/rtm_repair_orderprobe_en.py)와 [한국어](../research/evaluations/rtm_repair_orderprobe_ko.py) 새 질문 16쌍, 기존 학습 6쌍과 평가 12쌍을 섞었다. [보기 설명](../research/evaluations/rtm_repair_orderprobe_options.py)은 점검 순서와 서술 순서 두 가지다. 기능의 이름과 본문을 넣지 않았다. [입력 보존 커밋](https://github.com/JDeun/relational-tool-memory/commit/7630164341d1c5074b5c2d45e0c9a0a9e0a9a168)에는 위에서 밝힌 한국어 7개 수정이 포함된다. 새 지시에는 제3자가 참조하는 공식 벤치마크나 실제 사용자의 문항이 포함되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_data.py) · [실험 정보](../research/results/rtm-autoresearch-6655-prefix-repair-orderprobe-data.json) · [원본 배열](../research/results/rtm-autoresearch-6655-prefix-repair-orderprobe-data.npz)
+
+### R6656 Qwen에서 두 보기의 위치를 바꿔 지시를 읽었다
+
+지시 68개에 각각 두 보기 순서를 적용해 입력 136개를 처리했다. 총 7,448토큰, 실행 시간은 146.91초다. 같은 질의를 캐시하지 않는 경우 각 질의에 대해 두 번의 추가 모델 입력이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6656-prefix-repair-orderprobe-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6656-prefix-repair-orderprobe-qwen.npz)
+
+### R6657 Gemma에서 두 보기의 위치를 바꿔 지시를 읽었다
+
+지시 68개에 각각 두 보기 순서를 적용해 입력 136개를 처리했다. 총 7,914토큰, 실행 시간은 41.60초다. 같은 질의를 캐시하지 않는 경우 각 질의에 대해 두 번의 추가 모델 입력이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6657-prefix-repair-orderprobe-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6657-prefix-repair-orderprobe-gemma.npz)
+
+### R6658 분류 점수의 언어별 중심을 학습 문구에서 정했다
+
+두 보기 배치에서 점검 쪽의 로짓 차이를 같은 방향으로 정렬해 평균했다. 언어별로 훈련 문구 6개의 평균을 빼고 양수이면 점검으로 판정했다. 기존 의뢰 본문에서는 R6633의 첫 분류 방법이 일반 질문이 아니라고 판단한 경우에만 적용한다. 기존 평가 본문 96개는 모두 이 검사를 통과했고 일반 문항 24개는 모두 거절됐다. [판정은 채점 전에 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/479d1b03b0d3637383e5ea9057653d9c299d65b5)
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_gate.py) · [실험 정보](../research/results/rtm-autoresearch-6658-prefix-repair-orderprobe-gate.json) · [원본 배열](../research/results/rtm-autoresearch-6658-prefix-repair-orderprobe-gate.npz)
+
+### R6659 새 질문에서 문구 대조를 앞섰지만 역할별 기준에는 못 미쳤다
+
+|판정|영어 점검|영어 언급|한국어 점검|한국어 언급|전체|두 역할 모두|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen 보정|7/8|4/8|4/8|6/8|21/32|5/16|
+|Gemma 보정|5/8|5/8|7/8|6/8|23/32|7/16|
+|Qwen 무보정|7/8|4/8|8/8|3/8|22/32|6/16|
+|Gemma 무보정|4/8|5/8|3/8|8/8|20/32|4/16|
+|문자 3그램|7/8|1/8|6/8|3/8|17/32|1/16|
+
+사전에 정한 주 방법은 언어별 평균을 뺀 보정 방식이다. 10,000회 언어별 문구 쌍 재표집 구간은 Qwen 56.25~78.13%, Gemma 59.38~84.38%였다. 두 모델에서 역할별 최소 7개 조건을 충족하지 못했다. 기존 지시 24개를 본문 48개에 반복 적용한 96개에서는 각각 68개와 76개를 맞혔다. 기존 R6622 대비 +16.67%p와 +28.13%p다. 새 지시 32개와 별개의 집계다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_accuracy.py) · [실험 정보](../research/results/rtm-autoresearch-6659-prefix-repair-orderprobe-accuracy.json) · [원본 배열](../research/results/rtm-autoresearch-6659-prefix-repair-orderprobe-accuracy.npz)
+
+### R6660 기억을 쓸지 다시 판정하자 두 모델의 점검 손익이 갈렸다
+
+R6647의 내부 응답을 유지했다. 질문의 종류에 따라 허용할지 결정하는 부분만 바꿨다. 기본 답변에서 기억을 선택적으로 쓰는 경우로 바뀌는 시점을 직접 계산에도 같이 적용했다. 두 도구가 함께 성공할 기대 확률과 원문 정답 손실을 집계했다.
+
+|강한 변화|점검 이전|점검 새 판정|직접 계산 최고|기존 정답 손실 이전|손실 새 판정|글 순서 정답률 새 판정|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen|66.15%|65.45%|66.33%|16.80%|6.46%|49.88%|
+|Gemma|64.51%|65.71%|66.37%|13.09%|0.49%|59.10%|
+
+글 순서의 기억 비활성 정답률은 각각 52.08%, 58.33%다. 점검 48건 중 두 모델 모두 32건에서 기억을 켰다. 글 순서 48건에서는 각각 12건과 4건에서 잘못 켰다. 새 지시 32개에 대해서는 도구 응답을 생성하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_replay.py) · [실험 정보](../research/results/rtm-autoresearch-6660-prefix-repair-orderprobe-replay.json) · [원본 배열](../research/results/rtm-autoresearch-6660-prefix-repair-orderprobe-replay.npz)
+
+### R6661 보기 순서와 판정 연결을 바꿔 계산해도 일치했다
+
+섞은 입력에서 문구, 언어와 보기 순서를 재구성했다. 보정 전후 점수와 판정 마스크가 동일했다. 39개 방식의 경로별 기대 보상 재계산 오차는 최대 2.23×10⁻¹⁶ 미만이었다. 글 순서의 정답률과 손실은 일치했다. 문자 대조는 저장한 점수를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6661-prefix-repair-orderprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6661-prefix-repair-orderprobe-verify.npz)
+
+### R6662 Gemma의 점검과 보존 개선이 Qwen에서 함께 재현되지 않았다
+
+R6648의 새 내부 쓰기에 이전 판정 대신 보정된 판정을 적용하자 Gemma에서는 8개 필수 셀에서 모두 점검 하락 0.1%p 이내와 손실 5%p 이상 감소를 충족했다. Qwen은 손실 감소만 8/8이었다. 같은 판정에서 이전 8차원 쓰기 대비 새 쓰기의 두 기준을 함께 만족한 셀은 두 모델 모두 없었다. 전체 네 조건의 글 순서 손실 1% 한도는 Gemma에서 15/16이었고 나머지 한 셀은 1.016%였다. Qwen은 0/16이었다. 직접 계산 및 입력 고정 최고보다 1%p 높아야 하는 조건은 두 모델에서 모두 0/8이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6662-prefix-repair-orderprobe-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6662-prefix-repair-orderprobe-decision.npz)
+
+### R6663 같은 손실에서 비교할 수 있게 문구별 기여를 나눴다
+
+[사후 분석을 등록했다.](https://github.com/JDeun/relational-tool-memory/commit/38b13d1e3d2b178611e7235f7eb68fa153fe2d49) 원래 점검 점수는 직접 계산이 높았다. 원문 손실 한도까지 같은 경우를 따로 계산한다. 24개 문구의 적용 점수에서 가능한 모든 단일 문턱, 기존 문턱 0과 항상 켬을 저장했다. 두 역할에 다른 문턱을 줄 수 없다. 문구 쌍별 점검 이득과 원문 손실의 합은 R6660과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_grid.py) · [실험 정보](../research/results/rtm-autoresearch-6663-prefix-repair-orderprobe-grid.json) · [원본 배열](../research/results/rtm-autoresearch-6663-prefix-repair-orderprobe-grid.npz)
+
+### R6664 기본 답과 직접 계산을 같은 손실 한도에서 섞었다
+
+점검과 글 순서에 같은 확률로 적용하는 혼합이다. 한 셀에서 직접 계산 방식별 정답 손실을 $x_i$, 점검 기대 보상을 $y_i$라 하고 허용 손실을 $b$라 하자. $\sum_i p_i x_i \le b$, $p_i \ge 0$, $\sum_i p_i = 1$을 만족하는 혼합 중 $\sum_i p_i y_i$가 가장 큰 값을 택했다. 이 평면의 볼록 껍질 윗변에서 두 점을 고르면 충분하다. 기존 정답을 잃지 않는 비활성도 선택지에 포함한다.
+
+한도는 셀별 실제 내부 손실과 고정 1% 두 가지다. 후자는 내부가 한도를 넘으면 비교에서 제외한다. 첫 대조는 공통 판정을 유지한다. 두 번째는 직접 계산이 단일 문턱을 달리할 수 있다. 실제 정답과 셀을 안 뒤에 고른 제한된 후보군의 상한이다. 실제 배포할 때 얻는 점수가 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_frontier.py) · [실험 정보](../research/results/rtm-autoresearch-6664-prefix-repair-orderprobe-frontier.json) · [원본 배열](../research/results/rtm-autoresearch-6664-prefix-repair-orderprobe-frontier.npz)
+
+### R6665 혼합 확률의 달성값과 수학적 상한을 대조했다
+
+음수가 아닌 가격 $\lambda$에 대해 어느 허용 혼합도 $\lambda b + \max_i (y_i-\lambda x_i)$를 넘지 못한다. 두 점의 실제 점수와 손실을 다시 조합해 한도를 검사했다. 쌍대 상한과 실제 혼합 점수의 차이는 1.12×10⁻¹⁶ 미만이었다. [독립 단위검사](../tests/test_repair_orderprobe_frontier.py)는 작은 합성 문제에서 모든 두 점 혼합의 가능한 최대치를 정수비로 검산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_dual.py) · [실험 정보](../research/results/rtm-autoresearch-6665-prefix-repair-orderprobe-dual.json) · [원본 배열](../research/results/rtm-autoresearch-6665-prefix-repair-orderprobe-dual.npz)
+
+### R6666 Gemma가 기억을 잘못 켠 글 순서 문구는 한 종류였다
+
+점검 문구 12종 중 두 모델 모두 8종에서 켰고, 글 순서는 Qwen 3종과 Gemma 1종에서 잘못 켰다. Gemma의 한 문구는 Pygments 요청서 네 개에서 정렬 전과 후의 첫 항목을 묻는 영어 질문이다. 이 한 쌍을 제외하면 Gemma의 원문 정답 손실은 0이 된다. 단일 문구가 전체 비교에 미치는 영향을 별도로 확인해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_exposure.py) · [실험 정보](../research/results/rtm-autoresearch-6666-prefix-repair-orderprobe-exposure.json) · [원본 배열](../research/results/rtm-autoresearch-6666-prefix-repair-orderprobe-exposure.npz)
+
+### R6667 같은 손실에서 Gemma가 유리한 비교를 찾았다
+
+강한 변화에서 내부 방식과 같은 손실을 허용했을 때, 공통 판정에서 내부 점검 점수는 직접 계산 혼합보다 Qwen −0.88%p, Gemma +1.95%p였다. 직접 계산이 판정 문턱을 고르면 Qwen −1.49%p, Gemma +1.79%p였다. 두 모델에서 문턱을 허용한 결과의 필수 8개 셀 중 1%p 우위는 각각 0개, 4개였다. 직접 계산이 응답 변화의 크기까지 조절할 수 있는 경우는 다음 시험에서 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_summary.py) · [실험 정보](../research/results/rtm-autoresearch-6667-prefix-repair-orderprobe-summary.json) · [원본 배열](../research/results/rtm-autoresearch-6667-prefix-repair-orderprobe-summary.npz)
+
+### R6668 직접 계산에도 답을 바꾸는 크기를 조정하게 했다
+
+[추가 반증 등록](https://github.com/JDeun/relational-tool-memory/commit/38f6d7af4d58c9925a14a0ada4ee0f490e200dd1) 후 기본 점수에 두 직접 계산의 변화량을 각각 0배부터 2배까지 0.05 간격으로 더했다. 문항에 관계없이 같은 계수를 사용한다. 결정이 끝난 답을 섞는 것과 달리 점수가 근소한 문항에서 먼저 답이 바뀔 수 있다. 0배와 1배에서는 기존 비활성과 기존 직접 계산의 결과를 복원했다. [입력과 강도 단위검사](../tests/test_repair_orderprobe_transfer.py)도 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_strength.py) · [실험 정보](../research/results/rtm-autoresearch-6668-prefix-repair-orderprobe-strength.json) · [원본 배열](../research/results/rtm-autoresearch-6668-prefix-repair-orderprobe-strength.npz)
+
+### R6669 직접 계산 대조를 강화하자 Gemma의 이득이 작아졌다
+
+실제 내부 손실과 같은 한도에서 변화량의 배수와 적용 문턱을 모두 허용한 직접 계산 혼합을 구했다. 강한 변화에서 Gemma의 차이는 +1.79%p에서 +0.36%p로 줄었고 Qwen은 −1.49%p에서 −1.62%p로 내려갔다. 후보군이 넓어진 만큼 직접 계산의 최대값이 낮아진 사례는 없었다. 같은 손실을 만족하는 혼합과 쌍대 상한의 차이는 1.12×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_expanded.py) · [실험 정보](../research/results/rtm-autoresearch-6669-prefix-repair-orderprobe-expanded.json) · [원본 배열](../research/results/rtm-autoresearch-6669-prefix-repair-orderprobe-expanded.npz)
+
+### R6670 정렬 순서를 묻는 한 문구를 빼자 Gemma의 우위가 사라졌다
+
+공통 문턱 0에서 문구 쌍 하나와 연결된 네 본문을 제외하고 나머지 열한 쌍의 손실에 맞춰 혼합을 다시 구했다. 과거의 조회 자체는 다시 생성하지 않았다. 강한 변화에서 Gemma는 정렬 전후를 묻는 문구와 Pygments 네 본문을 제외하자 +0.36%p에서 −0.47%p로 바뀌었다. 다른 쌍을 하나 제거하면 +0.25~+0.48%p였다. 같은 문구가 여러 도구에 반복되지 않아 도구와 문구 중 어느 쪽이 원인인지는 알 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_leave.py) · [실험 정보](../research/results/rtm-autoresearch-6670-prefix-repair-orderprobe-leave.json) · [원본 배열](../research/results/rtm-autoresearch-6670-prefix-repair-orderprobe-leave.npz)
+
+### R6671 현재 자료에서 손실을 맞춘 이득은 한 문구에 민감했다
+
+아래 표는 실제 내부 손실과 같은 상한을 허용하고 직접 계산 대조에 문턱과 변화량 배수를 허용했을 때의 점검 성능 차이다. 양수는 내부에 유리하다.
+
+|모델|강한 변화|불규칙 변화|FRF|RFR|필수 셀에서 1%p 우위|
+|---|---:|---:|---:|---:|---:|
+|Qwen|−1.62%p|−1.56%p|−1.57%p|−1.53%p|0/8|
+|Gemma|+0.36%p|+0.29%p|+0.35%p|+0.19%p|0/8|
+
+모든 방식에 원문 손실 1%를 허용하면 Gemma는 강한 변화에서 −0.19%p, 불규칙 변화에서 −0.20%p였다. Qwen은 1%를 넘겨 비교 대상이 되지 못했다. 실제 손실에 맞춘 사후 진단으로는 새 방식의 일반적 우위를 인정할 수 없다. 다음 독립 시험에는 같은 지시를 여러 도구에 교차해서 적용해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_orderprobe_challenge.py) · [실험 정보](../research/results/rtm-autoresearch-6671-prefix-repair-orderprobe-challenge.json) · [원본 배열](../research/results/rtm-autoresearch-6671-prefix-repair-orderprobe-challenge.npz)
