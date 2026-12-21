@@ -46551,3 +46551,21 @@ R6946에서 두 번의 추론을 기록과 기준값 판독에 모두 사용했�
 [계산 코드](../research/evaluations/rtm_repair_relaytest_data.py) · [실험 정보](../research/results/rtm-autoresearch-6948-prefix-repair-relaytest-data.json) · [원본 배열](../research/results/rtm-autoresearch-6948-prefix-repair-relaytest-data.npz)
 
 **R6950 실행 오류와 수정.** 첫 Gemma 실행은 CUDA IndexKernel의 index out of bounds 오류로 종료됐다. 결과 파일은 없었다. 블록 14에서 쓰고 16에서 읽을 때 공유 키·값 구간에서 마지막 위치만 남기는 최적화와 충돌했다. 같은 마지막 위치를 텐서 인덱스로 지정해 중간 문장이 유지되도록 하고 길이 검사와 회귀 테스트를 추가했다. 세 번째 쓰기와 대조 모두에 적용한다. 공유 구간에서 더 많은 위치를 처리하는 비용이 생기므로 추론 횟수와 실제 연산량이 같다는 주장은 하지 않는다. Qwen은 기존 경로를 쓴다. 문항·축·기준은 유지한다.
+
+### R6949 Qwen의 12번 블록에서 쓰고 14번 블록에서 같은 요청 위치를 읽었다
+
+GB10 CUDA에서 68.40초가 걸렸다. 1,024개 조건의 새 쓰기, 같은 수의 원래 덧셈, 두 제거 대조와 별도 요청 해석을 실행했다. 문항마다 두 순서에서 실제 버퍼를 세 번 읽는 정정 시험도 포함했다. 새 쓰기의 평균 변화량은 원래 벡터 크기의 6.86%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_relaytest_run.py) · [실험 정보](../research/results/rtm-autoresearch-6949-prefix-repair-relaytest-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6949-prefix-repair-relaytest-qwen.npz)
+
+### R6950 Gemma의 14번 블록에서 쓰고 16번 블록에서 같은 위치를 읽었다
+
+수정 후 동일 문항과 조건으로 GB10 CUDA에서 158.62초가 걸렸다. 새 쓰기의 평균 변화량은 7.78%였다. 두 모델의 최대 변화량은 부동소수점 오차를 제외하면 8%를 넘지 않았다. 결과 원본의 전송 전후 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_relaytest_run.py) · [실험 정보](../research/results/rtm-autoresearch-6950-prefix-repair-relaytest-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6950-prefix-repair-relaytest-gemma.npz)
+
+### R6951 두 모델에서 개입 기록을 손상한 뒤 정정하고 열세 가지 예측을 고정했다
+
+문항별 한 조건에서 개입 부호를 반전하자 64개 선택 중 Qwen은 12개, Gemma는 22개가 바뀌었다. 정정한 뒤 중간 투영, 최종 판독값과 선택이 모두 복원됐고 일반 질문 여섯 건의 우회 출력 차이는 없었다. 따로 계산한 전체 조건 배열과의 최대 점수 차이는 0.000027 미만이며 선택은 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_relaytest_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6951-prefix-repair-relaytest-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6951-prefix-repair-relaytest-policy.npz)
