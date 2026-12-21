@@ -6,8 +6,8 @@ import rtm_repair_queryshift_policy as p
 
 io, PINS, src = p.io, p.PINS, p.src
 DEST = src.file(7256, "score")
-LOCK = "LOCK7255"
-COMMIT = "COMMIT7255"
+LOCK = "401593b6eda4f6b70180f227f8f44b608e2458dafcec36da88be2f2fef3a743c"
+COMMIT = "8c0c3563cb81147b2b17644328e07d69f31b25ca"
 GAPS = ("off", "d", "d+ed", "lateRead", "reverse", "direct141", *p.CONTROL)
 
 

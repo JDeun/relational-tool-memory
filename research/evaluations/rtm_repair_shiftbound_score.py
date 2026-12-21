@@ -5,8 +5,8 @@ import rtm_repair_shiftbound_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7259, "score")
-LOCK = "LOCK7258"
-COMMIT = "COMMIT7258"
+LOCK = "98d828b57c9e7bba5b733ace19ef9ad496870dda5984a46414bc6368f16f2b71"
+COMMIT = "8c0c3563cb81147b2b17644328e07d69f31b25ca"
 _EPS = 1e-12
 
 

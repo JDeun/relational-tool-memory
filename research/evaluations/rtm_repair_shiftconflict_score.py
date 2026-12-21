@@ -5,8 +5,8 @@ import rtm_repair_queryshift_score as prior
 import rtm_repair_shiftconflict_policy as p
 
 src, io, PINS = p.src, p.io, p.PINS
-LOCK = "LOCK7261"
-COMMIT = "COMMIT7261"
+LOCK = "8269414496c584194ac89ef39e6173592b83a521c0b56ffd1dcb19ca0b18cff2"
+COMMIT = "8c0c3563cb81147b2b17644328e07d69f31b25ca"
 DEST = p.file(7262, "score")
 GAPS = (
     "original",

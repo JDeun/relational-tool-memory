@@ -49613,3 +49613,41 @@ R7249에서 고른 직접 배율을 기존 세 동작에 쓴다. 새 개입을 �
 검사 뒤에 추정한 두 표기의 신뢰도, 관계 점수와 질문에 대한 두 사례의 투영을 썼다. R7234의 선택과 이를 바꾸는지 여부를 모델·검사 경로·질문별로 저장했다. 이 단계에 후속 정답과 새 개입의 출력은 사용하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_shiftconflict_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7261-prefix-repair-shiftconflict-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7261-prefix-repair-shiftconflict-policy.npz)
+
+### R7256 질문의 중간 상태를 조정했지만 정답 수는 늘지 않았다
+
+정상 기록에서 새 방식은 Qwen 90/128, Gemma 96/128이었다. 뒤층에서만 다시 읽으면 92개와 96개, 중간 조정을 반대로 하면 92개와 97개였다. 관계만 쓸 때보다 Qwen에서는 고친 답 없이 10개를 잃었고 Gemma에서는 3개를 고치고 4개를 잃었다. 기존 직접 계산 최고는 둘 다 101개였다. 선택 검사 뒤 기대 정답률은 새 방식 65.43%와 68.51%, 직접 최고 71.89%와 71.19%였다. 두 모델 모두 기준에 미달해 채택하지 않는다. 개발 자료에서의 비교다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryshift_score.py) · [실험 정보](../research/results/rtm-autoresearch-7256-prefix-repair-queryshift-score.json) · [원본 배열](../research/results/rtm-autoresearch-7256-prefix-repair-queryshift-score.npz)
+
+### R7257 중간 상태와 뒤층은 실제로 바뀌었고 정정 후에는 복원됐다
+
+정상 기록에서 원래 벡터 길이 대비 질문 위치 변화량은 Qwen과 Gemma의 중간층에서 각각 평균 9.13%와 9.16%, 뒤층에서 3.33%와 1.30%였다. 뒤층만 읽은 경우에 비해 최종 쓰기 신호가 10⁻⁵ 넘게 달라진 입력은 두 표시 순서를 합쳐 256개 중 151개와 109개였다. 두 순서를 합쳐 문항 단위로 판정하면 Qwen은 정답 두 개를 잃었고 Gemma는 선택 변화가 없었다. 질문 조정은 뒤층 판독과 답변 위치에 모두 영향을 줄 수 있어 두 경로의 기여를 분리할 수 없다.
+
+이전 무쓰기 대비 최대 로짓 차이는 Qwen 0, Gemma 0.0000573 미만이었고 선택 차이는 없었다. 국소 반전의 기대 출력, 복원 및 개입 전후 일반 질문 24개에서 최대 오차는 0이었다. 개입을 해제한 뒤 잔여 변화 검사다. 독립 계산으로 표결 404,480개, 집계값 12,640개와 연산 쌍별 제외 비교를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryshift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7257-prefix-repair-queryshift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7257-prefix-repair-queryshift-verify.npz)
+
+### R7259 네 동작에서도 공통 우위의 상한은 1%p보다 낮다
+
+정상 기록에서 이번 네 동작을 최적으로 고르더라도 모든 대응 직접 계산보다 앞설 수 있는 폭은 두 모델 모두 0%p 이하다. 선택 검사에서는 세 동작에서 네 동작으로 늘리면서 상한이 Qwen 0.082443%p에서 0.367192%p 미만으로, Gemma 0%p에서 0.118043%p 미만으로 높아졌다. 두 경우 모두 사전 목표 1%p에 못 미쳤다. 이 상한은 이번 자료·분포·동작 집합과 같은 동작을 따르는 직접 계산을 사용했을 때만 성립한다.
+
+[계산 코드](../research/evaluations/rtm_repair_shiftbound_score.py) · [실험 정보](../research/results/rtm-autoresearch-7259-prefix-repair-shiftbound-score.json) · [원본 배열](../research/results/rtm-autoresearch-7259-prefix-repair-shiftbound-score.npz)
+
+### R7260 문항별 동작을 직접 비교해 상한을 검산했다
+
+새 동작에 대응하는 243개 설정을 각각 고정하고 문항과 표기마다 정답을 아는 선택기가 얻을 수 있는 차이를 합산했다. 선택 검사에서 가장 작은 상한을 주는 첫 대조는 Qwen에서 중간층의 상대 변화를 옮긴 배율 1과 1, Gemma에서 중립 뒤층을 읽는 배율 2와 2였다. 이 배율은 상한을 검증하기 위해 결과에서 골랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_shiftbound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7260-prefix-repair-shiftbound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7260-prefix-repair-shiftbound-verify.npz)
+
+### R7262 사례가 충돌할 때 개입하면 옳은 기록에서 손해가 났다
+
+검사 후 두 기록의 추정 신뢰도가 높고 관계가 강해도 사례별 투영 방향이 다르면 개입했다. 전체 경로 확률을 반영하면 Qwen 29.26%, Gemma 32.11%에서 동작을 바꿨다. 최종 선택이 바뀐 비율은 각각 1.09%와 0%였다. Qwen에서는 바뀐 답이 전부 오답이 됐고, 손실이 모두 두 표기가 옳은 경우에서 나왔다. 기존 학습 선택기 대비 기대 정답률은 70.62%에서 69.53%, 68.75%에서 68.75%가 됐다. 이 규칙은 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_shiftconflict_score.py) · [실험 정보](../research/results/rtm-autoresearch-7262-prefix-repair-shiftconflict-score.json) · [원본 배열](../research/results/rtm-autoresearch-7262-prefix-repair-shiftconflict-score.npz)
+
+### R7263 검사 경로별로 고친 답과 잃은 답을 따로 검산했다
+
+기록 오류가 남은 경우에도 새 규칙을 적용한 기여분은 전체의 4.76%와 4.93%였다. 이 부분에서 두 모델 모두 최종 답이 바뀌지 않았다. 같은 변경 조건을 쓰되 중간 조정을 없애거나 반대로 해도 전체 기대 점수는 같았다. 같은 동작을 따르는 직접 계산 최고는 각각 71.20%와 70.05%였다. 실제 모델 출력을 각 경로에 대입해 검산한 결과이며 조건부 동작을 실시간으로 실행한 측정은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_shiftconflict_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7263-prefix-repair-shiftconflict-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7263-prefix-repair-shiftconflict-verify.npz)
