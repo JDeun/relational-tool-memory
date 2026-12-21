@@ -50505,3 +50505,33 @@ R7354가 입력과 연산을 바꾸더라도 같은 오류 가정을 쓴다. 과
 첫 방법은 16묶음을 모두 검사한다. 둘째는 미리 정한 묶음 번호 0과 11의 검사를 생략하고 그 과거는 유지한다. 그 대신 별개의 표 두 개에서 첫째 행과 행 합계처럼 결과를 미리 확인할 수 있는 기준 연산 두 개를 각각 실행한다. 관측한 순서 오류의 수 k에 따라 r^k(1−r)^(2−k)를 다른 묶음의 가능도에 곱한다. 기준 검사도 같은 오류 모형을 따른다. 14묶음 28회와 기준 호출 4회로 총 32회다. 두 정책에 실제 오류 방식이나 비트를 알려주지 않는다.
 
 오류 모형을 함께 추론하는 첫 방식은 기존 평균 우선 및 위험 제한 정정과 비교한다. 둘째 방식은 첫 방식 및 기존 위험 제한과 비교한다. 양쪽 모델에서 공통 오류의 열두 환경 평균이 대조보다 각각 1%p 이상 높고 채점에서 한 연산씩 제외해도 양수, 독립 및 공통 24환경의 손실은 각각 1%p 이내여야 개선을 인정한다. 기준 검사는 기록이 나쁠 때 공통 오류를 알기 쉽게 하지만 검사하지 않은 묶음과 독립 오류에서 손실을 낼 것으로 예상한다. 내부 방식의 고유 이득은 두 오류 방식을 균등 평균해 R7354 기준을 적용한다.
+
+### R7355 Qwen에서 새로운 규칙과 부분 일치 및 순환 대조를 실행했다
+
+블록 12 입력에서 개별 기록을 읽고 블록 22 입력에 썼다. 블록 번호는 0부터 센다. 31조건 7,936행 2035584토큰에 더해 과거 192행, 개입 전후 일반 질의 48행, 차단과 강제 재사용 등을 확인하는 72행을 수집했다. 전체 실행 시간은 약 459초다. 판정 기준을 고정했던 R7351과 같은 내부 쓰기를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulefresh_run.py) · [실험 정보](../research/results/rtm-autoresearch-7355-prefix-repair-rulefresh-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7355-prefix-repair-rulefresh-qwen.npz)
+
+### R7356 Gemma에서도 같은 입력과 비교 조건으로 예측을 수집했다
+
+블록 14와 33에서 같은 방식으로 시험했다. 도구 질의는 7,936행 2047488토큰이며 추가 행 수는 Qwen과 같다. 두 모델에서 추가 일반 질의 72행의 토큰 수는 liveTokens 합의 세 배다. 전체 실행 시간은 약 451초다. 로컬로 옮긴 메타데이터와 원본의 해시를 GB10과 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulefresh_run.py) · [실험 정보](../research/results/rtm-autoresearch-7356-prefix-repair-rulefresh-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7356-prefix-repair-rulefresh-gemma.npz)
+
+### R7357 이전 정정 규칙과 두 종류의 내부 쓰기 및 직접 대조를 고정했다
+
+R7351의 임계값 16개와 가상 환경의 예측 이득이 일치했다. 같은 검사로 정정한 과거를 사용해 전체 일치와 부분 일치에 각각 맞춘 직접 계산 245개씩을 정했다. 순환 대조와 검사 결과 재사용도 함께 저장했다. 두 방식 모두에서 내부 쓰기를 끈 출력으로부터 직접 계산하며 개입 이후의 로짓은 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulefresh_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7357-prefix-repair-rulefresh-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7357-prefix-repair-rulefresh-policy.npz)
+
+### R7360 정정 횟수를 묶음별로 맞춘 무작위 대조와 이전 표에서 정한 배율을 고정했다
+
+양쪽 불일치가 나왔을 때 두 표기를 바꿀 확률을 고정했다. 현재 시험에서의 불일치 횟수와 무관하며 열두 환경을 통합한 기대 정정량은 각 묶음에서 동일하다. 어떤 시점에 정정할지를 결정하는 효과를 분리한다. 이전 시험의 모델별 직접 계산 방식도 그대로 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruletiming_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7360-prefix-repair-ruletiming-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7360-prefix-repair-ruletiming-policy.npz)
+
+### R7363 검사에 공통 오류가 있을 때 기준 응답을 사용할지 비교하기 위해 판단을 저장했다
+
+실제 기준 연산 두 가지를 고정 입력 두 개에서 실행했다. 응답 순서 오류가 0·1·2개일 때 각각의 판단과, 모든 묶음에서 기존 검사를 유지한 판단을 정했다. 기준 검사에 네 호출을 쓰는 방식에서는 해당 횟수만큼 본시험 검사를 줄였다. 두 방식 모두 실제 오류 방식과 현재의 오류 비트를 알려주지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulebatch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7363-prefix-repair-rulebatch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7363-prefix-repair-rulebatch-policy.npz)
