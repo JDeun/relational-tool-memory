@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–7125 from the forty-five frozen backbone captures."""
+"""Read-only replay of R6879–7140 from the forty-seven frozen backbone captures."""
 
 import json
 from importlib import import_module
@@ -68,6 +68,10 @@ ROUNDS = (
     ("oneaudit", ("policy", "score", "verify")),
     ("farbank", ("data", "qwen", "gemma", "policy", "score", "verify")),
     ("noisyaudit", ("policy", "score", "verify")),
+    ("orientfit", ("fit", "score", "verify")),
+    ("orientuse", ("policy", "score", "verify")),
+    ("freshtrust", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("freshgate", ("policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -115,6 +119,8 @@ CAPTURES = {
     7110,
     7118,
     7119,
+    7133,
+    7134,
 }
 
 

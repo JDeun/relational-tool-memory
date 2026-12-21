@@ -48423,3 +48423,59 @@ GB10에서 같은 84a789da로 과거 인코딩 192건에 3,891토큰, 단계당 
 각 모델에 대해 47가지 선택과 표기 변경에 따른 판독을 저장했다. 학습한 점수의 최대 오차는 3.86×10⁻¹⁴ 이내였고 부호가 모두 일치했다. 국소 변경의 영향 범위와 정정, 기존 방식으로 바꾼 뒤의 재복원, 일반 질문 24건의 우회에서 검사 대상 로짓과 선택이 모두 일치했다. 이 우회 검사는 일반 능력 전체를 측정하지 않는다. R7138의 검사 정책 선택도 같은 커밋으로 먼저 공개한다.
 
 [계산 코드](../research/evaluations/rtm_repair_freshtrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7135-prefix-repair-freshtrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7135-prefix-repair-freshtrust-policy.npz)
+
+### R7136 새 입력에서도 답변 위치에 더해 중간층에 쓰면 두 모델 모두 덜 맞혔다
+
+89796251에 예측을 공개한 뒤 정상 기록에서 채점했다. 학습한 점수만으로 직접 선택하면 이전 문자 결합 최고와 같은 108/128이었다. 교체한 과거 입력과 요청은 R7126 학습에 들어가지 않았다. 연산 쌍은 R7117에서 평가한 것과 같다.
+
+| 한·영 128개 요청의 정답 수 | Qwen | Gemma |
+|---|---:|---:|
+| 쓰기 끔 | 61 | 66 |
+| 중간층 사례만 | 61 | 59 |
+| 학습 점수를 답변 위치에만 | 106 | 109 |
+| 중간층 사례와 단순 투표 | 89 | 97 |
+| 중간층 사례와 학습 점수 | 97 | 104 |
+| 중간층 사례와 기존 결합 점수 | 91 | 104 |
+| 기존 결합 점수를 답변 위치에만 | 104 | 105 |
+| 최고 직접 대조 | 109 | 109 |
+| 사례 기록 후 외부 보정 최고 | 110 | 109 |
+
+학습 점수를 쓴 두 위치 결합은 기존 결합보다 Qwen에서 10건을 얻고 4건을 잃었다. Gemma에서는 8건을 얻고 8건을 잃었다. 학습 점수를 답변 위치에만 쓴 경우와 비교하면 Qwen은 3건을 얻고 12건을 잃었고 Gemma는 5건을 잃었다. 한 쌍씩 빼도 답변 위치만 쓰는 방식과 최고 직접 대조가 두 위치 결합보다 높았다. 기존 결합, 답변 단독과 외부 대조를 모두 이겨야 하는 조건에 미달했다. 최고 대조는 등록한 후보 중 이 표본에서 가장 높은 값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshtrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-7136-prefix-repair-freshtrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-7136-prefix-repair-freshtrust-score.npz)
+
+### R7137 19단계의 판독과 선택 및 두 차례의 복원을 대조했다
+
+[입력과 모델 측정치로부터 다시 계산한](../research/evaluations/rtm_repair_freshtrust_check.py) 내부 판독 오차는 최대 8.98×10⁻¹⁴ 이내였다. 사례 쓰기 오차는 4.45×10⁻¹⁶ 이내, 답변 쓰기의 크기와 투영 오차는 2.88×10⁻⁹ 이내였다. 전체 답변 위치 상태를 복원한 검사는 아니다. 두 모델에서 국소 변경, 정정과 복원 검사를 모두 통과했다. 20,224개 선택과 [독립 계산한 집계 및 판정](../research/evaluations/rtm_repair_freshtrust_counts.py)이 모두 같았다. 동일 문항에 대한 조건별 선택은 독립 표본이 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshtrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7137-prefix-repair-freshtrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7137-prefix-repair-freshtrust-verify.npz)
+
+### R7138 같은 열한 정책의 선택을 새 입력의 스물세 판독 방식에 대해 고정했다
+
+89796251에서 R7135와 함께 채점 전에 공개했다. 기존 분기와 학습한 확률에 따른 검사 위치가 서로 다른 곳은 열여섯 묶음 중 비율 연산의 한 묶음이었다. 정상 기록에서 기존 일치 점수는 −1이고 학습 확률은 69.30%였다. 후자는 과거를 고치는 대신 새 요청을 확인했다. 양쪽 표기가 모두 뒤집힌 경우에도 같은 일치 점수와 확률이 나온다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshgate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7138-prefix-repair-freshgate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7138-prefix-repair-freshgate-policy.npz)
+
+### R7139 검사 위치의 개선은 비율 연산을 제외하면 사라졌다
+
+표기가 모두 정상일 확률을 70%, 한쪽만 틀릴 확률을 20%, 양쪽이 틀릴 확률을 10%로 놓고 재검사 오류를 20%로 가정했다. 표는 상태별 실제 판독에 이 분포를 적용한 기대 정답률이다. 과거 또는 새 요청을 검사한 방식은 여덟 요청에 한 번 확인한다.
+
+| 검사 규칙과 판독 방법 | Qwen | Gemma |
+|---|---:|---:|
+| 검사 없이 내부 결합 | 65.16% | 68.36% |
+| 기존 일치 점수로 검사 위치 선택 후 내부 결합 | 67.95% | 73.11% |
+| 학습 확률로 검사 위치 선택 후 내부 결합 | 68.44% | 73.48% |
+| 학습 확률로 과거를 검사하고 보류 없이 교정 후 내부 결합 | 67.86% | 72.21% |
+| 학습 확률로 과거를 검사하고 불확실한 기록 보류 후 내부 결합 | 65.97% | 70.67% |
+| 학습 확률로 검사 위치 선택 후 학습한 점수만 직접 사용 | 74.00% | 74.00% |
+| 모든 정책 중 최고 직접 대조 | 74.62% | 75.45% |
+
+주 후보의 기존 최고 내부 정책 대비 개선은 각각 0.48%p, 0.38%p에 그쳤다. 비율 연산을 제외하면 두 모델 모두 차이가 0이었다. 직접 대조 최고보다 6.18%p, 1.97%p 낮아 두 기준 모두 미통과다. 학습한 분기에서 잘못된 상태로 사용한 기록은 20.75%로 검사 없이 쓸 때의 20%보다 많았다. 보류 없이 과거를 교정하면 16.06%, 불확실한 기록을 보류하면 5.75%였다. 이 마지막 방식은 전체 기록의 32.06%를 보류했다. 정답률과 기록 교정은 별개의 지표다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshgate_score.py) · [실험 정보](../research/results/rtm-autoresearch-7139-prefix-repair-freshgate-score.json) · [원본 배열](../research/results/rtm-autoresearch-7139-prefix-repair-freshgate-score.npz)
+
+### R7140 새 입력에서 재검사 응답부터 최종 결정까지 대조했다
+
+[별도 계산한 일치 확률과 정책](../research/evaluations/rtm_repair_orientuse_check.py)을 사용해 여덟 요청당 한 번의 검사 예산과 1,036,288개 조건별 선택을 확인했다. 일치 확률의 최대 차이는 1.12×10⁻¹⁶ 이내였다. 과거와 새 요청의 검사 응답, 충돌 점수, 교정 동작, 사후확률과 상태도 대조했다. [다른 순서로 집계한](../research/evaluations/rtm_repair_orientuse_counts.py) 분포별 결과와 한 쌍 제외 판정이 일치했다. 같은 요청을 여러 정책과 오류 가정으로 재생한 비교다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshgate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7140-prefix-repair-freshgate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7140-prefix-repair-freshgate-verify.npz)
