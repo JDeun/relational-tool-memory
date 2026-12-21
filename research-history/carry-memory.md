@@ -9412,6 +9412,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7252-기존-평가를-현재-요청에-대한-중간-개입의-개발-자료로-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7253 Qwen의 질문 벡터를 바꾸고 뒤층에서 다시 읽었다
+
+[실험 기록](experience-trust-followup.md#r7253-qwen의-질문-벡터를-바꾸고-뒤층에서-다시-읽었다)에서 입력과 검증 범위를 확인한다.
+
+## R7254 Gemma에서 같은 조건으로 두 위치의 표상을 수집했다
+
+[실험 기록](experience-trust-followup.md#r7254-gemma에서-같은-조건으로-두-위치의-표상을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R7255 중간 조정과 세 가지 외부 계산을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7255-중간-조정과-세-가지-외부-계산을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7258 네 동작을 고를 때 대조별로 벌어질 수 있는 표결 차이를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7258-네-동작을-고를-때-대조별로-벌어질-수-있는-표결-차이를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7261 두 사례의 충돌과 기록의 신뢰도에 따른 변경 조건을 저장했다
+
+[실험 기록](experience-trust-followup.md#r7261-두-사례의-충돌과-기록의-신뢰도에-따른-변경-조건을-저장했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12112,6 +12132,11 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_livevalue_run.py qwen "$QWEN_DIR" research/results "$NEW_LIVEVALUE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_livevalue_run.py gemma "$GEMMA_DIR" research/results "$NEW_LIVEVALUE_GEMMA_OUT"
 python research/evaluations/rtm_repair_queryshift_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_queryshift_run.py qwen "$QWEN_DIR" research/results "$NEW_QUERYSHIFT_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_queryshift_run.py gemma "$GEMMA_DIR" research/results "$NEW_QUERYSHIFT_GEMMA_OUT"
+python research/evaluations/rtm_repair_queryshift_policy.py
+python research/evaluations/rtm_repair_shiftbound_policy.py
+python research/evaluations/rtm_repair_shiftconflict_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

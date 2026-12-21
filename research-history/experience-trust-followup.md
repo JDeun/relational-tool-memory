@@ -49583,3 +49583,33 @@ R7253·R7254의 출력을 분석하기 전에 고정한다. R7252와 같은 개�
 R7252 출력이 채점되기 전에 R7234의 학습 계수와 선택을 그대로 사용하고 변경 조건 하나를 정한다. 검사 가격 0.01의 경로에서 두 표기가 모두 옳을 추정 확률이 0.75 이상이고 관계 점수 |d|가 0.5 이상일 때, 중간층에서 계산한 두 입력의 투영 p가 서로 반대 방향이면 새 중간 개입을 적용한다. 입력별 p는 표시 순서를 정렬한 반차로 계산한다. 부호 판정과 문턱에는 10⁻¹² 오차를 허용한다. 다른 경우 기존 세 동작을 보존한다. 출력을 읽기 전 계산할 수 있는 정보만 쓰고, 실제 모델의 동작별 결과를 고정한 뒤 해당 경로를 합산한다. 네 동작 전체를 고르는 온라인 실행 시간은 측정하지 않는다.
 
 변경 비율, 실제 답변이 달라진 비율, 고친 점수와 잃은 점수, 기록이 모두 옳거나 하나 이상 틀린 경우의 기여를 구분한다. 후보가 R7234, 항상 새 개입, 항상 관계와 사례 결합, 중간 조정 없이 뒤층에서 다시 읽기 및 반대 조정으로 같은 조건을 바꾼 두 대조, R7255의 고정 직접 최고 및 R7258과 동일한 동작별 직접 최고를 각각 1%p 이상 이겨야 한다. 두 모델에서 연산을 하나씩 제외해도 차이가 양수이고 물리 검산이 통과해야 한다. 충돌이 드물거나 이미 관계 판정과 일치한 사례에만 작동해 개선폭이 작을 것으로 예상한다. 불일치의 원인이 기록 오류인지 새 질문과 과거 사례의 차이인지 분리하지 못하는 한계도 확인한다.
+
+### R7253 Qwen의 질문 벡터를 바꾸고 뒤층에서 다시 읽었다
+
+Qwen3.5 0.8B Base의 12번 블록 입력에서 질문의 물음표 위치만 바꾸고 22번 블록 입력에서 네 사례와 질문을 다시 읽었다. 15조건 3,840행에 기록 192행과 일반 질문 48행을 더했다. 전체 수집에 약 174초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryshift_run.py) · [실험 정보](../research/results/rtm-autoresearch-7253-prefix-repair-queryshift-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7253-prefix-repair-queryshift-qwen.npz)
+
+### R7254 Gemma에서 같은 조건으로 두 위치의 표상을 수집했다
+
+Gemma 4 E2B의 14번 블록과 33번 블록에서 같은 절차를 거쳤다. 전체 수집에 약 433초가 걸렸다. 중간 개입이 같은 단계의 질문 벡터는 중복 저장을 줄이기 위해 차이의 최댓값을 따로 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryshift_run.py) · [실험 정보](../research/results/rtm-autoresearch-7254-prefix-repair-queryshift-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7254-prefix-repair-queryshift-gemma.npz)
+
+### R7255 중간 조정과 세 가지 외부 계산을 고정했다
+
+R7231의 149개 방식과 새로운 내부 3개 방식, 세 종류의 중립 판독에 각각 81개 배율을 적용한 외부 계산을 저장했다. 외부 계산에는 중간 개입이 적용된 뒤의 모델 출력은 주지 않았다. 중립 순전파 한 번으로 뒤층의 관측을 그대로 쓰거나, 그 자리에서 조정하거나, 중간층의 상대적 변화를 옮겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryshift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7255-prefix-repair-queryshift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7255-prefix-repair-queryshift-policy.npz)
+
+### R7258 네 동작을 고를 때 대조별로 벌어질 수 있는 표결 차이를 고정했다
+
+R7249에서 고른 직접 배율을 기존 세 동작에 쓴다. 새 개입을 골랐을 때의 대조는 243개를 각각 따로 사용한다. 문항의 정답을 제외하고 각 최종 기록과 질문에서의 선택 차이와 표기별 확률을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_shiftbound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7258-prefix-repair-shiftbound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7258-prefix-repair-shiftbound-policy.npz)
+
+### R7261 두 사례의 충돌과 기록의 신뢰도에 따른 변경 조건을 저장했다
+
+검사 뒤에 추정한 두 표기의 신뢰도, 관계 점수와 질문에 대한 두 사례의 투영을 썼다. R7234의 선택과 이를 바꾸는지 여부를 모델·검사 경로·질문별로 저장했다. 이 단계에 후속 정답과 새 개입의 출력은 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_shiftconflict_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7261-prefix-repair-shiftconflict-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7261-prefix-repair-shiftconflict-policy.npz)
