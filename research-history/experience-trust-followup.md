@@ -47930,3 +47930,41 @@ R7081의 문항을 쌍별로 도착 순서에 따라 처리한다. 첫 두 요�
 세 번의 호출 중 영어 과거 입력 두 개를 다시 실행한 결과는 양쪽에서 사용한다. 한쪽에서만 세 번째 진단의 기준으로 현재 연결을 정한다. 두 경우 모두 같은 관측에서 같은 두 과거 표기를 갱신할 때 어느 방향을 기준으로 삼을지 정한 뒤 예측을 읽는다. R7084와 R7087을 고정하는 시점에 함께 기록했다.
 
 [계산 코드](../research/evaluations/rtm_repair_gaugefix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7090-prefix-repair-gaugefix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7090-prefix-repair-gaugefix-policy.npz)
+
+### R7085 서로 다른 256개 입력에서 내부 쓰기의 효과를 다시 확인했다
+
+연결 변화율 5%, 과거 표기 정상, 연결 관측 충돌 시 재검사의 기대 정답률이다. 쓰기 제거, 기존 쓰기, 결합 쓰기, 최고 직접 판독 순서로 Qwen은 50.70%, 57.03%, 58.09%, 64.06%였고 Gemma는 51.76%, 58.44%, 59.49%, 64.06%였다. 기존 쓰기의 이득은 6.33%p, 6.68%p로 한 쌍씩 뺀 최솟값도 4.82%p, 4.02%p였다. 두 모델 모두 재현 기준을 통과했다. 결합 쓰기의 추가 이득은 각각 1.05%p로 사전 기준 2%p에 못 미쳤고 제외 조건에서 음수까지 내려갔다. 최고 직접 판독인 문자 점수에는 5.98%p, 4.57%p 뒤졌다. 결합 쓰기와 외부 선형 근사가 같은 판단을 내린 문항은 251개, 254개였다. 두 과거 기록의 합의만으로 쓰기를 결정한 방법도 일관된 이득이 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_unique_score.py) · [실험 정보](../research/results/rtm-autoresearch-7085-prefix-repair-unique-score.json) · [원본 배열](../research/results/rtm-autoresearch-7085-prefix-repair-unique-score.npz)
+
+### R7086 과거 상태와 새 입력 및 모든 기대 정답률을 검산했다
+
+R7073과 R7074의 과거 상태, 출력층과 정규화 계수, R7075의 회귀 계수와 기울기가 일치했다. 별도 코드로 입력 배정, 함수의 실제 출력, 문자 점수, 내부 점수, 쓰기 크기와 방향을 복원했다. 판독 30,720개와 합의 판단 2,048개, 조건별 기대값 960,000개를 확인했다. 최대 오차는 5.6×10⁻¹⁶ 이하였다. 일반 질문은 개입을 끈 우회 경로에서만 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_unique_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7086-prefix-repair-unique-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7086-prefix-repair-unique-verify.npz)
+
+### R7088 요청 수에 따라 과거 기록 정정과 새 요청 검사의 순서가 바뀌었다
+
+오류를 두 언어에서 공유하고 연결 변화율 5%, 새 검사 정확일 때 4·8건에서는 새 요청 직접 확인이 앞섰다. 16건에서는 과거 두 입력을 확인한 결합 쓰기가 같은 판독의 다른 유료 정책 중 최고보다 Qwen 2.63%p, Gemma 0.81%p 높았다. 주 조건 32건에서는 59.15%, 60.00%로 다른 유료 정책 최고보다 5.24%p, 4.53%p 높았다. 어느 한 쌍을 제외해도 차이는 각각 4.16%p, 3.39%p 이상이었다. 이때 같은 검사에 문자 점수를 쓰면 두 모델 모두 65.63%로 더 높았다. 검사 배분 기준만 통과했다. 표기 오류가 언어마다 독립이면 과거 정정 후 한국어는 49.66%, 50.94%였다. 현재 요청 직접 검사는 해당 요청만 수정하도록 고정한 대조다.
+
+[계산 코드](../research/evaluations/rtm_repair_streamcheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-7088-prefix-repair-streamcheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-7088-prefix-repair-streamcheck-score.npz)
+
+### R7089 입력의 도착 순서와 두 호출의 기대값을 검산했다
+
+양쪽 연결에서 과거 사례와 진단, 새 요청에 대한 실제 응답 576개를 확인했다. 각 쌍에서 도착 순번을 다시 세고 정수 빈도로 각 판독의 결과를 가중했다. 192만 개의 조건별 기대값과 36,000개 구간 평균을 확인했다. 최대 오차 1.2×10⁻¹⁵ 이하였다. 네 길이는 같은 요청에서 점점 긴 구간을 뽑은 것으로 표본 수를 늘려 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_streamcheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7089-prefix-repair-streamcheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7089-prefix-repair-streamcheck-verify.npz)
+
+### R7091 독립된 진단은 연결과 표기 복원에 도움이 됐고 실행 위치의 개선은 작았다
+
+과거 두 검사와 기준 진단이 모두 정확하면 연결과 두 표기를 동시에 맞힐 확률은 86%에서 100%가 됐다. 과거 검사별 독립 오류율이 p이고 기준 오류가 t일 때 이 값은 (1−p)²(1−t)다. 기존 연결을 고수하면 (1−p)²×0.86이다. 따라서 과거 두 검사가 항상 틀리는 경우를 제외하면 기준이 더 정확한 영역은 t<0.14다. 이 수치는 실험에서 가정한 과거 연결의 오차에 따른다.
+
+결합 쓰기의 기능 판별은 Qwen 56.30%에서 58.98%, Gemma 58.14%에서 60.55%로 개선됐고 어느 쌍을 빼도 차이는 양수였다. 최종 실행 위치를 맞힐 확률은 Qwen 59.15%에서 58.98%, Gemma 60.00%에서 60.55%였다. 두 모델 모두 기능 판별 개선만 통과했다. 같은 조건의 직접 문자 판독은 65.63%였다. 정확한 기준으로 현재 연결과 표기를 식별해도 과거에 연결이 바뀌었는지 당시 기록 자체가 틀렸는지는 판정할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_gaugefix_score.py) · [실험 정보](../research/results/rtm-autoresearch-7091-prefix-repair-gaugefix-score.json) · [원본 배열](../research/results/rtm-autoresearch-7091-prefix-repair-gaugefix-score.npz)
+
+### R7092 두 오류가 서로 상쇄되는 경우를 별도로 증명하고 검산했다
+
+두 표기를 모두 뒤집을 때 판독 부호도 언제나 뒤집히면 연결 방향과 기능 판별이 동시에 반전되면서 최종 실행 위치는 그대로다. 두 모델 모두 입출력 차이, 출력, 본문, 문자, 결합 점수의 직접 판독 다섯 개에서 이 조건이 성립했다. 결합 쓰기는 이 성질이 모든 요청에서 성립하지 않았다. 네 표기 상태의 선택을 두 부호의 상수항, 일차항, 곱 항으로 분해해 개입 계획 1,024개와 수치 768,234개를 확인했다. 최대 오차는 1.4×10⁻¹⁵ 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_gaugefix_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7092-prefix-repair-gaugefix-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7092-prefix-repair-gaugefix-verify.npz)

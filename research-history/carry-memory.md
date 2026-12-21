@@ -8748,6 +8748,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7090-독립된-기준-정보가-있을-때와-없을-때의-정정-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7085 서로 다른 256개 입력에서 내부 쓰기의 효과를 다시 확인했다
+
+[실험 기록](experience-trust-followup.md#r7085-서로-다른-256개-입력에서-내부-쓰기의-효과를-다시-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R7086 과거 상태와 새 입력 및 모든 기대 정답률을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7086-과거-상태와-새-입력-및-모든-기대-정답률을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7088 요청 수에 따라 과거 기록 정정과 새 요청 검사의 순서가 바뀌었다
+
+[실험 기록](experience-trust-followup.md#r7088-요청-수에-따라-과거-기록-정정과-새-요청-검사의-순서가-바뀌었다)에서 입력과 검증 범위를 확인한다.
+
+## R7089 입력의 도착 순서와 두 호출의 기대값을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7089-입력의-도착-순서와-두-호출의-기대값을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7091 독립된 진단은 연결과 표기 복원에 도움이 됐고 실행 위치의 개선은 작았다
+
+[실험 기록](experience-trust-followup.md#r7091-독립된-진단은-연결과-표기-복원에-도움이-됐고-실행-위치의-개선은-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R7092 두 오류가 서로 상쇄되는 경우를 별도로 증명하고 검산했다
+
+[실험 기록](experience-trust-followup.md#r7092-두-오류가-서로-상쇄되는-경우를-별도로-증명하고-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11383,7 +11407,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7080 without modifying committed files.
+# Recompute R6879–7092 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11423,12 +11447,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_iodelta_run.py gemma "$GEMMA_DIR" research/results "$NEW_IODELTA_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_axisprobe_run.py qwen "$QWEN_DIR" research/results "$NEW_AXISPROBE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_axisprobe_run.py gemma "$GEMMA_DIR" research/results "$NEW_AXISPROBE_GEMMA_OUT"
-python research/evaluations/rtm_repair_unique_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_unique_run.py qwen "$QWEN_DIR" research/results "$NEW_UNIQUE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_unique_run.py gemma "$GEMMA_DIR" research/results "$NEW_UNIQUE_GEMMA_OUT"
-python research/evaluations/rtm_repair_unique_policy.py
-python research/evaluations/rtm_repair_streamcheck_policy.py
-python research/evaluations/rtm_repair_gaugefix_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
