@@ -45128,3 +45128,19 @@ R6773의 두 번째 복구 지시를 기존 본문에 적용했다. R6777과 R67
 GB10에는 이 공개 입력과 기존 모델 정보만 전달했다. 두 모델 각각 본문 48개와 이력 64개를 조합한 결정 3,072건이다. 이번에 새로 바꾼 것은 손상의 표본 경로다. 본문, 질문과 변화 유형의 일반화는 이 시험으로 알 수 없다.
 
 [계산 코드](../research/evaluations/rtm_repair_centered_data.py) · [실험 정보](../research/results/rtm-autoresearch-6799-prefix-repair-centered-data.json) · [원본 배열](../research/results/rtm-autoresearch-6799-prefix-repair-centered-data.npz)
+
+### R6800 Qwen의 머리별 읽기 비중 평균을 맞추고 반대 기록으로 차분했다
+
+첫 쓰기 후 머리별 경험 미분의 절댓값으로 주의 변화의 평균 μ를 구했다. [등록된 보정식](https://github.com/JDeun/relational-tool-memory/commit/3299765f022cd805035c57523b08802f1218e214)은 중심에서 벗어난 변화량에 (1−|z|)/2를 곱해 z에 더한다. 중심에서 벗어난 양의 절댓값은 최대 2이므로 결과는 [−1,1]에 머문다. 평균을 빼고 더하는 항은 같은 가중치로 합하면 0이다. 반대 기록을 넣은 로짓 차이를 원래 값에서 빼고 절반으로 줄였다. 이때 기록 부호를 뒤집어도 달라지지 않는 항은 없어진다.
+
+[실행 코드](https://github.com/JDeun/relational-tool-memory/commit/b4d12cb812583dd8d577d410d8ffd8e7eb810a70)로 GB10의 Qwen3.5 0.8B Base를 실행했다. 전체 95.75초, 방향 준비 1.18초, 일곱 방식의 양방향 이력 처리 52.96초, 이 중 주 후보 7.64초, 머리마다 z로 고정한 비교 7.51초였다. 단순 계산 세 가지 결합은 총 0.095ms, 미분 준비 후 조건부 결합은 0.037ms였다.
+
+[계산 코드](../research/evaluations/rtm_repair_centered_run.py) · [실험 정보](../research/results/rtm-autoresearch-6800-prefix-repair-centered-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6800-prefix-repair-centered-qwen.npz)
+
+### R6801 Gemma에서도 원래 기록과 반대 기록을 쌍으로 실행했다
+
+GB10의 Gemma 4 E2B는 전체 205.71초, 방향 준비 3.13초, 일곱 방식의 양방향 이력 처리 143.67초였다. 이 중 주 후보 20.71초, 머리마다 z로 고정한 비교 20.38초였다. 단순 계산 세 가지 결합은 합쳐서 0.101ms, 미분 준비 후 조건부 결합은 0.042ms였다.
+
+두 모델 모두 FP32 CPU 실행이다. 방향을 준비할 때 순전파 두 번과 역전파 세 번이 필요하다. 간단한 결합은 이미 구한 질문 점수와 이력을 사용한다. 기존 표시의 표현 추출과 검사 비용을 넣지 않은 구성별 시간이다. 주 후보와 머리별 고정 비교는 같은 횟수로 마지막 두 블록을 실행한다. 두 방향을 평가해도 환경에서 확인한 비트 수는 그대로다.
+
+[계산 코드](../research/evaluations/rtm_repair_centered_run.py) · [실험 정보](../research/results/rtm-autoresearch-6801-prefix-repair-centered-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6801-prefix-repair-centered-gemma.npz)
