@@ -6164,6 +6164,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6440-무작위-대조의-등식을-요청별로-검산했다)에서 등식과 적용 범위를 확인한다.
 
+## R6441 질문마다 참조하는 이력이 달라지는 과제를 구성했다
+
+[검증 기록](experience-trust-followup.md#r6441-질문마다-참조하는-이력이-달라지는-과제를-구성했다)에서 두 이력의 관측 예산과 분포를 확인한다.
+
+## R6442 공통 방향 하나로는 두 설정을 모두 설명할 수 없었다
+
+[검증 기록](experience-trust-followup.md#r6442-공통-방향-하나로는-두-설정을-모두-설명할-수-없었다)에서 공통 부호의 상한과 선택의 효과를 확인한다.
+
+## R6443 기존 문장 판독으로 참조할 기록을 고르는 시험을 했다
+
+[검증 기록](experience-trust-followup.md#r6443-기존-문장-판독으로-참조할-기록을-고르는-시험을-했다)에서 초점 적중률과 외부 선택의 관계를 확인한다.
+
+## R6444 모든 관측 쌍을 합산해 두 상한과 잘못 고른 이력의 효과를 검산했다
+
+[검증 기록](experience-trust-followup.md#r6444-모든-관측-쌍을-합산해-두-상한과-잘못-고른-이력의-효과를-검산했다)에서 모든 조합에서의 확률 합계를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8361,6 +8377,10 @@ python research/evaluations/rtm_repair_factor_mixture.py
 python research/evaluations/rtm_repair_factor_score.py
 python research/evaluations/rtm_repair_factor_select.py
 python research/evaluations/rtm_repair_factor_verify.py
+python research/evaluations/rtm_repair_source_mass.py
+python research/evaluations/rtm_repair_source_bound.py
+python research/evaluations/rtm_repair_source_route.py
+python research/evaluations/rtm_repair_source_pairs.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
