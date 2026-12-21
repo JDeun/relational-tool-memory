@@ -48270,3 +48270,64 @@ GB10에서 같은 a8a95a95 코드로 과거 인코딩 3,783토큰, 단계당 38,
 세 번째 쌍만 반대로 바꾸면 해당 16건 중 각각 13건과 16건에서 선택이 달라졌다. 다른 쌍은 영향을 받지 않았다. 국소 변경 뒤 정정, 한쪽만 남은 오류 뒤 정정, 일반 질문 24개의 우회 실행 전후 모두 로짓과 선택이 같았다. R7123의 모든 분기별 선택도 R7121과 R7124 채점 전에 함께 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_farbank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7120-prefix-repair-farbank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7120-prefix-repair-farbank-policy.npz)
+
+### R7121 새 연산으로 바꿔도 신뢰도 재판단은 유효했고 내부 결합은 뒤졌다
+
+선택을 d4d2531bd77fc1110de4620a5d327f723a5b508d에 공개한 뒤 채점했다. 과거 표기가 정상일 때 한 표 차이 이내만 과거 신뢰도로 다시 고르면 77.73%에서 81.25%로 3.52%p 올랐다. 동점은 19개에서 12개로 줄었다. 한 쌍씩 제외한 차이는 +0.45~+4.91%p였다. 사전 기준을 넘었지만 여덟 쌍 모두에서 개선된 것은 아니다. 격자 회전에서 25%p 올랐고 비율과 바이트 묶음에서는 각각 6.25%p와 3.13%p 낮아졌다.
+
+| 한·영 128개 요청 | Qwen | Gemma |
+|---|---:|---:|
+| 쓰기 끔 | 49.22% | 50.78% |
+| 사례만 | 50.00% | 47.66% |
+| 답변 위치만 | 78.91% | 81.25% |
+| 사례와 단순 투표 | 74.22% | 76.56% |
+| 사례와 신뢰 점수 | 76.56% | 80.47% |
+| 같은 신뢰 점수 부호만 | 82.03% | 82.03% |
+| 최고 직접 대조 | 82.03% | 82.81% |
+
+결합은 쓰기 끔보다 35건, 38건 더 맞혔다. 답변 위치만 썼을 때와 비교하면 Qwen은 6건을 얻고 9건을 잃었고 Gemma는 3건을 얻고 4건을 잃었다. 최고 직접 대조보다 각각 7건과 3건 덜 맞혔다. 어느 한 쌍을 제외하더라도 이 순위가 바뀌지 않았다. 결합 채택 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_farbank_score.py) · [실험 정보](../research/results/rtm-autoresearch-7121-prefix-repair-farbank-score.json) · [원본 배열](../research/results/rtm-autoresearch-7121-prefix-repair-farbank-score.npz)
+
+### R7122 보류된 표기와 정정 뒤 선택까지 독립 계산했다
+
+[추가로 실행한 잘못된 표기 두 경우의 크기와 부호도 확인했다.](../research/evaluations/rtm_repair_farbank_check.py) 내부 판독의 최대 오차는 1.84×10⁻¹³, 사례 위치 갱신 오차는 4.45×10⁻¹⁶, 답변 위치에서 측정한 크기와 투영의 오차는 2.40×10⁻⁹ 이하였다. 답변 위치의 전체 상태는 저장하지 않았다. 16,384개 선택과 전체·쌍별·언어별 성적, 제외 후 차이와 판정을 다시 계산해 일치했다. 두 번의 정정과 우회 검사에서 모두 불일치가 없었다. 같은 요청을 여러 조건에서 판독한 수를 독립 표본 수로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_farbank_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7122-prefix-repair-farbank-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7122-prefix-repair-farbank-verify.npz)
+
+### R7123 표기가 정확한데도 바이트 묶음의 과거 기록이 충돌했다
+
+R7121 채점 전 d4d2531bd77fc1110de4620a5d327f723a5b508d에 선택을 고정했다. 과거 입력 32개와 새 요청 128개에서 각 두 기능을 실제로 실행해 총 320개 응답을 기록했다. 각 분기에서는 선택한 응답을 최대 하나만 제공했다. 과거를 검사할 때는 두 입력 중 하나를 균등하게 뽑는다. 검사 통신의 오류는 요청한 기능 대신 반대 기능의 결과가 오는 상황으로 가정한다.
+
+정상일 때도 바이트 묶음의 일치 점수는 영어 −4, 한국어 −1이다. 나머지 14개 조건은 양수다. 첫 입력을 정확히 검사하더라도 점수 부호에 따라 다른 입력까지 고치면 이 두 조건에서는 잘못된 표기가 생긴다. 사전 등록한 확률과 문턱에서 표기 유지 확률의 최솟값은 28.57%다. 25% 이하인 경우가 없어 보류 정책은 유지만 하거나 보류한다. 사후에 문턱을 낮추거나 높이지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_noisyaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7123-prefix-repair-noisyaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7123-prefix-repair-noisyaudit-policy.npz)
+
+### R7124 신중한 보류는 잘못된 기록의 사용과 유효한 기록의 사용을 함께 줄였다
+
+초기 표기 정상 70%, 한쪽 오류 20%, 양쪽 오류 10%와 재검사 오류 20%를 가정했다. 잘못된 기록과 보류 열은 전체 과거 입력 중 해당 상태로 남은 비율이다.
+
+| 여덟 요청에 한 번까지 검사 | Qwen | Gemma | 잘못된 기록 | 보류 |
+|---|---:|---:|---:|---:|
+| 무검사 | 65.86% | 68.28% | 20.00% | 0% |
+| 항상 새 요청 | 67.97% | 69.14% | 20.00% | 0% |
+| 검사한 기록만 교정 | 65.63% | 68.09% | 20.00% | 0% |
+| 검사하지 않은 기록 보류 | 62.27% | 65.23% | 10.00% | 50.00% |
+| 항상 과거를 검사해 다른 쪽까지 교정 | 66.25% | 68.59% | 23.75% | 0% |
+| 충돌하면 과거, 일치하면 새 요청 검사 | 70.03% | 72.53% | 18.50% | 0% |
+| 갱신한 확률로 유지 또는 교환 | 67.60% | 70.22% | 17.75% | 0% |
+| 갱신한 확률로 불확실하면 보류 | 66.04% | 69.30% | 4.94% | 33.13% |
+
+주 정책은 올바른 기록을 61.94%만 사용했다. 무검사보다 Qwen +0.18%p, Gemma +1.02%p였고 최고 기존 검사보다 −3.99%p, −3.23%p였다. 최고 직접 대조는 충돌 시 과거를 검사하고 가중 문자 투표를 하는 73.11%였다. 주 정책은 두 백본 공통 기준을 하나도 통과하지 못했다.
+
+재검사 오류가 없으면 과거를 항상 검사해 두 기록에 반영하는 방식의 정답률이 내부 방식 중 가장 높았다. 그래도 바이트 묶음 때문에 전체 기록 6.25%는 잘못됐다. 오류율이 10~30%면 충돌할 때만 과거를 검사하는 방법이 두 모델의 내부 선택에서 가장 높았다. 오류가 50%면 아무것도 검사하지 않는 직접 대조가 가장 높았다. 실제 환경에서의 오류 빈도는 알 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_noisyaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7124-prefix-repair-noisyaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7124-prefix-repair-noisyaudit-score.npz)
+
+### R7125 단일 응답 제약과 네 가설의 갱신 및 판정을 검산했다
+
+[독립 구현으로 과거의 두 표기와 검사 응답에서 각 분기 선택을 다시 구했다.](../research/evaluations/rtm_repair_noisyaudit_check.py) 과거 64개와 현재 256개 응답, 후속 표기 상태 아홉 가지, 요청당 적용된 결과와 여덟 요청별 호출 예산을 확인했다. 무검사 외에는 각 분기에서 응답 하나만 사용했다. 50% 경계는 정수 비교로 유지 쪽을 선택한다.
+
+[정수 빈도로 다시 계산한 결과](../research/evaluations/rtm_repair_noisyaudit_counts.py)는 5개 초기 분포와 5개 검사 오류율 전부에서 기존 계산과 일치했다. 두 모델, 네 가지 표기 상태, 두 검사 위치, 두 응답, 여덟 정책, 열여덟 판독 방법의 총 589,824개 선택이 같았다. 독립 요청 수는 128개다.
+
+[계산 코드](../research/evaluations/rtm_repair_noisyaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7125-prefix-repair-noisyaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7125-prefix-repair-noisyaudit-verify.npz)
