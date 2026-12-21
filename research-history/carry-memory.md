@@ -6320,6 +6320,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6479-잘못-선택한-기록에서-얻은-이득과-맞는-기록에서-잃은-점수를-분리했다)에서 정답별 기여도와 독립 합산을 확인한다.
 
+## R6480 동일한 본문에 조치 결정과 원문 확인 지시를 붙였다
+
+[검증 기록](experience-trust-followup.md#r6480-동일한-본문에-조치-결정과-원문-확인-지시를-붙였다)에서 질문 분리와 본문 짝을 확인한다.
+
+## R6481 Qwen에서 두 요청과 두 보기 순서의 상태를 수집했다
+
+[검증 기록](experience-trust-followup.md#r6481-qwen에서-두-요청과-두-보기-순서의-상태를-수집했다)에서 모델 리비전과 입력 행을 확인한다.
+
+## R6482 GB10에서 Gemma의 두 요청 의도를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6482-gb10에서-gemma의-두-요청-의도를-읽었다)에서 두 의도에서 새로 읽은 상태와 보기 점수를 확인한다.
+
+## R6483 의도별 정답을 복원하기 전에 쓰기 여부를 고정했다
+
+[검증 기록](experience-trust-followup.md#r6483-의도별-정답을-복원하기-전에-쓰기-여부를-고정했다)에서 의도 점수와 기억 사용 여부 및 사용하지 않을 때의 선택을 확인한다.
+
+## R6484 본문을 유지하고 의도를 바꾸면 대체로 같은 결정을 내렸다
+
+[검증 기록](experience-trust-followup.md#r6484-본문을-유지하고-의도를-바꾸면-대체로-같은-결정을-내렸다)에서 조치와 원문 확인을 함께 맞힌 수와 표현별 차이를 확인한다.
+
+## R6485 행동 선택의 이득과 원문 확인의 정답 손실이 동시에 나타났다
+
+[검증 기록](experience-trust-followup.md#r6485-행동-선택의-이득과-원문-확인의-정답-손실이-동시에-나타났다)에서 두 과제의 점수와 대조별 차이를 확인한다.
+
+## R6486 문턱을 높이면 필요한 조치도 대부분 사라졌다
+
+[검증 기록](experience-trust-followup.md#r6486-문턱을-높이면-필요한-조치도-대부분-사라졌다)에서 문턱 조정으로 줄어든 원문 오류와 놓친 조치 수를 확인한다.
+
+## R6487 보기 순서와 의도 신호를 바꿔 영향의 크기를 측정했다
+
+[검증 기록](experience-trust-followup.md#r6487-보기-순서와-의도-신호를-바꿔-영향의-크기를-측정했다)에서 문구 분리와 보기 순서 및 무작위 대조를 확인한다.
+
+## R6488 행동을 직접 순회해 검산하고 두 의도 판별 방법을 기각했다
+
+[검증 기록](experience-trust-followup.md#r6488-행동을-직접-순회해-검산하고-두-의도-판별-방법을-기각했다)에서 별도 합산과 채택 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8556,6 +8592,15 @@ python research/evaluations/rtm_repair_temper_scale.py
 python research/evaluations/rtm_repair_temper_policy.py
 python research/evaluations/rtm_repair_temper_score.py
 # PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_temper_verify.py
+python research/evaluations/rtm_repair_intent_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_intent_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_intent_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_intent_policy.py
+python research/evaluations/rtm_repair_intent_score.py
+python research/evaluations/rtm_repair_intent_outcome.py
+python research/evaluations/rtm_repair_intent_threshold.py
+python research/evaluations/rtm_repair_intent_audit.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_intent_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
