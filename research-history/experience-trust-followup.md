@@ -46452,3 +46452,27 @@ GB10 CUDA에서 같은 행 수를 실행했고 70.49초가 걸렸다. 두 실행
 학습 요청의 은닉 벡터에서 기존과 같은 벌점으로 판독기를 맞췄다. 판독기에 입력한 두 부호는 같은 상태에서 내부 증거를 쓰거나 생략하거나 반대로 썼다. 부호별 출력이 이미 있어 추가 모델 실행은 없었다.
 
 [계산 코드](../research/evaluations/rtm_repair_canaryjoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6939-prefix-repair-canaryjoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6939-prefix-repair-canaryjoint-policy.npz)
+
+### R6937 질문 끝에 쓴 개입 증거만으로는 목표 도구 설정을 충분히 구별하지 못했다
+
+내부 증거 방식은 Qwen 52.76%, Gemma 56.91%였다. 같은 판독기에서 해당 쓰기만 끄면 52.71%, 55.90%였다. 쓰기 이득은 +0.05%p와 +1.01%p로 두 모델 모두 1%p를 넘을 것이라는 예측은 틀렸다. 각 표시와 부호 배정 512개에서 내부 증거를 반대로 했을 때 Qwen 한 건, Gemma 14건만 선택이 달라졌다. 최고 대조 66.88%, 67.33%보다 14.12%p와 10.42%p 낮았다. 후자는 앞선 두 위치 내부 판독에 개입 결과를 직접 계산해 결합한 방식이다.
+
+[계산 코드](../research/evaluations/rtm_repair_canary_score.py) · [실험 정보](../research/results/rtm-autoresearch-6937-prefix-repair-canary-score.json) · [원본 배열](../research/results/rtm-autoresearch-6937-prefix-repair-canary-score.npz)
+
+### R6938 이전 캐시의 실제 네 단계와 현재 상태의 잠재 부호를 열거해 검산했다
+
+입력 질문으로 요청 도구를 복원하고 캐시 변경 전, 반복, 변경 후, 복원 출력을 각 라이브러리 결과와 대조했다. 조건부 평균을 쓰지 않고 목표 설정과 복사 여부를 직접 합산한 26,624개 점수의 최대 차이는 1.12×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_canary_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6938-prefix-repair-canary-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6938-prefix-repair-canary-verify.npz)
+
+### R6940 두 부호를 판독기에 직접 주자 성적이 올랐고 세 번째 쓰기의 추가 이득은 작았다
+
+두 신호를 직접 주고 내부에도 쓰면 Qwen 57.83%, Gemma 63.36%였다. 내부만 쓴 결과보다 5.07%p와 6.44%p 높았다. 두 신호를 직접 준 상태에서 같은 가중치로 세 번째 쓰기를 끄면 57.89%와 63.27%였다. 추가 쓰기의 차이는 −0.06%p와 +0.09%p였다. 최고 대조에 각각 9.05%p와 3.98%p 뒤졌고 여덟 삭제 비교에서도 모두 뒤졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_canaryjoint_score.py) · [실험 정보](../research/results/rtm-autoresearch-6940-prefix-repair-canaryjoint-score.json) · [원본 배열](../research/results/rtm-autoresearch-6940-prefix-repair-canaryjoint-score.npz)
+
+### R6941 내부에 함께 쓰는 세 조건의 기대 적중률을 별도로 계산했다
+
+질문에서 도구를 찾고 과거와 현재의 실제 설정을 열거해 6,144개 기대 적중률을 확인했다. 계산상 최대 차이는 0이었다. R6938과 같은 요청을 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_canaryjoint_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6941-prefix-repair-canaryjoint-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6941-prefix-repair-canaryjoint-verify.npz)

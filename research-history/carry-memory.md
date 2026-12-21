@@ -8148,9 +8148,25 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6936-개입-결과만-잘못-적은-경우의-선택-변화는-드물었다)에서 입력과 검증 범위를 확인한다.
 
+## R6937 질문 끝에 쓴 개입 증거만으로는 목표 도구 설정을 충분히 구별하지 못했다
+
+[실험 기록](experience-trust-followup.md#r6937-질문-끝에-쓴-개입-증거만으로는-목표-도구-설정을-충분히-구별하지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R6938 이전 캐시의 실제 네 단계와 현재 상태의 잠재 부호를 열거해 검산했다
+
+[실험 기록](experience-trust-followup.md#r6938-이전-캐시의-실제-네-단계와-현재-상태의-잠재-부호를-열거해-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## R6939 내부에 쓰는 동시에 같은 값을 명시적으로 주는 판독기를 고정했다
 
 [실험 기록](experience-trust-followup.md#r6939-내부에-쓰는-동시에-같은-값을-명시적으로-주는-판독기를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R6940 두 부호를 판독기에 직접 주자 성적이 올랐고 세 번째 쓰기의 추가 이득은 작았다
+
+[실험 기록](experience-trust-followup.md#r6940-두-부호를-판독기에-직접-주자-성적이-올랐고-세-번째-쓰기의-추가-이득은-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R6941 내부에 함께 쓰는 세 조건의 기대 적중률을 별도로 계산했다
+
+[실험 기록](experience-trust-followup.md#r6941-내부에-함께-쓰는-세-조건의-기대-적중률을-별도로-계산했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -10787,7 +10803,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–6932 without modifying committed files.
+# Recompute R6879–6941 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -10799,11 +10815,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotread_run.py gemma "$GEMMA_DIR" research/results "$NEW_SLOT_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotrepeat_run.py qwen "$QWEN_DIR" research/results "$NEW_REPEAT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotrepeat_run.py gemma "$GEMMA_DIR" research/results "$NEW_REPEAT_GEMMA_OUT"
-python research/evaluations/rtm_repair_canary_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_canary_run.py qwen "$QWEN_DIR" research/results "$NEW_CANARY_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_canary_run.py gemma "$GEMMA_DIR" research/results "$NEW_CANARY_GEMMA_OUT"
-python research/evaluations/rtm_repair_canary_policy.py
-python research/evaluations/rtm_repair_canaryjoint_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

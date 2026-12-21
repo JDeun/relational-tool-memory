@@ -6,8 +6,8 @@ import rtm_repair_echo_data as echo
 
 io, PINS = src.io, src.PINS
 DEST = src.file(6937, "score")
-LOCK = "PENDING_HASH"
-COMMIT = "PENDING_COMMIT"
+LOCK = "e189a72342fecbe562f5a165f148c937267729215c3e59c9dab4b247d72939c7"
+COMMIT = "67f3a905e941d81b85313e3162b8d93ed2e173b2"
 
 
 def rates(law, choice, side):
