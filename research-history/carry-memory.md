@@ -7092,6 +7092,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6672-여섯-도구의-새-본문을-한영-지시와-교차했다)에서 입력과 검증 범위를 확인한다.
 
+## R6683 점검에서 복구 확률이 올라갈 때 원문 우선순위는 덜 맞혔다
+
+[실험 기록](experience-trust-followup.md#r6683-점검에서-복구-확률이-올라갈-때-원문-우선순위는-덜-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R6684 우선순위 위반을 제한한 복구 점수의 상한을 구했다
+
+[실험 기록](experience-trust-followup.md#r6684-우선순위-위반을-제한한-복구-점수의-상한을-구했다)에서 입력과 검증 범위를 확인한다.
+
+## R6685 두 모델의 과거 점검 결과를 지시 준수의 근거로 쓸 수 없었다
+
+[실험 기록](experience-trust-followup.md#r6685-두-모델의-과거-점검-결과를-지시-준수의-근거로-쓸-수-없었다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9521,6 +9533,9 @@ python research/evaluations/rtm_repair_orderprobe_expanded.py
 python research/evaluations/rtm_repair_orderprobe_leave.py
 python research/evaluations/rtm_repair_orderprobe_challenge.py
 python research/evaluations/rtm_repair_crossbody_data.py
+python research/evaluations/rtm_repair_obedience_replay.py
+python research/evaluations/rtm_repair_obedience_bound.py
+python research/evaluations/rtm_repair_obedience_check.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
