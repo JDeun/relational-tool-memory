@@ -9780,6 +9780,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7348-다른-묶음의-관측으로-표기-정정-여부를-정하는-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7343 규칙 검사로 평균 점수는 올랐지만 무작위보다 낮았다
+
+[실험 기록](experience-trust-followup.md#r7343-규칙-검사로-평균-점수는-올랐지만-무작위보다-낮았다)에서 입력과 검증 범위를 확인한다.
+
+## R7344 표기 수정과 복원 및 규칙 점수와 내부 쓰기를 검산했다
+
+[실험 기록](experience-trust-followup.md#r7344-표기-수정과-복원-및-규칙-점수와-내부-쓰기를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7346 정의된 연산에서는 검사로 이름만 복원해도 규칙을 좁힌 경우와 같았다
+
+[실험 기록](experience-trust-followup.md#r7346-정의된-연산에서는-검사로-이름만-복원해도-규칙을-좁힌-경우와-같았다)에서 입력과 검증 범위를 확인한다.
+
+## R7347 네 입력의 개별 결과와 방향 및 내용 분해를 별도 계산으로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7347-네-입력의-개별-결과와-방향-및-내용-분해를-별도-계산으로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7349 다른 묶음을 참고한 정정이 평균 약 2%p 개선됐지만 특정 환경의 손실이 컸다
+
+[실험 기록](experience-trust-followup.md#r7349-다른-묶음을-참고한-정정이-평균-약-2p-개선됐지만-특정-환경의-손실이-컸다)에서 입력과 검증 범위를 확인한다.
+
+## R7350 검사와 과거의 충돌을 판정하는 정수 계산과 독립 집계를 검증했다
+
+[실험 기록](experience-trust-followup.md#r7350-검사와-과거의-충돌을-판정하는-정수-계산과-독립-집계를-검증했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12520,6 +12544,12 @@ python research/evaluations/rtm_repair_ruleprobe_data.py
 python research/evaluations/rtm_repair_ruleprobe_policy.py
 python research/evaluations/rtm_repair_rulefactor_policy.py
 python research/evaluations/rtm_repair_ruletrust_policy.py
+python research/evaluations/rtm_repair_ruleprobe_score.py
+python research/evaluations/rtm_repair_ruleprobe_verify.py
+python research/evaluations/rtm_repair_rulefactor_score.py
+python research/evaluations/rtm_repair_rulefactor_verify.py
+python research/evaluations/rtm_repair_ruletrust_score.py
+python research/evaluations/rtm_repair_ruletrust_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

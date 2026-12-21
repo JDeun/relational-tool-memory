@@ -50403,3 +50403,39 @@ R7339의 실제 선택 검사와 같은 32회 예산, R7342의 모델 출력과 
 검사 응답 순서까지 설명하는 프로그램 쌍들이 같은 표기 방향을 요구할 때만 과거 표기와 대조한다. 현재 묶음을 제외하고 양쪽 불일치와 한쪽 불일치 개수를 센다. 합계가 15 이하인 136개 조합을 저장했다. 현재 관측을 이용하는 정정은 환경 평균과 고정 조건, 검사 우선, 무정정 네 가지다.
 
 [계산 코드](../research/evaluations/rtm_repair_ruletrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7348-prefix-repair-ruletrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7348-prefix-repair-ruletrust-policy.npz)
+
+### R7343 규칙 검사로 평균 점수는 올랐지만 무작위보다 낮았다
+
+[채점 전 예측](https://github.com/JDeun/relational-tool-memory/commit/9ae7502243413fdb3086de85ddc10122ff43b024)에 사전 분포를 적용했다. 순서 오류 20%, 과거 품질 네 수준 평균에서 규칙에 검사를 추가하면 Qwen 69.32%에서 74.56%, Gemma 69.06%에서 74.47%로 올랐다. 같은 비용의 무작위 검사는 75.29%와 75.20%였다. 과거 품질 95%에서는 검사 전보다 각각 3.58%p와 3.56%p 하락했다. 규칙 집합 안 96문항에서 선택과 무작위는 80.86%와 81.22%로 방식 간 동률, 밖의 32문항에서 선택은 두 모델 모두 2.92%p 낮았다. 선택 검사와 같은 관측을 쓴 직접 계산 245개 중 사후 최고는 75.33%와 74.67%다. 검사와 내부 쓰기의 고유 우위 모두 기준에 미달했다. 정확한 과거와 정확한 검사 조건의 선택 검사는 128점 만점에 116점과 115점, 과거는 정확하되 검사 순서가 반대면 90점과 89점이다. 동점은 반점으로 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruleprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7343-prefix-repair-ruleprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7343-prefix-repair-ruleprobe-score.npz)
+
+### R7344 표기 수정과 복원 및 규칙 점수와 내부 쓰기를 검산했다
+
+규칙 점수는 독립 구현과 일치했다. 모델 신호의 재구성 최대 오차는 2.23×10⁻⁹ 이하였다. 세 번째 도구 쌍의 과거 표기를 모두 뒤집으면 해당 16문항에서 Qwen 15개, Gemma 13개의 선택이 달라졌고 다른 112문항의 선택은 그대로였다. 정정 후 로짓 최대 차이는 0이었다. 일반 질문 24개의 명시적 차단과 개입 전후 로짓 오차도 0이다. 도구 신호를 강제로 쓰면 최상위 토큰은 유지됐으나 24개 모두 확률 분포가 달라졌다. [표기 교환 시험](../tests/test_repair_ruleprobe_symmetry.py)은 실제 도구 이름을 맞바꿨을 때의 규칙 점수와 정정 판단을 추가로 검증했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruleprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7344-prefix-repair-ruleprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7344-prefix-repair-ruleprobe-verify.npz)
+
+### R7346 정의된 연산에서는 검사로 이름만 복원해도 규칙을 좁힌 경우와 같았다
+
+모델을 쓰지 않는 규칙 대조의 열두 환경 평균이다. 규칙 안 여섯 쌍에서 검사 전과 순서를 무시한 결과만 사용한 경우는 모두 73.33%, 도구 방향만 고친 경우와 전체 검사는 모두 81.33%였다. 네 후보 균등 평균과 첫 입력 고정의 전체 검사도 81.33%였다. 규칙 밖 두 쌍에서 전체 검사는 50.98%로 균등 평균 55.14%보다 낮았다. 설명이 불가능할 때만 검사 전 점수로 돌아가면 56.81%로 올랐으나 이득이 한 쌍에만 집중됐다. 세 채택 기준 모두 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulefactor_score.py) · [실험 정보](../research/results/rtm-autoresearch-7346-prefix-repair-rulefactor-score.json) · [원본 배열](../research/results/rtm-autoresearch-7346-prefix-repair-rulefactor-score.npz)
+
+### R7347 네 입력의 개별 결과와 방향 및 내용 분해를 별도 계산으로 검산했다
+
+선택 검사에서 앞 여섯 쌍은 12묶음 모두 A와 B를 맞바꾼 두 후보만 남았다. 과거만으로 이미 둘이었던 두 묶음도 포함한다. 96문항 모두 남은 후보가 출력을 설명했다. 규칙 밖 네 묶음 중 세 묶음에는 후보가 남지 않았고 32문항 중 단 한 건만 설명할 수 있었다. 기존 7조건의 규칙 점수와 별도 실행을 대조하고 네 세계의 점수, 연산 제외 및 손실 한도를 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulefactor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7347-prefix-repair-rulefactor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7347-prefix-repair-rulefactor-verify.npz)
+
+### R7349 다른 묶음을 참고한 정정이 평균 약 2%p 개선됐지만 특정 환경의 손실이 컸다
+
+검사 순서 오류 5·20·35%와 과거 품질 네 가지를 조합했다. 선택 검사와 기존 표기를 그대로 쓸 때는 Qwen 74.56%, Gemma 74.47%, 정정 기준을 70·20%로 고정하면 74.71%와 74.51%였다. 항상 검사에 맞추면 73.96%와 73.59%, 적응 정정은 76.82%와 76.50%였다. 과거 품질 70%이고 검사 오류 35%일 때 무정정보다 2.85%p와 2.95%p 낮았다. 환경별 손실 한도 1%p를 넘었다. 같은 정정과 검사 응답을 쓴 직접 계산의 사후 최고는 78.17%와 77.60%였다. 정정 후 같은 검사를 다시 가중하지 않은 내부 대조는 78.22%와 77.86%였다. 이 마지막 대조에도 정정에 쓴 검사 비용이 든다. 별도의 직접 대조가 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruletrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-7349-prefix-repair-ruletrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-7349-prefix-repair-ruletrust-score.npz)
+
+### R7350 검사와 과거의 충돌을 판정하는 정수 계산과 독립 집계를 검증했다
+
+과거와 검사가 모두 정상일 때 앞 여섯 쌍의 12묶음은 모두 과거와 같은 방향을 유일하게 가리켰다. 규칙 밖의 네 묶음은 하나만 그랬고 세 묶음은 방향을 판정할 수 없었다. 현재 묶음 외에 사용 가능한 비교 횟수에 따른 불일치 개수의 분포와 정정 후 표기·검사 오류의 결합 확률을 별도로 계산했다. 검사 오류율 20%에서 무정정 집계는 R7343의 네 환경과 일치했다. 두 모델 모두 적응 정정과 내부 우위는 채택되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruletrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7350-prefix-repair-ruletrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7350-prefix-repair-ruletrust-verify.npz)
