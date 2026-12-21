@@ -45466,3 +45466,35 @@ Qwen3.5 0.8B Base의 가중치를 동결했다. GB10에서 384개 입력을 FP32
 같은 요청에서 먼저와 나중을 묻고 각 질문에서 두 선택지의 배치를 바꿨다. 네 입력의 차이를 사용한 주 회귀와 먼저만 묻는 회귀, 마지막 층 회귀, 목표를 옮긴 회귀를 계산했다. 같은 새 문장을 읽는 다른 대조에는 회귀와 최종 출력의 직접 사용 및 과거 검색, 문자 기반 검색과 두 균등 비중이 포함된다. 새 요청을 하나씩 계산하며 다른 새 요청에서 통계를 학습하지 않는다. 이 단계에서는 새 우선순위와 보상을 열지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_contrast_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6831-prefix-repair-contrast-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6831-prefix-repair-contrast-policy.npz)
+
+### R6832 첫 질문과 두 질문의 조합이 새 요청의 우선순위를 구별한 횟수
+
+[예측 파일](https://github.com/JDeun/relational-tool-memory/commit/a1988a361a3e7dc8c97a0c3e9fc8b1283ef463c4)을 원격에 고정하고 9개 공개 배열을 재생했다. 네 배치의 첫 줄을 모두 대조해 24쌍의 실제 우선순위를 연결했다. 점검 결과가 바뀌는 두 손상 조건과 두 집단의 16개 경로를 같은 비중으로 채점했다.
+
+|모델|먼저만 묻고 검색|두 질문 중간층 검색|두 질문 마지막 층 검색|중간층 회귀 직접 사용|최종 출력 직접 사용|
+|---|---:|---:|---:|---:|---:|
+|Qwen|24/48|33/48|29/48|34/48|30/48|
+|Gemma|23/48|25/48|25/48|26/48|27/48|
+
+수치는 먼저 검사할 기능에 더 큰 비중을 둔 본문 수다. 두 출처의 상태를 추가로 사용한 복구 성적은 별도로 집계한다.
+
+[계산 코드](../research/evaluations/rtm_repair_contrast_score.py) · [실험 정보](../research/results/rtm-autoresearch-6832-prefix-repair-contrast-score.json) · [원본 배열](../research/results/rtm-autoresearch-6832-prefix-repair-contrast-score.npz)
+
+### R6833 네 입력의 차이와 과거 네 건의 비중을 독립 검산했다
+
+회귀는 내적 행렬을 푸는 방법과 얇은 특잇값 분해를 각각 적용했다. 새 요청의 상태가 학습에 들어가지 않도록 과거 48행의 평균으로 중심을 잡았다. 회귀 예측과 검색 비중, 출처 확률, 기대 복구율의 최대 차이는 9.11×10⁻¹⁵ 미만이었다. 양쪽 모델에서 각 30,720개 선택의 부호가 모두 일치했다. 한 요청을 제외한 다른 시험 입력을 바꿔도 해당 요청의 예측이 유지되는지 합성 자료에서 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_contrast_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6833-prefix-repair-contrast-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6833-prefix-repair-contrast-verify.npz)
+
+### R6834 중간층의 두 질문 차이는 Qwen 검색을 개선했으나 두 모델 모두 직접 판독에 미달했다
+
+|모델|먼저만|두 질문 중간층|마지막 층|중간층 직접|최종 출력 직접|출처 균등|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen|67.444%|68.069%|67.855%|68.147%|67.915%|67.828%|
+|Gemma|67.488%|67.785%|67.696%|67.943%|67.871%|67.828%|
+
+먼저만 사용한 검색 대비 차이는 Qwen +0.625%p (95% 구간 +0.326~+0.930), Gemma +0.297%p (−0.097~+0.727)였다. 먼저만 따로 실행하면 두 배치로 줄일 수 있다. 마지막 층 검색 대비 이득은 +0.214%p와 +0.089%p로 두 구간 모두 0을 포함했다. 주 후보가 실제로 우선순위가 맞는 과거 두 건에 준 비중은 Qwen 56.82% (53.64~60.10%), Gemma 51.20% (49.86~52.82%)였다. 세 가지 점추정 방향은 두 모델에서 모두 예측과 같았지만 Gemma의 검색 비중은 50%를 넘는다는 근거가 충분하지 않았다.
+
+최고 대조는 두 모델 모두 중간층 회귀값을 직접 사용한 방식이었다. 매번 최고 대조를 다시 선택한 구간은 Qwen −0.077%p (−0.461~+0.229), Gemma −0.158%p (−0.568~+0.095)였다. 영어·한국어 각각의 출처 균등 대비 손실 한도는 지켰다. **두 모델 모두 이 네 건 검색 방식의 내부 적용을 기각했다.** 회귀를 통해 과거 성공 기록은 직접 대조에도 반영된다. 이 비교는 과거 네 건을 한 번 더 섞는 효과를 분리하며, 실제 층에 값을 쓰는 효과를 채점하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_contrast_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6834-prefix-repair-contrast-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6834-prefix-repair-contrast-decision.npz)
