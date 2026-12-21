@@ -45037,3 +45037,19 @@ R6790에서 마지막 쓰기를 언제 켤지만 조절해서는 직접 계산�
 실행 파일에는 정답, 오류가 나기 전의 숨은 상태, 보상 방향을 넣지 않았다. 기존 본문과 이력이므로 이 결과는 개발용이다. 이 단계는 어떤 질문에서 기억을 켤지를 평가하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_pivot_data.py) · [실험 정보](../research/results/rtm-autoresearch-6791-prefix-repair-pivot-data.json) · [원본 배열](../research/results/rtm-autoresearch-6791-prefix-repair-pivot-data.npz)
+
+### R6792 Qwen의 질문 초점에 따라 출처별 경험 값에 다른 비중을 줬다
+
+GB10에서 Qwen3.5 0.8B Base의 가중치를 고정하고 CPU FP32로 처리했다. [실행 코드](https://github.com/JDeun/relational-tool-memory/commit/f87cd9291b436f3c1c8b1112185745b1325fce2d)는 두 표시마다 답 방향에 직교하는 주의 변화 방향과 머리별 경험 방향을 계산한다. 이력 64개마다 마지막 두 블록을 재생했다. 개별 경험만 또는 관계 추정만 남기거나, 첫 출처의 부호를 반대로 넣은 다음 복원하는 개입도 같은 입력에 적용했다.
+
+전체 65.02초 중 방향 준비에 1.07초, 일곱 가지 조건별 부분 재생을 포함한 이력 처리에 23.57초가 들었다. 이 중 주 후보 재생 호출은 3.43초였다. 단순 직접 계산 세 가지의 결합은 합쳐서 0.126ms, 조건부 1차식 결합은 0.050ms였다.
+
+[계산 코드](../research/evaluations/rtm_repair_pivot_run.py) · [실험 정보](../research/results/rtm-autoresearch-6792-prefix-repair-pivot-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6792-prefix-repair-pivot-qwen.npz)
+
+### R6793 Gemma에서도 같은 질문별 주의 변화와 경험을 기록했다
+
+같은 GB10에서 Gemma 4 E2B의 가중치를 고정하고 CPU FP32로 실행했다. 전체 130.07초 중 방향 준비는 2.98초, 이력 처리는 66.20초, 그중 주 후보 재생 호출은 9.50초였다. 단순 직접 계산 세 가지의 결합은 합쳐서 0.122ms, 조건부 1차식 결합은 0.045ms였다. 두 모델의 원격 파일과 회수한 배열의 해시가 일치했다.
+
+두 모델 모두 방향 준비에는 원점에서 순전파 한 번과 답 차이·주의 변화에 대한 역전파 두 번, 질문 초점을 쓴 상태에서 순전파와 경험 미분 한 번씩이 포함된다. 마지막 미분은 조건부 대조에 사용된다. 세 단순 대조는 기존 문구의 초점과 이력을 재사용한다. 조건부 대조의 결합 시간은 앞서 계산한 미분과 주의량을 이미 가지고 시작한다. 이 수치는 한 번 측정한 구성 요소별 시간이다. 원래의 표현 추출과 검사 비용까지 포함한 종단 시간이나 같은 연산량에서의 속도 비교에는 사용할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_pivot_run.py) · [실험 정보](../research/results/rtm-autoresearch-6793-prefix-repair-pivot-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6793-prefix-repair-pivot-gemma.npz)
