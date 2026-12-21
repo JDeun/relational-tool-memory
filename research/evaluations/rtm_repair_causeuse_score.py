@@ -10,9 +10,9 @@ COMMIT = "a78c5b6d840e4a02c93a225cf05f66e024d0a9c4"
 GAPS = ("one", "bestFixed", "blind", "bestOriginal", "bestLate", "bestExternal")
 
 
-def evaluate(bank, state, mass, index, passed):
+def expectations(bank, state, mass, index, passed, readers):
     if (
-        bank.shape != (2, 4, 25, 128)
+        bank.shape != (2, 4, readers, 128)
         or not np.isin(bank, (-1, 0, 1)).all()
         or state.shape != (17, 4, 2, 2, 2, 7, 16)
         or not np.isin(state, np.arange(4)).all()
@@ -51,8 +51,11 @@ def evaluate(bank, state, mass, index, passed):
         wrong = (px == 1) + 0.5 * (px >= 2)
         w = np.tensordot(joint, wrong.mean(axis=2), axes=((2, 3, 4), (1, 2, 3)))
         errors.append((w * weights).sum(2))
-    panel = np.stack(scores)
-    wrong = np.mean(errors, axis=0)
+    return np.stack(scores), np.mean(errors, axis=0)
+
+
+def evaluate(bank, state, mass, index, passed):
+    panel, wrong = expectations(bank, state, mass, index, passed, 25)
 
     def contrast(subset):
         z = panel[subset].mean(axis=(0, 2))

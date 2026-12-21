@@ -48988,3 +48988,30 @@ R7174에 고정한 25개 판독은 그대로 두고 19개 직접 판독을 추�
 새로 도입한 다섯 판독은 회귀 계수 20개 중 과거 두 입력의 방향 유사도와 곱하는 마지막 네 개만 0으로 두었다. R7178의 결과를 확인한 뒤 정한 방식으로, 새 평가 표본은 없다. 정답을 열기 전 채택 시험과 구분해 해석한다.
 
 [계산 코드](../research/evaluations/rtm_repair_widefusion_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7183-prefix-repair-widefusion-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7183-prefix-repair-widefusion-policy.npz)
+
+### R7184 대조를 41개로 늘리자 Gemma의 차이는 남았지만 도구에 따라 뒤집혔다
+
+[새 직접 대조의 예측을 고정했다](https://github.com/JDeun/relational-tool-memory/commit/26c22c5a94940b72a0ac6afd6c08234a665f9223). R7175의 주 분포에서 확인된 기준과 같은 검사를 적용하고 검사 반복 확률 다섯 값을 평균한 후 각 집합의 최고 대조를 골랐다.
+
+| 기대 정답률 | Qwen | Gemma |
+|---|---:|---:|
+| 뒤쪽 관계만 | 59.62% | 60.19% |
+| 중간층 사례와 뒤쪽 관계 | 59.62% | 60.17% |
+| 뒤쪽에 두 신호 합산 | 59.13% | 62.21% |
+| 기존 직접 대조 22개 중 최고 | 61.17% | 61.66% |
+| 사례 신호를 추가한 14개 직접 대조 중 최고 | 59.65% | 61.55% |
+| 방향 유사도 항을 뺀 5개 중 최고 | 61.68% | 61.74% |
+
+두 모델에서 모두 미수정 모델의 점수에 방향 유사도 항을 뺀 관계 점수의 16배를 더하는 직접 대조가 가장 높았다. 검사 방식을 전부 허용해도 최고 대조는 확인된 기준으로 검사한 방식이었다. 뒤쪽 합산은 최고 직접 대조보다 Qwen에서 2.56%p 낮고 Gemma에서 0.47%p 높았다. Gemma의 우위가 사라질 것이라는 예상은 전체 자료에서 빗나갔다.
+
+연산 한 쌍씩 제외한 뒤 최고 대조를 다시 선택했을 때 Gemma의 차이는 −0.18~+0.76%p였다. 인접 문자 교환, 금요일, URL 매개변수, 모음과 자음 역순을 각각 제외할 때 직접 계산 쪽이 앞섰다. Qwen은 모든 경우에서 0.97~3.69%p 뒤졌다. Gemma는 관계만 뒤에 쓰는 방식보다 2.02%p 앞섰고 한 쌍을 제외해도 차이가 모두 양수였다. 다섯 비교 중 Gemma 단독으로 세 개를 통과했다. 두 모델 공통으로 통과한 항목은 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_widefusion_score.py) · [실험 정보](../research/results/rtm-autoresearch-7184-prefix-repair-widefusion-score.json) · [원본 배열](../research/results/rtm-autoresearch-7184-prefix-repair-widefusion-score.npz)
+
+### R7185 동일한 중간 상태와 확장한 대조의 선택을 독립 검증했다
+
+[다른 구현](../research/evaluations/rtm_repair_widefusion_check.py)에서 중간 마커까지의 거리와 과거의 내적으로 직접 대조를 다시 만들었다. 네 표기 상태에서 추가 19개 판독의 선택 19,456개를 모두 재현했다. 원래 판독 25개의 선택 25,600개와 R7175의 모든 조건별 기대 정답률도 유지됐다. [수정 상태의 빈도부터 계산한 독립 집계](../research/evaluations/rtm_repair_widefusion_counts.py)와 모든 판정이 일치했다.
+
+이 비교는 R7168의 동일한 128문항을 재분석한 것이다. 41개 방식 중 같은 평가 자료에서 최고 방법을 고르는 것은 유리한 비교 기준을 직접 계산에 허용한다. 실제 적용 전에 고정한 단일 방법이 이후 요청에서도 이 정확도를 낸다는 뜻은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_widefusion_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7185-prefix-repair-widefusion-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7185-prefix-repair-widefusion-verify.npz)
