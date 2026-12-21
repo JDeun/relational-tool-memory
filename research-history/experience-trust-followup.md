@@ -40803,3 +40803,123 @@ R6395와 R6399가 진행 중일 때 R6394–6404의 판정은 유지하고 계�
 
 - R6400에서 추가 두 선택도 함께 고정한다. R6405에서 같은 비용으로 문장을 먼저 읽는 방법보다 현재 경험을 내부에 반영한 방법이 얼마나 유리한지 비교한다. 기존 조건과 네 환경 평균 각각에서 두 모델 두 시드 모두 더 나은 분리 대조보다 1%p 이상 높고 각 환경·부류에서 2%p 넘게 낮지 않을 때만 같은 연산량에서의 우위로 인정한다. 초점 문장과 경험 방향이 독립인 현재 환경에서 분리 방식이 비슷하거나 앞설 것으로 예상한다.
 - R6406에서 두 채널의 부호를 뒤집었을 때 동작을 뒤집지 않는 비율과 원래 조건에서의 성공 손실을 분해한다. 방향 정보가 정확히 동률이면 뒤집기 비교에서 제외한다. 방향이 뒤집혀야 하는 분포에서 부호 대칭을 강제할 때 얻을 수 있는 값은 두 쓰기 결과를 합치는 진단으로만 계산한다. 추가 판독이 들어가므로 주 비교의 채택 후보로 쓰지 않는다.
+
+### R6394 여섯 라이브러리의 실제 설정과 새로운 요청을 준비했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/2f261d3802603f051db6c4140edf52eb7dc7fec5)에 따라 [NetworkX 3.7, markdown-it-py 4.3.0, Click 8.5.1, attrs 26.1.0, Pygments 2.21.0, SymPy 1.14.0](../research/evaluations/rtm_repair_focus_tools.py)을 골랐다. 예를 들어 최단 경로에서 가중치를 쓰는 동작과 진입 차수만 세는 동작을 구분한다. 라이브러리마다 두 설정을 끄고 켰을 때 과거 입력의 출력이 구별되는지 확인했다. 같은 코드에서 [새 영어·한국어 요청 24쌍과 과거 문장 24개](../research/evaluations/rtm_repair_focus_text.py)를 만들었다. 같은 쌍에서 두 기능을 언급하는 순서를 유지하고 무엇을 먼저 검사할지 바꿨다. 질문과 선택지는 영어다. 개발 자료는 기존 12종 96문장으로 한정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_data.py) · [실험 정보](../research/results/rtm-autoresearch-6394-prefix-repair-focus-data.json) · [원본 배열](../research/results/rtm-autoresearch-6394-prefix-repair-focus-data.npz)
+
+### R6395 맥의 Qwen에서 새 문장을 읽었다
+
+R6394의 한영 요청에 확인할 내용과 보류할 내용을 각각 물었다. 두 가지 보기 순서까지 192개이며 과거 및 일반 문항까지 더한 입력 288개를 298.68초에 처리했다. 선택지 점수와 동결한 모델의 중간 층, 마지막 층 입력을 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6395-prefix-repair-focus-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6395-prefix-repair-focus-qwen.npz)
+
+### R6396 GB10의 Gemma에서 새 문장을 읽었다
+
+R6394의 한영 요청에 확인할 내용과 보류할 내용을 각각 물었다. 두 가지 보기 순서까지 192개이며 과거 및 일반 문항까지 더한 입력 288개를 78.42초에 처리했다. 선택지 점수와 동결한 모델의 중간 층, 마지막 층 입력을 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6396-prefix-repair-focus-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6396-prefix-repair-focus-gemma.npz)
+
+### R6397 같은 문장에 두 방향의 관측을 짝지어 학습 자료를 만들었다
+
+시드별로 과거 문맥 2,048개를 명목 분포에서 뽑고 가중 정책이 고른 한 번의 개입에 대한 응답을 추출했다. 개별 경험의 증분과 관계 방향의 기댓값을 더한 값을 $s$라 하고, 개발 문장에서 첫 동작을 확인하라는 요청이면 $t=1$, 두 번째면 $t=-1$로 놓았다. 첫 동작을 고를 학습 표적은 $(1+st)/2$이다. 두 채널의 부호를 함께 뒤집고 표적도 보수로 바꿔 시드당 4,096개를 만들었다. 반전 예시는 같은 문장에서 만든 짝이며 독립적인 새 관측은 아니다. [합성 반전과 채점 시험](../tests/test_repair_focus.py)을 추가했다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_train.py) · [실험 정보](../research/results/rtm-autoresearch-6397-prefix-repair-focus-train.json) · [원본 배열](../research/results/rtm-autoresearch-6397-prefix-repair-focus-train.npz)
+
+### R6398 Qwen에서 쓰기 후의 선택을 직접 학습했다
+
+이전 12개 입력에 원래 두 선택지의 점수 차를 추가했다. 개별 경험과 관계의 두 쓰기 방향을 가중하고 별도 한 방향으로 원래 점수의 쏠림을 보정할 수 있게 했다. 동결한 마지막 MLP 입력 길이의 10% 이내로 제한했다. 두 행렬을 같은 값으로 초기화해 하나는 쓰기 후 점수, 다른 하나는 쓰기 전후 변화량에 손실을 적용했다. 선형 및 tanh 외부 대조도 같은 13개 입력으로 학습했다. 과거 행렬을 재학습하지 않은 대조도 포함했다.
+
+맥의 Qwen3.5 0.8B Base에서 적재와 두 시드 학습 및 평가에 92.02초 걸렸다. 내부 행렬은 13,312개, 외부 tanh는 13,306개 파라미터다. 공통 문장 판독 뒤 추가 행렬 곱의 곱셈 누산 횟수는 요청당 각각 22,037,504회와 12,418회다. 시드별 전체 모델 재실행 24회에서 최대 로짓 차이는 0.000024 미만이었다. 여섯 문장에서 각 128개 응답을 정정하자 내부 상태와 로짓이 복원됐다. 일반 문항 24개는 쓰기를 끄면 선택이 유지됐고 강제로 쓰면 두 시드에서 15건, 16건이 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_run.py) · [실험 정보](../research/results/rtm-autoresearch-6398-prefix-repair-focus-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6398-prefix-repair-focus-apply-qwen.npz)
+
+### R6399 Gemma에서 최종 답과 점수 변화를 각각 학습했다
+
+GB10의 Gemma 4 E2B에서 모델 적재와 두 시드 학습 및 평가에 192.20초 걸렸다. 학습 행렬은 19,968개, 외부 tanh는 19,966개 파라미터다. 입력이 준비된 뒤 한 요청에서 두 보기 순서를 계산하는 데 필요한 추가 행렬 곱의 곱셈 누산 횟수는 내부 114,845,184회, 외부 tanh 18,634회다. 외부 선형은 13회다. 입력의 공통 계산, 정규화, 활성화 함수와 메모리 비용은 제외했다. 저장한 실행 시간은 여러 방식을 묶어 계산한 값이므로 요청 하나의 지연 시간과 다르다.
+
+시드별로 24회 전체 모델을 재실행했을 때 로짓 차이는 최대 0.000022 미만이었다. 여섯 문장에서 각 128개 사례의 응답을 뒤집고 정정하자 내부 상태와 로짓이 일치했다. 일반 문항 24개에서 쓰기를 끄면 선택 변화가 없었고 강제로 쓰면 6건과 7건이 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_run.py) · [실험 정보](../research/results/rtm-autoresearch-6399-prefix-repair-focus-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6399-prefix-repair-focus-apply-gemma.npz)
+
+### R6400 모든 후보의 응답에서 검사할 동작을 먼저 고정했다
+
+[선택을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/d011c8bd464189f29bc8bb94fd84c34ddb6a06ae)에서 두 모델 두 시드로 873가지 채널 입력과 48개 문장의 선택을 기록했다. 점수가 0이면 두 동작에 같은 확률을 줬다. 같은 검사 결과를 쓰는 외부 대조는 네 종류의 직접 계산, 개발 문장을 학습한 릿지 회귀, 선형 및 tanh다. [추가 계획](https://github.com/JDeun/relational-tool-memory/commit/16af2104d66c4c210cecb615655127fdb3ab1cb7)에 따라 마지막 층의 행렬 곱까지 같은 두 방법도 고정했다. 이 두 방법은 크기가 최대인 양의 순수 개별 경험 또는 순수 관계를 넣어 문장 초점을 정한 뒤 현재 방향을 밖에서 결합했다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6400-prefix-repair-focus-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6400-prefix-repair-focus-policy.npz)
+
+### R6401 기록한 개입 결과와 현재 동작의 예측을 고정했다
+
+[원본과 예측을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/fe982ca16be50229d09a5b73e6e415b3f2aa86ab)에서 여섯 라이브러리의 여덟 개입과 32개 원인 후보 조합을 실행했다. 각 조합에서 두 동작의 변경 전후를 불러 6,144회가 됐다. 같은 응답은 한 번만 저장했다. 모의 원인 규칙은 어느 설정을 바꿀지 결정하고, 관측기는 라이브러리에서 받은 실제 응답 두 쌍을 비교했다. 1,536개 조합은 같은 12가지 응답으로 압축된다. 서로 독립인 1,536개 문제로 세지 않는다.
+
+현재 검사에 사용할 응답표 24회와 선택별 현재 검사 48회를 별도로 실행했다. 한 결정에서 선택한 개입 한 번과 현재 동작 검사 한 번의 응답만 사용한다. 목표 입력은 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_probe.py) · [실험 정보](../research/results/rtm-autoresearch-6401-prefix-repair-focus-probe.json) · [원본 배열](../research/results/rtm-autoresearch-6401-prefix-repair-focus-probe.npz)
+
+### R6402 쓰기 후의 답을 직접 학습하면 Qwen에서만 평균이 올랐다
+
+분리한 목표 입력으로 24회 호출했다. 과거·개입·검사·목표의 입력이 겹치지 않았고 모든 동작에서 두 설정의 결과를 구분할 수 있었다. 각 문장을 관측 가능한 문맥 3,840개와 교차해 선택한 개입과 검사 분기의 두 출력이 모두 맞을 확률을 합산했다. 같은 도구 내에서 비교했다.
+
+|가중 개입을 공유한 두 시드 평균|Qwen 기존|Gemma 기존|Qwen 네 환경|Gemma 네 환경|
+|---|---:|---:|---:|---:|
+|쓰기 제거|61.38%|61.38%|61.38%|61.38%|
+|과거 행렬의 쓰기 후 답|62.42%|64.20%|62.44%|64.24%|
+|과거 행렬의 쓰기 전후 차이|64.27%|65.48%|64.32%|65.54%|
+|같은 짝으로 변화량을 학습하고 차이를 사용|64.59%|64.97%|64.65%|65.03%|
+|새 행렬에서 원래 점수 입력을 0으로 둠|63.85%|64.01%|63.90%|64.06%|
+|쓰고 난 답을 직접 학습|64.43%|63.89%|64.49%|63.94%|
+|개별 경험만|64.18%|62.69%|64.26%|62.70%|
+|관계만|63.52%|63.81%|63.53%|63.82%|
+|외부 선형|64.27%|64.02%|64.32%|64.07%|
+|외부 tanh|63.92%|63.98%|63.98%|64.16%|
+|외부 일곱 방식 중 최고|66.99%|65.74%|67.10%|65.82%|
+
+기존 조건에서 Qwen은 두 시드 모두 이전 쓰기 후 답보다 1%p 넘게 올라 평균 +2.01%p였다. Gemma는 첫 시드 −1.74%p, 둘째 +1.14%p로 평균 −0.30%p였다. 이전 행렬 대비 변화에는 짝지은 학습 자료, 소프트 표적, 원래 점수 입력, 학습 목적이 함께 작용한다. 자료와 초기값을 맞춘 변화량 대조보다 평균은 Qwen 0.16%p, Gemma 1.08%p 낮았다. 직전 시험과 라이브러리 및 문장이 달라 R6388의 점수와 직접 빼지 않았다.
+
+원인 검사 생략 시 63.85%, 63.08%였고 추가 이득은 각각 0.58%p, 0.81%p였다. 내부 읽기 기준 네 개를 모두 통과한 실행은 Qwen 둘째 시드 하나였다. 어느 시드도 외부 최고를 이기지 못했다. 최고 외부 방식은 결과를 보고 고른 값이며 Qwen은 과거 문장 평균을 빼는 방식, Gemma는 두 특징을 합친 방식이었다. **새 구조는 두 모델 공통 개선으로 채택하지 않았다.**
+
+[계산 코드](../research/evaluations/rtm_repair_focus_score.py) · [실험 정보](../research/results/rtm-autoresearch-6402-prefix-repair-focus-score.json) · [원본 배열](../research/results/rtm-autoresearch-6402-prefix-repair-focus-score.npz)
+
+### R6403 원인을 하나씩 고정해 두 출력의 성공률을 검산했다
+
+[독립 검산 함수](../tests/test_repair_focus_reference.py)에서 원인 하나를 고정하고 그때 관측할 수 있는 응답을 통해 각 채널에 도달할 확률을 누적했다. 더 자주 바뀌는 동작을 고르면 두 출력 모두 맞을 확률이 0.8275이고 놓치면 0.40이다. 이 값으로 시간 순서가 다른 응답을 섞지 않고 모든 선택을 다시 합산했을 때 R6402와의 최대 절대 차이는 $1.08 × 10^{-14}$ 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6403-prefix-repair-focus-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6403-prefix-repair-focus-verify.npz)
+
+### R6404 새 여섯 도구에서도 자주 틀리는 출처의 경험을 보정하면 도움이 됐다
+
+출처의 신뢰도를 알려주지 않고 채점할 때만 나눴다. 같은 개입 뒤에 출처를 언제나 80% 신뢰해 쓰는 경우와 검증 네 건을 반영하는 경우를 비교했다.
+
+|출처|Qwen 고정 신뢰|Qwen 보정|Gemma 고정 신뢰|Gemma 보정|
+|---|---:|---:|---:|---:|
+|20% 정확|60.59%|64.43%|61.62%|63.89%|
+|80% 정확|64.63%|64.43%|63.93%|63.89%|
+
+20%인 경우 +3.84%p와 +2.27%p, 80%인 경우 −0.20%p와 −0.04%p였다. R6390과 같이 균형 잡힌 대칭 분포여서 보정한 경우 두 집단의 평균이 같다. 검증 네 건 중 두 건이 맞았을 때는 관계만 쓴 결과와 일치했다. 검사할 설정을 고르는 단계에는 모두 검증 기록이 들어간다. 출처가 검증 이후 신뢰도를 바꾸면 이 결과가 그대로 유지된다는 보장은 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_trust.py) · [실험 정보](../research/results/rtm-autoresearch-6404-prefix-repair-focus-trust.json) · [원본 배열](../research/results/rtm-autoresearch-6404-prefix-repair-focus-trust.npz)
+
+### R6405 같은 마지막 층 계산에서 문장을 먼저 읽는 대조가 앞섰다
+
+같은 가중치와 같은 정보로 한 번의 추가 마지막 층 계산을 썼다. 문장 초점을 먼저 읽는 대조는 고정된 순수 채널을 쓰고 관측 방향을 밖에서 결합했다. 현재 경험을 모델 안에서 반영하는 방법과 두 대조 중 높은 값의 차이는 다음과 같다.
+
+|실행|기존 조건|네 환경 평균|
+|---|---:|---:|
+|Qwen 첫 시드|−0.87%p|−0.89%p|
+|Qwen 둘째 시드|−1.12%p|−1.15%p|
+|Gemma 첫 시드|−2.27%p|−2.31%p|
+|Gemma 둘째 시드|−2.05%p|−2.10%p|
+
+현재 경험을 내부에 쓴 방식이 우세한 실행은 없었다. 더 나은 대조는 채점 후 골랐다. 개별 경험 입력을 고정한 방식 하나만 보더라도 기존 조건의 두 시드 평균은 Qwen 65.43%, Gemma 64.80%였다. 관계 입력을 고정한 방식은 63.87%, 65.12%였다. 동일 요청을 반복하면 분리 판독 대조의 결과를 캐시할 수 있으므로 한 번의 새 요청만 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_matched.py) · [실험 정보](../research/results/rtm-autoresearch-6405-prefix-repair-focus-matched.json) · [원본 배열](../research/results/rtm-autoresearch-6405-prefix-repair-focus-matched.npz)
+
+### R6406 경험과 관계의 부호를 바꿔도 답이 그대로 남는 경우가 있었다
+
+문장과 선택지는 같게 두고 관측 두 채널의 부호를 모두 뒤집었다. 방향이 정확히 동률인 경우는 빼고 보기 동률은 반씩 배분했다. 명목 분포와 가중 개입에서 답을 바꾸지 않는 비율은 Qwen 두 시드 6.25%, 12.12%, Gemma 18.12%, 23.54%였다.
+
+두 방향에서 각각 읽은 보기 점수를 빼서 부호 대칭을 강제하자 두 출력이 맞을 확률이 Qwen에서 −0.10%p, +0.15%p, Gemma에서 +0.75%p, +1.30%p 달라졌다. 추가 마지막 층 계산이 두 번 필요하다. Gemma는 대칭성을 개선할 여지가 크지만 Qwen은 일관되게 좋아지지 않았다. 사전에 정한 한 번 계산의 주 결과에는 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_focus_reverse.py) · [실험 정보](../research/results/rtm-autoresearch-6406-prefix-repair-focus-reverse.json) · [원본 배열](../research/results/rtm-autoresearch-6406-prefix-repair-focus-reverse.npz)

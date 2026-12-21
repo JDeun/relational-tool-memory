@@ -5976,6 +5976,58 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6393-검사-방향의-개선이-최종-출력에-얼마나-반영되는지-구했다)에서 현재 조건의 정보 한계를 확인한다.
 
+## R6394 여섯 라이브러리의 실제 설정과 새로운 요청을 준비했다
+
+[검증 기록](experience-trust-followup.md#r6394-여섯-라이브러리의-실제-설정과-새로운-요청을-준비했다)에서 새 요청과 과거 자료의 분리를 확인한다.
+
+## R6395 맥의 Qwen에서 새 문장을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6395-맥의-qwen에서-새-문장을-읽었다)에서 모델 입력과 출력을 확인한다.
+
+## R6396 GB10의 Gemma에서 새 문장을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6396-gb10의-gemma에서-새-문장을-읽었다)에서 모델 입력과 출력을 확인한다.
+
+## R6397 같은 문장에 두 방향의 관측을 짝지어 학습 자료를 만들었다
+
+[검증 기록](experience-trust-followup.md#r6397-같은-문장에-두-방향의-관측을-짝지어-학습-자료를-만들었다)에서 반전 학습과 표적 계산을 확인한다.
+
+## R6398 Qwen에서 쓰기 후의 선택을 직접 학습했다
+
+[검증 기록](experience-trust-followup.md#r6398-qwen에서-쓰기-후의-선택을-직접-학습했다)에서 두 학습 목적과 복원 검사를 확인한다.
+
+## R6399 Gemma에서 최종 답과 점수 변화를 각각 학습했다
+
+[검증 기록](experience-trust-followup.md#r6399-gemma에서-최종-답과-점수-변화를-각각-학습했다)에서 두 시드와 복원 검사를 확인한다.
+
+## R6400 모든 후보의 응답에서 검사할 동작을 먼저 고정했다
+
+[검증 기록](experience-trust-followup.md#r6400-모든-후보의-응답에서-검사할-동작을-먼저-고정했다)에서 선택과 대조 방법을 확인한다.
+
+## R6401 기록한 개입 결과와 현재 동작의 예측을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6401-기록한-개입-결과와-현재-동작의-예측을-고정했다)에서 선택한 개입의 관측을 확인한다.
+
+## R6402 쓰기 후의 답을 직접 학습하면 Qwen에서만 평균이 올랐다
+
+[검증 기록](experience-trust-followup.md#r6402-쓰기-후의-답을-직접-학습하면-qwen에서만-평균이-올랐다)에서 채택 기준별 결과를 확인한다.
+
+## R6403 원인을 하나씩 고정해 두 출력의 성공률을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6403-원인을-하나씩-고정해-두-출력의-성공률을-검산했다)에서 별도의 수치 검산을 확인한다.
+
+## R6404 새 여섯 도구에서도 자주 틀리는 출처의 경험을 보정하면 도움이 됐다
+
+[검증 기록](experience-trust-followup.md#r6404-새-여섯-도구에서도-자주-틀리는-출처의-경험을-보정하면-도움이-됐다)에서 출처별 손익을 확인한다.
+
+## R6405 같은 마지막 층 계산에서 문장을 먼저 읽는 대조가 앞섰다
+
+[검증 기록](experience-trust-followup.md#r6405-같은-마지막-층-계산에서-문장을-먼저-읽는-대조가-앞섰다)에서 같은 마지막 층 연산의 대조를 확인한다.
+
+## R6406 경험과 관계의 부호를 바꿔도 답이 그대로 남는 경우가 있었다
+
+[검증 기록](experience-trust-followup.md#r6406-경험과-관계의-부호를-바꿔도-답이-그대로-남는-경우가-있었다)에서 반전 일관성과 비용을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8126,6 +8178,19 @@ python research/evaluations/rtm_repair_transfer_trust.py
 python research/evaluations/rtm_repair_transfer_separate.py
 python research/evaluations/rtm_repair_transfer_product.py
 python research/evaluations/rtm_repair_transfer_bound.py
+python research/evaluations/rtm_repair_focus_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_focus_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_focus_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_focus_train.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_focus_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_focus_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_focus_policy.py
+python research/evaluations/rtm_repair_focus_probe.py
+python research/evaluations/rtm_repair_focus_score.py
+PYTHONPATH=.:tests:research/runtime:research/evaluations python research/evaluations/rtm_repair_focus_verify.py
+python research/evaluations/rtm_repair_focus_trust.py
+python research/evaluations/rtm_repair_focus_matched.py
+python research/evaluations/rtm_repair_focus_reverse.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
