@@ -6148,6 +6148,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6436-문장별-선택과-관측-확률로-평균을-다시-계산했다)에서 문장별 평균과 관측별 확률을 확인한다.
 
+## R6437 현재 기억과 독립인 입력을 뽑는 대조를 구성했다
+
+[검증 기록](experience-trust-followup.md#r6437-현재-기억과-독립인-입력을-뽑는-대조를-구성했다)에서 추출 분포와 방향의 일치를 확인한다.
+
+## R6438 이 과제의 기본 환경에서는 두 방식의 기대 성공률이 같다
+
+[검증 기록](experience-trust-followup.md#r6438-이-과제의-기본-환경에서는-두-방식의-기대-성공률이-같다)에서 분리 조건과 이동 환경의 차이를 확인한다.
+
+## R6439 도구 하나를 제외해 고정 입력과 직접 점수의 기준을 정했다
+
+[검증 기록](experience-trust-followup.md#r6439-도구-하나를-제외해-고정-입력과-직접-점수의-기준을-정했다)에서 도구 제외 선택에 따른 차이를 확인한다.
+
+## R6440 무작위 대조의 등식을 요청별로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6440-무작위-대조의-등식을-요청별로-검산했다)에서 등식과 적용 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8341,6 +8357,10 @@ python research/evaluations/rtm_repair_priority_policy.py
 python research/evaluations/rtm_repair_priority_score.py
 python research/evaluations/rtm_repair_priority_compare.py
 python research/evaluations/rtm_repair_priority_verify.py
+python research/evaluations/rtm_repair_factor_mixture.py
+python research/evaluations/rtm_repair_factor_score.py
+python research/evaluations/rtm_repair_factor_select.py
+python research/evaluations/rtm_repair_factor_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
