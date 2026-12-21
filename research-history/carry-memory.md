@@ -6376,6 +6376,66 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6493-기존-회귀의-재현과-문턱-상한을-별도로-검산했다)에서 회귀 등가성과 동점 처리의 독립 검산을 확인한다.
 
+## R6494 본문과 보기를 빼고 지시만 읽는 시험을 준비했다
+
+[검증 기록](experience-trust-followup.md#r6494-본문과-보기를-빼고-지시만-읽는-시험을-준비했다)에서 개발 문구와 평가 문구의 분리 및 의도 간 짝을 확인한다.
+
+## R6495 Qwen에서 지시만 읽을 때와 전체 요청을 읽을 때의 상태를 얻었다
+
+[검증 기록](experience-trust-followup.md#r6495-qwen에서-지시만-읽을-때와-전체-요청을-읽을-때의-상태를-얻었다)에서 수집 항목과 판독 비용의 구분을 확인한다.
+
+## R6496 Gemma에서 요구하는 답과 피해야 할 답을 따로 읽었다
+
+[검증 기록](experience-trust-followup.md#r6496-gemma에서-요구하는-답과-피해야-할-답을-따로-읽었다)에서 두 응답 관점의 상태와 토큰 수를 확인한다.
+
+## R6497 불확실한 지시만 다시 읽는 정책을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6497-불확실한-지시만-다시-읽는-정책을-고정했다)에서 첫 판독과 재검토 문턱을 확인한다.
+
+## R6498 지시를 따로 읽으니 일부 오작동이 줄었지만 두 지시를 모두 맞히는 기준에는 미달했다
+
+[검증 기록](experience-trust-followup.md#r6498-지시를-따로-읽으니-일부-오작동이-줄었지만-두-지시를-모두-맞히는-기준에는-미달했다)에서 목적과 표현 난도별 판별을 확인한다.
+
+## R6499 조치 성공률은 올랐고 원문 정답 손실은 남았다
+
+[검증 기록](experience-trust-followup.md#r6499-조치-성공률은-올랐고-원문-정답-손실은-남았다)에서 활성 경로의 조치 이득과 원문 손실을 확인한다.
+
+## R6500 선택적 재검토는 항상 다시 읽었을 때와 같은 결정을 냈다
+
+[검증 기록](experience-trust-followup.md#r6500-선택적-재검토는-항상-다시-읽었을-때와-같은-결정을-냈다)에서 재검토량과 무작위 대조의 기대 비용을 확인한다.
+
+## R6501 새 일반 문항에서는 두 모델 모두 기억을 켜지 않았다
+
+[검증 기록](experience-trust-followup.md#r6501-새-일반-문항에서는-두-모델-모두-기억을-켜지-않았다)에서 일반 문항과 보기 순서 및 개발 제외 검사를 확인한다.
+
+## R6502 조치와 토큰 예산의 검산을 통과했고 전체 채택은 보류했다
+
+[검증 기록](experience-trust-followup.md#r6502-조치와-토큰-예산의-검산을-통과했고-전체-채택은-보류했다)에서 독립 정답 및 예산 계산과 판정을 확인한다.
+
+## R6503 같은 훈련 항목을 본문과 함께 읽는 대조를 만들었다
+
+[검증 기록](experience-trust-followup.md#r6503-같은-훈련-항목을-본문과-함께-읽는-대조를-만들었다)에서 같은 개발 문구와 일반 문항을 사용한 대조를 확인한다.
+
+## R6504 기억에 남은 방향이 손상되면 어느 출처를 재확인할까
+
+[검증 기록](experience-trust-followup.md#r6504-기억에-남은-방향이-손상되면-어느-출처를-재확인할까)에서 원본 재확인의 가정과 조회 예산을 확인한다.
+
+## R6505 영향도에 따라 원본을 재확인하면 같은 기대 비용의 무작위 시점보다 나았다
+
+[검증 기록](experience-trust-followup.md#r6505-영향도에-따라-원본을-재확인하면-같은-기대-비용의-무작위-시점보다-나았다)에서 가정한 오류율과 조회 비용별 조치의 차이를 확인한다.
+
+## R6506 원본 복구와 부호 손상을 별도로 열거해 확인했다
+
+[검증 기록](experience-trust-followup.md#r6506-원본-복구와-부호-손상을-별도로-열거해-확인했다)에서 손상된 상태에서 대상을 고르는 검산과 판정을 확인한다.
+
+## R6507 같은 조회율에서는 실제 오류를 찾는 비율도 같았다
+
+[검증 기록](experience-trust-followup.md#r6507-같은-조회율에서는-실제-오류를-찾는-비율도-같았다)에서 기대 오류 발견률과 적용 범위를 확인한다.
+
+## R6508 상충할 때의 이득은 실제 우선 항목과 다른 출처를 고른 경우에 생겼다
+
+[검증 기록](experience-trust-followup.md#r6508-상충할-때의-이득은-실제-우선-항목과-다른-출처를-고른-경우에-생겼다)에서 상충·일치별 이득이 생기는 요청 집단을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8626,6 +8686,21 @@ python research/evaluations/rtm_repair_contrastive_fit.py
 python research/evaluations/rtm_repair_contrastive_score.py
 python research/evaluations/rtm_repair_contrastive_pair.py
 python research/evaluations/rtm_repair_contrastive_verify.py
+python research/evaluations/rtm_repair_directive_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_directive_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_directive_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_directive_policy.py
+python research/evaluations/rtm_repair_directive_score.py
+python research/evaluations/rtm_repair_directive_outcome.py
+python research/evaluations/rtm_repair_directive_budget.py
+python research/evaluations/rtm_repair_directive_audit.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_directive_verify.py
+python research/evaluations/rtm_repair_recheck_match.py
+python research/evaluations/rtm_repair_recheck_policy.py
+python research/evaluations/rtm_repair_recheck_score.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_recheck_verify.py
+python research/evaluations/rtm_repair_recheck_detect.py
+python research/evaluations/rtm_repair_recheck_value.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
