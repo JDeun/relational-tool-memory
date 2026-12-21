@@ -6452,6 +6452,82 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6512-실제-부호를-순회해-두-판독의-점수와-조회-횟수를-검산했다)에서 독립 합산과 조치 개선 기준을 확인한다.
 
+## R6513 언급 순서는 두고 우선순위를 바꾼 새 요청을 만들었다
+
+[검증 기록](experience-trust-followup.md#r6513-언급-순서는-두고-우선순위를-바꾼-새-요청을-만들었다)에서 새 문장과 기존 자료의 중복 여부를 확인한다.
+
+## R6514 Qwen에서 먼저와 나중을 두 보기 순서로 읽었다
+
+[검증 기록](experience-trust-followup.md#r6514-qwen에서-먼저와-나중을-두-보기-순서로-읽었다)에서 Qwen의 고정 버전과 입력 수를 확인한다.
+
+## R6515 Gemma에서 같은 문장과 두 보기 순서를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6515-gemma에서-같은-문장과-두-보기-순서를-읽었다)에서 Gemma의 고정 버전과 공통 입력을 확인한다.
+
+## R6516 훈련 자료는 그대로 두고 두 환경에서 이력을 다시 뽑았다
+
+[검증 기록](experience-trust-followup.md#r6516-훈련-자료는-그대로-두고-두-환경에서-이력을-다시-뽑았다)에서 표본과 재사용한 훈련 행을 확인한다.
+
+## R6517 Qwen의 입력 제한과 반전 학습을 분리했다
+
+[검증 기록](experience-trust-followup.md#r6517-qwen의-입력-제한과-반전-학습을-분리했다)에서 입력 제한과 반전 학습의 차이를 확인한다.
+
+## R6518 Gemma에서 네 방법과 두 시드를 검증했다
+
+[검증 기록](experience-trust-followup.md#r6518-gemma에서-네-방법과-두-시드를-검증했다)에서 Gemma 실행과 자료 검증을 확인한다.
+
+## R6519 행동 선택과 재확인 규칙을 채점 전에 고정했다
+
+[검증 기록](experience-trust-followup.md#r6519-행동-선택과-재확인-규칙을-채점-전에-고정했다)에서 내부와 외부 대조의 고정 범위를 확인한다.
+
+## R6520 새 조치 요청에서 내부 쓰기는 개선됐고 직접 계산이 앞섰다
+
+[검증 기록](experience-trust-followup.md#r6520-새-조치-요청에서-내부-쓰기는-개선됐고-직접-계산이-앞섰다)에서 방법별 예상 성공률과 판정을 확인한다.
+
+## R6521 근거가 반대로 바뀌면 답도 바뀌는 비율이 올랐다
+
+[검증 기록](experience-trust-followup.md#r6521-근거가-반대로-바뀌면-답도-바뀌는-비율이-올랐다)에서 반전 일관성과 일치 및 상충 구간별 변화를 확인한다.
+
+## R6522 정정한 상태는 복원됐고 일반 문항에서 강제 쓰기는 위험했다
+
+[검증 기록](experience-trust-followup.md#r6522-정정한-상태는-복원됐고-일반-문항에서-강제-쓰기는-위험했다)에서 실행 오차와 정정 복원 및 강제 활성 손실을 확인한다.
+
+## R6523 실제 도구의 출력표에서 기대 성공률을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6523-실제-도구의-출력표에서-기대-성공률을-검산했다)에서 검산 오차와 추가 계산량을 확인한다.
+
+## R6524 조치별로 원본을 확인할 비용을 맞췄다
+
+[검증 기록](experience-trust-followup.md#r6524-조치별로-원본을-확인할-비용을-맞췄다)에서 네 가지 재확인 규칙과 비용 일치를 확인한다.
+
+## R6525 새 조치 요청에서는 영향도와 상충을 함께 쓰는 이득이 재현됐다
+
+[검증 기록](experience-trust-followup.md#r6525-새-조치-요청에서는-영향도와-상충을-함께-쓰는-이득이-재현됐다)에서 모의 저장 오류와 재확인 효과를 확인한다.
+
+## R6526 원본 손상과 확인을 열거해 세 가지 오류율을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6526-원본-손상과-확인을-열거해-세-가지-오류율을-검산했다)에서 오류 주입의 독립 검산을 확인한다.
+
+## R6527 일치 구간의 개선 기준은 일부 시드에서 달성할 수 없었다
+
+[검증 기록](experience-trust-followup.md#r6527-일치-구간의-개선-기준은-일부-시드에서-달성할-수-없었다)에서 두 정보 조건에서의 상한과 개선 여지를 확인한다.
+
+## R6528 정정으로 선택이 좋아질 가능성을 기준으로 원본을 정렬했다
+
+[검증 기록](experience-trust-followup.md#r6528-정정으로-선택이-좋아질-가능성을-기준으로-원본을-정렬했다)에서 정정 가치의 추정식과 동점 처리를 확인한다.
+
+## R6529 정정 이득으로 순서를 정한 방법이 두 대조를 모두 앞섰다
+
+[검증 기록](experience-trust-followup.md#r6529-정정-이득으로-순서를-정한-방법이-두-대조를-모두-앞섰다)에서 기대 조회를 맞춘 순위 규칙의 효과를 확인한다.
+
+## R6530 손상을 발견한 비율은 같았지만 정정한 결과는 달랐다
+
+[검증 기록](experience-trust-followup.md#r6530-손상을-발견한-비율은-같았지만-정정한-결과는-달랐다)에서 손상 발견 확률과 성공률의 차이를 확인한다.
+
+## R6531 확인 시점만 더 잘 골라도 내부 방식의 채택 기준에 닿지 못했다
+
+[검증 기록](experience-trust-followup.md#r6531-확인-시점만-더-잘-골라도-내부-방식의-채택-기준에-닿지-못했다)에서 고정된 출처와 행동에서 개선할 수 있는 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8721,6 +8797,25 @@ python research/evaluations/rtm_repair_allocation_policy.py
 python research/evaluations/rtm_repair_allocation_score.py
 python research/evaluations/rtm_repair_allocation_uncertainty.py
 # PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_allocation_verify.py
+python research/evaluations/rtm_repair_equivariant_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_equivariant_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_equivariant_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_equivariant_sample.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_equivariant_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_equivariant_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_equivariant_policy.py
+python research/evaluations/rtm_repair_equivariant_score.py
+python research/evaluations/rtm_repair_equivariant_symmetry.py
+python research/evaluations/rtm_repair_equivariant_audit.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_equivariant_verify.py
+python research/evaluations/rtm_repair_equivariant_check.py
+python research/evaluations/rtm_repair_equivariant_damage.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_equivariant_replay.py
+python research/evaluations/rtm_repair_equivariant_ceiling.py
+python research/evaluations/rtm_repair_equivariant_rank.py
+python research/evaluations/rtm_repair_equivariant_value.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_equivariant_enumerate.py
+python research/evaluations/rtm_repair_equivariant_oracle.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

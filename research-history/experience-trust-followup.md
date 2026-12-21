@@ -42155,3 +42155,211 @@ R6513의 본문에서 두 이력이 다른 행동을 권할 때 먼저 확인하
 - 요청·환경군마다 관측된 2,048행을 우선도 내림차순으로 정렬하고 경계 동점에는 같은 확률을 부여한다. 비교군도 같은 정렬 비용을 써서 max(|a|,|b|)만으로 순서를 정한다. 기존 R6524의 결합법과도 비교한다. 분포를 모르는 단건 요청에 그대로 쓸 수 있는 방법은 아니다.
 - R6529는 오류 40%에서 새 방식이 기존 결합법 및 크기만 정렬한 방식보다 조치 성공률이 각각 0.10%p 이상 높은지 새 행렬과 기존 행렬의 두 모델·시드·환경군에서 확인한다. 두 대조 평균을 넘지만 모든 조건에서 통과하지 못할 것으로 예상한다. 오류 0%와 10%, 내부 방식의 고유 이득 기준도 유지한다.
 - R6530은 전체 부호와 양쪽 손상을 열거해 고정 직접 계산과 두 내부 방법을 검산하고 같은 비용으로 손상을 발견한 확률이 같음을 확인한다. R6531은 동일한 요청·환경군에서 실제 정답을 아는 평가자가 검사 시점만 선택할 때 가능한 이득을 계산한다. 검사를 요구한 모든 방법에서 출처 선택은 그대로 유지한다. 이 상한은 실사용 성적에 포함하지 않는다.
+
+### R6513 언급 순서는 두고 우선순위를 바꾼 새 요청을 만들었다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/621cea53f517bf4ad29c83a516535cea96623755)에 따라 같은 여섯 도구에 [영어](../research/evaluations/rtm_repair_equivariant_en.py)와 [한국어](../research/evaluations/rtm_repair_equivariant_ko.py) 각 12쌍을 썼다. 두 기능을 말하는 순서는 각 쌍 안에서 유지하고, 무엇을 먼저 처리할지만 바꿨다. 도구와 언어별로 두 번째 쌍은 기능을 언급하는 순서를 뒤집었다. 기존 문장 216개와 정확히 겹치는 본문은 없다. 동일 도구와 유사한 과제에서 새 표현을 시험했다.
+
+시드 651301로 순서를 섞어 우선순위 정답과 쌍 번호를 빼고 저장했다. 원본 보존 요청은 없고 48건 모두 과거 경험을 쓰는 조치 요청이다. 문장과 정답의 대응은 공개된 코드에 있으므로 제삼자가 보관하는 비공개 시험은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_data.py) · [실험 정보](../research/results/rtm-autoresearch-6513-prefix-repair-equivariant-data.json) · [원본 배열](../research/results/rtm-autoresearch-6513-prefix-repair-equivariant-data.npz)
+
+### R6514 Qwen에서 먼저와 나중을 두 보기 순서로 읽었다
+
+로컬의 Qwen3.5 0.8B Base에서 새 문장 48개를 두 질문과 두 보기 순서로 읽었다. 192개 입력이 서로 다른지, 모델 가중치와 보기 토큰 번호가 R6429와 같은지 확인했다. 이전 중립 문장과 일반 문항의 저장 상태를 재사용했다. 동결된 모델에서 새 입력을 읽고 자료를 만드는 데 150.35초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6514-prefix-repair-equivariant-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6514-prefix-repair-equivariant-qwen.npz)
+
+### R6515 Gemma에서 같은 문장과 두 보기 순서를 읽었다
+
+GB10에서 Gemma 4 E2B로 192개 입력을 읽었다. 가중치 버전, 보기 토큰 번호와 점수 변환이 R6430과 같았다. 공통 입력은 이전 저장 상태를 사용했다. 전체 53.45초였다. 장비와 모델이 달라 R6514와 속도를 비교하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6515-prefix-repair-equivariant-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6515-prefix-repair-equivariant-gemma.npz)
+
+### R6516 훈련 자료는 그대로 두고 두 환경에서 이력을 다시 뽑았다
+
+훈련에는 R6466의 144개 문장과 시드 644801, 644802별 4,096행을 그대로 사용했다. 1,024개 묶음마다 같은 문장에 두 이력의 가능한 부호 네 가지를 대응시켰다. 평가용으로는 시드 651603으로 기본과 추가 환경군에서 각각 512쌍을 뽑아 같은 부호 네 가지를 평가한다. 모델과 대조 방법 간에 이력 순서가 같다.
+
+독립적으로 추출한 단위는 환경군별 512쌍이다. 부호를 바꾼 네 행은 독립 표본으로 세지 않는다. 기존과 같은 분포에서 복원 추출해 과거 시험과 이력 일부가 겹칠 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_sample.py) · [실험 정보](../research/results/rtm-autoresearch-6516-prefix-repair-equivariant-sample.json) · [원본 배열](../research/results/rtm-autoresearch-6516-prefix-repair-equivariant-sample.npz)
+
+### R6517 Qwen의 입력 제한과 반전 학습을 분리했다
+
+기존 R6467의 가중치를 고정한 비교군과 세 가지 재학습 결과를 저장했다. 입력 제한은 두 이력이 같은 행동을 지지할 때 문장 특징과 이력의 곱 12개를 지운다. 개별 경험과 관계 기억의 출처 간 반차 두 값과 원래 보기 점수 차는 남긴다. 질문은 기본 모델의 상태에도 남아 있다.
+
+반전 학습에서는 같은 문장에서 이력 두 개의 부호를 동시에 바꾼 행끼리 짝지었다. 보기 점수 차의 쌍 평균을 제곱한 뒤 전체 평균의 절반을 기존 손실에 더했다. 두 변경을 함께 적용한 방법이 주 실험이다. 외부 선형·tanh 모델에도 같은 변경을 적용했다. 훈련에는 32행씩 128회를 사용했다. 실제 행동을 결정할 때는 현재 근거로 마지막 층을 한 번만 읽으며 반전한 답을 참조하지 않는다.
+
+Qwen에서 네 방식과 두 시드를 처리하는 데 351.91초가 걸렸다. 학습, 대조와 전체 모델 재실행을 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_run.py) · [실험 정보](../research/results/rtm-autoresearch-6517-prefix-repair-equivariant-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6517-prefix-repair-equivariant-apply-qwen.npz)
+
+### R6518 Gemma에서 네 방법과 두 시드를 검증했다
+
+GB10의 Gemma 4 E2B에서도 기존 R6468 행렬은 다시 학습하지 않았다. 나머지 세 방법은 R6517과 같은 이력, 손실과 훈련 순서를 쓰되 별도 행렬을 학습했다. 두 모델은 각각 자신의 문장 특징과 관련성 투영을 사용한다. 전체 752.81초였다. GB10의 실험 정보와 원본 배열이 로컬에 도착한 사본과 각각 SHA-256 기준으로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_run.py) · [실험 정보](../research/results/rtm-autoresearch-6518-prefix-repair-equivariant-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6518-prefix-repair-equivariant-apply-gemma.npz)
+
+### R6519 행동 선택과 재확인 규칙을 채점 전에 고정했다
+
+[답과 확인 규칙을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/18c4af230ecb9376cd5f9d1ec7db6a49efbc75ea)에 두 모델과 두 시드의 56개 방식별 선택 부호를 담았다. 내부 쓰기 네 가지, 비활성, 외부 계산 35개, 고정 입력으로 마지막 층을 한 번 읽고 외부에서 근거를 반영하는 대조 16개다. 모델과 시드마다 한 방식에 48 × 4,096행이 있다. 방향이 동률이면 두 선택에 같은 가중치를 준다.
+
+두 이력을 읽은 결과를 조합하는 외부 방식 중 하나인 routeHalf는 관련성 회귀 예측값을 ±3으로 자른 다음 절반에 tanh를 적용해 첫 출처의 가중치를 정한다. R6524와 R6528은 이 고정 추정치를 쓴다. 우선순위 정답과 실제 조건부 성공률은 이 선택 파일에 넣지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6519-prefix-repair-equivariant-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6519-prefix-repair-equivariant-policy.npz)
+
+### R6520 새 조치 요청에서 내부 쓰기는 개선됐고 직접 계산이 앞섰다
+
+두 출력이 모두 맞을 확률의 기댓값을 계산했다. 각 열은 모델 안에서 두 시드와 두 환경군을 같은 비중으로 평균했다. 실제 고객 요청 성공률이 아니다.
+
+|선택 방법|Qwen|Gemma|
+|---|---:|---:|
+|기억 비활성|61.38%|61.38%|
+|문장을 읽지 않고 두 이력만 비교|69.59%|69.59%|
+|기존 내부 쓰기|69.81%|69.76%|
+|입력 제한만 적용|69.85%|69.80%|
+|반전 손실만 적용|69.93%|69.82%|
+|입력 제한과 반전 손실을 결합한 주 방법|69.88%|69.82%|
+|고정 입력 대조 최고|70.13%|70.25%|
+|미리 정한 외부 routeHalf|70.66%|70.23%|
+|외부 계산 최고|70.66%|70.31%|
+
+최고 대조는 각 모델·시드·환경군에서 사후 선택했다. 주 방법은 기존 내부 쓰기보다 8/8에서 높았다. 차이가 +0.039~+0.096%p로 모두 +0.10%p에 못 미쳤다. 일치 구간의 상승과 상충 구간의 하락 제한은 각각 6/8과 2/8이었다. 비활성 대비 +3%p는 8/8, 직접 계산 및 고정 입력 최고 대비 각각 +1%p는 모두 0/8이었다. 사전에 고정한 외부 방법도 두 모델 평균에서 앞섰다. 주 방법을 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_score.py) · [실험 정보](../research/results/rtm-autoresearch-6520-prefix-repair-equivariant-score.json) · [원본 배열](../research/results/rtm-autoresearch-6520-prefix-repair-equivariant-score.npz)
+
+### R6521 근거가 반대로 바뀌면 답도 바뀌는 비율이 올랐다
+
+두 출처를 동시에 뒤집었는데 선택 부호가 반대로 바뀌지 않은 비율은 Qwen 4.25%에서 1.94%, Gemma 4.59%에서 2.58%로 내려갔다. 두 이력이 같은 행동을 지지하는 구간에서 그 합의와 다른 선택을 한 비율도 Qwen 1.90%에서 0.07%, Gemma 2.56%에서 0.24%로 감소했다.
+
+|기존 내부 쓰기에서 주 방법으로 바꾼 효과|Qwen|Gemma|
+|---|---:|---:|
+|같은 행동을 권할 때|+0.159%p|+0.254%p|
+|서로 다른 행동을 권할 때|−0.018%p|−0.133%p|
+|전체|+0.070%p|+0.061%p|
+|두 변경을 같이 적용한 효과에서 각 변경의 효과를 뺀 값|−0.082%p|−0.042%p|
+
+반전 손실만 추가한 경우는 상충 구간에서도 평균 +0.126%p와 +0.050%p였다. 두 방법의 장점이 그대로 합쳐지지는 않았다. 도구 하나씩을 제외한 전체 효과의 범위는 두 시드와 두 환경군에서 Qwen −0.086~+0.163%p, Gemma −0.070~+0.132%p였다. 전체 개선의 부호가 모든 도구 구성에서 유지되지는 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_symmetry.py) · [실험 정보](../research/results/rtm-autoresearch-6521-prefix-repair-equivariant-symmetry.json) · [원본 배열](../research/results/rtm-autoresearch-6521-prefix-repair-equivariant-symmetry.npz)
+
+### R6522 정정한 상태는 복원됐고 일반 문항에서 강제 쓰기는 위험했다
+
+두 모델 × 네 방법 × 두 시드 × 24개 입력으로 전체 모델과 384건을 대조했다. 저장 상태로 다시 계산한 보기 점수의 최대 절대 오차는 0.000031 미만, 쓰기를 제거한 경우는 0.000027 미만이었다. 쓰기 크기는 원래 벡터 크기의 10% 한도 안에 있었다. 기존 행렬이 R6467/68과 같은지, 두 훈련 시드의 목표값이 해당 문장과 관측 강도에서 나오는지 별도로 확인했다.
+
+실행마다 표본 문장 6개와 이력 128쌍에서 출처를 한쪽씩 바꿨다. 총 24,576번의 검사에서 변경하면 숨은 상태와 보기 로짓이 바뀌었고 입력을 정정하면 두 텐서가 정확히 돌아왔다. 같은 자료를 반복해서 쓴 복원 검사다. 모델이 오류를 스스로 발견하는 비율을 뜻하지 않는다.
+
+이전 일반 문항 24개에 쓰기를 끄면 선택 변화는 없었다. 주 방법의 쓰기를 강제로 켰을 때 두 보기 순서 중 하나 이상에서 답이 바뀐 문항은 Qwen 두 시드에서 17개와 13개, Gemma 7개와 12개였다. 두 순서 모두 맞았던 문항 중 잃은 문항은 각각 6개와 3개, 0개와 2개였다. 자동으로 쓰기를 꺼야 하는 상황의 판단은 이 시험에서 다루지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6522-prefix-repair-equivariant-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6522-prefix-repair-equivariant-audit.npz)
+
+### R6523 실제 도구의 출력표에서 기대 성공률을 검산했다
+
+R6441의 두 방향별 확률 질량으로 조건부 평균을 다시 구했다. [독립 계산](../tests/test_repair_ordered_reference.py)에서 R6402 도구 출력표에 각 선택을 적용하자 R6520과 최대 차이가 8.89 × 10⁻¹⁶ 미만이었다. 후속 후보 기준과 내부 고유 이득 기준은 둘 다 미달이다.
+
+|공통 문장 처리 이후 비용|Qwen|Gemma|
+|---|---:|---:|
+|내부 행렬 파라미터|15,360|23,040|
+|외부 tanh 파라미터|15,352|23,036|
+|내부 쓰기와 마지막 층 곱셈 누산|22,039,552|114,848,256|
+|외부 tanh 곱셈 누산|14,448|21,680|
+|관련성 투영 사용 시 추가 곱셈 누산|6,144|9,216|
+
+같은 횟수로 마지막 층을 읽는 고정 입력 대조도 포함했다. 파라미터 수가 비슷한 외부 방식의 연산량은 훨씬 작다. 메모리 접근이나 정렬, 전체 모델의 지연시간을 측정한 값은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6523-prefix-repair-equivariant-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6523-prefix-repair-equivariant-verify.npz)
+
+### R6524 조치별로 원본을 확인할 비용을 맞췄다
+
+두 출처의 가중치와 관측 세기를 곱해 절댓값이 큰 쪽을 확인 대상으로 잡았다. 같은 경우 첫 출처를 고른다. R6509의 규칙 네 개를 적용하고 요청과 환경군별 기대 조회 횟수를 맞췄다. 이력을 바꾼 행이 실제 부호 반전표와 일치하는지도 검사했다.
+
+모든 조치가 대상이다. 요청당 최대 한 번 조회한다. 평균 조회율은 Qwen 43.29%, Gemma 42.09%였다. 비용을 맞춘 범위는 같은 모델 안의 방법들이다. 두 모델 사이의 예산과 계산 비용은 다르다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_check.py) · [실험 정보](../research/results/rtm-autoresearch-6524-prefix-repair-equivariant-check.json) · [원본 배열](../research/results/rtm-autoresearch-6524-prefix-repair-equivariant-check.npz)
+
+### R6525 새 조치 요청에서는 영향도와 상충을 함께 쓰는 이득이 재현됐다
+
+오류가 발생하면 두 출처 중 하나를 같은 확률로 골라 저장된 방향을 뒤집었다. 원본을 조회하면 선택한 출처의 저장 오류를 바로잡는다. 손상된 행에서 어떤 원본을 볼지 정했다. 아래는 오류 40%에서 조치 성공 기댓값이다.
+
+|재확인 시점|Qwen 주 방법|Gemma 주 방법|Qwen 기존 행렬|Gemma 기존 행렬|
+|---|---:|---:|---:|---:|
+|요청마다 일정 확률|67.830%|67.716%|67.754%|67.683%|
+|영향도|68.072%|67.932%|67.996%|67.903%|
+|일정 확률에 상충 우선 추가|68.297%|68.233%|68.190%|68.199%|
+|영향도와 상충 결합|68.499%|68.413%|68.396%|68.386%|
+
+영향도와 일정 확률, 결합과 영향도, 결합과 상충 우선의 차이는 각 행렬에서 모두 8/8 조건이 +0.10%p 이상이었다. 오류 10%에서 주 방법의 결합과 영향도 차이는 +0.107%p, +0.120%p였다. 오류 0%에서는 조회 방식에 따른 차이가 없다. 오류 40%에서 결합을 쓴 외부 routeHalf는 69.371%, 69.009%로 여전히 앞섰다. 이전 R6510과 달리 의도 판별을 거치지 않는 조건이라 두 시험의 절대 점수를 직접 비교하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_damage.py) · [실험 정보](../research/results/rtm-autoresearch-6525-prefix-repair-equivariant-damage.json) · [원본 배열](../research/results/rtm-autoresearch-6525-prefix-repair-equivariant-damage.npz)
+
+### R6526 원본 손상과 확인을 열거해 세 가지 오류율을 검산했다
+
+[독립 계산](../tests/test_repair_recheck_reference.py)에서 원래 부호 네 가지, 손상 없음과 각 출처 손상, 미확인과 각 출처 조회를 구분했다. 오류율 0%, 10%, 40%와 네 규칙 모두에서 기존·새 내부 행렬과 외부 routeHalf를 비교했다. 조치 성공률과 조회율 최대 오차는 1.12 × 10⁻¹⁵ 미만이었다.
+
+영향도와 상충 결합의 확인 시점 기준은 통과했다. 오류 40%에서 주 방법이 내부 고유 이득을 보인 조건은 0/8이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_replay.py) · [실험 정보](../research/results/rtm-autoresearch-6526-prefix-repair-equivariant-replay.json) · [원본 배열](../research/results/rtm-autoresearch-6526-prefix-repair-equivariant-replay.npz)
+
+### R6527 일치 구간의 개선 기준은 일부 시드에서 달성할 수 없었다
+
+[추가 진단 계획](https://github.com/JDeun/relational-tool-memory/commit/7d7e25102598ea4669ae9a368b8b5e693294c67e)에 따라 평가자가 요청의 우선순위와 환경군별 조건부 평균을 아는 상황을 계산했다. 첫 출처와 둘째 출처의 조건부 부호 평균을 X와 Y라 하면 조치 부호를 +1이나 −1로 정할 때 기대 보상의 가변 부분은 각각 X 또는 −Y에 부호와 0.21375를 곱한 값이다. 우선순위를 알면 해당 값과 같은 부호를 택하고, 모르면 두 값을 먼저 평균한 뒤 그 평균의 부호를 택해야 한다.
+
+|허용한 정보|기본 환경군 상한|추가 환경군 상한|
+|---|---:|---:|
+|우선순위를 모르는 경우|69.481%|69.704%|
+|우선순위를 아는 경우|74.180%|74.386%|
+
+두 번째 상한은 네 부호와 두 우선순위를 균등하게 써서 일치와 상충에서 같다. Qwen 둘째 시드는 일치 구간의 개선 여지가 0.033%p와 0.026%p뿐이었다. 따라서 일치 +0.10%p 기준을 달성할 수 있던 조건은 6/8이었다. 기존 계획의 판정을 수정하지 않았다.
+
+전체에서 외부 최고 +1%p가 가능한 여지는 8/8에 남았다. 일치 구간을 상한까지 개선해도 필요한 상충 구간 성공률이 Qwen 68.97~69.10%, Gemma 68.28~68.39%였다. 현재 65.49%, 65.36%와 차이가 남아 있다. 이 상한은 손상 없는 조치에만 해당한다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_ceiling.py) · [실험 정보](../research/results/rtm-autoresearch-6527-prefix-repair-equivariant-ceiling.json) · [원본 배열](../research/results/rtm-autoresearch-6527-prefix-repair-equivariant-ceiling.npz)
+
+### R6528 정정으로 선택이 좋아질 가능성을 기준으로 원본을 정렬했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/6f0d8851a3c1d6000bcf66dc660bc8647d5a4e99)에서 관측 강도와 첫 출처의 가중치 q로 a = qx, b = −(1−q)y를 정의했다. 현재 선택의 추정 부호 s는 a+b의 부호다. 더 큰 절댓값을 가진 출처를 뒤집은 뒤의 합을 d라고 하면 그 출처가 잘못됐을 때 기존 선택의 기대 점수는 d에 s를 곱한 값에 비례한다. 정정한 뒤 선택할 수 있는 최선은 |d|에 비례한다. 이 차이의 절반을 우선도로 썼다. 실제 내부 방식의 선택과 추정 부호가 같다고 가정해 채점하지 않았다.
+
+요청과 환경군마다 관측 2,048행을 정렬해 높은 우선도부터 예산을 배정했다. 경계 동점은 같은 확률로 나누었다. 크기만 정렬한 대조에도 같은 연산을 적용했다. R6524와 같은 출처를 대상으로 같은 기대 조회 수를 유지했다. 사전에 관측을 모아서 순위를 계산하는 방법이라 한 건씩 도착하는 요청에서는 추가 검증이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_rank.py) · [실험 정보](../research/results/rtm-autoresearch-6528-prefix-repair-equivariant-rank.json) · [원본 배열](../research/results/rtm-autoresearch-6528-prefix-repair-equivariant-rank.npz)
+
+### R6529 정정 이득으로 순서를 정한 방법이 두 대조를 모두 앞섰다
+
+모의 저장 오류 40%에서 사전에 정한 두 비교를 모두 넘었다. 표는 두 시드와 두 환경군의 평균이다.
+
+|순서를 정한 방법|Qwen 주 방법|Gemma 주 방법|Qwen 기존 행렬|Gemma 기존 행렬|
+|---|---:|---:|---:|---:|
+|영향도 크기로 정렬|68.382%|68.331%|68.308%|68.301%|
+|기존 영향도와 상충 결합|68.499%|68.413%|68.396%|68.386%|
+|예상 정정 이득으로 정렬|68.623%|68.537%|68.526%|68.514%|
+
+두 내부 행렬에 대해 각 8조건 모두에서 크기 정렬보다 +0.182~+0.251%p, 기존 결합보다 +0.116~+0.141%p였다. 오류 10%에서는 주 방법의 기존 결합 대비 평균 차이가 두 모델 모두 +0.031%p에 그쳤다. 오류 0%에서는 차이가 없었다. 이 모의 오류 모형에서 기대 효과는 오류율에 비례한다.
+
+정정 이득을 똑같이 적용한 외부 routeHalf는 오류 40%에서 69.522%, 69.153%였다. 내부 방식이 두 강한 대조와 비활성에 대한 기준을 모두 만족한 경우는 0/8이다. 개선은 확인 시점 규칙의 성과다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_value.py) · [실험 정보](../research/results/rtm-autoresearch-6529-prefix-repair-equivariant-value.json) · [원본 배열](../research/results/rtm-autoresearch-6529-prefix-repair-equivariant-value.npz)
+
+### R6530 손상을 발견한 비율은 같았지만 정정한 결과는 달랐다
+
+원래 부호와 관측 부호를 분리해 가능한 손상과 원본 확인을 [독립적으로 열거했다](../tests/test_repair_recheck_reference.py). 세 오류율에서 두 내부 행렬과 routeHalf의 조치 성공률과 확인율은 R6529와 최대 6.67 × 10⁻¹⁶ 미만 차이였다.
+
+오류 40%에서 요청당 실제 손상 발견 확률은 세 규칙 모두 Qwen 8.658%, Gemma 8.418%였다. 원본을 확인한 건만 보면 두 모델 모두 20%였다. 네 부호의 확률이 같고 두 출처가 똑같이 손상될 수 있어 어느 관측에서도 확인 대상의 손상 확률은 오류율의 절반이다. 이 조건에서 성적이 바뀐 이유는 정정했을 때 선택이 얼마나 개선되는지가 달랐기 때문이다. 한 출처가 더 자주 틀리는 환경은 아직 검증하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_enumerate.py) · [실험 정보](../research/results/rtm-autoresearch-6530-prefix-repair-equivariant-enumerate.json) · [원본 배열](../research/results/rtm-autoresearch-6530-prefix-repair-equivariant-enumerate.npz)
+
+### R6531 확인 시점만 더 잘 골라도 내부 방식의 채택 기준에 닿지 못했다
+
+오류 40%에서 확인할 출처와 모델별 선택은 고정했다. 평가자가 실제 우선순위와 조건부 보상을 알되 어떤 기록이 실제로 손상됐는지는 모른다고 했다. 관측마다 해당 출처가 손상된 경우에 정정 전후 선택의 기대 점수 차이를 계산했다. 각 요청과 환경군에서 같은 기대 조회 수를 모두 쓰는 조건에서는 이 차이를 큰 순서로 택하는 것이 최적이다. 더 작은 차이에 배정한 확률을 더 큰 차이로 옮기면 기대 점수가 감소하지 않기 때문이다.
+
+|주 방법의 조건|Qwen|Gemma|
+|---|---:|---:|
+|재확인 없음|66.480%|66.441%|
+|정정 이득 추정으로 재확인|68.623%|68.537%|
+|확인 시점만 최적화한 평가자 상한|69.366%|69.262%|
+|정정 이득 추정을 그대로 쓴 외부 routeHalf|69.522%|69.153%|
+
+상한과 현재 주 방법의 차이는 +0.743%p, +0.725%p였다. 사후 진단으로 상한에서 외부 routeHalf 점수를 빼면 Qwen은 −0.203~−0.105%p, Gemma는 +0.055~+0.162%p다. 따라서 현재 행렬과 확인 출처를 고정해서 시점만 조정하는 방법은 8개 조건 어느 곳에서도 외부 대비 +1%p를 달성할 수 없다. 이 결론은 다른 쓰기 구조나 출처 선택의 가능성까지 제한하지 않는다.
+
+[입력과 손실](../tests/test_repair_equivariant.py), [판정과 대조](../tests/test_repair_equivariant_policy.py), [순위와 가능한 배분의 전수 비교](../tests/test_repair_equivariant_rank.py) 합계 17건의 합성 검사를 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_equivariant_oracle.py) · [실험 정보](../research/results/rtm-autoresearch-6531-prefix-repair-equivariant-oracle.json) · [원본 배열](../research/results/rtm-autoresearch-6531-prefix-repair-equivariant-oracle.npz)
