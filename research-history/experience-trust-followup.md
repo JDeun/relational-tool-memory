@@ -48154,3 +48154,30 @@ GB10에서 같은 167c856a 코드를 실행했다. 14번과 33번 블록 바로 
 세 번째 쌍만 뒤집으면 16문항 중 Qwen 13건, Gemma 15건이 달라졌고 나머지 쌍은 그대로였다. 모든 표기를 뒤집으면 각각 110건, 124건이 달라졌다. 정정한 뒤 후보 점수와 선택이 복원됐다. 일반 질문 24개를 우회 실행한 전후 로짓은 두 백본에서 모두 같았다. 일반 능력 전반을 평가한 결과로 확대할 수 없다.
 
 [계산 코드](../research/evaluations/rtm_repair_reliant_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7111-prefix-repair-reliant-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7111-prefix-repair-reliant-policy.npz)
+
+### R7112 새 입력에서 과거 신뢰도의 효과는 재현됐고 내부 결합은 두 모델에서 달랐다
+
+선택을 e9c033313838af6519b528684e8f358ddc953212에 고정한 후 채점했다. 도구 여덟 쌍의 과거 표기가 정확할 때 한 표 차이 이내에서만 과거 신뢰도로 재판단하는 R7106 규칙은 87.50%에서 91.41%로 3.91%p 올랐다. 한 쌍씩 뺀 차이는 +1.79~+4.46%p다. 2%p와 제외 시험 기준을 통과했다. 최고 직접 대조는 항상 가중 부호를 더하는 방식으로 92.58%였다. 동점 9건은 절반으로 셌다.
+
+| 한·영 128문항 | Qwen | Gemma |
+|---|---:|---:|
+| 기억 끔 | 54.69% | 50.78% |
+| 문자 표기 | 50.78% | 48.44% |
+| 사례만 | 51.56% | 51.56% |
+| 답변 위치에 신뢰 점수만 | 91.41% | 90.63% |
+| 사례와 단순 투표 | 82.81% | 87.50% |
+| 사례와 신뢰 점수 | 89.06% | 92.97% |
+| 같은 신뢰 점수의 부호만 사용 | 91.41% | 91.41% |
+| 사례만 쓴 뒤 최고 외부 보정 | 91.41% | 91.41% |
+
+사례를 함께 썼을 때 답변 위치만 쓴 경우에 비해 Qwen은 2건을 얻고 5건을 잃었고 Gemma는 3건을 얻었다. 최고 직접 대조보다 Qwen −3.52%p, Gemma +0.39%p다. 한 쌍 제외 시 Gemma 차이도 최저 −0.89%p로 뒤집혔다. 결합을 채택하지 않는다. 과거 기록 두 입력 중 한쪽만 뒤집으면 어느 쪽인지 평균해 결합은 51.17%, 48.83%였다. 손상 위치를 알려 주고 가리면 75.00%, 86.33%로 회복했다. 오류 위치를 스스로 발견했을 때의 성적으로 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_reliant_score.py) · [실험 정보](../research/results/rtm-autoresearch-7112-prefix-repair-reliant-score.json) · [원본 배열](../research/results/rtm-autoresearch-7112-prefix-repair-reliant-score.npz)
+
+### R7113 기억의 두 위치와 선택 15872개를 독립 검산했다
+
+[과거 사례의 갱신을 별도로 재구성하고 답변 위치에서 측정한 크기와 방향을 검사했다.](../research/evaluations/rtm_repair_reliant_check.py) 중간층 최대 오차는 4.45×10⁻¹⁶, 답변 위치 요약값은 1.94×10⁻⁹ 이하였다. 답변 위치의 전체 상태는 저장하지 않았다. [두 중심 사이의 거리를 이용해 투영과 과거 가중치를 다시 계산했다.](../research/evaluations/rtm_repair_reliant_audit.py) 점수 오차는 4.91×10⁻¹³ 이하였다. 15,872개는 두 모델의 32개 정상 방법과 여섯 상태의 5개 방법에 대한 선택 합계이며 독립 표본은 128개 요청이다.
+
+합성 시험에서 한 쌍을 제외한 정답률을 각각 계산한 뒤 빼면 분자 차이를 먼저 구하는 방식과 마지막 자리에서 차이가 났다. 실제 채점 전 분자 차이를 먼저 구하도록 고쳤다. 동점을 1, 정답을 2로 놓은 정수 검산에서 전체, 언어별, 쌍별, 제외 후의 모든 값과 채택 여부가 일치했다. 두 모델의 일반 질문 우회, 국소 변경, 정정 후 복원 검사도 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reliant_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7113-prefix-repair-reliant-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7113-prefix-repair-reliant-verify.npz)

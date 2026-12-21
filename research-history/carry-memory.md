@@ -8848,6 +8848,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7111-두-모델의-선택과-직접-판독을-채점-전에-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7112 새 입력에서 과거 신뢰도의 효과는 재현됐고 내부 결합은 두 모델에서 달랐다
+
+[실험 기록](experience-trust-followup.md#r7112-새-입력에서-과거-신뢰도의-효과는-재현됐고-내부-결합은-두-모델에서-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R7113 기억의 두 위치와 선택 15872개를 독립 검산했다
+
+[실험 기록](experience-trust-followup.md#r7113-기억의-두-위치와-선택-15872개를-독립-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11483,7 +11491,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7107 without modifying committed files.
+# Recompute R6879–7113 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11527,10 +11535,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_unique_run.py gemma "$GEMMA_DIR" research/results "$NEW_UNIQUE_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_tagbank_run.py qwen "$QWEN_DIR" research/results "$NEW_TAGBANK_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_tagbank_run.py gemma "$GEMMA_DIR" research/results "$NEW_TAGBANK_GEMMA_OUT"
-python research/evaluations/rtm_repair_reliant_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reliant_run.py qwen "$QWEN_DIR" research/results "$NEW_RELIANT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reliant_run.py gemma "$GEMMA_DIR" research/results "$NEW_RELIANT_GEMMA_OUT"
-python research/evaluations/rtm_repair_reliant_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
