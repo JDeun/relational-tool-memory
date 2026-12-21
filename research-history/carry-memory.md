@@ -9760,6 +9760,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7339-같은-과거를-설명하는-규칙과-검사-입력을-확정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7340 Qwen에서 선택 검사와 무작위 검사의 양방향 응답을 수집했다
+
+[실험 기록](experience-trust-followup.md#r7340-qwen에서-선택-검사와-무작위-검사의-양방향-응답을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R7341 Gemma에서 같은 31조건의 도구 선택과 일반 질문을 수집했다
+
+[실험 기록](experience-trust-followup.md#r7341-gemma에서-같은-31조건의-도구-선택과-일반-질문을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R7342 모델 내부 쓰기와 점수 직접 계산의 예측을 저장했다
+
+[실험 기록](experience-trust-followup.md#r7342-모델-내부-쓰기와-점수-직접-계산의-예측을-저장했다)에서 입력과 검증 범위를 확인한다.
+
+## R7345 규칙과 이름을 구분할 네 가지 검사 결과를 따로 보존했다
+
+[실험 기록](experience-trust-followup.md#r7345-규칙과-이름을-구분할-네-가지-검사-결과를-따로-보존했다)에서 입력과 검증 범위를 확인한다.
+
+## R7348 다른 묶음의 관측으로 표기 정정 여부를 정하는 규칙을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7348-다른-묶음의-관측으로-표기-정정-여부를-정하는-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12495,6 +12515,11 @@ python research/evaluations/rtm_repair_twinprobe_verify.py
 python research/evaluations/rtm_repair_ordercue_score.py
 python research/evaluations/rtm_repair_ordercue_verify.py
 python research/evaluations/rtm_repair_ruleprobe_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_ruleprobe_run.py qwen "$QWEN_DIR" research/results "$NEW_RULEPROBE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_ruleprobe_run.py gemma "$GEMMA_DIR" research/results "$NEW_RULEPROBE_GEMMA_OUT"
+python research/evaluations/rtm_repair_ruleprobe_policy.py
+python research/evaluations/rtm_repair_rulefactor_policy.py
+python research/evaluations/rtm_repair_ruletrust_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

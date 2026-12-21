@@ -50373,3 +50373,33 @@ R7339의 실제 선택 검사와 같은 32회 예산, R7342의 모델 출력과 
 비교 대상은 같은 규칙에서 p=70%, e=20%로 고정, 가능한 경우 검사와 항상 일치시키기, 아무것도 고치지 않기다. 바꾼 표기로 같은 검사 결과가 있는 내부 쓰기와 직접 계산을 각각 한 번 선택한다. 검사 대응을 정정과 쓰기에 함께 사용하므로 두 번의 독립적인 관측으로 해석하지 않는다. 실제 열두 환경은 각각 모든 과거 오류·검사 반전과 다른 묶음의 불일치 개수 분포를 적분한다. 오류를 묶음 간 독립으로 두고 어떤 관측을 믿을지 계산하는 쪽에는 실제 환경을 알려주지 않는다.
 
 두 모델 모두에서 적응 정정이 고정 정정과 무정정보다 평균 1%p 이상 높고 각 환경에서 손실 1%p 이내, 채점에서 연산 하나씩 빼도 양수여야 채택한다. 채점에서 제외해도 그 연산의 검사 관측은 원래 예산에 포함한다. 미사용·관계·기존 결합 및 245개 직접 대조와의 내부 우위 기준은 R7339와 같다. 낮은 기록 품질에서 개선될 여지가 있지만 검사가 부정확할 때 해로운 정정도 생길 것으로 예상한다. 문법 밖의 도구에 대해 계산 가정이 깨지는지 별도 확인한다.
+
+### R7340 Qwen에서 선택 검사와 무작위 검사의 양방향 응답을 수집했다
+
+블록 번호 12의 입력에서 과거 사례를 읽고 블록 번호 22의 입력에 썼다. 블록은 0부터 센다. 31조건 7,936행 2035584토큰에 더해 과거 192행, 개입 전후 일반 질문 48행과 차단·강제 재사용 등을 위한 72행을 기록했다. 전체 수집 시간은 약 459초다. 후보별 일치 개수와 현재 보이는 과거 표기를 텐서 연산으로 합쳤다. 정답 열이나 미리 채점한 점수는 쓰기에 전달하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruleprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-7340-prefix-repair-ruleprobe-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7340-prefix-repair-ruleprobe-qwen.npz)
+
+### R7341 Gemma에서 같은 31조건의 도구 선택과 일반 질문을 수집했다
+
+블록 번호 14와 33에서 같은 방식을 적용했다. 양쪽 표시를 같은 배치에서 실행하고 7,936행 2047488토큰을 기록했다. 추가 행 수는 Qwen과 같다. 전체 수집 시간은 약 451초다. 두 모델 모두 추가 일반 질의 72행의 토큰 수는 liveTokens 합의 세 배다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruleprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-7341-prefix-repair-ruleprobe-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7341-prefix-repair-ruleprobe-gemma.npz)
+
+### R7342 모델 내부 쓰기와 점수 직접 계산의 예측을 저장했다
+
+두 모델에서 과거 표기 4개와 검사 반환 순서 2개에 대한 251개 방식의 예측을 저장했다. 내부 6조건과 직접 배율 세 종류 각 81개 및 규칙·결합 점수 단독 두 방식이다. 직접 계산에는 내부 개입 로짓을 쓰지 않았다. 두 모델 모두 새 요청 정답 열을 반전해도 표결 계산에 영향이 없도록 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruleprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7342-prefix-repair-ruleprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7342-prefix-repair-ruleprobe-policy.npz)
+
+### R7345 규칙과 이름을 구분할 네 가지 검사 결과를 따로 보존했다
+
+고정된 후보별로 각각 32회씩 별개로 시험했다. 선택 정책에는 자신이 고른 결과만 들어간다. 같은 방향을 예측하는 과거 규칙 쌍에 평균 우도를 부여하는 경우와 순서 없이 결과 내용만 사용할 때를 구분했다. 요청을 설명하는 규칙이 없을 때만 과거 점수로 돌아가며 질량이 동률인 경우는 포함하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulefactor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7345-prefix-repair-rulefactor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7345-prefix-repair-rulefactor-policy.npz)
+
+### R7348 다른 묶음의 관측으로 표기 정정 여부를 정하는 규칙을 고정했다
+
+검사 응답 순서까지 설명하는 프로그램 쌍들이 같은 표기 방향을 요구할 때만 과거 표기와 대조한다. 현재 묶음을 제외하고 양쪽 불일치와 한쪽 불일치 개수를 센다. 합계가 15 이하인 136개 조합을 저장했다. 현재 관측을 이용하는 정정은 환경 평균과 고정 조건, 검사 우선, 무정정 네 가지다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruletrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7348-prefix-repair-ruletrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7348-prefix-repair-ruletrust-policy.npz)
