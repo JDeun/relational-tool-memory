@@ -48691,3 +48691,99 @@ GB10에서 Gemma 4 E2B의 14번과 33번 블록을 썼다. 선택지 두 순서�
 R7144와 같은 코드를 사용했다. 비교하는 도구는 R7126의 학습 및 R7141의 평가와 다르다. 전체 연구에서는 두 중앙값 연산을 [더 이른 실험](../research/evaluations/rtm_repair_aliasbind_tools.py)에서도 사용했다. 과거 표기를 바꾸기 전과 되돌린 후의 로짓 차이, 국소 변경과 해당 상태 사이의 차이 및 일반 질문 우회 전후의 차이는 모두 0이었다. 연산별 정답은 이 단계의 예측에 사용하지 않는다. R7159, R7162와 R7165도 같은 커밋에 먼저 저장한다.
 
 [계산 코드](../research/evaluations/rtm_repair_blindpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7156-prefix-repair-blindpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7156-prefix-repair-blindpair-policy.npz)
+
+### R7157 연산을 교체해도 중간층 추가는 답변만 쓸 때와 모든 선택이 같았다
+
+[채점 전 고정본](https://github.com/JDeun/relational-tool-memory/commit/a78c5b6d840e4a02c93a225cf05f66e024d0a9c4)을 채점했다. 과거가 정확할 때 128개 요청에서 쓰기를 끈 Qwen과 Gemma는 각각 64개를 맞혔다. 같은 학습 점수를 썼을 때 기존 결합은 77개와 76개, 약화한 결합은 75개와 77개였다. 약화한 결합은 답변 위치만 사용한 방식, 공통 성분을 빼지 않은 방식, 신뢰도에 따라 크기를 줄이지 않은 방식과 모두 문항별 선택이 같았다. 각 언어 64건에서도 같은 결과였다.
+
+학습 점수를 모델 밖에서 바로 쓰면 두 모델 공통 78개였다. 이전 규칙으로 관계를 직접 계산하면 90개, 같은 값을 답변 위치에만 쓰면 87개와 89개였다. 최고 직접 대조는 91개와 90개였다. 약화한 결합은 연산 한 쌍씩 제외해도 최고 직접 대조보다 Qwen은 7.14~14.29%p, Gemma는 5.36~11.61%p 낮았다. 전체 기준 9개 가운데 두 모델 공통으로 쓰기 끔, 기존 사례만, 약화한 사례만의 세 대조만 통과했다. 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_blindpair_score.py) · [실험 정보](../research/results/rtm-autoresearch-7157-prefix-repair-blindpair-score.json) · [원본 배열](../research/results/rtm-autoresearch-7157-prefix-repair-blindpair-score.npz)
+
+### R7158 실제 쓰기와 표기 복원을 따로 검산했다
+
+두 모델의 로짓과 쓰기 직전 상태에서 다시 계산한 26,368개 선택이 저장된 배열과 일치했다. 이는 조건별로 반복한 선택 수다. 서로 다른 요청은 총 128개이고 연산 쌍은 8개다. 같은 연산과 언어에 속한 요청들은 과거 기록을 공유한다. 중간층과 답변 위치를 교정한 뒤의 복원 오차와 일반 질문 24개의 우회 오차는 두 모델 모두 0이다. 정상 이외의 표기 상태까지 여덟 가지로 넓혀 약화한 결합을 답변 위치만 쓴 경우와 비교하면 1,024개 선택 중 Qwen에서 2개, Gemma에서 0개가 달랐다. Qwen의 두 차이는 각각 한쪽만 잘못 배정한 경우에 나왔다. 일반 능력 전반의 보존을 판정하는 시험은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_blindpair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7158-prefix-repair-blindpair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7158-prefix-repair-blindpair-verify.npz)
+
+### R7159 검사 두 번의 일치 여부가 서로 다른 횟수로 공통 오류를 추정했다
+
+R7132의 과거 입력 16쌍에 각 두 기능을 실행해 가능한 응답을 만들었다. 한 시행에서 관측하는 것은 두 입력당 응답 두 개다. 16쌍이면 외부 검사 32회에 해당한다. 각 응답이 표기와 일치하는지를 확인하고 일치 여부가 서로 다른 쌍의 수 K만 추정기에 제공했다. 현재 새 도구의 정답과 검사 결과는 보지 않는다.
+
+둘째 검사가 첫째의 오류 여부를 그대로 따를 확률을 c, 두 기록 중 하나만 잘못 표기될 확률을 h라고 두었다. 독립이라면 검사 오류 여부가 다를 확률이 2 × 0.2 × 0.8 = 0.32다. 복사가 일어날 때는 그 확률이 0이므로 관측 불일치 확률은 h + (1 − 2h) × 0.32 × (1 − c)다. 별도 기준이 없는 추정기는 h = 0.2, 과거 두 배정이 확인된 자료를 쓰는 추정기는 h = 0을 사용한다. c 다섯 값에 같은 사전확률을 주고 K의 가능한 값 17개에 대해 각각 사후평균과 최빈값을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_causecal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7159-prefix-repair-causecal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7159-prefix-repair-causecal-policy.npz)
+
+### R7160 검증된 기준은 공통 오류 추정의 평균제곱오차를 줄였다
+
+주 분포에서 고정 0.5의 평균제곱오차는 0.12500, 과거 배정을 모를 때 0.09132, 확인된 기준으로 추정할 때 0.03766이었다. c = 0과 1에서 각각 고정값은 0.25, 배정을 모를 때는 0.15960과 0.15268, 확인된 기준에서는 0.05998과 0.00650이었다. 사전 등록한 세 비교 모두 통과했다. 다섯 값 중 하나로 고른 최빈값이 실제 c와 같을 확률은 각각 33.58%, 54.28%다. 추정 오차와 후속 정답률은 별개다.
+
+두 기록 중 하나만 틀리는 조건에서는 미확인 추정기의 오차가 0.33449로 고정값을 넘어섰다. 기준을 확인하는 방식은 별도 자료의 표기가 언제나 정상이라고 가정해 이 변화에 노출되지 않는다. 실제 시스템에서 이 조건이 자동으로 보장되지는 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_causecal_score.py) · [실험 정보](../research/results/rtm-autoresearch-7160-prefix-repair-causecal-score.json) · [원본 배열](../research/results/rtm-autoresearch-7160-prefix-repair-causecal-score.npz)
+
+### R7161 검사 일치 신호만으로 오류 원인을 구분할 수 없는 경우를 증명했다
+
+[유리수로 가능한 사건을 열거한 계산](../research/evaluations/rtm_repair_causecal_check.py)과의 최대 차이는 10⁻¹² 미만이었다. 기록 분포를 두 표기가 정상, 양쪽 오류, 첫째만 오류, 둘째만 오류 순서로 쓰면 (70%, 10%, 10%, 10%)에 c = 0.25를 적용한 경우와 (62.8%, 2.8%, 17.2%, 17.2%)에 c = 1을 적용한 경우가 있다. 두 경우 모두 관측된 일치 부호가 ++, −−, −+, +−일 확률은 각각 127/250, 37/250, 43/250, 43/250이다.
+
+두 분포에서 독립적으로 이 부호 쌍만 반복 관측하면 표본 수가 늘어도 어느 쪽인지 알 수 없다. 실제 기능 배정이 확인된 입력이나 추가 의미 정보, 다른 개입까지 허용하면 관측 자체가 달라진다. 이 반례는 두 일치 신호의 정보 한계에 한정된다.
+
+[계산 코드](../research/evaluations/rtm_repair_causecal_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7161-prefix-repair-causecal-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7161-prefix-repair-causecal-verify.npz)
+
+### R7162 검증된 기준이 있을 때와 없을 때의 기억 수정 규칙을 고정했다
+
+R7126이 학습한 12개 계수를 그대로 쓰고 표시된 과거 자료의 일치 확률 q로 네 가지 가설의 상대 가중치를 7q, q, 1−q, 1−q로 정했다. 과거 두 입력 중 먼저 검사할 입력은 균등하게 정하고 나머지 입력은 다음에 검사한다. 각각의 검사 오류율은 20%로 같다. 한 번만 확인하는 대조는 첫 응답만 본다. 나머지 방식은 c를 0, 0.5, 1로 고정하거나 R7159의 두 추정기에서 가져온다. 검사 사이의 의존도는 새 도구 검사 결과를 보기 전에 정한다.
+
+확인된 기준을 쓰는 방식과 미확인 기록을 쓰는 방식은 별도 검사 32회에 더해 대상 도구에서 32회를 쓴다. 고정값을 쓰면 대상의 32회만 필요하다. 각 표기가 맞을 확률이 절반 이상이면 그대로 두고 미만이면 바꾼다. 새 도구의 각 묶음에 배정된 요청 8건은 같은 수정 결과를 쓴다. 사전 등록에 없는 수치 예외로 c = 1에서 q가 정확히 0 또는 1로 포화되어 정규화 분모가 0이 될 경우 같은 인자를 약분하는 극한 규칙을 두었다. 이 자료에서 q는 0.000453부터 0.999547 사이였고 예외는 발생하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_causeuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7162-prefix-repair-causeuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7162-prefix-repair-causeuse-policy.npz)
+
+### R7163 공통 오류를 추정하면 기억은 나아졌지만 두 모델의 후속 성과는 엇갈렸다
+
+새 도구의 두 기록이 모두 정상일 확률 70%, 양쪽 오류 10%, 한쪽 오류 20%에 c 다섯 값을 동일하게 적용했다. 아래 각 수치는 가능한 오류를 가정해 실제 모델 선택과 함수 응답을 합산한 기대값이다. 서로 다른 요청을 더 수집한 결과로 세지 않는다.
+
+| 검사 규칙 | 잘못 쓴 표기 | 중간층과 답변 Qwen | 중간층과 답변 Gemma | 직접 대조 최고 Qwen | 직접 대조 최고 Gemma |
+|---|---:|---:|---:|---:|---:|
+| 확인하지 않음 | 20.00% | 55.08% | 55.86% | 62.81% | 62.19% |
+| 첫 입력만 | 19.81% | 55.30% | 58.09% | 63.92% | 63.92% |
+| 독립 가정 | 18.95% | 55.33% | 56.97% | 63.91% | 63.44% |
+| c를 0.5로 고정 | 18.05% | 55.44% | 57.18% | 64.25% | 63.78% |
+| c를 1로 고정 | 18.80% | 55.28% | 56.08% | 63.31% | 62.68% |
+| 별도 미확인 기록 | 17.65% | 55.56% | 57.28% | 64.45% | 63.97% |
+| 별도 확인된 기준 | 16.90% | 55.67% | 57.36% | 64.68% | 64.20% |
+
+확인된 기준으로 추정하면 오표기는 첫 입력만 사용할 때보다 2.92%p 감소했다. Qwen은 기대 정답률이 0.36%p 올랐지만 도구 한 쌍을 빼면 최저 −0.02%p였다. Gemma는 0.72%p 낮아졌다. 정답률 기준 6개는 두 모델 모두 통과하지 못했다. 직접 대조의 최고 방식은 평균 후 선별한 비교 기준으로 사용했다.
+
+두 번째 검사의 오류가 완전히 공유되면 독립으로 간주했을 때와 기준을 확인해 추정했을 때의 오표기는 각각 22.25%, 14.38%였다. 반대로 원래 표기가 전부 정확했다면 확인된 기준을 쓰더라도 평균 6.63%의 표기를 새로 잘못 고친다. 항상 두 번 검사하고 쓰는 방식은 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_causeuse_score.py) · [실험 정보](../research/results/rtm-autoresearch-7163-prefix-repair-causeuse-score.json) · [원본 배열](../research/results/rtm-autoresearch-7163-prefix-repair-causeuse-score.npz)
+
+### R7164 검사 결과와 수정된 기록이 후속 출력으로 이어지는 경로를 검산했다
+
+[다른 수식으로 다시 계산한 수정 규칙](../research/evaluations/rtm_repair_causeuse_check.py)과 사전 확률 64개, 수정된 상태 60,928개, 모델과 직접 대조의 선택 25,600개를 비교했다. 별도로 실제 함수의 가능한 응답 64개를 재실행하고 일치 여부 256개도 검증했다. 독립적인 [수정 상태 빈도 집계](../research/evaluations/rtm_repair_causeuse_counts.py)에서 표기 오차, 기대 정답률, 각 도구 쌍 제외 후의 차이와 모든 판정이 허용 오차 안에서 일치했다. 서로 다른 검사 횟수와 기준 정보의 차이는 판정 해석에 포함해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_causeuse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7164-prefix-repair-causeuse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7164-prefix-repair-causeuse-verify.npz)
+
+### R7165 두 표기를 확정하는 방식과 확률로 섞는 방식을 같은 점수에서 비교했다
+
+R7162에서 c를 0.5로 고정했을 때의 가설별 확률을 사용했다. 수정 부호를 확정하는 경우, 각 부호의 확률을 유지하면서 독립으로 섞는 경우, 결합 확률 그대로 섞는 경우를 모두 저장했다. 독립과 결합의 차이는 두 수정이 함께 일어나는 정도만 달라질 때의 효과다. 어느 방식도 별도 기준용 검사 32회를 사용하지 않는다.
+
+중간층과 답변에 함께 쓴 경우, 답변에만 쓴 경우, 이전 결합, 직접 판독 22종의 네 상태별 점수 부호는 R7162와 하나도 다르지 않아야 한다. 확률을 적용할 때는 부호를 취하기 전의 점수를 쓴다. 중간층과 답변 위치를 바꾸는 결합은 선택지 순서당 최대 네 번의 모델 실행을 사용한다. 직접 계산은 모델 점수를 함께 쓸 때도 한 번이면 된다. 같은 측정값을 재사용한 외부 결합이므로 단일 실행에 구현한 어댑터의 성능을 검증한 것으로 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_softjoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7165-prefix-repair-softjoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7165-prefix-repair-softjoint-policy.npz)
+
+### R7166 두 표기가 함께 틀릴 가능성을 반영해도 답은 거의 바뀌지 않았다
+
+주 분포에서 약화한 중간층과 답변 위치를 함께 사용했다. Qwen의 기대 정답률은 표기 확정 55.4375%, 독립으로 섞기 55.4656%, 결합 확률로 섞기 55.4781%였다. Gemma는 각각 57.1781%, 56.8688%, 56.8688%였다. 결합에서 독립을 뺀 차이는 Qwen +0.0125%p, Gemma 0%p였다. 연산 한 쌍을 빼면 Qwen도 최저 0%p였다.
+
+답변 위치만 쓰면 독립과 결합의 차이는 두 모델 모두 0이었다. 세 가지 방법을 통틀어 직접 계산 최고는 64.2531%, 63.7813%였다. 같은 결합 확률을 사용한 직접 계산만 비교해도 각각 63.8781%, 63.7813%였다. 일곱 비교 중 어느 것도 채택 기준에 도달하지 않았다. 입력당 네 상태를 모두 계산할 근거가 부족하다.
+
+[계산 코드](../research/evaluations/rtm_repair_softjoint_score.py) · [실험 정보](../research/results/rtm-autoresearch-7166-prefix-repair-softjoint-score.json) · [원본 배열](../research/results/rtm-autoresearch-7166-prefix-repair-softjoint-score.npz)
+
+### R7167 결합 확률이 답을 바꾸려면 두 수정의 상호작용이 필요하다
+
+[네 점수의 부호 전개](../research/evaluations/rtm_repair_softjoint_check.py)로 모든 선택을 다시 구했다. 수정 부호 u와 v는 각기 ±1이다. 네 상태의 점수가 f(u,v) = A + Bu + Cv + Duv라면 D = (f(+,+) + f(−,−) − f(−,+) − f(+,−)) / 4다. 주변확률이 같은 결합과 독립에서 평균 점수 차이는 D × Cov(u,v)다. 항등식의 최대 수치 오차는 2.31 × 10⁻¹⁴였다. 점수 차이가 선택을 바꾸려면 기존 차이가 작은 경우에 방향도 맞아야 한다.
+
+직접 대조 22종에서는 두 모델의 모든 요청에서 D의 절댓값이 10⁻¹² 이하였다. 약화한 중간층 결합에서는 최대 0.00942와 0.00444였다. 독립 방식과 결합 방식의 선택 차이는 4,096개 가상 조건 중 Qwen 4개, Gemma 0개였다. 4,096개는 128문항에 초기 상태 넷, 첫 검사 위치 둘, 검사 오류 조합 넷을 적용한 수다. [독립 집계](../research/evaluations/rtm_repair_softjoint_counts.py)는 7개 비교와 연산별 제외 판정을 재현했다. 확정 방식의 모든 조건별 평균은 R7163의 c = 0.5 고정 방식과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_softjoint_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7167-prefix-repair-softjoint-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7167-prefix-repair-softjoint-verify.npz)

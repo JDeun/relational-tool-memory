@@ -9028,6 +9028,50 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7156-두-모델의-55가지-선택-규칙과-상태별-출력을-채점-전에-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7157 연산을 교체해도 중간층 추가는 답변만 쓸 때와 모든 선택이 같았다
+
+[실험 기록](experience-trust-followup.md#r7157-연산을-교체해도-중간층-추가는-답변만-쓸-때와-모든-선택이-같았다)에서 입력과 검증 범위를 확인한다.
+
+## R7158 실제 쓰기와 표기 복원을 따로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7158-실제-쓰기와-표기-복원을-따로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7159 검사 두 번의 일치 여부가 서로 다른 횟수로 공통 오류를 추정했다
+
+[실험 기록](experience-trust-followup.md#r7159-검사-두-번의-일치-여부가-서로-다른-횟수로-공통-오류를-추정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7160 검증된 기준은 공통 오류 추정의 평균제곱오차를 줄였다
+
+[실험 기록](experience-trust-followup.md#r7160-검증된-기준은-공통-오류-추정의-평균제곱오차를-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R7161 검사 일치 신호만으로 오류 원인을 구분할 수 없는 경우를 증명했다
+
+[실험 기록](experience-trust-followup.md#r7161-검사-일치-신호만으로-오류-원인을-구분할-수-없는-경우를-증명했다)에서 입력과 검증 범위를 확인한다.
+
+## R7162 검증된 기준이 있을 때와 없을 때의 기억 수정 규칙을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7162-검증된-기준이-있을-때와-없을-때의-기억-수정-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7163 공통 오류를 추정하면 기억은 나아졌지만 두 모델의 후속 성과는 엇갈렸다
+
+[실험 기록](experience-trust-followup.md#r7163-공통-오류를-추정하면-기억은-나아졌지만-두-모델의-후속-성과는-엇갈렸다)에서 입력과 검증 범위를 확인한다.
+
+## R7164 검사 결과와 수정된 기록이 후속 출력으로 이어지는 경로를 검산했다
+
+[실험 기록](experience-trust-followup.md#r7164-검사-결과와-수정된-기록이-후속-출력으로-이어지는-경로를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7165 두 표기를 확정하는 방식과 확률로 섞는 방식을 같은 점수에서 비교했다
+
+[실험 기록](experience-trust-followup.md#r7165-두-표기를-확정하는-방식과-확률로-섞는-방식을-같은-점수에서-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R7166 두 표기가 함께 틀릴 가능성을 반영해도 답은 거의 바뀌지 않았다
+
+[실험 기록](experience-trust-followup.md#r7166-두-표기가-함께-틀릴-가능성을-반영해도-답은-거의-바뀌지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R7167 결합 확률이 답을 바꾸려면 두 수정의 상호작용이 필요하다
+
+[실험 기록](experience-trust-followup.md#r7167-결합-확률이-답을-바꾸려면-두-수정의-상호작용이-필요하다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11663,7 +11707,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7152 without modifying committed files.
+# Recompute R6879–7167 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11715,10 +11759,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_freshtrust_run.py gemma "$GEMMA_DIR" research/results "$NEW_FRESHTRUST_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_followon_run.py qwen "$QWEN_DIR" research/results "$NEW_FOLLOWON_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_followon_run.py gemma "$GEMMA_DIR" research/results "$NEW_FOLLOWON_GEMMA_OUT"
-python research/evaluations/rtm_repair_blindpair_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_blindpair_run.py qwen "$QWEN_DIR" research/results "$NEW_BLINDPAIR_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_blindpair_run.py gemma "$GEMMA_DIR" research/results "$NEW_BLINDPAIR_GEMMA_OUT"
-python research/evaluations/rtm_repair_blindpair_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
