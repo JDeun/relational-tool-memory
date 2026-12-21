@@ -14,14 +14,14 @@ ROUTE = policy.HEADS.index("routeHalf")
 CORE = (2, 4)
 
 
-def keys(a):
+def keys(a, source=data):
     table = {}
-    for f, group in enumerate(data.PAIRS):
+    for f, group in enumerate(source.PAIRS):
         for j, pair in enumerate(group):
             for k, note in enumerate(pair):
-                prompts = data.base.notice.prompts(f, note, data.base.tools)
-                row = data.prior_data.replace(
-                    np.array(prompts), data.base.dev.ASK, data.prior_data.EARLY
+                prompts = source.base.notice.prompts(f, note, source.base.tools)
+                row = source.prior_data.replace(
+                    np.array(prompts), source.base.dev.ASK, source.prior_data.EARLY
                 )
                 table[tuple(row)] = (f, j, k)
     if len(table) != 48 or set(map(tuple, a["current"])) != set(table):
@@ -29,17 +29,17 @@ def keys(a):
     f, j, t = np.array([table[tuple(row)] for row in a["current"]]).T
     np.testing.assert_array_equal(f, a["family"])
     np.testing.assert_array_equal(
-        data.prior_data.replace(
-            a["defer"], data.prior_data.LATE, data.prior_data.EARLY
+        source.prior_data.replace(
+            a["defer"], source.prior_data.LATE, source.prior_data.EARLY
         ),
         a["current"],
     )
     return t, j % 2, np.argsort(f * 8 + j * 2 + t).reshape(24, 2)
 
 
-def tests(rate, saving):
+def tests(rate, saving, main=policy.MAIN):
     # Model, seed, write, head, scenario, population.
-    primary = rate[:, :, policy.MAIN, 0]
+    primary = rate[:, :, main, 0]
     delta = primary - rate[:, :, 0, 0]
     target = np.array([-0.001, -0.001, 0.001, -0.001, 0.001])[None, None, :, None]
     improve = delta >= target - 1e-12
@@ -53,7 +53,7 @@ def tests(rate, saving):
         pos = flat.argmax(2)
         arm, head = np.divmod(pos, k.stop - k.start)
         win.append(np.stack([arm, head + k.start], -1))
-    baseline = np.stack([rate[:, :, policy.MAIN, 1], *comparisons], -1)
+    baseline = np.stack([rate[:, :, main, 1], *comparisons], -1)
     gap = primary[..., None] - baseline
     gate = gap >= np.array([0.03, 0.01, 0.01]) - 1e-12
     local = np.stack(
