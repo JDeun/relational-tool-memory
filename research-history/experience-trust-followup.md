@@ -48405,3 +48405,21 @@ R7117의 실제 입력과 R7120의 저장된 상태별 선택에서 R7123의 여
 [내부 모듈](../research/evaluations/rtm_repair_freshtrust_layer.py)은 각 표기 조건에서 이전의 개별 기록과 과거 두 입력 사이의 일치 정도를 다시 계산한다. R7126의 고정된 20개 계수로 요청의 부호와 답변에서 쓸 크기를 결정한다. 기존 읽기로 바꾸는 대조와 학습한 읽기로 복원하는 단계까지 19개 조건을 각각 실행한다.
 
 [계산 코드](../research/evaluations/rtm_repair_freshtrust_data.py) · [실험 정보](../research/results/rtm-autoresearch-7132-prefix-repair-freshtrust-data.json) · [원본 배열](../research/results/rtm-autoresearch-7132-prefix-repair-freshtrust-data.npz)
+
+### R7133 Qwen에 학습한 점수와 기존 점수를 각각 기록했다
+
+GB10에서 84a789da의 코드를 실행했다. 과거 인코딩 192건에 3,597토큰, 두 표시 순서의 128개 요청에 단계당 38,058토큰이 들었다. 정상 결합 시 12번과 22번 블록 직전의 쓰기 크기는 각 위치 상태 크기의 평균 88.20%, 1.46%였다. 19단계와 일반 질문 전후 검사에 약 188초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshtrust_run.py) · [실험 정보](../research/results/rtm-autoresearch-7133-prefix-repair-freshtrust-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7133-prefix-repair-freshtrust-qwen.npz)
+
+### R7134 Gemma도 같은 입력으로 19단계의 변화를 측정했다
+
+GB10에서 같은 84a789da로 과거 인코딩 192건에 3,891토큰, 단계당 38,980토큰을 처리했다. 정상 결합 시 14번과 33번 블록 직전의 쓰기 크기는 각 위치 상태 크기의 평균 110.57%, 1.46%였다. 일반 질문 전후 검사를 포함해 약 195초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshtrust_run.py) · [실험 정보](../research/results/rtm-autoresearch-7134-prefix-repair-freshtrust-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7134-prefix-repair-freshtrust-gemma.npz)
+
+### R7135 학습 점수와 기존 점수의 내부 및 외부 대조를 채점 전에 고정했다
+
+각 모델에 대해 47가지 선택과 표기 변경에 따른 판독을 저장했다. 학습한 점수의 최대 오차는 3.86×10⁻¹⁴ 이내였고 부호가 모두 일치했다. 국소 변경의 영향 범위와 정정, 기존 방식으로 바꾼 뒤의 재복원, 일반 질문 24건의 우회에서 검사 대상 로짓과 선택이 모두 일치했다. 이 우회 검사는 일반 능력 전체를 측정하지 않는다. R7138의 검사 정책 선택도 같은 커밋으로 먼저 공개한다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshtrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7135-prefix-repair-freshtrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7135-prefix-repair-freshtrust-policy.npz)
