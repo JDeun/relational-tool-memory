@@ -45647,6 +45647,20 @@ NetworkX, markdown-it-py, Click, attrs, Pygments, SymPy의 직렬화한 실제 �
 
 ### R6852 한 번의 검사 대상과 가능한 응답별 예측을 고정했다
 
+**무효 처리.** 채점 전에 요청과 과거 관측의 잘못된 연결을 발견했다. [원래 코드](https://github.com/JDeun/relational-tool-memory/blob/e6d8b2202f2319cf6e7cd5b734dba09f55966be6/research/evaluations/rtm_repair_dualcheck_policy.py)를 보존하고 R6853에서 수정했다. R6854 검산 뒤 R6855에서 채점하고 R6856에서 판정한다. 사전 등록한 자료와 기준은 그대로다.
+
 과거 24건에서 두 기능이 바뀐 조합을 세었다. 전체 기간을 누적하거나 최근 네 건만 보거나, 규칙이 언제 바뀌었을지에 대한 가설을 매 관측으로 갱신했다. 변화 추정기의 주변 확률만 사용하는 독립 대조, 우선순위만 따라 검사하는 대조, 검사 없이 각각 예측하는 대조도 만들었다. R6847의 여섯 우선순위에 따라 어느 기능에 한 번을 쓸지 선택했다. 아직 검사 결과를 받지 않고 두 가지 응답에서 검사하지 않은 기능에 대한 예측을 모두 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_dualcheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6852-prefix-repair-dualcheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6852-prefix-repair-dualcheck-policy.npz)
+
+### R6853 다른 요청의 관측이 섞인 검사 선택을 채점 전에 교정했다
+
+합성 자료로 주 계산과 검산기를 대조하다가 오류를 발견했다. 요청 배열과 방법 번호를 한 번에 인덱싱해 요청 차원이 맨 앞으로 옮겨졌다. 이를 묶음, 조건, 요청 순으로 직접 변환하면서 다른 이력이 섞였다. [해당 연산](../research/evaluations/rtm_repair_dualcheck_policy.py)을 요청 차원에서만 자료를 가져오도록 수정했다. 과거로 추정한 분포와 새 요청의 우선순위, 무검사 예측은 원본과 같다. 전체 비교 방법을 합쳐 검사 대상 330,400개와 응답별 후속 예측 1,459,370개가 달라졌다. R6852는 채점에서 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dualcheck_aligned.py) · [실험 정보](../research/results/rtm-autoresearch-6853-prefix-repair-dualcheck-aligned.json) · [원본 배열](../research/results/rtm-autoresearch-6853-prefix-repair-dualcheck-aligned.npz)
+
+### R6854 모든 검사 선택과 두 가지 응답의 예측을 별도 방법으로 검증했다
+
+구간마다 네 범주 분포에 대한 적분 가능도를 계산하고 마지막 구간의 모든 시작 위치에 걸쳐 합산했다. 25번째 시점의 변화 분포는 오차 1.12×10⁻¹⁵ 이내로 일치했다. 별도로 조건과 묶음을 하나씩 처리해 검사 대상 1,474,560개와 응답별 예측 2,949,120개, 무검사 예측 24,576개가 전부 일치했다. 이 수치는 여러 방법의 예측을 검산한 수이며 독립 표본 수가 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_dualcheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6854-prefix-repair-dualcheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6854-prefix-repair-dualcheck-verify.npz)
