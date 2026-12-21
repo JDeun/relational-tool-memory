@@ -43928,3 +43928,49 @@ R6692의 신뢰도 후보를 고정했다. R6672에 사전 등록한 교차 평�
 - R6672의 새 과거 판정과 공통 과제 필터·쓰기·직접 선형·tanh·같은 쓰기 방향의 마지막 층 1차 근사·따로 학습한 1차 근사·과거만 비움·끔을 사용한다. 전부 켠 경우도 따로 보고한다. 어느 방식에든 주어진 정보가 같아야 한다. 각 모델에서 원본 복구와 본문 정답 보존을 따로 보고한다.
 - 한 모델의 내부 쓰기에서 후보를 유지하려면 변화 세 조건 평균 복구 개선이 두 시드·두 집단에서 각각 0.10%p 이상이고 각 모델 평균의 95% 경로 재표집 구간 하한이 양수여야 한다. 같은 조건 평균에서 원문 정답 손실 증가와 정상 조건 복구 하락은 각각 0.10%p 이하다. 두 모델 모두 통과해야 공통 후보로 유지한다. 직접 판독과의 비교는 후보와 기존 두 설정 중 최고를 대조한다. 내부 쓰기의 고유 우위에는 기존 3%p·1%p·1%p, 원문 1% 손실, 판정·일반 질문 기준을 유지한다.
 - 예상은 두 모델 평균에서 출처 교환 시 개선이 가장 크되, 요구된 모든 셀에서 개선하지 못한다는 것이다. 이력 환경에 관한 반증과 모델 내부의 고유 이득을 따로 판정한다. R6672의 질문은 이전과 같은 입력이므로 문장 일반화의 새 표본에 포함하지 않는다.
+
+### R6693 손상 시점과 빈도를 바꾼 경로를 따로 뽑았다
+
+[사전 등록한 조건](https://github.com/JDeun/relational-tool-memory/commit/782f824b756dfbe448140b5f2b8c7454c5c5401f)에 맞춰 시드 669301에서 두 집단의 32개 경로를 각각 만들었다. 720회씩 전부 재생하며, 이번에 확인한 비트는 다음 요청부터 쓴다. 네 조건에 관측 ID와 유료 확인 시점을 공유한다. 이전 시험의 90회 주기와 다른 73회 주기, 이전과 다른 시점에서 시작하고 끝나는 오류, 그리고 무관 치환 → 방향 반전 → 무관 치환 순서를 포함한다. 앞의 시험에서 고른 설정을 다시 조정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_retime_stream.py) · [실험 정보](../research/results/rtm-autoresearch-6693-prefix-repair-retime-stream.json) · [원본 배열](../research/results/rtm-autoresearch-6693-prefix-repair-retime-stream.npz)
+
+### R6694 두 신뢰도 설정에 같은 관측과 본문을 배정했다
+
+각 경로에서 같은 본문이 나오는 15회 중 한 번을 시드 669302로 뽑아 두 추정기와 네 조건에 공유했다. 조건별 3,072개 지점에서 R6546과 R6687의 판단을 비교할 수 있다. 관측은 같은데 반영된 가중치가 다른 이력을 저장했다. 현재 확인과 이후의 확인을 뒤집어도 해당 시점까지 계산한 신뢰도와 가중 이력은 변하지 않았다.
+
+[입력 검산](../tests/test_repair_retime_data.py) · [내부 쓰기와 직접 대조 실행](../research/evaluations/rtm_repair_retime_run.py) · [채택 기준](../research/evaluations/rtm_repair_retime_decision.py)
+
+[계산 코드](../research/evaluations/rtm_repair_retime_evidence.py) · [실험 정보](../research/results/rtm-autoresearch-6694-prefix-repair-retime-evidence.json) · [원본 배열](../research/results/rtm-autoresearch-6694-prefix-repair-retime-evidence.npz)
+
+### 사전 등록한 두 모델의 비교 절차
+
+먼저 [교차 입력과 기존 이력](#r6672-여섯-도구의-새-본문을-한영-지시와-교차했다)을 고정한다. 이어서 모델 응답을 채점과 분리해 아래 순서로 보존한다. 결과가 없는 단계는 채택이나 실패로 세지 않는다.
+
+|범위|내용|실행과 검산|
+|---|---|---|
+|R6673~6676|질문과 보기를 전부 읽고 두 학습 시드의 일곱 판독 결과를 저장|[전체 모델](../research/evaluations/rtm_repair_crossbody_capture.py) · [쌍별 실행](../research/evaluations/rtm_repair_crossbody_run.py) · [마지막 층의 국소 선형 근사](../research/evaluations/rtm_repair_crossbody_tangent.py)|
+|R6677~6682|기억을 쓰는 결정을 고정한 뒤 역할별 점수, 직접 계산 배수, 문구와 도구 제외, 재표집|[판정 고정](../research/evaluations/rtm_repair_crossbody_policy.py) · [독립 검산](../research/evaluations/rtm_repair_crossbody_verify.py) · [직접 대조](../research/evaluations/rtm_repair_crossbody_frontier.py) · [최종 기준](../research/evaluations/rtm_repair_crossbody_decision.py)|
+|R6695~6696|같은 모델과 같은 문장에서 [별도로 뽑은 이력](#r6694-두-신뢰도-설정에-같은-관측과-본문을-배정했다)의 신뢰도만 교체|[두 설정 재실행](../research/evaluations/rtm_repair_retime_run.py)|
+|R6697~6700|두 설정의 결정을 잠그고 신뢰도 개선과 내부 판독의 고유한 이득을 구분|[판정 고정](../research/evaluations/rtm_repair_retime_policy.py) · [채점](../research/evaluations/rtm_repair_retime_score.py) · [독립 검산](../research/evaluations/rtm_repair_retime_verify.py) · [최종 기준](../research/evaluations/rtm_repair_retime_decision.py)|
+
+예측을 보존하기 전에 정답으로 후보를 바꾸지 않는다. R6678~6682와 R6698~6700의 `freeze`는 각각 R6677과 R6697의 JSON 파일 SHA-256이다. 이 JSON은 결정 원본과 그 입력 파일의 해시를 포함한다. 소요 시간이 기록된 전체 모델 결과는 재실행할 때 파일 해시가 달라질 수 있다.
+
+연구용 환경에서 저장소 루트를 기준으로 아래 명령을 쓴다. 각 모델의 체크포인트와 기존 입력은 별도로 필요하다. 기존 원본을 보존하도록 새 출력 디렉터리에서 실행한다. 예시는 Qwen이다. Gemma에는 `gemma`와 해당 체크포인트 디렉터리를 쓴다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export HF_DEACTIVATE_ASYNC_LOAD=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OPENBLAS_NUM_THREADS=1
+work=$(mktemp -d)
+for n in 6412 6465 6568 6620 6642 6643 6645 6672 6694
+do
+  cp research/results/rtm-autoresearch-"$n"-prefix-repair-* "$work/"
+done
+python research/evaluations/rtm_repair_crossbody_capture.py qwen "$QWEN_DIR" "$work" "$work"
+python research/evaluations/rtm_repair_crossbody_chain.py qwen "$QWEN_DIR" "$work" "$work"
+python research/evaluations/rtm_repair_retime_run.py qwen "$QWEN_DIR" "$work" "$work"
+```
+
+Gemma의 입력 번호는 6412, 6465, 6569, 6621, 6642, 6644, 6646, 6672, 6694다. 두 번째 명령은 새 결과의 체크포인트 버전과 출처, 배열, 해시를 다시 확인한다. 이미 모델 출력까지 고정한 커밋에서는 해당 원본과 같은 해시가 필요하다. 처음부터 생성하려면 입력만 고정한 커밋을 사용한다.
