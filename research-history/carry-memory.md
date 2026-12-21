@@ -7892,6 +7892,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6872-내부-쓰기와-직접-대조-및-정정-후-선택을-두-모델에서-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6873 검사하지 않은 기능의 반환 문자열을 열두 방법에서 채점했다
+
+[실험 기록](experience-trust-followup.md#r6873-검사하지-않은-기능의-반환-문자열을-열두-방법에서-채점했다)에서 입력과 검증 범위를 확인한다.
+
+## R6874 실제 전체 순전파와 별도 계산을 비교해 기억 쓰기와 복원을 확인했다
+
+[실험 기록](experience-trust-followup.md#r6874-실제-전체-순전파와-별도-계산을-비교해-기억-쓰기와-복원을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R6875 평가 도구 자체에서 확인하는 방법은 채택했고 두 채널 쓰기의 고유한 이득은 기각했다
+
+[실험 기록](experience-trust-followup.md#r6875-평가-도구-자체에서-확인하는-방법은-채택했고-두-채널-쓰기의-고유한-이득은-기각했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -10521,6 +10533,9 @@ python research/evaluations/rtm_repair_riskwrite_inputs.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_riskwrite_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_riskwrite_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_riskwrite_policy.py
+python research/evaluations/rtm_repair_riskwrite_score.py
+python research/evaluations/rtm_repair_riskwrite_verify.py
+python research/evaluations/rtm_repair_riskwrite_decision.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

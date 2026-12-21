@@ -45817,3 +45817,23 @@ GB10에서 Gemma 4 E2B도 두 시드의 쓰기 계수와 직접 판독 계수를
 두 학습 시드의 로짓을 평균한 뒤 가능한 두 응답에 대한 열두 방법의 결정을 저장했다. 같은 계수의 일차 근사와 별도 직접 학습, 모형에 따라 분포를 보정하는 직접 계산, 반전을 가정하지 않는 판단, 개별 변화만 쓰는 판단, 기억을 끈 원래 출력이 주 대조다. 외부 도구 검사만 사용한 직접 예측과 정정 전후 선택도 저장했다. R6874의 독립 검산은 채점 전에 먼저 실행했다.
 
 [계산 코드](../research/evaluations/rtm_repair_riskwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6872-prefix-repair-riskwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6872-prefix-repair-riskwrite-policy.npz)
+
+### R6873 검사하지 않은 기능의 반환 문자열을 열두 방법에서 채점했다
+
+[선택을 먼저 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/42c28c6d482d6d3b812d726bfd1e7f5da8fdd4a4) 평가와 별도의 확인 사례, 학습 자료와 두 응답별 벡터를 다시 생성해 원본과 일치하는지 확인했다. 평가에서 선택한 기능의 결과를 각 방법에 똑같이 제공했다. 평가 도구에서 직접 확인하는 경우 해당 변화율 조건에서 받은 선행 응답만 사용했다. 열두 방식의 미검사 기능 예상 적중률은 부호 기댓값 대조와 최대 2.23×10⁻¹⁶ 이내로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_riskwrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-6873-prefix-repair-riskwrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-6873-prefix-repair-riskwrite-score.npz)
+
+### R6874 실제 전체 순전파와 별도 계산을 비교해 기억 쓰기와 복원을 확인했다
+
+모델별 질문 24개에 대한 두 방향 전체 실행과 별도 계산의 로짓 최대 오차는 0.000027 이하였다. 기울기 상대 오차는 0.0000042 이하였다. 두 모델과 시드별로 64개 지점에서 일곱 출력을 배정도로 각각 다시 계산한 최대 차이는 0.000041 이하였다. 모든 경로에서 평가 도구의 선행 검사 한 건을 정정한 뒤 점수와 입력이 복원됐다. 이 검사는 정정된 응답을 받아 다시 계산하는 과정이다.
+
+[계산 코드](../research/evaluations/rtm_repair_riskwrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6874-prefix-repair-riskwrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6874-prefix-repair-riskwrite-verify.npz)
+
+### R6875 평가 도구 자체에서 확인하는 방법은 채택했고 두 채널 쓰기의 고유한 이득은 기각했다
+
+같은 16회 예산에서 평가 도구의 별도 이력에 확인을 쓴 뒤 직접 계산했다. 두 집단이 반대로 움직일 때 외부 도구만 확인한 직접 계산보다 첫 묶음에서 Qwen +32.87, Gemma +33.10%p, 둘째 묶음에서 +15.55, +15.67%p 높았다. 95% 구간 하한은 차례로 +30.21, +30.46, +13.58, +13.70%p다. 같은 변화율에서는 +0.25~+0.37%p였고 모든 구간에 0이 포함됐다. 평가 도구의 선행 사례와 최종 요청이 같은 변화율을 가진다는 조건에서 검사 대상을 바꾸는 기준을 통과했다.
+
+세 조건을 평균한 내부 쓰기의 기대 적중률은 첫 묶음 Qwen 73.296%, Gemma 72.824%, 둘째 묶음 Qwen 63.734%, Gemma 63.743%였다. 모델별 여섯 대조 중 같은 내부 계수의 일차 근사가 가장 높았다. 각 묶음의 6,144개 선택에서 내부와 일차 근사의 차이는 Qwen 0개씩, Gemma 10개와 7개였다. 적중률 차이는 Qwen 0%p씩, Gemma +0.0032%p와 −0.0056%p였다. 두 모델 모두 1%p 기준을 통과하지 못했다. 개별 쓰기만 남기면 56.49~58.11%, 관계 쓰기만 남기면 59.37~70.18%였다. 선행 오류 뒤 정정으로 1.33~1.51%p를 회복했다.
+
+[계산 코드](../research/evaluations/rtm_repair_riskwrite_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6875-prefix-repair-riskwrite-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6875-prefix-repair-riskwrite-decision.npz)
