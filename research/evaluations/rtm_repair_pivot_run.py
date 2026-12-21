@@ -94,20 +94,48 @@ def measure(reader, f, order, history, full):
     return {k: x.detach().cpu().numpy() for k, x in z.items()}, total.numpy()
 
 
+def finish(result, history, focus):
+    direct, cost = controls(result, history, focus)
+    raw = result["logits"].astype(float)
+    internal = balanced(raw[..., 0] - raw[..., 1]).swapaxes(0, 1)
+    result["margin"] = np.concatenate((internal, direct))
+    result["logits"] = result["logits"].swapaxes(0, 1)
+    return cost
+
+
+LAYOUT = "Nine neural logits by display, condition, population, path, A/B. Thirteen balanced margins by ticket and path. Off omits both writes. Empty retains focus only. Fixed retains the focus write with equal memory weights. NoFirst removes the focus write. Live errors for off, internal, restored in logits and mass. Timing by batch is direction preparation, all bank operations, then read calls only for internal/noFirst/fixed/episode/relation/bad/restored. Direct seconds cover three algebraic controls together, then the conditional linear combination after gradient preparation."
+
+
 def run(name, model, root, out):
+    return execute(name, model, root, out, src, 6791, measure, finish, LAYOUT)
+
+
+def execute(
+    name,
+    model,
+    root,
+    out,
+    spec,
+    source,
+    evaluate,
+    finalize,
+    layout,
+    *,
+    reader_cls=mod.Pivot,
+):
     tic = perf_counter()
     torch.set_num_threads(4)
-    j = src.MODELS.index(name)
-    n = 6792 + j
-    dest = out / src.file(n, name).name
+    j = spec.MODELS.index(name)
+    n = source + 1 + j
+    dest = out / spec.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    path = root / src.DEST.name
-    data = io.load(path, PINS[6791])
+    path = root / spec.DEST.name
+    data = io.load(path, PINS[source])
     ref = root / f"rtm-autoresearch-{6774 + j}-prefix-repair-cautious-{name}.json"
     if (
         io.sha(ref) != PINS[6774 + j]
-        or json.loads(path.read_text())["registration"] != REG
+        or json.loads(path.read_text())["registration"] != spec.REG
     ):
         raise ValueError("Reference archive changed")
     net, tok, rev, mapped = checkpoints.reader(name, model, out)
@@ -129,9 +157,9 @@ def run(name, model, root, out):
             idx = np.array(ix) + first
             order = data["order"][idx]
             mask = masks(tok, data["prompt"][idx], order, tokens)
-            reader = mod.Pivot(net, name, tokens, mask, ids)
+            reader = reader_cls(net, name, tokens, mask, ids)
             h = torch.from_numpy(history[idx // 2].reshape(len(idx), 64, 2, 2))
-            rows, duration = measure(
+            rows, duration = evaluate(
                 reader,
                 torch.from_numpy(focus[idx // 2]),
                 torch.from_numpy(order),
@@ -150,14 +178,10 @@ def run(name, model, root, out):
     np.testing.assert_array_equal(np.sort(seen), np.arange(96))
     if versions != [p._version for p in net.parameters()]:
         raise ValueError("Weights changed")
-    direct, cost = controls(result, history, focus)
-    raw = result["logits"].astype(float)
-    internal = balanced(raw[..., 0] - raw[..., 1]).swapaxes(0, 1)
-    result["margin"] = np.concatenate((internal, direct))
-    result["logits"] = result["logits"].swapaxes(0, 1)
+    cost = finalize(result, history, focus)
     result["timing"] = np.stack(timing)
     result["directSeconds"] = cost
-    if result["margin"].shape != (13, 48, 2, 2, 16) or any(
+    if result["margin"].shape != (len(spec.ARMS), 48, 2, 2, 16) or any(
         not np.isfinite(x).all() for x in result.values()
     ):
         raise ValueError("Invalid predictions")
@@ -165,18 +189,18 @@ def run(name, model, root, out):
         dest,
         {
             "run": n,
-            "registration": REG,
+            "registration": spec.REG,
             "name": name,
             "revision": rev,
             "mapped": mapped,
-            "sources": [PINS[6774 + j], PINS[6791]],
+            "sources": [PINS[6774 + j], PINS[source]],
             "seconds": perf_counter() - tic,
-            "arms": src.ARMS,
+            "arms": spec.ARMS,
             "ids": ids,
             "prefix": prefix,
             "heads": reader.heads,
             "width": reader.width,
-            "layout": "Nine neural logits by display, condition, population, path, A/B. Thirteen balanced margins by ticket and path. Off omits both writes. Empty retains focus only. Fixed retains the focus write with equal memory weights. NoFirst removes the focus write. Live errors for off, internal, restored in logits and mass. Timing by batch is direction preparation, all bank operations, then read calls only for internal/noFirst/fixed/episode/relation/bad/restored. Direct seconds cover three algebraic controls together, then the conditional linear combination after gradient preparation.",
+            "layout": layout,
         },
         result,
     )
