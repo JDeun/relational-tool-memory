@@ -42383,3 +42383,199 @@ R6540 채점 전에 같은 관측에서 추정 규칙만 교체하는 추가 실
 - R6547/48은 R6537/38과 같은 두 모델과 두 시드에서 이 가중치를 적용해 내부 쓰기를 다시 실행한다. R6549는 같은 신뢰도를 받는 외부 계산과 고정 입력 대조도 포함해 선택을 다시 고정한다. R6540과 R6550 모두 두 실험 선택을 고정한 다음에만 채점한다.
 - R6550은 최근 16회와 비교해 강한 변화와 빠른 변화에서 각각 +0.10%p, 안정 조건과 완만한 변화에서 각각 −0.10%p 이상이어야 모든 조건을 통과한 것으로 본다. R6540의 고유 이득 기준도 유지한다. 빠른 변화에서 전환 직후의 손실이 줄지만 안정·완만한 조건까지 모두 통과하지 못할 것으로 예상한다.
 - R6551은 보지 않은 시점을 건너뛰어 계산한 분포와 검사 결과, 도구 보상과 복원 검사를 독립 검산한다. R6544와 같은 경로 재표집으로 차이를 계산한다. 서른다섯 행동 판독 각각의 관측 예산과 시점은 같지만 신뢰도 분포를 매번 갱신하는 비용이 추가된다. 이미 설정한 모의 조건에 대한 두 번째 방법 비교다.
+
+### R6532 시간에 따라 서로 다른 출처가 틀리는 상황을 준비했다
+
+[실험 계획과 한영 요청](https://github.com/JDeun/relational-tool-memory/commit/18ce5e448396a45656aa5af55002b97560109788)을 함께 고정했다. 이전 자료의 264개 본문과 정확히 겹치지 않는 [영어](../research/evaluations/rtm_repair_drift_en.py)와 [한국어](../research/evaluations/rtm_repair_drift_ko.py) 요청 24쌍을 사용했다. 각 도구에서 두 설정을 언급하는 순서와 처리 우선순위를 교차했다. 시드 653201로 문장 순서를 섞었다.
+
+같은 여섯 도구에 대한 조치 요청이다. 새 도구나 새로운 언어로의 일반화, 원문을 보존해야 하는 상황의 자동 분류를 검증하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_data.py) · [실험 정보](../research/results/rtm-autoresearch-6532-prefix-repair-drift-data.json) · [원본 배열](../research/results/rtm-autoresearch-6532-prefix-repair-drift-data.npz)
+
+### R6533 Qwen에서 새로운 우선순위 요청을 읽었다
+
+로컬 Qwen3.5 0.8B Base에 48개 본문과 먼저 할 일·나중에 할 일, 보기 순서 두 가지를 조합한 192개 입력을 주었다. 가중치 버전과 보기 토큰을 R6429와 대조하고 기존 기준 문장과 일반 문항 상태는 재사용했다. 전체 159.03초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6533-prefix-repair-drift-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6533-prefix-repair-drift-qwen.npz)
+
+### R6534 Gemma에서도 같은 요청을 읽었다
+
+GB10의 Gemma 4 E2B에서 동일한 192개 입력을 읽고 R6430의 가중치 버전과 보기 토큰, 점수 변환을 유지했다. 전체 53.46초였다. 메타데이터와 저장 배열 모두 로컬 전송 전후 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6534-prefix-repair-drift-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6534-prefix-repair-drift-gemma.npz)
+
+### R6535 같은 순서의 조치 요청에서 네 가지 오류 조건을 비교했다
+
+시드 653501로 두 환경군에 각각 독립 이력 경로 16개를 뽑았다. 매 경로는 같은 48개 요청의 순서를 매번 섞어 열다섯 번 제시한다. 요청마다 서로 독립적인 두 이력을 R6441의 분포에서 새로 뽑고, 출처별 오류가 생기면 R6412에서 개별 경험과 관계의 방향이 모두 뒤집힌 기록으로 치환한다. 두 출처에 동시에 오류가 생길 수 있다.
+
+|모의 조건|두 출처의 부호 오류율|전환 간격|
+|---|---|---|
+|안정|4%와 4%|전환 없음|
+|완만한 변화|36%와 4%|240건|
+|강한 변화|82%와 4%|240건|
+|빠른 변화|82%와 4%|48건|
+
+어느 출처가 먼저 나빠지는지 경로마다 교대했다. 네 조건이 같은 이력·요청·난수를 공유한다. 관측치가 92,160개여도 서로 다른 요청은 48개이고 독립 경로는 32개다. 높은 오류율은 장기적인 부호 반전의 모의 사례다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_stream.py) · [실험 정보](../research/results/rtm-autoresearch-6535-prefix-repair-drift-stream.json) · [원본 배열](../research/results/rtm-autoresearch-6535-prefix-repair-drift-stream.npz)
+
+### R6536 원본을 확인한 출처의 신뢰도만 갱신했다
+
+연속 두 건에서 한 건만 무작위로 확인 기회를 주고 그때 한쪽 원본만 열었다. 경로마다 정확히 360번이다. 최근에 확인한 최대 16건에서 손상이 k건이고 확인 수가 n이면 다음 요청의 사전 손상률은 p = (1+k)/(4+n)이다. 원본을 확인하면 그 출처는 즉시 정정하고 다음 요청부터 갱신한 추정치를 쓴다. 확인하지 않은 출처에는 1−2p를 곱한다. p가 0.5이면 영향을 지우고 그보다 크면 두 기억 채널의 방향을 바꾼다.
+
+routeHalf의 가중치로 출처별 기여를 계산하고, 확인 후 예상하는 선택 점수 차의 절댓값이 더 많이 증가하는 쪽을 골랐다. 25%는 무작위로 탐색하고 동률도 무작위로 정했다. 대조군에서는 같은 확인 결과로 미확인 기록을 그대로 쓰거나 음수 가중치를 0으로 제한하거나 누적 이력을 썼다. 별도 대조는 같은 기회에 무작위로 출처를 골라 해당 응답으로 최근 기록을 갱신했다.
+
+내부 쓰기에 전달하는 파일에는 관측된 이력과 선택한 원본의 확인 결과, 추정값을 담았다. 전체 손상 여부나 환경별 오류 확률은 전달하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_trust.py) · [실험 정보](../research/results/rtm-autoresearch-6536-prefix-repair-drift-trust.json) · [원본 배열](../research/results/rtm-autoresearch-6536-prefix-repair-drift-trust.npz)
+
+### R6537 Qwen에서 다섯 조회 및 갱신 방법으로 내부 상태를 다시 계산했다
+
+R6517의 결합 행렬과 외부 학습 가중치를 그대로 사용했다. 순차 관측으로 출처별 가중치를 정한 뒤 같은 본문을 묶어 마지막 층을 계산하고 저장할 때 시간 순서로 복원했다. 각 방법은 개별 경험과 관계의 증분 모두에 같은 출처 가중치를 썼다. 출처별 계산은 과거 원본 확인에만 의존하고 기본 모델의 문맥을 요청 사이에 이어 쓰지 않는다.
+
+두 시드와 대조, 일반 문항 및 복원 검사를 포함해 123.67초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_run.py) · [실험 정보](../research/results/rtm-autoresearch-6537-prefix-repair-drift-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6537-prefix-repair-drift-apply-qwen.npz)
+
+### R6538 Gemma에서 같은 정책과 대응 경로를 실행했다
+
+GB10의 R6518 결합 행렬에서 두 시드를 실행했다. 모델마다 관련성 추정값이 달라 실제로 확인한 출처도 달라질 수 있다. 원본 확인 기회와 무작위 대조의 선택은 모델 사이에서도 같다. 전체 397.10초였다. 전송한 두 파일의 해시가 GB10 원본과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_run.py) · [실험 정보](../research/results/rtm-autoresearch-6538-prefix-repair-drift-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6538-prefix-repair-drift-apply-gemma.npz)
+
+### R6539 두 신뢰도 시험의 행동 선택을 모두 채점 전에 고정했다
+
+[R6539와 R6549의 선택 고정본](https://github.com/JDeun/relational-tool-memory/commit/25669414a93e5fcca1f530e55c5ada92e0ed6e18)에 모델·시드·규칙별 판독 35개의 답을 저장했다. 내부 쓰기, 비활성, 직접 계산 29개, 일정한 입력을 써서 마지막 층을 한 번 읽은 뒤 관측을 결합하는 대조 4개다. 외부 방식도 같은 문장, 원본 확인 결과와 신뢰도를 쓸 수 있다. 각 판독이 실제로 쓰는 특징은 다르다.
+
+사전에 정한 직접 계산 routeHalf는 같은 우선순위 추정치로 가중한 첫 출처와 둘째 출처의 차이를 쓴다. 각 조건에서 가장 높은 외부 점수는 채점 후에 선택하므로 이 고정 대조도 별도로 보고한다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6539-prefix-repair-drift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6539-prefix-repair-drift-policy.npz)
+
+### R6540 강한 변화에서 최근 확인 결과를 반영하는 효과를 확인했다
+
+두 출력이 함께 맞을 기대 확률이다. 같은 두 시드와 두 환경군에서 16개 경로씩 평균했다. 비활성 방식도 같은 순서의 이력을 채점에 쓰므로 이번 표본에서 모델마다 값이 조금 다르다. 아래는 한쪽 출처에 82%, 다른 쪽에 4%의 부호 오류가 있고 240건마다 역할이 바뀐 조건이다.
+
+|방법|Qwen|Gemma|
+|---|---:|---:|
+|기억 비활성|61.28%|61.41%|
+|확인한 기록만 정정하고 나머지는 그대로|65.34%|65.44%|
+|지금까지의 확인을 모두 누적|66.49%|66.24%|
+|최근 16회에서 음수 가중치를 0으로 제한|67.74%|67.12%|
+|확인 출처를 무작위로 골라 최근 16회 사용|67.67%|67.77%|
+|확인 출처를 골라 최근 16회 사용|68.22%|68.16%|
+|같은 신뢰도와 고정 입력 대조 최고|68.43%|68.37%|
+|같은 신뢰도와 외부 routeHalf|68.53%|68.40%|
+|같은 신뢰도와 직접 계산 최고|68.53%|68.61%|
+
+강한 변화에서 최근 방식의 최소 개선 폭은 미확인 그대로 대비 +2.535%p, 음수 차단 대비 +0.391%p, 누적 대비 +1.674%p였다. 안정 조건에서 그대로 대비 가장 큰 하락은 0.094%p였다. 신뢰도 갱신의 후보 기준을 통과했다. 무작위 출처보다도 모든 조건에서 최소 +0.342%p 올라 출처 선택 기준을 통과했다. 이 비교는 무작위 선택으로 이후 확인 내용도 달라지는 전체 정책의 효과다.
+
+비활성 대비 +3%p는 8/8에서 통과했지만 두 강한 대조보다 각각 +1%p 기준은 모두 0/8이었다. 내부 방식의 고유 이득 조건에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_score.py) · [실험 정보](../research/results/rtm-autoresearch-6540-prefix-repair-drift-score.json) · [원본 배열](../research/results/rtm-autoresearch-6540-prefix-repair-drift-score.npz)
+
+### R6541 문제가 생기는 출처가 바뀐 직후에 최근 이력의 약점이 드러났다
+
+강한 변화에서 한 구간은 48건씩 다섯 묶음으로 구성된다. 최근 16회 방식에서 처음 240건이 지난 직후 48건의 기대 성공률은 Qwen 64.05%, Gemma 64.20%였다. 그다음 48건에서 각각 68.93%와 68.47%로 올라왔다. 480건 시점에 처음의 오류율로 돌아간 직후에도 63.76%, 64.57%로 내려갔다.
+
+처음 바뀐 직후 48건에서 실제 고위험 출처의 추정 오류율이 절반을 넘은 비율은 13.28%와 12.57%에 불과했다. 다음 48건에서는 92.84%와 91.67%였다. 이전에 틀렸던 출처가 정상으로 돌아와도 한동안 그 출처를 계속 의심할 수 있다.
+
+전환이 48건마다 일어나면 최근 16회 방식은 미확인 기록을 그대로 쓰는 방법보다 Qwen −0.460%p, Gemma −0.791%p 낮았다. 완만한 변화에서는 +0.465%p, +0.102%p였다. 강한 변화에서 통과한 기준을 모든 전환 속도에 적용할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_phase.py) · [실험 정보](../research/results/rtm-autoresearch-6541-prefix-repair-drift-phase.json) · [원본 배열](../research/results/rtm-autoresearch-6541-prefix-repair-drift-phase.npz)
+
+### R6542 선택한 원본과 시점 밖의 정보가 결정에 섞이는지 검사했다
+
+[독립 순차 검산](../tests/test_repair_drift_reference.py)으로 최근 및 누적 손상률, 확인 출처와 응답, 최종 가중치를 모든 시점에서 비교했다. 최대 차이는 0이었다. 관측한 이력을 고정하고 열지 않은 원본의 손상 표시를 모두 뒤집어도 결과가 같았다. 361번째 이후의 확인 응답을 바꾼 별도 검사에서도 첫 360건의 선택과 응답이 같았다.
+
+R6537/38에서 전체 모델과 비교한 96개 입력의 보기 로짓 최대 오차는 0.000031 미만이었다. 출처를 한쪽씩 바꾸는 복원 검사 6,144건에서 정정하면 숨은 상태와 로짓이 원래 상태로 정확히 돌아왔다. 이는 입력 정정 후의 복원 검사이며 오류를 스스로 찾았다는 뜻은 아니다.
+
+기억을 끄면 기존 일반 문항 24개에서 답 변화는 없었다. 강제로 쓰면 두 시드에서 Qwen 13개와 12개, Gemma 10개와 11개의 답이 적어도 한 보기 순서에서 바뀌었다. 두 보기 순서에서 모두 맞혔던 답을 잃은 문항은 Qwen 3개와 2개, Gemma 2개와 1개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6542-prefix-repair-drift-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6542-prefix-repair-drift-audit.npz)
+
+### R6543 실제 도구 출력으로 모든 경로의 점수를 다시 계산했다
+
+R6402의 도구별 출력표에서 각 행동과 방향에 해당하는 값을 읽었다. [검산 코드](../tests/test_repair_drift_reward.py)는 손상 전 이력의 두 방향별 확률 질량을 정규화하고 실제 우선순위에 해당하는 출처로 두 결과를 합산한다. 동률 선택은 두 행동의 평균을 썼다.
+
+다섯 규칙의 판독 35개와 모든 조건별 경로 점수는 R6540과 최대 2.23 × 10⁻¹⁶ 미만의 차이로 일치했다. 보상표를 만드는 도구 출력은 실제 실행에서 왔지만 저장 오류와 전환은 모의로 만들었다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6543-prefix-repair-drift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6543-prefix-repair-drift-verify.npz)
+
+### R6544 같은 경로를 유지한 채 다시 뽑아 개선 폭의 변동을 계산했다
+
+시드 654401로 720건 전체 경로를 단위로 10,000회 복원 추출했다. 환경군과 시작 방향에 따라 네 층을 유지했다. 대응된 모델·방법·학습 시드·오류 조건에는 같은 추출 횟수를 적용했다. 아래는 강한 변화에서 최근 16회 방식의 점수 차이와 재표집 분포의 중앙 95% 범위다.
+
+|비교 대상|Qwen 차이와 범위|Gemma 차이와 범위|
+|---|---:|---:|
+|미확인 기록 그대로|+2.88 [+2.71, +3.06]%p|+2.73 [+2.58, +2.86]%p|
+|음수 가중치 차단|+0.48 [+0.37, +0.59]%p|+1.05 [+0.95, +1.15]%p|
+|누적 신뢰도|+1.73 [+1.60, +1.85]%p|+1.92 [+1.81, +2.03]%p|
+|무작위 확인 대상|+0.55 [+0.44, +0.66]%p|+0.39 [+0.29, +0.49]%p|
+|미리 정한 외부 routeHalf|−0.31 [−0.37, −0.25]%p|−0.24 [−0.34, −0.13]%p|
+
+같은 문장과 오류 조건 안의 변동을 보려는 계산이다. 새 문장이나 새로운 도구를 추출하지 않았고 다중 비교를 보정하지 않았다. 최고 대조를 다시 고르는 경우에는 매 추출에서 두 환경군을 평균한 뒤 모델·시드별로 최고를 골랐다. 채택 판정에서는 R6540처럼 각 환경군에서 따로 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_uncertainty.py) · [실험 정보](../research/results/rtm-autoresearch-6544-prefix-repair-drift-uncertainty.json) · [원본 배열](../research/results/rtm-autoresearch-6544-prefix-repair-drift-uncertainty.npz)
+
+### R6545 원본 확인 예산과 세 가지 판정을 따로 검증했다
+
+모든 경로에서 720건 중 360건의 원본을 한 번씩 열었다. 강한 변화에서 확인한 기록 중 오류가 있는 비율은 Qwen 42.81%, Gemma 42.86%, 무작위 확인은 42.80%였다. 발견률 차이는 작아도 어떤 출처를 먼저 검사하느냐에 따라 정정이 현재 선택과 이후 추정에 미치는 영향은 달라진다.
+
+내부 행렬은 Qwen 15,360개, Gemma 23,040개의 파라미터다. 공통 문장 처리 후 내부 쓰기와 마지막 층의 추가 곱셈 누산은 각각 22,039,552회와 114,848,256회다. 파라미터 수를 맞춘 외부 tanh는 14,448회와 21,680회다. 관련성 투영, 이력 추정과 원본 조회 비용은 별도다. 마지막 층을 한 번 읽는 횟수는 고정 입력 대조와 맞췄다.
+
+원본 확인 이력으로 신뢰도를 바꾸는 기준과 확인 출처 선택 기준은 통과했다. 모델 안에 써야만 얻는 성능 이득 기준에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_cost.py) · [실험 정보](../research/results/rtm-autoresearch-6545-prefix-repair-drift-cost.json) · [원본 배열](../research/results/rtm-autoresearch-6545-prefix-repair-drift-cost.npz)
+
+### R6546 같은 원본 확인 기록에서 오류율이 갑자기 바뀔 가능성을 반영했다
+
+[추가 실험 계획](https://github.com/JDeun/relational-tool-memory/commit/30e439f02bb9c40b8fe16e1fe6a393aeb02faebd)에서 20개 손상률 후보로 출처별 분포를 만들었다. 0.025에서 0.975까지 0.05 간격이다. 처음에는 (1−p)²에 비례하는 확률을 두고 매 요청 전 기존 분포의 1/96을 이 초기 분포로 되돌린다. 확인된 출처는 현재 요청에서 원본으로 바로잡고 손상 여부에 따라 다음 분포의 각 후보에 p 또는 1−p를 곱해 정규화한다. 확인하지 않은 출처의 가중치는 확인 직전 평균 손상률을 두 배 해 1에서 뺀 값이다.
+
+R6536과 확인한 출처 및 시점이 같다. 이 계산은 같은 관측으로 신뢰도 추정만 바꿨을 때의 효과를 측정한다. 추정 분포로 확인할 대상을 다시 고르는 효과는 측정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_belief.py) · [실험 정보](../research/results/rtm-autoresearch-6546-prefix-repair-drift-belief.json) · [원본 배열](../research/results/rtm-autoresearch-6546-prefix-repair-drift-belief.npz)
+
+### R6547 변화 가능성을 반영해 Qwen 내부 쓰기를 다시 실행했다
+
+R6537과 같은 Qwen 버전, 가중치, 시드와 저장 상태를 사용했다. 출처별 새 가중치를 두 채널에 곱하고 내부 쓰기와 같은 입력을 받는 외부 학습 대조를 실행했다. 두 시드와 복원 검사를 포함해 78.77초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_run.py) · [실험 정보](../research/results/rtm-autoresearch-6547-prefix-repair-drift-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6547-prefix-repair-drift-apply-qwen.npz)
+
+### R6548 변화 가능성을 반영해 Gemma 내부 쓰기를 다시 실행했다
+
+GB10에서 R6538과 같은 Gemma 버전과 가중치에 출처별 새 가중치를 적용했다. 두 시드와 검사를 포함해 109.72초였다. GB10과 로컬의 저장 자료가 해시 기준으로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_run.py) · [실험 정보](../research/results/rtm-autoresearch-6548-prefix-repair-drift-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6548-prefix-repair-drift-apply-gemma.npz)
+
+### R6549 두 갱신 방식의 고정 입력 대조를 확인했다
+
+두 추정법을 비교하기에 앞서 쓰기 전 점수, 문장 입력, 정규화 상수와 고정 입력으로 읽은 값이 절대 오차 0.00001 이내에서 일치하는지 검사했다. R6539와 같은 판독 순서로 행동을 고정했다. 관측 결과가 같은 상태에서 추정 방법만 달라졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_alternative.py) · [실험 정보](../research/results/rtm-autoresearch-6549-prefix-repair-drift-alternative.json) · [원본 배열](../research/results/rtm-autoresearch-6549-prefix-repair-drift-alternative.npz)
+
+### R6550 분포를 갱신하면 빠른 변화에서 두 모델 모두 개선됐다
+
+아래 수치는 내부 쓰기에서 확인한 기록은 그대로 두고 미확인 출처의 추정만 바꾼 비교다. 괄호는 최근 16회 방식 대비 점수 차이다.
+
+|부호 오류 조건|Qwen|Gemma|
+|---|---:|---:|
+|안정|69.390% (+0.006%p)|69.656% (+0.002%p)|
+|완만한 변화|68.196% (−0.004%p)|68.095% (+0.038%p)|
+|강한 변화|68.555% (+0.336%p)|68.486% (+0.323%p)|
+|빠른 변화|66.912% (+2.010%p)|66.701% (+2.023%p)|
+
+강한 변화와 빠른 변화에서 +0.10%p 이상 상승하고 안정·완만한 조건에서 하락 0.10%p 이내라는 기준을 각각 8/8에서 통과했다. 사전 예상보다 안정적이었다. 강한 변화에서 출처가 뒤바뀐 직후 48건씩을 두 전환에 걸쳐 평균하면 개선 폭은 Qwen +2.92%p, Gemma +2.59%p였다.
+
+같은 신뢰도를 쓴 외부 계산 최고는 강한 변화에서 68.89%와 68.93%, 빠른 변화에서 67.21%와 67.17%였다. 같은 횟수로 마지막 층을 읽는 고정 입력 대조 최고도 각각 68.75%와 68.71%, 67.08%와 67.05%였다. 내부 방식만의 이득 기준은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_effect.py) · [실험 정보](../research/results/rtm-autoresearch-6550-prefix-repair-drift-effect.json) · [원본 배열](../research/results/rtm-autoresearch-6550-prefix-repair-drift-effect.npz)
+
+### R6551 검사 사이의 추정과 두 방법의 차이를 독립 검산했다
+
+[별도 구현](../tests/test_repair_drift_belief.py)에서 한 출처를 확인하지 않는 동안 초기 분포와의 차이가 한 단계마다 95/96배가 되는 관계를 사용했다. 매 요청마다 계산한 사전 평균과 최대 차이가 8.89 × 10⁻¹⁶ 미만이었다. [도구 출력 검산](../tests/test_repair_drift_reward.py)의 최대 오차는 2.23 × 10⁻¹⁶ 미만이었다. 두 시드의 전체 모델 대조에서 최대 오차는 0.000021 미만이었다. 6,144건의 정정 복원과 일반 문항의 비활성 보존 검사를 통과했다. 일반 문항에 강제로 쓰면 원래 맞힌 문항을 Qwen은 두 시드에서 각각 2개, Gemma는 2개와 1개 잃었다.
+
+R6544와 같은 재표집에서 분포 갱신과 최근 16회 간 차이의 중앙 95% 범위는 강한 변화에서 Qwen +0.272~+0.401%p, Gemma +0.241~+0.401%p였다. 빠른 변화에서는 +1.891~+2.131%p, +1.912~+2.134%p였다. 오류 상황이나 본문을 새로 뽑은 시험은 아니다.
+
+전환 가능성을 반영한 갱신을 후속 비교 후보로 남긴다. 이번에는 모의 오류의 전환 시점을 알리지 않았지만 부호 오류라는 종류와 두 출처의 구조는 정해져 있었다. 충돌 시 우선순위를 정하는 방법, 다른 종류의 기록 손상과 직접 계산 대조는 계속 검증할 대상이다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_confirm.py) · [실험 정보](../research/results/rtm-autoresearch-6551-prefix-repair-drift-confirm.json) · [원본 배열](../research/results/rtm-autoresearch-6551-prefix-repair-drift-confirm.npz)

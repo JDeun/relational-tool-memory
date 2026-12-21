@@ -6528,6 +6528,86 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6531-확인-시점만-더-잘-골라도-내부-방식의-채택-기준에-닿지-못했다)에서 고정된 출처와 행동에서 개선할 수 있는 범위를 확인한다.
 
+## R6532 시간에 따라 서로 다른 출처가 틀리는 상황을 준비했다
+
+[검증 기록](experience-trust-followup.md#r6532-시간에-따라-서로-다른-출처가-틀리는-상황을-준비했다)에서 새 본문과 출처별 오류 실험 계획을 확인한다.
+
+## R6533 Qwen에서 새로운 우선순위 요청을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6533-qwen에서-새로운-우선순위-요청을-읽었다)에서 Qwen 입력과 버전 고정을 확인한다.
+
+## R6534 Gemma에서도 같은 요청을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6534-gemma에서도-같은-요청을-읽었다)에서 Gemma 입력과 버전 고정을 확인한다.
+
+## R6535 같은 순서의 조치 요청에서 네 가지 오류 조건을 비교했다
+
+[검증 기록](experience-trust-followup.md#r6535-같은-순서의-조치-요청에서-네-가지-오류-조건을-비교했다)에서 변화 조건과 대응된 경로 구성을 확인한다.
+
+## R6536 원본을 확인한 출처의 신뢰도만 갱신했다
+
+[검증 기록](experience-trust-followup.md#r6536-원본을-확인한-출처의-신뢰도만-갱신했다)에서 원본 확인 예산과 신뢰도 갱신 식을 확인한다.
+
+## R6537 Qwen에서 다섯 조회 및 갱신 방법으로 내부 상태를 다시 계산했다
+
+[검증 기록](experience-trust-followup.md#r6537-qwen에서-다섯-조회-및-갱신-방법으로-내부-상태를-다시-계산했다)에서 Qwen에서 두 채널에 적용한 신뢰도를 확인한다.
+
+## R6538 Gemma에서 같은 정책과 대응 경로를 실행했다
+
+[검증 기록](experience-trust-followup.md#r6538-gemma에서-같은-정책과-대응-경로를-실행했다)에서 Gemma의 고정 가중치와 실행을 확인한다.
+
+## R6539 두 신뢰도 시험의 행동 선택을 모두 채점 전에 고정했다
+
+[검증 기록](experience-trust-followup.md#r6539-두-신뢰도-시험의-행동-선택을-모두-채점-전에-고정했다)에서 고정한 행동과 비교 방법을 확인한다.
+
+## R6540 강한 변화에서 최근 확인 결과를 반영하는 효과를 확인했다
+
+[검증 기록](experience-trust-followup.md#r6540-강한-변화에서-최근-확인-결과를-반영하는-효과를-확인했다)에서 기존 경험을 약화하거나 뒤집는 효과와 직접 계산 대조를 확인한다.
+
+## R6541 문제가 생기는 출처가 바뀐 직후에 최근 이력의 약점이 드러났다
+
+[검증 기록](experience-trust-followup.md#r6541-문제가-생기는-출처가-바뀐-직후에-최근-이력의-약점이-드러났다)에서 변화 직후와 다음 묶음의 회복 추이를 확인한다.
+
+## R6542 선택한 원본과 시점 밖의 정보가 결정에 섞이는지 검사했다
+
+[검증 기록](experience-trust-followup.md#r6542-선택한-원본과-시점-밖의-정보가-결정에-섞이는지-검사했다)에서 원본 접근 범위와 복원 및 일반 문항 검사를 확인한다.
+
+## R6543 실제 도구 출력으로 모든 경로의 점수를 다시 계산했다
+
+[검증 기록](experience-trust-followup.md#r6543-실제-도구-출력으로-모든-경로의-점수를-다시-계산했다)에서 두 방향을 직접 열거한 검산을 확인한다.
+
+## R6544 같은 경로를 유지한 채 다시 뽑아 개선 폭의 변동을 계산했다
+
+[검증 기록](experience-trust-followup.md#r6544-같은-경로를-유지한-채-다시-뽑아-개선-폭의-변동을-계산했다)에서 조건부 경로 재표집과 신뢰도 효과의 범위를 확인한다.
+
+## R6545 원본 확인 예산과 세 가지 판정을 따로 검증했다
+
+[검증 기록](experience-trust-followup.md#r6545-원본-확인-예산과-세-가지-판정을-따로-검증했다)에서 관측 횟수와 추가 연산 및 독립 판정을 확인한다.
+
+## R6546 같은 원본 확인 기록에서 오류율이 갑자기 바뀔 가능성을 반영했다
+
+[검증 기록](experience-trust-followup.md#r6546-같은-원본-확인-기록에서-오류율이-갑자기-바뀔-가능성을-반영했다)에서 분포 갱신과 확인 결과의 재사용을 확인한다.
+
+## R6547 변화 가능성을 반영해 Qwen 내부 쓰기를 다시 실행했다
+
+[검증 기록](experience-trust-followup.md#r6547-변화-가능성을-반영해-qwen-내부-쓰기를-다시-실행했다)에서 Qwen 추가 실행을 확인한다.
+
+## R6548 변화 가능성을 반영해 Gemma 내부 쓰기를 다시 실행했다
+
+[검증 기록](experience-trust-followup.md#r6548-변화-가능성을-반영해-gemma-내부-쓰기를-다시-실행했다)에서 Gemma 추가 실행을 확인한다.
+
+## R6549 두 갱신 방식의 고정 입력 대조를 확인했다
+
+[검증 기록](experience-trust-followup.md#r6549-두-갱신-방식의-고정-입력-대조를-확인했다)에서 공유 입력의 일치와 추가 선택 고정을 확인한다.
+
+## R6550 분포를 갱신하면 빠른 변화에서 두 모델 모두 개선됐다
+
+[검증 기록](experience-trust-followup.md#r6550-분포를-갱신하면-빠른-변화에서-두-모델-모두-개선됐다)에서 네 오류 조건에서 추가 갱신의 효과를 확인한다.
+
+## R6551 검사 사이의 추정과 두 방법의 차이를 독립 검산했다
+
+[검증 기록](experience-trust-followup.md#r6551-검사-사이의-추정과-두-방법의-차이를-독립-검산했다)에서 독립 계산과 추정 방식 간 차이의 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8816,6 +8896,26 @@ python research/evaluations/rtm_repair_equivariant_rank.py
 python research/evaluations/rtm_repair_equivariant_value.py
 # PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_equivariant_enumerate.py
 python research/evaluations/rtm_repair_equivariant_oracle.py
+python research/evaluations/rtm_repair_drift_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_drift_stream.py
+python research/evaluations/rtm_repair_drift_trust.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_drift_policy.py
+python research/evaluations/rtm_repair_drift_score.py
+python research/evaluations/rtm_repair_drift_phase.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_drift_audit.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_drift_verify.py
+python research/evaluations/rtm_repair_drift_uncertainty.py
+python research/evaluations/rtm_repair_drift_cost.py
+python research/evaluations/rtm_repair_drift_belief.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT" --belief
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT" --belief
+python research/evaluations/rtm_repair_drift_alternative.py
+python research/evaluations/rtm_repair_drift_effect.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_drift_confirm.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
