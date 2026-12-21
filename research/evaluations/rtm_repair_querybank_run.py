@@ -20,7 +20,19 @@ LAYOUT = (
 
 
 def intervene(
-    net, layer, answer, x, pos, episodes, labels, variant, bank, memory, u, stage
+    net,
+    layer,
+    answer,
+    x,
+    pos,
+    episodes,
+    labels,
+    variant,
+    bank,
+    memory,
+    u,
+    stage,
+    extended=None,
 ):
     trace = {}
     rows = torch.arange(len(x), device=x.device)[:, None]
@@ -33,7 +45,11 @@ def intervene(
             raise ValueError("Expected full FP32 sequence")
         keys = h[rows, pos]
         part, agree, e = memory.retrieve(keys, labels, variant, u)
-        early, late = strengths(stage, u, agree, e)
+        if extended is None:
+            early, late = strengths(stage, u, agree, e)
+        else:
+            rule, d = extended
+            early, late = rule(stage, u, agree, e, d)
         previous, caseDelta, caseDot = bank(
             keys[:, :4], episodes, labels, "contextual" if stage == 3 else "off"
         )
@@ -73,7 +89,7 @@ def intervene(
 
 
 @torch.no_grad()
-def capture(net, tok, ids, data, device):
+def capture(net, tok, ids, data, device, extension=None):
     tags = base.markers(tok, ids)
     records, prompts, pos = base.encode(tok, data, tags)
     model = net.model.language_model
@@ -112,11 +128,20 @@ def capture(net, tok, ids, data, device):
     }
     batches = list(base.batches(prompts))
     panels = []
-    for stage, reference in enumerate(SCENES):
+    scenes = SCENES
+    if extension is not None:
+        extra, factory, rule = extension
+        scenes = scenes + extra
+        alternative = factory(data["gram"], axis, data["beta"]).to(device)
+    for stage, reference in enumerate(scenes):
         y, receipt = base.assignments(reference, data)
         memory.replace(torch.as_tensor(receipt, device=device))
         read, u = memory.read(cross, route)
         oriented = (u[:, None] * u.new_tensor([1, -1])).flatten()
+        if extension is not None:
+            alternative.replace(torch.as_tensor(receipt, device=device))
+            _, d = alternative.read(cross, route)
+            signed = (d[:, None] * d.new_tensor([1, -1])).flatten()
         metrics = {
             "labels": y,
             "marker": np.empty((256, 4), np.int64),
@@ -144,6 +169,7 @@ def capture(net, tok, ids, data, device):
                 memory,
                 oriented[idx],
                 stage,
+                (rule, signed[idx]) if extension is not None else None,
             )
             before = trace.pop("hidden").cpu().numpy()
             if stage == 0:
@@ -161,6 +187,8 @@ def capture(net, tok, ids, data, device):
             strength=u.cpu().numpy(),
             weight=memory.weight.cpu().numpy().copy(),
         )
+        if extension is not None:
+            values["drop"] = d.cpu().numpy()
         panels.append(values)
         print("prompt", stage, flush=True)
     result["hidden"] = hidden.reshape(128, 2, 5, -1)
