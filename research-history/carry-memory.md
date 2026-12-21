@@ -6180,6 +6180,54 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6444-모든-관측-쌍을-합산해-두-상한과-잘못-고른-이력의-효과를-검산했다)에서 모든 조합에서의 확률 합계를 확인한다.
 
+## R6445 두 이력의 쓰기를 시험할 새 요청을 분리했다
+
+[검증 기록](experience-trust-followup.md#r6445-두-이력의-쓰기를-시험할-새-요청을-분리했다)에서 새 업무 문장과 과거 문장의 구분을 확인한다.
+
+## R6446 맥에서 Qwen으로 새 업무 요청을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6446-맥에서-qwen으로-새-업무-요청을-읽었다)에서 새 요청과 재사용한 입력을 확인한다.
+
+## R6447 GB10에서 Gemma으로 새 업무 요청을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6447-gb10에서-gemma으로-새-업무-요청을-읽었다)에서 새 요청과 재사용한 입력을 확인한다.
+
+## R6448 두 이력을 따로 추출해 부호를 네 가지로 바꿨다
+
+[검증 기록](experience-trust-followup.md#r6448-두-이력을-따로-추출해-부호를-네-가지로-바꿨다)에서 부호 반전과 추출 단위를 확인한다.
+
+## R6449 Qwen에 두 이력의 합과 차를 함께 썼다
+
+[검증 기록](experience-trust-followup.md#r6449-qwen에-두-이력의-합과-차를-함께-썼다)에서 입력 구성과 계산 비용을 확인한다.
+
+## R6450 GB10의 Gemma에서 같은 두 이력을 학습했다
+
+[검증 기록](experience-trust-followup.md#r6450-gb10의-gemma에서-같은-두-이력을-학습했다)에서 훈련 규모와 추가 계산량을 확인한다.
+
+## R6451 두 이력의 방향을 고르거나 섞는 대조까지 고정했다
+
+[검증 기록](experience-trust-followup.md#r6451-두-이력의-방향을-고르거나-섞는-대조까지-고정했다)에서 현재 기억을 제외한 대조와 다른 외부 판독을 확인한다.
+
+## R6452 두 이력을 반영하면 비활성보다 높았고 외부 혼합에는 뒤졌다
+
+[검증 기록](experience-trust-followup.md#r6452-두-이력을-반영하면-비활성보다-높았고-외부-혼합에는-뒤졌다)에서 각 대조와의 차이 및 판정을 확인한다.
+
+## R6453 도구 하나를 빼도 외부 방식이 앞섰다
+
+[검증 기록](experience-trust-followup.md#r6453-도구-하나를-빼도-외부-방식이-앞섰다)에서 도구 구성과 이력 추출의 민감도를 확인한다.
+
+## R6454 서로 다른 동작을 지지하는 기록을 구별할 때 손실이 컸다
+
+[검증 기록](experience-trust-followup.md#r6454-서로-다른-동작을-지지하는-기록을-구별할-때-손실이-컸다)에서 서로 다른 동작을 지지할 때의 판독 효과를 확인한다.
+
+## R6455 각 이력의 오류를 되돌리고 일반 문항 간섭을 확인했다
+
+[검증 기록](experience-trust-followup.md#r6455-각-이력의-오류를-되돌리고-일반-문항-간섭을-확인했다)에서 관측 정정 후 복원과 강제 활성화의 위험을 확인한다.
+
+## R6456 두 방향을 따로 합산해 새 평가 결과를 검산했다
+
+[검증 기록](experience-trust-followup.md#r6456-두-방향을-따로-합산해-새-평가-결과를-검산했다)에서 두 방향별 계산과 최종 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8381,6 +8429,18 @@ python research/evaluations/rtm_repair_source_mass.py
 python research/evaluations/rtm_repair_source_bound.py
 python research/evaluations/rtm_repair_source_route.py
 python research/evaluations/rtm_repair_source_pairs.py
+python research/evaluations/rtm_repair_ordered_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_ordered_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_ordered_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_ordered_sample.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_ordered_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_ordered_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_ordered_policy.py
+python research/evaluations/rtm_repair_ordered_score.py
+python research/evaluations/rtm_repair_ordered_cluster.py
+python research/evaluations/rtm_repair_ordered_conflict.py
+python research/evaluations/rtm_repair_ordered_restore.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_ordered_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

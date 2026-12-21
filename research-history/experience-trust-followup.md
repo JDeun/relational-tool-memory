@@ -41387,3 +41387,107 @@ R6444의 설계 검산이 통과됐다. R6445에서 같은 여섯 도구의 새�
 - R6451에서 모든 판독을 고정한다. 두 이력의 R6412 점수 합을 각각 x,y라 하고 첫 설정일 확률을 q라 하면 외부 혼합 점수는 qx−(1−q)y다. q는 문장 특징에서 정규화한 능형 회귀 및 과거 점수 차감과 질문 간 차이, 두 특징 합, 원래 점수, 도구별 중립 문장 차감을 사용한다. 각 판독의 부호로 고르는 방식과 확률로 섞는 방식을 모두 비교한다. 중립 판독에는 공통된 기존 도구당 네 입력을 사용한다. 고정 입력 대조도 경성 선택과 시그모이드 혼합을 비교한다. 모든 방법에 동일한 두 이력을 준다. 현재 입력을 끈 모델, 초점을 무시하는 q=0.5, 두 이력 순서를 바꾼 대조도 포함한다.
 - R6452에서 선택을 고정한 뒤 두 환경군의 기대 성공률을 채점한다. 모든 모델·시드·환경군에서 비활성보다 +3%p, 외부 최고와 같은 마지막 층 횟수의 고정 입력 최고보다 각각 +1%p 이상이면 고유 이득으로 판정한다. 신규 내부 방식은 비활성보다 +3%p 이상 개선되지만 확신을 혼합하는 외부 최고에는 못 미칠 것으로 예상한다. R6453에서 여섯 도구별 민감도와 512개 추출 단위에 따른 표준오차를 별도로 확인한다.
 - R6454에서 두 이력 방향이 같은 경우와 반대인 경우, 순서를 바꾼 효과와 초점을 무시한 효과를 확인한다. 방향이 같은 경우에 질문별 구분이 더 어려울 것으로 예상한다. R6455에서 각 이력을 차례로 잘못된 개입 응답으로 바꿨다가 정정하는 복원, 24회 전체 모델 재실행 및 비활성 일반 문항 24건을 시드별로 확인한다. 숨은 상태와 로짓은 원상복구, 재실행 오차는 0.001 이내, 비활성 문항은 선택 변화 0건을 요구한다. R6456에서 이력별 두 방향과 실제 도구 출력 보상표로 독립 검산한다. 이력 생성은 모의이며 R6401/02의 실제 라이브러리 출력표를 재사용한다.
+
+### R6445 두 이력의 쓰기를 시험할 새 요청을 분리했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/6ac5d7f39edea8eb145f96871b0a8e42cde1fdad)을 고정하고 [업무 요청 24쌍](../research/evaluations/rtm_repair_ordered_text.py)을 준비했다. R6394와 R6413 및 과거 문장의 본문 120개와 중복되지 않았다. 여섯 도구 각각 영어와 한국어에서 두 쌍씩 만들었다. 어느 기능을 먼저 확인해야 하는지 바꿀 때 두 기능의 언급 순서는 유지했다. 질문과 선택지는 영어이며 보기 순서는 양쪽으로 바꿨다.
+
+정답과 쌍 순서를 뺀 뒤 요청을 섞어서 모델 실행에 사용했다. 기존 도구와 과거 예시를 다시 쓰므로 새로운 요청으로의 전이만 평가한다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_data.py) · [실험 정보](../research/results/rtm-autoresearch-6445-prefix-repair-ordered-data.json) · [원본 배열](../research/results/rtm-autoresearch-6445-prefix-repair-ordered-data.npz)
+
+### R6446 맥에서 Qwen으로 새 업무 요청을 읽었다
+
+두 질문과 두 보기 순서를 조합한 새 입력 192개를 동결한 모델에서 처리했다. R6429과 모델 버전 및 선택 토큰이 같은지 확인했다. 과거 예시 48개 입력, 중립 문장 24개 입력과 일반 문항 48개 입력의 이전 상태는 재사용했다. 적재를 포함해 168.37초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6446-prefix-repair-ordered-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6446-prefix-repair-ordered-qwen.npz)
+
+### R6447 GB10에서 Gemma으로 새 업무 요청을 읽었다
+
+두 질문과 두 보기 순서를 조합한 새 입력 192개를 동결한 모델에서 처리했다. R6430과 모델 버전 및 선택 토큰이 같은지 확인했다. 과거 예시 48개 입력, 중립 문장 24개 입력과 일반 문항 48개 입력의 이전 상태는 재사용했다. 적재를 포함해 58.72초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6447-prefix-repair-ordered-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6447-prefix-repair-ordered-gemma.npz)
+
+### R6448 두 이력을 따로 추출해 부호를 네 가지로 바꿨다
+
+R6441의 한 이력 주변분포에서 이력 쌍을 독립 추출했다. 각 이력에서 관계와 개별 경험 증분의 부호를 함께 바꾸면 질량이 그대로인지 먼저 확인했다. 시드마다 기본 분포에서 이력 쌍 1,024개를 뽑고 두 이력의 부호 조합을 모두 넣어 4,096행을 만들었다. 앞선 개발 문장 96개와 R6428의 문장 48개 중 하나를 각 쌍에 배정했다. 첫 설정을 묻는 문장이면 첫 이력의 채널 합을, 두 번째라면 둘째 이력의 채널 합에 음의 부호를 붙여 학습 표적의 기댓값으로 썼다.
+
+평가 때는 별도 시드 644803으로 기본과 추가 환경군에서 이력 쌍을 512개씩 뽑고 각각 네 가지 부호를 구성했다. 같은 추출 단위의 변형을 독립 표본으로 세지 않았다. 모든 방법과 두 모델에 동일한 관측 쌍을 썼다. 실제 정답 확률은 채점할 때만 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_sample.py) · [실험 정보](../research/results/rtm-autoresearch-6448-prefix-repair-ordered-sample.json) · [원본 배열](../research/results/rtm-autoresearch-6448-prefix-repair-ordered-sample.npz)
+
+### R6449 Qwen에 두 이력의 합과 차를 함께 썼다
+
+첫 이력과 둘째 이력의 (개별 경험 증분, 관계 점수)를 각각 $a,b$라 한다. 각 채널의 $(a+b)/2$에 문장 특징 여섯 개씩을 곱한 열두 값, 문장과 곱하지 않는 $(a-b)/2$의 두 값, 원래 보기 점수 차로 총 15개 입력을 구성했다. 문장 초점의 부호가 $t$라면 올바른 채널은 $(a-b)/2+t(a+b)/2$다. 학습에는 정답 초점에서 만든 표적만 쓰고 평가 시에는 초점을 주지 않았다. 질문이 어느 쪽을 가리키는지 불명확해도 두 이력이 같은 동작을 지지할 때 차이 항을 쓸 수 있다.
+
+동결한 Qwen3.5 0.8B Base의 마지막 MLP 입력에 원래 크기의 10% 이내로 썼다. 15,360개 파라미터를 학습했다. 같은 15개 입력으로 학습한 외부 tanh는 15,352개였다. 공통 문장 처리를 제외한 추가 밀집행렬 곱셈 누산은 내부 22,039,552회, 외부 tanh 14,448회, 외부 선형 15회였다. 동일한 파라미터 규모의 대조에도 연산량 차이가 크다. 모형 적재, 학습 및 평가에 114.46초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_run.py) · [실험 정보](../research/results/rtm-autoresearch-6449-prefix-repair-ordered-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6449-prefix-repair-ordered-apply-qwen.npz)
+
+### R6450 GB10의 Gemma에서 같은 두 이력을 학습했다
+
+Gemma 4 E2B의 마지막 MLP에 같은 방식으로 두 이력을 넣었다. 동결한 모델을 적재하고 시드 두 개로 학습과 평가를 마치는 데 353.98초가 걸렸다. 내부 행렬은 23,040개 파라미터, 외부 tanh는 23,036개였다. 공통 문장 처리를 마친 뒤 추가 밀집행렬 곱셈 누산은 내부 114,848,256회, 외부 tanh 21,680회, 외부 선형 15회였다. 마지막 층의 추가 계산과 두 보기 순서를 포함한다. 실제 처리 시간 비율은 배치 크기와 하드웨어에 따라 달라진다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_run.py) · [실험 정보](../research/results/rtm-autoresearch-6450-prefix-repair-ordered-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6450-prefix-repair-ordered-apply-gemma.npz)
+
+### R6451 두 이력의 방향을 고르거나 섞는 대조까지 고정했다
+
+[선택을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/f15f8b6e9ec07db8c7f8ef59ec1a8482d6be892a)에서 각 모델과 시드에 30개 판독을 저장했다. 순서대로 쓴 답, 쓰기를 끈 답, 두 이력의 순서를 바꾼 답이 있다. 외부 방법은 문장 무시, 선형, tanh와 다섯 문장 점수의 변형 20개다. 고정 입력 대조는 네 가지다.
+
+첫 설정일 확률을 q, 두 이력의 채널 합을 각각 x와 y로 놓고 qx−(1−q)y의 부호를 적용했다. 문장을 무시할 때는 q=0.5다. 문장 점수 부호로 q를 0이나 1로 정하는 방식은 동률에서 0.5를 쓴다. 확률 혼합은 같은 점수에 시그모이드를 적용한다. 원래 점수, 과거 예시 평균 차감, 두 질문의 차이, 정규화한 두 특징 합, 18개 개발 도구에서 한 도구씩 빼고 규제 강도를 고른 능형 회귀에 중립 점수를 빼거나 유지했다. 고정 입력은 같은 양의 순수 개별 입력 또는 같은 양의 순수 관계 입력으로 모델을 읽어 q를 구했다. 같은 횟수로 마지막 층을 읽은 뒤 실제 관측은 밖에서 반영한다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6451-prefix-repair-ordered-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6451-prefix-repair-ordered-policy.npz)
+
+### R6452 두 이력을 반영하면 비활성보다 높았고 외부 혼합에는 뒤졌다
+
+새 요청에서 [저장한 결정](https://github.com/JDeun/relational-tool-memory/commit/f15f8b6e9ec07db8c7f8ef59ec1a8482d6be892a)을 R6401/02의 실제 라이브러리 응답표에서 구한 보상으로 채점했다. 이력과 설정별 원인, 어느 이력이 어떤 동작을 정하는지는 모의 조건이다. 이전 한 이력 과제와 관측 예산 및 규칙이 다르다. 두 출력 동시 성공률을 시드별로 구한 후 평균했다.
+
+|모델과 환경군|비활성|초점 무시|현재 두 이력 쓰기|같은 횟수로 읽은 고정 입력 최고|외부 계산 최고|
+|---|---:|---:|---:|---:|---:|
+|Qwen 기본|61.38%|69.60%|70.21%|70.75%|71.29%|
+|Qwen 추가|61.38%|69.70%|70.37%|70.93%|71.48%|
+|Gemma 기본|61.38%|69.60%|70.43%|70.77%|70.94%|
+|Gemma 추가|61.38%|69.70%|70.61%|70.96%|71.09%|
+
+대조 최고는 각 시드와 환경군의 점수를 본 뒤 택했다. 외부에서는 중립 문장의 점수를 빼고 두 특징의 합으로 이력을 섞는 방법이 여덟 경우 모두 최고였다. 같은 입력 15개를 학습한 외부 tanh만 써도 기본 환경군 평균은 Qwen 71.08%, Gemma 70.56%였다. 두 이력만 보고 질문의 초점을 무시한 방식보다 내부 방식이 Qwen 0.61%p, Gemma 0.83%p 높았다. 비활성 대비 차이를 전부 질문에 맞는 기억을 찾은 효과로 해석할 수 없다.
+
+사전 기준에서 비활성보다 3%p 이상 높은 경우는 8/8이었다. 외부 최고 및 고정 입력 최고보다 각각 1%p 이상 앞선 경우는 모두 0/8이었다. 두 모델에서 내부 방식의 고유 이득 판정은 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_score.py) · [실험 정보](../research/results/rtm-autoresearch-6452-prefix-repair-ordered-score.json) · [원본 배열](../research/results/rtm-autoresearch-6452-prefix-repair-ordered-score.npz)
+
+### R6453 도구 하나를 빼도 외부 방식이 앞섰다
+
+도구 하나를 뺀 다섯 도구에서 최고 대조를 다시 정했다. 두 시드와 두 환경군 전체에서 내부 점수에서 외부 최고를 뺀 차이는 Qwen −1.85~−0.34%p, Gemma −0.80~−0.23%p였다. 같은 횟수로 읽은 고정 입력 최고와의 차이도 Qwen −0.98~−0.42%p, Gemma −0.69~−0.05%p였다.
+
+이력 쌍 512개를 추출 단위로 삼으면 각 실행의 내부 성공률에 대한 몬테카를로 표준오차는 0.117~0.130%p였다. 같은 이력에서 외부 최고와의 차이에 대한 표준오차는 0.026~0.042%p였다. 이 값은 이미 고른 외부 방법을 고정하고 계산했다. 다른 요청이나 도구, 학습 시드의 불확실성은 포함하지 않는다. 시드와 환경군이 같은 요청을 공유하므로 8개의 독립된 재현으로 셀 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_cluster.py) · [실험 정보](../research/results/rtm-autoresearch-6453-prefix-repair-ordered-cluster.json) · [원본 배열](../research/results/rtm-autoresearch-6453-prefix-repair-ordered-cluster.npz)
+
+### R6454 서로 다른 동작을 지지하는 기록을 구별할 때 손실이 컸다
+
+둘째 이력은 부호를 뒤집어 적용한다. 두 방향 점수의 부호가 같으면 이력마다 서로 다른 동작을 지지한다. 부호가 반대이면 두 이력이 같은 동작을 지지한다. 기본 환경군과 두 시드의 평균이다.
+
+|모델과 기록의 관계|초점 무시|현재 두 이력 쓰기|이력 순서 교환|R6452의 외부 최고|
+|---|---:|---:|---:|---:|
+|Qwen 다른 동작|64.95%|66.68%|63.91%|68.33%|
+|Qwen 같은 동작|74.25%|73.73%|49.47%|74.25%|
+|Gemma 다른 동작|64.95%|66.81%|63.86%|67.64%|
+|Gemma 같은 동작|74.25%|74.05%|49.02%|74.25%|
+
+다른 동작을 지지할 때 내부 방식은 초점을 무시한 방식보다 Qwen 1.74%p, Gemma 1.86%p 높았다. 같은 동작을 지지할 때는 각각 0.52%p, 0.20%p 낮았다. 순서를 바꾸면 두 경우 모두 낮아졌다. 특히 같은 동작을 지지하는 두 이력을 바꾸면 올바른 부호 자체가 뒤집혀 점수가 크게 낮아진다. 순서 교환의 전체 차이만으로 질문을 잘 이해했다고 판단할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_conflict.py) · [실험 정보](../research/results/rtm-autoresearch-6454-prefix-repair-ordered-conflict.json) · [원본 배열](../research/results/rtm-autoresearch-6454-prefix-repair-ordered-conflict.npz)
+
+### R6455 각 이력의 오류를 되돌리고 일반 문항 간섭을 확인했다
+
+모델과 시드 조합 네 가지에서 각각 여섯 문장과 128개 개입 응답 쌍을 골랐다. 첫 이력과 두 번째 이력 중 하나씩 관측된 응답을 가상으로 뒤집었다. 6,144번 모두 숨은 상태와 보기 로짓이 달라졌고 원래 응답으로 되돌려 다시 쓰면 정확하게 복원됐다. 오류의 자동 발견이나 정정 시점을 고르는 시험은 포함하지 않았다.
+
+시드별 24회씩 전체 모델을 재실행한 96회에서 로짓 차이는 Qwen 0.000029 미만, Gemma 0.000016 미만이었다. 일반 문항 24개는 비활성 경로에서 두 모델 모두 선택 변화가 없었다. 강제로 켜면 Qwen은 시드별 12건과 11건이 달라졌고 기존에 두 보기 순서에서 모두 맞힌 문항 중 2건과 1건을 잃었다. Gemma는 9건과 10건이 바뀌었고 기존 정답을 각 1건씩 잃었다. 새로 맞힌 문항도 있다. 이 결과는 항상 켜도 일반 능력이 유지된다는 증거가 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_restore.py) · [실험 정보](../research/results/rtm-autoresearch-6455-prefix-repair-ordered-restore.json) · [원본 배열](../research/results/rtm-autoresearch-6455-prefix-repair-ordered-restore.npz)
+
+### R6456 두 방향을 따로 합산해 새 평가 결과를 검산했다
+
+[독립 계산](../tests/test_repair_ordered_reference.py)은 관측별 두 방향의 결합 질량을 조건부 확률로 바꾸고, 도구와 초점별로 두 동작을 선택할 때의 보상을 직접 적용했다. R6452의 각 모델·시드·판독·환경군 성공률과의 차이가 $10^{-15}$ 미만이었다. [추가 합성 시험](../tests/test_repair_ordered.py)에서는 이력 교환, 동률, 신뢰도에 따라 바뀌는 선택, 기준선 선택과 비활성 간섭 등을 확인했다. 복원 기준은 통과했으나 고유 이득 기준은 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordered_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6456-prefix-repair-ordered-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6456-prefix-repair-ordered-verify.npz)
