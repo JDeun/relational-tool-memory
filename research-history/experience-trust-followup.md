@@ -49452,3 +49452,103 @@ R7244의 혼합 대조에서 대부분의 표가 Qwen은 (1,1), Gemma는 (2,2)�
 R7244의 혼합 대조 1,025표 중 1,023표가 Qwen에서 1과 1, Gemma에서 2와 2에 집중됐다. 이를 사후 선택하고 세 자료에서 같은 배율을 사용했다. 문항과 최종 표기별로 내부 동작을 따르는 직접 대조의 표결을 뺀다. [분석 범위](https://github.com/JDeun/relational-tool-memory/commit/8caed29b11463894145aa3050c766ff6f4737836)를 기록했다.
 
 [계산 코드](../research/evaluations/rtm_repair_onebound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7249-prefix-repair-onebound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7249-prefix-repair-onebound-policy.npz)
+
+### R7229 새 연산에서 관계에 사례를 더한 이득이 반복되지 않았다
+
+128문항에서 기억을 끄면 Qwen 65개, Gemma 62개, 관계 d만 쓰면 100개와 97개를 맞혔다. d+ed는 98개와 97개, d−ed도 98개와 97개다. Qwen은 1개를 고치고 3개를 새로 틀렸고 Gemma는 각각 2개였다. 기존 중간층 결합은 99개와 98개였다. 기존 직접 계산 최고 101개와 101개를 양쪽 모두 넘지 못했다. 이 시험의 이득을 사례의 방향으로 설명하기 어렵다.
+
+[계산 코드](../research/evaluations/rtm_repair_valuelate_score.py) · [실험 정보](../research/results/rtm-autoresearch-7229-prefix-repair-valuelate-score.json) · [원본 배열](../research/results/rtm-autoresearch-7229-prefix-repair-valuelate-score.npz)
+
+### R7230 독립 판독으로 44개 개입과 복원을 검산했다
+
+정상 선택 30,208개와 네 상태의 선택 69,632개를 대조했다. 양쪽 모두 국소 반전·복원 및 일반 질문 24개의 최대 로짓 오차와 선택 변화 수가 0이었다. 출력의 재현과 주 후보의 우월성은 별개다. 두 내부 후보 모두 전체 성능 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_valuelate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7230-prefix-repair-valuelate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7230-prefix-repair-valuelate-verify.npz)
+
+### R7232 선택 검사의 효율은 세 번째로 재현됐지만 답변 성능은 직접 계산에 미달했다
+
+주 분포에서 기준 검사 32회에 대상 검사 평균 15.0516회를 더한다. 총 64회에서 47.05회로 26.48% 감소한다. 오표기율은 전수 15.8535%, 선택 16.0721%, 같은 평균 횟수의 최선 고정 배분 18.0496%, 같은 검사 비중의 무작위 배분 18.2702%였다. 선택 검사는 전수보다 0.2186%p 높고 최선 고정 배분보다 1.9776%p 낮아 세 기준을 통과했다.
+
+선택 검사에서 d+ed의 기대 정답률은 Qwen 70.6342%, Gemma 68.7942%다. 전수 대비 각각 +0.0712%p와 −0.0201%p다. 관계 단독은 71.5137%와 69.0071%, 사전에 고정한 배율 2와 1의 직접 계산은 70.7887%와 69.6702%였다. 같은 검사 후 직접 계산 최고는 71.8852%와 71.1924%였다. 전수 검사에서도 내부 결합은 70.5630%와 68.8143%, 직접 계산 최고는 71.7126%와 71.2276%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_valuegrid_score.py) · [실험 정보](../research/results/rtm-autoresearch-7232-prefix-repair-valuegrid-score.json) · [원본 배열](../research/results/rtm-autoresearch-7232-prefix-repair-valuegrid-score.npz)
+
+### R7233 같은 관측에서 검사 비용과 배율 대조를 다시 계산했다
+
+[독립 검산](../research/evaluations/rtm_repair_valuegrid_verify.py)으로 함수 응답, 교정 상태, 검사 횟수와 최종 부호, 81개 배율의 선택을 대조했다. 검사 가격 0과 0.01에서 절약 기준을 통과했고 0.04에서는 실패했다. 정상 기록·전수·선택 중 어느 조건에서도 두 모델의 내부 결합은 최고 직접 계산에 대한 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_valuegrid_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7233-prefix-repair-valuegrid-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7233-prefix-repair-valuegrid-verify.npz)
+
+### R7235 기억 사용의 이득을 학습해도 늘 결합할 때보다 더 맞히지 못했다
+
+주 분포에서 미사용·관계·결합 비중은 Qwen 1.19%·42.65%·56.16%, Gemma 11.40%·57.39%·31.21%였다. 주 선택기의 기대 정답률은 70.6162%와 68.7466%다. 확신만 학습하면 70.6247%와 68.7729%, 질문 신호만 학습하면 70.6342%와 68.8914%, 기존 세 구간은 70.7520%와 68.7935%였다. 주 선택기는 늘 결합보다 0.0180%p와 0.0476%p 낮고, 동일한 동작을 따라가는 배율 대조 최고보다 1.2538%p와 0.3813%p 낮았다. 기록이 정확하고 확신이 1일 때 98개와 98개를 맞혔다. 주 후보는 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_writevalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7235-prefix-repair-writevalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7235-prefix-repair-writevalue-score.npz)
+
+### R7236 학습 계수와 선택 경로별 가중치를 따로 검산했다
+
+개발 자료의 가중 회귀를 [증강 최소제곱](../research/evaluations/rtm_repair_writevalue_check.py)으로 다시 풀었다. 계수 144개와 네 방식·두 모델의 경로별 동작 557,056개, 연산별 집계 5,248개가 검산을 통과했다. [선택한 답을 각 경로에서 직접 대입](../research/evaluations/rtm_repair_writevalue_counts.py)해 대조했다. 독립된 새 질문은 128개다.
+
+[계산 코드](../research/evaluations/rtm_repair_writevalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7236-prefix-repair-writevalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7236-prefix-repair-writevalue-verify.npz)
+
+### R7238 Qwen에서 순전파 도중 문항별 쓰기를 결정했다
+
+GB10에서 [선택 계층](../research/evaluations/rtm_repair_livevalue_layer.py)을 사용했다. 두 표시를 같은 배치에 넣고 중간층에서 나온 관계와 사례, 검사 후 확신으로 한 동작을 골랐다. 6단계 768개 결정에서 미사용 20회, 관계 315회, 결합 433회였다. 과거 192행, 요청 1,536행, 일반 질문 48행을 포함해 약 75초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_livevalue_run.py) · [실험 정보](../research/results/rtm-autoresearch-7238-prefix-repair-livevalue-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7238-prefix-repair-livevalue-qwen.npz)
+
+### R7239 Gemma에서 세 가지 쓰기 동작을 모두 실행했다
+
+Qwen과 같은 여섯 조건에서 미사용 85회, 관계 451회, 결합 232회였다. GB10에서 전체 실행은 약 87초였다. 두 모델 모두 기록 정정과 확신 계산은 앞에서 완료하고 실제 모델 안에서 질문별 사용 여부와 쓰기 강도를 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_livevalue_run.py) · [실험 정보](../research/results/rtm-autoresearch-7239-prefix-repair-livevalue-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7239-prefix-repair-livevalue-gemma.npz)
+
+### R7241 실시간 동작과 비교용 개입이 두 모델에서 모두 일치했다
+
+모델별 768개 동작이 R7240과 모두 일치했다. 실제 선택한 동작과 같은 표기로 R7226·R7227의 미사용·관계·결합 단계를 조회했다. 두 모델에서 대응하는 출력, 국소 반전 영역 밖, 복원 및 일반 우회 모두 최대 로짓 오차 0, 선택 변화 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_livevalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7241-prefix-repair-livevalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7241-prefix-repair-livevalue-score.npz)
+
+### R7242 실시간 개입 전후의 중간값과 출력도 검산했다
+
+[독립 비교](../research/evaluations/rtm_repair_livevalue_check.py)로 과거와 요청의 토큰 수, 관계 강도, 사례 동의값, 동작과 최종 쓰기 강도를 확인했다. 두 모델에서 실제 동작 세 종류를 모두 확인했다. 같은 요청을 반복했으므로 성능 표본은 추가되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_livevalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7242-prefix-repair-livevalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7242-prefix-repair-livevalue-verify.npz)
+
+### R7244 현재 세 동작으로는 이번 시험에서 목표 차이에 도달할 수 없다
+
+정답을 보고 동작을 정하는 완화된 문제에서도 최강 고정 대조와 경로가 같은 81개 직접 대조 모두를 앞설 수 있는 차이는 Qwen 0.08244~0.09524%p, Gemma 0~0.01252%p 범위였다. 혼합 하한과 상한을 바깥쪽으로 반올림했다. 양쪽 상한이 1%p에 미달한다. 내부 정답률만 최대화한 가상 점수는 84.16%와 83.92%이지만 동일한 동작을 제공한 직접 대조도 함께 개선될 수 있다. 이 가상 점수를 실현된 성능으로 사용하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_routelimit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7244-prefix-repair-routelimit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7244-prefix-repair-routelimit-score.npz)
+
+### R7245 최적화 절차를 재사용하지 않고 두 혼합의 상한과 하한을 확인했다
+
+[검산 코드](../research/evaluations/rtm_repair_routelimit_check.py)는 상태별 동작 혼합과 직접 계산 비교 혼합이 각각 1,024표와 1,025표의 확률 분포인지 확인했다. 내부 선택기의 어떤 혼합에 대해서도 최저 차이는 대조 혼합에 대한 평균 차이 이하다. 각 상태·문항의 동작을 독립적으로 최적화한 값이 이 평균 차이의 상한이다. 선택에 쓰는 특징이나 학습법을 바꿔도 이 표 안에서만 움직이면 한계가 유지된다. 다른 내부 개입이나 연산으로는 일반화하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_routelimit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7245-prefix-repair-routelimit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7245-prefix-repair-routelimit-verify.npz)
+
+### R7247 연산 단위 비교에서 사례의 일관된 우위를 확인하지 못했다
+
+R7225에서 관계만 쓸 때보다 결합이 이긴 연산·동률·진 연산은 Qwen 1·4·3, Gemma 1·6·1이었다. 고정 직접 계산 2와 1에 대해서는 두 모델 모두 0·7·1이었다. 사례 반전 대비 2·5·1과 2·3·3이었다. 단측 부호 반전 검정의 여섯 비교 모두 Holm 보정값은 1이었다. 효과가 없다는 확증으로 해석하지 않는다.
+
+세 묶음 384문항에서 미사용·관계·결합·반전·직접 계산 2와 1 순으로 Qwen은 192·280·290·279·285개, Gemma는 189·281·288·271·295개를 맞혔다. 앞선 두 묶음은 개발에 사용했으므로 합산은 설명용이다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairedops_score.py) · [실험 정보](../research/results/rtm-autoresearch-7247-prefix-repair-pairedops-score.json) · [원본 배열](../research/results/rtm-autoresearch-7247-prefix-repair-pairedops-score.npz)
+
+### R7248 여섯 검정과 동점 처리를 별도 방법으로 검산했다
+
+384문항에서 두 모델과 다섯 방식의 표결 3,840개를 비교했다. 부호를 전부 열거하는 방법과 [정수 점수의 분포를 누적하는 방법](../research/evaluations/rtm_repair_pairedops_verify.py)이 일치했다. 여덟 연산 쌍은 선택한 도구에 국한된다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairedops_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7248-prefix-repair-pairedops-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7248-prefix-repair-pairedops-verify.npz)
+
+### R7250 한 가지 직접 계산만으로도 새 시험의 제약을 설명할 수 있다
+
+사후에 고른 직접 배율을 고정했다. Qwen은 1과 1을 쓸 때 1,536가지 표결에서 19개만 달랐다. 512가지 문항·표기 조합 중 7개에서만 내부 쪽이 더 맞힐 수 있었다. 주 분포를 적용하면 이득의 상한은 0.082443%p다. Gemma는 2와 2에서 2개만 달랐고 내부가 더 맞힐 수 있는 조합은 없었다. 상한은 0%p다. 정확한 기록에서의 상한은 두 모델 모두 0%p다.
+
+[계산 코드](../research/evaluations/rtm_repair_onebound_score.py) · [실험 정보](../research/results/rtm-autoresearch-7250-prefix-repair-onebound-score.json) · [원본 배열](../research/results/rtm-autoresearch-7250-prefix-repair-onebound-score.npz)
+
+### R7251 앞선 두 시험에서는 같은 제한의 강도가 달랐다
+
+[독립 검산](../research/evaluations/rtm_repair_onebound_check.py)에서 같은 배율을 적용한 주 분포의 상한은 R7186·R7201·R7225 순으로 Qwen 3.1710%p·1.3548%p·0.0824%p, Gemma 0.0356%p·0.1183%p·0%p였다. 앞선 두 시험의 Qwen에서는 이 대조 하나만으로 1%p 개선이 불가능하다고 결론 내릴 수 없다. 새 시험에서 얻은 한계를 RTM 연구 전체의 한계로 확대할 근거가 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_onebound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7251-prefix-repair-onebound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7251-prefix-repair-onebound-verify.npz)

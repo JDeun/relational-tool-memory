@@ -9304,10 +9304,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7225-질문별-기억-사용을-평가할-새-연산과-기록을-고정했다)에서 입력과 검증 범위를 확인한다.
 
-## R7237 실시간 선택을 비교할 여섯 가지 기록을 고정했다
-
-[실험 기록](experience-trust-followup.md#r7237-실시간-선택을-비교할-여섯-가지-기록을-고정했다)에서 입력과 검증 범위를 확인한다.
-
 ## R7226 Qwen에서 여덟 연산 쌍의 44개 개입을 수집했다
 
 [실험 기록](experience-trust-followup.md#r7226-qwen에서-여덟-연산-쌍의-44개-개입을-수집했다)에서 입력과 검증 범위를 확인한다.
@@ -9320,29 +9316,97 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7228-학습-관계와-사례를-쓰는-방식에-따른-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7229 새 연산에서 관계에 사례를 더한 이득이 반복되지 않았다
+
+[실험 기록](experience-trust-followup.md#r7229-새-연산에서-관계에-사례를-더한-이득이-반복되지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R7230 독립 판독으로 44개 개입과 복원을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7230-독립-판독으로-44개-개입과-복원을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## R7231 기록 검사와 직접 계산 대조를 고정했다
 
 [실험 기록](experience-trust-followup.md#r7231-기록-검사와-직접-계산-대조를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7232 선택 검사의 효율은 세 번째로 재현됐지만 답변 성능은 직접 계산에 미달했다
+
+[실험 기록](experience-trust-followup.md#r7232-선택-검사의-효율은-세-번째로-재현됐지만-답변-성능은-직접-계산에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7233 같은 관측에서 검사 비용과 배율 대조를 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r7233-같은-관측에서-검사-비용과-배율-대조를-다시-계산했다)에서 입력과 검증 범위를 확인한다.
 
 ## R7234 문항마다 기억을 썼을 때의 이득으로 사용 여부를 정했다
 
 [실험 기록](experience-trust-followup.md#r7234-문항마다-기억을-썼을-때의-이득으로-사용-여부를-정했다)에서 입력과 검증 범위를 확인한다.
 
-## R7243 비교 가능한 세 동작과 직접 계산의 응답표를 고정했다
+## R7235 기억 사용의 이득을 학습해도 늘 결합할 때보다 더 맞히지 못했다
 
-[실험 기록](experience-trust-followup.md#r7243-비교-가능한-세-동작과-직접-계산의-응답표를-고정했다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r7235-기억-사용의-이득을-학습해도-늘-결합할-때보다-더-맞히지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7236 학습 계수와 선택 경로별 가중치를 따로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7236-학습-계수와-선택-경로별-가중치를-따로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7237 실시간 선택을 비교할 여섯 가지 기록을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7237-실시간-선택을-비교할-여섯-가지-기록을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7238 Qwen에서 순전파 도중 문항별 쓰기를 결정했다
+
+[실험 기록](experience-trust-followup.md#r7238-qwen에서-순전파-도중-문항별-쓰기를-결정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7239 Gemma에서 세 가지 쓰기 동작을 모두 실행했다
+
+[실험 기록](experience-trust-followup.md#r7239-gemma에서-세-가지-쓰기-동작을-모두-실행했다)에서 입력과 검증 범위를 확인한다.
 
 ## R7240 실시간 시험과 비교할 문항별 동작을 미리 산출했다
 
 [실험 기록](experience-trust-followup.md#r7240-실시간-시험과-비교할-문항별-동작을-미리-산출했다)에서 입력과 검증 범위를 확인한다.
 
+## R7241 실시간 동작과 비교용 개입이 두 모델에서 모두 일치했다
+
+[실험 기록](experience-trust-followup.md#r7241-실시간-동작과-비교용-개입이-두-모델에서-모두-일치했다)에서 입력과 검증 범위를 확인한다.
+
+## R7242 실시간 개입 전후의 중간값과 출력도 검산했다
+
+[실험 기록](experience-trust-followup.md#r7242-실시간-개입-전후의-중간값과-출력도-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7243 비교 가능한 세 동작과 직접 계산의 응답표를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7243-비교-가능한-세-동작과-직접-계산의-응답표를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7244 현재 세 동작으로는 이번 시험에서 목표 차이에 도달할 수 없다
+
+[실험 기록](experience-trust-followup.md#r7244-현재-세-동작으로는-이번-시험에서-목표-차이에-도달할-수-없다)에서 입력과 검증 범위를 확인한다.
+
+## R7245 최적화 절차를 재사용하지 않고 두 혼합의 상한과 하한을 확인했다
+
+[실험 기록](experience-trust-followup.md#r7245-최적화-절차를-재사용하지-않고-두-혼합의-상한과-하한을-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## R7246 세 시험의 동일한 다섯 방식을 연산별로 비교할 준비를 마쳤다
 
 [실험 기록](experience-trust-followup.md#r7246-세-시험의-동일한-다섯-방식을-연산별로-비교할-준비를-마쳤다)에서 입력과 검증 범위를 확인한다.
 
+## R7247 연산 단위 비교에서 사례의 일관된 우위를 확인하지 못했다
+
+[실험 기록](experience-trust-followup.md#r7247-연산-단위-비교에서-사례의-일관된-우위를-확인하지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7248 여섯 검정과 동점 처리를 별도 방법으로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7248-여섯-검정과-동점-처리를-별도-방법으로-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## R7249 모델마다 배율 한 쌍을 정해 세 시험의 표결 차이를 저장했다
 
 [실험 기록](experience-trust-followup.md#r7249-모델마다-배율-한-쌍을-정해-세-시험의-표결-차이를-저장했다)에서 입력과 검증 범위를 확인한다.
+
+## R7250 한 가지 직접 계산만으로도 새 시험의 제약을 설명할 수 있다
+
+[실험 기록](experience-trust-followup.md#r7250-한-가지-직접-계산만으로도-새-시험의-제약을-설명할-수-있다)에서 입력과 검증 범위를 확인한다.
+
+## R7251 앞선 두 시험에서는 같은 제한의 강도가 달랐다
+
+[실험 기록](experience-trust-followup.md#r7251-앞선-두-시험에서는-같은-제한의-강도가-달랐다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -11979,7 +12043,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7224 without modifying committed files.
+# Recompute R6879–7251 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -12039,17 +12103,10 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py gemma "$GEMMA_DIR" research/results "$NEW_LATEPAIR_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_repeatlate_run.py qwen "$QWEN_DIR" research/results "$NEW_REPEATLATE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_repeatlate_run.py gemma "$GEMMA_DIR" research/results "$NEW_REPEATLATE_GEMMA_OUT"
-python research/evaluations/rtm_repair_valuelate_data.py
-python research/evaluations/rtm_repair_livevalue_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_valuelate_run.py qwen "$QWEN_DIR" research/results "$NEW_VALUELATE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_valuelate_run.py gemma "$GEMMA_DIR" research/results "$NEW_VALUELATE_GEMMA_OUT"
-python research/evaluations/rtm_repair_valuelate_policy.py
-python research/evaluations/rtm_repair_valuegrid_policy.py
-python research/evaluations/rtm_repair_writevalue_policy.py
-python research/evaluations/rtm_repair_routelimit_policy.py
-python research/evaluations/rtm_repair_livevalue_policy.py
-python research/evaluations/rtm_repair_pairedops_policy.py
-python research/evaluations/rtm_repair_onebound_policy.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_livevalue_run.py qwen "$QWEN_DIR" research/results "$NEW_LIVEVALUE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_livevalue_run.py gemma "$GEMMA_DIR" research/results "$NEW_LIVEVALUE_GEMMA_OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

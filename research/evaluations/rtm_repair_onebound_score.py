@@ -5,8 +5,8 @@ import rtm_repair_onebound_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7250, "score")
-LOCK = "LOCK7249"
-COMMIT = "COMMIT7249"
+LOCK = "9ca93fcf7c1f33643eac67f4ad74e329557bf972e5bd239defd68c2632d40623"
+COMMIT = "757288e3be27111d3a509b8ca9526edd98f02a18"
 
 
 def evaluate(diff, weight, side):
