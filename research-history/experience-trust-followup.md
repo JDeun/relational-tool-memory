@@ -47809,3 +47809,21 @@ GB10에서 과거 10,446토큰, 보정 두 조건 21,472토큰과 시험 한 조
 두 과거 사례와 전체 점수의 선택이 일치해 쓰기를 허용한 경우는 올바른 표기에서 Qwen 48개, Gemma 45개였다. 전체가 뒤집혀도 각각 48개와 45개였다. 한 입력만 뒤집히면 어느 쪽이든 각각 15개와 18개였다. 판정은 두 표시 순서의 같은 활성값에서 구했다. 합의 규칙은 저장한 쓰기와 쓰기 제거 출력을 조건에 따라 골라 재생한다.
 
 [계산 코드](../research/evaluations/rtm_repair_axisprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7075-prefix-repair-axisprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7075-prefix-repair-axisprobe-policy.npz)
+
+### R7076 출력 방향으로 바꾸자 두 모델 모두 9.84%p 올랐다
+
+주 조건에서 Qwen은 이전 방향과 쓰기 제거가 각각 50.00%, 출력 방향이 59.84%였다. Gemma는 각각 51.41%, 51.41%, 61.25%였다. 기능 쌍을 하나씩 뺀 경우의 최소 이득도 두 모델 모두 6.43%p였다. 같은 입력의 두 요청을 모두 맞힌 개수는 연결 적용 전 두 모델 모두 기존 방향에서 32쌍 중 1쌍이었다. 새 방향은 Qwen 7쌍, Gemma 8쌍이었다. 내부 전달의 개선 기준을 통과했다.
+
+그러나 직접 근사는 59.84%, 62.66%였고, 최고 직접 판독은 두 모델 모두 문자 통계 66.88%였다. 새 방향은 최고 대조보다 7.03%p, 5.63%p 뒤졌다. 직접 근사는 두 모델에서 새 방향과 각각 64개, 63개의 선택이 일치했다. 새 방향에서 차이 점수를 전달하는 효과는 대부분 외부에서도 얻을 수 있었다.
+
+과거 표기가 모두 뒤집힐 확률이 30%일 때도 새 방향은 쓰기 제거에 비해 3.09%p와 3.52%p 높았지만, 50%이면 1.41%p와 0.70%p 낮았다. 정상·한 입력 반전·전체 반전을 동일 비중으로 놓고 합의 시에만 쓴 결과는 두 고정 선택 중 높은 쪽보다 Qwen은 0.00%p, Gemma는 0.23%p 높았다. 점수를 직접 읽을 때는 각각 1.17%p와 0.00%p였다. 두 모델에서 함께 1%p 이상 개선하지 못했다. 모든 표기가 뒤집히면 세 점수의 부호도 모두 뒤집히므로 일치 여부 자체로는 이 오류를 감지할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_axisprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7076-prefix-repair-axisprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7076-prefix-repair-axisprobe-score.npz)
+
+### R7077 기존 방향과 출력 방향을 모두 기준으로 실제 변화를 검산했다
+
+[별도 구현](../research/evaluations/rtm_repair_axisprobe_check.py)에서 과거 사례와 출력 가중치 두 행으로부터 두 쓰기 방향을 다시 구했다. 실제 쓴 방향과 고정한 출력 방향 양쪽에 대한 투영을 확인했다. 이전 실행의 과거 상태와 기존 방향이 그대로임을 대조했다. 세 차례 복원, 국소 표기 반전, 우회 질문에서 각각의 기준 로짓과 최대 차이는 0이었다.
+
+판정 6,656개, 합의 여부 512개와 기대 적중률 208,000개를 검산했다. 적중률과 제외 비교, 신뢰 방식 계산의 최대 오차는 5.56×10⁻¹⁶ 미만이었다. 별도 시험 입력은 32개이고 두 문항이 각 입력을 공유한다. 대규모 독립 표본이나 운영 환경에 대한 근거로 보기는 어렵다.
+
+[계산 코드](../research/evaluations/rtm_repair_axisprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7077-prefix-repair-axisprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7077-prefix-repair-axisprobe-verify.npz)
