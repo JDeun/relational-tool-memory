@@ -44910,3 +44910,27 @@ R6653에서 판정을 바꾸는 것만으로 개선할 수 있는 범위가 작�
 - 두 모델·두 시드·강한 변화와 불규칙·두 집단의 16칸 각각에서 문구 8개 × 본문 48개 × 경로 16개를 쓴다. 켰을 때 내부 행동을 a, 직접 행동을 d, 보상 방향을 e라 하면 차이는 0.21375 × (a−d) × e다. 끄면 양쪽 모두 같은 기본 행동을 한다. 모든 사례에서 결과를 본 뒤 어느 쪽에나 유리한 공통 켜기 판정을 허용한다. 한 직접 대조 대비 내부 방식의 상한은 이 차이의 양수 부분 평균이다. 최고 직접 대조 대비 상한은 네 상한의 최솟값 이하이다. 복구 이득·원문 보호·일반 질문 기준은 완화해 상한만 구한다.
 - 각 직접 대조를 고정하고 일부 내부 행동을 가장 유리한 방향으로 바꿀 수 있다고 둔다. 각 사례에서 양수 부분의 최대 추가분을 내림차순으로 더한다. 1%p 도달에 필요한 최소 개수를 각 대조별로 구한 뒤 최댓값을 취한다. 모든 대조를 동시에 이기는 데 필요한 변경 개수의 하한이다. 1%p가 불가능하면 총개수+1을 표기한다. 대조 또한 바뀌는 새 아키텍처에는 이 하한이 적용되지 않는다.
 - R6779 판정을 먼저 고정한다. 부호를 원시 로짓 차이로 확인하고 동일한 유리한 선택을 실제 보상으로 다시 계산한다. 내림차순 경계에서 개수 하나 전후를 검산한다. 두 묶음 모두 각 모델의 모든 칸에서 공통 켜기 조절의 상한이 1%p 미만이며, 변경 하한이 칸별 사례의 2% 이상일 것으로 예상한다. 한 칸이라도 상한이 부족하면 그 문구 묶음에서 현재 행동을 유지한 공통 판정 조절만으로 내부 우위를 얻는 방안을 기각한다.
+
+### R6774 Qwen에서 새 한영 문구와 선택지 위치를 교차했다
+
+GB10의 Qwen3.5 0.8B Base를 고정했다. 지시문 단독 136개 각각에 두 표시 순서를 사용했다. 새 요청은 같은 언어의 본문과 조합해 1,536개 표시와 선택지가 없는 768개 입력을 따로 실행했다. 원본 체크포인트 버전과 11개 배열의 무결성을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6774-prefix-repair-cautious-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6774-prefix-repair-cautious-qwen.npz)
+
+### R6775 Gemma에서도 같은 순서의 입력을 기록했다
+
+같은 R6773 자료로 GB10에서 Gemma 4 E2B를 실행했다. 모델 가중치가 바뀌지 않음을 검사하고 지시문과 본문의 표현을 보존했다. 두 모델의 답을 비교하기 전 같은 본문과 이전 이력을 사용했는지 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6775-prefix-repair-cautious-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6775-prefix-repair-cautious-gemma.npz)
+
+### R6776 개발용 지시문에서만 신뢰 임계값을 정했다
+
+언어별 20쌍에서 같은 번호의 두 언어와 두 역할을 함께 빼고 20번 적합했다. 과거 확인을 무시하는 40문장의 제외 시점 점수 중 가장 높은 값과 0 중 큰 쪽을 택했다. 80개 문구로 다시 적합한 점수가 이를 넘어야 하고 공통 과제 필터도 통과해야 한다. 과거 48개 문구로 훈련한 판정은 지시문 단독 참고치로 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6776-prefix-repair-cautious-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6776-prefix-repair-cautious-policy.npz)
+
+### R6777 Qwen의 기존 판독과 같은 이력으로 선택을 기록했다
+
+GB10에서 두 학습 시드로 기억 끔, 내부 쓰기, 선형, 비선형, 내부 쓰기의 1차 근사, 별도 적합한 1차 근사, 이력 비움을 모두 실행했다. 16개 문구와 역할 조합마다 48개 본문을 평가했다. 모델 버전이 R6774와 같고 GB10의 원본 해시와 회수한 두 파일의 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_run.py) · [실험 정보](../research/results/rtm-autoresearch-6777-prefix-repair-cautious-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6777-prefix-repair-cautious-apply-qwen.npz)
