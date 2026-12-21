@@ -42,7 +42,16 @@ def capture(net, tok, ids, prompts, device, adapter, ledger, mode):
     return raw, lengths
 
 
-def measure(net, tok, ids, data, device, adapter, tic, *, physical="split"):
+def measure(
+    net, tok, ids, data, device, adapter, tic, *, physical="split", modes=layer.MODES
+):
+    if (
+        physical not in ("split", "shared")
+        or physical not in modes
+        or len(set(modes)) != len(modes)
+        or not set(modes).issubset(layer.MODES)
+    ):
+        raise ValueError("Invalid capture modes or unmatched correction")
     split = layer.GlassMemory(adapter.unit, split=True).to(device)
     shared = layer.GlassMemory(adapter.unit, split=False).to(device)
     out = {"axes": shared.axes.cpu().numpy(), "splitAxes": split.axes.cpu().numpy()}
@@ -51,7 +60,7 @@ def measure(net, tok, ids, data, device, adapter, tic, *, physical="split"):
     signs = rows(64, data["receipt"])
     np.testing.assert_array_equal(signs, rows(64))
     prompts = data["prompt"].ravel()
-    for mode in layer.MODES:
+    for mode in modes:
         ledger = shared if mode == "shared" else split
         stride = {"status": 4, "blank": 8}.get(mode, 1)
         repeat = 8 // stride
@@ -88,7 +97,17 @@ def measure(net, tok, ids, data, device, adapter, tic, *, physical="split"):
 
 
 def run(
-    name, path, root, out, device="cuda", *, source=None, start=6988, physical="split"
+    name,
+    path,
+    root,
+    out,
+    device="cuda",
+    *,
+    source=None,
+    start=6988,
+    physical="split",
+    modes=layer.MODES,
+    panels=1,
 ):
     if source is None:
         import rtm_repair_glass_data as source
@@ -104,6 +123,14 @@ def run(
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
     data = src.io.load(root / src.DEST.name, src.PINS[start])
+    shape = (64, 2) if panels == 1 else (panels, 64, 2)
+    if (
+        panels < 1
+        or data["prompt"].shape != shape
+        or data["route"].shape != shape
+        or data["receipt"].shape != (64, 2, 2)
+    ):
+        raise ValueError("Invalid prompt panels or shared receipts")
     p = root / parent.file(6899 + j, name).name
     old = src.io.load(p, src.PINS[6899 + j])
     meta = json.loads(p.read_text())
@@ -116,8 +143,6 @@ def run(
         or rev != meta["revision"]
         or ids != meta["ids"]
         or block != meta["block"]
-        or data["prompt"].shape != (64, 2)
-        or data["route"].shape != (64, 2)
     ):
         raise ValueError("Changed model or prompts")
     net.to(device)
@@ -125,7 +150,31 @@ def run(
     np.testing.assert_array_equal(adapter.unit.cpu().numpy(), old["unit"])
     versions = [p._version for p in net.parameters()]
     original = before.ordinary(net, tok, device)
-    result = measure(net, tok, ids, data, device, adapter, tic, physical=physical)
+    captures = []
+    for prompt, selector in zip(
+        data["prompt"].reshape(panels, 64, 2),
+        data["route"].reshape(panels, 64, 2),
+        strict=True,
+    ):
+        panel = {"prompt": prompt, "route": selector, "receipt": data["receipt"]}
+        captures.append(
+            measure(
+                net,
+                tok,
+                ids,
+                panel,
+                device,
+                adapter,
+                tic,
+                physical=physical,
+                modes=modes,
+            )
+        )
+    result = (
+        captures[0]
+        if panels == 1
+        else {k: np.stack([c[k] for c in captures]) for k in captures[0]}
+    )
     after = before.ordinary(net, tok, device)
     result.update(
         ordinaryError=(original - after).abs().amax(-1).numpy(),
@@ -136,13 +185,13 @@ def run(
         np.isfinite(x).all() for x in result.values()
     ):
         raise ValueError("Parameter mutation or nonfinite state")
-    counts = {m: len(result[m + "Logits"]) for m in layer.MODES}
-    counts["physical"] = 3 * len(result["promptTokens"])
+    counts = {m: panels * result[m + "Logits"].shape[-2] for m in modes}
+    counts["physical"] = 3 * result["promptTokens"].size
     tokens = {
-        m: int(result["promptTokens"].sum()) * (size // 128)
+        m: int(result["promptTokens"].sum()) * (size // result["promptTokens"].size)
         for m, size in counts.items()
     }
-    counts.update(route=len(result["routeLogits"]), ordinary=2 * len(ORDINARY))
+    counts.update(route=result["routeTokens"].size, ordinary=2 * len(ORDINARY))
     tokens.update(
         route=int(result["routeTokens"].sum()),
         ordinary=2 * sum(len(tok(p).input_ids) for p in ORDINARY),
@@ -168,7 +217,11 @@ def run(
             "forwardTokens": tokens,
             "axisSeed": layer.SEED,
             "physicalMode": physical,
-            "layout": "Flat ticket, order, d, u, z. Status omits u,z. Blank and short route omit d,u,z. Plane after two blocks uses axes for shared and splitAxes otherwise. StatusChange covers both candidate slots, Change the request. Physical steps original, z reversed, restored.",
+            "layout": (
+                "Flat ticket, order, d, u, z. Status omits u,z. Blank and short route omit d,u,z. Plane after two blocks uses axes for shared and splitAxes otherwise. StatusChange covers both candidate slots, Change the request. Physical steps original, z reversed, restored."
+                if panels == 1
+                else f"Leading dimension of {panels} panels in input order except for ordinary probes bracketing the full run. Flat ticket, order, d, u, z. Blank and route omit d,u,z. Plane after two blocks uses axes for shared and splitAxes otherwise. Physical steps original, z reversed, restored. Forward counts sum over panels."
+            ),
         },
         result,
     )
