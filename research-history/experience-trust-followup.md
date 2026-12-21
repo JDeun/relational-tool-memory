@@ -46994,3 +46994,17 @@ R6995에서 같은 문구의 차이를 상쇄해도 부호 자체가 충분히 �
 각 요청에서 두 후보가 어느 쪽에라도 등장한 문항을 제외했다. 학습 문항은 16개 요청에서 34개, 나머지 48개에서 36개다. 서로 다른 20개 배제 집합에서 문항당 두 순서와 여덟 상태 조합을 사용해 집합당 544개 또는 576개의 실행 결과를 이용했다. 세 가지 기록 모드와 두 모델 및 두 특징 집합에 대해 각각 학습했다. 한 요청을 계산할 때는 두 번의 모델 추론과 선형 판독만 쓴다. 초기 보정을 위한 실행 기록과 연산이 별도로 필요하다. 두 부호의 전달 오차가 서로 독립이라는 근사로 점수를 계산한 방법과 부호만 쓴 방법을 포함해 총 27가지 예측을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_glassfit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6997-prefix-repair-glassfit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6997-prefix-repair-glassfit-policy.npz)
+
+### R6998 부호 확률은 더 정확해졌지만 설정 예측의 채택 기준을 충족하지 못했다
+
+방향을 분리한 뒤 확률을 보정하자 Gemma에서 두 부호의 평균 브라이어 점수는 0.37834에서 0.22071로 줄었고 설정 적중률은 54.22%에서 55.58%로 1.37%p 올랐다. Qwen은 66.06%에서 65.34%로 0.72%p 떨어졌다. Gemma에서 2%p 이상 개선과 Qwen에서 0.5%p 이내 손실이라는 기준에 모두 미달해 기각했다. 기존 방향을 공유한 채 같은 보정을 쓰면 Qwen 65.68%, Gemma 59.66%였다.
+
+탐색한 변형 중 기존 방향에서 상태 부호 d를 특징에서 제외하고 보정한 두 부호만 사용하면 Qwen은 66.10%로 그대로였고 Gemma는 61.89%에서 62.46%로 올랐다. Gemma의 문항별 기대 적중률은 14개에서 오르고 6개에서 내렸다. 그러나 다섯 번째 도구가 들어간 문항을 빼면 개선 폭이 −0.14%p였다. 직접 대조 최고와의 차이는 Qwen +0.28%p, Gemma −0.63%p였다. 이 결과로는 채택할 수 없어 별도 문항에서의 검증 후보로 남겼다. 차이는 반올림 전 수치로 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_glassfit_score.py) · [실험 정보](../research/results/rtm-autoresearch-6998-prefix-repair-glassfit-score.json) · [원본 배열](../research/results/rtm-autoresearch-6998-prefix-repair-glassfit-score.npz)
+
+### R6999 두 후보를 모두 제외한 학습과 네 부호의 평균을 별도 방식으로 검산했다
+
+정규화에 쓰인 문항과 학습 대상에서 두 후보를 배제했는지 확인하고 확장된 최소제곱 문제로 계수를 구했다. 두 부호의 네 조합을 직접 합산해 2,377,728개 선택과 6,912개 문항별 설정 적중률을 검산했다. 최대 오차는 9.33×10⁻¹⁵ 이하였다. R6989와 R6990에서 저장한 결과를 이용했으며 새 보정 계수를 적용한 물리적 정정 실험은 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_glassfit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6999-prefix-repair-glassfit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6999-prefix-repair-glassfit-verify.npz)
