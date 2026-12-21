@@ -48250,3 +48250,23 @@ R7117의 결과를 확인하기 전에 별도로 정하는 시험이다. R7114�
 사전 등록 3cb3c3683f14b72028fbd58078ccd893cb5f688c에 따라 R7108의 평가 절차를 유지한다. 기존 13단계에 잘못된 한쪽만 남은 두 조건과 정정을 추가했다. 재검사가 잘못된 경우의 선택을 반대 표기에서 추정하지 않고 직접 얻기 위해서다.
 
 [계산 코드](../research/evaluations/rtm_repair_farbank_data.py) · [실험 정보](../research/results/rtm-autoresearch-7117-prefix-repair-farbank-data.json) · [원본 배열](../research/results/rtm-autoresearch-7117-prefix-repair-farbank-data.npz)
+
+### R7118 Qwen에서 보류한 뒤 남은 한쪽이 틀린 경우도 실행했다
+
+GB10에서 a8a95a95 코드를 사용했다. 과거 인코딩 3,549토큰, 표시 순서 두 가지를 포함해 단계당 37,656토큰을 처리했다. 12번과 22번 블록 직전의 정상 결합 쓰기는 각 위치 상태 크기의 평균 88.43%와 1.41%였다. 전후 우회 검사와 16단계에 약 158초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_farbank_run.py) · [실험 정보](../research/results/rtm-autoresearch-7118-prefix-repair-farbank-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7118-prefix-repair-farbank-qwen.npz)
+
+### R7119 Gemma의 키와 값 재사용 전 위치와 답변 위치에 기록했다
+
+GB10에서 같은 a8a95a95 코드로 과거 인코딩 3,783토큰, 단계당 38,296토큰을 처리했다. 14번과 33번 블록 직전의 정상 결합 쓰기는 각 위치 상태 크기의 평균 110.46%와 1.41%였다. 전후 우회 검사와 16단계에 약 166초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_farbank_run.py) · [실험 정보](../research/results/rtm-autoresearch-7119-prefix-repair-farbank-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7119-prefix-repair-farbank-gemma.npz)
+
+### R7120 두 모델의 새 연산 예측과 후속 검사 정책의 결정을 함께 고정했다
+
+한 표 차이 이내인 요청은 128개 중 38개다. 희소 문자 계산과 실제 내부 모듈의 점수 차이는 최대 1.27×10⁻¹³ 이하였다. 가중치와 쓰기 부호는 모두 일치했다. 첫째 또는 둘째 과거 입력을 보류한 상태에서 남은 기록을 반전했다. 이전 선택의 부호를 단순히 바꾼 것과 Qwen에서는 19건과 16건, Gemma에서는 11건과 6건이 달랐다. 이후 검사에서는 각 표기 상태에서 얻은 실제 선택을 사용한다.
+
+세 번째 쌍만 반대로 바꾸면 해당 16건 중 각각 13건과 16건에서 선택이 달라졌다. 다른 쌍은 영향을 받지 않았다. 국소 변경 뒤 정정, 한쪽만 남은 오류 뒤 정정, 일반 질문 24개의 우회 실행 전후 모두 로짓과 선택이 같았다. R7123의 모든 분기별 선택도 R7121과 R7124 채점 전에 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_farbank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7120-prefix-repair-farbank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7120-prefix-repair-farbank-policy.npz)
