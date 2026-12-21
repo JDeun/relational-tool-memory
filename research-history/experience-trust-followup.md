@@ -46691,3 +46691,17 @@ R6962에서 원본을 그대로 반복하면 오류도 반복될 수 있었다. 
 한 묶음에서 음의 부호가 몇 개였는지 세고, 그 개수에 해당하는 묶음 수를 기록했다. 공통 오류를 고려하거나 독립만 가정한 사후확률은 새로운 혼합 환경 E의 확률을 보지 않고 계산했다. 설정 예측 점수는 두 환경의 판독 점수 사이를 각 사후확률로 보간한다.
 
 [계산 코드](../research/evaluations/rtm_repair_probegroups_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6964-prefix-repair-probegroups-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6964-prefix-repair-probegroups-policy.npz)
+
+### R6965 공통 오류를 고려하면 여덟 상황에서 여덟 건씩 검사할 때 환경 판별의 손실이 줄었다
+
+과거 검사 64회를 8개 상황에 8개씩 썼다. A와 B가 반반일 때 공통 오류를 고려한 규칙의 환경 구별 적중률은 96.78%로, 두 건씩 묶고 독립을 가정한 경우보다 14.49%p 높았다. 같은 8개씩 구성에서 A와 D 비교는 49.22%에서 87.39%, 추정에 넣지 않은 E와 A 비교는 70.90%에서 80.91%로 올랐다. A와 B 비교에서 독립만 가정하면 98.23%였다.
+
+A와 D에서 내부 판독의 최종 설정 적중률은 공통 오류를 고려했을 때 Qwen 63.46%, Gemma 61.59%였다. 같은 배분에서 독립만 가정했을 때보다 0.08%p, 0.19%p 올랐다. 세 비교 균등 평균에서 주 비교는 63.45%와 61.60%로 최고 대조보다 0.44%p와 2.29%p 낮았다. 환경 구분에 대한 예측은 맞았지만 내부 우위 기준에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_probegroups_score.py) · [실험 정보](../research/results/rtm-autoresearch-6965-prefix-repair-probegroups-score.json) · [원본 배열](../research/results/rtm-autoresearch-6965-prefix-repair-probegroups-score.npz)
+
+### R6966 묶음별 신호 확률과 모든 판정을 직접 합산해 구간별 계산을 확인했다
+
+정수 다항식으로 23,812개 집계표의 확률을 구했다. 각 사후확률에서 선택을 계산해 판정 경계로 구간을 나눈 적분과 대조했다. 문항별 기대 적중률 43,008개, 집계표 확률, 사후확률과 환경 선택률의 최대 차이는 5.67×10⁻¹⁵ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_probegroups_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6966-prefix-repair-probegroups-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6966-prefix-repair-probegroups-verify.npz)
