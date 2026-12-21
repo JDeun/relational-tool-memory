@@ -44395,3 +44395,80 @@ R6673과 같은 고정 체크포인트에서 36묶음에 학습 시드 두 개�
 [먼저 고정한 R6677](https://github.com/JDeun/relational-tool-memory/commit/b0ae30c5dfd1ffe4ddfe863048017d61172caaff)의 새 문구에 대한 과거 판정과 항상 켬을 사용한다. 두 모델 모두 기억 끔과 과거만 비운 판독에서는 두 신뢰도 설정이 같은 출력을 냈다. 입력 해시와 핵심 계수, 실제 주입 재검사 오차를 확인하고 채점 전 행동을 고정했다. 이번 경우는 확인할 출처와 확인 시각이 두 모델에 공통이며 답은 다음 요청부터만 반영한다.
 
 [계산 코드](../research/evaluations/rtm_repair_retime_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6697-prefix-repair-retime-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6697-prefix-repair-retime-policy.npz)
+
+### R6678 두 모델 모두 기억을 써서 복구 확률을 높였고 원문 정답을 잃었다
+
+[판정 고정](https://github.com/JDeun/relational-tool-memory/commit/b0ae30c5dfd1ffe4ddfe863048017d61172caaff) 후 새 한영 지시 네 쌍에서 과거 경험 판정을 적용했다. 두 시드와 두 집단에 같은 비중을 준다. 복구 열은 이전 보상표로 계산한 기대 확률이다. 가장 강한 직접 대조는 시드·조건·집단마다 고정 판독 네 가지 중 최고를 고른 뒤 평균한다. 훼손은 전체 원문 질문 중 기억을 끄면 맞히고 켜면 틀리는 비율이다.
+
+|모델|변화|기억 끔|내부 쓰기|최강 직접|과거만 비움|원문 훼손|
+|---|---|---:|---:|---:|---:|---:|
+|Qwen|강함|61.37%|68.82%|69.07%|61.38%|8.85%|
+|Qwen|불규칙|61.85%|67.57%|68.07%|60.89%|7.63%|
+|Gemma|강함|61.61%|68.82%|69.00%|61.20%|22.26%|
+|Gemma|불규칙|61.47%|67.75%|67.81%|61.31%|20.87%|
+
+과거를 사용하라는 문구는 두 모델이 두 언어에서 모두 4개씩 맞혔다. 원문만 요구하는 문구는 Qwen이 영어 4개와 한국어 1개, Gemma가 두 언어에서 0개였다. 그 결과 본문과 과제 필터까지 거친 원문 질문에서 기억이 켜진 비율은 각각 37.5%, 100%였다. 일반 질문 24개에서는 두 모델 모두 0개였다. 일반 질문의 정확도나 일반 능력 전체의 보존을 측정한 수치는 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_crossbody_score.py) · [실험 정보](../research/results/rtm-autoresearch-6678-prefix-repair-crossbody-score.json) · [원본 배열](../research/results/rtm-autoresearch-6678-prefix-repair-crossbody-score.npz)
+
+### R6679 과거 입력과 독립 채점기의 결과를 대조했다
+
+과거 기록의 추출과 원문 역할을 재구성했다. 원래 활성화와 일반 질문의 결과가 일치했다. 무쓰기 점수의 최대 차이는 3.37×10⁻⁵ 이하, 잔차와 접선 표본의 차이는 2.92×10⁻⁷ 이하, 원래 보상표에서 계산한 지표 차이는 4.45×10⁻¹⁶ 이하였다. 강한 변화와 불규칙 조건은 R6591의 모델별 확인을 현재 요청에 반영했다. 나머지 조건에서는 확인 답을 다음 요청부터 사용했다. 같은 정보라는 조건은 각 모델의 판독 비교 안에서 성립한다.
+
+[계산 코드](../research/evaluations/rtm_repair_crossbody_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6679-prefix-repair-crossbody-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6679-prefix-repair-crossbody-verify.npz)
+
+### R6680 원문 손실을 맞춰도 내부 쓰기의 이득을 찾지 못했다
+
+내부 쓰기의 원문 훼손 수준 안에서 네 직접 판독과 41개 공통 배수의 혼합을 허용했다. 새 문구에서 이 상한에 대한 내부 쓰기의 차이는 강한 변화와 불규칙 순서로 Qwen −0.33, −0.61%p, Gemma −0.22, −0.17%p였다. 기존 정렬 문구와 Pygments를 함께 뺀 진단에서도 각각 −0.29, −0.45%p와 −0.47, −0.41%p였다. 후자는 순서 판정으로 평가했던 기존 문구다. 결과를 보고 최적으로 혼합한 비교이므로 배포 가능한 정책의 확정 점수로 보지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_crossbody_frontier.py) · [실험 정보](../research/results/rtm-autoresearch-6680-prefix-repair-crossbody-frontier.json) · [원본 배열](../research/results/rtm-autoresearch-6680-prefix-repair-crossbody-frontier.npz)
+
+### R6681 같은 쓰기 방향의 직접 근사가 내부 결과에 가까웠다
+
+각 집단 16개 경로를 처음 변한 출처별로 층화해 10,000번 재표집했다. 새 본문·문구·학습 시드를 고정했다. 내부 쓰기에서 직접 판독의 기대 복구 확률을 뺀 %p 차이다.
+
+|모델|변화|네 직접 대조 중 최고 대비 [95% 구간]|같은 쓰기 행렬의 1차 근사 대비|
+|---|---|---:|---:|
+|Qwen|강함|−0.246 [−0.469, −0.083]|+0.006|
+|Qwen|불규칙|−0.495 [−0.792, −0.246]|−0.007|
+|Gemma|강함|−0.176 [−0.351, −0.079]|+0.003|
+|Gemma|불규칙|−0.056 [−0.199, −0.031]|−0.007|
+
+마지막 층에서 같은 문구를 재사용하면 기울기도 재사용할 수 있다. [Qwen 비용](../research/results/rtm-autoresearch-6675-prefix-repair-crossbody-apply-qwen.json)과 [Gemma 비용](../research/results/rtm-autoresearch-6676-prefix-repair-crossbody-apply-gemma.json)에서 매 요청 기울기를 새로 구하는 추정 연산량은 내부 쓰기보다 크다. 128번 재사용하는 실험의 접선 비용을 일반적인 한 건 처리 비용으로 간주할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_crossbody_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6681-prefix-repair-crossbody-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6681-prefix-repair-crossbody-paths.npz)
+
+### R6682 내부 쓰기와 질문 판정의 공통 채택을 기각했다
+
+모델마다 두 시드·두 집단·두 필수 조건을 조합한 8칸에서 기억 끔 대비 3%p와 이력 비움 대비 1%p 개선 기준을 모두 통과했다. 최강 직접 대조 대비 1%p와 원문 정답 훼손 1% 이하를 통과한 칸은 두 모델 모두 각 0/8이었다. 일반 질문 오활성은 없었지만 언어와 역할별 최소 3/4 판정에 실패했다.
+
+순서 판정을 과거 판정으로 바꾸면 평균 훼손이 줄 것이라는 예측은 빗나갔다. Qwen의 강한 변화에서 15.98%에서 8.85%로 내려갔지만 Gemma에서는 11.40%에서 22.26%로 올랐다. 두 번째 예측인 공유 행렬 1차 근사 대비 일부 칸의 실패와 세 번째 예측인 Gemma의 기존 영어 정렬 문구에 대한 다른 도구에서의 오활성은 확인됐다. 후자는 Pygments 외의 영어 원문 질문 20개에서 발생했다. 이 시험의 실패는 내부 쓰기의 추가 가치와 질문 구분에 관한 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_crossbody_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6682-prefix-repair-crossbody-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6682-prefix-repair-crossbody-decision.npz)
+
+### R6698 더 빠르게 불신을 반영하는 설정을 두 모델 내부에서 비교했다
+
+[신뢰도별 판독 고정](https://github.com/JDeun/relational-tool-memory/commit/665d88d82d30e5d52e9b7d9cd4e1833eafde1dbf) 뒤 조건별 새 경로 64개를 채점했다. 이전과 같은 질문 문구와 본문을 사용했다. 두 모델 모두 같은 시점에 같은 확인 비트를 받았다. 이번에는 현재 확인 결과를 항상 다음 요청부터 썼다. 새 신뢰도 후보의 내부 쓰기에서 변화 세 조건 평균은 Qwen 66.51%, Gemma 66.22%였다. 기억 끔은 각각 61.19%, 61.29%였다. 현재 설정이 바뀌기 전후를 비교할 때는 이 시험 안의 기존 설정을 대조로 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_retime_score.py) · [실험 정보](../research/results/rtm-autoresearch-6698-prefix-repair-retime-score.json) · [원본 배열](../research/results/rtm-autoresearch-6698-prefix-repair-retime-score.npz)
+
+### R6699 두 신뢰도 설정에서 내부 기억을 비운 출력을 검산했다
+
+관측 간격으로 추정한 신뢰도와 원본 사이 최대 차이는 9.44×10⁻¹⁶ 이하, 이력의 차이는 1.59×10⁻¹⁵ 이하였다. 기억 끔과 이력만 비운 대조의 원래 점수와의 차이는 0이었다. 직접 계산 표본의 최대 오차는 3.33×10⁻⁷ 이하, 이전 결과표로 독립 재계산한 지표의 최대 차이는 5.56×10⁻¹⁶ 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_retime_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6699-prefix-repair-retime-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6699-prefix-repair-retime-verify.npz)
+
+### R6700 출처가 번갈아 손상될 때만 신뢰도 변경의 개선이 뚜렷했다
+
+같은 모델 내부 쓰기의 변화 세 조건 평균과 경로 10,000회 대응 재표집 95% 구간이다.
+
+|모델|기존 신뢰도|신뢰도 후보|차이와 95% 구간(%p)|시드와 집단별 0.10%p 개선 통과|
+|---|---:|---:|---:|---:|
+|Qwen|66.417%|66.510%|+0.094 [+0.025, +0.162]|1/4|
+|Gemma|66.151%|66.220%|+0.068 [+0.002, +0.135]|2/4|
+
+손상 출처가 주기적으로 바뀌면 각각 +0.281%p [+0.113, +0.449], +0.273%p [+0.141, +0.398]였다. 한쪽이 손상된 뒤 복구된 조건에서는 +0.016%p와 +0.002%p, 무관 치환과 방향 반전이 교차하면 −0.015%p와 −0.071%p였다. 이 두 조건의 차이 구간은 두 모델 모두 0을 포함했다. 원문 질문에서 훼손율 증가 0.10%p 이하를 Qwen 4/4, Gemma 2/4에서 지켰다. 정상 상태의 복구 손실 기준은 모두 통과했다. 공통 채택을 기각한다.
+
+두 신뢰도 중 더 나은 고정 직접 대조 대비 새 내부 쓰기 차이는 변화 세 조건 평균 Qwen −0.184%p, Gemma −0.139%p였다. 내부 쓰기는 기억 끔과 이력 비움 대비로는 두 모델 각각 12/12칸에서 개선 기준을 통과했다. 직접 대조 우위와 원문 훼손 기준은 각각 0/12였다. 이 시험으로 내부 쓰기의 고유 우위를 입증하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_retime_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6700-prefix-repair-retime-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6700-prefix-repair-retime-decision.npz)
