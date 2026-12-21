@@ -9500,6 +9500,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7276-표기-변경-시-두-기록을-복귀시킬-경로와-반대-경로를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7274 한 기록만 제외하는 규칙은 오류가 남은 조건에서 이득을 얻었지만 전체 점수는 낮았다
+
+[실험 기록](experience-trust-followup.md#r7274-한-기록만-제외하는-규칙은-오류가-남은-조건에서-이득을-얻었지만-전체-점수는-낮았다)에서 입력과 검증 범위를 확인한다.
+
+## R7275 국소 수정 뒤 선택이 복원됐고 두 기록이 모두 정확할 때의 손해가 확인됐다
+
+[실험 기록](experience-trust-followup.md#r7275-국소-수정-뒤-선택이-복원됐고-두-기록이-모두-정확할-때의-손해가-확인됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7277 정정 시 둘 다 복귀시키면 일부 손실만 줄었다
+
+[실험 기록](experience-trust-followup.md#r7277-정정-시-둘-다-복귀시키면-일부-손실만-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R7278 다섯 동작을 모두 허용해도 Gemma에서는 이번 목표 차이를 낼 수 없었다
+
+[실험 기록](experience-trust-followup.md#r7278-다섯-동작을-모두-허용해도-gemma에서는-이번-목표-차이를-낼-수-없었다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12209,6 +12225,10 @@ python research/evaluations/rtm_repair_retake_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reweigh_run.py gemma "$GEMMA_DIR" research/results "$NEW_REWEIGH_GEMMA_OUT"
 python research/evaluations/rtm_repair_reweigh_policy.py
 python research/evaluations/rtm_repair_recommit_policy.py
+python research/evaluations/rtm_repair_reweigh_score.py
+python research/evaluations/rtm_repair_reweigh_verify.py
+python research/evaluations/rtm_repair_recommit_score.py
+python research/evaluations/rtm_repair_recommit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

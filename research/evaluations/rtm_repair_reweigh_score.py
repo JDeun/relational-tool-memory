@@ -5,8 +5,8 @@ import rtm_repair_reweigh_policy as p
 
 io, PINS, src = p.io, p.PINS, p.src
 DEST = src.file(7274, "score")
-LOCK = "LOCK7273"
-COMMIT = "COMMIT7273"
+LOCK = "0b6654ee034814f30a463b3375ec34eba97d5ce2ef92b423f11800b77079611b"
+COMMIT = "583397a9bd3a8380ac40d93a783f332590b97a44"
 GAPS = (
     "off",
     "relation",

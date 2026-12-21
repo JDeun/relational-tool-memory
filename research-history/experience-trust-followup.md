@@ -49775,3 +49775,31 @@ Gemma 4 E2B에서 같은 17조건을 약 197초에 수집했다. 사례 투영�
 검사 전후 표기가 같은지에 따라 두 입력을 함께 쓰거나 원래 규칙을 유지했다. 정답을 아는 선택기의 비교에는 미사용·관계·결합·첫 입력·둘째 입력의 다섯 동작을 허용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_recommit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7276-prefix-repair-recommit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7276-prefix-repair-recommit-policy.npz)
+
+### R7274 한 기록만 제외하는 규칙은 오류가 남은 조건에서 이득을 얻었지만 전체 점수는 낮았다
+
+정상 기록의 128문항에서 미사용은 Qwen 69개와 Gemma 67개, 관계만 쓰면 107개와 108개, 관계와 사례를 함께 쓰면 107개와 109개였다. 항상 두 기록을 사용한 직접 계산 81개 설정 중 최고는 110개와 111개였다. 배율 2와 1의 비교값은 두 모델 모두 108개였다.
+
+기준 검사를 포함한 총검사는 주 분포에서 평균 46.02회였다. 두 기록을 모두 쓴 비율은 93.89%, 하나만 쓴 비율은 3.01%, 쓰기를 끈 비율은 3.10%였다. 새 규칙의 기대 정답률은 Qwen 73.72%, Gemma 74.72%였고, 항상 두 입력을 결합하면 각각 73.97%, 74.91%였다. 같은 규칙을 따른 직접 최고는 75.76%와 75.81%였다. 두 모델 모두 기준 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweigh_score.py) · [실험 정보](../research/results/rtm-autoresearch-7274-prefix-repair-reweigh-score.json) · [원본 배열](../research/results/rtm-autoresearch-7274-prefix-repair-reweigh-score.npz)
+
+### R7275 국소 수정 뒤 선택이 복원됐고 두 기록이 모두 정확할 때의 손해가 확인됐다
+
+검사 후 오류가 하나 남으면 새 규칙은 두 입력을 늘 결합할 때보다 전체 기대 정답률에 Qwen +0.046%p, Gemma +0.076%p, 두 개 남으면 +0.449%p와 +0.440%p를 기여했다. 두 기록이 맞는 경우 기여분은 −0.745%p와 −0.712%p였다. 하나만 남기는 경우에 덜 믿는 입력으로 교체한 대조보다 전체에서 각각 0.027%p와 0.009%p 앞섰으나 연산 한 쌍을 제외하면 뒤집힐 수 있었다.
+
+검사 결과, 표시 순서별 투영, 실제로 사용한 부호, 17단계의 쓰기와 내부·직접 표결을 재계산했다. 두 모델에서 세 번째 연산의 국소 반전과 복원은 예상 출력과 로짓 오차 및 선택 차이가 모두 0이었다. 일반 질문 24개에서 개입 전과 해제 후 잔여 변화도 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweigh_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7275-prefix-repair-reweigh-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7275-prefix-repair-reweigh-verify.npz)
+
+### R7277 정정 시 둘 다 복귀시키면 일부 손실만 줄었다
+
+검사로 표기가 바뀐 비율은 21.42%, R7270에서 선택한 동작이 달라진 비율은 4.78%였다. 이때 두 입력을 모두 복귀시키면 Qwen은 73.92%, Gemma는 74.83%였다. 기존 규칙보다 각각 0.20%p와 0.11%p 높지만 항상 두 기록을 결합할 때보다 0.05%p와 0.08%p 낮았다. 이 복귀 규칙도 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_recommit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7277-prefix-repair-recommit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7277-prefix-repair-recommit-score.npz)
+
+### R7278 다섯 동작을 모두 허용해도 Gemma에서는 이번 목표 차이를 낼 수 없었다
+
+직접 설정별로 각 경로와 문항에서 내부 방식을 가장 유리하게 고르는 상한을 검산했다. 82개 설정을 모두 앞설 폭은 Qwen에서 2.285%p 미만, Gemma에서는 0.734%p 미만이었다. Gemma에서는 다섯 동작의 선택만으로 1%p에 닿을 수 없다. Qwen의 상한은 실제로 그만큼 이길 수 있다는 보장이 없다. 주 분포와 현재 다섯 동작, 그리고 동작을 따라가는 직접 계산에만 적용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_recommit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7278-prefix-repair-recommit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7278-prefix-repair-recommit-verify.npz)
