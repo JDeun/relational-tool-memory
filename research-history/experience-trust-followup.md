@@ -47133,3 +47133,21 @@ R7010의 개발용 채점 전에 별도 시험의 방법과 기준도 고정한�
 방위각, 의류 조합, 요일, 들여쓰기, 파일명 분리, 성장 배수, 인접한 측정값의 변화, 명단 추출을 사용한다. 보정용과 개발용 문항에서 입력, 출력 및 요청을 재사용하지 않았다. 두 부호를 읽는 계수는 R7000, 도구를 선택하는 계수는 R7009에서 가져왔다. 부호가 미세한 경우까지 R7003과 동일한 정의로 처리하도록 0과 정확히 같을 때만 동률로 두었다. R7009의 모든 저장 배열이 바뀌지 않았음을 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_rolepanel_data.py) · [실험 정보](../research/results/rtm-autoresearch-7012-prefix-repair-rolepanel-data.json) · [원본 배열](../research/results/rtm-autoresearch-7012-prefix-repair-rolepanel-data.npz)
+
+### R7013 별도 요청에서 Qwen의 기록과 대조 조건을 실행했다
+
+GB10에서 80.60초 동안 12번 블록에 기록하고 14번 블록에서 읽었다. 기존 방향 공유, 별도 방향, 증거만 기록은 각각 1,024행이었다. 두 표시를 바꿔 같은 요청을 물었고 기록 제거 조건과 짧은 질문은 각각 128행이었다. 실제 부호를 바꾸고 되돌릴 때는 별도로 384행을 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_rolepanel_run.py) · [실험 정보](../research/results/rtm-autoresearch-7013-prefix-repair-rolepanel-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7013-prefix-repair-rolepanel-qwen.npz)
+
+### R7014 같은 연산과 요청으로 Gemma의 기록과 정정을 실행했다
+
+GB10에서 181.13초 동안 14번 블록에 기록하고 16번 블록에서 읽었다. 실행 조건과 행 수는 Qwen과 같았다. 전송한 두 모델의 실행 정보와 원본 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_rolepanel_run.py) · [실험 정보](../research/results/rtm-autoresearch-7014-prefix-repair-rolepanel-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7014-prefix-repair-rolepanel-gemma.npz)
+
+### R7015 별도 64문항에서 변경하지 않은 보정 계수로 예측을 고정했다
+
+두 백본과 21가지 판독, 25개 경로 신뢰도에서 선택과 역할 점수를 고정했다. 신뢰도 +0.9의 실제 부호 반전에서 Qwen은 38개, Gemma는 31개의 설정 선택이 달라졌다. 원래 질문의 대상은 변하지 않았지만 Gemma는 도구 선택도 한 건 달라졌다. 다시 정정하자 두 모델에서 도구와 설정이 원래대로 복원됐고 우회 질문 여섯 개의 선택과 로짓도 유지됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_rolepanel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7015-prefix-repair-rolepanel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7015-prefix-repair-rolepanel-policy.npz)
