@@ -46597,3 +46597,17 @@ R6952를 보고 설계한 탐색이다. 같은 질문과 GB10 실행을 다시 �
 두 부호를 모두 뒤집어도 곱인 개입 결과는 유지된다. 질문의 표현과 개별 기록은 그대로 뒀다. 표시를 바꾸지 않는 진단은 R6945와 같이 첫 실행의 요청 대상 점수를 유지하고 두 표시가 다른 조건에서는 점수 차이를 2로 나눴다.
 
 [계산 코드](../research/evaluations/rtm_repair_relayflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6954-prefix-repair-relayflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6954-prefix-repair-relayflip-policy.npz)
+
+### R6955 기록의 방향을 번갈아 쓰자 두 모델 모두 설정 예측이 개선됐다
+
+기존 덧셈으로 두 번 쓰되 두 번째 방향을 뒤집으면 두 부호 복원율은 Qwen 100%와 100%, Gemma 91.60%와 93.16%였다. 최종 기대 적중률은 66.17%와 67.38%였다. 두 실행에서 같은 방향으로 쓴 R6952 덧셈보다 9.83%p와 2.91%p 높았다. 두 모델 모두 2%p 이상 오를 것이라는 예측은 맞았다. Gemma의 부호 복원율은 95%에 미달했다.
+
+개입 결과를 잘못 쓰면 51.67%와 52.67%로 하락했다. 동일한 요청 대상 판독에 정확한 두 부호를 직접 전달했을 때와의 차이는 Qwen 0.00%p, Gemma −1.94%p로 둘 다 1%p 이내일 것이라는 예측은 빗나갔다. 정상 대조 중 최고보다 1.26%p와 2.80%p 뒤졌고 여덟 삭제 비교에서도 모두 열세였다.
+
+[계산 코드](../research/evaluations/rtm_repair_relayflip_score.py) · [실험 정보](../research/results/rtm-autoresearch-6955-prefix-repair-relayflip-score.json) · [원본 배열](../research/results/rtm-autoresearch-6955-prefix-repair-relayflip-score.npz)
+
+### R6956 후보와 쓰기 방향을 각 축에서 바꿔 실제 조합과 채점을 확인했다
+
+부호 32,768개와 선택 16,384개를 두 축 투영 및 최종 판독값에서 별도 재구성했다. 잠재 상태별 기대 적중률 16,384개와 평균 및 부호 복원율의 최대 오차는 1.12×10⁻¹⁶ 미만이었다. 새 표본은 추가하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_relayflip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6956-prefix-repair-relayflip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6956-prefix-repair-relayflip-verify.npz)
