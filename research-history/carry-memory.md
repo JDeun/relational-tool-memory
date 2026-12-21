@@ -6436,6 +6436,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6508-상충할-때의-이득은-실제-우선-항목과-다른-출처를-고른-경우에-생겼다)에서 상충·일치별 이득이 생기는 요청 집단을 확인한다.
 
+## R6509 각 요청에 같은 기대 조회 비용을 배정했다
+
+[검증 기록](experience-trust-followup.md#r6509-각-요청에-같은-기대-조회-비용을-배정했다)에서 영향도와 상충을 결합한 확률 및 요청별 예산을 확인한다.
+
+## R6510 같은 요청 안에서 상충을 우선하면 조치 점수가 더 높았다
+
+[검증 기록](experience-trust-followup.md#r6510-같은-요청-안에서-상충을-우선하면-조치-점수가-더-높았다)에서 네 확인 시점과 내부 및 외부 대조를 확인한다.
+
+## R6511 지시쌍과 이력 표본을 바꿔 본 민감도를 계산했다
+
+[검증 기록](experience-trust-followup.md#r6511-지시쌍과-이력-표본을-바꿔-본-민감도를-계산했다)에서 지시쌍 제외와 이력 재추출의 민감도를 확인한다.
+
+## R6512 실제 부호를 순회해 두 판독의 점수와 조회 횟수를 검산했다
+
+[검증 기록](experience-trust-followup.md#r6512-실제-부호를-순회해-두-판독의-점수와-조회-횟수를-검산했다)에서 독립 합산과 조치 개선 기준을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8701,6 +8717,10 @@ python research/evaluations/rtm_repair_recheck_score.py
 # PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_recheck_verify.py
 python research/evaluations/rtm_repair_recheck_detect.py
 python research/evaluations/rtm_repair_recheck_value.py
+python research/evaluations/rtm_repair_allocation_policy.py
+python research/evaluations/rtm_repair_allocation_score.py
+python research/evaluations/rtm_repair_allocation_uncertainty.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_allocation_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
