@@ -9244,6 +9244,62 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7222-검사-두-번이-같이-틀리는-빈도를-반영하는-교정을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7205 사례를 더한 이득은 작아졌고 Gemma에서는 도구에 따라 뒤집혔다
+
+[실험 기록](experience-trust-followup.md#r7205-사례를-더한-이득은-작아졌고-gemma에서는-도구에-따라-뒤집혔다)에서 입력과 검증 범위를 확인한다.
+
+## R7206 새 연산에서 44단계와 국소 복원을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7206-새-연산에서-44단계와-국소-복원을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7208 모든 기록을 확인한 뒤에도 직접 대조를 앞서지 못했다
+
+[실험 기록](experience-trust-followup.md#r7208-모든-기록을-확인한-뒤에도-직접-대조를-앞서지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7209 새 함수의 실제 응답과 일곱 교정 규칙을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7209-새-함수의-실제-응답과-일곱-교정-규칙을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7211 선택 검사의 비용과 오표기 기준은 새 연산에서도 통과했다
+
+[실험 기록](experience-trust-followup.md#r7211-선택-검사의-비용과-오표기-기준은-새-연산에서도-통과했다)에서 입력과 검증 범위를 확인한다.
+
+## R7212 관측에 따라 멈추는 경로와 동일한 예산의 고정 배분을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7212-관측에-따라-멈추는-경로와-동일한-예산의-고정-배분을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7214 두 배율을 따로 고르면 Gemma의 직접 계산 최고가 3개 늘었다
+
+[실험 기록](experience-trust-followup.md#r7214-두-배율을-따로-고르면-gemma의-직접-계산-최고가-3개-늘었다)에서 입력과 검증 범위를 확인한다.
+
+## R7215 중립 출력과 쓰기 전 상태로 직접 대조를 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r7215-중립-출력과-쓰기-전-상태로-직접-대조를-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7217 기록의 정확도를 구분했지만 기억 쓰기를 단계별로 줄이면 정답률도 줄었다
+
+[실험 기록](experience-trust-followup.md#r7217-기록의-정확도를-구분했지만-기억-쓰기를-단계별로-줄이면-정답률도-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R7218 미관측 응답을 제외하고 기억 사용 확률과 후속 결과를 재구성했다
+
+[실험 기록](experience-trust-followup.md#r7218-미관측-응답을-제외하고-기억-사용-확률과-후속-결과를-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R7220 기준 검사를 모두 없애면 비용은 줄지만 오표기 증가가 한도를 넘었다
+
+[실험 기록](experience-trust-followup.md#r7220-기준-검사를-모두-없애면-비용은-줄지만-오표기-증가가-한도를-넘었다)에서 입력과 검증 범위를 확인한다.
+
+## R7221 기준 쌍의 수를 바꾼 여섯 조건과 예산 이하의 고정 배분을 확인했다
+
+[실험 기록](experience-trust-followup.md#r7221-기준-쌍의-수를-바꾼-여섯-조건과-예산-이하의-고정-배분을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R7223 불일치 빈도가 같은 환경에서 함께 틀린 횟수를 쓰자 오표기가 줄었다
+
+[실험 기록](experience-trust-followup.md#r7223-불일치-빈도가-같은-환경에서-함께-틀린-횟수를-쓰자-오표기가-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R7224 불일치와 공동 오류의 결합 빈도로 153개 가능한 관측을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7224-불일치와-공동-오류의-결합-빈도로-153개-가능한-관측을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11879,7 +11935,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7200 without modifying committed files.
+# Recompute R6879–7224 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11937,16 +11993,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_querybank_run.py gemma "$GEMMA_DIR" research/results "$NEW_QUERYBANK_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py qwen "$QWEN_DIR" research/results "$NEW_LATEPAIR_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py gemma "$GEMMA_DIR" research/results "$NEW_LATEPAIR_GEMMA_OUT"
-python research/evaluations/rtm_repair_repeatlate_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_repeatlate_run.py qwen "$QWEN_DIR" research/results "$NEW_REPEATLATE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_repeatlate_run.py gemma "$GEMMA_DIR" research/results "$NEW_REPEATLATE_GEMMA_OUT"
-python research/evaluations/rtm_repair_repeatlate_policy.py
-python research/evaluations/rtm_repair_repeattrust_policy.py
-python research/evaluations/rtm_repair_repeatstop_policy.py
-python research/evaluations/rtm_repair_gainpair_policy.py
-python research/evaluations/rtm_repair_useagain_policy.py
-python research/evaluations/rtm_repair_pricecal_policy.py
-python research/evaluations/rtm_repair_twinrisk_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

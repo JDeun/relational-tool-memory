@@ -49245,3 +49245,101 @@ R7210 주 가격에서 실제로 확인한 관측까지만 사용해 교정 후 
 16쌍의 확인된 기준에서 두 부호의 불일치 수와 둘 다 틀린 수의 조합은 153개다. 각 조합에서 네 교정 규칙과 최종 표기를 고정했다. 추정 가설은 오류율 10%, 20%, 30%다. 12.5%와 27.5%에서의 성능을 주 비교로 사용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_twinrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7222-prefix-repair-twinrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7222-prefix-repair-twinrisk-policy.npz)
+
+### R7205 사례를 더한 이득은 작아졌고 Gemma에서는 도구에 따라 뒤집혔다
+
+표기가 정확한 128문항에서 Qwen과 Gemma 순으로 미수정 63개와 62개, d만 쓸 때 96개와 100개, d+ed는 100개와 102개였다. 두 모델 모두 7개를 고치고 각각 3개와 5개를 잃었다. 사례 방향을 반대로 쓰면 각각 97개였다. 한 연산씩 제외하면 관계만 쓸 때와의 차이가 최소 +3개와 −1개였다. Gemma는 두 단어의 문자 중복도 비교를 뺐을 때 뒤졌다.
+
+기존 직접 대조 최고는 104개와 102개였다. 주 후보 d+ed는 이 조건에서 Qwen이 4개 뒤졌고 Gemma는 동률이었다. u+e는 각각 94개와 97개였다. 두 내부 후보 모두 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatlate_score.py) · [실험 정보](../research/results/rtm-autoresearch-7205-prefix-repair-repeatlate-score.json) · [원본 배열](../research/results/rtm-autoresearch-7205-prefix-repair-repeatlate-score.npz)
+
+### R7206 새 연산에서 44단계와 국소 복원을 검산했다
+
+[공통 검증기](../research/evaluations/rtm_repair_latepair_verify.py)로 중립 마커의 투영, 뒤쪽 쓰기, 국소 표기 반전과 복원 및 일반 질문 24개 우회를 확인했다. 두 모델의 로짓 및 선택 차이는 모두 0이었다. 정확한 표기의 30,208개 선택과 네 표기 상태의 69,632개 조건별 판정이 일치했다. 반복 측정의 단위는 같은 요청 128개다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatlate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7206-prefix-repair-repeatlate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7206-prefix-repair-repeatlate-verify.npz)
+
+### R7208 모든 기록을 확인한 뒤에도 직접 대조를 앞서지 못했다
+
+주 분포에서 오표기는 검사 생략 20%, 첫 검사 17.00%, 확인된 기준과 두 검사 15.71%였다. d+ed의 기대 정답률은 Qwen 67.03%, 68.77%, 69.43%와 Gemma 67.89%, 70.25%, 71.01%였다. 마지막 조건에서 d만 쓰는 방식 대비 +2.50%p와 +1.11%p다. Gemma는 한 연산을 뺐을 때 최소 −0.44%p였다.
+
+같은 전수 검사의 직접 계산 60종 최고는 71.73%와 71.04%다. 내부 결합의 차이는 −2.29%p와 −0.02%p로 채택 기준에 못 미쳤다. 검사 방식까지 바꾼 직접 대조 최고도 같았다. 차이는 반올림 전 수치로 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeattrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-7208-prefix-repair-repeattrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-7208-prefix-repair-repeattrust-score.npz)
+
+### R7209 새 함수의 실제 응답과 일곱 교정 규칙을 검산했다
+
+과거 입력의 두 응답 64개를 확인하고 표기 상태에 따른 일치 부호 256개를 다시 구했다. 상대적 배정 확률 64개, 기록의 교정 결과 60,928개와 네 표기 상태에서의 조건별 판정 69,632개가 일치했다. 사건의 정수 빈도에서 기대 정답률과 연산별 제외 결과를 독립적으로 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeattrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7209-prefix-repair-repeattrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7209-prefix-repair-repeattrust-verify.npz)
+
+### R7211 선택 검사의 비용과 오표기 기준은 새 연산에서도 통과했다
+
+주 가격 0.01에서 생략 41.75%, 한 번 21.45%, 두 번 36.79%였다. 대상 검사가 32회에서 평균 15.21회로 줄었고 기준 검사 32회 포함 시 총검사는 64회에서 47.21회로 줄었다. 오표기 15.93%는 전수보다 0.22%p 높았다. 횟수만 같은 확률로 추첨하면 17.78%, 같은 기대 횟수의 최저 고정 배분은 17.15%였다. 주 가격과 보조 가격 0에서 세 검사 조건을 모두 통과했고 0.04는 탈락했다.
+
+d+ed의 기대 정답률은 Qwen 69.28%, Gemma 70.98%였다. 전수 대비 각각 −0.16%p와 −0.03%p, 무작위 배분 대비 +0.9898%p와 +1.4349%p다. Qwen은 1%p 문턱보다 낮았다. 같은 선택 검사의 직접 대조 60종 최고보다 각각 2.33%p와 0.10%p 낮아 내부 결합은 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatstop_score.py) · [실험 정보](../research/results/rtm-autoresearch-7211-prefix-repair-repeatstop-score.json) · [원본 배열](../research/results/rtm-autoresearch-7211-prefix-repair-repeatstop-score.npz)
+
+### R7212 관측에 따라 멈추는 경로와 동일한 예산의 고정 배분을 검산했다
+
+[중단 여부를 계산하는 독립 코드](../research/evaluations/rtm_repair_stopaudit_check.py)로 검사 횟수와 교정 결과 각각 26,112개를 확인했다. 기대 정답률 10,200개와 같은 예산을 만드는 고정 배분의 최저 오표기를 다시 계산했다. 두 번째 검사 결과를 미리 볼 수 없는 순서를 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatstop_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7212-prefix-repair-repeatstop-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7212-prefix-repair-repeatstop-verify.npz)
+
+### R7214 두 배율을 따로 고르면 Gemma의 직접 계산 최고가 3개 늘었다
+
+표기가 정확할 때 Qwen의 직접 대조 최고는 104개였다. 관계와 사례 배율 4와 4에서 이 값이 나왔다. Gemma는 2와 1에서 105개로 기존 최고 102개보다 높았다. 내부 결합은 각각 100개와 102개였다. 새 배율 범위에서 최고를 고른 값은 같은 시험에서 관측한 상한이다.
+
+오류를 전수 검사하면 직접 계산 최고는 71.73%와 72.66%, 선택 검사하면 71.61%와 72.69%였다. 선택 검사에서의 내부 결합과 차이는 −2.33%p와 −1.70%p다. 정확한 표기, 전수, 선택 세 조건 모두 두 모델이 채택 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_gainpair_score.py) · [실험 정보](../research/results/rtm-autoresearch-7214-prefix-repair-gainpair-score.json) · [원본 배열](../research/results/rtm-autoresearch-7214-prefix-repair-gainpair-score.npz)
+
+### R7215 중립 출력과 쓰기 전 상태로 직접 대조를 다시 계산했다
+
+[관계와 사례의 별도 계산](../research/evaluations/rtm_repair_gainpair_check.py)으로 82,944개 판정을 재구성했다. [사건별 빈도](../research/evaluations/rtm_repair_gainpair_counts.py)를 각 연산에 따로 적용했고, 894개 평균과 연산 제외 후 대조를 다시 고른 결과가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_gainpair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7215-prefix-repair-gainpair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7215-prefix-repair-gainpair-verify.npz)
+
+### R7217 기록의 정확도를 구분했지만 기억 쓰기를 단계별로 줄이면 정답률도 줄었다
+
+주 분포와 주 가격에서 기억 쓰기 생략 3.19%, 관계만 사용 14.44%, 관계와 사례 결합 82.37%였다. 해당 구간에서 교정 후 두 표기가 모두 정확한 비율은 38.69%, 50.97%, 85.60%였다. 구간별 예측 위험 순서는 실제 오류 모형에서의 위험 순서와 일치했다.
+
+후속 기대 정답률은 Qwen 68.95%와 Gemma 70.63%로 늘 결합할 때보다 각각 0.33%p, 0.35%p 낮았다. 같은 판단을 적용한 직접 대조 최고보다 2.08%p와 1.49%p 뒤졌다. 표기의 정확도에 따라 기억을 약화하는 이 문턱은 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_useagain_score.py) · [실험 정보](../research/results/rtm-autoresearch-7217-prefix-repair-useagain-score.json) · [원본 배열](../research/results/rtm-autoresearch-7217-prefix-repair-useagain-score.npz)
+
+### R7218 미관측 응답을 제외하고 기억 사용 확률과 후속 결과를 재구성했다
+
+[관측한 정보로만 사후확률을 다시 계산](../research/evaluations/rtm_repair_useagain_check.py)한 결과 8,704개 판단이 같았다. 교정된 표기와 기억 사용 방식은 같은 검사에 의존한다. 두 사건의 결합 빈도를 적용해서 4,100개 정답률과 초기 표기가 정확한 경우, 연산 제외 후의 차이를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_useagain_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7218-prefix-repair-useagain-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7218-prefix-repair-useagain-verify.npz)
+
+### R7220 기준 검사를 모두 없애면 비용은 줄지만 오표기 증가가 한도를 넘었다
+
+기준 검사를 없애고 c를 0.5로 고정해 선택 검사하면 총 9.98회에 오표기 16.74%였다. 같은 예산 이하로 가능한 고정 대조 최저 18.13%보다 1.39%p 낮았다. 기준 16쌍을 사용하는 선택 검사 47.21회에 비해 비용은 78.86% 줄었지만 오표기는 0.81%p 늘어 허용한 0.5%p를 넘었다.
+
+d+ed의 후속 기대 정답률은 Qwen 68.74%, Gemma 70.46%였다. 하락 폭은 0.537%p와 0.525%p로 두 모델 모두 허용한 0.5%p를 조금 넘었다. 이 조건의 직접 대조 최고보다도 각각 2.31%p와 1.60%p 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_pricecal_score.py) · [실험 정보](../research/results/rtm-autoresearch-7220-prefix-repair-pricecal-score.json) · [원본 배열](../research/results/rtm-autoresearch-7220-prefix-repair-pricecal-score.npz)
+
+### R7221 기준 쌍의 수를 바꾼 여섯 조건과 예산 이하의 고정 배분을 확인했다
+
+[정수로 계산한 기준 검사 확률](../research/evaluations/rtm_repair_pricecal_check.py) 510개와 상태 배정 52,224개가 일치했다. 검사 비용이 0, 16, 32회인 다섯 고정 대조를 섞을 때 예산을 남길 수 있도록 했다. 비용 세 구간의 최저 오표기를 별도 계산하고 같은 채택 결과를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_pricecal_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7221-prefix-repair-pricecal-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7221-prefix-repair-pricecal-verify.npz)
+
+### R7223 불일치 빈도가 같은 환경에서 함께 틀린 횟수를 쓰자 오표기가 줄었다
+
+사전 후보에 포함하지 않은 단일 검사 오류율 12.5%와 27.5%를 균등 평균했다. 오표기는 20%와 c=0.5 고정 16.70%, 불일치 횟수만 이용 17.26%, 둘 다 틀린 횟수까지 이용 15.24%, 단순 비율 보정 15.28%였다. 두 횟수를 쓰면 오류율 추정의 평균제곱오차가 0.005625에서 0.002676으로 52.42% 줄어 네 가지 교정 기준을 통과했다. 27.5%만 따로 보면 고정 방식보다 오표기가 0.95%p 높았다.
+
+d+ed의 기대 정답률은 두 횟수를 쓸 때 Qwen 69.74%, Gemma 71.36%였다. 단순 비율 보정과의 차이는 +0.003%p와 +0.025%p에 그쳤다. 같은 교정의 직접 계산 최고보다도 2.31%p와 1.64%p 낮아 내부 결합의 고유 이득은 입증되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_twinrisk_score.py) · [실험 정보](../research/results/rtm-autoresearch-7223-prefix-repair-twinrisk-score.json) · [원본 배열](../research/results/rtm-autoresearch-7223-prefix-repair-twinrisk-score.npz)
+
+### R7224 불일치와 공동 오류의 결합 빈도로 153개 가능한 관측을 검산했다
+
+[독립 계산](../research/evaluations/rtm_repair_twinrisk_check.py)에서 단일 검사 오류율 여섯 조건의 확률 918개와 기록 배정 313,344개가 일치했다. [별도 집계기](../research/evaluations/rtm_repair_twinrisk_counts.py)로 7,152개 기대 정답률과 연산 제외 결과를 확인했다. 오류율과 의존성은 가정한 조건이다. 여섯 조건은 같은 자료의 재평가다.
+
+[계산 코드](../research/evaluations/rtm_repair_twinrisk_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7224-prefix-repair-twinrisk-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7224-prefix-repair-twinrisk-verify.npz)
