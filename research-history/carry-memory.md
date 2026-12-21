@@ -9840,6 +9840,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7363-검사에-공통-오류가-있을-때-기준-응답을-사용할지-비교하기-위해-판단을-저장했다)에서 입력과 검증 범위를 확인한다.
 
+## R7358 위험 제한 정정의 개선이 새 표 연산에서도 재현됐다
+
+[실험 기록](experience-trust-followup.md#r7358-위험-제한-정정의-개선이-새-표-연산에서도-재현됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7359 규칙 밖의 부분 일치와 교환한 표기의 재구성 및 예측 복원을 확인했다
+
+[실험 기록](experience-trust-followup.md#r7359-규칙-밖의-부분-일치와-교환한-표기의-재구성-및-예측-복원을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R7361 정정 횟수가 같아도 시점에 따라 평균 성능이 달라졌다
+
+[실험 기록](experience-trust-followup.md#r7361-정정-횟수가-같아도-시점에-따라-평균-성능이-달라졌다)에서 입력과 검증 범위를 확인한다.
+
+## R7362 정정량 일치와 입력 변화가 이득에 주는 영향을 분리했다
+
+[실험 기록](experience-trust-followup.md#r7362-정정량-일치와-입력-변화가-이득에-주는-영향을-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R7364 공통 반전에는 기준 도구가 효과적이었지만 독립 오류에서 손실이 컸다
+
+[실험 기록](experience-trust-followup.md#r7364-공통-반전에는-기준-도구가-효과적이었지만-독립-오류에서-손실이-컸다)에서 입력과 검증 범위를 확인한다.
+
+## R7365 기준 검사와 다른 묶음의 응답이 같은 오류를 공유하는지 검산했다
+
+[실험 기록](experience-trust-followup.md#r7365-기준-검사와-다른-묶음의-응답이-같은-오류를-공유하는지-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12595,6 +12619,12 @@ python research/evaluations/rtm_repair_rulefresh_data.py
 python research/evaluations/rtm_repair_rulefresh_policy.py
 python research/evaluations/rtm_repair_ruletiming_policy.py
 python research/evaluations/rtm_repair_rulebatch_policy.py
+python research/evaluations/rtm_repair_rulefresh_score.py
+python research/evaluations/rtm_repair_rulefresh_verify.py
+python research/evaluations/rtm_repair_ruletiming_score.py
+python research/evaluations/rtm_repair_ruletiming_verify.py
+python research/evaluations/rtm_repair_rulebatch_score.py
+python research/evaluations/rtm_repair_rulebatch_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

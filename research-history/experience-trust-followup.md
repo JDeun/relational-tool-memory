@@ -50535,3 +50535,43 @@ R7351의 임계값 16개와 가상 환경의 예측 이득이 일치했다. 같�
 실제 기준 연산 두 가지를 고정 입력 두 개에서 실행했다. 응답 순서 오류가 0·1·2개일 때 각각의 판단과, 모든 묶음에서 기존 검사를 유지한 판단을 정했다. 기준 검사에 네 호출을 쓰는 방식에서는 해당 횟수만큼 본시험 검사를 줄였다. 두 방식 모두 실제 오류 방식과 현재의 오류 비트를 알려주지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_rulebatch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7363-prefix-repair-rulebatch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7363-prefix-repair-rulebatch-policy.npz)
+
+### R7358 위험 제한 정정의 개선이 새 표 연산에서도 재현됐다
+
+[예측과 대조 고정](https://github.com/JDeun/relational-tool-memory/commit/e5a475629a8cdd4667bc4550c62a93152e921a68) 후 새 128문항에서 검사로 과거를 한 번 고친 정확 일치 방식을 채점했다. 열두 환경에서 고정 정정 대비 Qwen +1.346%p와 Gemma +1.333%p, 최악의 환경 −0.389%p와 −0.385%p였다. 무정정 대비 +7.325%p와 +7.979%p였다. 연산을 하나씩 빼도 모두 우세해 정정 기준을 통과했다. 위험 제한은 78.89%와 79.91%, 같은 정보를 사용한 직접 계산 사후 최고는 79.02%와 80.04%였다. 직접 대조 전체에 대한 내부 이득은 미달했다.
+
+부분 일치는 규칙 밖 32문항 평균에서 기존 대비 +9.63%p와 +3.92%p였다. 전체 시험에서 각각 +2.408%p와 +0.979%p였다. Gemma가 1%p에 미달해 두 모델 동시 채택은 보류했다. 요청을 한 칸 돌린 대조와의 차이는 전체 +3.87%p와 +2.44%p였다. 부분 일치와 같은 근거를 쓰는 직접 대조 최고는 81.94%와 81.64%, 내부 쓰기는 81.30%와 80.88%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulefresh_score.py) · [실험 정보](../research/results/rtm-autoresearch-7358-prefix-repair-rulefresh-score.json) · [원본 배열](../research/results/rtm-autoresearch-7358-prefix-repair-rulefresh-score.npz)
+
+### R7359 규칙 밖의 부분 일치와 교환한 표기의 재구성 및 예측 복원을 확인했다
+
+과거를 설명하는 규칙이 요청한 출력 전체를 만들 수 있었던 문항은 규칙 안에서 96개 모두, 밖에서는 32개 중 7개였다. 규칙 점수는 독립 구현과 오차가 0이었고 내부 쓰기 재구성 최대 오차는 2.09×10⁻⁹ 이하였다. 세 번째 쌍의 표기를 뒤집으면 두 모델 모두 해당 16문항의 선택이 모두 달라졌다. 정정 후의 로짓 오차는 0이었다. 나머지 112문항은 영향을 받지 않았다. 일반 질문에서 명시적으로 기억 쓰기를 차단할 때와 개입 전후의 로짓 오차도 0이었다. 강제로 도구 신호를 재사용하면 24개에서 확률 분포가 바뀌었지만 최상위 토큰은 유지됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulefresh_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7359-prefix-repair-rulefresh-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7359-prefix-repair-rulefresh-verify.npz)
+
+### R7361 정정 횟수가 같아도 시점에 따라 평균 성능이 달라졌다
+
+위험 제한 정정은 묶음별 기대 정정 횟수를 맞춘 무작위 시점의 77.39%와 78.43%보다 각각 1.49%p와 1.48%p 높았다. 최저 차이는 −0.99869%p와 −0.98908%p였다. 1%p 한도에 매우 근접했다. 두 모델에서 평균과 연산 제외 및 환경별 기준을 통과했다.
+
+이전 표에서 고른 직접 계산 방식은 Qwen에서 187번, Gemma에서 249번이다. 새 표에서 각각 77.68%와 76.40%였다. 정확 일치의 내부 쓰기는 이들보다 +1.21%p와 +3.51%p였고 연산 쌍 하나씩 빼도 양수였다. Gemma에서는 이득 전부가 규칙 밖 두 도구 쌍에서 발생했다. 새 시험에서 다시 배율을 고르는 강한 대조까지 이겼다는 뜻은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruletiming_score.py) · [실험 정보](../research/results/rtm-autoresearch-7361-prefix-repair-ruletiming-score.json) · [원본 배열](../research/results/rtm-autoresearch-7361-prefix-repair-ruletiming-score.npz)
+
+### R7362 정정량 일치와 입력 변화가 이득에 주는 영향을 분리했다
+
+각 묶음에서 고정 확률로 두 표기를 수정할 때의 총 정정량과 원래 정정량이 열두 환경 평균에서 일치함을 독립 계산했다. [정정량 검산](../research/evaluations/rtm_repair_ruletiming_check.py)에서 방향이 확인된 묶음은 이전 13개, 새 시험 14개였다. 정상 기록과 정상 검사에서 잘못된 방향을 확신한 경우는 없었다. 두 시험 모두 고정 대비 개선폭을 가정한 오류 분포에서 결정되는 표기 이득과 두 표기가 맞거나 함께 뒤집혔을 때의 모델 정답률 차이로 복원할 수 있었다. 입력과 연산은 새롭지만 오류 분포 가정이 갖는 제약은 그대로다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruletiming_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7362-prefix-repair-ruletiming-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7362-prefix-repair-ruletiming-verify.npz)
+
+### R7364 공통 반전에는 기준 도구가 효과적이었지만 독립 오류에서 손실이 컸다
+
+검사가 한꺼번에 반전되는 조건에서 기존 위험 제한은 78.47%와 79.50%, 공통 오류를 함께 추론하는 방식은 85.80%와 86.76%, 검사 32회 중 4회를 기준 도구에 쓴 방식은 88.93%와 89.82%였다. 독립 오류에서는 차례로 78.89%와 79.91%, 79.74%와 80.75%, 78.27%와 79.28%였다. 과거 품질 70%와 독립 검사 오류 35%에서 위험 제한 대비 손실은 공통 추론이 7.51%p와 7.44%p, 기준 검사가 5.70%p와 5.64%p였다. 신뢰도 개선과 모든 직접 대조에 대한 내부 이득은 모두 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulebatch_score.py) · [실험 정보](../research/results/rtm-autoresearch-7364-prefix-repair-rulebatch-score.json) · [원본 배열](../research/results/rtm-autoresearch-7364-prefix-repair-rulebatch-score.npz)
+
+### R7365 기준 검사와 다른 묶음의 응답이 같은 오류를 공유하는지 검산했다
+
+[정수 우도](../research/evaluations/rtm_repair_rulebatch_check.py)로 공통 여부와 과거 품질의 후보를 검산했다. [오류별 분리 집계](../research/evaluations/rtm_repair_rulebatch_counts.py)에서 각 공통 반전 상태를 조건으로 기준 검사와 다른 관측을 합쳤다. 전체 표기 상태 확률의 합은 1과 최대 2.67×10⁻¹⁵ 차이였다. 독립 오류에서 기존 다섯 정책의 내부 예측과 직접 대조는 R7352 및 R7358의 값과 일치했다. 실제 장애율을 추정하는 실험은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_rulebatch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7365-prefix-repair-rulebatch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7365-prefix-repair-rulebatch-verify.npz)
