@@ -46233,3 +46233,21 @@ R6909의 언어별 상수 한계를 보고 판독기를 바꾼다. 한 도구의
 [도구 실행](../research/evaluations/rtm_repair_slotread_tools.py)에서는 실제 입력 24개가 두 설정을 모두 구별했다. [요청](../research/evaluations/rtm_repair_slotread_queries.py)은 기능과 언어마다 세 개다. [판독기](../research/evaluations/rtm_repair_slotread_layer.py)는 공통 상태를 그대로 반환하고 두 상태가 다르면 모델의 최종 벡터 및 첫 부호와의 곱으로 판단한다. 중간 쓰기는 학습 도구 여섯 개로 구한 R6899와 R6900의 두 방향을 가져온다. 개별 요청을 판정할 때 반전 점수나 다른 표시 결과를 사용하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_slotread_data.py) · [실험 정보](../research/results/rtm-autoresearch-6910-prefix-repair-slotread-data.json) · [원본 배열](../research/results/rtm-autoresearch-6910-prefix-repair-slotread-data.npz)
+
+### R6911 Qwen에서 한 번의 판정과 같은 요청의 기록 정정을 실행했다
+
+GB10 CUDA에서 34.32초가 걸렸다. 학습과 평가 각각 내부 192행, 중간 쓰기 제거 96행, 텍스트 192행을 실행했다. 쓰기를 끄면 반대 설정도 같은 은닉 벡터를 쓰므로 96행에서 두 부호 모두 학습한다. 직접 선택 96행, 정정 144행, 우회 일반 질문 12행도 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotread_run.py) · [실험 정보](../research/results/rtm-autoresearch-6911-prefix-repair-slotread-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6911-prefix-repair-slotread-qwen.npz)
+
+### R6912 Gemma에서 같은 도구와 세 판독기를 실행했다
+
+GB10 CUDA에서 같은 행 수로 46.60초가 걸렸다. 원본과 메타데이터의 해시를 원격 저장소로 보내기 전에 GB10 결과와 대조했다. 두 모델 모두 우회 질문 여섯 건의 최대 출력 차이가 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotread_run.py) · [실험 정보](../research/results/rtm-autoresearch-6912-prefix-repair-slotread-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6912-prefix-repair-slotread-gemma.npz)
+
+### R6913 양 모델의 학습한 읽기와 직접 대조를 고정하고 48건씩 정정했다
+
+48건씩 한 표시에서 실제 내부 기록을 잘못 썼다가 복구했다. 모델마다 42건의 보정 후 상태가 바뀌었고 6건에서는 강한 관계가 잘못 입력한 값을 상쇄했다. Qwen 19건과 Gemma 22건에서 이진 판독기의 선택이 달라졌다. 원래 기록으로 되돌리면 두 모델 모두 48건 전부 원점수와 선택이 같았다. 상태표의 대응 항목과 비교해도 판정이 다른 경우가 없었고 최대 점수 차이는 0.000014 미만이었다. 정답과 비교하기 전에 예측을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotread_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6913-prefix-repair-slotread-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6913-prefix-repair-slotread-policy.npz)
