@@ -47041,3 +47041,19 @@ GB10에서 Qwen의 12번 블록에 기록하고 14번 블록에서 읽었다. �
 두 모델 각각 43개 신뢰도에서 같은 조건의 도구와 설정을 예측했다. 잘못된 부호를 넣으면 64개 중 Qwen은 40개, Gemma는 31개의 설정 선택이 바뀌었다. 원래 부호를 다시 쓰자 두 모델에서 도구와 설정 선택이 모두 돌아왔고 처음과 마지막 로짓 및 좌표의 최대 차이는 0이었다. 일반 질문 여섯 개의 우회 전후 선택과 로짓도 일치했다. 이 검사는 원래 추론의 정답 여부를 평가하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_transferpanel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7003-prefix-repair-transferpanel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7003-prefix-repair-transferpanel-policy.npz)
+
+### R7004 다른 도구로 옮긴 보정은 통과했지만 직접 계산에는 두 모델 모두 뒤졌다
+
+기존 방향에서 두 부호를 그대로 읽는 방식과 비교했다. Gemma에서 평균 부호 복원율이 94.03%에서 97.29%로, 설정 적중률은 59.70%에서 60.31%로 올랐다. 문항별 설정 기대 적중률이 12개에서 오르고 3개에서 내렸다. 도구 하나씩 뺀 여덟 비교에서는 0.23~0.94%p 올랐다. Qwen에서 부호 100%, 설정 67.85%가 유지됐다. 사전에 정한 기준으로 이 두 부호를 읽는 보정만 채택했다.
+
+같은 본문에서 내부 쓰기 없이 정확한 증거를 주면 Qwen 67.87%, Gemma 61.74%였다. 직접 계산 최고는 Qwen에서 짧은 질문을 사용해 68.39%, Gemma에서 문자 일치로 65.49%였다. 고유 이득 기준을 두 모델 모두 충족하지 못했다. Gemma의 도구 선택은 내부 기록에서 59.95%였고 짧은 질문은 70.31%였다. 내부의 도구 선택을 유지하고 두 부호만 정확히 주면 설정 적중률이 60.95%였다. 도구 선택 자체가 더 큰 문제로 남았다.
+
+과거 세 쌍이 낡은 환경에서는 이번 보정과 새 검사를 함께 쓰면 같은 보정으로 최신순 과거 검사만 할 때보다 Qwen 6.43%p, Gemma 4.48%p 높았다. 새 검사까지 전부 뒤집히면 같은 보정에서 판단 보류보다 각각 6.17%p와 0.56%p 낮았다. 모두 실제 모델 응답에 모의 환경의 확률을 적용한 기대값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_transferpanel_score.py) · [실험 정보](../research/results/rtm-autoresearch-7004-prefix-repair-transferpanel-score.json) · [원본 배열](../research/results/rtm-autoresearch-7004-prefix-repair-transferpanel-score.npz)
+
+### R7005 이전 도구에서 구한 계수와 새로운 도구에서 얻은 정정 및 적중률을 별도로 검산했다
+
+과거 두 모델의 실행 기록으로 확장된 최소제곱 문제를 풀고 계수를 다시 구했다. 1,409,024개 선택과 열세 환경 및 일곱 관측 규칙에서 얻은 문항별 설정 기대 적중률 186,368개를 확인했다. 수치 검산의 최대 오차는 1.34×10⁻¹⁵ 이하였다. 일괄 실행과 정정 실행의 최대 로짓 차이는 0.0000363 이내였고 도구 및 설정 선택 차이는 없었다. 문항을 여러 조건에서 다시 썼으므로 새 표본 수는 64개다.
+
+[계산 코드](../research/evaluations/rtm_repair_transferpanel_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7005-prefix-repair-transferpanel-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7005-prefix-repair-transferpanel-verify.npz)
