@@ -47023,3 +47023,21 @@ R6998에서 발견한 한 가지 변형을 고정해 새 한영 64문항으로 �
 R6989와 R6990에서 각각 1,024개 실행 행을 사용해 백본별 2×2 판독 행렬을 계산했다. 두 표시의 차이만 입력으로 썼으며 개별 행은 독립된 문항이 아니다. 평가용 연산은 자릿수 맞추기, 평균 속력, 일정 간격 추출, 분수 변환, 거리, 줄 분리, 주차와 연도, 시작 구간 추출이다. 24개 입력과 48개 출력 및 새 한영 64개 요청은 보정용 시험과 겹치지 않았다. 이번 시험에서는 기존 방향에 물리적으로 잘못된 증거를 쓴 뒤 되돌린다.
 
 [계산 코드](../research/evaluations/rtm_repair_transferpanel_data.py) · [실험 정보](../research/results/rtm-autoresearch-7000-prefix-repair-transferpanel-data.json) · [원본 배열](../research/results/rtm-autoresearch-7000-prefix-repair-transferpanel-data.npz)
+
+### R7001 Qwen에서 기존 방향으로 증거를 쓰고 정정했다
+
+GB10에서 Qwen의 12번 블록에 기록하고 14번 블록에서 읽었다. 상태와 증거를 공유하는 방식, 방향 분리, 증거만 기록하는 방식은 각각 1,024행을 실행했다. 상태만 기록하면 256행, 모든 내부 쓰기를 제거하거나 짧은 질문만 쓸 때는 각각 128행이었다. 실제 개입 부호를 반전하고 정정하는 과정에는 384행을 따로 사용했다. 전체 실행 시간은 80.74초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_transferpanel_run.py) · [실험 정보](../research/results/rtm-autoresearch-7001-prefix-repair-transferpanel-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7001-prefix-repair-transferpanel-qwen.npz)
+
+### R7002 Gemma에서 같은 입력과 개입 순서로 복원을 확인했다
+
+같은 GB10에서 Gemma의 14번 블록에 기록하고 16번 블록에서 읽었다. 실행 행 수는 Qwen과 같았다. 전체 실행 시간은 182.14초였다. 두 백본의 실행 원본과 실험 정보 모두 전송 전후 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_transferpanel_run.py) · [실험 정보](../research/results/rtm-autoresearch-7002-prefix-repair-transferpanel-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7002-prefix-repair-transferpanel-gemma.npz)
+
+### R7003 고정한 부호 판독과 열다섯 대조의 선택을 기록했다
+
+두 모델 각각 43개 신뢰도에서 같은 조건의 도구와 설정을 예측했다. 잘못된 부호를 넣으면 64개 중 Qwen은 40개, Gemma는 31개의 설정 선택이 바뀌었다. 원래 부호를 다시 쓰자 두 모델에서 도구와 설정 선택이 모두 돌아왔고 처음과 마지막 로짓 및 좌표의 최대 차이는 0이었다. 일반 질문 여섯 개의 우회 전후 선택과 로짓도 일치했다. 이 검사는 원래 추론의 정답 여부를 평가하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_transferpanel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7003-prefix-repair-transferpanel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7003-prefix-repair-transferpanel-policy.npz)

@@ -88,7 +88,7 @@ def predict(run, route, grid):
     return tuple(np.stack(x, axis=1) for x in zip(*out, strict=True))
 
 
-def replay(run):
+def replay(run, *, weights=None):
     logits = run["physicalLogits"].astype(float)
     plane = run["physicalPlane"]
     if (
@@ -99,7 +99,11 @@ def replay(run):
         raise ValueError("Incomplete physical replay")
     margin = logits[..., 0] - logits[..., 1]
     role = read.vote(margin[:, ::2] - margin[:, 1::2])
-    signs = np.sign(plane[:, ::2] - plane[:, 1::2])
+    if weights is None:
+        signs = np.sign(plane[:, ::2] - plane[:, 1::2])
+    else:
+        x = plane.astype(float)
+        signs = np.sign(((x[:, ::2] - x[:, 1::2]) / 2) @ weights)
     choice = read.vote(old.judge(signs, role, run["physicalState"][:, ::2, 0], 1))
     checks = np.array(
         [
