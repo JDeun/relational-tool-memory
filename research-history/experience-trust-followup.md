@@ -49817,3 +49817,21 @@ R7278은 각 직접 배율에 대응하는 최선의 내부 동작을 별도로 
 최종 표기와 질문 또는 기록 묶음이 같으면 다섯 동작의 성과 차이가 같다. 검사 중간 상태는 최종 표기가 주어졌을 때의 선택 확률에 포함할 수 있다. 각 모델에서 기록 묶음 단위와 질문 단위로 나눠 4,096회 최선 응답을 누적했다. 이 계산은 이미 공개된 정답을 사용하는 한계 분석이다.
 
 [계산 코드](../research/evaluations/rtm_repair_twosided_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7279-prefix-repair-twosided-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7279-prefix-repair-twosided-policy.npz)
+
+### R7280 Qwen에서 기록 묶음 단위의 범위가 목표선에 걸쳤다
+
+기록마다 한 번만 선택할 때 정답을 아는 최적 정책의 공통 우위는 Qwen 0.828206~1.003548%p, Gemma 0.730161~0.733680%p 범위였다. 질문별로 따로 고르면 반올림해 2.284508%p와 0.733679%p였다. Qwen 기록별 범위만 폭 0.05%p를 초과했고 1%p의 달성 가능성을 판정할 수 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_twosided_score.py) · [실험 정보](../research/results/rtm-autoresearch-7280-prefix-repair-twosided-score.json) · [원본 배열](../research/results/rtm-autoresearch-7280-prefix-repair-twosided-score.npz)
+
+### R7281 고정 정책과 혼합 대조를 서로 독립적으로 대입해 검산했다
+
+모델별로 고정한 정책의 점수 차이를 82개 설정에서 구하고, 혼합 대조에 대해서는 집단마다 가능한 다섯 동작을 모두 비교했다. 개별 대조를 사용한 질문별 상한이 R7277과 일치했고 기록별 정책이 질문별 정책에 포함된다는 제약과도 모순이 없었다. Qwen의 기록별 대조에서 초기 한 표보다 많은 선택을 받은 배율 쌍의 인덱스는 29·30·40·70이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_twosided_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7281-prefix-repair-twosided-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7281-prefix-repair-twosided-verify.npz)
+
+### R7282~7284 사전 등록 · Qwen의 기록별 공통 우위가 1%p에 닿는지 정수로 검산한다
+
+R7280에서 미정이었던 Qwen 기록별 선택 하나를 대상으로 한다. 4,096회 갱신에서 한 번 이상 선택된 직접 대조 네 개의 비중을 분모 1부터 16까지 음이 아닌 모든 정수 조합으로 만든다. 값이 같은 배합은 가장 작은 분모만 남긴다. 각 혼합에 대해 여덟 질문의 합에서 동작별 차이를 먼저 구하고, 최종 표기와 기록 묶음별로 내부 동작의 최댓값을 취한다. 상한이 가장 낮은 조합을 택하며 동률이면 분모가 작고 그 뒤로 계수의 사전순이 앞선 것을 쓴다.
+
+표기를 고치는 결정과 실제 모델 표결은 R7273에 고정돼 있다. 반복률 j/4에서 첫째만 또는 둘째만 검사 오류일 확률은 각각 (16−4j)/100이다. 신뢰할 수 있는 기준 검사 16쌍에서 두 결과가 다른 횟수의 이항분포와 검사 경로 확률을 모두 정수 분자와 공통 분모로 다시 표현한다. R7279의 고정 정책을 82개 설정에서 정확히 계산한 하한과 새 상한을 구한다. 1%p에 도달하지 못하는 상한을 하나라도 찾으면 이 선택 방식으로는 불가능하다. 증명에 실패하면 미정으로 남긴다. 누적 빈도에서 초기 한 표들을 제거한 비율이 약 2 대 4 대 1 대 1이라 이 근방의 혼합이 1%p를 배제할 것으로 예상한다. 최적 혼합을 찾았다고 주장하지 않는다.
