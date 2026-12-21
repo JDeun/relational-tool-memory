@@ -8184,6 +8184,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6945-같은-질문의-쓰기-제거-출력을-기준으로-하는-두-번-판독을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6946 같은 질문에서 기준을 빼자 두 부호의 적중률이 모두 99%를 넘었다
+
+[실험 기록](experience-trust-followup.md#r6946-같은-질문에서-기준을-빼자-두-부호의-적중률이-모두-99를-넘었다)에서 입력과 검증 범위를 확인한다.
+
+## R6947 아홉 조건의 부호와 선택을 원래 세 가지 출력에서 별도 복원했다
+
+[실험 기록](experience-trust-followup.md#r6947-아홉-조건의-부호와-선택을-원래-세-가지-출력에서-별도-복원했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -10819,7 +10827,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–6944 without modifying committed files.
+# Recompute R6879–6947 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -10833,7 +10841,6 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotrepeat_run.py gemma "$GEMMA_DIR" research/results "$NEW_REPEAT_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_canary_run.py qwen "$QWEN_DIR" research/results "$NEW_CANARY_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_canary_run.py gemma "$GEMMA_DIR" research/results "$NEW_CANARY_GEMMA_OUT"
-python research/evaluations/rtm_repair_readref_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

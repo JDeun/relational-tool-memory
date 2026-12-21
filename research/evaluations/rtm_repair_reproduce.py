@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–6944 from the eleven frozen backbone captures."""
+"""Read-only replay of R6879–6947 from the eleven frozen backbone captures."""
 
 import json
 from importlib import import_module
@@ -25,6 +25,7 @@ ROUNDS = (
     ("canary", ("data", "qwen", "gemma", "policy", "score", "verify")),
     ("canaryjoint", ("policy", "score", "verify")),
     ("readback", ("policy", "score", "verify")),
+    ("readref", ("policy", "score", "verify")),
 )
 CAPTURES = {6880, 6881, 6885, 6899, 6900, 6911, 6912, 6920, 6921, 6934, 6935}
 

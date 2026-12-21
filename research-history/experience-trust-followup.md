@@ -46520,3 +46520,17 @@ R6943의 결과에서 출발한다. 같은 학습 가중치, 같은 64개 요청
 새 관측을 얻지 않고 저장한 모델 출력으로 아홉 조건을 구성했다. 쓰기 제거 출력이 입력받지 않은 두 부호에 따라 변하지 않는지 검사했다. 직접 전달 대조에서는 후보 순서를 바꾼 두 번째 실행으로 표시 순서의 영향을 줄일 수 있게 했다.
 
 [계산 코드](../research/evaluations/rtm_repair_readref_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6945-prefix-repair-readref-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6945-prefix-repair-readref-policy.npz)
+
+### R6946 같은 질문에서 기준을 빼자 두 부호의 적중률이 모두 99%를 넘었다
+
+Qwen의 u, v 적중률은 100%, 99.22%로 올랐고 Gemma는 둘 다 100%였다. 다른 문항에서 기준을 가져오면 Qwen 50.10%와 51.37%, Gemma 62.60%와 56.74%에 그쳤다. 두 부호를 함께 뒤집은 같은 질문을 기준으로 삼아도 같은 적중률을 얻었다. 두 모델에서 기준을 제대로 맞췄을 때 90%를 넘고 문항을 바꾸면 하락할 것이라는 예측과 맞았다.
+
+최종 기대 적중률은 Qwen 63.55%, Gemma 65.61%로 R6943보다 13.34%p, 10.23%p 높았다. 잘못된 개입 신호를 쓰면 50.73%, 51.84%로 떨어졌다. 첫 실행에서 요청한 도구의 판독값을 그대로 두고 두 부호를 직접 제공한 값도 63.55%, 65.61%였다. 후보 순서를 바꾸어 두 번 판독하고 직접 조합한 대조는 67.25%, 70.17%였다. 최고 대조에 3.70%p와 4.56%p 뒤져 고유 이득 기준은 미달했다. 같은 질문으로 두 번 추론해야 하며 한 번 판독에 비한 개선으로 한정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_readref_score.py) · [실험 정보](../research/results/rtm-autoresearch-6946-prefix-repair-readref-score.json) · [원본 배열](../research/results/rtm-autoresearch-6946-prefix-repair-readref-score.npz)
+
+### R6947 아홉 조건의 부호와 선택을 원래 세 가지 출력에서 별도 복원했다
+
+서로 다른 순서와 기준을 적용해 부호 36,864개와 최종 선택 18,432개가 일치했다. 문항에서 요청한 도구를 다시 찾고 이전과 현재 설정을 따로 열거한 18,432개 기대 적중률과 평균 및 부호별 적중률의 최대 차이는 1.12×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_readref_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6947-prefix-repair-readref-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6947-prefix-repair-readref-verify.npz)
