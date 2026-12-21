@@ -49889,3 +49889,33 @@ R7186·7201·7225·7270·7285의 도구 40쌍과 한·영 640문항을 한데 �
 표기가 모두 정확할 때, R7285 주 분포에서 검사 없이 현재 표기를 그대로 쓸 때, 같은 분포와 가격 0.01의 실제 선택 검사 뒤에 각각 점수를 낸다. 오류 및 검사 경로에는 확률 가중치를 쓴다. 세 조건마다 40개 연산 쌍 단위의 승·무·패와 다섯 시험 중 하나씩 뺀 차이의 범위를 계산한다. 첫 세 시험에서 물리적 실행의 조건 0과 24~31, 뒤 두 시험에서는 0과 1~8을 사용한다. 검사 뒤 결합에서 두 표기가 맞을 확률, 표기가 변경될 확률과 검사 수를 확인한다.
 
 두 모델에서 검사 후 결합의 미사용 대비 차이와 검사를 하지 않은 결합 대비 차이가 모두 양수일 것으로 기대한다. 미사용과의 비교에서 3%p, 관계만 및 직접 계산 각각과의 비교에서 1%p 이상 높고 시험을 하나씩 빼도 양수인지 별도로 기록한다. 추가 검사 전후에는 관측 비용이 다르므로 이 결과를 동일 예산의 모델 우위로 해석하지 않는다. 과거 점수로 볼 때 직접 계산과의 우위 기준에는 도달하기 어려울 것으로 예상한다.
+
+### R7286 Qwen에서 답변 위치에 과거 사례의 방향을 반영했다
+
+Qwen3.5 0.8B Base의 23개 조건에서 한·영 128문항의 두 가지 표시 순서에 대해 총 5,888행을 수집했다. 과거 응답 192행과 일반 질문 48행이 별도로 들어갔다. 약 316초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryfit_run.py) · [실험 정보](../research/results/rtm-autoresearch-7286-prefix-repair-queryfit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7286-prefix-repair-queryfit-qwen.npz)
+
+### R7287 Gemma에서 같은 23개 조건을 실행했다
+
+Gemma 4 E2B의 전체 수집 시간은 약 328초였다. 같은 입력에 대해 각 표시 순서에서 중간층 변화의 상대 크기, 답변 축 성분과 뒤층 판독을 저장했다. 두 모델의 시간은 각 조건의 개별 지연시간을 뜻하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryfit_run.py) · [실험 정보](../research/results/rtm-autoresearch-7287-prefix-repair-queryfit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7287-prefix-repair-queryfit-gemma.npz)
+
+### R7288 기록 신뢰 기준과 질문에 따른 전달을 고정했다
+
+검사 뒤 두 표기를 각각 믿을 확률과 관련성의 대용치에 따라 선택한 여덟 내부 방식의 실행 위치를 기록했다. 중립 상태에서 같은 값을 읽는 244개 직접 판단도 미리 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_queryfit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7288-prefix-repair-queryfit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7288-prefix-repair-queryfit-policy.npz)
+
+### R7291 이전 네 시험에서 사례 방향의 유용성을 학습했다
+
+이전 512문항에서 반응 크기만 보는 방법과 네 가지 관계 특징을 함께 보는 방법을 학습했다. 시험 문항에서는 질문의 정답이나 표기에 수정을 가해도 유용성 판단의 입력이 바뀌지 않는다. 두 표시 순서에서 별개로 선택한 동작에 대해 실제 예측과 같은 방식으로 입력을 고른 직접 대조를 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_fitcase_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7291-prefix-repair-fitcase-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7291-prefix-repair-fitcase-policy.npz)
+
+### R7294 서로 다른 640개 요청에 대해 같은 조건의 예측을 한 번씩 모았다
+
+앞선 세 시험과 최근 두 시험의 물리적 실행에서 쓰기 위치와 강도가 같은 관계 및 사례 결합 조건을 추출했다. 각 요청과 기록 방향의 조합에 대해 내부 세 방법과 직접 82개 설정의 표결을 고정했다. 표시 순서와 검사 경로를 별도 문항으로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_fiveway_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7294-prefix-repair-fiveway-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7294-prefix-repair-fiveway-policy.npz)
