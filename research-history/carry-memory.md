@@ -7576,6 +7576,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6793-gemma에서도-같은-질문별-주의-변화와-경험을-기록했다)에서 입력과 검증 범위를 확인한다.
 
+## R6794 원래 예측과 오류 정정 후 예측이 일치했다
+
+[실험 기록](experience-trust-followup.md#r6794-원래-예측과-오류-정정-후-예측이-일치했다)에서 입력과 검증 범위를 확인한다.
+
+## R6795 두 채널을 함께 쓸 때 한쪽만 쓸 때보다 복구율이 높았다
+
+[실험 기록](experience-trust-followup.md#r6795-두-채널을-함께-쓸-때-한쪽만-쓸-때보다-복구율이-높았다)에서 입력과 검증 범위를 확인한다.
+
+## R6796 첫 쓰기로 경험을 다시 배분할 이득이 부족했다
+
+[실험 기록](experience-trust-followup.md#r6796-첫-쓰기로-경험을-다시-배분할-이득이-부족했다)에서 입력과 검증 범위를 확인한다.
+
+## R6797 내부 비선형 계산과 조건부 근사의 행동이 달라도 목표 이득에는 부족했다
+
+[실험 기록](experience-trust-followup.md#r6797-내부-비선형-계산과-조건부-근사의-행동이-달라도-목표-이득에는-부족했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -10126,6 +10142,10 @@ python research/evaluations/rtm_repair_ceiling_decision.py
 python research/evaluations/rtm_repair_pivot_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_pivot_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_pivot_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_pivot_verify.py
+python research/evaluations/rtm_repair_pivot_score.py
+python research/evaluations/rtm_repair_pivot_decision.py
+python research/evaluations/rtm_repair_pivot_bound.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
