@@ -45791,3 +45791,11 @@ R6867에서 선행 도구와 평가 도구의 변화가 엇갈리면 큰 손실�
 두 묶음에 각각 새 환경 128개를 만들었다. 평가할 요청과 겹치지 않는 두 도구의 사례를 각 여덟 개씩 더 만들었다. 이 열여섯 후보 중 가설 사이 차이가 큰 여덟 사례를 사전에 골랐다. 외부 도구에서 먼저 확인하는 비교 방법도 같은 횟수로 골랐다. 한 건에서 기능 두 개를 확인하므로 각 비교의 선행 비용은 16회다. 응답은 아직 예측기에 주지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_riskwrite_data.py) · [실험 정보](../research/results/rtm-autoresearch-6868-prefix-repair-riskwrite-data.json) · [원본 배열](../research/results/rtm-autoresearch-6868-prefix-repair-riskwrite-data.npz)
+
+### R6869 학습용 2048건과 두 응답에 따른 평가용 기억을 분리했다
+
+[고정된 선행 검사](https://github.com/JDeun/relational-tool-memory/commit/f337021a8d3c68cc8198f25c3f764a1a20ac291e)의 실제 반환값에서 평균 변화율과 사후 표준편차를 구했다. R6862 첫 묶음의 공통 변화 조건으로 모델별 2,048건의 학습용 답을 한 번씩 생성했다. 학습할 때는 첫 기능을 확인한 결과와 과거 관계로 두 번째 기능의 변화 여부를 예측한다. 어떤 기능을 확인하는지는 모델과 요청에 따라 다르다.
+
+실행 전 입력 검사에서 Qwen은 질문 24개 중 2개, Gemma는 5개에 해당하는 경로가 없었다. 실제로 선택된 검사를 바꾸지 않는다. 해당 질문의 전체 순전파 검산에는 개별 0.5, 관계 −0.5, 빈도 0.25, 표준편차 0.1을 넣고 원본에서 liveIndex −1로 표시한다. 이 값은 학습이나 채점에 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_riskwrite_inputs.py) · [실험 정보](../research/results/rtm-autoresearch-6869-prefix-repair-riskwrite-inputs.json) · [원본 배열](../research/results/rtm-autoresearch-6869-prefix-repair-riskwrite-inputs.npz)
