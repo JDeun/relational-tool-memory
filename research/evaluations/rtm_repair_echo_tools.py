@@ -21,7 +21,7 @@ def isolated(tool: int, sign: int, stage: int) -> tuple[str, str]:
 class Recorder:
     """Hold one observation fixed while changing only the cached A setting."""
 
-    def __init__(self, a: int, b: int, stage: int, leak: bool):
+    def __init__(self, a: int, b: int, stage: int, leak: bool, *, probe=isolated):
         if a == b or (leak and stage != 0):
             raise ValueError("A shared-cache read must agree with A on distinct tools")
         self.b = b
@@ -31,11 +31,12 @@ class Recorder:
         # By sign symmetry the observed A setting is positive. Neither tool's
         # latent target is available here. Only the observed setting is cached.
         self.cached_a = 1
-        self.first = isolated(a, self.cached_a, stage)
+        self.probe = probe
+        self.first = probe(a, self.cached_a, stage)
 
     def read_b(self) -> tuple[str, str]:
         sign = self.cached_a if self.leak else self.b_sign
-        return isolated(self.b, sign, self.stage)
+        return self.probe(self.b, sign, self.stage)
 
     def trace(self) -> tuple[str, tuple[str, ...]]:
         original = self.read_b()
