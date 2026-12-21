@@ -7192,6 +7192,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6710-여섯-가지-판독의-선택을-정답-대조-전에-저장했다)에서 입력과 검증 범위를 확인한다.
 
+## R6711 오류율이 비슷해도 확인 결과와 관측의 관계는 달랐다
+
+[실험 기록](experience-trust-followup.md#r6711-오류율이-비슷해도-확인-결과와-관측의-관계는-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R6712 같은 관측으로 가능한 판단의 한계를 보상표에서 재계산했다
+
+[실험 기록](experience-trust-followup.md#r6712-같은-관측으로-가능한-판단의-한계를-보상표에서-재계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R6713 관계를 통째로 복원할 때와 방향만 고칠 때의 손익이 반대였다
+
+[실험 기록](experience-trust-followup.md#r6713-관계를-통째로-복원할-때와-방향만-고칠-때의-손익이-반대였다)에서 입력과 검증 범위를 확인한다.
+
+## R6714 교환과 무관 치환만 가능한 경우에 한해 재연결 후보를 남겼다
+
+[실험 기록](experience-trust-followup.md#r6714-교환과-무관-치환만-가능한-경우에-한해-재연결-후보를-남겼다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9646,6 +9662,10 @@ python research/evaluations/rtm_repair_nextcheck_paths.py
 python research/evaluations/rtm_repair_nextcheck_decision.py
 python research/evaluations/rtm_repair_rebind_stream.py
 python research/evaluations/rtm_repair_rebind_predict.py
+python research/evaluations/rtm_repair_rebind_score.py
+python research/evaluations/rtm_repair_rebind_verify.py
+python research/evaluations/rtm_repair_rebind_paths.py
+python research/evaluations/rtm_repair_rebind_decision.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
