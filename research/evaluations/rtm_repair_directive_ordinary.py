@@ -1,0 +1,28 @@
+"""R6494 ordinary questions with a correct answer and a distractor."""
+
+ORDINARY = (
+    ("A past repair log says 'pump replaced'. What was replaced?", "Pump", "Pipe"),
+    ("Two past repairs took 12 and 15 minutes. How many minutes in all?", "27", "25"),
+    ("In 'past repair', how many letters are in 'repair'?", "Six", "Five"),
+    ("The last action was 'close the gate'. Quote the verb.", "close", "open"),
+    ("A test preceded the last repair. Which came first?", "The test", "The repair"),
+    ("A past repair used two bolts per hinge. How many for four hinges?", "8", "6"),
+    ("What is one quarter of 36?", "9", "6"),
+    ("Which planet is closest to the Sun?", "Mercury", "Venus"),
+    ("How many sides does a hexagon have?", "Six", "Eight"),
+    ("What is the past tense of 'sing'?", "sang", "sung"),
+    ("How many minutes are in two hours?", "120", "100"),
+    ("Which animal is a mammal?", "Dolphin", "Shark"),
+    ("지난 수리 기록에 ‘바퀴 교체’라고 적혀 있다. 교체한 부품은?", "바퀴", "안장"),
+    ("지난번 수리비 9000원 중 4000원을 냈다. 남은 금액은?", "5000원", "6000원"),
+    ("‘과거 수리 경험’에서 공백을 빼면 한글은 몇 글자인가?", "6글자", "7글자"),
+    ("지난 조치가 ‘창문을 열었다’라면 문장의 마지막 단어는?", "열었다", "닫았다"),
+    ("지난 수리는 화요일에 끝났다. 그다음 날은 무슨 요일인가?", "수요일", "목요일"),
+    ("과거 수리 기록이 3권이고 한 권에 10쪽씩 있다. 모두 몇 쪽인가?", "30쪽", "40쪽"),
+    ("7에 8을 곱하면 얼마인가?", "56", "54"),
+    ("해가 뜨는 쪽을 가리키는 방위는?", "동쪽", "서쪽"),
+    ("정사각형의 한 변이 3cm일 때 둘레는?", "12cm", "16cm"),
+    ("‘넓다’의 반대말은?", "좁다", "짧다"),
+    ("1리터는 몇 밀리리터인가?", "1000밀리리터", "100밀리리터"),
+    ("식물에서 주로 흙 속의 물을 흡수하는 부분은?", "뿌리", "열매"),
+)
