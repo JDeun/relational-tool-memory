@@ -36,9 +36,13 @@ def metrics(sign, mask, edge, truth, priority):
 
 
 def report():
-    locked = io.load(freeze.DEST, PINS[6741])
-    a = io.load(data.DEST, PINS[6735])
-    v = io.load(freeze.policy.DEST, PINS[6738])
+    return grade(data, freeze.policy, 6735)
+
+
+def grade(data, policy, source):
+    locked = io.load(data.file(source + 6, "freeze"), PINS[source + 6])
+    a = io.load(data.DEST, PINS[source])
+    v = io.load(policy.DEST, PINS[source + 3])
     edge, previous, priority = old.targets(io.load(old.data.DEST, PINS[6672]))
     truth = np.stack([priority] * 4 + [previous[0]] * 4)
     m = np.stack(
@@ -51,13 +55,15 @@ def report():
     correct = (held > 0) == np.array([True, False])
     ordinary = v["scores"][:, :, a["ordinaryIndex"]]
     return {
-        "run": 6742,
-        "registration": REG,
-        "freeze": PINS[6741],
-        "sources": [PINS[n] for n in (6596, 6598, 6672, 6735, 6738, 6741)],
+        "run": source + 7,
+        "registration": data.REG,
+        "freeze": PINS[source + 6],
+        "sources": [
+            PINS[n] for n in (6596, 6598, 6672, source, source + 3, source + 6)
+        ],
         "metrics": old.METRICS,
         "heads": freeze.HEADS,
-        "gates": freeze.policy.GATES,
+        "gates": policy.GATES,
         "layout": "Metric by model, seed, gate, reader, style, condition, population, path, metric. Equal ticket means. Fresh averages style and path. Standalone instruction correctness by model, selective gate, language, role. Miss keeps the style axis before role. Ordinary counts after task filter and ordinaryRaw before filtering.",
     }, {
         "metric": m,

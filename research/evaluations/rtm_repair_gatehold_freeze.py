@@ -37,22 +37,26 @@ def check(packet, run):
 
 
 def report():
-    v = io.load(policy.DEST, PINS[6738])
+    return seal(data, policy, 6735)
+
+
+def seal(data, policy, source):
+    v = io.load(policy.DEST, PINS[source + 3])
     signs = []
     for j, name in enumerate(policy.MODELS):
-        f = data.file(6736 + j, name)
-        g = data.file(6739 + j, "apply-" + name)
-        packet = io.load(f, PINS[6736 + j])
-        run = io.load(g, PINS[6739 + j])
+        f = data.file(source + 1 + j, name)
+        g = data.file(source + 4 + j, "apply-" + name)
+        packet = io.load(f, PINS[source + 1 + j])
+        run = io.load(g, PINS[source + 4 + j])
         record = json.loads(g.read_text())
         before = json.loads(f.read_text())
         if (
             record["name"] != name
-            or record["registration"] != REG
+            or record["registration"] != data.REG
             or record["revision"] != before["revision"]
-            or before["registration"] != REG
+            or before["registration"] != data.REG
             or record["heads"] != list(HEADS)
-            or not {PINS[i] for i in (6672, 6675 + j, 6735, 6736 + j)}
+            or not {PINS[i] for i in (6672, 6675 + j, source, source + 1 + j)}
             <= set(record["sources"])
         ):
             raise ValueError("Reader provenance")
@@ -65,9 +69,9 @@ def report():
         if v[k].dtype.kind != "b" or not v[k][:, 3].all() or v[k][:, 4].any():
             raise ValueError("Gate controls changed")
     return {
-        "run": 6741,
-        "registration": REG,
-        "sources": [PINS[i] for i in range(6735, 6741)],
+        "run": source + 6,
+        "registration": data.REG,
+        "sources": [PINS[i] for i in range(source, source + 6)],
         "gates": policy.GATES,
         "heads": HEADS,
         "layout": "Frozen gate choices and signed, position-balanced decisions by model, seed, reader, style, role, ticket, condition, population and path. No reward table or answer keys used.",

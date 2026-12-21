@@ -27,11 +27,25 @@ def prepare(z):
     general = z["question"][72:]
     if train.shape != (2, 12, 2) or held.shape != (2, 8, 2) or general.shape != (24,):
         raise ValueError("Bad splits")
+    return render(z, train, held, SEED)
+
+
+def render(z, train, held, seed):
+    general = z["question"][72:]
+    total = train.size
+    if (
+        train.shape != (2, total // 4, 2)
+        or held.shape != (2, 8, 2)
+        or general.shape != (24,)
+    ):
+        raise ValueError("Unexpected training or evaluation splits")
     lex = np.concatenate([train.ravel(), held.ravel(), general])
-    lang = np.r_[np.repeat([0, 1], 24), np.repeat([0, 1], 16), z["locale"][72:]]
-    if len({t.casefold() for t in lex}) != 104 or set(held.flat) & set(z["question"]):
+    lang = np.r_[np.repeat([0, 1], total // 2), np.repeat([0, 1], 16), z["locale"][72:]]
+    if len({t.casefold() for t in lex}) != total + 56 or set(held.flat) & set(
+        z["question"]
+    ):
         raise ValueError("Instruction overlap")
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed)
     perm = rng.permutation(len(lex))
     inverse = np.argsort(perm)
     ask = []
@@ -53,7 +67,7 @@ def prepare(z):
         if not all(s.count(before) == 1 for s in original[f]):
             raise ValueError("Unexpected body")
         display.append([s.replace(before, prompt) for s in original[f]])
-        row.append(inverse[48 + 16 * i + 2 * j + r])
+        row.append(inverse[total + 16 * i + 2 * j + r])
     prefix = []
     for x, y in display:
         stem, sep, _ = x.partition("\nA. ")
@@ -65,10 +79,10 @@ def prepare(z):
     return {
         "question": lex[perm],
         "locale": lang[perm],
-        "trainIndex": inverse[:48],
-        "trainY": np.tile([1, -1], 24),
-        "heldIndex": inverse[48:80].reshape(2, 8, 2),
-        "ordinaryIndex": inverse[80:],
+        "trainIndex": inverse[:total],
+        "trainY": np.tile([1, -1], total // 2),
+        "heldIndex": inverse[total : total + 32].reshape(2, 8, 2),
+        "ordinaryIndex": inverse[total + 32 :],
         "ask": np.asarray(ask),
         "full": np.asarray(display),
         "prefix": np.asarray(prefix),

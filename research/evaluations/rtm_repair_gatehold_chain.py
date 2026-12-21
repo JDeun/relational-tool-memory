@@ -11,10 +11,10 @@ import numpy as np
 import rtm_repair_gatehold_run as run
 
 
-def validate(name, root):
-    n = run.cap.MODELS[name]
-    ref = n - 63
-    path = run.cap.path(root, n, name)
+def validate(name, root, *, source=6735, tag="gatehold", reg=run.REG, count=104):
+    ref = run.cap.MODELS[name] - 63
+    n = source + 1 + ref - 6673
+    path = root / f"rtm-autoresearch-{n}-prefix-repair-{tag}-{name}.json"
     fixed = run.cross.cap.path(root, ref, name)
     if run.io.sha(fixed) != run.PINS[ref]:
         raise ValueError("Reference digest")
@@ -24,8 +24,8 @@ def validate(name, root):
     if (
         meta["run"] != n
         or meta["name"] != name
-        or meta["registration"] != run.REG
-        or meta["sources"] != [run.PINS[ref], run.PINS[6735]]
+        or meta["registration"] != reg
+        or meta["sources"] != [run.PINS[ref], run.PINS[source]]
         or meta["revision"] != prior["revision"]
         or meta["question"] != prior["question"]
         or digest != run.PINS.get(n, digest)
@@ -34,7 +34,7 @@ def validate(name, root):
     a = run.io.load(path, digest)
     if (
         a["logits"].shape != (1536, 2)
-        or a["ask_logits"].shape != (104, 2, 2)
+        or a["ask_logits"].shape != (count, 2, 2)
         or a["middle_mean"].shape[0] != 768
         or any(not np.isfinite(x).all() for x in a.values())
     ):

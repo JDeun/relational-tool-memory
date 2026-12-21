@@ -20,19 +20,26 @@ def path(root, n, label):
 
 
 def run(name, model, root, out):
+    return collect(name, model, root, out, 6735, "gatehold", REG, 104)
+
+
+def collect(name, model, root, out, source, tag, reg, count):
+    def datafile(folder, k, label):
+        return folder / f"rtm-autoresearch-{k}-prefix-repair-{tag}-{label}.json"
+
     start = perf_counter()
     torch.set_num_threads(4)
-    n = MODELS[name]
-    dest = path(out, n, name)
+    n = source + 1 + (MODELS[name] - 6736)
+    dest = datafile(out, n, name)
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    data = path(root, 6735, "data")
-    a = io.load(data, PINS[6735])
-    ref = n - 63
+    data = datafile(root, source, "data")
+    a = io.load(data, PINS[source])
+    ref = MODELS[name] - 63
     original = root / f"rtm-autoresearch-{ref}-prefix-repair-crossbody-{name}.json"
     if (
         io.sha(original) != PINS[ref]
-        or json.loads(data.read_text())["registration"] != REG
+        or json.loads(data.read_text())["registration"] != reg
     ):
         raise ValueError("Changed recording source")
     known = json.loads(original.read_text())
@@ -46,7 +53,11 @@ def run(name, model, root, out):
     versions = [p._version for p in net.parameters()]
     probe = a["ask"].ravel()
     full = a["full"].ravel()
-    if len(set(full)) != 1536 or len(set(probe)) != 208 or len(set(a["prefix"])) != 768:
+    if (
+        len(set(full)) != 1536
+        or len(set(probe)) != 2 * count
+        or len(set(a["prefix"])) != 768
+    ):
         raise ValueError("Display overlap")
     meta, u = cap.capture(net, tok, name, probe)
     print("probe", perf_counter() - start, flush=True)
@@ -54,7 +65,7 @@ def run(name, model, root, out):
     if meta["question"] != known["question"] or meta != again:
         raise ValueError("Unstable question positions")
     for key in ("middle", "residual", "mlpInput", "logits"):
-        v["ask_" + key] = u[key].reshape(104, 2, -1)
+        v["ask_" + key] = u[key].reshape(count, 2, -1)
     print("full", perf_counter() - start, flush=True)
     take = span.gemma_spans if name == "gemma" else span.qwen_spans
     x = take(net, tok, name, a["prefix"])
@@ -66,8 +77,8 @@ def run(name, model, root, out):
         dest,
         {
             "run": n,
-            "registration": REG,
-            "sources": [PINS[ref], PINS[6735]],
+            "registration": reg,
+            "sources": [PINS[ref], PINS[source]],
             "name": name,
             "revision": rev,
             "mapped": mapped,

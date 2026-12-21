@@ -15,13 +15,13 @@ REG, PINS, io = cap.REG, cap.PINS, cap.io
 HEADS, prior, direct = cross.HEADS, cross.prior, cross.direct
 
 
-def run(name, model, root, out):
+def run(name, model, root, out, *, source=6735, tag="gatehold", reg=REG):
     start = perf_counter()
     torch.set_num_threads(4)
-    capture = cap.MODELS[name]
-    j = capture - 6736
+    j = cap.MODELS[name] - 6736
+    capture = source + 1 + j
     n = capture + 3
-    dest = cap.path(out, n, "apply-" + name)
+    dest = out / f"rtm-autoresearch-{n}-prefix-repair-{tag}-apply-{name}.json"
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
     files = {}
@@ -41,14 +41,14 @@ def run(name, model, root, out):
     old = load(6673 + j, "crossbody-" + name)
     trained = load(6675 + j, "crossbody-apply-" + name)
     other = torch.from_numpy(trained["tangentMatrix"])
-    data = load(6735, "gatehold-data")
-    fresh = load(capture, "gatehold-" + name)
+    data = load(source, tag + "-data")
+    fresh = load(capture, tag + "-" + name)
     meta = files[capture]
     if (
-        meta["registration"] != REG
+        meta["registration"] != reg
         or meta["question"] != files[6620 + j]["question"]
         or files[6675 + j]["heads"] != list(HEADS)
-        or meta["sources"] != [PINS[6673 + j], PINS[6735]]
+        or meta["sources"] != [PINS[6673 + j], PINS[source]]
         or files[6675 + j]["seeds"] != list(prior.prev.SEEDS)
     ):
         raise ValueError("Incompatible readers, capture or vocabulary")
@@ -131,7 +131,7 @@ def run(name, model, root, out):
         dest,
         {
             "run": n,
-            "registration": REG,
+            "registration": reg,
             "name": name,
             "revision": rev,
             "mapped": mapped,
