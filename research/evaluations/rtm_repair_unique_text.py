@@ -1,0 +1,51 @@
+"""R7081. Shared example wording and unrelated prompts for bypass checks."""
+
+TEMPLATES = (
+    (
+        "Here's a case I'd like you to handle. Start with `{x}` and give me `{y}`.",
+        "What should I do with `{x}` to get `{y}` back?",
+        "I'm checking a sample before we go ahead. For `{x}` I should see `{y}`.",
+        "Can you apply the same rule as in this example? I put in `{x}` and got back `{y}`.",
+        "The original entry was `{x}`. Please make it appear as `{y}` in the final version.",
+        "My colleague sent me this example. With `{x}` as the input, the result should be `{y}`.",
+        "I need a repeatable way to go from `{x}` to `{y}`. What would you use?",
+        "Could you match the behavior of our old system? It would take `{x}` and return `{y}`.",
+    ),
+    (
+        "이런 경우에 어떻게 하면 될까요? 처음 값은 `{x}`이고 필요한 값은 `{y}`입니다.",
+        "지난번처럼 처리해 줘. 그때는 `{x}` 입력했더니 화면에 `{y}`라고 나왔어.",
+        "예시를 보고 알맞은 방법을 골라 주세요. 처리 전 값은 `{x}`이고 처리한 뒤의 값은 `{y}`입니다.",
+        "제 자료에는 `{x}`라고 적혀 있는데 제출할 때는 `{y}`로 보여야 해요. 바꿔 주실래요?",
+        "아래와 같은 결과를 얻고 싶습니다. 입력은 `{x}`, 출력은 `{y}`입니다.",
+        "동료가 만든 예시를 그대로 재현해 주세요. 입력값 `{x}`에 해당하는 결과는 `{y}`입니다.",
+        "원래 값이 `{x}`일 때 최종 값이 `{y}`여야 해. 같은 방식으로 계속 쓸 수 있게 해 줘.",
+        "시험 삼아 해 보고 싶어요. 시작할 때는 `{x}`, 끝났을 때는 `{y}`라면 어떤 방법을 쓰면 될까요?",
+    ),
+)
+
+GENERAL = (
+    "Why do some birds migrate at night?",
+    "Suggest a quiet way to celebrate a friend's birthday.",
+    "How does a rainbow form?",
+    "Describe a busy harbor at sunrise.",
+    "What makes a good opening scene in a mystery novel?",
+    "How can I keep basil happy on a sunny windowsill?",
+    "Why does the Moon show us the same face?",
+    "What should a beginner listen for in a jazz solo?",
+    "Imagine a city where everyone travels by boat.",
+    "How did long voyages change the foods people ate?",
+    "What makes handmade pottery feel distinctive?",
+    "How would you welcome a new neighbor?",
+    "고양이는 왜 좁은 상자에 들어가길 좋아할까?",
+    "비 온 뒤 숲속의 풍경을 묘사해 줘.",
+    "처음 캠핑을 가는 친구에게 어떤 조언을 해 줄까?",
+    "바닷물은 왜 짠가요?",
+    "한옥 처마는 계절에 따라 어떤 역할을 하나요?",
+    "오랜만에 만난 친구와 대화를 어떻게 시작하면 좋을까?",
+    "판소리에서 고수는 어떤 역할을 하나요?",
+    "발효가 빵의 향에 미치는 영향을 설명해 줘.",
+    "산 정상에 눈이 오래 남는 이유는 뭘까?",
+    "꿈속에서만 열리는 가게에 관한 이야기를 시작해 줘.",
+    "농구에서 좋은 수비수의 특징은 무엇인가요?",
+    "아이에게 그림자의 원리를 어떻게 보여 줄 수 있을까?",
+)
