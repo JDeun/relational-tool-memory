@@ -44946,3 +44946,75 @@ Qwen과 같은 순서로 두 시드와 일곱 판독의 선택지 점수 차이�
 두 모델에서 개입 전의 점수 차이, 기억 끔의 동일성, 이력이 비어 있을 때 경로 간 일치를 확인했다. 전체 실행과 부분 재생의 지정 검증, 공통 과제 점수와 다섯 방식의 판정도 대조했다. 두 시드에서 일곱 판독의 선택 부호와 다섯 활성화 마스크를 같은 원본에 고정했다. 채점과 상한 계산은 이 단계의 원격 커밋 이후에 수행한다.
 
 [계산 코드](../research/evaluations/rtm_repair_cautious_freeze.py) · [실험 정보](../research/results/rtm-autoresearch-6779-prefix-repair-cautious-freeze.json) · [원본 배열](../research/results/rtm-autoresearch-6779-prefix-repair-cautious-freeze.npz)
+
+### R6780 새 요청에서 기억을 더 신중하게 켜면 기존 정답 손실은 줄었다
+
+[채점 전에 고정한 행동과 판정](https://github.com/JDeun/relational-tool-memory/commit/ae2a95f2db808f940fbba4e59d518c8997f05dc5)을 사용했다. 지시만 보고 이력 사용 여부를 맞힌 수다. 각 칸에 8개 문구가 있고 마지막 열은 본문을 포함한 공통 필터까지 적용했을 때 일반 질문에서 잘못 켠 수다.
+
+|모델과 방식|영어 복구|영어 원문|한국어 복구|한국어 원문|일반 질문 오활성|
+|---|---:|---:|---:|---:|---:|
+|Qwen 보수적|8|8|6|8|0/24|
+|Qwen 임계값 0|8|8|7|7|0/24|
+|Gemma 보수적|7|8|6|7|0/24|
+|Gemma 임계값 0|8|8|8|4|0/24|
+|문자 조합 두 모델|6|7|8|7|0/24|
+
+같은 새 문구에서 48개로 적합한 이전 방식은 모델마다 29/32였다. 보수적 기준을 적용한 80개 학습과 임계값 0을 쓴 80개 학습은 총점이 각각 Qwen 30/32, Gemma 28/32로 같지만 오류 유형이 달라졌다. 두 모델 모두 [한국어 문구](../research/evaluations/rtm_repair_cautious_ko.py) 3번째와 8번째의 복구 요청을 놓쳤다. Gemma는 8번째 원문 요청에서도 이력을 썼고 [영어 문구](../research/evaluations/rtm_repair_cautious_en.py) 4번째 복구 요청에서 이력을 배제했다. 일반 질문은 과거에 쓴 24개다.
+
+아래는 강한 변화와 불규칙, 두 집단과 두 시드 평균이다. 복구는 기대 확률, 원문 손실은 원문을 묻는 전체 질문에서 기억으로 기존 정답을 잃은 비율이다. 직접 대조는 동일한 활성화 판정으로 각 필수 칸에서 네 직접 판독 중 가장 높은 복구 점수를 택했다.
+
+|모델과 판정|기억 끔 복구|이력 비움 복구|내부 쓰기 복구|최고 직접 복구|원문 손실|원문 정답률|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen 보수적|61.61%|61.23%|67.38%|67.73%|0.00%|49.48%|
+|Qwen 임계값 0|61.61%|61.21%|67.76%|68.13%|1.63%|49.26%|
+|Gemma 보수적|61.51%|61.48%|67.01%|67.17%|2.05%|55.68%|
+|Gemma 임계값 0|61.51%|61.41%|68.23%|68.40%|7.38%|53.69%|
+
+기억을 끈 원문 정답률은 Qwen 49.48%, Gemma 56.77%였다. Qwen의 원문 손실 0%는 모든 원문 질문에 기억을 끈 결과다. 원문의 모든 정답을 맞혔다는 뜻으로 읽으면 안 된다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_score.py) · [실험 정보](../research/results/rtm-autoresearch-6780-prefix-repair-cautious-score.json) · [원본 배열](../research/results/rtm-autoresearch-6780-prefix-repair-cautious-score.npz)
+
+### R6781 무작위로 섞은 입력에서 질문을 다시 찾아 모든 이력 교환을 검산했다
+
+개발용 제외 점수에서 정한 임계값은 Qwen 0.40809, Gemma 0.46262, 문자 조합 0.27229였다. 문구만의 점수와 공통 과제 판정을 대조하고 선택지 원시 점수 차이에서 부호를 복원했다. 문자 조합은 이동 후 점수에서 판정을 다시 구했다. 원래 점수, 평균, 이력 교환표, 자기 이력의 복구 점수에서 최대 차이는 1.12×10⁻¹⁵ 이하였다.
+
+모든 허용 이력 교환에서 원문 답이 달라진 평균 비율은 임계값 0에서 보수적 기준으로 바꾸자 Qwen 3.14%에서 0%, Gemma 12.13%에서 3.06%로 낮아졌다. 가장 불리한 교환에서도 자기 이력에 따른 복구 이득은 두 시드에서 Qwen 4.79와 4.86%p, Gemma 4.44와 4.52%p였다. 원문 답 변경의 별도 최악은 Qwen 모두 0%, Gemma 3.51%와 3.56%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6781-prefix-repair-cautious-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6781-prefix-repair-cautious-verify.npz)
+
+### R6782 Qwen은 원문 보호를 통과했고 두 모델 모두 한국어 복구 요청을 놓쳤다
+
+보수적으로 켜는 방식은 두 모델의 필수 여덟 칸 모두에서 기억 끔보다 기대 복구 확률이 3%p 이상 높았다. 이력을 비워 두는 대조 대비로도 여덟 칸 모두 1%p 이상 높았다. Qwen은 두 원문 보호 기준을 모두 통과했다. Gemma는 원문 정답 손실이 가장 큰 칸에서 2.18%였고 이력 교환에서도 1%를 넘었다. 두 모델 모두 한국어 복구 지시를 6/8만 구별해 필요한 7/8에 미달했다.
+
+같은 80개로 학습한 임계값 0 대비 원문 손실은 Qwen 1.63%p, Gemma 5.34%p 줄었지만 복구는 각각 0.39%p, 1.21%p 낮아졌다. 최고 직접 계산 대비 내부 쓰기는 평균 0.35%p, 0.16%p 낮았고 1%p 우위 기준을 넘긴 칸은 각각 0/8이었다. 세 방향 예측이 맞았고 공통 채택은 기각했다. 이 시험의 지시문은 기존의 R6742와 달라 두 시험 간 차이를 임계값 효과로 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6782-prefix-repair-cautious-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6782-prefix-repair-cautious-decision.npz)
+
+### R6788 활성화만으로 가능한 복구 차이의 상한을 계산했다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/83be1a55098d851996610e98bb6dae0f102a192b)에서 정한 대로 복구 행동을 고정하고 개별 사례의 보상까지 아는 판정기가 내부 쪽에 이로울 때만 양쪽 기억을 켤 수 있다고 가정했다. 끄면 두 방식의 점수 차이는 0이다. 대조 하나에 대해 양수인 차이만 취한 평균은 해당 대조에 대한 상한이다. 어느 공통 판정의 최고 직접 대조 대비 이득도 네 상한 중 가장 작은 값보다 클 수 없다.
+
+부족한 차이를 메울 때 내부 선택을 최선으로 바꿔 생기는 추가 이득이 큰 사례부터 더했다. 대조마다 따로 구한 최소 변경 개수 중 최댓값이 공통으로 필요한 변경 개수의 하한이다. 서로 다른 판정을 허용했기 때문에 그만큼 바꾸면 충분하다고 보장할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_ceiling_bound.py) · [실험 정보](../research/results/rtm-autoresearch-6788-prefix-repair-ceiling-bound.json) · [원본 배열](../research/results/rtm-autoresearch-6788-prefix-repair-ceiling-bound.npz)
+
+### R6789 보상을 양쪽에서 다시 계산해 상한과 최소 변경 개수를 확인했다
+
+두 문구 묶음의 원시 점수 차이로 모든 부호를 확인했다. 각 대조와 같은 기본 행동을 놓고 켰을 때와 껐을 때 양쪽 보상을 재구성했다. 계산한 상한의 최대 절대 차이는 1.67×10⁻¹⁶ 이하였다. 필요한 개수 직전과 해당 개수만큼 가장 유리한 사례를 실제 선택해 1%p 도달 경계도 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ceiling_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6789-prefix-repair-ceiling-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6789-prefix-repair-ceiling-verify.npz)
+
+### R6790 기억을 켜는 시점만 조절해서는 직접 계산에 대한 목표 이득에 도달할 수 없다
+
+한 칸은 복구 문구 8개 × 본문 48개 × 경로 16개에 해당하는 6,144개 결정이다. 시드·변화·집단의 여덟 칸에서 각각 상한과 필요한 최소 변경 개수의 하한을 구했다.
+
+|지시문|모델|상한 범위 %p|필요한 변경 개수 하한|같은 쓰기의 직접 1차 근사와 행동 불일치 평균|
+|---|---|---:|---:|---:|
+|R6735|Qwen|0.0000~0.0129|149~154|0.047%|
+|R6735|Gemma|0.0054~0.0279|148~154|0.130%|
+|R6773|Qwen|0.0000~0.0231|147~153|0.057%|
+|R6773|Gemma|0.0130~0.0395|145~152|0.197%|
+
+모든 칸에서 같은 내부 쓰기의 1차 근사가 상한을 가장 낮게 제한했다. 새 문구에서도 16칸 전부 상한이 목표 1%p 미만이고 행동 변경 하한이 전체의 2% 이상이었다. 앞 문구를 포함해 방향 예측을 모두 확인했다. 현재의 내부 판독과 직접 대조가 고정되어 있을 때 공통 켜기 판정만 개선하는 방향을 내부 우위의 해법에서 제외한다. 원문 보호를 위한 판정 연구, 다른 내부 판독, 다른 과제의 가능성은 열려 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_ceiling_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6790-prefix-repair-ceiling-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6790-prefix-repair-ceiling-decision.npz)
