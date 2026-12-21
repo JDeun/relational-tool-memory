@@ -9604,6 +9604,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7300-이전-640문항으로-두-모델의-중간층-판독-가중치를-학습했다)에서 입력과 검증 범위를 확인한다.
 
+## R7301 Qwen에서 학습한 사례 방향을 중간층과 뒤층에 따로 썼다
+
+[실험 기록](experience-trust-followup.md#r7301-qwen에서-학습한-사례-방향을-중간층과-뒤층에-따로-썼다)에서 입력과 검증 범위를 확인한다.
+
+## R7302 Gemma에서도 같은 사례 신호를 두 위치에 썼다
+
+[실험 기록](experience-trust-followup.md#r7302-gemma에서도-같은-사례-신호를-두-위치에-썼다)에서 입력과 검증 범위를 확인한다.
+
+## R7303 중간 쓰기와 신뢰도에 따른 경로 및 직접 판단을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7303-중간-쓰기와-신뢰도에-따른-경로-및-직접-판단을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7306 이전 시험을 하나씩 뺐을 때 중간 쓰기의 방향이 유지되는지 계산했다
+
+[실험 기록](experience-trust-followup.md#r7306-이전-시험을-하나씩-뺐을-때-중간-쓰기의-방향이-유지되는지-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7309 현재 방향과 반대 방향에서 측정한 답변 점수를 대응시켰다
+
+[실험 기록](experience-trust-followup.md#r7309-현재-방향과-반대-방향에서-측정한-답변-점수를-대응시켰다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12313,6 +12333,11 @@ python research/evaluations/rtm_repair_spancheck_policy.py
 python research/evaluations/rtm_repair_spancheck_score.py
 python research/evaluations/rtm_repair_spancheck_verify.py
 python research/evaluations/rtm_repair_grounded_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_grounded_run.py qwen "$QWEN_DIR" research/results "$NEW_GROUNDED_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_grounded_run.py gemma "$GEMMA_DIR" research/results "$NEW_GROUNDED_GEMMA_OUT"
+python research/evaluations/rtm_repair_grounded_policy.py
+python research/evaluations/rtm_repair_stablefit_policy.py
+python research/evaluations/rtm_repair_conduct_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -50029,3 +50029,33 @@ R7300의 실제 표결과 정답을 대조하기 전, 같은 실험의 원인을
 문항은 두 표시의 차이로 판정한다. r만 쓴 선택과 B·P·L의 정답률을 계산하고, B에서 P로 바꿨을 때의 획득분과 손실분을 따로 합산한다. 기록이 정확할 때와 R7303의 선택 검사 뒤 두 조건을 비교한다. 후자는 정정된 표기에서 모든 요청에 중간 또는 뒤층을 썼을 경우를 측정한다. 이 진단에서는 75% 기준으로 쓰기를 생략하지 않는다.
 
 두 모델에서 중간 쓰기가 신호 방향을 따르는 비율이 뒤층보다 낮을 것으로 예상한다. 중간층이 90% 이상 방향을 따르고도 정답률이 오르지 않으면 신호 방향이 답과 얼마나 맞는지, 신호 크기가 표결을 바꿀 만큼 큰지도 함께 본다. 반대 방향을 사용하는 두 실행을 실제 추론에서 함께 사용하는 방법으로 제시하지 않는다.
+
+### R7301 Qwen에서 학습한 사례 방향을 중간층과 뒤층에 따로 썼다
+
+도구 선택은 23개 조건과 두 표시에서 5,888행을 실행했다. 모델 실행 정보에 적힌 과거 응답 192행과 개입 전후 48행 외에 일반 질문의 미설치·차단·강제 재사용을 비교하는 72행이 추가된다. 전체 수집에 약 289초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_grounded_run.py) · [실험 정보](../research/results/rtm-autoresearch-7301-prefix-repair-grounded-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7301-prefix-repair-grounded-qwen.npz)
+
+### R7302 Gemma에서도 같은 사례 신호를 두 위치에 썼다
+
+같은 입력과 23개 조건, 일반 질문의 세 가지 연결 상태를 포함한 수집 시간은 약 306초다. 두 모델에서 추가한 72행의 토큰 수는 원본의 liveTokens 합의 세 배다. 모델 전체의 수집 시간과 개별 추론 지연은 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_grounded_run.py) · [실험 정보](../research/results/rtm-autoresearch-7302-prefix-repair-grounded-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7302-prefix-repair-grounded-gemma.npz)
+
+### R7303 중간 쓰기와 신뢰도에 따른 경로 및 직접 판단을 고정했다
+
+두 표기의 신뢰도, 정정 상태와 각 조건의 실제 표결을 보관했다. 직접 대조의 세 신호 쌍은 관계와 기존 잔차, 기존 결합과 학습 평균, 기존 결합과 크기를 제한한 추가 신호다. 각 쌍마다 배율 조합 81개를 사용하고 기존 결합 단독의 직접 표결을 따로 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_grounded_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7303-prefix-repair-grounded-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7303-prefix-repair-grounded-policy.npz)
+
+### R7306 이전 시험을 하나씩 뺐을 때 중간 쓰기의 방향이 유지되는지 계산했다
+
+다섯 번의 별도 학습을 거쳐 원래 판독기를 포함한 여섯 방향의 일치 여부를 표시 순서별로 기록했다. 어느 동작을 선택할지는 현재 질문의 정답과 실행 후 로짓을 보지 않고 결정했다. 정정에 사용한 관측과 표기, 기존 대조와 같은 선택을 따라가는 직접 판단을 함께 보관했다. 가중치 차원이 서로 달라 첫 저장이 실패했다. 모델별 배열로 나누고 두 폭을 동시에 다루는 회귀 시험을 추가했다. 실제 출력을 다시 실행하거나 바꾸지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_stablefit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7306-prefix-repair-stablefit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7306-prefix-repair-stablefit-policy.npz)
+
+### R7309 현재 방향과 반대 방향에서 측정한 답변 점수를 대응시켰다
+
+중립 상태에서 읽은 신호와 추가 쓰기의 크기, 네 가지 실제 동작의 로짓 차이를 각 표기·질문·표시 순서에 맞춰 저장했다. 중간에 추가한 신호와 반대 방향의 합이 0이며 같은 크기를 뒤층에 더했음을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_conduct_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7309-prefix-repair-conduct-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7309-prefix-repair-conduct-policy.npz)
