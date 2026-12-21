@@ -93,8 +93,7 @@ def decide(raw, labels, rows, order, variant, group, signal, drop):
     return choice, bank, np.r_[original[:3], checks[0], original[3:], checks[1]]
 
 
-def report():
-    data = io.load(src.DEST, PINS[7186])
+def panel_results(data, raws):
     route = data["index"][:, :2].copy()
     h = data["historyIndex"]
     labels, _, rows = base.readers(
@@ -105,13 +104,27 @@ def report():
     beta[-4:] = 0
     drop = old.previous.strength(data["gram"], route, rows, beta)[:4]
     results = []
-    for j, name in enumerate(src.MODELS):
-        raw = io.load(src.file(7187 + j, name), PINS[7187 + j])
+    for raw in raws:
         results.append(
             decide(raw, labels, rows, data["order"], h[:, 3], route[:, 0], signal, drop)
         )
     choice, bank, checks = (np.stack(x) for x in zip(*results, strict=True))
     passed = (checks[:, :4] <= 0.002).all(1) & (checks[:, 4:] == 0).all(1)
+    return {
+        "choice": choice,
+        "bank": bank,
+        "labels": labels,
+        "checks": checks,
+        "passed": passed,
+    }
+
+
+def report():
+    data = io.load(src.DEST, PINS[7186])
+    raws = (
+        io.load(src.file(7187 + j, name), PINS[7187 + j])
+        for j, name in enumerate(src.MODELS)
+    )
     return {
         "run": 7189,
         "registration": REG,
@@ -121,13 +134,7 @@ def report():
         "direct": DIRECT,
         "cleanDirect": CLEAN,
         "layout": "50 prior clean readers plus 68 readers at clean orientation. The four-state bank has 60 direct and 8 internal readers. No ticket answer enters the choices. Checks are max absolute deviations then changed counts for original local, restore, bypass and new local/restore.",
-    }, {
-        "choice": choice,
-        "bank": bank,
-        "labels": labels,
-        "checks": checks,
-        "passed": passed,
-    }
+    }, panel_results(data, raws)
 
 
 if __name__ == "__main__":

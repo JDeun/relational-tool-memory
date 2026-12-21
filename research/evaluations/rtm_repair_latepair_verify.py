@@ -52,14 +52,10 @@ def totals(choice, index):
     return result
 
 
-def report():
-    data = io.load(src.DEST, PINS[7186])
-    fixed = io.load(p.DEST, PINS[7189])
-    result = io.load(score.DEST, PINS[7190])
+def panel_results(data, fixed, result, raws):
     votes = []
     restored = []
-    for j, name in enumerate(src.MODELS):
-        raw = io.load(src.file(7187 + j, name), PINS[7187 + j])
+    for j, raw in enumerate(raws):
         bank = check(data, raw)
         previous, _, checks, _, _ = original.audit(data, _prefix(raw))
         v = np.concatenate((previous, bank[0]))
@@ -89,16 +85,27 @@ def report():
         raise ValueError("Inconsistent restoration flag")
     verify(result, totals(np.stack(votes), data["index"]), passed)
     return {
-        "run": 7191,
-        "registration": p.REG,
-        "sources": [PINS[n] for n in range(7186, 7191)],
-        "layout": "Rebuilt all 44 interventions, both sets of signed decisions, restoration and leave-one-tool-out selection.",
-    }, {
         "matched": np.array([fixed["choice"].size, fixed["bank"].size]),
         "checks": fixed["checks"],
         "passed": passed,
         "both": result["both"],
     }
+
+
+def report():
+    data = io.load(src.DEST, PINS[7186])
+    fixed = io.load(p.DEST, PINS[7189])
+    result = io.load(score.DEST, PINS[7190])
+    raws = (
+        io.load(src.file(7187 + j, name), PINS[7187 + j])
+        for j, name in enumerate(src.MODELS)
+    )
+    return {
+        "run": 7191,
+        "registration": p.REG,
+        "sources": [PINS[n] for n in range(7186, 7191)],
+        "layout": "Rebuilt all 44 interventions, both sets of signed decisions, restoration and leave-one-tool-out selection.",
+    }, panel_results(data, fixed, result, raws)
 
 
 if __name__ == "__main__":
