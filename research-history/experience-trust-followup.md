@@ -42593,3 +42593,107 @@ R6550과 같은 48개 본문과 경로를 재사용하는 기전 진단이다. �
 R6553/54의 기본 전체 모델 검사는 본문별로 묶은 행의 앞부분을 읽으므로 첫 대조인 관계만 남긴 경우에 집중된다. 공통 정정 검사는 원래 두 채널을 사용한다. R6556 채점 전에 이 범위를 보완한다.
 
 각 도구에서 섞인 배열의 첫 본문을 고른다. 강한 변화의 기본 환경군에서 두 출처의 가중 기여가 해당 표현에서 모두 0이 아닌 첫 관측을 각 대조별로 사용한다. 같은 시점의 기록을 한 출처씩 반전했다가 원복한다. 복원한 숨은 상태와 두 보기 로짓은 원래 값과 같아야 한다. 각 시드에서 6개 도구 × 세 표현 × 두 보기 순서로 36개 전체 모델 입력을 검증한다. 시간 순서로 저장한 보기 차이 및 전체 모델의 보기 로짓과의 절대 오차가 모두 0.001 이내일 것으로 예상한다. R6555 선택을 바꾸지 않는다.
+
+### R6552 같은 신뢰도에서 마지막 쓰기에 전달할 두 기억의 정보를 바꿨다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/b16d1feea55b4cae9b39dd68c89e57423383574c)에서 개별 경험과 관계를 함께 쓰는 것이 유리한지, 둘의 정보를 별도 좌표로 보내야 하는지 구분했다. R6550의 본문과 관측, 출처 선택과 신뢰도를 그대로 쓴 진단이다.
+
+R6412의 관계값을 r, 개별 경험이 추가한 증분을 d라 할 때, 관계만 남긴 대조는 (0,r)이다. 개별 경험만 남긴 대조에는 관계 보정 전의 기여 u = d / (1 − r² − dr)를 사용했다. u에는 이전 단계의 감쇠가 이미 반영돼 있다. 전체 표에서 분모가 양수인지 확인하고 u(1−r²)/(1+ur)로 d를 복원했다. 합만 보존하는 대조는 s = d+r를 (s/2,s/2)로 입력했다. 세 경우 모두 그 뒤에 R6546의 출처별 신뢰도를 곱했다.
+
+이전 단계에서 무엇을 확인할지 정할 때는 두 정보가 모두 사용됐다. 이번 실험으로 시스템 전체에서 한쪽 정보를 빼도 되는지는 판단할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_channels.py) · [실험 정보](../research/results/rtm-autoresearch-6552-prefix-repair-drift-channels.json) · [원본 배열](../research/results/rtm-autoresearch-6552-prefix-repair-drift-channels.npz)
+
+### R6553 세 가지 기억 입력으로 Qwen을 다시 실행했다
+
+R6547과 같은 요청 및 두 시드의 가중치에 관계만 남긴 경우, 개별 기여만 남긴 경우, 합을 반씩 배분한 경우를 넣었다. 학습과 원본 확인은 다시 하지 않았다. 입력을 본문별로 묶었다가 원래 경로와 시간 순서로 돌린 결과가 각 출처에 신뢰도를 곱한 값과 정확히 같았다. 전체 107.60초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_run.py) · [실험 정보](../research/results/rtm-autoresearch-6553-prefix-repair-drift-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6553-prefix-repair-drift-apply-qwen.npz)
+
+### R6554 Gemma에서 세 가지 기억 입력과 외부 학습 대조를 실행했다
+
+GB10에서 Gemma 4 E2B와 외부 선형·tanh 판독에 동일한 변경을 적용했다. R6548과 같은 가중치 및 시드를 썼다. 실행과 검사를 합쳐 254.02초였다. 실험 정보와 원본 배열의 전송 전후 해시가 각각 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_run.py) · [실험 정보](../research/results/rtm-autoresearch-6554-prefix-repair-drift-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6554-prefix-repair-drift-apply-gemma.npz)
+
+### R6555 합만 본 외부 계산의 선택은 동일했다
+
+[세 가지 대조의 행동 고정본](https://github.com/JDeun/relational-tool-memory/commit/ea7450fd2a4b6b3f67b8bc6a6f7a041445bb4b51)에 각 35개 판독의 선택을 저장했다. 합을 반씩 배분한 입력과 원래 입력에서 신뢰도를 곱한 출처별 합이 10⁻¹² 이내로 같았다. 합을 사용하는 외부 계산은 부동소수점 반올림에 의한 동률 차이를 피하도록 원래 합을 사용했다. 해당 판독 27개와 비활성의 선택이 기존과 정확히 같았다. 행렬과 학습된 외부 판독에는 각각의 입력을 그대로 전달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_ablate.py) · [실험 정보](../research/results/rtm-autoresearch-6555-prefix-repair-drift-ablate.json) · [원본 배열](../research/results/rtm-autoresearch-6555-prefix-repair-drift-ablate.npz)
+
+### R6556 두 기억을 함께 쓰는 이득과 따로 전달하는 이득은 달랐다
+
+R6550의 강한 변화 조건에서 모델별 두 시드와 두 환경군의 평균이다. 두 출처 중 하나의 기록이 82%, 다른 출처의 기록이 4% 확률로 반대로 저장되고 240건마다 두 출처가 역할을 바꿨다.
+
+|마지막 쓰기 입력|Qwen|Gemma|
+|---|---:|---:|
+|개별 기여만|63.994%|63.857%|
+|관계만|68.342%|68.084%|
+|원래 분해 유지|68.555%|68.486%|
+|합을 두 좌표에 반씩 배분|68.543%|68.628%|
+|전체 근거를 쓴 외부 최고|68.889%|68.933%|
+
+두 기억의 원래 분해를 쓴 방법은 각 단일 채널보다 8/8 조건에서 +0.10%p 이상 높았다. 가장 작은 차이는 관계만 쓸 때와 비교해 +0.198%p, 개별 기여만 쓸 때와 비교해 +4.352%p였다.
+
+합을 반씩 배분한 대조보다 +0.10%p 이상 높은 조건은 2/8이었다. 반대로 합만 남긴 방식이 +0.10%p 이상 높은 조건도 4/8에 그쳤다. 두 방식 모두 내부 고유 이득 조건에 미달했다. 두 정보의 조합은 후속 후보로 남기고 마지막 쓰기의 분리 표현 여부는 보류한다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_compare.py) · [실험 정보](../research/results/rtm-autoresearch-6556-prefix-repair-drift-compare.json) · [원본 배열](../research/results/rtm-autoresearch-6556-prefix-repair-drift-compare.npz)
+
+### R6557 합이 같아도 상충하는 근거에서 주로 선택이 달라졌다
+
+강한 변화에서 원래 분해를 유지한 경우와 합을 반씩 배분한 경우의 선택은 Qwen 4.52%, Gemma 5.15%에서 달랐다. 달라진 선택이 성공률을 높인 부분과 낮춘 부분을 분리했다.
+
+|원래 분해에서 합 보존 대조를 뺀 값|Qwen|Gemma|
+|---|---:|---:|
+|개선된 사례의 기여|+0.550%p|+0.524%p|
+|나빠진 사례의 기여|−0.538%p|−0.667%p|
+|전체 순효과|+0.012%p|−0.142%p|
+|상충 구간의 기여|+0.014%p|−0.134%p|
+|일치 구간의 기여|−0.001%p|−0.009%p|
+
+각 기여는 반올림 전 전체 요청 수를 분모로 계산했다. 일치와 상충은 원본을 확인하고 신뢰도를 반영한 뒤 두 출처가 권하는 행동이 같은지로 정했다. 선택이 바뀌는 현상과 점수가 좋아지는 현상은 구분해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_switch.py) · [실험 정보](../research/results/rtm-autoresearch-6557-prefix-repair-drift-switch.json) · [원본 배열](../research/results/rtm-autoresearch-6557-prefix-repair-drift-switch.npz)
+
+### R6558 합만 남겼을 때의 변화는 모델에 따라 달랐다
+
+R6544의 경로 단위 재표집을 10,000회 적용했다. 강한 변화에서 원래 분해를 유지한 방식의 성공률에서 각 비교 방법의 성공률을 뺀 값의 중앙 95% 범위다.
+
+|비교 방법|Qwen|Gemma|
+|---|---:|---:|
+|관계만|+0.136~+0.290%p|+0.356~+0.452%p|
+|개별 기여만|+4.362~+4.766%p|+4.467~+4.797%p|
+|합을 반씩 배분|−0.036~+0.060%p|−0.200~−0.084%p|
+
+Qwen에서는 시드에 따라 합을 남긴 경우와의 차이가 서로 다른 방향이었다. Gemma에서는 합만 남긴 쪽이 두 시드에서 모두 높았다. 동일한 요청과 현재 행렬에 한정한 비교다. 합만 저장하는 별도 모델을 재학습하거나 새로운 도구에서 시험하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_resample.py) · [실험 정보](../research/results/rtm-autoresearch-6558-prefix-repair-drift-resample.json) · [원본 배열](../research/results/rtm-autoresearch-6558-prefix-repair-drift-resample.npz)
+
+### R6559 실제 출력으로 조합과 분리 표현의 판정을 확인했다
+
+[독립 열거](../tests/test_repair_drift_reward.py)로 네 입력 표현에서 판독 35개와 전체 경로를 검산했다. 보상표와 손상 전 이력을 쓴 기댓값의 차이는 최대 2.23 × 10⁻¹⁶ 미만이었다. 원래 두 기억 조합의 단일 채널 대비 효과만 기준을 통과했다. 분리 표현의 우위, 합으로 대체하는 규칙과 양쪽의 내부 고유 이득은 미달했다.
+
+R6553/54의 공통 검사에서 일반 문항 24개에 기억을 끄면 선택은 같았다. 기본 전체 모델 대조는 각 본문에서 앞부분을 뽑아 첫 대조에 집중되고 정정 검사는 원래 결합 입력을 썼다. 이 범위를 보완하기 위해 R6560/61에서 세 표현을 모두 고르게 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_validate.py) · [실험 정보](../research/results/rtm-autoresearch-6559-prefix-repair-drift-validate.json) · [원본 배열](../research/results/rtm-autoresearch-6559-prefix-repair-drift-validate.npz)
+
+### R6560 Qwen에서 세 표현으로 숨은 상태와 보기 점수를 다시 확인했다
+
+[전체 모델 검사 보완 계획](https://github.com/JDeun/relational-tool-memory/commit/172369ff9605492d999b9aceee8f9642b7677fbd)에 따라 각 도구에서 섞인 배열의 첫 본문을 뽑았다. 강한 변화의 기본 환경군에서 두 출처의 가중 기여가 각각 0이 아닌 첫 시점을 표현별로 골랐다. 여섯 도구, 세 표현, 두 보기 순서로 시드마다 36개를 실제 모델에 넣었다. 첫 출처와 둘째 출처를 따로 반전했다가 복원했다. 전체 79.89초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_live.py) · [실험 정보](../research/results/rtm-autoresearch-6560-prefix-repair-drift-live-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6560-prefix-repair-drift-live-qwen.npz)
+
+### R6561 Gemma에서 같은 규칙으로 세 표현을 검증했다
+
+GB10에서 Gemma 4 E2B에 두 시드를 합쳐 72개 입력을 제시했다. 관측 시점은 해당 모델의 출처별 가중치를 사용해 선택했다. 실행에 32.51초가 걸렸고 메타데이터와 원본 배열의 전송 전후 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_live.py) · [실험 정보](../research/results/rtm-autoresearch-6561-prefix-repair-drift-live-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6561-prefix-repair-drift-live-gemma.npz)
+
+### R6562 세 입력 표현에서 전체 모델의 선택과 시간순 기록이 일치했다
+
+모델별로 검사 시점을 다시 구해 저장한 인덱스와 대조했다. 144개 전체 모델 입력에서 보기 로짓의 최대 오차는 0.000024 미만이었다. 두 보기 순서를 합친 점수는 72건 모두 시간순 실행에서 저장한 값과 차이가 0.000019 미만이고 부호도 같았다.
+
+각각의 72건에서 두 출처를 한쪽씩 뒤집은 144건 모두 숨은 상태와 보기 로짓에서 변화가 있었다. 원복하면 원래 텐서와 정확히 일치했다. [채널 대조 단위 검사](../tests/test_repair_drift_channels.py)에서는 입력 역산, 합과 부호 보존, 본문별 처리 후 시간 순서 복원을 따로 확인했다. 확인하지 않은 새 오류를 모델이 찾아낼 수 있는지를 측정한 검사는 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_drift_replay.py) · [실험 정보](../research/results/rtm-autoresearch-6562-prefix-repair-drift-replay.json) · [원본 배열](../research/results/rtm-autoresearch-6562-prefix-repair-drift-replay.npz)

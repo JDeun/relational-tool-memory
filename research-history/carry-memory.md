@@ -6608,6 +6608,50 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6551-검사-사이의-추정과-두-방법의-차이를-독립-검산했다)에서 독립 계산과 추정 방식 간 차이의 범위를 확인한다.
 
+## R6552 같은 신뢰도에서 마지막 쓰기에 전달할 두 기억의 정보를 바꿨다
+
+[검증 기록](experience-trust-followup.md#r6552-같은-신뢰도에서-마지막-쓰기에-전달할-두-기억의-정보를-바꿨다)에서 개별 기여의 역산과 채널 대조의 범위를 확인한다.
+
+## R6553 세 가지 기억 입력으로 Qwen을 다시 실행했다
+
+[검증 기록](experience-trust-followup.md#r6553-세-가지-기억-입력으로-qwen을-다시-실행했다)에서 모델에 실제로 쓰인 입력의 순서를 확인한다.
+
+## R6554 Gemma에서 세 가지 기억 입력과 외부 학습 대조를 실행했다
+
+[검증 기록](experience-trust-followup.md#r6554-gemma에서-세-가지-기억-입력과-외부-학습-대조를-실행했다)에서 GB10 대조 실행을 확인한다.
+
+## R6555 합만 본 외부 계산의 선택은 동일했다
+
+[검증 기록](experience-trust-followup.md#r6555-합만-본-외부-계산의-선택은-동일했다)에서 근거 합과 직접 선택의 일치를 확인한다.
+
+## R6556 두 기억을 함께 쓰는 이득과 따로 전달하는 이득은 달랐다
+
+[검증 기록](experience-trust-followup.md#r6556-두-기억을-함께-쓰는-이득과-따로-전달하는-이득은-달랐다)에서 단일 채널과 합 보존 대조의 차이를 확인한다.
+
+## R6557 합이 같아도 상충하는 근거에서 주로 선택이 달라졌다
+
+[검증 기록](experience-trust-followup.md#r6557-합이-같아도-상충하는-근거에서-주로-선택이-달라졌다)에서 합을 유지한 상태의 선택 변화와 순효과를 확인한다.
+
+## R6558 합만 남겼을 때의 변화는 모델에 따라 달랐다
+
+[검증 기록](experience-trust-followup.md#r6558-합만-남겼을-때의-변화는-모델에-따라-달랐다)에서 세 대조에 대한 경로별 차이의 범위를 확인한다.
+
+## R6559 실제 출력으로 조합과 분리 표현의 판정을 확인했다
+
+[검증 기록](experience-trust-followup.md#r6559-실제-출력으로-조합과-분리-표현의-판정을-확인했다)에서 도구 출력표에 의한 검산과 검사 범위를 확인한다.
+
+## R6560 Qwen에서 세 표현으로 숨은 상태와 보기 점수를 다시 확인했다
+
+[검증 기록](experience-trust-followup.md#r6560-qwen에서-세-표현으로-숨은-상태와-보기-점수를-다시-확인했다)에서 전체 모델에 입력한 표본과 복원 절차를 확인한다.
+
+## R6561 Gemma에서 같은 규칙으로 세 표현을 검증했다
+
+[검증 기록](experience-trust-followup.md#r6561-gemma에서-같은-규칙으로-세-표현을-검증했다)에서 모델별 신뢰도를 반영한 전체 실행을 확인한다.
+
+## R6562 세 입력 표현에서 전체 모델의 선택과 시간순 기록이 일치했다
+
+[검증 기록](experience-trust-followup.md#r6562-세-입력-표현에서-전체-모델의-선택과-시간순-기록이-일치했다)에서 표현별 전체 모델과 시간순 결과의 일치를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8916,6 +8960,17 @@ python research/evaluations/rtm_repair_drift_belief.py
 python research/evaluations/rtm_repair_drift_alternative.py
 python research/evaluations/rtm_repair_drift_effect.py
 # PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_drift_confirm.py
+python research/evaluations/rtm_repair_drift_channels.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT" --channels
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT" --channels
+python research/evaluations/rtm_repair_drift_ablate.py
+python research/evaluations/rtm_repair_drift_compare.py
+python research/evaluations/rtm_repair_drift_switch.py
+python research/evaluations/rtm_repair_drift_resample.py
+# PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_drift_validate.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_live.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_drift_live.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_drift_replay.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
