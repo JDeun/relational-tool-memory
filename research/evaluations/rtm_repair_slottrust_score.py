@@ -11,13 +11,13 @@ LOCK = "fc7cf8b42e13c7e76cadcfd8fe57c7b29aa7609c5ecd1a4fba8325ae9a3edbf9"
 COMMIT = "d68b57b9a91e0d09857525e666f69752798faa2d"
 
 
-def expected(flip, choice, side):
+def expected(flip, choice, side, *, methods=4, size=48):
     if (
-        choice.shape != (2, 4, 2, 2, 2, 4, 2, 21, 48)
+        choice.shape != (2, methods, 2, 2, 2, 4, 2, 21, size)
         or not np.isin(choice, [-1, 1]).all()
     ):
         raise ValueError("Incomplete policy")
-    rate = np.zeros((2, 4, 2, 2, 3, 3, 48))
+    rate = np.zeros((2, methods, 2, 2, 3, 3, size))
     grid = np.arange(21)
     for old in (-1, 1):
         change = grade.counts(16, old) @ flip

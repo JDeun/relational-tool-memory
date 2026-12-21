@@ -46305,3 +46305,21 @@ R6916의 신뢰도 규칙을 다른 도구와 표현에 옮긴다. 기존 세 �
 [작업 정의와 실제 실행](../research/evaluations/rtm_repair_slotrepeat_tools.py), [한국어](../research/evaluations/rtm_repair_slotrepeat_ko.py), [영어](../research/evaluations/rtm_repair_slotrepeat_en.py)를 각각 작성했다. 기능별로 언어마다 직접 표현 두 개와 간접 표현 두 개를 동일 후보에 짝지었다. 각 도구는 여덟 번 요청 대상이 되고 여덟 번 비교 후보가 된다. 이전 작업과 다른 연산이지만 시간, 경로, 반올림 등 겹치는 분야가 있다. 학습과 점수 조절은 하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_slotrepeat_data.py) · [실험 정보](../research/results/rtm-autoresearch-6919-prefix-repair-slotrepeat-data.json) · [원본 배열](../research/results/rtm-autoresearch-6919-prefix-repair-slotrepeat-data.npz)
+
+### R6920 Qwen에서 재학습 없이 새 요청에 답했다
+
+보관한 R6911의 세 판독기를 그대로 적용했다. GB10 CUDA에서 21.09초가 걸렸다. 후보 두 순서와 설정이 다를 때 두 부호 조합을 각각 실행했다. 우회 일반 질문 여섯 개는 출력 차이가 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotrepeat_run.py) · [실험 정보](../research/results/rtm-autoresearch-6920-prefix-repair-slotrepeat-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6920-prefix-repair-slotrepeat-qwen.npz)
+
+### R6921 Gemma에서 같은 새 요청에 기존 가중치를 적용했다
+
+보관한 R6912의 판독기로 같은 행을 실행했다. GB10 CUDA에서 34.55초가 걸렸다. 우회 일반 질문 여섯 개는 출력 차이가 0이었다. 양쪽 모두 판독기 호출과 별도로 저장한 은닉 벡터에서 판정 점수를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotrepeat_run.py) · [실험 정보](../research/results/rtm-autoresearch-6921-prefix-repair-slotrepeat-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6921-prefix-repair-slotrepeat-gemma.npz)
+
+### R6922 중간 쓰기만 제거한 대조에 같은 신뢰도 수치를 적용해 예측을 고정했다
+
+R6916에서 구한 내부 판독기의 신뢰도를 중간 쓰기만 제거한 대조에도 동일하게 사용했다. 쓰기를 끄고 다시 학습한 대조에는 기존의 별도 수치를 사용했다. 문자와 설정 텍스트를 포함한 모든 대조와 원래 판독기를 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotrepeat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6922-prefix-repair-slotrepeat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6922-prefix-repair-slotrepeat-policy.npz)

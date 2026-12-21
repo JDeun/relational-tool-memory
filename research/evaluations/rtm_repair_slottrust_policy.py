@@ -82,21 +82,21 @@ def posterior(votes, lex, acc, lexacc):
         np.where(match == 1, acc[:, 1, None, None, None], acc[:, 2, None, None, None]),
     )
     read = 0.5 + votes * (p - 0.5)
-    lone = np.broadcast_to(0.5 + x * (lexacc - 0.5), (1, 2, 48, 2))
+    lone = np.broadcast_to(0.5 + x * (lexacc - 0.5), (1, 2, len(lex), 2))
     return np.concatenate([read, lone])
 
 
-def action(p, c):
+def action(p, c, *, methods=4, size=48):
     """By method, variant, order, strong, recorded pair, actual flip, k, ticket."""
     if (
-        p.shape != (4, 2, 48, 2)
+        p.shape != (methods, 2, size, 2)
         or c.shape != (21,)
         or not np.isfinite(p).all()
         or not ((0 <= p) & (p <= 1)).all()
         or not (abs(c) <= 1).all()
     ):
         raise ValueError("Invalid reliability")
-    out = np.empty((4, 2, 2, 2, 4, 2, 21, 48), dtype=np.int8)
+    out = np.empty((methods, 2, 2, 2, 4, 2, 21, size), dtype=np.int8)
     for s, j, f in np.ndindex(2, 4, 2):
         u, v = d.SIGNS[j, [s, 1 - s]]
         observed = j ^ (f << s)

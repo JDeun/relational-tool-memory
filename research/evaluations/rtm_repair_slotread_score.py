@@ -11,9 +11,9 @@ LOCK = "e8105c283a8d25a2dd858f03946372e3fc595542e53768e8fe32295af24216f8"
 COMMIT = "b5718448679f140b167269418745f9c05171aad7"
 
 
-def expected(data, choice, side):
+def expected(data, choice, side, *, size=48):
     if (
-        choice.shape != (2, 10, 2, 2, 48, 4)
+        choice.shape != (2, 10, 2, 2, size, 4)
         or choice[:, 9].any()
         or not np.isin(choice, [-1, 0, 1]).all()
     ):
@@ -21,13 +21,13 @@ def expected(data, choice, side):
     action = choice.copy()
     action[:, 9] = src.SIGNS[:, side].T
     # Compare the two possible unseen returns for the requested operation.
-    target = data["pair"][np.arange(48), side]
+    target = data["pair"][np.arange(size), side]
     table = np.unique(data["outputs"], return_inverse=True)[1].reshape(8, 3, 2)
     if (table[..., 0] == table[..., 1]).any():
         raise ValueError("Indistinguishable settings")
     predicted = table[target[:, None], 2, (action > 0).astype(int)]
     mass = audit.transitions(data["flip"])
-    rate = np.zeros((2, 10, 2, 3, 4, 48))
+    rate = np.zeros((2, 10, 2, 3, 4, size))
     for s, t in np.ndindex(2, 4):
         truth = table[target, 2, (src.SIGNS[t, side] > 0).astype(int)]
         right = predicted[:, :, :, s] == truth[:, None]

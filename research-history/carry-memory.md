@@ -8080,6 +8080,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6919-도구와-표현을-바꾸고-판독기와-신뢰도-수치를-그대로-가져왔다)에서 입력과 검증 범위를 확인한다.
 
+## R6920 Qwen에서 재학습 없이 새 요청에 답했다
+
+[실험 기록](experience-trust-followup.md#r6920-qwen에서-재학습-없이-새-요청에-답했다)에서 입력과 검증 범위를 확인한다.
+
+## R6921 Gemma에서 같은 새 요청에 기존 가중치를 적용했다
+
+[실험 기록](experience-trust-followup.md#r6921-gemma에서-같은-새-요청에-기존-가중치를-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R6922 중간 쓰기만 제거한 대조에 같은 신뢰도 수치를 적용해 예측을 고정했다
+
+[실험 기록](experience-trust-followup.md#r6922-중간-쓰기만-제거한-대조에-같은-신뢰도-수치를-적용해-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -10726,6 +10738,9 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotread_run.py qwen "$QWEN_DIR" research/results "$NEW_SLOT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotread_run.py gemma "$GEMMA_DIR" research/results "$NEW_SLOT_GEMMA_OUT"
 python research/evaluations/rtm_repair_slotrepeat_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotrepeat_run.py qwen "$QWEN_DIR" research/results "$NEW_REPEAT_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotrepeat_run.py gemma "$GEMMA_DIR" research/results "$NEW_REPEAT_GEMMA_OUT"
+python research/evaluations/rtm_repair_slotrepeat_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

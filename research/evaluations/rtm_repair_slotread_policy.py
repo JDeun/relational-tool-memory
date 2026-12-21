@@ -21,11 +21,11 @@ def decode(h, params):
     return (x @ a) + d * ((x @ b) + w[-1])
 
 
-def canonical(score):
-    if score.shape != (48, 2, 2) or not np.isfinite(score).all():
+def canonical(score, size=48):
+    if score.shape != (size, 2, 2) or not np.isfinite(score).all():
         raise ValueError("Need two displays and both conflict signs")
     both = np.stack([score[:, 0], score[:, 1, ::-1]])
-    return np.concatenate([-np.ones((2, 48, 1)), both, np.ones((2, 48, 1))], axis=2)
+    return np.concatenate([-np.ones((2, size, 1)), both, np.ones((2, size, 1))], axis=2)
 
 
 def physical(data, run, inside):
@@ -66,7 +66,6 @@ def physical(data, run, inside):
 
 
 def build(data, run):
-    scores = []
     clean = np.repeat(run["direct"][:, :, None, :], 2, axis=2)
     for k in ("inside", "direct", "literal"):
         h = clean if k == "direct" else run[k]
@@ -74,16 +73,27 @@ def build(data, run):
         par = tuple(run[k + n] for n in ("Center", "Scale", "Weight"))
         for p, q in zip(fit, par, strict=True):
             np.testing.assert_allclose(p, q, atol=1e-8, rtol=1e-8)
-        value = decode(h[48:], par)
+    scores = apply_frozen(data, run, run, 48, 48)
+    return scores, physical(data, run, scores[0, :, 0])
+
+
+def apply_frozen(data, run, weights, start, size):
+    """Replay the current heads using one query and one display at a time."""
+    scores = []
+    clean = np.repeat(run["direct"][:, :, None, :], 2, axis=2)
+    for k in ("inside", "direct", "literal"):
+        h = clean if k == "direct" else run[k]
+        par = tuple(weights[k + n] for n in ("Center", "Scale", "Weight"))
+        value = decode(h[start:], par)
         np.testing.assert_allclose(value, run[k + "Score"], rtol=0, atol=1e-9)
-        scores.append(canonical(run[k + "Score"]))
+        scores.append(canonical(run[k + "Score"], size))
         if k == "inside":
             saved = par
     # Physical write removed, same trained head. No evidence removes all
     # sign features, including the common-state shortcut.
-    remove = canonical(decode(clean[48:], saved))
+    remove = canonical(decode(clean[start:], saved), size)
     center, scale, w = saved
-    blind = ((run["direct"][48:].astype(float) - center) / scale) @ w[: len(center)]
+    blind = ((run["direct"][start:].astype(float) - center) / scale) @ w[: len(center)]
     off = np.broadcast_to(blind.T[..., None], remove.shape)
     z = run["routeLogits"].astype(float)
     q = (z[..., 0] - z[..., 1]).T * np.array([1, -1])[:, None]
@@ -99,7 +109,7 @@ def build(data, run):
                 [*scores, remove, route, matched, strong, off, swap, np.zeros_like(off)]
             )
         )
-    return np.stack(raw, axis=2), physical(data, run, scores[0])
+    return np.stack(raw, axis=2)
 
 
 def report():
