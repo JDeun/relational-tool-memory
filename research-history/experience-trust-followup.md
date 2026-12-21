@@ -44383,3 +44383,15 @@ R6673과 같은 고정 체크포인트에서 36묶음에 학습 시드 두 개�
 동일한 지시와 본문에서 두 시드의 내부·직접 판독을 비교할 때 모두 같은 활성화 판정을 사용한다. 기존 순서 판정, 과거를 사용할지 묻는 판정, 항상 켬과 끔을 저장했다. 두 모델에서 무쓰기 마진의 원본 일치와 8묶음씩 24건의 실제 주입 재실행 오차가 0.001 이하임을 확인했다. 일반 질문은 잘못 켜지는 횟수를 검사하므로 일반 능력 전체를 검증하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_crossbody_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6677-prefix-repair-crossbody-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6677-prefix-repair-crossbody-policy.npz)
+
+### R6695 Qwen에 기존 분포와 새 분포로 만든 같은 시점의 경험을 적용했다
+
+원래의 Qwen 체크포인트와 R6675의 두 시드, 직접 판독기, 동일한 입력 특징을 재사용했다. 8묶음에서 신뢰도 규칙 두 개를 교차해 판독했다. 처음과 마지막 묶음은 각 설정에 한 시드씩 실제 주입 경로를 다시 읽었다. CPU에서 약 145초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_retime_run.py) · [실험 정보](../research/results/rtm-autoresearch-6695-prefix-repair-retime-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6695-prefix-repair-retime-qwen.npz)
+
+### R6697 두 모델의 신뢰도별 행동과 대조 설정을 고정했다
+
+[먼저 고정한 R6677](https://github.com/JDeun/relational-tool-memory/commit/b0ae30c5dfd1ffe4ddfe863048017d61172caaff)의 새 문구에 대한 과거 판정과 항상 켬을 사용한다. 두 모델 모두 기억 끔과 과거만 비운 판독에서는 두 신뢰도 설정이 같은 출력을 냈다. 입력 해시와 핵심 계수, 실제 주입 재검사 오차를 확인하고 채점 전 행동을 고정했다. 이번 경우는 확인할 출처와 확인 시각이 두 모델에 공통이며 답은 다음 요청부터만 반영한다.
+
+[계산 코드](../research/evaluations/rtm_repair_retime_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6697-prefix-repair-retime-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6697-prefix-repair-retime-policy.npz)
