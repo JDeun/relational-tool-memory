@@ -12103,7 +12103,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7263 without modifying committed files.
+# Recompute R6879–7266 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -12169,9 +12169,6 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_livevalue_run.py gemma "$GEMMA_DIR" research/results "$NEW_LIVEVALUE_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_queryshift_run.py qwen "$QWEN_DIR" research/results "$NEW_QUERYSHIFT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_queryshift_run.py gemma "$GEMMA_DIR" research/results "$NEW_QUERYSHIFT_GEMMA_OUT"
-python research/evaluations/rtm_repair_softread_policy.py
-python research/evaluations/rtm_repair_softread_score.py
-python research/evaluations/rtm_repair_softread_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
