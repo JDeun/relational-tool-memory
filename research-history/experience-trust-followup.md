@@ -43299,3 +43299,167 @@ R6623과 R6634의 의도 정확도를 확인했다. R6627의 선택과 R6628의 
 
 - 각 대조와 내부 방식의 강제 활성 시점별 기대 보상 차이를 구한다. 시점마다 정답을 아는 판정자가 내부가 유리할 때만 기억을 켠다고 해도 얻을 수 있는 차이는 양수 부분의 평균 이하다. 본문마다 한 번만 결정할 때는 해당 본문의 차이를 먼저 합한 뒤 양수 부분만 더한다. 각 대조에 대한 이 상한들의 최솟값은 최고 대조와의 격차의 상한이다. 대조별로 판정자가 달라져도 허용하는 느슨한 상한이다.
 - 직접 계산과 입력 고정 각각에 대해 주 조건 16개 셀과 교대 조건을 계산한다. 두 종류 중 하나라도 상한이 1%p 미만인 필수 셀이 있으면 이 선택들에 동일 판정기만 교체해서는 채택이 불가능하다. 그 경우에도 내부 쓰기, 관련성 추정, 새로운 관측을 바꾼 연구에는 결론을 확대하지 않는다. 훈련된 판정기들의 실측 격차가 상한을 넘지 않는지 비교한다. 고정한 질문 분류기만으로는 기준을 달성하지 못할 것으로 예상한다.
+
+### R6619 점검과 글 순서를 묻는 한영 질문을 짝지었다
+
+[처음 등록](https://github.com/JDeun/relational-tool-memory/commit/c6a93846dbb49014ac142c168a8975047411f9b2) 후 [문구 배정만 수정](https://github.com/JDeun/relational-tool-memory/commit/dae5a177e99a22ffad4201a65bff780cef6c83ec)했다. 모델은 수정한 자료만 읽었다. [학습용 지시](../research/evaluations/rtm_repair_span_train.py)는 R6563의 48개 본문에 붙였다. [영어](../research/evaluations/rtm_repair_span_en.py)와 [한국어](../research/evaluations/rtm_repair_span_ko.py) 평가 문구는 R6587의 48개 본문에 붙였다. 예컨대 의뢰인이 먼저 점검해 달라는 기능과 요청서에서 먼저 적은 기능을 같은 글에 대해 따로 물었다. 언어마다 질문 쌍 6개, 쌍마다 네 본문이다. 문구와 도구를 고정했을 때 실제 우선순위와 언급 순서의 네 가지 조합이 하나씩 나온다. 두 집합에서 일반 문항도 각각 24개 넣었다. 두 역할을 알아맞히는 데 보기와 과거 이력을 제공하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_data.py) · [실험 정보](../research/results/rtm-autoresearch-6619-prefix-repair-span-data.json) · [원본 배열](../research/results/rtm-autoresearch-6619-prefix-repair-span-data.npz)
+
+### R6620 Qwen에서 질문 구간과 마지막 위치를 저장했다
+
+Qwen3.5 0.8B Base에서 두 역할의 96개 문항과 표시 순서를 바꾼 사본을 읽었다. 이어 보기 없는 240개 입력에서 질문만 평균했다. 본문과 줄바꿈까지 따로 토큰화해 공통 접두부 다음부터 마지막 줄바꿈을 포함했다. 일반 문항은 전체를 읽었다. 모든 행의 마지막 위치를 기존 방식과 대조했다. 소요 시간은 483.96초다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6620-prefix-repair-span-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6620-prefix-repair-span-qwen.npz)
+
+### R6621 Gemma에서 질문 구간을 모두 읽도록 수정했다
+
+Gemma 4 E2B의 앞선 두 실행은 토큰 길이 검사에서 멈췄다. 키와 값을 공유하는 층부터 7개 토큰 중 하나만 전달돼 질문 전체를 읽을 수 없었다. 본문 모델에서 모든 위치를 보존한 뒤 첫 6개 접두부의 마지막 위치를 기존 추출과 대조했다. 검사를 통과한 실행은 보기 없는 240개와 보기 있는 192개를 읽었다. 소요 시간은 162.75초다. 실패한 실행에서 예측이나 점수를 가져오지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6621-prefix-repair-span-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6621-prefix-repair-span-gemma.npz)
+
+### R6622 질문을 읽는 위치에 따라 기억 사용 여부를 예측했다
+
+모델별로 중간층의 질문 평균·마지막 토큰·후반과 전반의 차이, 마지막 MLP 입력 평균, 전체 입력의 문자 3그램, 입력과 질문의 토큰 수를 각각 분류했다. 훈련 120행의 평균을 빼고 단위 길이로 맞춘 뒤 릿지 분류를 적용했다. 훈련에 없던 문항은 다른 평가 문항 없이 하나씩 예측할 수 있다. [입력과 학습 분리 검사](../tests/test_repair_span_intent.py)도 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_gate.py) · [실험 정보](../research/results/rtm-autoresearch-6622-prefix-repair-span-gate.json) · [원본 배열](../research/results/rtm-autoresearch-6622-prefix-repair-span-gate.npz)
+
+### R6623 중간층 평균은 두 모델 모두 문자 방식에 못 미쳤다
+
+|방법|켜야 할 때 켬|꺼야 할 때 끔|전체|한 본문 두 지시 모두 정답|일반 오활성|
+|---|---:|---:|---:|---:|---:|
+|Qwen 질문 평균|34/48|18/48|52/96|6/48|0/24|
+|Qwen 끝 위치|36/48|16/48|52/96|4/48|0/24|
+|Gemma 질문 평균|22/48|27/48|49/96|5/48|1/24|
+|Gemma 끝 위치|37/48|18/48|55/96|8/48|0/24|
+|문자 3그램|20/48|38/48|58/96|10/48|0/24|
+
+영어 본문 24개 중 두 지시를 모두 맞힌 사례는 주 방법에서 두 모델 모두 0건이었다. 질문 전체를 평균한다는 가설은 사전 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_accuracy.py) · [실험 정보](../research/results/rtm-autoresearch-6623-prefix-repair-span-accuracy.json) · [원본 배열](../research/results/rtm-autoresearch-6623-prefix-repair-span-accuracy.npz)
+
+### R6624 문구와 도구를 함께 바꿔 뽑으면 불확실성이 크다
+
+언어별 여섯 문구 쌍을 복원추출했다. 10,000회 재표집한 균형 정확도의 95% 백분위 구간은 Qwen 45.8~64.6%, Gemma 38.5~62.5%였다. 문자 3그램과의 차이도 각각 −20.8~+8.3%p, −25.0~+6.3%p였다. 문구와 도구가 언어 안에서 일대일로 대응하므로 둘 중 무엇의 영향인지 분리할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_uncertainty.py) · [실험 정보](../research/results/rtm-autoresearch-6624-prefix-repair-span-uncertainty.json) · [원본 배열](../research/results/rtm-autoresearch-6624-prefix-repair-span-uncertainty.npz)
+
+### R6625 Qwen의 두 질문에서 따로 쓰기 벡터를 만들었다
+
+Qwen3.5 0.8B Base의 기존 8차원 행렬을 사용했다. 전체 실행 164.94초, 모델을 처음부터 통과시킨 96개 대조와의 최대 로짓 오차 0.000022 미만이었다. 두 학습 시드에서 질문마다 관련성, 보기 양방향 점수, 쓰기 방향을 다시 계산했다. 보류 질문은 기존 영문으로 고정했다. 정정 시험에서 변형한 입력을 되돌리면 내부 상태와 예측이 복원됐다. 일반 문항에서는 표본 쓰기 벡터를 주입했다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_run.py) · [실험 정보](../research/results/rtm-autoresearch-6625-prefix-repair-span-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6625-prefix-repair-span-apply-qwen.npz)
+
+### R6626 Gemma에서도 두 질문을 동일한 기록에 대조했다
+
+Gemma 4 E2B는 같은 배열 순서로 203.79초가 걸렸다. 모델을 처음부터 통과시킨 96개 대조와의 최대 로짓 오차는 0.000015 미만이었다. GB10과 로컬의 배열 및 메타데이터 해시가 일치했다. 두 학습 시드에서 질문마다 관련성, 보기 양방향 점수, 쓰기 방향을 다시 계산했다. 보류 질문은 기존 영문으로 고정했다. 정정 시험에서 변형한 입력을 되돌리면 내부 상태와 예측이 복원됐다. 일반 문항에서는 표본 쓰기 벡터를 주입했다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_run.py) · [실험 정보](../research/results/rtm-autoresearch-6626-prefix-repair-span-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6626-prefix-repair-span-apply-gemma.npz)
+
+### R6627 각 역할에서 같은 과거를 읽은 선택을 고정했다
+
+[선택을 먼저 저장했다.](https://github.com/JDeun/relational-tool-memory/commit/4aef6afdd92c3b2c8deb7885b752366aa3482bbd) 내부 쓰기, 비활성, 직접 계산 29종, 입력 고정 4종이다. 과거 기록을 확인한 R6591의 이력을 그대로 사용해 각 방식이 같은 관측을 받았다. 질문에 따라 과거의 조회 자체를 바꾼 실험은 아니다. 강한 변화, 불규칙한 변화, FRF와 RFR 네 조건에서 환경군별 16경로와 경로별 720단계를 포함한다. 각 조건의 두 환경군을 합해 23,040회다. 48개 본문이 반복되므로 문장이 그만큼 많은 것으로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6627-prefix-repair-span-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6627-prefix-repair-span-policy.npz)
+
+### R6628 점검 요청에서 기록을 쓰면 나아졌지만 직접 계산이 앞섰다
+
+각 방식이 같은 질문 판정을 받고 꺼졌을 때 동일한 답을 냈다. 점검 요청에서 두 출력이 모두 맞을 기대 확률이다. 두 환경군과 시드를 평균했다. 각 대조 최고는 셀마다 따로 골랐다. FRF는 방향 반전·무관한 치환·반전의 순서이고 RFR은 그 반대다.
+
+|모델과 조건|기억 끔|내부 항상 켬|내부 선택 적용|직접 계산 선택 적용 최고|입력 고정 선택 적용 최고|
+|---|---:|---:|---:|---:|---:|
+|Qwen 강한 변화|61.31%|67.75%|66.03%|66.45%|66.25%|
+|Qwen 불규칙|61.31%|67.25%|65.64%|66.07%|65.88%|
+|Qwen FRF|61.39%|66.72%|65.48%|65.86%|65.70%|
+|Qwen RFR|61.45%|66.54%|65.23%|65.68%|65.49%|
+|Gemma 강한 변화|61.46%|68.16%|64.42%|64.79%|64.77%|
+|Gemma 불규칙|61.46%|67.49%|64.08%|64.53%|64.49%|
+|Gemma FRF|61.56%|67.06%|64.03%|64.43%|64.40%|
+|Gemma RFR|61.66%|66.73%|63.84%|64.28%|64.25%|
+
+강한 변화에서 항상 켠 직접 계산 최고는 각각 68.81%, 68.79%였다. 이 시험은 같은 기록을 읽는 조건이다. 마지막 층을 재실행하는 내부 방식의 추가 연산이 훨씬 많다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_score.py) · [실험 정보](../research/results/rtm-autoresearch-6628-prefix-repair-span-score.json) · [원본 배열](../research/results/rtm-autoresearch-6628-prefix-repair-span-score.npz)
+
+### R6629 글에 적힌 순서를 묻자 과거 경험이 정답을 바꿨다
+
+강한 변화 조건에 같은 질문을 글 순서로 바꿔 넣었다. 두 보기 배치의 차이를 평균한 뒤 동점은 오답 처리했다. 손실과 이득의 분모는 전체 요청이다.
+
+|모델|기억 끔 정답률|선택 적용 정답률|맞음에서 틀림|틀림에서 맞음|항상 켬의 정답 손실|
+|---|---:|---:|---:|---:|---:|
+|Qwen|52.08%|47.96%|17.74%|13.61%|25.83%|
+|Gemma|58.33%|53.19%|13.44%|8.31%|29.34%|
+
+기억을 항상 켠 경우에 비해 정답 손실은 줄지만, 틀린 답이 정답으로 바뀌는 경우도 줄었다. 선택 적용의 정답 손실은 사전 기준 1%를 넘었다. 일반 24문항은 두 보기 배치를 모두 맞힌 사례가 Qwen 12개, Gemma 9개였다. 적용 판단에 따라 표본 벡터를 주입해도 정답 손실은 0건이었다. 표본 수가 작고 본문과 비슷한 무관 질문에서는 손실이 커서 일반 능력 보존을 확정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_protect.py) · [실험 정보](../research/results/rtm-autoresearch-6629-prefix-repair-span-protect.json) · [원본 배열](../research/results/rtm-autoresearch-6629-prefix-repair-span-protect.npz)
+
+### R6630 직접 검산한 선택과 도구 보상이 일치했다
+
+35개 방식의 선택 부호를 각각 재구성했다. 불일치는 0건이다. R6402 도구 결과와 R6441의 경우별 가중치로 기대 확률을 다시 합산한 경로별 최대 오차는 2.23×10⁻¹⁶ 미만이었다. 글 순서의 정답률과 손실은 다시 계산한 값과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6630-prefix-repair-span-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6630-prefix-repair-span-verify.npz)
+
+### R6631 같은 경로에서 직접 계산과의 격차를 추정했다
+
+환경군과 시작 방향별로 경로를 함께 복원추출하고 각 표본에서 대조를 다시 선정했다. 10,000회 기준으로 내부 선택 적용에서 직접 계산 선택 적용 최고를 뺀 95% 백분위 구간은 강한 변화에서 Qwen −0.53~−0.35%p, Gemma −0.45~−0.30%p였다. 불규칙 조건은 Qwen −0.55~−0.35%p, Gemma −0.56~−0.37%p였다. 이 구간은 질문과 도구 및 학습 시드를 고정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6631-prefix-repair-span-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6631-prefix-repair-span-paths.npz)
+
+### R6632 질문 평균 방식은 적용과 보존 기준에 미달했다
+
+강한 변화와 불규칙 변화에서 기억을 끈 모델보다 3%p 이상 높아야 하는 조건은 Qwen 8/8, Gemma 2/8이었다. 직접 계산 및 입력 고정 대조 대비 1%p 조건은 각각 0/16이었다. 두 백본에서 모두 질문 분류, 글 순서 정답 보존에 실패했고 표본 일반 문항의 보존 기준만 공통으로 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6632-prefix-repair-span-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6632-prefix-repair-span-decision.npz)
+
+### R6633 본문이 같은 두 질문의 차이를 학습했다
+
+[추가 대조 등록](https://github.com/JDeun/relational-tool-memory/commit/6541948c1c564c83a6ced0328360b1a33e8779d1) 후 학습용 48쌍에서 중간층 표현의 차이가 점검 요청 쪽으로 향하도록 릿지를 맞췄다. 별도 분류기는 두 의도에 해당하는 본문 96개와 일반 24개를 구분했다. 두 점수가 모두 양수일 때만 기억을 사용했다. 문장 쌍 정보는 학습에만 제공했다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_paired.py) · [실험 정보](../research/results/rtm-autoresearch-6633-prefix-repair-span-paired.json) · [원본 배열](../research/results/rtm-autoresearch-6633-prefix-repair-span-paired.npz)
+
+### R6634 두 지시의 차이도 낯선 질문으로 이어지지 않았다
+
+주 후보는 Qwen 50/96, Gemma 49/96을 맞혔다. 같은 본문의 두 지시를 모두 맞힌 사례는 각각 2/48, 1/48이었다. 앞의 단일 분류기 대비 균형 정확도 차이는 −2.08%p, 0.00%p였다. 일반 오활성은 둘 다 0건이었다. 두 언어의 질문 구별과 대조 대비 개선 기준은 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_intent.py) · [실험 정보](../research/results/rtm-autoresearch-6634-prefix-repair-span-intent.json) · [원본 배열](../research/results/rtm-autoresearch-6634-prefix-repair-span-intent.npz)
+
+### R6635 점검 요청에 더 자주 켜니 무관한 요청에서도 손실이 커졌다
+
+두 분류를 모두 거친 경우 강한 변화에서 내부 점수는 Qwen 66.75%, Gemma 65.89%로 올랐다. 같은 판단을 쓴 직접 계산 최고는 67.52%, 66.35%였다. 글 순서의 기존 정답 손실은 23.88%, 19.86%였다. 같은 경로에 R6622의 주 판정도 다시 넣어 원래 경로별 점수와 손실이 모두 일치하는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_contrast.py) · [실험 정보](../research/results/rtm-autoresearch-6635-prefix-repair-span-contrast.json) · [원본 배열](../research/results/rtm-autoresearch-6635-prefix-repair-span-contrast.npz)
+
+### R6636 점검 점수의 개선만으로는 채택할 수 없었다
+
+기억을 끈 경우 대비 3%p 기준은 두 모델 모두 통과했다. 직접 계산이나 입력 고정보다 1%p 높아야 하는 기준, 무관한 질문 보존과 역할 분류 기준은 모두 미달했다. 점검 질문에 더 자주 켜는 전략에는 맞던 답을 잃는 비용이 따랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_gain.py) · [실험 정보](../research/results/rtm-autoresearch-6636-prefix-repair-span-gain.json) · [원본 배열](../research/results/rtm-autoresearch-6636-prefix-repair-span-gain.npz)
+
+### R6637 기억을 켜는 시점만 바꿀 때의 상한을 구했다
+
+[예측을 채점하기 전에 등록한 상한](https://github.com/JDeun/relational-tool-memory/commit/c0292b39daa1fb33c474b4a3e4397449ea37f356)이다. 두 방식이 같은 순간에 켜져야 하고 꺼지면 같은 기본 답을 낸다. 관측과 쓰기, 대조와 요청 순서는 고정한다. 각 시점 $t$에서 기억을 켰을 때 내부 방식과 대조 $h$의 기대 보상 차이를 $d_{th}$, 공통 활성 결정을 $a_t$라 하자. $a_t$는 0 또는 1이고 $N$은 요청 수다.
+
+$$
+\max_a \min_h \frac{1}{N}\sum_t a_t d_{th}
+\le \min_h \frac{1}{N}\sum_t \max(0,d_{th}).
+$$
+
+각 대조마다 정답을 알고 유리할 때만 켤 수 있도록 허용한 상한이다. 본문별 판정은 같은 본문에서의 차이를 먼저 더한 뒤 양수 부분을 취한다. 아래는 강한 변화와 불규칙 변화의 모델별 8개 셀에 걸친 상한의 범위다.
+
+|상대 방식|Qwen 본문별|Qwen 시점별|Gemma 본문별|Gemma 시점별|
+|---|---:|---:|---:|---:|
+|직접 계산 최고|0.201~0.345%p|0.350~0.505%p|0.126~0.408%p|0.324~0.618%p|
+|입력 고정 최고|0.106~0.231%p|0.350~0.476%p|0.226~0.536%p|0.607~1.060%p|
+
+사후 진단으로 직접 계산 중 학습한 tanh 하나만 고정해 봐도 시점별 상한이 Qwen 0.533%p, Gemma 0.618%p 이하였다. 산출값은 새 실험에서 얻을 이득의 예측치로 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_bound.py) · [실험 정보](../research/results/rtm-autoresearch-6637-prefix-repair-span-bound.json) · [원본 배열](../research/results/rtm-autoresearch-6637-prefix-repair-span-bound.npz)
+
+### R6638 직접 계산을 이길 목표에는 쓰기나 근거의 변화가 필요했다
+
+두 실험의 판정기 16개를 실제로 적용한 점수 차이를 본문별 기여에서 재계산했다. 최대 오차는 2.73×10⁻¹⁶ 미만이었다. [작은 사례의 모든 판정 조합을 열거한 검사](../tests/test_repair_span_bounds.py)에서 대조마다 다른 판정을 허용한 상한이 실제보다 클 수 있는 사례도 확인했다.
+
+직접 계산 대비 1%p에 도달할 수 없는 셀은 본문별, 시점별 모두 16/16이었다. 입력 고정 대비는 16/16과 15/16이었다. 상한이 기준을 넘은 한 셀도 달성을 보장하지 않는다. 이 결론은 현재 선택과 과거 조회가 고정되고 같은 활성 결정을 적용할 때만 성립한다. 쓰기 강도와 방향, 적용 층, 경험을 확인하는 정책을 바꾸면 강제 선택도 달라질 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_span_check.py) · [실험 정보](../research/results/rtm-autoresearch-6638-prefix-repair-span-check.json) · [원본 배열](../research/results/rtm-autoresearch-6638-prefix-repair-span-check.npz)

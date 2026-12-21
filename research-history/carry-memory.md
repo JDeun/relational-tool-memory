@@ -6876,6 +6876,86 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6618-문구가-바뀌면-정확도-추정-범위도-달라졌다)에서 본문 단위의 불확실성을 확인한다.
 
+## R6619 점검과 글 순서를 묻는 한영 질문을 짝지었다
+
+[검증 기록](experience-trust-followup.md#r6619-점검과-글-순서를-묻는-한영-질문을-짝지었다)에서 두 의도와 문구 배정 방법을 확인한다.
+
+## R6620 Qwen에서 질문 구간과 마지막 위치를 저장했다
+
+[검증 기록](experience-trust-followup.md#r6620-qwen에서-질문-구간과-마지막-위치를-저장했다)에서 보기 전과 후의 입력을 확인한다.
+
+## R6621 Gemma에서 질문 구간을 모두 읽도록 수정했다
+
+[검증 기록](experience-trust-followup.md#r6621-gemma에서-질문-구간을-모두-읽도록-수정했다)에서 보기 전과 후의 입력을 확인한다.
+
+## R6622 질문을 읽는 위치에 따라 기억 사용 여부를 예측했다
+
+[검증 기록](experience-trust-followup.md#r6622-질문을-읽는-위치에-따라-기억-사용-여부를-예측했다)에서 보기 전 추출과 학습 분리를 확인한다.
+
+## R6623 중간층 평균은 두 모델 모두 문자 방식에 못 미쳤다
+
+[검증 기록](experience-trust-followup.md#r6623-중간층-평균은-두-모델-모두-문자-방식에-못-미쳤다)에서 역할별 정확도와 일반 오활성을 확인한다.
+
+## R6624 문구와 도구를 함께 바꿔 뽑으면 불확실성이 크다
+
+[검증 기록](experience-trust-followup.md#r6624-문구와-도구를-함께-바꿔-뽑으면-불확실성이-크다)에서 두 언어에서 문구와 도구를 함께 뽑은 구간을 확인한다.
+
+## R6625 Qwen의 두 질문에서 따로 쓰기 벡터를 만들었다
+
+[검증 기록](experience-trust-followup.md#r6625-qwen의-두-질문에서-따로-쓰기-벡터를-만들었다)에서 기존 행렬과 새 질문으로 계산한 쓰기를 확인한다.
+
+## R6626 Gemma에서도 두 질문을 동일한 기록에 대조했다
+
+[검증 기록](experience-trust-followup.md#r6626-gemma에서도-두-질문을-동일한-기록에-대조했다)에서 기존 행렬과 새 질문으로 계산한 쓰기를 확인한다.
+
+## R6627 각 역할에서 같은 과거를 읽은 선택을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6627-각-역할에서-같은-과거를-읽은-선택을-고정했다)에서 관측 순서와 비활성 답의 일치를 확인한다.
+
+## R6628 점검 요청에서 기록을 쓰면 나아졌지만 직접 계산이 앞섰다
+
+[검증 기록](experience-trust-followup.md#r6628-점검-요청에서-기록을-쓰면-나아졌지만-직접-계산이-앞섰다)에서 같은 활성 판정과 근거의 기대 성공률을 확인한다.
+
+## R6629 글에 적힌 순서를 묻자 과거 경험이 정답을 바꿨다
+
+[검증 기록](experience-trust-followup.md#r6629-글에-적힌-순서를-묻자-과거-경험이-정답을-바꿨다)에서 기존 정답을 잃은 경우와 얻은 경우를 확인한다.
+
+## R6630 직접 검산한 선택과 도구 보상이 일치했다
+
+[검증 기록](experience-trust-followup.md#r6630-직접-검산한-선택과-도구-보상이-일치했다)에서 선택과 점수의 독립 검산을 확인한다.
+
+## R6631 같은 경로에서 직접 계산과의 격차를 추정했다
+
+[검증 기록](experience-trust-followup.md#r6631-같은-경로에서-직접-계산과의-격차를-추정했다)에서 경로 재표집 구간을 확인한다.
+
+## R6632 질문 평균 방식은 적용과 보존 기준에 미달했다
+
+[검증 기록](experience-trust-followup.md#r6632-질문-평균-방식은-적용과-보존-기준에-미달했다)에서 사전에 고정한 채택 조건을 확인한다.
+
+## R6633 본문이 같은 두 질문의 차이를 학습했다
+
+[검증 기록](experience-trust-followup.md#r6633-본문이-같은-두-질문의-차이를-학습했다)에서 두 분류기와 문자 대조의 훈련을 확인한다.
+
+## R6634 두 지시의 차이도 낯선 질문으로 이어지지 않았다
+
+[검증 기록](experience-trust-followup.md#r6634-두-지시의-차이도-낯선-질문으로-이어지지-않았다)에서 짝지은 지시의 일반화를 확인한다.
+
+## R6635 점검 요청에 더 자주 켜니 무관한 요청에서도 손실이 커졌다
+
+[검증 기록](experience-trust-followup.md#r6635-점검-요청에-더-자주-켜니-무관한-요청에서도-손실이-커졌다)에서 동일 경로에서의 손익을 확인한다.
+
+## R6636 점검 점수의 개선만으로는 채택할 수 없었다
+
+[검증 기록](experience-trust-followup.md#r6636-점검-점수의-개선만으로는-채택할-수-없었다)에서 두 판정기의 조건별 결론을 확인한다.
+
+## R6637 기억을 켜는 시점만 바꿀 때의 상한을 구했다
+
+[검증 기록](experience-trust-followup.md#r6637-기억을-켜는-시점만-바꿀-때의-상한을-구했다)에서 선택 시점만 바꾸는 개선의 한계를 확인한다.
+
+## R6638 직접 계산을 이길 목표에는 쓰기나 근거의 변화가 필요했다
+
+[검증 기록](experience-trust-followup.md#r6638-직접-계산을-이길-목표에는-쓰기나-근거의-변화가-필요했다)에서 실제 후보가 상한을 지키는지 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9251,6 +9331,26 @@ python research/evaluations/rtm_repair_criteria_score.py
 python research/evaluations/rtm_repair_criteria_factor.py
 python research/evaluations/rtm_repair_criteria_verify.py
 python research/evaluations/rtm_repair_criteria_uncertainty.py
+python research/evaluations/rtm_repair_span_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_span_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_span_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_span_gate.py
+python research/evaluations/rtm_repair_span_accuracy.py
+python research/evaluations/rtm_repair_span_uncertainty.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_span_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_span_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_span_policy.py
+python research/evaluations/rtm_repair_span_score.py
+python research/evaluations/rtm_repair_span_protect.py
+python research/evaluations/rtm_repair_span_verify.py
+python research/evaluations/rtm_repair_span_paths.py
+python research/evaluations/rtm_repair_span_decision.py
+python research/evaluations/rtm_repair_span_paired.py
+python research/evaluations/rtm_repair_span_intent.py
+python research/evaluations/rtm_repair_span_contrast.py
+python research/evaluations/rtm_repair_span_gain.py
+python research/evaluations/rtm_repair_span_bound.py
+python research/evaluations/rtm_repair_span_check.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
