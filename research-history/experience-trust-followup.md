@@ -48134,3 +48134,23 @@ R7096의 도구 여덟 쌍과 쌍·언어별 문제 수는 유지했다. [새 �
 [내부 모듈](../research/evaluations/rtm_repair_reliant_layer.py)은 표기를 변경할 때마다 과거 사례만으로 네 규칙의 가중치를 다시 구한다. 합성 테스트에서 새 요청과 저장된 내적이 같은 메모리를 참조하면 요청을 바꿀 때 과거 기록까지 바뀔 수 있었다. 모듈이 독립 사본을 저장하게 하고 다시 검증했다. 양쪽 쓰기와 13단계를 모두 통과한 뒤 실행 코드와 입력을 고정했다. 사전 등록 커밋은 ab9c7acf40dfca7bcd3f4e5c5676e0b2fef0a0e9이다.
 
 [계산 코드](../research/evaluations/rtm_repair_reliant_data.py) · [실험 정보](../research/results/rtm-autoresearch-7108-prefix-repair-reliant-data.json) · [원본 배열](../research/results/rtm-autoresearch-7108-prefix-repair-reliant-data.npz)
+
+### R7109 Qwen의 중간층과 답변 위치에 과거 기록을 반영했다
+
+GB10에서 167c856a의 코드를 실행했다. 12번과 22번 블록 바로 앞에 기록했다. 과거 인코딩 3,780토큰, 표시 순서 두 가지를 합해 단계당 38,392토큰이었다. 정상 결합의 상대 변화 크기는 사례 위치 평균 90.79%, 답변 위치 평균 1.68%였다. 13단계와 일반 질문 전후 검사를 포함해 약 129초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_reliant_run.py) · [실험 정보](../research/results/rtm-autoresearch-7109-prefix-repair-reliant-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7109-prefix-repair-reliant-qwen.npz)
+
+### R7110 Gemma의 같은 두 경로에서 별도로 실행했다
+
+GB10에서 같은 167c856a 코드를 실행했다. 14번과 33번 블록 바로 앞에 기록했다. 과거 인코딩 3,978토큰, 표시 순서 두 가지를 합해 단계당 38,938토큰이었다. 정상 결합의 상대 변화 크기는 사례 위치 평균 112.05%, 답변 위치 평균 1.68%였다. 약 139초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_reliant_run.py) · [실험 정보](../research/results/rtm-autoresearch-7110-prefix-repair-reliant-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7110-prefix-repair-reliant-gemma.npz)
+
+### R7111 두 모델의 선택과 직접 판독을 채점 전에 고정했다
+
+모델마다 정상 32개 방법과 여섯 표기 상태의 5개 방법을 고정했다. 네 문자 비교에서 표 차이가 한 표 이내인 요청은 128건 중 28건이다. 직접 비교에서 쓴 희소 벡터와 내부 내적 계산의 최대 점수 차이는 1.55×10⁻¹³ 이하였다. 과거 신뢰 가중치와 답변 쓰기 부호의 불일치는 없었다.
+
+세 번째 쌍만 뒤집으면 16문항 중 Qwen 13건, Gemma 15건이 달라졌고 나머지 쌍은 그대로였다. 모든 표기를 뒤집으면 각각 110건, 124건이 달라졌다. 정정한 뒤 후보 점수와 선택이 복원됐다. 일반 질문 24개를 우회 실행한 전후 로짓은 두 백본에서 모두 같았다. 일반 능력 전반을 평가한 결과로 확대할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_reliant_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7111-prefix-repair-reliant-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7111-prefix-repair-reliant-policy.npz)
