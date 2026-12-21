@@ -47789,3 +47789,23 @@ R7070에서 관계 점수만 직접 읽을 때보다 내부에 쓴 뒤의 성적
 두 입력 중 한 입력의 표기만 바꾸는 경우를 기존 방향으로도 두 번 측정해 시험 조건은 총 열세 가지다. 두 사례가 일치할 때만 차이 점수로 직접 판독하는 대조도 최고 직접 방식의 후보에 넣었다. 실제로 쓰인 방향과 별개로 출력 방향으로의 투영도 함께 저장한다. 같은 크기로 엉뚱한 방향을 쓴 오류를 감지하기 위해서다.
 
 [계산 코드](../research/evaluations/rtm_repair_axisprobe_data.py) · [실험 정보](../research/results/rtm-autoresearch-7072-prefix-repair-axisprobe-data.json) · [원본 배열](../research/results/rtm-autoresearch-7072-prefix-repair-axisprobe-data.npz)
+
+### R7073 Qwen에서 출력 방향과 과거 방향을 같은 크기로 썼다
+
+GB10에서 과거 10,446토큰, 보정 두 조건 21,472토큰과 시험 한 조건 11,580토큰을 처리했다. 열세 시험 조건에 150,540토큰, 우회 검사에 74토큰을 썼다. 전체 측정은 62.24초였다. 22번 블록에서 두 방향의 평균 쓰기 크기는 모두 원래 상태의 1.10%였다. 출력 방향과 이전 여덟 방향 사이의 코사인 유사도는 0.031~0.090이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_axisprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-7073-prefix-repair-axisprobe-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7073-prefix-repair-axisprobe-qwen.npz)
+
+### R7074 Gemma에서 같은 열세 조건을 비교했다
+
+과거 10,480토큰, 보정 21,808토큰, 시험 한 조건 11,730토큰, 열세 조건 152,490토큰과 우회 검사 88토큰을 처리했다. 전체 측정은 133.93초였다. 33번 블록에서 평균 크기는 두 방향 모두 1.13%였다. 방향 사이 코사인 유사도는 0.038~0.081이었다. 두 모델의 측정 시간에는 모델 준비와 대조 및 복원이 들어 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_axisprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-7074-prefix-repair-axisprobe-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7074-prefix-repair-axisprobe-gemma.npz)
+
+### R7075 새 방향으로 쓴 판정과 직접 근사 및 합의 조건을 채점 전에 고정했다
+
+과거 표기가 정확할 때 새 방향은 쓰기 제거와 Qwen 13개, Gemma 29개의 선택이 달랐다. 기존 방향과는 각각 13개와 25개가 달랐다. 차이 점수 부호만 읽을 때와는 3개와 6개, 보정 자료로 맞춘 직접 근사와는 0개와 1개만 달랐다. 세 번의 복원과 국소 비교, 우회 검사에서 두 모델 모두 기준 로짓 오차가 0이었다.
+
+두 과거 사례와 전체 점수의 선택이 일치해 쓰기를 허용한 경우는 올바른 표기에서 Qwen 48개, Gemma 45개였다. 전체가 뒤집혀도 각각 48개와 45개였다. 한 입력만 뒤집히면 어느 쪽이든 각각 15개와 18개였다. 판정은 두 표시 순서의 같은 활성값에서 구했다. 합의 규칙은 저장한 쓰기와 쓰기 제거 출력을 조건에 따라 골라 재생한다.
+
+[계산 코드](../research/evaluations/rtm_repair_axisprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7075-prefix-repair-axisprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7075-prefix-repair-axisprobe-policy.npz)
