@@ -6028,6 +6028,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6406-경험과-관계의-부호를-바꿔도-답이-그대로-남는-경우가-있었다)에서 반전 일관성과 비용을 확인한다.
 
+## R6407 과거 검증 뒤에 출처가 바뀌는 정도를 조절했다
+
+[검증 기록](experience-trust-followup.md#r6407-과거-검증-뒤에-출처가-바뀌는-정도를-조절했다)에서 관측의 변경과 대응을 확인한다.
+
+## R6408 과거 검증의 다수결이 다음 경험을 맞혔는지로 반전을 추정했다
+
+[검증 기록](experience-trust-followup.md#r6408-과거-검증의-다수결이-다음-경험을-맞혔는지로-반전을-추정했다)에서 이력으로 고르는 구간을 확인한다.
+
+## R6409 과거 이력을 늘려도 경험 전환의 이득은 모델마다 달랐다
+
+[검증 기록](experience-trust-followup.md#r6409-과거-이력을-늘려도-경험-전환의-이득은-모델마다-달랐다)에서 환경과 시드별 채택 기준을 확인한다.
+
+## R6410 반전 확률을 그대로 반영한 직접 계산과 비교했다
+
+[검증 기록](experience-trust-followup.md#r6410-반전-확률을-그대로-반영한-직접-계산과-비교했다)에서 같은 정보로 확률을 직접 계산한 결과를 확인한다.
+
+## R6411 반전 관측과 과거 기록별 의사결정을 독립 검산했다
+
+[검증 기록](experience-trust-followup.md#r6411-반전-관측과-과거-기록별-의사결정을-독립-검산했다)에서 검산과 수정한 부분을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8191,6 +8211,11 @@ PYTHONPATH=.:tests:research/runtime:research/evaluations python research/evaluat
 python research/evaluations/rtm_repair_focus_trust.py
 python research/evaluations/rtm_repair_focus_matched.py
 python research/evaluations/rtm_repair_focus_reverse.py
+python research/evaluations/rtm_repair_focus_drift.py
+python research/evaluations/rtm_repair_focus_history.py
+python research/evaluations/rtm_repair_focus_adapt.py
+python research/evaluations/rtm_repair_focus_direct.py
+python research/evaluations/rtm_repair_focus_audit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
