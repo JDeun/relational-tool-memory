@@ -41,7 +41,11 @@ def report():
     from rtm_repair_glass_en import EN
     from rtm_repair_glass_ko import KO
 
-    meta, raw = parent.base.panel(EN, KO, tools, SEED)
+    return build(EN, KO, tools, SEED)
+
+
+def build(EN, KO, tools, seed):
+    meta, raw = parent.base.panel(EN, KO, tools, seed)
     raw["prompt"] = np.array(
         [
             [s.replace("\n", ". State: pending\n", 2) for s in row]

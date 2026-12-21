@@ -42,7 +42,7 @@ def capture(net, tok, ids, prompts, device, adapter, ledger, mode):
     return raw, lengths
 
 
-def measure(net, tok, ids, data, device, adapter, tic):
+def measure(net, tok, ids, data, device, adapter, tic, *, physical="split"):
     split = layer.GlassMemory(adapter.unit, split=True).to(device)
     shared = layer.GlassMemory(adapter.unit, split=False).to(device)
     out = {"axes": shared.axes.cpu().numpy(), "splitAxes": split.axes.cpu().numpy()}
@@ -67,14 +67,17 @@ def measure(net, tok, ids, data, device, adapter, tic):
     i = np.arange(64)
     first = i * 16 + i % 8
     selected = np.column_stack([first, first ^ 14]).ravel()
-    split.load(signs[selected])
+    ledger = {"split": split, "shared": shared}[physical]
+    ledger.load(signs[selected])
     snapshots = []
     for state in (None, -signs[selected, 2], signs[selected, 2]):
         if state is not None:
-            split.replace(state)
-        raw, lengths = capture(net, tok, ids, prompts, device, adapter, split, "split")
+            ledger.replace(state)
+        raw, lengths = capture(
+            net, tok, ids, prompts, device, adapter, ledger, physical
+        )
         np.testing.assert_array_equal(lengths, out["promptTokens"])
-        raw["State"] = split.record.cpu().numpy().copy()
+        raw["State"] = ledger.record.cpu().numpy().copy()
         snapshots.append(raw)
     for k in snapshots[0]:
         out["physical" + k] = np.stack([s[k] for s in snapshots])
@@ -84,19 +87,23 @@ def measure(net, tok, ids, data, device, adapter, tic):
     return out
 
 
-def run(name, path, root, out, device="cuda"):
-    import rtm_repair_glass_data as src
+def run(
+    name, path, root, out, device="cuda", *, source=None, start=6988, physical="split"
+):
+    if source is None:
+        import rtm_repair_glass_data as source
+    src = source
     from rtm_trust_local_qwen import ORDINARY
 
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
     tic = perf_counter()
     j = src.MODELS.index(name)
-    n = 6989 + j
+    n = start + 1 + j
     dest = out / src.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    data = src.io.load(root / src.DEST.name, src.PINS[6988])
+    data = src.io.load(root / src.DEST.name, src.PINS[start])
     p = root / parent.file(6899 + j, name).name
     old = src.io.load(p, src.PINS[6899 + j])
     meta = json.loads(p.read_text())
@@ -118,7 +125,7 @@ def run(name, path, root, out, device="cuda"):
     np.testing.assert_array_equal(adapter.unit.cpu().numpy(), old["unit"])
     versions = [p._version for p in net.parameters()]
     original = before.ordinary(net, tok, device)
-    result = measure(net, tok, ids, data, device, adapter, tic)
+    result = measure(net, tok, ids, data, device, adapter, tic, physical=physical)
     after = before.ordinary(net, tok, device)
     result.update(
         ordinaryError=(original - after).abs().amax(-1).numpy(),
@@ -145,7 +152,7 @@ def run(name, path, root, out, device="cuda"):
         {
             "run": n,
             "registration": src.REG,
-            "sources": [src.PINS[x] for x in (6988, 6899 + j)],
+            "sources": [src.PINS[x] for x in (start, 6899 + j)],
             "name": name,
             "block": block,
             "read": block + 2,
@@ -160,6 +167,7 @@ def run(name, path, root, out, device="cuda"):
             "forwardRows": counts,
             "forwardTokens": tokens,
             "axisSeed": layer.SEED,
+            "physicalMode": physical,
             "layout": "Flat ticket, order, d, u, z. Status omits u,z. Blank and short route omit d,u,z. Plane after two blocks uses axes for shared and splitAxes otherwise. StatusChange covers both candidate slots, Change the request. Physical steps original, z reversed, restored.",
         },
         result,

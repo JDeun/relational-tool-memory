@@ -15,7 +15,7 @@ io, PINS = src.io, src.PINS
 DEST = src.file(6993, "verify")
 
 
-def requested(data):
+def requested(data, EN=EN, KO=KO, tools=tools):
     """Identify every target by its text, independent of the pairing seed."""
     lookup = {
         tag + query: tool
@@ -58,7 +58,7 @@ def requested(data):
     return np.array(side)
 
 
-def path_signs(data):
+def path_signs(data, tools=tools):
     """Replay off/on settings under each activation and check the recorded trace."""
     inputs, outputs = tools.library()
     if not np.array_equal(data["inputs"], inputs) or not np.array_equal(
@@ -181,7 +181,7 @@ def decode(raw, grid, routes):
     return choice, role, bits
 
 
-def physical(raw, choice, role):
+def physical(raw, choice, role, *, mode="split", reader=0, weights=None):
     """Check replacement in live rows separately from batch-dependent drift."""
     t = np.arange(64)
     d, pos, z = np.unravel_index(t % 8, (2, 2, 2))
@@ -194,7 +194,8 @@ def physical(raw, choice, role):
     planes = paired.read(raw, "physicalPlane", (3, 128, 2))
     margin = logits[..., 0] - logits[..., 1]
     picked = paired.vote(margin[:, ::2] - margin[:, 1::2])
-    signs = np.sign(planes[:, ::2] - planes[:, 1::2])
+    diff = planes[:, ::2] - planes[:, 1::2]
+    signs = np.sign(diff if weights is None else (diff / 2) @ weights)
     actual = paired.decide(1, first[:, 0], picked, signs)
     ordinary = paired.read(raw, "ordinaryError", (6,))
     before = paired.read(raw, "ordinaryFirst", (6,))
@@ -214,7 +215,7 @@ def physical(raw, choice, role):
     drift = []
     for step in range(3):
         reaction = 1 - z if step == 1 else z
-        coord = (0, -1, 0, (d != pos).astype(int), pos, t, reaction)
+        coord = (reader, -1, 0, (d != pos).astype(int), pos, t, reaction)
         selected = (
             t[:, None],
             np.arange(2),
@@ -222,7 +223,7 @@ def physical(raw, choice, role):
         )
         diffs = []
         for field, values in (("Logits", logits), ("Plane", planes)):
-            table = raw["split" + field].reshape(64, 2, 2, 2, 2, 2)
+            table = raw[mode + field].reshape(64, 2, 2, 2, 2, 2)
             diffs.append(abs(values[step] - table[selected].reshape(128, 2)).max())
         drift.append(
             [
@@ -246,9 +247,22 @@ def expected(side, latent, joint, choice, role, bits):
     }
 
 
-def verify(data, count, controls, captures, policy, score):
-    side = requested(data)
-    latent = archive.latent(count, path_signs(data), archive.activation(count))
+def verify(
+    data,
+    count,
+    controls,
+    captures,
+    policy,
+    score,
+    *,
+    EN=EN,
+    KO=KO,
+    tools=tools,
+    decode=decode,
+    physical=physical,
+):
+    side = requested(data, EN, KO, tools)
+    latent = archive.latent(count, path_signs(data, tools), archive.activation(count))
     grid, columns, joint = control_mass(controls)
     if not np.array_equal(policy["grid"], controls["grid"]):
         raise ValueError("Changed reader grid")
