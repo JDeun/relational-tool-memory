@@ -48528,3 +48528,21 @@ R7141 후속 요청의 성적을 보기 전에 고정한다. R7147과 별개로 
 | 불일치 | 절반 이어짐 | 0 < q < 5/12 |
 
 동점이면 다른 입력을 택한다. 위 구간은 정확한 산술 기준이며 실행 코드는 10⁻¹² 이내를 동점으로 처리한다. 이 결론은 위 사전확률과 오류 가정하에 **표기의 기대 오류를 최소화**하는 기준이다. 실제 q의 보정 여부와 모델의 응답 정확도는 후속 측정이 필요하다.
+
+### R7142 Qwen에서 중간층 쓰기의 크기를 제한하고 신뢰도에 따라 줄였다
+
+GB10에서 0dc666db를 사용해 과거 인코딩 192건에 3,597토큰, 순서 두 가지의 128개 문항에 단계당 38,018토큰을 처리했다. 12번 블록 직전 정상 중간층 쓰기는 상태 크기 대비 평균 88.18%에서 2.59%로 줄었다. 신뢰도에 따른 축소를 빼면 9.60%였다. 22번 블록 직전 답변 쓰기는 평균 1.45%였다. 40단계와 전후 우회 검사에 약 397초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_followon_run.py) · [실험 정보](../research/results/rtm-autoresearch-7142-prefix-repair-followon-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7142-prefix-repair-followon-qwen.npz)
+
+### R7143 Gemma에서 같은 사례를 두 방식으로 읽고 교정을 두 차례 되돌렸다
+
+GB10에서 같은 0dc666db로 과거 인코딩에 3,891토큰, 단계당 38,942토큰을 처리했다. 14번 블록 직전 정상 사례 쓰기는 평균 110.62%에서 2.72%로 줄었다. 신뢰도에 따른 축소를 빼면 9.93%였다. 33번 블록 직전 답변 쓰기는 1.45%였다. 40단계와 전후 검사에 약 384초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_followon_run.py) · [실험 정보](../research/results/rtm-autoresearch-7143-prefix-repair-followon-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7143-prefix-repair-followon-gemma.npz)
+
+### R7144 정상 55가지 선택과 표기 변경 이후의 사례 및 답변 판독을 고정했다
+
+40단계에서 같은 표시 순서를 사용했다. 이전 쓰기와 새 쓰기 모두에서 국소 수정과 정정 뒤 검사한 로짓 차이가 0이었고 일반 질문 24건을 우회했을 때도 변화가 없었다. 모형 비활성화부터 외부 점수 합산까지 비교하며 직접 계산에는 동일한 문자 비교와 계수를 제공했다. 첫 시점의 검사 효과를 전이하는 R7147과 검사 횟수를 늘리는 R7150까지 한 번에 선택을 공개하고 나서 채점한다.
+
+[계산 코드](../research/evaluations/rtm_repair_followon_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7144-prefix-repair-followon-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7144-prefix-repair-followon-policy.npz)
