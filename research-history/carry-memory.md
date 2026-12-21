@@ -8824,6 +8824,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7105-동점일-때만-모델에-넘길-문항을-판별했다)에서 입력과 검증 범위를 확인한다.
 
+## R7106 문자 투표의 동점을 내부 기억이 일관되게 해결하지 못했다
+
+[실험 기록](experience-trust-followup.md#r7106-문자-투표의-동점을-내부-기억이-일관되게-해결하지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7107 표시된 문자열에서 과거 가중치와 동점 처리를 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r7107-표시된-문자열에서-과거-가중치와-동점-처리를-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11459,7 +11467,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7104 without modifying committed files.
+# Recompute R6879–7107 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11503,7 +11511,6 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_unique_run.py gemma "$GEMMA_DIR" research/results "$NEW_UNIQUE_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_tagbank_run.py qwen "$QWEN_DIR" research/results "$NEW_TAGBANK_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_tagbank_run.py gemma "$GEMMA_DIR" research/results "$NEW_TAGBANK_GEMMA_OUT"
-python research/evaluations/rtm_repair_tiehelp_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

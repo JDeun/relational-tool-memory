@@ -48101,3 +48101,17 @@ R7100에서 네 문자 비교의 투표가 강했다. 이 투표가 결정하기
 네 문자 비교의 부호를 합쳤을 때 0인 요청은 R7096에서 10/128, R7081에서 53/256이었다. 합계의 절댓값 1까지 포함하면 각각 33건과 53건이다. 이전 자료에서는 두 표시 순서의 입력과 출력 문자열이 일치하는지 확인한 뒤 그대로 썼다. 두 자료 모두 한 과거 입력의 두 사례를 빼고 다른 입력으로 그 결과를 구별해 비교별 가중치를 정했다. 각 모델의 선택은 이미 얻은 시험 결과에서 읽었으며 모델을 새로 학습하지 않았다. 조건부로 실행할 경우 필요한 모델 호출 비율과 실제 연구를 위해 이미 사용한 계산량을 구분한다.
 
 [계산 코드](../research/evaluations/rtm_repair_tiehelp_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7105-prefix-repair-tiehelp-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7105-prefix-repair-tiehelp-policy.npz)
+
+### R7106 문자 투표의 동점을 내부 기억이 일관되게 해결하지 못했다
+
+새 쌍의 동점 10건에서 사례별 쓰기는 Qwen 4건, Gemma 5건을 맞혔다. 기억을 끈 경우는 각 6건과 5건이었다. 네 문자 비교의 연속 점수 합은 열 건을 모두 맞혔다. 전체 128건에서 동점을 반으로 센 문자 투표 85.16%, 동점만 사례별 쓰기에 맡기면 Qwen 84.38%, Gemma 85.16%, 점수 합으로 정하면 두 모델 공통 89.06%였다. 합계의 절댓값 1까지 넘기면 내부 쓰기는 81.25%, 82.03%였다. 같은 33건에서 과거 사례로 신뢰도를 가중한 문자 투표를 쓰면 전체 91.41%였다.
+
+이전 256건은 동점 53건 가운데 결합 쓰기가 Qwen 24건, Gemma 23건을 맞혔다. 전체 기준으로 동점을 반으로 둔 66.60%에서 65.63%, 65.23%로 내려갔다. 동점만 연속 점수 합으로 정하면 68.75%, 과거 가중치로 정하면 66.99%였다. 여기에는 연결 오류가 추가되지 않았다. 두 자료에서 모델 호출을 줄일 수 있어도 내부 쓰기가 고유하게 정확해지는 증거는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_tiehelp_score.py) · [실험 정보](../research/results/rtm-autoresearch-7106-prefix-repair-tiehelp-score.json) · [원본 배열](../research/results/rtm-autoresearch-7106-prefix-repair-tiehelp-score.npz)
+
+### R7107 표시된 문자열에서 과거 가중치와 동점 처리를 다시 계산했다
+
+문자열 특징과 비교 함수를 공유하고, 과거 입력을 하나씩 가린 상태의 가중치와 각 표시 순서에서 관측 가능한 입력을 다시 구성했다. 두 조건에서 판독 28,160개, 전체와 쌍별 제외 차이를 검산했다. 최대 오차 0이었다. 두 자료 모두 이미 결과를 본 뒤에 가설을 세웠으므로 새 입력에서 대조를 다시 시험해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_tiehelp_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7107-prefix-repair-tiehelp-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7107-prefix-repair-tiehelp-verify.npz)
