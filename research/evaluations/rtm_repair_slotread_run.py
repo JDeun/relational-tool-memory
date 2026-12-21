@@ -37,7 +37,9 @@ def ordinary(net, tok, device):
 
 
 @torch.no_grad()
-def forward(net, ids, tokens, location=None, delta=None, readout=None, signs=None):
+def forward(
+    net, ids, tokens, location=None, delta=None, readout=None, signs=None, *, keep=1
+):
     result = {}
 
     def write(layer, args):
@@ -62,7 +64,7 @@ def forward(net, ids, tokens, location=None, delta=None, readout=None, signs=Non
             layer = net.model.language_model.layers[prev.base.block(net)]
             scope.enter_context(layer.register_forward_pre_hook(write))
         scope.enter_context(net.lm_head.register_forward_pre_hook(read))
-        out = net(input_ids=tokens, use_cache=False, logits_to_keep=1)
+        out = net(input_ids=tokens, use_cache=False, logits_to_keep=keep)
         result["logits"] = out.logits[:, -1, ids]
     if result.pop("writes", 0) != int(delta is not None) or "hidden" not in result:
         raise ValueError("Write/read hooks did not run as requested")

@@ -46549,3 +46549,5 @@ R6946에서 두 번의 추론을 기록과 기준값 판독에 모두 사용했�
 여덟 기능에 언어별 직접 표현과 간접 표현을 두 개씩 사용했다. R6933의 64개 요청과 동일한 문장은 없었다. 24개 입력에서 두 옵션의 반환값이 달랐다. 중간 증거 쓰기와 두 블록 뒤의 판독, 개별 기록 쓰기, 비교 조건을 함께 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_relaytest_data.py) · [실험 정보](../research/results/rtm-autoresearch-6948-prefix-repair-relaytest-data.json) · [원본 배열](../research/results/rtm-autoresearch-6948-prefix-repair-relaytest-data.npz)
+
+**R6950 실행 오류와 수정.** 첫 Gemma 실행은 CUDA IndexKernel의 index out of bounds 오류로 종료됐다. 결과 파일은 없었다. 블록 14에서 쓰고 16에서 읽을 때 공유 키·값 구간에서 마지막 위치만 남기는 최적화와 충돌했다. 같은 마지막 위치를 텐서 인덱스로 지정해 중간 문장이 유지되도록 하고 길이 검사와 회귀 테스트를 추가했다. 세 번째 쓰기와 대조 모두에 적용한다. 공유 구간에서 더 많은 위치를 처리하는 비용이 생기므로 추론 횟수와 실제 연산량이 같다는 주장은 하지 않는다. Qwen은 기존 경로를 쓴다. 문항·축·기준은 유지한다.

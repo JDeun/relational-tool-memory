@@ -62,6 +62,8 @@ def capture(net, tok, ids, prompts, device, adapter, ledger, mode):
         def observe(mod, args):
             if "Plane" in record:
                 raise ValueError("Repeated observation")
+            if args[0].shape[:2] != tokens.shape:
+                raise ValueError("Shared layers discarded the request span")
             h = args[0][rows, loc[:, 2]].float()
             record["Plane"] = torch.nn.functional.normalize(h, dim=-1) @ ledger.axes.T
 
@@ -69,7 +71,18 @@ def capture(net, tok, ids, prompts, device, adapter, ledger, mode):
             layers[block].register_forward_pre_hook(write),
             layers[block + 2].register_forward_pre_hook(observe),
         ):
-            r = before.forward(net, ids, tokens.to(device))
+            # An integer 1 can trim all positions except the last at the
+            # first KV-sharing layer. Tensor indexing selects the identical
+            # final LM-head token while retaining the intermediate span.
+            shared = getattr(
+                net.model.language_model, "first_kv_shared_layer_idx", len(layers)
+            )
+            keep = (
+                torch.tensor([tokens.shape[1] - 1], device=device)
+                if block + 2 >= shared
+                else 1
+            )
+            r = before.forward(net, ids, tokens.to(device), keep=keep)
         if set(record) != {"Change", "Plane"}:
             raise ValueError("Missing write or observation")
         return {

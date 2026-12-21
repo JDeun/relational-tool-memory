@@ -21,6 +21,10 @@ class Network(nn.Module):
         x = torch.zeros((*input_ids.shape, 4))
         x[:, :, 2] = 1
         for i, layer in enumerate(self.layers):
+            if i == getattr(
+                self.model.language_model, "first_kv_shared_layer_idx", -1
+            ) and isinstance(kwargs["logits_to_keep"], int):
+                x = x[:, -1:]
             x = layer(x)
             if i == 1:
                 x = x * 2
@@ -47,7 +51,13 @@ class RelayTest(unittest.TestCase):
             app.adjust(slot, proposal, axes, "bad")
 
     def test_capture(self):
+        self.check_capture(False)
+        self.check_capture(True)
+
+    def check_capture(self, shared):
         model = Network()
+        if shared:
+            model.model.language_model.first_kv_shared_layer_idx = 1
         adapter = app.before.StatusAdapter(np.eye(4)[:2], 0.05)
         ledger = app.layer.Evidence(adapter.unit)
         ledger.load([[1, 1, 1]])
