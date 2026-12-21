@@ -46738,3 +46738,17 @@ GB10 CUDA에서 104.69초가 걸렸다. 14번 블록에서 기록하고 16번 �
 캐시 경로를 기준으로 실제 버퍼에서 개입 부호를 반대로 썼을 때 64문항 중 Qwen 30개, Gemma 35개에서 선택이 바뀌었다. 정정 후 중간 판독과 최종 점수 및 선택이 모두 돌아왔다. 우회 일반 질문 여섯 건도 변화가 없었다. 전체 조건 배열과 실제 정정 실행의 최종 선택이 같았으며 점수 차이는 0.000022 미만이었다.
 
 [계산 코드](../research/evaluations/rtm_repair_anchorway_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6970-prefix-repair-anchorway-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6970-prefix-repair-anchorway-policy.npz)
+
+### R6971 새 문항에서 알려진 대조 사례로 원인 해석을 보정하면 적중률이 올랐다
+
+캐시 편집과 원래 설정 편집을 같은 비중으로 합쳤다. 대조 사례 0쌍, 1쌍, 4쌍에서 내부 판독은 Qwen 62.70%, 65.06%, 66.70%, Gemma 61.87%, 64.55%, 66.40%였다. 네 쌍의 이득은 4.00%p와 4.53%p였다. 4쌍에서 경로를 판별한 비율은 96.63%다. 나머지 3.37%는 중립 규칙으로 채점했다. 캐시 경로에서 두 번째에 반대 방향으로 기록한 이득도 같은 방향 유지 대비 11.91%p와 2.98%p로 새 문항에서 재현됐다.
+
+경로를 판독할 때만 고려한 경우보다 내부에 함께 반영한 주 비교는 Qwen 0.00%p, Gemma −0.86%p였다. 직접 대조 중 Qwen은 별도 도구 선택 질문 69.52%, Gemma는 내부 쓰기를 모두 끈 두 순서의 조합 70.01%가 가장 높았다. 주 비교는 2.83%p와 3.61%p 뒤졌고 기능을 하나씩 제외해도 우세하지 않았다. 내부 고유 이득 기준은 충족하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchorway_score.py) · [실험 정보](../research/results/rtm-autoresearch-6971-prefix-repair-anchorway-score.json) · [원본 배열](../research/results/rtm-autoresearch-6971-prefix-repair-anchorway-score.npz)
+
+### R6972 반응 경로와 대조 사례의 활성 조합을 열거해 열세 가지 방식의 적중률을 검산했다
+
+실제 연산 입력, 응답, 변경 후와 복원 출력을 확인하고 질문에서 목표 도구를 복원했다. 대조 사례별 반응 및 현재 설정을 별도로 열거한 문항별 기대 적중률 9,984개와 평균 및 기능별 삭제 차이의 최대 오차는 4.45×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchorway_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6972-prefix-repair-anchorway-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6972-prefix-repair-anchorway-verify.npz)
