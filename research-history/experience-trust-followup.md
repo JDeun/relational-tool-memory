@@ -50137,3 +50137,33 @@ R7318의 손익 분석에서는 검사 정책을 고정한다. 이번에는 과�
 검사에서 표기와 관측이 불일치할 확률은 0.2+0.4(1−p)다. 현재 묶음을 제외한 나머지 15개에서 불일치한 수만으로 네 가능성에 균등 사전확률을 둔 이항 모형의 p 사후평균을 계산한다. 현재 검사 결과를 이 계산에 다시 쓰지 않는다. R7126의 동결된 연산 관계 점수를 q로 둔다. 표기 네 상태의 가중치는 p와 나머지 세 확률에 각각 q, q, 1−q, 1−q를 곱한 뒤 현재 검사 일치 시 0.8, 불일치 시 0.2를 곱해 정규화한다. 각 표기가 옳을 확률이 50% 미만이면 뒤집고 경계 오차 10⁻¹²에서는 유지한다.
 
 적응 방식, p를 70%로 고정, 항상 기록 유지, 확인한 쪽만 관측대로 교체, 네 p 각각을 고정하는 여덟 가지를 저장한다. 실제 p와 같은 고정값을 사용하는 경우는 알려진 환경의 참고치다. 네 환경과 일곱 시험에 같은 비중을 주고 두 모델 모두 내부 결합의 기대 정답률이 70% 고정보다 1%p 이상 높고 시험 하나씩 제외해도 우세하며 각 환경의 손실이 1%p 이내여야 신뢰도 개선으로 채택한다. 내부 우위는 이와 별도로, 적응 정책에서 미사용보다 3%p, 관계 단독과 고정 배율 2·1, 결합 점수 단독 및 각 환경의 다른 여섯 시험에서 배율을 선택한 직접 계산보다 1%p 이상 높고 하나씩 제외해도 우세해야 한다. 낮은 p에서 재검사에 더 의존하고 높은 p에서 무리한 정정이 줄 것으로 예상한다. 15건의 불일치 수만으로 70%와 95%를 구분하기는 어려울 수 있다.
+
+### R7313 Qwen에서 과거 입력과 출력에 해당하는 중간층 벡터를 수집했다
+
+블록 번호 12에 들어가는 시점의 구간별 벡터와 중립 표지를 사용했다. 답변은 블록 번호 22의 입력에서 조정했다. 번호는 0부터 센다. 도구 선택 5,888행은 1486490토큰이다. 과거 예시 192행, 개입 전후 일반 질문 48행과 모듈 설치 여부와 강제 재사용에 따른 일반 질문 72행이 별도다. 전체 수집 시간은 약 358초다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairspan_run.py) · [실험 정보](../research/results/rtm-autoresearch-7313-prefix-repair-pairspan-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7313-prefix-repair-pairspan-qwen.npz)
+
+### R7314 Gemma에서 같은 구간과 쓰기 조건을 실행했다
+
+블록 번호 14에서 읽고 33에서 썼다. 도구 선택 5,888행은 1489618토큰이다. Qwen과 같은 부가 검사를 포함해 전체 수집 시간은 약 357초다. 두 모델 모두 일반 질문 추가 72행의 토큰 수는 원본 liveTokens 합의 세 배다. 수집 시간에는 모형별로 여러 대조 동작을 실행한 비용이 들어 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairspan_run.py) · [실험 정보](../research/results/rtm-autoresearch-7314-prefix-repair-pairspan-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7314-prefix-repair-pairspan-gemma.npz)
+
+### R7315 신뢰도에 따른 구간 선택과 직접 계산의 모든 표결을 고정했다
+
+동일한 관측에서 두 표기의 신뢰도가 모두 75% 이상일 때만 추가 점수를 쓴다. 기존 결합, 과거 입력 교환, 출력만 사용, 항상 추가, 반대 조건의 경로도 저장했다. 직접 계산은 중립 상태의 세 가지 신호 쌍과 배율 조합 81개, 기존 결합 단독을 사용한다. 실제 결과를 받기 전 합성 자료에서 부호, 선택 경로, 토큰 겹침과 재사용, 복원 검산을 시험했다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairspan_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7315-prefix-repair-pairspan-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7315-prefix-repair-pairspan-policy.npz)
+
+### R7318 일곱 시험의 공통 동작과 검사 여부를 초기 표기별로 고정했다
+
+R7294의 다섯 시험과 R7300 및 R7312의 대응 동작을 정렬했다. 같은 두 표시를 사용해 미사용·관계·기존 결합, 결합 단독 점수와 배율 81개의 직접 표결을 저장했다. 첫 관측 전에 검사 여부가 달라지지 않고 두 번째 검사를 하지 않은 경로에서 관측하지 않은 결과를 바꿔도 선택이 유지되는지 확인했다. 채점 전 과거 시험을 사용한 정렬 검사에서 모델과 표기 축이 바뀐 비교를 발견했다. 표결 열을 먼저 선택하도록 수정하고 모델 순서가 뒤집힌 경우를 단위시험에 넣었다.
+
+[계산 코드](../research/evaluations/rtm_repair_breakpoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7318-prefix-repair-breakpoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7318-prefix-repair-breakpoint-policy.npz)
+
+### R7321 다른 15개 묶음의 검사 결과로 현재 기록을 얼마나 신뢰할지 고정했다
+
+각 시험에서 한 묶음의 불일치 수를 다른 15개로부터 계산하는 조건부 경로를 모두 저장했다. 실제 현재 묶음의 관측은 현재 표기의 정정에만 한 번 사용한다. 항상 유지, 관측 우선, 네 신뢰도와 별도의 70% 고정을 포함해 여덟 설정을 비교한다. 채점 전 합성 자료의 검산에서 부울 배열의 축약으로 정정 횟수가 과소 집계되는 오류가 발견됐다. 수치 배열로 변환해 더하고 독립적인 합성곱 계산과 일치하는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_peercheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7321-prefix-repair-peercheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7321-prefix-repair-peercheck-policy.npz)

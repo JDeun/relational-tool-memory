@@ -9652,6 +9652,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7312-새-여덟-도구-쌍에서-입력과-출력을-따로-읽을-위치를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7313 Qwen에서 과거 입력과 출력에 해당하는 중간층 벡터를 수집했다
+
+[실험 기록](experience-trust-followup.md#r7313-qwen에서-과거-입력과-출력에-해당하는-중간층-벡터를-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R7314 Gemma에서 같은 구간과 쓰기 조건을 실행했다
+
+[실험 기록](experience-trust-followup.md#r7314-gemma에서-같은-구간과-쓰기-조건을-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R7315 신뢰도에 따른 구간 선택과 직접 계산의 모든 표결을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7315-신뢰도에-따른-구간-선택과-직접-계산의-모든-표결을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7318 일곱 시험의 공통 동작과 검사 여부를 초기 표기별로 고정했다
+
+[실험 기록](experience-trust-followup.md#r7318-일곱-시험의-공통-동작과-검사-여부를-초기-표기별로-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7321 다른 15개 묶음의 검사 결과로 현재 기록을 얼마나 신뢰할지 고정했다
+
+[실험 기록](experience-trust-followup.md#r7321-다른-15개-묶음의-검사-결과로-현재-기록을-얼마나-신뢰할지-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12360,6 +12380,11 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_grounded_run.py qwen "$QWEN_DIR" research/results "$NEW_GROUNDED_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_grounded_run.py gemma "$GEMMA_DIR" research/results "$NEW_GROUNDED_GEMMA_OUT"
 python research/evaluations/rtm_repair_pairspan_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_pairspan_run.py qwen "$QWEN_DIR" research/results "$NEW_PAIRSPAN_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_pairspan_run.py gemma "$GEMMA_DIR" research/results "$NEW_PAIRSPAN_GEMMA_OUT"
+python research/evaluations/rtm_repair_pairspan_policy.py
+python research/evaluations/rtm_repair_breakpoint_policy.py
+python research/evaluations/rtm_repair_peercheck_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
