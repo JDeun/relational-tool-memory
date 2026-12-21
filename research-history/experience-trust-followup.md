@@ -44704,3 +44704,9 @@ R6765에서 전체가 바뀌면 구조 우선 판독이, 일부만 바뀌면 개
 표현 릿지, 문자 릿지, 기존 보기 순서 보정 점수의 양수 여부에 공통 과제 필터를 적용했다. 항상 켬·항상 끔은 필터를 우회한다. 학습 문장만 사용해 평균과 문자 어휘를 계산했고 문자 점수는 두 모델에서 정확히 같았다. 사용 여부를 결정할 때 평가 지시의 정답은 보지 않았다. R6741에 두 모델의 판독을 함께 고정한 뒤 비교한다.
 
 [계산 코드](../research/evaluations/rtm_repair_gatehold_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6738-prefix-repair-gatehold-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6738-prefix-repair-gatehold-policy.npz)
+
+### R6766 과거 확인에 대한 예측력으로 두 방법의 신뢰를 나눴다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/754d810bf4bb062ad27023b0408c0b8c0c171aa7)대로 기존 R6760~62에서만 조정했다. 양쪽 판독만 각각 쓴 답이 저장된 두 대조와 모두 같았다. 구조 판독에 고정 70%를 주면 서비스 교환과 중첩의 평균이 90.29%로 고정 후보 11개 중 가장 높았다. 적응 후보 네 개에서는 매번 확인을 관측한 뒤 50% 쪽으로 되돌리는 비율이 0일 때 91.28%로 가장 높았다. 따라서 과거 가능도 비율을 처음부터 누적하고 시간 할인은 하지 않는다. 두 수치 모두 개발용이다. 새 경로를 만들기 전에 이 두 설정을 고정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_mixtrust_tune.py) · [실험 정보](../research/results/rtm-autoresearch-6766-prefix-repair-mixtrust-tune.json) · [원본 배열](../research/results/rtm-autoresearch-6766-prefix-repair-mixtrust-tune.npz)
