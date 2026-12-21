@@ -46365,3 +46365,17 @@ R6924까지는 검사 오류가 서로 독립이었다. 이제 설정이 실제�
 기존 64개 질문의 각 표시와 현재 관측 부호에 해당하는 R6922 판독 하나로 요청 확률을 정했다. 현재와 이후의 답을 구분해 검사별 응답 두 가지에 대한 예측을 고정했다. 열거한 열 가지 동작 안에서 추정 신뢰도에 따라 기대 정답 수를 최대화한다. 검사를 한 번 강제한 경우와 비용이 이득보다 크면 생략하는 경우를 함께 기록했다. 실제로 요청한 도구를 채점에 사용하기 전이다.
 
 [계산 코드](../research/evaluations/rtm_repair_echo_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6927-prefix-repair-echo-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6927-prefix-repair-echo-policy.npz)
+
+### R6928 한 건은 현재 검사를 다시 하고 여덟 건은 이전의 일치 원인을 확인하는 쪽이 유리했다
+
+원인이 고정된 여덟 건에서 내부 판독에 한 번의 검사를 허용하자 Qwen은 61.26%에서 66.97%, Gemma는 62.22%에서 66.42%로 올랐다. 비용이 정답 0.05건일 때는 두 모델 모두 절반만 검사했다. 검사 기회 한 번을 강제한 조건에서 최고 대조보다 각각 0.73%p, 0.37%p 낮았고, 기능 하나씩 제외한 비교에서도 모두 낮았다. 첫 건 뒤 원인이 반드시 바뀌는데 예전 정보가 유지된다고 판단하면 56.44%와 56.37%까지 떨어졌다.
+
+추가 검사를 같은 방식으로 고정하는 비교에서는 현재 B를 다시 검사한 한 건에서 69.48%, 68.75%였다. 여덟 건에서는 같은 검사가 63.35%, 63.97%였고 과거 일치 사례의 캐시를 바꿔 보면 66.97%, 66.42%였다. 설정이 충돌한 경우에만 적용한 값이다. 원인 분류와 정답률 개선은 구별한다.
+
+[계산 코드](../research/evaluations/rtm_repair_echo_score.py) · [실험 정보](../research/results/rtm-autoresearch-6928-prefix-repair-echo-score.json) · [원본 배열](../research/results/rtm-autoresearch-6928-prefix-repair-echo-score.npz)
+
+### R6929 조건부 평균과 두 설정의 곱으로 개입 이후의 확률을 독립적으로 확인했다
+
+원인별 관측 확률, 조건부 평균, 모든 예측과 동점 처리, 검사 비용 및 동작 선택을 별도 수식으로 검산했다. 점수 901,120개를 포함한 비교에서 최대 절대 차이는 1.78×10⁻¹⁵ 미만이었다. 같은 64개 질문에서 가정과 조건을 바꾼 수다.
+
+[계산 코드](../research/evaluations/rtm_repair_echo_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6929-prefix-repair-echo-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6929-prefix-repair-echo-verify.npz)

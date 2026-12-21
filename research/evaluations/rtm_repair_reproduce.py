@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–6924 from the nine frozen backbone captures."""
+"""Read-only replay of R6879–6929 from the nine frozen backbone captures."""
 
 import json
 from importlib import import_module
@@ -20,6 +20,7 @@ ROUNDS = (
     ("slotread", ("data", "qwen", "gemma", "policy", "score", "verify")),
     ("slottrust", ("policy", "score", "verify")),
     ("slotrepeat", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("echo", ("data", "law", "policy", "score", "verify")),
 )
 CAPTURES = {6880, 6881, 6885, 6899, 6900, 6911, 6912, 6920, 6921}
 
