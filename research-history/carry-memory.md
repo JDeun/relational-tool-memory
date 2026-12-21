@@ -7744,6 +7744,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6835-과거와-현재의-정보-범위를-유지한-두-층-쓰기-준비)에서 입력과 검증 범위를 확인한다.
 
+## R6836 Qwen의 두 중간층에 과거 48건에서 학습한 방향을 더하고 뺐다
+
+[실험 기록](experience-trust-followup.md#r6836-qwen의-두-중간층에-과거-48건에서-학습한-방향을-더하고-뺐다)에서 입력과 검증 범위를 확인한다.
+
+## R6837 Gemma의 두 중간층에서도 과거 성공 기록 하나를 바꾼 뒤 되돌렸다
+
+[실험 기록](experience-trust-followup.md#r6837-gemma의-두-중간층에서도-과거-성공-기록-하나를-바꾼-뒤-되돌렸다)에서 입력과 검증 범위를 확인한다.
+
+## R6838 두 모델의 실제 쓰기와 같은 기울기로 직접 계산한 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r6838-두-모델의-실제-쓰기와-같은-기울기로-직접-계산한-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -10336,6 +10348,9 @@ python research/evaluations/rtm_repair_contrast_score.py
 python research/evaluations/rtm_repair_contrast_verify.py
 python research/evaluations/rtm_repair_contrast_decision.py
 python research/evaluations/rtm_repair_impulse_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_impulse_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_impulse_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_impulse_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
