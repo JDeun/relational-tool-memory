@@ -50453,3 +50453,17 @@ R7349에서 적응 정정 후 검사 결과를 규칙에 다시 반영하지 않
 과거 두 표기를 수정한 이후에는 검사 응답을 다시 가중하지 않는다. 중립 모델의 로짓과 과거 규칙 점수, 관계와 사례를 이용하는 245개 대조를 별도로 저장했다. R7348의 네 정정 방식에 다섯 번째로 열두 가상 환경에서 표기가 모두 맞을 확률의 손실을 0.5%p 이내로 제한하는 규칙을 더했다. 이 손실 제한은 후보의 표기 방향 추론이 정확하고 오류 모형이 성립할 때를 가정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_ruleonce_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7351-prefix-repair-ruleonce-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7351-prefix-repair-ruleonce-policy.npz)
+
+### R7352 정정 위험을 제한한 방식이 두 모델의 손실 한도를 지켰지만 직접 계산에는 미달했다
+
+[채점 전 고정](https://github.com/JDeun/relational-tool-memory/commit/9170125ccf0d23d80e749fcd62a37bea00852cd3) 후 R7349와 같은 표본에서 검사 결과를 정정에만 사용했다. 제한 없는 적응 정정은 Qwen 78.22%, Gemma 77.86%였다. 같은 검사를 다시 반영할 때보다 1.40%p와 1.35%p 높았다. 한 번만 반영하는 직접 계산의 사후 최고는 78.65%와 78.24%로 내부 우위가 없었다.
+
+위험을 제한하면 두 모델에서 76.44%와 76.08%였다. 고정 정정 대비 평균 +1.10%p, 환경별 최저 −0.30%p로 같았다. 무정정 대비 +7.12%p와 +7.01%p였고 환경별 최저도 +0.37%p와 +0.36%p였다. 연산 쌍을 하나씩 제외해도 두 대조를 앞서 정정 기준은 통과했다. 제한이 없는 적응 정정은 평균이 더 높지만 고정 기준 대비 최저 −3.97%p였다. 위험 제한 후 같은 표기와 규칙을 쓰는 직접 계산 최고는 76.89%와 76.44%로 내부 우위 기준을 넘지 못했다. 이 결과는 독립 재현이 필요한 탐색 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruleonce_score.py) · [실험 정보](../research/results/rtm-autoresearch-7352-prefix-repair-ruleonce-score.json) · [원본 배열](../research/results/rtm-autoresearch-7352-prefix-repair-ruleonce-score.npz)
+
+### R7353 정수 확률로 손실 제한과 표기 수정 경로를 검산하고 직접 대조에서 검사 재사용을 배제했다
+
+열두 환경에서 가능한 다른 관측 수별로 임계값 251개를 비교했다. 다른 묶음 중 비교 가능한 것이 12개일 때 임계값은 0.122이며, 표기 두 개가 모두 정확할 확률에 대한 계산상 손실은 최악 0.3922%p였다. [정수 동적 계획](../research/evaluations/rtm_repair_ruleonce_risk.py)으로 결정과 손실 추정을 확인했다. [직접 계산](../research/evaluations/rtm_repair_ruleonce_check.py)은 검사 전 규칙 점수를 바탕으로 독립 재구성했다. 앞선 네 가지 정정의 내부 선택은 R7349와 같았다. 다섯 정정 방식과 열두 환경의 결과 및 연산 제외 판정을 별도 집계로 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruleonce_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7353-prefix-repair-ruleonce-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7353-prefix-repair-ruleonce-verify.npz)
