@@ -45880,3 +45880,9 @@ R6878의 동치는 답변 직전에만 쓰는 경우에 성립했다. 이번에�
 학습 요청 48개는 R6844에서, 학습용 정답 쌍은 R6848에서 가져왔다. 평가에는 [영어](../research/evaluations/rtm_repair_binding_en.py)와 [한국어](../research/evaluations/rtm_repair_binding_ko.py) 각 12쌍을 추가했다. 쌍마다 쓰인 단어와 개수는 같고 일정에 따라 우선순위가 바뀐다. 각 요청에서 표시 순서와 먼저·나중 질문을 모두 바꿨다. 모델용 자료에는 섞은 평가 요청과 과거 자료의 쌍만 기록했다. 두 기능 설명 뒤 공통 문구에도 대조를 위한 위치 두 곳을 남겼다.
 
 [계산 코드](../research/evaluations/rtm_repair_binding_data.py) · [실험 정보](../research/results/rtm-autoresearch-6879-prefix-repair-binding-data.json) · [원본 배열](../research/results/rtm-autoresearch-6879-prefix-repair-binding-data.npz)
+
+### R6881 실행 전제 수정 · Gemma의 키와 값 공유 경계
+
+[첫 실행](https://github.com/JDeun/relational-tool-memory/commit/694908f803ef5d581d2778a766d8eeca4d6b957b)에서 Gemma의 첫 미분을 구할 때 두 기능의 위치를 읽지 못했다. `IndexError: index 7 is out of bounds for dimension 1 with size 1`로 실패했다. 모델 예측 자료가 만들어지지 않았다. 설치한 Gemma 구현은 35개 블록 중 마지막 20개에서 이전 층의 키와 값을 재사용한다. 마지막 출력만 요청하면 0부터 세어 15번 블록에 들어가기 전에 토큰 위치를 하나만 유지한다. 나머지 토큰을 보존하더라도 공유 구간에서는 앞 토큰에 쓴 새 값이 뒤 토큰의 키와 값에 반영되지 않는다.
+
+따라서 Gemma에서만 17번 블록 입력 대신 앞 토큰의 키와 값을 새로 만드는 마지막 14번 블록 입력에 쓴다. 위치 선정 규칙은 전체 블록 수의 절반을 내림한 값과 첫 공유 블록 직전 번호 중 작은 쪽이다. Qwen은 첫 실행을 이어간다. 두 모델의 채점 전에 변경을 기록하며 학습법·시험 자료·채택 기준은 같다. 두 모델의 상대 깊이가 완전히 같지는 않다.

@@ -43,6 +43,16 @@ def sites(tok, prompts, tokens):
     return torch.tensor(out, dtype=torch.long)
 
 
+def block(net):
+    """Last available KV producer if the midpoint only reuses cached values."""
+    lm = net.model.language_model
+    depth = len(lm.layers)
+    first_shared = getattr(lm, "first_kv_shared_layer_idx", depth)
+    if not 1 <= first_shared <= depth:
+        raise ValueError("No KV producer")
+    return min(depth // 2, first_shared - 1)
+
+
 def intervene(net, tokens, ids, where, write, control=False):
     layers = net.model.language_model.layers
     if (
@@ -64,7 +74,7 @@ def intervene(net, tokens, ids, where, write, control=False):
         z[rows, where[:, loc]] = x[rows, where[:, loc]] + delta
         return (z, *args[1:])
 
-    with layers[len(layers) // 2].register_forward_pre_hook(hook):
+    with layers[block(net)].register_forward_pre_hook(hook):
         out = net(input_ids=tokens, use_cache=False, logits_to_keep=1)
     if len(norms) != 1 or not (norms[0] > 0).all():
         raise ValueError("Bad residual scale")
@@ -200,7 +210,7 @@ def run(name, model, root, out):
             "mapped": mapped,
             "ids": ids,
             "prefix": prefix,
-            "block": len(net.model.language_model.layers) // 2,
+            "block": block(net),
             "relativeNorm": src.SCALE,
             "seconds": perf_counter() - tic,
             "gradientSeconds": mid - start,
