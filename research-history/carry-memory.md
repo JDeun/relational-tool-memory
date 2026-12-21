@@ -8524,6 +8524,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7030-짧은-도구-설명의-끝에-기억을-넣도록-문장과-읽기-계수를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7031 Qwen에서 상태 표시를 지운 뒤 설명과 요청에 기억을 기록했다
+
+[실험 기록](experience-trust-followup.md#r7031-qwen에서-상태-표시를-지운-뒤-설명과-요청에-기억을-기록했다)에서 입력과 검증 범위를 확인한다.
+
+## R7032 Gemma에서 같은 방식으로 설명에 기억을 쓰고 입력 길이를 측정했다
+
+[실험 기록](experience-trust-followup.md#r7032-gemma에서-같은-방식으로-설명에-기억을-쓰고-입력-길이를-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7033 기억을 지운 대조와 내부 개입 뒤 복원을 확인하고 예측을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7033-기억을-지운-대조와-내부-개입-뒤-복원을-확인하고-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11188,6 +11200,9 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_langpair_run.py qwen "$QWEN_DIR" research/results "$NEW_LANGUAGE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_langpair_run.py gemma "$GEMMA_DIR" research/results "$NEW_LANGUAGE_GEMMA_OUT"
 python research/evaluations/rtm_repair_plainbind_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_plainbind_run.py qwen "$QWEN_DIR" research/results "$NEW_PLAIN_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_plainbind_run.py gemma "$GEMMA_DIR" research/results "$NEW_PLAIN_GEMMA_OUT"
+python research/evaluations/rtm_repair_plainbind_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

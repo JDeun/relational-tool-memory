@@ -47314,3 +47314,23 @@ R7028에서 같은 관측을 받은 짧은 문장 대조가 강했다. 도구를
 R7012의 본문 128개에서 각 설명 뒤의 상태 표기를 제거하면 기존 짧은 질문과 정확히 같았다. 한영 64문항에서 후보 순서만 바꾼 두 본문을 각각 사용한다. 이전에 짧은 질문의 도구 선택을 위해 보정한 계수를 쓰기가 있을 때와 없을 때 모두 동일하게 적용한다. 모델의 두 부호 보정도 변경하지 않았다. 상태를 읽을 기존 표시가 없어 도구 설명 마지막 토큰을 새 위치로 쓴다. 줄바꿈과 문장부호가 한 토큰인 경우를 허용하고 다음 줄의 본문을 침범하면 중단한다.
 
 [계산 코드](../research/evaluations/rtm_repair_plainbind_data.py) · [실험 정보](../research/results/rtm-autoresearch-7030-prefix-repair-plainbind-data.json) · [원본 배열](../research/results/rtm-autoresearch-7030-prefix-repair-plainbind-data.npz)
+
+### R7031 Qwen에서 상태 표시를 지운 뒤 설명과 요청에 기억을 기록했다
+
+GB10에서 Qwen3.5-0.8B-Base의 12번 블록에 쓰고 14번 블록에서 읽었다. 128개 본문은 8,562토큰에서 7,538토큰으로 줄었다. 두 설명의 마지막 토큰과 요청의 마지막 토큰을 사용했다. 내부 쓰기 1,024행, 쓰기를 끈 128행, 후크를 제외한 128행, 정정 전후 384행과 일반 질문 전후 12행을 합쳐 98,068토큰을 처리했다. 수집에 34.52초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_plainbind_run.py) · [실험 정보](../research/results/rtm-autoresearch-7031-prefix-repair-plainbind-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7031-prefix-repair-plainbind-qwen.npz)
+
+### R7032 Gemma에서 같은 방식으로 설명에 기억을 쓰고 입력 길이를 측정했다
+
+GB10에서 Gemma 4 E2B의 14번 블록에 쓰고 16번 블록에서 읽었다. 같은 128개 본문이 8,964토큰에서 7,940토큰으로 줄었다. Qwen과 각 조건의 행 수는 같다. 전체 수집은 103,308토큰과 79.36초가 들었다. 두 모델의 전체 실행은 내부 쓰기에서 가능한 상태 조합 8개를 모두 모은 비용을 포함한다. 단일 요청의 설정 예측에서는 쓰기 유무에 관계없이 후보 순서를 바꾼 두 번의 추론을 쓴다. 쓰기를 끈 방식은 상태가 달라져도 같은 출력이어서 한 번 모은 두 순서를 재사용할 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_plainbind_run.py) · [실험 정보](../research/results/rtm-autoresearch-7032-prefix-repair-plainbind-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7032-prefix-repair-plainbind-gemma.npz)
+
+### R7033 기억을 지운 대조와 내부 개입 뒤 복원을 확인하고 예측을 고정했다
+
+빈 쓰기와 후크 없는 실행에서 두 선택지 로짓 차이의 최대 절댓값은 Qwen 0, Gemma 약 1.53×10⁻⁵였다. 64문항에서 증거 방향을 실제로 뒤집었을 때 설정 선택이 Qwen 37개와 Gemma 30개 바뀌었다. 대상 도구가 바뀐 경우는 각각 0개와 3개였다. 증거를 바로잡자 원래 도구와 설정 선택, 로짓과 증거 좌표가 모두 복원됐다. 일반 질문 여섯 개씩의 전후 오차도 0이었다. 이 결과는 원래 선택이 정답임을 뜻하지 않는다.
+
+R7027의 29가지 경로 신뢰도와 21개 판독에 대해 선택을 고정했다. 기록 방식이 달라도 검사 정책과 환경 분포는 그대로 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_plainbind_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7033-prefix-repair-plainbind-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7033-prefix-repair-plainbind-policy.npz)
