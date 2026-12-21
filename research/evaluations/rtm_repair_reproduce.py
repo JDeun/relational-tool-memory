@@ -1,0 +1,56 @@
+"""Read-only replay of R6879–6893 from the three frozen backbone captures."""
+
+import json
+from importlib import import_module
+
+import numpy as np
+import rtm_regex_alert as io
+from rtm_prefix_locks import PINS
+
+ROUNDS = (
+    ("binding", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("strength", ("run", "policy", "score", "check")),
+    ("trustshift", ("policy", "score", "check")),
+    ("losslimit", ("policy", "verify")),
+)
+CAPTURES = {6880, 6881, 6885}
+
+
+def compare(saved, computed):
+    if saved.keys() != computed.keys():
+        raise ValueError("Unexpected result fields")
+    for key, actual in computed.items():
+        expected = saved[key]
+        x = np.asarray(actual)
+        if x.shape != expected.shape or x.dtype.kind != expected.dtype.kind:
+            raise ValueError(f"{key}: array type or shape changed")
+        if x.dtype.kind == "f":
+            if not np.isfinite(x).all() or not np.isfinite(expected).all():
+                raise ValueError(f"Nonfinite {key}")
+            np.testing.assert_allclose(x, expected, rtol=1e-10, atol=1e-10, err_msg=key)
+        else:
+            np.testing.assert_array_equal(x, expected, err_msg=key)
+
+
+def replay():
+    items = ((family, label) for family, names in ROUNDS for label in names)
+    for n, (family, label) in enumerate(items, 6879):
+        p = io.ROOT / f"rtm-autoresearch-{n}-prefix-repair-{family}-{label}.json"
+        saved = io.load(p, PINS[n])
+        meta = json.loads(p.read_text())
+        if meta["run"] != n or not set(meta["sources"]).issubset(PINS.values()):
+            raise ValueError(f"Incorrect source for R{n}")
+        if n in CAPTURES:
+            print(n, "verified saved model capture", len(saved))
+            continue
+        module = import_module(f"rtm_repair_{family}_{label}")
+        info, computed = module.report()
+        stored = {k: v for k, v in meta.items() if k != "raw"}
+        if stored != json.loads(json.dumps(info, allow_nan=False)):
+            raise ValueError(f"R{n} metadata differs")
+        compare(saved, computed)
+        print(n, "recomputed", len(saved))
+
+
+if __name__ == "__main__":
+    replay()

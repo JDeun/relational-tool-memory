@@ -7940,6 +7940,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6884-직접-계산에서-내부-쓰기로-바꿀-때-qwen은-선택이-같았고-gemma는-14건을-고치고-15건을-틀렸다)에서 입력과 검증 범위를 확인한다.
 
+## R6885 같은 384개 입력의 두 지점에 세 강도로 썼고 20퍼센트 조건의 로짓을 재현했다
+
+[실험 기록](experience-trust-followup.md#r6885-같은-384개-입력의-두-지점에-세-강도로-썼고-20퍼센트-조건의-로짓을-재현했다)에서 입력과 검증 범위를 확인한다.
+
+## R6886 큰 쓰기는 미분에서 멀어졌고 학습 평균을 잘못 적용하면 모든 점수가 판정 기준 아래로 내려갔다
+
+[실험 기록](experience-trust-followup.md#r6886-큰-쓰기는-미분에서-멀어졌고-학습-평균을-잘못-적용하면-모든-점수가-판정-기준-아래로-내려갔다)에서 입력과 검증 범위를 확인한다.
+
+## R6887 선택 쏠림을 없애도 단독 요청은 최대 26건을 맞혀 60퍼센트에 못 미쳤다
+
+[실험 기록](experience-trust-followup.md#r6887-선택-쏠림을-없애도-단독-요청은-최대-26건을-맞혀-60퍼센트에-못-미쳤다)에서 입력과 검증 범위를 확인한다.
+
+## R6888 독립 검산으로 강도와 판정 기준을 바꾼 432개 선택을 재현했다
+
+[실험 기록](experience-trust-followup.md#r6888-독립-검산으로-강도와-판정-기준을-바꾼-432개-선택을-재현했다)에서 입력과 검증 범위를 확인한다.
+
 ## R6889 새 기간의 관계를 보기 전 가능한 응답마다 두 도구의 목표 확률을 고정했다
 
 [실험 기록](experience-trust-followup.md#r6889-새-기간의-관계를-보기-전-가능한-응답마다-두-도구의-목표-확률을-고정했다)에서 입력과 검증 범위를 확인한다.
@@ -7959,14 +7975,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R6893 네 가지 공동 행동과 쌍대 상한을 별도로 열거해 최적성을 검산했다
 
 [실험 기록](experience-trust-followup.md#r6893-네-가지-공동-행동과-쌍대-상한을-별도로-열거해-최적성을-검산했다)에서 입력과 검증 범위를 확인한다.
-
-## R6885 같은 384개 입력의 두 지점에 세 강도로 썼고 20퍼센트 조건의 로짓을 재현했다
-
-[실험 기록](experience-trust-followup.md#r6885-같은-384개-입력의-두-지점에-세-강도로-썼고-20퍼센트-조건의-로짓을-재현했다)에서 입력과 검증 범위를 확인한다.
-
-## R6886 큰 쓰기는 미분에서 멀어졌고 학습 평균을 잘못 적용하면 모든 점수가 판정 기준 아래로 내려갔다
-
-[실험 기록](experience-trust-followup.md#r6886-큰-쓰기는-미분에서-멀어졌고-학습-평균을-잘못-적용하면-모든-점수가-판정-기준-아래로-내려갔다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -10603,19 +10611,12 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-python research/evaluations/rtm_repair_binding_data.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
-python research/evaluations/rtm_repair_binding_policy.py
-python research/evaluations/rtm_repair_binding_score.py
-python research/evaluations/rtm_repair_binding_verify.py
-python research/evaluations/rtm_repair_trustshift_policy.py
-python research/evaluations/rtm_repair_trustshift_score.py
-python research/evaluations/rtm_repair_trustshift_check.py
-python research/evaluations/rtm_repair_losslimit_policy.py
-python research/evaluations/rtm_repair_losslimit_verify.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_strength_run.py "$GEMMA_DIR" research/results "$NEW_OUTPUT"
-python research/evaluations/rtm_repair_strength_policy.py
+# Recompute R6879–6893 without modifying committed files.
+python research/evaluations/rtm_repair_reproduce.py
+# Optional frozen model captures. Use separate empty output folders.
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py gemma "$GEMMA_DIR" research/results "$NEW_GEMMA_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_strength_run.py "$GEMMA_DIR" research/results "$NEW_STRENGTH_OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

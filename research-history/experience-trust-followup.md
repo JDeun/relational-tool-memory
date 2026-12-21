@@ -46043,3 +46043,17 @@ Gemma 4 E2B에서 0부터 센 14번 전역 어텐션 블록이 키와 값을 생
 미분의 학습 평균은 0.09657이다. 20% 쓰기에서 이 값을 빼기 전 개발 점수 범위는 −0.01656~0.06098이었다. 모든 점수가 기존 기준보다 낮다. 같은 크기로 학습 문장에 실제로 썼을 때의 평균을 쓰거나 크기만 0.05%로 줄이면 소수 선택이 각각 20건과 21건이었다. 두 개입은 각각 8건 이상이라는 쏠림 해소 기준을 통과했다. 작은 쓰기의 미분 수렴 기준도 통과했다. 세 크기와 세 기준에 따른 선택을 적중률 재계산 전에 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_strength_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6886-prefix-repair-strength-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6886-prefix-repair-strength-policy.npz)
+
+### R6887 선택 쏠림을 없애도 단독 요청은 최대 26건을 맞혀 60퍼센트에 못 미쳤다
+
+[고정한 개발 예측](https://github.com/JDeun/relational-tool-memory/commit/d605aafce8269c603a040ea1f189a8d94dc537b5)을 R6883의 같은 정답에 대조했다. 단독 48건에서 기존 기준, 강도별 학습 평균, 중심을 빼지 않는 기준으로 얻은 정답 수는 0.05% 크기에서 25·26·26건, 1%에서 26·25·25건, 20%에서 24·24·22건이었다. 같은 위치의 미분은 25건, 무개입은 24건이었다. 가장 높은 값과 미분의 차이는 한 건이고, 여러 조건을 이미 본 개발 자료에서 비교했다.
+
+강도별 학습 평균을 쓰면 미분에 비해 0.05%에서 한 건을 고치고 새 오답은 없었다. 1%에서는 모든 판정이 같았다. 20%에서는 7건을 고치고 8건을 틀렸다. 우선순위를 뒤집은 24쌍 안에서 방향을 맞힌 점수는 각각 17.5, 20, 15였다. 동점에 절반을 줬다. 실제 20% 응답으로 판정 기준만 다시 맞추면 28건의 선택이 바뀌지만 무개입 대비 늘어난 정답은 없다. 사전 개발 기준에 도달한 크기는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_strength_score.py) · [실험 정보](../research/results/rtm-autoresearch-6887-prefix-repair-strength-score.json) · [원본 배열](../research/results/rtm-autoresearch-6887-prefix-repair-strength-score.npz)
+
+### R6888 독립 검산으로 강도와 판정 기준을 바꾼 432개 선택을 재현했다
+
+정규화한 쓰기 방향과 저장한 미분의 내적을 항별로 더했다. 네 로짓을 교차한 중앙차분과 이전 학습 평균, 크기별 학습 평균, 무개입 및 미분 판독을 다시 계산했다. 세 강도와 세 판정 기준의 개발 선택 432건 모두 일치했다. 내부 점수 최대 절대 오차는 4.45×10⁻¹⁶ 이내이고 미분 대조를 포함해도 6.22×10⁻¹⁵ 이내였다. 20% 조건의 기존 로짓과 모든 판정도 재현됐다. 실험은 Gemma의 이 위치와 쓰기 방향에 한정되며, 큰 개입에서 미분 예측이 빗나간 세부 연산까지 구분하지는 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_strength_check.py) · [실험 정보](../research/results/rtm-autoresearch-6888-prefix-repair-strength-check.json) · [원본 배열](../research/results/rtm-autoresearch-6888-prefix-repair-strength-check.npz)

@@ -6,8 +6,8 @@ from rtm_repair_binding_score import hits
 
 io, PINS, REG = src.io, src.PINS, src.REG
 DEST = src.file(6887, "score")
-LOCK = "POLICY_LOCK"
-COMMIT = "POLICY_COMMIT"
+LOCK = "ceb2026f14db821843aa3a1a8f0923ef1ab9966a7fa5cac1a7b3950fb2f779fd"
+COMMIT = "d605aafce8269c603a040ea1f189a8d94dc537b5"
 
 
 def grade(data, prior):
