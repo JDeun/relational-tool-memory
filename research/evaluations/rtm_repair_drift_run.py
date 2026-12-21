@@ -35,7 +35,20 @@ def gather(parts, ticket, observed, weight):
 
 @torch.no_grad()
 def evaluate(
-    net, tok, read, a, features, raw, v, general, matrix, heads, pairs, mask=True
+    net,
+    tok,
+    read,
+    a,
+    features,
+    raw,
+    v,
+    general,
+    matrix,
+    heads,
+    pairs,
+    mask=True,
+    *,
+    encode=extended,
 ):
     t0 = perf_counter()
     parts = torch.from_numpy(v["part"])
@@ -57,7 +70,7 @@ def evaluate(
             return h, y[:, 0], delta, inputs
 
         all_parts = torch.cat([pairs[i], pure])
-        x = extended(features[i], all_parts, raw[i], mask)
+        x = encode(features[i], all_parts, raw[i], mask)
         tic = perf_counter()
         outside.append(torch.stack([head(x[:-2]).flatten() for head in heads]))
         external_time += perf_counter() - tic
@@ -88,7 +101,7 @@ def evaluate(
 
             def recover(bit, one=one, two=two, r=r, i=i, execute=execute):
                 ix = np.stack([one[r, bit[0]], two[r, bit[1]]], -1)
-                return execute(extended(features[i], parts[ix], raw[i], mask))[:2]
+                return execute(encode(features[i], parts[ix], raw[i], mask))[:2]
 
             before, by = recover(bit)
             for arm in (0, 1):

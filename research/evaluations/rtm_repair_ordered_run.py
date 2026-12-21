@@ -82,7 +82,7 @@ def fit(seed, read, features, raw, v, z, j, dim):
     )
 
 
-def cost(net, dim, heads):
+def cost(net, dim, heads, *, inputs=15):
     block = net.model.language_model.layers[-1]
     # Report scalar multiply-accumulates for one decision after shared prompts.
     # Two displayed orders share a single projected direction.
@@ -101,14 +101,14 @@ def cost(net, dim, heads):
         m.weight.numel() for m in heads[1].modules() if isinstance(m, nn.Linear)
     )
     n = sum(p.numel() for p in heads[1].parameters())
-    if n > 15 * dim:
+    if n > inputs * dim:
         raise ValueError("External parameter limit")
     return {
-        "internalParams": 15 * dim,
+        "internalParams": inputs * dim,
         "externalParams": n,
-        "internalMAC": 15 * dim + 2 * (tail + 2 * dim),
+        "internalMAC": inputs * dim + 2 * (tail + 2 * dim),
         "tanhMAC": external,
-        "linearMAC": 15,
+        "linearMAC": inputs,
     }
 
 

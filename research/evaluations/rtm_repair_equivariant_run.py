@@ -54,20 +54,21 @@ def objective(scores, target, penalize):
     return loss
 
 
-def fit(seed, read, features, raw, v, z, j, dim, mask, penalize):
+def fit(seed, read, features, raw, v, z, j, dim, mask, penalize, *, encode=extended):
     torch.manual_seed(seed)
     start = perf_counter()
     ix = z["row"][j]
     target = torch.from_numpy(z["target"][j])
     parts = torch.from_numpy(v["part"][z["ids"][j]])
     check_blocks(ix, z["ids"][j], v["reverse"], z["target"][j])
-    x = extended(features[ix], parts, raw[ix], mask)
-    init = torch.randn(15, dim) * 0.01
+    x = encode(features[ix], parts, raw[ix], mask)
+    inputs = x.shape[-1]
+    init = torch.randn(inputs, dim) * 0.01
     matrix = nn.Parameter(init)
-    width = (init.numel() - 1) // 17
+    width = (init.numel() - 1) // (inputs + 2)
     heads = [
-        nn.Linear(15, 1),
-        nn.Sequential(nn.Linear(15, width), nn.Tanh(), nn.Linear(width, 1)),
+        nn.Linear(inputs, 1),
+        nn.Sequential(nn.Linear(inputs, width), nn.Tanh(), nn.Linear(width, 1)),
     ]
     optim = [
         torch.optim.Adam(params, lr=0.003)

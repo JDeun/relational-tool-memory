@@ -33,10 +33,11 @@ def route(features, score):
 
 
 def loaded(u, j):
+    inputs = u["matrix"].shape[-2]
     width = u["ext1_0.bias"].shape[-1]
     heads = [
-        nn.Linear(15, 1),
-        nn.Sequential(nn.Linear(15, width), nn.Tanh(), nn.Linear(width, 1)),
+        nn.Linear(inputs, 1),
+        nn.Sequential(nn.Linear(inputs, width), nn.Tanh(), nn.Linear(width, 1)),
     ]
     for h, head in enumerate(heads):
         head.load_state_dict(
