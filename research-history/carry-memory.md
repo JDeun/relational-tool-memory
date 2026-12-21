@@ -7232,6 +7232,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6720-확인할-수-있는-질문을-늘린-효과만-남기고-정보량-계산의-우위는-기각했다)에서 입력과 검증 범위를 확인한다.
 
+## R6721 실제 라이브러리에서 과거 프로필을 읽었다
+
+[실험 기록](experience-trust-followup.md#r6721-실제-라이브러리에서-과거-프로필을-읽었다)에서 입력과 검증 범위를 확인한다.
+
+## R6722 개입 세 방법에서 선택한 확인 응답과 네 판독의 예측을 보존했다
+
+[실험 기록](experience-trust-followup.md#r6722-개입-세-방법에서-선택한-확인-응답과-네-판독의-예측을-보존했다)에서 입력과 검증 범위를 확인한다.
+
+## R6723 잘못 옮긴 한 비트를 실행 영수증으로 바로잡았다
+
+[실험 기록](experience-trust-followup.md#r6723-잘못-옮긴-한-비트를-실행-영수증으로-바로잡았다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9696,6 +9708,9 @@ python research/evaluations/rtm_repair_bitprobe_score.py
 python research/evaluations/rtm_repair_bitprobe_verify.py
 python research/evaluations/rtm_repair_bitprobe_paths.py
 python research/evaluations/rtm_repair_bitprobe_decision.py
+python research/evaluations/rtm_repair_switchboard_data.py
+python research/evaluations/rtm_repair_switchboard_policy.py
+python research/evaluations/rtm_repair_switchboard_revise.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

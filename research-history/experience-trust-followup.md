@@ -44239,3 +44239,21 @@ R6720에서 사용한 강도 비트 대신 Python 라이브러리의 실제 출�
 - 적응형의 36번째 시점(0부터 셈) 확인 기록만 잘못 전사한 경우를 따로 만든다. 실제 영수증과 이후 선택·응답은 고정한다. 원본으로 정정하면 전 구간의 상태와 예측이 되돌아와야 한다. 같은 기록을 다시 계산하는 것 자체를 성능 향상으로 간주하지 않는다.
 - 경로마다 두 종류 교환 구간의 서비스별 완전 일치율을 같은 비중으로 평균한다. 라이브러리 안에서 경로를 10,000회 짝지어 재표집한다(시드 672601). 적응형이 무개입과 고정 균형 각각보다 1%p 높고 두 구간 하한이 양수여야 입력 선택의 이점을 인정한다. 같은 적응형 영수증의 독립 추론과 과거 그대로에 대해서도 각각 동일한 기준을 적용한다. 제한된 세 교환 가설 대비는 1%p 이내 손실을 요구한다. 정상 전체, 독립 대체 및 한 서비스로 묶인 구간에서 독립 추론보다 1%p 넘게 낮으면 범용 채택을 보류한다. 복귀 16회의 일치율과 설정별 정확도도 따로 보고한다.
 - 예측은 과거 그대로보다 낫지만 한 서비스로 묶이면 순열 제약이 불리하고, 제한된 가설을 알고 있는 직접 대조가 유리하다는 것이다. 이 단계는 실제 도구 출력과 수정 가능한 관계 추정기의 검증이다. 내부 쓰기와 직접 판독 비교는 별도 등록한다.
+
+### R6721 실제 라이브러리에서 과거 프로필을 읽었다
+
+[미리 정한 조건](https://github.com/JDeun/relational-tool-memory/commit/bcaab82b2f96d2861bbe13cda12183b9c11d59e8)으로 [입력 프로필과 연결](../research/evaluations/rtm_repair_switchboard_world.py)을 생성했다. [도구 여섯 개](../research/evaluations/rtm_repair_switchboard_tools.py)에서 두 설정이 각 진단 입력에 독립적으로 작용하는지 384회 참조 호출로 확인했다. [과거 입력 27,648회](../research/evaluations/rtm_repair_switchboard_receipt.py)의 실제 출력 문자열만으로 원래 설정 네 개를 복원했다. 배선과 무관 대체 비트는 호출 환경과 채점기에만 준다.
+
+[계산 코드](../research/evaluations/rtm_repair_switchboard_data.py) · [실험 정보](../research/results/rtm-autoresearch-6721-prefix-repair-switchboard-data.json) · [원본 배열](../research/results/rtm-autoresearch-6721-prefix-repair-switchboard-data.npz)
+
+### R6722 개입 세 방법에서 선택한 확인 응답과 네 판독의 예측을 보존했다
+
+세 정책이 각각 34,560번 검사했다. 현 시점 두 서비스의 출력 조합을 먼저 정하고 확인할 서비스의 설정을 한 개만 관찰했다. 순열 24개와 무관 대체의 확인 전 분포도 저장했다. 응답 예측확률의 0.5와의 거리 및 조합 확률에서 10⁻¹² 이내를 동점 처리했다. 이전 기록과 검사 응답에서 각 서비스의 4가지 출력 조합 중 하나를 선택한다. 목표 입력 열람과 문자열 대조는 이후에 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_switchboard_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6722-prefix-repair-switchboard-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6722-prefix-repair-switchboard-policy.npz)
+
+### R6723 잘못 옮긴 한 비트를 실행 영수증으로 바로잡았다
+
+적응형 실험에서 인덱스 36의 비트만 바꾸고 실제로 실행한 검사 목록과 나머지 응답을 유지했다. 원래 받은 출력 문자열을 참조표에서 다시 읽어 잘못된 비트를 정정하자 이후 모든 시점의 가설 확률과 두 서비스의 예측이 원래 값과 일치했다. 잘못된 응답에 맞춰 검사 순서까지 바뀐 경로를 복구한 것은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_switchboard_revise.py) · [실험 정보](../research/results/rtm-autoresearch-6723-prefix-repair-switchboard-revise.json) · [원본 배열](../research/results/rtm-autoresearch-6723-prefix-repair-switchboard-revise.npz)
