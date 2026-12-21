@@ -47732,3 +47732,23 @@ R7061에서는 예시만 주면 두 모델 모두 내부 쓰기의 이득이 사
 [기억 층](../research/evaluations/rtm_repair_iodelta_layer.py)은 같은 두 순서의 활성값에서 세 종류의 키와 개별 사례를 보존한다. 입력과 결과를 구분하는 표시가 주어진다. 실제 쓰기의 상대 크기와 학습 방향으로의 부호 있는 투영도 기록한다. 문장 해석을 위한 후보 두 기능과 언어는 알려 주고 정답 및 검산용 원문 배열은 전달하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_iodelta_data.py) · [실험 정보](../research/results/rtm-autoresearch-7066-prefix-repair-iodelta-data.json) · [원본 배열](../research/results/rtm-autoresearch-7066-prefix-repair-iodelta-data.npz)
+
+### R7067 Qwen에서 입력과 결과의 상태를 따로 읽고 차이를 썼다
+
+GB10에서 22번 블록 직전의 상태를 썼다. 과거 10,446토큰, 보정 두 조건 21,472토큰, 시험 한 조건 11,014토큰, 여덟 조건 88,112토큰과 우회 검사 74토큰을 사용했다. 전체 측정은 42.77초였다. 원래 답변 상태 크기 대비 평균 쓰기 크기는 차이 키 1.12%, 요청 본문 키 1.17%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_iodelta_run.py) · [실험 정보](../research/results/rtm-autoresearch-7067-prefix-repair-iodelta-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7067-prefix-repair-iodelta-qwen.npz)
+
+### R7068 Gemma에서 같은 세 표현으로 상태를 비교했다
+
+33번 블록에서 과거 10,480토큰, 보정 두 조건 21,808토큰, 시험 한 조건 11,180토큰, 여덟 조건 89,440토큰과 우회 검사 88토큰을 사용했다. 전체 측정은 95.52초였다. 상대적인 쓰기 크기는 차이 키 평균 1.08%, 본문 키 1.34%였다. 두 모델 모두 최대 2.00%였다. 시간에는 모델 준비와 보정, 대조, 복원이 들어가며 개별 판독의 지연 시간은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_iodelta_run.py) · [실험 정보](../research/results/rtm-autoresearch-7068-prefix-repair-iodelta-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7068-prefix-repair-iodelta-gemma.npz)
+
+### R7069 정답을 대조하기 전에 열 가지 판독을 고정했다
+
+입력과 결과를 분리한 쓰기가 쓰기 제거에 비해 바꾼 보정 전 선택은 Qwen 한 개, Gemma 아홉 개였다. 본문 키를 쓴 경우와 비교하면 각각 한 개와 세 개만 달랐다. 그런데 내부 쓰기와 네 점수를 함께 보정한 주 방식에서는 전체 표기를 뒤집으면 두 모델 모두 64개가 전부 바뀌었다. 보정의 영향을 내부 쓰기의 효과에서 분리해야 한다.
+
+다섯째 쌍만 바꾸면 그 쌍의 여덟 선택만 바뀌었다. 국소 반전과 두 차례 복원에서 각 기준 로짓과 최대 차이는 0이었다. 여섯 우회 질문도 변화가 없었다. 시험당 표시 두 순서의 모델 출력을 허용하고 세 종류의 키를 같은 계산에서 읽었다. 문자 계산과 회귀 비용은 모델 토큰에 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_iodelta_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7069-prefix-repair-iodelta-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7069-prefix-repair-iodelta-policy.npz)
