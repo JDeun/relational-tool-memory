@@ -9616,13 +9616,37 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7303-중간-쓰기와-신뢰도에-따른-경로-및-직접-판단을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7304 가중치를 학습한 중간 쓰기는 두 모델 모두 채택 기준에 미달했다
+
+[실험 기록](experience-trust-followup.md#r7304-가중치를-학습한-중간-쓰기는-두-모델-모두-채택-기준에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7305 도구 기록을 정정한 뒤 복원됐으며 일반 질문에서 차단과 강제 재사용을 따로 확인했다
+
+[실험 기록](experience-trust-followup.md#r7305-도구-기록을-정정한-뒤-복원됐으며-일반-질문에서-차단과-강제-재사용을-따로-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## R7306 이전 시험을 하나씩 뺐을 때 중간 쓰기의 방향이 유지되는지 계산했다
 
 [실험 기록](experience-trust-followup.md#r7306-이전-시험을-하나씩-뺐을-때-중간-쓰기의-방향이-유지되는지-계산했다)에서 입력과 검증 범위를 확인한다.
 
+## R7307 학습 자료에 따라 흔들리는 신호를 빼도 단 한 표도 개선되지 않았다
+
+[실험 기록](experience-trust-followup.md#r7307-학습-자료에-따라-흔들리는-신호를-빼도-단-한-표도-개선되지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R7308 중간 쓰기와 기존 결합 중 정답을 보고 고르는 상한도 직접 대조에 못 미쳤다
+
+[실험 기록](experience-trust-followup.md#r7308-중간-쓰기와-기존-결합-중-정답을-보고-고르는-상한도-직접-대조에-못-미쳤다)에서 입력과 검증 범위를 확인한다.
+
 ## R7309 현재 방향과 반대 방향에서 측정한 답변 점수를 대응시켰다
 
 [실험 기록](experience-trust-followup.md#r7309-현재-방향과-반대-방향에서-측정한-답변-점수를-대응시켰다)에서 입력과 검증 범위를 확인한다.
+
+## R7310 학습한 신호만으로 정답을 고르기 어려웠고 중간 쓰기의 효과도 작았다
+
+[실험 기록](experience-trust-followup.md#r7310-학습한-신호만으로-정답을-고르기-어려웠고-중간-쓰기의-효과도-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R7311 실제 표결의 득실과 신호 방향을 독립 계산으로 확인했다
+
+[실험 기록](experience-trust-followup.md#r7311-실제-표결의-득실과-신호-방향을-독립-계산으로-확인했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -12259,7 +12283,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7296 without modifying committed files.
+# Recompute R6879–7311 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -12329,15 +12353,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reweigh_run.py gemma "$GEMMA_DIR" research/results "$NEW_REWEIGH_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_queryfit_run.py qwen "$QWEN_DIR" research/results "$NEW_QUERYFIT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_queryfit_run.py gemma "$GEMMA_DIR" research/results "$NEW_QUERYFIT_GEMMA_OUT"
-python research/evaluations/rtm_repair_spancheck_policy.py
-python research/evaluations/rtm_repair_spancheck_score.py
-python research/evaluations/rtm_repair_spancheck_verify.py
-python research/evaluations/rtm_repair_grounded_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_grounded_run.py qwen "$QWEN_DIR" research/results "$NEW_GROUNDED_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_grounded_run.py gemma "$GEMMA_DIR" research/results "$NEW_GROUNDED_GEMMA_OUT"
-python research/evaluations/rtm_repair_grounded_policy.py
-python research/evaluations/rtm_repair_stablefit_policy.py
-python research/evaluations/rtm_repair_conduct_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

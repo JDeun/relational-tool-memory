@@ -50059,3 +50059,43 @@ R7300의 실제 표결과 정답을 대조하기 전, 같은 실험의 원인을
 중립 상태에서 읽은 신호와 추가 쓰기의 크기, 네 가지 실제 동작의 로짓 차이를 각 표기·질문·표시 순서에 맞춰 저장했다. 중간에 추가한 신호와 반대 방향의 합이 0이며 같은 크기를 뒤층에 더했음을 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_conduct_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7309-prefix-repair-conduct-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7309-prefix-repair-conduct-policy.npz)
+
+### R7304 가중치를 학습한 중간 쓰기는 두 모델 모두 채택 기준에 미달했다
+
+표기가 정확할 때 128문항에서 기억 미사용은 Qwen 58개와 Gemma 74개, 기존 결합은 78개와 76개였다. 중간층에 새 신호를 매번 쓰면 78개와 76개로 동일했다. 같은 신호를 뒤층에만 보태는 경우에는 78개와 78개였다. 직접 계산에서 2와 1을 배율로 고정하면 78개와 81개였다.
+
+주 오류 분포에서 평균 검사 수는 45.41회, 두 신뢰도 통과 비율은 86.33%였다. 새 방식은 56.99%와 56.61%였다. 기존 결합은 56.99%와 56.68%, 신뢰도가 높을 때 뒤층에만 보태면 57.13%와 57.33%였다. Gemma에서 새 방식은 기억 미사용 57.81%보다 1.21%p 낮았다. 같은 정보로 계산한 직접 설정 중 사후 최고는 60.87%와 60.13%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_grounded_score.py) · [실험 정보](../research/results/rtm-autoresearch-7304-prefix-repair-grounded-score.json) · [원본 배열](../research/results/rtm-autoresearch-7304-prefix-repair-grounded-score.npz)
+
+### R7305 도구 기록을 정정한 뒤 복원됐으며 일반 질문에서 차단과 강제 재사용을 따로 확인했다
+
+세 번째 도구의 기록만 뒤집자 Qwen 11문항, Gemma 13문항의 선택이 바뀌었다. 대상 밖에서는 변화가 없었으며 복원 후의 로짓은 원래와 일치했다. 독립 계산과의 최대 차이는 가중치에서 1.7×10⁻¹⁵, 실제 쓰기에서 2.4×10⁻⁹ 미만이었다.
+
+일반 질문의 도구 요청이 없음을 외부에서 지정하고 모듈을 켜면 두 모델 모두 24개 질문의 다음 토큰 로짓이 개입이 없는 경우와 일치했다. 이전 신호를 강제로 다시 적용해도 1위 토큰은 바뀌지 않았지만 모든 질문에서 확률 분포가 변했다. 평균 KL 발산은 Qwen 0.000126, Gemma 0.001411이었다. 세 조건에서 추가로 처리한 합계는 각각 789토큰, 903토큰이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_grounded_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7305-prefix-repair-grounded-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7305-prefix-repair-grounded-verify.npz)
+
+### R7307 학습 자료에 따라 흔들리는 신호를 빼도 단 한 표도 개선되지 않았다
+
+여섯 방향 일치 조건을 더하자 중간 쓰기 비율이 86.33%에서 Qwen 47.20%와 Gemma 48.42%로 내려갔다. 기존 신뢰 기준으로만 선택한 경우와 비교해 어느 모델도 최종 선택에 변화가 없었다. 표기가 정확할 때 여섯 방향이 일치한 표시에서도 학습한 평균의 방향 정답률은 Qwen 44.93%, Gemma 48.25%였다. 두 표시 각각을 반씩 센 값이다. 학습 자료 구성에 둔감하다는 사실만으로 올바른 신호라고 판정할 수 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_stablefit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7307-prefix-repair-stablefit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7307-prefix-repair-stablefit-score.npz)
+
+### R7308 중간 쓰기와 기존 결합 중 정답을 보고 고르는 상한도 직접 대조에 못 미쳤다
+
+각 표시에서 따로 중간 쓰기를 켜거나 끄도록 허용했다. 신뢰도 조건을 풀고 정답까지 제공한 한계는 검사 뒤 Qwen 56.99%, Gemma 56.68%였다. 동일한 기록 정정을 쓴 기존 직접 설정 중 최고보다 각각 3.88%p와 3.45%p 낮았다. 현재 두 동작과 표기 정정 및 이 시험에 한정된다. 뒤층에 신호를 더하는 등 다른 동작의 상한으로 쓸 수 없다. 모형별 다섯 가중치를 별도로 다시 학습한 최대 차이는 5.8×10⁻¹⁵ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_stablefit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7308-prefix-repair-stablefit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7308-prefix-repair-stablefit-verify.npz)
+
+### R7310 학습한 신호만으로 정답을 고르기 어려웠고 중간 쓰기의 효과도 작았다
+
+정확한 기록에서 추가 신호 r만으로 두 표시를 합치면 Qwen은 59개, Gemma는 60개를 맞혔다. 각 표시의 최종 로짓 차이가 중간 쓰기 방향으로 변한 비율은 57.03%와 94.14%였으며 뒤층 쓰기는 두 모델 모두 100%였다. 같은 r을 중간층에 4%로 넣은 경우와 뒤층에 2%로 더한 경우를 비교했다. 기존 결합 대비 로짓 차이의 평균 절대 변화는 뒤층에서 각각 51.30배와 11.05배였다. 두 위치에서 정규화한 벡터 길이와 쓰기 비율이 다르므로 같은 크기의 벡터를 넣었다고 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_conduct_score.py) · [실험 정보](../research/results/rtm-autoresearch-7310-prefix-repair-conduct-score.json) · [원본 배열](../research/results/rtm-autoresearch-7310-prefix-repair-conduct-score.npz)
+
+### R7311 실제 표결의 득실과 신호 방향을 독립 계산으로 확인했다
+
+신뢰 기준을 풀고 정정 뒤 매번 중간층에 쓰면 기존 결합 대비 Qwen은 얻거나 잃은 점수가 없었고 Gemma는 0.095%p를 잃었다. 매번 뒤층에만 추가하면 기존 결합 56.99%와 56.68%에서 57.06%와 57.51%가 됐다. 이 경우도 직접 계산 우위 기준에는 미달했다. 신호와 네 실행의 차이를 재구성한 최대 절대 오차는 2.0×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_conduct_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7311-prefix-repair-conduct-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7311-prefix-repair-conduct-verify.npz)
