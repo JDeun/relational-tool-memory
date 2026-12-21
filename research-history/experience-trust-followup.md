@@ -47649,3 +47649,23 @@ R7055에서 설명형 요청에 대한 쓰기 효과는 관찰됐으나 직접 �
 이전 설명형 시험 문항을 보정 자료로 쓰고, 시험 대상과 같은 기능 쌍의 문항은 보정에서 뺐다. 입력과 정답을 분리해 둔 검산 자료는 모델 호출이나 판독에 건네지 않는다. 이전의 설명형 과거 사례로 현재 예시를 분류하는 전이를 살핀다. 보정 자료 56개에서 회귀와 쓰기 결정을 함께 정하므로 추정된 내부 이득에는 과적합 여지가 있다. 새 64개는 어느 쪽에도 쓰지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_casetransfer_data.py) · [실험 정보](../research/results/rtm-autoresearch-7057-prefix-repair-casetransfer-data.json) · [원본 배열](../research/results/rtm-autoresearch-7057-prefix-repair-casetransfer-data.npz)
+
+### R7058 Qwen에서 네 번째 쌍만 뒤집고 두 번 복원하다
+
+GB10에서 22번 블록으로 들어가는 상태에 원래 크기 대비 평균 0.56%, 최대 1.86%를 썼다. 과거 요청 8,922토큰과 시험 한 조건 10,114토큰, 일곱 조건 합계 70,798토큰, 우회 검사 74토큰을 처리했다. 전체 측정은 30.15초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_casetransfer_run.py) · [실험 정보](../research/results/rtm-autoresearch-7058-prefix-repair-casetransfer-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7058-prefix-repair-casetransfer-qwen.npz)
+
+### R7059 Gemma에서 같은 일곱 단계를 실행하다
+
+33번 블록에서 평균 0.53%, 최대 1.42% 크기로 썼다. 과거 요청 9,106토큰과 시험 한 조건 10,248토큰, 일곱 조건 합계 71,736토큰, 우회 검사 88토큰을 처리했다. 전체 측정은 69.48초였다. 두 모델 모두 이전 실행의 과거 사례 벡터와 쓰기 축을 정확히 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_casetransfer_run.py) · [실험 정보](../research/results/rtm-autoresearch-7059-prefix-repair-casetransfer-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7059-prefix-repair-casetransfer-gemma.npz)
+
+### R7060 채점 전에 보정된 선택과 오류율별 기억 사용 결정을 고정하다
+
+네 번째 기능 쌍만 뒤집자 각 모델에서 그 쌍의 여덟 사례 점수 부호가 모두 바뀌었고 선택은 네 개가 바뀌었다. 나머지 56개는 바뀌지 않았다. 전체 반전에서는 주 방식의 선택이 Qwen 49개, Gemma 53개 바뀌었다. 전체 복원과 국소 복원, 우회 검사 모두 두 모델에서 최대 로짓 오차와 선택 차이가 0이었다.
+
+오류율 0%와 10%에서 두 보정 방식은 두 모델 모두 여덟 쌍에 기억을 사용하도록 정했다. 30%라면 Qwen은 모두 끄고 Gemma는 여섯 쌍에서 쓴다. 50%라면 Gemma의 직접 결합 한 쌍에서만 쓴다. 100%라면 모두 끈다. 이는 과거 설명형 문항에서 정한 결정이다.
+
+[계산 코드](../research/evaluations/rtm_repair_casetransfer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7060-prefix-repair-casetransfer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7060-prefix-repair-casetransfer-policy.npz)
