@@ -45618,3 +45618,35 @@ Gemma 4 E2B 17·26층에서 같은 요청과 표시 순서를 사용했다. 기�
 내부 쓰기, 같은 기울기를 쓰는 일차 근사, 쌍 구분이 없는 직접 학습, 과거 모의 성공으로 학습한 기존 일차 근사, 새 요청만 읽은 로짓, 반반 배정을 계산했다. 모델별로 48개 요청의 확률과 로짓을 저장했다. 새 요청마다 독립적으로 계산했고 같은 쌍의 다른 문장을 읽어 점수를 보정하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_pairwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6847-prefix-repair-pairwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6847-prefix-repair-pairwrite-policy.npz)
+
+### R6848 새 요청의 우선순위를 쌍별로 다시 배치하고 숨겨 둔 정답을 채점했다
+
+[여섯 방법의 확률을 원격에 먼저 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/1b1cb5d924fe40b673acf54e852a6d07aaff6f69) 도구와 본문을 대조해 전체 순서를 재구성하고 무작위 순서와의 일치도 검사했다. 적중률은 동률에 반점을 주고, 제곱오차는 첫 기능을 먼저 검사해야 하는지에 대한 예측 확률을 평가했다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairwrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-6848-prefix-repair-pairwrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-6848-prefix-repair-pairwrite-score.npz)
+
+### R6849 독립 회귀와 별도 채점으로 두 모델의 예측을 검산했다
+
+특잇값 분해로 24쌍과 개별 48행의 계수를 다시 구했다. 계수, 비중, 적중 및 제곱오차에서 가장 큰 차이는 2.31×10⁻¹⁴ 이하였다. 일반 여섯 문장의 기억 우회 전후 최대 로짓 오차는 두 모델 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairwrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6849-prefix-repair-pairwrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6849-prefix-repair-pairwrite-verify.npz)
+
+### R6850 반대 요청끼리 학습한 내부 쓰기는 Qwen에서 직접 근사와 동률이고 Gemma에서 뒤졌다
+
+내부 쓰기, 일차 근사, 개별 48행 학습, 이전 성공 기록 기반 근사, 우선순위 쓰기 끔, 균등 순서다. Qwen은 31, 31, 28, 27, 29, 24건을 맞혔다. Gemma는 25, 27, 29, 25, 26, 24건을 맞혔다. 두 모델 모두 절반을 넘겼고 일차 근사와 다른 적중은 0건과 4건이었다. 사전 예측은 맞았다.
+
+언어별로 요청 쌍을 재표집하고 가장 높은 대조를 매번 골랐다. 적중률 차이의 95% 구간은 Qwen −6.25~0%p, Gemma −18.75~0%p였다. 내부 쓰기의 확률 제곱오차는 0.2430과 0.3040으로 각각 최저 대조 0.2126과 0.2384를 넘었다. 두 모델에서 채택을 기각했다. 새 본문과 같은 도구의 조합에 한정된다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairwrite_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6850-prefix-repair-pairwrite-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6850-prefix-repair-pairwrite-decision.npz)
+
+### R6851 여섯 라이브러리의 기능 두 가지를 네 입력과 두 설정에서 실행했다
+
+NetworkX, markdown-it-py, Click, attrs, Pygments, SymPy의 직렬화한 실제 반환값 96개를 저장했다. 각 기능 안에서 과거, 검사, 예측, 학습용 입력이 모두 다르고 두 설정을 출력으로 구분할 수 있다. [호출 코드](../research/evaluations/rtm_repair_focus_tools.py)의 동작을 재사용했다. 설정 변화는 두 묶음에서 각 1,536개 경로를 생성해 각각 유지, 첫 반전, 6건 전부터 반전, 일시 반전 후 복귀로 나눴다. 새 요청 쌍 안에서는 과거와 현재가 같다. 관측에는 현재 변경 뒤 설정과 검사 응답을 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_dualcheck_data.py) · [실험 정보](../research/results/rtm-autoresearch-6851-prefix-repair-dualcheck-data.json) · [원본 배열](../research/results/rtm-autoresearch-6851-prefix-repair-dualcheck-data.npz)
+
+### R6852 한 번의 검사 대상과 가능한 응답별 예측을 고정했다
+
+과거 24건에서 두 기능이 바뀐 조합을 세었다. 전체 기간을 누적하거나 최근 네 건만 보거나, 규칙이 언제 바뀌었을지에 대한 가설을 매 관측으로 갱신했다. 변화 추정기의 주변 확률만 사용하는 독립 대조, 우선순위만 따라 검사하는 대조, 검사 없이 각각 예측하는 대조도 만들었다. R6847의 여섯 우선순위에 따라 어느 기능에 한 번을 쓸지 선택했다. 아직 검사 결과를 받지 않고 두 가지 응답에서 검사하지 않은 기능에 대한 예측을 모두 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dualcheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6852-prefix-repair-dualcheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6852-prefix-repair-dualcheck-policy.npz)
