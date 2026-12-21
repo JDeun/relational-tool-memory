@@ -45703,3 +45703,25 @@ R6856의 첫 반전 약점을 분석한다. 이전 변화가 없는 상태와 �
 이전 요청과 내부 우선순위를 유지하고 관측 이력과 현재 기준 설정을 새로 만들었다. 묶음마다 24쌍에 64개 경로를 적용했다. 과거 24회만 보고 변화 추정기로 검사 대상을 정했다. 같은 관측을 받는 세 방법은 첫 반전 빈도를 알고 분포를 보정하거나, 반전이 없다고 가정하거나, 다른 기능의 이력만 보고 검사 응답을 무시한다. 마지막 방식에서도 과거의 구간 가중치는 두 기능에서 함께 추정했다. 채점 시 사용될 실제 경로별 분포와는 분리했다.
 
 [계산 코드](../research/evaluations/rtm_repair_parity_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6858-prefix-repair-parity-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6858-prefix-repair-parity-policy.npz)
+
+### R6859 채점할 때만 실제 분포를 열고 검사하지 않은 기능의 정답 확률을 합산했다
+
+[예측과 검사의 선택을 먼저 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/f1c9a1abd64ce444e873aab27ec71764522371cb) 경로마다 첫 반전이 없을 때의 네 조합과 반전이 있으면 어느 쪽이 바뀌는지에 따라 총 열두 경우를 합산했다. 실제 검사 입력에서 얻을 반환값을 선택한 뒤, 다른 기능에 대해 예측한 설정이 별도 입력에서 내는 문자열을 정답과 비교했다. 과거 24건을 다시 생성해 저장된 이력과 일치하는지도 검사했다. 결과는 부호 기댓값으로 별도 계산한 적중률과 오차 2.23×10⁻¹⁶ 이내로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_parity_score.py) · [실험 정보](../research/results/rtm-autoresearch-6859-prefix-repair-parity-score.json) · [원본 배열](../research/results/rtm-autoresearch-6859-prefix-repair-parity-score.npz)
+
+### R6860 네 가지 정확도 상한을 유리수로 완전 열거했다
+
+각 도구 변화 분포 네 종류, 반전 확률 다섯 개, 검사 축 두 개를 조합한 40개 설정에서 관측에 대한 결정 규칙 네 가지를 대조했다. 반전 발생 여부를 추가로 알면 규칙을 조합한 열여섯 경우를 확인했다. 전체 160개 값의 최대 오차는 1.12×10⁻¹⁶ 이하였다. 50% 조건의 여덟 설정 모두에서 검사 응답을 보거나 보지 않거나 최대 적중률이 유리수로 정확히 같았다. 첫 묶음의 (44,6,6,44)% 분포에서는 반전 여부를 구별할 정확도 상한도 50%다. 반전 발생 여부만 알려 주면 미검사 기능의 적중률 상한이 50%에서 88%로 오른다.
+
+[계산 코드](../research/evaluations/rtm_repair_parity_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6860-prefix-repair-parity-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6860-prefix-repair-parity-verify.npz)
+
+### R6861 첫 변화가 드물면 관계를 활용하고 반반이면 관계의 영향을 지우는 두 비교가 통과했다
+
+변화 확률을 알고 보정한 방식은 50%에서 과거의 두 기능 간 관계를 무시하는 방식과 모든 응답별 선택이 같았다. 반전이 없다고 가정한 방식보다 첫 묶음에서 Qwen +1.033%p, Gemma +1.004%p, 둘째 묶음에서 각각 +0.615%p, +0.729%p였다. 언어별 요청 쌍을 다시 뽑은 95% 구간 하한은 차례로 +0.836, +0.779, +0.396, +0.508%p다. 이 조건의 기준을 넘지 못할 것으로 예상했으나 네 칸 모두 통과했다.
+
+변화 확률 10%에서 같은 보정이 관계를 무시하는 방식보다 첫 묶음 +13.395, +13.311%p, 둘째 묶음 +6.269, +6.125%p 높았다. 각 95% 구간 하한은 +12.608, +12.469, +5.727, +5.605%p였다. 네 칸 모두 사전 기준을 통과했다. 10%와 25%에서 반전이 없다고 가정하는 방식과 비교한 평균은 오히려 0.069%p와 0.254%p 낮았다. 최고 대조를 모두 이긴 결과로 해석할 수 없다.
+
+과거 24건으로 추정하는 유한 표본에서 기초 분포의 오차가 있다. 이번 구간은 요청 쌍에 대한 재표집이며 도구나 새로운 변화 법칙까지 일반화한 범위는 아니다. 두 백본은 어느 쪽을 검사할지 고르는 데만 쓰였고 관계 신뢰도는 공통 직접 계산이다.
+
+[계산 코드](../research/evaluations/rtm_repair_parity_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6861-prefix-repair-parity-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6861-prefix-repair-parity-decision.npz)
