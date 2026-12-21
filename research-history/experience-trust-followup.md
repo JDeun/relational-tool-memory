@@ -50289,3 +50289,51 @@ R7321의 검사 16회, 검사 오류 20%, 네 환경을 유지하고 관계 추�
 각 상태에서 표기를 적용한 과거 결과의 순서만으로 두 입력의 표기가 같은 방향인지 판정했다. 네 종류의 일치도마다 다른 묶음에 따른 적응과 고정을 각각 계산했다. 생성 규칙을 확인한 뒤 추가한 진단임을 구별한다.
 
 [계산 코드](../research/evaluations/rtm_repair_ordercue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7336-prefix-repair-ordercue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7336-prefix-repair-ordercue-policy.npz)
+
+### R7328 새 도구에서 기록 신뢰도 조정은 두 모델에서 향상됐지만 재현 기준에는 미달했다
+
+검사 오류 20%, 한 묶음당 한 번의 검사에서 기존 결합을 썼다. 70% 고정 규칙에서 다른 15개 묶음을 참고하는 규칙으로 바꾸면 네 환경 평균은 Qwen 51.64%에서 52.20%, Gemma 48.48%에서 49.36%로 올랐다. 반올림 전 이득은 +0.55%p와 +0.88%p다. 연산 하나씩 제외해도 이득의 최솟값은 +0.12%p와 +0.45%p였지만 두 모델 모두 평균 1%p 기준에 미달했다. 새 내부 쓰기의 기대 정답률은 52.26%와 49.75%로 기존 결합보다 +0.07%p와 +0.39%p였다. 직접 대조 244개 중 최고인 53.52%와 53.13%에는 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_originprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7328-prefix-repair-originprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7328-prefix-repair-originprobe-score.npz)
+
+### R7329 두 표시의 답변 성분과 16회 검사 경로를 검산하고 국소 변경과 복원을 확인했다
+
+정확한 표기에서 기존 결합은 67개와 65개, 답변 성분을 바꾸면 69개와 66개를 맞혔다. 표결은 6개와 3개가 달라졌다. 세 번째 기능 쌍의 기록만 뒤집으면 해당 16문항에서 각각 15개와 14개의 선택이 달라졌다. 다른 기능의 로짓은 그대로였고 정정하면 모두 원래대로 돌아왔다. 일반 질의 24개에서 명시적 차단은 원본과 같았다. 강제 재사용에서는 양쪽 모두 모든 확률 분포가 달라졌으나 다음 토큰 1위는 바뀌지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_originprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7329-prefix-repair-originprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7329-prefix-repair-originprobe-verify.npz)
+
+### R7331 기준 검사는 확인 오류율 추정을 개선했지만 가장 불리한 환경의 손실이 컸다
+
+12환경과 여덟 시험을 같은 비중으로 합쳤다. 기준 검사를 사용하면 검사 오류율의 평균제곱오차가 0.01283에서 0.00457로 줄었다. 기존 내부 결합에서 기준 검사를 무시한 경우보다 Qwen +0.71%p, Gemma +0.68%p였고 확인 오류 20%로 고정한 적응보다 +0.78%p, +0.76%p였다. 그러나 기록 품질 25%와 확인 오류 35%에서 각 대조보다 두 모델 모두 1%p 넘게 낮아 채택하지 않았다. 새 시험만의 평균은 52.10%와 49.25%로 이전 일곱 시험의 63.51%와 63.03%보다 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_monitorfit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7331-prefix-repair-monitorfit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7331-prefix-repair-monitorfit-score.npz)
+
+### R7332 다른 기록에서 불일치 수가 같은 두 환경도 기준 확인으로 구분할 정보가 생겼다
+
+두 별도 환경에서 다른 15묶음의 불일치 수 분포의 총변동거리는 반올림 오차 안에서 0이었다. 기준 검사 16회의 불일치 수 분포에서는 0.43741이었다. 개별 묶음의 원인을 확정할 수 있다는 뜻은 아니다. 직접 계산한 환경별 우도와 확률 합성곱으로 공동 추정치와 모든 결정을 검산했다. 같은 관측에서 내부 결합은 고정 배율 2와 1의 직접 대조보다 0.20%p와 0.62%p 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_monitorfit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7332-prefix-repair-monitorfit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7332-prefix-repair-monitorfit-verify.npz)
+
+### R7334 같은 32회를 모두 대상에 쓰면 평균은 올랐지만 고품질 기록을 손상시켰다
+
+기준과 대상에 나눌 때보다 두 과거 입력을 모두 확인하면 Qwen은 +1.14%p, Gemma는 +1.22%p였다. 기록 품질 95%, 확인 오류 35%에서는 각각 −3.32%p와 −3.25%p였다. 이때 검사를 무시하고 그대로 썼을 때보다도 4.47%p와 4.68%p 낮았다. 환경을 추정하지 않고 12가지에 균등한 비중을 둔 뒤 현재 두 관측만 적용한 대조보다도 전체 평균이 0.12%p와 0.03%p 낮았다. 새 정책을 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_twinprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7334-prefix-repair-twinprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7334-prefix-repair-twinprobe-score.npz)
+
+### R7335 두 입력을 모두 관측한 결과와 136개 집계의 확률을 검산했다
+
+다항분포 계산을 15묶음의 순차 합성곱으로 다시 구하고, 양쪽 모두 기록을 그대로 유지했을 때 기준 검사 방식과 같은 85개 표결 성적을 얻는지 확인했다. 기록 품질 25%에서는 세 집계 범주의 확률이 항상 25%, 50%, 25%였다. 평균적으로 두 기록이 모두 맞은 비율은 기준과 대상을 나눌 때 65.91%, 대상에 모두 쓰면 72.46%였다. 내부 결합은 같은 정정에 고정 배율 2와 1을 쓴 직접 대조보다 0.20%p와 0.76%p 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_twinprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7335-prefix-repair-twinprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7335-prefix-repair-twinprobe-verify.npz)
+
+### R7337 출력 순서로 표기 방향을 정확히 알아도 새 도구 선택까지 개선되지는 않았다
+
+새 시험에서 학습한 추정치가 두 표기의 방향 일치를 맞힌 비율은 50%, 사전순 규칙은 100%였다. 적응 검사 뒤 두 표기가 모두 맞을 확률은 49.61%에서 84.11%로 올랐다. 그러나 Qwen의 최종 기대 정답률은 52.20%에서 50.98%로 내렸고 Gemma는 49.36%에서 49.54%로 소폭 올랐다. 이 단서는 R7300과 R7312에서도 표기 방향을 항상 맞혔다. 다른 다섯 시험에서는 18.75~56.25%에 그쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordercue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7337-prefix-repair-ordercue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7337-prefix-repair-ordercue-score.npz)
+
+### R7338 사전순 규칙과 실제 환경을 감춘 직접 배율을 별도 계산으로 검산했다
+
+각 시험의 표기 순서를 바꾼 네 상태에서 방향 일치 판정과 표결을 재구성했다. 앞선 일곱 시험의 학습한 추정치를 사용한 결과는 R7322와 일치했다. 실제 환경을 알려주지 않고 다른 일곱 시험의 12환경에서 같은 배율을 고른 직접 계산 대비 내부 결합 차이는 기준과 대상을 나누면 Qwen +0.50%p, Gemma −0.29%p였고 대상에 모두 쓰면 +0.17%p와 −0.06%p였다. 두 모델 모두 1%p 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordercue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7338-prefix-repair-ordercue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7338-prefix-repair-ordercue-verify.npz)

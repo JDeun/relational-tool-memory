@@ -9724,6 +9724,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7336-사전순-단서와-반전-및-무정보-대조의-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7328 새 도구에서 기록 신뢰도 조정은 두 모델에서 향상됐지만 재현 기준에는 미달했다
+
+[실험 기록](experience-trust-followup.md#r7328-새-도구에서-기록-신뢰도-조정은-두-모델에서-향상됐지만-재현-기준에는-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7329 두 표시의 답변 성분과 16회 검사 경로를 검산하고 국소 변경과 복원을 확인했다
+
+[실험 기록](experience-trust-followup.md#r7329-두-표시의-답변-성분과-16회-검사-경로를-검산하고-국소-변경과-복원을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R7331 기준 검사는 확인 오류율 추정을 개선했지만 가장 불리한 환경의 손실이 컸다
+
+[실험 기록](experience-trust-followup.md#r7331-기준-검사는-확인-오류율-추정을-개선했지만-가장-불리한-환경의-손실이-컸다)에서 입력과 검증 범위를 확인한다.
+
+## R7332 다른 기록에서 불일치 수가 같은 두 환경도 기준 확인으로 구분할 정보가 생겼다
+
+[실험 기록](experience-trust-followup.md#r7332-다른-기록에서-불일치-수가-같은-두-환경도-기준-확인으로-구분할-정보가-생겼다)에서 입력과 검증 범위를 확인한다.
+
+## R7334 같은 32회를 모두 대상에 쓰면 평균은 올랐지만 고품질 기록을 손상시켰다
+
+[실험 기록](experience-trust-followup.md#r7334-같은-32회를-모두-대상에-쓰면-평균은-올랐지만-고품질-기록을-손상시켰다)에서 입력과 검증 범위를 확인한다.
+
+## R7335 두 입력을 모두 관측한 결과와 136개 집계의 확률을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7335-두-입력을-모두-관측한-결과와-136개-집계의-확률을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7337 출력 순서로 표기 방향을 정확히 알아도 새 도구 선택까지 개선되지는 않았다
+
+[실험 기록](experience-trust-followup.md#r7337-출력-순서로-표기-방향을-정확히-알아도-새-도구-선택까지-개선되지는-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R7338 사전순 규칙과 실제 환경을 감춘 직접 배율을 별도 계산으로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7338-사전순-규칙과-실제-환경을-감춘-직접-배율을-별도-계산으로-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12450,6 +12482,14 @@ python research/evaluations/rtm_repair_originprobe_policy.py
 python research/evaluations/rtm_repair_monitorfit_policy.py
 python research/evaluations/rtm_repair_twinprobe_policy.py
 python research/evaluations/rtm_repair_ordercue_policy.py
+python research/evaluations/rtm_repair_originprobe_score.py
+python research/evaluations/rtm_repair_originprobe_verify.py
+python research/evaluations/rtm_repair_monitorfit_score.py
+python research/evaluations/rtm_repair_monitorfit_verify.py
+python research/evaluations/rtm_repair_twinprobe_score.py
+python research/evaluations/rtm_repair_twinprobe_verify.py
+python research/evaluations/rtm_repair_ordercue_score.py
+python research/evaluations/rtm_repair_ordercue_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
