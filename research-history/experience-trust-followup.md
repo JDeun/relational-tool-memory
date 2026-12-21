@@ -49666,3 +49666,19 @@ R7263에서는 표기가 맞아도 사례가 충돌한다는 이유로 답을 �
 세 시험의 검사 경로에서 관측한 일치 여부만 사용했다. 관측을 더 구입하지 않은 경로에서 뒷검사 값은 추론에 넣지 않았다. 두 표기의 상대적 반전 가설을 이미 실행한 네 표기별 모델 출력에 대응시켰다. 확정한 표기에 배정한 확률은 기존 신뢰도와 일치했다. 표시 순서 두 가지와 가설 네 가지에서 얻은 예측을 합쳤다. 내부 방식의 최대 비용은 질문당 순전파 8개이고 직접 계산은 중립 순전파 2개를 재사용할 수 있다.
 
 [계산 코드](../research/evaluations/rtm_repair_softread_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7264-prefix-repair-softread-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7264-prefix-repair-softread-policy.npz)
+
+### R7265 네 정정 가설을 합치면 한 표기로 확정한 결합보다 낮았다
+
+세 개발 시험의 24개 연산 쌍을 균등하게 반영했다. 네 정정 가설을 합친 관계와 사례 결합은 Qwen 67.8934%, Gemma 67.6821%였다. 표기를 하나로 확정한 결합은 68.8823%와 68.0062%였다. 신뢰도 하나로 압축해 나머지 세 가설을 균등하게 둔 경우도 68.3214%와 67.8220%로 새 방식보다 높았다. 네 가설로 관계만 쓴 경우에는 66.1594%와 67.0841%였다. 직접 계산의 사후 최고는 표기를 확정하면 69.1316%와 69.3010%, 네 가설을 같은 변환으로 합치면 68.5667%와 68.8379%였다. 공통 기준 미달로 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_softread_score.py) · [실험 정보](../research/results/rtm-autoresearch-7265-prefix-repair-softread-score.json) · [원본 배열](../research/results/rtm-autoresearch-7265-prefix-repair-softread-score.npz)
+
+### R7266 네 가설의 확률과 두 모델의 전체 표결을 다시 검산했다
+
+초기 표기에 대한 정정 가설별 검사 오류를 열거해 확률값 104,448개를 확인했다. 표기마다 모델 응답과 직접 계산 점수를 따로 합산하고 확정 대조를 확인해 표결값 129,515,520개를 대조했다. 독립 문항은 앞서 채점한 384개다. 반복 오류와 검사 경로의 확률을 다시 계산해 연산별 점수와 한 쌍씩 제외한 차이를 검산했다. 네 가설의 결합이 표기를 하나로 확정한 결합을 앞선 연산은 Qwen 5/24쌍, Gemma 12/24쌍이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_softread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7266-prefix-repair-softread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7266-prefix-repair-softread-verify.npz)
+
+### R7265 추가 분석 계획 · 기록이 맞아도 약하게 쓰면 얼마나 손해일까
+
+전체 성적을 확인한 뒤 경로별 성적을 집계하기 전에 정한 탐색 분석이다. 표기를 하나로 확정한 결합을 기준으로 네 가설을 합친 결합의 이득과 손실을 분리한다. 처음과 검사 후 두 시점에 표기 한 쌍이 모두 맞는지를 기준으로 네 경우로 나누고 두 모델에서 각각 전체 정답률 기여분을 구한다. 정정 후 오류가 남으면 일부 답을 구제해도 올바른 기록에서의 손실이 더 클 것으로 예상한다. 각 구분은 채점에만 쓴다. 합이 원래 두 방법의 차이와 일치해야 한다.
