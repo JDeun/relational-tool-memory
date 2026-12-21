@@ -45914,3 +45914,28 @@ Qwen3.5 0.8B Base의 0부터 센 12번 블록에 썼다. 학습·평가를 합�
 한 요청에 네 가지 표시를 사용한다. 내부 읽기와 공통 문구 대조는 각각 여덟 번의 순전파를 쓴다. 같은 위치 미분과 쌍 없는 대조에는 네 번의 순전파와 역전파가 필요하며, 두 대조는 같은 미분을 재사용한다. 무개입 대조는 네 번의 순전파로 충분하다. 문자 분류는 언어 모델을 실행하지 않는다. 관측 문장은 공통이며 측정 시간은 배치·동시 실행에 영향을 받는다.
 
 [계산 코드](../research/evaluations/rtm_repair_binding_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6882-prefix-repair-binding-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6882-prefix-repair-binding-policy.npz)
+
+### R6883 기능 설명에 기억을 먼저 쓴 결과 두 모델 모두 가장 높은 대조보다 한 건 적게 맞혔다
+
+[예측을 고정한 뒤](https://github.com/JDeun/relational-tool-memory/commit/92cd5f4f348f1e12cc0874c7bb742dbf874a78bc) 새 요청 48건을 채점했다. 요청 하나를 보고 기능을 맞힌 건수는 다음과 같다.
+
+|모델|기능 설명에 쓰기|같은 위치 미분|쌍 없는 직접 학습|기억 끔|공통 문구에 쓰기|문자 분류|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen|25|25|26|24|24|24|
+|Gemma|24|25|22|24|24|24|
+
+점검 순서를 뒤집은 쌍에서 기준 기능이 우선인 요청의 점수가 상대보다 높은 경우는 Qwen 22/24쌍, Gemma 15/24쌍이었다. 같은 위치의 미분은 각각 22쌍, 20쌍이었다. 무개입은 21쌍, 18쌍, 공통 문구에 썼을 때는 11쌍, 10쌍이었다. 이 비교는 평가자가 쌍을 알고 측정한 진단이다. 단독 요청에서 올바르게 선택하려면 두 점수가 판정 경계의 서로 반대편으로 가야 한다.
+
+Qwen은 무개입보다 한 건 높았다. Gemma는 기능 위치에 쓴 경우 기준 순서의 두 번째 기능만 48번 선택했다. 기록의 부호를 뒤집은 재생에서 두 모델은 23건, 24건을 맞혔다. 역순으로 되돌린 뒤에는 전체 점수와 원래 선택이 일치했다. 두 모델 모두 최고 대조보다 2.08%p 낮았다. 도구 6개를 단위로 46,656가지 복원추출에서 매번 최고 대조를 다시 골랐을 때 차이의 95% 구간은 Qwen −12.50~0%p, Gemma −6.25~0%p였다. 두 모델 모두 채택 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_binding_score.py) · [실험 정보](../research/results/rtm-autoresearch-6883-prefix-repair-binding-score.json) · [원본 배열](../research/results/rtm-autoresearch-6883-prefix-repair-binding-score.npz)
+
+### R6884 직접 계산에서 내부 쓰기로 바꿀 때 Qwen은 선택이 같았고 Gemma는 14건을 고치고 15건을 틀렸다
+
+학습 풀이를 특이값 분해로, 문자 분류를 문자 조각별 빈도표로 다시 계산했다. 가중치·척도·중심값의 최대 절대 오차는 1.12×10⁻¹⁵ 이내, 요청별 예측 점수 오차는 1.69×10⁻¹⁴ 이내였다. 여섯 방법 모두 원래 개별 채점과 일치했다.
+
+같은 위치 미분과 실제 내부 쓰기의 차이가 판정을 바꾸기에 너무 작은 경우는 Qwen 48건, Gemma 18건이었다. 두 방법의 선택은 Qwen에서 모두 같았다. Gemma는 29건이 달랐고 그중 14건은 맞게, 15건은 틀리게 바뀌었다. 내부 쓰기가 두 번째 기능으로 고정됐으므로 이를 새로운 정답 신호의 발견으로 볼 수 없다.
+
+정답을 보고 요청별로 둘 중 유리한 쪽을 택한다는 사후 상한은 Qwen 25/48건, Gemma 39/48건이다. 같은 방향의 두 점수 사이에서 가중치만 조절할 경우 Qwen은 60%에 도달할 수 없다. Gemma에는 이 기각 근거가 성립하지 않아 두 모델 모두 상한이 낮으리라는 사전 예측은 빗나갔다. Gemma의 81.25%는 실제 예측률이 아니다. 쓰기의 크기와 판정 경계가 적절한지는 후속 검증 대상이다.
+
+[계산 코드](../research/evaluations/rtm_repair_binding_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6884-prefix-repair-binding-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6884-prefix-repair-binding-verify.npz)

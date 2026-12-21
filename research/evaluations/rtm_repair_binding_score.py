@@ -6,8 +6,8 @@ from rtm_repair_focus_tools import FAMILIES
 
 io, PINS, REG = src.io, src.PINS, src.REG
 DEST = src.file(6883, "score")
-LOCK = "FROZEN_LATER"
-COMMIT = "POLICY_LATER"
+LOCK = "6684e02e85ccdd4314c3668f154a60484229fe55c0f2043d6a0f55215f5eb287"
+COMMIT = "92cd5f4f348f1e12cc0874c7bb742dbf874a78bc"
 TOL = 1e-12
 
 

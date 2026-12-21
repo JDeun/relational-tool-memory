@@ -7932,6 +7932,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6882-한영-평가-요청의-우선순위-예측-여섯-가지를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6883 기능 설명에 기억을 먼저 쓴 결과 두 모델 모두 가장 높은 대조보다 한 건 적게 맞혔다
+
+[실험 기록](experience-trust-followup.md#r6883-기능-설명에-기억을-먼저-쓴-결과-두-모델-모두-가장-높은-대조보다-한-건-적게-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R6884 직접 계산에서 내부 쓰기로 바꿀 때 Qwen은 선택이 같았고 Gemma는 14건을 고치고 15건을 틀렸다
+
+[실험 기록](experience-trust-followup.md#r6884-직접-계산에서-내부-쓰기로-바꿀-때-qwen은-선택이-같았고-gemma는-14건을-고치고-15건을-틀렸다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -10571,6 +10579,8 @@ python research/evaluations/rtm_repair_binding_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_binding_policy.py
+python research/evaluations/rtm_repair_binding_score.py
+python research/evaluations/rtm_repair_binding_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
