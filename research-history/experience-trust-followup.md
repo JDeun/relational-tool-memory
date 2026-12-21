@@ -47669,3 +47669,17 @@ GB10에서 22번 블록으로 들어가는 상태에 원래 크기 대비 평균
 오류율 0%와 10%에서 두 보정 방식은 두 모델 모두 여덟 쌍에 기억을 사용하도록 정했다. 30%라면 Qwen은 모두 끄고 Gemma는 여섯 쌍에서 쓴다. 50%라면 Gemma의 직접 결합 한 쌍에서만 쓴다. 100%라면 모두 끈다. 이는 과거 설명형 문항에서 정한 결정이다.
 
 [계산 코드](../research/evaluations/rtm_repair_casetransfer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7060-prefix-repair-casetransfer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7060-prefix-repair-casetransfer-policy.npz)
+
+### R7061 입출력 예시에서는 두 모델 모두 쓰기 이득을 잃었다
+
+주 조건에서 두 모델 모두 내부 결합과 쓰기 제거가 50.00%였고, 가장 높은 직접 판독은 51.41%였다. 이 차이는 64개 중 한 문항의 순이득에 해당한다. 글로 기능을 설명했던 이전 시험의 쓰기 이득이 이 조건에는 이어지지 않았다. 기준 미달이다. 정확한 입력과 원하는 결과를 분리해 두 함수를 실행하면 모든 문항에서 기능을 알 수 있다. 그 뒤에도 같은 연결 추정을 유지하면 기대 정답률은 95%다. 이 수치는 별도 정보와 실행을 허용한 조건에서 기능을 완벽히 아는 경우의 값이다.
+
+오류율 다섯 개를 같은 비중으로 볼 때 선택해서 쓰기는 내부 방식에서 두 고정 선택 중 높은 쪽보다 Qwen −0.028%p, Gemma −0.422%p였다. 직접 결합은 각각 +0.478%p와 −0.422%p였다. 주어진 오류율로 이전 형식의 성적을 보정해도 새 형식에서 무엇을 믿을지 정하기에는 부족했다. 이전 시험과 이번 시험은 문항과 보정 식이 모두 달라서 원인을 문장 형식 하나로 한정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_casetransfer_score.py) · [실험 정보](../research/results/rtm-autoresearch-7061-prefix-repair-casetransfer-score.json) · [원본 배열](../research/results/rtm-autoresearch-7061-prefix-repair-casetransfer-score.npz)
+
+### R7062 두 번의 복원과 새 형식의 적중률을 검산하다
+
+공개한 요청과 예시 입출력을 대조하고 실제 함수의 실행 결과로 64개 정답을 다시 얻었다. 이전 자료에서 학습한 다섯 회귀를 각 기능 쌍을 제외한 채로 다시 풀었다. 판독 2,304개, 쓰기 결정 160개, 고정 방식 기댓값 144,000개, 선택 방식 기댓값 32,000개와 제외 비교를 검산했다. 최대 오차는 2.23×10⁻¹⁶ 미만이었다. 한 쌍의 표기 반전과 두 번의 복원 모두 기준 상태와 로짓 차이가 0이었다. 이 수치들은 같은 64개에 대한 조건별 재계산이다.
+
+[계산 코드](../research/evaluations/rtm_repair_casetransfer_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7062-prefix-repair-casetransfer-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7062-prefix-repair-casetransfer-verify.npz)
