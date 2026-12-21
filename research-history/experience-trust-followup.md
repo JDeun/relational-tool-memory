@@ -46141,3 +46141,27 @@ R6899와 R6900의 실측 결과를 가져오기 전, 같은 관측으로 한 가
 - 상태가 서로 다를 때 표시 순서를 바꿔도 같은 도구의 설정을 고르는지 본다. 두 답이 같은 방향이고 동점이 아니면 그 설정을 쓰고, 불일치하거나 동점이면 검사 정확도가 높은 쪽의 값을 택한다. 상태가 같을 때는 공통 부호를 그대로 쓴다. 이 규칙을 내부 쓰기와 같은 미분, 모델의 직접 도구 선택, 텍스트 설정, 문자 비교에 동일하게 적용한다. 문자 비교는 순서와 무관하고 동점에서만 강한 검사에 의존한다. 강한 쪽이 어느 도구인지는 기존 신뢰 규칙도 사용하는 정보다.
 - 새 호출 없이 기존 두 순서의 개별 응답을 쓴다. 정답을 보기 전에 양 모델의 다섯 방법에 대해 두 강한 쪽 배정과 네 가지 보정된 부호 조합의 선택을 고정한다. R6901과 함께 고정한 뒤 같은 세 관계와 네 증거 모드에서 적중률과 순서 일치 빈도를 확인한다. 두 모델 모두 내부 읽기의 평균 적중률이 1%p 이상 오르되 같은 규칙을 사용한 최고 직접 대조와 기존 대조 전체보다 1%p 이상 높기는 어려울 것으로 예상한다. 고유 이득은 두 모델 각각 이 차이를 넘고 도구 하나씩을 제외한 모든 비교에서 양수여야 한다.
 - 원래 방식과 새 방식 모두 상태 부호별 계수로 응답을 복원해 개별 적중률을 별도 계산한다. 두 부호에 공통인 상수 및 곱 항은 실제 목표와의 상관이 0이므로, 부호별 상관과 네 결정의 계수로 기대 적중률을 구할 수 있어야 한다. 원래 두 방향 판독의 점수와 모든 개별 적중률 최대 절대 오차는 10⁻¹² 이내로 요구한다. 강한 검사 배정에 따라 선택이 달라지는 경우에는 두 배정을 따로 검산한다.
+
+### R6899 Qwen에서 두 위치에 실제로 쓰고 직접 판독 대조를 수집했다
+
+GB10에서 Qwen3.5 0.8B Base의 0부터 센 12번 블록에 상대 크기 5%로 썼다. 289.42초가 걸렸다. 평가 48건에 대해 표시 순서 둘과 두 설정의 네 가지 조합별 로짓을 보관했다. 우회한 일반 질문 여섯 건의 최대 로짓 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_dispatch_run.py) · [실험 정보](../research/results/rtm-autoresearch-6899-prefix-repair-dispatch-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6899-prefix-repair-dispatch-qwen.npz)
+
+### R6900 Gemma에서 같은 요청과 두 표시 순서를 실행했다
+
+GB10에서 Gemma 4 E2B의 0부터 센 14번 블록에 상대 크기 1%로 썼다. 318.86초가 걸렸다. 우회 질문 여섯 건에서 최대 차이는 0이었다. 두 모델 모두 원본과 메타데이터의 해시를 GB10과 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dispatch_run.py) · [실험 정보](../research/results/rtm-autoresearch-6900-prefix-repair-dispatch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6900-prefix-repair-dispatch-gemma.npz)
+
+### R6901 설정 네 조합의 답을 고정하고 틀린 기록을 되돌려 출력을 확인했다
+
+두 모델에서 내부 쓰기와 대조를 포함한 아홉 가지 판독을 고정했다. 각각 한 요청에서 강한 검사 배정과 관계 사용 여부를 바꿔 현행 기록을 잘못 쓴 뒤 정정했다. 비교한 모든 로짓의 최대 차이는 0이었다. 나머지 이력은 상태 조합별 출력을 사용해 계산한다. 평가 정답을 채점하는 경로는 아직 실행하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_dispatch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6901-prefix-repair-dispatch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6901-prefix-repair-dispatch-policy.npz)
+
+### R6904 표시 순서를 바꾼 두 판정이 다르면 강한 검사로 돌아가는 답을 고정했다
+
+다섯 방식 모두에서 두 표시 순서가 가리키는 도구가 다르거나 동점이면 신뢰도가 더 높은 쪽을 고르도록 했다. 두 설정이 같으면 공통 값을 쓴다. 추가 모델 실행 없이 강한 쪽을 바꾼 두 배정의 모든 응답을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dispatchgate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6904-prefix-repair-dispatchgate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6904-prefix-repair-dispatchgate-policy.npz)
