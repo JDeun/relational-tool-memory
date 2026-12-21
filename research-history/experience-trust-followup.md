@@ -48058,3 +48058,31 @@ Gemma 채점 전에 중간 블록과 키·값을 새로 만드는 마지막 블�
 도구와 언어가 같은 여덟 요청에서 한 번 더 검사한다. 신뢰도가 불확실한 과거 입력 하나의 표기를 유지할지, 교환할지, 보류할지 정한다. 이전 감사 네 건에서 확인된 일치 수와 현재 일치 여부에 따른 정책 일곱 개를 채점 전에 고정했다. 양쪽 연결에서 반환할 과거 사례와 현재 요청의 실행 결과를 저장했다. 출처의 과거 감사와 향후 오류율은 모의한다.
 
 [계산 코드](../research/evaluations/rtm_repair_sourceaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7102-prefix-repair-sourceaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7102-prefix-repair-sourceaudit-policy.npz)
+
+### R7100 새 여덟 쌍에서 사례별 쓰기는 직접 문자 비교에 크게 뒤졌다
+
+한·영 128건의 기능 판별에서 쓰기 꺼짐, 과거 표기를 직접 표시, 평균 벡터 쓰기, 사례별 쓰기의 순서로 Qwen 48.44%, 53.91%, 53.91%, 53.13%, Gemma 53.13%, 52.34%, 50.78%, 53.91%였다. Qwen의 사례별 쓰기는 제거보다 4.69%p 높았지만 Gemma의 차이는 0.78%p였다. 공통 방향보다 Qwen은 0.78%p 낮고 Gemma는 3.13%p 높았다. 두 모델이 함께 통과한 항목은 없다.
+
+문자 변화 네 종류의 투표는 104건 정답과 10건 동점으로 85.16%였다. 후보보다 Qwen 32.03%p, Gemma 31.25%p 높았고 각 쌍을 제외해도 앞섰다. 이 계산에는 모델 실행이 필요 없었다. 한 과거 입력의 표기가 잘못됐을 때 사례별 쓰기는 두 모델 모두 평균 50.39%였다. 오류 위치를 알고 그 표기를 보류하면 Qwen 50.39%, Gemma 54.30%였다. 문자 투표는 같은 조건에서 50.00%에서 83.98%로 올랐다. 요청당 두 순전파 이하로 제한한 비교에서도 내부 쓰기의 고유 이득이 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_tagbank_score.py) · [실험 정보](../research/results/rtm-autoresearch-7100-prefix-repair-tagbank-score.json) · [원본 배열](../research/results/rtm-autoresearch-7100-prefix-repair-tagbank-score.npz)
+
+### R7101 기능 표기 위치와 여섯 상태의 판독을 검산했다
+
+과거 입력과 평가 입력에 함수를 다시 실행했다. 두 표시 순서의 토큰 수, 실제 표기 토큰, 사례별 상대 변화량과 투영을 원본의 표기 상태로 재구성했다. 투표를 포함한 여섯 상태 16,896개와 공통 벡터 256개의 선택을 확인했다. 문자열 특징 구현을 공유하고 숨은 상태 비교는 거리 차이로 따로 계산했다. 국소 반전, 복원, 우회 경로 모두 두 모델에서 최대 로짓 오차 0이었다. 통과한 것은 개입과 검산이며 개선 기준은 별도로 판정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_tagbank_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7101-prefix-repair-tagbank-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7101-prefix-repair-tagbank-verify.npz)
+
+### R7103 보류하면 오표기 사용은 줄지만 기능 판별은 뚜렷하게 개선되지 않았다
+
+과거 품질이 유지되고 재검사의 오류가 20%인 모의 조건이다. 이번 검사만 따라가면 잘못 쓰는 비율은 20%다. 과거 품질과 함께 결정하면 전체 중 8.07%를 틀리게 쓰고, 28.20%는 보류하며, 63.73%를 맞게 쓴다. 보류하지 않은 것 중의 오류율과 구분해야 한다. 출처의 품질이 반전되면 같은 방법에서 각각 15.93%, 51.77%, 32.29%가 된다.
+
+사례별 쓰기의 기대 정답률은 재검사만 쓸 때 Qwen 52.58%, Gemma 53.20%였고 과거 품질을 반영하면 52.13%, 53.73%였다. 그 한 번을 새 요청에 쓰면 55.29%, 55.63%였다. 직접 문자 투표는 불확실한 입력 하나를 항상 보류하고 다른 신뢰된 입력을 활용하는 경우 83.98%였다. 이것은 신뢰할 수 있는 나머지 사례가 이미 알려진 조건이다. 두 모델 모두 사전 기준 네 개를 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_sourceaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7103-prefix-repair-sourceaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7103-prefix-repair-sourceaudit-score.npz)
+
+### R7104 출처의 과거 품질이 달라질 때를 정수 빈도로 검산했다
+
+실제 과거 응답과 새 입력의 응답을 독립적으로 재실행하고, 과거 일치 횟수와 현재 검사 결과를 정수 비율로 재구성했다. 985,600개 조건별 기대값, 유지·교환·보류 비율과 한 쌍씩 제외한 비교를 검산했다. 최대 차이는 10⁻¹² 미만이었다. 이는 서로 다른 128개 문항에 가정을 바꿔 적용한 계산이다.
+
+[계산 코드](../research/evaluations/rtm_repair_sourceaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7104-prefix-repair-sourceaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7104-prefix-repair-sourceaudit-verify.npz)
