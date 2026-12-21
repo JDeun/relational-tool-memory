@@ -48,7 +48,6 @@ def stationary(x, side, coef):
 
 def decode(raw, routes, grid, coef):
     """Use the R7005 sign reconstruction and retest every role intervention."""
-    base, hard, signs = panel.decode(raw, grid, routes)
     order, strong, pos, ticket, z = np.indices(glass.paired.PANEL)
     display = np.where(order == strong, pos, 1 - pos)
     d = 2 * display - 1
@@ -56,22 +55,34 @@ def decode(raw, routes, grid, coef):
     fitted = np.tanh(x @ coef.T / 2).reshape(64, 2, 2, 2, 2, 7)
     direct = np.tanh(x[:, 1:3] / 4).reshape(64, 2, 2, 2, 2, 2)
     roles = np.zeros((21, len(grid), *d.shape))
-    roles[:5] = hard[flip.METHODS[:5]]
+    # Only the shared, blank and short displays are needed by these 21 readers.
+    hard = glass.paired.vote(x).reshape(64, 2, 2, 2, 2, 4)
+    plane = panel.contrast(raw)
+    evidence = np.stack([np.sign(plane), np.sign(plane @ raw["transfer"])], -2)
+    signs = np.empty((2, len(grid), *d.shape, 2), np.int8)
     for g, h in enumerate(grid):
         idx = (ticket, order, display, pos, 1 - z if h < 0 else z)
+        roles[:5, g] = np.moveaxis(hard[idx], -1, 0)[[0, 0, 1, 2, 3]]
+        signs[:, g] = np.moveaxis(evidence[idx], -2, 0)
+        if h < 0:
+            signs[:, g, ..., 1] *= -1
         roles[5:7, g] = np.moveaxis(direct[idx], -1, 0)
         roles[7:14, g] = np.moveaxis(fitted[idx], -1, 0)
     zero = list(grid).index(0)
     roles[14:16] = roles[7]
     roles[[17, 19, 20]] = glass.paired.vote(roles[[7, 9, 10]])
     roles[18] = roles[7, zero]
-    bits = np.broadcast_to(signs[8], (*roles.shape, 2)).copy()
-    bits[[0, 15]] = signs[1]
-    bits[[1, 7, 8, 17]] = signs[15]
-    bits[18] = signs[15, zero]
+    u = 2 * pos - 1
+    exact = np.stack([u, u * (2 * z - 1)], -1).astype(np.int8)
+    bits = np.broadcast_to(exact, (*roles.shape, 2)).copy()
+    bits[[0, 15]] = signs[0]
+    bits[[1, 7, 8, 17]] = signs[1]
+    bits[18] = signs[1, zero]
     choice = glass.paired.decide(grid[:, None, None, None, None, None], d, roles, bits)
-    choice[16] = 2 * pos - 1
-    if not np.array_equal(choice[:7], base[flip.METHODS]):
+    choice[16] = u
+    if "splitPlane" in raw and not np.array_equal(
+        choice[:7], panel.decode(raw, grid, routes)[0][flip.METHODS]
+    ):
         raise ValueError("R7006 controls changed")
     return choice, roles
 

@@ -8476,10 +8476,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7018-요청과-설명만-바꾸는-세-가지-번역-조건을-고정했다)에서 입력과 검증 범위를 확인한다.
 
-## R7024 여덟 연산의 실제 기준 신호와 두 번째 검사를 다르게 쓰는 여섯 방식을 고정했다
-
-[실험 기록](experience-trust-followup.md#r7024-여덟-연산의-실제-기준-신호와-두-번째-검사를-다르게-쓰는-여섯-방식을-고정했다)에서 입력과 검증 범위를 확인한다.
-
 ## R7019 세 번역 조건의 Qwen 실행과 토큰 수를 기록했다
 
 [실험 기록](experience-trust-followup.md#r7019-세-번역-조건의-qwen-실행과-토큰-수를-기록했다)에서 입력과 검증 범위를 확인한다.
@@ -8491,6 +8487,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R7021 변경하지 않은 예측 계수로 네 언어 조합의 결정을 고정했다
 
 [실험 기록](experience-trust-followup.md#r7021-변경하지-않은-예측-계수로-네-언어-조합의-결정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7022 같은 질문을 비교하자 한국어 설명의 효과가 두 백본에서 달랐다
+
+[실험 기록](experience-trust-followup.md#r7022-같은-질문을-비교하자-한국어-설명의-효과가-두-백본에서-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R7023 문장으로 원래 요청과 번역을 연결하고 네 조건의 실제 복원과 기대값을 재검산했다
+
+[실험 기록](experience-trust-followup.md#r7023-문장으로-원래-요청과-번역을-연결하고-네-조건의-실제-복원과-기대값을-재검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7024 여덟 연산의 실제 기준 신호와 두 번째 검사를 다르게 쓰는 여섯 방식을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7024-여덟-연산의-실제-기준-신호와-두-번째-검사를-다르게-쓰는-여섯-방식을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7025 기준 검사는 공통 오류를 공유할 때 유리했고 오류가 없을 때는 비용이 들었다
+
+[실험 기록](experience-trust-followup.md#r7025-기준-검사는-공통-오류를-공유할-때-유리했고-오류가-없을-때는-비용이-들었다)에서 입력과 검증 범위를 확인한다.
+
+## R7026 기준 신호가 얼마나 자주 같은 오류를 공유해야 하는지 계산하고 검산했다
+
+[실험 기록](experience-trust-followup.md#r7026-기준-신호가-얼마나-자주-같은-오류를-공유해야-하는지-계산하고-검산했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -11127,7 +11143,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7017 without modifying committed files.
+# Recompute R6879–7026 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11153,11 +11169,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_transferpanel_run.py gemma "$GEMMA_DIR" research/results "$NEW_TRANSFER_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_rolepanel_run.py qwen "$QWEN_DIR" research/results "$NEW_ROLE_PANEL_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_rolepanel_run.py gemma "$GEMMA_DIR" research/results "$NEW_ROLE_PANEL_GEMMA_OUT"
-python research/evaluations/rtm_repair_langpair_data.py
-python research/evaluations/rtm_repair_directionref_policy.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_langpair_run.py qwen "$QWEN_DIR" research/results "$NEW_LANGUAGE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_langpair_run.py gemma "$GEMMA_DIR" research/results "$NEW_LANGUAGE_GEMMA_OUT"
-python research/evaluations/rtm_repair_langpair_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
