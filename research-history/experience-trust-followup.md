@@ -43990,3 +43990,30 @@ R6692에서 고른 신뢰도 추정기를 고정한다. R6536의 즉시 정정�
 R6672 입력으로 Gemma 4 E2B의 고정 체크포인트를 실행했다. 두 보기의 순서를 바꾼 3,456개 도구 입력, 일반 질문 48개 표시, 점검 연기 96개 표시를 읽었다. 본문 없는 질문 분류와 보기를 포함하지 않은 앞부분은 별도로 실행했다. GB10의 CPU에서 FP32로 읽은 원본의 JSON과 배열 해시가 회수한 파일과 일치한다. 기록된 시간은 1,868초다. 이 단계는 마지막 층에 쓰기 전 모델 출력의 보존이며 성능 채점은 R6677에서 두 모델의 결정을 고정한 뒤 진행한다.
 
 [계산 코드](../research/evaluations/rtm_repair_crossbody_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6674-prefix-repair-crossbody-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6674-prefix-repair-crossbody-gemma.npz)
+
+### R6701 지금 확인한 비트가 다음 요청에서 갖는 가치를 계산했다
+
+[사전 기준](https://github.com/JDeun/relational-tool-memory/commit/ba64e28f075aa399e93d5b67bc550a3e28860110)을 고정했다. 같은 확인 시점에서 출처를 바꾸는 실험이다. 두 출처의 관측 방향이 대칭일 때 부호를 모두 평균하면 결합한 점수 절댓값의 평균은 두 기여 크기 중 큰 값이다. 다음 요청이 어떤 모양일지는 R6591의 첫 조건에서 관측된 46,080개 쌍을 두 모델·두 집단에 같은 비중으로 썼다. 이 표에서 앞으로 살펴볼 가치가 큰 출처를 고른다. 실제 조건별로 미래 이득을 미리 아는 정책은 아니다.
+
+[다음 요청의 가치](../research/evaluations/rtm_repair_nextcheck_value.py) · [누적 관측 처리](../research/evaluations/rtm_repair_nextcheck_online.py) · [전수 계산과 대조한 작은 사례](../tests/test_repair_nextcheck_value.py)
+
+[계산 코드](../research/evaluations/rtm_repair_nextcheck_bank.py) · [실험 정보](../research/results/rtm-autoresearch-6701-prefix-repair-nextcheck-bank.json) · [원본 배열](../research/results/rtm-autoresearch-6701-prefix-repair-nextcheck-bank.npz)
+
+### R6702 개발 자료에서 재확인할 출처를 고르는 기준 두 개를 고정했다
+
+R6688의 확인 시점을 그대로 사용하고 방법마다 자신이 선택한 출처의 비트만 받았다. 무작위 방식으로 R6689의 확률과 행동을 재현했다. 변화 세 조건에서 두 모델의 이전 질문 판정을 쓴 평균 복구 점수다. 한쪽에 몰리는 것을 막는 두 후보는 한 출처를 연속 세 번 골랐다면 다음에 다른 출처를 고른다.
+
+|선택 방법|기대 복구 확률|
+|---|---:|
+|무작위|67.911%|
+|엄격 교대|67.973%|
+|다음 오류 비트의 분산|67.983%|
+|잠재 오류율의 분산|67.966%|
+|예측 제곱오차 감소|67.978%|
+|행동 가치 증가|67.972%|
+|예측 제곱오차 감소와 연속 횟수 제한|68.018%|
+|행동 가치 증가와 연속 횟수 제한|68.040%|
+
+단순 대조에서는 다음 비트의 분산, 새 후보에서는 행동 가치 증가와 연속 횟수 제한을 골랐다. 동점은 10⁻¹⁴ 이내에서 오래 확인하지 않은 쪽을 선택했다. 대조보다 0.057%p 높았다. 개발 결과로 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_nextcheck_select.py) · [실험 정보](../research/results/rtm-autoresearch-6702-prefix-repair-nextcheck-select.json) · [원본 배열](../research/results/rtm-autoresearch-6702-prefix-repair-nextcheck-select.npz)
