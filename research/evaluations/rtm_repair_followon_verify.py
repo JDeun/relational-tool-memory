@@ -48,14 +48,14 @@ def compare(fixed, j, result, raw, group):
     return reads, writes, diff, errs
 
 
-def report():
-    data = io.load(src.DEST, PINS[7141])
-    fixed = io.load(p.DEST, PINS[7144])
-    result = io.load(score.DEST, PINS[7145])
+def replay(source, start, decisions, scores):
+    data = io.load(source.DEST, PINS[start])
+    fixed = io.load(decisions, PINS[start + 3])
+    result = io.load(scores, PINS[start + 4])
     measured = []
     pairs = []
-    for j, name in enumerate(src.MODELS):
-        raw = io.load(src.file(7142 + j, name), PINS[7142 + j])
+    for j, name in enumerate(source.MODELS):
+        raw = io.load(source.file(start + 1 + j, name), PINS[start + 1 + j])
         measured.append(compare(fixed, j, audit(data, raw), raw, data["index"][:, 0]))
         pairs.append(checks(raw, data["index"][:, 0]))
     errors, writes, difference, extra = (
@@ -79,11 +79,6 @@ def report():
     ):
         raise ValueError("Different counts or verdicts")
     return {
-        "run": 7146,
-        "registration": src.REG,
-        "sources": [PINS[i] for i in range(7141, 7146)],
-        "layout": "Physical early updates from frozen states, late measurements against intended projections and independent strength checks through all 40 stages. Reconstructed choices counted across conditions, not independent trials.",
-    }, {
         "matched": np.array(
             sum(
                 fixed[k].size
@@ -100,6 +95,15 @@ def report():
         "signal": difference,
         "both": independent["both"],
     }
+
+
+def report():
+    return {
+        "run": 7146,
+        "registration": src.REG,
+        "sources": [PINS[i] for i in range(7141, 7146)],
+        "layout": "Physical early updates from frozen states, late measurements against intended projections and independent strength checks through all 40 stages. Reconstructed choices counted across conditions, not independent trials.",
+    }, replay(src, 7141, p.DEST, score.DEST)
 
 
 if __name__ == "__main__":

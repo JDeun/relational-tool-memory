@@ -69,8 +69,8 @@ def decide(raw, labels, weight, rows, order, variant, group, signal):
     )
 
 
-def report():
-    data = io.load(src.DEST, PINS[7141])
+def predict(source, start):
+    data = io.load(source.DEST, PINS[start])
     route = data["index"][:, :2].copy()
     h = data["historyIndex"]
     labels, weight, rows = base.readers(
@@ -78,8 +78,8 @@ def report():
     )
     signal = previous.strength(data["gram"], route, rows, data["beta"])
     result = []
-    for j, name in enumerate(src.MODELS):
-        raw = io.load(src.file(7142 + j, name), PINS[7142 + j])
+    for j, name in enumerate(source.MODELS):
+        raw = io.load(source.file(start + 1 + j, name), PINS[start + 1 + j])
         result.append(
             decide(
                 raw, labels, weight, rows, data["order"], h[:, 3], route[:, 0], signal
@@ -96,15 +96,6 @@ def report():
         & (repair <= [0.002, 0]).all(1)
     )
     return {
-        "run": 7144,
-        "registration": src.REG,
-        "sources": [PINS[n] for n in (7141, 7142, 7143)],
-        "methods": METHODS,
-        "direct": DIRECT,
-        "afterEarly": EXTERNAL,
-        "damaged": base.DAMAGED,
-        "layout": "Model, method and ticket. First 47 readouts as in R7135 then residual, residual early, uncentered, ungated, and residual early with four external gains. Residual and late consist of eight states each. Repair checks local change and both residual restorations. Stages 3 and 5 and all damaged internal reads use learned beta. Reader 17 uses the original hybrid. External overlays use s for learned scores, u for the original. Restore includes stages 15 and 18. Eight signed signal rows in state order ++ -- -+ +- 0+ +0 0- -0.",
-    }, {
         "choice": choice,
         "damaged": damaged,
         "values": values,
@@ -121,6 +112,19 @@ def report():
         "late": late,
         "repair": repair,
     }
+
+
+def report():
+    return {
+        "run": 7144,
+        "registration": src.REG,
+        "sources": [PINS[n] for n in (7141, 7142, 7143)],
+        "methods": METHODS,
+        "direct": DIRECT,
+        "afterEarly": EXTERNAL,
+        "damaged": base.DAMAGED,
+        "layout": "Model, method and ticket. First 47 readouts as in R7135 then residual, residual early, uncentered, ungated, and residual early with four external gains. Residual and late consist of eight states each. Repair checks local change and both residual restorations. Stages 3 and 5 and all damaged internal reads use learned beta. Reader 17 uses the original hybrid. External overlays use s for learned scores, u for the original. Restore includes stages 15 and 18. Eight signed signal rows in state order ++ -- -+ +- 0+ +0 0- -0.",
+    }, predict(src, 7141)
 
 
 if __name__ == "__main__":
