@@ -49191,3 +49191,57 @@ R7196에서 전수 대비 검사를 아꼈지만 두 방식 모두 기준 검사
 
 - 기준에서 두 부호가 어긋난 횟수를 k, 두 검사 모두 틀린 횟수를 l이라 한다. 기존 방식은 k에서 c만 추정한다. 주 후보는 p가 0.10, 0.20, 0.30일 사전 가중치를 같게 두고 k와 l의 다항확률로 구한 사후 평균 p를 사용한다. 단일 오류와 반복 오류의 가정이 바뀌어도 네 기록 상태의 사전 가중치와 표기별 교정은 고정한다. 추가 대조는 p=0.20과 c=0.50을 고정한 방식, 두 검사가 일치한 경우에 모두 틀린 비율을 보정해 p=0.08+0.84(l+0.5)/(17−k)로 추정한 방식이다.
 - 주 시험은 사전 후보에 없는 p=0.125와 0.275의 균등 평균이다. 0.10, 0.20, 0.30과 0.35도 보고한다. 주 시험에서 p 추정의 평균제곱오차를 고정 0.20 대비 25% 이상 줄이고, 표기 오류를 고정 및 기존 k 방식보다 각각 1%p 이상 줄이며 단순 비율 보정보다 오표기가 높지 않아야 한다. d+ed가 같은 판독의 다른 세 교정 최고와 같은 교정의 직접 계산 최고를 각각 1%p 이상 앞서고 연산을 하나씩 제외한 뒤에도 차이가 양수여야 내부 이득으로 인정한다. 두 모델 모두 R7206의 물리 검증 통과도 필요하다. 추정이 개선되더라도 교정 문턱이 달라지는 사례가 적을 수 있다. 앞 시험과 같은 128문항을 공유하므로 독립적인 모델 반복으로 세지 않는다. 채점 전에 모든 결정을 고정한다.
+
+### R7202 Qwen에서 이전 44개 개입을 다른 도구에 적용했다
+
+Qwen3.5 0.8B Base의 12번 블록에서 상태를 읽고 22번 블록에서 답변 방향으로 썼다. GB10에서 128문항의 두 표시 순서에 44개 조건을 적용했다. 총 11,264행 외에 과거 192행과 우회 전후 48행을 수집했다. 약 456초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatlate_run.py) · [실험 정보](../research/results/rtm-autoresearch-7202-prefix-repair-repeatlate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7202-prefix-repair-repeatlate-qwen.npz)
+
+### R7203 Gemma에서 같은 연산과 배정으로 개입을 반복했다
+
+Gemma 4 E2B의 14번 블록에서 읽고 33번 블록에 썼다. 약 456초가 걸렸다. 두 모델 모두 원본과 메타데이터를 받아 해시, 유한한 출력, 등록 커밋을 확인했다. 전체 실행 시간은 여러 대조와 복원 시험까지 합친 시간이다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatlate_run.py) · [실험 정보](../research/results/rtm-autoresearch-7203-prefix-repair-repeatlate-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7203-prefix-repair-repeatlate-gemma.npz)
+
+### R7204 관계와 사례의 결합을 주 후보로 정하고 선택을 고정했다
+
+[기존 판독 함수](../research/evaluations/rtm_repair_latepair_policy.py)를 공통으로 쓴다. 표기가 정확할 때의 118개 열과 네 표기 상태의 68개 열을 산출했다. 후자에는 직접 계산 60개와 내부 개입 8개가 있다. 두 묶음에 겹치는 대조가 있다. 학습 계수와 배율은 이전 시험 그대로다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatlate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7204-prefix-repair-repeatlate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7204-prefix-repair-repeatlate-policy.npz)
+
+### R7207 잘못된 기록을 고칠 때 쓰는 함수 응답과 교정 결정을 고정했다
+
+이전 일곱 규칙을 새 과거 입력에 적용했다. 함수 응답과 표기의 일치, 과거 입력과 출력에서 추정한 상대적 배정 확률, 별도 기준 검사의 불일치 횟수만 사용한다. 각 기록의 수정 이후 관측한 모델 선택은 R7204에서 가져온다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeattrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7207-prefix-repair-repeattrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7207-prefix-repair-repeattrust-policy.npz)
+
+### R7210 새 연산에서 첫 검사와 추가 검사 여부를 고정했다
+
+검사를 하지 않으면 기록을 그대로 둔다. 첫 관측 후에는 표기 두 개의 예상 오표기 비율을 기준으로 두 번째 검사의 가치를 계산한다. R7195의 0, 0.01, 0.04를 그대로 사용하고 0.01을 주 가격으로 둔다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatstop_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7210-prefix-repair-repeatstop-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7210-prefix-repair-repeatstop-policy.npz)
+
+### R7213 관계와 사례에 개별 배율을 적용한 직접 대조를 고정했다
+
+두 표시 순서의 중립 로짓과 쓰기 전 마커만 사용한다. 관계와 사례에 각각 0부터 64까지 아홉 배율을 적용한다. 기존 대조와 일부 겹치는 81개 조합을 네 표기 상태에서 모두 계산했다. 평가 자료에서 선택한 최고값은 비교용 상한이다.
+
+[계산 코드](../research/evaluations/rtm_repair_gainpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7213-prefix-repair-gainpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7213-prefix-repair-gainpair-policy.npz)
+
+### R7216 표기 두 개가 모두 맞을 확률에 따라 기억 사용 범위를 정했다
+
+R7210 주 가격에서 실제로 확인한 관측까지만 사용해 교정 후 두 표기가 모두 맞을 확률을 계산했다. 0.5 미만이면 기억 쓰기를 생략하고 0.75 미만이면 관계만 쓰며 그 이상이면 사례까지 쓴다. 직접 대조의 세 대응 방식도 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_useagain_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7216-prefix-repair-useagain-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7216-prefix-repair-useagain-policy.npz)
+
+### R7219 기준 검사를 생략할 때부터 16쌍을 쓸 때까지의 선택을 고정했다
+
+초기 기준 검사 수를 0·2·4·8·16·32회로 두었다. 확인한 기준에서 반복률을 추정한 뒤 R7210의 주 가격과 같은 검사 정책을 쓴다. 기준을 전혀 확인하지 못하면 반복률 추정치는 0.5다. 모든 기준을 사용할 때의 검사와 교정이 R7210과 같은지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_pricecal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7219-prefix-repair-pricecal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7219-prefix-repair-pricecal-policy.npz)
+
+### R7222 검사 두 번이 같이 틀리는 빈도를 반영하는 교정을 고정했다
+
+16쌍의 확인된 기준에서 두 부호의 불일치 수와 둘 다 틀린 수의 조합은 153개다. 각 조합에서 네 교정 규칙과 최종 표기를 고정했다. 추정 가설은 오류율 10%, 20%, 30%다. 12.5%와 27.5%에서의 성능을 주 비교로 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_twinrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7222-prefix-repair-twinrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7222-prefix-repair-twinrisk-policy.npz)

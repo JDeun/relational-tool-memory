@@ -9208,6 +9208,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7201-새로운-연산으로-과거-입력-32개와-한영-요청-128개를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7202 Qwen에서 이전 44개 개입을 다른 도구에 적용했다
+
+[실험 기록](experience-trust-followup.md#r7202-qwen에서-이전-44개-개입을-다른-도구에-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R7203 Gemma에서 같은 연산과 배정으로 개입을 반복했다
+
+[실험 기록](experience-trust-followup.md#r7203-gemma에서-같은-연산과-배정으로-개입을-반복했다)에서 입력과 검증 범위를 확인한다.
+
+## R7204 관계와 사례의 결합을 주 후보로 정하고 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7204-관계와-사례의-결합을-주-후보로-정하고-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7207 잘못된 기록을 고칠 때 쓰는 함수 응답과 교정 결정을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7207-잘못된-기록을-고칠-때-쓰는-함수-응답과-교정-결정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7210 새 연산에서 첫 검사와 추가 검사 여부를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7210-새-연산에서-첫-검사와-추가-검사-여부를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7213 관계와 사례에 개별 배율을 적용한 직접 대조를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7213-관계와-사례에-개별-배율을-적용한-직접-대조를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7216 표기 두 개가 모두 맞을 확률에 따라 기억 사용 범위를 정했다
+
+[실험 기록](experience-trust-followup.md#r7216-표기-두-개가-모두-맞을-확률에-따라-기억-사용-범위를-정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7219 기준 검사를 생략할 때부터 16쌍을 쓸 때까지의 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7219-기준-검사를-생략할-때부터-16쌍을-쓸-때까지의-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7222 검사 두 번이 같이 틀리는 빈도를 반영하는 교정을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7222-검사-두-번이-같이-틀리는-빈도를-반영하는-교정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11902,6 +11938,15 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py qwen "$QWEN_DIR" research/results "$NEW_LATEPAIR_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py gemma "$GEMMA_DIR" research/results "$NEW_LATEPAIR_GEMMA_OUT"
 python research/evaluations/rtm_repair_repeatlate_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_repeatlate_run.py qwen "$QWEN_DIR" research/results "$NEW_REPEATLATE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_repeatlate_run.py gemma "$GEMMA_DIR" research/results "$NEW_REPEATLATE_GEMMA_OUT"
+python research/evaluations/rtm_repair_repeatlate_policy.py
+python research/evaluations/rtm_repair_repeattrust_policy.py
+python research/evaluations/rtm_repair_repeatstop_policy.py
+python research/evaluations/rtm_repair_gainpair_policy.py
+python research/evaluations/rtm_repair_useagain_policy.py
+python research/evaluations/rtm_repair_pricecal_policy.py
+python research/evaluations/rtm_repair_twinrisk_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
