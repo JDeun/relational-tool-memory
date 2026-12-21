@@ -8356,6 +8356,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6988-과거와-다른-한영-64문항-및-여덟-연산을-새-방향으로-검사하도록-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6989 Qwen에서 두 평면의 분리와 기록 제거를 실행했다
+
+[실험 기록](experience-trust-followup.md#r6989-qwen에서-두-평면의-분리와-기록-제거를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R6990 Gemma에서 같은 방향 분리 실험과 증거 복원을 실행했다
+
+[실험 기록](experience-trust-followup.md#r6990-gemma에서-같은-방향-분리-실험과-증거-복원을-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R6991 마흔세 가지 신뢰도에서 도구 선택과 부호 및 설정 예측을 고정했다
+
+[실험 기록](experience-trust-followup.md#r6991-마흔세-가지-신뢰도에서-도구-선택과-부호-및-설정-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11015,6 +11027,9 @@ python research/evaluations/rtm_repair_livepair_policy.py
 python research/evaluations/rtm_repair_livepair_score.py
 python research/evaluations/rtm_repair_livepair_verify.py
 python research/evaluations/rtm_repair_glass_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_glass_run.py qwen "$QWEN_DIR" research/results "$NEW_GLASS_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_glass_run.py gemma "$GEMMA_DIR" research/results "$NEW_GLASS_GEMMA_OUT"
+python research/evaluations/rtm_repair_glass_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

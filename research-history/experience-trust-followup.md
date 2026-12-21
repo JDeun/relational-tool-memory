@@ -46914,3 +46914,21 @@ R6980에서 Gemma는 요청에 기록한 두 부호를 모두 정확히 복원�
 탭 간격, 순환 순서, 사분위수, 숫자 표시, 파일명 필터, 곱 계산, 표를 목록으로 펼치기, 정수 나눗셈을 사용했다. 각 기능과 언어에서 직접 요청 두 개와 간접 요청 두 개를 준비했다. 입력 24개에서 두 설정을 각각 실행하고 과거 값을 바꾸고 복원한 기록도 보관했다. 두 표시 순서의 요청 본문은 같고 현재 설정과 목표 후보 표시는 넣지 않았다. 데이터 생성과 방향 분리 및 합성 복원 검사를 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_glass_data.py) · [실험 정보](../research/results/rtm-autoresearch-6988-prefix-repair-glass-data.json) · [원본 배열](../research/results/rtm-autoresearch-6988-prefix-repair-glass-data.npz)
+
+### R6989 Qwen에서 두 평면의 분리와 기록 제거를 실행했다
+
+GB10에서 75.07초가 걸렸다. 두 표시 순서 전체에 8,058토큰이 들었고, 상태 없이 짧은 질문에는 7,034토큰이 들었다. 12번 블록에서 기록하고 14번 블록에서 읽었다. 같은 상태를 반복할 필요가 없는 쓰기 제거 조건에서는 본문 한 번의 결과를 같은 상태들에 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_glass_run.py) · [실험 정보](../research/results/rtm-autoresearch-6989-prefix-repair-glass-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6989-prefix-repair-glass-qwen.npz)
+
+### R6990 Gemma에서 같은 방향 분리 실험과 증거 복원을 실행했다
+
+GB10에서 172.27초가 걸렸다. 두 표시 순서에 8,514토큰, 짧은 질문에 7,490토큰이 들었다. 14번 블록에서 기록하고 16번 블록에서 읽었다. 두 백본에서 실행 원본과 메타데이터의 전송 전후 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_glass_run.py) · [실험 정보](../research/results/rtm-autoresearch-6990-prefix-repair-glass-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6990-prefix-repair-glass-gemma.npz)
+
+### R6991 마흔세 가지 신뢰도에서 도구 선택과 부호 및 설정 예측을 고정했다
+
+분리한 평면에 개입 부호를 반대로 넣으면 64문항 중 설정 선택은 Qwen 33개와 Gemma 14개가 달라졌다. 도구 선택은 각각 0개와 2개가 바뀌었다. 바로잡으면 처음과 마지막의 증거, 로짓과 선택 차이가 모두 0이었다. 여섯 일반 질문의 우회 출력도 변하지 않았다. 조건별 정답 채점 전 원본과 15가지 방법의 예측을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_glass_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6991-prefix-repair-glass-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6991-prefix-repair-glass-policy.npz)
