@@ -46205,3 +46205,15 @@ R6906의 결과를 본 뒤 같은 저장 자료에서 하는 원인 진단이다
 쓰기 제거 상태에서 A와 B 로짓 차이의 평균은 영어와 한국어 순으로 Qwen 1.6081, 1.6085였고 Gemma 0.7446, 0.8508이었다. 학습 요청에서 얻은 값만 빼고 한 번의 표시에서 답을 골랐다. 두 표시 순서의 결과는 채점할 때 같은 비중으로 합친다. 같은 평가 자료로 R6906까지 분석한 뒤에 하는 진단이다.
 
 [계산 코드](../research/evaluations/rtm_repair_singlebias_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6907-prefix-repair-singlebias-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6907-prefix-repair-singlebias-policy.npz)
+
+### R6908 한 번의 판정은 언어별 편향을 빼도 강한 검사에 미치지 못했다
+
+학습에서 정한 기준으로 한 번씩 판정한 기대 적중률은 Qwen 51.83%, Gemma 55.25%였다. 두 모델 모두 2%p 이상 오를 것이라는 예측은 Qwen에서 틀렸다. 설정을 글로 주면 55.36%와 56.73%, 직접 모델이 도구를 고르면 61.18%와 62.32%였다. 강한 검사는 65.00%, 문자 비교가 동점일 때 강한 검사를 쓰면 66.46%였다. 언어별 상수로 보정한 내부 판독은 도구 하나씩을 제외한 여섯 비교에서도 모두 최고 대조에 뒤졌다. 같은 요청의 쓰기 제거 출력을 한 번 더 구해 빼면 62.32%와 61.41%가 됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_singlebias_score.py) · [실험 정보](../research/results/rtm-autoresearch-6908-prefix-repair-singlebias-score.json) · [원본 배열](../research/results/rtm-autoresearch-6908-prefix-repair-singlebias-score.npz)
+
+### R6909 정답을 보고 언어별 절단점을 골라도 최고 대조보다 낮았다
+
+각 모델과 언어에 대해 가능한 193가지 절단을 전부 조사했다. 두 언어의 사후 상한을 평균하면 Qwen 52.97%, Gemma 57.07%였다. 최고 단일 실행 대조보다 각각 13.49%p, 9.38%p 낮다. 18,432개 조건의 확률과 네 상한을 독립적으로 검산한 최대 차이는 1.12×10⁻¹⁶ 미만이다. 이 출력에서 언어마다 정한 상수 하나만 빼는 방법은 제외한다. 다른 입력 구성과 읽기 방식에는 이 한도가 적용되지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_singlebias_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6909-prefix-repair-singlebias-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6909-prefix-repair-singlebias-verify.npz)
