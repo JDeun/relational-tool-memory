@@ -47900,3 +47900,33 @@ R7087과 같은 과거 영어 사례 두 개에 첫 위치의 연결을 판별�
 - 두 방식 모두 같은 세 호출을 배정한다. 과거 일치 관측 Oᵢ는 정확할 때 D·Fᵢ다. 연결과 표기를 모두 반대로 바꿔도 O가 같아 이 관측만으로 세 부호를 결정할 수 없다. 대조에서는 진단으로 얻은 연결 정보만 쓰지 않고 A를 유지한다. 실험군에서는 과거 표기와 별개로 기준 출력을 아는 진단의 일치 부호 B를 쓴다. 고른 부호를 C라 두고 영어와 한국어에서 각 표기에 C·Oᵢ를 곱해 정정한 뒤, 판독한 기능에 C를 곱해 실행 위치를 정한다. 세 번째 정보에 대한 제거 대조다. 세 호출의 최적 전략이라는 주장은 하지 않는다.
 - 과거 두 검사의 독립 오류율과 세 번째 기준 검사의 오류율을 따로 0, 10, 30, 50, 100%로 둔다. 연결, 두 표기 동시, 세 부호 동시 정답률과 모델이 선택한 기능, 실제로 선택한 위치의 정답률을 나눈다. 두 표기를 뒤집을 때 선택 부호가 늘 바뀌는 판독은 C를 바꿔도 최종 위치가 불변이어야 한다. 모든 판독에서 이 성질을 전수 점검한다.
 - 주 조건은 새 관측이 정확한 경우다. 세 부호 동시 복원이 86%에서 100%로 오르고 기준 오류가 14%를 넘으면 이 이점이 반대로 바뀔 것으로 예상한다. 세 부호 모두 맞으려면 과거 두 검사와 연결 추정이 모두 맞아야 한다. 과거가 정확하고 기준만 틀리면 세 부호를 틀려도 위치는 맞을 수 있다. 결합 쓰기의 기능 및 위치 정답률 차이와 기준을 쓴 최고 직접 대조 대비 위치 정답률 차이를 각각 평가한다. 각 열은 두 모델 모두 1%p 이상 오르고 한 쌍씩 제외해도 양수이며 복원 검사를 통과해야 개선으로 인정한다. 위치 정답률의 일관된 상승은 기대하지 않는다.
+
+### R7082 Qwen에서 네 표기 상태와 두 쓰기를 측정했다
+
+GB10의 고정한 모델에서 22번 블록에 개입했다. 256문항을 두 순서로 11번 측정했다. 과거 10,446토큰, 시험 497,002토큰, 우회 질문 526토큰을 처리했다. 기존 쓰기와 결합 쓰기의 정상 상태에서 상대 변화량 평균은 각각 1.064%, 1.167%였다. 약 146초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_unique_run.py) · [실험 정보](../research/results/rtm-autoresearch-7082-prefix-repair-unique-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7082-prefix-repair-unique-qwen.npz)
+
+### R7083 Gemma에서 같은 문항과 개입을 측정했다
+
+GB10에서 33번 블록을 썼다. 과거 10,480토큰, 시험 501,424토큰, 우회 질문 602토큰을 처리했다. 기존 쓰기와 결합 쓰기의 정상 상태에서 상대 변화량 평균은 각각 1.022%, 1.048%였다. 약 329초 걸렸다. 두 시간 모두 11회 측정과 검사를 포함하며 단일 요청 지연 시간과 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_unique_run.py) · [실험 정보](../research/results/rtm-autoresearch-7083-prefix-repair-unique-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7083-prefix-repair-unique-gemma.npz)
+
+### R7084 두 모델의 판독과 복원 검사를 채점 전에 고정했다
+
+새 결합에서 세 번째 쌍의 기록만 뒤집었을 때 Qwen 28건, Gemma 29건의 판단이 달라졌다. 다른 쌍에는 영향이 없었고 원래 기록을 복원한 뒤 두 모델 모두 256건에서 선택과 두 후보 점수가 일치했다. 일반 질문 24건은 개입 전후 다음 토큰의 전체 점수가 같았다. 15개 방식의 네 상태별 판단을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_unique_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7084-prefix-repair-unique-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7084-prefix-repair-unique-policy.npz)
+
+### R7087 두 번의 검사를 과거와 현재에 배분하는 규칙을 고정했다
+
+R7081의 문항을 쌍별로 도착 순서에 따라 처리한다. 첫 두 요청은 순번만으로 고른다. 정해진 길이 안에서 무작위 두 요청을 고를 때는 문항별 포함 확률 2/n을 사용한다. 과거 입력과 진단, 새 요청의 실제 응답은 양쪽 연결별로 보관했다. R7084와 같은 시점에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_streamcheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7087-prefix-repair-streamcheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7087-prefix-repair-streamcheck-policy.npz)
+
+### R7090 독립된 기준 정보가 있을 때와 없을 때의 정정 규칙을 고정했다
+
+세 번의 호출 중 영어 과거 입력 두 개를 다시 실행한 결과는 양쪽에서 사용한다. 한쪽에서만 세 번째 진단의 기준으로 현재 연결을 정한다. 두 경우 모두 같은 관측에서 같은 두 과거 표기를 갱신할 때 어느 방향을 기준으로 삼을지 정한 뒤 예측을 읽는다. R7084와 R7087을 고정하는 시점에 함께 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_gaugefix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7090-prefix-repair-gaugefix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7090-prefix-repair-gaugefix-policy.npz)

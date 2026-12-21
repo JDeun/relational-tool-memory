@@ -8728,6 +8728,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7081-반복-입력을-제거한-한영-요청과-결합-쓰기-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7082 Qwen에서 네 표기 상태와 두 쓰기를 측정했다
+
+[실험 기록](experience-trust-followup.md#r7082-qwen에서-네-표기-상태와-두-쓰기를-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7083 Gemma에서 같은 문항과 개입을 측정했다
+
+[실험 기록](experience-trust-followup.md#r7083-gemma에서-같은-문항과-개입을-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7084 두 모델의 판독과 복원 검사를 채점 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r7084-두-모델의-판독과-복원-검사를-채점-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7087 두 번의 검사를 과거와 현재에 배분하는 규칙을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7087-두-번의-검사를-과거와-현재에-배분하는-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7090 독립된 기준 정보가 있을 때와 없을 때의 정정 규칙을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7090-독립된-기준-정보가-있을-때와-없을-때의-정정-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11404,6 +11424,11 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_axisprobe_run.py qwen "$QWEN_DIR" research/results "$NEW_AXISPROBE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_axisprobe_run.py gemma "$GEMMA_DIR" research/results "$NEW_AXISPROBE_GEMMA_OUT"
 python research/evaluations/rtm_repair_unique_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_unique_run.py qwen "$QWEN_DIR" research/results "$NEW_UNIQUE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_unique_run.py gemma "$GEMMA_DIR" research/results "$NEW_UNIQUE_GEMMA_OUT"
+python research/evaluations/rtm_repair_unique_policy.py
+python research/evaluations/rtm_repair_streamcheck_policy.py
+python research/evaluations/rtm_repair_gaugefix_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
