@@ -9468,10 +9468,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7266-네-가설의-확률과-두-모델의-전체-표결을-다시-검산했다)에서 입력과 검증 범위를 확인한다.
 
-## R7270 새 도구 여덟 쌍과 128문항의 입력과 출력을 고정했다
-
-[실험 기록](experience-trust-followup.md#r7270-새-도구-여덟-쌍과-128문항의-입력과-출력을-고정했다)에서 입력과 검증 범위를 확인한다.
-
 ## R7267 표기 변경과 확률만 사용해 네 가설을 유지할 경로를 고정했다
 
 [실험 기록](experience-trust-followup.md#r7267-표기-변경과-확률만-사용해-네-가설을-유지할-경로를-고정했다)에서 입력과 검증 범위를 확인한다.
@@ -9483,6 +9479,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R7269 경로별 결정과 조건에 따른 비용을 별도 구현으로 확인했다
 
 [실험 기록](experience-trust-followup.md#r7269-경로별-결정과-조건에-따른-비용을-별도-구현으로-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R7270 새 도구 여덟 쌍과 128문항의 입력과 출력을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7270-새-도구-여덟-쌍과-128문항의-입력과-출력을-고정했다)에서 입력과 검증 범위를 확인한다.
 
 ## R7271 Qwen에서 한 입력과 두 입력을 쓰는 경우를 모두 실행했다
 
@@ -9496,10 +9496,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7273-두-표기의-개별-신뢰도와-그에-따른-내부직접-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
 
-## R7276 표기 변경 시 두 기록을 복귀시킬 경로와 반대 경로를 고정했다
-
-[실험 기록](experience-trust-followup.md#r7276-표기-변경-시-두-기록을-복귀시킬-경로와-반대-경로를-고정했다)에서 입력과 검증 범위를 확인한다.
-
 ## R7274 한 기록만 제외하는 규칙은 오류가 남은 조건에서 이득을 얻었지만 전체 점수는 낮았다
 
 [실험 기록](experience-trust-followup.md#r7274-한-기록만-제외하는-규칙은-오류가-남은-조건에서-이득을-얻었지만-전체-점수는-낮았다)에서 입력과 검증 범위를 확인한다.
@@ -9507,6 +9503,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R7275 국소 수정 뒤 선택이 복원됐고 두 기록이 모두 정확할 때의 손해가 확인됐다
 
 [실험 기록](experience-trust-followup.md#r7275-국소-수정-뒤-선택이-복원됐고-두-기록이-모두-정확할-때의-손해가-확인됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7276 표기 변경 시 두 기록을 복귀시킬 경로와 반대 경로를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7276-표기-변경-시-두-기록을-복귀시킬-경로와-반대-경로를-고정했다)에서 입력과 검증 범위를 확인한다.
 
 ## R7277 정정 시 둘 다 복귀시키면 일부 손실만 줄었다
 
@@ -9531,6 +9531,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R7282 네 직접 설정의 정수 혼합과 각 표기의 확률을 고정했다
 
 [실험 기록](experience-trust-followup.md#r7282-네-직접-설정의-정수-혼합과-각-표기의-확률을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7283 Qwen에서 기록마다 같은 선택을 유지하면 1%p에 도달할 수 없다
+
+[실험 기록](experience-trust-followup.md#r7283-qwen에서-기록마다-같은-선택을-유지하면-1p에-도달할-수-없다)에서 입력과 검증 범위를 확인한다.
+
+## R7284 독립적인 정수 계산으로 기록별 상한을 확인했다
+
+[실험 기록](experience-trust-followup.md#r7284-독립적인-정수-계산으로-기록별-상한을-확인했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -12167,7 +12175,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7266 without modifying committed files.
+# Recompute R6879–7284 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -12233,22 +12241,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_livevalue_run.py gemma "$GEMMA_DIR" research/results "$NEW_LIVEVALUE_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_queryshift_run.py qwen "$QWEN_DIR" research/results "$NEW_QUERYSHIFT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_queryshift_run.py gemma "$GEMMA_DIR" research/results "$NEW_QUERYSHIFT_GEMMA_OUT"
-python research/evaluations/rtm_repair_reweigh_data.py
-python research/evaluations/rtm_repair_retake_policy.py
-python research/evaluations/rtm_repair_retake_score.py
-python research/evaluations/rtm_repair_retake_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reweigh_run.py qwen "$QWEN_DIR" research/results "$NEW_REWEIGH_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reweigh_run.py gemma "$GEMMA_DIR" research/results "$NEW_REWEIGH_GEMMA_OUT"
-python research/evaluations/rtm_repair_reweigh_policy.py
-python research/evaluations/rtm_repair_recommit_policy.py
-python research/evaluations/rtm_repair_reweigh_score.py
-python research/evaluations/rtm_repair_reweigh_verify.py
-python research/evaluations/rtm_repair_recommit_score.py
-python research/evaluations/rtm_repair_recommit_verify.py
-python research/evaluations/rtm_repair_twosided_policy.py
-python research/evaluations/rtm_repair_twosided_score.py
-python research/evaluations/rtm_repair_twosided_verify.py
-python research/evaluations/rtm_repair_smallmix_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

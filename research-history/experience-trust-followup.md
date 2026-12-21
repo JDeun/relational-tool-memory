@@ -49841,3 +49841,15 @@ R7280에서 미정이었던 Qwen 기록별 선택 하나를 대상으로 한다.
 Qwen에서 같은 도구와 언어의 여덟 질문을 한 묶음으로 계산했다. R7279의 선택 빈도와 82개 설정별 두 배 점수 차이를 보관했다. 경로의 확률은 분모 10³⁶인 정수 비율로 표현했다. 새로 학습한 가중치나 별도 평가 표본은 없다.
 
 [계산 코드](../research/evaluations/rtm_repair_smallmix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7282-prefix-repair-smallmix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7282-prefix-repair-smallmix-policy.npz)
+
+### R7283 Qwen에서 기록마다 같은 선택을 유지하면 1%p에 도달할 수 없다
+
+고정한 네 직접 설정의 기약 정수 비율 4,195개를 대조했다. 배율 인덱스 29·30·40·70에 각각 2·4·1·1을 배정한 혼합에서 내부가 앞설 수 있는 폭은 0.836298%p 미만이었다. 이 한 가지 혼합만으로도 각 직접 설정을 모두 1%p 이기는 기록별 선택은 불가능하다. R7279에서 얻은 고정 정책의 하한과 상한 차이는 0.0081%p 미만이다.
+
+[계산 코드](../research/evaluations/rtm_repair_smallmix_score.py) · [실험 정보](../research/results/rtm-autoresearch-7283-prefix-repair-smallmix-score.json) · [원본 배열](../research/results/rtm-autoresearch-7283-prefix-repair-smallmix-score.npz)
+
+### R7284 독립적인 정수 계산으로 기록별 상한을 확인했다
+
+정답을 아는 가상 정책의 공통 우위에 대해 고정 정책으로 보인 하한은 25274848842485156727989815129/3051757812500000000000000000000이고 혼합 대조로 보인 상한은 24923617082869084867521737/2980232238769531250000000000이다. 두 값은 비율이며 100을 곱하면 %p다. 모형의 실제 표결과 검사 결정은 R7273에서 고정한 그대로다. 확률 합과 점수 차이를 분수로 다시 계산했다. 최적 비율을 찾을 필요 없이 이 한 대조로 상한이 1/100보다 작음을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_smallmix_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7284-prefix-repair-smallmix-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7284-prefix-repair-smallmix-verify.npz)
