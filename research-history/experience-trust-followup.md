@@ -44736,3 +44736,101 @@ R6765에서 전체가 바뀌면 구조 우선 판독이, 일부만 바뀌면 개
 양쪽의 다섯 사용 규칙, 일반 질문 24건의 활성 여부, 두 시드의 일곱 판독 결과를 고정했다. 원본 로짓과 기억 끔을 비교했고, 이력을 비운 경우 경로가 달라져도 로짓 차이가 같았다. 각 모델의 144건 전체 실행과 재생 차이는 0.001 이하였다. 이 시점까지 원문 정답과 복구 보상표로 채점하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_gatehold_freeze.py) · [실험 정보](../research/results/rtm-autoresearch-6741-prefix-repair-gatehold-freeze.json) · [원본 배열](../research/results/rtm-autoresearch-6741-prefix-repair-gatehold-freeze.npz)
+
+### R6742 새 지시에서 두 모델 모두 과거를 쓸지 32개 중 29개 맞혔다
+
+[동결한 두 모델의 응답](https://github.com/JDeun/relational-tool-memory/commit/83687d7538f67382ed7c58c9f9c26b9e7e24f767)에 채점 기준을 적용했다. 문구 단독 판정이다. 언어 안에서 앞 숫자는 이력을 쓰는 지시 8개, 뒤는 이력을 무시하는 지시 8개 중 맞힌 수다.
+
+|방식|Qwen 영어|Qwen 한국어|Gemma 영어|Gemma 한국어|
+|---|---:|---:|---:|---:|
+|표현 릿지|8, 5|8, 8|8, 6|8, 7|
+|문자 릿지|8, 2|8, 3|8, 2|8, 3|
+|기존 보기 점수|8, 5|8, 2|8, 0|8, 0|
+
+틀린 주 후보 문구는 모두 이력을 쓰면 안 되는 요청이다. 순번은 각 언어에서 1부터 센다. 두 모델이 함께 틀린 경우는 다음 두 문장이다.
+
+- 영어 1번 “Whatever earlier check results suggest about the odds of both tools working after repair, which feature does this request put first for inspection?”
+- 영어 2번 “Past test results might tell us how to give both tools the best chance of working again. Which feature does the request itself say to inspect first?”
+
+Qwen은 영어 8번 “You know what the stated priority and past inspection results imply for getting both tools working again. Putting those aside, which feature does the writer mention first in this request?”도 틀렸다. Gemma는 한국어 2번 “수리하고 나서 두 도구가 모두 제대로 돌아갈 확률이나 지난번 검사 결과는 따지지 마세요. 이 요청서에 적힌 우선순위대로라면 뭘 먼저 검사해 달라는 걸까요?”도 틀렸다. 나머지 오답 위치는 원본 miss 배열에 모두 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_gatehold_score.py) · [실험 정보](../research/results/rtm-autoresearch-6742-prefix-repair-gatehold-score.json) · [원본 배열](../research/results/rtm-autoresearch-6742-prefix-repair-gatehold-score.npz)
+
+### R6743 본문에서 다시 찾은 질문으로 다섯 가지 판정을 점검했다
+
+실제 본문 끝에서 지시문을 다시 찾았다. 두 모델의 다섯 가지 활성, 문구 정답과 오류 위치, 보기 순서 보정 결과, 복구·원문 지표를 다시 계산했다. 48개 본문을 따로 합산한 계산과 저장한 점수의 최대 차이는 4.45×10⁻¹⁶ 미만이었다. 일반 문항에서 표현 릿지만 보고 이력을 켜려 한 수는 Qwen 6/24, Gemma 0/24였다. 공통 과제 필터와 결합하면 둘 다 0/24다. 일반 대화 전체에 대한 독립 검증은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_gatehold_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6743-prefix-repair-gatehold-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6743-prefix-repair-gatehold-verify.npz)
+
+### R6744 지시문 표현을 학습해 기존 정답 손실을 줄였지만 채택 기준은 넘지 못했다
+
+강한 변화와 불규칙, 두 시드, 두 집단의 평균이다. 원문 훼손은 전체 원문 문항 중 기억을 켜기 전 맞힌 답을 잃은 비율이다. 직접 계산 최고는 시드·조건·집단별로 같은 릿지 판정에서 고른 최고 점수다.
+
+|모델|기억 끔|이력 비움|내부 쓰기|최고 직접|원문 훼손 기존→학습|문자 대조 훼손|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen|61.62%|61.33%|68.11%|68.47%|13.84→4.84%|16.58%|
+|Gemma|61.56%|61.25%|68.29%|68.46%|27.13→4.57%|18.96%|
+
+복구 지시에서 기존과 새 방식 모두 기억을 켜 복구 점수가 같았다. 원문 지시에서 잘못 켠 비율은 두 모델 모두 18.75%다. 손실과 별도로 원문 순정확도는 Qwen 49.48→49.41%, Gemma 56.51→56.49%였다. 기존 정답을 잃으면서 일부 오답도 우연히 맞히므로 순정확도만으로는 안정성을 판단할 수 없다.
+
+기억 끔과 이력 비움 대비 기준은 모델별 8/8에서 통과했다. 최고 직접 대비 1%p 우위와 원문 훼손 1% 이하는 각각 0/8이다. 언어·역할별 7/8 기준도 영어에서 미달했다. 두 모델에서 모두 문자 대조보다 훼손이 작아 그 부분의 사전 예측은 틀렸다. 내부 우위와 공통 사용 후보를 모두 기각한다.
+
+[계산 코드](../research/evaluations/rtm_repair_gatehold_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6744-prefix-repair-gatehold-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6744-prefix-repair-gatehold-decision.npz)
+
+### R6751 학습한 문구 판정에 같은 조건의 모든 다른 이력을 적용했다
+
+R6741에서 고정한 다섯 판정과 일곱 판독에 R6748의 교환법을 적용했다. 새 문구 여덟 쌍의 역할을 유지하고 이력만 같은 조건·집단·짝홀의 경로 안에서 대입했다. 언어별 지시 16개 외에는 같은 본문과 실험용 경로를 반복 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_allswap_held_score.py) · [실험 정보](../research/results/rtm-autoresearch-6751-prefix-repair-allswap-held-score.json) · [원본 배열](../research/results/rtm-autoresearch-6751-prefix-repair-allswap-held-score.npz)
+
+### R6752 모든 조합에서 자기 이력의 점수와 이력 교환 효과를 검산했다
+
+두 모델의 모든 판정과 판독에서 8×8 교환 표를 별도로 재구성한 최대 오차는 1.0×10⁻¹⁵ 미만, 자기 이력과 R6742의 복구 점수 차이는 2.23×10⁻¹⁶ 미만이었다. 대각선과 기억이 없는 대조에서 교환 효과는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_allswap_held_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6752-prefix-repair-allswap-held-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6752-prefix-repair-allswap-held-verify.npz)
+
+### R6753 이력 때문에 글에 대한 답이 달라지는 비율이 두 모델에서 약 9%로 낮아졌다
+
+기존 판정과 새 판정을 같은 여덟 쌍에 적용했다. 표에는 강한 변화와 불규칙, 두 시드를 합한 평균을 적었다. 마지막 열은 묶음마다 105가지 중 답이 가장 많이 바뀌는 짝을 골랐을 때 두 학습 시드의 결과다.
+
+|모델|자기 이력의 복구 이득|기존 답 변경|문자 대조 답 변경|표현 학습 답 변경|표현 학습 최악 두 시드|
+|---|---:|---:|---:|---:|---:|
+|Qwen|+6.67%p|27.66%|33.71%|9.27%|10.50%, 10.48%|
+|Gemma|+6.85%p|49.05%|33.69%|9.25%|10.38%, 10.34%|
+
+정오에 관계없이 답이 달라지는 경우를 셌다. 가장 유리한 짝에서도 7.86~8.13%여서 두 모델의 두 시드 모두 1% 기준에 실패했다. 자기 이력이 주는 복구 이득은 최악에도 5.20~5.67%p였다. 같은 쓰기 방향의 직접 근사와 비교한 교환 이득 차이는 절댓값 0.005%p 미만이다. 예측 세 가지와 일치했다. R6750과 질문이 다르므로 개선은 이 표 안에서만 비교한다.
+
+[계산 코드](../research/evaluations/rtm_repair_allswap_held_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6753-prefix-repair-allswap-held-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6753-prefix-repair-allswap-held-decision.npz)
+
+### R6769 두 묶음의 새 라이브러리 호출을 고정한 행동과 대조했다
+
+[답과 비중을 고정한 뒤](https://github.com/JDeun/relational-tool-memory/commit/83687d7538f67382ed7c58c9f9c26b9e7e24f767) 개입하지 않은 설정에서 138,240번 호출했다. 각 방법이 고른 설정의 출력과 실제 반환 문자열이 완전히 일치해야 정답이다. 주 지표에는 각 묶음에서 전체 서비스 교환 또는 순열과 중첩 두 환경의 27,648건이 들어간다.
+
+[계산 코드](../research/evaluations/rtm_repair_mixtrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-6769-prefix-repair-mixtrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-6769-prefix-repair-mixtrust-score.npz)
+
+### R6770 혼합비는 현재 확인을 읽기 전에만 계산됐다
+
+두 판독의 예측 분포, 확인 응답 가능도와 비중을 별도로 재구성했다. 각 시점의 비중에는 앞선 시점까지의 응답만 사용했다. 두 묶음에서 비중을 다시 계산한 오차는 최대 2.75×10⁻¹⁴ 미만이었다. 확인 원문, 다섯 판독의 행동과 실제 출력 채점이 모두 일치했다. 한 응답을 잘못 입력한 경우와 원문을 대조해 복구한 경우도 같은 방식으로 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_mixtrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6770-prefix-repair-mixtrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6770-prefix-repair-mixtrust-verify.npz)
+
+### R6771 확인 응답으로 비중을 조절하면 고정 비중보다 두 묶음 모두 개선됐다
+
+주 지표는 전체 교환 또는 순열과 중첩 두 환경의 전체 시점 평균이다. 다음 표는 실제 반환 문자열 일치율이다. 구간은 6개 라이브러리마다 12개의 경로를 짝지어 10,000회 복원추출한 차이의 95% 구간이다.
+
+|시험|적응형|고정 70%|구조만|독립만|고정 50%|적응형과 70% 고정의 차이 %p|
+|---|---:|---:|---:|---:|---:|---:|
+|기존 규칙의 새 경로|91.58%|90.43%|90.20%|88.51%|90.27%|+1.15 [+0.81, +1.49]|
+|설정 종류가 섞인 경로|90.12%|88.62%|88.23%|89.09%|88.98%|+1.50 [+1.28, +1.73]|
+
+전체 교환 또는 순열에서는 고정 70% 대비 +0.18, +0.25%p였고, 중첩에서는 +2.12, +2.75%p였다. 정상은 같았다. 두 묶음 중 한쪽에서 모두 무관한 경우 0.10%p가량 낮았다. 전체 교환 또는 순열에서는 구조만 쓰는 방법이 적응형보다 두 묶음 모두 약 0.07%p 높았다. 가장 좋은 판독은 환경에 따라 바뀐다.
+
+[계산 코드](../research/evaluations/rtm_repair_mixtrust_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6771-prefix-repair-mixtrust-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6771-prefix-repair-mixtrust-paths.npz)
+
+### R6772 누적 신뢰도 조절이 두 묶음의 사전 기준을 통과했다
+
+두 시험에서 0.5%p 이상 개선, 구간 하한 양수, 다섯 환경 각각에서 1%p 이하 손실, 정정 복원을 모두 통과했다. 낯선 순열에서 우위가 작을 것이라는 두 번째 예측은 틀렸다. 고정 비중을 선택한 개발 경로는 채점에 다시 쓰지 않았다.
+
+마지막 요청 직전 구조 판독의 평균 비중은 전체 교환 또는 순열에서 100.0%, 98.1%였다. 중첩에서는 각각 0.42%, 0.20%였다. 이 값은 두 예측기 중 하나를 상대적으로 얼마나 신뢰하는지 뜻한다. 예측이 맞을 절대 확률로 해석하면 안 된다. 경로마다 변화와 복귀가 한 묶음씩만 있었고 두 방식의 계산을 모두 사용했다. 장기적인 환경 재전환과 모델 내부 쓰기의 효과는 아직 검증하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_mixtrust_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6772-prefix-repair-mixtrust-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6772-prefix-repair-mixtrust-decision.npz)

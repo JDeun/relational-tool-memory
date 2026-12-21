@@ -7452,6 +7452,46 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6741-두-모델의-원문과-복구-선택을-함께-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6742 새 지시에서 두 모델 모두 과거를 쓸지 32개 중 29개 맞혔다
+
+[실험 기록](experience-trust-followup.md#r6742-새-지시에서-두-모델-모두-과거를-쓸지-32개-중-29개-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R6743 본문에서 다시 찾은 질문으로 다섯 가지 판정을 점검했다
+
+[실험 기록](experience-trust-followup.md#r6743-본문에서-다시-찾은-질문으로-다섯-가지-판정을-점검했다)에서 입력과 검증 범위를 확인한다.
+
+## R6744 지시문 표현을 학습해 기존 정답 손실을 줄였지만 채택 기준은 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r6744-지시문-표현을-학습해-기존-정답-손실을-줄였지만-채택-기준은-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R6751 학습한 문구 판정에 같은 조건의 모든 다른 이력을 적용했다
+
+[실험 기록](experience-trust-followup.md#r6751-학습한-문구-판정에-같은-조건의-모든-다른-이력을-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R6752 모든 조합에서 자기 이력의 점수와 이력 교환 효과를 검산했다
+
+[실험 기록](experience-trust-followup.md#r6752-모든-조합에서-자기-이력의-점수와-이력-교환-효과를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R6753 이력 때문에 글에 대한 답이 달라지는 비율이 두 모델에서 약 9%로 낮아졌다
+
+[실험 기록](experience-trust-followup.md#r6753-이력-때문에-글에-대한-답이-달라지는-비율이-두-모델에서-약-9로-낮아졌다)에서 입력과 검증 범위를 확인한다.
+
+## R6769 두 묶음의 새 라이브러리 호출을 고정한 행동과 대조했다
+
+[실험 기록](experience-trust-followup.md#r6769-두-묶음의-새-라이브러리-호출을-고정한-행동과-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R6770 혼합비는 현재 확인을 읽기 전에만 계산됐다
+
+[실험 기록](experience-trust-followup.md#r6770-혼합비는-현재-확인을-읽기-전에만-계산됐다)에서 입력과 검증 범위를 확인한다.
+
+## R6771 확인 응답으로 비중을 조절하면 고정 비중보다 두 묶음 모두 개선됐다
+
+[실험 기록](experience-trust-followup.md#r6771-확인-응답으로-비중을-조절하면-고정-비중보다-두-묶음-모두-개선됐다)에서 입력과 검증 범위를 확인한다.
+
+## R6772 누적 신뢰도 조절이 두 묶음의 사전 기준을 통과했다
+
+[실험 기록](experience-trust-followup.md#r6772-누적-신뢰도-조절이-두-묶음의-사전-기준을-통과했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9971,6 +10011,16 @@ python research/evaluations/rtm_repair_mixtrust_data.py
 python research/evaluations/rtm_repair_mixtrust_predict.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_gatehold_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_gatehold_freeze.py
+python research/evaluations/rtm_repair_gatehold_score.py
+python research/evaluations/rtm_repair_gatehold_verify.py
+python research/evaluations/rtm_repair_gatehold_decision.py
+python research/evaluations/rtm_repair_allswap_held_score.py
+python research/evaluations/rtm_repair_allswap_held_verify.py
+python research/evaluations/rtm_repair_allswap_held_decision.py
+python research/evaluations/rtm_repair_mixtrust_score.py
+python research/evaluations/rtm_repair_mixtrust_verify.py
+python research/evaluations/rtm_repair_mixtrust_paths.py
+python research/evaluations/rtm_repair_mixtrust_decision.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
