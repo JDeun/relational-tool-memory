@@ -30,3 +30,13 @@ class Stability(unittest.TestCase):
         np.testing.assert_array_equal(f["state"][..., 0, :], expected)
         with self.assertRaises(ValueError):
             p.decide(q, posterior * 0, m)
+
+    def test_rule_against_posterior_grid(self):
+        # Include zero-mass endpoints and both analytic decision boundaries.
+        for c in np.unique(np.r_[np.linspace(0, 1, 101), 0.375]):
+            q = np.unique(np.r_[np.linspace(0, 1, 1001), 5 / (13 - 8 * c)])
+            for a, b in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+                r, s = np.full_like(q, a), np.full_like(q, b)
+                posterior = p.old.posterior(q, 0, r, s, c)
+                decision = posterior @ (p.H == 1) < 0.5 - p.EPS
+                np.testing.assert_array_equal(p.switch(q, c, r, s), decision)

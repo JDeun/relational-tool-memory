@@ -9148,6 +9148,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7186-답변-직전-결합을-시험할-새-연산-여덟-쌍과-44단계를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7187 Qwen에서 같은 과거를 두고 사례 신호의 방향과 결합을 바꿨다
+
+[실험 기록](experience-trust-followup.md#r7187-qwen에서-같은-과거를-두고-사례-신호의-방향과-결합을-바꿨다)에서 입력과 검증 범위를 확인한다.
+
+## R7188 Gemma에서 두 관계 점수의 결합과 국소 복원을 같은 순서로 측정했다
+
+[실험 기록](experience-trust-followup.md#r7188-gemma에서-두-관계-점수의-결합과-국소-복원을-같은-순서로-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7189 새 도구의 두 내부 후보와 대조의 선택을 채점 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r7189-새-도구의-두-내부-후보와-대조의-선택을-채점-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7192 기록에 오류가 있을 때의 일곱 검사 규칙과 교정 뒤 판정을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7192-기록에-오류가-있을-때의-일곱-검사-규칙과-교정-뒤-판정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7195 다음 검사를 할 가치가 있는지 결정하는 규칙을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7195-다음-검사를-할-가치가-있는지-결정하는-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7198 반복률 가정에 민감한 정정을 보류하는 두 문턱을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7198-반복률-가정에-민감한-정정을-보류하는-두-문턱을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11840,6 +11864,12 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_querybank_run.py qwen "$QWEN_DIR" research/results "$NEW_QUERYBANK_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_querybank_run.py gemma "$GEMMA_DIR" research/results "$NEW_QUERYBANK_GEMMA_OUT"
 python research/evaluations/rtm_repair_latepair_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py qwen "$QWEN_DIR" research/results "$NEW_LATEPAIR_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_latepair_run.py gemma "$GEMMA_DIR" research/results "$NEW_LATEPAIR_GEMMA_OUT"
+python research/evaluations/rtm_repair_latepair_policy.py
+python research/evaluations/rtm_repair_latetrust_policy.py
+python research/evaluations/rtm_repair_stopaudit_policy.py
+python research/evaluations/rtm_repair_guardedit_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

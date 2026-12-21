@@ -49050,3 +49050,39 @@ R7186의 예측 채점 전에 등록한다. R7192의 확인된 기준 32회와 �
 
 - 기존 규칙에서 두 검사 모두 기록과 어긋나면 사전 확률이 퇴화하지 않는 한 c가 3/8 미만일 때만 양쪽을 바꿀 것으로 예상한다. 한 번만 어긋나면 두 입력이 같은 방향이라는 확률 q가 5/(13−8c)보다 낮을 때 어긋난 쪽만 바뀔 것으로 예상한다. 동점과 수치 오차에는 R7162의 10⁻¹² 기준을 유지한다. 두 조건과 5개 c, 관측된 q, 각 기준 검사 횟수에서의 일치를 따로 검산한다.
 - 처음 두 기록이 모두 정확한 분포에서 평균 c 방식의 잘못된 변경을 절반 이상 줄이고, 주 분포에서 최종 오표기 증가가 0.5%p 이하여야 한다. 각 내부 후보 u+e와 d+ed별로 두 모델에서 주 분포 정답률 하락이 0.5%p 이내이고, 처음 두 표기가 맞을 때 정답률이 1%p 이상 늘며, 주 분포의 같은 검사와 교정을 쓴 직접 계산 최고보다 1%p 이상 높아야 모델 개선을 인정한다. 모두 반복률 다섯 값 균등 평균을 쓴다. R7191 물리 검사를 요구한다. 보류는 정상 기록을 보호하겠지만 일부 오류도 그대로 둘 것으로 예상한다.
+
+### R7187 Qwen에서 같은 과거를 두고 사례 신호의 방향과 결합을 바꿨다
+
+GB10에서 Qwen3.5 0.8B Base를 고정하고 12번 블록에서 읽어 22번 블록의 마지막 토큰에 개입했다. 44단계에서 128문항의 두 표시 순서를 모두 실행했다. 이 비교를 위한 순전파는 11,264행이다. 과거 인코딩 192행과 일반 질문 전후 검사 48행은 별도다. 수집 시간은 약 458초였다. 원본과 메타데이터의 해시를 GB10과 로컬에서 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_latepair_run.py) · [실험 정보](../research/results/rtm-autoresearch-7187-prefix-repair-latepair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7187-prefix-repair-latepair-qwen.npz)
+
+### R7188 Gemma에서 두 관계 점수의 결합과 국소 복원을 같은 순서로 측정했다
+
+Gemma 4 E2B의 14번 블록에서 읽고 33번 블록에 썼다. 같은 과거와 요청을 Qwen과 같은 단계, 같은 상대 크기로 처리했다. 수집 시간은 약 452초였다. 두 모델에서 원래 가중치 버전이 바뀌지 않았는지와 모든 출력이 유한한지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_latepair_run.py) · [실험 정보](../research/results/rtm-autoresearch-7188-prefix-repair-latepair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7188-prefix-repair-latepair-gemma.npz)
+
+### R7189 새 도구의 두 내부 후보와 대조의 선택을 채점 전에 고정했다
+
+이전 50개 방식의 선택과 네 표기 상태에서의 68개 방식을 고정했다. 정확한 표기에서는 두 묶음을 합친 118개 열을 비교한다. 두 묶음에는 중복되는 대조가 있다. 오류를 적용할 때의 68개는 내부 8종과 직접 60종이다. 직접 대조는 중립 입력의 중간 상태로부터 사례 신호를 다시 계산한다. [두 판독의 대조](../tests/test_repair_latepair_pipeline.py)는 CPU 합성 모델의 44단계 전체를 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_latepair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7189-prefix-repair-latepair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7189-prefix-repair-latepair-policy.npz)
+
+### R7192 기록에 오류가 있을 때의 일곱 검사 규칙과 교정 뒤 판정을 고정했다
+
+[실제 함수](../research/evaluations/rtm_repair_latepair_tools.py)로 과거 입력의 두 가지 응답을 확인했다. 각 기록의 현재 표기와 관측된 출력의 일치만 사용한다. 검사 결과를 얻는 데 드는 비용과 판독 방법의 차이를 분리하기 위해 68종에 같은 교정을 적용한다. 과거 오류와 검사 의존성은 R7160의 분포를 그대로 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_latetrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7192-prefix-repair-latetrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7192-prefix-repair-latetrust-policy.npz)
+
+### R7195 다음 검사를 할 가치가 있는지 결정하는 규칙을 고정했다
+
+각 표기가 잘못될 확률을 두 표기에 걸쳐 평균한다. 검사로 얻을 다음 관측별 최저 손실을 확률로 평균해, 검사 생략 시의 손실과 비교한다. 마지막 검사부터 역순으로 계산했다. 검사 한 번의 가격을 0, 0.01, 0.04로 두고 가운데 값을 주 조건으로 고정했다. 검사하지 않으면 표기를 보존한다. 둘째 검사를 생략할 때는 첫 응답만으로 교정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_stopaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7195-prefix-repair-stopaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7195-prefix-repair-stopaudit-policy.npz)
+
+### R7198 반복률 가정에 민감한 정정을 보류하는 두 문턱을 고정했다
+
+기준 검사에서 얻은 반복률 분포를 사용한다. 평균 반복률에서 정정을 권한 경우에만 다섯 반복률 각각에서의 결정을 추가로 확인한다. 정정을 권한 경우의 기준 검사 확률을 더해 75% 또는 90% 이상일 때 실행한다. 후자가 주 후보다. 두 검사 결과를 알기 전에 기준 검사만으로 정한 가중치를 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_guardedit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7198-prefix-repair-guardedit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7198-prefix-repair-guardedit-policy.npz)

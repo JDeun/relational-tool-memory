@@ -19,8 +19,8 @@ DEST = file(7198, "policy")
 def switch(q, c, r, s):
     """Return decisions in first-observed then second-observed order.
 
-    Errors in units of 1/25 have weights A, B, B, D. A-B and B-D
-    need not be positive, but A-D is always 15. Normalize only for
+    Errors in units of 1/25 have weights A, B, B, D. The difference
+    A-D is always 15. Normalize only for
     the numerical tie convention. At a zero-probability endpoint
     cancel the common factor as in the original posterior.
     """
