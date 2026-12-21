@@ -50589,3 +50589,17 @@ R7361에서 첫 표에서 가장 좋았던 직접 계산을 새 표에 그대로
 표마다 다른 표의 점수를 넘기지 않고 평균이 가장 높은 방식과 각 연산 최고 대비 가장 큰 격차가 최소인 방식을 선택했다. 각 모델에서 출발 표의 최고에 동률이거나 0.5·1%p 이내인 후보 집합을 함께 고정했다. [비교 계획](https://github.com/JDeun/relational-tool-memory/commit/4f9beb2c4163a08e225293bc3d7499aaea310c52)은 두 시험을 채점한 뒤 등록했다.
 
 [계산 코드](../research/evaluations/rtm_repair_ruletransfer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7366-prefix-repair-ruletransfer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7366-prefix-repair-ruletransfer-policy.npz)
+
+### R7367 직접 대조를 고르는 기준과 시험 방향에 따라 내부 우위가 달라졌다
+
+[출발 표만 사용한 선택](https://github.com/JDeun/relational-tool-memory/commit/96f43614751ae31e28f8b34362a595af5e68eada)에서 연산별 최고와의 최대 차이를 줄이면 첫 표에서 Qwen 118번, Gemma 138번이 선택됐다. 새 표에서 내부 쓰기와의 차이는 각각 내부 기준 +0.278%p와 +0.914%p였다. 표 전체 평균으로 고른 직접 대조 대비 +1.205%p와 +3.510%p보다 작았고 두 모델 모두 연산 제외 조건도 통과하지 못했다. 반대로 새 표에서 골라 첫 표에 적용하면 두 선택 기준 모두 Qwen 116번, Gemma 108번이었다. 내부 쓰기는 각각 −0.104%p와 −0.061%p였다.
+
+첫 표 최고와 0.5%p 이내인 후보 중 새 표에서 내부 성적 이상인 것은 Qwen 71개 중 23개, Gemma 37개 중 하나였다. 반대로 골랐을 때는 48개 중 46개와 25개 중 하나였다. 같은 표결을 하는 후보도 있으므로 개수를 독립 반복으로 보지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruletransfer_score.py) · [실험 정보](../research/results/rtm-autoresearch-7367-prefix-repair-ruletransfer-score.json) · [원본 배열](../research/results/rtm-autoresearch-7367-prefix-repair-ruletransfer-score.npz)
+
+### R7368 두 방향의 선택과 결합 신호 자체에 대한 내부 쓰기의 이득과 손실을 따로 계산했다
+
+[독립 계산](../research/evaluations/rtm_repair_ruletransfer_check.py)으로 각 출발 표에서 고른 방식과 반대편의 이득, 연산 제외 판정과 후보 성적 범위를 대조했다. 모델에 쓰는 것과 같은 신호를 두 표시 순서에 맞춰 평균한 뒤 부호만 사용하는 250번에 대해 내부 쓰기가 더 잘한 경우와 더 못한 경우를 문항별로 분해했다. 첫 표에서 Qwen은 +0.521%p와 −0.625%p, Gemma는 +0.417%p와 −0.521%p였다. 새 표에서는 +0.885%p와 −0.474%p, +0.914%p와 0이었다. 동점은 반점으로 계산했다. 두 시험에서 내부 쓰기만으로 일관되게 얻는 이득은 확인되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_ruletransfer_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7368-prefix-repair-ruletransfer-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7368-prefix-repair-ruletransfer-verify.npz)
