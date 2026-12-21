@@ -8560,6 +8560,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7039-두-종류의-기록에-따른-실제-선택과-직접-계산-대조를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7040 연결 충돌을 골라 검사하는 이득과 단순한 내부 교환의 상한을 분리했다
+
+[실험 기록](experience-trust-followup.md#r7040-연결-충돌을-골라-검사하는-이득과-단순한-내부-교환의-상한을-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R7041 대칭적인 두 연결에서 내부 교환은 고정 방식 둘의 산술평균이었다
+
+[실험 기록](experience-trust-followup.md#r7041-대칭적인-두-연결에서-내부-교환은-고정-방식-둘의-산술평균이었다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11195,7 +11203,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–7035 without modifying committed files.
+# Recompute R6879–7041 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -11225,10 +11233,8 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_langpair_run.py gemma "$GEMMA_DIR" research/results "$NEW_LANGUAGE_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_plainbind_run.py qwen "$QWEN_DIR" research/results "$NEW_PLAIN_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_plainbind_run.py gemma "$GEMMA_DIR" research/results "$NEW_PLAIN_GEMMA_OUT"
-python research/evaluations/rtm_repair_aliasbind_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_aliasbind_run.py qwen "$QWEN_DIR" research/results "$NEW_ALIAS_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_aliasbind_run.py gemma "$GEMMA_DIR" research/results "$NEW_ALIAS_GEMMA_OUT"
-python research/evaluations/rtm_repair_aliasbind_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
