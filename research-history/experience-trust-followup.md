@@ -46767,3 +46767,19 @@ R6970의 64문항과 실제 두 백본의 판독을 고정한다. 경로는 캐�
 네 쌍에서 가능한 81개 관측열에 대해 일곱 규칙이 사용한 쌍 수와 신뢰도의 부호 및 크기를 저장했다. 사용하지 않은 이후의 결과가 바뀌어도 중단 시점과 추정은 같았다. 방향을 보류하거나 완전히 신뢰할 때의 선택은 R6970과 모두 일치했다. 부동소수점에서 ±0.8 근방의 두 표현은 2.23×10⁻¹⁶ 미만 차이였고 각각의 선택은 같았다. 아래 계산에는 두 표현을 모두 남겼다.
 
 [계산 코드](../research/evaluations/rtm_repair_anchortrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6973-prefix-repair-anchortrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6973-prefix-repair-anchortrust-policy.npz)
+
+### R6974 일찍 멈추면 검사가 줄지만 과거 경로가 바뀌었을 때 손해가 컸다
+
+기준 환경에서 첫 반응만 보고 멈추면 추가 검사 평균 3.382회, 경로 구별 88.65%, 브라이어 점수 0.10506이었다. 95% 확신에서 멈추면 6.386회, 90.95%, 0.06604로 바뀌었다. 네 쌍 전체의 사후 평균을 쓰면 8회, 90.95%, 0.06567이었다. 최대 대비 20.17% 절약했고 주 판독은 전체 대비 Qwen −0.0046%p와 Gemma +0.0020%p 차이에 그쳤다. 주 판독이 같은 시점에서 부호만 쓸 때보다 Qwen 0.11%p 높고 Gemma 0.14%p 낮아 확률 점수 개선과 최종 예측 개선은 달랐다.
+
+초기 두 쌍과 실제 경로가 반대이면 주 규칙의 경로 구별은 46.50%였다. 최근 두 쌍만 쓰면 82.65%였다. 내부 설정 적중률은 Qwen 61.69%에서 65.42%, Gemma 60.98%에서 64.66%로 바뀌었다. 전부 반대 표기인 환경에서는 주 규칙 56.85%, 56.26%로 보류 62.70%, 61.87%보다 낮았다. 공통 오류 35%에서는 경로 구별 64.49%였지만 브라이어 점수 0.31626으로 보류 0.25보다 나빴다.
+
+기준 환경에서 주 규칙의 내부 적중률은 66.08%, 65.50%였고, 같은 중단을 적용한 최고 대조는 68.46%, 68.39%였다. 각각 별도 도구 선택 질문과 내부 쓰기 없는 두 순서의 판독이었다. 기능을 하나씩 제외한 비교에서도 내부 고유 이득 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchortrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-6974-prefix-repair-anchortrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-6974-prefix-repair-anchortrust-score.npz)
+
+### R6975 독립 오류와 공통 오류를 정수 가중치로 생성해 중단 시점과 결정을 검산했다
+
+네 쌍의 반응과 표기 교환을 별도로 열거하고 관측한 접두 구간이 같은 모든 이력의 질량을 합쳤다. 사후 추정값, 중단 시점, 브라이어 점수, 호출 비용, 선택 399,360개와 문항별 기대 적중률 81,536개를 검산했다. 최대 오차는 3.56×10⁻¹⁵ 미만이었다. 문항별 기대값은 같은 64문항에서 규칙과 환경을 바꾸어 얻었다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchortrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6975-prefix-repair-anchortrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6975-prefix-repair-anchortrust-verify.npz)
