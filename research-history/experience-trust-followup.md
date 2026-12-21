@@ -46881,3 +46881,21 @@ R6983에서는 네 쌍 중 세 쌍이 낡으면 최근부터 확인해도 보류
 검사 비용에 맞는 부분 관측 667개에서 중단과 가능한 검사 하나씩의 비용을 비교했다. 과거 네 쌍과 새 두 쌍의 반응 729개 조합에서 규칙별로 사용한 관측 순서와 신뢰도를 남겼다. 43개 신뢰도 값에 대한 두 모델의 선택을 고정했다. 이전 규칙과 공통인 신뢰도에서 선택이 R6982와 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_livepair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6985-prefix-repair-livepair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6985-prefix-repair-livepair-policy.npz)
+
+### R6986 과거 전체가 틀릴 위험을 높이면 새 검사만 선택했다
+
+설계 환경에서는 새 한 쌍을 확인하고 반응하면 95% 확률로 그 방향을 믿었다. 반응이 없을 때만 두 번째 새 쌍을 확인하며 둘 다 조용하면 보류했다. 평균 관측 5.71회로 경로 구별 86.73%, 비용 포함 손실 0.11327을 얻었다. 과거만 허용한 최적화의 손실은 0.23221, 새 검사만 허용하면 0.11327이었다. 두 출처를 함께 열어 둔 이득은 없었다. 네 쌍 모두 과거인 조건을 상대적으로 신뢰하는 R6982의 규칙을 그대로 쓰면 0.32356이었다.
+
+세 쌍이 낡은 경우 R6970의 설정 적중률은 R6982의 검사 순서 대비 Qwen 61.50%에서 65.71%, Gemma 60.30%에서 65.11%로 올랐다. 현재 경로에 대해 새 검사의 표기 오류가 5%이며 과거와 독립이라는 가정이 중요하다. 새 응답까지 모두 반대로 표기되면 57.73%, 57.17%로 보류 62.70%, 61.87%에 못 미쳤다. 모든 새 쌍이 조용하면 보류와 같은 선택에 관측 8회만 더 들었다.
+
+주 환경의 최고 직접 대조는 67.87%, 67.75%였다. 기존 내부 방식은 각각 2.16%p, 2.63%p 뒤졌다. R6979 내용 쓰기도 3.47%p, 5.14%p 뒤졌다. 두 모델의 기능별 제외 비교에서도 내부 고유 이득을 확인하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_livepair_score.py) · [실험 정보](../research/results/rtm-autoresearch-6986-prefix-repair-livepair-score.json) · [원본 배열](../research/results/rtm-autoresearch-6986-prefix-repair-livepair-score.npz)
+
+### R6987 현재와 반대인 과거가 정확한 기록과 관측상 구분되지 않는 경우를 확인했다
+
+경로가 반대이면서 과거 표기까지 반대인 경우의 각 관측열 확률은 경로가 그대로인 정상 기록과 같다. 두 조건이 반반이고 실제 경로도 반반이면 어떤 과거 관측열에서도 현재 경로 확률은 절반이다. 과거 신호를 더 읽어도 이 대칭을 깰 수 없다. 새 검사가 동일 오류를 공유하면 유리하다는 보장도 없다.
+
+정수 가중치로 667개 부분 관측과 5,103개 검사 경로를 검산했다. 두 백본에서 설정 선택 1,673,216개와 문항별 기대값 221,312개를 대조했고 최대 오차는 1.25×10⁻¹⁴ 미만이었다. 64문항을 다시 사용한 모의 조건의 분석이다.
+
+[계산 코드](../research/evaluations/rtm_repair_livepair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6987-prefix-repair-livepair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6987-prefix-repair-livepair-verify.npz)
