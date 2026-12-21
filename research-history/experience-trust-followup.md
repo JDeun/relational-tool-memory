@@ -45406,3 +45406,28 @@ R6823에서 오차가 드러난 기존 본문과 질의를 재사용하는 개�
 과거와 새 문장 모두 위치 회전 이전의 질의를 사용했다. 각 머리에서 도구와 언어에 해당하는 과거 네 건의 평균을 빼고 길이를 맞췄다. 회귀는 나머지 도구의 과거 40건만 사용하고 여섯 번 반복했다. 제외한 도구의 과거 확률은 마지막 검색 단계에만 썼다. 여섯 방식의 선택을 채점 전에 고정했다. R6823의 결과를 확인한 뒤 정한 개발 후보이며 R6818과 R6819의 질의 벡터로 직접 계산했다.
 
 [계산 코드](../research/evaluations/rtm_repair_keyfit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6824-prefix-repair-keyfit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6824-prefix-repair-keyfit-policy.npz)
+
+### R6825 학습한 검색 비중과 대조의 기대 복구율을 다시 계산했다
+
+[여섯 판독의 선택](https://github.com/JDeun/relational-tool-memory/commit/f2074a0783f7f5173fdfc79f33dea83eb09895c9)을 고정한 뒤 R6820과 같은 보상표를 사용했다. 기존 질의 평균 대조와 출처 균등 대조는 각각 R6820에서 확정한 선택 6,144개와 일치했다. 도구 하나의 과거 자료를 회귀에서 제외하더라도 이 도구의 기록 네 건은 검색에 사용한다. 한 번도 본 적 없는 도구에 관한 시험으로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_keyfit_score.py) · [실험 정보](../research/results/rtm-autoresearch-6825-prefix-repair-keyfit-score.json) · [원본 배열](../research/results/rtm-autoresearch-6825-prefix-repair-keyfit-score.npz)
+
+### R6826 학습 대상에서 뺀 도구가 회귀 과정에 영향을 주는지 검산했다
+
+40개 과거 질의의 내적 행렬을 쓴 계산과 특징 행렬을 특잇값 분해한 계산을 비교했다. 현재와 회전한 목표의 회귀값, 검색 비중, 여섯 방법의 확률과 기대 복구율에서 최대 차이는 2.34×10⁻¹⁵ 미만이었다. 모든 선택 부호가 일치했다. 합성 자료에서 제외한 도구의 과거 p만 바꿔도 그 도구에 대한 회귀값은 같았다. 다른 평가 요청을 바꿔도 확인 대상의 회귀값은 그대로였다.
+
+[계산 코드](../research/evaluations/rtm_repair_keyfit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6826-prefix-repair-keyfit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6826-prefix-repair-keyfit-verify.npz)
+
+### R6827 다른 도구에서 배운 질의 회귀로 과거를 검색하는 방식도 기각했다
+
+|모델|학습 검색|학습 목표 회전|회귀 직접 사용|기존 검색 평균|과거 네 건 균등|두 출처 균등|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen|67.934%|68.007%|68.105%|67.730%|67.931%|68.214%|
+|Gemma|67.607%|67.913%|68.237%|67.786%|67.937%|68.214%|
+
+최고 대조를 매번 다시 선택한 짝지은 95% 구간에서 Qwen은 −0.280%p (−0.610, −0.030), Gemma는 −0.630%p (−0.928, −0.444)였다. 실제로 우선순위가 같은 두 기록에 할당한 비중은 Qwen 48.81% (47.70~49.81%), Gemma 49.43% (48.15~51.00%)였다. 회전 대조를 이기거나 같은 우선순위의 기록에 절반 넘는 비중을 준 모델은 없었다. 과거 네 건 균등 대비 상승도 Qwen에서만 0.003%p로 불확실했다.
+
+**이 회귀를 최종 층 질의에 추가하는 방안은 채택하지 않는다.** 기존 두 백본의 질의를 재사용한 개발 분석이다. 앞서 본 문장과 평가 결과를 다시 사용했으므로 별도 독립 검증에 해당하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_keyfit_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6827-prefix-repair-keyfit-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6827-prefix-repair-keyfit-decision.npz)
