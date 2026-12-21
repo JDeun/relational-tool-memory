@@ -184,6 +184,8 @@ def run(
     *,
     source=src,
     base=7108,
+    capture_fn=None,
+    layout=None,
     extended=False,
     followon=False,
 ):
@@ -232,7 +234,14 @@ def run(
         allowed["beta"] = data["beta"]
     allowed["route"] = data["index"][:, :2].copy()
     allowed["variant"] = data["historyIndex"][:, 3].copy()
-    raw = capture(net, tok, ids, allowed, device, extended=extended, followon=followon)
+    if capture_fn is None:
+        raw = capture(
+            net, tok, ids, allowed, device, extended=extended, followon=followon
+        )
+    else:
+        if not layout or extended or followon:
+            raise ValueError("Custom capture requires an explicit stage layout")
+        raw = capture_fn(net, tok, ids, allowed, device)
     after = general(net, tok, device, data["general"])
     raw.update(
         ordinaryError=(original - after).abs().amax(-1).numpy(),
@@ -271,7 +280,8 @@ def run(
                 "ordinary": 2
                 * sum(len(tok(str(p)).input_ids) for p in data["general"]),
             },
-            "layout": "Stages blank, native, early, late, both unweighted, both in six receipt states, group two reversed, repaired. Read and strength by stage and ticket before option permutation. Weight by stage, slot and channel. Early metrics per episode and late relative norm and projection along the unit answer axis per display order."
+            "layout": layout
+            or "Stages blank, native, early, late, both unweighted, both in six receipt states, group two reversed, repaired. Read and strength by stage and ticket before option permutation. Weight by stage, slot and channel. Early metrics per episode and late relative norm and projection along the unit answer axis per display order."
             + (
                 " Extra stages 13 and 14 reverse the retained receipt of 9 and 10 respectively, then 15 restores clean."
                 if extended
