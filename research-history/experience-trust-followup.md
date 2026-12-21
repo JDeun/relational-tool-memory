@@ -45799,3 +45799,21 @@ R6867에서 선행 도구와 평가 도구의 변화가 엇갈리면 큰 손실�
 실행 전 입력 검사에서 Qwen은 질문 24개 중 2개, Gemma는 5개에 해당하는 경로가 없었다. 실제로 선택된 검사를 바꾸지 않는다. 해당 질문의 전체 순전파 검산에는 개별 0.5, 관계 −0.5, 빈도 0.25, 표준편차 0.1을 넣고 원본에서 liveIndex −1로 표시한다. 이 값은 학습이나 채점에 쓰지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_riskwrite_inputs.py) · [실험 정보](../research/results/rtm-autoresearch-6869-prefix-repair-riskwrite-inputs.json) · [원본 배열](../research/results/rtm-autoresearch-6869-prefix-repair-riskwrite-inputs.npz)
+
+### R6870 Qwen의 마지막 정규화 전에 계수 두 개로 기억을 썼다
+
+GB10에서 Qwen3.5 0.8B Base의 본체를 동결하고 [학습 모듈](../research/evaluations/rtm_repair_riskwrite_train.py)로 두 시드를 실행했다. 개별 경험과 관계에 곱할 계수를 학습하는 값은 42개다. 같은 표본과 초기값으로 직접 판독 계수도 학습했다. 각 질문의 마지막 토큰 상태를 재사용했다. 24개 질문의 양방향 전체 모델 실행과 배정도 재현의 최대 로짓 오차는 0.000027 미만이었다. 일반 입력 여섯 건의 기억 우회 오차는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_riskwrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-6870-prefix-repair-riskwrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6870-prefix-repair-riskwrite-qwen.npz)
+
+### R6871 Gemma에서도 같은 신뢰 추정 입력과 내부 쓰기 학습을 실행했다
+
+GB10에서 Gemma 4 E2B도 두 시드의 쓰기 계수와 직접 판독 계수를 학습했다. 미검사 기능과 언어에 맞는 24개 질문에서 각각 실제 전체 순전파를 두 방향으로 실행했다. [독립 정규화 검산](../research/evaluations/rtm_repair_riskwrite_replay.py)의 최대 로짓 오차는 0.000018 미만이었다. 일반 입력 여섯 건의 우회 오차는 0이었다. 두 모델은 질의와 조건부 기억에 따른 예측을 평가하고, 도구 호출과 확인 결과의 빈도 추정은 바깥에서 수행한다.
+
+[계산 코드](../research/evaluations/rtm_repair_riskwrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-6871-prefix-repair-riskwrite-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6871-prefix-repair-riskwrite-gemma.npz)
+
+### R6872 내부 쓰기와 직접 대조 및 정정 후 선택을 두 모델에서 고정했다
+
+두 학습 시드의 로짓을 평균한 뒤 가능한 두 응답에 대한 열두 방법의 결정을 저장했다. 같은 계수의 일차 근사와 별도 직접 학습, 모형에 따라 분포를 보정하는 직접 계산, 반전을 가정하지 않는 판단, 개별 변화만 쓰는 판단, 기억을 끈 원래 출력이 주 대조다. 외부 도구 검사만 사용한 직접 예측과 정정 전후 선택도 저장했다. R6874의 독립 검산은 채점 전에 먼저 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_riskwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6872-prefix-repair-riskwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6872-prefix-repair-riskwrite-policy.npz)
