@@ -30,8 +30,8 @@ def file(n, label):
 DEST = file(6933, "data")
 
 
-def keys():
-    j = np.random.default_rng(SEED).permutation(64)
+def keys(seed=SEED):
+    j = np.random.default_rng(seed).permutation(64)
     target, lang, version = np.unravel_index(j, (8, 2, 4))
     # Exactly eight targets and eight distractors per tool, balanced sides.
     side = (target + lang + version) % 2
@@ -41,13 +41,19 @@ def keys():
 
 
 def report():
+    import rtm_repair_canary_tools as tools
     from rtm_repair_canary_en import EN
     from rtm_repair_canary_ko import KO
-    from rtm_repair_canary_tools import DESCRIPTIONS, library
+
+    return panel(EN, KO, tools, SEED)
+
+
+def panel(EN, KO, tools, seed):
+    DESCRIPTIONS, library, call = tools.DESCRIPTIONS, tools.library, tools.call
 
     train = io.load(old.DEST, PINS[6898])
     task = np.array([EN, KO])
-    pair, side, lang, version = keys()
+    pair, side, lang, version = keys(seed)
     query = task[lang, pair[np.arange(64), side], version]
     if len(set(query)) != 64 or not (np.bincount(pair.ravel()) == 16).all():
         raise ValueError("Unbalanced tasks")
@@ -79,7 +85,6 @@ def report():
     records, outputs = library()
     if (outputs[..., 0] == outputs[..., 1]).any():
         raise ValueError("Missing paired outputs")
-    from rtm_repair_canary_tools import call
     from rtm_repair_echo_data import file as prev
     from rtm_repair_echo_tools import Recorder
 
@@ -104,7 +109,7 @@ def report():
         "run": 6933,
         "registration": REG,
         "sources": [PINS[6898], PINS[6926]],
-        "seed": SEED,
+        "seed": seed,
         "methods": METHODS,
         "layout": "64 new bilingual requests. Two orders each. A stored + before the intervention. Traces by ticket, strong side, signal and replay step. Two conditional means per signal. No evaluation side array. Three physical probes per tool in disabled and enabled conditions.",
     }, {
