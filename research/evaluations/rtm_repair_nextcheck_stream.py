@@ -84,3 +84,27 @@ def simulate(dist, v):
         "replace": ~middle,
         "rates": rates,
     }
+
+
+def report():
+    import rtm_repair_nextcheck_bank as src
+
+    selection = src.io.load(src.file(6702, "select"), src.PINS[6702])
+    if not np.array_equal(selection["chosen"], [2, 7]):
+        raise ValueError("Unexpected development winner")
+    data = simulate(src.load(6441, "source-mass"), src.load(6412, "reweight-channel"))
+    return {
+        "run": 6703,
+        "registration": src.REG,
+        "selection": src.PINS[6702],
+        "seed": SEED,
+        "scenarios": NAMES,
+        "sources": [src.PINS[k] for k in (6412, 6441, 6702)],
+        "layout": "Randomized transitions by group and path. Observed IDs, tickets, opportunities and random comparator coins shared across four mechanisms. Only purchased mismatch bits cross into acquisition; clean outcomes remain scoring keys.",
+    }, data
+
+
+if __name__ == "__main__":
+    import rtm_repair_nextcheck_bank as s
+
+    s.io.save(s.file(6703, "stream"), *report())

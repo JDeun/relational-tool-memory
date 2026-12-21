@@ -44017,3 +44017,21 @@ R6688의 확인 시점을 그대로 사용하고 방법마다 자신이 선택�
 단순 대조에서는 다음 비트의 분산, 새 후보에서는 행동 가치 증가와 연속 횟수 제한을 골랐다. 동점은 10⁻¹⁴ 이내에서 오래 확인하지 않은 쪽을 선택했다. 대조보다 0.057%p 높았다. 개발 결과로 채택하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_nextcheck_select.py) · [실험 정보](../research/results/rtm-autoresearch-6702-prefix-repair-nextcheck-select.json) · [원본 배열](../research/results/rtm-autoresearch-6702-prefix-repair-nextcheck-select.npz)
+
+### R6676 Gemma의 같은 입력에 내부 쓰기와 직접 계산을 적용했다
+
+GB10에서 R6674와 같은 고정 모델에 학습 시드 두 개와 판독 방법 일곱 개를 적용했다. 입력 36묶음에서 쓰기를 끄거나 비우는 대조, 내부 쓰기, 선형과 비선형 잔차, 같은 행렬 또는 따로 학습한 행렬을 쓰는 접선 대조를 저장했다. 네 묶음은 두 시드에서 실제 모델 경로도 재실행했다. 이번 단계는 261초 걸렸고 회수한 원본 두 파일의 해시가 GB10과 일치했다. Qwen과 함께 정책을 고정하기 전까지 채점하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_crossbody_run.py) · [실험 정보](../research/results/rtm-autoresearch-6676-prefix-repair-crossbody-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6676-prefix-repair-crossbody-apply-gemma.npz)
+
+### R6703 확인 기회는 같게 하고 손상과 복구 시점을 무작위로 정했다
+
+시드 670301로 두 집단에서 32개씩 새 경로를 생성했다. 정상 유지, 손상 후 복구, 손상 출처 교환, 무관 치환과 반전 사이의 전환을 같은 관측 기록으로 비교한다. 같은 방향의 다른 기록으로 바뀌면 방향 불일치로 세지 않는다. 출처 두 개의 전체 정답은 채점할 때만 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_nextcheck_stream.py) · [실험 정보](../research/results/rtm-autoresearch-6703-prefix-repair-nextcheck-stream.json) · [원본 배열](../research/results/rtm-autoresearch-6703-prefix-repair-nextcheck-stream.npz)
+
+### R6704 출처 선택과 그 다음 판단을 독립 채점 전에 고정했다
+
+R6702에서 고른 대조 2번과 후보 7번을 포함해 8개 방법의 선택, 실제로 받은 응답, 확인 전의 오류 확률과 각 모델의 기존 질문 판정을 사용한 행동을 저장했다. 720회 중 360번만 한 출처를 확인한다. 그 결과는 다음 요청부터 반영한다. 이번 단계에서 모델을 새로 실행하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_nextcheck_predict.py) · [실험 정보](../research/results/rtm-autoresearch-6704-prefix-repair-nextcheck-predict.json) · [원본 배열](../research/results/rtm-autoresearch-6704-prefix-repair-nextcheck-predict.npz)
