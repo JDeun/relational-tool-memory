@@ -50167,3 +50167,39 @@ R7294의 다섯 시험과 R7300 및 R7312의 대응 동작을 정렬했다. 같�
 각 시험에서 한 묶음의 불일치 수를 다른 15개로부터 계산하는 조건부 경로를 모두 저장했다. 실제 현재 묶음의 관측은 현재 표기의 정정에만 한 번 사용한다. 항상 유지, 관측 우선, 네 신뢰도와 별도의 70% 고정을 포함해 여덟 설정을 비교한다. 채점 전 합성 자료의 검산에서 부울 배열의 축약으로 정정 횟수가 과소 집계되는 오류가 발견됐다. 수치 배열로 변환해 더하고 독립적인 합성곱 계산과 일치하는지 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_peercheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7321-prefix-repair-peercheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7321-prefix-repair-peercheck-policy.npz)
+
+### R7316 입력과 출력을 묶어 읽자 기존 결합보다 두 모델 모두 하락했다
+
+검사 후 신뢰 기준을 통과한 경로는 80.09%였다. 평균 49.52회 검사에서 기존 결합의 기대 정답률은 Qwen 58.85%, Gemma 59.86%이고 새 방식은 56.72%, 59.07%다. 반올림 전 차이는 −2.12%p와 −0.80%p다. 다른 입력에 연결하면 58.87%와 58.93%, 출력만 쓰면 59.12%와 60.25%였다. 244개 직접 계산의 사후 최고는 61.09%와 61.04%다. 기록이 정확할 때 매번 추가한 결과도 기존 81·83개에서 76·82개로 감소했다. 미사용 대비 이득은 남았으나 두 모델에서 모두 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairspan_score.py) · [실험 정보](../research/results/rtm-autoresearch-7316-prefix-repair-pairspan-score.json) · [원본 배열](../research/results/rtm-autoresearch-7316-prefix-repair-pairspan-score.npz)
+
+### R7317 정정과 일반 질문 차단을 확인하고 같은 구간으로 모든 표결을 재구성했다
+
+과거 입력의 평균을 맞바꾼 대조와 출력 전용 대조까지 별도 구현으로 복원했다. 두 모델에서 모든 구간 평균은 반복 실행 시 동일했다. 세 번째 연산 쌍의 표기를 뒤집으면 16문항에서 Qwen은 14개, Gemma는 16개의 선택이 바뀌었다. 다른 연산은 그대로였고 복원 뒤 두 로짓 오차는 0이었다. 일반 질문 24개에서 도구 경로를 외부에서 차단하면 원본 출력과 일치했다. 직전 신호를 강제로 재사용하면 두 모델 모두 24개의 확률 분포가 바뀌었지만 다음 토큰 1위는 바뀌지 않았다. 평균 KL 발산은 각각 0.000088과 0.000883이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairspan_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7317-prefix-repair-pairspan-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7317-prefix-repair-pairspan-verify.npz)
+
+### R7319 기록이 열에 아홉 정도 정확하면 기존 재검사의 평균 이득이 사라졌다
+
+일곱 시험 896문항의 공통 결합에서 세 오류가 균등할 때 전환점은 Qwen 90.48%, Gemma 89.93%였다. 처음에 두 표기가 모두 맞을 확률이 70%이면 선택 검사로 각각 2.28%p와 2.26%p 개선됐다. 95%이면 0.50%p와 0.57%p 낮아졌다. 70%일 때 평균 47.41회, 95%일 때 46.09회 검사했다. 검사 후 두 기록이 맞을 확률은 각각 77.79%, 90.33%였다. 검사 오류율 20%를 사용한 기대값이다. 내부 결합이 직접 계산보다 앞서야 하는 기준은 두 모델 모두 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_breakpoint_score.py) · [실험 정보](../research/results/rtm-autoresearch-7319-prefix-repair-breakpoint-score.json) · [원본 배열](../research/results/rtm-autoresearch-7319-prefix-repair-breakpoint-score.npz)
+
+### R7320 오류 유형별 전환점을 이분법으로 검산하고 앞선 다섯 시험의 성적을 재현했다
+
+오류가 양쪽 반전, 첫째 반전, 둘째 반전에만 집중되는 경우의 전환점은 Qwen 89.10%, 90.63%, 91.42%와 Gemma 88.63%, 90.23%, 90.72%다. 각 시험을 하나씩 제외하면 균등 오류 전환점은 89.05~91.79%와 89.36~90.51%다. 각 도구에 같은 혼합을 적용한다. R7295의 다른 네 시험에서 고른 배율은 여기서 여섯 시험으로 다시 선택하므로 해당 열을 제외한 공통 다섯 열을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_breakpoint_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7320-prefix-repair-breakpoint-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7320-prefix-repair-breakpoint-verify.npz)
+
+### R7322 다른 기록을 보고 신뢰도를 조정하자 네 환경 평균이 개선됐다
+
+같은 확인 16회에서 70% 고정 규칙보다 Qwen 1.10%p, Gemma 1.28%p 높았다. 네 품질 수준에서 각각 Qwen +4.87, +0.72, −0.79, −0.41%p와 Gemma +5.01, +0.92, −0.58, −0.23%p였다. 한 시험씩 빼도 평균 이득의 최솟값은 0.95%p와 1.16%p였다. 사전 등록한 신뢰도 개선 기준을 두 모델 모두 통과했다. 평균 이득의 대부분은 기록 상태가 가장 나쁜 환경에서 나왔다. 같은 정책과 직접 배율 2와 1의 점수보다 내부 결합은 0.19%p와 0.53%p 낮아 내부 우위 기준은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_peercheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-7322-prefix-repair-peercheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-7322-prefix-repair-peercheck-score.npz)
+
+### R7323 열다섯 관측의 확률과 표기 정정 경로를 독립 검산했다
+
+이항계수 대신 15회 합성곱으로 불일치 횟수의 분포를 구하고 네 초기 상태에서 관측에 따른 수정 결과를 다시 계산했다. 불일치가 0·5·15개일 때 적응 규칙이 가정하는 기록 품질은 각각 91.38%, 62.55%, 25.90%였다. 네 환경 평균에서 두 기록이 모두 정확한 비율은 고정 65.45%에서 적응 67.48%가 됐다. 시험마다 다른 여섯 시험에서 배율을 선택한 직접 계산과의 내부 결합 차이는 +0.18%p와 −0.31%p다. 오류의 독립성과 알려진 검사 오류율을 전제한 자료 재사용 시험이다.
+
+[계산 코드](../research/evaluations/rtm_repair_peercheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7323-prefix-repair-peercheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7323-prefix-repair-peercheck-verify.npz)

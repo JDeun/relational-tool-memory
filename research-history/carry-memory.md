@@ -9672,6 +9672,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7321-다른-15개-묶음의-검사-결과로-현재-기록을-얼마나-신뢰할지-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7316 입력과 출력을 묶어 읽자 기존 결합보다 두 모델 모두 하락했다
+
+[실험 기록](experience-trust-followup.md#r7316-입력과-출력을-묶어-읽자-기존-결합보다-두-모델-모두-하락했다)에서 입력과 검증 범위를 확인한다.
+
+## R7317 정정과 일반 질문 차단을 확인하고 같은 구간으로 모든 표결을 재구성했다
+
+[실험 기록](experience-trust-followup.md#r7317-정정과-일반-질문-차단을-확인하고-같은-구간으로-모든-표결을-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R7319 기록이 열에 아홉 정도 정확하면 기존 재검사의 평균 이득이 사라졌다
+
+[실험 기록](experience-trust-followup.md#r7319-기록이-열에-아홉-정도-정확하면-기존-재검사의-평균-이득이-사라졌다)에서 입력과 검증 범위를 확인한다.
+
+## R7320 오류 유형별 전환점을 이분법으로 검산하고 앞선 다섯 시험의 성적을 재현했다
+
+[실험 기록](experience-trust-followup.md#r7320-오류-유형별-전환점을-이분법으로-검산하고-앞선-다섯-시험의-성적을-재현했다)에서 입력과 검증 범위를 확인한다.
+
+## R7322 다른 기록을 보고 신뢰도를 조정하자 네 환경 평균이 개선됐다
+
+[실험 기록](experience-trust-followup.md#r7322-다른-기록을-보고-신뢰도를-조정하자-네-환경-평균이-개선됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7323 열다섯 관측의 확률과 표기 정정 경로를 독립 검산했다
+
+[실험 기록](experience-trust-followup.md#r7323-열다섯-관측의-확률과-표기-정정-경로를-독립-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12385,6 +12409,12 @@ python research/evaluations/rtm_repair_pairspan_data.py
 python research/evaluations/rtm_repair_pairspan_policy.py
 python research/evaluations/rtm_repair_breakpoint_policy.py
 python research/evaluations/rtm_repair_peercheck_policy.py
+python research/evaluations/rtm_repair_pairspan_score.py
+python research/evaluations/rtm_repair_pairspan_verify.py
+python research/evaluations/rtm_repair_breakpoint_score.py
+python research/evaluations/rtm_repair_breakpoint_verify.py
+python research/evaluations/rtm_repair_peercheck_score.py
+python research/evaluations/rtm_repair_peercheck_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
