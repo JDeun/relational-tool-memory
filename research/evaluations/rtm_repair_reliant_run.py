@@ -55,7 +55,10 @@ def coupled(block, late, strength, *args):
 
 @torch.no_grad()
 def capture(net, tok, ids, data, device, *, extended=False):
-    count = 16 if extended else len(STAGES)
+    trained = "beta" in data
+    if trained and not extended:
+        raise ValueError("Learned readout requires the extended controls")
+    count = 19 if trained else (16 if extended else len(STAGES))
     tags = markers(tok, ids)
     records, prompts, pos = encode(tok, data, tags)
     block = net.model.language_model.layers
@@ -86,6 +89,10 @@ def capture(net, tok, ids, data, device, *, extended=False):
     gain = net.model.language_model.norm(torch.ones_like(head[:1]))[0].float()
     axis = direction(head, gain)
     late = KernelMemory(data["gram"], axis).to(device)
+    if trained:
+        from rtm_repair_freshtrust_layer import LearnedMemory
+
+        late = LearnedMemory(data["gram"], axis, data["beta"]).to(device)
     route = torch.as_tensor(data["route"], device=device)
     cross = torch.as_tensor(data["cross"], device=device)
     result.update(
@@ -98,11 +105,14 @@ def capture(net, tok, ids, data, device, *, extended=False):
     )
     stages = []
     for stage in range(count):
-        y, receipt = assignments(stage, data)
-        mode = "off" if stage in (0, 1, 3) else "contextual"
+        y, receipt = assignments(stage if stage < 16 else 5, data)
+        mode = "off" if stage in (0, 1, 3, 17) else "contextual"
         if stage >= 3:
             late.replace(torch.as_tensor(receipt, device=device))
-            read, u = late.read(cross, route, stage == 4)
+            if stage in (16, 17):
+                read, u = KernelMemory.read(late, cross, route)
+            else:
+                read, u = late.read(cross, route, stage == 4)
             result["read"][stage] = read.cpu().numpy()
             result["weight"][stage] = late.weight.cpu().numpy()
             result["strength"][stage] = u.cpu().numpy()
@@ -197,6 +207,8 @@ def run(name, path, root, out, device="cuda", *, source=src, base=7108, extended
             "tail",
         )
     }
+    if "beta" in data:
+        allowed["beta"] = data["beta"]
     allowed["route"] = data["index"][:, :2].copy()
     allowed["variant"] = data["historyIndex"][:, 3].copy()
     raw = capture(net, tok, ids, allowed, device, extended=extended)
@@ -242,6 +254,11 @@ def run(name, path, root, out, device="cuda", *, source=src, base=7108, extended
             + (
                 " Extra stages 13 and 14 reverse the retained receipt of 9 and 10 respectively, then 15 restores clean."
                 if extended
+                else ""
+            )
+            + (
+                " Stages 16/17 use the original hybrid score jointly and late only. Stage 18 restores the learned readout. All other weighted writes use frozen beta."
+                if "beta" in data
                 else ""
             ),
         },

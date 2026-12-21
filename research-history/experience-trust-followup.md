@@ -48383,3 +48383,25 @@ R7117에서 배정 방향을 맞힌 비율은 부호 합 80.92%, 연속 예측 �
 R7117의 실제 입력과 R7120의 저장된 상태별 선택에서 R7123의 여덟 정책을 먼저 정확하게 재현했다. 학습한 확률을 이용하는 세 정책을 추가하고 모든 판정을 고정했다. 바이트 묶음에서 올바른 기록의 배정이 일치할 확률은 두 언어에서 각각 11.65%, 41.84%였다. 두 기록이 실제로 맞는데도 반대일 가능성을 더 높게 판단했다. 학습한 분기는 기존 분기와 이 자료에서 같은 표기 상태를 선택했다.
 
 [계산 코드](../research/evaluations/rtm_repair_orientuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7129-prefix-repair-orientuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7129-prefix-repair-orientuse-policy.npz)
+
+### R7130 학습한 확률은 보류 없는 교정을 개선했지만 주 정책의 검사 위치는 바꾸지 않았다
+
+633347a3에 선택을 먼저 기록했다. 표기가 정상일 확률을 70%, 하나만 틀릴 확률을 20%, 둘 다 틀릴 확률을 10%로 두고 검사 오류를 20%로 뒀다. 보류 없이 교정하면 학습한 확률은 기존 가정에 비해 Qwen 67.60%에서 68.87%, Gemma 70.22%에서 71.69%로 높아졌다. 보류할 수 있는 경우에는 각각 65.88%, 69.53%로 원래 방식과 차이가 작았다.
+
+학습 확률로 과거 또는 새 요청을 고르면 기존 분기와 같은 70.03%, 72.53%였다. 모든 정책의 최고 직접 대조는 각각 73.11%, 73.20%였다. 내부 정책 최고와 직접 대조 최고 두 기준을 모두 통과하지 못했다. 보류 없는 교정의 개선은 사전 등록된 주 후보의 개선으로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_orientuse_score.py) · [실험 정보](../research/results/rtm-autoresearch-7130-prefix-repair-orientuse-score.json) · [원본 배열](../research/results/rtm-autoresearch-7130-prefix-repair-orientuse-score.npz)
+
+### R7131 열한 정책에서 실제로 적용한 응답을 재구성했다
+
+[독립 재구성](../research/evaluations/rtm_repair_orientuse_check.py)으로 확률과 최종 표기, 실제로 검사한 현재 요청, 적용한 선택을 확인했다. 학습한 분기와 기존 분기는 검사 위치와 선택이 모두 같았다. 두 구현의 일치 확률 차이는 최대 1.12×10⁻¹⁶ 이하였다. 811,008개 선택과 [정수로 계산한 채택 판정](../research/evaluations/rtm_repair_orientuse_counts.py)이 일치했다. 원래 128문항의 반복 비교다.
+
+[계산 코드](../research/evaluations/rtm_repair_orientuse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7131-prefix-repair-orientuse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7131-prefix-repair-orientuse-verify.npz)
+
+### R7132 학습한 계수를 고정하고 여덟 연산의 입력을 전부 교체했다
+
+[입력 160개](../research/evaluations/rtm_repair_freshtrust_inputs.py)와 각 입력의 두 결과는 정규화 후 총 480개로 서로 다르다. 이전 자료에 있던 단어 하나를 설계 과정에서 바꿨다. 입력은 R7096, R7108, R7117의 입력과 출력에 중복되지 않는다. 실행 전 출처 목록에 남아 있던 예전 파일 번호를 R7117 자료와 R7126 학습 결과로 바로잡았다. 17개 배열이 모두 재생성한 값과 같았고 압축 배열 해시도 바뀌지 않았다.
+
+[내부 모듈](../research/evaluations/rtm_repair_freshtrust_layer.py)은 각 표기 조건에서 이전의 개별 기록과 과거 두 입력 사이의 일치 정도를 다시 계산한다. R7126의 고정된 20개 계수로 요청의 부호와 답변에서 쓸 크기를 결정한다. 기존 읽기로 바꾸는 대조와 학습한 읽기로 복원하는 단계까지 19개 조건을 각각 실행한다.
+
+[계산 코드](../research/evaluations/rtm_repair_freshtrust_data.py) · [실험 정보](../research/results/rtm-autoresearch-7132-prefix-repair-freshtrust-data.json) · [원본 배열](../research/results/rtm-autoresearch-7132-prefix-repair-freshtrust-data.npz)

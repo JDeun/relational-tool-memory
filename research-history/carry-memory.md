@@ -8920,6 +8920,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7129-기존-관측에서-학습한-확률로-재검사-방법을-다시-선택했다)에서 입력과 검증 범위를 확인한다.
 
+## R7130 학습한 확률은 보류 없는 교정을 개선했지만 주 정책의 검사 위치는 바꾸지 않았다
+
+[실험 기록](experience-trust-followup.md#r7130-학습한-확률은-보류-없는-교정을-개선했지만-주-정책의-검사-위치는-바꾸지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R7131 열한 정책에서 실제로 적용한 응답을 재구성했다
+
+[실험 기록](experience-trust-followup.md#r7131-열한-정책에서-실제로-적용한-응답을-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R7132 학습한 계수를 고정하고 여덟 연산의 입력을 전부 교체했다
+
+[실험 기록](experience-trust-followup.md#r7132-학습한-계수를-고정하고-여덟-연산의-입력을-전부-교체했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11607,6 +11619,9 @@ python research/evaluations/rtm_repair_orientfit_fit.py
 python research/evaluations/rtm_repair_orientfit_score.py
 python research/evaluations/rtm_repair_orientfit_verify.py
 python research/evaluations/rtm_repair_orientuse_policy.py
+python research/evaluations/rtm_repair_orientuse_score.py
+python research/evaluations/rtm_repair_orientuse_verify.py
+python research/evaluations/rtm_repair_freshtrust_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
