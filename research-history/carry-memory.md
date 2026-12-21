@@ -8068,6 +8068,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6916-도구-판독과-문자-비교가-엇갈릴-때의-신뢰도를-학습-자료에서-추정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6917 질문 해석과 검사 신뢰도를 함께 쓰면 내부 판독이 올랐지만 직접 대조도 올랐다
+
+[실험 기록](experience-trust-followup.md#r6917-질문-해석과-검사-신뢰도를-함께-쓰면-내부-판독이-올랐지만-직접-대조도-올랐다)에서 입력과 검증 범위를 확인한다.
+
+## R6918 정답 상태를 명시적으로 합산해 질문의 불확실성을 사용한 판정을 확인했다
+
+[실험 기록](experience-trust-followup.md#r6918-정답-상태를-명시적으로-합산해-질문의-불확실성을-사용한-판정을-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -10703,7 +10711,7 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–6915 without modifying committed files.
+# Recompute R6879–6918 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
@@ -10713,7 +10721,6 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dispatch_run.py gemma "$GEMMA_DIR" research/results "$NEW_DISPATCH_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotread_run.py qwen "$QWEN_DIR" research/results "$NEW_SLOT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_slotread_run.py gemma "$GEMMA_DIR" research/results "$NEW_SLOT_GEMMA_OUT"
-python research/evaluations/rtm_repair_slottrust_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

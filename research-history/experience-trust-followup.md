@@ -46279,3 +46279,15 @@ R6914를 본 뒤 동일 자료로 하는 진단이다. 모델 호출을 늘리�
 학습 쌍을 하나씩 제외했을 때 내부 판독기가 요청 도구를 맞힐 확률은 문자 동점, 일치, 불일치 순으로 Qwen 65.63%, 81.54%, 36.36%였다. Gemma는 61.46%, 83.33%, 41.67%였다. 문자만 쓸 때 동점이 아닌 경우는 75.00%로 추정했다. 학습 요청 48쌍의 여러 표시와 부호에 나누어 준 가중치와 구간당 성공과 실패 각 하나를 더한 값이다. 이 추정치를 써서 두 모델, 네 방식, 마지막 판단 두 가지의 선택을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_slottrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6916-prefix-repair-slottrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6916-prefix-repair-slottrust-policy.npz)
+
+### R6917 질문 해석과 검사 신뢰도를 함께 쓰면 내부 판독이 올랐지만 직접 대조도 올랐다
+
+같은 자료에서 Qwen은 61.52%에서 67.00%로, Gemma는 64.14%에서 67.36%로 올랐다. 각각 +5.48%p, +3.22%p다. 마지막 선택에서 관계 계수만 0으로 놓으면 66.03%와 66.60%였다. 관계를 반영하는 마지막 단계의 차이는 유지·반전 시 +1.68%p와 +1.40%p, 실제 독립 시 −0.46%p와 −0.51%p였다. 같은 판단을 쓴 설정 텍스트 대조가 67.47%, 67.60%로 내부보다 각각 0.47%p와 0.24%p 높았다. 모든 삭제 비교도 통과하지 못했다. 평가 문구가 R6914와 같아 이 수치는 탐색 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_slottrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-6917-prefix-repair-slottrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-6917-prefix-repair-slottrust-score.npz)
+
+### R6918 정답 상태를 명시적으로 합산해 질문의 불확실성을 사용한 판정을 확인했다
+
+목표 설정 네 경우와 응답 네 경우를 나눠 과거 일치 횟수, 새 일치 횟수, 약한 기록 손상과 복구, 실제 뒤집기 여부를 반영했다. 조건부 평균으로 구한 13,824개 기대 적중률과의 차이는 최대 4.45×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_slottrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6918-prefix-repair-slottrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6918-prefix-repair-slottrust-verify.npz)
