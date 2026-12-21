@@ -6956,6 +6956,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6638-직접-계산을-이길-목표에는-쓰기나-근거의-변화가-필요했다)에서 실제 후보가 상한을 지키는지 확인한다.
 
+## R6639 쓰기 결과를 바꿀 수 있을 때의 상한을 따로 계산했다
+
+[검증 기록](experience-trust-followup.md#r6639-쓰기-결과를-바꿀-수-있을-때의-상한을-따로-계산했다)에서 현재 적용 판단에서 내부 쓰기를 바꿀 여지를 확인한다.
+
+## R6640 점검과 원문 보존에 필요한 최소 변경 수를 계산했다
+
+[검증 기록](experience-trust-followup.md#r6640-점검과-원문-보존에-필요한-최소-변경-수를-계산했다)에서 두 종류의 응답에서 변경이 필요한 최소 횟수를 확인한다.
+
+## R6641 한 번 덜 바꾸면 기준에 못 미치는지 검산했다
+
+[검증 기록](experience-trust-followup.md#r6641-한-번-덜-바꾸면-기준에-못-미치는지-검산했다)에서 답을 바꾸는 최소 횟수의 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9351,6 +9363,9 @@ python research/evaluations/rtm_repair_span_contrast.py
 python research/evaluations/rtm_repair_span_gain.py
 python research/evaluations/rtm_repair_span_bound.py
 python research/evaluations/rtm_repair_span_check.py
+python research/evaluations/rtm_repair_span_room.py
+python research/evaluations/rtm_repair_span_minimum.py
+python research/evaluations/rtm_repair_span_necessary.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
