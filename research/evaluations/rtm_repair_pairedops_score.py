@@ -6,8 +6,8 @@ import numpy as np
 import rtm_repair_pairedops_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7246"
-COMMIT = "COMMIT7246"
+LOCK = "e165d70c86fe80aea43ca4a498dfb9d11e1b0cf00c22beb4396abe2484466fd5"
+COMMIT = "6b60b2115ecc8e07c4af7302045ea017b37c26e0"
 DEST = p.file(7247, "score")
 
 

@@ -5,8 +5,8 @@ import rtm_repair_gainpair_score as fixed
 import rtm_repair_writevalue_policy as p
 
 src, g, dev, io, PINS = p.src, p.g, p.dev, p.io, p.PINS
-LOCK = "LOCK7234"
-COMMIT = "COMMIT7234"
+LOCK = "5bf1eeab57b680ab5f0709378642fea26423c33a59bc015104a3b82aef9d9ce5"
+COMMIT = "6b60b2115ecc8e07c4af7302045ea017b37c26e0"
 DEST = p.file(7235, "score")
 GAPS = (
     "fused",

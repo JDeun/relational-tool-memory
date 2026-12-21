@@ -8,8 +8,8 @@ import rtm_repair_valuegrid_policy as p
 
 src, io, PINS = p.src, p.io, p.PINS
 DEST = p.file(7232, "score")
-LOCK = "LOCK7231"
-COMMIT = "COMMIT7231"
+LOCK = "1693d84b6b6fdb9cddecbd08c72c37f76ca4972bee2f0a7242df4596c9ca3270"
+COMMIT = "6b60b2115ecc8e07c4af7302045ea017b37c26e0"
 FIXED = (2, 1)
 
 

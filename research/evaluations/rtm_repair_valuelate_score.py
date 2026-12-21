@@ -5,8 +5,8 @@ from rtm_repair_latepair_score import GAPS, evaluate
 
 src, io, PINS = p.src, p.io, p.PINS
 DEST = src.file(7229, "score")
-LOCK = "LOCK7228"
-COMMIT = "COMMIT7228"
+LOCK = "5183aa532406f4d8f801c2a51451eb02eca00249ce26d56506f80069a23a053d"
+COMMIT = "6b60b2115ecc8e07c4af7302045ea017b37c26e0"
 
 
 def report():

@@ -6,8 +6,8 @@ from rtm_repair_gainpair_policy import base
 
 io, PINS, src = p.io, p.PINS, p.src
 DEST = src.file(7241, "score")
-LOCK = "LOCK7240"
-COMMIT = "COMMIT7240"
+LOCK = "7a0edeb4f7ab6070fdc0d0e95ed7d139c6fde98b50a1af12f366869c1024bd1e"
+COMMIT = "6b60b2115ecc8e07c4af7302045ea017b37c26e0"
 
 
 def evaluate(group, plan, previous, live):

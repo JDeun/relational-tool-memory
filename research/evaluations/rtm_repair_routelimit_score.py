@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_routelimit_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7243"
-COMMIT = "COMMIT7243"
+LOCK = "014ebdb2092303e8d2bee547a6fce9c4c37cb8268a0db5b8087fef9ba9114d71"
+COMMIT = "6b60b2115ecc8e07c4af7302045ea017b37c26e0"
 DEST = p.file(7244, "score")
 STEPS = 1024
 
