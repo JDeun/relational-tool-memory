@@ -8,8 +8,8 @@ import rtm_repair_slottrust_score as gate
 
 io, PINS = src.io, src.PINS
 DEST = src.file(6923, "score")
-LOCK = "PENDING_HASH"
-COMMIT = "PENDING_COMMIT"
+LOCK = "820a669b823e1bafc82b6bf0c4050d1114667b1ef6129f6c7bf3a3b56e7d3f94"
+COMMIT = "26996495fbea875cade3d8aff5b95a7de4af05f3"
 
 
 def screen(before, rate, pair, version, bypass):

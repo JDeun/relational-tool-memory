@@ -46323,3 +46323,17 @@ R6916의 신뢰도 규칙을 다른 도구와 표현에 옮긴다. 기존 세 �
 R6916에서 구한 내부 판독기의 신뢰도를 중간 쓰기만 제거한 대조에도 동일하게 사용했다. 쓰기를 끄고 다시 학습한 대조에는 기존의 별도 수치를 사용했다. 문자와 설정 텍스트를 포함한 모든 대조와 원래 판독기를 함께 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_slotrepeat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6922-prefix-repair-slotrepeat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6922-prefix-repair-slotrepeat-policy.npz)
+
+### R6923 새 요청에서 신뢰도 규칙의 이득은 재현됐고 내부 쓰기의 우위는 없었다
+
+신뢰도 규칙을 추가하면 Qwen 62.15%에서 66.18%, Gemma 62.92%에서 66.16%로 올랐다. 반올림 전 차이는 +4.04%p와 +3.24%p였다. 직접적인 표현에서는 +4.93%p와 +3.94%p, 간접적인 표현에서는 +3.14%p와 +2.54%p다. 두 모델 모두 사전에 정한 개선 재현 기준을 통과했다.
+
+같은 가중치와 같은 신뢰도에서 두 위치의 쓰기만 끄면 66.23%, 66.44%였다. 설정을 글로 준 대조 66.85%, 66.26%를 포함한 최고 대조보다 내부 방식은 0.67%p와 0.28%p 낮았다. 각 기능이 후보로 등장한 모든 요청을 하나씩 제외해도 여덟 비교에서 모두 뒤졌다. 중간 쓰기 고유 이득의 기준은 통과하지 못했다. 새로운 모의 과제의 설정을 맞히는 결과로 일반 질의나 운영 이득을 보장하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotrepeat_score.py) · [실험 정보](../research/results/rtm-autoresearch-6923-prefix-repair-slotrepeat-score.json) · [원본 배열](../research/results/rtm-autoresearch-6923-prefix-repair-slotrepeat-score.npz)
+
+### R6924 표현과 도구의 짝을 복원하고 기본 판독과 신뢰도 적용 결과를 검산했다
+
+질문과 표시된 설명으로 요청 도구 및 표현 종류를 독립적으로 구했다. 두 표현 수준에서 후보 구성이 같음을 확인했다. 부호별 상관과 목표 설정 및 검사 오류의 직접 열거로 기본 판독과 신뢰도 적용 후의 적중률 53,760개를 검산했다. 최대 오차는 4.45×10⁻¹⁶ 미만이었다. 실제 요청은 64개이며 정정은 상태별 점수를 이용한 계산이다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotrepeat_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6924-prefix-repair-slotrepeat-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6924-prefix-repair-slotrepeat-verify.npz)
