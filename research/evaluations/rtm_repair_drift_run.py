@@ -49,6 +49,7 @@ def evaluate(
     mask=True,
     *,
     encode=extended,
+    literal=None,
 ):
     t0 = perf_counter()
     parts = torch.from_numpy(v["part"])
@@ -133,6 +134,17 @@ def evaluate(
     )
     if control["flipCount"][1] or control["maxLogit"][1] > 0.001:
         raise ValueError("Inactive path changed")
+    extra = {}
+    if literal is not None:
+        plain = literal.read(literal.x)[1]
+        active = literal.read(old.write(literal, delta[:, 1]))[1]
+        sample = torch.stack((literal.raw, plain, active))
+        if (
+            not torch.isfinite(sample).all()
+            or (plain - literal.raw).abs().max() > 0.001
+        ):
+            raise ArithmeticError("Literal control mismatch")
+        extra["literal"] = sample.numpy()
     margins = torch.stack(output).numpy()
     return {
         "margin": margins[:, :-2],
@@ -140,6 +152,7 @@ def evaluate(
         "external": torch.stack(outside, 1).numpy(),
         "repair": np.array(restored).reshape(6, 2, 4),
         "sample": y,
+        **extra,
         **{"ordinary_" + k: w for k, w in control.items()},
     }, {
         "live": err,

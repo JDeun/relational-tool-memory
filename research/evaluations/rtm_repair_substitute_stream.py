@@ -20,7 +20,7 @@ def file(n, label):
 DEST = file(6579, "stream")
 
 
-def simulate(d, v):
+def simulate(d, v, *, seed=SEED, paths=PATHS):
     h = d["mass"]
     rev = v["reverse"]
     np.testing.assert_allclose(h, h[:, rev], rtol=0, atol=1e-14)
@@ -29,24 +29,24 @@ def simulate(d, v):
     if (h[:, x == 0] > 0).any():
         raise ValueError("Ambiguous sign")
     np.testing.assert_allclose(h @ np.sign(x), 0, atol=1e-14, rtol=0)
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed)
 
     def draw():
         return np.stack(
-            [rng.choice(len(p), (PATHS, LENGTH, 2), p=p / p.sum()) for p in h]
+            [rng.choice(len(p), (paths, LENGTH, 2), p=p / p.sum()) for p in h]
         )
 
     seen = draw()
     fresh = draw()
-    ticket = np.argsort(rng.random((2, PATHS, 15, 48)), axis=-1).reshape(
-        2, PATHS, LENGTH
+    ticket = np.argsort(rng.random((2, paths, 15, 48)), axis=-1).reshape(
+        2, paths, LENGTH
     )
-    rates = np.where((np.arange(PATHS) % 2)[:, None] == np.arange(2), 0.82, 0.04)
+    rates = np.where((np.arange(paths) % 2)[:, None] == np.arange(2), 0.82, 0.04)
     event = rng.random(seen.shape) < rates[:, None, :]
     mode = np.repeat(np.array([[k == "R" for k in s] for s in SCENARIOS]), 240, axis=1)
     rewrite = np.where(mode[:, None, None, :, None], fresh, rev[seen])
     clean = np.where(event, rewrite, seen)
-    offered = (rng.integers(2, size=(2, PATHS, 360, 1)) == np.arange(2)).reshape(
+    offered = (rng.integers(2, size=(2, paths, 360, 1)) == np.arange(2)).reshape(
         ticket.shape
     )
     selected = np.where(offered, rng.integers(2, size=ticket.shape), -1)

@@ -13,8 +13,8 @@ LENGTH = 720
 SEED = 656601
 
 
-def simulate(dist, reverse):
-    rng = np.random.default_rng(SEED)
+def simulate(dist, reverse, *, seed=SEED):
+    rng = np.random.default_rng(seed)
     shape = (2, PATHS, LENGTH)
     order = np.argsort(rng.random((*shape[:2], 15, 48)), axis=-1).reshape(shape)
     ids = np.stack(
