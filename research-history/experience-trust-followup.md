@@ -47699,3 +47699,17 @@ R7061의 결과를 알고 만든 후속 진단이다. 새 표본에서 얻은 �
 이미 저장된 일반 검사의 연결 정보와 새로 실행한 예시 검사의 반환값을 쓴다. 두 배치에서 각각 첫 위치의 응답 64개를 저장했다. 함수 호출 실패는 없었다. 관측이 틀린 경우는 반대 위치의 응답을 받은 것으로 모의한다. 모델은 R7060의 판독을 재사용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_exampleprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7063-prefix-repair-exampleprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7063-prefix-repair-exampleprobe-policy.npz)
+
+### R7064 충돌 때 요청 예시를 직접 넣으면 두 모델 모두 9%p 올랐다
+
+요청당 0.18회씩 새 검사를 썼다. 연결 변화율 5%, 새 관측 정상일 때 Qwen과 Gemma 모두 주 판독이 일반 검사 50.00%에서 예시 검사 59.00%로 올랐다. 직접 결합도 51.40625%에서 60.125%로 올랐다. 한 쌍씩 빼도 각 방식의 이득은 최소 8.35%p였다. 새 검사 관측이 10% 확률로 뒤바뀌면 이득은 주 판독 7.20%p, 직접 결합 6.975%p다. 검사 입력 선택의 기준은 통과했다. 같은 예시 검사에서 주 판독은 최고 직접 판독보다 두 모델 모두 1.125%p 낮다. 내부 쓰기의 고유 이득 기준은 미달했다.
+
+추출과 실행에 성공하고 두 기능 중 하나만 정답일 때, 충돌이 없는 82%에서는 두 방식의 결과가 같다. 충돌한 18%에서는 일반 검사가 정확해도 기능을 잘못 해석할 수 있다. 예시 검사는 이 오류를 없애지만 반대 위치의 결과를 받으면 반대로 뒤집힌다. 일반 검사의 기능 정답률을 r, 새 관측 오류율을 e라 하면 전체 기대 이득은 0.18 × (1 − 2e) × (1 − r)이다. 50%에서 사라지고 100%에서 주 판독은 9%p 손해를 본다. 과거 연결이 바뀔 확률은 이 차이에 남지 않는다. 등식은 이번 오류 모형에만 적용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_exampleprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7064-prefix-repair-exampleprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7064-prefix-repair-exampleprobe-score.npz)
+
+### R7065 실제 실행과 정수 가중치로 검사 입력의 효과를 검산하다
+
+예시 64개 모두에서 두 값을 정확히 추출했고, 두 연결에서 실행한 첫 위치 반환값을 다시 확인했다. 이전 설명형 64개는 모두 보류했다. 추출기는 같은 구현을 두 표시 순서에 적용하고 별도 예시 원문과 대조했다. 과거 기록 두 개의 오류와 연결 변화, 새 관측 오류를 조합해 판정 4,608개와 조건별 기대 적중률 57,600개를 검산했다. 일반 검사와 R7061의 일치, 이득 등식, 쌍별 제외를 포함한 최대 오차는 3.34×10⁻¹⁶ 미만이었다. 이 시험은 기존 문항에서 검사 입력의 효과를 분리한다. 새로운 형식에서도 추출 규칙이 통하는지는 별도 검증 대상이다.
+
+[계산 코드](../research/evaluations/rtm_repair_exampleprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7065-prefix-repair-exampleprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7065-prefix-repair-exampleprobe-verify.npz)
