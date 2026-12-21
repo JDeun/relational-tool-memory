@@ -46932,3 +46932,19 @@ GB10에서 172.27초가 걸렸다. 두 표시 순서에 8,514토큰, 짧은 질�
 분리한 평면에 개입 부호를 반대로 넣으면 64문항 중 설정 선택은 Qwen 33개와 Gemma 14개가 달라졌다. 도구 선택은 각각 0개와 2개가 바뀌었다. 바로잡으면 처음과 마지막의 증거, 로짓과 선택 차이가 모두 0이었다. 여섯 일반 질문의 우회 출력도 변하지 않았다. 조건별 정답 채점 전 원본과 15가지 방법의 예측을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_glass_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6991-prefix-repair-glass-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6991-prefix-repair-glass-policy.npz)
+
+### R6992 기록 방향을 분리하면 Gemma가 오히려 더 자주 증거를 잃었다
+
+주 환경과 검사 규칙에서 Qwen은 두 방법 모두 두 부호를 완전히 복원했다. Gemma에서 기존 방향 두 부호의 복원율은 94.36%, 91.82%, 별도 방향은 55.41%, 68.92%였다. 방향 분리로 부호당 평균이 30.93%p 하락했다. 도구 선택은 기존 방향 대비 Qwen 75.99%에서 75.57%, Gemma 66.98%에서 63.43%로 낮아졌다.
+
+설정 기대 적중률은 기존 방향에서 Qwen 66.10%와 Gemma 61.89%, 방향 분리에서 66.06%와 54.22%였다. 같은 본문에 내부 쓰기를 끄고 정확한 부호를 주면 65.83%와 61.74%, 직접 대조 최고는 65.83%와 63.09%였다. 분리한 방법의 도구 선택을 유지하고 증거만 정확히 주면 66.06%와 62.18%였다. 방향 분리는 전달 개선 및 고유 이득 기준을 모두 충족하지 못했다. 이번 변경을 기각했다.
+
+네 쌍 중 세 쌍이 낡으면 새 검사를 먼저 하는 방법이 이전의 최신순 검사보다 기존 방향에서 6.02%p, 4.64%p 높았다. 분리한 경우에도 6.05%p와 1.36%p 높았지만 Gemma에서는 방향 보류를 넘지 못했다. 새 검사까지 전부 뒤집히면 두 백본에서 두 방식 모두 방향 보류보다 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_glass_score.py) · [실험 정보](../research/results/rtm-autoresearch-6992-prefix-repair-glass-score.json) · [원본 배열](../research/results/rtm-autoresearch-6992-prefix-repair-glass-score.npz)
+
+### R6993 질의에서 복원한 목표와 독립적으로 재구성한 네 방향으로 선택과 복원을 검산했다
+
+도구 헤더, 요청 본문과 실행 흔적을 확인하고 QR 분해로 상태와 증거 방향을 다시 구했다. 실제 복원 실행과 전체 표를 대조한 로짓 오차는 0.000027 미만, 두 좌표는 0.00000022 미만이며 도구나 설정 선택은 달라지지 않았다. 두 백본에서 설정 선택 1,320,960개와 문항별 기대 적중률 174,720개를 검산했다. 최대 차이는 1.34×10⁻¹⁵ 미만이었다. 독립 요청은 64개다.
+
+[계산 코드](../research/evaluations/rtm_repair_glass_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6993-prefix-repair-glass-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6993-prefix-repair-glass-verify.npz)
