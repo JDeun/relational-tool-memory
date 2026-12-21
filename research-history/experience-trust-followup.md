@@ -45448,3 +45448,21 @@ R6827에서 마지막 층의 질의만 사용한 과거 검색에 실패했다. 
 [영어](../research/evaluations/rtm_repair_contrast_en.py)와 [한국어](../research/evaluations/rtm_repair_contrast_ko.py) 각 24건이다. 태스크를 먼저 언급한 순서와 실제 점검 순서를 따로 바꿨다. 같은 도구와 언어에서 과거 네 건씩을 검색한다. 과거·현재 본문 96개에 선택지를 먼저 제시한 뒤 먼저 또는 나중에 할 일을 물었다. 양쪽 선택지 순서를 포함한 총 384개 입력을 만들었다. R6817과 같은 본문은 없다. 각 경로에서 360회 출처를 확인하고 그 결과로 보정한 두 채널을 모든 방식에 제공했다. 새 본문의 정답 우선순위는 판독 파일에서 제외했다.
 
 [계산 코드](../research/evaluations/rtm_repair_contrast_data.py) · [실험 정보](../research/results/rtm-autoresearch-6828-prefix-repair-contrast-data.json) · [원본 배열](../research/results/rtm-autoresearch-6828-prefix-repair-contrast-data.npz)
+
+### R6829 Qwen에서 먼저와 나중을 묻는 네 입력을 비교할 수 있게 저장했다
+
+Qwen3.5 0.8B Base의 가중치를 동결했다. GB10에서 384개 입력을 FP32로 처리하는 데 95.22초 걸렸다. 12·18·24번째 블록을 지난 답변 위치의 1,024차원 상태를 기록했다. 토큰 수는 57~103개였다. 최종 정규화와 A·B 출력 가중치를 적용해 재구성한 두 로짓과 원래 출력의 최대 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_contrast_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6829-prefix-repair-contrast-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6829-prefix-repair-contrast-qwen.npz)
+
+### R6830 Gemma의 17·26·35층을 같은 입력에서 기록했다
+
+동결 Gemma 4 E2B의 각 위치에서 1,536차원 상태를 저장했다. Qwen과 같은 384개 입력을 처리했고 길이는 58~115토큰이었다. 최종 두 로짓의 재구성 오차는 0이었다. GB10 CPU FP32 실행 시간은 117.63초였다. 두 모델 모두 원격과 로컬의 메타데이터·배열 해시를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_contrast_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6830-prefix-repair-contrast-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6830-prefix-repair-contrast-gemma.npz)
+
+### R6831 과거 성공 기록만으로 학습한 우선순위와 열 가지 선택을 고정했다
+
+같은 요청에서 먼저와 나중을 묻고 각 질문에서 두 선택지의 배치를 바꿨다. 네 입력의 차이를 사용한 주 회귀와 먼저만 묻는 회귀, 마지막 층 회귀, 목표를 옮긴 회귀를 계산했다. 같은 새 문장을 읽는 다른 대조에는 회귀와 최종 출력의 직접 사용 및 과거 검색, 문자 기반 검색과 두 균등 비중이 포함된다. 새 요청을 하나씩 계산하며 다른 새 요청에서 통계를 학습하지 않는다. 이 단계에서는 새 우선순위와 보상을 열지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_contrast_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6831-prefix-repair-contrast-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6831-prefix-repair-contrast-policy.npz)
