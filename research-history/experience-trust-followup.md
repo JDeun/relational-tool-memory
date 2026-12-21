@@ -46023,3 +46023,23 @@ R6890의 두 조건에서 새 관측 20회를 쓴 손실은 실제 독립일 때
 독립일 때 모든 유한 관측 이력에 양의 확률이 있고, 각 자기 검사 결과가 유일한 최적 선택이다. 이때 손실을 완전히 금지하면 모든 선택을 유지해야 한다. 이 결론은 같은 유한 관측, 알려진 오류율과 두 도구의 이진 모형에 한정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_losslimit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6893-prefix-repair-losslimit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6893-prefix-repair-losslimit-verify.npz)
+
+### R6885 같은 384개 입력의 두 지점에 세 강도로 썼고 20퍼센트 조건의 로짓을 재현했다
+
+Gemma 4 E2B에서 0부터 센 14번 전역 어텐션 블록이 키와 값을 생성하고 다음 블록이 공유하는지 확인했다. [사전에 고정한 실행 코드](https://github.com/JDeun/relational-tool-memory/commit/2e1c1a46de9da569730b7f31e748df9fae6a5e6b)로 같은 묶음의 입력마다 0.05%, 1%, 20% 크기에서 두 부호의 로짓을 얻었다. 순전파 입력은 2,304건이고 측정에 617.21초 걸렸다. 기존 20% 개발 로짓과 우회한 일반 질문 6개의 실행 전후 로짓에서 최대 차이가 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_strength_run.py) · [실험 정보](../research/results/rtm-autoresearch-6885-prefix-repair-strength-run.json) · [원본 배열](../research/results/rtm-autoresearch-6885-prefix-repair-strength-run.npz)
+
+### R6886 큰 쓰기는 미분에서 멀어졌고 학습 평균을 잘못 적용하면 모든 점수가 판정 기준 아래로 내려갔다
+
+각 표시에서 두 부호의 로짓 차이를 이용해 중앙차분을 계산하고 저장한 미분의 방향 내적과 비교했다. 상대 오차는 해당 분할에서 오차 벡터 길이를 미분 벡터 길이로 나눈 값이다. 요청별 오차는 먼저·나중과 두 표시 순서를 교차한 다음 계산했다. 적중률과 별개인 값이다.
+
+|쓰기 크기|학습 표시 오차|개발 표시 오차|개발 요청 오차|실제 쓰기의 학습 평균|기존 기준에서 소수 선택|강도별 학습 평균에서 소수 선택|
+|---|---:|---:|---:|---:|---:|---:|
+|0.05%|0.89%|1.12%|2.69%|0.09207|21|20|
+|1%|12.49%|12.71%|13.66%|0.16393|18|19|
+|20%|99.52%|99.60%|99.88%|0.00710|0|20|
+
+미분의 학습 평균은 0.09657이다. 20% 쓰기에서 이 값을 빼기 전 개발 점수 범위는 −0.01656~0.06098이었다. 모든 점수가 기존 기준보다 낮다. 같은 크기로 학습 문장에 실제로 썼을 때의 평균을 쓰거나 크기만 0.05%로 줄이면 소수 선택이 각각 20건과 21건이었다. 두 개입은 각각 8건 이상이라는 쏠림 해소 기준을 통과했다. 작은 쓰기의 미분 수렴 기준도 통과했다. 세 크기와 세 기준에 따른 선택을 적중률 재계산 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_strength_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6886-prefix-repair-strength-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6886-prefix-repair-strength-policy.npz)
