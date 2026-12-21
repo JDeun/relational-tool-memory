@@ -42974,3 +42974,300 @@ R6609에서 두 모델의 자동 적용률이 지시와 무관하게 한쪽으�
 - R6611–13은 R6532의 한영 본문 중 R6605와 같은 방식으로 24개를 고른다. 앞서 다른 목적에 쓴 글이지만 이 적용 판단 학습과는 겹치지 않는다. 한 본문에 기준의 순서와 첫째·둘째 지시를 교차한 네 입력을 붙인다. R6605 문구를 그대로 쓴 경우와, 두 기준의 표현을 그대로 유지한 채 주변 문구와 지시 표현을 바꾼 경우를 분리한다. 총 192개다. 새 문구에서도 같은 지시 안에서는 기준 순서를 바꾸어도 문자 3그램 빈도와 글자 수가 같다.
 - R6614에서 R6594의 기존 판별, R6605로 새로 학습한 단일 릿지와 두 성분의 곱을 비교한다. 주 방법은 깊이 2/3에서 학습 평균을 빼고 단위 벡터로 만든 후 두 성분을 릿지 0.1로 읽어 곱한다. 학습 때의 기준 배열과 지시 번호를 시험 때 입력하지 않는다. 같은 두 표적으로 마지막 MLP 입력, 질문 줄의 위치를 반영한 문자 3그램을 비교한다. 문자 기준은 입력 차원을 각 모델과 동일하게 제한하고 같은 학습 문장과 벌점을 쓴다. 두 성분과 같은 데이터로 적용 여부만 학습하는 단일 분류기도 남긴다.
 - R6615–18에서 백본·언어·문구별로 각각 우선순위 활성률 90% 이상, 글 순서 오활성률 5% 이하, 네 가지 모두 정답인 본문 80% 이상을 요구한다. 별도로 같은 2/3 깊이의 단일 분류기 및 같은 두 표적의 문자 방식보다 모든 셀에서 정확도가 각각 +5%p, +1%p 이상인지 본다. 성분별 정확도와 두 오류의 상쇄, 본문 단위 재표집, 정답 지시 파싱과 독립 해를 검산한다. 기존 문구는 크게 개선되고 새 문구에서 기준을 놓치며 문자 대조보다 일관되게 나아지기는 어려울 것으로 예상한다. 이 실험은 적용 여부의 선택만 평가한다. 실제 도구 출력이나 모델 내부 쓰기 성능의 개선 판정은 포함하지 않는다.
+
+### R6587 독립 표본에 글 순서와 일반 문항을 넣었다
+
+[이전 대조 두 개의 재검증과 자동 적용 기준을 먼저 등록했다.](https://github.com/JDeun/relational-tool-memory/commit/8204b5f49e9f333f72b6ac167f6c51cc9b4ec0a2) [영어](../research/evaluations/rtm_repair_replica_en.py)와 [한국어](../research/evaluations/rtm_repair_replica_ko.py) 요청은 여섯 도구에 두 언어와 먼저 언급한 기능 두 가지, 우선순위 두 가지를 교차한 48개다. 시드 658701로 섞었다. 같은 설명과 보기에서 글에 먼저 나온 기능을 묻는 48개는 기억이 필요 없는 대조다. 우선순위와 첫 언급 기능은 절반에서 다르다.
+
+[새 일반 문항](../research/evaluations/rtm_repair_replica_general.py)은 한국어 12개, 영어 12개다. 각 언어에서 절반은 도구나 오류 등과 관련된 단어를 담고 있다. 모든 일반 문항에서 두 보기의 글자 수가 같다. [입력 검사](../tests/test_repair_replica_inputs.py)에서 우선순위와 언급 순서를 본문 표현으로 독립 검산하고 이전 일반 문항과 중복되지 않음을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_data.py) · [실험 정보](../research/results/rtm-autoresearch-6587-prefix-repair-replica-data.json) · [원본 배열](../research/results/rtm-autoresearch-6587-prefix-repair-replica-data.npz)
+
+### R6588 Qwen에서 선택지 전후의 동결 상태를 읽었다
+
+로컬 Qwen3.5 0.8B Base에서 CPU 스레드 4개로 553.10초 동안 624개 입력을 읽었다. 우선순위와 뒤에 점검할 일, 글에 나온 순서, 새 일반 문항을 보기 두 순서로 읽은 336건이다. 적용 판단용으로 보기를 떼어낸 288건을 추가로 읽었다. 가중치 버전과 보기 토큰을 R6429와 대조했다. 현재 문항의 정답은 이 단계에서 계산하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6588-prefix-repair-replica-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6588-prefix-repair-replica-qwen.npz)
+
+### R6589 Gemma에서 보기 전과 보기 후의 상태를 읽었다
+
+GB10에서 Gemma 4 E2B의 가중치를 동결했다. R6587의 선택지 포함 336개 입력과 보기 직전까지만 읽는 288개 입력을 CPU 스레드 4개로 처리하는 데 131.27초 걸렸다. 보기 전 상태는 자동 적용 여부에만 사용한다. 보기까지 읽은 상태는 두 순서 모두에서 답을 비교하는 데 사용한다. 로컬로 가져온 원본과 GB10의 파일 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6589-prefix-repair-replica-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6589-prefix-repair-replica-gemma.npz)
+
+### R6590 새 오류 경로에서 반전과 무관한 치환을 함께 시험했다
+
+시드 659001로 R6566의 다섯 조건을 새로 뽑고 시드 659002로 R6579의 두 전환 조건을 따로 뽑았다. F는 기록의 방향 반전, R은 같은 분포의 독립 표본으로 치환하는 경우다. FRF와 RFR은 240건 간격으로 오류 유형이 바뀐다. 어느 쪽이든 재기록률이 82%인 출처와 4%인 출처가 있다. 치환 때는 우연히 같은 방향이 나올 수 있다.
+
+각 묶음은 두 환경군의 독립 경로 16개씩, 경로 길이는 720건이다. 한 조건당 23,040건이고 일곱 조건의 평가 횟수는 161,280건이다. 앞 다섯 조건끼리, 뒤 두 조건끼리 요청 순서와 난수를 공유한다. 두 묶음 모두 같은 48개 문장을 반복한다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_stream.py) · [실험 정보](../research/results/rtm-autoresearch-6590-prefix-repair-replica-stream.json) · [원본 배열](../research/results/rtm-autoresearch-6590-prefix-repair-replica-stream.npz)
+
+### R6591 확인 시점에 따라 당장 반영할 근거와 다음부터 쓸 근거를 구분했다
+
+모든 방법에 경로당 360회, 한 번에 한 출처만 열 수 있는 권한을 줬다. 앞 다섯 조건에서는 R6567처럼 확인할 출처를 정하고 현재 요청에도 결과를 쓴다. 뒤 두 조건에서는 균등하게 확인 대상을 정한다. 관측 방향이 원본과 일치했는지 확인하고 다음 요청부터만 쓴다. 원본의 크기를 알려주지 않는다.
+
+두 경우 모두 R6546의 분포 갱신으로 이전까지 본 기록의 신뢰도를 조절한다. 다른 방법끼리 같은 조건에서 제공받은 정보는 같다. 두 묶음 사이에는 확인 정책과 반영 시점이 함께 달라져서 묶음 간 점수 차이를 특정 요인의 효과로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_trust.py) · [실험 정보](../research/results/rtm-autoresearch-6591-prefix-repair-replica-trust.json) · [원본 배열](../research/results/rtm-autoresearch-6591-prefix-repair-replica-trust.npz)
+
+### R6592 Qwen의 세 행렬을 재학습 없이 새 경로에 적용했다
+
+Qwen3.5 0.8B Base에 R6568의 두 시드 가중치를 그대로 썼다. 기존 15차원 separate, 기억별로 문장 특징을 곱한 뒤 더하는 8차원 product, 같은 크기에서 관련성만 완화한 productSoft를 비교한다. 모델 밖의 선형 및 tanh 대조도 이전 가중치 그대로다. 읽기와 검산에 252.84초 걸렸다. 일반 문항은 정답 보기가 먼저인 원래 두 순서를 기존 표시 순서 패턴에 맞춘 후 읽었다. 글 순서는 우선순위 문장과 같은 보기 순서를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_run.py) · [실험 정보](../research/results/rtm-autoresearch-6592-prefix-repair-replica-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6592-prefix-repair-replica-apply-qwen.npz)
+
+### R6593 Gemma의 세 행렬을 재학습 없이 새 경로에 적용했다
+
+Gemma 4 E2B에 R6569의 두 시드 가중치를 그대로 썼다. 기존 15차원 separate, 기억별로 문장 특징을 곱한 뒤 더하는 8차원 product, 같은 크기에서 관련성만 완화한 productSoft를 비교한다. 모델 밖의 선형 및 tanh 대조도 이전 가중치 그대로다. 읽기와 검산에 482.50초 걸렸다. Gemma의 신뢰도 계산을 먼저 실행했다. 전체 R6591 산출 뒤 모델에 보낸 관측·문항·관련성·가중치 네 배열의 내용, 크기와 자료형을 다시 대조해 일치를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_run.py) · [실험 정보](../research/results/rtm-autoresearch-6593-prefix-repair-replica-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6593-prefix-repair-replica-apply-gemma.npz)
+
+### R6594 질문을 읽고 기억을 쓸지 예측했다
+
+학습 입력은 R6563 우선순위 질문 48개, 그 본문에서 글 순서를 묻는 질문 48개와 예전 일반 문항 24개다. 우선순위에 +1, 나머지에 −1을 주었다. 판별기는 보기 앞의 본문과 질문만 읽는다. 주 방법은 깊이 2/3의 마지막 토큰 벡터에서 학습 평균을 빼고 단위 벡터로 만든다. 절편을 제외한 릿지 벌점은 0.1이다. 출력이 0 이상이면 기억을 쓴다.
+
+마지막 층 MLP 입력, 문자 3그램 빈도, 글자 수와 한글 비율, 항상 켬, 항상 끔과 비교한다. 3그램 어휘와 정규화 기준은 학습 입력만으로 정했다. 새 우선순위 질문 48개와 그 질문을 다른 문구로 바꾼 48개, 글 순서 48개, 일반 24개를 판별한다. 다른 문구는 적용 여부만 검사한다. 이 시험의 질문 양식은 제한되어 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_gate.py) · [실험 정보](../research/results/rtm-autoresearch-6594-prefix-repair-replica-gate.json) · [원본 배열](../research/results/rtm-autoresearch-6594-prefix-repair-replica-gate.npz)
+
+### R6595 일곱 조건과 자동 적용 시의 선택을 채점 전에 고정했다
+
+[보기를 읽기 전의 판별](https://github.com/JDeun/relational-tool-memory/commit/b756dbb3879cd3440238df8abbab047e8628cc3b)과 [근거를 결합한 실제 선택](https://github.com/JDeun/relational-tool-memory/commit/370b6ea7e94cd972ea2ec63c8e03951941d52025)을 차례로 고정했다. 각 모델과 시드에서 세 행렬에 각각 35가지 판독을 사용했다. 고정 입력 대조는 모델에 고정된 방향을 쓰고 모델 밖에서 현재 근거와 결합한다. 직접 계산은 같은 근거를 받으며 현재 기억을 내부에 쓰지 않는다.
+
+자동 적용은 주 후보 productSoft에서만 비교한다. 판별기가 허용한 요청은 내부 쓰기 결과를, 나머지는 같은 요청의 비활성 결과를 쓴다. 항상 켬과 항상 끔이 원래의 내부 계산 및 비활성 결과와 각각 일치했다. 이 단계에서 자동 적용은 두 경로 중 하나의 선택을 재생하므로 실제 서비스의 시간 단축을 측정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6595-prefix-repair-replica-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6595-prefix-repair-replica-policy.npz)
+
+### R6596 쓰기 행렬 소형화는 독립 표본에서 재현됐고 고유 우위는 미달했다
+
+R6572에서 찾은 productSoft를 주 후보로 고정하고 완화하지 않은 product도 같이 측정했다. 같은 시드·경로에서 기존 15차원과 비교한 두 출력 동시 성공 기대 확률이다. 직접 계산과 고정 입력은 매 셀에서 세 입력의 최고치를 고른 뒤 평균했다.
+
+|모델과 방법|안정|완만|강한 변화|빠른 변화|불규칙|
+|---|---:|---:|---:|---:|---:|
+|Qwen 비활성|61.22%|61.22%|61.22%|61.22%|61.22%|
+|Qwen 기존 15차원|70.37%|68.90%|69.20%|67.54%|68.48%|
+|Qwen product|70.36%|68.97%|69.25%|67.59%|68.54%|
+|Qwen productSoft|70.36%|68.99%|69.27%|67.61%|68.54%|
+|Qwen 직접 계산 최고|70.60%|69.08%|69.37%|67.64%|68.61%|
+|Qwen 고정 입력 최고|70.51%|69.09%|69.36%|67.67%|68.60%|
+|Gemma 비활성|61.43%|61.43%|61.43%|61.43%|61.43%|
+|Gemma 기존 15차원|70.58%|69.00%|69.37%|67.51%|68.48%|
+|Gemma product|70.70%|69.09%|69.43%|67.55%|68.53%|
+|Gemma productSoft|70.74%|69.13%|69.46%|67.58%|68.60%|
+|Gemma 직접 계산 최고|70.82%|69.15%|69.48%|67.64%|68.66%|
+|Gemma 고정 입력 최고|70.72%|69.07%|69.35%|67.64%|68.59%|
+
+크기를 40% 이상 줄이고 성능 하락을 0.10%p 이내로 유지하라는 기준은 두 8차원 방식 모두 40개 셀에서 통과했다. 주 후보의 최대 하락은 0.0811%p, product는 0.0755%p였다. 성능 개선 기준은 각각 29/40, 30/40이다.
+
+주 후보는 두 핵심 조건의 16개 셀에서 모두 비활성 대비 +3%p를 넘었다. 직접 계산과 고정 입력 각각보다 +1%p를 넘긴 곳은 둘 다 0개였다. 셀마다 최고를 다시 선택하는 이점을 제외하기 위해 R6567의 단일 직접 계산 routeHalf와 비교하면 두 모델 모두 앞 다섯 조건의 평균이 더 높았다. 이 비교만으로 강한 직접 계산 대비 우위를 인정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_score.py) · [실험 정보](../research/results/rtm-autoresearch-6596-prefix-repair-replica-score.json) · [원본 배열](../research/results/rtm-autoresearch-6596-prefix-repair-replica-score.npz)
+
+### R6597 질문이 달라졌을 때 기억 적용 판단이 두 모델에서 다르게 실패했다
+
+각 칸은 기억을 켜기로 한 질문 수다. 앞 두 열은 켜고 뒤 두 열은 꺼야 한다.
+
+|판별기|우선순위 48|다른 표현 48|글 순서 48|일반 24|
+|---|---:|---:|---:|---:|
+|Qwen 중간층|48|48|30|0|
+|Qwen 마지막 MLP 입력|48|48|25|0|
+|Gemma 중간층|48|35|0|0|
+|Gemma 마지막 MLP 입력|48|42|0|0|
+|문자 3그램|48|44|0|0|
+|길이와 한글 비율|12|12|44|0|
+
+주 판별기는 원래 우선순위 질문을 모두 켰으므로 그 질문의 성공률은 항상 켠 경우와 같았다. Qwen은 내용이 비슷하지만 과거 이력이 필요 없는 글 순서 질문 30개에서 잘못 켰다. Gemma는 같은 우선순위를 다른 문구로 물었을 때 13개를 놓쳤다. 둘 모두 사전 기준에 미달했다. 문자 3그램은 여기서 기준을 충족했다. 같은 문구가 여러 번 쓰이는 시험이어서 R6605에서 단어가 같은 경우를 따로 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_activation.py) · [실험 정보](../research/results/rtm-autoresearch-6597-prefix-repair-replica-activation.json) · [원본 배열](../research/results/rtm-autoresearch-6597-prefix-repair-replica-activation.npz)
+
+### R6598 자동으로 켠 기억이 기존 정답을 바꾸는지 확인했다
+
+두 보기 순서를 모두 맞혀야 정답이다. 주 후보에 주 판별기를 적용했을 때 두 모델 모두 새 일반 문항을 전부 비활성화해 손실이 없었다. 글 순서 문항에서는 Qwen이 두 시드 각각 기존 정답 3건을 잃었다. 같은 조건에서 새로 맞힌 것은 각각 11건과 8건이다. Gemma는 글 순서 문항도 비활성화했다.
+
+무조건 켜면 두 시드 합쳐 일반 문항의 기존 정답 손실은 Qwen 5건, Gemma 2건이었다. 두 시드에서 같은 문항을 반복했다. 이 대조는 R6592/93에 저장한 동일 위치의 쓰기를 강제로 넣은 스트레스 시험이다. 글 순서 문항에서 우연히 정답이 늘어도 적용해야 할 근거가 있었다고 해석하지 않는다. [독립 합성 시험](../tests/test_repair_replica_gate.py)에서는 동점과 한쪽 보기에서만 바뀐 선택도 검사한다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_harm.py) · [실험 정보](../research/results/rtm-autoresearch-6598-prefix-repair-replica-harm.json) · [원본 배열](../research/results/rtm-autoresearch-6598-prefix-repair-replica-harm.npz)
+
+### R6599 무관한 기록으로 치환되는 조건에도 두 기억을 함께 썼다
+
+확인 기회가 없었던 요청만 골랐다. 두 오류 기전이 번갈아 활성화되는 동안 주 후보의 기대 성공률과 차이를 두 환경군과 두 시드에서 평균했다. F는 방향 반전, R은 다른 기록으로의 치환이다.
+
+|모델과 조건|주 후보|기존 15차원 대비|직접 계산 최고 대비|
+|---|---:|---:|---:|
+|Qwen FRF|67.858%|+0.067%p|−0.115%p|
+|Qwen RFR|67.740%|+0.047%p|−0.139%p|
+|Gemma FRF|68.251%|+0.210%p|+0.012%p|
+|Gemma RFR|67.818%|+0.157%p|−0.089%p|
+
+실제 모델에 R6582의 방향 불일치 갱신을 적용했다. 확인한 답은 다음 요청부터 반영했다. 주 후보가 기존 15차원보다 네 평균에서 모두 높았다. 직접 계산과 비교해 양수인 Gemma FRF의 차이는 작았고 이 두 조건의 비교는 탐색용으로 등록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_transfer.py) · [실험 정보](../research/results/rtm-autoresearch-6599-prefix-repair-replica-transfer.json) · [원본 배열](../research/results/rtm-autoresearch-6599-prefix-repair-replica-transfer.npz)
+
+### R6600 두 가지 확인 방식에 미래 정보가 섞이는지 검산했다
+
+확인하지 않은 손상 표지를 바꾸고도 관측이 같으면 선택과 신뢰도가 같았다. 뒤 360건의 표지를 바꾸어도 앞쪽은 그대로였다. 경로마다 확인 횟수는 360회였다. 균등 확인을 사용한 두 치환 조건에서는 두 백본이 확인한 대상과 응답, 출처 신뢰도도 일치했다.
+
+[순차 계산](../tests/test_repair_drift_reference.py)과 [확인 간격으로 다시 계산한 확률](../tests/test_repair_drift_belief.py)을 대조했다. 최대 오차는 2.00×10⁻¹⁵ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6600-prefix-repair-replica-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6600-prefix-repair-replica-audit.npz)
+
+### R6601 치환 전 원본과 도구 출력으로 경로 점수를 다시 계산했다
+
+[독립 보상 계산](../tests/test_repair_drift_reward.py)으로 R6402의 실제 도구 출력별 성공률과 R6441의 손상 전 이력 분포를 결합했다. 모든 판독과 자동 적용 방법을 포함한 경로 점수 99,456개와, FRF·RFR에서 원본을 확인할 수 없던 위치의 경로 점수 26,880개 모두 최대 오차가 2.23×10⁻¹⁶ 미만이다. 서로 다른 고객 요청 수가 아니라 같은 경로를 여러 방법으로 평가한 수다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6601-prefix-repair-replica-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6601-prefix-repair-replica-verify.npz)
+
+### R6602 강한 변화와 불규칙한 변화에서 작은 점수 차이를 추정했다
+
+환경군과 먼저 손상되는 출처를 구분해 720건짜리 경로 단위로 10,000회 재표집했다. 두 환경군을 평균한 뒤 시드와 모델별로 직접 계산 최고를 다시 고른다. 아래는 주 후보에서 비교 대상을 뺀 차이와 95% 백분위 구간이다.
+
+|모델과 비교 대상|강한 변화|불규칙한 변화|
+|---|---:|---:|
+|Qwen 기존 15차원|+0.071%p [0.026, 0.116]|+0.056%p [0.021, 0.091]|
+|Gemma 기존 15차원|+0.094%p [0.061, 0.125]|+0.113%p [0.069, 0.157]|
+|Qwen 직접 계산 최고|−0.094%p [−0.157, −0.058]|−0.065%p [−0.120, −0.024]|
+|Gemma 직접 계산 최고|−0.019%p [−0.064, 0.018]|−0.054%p [−0.116, −0.035]|
+
+같은 도구와 문장, 훈련 시드에 한정한 개별 구간이다. 셀별로 최고를 먼저 정한 R6596과 차이가 있을 수 있다. 사전에 정한 성능 개선 기준을 대체하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_uncertainty.py) · [실험 정보](../research/results/rtm-autoresearch-6602-prefix-repair-replica-uncertainty.json) · [원본 배열](../research/results/rtm-autoresearch-6602-prefix-repair-replica-uncertainty.npz)
+
+### R6603 행렬이 줄어든 만큼과 판별기에 필요한 비용을 따로 셌다
+
+저장한 행렬과 R6577의 계산량을 대조했다. 쓰기 파라미터는 Qwen에서 15,360개에서 8,192개, Gemma에서 23,040개에서 12,288개로 각각 46.7% 줄었다. 마지막 층을 다시 읽는 비용은 남아 있다.
+
+중간층 적용 판별기는 Qwen에서 절편을 포함한 계수 1,025개와 평균 1,024개를, Gemma에서는 계수 1,537개와 평균 1,536개를 썼다. 선택지 앞까지 추가로 한 번 읽었다. 캐시와 판별기까지 포함한 실제 지연 시간이나 전체 모델 계산량이 같은 비율로 줄었다는 뜻은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_budget.py) · [실험 정보](../research/results/rtm-autoresearch-6603-prefix-repair-replica-budget.json) · [원본 배열](../research/results/rtm-autoresearch-6603-prefix-repair-replica-budget.npz)
+
+### R6604 새 문항에서 복원과 두 보기 순서를 확인했다
+
+모델 두 개와 행렬 세 가지, 학습 시드 두 개에서 각 24회씩 총 288회 전체 모델로 검산했다. 마지막 층의 저장 계산과 로짓 차이는 최대 0.000026 미만이었다. 쓰기 크기의 상대 한도는 수치 오차를 포함해 최대 0.10000004였다.
+
+각 설정에서 여섯 요청의 두 출처를 128번씩 바꿨다. 18,432건 모두에서 내부 상태와 로짓이 달라졌고 정정 후 원래 값으로 정확히 복원됐다. 비활성화한 일반 문항에서 선택 변화는 없었다. 이 검사는 원래 근거가 주어졌을 때의 복원으로, 무관한 기록으로 사라진 원본을 스스로 알아낸다는 의미는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_replica_restore.py) · [실험 정보](../research/results/rtm-autoresearch-6604-prefix-repair-replica-restore.json) · [원본 배열](../research/results/rtm-autoresearch-6604-prefix-repair-replica-restore.npz)
+
+### R6605 글자와 길이를 그대로 두고 적용해야 할 기준만 바꿨다
+
+[두 가지 순서를 교차하는 기준을 등록했다.](https://github.com/JDeun/relational-tool-memory/commit/b8a2316239275f0d2eb94e2b1d6906606bddbce1) R6587의 한영 본문 중 도구별·언어별 두 개씩 총 24개를 다시 썼다. 각 본문에서 점검 우선순위와 글 순서 두 기준의 나열 순서를 바꾸고, 첫째 또는 둘째를 적용하라는 지시를 붙였다. 같은 지시에서 두 기준을 바꾸면 적용 여부가 바뀌고 글자 수와 문자 3그램 빈도는 그대로다.
+
+한 본문에 네 입력이 생기고 총 96건이다. 선택지를 주지 않았으며 입력을 섞어 제시했다. 이 시험은 이미 쓴 본문으로 문구의 효과를 분리한다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordinal_data.py) · [실험 정보](../research/results/rtm-autoresearch-6605-prefix-repair-ordinal-data.json) · [원본 배열](../research/results/rtm-autoresearch-6605-prefix-repair-ordinal-data.npz)
+
+### R6606 Qwen에서 두 기준이 모두 보이는 요청을 읽었다
+
+학습에 쓰지 않은 지시 조합 96개를 로컬 Qwen3.5 0.8B Base에서 읽었다. 깊이 2/3의 마지막 토큰과 마지막 층 MLP 입력 상태를 저장했다. R6429과 같은 모델 버전과 보기 토큰을 확인했다. 실행 시간은 115.19초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordinal_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6606-prefix-repair-ordinal-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6606-prefix-repair-ordinal-qwen.npz)
+
+### R6607 Gemma에서 같은 기준과 지시를 읽었다
+
+학습에 쓰지 않은 지시 조합 96개를 GB10의 Gemma 4 E2B에서 읽었다. 깊이 2/3의 마지막 토큰과 마지막 층 MLP 입력 상태를 저장했다. R6430과 같은 모델 버전과 보기 토큰을 확인했다. 실행 시간은 36.09초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordinal_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6607-prefix-repair-ordinal-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6607-prefix-repair-ordinal-gemma.npz)
+
+### R6608 기존 판별기의 가중치를 얼리고 지시 순서에 대한 선택을 고정했다
+
+R6594의 중간층과 마지막 층, 문자 3그램, 길이와 한글 비율을 쓰는 판별기와 항상 켬·끔을 그대로 적용했다. 학습 입력 120개로부터 만든 어휘·평균·계수와 임계값을 바꾸지 않았다. [새 지시의 정답 순서를 복원하기 전에 점수와 선택을 저장했다.](https://github.com/JDeun/relational-tool-memory/commit/fd9bc75111e4c7be61937cf03acf2a4b9268daad)
+
+[계산 코드](../research/evaluations/rtm_repair_ordinal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6608-prefix-repair-ordinal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6608-prefix-repair-ordinal-policy.npz)
+
+### R6609 같은 본문의 네 가지 지시를 모두 맞힌 사례가 없었다
+
+중간층 판별기는 Qwen 48/96, Gemma 47/96이었다. Qwen은 모두 켰다. Gemma는 영어 점검 요청 24개 중 19개에서 켰고 글 순서 요청도 24개 중 20개에서 켰다. 한국어에서는 전부 껐다. 주 방법과 다섯 대조 중 같은 본문의 네 지시를 모두 맞힌 방법은 없었다.
+
+문자 3그램 방식은 R6597의 분리된 질문 문구에서 모든 기준을 통과했지만, 이번에는 두 백본에서 50%였다. 같은 지시에서 나열 순서를 바꿔도 입력 특징이 같으므로 반대의 적용 여부를 가려내지 못한다. 이 결과는 R6594 판별기의 한계이며 백본 자체가 이 지시를 원리상 이해할 수 없다는 증거는 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordinal_score.py) · [실험 정보](../research/results/rtm-autoresearch-6609-prefix-repair-ordinal-score.json) · [원본 배열](../research/results/rtm-autoresearch-6609-prefix-repair-ordinal-score.npz)
+
+### R6610 지시문에서 적용할 기준을 직접 읽어 정답을 검산했다
+
+두 규칙을 괄호 안에서 추출한 뒤 첫째·둘째 지시가 가리키는 항목을 읽었다. 섞은 순서를 되돌려 만든 96개 정답과 전부 일치했다. 이 규칙은 시험 문법에 맞춘 채점용이다. 예측 때는 쓰지 않았다.
+
+훈련 자료에서 절편을 함께 푸는 별도 연립방정식으로 네 판별기의 점수를 다시 계산했다. 최대 차이는 4.71×10⁻¹⁴ 미만이었고 적용 여부는 모두 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_ordinal_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6610-prefix-repair-ordinal-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6610-prefix-repair-ordinal-verify.npz)
+
+### R6611 두 중간 판단으로 나눈 방법을 다른 본문과 문구에서 시험했다
+
+[두 성분의 곱과 단일 판별기의 비교 기준을 먼저 정했다.](https://github.com/JDeun/relational-tool-memory/commit/bf6f60d8227d79c339cd61864148d5ad09c55372) R6605의 96건은 학습용으로 전환했다. R6532에서 가져온 24개 본문은 이 학습용 본문과 겹치지 않는다. 이미 다른 실험에서 쓴 요청이므로 새 도구로의 일반화를 주장하지 않는다.
+
+각 본문에 두 기준의 순서와 두 지시를 교차한 네 가지 질문을 기존 문구와 새 문구로 각각 제시했다. 새 문구는 첫째·둘째 대신 앞의 항목·뒤의 항목처럼 표현하고 주변 문장도 바꿨다. 총 192건을 섞었다. 같은 지시의 순서를 바꾸어도 문자 3그램 빈도와 길이는 같았다.
+
+최초 메타데이터에는 이전 본문 자료 R6587이 출처로 잘못 남았다. [최초 실행 원본](https://github.com/JDeun/relational-tool-memory/commit/ccda78564b5bd7b9d486f25cb0f10259379ccdfd)의 코드에서 실제로 읽은 자료는 R6532와 R6605다. [두 출처와 후속 메타데이터를 바로잡고 채점 전 입력 배열 네 개와 예측 관련 배열 열다섯 개를 다시 계산해 모두 일치함을 확인했다.](https://github.com/JDeun/relational-tool-memory/commit/bf236ad95c55f5a61ba93c0b8e1fb946eb715d0c)
+
+[계산 코드](../research/evaluations/rtm_repair_criteria_data.py) · [실험 정보](../research/results/rtm-autoresearch-6611-prefix-repair-criteria-data.json) · [원본 배열](../research/results/rtm-autoresearch-6611-prefix-repair-criteria-data.npz)
+
+### R6612 Qwen에서 다른 본문의 두 질문 형식을 읽었다
+
+동결한 Qwen3.5 0.8B Base에서 선택지 없이 192개 입력을 처리했다. 소요 시간은 160.77초였다. 실제 모델 입력은 R6611이다.
+
+처음에 실행 번호를 바꾸는 과정에서 등록 커밋 문자열도 바뀌었다. [원래 파일](https://github.com/JDeun/relational-tool-memory/commit/ccda78564b5bd7b9d486f25cb0f10259379ccdfd)을 보존하고 [등록 주소를 정정했다.](https://github.com/JDeun/relational-tool-memory/commit/9d34d251b0873c7043c0177f7b9b61e3363e9078) 입력 자료의 등록 주소와 다르면 중단하는 검사를 추가했다. 원본 배열은 바이트 단위로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_criteria_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6612-prefix-repair-criteria-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6612-prefix-repair-criteria-qwen.npz)
+
+### R6613 Gemma에서 두 형식의 질문을 같은 순서로 읽었다
+
+동결한 Gemma 4 E2B에서 선택지 없이 192개 입력을 처리했다. 소요 시간은 55.17초였다. 실제 모델 입력은 R6611이다.
+
+처음에 실행 번호를 바꾸는 과정에서 등록 커밋 문자열도 바뀌었다. [원래 파일](https://github.com/JDeun/relational-tool-memory/commit/ccda78564b5bd7b9d486f25cb0f10259379ccdfd)을 보존하고 [등록 주소를 정정했다.](https://github.com/JDeun/relational-tool-memory/commit/9d34d251b0873c7043c0177f7b9b61e3363e9078) 입력 자료의 등록 주소와 다르면 중단하는 검사를 추가했다. 원본 배열은 바이트 단위로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_criteria_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6613-prefix-repair-criteria-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6613-prefix-repair-criteria-gemma.npz)
+
+### R6614 적용 여부를 한 번에 읽거나 두 판단의 부호를 곱했다
+
+R6605에서 점검 우선순위가 먼저 나열됐는지와 첫 기준을 사용하라는 지시인지를 각각 ±1로 학습했다. 두 부호가 같으면 기억을 켠다. 같은 입력으로 정답 하나만 배우는 단일 릿지도 비교했다. 두 방법은 학습 문장이 같지만 곱 방식은 정답 정보 두 개와 두 개의 투영을 쓴다.
+
+두 백본의 중간층과 마지막 층 MLP 입력에 각각 적용했다. 위치를 반영한 문자 대조는 맨 끝 질문 줄의 문자 3그램마다 상대 위치를 곱해 백본과 같은 폭의 배열에 누적했다. 학습 평균을 빼고 단위 길이로 정규화한 뒤 릿지 0.1로 읽는 과정은 같다. 문자 대조도 같은 두 표적을 배운다. [일곱 방식의 선택 원본](https://github.com/JDeun/relational-tool-memory/commit/9d34d251b0873c7043c0177f7b9b61e3363e9078)과 [출처 검산 후 채점 전 고정본](https://github.com/JDeun/relational-tool-memory/commit/bf236ad95c55f5a61ba93c0b8e1fb946eb715d0c)은 같은 예측 배열을 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_criteria_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6614-prefix-repair-criteria-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6614-prefix-repair-criteria-policy.npz)
+
+### R6615 두 판단으로 나눠도 새 문구의 적용 기준을 통과하지 못했다
+
+각 언어에서 같은 12개 본문에 네 지시를 적용했다. 표는 두 언어의 평균으로 문구마다 96건이다.
+
+|모델과 방식|기존 문구|바꾼 문구|
+|---|---:|---:|
+|Qwen 중간층 단일|56.25%|50.00%|
+|Qwen 중간층 두 판단|75.00%|55.21%|
+|Gemma 중간층 단일|55.21%|51.04%|
+|Gemma 중간층 두 판단|67.71%|50.00%|
+|위치 포함 문자 두 판단|100.00%|50.00%|
+
+주 방법은 첫 문구에서 한 본문의 네 지시를 Qwen 12/24, Gemma 6/24에서 모두 맞혔다. 문구를 바꾸면 각각 2/24, 0/24였다. 두 모델과 두 언어, 두 문구의 여덟 조합에서 활성률·오활성률·네 지시 모두 정답인 비율에 대한 24개 기준 중 통과한 항목은 없었다. 같은 깊이의 단일 판별기보다 +5%p 이상 높은 경우는 5/8, 두 성분을 배운 문자 대조보다 +1%p 이상 높은 경우는 1/8이었다. 문자 대조도 같은 문구를 벗어나면 정확도가 하락했다.
+
+[계산 코드](../research/evaluations/rtm_repair_criteria_score.py) · [실험 정보](../research/results/rtm-autoresearch-6615-prefix-repair-criteria-score.json) · [원본 배열](../research/results/rtm-autoresearch-6615-prefix-repair-criteria-score.npz)
+
+### R6616 기준 나열 순서와 지시 번호 중 어느 쪽이 어려웠나
+
+새 문구에서 중간층 주 방법이 점검 우선순위의 나열 위치를 맞힌 비율은 Qwen 영어 50.0%, 한국어 62.5%, Gemma 두 언어 모두 50.0%였다. 첫째나 둘째를 선택하는 지시는 각각 Qwen 83.3%와 72.9%, Gemma 54.2%와 87.5%였다.
+
+두 부호를 곱하므로 중간 판단이 모두 틀리면 최종 선택만 맞을 수도 있다. Gemma의 새 영어 문구에서는 이러한 경우가 전체의 22.9%였다. 중간 판단을 따로 채점해야 최종 정답을 얻은 이유를 구분할 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_criteria_factor.py) · [실험 정보](../research/results/rtm-autoresearch-6616-prefix-repair-criteria-factor.json) · [원본 배열](../research/results/rtm-autoresearch-6616-prefix-repair-criteria-factor.npz)
+
+### R6617 규칙 순서와 지시 번호를 질문에서 직접 복구해 검산했다
+
+시험에 사용된 문구에 맞춘 파서로 두 괄호와 번호 표현을 읽었다. 훈련 표적 세 개와 평가 정답을 각각 배열 순서 기반 판정과 대조해 일치했다. 이 파서는 평가용 정답에 접근할 수 있으므로 학습한 후보의 성능에 넣지 않았다.
+
+절편 제약을 포함한 다른 방식의 릿지 해로 세 종류 입력의 점수를 다시 계산했을 때 최대 오차는 2.19×10⁻¹³ 미만이었다. [입력 순서·학습 분리·자료 출처 검사](../tests/test_repair_criteria_gate.py)도 함께 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_criteria_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6617-prefix-repair-criteria-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6617-prefix-repair-criteria-verify.npz)
+
+### R6618 문구가 바뀌면 정확도 추정 범위도 달라졌다
+
+언어별 12개 본문을 10,000회 재표집했다. 한 본문의 네 지시와 두 문구, 양쪽 백본과 대조는 항상 함께 뽑았다. 주 방법의 95% 백분위 구간이다.
+
+|모델과 언어|기존 문구|바꾼 문구|
+|---|---:|---:|
+|Qwen 영어|68.8~93.8%|43.8~56.3%|
+|Qwen 한국어|54.2~83.3%|50.0~72.9%|
+|Gemma 영어|58.3~81.3%|43.8~56.3%|
+|Gemma 한국어|56.3~79.2%|43.8~56.3%|
+
+문구를 뽑아 바꾸는 불확실성은 이 구간에 들어가지 않는다. 동일한 질문의 약간 다른 표현 두 개만 보았고 도구와 본문 수도 제한적이다. 두 판단의 결합으로 익숙한 형식에서 개선된 점은 새 형식으로 충분히 이어지지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_criteria_uncertainty.py) · [실험 정보](../research/results/rtm-autoresearch-6618-prefix-repair-criteria-uncertainty.json) · [원본 배열](../research/results/rtm-autoresearch-6618-prefix-repair-criteria-uncertainty.npz)

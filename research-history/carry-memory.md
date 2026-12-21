@@ -6748,6 +6748,134 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6586-현재-답을-미리-쓰지-않았는지-독립적으로-검산했다)에서 가중치와 도구 보상을 확인한다.
 
+## R6587 독립 표본에 글 순서와 일반 문항을 넣었다
+
+[검증 기록](experience-trust-followup.md#r6587-독립-표본에-글-순서와-일반-문항을-넣었다)에서 기능 언급 순서와 우선순위의 균형을 확인한다.
+
+## R6588 Qwen에서 선택지 전후의 동결 상태를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6588-qwen에서-선택지-전후의-동결-상태를-읽었다)에서 Qwen의 입력 분리를 확인한다.
+
+## R6589 Gemma에서 보기 전과 보기 후의 상태를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6589-gemma에서-보기-전과-보기-후의-상태를-읽었다)에서 Gemma의 보기 노출 범위를 확인한다.
+
+## R6590 새 오류 경로에서 반전과 무관한 치환을 함께 시험했다
+
+[검증 기록](experience-trust-followup.md#r6590-새-오류-경로에서-반전과-무관한-치환을-함께-시험했다)에서 독립 경로와 관측 공유 범위를 확인한다.
+
+## R6591 확인 시점에 따라 당장 반영할 근거와 다음부터 쓸 근거를 구분했다
+
+[검증 기록](experience-trust-followup.md#r6591-확인-시점에-따라-당장-반영할-근거와-다음부터-쓸-근거를-구분했다)에서 방법별로 동일한 관측 예산을 확인한다.
+
+## R6592 Qwen의 세 행렬을 재학습 없이 새 경로에 적용했다
+
+[검증 기록](experience-trust-followup.md#r6592-qwen의-세-행렬을-재학습-없이-새-경로에-적용했다)에서 동결 가중치와 입력을 확인한다.
+
+## R6593 Gemma의 세 행렬을 재학습 없이 새 경로에 적용했다
+
+[검증 기록](experience-trust-followup.md#r6593-gemma의-세-행렬을-재학습-없이-새-경로에-적용했다)에서 동결 가중치와 입력을 확인한다.
+
+## R6594 질문을 읽고 기억을 쓸지 예측했다
+
+[검증 기록](experience-trust-followup.md#r6594-질문을-읽고-기억을-쓸지-예측했다)에서 학습 분리와 적용 기준을 확인한다.
+
+## R6595 일곱 조건과 자동 적용 시의 선택을 채점 전에 고정했다
+
+[검증 기록](experience-trust-followup.md#r6595-일곱-조건과-자동-적용-시의-선택을-채점-전에-고정했다)에서 고정한 선택과 대조군을 확인한다.
+
+## R6596 쓰기 행렬 소형화는 독립 표본에서 재현됐고 고유 우위는 미달했다
+
+[검증 기록](experience-trust-followup.md#r6596-쓰기-행렬-소형화는-독립-표본에서-재현됐고-고유-우위는-미달했다)에서 소형화와 고유 이득의 판정을 확인한다.
+
+## R6597 질문이 달라졌을 때 기억 적용 판단이 두 모델에서 다르게 실패했다
+
+[검증 기록](experience-trust-followup.md#r6597-질문이-달라졌을-때-기억-적용-판단이-두-모델에서-다르게-실패했다)에서 적용률과 오활성률을 확인한다.
+
+## R6598 자동으로 켠 기억이 기존 정답을 바꾸는지 확인했다
+
+[검증 기록](experience-trust-followup.md#r6598-자동으로-켠-기억이-기존-정답을-바꾸는지-확인했다)에서 비활성과 자동 및 강제 적용의 차이를 확인한다.
+
+## R6599 무관한 기록으로 치환되는 조건에도 두 기억을 함께 썼다
+
+[검증 기록](experience-trust-followup.md#r6599-무관한-기록으로-치환되는-조건에도-두-기억을-함께-썼다)에서 원본 확인 기회가 없을 때의 성능을 확인한다.
+
+## R6600 두 가지 확인 방식에 미래 정보가 섞이는지 검산했다
+
+[검증 기록](experience-trust-followup.md#r6600-두-가지-확인-방식에-미래-정보가-섞이는지-검산했다)에서 노출된 정보 범위를 확인한다.
+
+## R6601 치환 전 원본과 도구 출력으로 경로 점수를 다시 계산했다
+
+[검증 기록](experience-trust-followup.md#r6601-치환-전-원본과-도구-출력으로-경로-점수를-다시-계산했다)에서 도구 보상과 경로별 검산을 확인한다.
+
+## R6602 강한 변화와 불규칙한 변화에서 작은 점수 차이를 추정했다
+
+[검증 기록](experience-trust-followup.md#r6602-강한-변화와-불규칙한-변화에서-작은-점수-차이를-추정했다)에서 개별 비교의 경로 변동을 확인한다.
+
+## R6603 행렬이 줄어든 만큼과 판별기에 필요한 비용을 따로 셌다
+
+[검증 기록](experience-trust-followup.md#r6603-행렬이-줄어든-만큼과-판별기에-필요한-비용을-따로-셌다)에서 쓰기와 적용 판단의 비용을 확인한다.
+
+## R6604 새 문항에서 복원과 두 보기 순서를 확인했다
+
+[검증 기록](experience-trust-followup.md#r6604-새-문항에서-복원과-두-보기-순서를-확인했다)에서 정정과 전체 모델 예측을 확인한다.
+
+## R6605 글자와 길이를 그대로 두고 적용해야 할 기준만 바꿨다
+
+[검증 기록](experience-trust-followup.md#r6605-글자와-길이를-그대로-두고-적용해야-할-기준만-바꿨다)에서 같은 단어 안에서 바뀌는 지시를 확인한다.
+
+## R6606 Qwen에서 두 기준이 모두 보이는 요청을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6606-qwen에서-두-기준이-모두-보이는-요청을-읽었다)에서 선택지 이전의 상태를 확인한다.
+
+## R6607 Gemma에서 같은 기준과 지시를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6607-gemma에서-같은-기준과-지시를-읽었다)에서 선택지 이전의 상태를 확인한다.
+
+## R6608 기존 판별기의 가중치를 얼리고 지시 순서에 대한 선택을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6608-기존-판별기의-가중치를-얼리고-지시-순서에-대한-선택을-고정했다)에서 판별기의 가중치 고정을 확인한다.
+
+## R6609 같은 본문의 네 가지 지시를 모두 맞힌 사례가 없었다
+
+[검증 기록](experience-trust-followup.md#r6609-같은-본문의-네-가지-지시를-모두-맞힌-사례가-없었다)에서 여섯 방법의 지시별 정답률을 확인한다.
+
+## R6610 지시문에서 적용할 기준을 직접 읽어 정답을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6610-지시문에서-적용할-기준을-직접-읽어-정답을-검산했다)에서 정답 순서와 연속 점수를 확인한다.
+
+## R6611 두 중간 판단으로 나눈 방법을 다른 본문과 문구에서 시험했다
+
+[검증 기록](experience-trust-followup.md#r6611-두-중간-판단으로-나눈-방법을-다른-본문과-문구에서-시험했다)에서 본문 분리와 출처 정정을 확인한다.
+
+## R6612 Qwen에서 다른 본문의 두 질문 형식을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6612-qwen에서-다른-본문의-두-질문-형식을-읽었다)에서 동결 출력과 등록 주소를 확인한다.
+
+## R6613 Gemma에서 두 형식의 질문을 같은 순서로 읽었다
+
+[검증 기록](experience-trust-followup.md#r6613-gemma에서-두-형식의-질문을-같은-순서로-읽었다)에서 동결 출력과 등록 주소를 확인한다.
+
+## R6614 적용 여부를 한 번에 읽거나 두 판단의 부호를 곱했다
+
+[검증 기록](experience-trust-followup.md#r6614-적용-여부를-한-번에-읽거나-두-판단의-부호를-곱했다)에서 두 판단과 계산 대조를 확인한다.
+
+## R6615 두 판단으로 나눠도 새 문구의 적용 기준을 통과하지 못했다
+
+[검증 기록](experience-trust-followup.md#r6615-두-판단으로-나눠도-새-문구의-적용-기준을-통과하지-못했다)에서 언어와 문구별 적용 판단을 확인한다.
+
+## R6616 기준 나열 순서와 지시 번호 중 어느 쪽이 어려웠나
+
+[검증 기록](experience-trust-followup.md#r6616-기준-나열-순서와-지시-번호-중-어느-쪽이-어려웠나)에서 성분별 실패와 상쇄를 확인한다.
+
+## R6617 규칙 순서와 지시 번호를 질문에서 직접 복구해 검산했다
+
+[검증 기록](experience-trust-followup.md#r6617-규칙-순서와-지시-번호를-질문에서-직접-복구해-검산했다)에서 질문 해석과 독립 릿지 해를 확인한다.
+
+## R6618 문구가 바뀌면 정확도 추정 범위도 달라졌다
+
+[검증 기록](experience-trust-followup.md#r6618-문구가-바뀌면-정확도-추정-범위도-달라졌다)에서 본문 단위의 불확실성을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9091,6 +9219,38 @@ python research/evaluations/rtm_repair_substitute_identify.py
 python research/evaluations/rtm_repair_substitute_phase.py
 python research/evaluations/rtm_repair_substitute_uncertainty.py
 # PYTHONPATH=.:tests:research/runtime:research/evaluations python research/evaluations/rtm_repair_substitute_verify.py
+python research/evaluations/rtm_repair_replica_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_replica_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_replica_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_replica_stream.py
+python research/evaluations/rtm_repair_replica_trust.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_replica_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_replica_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_replica_gate.py
+python research/evaluations/rtm_repair_replica_policy.py
+python research/evaluations/rtm_repair_replica_score.py
+python research/evaluations/rtm_repair_replica_activation.py
+python research/evaluations/rtm_repair_replica_harm.py
+python research/evaluations/rtm_repair_replica_transfer.py
+# PYTHONPATH=.:tests:research/runtime:research/evaluations python research/evaluations/rtm_repair_replica_audit.py
+# PYTHONPATH=.:tests:research/runtime:research/evaluations python research/evaluations/rtm_repair_replica_verify.py
+python research/evaluations/rtm_repair_replica_uncertainty.py
+python research/evaluations/rtm_repair_replica_budget.py
+python research/evaluations/rtm_repair_replica_restore.py
+python research/evaluations/rtm_repair_ordinal_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_ordinal_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_ordinal_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_ordinal_policy.py
+python research/evaluations/rtm_repair_ordinal_score.py
+python research/evaluations/rtm_repair_ordinal_verify.py
+python research/evaluations/rtm_repair_criteria_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_criteria_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_criteria_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_criteria_policy.py
+python research/evaluations/rtm_repair_criteria_score.py
+python research/evaluations/rtm_repair_criteria_factor.py
+python research/evaluations/rtm_repair_criteria_verify.py
+python research/evaluations/rtm_repair_criteria_uncertainty.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
