@@ -44934,3 +44934,15 @@ GB10의 Qwen3.5 0.8B Base를 고정했다. 지시문 단독 136개 각각에 두
 GB10에서 두 학습 시드로 기억 끔, 내부 쓰기, 선형, 비선형, 내부 쓰기의 1차 근사, 별도 적합한 1차 근사, 이력 비움을 모두 실행했다. 16개 문구와 역할 조합마다 48개 본문을 평가했다. 모델 버전이 R6774와 같고 GB10의 원본 해시와 회수한 두 파일의 해시가 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_cautious_run.py) · [실험 정보](../research/results/rtm-autoresearch-6777-prefix-repair-cautious-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6777-prefix-repair-cautious-apply-qwen.npz)
+
+### R6778 Gemma에서 일곱 가지 판독을 같은 근거로 비교했다
+
+Qwen과 같은 순서로 두 시드와 일곱 판독의 선택지 점수 차이를 기록했다. 학습 시드와 가중치 버전, 입력의 출처, 원격 파일의 해시를 검증했다. 지시문 판정에 쓰는 과제 점수도 따로 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_run.py) · [실험 정보](../research/results/rtm-autoresearch-6778-prefix-repair-cautious-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6778-prefix-repair-cautious-apply-gemma.npz)
+
+### R6779 두 모델의 예측과 기억 사용 여부를 먼저 확정했다
+
+두 모델에서 개입 전의 점수 차이, 기억 끔의 동일성, 이력이 비어 있을 때 경로 간 일치를 확인했다. 전체 실행과 부분 재생의 지정 검증, 공통 과제 점수와 다섯 방식의 판정도 대조했다. 두 시드에서 일곱 판독의 선택 부호와 다섯 활성화 마스크를 같은 원본에 고정했다. 채점과 상한 계산은 이 단계의 원격 커밋 이후에 수행한다.
+
+[계산 코드](../research/evaluations/rtm_repair_cautious_freeze.py) · [실험 정보](../research/results/rtm-autoresearch-6779-prefix-repair-cautious-freeze.json) · [원본 배열](../research/results/rtm-autoresearch-6779-prefix-repair-cautious-freeze.npz)
