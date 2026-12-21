@@ -5856,6 +5856,82 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6363-두-선택을-유지하면-더-개선할-여지가-작았다)에서 고정된 두 행동 사이의 선택에 남은 여지를 확인한다.
 
+## R6364 설정 하나를 바꾼 실험으로 관계 방향을 확인하기로 했다
+
+[검증 기록](experience-trust-followup.md#r6364-설정-하나를-바꾼-실험으로-관계-방향을-확인하기로-했다)에서 입력 분리 및 라이브러리 버전을 확인한다.
+
+## R6365 Qwen에서 새 라이브러리의 확인과 보류를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6365-qwen에서-새-라이브러리의-확인과-보류를-읽었다)에서 새 공지와 이전 예시의 판독을 확인한다.
+
+## R6366 Gemma에서 새 라이브러리의 확인과 보류를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6366-gemma에서-새-라이브러리의-확인과-보류를-읽었다)에서 새 공지와 이전 예시의 판독을 확인한다.
+
+## R6367 과거 설정이 함께 움직일 때 어떤 설정만 바꿔 볼지 골랐다
+
+[검증 기록](experience-trust-followup.md#r6367-과거-설정이-함께-움직일-때-어떤-설정만-바꿔-볼지-골랐다)에서 관계 후보와 출처 신뢰도 학습을 확인한다.
+
+## R6368 고른 설정만 바꿔 얻은 출력으로 후보를 갱신했다
+
+[검증 기록](experience-trust-followup.md#r6368-고른-설정만-바꿔-얻은-출력으로-후보를-갱신했다)에서 원인 구분 호출 비용과 후보 갱신을 확인한다.
+
+## R6369 Qwen의 쓰기 행렬이 개입과 개별 경험을 받도록 학습했다
+
+[검증 기록](experience-trust-followup.md#r6369-qwen의-쓰기-행렬이-개입과-개별-경험을-받도록-학습했다)에서 두 기억의 분리와 일반 문항 검사를 확인한다.
+
+## R6370 Gemma의 쓰기 행렬이 개입과 개별 경험을 받도록 학습했다
+
+[검증 기록](experience-trust-followup.md#r6370-gemma의-쓰기-행렬이-개입과-개별-경험을-받도록-학습했다)에서 두 기억의 분리와 일반 문항 검사를 확인한다.
+
+## R6371 모델과 외부 대조가 첫 검사에 쓸 동작을 고정했다
+
+[검증 기록](experience-trust-followup.md#r6371-모델과-외부-대조가-첫-검사에-쓸-동작을-고정했다)에서 방법별 첫 검사와 관측 비용을 확인한다.
+
+## R6372 도구의 현재 설정을 한쪽만 확인하고 두 결과를 예측했다
+
+[검증 기록](experience-trust-followup.md#r6372-도구의-현재-설정을-한쪽만-확인하고-두-결과를-예측했다)에서 첫 검사와 목표 입력의 순서를 확인한다.
+
+## R6373 원인 실험 선택은 통과했지만 두 출력의 개선 기준에는 미달했다
+
+[검증 기록](experience-trust-followup.md#r6373-원인-실험-선택은-통과했지만-두-출력의-개선-기준에는-미달했다)에서 방향과 최종 출력에서 달라진 성과를 확인한다.
+
+## R6374 경쟁 가설과 출처 신뢰도를 함께 열거해 우도 계산을 검산했다
+
+[검증 기록](experience-trust-followup.md#r6374-경쟁-가설과-출처-신뢰도를-함께-열거해-우도-계산을-검산했다)에서 우도 계산과 도구 출력의 검산을 확인한다.
+
+## R6375 방향을 맞혔어도 실제 원인 후보를 유일하게 가려내지 못했다
+
+[검증 기록](experience-trust-followup.md#r6375-방향을-맞혔어도-실제-원인-후보를-유일하게-가려내지-못했다)에서 완전한 원인 식별과 기록 정정의 범위를 확인한다.
+
+## R6376 모두 끈 상태에서 하나만 켜면 논리곱의 원인 쌍을 구분하지 못한다
+
+[검증 기록](experience-trust-followup.md#r6376-모두-끈-상태에서-하나만-켜면-논리곱의-원인-쌍을-구분하지-못한다)에서 기준점별 구별 가능한 응답 패턴을 확인한다.
+
+## R6377 원인 부류를 알 때 한 번의 개입으로 얻을 수 있는 적중률을 계산했다
+
+[검증 기록](experience-trust-followup.md#r6377-원인-부류를-알-때-한-번의-개입으로-얻을-수-있는-적중률을-계산했다)에서 한 번의 검사로 가능한 방향과 규칙의 상한을 확인한다.
+
+## R6378 두 기준점을 허용한 정책은 평균을 높였지만 배타합에서 손실이 컸다
+
+[검증 기록](experience-trust-followup.md#r6378-두-기준점을-허용한-정책은-평균을-높였지만-배타합에서-손실이-컸다)에서 부류를 가린 조건의 상충 결과를 확인한다.
+
+## R6379 정수 질량과 최적 개입의 동률을 독립적으로 재현했다
+
+[검증 기록](experience-trust-followup.md#r6379-정수-질량과-최적-개입의-동률을-독립적으로-재현했다)에서 응답에 조건을 둔 최적 정책의 검산을 확인한다.
+
+## R6380 배타합을 더 고려해 개입을 골랐다
+
+[검증 기록](experience-trust-followup.md#r6380-배타합을-더-고려해-개입을-골랐다)에서 부류별 가중치와 선택을 확인한다.
+
+## R6381 관측 오류율과 개별 경험의 신뢰도가 바뀌어도 손실 한도를 지켰다
+
+[검증 기록](experience-trust-followup.md#r6381-관측-오류율과-개별-경험의-신뢰도가-바뀌어도-손실-한도를-지켰다)에서 오류율을 바꿔 확인한 결과를 확인한다.
+
+## R6382 가중된 개입의 동률과 성공 확률을 다시 계산했다
+
+[검증 기록](experience-trust-followup.md#r6382-가중된-개입의-동률과-성공-확률을-다시-계산했다)에서 검산 결과를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -7976,6 +8052,25 @@ python research/evaluations/rtm_repair_dual_select.py
 python research/evaluations/rtm_repair_dual_utility.py
 python research/evaluations/rtm_repair_dual_check.py
 python research/evaluations/rtm_repair_dual_regret.py
+python research/evaluations/rtm_repair_cause_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_cause_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_cause_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_cause_plan.py
+python research/evaluations/rtm_repair_cause_observe.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_cause_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_cause_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_cause_policy.py
+python research/evaluations/rtm_repair_cause_probe.py
+python research/evaluations/rtm_repair_cause_score.py
+PYTHONPATH=.:tests:research/runtime:research/evaluations python research/evaluations/rtm_repair_cause_verify.py
+python research/evaluations/rtm_repair_cause_audit.py
+python research/evaluations/rtm_repair_cause_support.py
+python research/evaluations/rtm_repair_cause_limit.py
+python research/evaluations/rtm_repair_cause_mixed.py
+python research/evaluations/rtm_repair_cause_confirm.py
+python research/evaluations/rtm_repair_cause_balance.py
+python research/evaluations/rtm_repair_cause_shift.py
+python research/evaluations/rtm_repair_cause_check.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

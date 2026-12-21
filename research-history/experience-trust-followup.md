@@ -40478,3 +40478,175 @@ R6378의 평균 개선과 배타합 손실을 본 후 정한 탐색이다. 이�
 - R6380에서 기존 20개 후보와 추가한 논리곱 12개로 관측 자료가 들어왔을 때, 각 실험이 맞힐 수 있는 목표 방향의 사후 질량을 부류별로 분해한다. 혼합된 전체 성공 질량에 배타합의 성공 질량을 0, 1/100, …, 2배 추가해 여덟 실험 중 하나를 고른다. 동률은 균등이다. 세 부류 각각 기존 두 기준점 단독 정책 중 높은 쪽보다 0.75%p 넘게 낮아지지 않는 후보 중 평균이 가장 높은 규칙을 고정한다. 같으면 가중치가 작은 쪽으로 정한다. 만족하는 후보가 없으면 최대 손실이 최소인 것을 쓴다.
 - R6381에서 가중치, 개입, 응답 판정 규칙을 그대로 두고 과거 오류율 5%, 15%, 개별 기록 신뢰도 두 수준 (30%, 70%) 또는 (10%, 90%)를 교차한 네 환경을 열거한다. 단일·배타합·논리곱 비중은 균등하다. 종전 단독 정책과 무가중 통합, 두 번째 기준점과 무가중 통합을 절반씩 섞는 대조도 같은 조건에 적용한다. 이론적 분포 이동 검증이며 새 문장이나 모델 실험은 아니다.
 - R6382에서 선택한 개입 정책을 별도로 다시 계산한다. 가중 정책은 배타합 손실을 줄이지만 평균 이득도 줄 것으로 예측한다. 기존 조건 및 새 환경 평균에서 더 강한 단독 기준점 대비 각각 평균 +0.5%p 이상이고 새 조건 하나하나에서 부류별 손실 1%p 이내여야 후속 후보로 채택한다. 무가중 통합과 절반 혼합에도 같은 기준을 보고한다.
+
+### R6364 설정 하나를 바꾼 실험으로 관계 방향을 확인하기로 했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/c8e2e44e9d632df785541521fa09dce68652a10a)에 따라 [실제 라이브러리 옵션](../research/evaluations/rtm_repair_cause_tools.py)과 [한영 공지 48개](../research/evaluations/rtm_repair_cause_text.py)를 준비했다. NumPy 2.5.5, PyTorch 2.15.0, Jinja2 3.1.6, PyYAML 6.0.4, packaging 26.4, Pydantic 2.14.4를 썼다. 과거, 원인 구분 실험, 현재 첫 검사, 목표의 입력을 분리했다. 한 예로 NumPy의 합계 방향과 최댓값의 차원 유지 설정 중 어느 동작을 확인해야 할지 골랐다.
+
+실험용 제어 비트 네 개가 어떤 동작을 바꾸는지는 모의 환경에서 정했다. 이 값을 이용해 실제 라이브러리 옵션을 바꾸고 직렬화한 반환값을 관측했다. 해당 패키지 내부에 이와 같은 인과관계가 존재한다는 근거는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_data.py) · [실험 정보](../research/results/rtm-autoresearch-6364-prefix-repair-cause-data.json) · [원본 배열](../research/results/rtm-autoresearch-6364-prefix-repair-cause-data.npz)
+
+### R6365 Qwen에서 새 라이브러리의 확인과 보류를 읽었다
+
+로컬 맥의 Qwen3.5 0.8B Base를 동결하고 R6348/49와 같은 절차로 288개 입력을 읽었다. 공지 48개에 확인과 보류를 각각 묻고 두 선택지 순서를 적용했다. 과거와 일반 문항은 각각 24개를 두 순서로 읽었다. 모델 적재와 입력 처리에 301.01초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6365-prefix-repair-cause-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6365-prefix-repair-cause-qwen.npz)
+
+### R6366 Gemma에서 새 라이브러리의 확인과 보류를 읽었다
+
+GB10의 Gemma 4 E2B를 동결하고 R6348/49와 같은 절차로 288개 입력을 읽었다. 공지 48개에 확인과 보류를 각각 묻고 두 선택지 순서를 적용했다. 과거와 일반 문항은 각각 24개를 두 순서로 읽었다. 모델 적재와 입력 처리에 72.80초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6366-prefix-repair-cause-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6366-prefix-repair-cause-gemma.npz)
+
+### R6367 과거 설정이 함께 움직일 때 어떤 설정만 바꿔 볼지 골랐다
+
+네 비트 중 하나가 바뀌면 동작이 뒤집히는 규칙 네 개와, 두 비트 중 하나만 켜졌을 때 뒤집히는 규칙 여섯 개를 준비했다. 각 규칙에 기본 방향 두 가지를 허용해 총 20개다. 과거 설정은 0000, 1111, 둘만 켜진 상태와 그 반대다. 과거 응답에 10% 오류를 섞었다. 미경험 조합에 대한 별도 버전의 경험 한 건과 같은 출처를 네 번 감사한 일치 수를 제공했다. 개별 경험이 맞을 확률은 80% 또는 20%이고 값을 직접 알려 주지 않았다.
+
+후보마다 과거 일치 수, 항 개수, 개별 경험과의 일치, 감사 기록, 두 정보의 곱을 공유 신경망에 넣어 새 조합의 방향을 예측했다. 시드마다 모의 예시 32,768개를 사용했고 일부는 개별 경험을 가렸다. 정확 계산은 단일과 두 비트 규칙에 각각 절반의 사전확률을 줬다. 두 방법 모두 전부 끈 상태에서 하나만 켜는 네 실험 중 목표 방향의 예상 분산 감소가 최대인 것을 고르고 [응답을 얻기 전에 선택을 고정했다](https://github.com/JDeun/relational-tool-memory/commit/2d384fb8d22cafb9f7508c9a730fc0d4743f026c). 후보의 형태는 연구자가 정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_plan.py) · [실험 정보](../research/results/rtm-autoresearch-6367-prefix-repair-cause-plan.json) · [원본 배열](../research/results/rtm-autoresearch-6367-prefix-repair-cause-plan.npz)
+
+### R6368 고른 설정만 바꿔 얻은 출력으로 후보를 갱신했다
+
+여섯 라이브러리에서 조건 네 개당 64건씩, 총 1,536개의 모의 이력을 썼다. 학습한 두 시드와 직접 계산, 첫 비트 고정 대조에서 각각 한 번의 실험을 선택했다. 두 동작의 이전·이후를 읽는 네 호출씩 실제 라이브러리 함수 24,576회를 실행했다. 같은 이력은 한 도구의 공지 여덟 개에서 공유한다. 한 방법의 갱신에는 그 방법이 고른 결과만 제공했다. 잘못된 후보를 제외한 뒤 방향별 확률을 다시 구했다. 사전 학습의 모의 응답과 이 단계의 실제 함수 호출은 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_observe.py) · [실험 정보](../research/results/rtm-autoresearch-6368-prefix-repair-cause-observe.json) · [원본 배열](../research/results/rtm-autoresearch-6368-prefix-repair-cause-observe.npz)
+
+### R6369 Qwen의 쓰기 행렬이 개입과 개별 경험을 받도록 학습했다
+
+먼저 관계로만 예측한 방향 점수를 구했다. 방향이 원래대로일 확률에서 반대로일 확률을 뺀 값이다. 개별 경험까지 넣었을 때 이 점수가 변한 만큼을 별도 채널에 썼다. R6350의 문장 특징 여섯 개씩을 각 채널의 점수에 곱했다. 단일 기억 대조에서는 관계만 남기거나 출처의 감사 횟수로 보정한 개별 경험만 남겼다. R6293의 96개 문장에서 각 시드당 4,096개 훈련 예시를 만들고 마지막 MLP 입력에 원래 길이의 10% 이내로 더하도록 행렬을 학습했다.
+
+첫 실행에서 Qwen 보조 입력의 폭이 0이라 배열 크기를 자동으로 추론하지 못했다. 과거 예시 수로 크기를 명시하고 Gemma의 기존 특징과 일치하는지 확인한 뒤 같은 두 시드로 다시 계산했다. 학습 및 전체 대조 실행 시간은 76.86초였다. 시드별 전체 모델 재실행 24건에서 최대 로짓 오차 0.000020 이내였다. 일반 문항 경로를 끄면 24건의 선택이 유지됐고 강제 적용하면 11건과 12건 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_run.py) · [실험 정보](../research/results/rtm-autoresearch-6369-prefix-repair-cause-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6369-prefix-repair-cause-apply-qwen.npz)
+
+### R6370 Gemma의 쓰기 행렬이 개입과 개별 경험을 받도록 학습했다
+
+먼저 관계로만 예측한 방향 점수를 구했다. 방향이 원래대로일 확률에서 반대로일 확률을 뺀 값이다. 개별 경험까지 넣었을 때 이 점수가 변한 만큼을 별도 채널에 썼다. R6350의 문장 특징 여섯 개씩을 각 채널의 점수에 곱했다. 단일 기억 대조에서는 관계만 남기거나 출처의 감사 횟수로 보정한 개별 경험만 남겼다. R6293의 96개 문장에서 각 시드당 4,096개 훈련 예시를 만들고 마지막 MLP 입력에 원래 길이의 10% 이내로 더하도록 행렬을 학습했다.
+
+GB10에서 두 시드로 다시 계산했다. 학습 및 전체 대조 실행 시간은 91.47초였다. 시드별 전체 모델 재실행 24건에서 최대 로짓 오차 0.000012 이내였다. 일반 문항 경로를 끄면 24건의 선택이 유지됐고 강제 적용하면 11건과 6건 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_run.py) · [실험 정보](../research/results/rtm-autoresearch-6370-prefix-repair-cause-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6370-prefix-repair-cause-apply-gemma.npz)
+
+### R6371 모델과 외부 대조가 첫 검사에 쓸 동작을 고정했다
+
+[선택 18가지](https://github.com/JDeun/relational-tool-memory/commit/1ae379f0202378d3428794fd6030df1fb7b4ffdf)를 고정했다. 내부 쓰기 결합, 개별 또는 관계만 사용, 실험 생략, 잘못된 실험 기록, 쓰기 제거를 비교했다. 외부는 내부와 같은 실험을 사용하거나 자체 우도 계산으로 실험을 선택해 각기 원점수, 평균 차감, 두 질문 차이, 정규화 합, 외부 선형과 tanh를 적용했다. 외부 학습기는 같은 열두 입력과 표본으로 학습했다. 같은 개입을 받은 비교에는 같은 응답 예산을 제공했으며, 내부 쓰기에는 문장별 동결층을 다시 계산하는 추가 비용이 든다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6371-prefix-repair-cause-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6371-prefix-repair-cause-policy.npz)
+
+### R6372 도구의 현재 설정을 한쪽만 확인하고 두 결과를 예측했다
+
+기준 호출 24회와 가능한 첫 검사 48회의 응답을 실행했다. 현재 검사에서 확인한 한쪽을 갱신하고 남은 쪽은 그전 설정을 유지했다. 원인 구분 실험과 현재 검사는 서로 다른 입력이다. [검사 응답과 두 설정 예측을 먼저 저장했다](https://github.com/JDeun/relational-tool-memory/commit/87eff40d94b236790d8ed58154f33dc3a842ee99).
+
+[계산 코드](../research/evaluations/rtm_repair_cause_probe.py) · [실험 정보](../research/results/rtm-autoresearch-6372-prefix-repair-cause-probe.json) · [원본 배열](../research/results/rtm-autoresearch-6372-prefix-repair-cause-probe.npz)
+
+### R6373 원인 실험 선택은 통과했지만 두 출력의 개선 기준에는 미달했다
+
+새 목표 24회를 호출했다. 먼저 문장의 초점이 가리키는 동작을 그대로 검사해야 하는지, 반대편을 검사해야 하는지의 방향 적중을 따로 구했다. 동률은 절반으로 세었다.
+
+|학습된 두 시드 평균|개입 전|첫 비트만 변경|직접 고른 비트 변경|
+|---|---:|---:|---:|
+|단일 설정|72.01%|83.98%|92.45%|
+|두 설정 중 하나만 켜짐|78.91%|78.39%|76.69%|
+|과거 경험이 20%만 맞음|81.51%|84.64%|86.59%|
+|후보에 있는 세 조건 평균|77.47%|82.34%|85.24%|
+|후보 밖인 두 설정 모두 켜짐|66.80%|64.45%|62.50%|
+
+후보 안의 세 조건 평균에서 두 학습 시드가 사전 기준을 넘었다. 정확한 우도 계산의 능동 선택은 같은 세 조건에서 84.90%였다. 시드 한 개에서 이 값과 같았고 다른 하나에서는 85.59%였다. 두 조건에서는 능동 선택 후 점수가 오히려 낮아졌다. 출력별 동작을 알맞게 고르려면 문장도 이해해야 한다.
+
+|네 조건에서 두 출력이 모두 맞을 확률|Qwen|Gemma|
+|---|---:|---:|
+|내부 쓰기 제거|61.38%|61.26%|
+|결합하되 원인 구분 실험 생략|65.50%|63.80%|
+|개별 경험만|65.69%|64.34%|
+|관계만|63.69%|62.97%|
+|두 기억과 원인 실험 결합|65.82%|64.23%|
+|같은 실험을 받은 외부 최고 평균|65.77%|65.79%|
+|자체 실험을 고른 외부 최고 평균|65.77%|65.81%|
+
+위험한 쪽은 60%, 반대쪽은 17.25% 확률로 설정을 바꿨다. 두 변경은 독립이며 이전 네 설정을 균등하게 합산했다. 외부 최고값은 두 시드의 평균으로 결과를 본 뒤 방법을 골랐다. Qwen은 두 질문 차이, Gemma는 원점수였다. 원인 구분 실험을 추가한 효과는 Qwen +0.32%p, Gemma +0.43%p로 목표 1%p보다 낮았다. **능동 실험은 한정된 조건에서 방향을 더 잘 가렸고, 전체 결합과 내부 고유 이득은 채택하지 않았다.**
+
+[계산 코드](../research/evaluations/rtm_repair_cause_score.py) · [실험 정보](../research/results/rtm-autoresearch-6373-prefix-repair-cause-score.json) · [원본 배열](../research/results/rtm-autoresearch-6373-prefix-repair-cause-score.npz)
+
+### R6374 경쟁 가설과 출처 신뢰도를 함께 열거해 우도 계산을 검산했다
+
+[독립 검산 코드](../tests/test_repair_cause_reference.py)에서 20개 후보와 신뢰도 두 수준별로 관측의 정수 질량을 구했다. 1,536건 모두에서 직접 계산의 개입 전후 방향 확률과 선택별 분산 감소는 최대 $3.34 × 10^{-16}$ 이내로 일치했다. 더 자주 바뀌는 쪽을 고르면 성공 확률이 0.8275, 놓치면 0.40이다. 이를 사용해 실제 출력의 점수를 재구성했을 때 차이는 없었다. [라이브러리 입력 분리와 회귀 시험](../tests/test_repair_cause.py)도 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6374-prefix-repair-cause-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6374-prefix-repair-cause-verify.npz)
+
+### R6375 방향을 맞혔어도 실제 원인 후보를 유일하게 가려내지 못했다
+
+한 번의 개입으로 20개 후보 중 10개가 남았다. 가장 높은 사후확률을 받은 규칙과 뒤집힘을 모두 맞힌 비율은 학습 두 시드 평균으로 단일 설정 74.87%, 배타합 62.11%, 과거 경험 신뢰도 20%인 조건 70.77%였다. 동률은 나눠 셌다. 논리곱은 후보 밖이라 원인 식별이 불가능했다. 방향 적중과 완전한 원인 식별은 구분해야 한다.
+
+별도 버전의 경험이 자주 틀리는 조건에서는 경험을 그대로 쓰면 방향 적중 19.01%, 과거 감사 네 건으로 보정하면 77.47%였다. 반면 경험을 잘 믿을 수 있는 단일 설정에서는 77.86%에서 71.61%로 낮아졌다. 실험 응답을 반대로 기록하면 두 출력 성공률은 Qwen 61.97%, Gemma 61.61%로 떨어졌다. R6369/70의 각 시드에서 문장 여섯 개의 모든 이력을 정정한 뒤 가중치 갱신 없이 숨은 상태와 로짓이 일치했다. 저장 장치 복구를 시험한 결과는 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6375-prefix-repair-cause-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6375-prefix-repair-cause-audit.npz)
+
+### R6376 모두 끈 상태에서 하나만 켜면 논리곱의 원인 쌍을 구분하지 못한다
+
+[실패를 본 뒤 정한 검산 계획](https://github.com/JDeun/relational-tool-memory/commit/80dc238cec9b9d460af0a437b0769e3766d15f84)이다. 네 설정 중 두 개가 모두 켜져야 반응하는 원인 쌍 여섯 개와 출력 뒤집힘 두 가지의 응답표를 만들었다. 0000에서 한 비트만 켜면 두 개가 동시에 켜질 수 없다. 네 위치를 모두 물어봐도 같은 극성에서 여섯 쌍이 같은 값을 반환한다. 1111에서 하나만 끄면 원인 쌍에 포함된 위치일 때만 반응이 달라진다. 네 위치를 모두 검사하면 극성을 알 때 여섯 쌍을 가를 수 있다. 극성도 모르면 반대편 두 위치와 반대 극성이 같은 결과를 낸다. 여덟 질문 전부를 허용하면 12가지가 구별된다. 이후 성능 비교에서는 **한 번만** 개입한다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_support.py) · [실험 정보](../research/results/rtm-autoresearch-6376-prefix-repair-cause-support.json) · [원본 배열](../research/results/rtm-autoresearch-6376-prefix-repair-cause-support.npz)
+
+### R6377 원인 부류를 알 때 한 번의 개입으로 얻을 수 있는 적중률을 계산했다
+
+논리곱이라는 사실을 알려 주고 쌍과 극성은 가렸다. 이전 네 설정의 기록과 출처의 신뢰도, 감사 수, 목표 조합을 포함하는 관측 3,840가지를 열거했다. 관측마다 각 실험에서 가능한 두 응답별 최대 정답 질량을 더한 뒤 최선의 개입을 선택했다. 동률은 균등하게 나누고 확률을 분수로 저장했다.
+
+|허용되는 한 번의 개입|목표 방향에 최적화|전체 규칙에 최적화|
+|---|---:|---:|
+|없음|82.02%|46.39%|
+|0000에서 하나 켜기|84.18%|48.42%|
+|1111에서 하나 끄기|88.32%|64.95%|
+|양쪽 기준점 중 고르기|90.13%|65.83%|
+
+모두 끈 쪽의 응답도 뒤집힘을 구분하므로 도움이 된다. 두 열은 각각의 목적에 최적인 별도 정책이다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_limit.py) · [실험 정보](../research/results/rtm-autoresearch-6377-prefix-repair-cause-limit.json) · [원본 배열](../research/results/rtm-autoresearch-6377-prefix-repair-cause-limit.npz)
+
+### R6378 두 기준점을 허용한 정책은 평균을 높였지만 배타합에서 손실이 컸다
+
+단일 설정, 배타합, 논리곱에 각각 1/3의 사전확률을 주고 실제 부류를 숨겼다. 후보는 32개다. 목표 방향의 평균 적중률이 개입 전 76.18%, 0000만 허용 83.71%, 1111만 허용 84.07%, 두 기준점 모두 허용 85.14%였다. 양쪽 허용 시 더 강한 단독 정책보다 평균은 1.07%p 높았고, 각 부류에서 더 강한 단독 정책과 비교하면 단일 +0.66%p, 배타합 −1.82%p, 논리곱 +4.08%p였다. 배타합 손실 한도 1%p를 넘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_mixed.py) · [실험 정보](../research/results/rtm-autoresearch-6378-prefix-repair-cause-mixed.json) · [원본 배열](../research/results/rtm-autoresearch-6378-prefix-repair-cause-mixed.npz)
+
+### R6379 정수 질량과 최적 개입의 동률을 독립적으로 재현했다
+
+논리 연산으로 각 후보의 출력을 다시 만들고 원본 기록과 같은 횟수에 따른 가중치를 직접 곱했다. 이진 방향에서는 두 질량의 합과 차이의 절댓값을 더한 뒤 반으로 나눴다. 전체 후보는 최대 가중치와 그 후보의 반대 응답 집합에서의 최대 가중치를 더했다. 두 모집단의 모든 관측과 실험에 대해 최적 질량과 동률 집합이 정확히 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_confirm.py) · [실험 정보](../research/results/rtm-autoresearch-6379-prefix-repair-cause-confirm.json) · [원본 배열](../research/results/rtm-autoresearch-6379-prefix-repair-cause-confirm.npz)
+
+### R6380 배타합을 더 고려해 개입을 골랐다
+
+[계획](https://github.com/JDeun/relational-tool-memory/commit/99b50c5f28fd3f50bae9e4e2794dfe50db13854e)에 따라 배타합이 맞을 때의 기여를 추가로 0배부터 2배까지 0.01배씩 높였다. 개입을 고르는 계산에만 가중치를 주고 응답이 온 뒤의 예측은 그대로 뒀다. 어느 부류에서도 각 부류의 더 좋은 단독 기준점 대비 0.75%p 넘게 잃지 않은 후보는 201개 중 58개였다. 그중 평균이 가장 높고 동률 중 추가 가중치가 가장 작은 [0.29배 추가를 고정했다](https://github.com/JDeun/relational-tool-memory/commit/a1c2165c87d54b6b723e248e1c5e6c7324b1d177).
+
+기존 조건에서 목표 방향 적중률은 단일 92.47%, 배타합 75.75%, 논리곱 86.79%였다. 세 종류 평균은 85.00%로 더 좋은 단독 기준점의 84.07%보다 0.93%p 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_balance.py) · [실험 정보](../research/results/rtm-autoresearch-6380-prefix-repair-cause-balance.json) · [원본 배열](../research/results/rtm-autoresearch-6380-prefix-repair-cause-balance.npz)
+
+### R6381 관측 오류율과 개별 경험의 신뢰도가 바뀌어도 손실 한도를 지켰다
+
+과거 기록의 오류율 두 가지와 개별 경험의 신뢰도 분포 두 가지를 교차했다. 각 환경과 부류에서 0000과 1111 중 더 잘한 단독 정책을 기준으로 썼다. 평균 이득은 기존 조건과 네 환경 평균에서 모두 0.5%p 이상, 네 환경의 모든 부류에서 손실은 1%p 이내여야 한다.
+
+|한 번의 개입을 고르는 방식|기존 조건 차이|네 환경 평균 차이|환경과 부류별 최저 차이|통과|
+|---|---:|---:|---:|---|
+|두 기준점에서 그대로 선택|+1.070%p|+0.577%p|−3.587%p|아니요|
+|위 방식과 1111 단독을 절반씩 사용|+0.535%p|+0.127%p|−2.551%p|아니요|
+|배타합에 0.29배 추가|+0.928%p|+0.666%p|−0.830%p|예|
+
+|과거 오류율|개별 경험의 두 신뢰도|가중 정책의 방향 적중률|단독 정책 대비 차이|
+|---:|---:|---:|---:|
+|5%|30%, 70%|83.11%|+0.44%p|
+|5%|10%, 90%|93.51%|+0.65%p|
+|15%|30%, 70%|76.91%|+1.22%p|
+|15%|10%, 90%|89.20%|+0.35%p|
+
+가중한 방법만 후속 모델 시험 후보로 남겼다. 두 환경에서는 평균 이득이 개별적으로 0.5%p에 못 미쳤다. 이 수치는 가정한 분포에서 가능한 관측을 모두 합산한 결과이며 두 출력의 성공률은 별도로 검증해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_shift.py) · [실험 정보](../research/results/rtm-autoresearch-6381-prefix-repair-cause-shift.json) · [원본 배열](../research/results/rtm-autoresearch-6381-prefix-repair-cause-shift.npz)
+
+### R6382 가중된 개입의 동률과 성공 확률을 다시 계산했다
+
+[단위 시험](../tests/test_repair_cause_limit.py)과 별도 확률 계산을 수행했다. 기존 조건에서 선택한 개입은 동률까지 같았다. 네 환경에서 부류별 적중 확률을 다시 더했을 때 최대 절대 오차는 $9.97 × 10^{-14}$ 이하였다. 이 검산은 계산 구현의 일치만 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_cause_check.py) · [실험 정보](../research/results/rtm-autoresearch-6382-prefix-repair-cause-check.json) · [원본 배열](../research/results/rtm-autoresearch-6382-prefix-repair-cause-check.npz)
