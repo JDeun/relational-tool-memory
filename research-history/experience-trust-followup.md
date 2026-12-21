@@ -44316,3 +44316,15 @@ R6727의 큰 실패를 근거로 판독기의 가설 집합 하나를 바꾼다.
 맥에서 기존과 같은 Qwen 체크포인트의 본문·질문과 일반 질의 등 표시 3,600건, 과거 경험을 쓸지 묻는 별도 표시 384건, 선택지 앞의 입력 1,752건을 읽었다. CPU에서 4,595초가 걸렸다. 원본과 메타데이터의 해시를 고정했다. 쓰기 및 판독 대조를 별도로 실행하고 두 모델의 정책을 고정한 뒤 채점한다.
 
 [계산 코드](../research/evaluations/rtm_repair_crossbody_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6673-prefix-repair-crossbody-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6673-prefix-repair-crossbody-qwen.npz)
+
+### R6729 입력 하나를 여러 곳에서 쓰는 연결을 새 경로에서 준비했다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/735d642f9a79c7eae3e52e193e0bf46a4f862c2e)한 두 시드로 과거 도구를 다시 실행했다. 두 번째 시험은 종류가 바뀌는 순열 20개, 한 설정만 다른 입력으로 바뀌는 12개, 두 입력만 쓰면서 설정 종류가 달라지는 80개, 한 입력을 모든 출력이 쓰는 4개 중 각각 하나를 경로별로 뽑았다.
+
+[계산 코드](../research/evaluations/rtm_repair_fanout_data.py) · [실험 정보](../research/results/rtm-autoresearch-6729-prefix-repair-fanout-data.json) · [원본 배열](../research/results/rtm-autoresearch-6729-prefix-repair-fanout-data.npz)
+
+### R6730 같은 관측에서 257개 가설의 두 초기 분포를 비교하도록 고정했다
+
+R6722의 적응형 입력 선택을 그대로 재사용했다. 두 판독기가 같은 시점에 같은 서비스에서 받은 한 응답을 공유한다. 항등과 무관 대체를 제외한 255개 연결에 균등하게 질량을 준 대조와, 서비스 묶음과 설정 종류를 보존하는 연결에 초기 질량을 더 준 후보를 고정했다. 확인 하나의 기록을 잘못 옮겼다가 실제 원본으로 정정해 두 판독기의 예측과 최종 분포가 돌아오는지도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_fanout_predict.py) · [실험 정보](../research/results/rtm-autoresearch-6730-prefix-repair-fanout-predict.json) · [원본 배열](../research/results/rtm-autoresearch-6730-prefix-repair-fanout-predict.npz)
