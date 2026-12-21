@@ -20,7 +20,7 @@ def _array(table, key, shape, kinds, low=None, high=None):
     return a
 
 
-def _inputs(w):
+def _inputs(w, alternative=None):
     shape = (*BASE, 4)
     source = _array(w, "source", shape, "iu", 0, 1)
     seen = _array(w, "seen", shape, "iu", 0, 1)
@@ -43,6 +43,10 @@ def _inputs(w):
                 target[:] = 4
             elif scenario == 4:
                 target = target % 2 + 2 * one
+            if alternative is not None:
+                if alternative.shape != (5, 6, 12, 4):
+                    raise ValueError("Wrong alternative route plan")
+                target = alternative[scenario, :, path, None, :]
             expected = np.where(changing[:, path, :, None], target, np.arange(4))
             np.testing.assert_array_equal(route[scenario, :, path], expected)
 
@@ -94,9 +98,9 @@ def _choose(x, prior, cell):
     )
 
 
-def check(w, u):
+def check(w, u, *, alternative=None):
     """Verify precheck distributions, both service decisions and one call per step."""
-    seen, route, fresh, variant, book = _inputs(w)
+    seen, route, fresh, variant, book = _inputs(w, alternative)
     flip = _array(u, "flip", SHAPE, "i", -1, 3)
     reply = _array(u, "reply", SHAPE, "iu", 0, 1)
     raw = _array(u, "raw", SHAPE, "U")

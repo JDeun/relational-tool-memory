@@ -7276,6 +7276,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6730-같은-관측에서-257개-가설의-두-초기-분포를-비교하도록-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6731 고정한 연결별 예측을 138240개 실제 목표 출력에 대조했다
+
+[실험 기록](experience-trust-followup.md#r6731-고정한-연결별-예측을-138240개-실제-목표-출력에-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R6732 새 연결 유형과 두 판독기의 모든 선택을 검산했다
+
+[실험 기록](experience-trust-followup.md#r6732-새-연결-유형과-두-판독기의-모든-선택을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R6733 공유를 허용하면 한 입력을 함께 쓸 때의 큰 손실을 줄였다
+
+[실험 기록](experience-trust-followup.md#r6733-공유를-허용하면-한-입력을-함께-쓸-때의-큰-손실을-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R6734 흔한 연결을 더 믿는 방법은 낯선 연결 두 가지에서 손실 기준을 넘었다
+
+[실험 기록](experience-trust-followup.md#r6734-흔한-연결을-더-믿는-방법은-낯선-연결-두-가지에서-손실-기준을-넘었다)에서 입력과 검증 범위를 확인한다.
+
+## R6675 Qwen에서 내부 쓰기와 직접 계산을 짝지어 실행했다
+
+[실험 기록](experience-trust-followup.md#r6675-qwen에서-내부-쓰기와-직접-계산을-짝지어-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R6677 두 모델의 활성화와 일곱 판독을 채점 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r6677-두-모델의-활성화와-일곱-판독을-채점-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9751,6 +9775,12 @@ python research/evaluations/rtm_repair_switchboard_detail.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_crossbody_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_fanout_data.py
 python research/evaluations/rtm_repair_fanout_predict.py
+python research/evaluations/rtm_repair_fanout_score.py
+python research/evaluations/rtm_repair_fanout_verify.py
+python research/evaluations/rtm_repair_fanout_paths.py
+python research/evaluations/rtm_repair_fanout_decision.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_crossbody_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_crossbody_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -44328,3 +44328,58 @@ R6727의 큰 실패를 근거로 판독기의 가설 집합 하나를 바꾼다.
 R6722의 적응형 입력 선택을 그대로 재사용했다. 두 판독기가 같은 시점에 같은 서비스에서 받은 한 응답을 공유한다. 항등과 무관 대체를 제외한 255개 연결에 균등하게 질량을 준 대조와, 서비스 묶음과 설정 종류를 보존하는 연결에 초기 질량을 더 준 후보를 고정했다. 확인 하나의 기록을 잘못 옮겼다가 실제 원본으로 정정해 두 판독기의 예측과 최종 분포가 돌아오는지도 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_fanout_predict.py) · [실험 정보](../research/results/rtm-autoresearch-6730-prefix-repair-fanout-predict.json) · [원본 배열](../research/results/rtm-autoresearch-6730-prefix-repair-fanout-predict.npz)
+
+### R6731 고정한 연결별 예측을 138240개 실제 목표 출력에 대조했다
+
+[두 시험의 예측을 고정](https://github.com/JDeun/relational-tool-memory/commit/092e56b205f8a69baaec8fcd5a0a255990813a78)한 뒤, 각 시험에서 R6724처럼 새 목표 입력을 69,120번 실행했다. 6가지 판독의 예측을 하나의 목표 출력에 대조했다. 모두 R6722의 적응형 개입을 사용하므로 판독기만 추가하고 개입 수는 늘리지 않았다. 입력을 고르는 알고리즘 자체는 여전히 순열을 전제한다.
+
+[계산 코드](../research/evaluations/rtm_repair_fanout_score.py) · [실험 정보](../research/results/rtm-autoresearch-6731-prefix-repair-fanout-score.json) · [원본 배열](../research/results/rtm-autoresearch-6731-prefix-repair-fanout-score.npz)
+
+### R6732 새 연결 유형과 두 판독기의 모든 선택을 검산했다
+
+첫 검산기는 두 번째 시험에서도 기존의 서비스 교환을 기대해 실패했다. 원래 시험의 검사 분기를 유지하고, 두 번째 시험에서만 등록한 조건과 시드로 가능한 연결을 독립적으로 다시 만들었다. 입력과 행동, 원시 채점은 변경하지 않았다. [결합 분포를 별도 행렬로 계산](../research/evaluations/rtm_repair_fanout_audit.py)해 두 판독기의 전 시점·전 경로에서 행동 불일치가 0건임을 확인했다. 이전 판독기와 확인 96회의 시점, 응답도 재구성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_fanout_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6732-prefix-repair-fanout-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6732-prefix-repair-fanout-verify.npz)
+
+### R6733 공유를 허용하면 한 입력을 함께 쓸 때의 큰 손실을 줄였다
+
+새 경로에서 동일한 적응형 응답을 사용했다. 아래 표는 서비스별 출력 문자열 완전 일치율이다. 두 교환은 서비스 전체 교환과 설정 하나만 교환한 경우를 같은 비중으로 평균했다. 한쪽 설정 공유는 두 서비스가 같은 쪽 프로필을 사용하는 변화다.
+
+|판독|두 교환|한쪽 설정 공유|독립 대체|
+|---|---:|---:|---:|
+|각 출력 독립 추론|90.03%|89.98%|25.78%|
+|세 가지 교환으로 제한|96.06%|62.05%|25.47%|
+|순열 24개|94.61%|61.75%|25.15%|
+|균등한 연결 사전분포|92.43%|92.99%|25.28%|
+|흔한 연결을 우선하는 사전분포|95.94%|96.90%|25.63%|
+
+순열 대비 공유 조건에서 +35.15%p [34.45, 35.88], 독립 추론 대비 +6.92%p [6.10, 7.79]였다. 같은 257상태 안에서 두 교환과 공유를 각각 같은 비중으로 평균하면 균등 대비 +3.65%p [3.35, 3.95]였다. 구간은 6개 라이브러리 안에서 경로를 10,000회 재표집했다. 기존 순열보다 더 많은 상태를 사용하므로 순열 대비 차이는 계산량을 통제한 효과로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_fanout_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6733-prefix-repair-fanout-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6733-prefix-repair-fanout-paths.npz)
+
+### R6734 흔한 연결을 더 믿는 방법은 낯선 연결 두 가지에서 손실 기준을 넘었다
+
+첫 시험에서는 모든 사전 기준을 통과했다. 두 번째 시험은 처음 보는 네 종류의 연결이다.
+
+|연결|출력별 독립|균등 257상태|구조 우선 257상태|구조 우선과 균등의 차이|
+|---|---:|---:|---:|---:|
+|설정 종류가 다른 순열|89.48%|92.35%|91.61%|−0.74%p|
+|한 출력만 다른 연결을 공유|90.75%|89.14%|89.98%|+0.84%p|
+|종류를 넘어 두 입력만 사용|84.68%|89.32%|87.30%|−2.02%p|
+|네 출력이 모두 한 입력을 사용|83.96%|88.89%|85.94%|−2.95%p|
+
+마지막 두 경우의 균등 대비 차이의 95% 구간은 각각 [−2.62, −1.44], [−3.50, −2.39]%p였다. 균등 대비 네 조건 중 두 조건에서 1%p 손실 한도를 넘었다. 구조 우선의 범용 채택을 기각한다. 모든 판독에서 실제 입력 연결의 가설군을 미리 제공했다. 모델 내부 쓰기와의 우위 비교는 별개다.
+
+[계산 코드](../research/evaluations/rtm_repair_fanout_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6734-prefix-repair-fanout-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6734-prefix-repair-fanout-decision.npz)
+
+### R6675 Qwen에서 내부 쓰기와 직접 계산을 짝지어 실행했다
+
+R6673과 같은 고정 체크포인트에서 36묶음에 학습 시드 두 개와 판독 일곱 개를 적용했다. 실제 모델 경로를 다시 읽은 8개 검사 묶음과 무쓰기 마진 및 입력 기울기를 보존했다. CPU에서 약 267초 걸렸다. R6677에서 두 백본의 판정을 함께 고정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_crossbody_run.py) · [실험 정보](../research/results/rtm-autoresearch-6675-prefix-repair-crossbody-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6675-prefix-repair-crossbody-apply-qwen.npz)
+
+### R6677 두 모델의 활성화와 일곱 판독을 채점 전에 고정했다
+
+동일한 지시와 본문에서 두 시드의 내부·직접 판독을 비교할 때 모두 같은 활성화 판정을 사용한다. 기존 순서 판정, 과거를 사용할지 묻는 판정, 항상 켬과 끔을 저장했다. 두 모델에서 무쓰기 마진의 원본 일치와 8묶음씩 24건의 실제 주입 재실행 오차가 0.001 이하임을 확인했다. 일반 질문은 잘못 켜지는 횟수를 검사하므로 일반 능력 전체를 검증하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_crossbody_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6677-prefix-repair-crossbody-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6677-prefix-repair-crossbody-policy.npz)
