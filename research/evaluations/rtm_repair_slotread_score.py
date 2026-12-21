@@ -7,8 +7,8 @@ import rtm_repair_slotread_policy as policy
 
 io, PINS = src.io, src.PINS
 DEST = src.file(6914, "score")
-LOCK = "PENDING_HASH"
-COMMIT = "PENDING_COMMIT"
+LOCK = "e8105c283a8d25a2dd858f03946372e3fc595542e53768e8fe32295af24216f8"
+COMMIT = "b5718448679f140b167269418745f9c05171aad7"
 
 
 def expected(data, choice, side):

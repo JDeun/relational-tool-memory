@@ -46251,3 +46251,17 @@ GB10 CUDA에서 같은 행 수로 46.60초가 걸렸다. 원본과 메타데이�
 48건씩 한 표시에서 실제 내부 기록을 잘못 썼다가 복구했다. 모델마다 42건의 보정 후 상태가 바뀌었고 6건에서는 강한 관계가 잘못 입력한 값을 상쇄했다. Qwen 19건과 Gemma 22건에서 이진 판독기의 선택이 달라졌다. 원래 기록으로 되돌리면 두 모델 모두 48건 전부 원점수와 선택이 같았다. 상태표의 대응 항목과 비교해도 판정이 다른 경우가 없었고 최대 점수 차이는 0.000014 미만이었다. 정답과 비교하기 전에 예측을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_slotread_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6913-prefix-repair-slotread-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6913-prefix-repair-slotread-policy.npz)
+
+### R6914 학습형 판독기로 한 번에 60퍼센트를 넘었지만 쓰기를 제거해도 성적이 비슷했다
+
+내부 쓰기는 Qwen 61.52%, Gemma 64.14%였다. 같은 판독기를 유지하고 중간 쓰기만 끄면 61.63%, 64.49%였다. 쓰기 없이 같은 형태로 재학습하면 61.41%, 63.69%였다. 문자 비교가 동점일 때 강한 검사를 채택한 대조는 양쪽 모두 67.20%였다. 도구 하나씩 뺀 여덟 비교에서도 전부 내부 방식이 낮아 채택하지 않았다. 두 기록이 다를 때 요청한 기록을 맞힌 비율은 52.60%, 64.58%였다.
+
+기록 정정 실험에서 손상 전 요청한 도구의 기록 부호를 기준으로 보면 Qwen은 28→23→28건, Gemma는 37→23→37건을 맞혔다. 맞았다가 틀리고 다시 맞힌 건수는 각각 12건과 18건이었다. 반대로 원래 틀린 선택을 잘못된 기록 덕에 우연히 맞힌 경우도 각각 7건과 4건 있었다. 이는 기억의 복원과 실제 정답이 다를 수 있음을 보여 준다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotread_score.py) · [실험 정보](../research/results/rtm-autoresearch-6914-prefix-repair-slotread-score.json) · [원본 배열](../research/results/rtm-autoresearch-6914-prefix-repair-slotread-score.npz)
+
+### R6915 질문 본문과 두 도구의 설명을 대조하고 기대 적중률을 재계산했다
+
+생성 순열과 무관하게 요청의 원문과 후보 설명에서 도구를 찾았다. 두 설정 부호와 목표 설정 사이의 상관으로 기대 적중률 23,040개와 평균 및 여덟 삭제 비교를 검산했다. 최대 오차는 3.34×10⁻¹⁶ 미만이었다. 48개 요청에서 모델, 대조 방식, 표시 순서와 근거 조건을 바꾼 값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_slotread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6915-prefix-repair-slotread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6915-prefix-repair-slotread-verify.npz)
