@@ -46491,3 +46491,17 @@ R6937과 R6940을 본 뒤 원인을 좁히는 탐색이다. R6933~6935의 동일
 학습 자료만으로 모델별 선형 판독기 하나를 맞췄다. 같은 은닉 벡터에 기존 가중치를 적용하거나 필요한 부호만 직접 알려 주는 비교를 포함해 여덟 조건의 예측을 고정했다. 기존 64개 요청의 출력을 재사용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_readback_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6942-prefix-repair-readback-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6942-prefix-repair-readback-policy.npz)
+
+### R6943 같은 질문의 기록 변화는 100% 구별했지만 한 번에 읽은 부호는 자주 틀렸다
+
+질문, 표시 순서, 첫 관측과 다른 부호를 고정한 512쌍씩에서 두 모델 모두 두 부호의 변화를 올바른 방향으로 구별했다. 한 번만 보면 u와 v의 적중률은 Qwen 50.98%와 50.59%, Gemma 64.36%와 61.62%였다. 요청 대상을 맞힌 비율은 각각 55.47%, 64.26%였다. 짝과의 차이를 예상한 첫 예측은 맞았다.
+
+내부에서 읽은 세 값을 조합한 최종 기대 적중률은 Qwen 50.21%, Gemma 55.38%였다. 세 번째 쓰기를 끄면 각각 49.68%, 52.23%였다. u와 v를 직접 주면 63.55%, 65.61%였다. R6940 대비 +5.73%p와 +2.25%p로 조합 방식의 개선을 예상한 두 번째 예측도 맞았다. 그러나 같은 새 조합법에서 두 값을 직접 주고 모든 쓰기를 끈 대조는 63.60%와 65.79%였다. 내부 판독은 최고 대조에 16.67%p, 11.96%p 뒤져 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_readback_score.py) · [실험 정보](../research/results/rtm-autoresearch-6943-prefix-repair-readback-score.json) · [원본 배열](../research/results/rtm-autoresearch-6943-prefix-repair-readback-score.npz)
+
+### R6944 부호별 판독과 16384개 조건별 적중률을 별도 계산으로 확인했다
+
+문항에서 복원한 목표 도구와 별도의 조합 순서로 두 부호 및 요청 대상의 적중률, 고정된 짝의 변화 방향, 잠재 설정별 기대 적중률과 평균을 검산했다. 최대 차이는 2.23×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_readback_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6944-prefix-repair-readback-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6944-prefix-repair-readback-verify.npz)
