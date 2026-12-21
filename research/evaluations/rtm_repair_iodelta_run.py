@@ -67,6 +67,10 @@ def measure(net, ids, tokens, mask, scope, mem, mode):
         saved["projection"] = (
             (edited - state).double() * mem.axis[scope[:, 0], None, :]
         ).sum(-1) / state.double().norm(dim=-1)
+        if hasattr(mem, "head_axis"):
+            saved["headProjection"] = ((edited - state).double() * mem.head_axis).sum(
+                -1
+            ) / state.double().norm(dim=-1)
         saved["delta"] = (edited - state).double().norm(dim=-1) / state.double().norm(
             dim=-1
         )
