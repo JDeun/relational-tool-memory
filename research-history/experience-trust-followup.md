@@ -47986,3 +47986,17 @@ R7088의 표기 오류 공유 및 독립 조건과 연결 변화율 5%를 유지
 도구 한 쌍에서 처음 두 번만 확인한다. 각 요청이 도착했을 때 기존 기록으로 예측한 뒤 실제 관측과 비교한다. 두 예측이 모두 틀릴 때, 일치보다 반대가 많을 때 실행 위치를 뒤집는 규칙과 동수일 때 기억을 끄는 규칙을 미리 표로 만들었다. 이후 문항과 다른 표기 상태의 예측은 이 표의 선택에 쓰지 않는다. 과거 정정이 이후에 미치는 효과와 같은 비용의 대조를 강화하기 위한 후속 분석이다.
 
 [계산 코드](../research/evaluations/rtm_repair_livereuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7093-prefix-repair-livereuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7093-prefix-repair-livereuse-policy.npz)
+
+### R7094 새 응답을 이후 요청에 적용하자 과거 정정의 우위가 한 쌍에 민감해졌다
+
+같은 표기 오류, 정확한 두 관측, 32건에서 첫 두 요청의 예측이 모두 틀렸을 때 뒤집으면 이후에 반영하지 않을 때보다 Qwen 1.70%p, Gemma 0.32%p 올랐다. 앞의 두 문항에서 결합 쓰기의 동점이 없어 반대가 더 많을 때 바꾸는 방법도 같은 점수였다. 지지가 같을 때 기억을 끄면 각각 53.98%, 54.28%였다.
+
+과거 두 입력 정정은 59.15%, 60.00%로 새 증거를 재사용하는 세 규칙 중 최고인 54.36%, 54.33%를 앞섰다. 하지만 유니코드 정규화 쌍을 빼면 Qwen에서 과거 정정이 0.17%p 뒤졌다. Gemma는 쌍별 제외 최솟값도 2.39%p 높았다. 과거 정정과 직접 문자 판독은 두 모델에서 65.63%였다. 두 모델에 공통으로 사전 기준을 넘은 항목은 없었다. R7088에서 비교했던 네 정책 대비 우위가 이번 정책들에도 견고하게 유지된다고 할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_livereuse_score.py) · [실험 정보](../research/results/rtm-autoresearch-7094-prefix-repair-livereuse-score.json) · [원본 배열](../research/results/rtm-autoresearch-7094-prefix-repair-livereuse-score.npz)
+
+### R7095 앞의 두 응답만 쓰는지 확인하고 이후 선택을 검산했다
+
+각 쌍의 첫 두 문항과 세 규칙의 입력 표를 다시 구성했다. 과거 연결 추정의 맞고 틀린 경우를 각각 43 대 7, 두 검사의 오류를 독립 정수 빈도로 계산했다. 새 문항에 대한 반영, 길이별 평균, 같은 호출 횟수의 대조와 한 쌍씩 뺀 차이까지 확인했다. 기대값 230,400개와 평균 3,600개의 검산에서 최대 오차는 1.1×10⁻¹⁵ 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_livereuse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7095-prefix-repair-livereuse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7095-prefix-repair-livereuse-verify.npz)
