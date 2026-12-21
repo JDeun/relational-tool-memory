@@ -49372,3 +49372,9 @@ R7234에서 개발 자료만으로 고정한 [계수](https://github.com/JDeun/r
 
 - 첫 세 단계는 확신 1의 정상 기록, 연산 번호 2의 두 부호만 반전한 기록, 원상 복원이다. 뒤의 세 단계는 R7231의 검사 가격 0.01에서 기준 불일치 횟수 k를 0, 3, 6으로 두고 16개 기록 묶음에 서로 다른 검사 경로를 적용한다. 묶음 i와 단계 j=0,1,2에 대해 초기 상태 (i+j) mod 4, 첫 입력 (⌊i/4⌋+j) mod 2, 첫 검사 오류 (⌊i/8⌋+j) mod 2, 둘째 검사 오류 (i+⌊i/4⌋+j) mod 2다. 각 경로가 구매한 관측으로만 정한 교정 결과와 확신을 모델에 준다.
 - 경로별로 미리 정한 R7234 동작과 실제 동작이 모두 같고 R7226~7227의 대응하는 개입과 비교한 최대 로짓 오차 0.002 이하, 선택 차이 0을 두 모델에서 요구한다. 국소 반전의 외부 영향, 복원, 일반 질문 24개에도 같은 오차와 선택 기준을 적용한다. 내적 계산 순서나 경계 부근에서 달라질 수 있으나 동작이 일치할 것으로 예상한다. 여섯 단계에서 실제로 선택된 동작만 검증됐다고 보고한다.
+
+### R7237 실시간 선택을 비교할 여섯 가지 기록을 고정했다
+
+R7225의 질문과 과거 입력, [개발 자료에서 학습한 계수](../research/evaluations/rtm_repair_writevalue_weights.json)를 쓴다. 새 모델 출력이 나오기 전에 부호와 확신을 계산했다. 처음 세 단계는 원본, 세 번째 연산의 표기만 뒤집은 경우, 복원이다. 나머지 세 단계는 [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/51585b15b19311ac3fc5761e7f9e95007a638eab)의 검사 경로를 사용한다. 교정 후 두 표기가 모두 맞을 것으로 추정한 확률은 최저 32.71%다. 현재 요청의 정답은 모델과 선택 계층에 주지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_livevalue_data.py) · [실험 정보](../research/results/rtm-autoresearch-7237-prefix-repair-livevalue-data.json) · [원본 배열](../research/results/rtm-autoresearch-7237-prefix-repair-livevalue-data.npz)
