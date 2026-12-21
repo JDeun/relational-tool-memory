@@ -49159,3 +49159,9 @@ R7192에서 사용한 실제 함수 응답 비교와 7개 검사 방식, 4가지
 ### R7210~7212 사전 등록 · 검사 중단 규칙의 절약 효과가 재현되는가
 
 R7195의 동적 결정을 그대로 사용한다. 주 가격은 검사 한 번당 오표기 비율 0.01, 보조 가격은 0과 0.04다. 처음에는 확인하지 않고 보존하거나 첫 검사를 한다. 첫 관측 뒤에는 고치고 멈추거나 둘째 입력을 더 확인할 수 있다. 두 단계의 예상 손실과 비용을 합산한다. 지출이 동일한 무작위 검사 비율, 같은 평균 대상 횟수의 최선 고정 배분, 전수 검사와 비교한다. 확인된 별도 기준 32회는 동일하게 추가한다. 전수 검사 대비 대상 검사 20% 이상 절약, 최종 오표기 증가 0.5%p 이내, 같은 예산의 고정 배분 최저보다 오표기 1%p 이상 감소를 유지한다. 모델별 d+ed는 전수 검사 대비 0.5%p 이내 손실, 동일 확률 무작위 대비 1%p 이상 이득, 같은 중단 규칙의 직접 계산 최고 대비 1%p 이상 이득과 물리 검증 통과를 별도로 요구한다. 절약은 반복될 것으로 보지만 오표기 제한은 새 도구에서 벗어날 수 있다.
+
+### R7201 새로운 연산으로 과거 입력 32개와 한·영 요청 128개를 고정했다
+
+[새 함수 여덟 쌍](../research/evaluations/rtm_repair_repeatlate_tools.py)을 이전 여덟 시험과 대조했다. 첫 생성에서는 battleship의 두 연산 결과가 같아 모델 실행 전에 caterpillar로 교체했다. 최종 160개 입력과 320개 응답의 정규화 결과는 모두 고유하다. [검사 코드](../tests/test_repair_repeatlate_tools.py)로 이전 여덟 시험과 교집합이 없음을 검증했다. 두 모델에는 직전 시험의 같은 [44단계 개입](../research/evaluations/rtm_repair_repeatlate_run.py)을 사용한다. 자료와 실행 경로 검사 8건이 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_repeatlate_data.py) · [실험 정보](../research/results/rtm-autoresearch-7201-prefix-repair-repeatlate-data.json) · [원본 배열](../research/results/rtm-autoresearch-7201-prefix-repair-repeatlate-data.npz)

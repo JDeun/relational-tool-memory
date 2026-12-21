@@ -14,10 +14,11 @@ def file(n, label):
 DEST = file(7186, "data")
 
 
-def challenge(previous):
+def challenge(previous, *, tools=None, seeds=SEEDS):
     from unicodedata import normalize
 
-    import rtm_repair_latepair_tools as tools
+    if tools is None:
+        import rtm_repair_latepair_tools as tools
     from rtm_repair_reliant_kernel import kernel
 
     def key(x):
@@ -35,7 +36,7 @@ def challenge(previous):
     }
     if len(new) != 480 or seen & new:
         raise ValueError("Repeated literal")
-    data = prior.panel(values, seeds=SEEDS, tools=tools)
+    data = prior.panel(values, seeds=seeds, tools=tools)
     gram, cross = kernel(
         data["historyExample"], data["example"], data["index"][:, :2].copy()
     )
