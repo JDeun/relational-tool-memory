@@ -6356,6 +6356,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6488-행동을-직접-순회해-검산하고-두-의도-판별-방법을-기각했다)에서 별도 합산과 채택 판정을 확인한다.
 
+## R6489 하나의 문턱으로는 조치와 원문을 동시에 지킬 수 없었다
+
+[검증 기록](experience-trust-followup.md#r6489-하나의-문턱으로는-조치와-원문을-동시에-지킬-수-없었다)에서 문턱 전수 조사와 질문쌍 내부 순위를 확인한다.
+
+## R6490 같은 본문에서 요청 종류에 따라 달라지는 방향을 학습했다
+
+[검증 기록](experience-trust-followup.md#r6490-같은-본문에서-요청-종류에-따라-달라지는-방향을-학습했다)에서 반차와 중점 학습 및 단일 질문 예측을 확인한다.
+
+## R6491 반차 학습의 개선 방향이 모델마다 달랐다
+
+[검증 기록](experience-trust-followup.md#r6491-반차-학습의-개선-방향이-모델마다-달랐다)에서 같은 입력의 방법별 개선 및 손실을 확인한다.
+
+## R6492 훈련 문구를 제외한 시험과 새 지시의 비교 결과가 달랐다
+
+[검증 기록](experience-trust-followup.md#r6492-훈련-문구를-제외한-시험과-새-지시의-비교-결과가-달랐다)에서 문구 단위 교차 예측과 두 질문을 모두 본 진단을 확인한다.
+
+## R6493 기존 회귀의 재현과 문턱 상한을 별도로 검산했다
+
+[검증 기록](experience-trust-followup.md#r6493-기존-회귀의-재현과-문턱-상한을-별도로-검산했다)에서 회귀 등가성과 동점 처리의 독립 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8601,6 +8621,11 @@ python research/evaluations/rtm_repair_intent_outcome.py
 python research/evaluations/rtm_repair_intent_threshold.py
 python research/evaluations/rtm_repair_intent_audit.py
 # PYTHONPATH=tests:research/evaluations python research/evaluations/rtm_repair_intent_verify.py
+python research/evaluations/rtm_repair_contrastive_bound.py
+python research/evaluations/rtm_repair_contrastive_fit.py
+python research/evaluations/rtm_repair_contrastive_score.py
+python research/evaluations/rtm_repair_contrastive_pair.py
+python research/evaluations/rtm_repair_contrastive_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
