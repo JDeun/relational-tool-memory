@@ -7408,6 +7408,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6761-동일한-한-비트-검사로-여섯-판독을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R6762 고정된 예측을 실제 반환 문자열과 대조했다
+
+[실험 기록](experience-trust-followup.md#r6762-고정된-예측을-실제-반환-문자열과-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R6763 시점과 원문을 확인하고 625가지 상태를 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r6763-시점과-원문을-확인하고-625가지-상태를-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R6764 한 출력만 복귀할 때와 두 서비스가 통째로 바뀔 때의 순위가 달랐다
+
+[실험 기록](experience-trust-followup.md#r6764-한-출력만-복귀할-때와-두-서비스가-통째로-바뀔-때의-순위가-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R6765 부분 갱신의 공통 채택을 기각했다
+
+[실험 기록](experience-trust-followup.md#r6765-부분-갱신의-공통-채택을-기각했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9916,6 +9932,10 @@ python research/evaluations/rtm_repair_relay_bound.py
 python research/evaluations/rtm_repair_relay_decision.py
 python research/evaluations/rtm_repair_partial_data.py
 python research/evaluations/rtm_repair_partial_predict.py
+python research/evaluations/rtm_repair_partial_score.py
+python research/evaluations/rtm_repair_partial_verify.py
+python research/evaluations/rtm_repair_partial_paths.py
+python research/evaluations/rtm_repair_partial_decision.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

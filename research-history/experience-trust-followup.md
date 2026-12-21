@@ -44647,3 +44647,38 @@ R6734에서 항상 흔한 구조를 우선하면 일부 낯선 배치에서 큰 
 각 경로의 시점 42 확인값 하나를 뒤집고 실제 반환 문자열로 정정했다. 625상태 세 방식에서 시점 42까지의 예측은 뒤집기 전과 같고 정정 후 모든 예측과 마지막 분포가 정확히 돌아왔다. 대상 서비스 출력과의 비교 전에 이 배열을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_partial_predict.py) · [실험 정보](../research/results/rtm-autoresearch-6761-prefix-repair-partial-predict.json) · [원본 배열](../research/results/rtm-autoresearch-6761-prefix-repair-partial-predict.npz)
+
+### R6762 고정된 예측을 실제 반환 문자열과 대조했다
+
+[여섯 방법의 판독을 저장한 커밋](https://github.com/JDeun/relational-tool-memory/commit/3dd09732774ff76d690bba701340047c2a86daf3) 뒤에 각 환경에서 개입하지 않은 두 서비스에 요청했다. 입력 변형별 반환 문자열 전체가 일치해야 정답으로 셌다. 5환경 × 6개 라이브러리 × 12경로 × 96단계 × 2서비스로 총 69,120건이다. 방법마다 같은 요청 결과를 공유했다.
+
+[계산 코드](../research/evaluations/rtm_repair_partial_score.py) · [실험 정보](../research/results/rtm-autoresearch-6762-prefix-repair-partial-score.json) · [원본 배열](../research/results/rtm-autoresearch-6762-prefix-repair-partial-score.npz)
+
+### R6763 시점과 원문을 확인하고 625가지 상태를 다시 계산했다
+
+별도 계산으로 개입 전후의 출력, 변경 위치와 확인 원문, 여섯 판독의 정오를 대조했다. 공통으로 쓴 확인 응답은 34,560개다. 625상태 세 방식의 마지막 분포는 최대 2.89×10⁻¹⁵ 미만에서 일치했다. 한 비트를 잘못 기록한 경우 원래 예측과 달라진 서비스 답은 부분 642개, 전체 656개, 독립 568개다. 실제 기록을 되살린 뒤에는 차이가 모두 사라졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_partial_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6763-prefix-repair-partial-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6763-prefix-repair-partial-verify.npz)
+
+### R6764 한 출력만 복귀할 때와 두 서비스가 통째로 바뀔 때의 순위가 달랐다
+
+주 지표는 두 변화가 겹치는 환경에서 네 전환 각각 직후 16개 요청의 두 서비스 평균이다. 전체 9,216개 문자열을 같은 비중으로 셌다. 나머지 열은 각각 96시점 전체를 쓴다.
+
+|판독|중첩 전환 직후|정상|서비스 교환|모두 무관|하나만 무관|중첩 전체|
+|---|---:|---:|---:|---:|---:|---:|
+|부분 갱신|80.65%|100%|93.37%|54.58%|90.06%|85.34%|
+|전체 갱신|80.16%|100%|94.11%|54.69%|90.06%|84.98%|
+|같은 주변분포의 독립 갱신|80.89%|100%|90.60%|54.72%|90.04%|85.52%|
+|기존 독립|80.92%|100%|90.70%|54.67%|90.05%|85.55%|
+|균등 257|79.03%|100%|94.38%|54.61%|89.94%|84.17%|
+|구조 우선 257|77.56%|100%|97.15%|54.72%|89.72%|82.82%|
+
+부분 갱신은 전체보다 주 지표에서 +0.49%p였고 라이브러리 안에서 경로를 10,000회 복원추출한 95% 구간은 [+0.14, +0.82]%p였다. 첫 출력이 복귀하는 세 번째 전환에서는 +1.82%p였다. 공통 주변분포의 독립 갱신과 비교한 주 지표는 −0.24%p로 구간은 [−0.48, −0.02]%p였다. ‘모두 무관’은 시작과 끝에 정상 구간이 있어 완전히 무관한 구간의 일치율만 보여 주지는 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_partial_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6764-prefix-repair-partial-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6764-prefix-repair-partial-paths.npz)
+
+### R6765 부분 갱신의 공통 채택을 기각했다
+
+두 대조와의 주 지표 차이가 모두 1%p에 미달했다. 세 보호 환경의 손실 기준과 정정 복원은 통과했다. 사전 예측 세 가지와 일치한다. 한 출력만 돌아올 때 다른 관계를 보존하는 편이 전체 갱신보다 유리했다. 그렇더라도 이 시험에서 독립 갱신까지 이기려면 어떤 상황에서 결합 관계가 유효한지 추가로 식별해야 한다. 실험용 연결에서 실제 표준 라이브러리 호출을 비교한 직접 계산 결과다. 내부 어댑터의 성능으로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_partial_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6765-prefix-repair-partial-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6765-prefix-repair-partial-decision.npz)
