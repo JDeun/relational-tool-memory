@@ -44257,3 +44257,46 @@ R6720에서 사용한 강도 비트 대신 Python 라이브러리의 실제 출�
 적응형 실험에서 인덱스 36의 비트만 바꾸고 실제로 실행한 검사 목록과 나머지 응답을 유지했다. 원래 받은 출력 문자열을 참조표에서 다시 읽어 잘못된 비트를 정정하자 이후 모든 시점의 가설 확률과 두 서비스의 예측이 원래 값과 일치했다. 잘못된 응답에 맞춰 검사 순서까지 바뀐 경로를 복구한 것은 아니다.
 
 [계산 코드](../research/evaluations/rtm_repair_switchboard_revise.py) · [실험 정보](../research/results/rtm-autoresearch-6723-prefix-repair-switchboard-revise.json) · [원본 배열](../research/results/rtm-autoresearch-6723-prefix-repair-switchboard-revise.npz)
+
+### R6724 여섯 라이브러리의 실제 출력 문자열을 별도 입력으로 채점했다
+
+[관측과 예측을 먼저 고정](https://github.com/JDeun/relational-tool-memory/commit/844e43ceb3a3cc7a74da9c40dc068bd79586fee1)했다. [채점기](../research/evaluations/rtm_repair_switchboard_grade.py)에서 각 라이브러리의 네 가지 설정 조합과 네 입력 변형의 출력표를 96회 실행으로 만들고, 과거·확인 입력 96개를 다시 대조했다. 이후 목표 입력을 실제 환경 설정으로 69,120번 호출했다. 미리 고른 조합을 출력표에서 문자열로 변환해 원본 전체를 비교했다. 네 조합이 서로 다른 출력을 내므로 조합을 맞혀야 통과한다. 자유 형식의 출력 문자열 생성은 시험하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_switchboard_score.py) · [실험 정보](../research/results/rtm-autoresearch-6724-prefix-repair-switchboard-score.json) · [원본 배열](../research/results/rtm-autoresearch-6724-prefix-repair-switchboard-score.npz)
+
+### R6725 확인 시점과 개입 및 응답을 독립적으로 재구성했다
+
+[검산기](../research/evaluations/rtm_repair_switchboard_verify.py)에서 매 경로 96건의 확인, 선택한 입력, 실제 받은 문자열과 비트, 결합 분포 및 예측을 대조했다. 상태 확률 오차의 최댓값은 0이었다. 별도 목표 출력표에서 문자열을 설정 조합으로 역변환한 결과도 전체 채점과 일치했다. [합성 검사](../tests/test_repair_switchboard.py)에서는 독립 추론과 제한 모형도 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_switchboard_audit.py) · [실험 정보](../research/results/rtm-autoresearch-6725-prefix-repair-switchboard-audit.json) · [원본 배열](../research/results/rtm-autoresearch-6725-prefix-repair-switchboard-audit.npz)
+
+### R6726 적응형 개입은 무개입보다 정확했지만 고정 균형과의 차이는 작았다
+
+두 교환 구간에서 각 서비스의 출력 전체 일치율을 경로마다 평균했다. 표에서 판독 방법이 같은 행의 차이는 검사를 위해 무엇을 바꿨는지에 따른 차이다. 같은 열에서는 동일한 확인 결과를 사용했다.
+
+|판독 방법|무개입|고정 균형|적응형|
+|---|---:|---:|---:|
+|과거 그대로|38.23%|38.23%|38.23%|
+|출력별 독립 추론|81.72%|86.99%|90.46%|
+|세 종류 교환으로 제한|93.05%|95.70%|96.36%|
+|순열 24개|91.56%|94.07%|94.90%|
+
+순열 24개를 추론하는 적응형 후보의 차이를 라이브러리 안에서 경로별로 10,000회 대응 재표집했다. 무개입 대비 +3.34%p [2.78, 3.89], 고정 균형 대비 +0.83%p [0.43, 1.23]였다. 같은 관측의 독립 추론 대비 +4.44%p [4.00, 4.88], 과거 그대로 대비 +56.67%p [55.57, 57.75], 제한된 교환 대비 −1.47%p [−1.70, −1.25]였다. 이 구간은 여섯 라이브러리가 정해진 상황에서의 경로 변동이다.
+
+[계산 코드](../research/evaluations/rtm_repair_switchboard_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6726-prefix-repair-switchboard-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6726-prefix-repair-switchboard-paths.npz)
+
+### R6727 입력 하나가 여러 출력을 바꿀 때 순열 가설이 실패했다
+
+고정 균형 대비 1%p 개선에 미달했고, 교환 가설을 좁힌 직접 대조 대비 손실이 1%p를 넘었다. 양쪽이 한 서비스의 설정을 함께 쓸 때는 순열 62.07%, 출력별 독립 추론 90.10%였다. 28.03%p 차이의 95% 구간은 순열 기준 [−28.94, −27.11]이다. 독립 대체의 일치율은 순열 24.65%, 독립 추론 25.37%, 정상은 모두 100%였다.
+
+순열은 한 출처를 두 출력이 동시에 사용하는 연결을 표현하지 못한다. 일반 채택, 적응형 개입 우위, 판독 우위 모두 사전 기준에 미달했다. 독립 추론도 별도로 유지하며, 입력 하나가 여러 출력을 바꿀 수 있는 가설을 새 경로에서 시험할 근거가 생겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_switchboard_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6727-prefix-repair-switchboard-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6727-prefix-repair-switchboard-decision.npz)
+
+### R6728 전사 오류를 바로잡아 예측을 복원해도 모든 정답이 늘지는 않았다
+
+적응형 순열 판독의 전체 교환에서 첫 설정과 둘째 설정의 정확도는 각각 95.81%, 95.51%, 한 설정만 교환한 경우 98.26%, 98.08%였다. 정상 복귀 직후 16시점의 서비스별 출력 완전 일치율은 각각 95.31%, 95.66%였다. 입력 설정을 바꾼 횟수는 96회 중 고정 균형 평균 60.83회, 적응형 83.70회다. 호출 수는 같아도 설정 변경 횟수는 다르다.
+
+정정 후 예측이 잘못된 기록을 썼을 때와 달라진 경우는 741건이었다. 328건이 오답에서 정답으로, 153건이 정답에서 오답으로 바뀌었다. 두 종류의 교환 구간이 있는 경로에서 182건이 개선됐고 악화는 없었다. 악화된 153건은 무관 대체 75건과 한 서비스에 연결이 몰린 경우 78건이었다. 기록 복원은 완전해도 추론 모형에 없는 변화에서는 우연히 맞힌 답을 잃을 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_switchboard_detail.py) · [실험 정보](../research/results/rtm-autoresearch-6728-prefix-repair-switchboard-detail.json) · [원본 배열](../research/results/rtm-autoresearch-6728-prefix-repair-switchboard-detail.npz)
