@@ -8548,6 +8548,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7036-실행-위치가-뒤바뀌는-여덟-쌍과-새로운-한영-요청을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7037 Qwen의 마지막 두 블록 전에 연결 기억으로 응답 위치를 교환했다
+
+[실험 기록](experience-trust-followup.md#r7037-qwen의-마지막-두-블록-전에-연결-기억으로-응답-위치를-교환했다)에서 입력과 검증 범위를 확인한다.
+
+## R7038 Gemma의 동일 본문 두 순서에서 내부 연결을 바꾸고 되돌렸다
+
+[실험 기록](experience-trust-followup.md#r7038-gemma의-동일-본문-두-순서에서-내부-연결을-바꾸고-되돌렸다)에서 입력과 검증 범위를 확인한다.
+
+## R7039 두 종류의 기록에 따른 실제 선택과 직접 계산 대조를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7039-두-종류의-기록에-따른-실제-선택과-직접-계산-대조를-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11214,6 +11226,9 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_plainbind_run.py qwen "$QWEN_DIR" research/results "$NEW_PLAIN_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_plainbind_run.py gemma "$GEMMA_DIR" research/results "$NEW_PLAIN_GEMMA_OUT"
 python research/evaluations/rtm_repair_aliasbind_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_aliasbind_run.py qwen "$QWEN_DIR" research/results "$NEW_ALIAS_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_aliasbind_run.py gemma "$GEMMA_DIR" research/results "$NEW_ALIAS_GEMMA_OUT"
+python research/evaluations/rtm_repair_aliasbind_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

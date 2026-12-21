@@ -47383,3 +47383,23 @@ R7012에서 짧은 질문과 보정 계수를 직접 가져와 입력과 계수 
 [실행기](../research/evaluations/rtm_repair_aliasbind_run.py)는 두 표시 순서를 연속된 행에 두고 서로 다른 문항이 섞이지 않게 한다. 기록 두 개가 같으면 새 검사를 허용하지 않고, 다르면 실제 새 응답이 있어야 연결을 바꿀 수 있다. 같은 연결을 만드는 개별 기록 조합은 마지막 두 블록에 동일한 상태를 전달한다. 실제로는 두 연결과 복원을 실행하고, 기록 조합별 출현 확률은 별도로 계산한다.
 
 [계산 코드](../research/evaluations/rtm_repair_aliasbind_data.py) · [실험 정보](../research/results/rtm-autoresearch-7036-prefix-repair-aliasbind-data.json) · [원본 배열](../research/results/rtm-autoresearch-7036-prefix-repair-aliasbind-data.npz)
+
+### R7037 Qwen의 마지막 두 블록 전에 연결 기억으로 응답 위치를 교환했다
+
+Qwen3.5-0.8B-Base의 22번 블록 직전에서 두 표시 순서의 마지막 토큰 은닉 상태만 바꿨다. 각 행의 앞 문맥은 그대로다. 정상 연결, 교환, 복원 단계마다 128개 입력에 8,306토큰이 들었다. 교환할 때 원래 은닉 벡터의 크기로 나눈 변화량은 평균 0.09187이었다. 일반 질문 12회분 74토큰을 포함한 전체 수집은 13.15초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_aliasbind_run.py) · [실험 정보](../research/results/rtm-autoresearch-7037-prefix-repair-aliasbind-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7037-prefix-repair-aliasbind-qwen.npz)
+
+### R7038 Gemma의 동일 본문 두 순서에서 내부 연결을 바꾸고 되돌렸다
+
+Gemma 4 E2B의 33번 블록 직전에서 같은 조작을 했다. 각 단계에서 128개 입력에 8,524토큰을 썼다. 교환 시 상대 변화량은 평균 0.05113이었다. 일반 질문 전후 88토큰을 포함해 36.16초가 들었다. 한 예측에는 한 연결에 대한 두 표시 순서만 사용한다. 다른 연결과 복원까지 수집하는 세 단계 비용을 예측 한 건의 비용으로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_aliasbind_run.py) · [실험 정보](../research/results/rtm-autoresearch-7038-prefix-repair-aliasbind-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7038-prefix-repair-aliasbind-gemma.npz)
+
+### R7039 두 종류의 기록에 따른 실제 선택과 직접 계산 대조를 고정했다
+
+기억에 있는 연결을 바꾸면 같은 질문에 대한 위치 선택이 Qwen에서 55/64, Gemma에서 54/64 반대로 바뀌었다. 다시 원래 증거를 넣자 두 모델 모두 로짓과 선택이 처음으로 돌아왔다. 우회한 일반 질문 여섯 개씩의 최대 로짓 오차와 선택 차이도 모두 0이었다. 두 개별 기록이 같은 경우와 모순되어 새 검사로 해소한 경우를 각각 32문항에서 실행했다. 상반된 기록과 시험용 연결 방향을 실제로 반영했는지 확인했다.
+
+두 표시 순서에서 얻은 A와 B의 로짓 차이를 서로 뺀 값을 정상 연결에서 a, 강제 교환에서 b라 둔다. 추정 방향 m이 정상이면 a, 교환이면 b를 쓰는 내부 판독을 고정했다. 대조는 쓰기를 제거한 a, 직접 계산 ma와 −mb, 문자 유사도에 m을 곱한 방식, 기존 계수로 a 또는 −b와 문자 정보를 결합한 뒤 m을 곱한 방식이다. 강제 교환 대조는 기억과 관계없이 항상 교환을 수행하는 고정 변형이며 쓰기 제거 대조와 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_aliasbind_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7039-prefix-repair-aliasbind-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7039-prefix-repair-aliasbind-policy.npz)
