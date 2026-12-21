@@ -19,12 +19,12 @@ def literal(x, y):
     return f"`{x}` -> `{y}`:"
 
 
-def panel(values):
+def panel(values, *, seeds=(709601, 709602, 709603)):
     from rtm_repair_tagbank_tools import NAMES, execute
 
     if values.shape != (8, 20) or len(set(values.flat)) != 160:
         raise ValueError("Missing or repeated input")
-    value, roles, display = [np.random.default_rng(s) for s in (709601, 709602, 709603)]
+    value, roles, display = [np.random.default_rng(s) for s in seeds]
     history_index = np.array(list(np.ndindex(8, 2, 2, 2)))
     history = []
     for g, lng, side, v in history_index:
