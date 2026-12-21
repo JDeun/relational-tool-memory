@@ -59,6 +59,15 @@ class ContextRun(unittest.TestCase):
             self.assertLess(row[-1], len(text) - 1)
         self.assertEqual(sum(len(i) for i, _ in r.batches(prompts)), 256)
 
+    def test_before_reuse(self):
+        qwen = SimpleNamespace(layers=list(range(24)))
+        gemma = SimpleNamespace(layers=list(range(35)), first_kv_shared_layer_idx=15)
+        self.assertEqual(r.write_block(qwen), 12)
+        self.assertEqual(r.write_block(gemma), 14)
+        gemma.first_kv_shared_layer_idx = 0
+        with self.assertRaises(ValueError):
+            r.write_block(gemma)
+
     def test_no_marker(self):
         with self.assertRaises(ValueError):
             r.markers(tokenize, [ord("?") % 6, 0])

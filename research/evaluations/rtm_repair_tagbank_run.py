@@ -100,12 +100,21 @@ def forward(net, layer, x, positions, mem=None, episodes=None, signs=None, mode=
     return box[0], result
 
 
+def write_block(language_model):
+    # An earlier-token edit must reach at least one fresh K/V projection.
+    count = len(language_model.layers)
+    first_reuse = getattr(language_model, "first_kv_shared_layer_idx", count)
+    if not 1 <= first_reuse <= count:
+        raise ValueError("No available full-context block")
+    return min(count // 2, first_reuse - 1)
+
+
 @torch.no_grad()
 def capture(net, tok, ids, data, device):
     tags = markers(tok, ids)
     records, prompts, pos = encode(tok, data, tags)
     block = net.model.language_model.layers
-    layer = block[len(block) // 2]
+    layer = block[write_block(net.model.language_model)]
     pooled = [None] * len(records)
     for idx, x in batches(records):
         saved, _ = forward(
@@ -244,7 +253,7 @@ def run(name, path, root, out, device="cuda"):
             "prefix": prefix,
             "mapped": mapped,
             "torch": str(torch.__version__),
-            "block": len(net.model.language_model.layers) // 2,
+            "block": write_block(net.model.language_model),
             "seconds": perf_counter() - start,
             "forwardRows": {
                 "paired": 16 * 256,
