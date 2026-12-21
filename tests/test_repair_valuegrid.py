@@ -13,7 +13,7 @@ from rtm_repair_valuelate_run import capture
 from test_repair_reliant_run import Net, tok
 
 
-def _inputs():
+def _inputs(*, perturb=True):
     data = p.src.challenge(
         {
             "beta": np.linspace(-0.5, 0.7, 20),
@@ -33,7 +33,8 @@ def _inputs():
         ordinaryFirst=np.arange(24),
         ordinaryLast=np.arange(24),
     )
-    raw["logits"][0, :, 0, 0] += np.linspace(-1, 1, 128)
+    if perturb:
+        raw["logits"][0, :, 0, 0] += np.linspace(-1, 1, 128)
     fixed = p.panel.panel_results(data, [raw, raw])
     signs = np.tile(
         p.old.H[:, :, None, None] * np.array([1, -1])[None, None, :, None],
