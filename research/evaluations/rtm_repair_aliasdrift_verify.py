@@ -12,43 +12,44 @@ DEN = 500 * GRID
 CONFLICT = 90 * GRID
 
 
-def solve(horizon=STEPS):
+def solve(horizon=STEPS, grid=GRID):
     """Use joint event counts, one hazard step and integer half-up rounding."""
-    transition = np.empty((GRID + 1, 3), int)
+    den, conflict = 500 * grid, 90 * grid
+    transition = np.empty((grid + 1, 3), int)
     likelihood = []
-    for i in range(GRID + 1):
-        ok = 401 * (GRID - i) + 285 * i
-        bad = 9 * (GRID - i) + 125 * i
+    for i in range(grid + 1):
+        ok = 401 * (grid - i) + 285 * i
+        bad = 9 * (grid - i) + 125 * i
         likelihood.append((ok, bad))
-        for j, (high, total) in enumerate(((i, GRID), (285 * i, ok), (125 * i, bad))):
+        for j, (high, total) in enumerate(((i, grid), (285 * i, ok), (125 * i, bad))):
             # The post-observation high mass is high/total. Predict the next
             # request before rounding, even on a conflict or skipped audit.
-            numerator = GRID * (total + 62 * high)
+            numerator = grid * (total + 62 * high)
             denominator = 64 * total
             transition[i, j] = (2 * numerator + denominator) // (2 * denominator)
 
-    value = np.zeros((horizon + 1, GRID + 1))
-    buy = np.zeros((horizon, GRID + 1), bool)
+    value = np.zeros((horizon + 1, grid + 1))
+    buy = np.zeros((horizon, grid + 1), bool)
     # Stored integer costs are 25 times total loss over all future paths.
-    future = [0] * (GRID + 1)
+    future = [0] * (grid + 1)
     power = 1
     for t in reversed(range(horizon)):
         current = []
         for i, (ok, bad) in enumerate(likelihood):
             stay, right, wrong = transition[i]
-            skip = DEN * future[stay] + power * (2 * CONFLICT + 25 * bad)
+            skip = den * future[stay] + power * (2 * conflict + 25 * bad)
             inspect = (
-                CONFLICT * future[stay]
+                conflict * future[stay]
                 + ok * future[right]
                 + bad * future[wrong]
-                + 2 * DEN * power
+                + 2 * den * power
             )
             use = (skip - inspect) * 10**12 > 25 * (ok + bad) * power
             buy[t, i] = use
             current.append(inspect if use else skip)
-            value[t, i] = current[-1] / (25 * power * DEN)
+            value[t, i] = current[-1] / (25 * power * den)
         future = current
-        power *= DEN
+        power *= den
     return {"next": transition, "buy": buy, "value": value}
 
 
@@ -58,10 +59,10 @@ def schedules():
     return (initial == 1) ^ (time >= split)
 
 
-def grid_flow(policy, wrong):
+def grid_flow(policy, wrong, grid=GRID):
     """Propagate a column per schedule, accumulating colliding quantized states."""
-    state = np.zeros((GRID + 1, len(wrong)))
-    state[GRID // 2] = 1
+    state = np.zeros((grid + 1, len(wrong)))
+    state[grid // 2] = 1
     result = np.empty_like(wrong, dtype=float)
     idle, good, bad = policy["next"].T
     for t, mask in enumerate(policy["buy"]):
