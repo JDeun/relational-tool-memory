@@ -54,11 +54,17 @@ def coupled(block, late, strength, *args):
 
 
 @torch.no_grad()
-def capture(net, tok, ids, data, device, *, extended=False):
+def capture(net, tok, ids, data, device, *, extended=False, followon=False):
     trained = "beta" in data
     if trained and not extended:
         raise ValueError("Learned readout requires the extended controls")
     count = 19 if trained else (16 if extended else len(STAGES))
+    if followon:
+        from rtm_repair_followon_layer import REFERENCE, ResidualBank
+
+        if not trained:
+            raise ValueError("Follow-up requires trained readout")
+        count += len(REFERENCE)
     tags = markers(tok, ids)
     records, prompts, pos = encode(tok, data, tags)
     block = net.model.language_model.layers
@@ -74,7 +80,7 @@ def capture(net, tok, ids, data, device, *, extended=False):
         for n, v in zip(idx, saved["hidden"][:, 0].cpu(), strict=True):
             pooled[n] = v
     bank = torch.stack(pooled).reshape(64, 3, -1)
-    memory = TagBank(bank).to(device)
+    memory = (ResidualBank if followon else TagBank)(bank).to(device)
     order = np.repeat(data["order"], 2, axis=0)
     result = {
         "historyTokens": np.array(list(map(len, records))).reshape(64, 3),
@@ -105,7 +111,8 @@ def capture(net, tok, ids, data, device, *, extended=False):
     )
     stages = []
     for stage in range(count):
-        y, receipt = assignments(stage if stage < 16 else 5, data)
+        reference = REFERENCE[stage - 19] if stage >= 19 else stage
+        y, receipt = assignments(reference if reference < 16 else 5, data)
         mode = "off" if stage in (0, 1, 3, 17) else "contextual"
         if stage >= 3:
             late.replace(torch.as_tensor(receipt, device=device))
@@ -135,10 +142,13 @@ def capture(net, tok, ids, data, device, *, extended=False):
                     tags[np.where(y[idx] < 0, 2, y[idx])]
                 )
             metrics["marker"][idx] = x[r, loc[:, :4]].numpy()
+            values = torch.as_tensor(strength[idx], device=device)
+            if stage >= 19:
+                mode = "off" if 27 <= stage <= 33 else (stage, values)
             saved, last = coupled(
                 block[-2],
                 late,
-                torch.as_tensor(strength[idx], device=device),
+                torch.zeros_like(values) if stage == 36 else values,
                 net,
                 layer,
                 x.to(device),
@@ -165,7 +175,18 @@ def capture(net, tok, ids, data, device, *, extended=False):
     return result
 
 
-def run(name, path, root, out, device="cuda", *, source=src, base=7108, extended=False):
+def run(
+    name,
+    path,
+    root,
+    out,
+    device="cuda",
+    *,
+    source=src,
+    base=7108,
+    extended=False,
+    followon=False,
+):
 
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
@@ -211,7 +232,7 @@ def run(name, path, root, out, device="cuda", *, source=src, base=7108, extended
         allowed["beta"] = data["beta"]
     allowed["route"] = data["index"][:, :2].copy()
     allowed["variant"] = data["historyIndex"][:, 3].copy()
-    raw = capture(net, tok, ids, allowed, device, extended=extended)
+    raw = capture(net, tok, ids, allowed, device, extended=extended, followon=followon)
     after = general(net, tok, device, data["general"])
     raw.update(
         ordinaryError=(original - after).abs().amax(-1).numpy(),
@@ -259,6 +280,11 @@ def run(name, path, root, out, device="cuda", *, source=src, base=7108, extended
             + (
                 " Stages 16/17 use the original hybrid score jointly and late only. Stage 18 restores the learned readout. All other weighted writes use frozen beta."
                 if "beta" in data
+                else ""
+            )
+            + (
+                " Stages 19 to 26 add residual writes by state. Stages 27 to 33 are the remaining late-only states. Stages 34 to 39 are local reversal, restore, early only (strength retained for gating), no centering, no gating and restore."
+                if followon
                 else ""
             ),
         },
