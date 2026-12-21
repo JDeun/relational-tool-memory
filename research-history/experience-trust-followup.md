@@ -45857,3 +45857,11 @@ R6875 결과와 같은 두 모델, 이미 공개한 두 시드와 평가 관측�
 R6876 자료와 R6869 입력만 읽었다. 두 채널의 학습된 쓰기 계수를 먼저 계산했다. 대칭으로 더하고 뺐을 때 바뀐 길이와 두 출력에 대한 내적을 구한 뒤 정규화와 편향을 적용했다. Gemma의 경우 각 로짓에 한도 30의 tanh 변환도 적용했다. 두 시드의 평균으로 유지 또는 변경을 선택했다. 검산 전에 결과를 고정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_gramread_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6877-prefix-repair-gramread-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6877-prefix-repair-gramread-policy.npz)
+
+### R6878 전체 차원과 압축 계산에서 조건별 선택 24576개가 모두 일치했다
+
+[압축 예측을 고정한 뒤](https://github.com/JDeun/relational-tool-memory/commit/523a90e4e55c1416a387a724a6b800ecafc4aa84) 두 모델의 출력 행렬과 정규화 연산을 원래 차원으로 다시 계산했다. 신뢰 신경망의 두 학습 시드를 따로 보았을 때 49,152개 점수에서 배정도 최대 오차는 7.73×10⁻¹⁴ 이하였다. 저장된 단정도 점수와의 최대 차이는 0.000040 미만이었다. 시드를 평균한 24,576개 이진 결정은 두 비교 모두에서 완전히 같았다. 기대 적중률 차이는 네 칸 모두 0이다.
+
+단정도 평균의 비트 단위 일치나 전체 언어 모델의 압축을 의미하지 않는다. 두 방향의 쓰기 벡터가 정규화 이득을 곱한 두 출력 벡터의 선형 결합이고, 최종 정규화 이후 추가 어텐션을 거치지 않는 경우다. 원래 질문의 상태와 학습한 계수를 제공받는 직접 대조에는 이 계산을 적용할 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_gramread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6878-prefix-repair-gramread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6878-prefix-repair-gramread-verify.npz)
