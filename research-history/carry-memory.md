@@ -7376,6 +7376,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6750-가장-불리한-짝도-복구에는-도움이-됐지만-원문-답까지-바뀌었다)에서 입력과 검증 범위를 확인한다.
 
+## R6754 두 번 쓰는 경로를 검사할 개발 입력을 고정했다
+
+[실험 기록](experience-trust-followup.md#r6754-두-번-쓰는-경로를-검사할-개발-입력을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R6755 Qwen에서 마지막 두 블록의 쓰기 경로를 다시 실행했다
+
+[실험 기록](experience-trust-followup.md#r6755-qwen에서-마지막-두-블록의-쓰기-경로를-다시-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R6756 Gemma에서 공유 키와 값을 유지하고 주의량을 바꿨다
+
+[실험 기록](experience-trust-followup.md#r6756-gemma에서-공유-키와-값을-유지하고-주의량을-바꿨다)에서 입력과 검증 범위를 확인한다.
+
+## R6757 두 모델에서 재생과 복원을 검산했다
+
+[실험 기록](experience-trust-followup.md#r6757-두-모델에서-재생과-복원을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R6758 답이 달라진 경우로 이득 상한을 구했다
+
+[실험 기록](experience-trust-followup.md#r6758-답이-달라진-경우로-이득-상한을-구했다)에서 입력과 검증 범위를 확인한다.
+
+## R6759 주의 경로는 작동했지만 두 모델에서 그대로 확대할 기준에는 못 미쳤다
+
+[실험 기록](experience-trust-followup.md#r6759-주의-경로는-작동했지만-두-모델에서-그대로-확대할-기준에는-못-미쳤다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9876,6 +9900,12 @@ python research/evaluations/rtm_repair_swapcheck_decision.py
 python research/evaluations/rtm_repair_allswap_score.py
 python research/evaluations/rtm_repair_allswap_verify.py
 python research/evaluations/rtm_repair_allswap_decision.py
+python research/evaluations/rtm_repair_relay_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_relay_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_relay_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_relay_verify.py
+python research/evaluations/rtm_repair_relay_bound.py
+python research/evaluations/rtm_repair_relay_decision.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
