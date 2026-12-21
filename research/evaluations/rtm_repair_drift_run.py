@@ -1,4 +1,4 @@
-"""R6537/38 and R6547/48. Replay both learned memory channels with time-varying trust."""
+"""R6537/38, R6547/48 and R6553/54. Replay both learned memory channels with time-varying trust."""
 
 import json
 from pathlib import Path
@@ -138,13 +138,16 @@ def evaluate(
     }
 
 
-def run(name, model, root, out, *, belief=False):
+def run(name, model, root, out, *, belief=False, channels=False):
     t = perf_counter()
     torch.set_num_threads(4)
     n = src.MODELS[name]
     j = n - 6533
     number = n + (14 if belief else 4)
     registration = "30e439f02bb9c40b8fe16e1fe6a393aeb02faebd" if belief else src.REG
+    if channels:
+        number = n + 20
+        registration = "b16d1feea55b4cae9b39dd68c89e57423383574c"
     sources = [6412, 6517 + j, 6532, n, 6536]
     dest = src.path(out, number, "apply-" + name)
     if dest.exists() or dest.with_suffix(".npz").exists():
@@ -198,12 +201,31 @@ def run(name, model, root, out, *, belief=False):
     params = {
         k.removeprefix("joint_"): u for k, u in prior.items() if k.startswith("joint_")
     }
-    if belief:
+    if belief or channels:
         sources.append(6546)
         weight = load(6546, "drift-belief")["weight"][j]
     else:
         weight = z["weight"][j]
-    bank, order = gather(v["part"], z["ticket"], z["observed"], weight)
+    if channels:
+        sources.append(6552)
+        parts = load(6552, "drift-channels")["arms"]
+        if len(weight) != 1:
+            raise ValueError("Expected one prior per model")
+        weight = np.repeat(weight, len(parts), axis=0)
+        banks = [
+            gather(arm, z["ticket"], z["observed"], weight[:1])[0] for arm in parts
+        ]
+        bank = torch.cat(banks, dim=1)
+        # Each per-ticket list contains three contiguous streams in rule order.
+        keys = np.broadcast_to(z["ticket"], weight.shape[:-1]).ravel()
+        order = np.argsort(np.argsort(keys, kind="stable"))
+        restored = bank.numpy().reshape(-1, 2, 2)[order].reshape(*weight.shape, 2)
+        for index, arm in enumerate(parts):
+            np.testing.assert_array_equal(
+                restored[index], arm[z["observed"]] * weight[index, ..., None]
+            )
+    else:
+        bank, order = gather(v["part"], z["ticket"], z["observed"], weight)
     logs = []
     details = []
     for s, seed in enumerate(prev.SEEDS):
@@ -253,5 +275,7 @@ if __name__ == "__main__":
     cli.add_argument("name", choices=tuple(src.MODELS))
     for key in ("model", "root", "out"):
         cli.add_argument(key, type=Path)
-    cli.add_argument("--belief", action="store_true")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--belief", action="store_true")
+    mode.add_argument("--channels", action="store_true")
     run(**vars(cli.parse_args()))
