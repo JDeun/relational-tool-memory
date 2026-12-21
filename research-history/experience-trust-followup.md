@@ -48848,3 +48848,127 @@ GB10에서 Gemma 4 E2B의 14번과 33번 블록을 사용했다. 20개 조건에
 직접 대조에는 네 가지 문자 비교와 그 집계 12종, 고정한 학습 점수, 중간 상태의 두 기하학적 판독, 사례 신호 e와 합산 점수, 원래 모델 및 표기 표시와의 외부 결합을 포함했다. 두 표시 순서 각각에서 중간층과 뒤쪽을 같은 순전파에 사용했다. 일부 직접 대조는 모델 실행 없이 점수를 계산할 수 있다. 등록 때 정한 상한을 적용했다. R7174와 R7177의 예측도 함께 저장하고 그 다음에 채점한다. 이때 R7180에서 검사할 임계값별 선택도 같이 고정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_querybank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7171-prefix-repair-querybank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7171-prefix-repair-querybank-policy.npz)
+
+### R7172 현재 요청에서 중간층을 바꿔도 관계만 쓸 때와 같은 답을 골랐다
+
+[고정한 예측](https://github.com/JDeun/relational-tool-memory/commit/abf581082b5167dfeb9aadb03551b4a029007748)에서 과거 표기가 정확한 128문항의 정답 수를 집계했다. 문항별로 두 선택지 순서에서 얻은 로짓 차이의 차를 점수로 사용했다.
+
+| 방식 | Qwen | Gemma |
+|---|---:|---:|
+| 쓰기 끔 | 63 | 69 |
+| 표기를 문자로 제시 | 70 | 64 |
+| 중간층에 사례만 쓰기 | 63 | 65 |
+| 기존 과거 위치에 사례, 뒤에 관계 u | 77 | 81 |
+| 현재 중간층에 사례 e, 뒤에 관계 u | 81 | 82 |
+| 중간층 사례 부호를 뒤집기 | 81 | 82 |
+| 중간층 사례에 대한 감쇠를 생략 | 81 | 82 |
+| 뒤에 u만 쓰기 | 81 | 82 |
+| 뒤에 u와 e를 합쳐 쓰기 | 80 | 85 |
+| 직접 계산 최고 | 85 | 84 |
+
+주 후보는 기억을 껐을 때와 중간층만 쓸 때보다 두 모델 모두 좋아졌다. 그러나 u만 뒤에 쓸 때, e를 뒤집을 때, 감쇠를 생략할 때와 모든 문항에서 답이 같았다. 여덟 비교 중 두 개만 통과했다. 후보를 채택하지 않는다.
+
+미리 대조로 등록한 뒤쪽 합산 방식은 Gemma에서 u만 쓸 때의 오답 4개를 고치고 정답 1개를 잃었다. Qwen에서는 정답 1개를 잃었다. 탐색적으로 한 쌍씩 제외해 보면 Gemma에서 u만 쓴 경우보다 항상 1~3개 더 맞혔으나 최고 직접 계산과의 차이는 −1개에서 +1개 사이였다. 두 모델에 걸친 우위를 입증하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_querybank_score.py) · [실험 정보](../research/results/rtm-autoresearch-7172-prefix-repair-querybank-score.json) · [원본 배열](../research/results/rtm-autoresearch-7172-prefix-repair-querybank-score.npz)
+
+### R7173 중간 상태와 사례 신호부터 답변 선택까지 다시 계산했다
+
+[표기별 두 벡터에 대한 거리 차이](../research/evaluations/rtm_repair_querybank_check.py)로 중간층의 투영값과 동의 여부를 구했다. 입력과 표기별 중간 읽기 및 관계 계산 차이는 최대 6.15 × 10⁻¹²였다. [쓰기의 상대 크기와 방향을 확인한 검산](../research/evaluations/rtm_repair_querybank_physical.py)의 최대 차이는 2.11 × 10⁻⁹ 이하였다. 마지막 토큰은 측정한 변화량의 길이와 투영값을 검증했다. 쓰기 전후의 전체 마지막 토큰 벡터는 저장하지 않았다. 표기가 표시되는 대조에서는 쓰기를 꺼 두었으며 표기 표시 조건 자체의 중간 벡터를 따로 저장하지 않았다.
+
+두 모델의 12,800개 비교 선택과 변경 상태별 25,600개 선택을 재구성했다. [정수 집계와 제외 후 재선택](../research/evaluations/rtm_repair_querybank_counts.py)도 일치했다. 국소 반전과 정정 뒤 복원, 일반 질문 24개의 우회에서는 각각 최대 로짓 차이와 선택 차이가 모두 0이었다. 정상 표기에서 중간층을 추가한 뒤 두 선택지의 점수 차가 최대 Qwen 0.01968, Gemma 0.10278만큼 달라졌지만 부호가 바뀐 경우는 없었다. 각 모델의 512개 상태별 선택에서는 Gemma의 둘째 기록만 잘못된 경우 한 건만 달라졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_querybank_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7173-prefix-repair-querybank-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7173-prefix-repair-querybank-verify.npz)
+
+### R7174 검사 대상과 오류 추정 규칙을 유지하고 새 연산에서 기억을 고쳤다
+
+R7162의 가설별 가중치와 표기 교정 기준을 유지했다. 새 연산 16묶음에서 각 두 입력의 실제 기능을 실행해 검사 결과가 표기와 일치하는지 확인했다. 오류가 있으면 반대 기능의 응답을 받는다고 가정했다. 검사 대상과 분포를 바꾸지 않고 기록 수정 뒤의 선택을 R7171에서 불러왔다.
+
+확인된 과거 기준을 쓰는 방식은 별도 검사 32회와 대상 검사 32회를 쓴다. 검사 오류가 반복될 확률을 미리 정하는 방식은 대상에서만 32회를 쓴다. 검사 한 번의 대조는 총 16회다. 추가 기준 정보의 효과와 중간층을 쓰는 효과를 구분하려고 같은 규칙을 각 판독에 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_querytrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7174-prefix-repair-querytrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7174-prefix-repair-querytrust-policy.npz)
+
+### R7175 공통 오류를 추정한 뒤 두 모델 모두 조금 더 맞혔으나 기준에 미달했다
+
+오류 환경은 R7163과 같다. 두 과거 배정이 모두 정상일 확률 70%, 한쪽 오류 20%, 양쪽 오류 10%로 두고 검사 오류율 20%에서 반복 확률 다섯 값을 균등 평균했다. 실제 응답과 저장된 선택을 이 분포로 가중한 기대값이다.
+
+| 검사 정책 | 잘못 쓴 표기 | 중간층과 뒤쪽 Qwen | 중간층과 뒤쪽 Gemma |
+|---|---:|---:|---:|
+| 검사 없음 | 20.00% | 57.97% | 58.44% |
+| 첫 입력만 검사 | 16.44% | 59.17% | 59.74% |
+| 검사 두 번을 독립으로 간주 | 17.30% | 59.27% | 59.84% |
+| 반복 확률 50% | 16.33% | 59.33% | 59.86% |
+| 반복 확률 100% | 18.80% | 58.29% | 58.78% |
+| 미확인 과거로 추정 | 15.72% | 59.53% | 60.08% |
+| 확인된 기준으로 추정 | 15.22% | 59.62% | 60.17% |
+
+첫 입력만 검사할 때보다 확인된 기준으로 추정할 때 오표기율은 1.22%p 줄었다. 기대 정답률 차이는 Qwen +0.45%p, Gemma +0.43%p였다. 한 연산씩 제외해도 모두 양수였지만 1%p 기준에는 미달했다. 표기가 처음부터 모두 정확하다면 같은 추정기는 평균 5.16%의 표기를 잘못 바꾼다.
+
+동일한 확인 기준을 사용한 22개 직접 대조 최고는 61.17%, 61.66%였다. 뒤에서만 두 신호를 합친 대조는 59.13%, 62.21%였다. 정상 표기에서 쓴 더 넓은 직접 비교 집합과 구분해야 한다. Gemma의 대조 하나에서 나타난 우위는 후속 검증할 관측이다. 주 후보는 두 모델에서 여섯 비교를 모두 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_querytrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-7175-prefix-repair-querytrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-7175-prefix-repair-querytrust-score.npz)
+
+### R7176 교정된 표기로 계산한 실제 선택과 이론 빈도를 비교했다
+
+과거 두 입력이 일치할 확률 64개와 표기 수정 60,928개를 [다른 연산 순서로](../research/evaluations/rtm_repair_causeuse_check.py) 계산했다. 가능한 함수 응답 64개와 일치 부호 256개를 대조했다. R7173에서 확인한 25,600개 선택을 각 상태의 [발생 빈도로 다시 집계](../research/evaluations/rtm_repair_causeuse_counts.py)해 모든 조건별 평균과 판정을 10⁻¹² 이내에서 재현했다. 검사 횟수를 늘린 실험과 독립 표본을 늘리는 일은 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_querytrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7176-prefix-repair-querytrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7176-prefix-repair-querytrust-verify.npz)
+
+### R7177 네 채널이 동의하는 정도에 따라 기존 규칙과 학습 점수 중 하나를 선택했다
+
+R7126의 회귀 계수 20개를 각 네 개씩 다섯 블록으로 나눴다. 채널별 투영값과 그 부호, 투영값과 과거 사례 간 일치도의 곱, 투영값과 과거 여유의 곱, 투영값과 두 과거 입력의 방향 유사도의 곱이다. 모든 표기가 정상일 때의 외부 점수만 비교한다.
+
+R7132, R7141, R7153, R7168 각 시험에서 32개 블록 조합을 계산하고 다섯 블록을 전부 쓴 선택이 원래 선택과 같은지 확인했다. 네 채널의 부호 합이 −1, 0, 1인 경우를 접전으로 정했다. 주 후보는 이때에만 학습 점수 s를 사용하고 나머지는 기존 u를 쓴다. 세 과거 시험은 탐색 자료이고 마지막 시험만 새 판정에 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_channelsplit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7177-prefix-repair-channelsplit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7177-prefix-repair-channelsplit-policy.npz)
+
+### R7178 학습 점수의 손실은 다수결에만 집중되지 않았다
+
+| 시험별 정답 수 / 128 | 기존 u | 학습 s | 접전에서만 s | 다수결에서만 s |
+|---|---:|---:|---:|---:|
+| R7132 | 108 | 108 | 109 | 107 |
+| R7141 | 100 | 95 | 99 | 96 |
+| R7153 | 90 | 78 | 84 | 84 |
+| R7168 | 81 | 79 | 78 | 82 |
+
+탐색 자료 R7153에서 기존과 학습 점수의 차이는 접전 23건에서 16개와 10개, 다수결 105건에서 74개와 68개였다. 각 구간에서 6개씩 손해였다. 연산별로는 교대로 섞은 글자를 분리하는 한 쌍이 전체 12개 차이 중 7개를 차지했다.
+
+새 시험에서는 접전 34건에서 18개와 15개, 나머지 94건에서 63개와 64개였다. 접전에서만 학습 점수를 쓰면 세 대조보다 각각 3개, 1개, 4개 덜 맞혔다. 주 후보를 채택하지 않는다. 다섯 블록의 평균 한계 기여는 동점 64개를 기준으로 각각 +1.07, +4.07, +5.57, +4.73, −0.43개였다. 방향 유사도 항만 빼면 R7153은 78개에서 82개, 새 시험은 79개에서 85개로 올랐다. R7132와 R7141에서는 각각 1개 줄었다. 전체 결과를 보고 발견한 후보라서 별도 자료에서 검증해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_channelsplit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7178-prefix-repair-channelsplit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7178-prefix-repair-channelsplit-score.npz)
+
+### R7179 다섯 항의 기여와 32개 조합의 결정을 독립적으로 확인했다
+
+과거 입력과 요청의 내적에서 [특징을 다시 계산](../research/evaluations/rtm_repair_orientfit_check.py)했다. 블록 순서 120가지에서 각 블록을 넣기 직전과 직후의 차이를 평균했다. 별도로 [앞서 넣은 블록의 부분집합을 이용한 공식](../research/evaluations/rtm_repair_channelsplit_check.py)으로 정수 반점을 집계했다. 네 시험의 32개 부분집합별 선택, 접전과 다수결에서의 손익, 세 비교와 제외 후 판정이 일치했다. 이 검산에서 기준 점수 u는 각 시험에서 이미 고정한 값을 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_channelsplit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7179-prefix-repair-channelsplit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7179-prefix-repair-channelsplit-verify.npz)
+
+### R7180 중간층 쓰기를 실행 전에 고르는 아홉 규칙을 고정했다
+
+직접 계산으로 얻는 관계 점수 u의 절댓값에 따라 두 표시 순서에 동일한 규칙을 적용한다. 문턱값 이하면 중간층 사례와 뒤쪽 관계를 함께 쓰고 초과하면 뒤쪽에만 관계를 쓴다. 주 후보는 0.5다. [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/a7ff5fb2266799b0d8e0378e8e1f7f12ba3248f5)한 아홉 가지 예측을 R7171과 같은 커밋에 저장했다. 중간층에 쓰는 사례 신호가 양쪽 모두 0인 요청에서 두 경로의 원시 로짓이 완전히 같은지도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_querylimit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7180-prefix-repair-querylimit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7180-prefix-repair-querylimit-policy.npz)
+
+### R7181 이번 중간층을 켤지 미리 완벽히 알아도 정답 수는 늘지 않았다
+
+모든 문턱값에서 Qwen 81개, Gemma 82개였다. 주 후보의 세 비교는 모두 미달했다. 아래는 정답을 보고 각 문항에서 가장 좋은 결정을 선택한 이론상의 최고 정답 수다. 이 선택을 실제 운영에 적용할 수는 없다.
+
+| 허용한 결정 | Qwen | Gemma |
+|---|---:|---:|
+| 중간층을 켜거나 끄기 | 81 | 82 |
+| 위 두 결정에 부호 반전과 감쇠 생략을 추가 | 81 | 82 |
+| 뒤에서 두 점수를 합치는 결정까지 추가 | 81 | 86 |
+| 두 표시 중 하나라도 사례 신호가 있으면 전부 정답으로 가정 | 98 | 97 |
+| 관측한 최고 직접 계산 | 85 | 84 |
+
+첫 두 상한은 최고 직접 계산보다 4개와 2개 낮았다. 연산 한 쌍을 빼도 최고 직접 대조를 앞서는 경우가 없었다. 뒤에서 합치는 대조까지 넣으면 Gemma에서 최대 86개였으나 한 쌍을 빼면 최고 직접 계산과 동점인 경우도 있었다. 마지막 상한은 두 표시에서 신호가 0이면 항상 쓰기를 생략하는 임의의 크기 변경에만 적용된다. 다른 크기나 다른 위치를 사용한 구조 전체를 폐기할 근거는 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_querylimit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7181-prefix-repair-querylimit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7181-prefix-repair-querylimit-score.npz)
+
+### R7182 사례 신호가 없는 요청과 조건별 상한을 검산했다
+
+두 표시 모두 e가 0인 Qwen 82문항과 Gemma 89문항에서 중간층을 켜고 끈 원시 로짓이 완전히 일치했다. 이 중 두 모델은 각각 30개와 31개를 틀렸다. 이 오답들이 그대로 남는다면 다른 문항을 모두 맞혀도 98개와 97개가 한계다.
+
+[문항별 정수 집계](../research/evaluations/rtm_repair_querylimit_counts.py)로 아홉 문턱값과 네 상한, 연산 한 쌍씩 제외한 뒤 최고 대조까지 다시 선택했다. 합성 시험에서 제외한 문항 수로 먼저 나누고 뺄 경우 8.33 × 10⁻¹⁷ 수준의 반올림 차이가 생겼다. 실측 채점 전에 반점 합계에서 먼저 차를 구해 나누도록 고쳤고 최종 검산은 모든 값이 정확히 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_querylimit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7182-prefix-repair-querylimit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7182-prefix-repair-querylimit-verify.npz)
