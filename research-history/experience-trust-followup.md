@@ -49751,3 +49751,27 @@ R7270의 두 모델 원본을 회수하거나 채점하기 전에 추가 비교�
 비교 대상은 R7270 규칙, 항상 두 입력 결합, 변경 때만 R7270, 관계만, 미사용과 R7270의 모든 직접 설정, 새 규칙의 동작을 따라가는 직접 82개다. 가설을 합치기 위한 추가 순전파 없이 같은 관측과 두 표시 순서만 사용한다. 오차와 검사는 R7270과 같다. 주 분포에서 두 모델 모두 미사용보다 3%p 이상, 다른 대조 각각보다 1%p 이상 높고 연산을 하나씩 빼도 모두 앞서야 한다. 표기 변경과 정정 성공은 다르므로 검사로 바뀐 기록을 모두 받아들이는 것만으로는 두 모델이 공통 기준을 넘지 못할 것으로 예상한다.
 
 동시에 이번 자료에서 기억 사용 시점만 골라 도달할 수 있는 한계를 계산한다. 가능한 동작을 미사용, 관계만, 결합, 첫 입력만, 둘째만으로 고정한다. 각 직접 설정은 동작에 맞는 동일 배율 또는 관계와 사례 점수만 사용한다. 문항과 검사 경로마다 정답을 알고 내부 점수에서 직접 점수를 뺀 값을 최대화할 때의 기댓값을 구한다. 직접 설정 82개 중 이 값의 최솟값을 모든 설정을 함께 이기는 폭의 상한으로 삼는다. 상한이 1%p보다 높아도 실현 가능성을 뜻하지 않는다.
+
+### R7271 Qwen에서 한 입력과 두 입력을 쓰는 경우를 모두 실행했다
+
+Qwen3.5 0.8B Base로 표시 순서 두 개와 문항 128개, 조건 17개에 걸쳐 4,352행을 실행했다. 기록 입력 192행과 일반 질문 전후 48행을 포함한 수집 시간은 약 190초였다. 중립 프롬프트에서 두 입력의 투영을 읽고, 선택한 입력에만 표기 가중치를 줬다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweigh_run.py) · [실험 정보](../research/results/rtm-autoresearch-7271-prefix-repair-reweigh-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7271-prefix-repair-reweigh-qwen.npz)
+
+### R7272 Gemma에서 같은 도구와 조건의 응답을 수집했다
+
+Gemma 4 E2B에서 같은 17조건을 약 197초에 수집했다. 사례 투영을 중간 블록에서 읽고, 답변 위치에 쓰기 때문에 뒤층의 질문 위치 전체를 다시 읽을 필요는 없었다. 소요 시간은 수집 전체의 경과 시간이다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweigh_run.py) · [실험 정보](../research/results/rtm-autoresearch-7272-prefix-repair-reweigh-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7272-prefix-repair-reweigh-gemma.npz)
+
+### R7273 두 표기의 개별 신뢰도와 그에 따른 내부·직접 예측을 고정했다
+
+실제로 확인한 과거 응답의 일치 여부와 검사 횟수로 네 가설의 확률을 갱신했다. 각 입력에서 채택된 표기가 맞을 확률은 같은 방향을 지지하는 가설의 확률 합이다. 두 입력 결합, 한 입력만 사용, 미사용에 대응하는 실제 표결을 저장했다. 모든 직접 설정은 중립 순전파의 질문과 사례 위치 및 같은 관계에서 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweigh_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7273-prefix-repair-reweigh-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7273-prefix-repair-reweigh-policy.npz)
+
+### R7276 표기 변경 시 두 기록을 복귀시킬 경로와 반대 경로를 고정했다
+
+검사 전후 표기가 같은지에 따라 두 입력을 함께 쓰거나 원래 규칙을 유지했다. 정답을 아는 선택기의 비교에는 미사용·관계·결합·첫 입력·둘째 입력의 다섯 동작을 허용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_recommit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7276-prefix-repair-recommit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7276-prefix-repair-recommit-policy.npz)
