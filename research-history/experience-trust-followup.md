@@ -45541,3 +45541,37 @@ GB10 CPU에서 Gemma 4 E2B의 17·26층에 같은 절차를 적용했다. 246.02
 모델별 48개 요청에서 12가지 방법의 출처 비중과 손상·집단·경로에 따른 선택을 저장했다. 출력에 영향을 준 두 중간층의 실제 변화와 그 일차 근사를 구분했다. 출처의 개별 경험과 관계 기억을 조합하는 계산은 공통이다. 우선순위를 쓰지 않는 대조도 같은 두 출처의 관측을 받는다. 이전에 시험한 개발 자료를 재사용하므로 선택을 먼저 고정해도 새 독립 시험은 아니다.
 
 [계산 코드](../research/evaluations/rtm_repair_impulse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6838-prefix-repair-impulse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6838-prefix-repair-impulse-policy.npz)
+
+### R6839 고정한 선택을 기존 24쌍의 같은 조건으로 채점했다
+
+[두 모델의 선택을 먼저 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/c95c8c145e56e06ce6f74489fa4c24d0453bc965) R6831과 겹치는 다섯 가지 방식의 모든 선택이 일치했다. R6832의 보상표로 내부 쓰기와 일차 근사, 나머지 대조와 성분 제거를 같은 조건에서 평가했다. 각 요청의 64개 결과는 독립적인 새 요청이 아니다. 본체를 실제로 실행했고 복구율은 모의 기댓값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_impulse_score.py) · [실험 정보](../research/results/rtm-autoresearch-6839-prefix-repair-impulse-score.json) · [원본 배열](../research/results/rtm-autoresearch-6839-prefix-repair-impulse-score.npz)
+
+### R6840 두 종류의 정정과 모든 선택을 별도로 검산했다
+
+독립 계산으로 회귀 계수, 출처 비중, 기대 복구율을 재구성했다. 최대 절대 오차는 각각 1.78×10⁻¹⁵, 2.89×10⁻¹⁵, 1.12×10⁻¹⁶ 이하였다. 두 모델에서 과거 비트 하나를 정정한 뒤 첫 본문의 네 입력을 다시 실행한 로짓은 원래와 같았다. 별도로 첫 출처의 신호 부호를 뒤집자 Qwen 1,707개, Gemma 1,617개 선택이 달라졌고, 부호 복구 뒤 모델별 3,072개 선택이 모두 일치했다. 정정을 주었을 때의 가역성을 검산했다. 스스로 오류를 발견하는 능력은 이 조작으로 측정할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_impulse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6840-prefix-repair-impulse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6840-prefix-repair-impulse-verify.npz)
+
+### R6841 두 중간층에 학습한 방향을 쓰는 방식은 일차 근사보다 우세하지 않았다
+
+Qwen과 Gemma 순서로 내부 쓰기의 기대 복구율은 68.243%, 67.982%였다. 개별 경험만 쓰면 64.309%, 64.161%, 관계만 쓰면 67.703%, 67.574%였다. 우선순위 쓰기를 끄고 같은 관측을 제공했을 때보다 0.328%p, 0.110%p 높았다. 오염된 첫 출처의 부호를 정정하면서 60.620%, 60.974%에서 원래 값으로 회복했다.
+
+일차 근사와 다른 행동은 Qwen 3/3,072개, Gemma 149/3,072개다. 해당 차이가 전부 유리하다고 가정하는 상한은 0.042%p와 2.073%p다. 두 모델에서 일차 근사가 일곱 대조 중 가장 높았다. 요청 쌍을 언어별로 10,000회 재표집하고 매번 가장 높은 대조를 다시 골랐다. 관측한 차이와 95% 구간은 Qwen +0.005%p [−0.273, +0.022], Gemma −0.059%p [−0.400, +0.117]였다. 행동이 1% 넘게 바뀔 것이라는 예측은 Qwen에서 빗나갔다. 일차 근사와의 차이 절댓값이 0.3%p 미만이고 회전 대조와 오류 대조를 앞선다는 예측은 두 모델 모두 맞았다. 언어별 보호 조건을 통과했으나 1%p 채택 조건과 양의 구간 하한에 미달해 이번 후보는 두 모델 모두 기각했다.
+
+[계산 코드](../research/evaluations/rtm_repair_impulse_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6841-prefix-repair-impulse-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6841-prefix-repair-impulse-decision.npz)
+
+### R6842 정답을 미리 알아도 두 예측을 섞는 것만으로는 목표에 못 미쳤다
+
+요청마다 64개 조건의 결과를 모두 알고 하나의 출처 비중을 고른다고 가정했다. 일차 근사와 내부 쓰기를 잇는 범위에서 최선의 기대 복구율은 Qwen 68.249%, Gemma 68.596%였다. 일차 근사에서 최대 0.011%p, 0.555%p 올랐다. 우선순위 쓰기 끔과 일차 근사 사이에서 최적화한 값에 내부 쓰기까지 허용하자 추가로 0.011%p, 0.157%p 올랐다. 끔과 내부 쓰기 두 값 사이만 허용할 때 최고 고정 대조 대비 최대 이득은 0.302%p, 0.318%p였다. 등록한 두 예측은 모두 맞았다.
+
+0부터 1까지 전부 허용하면 두 모델 모두 71.189%로 일차 근사보다 2.951%p, 3.149%p 높다. 이는 정답을 알아야 가능한 진단용 상한이다. 원래 두 예측의 범위 밖에서 새 비중을 산출하거나 관측을 추가하는 방식의 가능성은 남아 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_envelope_bound.py) · [실험 정보](../research/results/rtm-autoresearch-6842-prefix-repair-envelope-bound.json) · [원본 배열](../research/results/rtm-autoresearch-6842-prefix-repair-envelope-bound.npz)
+
+### R6843 서로 다른 두 계산으로 576개 최댓값을 대조했다
+
+각 신호가 동률에 들어가고 나가는 경계를 따라 보상 합을 갱신했다. 주 계산은 경계와 중간점을 전부 검사했다. 저장된 신호와 보상, 동률 기준을 유리수로 취급했다. 두 모델과 여섯 범위, 48개 요청에 대한 최댓값은 배정도 결과에서 모두 일치했다. 정답을 알고 고른 비중을 모델 예측으로 평가하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_envelope_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6843-prefix-repair-envelope-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6843-prefix-repair-envelope-verify.npz)
