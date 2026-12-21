@@ -6048,6 +6048,70 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6411-반전-관측과-과거-기록별-의사결정을-독립-검산했다)에서 검산과 수정한 부분을 확인한다.
 
+## R6412 검사 선택과 신뢰도 보정을 따로 바꾸는 실험을 준비했다
+
+[검증 기록](experience-trust-followup.md#r6412-검사-선택과-신뢰도-보정을-따로-바꾸는-실험을-준비했다)에서 반전율의 두 적용 지점을 확인한다.
+
+## R6413 여섯 라이브러리에서 새 한영 업무 문장을 준비했다
+
+[검증 기록](experience-trust-followup.md#r6413-여섯-라이브러리에서-새-한영-업무-문장을-준비했다)에서 실험 문장의 차이를 확인한다.
+
+## R6414 Qwen에서 새 문장의 두 질문을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6414-qwen에서-새-문장의-두-질문을-읽었다)에서 문장 입력과 모델 출력을 확인한다.
+
+## R6415 Gemma에서 새 문장의 두 질문을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6415-gemma에서-새-문장의-두-질문을-읽었다)에서 문장 입력과 모델 출력을 확인한다.
+
+## R6416 맥의 Qwen에서 연속 신뢰도와 두 기억을 반영했다
+
+[검증 기록](experience-trust-followup.md#r6416-맥의-qwen에서-연속-신뢰도와-두-기억을-반영했다)에서 쓰기와 복원 여부를 확인한다.
+
+## R6417 GB10의 Gemma에서 연속 신뢰도와 두 기억을 반영했다
+
+[검증 기록](experience-trust-followup.md#r6417-gb10의-gemma에서-연속-신뢰도와-두-기억을-반영했다)에서 쓰기와 복원 여부를 확인한다.
+
+## R6418 모든 판독의 선택을 문장의 정답과 결합하기 전에 고정했다
+
+[검증 기록](experience-trust-followup.md#r6418-모든-판독의-선택을-문장의-정답과-결합하기-전에-고정했다)에서 비교별 관측과 연산량을 확인한다.
+
+## R6419 검사 선택을 같게 두면 연속 보정만으로 얻는 이득이 작았다
+
+[검증 기록](experience-trust-followup.md#r6419-검사-선택을-같게-두면-연속-보정만으로-얻는-이득이-작았다)에서 각 요소의 기여를 확인한다.
+
+## R6420 모든 이력과 응답에서 보정한 채널을 직접 합산해 확인했다
+
+[검증 기록](experience-trust-followup.md#r6420-모든-이력과-응답에서-보정한-채널을-직접-합산해-확인했다)에서 관측별 수치 검산을 확인한다.
+
+## R6421 부호 대칭 판독은 평균을 높였지만 추가 연산 기준에 미달했다
+
+[검증 기록](experience-trust-followup.md#r6421-부호-대칭-판독은-평균을-높였지만-추가-연산-기준에-미달했다)에서 두 번 판독하는 방법의 비용과 이득을 확인한다.
+
+## R6422 사용하지 않았던 반전율 여덟 가지에서도 채택 기준을 넘지 못했다
+
+[검증 기록](experience-trust-followup.md#r6422-사용하지-않았던-반전율-여덟-가지에서도-채택-기준을-넘지-못했다)에서 다른 반전율에서의 판정을 확인한다.
+
+## R6423 여섯 도구를 다시 뽑으면 비교 결과가 달라졌다
+
+[검증 기록](experience-trust-followup.md#r6423-여섯-도구를-다시-뽑으면-비교-결과가-달라졌다)에서 도구와 언어에 따른 변동을 확인한다.
+
+## R6424 도구별 합산과 복원 추출의 반복 횟수를 검산했다
+
+[검증 기록](experience-trust-followup.md#r6424-도구별-합산과-복원-추출의-반복-횟수를-검산했다)에서 도구별 민감도 계산을 확인한다.
+
+## R6425 우선 검사할 대상이 달라져도 같은 동작을 고른 손실을 계산했다
+
+[검증 기록](experience-trust-followup.md#r6425-우선-검사할-대상이-달라져도-같은-동작을-고른-손실을-계산했다)에서 어디서 손실이 생겼는지 확인한다.
+
+## R6426 문장 두 개의 점수 순서와 하나씩 판단한 정확도를 비교했다
+
+[검증 기록](experience-trust-followup.md#r6426-문장-두-개의-점수-순서와-하나씩-판단한-정확도를-비교했다)에서 두 문장 순서와 개별 적중의 차이를 확인한다.
+
+## R6427 선택 쌍의 네 가지 경우로 손실 분해를 검산했다
+
+[검증 기록](experience-trust-followup.md#r6427-선택-쌍의-네-가지-경우로-손실-분해를-검산했다)에서 손실 분해의 검산을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8216,6 +8280,22 @@ python research/evaluations/rtm_repair_focus_history.py
 python research/evaluations/rtm_repair_focus_adapt.py
 python research/evaluations/rtm_repair_focus_direct.py
 python research/evaluations/rtm_repair_focus_audit.py
+python research/evaluations/rtm_repair_reweight_channel.py
+python research/evaluations/rtm_repair_reweight_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reweight_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reweight_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reweight_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_reweight_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_reweight_policy.py
+python research/evaluations/rtm_repair_reweight_score.py
+PYTHONPATH=.:tests:research/runtime:research/evaluations python research/evaluations/rtm_repair_reweight_verify.py
+python research/evaluations/rtm_repair_reweight_reverse.py
+python research/evaluations/rtm_repair_reweight_split.py
+python research/evaluations/rtm_repair_reweight_cluster.py
+python research/evaluations/rtm_repair_reweight_check.py
+python research/evaluations/rtm_repair_reweight_opposite.py
+python research/evaluations/rtm_repair_reweight_rank.py
+python research/evaluations/rtm_repair_reweight_proof.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

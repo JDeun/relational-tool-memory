@@ -41031,3 +41031,139 @@ R6419에서 문장의 초점을 읽는 다섯 대조가 48건 중 23~28건을 �
 - R6425에서는 해결 이력 32건과 아홉 가지 원래 환경, 완전 연속 검사 및 판독을 고정한다. 관측, 실제 응답 및 이력 적중 횟수별로 두 방향의 결합 질량을 구한다. 같은 조건에서 두 요청의 우선 확인 대상만 바꾼 쌍을 연결한다. 문장의 초점을 알고 관측 가능한 근거에서 가장 좋은 방향을 정할 때의 상한과 실제 성공률의 차이를 두 항으로 나눈다. 첫 항은 두 문장에서 같은 동작을 골라 잃은 값, 나머지는 반대 동작을 골랐지만 관측에서 더 가능성 높은 방향과 어긋난 값이다. 보기 동률은 독립적으로 공정하게 해소한다. 문장 쌍은 채점 때만 사용한다.
 - R6426에서는 앞선 별도 문장 R6402와 새 R6419의 다섯 직접 문장 점수를 비교한다. 두 문장이 같은 쪽을 고르는 비율과 두 점수의 순서가 옳은 비율을 분리한다. 이 순서 비교는 동시에 두 문장을 제공하는 진단이므로 한 요청의 실제 성공률로 제시하지 않는다. R6427에서 두 선택 쌍의 4개 사건을 직접 열거해 합산과 상한을 재확인한다.
 - 두 모델 모두 주 단일 쓰기에서 상한 대비 손실의 절반 이상이 두 요청에 같은 답을 하는 데서 발생할 것으로 예상한다. 두 시드 각각에서 이 비율이 절반을 넘고, 새 문장 점수 다섯 개 중 세 개 이상에서 순서 적중이 개별 문장 적중보다 10%p 이상 높으면 문장별 기준점 조정을 다음 개선 후보로 둔다. 어떤 경우도 두 문장을 함께 읽는 방법을 실사용 후보로 채택하지 않는다.
+
+### R6412 검사 선택과 신뢰도 보정을 따로 바꾸는 실험을 준비했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/c54c4d727e799970760ef954b65b8bd3433d6fa2)에서 R6407의 세 가지 해석과 R6410의 반전율 추정을 같은 모델에서 교차하기로 했다. 해결 이력 8건 또는 32건의 다수결 적중 횟수에 따라 사후 평균 반전율을 정했다. 추정값을 $m$, 관계만으로 계산한 방향 점수를 $r$, 과거 검증에 따른 개별 경험의 방향 점수를 $e$라고 쓰면 유효한 경험 점수는 $u=(1-2m)e$다. 관측 우도비를 곱하면 결합 점수는 $(r+u)/(1+ru)$가 된다. 관계 채널은 $r$을 유지하고 개별 경험 채널은 증분 $u(1-r^2)/(1+ru)$를 쓴다. 검사 선택은 그대로 둔 경우와 이 추정값으로 개입까지 고른 경우를 나눴다.
+
+두 검사 정책 중 하나에서 가능한 개입의 두 응답과 부호 반전 및 고정 대조를 준비했다. 서로 다른 내부 입력은 5,494개였다. 반전율을 연속적인 값으로 반영하지만 해결 사례 수를 고정하면 가능한 관측 횟수는 유한하다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_channel.py) · [실험 정보](../research/results/rtm-autoresearch-6412-prefix-repair-reweight-channel.json) · [원본 배열](../research/results/rtm-autoresearch-6412-prefix-repair-reweight-channel.npz)
+
+### R6413 여섯 라이브러리에서 새 한영 업무 문장을 준비했다
+
+[새 요청 24쌍](../research/evaluations/rtm_repair_reweight_text.py)에서 두 기능의 언급 순서를 고정하고 우선 검사할 대상을 바꿨다. 각 도구는 영어 두 쌍, 한국어 두 쌍이다. R6394의 과거 문장 24개, 일반 문항 24개와 여섯 라이브러리는 재사용했다. 두 요청을 한 번에 주지 않았다. 질문과 선택지는 계속 영어다. 일부 문장은 두 작업을 모두 요청하고 시점만 다르게 적었다. 기존 영문 질문은 어떤 일을 확인할지 묻고 우선순위를 명시하지 않으므로 문장 해석의 혼동 요인이 될 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_data.py) · [실험 정보](../research/results/rtm-autoresearch-6413-prefix-repair-reweight-data.json) · [원본 배열](../research/results/rtm-autoresearch-6413-prefix-repair-reweight-data.npz)
+
+### R6414 Qwen에서 새 문장의 두 질문을 읽었다
+
+새 문장 48개에 확인과 보류를 따로 묻고 선택지 순서를 두 가지로 바꿨다. 과거 예시와 일반 문항을 합쳐 동결 모델 입력 288개를 288.01초에 처리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6414-prefix-repair-reweight-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6414-prefix-repair-reweight-qwen.npz)
+
+### R6415 Gemma에서 새 문장의 두 질문을 읽었다
+
+새 문장 48개에 확인과 보류를 따로 묻고 선택지 순서를 두 가지로 바꿨다. 과거 예시와 일반 문항을 합쳐 동결 모델 입력 288개를 72.64초에 처리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6415-prefix-repair-reweight-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6415-prefix-repair-reweight-gemma.npz)
+
+### R6416 맥의 Qwen에서 연속 신뢰도와 두 기억을 반영했다
+
+R6398의 두 행렬 중 쓰기 후 점수를 학습한 행렬을 두 시드에서 다시 썼다. 각 문장의 5,494개 입력을 마지막 MLP에 적용하고 두 보기 순서의 차를 저장했다. 적재 및 실행에 91.89초 걸렸다. 시드마다 여섯 문장에 두 보기 순서와 두 채널 표본을 조합해 전체 모델을 24회 다시 실행했다. 최대 로짓 차이는 0.000032 미만이었다. 입력 길이의 10% 이내로 쓰기를 제한했다.
+
+시드마다 여섯 문장의 128개 사례씩을 골라 가상으로 응답을 뒤집고 정정했을 때 숨은 상태와 로짓이 복원됐다. 일반 문항 24개는 비활성 경로에서 선택 변화가 없었고 강제로 활성화하면 두 시드에서 각각 13건이 바뀌었다. 오류를 자동 탐지하거나 자동으로 경로를 끄는 시험은 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_run.py) · [실험 정보](../research/results/rtm-autoresearch-6416-prefix-repair-reweight-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6416-prefix-repair-reweight-apply-qwen.npz)
+
+### R6417 GB10의 Gemma에서 연속 신뢰도와 두 기억을 반영했다
+
+R6399의 두 행렬 중 쓰기 후 점수를 학습한 행렬을 두 시드에서 다시 썼다. 각 문장의 5,494개 입력을 마지막 MLP에 적용하고 두 보기 순서의 차를 저장했다. 적재 및 실행에 247.44초 걸렸다. 시드마다 여섯 문장에 두 보기 순서와 두 채널 표본을 조합해 전체 모델을 24회 다시 실행했다. 최대 로짓 차이는 0.000013 미만이었다. 입력 길이의 10% 이내로 쓰기를 제한했다.
+
+시드마다 여섯 문장의 128개 사례씩을 골라 가상으로 응답을 뒤집고 정정했을 때 숨은 상태와 로짓이 복원됐다. 일반 문항 24개는 비활성 경로에서 선택 변화가 없었고 강제로 활성화하면 두 시드에서 각각 10건과 8건이 바뀌었다. 오류를 자동 탐지하거나 자동으로 경로를 끄는 시험은 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_run.py) · [실험 정보](../research/results/rtm-autoresearch-6417-prefix-repair-reweight-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6417-prefix-repair-reweight-apply-gemma.npz)
+
+### R6418 모든 판독의 선택을 문장의 정답과 결합하기 전에 고정했다
+
+[고정한 선택](https://github.com/JDeun/relational-tool-memory/commit/b1f495ea6993a7212588e67ef2f9afe50b048b5b)은 내부 단일 쓰기, 비활성, 외부 일곱 판독, 연산을 맞춘 고정 입력 두 가지, 부호 반전을 함께 쓴 내부 판독과 두 고정 대조를 포함한다. 순수 채널 대조는 현재 증거를 받기 전에 고정된 개별 경험 또는 관계 한쪽으로 문장의 초점을 정하고 그 뒤 방향을 외부에서 적용한다. 두 번 읽는 판독은 채널 쌍과 그 반대 쌍을 각각 쓴 후 선택지 점수 차를 뺀다. 가중치, 문장, 관측과 사용한 마지막 층의 횟수가 같은 대조를 따로 둔다. 외부 선형 및 tanh는 13개 입력을 공유하며 모델의 추가 마지막 층은 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6418-prefix-repair-reweight-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6418-prefix-repair-reweight-policy.npz)
+
+### R6419 검사 선택을 같게 두면 연속 보정만으로 얻는 이득이 작았다
+
+탐색에서 사용한 아홉 반전율을 균등하게 합산했다. 문장 48개와 두 시드의 평균이다. 이력 32건이 주 시험이다. R6401/02의 라이브러리 응답표와 관측 규칙을 그대로 사용했다. 이번에 도구를 다시 호출하지 않았다.
+
+|개입 선택|기억 반영|Qwen|Gemma|
+|---|---|---:|---:|
+|세 가지 전환|세 가지 전환|61.145%|62.596%|
+|세 가지 전환|연속 보정|61.133%|62.643%|
+|반전율 추정으로 최적화|세 가지 전환|61.170%|62.591%|
+|반전율 추정으로 최적화|연속 보정|61.161%|62.654%|
+
+첫 행보다 보정만 바꾸면 Qwen −0.012%p, Gemma +0.047%p였다. 둘 다 바꾸면 각각 +0.016%p, +0.058%p였다. 두 모델 모두 평균 개선 기준 +0.10%p를 넘은 시드가 없었다. 반전 확률 50%에서 보정만 바꾼 효과는 각각 −0.039%p, −0.014%p로, 양의 이득이 집중된다는 예측을 지지하지 않았다. 보조 시험 이력 8건에서 첫 행과 마지막 행은 Qwen 61.125%와 61.133%, Gemma 62.593%와 62.662%였다.
+
+|두 가지를 모두 바꾼 주 시험|Qwen|Gemma|
+|---|---:|---:|
+|쓰기 제거|61.38%|61.38%|
+|현재 경험을 내부에 쓴 답|61.16%|62.65%|
+|같은 마지막 층 횟수의 두 고정 입력 중 최고|61.38%|63.01%|
+|일곱 외부 방법 중 최고|61.92%|63.56%|
+
+외부 최고는 두 모델 모두 과거 점수 평균을 뺀 방식이었다. 시드별로 가장 좋은 외부 판독을 비교해도 내부가 앞선 실행은 없다. Qwen 내부는 비활성보다 낮았다. 이 결과에서 신뢰도 계산의 효과와 문장 판독의 차이를 분리했다. 앞선 R6410의 전체 격차를 연속 보정 하나의 효과로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_score.py) · [실험 정보](../research/results/rtm-autoresearch-6419-prefix-repair-reweight-score.json) · [원본 배열](../research/results/rtm-autoresearch-6419-prefix-repair-reweight-score.npz)
+
+### R6420 모든 이력과 응답에서 보정한 채널을 직접 합산해 확인했다
+
+[독립 참조 구현](../tests/test_repair_reweight_reference.py)은 현재 경험의 비트를 반대로 한 문맥을 찾아 두 모집단의 질량을 먼저 섞었다. 그 뒤 관측한 응답과 맞는 원인만 남겨 방향을 다시 계산했다. 또 다수결 정오에 대한 분포를 한 건씩 합성곱으로 구하고, 문장 부호와 별도 방향 적중률로 다섯 직접 판독의 결과를 검산했다. 최대 절대 차이는 $1.56 × 10^{-15}$ 미만이었다. [분기와 판정 시험](../tests/test_repair_reweight.py)도 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6420-prefix-repair-reweight-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6420-prefix-repair-reweight-verify.npz)
+
+### R6421 부호 대칭 판독은 평균을 높였지만 추가 연산 기준에 미달했다
+
+같은 입력과 반대로 뒤집은 입력에 대한 점수의 차를 사용하면 반전할 때 선택 부호도 항상 바뀐다. 이력 32건, 두 방식 모두 연속인 경우 두 출력 동시 성공률은 Qwen에서 61.16%에서 61.31%로, Gemma에서 62.65%에서 62.90%로 올랐다. 두 시드별 이득은 Qwen +0.255%p 및 +0.035%p, Gemma +0.093%p 및 +0.394%p다. 더 큰 이득이 Gemma에서 나온다는 평균 예측은 맞았지만 +0.50%p를 넘은 실행은 없었다. 마지막 층을 두 번 계산하는 고정 입력 최고는 두 시드 평균 61.10%와 63.01%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_reverse.py) · [실험 정보](../research/results/rtm-autoresearch-6421-prefix-repair-reweight-reverse.json) · [원본 배열](../research/results/rtm-autoresearch-6421-prefix-repair-reweight-reverse.npz)
+
+### R6422 사용하지 않았던 반전율 여덟 가지에서도 채택 기준을 넘지 못했다
+
+실제 반전율을 5%, 17.5%, 32.5%, 45%, 55%, 67.5%, 82.5%, 95%로 두었다. 판독과 반전율 사전 분포를 고정한 채 이력 횟수와 잠재 출처가 달라지는 확률만 다시 계산했다. 문장과 모델은 같은 것을 썼다. 이력 32건에서 보정만 바꾸면 Qwen −0.015%p, Gemma +0.045%p, 두 방식을 함께 바꾸면 +0.010%p와 +0.058%p였다. 완전 연속의 내부 단일 판독은 61.15%와 62.64%, 외부 최고는 61.91%와 63.51%였다. 부호 대칭 판독은 61.29%와 62.88%였다. 두 환경군·두 모델·두 시드에 걸쳐 보정, 결합, 단일 내부 우위, 부호 대칭 채택 기준 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_split.py) · [실험 정보](../research/results/rtm-autoresearch-6422-prefix-repair-reweight-split.json) · [원본 배열](../research/results/rtm-autoresearch-6422-prefix-repair-reweight-split.npz)
+
+### R6423 여섯 도구를 다시 뽑으면 비교 결과가 달라졌다
+
+[추가 계획](https://github.com/JDeun/relational-tool-memory/commit/3612c4f7d4ed6784c724842fbc7c1ae019df0e4c)에서 이전 문장 결과로 Qwen은 과거 점수 평균 차감, Gemma는 두 특징 합을 비교 대상으로 정했다. 두 시드를 문장별로 먼저 평균하고 문장 쌍을 도구별로 묶었다. 기본 아홉 반전율, 이력 32건, 완전 연속 단일 내부 판독과 미리 고른 외부의 차이는 다음과 같다.
+
+|모델|전체 차이|영어|한국어|내부가 앞선 도구|한 도구씩 뺀 평균 범위|도구 복원 추출 가운데 95% 범위|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen|−0.76%p|−0.83%p|−0.69%p|1/6|−1.45~−0.28%p|−2.07~+0.79%p|
+|Gemma|+0.73%p|+1.95%p|−0.48%p|3/6|+0.21~+1.17%p|−0.54~+2.09%p|
+
+Gemma는 미리 고른 하나의 외부 대조를 평균으로 앞섰다. 새 문장에서 가장 높은 외부 방식과 비교하면 약 0.90%p 뒤졌다. 여섯 도구를 복원 추출한 46,656가지 경우의 차이 범위가 두 모델 모두 0을 포함했다. 이는 지금 선택한 도구에 대한 민감도이며 실제 도구 모집단에서의 신뢰구간은 아니다. 문장 언어도 내용과 함께 바뀌어 언어 효과만 분리하지 못한다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_cluster.py) · [실험 정보](../research/results/rtm-autoresearch-6423-prefix-repair-reweight-cluster.json) · [원본 배열](../research/results/rtm-autoresearch-6423-prefix-repair-reweight-cluster.npz)
+
+### R6424 도구별 합산과 복원 추출의 반복 횟수를 검산했다
+
+도구별 평균과 언어별 평균을 원래 채점표와 비교했다. 46,656가지 순서 있는 표본을 반복 횟수만 다른 462개 구성으로 줄이고 다항 계수를 적용하면 두 백분위수가 그대로 복원됐다. 문장 평균의 최대 절대 차이는 $7.78 × 10^{-16}$ 미만이었다. [합성 도구 및 동률 시험](../tests/test_repair_reweight_pairs.py)도 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_check.py) · [실험 정보](../research/results/rtm-autoresearch-6424-prefix-repair-reweight-check.json) · [원본 배열](../research/results/rtm-autoresearch-6424-prefix-repair-reweight-check.npz)
+
+### R6425 우선 검사할 대상이 달라져도 같은 동작을 고른 손실을 계산했다
+
+[결과를 본 뒤 정한 진단](https://github.com/JDeun/relational-tool-memory/commit/bcd785fefea57ceb8d9df2938bbf83c91b1ba299)이다. 기존 아홉 환경과 이력 32건에서 검사와 판독 모두 연속 보정을 썼다. 우선순위가 반대인 두 요청은 관측과 도구를 공유한다. 두 문장 중 첫 동작을 고를 부호를 각각 $a,b$라고 하면 동작이 같을 확률은 $(1+ab)/2$다. 선택지 동률은 부호 0으로 두고 독립적으로 해소한다. 관측별 두 방향 질량의 차이를 $D$라고 하면 문장의 초점을 알 때 얻는 최대 이득은 $0.21375|D|$이다. 두 요청에 같은 동작을 고르면 이 이득이 사라진다. 관측을 모두 더한 후 한계와 실제 성공률의 차이를 두 부분으로 나눴다.
+
+|두 시드 평균|같은 동작을 고른 비율|완벽한 문장 판독의 상한|실제 성공률|같은 동작 선택으로 인한 손실|어긋난 반대 선택의 손실|
+|---|---:|---:|---:|---:|---:|
+|Qwen|81.82%|74.46%|61.16%|10.74%p|2.56%p|
+|Gemma|72.98%|74.46%|62.65%|9.42%p|2.39%p|
+
+두 시드 각각에서 첫 손실의 비중은 Qwen 82.15%, 79.29%, Gemma 75.48%, 83.60%였다. 이 상한은 주어진 정보와 분포에 한정된다. 이 차이가 전부 학습으로 회복 가능한 것은 아니다. 모델이 우선순위를 구분하지 못했거나, 보기를 선호하거나, 구분한 정보가 최종 동작까지 전달되지 않은 경우를 모두 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_opposite.py) · [실험 정보](../research/results/rtm-autoresearch-6425-prefix-repair-reweight-opposite.json) · [원본 배열](../research/results/rtm-autoresearch-6425-prefix-repair-reweight-opposite.npz)
+
+### R6426 문장 두 개의 점수 순서와 하나씩 판단한 정확도를 비교했다
+
+새 문장에서 직접 판독 다섯 종류의 개별 초점 적중은 Qwen 47.92~52.08%, Gemma 52.08~58.33%였다. 두 요청에서 첫 번째 기능을 묻는 문장이 그 기능에 더 높은 점수를 주는지 쌍으로 비교하면 Qwen 50.00~58.33%, Gemma 62.50~70.83%였다. 쌍의 점수 차로 10%p 이상 나아진 경우는 Qwen 한 방식, Gemma 세 방식이었다. 이전 별도 문장에서 같은 다섯 판독의 순서 적중 범위는 Qwen 70.83~75.00%, Gemma 79.17~83.33%였다.
+
+따라서 단일 요청의 결정 기준점 조정을 시험할 진단 기준은 Gemma만 충족했다. 실제로는 정반대 문장이 함께 주어지지 않는다. 두 문장 점수 비교를 모델의 단일 요청 성능에 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_rank.py) · [실험 정보](../research/results/rtm-autoresearch-6426-prefix-repair-reweight-rank.json) · [원본 배열](../research/results/rtm-autoresearch-6426-prefix-repair-reweight-rank.npz)
+
+### R6427 선택 쌍의 네 가지 경우로 손실 분해를 검산했다
+
+두 요청이 모두 첫 동작을 고른 경우, 모두 두 번째 동작을 고른 경우, 서로 다르게 선택하는 두 경우를 따로 계산했다. R6410의 방향 적중률에서 얻은 상한, 실제 점수, 같은 선택과 어긋난 선택으로 잃은 확률 질량이 R6425와 절대 차이 $10^{-12}$ 이내로 일치했다. 동률 처리와 완전히 관측할 수 없는 방향은 [합성 사례](../tests/test_repair_reweight_pairs.py)로 검증했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reweight_proof.py) · [실험 정보](../research/results/rtm-autoresearch-6427-prefix-repair-reweight-proof.json) · [원본 배열](../research/results/rtm-autoresearch-6427-prefix-repair-reweight-proof.npz)
