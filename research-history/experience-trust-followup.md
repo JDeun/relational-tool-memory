@@ -43527,3 +43527,102 @@ R6651에서 내부 쓰기 자체를 학습해도 글의 순서를 묻는 질문�
 - R6619 훈련 지시 12개, 기존 평가 지시 24개와 독립 작성자가 따로 만든 새 지시 32개를 한 줄씩 읽는다. 본문과 기능 이름, 보기, 정답은 제공하지 않는다. 동결 모델이 질문을 분류하도록 한국어와 영어로 점검 우선순위와 글에 적힌 차례라는 두 설명을 보기로 제시한다. 두 배치의 마지막 토큰 점수 차이를 평균한다. 주 방법은 언어별 훈련 지시 6개로 양쪽 평균의 중점만 빼고 점검 쪽이 크면 켠다. 방향을 뒤집지 않는다. 중심을 빼지 않은 값, 같은 지시만 쓴 문자 3그램 릿지를 비교한다.
 - 새 32개에서 두 언어·의도별 각각 8개 중 7개 이상, 문자 대조보다 전체 5%p 이상 높아야 한다. 새 문구 쌍을 언어별로 10,000회 복원추출한다. 이 32개는 판별용이며 도구 행동 재생에 섞지 않는다. 기존 24개에서도 96개 반복 기준 R6622 주 방법보다 5%p 이상 높아야 한다. 두 모델에서 모두 통과해야 한다. 명시한 두 설명이 영문에서 특히 도움이 될 것이나 어려운 대조 표현과 한국어에서 기준 미달을 예상한다.
 - R6647의 기존 본문에서는 R6633의 본문 여부 분류기와 새 순서 판정이 동시에 양수여야 기억을 쓴다. 일반 문제는 본문 여부 분류기가 거절한 경우에만 보호로 인정하며 순서 분류기를 거치기 전의 오활성 상한을 공개한다. R6648의 비교 대조에도 같은 결정을 적용한다. 적용 위치만 바꾸고 내부의 연속 점수는 고정한다. 판별 개선과 글 순서 손실 감소가 함께 있는지 확인한다. 앞선 16셀 진입 기준과 1% 보존 한도, 고유 우위 기준은 그대로 둔다. 별도 분류용 모델 호출 비용을 기록한다.
+
+### R6642 두 역할을 한 쌍으로 학습하고 쓰기 방향을 다르게 했다
+
+[학습 전 등록](https://github.com/JDeun/relational-tool-memory/commit/8caea849d9f521bd52ba78a205277ae25113380d) 후 R6563의 48개 본문마다 점검 순서와 글 순서를 따로 물었다. 시드별 4,096개 기억 쌍마다 두 질문을 모두 학습한다. 두 역할은 같은 기록을 받는다. 우선 점검은 두 기록의 방향을 뒤집은 표본을 한 묶음으로 맞추고, 언급 순서는 기억을 끈 모델의 원래 점수를 보존한다. 원래 오답을 정답으로 고치는 훈련은 하지 않았다.
+
+훈련 점수는 도구 번호를 3으로 나눈 나머지로 묶어 해당 묶음을 제외한 두 묶음과 일반 질문에서 학습했다. 평가에는 R6622의 판정을 고정했다. 본문과 지시 문구는 학습과 평가가 겹치지 않는다. 기존 여섯 도구의 보기 문구와 앞서 채점한 경로는 재사용한다. [학습 중복 및 독립 계산 검사](../tests/test_repair_guard_data.py)를 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_data.py) · [실험 정보](../research/results/rtm-autoresearch-6642-prefix-repair-guard-data.json) · [원본 배열](../research/results/rtm-autoresearch-6642-prefix-repair-guard-data.npz)
+
+### R6643 Qwen에서 학습용 두 지시의 내부 상태를 읽었다
+
+학습 본문 48개 × 두 지시 × 두 보기 순서로 총 192개를 읽었다. 앞서 저장한 평가용 보기가 섞이지 않게 R6642의 질문으로 새로 실행했다. 원래의 보류 질문과 과거 예시는 동결한 R6564에서 재사용했다. 소요 시간은 186.20초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6643-prefix-repair-guard-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6643-prefix-repair-guard-qwen.npz)
+
+### R6644 Gemma에서 학습용 두 지시의 내부 상태를 읽었다
+
+학습 본문 48개 × 두 지시 × 두 보기 순서로 총 192개를 읽었다. 앞서 저장한 평가용 보기가 섞이지 않게 R6642의 질문으로 새로 실행했다. 원래의 보류 질문과 과거 예시는 동결한 R6565에서 재사용했다. 소요 시간은 62.17초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6644-prefix-repair-guard-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6644-prefix-repair-guard-gemma.npz)
+
+### R6645 Qwen에서 기억 적용 점수와 쓰기 방향을 함께 사용했다
+
+기억과 문장에서 계산한 8개 특징과 각 특징에 적용 점수를 곱한 8개를 이어 붙였다. [학습 코드](../research/evaluations/rtm_repair_guard_fit.py)는 마지막 MLP의 입력에 더할 행렬과 두 직접 계산 대조를 각각 초기화한다. 모든 방법에서 32쌍씩 128단계를 학습하고, 새 직접 계산은 기본 점수에 변화량을 한 번 더한다. 쓰기 행렬은 16,384개, 직접 계산 tanh는 16,381개의 학습 매개변수를 사용했다. 두 시드 전체 학습과 경로 평가 시간은 188.45초였다. [합성 학습 검산](../tests/test_repair_guard_fit.py)으로 입력의 짝과 손실을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_run.py) · [실험 정보](../research/results/rtm-autoresearch-6645-prefix-repair-guard-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6645-prefix-repair-guard-apply-qwen.npz)
+
+### R6646 Gemma에서 기억 적용 점수와 쓰기 방향을 함께 사용했다
+
+기억과 문장에서 계산한 8개 특징과 각 특징에 적용 점수를 곱한 8개를 이어 붙였다. [학습 코드](../research/evaluations/rtm_repair_guard_fit.py)는 마지막 MLP의 입력에 더할 행렬과 두 직접 계산 대조를 각각 초기화한다. 모든 방법에서 32쌍씩 128단계를 학습하고, 새 직접 계산은 기본 점수에 변화량을 한 번 더한다. 쓰기 행렬은 24,576개, 직접 계산 tanh는 24,571개의 학습 매개변수를 사용했다. 두 시드 전체 학습과 경로 평가 시간은 375.31초였다. [합성 학습 검산](../tests/test_repair_guard_fit.py)으로 입력의 짝과 손실을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_run.py) · [실험 정보](../research/results/rtm-autoresearch-6646-prefix-repair-guard-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6646-prefix-repair-guard-apply-gemma.npz)
+
+### R6647 동일한 과거에서 두 역할의 선택을 보존했다
+
+[채점 전에 선택을 고정했다.](https://github.com/JDeun/relational-tool-memory/commit/df7f289723e2fdbb519509cddc38c35bf79b5dc4) R6627의 기존 35개 방식에 새 내부 쓰기, 잔차를 학습한 선형과 tanh, 같은 새 행렬에서 적용 점수를 곱한 8개 특징만 비운 방법을 더했다. 두 기억을 모두 비우고 원래 점수와 적용 점수만 남긴 경우도 별도로 측정했다. 모든 방식에 적용하는 외부 활성 판단은 같다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6647-prefix-repair-guard-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6647-prefix-repair-guard-policy.npz)
+
+### R6648 기존 정답 손실이 줄었지만 목표에는 미치지 못했다
+
+이전과 새 방식은 모두 같은 R6622 주 판정을 쓴다. 점검은 두 도구 출력이 맞을 기대 확률, 손실은 글 순서 문제 중 원래 맞았으나 틀리게 된 비율이다. 시드와 환경군을 평균했다. 각 셀에서 가장 높은 직접 계산을 골랐다.
+
+|조건|이전 점검|새 점검|직접 계산 최고|이전 손실|새 손실|
+|---|---:|---:|---:|---:|---:|
+|Qwen 강한 변화|66.03%|66.15%|66.45%|17.74%|16.80%|
+|Qwen 불규칙|65.64%|65.63%|66.07%|18.04%|17.02%|
+|Qwen FRF|65.48%|65.45%|65.86%|18.02%|17.06%|
+|Qwen RFR|65.23%|65.24%|65.68%|17.96%|17.11%|
+|Gemma 강한 변화|64.42%|64.51%|64.79%|13.44%|13.09%|
+|Gemma 불규칙|64.08%|64.20%|64.53%|13.68%|13.14%|
+|Gemma FRF|64.03%|64.12%|64.43%|13.93%|13.55%|
+|Gemma RFR|63.84%|63.95%|64.28%|13.82%|13.50%|
+
+강한 변화에서 두 기억을 비우면 점검 점수는 Qwen 61.23%, Gemma 61.51%였다. 같은 행렬에서 적용 점수를 곱한 부분만 비우면 65.76%, 64.71%였다. 이 부분을 켜는 효과는 두 모델에서 방향이 달랐다. 학습 자료와 손실, 행렬 크기가 함께 바뀌어 새 방식 전체의 효과를 한 가지 변화로 설명할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_score.py) · [실험 정보](../research/results/rtm-autoresearch-6648-prefix-repair-guard-score.json) · [원본 배열](../research/results/rtm-autoresearch-6648-prefix-repair-guard-score.npz)
+
+### R6649 새 선택과 그에 따른 결과를 독립적으로 재계산했다
+
+두 역할의 보기를 원래 모델의 로짓으로 다시 확인했다. 훈련 손실 분해와 선택에 불일치가 없었다. 기존 도구 보상표를 다시 합산한 경로 점수 오차는 2.23×10⁻¹⁶ 미만이었다. 글 순서 정답률과 손실은 저장한 값과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6649-prefix-repair-guard-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6649-prefix-repair-guard-verify.npz)
+
+### R6650 경로별로 기존 방식과 직접 계산의 차이를 추정했다
+
+기존 경로에서 환경군과 시작 방향을 유지해 10,000회 재표집했다. 강한 변화에서 이전 내부 방식 대비 점검 차이의 95% 백분위 구간은 Qwen +0.009~+0.238%p, Gemma +0.002~+0.184%p였다. 직접 계산 최고 대비는 Qwen −0.387~−0.253%p, Gemma −0.353~−0.224%p였다. 문구와 도구를 바꿔도 이 구간에 든다는 의미는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6650-prefix-repair-guard-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6650-prefix-repair-guard-paths.npz)
+
+### R6651 두 조건을 함께 충족한 셀이 없었다
+
+기존 대비 점검 하락폭 0.1%p 이내 조건은 Qwen 5/8, Gemma 8/8이었다. 기존 정답 손실 5%p 이상 감소는 두 모델 모두 0/8로 독립 확인 대상이 되지 못했다. 일반 24개 표본에서는 기존 정답 손실이 없었다. [결정 규칙 검사](../tests/test_repair_guard_score.py)도 남겼다.
+
+동일한 특징을 얻은 뒤 추가로 필요한 곱셈 누산 수는 Qwen 내부 22,040,576회와 새 tanh 15,470회, Gemma 내부 114,849,792회와 새 tanh 23,205회였다. 마지막 층을 다시 읽는 비용 차이가 커서 같은 관측과 비슷한 매개변수 수만으로 연산 비용까지 같다고 할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6651-prefix-repair-guard-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6651-prefix-repair-guard-decision.npz)
+
+### R6652 두 직접 계산에서 기본 점수가 한 번만 들어갔는지 확인했다
+
+[추가 검산 계획](https://github.com/JDeun/relational-tool-memory/commit/c0ea93b537882578a45ce67f7acc7ac6c7da41dd)대로 각 경로에서 97단계마다 기록을 읽었다. 역할·모델·시드마다 1,024개씩 NumPy로 두 직접 계산의 잔차를 다시 합산했다. 최대 오차는 1.67×10⁻⁶ 미만이다. 모델 전체 재실행 192건에서 로짓 오차는 0.000031 미만이었다. 손상시켰다 복구한 12,288건에서 상태와 점수가 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_residual.py) · [실험 정보](../research/results/rtm-autoresearch-6652-prefix-repair-guard-residual.json) · [원본 배열](../research/results/rtm-autoresearch-6652-prefix-repair-guard-residual.npz)
+
+### R6653 새 쓰기의 직접 계산 대비 상한을 구했다
+
+직접 계산 대비 1%p에 도달할 수 없는 셀은 본문별 판정 16/16, 시점별 판정 7/16이었다. 입력 고정 대비로는 11/16과 0/16이었다. 더 많은 정보를 준 판정기의 상한이 높아져도 실제 학습이 가능하다는 보장은 없다. 지금 쓰기에서 공통 판정만 바꾸면 여전히 직접 계산 대비 모든 셀의 목표를 달성할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_bound.py) · [실험 정보](../research/results/rtm-autoresearch-6653-prefix-repair-guard-bound.json) · [원본 배열](../research/results/rtm-autoresearch-6653-prefix-repair-guard-bound.npz)
+
+### R6654 원래 보기를 더 강하게 선호한 질문에서도 정답을 잃었다
+
+강한 변화에서 글 순서 질문을 원래 점수 차이의 절댓값으로 24개씩 나눴다. 새 내부 방식의 기존 정답 손실은 차이가 작은 절반과 큰 절반에서 Qwen 14.15%와 19.45%, Gemma 10.11%와 16.08%였다. 작은 쪽에 손실이 집중된다는 예측과 달랐다. 두 집단의 기억 활성 비율도 각각 Qwen 50%와 75%, Gemma 37.5%와 50%로 달랐다. 원래 점수 차이가 원인이라고 볼 수 없다. 글 순서 전체 정답률은 Qwen 47.96%에서 48.49%, Gemma 53.19%에서 53.54%로 바뀌었다. 기억을 끈 경우의 52.08%, 58.33%에는 여전히 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_guard_retention.py) · [실험 정보](../research/results/rtm-autoresearch-6654-prefix-repair-guard-retention.json) · [원본 배열](../research/results/rtm-autoresearch-6654-prefix-repair-guard-retention.npz)
+
+#### R6655 입력 문구의 버전 확인
+
+기준 등록 시점에는 한국어 초안이 커밋됐다. 독립 작성자가 표현을 다듬은 한국어 질문 7개가 R6655 입력 생성 전에 바뀌었고, 입력을 생성한 뒤에는 바뀌지 않았다. R6655에 저장한 질문과 현행 문구의 차집합이 비었음을 예측 채점 전에 확인했다. 모델은 두 백본 모두 같은 R6655를 읽었다. 등록 당시 초안과 일치하는 시험으로 해석하지 않는다. 훈련 자료와 문구 수, 질문의 역할, 판정 방법과 기준은 같다.

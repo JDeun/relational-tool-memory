@@ -6968,6 +6968,58 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6641-한-번-덜-바꾸면-기준에-못-미치는지-검산했다)에서 답을 바꾸는 최소 횟수의 검산을 확인한다.
 
+## R6642 두 역할을 한 쌍으로 학습하고 쓰기 방향을 다르게 했다
+
+[검증 기록](experience-trust-followup.md#r6642-두-역할을-한-쌍으로-학습하고-쓰기-방향을-다르게-했다)에서 두 역할의 대응과 훈련 자료 분리를 확인한다.
+
+## R6643 Qwen에서 학습용 두 지시의 내부 상태를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6643-qwen에서-학습용-두-지시의-내부-상태를-읽었다)에서 훈련용 두 보기와 모델 버전을 확인한다.
+
+## R6644 Gemma에서 학습용 두 지시의 내부 상태를 읽었다
+
+[검증 기록](experience-trust-followup.md#r6644-gemma에서-학습용-두-지시의-내부-상태를-읽었다)에서 훈련용 두 보기와 모델 버전을 확인한다.
+
+## R6645 Qwen에서 기억 적용 점수와 쓰기 방향을 함께 사용했다
+
+[검증 기록](experience-trust-followup.md#r6645-qwen에서-기억-적용-점수와-쓰기-방향을-함께-사용했다)에서 조건부 쓰기와 직접 계산 학습을 확인한다.
+
+## R6646 Gemma에서 기억 적용 점수와 쓰기 방향을 함께 사용했다
+
+[검증 기록](experience-trust-followup.md#r6646-gemma에서-기억-적용-점수와-쓰기-방향을-함께-사용했다)에서 조건부 쓰기와 직접 계산 학습을 확인한다.
+
+## R6647 동일한 과거에서 두 역할의 선택을 보존했다
+
+[검증 기록](experience-trust-followup.md#r6647-동일한-과거에서-두-역할의-선택을-보존했다)에서 관측 순서와 39개 선택을 확인한다.
+
+## R6648 기존 정답 손실이 줄었지만 목표에는 미치지 못했다
+
+[검증 기록](experience-trust-followup.md#r6648-기존-정답-손실이-줄었지만-목표에는-미치지-못했다)에서 같은 표본의 점검 성능과 정답 손실을 확인한다.
+
+## R6649 새 선택과 그에 따른 결과를 독립적으로 재계산했다
+
+[검증 기록](experience-trust-followup.md#r6649-새-선택과-그에-따른-결과를-독립적으로-재계산했다)에서 훈련 손실과 도구 출력을 확인한다.
+
+## R6650 경로별로 기존 방식과 직접 계산의 차이를 추정했다
+
+[검증 기록](experience-trust-followup.md#r6650-경로별로-기존-방식과-직접-계산의-차이를-추정했다)에서 같은 경로에서의 조건부 차이를 확인한다.
+
+## R6651 두 조건을 함께 충족한 셀이 없었다
+
+[검증 기록](experience-trust-followup.md#r6651-두-조건을-함께-충족한-셀이-없었다)에서 진입·채택 조건과 계산량을 확인한다.
+
+## R6652 두 직접 계산에서 기본 점수가 한 번만 들어갔는지 확인했다
+
+[검증 기록](experience-trust-followup.md#r6652-두-직접-계산에서-기본-점수가-한-번만-들어갔는지-확인했다)에서 기본 점수와 두 기억을 다시 합산한 결과를 확인한다.
+
+## R6653 새 쓰기의 직접 계산 대비 상한을 구했다
+
+[검증 기록](experience-trust-followup.md#r6653-새-쓰기의-직접-계산-대비-상한을-구했다)에서 새 행렬에 맞춘 판정 상한을 확인한다.
+
+## R6654 원래 보기를 더 강하게 선호한 질문에서도 정답을 잃었다
+
+[검증 기록](experience-trust-followup.md#r6654-원래-보기를-더-강하게-선호한-질문에서도-정답을-잃었다)에서 점수 차이와 기존 답의 보존을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9366,6 +9418,19 @@ python research/evaluations/rtm_repair_span_check.py
 python research/evaluations/rtm_repair_span_room.py
 python research/evaluations/rtm_repair_span_minimum.py
 python research/evaluations/rtm_repair_span_necessary.py
+python research/evaluations/rtm_repair_guard_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_guard_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_guard_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_guard_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_guard_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_guard_policy.py
+python research/evaluations/rtm_repair_guard_score.py
+python research/evaluations/rtm_repair_guard_verify.py
+python research/evaluations/rtm_repair_guard_paths.py
+python research/evaluations/rtm_repair_guard_decision.py
+python research/evaluations/rtm_repair_guard_residual.py
+python research/evaluations/rtm_repair_guard_bound.py
+python research/evaluations/rtm_repair_guard_retention.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
