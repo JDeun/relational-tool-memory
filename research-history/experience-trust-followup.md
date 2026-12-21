@@ -48363,3 +48363,23 @@ R7096과 R7108은 같은 연산 여덟 쌍에서 서로 다른 입력을 썼다.
 표기 방향에는 계수 12개, 요청 판별에는 20개를 쓴다. 자료의 연산 번호와 이름은 학습에 쓰지 않는다. 각 자료와 연산 안에서 입력이 두 기능에 공통이므로 행 번호만으로 정답을 알아내지 못하도록 내적에서 계산한 특징만 사용한다. 합성 시험에서 채널별 예측을 담은 배열에 불필요한 축 하나가 남아 이를 고치고 순서 변경과 부호 대칭을 검산했다. 등록 커밋은 e6ace807474b0a66cf051308dcc3a0bcb8c5017f이며 R7117과 새 입력은 계수를 고정한 뒤에 평가한다.
 
 [계산 코드](../research/evaluations/rtm_repair_orientfit_fit.py) · [실험 정보](../research/results/rtm-autoresearch-7126-prefix-repair-orientfit-fit.json) · [원본 배열](../research/results/rtm-autoresearch-7126-prefix-repair-orientfit-fit.npz)
+
+### R7127 같은 연산도 어떤 두 기록을 골랐는지에 따라 충돌 여부가 달라졌다
+
+130808b8에 계수를 공개한 뒤 R7117 연산에서 평가했다. 1,520조합에서 표기가 정확한데도 기존 일치 점수가 음수인 경우는 R7096 69개, R7108 83개, R7117 229개였다. R7117의 바이트 묶음은 양수 104개, 동점 22개, 음수 64개였다. 단어 빈도의 음수는 73개, 비율은 67개였다. 세 쌍이 음수 229개 중 204개를 차지했다.
+
+R7117에서 배정 방향을 맞힌 비율은 부호 합 80.92%, 연속 예측 합 81.61%, 방향의 코사인 합 81.18%, 학습 모형 82.17%였다. 학습의 이득은 최고 대조보다 0.56%p로 문턱에 미달했다. 브라이어 점수는 0.13568에서 0.12791로 낮아졌지만 한 연산을 제외하면 개선이 사라지는 경우가 있었다. 과거 입력을 바꿔 가며 나머지 입력의 기능을 맞히면 최고 직접 결합은 79.52%, 학습한 모형은 78.89%였다. 격자 회전은 90.82%까지 올랐지만 단어 빈도는 47.95%였다. 세 기준 모두 미통과다.
+
+[계산 코드](../research/evaluations/rtm_repair_orientfit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7127-prefix-repair-orientfit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7127-prefix-repair-orientfit-score.npz)
+
+### R7128 훈련 해와 학습에서 제외한 연산의 예측을 검산했다
+
+[독립 내적 계산으로](../research/evaluations/rtm_repair_orientfit_check.py) [방향과 질의의 모든 선택을 확인했다.](../research/evaluations/rtm_repair_orientfit_validate.py) 두 목적함수의 기울기 절댓값 최댓값은 각각 5.64×10⁻¹⁸, 1.43×10⁻¹³ 이하였다. 두 목적함수 모두 양의 제곱합 규제로 엄격하게 볼록하다. 투영값 재계산 오차는 최대 7.65×10⁻¹⁰ 이내였고 선택 불일치는 없었다. 브라이어 점수, 성적, 쌍 제외 차이와 채택 판정도 독립적으로 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_orientfit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7128-prefix-repair-orientfit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7128-prefix-repair-orientfit-verify.npz)
+
+### R7129 기존 관측에서 학습한 확률로 재검사 방법을 다시 선택했다
+
+R7117의 실제 입력과 R7120의 저장된 상태별 선택에서 R7123의 여덟 정책을 먼저 정확하게 재현했다. 학습한 확률을 이용하는 세 정책을 추가하고 모든 판정을 고정했다. 바이트 묶음에서 올바른 기록의 배정이 일치할 확률은 두 언어에서 각각 11.65%, 41.84%였다. 두 기록이 실제로 맞는데도 반대일 가능성을 더 높게 판단했다. 학습한 분기는 기존 분기와 이 자료에서 같은 표기 상태를 선택했다.
+
+[계산 코드](../research/evaluations/rtm_repair_orientuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7129-prefix-repair-orientuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7129-prefix-repair-orientuse-policy.npz)
