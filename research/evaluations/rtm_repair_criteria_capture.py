@@ -9,7 +9,7 @@ import rtm_repair_scope_capture as cap
 import torch
 from rtm_prefix_locks import PINS
 
-REG = "b8a2316239275f0d2eb94e2b1d6906612bddbce1"
+REG = "bf6f60d8227d79c339cd61864148d5ad09c55372"
 MODELS = {"qwen": 6612, "gemma": 6613}
 io = cap.io
 
@@ -25,7 +25,10 @@ def run(name, model, root, out):
     dest = path(out, n, name)
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    a = io.load(path(root, 6611, "data"), PINS[6611])
+    source = path(root, 6611, "data")
+    a = io.load(source, PINS[6611])
+    if json.loads(source.read_text())["registration"] != REG:
+        raise ValueError("Mismatched registration")
     prev = root / f"rtm-autoresearch-{n - 183}-prefix-repair-priority-{name}.json"
     io.load(prev, PINS[n - 183])
     orig = json.loads(prev.read_text())
