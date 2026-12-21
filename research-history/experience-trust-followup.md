@@ -49391,3 +49391,51 @@ R7225의 독립 평가를 채점하기 전에 R7234 선택기의 표현 범위�
 R7225 점수를 열기 전에 등록한다. 각 연산 쌍당 16문항의 성공 점수 합을 구하고 동점은 반점으로 계산한다. 같은 연산 안의 문항과 두 언어를 하나로 묶는다. 정확한 표기에서 d+ed와 d, d−ed, 배율을 미리 고정한 직접 계산 (2,1)의 차이를 모델별로 비교한다. 한 연산에서 정답 수가 얼마나 바뀌었는지와 양수·무변화·음수 연산 수를 기록한다.
 
 R7225의 여덟 연산 쌍만 주 시험으로 사용한다. 각 쌍에서 두 방식이 교환 가능하고 연산 간 부호가 독립이라는 가정 아래 256가지 부호를 모두 뒤집어 관측한 합 이상이 되는 비율을 계산한다. 여섯 단측 비교에 Holm 보정을 적용하고 0.05 이하와 양의 차이를 동시에 요구한다. 선정한 연산들이 임의의 도구를 대표한다고 가정하지 않는다. 앞선 두 묶음은 이미 본 자료다. 합친 24쌍의 일관성은 설명용이며 주 판정에 섞지 않는다. 사례가 유용한 연산이 있더라도 여섯 비교 모두에서 일관성이 입증되기는 어려울 것으로 본다.
+
+### R7226 Qwen에서 여덟 연산 쌍의 44개 개입을 수집했다
+
+Qwen3.5 0.8B Base의 12번 블록에서 상태를 읽고 22번 블록에서 답변 방향으로 썼다. GB10에서 128문항의 두 표시 순서에 44개 조건을 적용했다. 총 11,264행 외에 과거 192행과 우회 전후 48행을 수집했다. 약 489초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_valuelate_run.py) · [실험 정보](../research/results/rtm-autoresearch-7226-prefix-repair-valuelate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7226-prefix-repair-valuelate-qwen.npz)
+
+### R7227 Gemma에서 같은 질문의 개입과 복원 기록을 수집했다
+
+Gemma 4 E2B의 14번 블록에서 읽고 33번 블록에 썼다. 약 490초가 걸렸다. 두 모델 모두 원본과 메타데이터를 받아 해시, 유한한 출력, 등록 커밋을 확인했다. 전체 실행 시간은 여러 대조와 복원 시험까지 합친 시간이다.
+
+[계산 코드](../research/evaluations/rtm_repair_valuelate_run.py) · [실험 정보](../research/results/rtm-autoresearch-7227-prefix-repair-valuelate-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7227-prefix-repair-valuelate-gemma.npz)
+
+### R7228 학습 관계와 사례를 쓰는 방식에 따른 선택을 고정했다
+
+[기존 판독 함수](../research/evaluations/rtm_repair_latepair_policy.py)를 공통으로 쓴다. 표기가 정확할 때의 118개 열과 네 표기 상태의 68개 열을 산출했다. 후자에는 직접 계산 60개와 내부 개입 8개가 있다. 두 묶음에 겹치는 대조가 있다. 학습 계수와 배율은 이전 시험 그대로다.
+
+[계산 코드](../research/evaluations/rtm_repair_valuelate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7228-prefix-repair-valuelate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7228-prefix-repair-valuelate-policy.npz)
+
+### R7231 기록 검사와 직접 계산 대조를 고정했다
+
+이전과 같은 함수 호출과 검사 규칙을 썼다. 네 가지 최종 표기 상태에서 기존 68개 방법과 중립 출력에 관계와 사례 배율을 따로 더한 81개 방법을 고정했다. 배율을 2와 1로 정한 직접 계산은 이번 응답을 보기 전에 지정한 별도 대조다.
+
+[계산 코드](../research/evaluations/rtm_repair_valuegrid_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7231-prefix-repair-valuegrid-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7231-prefix-repair-valuegrid-policy.npz)
+
+### R7234 문항마다 기억을 썼을 때의 이득으로 사용 여부를 정했다
+
+[학습 코드](../research/evaluations/rtm_repair_writevalue_fit.py)는 R7186과 R7201의 두 개발 자료만 사용한다. 두 모델의 [계수](../research/evaluations/rtm_repair_writevalue_weights.json)는 새 출력을 읽기 전에 고정했다. 검사 후 확신과 두 표시에서 읽은 관계·사례 신호를 사용한다. 질문별로 두 모델과 네 선택기의 544개 경로를 고정했다. 같은 질문과 상태를 반복하므로 독립 표본은 늘지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_writevalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7234-prefix-repair-writevalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7234-prefix-repair-writevalue-policy.npz)
+
+### R7243 비교 가능한 세 동작과 직접 계산의 응답표를 고정했다
+
+선택 규칙과 동작의 제약을 구분하기 위해 문항과 최종 표기마다 가능한 내부 선택 세 개와 직접 계산을 함께 저장한다. 이후에만 정답을 결합한다. [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/9e72cfd94d3bcb1547a896ea1cddc6286077b34d)에서 직접 계산 대조에 공통으로 앞설 수 있는 차이의 범위를 구하는 절차를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_routelimit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7243-prefix-repair-routelimit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7243-prefix-repair-routelimit-policy.npz)
+
+### R7240 실시간 시험과 비교할 문항별 동작을 미리 산출했다
+
+R7237이 정한 신뢰도와 기록 부호가 R7231·R7234의 경로와 같은지 확인했다. 연산 번호 2의 두 부호를 함께 바꾸면 d와 a의 부호만 바뀌므로 절댓값과 곱으로 정한 동작은 같다. R7238과 R7239의 실행 결과는 예상 동작 계산에 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_livevalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7240-prefix-repair-livevalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7240-prefix-repair-livevalue-policy.npz)
+
+### R7246 세 시험의 동일한 다섯 방식을 연산별로 비교할 준비를 마쳤다
+
+R7186과 R7201은 이미 본 자료이고 R7225만 주 시험이다. 표기가 정확한 조건에서 기억을 끈 경우, 관계, 관계와 사례의 합과 차, 고정 배율 2와 1의 직접 계산을 사용한다. 새 문항의 표기는 [연산별 검정 등록](https://github.com/JDeun/relational-tool-memory/commit/086373c609c2ae2f60acf0acb3b979751754e527)에 따라 점수 계산 시에만 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_pairedops_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7246-prefix-repair-pairedops-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7246-prefix-repair-pairedops-policy.npz)

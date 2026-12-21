@@ -9308,6 +9308,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7237-실시간-선택을-비교할-여섯-가지-기록을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7226 Qwen에서 여덟 연산 쌍의 44개 개입을 수집했다
+
+[실험 기록](experience-trust-followup.md#r7226-qwen에서-여덟-연산-쌍의-44개-개입을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R7227 Gemma에서 같은 질문의 개입과 복원 기록을 수집했다
+
+[실험 기록](experience-trust-followup.md#r7227-gemma에서-같은-질문의-개입과-복원-기록을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R7228 학습 관계와 사례를 쓰는 방식에 따른 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7228-학습-관계와-사례를-쓰는-방식에-따른-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7231 기록 검사와 직접 계산 대조를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7231-기록-검사와-직접-계산-대조를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7234 문항마다 기억을 썼을 때의 이득으로 사용 여부를 정했다
+
+[실험 기록](experience-trust-followup.md#r7234-문항마다-기억을-썼을-때의-이득으로-사용-여부를-정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7243 비교 가능한 세 동작과 직접 계산의 응답표를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7243-비교-가능한-세-동작과-직접-계산의-응답표를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7240 실시간 시험과 비교할 문항별 동작을 미리 산출했다
+
+[실험 기록](experience-trust-followup.md#r7240-실시간-시험과-비교할-문항별-동작을-미리-산출했다)에서 입력과 검증 범위를 확인한다.
+
+## R7246 세 시험의 동일한 다섯 방식을 연산별로 비교할 준비를 마쳤다
+
+[실험 기록](experience-trust-followup.md#r7246-세-시험의-동일한-다섯-방식을-연산별로-비교할-준비를-마쳤다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12005,6 +12037,14 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_repeatlate_run.py gemma "$GEMMA_DIR" research/results "$NEW_REPEATLATE_GEMMA_OUT"
 python research/evaluations/rtm_repair_valuelate_data.py
 python research/evaluations/rtm_repair_livevalue_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_valuelate_run.py qwen "$QWEN_DIR" research/results "$NEW_VALUELATE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_valuelate_run.py gemma "$GEMMA_DIR" research/results "$NEW_VALUELATE_GEMMA_OUT"
+python research/evaluations/rtm_repair_valuelate_policy.py
+python research/evaluations/rtm_repair_valuegrid_policy.py
+python research/evaluations/rtm_repair_writevalue_policy.py
+python research/evaluations/rtm_repair_routelimit_policy.py
+python research/evaluations/rtm_repair_livevalue_policy.py
+python research/evaluations/rtm_repair_pairedops_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
