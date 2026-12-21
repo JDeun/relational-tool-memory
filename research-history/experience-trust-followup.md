@@ -48546,3 +48546,92 @@ GB10에서 같은 0dc666db로 과거 인코딩에 3,891토큰, 단계당 38,942�
 40단계에서 같은 표시 순서를 사용했다. 이전 쓰기와 새 쓰기 모두에서 국소 수정과 정정 뒤 검사한 로짓 차이가 0이었고 일반 질문 24건을 우회했을 때도 변화가 없었다. 모형 비활성화부터 외부 점수 합산까지 비교하며 직접 계산에는 동일한 문자 비교와 계수를 제공했다. 첫 시점의 검사 효과를 전이하는 R7147과 검사 횟수를 늘리는 R7150까지 한 번에 선택을 공개하고 나서 채점한다.
 
 [계산 코드](../research/evaluations/rtm_repair_followon_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7144-prefix-repair-followon-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7144-prefix-repair-followon-policy.npz)
+
+### R7145 새 결합은 이전 결합을 이겼지만 정상 기록에서 답변만 쓸 때와 모든 선택이 같았다
+
+4d6fa85f에서 예측을 공개한 뒤 채점했다. 과거 입력은 유지하고 새 입력 128개를 사용했다. 표는 한국어와 영어를 합친 정답 수다.
+
+| 방식 | Qwen | Gemma |
+|---|---:|---:|
+| 비활성화 | 68 | 59 |
+| 기존 중간층 사례만 | 64 | 59 |
+| 학습 점수를 답변에만 기록 | 95 | 95 |
+| 기존 중간층 쓰기와 학습 점수 | 91 | 92 |
+| 새 중간층 쓰기와 학습 점수 | 95 | 95 |
+| 새 중간층 쓰기만 | 68 | 58 |
+| 평균을 빼지 않은 결합 | 95 | 95 |
+| 신뢰도에 따라 크기를 줄이지 않은 결합 | 95 | 95 |
+| 학습 점수를 외부에서 단독 사용 | 95 | 95 |
+| 기존 규칙의 점수를 답변에만 기록 | 98 | 102 |
+| 최고 직접 대조 | 100 | 102 |
+| 사례 기록 후 외부 보정 최고 | 101 | 100 |
+
+새 쓰기가 기존 결합에 비해 Qwen에서 9건을 얻고 5건을 잃었다. Gemma에서는 5건을 얻고 2건을 잃었다. 한 쌍을 빼도 각각 최소 1.79%p 앞섰다. 하지만 두 모델 모두 학습 점수를 답변 위치에만 쓸 때와 정상 기록에서 128개 선택이 모두 같았다. 표시 순서 두 가지를 합산한 선택 점수는 두 방식 사이에서 평균 절대 차이가 Qwen 0.00227, Gemma 0.00419였다. 여덟 표기 상태 전체에서는 각각 1,024개 조건별 선택 중 2개와 4개가 달랐다. 두 제거 대조도 동점이었다. 직접 계산 최고보다 5개와 7개 덜 맞혀 채택 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_followon_score.py) · [실험 정보](../research/results/rtm-autoresearch-7145-prefix-repair-followon-score.json) · [원본 배열](../research/results/rtm-autoresearch-7145-prefix-repair-followon-score.npz)
+
+### R7146 사례 쓰기의 크기와 방향 및 40단계 판정을 검산했다
+
+[독립 검산](../research/evaluations/rtm_repair_followon_check.py)에서 과거별 차이, 평균 제거, 크기 제한, 신뢰도와 역할 순서를 다시 계산했다. 추가 21단계에서 중간층 갱신 오차는 4.17×10⁻¹⁷ 이내, 답변 위치에 쓴 크기와 투영 오차는 2.23×10⁻⁹ 이내였다. 답변 위치 전체 상태는 저장하지 않았다. [26,368개 조건별 선택 및 집계](../research/evaluations/rtm_repair_followon_counts.py)가 일치했다. 두 모델 모두 이전 쓰기와 새 쓰기의 국소 수정, 정정과 우회 기준을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_followon_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7146-prefix-repair-followon-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7146-prefix-repair-followon-verify.npz)
+
+### R7147 첫 시점의 검사 결과를 후속 요청에 남기는 범위를 고정했다
+
+4d6fa85f에서 14가지 정책과 25가지 판독을 고정했다. 첫 여덟 요청에서 과거 검사 또는 새 요청 검사를 고르는 방식은 유지했다. 후속 여덟 요청에는 검사 없이 기존 표기 복귀, 학습 분기 그대로 유지, 과거를 확인한 경우만 사후확률로 교정, 불확실하면 보류를 비교한다. 과거 입력을 확인하지 않은 경우에는 그 검사의 응답을 보거나 표기에 반영하지 않는다. 후속 요청에 사용한 상태는 실제 실행한 표기 조건의 결과에 대응시켰다. 같은 모델을 계속 켠 채 장기간 운용한 실험은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_deferkeep_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7147-prefix-repair-deferkeep-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7147-prefix-repair-deferkeep-policy.npz)
+
+### R7148 검사 순간 얻은 이득과 이후에도 남은 이득을 나눴다
+
+기록의 정상·양쪽 오류·한쪽 오류를 70%·10%·20%로 가정했고 검사 오류율은 20%다. 첫 시점의 기존 결합에서 학습한 분기를 적용하면 검사 없음 대비 Qwen 3.28%p, Gemma 5.13%p 개선됐다. 이 중 검사한 새 요청 하나에 직접 답한 기여는 1.33%p, 1.09%p였다. 과거 표기를 고친 기여는 1.95%p, 4.03%p였다. 후속 요청에는 직접 검사한 답을 넘겨주지 않았다.
+
+| 후속 128문항에 새 결합을 쓰는 방식 | Qwen | Gemma | 잘못된 채 사용 | 보류 |
+|---|---:|---:|---:|---:|
+| 검사하지 않거나 첫 시점 이후 복귀 | 65.08% | 64.92% | 20.00% | 0% |
+| 학습한 분기의 교정 유지 | 68.78% | 67.89% | 20.75% | 0% |
+| 과거를 확인한 경우에만 사후확률로 교정 | 67.84% | 67.59% | 16.06% | 0% |
+| 과거를 확인한 경우에만 불확실하면 보류 | 68.48% | 67.16% | 13.19% | 12.31% |
+
+주 후보인 보류 없는 사후확률 교정은 복귀보다 2.77%p와 2.66%p 높았다. 어느 쌍을 빼도 이득이 유지됐다. 같은 분기의 즉시 교정을 계속 쓰면 정답률은 각각 0.94%p와 0.30%p 더 높았으나 잘못 사용한 기록도 4.69%p 더 많았다. 주 후보의 최종 표기는 과거를 항상 검사하고 학습 확률로 보류 없이 교정한 대조와 같았다. 전 정책의 최고 직접 대조 71.81%, 71.38%에 뒤져 채택하지 않았다. 검사 오류율을 50%로 올리면 주 후보의 복귀 대비 이득도 +0.12%p, −0.20%p로 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_deferkeep_score.py) · [실험 정보](../research/results/rtm-autoresearch-7148-prefix-repair-deferkeep-score.json) · [원본 배열](../research/results/rtm-autoresearch-7148-prefix-repair-deferkeep-score.npz)
+
+### R7149 기억의 상태 전이와 한 번의 검사에서 얻은 기여를 독립적으로 확인했다
+
+[첫 응답의 사후확률에서 표기를 다시 구했다.](../research/evaluations/rtm_repair_deferkeep_check.py) 3,584개 상태와 1,433,600개 조건별 선택이 일치했다. [여러 오류율과 한 쌍 제외 집계](../research/evaluations/rtm_repair_deferkeep_counts.py)도 일치했다. 새 요청 하나만 검사할 때 같은 묶음의 다른 문항까지 바뀌지 않았는지 확인하고 첫 시점 이득의 두 성분을 따로 검산했다. 두 시점의 비교는 각각의 시점에 동일한 문항으로 비교한 대조군을 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_deferkeep_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7149-prefix-repair-deferkeep-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7149-prefix-repair-deferkeep-verify.npz)
+
+### R7150 첫 응답만 보고 두 번째 검사 대상을 고정했다
+
+4d6fa85f에 두 번 검사한 선택도 함께 공개했다. 첫 과거 입력은 균등하게 선택하고 두 번째 입력의 선택에는 첫 응답과 기존 일치 확률만 제공했다. 실제로 실행해 저장한 두 기능의 출력을 각 가설의 결과로 재생했다. 각 조건에서 어떤 답을 받았는지와 그 답의 오류 여부는 분리했다. 같은 표기에서 또 틀리는 경우와 다른 표기에서도 같은 문제가 발생하는 경우를 구분하기 위해 오류가 이어지는 확률을 각각 달리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_reprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7150-prefix-repair-reprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7150-prefix-repair-reprobe-policy.npz)
+
+### R7151 두 번째 검사는 오류가 입력 사이에 공유되면 오히려 해로웠다
+
+주 분포에서 같은 입력의 둘째 검사는 절반의 확률로 첫 검사 오류 여부를 반복하고 다른 입력은 독립으로 가정했다. 첫 검사의 오류율과 미리 고정한 각 둘째 검사의 주변 오류율은 20%다. 표는 후속 요청에서 새 결합의 기대 정답률이다.
+
+| 두 번째 확인과 교정 | Qwen | Gemma | 잘못된 기록 |
+|---|---:|---:|---:|
+| 검사 없음 | 65.08% | 64.92% | 20.00% |
+| 첫 검사만 사용 | 67.84% | 67.59% | 16.06% |
+| 같은 입력을 독립으로 보고 반복 | 67.23% | 67.01% | 16.59% |
+| 같은 입력을 반복하고 오류 상관을 반영 | 67.76% | 67.69% | 15.28% |
+| 항상 다른 입력 확인 후 학습 확률로 교정 | 69.91% | 69.52% | 13.33% |
+| 다른 입력을 확인하고 두 응답을 그대로 신뢰 | 65.31% | 65.16% | 20.00% |
+| 다른 입력을 확인하고 일치 확률을 0.5로 고정 | 66.79% | 66.67% | 16.40% |
+| 오류 상관을 가정해 검사 대상을 선택 | 69.88% | 69.46% | 13.21% |
+
+주 후보가 다른 입력을 고른 비율은 87.75%, 선택한 둘째 검사의 기대 오류율은 20.90%였다. 학습한 일치 확률이 놓인 범위에서는 적응 정책 두 가지가 같은 검사와 교정을 선택했다. 주 후보는 첫 검사만 쓸 때보다 정답률이 2.03%p와 1.87%p 높았고 잘못된 기록이 2.85%p 줄었다. 한 쌍 제외에서도 정답률 이득이 각각 최소 1.77%p, 1.60%p였다. 항상 다른 입력을 확인할 때보다 잘못 쓴 기록은 0.11%p 적었고 정답률은 조금 낮았다. 전체 정책의 최고 직접 대조는 72.97%, 73.56%였다. 내부 결합이 외부 대조 또는 다른 정책을 일관되게 이기지 못했다.
+
+어떤 입력을 확인해도 처음과 같은 오류 여부가 이어진다고 가정하면 주 후보의 잘못된 기록은 20.56%로 늘었다. 정답률은 64.92%, 64.44%로 첫 검사만 쓴 값보다 낮았다. 모든 과거 표기가 정상인 경우에도 주 조건의 재검사 오류를 적용하면 주 후보가 5.88%를 잘못 바꿨다. 반복 검사로 언제나 안전해진다는 근거는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_reprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7151-prefix-repair-reprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7151-prefix-repair-reprobe-score.npz)
+
+### R7152 두 응답의 결합 확률과 두 번째 검사 선택을 검산했다
+
+[네 가설로부터 2,304개 선택과 4,608개 최종 상태를 다시 구성했다.](../research/evaluations/rtm_repair_reprobe_check.py) 두 번째 응답을 쓰지 않는 대조의 모든 상태와 선택은 R7147에 기록한 해당 정책과 같았다. [첫 응답별로 고른 결합 확률의 행을 사용한 검산](../research/evaluations/rtm_repair_reprobe_counts.py)과 1,843,200개 조건별 선택이 일치했다. [합성 자료에서 두 실험을 연결하고 후속 요청의 순서도 교체했다.](../tests/test_repair_reprobe_integration.py) 표본은 같은 과거를 공유하는 한·영 후속 128문항이며 조건별 선택은 서로 독립인 실험 수가 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_reprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7152-prefix-repair-reprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7152-prefix-repair-reprobe-verify.npz)
