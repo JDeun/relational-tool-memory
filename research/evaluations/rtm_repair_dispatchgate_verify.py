@@ -44,16 +44,16 @@ def moments(flip):
     return np.array(mix)
 
 
-def by_moment(choice, side, weak):
+def by_moment(choice, side, weak, size=48):
     # Targets are balanced. Inverting both responses leaves the product
     # fixed and reverses the target. Only the linear coefficients contribute.
     if (
         choice.ndim != 5
-        or choice.shape[2:] != (2, 48, 4)
+        or choice.shape[2:] != (2, size, 4)
         or not np.isin(choice, [-1, 0, 1]).all()
     ):
         raise ValueError("Need two strong assignments and four state signs")
-    if side.shape != (48,) or not np.isin(side, [0, 1]).all() or weak.shape != (3, 4):
+    if side.shape != (size,) or not np.isin(side, [0, 1]).all() or weak.shape != (3, 4):
         raise ValueError("Incomplete requested sides or weak moments")
     coef = choice @ SIGNS / 4
     per_ticket = np.take_along_axis(coef, side[None, None, None, :, None], -1)[..., 0]
