@@ -7216,6 +7216,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6716-답이-도착하기-전에-다섯-방법의-행동을-저장했다)에서 입력과 검증 범위를 확인한다.
 
+## R6717 강도 질문으로 전체 교환과 방향만 바뀐 경우를 구분했다
+
+[실험 기록](experience-trust-followup.md#r6717-강도-질문으로-전체-교환과-방향만-바뀐-경우를-구분했다)에서 입력과 검증 범위를 확인한다.
+
+## R6718 어떤 비트를 확인했고 다음 판단에 언제 반영했는지 검산했다
+
+[실험 기록](experience-trust-followup.md#r6718-어떤-비트를-확인했고-다음-판단에-언제-반영했는지-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R6719 방향 외의 질문을 허용한 효과와 정보량 계산의 효과를 나눴다
+
+[실험 기록](experience-trust-followup.md#r6719-방향-외의-질문을-허용한-효과와-정보량-계산의-효과를-나눴다)에서 입력과 검증 범위를 확인한다.
+
+## R6720 확인할 수 있는 질문을 늘린 효과만 남기고 정보량 계산의 우위는 기각했다
+
+[실험 기록](experience-trust-followup.md#r6720-확인할-수-있는-질문을-늘린-효과만-남기고-정보량-계산의-우위는-기각했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -9676,6 +9692,10 @@ python research/evaluations/rtm_repair_rebind_paths.py
 python research/evaluations/rtm_repair_rebind_decision.py
 python research/evaluations/rtm_repair_bitprobe_stream.py
 python research/evaluations/rtm_repair_bitprobe_predict.py
+python research/evaluations/rtm_repair_bitprobe_score.py
+python research/evaluations/rtm_repair_bitprobe_verify.py
+python research/evaluations/rtm_repair_bitprobe_paths.py
+python research/evaluations/rtm_repair_bitprobe_decision.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

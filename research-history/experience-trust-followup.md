@@ -44181,3 +44181,49 @@ R6714의 반례를 유지하고 질문의 종류만 바꾼다. 두 출처의 방
 [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/79038d479431842b4b27909bff14f8f768099ed2)대로 출처는 모두 같은 순서로 바꾼다. DD BB 방식은 실제로 확인하는 순서에서 방향을 두 번, 강도를 두 번 묻는다. 정보량 후보는 자연로그를 쓰고 두 값 차이가 10⁻¹⁴ 이내라면 방향을 묻는다. 어떤 방식이든 현재 행동을 기록한 다음 질문을 고르고, 자신이 고른 질문의 응답만 받아 다음 결정에 사용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_bitprobe_predict.py) · [실험 정보](../research/results/rtm-autoresearch-6716-prefix-repair-bitprobe-predict.json) · [원본 배열](../research/results/rtm-autoresearch-6716-prefix-repair-bitprobe-predict.npz)
+
+### R6717 강도 질문으로 전체 교환과 방향만 바뀐 경우를 구분했다
+
+[예측과 질문을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/3b373180b5c5c8bde0a93866c7917f5f2511647c)을 채점했다. 다음은 변화 초기 48회를 뺀 뒤 각 요청을 확인하기 전 참 원인에 부여한 평균 확률이다. 분류 정확도로 해석하지 않는다. 마지막 두 열은 변화가 끝난 직후 48회에서 정상으로 추정한 평균 확률이다.
+
+|정책|전체 교환|방향만 교환|전체 교환 후 복귀|방향만 교환 후 복귀|
+|---|---:|---:|---:|---:|
+|방향만|47.35%|47.35%|87.13%|87.13%|
+|강도만|94.48%|2.68%|86.64%|96.78%|
+|방향 두 번과 강도 두 번 반복|94.27%|90.72%|87.37%|80.03%|
+|방향이 같고 강도 구간이 다를 때만 강도 확인|95.74%|94.27%|91.16%|87.18%|
+|정보량 기준|95.93%|94.35%|91.20%|87.21%|
+
+정보량 기준은 360번 중 전체 교환에서 평균 166.81번, 방향 교환에서 130.13번 강도를 확인했다. 단순 규칙은 양쪽에서 88.53번이었다. 강도만 확인할 때는 방향만 교환된 상태와 정상 상태의 응답이 같아 정상으로 잘못 믿었다. 복귀 때의 높은 정상 확률만 보면 이 오류를 놓치게 된다.
+
+[계산 코드](../research/evaluations/rtm_repair_bitprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-6717-prefix-repair-bitprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-6717-prefix-repair-bitprobe-score.npz)
+
+### R6718 어떤 비트를 확인했고 다음 판단에 언제 반영했는지 검산했다
+
+[독립 검산기](../research/evaluations/rtm_repair_bitprobe_audit.py)로 정책마다 360번을 확인했음을 재구성했다. 두 질문의 상호정보량을 각 응답의 조건부 분포로 다시 계산하고 행동도 대조했다. 방향만 확인할 때 전체 교환과 부호 교환의 응답·분포·행동이 같았다. 강도만 확인할 때는 정상과 부호 교환이 같았다. 상태 확률의 최대 차이는 4.45×10⁻¹⁵ 이내, 원 보상표를 사용한 복구 점수의 최대 차이는 3.34×10⁻¹⁶ 이내였다. [합성 예제](../tests/test_repair_bitprobe_predict.py)에서 미래 및 미구매 답의 누출도 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_bitprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6718-prefix-repair-bitprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6718-prefix-repair-bitprobe-verify.npz)
+
+### R6719 방향 외의 질문을 허용한 효과와 정보량 계산의 효과를 나눴다
+
+전체 교환과 방향만 교환한 조건에서 각 경로의 변화 구간 전체를 같은 비중으로 평균했다. 기존 두 질문 판정과 이전 보상표를 사용했다. 64개 경로를 집단별로 10,000회 대응 재표집했다. 표의 오른쪽 두 열은 정보량 기준에서 해당 대조를 뺀 차이와 95% 경로 구간이다. 단위는 %p다.
+
+|방법|Qwen 기대 복구|Gemma 기대 복구|Qwen 차이|Gemma 차이|
+|---|---:|---:|---:|---:|
+|방향만|69.6985%|69.8385%|+0.4605 [0.4001, 0.5228]|+0.4732 [0.4001, 0.5488]|
+|강도만|63.8683%|64.0047%|진단용|진단용|
+|방향 두 번과 강도 두 번 반복|69.8184%|69.9644%|+0.3406 [0.2618, 0.4257]|+0.3473 [0.2642, 0.4346]|
+|단순 규칙|70.1593%|70.3119%|−0.0003 [−0.0192, 0.0152]|−0.0002 [−0.0178, 0.0145]|
+|정보량 기준|70.1590%|70.3117%|기준|기준|
+
+전체 교환과 무관 치환이 섞인 조건은 별도로 평가했다. 정보량 기준이 방향만 묻기보다 각각 0.716%p, 0.861%p 높았으나 단순 규칙보다 0.139%p, 0.135%p 낮았다. 전체 교환에서 돌아온 직후 48회에 정보량 기준 기대 복구는 각각 69.31%, 69.82%, 방향 교환에서 돌아온 직후는 69.03%, 69.59%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_bitprobe_paths.py) · [실험 정보](../research/results/rtm-autoresearch-6719-prefix-repair-bitprobe-paths.json) · [원본 배열](../research/results/rtm-autoresearch-6719-prefix-repair-bitprobe-paths.npz)
+
+### R6720 확인할 수 있는 질문을 늘린 효과만 남기고 정보량 계산의 우위는 기각했다
+
+두 원인의 평균 확률과 방향만 확인할 때의 대비, 고정 순서 대비에서 기준을 통과했다. 단순 규칙 대비는 양쪽 판정 모두 0.10%p 이상 개선과 구간 하한 양수 조건에 실패했다. 정상과 무관 치환의 손실 기준은 지켰다. 따라서 강도에 관한 질문을 허용한 정책은 다음 검증 대상으로 남긴다. 복잡한 선택법을 채택할 근거는 얻지 못했다.
+
+확인 횟수와 답의 비트 수가 같더라도 원래는 관측하지 못하던 기록의 강도를 물을 수 있어야 한다. 강도 관측 비용이나 실제 도구에서의 이용 가능성, 내부 기억 방식의 우위, 직접 학습한 원인 가설로의 일반화는 이번 시험에 포함되지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_bitprobe_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6720-prefix-repair-bitprobe-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6720-prefix-repair-bitprobe-decision.npz)
