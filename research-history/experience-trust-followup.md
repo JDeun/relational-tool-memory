@@ -47615,3 +47615,19 @@ GB10에서 22번 블록에 들어갈 때 답변 상태를 수정했다. 과거 �
 모든 방식에 시험당 최대 두 순서의 모델 출력을 허용한다. 관계 점수는 같은 키를 공유한다. 내부 방식은 사례별 벡터 정규화와 중심 계산, 다른 일곱 쌍에서 구한 방향을 이용한 답변 벡터 덧셈이 필요하다. 직접 회귀는 같은 과거 기록 중 56개로 세 계수를 맞춘다. 두 방식의 총 연산량이나 지연이 정확히 같다고 가정하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_casewrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7054-prefix-repair-casewrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7054-prefix-repair-casewrite-policy.npz)
+
+### R7055 사례를 쓰면 두 모델 모두 좋아졌지만 직접 회귀가 앞섰다
+
+주 조건에서 Qwen은 쓰기 제거와 같은 문자 보정 73.91%에서 쓰기 79.53%로, Gemma는 58.44%에서 69.69%로 올랐다. 쌍 하나씩 뺀 여덟 번의 최저 이득도 각각 3.21%p와 8.04%p였다. 내부 기록이 유용하다는 사전 기준은 두 모델이 통과했다. 문자 보정 없이 쓴 경우도 주 조건에서 같은 평균이었다.
+
+같은 관계 점수를 받는 직접 회귀는 80.94%와 75.31%로 쓰기보다 1.41%p와 5.63%p 높다. 고유 이득 기준은 두 모델 모두 미달했다. 영어에서 쓰기와 직접 회귀의 차이는 −2.81%p와 0%p, 한국어에서는 0%p와 −11.25%p다. 학습할 때 과거 사례의 점수는 기능당 하나로 계산하고, 시험할 때는 둘로 계산했다. 이 차이를 없앤 보정과 별도의 새 시험이 필요하다.
+
+기능 표기 반전 확률 10%에서도 쓰기 제거보다 4.22%p, 9.14%p 높았다. 절반이면 −1.41%p, +0.70%p로 바뀌고 항상 반전되면 −8.44%p, −9.84%p로 뒤졌다. 반전은 모든 쌍에 동시에 적용했으며, 쌍별 방향이 고정되어 각 요청은 자기 쌍의 표기에만 의존한다. 한 쌍만 고치고 다른 쌍이 영향을 받지 않는지는 이 실행에서 직접 검사하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_casewrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-7055-prefix-repair-casewrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-7055-prefix-repair-casewrite-score.npz)
+
+### R7056 사례의 거리와 최종 판정을 별도 구현으로 검산했다
+
+두 중심까지 거리 제곱의 차이로 관계 점수를 재구성하고 실제 쓰기 크기, 학습 계수에서 나온 선택 2,304개와 조건별 기대 적중률 144,000개를 확인했다. 실제 독립 문항은 64개다. 기대 적중률과 제외 비교의 최대 오차는 3.34×10⁻¹⁶ 미만이었다. 두 모델의 복원 조건도 통과했다. 이는 저장한 출력에 대한 검산이며 독립적인 새 표본에 대한 재현은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_casewrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7056-prefix-repair-casewrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7056-prefix-repair-casewrite-verify.npz)
