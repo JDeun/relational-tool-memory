@@ -45348,3 +45348,46 @@ GB10의 동결 Qwen3.5 0.8B Base에서 과거 96배치와 현재 96배치의 위
 GB10의 동결 Gemma 4 E2B에서 마지막 질의 8개 머리와 차원 512를 사용했다. 일반 문맥을 읽는 키와 값은 유지하고 최종 어텐션 머리 출력에 기억을 더했다. 처음 네 배치에서 끔·양·음의 전체 실행과 부분 재생 오차는 0이었다. 두 모델에서 부호를 잘못 적용한 첫 출처를 되돌리자 원래 로짓이 모두 복원됐다. CPU FP32 실행 시간은 211.30초였다. 시간은 입력별 중간값 저장과 여러 대조 실행을 포함하므로 서비스 응답 시간으로 해석하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_keymatch_run.py) · [실험 정보](../research/results/rtm-autoresearch-6819-prefix-repair-keymatch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6819-prefix-repair-keymatch-gemma.npz)
+
+### R6820 같은 언어와 도구의 새 본문에서 복구 가능성을 채점했다
+
+[두 모델의 선택](https://github.com/JDeun/relational-tool-memory/commit/d19a46d14d15f7b6ffc6699704bf0383be1e4903)을 함께 고정한 뒤 공개 입력을 다시 생성해 10개 배열의 일치를 확인했다. 새 본문과 우선순위 쌍을 문자열로 대조하고 비공개 보상을 재구성했다. 액션 하나의 기대 복구율은 보상표의 0.61375에 0.21375 × 선택 부호 × 정답 방향을 더한 값이다. 모의 환경에서 실제로 고장 난 도구를 복구했다는 의미는 아니다.
+
+|모델|기억 끔|네 건 검색|과거 네 건 균등|개별 성분만|관계 성분만|잘못 쓴 기억|정정|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Qwen|61.65%|67.72%|67.93%|64.10%|67.65%|61.28%|67.72%|
+|Gemma|61.59%|67.81%|67.94%|64.07%|67.67%|62.14%|67.81%|
+
+[계산 코드](../research/evaluations/rtm_repair_keymatch_score.py) · [실험 정보](../research/results/rtm-autoresearch-6820-prefix-repair-keymatch-score.json) · [원본 배열](../research/results/rtm-autoresearch-6820-prefix-repair-keymatch-score.npz)
+
+### R6821 질의 거리와 두 선택지의 점수 차이로 별도 검산
+
+머리별 코사인 유사도를 정규화한 벡터 간 거리로, 점수는 배치 순서 차이를 먼저 계산한 후 양·음 방향 차이로 구했다. 네 건에 준 비중의 최대 오차는 4.45×10⁻¹⁶ 미만이었다. 직접 계산을 포함한 열한 판독의 최대 점수 오차는 8.89×10⁻¹⁶ 미만, 보상 오차는 1.12×10⁻¹⁶ 미만이었다. 첫 출처의 부호를 뒤집으면 모델별 3,072개 선택 중 각각 1,533개와 1,304개가 바뀌었다. 정정 후 원래 로짓과 선택을 모두 복원했다. 이 검산은 오류 위치를 알고 정정한 경우를 다룬다.
+
+[계산 코드](../research/evaluations/rtm_repair_keymatch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6821-prefix-repair-keymatch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6821-prefix-repair-keymatch-verify.npz)
+
+### R6822 새 본문에서 마지막 질의로 과거를 검색하는 방식을 기각했다
+
+|모델|내부 검색|같은 미분의 직접 계산|평균 비중|출처 균등|문자 유사도|최고 대조와 차이 및 95% 구간 (%p)|
+|---|---:|---:|---:|---:|---:|---:|
+|Qwen|67.72%|67.72%|67.73%|68.21%|67.91%|−0.491 (−0.873, −0.136)|
+|Gemma|67.81%|67.81%|67.79%|68.21%|67.87%|−0.409 (−0.737, −0.103)|
+
+두 모델에서 끔보다 6.07%p와 6.22%p 높았고 부호 오류보다 높았다. 사전 예측 중 출처 균등을 이긴다는 항목은 두 모델 모두 틀렸다. 영어·한국어의 내부 검색 기대 복구율은 Qwen 67.71%·67.73%, Gemma 67.93%·67.68%였다. 한국어에서 출처 균등보다 0.62%p와 0.67%p 낮아 손실 한도도 넘겼다. 언어별 반대 요청 12쌍을 짝지어 10,000번 복원추출했고 정해진 손상 경로에서 비교했다.
+
+각 모델에서 3,072건 전부 같은 질의와 미분을 사용하는 직접 계산과 동일한 선택이었다. 이 선택을 유지하면 이 대조보다 얻을 수 있는 이득은 0이다. 개별 성분을 관계에 더한 이득은 0.077%p와 0.137%p이며 두 구간 모두 0을 포함한다. **현재 방식의 확대를 기각했다.**
+
+[계산 코드](../research/evaluations/rtm_repair_keymatch_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6822-prefix-repair-keymatch-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6822-prefix-repair-keymatch-decision.npz)
+
+### R6823 과거 우선순위가 정확해도 새 요청에 맞는 기록을 찾는 단계에서 정보가 사라졌다
+
+[판정과 분리한 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/b5bdf57675857f1fb2120e2585122886930afc4a)에 따라 과거 네 건 중 같은 우선순위인 두 건에 준 비중을 측정했다. 균등 비중은 50%다. Qwen 49.65% (95% 구간 48.58~50.06%), Gemma 50.99% (50.58~51.90%)였다. 두 모델 모두 높을 것이라는 예측은 Qwen에서 틀렸다. 과거 p의 우선순위 판별은 48건 중 42건과 43건, 검색 후 머리와 배치 평균 비중의 판별은 새 요청 48건 중 25건과 24건이었다.
+
+|모델|실제 평균 비중|과거 우선순위 값만 정답으로|맞는 두 건을 골라 실제 p 사용|새 우선순위를 정답으로|
+|---|---:|---:|---:|---:|
+|Qwen|67.73%|67.83%|69.84%|70.81%|
+|Gemma|67.79%|67.74%|70.12%|70.81%|
+
+원래 비중으로 읽을 과거 p만 정답으로 바꿨을 때의 차이는 +0.10%p와 −0.04%p였다. 같은 우선순위인 두 건을 정확히 골라 실제 p를 쓰면 +2.11%p와 +2.34%p였다. 검색과 값의 품질 중 무엇을 먼저 개선할지 정하는 진단이다. 뒤 세 열은 정답을 사용했으며 배포 가능한 성능이 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_keymatch_diagnostic.py) · [실험 정보](../research/results/rtm-autoresearch-6823-prefix-repair-keymatch-diagnostic.json) · [원본 배열](../research/results/rtm-autoresearch-6823-prefix-repair-keymatch-diagnostic.npz)
