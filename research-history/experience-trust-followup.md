@@ -46626,3 +46626,17 @@ R6948의 현재 불일치와 과거 일치 사이에 실제 원인이 확률 s�
 두 부호가 모두 음, 서로 다름, 모두 양인 횟수를 셌다. 0쌍, 4쌍, 32쌍의 경우를 합쳐 577가지 집계표를 열거했다. 균등 사전분포를 쓴 사후 평균의 분자와 분모는 각각 최대 33차와 32차 다항식의 적분이므로 20점 가우스 구적으로 계산했다. 전환 확률이 0일 때 여섯 방식 모두 R6951 및 R6954의 기존 선택을 그대로 재현했다.
 
 [계산 코드](../research/evaluations/rtm_repair_agepairs_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6957-prefix-repair-agepairs-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6957-prefix-repair-agepairs-policy.npz)
+
+### R6958 과거 재검사 이력을 이용하면 전환을 무시한 방식보다 평균 적중률이 높았다
+
+서로 다른 일곱 전환 확률을 같은 비중으로 계산했다. 32쌍의 이력으로 변화율을 추정한 내부 판독은 Qwen 63.95%, Gemma 63.72%였다. 계속 같은 원인으로 가정한 경우보다 3.68%p와 2.90%p, 전환 확률을 절반으로 고정한 경우보다 1.09%p와 2.36%p 높았다. 원인이 반드시 유지되는 환경에서는 Qwen이 0.53%p 손해였지만 Gemma는 오히려 0.13%p 높았다. 두 모델에서 모두 손해일 것이라는 예측은 틀렸다.
+
+최고 대조는 Qwen에서는 문자 유사도와 직접 조합한 64.30%, Gemma에서는 세 번째 쓰기를 끄고 직접 조합한 65.34%였다. 내부 판독은 각각 0.35%p와 1.62%p 낮았다. 이력 32쌍은 과거 검사 64회가 있었다는 가정이고 각 시험에 추가한 검사와 별도다. 과거 검사 자체의 기회비용은 적중률에서 차감하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_agepairs_score.py) · [실험 정보](../research/results/rtm-autoresearch-6958-prefix-repair-agepairs-score.json) · [원본 배열](../research/results/rtm-autoresearch-6958-prefix-repair-agepairs-score.npz)
+
+### R6959 숨은 전환 횟수의 정수 계산으로 이력별 추정값과 전환 환경별 점수를 검산했다
+
+전환 수마다 베타분포를 섞는 정수 계산으로 577개 집계표의 사후 평균과 7개 기준 확률을 확인했다. 과거·현재 원인과 설정을 열거해 문항별 기대 적중률 26,880개를 대조했다. 추정값의 최대 차이는 3.34×10⁻¹⁶ 미만, 전체 최대 차이는 4.56×10⁻¹⁵ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_agepairs_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6959-prefix-repair-agepairs-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6959-prefix-repair-agepairs-verify.npz)
