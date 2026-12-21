@@ -8788,6 +8788,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7096-새-여덟-쌍의-사례와-문맥별-쓰기를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7097 Qwen의 사례 위치 네 곳에 다른 벡터를 썼다
+
+[실험 기록](experience-trust-followup.md#r7097-qwen의-사례-위치-네-곳에-다른-벡터를-썼다)에서 입력과 검증 범위를 확인한다.
+
+## R7098 Gemma의 키와 값 재사용 전 블록에서 표기 변경을 확인했다
+
+[실험 기록](experience-trust-followup.md#r7098-gemma의-키와-값-재사용-전-블록에서-표기-변경을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R7099 문자와 사례별 쓰기 및 직접 계산의 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7099-문자와-사례별-쓰기-및-직접-계산의-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7102 과거 출처에 대한 신뢰와 눈앞의 증거를 결합하는 표를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7102-과거-출처에-대한-신뢰와-눈앞의-증거를-결합하는-표를-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11466,6 +11482,10 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_unique_run.py qwen "$QWEN_DIR" research/results "$NEW_UNIQUE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_unique_run.py gemma "$GEMMA_DIR" research/results "$NEW_UNIQUE_GEMMA_OUT"
 python research/evaluations/rtm_repair_tagbank_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_tagbank_run.py qwen "$QWEN_DIR" research/results "$NEW_TAGBANK_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_tagbank_run.py gemma "$GEMMA_DIR" research/results "$NEW_TAGBANK_GEMMA_OUT"
+python research/evaluations/rtm_repair_tagbank_policy.py
+python research/evaluations/rtm_repair_sourceaudit_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

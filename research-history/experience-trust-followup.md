@@ -48032,3 +48032,29 @@ R7096에서 같은 언어의 과거 입력 두 개 중 신뢰가 불확실한 �
 379234d8에서 실행한 Gemma는 과거 사례를 따로 인코딩하다가 전체 길이 검사에서 중단됐다. 첫 과거 자료 수집 중 발생한 오류는 `ValueError: Expected full sequence in float32`였다. 시험 예측 및 결과 파일이 생성되지 않았다. 설정의 텍스트 블록 35개 중 뒤의 20개가 앞선 키와 값을 재사용한다. 설치된 Gemma 구현은 마지막 토큰만 요청하면 15번 블록 진입 시점부터 앞 위치를 생략할 수 있다. 전체 길이만 강제로 남겨도 이 구간에서는 현재 표기 수정이 후속 토큰의 키와 값으로 전달될 수 없다.
 
 Gemma 채점 전에 중간 블록과 키·값을 새로 만드는 마지막 블록 중 더 앞쪽을 선택하도록 실행기를 정정했다. 0부터 세어 Gemma는 17번에서 14번으로 이동한다. Qwen은 12번을 유지하므로 이미 얻은 출력을 보존한다. 두 모델 모두 모든 방식에서 같은 위치를 사용하며 나머지 실험 조건은 그대로다. Gemma의 실패한 실행 시간은 최종 측정 시간과 구분한다.
+
+### R7097 Qwen의 사례 위치 네 곳에 다른 벡터를 썼다
+
+고정한 379234d8 구현으로 GB10의 12번 블록 직전에 개입했다. 과거 사례를 별도로 인코딩한 3,597토큰과 두 표시 순서를 포함한 단계당 37,268토큰을 처리했다. 정상 사례별 쓰기 크기는 해당 위치 상태의 평균 91.61%였다. 이 크기는 표기 토큰을 바꿀 때 생기는 차이에서 얻은 것으로 이전의 답변 위치 2% 쓰기와 직접 비교할 수 없다. 16단계와 우회 검사를 합해 약 152초 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_tagbank_run.py) · [실험 정보](../research/results/rtm-autoresearch-7097-prefix-repair-tagbank-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7097-prefix-repair-tagbank-qwen.npz)
+
+### R7098 Gemma의 키와 값 재사용 전 블록에서 표기 변경을 확인했다
+
+9492fa56 구현을 사용해 14번 블록을 검사했다. 과거 인코딩 3,795토큰, 두 표시 순서를 포함한 단계당 37,798토큰을 처리했다. 정상 사례별 쓰기 크기는 해당 위치 상태의 평균 111.96%였다. 16단계와 우회 질문을 포함한 재실행은 약 163초였다. 첫 시도 중단 내역은 위의 위치 정정 기록에 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_tagbank_run.py) · [실험 정보](../research/results/rtm-autoresearch-7098-prefix-repair-tagbank-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7098-prefix-repair-tagbank-gemma.npz)
+
+### R7099 문자와 사례별 쓰기 및 직접 계산의 선택을 고정했다
+
+세 번째 쌍의 과거 표기를 반대로 바꾸자 그 쌍의 16문항 중 Qwen 13건, Gemma 16건에서 선택이 바뀌었다. 두 모델 모두 다른 쌍은 그대로였다. 정정 시 전체 후보 로짓과 선택이 복원됐고 우회 질문 24개의 다음 토큰 점수는 전후 같았다. 사례별 쓰기와 공통 벡터의 선택은 128문항 중 각 7건, 8건에서 달랐다.
+
+정확도 채점 전에 실행 횟수를 점검했다. 실제 문자 표기와 표기 전의 중간층 비교를 합친 투표는 서로 다른 두 입력이 필요하다. 사전 등록한 전체 비교는 유지하고, 요청당 두 순서의 순전파 한 번씩만 허용하는 비교에서는 이 투표를 제외한다. 문자열 직접 계산은 모델 순전파를 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_tagbank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7099-prefix-repair-tagbank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7099-prefix-repair-tagbank-policy.npz)
+
+### R7102 과거 출처에 대한 신뢰와 눈앞의 증거를 결합하는 표를 고정했다
+
+도구와 언어가 같은 여덟 요청에서 한 번 더 검사한다. 신뢰도가 불확실한 과거 입력 하나의 표기를 유지할지, 교환할지, 보류할지 정한다. 이전 감사 네 건에서 확인된 일치 수와 현재 일치 여부에 따른 정책 일곱 개를 채점 전에 고정했다. 양쪽 연결에서 반환할 과거 사례와 현재 요청의 실행 결과를 저장했다. 출처의 과거 감사와 향후 오류율은 모의한다.
+
+[계산 코드](../research/evaluations/rtm_repair_sourceaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7102-prefix-repair-sourceaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7102-prefix-repair-sourceaudit-policy.npz)
