@@ -46421,3 +46421,10 @@ R6925의 두 원인을 구분하는 개입을 이번에는 모델 내부에 반�
 [여덟 연산](../research/evaluations/rtm_repair_canary_tools.py)의 새 [영어](../research/evaluations/rtm_repair_canary_en.py)와 [한국어](../research/evaluations/rtm_repair_canary_ko.py) 요청을 만들었다. 기존 모의 기록기에 이 연산을 연결했다. 실제 B 실행 결과의 설정을 읽어 [증거 버퍼](../research/evaluations/rtm_repair_canary_layer.py)에 넣는다. 응답이 바뀌면 정규화한 두 목표의 평균은 0.8과 −5/6이고, 그대로면 0.59와 0.10이다. 학습에서만 요청 대상에 맞춰 평균을 선택한다.
 
 [계산 코드](../research/evaluations/rtm_repair_canary_data.py) · [실험 정보](../research/results/rtm-autoresearch-6933-prefix-repair-canary-data.json) · [원본 배열](../research/results/rtm-autoresearch-6933-prefix-repair-canary-data.npz)
+
+### R6939~6941 사전 등록 · 판독기가 같은 두 부호를 직접 받는 상태에서도 중간 쓰기가 도움이 될까
+
+R6934와 R6935의 결과를 내려받거나 채점하기 전에 추가 비교를 고정한다. 같은 실험 자료를 공유하며 독립 표본으로 세지 않는다. 증거가 내부 경로로만 전달되는 방식과 증거를 판독기에 직접 주는 방식의 차이를 더 좁혀 본다.
+
+- 세 번째 위치를 쓴 벡터와 직접 입력한 u, uz를 함께 써서 [x, dx, d, u, uz]를 같은 벌점으로 학습한다. 그 가중치를 유지하고 세 번째 쓰기만 끄거나 반대 신호를 내부에 쓰는 비교도 한다. 추가 실행은 없으며 원래 판독과 동시에 예측을 고정한다.
+- 두 모델에서 직접 입력을 추가하면 내부만 사용한 원래 방식 이상이지만 세 번째 쓰기 없이 동일 형태로 학습한 대조보다 1%p 이상 높기는 어려울 것으로 예상한다. 고유 이득은 양 모델에서 원래의 직접 대조 전체와 새 쓰기 제거 대조 중 최고보다 1%p 이상 앞서며 기능별 삭제에서도 우세해야 한다. 원래 시험과 같은 조건부 평균으로 채점하고 잠재 설정을 열거해 최대 절대 오차 10⁻¹² 이내를 요구한다.
