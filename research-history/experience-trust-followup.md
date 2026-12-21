@@ -47198,3 +47198,23 @@ R7008에서는 과거와 현재의 모든 표기가 동시에 반대면 대칭�
 도구마다 첫 쌍이 바뀌는 경우와 둘째 쌍이 바뀌는 경우를 네 번씩 실행했다. 64번의 실행 모두 원래 입력을 유지했고 처음과 마지막 출력이 같았다. 변화한 쌍이 정확히 하나이며 지정한 위치와 같음을 확인했다. 이후 보고 위치가 잘못되는 과정은 모의한다. 기준 방식은 첫 현재 반응과 기준 신호만 읽는다. 일반 방식들은 기준 신호를 전혀 쓰지 않는다. 어느 쪽이든 같은 비용을 계산했다. 개발과 별도 언어 시험에서 쓰던 연산 원본을 이용한 민감도 분석이다.
 
 [계산 코드](../research/evaluations/rtm_repair_directionref_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7024-prefix-repair-directionref-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7024-prefix-repair-directionref-policy.npz)
+
+### R7019 세 번역 조건의 Qwen 실행과 토큰 수를 기록했다
+
+GB10에서 113.37초 동안 기존 12번 및 14번 블록을 사용했다. 두 표시 순서를 포함해 원래와 요청만 전환, 설명만 한국어, 동시 변경 순으로 전체 본문은 8,562개, 8,734개, 10,834개, 11,006개의 토큰이었다. 짧은 질문은 각각 7,538개, 7,710개, 9,810개, 9,982개였다. 설정 조합 반복 전의 길이다.
+
+[계산 코드](../research/evaluations/rtm_repair_langpair_run.py) · [실험 정보](../research/results/rtm-autoresearch-7019-prefix-repair-langpair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7019-prefix-repair-langpair-qwen.npz)
+
+### R7020 같은 번역 조건의 Gemma 실행과 토큰 수를 기록했다
+
+GB10에서 255.72초 동안 기존 14번 및 16번 블록을 사용했다. R7019와 같은 순서로 전체 본문의 토큰 수는 8,964개, 9,120개, 11,364개, 11,520개, 짧은 질문은 7,940개, 8,096개, 10,340개, 10,496개였다. 두 모델의 전송 전후 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_langpair_run.py) · [실험 정보](../research/results/rtm-autoresearch-7020-prefix-repair-langpair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7020-prefix-repair-langpair-gemma.npz)
+
+### R7021 변경하지 않은 예측 계수로 네 언어 조합의 결정을 고정했다
+
+원래 문항의 예측 배열을 그대로 두고 세 조건을 추가했다. 모든 조건에서 실제 반전 후 설정 선택이 달라진 횟수는 Qwen 143건, Gemma 113건이었다. 이 중 새 실행은 각각 105건과 82건이다. 도구 선택이 바뀐 횟수는 네 조건에서 총 1건과 4건이었다. 복원 후 설정과 도구가 모두 처음으로 돌아왔다. 일반 우회 검사는 세 조건의 전체 실행 전후에 한 번씩 했다.
+
+모델 판독 고정 전에 본문의 문자 유사도를 점검하면서 문자 차이가 정답 방향과 일치하는 건수도 확인했다. 한국어 요청과 영어 설명에서는 64문항 모두 차이가 0이었고 한국어 설명에 대해서는 56개에서 정답 방향이었다. 이 진단은 독립 채점으로 보지 않는다. R7018의 등록 기준, 계수와 방법 및 문항은 변경하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_langpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7021-prefix-repair-langpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7021-prefix-repair-langpair-policy.npz)
