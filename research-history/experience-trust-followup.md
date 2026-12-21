@@ -49725,3 +49725,9 @@ R7265와 같은 주 분포와 24개 연산 쌍 균등 비중을 적용한다. �
 CSV·누적과 차분·평일·진법·행렬·문자·용량·파일명 연산을 사용했다. 과거 입력 32개와 새 요청 128개에 입력별 두 응답을 합친 480개 문자열은 정규화 후 서로 다르며 앞선 열 시험과 겹치지 않는다. 학습 계수와 일반 질문은 R7225에서 이어받았다.
 
 [계산 코드](../research/evaluations/rtm_repair_reweigh_data.py) · [실험 정보](../research/results/rtm-autoresearch-7270-prefix-repair-reweigh-data.json) · [원본 배열](../research/results/rtm-autoresearch-7270-prefix-repair-reweigh-data.npz)
+
+### R7267 표기 변경과 확률만 사용해 네 가설을 유지할 경로를 고정했다
+
+R7264의 두 모델 예측을 사용했다. 표기 변경은 검사 전과 채택안이 같은지만 비교했다. 네 가설에 준 확률에서 채택안의 확률을 읽었다. 이 두 값만으로 세 조건의 분기를 결정했다. 실제 정오와 답변 점수는 이 단계에서 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_retake_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7267-prefix-repair-retake-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7267-prefix-repair-retake-policy.npz)
