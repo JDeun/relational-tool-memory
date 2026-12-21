@@ -45761,3 +45761,17 @@ R6861은 첫 반전의 빈도를 제공했다. 이제 이전 응답과 검사 �
 선행 검사 선택 49,152개를 검산하고 공개된 24,576개 비트가 해당 위치에만 있는지 확인했다. 1,536개 변화율 추정의 최대 절대 오차는 3.34×10⁻¹⁶ 미만이다. 두 모델의 검사 대상 8,192개와 가능한 응답에 대한 예측 131,072개가 모두 일치했다. 이는 검산의 계산량이다. 독립 추출 단위는 묶음마다 256개 환경이다.
 
 [계산 코드](../research/evaluations/rtm_repair_poolrisk_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6865-prefix-repair-poolrisk-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6865-prefix-repair-poolrisk-verify.npz)
+
+### R6866 같은 선행 결과에서 평가 도구의 변화율만 달리했다
+
+[예측을 먼저 고정한 뒤](https://github.com/JDeun/relational-tool-memory/commit/5ff83504fe8bd6fcfdf1323f6cd5abe76c4535d0) 평가 도구가 앞선 네 도구와 같은 변화율을 가지거나, 별도의 변화율을 가지거나, 정반대일 때를 계산했다. 기존 응답표를 다시 실행해 일치 여부를 확인했다. 평가에서 한 기능의 검사 입력과 다른 기능의 예측 입력을 구분했다. 모든 설정의 확률을 합산한 미검사 기능의 문자열 적중률은 별도 부호 기댓값 계산과 오차 2.23×10⁻¹⁶ 이내로 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_poolrisk_score.py) · [실험 정보](../research/results/rtm-autoresearch-6866-prefix-repair-poolrisk-score.json) · [원본 배열](../research/results/rtm-autoresearch-6866-prefix-repair-poolrisk-score.npz)
+
+### R6867 변화율을 숨겨도 두 집단이 함께 움직이면 도움이 됐고 반대로 움직이면 손실이 컸다
+
+변화율을 공유할 때 가설 차이가 큰 여덟 사례를 검사한 뒤 평가 도구의 미검사 출력을 맞힐 기댓값은 첫 묶음 Qwen 73.36%, Gemma 73.20%, 둘째 묶음 62.39%, 62.30%였다. 가장 좋은 고정값과의 차이는 순서대로 +13.73, +13.60, +6.01, +5.91%p였고 환경별 재표집 95% 구간 하한은 +11.26, +11.16, +4.71, +4.63%p였다. 네 칸 모두 변화율 추정 기준을 넘었다.
+
+같은 예산을 다르게 배분한 대조 중 높은 값과의 차이는 각각 +0.88, +0.90, +0.47, +0.35%p였고 구간 하한이 모두 음수였다. 검사 대상을 고르는 방식 자체의 이득은 입증하지 못했다. 변화율이 독립이면 가장 좋은 고정값보다 0.79~3.68%p 낮고, 정반대면 7.96~19.41%p 낮았다. 세 조건에서 두 모델과 도구의 관측은 같고 평가 정답의 분포만 다르다. 같은 변화율이라는 가정 없이 공통 적용하는 방안은 기각했다. 우선순위는 기존 두 모델에서 읽었고 변화율은 직접 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_poolrisk_decision.py) · [실험 정보](../research/results/rtm-autoresearch-6867-prefix-repair-poolrisk-decision.json) · [원본 배열](../research/results/rtm-autoresearch-6867-prefix-repair-poolrisk-decision.npz)
