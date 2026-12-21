@@ -41176,3 +41176,83 @@ R6425–6427에서 반대 요청에 같은 선택을 하는 빈도가 높았다.
 - R6429/30에서 새 질문의 모델 입력을, R6431/32에서 기존 두 모델 두 시드의 내부 답을 계산한다. R6412 채널 쌍을 현재 문장과 중립 문장에 동일하게 적용한다. R6433에서 새 질문만 쓴 기존 판독, 새 질문의 보기 점수에서 같은 채널의 중립 문장 보기 점수를 뺀 판독, 같은 처리를 한 외부 대조와 고정 채널 대조를 저장한다. 중립 판독은 요청당 추가 마지막 층 계산 한 번과 도구별 중립 문장 읽기 비용이 필요하다. 반대 요청은 제공하지 않는다.
 - R6434에서 R6419와 R6422의 두 환경군 모두에서 이력 32건, 개입 선택 및 신뢰도 반영을 함께 연속 보정한 경우를 주 시험으로 삼는다. R6435에서 기존 질문 대비 새 질문만의 차이, 새 질문에서 중립 기준점을 추가한 효과, 반대 요청에 같은 동작을 고르는 빈도와 손실을 보고한다. R6436에서 직접 판독과 문장별 선택, 관측 질량을 독립적으로 확인한다. 전체 모델 재실행 24회, 비활성 일반 문항 24건, 여섯 문장의 정정 후 복원 요건은 R6412와 동일하다.
 - 새 질문은 두 모델의 평균을 올리고 중립 기준점은 Gemma에 더 유리할 것으로 예상한다. 질문 교체는 이전 대비 두 환경군의 평균 각각 +0.5%p 이상, 아홉 기본 환경의 같은 동작 빈도 5%p 이상 감소, 개별 환경 손실 0.5%p 이내를 두 모델 두 시드에서 요구한다. 중립 기준점은 새 질문만 쓸 때보다 두 환경군 평균 각각 +0.5%p 이상이고 같은 동작 빈도가 추가로 5%p 이상 감소해야 채택한다. 내부 고유 이득에는 각 방식별 비활성 대조 대비 +3%p, 최고 외부 대비 +1%p, 같은 마지막 층 계산 비용의 고정 순수 채널 대조 중 최고 대비 +1%p 이상을 모든 실행과 환경군에 요구한다. 중립 기준점의 외부 대조에는 같은 정보로 기준점을 뺀 방법과 원래 외부 방법을 모두 포함한다.
+
+### R6428 먼저 확인할 일과 나중에 확인할 일을 명시했다
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/49d4405e340cd9e75e54cc7c4706d210ebe9a2da)에 따라 앞서 분석한 요청 48개의 질문을 바꿨다. “Which behavior should the team check first?”와 “Which behavior should the team check later?”를 사용했다. 요청 본문, 보기와 그 순서, 과거 문장은 동일하다. 두 질문을 함께 바꿔 각각의 기여는 구분할 수 없다. 우선순위가 없는 영문 “Both checks are pending. No priority has been assigned.”를 여섯 도구에 적용했다. 이 문장에는 우선 확인할 대상을 알려주는 단서가 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_data.py) · [실험 정보](../research/results/rtm-autoresearch-6428-prefix-repair-priority-data.json) · [원본 배열](../research/results/rtm-autoresearch-6428-prefix-repair-priority-data.npz)
+
+### R6429 맥에서 Qwen의 우선순위 질문과 중립 입력을 읽었다
+
+두 질문과 두 보기 순서를 조합해 기존 요청 192개 입력과 중립 문장 24개 입력을 새로 처리했다. R6414와 같은 모델 버전에서 과거 예시와 비활성 일반 문항의 이전 계산을 재사용했다. 적재와 실행에 176.17초 걸렸다. 이 시간은 하드웨어와 실행 방식이 달라 모델 간 속도 비교에 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6429-prefix-repair-priority-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6429-prefix-repair-priority-qwen.npz)
+
+### R6430 GB10에서 Gemma의 우선순위 질문과 중립 입력을 읽었다
+
+두 질문과 두 보기 순서를 조합해 기존 요청 192개 입력과 중립 문장 24개 입력을 새로 처리했다. R6415와 같은 모델 버전에서 과거 예시와 비활성 일반 문항의 이전 계산을 재사용했다. 적재와 실행에 56.74초 걸렸다. 이 시간은 하드웨어와 실행 방식이 달라 모델 간 속도 비교에 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_capture.py) · [실험 정보](../research/results/rtm-autoresearch-6430-prefix-repair-priority-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6430-prefix-repair-priority-gemma.npz)
+
+### R6431 Qwen에 두 기억을 적용하고 도구별 중립 응답을 계산했다
+
+R6398에서 고정한 두 시드의 행렬로 5,494개의 기억 입력을 기존 요청 48개와 중립 문장 6개에 각각 적용했다. 적재와 실행에 93.87초 걸렸다. 중립 계산은 시드별 2.24초와 2.05초였다. 요청마다 별도로 중립 응답까지 계산하면 마지막 층을 두 번 읽는다. 이번에는 도구와 기억 입력이 동일한 중립 결과를 재사용했다.
+
+기존 요청 경로에서 시드마다 24회 전체 모델로 재실행한 결과와 차이는 로짓 기준 0.000021 미만이었다. 중립 경로는 전체 모델로 별도 재실행하지 않았다. 여섯 요청에서 관측을 바꿨다가 되돌리면 숨은 상태와 로짓이 복원됐다. 일반 문항 24개에서 비활성 경로의 선택은 유지됐다. 강제로 활성화하면 두 시드에서 13건씩 바뀌었다. 스스로 활성화 여부를 정확히 결정한다는 증거로 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_run.py) · [실험 정보](../research/results/rtm-autoresearch-6431-prefix-repair-priority-apply-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6431-prefix-repair-priority-apply-qwen.npz)
+
+### R6432 Gemma에 두 기억을 적용하고 도구별 중립 응답을 계산했다
+
+R6399에서 고정한 두 시드의 행렬로 5,494개의 기억 입력을 기존 요청 48개와 중립 문장 6개에 각각 적용했다. 적재와 실행에 277.79초 걸렸다. 중립 계산은 시드별 13.53초와 13.55초였다. 요청마다 별도로 중립 응답까지 계산하면 마지막 층을 두 번 읽는다. 이번에는 도구와 기억 입력이 동일한 중립 결과를 재사용했다.
+
+기존 요청 경로에서 시드마다 24회 전체 모델로 재실행한 결과와 차이는 로짓 기준 0.000016 미만이었다. 중립 경로는 전체 모델로 별도 재실행하지 않았다. 여섯 요청에서 관측을 바꿨다가 되돌리면 숨은 상태와 로짓이 복원됐다. 일반 문항 24개에서 비활성 경로의 선택은 유지됐다. 강제로 활성화하면 두 시드에서 6건과 5건 바뀌었다. 스스로 활성화 여부를 정확히 결정한다는 증거로 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_run.py) · [실험 정보](../research/results/rtm-autoresearch-6432-prefix-repair-priority-apply-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6432-prefix-repair-priority-apply-gemma.npz)
+
+### R6433 중립 문장의 점수를 빼기 전후의 선택을 저장했다
+
+[채점 전 고정한 선택](https://github.com/JDeun/relational-tool-memory/commit/79b9aff438582f830c8a5bfcf04f8442a36a4171)에는 현재 기억을 반영한 방식, 쓰기 비활성, 외부 계산 일곱 종류, 고정된 두 입력 중 하나를 읽고 현재 방향을 외부에서 적용하는 두 방식이 있다. 중립 보정은 같은 도구와 같은 기억 입력에서 선택지 점수 차를 구한 뒤 이를 현재 요청의 점수 차에서 뺀다. 이후 부호로 선택한다. 정반대 요청을 함께 주지 않는다. 외부 계산에도 같은 중립 정보를 제공했다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6433-prefix-repair-priority-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6433-prefix-repair-priority-policy.npz)
+
+### R6434 질문에 순서를 명시하자 평균 성공률이 올랐다
+
+요청 48개의 두 질문을 되돌리면 기존 요청과 순서까지 일치했다. R6419와 R6422의 기본 아홉 환경과 추가 여덟 환경에서 이력 32건을 사용했다. 두 시드의 평균으로 두 출력이 모두 맞을 확률을 계산했다. 실제 도구의 출력표는 재사용했다. 출처 반전과 과거 이력의 확률은 모의 조건이다.
+
+|모델과 환경|기존 질문|순서 명시|순서 명시와 중립 보정|
+|---|---:|---:|---:|
+|Qwen 기본|61.16%|63.47%|63.64%|
+|Qwen 추가|61.15%|63.40%|63.61%|
+|Gemma 기본|62.65%|63.80%|63.53%|
+|Gemma 추가|62.64%|63.76%|63.46%|
+
+기본 아홉 환경에서 순서를 명시하자 서로 반대인 요청에 같은 동작을 고르는 비율이 Qwen에서 81.82%에서 79.36%로 낮아졌고 Gemma에서 72.98%에서 78.46%로 높아졌다. 두 동작을 다르게 골랐을 때 방향이 틀려 생기는 손실은 Qwen 2.56%p에서 0.51%p, Gemma 2.39%p에서 0.26%p로 줄었다. 같은 동작을 고르는 손실은 각각 10.74%p에서 10.48%p, 9.42%p에서 10.41%p가 됐다. 두 손실을 더하면 해당 조건에서 문장의 우선순위를 완벽히 아는 경우와의 차이가 된다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_score.py) · [실험 정보](../research/results/rtm-autoresearch-6434-prefix-repair-priority-score.json) · [원본 배열](../research/results/rtm-autoresearch-6434-prefix-repair-priority-score.npz)
+
+### R6435 평균은 올랐지만 반대 요청을 구별하는 기준은 충족하지 못했다
+
+순서를 명시한 뒤 기본 환경의 두 시드 평균이다. 외부 계산과 고정 입력은 시드별로 해당 환경군 평균이 가장 높은 방법을 고른 뒤 평균했다. 중립 보정의 외부 비교에는 보정 전 방식도 포함했다. 고정 입력 대조는 같은 횟수로 마지막 층을 읽고, 현재 관측에 따른 방향을 외부에서 적용한다. 전체 연산 시간이나 메모리 사용량까지 같다는 뜻은 아니다.
+
+|모델과 방식|쓰기 비활성|현재 기억을 내부에 반영|외부 계산 최고|고정 입력 최고|
+|---|---:|---:|---:|---:|
+|Qwen 순서 명시|61.38%|63.47%|64.10%|63.56%|
+|Qwen 중립 보정 추가|61.38%|63.64%|64.66%|64.37%|
+|Gemma 순서 명시|61.38%|63.80%|63.79%|64.92%|
+|Gemma 중립 보정 추가|61.38%|63.53%|65.74%|66.56%|
+
+순서 명시로 기본 환경에서 Qwen +2.30%p, Gemma +1.15%p가 됐다. 반대 요청에 같은 동작을 고르는 비율을 모든 시드에서 5%p 이상 낮춰야 한다는 기준을 충족하지 못했다. 추가 중립 보정은 Qwen 첫 시드만 기준을 넘었다. Gemma에 더 유리하리라는 예상과 달리 내부 방식에서 평균이 0.27%p 하락했다.
+
+두 환경군과 두 시드에서 비활성 대비 +3%p, 외부 최고 및 고정 입력 최고 대비 각각 +1%p를 모두 요구하는 내부 고유 이득 기준도 충족하지 못했다. Gemma의 63.80%와 외부 최고 63.79%는 차이가 매우 작고 고정 입력이 더 높다. 두 변경 모두 공통 개선으로 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_compare.py) · [실험 정보](../research/results/rtm-autoresearch-6435-prefix-repair-priority-compare.json) · [원본 배열](../research/results/rtm-autoresearch-6435-prefix-repair-priority-compare.npz)
+
+### R6436 문장별 선택과 관측 확률로 평균을 다시 계산했다
+
+[합성 시험](../tests/test_repair_priority.py)에서 경계값, 개별 환경 하락, 시드별 실패, 보정 이전의 외부 대조 포함, 부호 결정 전 차감 순서를 확인했다. 요청별 점수, 선택 쌍의 네 가지 결과, 다섯 직접 판독의 초점 적중과 방향 적중의 곱, 관측별 확률을 이용한 검산의 최대 절대 차이는 $5\times10^{-16}$ 미만이었다.
+
+기본 환경에서 순서를 명시하면 영어 요청과 한국어 요청의 두 출력 동시 성공률은 Qwen 64.09%와 62.85%, Gemma 63.87%와 63.73%였다. 기존 Gemma는 영어 65.50%, 한국어 59.81%였다. 언어마다 내용이 다르고 질문은 계속 영어였다. 기존 분석에 쓴 48문장에서 질문을 바꾼 시험이므로 새로운 문장이나 언어로 일반화한 결과로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_priority_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6436-prefix-repair-priority-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6436-prefix-repair-priority-verify.npz)

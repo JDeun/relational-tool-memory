@@ -6112,6 +6112,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [검증 기록](experience-trust-followup.md#r6427-선택-쌍의-네-가지-경우로-손실-분해를-검산했다)에서 손실 분해의 검산을 확인한다.
 
+## R6428 먼저 확인할 일과 나중에 확인할 일을 명시했다
+
+[검증 기록](experience-trust-followup.md#r6428-먼저-확인할-일과-나중에-확인할-일을-명시했다)에서 질문만 바뀌었는지 확인한다.
+
+## R6429 맥에서 Qwen의 우선순위 질문과 중립 입력을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6429-맥에서-qwen의-우선순위-질문과-중립-입력을-읽었다)에서 모델 버전과 입력 순서를 확인한다.
+
+## R6430 GB10에서 Gemma의 우선순위 질문과 중립 입력을 읽었다
+
+[검증 기록](experience-trust-followup.md#r6430-gb10에서-gemma의-우선순위-질문과-중립-입력을-읽었다)에서 모델 버전과 입력 순서를 확인한다.
+
+## R6431 Qwen에 두 기억을 적용하고 도구별 중립 응답을 계산했다
+
+[검증 기록](experience-trust-followup.md#r6431-qwen에-두-기억을-적용하고-도구별-중립-응답을-계산했다)에서 마지막 층 계산과 비활성 대조를 확인한다.
+
+## R6432 Gemma에 두 기억을 적용하고 도구별 중립 응답을 계산했다
+
+[검증 기록](experience-trust-followup.md#r6432-gemma에-두-기억을-적용하고-도구별-중립-응답을-계산했다)에서 마지막 층 계산과 비활성 대조를 확인한다.
+
+## R6433 중립 문장의 점수를 빼기 전후의 선택을 저장했다
+
+[검증 기록](experience-trust-followup.md#r6433-중립-문장의-점수를-빼기-전후의-선택을-저장했다)에서 보정 순서와 외부 대조를 확인한다.
+
+## R6434 질문에 순서를 명시하자 평균 성공률이 올랐다
+
+[검증 기록](experience-trust-followup.md#r6434-질문에-순서를-명시하자-평균-성공률이-올랐다)에서 성공률과 같은 선택의 손실을 확인한다.
+
+## R6435 평균은 올랐지만 반대 요청을 구별하는 기준은 충족하지 못했다
+
+[검증 기록](experience-trust-followup.md#r6435-평균은-올랐지만-반대-요청을-구별하는-기준은-충족하지-못했다)에서 사전에 정한 네 가지 판정을 확인한다.
+
+## R6436 문장별 선택과 관측 확률로 평균을 다시 계산했다
+
+[검증 기록](experience-trust-followup.md#r6436-문장별-선택과-관측-확률로-평균을-다시-계산했다)에서 문장별 평균과 관측별 확률을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -8296,6 +8332,15 @@ python research/evaluations/rtm_repair_reweight_check.py
 python research/evaluations/rtm_repair_reweight_opposite.py
 python research/evaluations/rtm_repair_reweight_rank.py
 python research/evaluations/rtm_repair_reweight_proof.py
+python research/evaluations/rtm_repair_priority_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_priority_capture.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_priority_capture.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_priority_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_priority_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_priority_policy.py
+python research/evaluations/rtm_repair_priority_score.py
+python research/evaluations/rtm_repair_priority_compare.py
+python research/evaluations/rtm_repair_priority_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
