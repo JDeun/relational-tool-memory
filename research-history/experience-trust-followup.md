@@ -47595,3 +47595,23 @@ R7041에서 연결 방향만으로 두 고정 상태 중 하나를 고르면 대
 [내부 계층](../research/evaluations/rtm_repair_casewrite_layer.py)은 각 과거 요청의 키와 답변 상태를 함께 보존한다. 해당 기능 쌍과 언어에서 네 사례를 두 기능으로 묶어 새 요청과의 관계를 계산한다. 쓰기 축은 다른 일곱 쌍의 사례 56개에서 배우므로 한 쌍의 기록을 정정해도 그 쌍의 쓰기 축은 바뀌지 않는다. 모델의 가중치는 갱신하지 않는다. [실행기](../research/evaluations/rtm_repair_casewrite_run.py)는 시험 문항에서는 기능 쌍과 언어만 계층에 전달하며 요청과 답변 위치의 실제 상태를 읽는다. 글만 보고 고를 때와 기억을 쓸 때 모두 동일한 본문의 두 표시 순서를 사용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_casewrite_data.py) · [실험 정보](../research/results/rtm-autoresearch-7051-prefix-repair-casewrite-data.json) · [원본 배열](../research/results/rtm-autoresearch-7051-prefix-repair-casewrite-data.npz)
+
+### R7052 Qwen에 이전 요청과 성공 기능을 기록하다
+
+GB10에서 22번 블록에 들어갈 때 답변 상태를 수정했다. 과거 두 순서에 8,922토큰, 시험 한 조건에 8,084토큰, 다섯 조건에 40,420토큰을 사용했다. 우회 검사는 74토큰이었다. 전체 측정 시간은 21.25초다. 사례 쓰기는 원래 답변 상태 크기 대비 평균 0.77%, 최대 1.84%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_casewrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-7052-prefix-repair-casewrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7052-prefix-repair-casewrite-qwen.npz)
+
+### R7053 Gemma에 같은 사례와 정정을 적용하다
+
+33번 블록에서 평균 0.85%, 최대 2.00% 크기로 썼다. 과거 9,106토큰, 시험 한 조건 8,268토큰, 다섯 조건 41,340토큰, 우회 검사 88토큰을 사용했다. 전체 측정 시간은 52.48초다. 두 모델의 시간 모두 여러 대조와 복원을 포함하므로 한 번 요청의 지연 시간으로 읽을 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_casewrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-7053-prefix-repair-casewrite-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7053-prefix-repair-casewrite-gemma.npz)
+
+### R7054 기능 판독 아홉 가지를 채점 전에 고정하다
+
+같은 문자 보정에서 쓰기를 켜면 Qwen은 64개 중 6개, Gemma는 10개 선택이 달라졌다. 사례의 기능 표기를 뒤집으면 각각 16개와 19개가 바뀌었다. 원본을 다시 쓰자 두 모델 모두 로짓 최대 오차와 선택 변화가 0이었다. 우회 질문 여섯 개에서도 변화가 없었다. 이는 제한된 복원 검사다.
+
+모든 방식에 시험당 최대 두 순서의 모델 출력을 허용한다. 관계 점수는 같은 키를 공유한다. 내부 방식은 사례별 벡터 정규화와 중심 계산, 다른 일곱 쌍에서 구한 방향을 이용한 답변 벡터 덧셈이 필요하다. 직접 회귀는 같은 과거 기록 중 56개로 세 계수를 맞춘다. 두 방식의 총 연산량이나 지연이 정확히 같다고 가정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_casewrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7054-prefix-repair-casewrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7054-prefix-repair-casewrite-policy.npz)

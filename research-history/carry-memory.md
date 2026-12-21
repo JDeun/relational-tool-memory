@@ -8608,6 +8608,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7051-과거에-처리한-요청과-새-요청으로-내부-기억을-만드는-절차를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7052 Qwen에 이전 요청과 성공 기능을 기록하다
+
+[실험 기록](experience-trust-followup.md#r7052-qwen에-이전-요청과-성공-기능을-기록하다)에서 입력과 검증 범위를 확인한다.
+
+## R7053 Gemma에 같은 사례와 정정을 적용하다
+
+[실험 기록](experience-trust-followup.md#r7053-gemma에-같은-사례와-정정을-적용하다)에서 입력과 검증 범위를 확인한다.
+
+## R7054 기능 판독 아홉 가지를 채점 전에 고정하다
+
+[실험 기록](experience-trust-followup.md#r7054-기능-판독-아홉-가지를-채점-전에-고정하다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -11276,6 +11288,9 @@ python research/evaluations/rtm_repair_reproduce.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_aliasbind_run.py qwen "$QWEN_DIR" research/results "$NEW_ALIAS_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_aliasbind_run.py gemma "$GEMMA_DIR" research/results "$NEW_ALIAS_GEMMA_OUT"
 python research/evaluations/rtm_repair_casewrite_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_casewrite_run.py qwen "$QWEN_DIR" research/results "$NEW_CASE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_casewrite_run.py gemma "$GEMMA_DIR" research/results "$NEW_CASE_GEMMA_OUT"
+python research/evaluations/rtm_repair_casewrite_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
