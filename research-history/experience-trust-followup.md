@@ -46165,3 +46165,29 @@ GB10에서 Gemma 4 E2B의 0부터 센 14번 블록에 상대 크기 1%로 썼다
 다섯 방식 모두에서 두 표시 순서가 가리키는 도구가 다르거나 동점이면 신뢰도가 더 높은 쪽을 고르도록 했다. 두 설정이 같으면 공통 값을 쓴다. 추가 모델 실행 없이 강한 쪽을 바꾼 두 배정의 모든 응답을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_dispatchgate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6904-prefix-repair-dispatchgate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6904-prefix-repair-dispatchgate-policy.npz)
+
+### R6902 두 설정이 다를 때 요청에 맞는 쪽을 가려내는 성능이 부족했다
+
+세 관계의 기대 적중률은 Qwen 64.14%, Gemma 61.41%였다. 두 모델에서 쓰기 제거는 50%다. 최고 대조는 각각 설정을 글로 준 방식 66.88%와 강한 검사를 그대로 쓰는 방식 65.00%였다. 내부 쓰기가 최고 대조에 2.74%p, 3.59%p 뒤졌다. 한 도구가 후보로 등장한 모든 요청을 뺀 여섯 경우에도 모두 뒤졌다. 두 설정이 다를 때 요청한 도구의 기록을 고른 비율은 31/48, 25/48이었다. 관계 보정 자체의 효과는 유지와 반전에서 각각 +0.86%p와 +0.70%p였고, 독립에서는 −0.47%p와 −0.38%p였다. 직접 계산보다 1%p 앞선다는 채택 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_dispatch_score.py) · [실험 정보](../research/results/rtm-autoresearch-6902-prefix-repair-dispatch-score.json) · [원본 배열](../research/results/rtm-autoresearch-6902-prefix-repair-dispatch-score.npz)
+
+### R6903 입력 문장에서 요청 대상을 복원하고 이력의 확률을 분수로 검산했다
+
+정답 순열을 쓰지 않고 두 언어의 표현에서 대상 도구를 독립적으로 찾았다. 네 가지 목표 설정과 네 가지 관측을 정수 가중치로 열거하고 과거와 현재의 검사 횟수 분포를 유리수로 누적했다. 10,368개 기대 적중률의 최대 절대 차이는 2.23×10⁻¹⁶ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_dispatch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6903-prefix-repair-dispatch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6903-prefix-repair-dispatch-verify.npz)
+
+### R6905 순서가 달라도 같은 답일 때만 믿으면 Gemma는 오르고 Qwen은 소폭 내렸다
+
+두 설정이 다를 때 두 순서 모두 같은 도구를 가리킨 내부 판정은 Qwen 28/48건, Gemma 15/48건이었다. 불일치나 동점에 강한 검사를 쓰자 기대 적중률은 64.01%와 64.42%가 됐다. 변화는 −0.14%p와 +3.01%p로 두 모델 모두 1%p 이상 오른다는 예측이 틀렸다. 기존 대조와 같은 변경을 적용한 대조를 모두 포함한 최고치는 66.88%와 66.46%였다. 도구 하나씩을 제외해도 내부 판독이 더 좋은 경우는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_dispatchgate_score.py) · [실험 정보](../research/results/rtm-autoresearch-6905-prefix-repair-dispatchgate-score.json) · [원본 배열](../research/results/rtm-autoresearch-6905-prefix-repair-dispatchgate-score.npz)
+
+### R6906 두 이진 설정의 계수로 점수를 재구성하고 단일 실행의 편향을 확인했다
+
+두 부호의 선형 성분과 목표와의 상관만 써서 두 실험의 기대 적중률 16,128개를 검산했다. 최대 차이는 1.12×10⁻¹⁶ 미만이었고 부호 반전 차분 점수의 재구성 오차는 1.39×10⁻¹⁷ 미만이었다. 새 요청의 계수를 얻는 모델 실행은 여전히 필요하다.
+
+사후에 원시 출력을 점검했다. 내부 쓰기는 양쪽 모두 384/384회 A를 골랐다. 설정을 글로 주면 Qwen은 383/384회, Gemma는 384/384회 A였다. 모델마다 한 요청에서 실시한 정정 실험에서 네 경우 중 둘의 로짓 차이가 변했고 복원됐다. 원시 선택이 바뀐 경우는 없었다. 보고한 적중률은 부호 차분과 순서 평균을 포함한 판독으로 얻었다.
+
+[계산 코드](../research/evaluations/rtm_repair_dispatchgate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-6906-prefix-repair-dispatchgate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-6906-prefix-repair-dispatchgate-verify.npz)

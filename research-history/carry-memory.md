@@ -8008,9 +8008,25 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r6901-설정-네-조합의-답을-고정하고-틀린-기록을-되돌려-출력을-확인했다)에서 입력과 검증 범위를 확인한다.
 
+## R6902 두 설정이 다를 때 요청에 맞는 쪽을 가려내는 성능이 부족했다
+
+[실험 기록](experience-trust-followup.md#r6902-두-설정이-다를-때-요청에-맞는-쪽을-가려내는-성능이-부족했다)에서 입력과 검증 범위를 확인한다.
+
+## R6903 입력 문장에서 요청 대상을 복원하고 이력의 확률을 분수로 검산했다
+
+[실험 기록](experience-trust-followup.md#r6903-입력-문장에서-요청-대상을-복원하고-이력의-확률을-분수로-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## R6904 표시 순서를 바꾼 두 판정이 다르면 강한 검사로 돌아가는 답을 고정했다
 
 [실험 기록](experience-trust-followup.md#r6904-표시-순서를-바꾼-두-판정이-다르면-강한-검사로-돌아가는-답을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R6905 순서가 달라도 같은 답일 때만 믿으면 Gemma는 오르고 Qwen은 소폭 내렸다
+
+[실험 기록](experience-trust-followup.md#r6905-순서가-달라도-같은-답일-때만-믿으면-gemma는-오르고-qwen은-소폭-내렸다)에서 입력과 검증 범위를 확인한다.
+
+## R6906 두 이진 설정의 계수로 점수를 재구성하고 단일 실행의 편향을 확인했다
+
+[실험 기록](experience-trust-followup.md#r6906-두-이진-설정의-계수로-점수를-재구성하고-단일-실행의-편향을-확인했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -10647,17 +10663,14 @@ python research/evaluations/rtm_repair_riskwrite_decision.py
 python research/evaluations/rtm_repair_gramread_cache.py
 python research/evaluations/rtm_repair_gramread_policy.py
 python research/evaluations/rtm_repair_gramread_verify.py
-# Recompute R6879–6897 without modifying committed files.
+# Recompute R6879–6906 without modifying committed files.
 python research/evaluations/rtm_repair_reproduce.py
 # Optional frozen model captures. Use separate empty output folders.
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_binding_run.py gemma "$GEMMA_DIR" research/results "$NEW_GEMMA_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_strength_run.py "$GEMMA_DIR" research/results "$NEW_STRENGTH_OUT"
-python research/evaluations/rtm_repair_dispatch_data.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dispatch_run.py qwen "$QWEN_DIR" research/results "$NEW_OUTPUT"
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dispatch_run.py gemma "$GEMMA_DIR" research/results "$NEW_OUTPUT"
-python research/evaluations/rtm_repair_dispatch_policy.py
-python research/evaluations/rtm_repair_dispatchgate_policy.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dispatch_run.py qwen "$QWEN_DIR" research/results "$NEW_DISPATCH_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_dispatch_run.py gemma "$GEMMA_DIR" research/results "$NEW_DISPATCH_GEMMA_OUT"
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

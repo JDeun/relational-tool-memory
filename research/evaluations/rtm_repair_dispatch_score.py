@@ -6,8 +6,8 @@ import numpy as np
 import rtm_repair_dispatch_data as src
 
 io, PINS, REG = src.io, src.PINS, src.REG
-LOCK = "PENDING_HASH"
-COMMIT = "PENDING_COMMIT"
+LOCK = "52be87bb654f722cd0d600e68cb67e76b9bf8b7099d0e2b613d29c8a71effab9"
+COMMIT = "094ec7c5e73ccf89d4899b7097c49bb940c44875"
 DEST = src.file(6902, "score")
 MODES = ("trusted", "own", "wrong", "restored")
 CASES = ("same", "independent", "opposite")

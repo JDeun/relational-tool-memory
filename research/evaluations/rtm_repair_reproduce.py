@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–6897 from the three frozen backbone captures."""
+"""Read-only replay of R6879–6906 from the five frozen backbone captures."""
 
 import json
 from importlib import import_module
@@ -14,8 +14,10 @@ ROUNDS = (
     ("losslimit", ("policy", "verify")),
     ("uncertain", ("policy", "verify")),
     ("historycap", ("policy", "verify")),
+    ("dispatch", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("dispatchgate", ("policy", "score", "verify")),
 )
-CAPTURES = {6880, 6881, 6885}
+CAPTURES = {6880, 6881, 6885, 6899, 6900}
 
 
 def compare(saved, computed):
