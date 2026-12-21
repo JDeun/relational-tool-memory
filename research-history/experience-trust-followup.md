@@ -46720,3 +46720,21 @@ A와 D에서 내부 판독의 최종 설정 적중률은 공통 오류를 고려
 두 경로에서 변경 전, 반복, 편집, 정정 후 응답을 저장했다. 8개 연산과 2개 경로, 2개 원인, 활성 여부를 모두 조합했다. 모의 활성 비율을 4/7로 맞춰 원인을 모르는 단일 개입의 반응 확률이 두 경로 모두 2/7이 됐다. 새 문항 64개는 R6933과 R6948의 128개 문항과 겹치는 문장이 없다.
 
 [계산 코드](../research/evaluations/rtm_repair_anchorway_data.py) · [실험 정보](../research/results/rtm-autoresearch-6967-prefix-repair-anchorway-data.json) · [원본 배열](../research/results/rtm-autoresearch-6967-prefix-repair-anchorway-data.npz)
+
+### R6968 Qwen에서 새 64문항에 두 표시 순서의 증거를 반대 방향으로 기록했다
+
+GB10 CUDA에서 45.11초가 걸렸다. 12번 블록에서 세 위치에 기록하고 14번 블록에서 두 축을 읽었다. 개입 신호 두 방향과 모든 표시 순서 및 관측값에 대한 1,024행, 제거 대조와 일반 질문 우회, 문항별 두 순서의 손상 및 복원 실행을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchorway_run.py) · [실험 정보](../research/results/rtm-autoresearch-6968-prefix-repair-anchorway-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-6968-prefix-repair-anchorway-qwen.npz)
+
+### R6969 Gemma에서 같은 쓰기와 정정 절차를 새 문항에 실행했다
+
+GB10 CUDA에서 104.69초가 걸렸다. 14번 블록에서 기록하고 16번 블록에서 읽었다. 공유 블록에서 중간 문장을 유지했다. 각 모델의 결과 전송 전후에 원본과 메타데이터 해시를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchorway_run.py) · [실험 정보](../research/results/rtm-autoresearch-6969-prefix-repair-anchorway-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-6969-prefix-repair-anchorway-gemma.npz)
+
+### R6970 경로를 추정한 세 경우와 열세 가지 판독의 예측을 고정했다
+
+캐시 경로를 기준으로 실제 버퍼에서 개입 부호를 반대로 썼을 때 64문항 중 Qwen 30개, Gemma 35개에서 선택이 바뀌었다. 정정 후 중간 판독과 최종 점수 및 선택이 모두 돌아왔다. 우회 일반 질문 여섯 건도 변화가 없었다. 전체 조건 배열과 실제 정정 실행의 최종 선택이 같았으며 점수 차이는 0.000022 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_anchorway_policy.py) · [실험 정보](../research/results/rtm-autoresearch-6970-prefix-repair-anchorway-policy.json) · [원본 배열](../research/results/rtm-autoresearch-6970-prefix-repair-anchorway-policy.npz)
