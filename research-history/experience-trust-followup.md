@@ -51459,3 +51459,21 @@ R7464~7465의 정답률을 확인하기 전에 후속 반증 시험을 고정한
 첫 번째 실험을 채점하기 전 1·5·9·13·17·21·25·29번의 세 호출과 지시문을 선택했다. 표시는 512개다. 헤더 변경이 정확히 두 토큰의 교환인지, 원래 헤더를 재구성하면 이전 표시와 같은지 점검한다. 이름을 직접 물을 때에는 값과 보기 후보를 모두 빼고 지시문과 F·S 이름 선택지만 제시한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoswap_data.py) · [실험 정보](../research/results/rtm-autoresearch-7469-prefix-repair-memoswap-data.json) · [원본 배열](../research/results/rtm-autoresearch-7469-prefix-repair-memoswap-data.npz)
+
+### R7464 Qwen에서 표시 4,096개의 편집 전 상태와 두 세계를 저장했다
+
+GB10에서 263,584토큰을 처리했다. 각 표시의 편집 전 마지막 MLP 입력은 1,024차원이다. 기억을 쓰지 않은 마지막 층을 다시 계산했을 때 두 보기 로짓의 최대 절댓값 오차는 약 0.0000105였다. 지시를 맞바꾼 표시의 토큰 빈도가 같은지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoroute_run.py) · [실험 정보](../research/results/rtm-autoresearch-7464-prefix-repair-memoroute-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7464-prefix-repair-memoroute-qwen.npz)
+
+### R7465 Gemma에서 같은 출처 판단 과제를 기록했다
+
+표시 4,096개에 269,120토큰을 사용했다. 편집 전 상태는 1,536차원이다. 두 보기의 편집 전 계산과 재계산은 일치했다. 두 백본 모두 동일한 두 세계에 대해 편집 전 상태를 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoroute_run.py) · [실험 정보](../research/results/rtm-autoresearch-7465-prefix-repair-memoroute-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7465-prefix-repair-memoroute-gemma.npz)
+
+### R7466 어느 결과를 쓸지 정하는 가중치와 여덟 가지 선택을 고정했다
+
+과거 32쌍에서만 두 표시의 평균 내부 상태로 선형 판별기를 학습했다. 문자 빈도 비교는 서로 다른 지시문 16개로 적합했다. 같은 정규화 계수라도 훈련 행 수가 달라 실질 정규화 강도까지 같지는 않다. 채점 전 각 모델의 계수와 새 지시문의 점수, 32쌍의 두 세계에서 내린 선택을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7466-prefix-repair-memoroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7466-prefix-repair-memoroute-policy.npz)
