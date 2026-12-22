@@ -51385,3 +51385,15 @@ R7454의 정확한 재실행에서 과거를 빼면 답이 바뀌는 곳을 우�
 [독립 오류와 두 번째 응답 종속성의 범위](https://github.com/JDeun/relational-tool-memory/commit/8014bd9e75cead350de3e90d7bcb8be99a41954e)를 먼저 정했다. 재실행이 정확할 때와 반대일 때, 두 번째 기록의 규칙을 재사용할 때의 모든 조합에서 기존 선택을 그대로 썼다. 정확한 경우가 R7454와 일치하는지 먼저 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memobounds_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7456-prefix-repair-memobounds-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7456-prefix-repair-memobounds-policy.npz)
+
+### R7457 옛 기록이 정확할수록 불안정한 재확인의 손실이 드러났다
+
+[응답 조건을 고정](https://github.com/JDeun/relational-tool-memory/commit/d7072f0e46f657cb0f566073b42ce941d7bc8da3)했다. 독립 오류율 10%에 복제가 없을 때 변화 우선의 내부 정답률은 Qwen 62.01%, Gemma 63.74%로 무작위와 낮은 유사도 순을 평균에서 앞섰다. 그러나 독립 오류 0~20%와 복제 0~50% 전 범위의 평균 이득 하한은 유지 대비 +0.44%p와 +0.32%p뿐이었다. 가장 불리한 경우는 과거 오류 5%, 확인 오류 35%, 재실행 독립 오류 20%, 확인 기록 복제 50%로, 유지 대비 −2.75%p와 −2.71%p였다. 두 모델 모두 일반적인 재실행 권고 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobounds_score.py) · [실험 정보](../research/results/rtm-autoresearch-7457-prefix-repair-memobounds-score.json) · [원본 배열](../research/results/rtm-autoresearch-7457-prefix-repair-memobounds-score.npz)
+
+### R7458 복제 없는 재실행의 손익 경계를 두 방식으로 검산했다
+
+재확인 대상의 동결된 선택을 조건부로 두고 다른 세 항목의 순위를 합산한 뒤 이분법으로 경계를 확인했다. 복제 없이 아홉 환경 각각에서 기존 기록 유지보다 나빠지지 않는 재실행 오류율의 상한은 Qwen 6.59%, Gemma 6.08%, 고정 코사인 7.52%다. 아홉 환경을 같은 비중으로 평균할 때의 경계는 30.64%, 26.99%, 37.47%다. 이 한계는 이미 평가한 32쌍 및 지정한 모의 분포와 배정에서만 성립한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobounds_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7458-prefix-repair-memobounds-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7458-prefix-repair-memobounds-verify.npz)
