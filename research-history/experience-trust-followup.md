@@ -53621,3 +53621,9 @@ R7708의 대조 중 가장 높았던 관계 방향 단독을 새 주 후보로 �
 관계 단독의 재현 조건은 두 모델에서 각각 전체 60% 이상, 답안 반전 불일치 5% 이하, 개별과 관계를 함께 쓰는 S보다 1%p 이상 높고 양 언어에서 해당 차이가 양수이며 각 영역에서 하락 1%p 이내이다. 내부 우위는 추가로 개별 단독, 관계 편집을 한 모델이 그대로 고른 답보다 2%p 이상, 두 외부 SiLU와 위 열 가지 직접 계산보다 각각 2%p 이상, 각 비교가 두 언어에서 양수이고 두 모델 30개 비교의 16군 양측 부호 반전 검정에서 Holm 보정 p값이 모두 0.05 이하일 때만 인정한다. 두 모델 간 선택 일치도와 가장 높은 직접 계산과의 차이를 기록한다. 두 모델이 이전과 같이 유사한 선택을 하지만 관계 단독의 직접 계산 대비 우위는 재현하기 어려울 것으로 예상한다.
 
 열두 기록 전이와 비활성 일반 문장 24개의 원본 복원, 64개 표시에서 무편집과 관계 여섯 편집의 전체 순전파 최대 로짓 오차 0.003 이하를 요구한다. 무관한 질문에 강제로 관계 편집을 적용해 전체 어휘의 무편집 로짓에 대칭 잔차를 더한 경우 평균 KL 0.02 nat 이하, 최상위 토큰 변경 5% 이하를 별도로 판정한다. 내부와 외부 판독에서 중간 상태 64개를 재사용하는 실행 시간을 비교한다.
+
+### R7719 관계 방향 단독과 개별 경험 선택을 비교할 독립 평가 자료 고정
+
+[순서와 기호](../research/evaluations/rtm_repair_memoselective_order.py), [수치와 표기](../research/evaluations/rtm_repair_memoselective_other.py)에서 각 32과제를 준비했다. 이전 열여덟 자료와 새 입력의 비중복을 확인하고 실제 출력 512개를 수기 대조했다. [판독 코드](../research/evaluations/rtm_repair_memoselective_layer.py)와 [실행 코드](../research/evaluations/rtm_repair_memoselective_run.py)는 기존 내부·외부·쌍선형 가중치를 바꾸지 않고 한 질문에서 부호를 반전한 쓰기를 별도로 실행한다. 무관한 편집을 적용하는 일반 질문 검사에서는 전체 어휘의 분포를 대조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselective_data.py) · [실험 정보](../research/results/rtm-autoresearch-7719-prefix-repair-memoselective-data.json) · [원본 배열](../research/results/rtm-autoresearch-7719-prefix-repair-memoselective-data.npz)
