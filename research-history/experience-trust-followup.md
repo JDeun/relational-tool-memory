@@ -52087,3 +52087,33 @@ R7530의 다섯 오류율과 정확한 반복, 독립 10% 오류, 절반은 이�
 실제 함수를 요구하는 경우만 사용한다. 두 후보 규칙을 균등 배정하고 두 입력 중 하나는 한 규칙의 결과, 다른 입력은 반대 규칙의 결과로 고정한다. 두 관측 순서도 균등 배정한다. 둘 중 정확히 한 기록만 맞다는 가정 아래 나중 기록이 맞을 확률을 0.8, 0.5, 0.2로 둔다. 이는 모의한 변화이며 실제 최신 기록의 신뢰도 추정이 아니다. 판독별로 항상 결합, 최신 한 건만 읽기, 과거 한 건만 읽기, 두 단일 판독의 부호가 다르면 최신을 쓰고 나머지는 결합하기, 나중과 이전의 점수 차를 방향으로 쓰는 판독을 비교한다. 마지막 방식의 점수는 나중의 단일 보기 선호에서 이전의 단일 보기 선호를 뺀 값이다. 전표와 정답을 피하고 동일한 두 기록과 최대 두 단일 및 한 결합 판독을 허용한다.
 
 이때 순서를 보지 않는 모든 판독의 정답률은 50%이고, 순서만 보는 판독도 모형의 참 규칙을 알 수 없으므로 동일 관측에서 두 시간 방향의 결과에 따라 최대 max(r,1−r)로 제한된다. 실제 계산으로 검증한다. r=0.8에서 방향 판독이 피드백 방식 양쪽에서 최신 한 건보다 1%p 이상 좋을 것으로 예측한다. 두 모델의 피드백 점수에 대해 이 차이가 언어별 양수이고 상황 16개 단위의 양측 부호 반전과 두 비교 Holm 보정 0.05를 만족해야 방향 정보를 후속 후보로 둔다. r=0.2에서 방향 판독 손실도 보고한다. 시간 순서가 주는 이득과 내부 구조 자체의 우위를 구별한다. 원래 자료에서 별도 독립적인 발견으로 세지 않는다.
+
+### R7537 Qwen의 경험 반응 학습과 개입
+
+GB10에서 Qwen3.5 0.8B Base의 가중치를 고정했다. 피드백과 벡터 조절, 외부와 학습형 직접 모듈은 각각 27,544개 매개변수로 훈련했다. 일반 문장 검사 외에 학습 질문 40,004토큰, 새 본 질문 107,856토큰, 이름 질문 18,536토큰이었다. 네 판독과 대조 경로를 함께 실행한 시간은 92.20초였다. 편집하지 않은 마지막 블록의 재계산 오차는 최대 0.00000859였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofeedback_run.py) · [실험 정보](../research/results/rtm-autoresearch-7537-prefix-repair-memofeedback-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7537-prefix-repair-memofeedback-qwen.npz)
+
+### R7538 Gemma의 경험 반응 학습과 개입
+
+Gemma 4 E2B의 네 모듈은 각각 34,712개 매개변수로 훈련했다. 학습 40,532토큰과 새 본 질문 112,016토큰, 이름 질문 19,536토큰이었다. 실행 시간 368.10초 중 다른 추론 작업과 GPU를 공유했으므로 속도 비교로 쓰지 않는다. 중립 재계산 오차는 최대 0.00001717이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofeedback_run.py) · [실험 정보](../research/results/rtm-autoresearch-7538-prefix-repair-memofeedback-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7538-prefix-repair-memofeedback-gemma.npz)
+
+### R7539 모든 경로의 결합과 복원 확인
+
+두 모델의 모든 판독이 정정 후 원래 로짓과 답을 정확히 복원했다. 관측은 같고 숨은 규칙만 다른 경우의 선택도 같았다. 동일 보기의 특징을 넣었을 때 편집 신호는 0이었다. 기억 차단 상태의 일반 문장 24개에서 전후 전체 어휘 로짓이 일치했다. 두 관계 배율의 평균은 정상 기록에서 Qwen (1.96875, 1.96875), Gemma (0.03125, 1.96875)였다. 한계값에 가까우므로 입력마다 달라지는지 추가 검사가 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofeedback_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7539-prefix-repair-memofeedback-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7539-prefix-repair-memofeedback-policy.npz)
+
+### R7542 두 기록이 같은 방향을 지지하면 재실행 생략
+
+기존 두 입력에 대한 128개 후보 응답을 재실행해 R7536과 대조했다. 각 기록만 읽은 결과가 모두 같은 0 이외의 부호일 때에만 재실행을 생략했다. 두 모델에서 각각 일곱 판독의 독립 선택과 공통 코사인 선택을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoskip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7542-prefix-repair-memoskip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7542-prefix-repair-memoskip-policy.npz)
+
+### R7545 시간 순서는 달라도 두 특징은 동일했다
+
+두 입력과 결과를 묶은 채 저장 순서만 바꾸고 거리 차이를 다시 계산했다. 연산 32쌍, 관측 조합 네 개, 보기 두 순서, 두 종류의 특징에서 차이의 절댓값은 모두 0이었다. 같은 질문에서 시간 정보를 따로 넣지 않으면 결합 판독은 어느 쪽이 더 나중에 들어왔는지 구분할 수 없다. 시간 순서가 주어진 단일 판독 대조와 선택을 함께 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotime_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7545-prefix-repair-memotime-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7545-prefix-repair-memotime-policy.npz)
