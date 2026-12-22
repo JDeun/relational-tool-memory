@@ -51799,3 +51799,33 @@ R7507 채점 전에 내부 상호작용을 따로 점검한다. 질문 표현과
 함수 출처를 아는 512개 조건에서 함께 쓰는 선택과 두 효과를 더하는 선택의 정답률, 불일치, 승점 증감, 그리고 두 선택 사이에서 바꾸어 얻을 수 있는 상한을 계산한다. 두 효과가 서로 반대 부호인 조건을 따로 집계한다. 합의 크기가 0.0001 이하이거나 J의 크기가 0.0001 이하일 때의 불일치도 따로 센다. 동점은 10⁻¹² 이하 반점으로 유지한다. 두 모델에서 전체 불일치 비율이 2%를 넘을 것으로 예상하지만 함께 쓸 때의 일관된 정답률 이득은 불확실하다.
 
 상호작용의 채택 조건은 각 모델에서 J가 E+R, E, R보다 각각 2%p 이상 앞서며 각 언어에서 양수이고 16개 문체 양측 부호 반전과 여섯 비교 Holm 보정 0.05를 통과하는 것이다. 진단으로 같은 두 신호만 이용해 상호작용 성분을 절반으로 줄인 (J+E+R)/2와 개별 경험만 절반으로 줄인 E/2+R도 고정한다. 이 진단은 독립 재현으로 세지 않는다. 이 시험은 학습 후 개입의 합성과 관련된 질문이며 내부 방식의 고유 우위 판정을 대체하지 않는다.
+
+### R7504 Qwen 네 방향과 세 대조의 학습 및 실행 원본을 보존했다
+
+모듈마다 25,496개 매개변수를 학습했다. 학습용 384개와 본 질문 1,024개, 보조 1,024개 표시의 합은 213,492토큰이었다. GB10 실행에 132.90초가 걸렸다. 일반 문장 24개를 별도 재실행했고 첫 실행과의 전체 어휘 로짓 차이 최댓값은 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobranch_run.py) · [실험 정보](../research/results/rtm-autoresearch-7504-prefix-repair-memobranch-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7504-prefix-repair-memobranch-qwen.npz)
+
+### R7505 Gemma에서 같은 실험과 토큰 균형 검사를 마쳤다
+
+모듈마다 31,640개 매개변수를 학습했다. 표시 2,432개에서 220,188토큰을 썼고 GB10 실행은 174.46초였다. 일반 문장 24개에서 메모리 없이 실행한 두 번의 어휘 로짓이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobranch_run.py) · [실험 정보](../research/results/rtm-autoresearch-7505-prefix-repair-memobranch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7505-prefix-repair-memobranch-gemma.npz)
+
+### R7506 출처 판정 네 방식과 답변 열여섯 경로를 고정했다
+
+두 모델에서 중립 재계산과 원래 점수 사이의 최대 오차는 0.00001526 이하였다. 과거를 올바르게 교체했을 때 로짓과 선택이 복원됐다. 두 모델 모두 색을 교환하고 보기 순서를 바꿔도 질문의 토큰 구성이 보존됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobranch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7506-prefix-repair-memobranch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7506-prefix-repair-memobranch-policy.npz)
+
+### R7509 두 도구 중 한 곳의 과거를 재검사하는 다섯 선택을 고정했다
+
+두 후보에 과거 입력을 다시 주었을 때 각각의 결과가 해당 후보의 최초 기록과 같은지 검산했다. 같은 과거와 확인을 보게 한 경우 숨은 정답을 바꿔도 판독이 일치했다. 순위는 관측한 두 기록에서 구했고 숨은 정답이나 재확인 결과를 제공하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoconflict_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7509-prefix-repair-memoconflict-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7509-prefix-repair-memoconflict-policy.npz)
+
+### R7512 후속 비교를 위해 여섯 가지 쓰기 효과를 고정했다
+
+함수를 요구한 512개 조건에서 두 표시의 편집 전후 차이를 기록했다. 함께 썼을 때와 개별 경험 또는 관계의 신호만 썼을 때의 답을 R7506의 경로와 대조하고 합성 및 감쇠 효과를 별도 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memojoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7512-prefix-repair-memojoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7512-prefix-repair-memojoint-policy.npz)
