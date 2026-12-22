@@ -11372,6 +11372,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7746-같은-위험의-두-기록에서-확인할-요청-선택)에서 입력과 검증 범위를 확인한다.
 
+## R7741 질문 가중을 평균이나 다른 문맥으로 바꿔도 선택이 같았다
+
+[실험 기록](experience-trust-followup.md#r7741-질문-가중을-평균이나-다른-문맥으로-바꿔도-선택이-같았다)에서 입력과 검증 범위를 확인한다.
+
+## R7742 세 가지 문맥 교체와 36개 판독 검산
+
+[실험 기록](experience-trust-followup.md#r7742-세-가지-문맥-교체와-36개-판독-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7744 같은 훈련 자료로 다시 적합한 뒤에도 질문 가중의 이득이 없었다
+
+[실험 기록](experience-trust-followup.md#r7744-같은-훈련-자료로-다시-적합한-뒤에도-질문-가중의-이득이-없었다)에서 입력과 검증 범위를 확인한다.
+
+## R7745 두 훈련 묶음의 회귀를 증강 최소제곱으로 다시 적합했다
+
+[실험 기록](experience-trust-followup.md#r7745-두-훈련-묶음의-회귀를-증강-최소제곱으로-다시-적합했다)에서 입력과 검증 범위를 확인한다.
+
+## R7747 변화 확률이 같을 때 답의 점수 차가 큰 쪽의 확인이 유리했다
+
+[실험 기록](experience-trust-followup.md#r7747-변화-확률이-같을-때-답의-점수-차가-큰-쪽의-확인이-유리했다)에서 입력과 검증 범위를 확인한다.
+
+## R7748 쌍별 복원 가치를 정수 단위로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7748-쌍별-복원-가치를-정수-단위로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7749 세 묶음 모두 질문을 받아 가중을 정하는 첫 tanh가 포화됐다
+
+[실험 기록](experience-trust-followup.md#r7749-세-묶음-모두-질문을-받아-가중을-정하는-첫-tanh가-포화됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7750 위험이 다른 요청을 재확인할 순서 고정
+
+[실험 기록](experience-trust-followup.md#r7750-위험이-다른-요청을-재확인할-순서-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14510,6 +14542,14 @@ python research/evaluations/rtm_repair_memocontext_data.py
 python research/evaluations/rtm_repair_memocontext_policy.py
 python research/evaluations/rtm_repair_memorefitted_policy.py
 python research/evaluations/rtm_repair_memoallocation_policy.py
+python research/evaluations/rtm_repair_memocontext_score.py
+python research/evaluations/rtm_repair_memocontext_verify.py
+python research/evaluations/rtm_repair_memorefitted_score.py
+python research/evaluations/rtm_repair_memorefitted_verify.py
+python research/evaluations/rtm_repair_memoallocation_score.py
+python research/evaluations/rtm_repair_memoallocation_verify.py
+python research/evaluations/rtm_repair_memocontext_saturation.py
+python research/evaluations/rtm_repair_memoriskvalue_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

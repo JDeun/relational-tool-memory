@@ -6,8 +6,8 @@ from rtm_repair_memobind_score import holm
 from rtm_repair_memodisplay_score import target
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7740"
-COMMIT = "COMMIT7740"
+LOCK = "f872269d7640e591837f768ab5a6fd4a1e0f049fbe455368d46f21c305330de4"
+COMMIT = "724f492114a9c87061dfc1793b14d81f96a3d8bc"
 DEST = src.file(7741, "score")
 OPP = np.array([15, 14, 2, 8, 17, 10, 11, 12, 13, 18, 19, 20, 21, 22, 23, 24, 25, 26])
 LOW = np.array([0.01] + [0.02] * 14 + [0.01] * 3)

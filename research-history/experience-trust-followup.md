@@ -53839,3 +53839,51 @@ R7747에서 이미 평가한 64과제이므로 탐색으로 분류한다. 같은
 R7707의 관계 단독 15열과 R7722의 0열을 각 모델의 훈련 표본으로 사용한다. 수치 우선 11열과 전체 특징 12열도 같은 방식으로 처리한다. 과거 답의 마진 절댓값을 훈련 중간값 방식의 사분위 경계로 네 구간으로 나누며 경계와 같으면 상위에 둔다. 각 구간에서 과거와 현재가 다르다는 조건하에 왼쪽을 정정한 점수와 정정하지 않은 점수의 평균 차이를 구한다. 표본 128개에 해당하는 전체 평균 쪽으로 축소한다. 오름차순 제약은 쓰지 않는다. 과거 표시는 각각 같은 가중치다. R7740의 마진에 훈련 경계를 적용하고 구간별 이득에 주어진 변화 확률을 곱한 값이 더 큰 하나를 확인한다. 무작위, 절대 마진만, 위험만, 학습한 이득만, 곱한 값 순으로 비교한다. 동점은 균등하게 나눈다.
 
 주 판정은 위험이 다른 네 조건에서 정확한 위험을 제공했을 때의 평균이다. 두 모델 모두 내부 판독의 곱 방식이 마진만, 위험만 두 대조보다 각각 0.5%p 이상 높고 각 조건에서 위험만보다 0.5%p 넘게 낮지 않으며 두 모델 두 비교에 대한 16군 양측 부호 반전 검정 Holm 보정 p값이 모두 0.05 이하이면 후속 독립 시험 후보로 둔다. 수치 우선과 전체 특징에서도 곱 방식을 적용해 같은 조건에서 직접 계산 대비 1%p 개선과 별도 네 비교의 동일 유의 기준을 요구한다. 위험 차이가 클수록 위험만으로 고른 대조가 강해지고, 곱 방식이 마진만보다 높아도 위험만을 안정되게 이기기는 어려울 것으로 예상한다.
+
+### R7741 질문 가중을 평균이나 다른 문맥으로 바꿔도 선택이 같았다
+
+두 모델 모두 관계 판독 77.34%, 직접 계산 77.34%였다. 질문 가중만 제거하면 224개 선택이 바뀌었고 두 영역의 효과가 상쇄됐다. 이전 평균과 다른 문맥은 가중치 자체가 동일했다. 각 내부 대조 대비 보정 p값은 모두 1이었다. 모사기의 선택은 전부 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocontext_score.py) · [실험 정보](../research/results/rtm-autoresearch-7741-prefix-repair-memocontext-score.json) · [원본 배열](../research/results/rtm-autoresearch-7741-prefix-repair-memocontext-score.npz)
+
+### R7742 세 가지 문맥 교체와 36개 판독 검산
+
+가중 관계 증거를 원본과 이전 가중치로부터 다시 계산했다. 두 모델의 동점 포함 예상 선택 및 군별·언어별·영역별·전체 정답률을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocontext_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7742-prefix-repair-memocontext-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7742-prefix-repair-memocontext-verify.npz)
+
+### R7744 같은 훈련 자료로 다시 적합한 뒤에도 질문 가중의 이득이 없었다
+
+전체 외적 회귀에서 무가중과 Qwen 가중은 76.95%, Gemma 가중은 76.56%였다. 개별 도구의 공통 회귀와 단순 합의 곱은 세 조건 모두 77.34%였다. 여섯 비교의 보정 p값은 1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorefitted_score.py) · [실험 정보](../research/results/rtm-autoresearch-7744-prefix-repair-memorefitted-score.json) · [원본 배열](../research/results/rtm-autoresearch-7744-prefix-repair-memorefitted-score.npz)
+
+### R7745 두 훈련 묶음의 회귀를 증강 최소제곱으로 다시 적합했다
+
+세 종류의 증거에서 외적과 개별 회귀의 계수, 평가 자료의 마진과 동점, 정답률을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorefitted_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7745-prefix-repair-memorefitted-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7745-prefix-repair-memorefitted-verify.npz)
+
+### R7747 변화 확률이 같을 때 답의 점수 차가 큰 쪽의 확인이 유리했다
+
+균등 무작위 한 건 70.51%에서 Qwen 72.18%, Gemma 72.19%로 올랐다. 8개 비교 Holm 보정 p값은 각 0.02734, 0.01367이었다. 전체 특징 직접 계산도 72.15%에 달해 내부 고유 이득은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoallocation_score.py) · [실험 정보](../research/results/rtm-autoresearch-7747-prefix-repair-memoallocation-score.json) · [원본 배열](../research/results/rtm-autoresearch-7747-prefix-repair-memoallocation-score.npz)
+
+### R7748 쌍별 복원 가치를 정수 단위로 검산했다
+
+과거 버전만을 쓴 확인 우선순위를 독립 구성했다. 24,576쌍 각각의 두 정답 기댓값을 32분의 1 단위로 합한 뒤 모든 군과 전체 결과를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoallocation_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7748-prefix-repair-memoallocation-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7748-prefix-repair-memoallocation-verify.npz)
+
+### R7749 세 묶음 모두 질문을 받아 가중을 정하는 첫 tanh가 포화됐다
+
+사후 진단이다. 64비트로 표준화한 은닉 상태가 서로 달랐지만 각 묶음에서 여덟 사영 좌표의 절댓값은 최소 30.60보다 컸다. 첫 tanh 출력과 2차 가중은 각 모델과 과제 묶음 안에서 고정이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocontext_saturation.py) · [실험 정보](../research/results/rtm-autoresearch-7749-prefix-repair-memocontext-saturation.json) · [원본 배열](../research/results/rtm-autoresearch-7749-prefix-repair-memocontext-saturation.npz)
+
+### R7750 위험이 다른 요청을 재확인할 순서 고정
+
+R7707과 R7722로만 경험적 이득을 추정했다. R7740의 과거 표시 마진과 부여한 위험 정보로 세 판독과 다섯 배정 방식의 선택을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoriskvalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7750-prefix-repair-memoriskvalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7750-prefix-repair-memoriskvalue-policy.npz)
