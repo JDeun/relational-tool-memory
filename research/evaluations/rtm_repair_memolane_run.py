@@ -7,7 +7,7 @@ from pathlib import Path
 from time import perf_counter
 
 import numpy as np
-import rtm_repair_memolane_data as p
+import rtm_repair_memolane_data as original
 import rtm_repair_memolane_layer as layer
 import torch
 from rtm_repair_memolane_generate import decode
@@ -119,18 +119,18 @@ def capture(net, tok, d, device):
 
 
 @torch.no_grad()
-def run(name, path, root, out, device="cuda"):
+def run(name, path, root, out, device="cuda", *, p=original, base=8023):
     import rtm_failure_log_read as checkpoint
 
     start = perf_counter()
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
     j = p.MODELS.index(name)
-    n = 8024 + j
+    n = base + 1 + j
     dest = out / p.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    d = p.io.load(root / p.DEST.name, p.PINS[8023])
+    d = p.io.load(root / p.DEST.name, p.PINS[base])
     dispatch = root / f"rtm-autoresearch-{6899 + j}-prefix-repair-dispatch-{name}.json"
     p.io.load(dispatch, p.PINS[6899 + j])
     reference = json.loads(dispatch.read_text())
@@ -155,7 +155,7 @@ def run(name, path, root, out, device="cuda"):
         {
             "run": n,
             "registration": p.REG,
-            "sources": [p.PINS[8023], p.PINS[6899 + j]],
+            "sources": [p.PINS[base], p.PINS[6899 + j]],
             "name": name,
             "revision": rev,
             "mapped": mapped,
