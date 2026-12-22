@@ -5,8 +5,8 @@ import rtm_repair_memointent_policy as p
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7789"
-COMMIT = "COMMIT7789"
+LOCK = "b28a0cd3d62388907b374223a3cff3a58fa6da52dcb0d748bd6767f50da7b8aa"
+COMMIT = "5cacd3e965802f73dbe901aaaeb7c3ac71632a5d"
 DEST = src.file(7790, "score")
 # Flagged by a cross-reader review before scoring. Kept in every primary estimate.
 UNCLEAR = (3, 16, 30, 39, 40, 46, 60)

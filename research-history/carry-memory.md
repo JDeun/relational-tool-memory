@@ -11572,6 +11572,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7798-두-과거-기록-사이에서-다음-선택이-바뀌는지-확인)에서 입력과 검증 범위를 확인한다.
 
+## R7790 맥락 쓰기의 효과와 표시 순서 의존성
+
+[실험 기록](experience-trust-followup.md#r7790-맥락-쓰기의-효과와-표시-순서-의존성)에서 입력과 검증 범위를 확인한다.
+
+## R7791 두 표시와 세 가지 문장 표현의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7791-두-표시와-세-가지-문장-표현의-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7793 개발·업무 간 학습 전이
+
+[실험 기록](experience-trust-followup.md#r7793-개발업무-간-학습-전이)에서 입력과 검증 범위를 확인한다.
+
+## R7794 대상 분야를 배제하고 여섯 판독을 재계산
+
+[실험 기록](experience-trust-followup.md#r7794-대상-분야를-배제하고-여섯-판독을-재계산)에서 입력과 검증 범위를 확인한다.
+
+## R7796 덜 확신하는 도구를 다시 확인할 때의 조건부 이득
+
+[실험 기록](experience-trust-followup.md#r7796-덜-확신하는-도구를-다시-확인할-때의-조건부-이득)에서 입력과 검증 범위를 확인한다.
+
+## R7797 네 관측 세계와 남은 버전 오류를 열거해 재확인 결과를 검증
+
+[실험 기록](experience-trust-followup.md#r7797-네-관측-세계와-남은-버전-오류를-열거해-재확인-결과를-검증)에서 입력과 검증 범위를 확인한다.
+
+## R7799 두 기록에서 답이 달라지는 도구를 우선하는 조건 추가
+
+[실험 기록](experience-trust-followup.md#r7799-두-기록에서-답이-달라지는-도구를-우선하는-조건-추가)에서 입력과 검증 범위를 확인한다.
+
+## R7800 표시별 확인 결정을 독립적으로 다시 계산
+
+[실험 기록](experience-trust-followup.md#r7800-표시별-확인-결정을-독립적으로-다시-계산)에서 입력과 검증 범위를 확인한다.
+
+## R7801 새 관측을 받아들이는 조건 고정
+
+[실험 기록](experience-trust-followup.md#r7801-새-관측을-받아들이는-조건-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14760,6 +14796,15 @@ python research/evaluations/rtm_repair_memointent_policy.py
 python research/evaluations/rtm_repair_memointentmix_policy.py
 python research/evaluations/rtm_repair_memointentcheck_policy.py
 python research/evaluations/rtm_repair_memointentvalue_policy.py
+python research/evaluations/rtm_repair_memointent_score.py
+python research/evaluations/rtm_repair_memointent_verify.py
+python research/evaluations/rtm_repair_memointentmix_score.py
+python research/evaluations/rtm_repair_memointentmix_verify.py
+python research/evaluations/rtm_repair_memointentcheck_score.py
+python research/evaluations/rtm_repair_memointentcheck_verify.py
+python research/evaluations/rtm_repair_memointentvalue_score.py
+python research/evaluations/rtm_repair_memointentvalue_verify.py
+python research/evaluations/rtm_repair_memointentnoise_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

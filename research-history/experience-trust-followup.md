@@ -54241,3 +54241,57 @@ R7796의 정확한 한 번 확인에서 작은 마진 우선이 이긴 뒤 설�
 R7792의 첫 세 회귀에 대해 각 요청의 부호와 크기만 참조한다. 마진 m의 크기를 1에서 잘라 추정한 과거 판단의 정확도는 (1+min(1,|m|))/2다. 변경 확률 p를 반영한 정확도 추정치는 (1+(1−2p)min(1,|m|))/2다. 보정된 확률이라는 가정은 검증 대상이다. 주 정책은 보고된 관측 신뢰도가 이 값 이상이면 새 응답을 반영하고 아니면 기존 경험을 유지한다. 같은 호출로 항상 반영, 항상 기존 유지, 변경 무시, 보고된 신뢰도를 1.5에서 뺀 값으로 뒤집은 경우, 마진을 보지 않고 신뢰도가 0.75 이상일 때만 새 응답을 반영하는 정책과 비교한다. 확인하지 않은 도구는 과거 판단을 그대로 쓴다.
 
 열 환경을 같은 비중으로 합치고 R7796과 같은 네 지표 및 새 응답 채택률을 구한다. 주 비교는 첫 회귀와 내부 판독에서 주 정책과 항상 반영이다. 두 모델 모두 평균 버전 복원율 1%p 이상, 개별 다음 출력 정답률 0.5%p 이상 개선, 복합 정답률 손실 0.5%p 이내이고 두 모델과 두 개선 지표의 네 검정에 Holm 보정 p값이 0.05 이하일 때 유지한다. 내부 우위는 둘째·셋째 회귀와 직접 후단에 같은 정책을 적용한 결과보다 개별·복합 정답률이 각각 1%p 이상 높고 여덟 검정 보정 p값이 0.05 이하일 때 인정한다. 모두 16군 부호 반전 검정이다. 기존 경험을 유지하는 것이 유리할 수 있는 경우는 변경이 드물고 관측원도 불안정할 때로 예상한다. 신뢰도 보고를 거꾸로 받으면 그 이득은 사라질 것으로 예상한다.
+
+### R7790 맥락 쓰기의 효과와 표시 순서 의존성
+
+두 표시를 결합한 사용 목적 일치율은 Qwen 80.86%, Gemma 70.31%였다. 무편집은 각각 81.64%, 70.31%였다. 중간층 쓰기의 개선 기준에 미달했다. 한 표시에서 고른 답은 순서를 바꾸면 각 81.64%, 91.02%에서 달라졌다. 일반 문장 24개에서 강제 적용 시 평균 KL은 각 0.00159, 0.00083 nat였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointent_score.py) · [실험 정보](../research/results/rtm-autoresearch-7790-prefix-repair-memointent-score.json) · [원본 배열](../research/results/rtm-autoresearch-7790-prefix-repair-memointent-score.npz)
+
+### R7791 두 표시와 세 가지 문장 표현의 독립 검산
+
+별도 코사인 전개와 문자 쌍 빈도로 11개 선택을 계산하고 과제군과 언어 및 개발·업무 영역 점수를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointent_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7791-prefix-repair-memointent-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7791-prefix-repair-memointent-verify.npz)
+
+### R7793 개발·업무 간 학습 전이
+
+다섯 유사도와 양의 쓰기 마진을 결합하면 Qwen 79.69%, Gemma 75.78%였다. 동일 비용의 무편집 결합은 각각 81.25%, 75.78%였다. Gemma는 단독 대비 개선됐지만 두 모델의 선별 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentmix_score.py) · [실험 정보](../research/results/rtm-autoresearch-7793-prefix-repair-memointentmix-score.json) · [원본 배열](../research/results/rtm-autoresearch-7793-prefix-repair-memointentmix-score.npz)
+
+### R7794 대상 분야를 배제하고 여섯 판독을 재계산
+
+증대 최소제곱으로 두 방향의 학습을 검산한 뒤 각 마진과 판정, 16군 및 영역별 점수를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentmix_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7794-prefix-repair-memointentmix-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7794-prefix-repair-memointentmix-verify.npz)
+
+### R7796 덜 확신하는 도구를 다시 확인할 때의 조건부 이득
+
+25% 변경에서 무작위 한 곳 대비 작은 마진 우선은 Qwen·Gemma의 버전 복원율을 2.69%p와 1.86%p, 다음 출력 정답률을 1.27%p와 1.51%p 높였다. 네 비교 보정 p값은 모두 0.017 이하였다. 두 모델의 확인 정책 기준은 통과했으며 무편집 결합과 직접 후단을 이긴다는 기준은 통과하지 못했다. 과거 입력의 응답은 실측했고 환경과 버전 전환은 모의했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentcheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-7796-prefix-repair-memointentcheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-7796-prefix-repair-memointentcheck-score.npz)
+
+### R7797 네 관측 세계와 남은 버전 오류를 열거해 재확인 결과를 검증
+
+한 군의 요청 조합을 열거하고 언어가 같은 표시만 결합했다. 50% 변경 시 한 건 확인의 개별 버전 복원율은 모든 정책에서 75%로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentcheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7797-prefix-repair-memointentcheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7797-prefix-repair-memointentcheck-verify.npz)
+
+### R7799 두 기록에서 답이 달라지는 도구를 우선하는 조건 추가
+
+25% 변경에서 작은 마진만 쓰는 방식에 비해 Qwen·Gemma의 개별 다음 출력은 1.12%p와 0.39%p 개선됐다. 두 보정 p값은 0.0625와 0.40625였고, 사전 기준에는 미달했다. 개별 버전 복원율은 소폭 하락했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentvalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7799-prefix-repair-memointentvalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7799-prefix-repair-memointentvalue-score.npz)
+
+### R7800 표시별 확인 결정을 독립적으로 다시 계산
+
+같은 표시의 두 과거 기록에서 개별 답이 달라지는지 비교하고 남을 수 있는 오류를 열거해 네 지표를 대조했다. 마진 단독의 결과는 R7796과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentvalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7800-prefix-repair-memointentvalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7800-prefix-repair-memointentvalue-verify.npz)
+
+### R7801 새 관측을 받아들이는 조건 고정
+
+두 변경률과 다섯 신뢰도에서 주 정책과 다섯 대조의 채택 여부를 점수 확인 전에 저장했다. 판단에 실제 수신 값은 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentnoise_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7801-prefix-repair-memointentnoise-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7801-prefix-repair-memointentnoise-policy.npz)
