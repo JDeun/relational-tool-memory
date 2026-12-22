@@ -10332,6 +10332,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7485-기억을-차단했을-때의-보기-선호를-빼고-새-결정을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7482 Qwen 선택 판독이 32건에서 기록을 열네 번 읽었다
+
+[실험 기록](experience-trust-followup.md#r7482-qwen-선택-판독이-32건에서-기록을-열네-번-읽었다)에서 입력과 검증 범위를 확인한다.
+
+## R7483 Gemma의 선택 판독에서는 절반인 16건이 기록을 읽었다
+
+[실험 기록](experience-trust-followup.md#r7483-gemma의-선택-판독에서는-절반인-16건이-기록을-읽었다)에서 입력과 검증 범위를 확인한다.
+
+## R7484 표시 두 개씩 다시 실행한 결과 두 출처 질문과 일곱 경로의 선택이 모두 일치했다
+
+[실험 기록](experience-trust-followup.md#r7484-표시-두-개씩-다시-실행한-결과-두-출처-질문과-일곱-경로의-선택이-모두-일치했다)에서 입력과 검증 범위를 확인한다.
+
+## R7486 기억이 움직인 점수 차로 읽자 두 모델 모두 함수 요청에서 70.31%로 회복했다
+
+[실험 기록](experience-trust-followup.md#r7486-기억이-움직인-점수-차로-읽자-두-모델-모두-함수-요청에서-7031로-회복했다)에서 입력과 검증 범위를 확인한다.
+
+## R7487 선택 불일치는 두 보기가 동일한 특징으로 표현된 두 쌍에서만 발생했다
+
+[실험 기록](experience-trust-followup.md#r7487-선택-불일치는-두-보기가-동일한-특징으로-표현된-두-쌍에서만-발생했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13210,6 +13230,11 @@ python research/evaluations/rtm_repair_memocost_data.py
 python research/evaluations/rtm_repair_memobind_score.py
 python research/evaluations/rtm_repair_memobind_verify.py
 python research/evaluations/rtm_repair_memodelta_policy.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memocost_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOCOST_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memocost_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOCOST_GEMMA_OUT"
+python research/evaluations/rtm_repair_memocost_verify.py
+python research/evaluations/rtm_repair_memodelta_score.py
+python research/evaluations/rtm_repair_memodelta_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

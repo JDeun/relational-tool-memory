@@ -51597,3 +51597,33 @@ R7479에서 함수 지시만 보면 두 모델 모두 쓰기 직전의 거리 �
 두 언어에서 각 보기 순서를 한 번씩 바꾼 차이를 기준으로 내부·외부 변화량, 기존 답, 잘못된 기록, 제거와 복구를 산출했다. 원래 내부 쓰기와 직전 거리, 외부 쓰기와 코사인 선택은 R7478과 일치한다. 변하지 않은 출처 판단과 답만 기록했고 주 후보는 바꾸지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodelta_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7485-prefix-repair-memodelta-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7485-prefix-repair-memodelta-policy.npz)
+
+### R7482 Qwen 선택 판독이 32건에서 기록을 열네 번 읽었다
+
+관측 두 건을 한 묶음으로 센다. 주 방식이 기억을 끈 18건에서는 접근이 없었다. 각 요청의 표시 두 개와 출처 질문 네 개를 모두 계산해 총 12,514토큰을 썼다. 보조 질문 없는 두 표시는 5,986토큰이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocost_run.py) · [실험 정보](../research/results/rtm-autoresearch-7482-prefix-repair-memocost-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7482-prefix-repair-memocost-qwen.npz)
+
+### R7483 Gemma의 선택 판독에서는 절반인 16건이 기록을 읽었다
+
+나머지 16건에서는 기록을 가져오지 않았다. 주 방식 여섯 표시는 12,988토큰, 본 질문 두 표시는 6,164토큰이었다. 모든 방식에 주 질문과 두 보조 질문을 공통 비용으로 배정한 수치와 보조 질문을 생략해도 되는 조건의 수치를 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocost_run.py) · [실험 정보](../research/results/rtm-autoresearch-7483-prefix-repair-memocost-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7483-prefix-repair-memocost-gemma.npz)
+
+### R7484 표시 두 개씩 다시 실행한 결과 두 출처 질문과 일곱 경로의 선택이 모두 일치했다
+
+두 모델 각각 32개 요청의 이전 판정을 검산했다. 내부 선택 경로의 요청당 분리 계측 합은 Qwen 482.94ms, Gemma 476.52ms였고 방법별 추가 판독에 각각 3.88ms, 4.87ms가 들었다. 보조 질문을 생략한 기억 차단은 200.75ms, 175.80ms였다. 백본은 한 번 측정하고 판독은 준비 실행 후 다섯 번의 중앙값을 사용했다. 공유 장비의 이 표본에서 진단한 비용으로 한정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7484-prefix-repair-memocost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7484-prefix-repair-memocost-verify.npz)
+
+### R7486 기억이 움직인 점수 차로 읽자 두 모델 모두 함수 요청에서 70.31%로 회복했다
+
+기존 64.65%에서 5.66%p 회복했으나 쓰기 직전의 정답률과 같다. 쓰기 직전과의 선택 일치는 Qwen 94.14%, Gemma 95.70%로 첫 모델에서 95% 예측이 빗나갔다. 실제 출처 판단을 포함하면 65.53%와 63.87%로 직전 점수 65.63%, 64.06%에 못 미쳤다. 여덟 비교 모두 보정 p=1이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodelta_score.py) · [실험 정보](../research/results/rtm-autoresearch-7486-prefix-repair-memodelta-score.json) · [원본 배열](../research/results/rtm-autoresearch-7486-prefix-repair-memodelta-score.npz)
+
+### R7487 선택 불일치는 두 보기가 동일한 특징으로 표현된 두 쌍에서만 발생했다
+
+독립 검산으로 아홉 가지 선택과 핵심 지표를 재구성했다. 사후에 [특징과 미세 이동을 대조](../research/evaluations/rtm_repair_memodelta_audit.py)했다. 16번의 처음·마지막 위치와 23번의 날짜 순서에서 두 보기 벡터가 정확히 같았다. 함수 요청 512개 중 쓰기 전 동점 32개를 제외한 480개에서 변화 방향은 두 모델 모두 직전 판단과 같았다. 불일치한 30개와 22개에서는 실제 어댑터 신호가 0이었고 각 로짓 차이는 편집 전 재계산 오차 이내였다. 기존 동점 규칙과 원래 판정을 유지한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodelta_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7487-prefix-repair-memodelta-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7487-prefix-repair-memodelta-verify.npz)

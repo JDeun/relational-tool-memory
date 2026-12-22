@@ -1,5 +1,7 @@
 # 어느 질문에 기억을 써야 할까
 
+[후속 시험에서 새 함수와 이름을 쓰자 출처 판별 성능이 내려갔다.](source-transfer.md)
+
 **Qwen은 질문에 따라 기억을 켜고 끄면 항상 켤 때보다 정답률이 6.69%p 높았다. Gemma는 기억을 끌 때보다 정답률이 1.42%p 낮았다.** 두 모델 모두 같은 판단을 한 다음 관계를 직접 계산할 때 더 많이 맞혔다.
 
 [앞선 학습형 RTM](learned-api.md) · [판정 기준](https://github.com/JDeun/relational-tool-memory/commit/678b5bd467eac433c6c2078cd1eed04436edf5e3) · [두 모델의 원본과 선택 고정](https://github.com/JDeun/relational-tool-memory/commit/7deecc88125a3c61bb58f94a3f853cf3b79efaf7) · [독립 계산과 채점](https://github.com/JDeun/relational-tool-memory/commit/e800eb031ae605a1eec1b3c6a1b4948820216588)
