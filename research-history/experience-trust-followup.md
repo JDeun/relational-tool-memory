@@ -51929,3 +51929,9 @@ R7519의 Qwen 개선은 앞선 시험을 본 뒤 세운 기준에서 나왔다. 
 신뢰도 가설은 R7518의 기준을 유지한다. 두 모델 각각 항상 복사와 무조건 원래 이름을 따른 경우에서 언어별로 같은 수만큼 무작위로 남긴 기대치보다 1%p 이상 높고 원래 이름을 그대로 따를 때보다 높으며 각 언어에서 복사 이상이어야 한다. 각 언어에서 128개 중 8개 이상을 선택했는지도 별도 보고한다. Qwen은 평균적으로 복사를 넘겠지만 24점 개선은 재현하기 어렵고, Gemma는 10% 미만만 선택할 것으로 예측한다.
 
 내부 고유 이득은 동일한 기준 아래 기억 차단, 단일 방향, 외부 쓰기, 학습형 직접, 위치 코사인, 항상 전표 복사와 비교한다. 두 모델의 여섯 대조 모두 2%p 이상, 언어별 양수, 상황 16개 단위 양측 부호 반전과 12개 비교 Holm 보정 0.05를 요구한다. 전체 통과는 어려울 것으로 본다. 함수가 필요한 경우로 한정한 판독력, 잘못된 과거의 영향과 정정 후 복원도 보고한다. 복원 최대 로짓 오차 0.00001 이하와 답 변화 0건, 중립 재계산 오차 0.003 이하, 같은 특징의 쓰기 신호 0, 일반 문장 24개 기억 차단 전후 일치를 별도 검사한다. 새 원본과 판정을 GitHub에 먼저 고정한 뒤 채점한다.
+
+### R7521 다섯 묶음과 겹치지 않는 연산과 고정 가중치
+
+[위치·순서 16쌍](../research/evaluations/rtm_repair_memofrozen_order.py)과 [기타 16쌍](../research/evaluations/rtm_repair_memofrozen_other.py)의 수기 예상 출력 192개를 Python에서 확인했다. [새 지시 16종과 가명 64개](../research/evaluations/rtm_repair_memofrozen_phrases.py)를 썼다. 이전 학습에서 저장한 네 모듈은 Qwen에서 각각 25,496개, Gemma에서 각각 31,640개 매개변수로 복원했다. 이전 신뢰도 기울기는 영어와 한국어 순서로 Qwen 2.2862와 1.5833, Gemma 0.4503과 0.3332다. 이전 패널의 응답을 새 예측에 제공하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofrozen_data.py) · [실험 정보](../research/results/rtm-autoresearch-7521-prefix-repair-memofrozen-data.json) · [원본 배열](../research/results/rtm-autoresearch-7521-prefix-repair-memofrozen-data.npz)
