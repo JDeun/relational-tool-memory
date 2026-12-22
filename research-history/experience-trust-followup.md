@@ -51967,3 +51967,29 @@ GB10에서 Gemma 4 E2B로 127.90초 동안 실행했다. 본 질문은 112,032�
 R7506에서만 세 판독의 중앙값과 각 구간의 추정치를 계산했다. 새 질문에서 정상, 과거가 틀린 경우, 정정 후의 내부 판독에는 같은 신뢰도 표를 적용했다. 직접 판독 두 종류에도 같은 방법으로 각자의 신뢰도 표를 만들었다. R7525 채점 전에 두 시험의 선택을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memocert_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7527-prefix-repair-memocert-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7527-prefix-repair-memocert-policy.npz)
+
+### R7525 기억 사용 조건의 개선은 재현되지 않았다
+
+Qwen은 256개 출처 판단 중 82개에서 기억을 골랐다. 영어에서 45개 중 31개, 한국어에서 37개 중 22개가 실제 함수 요청이었다. 확률을 합친 예상은 각각 39.64개와 29.61개로 양쪽 모두 과대평가했다. 1,024조건에서 전표 복사와 내부는 768점으로 같았다. 같은 수만큼 무작위로 고른 기대치 746.34점과 원래 이름 판정을 그대로 따른 734점보다 높았지만 영어 +2점과 한국어 −2점이 상쇄됐다. 같은 조건의 단일 방향과 위치 코사인은 각 774점, 외부와 학습형 직접은 각 766점이었다.
+
+Gemma는 256개 중 선택이 0건이었다. 모든 판독에서 768점은 전표 복사에서 왔다. 원래 이름을 따라 내부를 무조건 쓸 경우 688점이었다. 함수가 필요함을 알려 준 512조건에서 Qwen과 Gemma의 네 방향 내부는 각각 386점과 384점, 단일 방향은 둘 다 392점, 학습형 직접은 둘 다 384점이었다. 두 모델에서 신뢰도와 내부 우위 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofrozen_score.py) · [실험 정보](../research/results/rtm-autoresearch-7525-prefix-repair-memofrozen-score.json) · [원본 배열](../research/results/rtm-autoresearch-7525-prefix-repair-memofrozen-score.npz)
+
+### R7526 새 문체 16개 단위로 원본부터 다시 계산
+
+두 표시의 원본 로짓과 선언에서 신뢰도와 선택을 복원했다. 각 문체에서 두 연산 쌍의 차를 합치고 가능한 부호 65,536개를 정수 합의 빈도로 계산했다. 독립 계산과 채점 수치가 일치했다. 열두 비교의 Holm 보정값은 모두 1이었다. 표본에서 차이를 확인하지 못했다는 뜻이며 모든 방식의 동등성을 증명하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofrozen_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7526-prefix-repair-memofrozen-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7526-prefix-repair-memofrozen-verify.npz)
+
+### R7528 기억 판독의 신뢰도를 따로 반영해도 1점 개선
+
+기억 사용을 결정하는 두 번째 확률을 판독 점수의 크기로 나눴다. 이전 자료에서 Qwen 내부의 낮은 구간과 높은 구간은 0.7500과 0.7708, Gemma는 0.7083과 0.7917이다. 새 시험에서 두 모델 모두 769점으로 기존 768점에서 1점 올랐다. 두 모델의 한국어 점수는 각각 383점으로 전표 복사보다 1점 낮았다. 과거만 틀린 경우 Qwen은 724점에서 723점으로 내려갔다. 두 모델 모두 정정 후에는 원래 답을 복원했다. 같은 절차의 학습형 직접은 767점과 769점, 위치 코사인은 772점과 768점이었다. 신뢰도와 내부 우위 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocert_score.py) · [실험 정보](../research/results/rtm-autoresearch-7528-prefix-repair-memocert-score.json) · [원본 배열](../research/results/rtm-autoresearch-7528-prefix-repair-memocert-score.npz)
+
+### R7529 이전 판독의 구간부터 정정 후 선택까지 대조
+
+과거 자료에서 순서 통계로 중앙값을 구하고 구간별 신뢰도를 독립 계산했다. 두 언어에서 원래 이름이 함수에 대응하는 선택 후보를 각각 256개씩 집계해 동일 사용 횟수의 무작위 기댓값을 재현했다. 문체별 부호 배정 전체를 열거한 결과도 일치했다. 완전한 기록에서 같은 신뢰도 기준을 쓸 때 두 내부 판독은 각각 334개와 10개 조건에서 최종 답에 반영됐다. 이는 전표 값과 실제 연산 배정까지 포함한 1,024개 조건 단위다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocert_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7529-prefix-repair-memocert-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7529-prefix-repair-memocert-verify.npz)
