@@ -52171,3 +52171,17 @@ R7539의 평균 배율과 R7540의 선택 변화를 확인한 뒤 정한 기전 
 정상 기록의 평균을 확인한 뒤 고정 배율을 정했다. 일곱 기록 상태와 두 모델의 각 표시에서 두 관계 점수와 두 배율을 대조했다. 관계 점수가 0이 아닌데 고정값과 조금이라도 다른 배율이 있으면 해당 표시는 일치가 확인되지 않은 것으로 남겼다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoflat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7548-prefix-repair-memoflat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7548-prefix-repair-memoflat-policy.npz)
+
+### R7549 정상 기록에서는 경험에 따른 관계 배율을 상수로 바꿔도 동일하다
+
+모델별 정상 기록의 2,048개 표시 중 1,984개에서 두 배율이 고정값과 정확히 같았다. 나머지 64개에서는 배율이 달라진 관계 점수가 정확히 0이었다. Qwen은 (2,2), Gemma는 (0,2)로 대체하면 두 표시 1,024쌍의 쓰기와 예측이 모두 보존된다. 최근 기록만 사용, 정정 후, 두 기록이 모두 틀림, 과거 기록만 사용에서도 전부 보존된다.
+
+과거나 최근 기록 한쪽만 틀린 상태에서는 각각 976쌍만 일치가 확인됐다. 남은 48쌍의 최종 답이 바뀐다고 단정할 수 없다. 한쪽만 틀린 경우에도 99%를 인증할 것이라는 예측은 두 모델에서 빗나갔다. 이 검사는 저장된 표시의 입력별 배율 효과를 한정하며 학습 중의 영향은 배제하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoflat_score.py) · [실험 정보](../research/results/rtm-autoresearch-7549-prefix-repair-memoflat-score.json) · [원본 배열](../research/results/rtm-autoresearch-7549-prefix-repair-memoflat-score.npz)
+
+### R7550 배율과 유효한 관계 점수를 항별로 다시 대조
+
+원본 채널의 1번과 3번 관계 성분을 따로 읽고 두 표시 중 어느 한쪽이라도 유효한 성분의 배율이 다르면 해당 쌍을 제외했다. 세 범주의 표시 수와 보존을 확인한 쌍의 수가 모두 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoflat_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7550-prefix-repair-memoflat-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7550-prefix-repair-memoflat-verify.npz)

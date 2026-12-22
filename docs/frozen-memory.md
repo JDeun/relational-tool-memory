@@ -1,5 +1,7 @@
 # 고정한 기억 사용 기준이 새 질문에서도 통하는가
 
+[후속 시험에서 기록이 일치할 때 추가 확인을 줄이고 내부 배율의 효과를 검사했다.](episodic-feedback.md)
+
 **Qwen의 이전 24점 개선은 새 시험에서 0점으로 줄었다. Gemma는 한 번도 기록을 고르지 않았다.** 두 모델에서 출처 신뢰도와 기록 판독의 신뢰도를 함께 고려하면 1,024점 만점에서 각각 1점이 올랐다. 두 시험 모두 사전에 정한 채택 기준에 미달했다.
 
 [이전 시험](four-directions.md) · [재현 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/08c488d0b1b21a7731e2893dca0fc3c2bf8fcc3a) · [새 문제와 가중치](https://github.com/JDeun/relational-tool-memory/commit/58d40c0c54b58f273da8280d682cee8a39f7cbe0) · [두 번째 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/1ccb44b52903759def45d87b4ba2b693a1f38a7b) · [채점 전 선택 고정](https://github.com/JDeun/relational-tool-memory/commit/54e9d162d0efb8246bffe5a5cc775e3cfaf7971d)

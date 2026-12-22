@@ -5,8 +5,8 @@ import rtm_repair_memoflat_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7549, "score")
-LOCK = "LOCK7548"
-COMMIT = "COMMIT7548"
+LOCK = "491a911295f089034e7cb62e8bd91137fbbd65d758a9d0a8a389f596db5211a9"
+COMMIT = "8a7fc1a365be267da2963f1c880750ab04642095"
 
 
 def evaluate(z):
