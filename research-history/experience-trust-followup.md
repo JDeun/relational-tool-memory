@@ -56917,3 +56917,15 @@ R8104의 서비스 32쌍과 점수를 다시 사용하므로 네 변화 조건�
 R8107의 신경 점수 여덟 열에 같은 관계 제약을 적용했다. 128개 새 경로에는 더 자주 바뀌는 원인과 다른 관측 오류율을 적용했다. 관측과 결정을 배정하는 알고리즘의 모수는 그대로 뒀다. 6,144회 추가 검사를 수행했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodriftjoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8119-prefix-repair-memodriftjoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8119-prefix-repair-memodriftjoint-policy.npz)
+
+### R8120 관계에 맞춘 공동 판단은 바뀐 환경에서 두 모델의 개별 판단보다 개선됐다
+
+완전 관측의 개발용 32쌍에서 Qwen은 14→28쌍, Gemma는 19→31쌍을 맞혔다. 새로운 변화 경로에서는 3,072시점 중 Qwen 1,366→1,587번, Gemma 1,426→1,648번 두 요청을 모두 맞혔다. 각 모델의 개선 기준은 통과했다. 동일 예산 직접 계산 최고점은 각각 1,664번과 1,648번으로 내부 고유 이득 기준에는 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftjoint_score.py) · [실험 정보](../research/results/rtm-autoresearch-8120-prefix-repair-memodriftjoint-score.json) · [원본 배열](../research/results/rtm-autoresearch-8120-prefix-repair-memodriftjoint-score.npz)
+
+### R8121 예측 원본과 동결한 상태 추정에서 공동 판단의 차이를 다시 계산했다
+
+내부 차분과의 차이는 Qwen +7.19%p, Gemma +7.23%p였다. 실제 관측과 오류, 16개 숨은 상태의 전이, 추정한 각 상태에서 같은 답을 고를지 다른 답을 고를지 재구성했다. Gemma와 같은 학습 계수의 직접 계산은 전체 32쌍의 네 조합에서 모두 같은 답을 냈다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftjoint_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8121-prefix-repair-memodriftjoint-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8121-prefix-repair-memodriftjoint-verify.npz)

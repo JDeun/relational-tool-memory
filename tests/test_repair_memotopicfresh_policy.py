@@ -25,6 +25,11 @@ class Frozen(unittest.TestCase):
             "scale": x["scale"],
         }
         validate(x, old, keys)
+        for channel in (1, 2):
+            x["tokens"][0, channel, 1] = 1
+            with self.assertRaises(AssertionError):
+                validate(x, old, keys)
+            x["tokens"][0, channel, 1] = 0
         x["weights"][0, 0] += 1
         with self.assertRaises(AssertionError):
             validate(x, old, keys)

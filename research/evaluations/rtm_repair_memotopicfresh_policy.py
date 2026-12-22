@@ -31,8 +31,17 @@ def validate(x, old, keys):
     np.testing.assert_array_equal(
         x["writePositions"], np.arange(tokens.shape[-1] - 5, tokens.shape[-1] - 1)
     )
+    positions = x["pastPos"]
+    if (
+        positions.shape != (128,)
+        or positions.dtype.kind not in "iu"
+        or (positions < 0).any()
+        or (positions >= tokens.shape[-1] - 5).any()
+    ):
+        raise ValueError("Past receipt must precede all four memory slots")
+    expected = x["bits"][keys[256:, 0].astype(int)]
     np.testing.assert_array_equal(
-        tokens[np.arange(128), 0, x["pastPos"]], x["bits"][keys[256:, 0]]
+        tokens[np.arange(128), :, positions], np.repeat(expected[:, None], 3, axis=1)
     )
 
 

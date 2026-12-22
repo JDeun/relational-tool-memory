@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–8118 from the 191 frozen backbone captures."""
+"""Read-only replay of R6879–8121 from the 191 frozen backbone captures."""
 
 import argparse
 import json
@@ -331,6 +331,7 @@ ROUNDS = (
     ("memodriftprobe", ("policy", "score", "verify")),
     ("memodriftreview", ("policy", "score", "verify")),
     ("memodrifttrust", ("policy", "score", "verify")),
+    ("memodriftjoint", ("policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
