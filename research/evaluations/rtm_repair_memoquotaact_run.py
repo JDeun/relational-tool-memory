@@ -213,7 +213,7 @@ def predict(net, mems, block, e):
     }
 
 
-def experiment(net, tok, view, device):
+def experiment(net, tok, view, device, memory_type=Memory):
     arrays = encode(tok, view)
     entries = {
         **arrays,
@@ -230,7 +230,7 @@ def experiment(net, tok, view, device):
     mems = []
     for arm in ("slot", "external"):
         torch.manual_seed(p.SEED)
-        mem = Memory(width).to(device)
+        mem = memory_type(width).to(device)
         start = perf_counter()
         trace.append(fit(net, mem, block, e, arm))
         times.append(perf_counter() - start)
@@ -258,20 +258,22 @@ def experiment(net, tok, view, device):
     )
 
 
-def run(name, path, root, out, device="cuda"):
+def run(
+    name, path, root, out, device="cuda", *, source=p, base=8041, memory_type=Memory
+):
     import rtm_failure_log_read as checkpoint
 
     start = perf_counter()
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
-    j = p.MODELS.index(name)
-    n = 8042 + j
-    dest = out / p.file(n, name).name
+    j = source.MODELS.index(name)
+    n = base + 1 + j
+    dest = out / source.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    view = p.public(p.io.load(root / p.DEST.name, p.PINS[8041]))
+    view = source.public(source.io.load(root / source.DEST.name, source.PINS[base]))
     dispatch = root / f"rtm-autoresearch-{6899 + j}-prefix-repair-dispatch-{name}.json"
-    p.io.load(dispatch, p.PINS[6899 + j])
+    source.io.load(dispatch, source.PINS[6899 + j])
     reference = json.loads(dispatch.read_text())
     net, tok, rev, mapped = checkpoint.reader(name, path, out)
     if (
@@ -284,28 +286,28 @@ def run(name, path, root, out, device="cuda"):
     net.to(device)
     params = list(net.parameters())
     versions = [t._version for t in params]
-    raw = experiment(net, tok, view, device)
+    raw = experiment(net, tok, view, device, memory_type)
     if (
         versions != [t._version for t in params]
         or any(t.grad is not None for t in params)
         or not all(np.isfinite(x).all() for x in raw.values() if x.dtype.kind == "f")
     ):
         raise ValueError("Changed model or invalid trace")
-    p.io.save(
+    source.io.save(
         dest,
         {
             "run": n,
-            "registration": p.REG,
-            "sources": [p.PINS[8041], p.PINS[6899 + j]],
+            "registration": source.REG,
+            "sources": [source.PINS[base], source.PINS[6899 + j]],
             "name": name,
             "revision": rev,
             "mapped": mapped,
-            "arms": p.ARMS,
+            "arms": source.ARMS,
             "device": device,
             "hardware": torch.cuda.get_device_name() if device == "cuda" else "CPU",
             "torch": str(torch.__version__),
             "seconds": perf_counter() - start,
-            "seed": p.SEED,
+            "seed": source.SEED,
             "layout": "Train on north only, equal memory and projection parameter counts and ordered batches. Test southern actions by case, arm, constrained lane then constrained amount conditioned on the generated lane. Both state dicts, logits, gradients, disabled general prompt differences and schedules retained.",
         },
         raw,
