@@ -55935,3 +55935,15 @@ GB10에서 R7947의 판독 가중치와 원래 보조 입력을 유지했다. �
 원래 문맥의 상태를 두고 확인한 위치와 통합 관계의 특징만 변경했다. 두 구현의 반환값이 일치할 때와 같은 구현을 다시 쓸 때는 원래 판정을 유지했다. 과거·최근의 두 자리, 기존 신뢰도 세 조건, 새 기록의 세 가중치에서 방법별 판정과 마진을 채점 전에 저장했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memofixedmix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7996-prefix-repair-memofixedmix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7996-prefix-repair-memofixedmix-policy.npz)
+
+### R7997 같은 문맥에서 내부 쓰기 결합은 출력 결합과 거의 같은 판정을 했다
+
+내부에서 섞을 때 Qwen 63.794%, Gemma 63.660%였다. 출력 결합은 각각 63.794%와 63.649%였다. 두 판정의 불일치 확률이 각각 0%와 0.0193%라 같은 조건에서 내부 결합이 0.5%p 더 좋을 수 없다. 통합 관계를 끄면 8.16%p와 3.03%p 낮아졌다. 일반 문장 보존은 통과했고 선택 및 직접 계산 우위 기준은 미달했다. 이번 방식은 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedmix_score.py) · [실험 정보](../research/results/rtm-autoresearch-7997-prefix-repair-memofixedmix-score.json) · [원본 배열](../research/results/rtm-autoresearch-7997-prefix-repair-memofixedmix-score.npz)
+
+### R7998 출처별 이력과 정답을 독립적으로 다시 세어 점수 차이의 상한을 확인했다
+
+원래 두 기록과 재확인한 기록의 오류 수를 정수 이항계수로 다시 합쳐 16개 분야와 네 확인 오류율의 점수 및 판정 불일치율을 재현했다. 통합 관계 경로 제거의 두 비교 Holm 보정 p값은 Qwen 0.00037, Gemma 0.00583이었다. 원래 문맥과 가중치를 유지하고 내부 벡터만 선형 결합했을 때 얻은 한계다. 위치·학습법·비선형 결합이 달라지면 별도 시험이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedmix_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7998-prefix-repair-memofixedmix-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7998-prefix-repair-memofixedmix-verify.npz)
