@@ -7,8 +7,8 @@ from rtm_repair_memofixedref_score import labels
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7783"
-COMMIT = "COMMIT7783"
+LOCK = "daf451680683178dc8785c54efc4ed0be0e098a048fc479cd760a483dd5eadd9"
+COMMIT = "f41f8d758df37917770a49dedde4de025f25c13d"
 DEST = p.file(7784, "score")
 
 

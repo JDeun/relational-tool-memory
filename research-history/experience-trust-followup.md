@@ -54125,3 +54125,39 @@ Qwen과 같은 조건에서 별도 백본의 출력을 수집했다. 64표시 �
 도구 두 개의 과거 입력을 다시 실행해 버전 구별을 확인했다. 이전의 개별 예측과 점수 차만으로 재확인 위치를 정했다. 어느 버전으로 바뀌는지는 선택 후에만 채점에 쓴다.
 
 [계산 코드](../research/evaluations/rtm_repair_memowhichside_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7783-prefix-repair-memowhichside-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7783-prefix-repair-memowhichside-policy.npz)
+
+### R7775 개별 변환의 흔적이 두 도구의 비교에 미친 영향
+
+기존 관계 판독의 Qwen 74.32%, Gemma 73.43%에서 새 관계 판독은 각각 79.30%, 81.09%가 됐다. 16군 중 각 7군에서 개선됐고 두 비교 보정 p값은 0.16992, 0.09375로 기준에 미달했다. 각 모델에서 가장 높은 직접 계산은 82.03%였다. 일반 문장에 강제로 한 번 주입한 대조는 평균 KL 한도를 넘었다. 네 경로의 차이를 사용하면 기준 이내였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoeditmap_score.py) · [실험 정보](../research/results/rtm-autoresearch-7775-prefix-repair-memoeditmap-score.json) · [원본 배열](../research/results/rtm-autoresearch-7775-prefix-repair-memoeditmap-score.npz)
+
+### R7776 변환 계수 재적합과 서른일곱 예측 독립 검산
+
+벌점에 해당하는 열 개의 행을 추가한 최소제곱으로 같은 계수를 얻었다. 변환 점수, 증거를 분리한 대조와 전체 선택을 대조하고 언어, 영역, 과제군별 정답률을 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoeditmap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7776-prefix-repair-memoeditmap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7776-prefix-repair-memoeditmap-verify.npz)
+
+### R7781 도구별 예측 개선과 두 오답의 상쇄
+
+각 도구의 정답률이 Qwen 70.31%, Gemma 69.92%에서 모두 78.13%가 됐다. 두 보정 p값 모두 0.01367로 개별 개선 기준을 통과했다. 두 오답 비율은 양쪽 모두 16.80%에서 11.72%가 됐다. 같은 모델의 증거에 아홉 계수를 적용한 모사기와 도구별 8,192개 선택이 모두 일치했다. 내부 우위는 입증되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedref_score.py) · [실험 정보](../research/results/rtm-autoresearch-7781-prefix-repair-memofixedref-score.json) · [원본 배열](../research/results/rtm-autoresearch-7781-prefix-repair-memofixedref-score.npz)
+
+### R7782 도구별 부호 및 동점의 독립 검산
+
+기준의 위치와 다른 쪽 과거 버전에 대한 불변성을 두 모델에서 확인했다. 두 도구에 각각 0, 1, 2의 정수 점수를 부여한 뒤 곱을 이용해 두 정답, 두 오답과 동점의 점수를 다시 계산했다. 복합 판독과의 선택 일치율도 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedref_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7782-prefix-repair-memofixedref-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7782-prefix-repair-memofixedref-verify.npz)
+
+### R7784 두 기록 중 점수 차가 큰 쪽을 다시 확인해도 개선 기준 미달
+
+두 버전의 독립 변경 확률을 각 25%로 가정했다. 양쪽 모델의 개별 정답률은 무작위 71.09%, 점수 차가 큰 쪽 70.70%, 작은 쪽 71.48%, 충돌 우선 71.04%였다. 큰 쪽을 택했을 때 무작위 대비 보정 p값은 각각 0.4375였다. 사전 개선 기준을 충족하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowhichside_score.py) · [실험 정보](../research/results/rtm-autoresearch-7784-prefix-repair-memowhichside-score.json) · [원본 배열](../research/results/rtm-autoresearch-7784-prefix-repair-memowhichside-score.npz)
+
+### R7785 관측하지 않은 변화의 기댓값으로 재확인 효과 검산
+
+확인하지 않은 쪽의 정답 부호는 관측 버전 부호의 절반이 기댓값이다. 확인한 기록만 버전별로 섞어 변화 전수 열거와 별개로 여섯 정책과 다섯 판독의 결과를 검산했다. 원래 두 도구를 함께 본 S와 도구별 선택을 조합한 정답률을 따로 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowhichside_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7785-prefix-repair-memowhichside-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7785-prefix-repair-memowhichside-verify.npz)

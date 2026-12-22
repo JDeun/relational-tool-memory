@@ -11520,6 +11520,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7783-한-번의-과거-입력-재확인-위치-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7775 개별 변환의 흔적이 두 도구의 비교에 미친 영향
+
+[실험 기록](experience-trust-followup.md#r7775-개별-변환의-흔적이-두-도구의-비교에-미친-영향)에서 입력과 검증 범위를 확인한다.
+
+## R7776 변환 계수 재적합과 서른일곱 예측 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7776-변환-계수-재적합과-서른일곱-예측-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7781 도구별 예측 개선과 두 오답의 상쇄
+
+[실험 기록](experience-trust-followup.md#r7781-도구별-예측-개선과-두-오답의-상쇄)에서 입력과 검증 범위를 확인한다.
+
+## R7782 도구별 부호 및 동점의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7782-도구별-부호-및-동점의-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7784 두 기록 중 점수 차가 큰 쪽을 다시 확인해도 개선 기준 미달
+
+[실험 기록](experience-trust-followup.md#r7784-두-기록-중-점수-차가-큰-쪽을-다시-확인해도-개선-기준-미달)에서 입력과 검증 범위를 확인한다.
+
+## R7785 관측하지 않은 변화의 기댓값으로 재확인 효과 검산
+
+[실험 기록](experience-trust-followup.md#r7785-관측하지-않은-변화의-기댓값으로-재확인-효과-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14695,6 +14719,12 @@ python research/evaluations/rtm_repair_memofixedref_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memofixedref_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOFIXEDREF_GEMMA_OUT"
 python research/evaluations/rtm_repair_memofixedref_policy.py
 python research/evaluations/rtm_repair_memowhichside_policy.py
+python research/evaluations/rtm_repair_memoeditmap_score.py
+python research/evaluations/rtm_repair_memoeditmap_verify.py
+python research/evaluations/rtm_repair_memofixedref_score.py
+python research/evaluations/rtm_repair_memofixedref_verify.py
+python research/evaluations/rtm_repair_memowhichside_score.py
+python research/evaluations/rtm_repair_memowhichside_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
