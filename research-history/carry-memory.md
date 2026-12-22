@@ -10788,6 +10788,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7596-열한-번째-시험-자료와-무관한-기억의-연결-조건-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7597 Qwen의 질문별 단독 편집과 무관한 기록 실험
+
+[실험 기록](experience-trust-followup.md#r7597-qwen의-질문별-단독-편집과-무관한-기록-실험)에서 입력과 검증 범위를 확인한다.
+
+## R7598 Gemma의 질문별 단독 편집과 무관한 기록 실험
+
+[실험 기록](experience-trust-followup.md#r7598-gemma의-질문별-단독-편집과-무관한-기록-실험)에서 입력과 검증 범위를 확인한다.
+
+## R7599 질문별 적합도와 신뢰도에 따른 선택 고정
+
+[실험 기록](experience-trust-followup.md#r7599-질문별-적합도와-신뢰도에-따른-선택-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7602 무관한 질문과 함수 요청에 대한 허용 여부 고정
+
+[실험 기록](experience-trust-followup.md#r7602-무관한-질문과-함수-요청에-대한-허용-여부-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7605 다시 실행할 입력과 두 가지 응답 이후의 판독을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7605-다시-실행할-입력과-두-가지-응답-이후의-판독을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13780,6 +13800,11 @@ python research/evaluations/rtm_repair_memorange_policy.py
 python research/evaluations/rtm_repair_memorange_score.py
 python research/evaluations/rtm_repair_memorange_verify.py
 python research/evaluations/rtm_repair_memofit_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memofit_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOFIT_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memofit_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOFIT_GEMMA_OUT"
+python research/evaluations/rtm_repair_memofit_policy.py
+python research/evaluations/rtm_repair_memoblock_policy.py
+python research/evaluations/rtm_repair_memorevisit_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

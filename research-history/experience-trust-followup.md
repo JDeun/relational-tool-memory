@@ -52605,3 +52605,33 @@ R7596을 채점하기 전에 같은 표본에서 추가 개입을 등록한다. 
 새로 확인된 쪽의 기대 오류율만 0으로 바꾸고 다른 쪽의 신뢰도는 동결한다. R7596의 두 배 기준을 다시 적용하고 두 기록을 모두 사용하는 경우 재검사로 확인한 쪽을 우대한다. 실제 두 기록의 단독·결합 판독을 재사용한다. 대조 순서는 오류율만 사용, 적합도만 사용, 균등 무작위, 항상 처음, 항상 최근, 같은 입력을 확인한 뒤 확인된 한 건만 사용, 같은 입력을 확인한 뒤 갱신 전 신뢰도로 R7596 재적용, 같은 입력을 확인한 벡터 조절·외부·학습형 직접·위치 코사인·갱신된 신뢰도로 가중한 위치 코사인, 추가 확인 없는 R7596이다. 우세 표시가 있을 때 위치 코사인은 우대 기록을 쓴다. 마지막 대조는 호출 한 건의 가치를 확인하는 데만 쓴다.
 
 주점수는 R7596과 같은 혼합 오류율의 편집 변화 판독이다. 두 모델 모두 처음 일곱 대조보다 0.5%p 이상, 다음 다섯 대조보다 2%p 이상, 추가 확인이 없을 때보다 1%p 이상 개선하고, 두 언어 양수, 16개 상황별 양측 부호 반전과 26개 비교 Holm 보정 0.05 이하를 요구한다. 완전 역전 시 추가 확인이 없는 경우 대비 손실 0.5%p 이내이고 최종 로짓의 혼합 점수도 추가 확인 전 대비 손실 0.5%p 이내여야 한다. 한쪽이 잘못된 경우 오류를 실제로 찾아내는 비율과 최종 정답률을 구분한다. 오류를 발견해도 관계 판독이 실패할 수 있다. 무작위보다 개선될 여지는 있지만 모든 직접 대조를 앞서기 어렵다고 예상한다.
+
+### R7597 Qwen의 질문별 단독 편집과 무관한 기록 실험
+
+GB10에서 135.11초 동안 실행했다. 여섯 경로의 실제 전체 순전파와 마지막 블록 재계산의 최대 차이는 0.000035 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofit_run.py) · [실험 정보](../research/results/rtm-autoresearch-7597-prefix-repair-memofit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7597-prefix-repair-memofit-qwen.npz)
+
+### R7598 Gemma의 질문별 단독 편집과 무관한 기록 실험
+
+GB10에서 288.11초 동안 실행했다. 여섯 경로의 전체 순전파와 마지막 블록 재계산의 최대 차이는 0.000033 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofit_run.py) · [실험 정보](../research/results/rtm-autoresearch-7598-prefix-repair-memofit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7598-prefix-repair-memofit-gemma.npz)
+
+### R7599 질문별 적합도와 신뢰도에 따른 선택 고정
+
+관측 두 건의 응답만 이용해 81개 점검 이력 각각에서 다섯 가지 편집 중 하나를 결정했다. 표시를 뒤집은 두 입력의 선호 차이와 최종 로짓을 함께 보존했다. 관측이 동일한 경우 선택이 일치했고 올바른 근거를 제공한 뒤 원래 로짓이 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7599-prefix-repair-memofit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7599-prefix-repair-memofit-policy.npz)
+
+### R7602 무관한 질문과 함수 요청에 대한 허용 여부 고정
+
+이전 도구 표시 1,024개와 일반 문장 24개의 평균 방향을 각각 구했다. 새 입력의 편집 전 상태로 각 표시에서 기억을 사용할지 결정했다. 항상 허용, 마지막 토큰 비교, 두 평균 방향과 비교하는 조건의 예측을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoblock_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7602-prefix-repair-memoblock-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7602-prefix-repair-memoblock-policy.npz)
+
+### R7605 다시 실행할 입력과 두 가지 응답 이후의 판독을 고정했다
+
+해당 도구의 과거 두 입력에 대한 실제 재실행 결과를 대조했다. 관측 한 건을 다시 확인하는 정책마다 새 응답을 보기 전의 선택과 가능한 응답별 행동을 나눠 저장했다. 현재 질의의 정답은 다시 확인할 입력을 결정하는 데 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7605-prefix-repair-memorevisit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7605-prefix-repair-memorevisit-policy.npz)
