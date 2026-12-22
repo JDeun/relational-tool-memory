@@ -50799,3 +50799,45 @@ R7351에서 저장한 다른 열다섯 묶음에 대한 임계값을 읽었다. 
 #### R7392 실행 오류와 복구
 
 최초 실행은 첫 단계의 출력 저장 전에 CUDA 인덱스 오류로 끝났다. 핵심 오류는 `IndexKernel.cu:111 ... index out of bounds`와 `CUDA error: device-side assert triggered`였다. 저장된 결과가 없고 GPU 작업도 종료된 것을 확인했다. Gemma의 공유 K/V 층에서는 마지막 로짓 하나만 정수 인자로 요청할 때 질문 앞 토큰이 제거된다. 공유 층까지 표식이 필요한 경우 출력 인덱스를 길이 1인 텐서로 요청해 내부 시퀀스 전체를 유지한다. 같은 층, 표식, 문항, 표시 순서와 기준을 유지하고 모든 조건을 처음부터 다시 실행한다. 전체 시퀀스가 아니면 쓰기 전에 실패하게 했다. 공유 층에서 과거 위치의 값을 바꿔도 뒤쪽 토큰이 새 K/V를 읽지 못해 효과가 없을 수 있다. 이 층도 비교에 그대로 남긴다.
+
+### R7385 정확한 과거를 부정확한 검사로 덮어쓰던 손실이 회복됐지만 다른 조건의 손실이 남았다
+
+위험 제한 정정은 평균 Qwen 82.70%, Gemma 82.95%로 기존 능동 쓰기보다 2.10·1.94%p 높았다. 고정 정정 81.09·81.33% 대비 1.61·1.62%p 우세하고 환경별 손해가 0.39%p 이내였다. p=.95, e=.35에서는 96.80·97.17%로 무검사보다 약 0.50%p 높았다. 기존 능동 쓰기 대비 다른 환경에서 최대 1.21·1.29%p 낮았으므로 주 판정 전체는 통과하지 못했다. 같은 결정을 따르는 직접 계산은 82.95%다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardguard_score.py) · [실험 정보](../research/results/rtm-autoresearch-7385-prefix-repair-forwardguard-score.json) · [원본 배열](../research/results/rtm-autoresearch-7385-prefix-repair-forwardguard-score.npz)
+
+### R7386 관측량에 따른 이론상 최고 평균과 직접 계산 결과가 일치했다
+
+[정수 경로 집계](../research/evaluations/rtm_repair_forwardguard_counts.py)로 다른 열다섯 곳의 관측이 결정에 주는 효과를 재계산했다. 현재 묶음만 보면 평균 상한은 81.33%, 같은 환경의 다른 열다섯 묶음을 보면 85.25%, 실제 분포까지 알면 86.97%다. 둘째 환경에서 평균 최적 직접 계산은 85.25%, 같은 판단의 내부 쓰기는 Qwen 84.97%, Gemma 85.25%다. 두 규칙이 모든 정답을 설명하고 나머지 정보가 현재 세계와 독립일 때의 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardguard_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7386-prefix-repair-forwardguard-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7386-prefix-repair-forwardguard-verify.npz)
+
+### R7388 함께 틀리는 과거를 고려하면 새 45환경에서 최악 손실이 줄었다
+
+검증 45환경에서 고정 정정 대비 R7351의 최악 손실은 Qwen 1.75%p, Gemma 1.76%p였다. 12개 환경만 제한한 최적 정책은 2.02·2.04%p, 36개 환경을 제한한 정책은 0.47·0.47%p였다. 36개 조건을 고려하면 R7351보다 평균 약 0.25%p 낮아지는 대신 손실 완화 기준은 통과했다. 고정 정정 대비 평균 개선은 0.28·0.29%p에 머물러 주 기준에는 미달했다. 36조건 직접 계산은 81.17%, 내부는 80.93·81.17%다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardrisk_score.py) · [실험 정보](../research/results/rtm-autoresearch-7388-prefix-repair-forwardrisk-score.json) · [원본 배열](../research/results/rtm-autoresearch-7388-prefix-repair-forwardrisk-score.npz)
+
+### R7389 두 최적화의 상한과 여든일곱 가지 분포별 결과를 검산했다
+
+[별도 분포와 최적성 검산](../research/evaluations/rtm_repair_forwardrisk_counts.py)에서 두 해의 목적값과 쌍대 상한의 차이가 1e−9 이내였다. 12개 학습 조건에서 고정 기준 대비 얻을 수 있는 직접 계산 평균 이득은 12개 제약에서 1.871%p, 36개 제약에서 0.521%p였다. 제약을 벗어나 두 표기가 항상 함께 틀리는 여섯 환경에서는 제약 정책의 평균 이득이 0이었다. 이때 과거가 서로 갈리는 일이 사라져 여섯 환경의 평균 정확도는 약 60%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardrisk_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7389-prefix-repair-forwardrisk-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7389-prefix-repair-forwardrisk-verify.npz)
+
+### R7391 Qwen에서 물건 번호의 표식 위치에만 내부 쓰기를 실행했다
+
+문항 320행의 중립 및 명시 번호와 층·배율·두 번호를 교차한 아홉 가지 쓰기, 번호 반전과 복원을 합쳐 23조건 7,360행이다. 내부 표식 위치의 보정용 벡터와 중립 출력 직전 은닉 상태도 기록했다. 마지막 답 위치에는 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_keyuse_run.py) · [실험 정보](../research/results/rtm-autoresearch-7391-prefix-repair-keyuse-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7391-prefix-repair-keyuse-qwen.npz)
+
+### R7392 Gemma에서 같은 번호와 과제를 적용하고 중간층 표식 접근을 복구했다
+
+최초 시도에서 공유 층의 표식이 잘려 수집 결과가 없었다. [출력 위치 지정 수정](https://github.com/JDeun/relational-tool-memory/commit/edc20f5153ec199d87a90512b395113e70f38b60) 후 처음부터 재실행했다. 같은 23조건과 24개 일반 문항의 실행 전후 출력을 기록했다. 두 백본의 해시를 로컬로 옮겨 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_keyuse_run.py) · [실험 정보](../research/results/rtm-autoresearch-7392-prefix-repair-keyuse-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7392-prefix-repair-keyuse-gemma.npz)
+
+### R7393 여덟 보정 쌍으로 내부 쓰기와 외부 판독기를 정했다
+
+문항 64행의 물건 순서와 용도 보기 순서만 사용해 층과 배율을 선택했다. 같은 행에서 중립 최종 은닉 상태의 정규화 릿지 회귀를 적합했다. 나머지 물건 32쌍의 양쪽 번호와 표기 순서별 예측을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_keyuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7393-prefix-repair-keyuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7393-prefix-repair-keyuse-policy.npz)

@@ -9948,6 +9948,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7387-과거-두-기록을-함께-바꿀-확률을-선형계획으로-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7385 정확한 과거를 부정확한 검사로 덮어쓰던 손실이 회복됐지만 다른 조건의 손실이 남았다
+
+[실험 기록](experience-trust-followup.md#r7385-정확한-과거를-부정확한-검사로-덮어쓰던-손실이-회복됐지만-다른-조건의-손실이-남았다)에서 입력과 검증 범위를 확인한다.
+
+## R7386 관측량에 따른 이론상 최고 평균과 직접 계산 결과가 일치했다
+
+[실험 기록](experience-trust-followup.md#r7386-관측량에-따른-이론상-최고-평균과-직접-계산-결과가-일치했다)에서 입력과 검증 범위를 확인한다.
+
+## R7388 함께 틀리는 과거를 고려하면 새 45환경에서 최악 손실이 줄었다
+
+[실험 기록](experience-trust-followup.md#r7388-함께-틀리는-과거를-고려하면-새-45환경에서-최악-손실이-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R7389 두 최적화의 상한과 여든일곱 가지 분포별 결과를 검산했다
+
+[실험 기록](experience-trust-followup.md#r7389-두-최적화의-상한과-여든일곱-가지-분포별-결과를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7391 Qwen에서 물건 번호의 표식 위치에만 내부 쓰기를 실행했다
+
+[실험 기록](experience-trust-followup.md#r7391-qwen에서-물건-번호의-표식-위치에만-내부-쓰기를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R7392 Gemma에서 같은 번호와 과제를 적용하고 중간층 표식 접근을 복구했다
+
+[실험 기록](experience-trust-followup.md#r7392-gemma에서-같은-번호와-과제를-적용하고-중간층-표식-접근을-복구했다)에서 입력과 검증 범위를 확인한다.
+
+## R7393 여덟 보정 쌍으로 내부 쓰기와 외부 판독기를 정했다
+
+[실험 기록](experience-trust-followup.md#r7393-여덟-보정-쌍으로-내부-쓰기와-외부-판독기를-정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12730,6 +12758,13 @@ python research/evaluations/rtm_repair_forwardthird_verify.py
 python research/evaluations/rtm_repair_keyuse_data.py
 python research/evaluations/rtm_repair_forwardguard_policy.py
 python research/evaluations/rtm_repair_forwardrisk_policy.py
+python research/evaluations/rtm_repair_forwardguard_score.py
+python research/evaluations/rtm_repair_forwardguard_verify.py
+python research/evaluations/rtm_repair_forwardrisk_score.py
+python research/evaluations/rtm_repair_forwardrisk_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_keyuse_run.py qwen "$QWEN_DIR" research/results "$NEW_KEYUSE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_keyuse_run.py gemma "$GEMMA_DIR" research/results "$NEW_KEYUSE_GEMMA_OUT"
+python research/evaluations/rtm_repair_keyuse_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
