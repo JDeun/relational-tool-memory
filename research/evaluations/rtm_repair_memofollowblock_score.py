@@ -17,8 +17,8 @@ def report():
     if PINS.get(8188) != CHECK_LOCK:
         raise ValueError("Expected frozen check selection")
     io.load(CHECK_PATH, CHECK_LOCK)
-    d = io.load(p.DEST, PINS[8182])
     h = io.load(p.file(8185, "policy"), LOCK)
+    d = io.load(p.DEST, PINS[8182])
     return {
         "run": 8186,
         "registration": p.REG,

@@ -18,7 +18,7 @@ class Lock(unittest.TestCase):
             p.report()
         read.assert_not_called()
 
-    def test_both_artifacts_hashed_before_target_access(self):
+    def test_damaged_checks_stop_before_target_access(self):
         with (
             patch.dict(p.PINS, {8185: p.LOCK, 8188: p.CHECK_LOCK}),
             patch.object(p.io, "load", side_effect=ValueError("damaged")) as read,
@@ -26,3 +26,17 @@ class Lock(unittest.TestCase):
         ):
             p.report()
         read.assert_called_once_with(p.CHECK_PATH, p.CHECK_LOCK)
+
+    def test_damaged_actions_stop_before_target_access(self):
+        from unittest.mock import call
+
+        with (
+            patch.dict(p.PINS, {8185: p.LOCK, 8188: p.CHECK_LOCK}),
+            patch.object(p.io, "load", side_effect=[{}, ValueError("damaged")]) as read,
+            self.assertRaisesRegex(ValueError, "damaged"),
+        ):
+            p.report()
+        self.assertEqual(
+            read.call_args_list,
+            [call(p.CHECK_PATH, p.CHECK_LOCK), call(p.p.file(8185, "policy"), p.LOCK)],
+        )

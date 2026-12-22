@@ -57459,3 +57459,27 @@ R8182의 새 문장 128개를 818808의 무작위 순열 64개로 8,192사례에
 ### R8186·R8189 채점 전 보조 분석
 
 주 기준과 판정을 유지하고, 같은 조건에 대한 두 진단을 덧붙인다. 첫째, 전이한 규칙을 직접 계산한 결과와 내부 결과가 같은 횟수, 내부가 정답을 잃거나 되살리는 횟수를 전체와 한 서비스 문장에서 따로 센다. 네 관계 계수가 최근접 예시의 여덟 행동을 정확히 복원하는지도 대수적으로 점검한다. 둘째, 같은 문장을 반복 사용하므로 R8189의 32개 흐름뿐 아니라 언어별 8개 표현군도 독립적으로 복원추출한다. 시드 819006으로 흐름 32개를 4,096세트 먼저 뽑고 각 언어의 표현군 8개씩을 뽑는다. 교차한 셀마다 두 축의 반복 횟수를 곱한다. 직접 최고는 매번 다시 고른다. 이 구간으로 문장 표본 변화에 얼마나 민감한지 살펴본다. 두 분석 모두 추가 모델 학습이나 채택 기준 변경에 사용하지 않는다.
+
+### R8183 Qwen의 새 학습과 이전 가중치의 교차 평가
+
+GB10에서 Qwen3.5-0.8B-Base를 고정하고 내부 쓰기와 수량 대조, 출력단 투영을 128단계씩 학습했다. R8168과 초기값, 학습 토큰 및 버전을 대조하고 이전 내부 가중치와 새 가중치 각각에 두 종류의 문장 계수를 적용했다. 열한 경로의 예측과 복원 검사용 출력을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowblock_run.py) · [실험 정보](../research/results/rtm-autoresearch-8183-prefix-repair-memofollowblock-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8183-prefix-repair-memofollowblock-qwen.npz)
+
+### R8184 Gemma에 동일한 표현군 제외와 교차 평가를 적용했다
+
+같은 자료와 방법으로 GB10에서 Gemma 4 E2B를 고정해 세 어댑터를 학습했다. R8169와 버전과 초기값 및 학습 토큰을 비교했다. 두 모델 모두 원본 파일과 전송본의 SHA-256이 일치했다. 모델별로 네 위치에 쓰는 가중치는 별도로 학습했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowblock_run.py) · [실험 정보](../research/results/rtm-autoresearch-8184-prefix-repair-memofollowblock-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8184-prefix-repair-memofollowblock-gemma.npz)
+
+### R8185 새로운 조건 128개에서 열한 모델 경로와 열두 직접 계산 열을 고정했다
+
+평가 정답 없이 새 계수와 이전 계수, 위치, 파라미터 초기값, 예측 배열을 점검했다. 전이한 네 계수의 직접 식과 중심 최근접 계산은 동점 처리 외에는 같은 규칙을 사용한다. 서로 다른 두 증거로 세지 않는다. R8188의 마지막 확인 대상과 예측까지 기록한 뒤 두 실험을 채점한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowblock_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8185-prefix-repair-memofollowblock-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8185-prefix-repair-memofollowblock-policy.npz)
+
+### R8188 질문에 따라 마지막으로 확인할 원본을 골랐다
+
+새로 모의한 32개 흐름의 8,192사례에 조건 128개를 고르게 배정했다. 상태와 행동 중 무엇을 맞히려는지에 따라 검사 대상을 결정했다. 단독 개입 보고 두 건을 받은 뒤 모든 판독기의 선택을 일괄 제출하고 각자 선택한 원본의 응답 한 건만 돌려받았다. 현재와 다음 세 상황의 예측을 전부 고정했다. 합성 사례로 검산할 때 조건별 집계의 배열 축을 잘못 선택한 오류를 실제 채점 전에 수정하고 회귀 검사를 추가했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8188-prefix-repair-memofollowprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8188-prefix-repair-memofollowprobe-policy.npz)
