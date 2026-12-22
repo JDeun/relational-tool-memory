@@ -53597,3 +53597,15 @@ R7708에서 관계 방향만 쓴 대칭 판독이 가장 높았으며 두 모델
 두 모델의 가중된 증거에 같은 계산을 사용했다. 추가 학습과 마지막 블록의 여러 경로가 없다. 이미 본 64과제의 차이를 설명하기 위한 사후 비교다.
 
 [계산 코드](../research/evaluations/rtm_repair_memochannel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7716-prefix-repair-memochannel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7716-prefix-repair-memochannel-policy.npz)
+
+### R7717 단순 합의 곱은 관계 방향 단독과 두 모델에서 96.88% 일치
+
+다섯 직접 결합 모두 99% 일치 기준에 미달했다. 합의 곱은 79.69%, 관계 단독 대칭은 80.47%였다. 이미 본 자료에서 추가로 확인한 결과 둘의 답이 갈린 표시는 4,096개 중 128개로 모두 수치 과제 네 개에 있었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memochannel_score.py) · [실험 정보](../research/results/rtm-autoresearch-7717-prefix-repair-memochannel-score.json) · [원본 배열](../research/results/rtm-autoresearch-7717-prefix-repair-memochannel-score.npz)
+
+### R7718 별도 계산으로 세 관계 특징의 마진과 선택 및 16군 점수 검산
+
+포화 전후의 합과 내적 및 절댓값이 최대인 특징의 곱을 독립 구현했다. 두 모델 모두 저장된 마진, 답안, 전체와 과제군별 점수 및 관계 방향 단독과의 일치도를 재현했다. [과제별 결과](../docs/symmetric-readout.md#같은-증거로-직접-계산하면-어디에서-답이-갈릴까)
+
+[계산 코드](../research/evaluations/rtm_repair_memochannel_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7718-prefix-repair-memochannel-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7718-prefix-repair-memochannel-verify.npz)
