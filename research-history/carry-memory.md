@@ -10164,6 +10164,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7444-직접-계산이-일치하는-곳에서는-모델을-생략하는-결정을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7439 이름을 모르는 함수의 새 결과에서 기록 두 건을 직접 계산한 쪽이 앞섰다
+
+[실험 기록](experience-trust-followup.md#r7439-이름을-모르는-함수의-새-결과에서-기록-두-건을-직접-계산한-쪽이-앞섰다)에서 입력과 검증 범위를 확인한다.
+
+## R7440 토큰 위치와 정정 복원부터 짝차이의 열 가지 검정까지 검산했다
+
+[실험 기록](experience-trust-followup.md#r7440-토큰-위치와-정정-복원부터-짝차이의-열-가지-검정까지-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7442 재확인할 곳에 옛 오류가 더 많았지만 최종 정답률은 무작위보다 낮았다
+
+[실험 기록](experience-trust-followup.md#r7442-재확인할-곳에-옛-오류가-더-많았지만-최종-정답률은-무작위보다-낮았다)에서 입력과 검증 범위를 확인한다.
+
+## R7443 다른 세 곳의 순위와 동률을 조건부 정수 계산으로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7443-다른-세-곳의-순위와-동률을-조건부-정수-계산으로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7445 두 관계가 같은 답을 지지하지 않는 경우만 모델에 맡겨도 직접 계산을 이기지 못했다
+
+[실험 기록](experience-trust-followup.md#r7445-두-관계가-같은-답을-지지하지-않는-경우만-모델에-맡겨도-직접-계산을-이기지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7446 기록별 유사도 차이부터 분기 비용과 이득 및 손실을 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r7446-기록별-유사도-차이부터-분기-비용과-이득-및-손실을-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13000,6 +13024,12 @@ python research/evaluations/rtm_repair_apimemo_data.py
 python research/evaluations/rtm_repair_apimemo_policy.py
 python research/evaluations/rtm_repair_memorecheck_policy.py
 python research/evaluations/rtm_repair_memofallback_policy.py
+python research/evaluations/rtm_repair_apimemo_score.py
+python research/evaluations/rtm_repair_apimemo_verify.py
+python research/evaluations/rtm_repair_memorecheck_score.py
+python research/evaluations/rtm_repair_memorecheck_verify.py
+python research/evaluations/rtm_repair_memofallback_score.py
+python research/evaluations/rtm_repair_memofallback_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

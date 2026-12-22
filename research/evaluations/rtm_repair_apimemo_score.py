@@ -5,8 +5,8 @@ import rtm_repair_apimemo_policy as p
 from rtm_repair_keycluster_score import holm, tail
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7438"
-COMMIT = "COMMIT7438"
+LOCK = "25118776af3ae540428a1692bbe78c31599d413a4fe162013fc82e68a91d47d7"
+COMMIT = "88fd8a414ce152c748ae806f248474d5f3c3c28e"
 DEST = src.file(7439, "score")
 
 

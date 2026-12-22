@@ -5,8 +5,8 @@ import rtm_repair_memofallback_policy as p
 from rtm_repair_keycluster_score import holm, tail
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7444"
-COMMIT = "COMMIT7444"
+LOCK = "632848a731b4a0df9724f240d05cf69c172e989096e64ec5915da87c1f9f6271"
+COMMIT = "88fd8a414ce152c748ae806f248474d5f3c3c28e"
 DEST = p.file(7445, "score")
 
 

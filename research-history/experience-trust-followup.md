@@ -51251,3 +51251,39 @@ GB10에서 과거 입력 둘과 빈칸 및 두 후보 출력을 조합한 192행
 두 개의 관측 관계가 서로 다른 보기를 고르거나 하나라도 동점일 때만 모델을 사용한다. 같은 위치에서 내부 결합, 문자, 개별 기억, 평균 차이, 문자와 평균 차이의 결합, 기억 제거를 비교한다. 관측 기록과 두 보기가 같고, 이 단계에서 모델을 추가로 학습하거나 새 호출을 실행하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memofallback_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7444-prefix-repair-memofallback-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7444-prefix-repair-memofallback-policy.npz)
+
+### R7439 이름을 모르는 함수의 새 결과에서 기록 두 건을 직접 계산한 쪽이 앞섰다
+
+[두 모델과 모든 결정을 고정](https://github.com/JDeun/relational-tool-memory/commit/88fd8a414ce152c748ae806f248474d5f3c3c28e)하고 채점했다. 내부 결합은 Qwen 72/128, Gemma 74/128, 같은 결과를 문자로 쓰면 75/128, 73/128, 직접 계산은 112/128이다. 평균 차이만 넣으면 64개와 65개다. 내부 결합의 중립 대비 보정 단측 확률은 0.03906과 0.07031이다. 경험 활용 기준은 Qwen에서만 통과했고, 내부 결합이 문자·개별 기억·직접 계산 각각에 우세하다는 기준은 두 모델 모두 통과하지 못했다. 숫자와 자료구조에서는 50.00%와 51.56%, 문자열에서는 62.50%와 64.06%였다. 올바른 두 관측을 사용한 직접 계산은 각각 75%와 100%다. 옛 기록이 반대 규칙일 때 직접 계산은 40.63%까지 내려갔다.
+
+[계산 코드](../research/evaluations/rtm_repair_apimemo_score.py) · [실험 정보](../research/results/rtm-autoresearch-7439-prefix-repair-apimemo-score.json) · [원본 배열](../research/results/rtm-autoresearch-7439-prefix-repair-apimemo-score.npz)
+
+### R7440 토큰 위치와 정정 복원부터 짝차이의 열 가지 검정까지 검산했다
+
+기록과 예시의 반환값 위치, 다른 입력의 불변성, 두 내부 쓰기의 실제 이동량을 점검했다. 정상 기록을 다시 선택한 뒤와 개입을 끈 뒤 일반 24문항의 최대 로짓 오차와 선택 변화는 모두 0이다. 실제로 틀린 기억을 모델 스스로 감지하거나 영속 저장소를 수정한 실험은 아니다. 원본에서 선택을 재구성하고 16쌍씩 나눠 부호 할당 수를 독립 계산했다. 평균 차이는 단독으로 거의 기여하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_apimemo_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7440-prefix-repair-apimemo-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7440-prefix-repair-apimemo-verify.npz)
+
+### R7442 재확인할 곳에 옛 오류가 더 많았지만 최종 정답률은 무작위보다 낮았다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/9e4d239aafe8fd32b94a68c98a6a3cdb07a5329f)의 아홉 모의 환경에서 한 묶음당 4,096가지 상태를 전부 계산했다. 다시 실행할 여덟 곳에 잘못된 과거가 포함된 비율은 낮은 유사도 우선 23.93%, 무작위 20.00%, 높은 유사도 우선 13.35%다. 기대 개선 +3.93%p는 기준 +5%p에 못 미쳤다. 낮은 유사도 우선과 무작위의 내부 결합은 Qwen 53.80%와 53.95%, Gemma 54.84%와 55.16%였다. 무작위 대비 최악의 환경은 각각 −0.29%p와 −0.61%p였다. 한 묶음을 제외한 최소 평균 차이도 음수였다. 직접 계산도 74.48%와 74.84%로 같은 방향이었다. 추가 응답이 절반의 확률로 옛 기록을 복제하면 유지 대비 차이가 절반인 것은 혼합의 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorecheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-7442-prefix-repair-memorecheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-7442-prefix-repair-memorecheck-score.npz)
+
+### R7443 다른 세 곳의 순위와 동률을 조건부 정수 계산으로 검산했다
+
+관측을 고정하고 다른 세 곳의 순위 분포를 동률 개수별로 합산했다. 분기별 선택 확률, 오류 비율, 개입 뒤 정답률 및 판정이 열거 계산과 1e−12 안에서 일치했다. 오류율을 서로 바꾸더라도 관측되는 두 규칙의 분포가 같다. 어느 기록이 틀렸는지 특정하려면 추가 증거가 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorecheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7443-prefix-repair-memorecheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7443-prefix-repair-memorecheck-verify.npz)
+
+### R7445 두 관계가 같은 답을 지지하지 않는 경우만 모델에 맡겨도 직접 계산을 이기지 못했다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/626f2415a7c33a215243d0853f9b9ca18ea5b974)한 분기로 128개 판단 중 22개에서 모델을 사용했다. 각 모델에 보기 순서를 바꿔 두 번씩 총 44회다. 두 모델 모두 직접 계산이 맞힌 16개 중 6개를 틀리고 틀린 6개 중 2개를 고쳤다. 전체 정답은 112개에서 108개로 줄었다. 같은 분기에서 문자 경로를 쓰면 110개와 108개다. 내부 결합의 고유 우위는 열두 비교 어디에서도 확인하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofallback_score.py) · [실험 정보](../research/results/rtm-autoresearch-7445-prefix-repair-memofallback-score.json) · [원본 배열](../research/results/rtm-autoresearch-7445-prefix-repair-memofallback-score.npz)
+
+### R7446 기록별 유사도 차이부터 분기 비용과 이득 및 손실을 다시 계산했다
+
+양쪽 기록의 점수로 분기 여부를 재구성하고 원래 결정과 비교했다. 모델 실행 수는 질문 전진 계산으로 한정했다. 내부 기억 구축 비용이 따로 든다. 두 표시를 한 결정으로 묶고 32개 연산 쌍 단위로 검산했다. 사전 고정한 비교에서 보정 단측 확률은 모두 1이었다. R7442와 R7445는 R7435를 재사용한 진단이며 서로 독립적인 새 시험으로 합산하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofallback_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7446-prefix-repair-memofallback-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7446-prefix-repair-memofallback-verify.npz)
