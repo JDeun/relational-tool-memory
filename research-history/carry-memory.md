@@ -10016,6 +10016,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7405-같은-물건에-대한-반복-질문을-하나의-표본으로-묶었다)에서 입력과 검증 범위를 확인한다.
 
+## R7403 이름의 내부 표현을 옮기면 번호보다 정확하지만 직접 이름을 쓴 대조를 일관되게 앞서지 못했다
+
+[실험 기록](experience-trust-followup.md#r7403-이름의-내부-표현을-옮기면-번호보다-정확하지만-직접-이름을-쓴-대조를-일관되게-앞서지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7404 두 모델의 토큰 위치와 개입 크기 및 복원 출력을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7404-두-모델의-토큰-위치와-개입-크기-및-복원-출력을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7406 물건 쌍 단위에서도 번호와 중립 대비 개선을 확인했다
+
+[실험 기록](experience-trust-followup.md#r7406-물건-쌍-단위에서도-번호와-중립-대비-개선을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R7407 부호 조합을 두 집합으로 나누어 정확한 꼬리 확률을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7407-부호-조합을-두-집합으로-나누어-정확한-꼬리-확률을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12815,6 +12831,10 @@ python research/evaluations/rtm_repair_keycopy_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_keycopy_run.py gemma "$GEMMA_DIR" research/results "$NEW_KEYCOPY_GEMMA_OUT"
 python research/evaluations/rtm_repair_keycopy_policy.py
 python research/evaluations/rtm_repair_keycluster_policy.py
+python research/evaluations/rtm_repair_keycopy_score.py
+python research/evaluations/rtm_repair_keycopy_verify.py
+python research/evaluations/rtm_repair_keycluster_score.py
+python research/evaluations/rtm_repair_keycluster_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

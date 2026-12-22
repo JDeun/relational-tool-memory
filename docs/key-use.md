@@ -1,6 +1,6 @@
 # 도구가 고른 번호로 다른 질문에 답할 수 있을까
 
-**정확한 번호를 모델 내부에 써도 새 물건의 용도를 선택하는 정답률은 50% 부근에 머물렀다.** 한 토큰으로 번호를 알려 줘도 효과는 작았다. 반면 중립 문장의 마지막 은닉 상태에서 물건과 용도의 대응을 학습한 외부 판독기는 두 모델 모두 70%를 넘었다.
+**번호가 가리키는 물건의 내부 표현을 질문 앞으로 옮기면 모델이 그 물건의 용도를 더 잘 골랐다.** 새 물건 32쌍에서 번호만 알려 줄 때보다 Qwen은 32.81%p, Gemma는 24.22%p 높았다. 이름을 직접 알려 준 대조에 대한 일관된 우위는 없었다.
 
 [시험 계획](https://github.com/JDeun/relational-tool-memory/commit/b6be1101d8b1a9e1dace96b8485137ba3a50b10d) · [채점 전 예측과 실행 원본](https://github.com/JDeun/relational-tool-memory/commit/11118cf3aa7f09dd389fc0ed0541de70c53a7356) · [실험 기록](../research-history/experience-trust-followup.md#r7394-정확한-번호를-내부에-써도-새-물건의-용도-판단은-거의-개선되지-않았다) · [번호를 결정하는 도구 시험](forward-inspection.md)
 
@@ -22,7 +22,47 @@ flowchart LR
 
 [물건 40쌍](../research/evaluations/rtm_repair_keyuse_items.py)은 한영 두 언어로 준비했다. 8쌍만 보정에 쓰고 다른 32쌍을 평가했다. 물건 순서와 용도 표시 순서를 교차한 평가 256행에서 표시 순서가 다른 두 행을 합쳐 128개 사건으로 센다. 두 번호는 같은 사건의 반대 조건이다. 독립된 물건 표본 수는 32쌍이다.
 
-## 올바른 번호를 주고 측정한 결과
+## 번호가 가리킨 물건의 표현을 옮기면
+
+[실험 계획](https://github.com/JDeun/relational-tool-memory/commit/e8e0ae8d04884eecddcd50e7a7f0ad1f9170b93a) · [물건 쌍 단위의 검정 계획](https://github.com/JDeun/relational-tool-memory/commit/e5a90ae9a2c6d5e164c078eea850b7b2cde165c4) · [채점 전 예측 및 원본](https://github.com/JDeun/relational-tool-memory/commit/ae1a6acc4741b4619bb3d573711795df1018f9c8) · [결과](../research-history/experience-trust-followup.md#r7403-이름의-내부-표현을-옮기면-번호보다-정확하지만-직접-이름을-쓴-대조를-일관되게-앞서지-못했다)
+
+목록에 우산과 토스터가 있고 검사 결과가 1번이라면, 모델이 앞에서 읽은 ‘우산’의 토큰별 상태를 질문 바로 앞에 옮긴다. ‘빗속에서 몸을 가린다’ 같은 용도나 정답 위치는 쓰지 않는다. 같은 자리에 이름을 글자로 적어 주는 방법, 번호를 적어 주는 방법도 시험했다. 어떤 물건을 선택할지는 이 단계의 입력이다.
+
+[새 평가용 물건 32쌍](../research/evaluations/rtm_repair_keycopy_items.py)은 앞선 번호 시험과 겹치지 않는다. 보정용 8쌍과 도구 요청은 재사용했다. 표의 정답률은 올바른 번호가 주어진 경우다. ‘모두 정답’은 각 물건 쌍에서 두 언어 × 두 목록 순서 × 두 번호의 8가지 판단이 전부 맞은 쌍 수다. 각 판단은 보기 두 순서의 점수 차이를 합쳐 결정했다. 동점은 평균에서 절반을 주고 모두 정답에서는 제외했다.
+
+| 방법 | 표시당 실행 | Qwen | Gemma | Qwen 모두 정답 | Gemma 모두 정답 |
+|---|---:|---:|---:|---:|---:|
+| 선택 정보 없음 | 1 | 50.00% | 50.00% | 0/32 | 0/32 |
+| 번호 명시 | 1 | 52.34% | 50.39% | 0/32 | 0/32 |
+| 이름 명시 | 1 | 84.38% | 81.25% | 12/32 | 7/32 |
+| 중립 은닉 상태의 외부 릿지 판독 | 1 | 70.31% | 85.16% | 4/32 | 18/32 |
+| **선택한 물건의 내부 표현 복사** | 1 | **85.16%** | **74.61%** | **14/32** | **3/32** |
+| 반대 물건의 내부 표현 복사 | 1 | 14.84% | 25.39% | 0/32 | 0/32 |
+| 두 번호의 점수 차이 | 2 | 72.66% | 60.16% | 8/32 | 3/32 |
+| 두 이름의 점수 차이 | 2 | 99.22% | 99.22% | 31/32 | 31/32 |
+| 두 내부 복사의 점수 차이 | 2 | 99.22% | 100.00% | 31/32 | 32/32 |
+
+**모델이 선택 정보를 활용했다.** 한 번 복사했을 때 영어와 한국어 순서로 Qwen은 94.53·75.78%, Gemma는 75.78·73.44%였다. 두 모델 모두 선택 정보가 없거나 번호만 적어 준 경우보다 평균 5%p 이상 높았다. 각 언어에서 앞섰으며 물건 한 쌍씩 빼도 우세했다. [물건별 짝차이 검정](../research-history/experience-trust-followup.md#r7406-물건-쌍-단위에서도-번호와-중립-대비-개선을-확인했다)에서 이 네 비교의 Holm 보정 p값은 모두 0.000001 미만이었다.
+
+**내부에 쓸 때의 고유 이득은 입증하지 못했다.** 같은 실행 횟수로 이름을 직접 적었을 때보다 Qwen은 0.78%p 높고 Gemma는 6.64%p 낮았다. 외부 판독 대비 차이는 +14.84%p와 −10.55%p였다. 두 대조 모두에서 1%p 이상 앞서야 하는 기준을 어느 모델도 통과하지 못했다. 두 번 실행하면 이름을 직접 써도 거의 모든 문제를 풀었다. 이 결과를 한 번 실행하는 모델의 성적으로 해석할 수 없다.
+
+**번호 자체가 틀릴 수 있으면 효과가 줄었다.** [도구 검사와 위험 제한 정정](forward-inspection.md)으로 번호를 고를 때 열두 모의 환경의 평균은 아래와 같다. 저장한 두 번호의 출력에 정해진 오류 확률을 적용한 결과다. 실제 사용자의 오류 분포는 측정하지 않았다.
+
+| 표시당 한 번 실행 | Qwen | Gemma |
+|---|---:|---:|
+| 내부 복사, 고정 정책 | 72.03% | 65.42% |
+| 내부 복사, 위험 제한 정정 | 73.17% | 66.22% |
+| 이름 명시, 위험 제한 정정 | 72.66% | 70.60% |
+| 외부 판독, 위험 제한 정정 | 63.39% | 73.17% |
+
+### 채점과 비용을 어떻게 맞췄나
+
+- [실행기](../research/evaluations/rtm_repair_keycopy_run.py)는 문항별로 긴 이름의 토큰 수만큼 공간을 예약했다. 모든 방식에서 문항 길이를 같게 했다. 외부 판독은 중립의 마지막 은닉 상태로 물건과 용도의 연결을 학습하고, 내부 방식은 같은 보정 자료로 층과 배율을 골랐다. 계산량과 메모리 접근 비용까지 동일하다는 뜻은 아니다.
+- 0부터 센 블록 번호는 Qwen 1·6·12, Gemma 1·8·14였다. 보정에서 양쪽 모두 1번 블록 입구, 배율 1을 선택했다. 모델당 25조건 × 320행으로 Qwen 467,800토큰, Gemma 475,200토큰을 처리했다. 일반 질문 검사에는 각각 526토큰과 602토큰이 더 들었다.
+- [개입 검산](../research-history/experience-trust-followup.md#r7404-두-모델의-토큰-위치와-개입-크기-및-복원-출력을-검산했다)에서 마지막 후보 층의 반전과 복원 시 원래 경로와의 로짓 차이는 0이었다. 일반 질문 24개에서도 전후 차이가 없었다. 선택된 모든 층에서 정정 과정을 반복하거나 일반 대화 능력 전체를 검증한 것은 아니다.
+- [독립 계산](../research-history/experience-trust-followup.md#r7407-부호-조합을-두-집합으로-나누어-정확한-꼬리-확률을-검산했다)은 물건별 차이의 부호가 독립적으로 대칭이라는 가정 아래 32쌍의 부호 조합을 전부 셌다. 두 모델과 네 대조를 합친 여덟 검정을 보정했다. 단측 검정은 양의 차이를 평가한다. 5%p와 1%p는 별도로 정한 관측 효과의 기준이다. 임의의 물건이나 자유형 대화로 일반화할 근거는 제한적이다.
+
+## 앞선 번호 시험에서 올바른 번호를 주고 측정한 결과
 
 | 방법 | Qwen3.5 0.8B Base | Gemma 4 E2B |
 |---|---:|---:|
@@ -83,7 +123,7 @@ R7384의 위험 제한 정정으로 번호를 고르는 상황까지 포함했�
 ```bash
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
 python -m unittest discover -s tests -p 'test_repair_keyuse*.py'
-python -m unittest discover -s tests -p 'test_repair_keycontrast*.py'
+python -m unittest discover -s tests -p 'test_repair_keyc*.py'
 python research/evaluations/rtm_repair_reproduce.py
 ```
 
@@ -93,4 +133,6 @@ python research/evaluations/rtm_repair_reproduce.py
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
 python research/evaluations/rtm_repair_keyuse_run.py qwen "$QWEN_DIR" research/results "$NEW_KEYUSE_QWEN_OUT"
 python research/evaluations/rtm_repair_keyuse_run.py gemma "$GEMMA_DIR" research/results "$NEW_KEYUSE_GEMMA_OUT"
+python research/evaluations/rtm_repair_keycopy_run.py qwen "$QWEN_DIR" research/results "$NEW_KEYCOPY_QWEN_OUT"
+python research/evaluations/rtm_repair_keycopy_run.py gemma "$GEMMA_DIR" research/results "$NEW_KEYCOPY_GEMMA_OUT"
 ```

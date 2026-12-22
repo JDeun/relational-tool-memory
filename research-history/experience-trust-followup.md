@@ -50931,3 +50931,27 @@ R7399의 모델 채점 전에 추가한다. 물건 32쌍을 통계 단위로 삼
 물건 32쌍에서 각 쌍의 두 언어와 양쪽 물건 순서 및 번호에 대한 예측을 대응시켰다. 모델마다 네 대조를 고정했다. 여덟 비교를 하나의 검정군으로 다룬다.
 
 [계산 코드](../research/evaluations/rtm_repair_keycluster_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7405-prefix-repair-keycluster-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7405-prefix-repair-keycluster-policy.npz)
+
+### R7403 이름의 내부 표현을 옮기면 번호보다 정확하지만 직접 이름을 쓴 대조를 일관되게 앞서지 못했다
+
+두 모델 모두 1번 블록 입구에서 배율 1이 선택됐다. 번호가 맞을 때 Qwen과 Gemma 순서로 내부 복사 85.16·74.61%, 번호 명시 52.34·50.39%, 이름 명시 84.38·81.25%, 외부 판독 70.31·85.16%다. 중립과 번호 명시 대비 활용 기준은 통과했다. 직접 이름과 외부 판독 모두에 대한 내부 고유 이득은 두 모델 모두 통과하지 못했다. 도구가 번호를 정할 때의 모의 오류까지 합친 R7384 위험 제한 정책에서는 복사 73.17·66.22%, 이름 72.66·70.60%였다. 두 번호를 모두 실행해 차이를 구하면 복사는 99.22·100%, 이름은 99.22·99.22%다. 올바른 번호를 가정하고 표시당 실행을 두 번 쓴 부차 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycopy_score.py) · [실험 정보](../research/results/rtm-autoresearch-7403-prefix-repair-keycopy-score.json) · [원본 배열](../research/results/rtm-autoresearch-7403-prefix-repair-keycopy-score.npz)
+
+### R7404 두 모델의 토큰 위치와 개입 크기 및 복원 출력을 검산했다
+
+원본 위치와 복사 위치, 같은 길이로 맞춘 대조의 토큰, 정규화한 개입 오차를 검사했다. 보정 선택과 외부 판독, 양쪽 번호 예측을 다시 계산했다. 128사건에서 번호를 바꾸면 내부 복사의 선택이 Qwen 90건, Gemma 63건에서 달라졌다. 마지막 후보 층에서 반전과 복원을 재실행했을 때 두 경로의 로짓 오차는 0이었다. 일반 문항 24개도 전후 차이가 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycopy_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7404-prefix-repair-keycopy-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7404-prefix-repair-keycopy-verify.npz)
+
+### R7406 물건 쌍 단위에서도 번호와 중립 대비 개선을 확인했다
+
+두 모델의 중립 및 번호 대비 네 비교에서 단측 Holm 보정 p값이 각각 0.000001 미만이었다. 이름 대비 Qwen과 Gemma의 보정 p값은 0.75와 1, 외부 판독 대비 0.000137과 1이었다. 내부 복사가 한영 양쪽에서 두 목록 순서와 두 번호를 모두 맞힌 물건은 32쌍 중 14쌍과 3쌍이었다. 이름 명시는 12쌍과 7쌍, 두 번 실행한 내부 복사는 31쌍과 32쌍이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycluster_score.py) · [실험 정보](../research/results/rtm-autoresearch-7406-prefix-repair-keycluster-score.json) · [원본 배열](../research/results/rtm-autoresearch-7406-prefix-repair-keycluster-score.npz)
+
+### R7407 부호 조합을 두 집합으로 나누어 정확한 꼬리 확률을 검산했다
+
+16쌍씩 가능한 합을 나열해 2의 32제곱 가지 부호 조합을 계산했다. 각 물건의 점수와 동점을 포함한 단측 확률, 다중 비교와 판정이 일치했다. 대칭 귀무가설에서 양의 차이를 검정했다. 최소 효과 크기와 언어별 조건은 별도의 관측값 기준이다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycluster_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7407-prefix-repair-keycluster-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7407-prefix-repair-keycluster-verify.npz)
