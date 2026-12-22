@@ -5,8 +5,8 @@ import rtm_repair_memowitnessoverlap_policy as p
 from rtm_repair_memowitnessbudget_score import RATES, events, probabilities
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8020"
-COMMIT = "COMMIT8020"
+LOCK = "1fd11933280e8b92c812e55e55c791e5d0febad299077eeea702bf6075d8c0f6"
+COMMIT = "7470eb529f993c7bdf5a285a77b1e629ecbcbe48"
 DEST = p.file(8021, "score")
 
 

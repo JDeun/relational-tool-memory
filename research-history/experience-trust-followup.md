@@ -56139,3 +56139,15 @@ R8014의 확인 규칙과 R8008의 수용 방식을 그대로 둔다. 도구별 
 R8002의 128개 구현 중 R7822와 일치한 구현은 17개, 이전 아홉 자료 가운데 하나 이상과 일치한 구현은 59개였다. 두 구현에서 한쪽만 일치해도 도구를 뺐다. 전체 64개·16분야에서 훈련 중복 제거 후 50개·16분야, 전체 과거 자료 중복 제거 후 21개·13분야로 줄었다. [구문 비교](../research/evaluations/rtm_repair_memowitnessoverlap_index.py)는 인수 이름만 위치별로 통일한다. 수학적으로 같은 식이라도 표현이 다르면 따로 셀 수 있다. 비교한 파일과 지표 생성 코드의 해시를 함께 보관했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memowitnessoverlap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8020-prefix-repair-memowitnessoverlap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8020-prefix-repair-memowitnessoverlap-policy.npz)
+
+### R8021 이전 수식을 제외해도 재확인을 생략한 손실은 작았으나 위치 선택의 이득은 사라졌다
+
+학습 중복을 뺀 50개에서 주 후보의 정답률은 Qwen 71.979%, Gemma 73.139%, 앞선 아홉 자료의 중복을 뺀 21개에서는 68.127%, 69.729%였다. 21개에서 항상 확인할 때와의 차이는 −0.017%p, −0.033%p로 작았다. 같은 상황에서 위치만 무작위로 고르면 오히려 0.371%p와 0.111%p 높았다. 세 집합 모두 두 모델에서 여섯 대조 중 최고 점수보다 낮았다. 집합에 따라 난이도와 분야가 달라져 중복이 전체 점수 차이를 일으켰다고 결론내릴 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnessoverlap_score.py) · [실험 정보](../research/results/rtm-autoresearch-8021-prefix-repair-memowitnessoverlap-score.json) · [원본 배열](../research/results/rtm-autoresearch-8021-prefix-repair-memowitnessoverlap-score.npz)
+
+### R8022 수식 중복 제거 전후 도구별 여섯 배정과 여덟 판독을 검산했다
+
+감사 이력의 정수 가중치를 이용해 도구별 두 순서와 확인 오류율을 합산했다. 선택된 각 집합에서 분야별 잔존 도구 수에 관계없이 도구를 동등 가중했다. 64개 도구별 점수 및 세 집합별 평균이 R8021과 일치했다. 새 모델 실행이나 독립 전이 표본은 추가하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnessoverlap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8022-prefix-repair-memowitnessoverlap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8022-prefix-repair-memowitnessoverlap-verify.npz)
