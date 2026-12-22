@@ -52717,3 +52717,9 @@ R7611과 같은 자료와 최초 입력 선택을 쓴다. 첫 확인이 다르�
 비교는 첫 확인 한 번만 사용, 첫 확인이 같아야만 둘째 실행, 두 번 모두 실행, 주 방식과 동일한 평균 호출 수를 갖는 독립 무작위 두 번째 확인이다. 마지막 동전의 확률은 첫 불일치의 전체 확률을 모든 사례에 동일하게 적용한다. 사례별 정답을 보고 개별 동전 확률을 바꾸지 않는다. 두 번째 확인 비율은 전체 비용의 비교에만 사용한다. 세 원인이 균등하므로 전체 분류 정확도와 세 원인의 재현율 평균은 같다. 혼동행렬, 평균 추가 호출 수, 편집 변화 방향과 최종 로짓의 정답률을 남긴다.
 
 주 방식이 원인 분류에서 한 번만 확인보다 5%p 이상, 비용을 맞춘 무작위보다 2%p 이상 좋고 평균 1.5회 이하이며 두 모델에서 무작위 대비 각 판독 손실이 0.5%p 이내이면 다음 독립 시험의 후보로 유지한다. 추가로 두 번 확인하는 경우 관측한 네 응답이 같은 사례의 원인별 질량을 먼저 합쳐 가장 큰 값을 취하고, 군·도구쌍과 참 규칙까지 알고 있어도 가능한 원인 분류의 상한을 구한다. 이때 오염 이전의 출처 식별자는 주지 않는다. 한 기록의 오류와 오연결이 동일한 관측을 낳을 수 있어 단순 불일치 개수만으로 완벽한 분류는 어렵다고 예상한다.
+
+### R7611 동일 형식의 도구군과 두 기록의 내부 반응 비교 고정
+
+[위치·순서](../research/evaluations/rtm_repair_memoprobe_order.py)와 [수치·텍스트 등](../research/evaluations/rtm_repair_memoprobe_other.py)의 실행값 192개를 대조했다. [한영 지시문](../research/evaluations/rtm_repair_memoprobe_phrases.py)은 군마다 네 쌍이 서로 다른 양식을 사용한다. 여덟 군 모두 첫 입력과 두 번째 입력 각각에서 응답이 겹치는 함수가 있다. 일부 수치 응답은 하나만으로 구별된다. [각도 계산](../research/evaluations/rtm_repair_memoprobe_layer.py)과 [실행 코드](../research/evaluations/rtm_repair_memoprobe_run.py)는 모델을 실행하기 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprobe_data.py) · [실험 정보](../research/results/rtm-autoresearch-7611-prefix-repair-memoprobe-data.json) · [원본 배열](../research/results/rtm-autoresearch-7611-prefix-repair-memoprobe-data.npz)
