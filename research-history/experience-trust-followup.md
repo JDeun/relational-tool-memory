@@ -55999,3 +55999,27 @@ R7981의 기존 64개 도구에서만 보정한다. 각 도구에서 앞의 두 
 선택한 원래 기록, 다른 기록, 확인 출처의 감사 오류 수를 각각 i, j, k라 한다. 다른 기록의 추정 오류율 (j+1)/14로 위 두 성공률을 가중 평균해 q로 둔다. 충돌할 때 두 값에 대한 기본 가중치는 기존 (13−i)(k+1), 새 값 (i+1)(13−k)이다. 공통식의 선호가 있으면 선호한 쪽에 q, 반대쪽에는 1−q를 곱한다. 동률이면 그대로 둔다. 새 값의 최종 가중치가 더 높을 때만 개별 기록과 통합 관계를 함께 교체한다. 오차 10⁻¹² 이내 동점은 유지한다. 출처 사이 상관과 공통식이 판별 가능한지까지 모델링한 정확한 사후확률로 보지 않는다. 시험에서는 감사 횟수와 두 관측에서 계산한 공통식 선호 외에 숨은 정답이나 구현, 오류율, 목표 질문을 선택 규칙에 주지 않는다.
 
 주 후보와 감사 기준, 감사 오류 수가 동률일 때만 공통식을 적용, 공통식을 먼저 적용하고 동률에 감사 기준, 기존 유지의 다섯 규칙을 비교한다. 모든 방법에 재확인 한 번과 기록 변경 전후 두 판독을 배정한다. 두 모델에서 네 대조 각각보다 0.5%p 이상 높고 여덟 비교 Holm 보정 p값 0.05 이하, 확인 오류율 45%에서 유지보다 1%p 초과 손실이 없어야 한다. 외부, 상수, 큰 직접망, 상태 직접망, 무편집, 릿지의 다섯 규칙 전부에 대해 각각 2%p 이상과 별도 60개 비교 보정 p값 0.05 이하를 추가로 요구한다. 통합 제거는 보정 두 비교로 본다. R7999와 같은 관측 법칙 및 검정 단위다. 보정 규칙은 공통식 우선보다 개선되겠지만 감사만 쓸 때보다 0.5%p 이상 나아지기는 어려울 것으로 예상한다.
+
+### R8003 새 도구에서 Qwen의 개별 기록과 관계를 분리해 실제 적용
+
+기존 판독기 가중치와 원래 질문의 모델 상태를 유지했다. 두 위치, 세 신뢰도와 세 가중치에서 내부 쓰기를 확인했다. 256개 표시 문장의 실시간 최대 오차는 0.000048 미만, 원래 기록을 다시 쓴 오차는 0.000042 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesshold_run.py) · [실험 정보](../research/results/rtm-autoresearch-8003-prefix-repair-memowitnesshold-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8003-prefix-repair-memowitnesshold-qwen.npz)
+
+### R8004 Gemma의 같은 문맥에서 관계만 다르게 쓰는 변경과 복원
+
+R7947의 판독기를 유지하고 원래 보조 입력과 잔차를 고정했다. 256개 표시 문장의 실시간 실행, 원래 기록 복원, 일반 문장 120개에 대한 조건별 강제 쓰기와 비활성 검사를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesshold_run.py) · [실험 정보](../research/results/rtm-autoresearch-8004-prefix-repair-memowitnesshold-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8004-prefix-repair-memowitnesshold-gemma.npz)
+
+### R8005 개별 경험과 통합 관계의 조합 18개 판정 고정
+
+공통식이 단순한 기록의 통합 관계를 선택하되 개별 경험은 두 출처의 감사 이력에 따라 혼합했다. 동일한 입력과 호출을 제공한 다른 선택, 외부·상수·직접망·무편집·릿지 및 통합 관계 제거를 포함한 판정과 마진을 저장했다. 두 버전이 같은 값을 줄 때는 원래 판정을 그대로 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesshold_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8005-prefix-repair-memowitnesshold-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8005-prefix-repair-memowitnesshold-policy.npz)
+
+### R8008 다른 기록의 신뢰도로 보정한 공통식 선택 고정
+
+R7999의 개발 자료에서 정답을 아는 상태로 다른 위치가 맞거나 틀렸을 때 각각 공통식의 성공률을 추정했다. 새 자료에서는 감사 이력과 공통식 우열로만 교체 여부를 정한다. 세 출처의 오류 수 조합 2,197개와 두 위치, 공통식 우열 세 경우의 다섯 규칙을 판독 여덟 개와 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesscal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8008-prefix-repair-memowitnesscal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8008-prefix-repair-memowitnesscal-policy.npz)
