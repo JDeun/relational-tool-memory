@@ -52381,3 +52381,49 @@ GB10에서 Qwen3.5 0.8B Base와 R7537의 기존 모듈을 동결했다. 내부 �
 한 출처당 과거 네 번, 최근 두 번의 불일치 횟수 조합 225개에서 사후 갱신과 네 대조를 고정했다. 32번 순환에서 여섯 점검 도구는 서로 다르고 모든 도구는 26번 평가된다. 선택에는 점검한 도구의 응답 불일치 횟수만 사용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoupdate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7575-prefix-repair-memoupdate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7575-prefix-repair-memoupdate-policy.npz)
+
+### R7570 질문별 비중은 고정 평균을 앞섰지만 직접 계산에 뒤졌다
+
+정상 기록의 함수 요청 512조건에서 Qwen은 281점, Gemma는 316점이었다. 훈련 평균 고정의 261점과 276점에 비해 20점과 40점 높았다. 각각 70건과 96건의 선택이 달랐다. 원래 내부 결합은 284점, 292점이고 학습형 직접 계산은 304점, 320점이었다. 벡터 조절은 주 방식과 정상 선택이 모두 같았다. 오류율 다섯 쌍을 평균한 주 점수는 53.03%, 57.27%였다. 16개 비교의 보정 p값은 모두 1이었다.
+
+양쪽 표시를 모두 세면 전체 1,024개 중 하나 이상의 비중이 0인 경우는 Qwen 1,024개, Gemma 480개였고 한 기록만 비중 1로 남긴 경우는 16개와 0개였다. Qwen의 결합 경로 비중은 모두 0이었다. 두 기록을 따로 읽은 편집을 함께 쓸 수 있다. 출처까지 고르는 1,024조건에서는 769점과 766점이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselect_score.py) · [실험 정보](../research/results/rtm-autoresearch-7570-prefix-repair-memoselect-score.json) · [원본 배열](../research/results/rtm-autoresearch-7570-prefix-repair-memoselect-score.npz)
+
+### R7571 균등 오류 가정이 충돌 판단을 가리는 조건 확인
+
+두 모델의 일곱 상태와 열 가지 판독을 원본 로짓에서 복원했다. 정정 후 로짓과 선택이 모두 돌아왔다. 서로 다른 두 관측값에 대해 두 규칙의 가능성이 같아 충돌 상태 평균은 50%였다. 오류율 쌍별 확률을 직접 열거한 주 점수가 정상 정답률에 0.62를 곱하고 0.19를 더한 값과 일치했다. 비중과 순전파 오차, 16개 비교도 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselect_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7571-prefix-repair-memoselect-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7571-prefix-repair-memoselect-verify.npz)
+
+### R7573 점검 표시의 전체 효과와 충돌 때의 효과가 달랐다
+
+출처 신뢰도가 유지되면 점검 표시의 전체 효과는 Qwen +1.24%p, Gemma −1.30%p였다. 역전하면 +0.98, −1.60%p였다. 각 모델에서 유지·역전의 어느 혼합으로도 부호가 바뀌지 않았다. 정확히 한 기록만 틀린 경우 두 모델 모두 유지 시에는 50%를 넘었고 역전 시에는 50% 미만이었다. 고정된 대조를 포함해 14개 보정 p값이 모두 1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7573-prefix-repair-memoaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7573-prefix-repair-memoaudit-score.npz)
+
+### R7574 점검 불일치 여덟 건의 모든 조합 재계산
+
+두 출처에서 점검하는 여덟 건의 오류 조합 256개를 열거했다. 출처가 바뀌는 경우와 유지되는 경우에 점검 도구 네 개를 뺀 28개씩 평가하고, 한쪽만 틀린 33%를 따로 정규화했다. 표시 유무의 차이와 보정 검정을 모두 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7574-prefix-repair-memoaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7574-prefix-repair-memoaudit-verify.npz)
+
+### R7576 최근 점검을 반영해도 전체 우위에는 미달했다
+
+역전 확률 25%에서 사후 갱신은 Qwen 54.38%, Gemma 55.78%였다. 과거 점검만 쓸 때보다 +0.18, −0.12%p다. 최근만 쓰면 53.93%, 56.30%였고 단순 합산은 54.34%, 55.79%였다. 완전 역전에서 과거만 사용한 대조 대비 +0.29, +0.02%p로 1%p 기준 미달이었다. 충돌 상태만 보면 역전 시 두 모델의 점수 모두 50% 위로 복원됐다. 20개 비교의 보정 p값은 모두 1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoupdate_score.py) · [실험 정보](../research/results/rtm-autoresearch-7576-prefix-repair-memoupdate-score.json) · [원본 배열](../research/results/rtm-autoresearch-7576-prefix-repair-memoupdate-score.npz)
+
+### R7577 최근 점검을 합친 12개 오류 비트와 32회 순환 검산
+
+점검 12건의 오류 조합 4,096개와 두 규칙을 직접 열거했다. 정수로 우대 표시와 여덟 방식, 다섯 정책의 기대 정답률과 충돌 점수, 20개 비교를 재현했다. 과거만 쓰는 경우는 R7573의 두 조건과 같았다. R7566의 같은 자료를 쓴 세 분석이므로 각각을 별도 독립 시험으로 합산하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoupdate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7577-prefix-repair-memoupdate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7577-prefix-repair-memoupdate-verify.npz)
+
+### R7578~7580 사전 등록 · 두 단독 예측이 충돌할 때만 점검 결과를 사용할까
+
+R7573과 R7576 결과를 확인한 뒤 설계한 사후 진단이다. 점검의 어느 쪽이 유리한지와 단순히 표시가 들어왔다는 효과를 분리한다. 동일한 도구들의 같은 점검 결과를 사용한다. 두 출처 표시만 바꿔 전달했을 때와 원래대로 전달했을 때의 평균에서 가린 경우를 뺀 값을 방향에 무관한 효과로 둔다. 두 방향의 차이를 반으로 나눈 값을 방향 효과로 둔다. 이 둘의 합은 점검 표시의 전체 효과가 된다. 첫 효과의 절댓값이 두 번째 효과보다 두 모델 모두 클 것으로 예측한다.
+
+변경할 규칙은 각 입력을 따로 읽은 예측이 서로 반대이고 둘 다 동점이 아닐 때만 우대 표시가 가리키는 한쪽을 남긴다. 나머지와 점검 동률에서는 표시를 가린 기존 학습 선택기의 결과를 쓴다. 검증에 쓰이는 기록과 점검 여덟 번, 세 가지 후보 편집과 모델 가중치를 유지한다. 두 단독 편집의 선택을 알아내는 데 마지막 블록 재계산을 최대 두 번 더 허용하고 모든 방식에 같은 상한을 둔다. 저장된 경로로 결정 규칙만 바꾼다.
+
+비교는 항상 표시를 제시하는 기존 학습 선택기, 점검 우세 시 항상 한쪽만 남기기, 단독 예측이 반대일 때만 기존 학습 선택기에 표시 제시, 항상 표시 가리기, 같은 충돌 규칙의 학습형 직접과 위치 코사인, 바뀐 규칙에 반대 표시를 주는 대조다. 두 직접 대조도 각자의 단독 예측으로 충돌을 정한다. 유지 환경에서 처음 네 대조보다 각각 0.5%p, 직접 대조보다 각각 2%p, 반대 표시보다 0%p 초과, 두 언어에서 양수이며 16개 상황 부호 반전과 전체 14개 비교 Holm 보정 0.05 이하를 요구한다. 완전 역전에서 가림 대비 손실도 0.5%p 이내여야 한다. 충돌 때만 사용하면 Gemma에서 표시로 인한 손실이 줄어도 모든 대조를 넘기는 어렵다고 본다.

@@ -10688,6 +10688,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7575-과거와-최근-점검을-조건으로-하는-225개-결정)에서 입력과 검증 범위를 확인한다.
 
+## R7570 질문별 비중은 고정 평균을 앞섰지만 직접 계산에 뒤졌다
+
+[실험 기록](experience-trust-followup.md#r7570-질문별-비중은-고정-평균을-앞섰지만-직접-계산에-뒤졌다)에서 입력과 검증 범위를 확인한다.
+
+## R7571 균등 오류 가정이 충돌 판단을 가리는 조건 확인
+
+[실험 기록](experience-trust-followup.md#r7571-균등-오류-가정이-충돌-판단을-가리는-조건-확인)에서 입력과 검증 범위를 확인한다.
+
+## R7573 점검 표시의 전체 효과와 충돌 때의 효과가 달랐다
+
+[실험 기록](experience-trust-followup.md#r7573-점검-표시의-전체-효과와-충돌-때의-효과가-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R7574 점검 불일치 여덟 건의 모든 조합 재계산
+
+[실험 기록](experience-trust-followup.md#r7574-점검-불일치-여덟-건의-모든-조합-재계산)에서 입력과 검증 범위를 확인한다.
+
+## R7576 최근 점검을 반영해도 전체 우위에는 미달했다
+
+[실험 기록](experience-trust-followup.md#r7576-최근-점검을-반영해도-전체-우위에는-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7577 최근 점검을 합친 12개 오류 비트와 32회 순환 검산
+
+[실험 기록](experience-trust-followup.md#r7577-최근-점검을-합친-12개-오류-비트와-32회-순환-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13655,6 +13679,12 @@ python research/evaluations/rtm_repair_memoselect_data.py
 python research/evaluations/rtm_repair_memoselect_policy.py
 python research/evaluations/rtm_repair_memoaudit_policy.py
 python research/evaluations/rtm_repair_memoupdate_policy.py
+python research/evaluations/rtm_repair_memoselect_score.py
+python research/evaluations/rtm_repair_memoselect_verify.py
+python research/evaluations/rtm_repair_memoaudit_score.py
+python research/evaluations/rtm_repair_memoaudit_verify.py
+python research/evaluations/rtm_repair_memoupdate_score.py
+python research/evaluations/rtm_repair_memoupdate_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
