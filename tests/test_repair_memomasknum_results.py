@@ -85,3 +85,25 @@ class Results(unittest.TestCase):
             confirm(a[:, :, 1, 2:3] - a[:, :, 1, 1:2], y[prefix + "adjusted"])
             avg = a.mean(2)
             confirm(avg[..., :1] - avg[..., 1:4], y[prefix + "againstSimple"])
+
+    def test_fixed_choice_limits(self):
+        b = get(7916)
+        u = b["ceiling"]
+        for n in [7907, 7910, 7913]:
+            y = get(n)["groups"]
+            for j, controls in enumerate([(4, 5), (8, 9)]):
+                for k, index in enumerate(controls):
+                    diff = y[..., j, :] - y[..., index, :]
+                    self.assertTrue(
+                        (diff.mean(1).reshape(2, -1) <= u[:, j, k, None] + 1e-12).all()
+                    )
+        active = (np.abs(get(7915)["gap"]) > 0).reshape(2, 16, -1, 2, 2).any(2)
+        for i in range(2):
+            for j in range(3):
+                for k in range(2):
+                    mask = active[i, :, :, k].any(-1) if j == 2 else active[i, :, j, k]
+                    # The extremal vector makes every active contribution positive.
+                    signs = 1 - 2 * ((np.arange(2**16)[:, None] >> np.arange(16)) & 1)
+                    self.assertEqual(
+                        (abs(signs @ mask) >= mask.sum()).mean(), b["floor"][i, j, k]
+                    )

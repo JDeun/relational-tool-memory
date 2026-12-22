@@ -55255,3 +55255,15 @@ R7904 채점 후에 512개 판정 중 차단한 내부·외부가 서로 다른 
 이미 관측한 R7903의 판정 차이를 그대로 고정했다. 같은 도구에서 두 시간 순서와 네 관측 상태를 허용하며, 새 도구 또는 새 가중치로의 일반화는 주장하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memomasknumbound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7915-prefix-repair-memomasknumbound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7915-prefix-repair-memomasknumbound-policy.npz)
+
+### R7916 선택자에게 답까지 보여 줘도 Gemma의 차단한 두 경로는 기준에 미달한다
+
+Gemma의 차단한 내부와 외부 쓰기의 차이는 최대 0.78125%p였다. 차단과 전체 중 하나를 입력마다 선택해도 상수 상태 대조와 차이가 가능한 분야가 5개여서 보정 전 p값의 하한이 0.0625였다. 기존 판정을 쓰는 공통 선택 전략과 이번 균등 시험에 한정된다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumbound_score.py) · [실험 정보](../research/results/rtm-autoresearch-7916-prefix-repair-memomasknumbound-score.json) · [원본 배열](../research/results/rtm-autoresearch-7916-prefix-repair-memomasknumbound-score.npz)
+
+### R7917 모든 고정 판정 차이와 통계 하한 검산
+
+도구와 참 버전별로 시간 순서와 관측 상태를 명시적으로 살펴 최대 이득을 다시 계산했다. 실제 검증 전략들이 이 값을 넘지 않는지와 16개 분야의 부호를 바꾼 분포가 계산한 하한과 일치하는지를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumbound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7917-prefix-repair-memomasknumbound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7917-prefix-repair-memomasknumbound-verify.npz)
