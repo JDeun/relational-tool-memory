@@ -12652,6 +12652,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8062-관측이-같은-북부-수량-사례를-두-쌍씩-함께-학습하도록-순서를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8063 Qwen에서 관측이 같은 사례를 함께 학습했다
+
+[실험 기록](experience-trust-followup.md#r8063-qwen에서-관측이-같은-사례를-함께-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R8064 Gemma에서 같은 사례 묶음으로 두 읽기 방식을 학습했다
+
+[실험 기록](experience-trust-followup.md#r8064-gemma에서-같은-사례-묶음으로-두-읽기-방식을-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R8065 수량 학습 순서 외의 입력과 두 대조를 확인해 원본을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8065-수량-학습-순서-외의-입력과-두-대조를-확인해-원본을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16110,6 +16122,9 @@ python research/evaluations/rtm_repair_memoquotanear_policy.py
 python research/evaluations/rtm_repair_memoquotanear_score.py
 python research/evaluations/rtm_repair_memoquotanear_verify.py
 python research/evaluations/rtm_repair_memoquotabatch_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoquotabatch_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOQUOTABATCH_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoquotabatch_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOQUOTABATCH_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoquotabatch_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

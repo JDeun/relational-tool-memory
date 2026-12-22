@@ -56455,3 +56455,21 @@ R8054 대비 Qwen은 64개 요청 중 48개가 바뀌어 가중 정답률이 18.
 공개 입력만으로 수량 64건 중 중복 16쌍을 식별해 각 배치에 두 쌍과 단독 네 건을 배정했다. 경로 학습 배치와 공개 입력, 손실 가중치는 그대로다. 첫 로컬 시험에서 실행 모듈을 qwen 이름으로 생성해 불러오지 못했다. 두 모델 공용 run으로 고쳐 모듈·정책·독립 검산 시험 14개를 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoquotabatch_data.py) · [실험 정보](../research/results/rtm-autoresearch-8062-prefix-repair-memoquotabatch-data.json) · [원본 배열](../research/results/rtm-autoresearch-8062-prefix-repair-memoquotabatch-data.npz)
+
+### R8063 Qwen에서 관측이 같은 사례를 함께 학습했다
+
+R8057의 8번 블록과 쓰기 위치를 사용했다. 내부 방식은 27.48초, 외부 투영은 11.16초 학습했다. 근거 복원과 비활성 일반 질의 120개의 최대 점수 오차는 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotabatch_run.py) · [실험 정보](../research/results/rtm-autoresearch-8063-prefix-repair-memoquotabatch-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8063-prefix-repair-memoquotabatch-qwen.npz)
+
+### R8064 Gemma에서 같은 사례 묶음으로 두 읽기 방식을 학습했다
+
+R8058의 11번 블록과 쓰기 위치를 유지했다. 내부 학습에 14.58초, 외부 학습에 10.10초가 걸렸다. 근거 복원과 비활성 일반 질의 120개의 최대 점수 오차는 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotabatch_run.py) · [실험 정보](../research/results/rtm-autoresearch-8064-prefix-repair-memoquotabatch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8064-prefix-repair-memoquotabatch-gemma.npz)
+
+### R8065 수량 학습 순서 외의 입력과 두 대조를 확인해 원본을 고정했다
+
+두 모델에서 토큰, 쓰기 위치, 공개 관측, 경로 배치와 첫 학습 손실을 이전 실험과 대조했다. 매 회전 수량 학습 사례 집합을 유지했다. 쓰기 제거와 본문만의 행동이 원래와 일치하며, 두 방식의 학습 결과는 각각 별도로 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotabatch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8065-prefix-repair-memoquotabatch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8065-prefix-repair-memoquotabatch-policy.npz)
