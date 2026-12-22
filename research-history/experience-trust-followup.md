@@ -52731,3 +52731,33 @@ R7606에서 질문 적합도만으로 검사할 기록을 선택한 대조가 �
 각 기록과 두 보기의 위치 코사인 차이 절댓값이 더 큰 과거 입력을 다시 실행한다. 10⁻¹² 이내의 동점은 절반씩이다. 한 번만 호출하며 이전 값과 같아도 재실행한 기록만 내부에 쓴다. 과거의 실제 함수 호출값을 쓰고, 확인하기 전 선택은 원래 관측만 본다. 같은 위치를 확인하고 불일치하면 그 한 건만, 일치하면 R7611의 마지막 블록 각도에 따라 혼합하는 대조를 둔다.
 
 대조 순서는 같은 선택의 각도 혼합, 무작위 입력 한 건만, 덜 닮은 입력 한 건만, R7611 주 방식, 같은 선택의 벡터 조절 단독, 외부 단독, 학습 직접 단독, 위치 코사인 단독, 확인한 기록 가중치 1과 나머지 0.5를 준 코사인, 나머지 가중치를 일치할 때만 0.5로 둔 코사인이다. 마지막 두 직접 계산은 두 가중치 합으로 나눈다. 주 방식과 R7611의 최종 로짓 판독도 남긴다. 첫 네 대조를 각 0.5%p 이상, 나머지를 각 2%p 이상 두 모델에서 넘고 양 언어에서 차이가 양수이며 R7611 대비 최종 판독 손실이 없어야 한다. 여덟 도구군의 양측 부호 반전 최대 p값 0.05와 개별 Holm 보정을 R7611처럼 사용한다. 함수 요청의 편집 변화 방향으로 평가한다. 검사할 기록 선택은 개선될 수 있지만 내부 단독 편집이 벡터 조절을 앞서기는 어려울 것으로 예상한다.
+
+### R7612 Qwen에서 두 기록의 마지막 블록 반응을 측정했다
+
+여덟 군별로 앞뒤 두 기록의 제공자가 바뀌는 64가지 조합을 모두 계산했다. 64개 표시의 여섯 경로에서 실제 전체 순전파와 마지막 블록 재계산의 차이가 0.003 이하였다. 두 근거가 정정된 입력을 다시 계산하자 로짓과 각도 비중이 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-7612-prefix-repair-memoprobe-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7612-prefix-repair-memoprobe-qwen.npz)
+
+### R7613 Gemma에서 같은 기록 조합을 반복했다
+
+같은 특징과 입력을 쓰고 모델마다 앞서 학습했던 방향과 선택기만 복원했다. 일반 문장 24개는 기억을 끈 상태로 실행 전후의 로짓이 같았다. 여섯 경로의 실제 전체 순전파로 편집 위치를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-7613-prefix-repair-memoprobe-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7613-prefix-repair-memoprobe-gemma.npz)
+
+### R7614 덜 닮은 기록을 고르는 규칙과 모든 편집 선택 고정
+
+각 질문에서 과거 입력에 대한 실제 응답을 다시 얻었다. 응답이 같아도 서로 다른 제공자 번호로 계산한 경우 전체 로짓 선택과 변화 방향, 점검할 입력이 일치하는지 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7614-prefix-repair-memoprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7614-prefix-repair-memoprobe-policy.npz)
+
+### R7617 다음 호출의 조건과 다섯 가지 확인 방법 고정
+
+첫 불일치가 확인되면 남은 입력을 검사한다. 첫 일치 때 검사하는 대조와 호출 수를 맞춘 무작위 대조, 한 번과 두 번 고정 대조를 두었다. 새 질의를 제외한 두 과거 실행값을 검증했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocause_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7617-prefix-repair-memocause-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7617-prefix-repair-memocause-policy.npz)
+
+### R7620 보기 구분에 도움이 되는 입력의 선택 고정
+
+문제의 두 보기와 닮은 정도가 얼마나 차이 나는지 비교해 더 크게 갈리는 기록 하나를 정했다. 이때 재실행 결과에 접근하지 않는다. 재실행한 기록만 쓰고, 다른 기록을 절반의 비중으로 더하는 직접 계산도 평가한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosingle_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7620-prefix-repair-memosingle-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7620-prefix-repair-memosingle-policy.npz)

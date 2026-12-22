@@ -10848,6 +10848,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7611-동일-형식의-도구군과-두-기록의-내부-반응-비교-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7612 Qwen에서 두 기록의 마지막 블록 반응을 측정했다
+
+[실험 기록](experience-trust-followup.md#r7612-qwen에서-두-기록의-마지막-블록-반응을-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7613 Gemma에서 같은 기록 조합을 반복했다
+
+[실험 기록](experience-trust-followup.md#r7613-gemma에서-같은-기록-조합을-반복했다)에서 입력과 검증 범위를 확인한다.
+
+## R7614 덜 닮은 기록을 고르는 규칙과 모든 편집 선택 고정
+
+[실험 기록](experience-trust-followup.md#r7614-덜-닮은-기록을-고르는-규칙과-모든-편집-선택-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7617 다음 호출의 조건과 다섯 가지 확인 방법 고정
+
+[실험 기록](experience-trust-followup.md#r7617-다음-호출의-조건과-다섯-가지-확인-방법-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7620 보기 구분에 도움이 되는 입력의 선택 고정
+
+[실험 기록](experience-trust-followup.md#r7620-보기-구분에-도움이-되는-입력의-선택-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13855,6 +13875,11 @@ python research/evaluations/rtm_repair_memolink_policy.py
 python research/evaluations/rtm_repair_memolink_score.py
 python research/evaluations/rtm_repair_memolink_verify.py
 python research/evaluations/rtm_repair_memoprobe_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoprobe_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOPROBE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoprobe_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPROBE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoprobe_policy.py
+python research/evaluations/rtm_repair_memocause_policy.py
+python research/evaluations/rtm_repair_memosingle_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
