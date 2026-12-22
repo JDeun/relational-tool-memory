@@ -55477,3 +55477,15 @@ R7933의 9개 판독 각각에서 세 신뢰도와 실제 오류율 다섯 쌍�
 새 도구 64개의 R7933 판정에서 가능한 참 버전, 관측 오류와 시간 순서를 먼저 합산했다. 현재 응답이나 정답을 보고 행동을 선택할 수 없게 했다. 같은 판정에 대한 사후 상한 확인용 자료다.
 
 [계산 코드](../research/evaluations/rtm_repair_memopersistlimit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7942-prefix-repair-memopersistlimit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7942-prefix-repair-memopersistlimit-policy.npz)
+
+### R7943 같은 판정에서 입력만 바꿔서는 두 모델 모두 릿지 기준에 미달
+
+이력만 아는 내부 선택의 낙관적 상한은 Qwen 58.453%, Gemma 56.095%다. R7934 릿지보다 0.327%p, 2.686%p 낮았다. 실제 출처 오류율 쌍과 도구까지 알려 줘도 58.613%, 56.340%였다. 내부·외부에 같은 입력을 주며 차이를 극대화해도 가장 넓은 정보에서 1.734%p, 0.215%p였다. 현재 판정과 세 신뢰도 입력에 대한 전역 문턱 조절은 종료한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersistlimit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7943-prefix-repair-memopersistlimit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7943-prefix-repair-memopersistlimit-score.npz)
+
+### R7944 세 정보 조건에서 가능한 선택의 상한을 정수로 독립 검산
+
+도구별 기대 정답률을 복원하고 이력별 정수 가중치를 적용했다. 내부와 대조가 같은 입력을 써야 하는 경우 유리한 행동이 없어도 음수 차이를 유지했다. 이력만 보는 최댓값은 기본과 보정 두 규칙 이상이고 정보가 늘어날 때 감소하지 않았다. 새 구조나 현재 관측에 따른 선택까지 제한하는 결론은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersistlimit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7944-prefix-repair-memopersistlimit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7944-prefix-repair-memopersistlimit-verify.npz)

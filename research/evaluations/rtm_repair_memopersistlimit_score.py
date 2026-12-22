@@ -5,8 +5,8 @@ import rtm_repair_memopersistlimit_policy as p
 from rtm_repair_memofieldaudit_policy import law
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7942"
-COMMIT = "COMMIT7942"
+LOCK = "d70ee393768a58ecf8a9a79381d9e2ab6a209e5c7d942ebdf97e6a5734babdaa"
+COMMIT = "00651946ddd5880872afdf091a872507dca2f9b8"
 DEST = p.file(7943, "score")
 COMPARE = [8, 1, 6]
 

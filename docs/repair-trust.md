@@ -6,7 +6,7 @@
 
 [**모델이 과거와 최근 경험을 얼마나 믿어야 할까?**](parallel-trust.md) 새 산술 도구 64개에서 신뢰도 차이를 전달한 내부 RTM은 Qwen 57.94%, Gemma 55.84%였습니다. 같은 RTM에 중립 신호만 줄 때보다 각각 2.28%p와 1.08%p 높았습니다. 같은 정보를 쓴 릿지 회귀는 58.78%였습니다. 두 모델에서 내부 기억의 고유 이득을 입증한다는 기준에는 미달했습니다.
 
-개발 도구에서 신뢰도를 전달하는 규칙을 따로 조정했을 때 추가 이득은 0.34%p와 0.07%p였습니다. [오래된 검증 이력의 가치](audit-persistence.md)는 출처 품질의 연속성에 따라 달랐습니다. 도구의 반환값과 모델 점수는 실행해 얻었고, 출처 오류와 검증 이력은 모의했습니다.
+개발 도구에서 신뢰도를 전달하는 규칙을 따로 조정했을 때 추가 이득은 0.34%p와 0.07%p였습니다. 같은 예측을 고정하고 검증 이력만으로 세 신뢰도 입력을 고를 때 상한은 각각 58.45%, 56.09%였습니다. [오래된 검증 이력의 가치](audit-persistence.md)는 출처 품질의 연속성에 따라 달랐습니다. 도구의 반환값과 모델 점수는 실행해 얻었고, 출처 오류와 검증 이력은 모의했습니다.
 
 [**재확인할 때와 건너뛸 때를 구분할 수 있을까?**](selective-recheck.md) 새 도구 64개에서 확인 출처의 신뢰도 순위가 뒤집힌 조건을 시험했습니다. 기존 RTM에서 검증 이력 12건 대신 최근 4건을 쓰면 Qwen 2.15%p, Gemma 2.32%p 높았고, 안정 조건에서는 각각 0.68%p와 0.72%p 낮았습니다. 오류와 검증 이력은 모의했습니다.
 
@@ -1867,16 +1867,16 @@ $$
 
 ### 이번 실험 결과 재현
 
-저장소 루트의 연구용 Python 환경에서 아래 명령을 실행한다. [재현 코드](../research/evaluations/rtm_repair_reproduce.py)는 R6879~7941의 원본 1,063쌍을 검증한다. 이 중 GB10에서 얻은 모델 실행 159건은 저장된 배열을 쓰며 나머지 904건은 다시 계산한다. 원본을 수정하지 않는다.
+저장소 루트의 연구용 Python 환경에서 아래 명령을 실행한다. [재현 코드](../research/evaluations/rtm_repair_reproduce.py)는 R6879~7944의 원본 1,066쌍을 검증한다. 이 중 GB10에서 얻은 모델 실행 159건은 저장된 배열을 쓰며 나머지 907건은 다시 계산한다. 원본을 수정하지 않는다.
 
 ```sh
 PYTHONPATH=.:tests:research/runtime:research/evaluations OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python research/evaluations/rtm_repair_reproduce.py
 ```
 
-기본값은 한 프로세스다. 특정 실험을 병렬로 검산하려면 시작과 끝 번호를 모두 포함해 아래처럼 지정한다. 예를 들어 7918부터 7941까지 두 프로세스가 읽기 전용으로 계산하고 실험 번호순으로 보고한다. 각 프로세스가 저장된 자료를 독립적으로 읽으므로 메모리 여유에 맞춰 작업 수를 정한다. 모델 추론을 다시 실행하지 않는다.
+기본값은 한 프로세스다. 특정 실험을 병렬로 검산하려면 시작과 끝 번호를 모두 포함해 아래처럼 지정한다. 예를 들어 7918부터 7944까지 두 프로세스가 읽기 전용으로 계산하고 실험 번호순으로 보고한다. 각 프로세스가 저장된 자료를 독립적으로 읽으므로 메모리 여유에 맞춰 작업 수를 정한다. 모델 추론을 다시 실행하지 않는다.
 
 ```sh
-PYTHONPATH=.:tests:research/runtime:research/evaluations OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_reproduce.py --jobs 2 --first 7918 --last 7941
+PYTHONPATH=.:tests:research/runtime:research/evaluations OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_reproduce.py --jobs 2 --first 7918 --last 7944
 ```
 
 ## 질문을 읽기 전에 기능별로 기억을 쓰면 우선순위를 알 수 있을까

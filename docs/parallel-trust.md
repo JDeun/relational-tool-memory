@@ -128,12 +128,30 @@ Qwen에서는 기존 규칙 대비 개선 방향이 일관됐지만 두 모델 �
 
 [규칙 고정](https://github.com/JDeun/relational-tool-memory/commit/9a7ce64672fcc7b38166dcc8b57037f6da74c813) · [판독별 보정](../research/evaluations/rtm_repair_memopersistcal_policy.py) · [채점](../research/evaluations/rtm_repair_memopersistcal_score.py) · [검산](../research/evaluations/rtm_repair_memopersistcal_verify.py) · [점수 원본](../research/results/rtm-autoresearch-7940-prefix-repair-memopersistcal-score.npz)
 
+## 신뢰도 입력을 고르는 방식만 바꾸면 충분할까
+
+[후속 진단 계획](https://github.com/JDeun/relational-tool-memory/commit/200edb96ac3f9bd91b0210d97daf3e35bf9e8235)은 새 도구의 점수까지 본 뒤 세웠다. **아래 수치는 같은 자료에서 구한 낙관적인 상한이다.** 새 도구의 평균 성능을 미리 안다고 가정해 내부 RTM에 유리한 신뢰도 입력을 선택했다. 선택할 때 현재 답, 관측이 틀렸는지 여부와 어느 버전이 참인지는 여전히 숨겼다. 세 입력의 판정은 고정했다.
+
+| 선택 시 사용할 수 있는 정보 | Qwen 내부 상한 | Gemma 내부 상한 | 릿지 자체의 상한 |
+|---|---:|---:|---:|
+| 두 출처의 검증 오류 횟수만 | 58.45% | 56.09% | 58.78% |
+| 실제 오류율 쌍까지 | 58.61% | 56.17% | 59.13% |
+| 실제 오류율 쌍과 도구까지 | 58.61% | 56.34% | 60.41% |
+
+계산은 선택에 쓰는 정보별로 가능한 관측과 정답의 가중치를 먼저 합산한다. 그런 다음 세 입력 중 기대 정답률이 가장 높은 것을 고른다. 확률적으로 섞어도 최댓값을 넘지 못한다. 이력만 쓰는 경우 R7940 보정 결과에서 추가 개선 여지는 Qwen 0.169%p, Gemma 0.183%p였다. 도구와 실제 오류율까지 알려 줘도 기존 두 건 차이 규칙의 릿지 58.78%를 넘을 수 없었다.
+
+같은 신뢰도 입력을 두 판독에 주고 두 점수의 **차이**만 극대화하는 경우도 따로 계산했다. 이력만 쓰면 내부와 외부 쓰기의 차이는 최대 Qwen 0.892%p, Gemma 0.039%p였다. 실제 오류율과 도구까지 알려 줘도 최대 1.734%p와 0.215%p다. 이 경우에도 일곱 대조를 각각 2%p 앞서야 하는 내부 우위 기준을 통과할 수 없다. 차이의 최대화는 대조의 점수를 일부러 낮추는 선택도 허용하므로 각 방법을 잘 쓰는 조건의 비교와 구분해야 한다.
+
+이 판정들을 고정한 채 검증 횟수의 문턱을 바꾸는 실험은 여기서 마친다. 관계를 구별하는 표현, 개별 경험과 관계의 결합, 쓰기 위치나 훈련 방식이 달라지면 상한도 다시 계산해야 한다. 이 결과는 RTM 전체의 불가능성을 뜻하지 않는다.
+
+[도구별 정답률 고정](https://github.com/JDeun/relational-tool-memory/commit/00651946ddd5880872afdf091a872507dca2f9b8) · [상한 계산](../research/evaluations/rtm_repair_memopersistlimit_score.py) · [정수 검산](../research/evaluations/rtm_repair_memopersistlimit_verify.py) · [원본](../research/results/rtm-autoresearch-7943-prefix-repair-memopersistlimit-score.npz)
+
 ## 재현
 
-저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 시작과 끝을 포함한 24개 실험을 두 프로세스로 검산한다. 저장한 모델 실행 네 건은 해시와 입력 참조를 확인하며 나머지 20건은 다시 계산한다. 각 과정은 고정된 파일을 읽고, 완료 보고는 번호순으로 출력한다. 인수를 모두 생략하면 전체 기록을 한 프로세스로 검사한다.
+저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 시작과 끝을 포함한 27개 실험을 두 프로세스로 검산한다. 저장한 모델 실행 네 건은 해시와 입력 참조를 확인하며 나머지 23건은 다시 계산한다. 각 과정은 고정된 파일을 읽고, 완료 보고는 번호순으로 출력한다. 인수를 모두 생략하면 전체 기록을 한 프로세스로 검사한다.
 
 ```sh
-PYTHONPATH=.:tests:research/runtime:research/evaluations OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_reproduce.py --jobs 2 --first 7918 --last 7941
+PYTHONPATH=.:tests:research/runtime:research/evaluations OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_reproduce.py --jobs 2 --first 7918 --last 7944
 ```
 
 모델을 다시 실행하려면 [개발 실행 코드](../research/evaluations/rtm_repair_memoparallel_run.py)와 [새 도구 실행 코드](../research/evaluations/rtm_repair_memopersist_run.py)를 사용한다. [실험별 명령](../research-history/carry-memory.md#저장한-자료로-재현)에 모형 경로와 새 결과 폴더를 지정하는 방법이 있다. GPU를 한 대만 쓰는 경우에는 두 모델을 순서대로 실행한다. 현재 결과의 시간은 실행 당시의 장비 부하를 포함한다.
