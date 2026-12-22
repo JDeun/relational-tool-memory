@@ -52561,3 +52561,15 @@ R7591 이후의 동일 표본 상한 분석이다. 새 일반화 시험으로 �
 R7584의 같은 표시 순서에서 편집 변화와 최종 로짓 판독을 분리했다. 두 관측이 같으면 숨은 규칙이 달라도 같은 후보가 나와야 한다. 세 표시 가운데 어떤 것을 쓰든 영향을 주지 않는 단독 상태는 표시를 가린 경우로 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memorange_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7593-prefix-repair-memorange-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7593-prefix-repair-memorange-policy.npz)
+
+### R7594 공통 규칙의 상한은 직접 계산에 미달했다
+
+R7591의 위치 코사인 63.66%를 기준으로 했다. 점검 이력만으로 표시 세 가지 중 하나를 정할 때 변화 방향 점수의 상한은 Qwen 57.30%, Gemma 58.73%였다. 단독 두 후보까지 허용하면 63.20%, 61.63%였다. 도구와 질문 및 관측값에 따라 서로 다른 다섯 후보 중 하나를 고를 수 있게 하면 70.94%, 68.81%까지 가능했다. 이 값은 학습된 성능이 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorange_score.py) · [실험 정보](../research/results/rtm-autoresearch-7594-prefix-repair-memorange-score.json) · [원본 배열](../research/results/rtm-autoresearch-7594-prefix-repair-memorange-score.npz)
+
+### R7595 숨은 정답을 먼저 합산하는 상한 검산
+
+점검 여덟 건과 두 관측의 오류 조합을 다시 열거해 공통 동작과 문제별 동작의 최댓값을 대조했다. 최종 로짓 판독의 공통 다섯 후보 상한은 62.72%, 60.48%였다. 임의의 두 답을 고를 때의 한계는 85.53%였다. 결과는 해당 표본과 후보에 한정된다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorange_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7595-prefix-repair-memorange-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7595-prefix-repair-memorange-verify.npz)

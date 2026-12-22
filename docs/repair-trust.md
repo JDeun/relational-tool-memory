@@ -8,6 +8,8 @@
 
 신뢰도 유지와 역전을 3 대 1로 섞은 전체 조건에서 내부 편집으로 바뀐 선호를 읽으면 Qwen 56.17%, Gemma 57.30%였습니다. 같은 점검을 쓴 위치 코사인은 63.66%였습니다. 무관한 기억이 일반 질문에 미치는 영향을 줄이기 위해 모든 편집을 작게 제한했을 때에는 실제 도구 질문의 최종 로짓 정답률이 4.27~6.27%p 하락했습니다.
 
+[같은 자료에서 출처별 점검 성적만 보는 공통 규칙의 상한](source-correction.md#출처-선택-규칙만-바꿔-따라잡을-수-있을까)은 단독 읽기를 포함해도 Qwen 63.20%, Gemma 61.63%였습니다. 질문마다 어떤 기록을 쓸지 판단하는 방법은 개선 여지가 남아 있습니다.
+
 ### 이전 시험에서 학습한 기록별 비중
 
 [**두 기록을 함께 쓸지 하나씩 읽을지 학습시켰습니다.**](memory-selection.md) 새 함수 32쌍의 정상 기록 512조건에서 질문별 비중 조절은 훈련 평균 고정보다 Qwen 20점, Gemma 40점 높았습니다. 학습형 직접 계산보다 각각 23점, 4점 낮아 내부 우위는 확인되지 않았습니다.
@@ -1777,7 +1779,7 @@ $$
 
 ### 이번 실험 결과 재현
 
-저장소 루트의 연구용 Python 환경에서 아래 명령을 실행한다. [재현 코드](../research/evaluations/rtm_repair_reproduce.py)는 R6879~7592의 원본 714쌍을 검증한다. 이 중 GB10에서 얻은 모델 실행 113건은 저장된 배열을 쓰며 나머지 601건은 다시 계산한다. 원본을 수정하지 않는다.
+저장소 루트의 연구용 Python 환경에서 아래 명령을 실행한다. [재현 코드](../research/evaluations/rtm_repair_reproduce.py)는 R6879~7595의 원본 717쌍을 검증한다. 이 중 GB10에서 얻은 모델 실행 113건은 저장된 배열을 쓰며 나머지 604건은 다시 계산한다. 원본을 수정하지 않는다.
 
 ```sh
 PYTHONPATH=.:tests:research/runtime:research/evaluations OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python research/evaluations/rtm_repair_reproduce.py

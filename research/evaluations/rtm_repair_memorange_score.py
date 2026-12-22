@@ -5,8 +5,8 @@ import rtm_repair_memorange_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7594, "score")
-LOCK = "LOCK7593"
-COMMIT = "COMMIT7593"
+LOCK = "57440c94ef79200f7ceb1479f623ae6d2b559dfc5f4393cb7d10823022b13adc"
+COMMIT = "f5132166f7594cb6d7add6f944d5ea2abf7d51b9"
 UNIT = 5 * 4 * 20**10
 DEN = 4 * UNIT * 256
 
