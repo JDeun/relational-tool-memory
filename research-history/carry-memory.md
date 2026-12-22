@@ -10120,6 +10120,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7429-응답의-점수-차이만으로-직접-확인할-여덟-곳을-골랐다)에서 입력과 검증 범위를 확인한다.
 
+## R7430 확신이 낮은 여덟 곳을 실행하면 두 모델의 평균은 개선됐으나 한 언어에서 손해를 봤다
+
+[실험 기록](experience-trust-followup.md#r7430-확신이-낮은-여덟-곳을-실행하면-두-모델의-평균은-개선됐으나-한-언어에서-손해를-봤다)에서 입력과 검증 범위를 확인한다.
+
+## R7431 실제 함수와 후보 점수에서 확인할 요청과 최종 선택을 재구성했다
+
+[실험 기록](experience-trust-followup.md#r7431-실제-함수와-후보-점수에서-확인할-요청과-최종-선택을-재구성했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12945,6 +12953,8 @@ python research/evaluations/rtm_repair_auditroute_verify.py
 python research/evaluations/rtm_repair_auditbound_score.py
 python research/evaluations/rtm_repair_auditbound_verify.py
 python research/evaluations/rtm_repair_apicheck_policy.py
+python research/evaluations/rtm_repair_apicheck_score.py
+python research/evaluations/rtm_repair_apicheck_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
