@@ -30,6 +30,16 @@ def report():
         )
         for i, y in enumerate(z["reply"][j]):
             comp[j, i] = c["actions"][j, i, y][:, [0, *range(9, 33)]]
+    by_seed = np.zeros((2, 5, 4, 3), dtype=np.int64)
+    for j, i in np.ndindex(2, 128):
+        bit = int(z["reply"][j, i])
+        for k, branch in enumerate((1 + bit, 0, 2 - bit)):
+            actual = h["logits"][j, :, :, i, branch] > 0
+            wrong = (actual != z["target"][i]) & z["keep"][j, i]
+            by_seed[j, :, :, k] += ~wrong.any(axis=2)
+    np.testing.assert_array_equal(score["perSeed"], by_seed)
+    controls = ((comp == z["target"][None, :, :, None]) | ~z["keep"][..., None]).all(2)
+    np.testing.assert_array_equal(score["controls"], controls.mean(1))
     return {
         "run": 8226,
         "registration": p.REG,
