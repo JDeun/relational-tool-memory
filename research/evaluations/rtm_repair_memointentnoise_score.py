@@ -6,8 +6,8 @@ from rtm_repair_memointentcheck_score import anchor, slopes
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7801"
-COMMIT = "COMMIT7801"
+LOCK = "a43248101b92a15ffeee2131793aa7264611e211d6050d2ff3bca442d54b973f"
+COMMIT = "8a09cf0c2d22d1c2b897dd09f855a53eb126df71"
 DEST = p.file(7802, "score")
 
 
@@ -32,8 +32,13 @@ def score(ref, d, m, prior, z):
     def reduce(x):
         return x.mean((3, 4)).transpose(0, 1, 2, 4, 5, 3, 6)[..., None]
 
-    l = reduce(combine(checked, past))
-    r = reduce(combine(past, checked))
+    l = reduce(
+        choose * checked[:, :, :, :, None] + (1 - choose) * past[:, :, :, :, None]
+    )
+    r = reduce(
+        choose * past[:, p.old.NEXT, :, None, :]
+        + (1 - choose) * checked[:, p.old.NEXT, :, None, :]
+    )
     # A rejected check leaves both old decisions in place. Accepted
     # observations are independent of the status of the other tool.
     product = reduce(

@@ -54295,3 +54295,15 @@ R7792의 첫 세 회귀에 대해 각 요청의 부호와 크기만 참조한다
 두 변경률과 다섯 신뢰도에서 주 정책과 다섯 대조의 채택 여부를 점수 확인 전에 저장했다. 판단에 실제 수신 값은 쓰지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memointentnoise_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7801-prefix-repair-memointentnoise-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7801-prefix-repair-memointentnoise-policy.npz)
+
+### R7802 재확인 결과의 신뢰도를 보고 채택 여부를 선택
+
+첫 채점은 확인하지 않은 쪽의 이전 판단을 같은 쪽에서 읽지 않아 독립 검산에 실패했다. 첫 배열과 코드 및 오류를 [기각 기록](../research/results/rejected/r7802/README.md)에 보존했다. 미확인 쪽 참조만 바로잡고 R7801의 선택과 등록한 기준을 유지했다. 열 모의 조건에서 항상 반영할 때 대비 버전 복원율은 Qwen 1.71%p, Gemma 1.42%p 개선됐고 개별 다음 출력 정답률은 각각 1.06%p, 0.72%p 올랐다. 네 보정 p값 모두 0.0016 미만이다. 오보 대조는 두 모델 모두 하락했다. 내부 우위는 확인되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentnoise_score.py) · [실험 정보](../research/results/rtm-autoresearch-7802-prefix-repair-memointentnoise-score.json) · [원본 배열](../research/results/rtm-autoresearch-7802-prefix-repair-memointentnoise-score.npz)
+
+### R7803 오류 분포 및 채택률의 독립 검산
+
+보고된 신뢰도와 과거 버전의 오판을 정수 빈도로 변환해 잔여 오류 네 조합을 각각 평가했다. 첫 채점과 달리 정정된 채점은 57,600개의 과제군별 지표가 모두 허용 오차 안에서 일치했다. 이전 결과를 유지하는 경우와 명시적으로 확인하지 않는 경우의 일치도 재검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentnoise_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7803-prefix-repair-memointentnoise-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7803-prefix-repair-memointentnoise-verify.npz)
