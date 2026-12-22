@@ -6,8 +6,8 @@ from rtm_repair_memoprobe_score import DEN, decision, population
 from rtm_repair_memoselect_policy import choose
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7620"
-COMMIT = "COMMIT7620"
+LOCK = "60c09dd13fa2c7a64461de6e7ee8f46f6b3c0bbb2eb9ff749fa19f6bcd2641f6"
+COMMIT = "7f5365838bb3db4ec3d8afd42d9a935503f6aa7f"
 DEST = p.file(7621, "score")
 METHODS = (
     "useful alone",

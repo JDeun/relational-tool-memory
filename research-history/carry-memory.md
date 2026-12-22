@@ -10868,6 +10868,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7620-보기-구분에-도움이-되는-입력의-선택-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7615 실행 한 번의 효과와 내부 각도의 효과를 분리했다
+
+[실험 기록](experience-trust-followup.md#r7615-실행-한-번의-효과와-내부-각도의-효과를-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R7616 재실행한 응답으로 확인 위치와 열다섯 가지 판독을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7616-재실행한-응답으로-확인-위치와-열다섯-가지-판독을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7618 첫 불일치 뒤의 추가 확인은 원인 분류를 개선했지만 답변 보존 기준에서 탈락했다
+
+[실험 기록](experience-trust-followup.md#r7618-첫-불일치-뒤의-추가-확인은-원인-분류를-개선했지만-답변-보존-기준에서-탈락했다)에서 입력과 검증 범위를 확인한다.
+
+## R7619 호출 비용과 구별할 수 없는 관측의 질량을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7619-호출-비용과-구별할-수-없는-관측의-질량을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7621 두 보기를 잘 가르는 기록의 재실행은 각도 혼합과 벡터 대조를 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r7621-두-보기를-잘-가르는-기록의-재실행은-각도-혼합과-벡터-대조를-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7622 적합도 선택과 각도 혼합을 독립 검산했다
+
+[실험 기록](experience-trust-followup.md#r7622-적합도-선택과-각도-혼합을-독립-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13880,6 +13904,12 @@ python research/evaluations/rtm_repair_memoprobe_data.py
 python research/evaluations/rtm_repair_memoprobe_policy.py
 python research/evaluations/rtm_repair_memocause_policy.py
 python research/evaluations/rtm_repair_memosingle_policy.py
+python research/evaluations/rtm_repair_memoprobe_score.py
+python research/evaluations/rtm_repair_memoprobe_verify.py
+python research/evaluations/rtm_repair_memocause_score.py
+python research/evaluations/rtm_repair_memocause_verify.py
+python research/evaluations/rtm_repair_memosingle_score.py
+python research/evaluations/rtm_repair_memosingle_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

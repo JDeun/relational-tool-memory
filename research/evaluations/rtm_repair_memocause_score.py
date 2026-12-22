@@ -6,8 +6,8 @@ import numpy as np
 import rtm_repair_memocause_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7617"
-COMMIT = "COMMIT7617"
+LOCK = "8b772845ba81403976c96b0827da93c4e20ece03898536c19ea862cdc36b516a"
+COMMIT = "7f5365838bb3db4ec3d8afd42d9a935503f6aa7f"
 DEST = p.file(7618, "score")
 # 32 items, two equally likely rules, 18 units of prior mass, two half-calls.
 UNIT = 32 * 2 * 18 * 2

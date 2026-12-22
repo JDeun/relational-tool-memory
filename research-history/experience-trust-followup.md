@@ -52761,3 +52761,39 @@ R7606에서 질문 적합도만으로 검사할 기록을 선택한 대조가 �
 문제의 두 보기와 닮은 정도가 얼마나 차이 나는지 비교해 더 크게 갈리는 기록 하나를 정했다. 이때 재실행 결과에 접근하지 않는다. 재실행한 기록만 쓰고, 다른 기록을 절반의 비중으로 더하는 직접 계산도 평가한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memosingle_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7620-prefix-repair-memosingle-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7620-prefix-repair-memosingle-policy.npz)
+
+### R7615 실행 한 번의 효과와 내부 각도의 효과를 분리했다
+
+기록을 그대로 쓸 때 Qwen 54.62%, Gemma 55.73%였고 덜 닮은 기록 한 건을 다시 확인하며 마지막 블록 반응을 쓰면 66.92%, 66.19%였다. 확인한 한 건만 쓰면 69.89%, 67.04%였다. 단순히 첫 입력을 검사하고 같은 혼합을 써도 71.42%, 67.85%였다. 블록을 통과하기 전의 편집 방향으로 각도를 구하면 67.45%, 66.43%였고, 경험별 블록 반응을 생략한 벡터 대조도 같은 점수였다. 24개 비교의 최대 p값은 1, Holm 보정 최솟값은 0.75였다. 사전 등록한 전체 우위 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7615-prefix-repair-memoprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7615-prefix-repair-memoprobe-score.npz)
+
+### R7616 재실행한 응답으로 확인 위치와 열다섯 가지 판독을 검산했다
+
+두 보기의 표시 순서와 편집 전후 차이로부터 선택을 복원했다. 각 쌍에서 가능한 두 규칙과 규칙마다 아홉 가지 기록을 열거했다. 다른 함수가 보낸 기록이어도 같은 응답이 나왔다면 일치로 처리했다. 원인별 점수와 전체 점수가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7616-prefix-repair-memoprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7616-prefix-repair-memoprobe-verify.npz)
+
+### R7618 첫 불일치 뒤의 추가 확인은 원인 분류를 개선했지만 답변 보존 기준에서 탈락했다
+
+한 번만 확인한 원인 분류는 50.00%, 불일치 뒤에 한 번 더 확인하면 70.83%, 평균 1.446회의 비용을 맞춘 무작위 대조는 66.73%였다. 주 방식의 Qwen 변화 방향 판독은 무작위보다 0.86%p 낮아 허용한 0.5%p를 넘었다. 두 번 모두 확인하면 불일치 개수로 87.50%를 맞혔다. 참 규칙을 알아도 구별할 수 없는 관측이 있어 상한은 96.53%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocause_score.py) · [실험 정보](../research/results/rtm-autoresearch-7618-prefix-repair-memocause-score.json) · [원본 배열](../research/results/rtm-autoresearch-7618-prefix-repair-memocause-score.npz)
+
+### R7619 호출 비용과 구별할 수 없는 관측의 질량을 검산했다
+
+두 규칙과 기록 상태, 첫 선택 확률을 2,304개 같은 비중의 경우로 나누어 다섯 가지 정책을 확인했다. 원인별 분류, 평균 호출 수, 두 모델의 판독과 상한이 일치했다. 상한은 이 자료와 원인의 혼합 비율에 한정된다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocause_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7619-prefix-repair-memocause-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7619-prefix-repair-memocause-verify.npz)
+
+### R7621 두 보기를 잘 가르는 기록의 재실행은 각도 혼합과 벡터 대조를 넘지 못했다
+
+질문 적합도로 고른 한 건만 확인하고 쓰면 69.92%, 67.64%였고 같은 선택에서 각도를 사용하면 69.97%, 67.84%였다. 주 방식과 벡터 대조는 동점이었고 외부 편집은 69.62%, 69.18%였다. 확인한 쪽만 보는 위치 코사인은 63.19%였다. 마지막 로짓의 정답률은 66.54%, 67.35%였다. 20개 비교의 Holm 보정 p값은 모두 1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosingle_score.py) · [실험 정보](../research/results/rtm-autoresearch-7621-prefix-repair-memosingle-score.json) · [원본 배열](../research/results/rtm-autoresearch-7621-prefix-repair-memosingle-score.npz)
+
+### R7622 적합도 선택과 각도 혼합을 독립 검산했다
+
+원본 특징과 R7614의 편집별 투표에서 직접 두 검사 규칙을 복원해 열세 판독의 전체 및 원인별 점수가 일치했다. 세 분석에서 겹치는 비교의 수치도 대조했다. 같은 자료를 사용한 분석이므로 별도 재현 세 건으로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosingle_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7622-prefix-repair-memosingle-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7622-prefix-repair-memosingle-verify.npz)
