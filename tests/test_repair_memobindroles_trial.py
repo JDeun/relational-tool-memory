@@ -4,7 +4,13 @@ import unittest
 from types import SimpleNamespace
 
 import numpy as np
-import torch
+
+try:
+    import torch
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    raise unittest.SkipTest("Requires PyTorch") from exc
 from rtm_repair_memobindroles_data import plan
 from rtm_repair_memobindroles_evaltext import EVAL as TEST
 from rtm_repair_memobindroles_run import Discount, collect, fingerprint
