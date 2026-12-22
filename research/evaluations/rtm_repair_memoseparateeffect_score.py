@@ -5,8 +5,8 @@ import rtm_repair_memoseparateeffect_policy as p
 from rtm_repair_memoseparatecheck_score import RATES, _routes
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7957"
-COMMIT = "COMMIT7957"
+LOCK = "c9ea32492a1297ab9fe61a517036977b0923db4e836aa245bddd3dfa75734bb0"
+COMMIT = "75bee8ed48ab5f4b84fc65813c9f9e1dbca7c201"
 DEST = p.file(7958, "score")
 
 
