@@ -54447,3 +54447,15 @@ R7814를 본 뒤 같은 64개 도구에서 설계한 탐색이다. 관측 정확
 두 모형에 21개 이산 정확도를 적용했다. 두 구간의 관측 성공 수와 합산 변경 수만 이용했다. 채점 전에 독립 정수 우도 계산으로 두 환경의 채택 확률을 대조했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memofieldshift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7819-prefix-repair-memofieldshift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7819-prefix-repair-memofieldshift-policy.npz)
+
+### R7820 앞선 여덟 건과 최근 네 건 사이의 변화에 적응
+
+과거의 정확도 순위가 뒤집힌 경우 안정·변경 가능성을 섞은 추정은 전체 합산 대비 개별 다음 출력 정답률을 각각 0.70%p, 0.67%p 개선했다. 안정 환경에서는 −0.11%p, +0.03%p를 기록했다. 두 모델에서 합산 대비 기준을 통과했다. 각 모형 단독보다 나은지는 확인하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldshift_score.py) · [실험 정보](../research/results/rtm-autoresearch-7820-prefix-repair-memofieldshift-score.json) · [원본 배열](../research/results/rtm-autoresearch-7820-prefix-repair-memofieldshift-score.npz)
+
+### R7821 두 구간의 관측과 사후평균 검산
+
+21×21 신뢰도 조합의 정수 우도로 채택 확률을 재구성하고 과거 기록 유지와 관측 대체를 별도로 적분했다. 채택 확률 245,760개와 과제군별 두 응답의 결과가 일치했다. 안정 환경의 12건 합산 결과는 R7814의 12건 추정과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldshift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7821-prefix-repair-memofieldshift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7821-prefix-repair-memofieldshift-verify.npz)
