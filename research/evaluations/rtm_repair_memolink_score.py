@@ -1,12 +1,13 @@
 """R7609. Identify a wrong donor without changing the request text."""
 
 import numpy as np
+import rtm_repair_memoblock_policy as block
 import rtm_repair_memolink_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7609, "score")
-LOCK = "LOCK7608"
-COMMIT = "COMMIT7608"
+LOCK = "09bf4cf3c9b7c46f204a790e75a4929dfd8f4119ed9fab5ae1f575f50f5fc535"
+COMMIT = "29d2996544e0cab920ab391bd8514dbb90bf10d2"
 
 
 def evaluate(z, q):
@@ -73,7 +74,7 @@ def report():
         "freeze": LOCK,
         "commit": COMMIT,
         "layout": "Valid retention, rejection of all wrong and signature-matched pairs, class-balanced accuracy, supplied-text-only decisions by model and filter.",
-    }, evaluate(io.load(p.DEST, LOCK), io.load(p.block.DEST, PINS[7602]))
+    }, evaluate(io.load(p.DEST, LOCK), io.load(block.DEST, PINS[7602]))
 
 
 if __name__ == "__main__":

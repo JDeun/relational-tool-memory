@@ -52685,3 +52685,15 @@ R7596에서 정상 64건의 95% 이상을 허용하고 오연결의 90% 이상�
 이전 R7581에서 일곱 특징의 가중 릿지 계수와 연속 점수의 문턱을 구했다. 새 R7596에서는 질문마다 32개의 기록 제공 연산쌍과 규칙 둘을 조합했다. 보기의 순서나 두 기록의 제시 순서를 서로 바꿔도 특징이 같아야 한다. 같은 질문을 여러 문구로 제시한 것을 서로 독립인 연결로 세지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolink_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7608-prefix-repair-memolink-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7608-prefix-repair-memolink-policy.npz)
+
+### R7609 자료형이 같은 오연결의 절반 이상을 통과시켰다
+
+질문만 사용하는 판정은 올바른 기억과 잘못된 기억을 바꿔도 동일한 값을 냈다. 릿지는 정상 연결 64건 중 58건을 허용했고 오연결 1,984건 중 1,929건을 차단했다. 입력과 출력의 자료형이 같은 오연결은 108건 중 53건만 막았다. 자료형 대조는 정상 연결을 모두 허용하면서 1,876건의 오연결을 차단했다. 릿지는 정상 유지와 같은 자료형 판정, 대조 대비 우위 기준에 미달했다. 최초 채점 실행에서 모듈 경로 오류로 중단돼 R7602 입력 로더만 바로잡았다. 선택과 점수 식은 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolink_score.py) · [실험 정보](../research/results/rtm-autoresearch-7609-prefix-repair-memolink-score.json) · [원본 배열](../research/results/rtm-autoresearch-7609-prefix-repair-memolink-score.npz)
+
+### R7610 별도 특징 계산과 릿지 적합으로 연결 판정을 재현했다
+
+이전 자료에서 자료형과 네 내적 및 두 기록 사이 내적을 다시 계산하고 정규방정식으로 계수를 구했다. 새 자료에서 다섯 방식의 허용 여부와 정상 유지, 오연결 차단, 자료형 일치 조건의 차단 비율을 확인했다. 2,048가지 조합은 도구 32쌍을 반복해서 쓰므로 독립된 2,048개 표본에 해당하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolink_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7610-prefix-repair-memolink-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7610-prefix-repair-memolink-verify.npz)
