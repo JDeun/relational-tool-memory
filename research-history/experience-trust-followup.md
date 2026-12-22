@@ -55392,7 +55392,7 @@ R7928의 세 사전분포 점수를 본 뒤, 실제 연속성 ρ를 알 수 없�
 
 ### R7938 이력별 최소 손실에서 독립적으로 계산한 하한과 대조
 
-두 끝의 기회손실을 각각 구해 가중한 뒤 이력별로 세 행동의 최솟값을 합산했다. 하한과 새 규칙의 최악 기회손실 사이의 간격은 약 5.10×10⁻¹⁸이다. 분포와 비용, 가능한 행동과 관측한 정보를 고정한 범위에서만 최적이다.
+두 끝의 기회손실을 각각 구해 가중한 뒤 이력별로 세 행동의 최솟값을 합산했다. 하한과 새 규칙의 최악 기회손실을 부동소수점으로 비교한 잔차는 약 5.10×10⁻¹⁸이다. 분포와 비용, 가능한 행동과 관측한 정보를 고정한 범위에서만 최적이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memopersistregret_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7938-prefix-repair-memopersistregret-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7938-prefix-repair-memopersistregret-verify.npz)
 

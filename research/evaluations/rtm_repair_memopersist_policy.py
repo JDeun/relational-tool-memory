@@ -24,10 +24,9 @@ def policy(d, raw, training, frozen, reference=None):
     for k in ("trainKey", "trainTrust", "trainMass", "profiles"):
         np.testing.assert_array_equal(d[k], training[k], err_msg=k)
     captures = [_capture(r, prior) for r, prior in zip(raw, frozen, strict=True)]
-    result = base.policy(d, captures)
-    if reference is not None:
-        np.testing.assert_array_equal(result["coef"], reference["coef"], err_msg="coef")
-    return result
+    return base.policy(
+        d, captures, reference["coef"] if reference is not None else None
+    )
 
 
 def report():
@@ -39,10 +38,8 @@ def report():
     frozen = [
         load(base.src.file(n, m), pins[n]) for n, m in enumerate(src.MODELS, 7919)
     ]
-    reference = None
-    if 7921 in pins:
-        sources.append(7921)
-        reference = load(base.DEST, pins[7921])
+    sources.append(7921)
+    reference = load(base.DEST, pins[7921])
     d = load(src.DEST, pins[7930])
     raw = [load(src.file(n, m), pins[n]) for n, m in enumerate(src.MODELS, 7931)]
     return {

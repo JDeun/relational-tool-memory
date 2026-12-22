@@ -112,3 +112,12 @@ class TestPersistence(unittest.TestCase):
         prior[1]["trainError"] = np.array([0.004])
         with self.assertRaisesRegex(ValueError, "Replay discrepancy"):
             p.policy(d, raw, train, prior)
+
+    def test_use_exact_stored_coefficients_after_roundoff(self):
+        d, raw, train, prior = _example()
+        pinned = p.base.controls(d)[0].copy()
+        pinned[0] += 1e-13
+        z = p.policy(d, raw, train, prior, {"coef": pinned})
+        np.testing.assert_array_equal(z["coef"], pinned)
+        with self.assertRaises(ValueError):
+            p.policy(d, raw, train, prior, {"coef": pinned[:1]})

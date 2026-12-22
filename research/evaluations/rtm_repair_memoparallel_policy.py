@@ -32,7 +32,7 @@ def mix():
     return weight
 
 
-def controls(d):
+def controls(d, frozen_coef=None):
     if (
         d["trainKey"].shape != (1024, 3, 19)
         or d["trainTrust"].shape != (4, 1024, 2)
@@ -45,6 +45,15 @@ def controls(d):
         d["trainTrust"].reshape(-1, 2),
         d["trainMass"].reshape(-1, 2),
     )
+    if frozen_coef is not None:
+        # The refit checks training integrity across BLAS implementations.
+        # Use only the exact recorded vector to predict the new panel.
+        if np.shape(frozen_coef) != coef.shape:
+            raise ValueError("Invalid frozen coefficients")
+        np.testing.assert_allclose(
+            coef, frozen_coef, atol=1e-10, rtol=1e-10, err_msg="coef"
+        )
+        coef = frozen_coef
     key = d["testKey"].reshape(-1, 3, 19)
     pred = np.stack(
         [
@@ -126,10 +135,10 @@ def validate(r):
     return paired(logits)
 
 
-def policy(d, raw):
+def policy(d, raw, frozen_coef=None):
     if len(raw) != 2:
         raise ValueError("Expected two models")
-    coef, ridge = controls(d)
+    coef, ridge = controls(d, frozen_coef)
     margins = np.stack([np.concatenate((validate(r), ridge), -1) for r in raw])
     if not np.isfinite(margins).all():
         raise ValueError("Invalid margins")
