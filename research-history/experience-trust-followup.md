@@ -53063,3 +53063,15 @@ b=1/16에서 두 오류는 독립이다. 이때 00, 01, 10, 11의 확률은 각�
 최근 네 건의 점수를 합한 뒤 독립 분포에서 첫 불일치 후 추가 확인 확률의 기댓값을 정확히 1/4로 맞췄다. 한쪽만 틀린 점검을 양쪽이 같게 바꿔도 확률이 내려가지 않는지 모든 위치에서 검사했다. R7650의 제약 정책을 재조정하지 않고 같은 대조로 넣었다.
 
 [계산 코드](../research/evaluations/rtm_repair_memouniform_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7653-prefix-repair-memouniform-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7653-prefix-repair-memouniform-policy.npz)
+
+### R7654 미지의 동시 오류율에서 손실 없는 범위와 반례
+
+최근과 현재가 같은 분포일 때 동시 오류율 21개의 평균 복원율은 새 정책 85.65%, R7650 제약 정책 86.92%, 무작위 81.25%였다. 새 정책은 모든 대각선에서 무작위 이상이었다. 기존 제약 정책은 두 곳에서 낮았다. 새 정책으로 주 판독은 두 모델 모두 +1.22%p, 위치 특징 직접 계산은 +1.44%p였다. 최근과 현재가 반대쪽으로 달라진 조건은 최저 75.93%, 점검 한 건의 오류 표시를 고정한 조건은 최저 77.30%였다. 안정된 조건에서만 다음 후보로 둔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memouniform_score.py) · [실험 정보](../research/results/rtm-autoresearch-7654-prefix-repair-memouniform-score.json) · [원본 배열](../research/results/rtm-autoresearch-7654-prefix-repair-memouniform-score.npz)
+
+### R7655 조건별 복원율과 단조성 독립 검산
+
+독립 상태 확률과 경계에서의 확률 배정을 정수와 유리수로 확인했다. 점검 이력을 묶어 재계산한 441개 환경 조합의 복원율과 확인 비용, 대각선 모델 응답과 84개 점검 고정 조건이 일치했다. 과거에서 현재로 넘어가는 동안 두 오류의 연관 방향이 바뀌지 않아야 손실 방지 근거를 유지할 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_memouniform_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7655-prefix-repair-memouniform-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7655-prefix-repair-memouniform-verify.npz)
