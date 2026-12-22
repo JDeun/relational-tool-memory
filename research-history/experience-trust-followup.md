@@ -52303,3 +52303,17 @@ R7542의 생략 정책에서 재실행이 정확할 때, 독립 10% 오류일 �
 R7539와 R7554의 원본 선호 차이를 읽어 처음과 최근 기록의 단독 판단을 복원했다. R7542와 R7560의 이전 피드백 및 코사인에서 결합, 최근, 반복 여부와 어느 쪽을 반복하는지가 일치했다. 선택할 대조의 순서를 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memovalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7563-prefix-repair-memovalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7563-prefix-repair-memovalue-policy.npz)
+
+### R7564 확인을 아예 생략하는 대조와의 차이는 자료에 따라 컸다
+
+두 자료를 교대로 써서 대조를 선택했다. 반복이 독립적으로 10% 틀릴 때 기존 내부 피드백의 기대점수는 앞 자료에서 교차 선택 대조보다 Qwen 4.36%p, Gemma 7.04%p 높았다. 새 자료에서는 1.17, 0.23%p 높았다. 사전 기준을 넘은 경우는 앞 자료의 Qwen 한 건이었다. 이득 방향에 대한 예상은 두 모델의 내부 피드백에서는 빗나갔고 일관된 통과는 없었다. 위치 코사인은 앞 자료에서 3.03%p 낮고 새 자료에서 0.48%p 높았다.
+
+새 자료에서는 두 모델 모두 과거 한 건만 사용하는 대조가 선택됐다. 이 대조와 동점인 독립 반복 오류율은 Qwen 43.15%, Gemma 24.20%였다. 앞 자료의 피드백은 두 모델 모두 0~50% 구간 내내 교차 선택 대조보다 높았다. 자료마다 사후에 가장 높은 대조를 고르면 네 경우 모두 반복의 이득이 사라진다. 이 사후 대조는 실제 선택 가능한 정책으로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memovalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7564-prefix-repair-memovalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7564-prefix-repair-memovalue-score.npz)
+
+### R7565 두 응답 끝점과 여덟 검정 독립 대조
+
+두 번째 구현에서 관측별 정수 기댓값을 더해 대조 다섯 개의 점수, 반대 자료에서의 대조 선택, 재실행 세 경우의 점수 및 호출률과 여덟 검정의 보정값, 오류율 기울기와 교차점을 복원했다. R7543과 R7561의 세 품질별 선택적 반복, 호출률, 결합·최근 단독 성적도 별도로 대조했다. 이 분석은 이미 확인한 두 자료를 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memovalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7565-prefix-repair-memovalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7565-prefix-repair-memovalue-verify.npz)
