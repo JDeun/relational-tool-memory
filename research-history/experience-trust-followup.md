@@ -56335,3 +56335,33 @@ R8041 학습이 진행 중인 상태에서 모델 출력과 채점 결과를 열
 네 묶음에서 같은 상태의 과거만 반전한 행과 관계 표지만 반전한 행을 고정했다. 한도 6과 7은 같은 관측에 다른 정답이 붙기 때문에 개별 정답 대신 모호할 때 가장 흔한 요청과의 일치를 따로 검사한다. 이 조건부 대조는 R8045의 정답률을 열기 전에 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoquotause_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8047-prefix-repair-memoquotause-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8047-prefix-repair-memoquotause-policy.npz)
+
+### R8045 Gemma는 현재의 추가 확인을 쓰지만 과거 이력을 조건에 맞게 이용하지 못했다
+
+경로와 수량이 모두 최적일 가중 비율은 내부 쓰기 Qwen 18.75%, Gemma 75.00%였다. 쓰기 제거는 0%와 18.75%, 외부 투영은 64.84%와 62.50%였다. Gemma에서 과거를 빼면 75.00%였고 선호 6개 추가 확인을 빼면 50.00%였다. 직접 빈도표는 93.75%, 같은 정보의 이론적 상한도 93.75%였다. 두 모델 모두 채택 기준에 미달했다. 이 과제에서 내부 우위 문턱은 상한보다 높아 통과할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaact_score.py) · [실험 정보](../research/results/rtm-autoresearch-8045-prefix-repair-memoquotaact-score.json) · [원본 배열](../research/results/rtm-autoresearch-8045-prefix-repair-memoquotaact-score.npz)
+
+### R8046 지역별 최대 효용과 선택 상한을 독립 계산했다
+
+지역 정책으로 두 경로와 수량 1~8의 승인 여부를 재실행하고 최대 효용 요청을 찾았다. 각 지역 가중치를 256분의 정수로 구성해 직접 예측, 남부 상한, 실제 선택의 승인과 정답률 및 단계별 판정을 확인했다. 직접 계산의 상한은 전체 관측 93.75%, 추가 확인 제외 68.75%, 과거와 표지 제외 또는 표지만 제외 75.00%, 현재 비선호 확인 단독 50.00%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaact_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8046-prefix-repair-memoquotaact-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8046-prefix-repair-memoquotaact-verify.npz)
+
+### R8048 모호한 정책에서 과거만 뒤집어도 두 모델의 실제 선택은 유지됐다
+
+두 모델 모두 과거와 관계 표지만 각각 바꾼 모호한 상태의 여덟 쌍에서 경로 또는 수량을 바꾼 사례가 없었다. 현재 확인 두 번이면 충분한 요청을 모두 맞힌 묶음은 Qwen 0개, Gemma 4개였다. 과거가 필요한 네 조합까지 모두 맞힌 묶음은 두 모델 0개, 북부 빈도표 4개였다. 과거 제거로 점수가 떨어지는 현상만으로 이전 경험의 적절한 사용을 주장할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotause_score.py) · [실험 정보](../research/results/rtm-autoresearch-8048-prefix-repair-memoquotause-score.json) · [원본 배열](../research/results/rtm-autoresearch-8048-prefix-repair-memoquotause-score.npz)
+
+### R8049 관측이 같은 행과 과거 반전 행을 원래 필드로 다시 짝지었다
+
+실제 지역, 형식, 선호 경로, 표지, 과거와 현재 정책을 사용해 각 개입의 짝을 재구성했다. 같은 관측을 갖는 한도 6과 7의 예측 모순은 없었다. 같은 표지에서 과거를 반전한 별도 실행과 대응하는 다른 행의 원래 예측도 모두 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotause_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8049-prefix-repair-memoquotause-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8049-prefix-repair-memoquotause-verify.npz)
+
+### R8050~8055 사전 등록 · 공동 표현에 관측 간 곱을 넣으면 과거의 의미를 바꿀 수 있는가
+
+R8048에서 두 내부 모델은 모호한 현재 관측에서 과거 승인 여부를 바꿔도 실제 요청을 한 건도 바꾸지 않았다. 이번에는 공동 슬롯 인코더가 보는 다섯 입력 사이의 서로 다른 모든 쌍 10개의 곱을 같은 은닉층에 선형으로 더한다. 어느 곱이 중요한지 또는 어떤 부호를 쓸지는 지정하지 않는다. 추가 가중치 80개는 0으로 초기화해 첫 계산을 기존 구조와 일치시킨다. 개별 슬롯은 그대로 두고, 근거를 제거하면 그 근거와 관련된 곱도 함께 0이 된다. 외부 투영에도 같은 항을 준다.
+
+두 모델 모두 R8041의 자료, 북부 훈련 가중치, 시드, 배치 순서, 손실, 학습률, 총 64단계, 쓰기 위치와 상한을 유지한다. 새 층에 추가한 80개 가중치 외의 변경은 허용하지 않는다. R8045의 단계별 판정과 R8048의 조건부 과거 사용 검사를 반복하고, 두 모델 모두 기존 내부보다 정답률 5%p 이상 향상되고 전체 80% 이상, 과거 제거와 추가 확인 제거 각각보다 5%p 이상 높고 기존 작동 기준과 네 묶음 중 세 묶음 이상 조건까지 모두 충족해야 개선 후보로 남긴다. 내부 고유 우위는 별도다. 직접 빈도표는 정보 상한인 93.75%를 이미 달성했다. 같은 격자의 재사용이며 독립 검정이 아니다. Gemma에서 과거와 표지에 반응하는 사례가 생길 수 있으나 두 모델이 모두 개선 기준을 넘기기는 어려울 것으로 예상한다.

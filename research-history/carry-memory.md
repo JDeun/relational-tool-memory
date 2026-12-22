@@ -12584,6 +12584,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8047-과거가-필요하거나-필요-없는-상황의-짝을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8045 Gemma는 현재의 추가 확인을 쓰지만 과거 이력을 조건에 맞게 이용하지 못했다
+
+[실험 기록](experience-trust-followup.md#r8045-gemma는-현재의-추가-확인을-쓰지만-과거-이력을-조건에-맞게-이용하지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8046 지역별 최대 효용과 선택 상한을 독립 계산했다
+
+[실험 기록](experience-trust-followup.md#r8046-지역별-최대-효용과-선택-상한을-독립-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8048 모호한 정책에서 과거만 뒤집어도 두 모델의 실제 선택은 유지됐다
+
+[실험 기록](experience-trust-followup.md#r8048-모호한-정책에서-과거만-뒤집어도-두-모델의-실제-선택은-유지됐다)에서 입력과 검증 범위를 확인한다.
+
+## R8049 관측이 같은 행과 과거 반전 행을 원래 필드로 다시 짝지었다
+
+[실험 기록](experience-trust-followup.md#r8049-관측이-같은-행과-과거-반전-행을-원래-필드로-다시-짝지었다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16025,6 +16041,10 @@ python research/evaluations/rtm_repair_memoquotaact_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoquotaact_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOQUOTAACT_GEMMA_OUT"
 python research/evaluations/rtm_repair_memoquotaact_policy.py
 python research/evaluations/rtm_repair_memoquotause_policy.py
+python research/evaluations/rtm_repair_memoquotaact_score.py
+python research/evaluations/rtm_repair_memoquotaact_verify.py
+python research/evaluations/rtm_repair_memoquotause_score.py
+python research/evaluations/rtm_repair_memoquotause_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

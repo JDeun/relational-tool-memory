@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memoquotause_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8047"
-COMMIT = "COMMIT8047"
+LOCK = "b0330e341f57ea7e8fb848f0e3c765d320fde5330ddabcb2f856ba334f67fffc"
+COMMIT = "8fdf81ede2016a30248f03618c342ffd44b34405"
 DEST = p.file(8048, "score")
 
 

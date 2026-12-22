@@ -5,8 +5,8 @@ import rtm_repair_memoquotaact_data as p
 import rtm_repair_memoquotaact_direct as direct
 
 io, PINS, ARMS = p.io, p.PINS, p.ARMS
-LOCK = "LOCK8044"
-COMMIT = "COMMIT8044"
+LOCK = "a3e18dd3d363b5241ba684803c834cfe95787bc2a15f5af1a4bc4c8a375f875c"
+COMMIT = "8fdf81ede2016a30248f03618c342ffd44b34405"
 DEST = p.file(8045, "score")
 
 
