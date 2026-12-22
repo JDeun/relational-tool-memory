@@ -53729,3 +53729,15 @@ R7728의 간격 변경과 과거 약화 방법을 유지하고 관계 예측을 
 마지막 확인 이후 경과 시간을 적용할지 외에 동일한 조건으로 기존 추정기를 재사용했다. 24조건에서 새 경로 12,288개를 만들었다. 현재 원인만 아는 방식과 모든 경과 구간의 원인을 아는 방식을 분리했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memogap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7731-prefix-repair-memogap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7731-prefix-repair-memogap-policy.npz)
+
+### R7732 경과 시간 보정으로 관계 복원율이 올랐지만 홀수 확인 대비 기준 미달
+
+고정 원인에서 경과 시간을 반영한 방법은 81.17%, 기존 방법은 78.85%, 홀수 확인은 79.83%였다. 전환 뒤 과거 약화 생략 대비 개선은 기존 전환 위치에서 3.32%p, 추가 위치에서 3.00%p였다. 홀수 확인 대비 1.34%p로 사전에 정한 2%p를 채우지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogap_score.py) · [실험 정보](../research/results/rtm-autoresearch-7732-prefix-repair-memogap-score.json) · [원본 배열](../research/results/rtm-autoresearch-7732-prefix-repair-memogap-score.npz)
+
+### R7733 경과 구간 전체의 변화 부호 및 숨은 원인 비사용 검산
+
+같은 원인에서 두 시점 연속 미확인이라면 예측 부호를 유지한다. 현재 원인만 사용하는 특권 대조와 경과 중 모든 실제 원인을 쓰는 조건부 기대 상한을 각각 재계산했다. 24조건의 선택과 복원 및 답변 정답률이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7733-prefix-repair-memogap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7733-prefix-repair-memogap-verify.npz)
