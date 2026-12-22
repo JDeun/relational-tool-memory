@@ -80,7 +80,7 @@ def allocate(d, x):
     return {"profile": profile, "choice": choice}
 
 
-def policy(d, raw, prior):
+def readers(d, raw, prior):
     if len(raw) != 2 or len(prior) != 2:
         raise ValueError("Need both archives")
     coef, ridge = old.base.controls(d, d["coef"])
@@ -112,6 +112,11 @@ def policy(d, raw, prior):
         "coef": coef,
     }
     _collisions(d, x["vote"])
+    return x
+
+
+def policy(d, raw, prior):
+    x = readers(d, raw, prior)
     return {**x, **allocate(d, x)}
 
 

@@ -55805,3 +55805,43 @@ R7945·7948의 기존 훈련용 도구 64개에서 각 모델과 릿지에 두 �
 [교통과 시설 32개 도구](../research/evaluations/rtm_repair_memogatehold_first.py)와 [공예와 식품 등 32개 도구](../research/evaluations/rtm_repair_memogatehold_second.py)에서 384개 실행값을 확인했다. 192개 입력이 이전 여덟 자료 및 서로 간에 겹치지 않았다. 새 패널에 적용할 R7978의 계수는 개발 비교를 채점하기 전에 고정했다. 120개 일반 문장도 세 가지 쓰기 조건의 보존 검증에 사용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memogatehold_data.py) · [실험 정보](../research/results/rtm-autoresearch-7981-prefix-repair-memogatehold-data.json) · [원본 배열](../research/results/rtm-autoresearch-7981-prefix-repair-memogatehold-data.npz)
+
+### R7987~7989 사전 등록 · 세 쓰기 후보의 관측별 성능 상한
+
+R7979 개발 비교를 본 뒤 R7985의 새 점수를 열기 전에 등록한다. 새 도구에서 학습한 선택이 실패할 경우, 같은 세 가지 쓰기의 어느 것을 골라도 정답이 늘어날 여지가 부족한지, 더 나은 선택을 학습할 여지가 있는지 구분한다. R7985와 표본이 같아 별도 전이 시험으로 세지 않는다.
+
+추가 호출 없이 원래 감사 이력과 세 신뢰도 입력 규칙은 유지한다. 관측할 수 있는 두 반환값이 같아지는 경우를 합쳐야 한다. 도구·시간 순서·감사 오류 두 횟수·두 위치의 실제 반환값이 같은 관측끼리 묶고 정답 버전과 원래 오류율은 숨긴다. 상한을 계산할 때만 도구마다 두 구현이 내는 모든 값과 정답 분포를 안다고 가정한다. 이는 실제 선택기에 주지 않는 특권 정보다. 그 안에서도 이번 시행의 실제 정답은 볼 수 없다.
+
+각 관측 묶음에서 두 정답 버전의 결합 질량을 P₀, P₁으로 둔다. 판정 v가 −1, 0, 1이면 정답 기여는 (P₀+P₁+(P₀−P₁)v)/2다. 세 후보 중 큰 값을 고른 뒤 합하면 같은 세 후보를 이용한 임의의 확률 선택 규칙의 상한이 된다. 두 반환값 중 하나가 두 버전에서 같다면 그 위치의 버전 인덱스별로 따로 최대화할 수 없다. 참 정답을 알고 고르는 완전 정보 상한, 선택 후보 제한을 제거한 관측 기반 상한도 별도로 계산한다. 현재 학습 선택이 전체 유지에서 얻고 잃은 정답 점수와 그 차이, 바뀐 판정 비율을 함께 기록한다. 모델별 16개 분야를 동등하게 평균한다.
+
+내부 세 후보의 관측 기반 상한이 고정한 12개 대조 중 최고 평균보다 2%p 높을 수 있는지와 전체 유지보다 0.5%p 높을 수 있는지를 검사한다. 차이가 요구량보다 10⁻¹² 넘게 부족할 때만 이 자료와 후보 범위에서 해당 평균 기준이 불가능하다고 판정한다. 상한이 기준을 넘는 것만으로 실현 가능성이나 통계 기준 충족을 단정하지 않는다. 입력이나 가중치를 바꾼 모델의 상한도 아니다. 후보의 판정이 자주 바뀌지 않는 Qwen의 향상 여지가 Gemma보다 작을 것으로 예상한다.
+
+### R7979 개별 쓰기 선택의 개발 자료 결과
+
+추가 호출이 없을 때 Qwen 66.04%, Gemma 66.54%로 모두 유지보다 +0.28%p와 +0.74%p다. 보정 p값은 두 모델 모두 0.6753이다. 무작위 위치를 정확히 한 번 정정한 뒤 차단을 다시 고르면 +0.47%p와 +1.34%p다. 동일한 방식으로 개별 특징을 끄는 릿지는 호출 없이 66.91%, 한 번 확인하면 70.59%다. 내부 방식은 개발 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatelearn_score.py) · [실험 정보](../research/results/rtm-autoresearch-7979-prefix-repair-memogatelearn-score.json) · [원본 배열](../research/results/rtm-autoresearch-7979-prefix-repair-memogatelearn-score.npz)
+
+### R7980 개발 선택 검산과 적용 빈도
+
+독립 풀이로 훈련 시 판정이 바뀌는 사례의 질량과 회귀식 18개, 관측별 선택을 점검했다. 추가 확인 없이 과거나 최근의 개별 쓰기를 차단한 비율은 Qwen 1.47%, Gemma 6.49%, 릿지 3.23%다. 정확한 확인을 모의한 후 원래 이력을 남겨 두고 새 값으로 판정과 선택을 다시 계산했다. 첫 판정과 개입 후 두 조건의 분야별 점수와 선택 빈도가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatelearn_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7980-prefix-repair-memogatelearn-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7980-prefix-repair-memogatelearn-verify.npz)
+
+### R7982 Qwen에서 개별 쓰기와 일반 문장 제어값 수집
+
+기존 일곱 경로의 가중치를 유지하고 새 도구 1,024개 표시와 일반 문장 120개의 세 가지 쓰기 조건을 계산했다. GB10 실행은 116.76초, 실제 쓰기 오차 최대 0.0000477, 양방향 정정 후 최대 0.0000268 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatehold_run.py) · [실험 정보](../research/results/rtm-autoresearch-7982-prefix-repair-memogatehold-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7982-prefix-repair-memogatehold-qwen.npz)
+
+### R7983 Gemma에서 같은 선택과 복원 조건 수집
+
+GB10에서 122.55초 동안 같은 기록과 후보를 평가했다. 실제 쓰기 오차는 최대 0.0000630, 양방향 정정 뒤 최대 0.0000229 이하였다. 두 차단 조건에서도 일반 문장의 비활성 기준 분포와 원래 최상위 토큰이 유지되는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatehold_run.py) · [실험 정보](../research/results/rtm-autoresearch-7983-prefix-repair-memogatehold-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7983-prefix-repair-memogatehold-gemma.npz)
+
+### R7984 새 도구의 차단 선택과 판독 고정
+
+과거·최근 기록의 개별 쓰기를 각각 끈 결과와 두 경로 모두 유지한 결과를 저장했다. R7978의 세 회귀 규칙을 두 백본과 릿지에 각각 적용했다. 개별 판정은 전체 또는 두 차단 중 하나만 사용한다. 신뢰도 신호는 확인 후에도 유지하고, 값이 바뀌면 해당 관측 조합에 대해 고정한 차단을 적용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatehold_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7984-prefix-repair-memogatehold-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7984-prefix-repair-memogatehold-policy.npz)
