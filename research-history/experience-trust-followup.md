@@ -54649,3 +54649,39 @@ R7840에서 학습한 가중치가 적응하기 어려운 조건을 평가한다
 과거와 최근의 개별 관측마다 최종 답 후보를 지지하는 세 계열 식의 개수를 합친다. 후보별 지지 수 차이의 절댓값을 총 지지 수로 나눈 값을 구별력으로 쓰고, 지지가 없으면 0이다. 기록별로 추정 정답률의 두 배에서 1을 뺀 값에 구별력을 곱한다. 과거 쪽이 10⁻¹²를 넘어 높으면 과거 기억만 내부에 쓰고 그 외에는 R7840의 학습형을 유지한다. 대조는 구별력을 무시, 신뢰도를 훈련 시 가정인 75% 및 90%로 고정, 실제 확률을 제공, 항상 학습형, 항상 과거, 항상 최근이다. 동일 선택에서 학습형을 최근 고정으로 바꾼 경우와 식의 지지 수 다수결로 선택한 기록만 직접 판독한 경우도 비교한다. 다수결 동점과 지지 없음은 반점이다.
 
 두 환경 평균에서 주 정책이 항상 학습형, 구별력을 무시한 대조, 신뢰도 고정보다 두 모델 모두 각 1%p 이상 높고 여섯 검정의 보정 p값이 0.05 이하일 때 채택한다. 두 환경 각각에서 항상 학습형보다 0.5%p 넘게 낮아져도 탈락이다. 최근 고정으로 바꾼 대조와 직접 다수결보다 각각 2%p 이상 높고 네 검정의 별도 보정 p값 모두 0.05 이하일 때만 이 두 대조에 대한 학습형의 기여를 인정한다. 16군 양측 부호 반전과 Holm 보정을 적용한다. 과거가 유효하고 최근에 오류가 많을 때 이득을 예상한다. 식의 편향이 구별력으로 오인될 가능성이 있다. R7840과 같은 도구를 재사용하므로 독립 재현 횟수는 늘리지 않는다.
+
+### R7841 Qwen3.5 0.8B Base의 세 가지 기억 가중치 학습과 실제 개입
+
+이전 64개 도구의 표시 1,024건에서 내부·외부·직접·통합 고정 네 경로를 각각 80회 학습했다. 새 입력 표시 1,024건에서 학습형 내부를 실제로 실행했다. 분리 계산과의 최대 로짓 오차는 0.00000763, 근거를 고친 512건의 최대 오차는 0.00001526이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopick_run.py) · [실험 정보](../research/results/rtm-autoresearch-7841-prefix-repair-memopick-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7841-prefix-repair-memopick-qwen.npz)
+
+### R7842 Gemma 4 E2B의 세 가지 기억 가중치 학습과 실제 개입
+
+같은 방법으로 학습해 실행했다. 실제 내부 쓰기와 분리 계산의 최대 오차는 0.00001526, 정정한 근거를 다시 읽은 결과와 원래 일관된 기록의 최대 오차는 0.00002289였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopick_run.py) · [실험 정보](../research/results/rtm-autoresearch-7842-prefix-repair-memopick-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7842-prefix-repair-memopick-gemma.npz)
+
+### R7843 표시 순서별 모델 판독과 계산 대조의 답 고정
+
+두 표시에서 나온 점수를 정렬하고 내부 개입과 분리 계산 간 답의 일치, 복원한 답의 일치와 관측으로 구별할 수 없는 버전에서 판독 결과의 동일성을 확인했다. 훈련 예의 가중치로 릿지를 맞추고 두 단순식의 결과를 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopick_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7843-prefix-repair-memopick-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7843-prefix-repair-memopick-policy.npz)
+
+### R7846 관측 전에 고른 입력과 대조 고정
+
+실행 전에 저장한 입력 선택을 첫 관측과 최종 후보만으로 재구성했다. 확인 입력의 위치와 최종 후보의 표시 순서를 바꾸어 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7846-prefix-repair-memopickprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7846-prefix-repair-memopickprobe-policy.npz)
+
+### R7849 관측별 비중과 단일 경로 조합 고정
+
+각 표시의 가중치를 평균하고 재정규화했다. 가장 큰 경로를 고른 경우와 세 경로를 각 비중만큼 선택한 경우의 기대 투표를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickgate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7849-prefix-repair-memopickgate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7849-prefix-repair-memopickgate-policy.npz)
+
+### R7852 검증 이력과 구별력에 따른 과거 선택 비율 고정
+
+585가지 성공·변경 횟수마다 두 기록의 유효성을 비교한 뒤 비율을 적분했다. 합성 검사에서 실제 변경률이 0이고 최근 지지는 없을 때 과거 선택 확률은 정확히 1인 경계 조건을 확인하고 시험을 고쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7852-prefix-repair-memopickrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7852-prefix-repair-memopickrisk-policy.npz)
