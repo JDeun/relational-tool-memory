@@ -55685,3 +55685,9 @@ R7952와 같이 감사 12회씩, 다섯 원래 오류율 조합, 관측 순서 �
 내부 우위는 동일한 주 후보 배정을 받는 외부·상수·큰 직접망·상태 직접망·무편집·릿지 및 릿지가 학습한 두 배정으로 각각 판독하는 릿지보다 2%p 이상 높고 별도 열여섯 비교 보정 p값이 모두 0.05 이하일 때만 인정한다. 중립 신뢰도, 과거·최근·통합 경로 각각을 차단한 판독과의 차이도 별도 여덟 비교로 진단한다. 양측 부호 반전 단위는 분야 16개다. 일반 문장 120개의 비활성 차이는 0, 강제 쓰기 여섯 조건별 평균 KL은 0.02 nat 이하, 최상위 토큰 변화율은 5% 이하여야 한다. 실제 내부 쓰기 및 두 방향 정정 후 점수 오차가 0.003 이하이고 표시 쌍 판정이 일치해야 한다. 배정 개선과 보존을 함께 통과해야 내부 우위 후보가 된다.
 
 새 도구에서 무작위 대비 차이는 이전 개발 자료보다 줄어들고 방향 특징의 이득은 불안정할 것으로 예상한다. 강한 직접 계산까지 두 모델 모두 앞서기는 어려울 것으로 본다.
+
+### R7966 새 도구 64개와 재확인 선택 규칙 여섯 개 고정
+
+[첫 여덟 분야](../research/evaluations/rtm_repair_memotransfercheck_first.py)와 [다음 여덟 분야](../research/evaluations/rtm_repair_memotransfercheck_second.py)에서 입력 192개와 함수 반환값 384개를 확인했다. 과거 일곱 자료와 입력이 겹치지 않는다. 각 관측 위치에서 질문과 구현 차이의 방향이 같은 도구 24개, 반대인 도구 24개, 차이가 없는 도구 16개다. R7945의 도구와 R7948의 판독만으로 회귀식 여섯 개를 적합했다. 훈련 자료와 별도로 새 도구에서 수집하는 상태는 평가에만 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfercheck_data.py) · [실험 정보](../research/results/rtm-autoresearch-7966-prefix-repair-memotransfercheck-data.json) · [원본 배열](../research/results/rtm-autoresearch-7966-prefix-repair-memotransfercheck-data.npz)
