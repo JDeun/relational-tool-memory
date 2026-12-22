@@ -26,12 +26,13 @@ def report():
         p.DEST,
         p.file(7760, "score"),
     )
+    inputs = [io.load(path, PINS[n]) for n, path in zip(sources, paths, strict=True)]
     return {
         "run": 7761,
         "registration": p.REG,
         "sources": [PINS[k] for k in sources],
         "layout": "R7748 and R7752 independent checks. Refitting conditional values for verification uses only R7707 and R7722.",
-    }, verify(*(io.load(path, PINS[n]) for n, path in zip(sources, paths, strict=True)))
+    }, verify(inputs[2], inputs[0], inputs[1], *inputs[3:])
 
 
 if __name__ == "__main__":

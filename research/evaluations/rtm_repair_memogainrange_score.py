@@ -5,8 +5,8 @@ import rtm_repair_memogainrange_policy as p
 from rtm_repair_memodisplay_score import target
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7765"
-COMMIT = "COMMIT7765"
+LOCK = "78e03e6fa82bde4e803bea078342643a4dc09d91fb23c3087b9906d41b5fc500"
+COMMIT = "da1f1b0355b1bc3686083d0912f20ca9682df781"
 DEST = p.file(7766, "score")
 
 

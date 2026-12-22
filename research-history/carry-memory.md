@@ -11440,6 +11440,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7765-관계-배율에-따른-두-계산식의-마진-구간-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7757 질문에 따른 배율은 달라졌지만 고정 배율보다 낮았다
+
+[실험 기록](experience-trust-followup.md#r7757-질문에-따른-배율은-달라졌지만-고정-배율보다-낮았다)에서 입력과 검증 범위를 확인한다.
+
+## R7758 질문 잔차 계수와 배율 및 선택을 독립 재구성했다
+
+[실험 기록](experience-trust-followup.md#r7758-질문-잔차-계수와-배율-및-선택을-독립-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R7760 한 번 확인할 때 큰 마진 우선의 효과는 양수지만 재현 기준에 미달했다
+
+[실험 기록](experience-trust-followup.md#r7760-한-번-확인할-때-큰-마진-우선의-효과는-양수지만-재현-기준에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7761 동일 위험과 다른 위험의 재확인 배정을 정수로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7761-동일-위험과-다른-위험의-재확인-배정을-정수로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7763 출처 반전 후 신뢰의 누적 한도는 효과가 있었지만 마진 우선까지 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r7763-출처-반전-후-신뢰의-누적-한도는-효과가-있었지만-마진-우선까지-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7764 출처 판단과 답 점수를 정수 경로 수로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7764-출처-판단과-답-점수를-정수-경로-수로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7766 아홉 계수 모사기의 선택은 양의 배율만 바꿔서는 대부분 고정됐다
+
+[실험 기록](experience-trust-followup.md#r7766-아홉-계수-모사기의-선택은-양의-배율만-바꿔서는-대부분-고정됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7767 두 도구의 배율을 분리한 완화 구간과 공통 격자를 검산했다
+
+[실험 기록](experience-trust-followup.md#r7767-두-도구의-배율을-분리한-완화-구간과-공통-격자를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7768 잘못 보고될 수 있는 위험 정보에 대한 확률 갱신 고정
+
+[실험 기록](experience-trust-followup.md#r7768-잘못-보고될-수-있는-위험-정보에-대한-확률-갱신-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14595,6 +14631,15 @@ python research/evaluations/rtm_repair_memoresidual_policy.py
 python research/evaluations/rtm_repair_memoallocshift_policy.py
 python research/evaluations/rtm_repair_memoretrust_policy.py
 python research/evaluations/rtm_repair_memogainrange_policy.py
+python research/evaluations/rtm_repair_memoresidual_score.py
+python research/evaluations/rtm_repair_memoresidual_verify.py
+python research/evaluations/rtm_repair_memoallocshift_score.py
+python research/evaluations/rtm_repair_memoallocshift_verify.py
+python research/evaluations/rtm_repair_memoretrust_score.py
+python research/evaluations/rtm_repair_memoretrust_verify.py
+python research/evaluations/rtm_repair_memogainrange_score.py
+python research/evaluations/rtm_repair_memogainrange_verify.py
+python research/evaluations/rtm_repair_memohazardbelief_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

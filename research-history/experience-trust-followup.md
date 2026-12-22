@@ -53979,3 +53979,57 @@ R7763에서 출처 판단의 누적량을 제한하면 한 번 반전한 뒤 유
 새 방법은 현재 보고가 올바를 확률을 1/2로 시작한다. 실제 시험 조건은 알려주지 않는다. 변화율이 낮으면 0.10, 높으면 0.40으로 가정한다. 보고상 어느 쪽을 확인했는지에 따라 바뀐 경우와 그대로인 경우의 조건부 확률로 믿음을 갱신한다. 다음 단계에는 반전 확률 1/32를 반영해 1/32 + 15/16 × 사후확률을 계산하고 1/256 간격으로 가장 가까운 값에 반올림한다. 동점은 짝수 쪽을 쓴다. 믿음이 0.8 이상이면 보고를 따르고 0.2 이하면 반대로 행동한다. 사이에서는 마진이 큰 요청을 고른다. R7762의 ±6 제한, 누적, 마진 우선, 보고만 따르기, 실제 고위험을 아는 참조치와 비교한다.
 
 각 정책에서 실제 방향과 관측으로 형성된 상태의 결합 분포를 전파한다. 조건부 정답률은 R7760에서 마진 우선 및 위험 우선 선택이 주어진 위험의 크기와 무관하고 두 요청의 평균 점수가 각각의 변화율에 선형이므로 인접한 두 위험 쌍 결과의 평균으로 계산한다. 곱 방식은 보간하지 않는다. 1%, 3%, 6%, 12% 반전 조건과 네 변화율 조합, 전 시점을 균등하게 평균한다. 두 모델 모두 ±6 제한과 마진 우선보다 0.5%p 이상 개선, 고정 시 ±6 대비 0.5%p 이내 손실, 16군 양측 부호 반전 검정 네 비교 Holm 보정 p값 0.05 이하여야 후속 후보로 둔다. 같은 베이즈 방식의 두 직접 대조 대비 내부 이득에는 별도 네 비교에서 1%p 이상과 같은 유의 기준을 요구한다. 출처가 불규칙하게 바뀔 때 누적보다 높지만 ±6이나 마진 우선을 안정적으로 앞서긴 어려울 것으로 예상한다.
+
+### R7757 질문에 따른 배율은 달라졌지만 고정 배율보다 낮았다
+
+주 판독은 Qwen 82.03%, Gemma 82.43%였다. 배율 1은 각각 82.18%, 82.76%였고 배율을 적용하면서 동점을 포함해 32개와 37개 선택이 바뀌었다. 두 종류의 이동 및 고정 배율 대비 여섯 보정 p값은 모두 1이었다. 감도만 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoresidual_score.py) · [실험 정보](../research/results/rtm-autoresearch-7757-prefix-repair-memoresidual-score.json) · [원본 배열](../research/results/rtm-autoresearch-7757-prefix-repair-memoresidual-score.npz)
+
+### R7758 질문 잔차 계수와 배율 및 선택을 독립 재구성했다
+
+이전 세 묶음으로 특잇값 분해를 사용해 계수를 다시 맞췄다. 배율을 이동한 세 대조, 개별 경험을 보존한 관계 증거, 36개 판독과 군별 점수가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoresidual_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7758-prefix-repair-memoresidual-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7758-prefix-repair-memoresidual-verify.npz)
+
+### R7760 한 번 확인할 때 큰 마진 우선의 효과는 양수지만 재현 기준에 미달했다
+
+균등 오류에서 Qwen 74.02%에서 75.14%, Gemma 74.33%에서 75.37%로 올랐으나 양쪽 보정 p값은 0.082였다. 위험이 다를 때 이전 가치와 위험의 곱은 위험만 쓰는 대조를 안정적으로 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoallocshift_score.py) · [실험 정보](../research/results/rtm-autoresearch-7760-prefix-repair-memoallocshift-score.json) · [원본 배열](../research/results/rtm-autoresearch-7760-prefix-repair-memoallocshift-score.npz)
+
+### R7761 동일 위험과 다른 위험의 재확인 배정을 정수로 검산했다
+
+최초 보고 함수가 두 과거 자료와 새 입력을 잘못된 순서로 검산기에 전달해 형상 검사에서 중단됐다. 보고 함수에서만 순서를 고치고 원본 매핑 시험을 추가했다. 예측과 점수는 변경하지 않았고 두 독립 검산 모두 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoallocshift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7761-prefix-repair-memoallocshift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7761-prefix-repair-memoallocshift-verify.npz)
+
+### R7763 출처 반전 후 신뢰의 누적 한도는 효과가 있었지만 마진 우선까지 넘지 못했다
+
+한 번 뒤집힌 뒤 누적 대비 Qwen 3.81%p와 Gemma 3.84%p 개선됐고 보정 p값은 0.00024였다. 마진 우선보다 0.66%p와 0.73%p 높았으나 보정 p값이 0.05994였다. 고정 상태에서 누적 대비 0.35%p와 0.37%p를 잃었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoretrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-7763-prefix-repair-memoretrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-7763-prefix-repair-memoretrust-score.npz)
+
+### R7764 출처 판단과 답 점수를 정수 경로 수로 검산했다
+
+시점당 40개 등확률 경우의 수로 신뢰 상태를 전파했다. 두 초기 방향과 네 가지 일정, 네 변화율 조합에서 64번의 확인 직전 행동 분포와 각 16번의 평균을 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoretrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7764-prefix-repair-memoretrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7764-prefix-repair-memoretrust-verify.npz)
+
+### R7766 아홉 계수 모사기의 선택은 양의 배율만 바꿔서는 대부분 고정됐다
+
+두 백본에서 모사기의 현재 정확도는 82.03%, 내부 선택과의 일치율은 99.41%다. 완화된 구간에서도 각각 96.48%와 95.31%의 선택이 바뀌지 않았다. 이완 상한은 83.20%와 84.38%다. Qwen 모사기에서만 현재보다 2%p 개선이 불가능했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogainrange_score.py) · [실험 정보](../research/results/rtm-autoresearch-7766-prefix-repair-memogainrange-score.json) · [원본 배열](../research/results/rtm-autoresearch-7766-prefix-repair-memogainrange-score.npz)
+
+### R7767 두 도구의 배율을 분리한 완화 구간과 공통 격자를 검산했다
+
+왼쪽 꼭짓점 각각에서 오른쪽 선형식의 좌표별 극값을 구해 전체 꼭짓점 열거와 비교했다. 양쪽의 공통 배율 27개와 완화 상한 및 고정 비율을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogainrange_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7767-prefix-repair-memogainrange-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7767-prefix-repair-memogainrange-verify.npz)
+
+### R7768 잘못 보고될 수 있는 위험 정보에 대한 확률 갱신 고정
+
+실제 변화율 조합 네 가지와 반전율 다섯 가지를 숨기고 96번의 확인 직전 행동을 계산했다. 선택한 한쪽의 변화 여부만으로 보고 방향을 추정하며 서로 다른 세 갱신법을 비교한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memohazardbelief_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7768-prefix-repair-memohazardbelief-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7768-prefix-repair-memohazardbelief-policy.npz)

@@ -5,8 +5,8 @@ import rtm_repair_memocontext_score as prior
 import rtm_repair_memoresidual_policy as p
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7756"
-COMMIT = "COMMIT7756"
+LOCK = "35101591136d192b96e3da0d05e9dea77b7c899d2672895355a035f14e282042"
+COMMIT = "da1f1b0355b1bc3686083d0912f20ca9682df781"
 DEST = src.file(7757, "score")
 
 

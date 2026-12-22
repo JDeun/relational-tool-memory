@@ -6,8 +6,8 @@ import rtm_repair_memoallocshift_policy as p
 import rtm_repair_memoriskvalue_score as risk
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7759"
-COMMIT = "COMMIT7759"
+LOCK = "4d1568c883bb6d182dc3a3ccdead6460bd88c5abc65dea1f4fe5bc563edd10e1"
+COMMIT = "da1f1b0355b1bc3686083d0912f20ca9682df781"
 DEST = p.file(7760, "score")
 
 

@@ -19,3 +19,15 @@ class TestBoth(unittest.TestCase):
         y["riskoverall"][0, 0, 0, 0, 0] += 1
         with self.assertRaises((ValueError, AssertionError)):
             v.verify({}, first, second, test, z, y)
+
+    def test_sources(self):
+        from unittest.mock import patch
+
+        pin_map = {n: str(n) for n in (7707, 7722, 7753, 7756, 7759, 7760)}
+        with (
+            patch.object(v, "PINS", pin_map),
+            patch.object(v.io, "load", side_effect=lambda path, h: int(h)),
+            patch.object(v, "verify", return_value={}) as check,
+        ):
+            v.report()
+        check.assert_called_once_with(7753, 7707, 7722, 7756, 7759, 7760)
