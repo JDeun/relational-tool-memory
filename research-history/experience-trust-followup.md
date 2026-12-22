@@ -57011,3 +57011,21 @@ R8132에서는 기록원별 과거 네 건으로 조건별 허용치 0.01을 둘
 각 예산마다 262,144개 집단을 생성해 여덟 기록원의 과거 표시와 오류에 관한 네 가지 빈도, 공통 가설의 확률, 두 가설 아래 첫 기록원의 성향 확률을 보관했다. 현재 표시·보고나 실제 두 변화는 아직 사용하지 않았다. 이 실험의 표본은 유한 모의 분포를 적분하기 위한 난수 표본이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memooriginbound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8134-prefix-repair-memooriginbound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8134-prefix-repair-memooriginbound-policy.npz)
+
+### R8123 Qwen에서 세 방식을 같은 초기값과 64회 학습으로 비교했다
+
+GB10에서 Qwen3.5-0.8B-Base를 고정하고 두 요청의 유사도를 함께 쓴 어댑터, 해당 요청만 비교한 어댑터, 쌍 비교 외부 투영을 학습했다. 1,024행과 여덟 조건의 수량 로짓, 원본·학습 후 어댑터, 과거 비트의 위치, 서비스 선택용 별도 256문장의 점수를 기록했다. 원본 해시를 대조하고 다른 백본이 끝나기 전에는 채점하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairwrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-8123-prefix-repair-memopairwrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8123-prefix-repair-memopairwrite-qwen.npz)
+
+### R8135 기록 네 건의 한계는 판정 경계에 걸렸고 여덟 건에서는 두 조건 모두 허용치 안에 들었다
+
+사전 등록한 동일 가중 평균 초과 로그 손실은 과거 네 건에서 0.012450이었다. 동시 구간은 0.009985~0.014915로 하한이 0.01을 넘지 못했다. 네 건으로 불가능하다는 판정은 보류한다. 여덟 건에서는 독립·공통 조건의 상한이 각각 0.007033, 0.007327로 사전 허용치를 만족했다. 열여섯 건에서는 0.003519, 0.003316이었다. 네 건과 여덟 건 사이의 최소 필요 수를 구한 것은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memooriginbound_score.py) · [실험 정보](../research/results/rtm-autoresearch-8135-prefix-repair-memooriginbound-score.json) · [원본 배열](../research/results/rtm-autoresearch-8135-prefix-repair-memooriginbound-score.npz)
+
+### R8136 현재 64가지 사건의 조건부 로그 확률을 직접 합해 계산을 검산했다
+
+모든 표본에서 과거 기록의 빈도로부터 세 가지 사후확률을 복원하고 현재 관측에 따라 추정한 상태의 로그 확률을 직접 비교했다. 결합 분포와 주변 분포의 상대 엔트로피 차를 쓴 결과와 표본별로 일치했다. 생성 모형을 알고 있을 때 추가 확인 전 예측의 불확실성을 다룬다.
+
+[계산 코드](../research/evaluations/rtm_repair_memooriginbound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8136-prefix-repair-memooriginbound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8136-prefix-repair-memooriginbound-verify.npz)
