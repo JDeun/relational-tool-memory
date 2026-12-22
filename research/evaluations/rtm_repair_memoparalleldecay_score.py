@@ -5,8 +5,8 @@ import rtm_repair_memoparalleldecay_policy as p
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7924"
-COMMIT = "COMMIT7924"
+LOCK = "8ff65dc044c2da2fb07b74d3c3e104ac954301b7e0ae17eb55ebcb18bfe882b7"
+COMMIT = "a9f07039f6dadcf5776fb5be7fd7acf548d62bc9"
 DEST = p.file(7925, "score")
 
 

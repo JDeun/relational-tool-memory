@@ -55307,3 +55307,21 @@ R7925에서 최근 4건만 사용한 규칙이 25쌍 평균에서 우세했다. 
 원래 두 출처는 이전 다섯 쌍의 균등 사전분포를, 재검증 출처는 R7924의 다섯 확률의 균등 사전분포를 사용한다. 재검증의 현재 모수가 과거와 이어질 확률을 ρ라 두고 아니면 독립 재추첨한다. ρ는 0, 1/2, 1 세 조건이다. 이력만으로 현재 모수를 추정하는 규칙도 같은 세 가정을 각각 적용한다. 원래 출처 오류 횟수 i,j, 앞선 8건의 오류 u, 최근 4건의 오류 v를 관측한다. 각 규칙은 조건부 평균 오류율과 R7909의 손실비 17 대 70으로 생략과 두 재검증 행동의 손실을 비교한다. 생략 동점은 생략, 두 확인 동점은 반씩 나눈다. R7924와 같은 입력 순서와 호출 한도를 쓴다.
 
 각 ρ에서 이력만 쓰는 선택자의 최소 기대 손실, 다른 가정을 썼을 때의 초과 손실, 과거 8건을 제거했을 때의 정보 가치, 호출률과 R7903 주 판독 3번의 실제 고정 판정에 따른 기대 정답률을 공개한다. R7925의 최근 4건과 전체 12건도 같은 조건에서 비교한다. ρ가 0이면 과거 이력의 가치와 선택 변화가 0이어야 한다. ρ가 1이면 전체 12건의 오류 합만으로 추정해야 하며, ρ가 양수인 두 조건에서 과거 이력의 정보 가치가 양수일 것으로 예상한다. 실제 판정과 비용 가정의 차이를 숨기지 않는다. 이 진단은 분포를 아는 규칙의 한계를 정량화하며 후보 채택을 위한 유의성 검정은 하지 않는다.
+
+### R7925 과거 8건의 가중치를 4분의 1로 고정하는 규칙 미달
+
+R7903의 기존 RTM 판독에서 새 규칙의 평균 정답률은 Qwen 68.41%, Gemma 69.49%다. 최근 4건만 쓰면 68.50%, 69.58%다. 차이는 −0.084%p, −0.088%p로 작고 여섯 비교의 Holm 보정 p값은 각 0.00018이다. 전체 12건을 쓰면 67.98%, 69.01%다. 과거를 약화한 규칙은 동일 오류율 구간에서는 최근만 쓰는 방식보다 높고 오류 증가·감소 구간에서는 낮다. 25개 조합을 균등하게 두면 연속성이 사라진다는 점을 고려해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparalleldecay_score.py) · [실험 정보](../research/results/rtm-autoresearch-7925-prefix-repair-memoparalleldecay-score.json) · [원본 배열](../research/results/rtm-autoresearch-7925-prefix-repair-memoparalleldecay-score.npz)
+
+### R7926 정수 확률과 두 위치의 판정 차로 독립 검산
+
+손실을 공통 단위로 바꿔 세 행동을 직접 비교했다. 이력별 정수 가중치로 다시 구한 예측과 선택 확률, 두 가지 관측 차이로 환원한 분야별 기대 정답률과 세 구간의 평균 및 호출률이 일치했다. 이력은 모의했고 같은 도구를 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparalleldecay_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7926-prefix-repair-memoparalleldecay-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7926-prefix-repair-memoparalleldecay-verify.npz)
+
+### R7927 세 가지 연속성 가정의 선택 확률 고정
+
+재검증 오류율의 다섯 가지 값, 원래 두 출처의 다섯 쌍을 아는 경우다. 과거와 현재가 독립이면 과거 오류 횟수가 예측에서 소거되고, 지속되면 오류 횟수의 합만으로 예측하는지 확인했다. 세 분포와 각 분포에서 행동을 고르는 확률을 채점 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparallelvalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7927-prefix-repair-memoparallelvalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7927-prefix-repair-memoparallelvalue-policy.npz)
