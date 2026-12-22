@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memowitnessshift_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8017"
-COMMIT = "COMMIT8017"
+LOCK = "7dd15dde6450850fe0821e9522d635d02b4c95c86b31181161142bb2a6889cfa"
+COMMIT = "163050929531252ec52dc2eab008ba1b253f9d98"
 DEST = p.file(8018, "score")
 TOL = 1e-12
 
