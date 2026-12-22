@@ -55421,3 +55421,21 @@ R7922에서 내부 모델에 신뢰도 차이를 전달하면 양쪽 오류율�
 개발 자료만으로 고른 내부 쓰기의 중립 선택은 Qwen 36개, Gemma 45개였다. 이 수는 가능한 경우의 수이고 평균 사용 빈도와 다르다. 무편집과 신뢰도 없는 재훈련은 세 입력의 정답률이 같아 모두 중립이다. 모든 판독에 같은 사전분포와 이력 정보를 줬다.
 
 [계산 코드](../research/evaluations/rtm_repair_memopersistcal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7939-prefix-repair-memopersistcal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7939-prefix-repair-memopersistcal-policy.npz)
+
+### R7931 Qwen에서 독립 도구의 신뢰도별 예측과 정정 수집
+
+새 학습 없이 R7919의 일곱 판독을 복원했다. 세 신뢰도 조건의 실제 편집 오차는 최대 0.00004768, 두 정정 경로의 최대 오차는 0.00002670다. 전체 실행은 262.2초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersist_run.py) · [실험 정보](../research/results/rtm-autoresearch-7931-prefix-repair-memopersist-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7931-prefix-repair-memopersist-qwen.npz)
+
+### R7932 Gemma에서 독립 도구의 신뢰도별 예측과 정정 수집
+
+새 학습 없이 R7920의 일곱 판독을 복원했다. 세 신뢰도 조건의 실제 편집 오차는 최대 0.00006866, 두 정정 경로의 최대 오차는 0.00002480다. 전체 실행은 344.4초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersist_run.py) · [실험 정보](../research/results/rtm-autoresearch-7932-prefix-repair-memopersist-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7932-prefix-repair-memopersist-gemma.npz)
+
+### R7933 새 도구의 판정 고정과 가중치 대조
+
+학습 행과 신뢰도·정답 질량, 일곱 경로의 계수와 배열을 원본과 대조했다. 수치 라이브러리 차이를 고려해 새 자료 예측에는 R7921에 저장한 릿지 계수를 그대로 사용했고, 같은 학습 자료의 재계산은 허용 오차 안의 일치를 확인하는 데만 썼다. 원래 규칙과 보정 규칙은 이 판정을 공유한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersist_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7933-prefix-repair-memopersist-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7933-prefix-repair-memopersist-policy.npz)
