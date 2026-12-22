@@ -52065,3 +52065,9 @@ R7504의 네 점수를 개별 경험과 평균 관계로 분리한다. 앞서 �
 주 방식과 ① 개별 벡터로 조절한 내부 대조 ② 외부 대조 ③ 학습형 직접 ④ 학습한 주 방식에서 두 배율만 1로 되돌린 경우 ⑤ 이전 R7504·7505의 네 방향 내부 ⑥ 위치 코사인 ⑦ 기억을 끈 동일 모델을 비교한다. 두 모델에서 각각 모든 대조 대비 2%p 이상, 언어별 양수, 상황 16개 단위 양측 부호 반전과 14개 비교 Holm 보정 0.05를 요구한다. 배율을 1로 되돌리면 두 모델 각각 512조건 중 8개 이상의 선택이 달라지지만 직접 대조 전체를 이기기는 어려울 것으로 예상한다. 배율이 바뀌어도 답이 그대로일 수 있다.
 
 과거만 잘못된 경우와 과거를 무시한 경우, 두 기록이 모두 틀린 경우, 최근 확인만 잘못된 경우, 이전 한 건만 남긴 경우, 정정 후를 분리해 기록한다. 정정 후에는 각 방식의 최대 로짓 오차 0.00001 이하와 답 변화 0건, 중립 재계산은 0.003 이하, 동일 보기 특징의 편집은 0, 일반 문장 24개의 기억 차단 전후 전체 어휘 로짓 일치를 요구한다. 실제 응답의 반대 규칙 오류는 모의한다. 여러 조건은 독립 표본으로 세지 않는다. 원본과 판정을 GitHub에 고정한 뒤 채점한다.
+
+### R7536 새 연산 32쌍과 두 번의 내부 계산 준비
+
+[위치·순서 연산](../research/evaluations/rtm_repair_memofeedback_order.py)과 [숫자·텍스트 연산](../research/evaluations/rtm_repair_memofeedback_other.py)의 192개 함수 응답을 수기 예상값과 대조했다. [한영 지시 16쌍과 가명 64개](../research/evaluations/rtm_repair_memofeedback_phrases.py)를 새로 작성했다. 학습 특징은 이전 R7435에서 구한 값과 동일하다. [두 단계 쓰기](../research/evaluations/rtm_repair_memofeedback_layer.py)에서 두 번째 편집은 처음 들어온 은닉 상태를 기준으로 계산한다. 합성 시험에서 첫 계산의 기울기 전달과 배율 제거, 동일 특징 무개입, 숨은 규칙이 달라도 같은 관측에서 같은 답이 나오는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofeedback_data.py) · [실험 정보](../research/results/rtm-autoresearch-7536-prefix-repair-memofeedback-data.json) · [원본 배열](../research/results/rtm-autoresearch-7536-prefix-repair-memofeedback-data.npz)
