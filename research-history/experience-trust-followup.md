@@ -50969,3 +50969,17 @@ R7403의 기본 판정은 용도 보기를 뒤집은 두 표시를 사용한다.
 평가 128사건 각각에서 두 표시의 토큰 수가 일치했다. 물건을 바꾸는 방식은 한 가지 표시에서 두 물건의 응답 차이만 계산하고, 표시를 바꾸는 방식은 한 물건을 두 표시에서 평가했다. 두 모델의 보정 결과는 R7402 그대로 사용했다. 표시별 예측을 분리해 저장했다.
 
 [계산 코드](../research/evaluations/rtm_repair_keybudget_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7408-prefix-repair-keybudget-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7408-prefix-repair-keybudget-policy.npz)
+
+### R7409 같은 두 번의 실행에서 보기보다 물건을 바꾸면 두 모델 모두 더 잘 맞혔다
+
+두 표시 중 하나를 균등하게 선택한 뒤 한 표시에서 두 물건의 점수를 비교했다. 정확한 번호가 주어진 경우 Qwen은 85.16%에서 92.58%, Gemma는 74.61%에서 96.88%로 올랐다. 표현을 직접 복사하는 대신 두 이름을 글자로 적으면 92.97%와 98.44%였다. 두 모델 모두 기존 내부 방식보다 개선됐지만 이름 명시를 앞서야 하는 고유 이득 기준은 통과하지 못했다. 도구 오류와 위험 제한 정정을 적용한 기대값은 내부 복사 78.06·80.89%, 이름 명시 78.32·81.92%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_keybudget_score.py) · [실험 정보](../research/results/rtm-autoresearch-7409-prefix-repair-keybudget-score.json) · [원본 배열](../research/results/rtm-autoresearch-7409-prefix-repair-keybudget-score.npz)
+
+### R7410 보정용 빈칸 때문에 틀어진 모의 오류 분석을 바로잡고 열 비교를 검산했다
+
+첫 검산에서 오류 반영 결과 576칸 중 552칸이 달랐다. [첫 채점 코드](../research/results/failed/r7409-padded/score.py.txt)가 평가 전용 배열 앞에 보정용 빈칸 32개를 붙여 평가 128사건 중 마지막 32개가 빠졌다. 첫 결과의 [메타데이터](../research/results/failed/r7409-padded/rtm-autoresearch-7409-prefix-repair-keybudget-score.json)와 [배열](../research/results/failed/r7409-padded/rtm-autoresearch-7409-prefix-repair-keybudget-score.npz)을 보존했다. 첫 메타데이터 SHA256은 fead8ff54a91f49c3ac25ee7f247016b387e9cac2383fff2530452eda0f8655a다. 빈칸을 제거하고 마지막 사건이 유지되는 회귀 시험을 추가했다. 수정으로 오류를 적용한 배열만 바뀌었고 최대 절대 차이는 0.120417이었다. 정확한 번호에서의 점수와 검정 및 판정은 그대로였다.
+
+원본 로짓으로 두 표시의 표결을 재구성하고, 직접 열거한 환경별 정답률과 대칭 오류식을 대조했다. 모든 배열이 일치했다. 물건 32쌍의 부호를 16쌍씩 나눠 열 검정을 확인했다. 기존 내부 방식 대비 Holm 보정 단측 p값은 Qwen 0.00623, Gemma 0.0000000149였다. 두 이름의 차이 대비 보정 p값은 모두 1이었다. 같은 평가 표본의 재분석이다.
+
+[계산 코드](../research/evaluations/rtm_repair_keybudget_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7410-prefix-repair-keybudget-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7410-prefix-repair-keybudget-verify.npz)
