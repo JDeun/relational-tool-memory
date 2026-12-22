@@ -9,10 +9,10 @@ from rtm_repair_memoquotaact_cases import LANES, accepts
 from rtm_repair_memotopic_cases import TRANSPORTS
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8194"
-SECOND_LOCK = "CHECK8197"
-THIRD_LOCK = "CHECK8200"
-COMMIT = "COMMIT8194"
+LOCK = "1e98bc34e9f3edccf60b3f73f3d1c1edd7f7313124a5e95c65e3bee350536c7f"
+SECOND_LOCK = "eeec52da065439dc28426fe502edfd3b22529a43ee78aac68aacc9056b3ca83e"
+THIRD_LOCK = "843bd7b98394adc2324bab3ed8f827b8533bb68e8e70d1347bd172e28025eb7e"
+COMMIT = "8584c5de79aac3873f4cf46be9a1b50c401341dd"
 DEST = p.file(8195, "score")
 
 

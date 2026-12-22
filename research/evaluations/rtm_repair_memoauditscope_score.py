@@ -5,8 +5,8 @@ import rtm_repair_memoauditscope_policy as p
 from rtm_repair_memoauditroute_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8200"
-COMMIT = "COMMIT8200"
+LOCK = "843bd7b98394adc2324bab3ed8f827b8533bb68e8e70d1347bd172e28025eb7e"
+COMMIT = "8584c5de79aac3873f4cf46be9a1b50c401341dd"
 DEST = p.file(8201, "score")
 
 
