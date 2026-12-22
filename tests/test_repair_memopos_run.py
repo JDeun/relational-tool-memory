@@ -1,0 +1,46 @@
+import unittest
+
+import numpy as np
+import rtm_repair_memopos_run as r
+import torch
+from test_repair_memobind_run import FakeTail
+
+
+class TailTest(unittest.TestCase):
+    def test_padding(self):
+        seq = (torch.randn(4, 6), torch.randn(4, 6), torch.randn(4, 2, 6))
+        before = r.layer.distances(*seq)
+        after = r.layer.distances(*r.padded(seq, 12))
+        for a, b in zip(before, after, strict=True):
+            torch.testing.assert_close(a, b[:, :6])
+            self.assertTrue((b[:, 6:] == 0).all())
+        with self.assertRaises(ValueError):
+            r.padded(seq, 5)
+
+    def test_inputs(self):
+        d = {"q_auxLen": np.ones(512, int), "q_auxIds": np.full((512, 2), 2)}
+        r.check_inputs(d, "q", [[2]] * 512)
+        with self.assertRaises(ValueError):
+            r.check_inputs(d, "q", [[2]] * 511 + [[3]])
+
+    def test_neutral_and_revision(self):
+        torch.set_num_threads(1)
+        h = torch.randn(6, 8)
+        rec = {
+            "h": h,
+            "skip": h,
+            "aux": h,
+            "final": h * 2,
+            "logits": h[:, :2] * 2 + 0.00001,
+        }
+        models = [r.layer.Bounded(8, 12) for _ in range(3)]
+        x, y, w, b = torch.randn(4, 6, 12) * 0.1
+        q = torch.randn(6, 2, 12) * 0.1
+        q[0, 0] = q[0, 1]
+        new = (x, y, q, w)
+        out = r.answers(FakeTail(), rec, models, tuple(a[..., :8] for a in new), new, b)
+        self.assertEqual(out.shape, (13, 6, 2))
+        self.assertFalse(torch.equal(out[0], rec["logits"]))
+        self.assertTrue(torch.equal(out[0, 0], out[1, 0]))
+        self.assertTrue(torch.equal(out[1], out[7]))
+        self.assertFalse(torch.equal(out[1], out[5]))
