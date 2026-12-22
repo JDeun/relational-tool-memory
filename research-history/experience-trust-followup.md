@@ -53647,3 +53647,33 @@ R7711에서 두 기록을 함께 맞히는 정책이 관계 예측에서는 매�
 원인 확률은 처음 절반씩 두고 확인 직전에만 1/16만큼 균등 사전분포로 되돌린 뒤, 지난 확인부터 현재까지 같은 원인이라고 가정한 전이 확률로 갱신한다. 초기 기록을 시점 0의 확인으로 간주한다. 미확인 시점에 원인 0의 최근 사후확률이 0.5보다 10⁻¹² 초과 높으면 두 기록에서 얻은 관계 예측만 뒤집는다. 확인하지 않은 값으로 확률을 고치지 않는다.
 
 주 후보의 관계 복원율이 고정 원인 여섯 조건에서 홀수 및 짝수 확인보다 평균 각각 2%p 이상 높고 경로별 대응 95% 근사 구간 하한이 양수, 전환 여섯 조건의 후반 32시점에서 과거를 약화하지 않을 때보다 1%p 이상 높고 그 구간 하한도 양수일 때 후속 후보로 둔다. R7722의 관계 단독 판독에서 두 모델 모두 고정 원인에서 두 일정한 간격보다 평균 정답률이 높아야 한다. 원인 식별률, 기록 동시 복원율, 전환 직후 16시점, 직접 계산에도 생기는 이득과 상한을 별도로 보고한다. 일정한 간격을 깨면 원인을 학습할 수 있어도 위 전환 기준을 충족하기에는 짧은 이력일 수 있다.
+
+### R7720 Qwen의 관계 단독 편집과 기록 선택 실행
+
+R7672에서 가져온 세 모델의 어댑터를 고정하고 29개 계산 경로에서 출력을 얻었다. 64개 표시의 전체 순전파 최대 재생 오차는 0.000030 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselective_run.py) · [실험 정보](../research/results/rtm-autoresearch-7720-prefix-repair-memoselective-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7720-prefix-repair-memoselective-qwen.npz)
+
+### R7721 Gemma의 같은 편집과 일반 질문 간섭 검사
+
+R7673의 가중치가 바뀌지 않았고 전체 순전파 최대 재생 오차는 0.000080 이하였다. 무관한 편집 검사는 각 모델에서 앞 24개 과제의 관계 편집을 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselective_run.py) · [실험 정보](../research/results/rtm-autoresearch-7721-prefix-repair-memoselective-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7721-prefix-repair-memoselective-gemma.npz)
+
+### R7722 두 백본과 24개 판독의 선택 고정
+
+모든 교체 전이의 복원이 일치했다. R7705와 R7706에서만 두 종류의 아홉 계수를 맞췄다. 두 외부 SiLU와 열 가지 직접 계산을 각각 구분한 뒤 점수를 계산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselective_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7722-prefix-repair-memoselective-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7722-prefix-repair-memoselective-policy.npz)
+
+### R7725 기록과 관계 중 어느 쪽을 복원할지에 따른 확인 선택 고정
+
+실제 과거 입력의 두 버전 응답을 대조했다. 모의한 49조건 12,544경로에서 각 쌍에 두 번만 관측했으며 관계 예측을 뒤집을 때도 두 기록을 바꾸지 않았다. 고정 변경률의 기록 정책은 R7710 코드와 같은 선택을 했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairgoal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7725-prefix-repair-memopairgoal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7725-prefix-repair-memopairgoal-policy.npz)
+
+### R7728 고정된 간격에 가려진 두 원인과 확인 일정 고정
+
+원인별로 두 시점 전이 확률이 같은 세 변경률에서 6,144경로를 만들었다. 시작 버전은 공개하며 두 시점에 한 번씩만 양쪽 값을 확인한다. 원인 정보를 읽는 방법은 상한으로 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memophase_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7728-prefix-repair-memophase-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7728-prefix-repair-memophase-policy.npz)
