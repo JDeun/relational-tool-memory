@@ -56585,3 +56585,21 @@ R8078에서 묶음이 끝난 뒤 확인한 내용을 다음부터 쓰면 방향�
 R8074를 채점하기 전에 추가 설계를 고정한다. R8081의 시점 효과가 좋은 한 모델의 특정 학습 결과에 의존하는지 확인한다. R8071의 세 초기화와 두 순서에서 얻은 두 모델을 모두 사용한다. 추가 학습 또는 초기값 선택은 없다. 시드 808301로 이전과 다른 환경 128개를 R8080과 같은 과정으로 생성한다. 권한과 정답은 채점에서만 사용한다. 각 환경의 15개 추가 확인, 공개 입력과 여섯 제어는 동일하다. 새 도구와 별도 모델 추론으로 세지 않는다.
 
 내부 쓰기에서 직후 확인 후 보류, 직전 확인 후 보류, 직전의 전송별 최신, 직전의 베이즈 방향을 비교한다. 각 모델의 쓰기 제거와 직전의 여섯 북부 직접 계산도 포함한다. 세 시드 각각에서 보류 정책의 시점 변경만으로 정답률 1%p 이상, 전환 첫 묶음에서 5%p 이상 개선하고 직전 전송별 최신 응답 방식 이상을 맞혀야 수치 기준을 통과한다. 순서와 모델별로 세 시드 중 두 개 이상이면 반복된 경향으로 기록한다. 내부 방식이 같은 보류 직접 계산 및 베이즈 방향 직접 계산을 각각 2%p 이상 이기는지도 기록한다. 새 환경에서 시드 민감도를 살피는 선별 시험으로 한정한다. R8081의 구간 기준을 대신하지 않는다. 같은 환경을 여러 모델이 풀기 때문에 표본 수를 합치지 않는다. Gemma의 묶음 학습에서 시점 차이가 더 클 것으로 예상하지만 두 모델 모두에서 반복되리라 기대하지 않는다.
+
+### R8073 Gemma에서도 세 초기값으로 두 학습 순서를 반복했다
+
+각 백본의 여섯 학습 조합에 걸쳐 내부·외부 평균 시간은 Gemma 14.27초와 10.15초, Qwen 27.48초와 11.21초였다. 비활성 일반 입력 120개의 최대 점수 차이와 복원 오차는 모두 0이었다. GB10에서 실제로 사용하는 가중치를 고정했고 두 백본에서 같은 자료를 반복했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaseed_run.py) · [실험 정보](../research/results/rtm-autoresearch-8073-prefix-repair-memoquotaseed-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8073-prefix-repair-memoquotaseed-gemma.npz)
+
+### R8074 학습 전 가중치와 두 수량 순서의 대응을 확인하고 모든 선택을 고정했다
+
+시드별 해시가 다르고 같은 시드의 두 순서·두 위치는 일치했다. 맥에서 같은 시드로 다시 만들었을 때 초기 해시가 달라 GB10에서 [별도 복원](../research/evaluations/rtm_repair_memoquotaseed_initial.py)했다. 맥과의 차이는 정규분포로 초기화한 네 쓰기 행렬에만 있었고 절댓값은 최대 2.98×10⁻⁸이었다. GB10에서 복원한 [Qwen](../research/results/rtm-autoresearch-8072-prefix-repair-memoquotaseed-qwen-initial.npz)과 [Gemma](../research/results/rtm-autoresearch-8073-prefix-repair-memoquotaseed-gemma-initial.npz)의 배열은 학습 때 고정한 24개 해시와 정확하게 일치했다. 모든 학습 후 가중치를 별도로 읽고 출력이 유한함을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaseed_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8074-prefix-repair-memoquotaseed-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8074-prefix-repair-memoquotaseed-policy.npz)
+
+### R8083 세 초기값의 행동을 새 환경의 직전과 직후 확인에 연결했다
+
+독립 시드로 공개 입력과 시간 순서를 다시 구성했다. 동결한 12개 조합의 내부 쓰기, 두 백본의 쓰기 제거 및 직접 계산의 개별 행동을 봉인했다. 쓰기 제거는 같은 전송과 선호 경로에서 초기값이나 학습 순서에 관계없이 동일했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotapanel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8083-prefix-repair-memoquotapanel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8083-prefix-repair-memoquotapanel-policy.npz)
