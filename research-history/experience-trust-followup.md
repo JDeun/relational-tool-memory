@@ -56673,3 +56673,39 @@ R8086~8097을 채점하기 전에 새 시험을 고정한다. 원래 어댑터, 
 주 지표는 제약 적용 후 네 행을 모두 맞힌 쌍의 수다. 내부 방식이 24/32 이상, 같은 내부 방식의 독립 결정보다 네 쌍 이상, 순서만 합친 방식보다 두 쌍 이상 높아야 개선이다. 내부 고유 이득은 개선과 함께 쓰기 제거·외부 투영·강한 직접 계산 각각보다 두 쌍 이상, 개별 및 공동 슬롯 제거와 균등 혼합 각각보다 한 쌍 이상 앞서고, 쓰기 제거·외부·최강 직접 계산과의 95% 짝 재표집 차이 하한이 각각 양수여야 한다. 시드 809802로 32쌍을 4,096회 복원 추출하며 직접 계산의 최댓값도 매번 다시 구한다. 두 모델에서 모두 통과해야 공통 이득이다.
 
 별도 진단으로 쌍별 점수 절댓값이 작은 여덟 쌍을 선택하고 R8095와 동일하게 한 건의 로컬 7개 승인을 추가 확인한다. 동률은 시드 809803 순열을 공통 적용한다. 내부 신호로 내부 행동을 고쳤을 때 균등 무작위 기대보다 두 쌍 이상 높고 직접 계산 열 가지가 각각 자체 신호로 고친 최선보다 두 쌍 이상 높아야 확인 우위를 인정한다. 추가 확인은 모델 밖의 절차다. 쌍의 공통 제약이 일부 내부 모델의 수량 편향을 줄이더라도 동일 제약을 쓰는 직접 계산과 비교해 고유 이득이 두 모델에서 유지되기는 어려울 것으로 예상한다.
+
+### R8087 Qwen에 동일한 문장과 확인 정보를 주고 두 위치에서 학습했다
+
+Qwen3.5-0.8B-Base에서 139토큰 입력과 8번 블록을 사용했다. 내부와 외부 각각 32,974개 파라미터로 128단계씩 학습했다. GB10에서 [초기 배열](../research/results/rtm-autoresearch-8087-prefix-repair-memotopic-qwen-initial.npz)을 다시 만들고 두 해시와 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopic_run.py) · [실험 정보](../research/results/rtm-autoresearch-8087-prefix-repair-memotopic-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8087-prefix-repair-memotopic-qwen.npz)
+
+### R8088 Gemma의 문장 평균을 전체 유효 토큰에서 구한 뒤 같은 시험을 실행했다
+
+Gemma 4 E2B에서 146토큰 입력과 11번 블록을 사용했다. 내부와 외부 각각 49,358개 파라미터다. [중단 후 수정](https://github.com/JDeun/relational-tool-memory/commit/9a87a95a10ceef16c101969ebb589258d91d20e3)을 거친 실행이며 [초기 배열](../research/results/rtm-autoresearch-8088-prefix-repair-memotopic-gemma-initial.npz)도 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopic_run.py) · [실험 정보](../research/results/rtm-autoresearch-8088-prefix-repair-memotopic-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8088-prefix-repair-memotopic-gemma.npz)
+
+### R8089 남부의 두 인자 예측과 아홉 직접 계산을 채점 전에 고정했다
+
+선호 경로, 과거 승인, 현재 확인과 두 기록을 보존한다. 표준화와 직접 계산 학습에 북부 자료만 사용했다. 두 모델에서 복원 후 최대 로짓 차이와 쓰기 비활성 일반 질의 120건의 최대 차이는 각각 0이었다. 활성 상태의 일반 능력을 측정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopic_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8089-prefix-repair-memotopic-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8089-prefix-repair-memotopic-policy.npz)
+
+### R8092 같은 계수로 기록을 고른 뒤 직접 계산하는 경로를 추가로 고정했다
+
+초기 선택과 내부 쓰기 및 외부 투영의 학습 후 계수로 남부 두 기록의 유사도 차이를 비교했다. 선택 방향에 따라 직접 만든 행동과 실제 두 모델의 행동을 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8092-prefix-repair-memotopicroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8092-prefix-repair-memotopicroute-policy.npz)
+
+### R8095 추가 확인을 쓸 여덟 쌍을 신호별로 먼저 정했다
+
+행동 열다섯 가지와 확인 순위 일곱 가지를 교차한다. 관측은 두 요청과 양 순서의 모호한 네 행에 한한다. 확인 대상 선정에는 허용표와 정답을 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopiccheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8095-prefix-repair-memotopiccheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8095-prefix-repair-memotopiccheck-policy.npz)
+
+### R8098 새 서비스 32쌍과 첫 기록의 순서를 독립적으로 정했다
+
+두 언어의 새 문장 128개를 기존 문장 256개와 대조했다. 처음 제시하는 기록 순서는 양쪽 16쌍씩 섞었다. 북부 자료와 기존 학습 결과는 고정했다. 요청별 수량 비교와 두 요청의 공동 결정을 같은 예측에서 검증한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_data.py) · [실험 정보](../research/results/rtm-autoresearch-8098-prefix-repair-memotopicfresh-data.json) · [원본 배열](../research/results/rtm-autoresearch-8098-prefix-repair-memotopicfresh-data.npz)

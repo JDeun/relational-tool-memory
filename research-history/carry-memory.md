@@ -12748,6 +12748,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8086-같은-요청에-두-서비스의-실제-확인-기록을-결합하는-새-과제를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8087 Qwen에 동일한 문장과 확인 정보를 주고 두 위치에서 학습했다
+
+[실험 기록](experience-trust-followup.md#r8087-qwen에-동일한-문장과-확인-정보를-주고-두-위치에서-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R8088 Gemma의 문장 평균을 전체 유효 토큰에서 구한 뒤 같은 시험을 실행했다
+
+[실험 기록](experience-trust-followup.md#r8088-gemma의-문장-평균을-전체-유효-토큰에서-구한-뒤-같은-시험을-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8089 남부의 두 인자 예측과 아홉 직접 계산을 채점 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r8089-남부의-두-인자-예측과-아홉-직접-계산을-채점-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8092 같은 계수로 기록을 고른 뒤 직접 계산하는 경로를 추가로 고정했다
+
+[실험 기록](experience-trust-followup.md#r8092-같은-계수로-기록을-고른-뒤-직접-계산하는-경로를-추가로-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8095 추가 확인을 쓸 여덟 쌍을 신호별로 먼저 정했다
+
+[실험 기록](experience-trust-followup.md#r8095-추가-확인을-쓸-여덟-쌍을-신호별로-먼저-정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8098 새 서비스 32쌍과 첫 기록의 순서를 독립적으로 정했다
+
+[실험 기록](experience-trust-followup.md#r8098-새-서비스-32쌍과-첫-기록의-순서를-독립적으로-정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16230,6 +16254,12 @@ python research/evaluations/rtm_repair_memoquotaseed_verify.py
 python research/evaluations/rtm_repair_memoquotapanel_score.py
 python research/evaluations/rtm_repair_memoquotapanel_verify.py
 python research/evaluations/rtm_repair_memotopic_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotopic_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOTOPIC_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotopic_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOTOPIC_GEMMA_OUT"
+python research/evaluations/rtm_repair_memotopic_policy.py
+python research/evaluations/rtm_repair_memotopicroute_policy.py
+python research/evaluations/rtm_repair_memotopiccheck_policy.py
+python research/evaluations/rtm_repair_memotopicfresh_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
