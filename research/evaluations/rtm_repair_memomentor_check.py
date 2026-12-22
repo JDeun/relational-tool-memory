@@ -5,10 +5,10 @@ from rtm_repair_memoagreecheck_check import _tally
 from rtm_repair_memodispute_check import _validate
 
 
-def check(actions, target, keep, group, restored, general, score):
+def check(actions, target, keep, group, restored, general, score, *, seed=823004):
     """Verify action-only results. General flags concern disabled writes only."""
     _validate(actions, target, keep, group, restored, general)
-    samples = np.random.default_rng(823004).integers(8, size=(4096, 2, 8))
+    samples = np.random.default_rng(seed).integers(8, size=(4096, 2, 8))
     samples[:, 1] += 8
     # The seven-state success definition and nearest-direct diagnostics are
     # unchanged. Select the strongest direct reader separately in each draw.

@@ -11,19 +11,25 @@ DEST = p.file(8233, "policy")
 ARMS = (*p.ARMS, *NAMES)
 
 
-def decode(v, x, previous):
+def decode(v, x, previous, *, single=False):
     eq = np.testing.assert_array_equal
     eq(x["positions"], np.arange(x["tokens"].shape[1] - 5, x["tokens"].shape[1] - 1))
-    eq(
-        x["paths"],
-        [
-            *(a + str(b) for b in (0, 1) for a in p.ARMS[:5] + ("noHistory",)),
-            "restore0",
-            "restore1",
-            "noCheck0",
-            "off0",
-        ],
-    )
+    paths = [
+        a + str(b)
+        for b in (0, 1)
+        for a in p.ARMS[:5] + ("noHistory",)
+        if not (single and a == "prior")
+    ]
+    paths += ["restore0", "restore1", "noCheck0"]
+    if single:
+        eq(x["tokens"], previous["tokens"])
+        eq(x["x"], previous["x"])
+        eq(x["logits"][:, :, 1], previous["logits"][:, :, 0])
+        eq(x["logits"][:, :, 8], previous["logits"][:, :, 8])
+        eq(x["scores"][:, :, 1], previous["scores"][:, :, 0])
+    else:
+        paths.append("off0")
+    eq(x["paths"], paths)
     if (
         len(x["tokens"]) != 1024
         or len(x["trainTokens"]) != 1024
@@ -35,8 +41,8 @@ def decode(v, x, previous):
         "initial": (2, 64),
         "scores": (1024, 2, 8, 8),
         "logits": (1024, 2, 9, 2),
-        "timing": (16,),
-        "trainSeconds": (3,),
+        "timing": (len(paths),),
+        "trainSeconds": (2,),
         "generalMax": (120,),
         "top": (120, 2),
         "kl": (120,),
@@ -54,7 +60,7 @@ def decode(v, x, previous):
         eq(x[k], previous[k])
     eq(x["x"][:128], previous["x"][:128])
     eq(x["trainLabel"], labels(v, x)["label"])
-    scores = x["scores"].reshape(128, 8, 2, 8, 8, 8).swapaxes(1, 2)
+    scores = x["scores"].reshape(128, 8, 2, 8, 8).swapaxes(1, 2)
     eq(scores[:, 0, :, 7], scores[:, 1, :, 7])
     eq(scores[..., 0, :], scores[..., 5, :])
     eq(scores[..., 0, :], scores[..., 3, :])

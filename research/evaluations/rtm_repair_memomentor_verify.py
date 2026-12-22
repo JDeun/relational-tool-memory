@@ -23,7 +23,7 @@ def report():
         audit(d, x, h, j)
         eq(
             h["scores"][j],
-            x["scores"].reshape(128, 8, 2, 8, 8, 8).transpose(0, 2, 1, 3, 4, 5),
+            x["scores"].reshape(128, 8, 2, 8, 8).transpose(0, 2, 1, 3, 4),
         )
         eq(x["scores"][:, :, 0], x["scores"][:, :, 5])
     group, kind, t = panel(d, en, ko)

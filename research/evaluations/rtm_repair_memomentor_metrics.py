@@ -7,9 +7,9 @@ from rtm_repair_memosplit_metrics import interference
 __all__ = ("interference", "metrics")
 
 
-def _interval(wins, group):
+def _interval(wins, group, seed):
     families = wins[:, group.argsort()].reshape(2, 16, 8, 34).sum(2, dtype=np.int64)
-    draw = np.random.default_rng(823004).integers(8, size=(4096, 2, 8))
+    draw = np.random.default_rng(seed).integers(8, size=(4096, 2, 8))
     draw[:, 1] += 8
     weights = np.zeros((4096, 16), dtype=np.int64)
     np.add.at(weights, (np.arange(4096)[:, None], draw.reshape(4096, 16)), 1)
@@ -18,14 +18,14 @@ def _interval(wins, group):
     return np.quantile(gains, (0.025, 0.975), axis=1).transpose(1, 2, 0)
 
 
-def metrics(actions, target, keep, group, restored, general):
+def metrics(actions, target, keep, group, restored, general, *, seed=823004):
     """Return the action criteria. The caller separately checks rule selection."""
     _validate(actions, target, keep, group, restored, general)
     hit = (actions == target[None, ..., None]) & keep[..., None]
     wins = hit.sum(axis=2) == 7
     counts = wins.sum(axis=1, dtype=np.int64)
     slot, no_check, direct = wins[..., 0], wins[..., 7], wins[..., 10]
-    interval = _interval(wins, group)
+    interval = _interval(wins, group, seed)
     # The prior reader occupies column 1 and contrast 3. Its gate is the
     # eight-sentence action improvement over the earlier fit without rule labels.
     gain = _lead(counts)

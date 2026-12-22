@@ -35,7 +35,7 @@ def _validate(scores, reply, target, keep, actions, group, states):
         raise ValueError("Each wording must contain every canonical state once")
 
 
-def routing(scores, reply, target, keep, actions, group, states):
+def routing(scores, reply, target, keep, actions, group, states, *, seed=823004):
     """Match seven retained truths to signed predicates in presentation order."""
     _validate(scores, reply, target, keep, actions, group, states)
     q = states >= 4
@@ -66,7 +66,7 @@ def routing(scores, reply, target, keep, actions, group, states):
     pair = np.stack((selected, correct), axis=-1).astype(np.int64)
     gains = pair[:, :, 0] - pair[:, :, 1]
     family = gains[:, group.argsort()].reshape(2, 16, 8, 2).sum(axis=2)
-    draws = np.random.default_rng(823004).integers(8, size=(4096, 2, 8))
+    draws = np.random.default_rng(seed).integers(8, size=(4096, 2, 8))
     draws[:, 1] += 8
     samples = family[:, draws.reshape(4096, 16)].sum(axis=2) / 128
     interval = np.quantile(samples, (0.025, 0.975), axis=1).transpose(1, 2, 0)
@@ -84,7 +84,7 @@ def routing(scores, reply, target, keep, actions, group, states):
     }
 
 
-def replay(scores, reply, target, keep, actions, group, states):
+def replay(scores, reply, target, keep, actions, group, states, *, seed=823004):
     """Replay with explicit truth-table masks and accumulated per-word counts."""
     _validate(scores, reply, target, keep, actions, group, states)
     # Bit i encodes the truth at canonical state i. The final positive rule
@@ -114,7 +114,7 @@ def replay(scores, reply, target, keep, actions, group, states):
         for metric, count in enumerate((right, outputs)):
             differences[m, i, metric] = int(count[0] == 7) - int(count[1] == 7)
 
-    draw = np.random.default_rng(823004).integers(8, size=(4096, 2, 8))
+    draw = np.random.default_rng(seed).integers(8, size=(4096, 2, 8))
     counts = np.column_stack(
         [(draw[:, g // 8] == g % 8).sum(axis=1) for g in range(16)]
     )
