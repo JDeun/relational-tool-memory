@@ -6,8 +6,8 @@ import rtm_repair_memogatelearn_score as development
 from rtm_repair_memoseparatecheck_score import _collisions
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7984"
-COMMIT = "COMMIT7984"
+LOCK = "28cd60aa933cfe3e82acfeb6d37a2dd73da0f404d5a6a7a79fe4a4636b2c5aee"
+COMMIT = "d260674bda06e7950f2b6673f4c120ee56e2ed04"
 DEST = src.file(7985, "score")
 
 

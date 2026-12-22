@@ -55845,3 +55845,21 @@ GB10에서 122.55초 동안 같은 기록과 후보를 평가했다. 실제 쓰�
 과거·최근 기록의 개별 쓰기를 각각 끈 결과와 두 경로 모두 유지한 결과를 저장했다. R7978의 세 회귀 규칙을 두 백본과 릿지에 각각 적용했다. 개별 판정은 전체 또는 두 차단 중 하나만 사용한다. 신뢰도 신호는 확인 후에도 유지하고, 값이 바뀌면 해당 관측 조합에 대해 고정한 차단을 적용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memogatehold_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7984-prefix-repair-memogatehold-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7984-prefix-repair-memogatehold-policy.npz)
+
+### R7985 새 도구에서 선택 차단의 이득이 재현되지 않았다
+
+고정한 R7984 판정으로 보면 전체 유지와 학습 선택은 Qwen 63.49%와 62.92%, Gemma 63.25%와 62.53%였다. 차이는 각각 −0.570%p와 −0.715%p로 Holm 보정 p값은 모두 0.3784였다. 선택 비율은 2.43%와 6.88%였다. 무작위 한 곳을 정확히 고친 뒤에도 선택이 전체 유지보다 0.53%p와 0.44%p 낮았다. 주 조건에서 대조 열두 개의 최고 평균은 Qwen 63.46%, Gemma 64.58%였다. 두 모델 모두 일반 문장 기준을 충족했고 선택 규칙은 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatehold_score.py) · [실험 정보](../research/results/rtm-autoresearch-7985-prefix-repair-memogatehold-score.json) · [원본 배열](../research/results/rtm-autoresearch-7985-prefix-repair-memogatehold-score.npz)
+
+### R7986 실제 반환값과 선택 판정을 다시 검산했다
+
+새 도구 두 위치와 두 버전에서 얻은 256개 반환값, 차단 조건, 관측이 같은 사례의 판정, 16개 분야별 점수와 다중 비교를 별도로 확인했다. 판독 선택에는 외부 회귀와 세 후보 판독이 필요하다. 이번 결과로 선택 차단이 항상 해롭다고 결론 내릴 수는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatehold_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7986-prefix-repair-memogatehold-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7986-prefix-repair-memogatehold-verify.npz)
+
+### R7987 같은 관측을 주는 버전 이력을 묶었다
+
+두 구현이 한 위치에서 같은 값을 반환하는 32개 도구에서 관측 순서를 바꿔도 실제로 구분할 수 있는 이력은 순서마다 두 가지다. 나머지 32개는 네 가지다. 목표 위치의 반환값은 묶는 기준에서 제외했다. 사전 등록한 계산에서 각 묶음의 질량을 합한 뒤 같은 쓰기 선택 하나만 허용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatebound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7987-prefix-repair-memogatebound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7987-prefix-repair-memogatebound-policy.npz)
