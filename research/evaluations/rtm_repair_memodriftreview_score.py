@@ -6,8 +6,8 @@ from rtm_repair_memodriftreview_filter import revise
 from rtm_repair_memodriftreview_metrics import evaluate
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8113"
-COMMIT = "COMMIT8113"
+LOCK = "9d6b3787d4b350102ec3b6473dcf071b1eefcb4edda13d82402905b2a85aec24"
+COMMIT = "c209826effc9cf591c234d8353edbd08e63c38a8"
 DEST = p.file(8114, "score")
 
 

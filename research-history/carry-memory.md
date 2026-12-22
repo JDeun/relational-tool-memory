@@ -12840,6 +12840,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8113-오류율이-다른-네-기록-중-원본을-확인할-위치를-먼저-골랐다)에서 입력과 검증 범위를 확인한다.
 
+## R8108 기억을 뒤집어 편향을 줄였지만 기록과 요청을 함께 연결한 직접 계산이 더 좋았다
+
+[실험 기록](experience-trust-followup.md#r8108-기억을-뒤집어-편향을-줄였지만-기록과-요청을-함께-연결한-직접-계산이-더-좋았다)에서 입력과 검증 범위를 확인한다.
+
+## R8109 각 기록의 변경 방향에서 정답을 재구성해 19개 방식을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8109-각-기록의-변경-방향에서-정답을-재구성해-19개-방식을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8111 확인 대상을 선택한 효과는 두 모델에 있었지만 내부 방식이 직접 계산에 미치지 못했다
+
+[실험 기록](experience-trust-followup.md#r8111-확인-대상을-선택한-효과는-두-모델에-있었지만-내부-방식이-직접-계산에-미치지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8112 관측 이력만으로 두 서비스와 원인의 16개 조합을 추적해 재검산했다
+
+[실험 기록](experience-trust-followup.md#r8112-관측-이력만으로-두-서비스와-원인의-16개-조합을-추적해-재검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8114 원본 대조로 오류를 줄였으나 최신 위치 확인과 차이가 없었다
+
+[실험 기록](experience-trust-followup.md#r8114-원본-대조로-오류를-줄였으나-최신-위치-확인과-차이가-없었다)에서 입력과 검증 범위를 확인한다.
+
+## R8115 실제 비트열을 열거하고 선택한 원본 하나로만 조건화해 재검산했다
+
+[실험 기록](experience-trust-followup.md#r8115-실제-비트열을-열거하고-선택한-원본-하나로만-조건화해-재검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8116 도중에 신뢰도 표지의 의미가 뒤집히는 조건과 고정된 조건을 구분했다
+
+[실험 기록](experience-trust-followup.md#r8116-도중에-신뢰도-표지의-의미가-뒤집히는-조건과-고정된-조건을-구분했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16345,6 +16373,13 @@ python research/evaluations/rtm_repair_memodriftpair_data.py
 python research/evaluations/rtm_repair_memodriftpair_policy.py
 python research/evaluations/rtm_repair_memodriftprobe_policy.py
 python research/evaluations/rtm_repair_memodriftreview_policy.py
+python research/evaluations/rtm_repair_memodriftpair_score.py
+python research/evaluations/rtm_repair_memodriftpair_verify.py
+python research/evaluations/rtm_repair_memodriftprobe_score.py
+python research/evaluations/rtm_repair_memodriftprobe_verify.py
+python research/evaluations/rtm_repair_memodriftreview_score.py
+python research/evaluations/rtm_repair_memodriftreview_verify.py
+python research/evaluations/rtm_repair_memodrifttrust_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

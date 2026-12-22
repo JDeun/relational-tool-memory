@@ -56849,3 +56849,45 @@ R8111에서는 두 방식 모두 관측한 비트를 무시한 적이 없었다.
 확률 모형은 두 서비스와 변화 원인에 기록 해석 가설 두 가지를 더한 결합분포를 사용한다. 해석이 매 시점 1/16 확률로 뒤집힐 수 있는 방식이 주 후보다. 비교는 해석 고정 가설을 학습하는 방식, 공개 표지를 무조건 믿는 방식, 오류율을 1/4로 보는 방식, 주 후보에서 사후 원본 대조를 사용하지 않는 방식, 주 후보에서 현재 보고된 비트와 일치하는 상태만 허용하는 방식, 확인한 기록만 덮어쓰는 방식이다. 마지막 방식도 사후에 정확한 비트가 들어오면 해당 위치를 고친다. 원본 대조는 현재 관측의 참 비트에 조건화해 기록 해석의 증거까지 남긴다. 선택 상태는 최빈값이며 1e-12 이내 동률은 작은 번호를 고른다. 강제 채택 대조는 행동만 바꾸고 다음 시점에는 주 후보와 같은 확률 상태로 돌아간다.
 
 주 판정은 해석이 바뀌는 묶음에서 두 상태 동시 적중률을 기준으로 한다. 표지 신뢰 및 강제 채택보다 각각 1%p 이상 높고, 원본 대조를 쓰지 않는 방식보다 1%p 이상 높아야 하며 세 차이의 95% 하한이 양수여야 한다. 관측 비트를 거부한 횟수, 그중 옳았던 비율, 다음에 같은 서비스를 다시 확인할 때의 채택률, 전환 전후 해석 가설의 적중률과 고정 가설 대비 차이를 함께 본다. 같은 주 후보 상태에서 R8107의 행동 19가지를 비교한다. 내부 이득은 주 판정과 두 모델에서 모두 내부 차분의 두 요청 동시 적중률이 가장 강한 직접 계산·쓰기 제거·외부 투영보다 각각 2%p 이상 높고 각 하한이 양수여야 한다. 시드 811602로 32쌍 단위 4,096회 재표집하며 최선 대조는 매번 다시 고른다. 거부가 일부 발생해도 네 번의 원본으로 신뢰도 표지의 전환을 빨리 학습하기는 어려울 것으로 예상한다.
+
+### R8108 기억을 뒤집어 편향을 줄였지만 기록과 요청을 함께 연결한 직접 계산이 더 좋았다
+
+네 경우의 두 수량을 모두 맞힌 서비스 쌍은 내부 원점수에서 Qwen 0쌍, Gemma 13쌍이었다. 기억만 뒤집어 얻은 점수 차를 쓰면 14쌍과 19쌍이었다. 두 모델 모두 같은 답을 요구한 128건은 전부 맞혔다. 다른 답을 요구하면 90건과 102건에 그쳤다. 최강 직접 계산은 두 모델 모두 31/32쌍을 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftpair_score.py) · [실험 정보](../research/results/rtm-autoresearch-8108-prefix-repair-memodriftpair-score.json) · [원본 배열](../research/results/rtm-autoresearch-8108-prefix-repair-memodriftpair-score.npz)
+
+### R8109 각 기록의 변경 방향에서 정답을 재구성해 19개 방식을 검산했다
+
+32쌍을 네 변화 조건 및 두 기록 순서로 다시 읽어 실제 승인과 최적 수량을 확인했다. 내부 반전 후 두 모델에서 512행 전체의 점수가 복원됐다. 직접 최고점과의 차이는 Qwen −53.13%p, Gemma −37.50%p였다. 두 모델 모두 작동 및 내부 고유 이득 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftpair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8109-prefix-repair-memodriftpair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8109-prefix-repair-memodriftpair-verify.npz)
+
+### R8111 확인 대상을 선택한 효과는 두 모델에 있었지만 내부 방식이 직접 계산에 미치지 못했다
+
+같은 시점의 두 요청을 모두 맞힌 횟수는 3,072번 중 Qwen 교대 1,190번에서 능동 1,417번, Gemma 1,241번에서 1,535번으로 늘었다. 능동 확인에 최신 기록만 쓰면 각각 1,319번과 1,405번이었다. 주 개선 기준은 통과했다. 같은 확인으로 직접 계산은 각각 1,770번과 1,760번을 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-8111-prefix-repair-memodriftprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-8111-prefix-repair-memodriftprobe-score.npz)
+
+### R8112 관측 이력만으로 두 서비스와 원인의 16개 조합을 추적해 재검산했다
+
+두 선택의 위치가 다른 경우는 1,478번이었다. 두 선택기 모두 관측한 서비스의 비트를 거부한 적이 없다. 개선에는 보지 못한 서비스의 변화 추정도 포함된다. 기록 자체의 거부와 재채택은 별도 검증이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8112-prefix-repair-memodriftprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8112-prefix-repair-memodriftprobe-verify.npz)
+
+### R8114 원본 대조로 오류를 줄였으나 최신 위치 확인과 차이가 없었다
+
+두 서비스 상태를 함께 맞힌 경로는 1,024개 중 미확인 603, 기대값 선택 665, 최신 668, 공시 오류율 660, 무작위 623개다. 마지막 위치를 고른 경우가 898개였다. 최강 동일 예산 대조보다 3개 낮아 위치 선택 우위 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftreview_score.py) · [실험 정보](../research/results/rtm-autoresearch-8114-prefix-repair-memodriftreview-score.json) · [원본 배열](../research/results/rtm-autoresearch-8114-prefix-repair-memodriftreview-score.npz)
+
+### R8115 실제 비트열을 열거하고 선택한 원본 하나로만 조건화해 재검산했다
+
+네 관측의 가능한 원본 비트열을 다시 계산했다. 원본 조회를 한 위치에서만 허용한 뒤 최종 상태를 갱신했다. 모델별 두 수량 동시 정답은 기대값 선택 후 Qwen 527건, Gemma 586건이다. 직접 계산은 각각 654건과 657건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftreview_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8115-prefix-repair-memodriftreview-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8115-prefix-repair-memodriftreview-verify.npz)
+
+### R8116 도중에 신뢰도 표지의 의미가 뒤집히는 조건과 고정된 조건을 구분했다
+
+두 묶음에 새 경로를 각각 128개 구성했다. 6,144번 확인하고 각 시점의 예측 이후 정해진 네 번만 해당 원본을 공개한다. 7개 갱신 방식이 같은 관측을 쓴다. 표지의 실제 의미와 전환 지점은 제공하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodrifttrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8116-prefix-repair-memodrifttrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8116-prefix-repair-memodrifttrust-policy.npz)
