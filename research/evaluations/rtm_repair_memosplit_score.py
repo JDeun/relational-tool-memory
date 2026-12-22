@@ -9,11 +9,11 @@ from rtm_repair_memosplit_metrics import interference, metrics
 from rtm_repair_memotutor_policy import DEST as THIRD
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8218"
-FOURTH_LOCK = "CHECK8227"
-THIRD_LOCK = "CHECK8224"
-SECOND_LOCK = "CHECK8221"
-COMMIT = "COMMIT8218"
+LOCK = "f03d74e0f818bcd4a828c6cbd861ccd6d5fd8b58b61901e9a12a2f1b3070b60c"
+FOURTH_LOCK = "39674b0f1d7f7185ad5f247119f86d09f86a7bacaeb490b2a801898406423229"
+THIRD_LOCK = "8798d3aa97e4fcceff6c23b7092a0f49a52f13197f33067e5ae92381948f8c8c"
+SECOND_LOCK = "773b1187feb51162d4049943913599d73b2b0a41ff76eeffeef9ef86431449e9"
+COMMIT = "f675ca17967dc9562aecdc79f4a4f4a69a605546"
 DEST = p.file(8219, "score")
 
 

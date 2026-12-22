@@ -3,8 +3,8 @@
 import numpy as np
 import rtm_repair_memofreshaudit_policy as p
 
-LOCK = "LOCK8227"
-COMMIT = "COMMIT8227"
+LOCK = "39674b0f1d7f7185ad5f247119f86d09f86a7bacaeb490b2a801898406423229"
+COMMIT = "f675ca17967dc9562aecdc79f4a4f4a69a605546"
 io, PINS = p.io, p.PINS
 DEST = p.file(8228, "score")
 

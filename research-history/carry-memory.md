@@ -13260,6 +13260,66 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8214-확인-보고가-어느-쪽이든-다른-경험으로-바꿀지-정하는-규칙과-직접-사후-최대-규칙이-일치했다)에서 입력과 검증 범위를 확인한다.
 
+## R8215 확인한 상황을 학습 손실에서 제외하고 여덟 규칙의 유사도를 분리했다
+
+[실험 기록](experience-trust-followup.md#r8215-확인한-상황을-학습-손실에서-제외하고-여덟-규칙의-유사도를-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R8216 Qwen의 중간층과 출력단에서 같은 후보를 별도로 학습했다
+
+[실험 기록](experience-trust-followup.md#r8216-qwen의-중간층과-출력단에서-같은-후보를-별도로-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R8217 Gemma에서도 같은 확인과 질의 대조를 실행했다
+
+[실험 기록](experience-trust-followup.md#r8217-gemma에서도-같은-확인과-질의-대조를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8218 두 응답과 확인 생략의 행동을 먼저 고정했다
+
+[실험 기록](experience-trust-followup.md#r8218-두-응답과-확인-생략의-행동을-먼저-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8219 선택과 판독을 내부에서 함께 학습한 방식은 실패했다
+
+[실험 기록](experience-trust-followup.md#r8219-선택과-판독을-내부에서-함께-학습한-방식은-실패했다)에서 입력과 검증 범위를 확인한다.
+
+## R8220 학습 입력과 두 응답의 예측을 독립적으로 검산했다
+
+[실험 기록](experience-trust-followup.md#r8220-학습-입력과-두-응답의-예측을-독립적으로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8221 확인 결과를 보기 전에 32건의 확인 우선순위를 고정했다
+
+[실험 기록](experience-trust-followup.md#r8221-확인-결과를-보기-전에-32건의-확인-우선순위를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8222 확인 32건의 배정을 바꿔도 내부 성공률이 개선되지 않았다
+
+[실험 기록](experience-trust-followup.md#r8222-확인-32건의-배정을-바꿔도-내부-성공률이-개선되지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R8223 재표집마다 확인 예산을 다시 배정했다
+
+[실험 기록](experience-trust-followup.md#r8223-재표집마다-확인-예산을-다시-배정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8224 작은 판독기의 학습에서 관계 선택과 결과 판독 신호를 분리했다
+
+[실험 기록](experience-trust-followup.md#r8224-작은-판독기의-학습에서-관계-선택과-결과-판독-신호를-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R8225 보조 손실이 있는 직접 판독기는 확인을 활용했지만 직접 최고를 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8225-보조-손실이-있는-직접-판독기는-확인을-활용했지만-직접-최고를-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8226 작은 판독기의 가중치와 판정 경로를 재구성했다
+
+[실험 기록](experience-trust-followup.md#r8226-작은-판독기의-가중치와-판정-경로를-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R8227 점검을 언제 했는지에 따라 여섯 가지 확인 정책을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8227-점검을-언제-했는지에-따라-여섯-가지-확인-정책을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8228 출처가 바뀌면 지금 확인한 예시가 직접 계산에 도움이 됐다
+
+[실험 기록](experience-trust-followup.md#r8228-출처가-바뀌면-지금-확인한-예시가-직접-계산에-도움이-됐다)에서 입력과 검증 범위를 확인한다.
+
+## R8229 출처 전환과 점검 기록의 모든 경우를 독립적으로 열거했다
+
+[실험 기록](experience-trust-followup.md#r8229-출처-전환과-점검-기록의-모든-경우를-독립적으로-열거했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16870,6 +16930,21 @@ python research/evaluations/rtm_repair_memogapcheck_score.py
 python research/evaluations/rtm_repair_memogapcheck_verify.py
 python research/evaluations/rtm_repair_memobitloss_score.py
 python research/evaluations/rtm_repair_memobitloss_verify.py
+python research/evaluations/rtm_repair_memosplit_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memosplit_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOSPLIT_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memosplit_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOSPLIT_GEMMA_OUT"
+python research/evaluations/rtm_repair_memosplit_policy.py
+python research/evaluations/rtm_repair_memosplit_score.py
+python research/evaluations/rtm_repair_memosplit_verify.py
+python research/evaluations/rtm_repair_memobudgetask_policy.py
+python research/evaluations/rtm_repair_memobudgetask_score.py
+python research/evaluations/rtm_repair_memobudgetask_verify.py
+python research/evaluations/rtm_repair_memotutor_policy.py
+python research/evaluations/rtm_repair_memotutor_score.py
+python research/evaluations/rtm_repair_memotutor_verify.py
+python research/evaluations/rtm_repair_memofreshaudit_policy.py
+python research/evaluations/rtm_repair_memofreshaudit_score.py
+python research/evaluations/rtm_repair_memofreshaudit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

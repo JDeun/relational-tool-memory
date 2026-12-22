@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memotutor_policy as p
 from rtm_repair_memodispute_score import outcomes
 
-LOCK = "LOCK8224"
-COMMIT = "COMMIT8224"
+LOCK = "8798d3aa97e4fcceff6c23b7092a0f49a52f13197f33067e5ae92381948f8c8c"
+COMMIT = "f675ca17967dc9562aecdc79f4a4f4a69a605546"
 io, PINS = p.io, p.PINS
 DEST = p.file(8225, "score")
 

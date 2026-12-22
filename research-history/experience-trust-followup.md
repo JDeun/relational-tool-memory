@@ -57739,3 +57739,93 @@ R8215의 관측을 이용한다. 새 응답을 보거나 사용하기 전에 읽
 ### R8215~8229 채점 전 문장 검토와 보조 분석
 
 평가 결과를 열기 전에 문장 검토에서 영어 1·2·5·7번째 표현군과 한국어 첫 표현군의 일곱 번째 문장을 표시했다. 두 승인 상태의 변화 여부가 일치하는 조건에서 선택 의문문이나 두 서비스가 바뀐 방향까지 같아야 한다는 해석이 가능하다. 문장과 주 판정은 변경하지 않는다. [보조 분석](../research/evaluations/rtm_repair_memosplit_slices.py)에서 다섯 문장을 제외한 완전 정답 수를 표시한다. 또한 194개 매개변수의 직접 판독기에서 가장 높은 주의 점수의 규칙과 실제 답이 일치하는지 분리한다. 이 분석은 새 독립 시험으로 세지 않는다.
+
+### R8215 확인한 상황을 학습 손실에서 제외하고 여덟 규칙의 유사도를 분리했다
+
+학습 문장 128개에서 같은 표현군을 검색에서 제외했다. 새 평가 문장 128개에는 규칙 번호, 평가 정답과 평가 표현군을 넘기지 않았다. 확인에 쓴 128개 상태를 제외한 896개 학습 판단만 손실에 사용한다. [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/f256cc4407eb2e799a8540345223a4f385f24197)
+
+[계산 코드](../research/evaluations/rtm_repair_memosplit_data.py) · [실험 정보](../research/results/rtm-autoresearch-8215-prefix-repair-memosplit-data.json) · [원본 배열](../research/results/rtm-autoresearch-8215-prefix-repair-memosplit-data.npz)
+
+### R8216 Qwen의 중간층과 출력단에서 같은 후보를 별도로 학습했다
+
+GB10의 동결 Qwen3.5-0.8B-Base에 32,938개 매개변수를 두고 내부, 유사도 없이 재학습, 출력단에서 질의의 세 조건을 같은 초기값과 128단계 순서로 학습했다. 내부의 유사도 계수와 확인 계수는 각각 0.49466, 0.04770이었다. 응답 전환과 복원 및 일반 문장 검사를 포함해 647.39초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosplit_run.py) · [실험 정보](../research/results/rtm-autoresearch-8216-prefix-repair-memosplit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8216-prefix-repair-memosplit-qwen.npz)
+
+### R8217 Gemma에서도 같은 확인과 질의 대조를 실행했다
+
+GB10의 Gemma 4 E2B에 조건별 49,322개 매개변수를 학습했다. 내부의 유사도 계수와 확인 계수는 0.71202, −0.35437이었다. 확인 계수는 6을 곱해 후보 점수에 반영된다. 계수의 부호로만 최종 행동을 알 수 없다. 전체 540.59초가 걸렸다. 두 모델의 기록은 전송 전후 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosplit_run.py) · [실험 정보](../research/results/rtm-autoresearch-8217-prefix-repair-memosplit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8217-prefix-repair-memosplit-gemma.npz)
+
+### R8218 두 응답과 확인 생략의 행동을 먼저 고정했다
+
+내부, 별도 학습 두 조건, 요소별 제거, 복원, 쓰기 끔 및 직접 계산 24개의 예측을 저장했다. 같은 모델 안에서 진단 상태를 고정하고 직접 계산을 포함해 확인 응답의 두 경우를 모두 기록했다. R8221·8224·8227까지 [동시에 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/f675ca17967dc9562aecdc79f4a4f4a69a605546)에는 채점 결과가 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosplit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8218-prefix-repair-memosplit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8218-prefix-repair-memosplit-policy.npz)
+
+### R8219 선택과 판독을 내부에서 함께 학습한 방식은 실패했다
+
+한 문장마다 로컬 승인·수량 검사를 실행하고 나머지 일곱 판단을 모두 맞힌 문장을 셌다. Qwen과 Gemma의 내부는 각각 2개와 4개, 출력단은 7개와 45개, 직접 최고는 114개와 115개였다. 응답을 반대로 전달하면 내부가 개별 판단 896개 중 각각 1개와 36개만 바꿨다. 개선, 교정, 내부 우위, 무관한 쓰기의 일반 문장 보존 기준을 모두 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosplit_score.py) · [실험 정보](../research/results/rtm-autoresearch-8219-prefix-repair-memosplit-score.json) · [원본 배열](../research/results/rtm-autoresearch-8219-prefix-repair-memosplit-score.npz)
+
+### R8220 학습 입력과 두 응답의 예측을 독립적으로 검산했다
+
+관측 상태, 학습 정답 제외, 유사도, 직접 계산과 내부 예측 및 신뢰구간을 다시 대조했다. 응답을 되돌린 로짓과 쓰기 끔 일반 문장 로짓은 두 모델에서 정확히 복원됐다. 무관한 쓰기를 강제하면 일반 문장 120개에서 각각 2개와 5개의 첫 토큰 1위가 바뀌었다. 모호한 다섯 문장을 빼도 내부 2개와 4개, 직접 최고 109개와 110개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosplit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8220-prefix-repair-memosplit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8220-prefix-repair-memosplit-verify.npz)
+
+### R8221 확인 결과를 보기 전에 32건의 확인 우선순위를 고정했다
+
+두 응답 집합에서 각각 가장 큰 후보 확률을 고른 뒤 작은 쪽을 확인의 예상 이득으로 삼았다. 응답 균형, 가장 강한 두 후보의 확률 차이, 무작위와 비교한다. [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/7e722be8c61fa2b91d484ccea96ee6f6088f8598)
+
+[계산 코드](../research/evaluations/rtm_repair_memobudgetask_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8221-prefix-repair-memobudgetask-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8221-prefix-repair-memobudgetask-policy.npz)
+
+### R8222 확인 32건의 배정을 바꿔도 내부 성공률이 개선되지 않았다
+
+확인이 정확할 때 예상 이득 순서로 확인하면 내부에서 Qwen 2개, Gemma 1개를 맞혔다. 두 후보의 확률 차이가 작은 쪽부터 확인한 최근접 직접식은 98개와 101개를 맞혔다. 25%의 응답 오류를 넣은 기댓값에서도 내부 우위가 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobudgetask_score.py) · [실험 정보](../research/results/rtm-autoresearch-8222-prefix-repair-memobudgetask-score.json) · [원본 배열](../research/results/rtm-autoresearch-8222-prefix-repair-memobudgetask-score.npz)
+
+### R8223 재표집마다 확인 예산을 다시 배정했다
+
+반복된 사례를 별개 요청으로 세어 32건을 골랐다. 세 순위와 균일 배정의 정확한 기댓값, 두 오류 조건 및 직접 대조 96개 조합의 재선택이 독립 구현과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobudgetask_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8223-prefix-repair-memobudgetask-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8223-prefix-repair-memobudgetask-verify.npz)
+
+### R8224 작은 판독기의 학습에서 관계 선택과 결과 판독 신호를 분리했다
+
+194개 매개변수의 직접 판독기에서 두 추가 손실의 네 조합을 초기값 다섯 개로 학습했다. 확인에 쓴 상태를 제외한 학습 정답 일곱 개로 정답 후보를 복원한다. 평가 응답은 모르는 상태에서 세 분기의 예측을 저장했다. [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/35589cb71bc0e56ecac69539a08aadfbbccc0418)
+
+[계산 코드](../research/evaluations/rtm_repair_memotutor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8224-prefix-repair-memotutor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8224-prefix-repair-memotutor-policy.npz)
+
+### R8225 보조 손실이 있는 직접 판독기는 확인을 활용했지만 직접 최고를 넘지 못했다
+
+두 손실을 모두 쓰면 Qwen 표현에서 72.19%에서 87.50%, Gemma 표현에서 70.31%에서 89.22%로 올랐다. 차이의 95% 구간은 각각 +11.88~+18.59%p, +16.41~+21.09%p다. 한 손실만 쓴 경우를 모두 앞서지 못해 개선 기준은 미통과다. 확인 응답 활용만 두 표현에서 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotutor_score.py) · [실험 정보](../research/results/rtm-autoresearch-8225-prefix-repair-memotutor-score.json) · [원본 배열](../research/results/rtm-autoresearch-8225-prefix-repair-memotutor-score.npz)
+
+### R8226 작은 판독기의 가중치와 판정 경로를 재구성했다
+
+저장한 가중치로 후보별 값을 다시 계산했다. 규칙 선택, 각 초기값에서의 완전 정답 수, 내부와 직접 대조 및 신뢰구간이 일치했다. 정답 후보를 고른 경우에도 최종 일곱 판단에서 틀린 문장이 두 손실을 함께 쓰면 평균 2.0개와 0.8개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotutor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8226-prefix-repair-memotutor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8226-prefix-repair-memotutor-verify.npz)
+
+### R8227 점검을 언제 했는지에 따라 여섯 가지 확인 정책을 고정했다
+
+지난 점검 세 건과 현재 한 건을 결합하고 출처가 바뀔 확률을 반영하는 조건과 무시하는 조건 등을 비교한다. 과거 네 건과 현재 네 건 대조도 둔다. [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/93d34f628b0864c0ec3a990774e49e93194965d4)
+
+[계산 코드](../research/evaluations/rtm_repair_memofreshaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8227-prefix-repair-memofreshaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8227-prefix-repair-memofreshaudit-policy.npz)
+
+### R8228 출처가 바뀌면 지금 확인한 예시가 직접 계산에 도움이 됐다
+
+전환 확률 50%에서 지난 점검 세 건과 현재 한 건을 합칠 때 전환을 무시하거나 반영한 최근접 직접식은 Qwen 51.75%와 73.03%, Gemma 52.34%와 73.67%였다. 현재 네 건을 점검하면 각각 79.38%와 80.12%였다. 외부 정책을 바꿔도 내부 방식은 두 환경 모두 채택 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofreshaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-8228-prefix-repair-memofreshaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-8228-prefix-repair-memofreshaudit-score.npz)
+
+### R8229 출처 전환과 점검 기록의 모든 경우를 독립적으로 열거했다
+
+점검 네 건의 16개 결과와 출처 상태의 네 조합을 적분했다. 전환 확률 2%에서 과거 세 건과 현재 한 건을 쓰는 두 판단 규칙은 모든 점검 결과에서 같았다. 전환 확률 50%에서 과거 네 건만 쓰면 늘 보류했다. 예측 확률, 재표집 구간과 144개 직접 조합의 재선택을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofreshaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8229-prefix-repair-memofreshaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8229-prefix-repair-memofreshaudit-verify.npz)
