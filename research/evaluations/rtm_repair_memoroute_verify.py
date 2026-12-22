@@ -33,7 +33,16 @@ def _hidden(h):
     if (norm == 0).any():
         raise ValueError("Zero paired hidden state")
     train, test = x / norm
-    return _ridge(train @ train.T, test @ train.T).reshape(_SHAPE)
+    # Check the two multiplication orders before comparing the frozen margins.
+    gram = train @ train.T
+    cross_first = _ridge(gram, test @ train.T)
+    dual = np.linalg.solve(
+        gram + np.eye(len(train)) * 0.01, np.resize([-1.0, 1.0], len(train))
+    )
+    weight_first = test @ (train.T @ dual)
+    np.testing.assert_array_equal(cross_first > _GATE, weight_first > _GATE)
+    np.testing.assert_allclose(cross_first, weight_first, atol=1e-10, rtol=0)
+    return weight_first.reshape(_SHAPE)
 
 
 def _grams(phrase):

@@ -5,8 +5,8 @@ import rtm_repair_memoroute_policy as p
 from rtm_repair_keycluster_score import holm
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7466"
-COMMIT = "COMMIT7466"
+LOCK = "4068042042292a3c435b8a957147670b9f6ccfb61c9561906792f078a7db3a2c"
+COMMIT = "7deecc88125a3c61bb58f94a3f853cf3b79efaf7"
 DEST = src.file(7467, "score")
 
 

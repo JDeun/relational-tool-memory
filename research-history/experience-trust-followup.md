@@ -51477,3 +51477,15 @@ GB10에서 263,584토큰을 처리했다. 각 표시의 편집 전 마지막 MLP
 과거 32쌍에서만 두 표시의 평균 내부 상태로 선형 판별기를 학습했다. 문자 빈도 비교는 서로 다른 지시문 16개로 적합했다. 같은 정규화 계수라도 훈련 행 수가 달라 실질 정규화 강도까지 같지는 않다. 채점 전 각 모델의 계수와 새 지시문의 점수, 32쌍의 두 세계에서 내린 선택을 보존했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7466-prefix-repair-memoroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7466-prefix-repair-memoroute-policy.npz)
+
+### R7467 Qwen은 85.16%, Gemma는 62.11%의 질문에서 필요한 출처를 골랐다
+
+Qwen의 출처 판별은 영어 87.30%, 한국어 83.01%였다. 자동 선택 후 최종 정답률 68.46%는 항상 사용 61.77%보다 높았고 보정 양측 p는 0.00733이었다. 차단 62.60%와의 비교는 0.09375였다. 같은 판별에 직접 계산하면 75.49%였고 내부가 더 낮은 방향의 차이였다. Gemma는 영어 66.41%, 한국어 57.81%로 출처를 골랐다. 최종 정답률은 64.89%로 차단 66.31%, 항상 사용 61.77%, 동일 판별 후 직접 계산 71.00%였다. 두 모델 모두 F를 요구할 때 항상 사용의 이득을 90% 보존하지 못했다. 두 사전 판정 모두 보류한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoroute_score.py) · [실험 정보](../research/results/rtm-autoresearch-7467-prefix-repair-memoroute-score.json) · [원본 배열](../research/results/rtm-autoresearch-7467-prefix-repair-memoroute-score.npz)
+
+### R7468 두 계산 순서에서 출처 판단과 여덟 방식의 답을 검산했다
+
+처음에는 릿지 행렬 곱 순서에 따른 최대 8.85×10⁻¹² 차이로 내부 점수 비교의 10⁻¹² 허용 오차를 넘었다. 가장 가까운 판별 경계까지 거리는 0.000579였다. 원래 순서로 계산한 저장 점수 비교는 기존 허용 오차로 유지하고 다른 순서와는 10⁻¹⁰ 이내 및 이진 판단 완전 일치를 함께 검사했다. 출처와 보기에 대한 결정 변경은 0건이다. 점수·정답·채택 기준은 변경하지 않았다. 정수 합 분포를 별도로 구성해 여섯 개의 양측 보정값을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7468-prefix-repair-memoroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7468-prefix-repair-memoroute-verify.npz)
