@@ -5,8 +5,8 @@ import rtm_repair_memolearn_policy as p
 from rtm_repair_keycluster_score import holm, tail
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7450"
-COMMIT = "COMMIT7450"
+LOCK = "576ceb36558083de8e872c3a8def6e9307c04005b87e270957ae5ddc9ee7950d"
+COMMIT = "79c39d852f199f565e26d5e35b143a86df2cbefc"
 DEST = src.file(7451, "score")
 
 

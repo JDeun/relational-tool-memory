@@ -6,8 +6,8 @@ from rtm_repair_memorecheck_score import probabilities, weights
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7454, "score")
-LOCK = "LOCK7453"
-COMMIT = "COMMIT7453"
+LOCK = "260a195e1c4a32dc9d7179a527ef8e4c05cc25b5645dd58887419bd50573ca0a"
+COMMIT = "79c39d852f199f565e26d5e35b143a86df2cbefc"
 
 
 def allocate(change, similarity):

@@ -10208,6 +10208,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7453-과거를-가릴-때-답이-변하는지와-재실행-전-판독을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7451 새 함수에서 학습형 내부 결합은 86개와 90개를 맞혔다
+
+[실험 기록](experience-trust-followup.md#r7451-새-함수에서-학습형-내부-결합은-86개와-90개를-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R7452 원본에서 열 비교와 공통 연산 세 쌍의 묶음 민감도를 검산했다
+
+[실험 기록](experience-trust-followup.md#r7452-원본에서-열-비교와-공통-연산-세-쌍의-묶음-민감도를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7454 과거를 빼면 답이 바뀌는 입력부터 재실행하자 두 내부 판독의 정답률이 올랐다
+
+[실험 기록](experience-trust-followup.md#r7454-과거를-빼면-답이-바뀌는-입력부터-재실행하자-두-내부-판독의-정답률이-올랐다)에서 입력과 검증 범위를 확인한다.
+
+## R7455 오류를 찾은 횟수와 최종 판단을 고친 효과가 달랐다
+
+[실험 기록](experience-trust-followup.md#r7455-오류를-찾은-횟수와-최종-판단을-고친-효과가-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R7456 재실행 대상은 그대로 두고 응답의 세 가지 발생 방식을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7456-재실행-대상은-그대로-두고-응답의-세-가지-발생-방식을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13055,6 +13075,11 @@ python research/evaluations/rtm_repair_memolearn_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memolearn_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOLEARN_GEMMA_OUT"
 python research/evaluations/rtm_repair_memolearn_policy.py
 python research/evaluations/rtm_repair_memoinfluence_policy.py
+python research/evaluations/rtm_repair_memolearn_score.py
+python research/evaluations/rtm_repair_memolearn_verify.py
+python research/evaluations/rtm_repair_memoinfluence_score.py
+python research/evaluations/rtm_repair_memoinfluence_verify.py
+python research/evaluations/rtm_repair_memobounds_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

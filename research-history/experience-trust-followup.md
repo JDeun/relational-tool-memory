@@ -51355,3 +51355,33 @@ R7454의 정확한 재실행에서 과거를 빼면 답이 바뀌는 곳을 우�
 세 꼭짓점은 정확한 재실행, 항상 반대인 재실행, 두 번째 관측의 규칙을 반복하는 재실행이다. 세 경우의 결과를 위 확률로 가중한다. 독립 오류율 e가 0~20%, 복제 확률 c가 0~50%인 직사각형 전체에서 각 비교의 하한은 네 모서리에서 구할 수 있다. 두 변수 각각에 대해 다른 하나를 고정하면 일차식이기 때문이다. 복제가 없을 때는 기존 기록을 유지하는 방법과 비교해 모든 환경에서 손해가 없는 최대 e 및 평균에서만 손해가 없는 최대 e를 0~100% 구간에서 구한다.
 
 예측은 독립 오류 10%, 복제 없음에서 두 모델 모두 답 변화 우선의 평균이 무작위와 낮은 유사도 우선보다 높고, 전체 범위에서는 신뢰도가 높은 과거를 덮어써 손해가 날 수 있다는 것이다. 전체 범위에서 기존 두 비교와 과거 유지 모두에 내부 방식이 평균 1%p 이상 앞서고, 환경별 손실이 1%p 이내이며, 한 묶음씩 제외해도 평균 이득이 양수여야 일반적인 재확인 권고를 유지한다. 같은 계산을 직접 코사인에도 적용한다. 한 번의 재확인이 정말로 독립적인지 여부를 관측만으로 알아냈다는 주장은 하지 않는다.
+
+### R7451 새 함수에서 학습형 내부 결합은 86개와 90개를 맞혔다
+
+[결정과 가중치 고정](https://github.com/JDeun/relational-tool-memory/commit/79c39d852f199f565e26d5e35b143a86df2cbefc) 뒤 모델당 128개를 채점했다. 결과를 가리면 64개, 문자 예시는 66개와 71개, 고정 코사인은 112개, 직접 학습은 88개, 같은 크기 외부 판독은 88개와 90개다. 실제 선택의 차이는 내부와 외부 간 2개와 4개였다. 개별 경로를 끄면 93개와 92개로 올라 두 경로 결합의 이득을 뒷받침하지 않았다. 옛 기록만 잘못된 경우는 두 모델 모두 58개였다. R7435와 표본이 달라 이전 내부 복사 대비 개선 폭으로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolearn_score.py) · [실험 정보](../research/results/rtm-autoresearch-7451-prefix-repair-memolearn-score.json) · [원본 배열](../research/results/rtm-autoresearch-7451-prefix-repair-memolearn-score.npz)
+
+### R7452 원본에서 열 비교와 공통 연산 세 쌍의 묶음 민감도를 검산했다
+
+쌍별 부호를 뒤집는 단측 검정과 Holm 보정 뒤 내부 결합의 중립 대비 확률은 0.11972와 0.05311이었다. 세 종류의 공통 연산을 묶은 29단위에서는 0.11563과 0.04985였다. Gemma 중립 대조의 판정이 묶는 방식에 민감하다. 고정 계산·직접 학습·외부 판독 각각에 대한 우위는 두 집계에서 모두 지지되지 않았다. 물리적 개입·복원·일반 입력 경로의 일곱 검사는 두 모델에서 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolearn_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7452-prefix-repair-memolearn-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7452-prefix-repair-memolearn-verify.npz)
+
+### R7454 과거를 빼면 답이 바뀌는 입력부터 재실행하자 두 내부 판독의 정답률이 올랐다
+
+[예측과 검사 조건](https://github.com/JDeun/relational-tool-memory/commit/21b562691e0c04f173f93e4243a1ff6e118f65e3)을 먼저 정했다. 재실행이 정확한 아홉 모의 환경에서 여덟 건을 답 변화 순으로 고르면 Qwen 62.84%, Gemma 64.66%였다. 무작위보다 +1.43%p와 +1.22%p, 낮은 유사도 우선보다 +1.30%p와 +1.22%p다. 두 비교에서 환경별 최저 이득과 한 묶음 제외 뒤 평균 이득이 모두 양수였다. 고정 코사인도 같은 원칙으로 76.13%를 맞혔다. 판정은 재실행할 곳의 선택에 대한 것이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoinfluence_score.py) · [실험 정보](../research/results/rtm-autoresearch-7454-prefix-repair-memoinfluence-score.json) · [원본 배열](../research/results/rtm-autoresearch-7454-prefix-repair-memoinfluence-score.npz)
+
+### R7455 오류를 찾은 횟수와 최종 판단을 고친 효과가 달랐다
+
+과거를 뺀 경우의 선택 변화를 기준으로 재확인한 여덟 건에서 틀린 과거의 기대 비율은 26.23%와 25.27%였다. 낮은 유사도 순의 26.44%보다 낮았다. 오류를 더 많이 찾지 못해도 최종 답은 더 개선됐다. 언어별 선택을 나눠 네 쌍의 4096가지 상태를 합산한 방식과, 다른 세 쌍의 조건부 순위를 정수로 누적한 검산이 1e−12 이내로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoinfluence_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7455-prefix-repair-memoinfluence-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7455-prefix-repair-memoinfluence-verify.npz)
+
+### R7456 재실행 대상은 그대로 두고 응답의 세 가지 발생 방식을 고정했다
+
+[독립 오류와 두 번째 응답 종속성의 범위](https://github.com/JDeun/relational-tool-memory/commit/8014bd9e75cead350de3e90d7bcb8be99a41954e)를 먼저 정했다. 재실행이 정확할 때와 반대일 때, 두 번째 기록의 규칙을 재사용할 때의 모든 조합에서 기존 선택을 그대로 썼다. 정확한 경우가 R7454와 일치하는지 먼저 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobounds_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7456-prefix-repair-memobounds-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7456-prefix-repair-memobounds-policy.npz)
