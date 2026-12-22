@@ -4,6 +4,8 @@
 
 [원래 연구 질문](concept-freeze-v0.3.md) · [이전 익명 함수 시험](anonymous-api.md) · [새 시험 설계](https://github.com/JDeun/relational-tool-memory/commit/75327e499d89f708d5524cd8a513da59929934ff) · [가중치와 판독 결정 고정](https://github.com/JDeun/relational-tool-memory/commit/79c39d852f199f565e26d5e35b143a86df2cbefc)
 
+[후속 연구에서 질문에 따라 기억을 켜고 끄는 방법을 검증했다.](question-source.md)
+
 ## 같은 입력에서 어디까지 맞혔나
 
 [앞서 공개한 32쌍](anonymous-api.md)을 학습에만 썼다. 세 입력을 번갈아 질문에 배정해 두 언어, 두 규칙, 두 표시를 합쳐 768행으로 만들었다. 평가는 [숫자·자료구조 16쌍](../research/evaluations/rtm_repair_memolearn_numeric.py)과 [문자열 16쌍](../research/evaluations/rtm_repair_memolearn_text.py)에 새로 작성한 함수와 인수를 사용했다. 실제 파이썬 실행값 192개가 수기로 작성한 값과 일치했다. 이전 자료와 연산명, 입력 문자열이 겹치지 않는다. 기초 연산을 조합한 함수가 있고 길이·자료형·따옴표만으로도 단서를 얻을 수 있다.

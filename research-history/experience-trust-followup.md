@@ -51507,3 +51507,15 @@ Qwen의 출처 판별은 영어 87.30%, 한국어 83.01%였다. 자동 선택 �
 원래 헤더를 다시 인코딩한 512개 표시가 이전 두 백본 원본과 각각 전부 일치했다. 교환한 헤더에서는 같은 위치의 나머지 토큰이 모두 보존됐다. 각 판단은 두 세계가 공유한다. 이전에 적합한 계수를 그대로 썼다. 헤더에서 함수의 이름을 읽어 추정한 이름을 출처로 연결하거나 이름을 별도 질문으로 물었다. 전표 복사 대조에서는 전표에 표시한 값에 대응하는 보기 번호를 사용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoswap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7472-prefix-repair-memoswap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7472-prefix-repair-memoswap-policy.npz)
+
+### R7473 출처를 따로 묻고 이름을 연결하면 두 배정에서 Qwen 16문장과 Gemma 13문장을 맞혔다
+
+함수와 전표의 이름을 바꾸기 전후 같은 요청에서 모두 출처를 맞힌 비율은 기존 내부 판단이 35.16%와 16.02%였다. 둘 다 20% 미만이라는 예상은 Qwen에서 빗나갔다. 내부 판단을 이름으로 해석하고 연결하면 48.83%와 44.92%였다. 두 표시로 출처를 따로 묻고 헤더에 연결한 경우에만 100%와 81.25%로 진단 기준을 통과했다. 같은 별도 판단으로 내부 기억을 쓰면 최종 74.12%와 73.05%, 직접 계산은 81.05%와 77.34%였다. 별도 질문 32행을 반복 지시문 사이에 공유했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoswap_score.py) · [실험 정보](../research/results/rtm-autoresearch-7473-prefix-repair-memoswap-score.json) · [원본 배열](../research/results/rtm-autoresearch-7473-prefix-repair-memoswap-score.npz)
+
+### R7474 출처 교환 전후에 같은 요청이 맞았는지 독립 계산했다
+
+가중치와 원본에서 네 가지 판단 및 언어별 정답률과 짝별 동시 정답률을 재구성했다. 256쌍은 여덟 함수 쌍과 16개 지시문, 두 전표의 조합이다. 별도 질문의 유효한 문장 수는 16개다. 동일한 출처 이름을 선택하고 이름 연결만 틀리는 상황의 최종 정답률도 합성 시험으로 확인했다. 독립적인 새 지시문에서의 재현과 헤더를 코드로 연결하는 가정의 제거는 남은 과제다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoswap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7474-prefix-repair-memoswap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7474-prefix-repair-memoswap-verify.npz)
