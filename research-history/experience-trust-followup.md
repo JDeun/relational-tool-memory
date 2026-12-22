@@ -55917,3 +55917,21 @@ R7991은 확인 전후 도구 기록을 프롬프트에도 반영했다. R7981 �
 R7981의 64개 도구와 순서, 버전, 표시를 조합한 1,024개 문장을 유지한다. 같은 문장에서 과거 또는 최근 기록 한 곳을 확인하고 해당 위치와 통합 관계의 특징을 바꾼다. 실시간 실행은 분야마다 도구 하나를 순환 선택해 고정한 256개 문장에 대해 수행한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memofixedmix_data.py) · [실험 정보](../research/results/rtm-autoresearch-7993-prefix-repair-memofixedmix-data.json) · [원본 배열](../research/results/rtm-autoresearch-7993-prefix-repair-memofixedmix-data.npz)
+
+### R7994 Qwen 같은 문맥에서 쓰기 벡터와 특징 결합 비교
+
+GB10에서 R7946 가중치를 유지하고 R7981의 1,024개 원래 문맥을 수집했다. 두 위치와 세 가중치, 세 신뢰도에서 실시간 적용 4,608건 및 복원 768건을 대조했다. 쓰기 오차는 최대 0.000046, 복원은 0.000050 미만이었다. 표시 두 방향을 모두 포함한 검증 수이며 정답률의 독립 표본으로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedmix_run.py) · [실험 정보](../research/results/rtm-autoresearch-7994-prefix-repair-memofixedmix-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7994-prefix-repair-memofixedmix-qwen.npz)
+
+### R7995 Gemma 같은 문맥에서 쓰기 벡터와 특징 결합 비교
+
+GB10에서 R7947의 판독 가중치와 원래 보조 입력을 유지했다. 같은 256개 문장에서 위치·가중치·신뢰도 조합과 원래 기억으로의 복원을 실제 모델에서 검증했다. 이전 실행의 토큰 및 판독 가중치, 같은 위치의 초기 마진을 대조했다. 실제 실행 및 복원 오차가 허용한 0.003 이내였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedmix_run.py) · [실험 정보](../research/results/rtm-autoresearch-7995-prefix-repair-memofixedmix-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7995-prefix-repair-memofixedmix-gemma.npz)
+
+### R7996 정정 전후의 기록에 대한 열다섯 가지 판정 고정
+
+원래 문맥의 상태를 두고 확인한 위치와 통합 관계의 특징만 변경했다. 두 구현의 반환값이 일치할 때와 같은 구현을 다시 쓸 때는 원래 판정을 유지했다. 과거·최근의 두 자리, 기존 신뢰도 세 조건, 새 기록의 세 가중치에서 방법별 판정과 마진을 채점 전에 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedmix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7996-prefix-repair-memofixedmix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7996-prefix-repair-memofixedmix-policy.npz)
