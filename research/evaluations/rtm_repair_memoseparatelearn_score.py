@@ -5,8 +5,8 @@ import rtm_repair_memoseparatecheck_score as check
 import rtm_repair_memoseparatelearn_policy as p
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7963"
-COMMIT = "COMMIT7963"
+LOCK = "ff2696ce777f8d736cbc47df4d4821fba1621a25c887d7f56f90a7198aa55505"
+COMMIT = "042a3e055148ce612813d74aef040c93a7887aaf"
 DEST = p.file(7964, "score")
 
 

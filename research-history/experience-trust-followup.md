@@ -55659,3 +55659,15 @@ R7958에서 실제로 값을 더 많이 고치는 규칙이 오히려 손해를 
 [학습 코드](../research/evaluations/rtm_repair_memoseparatelearn_fit.py)에서 두 내부 모델과 릿지 각각에 네 묶음과 두 특징 구성을 적용해 회귀식 24개를 얻었다. 학습 목표에는 두 개입 결과가 들어가며 평가 묶음의 선택에는 확인 전 마진과 감사 이력만 들어간다. 합성 시험에서 평가 묶음의 정답을 뒤집어도 그 묶음의 선택이 유지됐다. 극단적인 감사 이력에서는 선형 근사가 실제 이득과 반대 부호를 낼 수 있다. 모든 예측이 목표와 같은 부호여야 한다고 가정한 합성 시험을 고쳐 실제 학습 목표와 회귀식의 선택을 각각 확인했다. 등록한 추정기는 변경하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoseparatelearn_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7963-prefix-repair-memoseparatelearn-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7963-prefix-repair-memoseparatelearn-policy.npz)
+
+### R7964 학습한 위치 선택과 직접 계산의 비교
+
+내부 RTM의 선택과 판독은 Qwen 59.905%, Gemma 59.029%였다. 무작위보다 각각 +0.806%p와 +0.631%p 높았고 원래 R7951의 영향과 추정 오류율보다 +1.149%p와 +0.816%p 높았다. 방향 특징을 빼고 학습한 규칙과 차이는 +0.112%p와 −0.038%p다. 같은 내부 판독에 릿지가 학습한 배정을 주면 59.856%와 58.625%였다. 자체 배정의 릿지는 60.279%, 방향 특징을 제외한 릿지 자체 배정은 60.635%다. 네 대조와 고유 우위 모두 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparatelearn_score.py) · [실험 정보](../research/results/rtm-autoresearch-7964-prefix-repair-memoseparatelearn-score.json) · [원본 배열](../research/results/rtm-autoresearch-7964-prefix-repair-memoseparatelearn-score.npz)
+
+### R7965 교차 적합의 목적 함수와 네 분야 묶음 검산
+
+24개 회귀식의 훈련 목표를 따로 복원하고 표준화한 목적 함수의 기울기가 0에 가까운지 점검했다. 처음 보는 분야 묶음에서의 선택과 두 위치의 개입 결과를 검산했다. 무작위 대비 네 묶음 차이는 Qwen −0.216, +1.833, +0.313, +1.295%p, Gemma −0.014, +2.219, −0.110, +0.428%p다. 두 모델 모두 두 번째 묶음에서 차이가 가장 컸다. 묶음마다 훈련 도구가 겹쳐 통계적 채택을 선언하지 않는다. 다음 단계에서는 어느 한 분야에 치우친 향상을 구분하고 같은 훈련량의 직접 계산과 비교한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparatelearn_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7965-prefix-repair-memoseparatelearn-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7965-prefix-repair-memoseparatelearn-verify.npz)
