@@ -5,8 +5,8 @@ import rtm_repair_memogatebound_policy as p
 from rtm_repair_memogatelearn_policy import audits, training_mass
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7987"
-COMMIT = "COMMIT7987"
+LOCK = "b92d6723386a63551d29d6d438a09b4dfd17a3512311948ce5d7b06b9bbe19f6"
+COMMIT = "3daa84a487b90b0c61c541cb8487f30c82cfce19"
 DEST = p.file(7988, "score")
 
 
