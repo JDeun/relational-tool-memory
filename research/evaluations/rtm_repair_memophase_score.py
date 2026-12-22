@@ -5,8 +5,8 @@ import rtm_repair_memophase_policy as p
 from rtm_repair_memopairgoal_score import decode, interval
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7728"
-COMMIT = "COMMIT7728"
+LOCK = "a4133ba40ecd0cd05e7f90f67114073b9054910423e92f5b842eb439ab3865e8"
+COMMIT = "6009bad7df93057e7b2f3fb7bbea74179ee8d522"
 DEST = p.file(7729, "score")
 
 

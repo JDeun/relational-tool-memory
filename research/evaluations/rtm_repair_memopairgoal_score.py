@@ -6,8 +6,8 @@ from rtm_repair_memodisplay_score import target
 from rtm_repair_memodrift_score import interval
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7725"
-COMMIT = "COMMIT7725"
+LOCK = "c145acf6cee8b8ba507a32f4909f9c625a54c414c206ca2f440fb5767a3d2d0a"
+COMMIT = "6009bad7df93057e7b2f3fb7bbea74179ee8d522"
 DEST = p.file(7726, "score")
 
 

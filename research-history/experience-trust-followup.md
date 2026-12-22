@@ -53677,3 +53677,39 @@ R7673의 가중치가 바뀌지 않았고 전체 순전파 최대 재생 오차�
 원인별로 두 시점 전이 확률이 같은 세 변경률에서 6,144경로를 만들었다. 시작 버전은 공개하며 두 시점에 한 번씩만 양쪽 값을 확인한다. 원인 정보를 읽는 방법은 상한으로 분리했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memophase_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7728-prefix-repair-memophase-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7728-prefix-repair-memophase-policy.npz)
+
+### R7723 새 자료에서 관계 방향 단독의 내부 우위 미재현
+
+두 모델 모두 71.09%였고 최고 직접 계산은 72.66%, 두 방향을 함께 쓴 외부 SiLU는 73.44%였다. 내부에서 두 방향을 함께 쓸 때보다 Qwen은 3.91%p 올랐고 Gemma는 0.02%p 내외로 낮아졌다. 선택적 추가 방식도 두 모델에서 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselective_score.py) · [실험 정보](../research/results/rtm-autoresearch-7723-prefix-repair-memoselective-score.json) · [원본 배열](../research/results/rtm-autoresearch-7723-prefix-repair-memoselective-score.npz)
+
+### R7724 이전 자료로 학습한 아홉 계수의 모사와 새 내부 판독의 선택 일치
+
+증강 최소제곱으로 계수를 재적합하고 두 모델에서 24개 판독을 재계산했다. 채점 후 비교에서 4,096표시의 관계 단독과 모사기 선택이 각 모델에서 전부 일치했다. 두 모델 모두 동점 192개가 포함됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselective_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7724-prefix-repair-memoselective-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7724-prefix-repair-memoselective-verify.npz)
+
+### R7726 관계 점수를 최대화하려는 정책이 언제나 앞에서 두 번 확인
+
+관계 반전이 도움이 된 조건도 있었으나 평균 관계 복원율은 기존 21조건에서 90.12%에서 89.15%, 추가 28조건에서 90.02%에서 89.27%로 낮아졌다. 항상 앞에서 두 번 확인한 뒤 유지하는 방법을 이기지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairgoal_score.py) · [실험 정보](../research/results/rtm-autoresearch-7726-prefix-repair-memopairgoal-score.json) · [원본 배열](../research/results/rtm-autoresearch-7726-prefix-repair-memopairgoal-score.npz)
+
+### R7727 변경률과 동시성에 대한 독립 사후확률 갱신과 관계 반전 검산
+
+구매한 관측만으로 일곱 정책의 선택과 확인 시점 및 반전 여부를 재현했다. 두 버전 복원율과 관계 복원율, 각 모델 판독의 답변 점수가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairgoal_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7727-prefix-repair-memopairgoal-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7727-prefix-repair-memopairgoal-verify.npz)
+
+### R7729 관측 간격을 바꿔 원인 식별률을 높였으나 관계 예측 기준 미달
+
+원인이 고정된 조건에서 짝수 확인의 원인 식별률은 50%, 간격 변경은 85.58%였다. 관계 복원율은 각각 75.04%, 78.82%였으며 홀수 확인의 79.68%를 넘지 못했다. 원인 전환 뒤 32시점에서 약화한 방법은 약화하지 않은 방법보다 1.96%p 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memophase_score.py) · [실험 정보](../research/results/rtm-autoresearch-7729-prefix-repair-memophase-score.json) · [원본 배열](../research/results/rtm-autoresearch-7729-prefix-repair-memophase-score.npz)
+
+### R7730 두 시점의 전이 행렬 일치 검산과 상한 해석 정정
+
+세 변경률에서 두 전이 행렬의 제곱이 같은지 정수로 확인했다. 여섯 방법의 선택과 점수도 일치했다. 사전 등록에서 상한이라 부른 6번째 방법은 현재 원인을 알아도 연속 두 시점의 누적 변화를 반영하지 않았다. 수학적 상한으로 쓸 수 없다. 원본 결과는 유지하고 경과 시간을 반영하는 후속 검증을 분리한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memophase_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7730-prefix-repair-memophase-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7730-prefix-repair-memophase-verify.npz)

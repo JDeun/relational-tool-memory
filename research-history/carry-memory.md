@@ -11300,6 +11300,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7728-고정된-간격에-가려진-두-원인과-확인-일정-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7723 새 자료에서 관계 방향 단독의 내부 우위 미재현
+
+[실험 기록](experience-trust-followup.md#r7723-새-자료에서-관계-방향-단독의-내부-우위-미재현)에서 입력과 검증 범위를 확인한다.
+
+## R7724 이전 자료로 학습한 아홉 계수의 모사와 새 내부 판독의 선택 일치
+
+[실험 기록](experience-trust-followup.md#r7724-이전-자료로-학습한-아홉-계수의-모사와-새-내부-판독의-선택-일치)에서 입력과 검증 범위를 확인한다.
+
+## R7726 관계 점수를 최대화하려는 정책이 언제나 앞에서 두 번 확인
+
+[실험 기록](experience-trust-followup.md#r7726-관계-점수를-최대화하려는-정책이-언제나-앞에서-두-번-확인)에서 입력과 검증 범위를 확인한다.
+
+## R7727 변경률과 동시성에 대한 독립 사후확률 갱신과 관계 반전 검산
+
+[실험 기록](experience-trust-followup.md#r7727-변경률과-동시성에-대한-독립-사후확률-갱신과-관계-반전-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7729 관측 간격을 바꿔 원인 식별률을 높였으나 관계 예측 기준 미달
+
+[실험 기록](experience-trust-followup.md#r7729-관측-간격을-바꿔-원인-식별률을-높였으나-관계-예측-기준-미달)에서 입력과 검증 범위를 확인한다.
+
+## R7730 두 시점의 전이 행렬 일치 검산과 상한 해석 정정
+
+[실험 기록](experience-trust-followup.md#r7730-두-시점의-전이-행렬-일치-검산과-상한-해석-정정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14420,6 +14444,12 @@ python research/evaluations/rtm_repair_memoselective_data.py
 python research/evaluations/rtm_repair_memoselective_policy.py
 python research/evaluations/rtm_repair_memopairgoal_policy.py
 python research/evaluations/rtm_repair_memophase_policy.py
+python research/evaluations/rtm_repair_memoselective_score.py
+python research/evaluations/rtm_repair_memoselective_verify.py
+python research/evaluations/rtm_repair_memopairgoal_score.py
+python research/evaluations/rtm_repair_memopairgoal_verify.py
+python research/evaluations/rtm_repair_memophase_score.py
+python research/evaluations/rtm_repair_memophase_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
