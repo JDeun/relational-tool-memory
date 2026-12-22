@@ -11788,6 +11788,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7852-검증-이력과-구별력에-따른-과거-선택-비율-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7844 학습한 비중과 통합 고정의 비교 통과
+
+[실험 기록](experience-trust-followup.md#r7844-학습한-비중과-통합-고정의-비교-통과)에서 입력과 검증 범위를 확인한다.
+
+## R7845 산술식, 훈련 질량, 판독과 정답률 검산
+
+[실험 기록](experience-trust-followup.md#r7845-산술식-훈련-질량-판독과-정답률-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7847 추가 확인 한 번의 입력을 선택하는 기준 통과
+
+[실험 기록](experience-trust-followup.md#r7847-추가-확인-한-번의-입력을-선택하는-기준-통과)에서 입력과 검증 범위를 확인한다.
+
+## R7848 관측 전 우선순위와 실제 확인의 효용 검산
+
+[실험 기록](experience-trust-followup.md#r7848-관측-전-우선순위와-실제-확인의-효용-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7850 최근 기록의 비중은 늘었지만 과거 비중 하락과 정확도 기준 미달
+
+[실험 기록](experience-trust-followup.md#r7850-최근-기록의-비중은-늘었지만-과거-비중-하락과-정확도-기준-미달)에서 입력과 검증 범위를 확인한다.
+
+## R7851 경로 가중치와 강제 판독의 독립 재구성
+
+[실험 기록](experience-trust-followup.md#r7851-경로-가중치와-강제-판독의-독립-재구성)에서 입력과 검증 범위를 확인한다.
+
+## R7853 감사 이력과 구별력을 곱해 과거로 돌아가는 정책 미달
+
+[실험 기록](experience-trust-followup.md#r7853-감사-이력과-구별력을-곱해-과거로-돌아가는-정책-미달)에서 입력과 검증 범위를 확인한다.
+
+## R7854 출처 검증 횟수와 아홉 경로별 득점 검산
+
+[실험 기록](experience-trust-followup.md#r7854-출처-검증-횟수와-아홉-경로별-득점-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7855 신뢰도와 구별력을 동시에 고려한 과거 선택 확률 고정
+
+[실험 기록](experience-trust-followup.md#r7855-신뢰도와-구별력을-동시에-고려한-과거-선택-확률-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15030,6 +15066,15 @@ python research/evaluations/rtm_repair_memopick_policy.py
 python research/evaluations/rtm_repair_memopickprobe_policy.py
 python research/evaluations/rtm_repair_memopickgate_policy.py
 python research/evaluations/rtm_repair_memopickrisk_policy.py
+python research/evaluations/rtm_repair_memopick_score.py
+python research/evaluations/rtm_repair_memopick_verify.py
+python research/evaluations/rtm_repair_memopickprobe_score.py
+python research/evaluations/rtm_repair_memopickprobe_verify.py
+python research/evaluations/rtm_repair_memopickgate_score.py
+python research/evaluations/rtm_repair_memopickgate_verify.py
+python research/evaluations/rtm_repair_memopickrisk_score.py
+python research/evaluations/rtm_repair_memopickrisk_verify.py
+python research/evaluations/rtm_repair_memopickguard_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

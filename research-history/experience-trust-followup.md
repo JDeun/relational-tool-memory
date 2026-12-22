@@ -54693,3 +54693,57 @@ R7853은 과거 기록의 설정이 바뀔 확률 25%와 최근 확인 정확도
 R7852에서 추정한 과거의 신뢰도가 최근보다 높고, 동시에 구별력을 곱한 유효성도 높을 때만 과거로 돌아간다. 두 비교 모두 10⁻¹²를 넘는 차이를 요구한다. 동점은 학습형 유지다. 최근 출처의 추정치를 최근 4건만 사용한 (성공 수+1)/6, 앞선 8건까지 합친 (성공 수+1)/14로 바꾸거나, 혼합 추정에서 신뢰도 차이를 10%p 초과로 높이는 세 변형을 기록한다. 기존 유효성만 사용, 신뢰도만 사용, 학습형 유지와 비교한다. 같은 규칙에서 학습형을 최근 고정으로 대체하거나 해당 기록에 대해 단순 다수결을 한 경우도 비교한다. 나머지 조건과 가중치는 R7853과 같다.
 
 주 정책의 목표는 두 모델 모두 최근 확인 정확도 95%에서 기존 유효성 정책보다 2%p 이상 개선하고, 55%에서는 기존 유효성 정책 대비 손실이 1%p 이내인 것이다. 두 변경률과 두 이력 환경을 평균한다. 전체 평균은 학습형 유지보다 1%p 이상, 신뢰도만 사용한 정책보다 0.5%p 이상 높아야 한다. 95%에서의 개선과 전체 평균 두 비교의 여섯 검정 모두 보정 p값이 0.05 이하여야 한다. 최근 고정과 직접 다수결 대비 기여는 두 모델 모두 각 2%p 이상, 네 검정의 별도 보정 p값 모두 0.05 이하여야 인정한다. 16군 양측 부호 반전과 Holm 보정을 사용한다. 새 확인이 맞을 때의 손실이 줄어들 것으로 예상하며, 과거로 되돌아갈 기회도 함께 놓칠 수 있다.
+
+### R7844 학습한 비중과 통합 고정의 비교 통과
+
+균등 확인 한 번에서 Qwen 71.53%, Gemma 71.77%였다. 통합 고정 대비 3.90%p, 3.63%p 높았다. 두 모델 모두 비중 학습과 강제 쓰기 보존 기준을 통과했다. 릿지는 72.91%이고 외부 어댑터는 71.83%, 71.77%여서 내부 우위는 성립하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopick_score.py) · [실험 정보](../research/results/rtm-autoresearch-7844-prefix-repair-memopick-score.json) · [원본 배열](../research/results/rtm-autoresearch-7844-prefix-repair-memopick-score.npz)
+
+### R7845 산술식, 훈련 질량, 판독과 정답률 검산
+
+관측에서 식별 지지를 재구성하고 정수 빈도로 각 훈련 예의 비중을 계산했다. 가중 최소제곱과 후보 순서별 판독, 환경별 정답률을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopick_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7845-prefix-repair-memopick-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7845-prefix-repair-memopick-verify.npz)
+
+### R7847 추가 확인 한 번의 입력을 선택하는 기준 통과
+
+첫 기록이 모호한 32개에서 두 원인을 가르는 확인 입력의 선택률은 67.19%였다. 무작위 선택보다 최종 정답률이 각각 6.33%p, 7.03%p 높았다. 같은 입력의 릿지 75.31%에는 두 모델 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7847-prefix-repair-memopickprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7847-prefix-repair-memopickprobe-score.npz)
+
+### R7848 관측 전 우선순위와 실제 확인의 효용 검산
+
+각 입력을 고른 확률로 구별 가능한 실행과 최종 정답을 별도 집계했다. 무작위 선택의 정답률은 R7844와 일치한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7848-prefix-repair-memopickprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7848-prefix-repair-memopickprobe-verify.npz)
+
+### R7850 최근 기록의 비중은 늘었지만 과거 비중 하락과 정확도 기준 미달
+
+추가 확인만으로 구별할 수 있을 때 최근 경로 비중은 8.23%p, 22.41%p 증가했다. 과거 경로 비중은 0.31%p, 0.45%p만 줄었다. 최근 및 통합 경로 고정 대비 정확도 개선은 유의하지 않았다. 구별 근거가 없는 조건에서는 모두 50%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickgate_score.py) · [실험 정보](../research/results/rtm-autoresearch-7850-prefix-repair-memopickgate-score.json) · [원본 배열](../research/results/rtm-autoresearch-7850-prefix-repair-memopickgate-score.npz)
+
+### R7851 경로 가중치와 강제 판독의 독립 재구성
+
+저장된 계수에서 가중치 2,048개 묶음을 다시 계산했다. 최대값 동점 처리에는 원래 기록한 가중치를 사용했다. 두 입력을 구별 여부에 따라 정렬하고 군별로 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickgate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7851-prefix-repair-memopickgate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7851-prefix-repair-memopickgate-verify.npz)
+
+### R7853 감사 이력과 구별력을 곱해 과거로 돌아가는 정책 미달
+
+항상 학습형 대비 평균 1.45%p, 1.27%p 높았지만 신뢰도만 사용한 정책 대비 0.61%p, 0.40%p였다. 유의성 기준을 충족하지 못했다. 새 확인이 95% 맞고 설정이 25% 바뀔 때 오히려 손실이 났다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickrisk_score.py) · [실험 정보](../research/results/rtm-autoresearch-7853-prefix-repair-memopickrisk-score.json) · [원본 배열](../research/results/rtm-autoresearch-7853-prefix-repair-memopickrisk-score.npz)
+
+### R7854 출처 검증 횟수와 아홉 경로별 득점 검산
+
+출처 모형의 정수 우도와 감사 횟수 조합 585개로 과거 선택률을 대조했다. 정답과 두 관측 오류를 각각 열거해 군별 기댓값을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickrisk_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7854-prefix-repair-memopickrisk-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7854-prefix-repair-memopickrisk-verify.npz)
+
+### R7855 신뢰도와 구별력을 동시에 고려한 과거 선택 확률 고정
+
+동일한 감사 이력에서 두 조건을 함께 평가했다. 과거 선택률이 기존 두 규칙 각각을 넘지 않는지 확인했다. 합성 검사에서 최근 네 건 또는 전체 열두 건만 합산한 추정치는 50% 아래일 수 있어 이 경우의 동작을 별도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickguard_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7855-prefix-repair-memopickguard-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7855-prefix-repair-memopickguard-policy.npz)
