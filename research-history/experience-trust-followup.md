@@ -51411,3 +51411,21 @@ R7448·7449의 전체 전진 대조는 먼저 계산한 잔차를 같은 위치�
 [계획](https://github.com/JDeun/relational-tool-memory/commit/9228eb56cce8e13b10ded0d687de3e09fdefde75)에 따라 새 입력에는 백본별 행렬 세 개, 함수의 인수와 출력 문자열, 배정 정보, 일반 질문만 넣었다. [한 번의 전진 계산](../research/evaluations/rtm_repair_memolive_layer.py)에서 기록을 배정한 행에만 기억을 읽는다. 일반 질문의 두 번째 행에는 0부터 센 질문 순번 i의 실행 기록을 주고 규칙과 표시 순서는 i를 2로 나눈 나머지로 정했다. 입력 토큰과 전진 횟수를 독립 검사한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolive_data.py) · [실험 정보](../research/results/rtm-autoresearch-7459-prefix-repair-memolive-data.json) · [원본 배열](../research/results/rtm-autoresearch-7459-prefix-repair-memolive-data.npz)
+
+### R7460 Qwen에서 한 번의 전진 안에서 학습된 기록을 읽었다
+
+이전 예측과 중간 상태 없이 네 단계에서 총 110,656개 질문 토큰을 처리했다. 각 단계의 실제 배치 전진 횟수는 70·70·70·70회로 토큰 길이별 묶음 수와 일치했다. 결과 1,024행 중 1,024행에서 실제 내부 이동이 관측됐다. 일반 질문 24개의 차단한 행에서 최상위 선택 변화 0건, 무관한 기억을 일부러 연결한 행에서 5건이었다. 활성 행 24건에 실제 잔차가 더해졌다. 성공한 실행의 로드와 검사 시간은 85.5초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolive_run.py) · [실험 정보](../research/results/rtm-autoresearch-7460-prefix-repair-memolive-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7460-prefix-repair-memolive-qwen.npz)
+
+### R7461 Gemma에서 같은 기록의 교체와 삭제 및 복구를 실행했다
+
+이전 예측과 중간 상태 없이 네 단계에서 총 111,200개 질문 토큰을 처리했다. 각 단계의 실제 배치 전진 횟수는 76·76·76·76회로 토큰 길이별 묶음 수와 일치했다. 결과 1,024행 중 1,024행에서 실제 내부 이동이 관측됐다. 일반 질문 24개의 차단한 행에서 최상위 선택 변화 0건, 무관한 기억을 일부러 연결한 행에서 7건이었다. 활성 행 24건에 실제 잔차가 더해졌다. 성공한 실행의 로드와 검사 시간은 208.0초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolive_run.py) · [실험 정보](../research/results/rtm-autoresearch-7461-prefix-repair-memolive-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7461-prefix-repair-memolive-gemma.npz)
+
+### R7462 저장된 네 경로와 실제 한 번의 전진에서 모든 표시 쌍의 선택이 일치했다
+
+[고정한 검산 코드](https://github.com/JDeun/relational-tool-memory/commit/e1f703ceb93191894fc8dc7f32a6ff031440f549)가 토큰, 실행 횟수, 일반 질문 두 행, 근거 정정을 대조했다. 이전 재계산 대비 최대 로짓 차이는 Qwen 4.768e-5, Gemma 1.812e-5였다. 정상 기록으로 되돌렸을 때의 최대 오차는 0 및 0이었다. 일반 질문의 차단 여부는 외부에서 정했다. 같은 질문을 다시 사용한 실행 검증이므로 추가 성능 표본으로 합산하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolive_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7462-prefix-repair-memolive-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7462-prefix-repair-memolive-verify.npz)

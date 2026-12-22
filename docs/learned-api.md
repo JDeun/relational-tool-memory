@@ -97,3 +97,48 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
 python research/evaluations/rtm_repair_memolearn_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOLEARN_QWEN_OUT"
 python research/evaluations/rtm_repair_memolearn_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOLEARN_GEMMA_OUT"
 ```
+
+## 한 번의 전진 안에서 기억을 읽는 경로
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/9228eb56cce8e13b10ded0d687de3e09fdefde75) 후 동결된 두 모델에 [어댑터](../research/evaluations/rtm_repair_memolive_layer.py)를 연결했다. 기존 학습 단계에서는 질문 상태를 먼저 저장해 내부 변화를 계산했다. 이번에는 원래 인수와 실제 관측 결과, 새 요청과 두 보기를 받아 같은 전진 계산 도중 마지막 블록에서 개별 기억과 공통 관계를 읽었다. 학습된 세 행렬을 복원했고, 이전 모델의 예측이나 미리 구한 잔차를 넘기지 않았다.
+
+[Qwen](../research-history/experience-trust-followup.md#r7460-qwen에서-한-번의-전진-안에서-학습된-기록을-읽었다)과 [Gemma](../research-history/experience-trust-followup.md#r7461-gemma에서-같은-기록의-교체와-삭제-및-복구를-실행했다) 각각에서 정상·잘못된 과거·과거 제거·과거 복원 순으로 256행씩 실행했다. [네 경로의 검산](../research-history/experience-trust-followup.md#r7462-저장된-네-경로와-실제-한-번의-전진에서-모든-표시-쌍의-선택이-일치했다)에서 이전과 달라진 선택은 없었고, 최대 로짓 차이는 각각 4.768e-5와 1.812e-5였다. 이 결과는 앞의 성능 시험과 같은 문항을 사용한 실행 방식 검증이다.
+
+일반 질문 24개를 두 번씩 복제한 같은 배치에서 한 행의 기억을 차단하고 다른 행에만 무관한 도구 기록과 보기를 연결했다. 두 행을 모두 차단한 경우와 비교했다.
+
+| 모델 | 차단한 행에서 바뀐 최상위 토큰 | 무관한 기억 연결 시 바뀐 최상위 토큰 | 무관한 기억 연결 시 최대 로짓 차이 |
+|---|---:|---:|---:|
+| Qwen | 0/24 | 5/24 | 55.4050 |
+| Gemma | 0/24 | 7/24 | 45.7210 |
+
+두 모델의 활성 행 24개 모두에 실제 변화가 있었다. 차단 여부는 외부에서 지정했다. 최상위 토큰 변화는 출력에 영향이 있다는 지표이며 정답 여부를 재는 검사는 아니다. 일반 질문의 관련성을 스스로 판별하는 기능과 자유 대화 품질은 이 결과로 판단할 수 없다.
+
+### 기록 두 건과 새 입력으로 한 번 예측하기
+
+[단일 요청 코드](../research/evaluations/rtm_repair_memolive_infer.py)는 마지막 블록이 받는 질문 상태에서 내부 잔차를 계산한다. 평가 입력을 제거한 [Qwen용 행렬](../research/models/r7459/qwen.npz)과 [Gemma용 행렬](../research/models/r7459/gemma.npz) 중 하나만 불러온다. 각각 [Qwen 메타데이터](../research/models/r7459/qwen.json)와 [Gemma 메타데이터](../research/models/r7459/gemma.json)의 모델 리비전을 확인한다. [내보내기 코드](../research/evaluations/rtm_repair_memolive_export.py)는 학습 원본과 단일 실행용 배열의 세 행렬이 완전히 일치하는지 확인한다. 파일을 불러올 때도 메타데이터와 행렬 파일의 해시를 확인한다. 백본은 [실험에서 사용한 체크포인트 로더](../research/evaluations/rtm_failure_log_read.py)로 준비한 모델과 토크나이저를 사용한다. 같은 이름의 다른 리비전이나 다른 크기의 백본에서 호환성을 확인한 적은 없다.
+
+아래 예시는 해당 Qwen 백본을 평가 모드로 올린 뒤 호출할 수 있다. `net`은 동결된 모델, `tok`는 같은 체크포인트의 토크나이저다. 입력 인수는 튜플, 결과는 파이썬 리터럴의 문자열 표현이다. 신뢰할 수 있는 연구 자료만 사용한다.
+
+```python
+from rtm_repair_memolive_infer import load_adapter, predict
+
+adapter = load_adapter("qwen", net.lm_head.weight.device)
+case = dict(
+    past=("([7, 3, 9],)", "3"),
+    probe=("([1, 5, -2],)", "-2"),
+    query=("([6, 10, 4],)", "4", "10"),
+    language="ko",
+)
+choice, gap = predict(net, tok, adapter, **case)
+probe_choice, probe_gap = predict(net, tok, adapter, **case, ignore_past=True)
+```
+
+한 호출은 보기 순서를 바꾼 두 행을 같은 배치에서 처리한다. 반환값은 선택한 보기 문자열과 부호가 있는 점수 차이다. 동점이면 선택은 `None`이다. `ignore_past=True`일 때는 과거의 입력 인수만 남기고 그 반환값을 사용하지 않는다. 두 결과가 다르면 재확인할 후보가 된다. 위 예시는 학습 자료에 있는 호출이며 새 평가 점수에 포함하지 않는다. 이 함수는 새 입력의 두 결과를 호출자가 보기로 제공하는 연구용 경로다. 예측 함수는 백본에 일시적으로 훅을 걸고 해당 함수에 들어온 호출을 순차 처리한다. 다른 코드가 별도로 실행 중인 모델 인스턴스를 공유하지 않는다. 동시 서비스는 시험하지 않았다.
+
+### 같은 검사를 다시 실행하기
+
+```bash
+python -m unittest discover -s tests -p 'test_repair_memolive*.py'
+python research/evaluations/rtm_repair_memolive_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOLIVE_QWEN_OUT"
+python research/evaluations/rtm_repair_memolive_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOLIVE_GEMMA_OUT"
+```
