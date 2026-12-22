@@ -27,3 +27,20 @@ class FrozenTest(unittest.TestCase):
         del d["tiny_external_metric_weight"]
         with self.assertRaises(KeyError):
             r.restore(d, "tiny", "cpu")
+
+    def test_identical_features_on_restored_states(self):
+        src = r.src
+        if 7523 not in src.PINS or not src.DEST.is_file():
+            self.skipTest("Requires the captured inputs")
+        d = src.io.load(src.DEST, src.PINS[7521])
+        for n, name in enumerate(src.MODELS, 7522):
+            raw = src.io.load(src.file(n, name), src.PINS[n])
+            models, _ = r.restore(d, name, "cpu")
+            h = torch.from_numpy(raw["h"])
+            for w in (0, 1):
+                a, b, q, _ = r.tensors("cpu", *r.ordered(d["testPhi"], src.ROWS, w))
+                dist = r.layer.measure(a, b, q[:, :1].expand_as(q))
+                for m, mode in zip(models, r.layer.MODES, strict=True):
+                    edit, z = m(h, dist, mode == "single")
+                    self.assertEqual(torch.count_nonzero(z).item(), 0)
+                    self.assertEqual(torch.count_nonzero(edit).item(), 0)

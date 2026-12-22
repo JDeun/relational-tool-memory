@@ -51943,3 +51943,27 @@ R7522 실행을 마치고 R7523을 시작했다. 아직 양쪽 원본을 가져�
 R7524의 r은 그대로 둔다. 각 조건에서 판독 절댓값과 기존 중앙값을 비교해 q를 정하고 rq>0.5면 기억 답을, 아니면 전표를 쓴다. 추가 관측과 모델 실행은 없지만 모든 조건에서 판독을 먼저 계산하므로 사용 여부는 최종 답에 반영할지를 뜻한다. 정정된 정상 기록, 과거 기록만 틀린 경우, 정정 후 복원된 경우의 내부 판독에는 같은 구간과 신뢰도 표를 적용한다. 두 직접 대조는 정상 기록에서 각각 자기 판독에 맞춘 표를 사용한다. 별도로 r과 사용량을 통제하기 위해 모델·언어별로 원래 이름이 가리킨 함수 요청 중 같은 수를 무작위로 고른 기대치와 비교한다.
 
 내부의 두 신뢰도 사용이 q 고정과 무작위 대조를 각각 1%p 이상 넘고 각 언어에서 전표 복사 이상이며 과거만 틀릴 때 기존 q 고정보다 더 손해 보지 않고 복원 후 답 변화가 없어야 한다. 두 모델 모두를 요구한다. 내부 고유 효과는 동일 절차의 두 직접 대조에 2%p 이상, 언어별 양수, 두 모델 네 비교의 문체별 양측 부호 반전 Holm 0.05를 요구한다. 판독 크기가 잘못된 기억에도 클 수 있으므로 틀린 과거에 대한 제어는 부족할 것으로 예상한다. 새 패널의 정답은 표 추정에 쓰지 않는다.
+
+### R7522 Qwen의 가중치 고정 실행
+
+GB10에서 Qwen3.5 0.8B Base로 81.44초 동안 실행했다. 본 질문 1,024행은 108,400토큰, 이름 질문 256행은 18,168토큰이다. 중립 재계산 오차는 최대 0.00000954였다. 별도로 검사한 일반 문장 24개의 기억 차단 전후 전체 어휘 로짓은 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofrozen_run.py) · [실험 정보](../research/results/rtm-autoresearch-7522-prefix-repair-memofrozen-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7522-prefix-repair-memofrozen-qwen.npz)
+
+### R7523 Gemma의 가중치 고정 실행
+
+GB10에서 Gemma 4 E2B로 127.90초 동안 실행했다. 본 질문은 112,032토큰, 이름 질문은 19,104토큰이다. 중립 재계산 오차는 최대 0.00001336이었다. 일반 문장 24개의 기억 차단 전후 전체 어휘 로짓은 일치했다. 두 시간 모두 모델과 대조 경로를 함께 실행한 기록이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofrozen_run.py) · [실험 정보](../research/results/rtm-autoresearch-7523-prefix-repair-memofrozen-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7523-prefix-repair-memofrozen-gemma.npz)
+
+### R7524 고정 신뢰도와 판독의 선택을 보존
+
+두 백본에서 과거를 정정한 경로는 정상 기록 경로와 로짓과 선택이 모두 같았다. 이 패널의 32쌍에는 두 보기 특징이 같은 사례가 없어서 [별도 시험](../tests/test_repair_memofrozen_run.py)에서 저장된 모든 질문의 숨은 상태와 복원한 네 판독기에 두 보기를 동일하게 넣었다. 두 실제 함수 배정 모두에서 쓰기 신호와 편집 벡터가 정확히 0이었다. 전표를 쓸 때는 인쇄된 값과 같은 보기가 하나인지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofrozen_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7524-prefix-repair-memofrozen-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7524-prefix-repair-memofrozen-policy.npz)
+
+### R7527 판독 크기에 따른 답의 신뢰도 추정
+
+R7506에서만 세 판독의 중앙값과 각 구간의 추정치를 계산했다. 새 질문에서 정상, 과거가 틀린 경우, 정정 후의 내부 판독에는 같은 신뢰도 표를 적용했다. 직접 판독 두 종류에도 같은 방법으로 각자의 신뢰도 표를 만들었다. R7525 채점 전에 두 시험의 선택을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocert_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7527-prefix-repair-memocert-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7527-prefix-repair-memocert-policy.npz)
