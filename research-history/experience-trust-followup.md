@@ -57201,3 +57201,21 @@ R8123의 내부 및 출력단 파라미터를 복원했다. 두 표시 순서의
 R8155의 모든 확인 결과와 R8146의 모든 서비스별 수량을 채점 전에 결합한다. 두 시험의 채점 결과를 열기 전에 규칙을 고정한다. 관측 순서와 개입을 선택하는 방법은 R8155와 같고, 추정한 유효 변화에 해당하는 R8146의 기록과 문장을 사용한다. 실제 현재·다음 변화와 관계 가설은 평가 때만 공개한다. 새 가중치를 학습하거나 이력이 모델 내부에서 계속 갱신되는 상황을 가정하지 않는다. 첫 상태에서 관측한 근거와 적합할 다음 상황의 행동을 미리 고른 뒤 다음 상태에서 두 요청이 모두 맞는지 확인한다. 새 상태는 01·10·11 중 균등하게 선택한다.
 
 주 지표는 거절 문장에 대해 두 표시 순서와 현재·다음에 동일한 비중을 준 두 수량 동시 정답률이다. 8,192사례에서 분모는 32,768이다. 과거 반전을 허용한 두 단독 개입 우선 방법과 U를 사용한 내부 쓰기가 R8155의 기존 가설 우선 순차 방식과 같은 U 내부 쓰기보다 5%p, 같은 상태를 쓴 기존 연속 어댑터보다 2%p 이상 높고 서비스 쌍 단위 짝 95% 구간 하한이 각각 양수여야 결합 개선으로 본다. 고유 이득은 추가로 같은 추정 상태의 쓰기 끔, 외부 투영, 직접 최고보다 각각 2%p 이상 높고 하한이 양수여야 한다. 815802로 언어별 16쌍씩 4,096회 복원 추출한다. 같은 두 표시와 모든 원본을 직접 계산도 공유하며 직접 최선은 재표집마다 다시 고른다. 두 모델 모두 통과해야 공통 효과다. 일반 문장, 기존·신규 규칙, 확인과 반례 검출 중심의 결과도 따로 보고한다. 같은 근거의 직접 U와 격차가 작더라도 내부에 고유한 이득이라고 결론 내리기는 어려울 것으로 예상한다.
+
+### R8145 Gemma에서도 같은 기록 선택과 변경·복원 전후를 저장했다
+
+R8124의 학습 결과를 불러오고 두 요청과 두 표시 순서를 모두 비교했다. GB10에서 410.84초 동안 추론하고 로컬로 옮긴 메타데이터와 배열이 원격 해시와 일치함을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentpair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8145-prefix-repair-memointentpair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8145-prefix-repair-memointentpair-gemma.npz)
+
+### R8146 두 모델의 선택과 수량 예측을 같은 표시·요청 순서로 고정했다
+
+아홉 개 내부·출력 경로와 열일곱 직접 방법의 수량을 저장했다. 어댑터가 사용한 U를 직접 방법도 사용한다. 어댑터 입력에 두 부호의 곱으로 표현되는 직접 수량 신호가 이미 들어가므로, 쓰기 제거와의 차이만으로는 내부 기억의 고유 이득을 판단할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8146-prefix-repair-memointentpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8146-prefix-repair-memointentpair-policy.npz)
+
+### R8158 관측한 다음 상황의 예측을 실제 정답 공개 전에 고정했다
+
+R8155가 세 상황에 대해 미리 선택한 21가지 방법 중 실제로 제시되는 상황의 상태를 꺼냈다. R8146의 26가지 수량 예측과 결합했다. 다음 상황을 관측하고 나서 새로 추론하거나 모델을 다시 학습하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8158-prefix-repair-memolinkuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8158-prefix-repair-memolinkuse-policy.npz)
