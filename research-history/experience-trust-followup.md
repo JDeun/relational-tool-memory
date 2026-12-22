@@ -55701,3 +55701,27 @@ R7970의 정답률을 열기 전에 등록한다. R7966의 같은 새 도구를 
 정책 순서는 내부 학습 수용, 무조건 수용, 항상 거절, k가 선택한 원래 출처의 감사 오류 수보다 작을 때 수용, 같은 배정에서 릿지의 기대 이득이 양수일 때 수용, 릿지가 배정하고 자체 수용, 릿지가 배정하고 감사 횟수만으로 수용이다. 내부 판독의 주 후보가 같은 배정의 네 대조보다 두 모델에서 모두 0.5%p 이상 높고 여덟 비교 Holm 보정 p값이 모두 0.05 이하여야 한다. 확인 출처 오류율 45%에서 항상 거절보다 1%p 넘게 나빠지지 않아야 한다. 내부 우위는 같은 배정과 수용을 받는 외부·상수·큰 직접망·상태 직접망·무편집·릿지와 릿지가 자체 배정한 뒤 두 방식으로 수용하는 릿지까지 각각 2%p 이상과 별도 열여섯 비교 보정 p값 0.05 이하를 추가로 요구한다. 모두 16개 분야 양측 부호 반전이다.
 
 실제 호출은 R7970에서 재실행한 두 구현의 반환값을 사용하고 그중 하나를 볼 수 있는 모의 이력으로 집계한다. 확인 출처가 불안정하면 항상 수용하는 규칙보다 손해를 줄일 것으로 예상한다. 학습한 수용 규칙이 단순 감사 비교까지 일관되게 앞설지는 불확실하다.
+
+### R7967 고정한 Qwen의 새 도구 판독
+
+R7946에서 저장한 내부·외부와 대조군 일곱 가중치 집합을 그대로 복원했다. GB10 실행은 114.89초였다. 세 신뢰도 입력의 실제 개입 오차는 최대 0.0000477, 두 정정의 최대 오차는 각각 0.0000268 이하였다. 학습은 실행하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfercheck_run.py) · [실험 정보](../research/results/rtm-autoresearch-7967-prefix-repair-memotransfercheck-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7967-prefix-repair-memotransfercheck-qwen.npz)
+
+### R7968 고정한 Gemma의 새 도구 판독
+
+R7947의 가중치와 같은 후보 토큰을 사용했다. GB10에서 총 120.72초가 걸렸다. 개입 오차 최대 0.0000573, 양방향 정정 오차 최대 0.0000191 이하였다. 두 모델 모두 쓰기 비율 0.025 한도를 지켰다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfercheck_run.py) · [실험 정보](../research/results/rtm-autoresearch-7968-prefix-repair-memotransfercheck-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7968-prefix-repair-memotransfercheck-gemma.npz)
+
+### R7969 새 도구 판정과 여섯 가지 재확인 배정 고정
+
+17개 판독을 고정했다. 이전 판독 대신 10~13번 열에는 릿지의 중립 신뢰도와 세 경로 차단 대조를 넣었다. 169가지 원래 감사 이력에 대한 재확인 대상은 값의 정오를 기준으로 채점하기 전에 고정했다. 별도 최소제곱 풀이로 기존 개발 자료 학습과 새 도구의 배정 결정을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfercheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7969-prefix-repair-memotransfercheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7969-prefix-repair-memotransfercheck-policy.npz)
+
+### R7972 새 값을 받아들이거나 거절할 규칙 고정
+
+[개발용 학습기](../research/evaluations/rtm_repair_memotransferaccept_fit.py)가 두 위치에 각각 옳거나 틀린 값이 돌아왔을 때의 변화량을 학습했다. 각 판독기에서 정확한 반환값을 받는 두 위치의 이득 회귀식을 빼면 R7966에서 고정한 위치 선택 회귀식이 된다. 세 판독기에서 이 항등식을 검산했다. 확인이 틀릴 가능성을 추정한 뒤 일곱 규칙의 선택과 수용을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransferaccept_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7972-prefix-repair-memotransferaccept-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7972-prefix-repair-memotransferaccept-policy.npz)

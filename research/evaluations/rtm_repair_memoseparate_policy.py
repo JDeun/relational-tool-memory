@@ -55,7 +55,7 @@ def _compare(observed, expected):
     )
 
 
-def validate(r):
+def validate(r, *, frozen=False):
     shapes = {
         "logits": (3, 64, 2, 2, 2, 2, 8, 2),
         "dropLogits": (3, 64, 2, 2, 2, 2, 3, 2),
@@ -65,18 +65,20 @@ def validate(r):
         "params": (7,),
         "control": (3, 2, 120, 4),
         "relative": (3, 1024),
-        "loss": (7, 80),
         "channelNorm": (3, 1024, 3),
     }
+    if not frozen:
+        shapes["loss"] = (7, 80)
     if any(r[k].shape != shape for k, shape in shapes.items()):
         raise ValueError("Invalid model outputs")
     errors = (
         "replayError",
-        "trainError",
         "liveError",
         "restoreError",
         "restoreCheckError",
     )
+    if not frozen:
+        errors += ("trainError",)
     if any(abs(r[k]).max() > 0.003 for k in errors) or not all(
         np.isfinite(v).all() for v in r.values()
     ):
