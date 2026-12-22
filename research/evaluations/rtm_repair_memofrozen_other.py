@@ -44,6 +44,10 @@ def _triad(root, third):
 
 
 def entries() -> tuple:
+    return build(_pair)
+
+
+def build(_pair) -> tuple:
     return (
         _pair(
             ("grid graph vertices", lambda h, w: h * w),

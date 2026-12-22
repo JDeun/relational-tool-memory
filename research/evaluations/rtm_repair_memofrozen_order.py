@@ -91,6 +91,10 @@ def _blocks(xs, descending):
 
 
 def entries() -> tuple:
+    return build(_pair)
+
+
+def build(_pair) -> tuple:
     return (
         _pair(
             ("nearest sample index", "farthest sample index"),
