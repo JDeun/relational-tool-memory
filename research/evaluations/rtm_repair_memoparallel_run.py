@@ -192,6 +192,17 @@ def capture(tail, tok, d, device):
         device,
     )
     del records
+    raw.update(trainError=train_err, trainBaseTime=np.array(train_time))
+    return evaluate_panel(
+        tail, tok, d, device, lines, general_lines, base, base_err, models, raw
+    )
+
+
+@torch.no_grad()
+def evaluate_panel(
+    tail, tok, d, device, lines, general_lines, base, base_err, models, raw
+):
+    """Shared evaluation for trained and reloaded readers, with no optimizer."""
     start = clock(device)
     rec, err = collect(tail, device, lines)
     elapsed = clock(device) - start
@@ -249,8 +260,6 @@ def capture(tail, tok, d, device):
         live=live.cpu().numpy().reshape(3, 64, 2, 2, 2, 2, 2),
         liveError=live_error.cpu().numpy(),
         writeNorm=norms.cpu().numpy(),
-        trainError=train_err,
-        trainBaseTime=np.array(train_time),
         testTime=times,
         baseTime=np.array(elapsed),
         liveTime=np.array(duration),
