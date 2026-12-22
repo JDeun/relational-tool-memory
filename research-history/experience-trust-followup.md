@@ -52937,3 +52937,15 @@ R7625에서 저장한 두 편집기를 불러왔다. 토큰 배열과 정상 조
 좌우 각각에서 두 가지 특징으로 얻은 선호 방향이 같은지 확인한다. 둘 다 일치하고 어느 쪽도 동점이 아닐 때만 그 결과를 곱하고, 나머지는 R7626의 내부 또는 대조 판독에 맡긴다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodisagree_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7638-prefix-repair-memodisagree-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7638-prefix-repair-memodisagree-policy.npz)
+
+### R7639 해석이 엇갈릴 때만 내부 방식에 맡기면 직접 계산보다 낮았다
+
+과제와 세계의 조합 128개 중 23개에서 내부 방식을 사용했다. 이 23개에서 내부 판독은 Qwen 34.24%, Gemma 35.87%였고 기본 코사인 곱은 56.52%였다. 전체에서는 조건부 선택이 61.62%, 61.91%였고 같은 비율로 무작위 선택하면 64.75%, 64.71%였다. 양쪽 모두 반대로 해석해 곱은 그대로인 경우는 1개였다. 열네 비교 최대 p값은 0.8125였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodisagree_score.py) · [실험 정보](../research/results/rtm-autoresearch-7639-prefix-repair-memodisagree-score.json) · [원본 배열](../research/results/rtm-autoresearch-7639-prefix-repair-memodisagree-score.npz)
+
+### R7640 도구별 관측에서 내부 계산 선택과 조건별 점수를 복원했다
+
+각 도구의 기록과 두 보기를 직접 비교해 동점과 부호를 판정했다. 내부에 보낸 경우와 직접 계산한 경우 각각의 점수, 전체 점수와 두 도구가 동시에 반대가 된 비율이 일치했다. 무작위 대조 확률은 조건별로 바꾸지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodisagree_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7640-prefix-repair-memodisagree-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7640-prefix-repair-memodisagree-verify.npz)

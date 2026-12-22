@@ -5,8 +5,8 @@ import rtm_repair_memodisagree_policy as p
 from rtm_repair_memojoin_score import holm, signs
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7638"
-COMMIT = "COMMIT7638"
+LOCK = "462c8283d26593b7c3d1eb04785c2866682246b019db8e4174c4a05aecc5703f"
+COMMIT = "f5c63b7054168804a55bae688deeaceda0ec784e"
 DEST = p.file(7639, "score")
 
 
