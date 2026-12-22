@@ -5,8 +5,8 @@ import rtm_repair_memoquotanear_data as p
 import rtm_repair_memoquotause_score as paired
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8059"
-COMMIT = "COMMIT8059"
+LOCK = "5052a97a013e450136a68a82a64b123e4085e1a952e55ca1cbb1a71fbae8ce52"
+COMMIT = "596a8499c34320dab92c16b98d91fe18b382ce50"
 DEST = p.file(8060, "score")
 
 

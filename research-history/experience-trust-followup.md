@@ -56437,3 +56437,21 @@ R8053과 같은 토큰·관측·학습 순서를 확인했다. 외부 투영의 
 R8056의 북부 수량 학습은 공개 입력이 같은 두 정책에서 최적 수량 6과 7을 서로 다른 가중치로 학습한다. 네 회전에서 이 64쌍 중 9쌍만 같은 배치에 들었다. 회전별로 원래 수량 배치의 행 순서를 펼쳐 전송 형식, 선호 경로와 공개 관측·표지만으로 묶는다. 각 묶음의 첫 등장 순서와 쌍 안의 순서를 보존해 두 쌍과 단독 네 건을 한 배치로 만든다. 회전마다 전부 한 번씩 사용한다. 이때 경로 학습 순서, 학습 예산, 손실 가중치, 두 구조의 초기화, R8056의 위치와 남부 평가는 유지한다. 같은 방식으로 외부 투영도 다시 학습한다. 배치 순서와 구성이 함께 변해 특정 경사만의 효과로 분리할 수 없다.
 
 두 모델 모두 R8060 대비 내부 쓰기의 가중 정답률이 5%p 이상 오르고, R8041의 작동 기준과 R8047의 조건부 사용 기준도 모두 만족해야 개선 후보로 채택한다. 쓰기 제거와 본문은 이전과 같은 경로와 수량을 내야 한다. 내부·외부·직접 계산과 경로별 제거 결과는 별도로 기록한다. 세 번의 관측 중 과거와 표지 조합이 중요한 경우에는 조건부 최빈값 선택의 개선을 기대하나 두 모델이 함께 채택될 가능성은 낮다고 본다. 같은 두 지역과 단일 시드를 재사용하므로 독립 시험으로 해석하지 않는다.
+
+### R8060 선택 직전의 쓰기에서 Qwen은 현재 두 확인으로 풀리는 정책을 모두 맞혔다
+
+R8054 대비 Qwen은 64개 요청 중 48개가 바뀌어 가중 정답률이 18.75%에서 75.00%가 됐다. Gemma는 요청이 하나도 바뀌지 않아 75.00%를 유지했다. 추가 확인을 제거하면 각각 33.98%, 38.28%로 떨어졌다. 과거를 제거하면 두 모델 모두 75.00%였고, 반전은 한 요청도 바꾸지 못했다. 모호한 경우 네 조합을 전부 맞힌 그룹은 두 모델 모두 0개다. 직접 계산은 93.75%다. 두 모델 모두 채택 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotanear_score.py) · [실험 정보](../research/results/rtm-autoresearch-8060-prefix-repair-memoquotanear-score.json) · [원본 배열](../research/results/rtm-autoresearch-8060-prefix-repair-memoquotanear-score.npz)
+
+### R8061 위치 변경과 세 대조의 불변성을 확인하고 정책 판정을 다시 계산했다
+
+입력·직접 계산과 쓰기 제거·본문·외부 투영의 개별 선택이 이전과 같고, 독립 계산으로 두 지역 정책의 점수와 조건부 사용 검사 결과를 재현했다. 저장한 두 방식의 가중치를 CPU에서 다시 읽어 같은 파라미터 수와 유한한 출력을 확인했다. 모호하지 않은 경우는 두 모델 모두 네 그룹을 통과했으나 과거를 신뢰하거나 반대로 해석하는 조건에서는 둘 다 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotanear_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8061-prefix-repair-memoquotanear-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8061-prefix-repair-memoquotanear-verify.npz)
+
+### R8062 관측이 같은 북부 수량 사례를 두 쌍씩 함께 학습하도록 순서를 고정했다
+
+공개 입력만으로 수량 64건 중 중복 16쌍을 식별해 각 배치에 두 쌍과 단독 네 건을 배정했다. 경로 학습 배치와 공개 입력, 손실 가중치는 그대로다. 첫 로컬 시험에서 실행 모듈을 qwen 이름으로 생성해 불러오지 못했다. 두 모델 공용 run으로 고쳐 모듈·정책·독립 검산 시험 14개를 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotabatch_data.py) · [실험 정보](../research/results/rtm-autoresearch-8062-prefix-repair-memoquotabatch-data.json) · [원본 배열](../research/results/rtm-autoresearch-8062-prefix-repair-memoquotabatch-data.npz)
