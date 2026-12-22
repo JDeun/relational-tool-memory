@@ -53549,3 +53549,39 @@ R7673의 가중치를 확인했다. 전체 순전파와의 최대 오차는 0.00
 이전 내부의 교호작용을 모사하는 36개 계수, 이전 정답을 학습한 계수, 같은 종류의 특징만 곱하는 두 대조를 따로 저장했다. 새 과제에서는 좌우 증거와 답안 방향만으로 계산했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memokernel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7713-prefix-repair-memokernel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7713-prefix-repair-memokernel-policy.npz)
+
+### R7708 대칭 판독은 기존 대비 두 모델에서 각각 0.00%p와 0.10%p 차이
+
+Qwen 76.17%, Gemma 78.61%로 기존 대비 1%p 기준에 미달했다. 가장 높은 직접 계산은 79.69%였다. 관계 방향만 읽는 대조가 둘 다 80.47%였다. 무관한 24개 문장에 대칭 잔차를 적용할 때 두 모델 모두 보존 기준을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopolar_score.py) · [실험 정보](../research/results/rtm-autoresearch-7708-prefix-repair-memopolar-score.json) · [원본 배열](../research/results/rtm-autoresearch-7708-prefix-repair-memopolar-score.npz)
+
+### R7709 별도 구현에서 스무 판독의 선택과 과제군별 점수 검산
+
+관계 방향만 읽는 대조에서 두 모델이 모든 표시에 같은 답을 냈다. 직접 결합 대비 두 군에서 높고 한 군에서 낮고 나머지 열세 군은 같았다. 이는 채점 후 살펴본 차이이며 독립 재검증이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopolar_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7709-prefix-repair-memopolar-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7709-prefix-repair-memopolar-verify.npz)
+
+### R7711 확인 시점을 관측에 따라 바꾸면 두 기록 동시 복원 기준 통과
+
+기존 21조건에서 85.42%, 추가 28조건에서 84.89%였다. 매번 앞 시점에 두 번 확인하는 대조보다 1.18%p, 1.21%p 높았다. 관계 예측의 정답률은 매번 앞에서 두 번 확인하는 쪽이 더 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairvalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7711-prefix-repair-memopairvalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7711-prefix-repair-memopairvalue-score.npz)
+
+### R7712 관측 이력만으로 재계산한 확인 시점과 복원 및 답안 점수 일치
+
+독립적인 열두 상태 전이로 다섯 정책의 선택을 재현했다. 앞 시점에 확인을 두 번 썼을 때 다음 시점의 확인은 없다. 경로별 같은 변경을 반복 사용한 여러 과제와 표시는 독립 경로로 세지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairvalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7712-prefix-repair-memopairvalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7712-prefix-repair-memopairvalue-verify.npz)
+
+### R7714 작은 모사기의 선택이 기존과 95.41%, 96.19% 일치
+
+새 자료에서 Qwen 75.78%, Gemma 78.91%로 다음 검증 후보에 남긴다. 16군 차이의 95% 구간 하한은 두 모델 모두 사전 기준인 −1%p보다 낮았다. 마지막 블록의 계산을 대체할 수 있다고 단정하기는 이르다.
+
+[계산 코드](../research/evaluations/rtm_repair_memokernel_score.py) · [실험 정보](../research/results/rtm-autoresearch-7714-prefix-repair-memokernel-score.json) · [원본 배열](../research/results/rtm-autoresearch-7714-prefix-repair-memokernel-score.npz)
+
+### R7715 증강 최소제곱으로 모사기 재적합 및 새 과제의 마진 검산
+
+이전 자료에서 기존 어댑터의 로짓 차이와 정답을 이용하는 두 학습을 따로 재현했다. 고정 행렬 네 종류, 새 자료에서의 마진, 전체와 16군의 점수가 검산을 통과했다. [설계와 결과 해석](../docs/symmetric-readout.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memokernel_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7715-prefix-repair-memokernel-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7715-prefix-repair-memokernel-verify.npz)

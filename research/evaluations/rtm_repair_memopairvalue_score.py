@@ -5,8 +5,8 @@ import rtm_repair_memopairvalue_policy as p
 from rtm_repair_memodrift_score import decode, interval
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7710"
-COMMIT = "COMMIT7710"
+LOCK = "57d54d15d35782c6ce5840088300ff3f096157ac4451ec56a0827edf251be670"
+COMMIT = "ca6e5c3bb57f62666f759331107d57523feb7913"
 DEST = p.file(7711, "score")
 
 

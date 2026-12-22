@@ -11240,6 +11240,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7713-이전-과제의-선택을-모사하는-행렬과-새-예측-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7708 대칭 판독은 기존 대비 두 모델에서 각각 0.00%p와 0.10%p 차이
+
+[실험 기록](experience-trust-followup.md#r7708-대칭-판독은-기존-대비-두-모델에서-각각-000p와-010p-차이)에서 입력과 검증 범위를 확인한다.
+
+## R7709 별도 구현에서 스무 판독의 선택과 과제군별 점수 검산
+
+[실험 기록](experience-trust-followup.md#r7709-별도-구현에서-스무-판독의-선택과-과제군별-점수-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7711 확인 시점을 관측에 따라 바꾸면 두 기록 동시 복원 기준 통과
+
+[실험 기록](experience-trust-followup.md#r7711-확인-시점을-관측에-따라-바꾸면-두-기록-동시-복원-기준-통과)에서 입력과 검증 범위를 확인한다.
+
+## R7712 관측 이력만으로 재계산한 확인 시점과 복원 및 답안 점수 일치
+
+[실험 기록](experience-trust-followup.md#r7712-관측-이력만으로-재계산한-확인-시점과-복원-및-답안-점수-일치)에서 입력과 검증 범위를 확인한다.
+
+## R7714 작은 모사기의 선택이 기존과 95.41%, 96.19% 일치
+
+[실험 기록](experience-trust-followup.md#r7714-작은-모사기의-선택이-기존과-9541-9619-일치)에서 입력과 검증 범위를 확인한다.
+
+## R7715 증강 최소제곱으로 모사기 재적합 및 새 과제의 마진 검산
+
+[실험 기록](experience-trust-followup.md#r7715-증강-최소제곱으로-모사기-재적합-및-새-과제의-마진-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14345,6 +14369,12 @@ python research/evaluations/rtm_repair_memopolar_data.py
 python research/evaluations/rtm_repair_memopolar_policy.py
 python research/evaluations/rtm_repair_memopairvalue_policy.py
 python research/evaluations/rtm_repair_memokernel_policy.py
+python research/evaluations/rtm_repair_memopolar_score.py
+python research/evaluations/rtm_repair_memopolar_verify.py
+python research/evaluations/rtm_repair_memopairvalue_score.py
+python research/evaluations/rtm_repair_memopairvalue_verify.py
+python research/evaluations/rtm_repair_memokernel_score.py
+python research/evaluations/rtm_repair_memokernel_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

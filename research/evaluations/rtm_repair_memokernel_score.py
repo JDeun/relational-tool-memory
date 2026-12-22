@@ -5,8 +5,8 @@ import rtm_repair_memokernel_policy as p
 from rtm_repair_memodisplay_score import target
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7713"
-COMMIT = "COMMIT7713"
+LOCK = "a8e7831e8ecd3ffdc47a34fe2f137813cd5266d3558d4c5b5aa288d424c769e9"
+COMMIT = "ca6e5c3bb57f62666f759331107d57523feb7913"
 DEST = p.file(7714, "score")
 
 
