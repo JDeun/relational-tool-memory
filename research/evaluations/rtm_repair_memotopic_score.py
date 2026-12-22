@@ -5,8 +5,8 @@ import rtm_repair_memotopic_data as p
 import rtm_repair_memotopic_direct as direct
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8089"
-COMMIT = "COMMIT8089"
+LOCK = "819381bf36e8643a694fe9e7e5c322fed007d1f4c1018b40cfdd79957fedcfea"
+COMMIT = "aa75d3ae86d25c85091fb3b630f44fec24d68e52"
 DEST = p.file(8090, "score")
 
 

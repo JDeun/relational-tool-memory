@@ -6,8 +6,8 @@ import rtm_repair_memotopiccheck_policy as p
 from rtm_repair_memotopiccheck_metrics import evaluate
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8095"
-COMMIT = "COMMIT8095"
+LOCK = "67588cbbb946a6b8ef768df0606a74430307c47b93649ac64cf26c1361b0a2ea"
+COMMIT = "aa75d3ae86d25c85091fb3b630f44fec24d68e52"
 DEST = p.file(8096, "score")
 
 

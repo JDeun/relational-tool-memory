@@ -56709,3 +56709,57 @@ Gemma 4 E2B에서 146토큰 입력과 11번 블록을 사용했다. 내부와 �
 두 언어의 새 문장 128개를 기존 문장 256개와 대조했다. 처음 제시하는 기록 순서는 양쪽 16쌍씩 섞었다. 북부 자료와 기존 학습 결과는 고정했다. 요청별 수량 비교와 두 요청의 공동 결정을 같은 예측에서 검증한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotopicfresh_data.py) · [실험 정보](../research/results/rtm-autoresearch-8098-prefix-repair-memotopicfresh-data.json) · [원본 배열](../research/results/rtm-autoresearch-8098-prefix-repair-memotopicfresh-data.npz)
+
+### R8090 Gemma는 외부 투영을 앞섰으나 최강 직접 계산에 못 미쳤다
+
+모호한 요청 두 개를 양 순서 모두 맞힌 쌍은 Qwen 내부 1, 외부 1, 최강 직접 19였다. Gemma는 16, 2, 18이었다. 분모는 각각 32쌍이다. Gemma의 내부와 외부 차이는 +43.75%p, 직접 계산과의 차이는 −6.25%p였다. 두 모델 모두 명확한 128건은 전부 맞혔고 24쌍 작동 기준에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopic_score.py) · [실험 정보](../research/results/rtm-autoresearch-8090-prefix-repair-memotopic-score.json) · [원본 배열](../research/results/rtm-autoresearch-8090-prefix-repair-memotopic-score.npz)
+
+### R8091 허용 행동과 직접 대조를 재구성해 주 지표와 구간을 검산했다
+
+기록 두 개의 방향, 서비스별 한도, 효용상 최적 요청, 북부에서 선택한 유사도와 릿지 등 아홉 대조를 다시 계산했다. 쌍의 추출 빈도로 재표집하고 매번 최강 직접 대조를 다시 골랐다. 두 모델 모두 작동 및 고유 이득 판정에 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopic_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8091-prefix-repair-memotopic-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8091-prefix-repair-memotopic-verify.npz)
+
+### R8093 Qwen은 선택한 경험을 쓰는 단계에서 잃었고 Gemma는 대부분 유지했다
+
+초기와 내부 학습 후에 기록을 모두 맞힌 쌍은 Qwen 14→17, Gemma 15→16이다. 그중 실제 행동까지 맞힌 수는 Qwen 0/17, Gemma 15/16이다. 두 모델 모두 하나씩은 모든 기록을 맞히지 못하고도 네 행동이 맞았다. Qwen은 선택 개선만, Gemma는 사용 기준만 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicroute_score.py) · [실험 정보](../research/results/rtm-autoresearch-8093-prefix-repair-memotopicroute-score.json) · [원본 배열](../research/results/rtm-autoresearch-8093-prefix-repair-memotopicroute-score.npz)
+
+### R8094 기록 교환과 실제 행동의 일치 여부를 독립적으로 다시 계산했다
+
+북부 여섯 유사도 척도와 원본 선택 가중치에서 부호를 복구했다. 모호한 128건 중 같은 내부 계수를 쓰는 직접 계산과 모델의 두 인자가 모두 같은 건수는 Qwen 57건, Gemma 120건이다. 선택한 뒤 같은 결과를 얻었다고 볼 수 있는 범위가 다르다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8094-prefix-repair-memotopicroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8094-prefix-repair-memotopicroute-verify.npz)
+
+### R8096 내부 확률로 추가 확인을 배정해도 무작위 기대를 안정적으로 넘지 못했다
+
+확인 여덟 번씩으로 32쌍 중 Qwen은 1→8쌍, Gemma는 16→21쌍을 맞혔다. 균등 무작위 기대는 8.75쌍과 20쌍이고 단측 확률은 1과 0.3425였다. 확인한 요청만 고치면 각각 2쌍과 19쌍이었다. 선택 신호가 내부 출력일 때 같은 확인으로 직접 행동을 고친 최선은 각각 23쌍과 21쌍이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopiccheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-8096-prefix-repair-memotopiccheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-8096-prefix-repair-memotopiccheck-score.npz)
+
+### R8097 확인 전 신호와 확인 후의 두 복원 조건을 독립 검산했다
+
+두 백본과 일곱 배정에서 8건씩 총 112번 로컬 도구를 호출했다. 입력 기록과 정책으로 각 승인을 다시 계산했다. 열다섯 행동별로 골라낸 실패 수와 단측 초기하 확률을 검산했다. 모델 두 개 모두 등록한 배정 우위 기준에 닿지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopiccheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8097-prefix-repair-memotopiccheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8097-prefix-repair-memotopiccheck-verify.npz)
+
+### R8099 Qwen의 기존 가중치를 불러와 새 요청에 대해 수량을 비교했다
+
+동결된 북부 척도와 여섯 선택 가중치를 다시 사용했다. 143토큰 입력에서 128행씩 여섯 조건으로 추론했다. 선호 경로를 공통으로 주고 수량 로짓만 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-8099-prefix-repair-memotopicfresh-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8099-prefix-repair-memotopicfresh-qwen.npz)
+
+### R8100 Gemma의 기존 가중치를 새 서비스에도 그대로 적용했다
+
+150토큰 입력의 수량 로짓 여섯 조건을 저장했다. 북부 유사도와 기존 가중치가 일치하는지 확인했다. 새 요청에 대한 학습은 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-8100-prefix-repair-memotopicfresh-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8100-prefix-repair-memotopicfresh-gemma.npz)
+
+### R8101 두 요청을 함께 판단하는 방식과 재확인 대상을 고정했다
+
+여섯 모델 조건과 열 가지 직접 계산에 같은 네 행을 제공한다. 독립, 기록 순서만 합산, 두 요청의 반대 관계 적용을 구분했다. 각 조건은 두 요청의 점수 차가 작은 여덟 쌍을 선정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8101-prefix-repair-memotopicfresh-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8101-prefix-repair-memotopicfresh-policy.npz)

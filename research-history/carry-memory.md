@@ -12772,6 +12772,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8098-새-서비스-32쌍과-첫-기록의-순서를-독립적으로-정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8090 Gemma는 외부 투영을 앞섰으나 최강 직접 계산에 못 미쳤다
+
+[실험 기록](experience-trust-followup.md#r8090-gemma는-외부-투영을-앞섰으나-최강-직접-계산에-못-미쳤다)에서 입력과 검증 범위를 확인한다.
+
+## R8091 허용 행동과 직접 대조를 재구성해 주 지표와 구간을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8091-허용-행동과-직접-대조를-재구성해-주-지표와-구간을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8093 Qwen은 선택한 경험을 쓰는 단계에서 잃었고 Gemma는 대부분 유지했다
+
+[실험 기록](experience-trust-followup.md#r8093-qwen은-선택한-경험을-쓰는-단계에서-잃었고-gemma는-대부분-유지했다)에서 입력과 검증 범위를 확인한다.
+
+## R8094 기록 교환과 실제 행동의 일치 여부를 독립적으로 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r8094-기록-교환과-실제-행동의-일치-여부를-독립적으로-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8096 내부 확률로 추가 확인을 배정해도 무작위 기대를 안정적으로 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8096-내부-확률로-추가-확인을-배정해도-무작위-기대를-안정적으로-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8097 확인 전 신호와 확인 후의 두 복원 조건을 독립 검산했다
+
+[실험 기록](experience-trust-followup.md#r8097-확인-전-신호와-확인-후의-두-복원-조건을-독립-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8099 Qwen의 기존 가중치를 불러와 새 요청에 대해 수량을 비교했다
+
+[실험 기록](experience-trust-followup.md#r8099-qwen의-기존-가중치를-불러와-새-요청에-대해-수량을-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R8100 Gemma의 기존 가중치를 새 서비스에도 그대로 적용했다
+
+[실험 기록](experience-trust-followup.md#r8100-gemma의-기존-가중치를-새-서비스에도-그대로-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R8101 두 요청을 함께 판단하는 방식과 재확인 대상을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8101-두-요청을-함께-판단하는-방식과-재확인-대상을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16260,6 +16296,15 @@ python research/evaluations/rtm_repair_memotopic_policy.py
 python research/evaluations/rtm_repair_memotopicroute_policy.py
 python research/evaluations/rtm_repair_memotopiccheck_policy.py
 python research/evaluations/rtm_repair_memotopicfresh_data.py
+python research/evaluations/rtm_repair_memotopic_score.py
+python research/evaluations/rtm_repair_memotopic_verify.py
+python research/evaluations/rtm_repair_memotopicroute_score.py
+python research/evaluations/rtm_repair_memotopicroute_verify.py
+python research/evaluations/rtm_repair_memotopiccheck_score.py
+python research/evaluations/rtm_repair_memotopiccheck_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotopicfresh_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOTOPICFRESH_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotopicfresh_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOTOPICFRESH_GEMMA_OUT"
+python research/evaluations/rtm_repair_memotopicfresh_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
