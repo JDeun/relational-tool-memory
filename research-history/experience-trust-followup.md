@@ -56750,16 +56750,28 @@ Gemma 4 E2B에서 146토큰 입력과 11번 블록을 사용했다. 내부와 �
 
 동결된 북부 척도와 여섯 선택 가중치를 다시 사용했다. 143토큰 입력에서 128행씩 여섯 조건으로 추론했다. 선호 경로를 공통으로 주고 수량 로짓만 보존했다.
 
-[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-8099-prefix-repair-memotopicfresh-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8099-prefix-repair-memotopicfresh-qwen.npz)
+[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_run.py) · [실험 정보](../research/results/rtm-autoresearch-8099-prefix-repair-memotopicfresh-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8099-prefix-repair-memotopicfresh-qwen.npz)
 
 ### R8100 Gemma의 기존 가중치를 새 서비스에도 그대로 적용했다
 
 150토큰 입력의 수량 로짓 여섯 조건을 저장했다. 북부 유사도와 기존 가중치가 일치하는지 확인했다. 새 요청에 대한 학습은 없다.
 
-[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-8100-prefix-repair-memotopicfresh-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8100-prefix-repair-memotopicfresh-gemma.npz)
+[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_run.py) · [실험 정보](../research/results/rtm-autoresearch-8100-prefix-repair-memotopicfresh-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8100-prefix-repair-memotopicfresh-gemma.npz)
 
 ### R8101 두 요청을 함께 판단하는 방식과 재확인 대상을 고정했다
 
 여섯 모델 조건과 열 가지 직접 계산에 같은 네 행을 제공한다. 독립, 기록 순서만 합산, 두 요청의 반대 관계 적용을 구분했다. 각 조건은 두 요청의 점수 차가 작은 여덟 쌍을 선정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotopicfresh_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8101-prefix-repair-memotopicfresh-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8101-prefix-repair-memotopicfresh-policy.npz)
+
+### R8102 두 요청을 비교한 Gemma는 새로운 32쌍 중 31쌍을 맞혔고 직접 계산과 동률이었다
+
+독립·기록 순서만 합산·두 요청을 함께 판단한 성공 쌍은 Gemma 20→22→31, Qwen 0→0→20이다. Gemma의 쓰기 제거 17, 외부 투영 18, 최강 직접 계산 31이었다. Qwen의 세 대조는 19, 22, 30이었다. 여덟 번씩 추가 확인하고 두 요청을 보정한 뒤에는 내부 방식이 각각 Gemma 32, Qwen 23, 직접 계산 최선은 양쪽 32였다. 개선 기준은 Gemma에서만 통과했고 고유 이득 및 확인 우위는 두 모델 모두 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_score.py) · [실험 정보](../research/results/rtm-autoresearch-8102-prefix-repair-memotopicfresh-score.json) · [원본 배열](../research/results/rtm-autoresearch-8102-prefix-repair-memotopicfresh-score.npz)
+
+### R8103 공동 결정의 예측과 검증 예산 및 비교 구간을 다시 계산했다
+
+검증기의 명령줄 진입점 누락을 보완하고 고정한 공통 점수에서 순서별 결정과 확인 대상, 256개 로컬 도구 응답, 보정 후 성적과 쌍별 재표집 결과를 검산했다. 같은 내부 선택 계수로 직접 계산한 방식과 Gemma 내부 방식이 32쌍 모두 같은 수량을 골랐다. 31쌍 수준에서는 두 쌍 차이를 낼 여지가 없다. 사전 기준을 그대로 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotopicfresh_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8103-prefix-repair-memotopicfresh-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8103-prefix-repair-memotopicfresh-verify.npz)

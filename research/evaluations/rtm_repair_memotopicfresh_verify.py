@@ -143,3 +143,7 @@ def report(*, save=False):
     if save:
         p.io.save(p.file(8103, "verify"), meta, result)
     return meta, result
+
+
+if __name__ == "__main__":
+    report(save=True)

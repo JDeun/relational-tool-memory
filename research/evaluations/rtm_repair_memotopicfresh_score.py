@@ -5,8 +5,8 @@ import rtm_repair_memotopicfresh_data as p
 from rtm_repair_memotopicfresh_metrics import evaluate
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8101"
-COMMIT = "COMMIT8101"
+LOCK = "07c6cfaacea5e04f6d811a5dd466733ac50073c88d12a75cbfbd8957b168974e"
+COMMIT = "ab75083c557719451cd903a2eac83f05229f92c0"
 DEST = p.file(8102, "score")
 
 
