@@ -56985,3 +56985,15 @@ GPU의 내부 쓰기 학습과 독립적으로 진행하는 CPU 실험이다. R8
 각 집단에서 여덟 기록원의 과거 오류를 함께 보되 새로운 두 관측은 해당 기록원만 본다. 과거 자료가 공통 성향을 얼마나 지지하는지 계산해 개별 추정과 전체 추정을 혼합했다. 원본을 추가로 확인하기 전에 8,192건의 상태 확률과 서비스 선택을 모두 고정했다. 각 방식은 선택한 서비스의 실제 변화 비트 한 개만 받고 다시 결정한다. 이때의 비트는 R8122에 저장한 승인 응답에서 구한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoorigin_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8131-prefix-repair-memoorigin-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8131-prefix-repair-memoorigin-policy.npz)
+
+### R8132 공유 여부의 불확실성을 남기면 평균은 좋아졌으나 조건별 기준은 미달했다
+
+대조 전 음의 로그 확률은 혼합 0.81818, 개별 0.84246, 강제 공유 0.89912, 한 가설만 선택 0.82520이었다. 두 고정 방식 중 최저와의 이득은 0.02428 (95% 구간 0.01885~0.02984)이었다. 실제 독립 집단에서는 개별보다 0.01522, 공통 집단에서는 강제 공유보다 0.01647 나빠 두 조건 모두 허용치 0.01을 넘었다. 8,192건 중 혼합은 확인 전 5,534건, 확인 후 7,286건을 맞혔다. 확인 전 거절한 보고 비트 3,776개 중 2,508개가 실제 오류였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoorigin_score.py) · [실험 정보](../research/results/rtm-autoresearch-8132-prefix-repair-memoorigin-score.json) · [원본 배열](../research/results/rtm-autoresearch-8132-prefix-repair-memoorigin-score.npz)
+
+### R8133 기록원 여덟 명의 가능한 성향 조합을 전부 열거해 혼합 결과를 대조했다
+
+공통 성향 두 경우와 개별 성향 256가지에 대한 주변 확률을 각각 계산했다. 기록원별 성향 확률, 상태별 확률, 원본 선택과 공개, 두 번의 결정, 조건별 손실과 거절, 재표집을 다시 확인했다. 공통인지 독립인지 알려 주는 정보는 없으며, 조건별로 더 유리한 비교법은 평가할 때만 정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoorigin_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8133-prefix-repair-memoorigin-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8133-prefix-repair-memoorigin-verify.npz)
