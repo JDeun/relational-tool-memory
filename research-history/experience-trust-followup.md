@@ -56959,3 +56959,15 @@ GPU의 내부 쓰기 학습과 독립적으로 진행하는 CPU 실험이다. R8
 변화와 보고 오류를 서로 독립적으로 뽑았다. 각 시점의 관측 한 건에 대한 원래 응답은 모의 환경의 R436 검사를 실행해 받았다. 현재 비트에 대한 판단으로 원본을 요청할지 먼저 정한 뒤 선택한 경우에만 전달했다. 같은 일정 아래 해당 대조 한 건을 생략한 경우까지 총 6,144시점의 결정을 기록했다. 내부 쓰기 학습 실험과 독립적인 외부 절차다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotimed_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8128-prefix-repair-memotimed-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8128-prefix-repair-memotimed-policy.npz)
+
+### R8129 원본을 확인해도 시점을 고르는 방식이 일정한 확인을 앞서지 못했다
+
+표시 의미가 바뀐 집단의 3,072시점에서 두 상태를 모두 맞힌 횟수는 무확인 1,204회, 가변 확인 1,305회, 첫 기회 확인 1,333회였다. 가변 방식은 무확인보다 +3.29%p (95% 구간 +2.12~+4.62), 같은 비용 최고보다 −0.91%p (−2.67~+0.20)였다. 안정 집단은 각각 +3.74%p와 +0.52%p였다. 사전 개선 기준 미달이다. 바뀐 집단의 가변 확인 512건은 즉시 84건을 구제했다. 같은 서비스를 다음에 볼 수 있던 440건에서는 25건을 구제하고 15건을 잃었다. 대조 전 보고를 거절한 245건 중 121건만 옳았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimed_score.py) · [실험 정보](../research/results/rtm-autoresearch-8129-prefix-repair-memotimed-score.json) · [원본 배열](../research/results/rtm-autoresearch-8129-prefix-repair-memotimed-score.npz)
+
+### R8130 이후 확인 위치를 고정한 상태에서 한 번의 대조만 생략한 경로를 검산했다
+
+명시적 전이행렬에서 각 가설의 확률을 전개해 여섯 방식의 결정 전후 상태, 선택 시점과 기대 이득, 원본 하나를 보지 못한 2시점 후의 예측을 검산했다. 두 집단의 6,144시점에서 거절 판단, 원본 비트, 고정 일정 비교, 4,096회 재표집 구간과 판정이 일치했다. 이후 선택까지 새로 최적화했을 때의 효과는 이 수치로 알 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimed_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8130-prefix-repair-memotimed-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8130-prefix-repair-memotimed-verify.npz)
