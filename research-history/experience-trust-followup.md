@@ -56211,3 +56211,21 @@ R8027에서 경로와 수량을 생성한 내부 교체 조건은 Qwen 32건 중
 R8023의 관측과 질문에서 JSON 예시 수량을 1에서 2로 바꿨다. 예시가 확인 위치보다 뒤에 있어 확인 상태를 캡처하는 입력도 동일하다. 입력과 출력 파일을 지정하는 부분 외에는 같은 모델 실행 코드를 사용한다. 두 숫자는 모두 요청량과 제한 수량보다 작다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolaneexample_data.py) · [실험 정보](../research/results/rtm-autoresearch-8029-prefix-repair-memolaneexample-data.json) · [원본 배열](../research/results/rtm-autoresearch-8029-prefix-repair-memolaneexample-data.npz)
+
+### R8030 같은 Qwen에서 예시 수량을 2로 바꿔 다시 생성했다
+
+R8024의 체크포인트와 생성 함수를 그대로 사용했다. 모델에 제공하는 질문 앞부분과 확인 결과는 같고 뒤쪽의 예시만 바꿨다. 원문, 생성 토큰, 교체 위치, 쌍별 로짓 변화와 복원 오차를 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolaneexample_run.py) · [실험 정보](../research/results/rtm-autoresearch-8030-prefix-repair-memolaneexample-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8030-prefix-repair-memolaneexample-qwen.npz)
+
+### R8031 Gemma의 같은 블록과 같은 확인 상태에서 예시 수량을 바꿨다
+
+R8025와 같은 모델과 생성 상한을 사용했다. 차단, 본문, 슬롯 조건의 원본을 저장했다. 두 조건을 같은 도구의 반복 실행으로 취급한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolaneexample_run.py) · [실험 정보](../research/results/rtm-autoresearch-8031-prefix-repair-memolaneexample-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8031-prefix-repair-memolaneexample-gemma.npz)
+
+### R8032 생성 요청 384건과 예시 숫자가 바뀐 위치를 고정했다
+
+R8024·8025와 쌍별로 입력을 대조했다. 차단 및 본문에서 확인 위치 뒤의 한 토큰만 달랐다. 바뀐 토큰 위치는 같은 문장의 두 조건이 일치했고, 전체 길이와 교체 블록은 같았다. 차단할 때 현재 정책을 바꿔도 생성한 토큰이 같음을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolaneexample_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8032-prefix-repair-memolaneexample-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8032-prefix-repair-memolaneexample-policy.npz)
