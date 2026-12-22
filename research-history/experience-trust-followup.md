@@ -51323,3 +51323,27 @@ R7441의 아홉 모의 환경과 두 오류의 독립성, 쌍마다 균등한 �
 [첫 코드](https://github.com/JDeun/relational-tool-memory/commit/92c6064613811509cc91c68c669538176bda27a9)는 마지막 블록도 입력 전체 길이를 받는다고 가정했다. 실제 GB10 환경의 Gemma 4는 공유 KV 구간에서 `logits_to_keep=1`이면 마지막 위치 하나만 남길 수 있다. 첫 개발 입력의 수집 단계에서 `ValueError: Repeated or malformed aux state`가 났다. 학습과 평가 출력은 없었다. 원본 로그의 SHA-256은 `f1b7a0105bdd13e9ba698973ac337e18715b69d6815620c0612bfe3abe946355`이다.
 
 Gemma에서 전체 또는 한 위치만 허용하고, 보조 입력과 잔차 및 MLP 입력의 길이가 일치하는지 확인한다. 동일하게 마지막 토큰만 쓰고 비교한다. Qwen의 전체 길이 조건, 모델, 학습 절차, 표본, 판정 기준은 유지한다. Gemma만 별도 경로에서 다시 실행한다.
+
+### R7448 Qwen의 동결 블록에 연결한 모듈과 외부 판독을 각각 학습했다
+
+내부와 외부 모듈은 각각 39,200개, 별도 직접 학습 판독은 22,824개 파라미터로 구성했다. 학습 손실은 이 순서로 첫 갱신 전 0.8780·0.8781·0.6930, 80번째 갱신 직전 0.1040·0.0791·0.1588였다. GB10에서 모델 로드부터 실행까지 84.2초였다. 실제 전체 전진과 마지막 토큰 재계산의 최대 로짓 차이 3.05e-5, 표시 쌍의 선택 변화 0건, 근거 정정 뒤 오차 0, 일반 24문항의 오차 0였다. [실행 코드](https://github.com/JDeun/relational-tool-memory/commit/92c6064613811509cc91c68c669538176bda27a9)의 가중치와 원시 결과를 원본 배열에 함께 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolearn_run.py) · [실험 정보](../research/results/rtm-autoresearch-7448-prefix-repair-memolearn-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7448-prefix-repair-memolearn-qwen.npz)
+
+### R7449 Gemma에서 마지막 위치의 상태를 수집해 같은 세 학습을 마쳤다
+
+내부와 외부 모듈은 각각 47,392개, 별도 직접 학습 판독은 22,824개 파라미터로 구성했다. 학습 손실은 이 순서로 첫 갱신 전 0.8660·0.8661·0.6930, 80번째 갱신 직전 0.0920·0.1190·0.1588였다. GB10에서 모델 로드부터 실행까지 126.9초였다. 실제 전체 전진과 마지막 토큰 재계산의 최대 로짓 차이 1.34e-5, 표시 쌍의 선택 변화 0건, 근거 정정 뒤 오차 0, 일반 24문항의 오차 0였다. [실행 코드](https://github.com/JDeun/relational-tool-memory/commit/09d512d5fc53aaf6a7921059025c851dc841c73f)의 가중치와 원시 결과를 원본 배열에 함께 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolearn_run.py) · [실험 정보](../research/results/rtm-autoresearch-7449-prefix-repair-memolearn-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7449-prefix-repair-memolearn-gemma.npz)
+
+### R7450 두 모델에서 열세 가지 판독과 실제 개입 검사를 고정했다
+
+학습 대상 768개의 표시 순서, 본 시험의 토큰 길이, 문자 예시의 두 기록과 나머지 토큰의 불변성, 가중치 개수, 실제 이동량을 대조했다. 보기 순서마다 A와 B의 차이를 구해 원래 표시에서 뒤집은 표시를 뺀다. 개별 기록 경로와 공통 경로는 각각 따로 제거하고, 질문에 의한 조절도 제거했다. 틀린 기록을 교체하면 두 경로를 모두 다시 계산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolearn_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7450-prefix-repair-memolearn-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7450-prefix-repair-memolearn-policy.npz)
+
+### R7453 과거를 가릴 때 답이 변하는지와 재실행 전 판독을 고정했다
+
+각 언어에서 별도로 한 묶음 네 항목 중 한 곳을 다시 실행한다. 선택에 쓸 수 있는 것은 관측된 과거와 확인 응답 및 질문의 두 보기다. 직접 코사인도 같은 조건에서 별도로 판독한다. 과거와 확인이 다른 규칙을 지지하는 경우까지 네 가지 가능성을 전부 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoinfluence_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7453-prefix-repair-memoinfluence-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7453-prefix-repair-memoinfluence-policy.npz)

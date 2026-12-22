@@ -10192,6 +10192,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7447-기존-32쌍을-학습-전용으로-두고-32쌍의-다른-연산을-실행했다)에서 입력과 검증 범위를 확인한다.
 
+## R7448 Qwen의 동결 블록에 연결한 모듈과 외부 판독을 각각 학습했다
+
+[실험 기록](experience-trust-followup.md#r7448-qwen의-동결-블록에-연결한-모듈과-외부-판독을-각각-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R7449 Gemma에서 마지막 위치의 상태를 수집해 같은 세 학습을 마쳤다
+
+[실험 기록](experience-trust-followup.md#r7449-gemma에서-마지막-위치의-상태를-수집해-같은-세-학습을-마쳤다)에서 입력과 검증 범위를 확인한다.
+
+## R7450 두 모델에서 열세 가지 판독과 실제 개입 검사를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7450-두-모델에서-열세-가지-판독과-실제-개입-검사를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7453 과거를 가릴 때 답이 변하는지와 재실행 전 판독을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7453-과거를-가릴-때-답이-변하는지와-재실행-전-판독을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13035,6 +13051,10 @@ python research/evaluations/rtm_repair_memorecheck_verify.py
 python research/evaluations/rtm_repair_memofallback_score.py
 python research/evaluations/rtm_repair_memofallback_verify.py
 python research/evaluations/rtm_repair_memolearn_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memolearn_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOLEARN_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memolearn_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOLEARN_GEMMA_OUT"
+python research/evaluations/rtm_repair_memolearn_policy.py
+python research/evaluations/rtm_repair_memoinfluence_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
