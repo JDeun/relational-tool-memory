@@ -55793,3 +55793,15 @@ R7970에서 개별 쓰기를 하나씩 끄면 Gemma의 평균이 소폭 올라�
 주 조건의 내부 학습 선택이 전체 유지보다 두 모델 각각 0.5%p 이상 높고 두 비교 Holm 보정 p값이 모두 0.05 이하면 선택 효과로 기록한다. 나머지 다섯 차단 대조도 각각 0.5%p 이상과 별도 열 비교 보정 p값 0.05 이하를 만족하고 재확인 후 전체 유지보다 1%p 넘게 손해보지 않아야 선택을 채택한다. 높은 단순 대조를 빠뜨리지 않도록 릿지 과거 고정 차단, 최근 고정 차단, 감사 차단까지 더해 직접 및 기타 대조는 열두 개다. 각각 2%p 이상과 별도 24개 비교 보정 p값 0.05 이하가 추가로 필요하다. 무작위 한 번 확인에서 전체 유지와 비교한 두 차이도 별도로 보정해 기록한다. 16개 분야의 양측 부호 반전 검정을 사용한다. 일반 120문장과 실시간 쓰기·양방향 정정의 검증 기준은 R7966과 같다. 차단을 적용한 일반 문장도 각 세 신뢰도와 두 표시에서 평균 KL 0.02 nat 및 최상위 토큰 변경률 5%를 넘지 않아야 한다. 비활성 차이는 0이어야 한다.
 
 Gemma에서는 고정 차단이 이미 유리했던 개발 자료보다 새 자료에서 효과가 작을 것으로 예상한다. 판정이 변하는 행에 집중하면 전체 유지보다 이득을 얻을 수 있으나 두 백본 모두 같은 계산을 쓰는 릿지까지 앞설지는 불확실하다.
+
+### R7978 과거와 최근의 쓰기를 선택할 회귀식 고정
+
+R7945·7948의 기존 훈련용 도구 64개에서 각 모델과 릿지에 두 경로와 세 규칙을 적합했다. 통합 관계 신호는 계속 공급한다. 한 개별 쓰기를 차단한 뒤 두 답의 판정이 바뀌었을 때만 그 선택의 예상 이득을 평가한다. 두 선택이 동률이거나 이득이 없으면 모두 유지한다. R7966·7969에서는 계수를 바꾸지 않고 개발용 선택만 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatelearn_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7978-prefix-repair-memogatelearn-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7978-prefix-repair-memogatelearn-policy.npz)
+
+### R7981 쓰기 선택의 독립 시험 자료 고정
+
+[교통과 시설 32개 도구](../research/evaluations/rtm_repair_memogatehold_first.py)와 [공예와 식품 등 32개 도구](../research/evaluations/rtm_repair_memogatehold_second.py)에서 384개 실행값을 확인했다. 192개 입력이 이전 여덟 자료 및 서로 간에 겹치지 않았다. 새 패널에 적용할 R7978의 계수는 개발 비교를 채점하기 전에 고정했다. 120개 일반 문장도 세 가지 쓰기 조건의 보존 검증에 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogatehold_data.py) · [실험 정보](../research/results/rtm-autoresearch-7981-prefix-repair-memogatehold-data.json) · [원본 배열](../research/results/rtm-autoresearch-7981-prefix-repair-memogatehold-data.npz)
