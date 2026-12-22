@@ -5,8 +5,8 @@ import rtm_repair_memorepeatcap_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7534, "score")
-LOCK = "LOCK7533"
-COMMIT = "COMMIT7533"
+LOCK = "8ce0ffacbdd679f5e7a19658f9e918f71a222848b951f0ba884ab298d9d210c5"
+COMMIT = "c98552c884500e9640f53de97cc823bdac3b4a20"
 DEN = 2 * 20 * 20 * 20 * 2
 # A row is the probability mass over a correct replacement, an opposite
 # replacement and reuse of the original record, scaled by twenty.

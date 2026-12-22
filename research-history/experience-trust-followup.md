@@ -52039,3 +52039,17 @@ R7531의 직접 코사인 큰 값 우선을 그대로 두었을 때 내부 방�
 두 입력의 실제 관측마다 후속 답이 결정된다. 입력을 다시 확인하면 응답 하나가 교체된다. 따라서 두 입력에서 가능한 네 관측의 결합 판독과 기존 반복 선택 확률을 고정했다. 새로운 관측이나 세 번째 입력의 실행을 허용하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memorepeatcap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7533-prefix-repair-memorepeatcap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7533-prefix-repair-memorepeatcap-policy.npz)
+
+### R7534 고정된 직접 대조에 대한 2%p 상한 예측은 Gemma에서만 맞았다
+
+정확한 반복 응답에서 생략을 허용하든 아니든 내부 판독 상한은 Qwen 76.7734%, Gemma 76.2617%였다. 기존 코사인 큰 값 우선의 74.6289% 대비 최대 +2.1445%p와 +1.6328%p다. Gemma는 반복 대상 선택만으로 현재 2%p 목표를 이룰 수 없다. Qwen에서는 0.1445%p의 여유가 남지만 실제로 달성했다는 뜻은 아니다. 직접 판독도 사후에 가장 유리한 반복을 허용하면 76.9453%, 생략도 허용하면 77.0234%다.
+
+독립 10% 오류에서 생략을 허용할 때 두 최대 차이는 +3.4273%p와 +3.0047%p다. 절반을 복사하고 나머지에서 10% 틀리면 각각 +1.8348%p와 +1.5023%p로 두 모델 모두 목표에 미달한다. 같은 반복을 강제하고 두 판독 사이 차이만 최대화하면 정확한 한 번에서 +4.2842%p, +4.2695%p까지 허용된다. 이 마지막 비교에서는 직접 대조의 선택도 바뀌므로 앞의 상한을 대체하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorepeatcap_score.py) · [실험 정보](../research/results/rtm-autoresearch-7534-prefix-repair-memorepeatcap-score.json) · [원본 배열](../research/results/rtm-autoresearch-7534-prefix-repair-memorepeatcap-score.npz)
+
+### R7535 숨은 오류와 반복 응답을 먼저 합산해 상한 검산
+
+세 판독과 세 재실행 신뢰도 및 일곱 정책의 기존 평균 63개를 복원했다. 과거와 첫 확인의 오류를 독립적으로 열거해 관측과 행동별 정답 질량을 다시 계산했고 모든 상한이 일치했다. 환경별 오류율을 아는 유리한 조건에서도 정확한 한 번의 Gemma 상한은 76.3320%였다. 원래 모델 구조 전체에 관한 불가능성 주장이 아니다. 현재 두 기록을 같은 방식으로 읽는 조건에 한정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorepeatcap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7535-prefix-repair-memorepeatcap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7535-prefix-repair-memorepeatcap-verify.npz)

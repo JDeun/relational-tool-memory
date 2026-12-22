@@ -10536,6 +10536,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7533-현재-결합-판독을-유지하는-선택-규칙의-범위-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7534 고정된 직접 대조에 대한 2%p 상한 예측은 Gemma에서만 맞았다
+
+[실험 기록](experience-trust-followup.md#r7534-고정된-직접-대조에-대한-2p-상한-예측은-gemma에서만-맞았다)에서 입력과 검증 범위를 확인한다.
+
+## R7535 숨은 오류와 반복 응답을 먼저 합산해 상한 검산
+
+[실험 기록](experience-trust-followup.md#r7535-숨은-오류와-반복-응답을-먼저-합산해-상한-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13465,6 +13473,8 @@ python research/evaluations/rtm_repair_memorepeat_policy.py
 python research/evaluations/rtm_repair_memorepeat_score.py
 python research/evaluations/rtm_repair_memorepeat_verify.py
 python research/evaluations/rtm_repair_memorepeatcap_policy.py
+python research/evaluations/rtm_repair_memorepeatcap_score.py
+python research/evaluations/rtm_repair_memorepeatcap_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
