@@ -53191,3 +53191,15 @@ R7660의 성적을 본 뒤 정한 사후 기전 시험이다. 네 세계를 섞�
 서로 다른 실제 과거 기록이나 언어는 합치지 않았다. 기존의 열여덟 판독에서 최종 선택을 내리기 전 연속값을 원래 보기 방향으로 맞추고 평균했다. 두 도구를 함께 뒤집는 경우가 주 비교다. 이번 결과는 이미 앞 시험에 사용한 과제에서의 진단이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoorbit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7668-prefix-repair-memoorbit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7668-prefix-repair-memoorbit-policy.npz)
+
+### R7669 두 도구의 보기를 함께 뒤집으면 내부 판독의 불일치가 줄었다
+
+두 결과를 평균하자 보기 순서에 따른 주 판독 불일치가 Qwen 44.34%에서 6.84%, Gemma 40.82%에서 5.47%가 됐다. 정답 방향 이동은 69.24%, 69.34%로 올랐다. Qwen 순서군에서 −1.56%p로 사전에 허용한 −1%p를 넘었다. 도구별 확률 직접 결합 70.31%에는 둘 다 미달했다. 표시 수가 두 배인 두 모델 공통 후보는 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoorbit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7669-prefix-repair-memoorbit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7669-prefix-repair-memoorbit-score.npz)
+
+### R7670 보기 순서 변환과 판단 일치율 재검산
+
+별도 코드로 각 보기에서 같은 정답 방향을 맞춘 뒤 평균해 다섯 변환과 열여덟 방식 전체의 투표와 영역·군·언어·불일치율을 확인했다. 최종 로짓 기준 불일치는 동시에 뒤집은 경우에도 Qwen 52.93%, Gemma 37.30%였다. 이 진단은 내부 변화 방향의 안정성과 실제 최종 선택의 안정성을 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoorbit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7670-prefix-repair-memoorbit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7670-prefix-repair-memoorbit-verify.npz)
