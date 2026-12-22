@@ -88,3 +88,18 @@ class Results(unittest.TestCase):
         confirm(mean[:, :, :1] - mean[:, :, [10, 11]], y["adjusted"])
         confirm(mean[:, :, :1] - mean[:, :, [15, 4]], y["againstSum"])
         self.assertTrue((y["flips"] >= 0).all())
+
+    def test_time_of_refresh(self):
+        y = get(7877)
+        g = y["groups"]
+        np.testing.assert_allclose(
+            g[..., 1], get(7868)["groups"][..., 0], rtol=0, atol=1e-12
+        )
+        avg = g.mean(2)
+        confirm(avg[:, :, 5, :1] - avg[:, :, 5, [1, 5]], y["adjusted"])
+        confirm(avg[:, :, 5, :1] - avg[:, :, 5, [2, 3]], y["againstChoice"])
+        confirm(
+            avg[:, :, 5:6, 0] - avg[:, :, [3, 6, 7, 12, 13, 14], 0], y["againstDirect"]
+        )
+        np.testing.assert_allclose(y["swapRate"][..., 5], 0.5, rtol=0, atol=1e-12)
+        np.testing.assert_allclose(g[..., 14, 0], g[..., 14, 1], rtol=0, atol=1e-12)

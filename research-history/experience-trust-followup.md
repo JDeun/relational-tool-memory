@@ -54935,3 +54935,21 @@ R7858의 훈련·시험 문장 중복은 없었다. 하지만 두 기록의 57�
 각 표시의 57개 수가 모두 같은 경우를 묶되 양과 음의 0은 동일하게 취급한다. 각 묶음에서 A와 B가 각각 정답인 횟수 중 큰 수를 더하면 이 특징만을 받아 고정된 답을 내는 임의 판독의 표본 내 정답 수 상한이다. 이 상한은 정답을 본 뒤 계산하며 학습·선택에 쓰지 않는다. 입력 원문을 보는 경로에는 이 제약이 없다. 전체, 훈련과 중복되는 특징, 나머지 특징, 두 정답이 모두 등장하는 묶음, 그 밖의 묶음을 집계한다. 같은 특징에서 경로별 판독 자체가 바뀐 묶음 수도 보고한다. 답 후보 순서 두 개는 서로 반대의 투표로 변환한다.
 
 두 직접 신경망과 릿지가 상한을 넘거나 같은 특징에서 판독이 달라지면 구현을 점검한다. 원문을 받은 주 내부 어댑터 또는 기존 RTM이 두 모델 모두에서 충돌 묶음의 상한을 적어도 2%p 넘고 충돌 묶음이 양쪽 표시를 합쳐 최소 32개 판정을 포함할 때만 이 자료에서 57개 특징을 넘어서는 단서를 활용했다는 후속 가설을 채택한다. 충돌이 없다면 판정 불가다. 두 표시의 반전 중복과 분야를 가로지르는 묶음으로 인해 독립 표본 검정으로 취급하지 않는다. 이 한계는 원문이나 추가 정보를 쓰는 직접 계산에는 적용되지 않는다. 단순식 투표는 절대 지지 수에 접근하므로 57개 특징만 받는 대조로 단정하지 않는다. 같은 특징에서 원문에 따라 답이 바뀌어도 그 방향이 유용할지는 불확실하다.
+
+### R7877 실제로 다시 실행한 응답을 최근 자리에 넣는 순서 채택, 선택 근거 강화 미달
+
+R7840 경로에서 재실행한 응답을 마지막에 놓으면 원래 위치를 유지하는 경우보다 Qwen 2.19%p, Gemma 1.88%p 높았다. 오류 횟수만 보고 재실행한 경우에는 오히려 각각 0.27%p, 0.22%p 낮았다. 같은 배치로 릿지는 80.82%, 기존 RTM은 각각 83.24%, 79.47%였다. 새 도구에서의 독립 재현이 남았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviselatest_score.py) · [실험 정보](../research/results/rtm-autoresearch-7877-prefix-repair-memoreviselatest-score.json) · [원본 배열](../research/results/rtm-autoresearch-7877-prefix-repair-memoreviselatest-score.npz)
+
+### R7878 한 건의 재실행 위치와 시간 순서 검산
+
+여섯 정책에서 고른 관측과 실제 표시 위치를 대조했다. 원래 순서를 유지한 대조가 R7868과 같고, 통합 단순식은 시간 순서에 무관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviselatest_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7878-prefix-repair-memoreviselatest-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7878-prefix-repair-memoreviselatest-verify.npz)
+
+### R7879 관측 특징의 중복과 표시별 판정 고정
+
+오류 없는 관측의 시간·버전·표시 순서를 유지하고 같은 57개 수를 가진 경우에만 같은 번호를 부여했다. 고유 입력과 훈련 특징 중복을 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisealias_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7879-prefix-repair-memorevisealias-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7879-prefix-repair-memorevisealias-policy.npz)
