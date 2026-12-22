@@ -36,6 +36,7 @@ class Capture(unittest.TestCase):
                 self.lm_head = torch.nn.Identity()
 
             def forward(self, input_ids, **kwargs):
+                self.keep = kwargs["logits_to_keep"]
                 x = input_ids.float()[..., None].expand(-1, -1, 2)
                 for layer in self.blocks:
                     x = layer(x)
@@ -48,3 +49,6 @@ class Capture(unittest.TestCase):
         torch.testing.assert_close(cache["final"], a)
         torch.testing.assert_close(b, a + torch.tensor([2.0, -1.0]))
         torch.testing.assert_close(a, r.forward(*args)[0])
+        self.assertEqual(net.keep, 1)
+        torch.testing.assert_close(a, r.forward(*args, full_sequence=True)[0])
+        self.assertEqual(net.keep.tolist(), [4])

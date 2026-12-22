@@ -50795,3 +50795,7 @@ R7351에서 저장한 다른 열다섯 묶음에 대한 임계값을 읽었다. 
 [선형계획 구현](../research/evaluations/rtm_repair_forwardrisk_lp.py)으로 136개 관측 상태에 대한 정정 확률을 구했다. 12개 환경 평균을 높이면서 환경마다 고정 방식 대비 손해를 0.5%p 이내로 제한한다. 과거 두 기록이 함께 틀릴 확률을 바꾼 24개 제약을 더한 두 번째 해도 저장했다. 적합에는 모델의 예측 정오를 사용하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_forwardrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7387-prefix-repair-forwardrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7387-prefix-repair-forwardrisk-policy.npz)
+
+#### R7392 실행 오류와 복구
+
+최초 실행은 첫 단계의 출력 저장 전에 CUDA 인덱스 오류로 끝났다. 핵심 오류는 `IndexKernel.cu:111 ... index out of bounds`와 `CUDA error: device-side assert triggered`였다. 저장된 결과가 없고 GPU 작업도 종료된 것을 확인했다. Gemma의 공유 K/V 층에서는 마지막 로짓 하나만 정수 인자로 요청할 때 질문 앞 토큰이 제거된다. 공유 층까지 표식이 필요한 경우 출력 인덱스를 길이 1인 텐서로 요청해 내부 시퀀스 전체를 유지한다. 같은 층, 표식, 문항, 표시 순서와 기준을 유지하고 모든 조건을 처음부터 다시 실행한다. 전체 시퀀스가 아니면 쓰기 전에 실패하게 했다. 공유 층에서 과거 위치의 값을 바꿔도 뒤쪽 토큰이 새 K/V를 읽지 못해 효과가 없을 수 있다. 이 층도 비교에 그대로 남긴다.

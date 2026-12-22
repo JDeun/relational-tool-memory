@@ -48,12 +48,14 @@ def insert(h, loc, offset):
     return out
 
 
-def forward(net, x, at, blocks, ids, edit=None, observe=False):
+def forward(net, x, at, blocks, ids, edit=None, observe=False, full_sequence=False):
     states = {}
 
     def hook(i):
         def intercept(module, args):
             h = args[0]
+            if h.shape[:2] != x.shape:
+                raise ValueError("Cannot inspect a sliced marker sequence")
             if i in states:
                 raise ValueError("Repeated block")
             states[i] = h[torch.arange(len(h), device=x.device), at].clone()
@@ -72,8 +74,10 @@ def forward(net, x, at, blocks, ids, edit=None, observe=False):
                 stack.enter_context(block.register_forward_pre_hook(hook(i)))
         if observe:
             stack.enter_context(net.lm_head.register_forward_pre_hook(last))
+        # A tensor requests one output position without pruning Gemma's shared blocks.
+        keep = torch.tensor([x.shape[1] - 1], device=x.device) if full_sequence else 1
         logits = (
-            net(input_ids=x, use_cache=False, logits_to_keep=1)
+            net(input_ids=x, use_cache=False, logits_to_keep=keep)
             .logits[:, -1, ids]
             .float()
         )
@@ -97,6 +101,8 @@ def capture(net, tok, ids, device, prefix, suffix):
     model = net.model.language_model
     levels = [1, len(model.layers) // 4, len(model.layers) // 2]
     blocks = [model.layers[i] for i in levels]
+    shared = getattr(model, "first_kv_shared_layer_idx", len(model.layers))
+    full_sequence = levels[-1] >= shared
     batches_cpu = list(batches(prompts))
     width = net.lm_head.weight.shape[1]
     logits = np.empty((23, 320, 2), np.float32)
@@ -116,7 +122,7 @@ def capture(net, tok, ids, device, prefix, suffix):
             at = torch.as_tensor(loc[ix], device=device)
             if i < 3:
                 x[torch.arange(len(x), device=device), at] = int(tags[i])
-            out, cache = forward(net, x, at, blocks, ids, edit, i < 3)
+            out, cache = forward(net, x, at, blocks, ids, edit, i < 3, full_sequence)
             logits[i, ix] = out.cpu().numpy()
             if i == 0:
                 hidden[ix] = cache["final"].cpu().numpy()
