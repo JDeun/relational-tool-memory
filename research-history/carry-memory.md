@@ -11692,6 +11692,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7822-새-산술-도구-64개와-개별-관측관계-기억-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7823 Qwen3.5 0.8B Base에서 산술 기억과 실제 내부 쓰기
+
+[실험 기록](experience-trust-followup.md#r7823-qwen35-08b-base에서-산술-기억과-실제-내부-쓰기)에서 입력과 검증 범위를 확인한다.
+
+## R7824 Gemma 4 E2B에서 산술 기억과 실제 내부 쓰기
+
+[실험 기록](experience-trust-followup.md#r7824-gemma-4-e2b에서-산술-기억과-실제-내부-쓰기)에서 입력과 검증 범위를 확인한다.
+
+## R7825 모델별 산술 기억과 대조의 답 고정
+
+[실험 기록](experience-trust-followup.md#r7825-모델별-산술-기억과-대조의-답-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7828 두 관측의 관계와 신뢰도에 따른 선택 고정
+
+[실험 기록](experience-trust-followup.md#r7828-두-관측의-관계와-신뢰도에-따른-선택-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7831 미관측 확인값에 대한 가설 분할과 우선순위 고정
+
+[실험 기록](experience-trust-followup.md#r7831-미관측-확인값에-대한-가설-분할과-우선순위-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7834 이전 출처 모형의 거부·수용 확률 고정
+
+[실험 기록](experience-trust-followup.md#r7834-이전-출처-모형의-거부수용-확률-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14910,6 +14934,12 @@ python research/evaluations/rtm_repair_memofieldshift_policy.py
 python research/evaluations/rtm_repair_memofieldshift_score.py
 python research/evaluations/rtm_repair_memofieldshift_verify.py
 python research/evaluations/rtm_repair_memocalc_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memocalc_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOCALC_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memocalc_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOCALC_GEMMA_OUT"
+python research/evaluations/rtm_repair_memocalc_policy.py
+python research/evaluations/rtm_repair_memocalctrust_policy.py
+python research/evaluations/rtm_repair_memocalcvalue_policy.py
+python research/evaluations/rtm_repair_memocalcaudit_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

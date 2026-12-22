@@ -54501,3 +54501,39 @@ R7820의 8건과 4건으로 나눈 변경 모형 결합 추정이 다른 도구�
 공통 지지가 없을 때 신뢰도 선택은 혼합 추정, 12건 합산, 최근 네 건만, 안정 모형만, 두 구간 분리 모형만, 참값을 제공한 경우, 첫 기록 고정, 확인 결과 고정 순이다. 추가로 공통 지지가 있어도 무조건 두 기록 통합, 확인 결과만 사용, 혼합 추정으로 하나만 사용하는 대조도 기록한다. 출처 신뢰도와 오류 모형이 맞는다는 조건에 한정한다.
 
 R7820과 같은 효과가 전이되는 기준은 내부 두 모델 모두 역전 조건에서 합산보다 다음 출력 정답률이 0.5%p 이상 높고 두 검정 보정 p값이 모두 0.05 이하이며 안정 시 손해가 0.25%p 이내인 경우다. 두 체제 평균에서 분리 모형만 사용하는 대조보다 0.1%p 이상 개선하고 별도 두 보정 p값이 모두 0.05 이하일 때에만 모형 결합이 더 낫다고 판단한다. 같은 혼합 추정과 공통 지지 규칙에서 외부 어댑터·직접 신경망·무편집·릿지·단순식 대비 각 2%p 이상, 별도 열 검정 보정 p값이 각 0.05 이하일 때만 내부 우위를 인정한다. 절반의 조건에서는 첫 기록이 항상 옳으므로 최근 응답의 가치를 높게 추정할 때 손실이 있을 수 있다. 기존 과제군 부호 반전과 Holm 보정 단위를 유지한다.
+
+### R7823 Qwen3.5 0.8B Base에서 산술 기억과 실제 내부 쓰기
+
+480개 이전 예에서 내부·외부·직접 계산을 각각 80회 학습했다. 시험 표시 1,024건에서 실제 순전파와 분리 계산의 로짓 최대 오차는 0.00000763, 잘못된 근거를 정정한 256건의 최대 오차는 0.00001979였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalc_run.py) · [실험 정보](../research/results/rtm-autoresearch-7823-prefix-repair-memocalc-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7823-prefix-repair-memocalc-qwen.npz)
+
+### R7824 Gemma 4 E2B에서 산술 기억과 실제 내부 쓰기
+
+같은 훈련과 시험에서 실제 순전파와 분리 계산의 최대 오차는 0.00007153, 근거 정정 후에는 0.00004387이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalc_run.py) · [실험 정보](../research/results/rtm-autoresearch-7824-prefix-repair-memocalc-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7824-prefix-repair-memocalc-gemma.npz)
+
+### R7825 모델별 산술 기억과 대조의 답 고정
+
+후보를 바꾼 점수를 정렬했다. 전체 모델 실행과 분리 계산 간 답의 일치, 복원 후 선택, 첫 응답이 같은 16과제에서 버전 표시가 구별되지 않음을 검증했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalc_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7825-prefix-repair-memocalc-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7825-prefix-repair-memocalc-policy.npz)
+
+### R7828 두 관측의 관계와 신뢰도에 따른 선택 고정
+
+관측된 두 값에서 공통 지지 여부를 먼저 구했다. 이전 기록과 확인 응답, 둘의 통합 중 무엇을 쓸지 결정할 때 정답 버전을 보지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalctrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7828-prefix-repair-memocalctrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7828-prefix-repair-memocalctrust-policy.npz)
+
+### R7831 미관측 확인값에 대한 가설 분할과 우선순위 고정
+
+추가 실행을 하기 전 입력에서 가설들의 응답을 예측했다. 확인할 곳을 정할 때 사용한 것은 그룹 안의 이전 관측과 최종 후보, 확인용 입력뿐이다. 합성 검사 도중 두 도구 점수를 결합할 때 배열 차원의 순서를 고쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalcvalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7831-prefix-repair-memocalcvalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7831-prefix-repair-memocalcvalue-policy.npz)
+
+### R7834 이전 출처 모형의 거부·수용 확률 고정
+
+R7819의 45가지 성공 수 조합별 추정치를 고정해 사용했다. 공통 근거가 없는 경우 목표 설정이 얼마나 자주 바뀌었는지에 대한 감사 이력과 함께 확인 응답 채택 여부를 결정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalcaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7834-prefix-repair-memocalcaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7834-prefix-repair-memocalcaudit-policy.npz)
