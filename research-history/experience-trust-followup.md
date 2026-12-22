@@ -51569,3 +51569,15 @@ R7476과 R7477은 열 판독의 시간을 한 묶음으로 저장하므로 R7475
 항목의 하위 다섯 비트에서 언어·배정·지시·전표·세계 조합을 하나씩 뽑았다. 세계는 최상위 비트와 언어 비트를 배타적 논리합으로 섞어 두 영역에서 균형을 맞췄다. 원본에서 본 질문과 네 가지 보조 표시 쌍의 토큰, 관측한 기록, 새 입력과 보기, 고정 가중치만 내보냈다.
 
 [계산 코드](../research/evaluations/rtm_repair_memocost_data.py) · [실험 정보](../research/results/rtm-autoresearch-7481-prefix-repair-memocost-data.json) · [원본 배열](../research/results/rtm-autoresearch-7481-prefix-repair-memocost-data.npz)
+
+### R7479 새 지시와 이름에서는 두 모델 모두 출처·기억 채택선에 못 미쳤다
+
+두 질문으로 얻은 이름이 같은지 비교해 두 배정 모두 맞힌 비율은 Qwen 61.72%, Gemma 38.28%였다. 지시문 판단에 실제 배정을 알려줘도 각각 78.13%, 53.91%였다. Qwen의 한국어는 주 방식에서 배정별 65.63%, 59.38%였다. 1,024건의 최종 답은 새 내부 쓰기 653개와 649개, 기억 차단 622개와 674개, 같은 판단의 이전 쓰기 656개와 640개, 고정 코사인 652개와 640개, 쓰기 전 거리 점수 672개와 656개, 외부 판독 654개와 656개였다. 두 모델 모두 새 내부 결합이 이전 설계보다 나을 것이라는 예상은 빗나갔다. 열두 비교 모두 보정 p=1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobind_score.py) · [실험 정보](../research/results/rtm-autoresearch-7479-prefix-repair-memobind-score.json) · [원본 배열](../research/results/rtm-autoresearch-7479-prefix-repair-memobind-score.npz)
+
+### R7480 16개 문체별 부호 반전 65,536가지를 별도로 검산했다
+
+출처 판단 다섯 가지와 주 비교의 최종 선택 일곱 가지를 원본에서 독립적으로 재구성했다. 이름이 모두 틀려서 함수와 전표를 우연히 구분한 경우도 있다. 함수만 요구한 경우 내부 쓰기 직전은 두 모델 모두 70.31%, 실제 쓰기 후 64.65%였다. 과거가 반대이면 51.76%와 50.98%로 떨어졌고 첫 기록을 제거하면 64.26%와 64.45%였다. 변경된 첫 기록을 올바르게 다시 제공했을 때 원래 선택이 전부 복원됐다. 자동 오류 발견을 가정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobind_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7480-prefix-repair-memobind-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7480-prefix-repair-memobind-verify.npz)
