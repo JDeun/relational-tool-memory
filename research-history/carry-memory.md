@@ -12028,6 +12028,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7912-이력-변화가-확인-요청에-미치는-영향-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7904 추론에서 위치 특징을 차단한 효과는 기존 RTM을 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r7904-추론에서-위치-특징을-차단한-효과는-기존-rtm을-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7905 두 표시의 예측과 양쪽 정정 및 정보 차단을 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7905-두-표시의-예측과-양쪽-정정-및-정보-차단을-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7907 신뢰도순 배치 효과가 재현됐으나 같은 순서로 항상 수용하는 대조와 차이는 작았다
+
+[실험 기록](experience-trust-followup.md#r7907-신뢰도순-배치-효과가-재현됐으나-같은-순서로-항상-수용하는-대조와-차이는-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R7908 재확인을 쓰지 않는 순서 대조의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7908-재확인을-쓰지-않는-순서-대조의-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7910 호출률 9.80%p 감소와 확인 출처의 높은 오류에서 손실 축소
+
+[실험 기록](experience-trust-followup.md#r7910-호출률-980p-감소와-확인-출처의-높은-오류에서-손실-축소)에서 입력과 검증 범위를 확인한다.
+
+## R7911 세 행동의 예상 손실과 동률 분기 검산
+
+[실험 기록](experience-trust-followup.md#r7911-세-행동의-예상-손실과-동률-분기-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7913 확인 출처의 순위가 뒤집히면 최근 4건을 쓰는 방식이 기준을 통과했다
+
+[실험 기록](experience-trust-followup.md#r7913-확인-출처의-순위가-뒤집히면-최근-4건을-쓰는-방식이-기준을-통과했다)에서 입력과 검증 범위를 확인한다.
+
+## R7914 확인 출처의 과거 8건과 최근 4건에 대한 분수 검산
+
+[실험 기록](experience-trust-followup.md#r7914-확인-출처의-과거-8건과-최근-4건에-대한-분수-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7915 두 경로의 동일 입력별 판정 차 고정
+
+[실험 기록](experience-trust-followup.md#r7915-두-경로의-동일-입력별-판정-차-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15330,6 +15366,15 @@ python research/evaluations/rtm_repair_memomasknum_policy.py
 python research/evaluations/rtm_repair_memomasknumorder_policy.py
 python research/evaluations/rtm_repair_memomasknumskip_policy.py
 python research/evaluations/rtm_repair_memomasknumshift_policy.py
+python research/evaluations/rtm_repair_memomasknum_score.py
+python research/evaluations/rtm_repair_memomasknum_verify.py
+python research/evaluations/rtm_repair_memomasknumorder_score.py
+python research/evaluations/rtm_repair_memomasknumorder_verify.py
+python research/evaluations/rtm_repair_memomasknumskip_score.py
+python research/evaluations/rtm_repair_memomasknumskip_verify.py
+python research/evaluations/rtm_repair_memomasknumshift_score.py
+python research/evaluations/rtm_repair_memomasknumshift_verify.py
+python research/evaluations/rtm_repair_memomasknumbound_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

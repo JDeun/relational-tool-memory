@@ -6,8 +6,8 @@ from rtm_repair_memomasknumorder_score import outcomes
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7909"
-COMMIT = "COMMIT7909"
+LOCK = "b3f8fb7d6962b2789df241e892990923d4160589ad31df8d0f9986ab3f977863"
+COMMIT = "a967d7c06ab050e9282ee64d0bf50314c5b7d96d"
 DEST = p.file(7910, "score")
 
 

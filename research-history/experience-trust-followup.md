@@ -55201,3 +55201,57 @@ R7904 채점 후에 512개 판정 중 차단한 내부·외부가 서로 다른 
 도구와 참 버전까지 아는 가상의 선택자에게 두 시간 순서와 두 위치의 관측 버전을 제한 없이 고르게 한다. 각 경우에서 내부와 대조에 동일한 입력을 제공한다. 두 판정의 정답 점수 차가 가장 큰 입력을 골라도 불리하면 그 차이를 0으로 두어 동점 선택까지 허용한다. 128개 도구·정답별 최댓값을 평균해 낙관적인 개선 상한을 계산한다. 선택자는 미래 정답과 모든 선택지의 결과를 보므로 현실에서 얻을 수 있는 개선 폭은 이 값을 넘을 수 없다. 기존 판정들의 확률 혼합도 포함한다. 점수 자체를 다시 섞어 새 판정을 만들거나 입력, 가중치, 분포를 바꾸는 경우는 포함하지 않는다.
 
 각 대조에서 차이가 날 수 있는 분야 수 m에 따라 16개 분야 양측 부호 반전 p값의 하한 min(1, 2^(1−m))도 계산한다. 개선 상한이 2%p 미만 또는 p값 하한이 0.05를 넘으면 해당 고정 판독쌍에서 같은 입력을 고르는 절차만으로는 내부 우위 기준을 충족할 수 없다. Gemma의 차단한 외부 대조에서 두 한도가 모두 막힐 것으로 예상한다. 전체 경로나 Qwen에 대한 불가능성은 가정하지 않는다.
+
+### R7904 추론에서 위치 특징을 차단한 효과는 기존 RTM을 넘지 못했다
+
+정확한 관측 두 개에서 기존 RTM은 Qwen 198건과 Gemma 202건, 새 차단 방식은 194건과 189건, 차단하지 않은 같은 새 모델은 190건과 184건이었다. 두 모델 모두 내부 이득과 교체 기준에 미달했다. 무편집은 123건과 130건, 확장 릿지는 201건이었다. 일반 문장 120개에 두 후보 순서별로 강제 개입한 보존 시험은 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknum_score.py) · [실험 정보](../research/results/rtm-autoresearch-7904-prefix-repair-memomasknum-score.json) · [원본 배열](../research/results/rtm-autoresearch-7904-prefix-repair-memomasknum-score.npz)
+
+### R7905 두 표시의 예측과 양쪽 정정 및 정보 차단을 독립 검산
+
+원시 관측으로부터 수치 가설과 특징을 다시 계산하고 두 릿지를 재구성했다. 차단한 릿지는 남겨 둔 열만 골라 계산했다. 19개 판독과 각 정정 위치의 점수, 일반 문장의 두 표시별 측정값을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknum_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7905-prefix-repair-memomasknum-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7905-prefix-repair-memomasknum-verify.npz)
+
+### R7907 신뢰도순 배치 효과가 재현됐으나 같은 순서로 항상 수용하는 대조와 차이는 작았다
+
+기존 RTM에서 신뢰도순으로 놓으면 똑같이 수용하고 새 답을 마지막에 둔 방식보다 1.24%p와 1.43%p, 원래 위치보다 1.08%p와 1.24%p 높았다. 같은 신뢰도순 배치에서 재확인을 생략할 때보다 2.79%p와 2.86%p 높았지만 항상 수용할 때보다 0.46%p씩 높아 선별 기여 기준에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumorder_score.py) · [실험 정보](../research/results/rtm-autoresearch-7907-prefix-repair-memomasknumorder-score.json) · [원본 배열](../research/results/rtm-autoresearch-7907-prefix-repair-memomasknumorder-score.npz)
+
+### R7908 재확인을 쓰지 않는 순서 대조의 독립 검산
+
+세 출처별 오류 이력 확률과 모든 동점 처리를 정수로 재구성했다. 두 관측의 역할별 오류율로 19개 판독의 결과를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumorder_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7908-prefix-repair-memomasknumorder-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7908-prefix-repair-memomasknumorder-verify.npz)
+
+### R7910 호출률 9.80%p 감소와 확인 출처의 높은 오류에서 손실 축소
+
+기존 RTM에서 오류 수만 보는 조건부 수용 대비 Qwen 0.17%p와 Gemma 0.23%p 높았고 보정 p값은 0.1331과 0.0850으로 채택하지 않았다. 확인 오류율 45%에서 항상 무시 대비 손실은 0.38%p와 0.41%p로 1%p 이내였다. 점수는 실제 함수를 실행한 뒤 모의 오류와 검증 이력의 분포를 반영한 기댓값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumskip_score.py) · [실험 정보](../research/results/rtm-autoresearch-7910-prefix-repair-memomasknumskip-score.json) · [원본 배열](../research/results/rtm-autoresearch-7910-prefix-repair-memomasknumskip-score.npz)
+
+### R7911 세 행동의 예상 손실과 동률 분기 검산
+
+선행 도구의 절반 점수를 세어 비용을 복원하고, 호출을 생략했을 때와의 점수 차로 세 행동을 다시 비교했다. 2,197개 검증 이력을 정수 확률로 가중한 결과가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumskip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7911-prefix-repair-memomasknumskip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7911-prefix-repair-memomasknumskip-verify.npz)
+
+### R7913 확인 출처의 순위가 뒤집히면 최근 4건을 쓰는 방식이 기준을 통과했다
+
+기존 RTM에서 전체 12건 대비 역전 조건에서 Qwen 2.15%p와 Gemma 2.32%p 올랐고 두 보정 p값은 0.000061이었다. 안정 조건의 손실은 0.68%p와 0.72%p였다. 두 가설 혼합은 최근 4건보다 0.05%p와 0.06%p 낮아 채택하지 않았다. 이력 변화를 스스로 감지했다는 근거는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumshift_score.py) · [실험 정보](../research/results/rtm-autoresearch-7913-prefix-repair-memomasknumshift-score.json) · [원본 배열](../research/results/rtm-autoresearch-7913-prefix-repair-memomasknumshift-score.npz)
+
+### R7914 확인 출처의 과거 8건과 최근 4건에 대한 분수 검산
+
+추정 확률과 비용을 분수로 다뤄 동점과 행동을 독립 계산했다. 7,605개 오류 수 조합과 두 환경에서의 판정이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumshift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7914-prefix-repair-memomasknumshift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7914-prefix-repair-memomasknumshift-verify.npz)
+
+### R7915 두 경로의 동일 입력별 판정 차 고정
+
+이미 관측한 R7903의 판정 차이를 그대로 고정했다. 같은 도구에서 두 시간 순서와 네 관측 상태를 허용하며, 새 도구 또는 새 가중치로의 일반화는 주장하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumbound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7915-prefix-repair-memomasknumbound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7915-prefix-repair-memomasknumbound-policy.npz)
