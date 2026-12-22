@@ -20,7 +20,7 @@ def _rates(flags):
 
 
 def _calibrate(flag, errors):
-    # Each row has four original comparisons and a fair orientation prior.
+    # Each row has four or eight original comparisons and a fair orientation prior.
     rates = _rates(flag)
     likelihood = np.where(errors[..., None], rates, 1 - rates).prod(axis=2)
     individual = likelihood[..., 1] / likelihood.sum(axis=-1)
@@ -58,7 +58,10 @@ def _posterior(current, obs, belief):
 
 def infer(flag, errors, current, obs, reveal):
     """Commit all one-service choices before obtaining any true change bit."""
-    common, belief = _calibrate(_binary(flag, 4), _binary(errors, 4))
+    width = np.shape(flag)[-1] if np.ndim(flag) == 3 else None
+    if width not in (4, 8):
+        raise ValueError("Expected four or eight calibration reports")
+    common, belief = _calibrate(_binary(flag, width), _binary(errors, width))
     posterior = _posterior(_binary(current, 2), _binary(obs, 2), belief)
     pre = _map(posterior)
     value = np.stack(

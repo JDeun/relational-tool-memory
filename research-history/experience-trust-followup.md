@@ -57059,3 +57059,21 @@ R8135에서 조건별 초과 손실을 낮출 수 있던 과거 여덟 건을 R8
 모델 추론은 R8125의 네 상태별 선택을 재사용한다. 각 방식은 추정된 두 변화 상태에 해당하는 행만 사용한다. 실제 상태는 점수 계산에만 쓴다. 여덟 건과 한 번의 확인을 적용한 혼합 방식이 고른 관측·상태는 모든 모델과 직접 계산이 공유한다. 한 표시 순서에서 두 수량 모두 정답인 비율을 각 순서에 같은 가중치로 계산한다. 8,192개 기록원 사례에 각 두 표시 순서가 있다. 새 문장과 일반 문장은 각각 집계하되 거절 문장을 주 지표로 한다. 원본 확인은 모의 서비스 상태의 비트를 읽으며 새로운 백본 학습이나 추론은 없다. 내부 로짓과 외부의 확률 추정이 결합된 시험이다.
 
 개선은 거절 문장의 내부 쌍 쓰기에서 여덟 건 사용 후 원본 한 번이 같은 기록의 확인 전보다 3%p 이상, 네 건과 한 번 확인보다 0.5%p 이상 앞서며 각각 95% 짝 재표집 하한이 양수일 때 인정한다. 고유 이득은 추가로 동일 추정 상태의 단일·쓰기 제거·외부 투영·직접 최선보다 각각 2%p 이상 앞서고 하한이 양수여야 한다. 814002로 언어별 서비스 16쌍씩 4,096회 재표집하며 모든 집단과 표시 순서를 묶고 매번 직접 최선을 다시 정한다. 두 모델이 모두 통과해야 공통 결과다. 더 나은 상태 추정도 요청을 잘못 읽은 문제를 고치지 못해 두 모델 공통 이득은 제한될 것으로 예상한다.
+
+### R8124 Gemma에서도 같은 초기화와 훈련 순서로 세 경로를 비교했다
+
+Gemma 4 E2B의 가중치를 고정했다. 북부 512행의 학습 예시와 남부 1,024행의 판정 예시를 분리했다. 같은 내용에서 승인 비트를 뒤집은 예측과 정정한 예측을 포함했다. 전체 훈련과 추론에 걸쳐 백본 변경 및 경사 누적 여부를 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairwrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-8124-prefix-repair-memopairwrite-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8124-prefix-repair-memopairwrite-gemma.npz)
+
+### R8125 두 표시 순서를 합치지 않고 요청별로 스물두 방식의 수량을 고정했다
+
+세 학습 방법의 초기 가중치와 학습 순서를 확인하고, 모든 입력 형식에서 과거 승인의 토큰 위치와 각 기록의 순서를 대조했다. 유사도와 수량 점수, 북부의 수량 학습 결과와 서비스 선택 점수만 사용해 수량을 정했다. 두 표시 순서는 따로 채점한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8125-prefix-repair-memopairwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8125-prefix-repair-memopairwrite-policy.npz)
+
+### R8140 같은 두 보고에 과거 네 건과 여덟 건을 각각 적용한 선택을 고정했다
+
+기존 어댑터가 네 변화 상태에서 고른 수량과 새로 만든 8,192개 기록원의 추정 상태를 따로 보관했다. 전체·개별·혼합 등 여섯 방법의 두 기록 예산과 확인 전후를 교차해 24가지 추정 및 두 보고를 그대로 쓰는 선택을 만들었다. R8125의 본문과 기록 두 가지 모두 추정 상태에 맞춰진다.
+
+[계산 코드](../research/evaluations/rtm_repair_memooriginuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8140-prefix-repair-memooriginuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8140-prefix-repair-memooriginuse-policy.npz)

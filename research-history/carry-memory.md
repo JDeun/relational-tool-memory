@@ -12944,6 +12944,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8139-같은-새-표본을-직접-확률-계산으로-대조했다)에서 입력과 검증 범위를 확인한다.
 
+## R8124 Gemma에서도 같은 초기화와 훈련 순서로 세 경로를 비교했다
+
+[실험 기록](experience-trust-followup.md#r8124-gemma에서도-같은-초기화와-훈련-순서로-세-경로를-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R8125 두 표시 순서를 합치지 않고 요청별로 스물두 방식의 수량을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8125-두-표시-순서를-합치지-않고-요청별로-스물두-방식의-수량을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8140 같은 두 보고에 과거 네 건과 여덟 건을 각각 적용한 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8140-같은-두-보고에-과거-네-건과-여덟-건을-각각-적용한-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16475,6 +16487,9 @@ python research/evaluations/rtm_repair_memooriginbound_verify.py
 python research/evaluations/rtm_repair_memooriginrepeat_policy.py
 python research/evaluations/rtm_repair_memooriginrepeat_score.py
 python research/evaluations/rtm_repair_memooriginrepeat_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memopairwrite_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPAIRWRITE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memopairwrite_policy.py
+python research/evaluations/rtm_repair_memooriginuse_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
