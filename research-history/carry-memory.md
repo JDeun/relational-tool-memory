@@ -12428,6 +12428,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8008-다른-기록의-신뢰도로-보정한-공통식-선택-고정)에서 입력과 검증 범위를 확인한다.
 
+## R8006 통합 관계만 다른 기준으로 바꾸면 새 도구에서 보호 기준을 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8006-통합-관계만-다른-기준으로-바꾸면-새-도구에서-보호-기준을-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8007 실제 반환값과 18개 대안의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r8007-실제-반환값과-18개-대안의-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8009 공통식의 신뢰도를 보정하면 감사만 쓸 때보다 조금 나아졌다
+
+[실험 기록](experience-trust-followup.md#r8009-공통식의-신뢰도를-보정하면-감사만-쓸-때보다-조금-나아졌다)에서 입력과 검증 범위를 확인한다.
+
+## R8010 보정의 선택 조건과 여덟 판독 결과 검산
+
+[실험 기록](experience-trust-followup.md#r8010-보정의-선택-조건과-여덟-판독-결과-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15830,6 +15846,10 @@ python research/evaluations/rtm_repair_memowitnesshold_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memowitnesshold_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOWITNESSHOLD_GEMMA_OUT"
 python research/evaluations/rtm_repair_memowitnesshold_policy.py
 python research/evaluations/rtm_repair_memowitnesscal_policy.py
+python research/evaluations/rtm_repair_memowitnesshold_score.py
+python research/evaluations/rtm_repair_memowitnesshold_verify.py
+python research/evaluations/rtm_repair_memowitnesscal_score.py
+python research/evaluations/rtm_repair_memowitnesscal_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

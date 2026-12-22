@@ -56023,3 +56023,35 @@ R7947의 판독기를 유지하고 원래 보조 입력과 잔차를 고정했�
 R7999의 개발 자료에서 정답을 아는 상태로 다른 위치가 맞거나 틀렸을 때 각각 공통식의 성공률을 추정했다. 새 자료에서는 감사 이력과 공통식 우열로만 교체 여부를 정한다. 세 출처의 오류 수 조합 2,197개와 두 위치, 공통식 우열 세 경우의 다섯 규칙을 판독 여덟 개와 함께 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memowitnesscal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8008-prefix-repair-memowitnesscal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8008-prefix-repair-memowitnesscal-policy.npz)
+
+### R8006 통합 관계만 다른 기준으로 바꾸면 새 도구에서 보호 기준을 넘지 못했다
+
+개별 경험을 혼합하고 통합만 선택한 점수는 Qwen 71.84%, Gemma 72.18%였다. 감사 기준보다 0.60%p와 1.09%p 낮았다. 확인 오류율 45%에서 유지 대비 2.64%p와 3.06%p 하락했다. 통합 관계를 쓰지 않을 때는 후보 대비 11.96%p와 4.59%p 낮았다. 통합 관계의 중요성과 교체 규칙의 우위를 구분한다. 이번 후보는 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesshold_score.py) · [실험 정보](../research/results/rtm-autoresearch-8006-prefix-repair-memowitnesshold-score.json) · [원본 배열](../research/results/rtm-autoresearch-8006-prefix-repair-memowitnesshold-score.npz)
+
+### R8007 실제 반환값과 18개 대안의 독립 검산
+
+입력 두 곳과 두 구현에서 반환값 256개를 다시 실행했다. 동일한 값일 때 버전 번호가 판독을 바꾸지 않는지, 원래 문맥과 무편집 경로가 유지되는지 확인했다. 세 감사 이력의 정수 계수로 분야별 점수와 판정 변경률을 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesshold_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8007-prefix-repair-memowitnesshold-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8007-prefix-repair-memowitnesshold-verify.npz)
+
+### R8009 공통식의 신뢰도를 보정하면 감사만 쓸 때보다 조금 나아졌다
+
+Qwen 72.54%, Gemma 73.41%로 감사 기준보다 0.104%p와 0.132%p 높았다. 보정 p값은 각각 0.00031과 0.00024였다. 감사 동률에만 공통식을 쓸 때와 비교하면 −0.0025%p와 +0.0198%p였다. 45% 오류에서 유지 대비 손실은 0.18%p와 0.11%p였다. 네 규칙 각각보다 0.5%p 높은 기준과 직접 계산 우위 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesscal_score.py) · [실험 정보](../research/results/rtm-autoresearch-8009-prefix-repair-memowitnesscal-score.json) · [원본 배열](../research/results/rtm-autoresearch-8009-prefix-repair-memowitnesscal-score.npz)
+
+### R8010 보정의 선택 조건과 여덟 판독 결과 검산
+
+기존 두 위치와 재확인의 감사 조합 2,197개에서 보정 규칙과 비교 규칙의 선택을 짝지어 집계했다. 재확인 오류율 네 가지의 분야별 점수와 기준 대비 판정 변경률을 별도로 복원했다. 같은 새 도구를 재사용한 보조 진단이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesscal_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8010-prefix-repair-memowitnesscal-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8010-prefix-repair-memowitnesscal-verify.npz)
+
+### R8011~8013 사전 등록 · 감사와 공통식 선호만으로 기록을 선택할 때의 상한
+
+R8009의 결과를 본 뒤 정한 진단이다. R8002에서 이미 실행한 판독과 모의 분포만 사용한다. 새로운 검증 자료로 세지 않는다. 재확인 위치 및 세 출처의 감사 오류 횟수만 아는 선택기와, 같은 정보에 공통식 선호 세 가지를 추가한 선택기의 가능한 최고 평균을 구한다. 관측값이 같으면 차이가 없으며, 서로 다를 때는 기존 기록 유지와 새 기록으로 교체 두 행동만 허용한다. 어느 모델과 판독기인지에 따라 다른 규칙이 가능하다. 도구 이름, 질문, 실제 오류율, 숨은 구현, 판독 마진을 기준으로 선택을 나누지 않는다. 전체 시험 분포에서 각 선택의 기대 점수를 알고 고르는 상한으로, 실행 가능한 성적이라고 해석하지 않는다.
+
+공통으로 보이는 정보가 같은 모든 도구와 시간 순서를 먼저 합친다. 그 안에서 정답과 두 판독의 결합 확률을 더해 교체 시 점수 차이를 구하고 양수일 때만 교체한다. 같은 묶음에서 확률적으로 두 행동을 섞어도 이 최대값을 넘을 수 없다. 기존 유지, R8009의 보정, 감사만 비교, 두 상한을 8개 판독별로 기록한다. 보정과 감사 규칙은 R8009 평균에 일치해야 한다. 내부 판독의 공통식 포함 상한이 감사보다 0.5%p, 보정 이외 네 내부 규칙 중 최고보다 0.5%p, 여섯 대조의 다섯 선택 중 최고보다 2%p 높을 수 있는지 구분한다. 최댓값이 요구량보다 10⁻¹² 넘게 모자라면 해당 평균은 달성할 수 없다. 검정과 안전 기준은 상한에 부과하지 않는다.
+
+추가로 보정과 감사의 정답률 차이를 내부와 릿지에서 각각 구한 후 두 차이를 뺀다. 두 모델의 16개 분야에 대해 양측 부호 반전과 Holm 보정을 한다. 보정 효과의 대부분이 직접 계산에서도 나타나며 두 모델의 공통식 포함 상한 모두 현재의 가장 높은 대조 점수보다 2%p 더 높기 어려울 것으로 예상한다.

@@ -6,8 +6,8 @@ from rtm_repair_memofixedmix_score import controls
 from rtm_repair_memowitness_score import compare, integrate, selection
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK8005"
-COMMIT = "COMMIT8005"
+LOCK = "5e28e243576cedc8cd020c73312f17acc703d65e16ae5a3f25779cc987e9f7b6"
+COMMIT = "791c3c7a1f2b9152185c8f4881d9aafd398bf32a"
 DEST = src.file(8006, "score")
 
 
