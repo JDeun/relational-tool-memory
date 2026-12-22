@@ -53475,3 +53475,15 @@ R7699에서 정한 75% 기준은 추정을 거의 쓰지 않아 탈락했다. �
 총 49조건에서 각각 새 이력 512개, 시점 64개를 생성했다. 추정과 선택은 R7698의 같은 코드를 사용했다. 기존 21조건과 추가 28조건은 별도로 판정한다. 변화 이력과 대조 선택, 최저값과 불확실성 계산의 합성 시험 아홉 개를 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoretest_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7701-prefix-repair-memoretest-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7701-prefix-repair-memoretest-policy.npz)
+
+### R7702 62.5% 기준은 새 변화 경로에서 재현됐지만 추가 변경률에서는 목표 미달
+
+기존 21조건은 마지막 확인값 유지 78.286%, 62.5% 기준 79.363%, 50% 기준 79.839%였다. 마지막 확인값 유지 대비 최저 차이는 −0.647%p로 50% 기준의 −1.672%p에서 개선됐다. 등록 기준을 통과했다. 추가 28조건은 77.502%, 78.315%, 78.770%였다. 최저 차이는 −0.983%p였으나 평균 이득이 0.812%p로 요구한 1%p에 미달했다. 변경 직후에는 마지막 확인값을 유지하는 방법이 여전히 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoretest_score.py) · [실험 정보](../research/results/rtm-autoresearch-7702-prefix-repair-memoretest-score.json) · [원본 배열](../research/results/rtm-autoresearch-7702-prefix-repair-memoretest-score.npz)
+
+### R7703 독립 필터의 모든 경로와 최저 손실 대조
+
+25,088개 경로에서 매 시점의 선택을 다시 계산하고 두 기록 복원과 답안 점수, 62.5%와 마지막 확인값 사이 경로별 차이를 검산했다. 기존 변경률과 추가 변경률을 분리해 집단별 최저 차이도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoretest_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7703-prefix-repair-memoretest-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7703-prefix-repair-memoretest-verify.npz)

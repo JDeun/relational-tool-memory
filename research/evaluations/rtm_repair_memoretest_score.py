@@ -8,8 +8,8 @@ from rtm_repair_memocaution_score import decode, summarize
 from rtm_repair_memodrift_score import interval
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7701"
-COMMIT = "COMMIT7701"
+LOCK = "f8d90a7b77c642028f399ed4a813591ca1f61e535d86bf01b8c09f63fedb7e7a"
+COMMIT = "891246e3a3f34a9916b101af8c216ec74422dd09"
 DEST = p.file(7702, "score")
 
 
