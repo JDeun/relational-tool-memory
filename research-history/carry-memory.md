@@ -11148,6 +11148,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7686-기존-어댑터-이식과-교호작용-학습을-위한-미학습-자료-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7687 Qwen의 과거 세 어댑터와 새 학습의 전체 실행
+
+[실험 기록](experience-trust-followup.md#r7687-qwen의-과거-세-어댑터와-새-학습의-전체-실행)에서 입력과 검증 범위를 확인한다.
+
+## R7688 Gemma의 같은 세 대조와 잘못된 쓰기 검사
+
+[실험 기록](experience-trust-followup.md#r7688-gemma의-같은-세-대조와-잘못된-쓰기-검사)에서 입력과 검증 범위를 확인한다.
+
+## R7689 두 백본의 한 표시 판독 스무 가지 고정
+
+[실험 기록](experience-trust-followup.md#r7689-두-백본의-한-표시-판독-스무-가지-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7692 숨은 도구 상태에서 시점마다 한 도구를 관측한 결과 고정
+
+[실험 기록](experience-trust-followup.md#r7692-숨은-도구-상태에서-시점마다-한-도구를-관측한-결과-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7695 한 시점 한쪽 확인으로 알 수 없는 원인과 공동 확인 일정 고정
+
+[실험 기록](experience-trust-followup.md#r7695-한-시점-한쪽-확인으로-알-수-없는-원인과-공동-확인-일정-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14230,6 +14250,11 @@ python research/evaluations/rtm_repair_memodisplay_policy.py
 python research/evaluations/rtm_repair_memodisplay_score.py
 python research/evaluations/rtm_repair_memodisplay_verify.py
 python research/evaluations/rtm_repair_memofactor_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memofactor_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOFACTOR_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memofactor_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOFACTOR_GEMMA_OUT"
+python research/evaluations/rtm_repair_memofactor_policy.py
+python research/evaluations/rtm_repair_memodrift_policy.py
+python research/evaluations/rtm_repair_memoboundary_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -53369,3 +53369,33 @@ R7692에서는 도구가 바뀔 확률이 0.2였다. 이번에는 0.5인 수학�
 주 방식은 0부터 매 세 쌍마다 첫 시점에 양쪽을 확인한다. 연속 두 공동 확인의 원인이 같으면 +1, 다르면 −1을 누적한다. 직전 확인 이후 짝수 거리이면 직전 원인, 홀수 거리이면 누적 부호에 따라 양수는 그대로, 음수는 반대, 동점은 동전으로 결정한다. 대조는 같은 간격에서 항상 최근 원인을 신뢰, 같은 간격에서 h를 알고 최적 방향 선택, 한 번씩만 확인하고 원인은 동전, 모든 쌍에서 첫 시점 양쪽 확인, 처음에만 양쪽 확인 후 같은 원인 유지, h를 알고 32쌍 합계 복원율을 최대화하는 동적 계획이다. 마지막 방식은 첫 쌍에서 양쪽을 확인하며 동점 10⁻¹² 이내이면 현재 공동 확인을 우선한다. 선택지는 1+1 또는 2+0이다.
 
 사전 예측은 매 시점 한 번씩 확인하면 두 기록 동시 복원 기댓값이 75%를 넘지 못하고, 공동 확인 이력이 있으면 h가 0.5와 멀수록 이득이 난다는 것이다. 주 방식의 일곱 조건 균등 평균이 한 번씩 확인보다 3%p 이상, 같은 간격에서 항상 최근 원인을 쓰는 방식보다 1%p 이상 높고, 최저가 75% 이상이고 양쪽 모델 모두 기존 내부 교호작용 판독이 한 번씩 확인보다 0.5%p 이상 높으면 추가 연구 후보로 둔다. 두 기록 복원과 XOR 일치 기댓값, 직접 계산 결과와 알려진 h에서의 격차를 따로 보고한다. 같은 XOR을 만드는 두 오류는 분리해 계산한다.
+
+### R7687 Qwen의 과거 세 어댑터와 새 학습의 전체 실행
+
+R7672와 훈련 입력 및 기존 가중치가 같은지 검사했다. 새 학습에서는 내부, 외부 SiLU, 쌍선형에서 교호작용 손실을 적용했다. 한 표시의 답을 고를 때 다른 표시는 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofactor_run.py) · [실험 정보](../research/results/rtm-autoresearch-7687-prefix-repair-memofactor-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7687-prefix-repair-memofactor-qwen.npz)
+
+### R7688 Gemma의 같은 세 대조와 잘못된 쓰기 검사
+
+일반 질문 24개에서 비활성 전후 전체 어휘를 대조했다. 추가로 기존과 새 내부 어댑터에서 첫 24개 과제의 양쪽 쓰기를 무관한 일반 문장에 주입하고 최상위 토큰과 전체 어휘의 KL을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofactor_run.py) · [실험 정보](../research/results/rtm-autoresearch-7688-prefix-repair-memofactor-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7688-prefix-repair-memofactor-gemma.npz)
+
+### R7689 두 백본의 한 표시 판독 스무 가지 고정
+
+각 질문의 무편집과 두 기록·왼쪽·오른쪽을 별도 계산하고 열두 가지 교체 전이의 복원과 두 학습 방식의 전체 순전파를 점검했다. 단독 경로와 도구별 확률에 반대쪽의 규칙이 들어가지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofactor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7689-prefix-repair-memofactor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7689-prefix-repair-memofactor-policy.npz)
+
+### R7692 숨은 도구 상태에서 시점마다 한 도구를 관측한 결과 고정
+
+시나리오 다섯 가지에서 512경로, 64시점, 64과제에 걸쳐 과거 입력 10,485,760건을 실제 실행해 두 보관본 중 어느 것과 일치하는지 확인했다. 시점마다 모의한 현재 규칙으로 한 번씩 확인했다. 버전 이력은 모든 과제가 공유하며 과제별로 표본을 중복 계산하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodrift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7692-prefix-repair-memodrift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7692-prefix-repair-memodrift-policy.npz)
+
+### R7695 한 시점 한쪽 확인으로 알 수 없는 원인과 공동 확인 일정 고정
+
+변경 확률이 절반이고 전환 관계가 연속 두 시점 동안 유지되는 조건이다. 이전 항목 네 조합과 관측 위치 두 가지 모두에서 한쪽 관측 빈도가 두 원인 간 동일했다. 공동 확인 사이의 원인 변화를 관측해 다음 방향을 추정한다. 세 연구의 새 단위 시험 50개가 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoboundary_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7695-prefix-repair-memoboundary-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7695-prefix-repair-memoboundary-policy.npz)
