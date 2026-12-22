@@ -12624,6 +12624,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8055-관측-간-곱을-추가한-구조에서-통제-조건과-점수를-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R8056 두 인자 각각을 선택하기 직전의 네 위치를 고정했다
+
+[실험 기록](experience-trust-followup.md#r8056-두-인자-각각을-선택하기-직전의-네-위치를-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16075,6 +16079,7 @@ python research/evaluations/rtm_repair_memoquotapair_data.py
 python research/evaluations/rtm_repair_memoquotapair_policy.py
 python research/evaluations/rtm_repair_memoquotapair_score.py
 python research/evaluations/rtm_repair_memoquotapair_verify.py
+python research/evaluations/rtm_repair_memoquotanear_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

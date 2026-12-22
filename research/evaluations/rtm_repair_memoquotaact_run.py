@@ -122,7 +122,8 @@ def edit(net, mem, block, x, pos, key, arm, markers):
 def field(net, mem, block, e, indices, arm, first=None):
     task = 0 if first is None else first + 1
     x = e["tokens"][indices, task]
-    pos = e["positions"][None].expand(len(x), -1)
+    loc = e["positions"] if arm == "text" else e.get("writePositions", e["positions"])
+    pos = loc[None].expand(len(x), -1)
     key = e["keys"][indices]
     x, context = edit(net, mem, block, x, pos, key, arm, e["markers"])
     ids = e["laneIDs"] if first is None else e["amountIDs"]
@@ -213,8 +214,10 @@ def predict(net, mems, block, e):
     }
 
 
-def experiment(net, tok, view, device, memory_type=Memory):
+def experiment(net, tok, view, device, memory_type=Memory, placement=None):
     arrays = encode(tok, view)
+    if placement is not None:
+        arrays["writePositions"] = placement(arrays)
     entries = {
         **arrays,
         **{k: view[k] for k in ("keys", "train", "mass", "steps", "task")},
@@ -259,7 +262,16 @@ def experiment(net, tok, view, device, memory_type=Memory):
 
 
 def run(
-    name, path, root, out, device="cuda", *, source=p, base=8041, memory_type=Memory
+    name,
+    path,
+    root,
+    out,
+    device="cuda",
+    *,
+    source=p,
+    base=8041,
+    memory_type=Memory,
+    placement=None,
 ):
     import rtm_failure_log_read as checkpoint
 
@@ -286,7 +298,7 @@ def run(
     net.to(device)
     params = list(net.parameters())
     versions = [t._version for t in params]
-    raw = experiment(net, tok, view, device, memory_type)
+    raw = experiment(net, tok, view, device, memory_type, placement)
     if (
         versions != [t._version for t in params]
         or any(t.grad is not None for t in params)
