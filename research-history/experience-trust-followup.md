@@ -54197,3 +54197,39 @@ R7792의 여섯 판독 각각 무확인, 무작위 한 곳, 마진 절댓값이 
 R7795에서 버전 복원이 늘어도 실제 다음 답이 변하지 않을 수 있다. 새 점수를 열기 전에 확인 비용을 다른 도구로 옮기는 정책을 추가한다. 두 과거 기록을 모두 가진 상황이다. 각 도구의 새 입력과 같은 보기에서 두 과거 기록을 각각 사용해 다음 출력의 개별 선택을 비교한다. 판독이 다르면(동점과 비동점 차이 포함) 해당 도구를 우선 확인한다. 양쪽이 모두 같거나 모두 바뀐다면 R7795와 같이 맥락 판독의 절대 마진이 작은 쪽을 확인한다. 두 맥락 마진도 동점이면 균등하게 배정한다. 다른 표시의 점수나 정답은 참조할 수 없다. 같은 표시 안에서 두 저장 기록의 출력을 모두 읽어야 하므로 양쪽 대조에 같은 계산을 제공하고, 한 기록만 읽는 방식과 비용이 같다고 보지 않는다.
 
 R7792 첫 세 판독과 R7795의 두 후단을 모두 교차한다. 두 도구의 과거 입력에 대한 R7795의 실측값을 재사용한다. 전과 동일한 변경 확률과 무작위 매핑에서 작은 마진 우선, 선택이 달라지는 쪽 우선과 동률 무작위, 두 기준 조합의 세 정책을 각각 확인 하나로 비교한다. 같은 네 지표를 측정한다. 주 비교는 변경 확률 25%, 첫 판독과 내부 후단에서 조합과 작은 마진 단독이다. 두 모델에서 개별 다음 출력 정답률이 각각 1%p 이상 상승하고 복합 정답률 및 개별 버전 복원율의 손실이 각각 1%p 이내이며, 개별 다음 출력의 두 모델 16군 부호 반전 보정 p값이 각각 0.05 이하일 때 유지한다. 같은 조합 정책에서 둘째·셋째 판독과 직접 후단보다 개별 및 복합 정답률이 모두 1%p 이상 높고 여덟 검정 보정 p값이 모두 0.05 이하일 때만 내부 우위를 인정한다. 버전을 알아도 답이 바뀌지 않는 경우를 피하면 개별 정답은 개선되지만, 양쪽 판독이 모두 틀렸을 때는 이득이 없을 수 있다.
+
+### R7787 Qwen3.5 0.8B Base에서 요청과 과거 기록의 중간층 방향 계산
+
+512문장을 개별 인코딩하고 각 요청에서 두 기록의 순서를 바꾸었다. 0부터 센 12번 블록에서 기준 방향을 더하거나 빼고, 쓰기를 끈 순전파 및 일반 문장의 출력을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointent_run.py) · [실험 정보](../research/results/rtm-autoresearch-7787-prefix-repair-memointent-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7787-prefix-repair-memointent-qwen.npz)
+
+### R7788 Gemma 4 E2B의 맥락 쓰기와 비활성 대조
+
+Qwen과 같은 기록을 사용했고 0부터 센 14번 블록에 쓰기를 적용했다. 두 모델의 가중치를 고정하고 각 요청은 해당 기록 두 개만 참조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointent_run.py) · [실험 정보](../research/results/rtm-autoresearch-7788-prefix-repair-memointent-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7788-prefix-repair-memointent-gemma.npz)
+
+### R7789 사용 목적 판독 11종과 두 표시의 마진 고정
+
+부호 판정 전에 역순 표시의 점수를 반대로 정렬했다. 중간층과 마지막 벡터, 문자 2그램, 쓰기 제거와 결합도 저장했다. 언어 교차 검토에서 모호한 표현 7개와 유사한 목적 2개를 별도 표시하되 주 평가에 모두 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointent_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7789-prefix-repair-memointent-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7789-prefix-repair-memointent-policy.npz)
+
+### R7792 교차 학습 계수와 두 모델의 목적 예측 고정
+
+개발과 업무 두 방향에서 대상 분야의 표본을 배제하고 표준화와 적합을 수행했다. 동일한 다섯 코사인을 양의 쓰기나 무편집 마진에 각각 결합했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentmix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7792-prefix-repair-memointentmix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7792-prefix-repair-memointentmix-policy.npz)
+
+### R7795 두 환경을 사용하던 도구 쌍의 확인 우선순위 고정
+
+각 함수의 과거 입력에 대한 두 버전의 실측 결과로 활성 버전 식별 가능성을 점검했다. 확인 위치는 버전을 보기 전에 정했다. 번호가 작은 과제부터 4개 단위로 묶고 오른쪽의 사용 목적은 묶음 내에서 한 칸 이동했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentcheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7795-prefix-repair-memointentcheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7795-prefix-repair-memointentcheck-policy.npz)
+
+### R7798 두 과거 기록 사이에서 다음 선택이 바뀌는지 확인
+
+모든 표시에서 별도로 양쪽의 선택 변화 및 확인 순서를 고정했다. 실제 예측을 읽기 전 합성 시험에서 버전 불변성 검사에 쓰인 인덱싱의 축 순서를 수정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentvalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7798-prefix-repair-memointentvalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7798-prefix-repair-memointentvalue-policy.npz)
