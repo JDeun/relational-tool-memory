@@ -10084,6 +10084,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7426-복제-횟수별-하한을-만족하는-두-배정의-결정표를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7415 호출식의 두 후보를 비교하는 방법은 물건 시험의 개선 폭에 미달했다
+
+[실험 기록](experience-trust-followup.md#r7415-호출식의-두-후보를-비교하는-방법은-물건-시험의-개선-폭에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7416 두 백본의 결과를 실제 호출식과 반환값 순서부터 검산했다
+
+[실험 기록](experience-trust-followup.md#r7416-두-백본의-결과를-실제-호출식과-반환값-순서부터-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7418 충돌한 다른 도구 셋을 확인하면 첫 판단이 회복됐지만 다음 반환값에서 이득이 줄었다
+
+[실험 기록](experience-trust-followup.md#r7418-충돌한-다른-도구-셋을-확인하면-첫-판단이-회복됐지만-다음-반환값에서-이득이-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R7419 응답 순서와 복제 방향을 바꿔 출처 선택 확률을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7419-응답-순서와-복제-방향을-바꿔-출처-선택-확률을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7421 내부 기억으로 읽은 번호를 다음 호출식에 연결하자 한 백본만 전이 기준을 넘었다
+
+[실험 기록](experience-trust-followup.md#r7421-내부-기억으로-읽은-번호를-다음-호출식에-연결하자-한-백본만-전이-기준을-넘었다)에서 입력과 검증 범위를 확인한다.
+
+## R7422 표시별 응답을 요청 순서로 연결해 두 단계의 선택을 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r7422-표시별-응답을-요청-순서로-연결해-두-단계의-선택을-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7427 복제에 취약한 조건의 하한을 지키는 대가로 평균 정답률이 하락했다
+
+[실험 기록](experience-trust-followup.md#r7427-복제에-취약한-조건의-하한을-지키는-대가로-평균-정답률이-하락했다)에서 입력과 검증 범위를 확인한다.
+
+## R7428 모든 복제 위치를 열거하고 조건부 하한과 정책 최적값을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7428-모든-복제-위치를-열거하고-조건부-하한과-정책-최적값을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12900,6 +12932,14 @@ python research/evaluations/rtm_repair_auditstop_verify.py
 python research/evaluations/rtm_repair_apibind_policy.py
 python research/evaluations/rtm_repair_auditroute_policy.py
 python research/evaluations/rtm_repair_auditbound_policy.py
+python research/evaluations/rtm_repair_apibind_score.py
+python research/evaluations/rtm_repair_apibind_verify.py
+python research/evaluations/rtm_repair_conflictaudit_score.py
+python research/evaluations/rtm_repair_conflictaudit_verify.py
+python research/evaluations/rtm_repair_auditroute_score.py
+python research/evaluations/rtm_repair_auditroute_verify.py
+python research/evaluations/rtm_repair_auditbound_score.py
+python research/evaluations/rtm_repair_auditbound_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

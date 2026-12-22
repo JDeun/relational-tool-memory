@@ -51085,3 +51085,51 @@ R7424의 중단 규칙은 평가 조건 중 한 환경에서 정답률이 67.44%
 활용 가능한 관측 20종별로 과거 합의를 고를 확률을 정했다. 확률은 관측된 충돌 수와 추가 확인이 과거와 일치한 횟수만 사용한다. 실제 복제 횟수와 실제 오류 환경은 학습 제약의 계산과 검산에만 쓰인다. 제약 없는 사후 판정도 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_auditbound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7426-prefix-repair-auditbound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7426-prefix-repair-auditbound-policy.npz)
+
+### R7415 호출식의 두 후보를 비교하는 방법은 물건 시험의 개선 폭에 미달했다
+
+번호가 정확할 때 반환값 정답률은 두 표시의 내부 복사 Qwen 60.94%와 Gemma 55.08%, 두 호출식의 내부 복사 62.89%와 55.86%였다. 차이는 +1.95%p와 +0.78%p이고 각 5%p 기준에 미달했다. 호출식을 글자로 적고 두 후보를 비교한 대조는 62.11%와 64.84%였다. 내부 방식은 번호 명시 및 외부 판독보다 우세했으나 두 모델 모두 고유 이득 기준에 미달했다. R7384의 위험 제한 조건을 재생하면 내부 복사는 58.50%와 53.86%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_apibind_score.py) · [실험 정보](../research/results/rtm-autoresearch-7415-prefix-repair-apibind-score.json) · [원본 배열](../research/results/rtm-autoresearch-7415-prefix-repair-apibind-score.npz)
+
+### R7416 두 백본의 결과를 실제 호출식과 반환값 순서부터 검산했다
+
+후보 위치와 길이, 개입 배율, 보정 선택과 외부 판독, 호출식과 반환값의 표기 방향을 다시 확인했다. 마지막 후보 층 반전과 복원의 원래 경로 대비 최대 로짓 오차는 0이었다. 일반 질문 24개도 전후 차이가 0이었다. 번호를 두 후보에 균등하게 놓을 때 중립 선택은 50%다. 물건 쌍과 겹치지 않는 호출식 32쌍으로 표본을 바꾸되 이전 보정과 도구 요청은 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_apibind_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7416-prefix-repair-apibind-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7416-prefix-repair-apibind-verify.npz)
+
+### R7418 충돌한 다른 도구 셋을 확인하면 첫 판단이 회복됐지만 다음 반환값에서 이득이 줄었다
+
+추가 경로가 독립적일 때 다른 곳 세 번의 확인으로 규칙 선택 정답률은 충돌 우선 92.46%, 무작위 87.47%, 일치 우선 80.00%였다. 한쪽 고정과 완전 복제도 평균 80%였다. 같은 선택 번호를 내부에 복사할 때 충돌 우선의 무작위 대비 반환값 개선 폭은 Qwen +1.28%p, Gemma +0.58%p였다. 전이는 Qwen만 1%p를 통과했고 양쪽 모두 내부 고유 이득 기준에 미달했다. 복제율 50%에서 규칙 선택은 단순 다수결 85.25%, 복제율을 모르는 혼합 사후 결정 88.34%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_conflictaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7418-prefix-repair-conflictaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7418-prefix-repair-conflictaudit-score.npz)
+
+### R7419 응답 순서와 복제 방향을 바꿔 출처 선택 확률을 검산했다
+
+[별도 유리수 계산](../research/evaluations/rtm_repair_conflictaudit_counts.py)은 후보를 하나씩 처리해 확인 대상을 뽑고 각 응답열을 열거한다. H를 복제하는 대칭 조건과 목표 연산의 관측 제외, 두 규칙의 실제 응답을 대조했다. 완전 복제에서 어떤 배정과 예산을 사용해도 두 환경의 평균은 80%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_conflictaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7419-prefix-repair-conflictaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7419-prefix-repair-conflictaudit-verify.npz)
+
+### R7421 내부 기억으로 읽은 번호를 다음 호출식에 연결하자 한 백본만 전이 기준을 넘었다
+
+충돌 우선으로 정정한 내부 기억의 번호 정답률은 Qwen 92.12%와 Gemma 92.46%였다. 다음 반환값까지 맞힌 비율은 60.95%와 54.98%였다. 쓰기를 껐을 때보다 각각 10.95%p와 4.98%p, 무작위 확인보다 1.28%p와 0.58%p 높았다. 한 연산씩 제외하는 조건까지 Qwen에서 통과했다. 규칙을 직접 계산한 뒤 내부 복사를 사용한 경우와 두 모델 모두 같은 평균이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_auditroute_score.py) · [실험 정보](../research/results/rtm-autoresearch-7421-prefix-repair-auditroute-score.json) · [원본 배열](../research/results/rtm-autoresearch-7421-prefix-repair-auditroute-score.npz)
+
+### R7422 표시별 응답을 요청 순서로 연결해 두 단계의 선택을 다시 계산했다
+
+저장한 연결표를 사용하지 않고 요청 번호로 후속 문항을 재정렬했다. 각 단계의 표결을 열거해 여덟 연산과 두 오류 환경의 성적을 대조했다. 직접 계산한 번호를 연결한 대조는 R7418의 평균과 일치했다. 번호 단계에서 쓰기를 차단한 경우 모든 연산의 기대 정답률이 두 단계 모두 50%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_auditroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7422-prefix-repair-auditroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7422-prefix-repair-auditroute-verify.npz)
+
+### R7427 복제에 취약한 조건의 하한을 지키는 대가로 평균 정답률이 하락했다
+
+충돌 우선에 세 번을 쓸 때 제약 없는 결정의 새 여덟 복제율 평균은 87.00%, 모든 복제율과 두 환경에서 최저 65.03%였다. 조건부 하한을 두면 평가 평균 82.94%, 최저 79.50%였다. 일치 한 곳을 우선 포함하면 제한된 평균은 82.80%, 최저 79.50%다. 두 제한 정책 모두 유용성 기준을 넘었지만 일치 사례를 포함하는 추가 이득은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_auditbound_score.py) · [실험 정보](../research/results/rtm-autoresearch-7427-prefix-repair-auditbound-score.json) · [원본 배열](../research/results/rtm-autoresearch-7427-prefix-repair-auditbound-score.npz)
+
+### R7428 모든 복제 위치를 열거하고 조건부 하한과 정책 최적값을 검산했다
+
+[독립 열거](../research/evaluations/rtm_repair_auditbound_check.py)로 복제 수별 셋 중 어느 위치를 복제할지와 독립 응답열을 재구성했다. 제약을 둔 결정표의 학습 평균은 충돌 우선 83.04%, 일치 하나 포함 82.81%였고 쌍대 상한과 일치했다. 연속 복제율에 대한 3차 다항식의 끝점과 도함수의 실근으로 실제 최저점을 구했다. 보장은 명시한 두 환경과 독립 정확도 및 복제 모형 안에서 기대 정답률에만 적용된다.
+
+[계산 코드](../research/evaluations/rtm_repair_auditbound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7428-prefix-repair-auditbound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7428-prefix-repair-auditbound-verify.npz)

@@ -4,6 +4,8 @@
 
 [시험 계획](https://github.com/JDeun/relational-tool-memory/commit/b6be1101d8b1a9e1dace96b8485137ba3a50b10d) · [채점 전 예측과 실행 원본](https://github.com/JDeun/relational-tool-memory/commit/11118cf3aa7f09dd389fc0ed0541de70c53a7356) · [실험 기록](../research-history/experience-trust-followup.md#r7394-정확한-번호를-내부에-써도-새-물건의-용도-판단은-거의-개선되지-않았다) · [번호를 결정하는 도구 시험](forward-inspection.md)
 
+[Python 호출식으로 바꾼 후속 시험](api-audit.md)에서는 올바른 번호를 줘도 두 모델에서 같은 폭의 개선이 재현되지 않았다.
+
 ## 번호만 알면 되는 문제와 무엇이 다른가
 
 예를 들어 1번은 우산, 2번은 토스터다. 검사 결과는 1번을 가리킨다. 그 다음 질문은 선택된 물건으로 빗속에서 몸을 가릴지, 식빵을 구울지를 묻는다. 물건 두 개의 순서를 바꾸면 같은 번호로도 선택할 용도가 달라진다. 용도 보기의 순서도 독립적으로 바꾼다.
