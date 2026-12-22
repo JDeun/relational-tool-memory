@@ -52901,3 +52901,21 @@ R7627에서 결합을 제거한 판독은 두 모델 모두 50% 부근이었고,
 R7627에서 기본 특징의 코사인 곱이 강했다. 같은 자료에서 어느 때 내부 판독에 맡기는 편이 유리한지 탐색한다. 주 방식은 왼쪽과 오른쪽의 관측 기록 각각에서 기본 특징 및 위치 포함 특징으로 두 보기와의 유사도 차이를 구한다. 두 특징의 선호 부호가 양쪽에서 각각 일치하며 0이 없으면 두 선호를 곱한다. 한쪽이라도 동점이거나 일치하지 않으면 R7626의 결합 내부 판독을 쓴다. 부호 동점은 차이 절댓값 10⁻¹² 이하로 한다. 관계 결과만 같아도 각 기록의 해석이 다르면 내부 판독으로 보낸다. 정답과 관측되지 않은 규칙은 분기에 사용할 수 없다.
 
 대조 순서는 기본 코사인 곱, 위치 포함 코사인 곱, 항상 내부, 분기 조건을 유지하고 내부를 학습 쌍선형 직접 계산으로 교체, 같은 분기에서 외부 편집으로 교체, 같은 분기에서 단독 로짓 변화 합으로 교체, 관측한 평균 분기율과 같은 독립 무작위로 내부 또는 기본 코사인 곱 선택이다. 양 모델에서 주 판독이 모든 대조보다 1%p 이상 높고 두 언어 각각 차이가 양수여야 한다. 여덟 군 양측 부호 반전의 열네 비교 최대 p값 0.05 및 개별 Holm 보정을 적용한다. 내부에 보내는 비율이 절반 이하일 때만 후보로 유지한다. 분기별 정답률과 두 기록의 선호가 모두 바뀌어 관계 판단은 같은 경우의 비중도 남긴다. 대조마다 완전한 관측을 주며 내부 계산을 생략할 수 있는 사례의 비율을 측정한다. 실제 지연 시간 절약을 주장하지 않는다. 내부에 맡기는 사례가 더 어려워 전체 우위는 없을 것으로 예상한다.
+
+### R7633 Qwen 네 방향 편집의 전체 실행과 재계산 대조
+
+R7624 가중치와 은닉 상태에서 기록을 각각 반전했다. 정상 조합과 원래 로짓의 일치, 16개 과제에서 네 부호의 편집을 확인했다. 한쪽을 가리면 네 방향의 결합 효과는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoodd_run.py) · [실험 정보](../research/results/rtm-autoresearch-7633-prefix-repair-memoodd-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7633-prefix-repair-memoodd-qwen.npz)
+
+### R7634 Gemma 네 방향 편집의 전체 실행과 재계산 대조
+
+R7625에서 저장한 두 편집기를 불러왔다. 토큰 배열과 정상 조합의 로짓을 비교하고 전체 순전파 64건에 허용 차이 0.003을 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoodd_run.py) · [실험 정보](../research/results/rtm-autoresearch-7634-prefix-repair-memoodd-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7634-prefix-repair-memoodd-gemma.npz)
+
+### R7635 반대 부호를 사용한 내부 편집과 같은 벡터의 내적 대조 고정
+
+두 모델에서 주 방식, 대조 여덟 가지와 편집 크기 통제 두 가지를 기록했다. 이전 선택을 사용하는 대조들은 R7626에서 확정한 값을 그대로 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoodd_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7635-prefix-repair-memoodd-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7635-prefix-repair-memoodd-policy.npz)
