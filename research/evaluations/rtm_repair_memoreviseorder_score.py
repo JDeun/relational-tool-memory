@@ -6,8 +6,8 @@ from rtm_repair_memoretrust_score import adjusted
 from rtm_repair_memorevise_score import regime
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7864"
-COMMIT = "COMMIT7864"
+LOCK = "cd15f174e293699f58e73fda8ce3fd337e0fccc4ad10724ab84f7c5d1d2e0e06"
+COMMIT = "541f04dff534629eda05eef0a7f3265f0a69265f"
 DEST = p.file(7865, "score")
 OTHER = [2, 3, 4, 6, 7, 12, 13, 14]
 

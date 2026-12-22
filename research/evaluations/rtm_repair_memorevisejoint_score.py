@@ -6,8 +6,8 @@ from rtm_repair_memoretrust_score import adjusted
 from rtm_repair_memorevise_score import RATES
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7873"
-COMMIT = "COMMIT7873"
+LOCK = "24f415d15c1ed1d003e44c10509a9fba9c28832f4494c2e6ead421d3af5b640b"
+COMMIT = "541f04dff534629eda05eef0a7f3265f0a69265f"
 DEST = p.file(7874, "score")
 
 

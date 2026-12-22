@@ -7,8 +7,8 @@ from rtm_repair_memorevise_score import regime
 from rtm_repair_memoreviseorder_score import OTHER
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7870"
-COMMIT = "COMMIT7870"
+LOCK = "0b0b0b8b31634f0e4e6e4329220d289ab9ace467828f158de0188b5112623e7e"
+COMMIT = "541f04dff534629eda05eef0a7f3265f0a69265f"
 DEST = p.file(7871, "score")
 
 

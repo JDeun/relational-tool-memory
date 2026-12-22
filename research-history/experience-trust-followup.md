@@ -54861,3 +54861,69 @@ R7862에서 새 순위 손실은 양쪽 정정 개선에 실패했다. R7865에�
 R7867의 예상 변경 가능성으로 한 건을 골라 현재 참 버전에서 정확한 응답을 받는다. 이번에는 실제 재실행 시각이 더 늦으므로 그 관측을 뒤로 옮기고, 나머지 한 건은 먼저 읽는다. 과거를 다시 실행하면 문장과 기억 양쪽의 역할을 바꾼다. 최근을 다시 실행하면 원래 순서 그대로다. 값이 우연히 같아도 순서 규칙은 동일하다. 대조는 같은 선택에 원래 순서, 오류 횟수만 보고 선택한 뒤 재실행을 마지막에 배치, 무작위로 선택한 뒤 마지막에 배치, 구별 가능성만 사용한 뒤 마지막에 배치, 같은 선택에 표시 순서를 무작위화한 경우다. 오류 분포 다섯 가지와 두 출처 각 12건의 감사 및 추가 확인 한 번 예산은 R7868과 같다.
 
 주 경로의 전체 평균이 원래 순서와 무작위 순서보다 각 1%p 이상 높고, 동일한 선택에서 원래 순서보다 나빠지는 개별 환경이 1%p 이내이며 네 검정의 보정 p값 모두 0.05 이하일 때 순서 변경을 채택한다. 오류 횟수만 보는 선택과 무작위 선택에 비해 같은 배치에서 각 1%p 이상 높고 별도 네 검정의 보정 p값이 모두 0.05 이하일 때만 두 단서의 결합을 채택한다. 똑같이 실행하고 배치한 두 직접 신경망·무편집·릿지·두 단순식보다 두 모델 모두 각각 2%p 이상 높고 별도 열두 보정 p값 모두 0.05 이하일 때 이 대조들에 대한 우위를 인정한다. 외부 경로는 새 구조이므로 R7840 자체의 내부 고유 이득을 이 실험만으로 선언하지 않는다. 16군 양측 부호 반전과 Holm 보정을 쓴다. 확인한 값을 마지막에 놓으면 평균 이득이 예상되나 확인해도 구별이 어려운 입력에서는 손해일 수 있다.
+
+### R7862 양방향 정정 학습의 손실과 이득
+
+네 환경 균등 평균은 Qwen 69.69%, Gemma 68.59%였다. 순위 항을 빼면 72.97%, 71.05%였다. 과거 정정 순개선은 해당 대조보다 22.92%p, 21.35%p 커졌으나 최근 정정 순개선이 35.42%p, 30.73%p 작아졌다. 훈련 변경, 양방향 정정 개선과 내부 우위 모두 미달했다. 한영 72문장의 강제 쓰기는 보존 기준을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevise_score.py) · [실험 정보](../research/results/rtm-autoresearch-7862-prefix-repair-memorevise-score.json) · [원본 배열](../research/results/rtm-autoresearch-7862-prefix-repair-memorevise-score.npz)
+
+### R7863 두 시간 순서와 관측별 교정 사례 검산
+
+실행값에서 세 특징 묶음과 단순식·릿지 응답을 복원하고 네 오류 조건을 정수 빈도로 집계했다. 두 버전에서 실제로 값이 다른 경우만 위치별 192개 판정을 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevise_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7863-prefix-repair-memorevise-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7863-prefix-repair-memorevise-verify.npz)
+
+### R7865 최근 자리에 신뢰도 높은 기록을 배치하는 정책 통과
+
+감사 12건씩으로 원래 순서보다 두 모델에서 각각 2.01%p, 2.40%p 높았다. 과거 출처가 우세한 두 환경은 5.31%p, 6.33%p 높았다. 같은 재배치를 한 릿지 73.84%에 두 모델 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviseorder_score.py) · [실험 정보](../research/results/rtm-autoresearch-7865-prefix-repair-memoreviseorder-score.json) · [원본 배열](../research/results/rtm-autoresearch-7865-prefix-repair-memoreviseorder-score.npz)
+
+### R7866 감사 횟수 차이와 시간 순서 교환 검산
+
+출처별 오류 차이의 확률을 직접 구하고, 버전과 순서를 함께 바꾼 두 경우의 기댓값을 모든 판독에 대해 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviseorder_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7866-prefix-repair-memoreviseorder-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7866-prefix-repair-memoreviseorder-verify.npz)
+
+### R7868 입력별 구별력을 더한 재실행 선택 미달
+
+실제 값이 바뀐 비율은 23.23%였다. 오류 횟수만 사용한 대조보다 0.06%p 높았다. 정답률은 무작위 확인보다 각각 3.09%p, 2.93%p 높았으나 오류 횟수만 사용한 경우에 비해 0.31%p, 0.30%p에 그쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviseprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-7868-prefix-repair-memoreviseprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-7868-prefix-repair-memoreviseprobe-score.npz)
+
+### R7869 구별력 학습과 한 건 재실행의 독립 대조
+
+이전 자료로 적합한 계수와 출처 오류 이력에 따른 선택 확률을 재구성한 뒤 한 위치만 고친 판정과 실제 값의 변경률을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviseprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7869-prefix-repair-memoreviseprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7869-prefix-repair-memoreviseprobe-verify.npz)
+
+### R7871 세 건 차이에서만 순서를 바꾸는 제한 통과
+
+두 정답률로 계산한 예측과 사건별 집계가 일치했다. 원래 순서 대비 1.65%p, 1.97%p 개선됐다. 이력 단순 비교보다 0.36%p, 0.43%p 낮았다. 사전 범위 안에 들어왔으며 내부 우위는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisebound_score.py) · [실험 정보](../research/results/rtm-autoresearch-7871-prefix-repair-memorevisebound-score.json) · [원본 배열](../research/results/rtm-autoresearch-7871-prefix-repair-memorevisebound-score.npz)
+
+### R7872 정수 이항 가중치와 전수 순서 교환 검산
+
+임계치 1~13의 하한과 상한을 정수 산술로 확인했다. 오류 수 차이 3건이 최근 우세일 때 기대 손실을 1%p 이내로 제한하는 가장 작은 정수였다. 두 관측의 위치별 오류를 직접 열거해 15개 판독을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisebound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7872-prefix-repair-memorevisebound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7872-prefix-repair-memorevisebound-verify.npz)
+
+### R7874 통합 기억을 더한 효과와 개별 채널의 한계
+
+모든 특징을 한 번에 쓰면 개별 둘만 쓴 경우보다 각각 4.38%p 높았다. 통합만 쓴 경우보다 4.92%p, 0.82%p 낮았다. 상보성과 독립 판독의 합 대비 이득은 성립하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisejoint_score.py) · [실험 정보](../research/results/rtm-autoresearch-7874-prefix-repair-memorevisejoint-score.json) · [원본 배열](../research/results/rtm-autoresearch-7874-prefix-repair-memorevisejoint-score.npz)
+
+### R7875 개별 경로의 판독 합과 양방향 답 변화 검산
+
+원시 로짓으로 두 표시를 결합하고 무편집을 중복해서 더하지 않도록 대조했다. 두 기억을 같이 써서 맞게 된 경우와 틀리게 된 경우를 별도 집계했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisejoint_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7875-prefix-repair-memorevisejoint-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7875-prefix-repair-memorevisejoint-verify.npz)
+
+### R7876 다시 실행한 기록의 순서와 대조 고정
+
+R7867에서 한 건을 고른 뒤 그 기록만 현재 버전의 반환값으로 갱신한다. 과거를 고르면 재실행 시점에 맞춰 위치를 바꾸며, 같은 값이 반환돼도 유지하는 규칙이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviselatest_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7876-prefix-repair-memoreviselatest-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7876-prefix-repair-memoreviselatest-policy.npz)
