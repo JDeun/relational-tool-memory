@@ -55015,3 +55015,45 @@ R7894의 기존 두 출처는 검증 이력 12건과 현재 오류 확률이 같
 확인 출처의 추정 오류율이 선택된 관측보다 엄격히 작으면 교체한다. 거부할 때도 남은 두 관측 중 추정 오류율이 낮은 쪽을 뒤에 두며 동률은 반씩이다. 비교는 같은 규칙에 전체 12건만 사용, 최근 4건만 사용, 두 추정의 단순 평균, 전체 12건에서 교체 여부만 판단하고 채택한 응답은 항상 뒤에 배치, 확인을 무시하고 기존 순서 유지의 다섯 가지다. 이전 이력과 동일한 조건에서 전체와 마지막 두 대조는 R7895에서 대응하는 수치와 일치해야 한다.
 
 기존 RTM(5)에서는 두 모델 모두 전체 12건과 최근 4건 방식 각각보다 전체 평균 0.5%p 이상 높고, 안정 환경의 전체 방식과 역전 환경의 최근 방식 각각에 비해 손실이 1%p 이내이며 네 양측 부호 반전 검정의 Holm 보정 p값이 모두 0.05 이하일 때 적응을 채택한다. 단순 평균보다 각 0.5%p 이상 높고 별도 두 보정 p값이 0.05 이하일 때 가설 확률의 기여를 인정한다. 16개 분야로 검정하고 새 RTM(0)은 같은 기준을 별도로 보고한다. 이력이 뒤집히면 전체 12건을 쓰는 방법보다 개선되나 최근 4건만 쓰는 방법보다 낫기는 어려울 것으로 예상한다. 이 선택과 순서 부여는 모델 외부 정책이며 R7882와 같은 표본을 재사용한다.
+
+### R7883 Qwen3.5 0.8B Base에서 숫자 특징을 추가한 내부 쓰기와 재실행
+
+8개 경로를 각각 80회 학습했다. 시험 표시 1,024개에서 실제 내부 쓰기를 대조하고 과거와 최근의 기록을 고친 경우를 각각 512개씩 재실행했다. 일반 문장 96개와 앞선 실패 사례 36개 표시는 별도로 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecise_run.py) · [실험 정보](../research/results/rtm-autoresearch-7883-prefix-repair-memoprecise-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7883-prefix-repair-memoprecise-qwen.npz)
+
+### R7884 Gemma 4 E2B에서 숫자 특징을 추가한 내부 쓰기와 재실행
+
+8개 경로를 각각 80회 학습했다. 시험 표시 1,024개에서 실제 내부 쓰기를 대조하고 과거와 최근의 기록을 고친 경우를 각각 512개씩 재실행했다. 일반 문장 96개와 앞선 실패 사례 36개 표시는 별도로 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecise_run.py) · [실험 정보](../research/results/rtm-autoresearch-7884-prefix-repair-memoprecise-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7884-prefix-repair-memoprecise-gemma.npz)
+
+### R7885 두 방향의 정정과 열일곱 판독의 예측 고정
+
+표시 순서 두 가지를 합친 실제 내부 쓰기 판정과 재구성한 판정의 일치를 점검했다. 직접 계산 대조군의 확장 릿지는 정규방정식과 독립 검산의 계수에서 최대 1.21×10⁻¹²의 차이가 발견돼 QR 분해로 계산했다. 수치 허용 한도는 변경하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecise_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7885-prefix-repair-memoprecise-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7885-prefix-repair-memoprecise-policy.npz)
+
+### R7888 선행 실험의 입력 소실과 새 도구의 충돌 진단 고정
+
+두 관측이 모두 맞을 때 첫 표시의 수가 같은 판정을 묶었다. 과거 18개 사례의 실제 쓰기와 판정은 별도 배열에 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecisezero_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7888-prefix-repair-memoprecisezero-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7888-prefix-repair-memoprecisezero-policy.npz)
+
+### R7891 이전과 같은 선택으로 관측 한 건을 새로 확인하는 규칙 고정
+
+이전 훈련 자료와 원래 특징만으로 관측별 구별 가능성을 추정해 R7876의 선택·배치를 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopreciselast_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7891-prefix-repair-memopreciselast-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7891-prefix-repair-memopreciselast-policy.npz)
+
+### R7894 재확인 출처에도 오류가 있을 때의 수용 기준 고정
+
+기존 두 출처와 세 번째 출처의 검증 이력에서 2,197개 오류 횟수 조합을 가중한다. 새 답을 받을지와 두 관측을 놓을 순서를 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopreciseaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7894-prefix-repair-memopreciseaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7894-prefix-repair-memopreciseaudit-policy.npz)
+
+### R7897 재확인 출처의 앞선 이력을 약화하는 확률 고정
+
+앞선 8건과 최근 4건의 오류 수 조합 45개에서 전체 12건, 최근 4건, 단순 평균과 두 가설의 확률을 반영한 추정치를 고정했다. 이력 전체를 쓰는 세 대조의 안정 조건이 R7894와 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecisedrift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7897-prefix-repair-memoprecisedrift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7897-prefix-repair-memoprecisedrift-policy.npz)

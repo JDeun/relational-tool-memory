@@ -11932,6 +11932,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7882-관측의-숫자와-위치를-보존하는-171개-특징과-새-도구-64개)에서 입력과 검증 범위를 확인한다.
 
+## R7883 Qwen3.5 0.8B Base에서 숫자 특징을 추가한 내부 쓰기와 재실행
+
+[실험 기록](experience-trust-followup.md#r7883-qwen35-08b-base에서-숫자-특징을-추가한-내부-쓰기와-재실행)에서 입력과 검증 범위를 확인한다.
+
+## R7884 Gemma 4 E2B에서 숫자 특징을 추가한 내부 쓰기와 재실행
+
+[실험 기록](experience-trust-followup.md#r7884-gemma-4-e2b에서-숫자-특징을-추가한-내부-쓰기와-재실행)에서 입력과 검증 범위를 확인한다.
+
+## R7885 두 방향의 정정과 열일곱 판독의 예측 고정
+
+[실험 기록](experience-trust-followup.md#r7885-두-방향의-정정과-열일곱-판독의-예측-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7888 선행 실험의 입력 소실과 새 도구의 충돌 진단 고정
+
+[실험 기록](experience-trust-followup.md#r7888-선행-실험의-입력-소실과-새-도구의-충돌-진단-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7891 이전과 같은 선택으로 관측 한 건을 새로 확인하는 규칙 고정
+
+[실험 기록](experience-trust-followup.md#r7891-이전과-같은-선택으로-관측-한-건을-새로-확인하는-규칙-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7894 재확인 출처에도 오류가 있을 때의 수용 기준 고정
+
+[실험 기록](experience-trust-followup.md#r7894-재확인-출처에도-오류가-있을-때의-수용-기준-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7897 재확인 출처의 앞선 이력을 약화하는 확률 고정
+
+[실험 기록](experience-trust-followup.md#r7897-재확인-출처의-앞선-이력을-약화하는-확률-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15210,6 +15238,13 @@ python research/evaluations/rtm_repair_memorevisealias_policy.py
 python research/evaluations/rtm_repair_memorevisealias_score.py
 python research/evaluations/rtm_repair_memorevisealias_verify.py
 python research/evaluations/rtm_repair_memoprecise_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoprecise_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOPRECISE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoprecise_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPRECISE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoprecise_policy.py
+python research/evaluations/rtm_repair_memoprecisezero_policy.py
+python research/evaluations/rtm_repair_memopreciselast_policy.py
+python research/evaluations/rtm_repair_memopreciseaudit_policy.py
+python research/evaluations/rtm_repair_memoprecisedrift_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
