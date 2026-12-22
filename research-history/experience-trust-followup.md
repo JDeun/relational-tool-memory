@@ -50783,3 +50783,15 @@ R7373까지의 규칙 신호는 곧바로 정답 보기를 가리켰다. 이번�
 [새 물건 40쌍](../research/evaluations/rtm_repair_keyuse_items.py)을 [두 언어와 두 종류의 순서](../research/evaluations/rtm_repair_keyuse_panel.py)로 바꿔 320행을 만들었다. 첫 64행은 보정에만 쓴다. 질문이 주어지기 전의 숫자 위치 한 곳만 바꾸며 모델 실행기에는 정답, 도구의 선택 결과, 문항별 경로를 보내지 않는다. 두 번호의 응답을 모두 수집한 뒤 검사 결과에 해당하는 경로만 선택한다. 검사 두 세계의 결과를 바꾸면 선택된 번호가 반대가 되는지 확인했다. 물건, 문항과 단일 위치 주입의 준비 시험 12건을 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_keyuse_data.py) · [실험 정보](../research/results/rtm-autoresearch-7390-prefix-repair-keyuse-data.json) · [원본 배열](../research/results/rtm-autoresearch-7390-prefix-repair-keyuse-data.npz)
+
+### R7384 기존 정정 임계값을 두 규칙의 새 출력 예측에 적용했다
+
+R7351에서 저장한 다른 열다섯 묶음에 대한 임계값을 읽었다. 136가지 관측별 결정과 R7378에서 재구성한 표기의 가능성이 일치하는지 확인했다. 고친 표기는 같은 모델의 무검사 읽기에 한 번만 사용한다. 직접 대조는 같은 표기를 지지하는 후보 규칙으로 결정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardguard_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7384-prefix-repair-forwardguard-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7384-prefix-repair-forwardguard-policy.npz)
+
+### R7387 과거 두 기록을 함께 바꿀 확률을 선형계획으로 고정했다
+
+[선형계획 구현](../research/evaluations/rtm_repair_forwardrisk_lp.py)으로 136개 관측 상태에 대한 정정 확률을 구했다. 12개 환경 평균을 높이면서 환경마다 고정 방식 대비 손해를 0.5%p 이내로 제한한다. 과거 두 기록이 함께 틀릴 확률을 바꾼 24개 제약을 더한 두 번째 해도 저장했다. 적합에는 모델의 예측 정오를 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7387-prefix-repair-forwardrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7387-prefix-repair-forwardrisk-policy.npz)
