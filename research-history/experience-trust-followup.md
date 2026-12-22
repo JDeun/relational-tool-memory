@@ -56169,3 +56169,21 @@ Qwen3.5-0.8B-Base와 Gemma 4 E2B를 동결한다. 비교 조건은 확인 값 �
 [지역 정책](../research/evaluations/rtm_repair_memolane_env.py)의 SQLite와 JSON Schema 검사를 프로세스 안에서 호출해 과거 선호 경로와 현재 반대 경로의 승인 여부를 기록했다. 정책 전환 전후를 교차한 32건에서 현재 확인 결과를 가리면 같은 과거를 가진 쌍의 모델 입력이 같다. [공개 결과를 이용한 직접 결정](../research/evaluations/rtm_repair_memolane_cases.py)은 두 과제 모두 해결할 수 있다. [앞쪽 위치 교체](../research/evaluations/rtm_repair_memolane_layer.py)와 [전체 어휘 생성](../research/evaluations/rtm_repair_memolane_generate.py)의 합성 검사를 통과했다. 실제 모델 원본은 목표 정답과 대조하기 전에 고정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolane_data.py) · [실험 정보](../research/results/rtm-autoresearch-8023-prefix-repair-memolane-data.json) · [원본 배열](../research/results/rtm-autoresearch-8023-prefix-repair-memolane-data.npz)
+
+### R8024 Qwen의 확인 위치를 교체하고 전체 어휘로 인자를 생성했다
+
+GB10에서 이전에 고정한 Qwen 모델을 불러와 0부터 센 8번째 블록 입력에서 확인 토큰 위치 하나만 바꿨다. 두 과제 64건에서 차단·본문·슬롯 각각 320개 토큰을 생성했다. 가린 입력에서 얻은 원래 상태를 다시 썼을 때 최대 로짓 오차는 0.000021 이하였다. 슬롯 상태를 구하는 별도 계산과 생성 시간을 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolane_run.py) · [실험 정보](../research/results/rtm-autoresearch-8024-prefix-repair-memolane-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8024-prefix-repair-memolane-qwen.npz)
+
+### R8025 Gemma에 같은 관측과 질문을 주고 경로와 수량을 생성했다
+
+GB10에서 Gemma의 0부터 센 11번째 블록 입력을 교체했다. 각 조건에서 생성한 토큰은 352개였다. 원래 상태를 다시 썼을 때 최대 로짓 오차는 0.000058 미만이었다. 프롬프트와 출력 토큰 ID, 생성 원문, 내부 교체량과 확인 결과를 바꾼 쌍의 첫 토큰 로짓 최대 차이를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolane_run.py) · [실험 정보](../research/results/rtm-autoresearch-8025-prefix-repair-memolane-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8025-prefix-repair-memolane-gemma.npz)
+
+### R8026 두 모델의 생성 원문 384개를 고정하고 쌍별 차단 대조를 확인했다
+
+각 경우에서 본문에 확인 값을 넣을 때와 가릴 때 입력 토큰 한 곳만 달랐다. 확인 값을 가리면 현재 상태가 다른 두 경우의 입력과 생성한 토큰은 같았다. 이전 기록은 두 경우가 공유한다. 수량을 채울 때의 고정 접두사는 요청에 포함되며 생성한 토큰으로 세지 않았다. 정책 승인을 비교하기 전에 원문을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolane_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8026-prefix-repair-memolane-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8026-prefix-repair-memolane-policy.npz)
