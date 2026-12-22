@@ -181,15 +181,20 @@ def capture(net, tok, ids, device, objects, language, suffix):
 
 @torch.no_grad()
 def run(name, path, root, out, device="cuda"):
+    return run_pair(src, 7399, name, path, root, out, device)
+
+
+@torch.no_grad()
+def run_pair(src, data_id, name, path, root, out, device):
     start = perf_counter()
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
     j = src.MODELS.index(name)
-    n = 7400 + j
+    n = data_id + 1 + j
     dest = out / src.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    d = src.io.load(root / src.DEST.name, src.PINS[7399])
+    d = src.io.load(root / src.DEST.name, src.PINS[data_id])
     prior = root / f"rtm-autoresearch-{6899 + j}-prefix-repair-dispatch-{name}.json"
     src.io.load(prior, src.PINS[6899 + j])
     info = json.loads(prior.read_text())
@@ -221,7 +226,7 @@ def run(name, path, root, out, device="cuda"):
         {
             "run": n,
             "registration": src.REG,
-            "sources": [src.PINS[k] for k in (7399, 6899 + j)],
+            "sources": [src.PINS[k] for k in (data_id, 6899 + j)],
             "name": name,
             "device": device,
             "hardware": torch.cuda.get_device_name() if device == "cuda" else "CPU",
