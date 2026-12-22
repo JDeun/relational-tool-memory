@@ -53111,3 +53111,33 @@ R7662의 과거 기록과 간이 확인, 신뢰 기준의 실제 함수값과 �
 과거 사건에서 두 도구 모두 기존과 간이 확인 결과가 달랐다면 두 도구에 같은 출처가 맞을 때 1점, 반대 출처가 맞을 때 −1점을 기록한다. 나머지는 0점이다. 현재 두 도구의 간이 확인을 실행하고 불일치한 쪽을 우선 정밀 확인한다. 동점은 무작위다. 두 도구 모두 불일치했을 때만 이력 합계를 쓴다. 양수면 정밀 실행과 맞은 출처를 다른 쪽에도 쓰고 음수면 반대 출처를 쓴다. 0이면 반반이다. 현재 정밀 실행을 다른 도구에 쓰지 않는 동전 선택, 무조건 같은 출처, 무조건 반대, 현재 q를 아는 최선을 비교한다. 한 사건당 두 간이 실행과 한 정밀 실행이다.
 
 분포가 유지될 때 주 방식의 평균 복원율이 동전·같은 출처·반대 출처 각각보다 0.25%p 이상 높고, 두 모델 주 판독에서 동전 대비 0.05%p 이상, 최종 로짓도 동전 이상이면 다음 후보로 둔다. q=50%일 때 이득은 0, 두 출처의 연관이 뒤집힐 때에는 동전보다 낮을 것으로 예상한다. 각 방향과 양쪽 모두 불일치한 경우도 보고한다. 출처의 상대적 신뢰는 모의 조건이고 R7659의 실제 판독을 재사용한다.
+
+### R7657 Qwen 수치 기억의 독립 쓰기와 복원
+
+기본·위치·수치 세 종류의 개별 증거와 관계 가중치를 각각 별도 방향으로 기록했다. 64개 표시에서 결합·한쪽씩·무편집 전체 실행을 대조했다. 수치 채널을 끄고 같은 초기값에서 따로 훈련한 경로도 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memonumeric_run.py) · [실험 정보](../research/results/rtm-autoresearch-7657-prefix-repair-memonumeric-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7657-prefix-repair-memonumeric-qwen.npz)
+
+### R7658 Gemma 수치 기억의 독립 쓰기와 복원
+
+같은 훈련 표시에서 네 방식을 각각 AdamW로 80회 갱신했다. 24개 일반 문장에서 기억을 끈 전후의 로짓과 최상위 토큰을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memonumeric_run.py) · [실험 정보](../research/results/rtm-autoresearch-7658-prefix-repair-memonumeric-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7658-prefix-repair-memonumeric-gemma.npz)
+
+### R7659 열여덟 판독과 두 기억의 모든 교체 조합 고정
+
+각 질문에서 시작과 목표가 서로 다른 12개 조합을 만들었다. 바뀐 도구의 과거 특징만 덮어쓰고, 올바른 두 기록을 처음부터 읽었을 때와 비교했다. 모든 경로에서 로짓·내부 증거·개별 도구 점수와 표본 편집 벡터가 일치했다. 반대쪽 과거 기록이 단독 판독에 영향을 주지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memonumeric_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7659-prefix-repair-memonumeric-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7659-prefix-repair-memonumeric-policy.npz)
+
+### R7662 간이 재확인과 원래 경험이 다를 때 정밀 확인할 위치 고정
+
+간이 확인과 신뢰 기준에 쓰일 잠재 결과를 과거 입력의 실제 재실행으로 확보했다. 오류와 출처의 역전은 모의한다. 정책은 과거 성공 차이와 일치 여부로만 정밀 확인할 쪽을 결정한다. 324개 결정과 양쪽의 재확인 선택을 고정하고 합성 시험 열 개를 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoconfirm_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7662-prefix-repair-memoconfirm-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7662-prefix-repair-memoconfirm-policy.npz)
+
+### R7665 같은 출처를 믿을지 반대 출처를 믿을지 결정하는 정책 고정
+
+각 사건에서 어느 쪽의 응답이 더 정확한지 새로 정한다. 이전 여덟 사건 중 두 도구 모두 불일치한 경우에만 어느 출처가 맞았는지를 비교한다. 현재 두 도구가 동시에 불일치했다면 한쪽 정밀 확인의 결과를 보고 남은 도구의 출처를 고른다. 모든 가중치와 선택을 고정했고 합성 시험 아홉 개를 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7665-prefix-repair-memotransfer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7665-prefix-repair-memotransfer-policy.npz)
