@@ -13020,6 +13020,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8158-관측한-다음-상황의-예측을-실제-정답-공개-전에-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8147 거절이 섞인 문장은 좋아졌고 직접 U와 수량 답이 완전히 일치했다
+
+[실험 기록](experience-trust-followup.md#r8147-거절이-섞인-문장은-좋아졌고-직접-u와-수량-답이-완전히-일치했다)에서 입력과 검증 범위를 확인한다.
+
+## R8148 고정한 선택과 출력을 다시 계산하고 오류를 나눴다
+
+[실험 기록](experience-trust-followup.md#r8148-고정한-선택과-출력을-다시-계산하고-오류를-나눴다)에서 입력과 검증 범위를 확인한다.
+
+## R8156 반례를 먼저 확인하는 이득이 크고 과거 신뢰도를 절반으로 낮추는 추가 이득은 작았다
+
+[실험 기록](experience-trust-followup.md#r8156-반례를-먼저-확인하는-이득이-크고-과거-신뢰도를-절반으로-낮추는-추가-이득은-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R8157 실제 반전 유무에 따라 어느 쪽이 유리한지 다시 검산했다
+
+[실험 기록](experience-trust-followup.md#r8157-실제-반전-유무에-따라-어느-쪽이-유리한지-다시-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8159 두 요청을 동시에 맞힌 비율은 높아졌고 같은 근거의 직접 계산과 차이는 없거나 작았다
+
+[실험 기록](experience-trust-followup.md#r8159-두-요청을-동시에-맞힌-비율은-높아졌고-같은-근거의-직접-계산과-차이는-없거나-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R8160 현재와 다음, 기존 관계와 새로운 관계를 나눠 수량을 다시 대조했다
+
+[실험 기록](experience-trust-followup.md#r8160-현재와-다음-기존-관계와-새로운-관계를-나눠-수량을-다시-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R8161 과거 반전 확률이 바뀌는 환경과 일정한 환경에서 다섯 방법의 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8161-과거-반전-확률이-바뀌는-환경과-일정한-환경에서-다섯-방법의-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16570,6 +16598,13 @@ python research/evaluations/rtm_repair_memolinkchallenge_policy.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memointentpair_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOINTENTPAIR_GEMMA_OUT"
 python research/evaluations/rtm_repair_memointentpair_policy.py
 python research/evaluations/rtm_repair_memolinkuse_policy.py
+python research/evaluations/rtm_repair_memointentpair_score.py
+python research/evaluations/rtm_repair_memointentpair_verify.py
+python research/evaluations/rtm_repair_memolinkchallenge_score.py
+python research/evaluations/rtm_repair_memolinkchallenge_verify.py
+python research/evaluations/rtm_repair_memolinkuse_score.py
+python research/evaluations/rtm_repair_memolinkuse_verify.py
+python research/evaluations/rtm_repair_memolinkstream_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

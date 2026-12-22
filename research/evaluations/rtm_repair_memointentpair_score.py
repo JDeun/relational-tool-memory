@@ -4,8 +4,8 @@ import rtm_repair_memointentpair_data as p
 from rtm_repair_memointentpair_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8146"
-COMMIT = "COMMIT8146"
+LOCK = "1896e92b53f9c3b73e78cc644e0455200ee5d162ce3717569ddbdd4dd7a0fdd8"
+COMMIT = "87a99da71490b9f47853304c824b17a60b69026f"
 DEST = p.file(8147, "score")
 
 

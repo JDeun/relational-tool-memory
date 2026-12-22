@@ -4,8 +4,8 @@ import rtm_repair_memolinkchallenge_policy as p
 from rtm_repair_memolinkchallenge_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8155"
-COMMIT = "COMMIT8155"
+LOCK = "a71177f87b62d070c41e8c452fc398a2bdf513adc693a0c67b1a40a0cac16e90"
+COMMIT = "1b0be405901edd0239299a17ff02160c40017488"
 DEST = p.file(8156, "score")
 
 

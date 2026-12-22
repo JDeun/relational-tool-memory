@@ -57227,3 +57227,45 @@ R8155는 과거의 신규 관계 빈도가 뒤집힐 확률 h를 1/4로 고정�
 온라인 방식은 h의 세 후보를 균등하게 시작한다. 이번 사례의 과거 반례 수와 직전까지 추정한 h로 신규 확률을 정한다. 두 단독 응답 묶음 00·01·10·11의 확률은 기존 관계에서 1/4·1/4·1/2·0, 신규에서 1/5·1/5·1/5·2/5다. 이 관측으로 h의 확률을 갱신하고 다음 사례에 앞서 1/64만큼 균등분포를 섞는다. 이번 관계를 추론할 때는 관측을 한 번만 반영한다. 누적 방식은 균등 혼합을 생략한다. 세 고정 방식은 h를 1/4, 1/2, 3/4로 놓고 각각 과거를 약하게 신뢰하거나 무시하거나 반대로 해석한다.
 
 변화 환경에서 현재와 다음 정답의 균등 평균은 누적과 고정 최고보다 각각 0.2%p 이상, 관측 전 단독 응답 묶음의 평균 자연로그 손실은 각각 0.001 이상 좋아야 한다. 흐름 단위 짝 재표집 4,096회로 각 차이의 95% 구간 하한이 양수이고, 안정 환경에서 1/4 고정 대비 정답률 하락이 0.2%p 이내여야 개선이다. 시드 816104로 매번 지표별 고정 최고를 다시 고른다. 각 구간 후반 32회의 평균 추정 h도 공개한다. 이전 구간의 경험이 누적되는 방식보다 복귀가 빨라도, 단독 응답만으로는 변화가 드러나기까지 시간이 걸려 결정 이득이 작을 것으로 예측한다. 모델 실행과 분리된 신뢰도 실험이다.
+
+### R8147 거절이 섞인 문장은 좋아졌고 직접 U와 수량 답이 완전히 일치했다
+
+일반·거절 순으로 16개 조건을 모두 맞힌 서비스 쌍은 Qwen이 기존 30·20에서 28·32로, Gemma가 31·18에서 27·29로 바뀌었다. 거절 조건 개선 폭은 +37.50%p와 +34.38%p다. Gemma는 일반 조건의 하락 한도를 넘었다. 직접 최고는 거절 조건에서 32·30쌍이고, 같은 U를 쓴 직접 방식과 내부 쓰기는 두 종류 문장 모든 행에서 일치했다. 두 모델 공통의 개선과 고유 이득 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentpair_score.py) · [실험 정보](../research/results/rtm-autoresearch-8147-prefix-repair-memointentpair-score.json) · [원본 배열](../research/results/rtm-autoresearch-8147-prefix-repair-memointentpair-score.npz)
+
+### R8148 고정한 선택과 출력을 다시 계산하고 오류를 나눴다
+
+올바른 기록을 알려 준 진단에서는 두 모델 모두 네 조건에서 32쌍 전부 성공했다. 내부 기록 한 건을 바꾸면 선택한 경우에만 모두 반응하고 복구 후 원래 출력이 돌아왔다. 쓰기를 끈 일반 문장 120개의 점수도 유지됐다. 같은 선택을 쓰는 직접 계산과 달리 내부 변환만 틀린 경우는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memointentpair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8148-prefix-repair-memointentpair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8148-prefix-repair-memointentpair-verify.npz)
+
+### R8156 반례를 먼저 확인하는 이득이 크고 과거 신뢰도를 절반으로 낮추는 추가 이득은 작았다
+
+8,192개 사례에서 현재·다음 평균은 반전 가능성 1/4 반영 91.79%, 지속 가정 91.71%, 과거 무시 91.46%, 기존 세 가설 우선 71.19%였다. 차이는 +0.079%p (95% 구간 −0.165~+0.323), +0.336%p (+0.140~+0.531), +20.60%p (+19.78~+21.46)다. 지속 가정 대비 개선 기준에 미달했다. 신규 4,163건 중 2,846건을 확정했고 기존 우선은 0건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkchallenge_score.py) · [실험 정보](../research/results/rtm-autoresearch-8156-prefix-repair-memolinkchallenge-score.json) · [원본 배열](../research/results/rtm-autoresearch-8156-prefix-repair-memolinkchallenge-score.npz)
+
+### R8157 실제 반전 유무에 따라 어느 쪽이 유리한지 다시 검산했다
+
+과거가 유지된 6,144건은 지속 가정 93.35%가 과거 무시 91.41%보다 좋았다. 반전된 2,048건은 각각 86.79%, 91.60%였다. 이 구분은 사후 진단에만 사용했다. 기존 가설 우선이라도 단독 개입을 먼저 배정하면 1,626건에서 모순을 찾아 평균이 18.05%p 올랐다. 순서와 관측이 달라 재시작만의 효과로 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkchallenge_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8157-prefix-repair-memolinkchallenge-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8157-prefix-repair-memolinkchallenge-verify.npz)
+
+### R8159 두 요청을 동시에 맞힌 비율은 높아졌고 같은 근거의 직접 계산과 차이는 없거나 작았다
+
+거절 조건 32,768회에서 Qwen은 기존 가설 우선 71.19%, 같은 상태의 기존 연속 선택 81.44%, 새 조합 91.79%였다. Gemma는 69.51%, 79.83%, 89.14%였다. 두 모델 모두 결합 개선 기준에 도달했다. 출력 단계에서 U를 적용해도 같은 점수였다. 직접 최고는 각각 91.79%, 90.01%로 내부 고유 이득은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkuse_score.py) · [실험 정보](../research/results/rtm-autoresearch-8159-prefix-repair-memolinkuse-score.json) · [원본 배열](../research/results/rtm-autoresearch-8159-prefix-repair-memolinkuse-score.npz)
+
+### R8160 현재와 다음, 기존 관계와 새로운 관계를 나눠 수량을 다시 대조했다
+
+거절 조건에서 현재·다음은 Qwen 89.71%·93.87%, Gemma 88.21%·90.06%였다. 신규 관계를 기존 가설로 설명할 수 없음을 확인한 경우는 두 모델이 각각 91.34%·90.86%, 확인하지 못한 경우는 84.17%·79.04%였다. 검출 여부는 문제 난이도와 연관될 수 있다. 고정한 예측표의 재사용이며 모델 안에서 새 규칙을 학습했다는 증거는 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkuse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8160-prefix-repair-memolinkuse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8160-prefix-repair-memolinkuse-verify.npz)
+
+### R8161 과거 반전 확률이 바뀌는 환경과 일정한 환경에서 다섯 방법의 선택을 고정했다
+
+환경마다 32개 흐름에 걸쳐 8,192건을 생성했다. 반전 확률은 매 사례의 두 단독 개입을 받기 전에 추정했다. 후속 사례에서만 이번 관측으로 갱신한 신뢰도를 쓴다. 현재 사례는 세 확인으로 상태를 정하고 세 가지 후속 상황별 선택을 미리 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkstream_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8161-prefix-repair-memolinkstream-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8161-prefix-repair-memolinkstream-policy.npz)
