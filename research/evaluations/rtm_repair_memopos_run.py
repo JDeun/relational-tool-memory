@@ -24,7 +24,20 @@ def padded(trio, width):
     return tuple(expand(t, (0, diff)) for t in trio)
 
 
+def constant_location(trio, n):
+    # Preserve the original-coordinate scaling exactly. All candidates, past and
+    # probe use the same unit location direction, so it contributes zero distance.
+    values = []
+    for x in trio:
+        y = x.clone()
+        y[..., n:] = 0
+        y[..., n] = 0.5
+        values.append(y)
+    return tuple(values)
+
+
 def train(tail, tok, device, calls, old, new, rows):
+    scaled = []
     records, full, controls, targets, errors, texts = [], [], [], [], [], []
     for turn in range(3):
         order = np.roll(np.arange(3), -turn)
@@ -36,14 +49,19 @@ def train(tail, tok, device, calls, old, new, rows):
             base = tensors(device, *observations(old[:, order], rows, w))
             features = tensors(device, *observations(new[:, order], rows, w))
             controls.append(layer.mix(*layer.distances(*padded(base, new.shape[-1]))))
+            scaled.append(
+                layer.mix(*layer.distances(*constant_location(features, old.shape[-1])))
+            )
             full.append(layer.mix(*layer.distances(*features)))
             records.append(rec)
             targets.extend(rows[:, 2] ^ w)
     joined = {k: torch.cat([v[k] for v in records]) for k in records[0]}
     target = torch.as_tensor(np.array(targets), device=device, dtype=torch.long)
     weights, models = {}, []
-    for name in ("internal", "base", "external"):
-        dist = torch.cat(controls if name == "base" else full)
+    for name in ("internal", "base", "external", "scaled"):
+        dist = torch.cat(
+            controls if name == "base" else scaled if name == "scaled" else full
+        )
         model, curve = layer.fit(
             tail, joined, dist, target, external=name == "external"
         )
@@ -65,11 +83,14 @@ def answers(tail, rec, models, base, new, other):
     a, b, q, wrong = new
     local, common = layer.distances(a, b, q)
     mixed = layer.mix(local, common)
-    neutral = tail.project(tail.replay(rec["h"], rec["skip"], rec["aux"]))
+    replayed = tail.replay(rec["h"], rec["skip"], rec["aux"])
+    neutral = tail.project(replayed)
     old = layer.mix(*layer.distances(*padded(base[:3], a.shape[-1])))
     reference = layer.response(tail, rec, control, old)[0]
     joint, score = layer.response(tail, rec, model, mixed)
-    outside = layer.response(tail, rec, ext, mixed, external=True)[0]
+    outside = layer.response(
+        tail, {**rec, "final": replayed}, ext, mixed, external=True
+    )[0]
 
     def write(dist):
         return layer.response(tail, rec, model, dist)[0]
@@ -131,18 +152,23 @@ def capture(net, tok, name, d, device, ids):
     raw["replayError"] = errors
     clocks.append(perf_counter() - start)
     print("main rows", len(main), flush=True)
+    scaled_rows = []
     y = []
     for world in (0, 1):
         start = perf_counter()
         base = tensors(device, *ordered(d["oldPhi"], src.ROWS, world))
         new = tensors(device, *ordered(d["testPhi"], src.ROWS, world))
         other = tensors(device, d["testPhi"][src.ROWS[:, 0], 1, 1 - world])[0]
-        y.append(answers(tail, rec, models, base, new, other).cpu().numpy())
+        y.append(answers(tail, rec, models[:3], base, new, other).cpu().numpy())
+        control = constant_location(new[:3], base[0].shape[-1])
+        key = layer.mix(*layer.distances(*control))
+        scaled_rows.append(layer.response(tail, rec, models[3], key)[0].cpu().numpy())
         clocks.append(perf_counter() - start)
     if versions != [p._version for mod in models for p in mod.parameters()]:
         raise ValueError("Changed trained reader")
     raw["logits"] = np.stack(y, axis=1)
     raw["seconds"] = np.array(clocks)
+    raw["scaledLogits"] = np.stack(scaled_rows)
     return raw
 
 
@@ -195,7 +221,7 @@ def run(name, path, root, out, device="cuda"):
             "seconds": perf_counter() - start,
             "forwardRows": len(raw["tokens"]),
             "forwardTokens": int(raw["tokens"].sum()),
-            "layout": "Train and main only. Fixed gate prompts checked by token. Matched replay neutral, position, padded, external, prewrite, bad past, no past, restored, individual, shared, bad probe, both bad, past alone.",
+            "layout": "Train and main only. Fixed gate prompts checked by token. Matched replay neutral, position, padded, external, prewrite, bad past, no past, restored, individual, shared, bad probe, both bad, past alone. Separate fourth equal-size diagnostic uses constant position and scaled old coordinates.",
         },
         raw,
     )

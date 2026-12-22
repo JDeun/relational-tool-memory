@@ -30,7 +30,7 @@ class TailTest(unittest.TestCase):
             "h": h,
             "skip": h,
             "aux": h,
-            "final": h * 2,
+            "final": h * 2 + 0.002,
             "logits": h[:, :2] * 2 + 0.00001,
         }
         models = [r.layer.Bounded(8, 12) for _ in range(3)]
@@ -42,5 +42,14 @@ class TailTest(unittest.TestCase):
         self.assertEqual(out.shape, (13, 6, 2))
         self.assertFalse(torch.equal(out[0], rec["logits"]))
         self.assertTrue(torch.equal(out[0, 0], out[1, 0]))
+        self.assertTrue(torch.equal(out[0, 0], out[3, 0]))
         self.assertTrue(torch.equal(out[1], out[7]))
         self.assertFalse(torch.equal(out[1], out[5]))
+
+    def test_constant(self):
+        v = torch.randn(4, 2, 12)
+        v[..., :8] = torch.nn.functional.normalize(v[..., :8], dim=-1) * (0.75**0.5)
+        a = r.constant_location((v,), 8)[0]
+        torch.testing.assert_close(a.norm(dim=-1), torch.ones(4, 2))
+        torch.testing.assert_close(a[..., :8], v[..., :8])
+        self.assertTrue((a[:, 0, 8:] == a[:, 1, 8:]).all())
