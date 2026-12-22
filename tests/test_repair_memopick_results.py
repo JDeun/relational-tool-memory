@@ -71,3 +71,48 @@ class Comparisons(unittest.TestCase):
                 np.testing.assert_allclose(
                     a, out.reshape(2, 16, 4, 2, 3).mean((2, 3)), atol=1e-12, rtol=0
                 )
+
+    def test_conservative(self):
+        prior = get(7852)["older"]
+        new = get(7855)["older"]
+        self.assertTrue((new[..., 0] <= prior[..., :2].min(-1) + 1e-12).all())
+        y = get(7856)
+        g = y["groups"]
+        np.testing.assert_array_equal(g[..., 4:7], get(7853)["groups"][..., [0, 1, 4]])
+        r = g.mean((0, 3))
+        avg = r.mean(2)
+        confirm(
+            np.stack(
+                (
+                    r[..., 4, 0] - r[..., 4, 4],
+                    avg[..., 0] - avg[..., 6],
+                    avg[..., 0] - avg[..., 5],
+                ),
+                -1,
+            ),
+            y["adjusted"],
+        )
+        confirm(avg[..., :1] - avg[..., 7:9], y["againstDirect"])
+        np.testing.assert_allclose(g[0, ..., 1], g[1, ..., 1], rtol=0, atol=1e-12)
+
+    def test_rebuild_with_informative_history(self):
+        # Descriptive follow-up. Only score changes where correcting the
+        # version actually changes the earlier reply. Assume a valid check.
+        d = get(7840)
+        self.assertEqual(len(np.unique(d["testText"])), 704)
+        self.assertEqual(len(np.unique(d["trainText"])), 896)
+        mask = d["runs"][:, 0, 1] != d["runs"][:, 0, 2]
+        votes = get(7843)["vote"][..., 0][:, mask]
+        self.assertEqual(votes.shape, (2, 32, 2, 2, 2))
+
+        def points(error):
+            return np.stack(
+                [(1 + (-1) ** t * votes[:, :, :, t ^ error, t]) / 2 for t in range(2)],
+                -1,
+            ).reshape(2, 128)
+
+        before, after = points(1), points(0)
+        np.testing.assert_array_equal(before.sum(1), [107, 103])
+        np.testing.assert_array_equal(after.sum(1), [104, 104])
+        np.testing.assert_array_equal((before < after).sum(1), [3, 9])
+        np.testing.assert_array_equal((before > after).sum(1), [6, 8])

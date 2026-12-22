@@ -54747,3 +54747,15 @@ R7852에서 추정한 과거의 신뢰도가 최근보다 높고, 동시에 구�
 동일한 감사 이력에서 두 조건을 함께 평가했다. 과거 선택률이 기존 두 규칙 각각을 넘지 않는지 확인했다. 합성 검사에서 최근 네 건 또는 전체 열두 건만 합산한 추정치는 50% 아래일 수 있어 이 경우의 동작을 별도 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memopickguard_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7855-prefix-repair-memopickguard-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7855-prefix-repair-memopickguard-policy.npz)
+
+### R7856 최근 확인이 정확할 때 손실 일부 완화, 전체 기준 미달
+
+확인 정확도 95%에서 두 변경률과 두 이력 환경을 평균하면 기존 유효성 규칙보다 각각 1.56%p, 1.44%p 높았다. 보정 p값 0.0183, 0.0220이지만 2%p 기준에는 미달했다. 항상 학습형 대비 전체 평균은 1.93%p, 1.73%p 높았으나 보정 p값 0.1105, 0.1566이었다. 같은 도구에서 후속 설계한 탐색으로 남긴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopickguard_score.py) · [실험 정보](../research/results/rtm-autoresearch-7856-prefix-repair-memopickguard-score.json) · [원본 배열](../research/results/rtm-autoresearch-7856-prefix-repair-memopickguard-score.npz)
+
+### R7857 두 조건이 같은 검증 이력에서 동시에 성립하는 확률 검산
+
+두 조건을 같은 감사 사건에서 대조하고 아홉 경로와 네 확인 출처 판독 규칙을 다시 계산했다. 같은 검증 이력을 함께 쓰며 두 조건의 주변 확률만 곱하지 않는다. [실험 묶음 해설과 재현](../docs/learned-weighting.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memopickguard_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7857-prefix-repair-memopickguard-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7857-prefix-repair-memopickguard-verify.npz)
