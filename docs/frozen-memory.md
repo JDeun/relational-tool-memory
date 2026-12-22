@@ -63,6 +63,35 @@ Qwen은 334개, Gemma는 10개 조건에서 기억을 사용했다. 한국어에
 
 [두 번째 채점](../research/evaluations/rtm_repair_memocert_score.py) · [독립 검산](../research/evaluations/rtm_repair_memocert_verify.py) · [연구 기록](../research-history/experience-trust-followup.md#r7524-고정-신뢰도와-판독의-선택을-보존)
 
+## 과거와 첫 확인 중 무엇을 다시 실행할까
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/62b1836c3b0a890f6998d1308ed067d1893785c0) · [반복 대상 고정](https://github.com/JDeun/relational-tool-memory/commit/c4cf7cd38dfe74c3b8b70ef1f95ef3310867e6ee) · [정책](../research/evaluations/rtm_repair_memorepeat_policy.py) · [기대 정답률](../research/evaluations/rtm_repair_memorepeat_score.py) · [독립 검산](../research/evaluations/rtm_repair_memorepeat_verify.py)
+
+앞의 실패를 보고 같은 자료에서 추가로 분석했다. 함수를 써야 한다고 알려 주고 한 번만 추가로 실행할 수 있게 했다. 예를 들어 과거 기록만 사용하면 첫 번째 답을 강하게 선호하고, 최근 확인만 사용하면 두 번째 답을 약하게 선호한다고 하자. 이때 첫 번째 답을 지지한 과거 입력을 다시 실행한다. 재실행한 응답으로 그 기록을 교체한 뒤 두 기록을 함께 읽는다.
+
+과거와 첫 확인의 오류율을 각각 (5%, 35%), (10%, 25%), (20%, 20%), (25%, 10%), (35%, 5%)로 놓고 같은 비중으로 평균했다. 각 오류는 독립적으로 반대 규칙의 결과를 돌려준다. 과거와 첫 확인의 128개 가능한 응답은 실제 연산을 다시 실행해 대조했다. 선택 단계는 새 입력을 실행하지 않는다. 아래 값은 모의한 오류 조건을 모두 열거한 기대 정답률이다.
+
+| 재실행이 정확할 때 | Qwen 내부로 최종 답 | Gemma 내부로 최종 답 | 위치 코사인으로 최종 답 |
+|---|---:|---:|---:|
+| 반복 없음 | 65.74% | 65.50% | 65.50% |
+| 무작위로 입력 하나 선택 | 70.57% | 70.25% | 70.25% |
+| 과거만 재실행 | 70.83% | 70.25% | 71.14% |
+| 첫 확인만 재실행 | 70.31% | 70.25% | 69.36% |
+| 각 방식에서 더 강한 선호를 만든 기록 | 72.65% | 72.70% | 74.63% |
+| 위치 코사인으로 더 강한 기록을 고정 | 73.98% | 73.82% | 74.63% |
+
+동일한 내부 판독을 유지해도 재실행 대상을 코사인으로 정하면 1.32%p와 1.12%p 더 올랐다. 두 단계 모두 내부 방식으로 한 경우와 양쪽 모두 직접 계산한 경우를 문체별로 비교했을 때 Holm 보정값은 두 모델 모두 0.8701이었다. 내부 판독의 우위를 뒷받침하지 못했다.
+
+반복 실행의 신뢰도가 낮을수록 강한 기록을 먼저 고르는 효과는 줄었다. 무작위 선택 대비 내부 방식의 개선은 아래와 같다. 차이는 반올림 전 값으로 계산했다.
+
+| 재실행이 돌려주는 값 | Qwen | Gemma |
+|---|---:|---:|
+| 정확한 값 | +2.09%p | +2.45%p |
+| 독립적으로 10% 틀리는 값 | +1.05%p | +1.33%p |
+| 절반은 기존 응답을 재사용하고 나머지는 10% 틀리는 값 | +0.53%p | +0.66%p |
+
+예컨대 과거가 35% 틀리고 첫 확인이 5%만 틀릴 때 Qwen에서는 과거를 항상 재실행하면 74.19%, 강한 쪽을 택하면 71.84%였다. 다섯 조건 평균만 보고 어느 환경에서나 우수하다고 할 수 없다.
+
 ## 측정 범위와 재현
 
 실행 가능한 Python 함수로 만든 통제된 양자택일 문제다. 이 시험은 틀린 기록을 반대 규칙의 실제 응답으로 대체했고 정정 시에는 올바른 값을 공급했다. 시스템이 스스로 모든 잘못을 찾아냈다고 해석할 수 없다. 일반 문장 24개에서 기억을 끄고 실행한 전체 어휘 점수는 전후에 같았다. 실제 대화에서의 기억 차단 능력은 별도 검증이 필요하다.
@@ -75,6 +104,7 @@ Qwen은 334개, Gemma는 10개 조건에서 기억을 사용했다. 한국어에
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
 python -m unittest discover -s tests -p 'test_repair_memofrozen*.py'
 python -m unittest discover -s tests -p 'test_repair_memocert*.py'
+python -m unittest discover -s tests -p 'test_repair_memorepeat*.py'
 python research/evaluations/rtm_repair_memofrozen_run.py qwen "$QWEN_DIR" research/results "$NEW_QWEN"
 python research/evaluations/rtm_repair_memofrozen_run.py gemma "$GEMMA_DIR" research/results "$NEW_GEMMA"
 ```

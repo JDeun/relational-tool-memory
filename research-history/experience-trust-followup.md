@@ -52009,3 +52009,17 @@ R7521의 실제 두 연산 후보에서 두 기존 입력의 응답을 재실행
 기존 두 입력에서 가능한 128개 응답만 다시 실행해 R7521의 원본과 대조했다. 도구의 세 번째 입력은 반복 실행에서 제외했다. 함수 요청만 남기고 모델마다 과거 단독 및 첫 확인 단독 판독의 크기를 비교했다. 각 정책이 받는 결과는 선택된 입력 한 건이며 숨은 규칙과 오류 상태는 판정에 제공하지 않았다. 기존 입력을 분리해 재실행할 수 있도록 연산 정의의 호출 함수를 분리했다. R7521의 모든 배열이 변경 전과 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memorepeat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7530-prefix-repair-memorepeat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7530-prefix-repair-memorepeat-policy.npz)
+
+### R7531 큰 영향을 준 기록부터 확인하면 무작위보다 나았지만 직접 계산이 더 나았다
+
+대상을 한 번만 재실행하고 그 결과가 정확하다고 할 때 Qwen은 다섯 오류율 조건 평균 72.65%로 무작위 70.57%를 2.09%p 앞섰다. Gemma는 72.70%로 무작위 70.25%를 2.45%p 앞섰다. 고정된 두 선택의 평균도 각각 넘었다. 다만 확인 대상을 직접 코사인으로 고르고 내부 판독을 유지하면 각각 73.98%와 73.82%였다. 확인 대상과 답을 모두 코사인으로 고르면 74.63%였다.
+
+재실행이 10% 틀릴 때 두 내부 방식의 무작위 대비 개선은 1.05%p, 1.33%p였다. 절반은 원래 기록을 돌려주고 나머지만 10% 틀릴 때는 0.53%p, 0.66%p였다. 과거와 첫 확인의 오류율을 알려 주지 않은 평균 비교다. 개별 환경에서 항상 오래된 쪽 또는 항상 최근 쪽을 선택하는 방식이 더 나은 경우도 있었다. 직접 계산보다 높은 성과를 요구한 두 기준 모두 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorepeat_score.py) · [실험 정보](../research/results/rtm-autoresearch-7531-prefix-repair-memorepeat-score.json) · [원본 배열](../research/results/rtm-autoresearch-7531-prefix-repair-memorepeat-score.npz)
+
+### R7532 재확인 효과를 가능한 관측과 오류별로 재집계
+
+신뢰도에 따른 반복 실행 선택과 가능한 판독을 기존 점수에서 다시 계산했다. 관측 응답으로 구분한 기댓값을 오류가 어느 기록에 있었는지로 바꿔 열거하고 비교했다. 두 모델에서 문체별 양측 부호 검정의 Holm 보정값은 약 0.8701이었다. 내부 우위가 관측되지 않았고 직접 계산 우위가 통계적으로 확정된 것도 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorepeat_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7532-prefix-repair-memorepeat-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7532-prefix-repair-memorepeat-verify.npz)
