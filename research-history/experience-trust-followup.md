@@ -53321,3 +53321,15 @@ R7675에서 확인한 한 표시 최종 정답률이 낮다는 결과를 보고 
 두 모델의 질문마다 한 표시에서만 로짓 차이를 계산했다. 주 후보는 같은 질문에서 기억을 끈 경우의 선호를 뺀다. 답안의 다른 배치는 개별 선택이 끝난 뒤에만 비교한다. 합성 시험 아홉 개를 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodisplay_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7683-prefix-repair-memodisplay-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7683-prefix-repair-memodisplay-policy.npz)
+
+### R7684 한 표시에서 무편집 선호를 빼는 방식은 Qwen만 기준 통과
+
+Qwen은 50.24%에서 55.21%, Gemma는 52.17%에서 54.75%로 올랐다. Gemma 영어 이득은 0.61%p에 그쳤다. 사전 대조인 네 경로의 교호작용이 59.66%, 62.52%로 더 높았고 답안 순서 불일치도 2.49%, 4.00%로 낮았다. 수치 우선 직접 계산은 66.41%였다. 교호작용을 다음 시험 후보로 남긴다. 이미 본 자료에서 관찰한 값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodisplay_score.py) · [실험 정보](../research/results/rtm-autoresearch-7684-prefix-repair-memodisplay-score.json) · [원본 배열](../research/results/rtm-autoresearch-7684-prefix-repair-memodisplay-score.npz)
+
+### R7685 한 표시 선택과 답안 순서 불일치 독립 검산
+
+각 모델과 상황, 표시, 열 가지 방식의 모든 선택을 별도 코드로 재구성했다. 16군과 두 언어의 점수, 답안 순서를 뒤집었을 때 의미상 선택이 바뀐 비율도 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodisplay_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7685-prefix-repair-memodisplay-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7685-prefix-repair-memodisplay-verify.npz)
