@@ -56229,3 +56229,15 @@ R8025와 같은 모델과 생성 상한을 사용했다. 차단, 본문, 슬롯 
 R8024·8025와 쌍별로 입력을 대조했다. 차단 및 본문에서 확인 위치 뒤의 한 토큰만 달랐다. 바뀐 토큰 위치는 같은 문장의 두 조건이 일치했고, 전체 길이와 교체 블록은 같았다. 차단할 때 현재 정책을 바꿔도 생성한 토큰이 같음을 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolaneexample_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8032-prefix-repair-memolaneexample-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8032-prefix-repair-memolaneexample-policy.npz)
+
+### R8033 정답과 무관한 예시 숫자 한 자리가 실제 요청 수량을 바꿨다
+
+경로와 수량을 함께 생성할 때 내부 교체 조건에서 예시 수량 1을 그대로 쓰다 예시 2에서 2를 쓴 경우가 Qwen 24건, Gemma 31건이었다. 수량만 생성할 때는 12건과 5건이었다. 각각 32건 중 8건 이상이라는 기준은 Gemma의 수량 단독 조건만 미달했다. 수량 단독에서 Qwen의 정확한 요청은 10건에서 0건, Gemma는 8건에서 11건으로 바뀌었다. 두 현재 상태의 수량을 모두 맞힌 쌍은 여전히 두 모델에서 0개였다. 차단과 본문에서도 예시 영향이 나타나 슬롯만의 문제로 단정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolaneexample_score.py) · [실험 정보](../research/results/rtm-autoresearch-8033-prefix-repair-memolaneexample-score.json) · [원본 배열](../research/results/rtm-autoresearch-8033-prefix-repair-memolaneexample-score.npz)
+
+### R8034 두 예시 조건의 수량과 실제 승인 및 목표를 독립 검산했다
+
+기존 384건과 바꾼 예시 384건 모두에 대해 현재 정책의 허용 수량을 열거하고 JSON에서 수량을 직접 읽었다. 예시를 바꾼 두 조건의 1에서 2로의 전환, 정확한 요청 수 증감과 8건 기준을 확인했다. 대조 768건은 같은 도구·입력의 반복으로 표본 수를 늘린 독립 시험으로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolaneexample_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8034-prefix-repair-memolaneexample-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8034-prefix-repair-memolaneexample-verify.npz)
