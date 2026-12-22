@@ -7,8 +7,8 @@ from rtm_repair_memoquotaact_cases import LANES, accepts
 from rtm_repair_memotopic_cases import TRANSPORTS
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8266"
-COMMIT = "COMMIT8266"
+LOCK = "3d2c5858cf65ae40ba17cc3edf9499a5fc1a0c4cab6882c7165b4ab9a5cfdbe9"
+COMMIT = "d931821eb8c753722a5cd8a23ee38b17d0177a26"
 DEST = p.file(8267, "score")
 
 

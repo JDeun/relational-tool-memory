@@ -5,8 +5,8 @@ import rtm_repair_memohardpass_policy as p
 from rtm_repair_memohardpass_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8263"
-COMMIT = "COMMIT8263"
+LOCK = "1e7b11253126920354da1282cd59cb1e55a3aa6f07816d2619fb25c9e62743ad"
+COMMIT = "d931821eb8c753722a5cd8a23ee38b17d0177a26"
 DEST = p.file(8264, "score")
 
 

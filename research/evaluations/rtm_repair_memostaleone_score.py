@@ -5,8 +5,8 @@ import rtm_repair_memostaleone_policy as p
 from rtm_repair_memodiscount_metrics import corruption
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8260"
-COMMIT = "COMMIT8260"
+LOCK = "1886511bce004223e64ae58ca0d49b025262116a23df7d258c84cb592ae23194"
+COMMIT = "d931821eb8c753722a5cd8a23ee38b17d0177a26"
 DEST = p.file(8261, "score")
 
 

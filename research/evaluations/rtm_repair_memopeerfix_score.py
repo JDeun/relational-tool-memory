@@ -5,8 +5,8 @@ import rtm_repair_memopeerfix_policy as p
 from rtm_repair_memoauditwhich_metrics import _lead
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8269"
-COMMIT = "COMMIT8269"
+LOCK = "997a8f110ed23380b4fac32c4cf0471f7177f4b85fb9920fed843abb4dddd738"
+COMMIT = "d931821eb8c753722a5cd8a23ee38b17d0177a26"
 DEST = p.file(8270, "score")
 
 

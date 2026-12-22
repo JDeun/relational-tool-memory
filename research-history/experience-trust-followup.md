@@ -58057,3 +58057,111 @@ R8254의 새 문장과 확인 한 번을 유지하면서 현재 응답 자체도
 가장 가까운 한 건을 제외한 나머지 127건 각각에 중심을 뺀 코사인 유사도의 16배를 지수화한 가중치를 준다. 이 중 정정하려는 사례와 여덟 상태의 답이 전부 반대인 사례의 가중치 합이 같은 답인 사례의 합보다 클 때만 정정한다. 무관한 규칙의 사례는 이 비교에서 제외한다. 두 합의 차이가 최대 개별 가중치의 1e−12 이내면 유지한다. 대조는 충돌 시 늘 정정, 충돌해도 유지다. 어느 방법도 과거 사례를 추가로 검사하지 않는다. 모두 전달받은 현재 응답을 그대로 사용한다. 새 원본을 조회하지 않고 양쪽 저장 방향의 사전 계산 경로 중 하나를 고르는 오프라인 실험이다. 내부 및 직접 24종에 같은 결정을 적용한다.
 
 과거 반전 확률은 10%, 50%, 90%이며 결정기에는 알리지 않는다. 현재 보고의 두 경우와 과거 반전 여부 네 조합을 정확히 합산한다. 주 판정은 과거 반전 확률 50%다. 선택적 정정의 일곱 상태 완전 정답률 기댓값이 두 대조보다 각각 1%p 이상 앞서며 차이의 95% 하한이 양수여야 선택의 이득이다. 이와 함께 같은 정보의 직접 72개 조합 최고보다 2%p 이상 앞서고 하한이 양수여야 내부 우위다. 언어별 표현군 여덟 개씩 시드 826904로 4,096회 짝 재표집하고 매번 최고를 다시 고른다. 공통 결론은 두 모델 모두에서 성립해야 한다. 과거 오류가 적을 때 불필요한 수정을 줄여도 실제 오류가 많을 때는 정정 기회를 놓칠 것으로 예상한다.
+
+### R8254 새 한영 문장과 승인 상태를 구성했다
+
+이전 문장 집합과 중복되지 않는 한국어와 영어 64개씩을 쓰고 문장마다 두 서비스의 직전 승인과 여덟 행의 순서를 새로 뽑았다. 학습 문장 128개와 R8240·8241의 가중치를 유지했다. [다섯 가지 비교와 한계](../docs/which-record-to-check.md)를 함께 정리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodiscount_data.py) · [실험 정보](../research/results/rtm-autoresearch-8254-prefix-repair-memodiscount-data.json) · [원본 배열](../research/results/rtm-autoresearch-8254-prefix-repair-memodiscount-data.npz)
+
+### R8255 Qwen의 기억 한 건을 바꾸고 되돌리는 과정을 기록했다
+
+GB10에서 Qwen3.5-0.8B-Base의 같은 블록과 동결 가중치로 25개 경로를 실행했다. 전체 588.42초, 1,024행당 22.86~23.03초였다. 요청마다 원래 진단 위치를 유지하고 가장 가까운 과거 사례의 여덟 답을 모두 뒤집었다. 128문장에서 서로 다른 과거 사례 52건이 선택됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodiscount_run.py) · [실험 정보](../research/results/rtm-autoresearch-8255-prefix-repair-memodiscount-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8255-prefix-repair-memodiscount-qwen.npz)
+
+### R8256 Gemma에서 동일한 응답과 과거 기록 변경을 비교했다
+
+Gemma 4 E2B에서 같은 절차에 597.15초가 걸렸다. 25개 경로 각각 22.60~22.65초였다. 선택된 서로 다른 최근접 기록은 57건이었다. 두 모델 모두 복원 후 두 행동 로짓이 같았고 개입을 끈 일반 문장 출력은 동일했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodiscount_run.py) · [실험 정보](../research/results/rtm-autoresearch-8256-prefix-repair-memodiscount-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8256-prefix-repair-memodiscount-gemma.npz)
+
+### R8257 사례와 확인이 충분히 강할 때 질의 항을 줄이는 예측을 고정했다
+
+유사도와 응답 일치 점수 합의 1·2위 차이를 g라 하고 기존 질의 점수에 max(0, 1−g)를 곱했다. 같은 시점의 출력단 대조, 내부 제거 조건과 직접 24종을 계산했다. [다섯 정책의 예측과 원본을 고정한 커밋](https://github.com/JDeun/relational-tool-memory/commit/d931821eb8c753722a5cd8a23ee38b17d0177a26)에는 이후 채점 결과가 없음을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodiscount_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8257-prefix-repair-memodiscount-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8257-prefix-repair-memodiscount-policy.npz)
+
+### R8258 질의 조절은 질의를 항상 끄는 방식까지 넘지 못했다
+
+확인하지 않은 일곱 상황을 전부 맞힌 문장은 128개 중 Qwen 101개, Gemma 109개였다. 항상 더하기는 97개와 101개, 항상 끄기는 103개와 108개였다. 직접 계산 최고인 확인과 일치하는 최근접 사례는 107개와 115개였다. 확인과 유사도를 활용하고 정정을 복원하는 기준은 두 모델이 통과했다. 질의 조절 이득과 내부 우위는 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodiscount_score.py) · [실험 정보](../research/results/rtm-autoresearch-8258-prefix-repair-memodiscount-score.json) · [원본 배열](../research/results/rtm-autoresearch-8258-prefix-repair-memodiscount-score.npz)
+
+### R8259 가중치와 문장에서 후보를 다시 계산하고 응답 효과를 대조했다
+
+정답 규칙은 문장 목록에서, 승인 변화와 수량은 새 입력에서 다시 구했다. 질의 항이 0보다 큰 문장은 두 모델에서 각각 17개였다. 질의를 껐을 때에 비해 Qwen은 2개를 잃었고 Gemma는 4개를 살리고 3개를 잃었다. 무관한 기록을 강제로 쓴 일반 질문의 첫 토큰 1위가 120개 중 4개와 27개 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodiscount_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8259-prefix-repair-memodiscount-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8259-prefix-repair-memodiscount-verify.npz)
+
+### R8260 최근접 기록을 한 건씩 바꿔 직접 계산 대조를 다시 만들었다
+
+원래 확인할 행을 정한 뒤 최근접 한 건에 해당하는 여덟 결과를 반전했다. 24가지 직접 계산도 문장별로 같은 기록을 반전하고 후보 점수를 다시 구했다. 직접 계산의 확인 행은 변경하지 않았다. 진단 위치와 저장된 과거 결과를 고치는 효과를 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostaleone_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8260-prefix-repair-memostaleone-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8260-prefix-repair-memostaleone-policy.npz)
+
+### R8261 잘못된 경험이 있을 때 한 번의 정확한 확인으로 일부 회복했다
+
+확인 생략 시 Qwen 20개, Gemma 21개였다. 응답 한 건을 사용하면 68개와 86개로 회복했다. 원래 정답을 잃지 않고 48개와 65개를 새로 맞혔다. 같은 변경을 적용한 직접 최고는 82개와 93개였다. 회복 기준은 두 모델에서 통과했고 직접 계산을 포함한 비교 우위는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostaleone_score.py) · [실험 정보](../research/results/rtm-autoresearch-8261-prefix-repair-memostaleone-score.json) · [원본 배열](../research/results/rtm-autoresearch-8261-prefix-repair-memostaleone-score.npz)
+
+### R8262 기억 오류가 일으킨 손실과 우연한 개선을 다시 집계했다
+
+같은 방법으로 올바른 확인을 사용한 정상 기록과 비교할 때 Qwen은 36개를 잃고 3개를 새로 맞혔으며 Gemma는 28개를 잃고 5개를 새로 맞혔다. 한 건의 반전이 항상 해당 요청에 불리하지는 않았다. 반대 응답, 유사도와 판독기별 결과 및 짝 재표집 구간을 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostaleone_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8262-prefix-repair-memostaleone-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8262-prefix-repair-memostaleone-verify.npz)
+
+### R8263 확인과 맞는 관계 하나를 고정해 내부 쓰기를 실행했다
+
+확인과 맞지 않는 후보를 제외하고 남은 최고 유사도 후보에만 비중 1을 뒀다. 어댑터의 값 변환, 마지막 토큰 쓰기와 이후 백본은 유지했다. 같은 후보를 직접 읽은 답과 원래 직접 계산 24종을 각각 대조로 뒀다.
+
+[계산 코드](../research/evaluations/rtm_repair_memohardpass_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8263-prefix-repair-memohardpass-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8263-prefix-repair-memohardpass-policy.npz)
+
+### R8264 한 관계를 지정하면 두 모델 모두 직접 계산과 같은 성적에 도달했다
+
+정상 기록에서 107개와 115개, 한 건 반전에서 82개와 93개였다. 두 모델과 두 기록 조건에서 조절 방식 및 질의 끔 대비 개선과 전달 충실도 기준을 모두 통과했다. 같은 후보 직접 적용 및 직접 최고와 동률이어서 내부 우위는 성립하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memohardpass_score.py) · [실험 정보](../research/results/rtm-autoresearch-8264-prefix-repair-memohardpass-score.json) · [원본 배열](../research/results/rtm-autoresearch-8264-prefix-repair-memohardpass-score.npz)
+
+### R8265 같은 관계를 내부와 직접 계산에 적용한 행별 답을 대조했다
+
+두 모델에서 각각 두 기록 조건의 미확인 896행마다 내부와 같은 후보 직접 판독이 일치했다. 사후 대조에서 기존 직접 최근접과도 3,584행 전부 일치했다. 두 응답 분기 전체에서도 차이는 없었다. 이 일치는 이진 판단에 관한 결과로 생성 확률이 같다는 뜻은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memohardpass_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8265-prefix-repair-memohardpass-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8265-prefix-repair-memohardpass-verify.npz)
+
+### R8266 현재 요청과 과거 기록 중 한 번의 확인을 어디에 쓸지 정했다
+
+최근접 두 개별 사례의 코사인 유사도 차이가 1/16 이상이면 과거 사례를 고르고 그 외에는 현재를 고른다. 과거 확인은 같은 상태를 학습용 도구 설정에서 재현한다. 과거 확인 결과와 현재 확인 결과를 함께 받는 조건은 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditwhich_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8266-prefix-repair-memoauditwhich-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8266-prefix-repair-memoauditwhich-policy.npz)
+
+### R8267 오류율 절반에서 확인 대상을 고르는 이득이 두 모델에서 나타났다
+
+과거 확인은 Qwen 6개, Gemma 13개였다. 과거 반전 확률 50%에서 선택의 기대 완전 정답률은 67.58%와 77.73%였다. 항상 현재 확인 대비 각각 1.5625%p 개선됐다. 항상 과거 확인보다도 높아 주 판정에서 선택 이득 기준을 통과했다. 직접 72개 조합 최고 73.83%와 81.25%를 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditwhich_score.py) · [실험 정보](../research/results/rtm-autoresearch-8267-prefix-repair-memoauditwhich-score.json) · [원본 배열](../research/results/rtm-autoresearch-8267-prefix-repair-memoauditwhich-score.npz)
+
+### R8268 확인 대상 선택의 이득이 어디에 집중됐는지 확인했다
+
+과거 사례의 재검사가 이득을 준 문장은 한 건 반전 시 모델별 4개였다. 두 모델에서 공통인 문장은 1개였다. 중복을 뺀 7문장은 모두 영어로 주·연계 서비스의 변화 여부를 함께 비교하는 조건이었다. 사후에 모델별로 가장 유리한 규칙 한 종류를 빼면 상승폭이 약 0.45%p까지 줄었다. 10%와 90% 오류율에서는 두 기준을 동시에 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditwhich_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8268-prefix-repair-memoauditwhich-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8268-prefix-repair-memoauditwhich-verify.npz)
+
+### R8269 다른 경험도 같은 수정을 지지할 때만 고치는 비교를 고정했다
+
+현재의 보고가 가장 가까운 사례와 다를 때 나머지 127개 경험 중 동일한 규칙과 반대 규칙의 유사도 가중치 합을 비교한다. 정정할 기록 자체를 지지 계산에서 제외했다. 선별 정정과 충돌 시 항상 정정, 유지 세 방식을 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopeerfix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8269-prefix-repair-memopeerfix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8269-prefix-repair-memopeerfix-policy.npz)
+
+### R8270 현재 보고도 틀릴 수 있을 때 선별 정정의 이득은 조건에 따라 달랐다
+
+현재 응답 오류율 10%, 과거 반전 확률 50%에서 선별 정정은 60.94%와 71.25%, 항상 충돌을 고치면 67.50%와 74.53%였다. 선별 기준은 과거 반전 확률 10%의 Gemma에서만 통과했다. 주 판정 두 모델과 모든 조건의 내부 우위 기준은 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopeerfix_score.py) · [실험 정보](../research/results/rtm-autoresearch-8270-prefix-repair-memopeerfix-score.json) · [원본 배열](../research/results/rtm-autoresearch-8270-prefix-repair-memopeerfix-score.npz)
+
+### R8271 신뢰도 두 가지를 분리해 다시 계산했다
+
+현재 보고와 과거 저장 오류를 독립으로 두고 네 가지 조합의 확률을 합산했다. 같은 보고를 유지한 채 저장 방향만 바뀌는지와 직접 대조 72종의 최고 재선택을 검산했다. 18단계 중 GB10 기록 두 건을 검사하고 16단계를 재계산했다. 관련 테스트 53건과 R6879 이후 1,393쌍의 해시 검사가 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopeerfix_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8271-prefix-repair-memopeerfix-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8271-prefix-repair-memopeerfix-verify.npz)
