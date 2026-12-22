@@ -53935,3 +53935,39 @@ R7757 채점 전에 진단 범위를 고정한다. 새 내부 어댑터의 출�
 증거에 0.5와 1.5를 곱하면 각 좌표가 취할 수 있는 구간을 얻는다. 모사기는 이 구간 양 끝에 0.5 tanh(16e)를 적용한다. 마진은 좌우 벡터에 대한 쌍선형식이므로 두 벡터가 독립적으로 여섯 좌표 구간에서 움직인다고 완화하면 꼭짓점 64개에서 최댓값과 최솟값을 얻는다. 동점 폭 10⁻¹² 경계의 수치 오차를 감안해 상하한을 각각 10⁻¹³만큼 넓힌다. 이는 실제로 한 질문에 같은 배율을 써야 하는 경우보다 느슨하다. 별도로 두 도구가 같은 배율을 쓰는 0.5, 1, 1.5의 세 격자 27점을 시험한다. 아무 배율로도 선택이 바뀔 수 없는 표시의 보수적 비율과 정답을 안다고 가정할 때의 격자 최고점 및 완화 상한, 현재 선택과 이전 모사기 간 일치율을 보고한다. 격자 최고점은 표시마다 정답을 보고 배율을 고르는 진단값이다. 증거가 없는 한쪽 때문에 강제 동점인 경우도 센다.
 
 두 모델의 모사기 모두 80% 이상 표시에서 선택이 고정되고, 실제 모델과 선택 일치율은 99% 이상일 것으로 예상한다. 상한과 현재 정답률의 차이가 2%p 미만이면 해당 외부 판독과 배율 범위 안에서 2%p 개선은 불가능하다고 분류한다. 이는 개별 기억, 새 증거 표현이나 내부 비선형 판독 전체의 한계를 뜻하지 않는다.
+
+### R7754 Qwen에서 질문 잔차 배율과 세 대조 실행
+
+기존 가중치를 보존해 개별 기록 방향과 관계 방향을 나란히 계산했다. 최종 블록 입력을 고정한 상태에서 세 배율만 바꿨고 64표시에서 실제 순전파 최대 오차가 기준 이내였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoresidual_run.py) · [실험 정보](../research/results/rtm-autoresearch-7754-prefix-repair-memoresidual-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7754-prefix-repair-memoresidual-qwen.npz)
+
+### R7755 Gemma에서 학습한 질문 배율과 동일 대조 실행
+
+기본 어댑터 계수와 베이스 모델을 고정하고 기존, 실제, 영역 간 이동과 영역 안 이동을 시험했다. 실험 전후 비활성 조건과 네 가지 과거 기록의 전이를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoresidual_run.py) · [실험 정보](../research/results/rtm-autoresearch-7755-prefix-repair-memoresidual-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7755-prefix-repair-memoresidual-gemma.npz)
+
+### R7756 36개 판독에서 배율만 바꾼 선택 고정
+
+모사 계수는 R7722에서 그대로 유지했다. 두 모델 모두 배율 범위 및 순환 배치의 정확한 일치, 원래 관계 증거에 배율을 곱한 결과의 재현과 12개 기록 교체를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoresidual_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7756-prefix-repair-memoresidual-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7756-prefix-repair-memoresidual-policy.npz)
+
+### R7759 이전 확인 규칙을 새 과제에 재학습 없이 적용
+
+새 과제의 과거 입력으로 두 버전의 응답을 대조하고, 24,576쌍에서 마진과 과거 구간별 추정치를 기준으로 한 번의 재확인을 배정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoallocshift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7759-prefix-repair-memoallocshift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7759-prefix-repair-memoallocshift-policy.npz)
+
+### R7762 확인한 한 건의 결과만 쓰는 출처 판단을 고정
+
+신뢰 점수의 상한과 하한을 두는 방법과 누적 방법을 고정했다. 현재 오류를 관측하기 직전의 행동 분포를 전파했다. 실제로 선택한 쪽의 변화 또는 불변만 다음 상태에 반영한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoretrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7762-prefix-repair-memoretrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7762-prefix-repair-memoretrust-policy.npz)
+
+### R7765 관계 배율에 따른 두 계산식의 마진 구간 고정
+
+도구별로 다른 배율까지 허용한 완화 구간과 양쪽에 같은 배율을 적용한 격자 결과를 잠갔다. 새 자료의 정답은 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogainrange_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7765-prefix-repair-memogainrange-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7765-prefix-repair-memogainrange-policy.npz)

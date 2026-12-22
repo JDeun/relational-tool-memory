@@ -11416,6 +11416,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7753-새-64과제와-질문별-세-배율의-훈련-계수-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7754 Qwen에서 질문 잔차 배율과 세 대조 실행
+
+[실험 기록](experience-trust-followup.md#r7754-qwen에서-질문-잔차-배율과-세-대조-실행)에서 입력과 검증 범위를 확인한다.
+
+## R7755 Gemma에서 학습한 질문 배율과 동일 대조 실행
+
+[실험 기록](experience-trust-followup.md#r7755-gemma에서-학습한-질문-배율과-동일-대조-실행)에서 입력과 검증 범위를 확인한다.
+
+## R7756 36개 판독에서 배율만 바꾼 선택 고정
+
+[실험 기록](experience-trust-followup.md#r7756-36개-판독에서-배율만-바꾼-선택-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7759 이전 확인 규칙을 새 과제에 재학습 없이 적용
+
+[실험 기록](experience-trust-followup.md#r7759-이전-확인-규칙을-새-과제에-재학습-없이-적용)에서 입력과 검증 범위를 확인한다.
+
+## R7762 확인한 한 건의 결과만 쓰는 출처 판단을 고정
+
+[실험 기록](experience-trust-followup.md#r7762-확인한-한-건의-결과만-쓰는-출처-판단을-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7765 관계 배율에 따른 두 계산식의 마진 구간 고정
+
+[실험 기록](experience-trust-followup.md#r7765-관계-배율에-따른-두-계산식의-마진-구간-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14565,6 +14589,12 @@ python research/evaluations/rtm_repair_memoriskvalue_policy.py
 python research/evaluations/rtm_repair_memoriskvalue_score.py
 python research/evaluations/rtm_repair_memoriskvalue_verify.py
 python research/evaluations/rtm_repair_memoresidual_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoresidual_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMORESIDUAL_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoresidual_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMORESIDUAL_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoresidual_policy.py
+python research/evaluations/rtm_repair_memoallocshift_policy.py
+python research/evaluations/rtm_repair_memoretrust_policy.py
+python research/evaluations/rtm_repair_memogainrange_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
