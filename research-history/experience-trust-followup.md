@@ -55763,3 +55763,15 @@ R7970에서 주 후보 배정을 유지하고 통합 관계 경로만 끌 때 Qw
 모든 판독에서 공통으로 사용하는 네 가지 배정과 수용 결과를 그대로 유지한다. 신뢰도 중립화, 과거·최근·통합 관계 신호 각각의 차단에 대응하는 내부와 직접 방식의 정확한 열 이름을 R7969에서 다시 확인했다. 이미 본 점수로부터 기여의 차이를 진단한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotransfergap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7975-prefix-repair-memotransfergap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7975-prefix-repair-memotransfergap-policy.npz)
+
+### R7976 관계 경로를 지운 손실과 전체 성능의 차이
+
+학습한 내부 규칙의 정확한 한 번 확인에서 Qwen의 통합 경로 제거 손실은 내부 10.569%p, 릿지 2.763%p다. 손실 차이는 +7.806%p로 사후 32개 비교 보정 p=0.0078125다. 두 경로를 모두 쓰면 내부가 0.116%p 높고, 양쪽에서 통합을 끄면 내부가 7.690%p 낮다. Gemma의 제거 손실 차이는 +0.733%p로 보정 p=1이다. 결과를 본 뒤의 분해이며 내부 방식이 직접 계산보다 우월하다는 결론을 뒷받침하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfergap_score.py) · [실험 정보](../research/results/rtm-autoresearch-7976-prefix-repair-memotransfergap-score.json) · [원본 배열](../research/results/rtm-autoresearch-7976-prefix-repair-memotransfergap-score.npz)
+
+### R7977 확인 여부와 분야 구성에 따른 통합 경로 기여 검산
+
+같은 호출과 수용 조건에서 32개 비교를 선형결합으로 독립 검산했다. Qwen에서 통합 관계의 기여 차이는 확인 생략 +5.699, 무작위 정확한 확인 +7.669, 학습한 정확한 확인 +7.806, 불확실한 확인과 선택 수용 +6.431%p였다. 학습한 정확한 확인에서 한 분야씩 제외한 차이는 Qwen +6.805~+8.333%p, Gemma +0.293~+1.061%p다. 이 범위는 신뢰구간이 아니다. 다음 질문은 통합 경로를 유지하면서 개별 기억의 기여가 나빠지는 조건을 학습으로 줄일 수 있는지다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfergap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7977-prefix-repair-memotransfergap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7977-prefix-repair-memotransfergap-verify.npz)

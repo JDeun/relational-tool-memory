@@ -6,8 +6,8 @@ import rtm_repair_memotransfergap_policy as p
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7975"
-COMMIT = "COMMIT7975"
+LOCK = "5e2b08d6492e1839ff637385df27fc8112a8c6d305d6af6a49fe0df844e2c627"
+COMMIT = "6c4ea4385b57c109463aaf2271f9e3eacc40ce28"
 DEST = p.file(7976, "score")
 
 

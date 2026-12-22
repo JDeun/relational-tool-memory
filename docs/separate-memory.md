@@ -122,6 +122,8 @@ GB10의 한 GPU에서는 두 백본을 순서대로 실행했다. 모델 계수�
 
 공통 예측을 쓴 분석 결과는 독립 실험으로 중복 집계하지 않는다. 다음 검증에서는 R7964의 이득이 특정 분야에 집중됐는지 살피고, 선택 규칙과 판독기를 각각 고정한 뒤 새로운 도구에 적용할 필요가 있다. 특히 직접 계산에도 같은 훈련 자료와 호출 예산을 배정해야 한다.
 
+[새 도구 64개에서의 후속 검증](recheck-transfer.md)에서 두 모델의 가중치와 선택 규칙을 고정하고 위 가설을 시험했다.
+
 ## 실험 기록과 재현
 
 [모델 입력](../research-history/experience-trust-followup.md#r7945-훈련-표시-쌍과-세-기억을-분리하는-경로-고정) · [구조 비교](../research-history/experience-trust-followup.md#r7949-분리한-세-기억의-내부-쓰기-판정) · [정확한 재확인](../research-history/experience-trust-followup.md#r7952-정확한-확인-한-번의-배정-결과) · [오류가 있는 재확인](../research-history/experience-trust-followup.md#r7955-대체-출처가-틀릴-때-재검증의-득실) · [정정 효과 분해](../research-history/experience-trust-followup.md#r7958-정확한-정정-후의-손해와-이득) · [신뢰도 갱신](../research-history/experience-trust-followup.md#r7961-확인한-출처의-이력을-갱신한-결과) · [배정 학습](../research-history/experience-trust-followup.md#r7964-학습한-위치-선택과-직접-계산의-비교) · [교차 검산](../research-history/experience-trust-followup.md#r7965-교차-적합의-목적-함수와-네-분야-묶음-검산)
