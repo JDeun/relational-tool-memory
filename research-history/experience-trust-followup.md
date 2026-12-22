@@ -51839,3 +51839,45 @@ R7507에서 주 방식은 전표를 택하면 편집하지 않은 모델을 썼�
 첫 범위는 문체·언어별로 하나의 원하는 이름 위치를 정하고 이름 치환과 역할 교환에 일관되게 따르는 방식이다. 각 문체에서 첫 언급을 선택하거나 두 번째 언급을 선택하거나 둘 다 끈다. 두 번째 범위에서는 연산 쌍·언어·함수 이름·요청한 이름별로 제약 없이 켜거나 끄며, 세 번째는 추가로 전표 값에 따라 달라져도 된다. 마지막은 어떤 정보 제약도 없이 문항마다 실제 정답까지 알고 유리할 때만 켠다. 각각의 범위에서 각 대조에 개별적으로 유리한 출처 판단을 허용하므로 모든 대조에 대한 동시 우위에는 필요조건이다. 실제 시험의 정답을 이용하는 사후 수치라서 배포 정책이나 새 표본의 상한으로 쓰지 않는다.
 
 양쪽 모델에서 출처를 정확하게 알려줘도 모든 대조보다 2%p 이상 앞서지 못할 것으로 예측한다. 두 번째 범위에서 어떤 한 대조에 대한 상한만 2%p 미만이어도 해당 모델은 현재 질문의 출처 판단만 바꿔서는 이 기준에 도달할 수 없다고 판정한다. 세 번째와 마지막 범위에서도 같은 기준을 적용한다. 한계를 넘을 여지가 있더라도 실현됐다고 보지 않는다.
+
+### R7507 함수 조건에서 네 방향은 단일 방향보다 양쪽 16점씩 높았지만 출처 선택을 포함해 모든 대조를 넘지 못했다
+
+함수 512개에서 주 판독은 Qwen 392점, Gemma 384점이었다. 직접 학습은 391점과 376점이었다. 두 역할 배정을 모두 맞힌 비율은 이전 42.19%와 42.97%에서 59.38%와 50.00%로 올랐다. 그러나 전체 65%와 언어별 60% 조건을 만족하지 못했다. 주 판독의 전체 1,024개 정답 점수는 680점과 688점으로 기억 차단의 640점과 724점에 비해 방향이 달랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobranch_score.py) · [실험 정보](../research/results/rtm-autoresearch-7507-prefix-repair-memobranch-score.json) · [원본 배열](../research/results/rtm-autoresearch-7507-prefix-repair-memobranch-score.npz)
+
+### R7508 헤더를 다시 해석해 출처와 모든 선택을 재구성하고 양측 검정을 검산했다
+
+[독립 집계](../research/evaluations/rtm_repair_memobranch_recount.py)에서 16가지 주 비교 모두 Holm 보정 p값이 1이었다. 색 교환과 같은 문법 해석을 원래 이름에 적용했을 때 두 배정을 모두 맞힌 비율은 60.16%와 50.78%였다. 색을 교환한 자체 이득은 관측되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobranch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7508-prefix-repair-memobranch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7508-prefix-repair-memobranch-verify.npz)
+
+### R7510 모델의 두 답이 충돌한 곳부터 확인하면 무작위보다 평균 0.89%p와 0.62%p 개선됐다
+
+재실행이 정확하고 과거가 35%, 첫 확인이 5% 틀릴 때 1.75%p와 1.20%p 좋아진다는 방향을 확인했다. 다섯 오류 조건에서 무작위 대비 평균 1%p 기준에는 미달했다. 모의 오류에서 재실행이 절반은 원래 기록을 복사하고 나머지에서 10% 틀리면 평균 이득은 0.37%p와 0.23%p로 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoconflict_score.py) · [실험 정보](../research/results/rtm-autoresearch-7510-prefix-repair-memoconflict-score.json) · [원본 배열](../research/results/rtm-autoresearch-7510-prefix-repair-memoconflict-score.npz)
+
+### R7511 두 도구의 숨은 규칙과 네 오류 비트를 모두 열거해 재검증의 가치를 확인했다
+
+64개 상태 각각에서 정답, 반대 응답과 복제를 정수 가중치로 합산했다. 재검사가 정확하면 코사인에서 얻은 순위를 같은 내부 판독에 쓸 때보다 주 순위가 Qwen 0.39%p, Gemma 0.05%p 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoconflict_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7511-prefix-repair-memoconflict-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7511-prefix-repair-memoconflict-verify.npz)
+
+### R7513 내부에서 함께 쓴 답은 두 개입 효과를 각각 구해 더한 답과 512건 전부 일치했다
+
+개별 경험과 관계의 부호가 반대인 조건은 Qwen 119건, Gemma 156건이었다. 이때도 함께 쓴 선택과 별도로 더한 선택 사이의 차이는 0건이었다. 2% 이상 달라질 것이라는 예측은 빗나갔다. 각 기억을 따로 쓰는 것보다 정답률이 높았지만 함께 쓸 때의 고유한 이득 기준은 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memojoint_score.py) · [실험 정보](../research/results/rtm-autoresearch-7513-prefix-repair-memojoint-score.json) · [원본 배열](../research/results/rtm-autoresearch-7513-prefix-repair-memojoint-score.npz)
+
+### R7514 두 표시에서 네 개의 로짓 차를 독립적으로 복원해 검산했다
+
+부호 반전 여섯 비교에서 보정 p값은 모두 0.60보다 컸다. 두 효과의 합과 공동 쓰기 사이의 선택을 바꾸어 얻는 이득은 이 표본에서 0이다. 점수 자체가 같은지에 대한 주장은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memojoint_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7514-prefix-repair-memojoint-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7514-prefix-repair-memojoint-verify.npz)
+
+### R7515 동일 전표 복사와 이름 언급 위치를 고정했다
+
+새 질의의 두 보기 중 전표 문자열과 같은 대상을 읽을 수 있었다. 32개 함수 쌍의 한국어와 영어에서 지시문에 나타난 두 이름의 순서를 복원했다. 다섯 판독의 선택을 출처 적용 전 상태로 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7515-prefix-repair-memocap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7515-prefix-repair-memocap-policy.npz)

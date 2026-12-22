@@ -10436,6 +10436,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7512-후속-비교를-위해-여섯-가지-쓰기-효과를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7507 함수 조건에서 네 방향은 단일 방향보다 양쪽 16점씩 높았지만 출처 선택을 포함해 모든 대조를 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r7507-함수-조건에서-네-방향은-단일-방향보다-양쪽-16점씩-높았지만-출처-선택을-포함해-모든-대조를-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7508 헤더를 다시 해석해 출처와 모든 선택을 재구성하고 양측 검정을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7508-헤더를-다시-해석해-출처와-모든-선택을-재구성하고-양측-검정을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7510 모델의 두 답이 충돌한 곳부터 확인하면 무작위보다 평균 0.89%p와 0.62%p 개선됐다
+
+[실험 기록](experience-trust-followup.md#r7510-모델의-두-답이-충돌한-곳부터-확인하면-무작위보다-평균-089p와-062p-개선됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7511 두 도구의 숨은 규칙과 네 오류 비트를 모두 열거해 재검증의 가치를 확인했다
+
+[실험 기록](experience-trust-followup.md#r7511-두-도구의-숨은-규칙과-네-오류-비트를-모두-열거해-재검증의-가치를-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R7513 내부에서 함께 쓴 답은 두 개입 효과를 각각 구해 더한 답과 512건 전부 일치했다
+
+[실험 기록](experience-trust-followup.md#r7513-내부에서-함께-쓴-답은-두-개입-효과를-각각-구해-더한-답과-512건-전부-일치했다)에서 입력과 검증 범위를 확인한다.
+
+## R7514 두 표시에서 네 개의 로짓 차를 독립적으로 복원해 검산했다
+
+[실험 기록](experience-trust-followup.md#r7514-두-표시에서-네-개의-로짓-차를-독립적으로-복원해-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7515 동일 전표 복사와 이름 언급 위치를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7515-동일-전표-복사와-이름-언급-위치를-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13340,6 +13368,13 @@ python research/evaluations/rtm_repair_memobranch_data.py
 python research/evaluations/rtm_repair_memobranch_policy.py
 python research/evaluations/rtm_repair_memoconflict_policy.py
 python research/evaluations/rtm_repair_memojoint_policy.py
+python research/evaluations/rtm_repair_memobranch_score.py
+python research/evaluations/rtm_repair_memobranch_verify.py
+python research/evaluations/rtm_repair_memoconflict_score.py
+python research/evaluations/rtm_repair_memoconflict_verify.py
+python research/evaluations/rtm_repair_memojoint_score.py
+python research/evaluations/rtm_repair_memojoint_verify.py
+python research/evaluations/rtm_repair_memocap_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

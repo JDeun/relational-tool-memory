@@ -5,8 +5,8 @@ import rtm_repair_memoconflict_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7510, "score")
-LOCK = "LOCK7509"
-COMMIT = "COMMIT7509"
+LOCK = "1a21e08aa0764cb07de5f335d1807bcbf9866afd6e37c6efb4ca22027b73d235"
+COMMIT = "c5cee4944bae0f9e420186b8e5e657cabcb200bd"
 
 
 def marginal(v, past, probe):
