@@ -12692,6 +12692,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8077-앞선-확인만-사용한-여섯-가지-제어의-행동을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8078 별도 확인은 유용했지만 보류 방식이 전송별 최신 확인을 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8078-별도-확인은-유용했지만-보류-방식이-전송별-최신-확인을-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8079 독립 필터와 정수 행동으로 확인의 인과 순서와 구간을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8079-독립-필터와-정수-행동으로-확인의-인과-순서와-구간을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16160,6 +16168,8 @@ python research/evaluations/rtm_repair_memoquotashift_score.py
 python research/evaluations/rtm_repair_memoquotashift_verify.py
 python research/evaluations/rtm_repair_memoquotaseed_data.py
 python research/evaluations/rtm_repair_memoquotaaudit_policy.py
+python research/evaluations/rtm_repair_memoquotaaudit_score.py
+python research/evaluations/rtm_repair_memoquotaaudit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
