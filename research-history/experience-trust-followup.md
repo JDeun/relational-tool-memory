@@ -55057,3 +55057,63 @@ R7894의 기존 두 출처는 검증 이력 12건과 현재 오류 확률이 같
 앞선 8건과 최근 4건의 오류 수 조합 45개에서 전체 12건, 최근 4건, 단순 평균과 두 가설의 확률을 반영한 추정치를 고정했다. 이력 전체를 쓰는 세 대조의 안정 조건이 R7894와 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoprecisedrift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7897-prefix-repair-memoprecisedrift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7897-prefix-repair-memoprecisedrift-policy.npz)
+
+### R7886 새 숫자 경로의 개선은 두 모델에서 각각 3건과 4건에 그쳤다
+
+두 기록이 모두 맞는 256개 판정에서 기존 175·168건, 새 경로 178·172건으로 1.17%p·1.56%p 높았다. 보정 p값은 모두 0.9297이었다. 확장 릿지는 183건이었다. 위치 수를 학습하되 추론에서 차단한 경로는 190·184건으로 후속 검증 후보가 됐다. 일반 문장 96개에서 강제 쓰기 시 최상위 토큰은 2·0건 달라졌다. 새 어댑터 채택과 내부 고유 이득 모두 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecise_score.py) · [실험 정보](../research/results/rtm-autoresearch-7886-prefix-repair-memoprecise-score.json) · [원본 배열](../research/results/rtm-autoresearch-7886-prefix-repair-memoprecise-score.npz)
+
+### R7887 수치 가설과 직접 계산 및 정정 검산
+
+유리수 기반 변환 예측과 별도의 최소제곱 풀이로 훈련 가중치와 판독을 재구성했다. 17개 방식의 두 표시를 합친 판정, 네 환경에서의 정답률과 각 관측이 바뀌는 192개 판정의 순개선을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecise_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7887-prefix-repair-memoprecise-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7887-prefix-repair-memoprecise-verify.npz)
+
+### R7889 정보 소실을 막아도 정답이 되지는 않았다
+
+새 도구에서 기존 수가 모두 0인 경우는 110건, 같은 수에 서로 다른 정답이 나온 판정은 116건이었다. 확장 입력에서 두 수치는 모두 0이었다. 이전 18개 사례에서 무편집 대비 정답 수는 Qwen 9→8, Gemma 4→10이었다. 모두 쓰기는 생겼지만 두 모델의 동시 개선은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecisezero_score.py) · [실험 정보](../research/results/rtm-autoresearch-7889-prefix-repair-memoprecisezero-score.json) · [원본 배열](../research/results/rtm-autoresearch-7889-prefix-repair-memoprecisezero-score.npz)
+
+### R7890 같은 숫자의 판정 수와 정답 수 재검산
+
+각 정답에 속한 입력을 따로 세고 이전 36개 표시를 원래 입력 위치로 묶었다. 정답 개수와 쓰기 여부가 일치했다. 과거 방식에서 쓰기가 없을 때 원래 모델과 분리 계산의 점수 차이는 각 행에 저장해 둔 재계산 오차와 정확히 같았고 판정이 바뀐 경우는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecisezero_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7890-prefix-repair-memoprecisezero-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7890-prefix-repair-memoprecisezero-verify.npz)
+
+### R7892 재실행 응답을 마지막에 반영하는 효과를 새 도구에서 재현했다
+
+기존 RTM에서 같은 확인 결과를 원래 위치에 쓰면 Qwen 66.33%·Gemma 63.89%, 마지막에 쓰면 67.40%·65.05%였다. 보정 p값은 모두 0.000977이고 다섯 환경에서 모두 높았다. 확장 릿지는 같은 선택과 배치로 70.24%였다. 구별 가능성을 활용한 선택 자체와 내부 우위는 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopreciselast_score.py) · [실험 정보](../research/results/rtm-autoresearch-7892-prefix-repair-memopreciselast-score.json) · [원본 배열](../research/results/rtm-autoresearch-7892-prefix-repair-memopreciselast-score.npz)
+
+### R7893 출처별 확인 선택부터 다시 계산한 재현 검산
+
+기존 도구의 원래 특징 19개만으로 다시 학습했다. 두 표시와 시간 순서를 재배열해 여섯 선택·배치별 실제 교환율과 17개 방식의 점수를 전부 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopreciselast_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7893-prefix-repair-memopreciselast-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7893-prefix-repair-memopreciselast-verify.npz)
+
+### R7895 재확인의 오류가 많을 때 새 응답의 비중을 줄이는 효과
+
+기존 RTM에서 조건부 수용 후 마지막에 놓으면 항상 수용할 때보다 1.24%p·1.19%p 높았다. 오류 45%에서 항상 무시할 때보다 1.13%p씩 낮아 손실 한도 1%p를 넘겼다. 같은 조건부 수용에서 더 정확하다고 추정한 출처를 뒤에 놓으면 평균 64.22%·62.31%로 마지막 배치와 원래 위치 대비 각각 1%p 이상 높았다. 배치 기준만 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopreciseaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7895-prefix-repair-memopreciseaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7895-prefix-repair-memopreciseaudit-score.npz)
+
+### R7896 세 출처의 정수 확률과 양쪽 기록의 기여 검산
+
+감사 오류 수 조합과 동률 분기를 정수로 집계했다. 두 관측의 오류율에 대한 선형식으로 각 분야·판독·정책의 결과를 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopreciseaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7896-prefix-repair-memopreciseaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7896-prefix-repair-memopreciseaudit-verify.npz)
+
+### R7898 초기 이력까지 반영한 확률 추정은 최근 네 건 사용과 비슷했다
+
+기존 RTM에서 두 가설의 확률을 반영해도 최근 네 건만 사용할 때보다 Qwen 0.007%p·Gemma 0.011%p 높았다. 이력 전체를 쓸 때와 비교해도 0.36%p·0.30%p 높아 0.5%p에 미달했다. 두 가설의 가중치를 학습 없이 계산하는 방법은 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecisedrift_score.py) · [실험 정보](../research/results/rtm-autoresearch-7898-prefix-repair-memoprecisedrift-score.json) · [원본 배열](../research/results/rtm-autoresearch-7898-prefix-repair-memoprecisedrift-score.npz)
+
+### R7899 이력 변화와 확인 결과 수용에 대한 독립 검산
+
+다음 오류가 함께 나타나는 확률의 비로 예측을 재구성했다. 7,605개 감사 횟수 조합을 다루는 계산에서 고정 이력과 역전 이력의 17개 판독을 검산했다. 안정 조건의 세 대조는 R7895와 같았고 최근 네 건만 사용한 정책은 초기 이력의 영향을 받지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprecisedrift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7899-prefix-repair-memoprecisedrift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7899-prefix-repair-memoprecisedrift-verify.npz)

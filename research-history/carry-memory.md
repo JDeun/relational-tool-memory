@@ -11960,6 +11960,46 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7897-재확인-출처의-앞선-이력을-약화하는-확률-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7886 새 숫자 경로의 개선은 두 모델에서 각각 3건과 4건에 그쳤다
+
+[실험 기록](experience-trust-followup.md#r7886-새-숫자-경로의-개선은-두-모델에서-각각-3건과-4건에-그쳤다)에서 입력과 검증 범위를 확인한다.
+
+## R7887 수치 가설과 직접 계산 및 정정 검산
+
+[실험 기록](experience-trust-followup.md#r7887-수치-가설과-직접-계산-및-정정-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7889 정보 소실을 막아도 정답이 되지는 않았다
+
+[실험 기록](experience-trust-followup.md#r7889-정보-소실을-막아도-정답이-되지는-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R7890 같은 숫자의 판정 수와 정답 수 재검산
+
+[실험 기록](experience-trust-followup.md#r7890-같은-숫자의-판정-수와-정답-수-재검산)에서 입력과 검증 범위를 확인한다.
+
+## R7892 재실행 응답을 마지막에 반영하는 효과를 새 도구에서 재현했다
+
+[실험 기록](experience-trust-followup.md#r7892-재실행-응답을-마지막에-반영하는-효과를-새-도구에서-재현했다)에서 입력과 검증 범위를 확인한다.
+
+## R7893 출처별 확인 선택부터 다시 계산한 재현 검산
+
+[실험 기록](experience-trust-followup.md#r7893-출처별-확인-선택부터-다시-계산한-재현-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7895 재확인의 오류가 많을 때 새 응답의 비중을 줄이는 효과
+
+[실험 기록](experience-trust-followup.md#r7895-재확인의-오류가-많을-때-새-응답의-비중을-줄이는-효과)에서 입력과 검증 범위를 확인한다.
+
+## R7896 세 출처의 정수 확률과 양쪽 기록의 기여 검산
+
+[실험 기록](experience-trust-followup.md#r7896-세-출처의-정수-확률과-양쪽-기록의-기여-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7898 초기 이력까지 반영한 확률 추정은 최근 네 건 사용과 비슷했다
+
+[실험 기록](experience-trust-followup.md#r7898-초기-이력까지-반영한-확률-추정은-최근-네-건-사용과-비슷했다)에서 입력과 검증 범위를 확인한다.
+
+## R7899 이력 변화와 확인 결과 수용에 대한 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7899-이력-변화와-확인-결과-수용에-대한-독립-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15245,6 +15285,16 @@ python research/evaluations/rtm_repair_memoprecisezero_policy.py
 python research/evaluations/rtm_repair_memopreciselast_policy.py
 python research/evaluations/rtm_repair_memopreciseaudit_policy.py
 python research/evaluations/rtm_repair_memoprecisedrift_policy.py
+python research/evaluations/rtm_repair_memoprecise_score.py
+python research/evaluations/rtm_repair_memoprecise_verify.py
+python research/evaluations/rtm_repair_memoprecisezero_score.py
+python research/evaluations/rtm_repair_memoprecisezero_verify.py
+python research/evaluations/rtm_repair_memopreciselast_score.py
+python research/evaluations/rtm_repair_memopreciselast_verify.py
+python research/evaluations/rtm_repair_memopreciseaudit_score.py
+python research/evaluations/rtm_repair_memopreciseaudit_verify.py
+python research/evaluations/rtm_repair_memoprecisedrift_score.py
+python research/evaluations/rtm_repair_memoprecisedrift_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
