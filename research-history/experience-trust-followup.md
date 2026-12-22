@@ -53801,3 +53801,33 @@ R7741은 원래의 가중 관계에 맞춘 계수를 고정하고 가중만 바�
 각 쌍에서 한 과제만 왼쪽 기록을 정확히 재확인한다. 이전 기록의 R7740 마진 절댓값이 큰 것, 작은 것, 무작위로 한 건을 고른다. 정확히 같은 크기면 절반씩 배정한다. 도구를 다시 실행하기 전의 마진만 사용한다. 양쪽 미확인과 둘 다 확인도 함께 보고한다. 과거와 현재가 다르고 확인을 받았다면 해당 도구가 정정된 세계의 저장된 출력을 읽는다. 동점은 반점이고 쌍의 두 답 평균으로 기대 정답률을 구한다. 내부 관계 판독, 수치 우선, 전체 특징, 이전 모사기 네 가지를 각각 시험한다. 모든 단일 확인 정책의 기대 기록 정확도는 같다.
 
 주 예측은 관계를 잘 읽는 문제에서 근거 정정의 가치가 크므로 절댓값이 큰 쪽을 확인하면 내부 판독 두 모델에서 각각 무작위보다 0.5%p 이상 개선된다는 것이다. 두 모델과 네 방식의 8개 비교에서 16군 양측 부호 반전 검정을 Holm 보정해 해당 두 p값 모두 0.05 이하여야 채택한다. 내부 방식의 이득은 두 모델 모두 같은 배정 원칙을 쓴 두 직접 계산과 모사기보다 각각 1%p 이상 높고 별도 여섯 비교에서도 Holm 보정 p값 0.05 이하일 때만 인정한다. 판독별 도구 관측 예산을 맞추며 모델 계산량이 같다고 가정하지 않는다.
+
+### R7738 Qwen의 질문 상태 교체와 일반 문장 간섭 실험
+
+새 64과제에서 1,024표시와 네 규칙 조합을 실행했다. 전체 순전파 64표시의 비교에서 최대 재생 오차는 0.000027 이하였다. 입력 대조 세 종류는 본래 질문의 마지막 블록 입력을 그대로 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocontext_run.py) · [실험 정보](../research/results/rtm-autoresearch-7738-prefix-repair-memocontext-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7738-prefix-repair-memocontext-qwen.npz)
+
+### R7739 Gemma의 같은 질문 가중 실험
+
+R7673 가중치를 사용했다. 최대 재생 오차는 0.000044 이하였다. 두 모델 모두 별도의 일반 문장 24개에 연결하는 과제군 및 네 세계의 구성을 균형 있게 바꿨다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocontext_run.py) · [실험 정보](../research/results/rtm-autoresearch-7739-prefix-repair-memocontext-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7739-prefix-repair-memocontext-gemma.npz)
+
+### R7740 두 모델의 네 가중 조건 예측 고정
+
+기존 24가지 판독과 가중을 바꾼 12가지 판독을 잠갔다. 이전 아홉 계수의 두 회귀식은 R7722와 같고 가중 없는 대조의 관계 증거가 원래 내적과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocontext_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7740-prefix-repair-memocontext-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7740-prefix-repair-memocontext-policy.npz)
+
+### R7743 가중을 쓰지 않은 64비트 직접 계산과 두 모델의 동일 자료 적합
+
+R7704와 R7719만으로 양측을 함께 학습한 식과 도구별 공통식을 적합했다. R7737에서는 세 가지 관계 입력과 세 종류의 판독에 대한 예측만 생성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorefitted_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7743-prefix-repair-memorefitted-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7743-prefix-repair-memorefitted-policy.npz)
+
+### R7746 같은 위험의 두 기록에서 확인할 요청 선택
+
+과거 입력에서 두 구현의 출력을 대조하고 원본과 일치함을 확인했다. 새 입력을 호출하지 않고 24,576개 요청 쌍에서 네 판독으로 우선순위를 정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoallocation_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7746-prefix-repair-memoallocation-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7746-prefix-repair-memoallocation-policy.npz)

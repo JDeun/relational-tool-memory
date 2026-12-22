@@ -11352,6 +11352,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7737-현재-질문의-문맥이-관계-특징에-미치는-영향을-비교할-독립-평가-자료-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7738 Qwen의 질문 상태 교체와 일반 문장 간섭 실험
+
+[실험 기록](experience-trust-followup.md#r7738-qwen의-질문-상태-교체와-일반-문장-간섭-실험)에서 입력과 검증 범위를 확인한다.
+
+## R7739 Gemma의 같은 질문 가중 실험
+
+[실험 기록](experience-trust-followup.md#r7739-gemma의-같은-질문-가중-실험)에서 입력과 검증 범위를 확인한다.
+
+## R7740 두 모델의 네 가중 조건 예측 고정
+
+[실험 기록](experience-trust-followup.md#r7740-두-모델의-네-가중-조건-예측-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7743 가중을 쓰지 않은 64비트 직접 계산과 두 모델의 동일 자료 적합
+
+[실험 기록](experience-trust-followup.md#r7743-가중을-쓰지-않은-64비트-직접-계산과-두-모델의-동일-자료-적합)에서 입력과 검증 범위를 확인한다.
+
+## R7746 같은 위험의 두 기록에서 확인할 요청 선택
+
+[실험 기록](experience-trust-followup.md#r7746-같은-위험의-두-기록에서-확인할-요청-선택)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14485,6 +14505,11 @@ python research/evaluations/rtm_repair_memosparse_policy.py
 python research/evaluations/rtm_repair_memosparse_score.py
 python research/evaluations/rtm_repair_memosparse_verify.py
 python research/evaluations/rtm_repair_memocontext_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memocontext_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOCONTEXT_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memocontext_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOCONTEXT_GEMMA_OUT"
+python research/evaluations/rtm_repair_memocontext_policy.py
+python research/evaluations/rtm_repair_memorefitted_policy.py
+python research/evaluations/rtm_repair_memoallocation_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
