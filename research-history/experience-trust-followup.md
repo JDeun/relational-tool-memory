@@ -54537,3 +54537,59 @@ R7820과 같은 효과가 전이되는 기준은 내부 두 모델 모두 역전
 R7819의 45가지 성공 수 조합별 추정치를 고정해 사용했다. 공통 근거가 없는 경우 목표 설정이 얼마나 자주 바뀌었는지에 대한 감사 이력과 함께 확인 응답 채택 여부를 결정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memocalcaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7834-prefix-repair-memocalcaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7834-prefix-repair-memocalcaudit-policy.npz)
+
+### R7826 산술식 증거와 내부 쓰기의 정확도
+
+첫 기록에서 기존 열 특징 67.19%를 내부 Qwen 79.69%, Gemma 77.34%로 개선했다. 확인을 합치면 82.03%, 81.25%였다. Qwen만 두 조건 모두 주 기준을 통과했다. 단순식 직접 계산은 각각 79.69%, 88.28%였다. 추가 확인과 내부 우위 기준은 양쪽 모두 통과하지 못했다. 강제 쓰기 보존 기준은 Gemma에서 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalc_score.py) · [실험 정보](../research/results/rtm-autoresearch-7826-prefix-repair-memocalc-score.json) · [원본 배열](../research/results/rtm-autoresearch-7826-prefix-repair-memocalc-score.npz)
+
+### R7827 관측값별 가설과 세 가지 직접 대조 검산
+
+각 식의 세 입력에 대한 출력을 따로 계산했다. 1,024개 표시의 산술 지지 수와 개별 기록 특징, 릿지 최소제곱, 후보 선택과 16군 지표가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalc_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7827-prefix-repair-memocalc-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7827-prefix-repair-memocalc-verify.npz)
+
+### R7829 이전 관측과 최근 관측이 충돌하는 경우
+
+공통 근거가 없을 때 더 신뢰할 수 있는 한 기록을 쓰면 무조건 통합보다 5.94%p, 5.26%p 높았다. 신뢰도만으로 한 기록을 택하는 대조에는 2.11%p, 2.49%p 낮았다. 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalctrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-7829-prefix-repair-memocalctrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-7829-prefix-repair-memocalctrust-score.npz)
+
+### R7830 실제 버전과 관측된 두 값의 확률 검산
+
+관측별로 실제 두 버전의 질량을 정수화해 통합 여부와 일곱 정책의 모든 과제군 점수를 재구성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalctrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7830-prefix-repair-memocalctrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7830-prefix-repair-memocalctrust-verify.npz)
+
+### R7832 어느 쪽을 한 번만 확인할지 예측한 결과
+
+가설이 서로 다른 확인 응답을 예측하는 정도로 도구를 선택하면 무작위 대비 개별 1.86%p, 1.66%p, 두 답 동시 정답 3.13%p, 2.93%p 높았다. 네 보정 p값이 0.25여서 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalcvalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7832-prefix-repair-memocalcvalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7832-prefix-repair-memocalcvalue-score.npz)
+
+### R7833 추가 실행 전 정보만으로 우선순위 재현
+
+관측할 값별로 확인 뒤에 남는 소수 후보 수를 분수로 계산해 예상 가치를 검산했다. 양쪽 실행 조합과 열 판독의 점수가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalcvalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7833-prefix-repair-memocalcvalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7833-prefix-repair-memocalcvalue-verify.npz)
+
+### R7835 신뢰도 변화 모형을 새 도구의 관측 신뢰 판단으로 전이
+
+앞선 여덟 건의 정확도 순위가 반대일 때 열두 건을 그대로 합산하는 정책보다 1.07%p, 1.01%p 개선돼 두 모델에서 전이 기준을 통과했다. 그러나 최근 네 건만 쓰는 정책은 이보다도 높았다. 두 모형을 섞어야 할 필요성과 내부 우위는 입증되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalcaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7835-prefix-repair-memocalcaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7835-prefix-repair-memocalcaudit-score.npz)
+
+### R7836 사후 추정과 오류 분포 검산
+
+8건과 4건의 응답 성공 수, 총 12건의 변경 수별로 정책을 다시 구성해 실제 버전의 분포와 사건별 답을 계산했다. 두 체제와 열한 정책의 결과가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalcaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7836-prefix-repair-memocalcaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7836-prefix-repair-memocalcaudit-verify.npz)
+
+### R7837~7839 사전 등록 · 오래된 관측이 후보를 더 잘 구별할 때만 합치기
+
+R7826에서 첫 관측과 확인 결과를 모두 쓴 점수가 확인 결과만 쓴 점수보다 낮았다. R7829에서도 공통 지지의 존재만 보고 통합하면 더 신뢰하는 기록 하나를 읽는 방법보다 낮았다. 이 결과를 본 뒤 같은 64개 도구에서 수행하는 탐색이다. 열아홉 특징과 어댑터는 그대로 둔다. 기존 경로의 결과를 선택하는 방식으로 모든 방법에 동일한 관측과 최대 세 가지 판독을 허용한다.
+
+단독 기준은 두 출처 중 더 신뢰하는 관측이다. 신뢰도가 같으면 최근 것을 쓴다. 한 후보를 지지하는 가설 수 a와 다른 후보의 수 b에서 구분력은 |a−b|/(a+b)이고 설명이 없으면 0이다. 주 정책은 두 관측을 함께 읽었을 때 이 구분력이 단독 기준보다 엄격하게 증가할 때만 통합한다. 다른 경우 단독 기준을 유지한다. 비교는 단독, 공통 지지만 있으면 통합, 무조건 통합, 확인만, 첫 기록만, 두 관측 모두를 설명하는 가설이 있을 때 그 수가 단독보다 적으면 통합하는 방법이다. 계산식 후보를 줄이는 것과 두 최종 답을 구별하는 것을 분리한다. 동점에서 단독 기준을 유지하는 효과가 있는지 확인하기 위해 구분력이 같아도 공통 지지가 있으면 합치는 정책도 둔다. 첫 관측이 같은 과제 16개도 따로 보고하되 선택에는 이 표지를 제공하지 않는다.
+
+R7829의 신뢰도를 아는 아홉 환경과, R7835의 신뢰도를 모르는 스무 환경에서 이전과 같은 사건 확률로 평가한다. 신뢰도를 모르면 R7834의 모형 결합 추정으로 먼저 단독 기준을 정한다. 두 환경군에 같은 비중을 준다. 두 모델의 내부 경로가 단독 유지보다 개별 정답률 0.5%p, 공통 지지 통합보다 1%p 이상 높고 16군 네 부호 반전 검정 Holm 보정 p값이 각 0.05 이하일 때 통과한다. 두 관측이 모두 정확한 알려진 조건에서도 단독 유지 대비 손해가 0.5%p 이내여야 한다. 같은 선택에서 외부 어댑터·직접 신경망·무편집·릿지·단순식에 모두 2%p 이상 앞서고 별도 열 검정 보정 p값이 0.05 이하일 때만 고유 우위를 인정한다. 구분력이 늘어나는 일이 드물어 통합 손실을 줄이더라도 단독보다 유의하게 높지는 않을 것으로 예상한다.
