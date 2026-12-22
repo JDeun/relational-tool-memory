@@ -214,7 +214,9 @@ def predict(net, mems, block, e):
     }
 
 
-def experiment(net, tok, view, device, memory_type=Memory, placement=None):
+def experiment(
+    net, tok, view, device, memory_type=Memory, placement=None, *, seed=p.SEED
+):
     arrays = encode(tok, view)
     if placement is not None:
         arrays["writePositions"] = placement(arrays)
@@ -232,7 +234,7 @@ def experiment(net, tok, view, device, memory_type=Memory, placement=None):
     times = []
     mems = []
     for arm in ("slot", "external"):
-        torch.manual_seed(p.SEED)
+        torch.manual_seed(seed)
         mem = memory_type(width).to(device)
         start = perf_counter()
         trace.append(fit(net, mem, block, e, arm))
@@ -272,6 +274,7 @@ def run(
     base=8041,
     memory_type=Memory,
     placement=None,
+    collect=experiment,
 ):
     import rtm_failure_log_read as checkpoint
 
@@ -298,7 +301,7 @@ def run(
     net.to(device)
     params = list(net.parameters())
     versions = [t._version for t in params]
-    raw = experiment(net, tok, view, device, memory_type, placement)
+    raw = collect(net, tok, view, device, memory_type, placement, seed=source.SEED)
     if (
         versions != [t._version for t in params]
         or any(t.grad is not None for t in params)
@@ -320,7 +323,11 @@ def run(
             "torch": str(torch.__version__),
             "seconds": perf_counter() - start,
             "seed": source.SEED,
-            "layout": "Train on north only, equal memory and projection parameter counts and ordered batches. Test southern actions by case, arm, constrained lane then constrained amount conditioned on the generated lane. Both state dicts, logits, gradients, disabled general prompt differences and schedules retained.",
+            "layout": getattr(
+                source,
+                "CAPTURE_LAYOUT",
+                "Train on north only, equal memory and projection parameter counts and ordered batches. Test southern actions by case, arm, constrained lane then constrained amount conditioned on the generated lane. Both state dicts, logits, gradients, disabled general prompt differences and schedules retained.",
+            ),
         },
         raw,
     )
