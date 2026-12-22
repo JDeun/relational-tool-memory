@@ -56567,3 +56567,21 @@ R8078에서 묶음이 끝난 뒤 확인한 내용을 다음부터 쓰면 방향�
 환경 128개에서 시점을 바꿔도 각 확인의 공개 정보와 결과는 동일하다. 마지막 묶음은 두 방식이 보유한 모든 확인과 판단이 같다. 항상 신뢰와 무시의 두 대조는 모든 시점에 같은 선택을 냈다. 원본과 선택을 고정한 뒤 실제 한도와 대조한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoquotanow_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8080-prefix-repair-memoquotanow-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8080-prefix-repair-memoquotanow-policy.npz)
+
+### R8081 묶음 직전의 확인이 Gemma의 전환 직후 정답률을 높였다
+
+보류 정책에서 확인 시점 이동으로 Gemma는 83.31%에서 87.19%로 올랐다. 차이는 +3.88%p이고 짝지은 95% 구간은 +3.34~+4.41%p다. 방향이 바뀐 첫 묶음은 63.58%에서 77.61%로 올랐다. Qwen은 전체 +0.81%p, 전환 직후 +3.43%p로 두 최소 폭에 미달했다. 직전 베이즈 방향의 직접 계산은 87.55%로 두 모델 모두 내부 우위 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotanow_score.py) · [실험 정보](../research/results/rtm-autoresearch-8081-prefix-repair-memoquotanow-score.json) · [원본 배열](../research/results/rtm-autoresearch-8081-prefix-repair-memoquotanow-score.npz)
+
+### R8082 확인 응답을 먼저 반영한 확률과 실제 요청을 검산했다
+
+별도 계산으로 전이 직전 확률과 여섯 제어, 시점별 공개 입력에 대응하는 행동과 효용을 확인했다. 공유 57개, 독립 71개 환경에서 확인 횟수를 맞췄다. Gemma 보류 방식과 직전 전송별 최신의 차이는 +0.06%p이고 구간은 −0.29~+0.40%p로, 최신 한 건만 쓰는 방식에 대한 뚜렷한 우위는 없다. 직전 같은 제어를 쓴 직접 계산에 대한 차이도 +0.13%p이고 구간이 0을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotanow_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8082-prefix-repair-memoquotanow-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8082-prefix-repair-memoquotanow-verify.npz)
+
+### R8083~8085 사전 등록 · 확인 시점의 이득이 다른 초기값과 두 학습 순서에서도 유지되는가
+
+R8074를 채점하기 전에 추가 설계를 고정한다. R8081의 시점 효과가 좋은 한 모델의 특정 학습 결과에 의존하는지 확인한다. R8071의 세 초기화와 두 순서에서 얻은 두 모델을 모두 사용한다. 추가 학습 또는 초기값 선택은 없다. 시드 808301로 이전과 다른 환경 128개를 R8080과 같은 과정으로 생성한다. 권한과 정답은 채점에서만 사용한다. 각 환경의 15개 추가 확인, 공개 입력과 여섯 제어는 동일하다. 새 도구와 별도 모델 추론으로 세지 않는다.
+
+내부 쓰기에서 직후 확인 후 보류, 직전 확인 후 보류, 직전의 전송별 최신, 직전의 베이즈 방향을 비교한다. 각 모델의 쓰기 제거와 직전의 여섯 북부 직접 계산도 포함한다. 세 시드 각각에서 보류 정책의 시점 변경만으로 정답률 1%p 이상, 전환 첫 묶음에서 5%p 이상 개선하고 직전 전송별 최신 응답 방식 이상을 맞혀야 수치 기준을 통과한다. 순서와 모델별로 세 시드 중 두 개 이상이면 반복된 경향으로 기록한다. 내부 방식이 같은 보류 직접 계산 및 베이즈 방향 직접 계산을 각각 2%p 이상 이기는지도 기록한다. 새 환경에서 시드 민감도를 살피는 선별 시험으로 한정한다. R8081의 구간 기준을 대신하지 않는다. 같은 환경을 여러 모델이 풀기 때문에 표본 수를 합치지 않는다. Gemma의 묶음 학습에서 시점 차이가 더 클 것으로 예상하지만 두 모델 모두에서 반복되리라 기대하지 않는다.

@@ -5,8 +5,8 @@ import rtm_repair_memoquotaaudit_score as delayed
 import rtm_repair_memoquotanow_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8080"
-COMMIT = "COMMIT8080"
+LOCK = "f54450634a1e55f16f06f2f4916359aeb54ccdda27725e99e3b0779ea7a2ec2a"
+COMMIT = "0712523b1fcc4a1ef08a6d761598b1e3818d63c2"
 DEST = p.file(8081, "score")
 
 
