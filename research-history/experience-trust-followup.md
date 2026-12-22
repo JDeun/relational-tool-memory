@@ -52997,3 +52997,27 @@ GB10에서 네 어댑터를 각각 80회 훈련하고 1,024개 표시와 네 상
 과거 네 건과 최근 네 건의 점검 이력 65,536가지에 대해 다섯 정책의 조건부 행동을 고정했다. 재확인에는 실제 함수의 과거 입력만 사용했다. 두 규칙의 결과가 서로 다르고 최초 실행과 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memorecent_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7647-prefix-repair-memorecent-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7647-prefix-repair-memorecent-policy.npz)
+
+### R7645 도구별 보조 학습의 개선과 직접 계산 비교
+
+보조 훈련을 더하자 정답 방향 이동이 Qwen 62.35%에서 63.87%, Gemma 59.57%에서 63.87%가 됐다. 위치를 포함한 직접 계산은 둘 다 66.41%다. 한쪽만 쓰거나 끄면 50%였다. 열여덟 비교 최대 p값은 0.90625이며 Holm 보정 후 모두 0.61보다 높다. 관찰한 개선을 확증할 수 없다. 실제 최종 로짓 정답률은 Qwen 61.96%, Gemma 64.01%였다. 사후 분리한 순서·위치와 수치·표기의 주 판독은 두 모델 모두 77.93%, 49.80%로 달랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoaux_score.py) · [실험 정보](../research/results/rtm-autoresearch-7645-prefix-repair-memoaux-score.json) · [원본 배열](../research/results/rtm-autoresearch-7645-prefix-repair-memoaux-score.npz)
+
+### R7646 두 모델의 개별 확률과 결합 판독 검산
+
+독립 코드로 열일곱 방식의 전체 판독과 군별·언어별 점수가 일치했다. 개별 도구 정답률은 보조 손실을 더해 Qwen 71.09%에서 70.70%, Gemma 69.14%에서 69.53%가 됐다. 두 모델 모두 Brier 점수가 커졌다. 개별 확률을 더 정확하게 학습해서 결합이 좋아졌다는 해석은 뒷받침되지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoaux_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7646-prefix-repair-memoaux-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7646-prefix-repair-memoaux-verify.npz)
+
+### R7648 현재와 과거의 오류 관련성이 다를 때의 복원
+
+과거에 절반의 가중을 둔 방식 85.91%, 최근만 사용 85.89%, 단순 합산 85.49%, 무작위 81.25%였다. 최근만 보는 대조 대비 +0.021%p여서 사전 기준 +0.1%p에 못 미쳤다. 특히 과거에는 동반 오류, 현재에는 분산 오류인 경우 80.46%로 무작위보다 낮았다. 오류 분포가 뒤집힌 두 방향 평균에서도 최근만 사용한 쪽이 우세했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorecent_score.py) · [실험 정보](../research/results/rtm-autoresearch-7648-prefix-repair-memorecent-score.json) · [원본 배열](../research/results/rtm-autoresearch-7648-prefix-repair-memorecent-score.npz)
+
+### R7649 기록 복원과 판독 효과의 독립 검산
+
+각 시기 순서 이력을 35개 빈도 조합으로 압축하여 정수 및 유리수로 검산했다. 평균 1.25회, 두 기록 복원율과 열일곱 응답의 결과가 일치했다. 무작위 대비 주 판독은 두 모델 모두 +1.29%p였고 위치 특징 직접 계산은 +1.53%p였다. 재확인 효과에는 내부 모델에만 귀속할 수 있는 이득이 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorecent_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7649-prefix-repair-memorecent-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7649-prefix-repair-memorecent-verify.npz)

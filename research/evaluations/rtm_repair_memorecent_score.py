@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memorecent_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7647"
-COMMIT = "COMMIT7647"
+LOCK = "048f9c37fb0dfdaff57f9d3986f29bac85b54a4660b0982b2b3aa292e273850f"
+COMMIT = "c9c0d42ea30953673bd1d77795a3039a16365963"
 DEST = p.file(7648, "score")
 
 
