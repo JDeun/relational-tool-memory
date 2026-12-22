@@ -11088,6 +11088,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7671-보기-순서-일관성을-학습하는-새-과제와-훈련-배치-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7672 Qwen에서 보기 순서를 바꾼 훈련과 같은 배치의 대조 확보
+
+[실험 기록](experience-trust-followup.md#r7672-qwen에서-보기-순서를-바꾼-훈련과-같은-배치의-대조-확보)에서 입력과 검증 범위를 확인한다.
+
+## R7673 Gemma에 같은 훈련과 미학습 입력 적용
+
+[실험 기록](experience-trust-followup.md#r7673-gemma에-같은-훈련과-미학습-입력-적용)에서 입력과 검증 범위를 확인한다.
+
+## R7674 두 모델의 스무 판독과 한 번 제시한 선택 고정
+
+[실험 기록](experience-trust-followup.md#r7674-두-모델의-스무-판독과-한-번-제시한-선택-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7677 정밀 확인 두 번을 사건 두 건에 배분하는 정책 고정
+
+[실험 기록](experience-trust-followup.md#r7677-정밀-확인-두-번을-사건-두-건에-배분하는-정책-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7680 변화와 복귀에 따른 다섯 시나리오의 사전 판단 고정
+
+[실험 기록](experience-trust-followup.md#r7680-변화와-복귀에-따른-다섯-시나리오의-사전-판단-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14155,6 +14175,11 @@ python research/evaluations/rtm_repair_memoorbit_policy.py
 python research/evaluations/rtm_repair_memoorbit_score.py
 python research/evaluations/rtm_repair_memoorbit_verify.py
 python research/evaluations/rtm_repair_memosymmetry_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memosymmetry_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOSYMMETRY_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memosymmetry_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOSYMMETRY_GEMMA_OUT"
+python research/evaluations/rtm_repair_memosymmetry_policy.py
+python research/evaluations/rtm_repair_memopartial_policy.py
+python research/evaluations/rtm_repair_memoforget_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

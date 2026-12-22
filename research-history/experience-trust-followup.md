@@ -53241,3 +53241,33 @@ R7677에서 두 사건이 한 쌍인 검증을 동일한 관측 예산으로 128
 주 후보는 이력 합계를 매 갱신 직후 −2와 2 사이로 제한한다. 대조는 제한 없는 누적, 직전 16쌍의 합(0 포함), 마지막으로 관측한 0 아닌 점수, 동전과 현재 q를 아는 상한이다. 점수 부호에 따른 같은 출처·반대 출처 선택과 확인 예산은 모두 R7677을 유지한다. q는 우세한 출처가 같은 확률이다. 첫 쌍이 0일 때 다섯 시나리오는 90% 유지, 64에서 10%로 역전, 64에서 10%로 바뀌고 96에서 90%로 복귀, 90%로 시작해 매 16쌍마다 90%와 10% 교대, 50% 유지다.
 
 주 결과는 한 번 역전한 시나리오의 64~127 구간 평균 두 기록 복원율이다. 주 후보가 무제한 누적보다 0.1%p 이상 높고, 안정 시나리오 전체에서 누적 대비 하락이 0.2%p 이내이고, 역전·복귀 시나리오 전체에서 동전 이상이며, 한 번 역전한 뒤 마지막 여덟 쌍에서 동전보다 높으면 후속 후보로 둔다. 안정 시나리오와 한 번 역전한 시나리오에서 고정 대조별 차이를 남긴다. 변한 뒤 올바른 방향을 택하는 확률이 처음으로 절반을 넘는 시점, 바로 다음 시점부터 8개 구간의 복원율, 모든 시나리오 전체와 구간별 점수도 보고한다. 짧은 기억은 복원 속도가 빠르더라도 안정된 환경에서 이득을 잃을 것으로 예상한다. 기댓값은 유한 상태 확률을 전개하며 같은 R7674 판독을 재사용한다.
+
+### R7672 Qwen에서 보기 순서를 바꾼 훈련과 같은 배치의 대조 확보
+
+다섯 경로 각각 80회 갱신했다. GB10에서 고정한 과제의 결합·한쪽씩·무편집을 따로 실행하고 64개 표시에서 전체 순전파를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosymmetry_run.py) · [실험 정보](../research/results/rtm-autoresearch-7672-prefix-repair-memosymmetry-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7672-prefix-repair-memosymmetry-qwen.npz)
+
+### R7673 Gemma에 같은 훈련과 미학습 입력 적용
+
+훈련 중에만 보기 네 배치의 선호 일관성을 손실에 포함했다. 순환과 고정 두 대조를 저장했다. 24개 일반 문장에서는 기억을 끈 전후를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosymmetry_run.py) · [실험 정보](../research/results/rtm-autoresearch-7673-prefix-repair-memosymmetry-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7673-prefix-repair-memosymmetry-gemma.npz)
+
+### R7674 두 모델의 스무 판독과 한 번 제시한 선택 고정
+
+한쪽 기록을 바꾸면 다른 쪽의 단독 판독이 유지됐고, 두 기록의 시작과 목표가 서로 다른 열두 가지 전이 모두 정정 후 원본 판독을 재현했다. 전체 실행과 대조한 최대 로짓 오차가 0.003 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosymmetry_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7674-prefix-repair-memosymmetry-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7674-prefix-repair-memosymmetry-policy.npz)
+
+### R7677 정밀 확인 두 번을 사건 두 건에 배분하는 정책 고정
+
+등록한 분포의 양 끝에서 한쪽 검증을 포함한 관측의 정수 빈도는 모두 같고 양쪽을 검증하면 달랐다. 이전 여덟 쌍 중 두 도구가 모두 불일치해 함께 검증한 경우에만 이력을 갱신했다. 간이 네 번과 정밀 두 번을 모든 방법에서 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopartial_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7677-prefix-repair-memopartial-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7677-prefix-repair-memopartial-policy.npz)
+
+### R7680 변화와 복귀에 따른 다섯 시나리오의 사전 판단 고정
+
+128쌍을 차례로 처리하는 여섯 방법을 고정했다. 현재 쌍의 점수는 다음부터 썼다. 합성 시험에서 변화가 없는 시나리오의 빈 구간 처리 오류를 고친 뒤 세 연구의 정책·채점·검산 시험 36개를 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoforget_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7680-prefix-repair-memoforget-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7680-prefix-repair-memoforget-policy.npz)
