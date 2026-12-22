@@ -5,8 +5,8 @@ import rtm_repair_memosymmetry_policy as p
 from rtm_repair_memobind_score import holm
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7674"
-COMMIT = "COMMIT7674"
+LOCK = "704e7bce7a3f9b60f43c59fa63d04f04d84d92ecf96805aa1c205ea463cb115c"
+COMMIT = "043006f1f95e054e420e1bacf5dd96e19528f9a2"
 DEST = src.file(7675, "score")
 
 

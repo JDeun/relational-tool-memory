@@ -5,8 +5,8 @@ import rtm_repair_memoforget_policy as p
 import rtm_repair_memopartial_score as old
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7680"
-COMMIT = "COMMIT7680"
+LOCK = "216a83586f00d4029f4ebb3a623156c434dec180bbffcad74d3de06dfe26a4da"
+COMMIT = "043006f1f95e054e420e1bacf5dd96e19528f9a2"
 DEST = p.file(7681, "score")
 
 

@@ -53271,3 +53271,39 @@ R7677에서 두 사건이 한 쌍인 검증을 동일한 관측 예산으로 128
 128쌍을 차례로 처리하는 여섯 방법을 고정했다. 현재 쌍의 점수는 다음부터 썼다. 합성 시험에서 변화가 없는 시나리오의 빈 구간 처리 오류를 고친 뒤 세 연구의 정책·채점·검산 시험 36개를 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoforget_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7680-prefix-repair-memoforget-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7680-prefix-repair-memoforget-policy.npz)
+
+### R7675 보기 일관성 손실을 채택하지 않았다
+
+Qwen과 Gemma의 정답 쪽 이동은 62.11%, 61.47%이고 동일 배치에서 손실을 빼면 62.16%, 61.91%였다. 두 표시를 합친 최종 판독은 58.45%, 61.72%, 한 표시만 사용하면 50.24%, 52.17%였다. 수치 우선 직접 계산은 66.41%였다. 두 모델 모두 기준을 통과하지 못했다. 단독 변화 합 대비 개선의 Holm 보정 p값은 0.0383, 0.0551이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosymmetry_score.py) · [실험 정보](../research/results/rtm-autoresearch-7675-prefix-repair-memosymmetry-score.json) · [원본 배열](../research/results/rtm-autoresearch-7675-prefix-repair-memosymmetry-score.npz)
+
+### R7676 각 답안 배치와 네 도구 보기의 재계산
+
+모델의 원래 로짓에서 스무 판독을 다시 구성했다. 전체와 16개 군, 영역과 언어, 불일치율, 개별 도구 정답률과 확률 오차 및 세 훈련의 한 표시 정답률이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosymmetry_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7676-prefix-repair-memosymmetry-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7676-prefix-repair-memosymmetry-verify.npz)
+
+### R7678 두 기록을 모두 복원한 비율은 확인 위치 변경으로 2.483%p, 이력 사용으로 0.158%p 상승
+
+분포가 유지되는 세 조건을 균등하게 평균했다. 여덟 쌍 뒤 고정 배분은 86.835%, 재배분만 하면 89.318%, 이전 검증까지 배우면 89.476%였다. 이력을 배운 정책은 후속 시험 기준을 통과했다. 두 출처의 연관이 역전되면 이력 사용은 0.237%p 손해였다. 정밀 확인을 다른 곳에 내준 일치 사건은 93.44%에서 87.32%로 떨어졌다. 실제 도구의 입력과 판독을 바탕으로 오류를 모의한 기댓값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopartial_score.py) · [실험 정보](../research/results/rtm-autoresearch-7678-prefix-repair-memopartial-score.json) · [원본 배열](../research/results/rtm-autoresearch-7678-prefix-repair-memopartial-score.npz)
+
+### R7679 현재 검증이 과거 선택에 들어가지 않도록 분리해 검산
+
+분포가 달라지는 아홉 조합과 여섯 방법에서 복원, 관계가 맞은 비율과 호출 예산, 모델 판독 및 단계별 학습 결과가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopartial_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7679-prefix-repair-memopartial-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7679-prefix-repair-memopartial-verify.npz)
+
+### R7681 이력 점수를 제한하면 역전 후 무제한 누적보다 0.357%p 상승
+
+한 번 역전한 뒤의 64쌍에서 복원율은 제한 89.337%, 누적 88.980%, 최근 16쌍 89.586%, 동전 89.318%였다. 제한 방식은 안정 환경에서 누적보다 0.065%p 낮았다. 사전 기준을 통과했으나 바뀐 방향을 과반 확률로 따르기까지 27쌍이 필요했다. 최근 16쌍을 쓰면 9쌍, 마지막 유효 관측만 쓰면 6쌍이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoforget_score.py) · [실험 정보](../research/results/rtm-autoresearch-7681-prefix-repair-memoforget-score.json) · [원본 배열](../research/results/rtm-autoresearch-7681-prefix-repair-memoforget-score.npz)
+
+### R7682 모든 시점에서 이력과 복원 기댓값 다시 계산
+
+유한 상태 전이행렬, 환경별 횟수에서 얻은 확률생성다항식, 마지막 관측 시점의 확률로 재구성했다. 다섯 시나리오, 128시점, 여섯 방법의 선택 확률·복원·관계 정답률과 평균 응답이 모두 일치했다. 새 연구까지 기억 관련 시험 947개와 재현 시험 2개를 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoforget_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7682-prefix-repair-memoforget-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7682-prefix-repair-memoforget-verify.npz)
