@@ -11476,6 +11476,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7768-잘못-보고될-수-있는-위험-정보에-대한-확률-갱신-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7769 불규칙한 반전에서 확률 갱신은 단순한 누적 제한과 비슷했다
+
+[실험 기록](experience-trust-followup.md#r7769-불규칙한-반전에서-확률-갱신은-단순한-누적-제한과-비슷했다)에서 입력과 검증 범위를 확인한다.
+
+## R7770 상대 방향 기준의 상태 전파로 96시점과 정답률을 재현했다
+
+[실험 기록](experience-trust-followup.md#r7770-상대-방향-기준의-상태-전파로-96시점과-정답률을-재현했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14640,6 +14648,8 @@ python research/evaluations/rtm_repair_memoretrust_verify.py
 python research/evaluations/rtm_repair_memogainrange_score.py
 python research/evaluations/rtm_repair_memogainrange_verify.py
 python research/evaluations/rtm_repair_memohazardbelief_policy.py
+python research/evaluations/rtm_repair_memohazardbelief_score.py
+python research/evaluations/rtm_repair_memohazardbelief_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

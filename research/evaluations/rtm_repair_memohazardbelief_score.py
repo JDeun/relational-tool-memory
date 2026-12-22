@@ -5,8 +5,8 @@ import rtm_repair_memohazardbelief_policy as p
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7768"
-COMMIT = "COMMIT7768"
+LOCK = "f57eb9ce0d3ec1a1a71dd068c79c6e1bf79b6433100bd4f34f2fbbf187de53ca"
+COMMIT = "60dc5b691e642cc41ea8042d8870555107d2a466"
 DEST = p.file(7769, "score")
 
 

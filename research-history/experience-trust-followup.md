@@ -54033,3 +54033,15 @@ R7763에서 출처 판단의 누적량을 제한하면 한 번 반전한 뒤 유
 실제 변화율 조합 네 가지와 반전율 다섯 가지를 숨기고 96번의 확인 직전 행동을 계산했다. 선택한 한쪽의 변화 여부만으로 보고 방향을 추정하며 서로 다른 세 갱신법을 비교한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memohazardbelief_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7768-prefix-repair-memohazardbelief-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7768-prefix-repair-memohazardbelief-policy.npz)
+
+### R7769 불규칙한 반전에서 확률 갱신은 단순한 누적 제한과 비슷했다
+
+정지 조건을 제외한 96번 평균은 베이즈 갱신 75.60%, 75.87%, 누적 제한 75.59%, 75.88%였다. 두 모델 모두 제한 대조 대비 0.5%p와 보정 유의 기준에 미달했다. 내부 판독은 같은 정책을 쓴 수치 우선 대조보다 1.17%p, 1.44%p 높았지만 보정 p값은 0.617이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memohazardbelief_score.py) · [실험 정보](../research/results/rtm-autoresearch-7769-prefix-repair-memohazardbelief-score.json) · [원본 배열](../research/results/rtm-autoresearch-7769-prefix-repair-memohazardbelief-score.npz)
+
+### R7770 상대 방향 기준의 상태 전파로 96시점과 정답률을 재현했다
+
+실제 보고 방향으로 신뢰 축을 바꿔 상태 수를 줄이는 검산기와 두 방향을 모두 추적한 주 계산이 일치했다. 1/256 단위에서 동점 짝수 반올림을 적용하고 네 변화율 조합 및 다섯 반전율의 선택 확률과 여섯 정책 정답률을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memohazardbelief_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7770-prefix-repair-memohazardbelief-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7770-prefix-repair-memohazardbelief-verify.npz)
