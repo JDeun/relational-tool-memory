@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memodepend_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7629"
-COMMIT = "COMMIT7629"
+LOCK = "28506d8c13423d5acad54e683aa78411ce81c11cd7183131fafffb94bbcf908f"
+COMMIT = "bc1f93340e43d2b21acfc97a87c4f966b98dc059"
 DEST = p.file(7630, "score")
 # Unit for second-check chances includes factor 3 for checks on agreement.
 UNIT = 12 * 2 * 80**4

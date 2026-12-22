@@ -52855,3 +52855,27 @@ R7623의 도구와 판독을 재사용한다. 지금도 두 도구의 참 규칙
 네 사건의 관측 이력 256개를 모두 만들었다. 과거 입력만 다시 호출해 정정할 두 근거를 검증했다. 채점 전 합성 예제에서 무확인 대조와 이력 정책의 열을 혼동한 비용 집계 오류를 수정했다. 평균 1.25회 비용 및 양쪽 복원을 검사했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodepend_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7629-prefix-repair-memodepend-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7629-prefix-repair-memodepend-policy.npz)
+
+### R7627 내부 결합은 단독 변화의 합보다 높았지만 직접 계산에 미달했다
+
+주 판독이 Qwen 60.74%, Gemma 60.55%였다. 독립된 변화의 합은 50.10%, 49.22%였고 이전의 기본 특징으로 계산한 코사인 곱은 두 모델과 무관하게 65.625%였다. 외부 결합은 57.03%, 58.30%, 학습형 직접은 각각 59.375%였다. 두 모델에서 실제 최종 로짓 정답률은 59.96%, 60.25%였다. 열네 비교 최대 p값 0.75, 개별 Holm 보정값은 모두 1이었다. 사전 등록한 우위 기준은 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memojoin_score.py) · [실험 정보](../research/results/rtm-autoresearch-7627-prefix-repair-memojoin-score.json) · [원본 배열](../research/results/rtm-autoresearch-7627-prefix-repair-memojoin-score.npz)
+
+### R7628 한쪽 기록만으로 답을 맞힐 수 없는 네 세계를 검산했다
+
+각 질문에서 가능한 네 조합에 똑같은 비중을 주니 왼쪽만, 오른쪽만, 무편집이 모든 언어와 군에서 정확히 50%였다. 원본 두 로짓과 두 보기 특징으로 열네 가지 선택과 점수를 복원했다. 두 단독 변화 합의 부호는 50%를 넘을 수 있지만 네 세계의 부호를 반영한 연속 점수의 상호작용 항은 0이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memojoin_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7628-prefix-repair-memojoin-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7628-prefix-repair-memojoin-verify.npz)
+
+### R7630 오류가 함께 일어나는지 관측해 점검을 배정하는 방법은 재시험 기준에 도달했다
+
+동일 환경 세 가지의 평균에서 추가 확인을 포함해 총 1.25회를 썼다. 두 기록 복원은 비용을 맞춘 무작위 81.25%에서 84.38%로 올랐다. 내부 판독은 Qwen +0.67%p, Gemma +0.66%p였다. 같은 정책을 적용한 기본 코사인 곱은 +0.98%p였다. 과거 동시 오류에서 현재 한쪽 오류로 바뀌면 76.85%로 무작위보다 낮았다. 반대로 한쪽 오류에서 동시 오류로 바뀌면 81.89%로 무작위보다 약간 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodepend_score.py) · [실험 정보](../research/results/rtm-autoresearch-7630-prefix-repair-memodepend-score.json) · [원본 배열](../research/results/rtm-autoresearch-7630-prefix-repair-memodepend-score.npz)
+
+### R7631 과거와 현재 분포의 조합 아홉 개를 별도 공식으로 검산했다
+
+이력의 관측 256가지에서 판별 확률을 유리수로 다시 계산했다. 균등한 네 세계와 규칙에서 독립인 오류 때문에 관계 복원율과 정상 판독 점수로 응답 정확도를 재구성할 수 있다. 복원, 호출 수와 판독이 모두 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodepend_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7631-prefix-repair-memodepend-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7631-prefix-repair-memodepend-verify.npz)

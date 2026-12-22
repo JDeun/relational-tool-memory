@@ -10912,6 +10912,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7629-이전-오류가-함께-일어나는지-보는-재검사-기준-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7627 내부 결합은 단독 변화의 합보다 높았지만 직접 계산에 미달했다
+
+[실험 기록](experience-trust-followup.md#r7627-내부-결합은-단독-변화의-합보다-높았지만-직접-계산에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7628 한쪽 기록만으로 답을 맞힐 수 없는 네 세계를 검산했다
+
+[실험 기록](experience-trust-followup.md#r7628-한쪽-기록만으로-답을-맞힐-수-없는-네-세계를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7630 오류가 함께 일어나는지 관측해 점검을 배정하는 방법은 재시험 기준에 도달했다
+
+[실험 기록](experience-trust-followup.md#r7630-오류가-함께-일어나는지-관측해-점검을-배정하는-방법은-재시험-기준에-도달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7631 과거와 현재 분포의 조합 아홉 개를 별도 공식으로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7631-과거와-현재-분포의-조합-아홉-개를-별도-공식으로-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13935,6 +13951,10 @@ python research/evaluations/rtm_repair_memojoin_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memojoin_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOJOIN_GEMMA_OUT"
 python research/evaluations/rtm_repair_memojoin_policy.py
 python research/evaluations/rtm_repair_memodepend_policy.py
+python research/evaluations/rtm_repair_memojoin_score.py
+python research/evaluations/rtm_repair_memojoin_verify.py
+python research/evaluations/rtm_repair_memodepend_score.py
+python research/evaluations/rtm_repair_memodepend_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

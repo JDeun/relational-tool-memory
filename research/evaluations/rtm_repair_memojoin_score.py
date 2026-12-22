@@ -5,8 +5,8 @@ import rtm_repair_memojoin_policy as p
 from rtm_repair_memobind_score import holm
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7626"
-COMMIT = "COMMIT7626"
+LOCK = "6a569d12103b37b1efbaae57c16ec6efc5bc81865d595c2059a3bcea714c94e6"
+COMMIT = "bc1f93340e43d2b21acfc97a87c4f966b98dc059"
 DEST = src.file(7627, "score")
 
 
