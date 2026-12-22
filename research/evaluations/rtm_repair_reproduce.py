@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–7383 from the seventy-nine frozen backbone captures."""
+"""Read-only replay of R6879–7395 from the eighty-one frozen backbone captures."""
 
 import json
 from importlib import import_module
@@ -137,6 +137,9 @@ ROUNDS = (
     ("forwardhalf", ("policy", "score", "verify")),
     ("forwardsource", ("policy", "score", "verify")),
     ("forwardthird", ("policy", "score", "verify")),
+    ("forwardguard", ("policy", "score", "verify")),
+    ("forwardrisk", ("policy", "score", "verify")),
+    ("keyuse", ("data", "qwen", "gemma", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -218,6 +221,8 @@ CAPTURES = {
     7356,
     7370,
     7371,
+    7391,
+    7392,
 }
 
 
