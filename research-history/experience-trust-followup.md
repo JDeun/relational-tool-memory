@@ -53217,3 +53217,9 @@ R7656의 기호·위치·수치 쓰기, 도구별 손실과 관계 분류 손실
 주 방식이 두 모델에서 같은 배치의 손실 없는 대조와 고정 배치 각각보다 전체 주 지표 1%p 이상 개선하고, 두 대조보다 각각 불일치 25% 이상 상대 감소, 두 영역의 하락 1%p 이내, 한 표시 정확도 및 최종 두 표시 판독 하락 0.5%p 이내이면 후속 시험에 남긴다. 비교 순서는 동일 배치 대조, 고정 배치, 단독 변화 합, 외부 SiLU, 쌍선형, 기호·위치·수치 내적, 기호·위치 내적, 도구별 확률 직접 결합, 수치 우선 직접 계산, 개별 증거만, 관계 증거만이다. 내부 우위는 위 조건에 더해 두 모델 전체 60% 이상, 첫 두 대조 1%p, 다음 일곱 2%p, 끝 두 대조 0.5%p 이상 이겨야 한다. 한영 각각 비교별 양수, 16개 군 양측 부호 반전 65,536가지로 22개 비교 최대 p값 0.05 이하, 개별 해석에 Holm 보정을 요구한다.
 
 기억 차단 또는 좌우 단독에서 각각 50%, 무편집 이상의 최종 두 표시 성적, 일반 문장 24개에서 비활성 전후 로짓 일치, 12개 슬롯 교체 전이 후 원본 로짓 재현, 표본 64개 네 경로 전체 순전파 오차 0.003 이내를 검증한다. 주 경로에서 무편집과 결합 및 좌우 단독 합계 네 번의 마지막 블록 이내를 허용하며 추가 대조는 따로 기록한다. 일관성 손실이 불일치를 줄이되 정확도 상승은 작고 강한 직접 계산은 넘기 어려울 것으로 예상한다.
+
+### R7671 보기 순서 일관성을 학습하는 새 과제와 훈련 배치 고정
+
+[순서와 기호](../research/evaluations/rtm_repair_memosymmetry_order.py), [수치와 표기](../research/evaluations/rtm_repair_memosymmetry_other.py)에서 각 32과제를 준비했다. 이전 열다섯 자료와 새 입력의 비중복을 확인하고 실제 출력 512개를 수기 대조했다. [훈련 코드](../research/evaluations/rtm_repair_memosymmetry_layer.py)와 [실행 코드](../research/evaluations/rtm_repair_memosymmetry_run.py)는 다섯 방식을 같은 초기값과 같은 수의 갱신으로 훈련한다. 모의 로짓 두 열을 같은 값으로 놓고 차이를 기대한 단위 시험을 바로잡고 동점도 따로 검증했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosymmetry_data.py) · [실험 정보](../research/results/rtm-autoresearch-7671-prefix-repair-memosymmetry-data.json) · [원본 배열](../research/results/rtm-autoresearch-7671-prefix-repair-memosymmetry-data.npz)
