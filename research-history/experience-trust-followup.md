@@ -56413,3 +56413,27 @@ R8050과 같은 두 구조, 64단계의 북부 학습 순서, 파라미터, 손�
 단위 시험에서 두 인자에 대해 원래 본문 위치를 유지하고, 내부 슬롯의 쓰기 위치만 각 입력의 마지막 토큰 앞 네 곳으로 옮기는지 확인했다. 학습 배열은 R8050과 같다. 첫 합성 시험에서 인자별 허용 토큰 ID를 리스트로 넣어 실패했으며 실제 학습과 같은 정수 텐서로 고쳐 재검사했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoquotanear_data.py) · [실험 정보](../research/results/rtm-autoresearch-8056-prefix-repair-memoquotanear-data.json) · [원본 배열](../research/results/rtm-autoresearch-8056-prefix-repair-memoquotanear-data.npz)
+
+### R8057 Qwen의 두 인자를 결정하기 직전에 기억을 넣었다
+
+8번 블록에서 32~35번의 물음표 대신 79~82번에 썼다. 64단계 학습에 내부 방식은 27.55초, 외부 투영은 11.20초를 사용했다. 과거를 복원한 뒤와 비활성 일반 입력의 최대 점수 오차는 각각 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotanear_run.py) · [실험 정보](../research/results/rtm-autoresearch-8057-prefix-repair-memoquotanear-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8057-prefix-repair-memoquotanear-qwen.npz)
+
+### R8058 Gemma의 입력을 그대로 두고 기억을 쓰는 위치를 옮겼다
+
+11번 블록에서 물음표 35~38번은 그대로 두고 쓰기를 81~84번으로 옮겼다. 내부 학습 14.56초, 외부 학습 10.10초였다. 복원과 비활성 일반 입력의 최대 오차는 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotanear_run.py) · [실험 정보](../research/results/rtm-autoresearch-8058-prefix-repair-memoquotanear-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8058-prefix-repair-memoquotanear-gemma.npz)
+
+### R8059 위치 변경의 영향을 받지 않아야 할 세 대조의 선택을 대조했다
+
+R8053과 같은 토큰·관측·학습 순서를 확인했다. 외부 투영의 가중치와 64단계 손실을 비교하고, 쓰기 제거·본문·외부 투영에서 이전과 다른 경로나 수량이 없음을 확인했다. 직접 계산은 동일한 북부 표를 사용한다. 두 모델의 입력별 선택과 점수를 채점 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotanear_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8059-prefix-repair-memoquotanear-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8059-prefix-repair-memoquotanear-policy.npz)
+
+### R8062~8067 사전 등록 · 같은 관측에서 다른 수량을 승인한 경험을 한 배치에서 학습하기
+
+R8056의 북부 수량 학습은 공개 입력이 같은 두 정책에서 최적 수량 6과 7을 서로 다른 가중치로 학습한다. 네 회전에서 이 64쌍 중 9쌍만 같은 배치에 들었다. 회전별로 원래 수량 배치의 행 순서를 펼쳐 전송 형식, 선호 경로와 공개 관측·표지만으로 묶는다. 각 묶음의 첫 등장 순서와 쌍 안의 순서를 보존해 두 쌍과 단독 네 건을 한 배치로 만든다. 회전마다 전부 한 번씩 사용한다. 이때 경로 학습 순서, 학습 예산, 손실 가중치, 두 구조의 초기화, R8056의 위치와 남부 평가는 유지한다. 같은 방식으로 외부 투영도 다시 학습한다. 배치 순서와 구성이 함께 변해 특정 경사만의 효과로 분리할 수 없다.
+
+두 모델 모두 R8060 대비 내부 쓰기의 가중 정답률이 5%p 이상 오르고, R8041의 작동 기준과 R8047의 조건부 사용 기준도 모두 만족해야 개선 후보로 채택한다. 쓰기 제거와 본문은 이전과 같은 경로와 수량을 내야 한다. 내부·외부·직접 계산과 경로별 제거 결과는 별도로 기록한다. 세 번의 관측 중 과거와 표지 조합이 중요한 경우에는 조건부 최빈값 선택의 개선을 기대하나 두 모델이 함께 채택될 가능성은 낮다고 본다. 같은 두 지역과 단일 시드를 재사용하므로 독립 시험으로 해석하지 않는다.
