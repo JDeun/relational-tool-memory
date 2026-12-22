@@ -61,15 +61,21 @@ class Tail:
         """Capture native device states, including the residual before MLP normalization."""
         self._guard()
         saved = {}
+        # Gemma KV sharing may retain just the final query for logits_to_keep=1.
+        lengths = {x.shape[1], 1} if self.gemma else {x.shape[1]}
 
         def record(key, value, width):
-            length = 1 if key == "final" else x.shape[1]
+            allowed = {1} if key == "final" else lengths
             if (
                 key in saved
                 or not isinstance(value, torch.Tensor)
-                or value.shape != (len(x), length, width)
+                or value.ndim != 3
+                or value.shape[1] not in allowed
+                or value.shape != (len(x), value.shape[1], width)
             ):
                 raise ValueError(f"Repeated or malformed {key} state")
+            if key != "final":
+                lengths.intersection_update({value.shape[1]})
             saved[key] = value[:, -1].detach().clone()
 
         def capture(key):
@@ -144,7 +150,13 @@ class Tail:
         def edit(module, args):
             nonlocal norm
             h = args[0]
-            if norm is not None or h.shape != (*x.shape, self.width):
+            allowed = {x.shape[1], 1} if self.gemma else {x.shape[1]}
+            if (
+                norm is not None
+                or h.ndim != 3
+                or h.shape[1] not in allowed
+                or h.shape != (len(x), h.shape[1], self.width)
+            ):
                 raise ValueError("Unexpected MLP input or repeated invocation")
             updated = h.clone()
             updated[:, -1] += delta

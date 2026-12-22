@@ -76,6 +76,8 @@ class Network(nn.Module):
             raise ValueError("Unexpected request")
         text = self.model.language_model
         x = self.embedding(input_ids)
+        if hasattr(self, "keep"):
+            x = x[:, -self.keep :]
         block = text.layers[-1]
         if isinstance(block, Gemma4):
             aux = x[..., : block.hidden_size_per_layer_input].cos()
@@ -92,6 +94,29 @@ class Replay(unittest.TestCase):
     def setUp(self):
         torch.manual_seed(31)
         self.x = torch.tensor([[3, 2, 1], [5, 4, 2]])
+
+    def test_shared_gemma_last_only(self):
+        net = Network(Gemma4(3))
+        t = Tail(net, [7, 1])
+        a = t.collect(self.x)
+        net.keep = 1
+        b = t.collect(self.x)
+        for k in a:
+            torch.testing.assert_close(a[k], b[k])
+        delta = torch.randn_like(b["h"])
+        live, _ = t.live(self.x, delta)
+        torch.testing.assert_close(
+            live, t.project(t.replay(b["h"] + delta, b["skip"], b["aux"]))
+        )
+        net.keep = 2
+        with self.assertRaises(ValueError):
+            t.collect(self.x)
+        with self.assertRaises(ValueError):
+            t.live(self.x, delta)
+        q = Network(Qwen35())
+        q.keep = 1
+        with self.assertRaises(ValueError):
+            Tail(q, [7, 1]).collect(self.x)
 
     def test_replay_and_live(self):
         for block, kw in (
