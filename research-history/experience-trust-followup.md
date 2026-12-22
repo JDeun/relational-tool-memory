@@ -53451,3 +53451,15 @@ R7693에서는 평균적으로 개선됐지만 독립·배타 변경과 동시�
 추정기는 실제 변경률 10%, 20%, 35%를 모르며 모두 20%로 가정한다. 새로운 5,376개 경로에 대해 75%, 50%, 유지, 62.5%, 87.5% 선택을 같은 관측으로 고정했다. 과거 함수의 버전별 결과는 R7695에서 재사용했다. 합성 시험 여덟 개를 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memocaution_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7698-prefix-repair-memocaution-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7698-prefix-repair-memocaution-policy.npz)
+
+### R7699 75% 기준은 손실을 줄였지만 이력 추정을 거의 사용하지 않아 탈락
+
+마지막 관측을 바꾸는 비율은 0.106%에 불과했다. 평균 복원율은 78.47%로 마지막 관측 78.41%보다 0.06%p 높았고, 50% 기준은 80.02%였다. 마지막 관측 대비 최저 차이는 75%에서 −0.055%p, 50%에서 −1.691%p였다. 대조인 62.5%는 평균 79.54%, 최저 차이 −0.470%p로 다음 시험에서 따로 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocaution_score.py) · [실험 정보](../research/results/rtm-autoresearch-7699-prefix-repair-memocaution-score.json) · [원본 배열](../research/results/rtm-autoresearch-7699-prefix-repair-memocaution-score.npz)
+
+### R7700 실제 변화율을 보지 않는 여섯 상태 검산기로 임계값 확인
+
+교대 관측에서 세 환경과 미관측 변경 한 비트를 유지해 독립적으로 선택을 복구했다. 다섯 방식의 시점별 복원율과 두 모델의 응답이 일치했다. 21조건의 변화 경로는 새로 뽑았으며 모델 판독은 R7689를 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocaution_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7700-prefix-repair-memocaution-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7700-prefix-repair-memocaution-verify.npz)

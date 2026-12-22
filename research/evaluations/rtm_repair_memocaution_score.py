@@ -5,8 +5,8 @@ import rtm_repair_memocaution_policy as p
 from rtm_repair_memodrift_score import decode
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7698"
-COMMIT = "COMMIT7698"
+LOCK = "5635cc571befd636fef2a9139be3d0de312faaaede642db56d3c0ffd97da44ab"
+COMMIT = "4f97c1fd6883c1aa5947f12c8e5c049a76c7917e"
 DEST = p.file(7699, "score")
 
 
