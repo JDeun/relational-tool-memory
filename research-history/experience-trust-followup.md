@@ -52351,3 +52351,33 @@ R7570과 R7573을 채점하기 전에 추가 분석을 고정한다. 과거의 �
 과거 오류율은 앞선 다섯 쌍에 균등하게 분포하고 최근부터 두 출처의 오류율이 맞바뀔 사전 확률을 25%로 고정한다. 두 시점의 출처별 불일치 횟수 네 개만 보고 현재 두 오류율 차이의 사후 기댓값을 계산한다. 절댓값이 5%p 이상이면 더 적게 틀릴 것으로 예상하는 쪽을 표시하고 미만이면 어느 쪽도 우대하지 않는다. 점검을 받는 도구의 정답이나 실제 역전 여부를 판독기에 넘기지 않는다. 대조는 과거 네 건만 사용, 최근 두 건만 사용, 여섯 건 합산, 표시 가리기다. 세 단순 규칙은 불일치 횟수가 더 적은 쪽을 표시하며 동점이면 가린다.
 
 주 비교는 25% 역전 혼합에서 내부 선택기의 사후 갱신이 같은 내부 방식의 네 대조보다 평균 정답률 각각 0.5%p 이상, 두 언어 모두 양수이며, 완전 역전 시 과거만 사용한 경우보다 1%p 이상 개선되는지다. 동일한 사후 갱신을 쓰는 여섯 가지 다른 판독기와는 각각 2%p 이상 및 두 언어 양수여야 한다. 두 모델의 20개 비교에 16개 상황 단위 양측 부호 반전과 Holm 보정 0.05를 적용한다. 0%, 50%, 100% 역전 때와 충돌 상태의 정답률을 함께 본다. 완전 역전 때 과거 단독보다 개선되지만 25% 혼합에서 최근 단독 또는 단순 합산까지 안정적으로 이기기는 어려울 것으로 예상한다. 오류율 가정을 아는 모의 실험이며 R7566과 같은 자료다.
+
+### R7567 Qwen의 내부 선택기 네 경로
+
+GB10에서 Qwen3.5 0.8B Base와 R7537의 기존 모듈을 동결했다. 내부 피드백, 벡터 대조, 외부, 직접 각각 320개 매개변수를 학습했다. 훈련·본 질문·이름 확인은 각각 40,004, 113,696, 19,136토큰이었다. 점검용 별도 순전파와 적재를 포함해 131.18초 걸렸다. 64개 표시에서 편집 전후 최대 재계산 오차는 0.00002289와 0.00002861이었고 편집 크기가 0이 아닌 표시가 58개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselect_run.py) · [실험 정보](../research/results/rtm-autoresearch-7567-prefix-repair-memoselect-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7567-prefix-repair-memoselect-qwen.npz)
+
+### R7568 Gemma의 내부 선택기 네 경로
+
+같은 GB10에서 Gemma 4 E2B와 R7538의 기존 모듈을 동결했다. 훈련·본 질문·이름 확인은 각각 40,532, 117,856, 20,248토큰이었다. 전체 371.43초가 걸렸다. 64개 표시에서 편집 전후 최대 재계산 오차는 0.00017548과 0.00019265 이하였다. 58개 표시에서 편집이 0이 아니었다. 두 모델 모두 다른 추론 작업과 GPU를 공유했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselect_run.py) · [실험 정보](../research/results/rtm-autoresearch-7568-prefix-repair-memoselect-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7568-prefix-repair-memoselect-gemma.npz)
+
+### R7569 관측만으로 고정한 예측과 CPU 비중 재계산
+
+숨은 규칙을 바꿔도 관측이 같으면 답이 같았다. 기록을 정정하면 로짓이 정확히 복원됐다. 두 보기가 같을 때 편집 신호가 없고 기억을 끈 일반 문장 24개의 전후 로짓이 같았다. 두 모델의 학습된 내부 선택기와 저장된 네 방향 신호로 CPU에서 세 가지 점검 상태의 비중을 다시 구했다. 두 기록이 있는 다섯 상태에서 GB10과 최대 차이는 0.000000239 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselect_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7569-prefix-repair-memoselect-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7569-prefix-repair-memoselect-policy.npz)
+
+### R7572 여덟 점검으로 만든 출처별 표시와 대조 고정
+
+실제로 재실행한 128개 응답을 대조했다. 한 번에 과거 두 입력씩 네 도구를 골라 출처별 불일치가 어느 쪽에서 더 적었는지 비교한다. 동점, 과거 쪽 우세, 최근 쪽 우세의 각 표시에서 관측값 네 조합과 여덟 방식의 선택을 고정했다. 같은 응답을 보고 숨은 규칙에 따라 다른 답을 내는 경우가 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7572-prefix-repair-memoaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7572-prefix-repair-memoaudit-policy.npz)
+
+### R7575 과거와 최근 점검을 조건으로 하는 225개 결정
+
+한 출처당 과거 네 번, 최근 두 번의 불일치 횟수 조합 225개에서 사후 갱신과 네 대조를 고정했다. 32번 순환에서 여섯 점검 도구는 서로 다르고 모든 도구는 26번 평가된다. 선택에는 점검한 도구의 응답 불일치 횟수만 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoupdate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7575-prefix-repair-memoupdate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7575-prefix-repair-memoupdate-policy.npz)
