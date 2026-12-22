@@ -5,8 +5,8 @@ import rtm_repair_memobindraw_policy as p
 from rtm_repair_memobindraw_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "CHECK8299"
-COMMIT = "LOCKHEAD"
+LOCK = "7a5735c96b27efb83226d7f392aa87a5d204f7cbdd2e8256453a0d28887f2e8d"
+COMMIT = "77e0493983b19dd68595df2c33eede915e19c9e1"
 DEST = p.file(8300, "score")
 
 

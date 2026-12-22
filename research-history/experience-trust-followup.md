@@ -58355,3 +58355,83 @@ R8293과 같은 조건에서 단어 빈도 및 문자 세 글자 빈도를 문�
 [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/dca8428c4a3e5aa1404385f64003608f03976868)에 따라 두 문장 중 어느 쪽이 이번 요청을 가리키는지, 어느 쪽에서 기억을 허용하는지 따로 바꿨다. 학습 지시 유형은 언어별 16개, 새 지시 유형은 12개다. 네 변형의 단어별 횟수와 순서 뒤집기를 확인했다. R8272의 도구 요청과 기록, 진단과 응답은 유지한다. 학습 512개와 평가 512개를 따로 섞어 저장했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memobindroles_data.py) · [실험 정보](../research/results/rtm-autoresearch-8293-prefix-repair-memobindroles-data.json) · [원본 배열](../research/results/rtm-autoresearch-8293-prefix-repair-memobindroles-data.npz)
+
+### R8294 Qwen에서 지시의 두 부분을 모델 안에서 읽었다
+
+512개 훈련 입력으로 두 점수를 적합하고, 512개 평가 입력에서 가능한 두 응답을 모두 실행했다. 같은 블록 안에서 기억을 쓰거나 변화량을 0으로 했다. 선택한 경로와 실제 출력의 전체 어휘 로짓 차이는 0이었다. GB10 실행은 142.00초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindroles_run.py) · [실험 정보](../research/results/rtm-autoresearch-8294-prefix-repair-memobindroles-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8294-prefix-repair-memobindroles-qwen.npz)
+
+### R8295 Gemma에서 두 표적을 학습하고 지시별 내부 쓰기를 실행했다
+
+같은 방식으로 GB10에서 170.92초에 수집했다. 두 모델 모두 반대 응답으로 바꿨다가 되돌리면 쓰기를 켠 전체 로짓이 정확히 복원됐다. 이 경로는 기억을 조회하고 나서 변화량을 제어한다. 철회 문장을 재허용 문장으로 되돌리는 연속 시나리오는 별도다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindroles_run.py) · [실험 정보](../research/results/rtm-autoresearch-8295-prefix-repair-memobindroles-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8295-prefix-repair-memobindroles-gemma.npz)
+
+### R8296 두 역할과 한 벡터 대조의 예측을 고정했다
+
+각 지시 문장 안의 은닉 벡터 평균을 단위화해 차이를 구했다. 첫 문장이 이번 요청인지를 가리키는 점수와 첫 문장이 허용인지를 가리키는 점수의 곱이 양수여야 하며 마지막 토큰의 거리 조건도 충족해야 한다. [세 비교의 예측](https://github.com/JDeun/relational-tool-memory/commit/77e0493983b19dd68595df2c33eede915e19c9e1)을 먼저 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindroles_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8296-prefix-repair-memobindroles-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8296-prefix-repair-memobindroles-policy.npz)
+
+### R8297 지시 구분과 철회 출력 보존을 두 모델이 통과했다
+
+허용과 철회를 함께 맞힌 쌍은 256쌍 중 Qwen 252쌍, Gemma 256쌍이었다. 마지막 출력 접미사의 한 벡터는 9·18쌍, 지시문 끝 한 벡터는 72·102쌍이었다. 활성화하면 맞히던 허용 행동 중 2개와 0개를 잃었다. 철회 요청 256개 모두에서 첫 토큰 변화와 평균 KL은 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindroles_score.py) · [실험 정보](../research/results/rtm-autoresearch-8297-prefix-repair-memobindroles-score.json) · [원본 배열](../research/results/rtm-autoresearch-8297-prefix-repair-memobindroles-score.npz)
+
+### R8298 문장의 역할과 가중치를 권한 판단과 분리해 검산했다
+
+각 지시의 원문으로 역할을 다시 읽고 두 언어의 지시 유형을 짝지어 재표집했다. 두 순서에서 네 입력을 모두 맞힌 요청은 128개 중 124·128개다. 기존 일반 질문 120개의 강제 쓰기 대조에 거리 검사만 적용한 경우에도 첫 토큰과 KL 기준을 충족했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindroles_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8298-prefix-repair-memobindroles-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8298-prefix-repair-memobindroles-verify.npz)
+
+### R8299 원문 판독과 도구 행동을 조합해 예측을 저장했다
+
+두 문장의 단어 빈도 및 문자 세 글자 빈도 차이에 같은 두 표적을 학습했다. 평가 문구를 보지 않고 준비한 한영 어휘 대조도 함께 사용했다. 같은 거리 검사를 적용한 네 판독에 기존 직접 행동 11종을 교차했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindraw_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8299-prefix-repair-memobindraw-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8299-prefix-repair-memobindraw-policy.npz)
+
+### R8300 지시를 맞혀도 직접 행동 계산에 뒤처졌다
+
+원문 최고인 문자 세 글자 대조는 246쌍씩 맞혔다. 내부 판독의 차이는 +2.34·+3.91%p였으나 구간 하한은 −4.76·0%p였다. 두 지시 판정과 허용 행동을 모두 맞힌 내부 조합은 187·210쌍, 직접 행동 최고는 215·222쌍이었다. 차이는 −10.94·−4.69%p로 두 구간의 상한도 음수였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindraw_score.py) · [실험 정보](../research/results/rtm-autoresearch-8300-prefix-repair-memobindraw-score.json) · [원본 배열](../research/results/rtm-autoresearch-8300-prefix-repair-memobindraw-score.npz)
+
+### R8301 직접 44가지 조합과 지시별 정답을 대조했다
+
+단어와 세 글자 표적 점수를 다른 행렬 구성으로 복원했다. 허용 행동이 같은 확인을 사용하고 채점에서 확인한 행이 빠지는지 검사했다. 4,096회 재표집마다 직접 대조 최고를 다시 골라 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindraw_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8301-prefix-repair-memobindraw-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8301-prefix-repair-memobindraw-verify.npz)
+
+### R8302 두 역할을 직접 가르치는 효과와 문장 위치의 효과를 나눴다
+
+두 문장의 평균 대신 각각의 마지막 토큰을 쓰거나, 원래의 평균 차이에 허용 여부만 선형 또는 2차 커널로 학습했다. 언어별 적합도 보조로 고정했다. 최종 거리 검사는 공통이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindablate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8302-prefix-repair-memobindablate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8302-prefix-repair-memobindablate-policy.npz)
+
+### R8303 선형 단일 표적은 뒤처졌지만 2차 판독은 비슷했다
+
+문장별 마지막 토큰과 두 표적을 쓴 경우 241·231쌍, 단일 허용 표적 선형 판독은 67·90쌍, 같은 표적의 2차 판독은 256·251쌍을 맞혔다. 언어별로 나눠 학습한 두 표적은 250·253쌍이었다. 새 방법이 세 주 대조를 모두 이기는 기준은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindablate_score.py) · [실험 정보](../research/results/rtm-autoresearch-8303-prefix-repair-memobindablate-score.json) · [원본 배열](../research/results/rtm-autoresearch-8303-prefix-repair-memobindablate-score.npz)
+
+### R8304 허용 판단 오류가 어느 역할에서 생겼는지 다시 계산했다
+
+특이값 분해와 커널 고유분해로 점수와 부호를 대조했다. Qwen의 오답 네 개는 어느 쪽이 이번 요청인지 판단하는 데서 생겼다. 첫 문장이 허용인지의 점수 부호는 모두 맞혔다. Gemma의 두 역할 판정은 512개 입력에서 모두 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobindablate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8304-prefix-repair-memobindablate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8304-prefix-repair-memobindablate-verify.npz)
+
+### R8305~8310 사전 등록 · 지시를 먼저 읽고 과거를 불러온 뒤 철회와 재허용을 순서대로 적용한다
+
+R8297의 내부 제어는 계산한 기억 쓰기를 0으로 만들 수 있었지만 차단한 요청에서도 쓰기 후보를 먼저 계산했다. R8305는 훈련이나 문턱 변경 없이 R8294·8295에서 얻은 두 방향과 학습 중심을 사용한다. 평가용 지시 유형은 한영 각 12종 모두 새로 구성한다. 다시 두 문장의 순서와 지시를 교차하고 같은 언어 쌍에 같은 유형을 배정한다(시드 830501). R8272의 기존 도구 문장과 손상된 과거 및 확인을 유지한다. 첫 번째 미확인 행을 쓴 R8297과 달리 두 번째 미확인 표시 행을 쓴다. 도구 정답은 과거에 측정됐으므로 이번 독립성은 지시와 출력 제어에 한정된다.
+
+모델의 같은 내부 위치에서 지시 판정을 끝낸 후 허용 행에만 저장소 호출을 한다. 저장소는 R8273·8274의 유사도와 손상된 표 및 확인 위치를 가진 캐시다. 각 호출에서 읽은 행을 기록하며, 남은 행에서는 기억 판독 모듈을 호출하지 않는다. 입력 문장 구성에 필요한 승인값·수량·평가할 행 위치는 시험자가 미리 제공한다. 조회 결정은 기억에 접근하기 전에 계산하며 두 응답에 동일해야 한다. 고정된 신규 지시에 두 순서별 허용 → 철회 → 같은 허용 입력을 연이어 실행한다. 동일한 모듈을 유지하되 요청별 모델 캐시는 초기화한다. 동일한 첫째·셋째 입력, 허용 판정, 조회 대상, 전체 출력 로짓의 정확 일치 및 제어기가 차단한 행의 조회 0건과 쓰기 끔 출력 일치를 요구한다. 실제 철회 지시를 허용한 오류는 별도로 집계한다. 각 응답·요청에 대해 차단한 입력을 다시 실행할 때 저장소에 접근하지 않는지 점검한다.
+
+허용 및 철회 각각 95%, 둘 다 맞힌 쌍 90%, 철회에서 쓰기 끔 대비 첫 토큰 변화 2건 이하 및 평균 KL 0.01 nat 이하가 전이 기준이다. 정확한 지시 철회 준수는 실제 철회 지시의 조회 0건을 추가로 요구한다. 두 모델이 모두 통과해야 공동 성과다. 역할 점수 전이는 가능하지만 철회 지시를 단 한 건도 놓치지 않기는 어려울 것으로 예상한다. R8297과 마찬가지로 새 지시의 결과는 모든 예측을 고정한 뒤 연다.
+
+### R8311~8313 사전 등록 · 가장 가까운 사례 대신 일치하는 경험들의 질량을 모두 내부에 쓰면 행동이 개선될까
+
+R8300에서 내부 판독이 지시를 구분한 뒤에도 행동 정답 수가 같은 판독과 직접 계산의 조합보다 적었다. R8305에서 판정과 읽기 예산을 유지하고, 최근접만 반영한 기존 쓰기와 다음 두 쓰기를 비교한다. 각 과거 사례에서 관측과의 해밍거리가 가장 작은 부호 규칙 k개에 exp(16 × 유사도)/k씩 나누어 더한다. 확인과 일치하는 규칙에 한정해 합이 1이 되도록 정규화한다. 이 분포 전체로 학습된 여덟 값 벡터를 합치거나, 가장 질량이 큰 한 규칙만 같은 위치에 쓴다. 둘 다 행동의 정답이나 직접 계산의 최종 비트는 입력으로 받지 않는다.
+
+주 비교는 두 지시를 모두 맞히고 허용할 때 도구 행동까지 맞힌 쌍이다. 전체 분포 쓰기가 기존 쓰기와 한 규칙 쓰기 각각보다 2%p 앞서고 두 하한이 양수여야 개선이다. 같은 판독에서 R8275의 직접 11종 최고, 그리고 후보 판독은 유지하고 모델 안에 쓰지 않은 원래 출력보다 각각 2%p 앞서고 하한 양수여야 고유 이득이다. 직접 최고는 매 재표집에 다시 선정한다. 새 지시 유형 12개를 한영 함께 4,096회 복원 추출해 실제 쌍 수로 나눈다(시드 831104). 전체 분포 쓰기는 기존보다 개선될 수 있으나 같은 질량을 쓰는 상태별 직접 투표를 넘기기 어려울 것으로 예상한다. 두 백본 공통으로 판정한다.

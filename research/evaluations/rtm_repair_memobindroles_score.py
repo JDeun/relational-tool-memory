@@ -5,8 +5,8 @@ import rtm_repair_memobindroles_policy as h
 from rtm_repair_memobindroles_metrics import metrics
 
 p, io, PINS = h.p, h.io, h.PINS
-LOCK = "CHECK8296"
-COMMIT = "LOCKHEAD"
+LOCK = "f5c459525e3dea35cfa231c025d7a4812971a214e99132dda7701784612578e5"
+COMMIT = "77e0493983b19dd68595df2c33eede915e19c9e1"
 DEST = p.file(8297, "score")
 
 
@@ -64,8 +64,16 @@ def report():
 
     for n, path, digest in [
         (8296, h.DEST, LOCK),
-        (8299, raw.DEST, "CHECK8299"),
-        (8302, other.DEST, "CHECK8302"),
+        (
+            8299,
+            raw.DEST,
+            "7a5735c96b27efb83226d7f392aa87a5d204f7cbdd2e8256453a0d28887f2e8d",
+        ),
+        (
+            8302,
+            other.DEST,
+            "ab2b0f2cf138658a64d4326b95e186443e6de7bd50942cff68050dca1c8f68a1",
+        ),
     ]:
         if digest != PINS.get(n):
             raise ValueError("Missing frozen predictions")

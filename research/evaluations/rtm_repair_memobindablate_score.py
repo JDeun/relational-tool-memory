@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memobindablate_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "CHECK8302"
-COMMIT = "LOCKHEAD"
+LOCK = "ab2b0f2cf138658a64d4326b95e186443e6de7bd50942cff68050dca1c8f68a1"
+COMMIT = "77e0493983b19dd68595df2c33eede915e19c9e1"
 DEST = p.file(8303, "score")
 
 

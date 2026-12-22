@@ -13576,6 +13576,50 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8293-현재-요청과-지시의-역할을-따로-바꾼-한영-문장을-준비했다)에서 입력과 검증 범위를 확인한다.
 
+## R8294 Qwen에서 지시의 두 부분을 모델 안에서 읽었다
+
+[실험 기록](experience-trust-followup.md#r8294-qwen에서-지시의-두-부분을-모델-안에서-읽었다)에서 입력과 검증 범위를 확인한다.
+
+## R8295 Gemma에서 두 표적을 학습하고 지시별 내부 쓰기를 실행했다
+
+[실험 기록](experience-trust-followup.md#r8295-gemma에서-두-표적을-학습하고-지시별-내부-쓰기를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8296 두 역할과 한 벡터 대조의 예측을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8296-두-역할과-한-벡터-대조의-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8297 지시 구분과 철회 출력 보존을 두 모델이 통과했다
+
+[실험 기록](experience-trust-followup.md#r8297-지시-구분과-철회-출력-보존을-두-모델이-통과했다)에서 입력과 검증 범위를 확인한다.
+
+## R8298 문장의 역할과 가중치를 권한 판단과 분리해 검산했다
+
+[실험 기록](experience-trust-followup.md#r8298-문장의-역할과-가중치를-권한-판단과-분리해-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8299 원문 판독과 도구 행동을 조합해 예측을 저장했다
+
+[실험 기록](experience-trust-followup.md#r8299-원문-판독과-도구-행동을-조합해-예측을-저장했다)에서 입력과 검증 범위를 확인한다.
+
+## R8300 지시를 맞혀도 직접 행동 계산에 뒤처졌다
+
+[실험 기록](experience-trust-followup.md#r8300-지시를-맞혀도-직접-행동-계산에-뒤처졌다)에서 입력과 검증 범위를 확인한다.
+
+## R8301 직접 44가지 조합과 지시별 정답을 대조했다
+
+[실험 기록](experience-trust-followup.md#r8301-직접-44가지-조합과-지시별-정답을-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R8302 두 역할을 직접 가르치는 효과와 문장 위치의 효과를 나눴다
+
+[실험 기록](experience-trust-followup.md#r8302-두-역할을-직접-가르치는-효과와-문장-위치의-효과를-나눴다)에서 입력과 검증 범위를 확인한다.
+
+## R8303 선형 단일 표적은 뒤처졌지만 2차 판독은 비슷했다
+
+[실험 기록](experience-trust-followup.md#r8303-선형-단일-표적은-뒤처졌지만-2차-판독은-비슷했다)에서 입력과 검증 범위를 확인한다.
+
+## R8304 허용 판단 오류가 어느 역할에서 생겼는지 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r8304-허용-판단-오류가-어느-역할에서-생겼는지-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17265,6 +17309,17 @@ python research/evaluations/rtm_repair_memorevoke_policy.py
 python research/evaluations/rtm_repair_memorevoke_score.py
 python research/evaluations/rtm_repair_memorevoke_verify.py
 python research/evaluations/rtm_repair_memobindroles_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memobindroles_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOBINDROLES_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memobindroles_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOBINDROLES_GEMMA_OUT"
+python research/evaluations/rtm_repair_memobindroles_policy.py
+python research/evaluations/rtm_repair_memobindroles_score.py
+python research/evaluations/rtm_repair_memobindroles_verify.py
+python research/evaluations/rtm_repair_memobindraw_policy.py
+python research/evaluations/rtm_repair_memobindraw_score.py
+python research/evaluations/rtm_repair_memobindraw_verify.py
+python research/evaluations/rtm_repair_memobindablate_policy.py
+python research/evaluations/rtm_repair_memobindablate_score.py
+python research/evaluations/rtm_repair_memobindablate_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
