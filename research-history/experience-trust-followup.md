@@ -51889,3 +51889,21 @@ R7516의 전체 결과를 본 뒤 정한 후속 진단이다. R7503에서 원래
 R7478의 원래 이름 질문에서 각 모델의 두 표시 점수 차 t를 가져온다. 각 언어에서 64개 이름 요청에 대해 원하는 이름이 첫 번째일 확률을 sigmoid(λt)로 두고 λ를 0 이상 16 이하에서 맞춘다. 절편 없이 두 이름을 대칭 처리하고 자연로그 손실 합에 λ²/2를 더한 값을 최소화한다. R7506의 원래 이름 질문과 표기된 함수 이름의 대응만 이용해 r을 계산한다. 색 교환이나 실제 함수 결과, 숨은 정답은 판정에 쓰지 않는다. 두 표시를 써서 이름을 묻고 본 질문을 두 표시로 읽는다. 선택할 경우 모델의 두 실행 기록을 제공하고 나머지는 표시된 전표를 복사한다.
 
 네 방향 내부, 같은 크기 학습형 직접, 위치 코사인을 동일 판정으로 비교한다. 항상 복사, 문법 해석 뒤 원래 이름을 무조건 따르는 정책, 그 정책이 기억을 쓴 요청 중 같은 언어별 수만큼 무작위로 남기는 대조가 있다. 무작위 대조는 정해진 개수에 대한 기대값이다. 두 모델 각각 복사와 무작위 대조보다 1%p 이상 높고 무조건 따르는 방식도 넘으며 각 언어에서 항상 복사 이상의 정답률을 요구한다. 기존 이름을 썼을 때 판정 이득이 작았으므로 두 모델 모두 조건을 달성하기는 어려울 것으로 예측한다. 언제 신뢰도를 과대평가했는지 확인하기 위해 실제 선택 횟수, 선택 중 함수 비율, 판정 확률과 실제 비율 차이, 선택한 경우의 실현 손익을 보고한다. 원래 패널의 사후 분석이며 새 독립 자료에서의 전이로 채택하지 않는다.
+
+### R7516 복사 조건을 같게 하면 내부 판독은 752점과 704점이다. 전표만 복사해도 768점이었다
+
+두 요청 유형이 반반이고 함수 답과 전표 값이 독립이어서 항상 복사하면 함수 256점과 전표 512점이다. 출처를 정확히 알려 주면 내부는 Qwen 904점, Gemma 896점까지 올라갔다. 같은 조건에서 학습형 직접은 각각 903점과 888점이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocap_score.py) · [실험 정보](../research/results/rtm-autoresearch-7516-prefix-repair-memocap-score.json) · [원본 배열](../research/results/rtm-autoresearch-7516-prefix-repair-memocap-score.npz)
+
+### R7517 같은 출처 판단을 바꿀 때 얻을 수 있는 이득을 네 정보 조건에서 검산했다
+
+출처를 선택할 때 전표 값과 실제 결과를 보지 않는 조건에서 Qwen은 학습형 직접보다 최대 9점, Gemma는 외부보다 최대 13점만 더 얻을 수 있다. 1,024건에서 2%p 조건은 20.48점이다. 이는 이 패널과 고정된 판독, 공통으로 사용하는 선택 정책에 한정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7517-prefix-repair-memocap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7517-prefix-repair-memocap-verify.npz)
+
+### R7518 이전 문장에서 맞춘 출처 신뢰도에 따라 경험을 보류하는 선택을 고정했다
+
+모델·언어별 R7478의 64개 과거 질문에만 기울기를 맞췄다. R7492의 함수 정확도 0.75를 고정하면 함수일 확률의 기준은 2/3이다. 이 값보다 클 때 과거와 확인을 사용하고 나머지 경우 전표를 복사한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoabstain_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7518-prefix-repair-memoabstain-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7518-prefix-repair-memoabstain-policy.npz)
