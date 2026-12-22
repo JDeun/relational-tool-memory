@@ -13704,6 +13704,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8325-모든-마스크의-질문과-두-응답을-독립적으로-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R8326 한 번의 질문으로 두 가설의 최저 기대 성공률을 최대화했다
+
+[실험 기록](experience-trust-followup.md#r8326-한-번의-질문으로-두-가설의-최저-기대-성공률을-최대화했다)에서 입력과 검증 범위를 확인한다.
+
+## R8327 실제 최저 성적은 가장 가까운 과거를 제외한 대조가 높았다
+
+[실험 기록](experience-trust-followup.md#r8327-실제-최저-성적은-가장-가까운-과거를-제외한-대조가-높았다)에서 입력과 검증 범위를 확인한다.
+
+## R8328 한 질문의 모든 상태와 답에 따른 규칙 배정을 열거했다
+
+[실험 기록](experience-trust-followup.md#r8328-한-질문의-모든-상태와-답에-따른-규칙-배정을-열거했다)에서 입력과 검증 범위를 확인한다.
+
+## R8329 한 번만 질문하는 두 전략의 혼합 비율을 계산했다
+
+[실험 기록](experience-trust-followup.md#r8329-한-번만-질문하는-두-전략의-혼합-비율을-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8330 모형에서 보장하는 최저 기대값이 높아져도 실제 성적은 부족했다
+
+[실험 기록](experience-trust-followup.md#r8330-모형에서-보장하는-최저-기대값이-높아져도-실제-성적은-부족했다)에서 입력과 검증 범위를 확인한다.
+
+## R8331 쌍대 최적값과 실제 관측의 차이를 구분했다
+
+[실험 기록](experience-trust-followup.md#r8331-쌍대-최적값과-실제-관측의-차이를-구분했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17425,6 +17449,12 @@ python research/evaluations/rtm_repair_memotimeact_verify.py
 python research/evaluations/rtm_repair_memotimeomit_policy.py
 python research/evaluations/rtm_repair_memotimeomit_score.py
 python research/evaluations/rtm_repair_memotimeomit_verify.py
+python research/evaluations/rtm_repair_memotimehedge_policy.py
+python research/evaluations/rtm_repair_memotimehedge_score.py
+python research/evaluations/rtm_repair_memotimehedge_verify.py
+python research/evaluations/rtm_repair_memotimemix_policy.py
+python research/evaluations/rtm_repair_memotimemix_score.py
+python research/evaluations/rtm_repair_memotimemix_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

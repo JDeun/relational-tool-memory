@@ -6,8 +6,8 @@ from rtm_repair_memotimehedge_score import evaluate, observed
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8330, "score")
-LOCK = "CHECK8329"
-COMMIT = "LOCKHEAD"
+LOCK = "b7013d8029a9917a11c3ae1611d2cae2705b12a2d05a830a269f8696bd34cce6"
+COMMIT = "aca587eac35156ea40bbac6b80dcacc0cc38d67c"
 
 
 def report():

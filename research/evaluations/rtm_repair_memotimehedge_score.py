@@ -8,9 +8,9 @@ from rtm_repair_memopair_support import table
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8327, "score")
-LOCK = "CHECK8326"
-SECOND = "CHECK8329"
-COMMIT = "LOCKHEAD"
+LOCK = "e5560b92e2b699a25f88720f0cbbe62f85e5709431505e494ada14c29a5add17"
+SECOND = "b7013d8029a9917a11c3ae1611d2cae2705b12a2d05a830a269f8696bd34cce6"
+COMMIT = "aca587eac35156ea40bbac6b80dcacc0cc38d67c"
 
 
 def evaluate(success, group, seed):

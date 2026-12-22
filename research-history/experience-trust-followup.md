@@ -58603,3 +58603,39 @@ GB10에서 188.39초가 걸렸다. 두 모델 모두 512개 입력에 응답 0, 
 비트 표로 규칙을 복원하고 실제 한 번의 확인 결과와 대조했다. 두 칸과 세 칸 모두를 통과한 방법은 없었다. 여덟 원래 규칙과 모든 마스크를 열거하면 두 칸 손상에서 단독 최근접은 32건 모두 참이고, 세 칸 손상에서 단독 최근접은 192건 모두 거짓이다. 이것은 실험용 규칙 집합의 성질이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotimeomit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8325-prefix-repair-memotimeomit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8325-prefix-repair-memotimeomit-verify.npz)
+
+### R8326 한 번의 질문으로 두 가설의 최저 기대 성공률을 최대화했다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/df5b63a5c9a1de49215a75411e24b86127cb125e)대로 가장 가까운 기록을 포함하고 제외한 두 확률 분포를 만들었다. 서로 다른 두 규칙을 선택하고 예측이 다른 상태 한 곳을 질문하면 답에 따라 한 규칙을 고를 수 있다. [결정적 질문과 무작위 질문의 예측](https://github.com/JDeun/relational-tool-memory/commit/aca587eac35156ea40bbac6b80dcacc0cc38d67c)을 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimehedge_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8326-prefix-repair-memotimehedge-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8326-prefix-repair-memotimehedge-policy.npz)
+
+### R8327 실제 최저 성적은 가장 가까운 과거를 제외한 대조가 높았다
+
+손상 0~4개에서 최저 성적은 후보가 Qwen 49.97%, Gemma 47.80%였고, 기존 질문을 유지하고 마지막에 가장 가까운 기록을 제외한 방식은 60.66%, 64.34%였다. 5개 조건 동일 가중 평균에서 최고 대조 대비 차이는 −2.20·+0.43%p였다. 두 모델 모두 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimehedge_score.py) · [실험 정보](../research/results/rtm-autoresearch-8327-prefix-repair-memotimehedge-score.json) · [원본 배열](../research/results/rtm-autoresearch-8327-prefix-repair-memotimehedge-score.npz)
+
+### R8328 한 질문의 모든 상태와 답에 따른 규칙 배정을 열거했다
+
+8가지 상태에서 각각 16가지 배정을 열거해 28가지 규칙쌍으로 구한 질문과 대조했다. 동점 처리와 두 응답에 해당하는 규칙이 일치했다. 확인하지 않은 일곱 상태의 동시 성공 여부도 참 규칙이 후보 쌍에 있는지로 다시 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimehedge_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8328-prefix-repair-memotimehedge-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8328-prefix-repair-memotimehedge-verify.npz)
+
+### R8329 한 번만 질문하는 두 전략의 혼합 비율을 계산했다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/7e7d5a4ff0fee84d21a5ce8160d8bcccf1e5cadb)대로 28개 순수 전략과 두 가설의 기대값 차이가 반대인 두 점의 선분에서 양쪽 기대값을 같게 하는 지점을 비교했다. 32,768개 시나리오 중 Qwen 12,124개, Gemma 13,582개에서 두 전략이 선택됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimemix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8329-prefix-repair-memotimemix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8329-prefix-repair-memotimemix-policy.npz)
+
+### R8330 모형에서 보장하는 최저 기대값이 높아져도 실제 성적은 부족했다
+
+각 순수 전략의 실제 확인으로 얻은 0·1 성공을 사전에 정한 확률로 가중했다. 다섯 손상 조건 중 최저는 50.61·49.36%, 동일 가중 평균은 59.41·63.57%였다. 최고 대조보다 각각 10.05·14.98%p, 4.40·3.05%p 낮았다. 두 질문의 답을 동시에 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimemix_score.py) · [실험 정보](../research/results/rtm-autoresearch-8330-prefix-repair-memotimemix-score.json) · [원본 배열](../research/results/rtm-autoresearch-8330-prefix-repair-memotimemix-score.npz)
+
+### R8331 쌍대 최적값과 실제 관측의 차이를 구분했다
+
+전 시나리오에서 혼합 전략의 최저 모형 기대값을 독립적으로 상계했다. 최대 오차는 1.34×10⁻¹⁵ 이하였다. 결정적 전략 대비 모형상 개선 평균은 +1.30·+1.91%p였다. [사후 분석](../research/evaluations/rtm_repair_memotimemix_detail.py)에서 무오류 상태조차 두 가설의 기대값 범위와 실제 성공률 사이에 큰 차이가 있었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimemix_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8331-prefix-repair-memotimemix-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8331-prefix-repair-memotimemix-verify.npz)
