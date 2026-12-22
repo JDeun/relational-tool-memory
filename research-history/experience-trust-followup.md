@@ -56163,3 +56163,9 @@ Qwen3.5-0.8B-Base와 Gemma 4 E2B를 동결한다. 비교 조건은 확인 값 �
 형식이 맞는 비율, 실제 정책 승인, 승인과 과제 목표를 모두 만족한 비율을 별도로 보고한다. 최신 관측을 직접 해석해 요청을 조립하는 대조도 같은 확인 한 건을 받는다. 그 대조는 이 결정적 정책에서 100%를 예상한다. 이 경우 이 과제의 정확도만으로 내부 우위를 얻을 수 없다. 캡처와 모델 본체 연산은 추가 비용이다. 모델끼리 같은 생성 상한을 두고 실제 시간과 토큰 수를 기록한다.
 
 두 번째 과제에서 같은 과거에 대해 확인 결과만 달라진 쌍을 비교한다. 차단 조건에서 입력과 생성이 같아야 한다. 내부 교체 후 첫 토큰의 전체 로짓 중 최대 차이가 0.001을 넘는 쌍이 각 모델 16개 중 12개 이상이면 신호 경로가 있는 것으로 판정한다. 별도로 양쪽 상황의 수량을 모두 맞힌 쌍이 각 16개 중 8개 이상이고, 양 모델 두 과제 각각에서 차단보다 4건 이상 더 맞히며 본문 표시보다 1건 넘게 낮지 않아야 다음 검증 후보로 삼는다. 원래 잔차로 대체한 대조의 최대 로짓 차이는 0.003 이하여야 한다. 공개 접두사에서 구문을 유지하는 문제와 수량을 맞히는 문제 모두 어려울 수 있다. 앞쪽 슬롯의 영향은 관찰되더라도 실제 과제 기준은 미달할 것으로 예상한다. 32건은 서로 독립된 32개 도구가 아니다.
+
+### R8023 지역별 도구의 두 확인 결과와 실제로 채울 인자를 고정했다
+
+[지역 정책](../research/evaluations/rtm_repair_memolane_env.py)의 SQLite와 JSON Schema 검사를 프로세스 안에서 호출해 과거 선호 경로와 현재 반대 경로의 승인 여부를 기록했다. 정책 전환 전후를 교차한 32건에서 현재 확인 결과를 가리면 같은 과거를 가진 쌍의 모델 입력이 같다. [공개 결과를 이용한 직접 결정](../research/evaluations/rtm_repair_memolane_cases.py)은 두 과제 모두 해결할 수 있다. [앞쪽 위치 교체](../research/evaluations/rtm_repair_memolane_layer.py)와 [전체 어휘 생성](../research/evaluations/rtm_repair_memolane_generate.py)의 합성 검사를 통과했다. 실제 모델 원본은 목표 정답과 대조하기 전에 고정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolane_data.py) · [실험 정보](../research/results/rtm-autoresearch-8023-prefix-repair-memolane-data.json) · [원본 배열](../research/results/rtm-autoresearch-8023-prefix-repair-memolane-data.npz)
