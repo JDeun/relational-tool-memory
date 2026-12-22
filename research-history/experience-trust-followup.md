@@ -57039,3 +57039,15 @@ R8135의 하한이 판정선에서 약 0.000015 모자랐다. 앞선 결과와 �
 새 524,288개 집단에서 여덟 기록원의 표시와 오류 빈도, 두 가설 아래의 성향 확률과 공통 가설의 확률을 기록했다. 앞선 표본을 사용하지 않았다. 검정 대상은 추가 확인 전 두 조건 평균 초과 손실 하나다.
 
 [계산 코드](../research/evaluations/rtm_repair_memooriginrepeat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8137-prefix-repair-memooriginrepeat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8137-prefix-repair-memooriginrepeat-policy.npz)
+
+### R8138 네 건 조건의 독립 시험에서 평균 초과 손실의 99% 하한이 0.01을 넘었다
+
+동일 가중 평균은 0.012488, 양측 99% 구간은 0.010834~0.014142였다. 같은 과거 네 건과 자기 기록원의 현재 보고만 볼 때 최적 혼합도 평균에서 허용치를 넘는다는 근거다. 조건을 안다고 가정한 두 방식과의 손실 차이가 양쪽 모두 0.01 이하면 평균도 그 이하여야 한다. 이 생성 모형에서 두 조건을 동시에 충족하려면 정보 범위를 바꾸는 방안을 검토할 이유가 생겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memooriginrepeat_score.py) · [실험 정보](../research/results/rtm-autoresearch-8138-prefix-repair-memooriginrepeat-score.json) · [원본 배열](../research/results/rtm-autoresearch-8138-prefix-repair-memooriginrepeat-score.npz)
+
+### R8139 같은 새 표본을 직접 확률 계산으로 대조했다
+
+524,288개 집단의 과거 빈도에서 출처 가설과 성향 확률을 계산하고 현재 사건 64가지의 조건부 로그 확률을 합산해 표본별 값과 구간을 대조했다. 두 구현은 같은 표본에 대한 검산이다. 앞선 보류 판정은 유지한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memooriginrepeat_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8139-prefix-repair-memooriginrepeat-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8139-prefix-repair-memooriginrepeat-verify.npz)
