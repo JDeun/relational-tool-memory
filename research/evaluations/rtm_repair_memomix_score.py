@@ -7,8 +7,8 @@ from rtm_repair_memoretrust_score import adjusted
 from rtm_repair_memoreviseorder_policy import RATES, law
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7990"
-COMMIT = "COMMIT7990"
+LOCK = "9fe1784a3b82891261ec5c0e8893e7b2b8845b181b4300232bd35079dee81997"
+COMMIT = "56623a7624c191d5e99c6ccd138329960b325d95"
 DEST = p.file(7991, "score")
 
 

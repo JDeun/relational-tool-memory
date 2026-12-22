@@ -38,6 +38,25 @@
 
 이 계산은 실제 선택기가 모르는 도구별 두 구현의 반환값과 정답 분포를 사용한다. 세 후보를 벗어나 임의의 답도 낼 수 있다면 같은 관측에서 상한은 83.95%다. 세 후보 안에서 정답까지 알려주는 경우와는 조건이 다르다. 이번 상한은 이 자료와 고정한 판독에만 적용된다. 직접 계산의 상한도 비슷하므로 내부 RTM의 고유 이득은 아직 입증되지 않았다.
 
+## 재확인 뒤 기존 예측과 새 예측을 섞으면 어떨까?
+
+별도 탐색 시험에서는 두 자료에 기록된 모델 판독을 다시 썼다. 어느 기록을 재확인할지 균등하게 정해 한 번 호출하고, 이전 기록과 바뀐 기록을 각각 판독할 수 있게 했다. 모델 입력에도 기록이 포함되므로 문맥과 내부 기억이 함께 변한다. 이 시험에서 섞은 대상은 모델이 두 답에 준 점수의 차이다.
+
+기존 출처와 새 출처에서 과거 12건 중 오류가 각각 i건과 k건이면 기존 판독에 (13−i)(k+1), 새 판독에 (i+1)(13−k)의 비중을 주고 합이 1이 되게 조정했다. 새 출처 오류율 0%, 10%, 25%, 45%에 같은 비중을 줬다. 아래 수치는 각 자료 16개 분야의 평균이다.
+
+| 자료와 모델 | 신뢰도 가중 | 오류가 더 적을 때만 교체 | 반반 결합 | 항상 교체 | 기존 판정 유지 |
+|---|---:|---:|---:|---:|---:|
+| R7966 Qwen | 66.35% | 66.72% | 65.18% | 64.62% | 65.77% |
+| R7966 Gemma | 66.85% | 66.88% | 66.00% | 64.79% | 65.81% |
+| R7981 Qwen | 63.72% | 63.89% | 62.83% | 62.01% | 63.49% |
+| R7981 Gemma | 63.86% | 63.83% | 63.12% | 62.02% | 63.25% |
+
+- 신뢰도 가중 결합은 항상 교체보다 1.71~2.06%p, 반반 결합보다 0.74~1.17%p 높았다. 16개 비교를 보정한 p값이 모두 0.012 이하였다. 오류 수만 비교한 교체 규칙 대비 차이는 −0.37~+0.03%p였고 보정 p값은 모두 0.19 이상이었다. 가중 결합은 채택하지 않았다.
+- R7981에서 새 출처가 완전히 정확하면 항상 교체가 기존 유지보다 Qwen 2.03%p, Gemma 2.36%p 높았다. 새 출처 오류율이 45%면 각각 5.87%p, 5.73%p 낮았다. 이때 신뢰도 가중 결합도 기존 유지보다 0.50%p, 0.35%p 낮았다. 모의한 오류율을 실제 운영의 판단 경계로 쓸 수는 없다.
+- 통합 관계 경로를 끄면 R7981에서 Qwen 8.20%p, Gemma 3.03%p 낮아졌다. 반면 가중 결합의 전체 점수는 30개 직접 계산 등 대조 조합 중 최고보다 각각 0.14%p, 1.26%p 낮았다. 모델이 이 경로를 쓰는 것과 그 방식이 다른 해법을 능가하는 것은 구분해야 한다.
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/d4d2baffaf26425875a263437ca66762acdc48a5) · [판정 고정](../research-history/experience-trust-followup.md#r7990-재확인-전후-판독을-결합하는-다섯-규칙-고정) · [점수](../research-history/experience-trust-followup.md#r7991-신뢰도-가중-결합과-감사-횟수만으로-교체하는-방식의-비교) · [검산](../research-history/experience-trust-followup.md#r7992-두-자료의-재확인-판정을-정수-이항계수로-검산했다)
+
 ## 재현과 한계
 
 두 모델 모두 실제 쓰기와 양방향 정정 복원을 확인했다. 복원 최대 오차는 0.000027 이하였다. 재사용한 일반 문장 120개에서 각 조건별 평균 KL은 0.0008 nat 미만이었고 최상위 토큰 변경률은 최대 2.5%였다. 이 검사는 자유형 응답 품질이나 실제 고객 환경을 다루지 않는다.
@@ -46,10 +65,10 @@
 
 [학습](../research-history/experience-trust-followup.md#r7978-과거와-최근의-쓰기를-선택할-회귀식-고정) · [개발](../research-history/experience-trust-followup.md#r7979-개별-쓰기-선택의-개발-자료-결과) · [새 도구](../research-history/experience-trust-followup.md#r7981-쓰기-선택의-독립-시험-자료-고정) · [Qwen](../research-history/experience-trust-followup.md#r7982-qwen에서-개별-쓰기와-일반-문장-제어값-수집) · [Gemma](../research-history/experience-trust-followup.md#r7983-gemma에서-같은-선택과-복원-조건-수집) · [예측](../research-history/experience-trust-followup.md#r7984-새-도구의-차단-선택과-판독-고정) · [채점](../research-history/experience-trust-followup.md#r7985-새-도구에서-선택-차단의-이득이-재현되지-않았다) · [독립 검산](../research-history/experience-trust-followup.md#r7986-실제-반환값과-선택-판정을-다시-검산했다) · [상한](../research-history/experience-trust-followup.md#r7988-세-후보를-잘-고르면-더-높은-점수가-가능한-범위다) · [상한 검산](../research-history/experience-trust-followup.md#r7989-정수-가중치와-반환값-쌍으로-상한을-검산했다)
 
-저장소 루트의 연구 환경에서 저장된 모델 실행 두 건을 검증하고 나머지 열 건을 다시 계산한다. 모델을 재실행하려면 [실험별 명령](../research-history/carry-memory.md#저장한-자료로-재현)에서 R7982와 R7983의 별도 출력 경로를 사용한다.
+저장소 루트의 연구 환경에서 저장된 모델 실행 두 건을 검증하고 나머지 열세 건을 다시 계산한다. 모델을 재실행하려면 [실험별 명령](../research-history/carry-memory.md#저장한-자료로-재현)에서 R7982와 R7983의 별도 출력 경로를 사용한다.
 
 ```bash
 export PYTHONPATH=.:tests:research/runtime:research/evaluations OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
-python research/evaluations/rtm_repair_reproduce.py --jobs 3 --first 7978 --last 7989
+python research/evaluations/rtm_repair_reproduce.py --jobs 3 --first 7978 --last 7992
 python research/evaluations/rtm_repair_memogatecoverage.py
 ```
