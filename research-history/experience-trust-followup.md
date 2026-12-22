@@ -57133,3 +57133,15 @@ Gemma 4 E2B의 가중치를 고정했다. 북부 512행의 학습 예시와 남�
 8,192개 사례에서 두 서비스의 7개 승인 원본과 두 가지 격리된 변경의 시험 요청 응답을 별도로 저장했다. 32,768회의 로컬 R436 검사는 원본 확인 두 가지와 가상 환경에서 한 서비스만 바꾼 개입 두 가지다. 선택기는 과거와 현재 보고로 산출한 네 상태 확률을 받고, 첫 확인을 정한 뒤 응답을 받아 두 번째 대상을 정한다. 각 방식에는 두 응답만 공개했다. 서비스 변화가 시험 요청에 전달되는 구조는 모의했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolinkprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8149-prefix-repair-memolinkprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8149-prefix-repair-memolinkprobe-policy.npz)
+
+### R8150 관계와 원본을 골라 확인하면 고정 조합보다 좋아졌지만 두 단계 계획의 추가 이득은 작았다
+
+8,192개 사례 중 두 상태를 모두 맞힌 횟수는 무확인 5,555회, 두 원본 확인 6,501회, 고정 조합 최고 6,607회, 즉시 이득 7,241회, 두 단계 계획 7,243회였다. 두 단계 계획과 고정 최고 차이는 +7.76%p (95% 구간 +6.80~+8.36), 즉시 이득과의 차이는 +0.024%p (−0.122~+0.183)로 사전 개선 기준에 미달했다. 확인 전부터 두 번 확인 후까지 오답 1,912건이 정답으로 바뀌고 정답 224건을 잃었다. 첫 답이 달라지면 두 번째 대상을 바꾸는 경우는 8,068건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-8150-prefix-repair-memolinkprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-8150-prefix-repair-memolinkprobe-score.npz)
+
+### R8151 첫 응답별로 두 번째 확인을 달리하는 계획 36개를 열거해 대조했다
+
+과거 오류에서 상태 확률을 다시 계산하고 변화 네 가지와 적용 관계 세 가지에서 첫 확인과 두 가지 응답에 대한 후속 선택을 검산했다. 시점별 추정과 응답, 실제 상태별 결과, 정정의 순효과와 서비스 단위 재표집 구간이 일치했다. 두 번이란 선택기 한 개가 볼 수 있는 검사 횟수다. 전체 실험에서는 모든 대안을 검산할 수 있게 잠재 응답 네 가지를 만들었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8151-prefix-repair-memolinkprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8151-prefix-repair-memolinkprobe-verify.npz)

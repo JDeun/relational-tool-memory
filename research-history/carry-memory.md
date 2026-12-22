@@ -12980,6 +12980,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8149-두-번의-확인으로-기록-오류와-적용-관계의-변화를-구별하는-시험을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8150 관계와 원본을 골라 확인하면 고정 조합보다 좋아졌지만 두 단계 계획의 추가 이득은 작았다
+
+[실험 기록](experience-trust-followup.md#r8150-관계와-원본을-골라-확인하면-고정-조합보다-좋아졌지만-두-단계-계획의-추가-이득은-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R8151 첫 응답별로 두 번째 확인을 달리하는 계획 36개를 열거해 대조했다
+
+[실험 기록](experience-trust-followup.md#r8151-첫-응답별로-두-번째-확인을-달리하는-계획-36개를-열거해-대조했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16520,6 +16528,8 @@ python research/evaluations/rtm_repair_memooriginuse_score.py
 python research/evaluations/rtm_repair_memooriginuse_verify.py
 python research/evaluations/rtm_repair_memointentpair_data.py
 python research/evaluations/rtm_repair_memolinkprobe_policy.py
+python research/evaluations/rtm_repair_memolinkprobe_score.py
+python research/evaluations/rtm_repair_memolinkprobe_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
