@@ -14,7 +14,23 @@ class Net(Tiny):
         return SimpleNamespace(logits=self.lm_head(h.mean(1, keepdim=True)))
 
 
+class Shared(Net):
+    def forward(self, input_ids, logits_to_keep, **kw):
+        self.keep = logits_to_keep
+        if logits_to_keep != input_ids.shape[1]:
+            raise AssertionError("Full sentence states required at shared layers")
+        return super().forward(input_ids, **kw)
+
+
 class TextTest(unittest.TestCase):
+    def test_shared_kv(self):
+        net = Shared().eval()
+        net.model.language_model.first_kv_shared_layer_idx = 1
+        a = extract(net, Char(), ["ABC", "definitely"], "cpu")
+        self.assertGreater(net.keep, 1)
+        b = extract(net, Char(), ["ABC"], "cpu")
+        np.testing.assert_allclose(a[:1], b, atol=1e-6)
+
     def test_causal(self):
         net = Net().eval()
         a = extract(net, Char(), ["ABC", "definitely"], "cpu")

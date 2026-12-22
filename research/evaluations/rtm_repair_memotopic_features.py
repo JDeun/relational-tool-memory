@@ -54,7 +54,14 @@ def extract(net, tok, texts, device):
                     layers[j].register_forward_pre_hook(before, with_kwargs=True)
                 )
             stack.enter_context(layers[-1].register_forward_hook(after))
-            net(input_ids=ids, use_cache=False, logits_to_keep=1)
+            # Gemma may slice the last shared-KV layers to logits_to_keep.
+            # The registered means need all token states, even at those layers.
+            keep = (
+                size
+                if hasattr(net.model.language_model, "first_kv_shared_layer_idx")
+                else 1
+            )
+            net(input_ids=ids, use_cache=False, logits_to_keep=keep)
         if len(states) != 5:
             raise ValueError("Incomplete feature taps")
         vectors.append(normalize(torch.stack(states, 1), dim=-1).cpu().numpy())
