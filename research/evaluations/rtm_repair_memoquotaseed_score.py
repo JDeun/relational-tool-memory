@@ -6,8 +6,8 @@ import rtm_repair_memoquotaseed_data as p
 import rtm_repair_memoquotause_score as history
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8074"
-COMMIT = "COMMIT8074"
+LOCK = "81896f424174bf49f681452dda47fcd317a2eaeb82cbe6bca90a42ee8f47ecde"
+COMMIT = "e19f2a07ae61d7fa65a80de3975da7db62d76186"
 DEST = p.file(8075, "score")
 
 

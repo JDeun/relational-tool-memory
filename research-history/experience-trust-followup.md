@@ -56603,3 +56603,27 @@ R8074를 채점하기 전에 추가 설계를 고정한다. R8081의 시점 효�
 독립 시드로 공개 입력과 시간 순서를 다시 구성했다. 동결한 12개 조합의 내부 쓰기, 두 백본의 쓰기 제거 및 직접 계산의 개별 행동을 봉인했다. 쓰기 제거는 같은 전송과 선호 경로에서 초기값이나 학습 순서에 관계없이 동일했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoquotapanel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8083-prefix-repair-memoquotapanel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8083-prefix-repair-memoquotapanel-policy.npz)
+
+### R8075 공개 입력이 같은 사례를 묶은 효과는 초기값에 따라 달랐다
+
+Gemma의 세 쌍에서 수량 배치 변경의 가중 정답률 차이는 +7.03%p, +14.06%p, 0%p였다. 두 조건을 모두 통과한 그룹은 각각 3개, 2개, 0개라서 첫 시드만 개선 기준을 충족했다. Qwen은 0%p, +2.34%p, 0%p로 모두 미달했다. 이전 93.75%는 두 모델의 새 초기값에서 재현되지 않았다. 직접 계산은 여전히 93.75%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaseed_score.py) · [실험 정보](../research/results/rtm-autoresearch-8075-prefix-repair-memoquotaseed-score.json) · [원본 배열](../research/results/rtm-autoresearch-8075-prefix-repair-memoquotaseed-score.npz)
+
+### R8076 시드별 학습 순서와 조건부 선택을 별도 계수로 검산했다
+
+북부 빈도표와 남부 1/256 단위 질량을 다시 구하고 공개 입력이 같은 행의 선택 및 과거 반전 결과를 대조했다. 명확한 32건에서는 12개 조합 모두 과거 반전으로 선택이 바뀌지 않았다. 모호한 32건은 묶은 순서에서 Gemma 28·24·4건, Qwen 0·4·0건이 바뀌었다. 모든 조합에서 정정 후 64건 모두 원래 선택으로 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaseed_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8076-prefix-repair-memoquotaseed-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8076-prefix-repair-memoquotaseed-verify.npz)
+
+### R8084 확인 시점의 수치 기준을 새 초기화 표본에서 넘긴 조합은 없었다
+
+새 환경 128개에서 묶음 학습 Gemma의 직전 확인과 보류를 함께 쓴 정답률은 85.00%, 83.91%, 76.09%였다. 처음 두 시드에서 직후 확인보다 +2.85%p와 +2.95%p, 전환 직후에는 +10.58%p와 +10.64%p였지만 직전 전송별 최신 응답 사용보다 각각 0.12%p와 0.05%p 낮았다. 세 번째는 시점 이득이 +0.49%p였다. Qwen의 이득은 두 순서의 여섯 조합에서 모두 1%p 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotapanel_score.py) · [실험 정보](../research/results/rtm-autoresearch-8084-prefix-repair-memoquotapanel-score.json) · [원본 배열](../research/results/rtm-autoresearch-8084-prefix-repair-memoquotapanel-score.npz)
+
+### R8085 동일한 확인과 공개 관측을 받는 직접 계산까지 대조했다
+
+여섯 직접 계산과 12개 내부 조합의 개별 선택을 점검했다. 쓰기 제거는 Qwen 0%, Gemma 18.57%였다. 직전 보류 직접 계산은 86.69%, 베이즈 방향 직접 계산은 87.23%로 두 모델의 모든 조합보다 높았다. 내부 우위로 채택할 후보가 없었다. 이 시험은 동일한 두 전송·과제와 서로 다른 시드의 모의 환경을 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotapanel_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8085-prefix-repair-memoquotapanel-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8085-prefix-repair-memoquotapanel-verify.npz)
