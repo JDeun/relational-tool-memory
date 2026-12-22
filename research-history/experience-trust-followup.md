@@ -53757,3 +53757,15 @@ R7732의 추정기와 원인 두 가지는 고정한다. 두 시점마다 한 �
 경로당 관측 수는 64개로 유지하면서 직전 확인 후 두 시점이 지나는 횟수를 15회에서 8회로 줄였다. 세 가지 기존 변경률과 세 가지 추가 변경률에 총 24,576개의 새 경로를 사용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memosparse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7734-prefix-repair-memosparse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7734-prefix-repair-memosparse-policy.npz)
+
+### R7735 간격 변경을 줄여도 홀수 확인 대비 2%p 목표 미달
+
+고정된 원인에서 기존 변경률의 이득은 1.85%p, 추가 변경률은 1.24%p였다. 원인이 바뀐 뒤 과거 판단을 약화하면 같은 관측을 하고 약화하지 않았을 때보다 각각 3.79%p와 2.38%p 높았다. 새 일정을 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosparse_score.py) · [실험 정보](../research/results/rtm-autoresearch-7735-prefix-repair-memosparse-score.json) · [원본 배열](../research/results/rtm-autoresearch-7735-prefix-repair-memosparse-score.npz)
+
+### R7736 기존 및 새 변경률에서 확인 시점과 경과 구간의 판정 검산
+
+세 고유값 종류로 확인 사이의 전이 확률을 구해 보관값과 반전 여부, 관계와 기록 복원, 답변 판독을 재현했다. [종합 결과와 상한 해석](../docs/verification-timing.md) · [선택 일치와 전환 뒤 답변 점수 재계산](../research/evaluations/rtm_repair_memoselective_recap.py)
+
+[계산 코드](../research/evaluations/rtm_repair_memosparse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7736-prefix-repair-memosparse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7736-prefix-repair-memosparse-verify.npz)

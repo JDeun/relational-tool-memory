@@ -6,8 +6,8 @@ from rtm_repair_memogap_score import expected_oracle
 from rtm_repair_memopairgoal_score import decode, interval
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7734"
-COMMIT = "COMMIT7734"
+LOCK = "287b35d3702a8ba6a93063aaef338bc8281834f467061bb7ab463a07b71a351e"
+COMMIT = "79c8b458b51227ba2ae9f6c89112532865f3cbad"
 DEST = p.file(7735, "score")
 
 
