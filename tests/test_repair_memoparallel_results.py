@@ -48,3 +48,21 @@ class Trust(unittest.TestCase):
         for k in ("runs", "groups", "names", "testText", "general"):
             np.testing.assert_array_equal(a[k], b[k])
         same(a["testKey"][..., :19], b["testKey"])
+
+    def test_confirmation(self):
+        validate(self, 7934)
+        a, b = get(7918), get(7930)
+        self.assertFalse(set(a["testText"].flat) & set(b["testText"].flat))
+        self.assertFalse(set(a["runs"][..., 0].flat) & set(b["runs"][..., 0].flat))
+        for k in ("trainTrust", "trainMass", "trainKey", "profiles", "general"):
+            np.testing.assert_array_equal(a[k], b[k])
+        for k in ("mix", "rates", "coef"):
+            np.testing.assert_array_equal(get(7921)[k], get(7933)[k])
+        for n in (7931, 7932):
+            x, y = get(n - 12), get(n)
+            self.assertTrue("loss" in x and "loss" not in y)
+            self.assertFalse("trainTime" in y)
+            names = [k for k in x if "_" in k]
+            self.assertGreater(len(names), 8)
+            for k in names:
+                np.testing.assert_array_equal(x[k], y[k])

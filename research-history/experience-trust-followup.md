@@ -55439,3 +55439,27 @@ R7922에서 내부 모델에 신뢰도 차이를 전달하면 양쪽 오류율�
 학습 행과 신뢰도·정답 질량, 일곱 경로의 계수와 배열을 원본과 대조했다. 수치 라이브러리 차이를 고려해 새 자료 예측에는 R7921에 저장한 릿지 계수를 그대로 사용했고, 같은 학습 자료의 재계산은 허용 오차 안의 일치를 확인하는 데만 썼다. 원래 규칙과 보정 규칙은 이 판정을 공유한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memopersist_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7933-prefix-repair-memopersist-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7933-prefix-repair-memopersist-policy.npz)
+
+### R7934 새 도구에서 중립 기준 대비 향상과 강한 대조 대비 미달
+
+기본 규칙의 정답률은 Qwen 57.94%, Gemma 55.84%다. 같은 내부망에 중립만 주면 각각 55.66%, 54.76%다. 네 비교 보정 p값은 중립 대비 0.00781·0.18750, 신뢰도 없는 재훈련 대비 두 모델 모두 0.99609다. 동일한 정보를 사용하는 릿지는 58.78%였다. 두 모델 모두 신뢰도 및 내부 우위 채택 기준 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersist_score.py) · [실험 정보](../research/results/rtm-autoresearch-7934-prefix-repair-memopersist-score.json) · [원본 배열](../research/results/rtm-autoresearch-7934-prefix-repair-memopersist-score.npz)
+
+### R7935 새 자료의 정정과 일반 문장 및 판정 검산
+
+세 신뢰도와 양쪽 정정의 표시 쌍 판정이 일치했다. 120개 일반 문장 각각의 두 표시와 세 신뢰도 모두 최상위 토큰이 바뀌지 않았다. 평균 KL 최댓값은 각각 0.000102·0.000342 nat 이하였다. 재현용 점검으로 일반 능력 전체를 평가하지는 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersist_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7935-prefix-repair-memopersist-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7935-prefix-repair-memopersist-verify.npz)
+
+### R7940 판독별 신뢰도 보정은 기존 규칙을 넘는 최소 개선폭 미달
+
+개발 자료로 신뢰도 전달을 보정하면 새 도구에서 Qwen 58.28%, Gemma 55.91%다. 기존 두 건 차이 규칙 대비 +0.343%p·+0.070%p, 보정 p값 0.00781·0.125로 두 모델 모두 0.5%p에 미달했다. 동일하게 보정한 릿지는 58.60%다. 전달 규칙 개선과 내부 우위 모두 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersistcal_score.py) · [실험 정보](../research/results/rtm-autoresearch-7940-prefix-repair-memopersistcal-score.json) · [원본 배열](../research/results/rtm-autoresearch-7940-prefix-repair-memopersistcal-score.npz)
+
+### R7941 169개 이력별 선택과 확정 판정의 독립 검산
+
+개발 판정과 새 판정을 분리하고 큰 정수로 동점 및 각 검증 이력의 선택을 재구성했다. 새 자료의 11개 판독별 분야·환경 정답률과 환경별 보호 조건의 차이가 일치했다. 기존 두 건 규칙과 중립 기준의 값은 R7934와 같다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersistcal_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7941-prefix-repair-memopersistcal-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7941-prefix-repair-memopersistcal-verify.npz)

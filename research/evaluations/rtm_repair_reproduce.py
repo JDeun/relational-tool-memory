@@ -1,7 +1,10 @@
-"""Read-only replay of R6879–7917 from the 155 frozen backbone captures."""
+"""Read-only replay of R6879–7941 from the 159 frozen backbone captures."""
 
+import argparse
 import json
+from concurrent.futures import ProcessPoolExecutor
 from importlib import import_module
+from multiprocessing import get_context
 
 import numpy as np
 import rtm_regex_alert as io
@@ -279,6 +282,12 @@ ROUNDS = (
     ("memomasknumskip", ("policy", "score", "verify")),
     ("memomasknumshift", ("policy", "score", "verify")),
     ("memomasknumbound", ("policy", "score", "verify")),
+    ("memoparallel", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("memoparalleldecay", ("policy", "score", "verify")),
+    ("memoparallelvalue", ("policy", "score", "verify")),
+    ("memopersist", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("memopersistregret", ("policy", "score", "verify")),
+    ("memopersistcal", ("policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -436,6 +445,10 @@ CAPTURES = {
     7884,
     7901,
     7902,
+    7919,
+    7920,
+    7931,
+    7932,
 }
 
 
@@ -455,25 +468,59 @@ def compare(saved, computed):
             np.testing.assert_array_equal(x, expected, err_msg=key)
 
 
-def replay():
-    items = ((family, label) for family, names in ROUNDS for label in names)
-    for n, (family, label) in enumerate(items, 6879):
-        p = io.ROOT / f"rtm-autoresearch-{n}-prefix-repair-{family}-{label}.json"
-        saved = io.load(p, PINS[n])
-        meta = json.loads(p.read_text())
-        if meta["run"] != n or not set(meta["sources"]).issubset(PINS.values()):
-            raise ValueError(f"Incorrect source for R{n}")
-        if n in CAPTURES:
-            print(n, "verified saved model capture", len(saved))
-            continue
-        module = import_module(f"rtm_repair_{family}_{label}")
-        info, computed = module.report()
-        stored = {k: v for k, v in meta.items() if k != "raw"}
-        if stored != json.loads(json.dumps(info, allow_nan=False)):
-            raise ValueError(f"R{n} metadata differs")
-        compare(saved, computed)
-        print(n, "recomputed", len(saved))
+def _verify(item):
+    n, family, label = item
+    p = io.ROOT / f"rtm-autoresearch-{n}-prefix-repair-{family}-{label}.json"
+    saved = io.load(p, PINS[n])
+    meta = json.loads(p.read_text())
+    if meta["run"] != n or not set(meta["sources"]).issubset(PINS.values()):
+        raise ValueError(f"Incorrect source for R{n}")
+    if n in CAPTURES:
+        return n, "verified saved model capture", len(saved)
+    module = import_module(f"rtm_repair_{family}_{label}")
+    info, computed = module.report()
+    stored = {k: v for k, v in meta.items() if k != "raw"}
+    if stored != json.loads(json.dumps(info, allow_nan=False)):
+        raise ValueError(f"R{n} metadata differs")
+    compare(saved, computed)
+    return n, "recomputed", len(saved)
+
+
+def select(first=None, last=None):
+    entries = [(family, label) for family, names in ROUNDS for label in names]
+    start = 6879
+    stop = start + len(entries) - 1
+    first = start if first is None else first
+    last = stop if last is None else last
+    if not start <= first <= last <= stop:
+        raise ValueError(f"Expected a nonempty interval in R{start}–{stop}")
+    return [(n, *entries[n - start]) for n in range(first, last + 1)]
+
+
+def replay(first=None, last=None, jobs=1):
+    """Compare against frozen inputs in isolation and report in round order."""
+    if jobs < 1:
+        raise ValueError("Expected a positive worker count")
+    entries = select(first, last)
+    if jobs == 1 or len(entries) == 1:
+        for entry in entries:
+            print(*_verify(entry), flush=True)
+        return
+    # Each report reads its own pinned sources from disk. Only the
+    # run number and label cross the process boundary, never raw arrays.
+    with ProcessPoolExecutor(
+        max_workers=min(jobs, len(entries)), mp_context=get_context("spawn")
+    ) as pool:
+        for row in pool.map(_verify, entries):
+            print(*row, flush=True)
 
 
 if __name__ == "__main__":
-    replay()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--jobs", type=int, default=1, help="Independent CPU processes, default 1"
+    )
+    parser.add_argument("--first", type=int, help="First round to check, inclusive")
+    parser.add_argument("--last", type=int, help="Last round to check, inclusive")
+    options = parser.parse_args()
+    replay(**vars(options))

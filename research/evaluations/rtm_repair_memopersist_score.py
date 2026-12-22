@@ -3,8 +3,8 @@
 import rtm_repair_memoparallel_policy as base
 from rtm_repair_memoparallel_score import evaluate
 
-LOCK = "LOCK7933"
-COMMIT = "COMMIT7933"
+LOCK = "1b16e4943f674c2cabd2a40d8ffe8a42aa42078eb10c4496daca87876b09fc71"
+COMMIT = "9c0d145645501670c25fca40b35b6e0e138e4c8f"
 
 
 def report():
