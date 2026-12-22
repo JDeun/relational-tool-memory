@@ -53519,3 +53519,33 @@ R7672와 R7673에서 학습된 어댑터가 각 도구에서 내는 여섯 특�
 좌우 여섯 증거에 각각 0.5 tanh(16x)를 적용한 뒤 오른쪽에만 답안 방향 부호를 곱한다. 외적 36개에서 절편 없이 오차 제곱합에 계수 제곱합의 0.1배를 더해 최소화한다. 각 백본에서 이전 4,096표시 전체를 쓴다. 주 후보는 기존 교호작용을 모사하고, 대조는 같은 크기로 이전 ±1 정답을 학습, 주 후보에서 기호·위치·수치 간 교차항을 0으로 제거, 같은 채널끼리의 12개 항으로만 처음부터 다시 모사하는 방식이다. 개별 및 관계 증거의 같은 채널끼리는 결합할 수 있다. 64비트 연산에 동점 10⁻¹² 이하는 절반으로 센다.
 
 새 자료에서 모사기의 기존 내부 선택과의 일치율 90% 이상, 두 모델 모두 정확도 하락 1%p 이내, 양 언어의 하락 각각 2%p 이내, 기존 교호작용과 대칭 중 높은 쪽 대비 하락 1%p 이내이면 추가 독립 검증 후보로 둔다. 주 후보와 기존·대칭 각각의 16군 대응 차이에 대한 95% t 구간을 보고한다. 동등성으로 해석하려면 각 구간 하한도 −1%p 이상이어야 한다. 기존 교호작용과 대칭 마진에 대한 설명력, 부호 일치, 두 방향의 오답 교정 비율, 강한 직접 계산과 차이를 보고한다. 낮은 차수로 많은 결정을 재현할 수 있겠지만 모든 모델에서 위 조건을 함께 충족하기 어렵다고 예상한다.
+
+### R7705 Qwen의 부호를 바꾼 편집과 전체 순전파 검사
+
+R7672의 내부와 두 외부 대조 가중치를 그대로 썼다. 각 표시마다 부호 네 가지, 단독, 절반 진폭과 무편집을 계산했다. 64개 표시의 전체 순전파에서 최대 재생 오차는 0.000022 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopolar_run.py) · [실험 정보](../research/results/rtm-autoresearch-7705-prefix-repair-memopolar-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7705-prefix-repair-memopolar-qwen.npz)
+
+### R7706 Gemma의 같은 대조와 무관한 문장 검사
+
+R7673의 가중치를 확인했다. 전체 순전파와의 최대 오차는 0.000070 이하였다. 두 모델 모두 일반 문장 24개에서 무편집 전후와 강제 편집 후의 전체 어휘 분포를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopolar_run.py) · [실험 정보](../research/results/rtm-autoresearch-7706-prefix-repair-memopolar-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7706-prefix-repair-memopolar-gemma.npz)
+
+### R7707 새 과제에서 한 번에 한 표시에 대한 스무 판독 고정
+
+두 모델에서 왼쪽과 오른쪽 기록의 부호를 각각 반전해 검산했다. 열두 교체 뒤 원본을 복원하고 한쪽만 쓴 경우 다른 쪽 버전에 따라 바뀌지 않는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopolar_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7707-prefix-repair-memopolar-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7707-prefix-repair-memopolar-policy.npz)
+
+### R7710 관측에 따라 두 번의 확인 시점을 나눈 결과 고정
+
+도구의 과거 입력에 대한 실제 응답을 재확인하고 49조건 12,544개 모의 경로에서 두 시점마다 정확히 두 번 확인했다. 별도 상태 전이 계산으로 다섯 방법의 선택과 확인 시점이 모두 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairvalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7710-prefix-repair-memopairvalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7710-prefix-repair-memopairvalue-policy.npz)
+
+### R7713 이전 과제의 선택을 모사하는 행렬과 새 예측 고정
+
+이전 내부의 교호작용을 모사하는 36개 계수, 이전 정답을 학습한 계수, 같은 종류의 특징만 곱하는 두 대조를 따로 저장했다. 새 과제에서는 좌우 증거와 답안 방향만으로 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memokernel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7713-prefix-repair-memokernel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7713-prefix-repair-memokernel-policy.npz)

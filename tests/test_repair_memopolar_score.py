@@ -1,0 +1,55 @@
+import unittest
+
+import numpy as np
+import rtm_repair_memopolar_score as s
+
+
+def sample():
+    return {"vote": np.zeros((2, 4, 1024, 20), np.int8)}, [
+        {
+            "injectedTop": np.zeros((3, 24)),
+            "injectedKL": np.zeros((3, 24)),
+            "ordinaryFirst": np.zeros(24),
+            "timing": np.ones((20, 4)),
+        }
+        for _ in range(2)
+    ]
+
+
+class TestSymmetric(unittest.TestCase):
+    def test_success(self):
+        z, r = sample()
+        z["vote"][..., 0] = s.target()
+        y = s.evaluate(z, r)
+        np.testing.assert_array_equal(y["adjusted"], 48 / 65536)
+        self.assertTrue(y["superior"].all())
+        self.assertTrue(y["preserved"].all())
+        z["vote"][..., 10] = s.target()
+        y = s.evaluate(z, r)
+        self.assertTrue(y["retain"].all())
+        self.assertFalse(y["superior"].any())
+
+    def test_interference(self):
+        z, r = sample()
+        r[0]["injectedTop"][2, :2] = 1
+        r[1]["injectedKL"][1] = 0.03
+        y = s.evaluate(z, r)
+        np.testing.assert_array_equal(
+            y["preserved"], [[True, True, False], [True, False, True]]
+        )
+        self.assertFalse(y["superior"].any())
+        np.testing.assert_array_equal(y["adjusted"], 1.0)
+
+    def test_leak(self):
+        z, r = sample()
+        z["vote"][..., 5] = s.target()
+        with self.assertRaises(AssertionError):
+            s.evaluate(z, r)
+
+    def test_flips(self):
+        z, r = sample()
+        z["vote"][..., 0] = s.target()
+        z["vote"][:, :, ::8, 0] = 0
+        y = s.evaluate(z, r)
+        np.testing.assert_array_equal(y["disagree"][:, 0], 0.25)
+        self.assertFalse(y["retain"].any())

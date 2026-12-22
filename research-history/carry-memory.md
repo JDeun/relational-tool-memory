@@ -11220,6 +11220,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7704-양방향-쓰기로-교호작용을-판독할-독립-평가-자료-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7705 Qwen의 부호를 바꾼 편집과 전체 순전파 검사
+
+[실험 기록](experience-trust-followup.md#r7705-qwen의-부호를-바꾼-편집과-전체-순전파-검사)에서 입력과 검증 범위를 확인한다.
+
+## R7706 Gemma의 같은 대조와 무관한 문장 검사
+
+[실험 기록](experience-trust-followup.md#r7706-gemma의-같은-대조와-무관한-문장-검사)에서 입력과 검증 범위를 확인한다.
+
+## R7707 새 과제에서 한 번에 한 표시에 대한 스무 판독 고정
+
+[실험 기록](experience-trust-followup.md#r7707-새-과제에서-한-번에-한-표시에-대한-스무-판독-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7710 관측에 따라 두 번의 확인 시점을 나눈 결과 고정
+
+[실험 기록](experience-trust-followup.md#r7710-관측에-따라-두-번의-확인-시점을-나눈-결과-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7713 이전 과제의 선택을 모사하는 행렬과 새 예측 고정
+
+[실험 기록](experience-trust-followup.md#r7713-이전-과제의-선택을-모사하는-행렬과-새-예측-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14320,6 +14340,11 @@ python research/evaluations/rtm_repair_memoretest_policy.py
 python research/evaluations/rtm_repair_memoretest_score.py
 python research/evaluations/rtm_repair_memoretest_verify.py
 python research/evaluations/rtm_repair_memopolar_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memopolar_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOPOLAR_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memopolar_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPOLAR_GEMMA_OUT"
+python research/evaluations/rtm_repair_memopolar_policy.py
+python research/evaluations/rtm_repair_memopairvalue_policy.py
+python research/evaluations/rtm_repair_memokernel_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
