@@ -10356,6 +10356,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7488-위치-과제-16쌍과-그-밖의-16쌍을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7489 Qwen에서 위치와 배율을 분리한 네 모듈을 학습했다
+
+[실험 기록](experience-trust-followup.md#r7489-qwen에서-위치와-배율을-분리한-네-모듈을-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R7490 Gemma에서 같은 표시와 개입 조건을 기록했다
+
+[실험 기록](experience-trust-followup.md#r7490-gemma에서-같은-표시와-개입-조건을-기록했다)에서 입력과 검증 범위를 확인한다.
+
+## R7491 두 가지 표시 순서와 16개 경로를 정답 대조 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r7491-두-가지-표시-순서와-16개-경로를-정답-대조-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7494 정답 없이 볼 수 있는 두 기록의 모든 조합에서 출처 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7494-정답-없이-볼-수-있는-두-기록의-모든-조합에서-출처-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7497 두 표시의 개별 부호와 쓰기 전후 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7497-두-표시의-개별-부호와-쓰기-전후-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7500 한 도구에서 두 기록이 함께 틀릴 수 있는 범위의 양 끝을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7500-한-도구에서-두-기록이-함께-틀릴-수-있는-범위의-양-끝을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13240,6 +13264,12 @@ python research/evaluations/rtm_repair_memocost_verify.py
 python research/evaluations/rtm_repair_memodelta_score.py
 python research/evaluations/rtm_repair_memodelta_verify.py
 python research/evaluations/rtm_repair_memopos_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memopos_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOPOS_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memopos_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPOS_GEMMA_OUT"
+python research/evaluations/rtm_repair_memopos_policy.py
+python research/evaluations/rtm_repair_memoprior_policy.py
+python research/evaluations/rtm_repair_memolimit_policy.py
+python research/evaluations/rtm_repair_memocouple_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

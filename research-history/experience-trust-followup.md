@@ -51679,3 +51679,39 @@ R7495의 성적을 열기 전에 오류의 독립 가정을 완화한다. 과거
 같은 두 기록이 관측되면 같은 답을 내고 두 세계가 균등하면, 고정된 판독의 두 비트를 동시에 반전했을 때의 정답률은 원래 정답률의 여집합이다. 따라서 목표 도구 자체에서는 c에 곱해지는 항이 0이 될 것으로 예측한다. 반면 다른 네 도구에서 오류 횟수 차이로 출처를 고를 때 c는 영향을 줄 수 있다. 차이 2 이상에서만 한쪽을 남기는 주 방식과 차이 1부터 남기는 대조를 모두 평가한다. 두 출처의 평소 오류율이 유지될 때와 바뀔 때 항상 결합 대비 기대 정답률 차이를 구한다. 네 도구가 같은 c를 갖는 경우뿐 아니라 각각 별도의 c를 갖는 경우에도 보장되는 구간을 계산한다.
 
 감사하는 네 도구의 c를 따로 바꾼 혼합분포에서 이득은 각 c에 대해 일차 이하이므로 16개 꼭짓점에서 최솟값과 최댓값을 구한다. 동일한 c만 허용한 구간에 이 경계가 반드시 달성된다고 보지 않는다. 다섯 오류율 쌍의 꼭짓점을 각각 선택해 균등 평균한다. 두 모델에서 모두 주 방식의 유지 환경 하한이 1%p 이상이고 두 고정 단일 출처의 평균보다도 높아야 안정된 환경에서 결합 오류에 견디는 개선 후보로 남긴다. 역전 환경 상한도 0보다 작을 것으로 예측한다. 같은 판독을 쓰는 직접 코사인에도 적용한다. 이 시험은 이전 자료의 가정 민감도를 계산하며 실제 환경의 상관관계를 추정하지 않는다.
+
+### R7489 Qwen에서 위치와 배율을 분리한 네 모듈을 학습했다
+
+내부 쓰기, 기존 좌표만 둔 대조, 출력 직전 외부 쓰기, 위치를 상수로 둔 대조의 매개변수는 각각 22,424개다. GB10에서 85.27초가 걸렸다. 입력은 학습·본 질문 1,408행에 134,244토큰이었다. 보조 질문은 같은 토큰을 확인해 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopos_run.py) · [실험 정보](../research/results/rtm-autoresearch-7489-prefix-repair-memopos-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7489-prefix-repair-memopos-qwen.npz)
+
+### R7490 Gemma에서 같은 표시와 개입 조건을 기록했다
+
+각 모듈은 매개변수 27,032개다. 학습·본 질문 1,408행에 137,348토큰, 실행 시간은 294.43초였다. 기록을 변경한 모든 경우에서 백본의 매개변수 버전을 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopos_run.py) · [실험 정보](../research/results/rtm-autoresearch-7490-prefix-repair-memopos-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7490-prefix-repair-memopos-gemma.npz)
+
+### R7491 두 가지 표시 순서와 16개 경로를 정답 대조 전에 고정했다
+
+두 모델에서 원래 로짓과 중립 재계산의 최대 차이는 Qwen 0.00000763, Gemma 0.00001717였다. 올바른 기록을 다시 넣은 후 로짓 차이와 선택 변화는 모두 0이다. [첫 실행과 정정본 비교](../research/diagnostics/memopos-ea31833e/compare.py) 결과 외부 판독의 재계산 기준을 맞출 때 선택 24건과 28건이 달라졌다. 동일 특징에서 거리 차를 0으로 만드는 두 번째 정정에서 주 경로 선택 4건과 6건, 배율 대조 4건과 14건이 달라졌다. 이때 나머지 행의 로짓과 학습한 매개변수는 모두 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopos_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7491-prefix-repair-memopos-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7491-prefix-repair-memopos-policy.npz)
+
+### R7494 정답 없이 볼 수 있는 두 기록의 모든 조합에서 출처 선택을 고정했다
+
+네 곳에서 과거와 확인을 검증하는 여덟 묶음을 구성했다. 같은 두 기록에 대해 숨은 정답의 배정이 바뀌어도 선택이 같았다. 함수 실행 결과표 전체를 만드는 비용과 각 가상 시험에서 판단에 제공한 두 입력씩 여덟 건을 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprior_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7494-prefix-repair-memoprior-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7494-prefix-repair-memoprior-policy.npz)
+
+### R7497 두 표시의 개별 부호와 쓰기 전후 선택을 고정했다
+
+A와 B의 로짓 차를 표시별로 읽고 중립을 뺀 변화량의 부호를 대조했다. 두 표시가 각각 반대 부호이고 쓰기 전후의 방향이 각 표시에서 같은 경우를 표시했다. 쓰기 전, 내부 변화량, 전체 로짓, 기억 차단 선택을 R7491과 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolimit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7497-prefix-repair-memolimit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7497-prefix-repair-memolimit-policy.npz)
+
+### R7500 한 도구에서 두 기록이 함께 틀릴 수 있는 범위의 양 끝을 고정했다
+
+매 묶음의 네 도구에서 각각 공동 오류율의 하한과 상한 중 하나를 택하는 열여섯 조합을 고정했다. 여덟 묶음의 재검사 대상은 겹치지 않는다. 각 묶음에 별개의 조합을 허용한 하한과 상한을 판정에 쓴다. 같은 네 자리의 조합을 여덟 묶음에 공통으로 적용한 진단도 함께 남긴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocouple_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7500-prefix-repair-memocouple-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7500-prefix-repair-memocouple-policy.npz)
