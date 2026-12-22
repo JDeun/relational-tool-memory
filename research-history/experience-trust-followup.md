@@ -55157,3 +55157,39 @@ R7909의 손실 계수 a, b가 0<a≤b를 만족하면 검증 오류 횟수가 �
 R7897과 같은 5×4 환경에서 확인 출처의 앞선 8건은 오류율이 그대로이거나 현재와 반대 순위인 0.45−r이고 마지막 4건은 현재 r을 따른다. 두 조건은 같은 비중이다. 원래 두 출처는 검증 12회 내내 안정적이다. 실제 사건 순서는 보존한다. 표본 수를 반영한 추정 오류율로 i, j, k를 바꾸고 같은 세 행동과 동점 규칙을 적용한다. 기존 두 출처는 항상 (오류 수+1)/14다. 확인 출처에서는 R7897에서 고정한 두 가설 혼합, 전체 12건, 최근 4건, 두 추정의 단순 평균을 각각 적용한다. 재확인을 아예 하지 않는 대조와 전체 이력을 써서 오류가 많은 관측을 항상 확인하는 대조도 둔다. 신규 이력 가정은 이 정책들에 알려 주지 않는다.
 
 기존 RTM(3)과 보조인 위치 수 차단(0)을 따로 검정한다. 최근 4건만 사용하는 정책이 순위가 역전됐을 때 전체를 쓰는 방식보다 두 모델 모두 1%p 이상 높고 두 보정 p값이 모두 0.05 이하이며 안정 조건에서 손실이 1%p 이내일 때 이력 축소를 지지한다. 두 가설 혼합은 두 조건 평균으로 전체·최근·단순 평균 각각보다 양쪽 모델 모두 0.5%p 이상 개선하고 별도 여섯 보정 p값이 모두 0.05 이하일 때만 채택한다. 16개 분야 양측 부호 반전과 Holm 보정을 쓴다. 45% 오류 출처를 과거에 완벽했다고 관측한 경우에 무분별한 재확인이 늘어날 것으로 예측한다. 각 이력의 호출률과 45%에서 무시 대비 손익도 별도로 보고한다.
+
+### R7901 Qwen3.5 0.8B Base에 저장한 경로와 동일한 정보 차단 적용
+
+이전 여덟 경로의 계수를 그대로 불러왔다. 전체 입력의 세 경로에서 각각 14개 열을 가리는 구현과 결합 후에 가리는 구현의 점수 및 쓰기 벡터가 완전히 같았다. 시험 표시 1,024개에서 실제 내부 쓰기를 확인하고, 각각 512개 표시에서 두 관측의 정정을 별도로 재구성했다. 일반 문장 120개에 각 표시 순서의 기억을 강제로 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknum_run.py) · [실험 정보](../research/results/rtm-autoresearch-7901-prefix-repair-memomasknum-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7901-prefix-repair-memomasknum-qwen.npz)
+
+### R7902 Gemma 4 E2B에 저장한 경로와 동일한 정보 차단 적용
+
+이전 여덟 경로의 계수를 그대로 불러왔다. 전체 입력의 세 경로에서 각각 14개 열을 가리는 구현과 결합 후에 가리는 구현의 점수 및 쓰기 벡터가 완전히 같았다. 시험 표시 1,024개에서 실제 내부 쓰기를 확인하고, 각각 512개 표시에서 두 관측의 정정을 별도로 재구성했다. 일반 문장 120개에 각 표시 순서의 기억을 강제로 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknum_run.py) · [실험 정보](../research/results/rtm-autoresearch-7902-prefix-repair-memomasknum-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7902-prefix-repair-memomasknum-gemma.npz)
+
+### R7903 두 모델의 열아홉 판독과 복원 판정 고정
+
+실제 내부 쓰기와 분리 계산, 과거와 최근을 각각 외부에서 고쳐 다시 계산한 두 표시의 합산 판정이 일치했다. 확장 릿지는 가중치를 그대로 유지하며 모델과 동일한 42개 열을 가린 대조를 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknum_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7903-prefix-repair-memomasknum-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7903-prefix-repair-memomasknum-policy.npz)
+
+### R7906 재확인 없이 신뢰도순으로 기존 두 기록만 쓰는 대조 고정
+
+R7894의 여섯 방법에 같은 감사 이력에서 순서만 바꾸는 대조를 추가했다. 확인 출처의 오류율을 바꿔도 이 대조의 결정 확률은 그대로다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumorder_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7906-prefix-repair-memomasknumorder-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7906-prefix-repair-memomasknumorder-policy.npz)
+
+### R7909 과거 정정의 기여로 확인할지 건너뛸지 결정
+
+이전 도구에서 구한 과거와 최근의 오류 비용은 각각 0.06640625와 0.2734375였다. 20개 모의 조건에서 새 규칙의 평균 호출률은 57.09%, 오류 횟수만 비교하는 조건부 수용은 66.90%였다. 현재 응답이나 시험 도구의 정답은 선택에 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumskip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7909-prefix-repair-memomasknumskip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7909-prefix-repair-memomasknumskip-policy.npz)
+
+### R7912 이력 변화가 확인 요청에 미치는 영향 고정
+
+세 행동을 비교하는 규칙과 같은 문턱을 2,197개 정수 조합에서 확인했다. 확인 오류 45%에서 앞선 8건의 오류율만 0%였던 경우, 12건을 합산하면 호출률이 12.75%에서 62.02%로 높아졌다. 최근 4건만 쓰면 두 경우 모두 18.24%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomasknumshift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7912-prefix-repair-memomasknumshift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7912-prefix-repair-memomasknumshift-policy.npz)

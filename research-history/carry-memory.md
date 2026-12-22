@@ -12004,6 +12004,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7900-추론에서만-위치와-수치-표현을-가리는-새-도구-64개와-고정-가중치)에서 입력과 검증 범위를 확인한다.
 
+## R7901 Qwen3.5 0.8B Base에 저장한 경로와 동일한 정보 차단 적용
+
+[실험 기록](experience-trust-followup.md#r7901-qwen35-08b-base에-저장한-경로와-동일한-정보-차단-적용)에서 입력과 검증 범위를 확인한다.
+
+## R7902 Gemma 4 E2B에 저장한 경로와 동일한 정보 차단 적용
+
+[실험 기록](experience-trust-followup.md#r7902-gemma-4-e2b에-저장한-경로와-동일한-정보-차단-적용)에서 입력과 검증 범위를 확인한다.
+
+## R7903 두 모델의 열아홉 판독과 복원 판정 고정
+
+[실험 기록](experience-trust-followup.md#r7903-두-모델의-열아홉-판독과-복원-판정-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7906 재확인 없이 신뢰도순으로 기존 두 기록만 쓰는 대조 고정
+
+[실험 기록](experience-trust-followup.md#r7906-재확인-없이-신뢰도순으로-기존-두-기록만-쓰는-대조-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7909 과거 정정의 기여로 확인할지 건너뛸지 결정
+
+[실험 기록](experience-trust-followup.md#r7909-과거-정정의-기여로-확인할지-건너뛸지-결정)에서 입력과 검증 범위를 확인한다.
+
+## R7912 이력 변화가 확인 요청에 미치는 영향 고정
+
+[실험 기록](experience-trust-followup.md#r7912-이력-변화가-확인-요청에-미치는-영향-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15300,6 +15324,12 @@ python research/evaluations/rtm_repair_memopreciseaudit_verify.py
 python research/evaluations/rtm_repair_memoprecisedrift_score.py
 python research/evaluations/rtm_repair_memoprecisedrift_verify.py
 python research/evaluations/rtm_repair_memomasknum_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memomasknum_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOMASKNUM_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memomasknum_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOMASKNUM_GEMMA_OUT"
+python research/evaluations/rtm_repair_memomasknum_policy.py
+python research/evaluations/rtm_repair_memomasknumorder_policy.py
+python research/evaluations/rtm_repair_memomasknumskip_policy.py
+python research/evaluations/rtm_repair_memomasknumshift_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
