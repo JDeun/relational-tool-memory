@@ -5,8 +5,8 @@ import rtm_repair_memogapcheck_policy as p
 from rtm_repair_memoauditroute_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8209"
-COMMIT = "COMMIT8209"
+LOCK = "dc80637da8ce76a446bb52e32733858f242d6409663c65c865c40fc718a8b300"
+COMMIT = "3880643431f6382f49b3a4ed0ef7f42d6dce7677"
 DEST = p.file(8210, "score")
 
 

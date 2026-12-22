@@ -8,8 +8,8 @@ from rtm_repair_memobitloss_metrics import metrics
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8213, "score")
-LOCK = "LOCK8212"
-COMMIT = "COMMIT8212"
+LOCK = "fd7fbd5ff3139b34f3189ac5bf3ea4afa6553ef3d275eab72c78d50a4f5111f6"
+COMMIT = "3880643431f6382f49b3a4ed0ef7f42d6dce7677"
 
 
 def compare(y, h, z, record, s):

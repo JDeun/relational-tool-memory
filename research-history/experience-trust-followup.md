@@ -57604,7 +57604,7 @@ Qwen은 확인 전 최근접 내부 오답 13개를 맞히고 정답 21개를 �
 
 ### R8199 출처가 바뀐 첫 묶음에서 두 모델 모두 확인을 보류한 방법에 뒤졌다
 
-감사 입력, 숨은 전이와 전달 오류를 다시 만들고 개인별 경로를 대조했다. 독립 계산에서는 세 경로별 정답 수를 먼저 세고 보고에 맞춰 결과를 선택했다. 전체 32개 흐름과 16개 표현군을 함께 재표집하고 120개 직접 조합 중 매번 최고를 다시 골랐다. 전환 직후의 이득과 손실은 숨은 상태를 사용한 진단용이며 예측 시 그 상태를 제공하지 않았다.
+감사 입력, 숨은 전이와 전달 오류를 다시 만들고 사례별 경로를 대조했다. 독립 계산에서는 세 경로별 정답 수를 먼저 세고 보고에 맞춰 결과를 선택했다. 전체 32개 흐름과 16개 표현군을 함께 재표집하고 120개 직접 조합 중 매번 최고를 다시 골랐다. 전환 직후의 이득과 손실은 숨은 상태를 사용한 진단용이며 예측 시 그 상태를 제공하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoauditroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8199-prefix-repair-memoauditroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8199-prefix-repair-memoauditroute-verify.npz)
 
@@ -57665,3 +57665,39 @@ R8184에서 학습한 가중치를 고정했다. 각 모델에서 중간층에 �
 한 규칙으로 일곱 상황에 답하는 방법과 각 상황의 사후확률을 합산하는 방법을 비교한다. 확인 응답 두 가지에 대한 예측과 세 시험의 입력을 한 커밋으로 먼저 고정했다. R8209의 등록 기준은 그대로 두었다.
 
 [계산 코드](../research/evaluations/rtm_repair_memobitloss_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8212-prefix-repair-memobitloss-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8212-prefix-repair-memobitloss-policy.npz)
+
+### R8207 확인과 모순되는 경험만 교체하자 24개와 25개를 고치고 기존 정답은 유지했다
+
+새 문장 128개 중 확인 전 최근접 내부로 일곱 상황을 모두 맞힌 문장은 Qwen 90개와 Gemma 88개였다. 확인 후 일치하는 한 건을 고르면 114개와 113개가 됐다. 같은 시험에서 확인에 맞는 사례의 평균을 쓰면 70개와 90개였다. 두 모델 모두 개선과 정정 기준을 통과했다. 직접 계산 최고는 116개와 113개로 내부 우위 기준은 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoagreecheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-8207-prefix-repair-memoagreecheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-8207-prefix-repair-memoagreecheck-score.npz)
+
+### R8208 선택한 경험의 번호와 두 모델의 직접 계산 대비 오답을 대조했다
+
+언어별 표현군과 각 규칙에 맞는 경험 집합에서 고른 사례 번호, 응답과 무관한 비교 경로, 입력 복원과 출력, 896개 판단을 독립 검산했다. Qwen은 직접 판단과 두 개가 달랐고 둘 다 원래 정답을 잃었다. Gemma는 다른 판단이 없었다. 이 조건에서 내부에 써서 직접 계산의 오답을 고친 횟수는 0개다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoagreecheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8208-prefix-repair-memoagreecheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8208-prefix-repair-memoagreecheck-verify.npz)
+
+### R8210 유사도에 따라 보고를 수용할 문턱을 바꾸면 고정 문턱보다 좋아졌지만 일괄 보류를 일관되게 앞서지 못했다
+
+학습에서 정한 배율은 두 모델 모두 64였다. 출처의 정확도만 쓰는 방식 대비 Qwen은 두 환경에서 +1.39%p와 +1.37%p, Gemma는 +0.65%p와 +0.90%p였다. 항상 보류와의 차이 구간은 네 경우 모두 0을 포함했다. 직접 최고를 포함한 내부 우위 기준도 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogapcheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-8210-prefix-repair-memogapcheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-8210-prefix-repair-memogapcheck-score.npz)
+
+### R8211 표현군 제외로 학습한 배율과 각 상황의 선택을 독립 검산했다
+
+개별 학습 문장의 규칙 점수와 열 가지 배율의 손실, 미래 감사를 제외한 확률, 보고의 수용·보류·반전 선택과 모든 직접 계산의 점수를 확인했다. 예상과 일치한 환경에서 Qwen은 신뢰 문턱을 적용한 직접 최근접 방법이 가장 좋았다. 나머지 세 조합에서는 보고를 항상 보류한 직접 계산이 가장 좋았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogapcheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8211-prefix-repair-memogapcheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8211-prefix-repair-memogapcheck-verify.npz)
+
+### R8213 한 규칙을 고르는 방식이 일곱 판단 전체를 맞히는 데 유리했다
+
+사후확률이 가장 높은 한 규칙으로 답할 때, 개별 상황의 확률을 합쳐 답할 때보다 일곱 개 모두 정답인 사례가 Qwen에서 두 환경 각각 +4.22%p와 +4.15%p, Gemma에서 +1.06%p와 +1.12%p 많았다. Gemma에서는 이 차이의 95% 구간에 0이 포함됐다. 개별 정답률은 두 방식 사이에서 네 경우 모두 차이의 구간에 0이 포함됐다. 내부 우위 기준은 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobitloss_score.py) · [실험 정보](../research/results/rtm-autoresearch-8213-prefix-repair-memobitloss-score.json) · [원본 배열](../research/results/rtm-autoresearch-8213-prefix-repair-memobitloss-score.npz)
+
+### R8214 확인 보고가 어느 쪽이든 다른 경험으로 바꿀지 정하는 규칙과 직접 사후 최대 규칙이 일치했다
+
+두 환경과 두 모델에서 실제 사용한 응답과 반대 응답까지 평가했다. 유사도와 신뢰 문턱으로 선택한 경험을 직접 읽을 때와 사후확률이 최대인 규칙의 답이 다른 경우는 0개였다. 선택한 경험을 모델 내부에서 읽으면 Qwen은 각각 180개와 187개의 차이가 났고 Gemma는 일치했다. 분모는 환경별·모델별 114,688개다. R8191~8214에서 GB10 실행 4건과 재계산 20건을 검증했고 관련 검사 116건 및 전체 원본과 실험 정보 1,336쌍의 해시 대조가 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobitloss_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8214-prefix-repair-memobitloss-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8214-prefix-repair-memobitloss-verify.npz)

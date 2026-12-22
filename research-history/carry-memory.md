@@ -13236,6 +13236,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8212-같은-과거-경험과-출처-확률로-두-가지-직접-예측을-추가-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8207 확인과 모순되는 경험만 교체하자 24개와 25개를 고치고 기존 정답은 유지했다
+
+[실험 기록](experience-trust-followup.md#r8207-확인과-모순되는-경험만-교체하자-24개와-25개를-고치고-기존-정답은-유지했다)에서 입력과 검증 범위를 확인한다.
+
+## R8208 선택한 경험의 번호와 두 모델의 직접 계산 대비 오답을 대조했다
+
+[실험 기록](experience-trust-followup.md#r8208-선택한-경험의-번호와-두-모델의-직접-계산-대비-오답을-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R8210 유사도에 따라 보고를 수용할 문턱을 바꾸면 고정 문턱보다 좋아졌지만 일괄 보류를 일관되게 앞서지 못했다
+
+[실험 기록](experience-trust-followup.md#r8210-유사도에-따라-보고를-수용할-문턱을-바꾸면-고정-문턱보다-좋아졌지만-일괄-보류를-일관되게-앞서지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8211 표현군 제외로 학습한 배율과 각 상황의 선택을 독립 검산했다
+
+[실험 기록](experience-trust-followup.md#r8211-표현군-제외로-학습한-배율과-각-상황의-선택을-독립-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8213 한 규칙을 고르는 방식이 일곱 판단 전체를 맞히는 데 유리했다
+
+[실험 기록](experience-trust-followup.md#r8213-한-규칙을-고르는-방식이-일곱-판단-전체를-맞히는-데-유리했다)에서 입력과 검증 범위를 확인한다.
+
+## R8214 확인 보고가 어느 쪽이든 다른 경험으로 바꿀지 정하는 규칙과 직접 사후 최대 규칙이 일치했다
+
+[실험 기록](experience-trust-followup.md#r8214-확인-보고가-어느-쪽이든-다른-경험으로-바꿀지-정하는-규칙과-직접-사후-최대-규칙이-일치했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16840,6 +16864,12 @@ python research/evaluations/rtm_repair_memoauditscope_verify.py
 python research/evaluations/rtm_repair_memoagreecheck_policy.py
 python research/evaluations/rtm_repair_memogapcheck_policy.py
 python research/evaluations/rtm_repair_memobitloss_policy.py
+python research/evaluations/rtm_repair_memoagreecheck_score.py
+python research/evaluations/rtm_repair_memoagreecheck_verify.py
+python research/evaluations/rtm_repair_memogapcheck_score.py
+python research/evaluations/rtm_repair_memogapcheck_verify.py
+python research/evaluations/rtm_repair_memobitloss_score.py
+python research/evaluations/rtm_repair_memobitloss_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

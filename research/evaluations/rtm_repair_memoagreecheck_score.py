@@ -8,10 +8,10 @@ from rtm_repair_memodispute_score import outcomes, response, submit
 from rtm_repair_memogapcheck_policy import DEST as SECOND
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8206"
-SECOND_LOCK = "CHECK8209"
-THIRD_LOCK = "CHECK8212"
-COMMIT = "COMMIT8206"
+LOCK = "201d493452d84e0805d2e478a8492834720b9cc8e3057b4821e940a6b37277c2"
+SECOND_LOCK = "dc80637da8ce76a446bb52e32733858f242d6409663c65c865c40fc718a8b300"
+THIRD_LOCK = "fd7fbd5ff3139b34f3189ac5bf3ea4afa6553ef3d275eab72c78d50a4f5111f6"
+COMMIT = "3880643431f6382f49b3a4ed0ef7f42d6dce7677"
 DEST = p.file(8207, "score")
 
 
