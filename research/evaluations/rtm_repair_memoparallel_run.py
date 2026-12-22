@@ -27,12 +27,12 @@ def size(net):
     return sum(t.numel() for t in net.parameters())
 
 
-def select(width, path, budget):
+def select(width, path, budget, reader=layer.Reader):
     if path == "wide":
         return Wide(width, budget)
     if path == "statewide":
         return StateWide(width, budget)
-    return layer.Reader(width, path)
+    return reader(width, path)
 
 
 def read(net, path, tail, rec, key, trust):
@@ -43,7 +43,9 @@ def read(net, path, tail, rec, key, trust):
     return net(tail, rec, key, trust)
 
 
-def fit(tail, rec, key, trust, mass, device, steps=80):
+def fit(
+    tail, rec, key, trust, mass, device, steps=80, *, architecture=layer, loss_fn=None
+):
     if (
         trust.shape != (4, len(key), 2)
         or mass.shape != trust.shape
@@ -55,10 +57,10 @@ def fit(tail, rec, key, trust, mass, device, steps=80):
     sizes = []
     models = {}
     raw = {}
-    budget = size(layer.Reader(tail.width, "internal"))
-    for path in PATHS:
+    budget = size(architecture.Reader(tail.width, "internal"))
+    for path in (*architecture.PATHS, "wide", "statewide"):
         torch.manual_seed(784001)
-        net = select(tail.width, path, budget).to(device)
+        net = select(tail.width, path, budget, architecture.Reader).to(device)
         before = clock(device)
         opt = torch.optim.AdamW(
             net.parameters(), lr=0.01, weight_decay=0.01, foreach=False
@@ -69,7 +71,10 @@ def fit(tail, rec, key, trust, mass, device, steps=80):
                 idx = step % 4
                 opt.zero_grad(set_to_none=True)
                 logits, _, _ = read(net, path, tail, rec, key, trust[idx])
-                loss = -(mass[idx] * logits.log_softmax(-1)).sum() / mass[idx].sum()
+                if loss_fn is None:
+                    loss = -(mass[idx] * logits.log_softmax(-1)).sum() / mass[idx].sum()
+                else:
+                    loss = loss_fn(path, logits, mass[idx])
                 loss.backward()
                 opt.step()
                 losses.append(loss.detach())
@@ -99,7 +104,9 @@ def measure(tail, rec, models, key, device):
     k = key.repeat(3, 1, 1)
     scores = []
     times = []
-    for path in PATHS:
+    if len(models) != 7 or next(iter(models)) != "internal":
+        raise ValueError("Expected ordered readers")
+    for path in models:
         start = clock(device)
         logits, write, gates = read(models[path], path, tail, h, k, trust)
         times.append(clock(device) - start)
@@ -171,7 +178,7 @@ def live_check(tail, lines, delta, device):
 
 
 @torch.no_grad()
-def capture(tail, tok, d, device):
+def capture(tail, tok, d, device, *, fit_fn=fit, diagnostics=None):
     np.testing.assert_array_equal(d["profiles"], src.TRUST)
     lines = tokenize(tok, d["testText"].ravel())
     train = tokenize(tok, d["trainText"])
@@ -183,7 +190,7 @@ def capture(tail, tok, d, device):
     records, train_err = collect(tail, device, train)
     train_time = clock(device) - start
     print("shared training states", len(train), flush=True)
-    models, raw = fit(
+    models, raw = fit_fn(
         tail,
         records,
         tensor(d["trainKey"], device),
@@ -194,13 +201,34 @@ def capture(tail, tok, d, device):
     del records
     raw.update(trainError=train_err, trainBaseTime=np.array(train_time))
     return evaluate_panel(
-        tail, tok, d, device, lines, general_lines, base, base_err, models, raw
+        tail,
+        tok,
+        d,
+        device,
+        lines,
+        general_lines,
+        base,
+        base_err,
+        models,
+        raw,
+        diagnostics=diagnostics,
     )
 
 
 @torch.no_grad()
 def evaluate_panel(
-    tail, tok, d, device, lines, general_lines, base, base_err, models, raw
+    tail,
+    tok,
+    d,
+    device,
+    lines,
+    general_lines,
+    base,
+    base_err,
+    models,
+    raw,
+    *,
+    diagnostics=None,
 ):
     """Shared evaluation for trained and reloaded readers, with no optimizer."""
     start = clock(device)
@@ -208,6 +236,8 @@ def evaluate_panel(
     elapsed = clock(device) - start
     keys = tensor(d["testKey"], device).reshape(-1, 3, 19)
     scores, delta, gates, bound, times = measure(tail, rec, models, keys, device)
+    if diagnostics is not None:
+        raw.update(diagnostics(tail, rec, models, keys, device))
     print("shared evaluation states", len(lines), flush=True)
     start = clock(device)
     live, norms = live_check(tail, lines, delta, device)
