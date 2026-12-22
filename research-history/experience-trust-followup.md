@@ -52433,3 +52433,17 @@ R7573과 R7576 결과를 확인한 뒤 설계한 사후 진단이다. 점검의 
 같은 점검과 두 관측을 사용했다. 각 기록을 따로 읽어 어느 한쪽이라도 동점이면 충돌로 분류하지 않았다. 내부와 학습형 직접은 충돌하지 않을 때 표시를 가린 각자의 학습 선택기를 사용하고 코사인은 같은 비중의 결합을 사용한다. 뒤집은 표시를 적용한 결과와 기존 규칙도 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoveto_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7578-prefix-repair-memoveto-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7578-prefix-repair-memoveto-policy.npz)
+
+### R7579 우대하는 쪽의 정보보다 표시 자체의 영향이 컸다
+
+기존 학습형 내부 방식에서 점검 우열의 방향과 무관한 변화는 Qwen +1.108%p, Gemma −1.449%p였다. 출처 신뢰도가 유지될 때 방향 성분은 +0.127, +0.148%p였다. 점검 정보 자체를 제대로 활용했다는 해석에는 한계가 있다.
+
+두 단독 예측이 반대일 때만 점검 우세 쪽을 고르면 유지 시 54.83%, 55.77%였다. 기존 학습 방식과 비교하면 Qwen +0.57%p, Gemma −0.19%p였다. 항상 가리는 경우보다 +1.81, −1.50%p이고 신뢰도가 뒤집히면 +0.24, −2.94%p였다. 한쪽 오류 조건에서는 유지 시 52.38%, 52.19%로 올랐으나 역전 시 47.62%, 47.81%로 내려갔다. Gemma에서 손실이 줄어든다는 예상도 빗나갔다. 14개 비교 모두 보정 p값이 1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoveto_score.py) · [실험 정보](../research/results/rtm-autoresearch-7579-prefix-repair-memoveto-score.json) · [원본 배열](../research/results/rtm-autoresearch-7579-prefix-repair-memoveto-score.npz)
+
+### R7580 같은 관측에서 뒤집은 표시와 원래 표시 검산
+
+R7572의 선택으로부터 단독 판단의 충돌 여부와 점검 표시를 뒤집을 때의 경로를 복원했다. 여덟 묶음, 두 환경과 열네 비교, 방향과 무관한 변화와 방향 효과가 각각 일치했다. 두 성분의 합은 R7573에서 구한 표시 유무의 차이와 같았다. 원본 연산과 모델을 다시 실행하지 않은 후속 분석이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoveto_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7580-prefix-repair-memoveto-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7580-prefix-repair-memoveto-verify.npz)

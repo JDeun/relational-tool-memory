@@ -6,8 +6,8 @@ import rtm_repair_memoveto_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7579, "score")
-LOCK = "LOCK7578"
-COMMIT = "COMMIT7578"
+LOCK = "ed4c1ef52d594d16139de185b9de3aa7c05c6b5d54d2041e9dd061550fa7701f"
+COMMIT = "0ecbb639f215f4fd43351da098330379117e1a0c"
 
 
 def evaluate(z):

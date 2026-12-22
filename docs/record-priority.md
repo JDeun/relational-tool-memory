@@ -2,7 +2,7 @@
 
 **두 기록이 같은 답을 지지할 때 추가 확인을 생략하는 규칙은 새 문제에서도 비용 기준을 충족했다.** 다만 단순한 위치 코사인 계산도 기준을 충족했다. 모델 내부 반응을 반영하는 새 방식은 비중을 훈련 평균에 고정한 경우보다 점수가 낮았다.
 
-[앞선 실험](episodic-feedback.md) · [구조 변경 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/807fbf459165328ca5780c2bf477009f6408adb3) · [실행 자료](https://github.com/JDeun/relational-tool-memory/commit/18123b672ce393f2d2a08f0ef7ca64cc77dd3635) · [채점 전 고정한 선택](https://github.com/JDeun/relational-tool-memory/commit/eada3ed7fe8f93c0a47e43937c785b89d81de29f) · [실험 기록과 원본](../research-history/experience-trust-followup.md#r7555-중심화는-배율-포화를-해소했으나-고정-평균보다-낮았다)
+[학습형 선택기 후속 시험](memory-selection.md) · [앞선 실험](episodic-feedback.md) · [구조 변경 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/807fbf459165328ca5780c2bf477009f6408adb3) · [실행 자료](https://github.com/JDeun/relational-tool-memory/commit/18123b672ce393f2d2a08f0ef7ca64cc77dd3635) · [채점 전 고정한 선택](https://github.com/JDeun/relational-tool-memory/commit/eada3ed7fe8f93c0a47e43937c785b89d81de29f) · [실험 기록과 원본](../research-history/experience-trust-followup.md#r7555-중심화는-배율-포화를-해소했으나-고정-평균보다-낮았다)
 
 ## 두 번의 경험을 언제 다시 확인할까
 
