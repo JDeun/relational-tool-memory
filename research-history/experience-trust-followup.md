@@ -54349,3 +54349,39 @@ R7802의 열 조건을 새 도구에 그대로 옮긴다. R7810의 작은 마진
 정책 순서는 중복 제거, 모든 행 사용, 항상 확인 결과 채택, 균등 복사(4,4,4)를 모두 사용, 독립 감사 12건, 과거의 정확도만 반대 순위일 때 중복 제거, 그 역전 환경에서 모든 행 사용, 8회 사본의 식별자가 둘로 갈라진 경우의 중복 제거(2,1,1)다. 같은 비율로 복사하면 두 추정의 분모가 소거되어 중복 제거와 같아져야 한다. 독립 12건은 비용이 다른 대조다. 과거와 현재의 정확도가 달라지면 중복 제거만으로 손실을 막기는 어려울 것이다.
 
 열 환경 평균에서 첫 판독의 중복 제거가 불균등 복사를 모두 사용한 대조보다 두 모델에서 각각 개별 버전 0.5%p, 개별 출력 0.25%p 이상 높고 양쪽 출력 정답률 손실이 0.5%p 이내이며 16군 양측 부호 반전 네 검정 Holm 보정 p값이 모두 0.05 이하면 개선을 인정한다. 다른 비교는 탐색용이다. 중복 제거의 효과는 이미 같은 도구에서 시행한 독립 감사 연구와 구분하며, 새 도구 표본을 추가한 것으로 세지 않는다.
+
+### R7805 Qwen3.5 0.8B Base 과거 경험과 새 목적 실행
+
+GB10에서 이전 512개 비교 질문의 저장 마진과 재계산의 차이는 0이었다. 마지막 블록을 분리해 계산한 오차 최댓값은 0.00000763이었다. 새 사용 목적의 표시별 비교와 단독 문장 인코딩도 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofield_run.py) · [실험 정보](../research/results/rtm-autoresearch-7805-prefix-repair-memofield-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7805-prefix-repair-memofield-qwen.npz)
+
+### R7806 Gemma 4 E2B 과거 경험과 새 목적 실행
+
+같은 이전 비교에서 저장값과의 차이는 0이었다. 분리 계산 오차 최댓값은 0.00001336이었다. 두 모델의 과거 경험과 새 요청 자료를 각각 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofield_run.py) · [실험 정보](../research/results/rtm-autoresearch-7806-prefix-repair-memofield-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7806-prefix-repair-memofield-gemma.npz)
+
+### R7807 한 번만 읽는 순서 보정과 대조 예측 고정
+
+과거 학습 자료에서 만든 가중치를 사용해 각 새 표시에 대해 독립적으로 예측했다. 두 순서를 모두 보는 비교는 마지막 열에만 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofield_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7807-prefix-repair-memofield-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7807-prefix-repair-memofield-policy.npz)
+
+### R7810 목적에 따른 실행 우선순위와 다음 출력 후보 고정
+
+이전 256개 요청에서만 세 종류의 회귀를 적합했다. 새 도구의 과거 입력을 두 버전에서 실행한 결과를 대조했다. 도구마다 두 기록에서 계산한 새 출력의 선택과 인접 도구 사이의 확인 위치를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldcheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7810-prefix-repair-memofieldcheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7810-prefix-repair-memofieldcheck-policy.npz)
+
+### R7813 독립 감사에서 채택 확률 고정
+
+같은 감사 건수에서 변경 횟수와 올바른 응답 횟수를 각각 집계했다. 참값을 바로 제공한 대조와 4·12·48건으로 추정한 규칙을 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7813-prefix-repair-memofieldaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7813-prefix-repair-memofieldaudit-policy.npz)
+
+### R7816 출처가 겹치는 관측의 채택 확률 고정
+
+세 사건에서 가능한 감사 기록 조합 64개와 복사 횟수로 각 정책의 채택 확률을 계산했다. 실제 모델 자료에서 받은 확인 우선순위는 모든 정책에서 같다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldrepeat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7816-prefix-repair-memofieldrepeat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7816-prefix-repair-memofieldrepeat-policy.npz)
