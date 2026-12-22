@@ -53399,3 +53399,39 @@ R7672와 훈련 입력 및 기존 가중치가 같은지 검사했다. 새 학�
 변경 확률이 절반이고 전환 관계가 연속 두 시점 동안 유지되는 조건이다. 이전 항목 네 조합과 관측 위치 두 가지 모두에서 한쪽 관측 빈도가 두 원인 간 동일했다. 공동 확인 사이의 원인 변화를 관측해 다음 방향을 추정한다. 세 연구의 새 단위 시험 50개가 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoboundary_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7695-prefix-repair-memoboundary-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7695-prefix-repair-memoboundary-policy.npz)
+
+### R7690 두 기억의 상호작용은 재현됐으나 직접 학습한 변경은 탈락
+
+기존 가중치의 한 표시 정답률은 Qwen 65.94%, Gemma 71.18%였다. 답안 순서를 바꾼 불일치는 2.34%, 0.20%였다. 두 모델 모두 재시험 기준을 충족했다. 가장 높은 직접 대조는 72.27%, 72.66%였다. 교호작용을 직접 학습하면 62.96%, 62.23%로 낮아졌다. 무관한 일반 질문에 편집을 강제로 적용했을 때 새 학습의 평균 KL도 보존 기준을 넘었다. 내부 고유 우위를 입증하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofactor_score.py) · [실험 정보](../research/results/rtm-autoresearch-7690-prefix-repair-memofactor-score.json) · [원본 배열](../research/results/rtm-autoresearch-7690-prefix-repair-memofactor-score.npz)
+
+### R7691 한 표시의 스무 선택을 독립적으로 재구성
+
+두 백본의 원래 로짓과 입력에서 163,840개 선택을 다시 계산했다. 열여섯 군과 두 언어, 전체 정답률 및 답안 순서의 불일치율이 모두 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofactor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7691-prefix-repair-memofactor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7691-prefix-repair-memofactor-verify.npz)
+
+### R7693 교대 확인에서 환경 변화 가능성을 반영한 복원율은 83.17%
+
+마지막 관측을 유지하면 79.98%, 원인이 고정됐다고 가정하면 82.66%였다. 마지막 관측 대비 +3.19%p의 경로별 95% 근사 구간은 +3.08~+3.30%p다. 동시에서 독립으로 바뀐 직후에는 각각 74.58%, 80.69%, 61.72%로, 변화 직후에는 마지막 관측을 그대로 유지하는 쪽이 좋았다. 평균 기준을 통과했다. 직접 계산도 개선됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodrift_score.py) · [실험 정보](../research/results/rtm-autoresearch-7693-prefix-repair-memodrift-score.json) · [원본 배열](../research/results/rtm-autoresearch-7693-prefix-repair-memodrift-score.npz)
+
+### R7694 공개되지 않은 한 비트만 남겨 교대 확인을 재계산
+
+현재 확인이 과거 선택으로 유출되지 않는지 합성 시험에서 확인했다. 별도 필터로 다섯 일정의 공개 기록과 선택을 재구성하고, 두 기록 복원율과 실제 세계에서의 예측이 일치하는지 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodrift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7694-prefix-repair-memodrift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7694-prefix-repair-memodrift-verify.npz)
+
+### R7696 한쪽 확인의 정보 한계와 같은 예산에서의 원인 추정
+
+한 시점마다 한 번씩 확인하면 두 항목 동시 복원율 상한은 75%였다. 세 쌍 간격의 공동 확인으로 직전 원인을 신뢰할지 뒤집을지 배우면 일곱 조건 평균 83.53%, 항상 최근 원인을 따르면 81.55%, 전환 확률을 알고 일정을 최적화하면 87.93%였다. 매번 공동 확인하면 관계는 100% 맞지만 두 기록은 75%만 복원됐다. 모의 조건의 기댓값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoboundary_score.py) · [실험 정보](../research/results/rtm-autoresearch-7696-prefix-repair-memoboundary-score.json) · [원본 배열](../research/results/rtm-autoresearch-7696-prefix-repair-memoboundary-score.npz)
+
+### R7697 누적 증거와 이번 원인의 결합 확률로 검산
+
+유리수로 공동 확인의 원인과 누적 점수에 대한 분포를 직접 계산하고 복원율, 관계 일치와 두 백본의 응답을 검산했다. 짧은 기간의 모든 확인 일정과 최적화 결과도 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoboundary_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7697-prefix-repair-memoboundary-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7697-prefix-repair-memoboundary-verify.npz)

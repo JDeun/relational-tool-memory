@@ -11168,6 +11168,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7695-한-시점-한쪽-확인으로-알-수-없는-원인과-공동-확인-일정-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7690 두 기억의 상호작용은 재현됐으나 직접 학습한 변경은 탈락
+
+[실험 기록](experience-trust-followup.md#r7690-두-기억의-상호작용은-재현됐으나-직접-학습한-변경은-탈락)에서 입력과 검증 범위를 확인한다.
+
+## R7691 한 표시의 스무 선택을 독립적으로 재구성
+
+[실험 기록](experience-trust-followup.md#r7691-한-표시의-스무-선택을-독립적으로-재구성)에서 입력과 검증 범위를 확인한다.
+
+## R7693 교대 확인에서 환경 변화 가능성을 반영한 복원율은 83.17%
+
+[실험 기록](experience-trust-followup.md#r7693-교대-확인에서-환경-변화-가능성을-반영한-복원율은-8317)에서 입력과 검증 범위를 확인한다.
+
+## R7694 공개되지 않은 한 비트만 남겨 교대 확인을 재계산
+
+[실험 기록](experience-trust-followup.md#r7694-공개되지-않은-한-비트만-남겨-교대-확인을-재계산)에서 입력과 검증 범위를 확인한다.
+
+## R7696 한쪽 확인의 정보 한계와 같은 예산에서의 원인 추정
+
+[실험 기록](experience-trust-followup.md#r7696-한쪽-확인의-정보-한계와-같은-예산에서의-원인-추정)에서 입력과 검증 범위를 확인한다.
+
+## R7697 누적 증거와 이번 원인의 결합 확률로 검산
+
+[실험 기록](experience-trust-followup.md#r7697-누적-증거와-이번-원인의-결합-확률로-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14255,6 +14279,12 @@ python research/evaluations/rtm_repair_memofactor_data.py
 python research/evaluations/rtm_repair_memofactor_policy.py
 python research/evaluations/rtm_repair_memodrift_policy.py
 python research/evaluations/rtm_repair_memoboundary_policy.py
+python research/evaluations/rtm_repair_memofactor_score.py
+python research/evaluations/rtm_repair_memofactor_verify.py
+python research/evaluations/rtm_repair_memodrift_score.py
+python research/evaluations/rtm_repair_memodrift_verify.py
+python research/evaluations/rtm_repair_memoboundary_score.py
+python research/evaluations/rtm_repair_memoboundary_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
