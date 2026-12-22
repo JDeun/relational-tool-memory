@@ -54101,3 +54101,27 @@ Qwen과 같은 조건에서 별도 백본의 출력을 수집했다. 64표시 �
 새 과제와 같은 행과 세계를 유지한다. 기준 벡터는 세 관계 방향의 계수를 모두 0.25로 두며 정답과 독립이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memofixedref_data.py) · [실험 정보](../research/results/rtm-autoresearch-7777-prefix-repair-memofixedref-data.json) · [원본 배열](../research/results/rtm-autoresearch-7777-prefix-repair-memofixedref-data.npz)
+
+### R7778 Qwen의 개별 판독과 중립 대조
+
+같은 질문에 한쪽 도구와 고정 기준을 넣은 네 경로를 계산했다. 미편집과 기존 두 도구 판독을 재계산해 저장된 출력과 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedref_run.py) · [실험 정보](../research/results/rtm-autoresearch-7778-prefix-repair-memofixedref-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7778-prefix-repair-memofixedref-qwen.npz)
+
+### R7779 Gemma의 개별 판독과 중립 대조
+
+같은 위치에 같은 계수의 기준 벡터를 썼다. 두 도구가 함께 있을 때의 재현 오차와 다른 쪽의 과거 버전에 따라 결과가 바뀌는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedref_run.py) · [실험 정보](../research/results/rtm-autoresearch-7779-prefix-repair-memofixedref-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7779-prefix-repair-memofixedref-gemma.npz)
+
+### R7780 개별 마진과 선택 고정
+
+새 변환 특징 추가 전후의 내부, 합, 아홉 계수 모사기와 변환 회귀 단독, 중립 대조를 두 모델에서 저장했다. 마지막 보기 순서 반전은 개별 답에 적용하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedref_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7780-prefix-repair-memofixedref-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7780-prefix-repair-memofixedref-policy.npz)
+
+### R7783 한 번의 과거 입력 재확인 위치 고정
+
+도구 두 개의 과거 입력을 다시 실행해 버전 구별을 확인했다. 이전의 개별 예측과 점수 차만으로 재확인 위치를 정했다. 어느 버전으로 바뀌는지는 선택 후에만 채점에 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowhichside_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7783-prefix-repair-memowhichside-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7783-prefix-repair-memowhichside-policy.npz)
