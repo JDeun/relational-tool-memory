@@ -51715,3 +51715,51 @@ A와 B의 로짓 차를 표시별로 읽고 중립을 뺀 변화량의 부호를
 매 묶음의 네 도구에서 각각 공동 오류율의 하한과 상한 중 하나를 택하는 열여섯 조합을 고정했다. 여덟 묶음의 재검사 대상은 겹치지 않는다. 각 묶음에 별개의 조합을 허용한 하한과 상한을 판정에 쓴다. 같은 네 자리의 조합을 여덟 묶음에 공통으로 적용한 진단도 함께 남긴다.
 
 [계산 코드](../research/evaluations/rtm_repair_memocouple_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7500-prefix-repair-memocouple-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7500-prefix-repair-memocouple-policy.npz)
+
+### R7492 위치 문제에서 내부 판독은 12.50%p, 직접 계산은 21.88%p 올랐으나 채택 기준을 통과하지 못했다
+
+다른 16쌍에서 각각 3.125%p 내려갔다. 위치 비교 보정 p값은 코사인 0.1875, 내부 두 모델 각각 0.625다. 기존 두 진단의 동점은 풀렸다. 출처 포함 1,024개 조건에서 Qwen과 Gemma는 각각 기억 차단 646·714점, 주 방식 710·650점, 새 코사인 724·658점이었다. 내부 고유 이득 기준은 양쪽 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopos_score.py) · [실험 정보](../research/results/rtm-autoresearch-7492-prefix-repair-memopos-score.json) · [원본 배열](../research/results/rtm-autoresearch-7492-prefix-repair-memopos-score.npz)
+
+### R7493 두 표시와 순서 교환, 복원, 배율 대조, 보정 검정을 독립 검산했다
+
+위치가 상수인 대조는 기존 위치 없는 대조와 동일한 두 영역별 정답률을 보였다. [출처별 사후 계산](../research/evaluations/rtm_repair_memopos_audit.py)에서 Gemma가 기억 차단 대비 함수에서 66점을 얻고 전표에서 130점을 잃었다. [결과 해석](../docs/position-memory.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memopos_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7493-prefix-repair-memopos-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7493-prefix-repair-memopos-verify.npz)
+
+### R7495 점검한 도구와 신뢰도가 비슷하면 두 내부 판독에서 0.52%p 개선되고 뒤집히면 1.81%p 내려갔다
+
+오류율 5%와 35% 두 방향에서는 예상대로 유지 +1.48%p, 역전 −3.27%p였다. 다섯 조건 평균 유지 이득 1%p를 요구한 채택 기준에는 미달했다. 평균 손익이 0인 역전 확률은 두 모델에서 22.27%, 직접 계산에서 20.06%였다. 시험 가정에 한정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprior_score.py) · [실험 정보](../research/results/rtm-autoresearch-7495-prefix-repair-memoprior-score.json) · [원본 배열](../research/results/rtm-autoresearch-7495-prefix-repair-memoprior-score.npz)
+
+### R7496 여덟 번 재검사할 때의 256가지 결과와 출처 선택을 직접 열거했다
+
+두 오류율의 20분율 정수 가중치를 써서 여덟 묶음에서 각각 대상 28개로 계산한 정답률, 선택 확률, 손익분기점, 채택 여부를 대조했다. 두 내부 판독에서 역전 시 최대 손실은 4.06%p였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoprior_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7496-prefix-repair-memoprior-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7496-prefix-repair-memoprior-verify.npz)
+
+### R7498 쓰기 직전과 내부 변화량의 선택은 두 모델 모두 1,024건 전부 일치했다
+
+출처 판단과 가중치를 고정하면 두 선택을 문항별로 전환할 때의 이득 상한은 0이다. 전체 로짓까지 포함해 정답을 아는 경우에도 출처 포함 개선은 Qwen 최대 1.86%p, Gemma 최대 1.66%p였다. 이 문항에서 현재 후보 세 개만 조합해 2%p를 얻는 방향은 접는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolimit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7498-prefix-repair-memolimit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7498-prefix-repair-memolimit-score.npz)
+
+### R7499 부호의 일치와 출처 차단으로 각각 1,007건과 1,008건의 동일 선택을 설명했다
+
+출처가 알려진 함수 요청에서는 두 모델에서 512개 중 496개가 개별 표시의 부호 조건을 만족했다. 독립 재구성에서 남은 경우까지 모두 최종 두 선택이 같았다. 다른 구조나 새로운 입력에서의 이득을 제한하는 정리는 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolimit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7499-prefix-repair-memolimit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7499-prefix-repair-memolimit-verify.npz)
+
+### R7501 두 기록이 함께 틀릴 수 있는 범위 전체에서도 유지 이득은 1%p보다 작았다
+
+도구별로 공동 오류율을 다르게 둔 다섯 조건 평균에서 주 정책의 두 내부 판독은 유지 +0.43~+0.64%p, 역전 −1.92~−1.46%p였다. 직접 코사인은 유지 +0.42~+0.67%p, 역전 −2.20~−1.66%p였다. 가장 유리한 역전 환경에서도 손해였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocouple_score.py) · [실험 정보](../research/results/rtm-autoresearch-7501-prefix-repair-memocouple-score.json) · [원본 배열](../research/results/rtm-autoresearch-7501-prefix-repair-memocouple-score.npz)
+
+### R7502 공동 오류의 영향을 대상과 재검사 도구로 나누어 검산했다
+
+균등한 두 규칙과 동일 기록에 같은 답을 내는 조건에서 비트를 둘 다 바꾸면 정답률의 합이 1이었다. 대상 자체에서는 공동 오류의 항이 사라졌다. 재검사 도구에서는 열여섯 조합마다 256가지 결과의 정수 가중치를 합산해 두 종류의 경계와 선택 판정을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocouple_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7502-prefix-repair-memocouple-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7502-prefix-repair-memocouple-verify.npz)

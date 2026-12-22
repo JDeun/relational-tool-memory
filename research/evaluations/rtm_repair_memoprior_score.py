@@ -7,8 +7,8 @@ import rtm_repair_memoprior_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7495, "score")
-LOCK = "LOCK7494"
-COMMIT = "COMMIT7494"
+LOCK = "d24ac4bdf70b8f2501294034a14c7921e952d80829dbafa55f292a8a1eece7c1"
+COMMIT = "a8fd84fce0e964ef8aa2e9d200cd61b890f6b1aa"
 
 
 def counts(rate):

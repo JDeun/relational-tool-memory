@@ -6,8 +6,8 @@ from rtm_repair_memoprior_score import exposure
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7501, "score")
-LOCK = "LOCK7500"
-COMMIT = "COMMIT7500"
+LOCK = "14bb755213bc841949cf25da9ab27571e99a4d658934b4dda244f9f0e60f9b2b"
+COMMIT = "a8fd84fce0e964ef8aa2e9d200cd61b890f6b1aa"
 
 
 def pooled(scores, a, b, c):

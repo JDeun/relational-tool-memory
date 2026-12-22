@@ -5,8 +5,8 @@ import rtm_repair_memolimit_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7498, "score")
-LOCK = "LOCK7497"
-COMMIT = "COMMIT7497"
+LOCK = "c5dcba5cd01e1c6fded03a3dcac50bd39164cbeb6399d552d7dea69adbc0e370"
+COMMIT = "a8fd84fce0e964ef8aa2e9d200cd61b890f6b1aa"
 
 
 def summarize(a, key, cert):

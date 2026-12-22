@@ -1,5 +1,7 @@
 # 새 이름을 만나면 어떤 기록을 써야 할까
 
+[후속 시험에서 입력과 출력의 위치를 기억하도록 바꾸고 출처별 오류율을 바꿔 보았다.](position-memory.md)
+
 **같은 모델에 출처를 따로 묻는 방식은 새 문장에서 두 모델 모두 채택 기준을 넘지 못했다.** 함수 입력과 기록을 비교한 다음 내부에 쓰는 과정에서도 손실이 있었다. 기억이 점수를 얼마나 바꿨는지 따로 읽으면 이 손실을 회복했다. 쓰기 전의 판단을 넘어서는 이득은 확인되지 않았다.
 
 [앞선 두 이름 시험](question-source.md) · [새 시험 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/57cf0086027013f8cb98ebe0d4626b782f5ea3c4) · [자료와 구조](https://github.com/JDeun/relational-tool-memory/commit/0d7573a32be717c79071b77f7290f8fcf4908727) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/82aae348af58fa7df00aee0360282b26deb490c6) · [주 결과와 검산](https://github.com/JDeun/relational-tool-memory/commit/bc42ef03d4be01904bcdc7f5744ec78da7edcbd7)

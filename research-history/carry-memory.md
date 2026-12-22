@@ -10380,6 +10380,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7500-한-도구에서-두-기록이-함께-틀릴-수-있는-범위의-양-끝을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7492 위치 문제에서 내부 판독은 12.50%p, 직접 계산은 21.88%p 올랐으나 채택 기준을 통과하지 못했다
+
+[실험 기록](experience-trust-followup.md#r7492-위치-문제에서-내부-판독은-1250p-직접-계산은-2188p-올랐으나-채택-기준을-통과하지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7493 두 표시와 순서 교환, 복원, 배율 대조, 보정 검정을 독립 검산했다
+
+[실험 기록](experience-trust-followup.md#r7493-두-표시와-순서-교환-복원-배율-대조-보정-검정을-독립-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7495 점검한 도구와 신뢰도가 비슷하면 두 내부 판독에서 0.52%p 개선되고 뒤집히면 1.81%p 내려갔다
+
+[실험 기록](experience-trust-followup.md#r7495-점검한-도구와-신뢰도가-비슷하면-두-내부-판독에서-052p-개선되고-뒤집히면-181p-내려갔다)에서 입력과 검증 범위를 확인한다.
+
+## R7496 여덟 번 재검사할 때의 256가지 결과와 출처 선택을 직접 열거했다
+
+[실험 기록](experience-trust-followup.md#r7496-여덟-번-재검사할-때의-256가지-결과와-출처-선택을-직접-열거했다)에서 입력과 검증 범위를 확인한다.
+
+## R7498 쓰기 직전과 내부 변화량의 선택은 두 모델 모두 1,024건 전부 일치했다
+
+[실험 기록](experience-trust-followup.md#r7498-쓰기-직전과-내부-변화량의-선택은-두-모델-모두-1024건-전부-일치했다)에서 입력과 검증 범위를 확인한다.
+
+## R7499 부호의 일치와 출처 차단으로 각각 1,007건과 1,008건의 동일 선택을 설명했다
+
+[실험 기록](experience-trust-followup.md#r7499-부호의-일치와-출처-차단으로-각각-1007건과-1008건의-동일-선택을-설명했다)에서 입력과 검증 범위를 확인한다.
+
+## R7501 두 기록이 함께 틀릴 수 있는 범위 전체에서도 유지 이득은 1%p보다 작았다
+
+[실험 기록](experience-trust-followup.md#r7501-두-기록이-함께-틀릴-수-있는-범위-전체에서도-유지-이득은-1p보다-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R7502 공동 오류의 영향을 대상과 재검사 도구로 나누어 검산했다
+
+[실험 기록](experience-trust-followup.md#r7502-공동-오류의-영향을-대상과-재검사-도구로-나누어-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13270,6 +13302,14 @@ python research/evaluations/rtm_repair_memopos_policy.py
 python research/evaluations/rtm_repair_memoprior_policy.py
 python research/evaluations/rtm_repair_memolimit_policy.py
 python research/evaluations/rtm_repair_memocouple_policy.py
+python research/evaluations/rtm_repair_memopos_score.py
+python research/evaluations/rtm_repair_memopos_verify.py
+python research/evaluations/rtm_repair_memoprior_score.py
+python research/evaluations/rtm_repair_memoprior_verify.py
+python research/evaluations/rtm_repair_memolimit_score.py
+python research/evaluations/rtm_repair_memolimit_verify.py
+python research/evaluations/rtm_repair_memocouple_score.py
+python research/evaluations/rtm_repair_memocouple_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
