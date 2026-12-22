@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–7736 from the 133 frozen backbone captures."""
+"""Read-only replay of R6879–7752 from the 135 frozen backbone captures."""
 
 import json
 from importlib import import_module
@@ -229,6 +229,11 @@ ROUNDS = (
     ("memophase", ("policy", "score", "verify")),
     ("memogap", ("policy", "score", "verify")),
     ("memosparse", ("policy", "score", "verify")),
+    ("memocontext", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("memorefitted", ("policy", "score", "verify")),
+    ("memoallocation", ("policy", "score", "verify")),
+    ("memocontext", ("saturation",)),
+    ("memoriskvalue", ("policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -364,6 +369,8 @@ CAPTURES = {
     7706,
     7720,
     7721,
+    7738,
+    7739,
 }
 
 

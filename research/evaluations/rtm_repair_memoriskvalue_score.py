@@ -5,8 +5,8 @@ import rtm_repair_memoriskvalue_policy as p
 from rtm_repair_memobind_score import holm
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7750"
-COMMIT = "COMMIT7750"
+LOCK = "7a59d2c6972aa3852d024d037ce6ddc7f43a341dac76f1dae501b0d63a46043b"
+COMMIT = "9eb572a511b9155102edb88f8c56c160b9400ad8"
 DEST = p.file(7751, "score")
 UNIT = 1600 * 1536
 

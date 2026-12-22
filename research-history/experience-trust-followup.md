@@ -53887,3 +53887,15 @@ R7707의 관계 단독 15열과 R7722의 0열을 각 모델의 훈련 표본으�
 R7707과 R7722로만 경험적 이득을 추정했다. R7740의 과거 표시 마진과 부여한 위험 정보로 세 판독과 다섯 배정 방식의 선택을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoriskvalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7750-prefix-repair-memoriskvalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7750-prefix-repair-memoriskvalue-policy.npz)
+
+### R7751 위험과 예상 이득을 곱해도 위험 우선 대비 채택 기준에 미달했다
+
+네 위험 차이에서 정확한 위험 정보를 주면 두 모델 모두 평균 74.06%였다. 위험 우선 73.93% 대비 보정 p값은 0.559였다. 수치 우선 직접 계산은 같은 정책에서 74.28%였다. 위험을 반대로 주면 내부 결과는 67.46%와 67.47%까지 내려갔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoriskvalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7751-prefix-repair-memoriskvalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7751-prefix-repair-memoriskvalue-score.npz)
+
+### R7752 위험과 이득의 순서 및 잘못된 위험 입력 결과 검산
+
+두 과거 자료의 경계와 정정 가치를 순서통계량으로 검산했다. 위험 배치 두 방향과 잘못된 보고를 모두 정수 단위로 누적해 16군 및 전체 정답률을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoriskvalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7752-prefix-repair-memoriskvalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7752-prefix-repair-memoriskvalue-verify.npz)
