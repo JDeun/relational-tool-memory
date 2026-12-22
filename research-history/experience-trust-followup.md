@@ -52481,3 +52481,33 @@ R7582·7583을 채점하기 전 R7581 자료를 공유하는 별도 분석을 �
 같은 내부 모델에서 여섯 대조를 둔다. 같은 방향에서 비동점 중 표시 사용률만 전체 사전분포에서 일치시킨 무작위 선택, 비동점마다 항상 표시, 과거만, 최근만, 두 시점 합계, 항상 가리기다. 기간별 비교는 점검 오류가 더 적은 쪽을 선택하며 동률이면 가린다. 비동점마다 항상 표시하는 대조는 최근 점검이 동률인 경우에만 과거를 쓰는 규칙과 같을 것으로 예측한다. 같은 문턱을 쓰는 벡터 조절, 외부, 학습형 직접, 위치 코사인도 비교한다. 마지막 네 방식은 R7584의 각자 출력을 쓴다. 두 시점의 오류율 유지와 역전 각각의 기대 정답률, 한쪽만 틀린 경우, 갱신 비용과 표시 비율을 남긴다.
 
 주판정은 유지 3 대 역전 1의 기대 정답률이다. 양 모델 모두 처음 여섯 대조 대비 0.5%p, 마지막 네 대조 대비 2%p 이상, 두 언어 양수, 16개 상황 부호 반전 양측 검정과 전체 20개 비교 Holm 보정 0.05 이하를 요구한다. 완전 역전에서도 항상 가림 대비 손실이 0.5%p 이내여야 한다. 점검 자체의 출처 선택은 개선해도 최종 예측에서 대조를 모두 앞서기 어렵다고 본다. 이 분석은 새 독립 표본에 해당하지 않는다.
+
+### R7582 Qwen의 대칭 편집과 일반 문장 주입 실행
+
+GB10에서 113.88초 동안 실행했다. 실제 전체 순전파와 마지막 블록 재계산의 최대 차이는 0.000030 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosigned_run.py) · [실험 정보](../research/results/rtm-autoresearch-7582-prefix-repair-memosigned-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7582-prefix-repair-memosigned-qwen.npz)
+
+### R7583 Gemma의 대칭 편집과 일반 문장 주입 실행
+
+GB10에서 167.77초 동안 실행했다. 전체 순전파와 재계산의 최대 차이는 0.000029 미만이었다. 두 실행 모두 새 자료를 학습에 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosigned_run.py) · [실험 정보](../research/results/rtm-autoresearch-7583-prefix-repair-memosigned-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7583-prefix-repair-memosigned-gemma.npz)
+
+### R7584 세 가지 출처 표시에서 나온 답 고정
+
+함수 질문에서 같은 두 관측을 갖는 경우의 예측이 정답 세계에 따라 달라지지 않는지 확인했다. 같은 보기에서는 편집이 없었고 정정 후 원래 로짓이 복원됐다. 전표를 포함한 전체 조건과 실제 최종 로짓 판독도 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosigned_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7584-prefix-repair-memosigned-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7584-prefix-repair-memosigned-policy.npz)
+
+### R7587 상한을 둔 편집의 네 판독 고정
+
+편집으로 생긴 변화만 읽는 경우와 최종 로짓으로 선택하는 경우를 각각 제한 전후로 저장했다. 제한 전 변화 판독은 R7584와 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoclip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7587-prefix-repair-memoclip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7587-prefix-repair-memoclip-policy.npz)
+
+### R7590 갱신에 쓸 신뢰도와 적용 조건 고정
+
+두 시점과 두 출처에서 얻는 오류 수 조합 81개를 모두 열거했다. 사후 우세의 방향은 최근 오류 수가 다르면 최근, 같으면 과거 순으로 적게 틀린 출처를 따르는 것과 일치했다. 사용 횟수를 맞춘 대조는 동점이 아닌 경우에 고정 확률로만 표시를 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorenew_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7590-prefix-repair-memorenew-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7590-prefix-repair-memorenew-policy.npz)
