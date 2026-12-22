@@ -52217,3 +52217,33 @@ R7551의 점수를 보기 전에 후속 분석을 고정한다. R7545에서는 �
 R7551의 성적을 열기 전에 이전 시험에서 관측된 재실행 절약을 새 패널에서 검증한다. 주 대상은 R7537·7538의 가중치를 그대로 사용한 이전 내부 피드백이다. R7542~7544의 함수 요청 512조건, 동의 시 생략 규칙, 재실행 대상, 오류율, 호출 수를 맞춘 무작위 생략 대조와 판정 코드를 유지한다. 주 독립 자료는 이전 패널에 없는 32쌍이며 R7555·7558과는 같은 자료다.
 
 두 모델 각각 세 재실행 품질에서 호출률을 맞춘 무작위 이상, 항상 재실행 대비 무오류 시 0.5%p 이내 손실, 나머지 두 품질에서는 손실이 없고 추가 호출을 20% 이상 줄이면 재현으로 인정한다. 추가 호출과 전체 호출 절감을 구분한다. 새 중심화 방식, 벡터, 외부, 학습형 직접, 배율 1, 위치 코사인을 나머지 여섯 방식으로 정한다. 공통 코사인 선택과 독립 10% 오류에서 기존 내부 피드백이 여섯 방식보다 각각 2%p 이상, 언어별 양수, 16개 상황 단위 양측 부호 반전 및 12개 비교 Holm 보정 0.05 이하면 내부 우위를 인정한다. 주 대상의 추가 호출 절감은 두 모델 모두 40% 이상으로 예상한다. 무오류 반복 때 손실이 커져 한 모델 이상에서 절약 기준 중 하나를 놓칠 수 있다고 본다. 내부 우위를 예상하지 않는다.
+
+### R7552 Qwen의 두 단계 내부 계산과 전체 순전파
+
+GB10에서 Qwen3.5 0.8B Base의 가중치를 동결하고 27,544개 매개변수의 모듈 네 개를 각각 훈련했다. 학습·본 질문·이름 확인은 각각 40,004, 115,408, 19,240토큰이었다. 별도 검사와 모델 적재를 포함해 132.44초가 걸렸다. 사전 고정한 64개 표시에서 편집 전후의 전체 순전파와 마지막 블록 재계산의 최대 오차는 0.00002480, 0.00003433이었다. 편집 벡터는 60개 표시에서 0이 아니었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocenter_run.py) · [실험 정보](../research/results/rtm-autoresearch-7552-prefix-repair-memocenter-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7552-prefix-repair-memocenter-qwen.npz)
+
+### R7553 Gemma의 두 단계 내부 계산과 전체 순전파
+
+같은 GB10에서 Gemma 4 E2B를 동결했다. 네 모듈의 매개변수는 각각 34,712개였다. 학습·본 질문·이름 확인은 각각 40,532, 118,800, 20,160토큰이었다. 전체 실행 시간은 266.54초였다. 64개 표시의 편집 전후 최대 오차는 0.00004005, 0.00003242였다. 60개 표시에서 편집이 0이 아니었다. 두 모델 모두 별도 추론 작업과 GPU를 공유했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocenter_run.py) · [실험 정보](../research/results/rtm-autoresearch-7553-prefix-repair-memocenter-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7553-prefix-repair-memocenter-gemma.npz)
+
+### R7554 훈련 배율 평균을 고정한 대조와 예측 저장
+
+훈련 768행에서 구한 배율 평균은 Qwen (1.16035, 0.74074), Gemma (1.14623, 1.07106)였다. 같은 기록을 복원하면 모든 방법의 로짓과 선택이 정확히 복원됐다. 두 보기의 특징을 같게 하면 쓰기 신호가 사라졌다. 기억을 끄고 일반 문장 24개를 검사했을 때 전체 어휘 로짓이 실험 전후 일치했다. 숨은 규칙만 바꾼 동일 관측의 답도 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocenter_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7554-prefix-repair-memocenter-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7554-prefix-repair-memocenter-policy.npz)
+
+### R7557 재확인한 입력을 표시하고 우선순위 고정
+
+두 과거 입력으로 직접 실행한 128개 응답을 확인했다. 여덟 방식 모두 같은 코사인 규칙으로 어느 입력을 반복할지 정한다. 관측값 네 조합에서 양쪽 기록의 영향을 같게 둔 경우, 어느 한쪽을 네 배 우대한 경우, 각각 단독인 경우의 답을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopriority_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7557-prefix-repair-memopriority-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7557-prefix-repair-memopriority-policy.npz)
+
+### R7560 과거 피드백 가중치와 생략 정책을 그대로 적용
+
+R7537·7538에서 읽어 온 과거 가중치에 R7542의 생략 규칙을 적용했다. 두 기록을 따로 썼을 때 한쪽이라도 동점이거나 서로 다른 답을 지지할 때만 추가 확인한다. 중심화한 피드백과 다른 다섯 대조에도 같은 방법을 적용해 선택을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoskiptest_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7560-prefix-repair-memoskiptest-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7560-prefix-repair-memoskiptest-policy.npz)
