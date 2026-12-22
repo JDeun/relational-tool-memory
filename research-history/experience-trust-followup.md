@@ -51545,3 +51545,27 @@ R7476과 R7477은 열 판독의 시간을 한 묶음으로 저장하므로 R7475
 과거와 추가 확인의 실제 두 기록만 담은 요청과 두 보기를 사용한다. 채점용 반대 세계는 판독기에 보내지 않는다. 각 방법의 계산을 순환 순서로 다섯 번 측정하기 전에 한 번 준비 실행한다. 전처리한 입력 토큰부터 백본을 한 번 계산한 상태의 확보까지와, 두 이름을 비교한 뒤 그 결정을 적용하는 추가 판독을 따로 잰다. 후자의 시간에는 파이썬 리터럴의 특징 생성, 필요한 전송과 실제 조건부 계산, 두 표시에서 최종 선택을 만드는 과정이 포함된다. 실제 선택이 전표라면 함수 기록을 읽지 않는다. 주 비교 여섯 방식과 새 내부 결합을 모두 포함한다. 백본과 토큰 준비, 질문 인코딩과 주 판독을 구분한다. 토큰화와 파일 입출력, 모델 로딩, 환경의 실제 함수 호출은 추론 시간에서 제외한다. 한 번의 공유 경로와 반복한 판독의 중앙값 합은 분리 계측한 추정치로 표시한다. 장비는 공유 중이며 속도 우위 주장은 하지 않는다.
 
 두 질문의 예측과 조건부로 계산한 일곱 방식의 선택을 R7478에 고정할 선택과 대조한다. 표시를 두 개씩 묶어서 계산하면 배치 크기와 순서가 달라져 수치가 변할 수 있다. 모든 선택이 일치한다고 예측하되 차이를 숨기지 않고 보고한다. 출처가 전표일 때 내부 경로에서 기록을 읽은 건수는 0이어야 한다. 내부 기억 삽입과 제거가 실제 선택에 미친 영향은 R7479 기준에 따른다.
+
+### R7476 Qwen에서 20,624개 매개변수의 내부·외부 모듈을 각각 학습했다
+
+이전 32쌍의 기록만 학습에 사용했다. 각 모듈은 80회 갱신했다. 본 질문과 지시, 함수 이름, 역할 선택을 별도로 실행했다. 학습과 평가를 모두 합쳐 236,724토큰이다. 본 질문의 편집 전 재계산 최대 로짓 오차는 약 0.00000763이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobind_run.py) · [실험 정보](../research/results/rtm-autoresearch-7476-prefix-repair-memobind-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7476-prefix-repair-memobind-qwen.npz)
+
+### R7477 Gemma의 내부·외부 모듈은 각각 25,232개 매개변수를 사용했다
+
+같은 배정의 학습과 평가에서 총 245,588토큰을 처리했다. 본 질문의 편집 전 재계산 최대 로짓 오차는 약 0.00001717이었다. 두 모델에서 올바른 첫 기록을 다시 넣은 경로의 두 보기 로짓이 최초 계산과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobind_run.py) · [실험 정보](../research/results/rtm-autoresearch-7477-prefix-repair-memobind-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7477-prefix-repair-memobind-gemma.npz)
+
+### R7478 두 출처 질문의 예측과 16가지 응답 방식을 고정했다
+
+주 경로는 실행 결과와 전표를 가린 두 질문에서 같은 이름이 나올 때만 기억을 사용한다. 설명에 있는 실제 이름 배정을 쓰는 진단은 별도다. 각 배정에서 한 번 정한 출처를 두 전표와 두 세계가 공유한다. 보기 두 순서의 차와 결정은 정답 채점 전에 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobind_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7478-prefix-repair-memobind-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7478-prefix-repair-memobind-policy.npz)
+
+### R7481 계측용 요청마다 실제 관측한 과거 두 건만 남겼다
+
+항목의 하위 다섯 비트에서 언어·배정·지시·전표·세계 조합을 하나씩 뽑았다. 세계는 최상위 비트와 언어 비트를 배타적 논리합으로 섞어 두 영역에서 균형을 맞췄다. 원본에서 본 질문과 네 가지 보조 표시 쌍의 토큰, 관측한 기록, 새 입력과 보기, 고정 가중치만 내보냈다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocost_data.py) · [실험 정보](../research/results/rtm-autoresearch-7481-prefix-repair-memocost-data.json) · [원본 배열](../research/results/rtm-autoresearch-7481-prefix-repair-memocost-data.npz)
