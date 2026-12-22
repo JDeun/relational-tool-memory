@@ -12204,6 +12204,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7954-재실행의-오류까지-고려한-이력-2197가지에서-같은-호출-예산-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7949 분리한 세 기억의 내부 쓰기 판정
+
+[실험 기록](experience-trust-followup.md#r7949-분리한-세-기억의-내부-쓰기-판정)에서 입력과 검증 범위를 확인한다.
+
+## R7950 세 경로와 표시 쌍 판정 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7950-세-경로와-표시-쌍-판정-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7952 정확한 확인 한 번의 배정 결과
+
+[실험 기록](experience-trust-followup.md#r7952-정확한-확인-한-번의-배정-결과)에서 입력과 검증 범위를 확인한다.
+
+## R7953 정확한 확인의 선택과 정정 검산
+
+[실험 기록](experience-trust-followup.md#r7953-정확한-확인의-선택과-정정-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7955 대체 출처가 틀릴 때 재검증의 득실
+
+[실험 기록](experience-trust-followup.md#r7955-대체-출처가-틀릴-때-재검증의-득실)에서 입력과 검증 범위를 확인한다.
+
+## R7956 재확인 실패 가능성과 호출 예산 검산
+
+[실험 기록](experience-trust-followup.md#r7956-재확인-실패-가능성과-호출-예산-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7957 실제 반환값을 구별할 수 있는 위치 고정
+
+[실험 기록](experience-trust-followup.md#r7957-실제-반환값을-구별할-수-있는-위치-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15550,6 +15578,13 @@ python research/evaluations/rtm_repair_memoseparate_data.py
 python research/evaluations/rtm_repair_memoseparate_policy.py
 python research/evaluations/rtm_repair_memoseparatecheck_policy.py
 python research/evaluations/rtm_repair_memoseparaterisk_policy.py
+python research/evaluations/rtm_repair_memoseparate_score.py
+python research/evaluations/rtm_repair_memoseparate_verify.py
+python research/evaluations/rtm_repair_memoseparatecheck_score.py
+python research/evaluations/rtm_repair_memoseparatecheck_verify.py
+python research/evaluations/rtm_repair_memoseparaterisk_score.py
+python research/evaluations/rtm_repair_memoseparaterisk_verify.py
+python research/evaluations/rtm_repair_memoseparateeffect_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -8,8 +8,8 @@ from rtm_repair_memoseparate_policy import METHODS, mix
 from rtm_repair_memoseparate_score import regime
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7951"
-COMMIT = "COMMIT7951"
+LOCK = "448a95dd7c3bd590571e2f1b9d1261e25f4e18b2b0b87dd1d2034bc4fafbde40"
+COMMIT = "422db273d9ddc0e99b4907160f39b7847e4fbe70"
 DEST = p.file(7952, "score")
 POLICIES = (*p.NAMES, "no check")
 DIRECT = (1, 2, 6, 8)

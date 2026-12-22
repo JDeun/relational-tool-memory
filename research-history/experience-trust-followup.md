@@ -55563,3 +55563,45 @@ R7952에서 정확하게 다시 확인해도 내부 경로의 영향과 추정 �
 R7951의 다섯 고정 선택에서 정답과 두 입력의 원래 반환값이 정해졌을 때 실제로 값이 바뀌는 정정인지 먼저 구분한다. 원래부터 맞거나 두 구현의 값이 같으면 해당 위치를 확인해도 모델 입력과 판정이 같아야 한다. 내부 RTM에서 전체 시행 대비 반환값을 바꾼 비율 C, 정정으로 얻은 정답 점수의 양수 부분 G, 잃은 정답 점수 L을 집계한다. 동점은 반점이다. 정답률의 증가는 G−L이고 조건부 순효과 B는 (G−L)/C다. C=0이면 B를 0으로 둔다. 선택 정보와 도구 호출 수를 바꾸지 않는다.
 
 주 후보 1과 무작위 0의 차이를 (C₁−C₀)(B₁+B₀)/2와 (B₁−B₀)(C₁+C₀)/2로 대칭 분해한다. 각 항은 기회 빈도와 조건부 순효과의 산술 기여다. 같은 방식으로 원래 두 출처 중 하나가 두 구현에서 같은 값을 내는 도구 32개와 두 출처 모두 구별하는 도구 32개도 따로 집계한다. 두 집단 평균이 전체와 같아야 한다. 높은 영향이 실제 오류를 고쳤을 때의 긍정적인 판정 변화로 이어지지 않는 것이 열세의 원인일 것으로 예상한다. 본 사후 분해만으로 개별 기록의 원인 효과를 추론하지 않는다.
+
+### R7949 분리한 세 기억의 내부 쓰기 판정
+
+Qwen 58.144%, Gemma 57.345%다. 조기 평균보다 각각 +0.829, +2.241%p, 기존 내부보다 +0.203, +1.503%p다. 네 비교 보정 p값은 순서대로 모델별 0.9033·0.9033과 0.1016·0.1523이다. 같은 수치 특징을 읽는 릿지 58.781%보다 모두 낮아 구조 개선과 고유 우위를 모두 기각한다. 열 개 진단 중 Gemma의 신뢰도 중립 대비 +2.587%p만 보정 p=0.0293이다. 일반 문장 120개에서 강제 쓰기 조건별 평균 KL 최댓값은 0.000128과 0.000408 nat, 최상위 토큰 변화는 둘 다 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparate_score.py) · [실험 정보](../research/results/rtm-autoresearch-7949-prefix-repair-memoseparate-score.json) · [원본 배열](../research/results/rtm-autoresearch-7949-prefix-repair-memoseparate-score.npz)
+
+### R7950 세 경로와 표시 쌍 판정 독립 검산
+
+독립 계산으로 모델별 예측과 16개 분야 점수, 대조 차이와 다중 비교 판정, 일반 문장 보존을 대조했다. R7930을 다시 쓴 개발 결과다. 통합 관계 경로를 끄면 Qwen 3.254%p, Gemma 0.644%p 하락했으나 열 비교 보정 p값은 각각 0.1055와 1이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7950-prefix-repair-memoseparate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7950-prefix-repair-memoseparate-verify.npz)
+
+### R7952 정확한 확인 한 번의 배정 결과
+
+두 입력과 두 구현을 64개 도구에서 다시 실행해 반환값 256개를 확인했다. 각 가상 이력에서는 선택한 한 건만 사용했다. 내부 영향과 추정 오류율을 곱한 규칙으로 Qwen 58.756%, Gemma 58.213%다. 확인 생략보다 +0.612, +0.868%p지만 무작위 배정 59.099%, 58.398%보다 낮았다. 릿지 자체 배정과 판독은 두 모델에서 59.787%다. 배정 개선과 내부 우위 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparatecheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-7952-prefix-repair-memoseparatecheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-7952-prefix-repair-memoseparatecheck-score.npz)
+
+### R7953 정확한 확인의 선택과 정정 검산
+
+관측 이력에 따라 바뀌는 선택과 감사 이력의 확률을 보존해 재계산했다. 두 구현이 같은 반환값을 내는 위치에서 구현만 바꿔도 배정과 판정이 변하지 않는다. 합성 시험에서 비교 대상 외의 두 번째 관측도 바꾸던 예시를 바로잡았다. 실제 점수는 고정한 선택과 판독을 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparatecheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7953-prefix-repair-memoseparatecheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7953-prefix-repair-memoseparatecheck-verify.npz)
+
+### R7955 대체 출처가 틀릴 때 재검증의 득실
+
+대체 출처의 감사 오류가 더 적은 경우에만 확인한 내부 후보는 Qwen 58.086%, Gemma 57.542%다. 같은 횟수로 원래 선택을 사용한 경우 대비 +0.493, +0.471%p로 보정 p=0.0928, 0.0579다. 감사 횟수만 사용한 배정보다 +0.060, +0.063%p, 릿지 기반 배정보다 −0.060, −0.075%p다. 두 채택 기준 모두 미달이다. 대체 오류율 45%에서 항상 확인하면 생략보다 3.932, 3.342%p 하락했다. 조건부 후보의 하락은 0.003, 0.027%p다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparaterisk_score.py) · [실험 정보](../research/results/rtm-autoresearch-7955-prefix-repair-memoseparaterisk-score.json) · [원본 배열](../research/results/rtm-autoresearch-7955-prefix-repair-memoseparaterisk-score.npz)
+
+### R7956 재확인 실패 가능성과 호출 예산 검산
+
+독립 계산으로 대체 출처의 감사와 실제 오류를 구분하고, 같은 호출 조건을 적용한 네 규칙의 점수와 비교 판정을 검산했다. 채점 전 합성 시험에서 배열 축 하나가 누락된 오류를 발견해 수정했다. 수정 후 합성 검산과의 최대 차이는 3.22×10⁻¹⁵였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparaterisk_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7956-prefix-repair-memoseparaterisk-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7956-prefix-repair-memoseparaterisk-verify.npz)
+
+### R7957 실제 반환값을 구별할 수 있는 위치 고정
+
+R7952의 반환값과 R7945의 원본을 대조했다. 두 위치 중 한 곳만 구현에 따라 값이 다른 도구 32개와 양쪽 모두 다른 도구 32개로 나눈다. 이 표는 진단 전용이다. R7951의 어느 규칙에도 제공하지 않는다. 계획의 아래첨자 1은 주 후보, 0은 무작위이며 저장된 배열에서는 각각 열 0과 열 1이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparateeffect_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7957-prefix-repair-memoseparateeffect-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7957-prefix-repair-memoseparateeffect-policy.npz)
