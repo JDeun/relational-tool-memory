@@ -56253,3 +56253,21 @@ R8033에서 정답이 될 수 없는 예시 수량 1에서 2로 바꾸면 경로
 기존 32개 조건의 확인 기록과 두 요청을 모두 대조했다. 완성할 요청의 실제 접두사와 과거 기록, 현재 확인은 변하지 않았다. 예시 안의 경로와 수량을 각각 `<lane>`과 `<amount>`로 바꿨다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolaneblank_data.py) · [실험 정보](../research/results/rtm-autoresearch-8035-prefix-repair-memolaneblank-data.json) · [원본 배열](../research/results/rtm-autoresearch-8035-prefix-repair-memolaneblank-data.npz)
+
+### R8036 Qwen에서 실제 값이 없는 서식으로 192건을 생성했다
+
+GB10에서 R8024와 같은 체크포인트와 8번 블록을 사용했다. 차단, 본문, 내부 슬롯 각각에서 같은 두 과제를 실행했다. 완성한 출력의 구문을 사후 수정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolaneblank_run.py) · [실험 정보](../research/results/rtm-autoresearch-8036-prefix-repair-memolaneblank-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8036-prefix-repair-memolaneblank-qwen.npz)
+
+### R8037 Gemma에서 같은 예시 변경과 원래 상태 복원을 실행했다
+
+R8025와 같은 체크포인트와 11번 블록에서 실제 예시 인자를 없앤 192건의 생성 원본을 저장했다. 생성 상한과 종료 조건은 두 이전 예시와 같다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolaneblank_run.py) · [실험 정보](../research/results/rtm-autoresearch-8037-prefix-repair-memolaneblank-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8037-prefix-repair-memolaneblank-gemma.npz)
+
+### R8038 서식만 바꾼 두 모델에서 확인 상태까지의 입력과 384개 생성을 고정했다
+
+확인 값과 직후 줄바꿈까지의 입력 토큰, 확인 위치와 블록을 대조했다. 두 조건의 교체 벡터 이동량이 수치 허용 범위 안에서 일치했다. 현재 확인 결과를 가릴 때는 정책만 달리한 두 경우의 입력과 생성 토큰이 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolaneblank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8038-prefix-repair-memolaneblank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8038-prefix-repair-memolaneblank-policy.npz)

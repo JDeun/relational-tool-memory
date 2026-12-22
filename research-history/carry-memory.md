@@ -12544,6 +12544,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8035-형식-예시에서만-경로명과-수량을-빈칸으로-바꿨다)에서 입력과 검증 범위를 확인한다.
 
+## R8036 Qwen에서 실제 값이 없는 서식으로 192건을 생성했다
+
+[실험 기록](experience-trust-followup.md#r8036-qwen에서-실제-값이-없는-서식으로-192건을-생성했다)에서 입력과 검증 범위를 확인한다.
+
+## R8037 Gemma에서 같은 예시 변경과 원래 상태 복원을 실행했다
+
+[실험 기록](experience-trust-followup.md#r8037-gemma에서-같은-예시-변경과-원래-상태-복원을-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8038 서식만 바꾼 두 모델에서 확인 상태까지의 입력과 384개 생성을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8038-서식만-바꾼-두-모델에서-확인-상태까지의-입력과-384개-생성을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15975,6 +15987,9 @@ python research/evaluations/rtm_repair_memolaneexample_policy.py
 python research/evaluations/rtm_repair_memolaneexample_score.py
 python research/evaluations/rtm_repair_memolaneexample_verify.py
 python research/evaluations/rtm_repair_memolaneblank_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memolaneblank_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOLANEBLANK_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memolaneblank_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOLANEBLANK_GEMMA_OUT"
+python research/evaluations/rtm_repair_memolaneblank_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
