@@ -57483,3 +57483,27 @@ GB10에서 Qwen3.5-0.8B-Base를 고정하고 내부 쓰기와 수량 대조, 출
 새로 모의한 32개 흐름의 8,192사례에 조건 128개를 고르게 배정했다. 상태와 행동 중 무엇을 맞히려는지에 따라 검사 대상을 결정했다. 단독 개입 보고 두 건을 받은 뒤 모든 판독기의 선택을 일괄 제출하고 각자 선택한 원본의 응답 한 건만 돌려받았다. 현재와 다음 세 상황의 예측을 전부 고정했다. 합성 사례로 검산할 때 조건별 집계의 배열 축을 잘못 선택한 오류를 실제 채점 전에 수정하고 회귀 검사를 추가했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memofollowprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8188-prefix-repair-memofollowprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8188-prefix-repair-memofollowprobe-policy.npz)
+
+### R8186 한 서비스 변화 64문장의 정답 수가 Qwen 3개에서 39개로 Gemma 4개에서 46개로 늘었다
+
+같은 새 문장에서 이전 가중치와 릿지의 조합을 기준으로 삼았다. 최근접 사례만 제공하고 가중치를 바꾸지 않으면 두 모델 모두 0개였다. 이전 가중치를 새 가중치로 바꿀 때의 개선 기준도 둘 다 통과했다. 전체 128문장에서는 Qwen 60개에서 89개로, Gemma 63개에서 98개로 늘었다. 직접 계산 최고는 한 서비스 44개와 46개, 전체 94개와 98개다. 내부의 고유 이득 기준은 두 모델 모두 미달했다. Qwen은 전체 개별 행 정확도가 76.76%에서 76.56%로 소폭 낮아졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowblock_score.py) · [실험 정보](../research/results/rtm-autoresearch-8186-prefix-repair-memofollowblock-score.json) · [원본 배열](../research/results/rtm-autoresearch-8186-prefix-repair-memofollowblock-score.npz)
+
+### R8187 내부가 선택한 답은 같은 경험을 직접 계산한 답과 두 모델 모두 전부 같았다
+
+문장 배정, 언어, 입력, 상태 순서, 두 방법의 계수 및 모든 예측을 다시 계산하거나 저장한 로짓과 비교했다. 16개 표현군의 재표집과 정정 후 복원 검사를 통과했다. 한 모델당 1,024개 중 내부와 같은 최근접 사례의 네 계수로 직접 계산한 답이 다른 경우는 0개였다. 검색 오류를 고친 경우도 올바른 검색 결과를 손상한 경우도 없었다. 사전에 정한 여덟 조건의 행동은 네 관계 열로 정확히 복원된다. [보조 검산](../research/evaluations/rtm_repair_memofollowblock_agreement.py)에서 이 항등식을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowblock_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8187-prefix-repair-memofollowblock-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8187-prefix-repair-memofollowblock-verify.npz)
+
+### R8189 요청한 행동을 기준으로 검사를 바꾸자 정답이 106개와 128개 늘었다
+
+32,768개 판단에서 상태를 기준으로 고른 검사와 비교해 Qwen은 23,722개에서 23,828개로, Gemma는 24,880개에서 25,008개로 늘었다. 0.32%p와 0.39%p로 두 모델 모두 사전에 정한 0.5%p에 미달했다. 행동 기준으로 내부를 쓴 정답률은 Qwen 72.72%, Gemma 76.32%였다. 두 전략을 허용한 직접 최고는 각각 79.27%, 80.85%였다. 내부 고유 이득도 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-8189-prefix-repair-memofollowprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-8189-prefix-repair-memofollowprobe-score.npz)
+
+### R8190 흐름과 문장 표현군을 함께 바꿔 추출하자 검사 변경의 이득 구간에 0이 들어왔다
+
+각 시점의 원본과 오류, 가능한 검사의 기대값, 마지막 응답과 행동을 독립 구현으로 검산했다. 흐름만 재표집한 검사 변경 이득의 95% 구간은 Qwen +0.02~+0.60%p, Gemma +0.17~+0.60%p다. [표현군과 흐름을 함께 재표집](../research/evaluations/rtm_repair_memofollowprobe_cross.py)한 보조 구간은 각각 −0.19~+0.86%p와 −0.10~+0.88%p다. [다른 방식으로 반복 표본을 직접 합산](../research/evaluations/rtm_repair_memofollowprobe_supplement.py)해 20개 구간 끝점을 확인했다. 전체 자료 1,312쌍의 해시와 입력 출처, 새 두 모델 실행 기록과 계산 일곱 건, 관련 테스트 148건이 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8190-prefix-repair-memofollowprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8190-prefix-repair-memofollowprobe-verify.npz)

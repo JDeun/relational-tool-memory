@@ -5,9 +5,9 @@ from rtm_repair_memofollowblock_metrics import metrics
 from rtm_repair_memofollowprobe_policy import DEST as CHECK_PATH
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8185"
-COMMIT = "COMMIT8185"
-CHECK_LOCK = "CHECK8188"
+LOCK = "4bae1be906a7d7f59744b118b3c2e197c1cb44fe6afed488ef72d6bca26d2cac"
+COMMIT = "33a0426f34579deaea00c1b7e5727759ba9b005b"
+CHECK_LOCK = "eb5d33774328e8ba4018ecc80cf85a22cf242ae75315d7594ab53940e14d0113"
 DEST = p.file(8186, "score")
 
 
