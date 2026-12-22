@@ -52247,3 +52247,43 @@ GB10에서 Qwen3.5 0.8B Base의 가중치를 동결하고 27,544개 매개변수
 R7537·7538에서 읽어 온 과거 가중치에 R7542의 생략 규칙을 적용했다. 두 기록을 따로 썼을 때 한쪽이라도 동점이거나 서로 다른 답을 지지할 때만 추가 확인한다. 중심화한 피드백과 다른 다섯 대조에도 같은 방법을 적용해 선택을 저장했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoskiptest_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7560-prefix-repair-memoskiptest-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7560-prefix-repair-memoskiptest-policy.npz)
+
+### R7555 중심화는 배율 포화를 해소했으나 고정 평균보다 낮았다
+
+정상 기록의 함수 요청 512조건에서 주 판독은 Qwen 320점, Gemma 316점이었다. 훈련 배율의 평균을 고정하면 336점, 320점이었다. 바뀐 선택은 16건과 12건으로 예상보다 많았다. 이득과 손실은 각각 0 대 16, 4 대 8이었다. 학습형 직접 계산은 332점, 312점이었다. 16개 비교 모두 Holm 보정 p값이 1이었다.
+
+두 모델에서 관계 점수가 0이 아닌 항은 두 방향 각각 928개와 672개였다. 배율이 0.01 이하 또는 1.99 이상인 항은 없었다. 배율 표준편차는 Qwen (0.45913, 0.38509), Gemma (0.38599, 0.39255)였다. 포화 기준만 통과했다. 출처를 직접 고르는 1,024조건은 762점과 768점이었다. Gemma는 함수를 한 차례도 선택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocenter_score.py) · [실험 정보](../research/results/rtm-autoresearch-7555-prefix-repair-memocenter-score.json) · [원본 배열](../research/results/rtm-autoresearch-7555-prefix-repair-memocenter-score.npz)
+
+### R7556 원본 배열에서 전체 순전파와 선택을 다시 계산
+
+고정한 행 선택부터 64개 표시의 오차, 배율 분포, 일곱 기록 상태와 열 가지 방법의 점수, 훈련 평균 대비 선택 변화와 보정 검정까지 독립 코드로 검산했다. 두 모델에서 모두 일치했다. 일반 문장 24개는 기억을 끈 상태만 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocenter_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7556-prefix-repair-memocenter-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7556-prefix-repair-memocenter-verify.npz)
+
+### R7558 재실행 결과가 같을 때만 우대하는 정책도 미달
+
+우선순위를 뒤집으면 Qwen의 선택은 28.91%, Gemma는 25.39% 달라졌다. 재실행이 독립적으로 10% 틀릴 때 처음과 일치한 응답만 우대하면 58.63%, 58.99%였다. 항상 같은 비중을 쓰면 59.18%, 58.41%였다. 두 모델에서 효과 방향이 달랐다. 같은 일치 정책에서 학습형 직접 계산은 60.24%, 62.56%였다. 22개 비교 모두 Holm 보정 p값이 1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopriority_score.py) · [실험 정보](../research/results/rtm-autoresearch-7558-prefix-repair-memopriority-score.json) · [원본 배열](../research/results/rtm-autoresearch-7558-prefix-repair-memopriority-score.npz)
+
+### R7559 응답 재사용을 포함한 정책 일곱 개 검산
+
+처음 관측한 두 값과 반복 대상, 새 응답을 가능한 경우별로 열거했다. 재실행의 세 품질과 초기 오류율 다섯 쌍에서 기대점수와 우선순위 변경 비율, 22개 비교가 일치했다. 새 응답의 신뢰도는 가정이며 실제 서비스에서 측정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopriority_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7559-prefix-repair-memopriority-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7559-prefix-repair-memopriority-verify.npz)
+
+### R7561 이전 피드백의 재실행 절약이 새 연산에서 재현됐다
+
+이전 피드백은 반복 호출을 Qwen 63.67%, Gemma 61.64% 줄였다. 처음 두 번을 합친 전체 호출 절감은 각각 21.22%, 20.55%다. 항상 반복할 때와 비교해 무오류 반복 시 0.281, 0.123%p 손실이었고 독립 10% 오류 시 0.792, 1.246%p 이득이었다. 절반 재사용 시 0.396, 0.623%p 이득이었다. 두 모델 모두 같은 평균 호출률의 무작위 생략보다 세 조건에서 높았다.
+
+위치 코사인도 두 모델 모두 기준을 통과했다. 새 중심화 방식은 무오류 반복에서 0.661, 0.657%p 손실로 미달했다. 공통 선택을 적용한 내부 우위 비교는 12개 모두 보정 p값이 1이었다. 매번 가장 최근 기록 하나만 사용한 Gemma의 60.17%는 이전 피드백의 선택적 반복 58.59%보다 높았다. 절약의 기준점은 항상 반복하는 같은 방식이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoskiptest_score.py) · [실험 정보](../research/results/rtm-autoresearch-7561-prefix-repair-memoskiptest-score.json) · [원본 배열](../research/results/rtm-autoresearch-7561-prefix-repair-memoskiptest-score.npz)
+
+### R7562 이전 검산 코드를 이용해 호출과 정확도 다시 계산
+
+이름으로 판독 순서를 복원하고 R7544 코드를 적용했다. 같은 두 기록으로부터 생략 여부와 확인 대상을 복원해 호출률, 무작위 대조 및 정확도, 보정 검정과 전체 절감률을 대조했다. 저장된 수치와 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoskiptest_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7562-prefix-repair-memoskiptest-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7562-prefix-repair-memoskiptest-verify.npz)

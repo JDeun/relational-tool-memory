@@ -2,7 +2,7 @@
 
 **두 기록이 같은 답을 지지할 때 재확인을 생략하면, 모의 시험에서 추가 호출의 약 60%를 줄일 수 있었다.** 같은 기준은 직접 계산에도 통했다. 새 어댑터의 두 번째 내부 계산은 채택 기준에 미달했다. 정상 기록을 넣었을 때 학습된 관계 배율을 모델별 상수로 바꿔도 이 시험의 모든 선택이 유지됐다.
 
-[앞선 시험의 한계](frozen-memory.md) · [가설과 기준](https://github.com/JDeun/relational-tool-memory/commit/d4aa322b7d87a97c927f151e399a4c5c1dc67096) · [평가 자료와 구현](https://github.com/JDeun/relational-tool-memory/commit/1e20065e23c0df30d2f1af4e105cd3057c123183) · [채점 전 예측](https://github.com/JDeun/relational-tool-memory/commit/4c6b48b19e1f93ab4900a145b191b95f6104d377) · [전체 점수](../research-history/experience-trust-followup.md#r7540-두-번째-계산이-정상-기록에서-바꾼-선택은-0건과-4건이었다)
+[새 문제에서 호출 절감 재검증](record-priority.md) · [앞선 시험의 한계](frozen-memory.md) · [가설과 기준](https://github.com/JDeun/relational-tool-memory/commit/d4aa322b7d87a97c927f151e399a4c5c1dc67096) · [평가 자료와 구현](https://github.com/JDeun/relational-tool-memory/commit/1e20065e23c0df30d2f1af4e105cd3057c123183) · [채점 전 예측](https://github.com/JDeun/relational-tool-memory/commit/4c6b48b19e1f93ab4900a145b191b95f6104d377) · [전체 점수](../research-history/experience-trust-followup.md#r7540-두-번째-계산이-정상-기록에서-바꾼-선택은-0건과-4건이었다)
 
 ## 모델 안에서 무엇을 바꿨나
 

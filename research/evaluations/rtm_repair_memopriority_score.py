@@ -6,8 +6,8 @@ from rtm_repair_memobind_score import holm
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7558, "score")
-LOCK = "LOCK7557"
-COMMIT = "COMMIT7557"
+LOCK = "8e81474ffa429e7147dea01301f251217c6028213a1e014a10fa282185b1bd48"
+COMMIT = "eada3ed7fe8f93c0a47e43937c785b89d81de29f"
 
 # Two possible rules, two observed values with probabilities in twentieths,
 # a split decision on which input to repeat, new response, half credit on ties.

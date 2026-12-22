@@ -10628,6 +10628,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7560-과거-피드백-가중치와-생략-정책을-그대로-적용)에서 입력과 검증 범위를 확인한다.
 
+## R7555 중심화는 배율 포화를 해소했으나 고정 평균보다 낮았다
+
+[실험 기록](experience-trust-followup.md#r7555-중심화는-배율-포화를-해소했으나-고정-평균보다-낮았다)에서 입력과 검증 범위를 확인한다.
+
+## R7556 원본 배열에서 전체 순전파와 선택을 다시 계산
+
+[실험 기록](experience-trust-followup.md#r7556-원본-배열에서-전체-순전파와-선택을-다시-계산)에서 입력과 검증 범위를 확인한다.
+
+## R7558 재실행 결과가 같을 때만 우대하는 정책도 미달
+
+[실험 기록](experience-trust-followup.md#r7558-재실행-결과가-같을-때만-우대하는-정책도-미달)에서 입력과 검증 범위를 확인한다.
+
+## R7559 응답 재사용을 포함한 정책 일곱 개 검산
+
+[실험 기록](experience-trust-followup.md#r7559-응답-재사용을-포함한-정책-일곱-개-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7561 이전 피드백의 재실행 절약이 새 연산에서 재현됐다
+
+[실험 기록](experience-trust-followup.md#r7561-이전-피드백의-재실행-절약이-새-연산에서-재현됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7562 이전 검산 코드를 이용해 호출과 정확도 다시 계산
+
+[실험 기록](experience-trust-followup.md#r7562-이전-검산-코드를-이용해-호출과-정확도-다시-계산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13580,6 +13604,12 @@ python research/evaluations/rtm_repair_memocenter_data.py
 python research/evaluations/rtm_repair_memocenter_policy.py
 python research/evaluations/rtm_repair_memopriority_policy.py
 python research/evaluations/rtm_repair_memoskiptest_policy.py
+python research/evaluations/rtm_repair_memocenter_score.py
+python research/evaluations/rtm_repair_memocenter_verify.py
+python research/evaluations/rtm_repair_memopriority_score.py
+python research/evaluations/rtm_repair_memopriority_verify.py
+python research/evaluations/rtm_repair_memoskiptest_score.py
+python research/evaluations/rtm_repair_memoskiptest_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

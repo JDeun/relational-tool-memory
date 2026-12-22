@@ -6,8 +6,8 @@ from rtm_repair_memobind_score import exact, holm
 
 io, PINS, src = p.io, p.PINS, p.src
 DEST = src.file(7555, "score")
-LOCK = "LOCK7554"
-COMMIT = "COMMIT7554"
+LOCK = "d211475e2174f6e02c517698908c3db4edd4f6c7fa04f160cacd64aa93315491"
+COMMIT = "eada3ed7fe8f93c0a47e43937c785b89d81de29f"
 
 
 def saturation(z):

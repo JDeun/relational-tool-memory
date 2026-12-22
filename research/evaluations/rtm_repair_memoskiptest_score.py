@@ -6,8 +6,8 @@ import rtm_repair_memoskiptest_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7561, "score")
-LOCK = "LOCK7560"
-COMMIT = "COMMIT7560"
+LOCK = "74d7b64ec28960ef615b7ad7427b5d1cacd7886f9f3aa009a9746619d0afa95c"
+COMMIT = "eada3ed7fe8f93c0a47e43937c785b89d81de29f"
 
 
 def evaluate(z):
