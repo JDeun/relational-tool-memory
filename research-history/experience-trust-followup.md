@@ -54385,3 +54385,59 @@ GB10에서 이전 512개 비교 질문의 저장 마진과 재계산의 차이�
 세 사건에서 가능한 감사 기록 조합 64개와 복사 횟수로 각 정책의 채택 확률을 계산했다. 실제 모델 자료에서 받은 확인 우선순위는 모든 정책에서 같다.
 
 [계산 코드](../research/evaluations/rtm_repair_memofieldrepeat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7816-prefix-repair-memofieldrepeat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7816-prefix-repair-memofieldrepeat-policy.npz)
+
+### R7808 한 표시에서 반대 순서의 상태를 추정한 점수
+
+기록을 한 번 읽었을 때 무편집 64.06%, 56.45%에서 74.02%, 62.89%로 개선됐다. 훈련 자료의 언어별 평균을 빼는 대조는 74.80%, 60.94%였고 가장 높은 직접 판독은 75.59%, 63.87%였다. 무편집을 이겼으나 보정한 대조와 내부 우위 기준을 통과하지 못했다. 일반 문장에 강제로 주입하면 평균 KL도 사전 상한을 넘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofield_score.py) · [실험 정보](../research/results/rtm-autoresearch-7808-prefix-repair-memofield-score.json) · [원본 배열](../research/results/rtm-autoresearch-7808-prefix-repair-memofield-score.npz)
+
+### R7809 훈련 상태와 새 요청으로 독립 재계산
+
+과거 상태로 가중치를 다시 구하고 각 표시별 선택과 정답률, 언어·분야별 점수, 순서에 따른 불일치율을 대조했다. 두 표시를 사용하는 대조는 84.77%, 76.95%로 높지만 비교 질문을 두 번 읽는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofield_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7809-prefix-repair-memofield-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7809-prefix-repair-memofield-verify.npz)
+
+### R7811 새 도구에서 확인 위치의 효과
+
+25% 변경에서 작은 마진부터 확인하면 무작위 대비 버전 복원율이 2.00%p, 2.39%p 개선됐다. 개별 출력은 0.79%p, 1.15%p 올랐으나 Qwen의 출력 보정 p값은 0.06656이라 두 모델 동시 재현 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldcheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-7811-prefix-repair-memofieldcheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-7811-prefix-repair-memofieldcheck-score.npz)
+
+### R7812 두 기록의 실행과 후보 선택 검산
+
+실제 버전과 선택한 기록을 따로 열거해 도구별·도구 쌍별 결과를 검산했다. 두 버전을 다 알아도 현 출력 판독은 76.17%에 그쳤다. 128개 판독 중 55개가 동점이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldcheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7812-prefix-repair-memofieldcheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7812-prefix-repair-memofieldcheck-verify.npz)
+
+### R7814 재확인 신뢰도를 아는 경우와 추정하는 경우
+
+실제 신뢰도와 변경률로 새 응답을 선별하면 항상 채택보다 다음 출력이 1.47%p, 0.86%p 개선돼 재현에 성공했다. 독립 감사 12건으로 추정하면 1.1361%p, 0.4877%p로 Gemma가 0.5%p 기준에 미달했다. 과거의 정확도 순위가 역전되면 오히려 0.65%p, 1.15%p 손해다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7814-prefix-repair-memofieldaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7814-prefix-repair-memofieldaudit-score.npz)
+
+### R7815 감사 분포와 채택 이후의 두 답 검산
+
+가능한 두 건수 조합의 결합확률로 수신 여부를 재구성했다. 채택·거절에 따라 확인한 쪽만 달라지는 두 도구 결과를 독립 계산했다. 열 환경과 16군 지표가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7815-prefix-repair-memofieldaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7815-prefix-repair-memofieldaudit-verify.npz)
+
+### R7817 세 사건이 열두 기록으로 보이는 경우
+
+불균등 복사 기록을 출처별 한 건으로 집계하면 버전은 0.514%p, 0.559%p, 다음 출력은 0.209%p, 0.225%p 올랐다. 두 출력 개선이 모두 최소 0.25%p에 못 미쳤다. 과거 신뢰도가 역전된 경우에는 중복을 제거해도 항상 채택보다 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldrepeat_score.py) · [실험 정보](../research/results/rtm-autoresearch-7817-prefix-repair-memofieldrepeat-score.json) · [원본 배열](../research/results/rtm-autoresearch-7817-prefix-repair-memofieldrepeat-score.npz)
+
+### R7818 출처의 반복과 잘못된 식별자 검산
+
+세 사건에서 가능한 가중 성공 수와 변경 수의 분포로 채택 확률과 두 도구의 결과를 재구성했다. 고르게 네 번씩 복사했을 때 중복 제거와 동일하고, 독립 사건 12개에서는 R7814와 동일했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofieldrepeat_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7818-prefix-repair-memofieldrepeat-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7818-prefix-repair-memofieldrepeat-verify.npz)
+
+### R7819~7821 사전 등록 · 과거와 최근의 출처가 달라졌을 가능성을 반영한다
+
+R7814를 본 뒤 같은 64개 도구에서 설계한 탐색이다. 관측 정확도의 순위가 뒤집히면 과거 감사가 해로웠다. 총 감사 12건 중 처음 8건의 신뢰도가 지금과 같거나 1.5−q인 두 환경을 나눈다. 최근 네 건은 현재 신뢰도 q를 따른다. 실제 q와 변경률 p는 지난 열 조건을 유지한다. 도구 설정 변경률은 모든 감사에 걸쳐 고정한다. 독립 감사의 관측 성공 수 i, j는 처음 8건과 최근 4건에서 구하고 변경 수 k는 전체에서 구한다. 변경률 추정은 min(1/2,(k+1)/14)이다. 현재 신뢰도의 추정치가 지난 판단의 추정 정확도 이상이면 새 응답을 받아들인다. 배정과 결과 집계는 R7814와 같다.
+
+주 정책은 신뢰도가 계속 같거나 두 구간에서 독립적으로 바뀌었을 가능성에 사전확률을 절반씩 둔다. 각 모형에서 신뢰도에 0.5부터 1까지 0.025 간격인 이산 균등분포를 적용한다. 관측 후 두 모형의 주변우도에 비례해 현재 신뢰도의 사후평균을 섞는다. 과거 순위가 실제로 역전됐다는 정보는 쓰지 않는다. 대조는 12건 합산 (i+j+1)/14, 최근 네 건만 (j+1)/6, 무조건 반영, 과거 여덟 건만 (i+1)/10, 같은 분포를 쓰는 안정 모형 단독과 변경 모형 단독, 최근 네 건 중 세 건 이상 정확하면 반영하는 규칙이다. 모두 변경률은 같은 12건에서 추정한다. 채택 여부를 두 배 한 양변의 동점 허용 오차는 10⁻¹²다.
+
+역전 환경에서 양쪽 모델 모두 합산보다 개별 버전 복원율 1%p, 다음 출력 0.5%p 이상 개선하고 두 출력 모두 맞힌 비율이 0.5%p 넘게 하락하지 않으며 16군 양측 부호 반전 네 검정의 Holm 보정 p값이 각 0.05 이하면 첫 조건을 통과한다. 안정 환경에서도 합산 대비 개별 출력 손해가 0.25%p 이내여야 채택한다. 사전분포가 같은 두 단독 모형보다 역전과 안정 환경의 동일 가중 평균에서 개별 출력이 두 모델 모두 0.1%p 이상 높고 네 검정 보정 p값이 각 0.05 이하일 때에만 모형을 섞는 이득을 인정한다. 역전 때 손해를 줄이더라도 최근 네 건만으로 변화를 구분하기 어려울 수 있다. 같은 도구에서 조건을 추가하므로 독립 재현이나 모델 내부 고유 이득을 주장하지 않는다.

@@ -11644,6 +11644,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7816-출처가-겹치는-관측의-채택-확률-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7808 한 표시에서 반대 순서의 상태를 추정한 점수
+
+[실험 기록](experience-trust-followup.md#r7808-한-표시에서-반대-순서의-상태를-추정한-점수)에서 입력과 검증 범위를 확인한다.
+
+## R7809 훈련 상태와 새 요청으로 독립 재계산
+
+[실험 기록](experience-trust-followup.md#r7809-훈련-상태와-새-요청으로-독립-재계산)에서 입력과 검증 범위를 확인한다.
+
+## R7811 새 도구에서 확인 위치의 효과
+
+[실험 기록](experience-trust-followup.md#r7811-새-도구에서-확인-위치의-효과)에서 입력과 검증 범위를 확인한다.
+
+## R7812 두 기록의 실행과 후보 선택 검산
+
+[실험 기록](experience-trust-followup.md#r7812-두-기록의-실행과-후보-선택-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7814 재확인 신뢰도를 아는 경우와 추정하는 경우
+
+[실험 기록](experience-trust-followup.md#r7814-재확인-신뢰도를-아는-경우와-추정하는-경우)에서 입력과 검증 범위를 확인한다.
+
+## R7815 감사 분포와 채택 이후의 두 답 검산
+
+[실험 기록](experience-trust-followup.md#r7815-감사-분포와-채택-이후의-두-답-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7817 세 사건이 열두 기록으로 보이는 경우
+
+[실험 기록](experience-trust-followup.md#r7817-세-사건이-열두-기록으로-보이는-경우)에서 입력과 검증 범위를 확인한다.
+
+## R7818 출처의 반복과 잘못된 식별자 검산
+
+[실험 기록](experience-trust-followup.md#r7818-출처의-반복과-잘못된-식별자-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14850,6 +14882,14 @@ python research/evaluations/rtm_repair_memofield_policy.py
 python research/evaluations/rtm_repair_memofieldcheck_policy.py
 python research/evaluations/rtm_repair_memofieldaudit_policy.py
 python research/evaluations/rtm_repair_memofieldrepeat_policy.py
+python research/evaluations/rtm_repair_memofield_score.py
+python research/evaluations/rtm_repair_memofield_verify.py
+python research/evaluations/rtm_repair_memofieldcheck_score.py
+python research/evaluations/rtm_repair_memofieldcheck_verify.py
+python research/evaluations/rtm_repair_memofieldaudit_score.py
+python research/evaluations/rtm_repair_memofieldaudit_verify.py
+python research/evaluations/rtm_repair_memofieldrepeat_score.py
+python research/evaluations/rtm_repair_memofieldrepeat_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -1839,7 +1839,7 @@ $$
 
 ### 이번 실험 결과 재현
 
-저장소 루트의 연구용 Python 환경에서 아래 명령을 실행한다. [재현 코드](../research/evaluations/rtm_repair_reproduce.py)는 R6879~7803의 원본 925쌍을 검증한다. 이 중 GB10에서 얻은 모델 실행 143건은 저장된 배열을 쓰며 나머지 782건은 다시 계산한다. 원본을 수정하지 않는다.
+저장소 루트의 연구용 Python 환경에서 아래 명령을 실행한다. [재현 코드](../research/evaluations/rtm_repair_reproduce.py)는 R6879~7818의 원본 940쌍을 검증한다. 이 중 GB10에서 얻은 모델 실행 145건은 저장된 배열을 쓰며 나머지 795건은 다시 계산한다. 원본을 수정하지 않는다.
 
 ```sh
 PYTHONPATH=.:tests:research/runtime:research/evaluations OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python research/evaluations/rtm_repair_reproduce.py

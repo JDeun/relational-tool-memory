@@ -5,8 +5,8 @@ import rtm_repair_memofieldaudit_policy as p
 import rtm_repair_memofieldcheck_score as base
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7813"
-COMMIT = "COMMIT7813"
+LOCK = "90fd10967b9c7f8c28acc7b8d4afcebeddfafc5b3c3c908e511a0ff0ce41c4a7"
+COMMIT = "fa5cac1eed367ae1f6756482ecc88a865103ed82"
 DEST = p.file(7814, "score")
 
 
