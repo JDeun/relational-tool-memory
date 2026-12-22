@@ -52197,3 +52197,9 @@ R7549에서는 정상 기록의 관계 배율을 고정값으로 바꿔도 모�
 기록 일곱 상태와 정정 후 복원, 동일 보기, 기억 차단 일반 문장 24개는 R7536 기준을 유지한다. 정상 함수 요청의 연산당 한 질문을 사전 고정해 두 보기 표시 64개에서 마지막 블록에 실제 편집 벡터를 넣어 전체 순전파를 수행한다. 원본 두 보기 로짓과 재계산한 편집 로짓의 최대 오차는 각각 0.003 이하여야 한다. 같은 응답의 다른 숨은 규칙 배정은 같은 선택을 요구한다. 원본과 선택을 채점 전에 고정한다.
 
 후속 시간 순서 시험을 위해 두 기록의 비중을 4 대 1과 1 대 4로 두고 네 관측 조합에서 추가 판독을 저장한다. 학습과 이 주 시험은 균등한 비중을 쓴다. 추가 판독은 개별 경험에 대한 거리 소프트맥스 직전 로그 가중치와 공통 관계의 가중 평균에만 영향을 준다. 어떤 응답을 신뢰할지 정하는 별도 규칙은 채점 전에 등록한다.
+
+### R7551 중심화한 관계 배율과 새로운 한영 패널
+
+[위치·순서 연산](../research/evaluations/rtm_repair_memocenter_order.py)과 [숫자·텍스트 연산](../research/evaluations/rtm_repair_memocenter_other.py)의 192개 응답을 수기 예상값과 대조했다. [한영 지시 16쌍과 가명 64개](../research/evaluations/rtm_repair_memocenter_phrases.py)를 새로 썼다. [배율을 정하는 방식](../research/evaluations/rtm_repair_memocenter_layer.py)을 변경하고 원래 피드백 가중치도 고정했다. 연산당 두 표시의 전체 순전파 검사를 위해 언어, 이름, 전표, 실제 연산 배정을 연산 순번으로 정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocenter_data.py) · [실험 정보](../research/results/rtm-autoresearch-7551-prefix-repair-memocenter-data.json) · [원본 배열](../research/results/rtm-autoresearch-7551-prefix-repair-memocenter-data.npz)
