@@ -52919,3 +52919,21 @@ R7625에서 저장한 두 편집기를 불러왔다. 토큰 배열과 정상 조
 두 모델에서 주 방식, 대조 여덟 가지와 편집 크기 통제 두 가지를 기록했다. 이전 선택을 사용하는 대조들은 R7626에서 확정한 값을 그대로 쓴다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoodd_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7635-prefix-repair-memoodd-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7635-prefix-repair-memoodd-policy.npz)
+
+### R7636 네 방향 결합은 Qwen에서 향상됐고 Gemma에서 하락했다
+
+기존 내부 판독에서 네 방향으로 바꾸면 Qwen 60.74%에서 64.45%, Gemma 60.55%에서 59.67%였다. 같은 편집의 내적은 각각 60.16%, 58.59%였다. 기본 특징 코사인 곱 65.625%를 두 모델에서 넘지 못했다. 열여섯 비교의 Holm 보정값은 모두 1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoodd_score.py) · [실험 정보](../research/results/rtm-autoresearch-7636-prefix-repair-memoodd-score.json) · [원본 배열](../research/results/rtm-autoresearch-7636-prefix-repair-memoodd-score.npz)
+
+### R7637 부호 반전과 내적 판독을 별도로 검산했다
+
+네 부호의 두 로짓에서 한 기억에만 의존하는 항을 제거하고 양쪽의 부호를 교환했을 때의 관계를 확인했다. 정규화 진단까지 열한 방식의 선택과 군별, 언어별 점수가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoodd_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7637-prefix-repair-memoodd-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7637-prefix-repair-memoodd-verify.npz)
+
+### R7638 서로 다른 두 해석을 근거로 내부 계산을 선택하는 규칙 고정
+
+좌우 각각에서 두 가지 특징으로 얻은 선호 방향이 같은지 확인한다. 둘 다 일치하고 어느 쪽도 동점이 아닐 때만 그 결과를 곱하고, 나머지는 R7626의 내부 또는 대조 판독에 맡긴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodisagree_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7638-prefix-repair-memodisagree-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7638-prefix-repair-memodisagree-policy.npz)

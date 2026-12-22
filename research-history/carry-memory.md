@@ -10944,6 +10944,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7635-반대-부호를-사용한-내부-편집과-같은-벡터의-내적-대조-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7636 네 방향 결합은 Qwen에서 향상됐고 Gemma에서 하락했다
+
+[실험 기록](experience-trust-followup.md#r7636-네-방향-결합은-qwen에서-향상됐고-gemma에서-하락했다)에서 입력과 검증 범위를 확인한다.
+
+## R7637 부호 반전과 내적 판독을 별도로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7637-부호-반전과-내적-판독을-별도로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7638 서로 다른 두 해석을 근거로 내부 계산을 선택하는 규칙 고정
+
+[실험 기록](experience-trust-followup.md#r7638-서로-다른-두-해석을-근거로-내부-계산을-선택하는-규칙-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13975,6 +13987,9 @@ python research/evaluations/rtm_repair_memoodd_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoodd_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOODD_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoodd_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOODD_GEMMA_OUT"
 python research/evaluations/rtm_repair_memoodd_policy.py
+python research/evaluations/rtm_repair_memoodd_score.py
+python research/evaluations/rtm_repair_memoodd_verify.py
+python research/evaluations/rtm_repair_memodisagree_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
