@@ -52831,3 +52831,27 @@ R7623의 도구와 판독을 재사용한다. 지금도 두 도구의 참 규칙
 대조는 무확인, 한 번만, 매번 두 번, 독립 확률 1/4로 두 번째 확인, 첫 불일치 시 항상 추가 확인, 첫 일치 시 1/3 추가 확인, 현재 분포를 미리 아는 두 고정 조건 중 최선이다. 마지막은 남은 오류 확률을 최소화하는 참고 상한이다. 현재 환경과 이력 환경이 같을 때 세 환경을 동등하게 섞은 값이 주 결과다. 두 비독립 환경이 서로 바뀐 경우와 독립인 경우도 따로 남긴다. 원래 입력 두 건을 모두 재실행하면 올바른 두 기록의 판독으로 돌아와야 한다. 오류 위치와 원인을 구별하는 기준은 두 기록이 모두 실제 응답으로 복원된 비율이다. 한 건만 틀리면 뒤집히고 두 건 모두 틀리면 유지되는 정답 관계의 복원율도 구한다.
 
 역사적 오류 연관을 쓰는 방식이 비용을 맞춘 무작위보다 두 기록 복원에서 1%p 이상 높고 두 모델에서 내부 변화 방향의 기대 정답률이 각각 0.5%p 이상 높으며 최종 로짓 손실이 0.5%p 이내일 때 재시험 후보로 남긴다. 같은 정책의 직접 계산도 보고한다. 독립 환경에서 추가 확인의 배분 효과는 없고, 상관이 뒤집히면 과거 이력을 쓴 판단이 무작위보다 나빠질 것으로 예상한다. 같은 시험 자료의 원인 분포 분석이며 독립 반복으로 세지 않는다.
+
+### R7624 Qwen 두 도구의 독립 쓰기와 결합 실행
+
+세 방법을 각각 80회 최적화하고 GB10에서 67.83초 동안 훈련과 측정을 수행했다. 64개 표시의 네 경로를 전체 실행으로 다시 확인했다. 최대 차이는 0.000024 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memojoin_run.py) · [실험 정보](../research/results/rtm-autoresearch-7624-prefix-repair-memojoin-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7624-prefix-repair-memojoin-qwen.npz)
+
+### R7625 Gemma 두 도구의 독립 쓰기와 결합 실행
+
+같은 절차로 109.51초 동안 실행했다. 전체 실행과 마지막 블록 재계산의 최대 차이는 0.000080 미만이었다. 두 모델 모두 기억을 끈 일반 문장 24개의 로짓이 전후 동일했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memojoin_run.py) · [실험 정보](../research/results/rtm-autoresearch-7625-prefix-repair-memojoin-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7625-prefix-repair-memojoin-gemma.npz)
+
+### R7626 네 세계의 편집과 대조 판독 고정
+
+질문과 보기 배열을 고정하고 네 가지 기록 조합을 순회했다. 한쪽의 과거 응답을 바꿔도 반대쪽 단독 로짓과 증거는 그대로였다. 앞선 조합을 다시 넣으면 원래 편집과 로짓이 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memojoin_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7626-prefix-repair-memojoin-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7626-prefix-repair-memojoin-policy.npz)
+
+### R7629 이전 오류가 함께 일어나는지 보는 재검사 기준 고정
+
+네 사건의 관측 이력 256개를 모두 만들었다. 과거 입력만 다시 호출해 정정할 두 근거를 검증했다. 채점 전 합성 예제에서 무확인 대조와 이력 정책의 열을 혼동한 비용 집계 오류를 수정했다. 평균 1.25회 비용 및 양쪽 복원을 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodepend_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7629-prefix-repair-memodepend-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7629-prefix-repair-memodepend-policy.npz)
