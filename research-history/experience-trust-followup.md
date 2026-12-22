@@ -51489,3 +51489,21 @@ Qwen의 출처 판별은 영어 87.30%, 한국어 83.01%였다. 자동 선택 �
 처음에는 릿지 행렬 곱 순서에 따른 최대 8.85×10⁻¹² 차이로 내부 점수 비교의 10⁻¹² 허용 오차를 넘었다. 가장 가까운 판별 경계까지 거리는 0.000579였다. 원래 순서로 계산한 저장 점수 비교는 기존 허용 오차로 유지하고 다른 순서와는 10⁻¹⁰ 이내 및 이진 판단 완전 일치를 함께 검사했다. 출처와 보기에 대한 결정 변경은 0건이다. 점수·정답·채택 기준은 변경하지 않았다. 정수 합 분포를 별도로 구성해 여섯 개의 양측 보정값을 검산했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7468-prefix-repair-memoroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7468-prefix-repair-memoroute-verify.npz)
+
+### R7470 Qwen에서 헤더 두 토큰을 맞바꿔 512개 표시를 실행했다
+
+선택지를 교환한 이름 질문 32행을 더해 총 36,412토큰을 처리했다. 이전 표시의 헤더와 비교해 토큰 빈도를 보존했다. 편집 전 로짓 재계산 최대 오차는 0.00001145 이내였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoswap_run.py) · [실험 정보](../research/results/rtm-autoresearch-7470-prefix-repair-memoswap-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7470-prefix-repair-memoswap-qwen.npz)
+
+### R7471 Gemma에서 같은 이름 교환과 출처 질문을 실행했다
+
+512개 표시와 별도 질문 32개를 합해 37,120토큰을 처리했다. 헤더 교환에서도 두 보기의 편집 전 로짓 재계산 오차는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoswap_run.py) · [실험 정보](../research/results/rtm-autoresearch-7471-prefix-repair-memoswap-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7471-prefix-repair-memoswap-gemma.npz)
+
+### R7472 출처 연결을 명시하는 두 가지 방법을 포함해 예측을 고정했다
+
+원래 헤더를 다시 인코딩한 512개 표시가 이전 두 백본 원본과 각각 전부 일치했다. 교환한 헤더에서는 같은 위치의 나머지 토큰이 모두 보존됐다. 각 판단은 두 세계가 공유한다. 이전에 적합한 계수를 그대로 썼다. 헤더에서 함수의 이름을 읽어 추정한 이름을 출처로 연결하거나 이름을 별도 질문으로 물었다. 전표 복사 대조에서는 전표에 표시한 값에 대응하는 보기 번호를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoswap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7472-prefix-repair-memoswap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7472-prefix-repair-memoswap-policy.npz)
