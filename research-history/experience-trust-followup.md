@@ -51175,3 +51175,15 @@ R7430에서 Gemma 내부 방식은 영어에 88회, 한국어에 40회만 배정
 각 묶음에서 원래의 점수와 동점 순위를 유지하고 언어별로 네 곳을 골랐다. 전체 순위로 골랐을 때 언어별로 몇 회가 배정됐는지도 함께 저장했다.
 
 [계산 코드](../research/evaluations/rtm_repair_apibalance_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7432-prefix-repair-apibalance-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7432-prefix-repair-apibalance-policy.npz)
+
+### R7433 언어별 네 곳을 보장하자 Gemma의 한국어 손실이 회복됐다
+
+내부 복사에서 Gemma의 한국어 정답률은 63.28%에서 69.53%로 6.25%p 올랐다. 영어는 76.56%에서 71.88%로 4.69%p 내려갔다. 두 언어 모두 무작위보다 앞섰고 전체 평균은 69.92%에서 70.70%로 올라 사전 회복 기준을 통과했다. Qwen은 양 언어 각각 0.78%p 떨어져 전체 73.44%였다. 같은 배정의 호출식 명시는 Qwen 74.61%, Gemma 75.00%였다. 두 모델 모두 내부 고유 이득은 확인되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_apibalance_score.py) · [실험 정보](../research/results/rtm-autoresearch-7433-prefix-repair-apibalance-score.json) · [원본 배열](../research/results/rtm-autoresearch-7433-prefix-repair-apibalance-score.npz)
+
+### R7434 언어별 배정 효과와 같은 언어 안에서의 선택 효과를 분리했다
+
+Gemma 내부 방식의 한국어 정답률은 R7430에서 균등 무작위 8건 대비 −3.32%p였다. 각 묶음에서 원래 선택한 언어별 수만큼 해당 언어 내에서 무작위로 뽑으면 전체 균등 무작위보다 −4.20%p였다. 같은 언어 안에서 점수 차이가 작은 요청을 고른 효과는 +0.88%p였다. 묶음별 순위를 별도로 재구성하고 두 차이의 합을 검산했다. 이 분해는 이 자료와 배정에 관한 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_apibalance_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7434-prefix-repair-apibalance-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7434-prefix-repair-apibalance-verify.npz)
