@@ -12820,6 +12820,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8104-두-서비스가-독립적으로-바뀌는-새-과제에서-기억만-뒤집는-시험을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8105 Qwen에서 현재 승인 두 개만 내부적으로 반전해 비교했다
+
+[실험 기록](experience-trust-followup.md#r8105-qwen에서-현재-승인-두-개만-내부적으로-반전해-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R8106 Gemma에서도 같은 512행을 동일한 입력 변경으로 평가했다
+
+[실험 기록](experience-trust-followup.md#r8106-gemma에서도-같은-512행을-동일한-입력-변경으로-평가했다)에서 입력과 검증 범위를 확인한다.
+
+## R8107 네 가지 변화 조합과 19개 결정 방식을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8107-네-가지-변화-조합과-19개-결정-방식을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8110 매 시점 한 서비스만 선택해 128개 변화 이력의 확인을 기록했다
+
+[실험 기록](experience-trust-followup.md#r8110-매-시점-한-서비스만-선택해-128개-변화-이력의-확인을-기록했다)에서 입력과 검증 범위를 확인한다.
+
+## R8113 오류율이 다른 네 기록 중 원본을 확인할 위치를 먼저 골랐다
+
+[실험 기록](experience-trust-followup.md#r8113-오류율이-다른-네-기록-중-원본을-확인할-위치를-먼저-골랐다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16320,6 +16340,11 @@ python research/evaluations/rtm_repair_memotopicfresh_policy.py
 python research/evaluations/rtm_repair_memotopicfresh_score.py
 python research/evaluations/rtm_repair_memotopicfresh_verify.py
 python research/evaluations/rtm_repair_memodriftpair_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodriftpair_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODRIFTPAIR_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodriftpair_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODRIFTPAIR_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodriftpair_policy.py
+python research/evaluations/rtm_repair_memodriftprobe_policy.py
+python research/evaluations/rtm_repair_memodriftreview_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

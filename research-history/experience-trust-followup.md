@@ -56809,3 +56809,33 @@ R8110의 점수를 열기 전에 기록 오류를 정정하는 별도 시험을 
 마지막 시점에 한 응답만 원본과 대조할 수 있다. 네 사건의 실제 변화 비트와 마지막 상태의 결합분포를 관측된 이력과 공개 오류율로 계산해, 원본 확인 후 두 상태 비트를 동시에 맞힐 기대 확률이 제일 높은 위치를 고른다. 1e-12 이내 동률이면 최근 것을 택한다. 마지막 기록 고정, 공시 오류율이 가장 높은 기록, 시드 811302의 균등 무작위 선택을 비교한다. 선택은 원본 조회 전 고정한다. 새 시점의 요청을 추가하는 대신 해당 사건 당시의 도구 원본을 확인하는 절차다. 확인한 위치만 정확한 원본으로 교체해 그 시점부터 믿음을 다시 계산한다. 상태 확률이 1e-12 이내 동률일 때 작은 번호를 쓴다. 확인하지 않는 대조도 남긴다. 원본 조회로 오기 여부와 로그의 복원만 확인할 수 있고 무관한 시점의 진실은 얻지 못한다.
 
 주 판정은 마지막 실제 두 비트를 맞힌 비율이다. 기대값 선택이 미확인보다 5%p 이상, 동일 예산 세 대조 최선보다 2%p 이상 높고 두 차이의 짝 재표집 하한이 양수여야 한다. 같은 과정에서 선택한 상태를 R8107의 동결된 19가지 결정에 적용해 두 요청을 함께 맞힌 비율을 따로 본다. 내부 고유 이득은 주 판정과 함께 두 모델에서 같은 확인 후 직접·쓰기 제거·외부 각 최선보다 2%p 이상 앞서고 각 하한도 양수여야 한다. 시드 811303으로 서비스 쌍 32개를 4,096회 복원 추출해 매번 최강 대조를 다시 고른다. 마지막 두 시점 중 하나를 주로 고를 것으로 예상한다. 오류가 잘 나는 위치 고정과 최신 고정의 약점을 모두 줄일 수 있지만 완전한 관측에서도 직접 계산을 앞서기 어려워 내부 고유 이득은 불확실하다. 이력 재평가와 위치 선택은 모델 밖에서 실행한다.
+
+### R8105 Qwen에서 현재 승인 두 개만 내부적으로 반전해 비교했다
+
+140토큰 입력으로 아홉 조건을 평가했다. 기록의 과거 값과 질문, 본문은 바꾸지 않았다. 모델은 고정된 북부 자료에서만 학습했던 R8087을 다시 불러왔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftpair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8105-prefix-repair-memodriftpair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8105-prefix-repair-memodriftpair-qwen.npz)
+
+### R8106 Gemma에서도 같은 512행을 동일한 입력 변경으로 평가했다
+
+145토큰 입력에 대해 기존 R8088의 내부와 외부 가중치를 불러왔다. 실제 도구 확인과 가상의 내부 입력 반전을 구분했다. 같은 문장에 대한 수량 여덟 개의 점수를 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftpair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8106-prefix-repair-memodriftpair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8106-prefix-repair-memodriftpair-gemma.npz)
+
+### R8107 네 가지 변화 조합과 19개 결정 방식을 고정했다
+
+같은 수량 두 개가 적절한 경우도 포함한다. 같은 기록을 양 순서로 읽은 점수를 합치되 무조건 서로 반대라고 가정하는 대조는 따로 두었다. 직접 계산도 같은 두 요청과 두 순서를 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8107-prefix-repair-memodriftpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8107-prefix-repair-memodriftpair-policy.npz)
+
+### R8110 매 시점 한 서비스만 선택해 128개 변화 이력의 확인을 기록했다
+
+24번에 걸쳐 두 선택기가 각각 3,072번 로컬 승인 검사를 실행했다. 관측 후 기록에 1/8 확률로 오류를 삽입했다. 공개된 초기 상태와 선택한 서비스의 관측만으로 이후의 두 서비스 상태와 네 변화 원인을 추적한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8110-prefix-repair-memodriftprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8110-prefix-repair-memodriftprobe-policy.npz)
+
+### R8113 오류율이 다른 네 기록 중 원본을 확인할 위치를 먼저 골랐다
+
+32쌍에서 32경로씩 1,024개 이력을 구성했다. 로컬 도구의 원본 4,096건을 별도로 저장했다. 선택 함수는 초기 상태·오기가 섞인 네 관측·공개 오류율만 받는다. 기대 정확도, 최신, 높은 오류율, 무작위 네 방법의 선택을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftreview_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8113-prefix-repair-memodriftreview-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8113-prefix-repair-memodriftreview-policy.npz)
