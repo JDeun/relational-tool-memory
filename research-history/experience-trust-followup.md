@@ -52973,3 +52973,27 @@ R7641의 네 세계에 균등한 확률을 두고 R7644에서 고정할 모든 �
 현재 좌우 중 한쪽을 균등하게 정해 과거 입력을 재실행한다. 첫 기록이 틀렸을 때 두 번째도 확인할 확률을 a, 맞았을 때는 (1−a)/3으로 두면 평균 확인 비용은 1.25회다. 주 방식의 추론 분포는 b=20%와 1% 두 가지로 고정한다. 반반에서 시작해 과거 네 건으로 동반 오류일 확률 p를 갱신하고 이를 0.25+0.5p로 약화한 뒤 최근 네 건으로 갱신한다. 갱신한 b의 기댓값이 1/16보다 크면 a=1, 작으면 a=0, 같으면 0.5다. 최근 네 건만 쓰거나 여덟 건을 그대로 합친 대조, 과거 또는 최근 네 건에 R7629의 공분산 부호를 쓰는 대조, 무작위 1/4 추가 확인, 불일치 때만 추가 확인, 일치 후 1/3 추가 확인, 현재 분포를 아는 상한을 함께 비교한다.
 
 주 평가는 비독립 두 환경의 현재 비율을 반반으로 두고 각 환경에서 과거와 같을 때 75%, 서로 바뀔 때 25%로 가중한다. 두 기록 모두 복구한 비율이 최근만 쓰기와 단순 합산 각각보다 0.1%p 이상 높고 무작위보다 1%p 이상, 내부 변화 방향이 무작위보다 두 모델 각각 0.25%p 이상 올라야 한다. 역전 두 방향 평균에서 무작위 이상, 독립에서 동일, 최종 로짓도 주 평가에서 무작위 이상이어야 채택한다. 각 방향의 손실과 직접 계산에도 같은 효과가 있는지 구분한다. 과거를 약화하면 역전에서 단순 합산보다 나을 것으로 예상하나 최근만 보는 방법까지 안정적으로 앞서기는 어려울 것으로 예상한다. 확률 모형의 조건부 분석이며 도구 및 모델의 추가 독립 표본으로 세지 않는다.
+
+### R7642 Qwen 도구별 보조 손실 실험 측정
+
+GB10에서 네 어댑터를 각각 80회 훈련하고 1,024개 표시와 네 상태를 측정했다. 전체 106.11초, 64개 표시에서 전체 순전파와 마지막 블록 재계산 사이 최대 차이는 0.000028 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoaux_run.py) · [실험 정보](../research/results/rtm-autoresearch-7642-prefix-repair-memoaux-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7642-prefix-repair-memoaux-qwen.npz)
+
+### R7643 Gemma 도구별 보조 손실 실험 측정
+
+같은 절차에 65.55초가 걸렸다. 64개 표시에서 최대 차이는 0.000065 미만이었다. 두 모델 모두 어댑터를 끈 일반 문장 24개의 로짓은 전후 동일했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoaux_run.py) · [실험 정보](../research/results/rtm-autoresearch-7643-prefix-repair-memoaux-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7643-prefix-repair-memoaux-gemma.npz)
+
+### R7644 도구별 확률과 결합 판독 고정
+
+양쪽의 실제 과거 결과만 바꾸어 네 가지 경우를 측정하고 열일곱 판독의 방향을 고정했다. 상대쪽 응답만 바꿔도 단독 판독과 도구별 점수가 유지되는지 검증했다. 기존 입력을 다시 공급했을 때 편집과 로짓이 같았다. 합성 시험에서 단독 변화의 합에 정답을 강제로 넣던 시험 열 번호를 수정했고 본 채점 전에 전체 새 시험 41개를 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoaux_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7644-prefix-repair-memoaux-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7644-prefix-repair-memoaux-policy.npz)
+
+### R7647 과거와 최근의 동시 오류를 함께 본 재확인 기준 고정
+
+과거 네 건과 최근 네 건의 점검 이력 65,536가지에 대해 다섯 정책의 조건부 행동을 고정했다. 재확인에는 실제 함수의 과거 입력만 사용했다. 두 규칙의 결과가 서로 다르고 최초 실행과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorecent_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7647-prefix-repair-memorecent-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7647-prefix-repair-memorecent-policy.npz)
