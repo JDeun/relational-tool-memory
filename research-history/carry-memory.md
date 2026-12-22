@@ -13216,6 +13216,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8202-감사-대상에-따른-오류-차이를-없애자-두-판단은-전부-일치했다)에서 입력과 검증 범위를 확인한다.
 
+## R8204 Qwen에서 두 응답과 가장 가까운 일치 사례 및 일치 사례의 평균을 각각 실행했다
+
+[실험 기록](experience-trust-followup.md#r8204-qwen에서-두-응답과-가장-가까운-일치-사례-및-일치-사례의-평균을-각각-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8205 같은 조건으로 Gemma의 열여섯 경로를 실행했다
+
+[실험 기록](experience-trust-followup.md#r8205-같은-조건으로-gemma의-열여섯-경로를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8206 최초 경험과 확인이 충돌할 때만 바꾸는 선택과 응답 양쪽의 행동을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8206-최초-경험과-확인이-충돌할-때만-바꾸는-선택과-응답-양쪽의-행동을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8209 학습 문장에서 정한 유사도 기준과 감사 기록으로 보고를 반영할지 결정했다
+
+[실험 기록](experience-trust-followup.md#r8209-학습-문장에서-정한-유사도-기준과-감사-기록으로-보고를-반영할지-결정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8212 같은 과거 경험과 출처 확률로 두 가지 직접 예측을 추가 고정했다
+
+[실험 기록](experience-trust-followup.md#r8212-같은-과거-경험과-출처-확률로-두-가지-직접-예측을-추가-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16815,6 +16835,11 @@ python research/evaluations/rtm_repair_memoauditroute_score.py
 python research/evaluations/rtm_repair_memoauditroute_verify.py
 python research/evaluations/rtm_repair_memoauditscope_score.py
 python research/evaluations/rtm_repair_memoauditscope_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoagreecheck_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOAGREECHECK_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoagreecheck_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOAGREECHECK_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoagreecheck_policy.py
+python research/evaluations/rtm_repair_memogapcheck_policy.py
+python research/evaluations/rtm_repair_memobitloss_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

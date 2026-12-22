@@ -48,7 +48,7 @@ def _interval(hits, group, seed):
 
 def check(hits, group, seed, score):
     """Verify a single registered environment without reading any score files."""
-    if seed not in (819704, 819705, 820004, 820005):
+    if seed not in (819704, 819705, 820004, 820005, 820904, 820905):
         raise ValueError("Unregistered environment bootstrap seed")
     if (
         hits.shape != (2, 8192, 5, 26)

@@ -13,10 +13,10 @@ io, PINS = p.io, p.PINS
 DEST = p.file(8196, "verify")
 
 
-def panel(d):
+def panel(d, english=en, korean=ko):
     lookup = {
         s: (j, k)
-        for j, row in enumerate((*en.TEST, *ko.TEST))
+        for j, row in enumerate((*english.TEST, *korean.TEST))
         for k, s in enumerate(row)
     }
     group, kind = np.array([lookup[s] for s in d["conditions"][128:]]).T

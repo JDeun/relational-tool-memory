@@ -57635,3 +57635,33 @@ R8197과 같은 두 출처 환경을 시드 820901·820902로 새로 만든다. 
 R8207의 실제 확인 전에 R8209와 완전히 같은 정보로 두 가지 직접 대조를 더 고정한다. 학습 사례의 규칙별 최고 유사도에 선택한 β를 곱해 사전 로그 점수로 삼는다. 확인한 상황에서 각 규칙이 보고와 일치하면 출처 정확도 추정치 p의 로그를, 다르면 1−p의 로그를 더한다. 가장 높은 규칙 하나로 일곱 상황에 답하는 방법과, 각 상황에서 답 1의 사후확률이 1/2을 넘으면 1을 고르는 방법을 비교한다. 1e−12 이내 동점은 규칙 순서와 응답 0을 따른다.
 
 확인에 사용한 상황을 빼고 나머지 일곱 상태를 모두 평가한다. 여덟 규칙은 어떤 한 상태를 빼도 서로 구분되므로, 확률 모형이 맞다면 전체 일곱 개 정답의 기대값은 사후 최대 규칙을 고를 때, 개별 정답 수의 기대값은 상태별로 고를 때 최대다. 실제 모형은 틀릴 수 있다. 두 직접 대조의 실측 차이를 기록하고 내부의 응답이 직접 최고보다 두 지표 모두 1%p 이상 좋으며 짝 재표집 하한이 양수인지 확인한다. R8209의 판정은 바꾸지 않는다. 재표집은 같은 32개 흐름과 언어별 표현군 8개씩을 각각 4,096번 뽑는다(821204·821205). 각 지표의 직접 최고는 매번 다시 정한다.
+
+### R8204 Qwen에서 두 응답과 가장 가까운 일치 사례 및 일치 사례의 평균을 각각 실행했다
+
+R8183에서 학습한 세 가지 가중치를 고정했다. 128문장의 여덟 상황마다 보고가 0일 때와 1일 때를 모두 먼저 계산했다. 한 사례를 선택한 방식, 여러 사례를 섞은 방식과 확인 전 최근접 사례를 같은 문장에서 비교할 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoagreecheck_run.py) · [실험 정보](../research/results/rtm-autoresearch-8204-prefix-repair-memoagreecheck-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8204-prefix-repair-memoagreecheck-qwen.npz)
+
+### R8205 같은 조건으로 Gemma의 열여섯 경로를 실행했다
+
+R8184에서 학습한 가중치를 고정했다. 각 모델에서 중간층에 쓰는 계수 외의 승인·수량 기록이 실행 중 바뀌지 않았는지 검사했다. 두 쌍의 전송 파일과 원격 원본의 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoagreecheck_run.py) · [실험 정보](../research/results/rtm-autoresearch-8205-prefix-repair-memoagreecheck-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8205-prefix-repair-memoagreecheck-gemma.npz)
+
+### R8206 최초 경험과 확인이 충돌할 때만 바꾸는 선택과 응답 양쪽의 행동을 고정했다
+
+확인 전 경험을 택한 경우와 확인에 맞는 사례 중 가장 가까운 경험을 택한 경우의 지표를 분리한다. 후자는 일치 대조와 같은 네 관계 계수를 받는다. 직접 판독에는 모델에서 기록한 로짓을 제공하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoagreecheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8206-prefix-repair-memoagreecheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8206-prefix-repair-memoagreecheck-policy.npz)
+
+### R8209 학습 문장에서 정한 유사도 기준과 감사 기록으로 보고를 반영할지 결정했다
+
+영어와 한국어 각 여덟 학습 표현군에서 한 군을 빼고 규칙별 유사도를 구해 배율을 정했다. 두 환경에서 감사 기록이 지지하는 출처의 증거가 경험 간 유사도 격차를 넘어서야 보고를 쓴다. 보류하면 내부는 처음 고른 한 경험으로 돌아간다. 다섯 경로와 확인할 때의 모든 행동을 먼저 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memogapcheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8209-prefix-repair-memogapcheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8209-prefix-repair-memogapcheck-policy.npz)
+
+### R8212 같은 과거 경험과 출처 확률로 두 가지 직접 예측을 추가 고정했다
+
+한 규칙으로 일곱 상황에 답하는 방법과 각 상황의 사후확률을 합산하는 방법을 비교한다. 확인 응답 두 가지에 대한 예측과 세 시험의 입력을 한 커밋으로 먼저 고정했다. R8209의 등록 기준은 그대로 두었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobitloss_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8212-prefix-repair-memobitloss-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8212-prefix-repair-memobitloss-policy.npz)

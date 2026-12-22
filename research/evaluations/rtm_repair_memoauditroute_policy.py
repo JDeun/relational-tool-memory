@@ -19,10 +19,10 @@ def file(n, label):
 DEST = file(8197, "policy")
 
 
-def world(s):
+def world(s, *, seed=819701):
     if s not in (0, 1):
         raise ValueError("Unknown environment")
-    rng = np.random.default_rng(819701 + s)
+    rng = np.random.default_rng(seed + s)
     transition = np.where(s == 0, 0.1, 0.2)
     quality = np.array([[0.9, 0.5, 0.1], [0.95, 0.55, 0.2]])[s]
     first = rng.integers(3, size=(32, 1))

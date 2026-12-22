@@ -27,8 +27,8 @@ def submit(kind, receipt, transport, lane):
     return int((q, a ^ b, c ^ d, (a ^ b) == (c ^ d))[kind // 2]) ^ (kind % 2)
 
 
-def response(d, h, original, call):
-    order = 128 + np.random.default_rng(p.SEED).permutation(128)
+def response(d, h, original, call, *, seed=p.SEED):
+    order = 128 + np.random.default_rng(seed).permutation(128)
     kind = original["kind"][order]
     group = original["group"][order]
     bits = d["bits"][128:]
