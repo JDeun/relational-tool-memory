@@ -50907,3 +50907,27 @@ R7399의 모델 채점 전에 추가한다. 물건 32쌍을 통계 단위로 삼
 물건별 정답률 차이의 부호를 독립적으로 뒤집을 수 있다는 대칭 귀무가설 아래 관측 평균 이상일 확률을 구한다. 2의 32제곱 조합을 차이 합의 정수 경로 수로 정확히 센다. 동점도 포함한다. 8개 p값을 Holm 방식으로 보정한다. 조정 후 0.05 이하이고 R7403의 해당 차이 기준을 통과해야 통계적 지지가 있다고 해석한다. 귀무가설은 이 물건들의 짝차이에 대한 대칭성 가정이며 문항이 실제 사용할 모든 물건에서 무작위 추출됐다는 보장은 없다. 한영 문항과 표시를 별개 표본으로 취급하지 않는다.
 
 또한 평가 32쌍에서 두 언어와 물건 순서 두 가지, 선택된 물건 번호 두 가지를 모두 올바르게 처리하는 쌍 수를 아홉 방법에 대해 보고한다. 용도 보기는 기존대로 두 표시의 로짓 차이를 합산한다. 동점은 이 완전 성공에는 포함하지 않는다. 한 언어 또는 한 순서에서만 성능을 낸 방법은 이 수가 적을 것이다. 기존 R7403 채택 기준은 그대로 유지한다.
+
+### R7400 Qwen에서 번호가 가리킨 이름의 토큰별 상태를 질문 앞으로 옮겼다
+
+320행에서 중립과 이름 명시, 번호 명시, 세 층과 세 배율의 내부 복사 및 반전과 복원까지 25조건을 실행했다. 물건에 해당하는 위치에서만 읽고 질문 앞의 예약 위치에만 썼다. 8,000행의 출력과 쓰기 위치 검산값, 중립의 최종 은닉 상태를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycopy_run.py) · [실험 정보](../research/results/rtm-autoresearch-7400-prefix-repair-keycopy-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7400-prefix-repair-keycopy-qwen.npz)
+
+### R7401 Gemma에서 공유 층에 도달하기 전 이름의 상태를 옮겼다
+
+같은 25조건에 대해 8,000행을 수집했다. 두 모델 모두 일반 문항 24개의 전후 출력을 대조했고, GB10과 로컬의 원본 및 메타데이터 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycopy_run.py) · [실험 정보](../research/results/rtm-autoresearch-7401-prefix-repair-keycopy-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7401-prefix-repair-keycopy-gemma.npz)
+
+### R7402 두 모델의 복사 위치와 배율 및 비교 방법의 선택을 고정했다
+
+기존 보정용 물건 8쌍에 해당하는 64행으로 내부 복사 후보와 외부 릿지 판독기를 정했다. 새 물건 32쌍에 대해 두 번호와 아홉 가지 방법별 예측을 고정했다. R7384의 두 정책으로 검사 결과를 재생하는 부차 분석도 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycopy_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7402-prefix-repair-keycopy-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7402-prefix-repair-keycopy-policy.npz)
+
+### R7405 같은 물건에 대한 반복 질문을 하나의 표본으로 묶었다
+
+물건 32쌍에서 각 쌍의 두 언어와 양쪽 물건 순서 및 번호에 대한 예측을 대응시켰다. 모델마다 네 대조를 고정했다. 여덟 비교를 하나의 검정군으로 다룬다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycluster_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7405-prefix-repair-keycluster-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7405-prefix-repair-keycluster-policy.npz)
