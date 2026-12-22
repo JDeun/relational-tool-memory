@@ -58441,3 +58441,51 @@ R8300에서 내부 판독이 지시를 구분한 뒤에도 행동 정답 수가 
 [이전 결과와 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/bb402642e0a2d7795ed258219f4462f0f35618d9)에 따라 이전 학습·평가와 절 단위 중복이 없는 두 문장 지시 96개를 구성했다. 두 언어에 각 12개 표현 유형을 두고 순서와 허용 여부를 교차했다. 512개 제시 각각에 반대 지시를 연결했다. 두 방향 모두 실행하기 때문에 같은 문장으로 돌아가는 경로 수를 새 표본으로 더하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoreadfirst_data.py) · [실험 정보](../research/results/rtm-autoresearch-8305-prefix-repair-memoreadfirst-data.json) · [원본 배열](../research/results/rtm-autoresearch-8305-prefix-repair-memoreadfirst-data.npz)
+
+### R8306 Qwen에서 허용된 요청만 기록을 불러오게 했다
+
+GB10에서 156.65초 동안 새 지시 512개를 실행했다. 판독기와 쓰기 모듈은 고정했다. 두 가지 확인 응답 모두에서 원래 지시와 반대 지시, 원래 지시를 차례로 제시했다. 다시 제시한 원래 지시의 전체 출력 로짓 최대 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreadfirst_run.py) · [실험 정보](../research/results/rtm-autoresearch-8306-prefix-repair-memoreadfirst-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8306-prefix-repair-memoreadfirst-qwen.npz)
+
+### R8307 Gemma에서 지시를 뒤집고 같은 지시로 되돌렸다
+
+GB10에서 189.23초 동안 같은 입력을 실행했다. 첫 입력과 재실행의 전체 로짓 최대 차이는 0이었다. 두 모델 모두 입력마다 대화 캐시를 초기화했다. 각 지시가 시작점일 때 모듈이 거부한 행은 쓰기 끔 출력과 일치했다. 중간 반대 지시는 판정과 조회 번호를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreadfirst_run.py) · [실험 정보](../research/results/rtm-autoresearch-8307-prefix-repair-memoreadfirst-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8307-prefix-repair-memoreadfirst-gemma.npz)
+
+### R8308 실제 조회 번호와 지시별 행동을 채점 전에 고정했다
+
+행별 허용 판정, 조회 번호와 총 조회 행 수를 두 응답과 다섯 실행에서 검산했다. 허용된 기록만으로 여덟 규칙에 대한 분포도 재구성했다. [조회와 쓰기 예측](https://github.com/JDeun/relational-tool-memory/commit/23e4ca52a956c128ac714342c634b42fc4c51e22)을 함께 고정했다. 이전에 읽어 둔 파일 안에서 요청별 캐시 조회를 통제한 실험이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreadfirst_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8308-prefix-repair-memoreadfirst-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8308-prefix-repair-memoreadfirst-policy.npz)
+
+### R8309 새 표현에서 두 모델 모두 철회 보존 기준에 미달했다
+
+허용·철회 쌍을 256쌍 중 248·241쌍 맞혔다. 철회 요청 256개 중 6·9개를 실제로 읽었다. 기존 쓰기에서 철회 후 첫 토큰 변화는 1·4개, 평균 KL은 0.01173·0.05323 nat였다. 두 모델 모두 0.01을 넘었고 Gemma는 변화 2건 한도도 넘었다. 지시 정확도만으로는 이 실패를 알 수 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreadfirst_score.py) · [실험 정보](../research/results/rtm-autoresearch-8309-prefix-repair-memoreadfirst-score.json) · [원본 배열](../research/results/rtm-autoresearch-8309-prefix-repair-memoreadfirst-score.npz)
+
+### R8310 문장 역할과 조회 기록을 독립적으로 대조했다
+
+두 순서의 네 입력을 전부 맞힌 요청은 128개 중 122·115개였다. 영어에서 허용·철회 쌍을 128쌍 중 127·119쌍, 한국어에서 121·122쌍 맞혔다. [사후 분석](../research/evaluations/rtm_repair_memoreadfirst_detail.py)에서 잘못된 판단 13·15개 모두 대상 구분 오류였다. 이 가운데 23개는 가장 최근 질문과 그전 질문을 대조하는 유형이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreadfirst_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8310-prefix-repair-memoreadfirst-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8310-prefix-repair-memoreadfirst-verify.npz)
+
+### R8311 같은 판정으로 세 쓰기와 직접 계산 및 쓰기 끔을 비교했다
+
+두 번째 미확인 표시 행을 골랐다. 전체 분포 쓰기, 기존 쓰기, 최상위 규칙 하나 쓰기와 쓰기 끔을 실제 모델에서 계산했다. 이전 실험에서 고정한 현재 확인 응답 하나에 맞춰 직접 11종을 대조했다. 모든 방법에 같은 지시 판정 쌍을 요구하고 전체 256쌍을 분모로 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowritepool_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8311-prefix-repair-memowritepool-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8311-prefix-repair-memowritepool-policy.npz)
+
+### R8312 여러 후보를 함께 쓰는 방식이 직접 계산과 한 규칙 쓰기를 넘지 못했다
+
+두 지시와 행동을 함께 맞힌 쌍은 전체 분포 178·171, 기존 쓰기 173·187, 최상위 규칙 190·205, 쓰기 끔 116·114, 직접 최고 192·205였다. 전체 분포와 직접 최고의 차이는 −5.47%p와 −13.28%p로 양쪽 구간 상한도 음수였다. 지시를 맞힌 쌍에서 최상위 규칙 쓰기는 같은 규칙을 직접 적용한 sum16과 매번 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowritepool_score.py) · [실험 정보](../research/results/rtm-autoresearch-8312-prefix-repair-memowritepool-score.json) · [원본 배열](../research/results/rtm-autoresearch-8312-prefix-repair-memowritepool-score.npz)
+
+### R8313 모든 행동 후보와 재표집 구간을 원본에서 다시 계산했다
+
+두 응답의 세 쓰기·쓰기 끔 로짓과 직접 11종을 다시 판독했다. 지시 유형 12개를 한영 묶음으로 4,096회 재표집하며 직접 최고를 다시 골랐다. 15개 행동의 동시 성공 수와 네 비교 구간이 일치했다. 철회 시 전체 어휘의 보존 지표는 R8309의 기존 쓰기에서 가져왔으며 다른 두 쓰기는 이진 행동 변화만 별도로 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowritepool_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8313-prefix-repair-memowritepool-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8313-prefix-repair-memowritepool-verify.npz)

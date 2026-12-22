@@ -13624,6 +13624,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8305-기억을-읽기-전의-판단과-재허용-시험을-준비했다)에서 입력과 검증 범위를 확인한다.
 
+## R8306 Qwen에서 허용된 요청만 기록을 불러오게 했다
+
+[실험 기록](experience-trust-followup.md#r8306-qwen에서-허용된-요청만-기록을-불러오게-했다)에서 입력과 검증 범위를 확인한다.
+
+## R8307 Gemma에서 지시를 뒤집고 같은 지시로 되돌렸다
+
+[실험 기록](experience-trust-followup.md#r8307-gemma에서-지시를-뒤집고-같은-지시로-되돌렸다)에서 입력과 검증 범위를 확인한다.
+
+## R8308 실제 조회 번호와 지시별 행동을 채점 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r8308-실제-조회-번호와-지시별-행동을-채점-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8309 새 표현에서 두 모델 모두 철회 보존 기준에 미달했다
+
+[실험 기록](experience-trust-followup.md#r8309-새-표현에서-두-모델-모두-철회-보존-기준에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R8310 문장 역할과 조회 기록을 독립적으로 대조했다
+
+[실험 기록](experience-trust-followup.md#r8310-문장-역할과-조회-기록을-독립적으로-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R8311 같은 판정으로 세 쓰기와 직접 계산 및 쓰기 끔을 비교했다
+
+[실험 기록](experience-trust-followup.md#r8311-같은-판정으로-세-쓰기와-직접-계산-및-쓰기-끔을-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R8312 여러 후보를 함께 쓰는 방식이 직접 계산과 한 규칙 쓰기를 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8312-여러-후보를-함께-쓰는-방식이-직접-계산과-한-규칙-쓰기를-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8313 모든 행동 후보와 재표집 구간을 원본에서 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r8313-모든-행동-후보와-재표집-구간을-원본에서-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17325,6 +17357,14 @@ python research/evaluations/rtm_repair_memobindablate_policy.py
 python research/evaluations/rtm_repair_memobindablate_score.py
 python research/evaluations/rtm_repair_memobindablate_verify.py
 python research/evaluations/rtm_repair_memoreadfirst_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoreadfirst_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOREADFIRST_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoreadfirst_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOREADFIRST_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoreadfirst_policy.py
+python research/evaluations/rtm_repair_memoreadfirst_score.py
+python research/evaluations/rtm_repair_memoreadfirst_verify.py
+python research/evaluations/rtm_repair_memowritepool_policy.py
+python research/evaluations/rtm_repair_memowritepool_score.py
+python research/evaluations/rtm_repair_memowritepool_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

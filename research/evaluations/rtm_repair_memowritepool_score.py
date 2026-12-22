@@ -5,8 +5,8 @@ import rtm_repair_memowritepool_policy as p
 from rtm_repair_memoreadfirst_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "CHECK8311"
-COMMIT = "LOCKHEAD"
+LOCK = "70129433baa9122aa5beba355d178525318bc7b16ad83d7a6e3210ab12bf14ed"
+COMMIT = "23e4ca52a956c128ac714342c634b42fc4c51e22"
 DEST = p.file(8312, "score")
 
 

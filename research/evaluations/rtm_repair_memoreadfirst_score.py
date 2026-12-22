@@ -5,9 +5,9 @@ import rtm_repair_memoreadfirst_policy as h
 
 p, io, PINS = h.p, h.io, h.PINS
 DEST = p.file(8309, "score")
-LOCK = "CHECK8308"
-SECOND = "CHECK8311"
-COMMIT = "LOCKHEAD"
+LOCK = "f2ad6f1ea3beadf9f3e91560a24a2afb141bb3cb1ea63d11f39729e74c3ce56e"
+SECOND = "70129433baa9122aa5beba355d178525318bc7b16ad83d7a6e3210ab12bf14ed"
+COMMIT = "23e4ca52a956c128ac714342c634b42fc4c51e22"
 
 
 def reveal(v):

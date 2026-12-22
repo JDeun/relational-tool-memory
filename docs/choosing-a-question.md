@@ -141,7 +141,7 @@
 
 주 비교에서 1,024행 한 번을 처리한 내부 쓰기와 쓰기 끔 시간은 Qwen 22.80초와 22.82초, Gemma 22.62초와 22.58초였다. 같은 모델에 한 번 통과시켰으며 한 경로의 측정값으로 속도 이득을 판단하지 않는다. 직접 계산은 이미 추출한 표현을 재사용해 모델 추론과 연산량이 다르다. 28가지 전체 손상 위치 비교에는 GPU 내부 쓰기를 반복하지 않았다. 직접 11종의 두 확인 대상과 두 응답에 대한 이진 결정 2,523,136개가 독립 검산에서 모두 일치했다.
 
-다음에는 허용과 철회가 걸리는 문장 부분을 직접 읽고 새 표현군에서 검증해야 한다. 손상된 과거의 후보가 여럿이면 버리고 하나면 유지하는 방식도 별도 자료에서 검증할 가설이다.
+[후속 시험](which-request.md)에서 지시가 가리키는 대상과 허용 여부를 따로 읽었다. 지시 판정이 개선됐지만 새 표현에서 철회를 일부 놓쳤다. 손상된 과거의 후보가 여럿이면 버리고 하나면 유지하는 방식도 별도 자료에서 검증할 가설이다.
 
 [두 칸 오류와 한영 반복 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/bee71c4c2d9904ee8b43fa75d2cc77abe27570c7) · [손상 28가지](https://github.com/JDeun/relational-tool-memory/commit/bf22711efa12b524ebefcd87520d86b00f2eae0c) · [상위 두 규칙 구분](https://github.com/JDeun/relational-tool-memory/commit/06b8f2a7c688372a869e5d3b6969a94544a872d6) · [지시 철회](https://github.com/JDeun/relational-tool-memory/commit/0c0c70d6394c229336400d315411512dd5bf0831) · [채점 전 예측 고정](https://github.com/JDeun/relational-tool-memory/commit/a6c2dae95a3fa2fec73c6a412b07372ef112b096)
 
