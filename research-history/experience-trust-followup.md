@@ -57377,3 +57377,21 @@ R8170과 R8176의 채점 결과를 열기 전에 결합 규칙을 고정한다. 
 각 방법이 확보한 세 관측만으로 현재 상태와 규칙의 사후확률을 구한다. 아직 보지 않은 다음 상황은 R8176에서 미리 추론한 세 경우 중 실제로 제시되는 하나를 택한다. 변화가 불확실하면 ① 가장 가능성 높은 두 비트 한 쌍 ② 각 비트의 주변확률을 독립이라고 보고 곱한 분포 ③ 두 비트의 실제 결합 사후분포를 쓴다. 각 분포에서 rush를 1로 결정한 질량이 1/2보다 1e−12 넘게 클 때만 1을 쓴다. 재학습하지 않는다. 각 방식은 같은 관측, 수량, 문장과 최대 네 가지 상태의 조건부 예측을 쓸 수 있다. 결합과 판독은 모델 밖에서 이루어지고 모델의 내부 가중치가 시간에 따라 갱신되지 않는다.
 
 기본은 R8176의 전체 갱신과 결합 사후분포 및 R8170의 전체 내부 쓰기다. 현재·다음과 수량에 같은 비중을 준 rush 정답률이 한 쌍 고정 및 독립 가정보다 각각 0.2%p 이상 높고 95% 하한이 양수여야 결합의 이득을 인정한다. 내부 고유 이득은 같은 결합 분포의 수량만 내부·쓰기 끔·출력 투영 및 세 분포를 허용한 모든 직접 계산 최고보다 각각 1%p 이상 높고 하한이 모두 양수여야 한다. 817902로 32개 흐름씩 4,096회 짝 재표집하고 직접 최고를 다시 고른다. 구간은 고정된 문장 집합에 조건부다. 두 모델이 모두 통과해야 공통 효과다. 한 서비스만 보는 조건에는 주변확률이 충분하고 두 변화 관계를 묻는 조건에서만 차이가 클 것으로 예상한다. 표현 해석 오류가 남으면 이론적 이득이 줄어들 수 있다.
+
+### R8169 Gemma에서도 세 방식의 학습과 내부 변경·복원 추론을 기록했다
+
+GB10에서 339.79초 동안 실행했다. Qwen과 동일한 자료와 학습 순서를 썼다. 원격과 로컬의 원본·메타데이터 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollow_run.py) · [실험 정보](../research/results/rtm-autoresearch-8169-prefix-repair-memofollow-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8169-prefix-repair-memofollow-gemma.npz)
+
+### R8170 두 모델의 조건별 결정과 직접 계산을 정답 대조 전에 고정했다
+
+학습 문장별로 자기 정답을 제외한 계수를 대조하고, 같은 네 계수의 직접 식과 여덟 상태를 따로 예측한 중심화 릿지의 점수가 같음을 확인했다. 이 중복 열은 구현 검사용이다. 내부와 대조군의 예측 20열, 입력과 복구 여부를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollow_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8170-prefix-repair-memofollow-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8170-prefix-repair-memofollow-policy.npz)
+
+### R8179 각 시점의 상태 추정과 후속 인수 결정을 결합했다
+
+실제 규칙과 변화 정답을 대조하기 전에 문장 배정, 현재와 다음의 세 분포와 두 수량에 대한 예측을 저장했다. 두 모델 모두 같은 여섯 관측 정책과 세 분포를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8179-prefix-repair-memofollowuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8179-prefix-repair-memofollowuse-policy.npz)
