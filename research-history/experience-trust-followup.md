@@ -54599,3 +54599,15 @@ R7829의 신뢰도를 아는 아홉 환경과, R7835의 신뢰도를 모르는 �
 첫 기록과 추가 실행 중 더 신뢰하는 기록을 기준으로 정하고, 남은 산술식의 후보별 지지 비율을 비교했다. 두 후보 순서, 동점 및 지지가 없는 경우를 검증했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memocalcselect_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7837-prefix-repair-memocalcselect-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7837-prefix-repair-memocalcselect-policy.npz)
+
+### R7838 더 잘 구별할 때만 통합한 결과
+
+알려진 신뢰도와 감사 추정 환경군을 같은 비중으로 묶으면 내부 Qwen 75.24%, Gemma 74.20%였다. 더 신뢰하는 단독 기록보다 둘 모두 0.3585%p 높았다. 최소 0.5%p와 유의성 기준을 통과하지 못했다. 사전 지정한 두 후보 구분력이 늘어날 때만 합치는 규칙을 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalcselect_score.py) · [실험 정보](../research/results/rtm-autoresearch-7838-prefix-repair-memocalcselect-score.json) · [원본 배열](../research/results/rtm-autoresearch-7838-prefix-repair-memocalcselect-score.npz)
+
+### R7839 가설 구분력과 출처별 선택 검산
+
+가설 수가 줄어드는 것과 최종 답 구분력의 변화를 분리하고 분수로 비교했다. 이미 고정된 단독·통합 정책 및 감사 추정과 교차 대조했다. 알려진 신뢰도 아홉 조건과 추정 스무 조건의 16군 점수가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memocalcselect_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7839-prefix-repair-memocalcselect-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7839-prefix-repair-memocalcselect-verify.npz)

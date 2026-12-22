@@ -21,6 +21,9 @@ def _route(support):
     counts = s[:, :, :, 0].sum(3)
     out = np.empty((64, 2, 2, 2, 8), dtype=np.int8)
     for i, h, p in np.ndindex(64, 2, 2):
+        both = s[i, p, 2 + (h != p), 0]
+        if (both > np.minimum(s[i, h, 0, 0], s[i, p, 1, 0])).any():
+            raise ValueError("Joint evidence cannot create additional hypotheses")
         joint = counts[i, p, 2 + (h != p)]
         total = sum(map(int, joint))
         value = _clarity(joint)

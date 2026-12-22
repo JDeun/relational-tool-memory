@@ -11,6 +11,9 @@ def _inputs():
     c = rng.integers(0, 5, (64, 2, 4, 3, 2))
     c[rng.random((64, 2, 4)) < 0.3] = 0
     c[::4, 1, 0] = c[::4, 0, 0]
+    for h, p in np.ndindex(2, 2):
+        section = c[:, p, 2 + (h != p)]
+        section[:] = np.minimum(section, np.minimum(c[:, h, 0], c[:, p, 1]))
     c[::4, :, 3] = c[::4, :, 2]
     votes = rng.integers(-1, 2, (2, 64, 2, 4, 9), dtype=np.int8)
     votes[:, ::4, 1, 0] = votes[:, ::4, 0, 0]
@@ -88,8 +91,8 @@ class TestSelect(unittest.TestCase):
         d, _, _ = _inputs()
         c = np.zeros_like(d["support"])
         c[1, 0, 0, 0, 0] = [4, 2]
-        c[1, 1, 1, 0, 1] = [4, 4]
-        c[1, 1, 3, 0, 2] = [2, 1]
+        c[1, 1, 1, 0, 0] = [4, 4]
+        c[1, 1, 3, 0, 0] = [2, 1]
         c[:, :, :, 1] = c[:, :, :, 0, :, ::-1]
         r = v._route(c)
         np.testing.assert_array_equal(r[1, 0, 1, 0], [0, 0, 2, 2, 1, 0, 2, 2])
