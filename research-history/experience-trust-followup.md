@@ -55403,3 +55403,21 @@ R7922에서 내부 모델에 신뢰도 차이를 전달하면 양쪽 오류율�
 각 모델과 판독 경로별로 R7921의 개발 판정을 사용한다. 세 신뢰도 입력과 다섯 실제 출처 쌍의 조합별로 도구·시간 순서·참 버전이 균등할 때의 정답률을 계산한다. 시험에서는 12건씩의 독립 감사 오류 횟수 두 개만 본다. 실제 출처 쌍이 앞선 다섯 쌍 중 하나라는 균등 사전분포를 공통으로 안다고 가정한다. 각 경로는 감사 이력 아래 자신의 조건부 기대 정답률이 가장 큰 신뢰도 입력을 고른다. 동점 오차 10⁻¹² 안에서는 먼저 중립, 중립이 없으면 나머지 최대 후보에 같은 확률을 준다. 169가지 이력에 대한 선택을 새 도구 채점 전에 고정한다. 모델이나 릿지의 학습은 반복하지 않고 추가 호출도 없다.
 
 새 판정은 R7933, 주 판독은 내부 쓰기다. 다섯 환경을 균등 가중한 평균에서 기존 두 건 차이 규칙, 항상 중립 입력보다 각각 0.5%p 이상, 두 모델 네 비교 Holm 보정 p값 모두 0.05 이하이며 각 환경에서 두 건 차이 대비 1%p를 넘는 하락이 없어야 전달 정책 개선으로 인정한다. 별도로 동일한 방식으로 보정한 일곱 대조(외부, 상수, 작은 직접망, 큰 직접망, 상태가 있는 직접망, 무편집, 릿지)보다 각각 2%p 이상, 열네 비교 Holm 보정 p값 모두 0.05 이하를 내부 우위 기준으로 둔다. 일반 문장과 복원 조건은 R7934를 따른다. 16개 분야의 양측 부호 반전으로 검정한다. 중립보다는 개선되더라도 두 건 차이 규칙을 넘는 효과는 작을 것으로 예상한다.
+
+### R7922 같은 가중치의 중립 입력보다 개선했지만 재훈련 대조와 직접 계산 기준 미달
+
+다섯 오류 환경의 평균에서 Qwen 67.795%, Gemma 67.184%다. 중립 입력보다 1.935%p, 1.325%p 높았고 네 비교의 보정 p값은 각각 0.01074와 0.02344였다. 신뢰도 입력 없는 재훈련과의 차이는 1.029%p와 0.645%p로 모두 보정 p값 0.41797이다. 릿지 68.762%보다 낮으며, 내부 고유 우위와 신뢰도 채택 모두 미달했다. 세 조건과 두 표시에서 강제 편집의 평균 KL 최댓값은 각각 0.000399, 0.000808 nat이고 최상위 변화도 기준 안이었다. 개발용 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparallel_score.py) · [실험 정보](../research/results/rtm-autoresearch-7922-prefix-repair-memoparallel-score.json) · [원본 배열](../research/results/rtm-autoresearch-7922-prefix-repair-memoparallel-score.npz)
+
+### R7923 신뢰도별 훈련 질량과 판정 및 대조 재계산
+
+훈련 확률과 두 표시의 방향, 릿지 계수, 각 조건의 편집·정정, 신뢰도 혼합과 10개 경로 정답률을 별도로 계산했다. 감사는 169개 오류 횟수 쌍의 정수 가중치로 재검산했다. 일반 문장 점검과 부호 반전 검정도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparallel_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7923-prefix-repair-memoparallel-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7923-prefix-repair-memoparallel-verify.npz)
+
+### R7939 169가지 검증 이력에서 각 경로가 사용할 신뢰도 입력 고정
+
+개발 자료만으로 고른 내부 쓰기의 중립 선택은 Qwen 36개, Gemma 45개였다. 이 수는 가능한 경우의 수이고 평균 사용 빈도와 다르다. 무편집과 신뢰도 없는 재훈련은 세 입력의 정답률이 같아 모두 중립이다. 모든 판독에 같은 사전분포와 이력 정보를 줬다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersistcal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7939-prefix-repair-memopersistcal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7939-prefix-repair-memopersistcal-policy.npz)

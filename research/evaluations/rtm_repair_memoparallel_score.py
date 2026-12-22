@@ -5,8 +5,8 @@ import rtm_repair_memoparallel_policy as p
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7921"
-COMMIT = "COMMIT7921"
+LOCK = "c166d25bd1d4498e8659542baa8123fe83871233e6d8061186daaca9452ae2ef"
+COMMIT = "cd5fad22e11b961b5bf8685adf5b8c19fecc9f91"
 DEST = src.file(7922, "score")
 PRIMARY = (9, 4)
 DIRECT = (1, 2, 3, 5, 6, 7, 8)

@@ -12128,6 +12128,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7938-이력별-최소-손실에서-독립적으로-계산한-하한과-대조)에서 입력과 검증 범위를 확인한다.
 
+## R7922 같은 가중치의 중립 입력보다 개선했지만 재훈련 대조와 직접 계산 기준 미달
+
+[실험 기록](experience-trust-followup.md#r7922-같은-가중치의-중립-입력보다-개선했지만-재훈련-대조와-직접-계산-기준-미달)에서 입력과 검증 범위를 확인한다.
+
+## R7923 신뢰도별 훈련 질량과 판정 및 대조 재계산
+
+[실험 기록](experience-trust-followup.md#r7923-신뢰도별-훈련-질량과-판정-및-대조-재계산)에서 입력과 검증 범위를 확인한다.
+
+## R7939 169가지 검증 이력에서 각 경로가 사용할 신뢰도 입력 고정
+
+[실험 기록](experience-trust-followup.md#r7939-169가지-검증-이력에서-각-경로가-사용할-신뢰도-입력-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15455,6 +15467,9 @@ python research/evaluations/rtm_repair_memopersistregret_policy.py
 python research/evaluations/rtm_repair_memoparallel_policy.py
 python research/evaluations/rtm_repair_memopersistregret_score.py
 python research/evaluations/rtm_repair_memopersistregret_verify.py
+python research/evaluations/rtm_repair_memoparallel_score.py
+python research/evaluations/rtm_repair_memoparallel_verify.py
+python research/evaluations/rtm_repair_memopersistcal_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
