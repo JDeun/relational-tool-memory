@@ -10,8 +10,8 @@ from rtm_repair_memoreviseorder_policy import RATES, law
 from rtm_repair_memowitnessbound_score import gains
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8014"
-COMMIT = "COMMIT8014"
+LOCK = "072179a2a42aa6cecc33bbd8de1bcbaf4036708e18f1bf629914a79cbce12093"
+COMMIT = "929933578fdb4e5cabad4c8a02c32724e7360c5c"
 DEST = p.file(8015, "score")
 
 

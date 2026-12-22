@@ -56087,3 +56087,23 @@ R8012의 상한은 무작위로 한 곳을 확인한 뒤 기록을 유지하거�
 기존 두 출처 중 오류가 많은 쪽을 정하고 재확인 출처가 양쪽보다 나쁘면 호출을 생략한다. 같은 조건의 무작위 선택을 포함한 여섯 배정을 명시했다. 호출하는 경우에는 응답 수용을 거절하거나 같은 값을 얻더라도 한 건으로 센다.
 
 [계산 코드](../research/evaluations/rtm_repair_memowitnessbudget_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8014-prefix-repair-memowitnessbudget-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8014-prefix-repair-memowitnessbudget-policy.npz)
+
+### R8015 감사 기록으로 재확인 위치를 정하고 일부 호출을 생략한 결과
+
+오류가 많은 위치를 항상 확인하는 기준 대비 주 후보의 예상 호출은 23.79% 줄었다. 정답률은 Qwen 0.0065%p, Gemma 0.0270%p 낮았다. 같은 시행에 호출하는 무작위 선택 대비 이득은 0.133%p와 0.412%p였다. 보정 p값은 0.5296과 0.0682다. 사전 선택 기준과 내부 우위 기준에는 미달했다. 호출률은 모의 출처에서의 기대값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnessbudget_score.py) · [실험 정보](../research/results/rtm-autoresearch-8015-prefix-repair-memowitnessbudget-score.json) · [원본 배열](../research/results/rtm-autoresearch-8015-prefix-repair-memowitnessbudget-score.npz)
+
+### R8016 위치 선택과 호출비를 독립 검산했다
+
+응답이 같은 시행과 응답을 거절한 시행도 호출비에 포함했다. 16개 분야별 정확도, 호출 여부와 위치에 따른 점수, 출처별 오류율에 따른 호출률을 정수 가중치로 다시 확인했다. 기존 무작위 확인과 생략 조건은 R8009의 공통 판독과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnessbudget_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8016-prefix-repair-memowitnessbudget-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8016-prefix-repair-memowitnessbudget-verify.npz)
+
+### R8017~8019 사전 등록 · 분야와 확인 출처의 비중이 달라질 때 호출 절감의 범위
+
+R8015의 균등 평균을 본 뒤 추가한 민감도 진단이다. 같은 자료에서 조건을 다시 가중하므로 독립적인 재현 증거로 세지 않는다. 기존 두 출처의 오류 분포와 각 조건 안의 관측 법칙은 유지한다. ① 분야를 균등하게 놓고 확인 출처의 네 오류율 비중을 임의로 변경, ② 네 오류율을 균등하게 놓고 16개 분야의 비중을 임의로 변경, ③ 분야와 확인 오류율의 조합 64개에 임의의 공동 비중을 허용한다. 선택기는 어떤 비중이 쓰였는지 알 수 없다.
+
+주 후보와 더 엄격한 생략의 각각을 오류가 많은 위치를 항상 확인하는 기준과 비교한다. Qwen·Gemma의 정확도 차이가 각각 −0.2%p 이상이고 예상 호출 절감률이 15% 이상이어야 한다. 주 후보와 같은 경우에만 호출하는 무작위 위치의 비교에는 양쪽 정확도 차이 각각 +0.5%p 이상, 호출 증가 없음 기준을 적용한다. 통계 검정을 다시 시행하거나 채택을 번복하지 않는다.
+
+각 차이의 최솟값, 최댓값과 균등 분포 중 임의의 비중으로 바꾸어도 기준을 유지하는 최대 비율을 계산한다. 비율 0부터 이미 실패하면 0으로 남기고 별도 통과 여부로 구분한다. 기준 경계의 수치 허용 오차는 10⁻¹²이다. 주 후보에서 확인 출처 오류율 비중만 달라진다면 0.2%p 이내 손실은 유지되지만 절감률은 보장할 수 없을 것으로 예상한다. 분야와 출처의 결합 비중을 바꾸면 두 조건이 모두 보장된다고 보기 어렵다.
