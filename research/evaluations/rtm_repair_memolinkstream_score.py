@@ -5,8 +5,8 @@ import rtm_repair_memolinkstream_policy as p
 from rtm_repair_memolinkstream_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8161"
-COMMIT = "COMMIT8161"
+LOCK = "c7e147b8c70121440c4c464610dc0686680533e198c24acde75882ce6a4f9ca7"
+COMMIT = "b641a90ff7bcf288d5d9129e8a91b238f118fb6b"
 DEST = p.file(8162, "score")
 
 

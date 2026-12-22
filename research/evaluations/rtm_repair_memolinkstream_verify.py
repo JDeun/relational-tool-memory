@@ -18,11 +18,11 @@ def gains(scores):
     )
 
 
-def review(d, h, z, i):
+def review(d, h, z, i, experiment=p):
     eq = np.testing.assert_array_equal
-    (flags, errors, bits, code), count, _, _ = p.world(i == 0)
+    (flags, errors, bits, code), count, _, _ = experiment.world(i == 0)
     state = bits @ np.array([2, 1])
-    nxt = p.old.future(p.SEED)
+    nxt = experiment.old.future(experiment.SEED)
     old = np.repeat(d["keys"][512:1024:16][:, [4, 6, 0, 0, 0]], 256, axis=0)
     raw = np.column_stack((bits, code // 4, (code // 2) % 2, code % 2))
     obs = bits.reshape(1024, 8, 2) ^ errors[..., 8:]
@@ -72,11 +72,10 @@ def review(d, h, z, i):
     )
 
 
-def report():
-    h = io.load(p.DEST, PINS[8161])
-    d = io.load(p.source.DEST, PINS[8143])
-    z = io.load(p.file(8162, "score"), PINS[8162])
-    a, b = [review(d, {k: v[i] for k, v in h.items()}, z, i) for i in (0, 1)]
+def verify(d, h, z, experiment=p):
+    a, b = [
+        review(d, {k: v[i] for k, v in h.items()}, z, i, experiment) for i in (0, 1)
+    ]
     stable = (b[:, 0, 0] - b[:, 0, 2]).mean()
     delta = gains(a.mean(0))
     freq = np.array(
@@ -99,17 +98,24 @@ def report():
         "improved": passed,
     }.items():
         np.testing.assert_allclose(z[k], v, atol=1e-12, rtol=0)
+    return dict(
+        delta=delta,
+        interval=band,
+        stableDelta=np.asarray(stable),
+        improved=np.asarray(passed),
+    )
+
+
+def report():
+    h = io.load(p.DEST, PINS[8161])
+    d = io.load(p.source.DEST, PINS[8143])
+    z = io.load(p.file(8162, "score"), PINS[8162])
     return {
         "run": 8163,
         "registration": p.REG,
         "sources": [PINS[n] for n in (8143, 8161, 8162)],
         "layout": "Recover historical and current observations, enumerate latent worlds, reconstruct the sequential risks and both scores, then cross-check interval and gate.",
-    }, {
-        "delta": delta,
-        "interval": band,
-        "stableDelta": np.asarray(stable),
-        "improved": np.asarray(passed),
-    }
+    }, verify(d, h, z)
 
 
 if __name__ == "__main__":
