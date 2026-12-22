@@ -5,8 +5,8 @@ from rtm_repair_memooriginuse_data import env
 from rtm_repair_memooriginuse_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8140"
-COMMIT = "COMMIT8140"
+LOCK = "ec3ffc411cf9f7bbccfb4af281442c01becd047da07f966cad769a1d465dbc3b"
+COMMIT = "a66e75835173daf8a62eaa6edf570005cfa006ea"
 DEST = p.file(8141, "score")
 
 

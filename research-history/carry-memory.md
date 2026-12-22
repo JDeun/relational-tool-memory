@@ -12956,6 +12956,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8140-같은-두-보고에-과거-네-건과-여덟-건을-각각-적용한-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8126 두 요청을 함께 읽는 내부 학습이 단독 학습을 앞섰으나 거절 문장에서는 기준에 미달했다
+
+[실험 기록](experience-trust-followup.md#r8126-두-요청을-함께-읽는-내부-학습이-단독-학습을-앞섰으나-거절-문장에서는-기준에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R8127 입력과 직접 계산 및 서비스 단위 판정을 독립적으로 검산했다
+
+[실험 기록](experience-trust-followup.md#r8127-입력과-직접-계산-및-서비스-단위-판정을-독립적으로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8141 원본 하나의 추가 확인으로 두 모델의 동시 정답률이 올랐지만 직접 계산과 격차가 남았다
+
+[실험 기록](experience-trust-followup.md#r8141-원본-하나의-추가-확인으로-두-모델의-동시-정답률이-올랐지만-직접-계산과-격차가-남았다)에서 입력과 검증 범위를 확인한다.
+
+## R8142 네 건과 여덟 건의 확인 전후 결정을 복원하고 모든 표시에서 두 수량을 대조했다
+
+[실험 기록](experience-trust-followup.md#r8142-네-건과-여덟-건의-확인-전후-결정을-복원하고-모든-표시에서-두-수량을-대조했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16490,6 +16506,10 @@ python research/evaluations/rtm_repair_memooriginrepeat_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memopairwrite_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPAIRWRITE_GEMMA_OUT"
 python research/evaluations/rtm_repair_memopairwrite_policy.py
 python research/evaluations/rtm_repair_memooriginuse_policy.py
+python research/evaluations/rtm_repair_memopairwrite_score.py
+python research/evaluations/rtm_repair_memopairwrite_verify.py
+python research/evaluations/rtm_repair_memooriginuse_score.py
+python research/evaluations/rtm_repair_memooriginuse_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

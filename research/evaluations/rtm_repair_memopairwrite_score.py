@@ -4,8 +4,8 @@ import rtm_repair_memopairwrite_data as p
 from rtm_repair_memopairwrite_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8125"
-COMMIT = "COMMIT8125"
+LOCK = "5afde6fa54328ee94f753d4616e5ce547a0473f18f26671dbe934ac45131b588"
+COMMIT = "a66e75835173daf8a62eaa6edf570005cfa006ea"
 DEST = p.file(8126, "score")
 
 

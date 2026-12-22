@@ -57077,3 +57077,27 @@ Gemma 4 E2B의 가중치를 고정했다. 북부 512행의 학습 예시와 남�
 기존 어댑터가 네 변화 상태에서 고른 수량과 새로 만든 8,192개 기록원의 추정 상태를 따로 보관했다. 전체·개별·혼합 등 여섯 방법의 두 기록 예산과 확인 전후를 교차해 24가지 추정 및 두 보고를 그대로 쓰는 선택을 만들었다. R8125의 본문과 기록 두 가지 모두 추정 상태에 맞춰진다.
 
 [계산 코드](../research/evaluations/rtm_repair_memooriginuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8140-prefix-repair-memooriginuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8140-prefix-repair-memooriginuse-policy.npz)
+
+### R8126 두 요청을 함께 읽는 내부 학습이 단독 학습을 앞섰으나 거절 문장에서는 기준에 미달했다
+
+16행을 전부 맞힌 서비스 쌍 수는 일반 문장에서 Qwen 27, Gemma 29였다. 새 거절 문장에서는 각각 15, 14로 단독 학습 2, 3과 쓰기 제거 0, 0보다 높았다. 두 모델 모두 사전 기준 20쌍에는 못 미쳤다. 동일한 선택 계수로 직접 계산하면 22, 20이었고 전체 직접 최선은 24, 22였다. 두 수량이 같을 때는 거절 문장도 두 모델 모두 256행을 다 맞혔다. 서로 다른 수량을 골라야 하는 256행은 Qwen 160, Gemma 147행이었다. 과거 입력을 복원하자 1,024행의 수량 로짓 모두 원상복구됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairwrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-8126-prefix-repair-memopairwrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-8126-prefix-repair-memopairwrite-score.npz)
+
+### R8127 입력과 직접 계산 및 서비스 단위 판정을 독립적으로 검산했다
+
+선호 경로에 대한 허가 표에서 정답 수량을 확인하고 과거·현재 승인과 숨긴 대응 관계에서 채점용 정답을 다시 만들었다. 증강 최소제곱으로 두 릿지를 별도 적합하고 모든 선택 여유값과 22가지 수량을 대조했다. 조건별 정답률과 언어별 재표집, 개선 및 고유 이득 판정이 일치했다. 쓰기를 끈 일반 문장 120개의 학습 전후 점수 변화는 두 백본 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairwrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8127-prefix-repair-memopairwrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8127-prefix-repair-memopairwrite-verify.npz)
+
+### R8141 원본 하나의 추가 확인으로 두 모델의 동시 정답률이 올랐지만 직접 계산과 격차가 남았다
+
+거절 문장에서 과거 여덟 건에 원본을 대조하자 16,384개 표시 중 Qwen은 10,118건에서 12,106건, Gemma는 10,057건에서 11,956건으로 올랐다. 원본 확인 후 과거 네 건을 여덟 건으로 늘린 차이는 각각 +0.23%p, +0.44%p로 사전 기준 +0.5%p 미만이었다. 같은 상태에서 서비스 선택용 질문을 쓴 직접 방식은 13,896건, 13,707건이었다. 동일 내부 계수의 직접 계산도 13,104건, 12,846건이었다. 두 모델 모두 개선과 고유 이득 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memooriginuse_score.py) · [실험 정보](../research/results/rtm-autoresearch-8141-prefix-repair-memooriginuse-score.json) · [원본 배열](../research/results/rtm-autoresearch-8141-prefix-repair-memooriginuse-score.npz)
+
+### R8142 네 건과 여덟 건의 확인 전후 결정을 복원하고 모든 표시에서 두 수량을 대조했다
+
+가능한 성향 조합으로부터 여섯 추정 방식을 다시 계산하고 원본 확인 대상과 응답 및 추정 상태를 검산했다. 각 기록원의 추정 상태로 해당 문장·표시에 대한 선택을 직접 조회했다. 추정 상태의 정확도, 두 수량의 동시 성공, 서비스 쌍별 재표집과 판정은 상태 조합별 집계와 일치했다. 두 표시 순서를 독립적인 서비스 표본으로 세지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memooriginuse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8142-prefix-repair-memooriginuse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8142-prefix-repair-memooriginuse-verify.npz)

@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–8121 from the 191 frozen backbone captures."""
+"""Read-only replay of R6879–8142 from the 193 frozen backbone captures."""
 
 import argparse
 import json
@@ -332,6 +332,12 @@ ROUNDS = (
     ("memodriftreview", ("policy", "score", "verify")),
     ("memodrifttrust", ("policy", "score", "verify")),
     ("memodriftjoint", ("policy", "score", "verify")),
+    ("memopairwrite", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("memotimed", ("policy", "score", "verify")),
+    ("memoorigin", ("policy", "score", "verify")),
+    ("memooriginbound", ("policy", "score", "verify")),
+    ("memooriginrepeat", ("policy", "score", "verify")),
+    ("memooriginuse", ("policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -525,6 +531,8 @@ CAPTURES = {
     8100,
     8105,
     8106,
+    8123,
+    8124,
 }
 
 
