@@ -78,14 +78,23 @@ def train(tail, tok, device, calls, old, new, rows):
     return models, weights, texts, np.concatenate(errors)
 
 
+def read_distances(past, probe, q):
+    # Equal feature rows make both mathematical contrasts zero regardless of
+    # the records or hidden state. Enforce this before applying the learned
+    # direction at inference, independent of GPU reduction roundoff.
+    local, common = layer.distances(past, probe, q)
+    same = (q[:, 0] == q[:, 1]).all(-1, keepdim=True)
+    return local.masked_fill(same, 0), common.masked_fill(same, 0)
+
+
 def answers(tail, rec, models, base, new, other):
     model, control, ext = models
     a, b, q, wrong = new
-    local, common = layer.distances(a, b, q)
+    local, common = read_distances(a, b, q)
     mixed = layer.mix(local, common)
     replayed = tail.replay(rec["h"], rec["skip"], rec["aux"])
     neutral = tail.project(replayed)
-    old = layer.mix(*layer.distances(*padded(base[:3], a.shape[-1])))
+    old = layer.mix(*read_distances(*padded(base[:3], a.shape[-1])))
     reference = layer.response(tail, rec, control, old)[0]
     joint, score = layer.response(tail, rec, model, mixed)
     outside = layer.response(
@@ -96,7 +105,7 @@ def answers(tail, rec, models, base, new, other):
         return layer.response(tail, rec, model, dist)[0]
 
     def revise(past, probe):
-        return write(layer.mix(*layer.distances(past, probe, q)))
+        return write(layer.mix(*read_distances(past, probe, q)))
 
     return torch.stack(
         [
@@ -161,7 +170,7 @@ def capture(net, tok, name, d, device, ids):
         other = tensors(device, d["testPhi"][src.ROWS[:, 0], 1, 1 - world])[0]
         y.append(answers(tail, rec, models[:3], base, new, other).cpu().numpy())
         control = constant_location(new[:3], base[0].shape[-1])
-        key = layer.mix(*layer.distances(*control))
+        key = layer.mix(*read_distances(*control))
         scaled_rows.append(layer.response(tail, rec, models[3], key)[0].cpu().numpy())
         clocks.append(perf_counter() - start)
     if versions != [p._version for mod in models for p in mod.parameters()]:
@@ -221,7 +230,7 @@ def run(name, path, root, out, device="cuda"):
             "seconds": perf_counter() - start,
             "forwardRows": len(raw["tokens"]),
             "forwardTokens": int(raw["tokens"].sum()),
-            "layout": "Train and main only. Fixed gate prompts checked by token. Matched replay neutral, position, padded, external, prewrite, bad past, no past, restored, individual, shared, bad probe, both bad, past alone. Separate fourth equal-size diagnostic uses constant position and scaled old coordinates.",
+            "layout": "Train and main only. Fixed gate prompts checked by token. Matched replay neutral, position, padded, external, prewrite, bad past, no past, restored, individual, shared, bad probe, both bad, past alone. Identical candidates have zero feature contrast at read time. Separate fourth equal-size diagnostic uses constant position and scaled old coordinates.",
         },
         raw,
     )

@@ -53,3 +53,15 @@ class TailTest(unittest.TestCase):
         torch.testing.assert_close(a.norm(dim=-1), torch.ones(4, 2))
         torch.testing.assert_close(a[..., :8], v[..., :8])
         self.assertTrue((a[:, 0, 8:] == a[:, 1, 8:]).all())
+
+    def test_roundoff(self):
+        from unittest.mock import patch
+
+        q = torch.zeros(2, 2, 6)
+        q[1, 0, 2] = 1e-8
+        tiny = torch.full((2, 6), 1e-10)
+        with patch.object(r.layer, "distances", return_value=(tiny, -tiny)):
+            local, common = r.read_distances(None, q[:, 0], q)
+            for x, y in ((local, tiny), (common, -tiny)):
+                self.assertTrue((x[0] == 0).all())
+                self.assertTrue(torch.equal(x[1], y[1]))
