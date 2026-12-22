@@ -55525,3 +55525,33 @@ R7949와 R7952를 보기 전 등록한다. 별도 검증 출처가 항상 옳다
 검증할 수 있는 조건은 k < max(i,j)로 고정한다. 조건을 만족하면 첫 네 규칙은 모두 정확히 한 번 호출하고 아니면 모두 생략한다. 주 후보는 R7951의 내부 경로별 마진 변화에 추정 오류율 감소분 max(i−k,0)/14 또는 max(j−k,0)/14를 곱한다. 원래 출처보다 오류가 잦은 출처로 정정하지 않도록 한쪽만 개선 가능하면 그쪽을 고른다. 양쪽 모두 개선 가능하고 점수가 10⁻¹² 안에서 같으면 반씩 나눈다. 세 대조는 같은 호출 조건에서 감사 오류 수가 많은 쪽, R7951의 원래 내부 변화량과 오류율의 곱, 릿지 경로별 변화량과 오류율 감소분의 곱이다. R7951 원래 규칙은 추가 자격 판정을 적용하지 않는다. 이와 별도로 항상 R7951의 주 후보를 호출하는 경우와 호출하지 않는 경우도 보고한다. 실제 반환값은 R7952에서 다시 실행한 두 버전 중 하나이며 잘못된 경우 반대 구현을 적용한다. 정정 위치와 신뢰도 입력은 유지한다.
 
 내부 판독의 주 후보가 호출 조건이 같은 세 대조보다 두 모델에서 각각 0.5%p 이상 높고 여섯 Holm 보정 p값이 모두 0.05 이하이며 확인 오류율 45%에서 호출 생략보다 1%p 넘게 나빠지지 않아야 배정 개선으로 채택한다. 내부 우위는 주 후보의 같은 선택을 받는 외부·상수·상태 직접망·릿지와 릿지 자체 규칙을 받는 릿지를 대상으로 R7952와 같은 2%p 및 별도 열 비교 보정을 적용한다. 두 시험 모두 16개 분야 양측 부호 반전이다. 대체 출처가 틀리기 쉬울수록 호출을 줄이는 쪽이 유리하겠지만 같은 예산에서 감사 횟수만 보는 방식보다 0.5%p 이상 높기는 어려울 것으로 예상한다.
+
+### R7946 Qwen에서 세 개의 인코더와 제거 판정 수집
+
+내부 후보의 학습 계수는 25,260개다. 세 신뢰도별 실제 쓰기의 점수 오차는 최대 0.0000477, 두 정정의 오차는 최대 0.0000268 이하였다. 모델 전체 실행은 141.0초였다. 세 경로를 각각 끄고 나머지 경로와 문장을 보존한 판정을 추가 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparate_run.py) · [실험 정보](../research/results/rtm-autoresearch-7946-prefix-repair-memoseparate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7946-prefix-repair-memoseparate-qwen.npz)
+
+### R7947 Gemma에서 같은 제약의 분리 학습과 정정 확인
+
+내부 후보의 학습 계수는 37,548개다. 세 신뢰도별 실제 쓰기의 오차는 최대 0.0000630, 두 정정의 오차는 최대 0.0000210 이하였다. 모델 전체 실행은 150.9초였다. Qwen과 같은 입력, 표시 쌍과 학습 횟수를 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparate_run.py) · [실험 정보](../research/results/rtm-autoresearch-7947-prefix-repair-memoseparate-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7947-prefix-repair-memoseparate-gemma.npz)
+
+### R7948 새 구조와 기존 대조를 포함해 17개 경로의 판정 고정
+
+실제 편집과 정정한 관측에서 표시 쌍의 판정이 일치했다. 기존 내부·외부·큰 직접망·상태를 받는 직접망 판정을 대조로 불러왔고 무편집과 릿지의 판정은 앞선 실험과 같았다. 각 신뢰도에서 개별 기억 하나 또는 통합 관계를 제거한 경우도 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7948-prefix-repair-memoseparate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7948-prefix-repair-memoseparate-policy.npz)
+
+### R7951 두 출처의 검증 이력 169쌍에서 다섯 가지 재확인 선택 고정
+
+한 개별 경로를 제거한 마진 차이에 해당 출처의 추정 오류율을 곱했다. 릿지의 해당 입력을 제거한 선택과 단순 대조를 함께 저장했다. 같은 값이 나온 두 구현에 대해 어느 쪽을 검증할지도 같았다. 실제 재실행은 이 선택을 고정한 뒤에 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparatecheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7951-prefix-repair-memoseparatecheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7951-prefix-repair-memoseparatecheck-policy.npz)
+
+### R7954 재실행의 오류까지 고려한 이력 2197가지에서 같은 호출 예산 고정
+
+확인 출처의 감사 오류 수가 원래 두 출처의 최댓값보다 작을 때만 호출한다. 자격을 갖춘 출처가 하나면 오류 감소분 기반 정책은 그쪽만 검증한다. 네 규칙의 호출 여부는 동일하다. 관측이 같으면 판정과 검증 선택 모두 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoseparaterisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7954-prefix-repair-memoseparaterisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7954-prefix-repair-memoseparaterisk-policy.npz)
