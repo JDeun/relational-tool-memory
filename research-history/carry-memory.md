@@ -11920,6 +11920,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7879-관측-특징의-중복과-표시별-판정-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7880 같은 입력 특징에서 원문 활용의 한계
+
+[실험 기록](experience-trust-followup.md#r7880-같은-입력-특징에서-원문-활용의-한계)에서 입력과 검증 범위를 확인한다.
+
+## R7881 정답 충돌과 0인 기억 신호 검산
+
+[실험 기록](experience-trust-followup.md#r7881-정답-충돌과-0인-기억-신호-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15195,6 +15203,8 @@ python research/evaluations/rtm_repair_memoreviselatest_policy.py
 python research/evaluations/rtm_repair_memoreviselatest_score.py
 python research/evaluations/rtm_repair_memoreviselatest_verify.py
 python research/evaluations/rtm_repair_memorevisealias_policy.py
+python research/evaluations/rtm_repair_memorevisealias_score.py
+python research/evaluations/rtm_repair_memorevisealias_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -103,3 +103,51 @@ class Results(unittest.TestCase):
         )
         np.testing.assert_allclose(y["swapRate"][..., 5], 0.5, rtol=0, atol=1e-12)
         np.testing.assert_allclose(g[..., 14, 0], g[..., 14, 1], rtol=0, atol=1e-12)
+
+    def test_balanced_environment_identities(self):
+        x, y = get(7862), get(7871)
+        c, d = y["clean"], y["wrong"]
+        r = x["corrections"]
+        gain = r[..., 1] - r[..., 0]
+        np.testing.assert_allclose(c - d, 0.75 * gain[:, :, 0], rtol=0, atol=1e-12)
+        np.testing.assert_allclose(c + d - 1, 0.75 * gain[:, :, 1], rtol=0, atol=1e-12)
+        np.testing.assert_allclose(
+            x["groups"].mean(2), 0.15 + 0.70 * c, rtol=0, atol=1e-12
+        )
+        for k in (1, 2, 3):
+            np.testing.assert_allclose(
+                get(7865)["groups"][..., k].mean(2), 0.21 + 0.58 * c, rtol=0, atol=1e-12
+            )
+
+    def test_numeric_collisions(self):
+        d = get(7858)
+        history = set(map(tuple, d["trainKey"].reshape(-1, 57)))
+        panel = list(map(tuple, d["testKey"].reshape(-1, 57)))
+        self.assertEqual(len(history.intersection(panel)), 37)
+        self.assertEqual(sum(f in history for f in panel), 236)
+        y = get(7880)
+        np.testing.assert_allclose(
+            y["points"][:, 0] / 512, get(7862)["overall"][:, 0], rtol=0, atol=1e-12
+        )
+        for a, b in [(1, 2), (3, 4)]:
+            np.testing.assert_array_equal(
+                y["points"][:, a] + y["points"][:, b], y["points"][:, 0]
+            )
+            self.assertEqual(y["ceiling"][a] + y["ceiling"][b], y["ceiling"][0])
+
+    def test_zero_signal(self):
+        panel = get(7858)
+        zero = (panel["testKey"] == 0).all((-1, -2))
+        clean = zero.reshape(64, 2, 4, 2)[:, :, [0, 3]].reshape(-1)
+        self.assertEqual(clean.sum(), 36)
+        votes = get(7879)["vote"][:, clean]
+        y = np.tile([1, -1, -1, 1], 128)[clean]
+        for j, n in enumerate((7859, 7860)):
+            r = get(n)
+            np.testing.assert_array_equal(r["writeNorm"][zero.ravel()], 0)
+            np.testing.assert_allclose(
+                r["live"][zero], r["logits"][zero][:, 7], atol=0.003, rtol=0
+            )
+            for k in [0, 5]:
+                np.testing.assert_array_equal(votes[j, :, k], votes[j, :, 7])
+                self.assertEqual((votes[j, :, k] * y == 1).sum(), [18, 8][j])

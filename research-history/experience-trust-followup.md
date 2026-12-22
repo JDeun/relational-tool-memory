@@ -54953,3 +54953,15 @@ R7840 경로에서 재실행한 응답을 마지막에 놓으면 원래 위치�
 오류 없는 관측의 시간·버전·표시 순서를 유지하고 같은 57개 수를 가진 경우에만 같은 번호를 부여했다. 고유 입력과 훈련 특징 중복을 구분한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memorevisealias_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7879-prefix-repair-memorevisealias-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7879-prefix-repair-memorevisealias-policy.npz)
+
+### R7880 같은 입력 특징에서 원문 활용의 한계
+
+깨끗한 입력의 512개 표시는 특징 369종으로 압축됐다. 두 정답이 섞인 묶음 13개에 판정 36개가 포함됐다. 57개 특징만 쓰는 고정 판독의 표본 내 상한은 21개다. 새 RTM은 14개와 10개, 이전 RTM은 17개와 11개를 맞혔다. 원문으로 이 상한을 넘어선다는 기준은 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisealias_score.py) · [실험 정보](../research/results/rtm-autoresearch-7880-prefix-repair-memorevisealias-score.json) · [원본 배열](../research/results/rtm-autoresearch-7880-prefix-repair-memorevisealias-score.npz)
+
+### R7881 정답 충돌과 0인 기억 신호 검산
+
+표시 순서를 반영한 특징의 묶음과 판독 변화를 검산했다. 추가 진단에서 36개 충돌 판정 중 18개는 57개 특징이 전부 0이었다. 주 모델의 실제 쓰기 크기는 0이었으며 기존 RTM 및 무편집과 동일하게 Qwen 9개, Gemma 4개를 맞혔다. [정정 효과, 위치 변경의 상한과 기억 표현의 한계](../docs/record-revision.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisealias_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7881-prefix-repair-memorevisealias-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7881-prefix-repair-memorevisealias-verify.npz)

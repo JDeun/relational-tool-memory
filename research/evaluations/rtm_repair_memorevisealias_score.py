@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memorevisealias_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7879"
-COMMIT = "COMMIT7879"
+LOCK = "d46d55471d8dda3026cbeca7bfa91cfd4c2eb09dfe6b9e2615ceaa73066411b1"
+COMMIT = "ee25ebaf09144b0bb56e99fda61f55183e9f2ffe"
 DEST = p.file(7880, "score")
 
 
