@@ -54077,3 +54077,27 @@ R7766에서 양의 배율을 바꿔도 두 모사기에서 95% 이상 선택이 
 기준 벡터가 있는 내부 새 판독, 내부 기존 판독, 새 증거의 합, 새 아홉 계수 모사기와 변환 회귀 단독의 다섯 예측기를 비교한다. 충돌 비교 대상은 차례로 내부 기존, 내부 새 판독, 기존 합, 기존 모사기, 기존 합이다. 각 판독에서 확인 전 상태의 마진만 쓴다. 각자 선택한 뒤 측정한 개별 정답률, 양쪽 모두 정답, 양쪽 모두 오답, 두 예측의 복합 정답률 및 해당 기록 상태의 실제 내부 S 정답률을 보고한다. 각 과거 조합에서 네 변화 조합과 두 확인 위치를 모두 열거한다. 동점은 개별 반점이고 양쪽 동점은 독립 균등 추측이다.
 
 주 판정은 새 내부 마진이 큰 쪽을 먼저 확인했을 때 무작위 한 건보다 두 모델 모두 개별 정답률 0.5%p 이상 개선, 실제 S와 양쪽 모두 정답의 손실이 각각 0.5%p 이내, 16군 양측 부호 반전 검정 두 비교 Holm 보정 p값이 각 0.05 이하인 경우다. 내부 방식 고유의 이득은 같은 정책의 새 증거 합과 새 모사기 및 회귀 단독보다 두 모델에서 모두 개별 정답률 1%p 이상, 별도 여섯 비교 보정 p값이 0.05 이하일 때만 인정한다. 개별 정확도는 개선 가능하나 두 오답이 상쇄되는 문제라서 복합 질문에는 같은 개선을 기대하지 않는다.
+
+### R7772 Qwen3.5 0.8B Base의 변환 증거 주입
+
+같은 질문 1,024개 표시와 네 규칙 조합에서 관계 방향, 개별 기록, 외부 및 증거 제거 대조를 기록했다. 64표시 직접 순전파와 비교한 최대 로짓 오차는 0.0000325 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoeditmap_run.py) · [실험 정보](../research/results/rtm-autoresearch-7772-prefix-repair-memoeditmap-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7772-prefix-repair-memoeditmap-qwen.npz)
+
+### R7773 Gemma 4 E2B의 변환 증거 주입
+
+Qwen과 같은 조건에서 별도 백본의 출력을 수집했다. 64표시 직접 순전파의 최대 로짓 오차는 0.0000935 이하였다. 두 실행 모두 비활성 및 강제 주입을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoeditmap_run.py) · [실험 정보](../research/results/rtm-autoresearch-7773-prefix-repair-memoeditmap-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7773-prefix-repair-memoeditmap-gemma.npz)
+
+### R7774 서른일곱 가지 복합 판독 예측 고정
+
+정답과 대조하기 전에 변환 회귀 단독과 기존 아홉 계수 모사기까지 두 모델의 마진과 선택을 저장했다. 방향의 부호를 바꾼 네 경로를 주 후보로 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoeditmap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7774-prefix-repair-memoeditmap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7774-prefix-repair-memoeditmap-policy.npz)
+
+### R7777 개별 도구에 쓸 고정 기준 벡터
+
+새 과제와 같은 행과 세계를 유지한다. 기준 벡터는 세 관계 방향의 계수를 모두 0.25로 두며 정답과 독립이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofixedref_data.py) · [실험 정보](../research/results/rtm-autoresearch-7777-prefix-repair-memofixedref-data.json) · [원본 배열](../research/results/rtm-autoresearch-7777-prefix-repair-memofixedref-data.npz)
