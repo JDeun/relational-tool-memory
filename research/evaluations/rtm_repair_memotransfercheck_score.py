@@ -6,8 +6,8 @@ import rtm_repair_memotransfercheck_policy as p
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7969"
-COMMIT = "COMMIT7969"
+LOCK = "5426637accc12e794bd7133c2363befe9ab811347f6dd4c8e5fe637d53f89c4c"
+COMMIT = "5810142649a58b0fc8b1aa1aab0384c785b9bb95"
 DEST = src.file(7970, "score")
 
 

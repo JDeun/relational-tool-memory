@@ -55725,3 +55725,35 @@ R7947의 가중치와 같은 후보 토큰을 사용했다. GB10에서 총 120.7
 [개발용 학습기](../research/evaluations/rtm_repair_memotransferaccept_fit.py)가 두 위치에 각각 옳거나 틀린 값이 돌아왔을 때의 변화량을 학습했다. 각 판독기에서 정확한 반환값을 받는 두 위치의 이득 회귀식을 빼면 R7966에서 고정한 위치 선택 회귀식이 된다. 세 판독기에서 이 항등식을 검산했다. 확인이 틀릴 가능성을 추정한 뒤 일곱 규칙의 선택과 수용을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotransferaccept_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7972-prefix-repair-memotransferaccept-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7972-prefix-repair-memotransferaccept-policy.npz)
+
+### R7970 새 도구에서의 재확인 위치 학습 결과
+
+정확한 확인 후 Qwen 69.504%, Gemma 69.650%다. 무작위보다 +0.388, +0.268%p로 두 비교 보정 p값이 모두 0.5055다. 영향과 추정 오류율의 곱을 사용한 기존 규칙보다 각각 0.243, 0.772%p 낮다. 방향 포함 릿지 자체 배정과 판독은 69.398%, 방향 제외는 69.576%다. 내부의 배정 개선과 고유 이득 기준은 미달했다. 같은 위치를 확인한 뒤 통합 관계 경로를 끄면 10.569, 3.981%p 하락했다. 여덟 진단 비교 보정 p값은 0.00195와 0.00684다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfercheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-7970-prefix-repair-memotransfercheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-7970-prefix-repair-memotransfercheck-score.npz)
+
+### R7971 학습과 새 도구 적용의 독립 검산
+
+독립 최소제곱 풀이로 원래 도구만 사용한 여섯 회귀식을 확인했다. 두 모델의 가중치, 표시 쌍 판정, 실제 확인한 256개 반환값, 분야별 점수와 16개 분야의 부호 반전 검정을 대조했다. 일반 문장 강제 쓰기 조건별 평균 KL 최댓값은 Qwen 0.000280, Gemma 0.000848 nat다. 최상위 토큰 변경은 한 조건에 최대 120개 중 두 건과 한 건이다. 두 모델 모두 사전 보존 기준을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfercheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7971-prefix-repair-memotransfercheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7971-prefix-repair-memotransfercheck-verify.npz)
+
+### R7973 응답 수용과 거절의 새 도구 성능
+
+네 대체 오류율 평균 Qwen 66.724%, Gemma 66.967%다. 항상 수용보다 +3.720, +3.073%p, 항상 거절보다 +0.958, +1.162%p다. 이 네 비교의 보정 p값은 모두 0.0025 미만이다. 같은 위치에서 감사 오류 수만 비교한 수용보다는 +0.103, +0.097%p에 그쳐 배정과 수용의 채택 기준을 넘지 못했다. 대체 출처 오류율이 45%이면 수용 비율은 6.46%, 15.09%이고 항상 거절보다 0.247, 0.132%p 낮다. 내부의 고유 이득을 입증하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransferaccept_score.py) · [실험 정보](../research/results/rtm-autoresearch-7973-prefix-repair-memotransferaccept-score.json) · [원본 배열](../research/results/rtm-autoresearch-7973-prefix-repair-memotransferaccept-score.npz)
+
+### R7974 수용 비율과 기록 대체의 독립 검산
+
+대체 뒤 가능한 관측별로 확률 질량을 다시 계산했다. 대체 오류율 0인 항상 수용의 판정은 R7970의 주 후보와, 항상 거절의 네 조건은 모두 원래 미확인과 일치했다. 두 판독이 같은 값을 보게 되는 위치에서 구현 버전에 따라 수용 규칙이 달라지지 않는지도 대조했다. 배정과 수용을 모두 릿지로 학습하면 두 백본 대조 모두 66.701%다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransferaccept_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7974-prefix-repair-memotransferaccept-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7974-prefix-repair-memotransferaccept-verify.npz)
+
+### R7975~7977 사후 진단 계획 · 통합 경로의 기여와 내부 우위를 구별한다
+
+R7970에서 주 후보 배정을 유지하고 통합 관계 경로만 끌 때 Qwen 10.569%p, Gemma 3.981%p 하락했다. 기존 자료에서 직접 계산에도 같은 경로가 있다. 이 진단은 이미 결과를 본 뒤의 분석이다. 새로운 독립 입증이나 채택 검정으로 쓰지 않는다. 세 경로 모두 별개로 분리해 보관한 이전 판독을 그대로 쓰고 재학습하거나 개입 위치를 다시 고르지 않는다.
+
+신뢰도, 과거, 최근, 통합 관계의 네 요소를 각각 중립화하거나 하나씩 끈 경우를 비교한다. 내부 전체와 릿지 전체에서 각각 해당 요소 제거 판독을 빼서 내부 기여 I와 직접 기여 D를 구한다. I−D와 전체 점수 차이 F에서 두 제거 판독의 점수 차이 A를 뺀 F−A가 같은지 확인한다. 두 방식에 동일한 배정을 적용한다. 조건은 재확인 생략, 무작위 위치를 정확하게 한 번 확인, 학습한 내부 위치를 정확하게 한 번 확인, 같은 위치에 대해 R7973의 불확실한 응답을 내부 규칙으로 수용하는 네 가지다. 마지막 조건은 네 오류율 평균이다.
+
+각 조건과 요소, 두 모델의 분야별 차이 I−D에 양측 부호 반전 검정을 적용하고 32개를 한 묶음으로 Holm 보정한다. 학습 배정과 정확한 재확인에서 통합 관계의 기여 차이를 어느 한 분야씩 뺀 16가지 평균과 함께 보고한다. 제거한 모델은 별도로 최적화하지 않았고, 개별 경로와 본문에도 관계의 단서가 남는다. 내부 통합 경로의 제거 손실이 크더라도 내부 전체의 직접 계산 대비 우위를 의미하지 않는다. Qwen에서 I−D가 양수이고 F는 2%p보다 작을 것으로 예상한다.
