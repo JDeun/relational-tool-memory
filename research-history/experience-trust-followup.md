@@ -53141,3 +53141,39 @@ R7662의 과거 기록과 간이 확인, 신뢰 기준의 실제 함수값과 �
 각 사건에서 어느 쪽의 응답이 더 정확한지 새로 정한다. 이전 여덟 사건 중 두 도구 모두 불일치한 경우에만 어느 출처가 맞았는지를 비교한다. 현재 두 도구가 동시에 불일치했다면 한쪽 정밀 확인의 결과를 보고 남은 도구의 출처를 고른다. 모든 가중치와 선택을 고정했고 합성 시험 아홉 개를 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotransfer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7665-prefix-repair-memotransfer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7665-prefix-repair-memotransfer-policy.npz)
+
+### R7660 수치 관계 채널은 다음 시험에 남기고 내부 우위는 기각
+
+수치군에서 Qwen 55.27%에서 62.70%, Gemma 55.27%에서 60.74%로 올랐다. 순서군의 하락은 각각 1.46%p, 1.66%p였다. 실제 전체 최종 로짓은 64.06%에서 64.70%, 64.45%에서 66.60%로 올랐다. 사전 설정한 표현 유지 조건을 만족했지만 수치군 양측 p값은 각각 0.0625, 0.1484다. 전체 정답 방향 이동은 67.68%, 67.04%였다. 도구별 확률을 직접 결합한 70.31%에 모두 미달했다. 양쪽 단독 변화의 합보다 높은 효과는 Holm 보정 후에도 p=0.00122였으나 스무 비교의 최대 p값은 0.7689다.
+
+[계산 코드](../research/evaluations/rtm_repair_memonumeric_score.py) · [실험 정보](../research/results/rtm-autoresearch-7660-prefix-repair-memonumeric-score.json) · [원본 배열](../research/results/rtm-autoresearch-7660-prefix-repair-memonumeric-score.npz)
+
+### R7661 기억 판독과 수치 우선 계산의 독립 검산
+
+열여덟 판독의 선택과 전체·영역·언어·과제군 집계가 일치했다. 개별 도구 정확도는 Qwen 64.06%에서 66.80%, Gemma 63.28%에서 67.58%로 올랐고 두 모델 모두 Brier 점수가 낮아졌다. 두 종류의 직접 계산은 같은 전체 점수에도 불구하고 개별 투표가 Qwen에서 90.63%, Gemma에서 89.06%만 같았다. 마지막 수치는 사후 비교다.
+
+[계산 코드](../research/evaluations/rtm_repair_memonumeric_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7661-prefix-repair-memonumeric-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7661-prefix-repair-memonumeric-verify.npz)
+
+### R7663 과거와 새 결과 중 더 믿을 만한 출처가 달라질 때의 정밀 확인
+
+도구별 우세 출처의 역전 확률이 10%일 때 양쪽 기록 복원율은 이력과 불확실성을 모두 쓰면 89.42%, 불일치 우선만 88.77%, 항상 새 답 또는 항상 기존 답 86.835%였다. 주 정책이 새 답 고정 대비 주 판독에서 Qwen +0.91%p, Gemma +0.88%p로 다음 검증 기준을 통과했다. 이력의 방향이 절반 확률로 바뀌면 출처를 학습한 추가 효과가 없어졌고 반드시 바뀌면 복원율이 83.60%까지 내려갔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoconfirm_score.py) · [실험 정보](../research/results/rtm-autoresearch-7663-prefix-repair-memoconfirm-score.json) · [원본 배열](../research/results/rtm-autoresearch-7663-prefix-repair-memoconfirm-score.npz)
+
+### R7664 정밀 확인한 한쪽을 제외한 잔여 오류 검산
+
+두 도구 모두 불일치할 때 확인하지 않은 쪽의 과거 성공 차이가 얼마나 큰지로 조건부 결과를 재구성했다. 모든 신뢰 역전 조건에 대해 비용 세 번, 복원율과 응답이 일치했다. 직접 결합도 주 조건에서 +1.05%p였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoconfirm_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7664-prefix-repair-memoconfirm-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7664-prefix-repair-memoconfirm-verify.npz)
+
+### R7666 한 도구의 검증을 다른 도구에 적용한 효과와 역전 손실
+
+과거와 현재의 우세 출처 연관이 유지되는 세 환경에서 이력으로 전이 방향을 정하면 평균 87.14%, 동전과 두 고정 정책은 각각 86.835%였다. 주 판독은 동전 대비 Qwen +0.109%p, Gemma +0.105%p로 다음 후보 조건을 넘었다. 동시 불일치 중 비독립 연관이 유지된 조건은 53.03%, 연관 독립 50%, 반대로 바뀐 조건은 46.97%였다. 생성 확률을 모의한 조건부 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfer_score.py) · [실험 정보](../research/results/rtm-autoresearch-7666-prefix-repair-memotransfer-score.json) · [원본 배열](../research/results/rtm-autoresearch-7666-prefix-repair-memotransfer-score.npz)
+
+### R7667 양쪽 동시 불일치의 확률 질량으로 독립 검산
+
+과거 여덟 사건의 이력 합을 정수 다항식으로 전개하고, 동시 불일치와 그 밖의 경우를 나눠 계산했다. 아홉 환경 조합에서 원본의 복원율·비용과 열여덟 판독의 응답 점수가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotransfer_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7667-prefix-repair-memotransfer-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7667-prefix-repair-memotransfer-verify.npz)

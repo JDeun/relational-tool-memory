@@ -11048,6 +11048,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7665-같은-출처를-믿을지-반대-출처를-믿을지-결정하는-정책-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7660 수치 관계 채널은 다음 시험에 남기고 내부 우위는 기각
+
+[실험 기록](experience-trust-followup.md#r7660-수치-관계-채널은-다음-시험에-남기고-내부-우위는-기각)에서 입력과 검증 범위를 확인한다.
+
+## R7661 기억 판독과 수치 우선 계산의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7661-기억-판독과-수치-우선-계산의-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7663 과거와 새 결과 중 더 믿을 만한 출처가 달라질 때의 정밀 확인
+
+[실험 기록](experience-trust-followup.md#r7663-과거와-새-결과-중-더-믿을-만한-출처가-달라질-때의-정밀-확인)에서 입력과 검증 범위를 확인한다.
+
+## R7664 정밀 확인한 한쪽을 제외한 잔여 오류 검산
+
+[실험 기록](experience-trust-followup.md#r7664-정밀-확인한-한쪽을-제외한-잔여-오류-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7666 한 도구의 검증을 다른 도구에 적용한 효과와 역전 손실
+
+[실험 기록](experience-trust-followup.md#r7666-한-도구의-검증을-다른-도구에-적용한-효과와-역전-손실)에서 입력과 검증 범위를 확인한다.
+
+## R7667 양쪽 동시 불일치의 확률 질량으로 독립 검산
+
+[실험 기록](experience-trust-followup.md#r7667-양쪽-동시-불일치의-확률-질량으로-독립-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -14105,6 +14129,12 @@ python research/evaluations/rtm_repair_memonumeric_data.py
 python research/evaluations/rtm_repair_memonumeric_policy.py
 python research/evaluations/rtm_repair_memoconfirm_policy.py
 python research/evaluations/rtm_repair_memotransfer_policy.py
+python research/evaluations/rtm_repair_memonumeric_score.py
+python research/evaluations/rtm_repair_memonumeric_verify.py
+python research/evaluations/rtm_repair_memoconfirm_score.py
+python research/evaluations/rtm_repair_memoconfirm_verify.py
+python research/evaluations/rtm_repair_memotransfer_score.py
+python research/evaluations/rtm_repair_memotransfer_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
