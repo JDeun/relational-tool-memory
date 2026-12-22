@@ -5,8 +5,8 @@ import rtm_repair_memoabstain_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7519, "score")
-LOCK = "LOCK7518"
-COMMIT = "COMMIT7518"
+LOCK = "abbb3ebdab50166cf7ebe123f924eea843b59bb18f90a66448af16b9ce5c9527"
+COMMIT = "2a68f78de835ed08a33bfd225e8c5bdf3fb26272"
 
 
 def evaluate(z):

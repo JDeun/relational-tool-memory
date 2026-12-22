@@ -51907,3 +51907,15 @@ R7478의 원래 이름 질문에서 각 모델의 두 표시 점수 차 t를 가
 모델·언어별 R7478의 64개 과거 질문에만 기울기를 맞췄다. R7492의 함수 정확도 0.75를 고정하면 함수일 확률의 기준은 2/3이다. 이 값보다 클 때 과거와 확인을 사용하고 나머지 경우 전표를 복사한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoabstain_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7518-prefix-repair-memoabstain-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7518-prefix-repair-memoabstain-policy.npz)
+
+### R7519 Qwen은 신뢰도 기준으로 전표 복사보다 24점 개선됐고 Gemma는 단 한 번 기록을 사용했다
+
+Qwen은 256개 중 84개 출처 판단에서 기억을 썼다. 1,024개 응답 점수는 792점으로 항상 복사 768점, 원래 판정 746점, 언어별 사용량을 맞춘 무작위 754.03점보다 높았다. 같은 판정의 학습형 직접 계산도 784점으로 후속 기준을 넘었다. Gemma는 영어 한 건만 선택해 770점이었다. 두 모델에서의 채택 기준에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoabstain_score.py) · [실험 정보](../research/results/rtm-autoresearch-7519-prefix-repair-memoabstain-score.json) · [원본 배열](../research/results/rtm-autoresearch-7519-prefix-repair-memoabstain-score.npz)
+
+### R7520 다른 방법으로 신뢰도 계수를 구해 선택과 각 언어의 점수를 확인했다
+
+이전 모델·언어별 64개 원래 이름 질문에 대해 뉴턴법으로 계수를 재계산했다. 새로운 문항에서 Qwen의 영어 선택 45건 중 실제 함수 요청은 32건으로 예상 38.38건을 밑돌았다. 한국어는 39건 중 30건으로 예상 29.86건과 비슷했다. [모형별 결과, 예산과 한계](../docs/four-directions.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memoabstain_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7520-prefix-repair-memoabstain-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7520-prefix-repair-memoabstain-verify.npz)

@@ -1,5 +1,7 @@
 # 위치를 기억하는 효과와 과거를 믿을 수 있는 조건
 
+[후속 시험에서는 개별 경험과 공통 관계를 네 방향으로 분리해 썼다.](four-directions.md)
+
 **입력과 출력의 위치를 기억하도록 바꾸자 두 모델 모두 순서 문제에서 더 많은 답을 맞혔다.** 이득은 직접 계산에서도 나타났다. 현재 모델 내부에 쓰는 방식의 고유한 성능 우위는 확인하지 못했다. 과거와 새 확인 중 어느 쪽을 남길지 정하는 정책은 신뢰도 역전에서 손해가 컸다.
 
 [위치 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/3d1454889ea938ac11d3dd98a1a299dde30f658b) · [자료와 구현](https://github.com/JDeun/relational-tool-memory/commit/ea31833e6c1fe8a614ff4cd86d4e5ade6ab864b1) · [채점 전 정정](https://github.com/JDeun/relational-tool-memory/commit/2a01f5aea24222142999bb110ab47a538aebad65) · [신뢰도 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/d8c8d0ca38e77b037cf5f6e672e62260b796c2c1) · [전환 한계 등록](https://github.com/JDeun/relational-tool-memory/commit/0b804ef50f42aded947d78cd336c01fa9775164a)
