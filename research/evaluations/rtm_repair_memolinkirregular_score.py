@@ -6,8 +6,8 @@ from rtm_repair_memolinkirregular_slices import late
 from rtm_repair_memolinkstream_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8164"
-COMMIT = "COMMIT8164"
+LOCK = "2aca8be213ef139a35ed88fc9abbef61495403db972972e381c432f4cdc5e19d"
+COMMIT = "59e38a9444b1feb14c451417adb1199bc6f37411"
 DEST = p.file(8165, "score")
 
 

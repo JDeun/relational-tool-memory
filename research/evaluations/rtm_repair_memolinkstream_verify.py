@@ -98,12 +98,12 @@ def verify(d, h, z, experiment=p):
         "improved": passed,
     }.items():
         np.testing.assert_allclose(z[k], v, atol=1e-12, rtol=0)
-    return dict(
-        delta=delta,
-        interval=band,
-        stableDelta=np.asarray(stable),
-        improved=np.asarray(passed),
-    )
+    return {
+        "delta": delta,
+        "interval": band,
+        "stableDelta": np.asarray(stable),
+        "improved": np.asarray(passed),
+    }
 
 
 def report():

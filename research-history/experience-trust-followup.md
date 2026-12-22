@@ -57293,3 +57293,15 @@ R8161의 다섯 정책과 주 지표, 임계값, 표본 수를 그대로 사용�
 32개 흐름마다 다른 전환 시점과 두 방향을 추첨했다. 반전 확률의 최솟값과 최댓값을 선택기의 추정 범위 밖으로 옮겼다. 처음 시험의 신뢰도 추정기, 마지막 검사 선택, 관측 회수와 주 지표를 유지했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolinkirregular_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8164-prefix-repair-memolinkirregular-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8164-prefix-repair-memolinkirregular-policy.npz)
+
+### R8165 전환 방향과 시점이 달라져도 과거 신뢰도를 조절한 방식이 기준을 통과했다
+
+현재·다음의 평균은 온라인 91.66%, 누적 91.36%, 고정 최고 91.38%였다. 온라인 이득은 각각 +0.305%p (95% 구간 +0.140~+0.464), +0.281%p (+0.159~+0.409)다. 로그 손실은 0.01305와 0.01099 줄었다. 안정 대조에서는 1/4 고정보다 16,384개 판단 중 한 개 덜 맞혔다. 모델 밖에서 관측된 신뢰도 조정 효과다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkirregular_score.py) · [실험 정보](../research/results/rtm-autoresearch-8165-prefix-repair-memolinkirregular-score.json) · [원본 배열](../research/results/rtm-autoresearch-8165-prefix-repair-memolinkirregular-score.npz)
+
+### R8166 어느 방향에서 시작하든 재신뢰 구간과 반대 구간에서 평균 추정 방향이 바뀌었다
+
+실제 구간 후반의 추정 반전 확률은 낮게 시작한 흐름에서 34.6% → 46.9% → 66.2% → 35.2%였고 높게 시작한 흐름에서는 62.6% → 52.3% → 35.8% → 64.5%였다. 실제 12.5%·87.5%에는 못 미친다. 흐름별 세 경계, 관측 이력, 확률 갱신과 판정을 독립적으로 재구성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkirregular_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8166-prefix-repair-memolinkirregular-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8166-prefix-repair-memolinkirregular-verify.npz)
