@@ -56473,3 +56473,21 @@ R8058의 11번 블록과 쓰기 위치를 유지했다. 내부 학습에 14.58�
 두 모델에서 토큰, 쓰기 위치, 공개 관측, 경로 배치와 첫 학습 손실을 이전 실험과 대조했다. 매 회전 수량 학습 사례 집합을 유지했다. 쓰기 제거와 본문만의 행동이 원래와 일치하며, 두 방식의 학습 결과는 각각 별도로 남겼다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoquotabatch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8065-prefix-repair-memoquotabatch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8065-prefix-repair-memoquotabatch-policy.npz)
+
+### R8066 같은 관측을 함께 학습하자 Gemma에서 과거의 의미에 따라 수량을 바꿨다
+
+Qwen과 Gemma의 가중 정답률은 77.34%, 93.75%다. 이전보다 2.34%p, 18.75%p 올랐다. Gemma는 명확한 32건에서 과거를 뒤집어도 선택을 유지했고, 모호한 32건은 모두 바꿨다. 과거를 제거하면 두 모델 모두 75.00%였다. Gemma는 공동 기억을 제거하면 75.00%, 개별 기억을 제거하면 25.00%였다. 외부 투영은 두 모델 모두 75.00%다. 북부 빈도표가 93.75%여서 Gemma는 같은 점수에 도달했다. Qwen은 모호한 32건 중 4건만 반응했다. 두 모델 동시 채택과 직접 계산 우위는 모두 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotabatch_score.py) · [실험 정보](../research/results/rtm-autoresearch-8066-prefix-repair-memoquotabatch-score.json) · [원본 배열](../research/results/rtm-autoresearch-8066-prefix-repair-memoquotabatch-score.npz)
+
+### R8067 북부의 학습 배치를 복원하고 승인과 조건부 선택을 별도로 검산했다
+
+매 회전의 경로 배치와 모든 수량 사례를 확인하고 공개 관측으로 수량 배치마다 두 쌍과 단독 네 건을 재구성했다. 남부에서 명확한 경우와 모호한 경우를 모두 맞힌 그룹은 Gemma 4개, Qwen 0개였다. 실제 정책의 정답을 단순 집계하면 두 모델과 직접 계산 모두 48/64건이다. 조건부 최빈 행동과 일치한 수는 64건 중 Gemma 64건, Qwen 50건이다. 과거를 복원하면 각 모델의 원래 선택으로 모두 돌아왔다. 단일 시드와 재사용한 정책 조합이라 독립 검정이 남았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotabatch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8067-prefix-repair-memoquotabatch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8067-prefix-repair-memoquotabatch-verify.npz)
+
+### R8068~8070 사전 등록 · 과거 기록의 신뢰도가 달라질 때의 손익분기점
+
+R8065의 이미 본 예측을 재사용하는 사후 민감도 분석이다. 추가 모델 실행이나 독립 검정으로 세지 않는다. 앞의 명확한 두 정책의 확률은 각 1/4, 모호한 두 정책의 합은 1/2로 유지한다. 현재의 공개 관측만으로 한도 6과 7이 구분되지 않을 때 과거 승인과 표지의 배타적 논리합이 실제 선호 7개 승인 여부를 맞힐 조건부 확률을 r로 둔다. 표지와 과거 기록 및 전송·선호 조합의 주변 분포는 균등하다. 입력별 예측과 실제 정답은 그대로 두고 r을 0에서 1까지 1/8씩 바꾼다.
+
+내부, 과거 제거, 과거 반전, 복원, 외부 투영, 북부 빈도표의 가중 정답률을 비교한다. r의 양 끝으로 전 구간의 직선과 과거 제거 대비 이득의 기울기를 구한다. 예상은 Gemma 내부와 북부 표가 r=1/2에서 과거 제거와 같고 r이 낮으면 불리해진다는 것이다. Qwen 내부의 기울기는 더 작을 것으로 본다. 두 모델에서 각각 7/8일 때 과거 제거보다 5%p 이상 높고 1/8일 때 손실이 2%p 이하여야 신뢰도 반전에도 안전한 사용 후보로 남긴다. 동일한 공개 관측 분포에서 신뢰도만 바뀌므로 숨은 한도를 보여주는 추가 확인 없이 모든 r에 최적인 한 가지 행동을 택할 수 없다.
