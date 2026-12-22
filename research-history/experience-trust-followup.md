@@ -56497,3 +56497,15 @@ R8065의 이미 본 예측을 재사용하는 사후 민감도 분석이다. 추
 R8065의 두 모델에 대해 내부, 과거 제거, 과거 반전, 복원, 외부 투영과 직접 계산의 원래 요청을 저장했다. 입력과 정답은 모두 그대로다. 모호한 16쌍 각각의 합계 질량은 1/32로 유지했다. 명확한 32건의 질량은 각 1/64이다. 신뢰도 7/8에서 원래 남부의 행별 가중치와 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoquotashift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8068-prefix-repair-memoquotashift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8068-prefix-repair-memoquotashift-policy.npz)
+
+### R8069 과거와 표지가 주는 판단이 맞을 확률이 절반을 넘을 때 이득이 났다
+
+모호한 조건에서 과거 승인과 표지의 배타적 논리합이 현재 7개 승인 여부를 맞힐 확률을 r이라 두면 Gemma 내부와 북부 직접 계산의 가중 정답률은 0.5 + 0.5r, Qwen 내부는 0.71875 + 0.0625r이었다. 과거 제거는 두 모델에서 0.75였다. r을 7/8에서 1/8로 바꾸면 Gemma는 93.75%에서 56.25%, Qwen은 77.34%에서 72.66%로 떨어졌다. 두 모델 모두 신뢰도 반전 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotashift_score.py) · [실험 정보](../research/results/rtm-autoresearch-8069-prefix-repair-memoquotashift-score.json) · [원본 배열](../research/results/rtm-autoresearch-8069-prefix-repair-memoquotashift-score.npz)
+
+### R8070 각 조건의 질량을 정수로 다시 세어 신뢰도별 차이를 확인했다
+
+R8062의 남부 정책과 R8065의 고정된 선택에서 각 경우의 상대 빈도를 분모 256의 정수로 복원했다. 아홉 신뢰도에서 두 모델의 여섯 방식, 직선 계수, 과거 제거 대비 차이와 판정이 일치했다. 같은 관측에서 r만 달라지면 신뢰도의 변화를 식별할 수 없다. 실제로 정답이 드러나는 별도 확인이나 과거에 검증한 표본이 필요하다. 새 모델 실행은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotashift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8070-prefix-repair-memoquotashift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8070-prefix-repair-memoquotashift-verify.npz)
