@@ -10808,6 +10808,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7605-다시-실행할-입력과-두-가지-응답-이후의-판독을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7600 질문별 관련성으로 내부 점수는 올랐지만 직접 계산이 앞섰다
+
+[실험 기록](experience-trust-followup.md#r7600-질문별-관련성으로-내부-점수는-올랐지만-직접-계산이-앞섰다)에서 입력과 검증 범위를 확인한다.
+
+## R7601 관측과 두 표시에서 후보별 답과 비교 통계를 검산했다
+
+[실험 기록](experience-trust-followup.md#r7601-관측과-두-표시에서-후보별-답과-비교-통계를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7603 일반 질문의 형식을 바꾸자 차단에 실패했다
+
+[실험 기록](experience-trust-followup.md#r7603-일반-질문의-형식을-바꾸자-차단에-실패했다)에서 입력과 검증 범위를 확인한다.
+
+## R7604 편집 전 상태와 차단된 표시의 최종 선택을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7604-편집-전-상태와-차단된-표시의-최종-선택을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7606 오류를 많이 찾는 것과 정답을 늘리는 것은 달랐다
+
+[실험 기록](experience-trust-followup.md#r7606-오류를-많이-찾는-것과-정답을-늘리는-것은-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R7607 추가 호출 한 번의 입력과 결과를 따로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7607-추가-호출-한-번의-입력과-결과를-따로-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13805,6 +13829,12 @@ python research/evaluations/rtm_repair_memofit_data.py
 python research/evaluations/rtm_repair_memofit_policy.py
 python research/evaluations/rtm_repair_memoblock_policy.py
 python research/evaluations/rtm_repair_memorevisit_policy.py
+python research/evaluations/rtm_repair_memofit_score.py
+python research/evaluations/rtm_repair_memofit_verify.py
+python research/evaluations/rtm_repair_memoblock_score.py
+python research/evaluations/rtm_repair_memoblock_verify.py
+python research/evaluations/rtm_repair_memorevisit_score.py
+python research/evaluations/rtm_repair_memorevisit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

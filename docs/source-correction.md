@@ -2,7 +2,9 @@
 
 **최근 점검은 과거의 신뢰가 뒤집힌 상황에서 도움이 됐다. 과거와 최근을 함께 볼 이유는 더 검증해야 한다.** 개별 경험 두 건 중 하나만 틀렸을 때와 전체 조건을 구분해 평가했다. 새 자료에서 가장 강한 직접 계산이 내부 어댑터보다 높았다.
 
-[이전 실험](memory-selection.md) · [원본과 검산 기록](../research-history/experience-trust-followup.md#r7581-대칭-보정과-열-번째-시험-자료) · [채점 전 확정한 예측](https://github.com/JDeun/relational-tool-memory/commit/3c08746d6d71203f423f4bdb1f74cdd156ea539b)
+[후속 자료의 질문별 선택과 재확인](record-relevance.md) · [이전 실험](memory-selection.md) · [원본과 검산 기록](../research-history/experience-trust-followup.md#r7581-대칭-보정과-열-번째-시험-자료) · [채점 전 확정한 예측](https://github.com/JDeun/relational-tool-memory/commit/3c08746d6d71203f423f4bdb1f74cdd156ea539b)
+
+열 번째 자료를 다시 대조한 결과 대각선 추출과 세 글자 회전은 연산명과 인수가 달라도 이전 자료와 같은 변환을 사용했다. 앞선 자료와의 비중복 기준은 이름과 인수에 해당한다.
 
 ## 출처 신뢰도가 바뀌었을 때
 

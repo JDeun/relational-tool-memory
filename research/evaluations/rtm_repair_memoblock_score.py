@@ -6,8 +6,8 @@ import rtm_repair_memofit_score as fit
 
 io, PINS, src = p.io, p.PINS, p.src
 DEST = p.file(7603, "score")
-LOCK = "LOCK7602"
-COMMIT = "COMMIT7602"
+LOCK = "5b58046d333a1bd79a94befb31912542b37b4b1c49895a3866df0fb640f45d05"
+COMMIT = "0b11df1c03cd2baed72c0f5879f2744cde185f58"
 
 
 def tool_scores(z):

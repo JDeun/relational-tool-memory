@@ -52635,3 +52635,39 @@ GB10에서 288.11초 동안 실행했다. 여섯 경로의 전체 순전파와 �
 해당 도구의 과거 두 입력에 대한 실제 재실행 결과를 대조했다. 관측 한 건을 다시 확인하는 정책마다 새 응답을 보기 전의 선택과 가능한 응답별 행동을 나눠 저장했다. 현재 질의의 정답은 다시 확인할 입력을 결정하는 데 사용하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memorevisit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7605-prefix-repair-memorevisit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7605-prefix-repair-memorevisit-policy.npz)
+
+### R7600 질문별 관련성으로 내부 점수는 올랐지만 직접 계산이 앞섰다
+
+혼합 기대 정답률은 이전 표시 방식 대비 Qwen 53.47%에서 56.71%, Gemma 54.93%에서 55.29%로 올랐다. 신뢰도를 가중한 위치 코사인은 57.62%였다. 모델 내부 반응을 빼고 벡터만 조절해도 5,120개 후보별 선택이 모델마다 모두 같았다. 역전과 최종 로짓의 보호 기준은 통과했다. 우위는 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7600-prefix-repair-memofit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7600-prefix-repair-memofit-score.npz)
+
+### R7601 관측과 두 표시에서 후보별 답과 비교 통계를 검산했다
+
+다섯 동작과 각 판독을 독립적으로 재구성했다. 두 기록의 코사인 차이가 모두 절댓값 10⁻¹² 이하인 경우는 없었다. 홀름 보정을 적용한 22개 비교의 p값은 모두 1이었다. 개별 질문 512조건이 각각 독립이라는 가정은 하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7601-prefix-repair-memofit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7601-prefix-repair-memofit-verify.npz)
+
+### R7603 일반 질문의 형식을 바꾸자 차단에 실패했다
+
+무관한 기억을 일반 문장 24개에 연결했을 때 은닉 상태로 허용한 건수는 Qwen 0개, Gemma 3개였다. 동일한 답변 접미사가 있는 별도 보기형 질문에서는 두 모델 모두 24개 전체를 허용했다. 세 출처 표시를 포함한 72조건에서 최상위 토큰은 각각 36건과 13건 바뀌었다. 실제 함수 요청은 모두 허용했다. 보호 기준은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoblock_score.py) · [실험 정보](../research/results/rtm-autoresearch-7603-prefix-repair-memoblock-score.json) · [원본 배열](../research/results/rtm-autoresearch-7603-prefix-repair-memoblock-score.npz)
+
+### R7604 편집 전 상태와 차단된 표시의 최종 선택을 검산했다
+
+훈련에 사용하지 않은 새 문장 48개에서 마지막 토큰과 숨은 상태를 각각 비교했다. 어휘 구간별 분포와 표시별 허용 여부를 대조하고, 허용하지 않은 경우 원래 로짓으로 바꿔 두 판독과 유지·역전 점수를 재계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoblock_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7604-prefix-repair-memoblock-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7604-prefix-repair-memoblock-verify.npz)
+
+### R7606 오류를 많이 찾는 것과 정답을 늘리는 것은 달랐다
+
+한 건을 정확하게 재확인할 때 오류율과 관련성의 곱을 쓰면 Qwen 59.79%, Gemma 58.63%로 추가 확인이 없을 때보다 3.08%p, 3.34%p 올랐다. 관련성만 쓴 대조는 60.96%, 59.85%였다. 오류율만 쓰면 한쪽 오류를 63.74% 찾아냈지만 최종 변화 방향 정답률은 58.65%, 57.85%였다. 같은 입력을 확인한 가중 코사인은 61.15%였다. 26개 비교에서 채택 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisit_score.py) · [실험 정보](../research/results/rtm-autoresearch-7606-prefix-repair-memorevisit-score.json) · [원본 배열](../research/results/rtm-autoresearch-7606-prefix-repair-memorevisit-score.npz)
+
+### R7607 추가 호출 한 번의 입력과 결과를 따로 검산했다
+
+점검 이력마다 반복할 입력의 선택과 관측된 결과를 바꾼 뒤의 답을 재구성했다. 전체 혼합과 한 기록만 틀린 조건, 잘못된 쪽을 찾은 비율을 검산했다. 같은 시험 자료를 공유하므로 독립 재현 횟수로 더하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7607-prefix-repair-memorevisit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7607-prefix-repair-memorevisit-verify.npz)
