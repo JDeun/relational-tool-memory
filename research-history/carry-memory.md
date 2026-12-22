@@ -10568,6 +10568,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7545-시간-순서는-달라도-두-특징은-동일했다)에서 입력과 검증 범위를 확인한다.
 
+## R7540 두 번째 계산이 정상 기록에서 바꾼 선택은 0건과 4건이었다
+
+[실험 기록](experience-trust-followup.md#r7540-두-번째-계산이-정상-기록에서-바꾼-선택은-0건과-4건이었다)에서 입력과 검증 범위를 확인한다.
+
+## R7541 표시 두 개에서 모든 경로와 비교를 재구성
+
+[실험 기록](experience-trust-followup.md#r7541-표시-두-개에서-모든-경로와-비교를-재구성)에서 입력과 검증 범위를 확인한다.
+
+## R7543 동의한 기록을 재실행하지 않아 추가 호출의 절반 이상을 절약했다
+
+[실험 기록](experience-trust-followup.md#r7543-동의한-기록을-재실행하지-않아-추가-호출의-절반-이상을-절약했다)에서 입력과 검증 범위를 확인한다.
+
+## R7544 같은 호출 비율을 언어와 환경에 맞춰 검산
+
+[실험 기록](experience-trust-followup.md#r7544-같은-호출-비율을-언어와-환경에-맞춰-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7546 기록 두 개가 충돌할 때 오래된 값을 빼는 방식은 최신만 쓰는 경우에 미달했다
+
+[실험 기록](experience-trust-followup.md#r7546-기록-두-개가-충돌할-때-오래된-값을-빼는-방식은-최신만-쓰는-경우에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R7547 시간 반전과 정답 여집합으로 계산 확인
+
+[실험 기록](experience-trust-followup.md#r7547-시간-반전과-정답-여집합으로-계산-확인)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13505,6 +13529,12 @@ python research/evaluations/rtm_repair_memofeedback_data.py
 python research/evaluations/rtm_repair_memofeedback_policy.py
 python research/evaluations/rtm_repair_memoskip_policy.py
 python research/evaluations/rtm_repair_memotime_policy.py
+python research/evaluations/rtm_repair_memofeedback_score.py
+python research/evaluations/rtm_repair_memofeedback_verify.py
+python research/evaluations/rtm_repair_memoskip_score.py
+python research/evaluations/rtm_repair_memoskip_verify.py
+python research/evaluations/rtm_repair_memotime_score.py
+python research/evaluations/rtm_repair_memotime_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

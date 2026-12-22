@@ -52117,3 +52117,51 @@ Gemma 4 E2B의 네 모듈은 각각 34,712개 매개변수로 훈련했다. 학�
 두 입력과 결과를 묶은 채 저장 순서만 바꾸고 거리 차이를 다시 계산했다. 연산 32쌍, 관측 조합 네 개, 보기 두 순서, 두 종류의 특징에서 차이의 절댓값은 모두 0이었다. 같은 질문에서 시간 정보를 따로 넣지 않으면 결합 판독은 어느 쪽이 더 나중에 들어왔는지 구분할 수 없다. 시간 순서가 주어진 단일 판독 대조와 선택을 함께 기록했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotime_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7545-prefix-repair-memotime-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7545-prefix-repair-memotime-policy.npz)
+
+### R7540 두 번째 계산이 정상 기록에서 바꾼 선택은 0건과 4건이었다
+
+함수 요청 512개에서 피드백은 Qwen 304점, Gemma 308점이었다. 개별 편집 벡터에서 배율을 얻은 대조와 두 모델 모두 동점이었다. 피드백의 배율을 1로 바꾼 대조는 304점과 307점이었다. Qwen의 선택은 하나도 달라지지 않았다. Gemma는 4건이 달라져 1.5점을 얻고 0.5점을 잃었다. 8건 이상 달라질 것이라는 예측은 두 모델에서 빗나갔다. 학습형 직접은 288점과 304점, 위치 코사인은 272점과 272점이었다. 과거 한 건만 남기면 오히려 336점과 340점이었다. 과거가 틀리면 피드백이 233점과 191.5점으로 떨어졌다. 모든 비교에서 채택을 보류했다.
+
+출처까지 고르면 피드백이 740점과 768점이었다. 기준인 전표 복사는 768점이다. Qwen은 영어 48건과 한국어 41건, Gemma는 영어 1건에서만 함수를 선택했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofeedback_score.py) · [실험 정보](../research/results/rtm-autoresearch-7540-prefix-repair-memofeedback-score.json) · [원본 배열](../research/results/rtm-autoresearch-7540-prefix-repair-memofeedback-score.npz)
+
+### R7541 표시 두 개에서 모든 경로와 비교를 재구성
+
+편집 전후의 로짓 차를 각 표시에서 다시 계산했다. 함수 배정, 전표 대체와 일곱 기록 상태별 아홉 선택의 집계, 상황별 양측 부호 반전 검정이 일치했다. 두 모델의 열네 비교에서 Holm 보정값은 모두 1이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofeedback_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7541-prefix-repair-memofeedback-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7541-prefix-repair-memofeedback-verify.npz)
+
+### R7543 동의한 기록을 재실행하지 않아 추가 호출의 절반 이상을 절약했다
+
+피드백 방식에서 항상 한 번 더 확인하는 기준과 비교해 Qwen은 반복 호출 58.67%, Gemma는 60.37%를 줄였다. 처음 두 건의 관측은 유지했다. 세 가지 재실행 신뢰도에서 모두 같은 수의 반복을 무작위로 남기는 경우를 넘었다. 재실행이 독립적으로 10% 틀리면 Qwen은 항상 재실행 57.09%, 무작위 생략 56.34%, 동의할 때 생략 57.75%였다. Gemma는 각각 57.57%, 56.80%, 58.50%였다. 두 내부 판독을 포함한 일곱 방식 모두에서 호출 절약 기준을 달성했다.
+
+코사인으로 반복 여부와 대상을 고정하고 같은 10% 오류에서 답을 비교하면 피드백은 57.50%와 58.21%였다. 벡터 조절 대조와 같은 점수였고 12개 비교에서 내부 우위 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoskip_score.py) · [실험 정보](../research/results/rtm-autoresearch-7543-prefix-repair-memoskip-score.json) · [원본 배열](../research/results/rtm-autoresearch-7543-prefix-repair-memoskip-score.npz)
+
+### R7544 같은 호출 비율을 언어와 환경에 맞춰 검산
+
+숨은 규칙과 오류 조합마다 응답을 다시 구성하고 언어별 호출 기댓값, 여섯 정책의 기대 정답률과 주 비교를 재현했다. 정해진 다섯 오류 조건에서의 모의 호출 수다. 이미 얻은 잠재 판독을 사용했기 때문에 절약한 GPU 시간으로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoskip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7544-prefix-repair-memoskip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7544-prefix-repair-memoskip-verify.npz)
+
+### R7546 기록 두 개가 충돌할 때 오래된 값을 빼는 방식은 최신만 쓰는 경우에 미달했다
+
+한 기록만 맞다고 정한 조건에서 시간 정보가 없는 결합은 두 모델 모두 50%였다. 최신이 맞을 확률이 80%일 때 최신 단독은 Qwen 55.39%, Gemma 55.63%였다. 최신 판독에서 오래된 판독을 빼면 52.40%와 52.05%에 그쳤다. 최신이 맞을 확률이 20%로 떨어지면 최신 단독은 44.61%와 44.38%, 방향 차는 47.60%와 47.95%였다. 방향 판독의 개선 예측이 빗나갔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotime_score.py) · [실험 정보](../research/results/rtm-autoresearch-7546-prefix-repair-memotime-score.json) · [원본 배열](../research/results/rtm-autoresearch-7546-prefix-repair-memotime-score.npz)
+
+### R7547 시간 반전과 정답 여집합으로 계산 확인
+
+기록의 도착 순서를 바꾼 두 경우에 최신이 맞을 때의 점수와 틀렸을 때의 점수가 합쳐서 1인 점을 이용해 검산했다. 피드백의 두 비교에서 보정값은 약 0.08594였다. 시간 순서가 실제로 얼마나 믿을 만한지는 자료에 들어 있지 않으며 80%는 가정이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotime_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7547-prefix-repair-memotime-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7547-prefix-repair-memotime-verify.npz)
+
+### R7548~7550 사전 등록 · 경험 반응을 고정된 배율로 대체할 수 있는가
+
+R7539의 평균 배율과 R7540의 선택 변화를 확인한 뒤 정한 기전 진단이다. 피드백 방식이 모델의 응답에 따라 관계 배율을 다르게 쓸 것이라는 해석을 검사한다. 정상 기록에서 본 평균에 가장 가까운 한계값인 Qwen (2,2), Gemma (0,2)를 미리 대체값으로 정한다. 모든 기록 상태에서 동일한 고정 배율을 사용한다. 적응 효과를 높이기 위해 이 값을 다시 맞추지 않는다.
+
+상태별로 두 배율이 이 값과 정확히 같은 표시 수, 배율이 달라도 관계 점수가 0이라서 영향이 없는 표시 수, 나머지 수를 센다. 모델의 쓰기 직전 두 관계 계수는 tanh(32z)/2에 각 배율을 곱한 값이다. 배율이 다르더라도 해당 z가 정확히 0이면 같은 쓰기다. 각 항에서 배율이 같거나 z가 0임을 확인한 경우에만 대체 후 같은 계산이라고 인증한다. 그 외의 경우에는 오차가 작아도 같다고 단정하지 않는다. 두 표시 모두 인증된 경우에만 한 문제로 묶어 선택이 보존된다고 센다.
+
+두 모델의 정상 기록 및 잘못된 과거에서 99% 이상의 두 표시 쌍에 대해 인증할 것으로 예측한다. 100%를 인증할 수 있는 상태에서만 그 고정 배율이 전체 예측을 그대로 재현한다고 말한다. 배율을 1로 고정한 R7540 대조와 효과가 다르다. 이 계산은 저장한 활성값에 대한 검사이며 새 데이터에 일반화하거나 전체 모델을 다시 학습한 결과로 해석하지 않는다.
