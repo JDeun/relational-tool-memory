@@ -55365,3 +55365,33 @@ R7928의 세 사전분포 점수를 본 뒤, 실제 연속성 ρ를 알 수 없�
 원래 두 출처의 감사 횟수 169쌍과 재검증의 과거·최근 횟수 45쌍을 교차했다. 양 끝에서의 최적 선택이 다른 이력을 조건부 기대 손실 차로 정렬한다. 가능한 7,605개 이력의 행동 확률과 검산용 혼합 계수를 저장했다. 실험 판정은 선택 확률을 구하는 데 사용하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memopersistregret_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7936-prefix-repair-memopersistregret-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7936-prefix-repair-memopersistregret-policy.npz)
+
+### R7919 Qwen에서 상태를 공유한 일곱 학습 경로와 세 편집 조건 수집
+
+학습과 시험 각각 1,024행을 공유했다. 편집 결과와 재구성 점수의 최대 차이는 0.0000439, 양쪽 정정 경로의 최대 차이는 0.0000344 이하였다. 모델 실행 전체는 326.7초였다. 신경망별 시간과 공유 계산 시간을 구분해 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparallel_run.py) · [실험 정보](../research/results/rtm-autoresearch-7919-prefix-repair-memoparallel-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7919-prefix-repair-memoparallel-qwen.npz)
+
+### R7920 Gemma에서 신뢰도에 따른 쓰기와 정정 결과 수집
+
+편집 결과와 재구성 점수의 최대 차이는 0.000590 이하였다. 양쪽 정정 경로의 최대 차이는 0.0000153 이하였다. 모델 실행 전체는 527.7초였다. 일반 문장 120개 각각에서 세 신뢰도와 두 표시 순서를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparallel_run.py) · [실험 정보](../research/results/rtm-autoresearch-7920-prefix-repair-memoparallel-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7920-prefix-repair-memoparallel-gemma.npz)
+
+### R7921 신뢰도 세 조건의 판정과 이력별 혼합 비율 고정
+
+실제 편집과 정정에서 표시 쌍의 판정도 같았다. 12건씩 검증한 이력에서 두 오류 합계의 차이가 2건 이상일 때만 신뢰도에 차이를 둔다. 171개 항의 릿지 계수와 양 모델의 아홉 경로 판정을 고정했다. 독립 확인용 R7930의 입력도 개발 채점 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparallel_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7921-prefix-repair-memoparallel-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7921-prefix-repair-memoparallel-policy.npz)
+
+### R7937 지속성을 모를 때 두 끝의 기회손실을 같게 만든 결과
+
+모형의 최악 기회손실은 독립 가정 0.23284%p, 절반 지속 가정 0.11088%p, 항상 지속 가정 0.45879%p, 새 규칙 0.09304%p였다. 실제 판정에서는 절반 지속 가정 대비 두 모델 모두 ρ=0과 ½에서 소폭 하락하고 1에서만 상승했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersistregret_score.py) · [실험 정보](../research/results/rtm-autoresearch-7937-prefix-repair-memopersistregret-score.json) · [원본 배열](../research/results/rtm-autoresearch-7937-prefix-repair-memopersistregret-score.npz)
+
+### R7938 이력별 최소 손실에서 독립적으로 계산한 하한과 대조
+
+두 끝의 기회손실을 각각 구해 가중한 뒤 이력별로 세 행동의 최솟값을 합산했다. 하한과 새 규칙의 최악 기회손실 사이의 간격은 약 5.10×10⁻¹⁸이다. 분포와 비용, 가능한 행동과 관측한 정보를 고정한 범위에서만 최적이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopersistregret_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7938-prefix-repair-memopersistregret-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7938-prefix-repair-memopersistregret-verify.npz)

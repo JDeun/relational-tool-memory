@@ -5,8 +5,8 @@ import rtm_repair_memoparallelvalue_score as value
 import rtm_repair_memopersistregret_policy as p
 
 io, PINS, src = p.io, p.PINS, p.src
-LOCK = "LOCK7936"
-COMMIT = "COMMIT7936"
+LOCK = "eb16de484b2ef805c17dd5442859a576d3e14bd23e9ba33a2ae3667819d1b04f"
+COMMIT = "155dc882d57b283cb8139414a7a20016d014aa0b"
 DEST = p.file(7937, "score")
 
 

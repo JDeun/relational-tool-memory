@@ -12108,6 +12108,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7936-출처가-그대로이거나-달라질-때의-최대-기회손실을-줄이는-규칙-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7919 Qwen에서 상태를 공유한 일곱 학습 경로와 세 편집 조건 수집
+
+[실험 기록](experience-trust-followup.md#r7919-qwen에서-상태를-공유한-일곱-학습-경로와-세-편집-조건-수집)에서 입력과 검증 범위를 확인한다.
+
+## R7920 Gemma에서 신뢰도에 따른 쓰기와 정정 결과 수집
+
+[실험 기록](experience-trust-followup.md#r7920-gemma에서-신뢰도에-따른-쓰기와-정정-결과-수집)에서 입력과 검증 범위를 확인한다.
+
+## R7921 신뢰도 세 조건의 판정과 이력별 혼합 비율 고정
+
+[실험 기록](experience-trust-followup.md#r7921-신뢰도-세-조건의-판정과-이력별-혼합-비율-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7937 지속성을 모를 때 두 끝의 기회손실을 같게 만든 결과
+
+[실험 기록](experience-trust-followup.md#r7937-지속성을-모를-때-두-끝의-기회손실을-같게-만든-결과)에서 입력과 검증 범위를 확인한다.
+
+## R7938 이력별 최소 손실에서 독립적으로 계산한 하한과 대조
+
+[실험 기록](experience-trust-followup.md#r7938-이력별-최소-손실에서-독립적으로-계산한-하한과-대조)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15430,6 +15450,11 @@ python research/evaluations/rtm_repair_memoparallelvalue_score.py
 python research/evaluations/rtm_repair_memoparallelvalue_verify.py
 python research/evaluations/rtm_repair_memopersist_data.py
 python research/evaluations/rtm_repair_memopersistregret_policy.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoparallel_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOPARALLEL_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoparallel_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPARALLEL_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoparallel_policy.py
+python research/evaluations/rtm_repair_memopersistregret_score.py
+python research/evaluations/rtm_repair_memopersistregret_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
