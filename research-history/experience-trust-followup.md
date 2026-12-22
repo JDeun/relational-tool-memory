@@ -52465,3 +52465,9 @@ R7581을 실행하기 전에 추가 진단을 등록한다. 기억을 끈 일반
 비교는 보정 전 선택기, 대칭 보정, 크기를 제한한 대칭 보정이다. 세 대칭 편집 벡터의 제곱평균제곱근 중 가장 큰 값이 0.01을 넘으면 모두 같은 비율로 줄여 상한을 맞춘다. 이는 마지막 블록의 입력에 대한 상대적인 편집 크기다. 세 표시를 함께 줄여 편집의 대칭을 보존한다. 일반 질문의 마지막 토큰에서 전체 어휘에 대한 다음 토큰 분포를 구한다. 원래 분포와의 총변동 거리, 원래 분포에서 편집 분포로의 KL 발산, 가장 확률이 높은 토큰이 바뀐 비율을 남긴다. 편집 전 전체 어휘 재계산은 원래 모델과 최대 절대 로짓 오차 0.003 이내여야 한다.
 
 두 모델 각각 세 표시와 24개 문장에 대한 평균 총변동 거리를 대칭 보정 대비 절반 이상 줄이고 평균 0.01 이하, 최상위 토큰 변경 72개 중 1개 이하이어야 보호 효과를 인정한다. 같은 제한을 실제 함수 질문에도 적용한다. R7581과 같은 오류율 유지·역전 각각에서 제한 전보다 편집 방향 기준 기대 정답률과 최종 로짓 기준 기대 정답률이 모두 0.5%p 넘게 떨어지면 안 된다. 두 모델에서 거리는 줄어도 최종 로짓의 기능 보존 또는 일반 문장의 작은 변화 기준을 놓칠 것으로 예상한다. 이 비교는 기존 보정의 사용 강도에 대한 시험이다.
+
+### R7581 대칭 보정과 열 번째 시험 자료
+
+[위치·순서](../research/evaluations/rtm_repair_memosigned_order.py) 및 [숫자·텍스트](../research/evaluations/rtm_repair_memosigned_other.py) 연산 32쌍의 실행값 192개를 수기 대조했다. [한영 지시문과 가명](../research/evaluations/rtm_repair_memosigned_phrases.py)을 새로 썼다. R7537·7538의 판독기와 R7567·7568의 선택기를 복원했다. [대칭 편집](../research/evaluations/rtm_repair_memosigned_layer.py)은 새 매개변수를 추가하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosigned_data.py) · [실험 정보](../research/results/rtm-autoresearch-7581-prefix-repair-memosigned-data.json) · [원본 배열](../research/results/rtm-autoresearch-7581-prefix-repair-memosigned-data.npz)
