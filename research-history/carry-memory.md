@@ -13192,6 +13192,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8203-같은-확인-방식과-새-표현군을-사용해-일치하는-한-경험을-유지하는-시험을-준비했다)에서 입력과 검증 범위를 확인한다.
 
+## R8195 응답을 반영한 평균은 확인 전 최근접 판단에서 맞았던 문장도 잃었다
+
+[실험 기록](experience-trust-followup.md#r8195-응답을-반영한-평균은-확인-전-최근접-판단에서-맞았던-문장도-잃었다)에서 입력과 검증 범위를 확인한다.
+
+## R8196 충돌하는 경험을 고친 이득과 올바른 경험을 잃은 비용을 분리했다
+
+[실험 기록](experience-trust-followup.md#r8196-충돌하는-경험을-고친-이득과-올바른-경험을-잃은-비용을-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R8198 출처의 신뢰도를 추정하면 늘 따르기보다는 좋아졌지만 전환이 빨라지면 반전 이득이 사라졌다
+
+[실험 기록](experience-trust-followup.md#r8198-출처의-신뢰도를-추정하면-늘-따르기보다는-좋아졌지만-전환이-빨라지면-반전-이득이-사라졌다)에서 입력과 검증 범위를 확인한다.
+
+## R8199 출처가 바뀐 첫 묶음에서 두 모델 모두 확인을 보류한 방법에 뒤졌다
+
+[실험 기록](experience-trust-followup.md#r8199-출처가-바뀐-첫-묶음에서-두-모델-모두-확인을-보류한-방법에-뒤졌다)에서 입력과 검증 범위를 확인한다.
+
+## R8201 대상 유형과 같은 감사를 쓰자 전이가 어긋난 조건에서 11.26%p와 13.57%p 개선됐다
+
+[실험 기록](experience-trust-followup.md#r8201-대상-유형과-같은-감사를-쓰자-전이가-어긋난-조건에서-1126p와-1357p-개선됐다)에서 입력과 검증 범위를 확인한다.
+
+## R8202 감사 대상에 따른 오류 차이를 없애자 두 판단은 전부 일치했다
+
+[실험 기록](experience-trust-followup.md#r8202-감사-대상에-따른-오류-차이를-없애자-두-판단은-전부-일치했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16785,6 +16809,12 @@ python research/evaluations/rtm_repair_memodispute_policy.py
 python research/evaluations/rtm_repair_memoauditroute_policy.py
 python research/evaluations/rtm_repair_memoauditscope_policy.py
 python research/evaluations/rtm_repair_memoagreecheck_data.py
+python research/evaluations/rtm_repair_memodispute_score.py
+python research/evaluations/rtm_repair_memodispute_verify.py
+python research/evaluations/rtm_repair_memoauditroute_score.py
+python research/evaluations/rtm_repair_memoauditroute_verify.py
+python research/evaluations/rtm_repair_memoauditscope_score.py
+python research/evaluations/rtm_repair_memoauditscope_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

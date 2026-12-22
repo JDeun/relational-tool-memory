@@ -57583,3 +57583,49 @@ R8195는 확인 결과와 일치하던 최근접 내부의 정답도 Qwen 21개�
 이전 학습 문장과 세 시험의 표현을 모두 제외했다. 기존 개별 기록과 승인 배열, 수량, 여덟 조건, 초기 경험의 비중에 따른 확인 선택은 유지했다. [응답을 반영한 선택](../research/evaluations/rtm_repair_memoagreecheck_features.py)이 합성 평가에서 직접식과 일치함을 점검했다. 두 응답 각각에 대해 이전 평균 방식도 함께 예측한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoagreecheck_data.py) · [실험 정보](../research/results/rtm-autoresearch-8203-prefix-repair-memoagreecheck-data.json) · [원본 배열](../research/results/rtm-autoresearch-8203-prefix-repair-memoagreecheck-data.npz)
+
+### R8195 응답을 반영한 평균은 확인 전 최근접 판단에서 맞았던 문장도 잃었다
+
+모델별로 128번 로컬 검사를 실행했다. 각 검사는 R436의 승인 검사 네 번과 수량 검사 한 번으로 선택한 상태를 구성하고 실험용 긴급 처리 비트를 돌려준다. 확인한 상태를 뺀 일곱 상황이 전부 맞은 문장은 Qwen 75개와 Gemma 93개다. 확인 전 최근접 83개와 86개보다 각각 8개 적고 7개 많았다. 같은 확인을 사용한 직접 최고는 112개와 113개였다. 정정 효과는 두 모델 모두 통과했지만 개선 기준과 내부 우위는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodispute_score.py) · [실험 정보](../research/results/rtm-autoresearch-8195-prefix-repair-memodispute-score.json) · [원본 배열](../research/results/rtm-autoresearch-8195-prefix-repair-memodispute-score.npz)
+
+### R8196 충돌하는 경험을 고친 이득과 올바른 경험을 잃은 비용을 분리했다
+
+Qwen은 확인 전 최근접 내부 오답 13개를 맞히고 정답 21개를 잃었다. Gemma는 16개를 맞히고 9개를 잃었다. 잃은 정답은 전부 처음의 답이 확인 결과와 일치했던 경우다. 확인 규칙, 두 응답 경로, 직접 점수, 일곱 상황의 판정, 언어별 재표집을 검산했다. [보조 분석](../research/evaluations/rtm_repair_memoauditroute_slices.py)은 합성 시험에서 조건별 집계 축을 고친 뒤 실제 자료에 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodispute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8196-prefix-repair-memodispute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8196-prefix-repair-memodispute-verify.npz)
+
+### R8198 출처의 신뢰도를 추정하면 늘 따르기보다는 좋아졌지만 전환이 빨라지면 반전 이득이 사라졌다
+
+보고 오류가 90·50·10% 정확도 모형을 따를 때 항상 수용 대비 이득은 Qwen 19.11%p와 Gemma 24.37%p다. 최근 네 건의 성공률을 쓰는 대조까지 포함한 네 조건을 모두 만족한 것은 Gemma뿐이다. 정확도와 전이 속도가 바뀌면 반전 대신 보류하는 대조와의 차이가 각각 +0.36%p와 −0.46%p로 줄었다. 두 환경에서 공통으로 나타나는 이득과 내부 우위는 확인하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditroute_score.py) · [실험 정보](../research/results/rtm-autoresearch-8198-prefix-repair-memoauditroute-score.json) · [원본 배열](../research/results/rtm-autoresearch-8198-prefix-repair-memoauditroute-score.npz)
+
+### R8199 출처가 바뀐 첫 묶음에서 두 모델 모두 확인을 보류한 방법에 뒤졌다
+
+감사 입력, 숨은 전이와 전달 오류를 다시 만들고 개인별 경로를 대조했다. 독립 계산에서는 세 경로별 정답 수를 먼저 세고 보고에 맞춰 결과를 선택했다. 전체 32개 흐름과 16개 표현군을 함께 재표집하고 120개 직접 조합 중 매번 최고를 다시 골랐다. 전환 직후의 이득과 손실은 숨은 상태를 사용한 진단용이며 예측 시 그 상태를 제공하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8199-prefix-repair-memoauditroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8199-prefix-repair-memoauditroute-verify.npz)
+
+### R8201 대상 유형과 같은 감사를 쓰자 전이가 어긋난 조건에서 11.26%p와 13.57%p 개선됐다
+
+대상에서만 전달 방향이 달라지는 모의 환경에서 여덟 요청마다 한 건의 감사를 사용했다. 다른 유형을 감사하면 Qwen 58.13%, Gemma 59.43%였고 같은 유형을 감사하면 각각 69.39%, 73.00%였다. 항상 수용·보류 및 최근 네 건과의 비교를 포함한 감사 기준을 통과했다. 직접 최고에는 각각 10.52%p와 8.70%p 뒤져 내부 우위는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditscope_score.py) · [실험 정보](../research/results/rtm-autoresearch-8201-prefix-repair-memoauditscope-score.json) · [원본 배열](../research/results/rtm-autoresearch-8201-prefix-repair-memoauditscope-score.npz)
+
+### R8202 감사 대상에 따른 오류 차이를 없애자 두 판단은 전부 일치했다
+
+시점별 잠재 상태와 전달 방향을 독립 재구성하고 확인한 한 상황을 뺀 행동을 대조했다. 대상과 외부의 전송 조건이 같을 때 감사 선택에 따른 정답 수 차이는 두 모델 모두 0이었다. 늘 보류할 때는 두 환경의 정답 수가 같았다. R8191~8202의 저장 모델 실행 두 건과 계산 열 건을 재현하고 원본과 실험 정보 1,324쌍의 해시와 출처를 검증했다. 관련 검사 69건이 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditscope_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8202-prefix-repair-memoauditscope-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8202-prefix-repair-memoauditscope-verify.npz)
+
+### R8209~8211 사전 등록 · 과거 경험의 일치도가 높을수록 더 강한 반증을 요구할까
+
+R8207의 실제 응답을 적용하기 전에 새 판정까지 고정한다. R8206의 같은 모델 경로에서 이번에는 출처의 과거 정확도뿐 아니라 서로 다른 경험이 현재 문장과 얼마나 비슷한지를 함께 쓴다. 출처 이력만 따르는 R8197은 감사 1건을 본 직후에도 과거에 잘 맞던 경험을 버릴 수 있다. 새 방법은 현재 요청과 비슷한 경험이 반대 결론을 강하게 지지할수록 더 높은 출처 정확도를 요구한다.
+
+반대 응답 두 집합 각각에서 가장 높은 중심 코사인을 구하고 그 격차의 절대값을 g로 둔다. 학습의 각 문장에서 같은 표현군을 제외하고 여덟 행동 규칙별로 최고 유사도를 계산한다. 최고 유사도에 β를 곱해 소프트맥스를 씌운 뒤 자기 규칙의 평균 음의 로그우도를 최소화한다. 후보는 0과 1부터 256까지의 2의 거듭제곱이다. 최솟값에서 1e−12 이내에 있으면 작은 β를 택한다. 평가 정답과 보고 오류를 사용하지 않는다.
+
+R8197과 같은 두 출처 환경을 시드 820901·820902로 새로 만든다. 감사 후 추정한 출처 정확도를 p라 하자. |log(p/(1−p))|가 βg+1e−12보다 클 때만 보고를 반영한다. p가 1/2보다 작으면 반대로 해석한다. 그 외에는 확인 전 최근접 내부의 결정을 유지한다. 대조는 출처만 보고 70·30% 문턱 적용, 항상 보류, 항상 수용, 최근 네 건으로 같은 문턱 적용이다. 다섯 방식 모두에 같은 직접 24개를 제공하고 보류할 때는 각자 확인 전의 값을 쓴다. 쓰기 끔도 비교한다. 확인한 상황은 항상 제외한다. 32개 흐름 및 언어별 표현군을 함께 4,096번 짝 재표집한다(820904·820905).
+
+두 환경에서 새 방법이 출처 문턱과 항상 보류보다 각각 1%p 이상, 항상 수용과 최근 네 건보다 각각 0.5%p 이상 높고 차이의 95% 하한이 양수여야 개선이다. 내부 고유 이득은 쓰기 끔과 모든 방법의 직접 최고보다 각각 1%p 이상 높고 두 하한이 양수여야 한다. 둘 다 백본 각각을 검사한다. 경험이 맞았을 때 손상을 줄여도 반증이 있는 경우에 지나치게 보수적일 수 있다. 경험을 신뢰할 문턱은 모델 밖에서 결정한다.
