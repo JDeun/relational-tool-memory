@@ -40,11 +40,11 @@ def public(d):
     return {k: d[k].copy() for k in VISIBLE}
 
 
-def build(north, pairs, seed=SEED):
+def panel(site, pairs, seed):
     from rtm_repair_memotopic_cases import LANES, TRANSPORTS, _grid, accepts
 
     if len(pairs) != 32:
-        raise ValueError("Expected 32 unseen pairs")
+        raise ValueError("Expected 32 service pairs")
     probe, grid = cache(accepts), cache(_grid)
     rng = np.random.default_rng(seed)
     design = np.array(list(product((0, 1), repeat=4)))
@@ -54,7 +54,7 @@ def build(north, pairs, seed=SEED):
     permitted = np.empty((32, 4, 2, 2, 8), bool)
     for g, (p, t, first_card, past) in enumerate(factors):
         pref = LANES[p]
-        args = (TRANSPORTS[t], "south", pref)
+        args = (TRANSPORTS[t], site, pref)
         target_old = probe(*args, 2 + int(past), pref, 7)
         old = rng.integers(2, size=2)
         for state in range(4):
@@ -78,7 +78,7 @@ def build(north, pairs, seed=SEED):
                 permitted[g, state, query] = allowed
                 rows.append(
                     {
-                        "site": "south",
+                        "site": site,
                         "transport": args[0],
                         "preferred": pref,
                         "keys": (
@@ -96,15 +96,20 @@ def build(north, pairs, seed=SEED):
                         "match": card ^ order,
                     }
                 )
-    arrays = {
-        k: np.concatenate([north[k][:256], np.asarray([r[k] for r in rows])])
-        for k in VISIBLE
-    }
     return dict(
-        **arrays,
+        **{k: np.asarray([r[k] for r in rows]) for k in VISIBLE},
         match=np.array([r["match"] for r in rows]),
         target=truth,
         allowed=permitted,
+    )
+
+
+def build(north, pairs, seed=SEED):
+    part = panel("south", pairs, seed)
+    for k in VISIBLE:
+        part[k] = np.concatenate([north[k][:256], part[k]])
+    return dict(
+        **part,
         train=north["target"][:256].copy(),
     )
 
