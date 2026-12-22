@@ -6,8 +6,8 @@ import rtm_repair_memolaneblank_data as p
 import rtm_repair_memolaneexample_data as example
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8038"
-COMMIT = "COMMIT8038"
+LOCK = "407f7127e1432106ff2c14fbd459d091669c959fa75cc058e014139ebdd5770d"
+COMMIT = "486c2937e801fd1125fb1b9cb237858d9b0fa970"
 DEST = p.file(8039, "score")
 
 
