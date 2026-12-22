@@ -13104,6 +13104,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8179-각-시점의-상태-추정과-후속-인수-결정을-결합했다)에서 입력과 검증 범위를 확인한다.
 
+## R8171 단일 서비스 변화를 묻는 조건에서 직접 계산과 큰 차이가 나타났다
+
+[실험 기록](experience-trust-followup.md#r8171-단일-서비스-변화를-묻는-조건에서-직접-계산과-큰-차이가-나타났다)에서 입력과 검증 범위를 확인한다.
+
+## R8172 계수와 직접 계산을 독립 복원하고 내부 변경의 선택성을 확인했다
+
+[실험 기록](experience-trust-followup.md#r8172-계수와-직접-계산을-독립-복원하고-내부-변경의-선택성을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R8177 재확인한 원본을 이후 사례의 신뢰도 갱신에도 쓰자 정답이 늘었다
+
+[실험 기록](experience-trust-followup.md#r8177-재확인한-원본을-이후-사례의-신뢰도-갱신에도-쓰자-정답이-늘었다)에서 입력과 검증 범위를 확인한다.
+
+## R8178 검산에서 반전 난수의 방향을 바로잡고 아홉 위험 조합을 다시 확인했다
+
+[실험 기록](experience-trust-followup.md#r8178-검산에서-반전-난수의-방향을-바로잡고-아홉-위험-조합을-다시-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R8180 결합분포의 인수 정확도는 직접 최고에 두 모델 모두 약 2.4%p 뒤졌다
+
+[실험 기록](experience-trust-followup.md#r8180-결합분포의-인수-정확도는-직접-최고에-두-모델-모두-약-24p-뒤졌다)에서 입력과 검증 범위를 확인한다.
+
+## R8181 모든 조건과 시간별 행동을 별도 상태 열거로 검산했다
+
+[실험 기록](experience-trust-followup.md#r8181-모든-조건과-시간별-행동을-별도-상태-열거로-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16675,6 +16699,12 @@ python research/evaluations/rtm_repair_memolinkfeedback_policy.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memofollow_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOFOLLOW_GEMMA_OUT"
 python research/evaluations/rtm_repair_memofollow_policy.py
 python research/evaluations/rtm_repair_memofollowuse_policy.py
+python research/evaluations/rtm_repair_memofollow_score.py
+python research/evaluations/rtm_repair_memofollow_verify.py
+python research/evaluations/rtm_repair_memolinkfeedback_score.py
+python research/evaluations/rtm_repair_memolinkfeedback_verify.py
+python research/evaluations/rtm_repair_memofollowuse_score.py
+python research/evaluations/rtm_repair_memofollowuse_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -4,8 +4,8 @@ import rtm_repair_memofollow_data as p
 from rtm_repair_memofollow_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8170"
-COMMIT = "COMMIT8170"
+LOCK = "ebea1e2873de422fa58662b8f1eb0f361cf63d8d1c3e3f80267f5c1a00effed0"
+COMMIT = "bd46946524f30a21d87e17a01c919a2bf788e79b"
 DEST = p.file(8171, "score")
 
 

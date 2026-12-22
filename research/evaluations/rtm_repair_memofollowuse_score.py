@@ -6,8 +6,8 @@ from rtm_repair_memofollowuse_metrics import metrics
 from rtm_repair_memolinkexpand_metrics import _targets
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8179"
-COMMIT = "COMMIT8179"
+LOCK = "a41d894f874870b5dd00e37cddee39778de3079bfea6fb632909bd0bcb033f17"
+COMMIT = "bd46946524f30a21d87e17a01c919a2bf788e79b"
 DEST = p.file(8180, "score")
 
 

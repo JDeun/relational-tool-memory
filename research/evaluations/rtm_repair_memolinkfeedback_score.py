@@ -4,8 +4,8 @@ import rtm_repair_memolinkfeedback_policy as p
 from rtm_repair_memolinkfeedback_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8176"
-COMMIT = "COMMIT8176"
+LOCK = "71b621a72cf92c479645956d1a54ef0c70fbda1e92feb3a27a7962ebdb23e129"
+COMMIT = "850360a611acc3a282a08f5ab6e9d0fa8d12f9b5"
 DEST = p.file(8177, "score")
 
 

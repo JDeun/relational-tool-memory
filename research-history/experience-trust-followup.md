@@ -57395,3 +57395,39 @@ GB10에서 339.79초 동안 실행했다. Qwen과 동일한 자료와 학습 순
 실제 규칙과 변화 정답을 대조하기 전에 문장 배정, 현재와 다음의 세 분포와 두 수량에 대한 예측을 저장했다. 두 모델 모두 같은 여섯 관측 정책과 세 분포를 사용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memofollowuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8179-prefix-repair-memofollowuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8179-prefix-repair-memofollowuse-policy.npz)
+
+### R8171 단일 서비스 변화를 묻는 조건에서 직접 계산과 큰 차이가 나타났다
+
+시험 128문장에서 여덟 상황을 모두 맞힌 수는 Qwen 내부 61개, Gemma 내부 66개였다. 수량 대조는 두 모델 32개, 쓰기 끔은 0개였다. 출력단은 62·61개, 직접 최고는 105·110개였다. 두 모델 모두 직접 최고에 44개씩 뒤졌다. 수량과 비교한 개선은 Gemma만 사전 기준에 도달했다. 한 서비스만 묻는 64문장에서 내부 방식은 각각 1·4개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollow_score.py) · [실험 정보](../research/results/rtm-autoresearch-8171-prefix-repair-memofollow-score.json) · [원본 배열](../research/results/rtm-autoresearch-8171-prefix-repair-memofollow-score.npz)
+
+### R8172 계수와 직접 계산을 독립 복원하고 내부 변경의 선택성을 확인했다
+
+학습 문장을 하나씩 제외한 선형계 128개를 따로 풀었다. 원래 계수와 일치했다. 내부 승인 한 건을 바꾸면 답이 달라져야 할 상황에서 Qwen은 72.27%, Gemma는 71.88% 바뀌었다. 유지해야 할 상황에선 74.61%와 74.80%가 유지됐다. 원본 복원 후 점수와 쓰기 끈 일반 문장 120개의 전후 점수는 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollow_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8172-prefix-repair-memofollow-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8172-prefix-repair-memofollow-verify.npz)
+
+### R8177 재확인한 원본을 이후 사례의 신뢰도 갱신에도 쓰자 정답이 늘었다
+
+다음 사례에 정확한 마지막 답까지 반영하면 76.64%, 두 보고만 남기면 76.31%, 오류 구조 반전 위험 고정 최고는 76.18%였다. 각각 +0.323%p (95% 구간 +0.067~+0.598), +0.452%p (+0.159~+0.757)로 기준을 통과했다. 과거 관계 빈도까지 무시하면 75.99%였다. 두 보고의 로그 손실은 제안 방식 1.376414, 고정 최고 1.376392였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkfeedback_score.py) · [실험 정보](../research/results/rtm-autoresearch-8177-prefix-repair-memolinkfeedback-score.json) · [원본 배열](../research/results/rtm-autoresearch-8177-prefix-repair-memolinkfeedback-score.npz)
+
+### R8178 검산에서 반전 난수의 방향을 바로잡고 아홉 위험 조합을 다시 확인했다
+
+첫 검산에서 확인 응답 147,456개 중 4,386개의 불일치를 발견했다. g=1/2 구간에서 등록한 추첨 규칙은 0일 때 반전인데 검산기가 1일 때 반전으로 읽었다. 이 구간의 1,998건 모두 방향이 반대였다. 검산기만 수정하고 두 전환 방향에 대한 회귀 테스트를 추가했다. R8176·8177 원본과 점수는 유지했고 변경 후 32가지 상태·규칙의 결합우도와 행동, 재표집 구간이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkfeedback_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8178-prefix-repair-memolinkfeedback-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8178-prefix-repair-memolinkfeedback-verify.npz)
+
+### R8180 결합분포의 인수 정확도는 직접 최고에 두 모델 모두 약 2.4%p 뒤졌다
+
+32,768회 중 내부 방식은 Qwen 78.77%, Gemma 78.07%였고 직접 최고는 81.17%, 80.50%였다. 결합분포를 쓰면 독립 가정보다 0.394%p와 0.211%p 앞섰으나 단일 상태 고정보다 각각 0.055%p와 0.015%p 뒤졌다. 결합과 내부 고유 이득 기준에 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowuse_score.py) · [실험 정보](../research/results/rtm-autoresearch-8180-prefix-repair-memofollowuse-score.json) · [원본 배열](../research/results/rtm-autoresearch-8180-prefix-repair-memofollowuse-score.npz)
+
+### R8181 모든 조건과 시간별 행동을 별도 상태 열거로 검산했다
+
+두 모델에서 여섯 정책과 세 분포, 20개 결정 열의 응답을 전부 대조했다. 현재와 다음의 전체 내부 정확도는 Qwen 80.88%와 76.65%, Gemma 79.91%와 76.24%였다. 이미 학습한 행동을 다시 조합한 평가다. 신뢰도 추정에서 관찰한 작은 개선이 후속 인수 정확도까지 이어지지는 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofollowuse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8181-prefix-repair-memofollowuse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8181-prefix-repair-memofollowuse-verify.npz)

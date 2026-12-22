@@ -10,6 +10,17 @@ io, PINS = p.io, p.PINS
 DEST = p.file(8178, "verify")
 
 
+def types_after_shift(past, direction, bounds, mask):
+    common = past.copy()
+    for i, points in enumerate(bounds):
+        for j, part in enumerate(np.split(np.arange(256) + 256 * i, points)):
+            # At g=1/2 the preregistered draw changes type exactly when it is zero.
+            common[part] ^= (
+                (mask[part] == 0) if j == 1 else int(direction[i]) ^ int(j == 2)
+            )
+    return common
+
+
 def audit(h, d, z):
     eq = np.testing.assert_array_equal
     (flags, errors, bits, code), count, _, _ = p.previous.world(True, p.SEED)
@@ -22,10 +33,7 @@ def audit(h, d, z):
     direction = shift.integers(2, size=32)
     bounds = shift.integers(49, size=(32, 3)) + [40, 104, 168]
     mask = shift.integers(2, size=8192)
-    common = past.copy()
-    for i, points in enumerate(bounds):
-        for j, part in enumerate(np.split(np.arange(256) + 256 * i, points)):
-            common[part] ^= mask[part] if j == 1 else int(direction[i]) ^ int(j == 2)
+    common = types_after_shift(past, direction, bounds, mask)
     flags_share = np.column_stack([np.tile(past[:, None], (1, 4)), common])
     paired = np.where(flags_share[..., None], rates[:, :, :1], rates)
     calibration = (paired[:, :4] == 0).astype(np.int64)
