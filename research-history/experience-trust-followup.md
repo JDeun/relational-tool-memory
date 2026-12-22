@@ -50695,3 +50695,51 @@ R7378의 첫 관측에서 두 환경은 구분할 수 없다. 반복 오류가 �
 첫 검사와 뒤이은 검사가 같은 오류를 물려받을 수 있도록 설정했다. 두 신뢰도 가설에서 과거와 두 검사로 얻는 열여섯 관측의 확률이 각각 같은지 분수로 확인했다. 세 번째로 다른 비정렬 입력에서 실행한 원본과 연산 세 쌍 또는 네 쌍의 검사 일치 수에 따른 결정을 저장했다.
 
 [계산 코드](../research/evaluations/rtm_repair_forwardthird_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7381-prefix-repair-forwardthird-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7381-prefix-repair-forwardthird-policy.npz)
+
+### R7373 새 출력 예측에서 능동 검사가 무작위 검사를 앞섰다
+
+두 세계와 12개 오류 환경에 균등 가중했다. Qwen과 Gemma의 미사용은 모두 50.00%다. 무검사는 73.15·73.33%, 무작위 검사는 77.74·78.11%, 능동 검사는 80.60·81.01%다. 능동 검사의 두 우위가 각각 평균 1%p 이상이고 한 연산 쌍씩 제외해도 양수였다. 그러나 같은 근거의 직접 계산은 두 모델 모두 81.33%였다. 규칙 차의 부호만 적용해도 이 성적에 도달했다. 내부 방식은 −0.73·−0.32%p로 고유 이득 기준에 미달했다. 특히 과거가 모두 맞을 확률 95%, 검사 오류율 35%에서 무검사 대비 −4.82·−4.28%p였다.
+
+[계산 코드](../research/evaluations/rtm_repair_forward_score.py) · [실험 정보](../research/results/rtm-autoresearch-7373-prefix-repair-forward-score.json) · [원본 배열](../research/results/rtm-autoresearch-7373-prefix-repair-forward-score.npz)
+
+### R7374 정정과 복원 및 두 세계의 가중 평균을 따로 재구성했다
+
+세 번째 연산 쌍 과거의 표기 두 개를 뒤집으면 해당 16문항 중 Qwen 13개, Gemma 12개의 선택이 달라졌다. 바꾼 부분만 다시 구성한 대조와의 오차와 복원 후 원본과의 오차가 없었다. 일반 24문항은 명시적으로 차단할 때 변화가 없었다. 지난 신호를 강제로 쓰면 첫 토큰 선택은 같았으나 로짓 최대 변화가 1.024와 1.433이었다. [독립 집계](../research/evaluations/rtm_repair_forward_counts.py)에서 세계 변경 시 과거 상태와 관측 방향을 함께 반전해 모든 조건과 판정을 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_forward_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7374-prefix-repair-forward-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7374-prefix-repair-forward-verify.npz)
+
+### R7376 불일치 우선 선택이 절반의 검사로 전체 검사 평균에 근접했다
+
+검사 8회에서 불일치 우선, 균등, 일치 우선의 순서로 Qwen 79.98·76.88·73.77%, Gemma 80.50·77.17·73.85%다. 불일치 우선은 열두 환경에서 두 대조보다 모두 높았고 한 쌍씩 빼도 우세했다. 16회 대비 평균 손실은 0.62·0.51%p였다. 같은 배정의 과거 가중 직접 계산은 80.93%로 내부보다 높았다. 검사를 무조건 따르는 직접 계산 78.82%는 내부보다 낮았다. 주 가설은 통과했고 고유 이득은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardhalf_score.py) · [실험 정보](../research/results/rtm-autoresearch-7376-prefix-repair-forwardhalf-score.json) · [원본 배열](../research/results/rtm-autoresearch-7376-prefix-repair-forwardhalf-score.npz)
+
+### R7377 검사 수를 직접 세어 여덟 곳 배정과 정보 상한을 검산했다
+
+[열여섯 묶음 전체의 분포](../research/evaluations/rtm_repair_forwardhalf_counts.py)를 쓰는 계산과 다른 열다섯 묶음에 조건을 둔 계산이 일치했다. 실제 환경별 신뢰도를 알려 주는 경우의 이론상 평균은 불일치 우선 81.84%, 균등 80.15%, 일치 우선 78.46%다. 과거 상태가 모두 동등하면 세 배정의 이론 상한이 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardhalf_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7377-prefix-repair-forwardhalf-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7377-prefix-repair-forwardhalf-verify.npz)
+
+### R7379 검사가 독립이면 어느 근거를 믿을지 골라 예측이 회복됐다
+
+첫 검사 16회와 연산마다 추가 검사 1회씩을 배정했다. 독립 오류에서 고정 방식과 균등 혼합의 평균은 Qwen 79.77%, Gemma 80.00%였다. 다른 연산의 일치율을 사용하면 88.30·88.60%가 됐다. 두 환경 각각에서 균등 혼합을 1%p 이상 앞서 주 기준을 통과했다. 같은 정정을 적용한 직접 계산은 모두 88.60%였다. 내부 우위는 확인되지 않았다. 첫 오류를 절반 복사하면 84.87·85.14%로 낮아졌고 과거가 더 정확한 환경에서 혼합보다 조금 낮았다. 전부 복사하면 고정 검사 우선과 같아졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardsource_score.py) · [실험 정보](../research/results/rtm-autoresearch-7379-prefix-repair-forwardsource-score.json) · [원본 배열](../research/results/rtm-autoresearch-7379-prefix-repair-forwardsource-score.npz)
+
+### R7380 반복 확인의 출처 선택을 일곱 쌍의 모든 결과로 검산했다
+
+[128개 일치 패턴](../research/evaluations/rtm_repair_forwardsource_counts.py)과 첫 관측의 여덟 조합을 별도 계산했다. 독립 오류에서 과거 우선이 옳은 환경을 90.23%, 검사 우선이 옳은 환경을 86.26% 구분한다. 복사 확률이 100%면 두 환경에서 항상 검사를 선택한다. 이때 평균만 보면 고정 방식과 같지만 과거가 더 정확한 곳에서는 균등 혼합보다 11%p 넘게 손해를 본다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardsource_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7380-prefix-repair-forwardsource-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7380-prefix-repair-forwardsource-verify.npz)
+
+### R7382 같은 검사 여덟 번을 네 곳에 집중하자 두 원인의 차이가 관측됐다
+
+두 번 검사한 결과까지 분포가 같은 두 환경이다. 세 번째 검사를 네 곳에서 허용하면 출처 선택 정답률이 50%에서 59.16%로 올랐다. 기존 16회에 추가 8회라는 동일 비용에서 Qwen은 균등 혼합 79.77%에서 81.81%, Gemma는 80.00%에서 82.06%로 올랐다. 두 모델 모두 평균 개선 기준을 통과했다. 과거가 더 정확한 환경에서는 각각 약 0.51%p 손실이었다. 직접 계산은 82.06%로 고유 이득은 없었다. 추가 두 검사가 첫 오류를 복사할지 함께 결정하면 평균 이득이 사라졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardthird_score.py) · [실험 정보](../research/results/rtm-autoresearch-7382-prefix-repair-forwardthird-score.json) · [원본 배열](../research/results/rtm-autoresearch-7382-prefix-repair-forwardthird-score.npz)
+
+### R7383 열여섯 관측의 같은 확률과 추가 검사 배정 일흔 가지를 검산했다
+
+[유리수로 숨은 사건을 전수 합산](../research/evaluations/rtm_repair_forwardthird_counts.py)해 서로 다른 두 환경에서 과거와 두 검사의 열여섯 결과가 동일한 분포를 가진다는 점을 확인했다. 8쌍에서 4쌍을 뽑는 일흔 배정과 입력별 두 세계 응답, 선택과 채점 결과도 일치했다. 후속 검사의 오류 복사 여부가 독립일 때와 공유될 때의 차이는 이 모의 분포와 판별 방식의 결과다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardthird_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7383-prefix-repair-forwardthird-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7383-prefix-repair-forwardthird-verify.npz)

@@ -9904,6 +9904,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7381-두-번-검사해도-같은-분포를-만드는-조건과-세-번째-검사를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7373 새 출력 예측에서 능동 검사가 무작위 검사를 앞섰다
+
+[실험 기록](experience-trust-followup.md#r7373-새-출력-예측에서-능동-검사가-무작위-검사를-앞섰다)에서 입력과 검증 범위를 확인한다.
+
+## R7374 정정과 복원 및 두 세계의 가중 평균을 따로 재구성했다
+
+[실험 기록](experience-trust-followup.md#r7374-정정과-복원-및-두-세계의-가중-평균을-따로-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R7376 불일치 우선 선택이 절반의 검사로 전체 검사 평균에 근접했다
+
+[실험 기록](experience-trust-followup.md#r7376-불일치-우선-선택이-절반의-검사로-전체-검사-평균에-근접했다)에서 입력과 검증 범위를 확인한다.
+
+## R7377 검사 수를 직접 세어 여덟 곳 배정과 정보 상한을 검산했다
+
+[실험 기록](experience-trust-followup.md#r7377-검사-수를-직접-세어-여덟-곳-배정과-정보-상한을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7379 검사가 독립이면 어느 근거를 믿을지 골라 예측이 회복됐다
+
+[실험 기록](experience-trust-followup.md#r7379-검사가-독립이면-어느-근거를-믿을지-골라-예측이-회복됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7380 반복 확인의 출처 선택을 일곱 쌍의 모든 결과로 검산했다
+
+[실험 기록](experience-trust-followup.md#r7380-반복-확인의-출처-선택을-일곱-쌍의-모든-결과로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R7382 같은 검사 여덟 번을 네 곳에 집중하자 두 원인의 차이가 관측됐다
+
+[실험 기록](experience-trust-followup.md#r7382-같은-검사-여덟-번을-네-곳에-집중하자-두-원인의-차이가-관측됐다)에서 입력과 검증 범위를 확인한다.
+
+## R7383 열여섯 관측의 같은 확률과 추가 검사 배정 일흔 가지를 검산했다
+
+[실험 기록](experience-trust-followup.md#r7383-열여섯-관측의-같은-확률과-추가-검사-배정-일흔-가지를-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12675,6 +12707,14 @@ python research/evaluations/rtm_repair_forward_policy.py
 python research/evaluations/rtm_repair_forwardhalf_policy.py
 python research/evaluations/rtm_repair_forwardsource_policy.py
 python research/evaluations/rtm_repair_forwardthird_policy.py
+python research/evaluations/rtm_repair_forward_score.py
+python research/evaluations/rtm_repair_forward_verify.py
+python research/evaluations/rtm_repair_forwardhalf_score.py
+python research/evaluations/rtm_repair_forwardhalf_verify.py
+python research/evaluations/rtm_repair_forwardsource_score.py
+python research/evaluations/rtm_repair_forwardsource_verify.py
+python research/evaluations/rtm_repair_forwardthird_score.py
+python research/evaluations/rtm_repair_forwardthird_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

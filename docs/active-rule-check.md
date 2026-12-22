@@ -2,6 +2,8 @@
 
 [판정과 요약](repair-trust.md) · [새 규칙 시험 등록](https://github.com/JDeun/relational-tool-memory/commit/dd30215cba7460f49bc8efbb92d32f22b508b04d) · [입력과 실행 코드](https://github.com/JDeun/relational-tool-memory/commit/d7839c97272f21ca79e746e00e129eaf0346580e) · [효과 분해 등록](https://github.com/JDeun/relational-tool-memory/commit/7d55d22291c87ce1cc05de1f4d433b3c22b01074) · [이름 정정 등록](https://github.com/JDeun/relational-tool-memory/commit/314ca25576b736ed3e87739573ab6fa252309b4a)
 
+[후속 시험에서 같은 도구가 새 입력에 돌려줄 값을 예측했다.](forward-inspection.md)
+
 ## 한 사례로 이해하기
 
 행에 `11 22 33`이 들어오고 결과가 11이었다고 하자. ‘첫째를 고른다’와 ‘최솟값을 고른다’가 모두 맞는다. 다음 행도 `44 55 66`이면 둘을 구별할 수 없다. 대신 `22 11 33`을 넣으면 첫째는 22, 최솟값은 11이다. 이때 얻은 관측은 두 가지 정보를 줄 수 있다.
