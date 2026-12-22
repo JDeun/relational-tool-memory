@@ -55325,3 +55325,15 @@ R7903의 기존 RTM 판독에서 새 규칙의 평균 정답률은 Qwen 68.41%, 
 재검증 오류율의 다섯 가지 값, 원래 두 출처의 다섯 쌍을 아는 경우다. 과거와 현재가 독립이면 과거 오류 횟수가 예측에서 소거되고, 지속되면 오류 횟수의 합만으로 예측하는지 확인했다. 세 분포와 각 분포에서 행동을 고르는 확률을 채점 전에 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoparallelvalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7927-prefix-repair-memoparallelvalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7927-prefix-repair-memoparallelvalue-policy.npz)
+
+### R7928 모수 연속성이 없는 경우와 지속되는 경우의 차이
+
+과거 이력 8건의 가치는 손실비 17 대 70 기준으로 독립 추첨, 절반 지속, 전부 지속 순서에서 0, 0.02395, 0.23284%p다. 각 경우에 맞는 사전분포와 과거를 제거한 같은 형태의 규칙을 비교했다. R7903 판정에서 정답률 차이는 Qwen 0, −0.069, +0.173%p이고 Gemma 0, −0.057, +0.213%p다. 중간 조건에서 모형이 예상한 방향과 실제 판정의 방향이 달랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparallelvalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-7928-prefix-repair-memoparallelvalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-7928-prefix-repair-memoparallelvalue-score.npz)
+
+### R7929 세 분포에서 가능한 이력별 최저 손실 독립 합산
+
+세 가정에 걸쳐 22,815개 이력 조합을 정수로 재계산하고, 조건부 기대 손실의 최솟값과 세 규칙의 해당 대각선 손실이 일치하는지 확인했다. 이력별 최소 손실은 사전분포·손실 계수·세 행동 고정과 현재 도구 및 응답을 보기 전이라는 조건에서만 성립한다. 과거 이력의 가치가 양수가 되는 것과 저장된 모델에서 그만큼 더 맞히는 것은 구별한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoparallelvalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7929-prefix-repair-memoparallelvalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7929-prefix-repair-memoparallelvalue-verify.npz)
