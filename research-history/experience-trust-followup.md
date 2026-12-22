@@ -57539,3 +57539,33 @@ R8195를 채점하기 전에 세 번째 정책까지 고정한다. 앞 두 시�
 시드 820001의 새로운 32개 흐름에서 원래 정확도는 R8197의 첫 환경처럼 0.9·0.5·0.1이고 유지 확률은 0.9다. 대상에서만 전달 방향이 뒤집히는 기간을 독립적으로 만든다. 처음에는 1/2의 확률로 뒤집히고 매 묶음마다 1/16 확률로 전환된다. 그 기간에는 대상 보고와 대상 유형의 감사 성공률만 1에서 원래 정확도를 뺀 값으로 바꾼다. 외부 감사에는 원래 정확도를 쓴다. 같은 난수를 써서 이 변화만 끈 검산 환경도 만든다. 방향이 뒤집히는지 방법에는 알려 주지 않는다.
 
 대상 유형 감사와 R8197의 베이즈 판단을 결합한 방식이 외부 감사와 같은 판단, 항상 보류보다 각각 1%p, 항상 수용과 대상 유형 최근 네 건 판단보다 각각 0.5%p 이상 앞서야 한다. 차이의 95% 하한이 모두 양수여야 하고 변화가 없는 검산 환경에서는 두 베이즈 방식의 결과가 같아야 한다. 내부 우위는 쓰기 끔과 다섯 방법 전부에서 다시 고른 직접 최고보다 각각 1%p 이상 높고 두 하한이 양수여야 한다. 두 모델에서 모두 통과해야 공통 이득이다. R8197과 같은 7개 미관측 상황이 기준이다. 흐름과 언어별 표현군을 4,096회 교차 재표집하고 검산 환경은 820004, 변화 환경은 820005를 사용한다. 대상과 같은 유형을 검사하면 감사 결과의 잘못된 전이를 줄이겠지만 전환 직후에는 느린 갱신이 약점일 수 있다.
+
+### R8192 Qwen은 고정한 세 가중치로 확인 결과 두 가지에 대한 행동을 미리 예측했다
+
+Qwen3.5-0.8B-Base와 R8183의 내부·수량·출력단 가중치를 그대로 불러왔다. GPU 실행에서는 새 학습을 하지 않았다. 확인 전 평균, 최근접 한 건, 쓰기 끔 경로와 두 응답에 대한 여섯 경로의 로짓과 시간을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodispute_run.py) · [실험 정보](../research/results/rtm-autoresearch-8192-prefix-repair-memodispute-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8192-prefix-repair-memodispute-qwen.npz)
+
+### R8193 Gemma에서도 출처 확인 전후와 복원을 같은 순서로 평가했다
+
+GB10에서 Gemma 4 E2B와 R8184의 세 가중치를 다시 사용했다. 두 백본의 15개 실행 경로가 끝났고 로컬과 원격의 파일 두 쌍에 대한 SHA-256이 일치했다. 각 문장의 확인 결과는 아직 적용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodispute_run.py) · [실험 정보](../research/results/rtm-autoresearch-8193-prefix-repair-memodispute-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8193-prefix-repair-memodispute-gemma.npz)
+
+### R8194 확인할 상황 하나와 두 응답에 대한 예측을 모두 고정했다
+
+두 백본에서 이미 학습한 어댑터의 가중치 지문, 확인 전후의 경험 비중, 확인할 상황 번호를 검증했다. 모델 경로 아홉 개와 직접 계산 스물네 개에서 각 응답을 받았을 때의 예측을 보존했다. 확인 전의 경로는 두 응답에 따라 변하지 않아야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodispute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8194-prefix-repair-memodispute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8194-prefix-repair-memodispute-policy.npz)
+
+### R8197 감사 이력과 수신 규칙을 고정했다
+
+다섯 방법은 같은 시점의 감사까지 포함한 정보를 받을 수 있다. 확인 전 행동과 응답이 0 또는 1일 때의 행동을 묶어 저장했다. 신뢰도를 추정하는 외부 계산은 대상의 실제 답이나 출처의 숨은 정확도를 읽지 않는다. 보조 분석에서는 최근접 판단과 확인 결과가 충돌하는 경우와 일치하는 경우를 나누고 출처의 실제 정확도가 바뀐 직후와 유지될 때도 나눠 본다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8197-prefix-repair-memoauditroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8197-prefix-repair-memoauditroute-policy.npz)
+
+### R8200 대상과 같은 유형의 감사를 선택할 때와 다른 유형의 감사를 선택할 때를 구분했다
+
+두 환경의 문장 순서와 외부 감사값은 같다. 판단에 쓰는 출처가 독립적임을 확인하기 위해 한쪽 감사만 뒤집는 합성 검사를 추가했다. 분모와 재표집 방식은 유지하고 새 난수 시드를 검산기가 받아들이도록 채점 전에 검사했다. 세 실험의 입력과 예측을 한 커밋으로 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoauditscope_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8200-prefix-repair-memoauditscope-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8200-prefix-repair-memoauditscope-policy.npz)

@@ -13168,6 +13168,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8191-관측하지-않은-일곱-상황을-평가할-새-문장과-도구-기록을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8192 Qwen은 고정한 세 가중치로 확인 결과 두 가지에 대한 행동을 미리 예측했다
+
+[실험 기록](experience-trust-followup.md#r8192-qwen은-고정한-세-가중치로-확인-결과-두-가지에-대한-행동을-미리-예측했다)에서 입력과 검증 범위를 확인한다.
+
+## R8193 Gemma에서도 출처 확인 전후와 복원을 같은 순서로 평가했다
+
+[실험 기록](experience-trust-followup.md#r8193-gemma에서도-출처-확인-전후와-복원을-같은-순서로-평가했다)에서 입력과 검증 범위를 확인한다.
+
+## R8194 확인할 상황 하나와 두 응답에 대한 예측을 모두 고정했다
+
+[실험 기록](experience-trust-followup.md#r8194-확인할-상황-하나와-두-응답에-대한-예측을-모두-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8197 감사 이력과 수신 규칙을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8197-감사-이력과-수신-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8200 대상과 같은 유형의 감사를 선택할 때와 다른 유형의 감사를 선택할 때를 구분했다
+
+[실험 기록](experience-trust-followup.md#r8200-대상과-같은-유형의-감사를-선택할-때와-다른-유형의-감사를-선택할-때를-구분했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16755,6 +16775,11 @@ python research/evaluations/rtm_repair_memofollowblock_verify.py
 python research/evaluations/rtm_repair_memofollowprobe_score.py
 python research/evaluations/rtm_repair_memofollowprobe_verify.py
 python research/evaluations/rtm_repair_memodispute_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodispute_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODISPUTE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodispute_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODISPUTE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodispute_policy.py
+python research/evaluations/rtm_repair_memoauditroute_policy.py
+python research/evaluations/rtm_repair_memoauditscope_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
