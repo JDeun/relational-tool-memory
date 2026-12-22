@@ -6,8 +6,8 @@ from rtm_repair_memotimeact_metrics import metrics
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8321, "score")
-LOCK = "CHECK8320"
-COMMIT = "LOCKHEAD"
+LOCK = "8316431b6c2f216029323048f9ff75f49709bd40b68859c4d86743dced00eddd"
+COMMIT = "92a239b6391c7138d8483c727177ee3fe03ba9fd"
 
 
 def report():

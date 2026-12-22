@@ -6,8 +6,8 @@ from rtm_repair_memopair_observe import draws, present
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8324, "score")
-LOCK = "CHECK8323"
-COMMIT = "LOCKHEAD"
+LOCK = "76a080404d34ece2c5c4a4265f73f754856c3c0efd1b09f2b0ed066a2380d718"
+COMMIT = "92a239b6391c7138d8483c727177ee3fe03ba9fd"
 
 
 def gaps(x):

@@ -6,9 +6,9 @@ from rtm_repair_memotimecross_metrics import metrics
 
 p, io, PINS = h.p, h.io, h.PINS
 DEST = p.file(8318, "score")
-LOCK = "CHECK8317"
-ACTIONS = "CHECK8320"
-COMMIT = "LOCKHEAD"
+LOCK = "f634590901d5efbc80236c371f69c6c2477aec01f0b419602e4fd775a9c90da1"
+ACTIONS = "8316431b6c2f216029323048f9ff75f49709bd40b68859c4d86743dced00eddd"
+COMMIT = "92a239b6391c7138d8483c727177ee3fe03ba9fd"
 
 
 def reveal(v):

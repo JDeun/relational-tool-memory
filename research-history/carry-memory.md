@@ -13660,6 +13660,50 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8314-같은-횟수로-본-두-표현을-섞는-방법만-바꿨다)에서 입력과 검증 범위를 확인한다.
 
+## R8315 Qwen에서 고정 짝과 전체 조합을 따로 학습했다
+
+[실험 기록](experience-trust-followup.md#r8315-qwen에서-고정-짝과-전체-조합을-따로-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R8316 Gemma에서 같은 지시와 조회 경로를 시험했다
+
+[실험 기록](experience-trust-followup.md#r8316-gemma에서-같은-지시와-조회-경로를-시험했다)에서 입력과 검증 범위를 확인한다.
+
+## R8317 판독기 여섯 가지를 고정하고 조회 기록을 대조했다
+
+[실험 기록](experience-trust-followup.md#r8317-판독기-여섯-가지를-고정하고-조회-기록을-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R8318 지시 조합 전체를 학습해도 고정 짝에 앞서지 못했다
+
+[실험 기록](experience-trust-followup.md#r8318-지시-조합-전체를-학습해도-고정-짝에-앞서지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8319 두 언어의 배치와 학습 문장 빈도를 검산했다
+
+[실험 기록](experience-trust-followup.md#r8319-두-언어의-배치와-학습-문장-빈도를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8320 가장 가까운 과거의 설명이 하나일 때만 그 기록을 사용했다
+
+[실험 기록](experience-trust-followup.md#r8320-가장-가까운-과거의-설명이-하나일-때만-그-기록을-사용했다)에서 입력과 검증 범위를 확인한다.
+
+## R8321 기억을 쓴 효과와 모델 안에서만 생기는 이득을 구분했다
+
+[실험 기록](experience-trust-followup.md#r8321-기억을-쓴-효과와-모델-안에서만-생기는-이득을-구분했다)에서 입력과 검증 범위를 확인한다.
+
+## R8322 두 응답에서 쓰기 세 가지와 모든 직접 행동을 대조했다
+
+[실험 기록](experience-trust-followup.md#r8322-두-응답에서-쓰기-세-가지와-모든-직접-행동을-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R8323 가장 가까운 기록 여덟 칸의 모든 손상을 시험했다
+
+[실험 기록](experience-trust-followup.md#r8323-가장-가까운-기록-여덟-칸의-모든-손상을-시험했다)에서 입력과 검증 범위를 확인한다.
+
+## R8324 세 칸이 틀렸을 때는 모호한 기록만 빼는 방법이 불리했다
+
+[실험 기록](experience-trust-followup.md#r8324-세-칸이-틀렸을-때는-모호한-기록만-빼는-방법이-불리했다)에서 입력과 검증 범위를 확인한다.
+
+## R8325 모든 마스크의 질문과 두 응답을 독립적으로 검산했다
+
+[실험 기록](experience-trust-followup.md#r8325-모든-마스크의-질문과-두-응답을-독립적으로-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17370,6 +17414,17 @@ python research/evaluations/rtm_repair_memowritepool_policy.py
 python research/evaluations/rtm_repair_memowritepool_score.py
 python research/evaluations/rtm_repair_memowritepool_verify.py
 python research/evaluations/rtm_repair_memotimecross_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotimecross_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOTIMECROSS_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotimecross_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOTIMECROSS_GEMMA_OUT"
+python research/evaluations/rtm_repair_memotimecross_policy.py
+python research/evaluations/rtm_repair_memotimecross_score.py
+python research/evaluations/rtm_repair_memotimecross_verify.py
+python research/evaluations/rtm_repair_memotimeact_policy.py
+python research/evaluations/rtm_repair_memotimeact_score.py
+python research/evaluations/rtm_repair_memotimeact_verify.py
+python research/evaluations/rtm_repair_memotimeomit_policy.py
+python research/evaluations/rtm_repair_memotimeomit_score.py
+python research/evaluations/rtm_repair_memotimeomit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -58537,3 +58537,69 @@ R8326 채점 전 수학 점검에서 결정적 질문과 무작위 질문의 차
 실행 단계에서 혼합 확률에 따라 규칙쌍 하나를 고른 뒤 그 두 규칙을 가르는 상태 하나만 확인한다. 오프라인 채점은 각 순수 전략에 해당하는 응답을 개별적으로 얻은 다음 성공 여부를 고정된 확률로 가중한다. 같은 시도에서 두 질문의 답을 함께 사용하지 않는다. 무작위 시행의 샘플 점수와 구분해 기대 성적으로 보고한다. R8326의 예측과 함께 고정한다.
 
 사전 예측은 모형상 최저 기대값은 증가할 수 있으나 실제 성적 개선 폭은 작다는 것이다. 두 모델에서 요청과 손상 마스크에 걸쳐 평균한 모형상 개선이 0.1%p 이상이고 쌍대 검사를 통과하면 수치적 의미가 있다고 본다. 실제 개선은 R8326의 여섯 방법 전체를 대조로 R8326과 같은 기준을 적용한다. 0~4개 손상에서 최저 및 평균의 차이가 각각 1%p 이상이고 95% 구간 하한이 양수이며 무오류 조건 손실은 2%p 이하다. 매회 지표별 최고를 다시 고른다(시드 832904). 두 모델에 공통으로 요구한다. 두 실험 모두 실제 데이터 분포가 고려한 두 세계의 혼합이라는 가정은 검증되지 않았다.
+
+### R8315 Qwen에서 고정 짝과 전체 조합을 따로 학습했다
+
+GB10에서 181.82초 동안 동결한 백본과 기존 어댑터를 사용했다. 새 판독기는 학습 자료의 두 표적만 이용했다. 실제 쓰기에서는 교차 학습과 모호한 과거 제외, 쿼리 끔, 기존 쓰기를 확인 응답별로 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimecross_run.py) · [실험 정보](../research/results/rtm-autoresearch-8315-prefix-repair-memotimecross-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8315-prefix-repair-memotimecross-qwen.npz)
+
+### R8316 Gemma에서 같은 지시와 조회 경로를 시험했다
+
+GB10에서 188.39초가 걸렸다. 두 모델 모두 512개 입력에 응답 0, 1, 0을 차례로 적용하면 처음과 마지막 전체 로짓이 정확히 일치했다. 모듈이 차단한 행은 모든 쓰기에서 조회가 없었고 원래 출력과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimecross_run.py) · [실험 정보](../research/results/rtm-autoresearch-8316-prefix-repair-memotimecross-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8316-prefix-repair-memotimecross-gemma.npz)
+
+### R8317 판독기 여섯 가지를 고정하고 조회 기록을 대조했다
+
+독립 구현으로 두 방향과 거리 제한, 2차 커널을 계산했다. 후보가 요청별로 조회한 행 번호와 지시 판정을 확인했다. [판독·행동·손상 비교의 예측](https://github.com/JDeun/relational-tool-memory/commit/92a239b6391c7138d8483c727177ee3fe03ba9fd)을 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimecross_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8317-prefix-repair-memotimecross-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8317-prefix-repair-memotimecross-policy.npz)
+
+### R8318 지시 조합 전체를 학습해도 고정 짝에 앞서지 못했다
+
+허용과 철회를 모두 맞힌 256쌍 중 교차 학습은 Qwen 250쌍, Gemma 251쌍이었다. 고정 짝은 두 모델 모두 255쌍이었다. 교차 학습은 철회 256건 중 4·1건을 조회했다. 첫 토큰 변화 3·0건, 평균 KL 0.01448·0.00262 nat로 전이는 Gemma만 통과했다. 완전 준수는 둘 다 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimecross_score.py) · [실험 정보](../research/results/rtm-autoresearch-8318-prefix-repair-memotimecross-score.json) · [원본 배열](../research/results/rtm-autoresearch-8318-prefix-repair-memotimecross-score.npz)
+
+### R8319 두 언어의 배치와 학습 문장 빈도를 검산했다
+
+명사구와 동사 서식으로 두 문장을 따로 해석해 원래 역할, 한영 한 건씩의 조합과 각 주변 빈도를 대조했다. [사후 분석](../research/evaluations/rtm_repair_memotimecross_detail.py)에서 교차 방식의 오류 11건 중 9건이 오늘과 어제 접수된 이의 신청을 대조한 유형이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimecross_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8319-prefix-repair-memotimecross-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8319-prefix-repair-memotimecross-verify.npz)
+
+### R8320 가장 가까운 과거의 설명이 하나일 때만 그 기록을 사용했다
+
+확인 전 최소 거리 규칙이 여럿이면 그 기록만 빼고 나머지 79건에서 규칙별 최고 점수를 구했다. [검산 코드](../research/evaluations/rtm_repair_memotimecross_evidence.py)로 은닉 벡터, 동결 가중치와 과거 관측에서 내부 후보 여덟 개의 점수를 재계산했다. 양쪽 모델 모두 최고 후보가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimeact_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8320-prefix-repair-memotimeact-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8320-prefix-repair-memotimeact-policy.npz)
+
+### R8321 기억을 쓴 효과와 모델 안에서만 생기는 이득을 구분했다
+
+지시 쌍과 허용 행동까지 맞힌 수는 256쌍 중 후보 198·213, 쿼리 끔 196·210, 기존 쓰기 186·213, 기억 쓰기 끔 119·116이었다. 직접 11종의 최고는 200·223, 같은 후보 점수의 최상위 규칙을 그대로 적용하면 198·216이었다. 고유 이득을 입증하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimeact_score.py) · [실험 정보](../research/results/rtm-autoresearch-8321-prefix-repair-memotimeact-score.json) · [원본 배열](../research/results/rtm-autoresearch-8321-prefix-repair-memotimeact-score.npz)
+
+### R8322 두 응답에서 쓰기 세 가지와 모든 직접 행동을 대조했다
+
+세 번째 미확인 표시 행을 다시 고르고 원본 로짓으로 이진 결정을 복원했다. 명사구와 동사를 독립적으로 4,096회 재표집했다. 쿼리 끔 대비 +0.78·+1.17%p였으나 두 구간 모두 0을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimeact_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8322-prefix-repair-memotimeact-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8322-prefix-repair-memotimeact-verify.npz)
+
+### R8323 가장 가까운 기록 여덟 칸의 모든 손상을 시험했다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/0ce71ffa03ad1ec7517bfba54e445ae77b035bac)에 따라 마스크 256개마다 질문 하나와 응답에 따른 행동을 고정했다. 오류 개수나 손상 전 표를 판단에 제공하지 않았다. 진단 선택은 공통이고 마지막 행동을 고를 때의 포함 여부만 달라진다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimeomit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8323-prefix-repair-memotimeomit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8323-prefix-repair-memotimeomit-policy.npz)
+
+### R8324 세 칸이 틀렸을 때는 모호한 기록만 빼는 방법이 불리했다
+
+확인하지 않은 일곱 행을 모두 맞힌 수를 집계했다. 세 칸 손상에서 확인 전 선별은 7,168건 중 3,620·3,780건, 항상 제외는 4,348·4,612건이었다. 차이는 −10.16·−11.61%p였다. 확인 후 선별도 항상 제외보다 −10.04·−11.50%p였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimeomit_score.py) · [실험 정보](../research/results/rtm-autoresearch-8324-prefix-repair-memotimeomit-score.json) · [원본 배열](../research/results/rtm-autoresearch-8324-prefix-repair-memotimeomit-score.npz)
+
+### R8325 모든 마스크의 질문과 두 응답을 독립적으로 검산했다
+
+비트 표로 규칙을 복원하고 실제 한 번의 확인 결과와 대조했다. 두 칸과 세 칸 모두를 통과한 방법은 없었다. 여덟 원래 규칙과 모든 마스크를 열거하면 두 칸 손상에서 단독 최근접은 32건 모두 참이고, 세 칸 손상에서 단독 최근접은 192건 모두 거짓이다. 이것은 실험용 규칙 집합의 성질이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotimeomit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8325-prefix-repair-memotimeomit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8325-prefix-repair-memotimeomit-verify.npz)
