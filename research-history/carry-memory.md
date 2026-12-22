@@ -10144,6 +10144,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7435-서로-다른-입력-세-개에서-익명-함수-두-가지를-실행했다)에서 입력과 검증 범위를 확인한다.
 
+## R7436 Qwen에서 과거 기록을 별도로 인코딩하고 새 입력에 적용했다
+
+[실험 기록](experience-trust-followup.md#r7436-qwen에서-과거-기록을-별도로-인코딩하고-새-입력에-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R7437 Gemma에서 같은 실행 기록과 새 입력을 적용했다
+
+[실험 기록](experience-trust-followup.md#r7437-gemma에서-같은-실행-기록과-새-입력을-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R7438 새 요청을 두 표시로 읽는 모든 후보와 대조의 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7438-새-요청을-두-표시로-읽는-모든-후보와-대조의-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7441 새 질문을 보기 전에 다시 실행할 과거 기록을 고르는 순위를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7441-새-질문을-보기-전에-다시-실행할-과거-기록을-고르는-순위를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7444 직접 계산이 일치하는 곳에서는 모델을 생략하는 결정을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7444-직접-계산이-일치하는-곳에서는-모델을-생략하는-결정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12975,6 +12995,11 @@ python research/evaluations/rtm_repair_apibalance_policy.py
 python research/evaluations/rtm_repair_apibalance_score.py
 python research/evaluations/rtm_repair_apibalance_verify.py
 python research/evaluations/rtm_repair_apimemo_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_apimemo_run.py qwen "$QWEN_DIR" research/results "$NEW_APIMEMO_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_apimemo_run.py gemma "$GEMMA_DIR" research/results "$NEW_APIMEMO_GEMMA_OUT"
+python research/evaluations/rtm_repair_apimemo_policy.py
+python research/evaluations/rtm_repair_memorecheck_policy.py
+python research/evaluations/rtm_repair_memofallback_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

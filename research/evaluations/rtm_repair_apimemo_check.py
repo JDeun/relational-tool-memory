@@ -103,3 +103,43 @@ def physical(r):
         ],
         dtype=float,
     )
+
+
+def history_tokens(r):
+    """Match every detached source to its displayed span, including the terminating newline."""
+    records = np.asarray(r["records"])
+    if records.ndim != 2 or records.shape[0] != 192 or records.dtype.kind != "i":
+        raise ValueError("Invalid archived records")
+    lengths = _array(r, "recordLengths", (192,))
+    leading = None
+    for item, slot, key in np.ndindex(32, 2, 3):
+        index = 6 * item + 3 * slot + key
+        n = int(lengths[index])
+        if not _WIDTH + 1 < n <= records.shape[1] or np.any(records[index, n:] != -1):
+            raise ValueError("Invalid archive length or padding")
+        source = records[index, :n]
+        if (source < 0).any() or not np.array_equal(
+            source[-_WIDTH - 1 : -1], r["values"][item, slot, key]
+        ):
+            raise ValueError("Mismatched archive values")
+        for row in range(4 * item, 4 * item + 4):
+            a, b, _ = map(int, r["loc"][row])
+            start, end = (a + _WIDTH + 1, b) if slot else (0, a)
+            prompt = r["inputs"][0, row]
+            left = prompt[start:end]
+            cut = n - _WIDTH - 1 - len(left)
+            if (
+                cut < 0
+                or source[-1] != prompt[end + _WIDTH]
+                or not np.array_equal(source[cut : -_WIDTH - 1], left)
+            ):
+                raise ValueError("Unexpected archived context")
+            if not slot and cut:
+                raise ValueError("Unexpected past prefix")
+            if slot:
+                if leading is None:
+                    leading = source[:cut]
+                if not np.array_equal(source[:cut], leading) or not np.array_equal(
+                    prompt[:cut], leading
+                ):
+                    raise ValueError("Changed start tokens")

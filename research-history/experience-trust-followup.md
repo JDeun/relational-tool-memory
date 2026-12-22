@@ -51221,3 +51221,33 @@ R7435의 두 모델을 함께 채점하기 전에 같은 표본에서 수행하�
 주 비교는 모든 곳에서 직접 유사도 차이의 평균으로 답하기, 같은 분기에서 텍스트 예시, 개별 기억만, 평균 차이만, 텍스트와 평균 차이, 기억 없는 모델을 쓰는 여섯 대조다. 모두 동일한 두 기록과 질문, 두 보기 순서의 점수만 허용한다. 결합과 다른 모델 경로는 같은 곳에서만 모델을 호출한 것으로 비용을 따진다. 전부 직접 계산하는 방법은 언어 모델 호출이 필요 없다. 이 방법을 능가해도 계산 예산 면에서 이겼다는 뜻은 아니다.
 
 예측은 직접 계산에서 두 기록이 엇갈리거나 근거가 약할 때 내부 읽기가 평균 직접 계산보다 개선될 수 있으나 문자 경로 대비 이득은 불확실하다는 것이다. 32쌍 단위와 정확한 부호 반전, 한 쌍씩 제외, 두 모델의 열두 비교에 대한 Holm 보정을 R7439와 같이 쓴다. 대조마다 전체 평균 +1%p 이상, 하나씩 제외해도 양수, 양 언어 우세, 보정 단측 확률 0.05 이하를 모두 요구한다. 두 백본 모두에서 모든 비교를 통과해야 고유 이득의 후보로 유지한다. 모형을 부르는 경우의 비율과 각 후보가 평균 직접 계산의 오답을 고치거나 정답을 망친 규모도 보고한다. 이 분석은 독립 재현으로 세지 않는다.
+
+### R7436 Qwen에서 과거 기록을 별도로 인코딩하고 새 입력에 적용했다
+
+GB10에서 과거 입력 둘과 빈칸 및 두 후보 출력을 조합한 192행에 5,784토큰, 25가지 조건과 128개 표시에 334,000토큰을 썼다. 기록 재선택 뒤 로짓 최대 차이 0, 선택 변화 0건이었다. 개입을 끝낸 뒤 일반 질문 24건의 최대 차이는 0, 선택 변화는 0건이었다. 입력 자료와 실행 코드는 [채점 전 실행 버전](https://github.com/JDeun/relational-tool-memory/commit/96460f0f190521f7493cccb02b9811102fc023cf)에 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_apimemo_run.py) · [실험 정보](../research/results/rtm-autoresearch-7436-prefix-repair-apimemo-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7436-prefix-repair-apimemo-qwen.npz)
+
+### R7437 Gemma에서 같은 실행 기록과 새 입력을 적용했다
+
+GB10에서 과거 입력 둘과 빈칸 및 두 후보 출력을 조합한 192행에 5,967토큰, 25가지 조건과 128개 표시에 338,400토큰을 썼다. 기록 재선택 뒤 로짓 최대 차이 0, 선택 변화 0건이었다. 개입을 끝낸 뒤 일반 질문 24건의 최대 차이는 0, 선택 변화는 0건이었다. 입력 자료와 실행 코드는 [채점 전 실행 버전](https://github.com/JDeun/relational-tool-memory/commit/96460f0f190521f7493cccb02b9811102fc023cf)에 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_apimemo_run.py) · [실험 정보](../research/results/rtm-autoresearch-7437-prefix-repair-apimemo-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7437-prefix-repair-apimemo-gemma.npz)
+
+### R7438 새 요청을 두 표시로 읽는 모든 후보와 대조의 선택을 고정했다
+
+표시를 바꾸기 전후의 A와 B 로짓 차이를 빼서 결정했다. 모델마다 한영과 두 규칙을 포함한 128개 판단이며 한 쌍이 통계 단위다. 직접 계산은 첫 기록, 확인 기록, 둘의 평균, 상충한 평균을 구분했다. 개별 인코딩 원본의 토큰도 실제 질문의 인수와 결과 위치에 맞춰 대조했다. 중립은 동일한 답을 서로 반대인 두 규칙에서 평가하므로 평균 50%가 된다.
+
+[계산 코드](../research/evaluations/rtm_repair_apimemo_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7438-prefix-repair-apimemo-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7438-prefix-repair-apimemo-policy.npz)
+
+### R7441 새 질문을 보기 전에 다시 실행할 과거 기록을 고르는 순위를 고정했다
+
+각 연산에서 옛 기록과 확인 기록의 관계 유사도를 저장하고, 관측 가능한 네 조합에 대한 두 모델의 판독과 문자 및 외부 관계 계산을 고정했다. 옛 기록을 무시하면 확인 결과만 제공한다. 재검사에서 틀린 과거를 고른 비율은 선택한 여덟 건을 분모로 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorecheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7441-prefix-repair-memorecheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7441-prefix-repair-memorecheck-policy.npz)
+
+### R7444 직접 계산이 일치하는 곳에서는 모델을 생략하는 결정을 고정했다
+
+두 개의 관측 관계가 서로 다른 보기를 고르거나 하나라도 동점일 때만 모델을 사용한다. 같은 위치에서 내부 결합, 문자, 개별 기억, 평균 차이, 문자와 평균 차이의 결합, 기억 제거를 비교한다. 관측 기록과 두 보기가 같고, 이 단계에서 모델을 추가로 학습하거나 새 호출을 실행하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memofallback_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7444-prefix-repair-memofallback-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7444-prefix-repair-memofallback-policy.npz)

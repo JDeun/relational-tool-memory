@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import numpy as np
 import rtm_repair_apimemo_run as m
 import torch
-from rtm_repair_apimemo_check import physical
+from rtm_repair_apimemo_check import history_tokens, physical
 
 
 class Chars:
@@ -77,3 +77,10 @@ class Run(unittest.TestCase):
         )
         self.assertTrue((r["recordLengths"] > 18).all())
         self.assertFalse(np.array_equal(r["logits"][7], r["logits"][19]))
+
+        history_tokens(r)
+        for row, col in ((0, 1), (3, 2), (5, -2)):
+            r["records"][row, col] += 1
+            with self.assertRaises(ValueError):
+                history_tokens(r)
+            r["records"][row, col] -= 1
