@@ -12568,6 +12568,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8041-추가-확인-후에도-같은-관측에-서로-다른-최적-행동이-남는-지역-정책을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8042 Qwen에 네 슬롯과 출력 대조를 같은 배치로 학습했다
+
+[실험 기록](experience-trust-followup.md#r8042-qwen에-네-슬롯과-출력-대조를-같은-배치로-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R8043 Gemma 11번 블록의 개별 기록과 공동 표현을 학습했다
+
+[실험 기록](experience-trust-followup.md#r8043-gemma-11번-블록의-개별-기록과-공동-표현을-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R8044 남부의 경로와 수량 예측 및 다섯 직접 계산 대조를 채점 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r8044-남부의-경로와-수량-예측-및-다섯-직접-계산-대조를-채점-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8047 과거가 필요하거나 필요 없는 상황의 짝을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8047-과거가-필요하거나-필요-없는-상황의-짝을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16005,6 +16021,10 @@ python research/evaluations/rtm_repair_memolaneblank_policy.py
 python research/evaluations/rtm_repair_memolaneblank_score.py
 python research/evaluations/rtm_repair_memolaneblank_verify.py
 python research/evaluations/rtm_repair_memoquotaact_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoquotaact_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOQUOTAACT_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoquotaact_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOQUOTAACT_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoquotaact_policy.py
+python research/evaluations/rtm_repair_memoquotause_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

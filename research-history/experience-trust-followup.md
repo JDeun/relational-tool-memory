@@ -56311,3 +56311,27 @@ R8041 학습이 진행 중인 상태에서 모델 출력과 채점 결과를 열
 형식 2개와 선호 경로 2개가 만드는 네 묶음 각각에서 ① 현재만으로 충분한 두 상태 각 네 조합 전부 정답, ② 모호한 상태 네 조합 전부 최빈 요청, ③ 두 조건을 모두 만족한 묶음 수를 센다. 모호한 상태는 관측이 같은 두 정책의 예측이 같아야 한다. 같은 과거를 두고 표지만 뒤집을 때와 같은 표지를 두고 과거만 뒤집을 때의 행동 변경 수도 기록한다. 반전한 과거를 쓴 모델 출력은 과거만 다른 원래 행에서 실행한 슬롯 출력과 일치해야 한다. 일치하지 않는 경우 해당 비율과 점수 차이를 남기고 원인을 조사한다.
 
 내부 슬롯과 출력 투영, 각 제거·본문·복원과 직접 계산을 비교한다. 두 모델에서 각각 네 묶음 중 세 묶음 이상이 ③을 통과하고 공개 정보가 동일한 행의 모순과 과거 반전 불일치가 없어야 조건부 과거 사용 근거로 본다. 반전 전후 점수 차이만으로 이 기준을 대신하지 않는다. 북부 빈도표는 네 묶음을 모두 통과하지만 학습형 모델은 표지와 과거의 상호작용에서 실패할 것으로 예상한다. 기존 시험을 재사용하며 독립 표본을 추가하지 않는다.
+
+### R8042 Qwen에 네 슬롯과 출력 대조를 같은 배치로 학습했다
+
+각각 32,960개 파라미터를 북부 자료에서 64단계 학습했다. 내부 기억은 8번 블록 입력에 주입했다. 두 방식의 학습 시간은 각각 27.55초와 11.17초였고 실행 순서는 내부가 먼저였다. 모델 가중치의 변화는 없었고 일반 입력 120건의 비활성 점수와 근거를 되돌린 예측 점수의 최대 차이는 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaact_run.py) · [실험 정보](../research/results/rtm-autoresearch-8042-prefix-repair-memoquotaact-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8042-prefix-repair-memoquotaact-qwen.npz)
+
+### R8043 Gemma 11번 블록의 개별 기록과 공동 표현을 학습했다
+
+두 방식 모두 49,344개 파라미터를 사용했다. 내부 학습 14.88초와 출력 투영 학습 10.08초가 걸렸다. 추론 시간은 조건마다 별도로 저장했다. 일반 입력의 비활성 차이와 근거 재구성 후 점수 차이는 모두 0이었다. 원래 기록을 다시 계산하는 시험이며 장시간 상태를 유지하는 기억 수명은 검사하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaact_run.py) · [실험 정보](../research/results/rtm-autoresearch-8043-prefix-repair-memoquotaact-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8043-prefix-repair-memoquotaact-gemma.npz)
+
+### R8044 남부의 경로와 수량 예측 및 다섯 직접 계산 대조를 채점 전에 고정했다
+
+공개 입력 다섯 열, 북부에 한정된 학습 순서, 두 필드의 허용 어휘별 최대 점수와 실제 예측을 대조했다. 지역 정책의 동일한 관측을 사용한다. 북부의 상대 경로와 수량에 대한 가중 빈도표는 전체 관측, 추가 확인 제외, 과거·표지 제외, 표지 제외와 현재 단독의 다섯 종류다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotaact_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8044-prefix-repair-memoquotaact-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8044-prefix-repair-memoquotaact-policy.npz)
+
+### R8047 과거가 필요하거나 필요 없는 상황의 짝을 고정했다
+
+네 묶음에서 같은 상태의 과거만 반전한 행과 관계 표지만 반전한 행을 고정했다. 한도 6과 7은 같은 관측에 다른 정답이 붙기 때문에 개별 정답 대신 모호할 때 가장 흔한 요청과의 일치를 따로 검사한다. 이 조건부 대조는 R8045의 정답률을 열기 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotause_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8047-prefix-repair-memoquotause-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8047-prefix-repair-memoquotause-policy.npz)
