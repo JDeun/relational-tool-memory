@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memobranchrisk_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8251"
-COMMIT = "COMMIT8251"
+LOCK = "3d6c558ee6185d4d69f541308695820347e90013ebc878657d9bf0917bdb7f56"
+COMMIT = "e1038d36f7c229cdc4f389cf13324f5a2d58b078"
 DEST = p.file(8252, "score")
 
 

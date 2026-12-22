@@ -57877,3 +57877,147 @@ R8230의 평가 정답을 열기 전에 같은 문장과 R8248의 두 환경에�
 쓰기 켬과 끔, 직접 계산 24종 각각에 대해 보류·보고 수용·반대로 해석 세 경로의 나머지 일곱 상황 예측을 본다. 해당 예측 일곱 개가 전부 맞을 사후확률이 가장 높은 경로를 고른다. 최댓값에서 1e−12 이내면 보류, 수용, 반대 순이다. 같은 사후분포에서 가장 가능성 높은 규칙 하나로 일곱 답을 직접 계산하는 대조를 둔다. 동률 허용폭은 같고 첫 규칙을 쓴다. 관측한 보고 비트별 결정을 먼저 고정한 뒤 실제 정답에 따라 통합한다. 실제 확인 예산은 유지하지만 모든 상태와 세 경로의 예측을 미리 읽으므로 R8248보다 계산이 많다. 이 외부 선택기는 오프라인 분석용이다.
 
 일곱 상황 완전 정답률의 기댓값에서 내부 출력의 새 선택 방법이 R8248 여섯 방식 중 최고보다 0.5%p 이상 앞서고 차이의 95% 하한이 양수여야 유용하다. 이 조건에 더해 같은 선택기를 붙인 직접 최고, 사후 최빈 규칙, R8248의 144가지 직접 조합 최고보다 각각 2%p 이상 높고 세 하한이 양수여야 내부 우위다. 시드 825104로 언어별 표현군 여덟 개씩 4,096회 짝 재표집하며 매번 최고를 다시 고른다. 환경별로 두 모델에서 모두 통과해야 공통 효과다. 충돌 보고의 일부를 보류하면서 개선될 수 있지만 같은 분포를 직접 읽는 방식까지 넘기기는 어려울 것으로 예상한다. 새 표본의 독립 반복으로 세지 않는다.
+
+### R8230 새 문장 128개에 관계 선택을 따로 학습하는 비교를 고정했다
+
+한국어와 영어 각각 여덟 표현군에 여덟 규칙을 적용했다. 학습 자료와 새 문장을 구분하고 확인하지 않은 일곱 학습 정답으로만 관계를 찾았다. 한 문장마다 여덟 상태 중 하나를 확인한다. 여섯 실험이 같은 관측을 쓰며, [방법과 표](../docs/choosing-and-using.md)에 결과를 모았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomentor_data.py) · [실험 정보](../research/results/rtm-autoresearch-8230-prefix-repair-memomentor-data.json) · [원본 배열](../research/results/rtm-autoresearch-8230-prefix-repair-memomentor-data.npz)
+
+### R8231 Qwen의 관계 학습과 기존 가중치를 같은 문장에서 비교했다
+
+GB10에서 동결한 Qwen3.5-0.8B-Base의 블록 인덱스 8 직전과 출력단에 각각 매개변수 32,938개를 학습했다. 내부 학습 112.86초, 출력단 학습 41.83초가 걸렸다. R8216의 가중치로도 새 문장에 답했다. 전체 수집은 548.62초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomentor_run.py) · [실험 정보](../research/results/rtm-autoresearch-8231-prefix-repair-memomentor-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8231-prefix-repair-memomentor-qwen.npz)
+
+### R8232 Gemma의 두 응답과 여덟 후보 점수를 저장했다
+
+Gemma 4 E2B의 블록 인덱스 11 직전과 출력단에 각각 매개변수 49,322개를 학습했다. 내부 53.53초, 출력단 40.34초였다. R8217의 가중치, 확인 제거, 반대 응답과 복원도 같은 입력에서 계산했다. 전체 수집은 501.40초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomentor_run.py) · [실험 정보](../research/results/rtm-autoresearch-8232-prefix-repair-memomentor-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8232-prefix-repair-memomentor-gemma.npz)
+
+### R8233 실제 도구 응답을 보기 전에 두 분기의 예측을 묶었다
+
+기존 가중치와 초기값, 확인 행 제외, 후보 점수와 응답에 따른 차이를 검사했다. 첫 배열 변환에서 상태와 응답 축 순서가 잘못된 것을 채점 전에 발견해 변환을 고쳤다. GPU 기록은 유지했다. 여섯 정책과 예측을 모두 [같은 커밋](https://github.com/JDeun/relational-tool-memory/commit/e1038d36f7c229cdc4f389cf13324f5a2d58b078)으로 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomentor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8233-prefix-repair-memomentor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8233-prefix-repair-memomentor-policy.npz)
+
+### R8234 관계 선택을 학습하자 두 모델 모두 더 많은 문장을 맞혔다
+
+같은 평가 문장 128개에서 일곱 상황 모두 정답인 문장이 이전 내부 대비 Qwen 1개에서 26개, Gemma 4개에서 96개로 늘었다. 일곱 번 모두 맞는 관계가 1위인 문장도 16개씩에서 94개와 97개로 늘었다. 확인으로 14개와 33개를 살렸고 잃은 문장은 없었다. 직접 최근접 104개와 111개에는 못 미쳤다. 같은 입력에 대한 관계 선택과 행동 개선은 통과했고 내부 우위는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomentor_score.py) · [실험 정보](../research/results/rtm-autoresearch-8234-prefix-repair-memomentor-score.json) · [원본 배열](../research/results/rtm-autoresearch-8234-prefix-repair-memomentor-score.npz)
+
+### R8235 문장별 선택과 행동이 갈리는 지점을 다시 계산했다
+
+Qwen은 일곱 관계를 모두 옳게 고르고도 68문장에서 행동을 하나 이상 틀렸다. Gemma는 한 문장이다. 별도 규칙표에서 확인 행을 뺀 정답으로 관계를 재구성했다. 비활성 일반 문장과 복원 로짓은 일치했다. 강제로 무관한 기록을 썼을 때는 첫 토큰 1위가 120개 중 2개와 4개 바뀌어 기준을 넘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomentor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8235-prefix-repair-memomentor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8235-prefix-repair-memomentor-verify.npz)
+
+### R8236 모델이 고른 후보로 바로 답하는 두 방법을 고정했다
+
+각 행에서 최고 후보를 적용하거나 여덟 후보의 예측을 점수에 따라 평균한다. 여섯 가지 입력 조건의 두 판독 방식을 고정했다. 모델이 낸 점수를 쓰는 직접 계산이므로 모델 없이 사례를 검색하는 대조와 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoruleview_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8236-prefix-repair-memoruleview-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8236-prefix-repair-memoruleview-policy.npz)
+
+### R8237 Qwen은 관계를 고른 뒤 답으로 옮기는 과정에서 많이 잃었다
+
+최고 후보로 직접 답하면 Qwen 94개, Gemma 97개였다. 내부 실제 답보다 68개와 1개 많다. 판독 손실 기준은 Qwen에서만 통과했다. 두 모델 모두 기존 내부의 최고 후보 판독 16개보다 개선됐다. 문장 질의 항을 끄고 최고 후보를 읽으면 103개와 110개로 더 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoruleview_score.py) · [실험 정보](../research/results/rtm-autoresearch-8237-prefix-repair-memoruleview-score.json) · [원본 배열](../research/results/rtm-autoresearch-8237-prefix-repair-memoruleview-score.npz)
+
+### R8238 후보별 부호와 완전 정답 구간을 독립 구현으로 확인했다
+
+최고 후보와 가중 평균의 예측, 동점 처리와 직접 계산 최고 재선택을 다시 계산했다. 최고 후보 판독과 실제 내부 답의 차이 95% 구간은 Qwen +45.31~+60.16%p, Gemma 0~+2.34%p였다. 내부 질의의 고유 이득은 두 모델 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoruleview_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8238-prefix-repair-memoruleview-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8238-prefix-repair-memoruleview-verify.npz)
+
+### R8239 질의 위치를 맞추고 마지막 한 토큰만 바꾸는 실험을 고정했다
+
+R8230과 같은 입력을 썼다. 모델 깊이의 약 3분의 1에서 질의한 뒤 네 벡터를 합쳐 마지막 토큰 한 곳에만 쓴다. 같은 위치에서 질의하고 출력단에서만 쓰는 대조도 각각 학습했다. 쓰는 위치의 원래 RMS에 0.3을 곱해 변화량을 조정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoplaceone_data.py) · [실험 정보](../research/results/rtm-autoresearch-8239-prefix-repair-memoplaceone-data.json) · [원본 배열](../research/results/rtm-autoresearch-8239-prefix-repair-memoplaceone-data.npz)
+
+### R8240 Qwen에서 쓰기 전 표현과 두 위치의 출력을 수집했다
+
+기존 네 위치 내부와 쓰기 끔 결과는 R8231에서 가져왔다. 학습과 평가의 토큰, 초기값과 가중치 식별값을 대조했다. 내부 학습 113.50초, 출력단 41.97초였다. 13개 평가 경로와 일반 문장까지 전체 478.82초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoplaceone_run.py) · [실험 정보](../research/results/rtm-autoresearch-8240-prefix-repair-memoplaceone-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8240-prefix-repair-memoplaceone-qwen.npz)
+
+### R8241 Gemma에서 같은 질의 위치를 사용한 출력을 수집했다
+
+R8232와 토큰, 가중치와 초기값을 대조했다. 내부 학습 53.71초, 출력단 학습 40.94초였다. 학습과 평가 각 1,024행과 일반 문장 120개의 쓰기 전 표현을 저장했다. 전체 수집은 432.09초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoplaceone_run.py) · [실험 정보](../research/results/rtm-autoresearch-8241-prefix-repair-memoplaceone-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8241-prefix-repair-memoplaceone-gemma.npz)
+
+### R8242 두 쓰기 위치에서 변경 전 질의가 같은지 검증했다
+
+두 응답과 두 쓰기 방식의 변경 전 표현을 대조하고, 그 표현과 학습된 가중치로 후보 점수를 다시 만들었다. 두 위치의 쿼리 입력은 같지만 학습된 가중치는 다르다. 같은 상태의 최고 후보로 직접 답하는 비교까지 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoplaceone_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8242-prefix-repair-memoplaceone-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8242-prefix-repair-memoplaceone-policy.npz)
+
+### R8243 한 위치로 모으면 Qwen은 크게 개선됐고 Gemma는 개선되지 않았다
+
+완전 정답은 Qwen 26개에서 95개, Gemma 96개에서 94개가 됐다. 같은 시점에 질의한 출력단은 94개와 95개다. 최고 후보만 읽으면 둘 다 97개였다. 확인 생략 70개와 67개, 반대 응답 3개와 6개에 비해 올바른 확인의 효과가 컸다. 문장 질의 항을 끄면 99개와 105개였고 직접 최근접은 104개와 111개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoplaceone_score.py) · [실험 정보](../research/results/rtm-autoresearch-8243-prefix-repair-memoplaceone-score.json) · [원본 배열](../research/results/rtm-autoresearch-8243-prefix-repair-memoplaceone-score.npz)
+
+### R8244 쓰기 위치와 정보 활용의 차이를 따로 검산했다
+
+네 위치 대비 한 위치의 차이 95% 구간은 Qwen +45.31~+61.72%p, Gemma −3.91~0%p였다. 두 모델 모두 과거 유사도 및 확인 활용과 정정 기준을 통과했다. 복원 후 두 행동 로짓은 같았다. 직접 최고와의 격차는 각각 −7.03%p와 −13.28%p였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoplaceone_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8244-prefix-repair-memoplaceone-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8244-prefix-repair-memoplaceone-verify.npz)
+
+### R8245 일반 문장에서 기억 쓰기를 피하는 문턱을 정했다
+
+학습 표현군을 하나씩 뺀 평균과의 코사인 유사도 최솟값을 사용했다. 두 백본의 표현 길이가 달라 채점 전 묶음 저장이 실패했다. 학습 중심 벡터를 모델별로 분리해 저장하고 길이가 다른 합성 테스트를 추가했다. 원본과 계산법은 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowritescope_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8245-prefix-repair-memowritescope-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8245-prefix-repair-memowritescope-policy.npz)
+
+### R8246 일반 문장 간섭은 사라졌으나 필요한 쓰기도 줄었다
+
+일반 문장 120개에서 쓰기를 모두 막아 첫 토큰 변화와 평균 KL은 두 모델 모두 0이었다. 평가 대상 도구 896행에서 쓰기를 허용한 수는 817개와 882개로 필요한 888개에 미달했다. Qwen의 완전 정답이 95개에서 87개로 줄었다. Gemma는 94개를 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowritescope_score.py) · [실험 정보](../research/results/rtm-autoresearch-8246-prefix-repair-memowritescope-score.json) · [원본 배열](../research/results/rtm-autoresearch-8246-prefix-repair-memowritescope-score.npz)
+
+### R8247 표현군 제외와 두 경로의 결합을 다시 계산했다
+
+모델별 중심, 문턱, 도구 문장별 행동과 일반 문장 통계를 대조했다. 두 모델 모두 일반 문장 기준만 통과했다. 도구 접미부가 없는 일반 문장으로 한 오프라인 재구성이므로, 같은 형식의 무관한 요청을 구별하는지는 알 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowritescope_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8247-prefix-repair-memowritescope-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8247-prefix-repair-memowritescope-verify.npz)
+
+### R8248 경험과 보고가 충돌할 때 쓸 여섯 가지 판단을 고정했다
+
+확인하지 않은 진단 행 하나에서 응답별 최고 후보의 점수 차이를 읽었다. 과거 세 번과 현재 한 번의 출처 점검으로 계산한 근거와 비교해 수용, 반대로 해석, 보류를 정했다. 문턱 축소와 출처만 보는 방식 등을 포함해 같은 배정을 26가지 판독에 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselectreport_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8248-prefix-repair-memoselectreport-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8248-prefix-repair-memoselectreport-policy.npz)
+
+### R8249 틀릴 수 있는 보고를 무조건 따를 때보다 나았지만 단순 기준을 넘지 못했다
+
+출처 전환이 2%일 때 점수 차이 방식의 기대 완전 정답률은 Qwen 66.01%, Gemma 63.22%다. 50%일 때 63.36%와 60.08%였다. 늘 따르기는 38.28%와 39.06%였다. 두 환경에서 모두 출처 확률만 사용한 방식과의 차이 구간이 0을 포함했다. 선택적 확인과 내부 우위 기준 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselectreport_score.py) · [실험 정보](../research/results/rtm-autoresearch-8249-prefix-repair-memoselectreport-score.json) · [원본 배열](../research/results/rtm-autoresearch-8249-prefix-repair-memoselectreport-score.npz)
+
+### R8250 점검 순서와 보고 오류를 열거해 여섯 정책을 대조했다
+
+진단 행에서만 점수 차이를 다시 만들고 응답 없는 계산이 두 분기에서 같은지 확인했다. 출처가 바뀔 확률이 2%에서 50%로 커지면 점수 차이 기준의 보류율이 Qwen 32.11%에서 40.63%, Gemma 48.34%에서 56.25%로 늘었다. 보류 자체는 성공을 뜻하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoselectreport_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8250-prefix-repair-memoselectreport-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8250-prefix-repair-memoselectreport-verify.npz)
+
+### R8251 일곱 예측을 함께 보고 보고값별로 경로를 골랐다
+
+보고 전 여덟 후보의 비중과 출처 모형으로 보고 0과 1 각각에 대한 사후분포를 구했다. 판독기별로 일곱 답을 전부 맞힐 확률이 높은 경로를 고정했다. 보류를 먼저 선택하는 동률 기준을 적용했다. 같은 분포의 최빈 규칙도 직접 읽었다. 모든 상태와 세 경로를 미리 보는 오프라인 조건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobranchrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8251-prefix-repair-memobranchrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8251-prefix-repair-memobranchrisk-policy.npz)
+
+### R8252 보고별 선택의 이득은 한 모델의 한 조건에만 나타났다
+
+출처 전환 50%의 Qwen에서 이전 여섯 내부 방식 최고보다 1.125%p 개선됐다. 차이 95% 구간은 약 +0.016~+1.969%p였다. 같은 선택기를 붙인 직접 최고 67.64%보다 낮은 64.48%였다. 나머지 세 조합은 유용성 기준 미달이다. 어느 조합도 내부 우위 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobranchrisk_score.py) · [실험 정보](../research/results/rtm-autoresearch-8252-prefix-repair-memobranchrisk-score.json) · [원본 배열](../research/results/rtm-autoresearch-8252-prefix-repair-memobranchrisk-score.npz)
+
+### R8253 선택 경로와 최빈 규칙 및 직접 대조까지 독립적으로 재현했다
+
+점검과 보고의 결합 확률, 후보 분포와 동률 선택을 대조하고 177개 결과 열을 다시 계산했다. R8249의 내부 6개와 직접 144개 기준을 재현했다. 24단계에서 저장한 GPU 원본 네 건을 검사하고 나머지 20단계를 다시 계산했다. 관련 테스트 90건과 R6879 이후 1,375쌍의 원본 및 메타데이터 해시 검사가 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memobranchrisk_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8253-prefix-repair-memobranchrisk-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8253-prefix-repair-memobranchrisk-verify.npz)

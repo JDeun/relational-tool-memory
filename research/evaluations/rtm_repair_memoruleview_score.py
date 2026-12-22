@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memoruleview_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8236"
-COMMIT = "COMMIT8236"
+LOCK = "b8426c3c3668fafeb0fddcfb3ab35e2f828e887cde6bd16e9e48a7fb778b8ecc"
+COMMIT = "e1038d36f7c229cdc4f389cf13324f5a2d58b078"
 DEST = p.file(8237, "score")
 
 

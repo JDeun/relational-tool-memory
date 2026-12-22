@@ -7,8 +7,8 @@ from rtm_repair_memomentor_metrics import interference, metrics
 from rtm_repair_memomentor_routing import routing
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8242"
-COMMIT = "COMMIT8242"
+LOCK = "57cde65b7b4c4c50f0bd26abb25817d83c20d403f7bc0c470a559513a063727c"
+COMMIT = "e1038d36f7c229cdc4f389cf13324f5a2d58b078"
 DEST = p.file(8243, "score")
 
 

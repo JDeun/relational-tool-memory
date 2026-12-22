@@ -4,8 +4,8 @@ import numpy as np
 import rtm_repair_memowritescope_policy as p
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8245"
-COMMIT = "COMMIT8245"
+LOCK = "6629fd83144b75ea8d5cd8f97372077f4897c1a1342f826bb857aa9a80ca018c"
+COMMIT = "e1038d36f7c229cdc4f389cf13324f5a2d58b078"
 DEST = p.file(8246, "score")
 
 

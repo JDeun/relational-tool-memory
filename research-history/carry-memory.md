@@ -13320,6 +13320,102 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8229-출처-전환과-점검-기록의-모든-경우를-독립적으로-열거했다)에서 입력과 검증 범위를 확인한다.
 
+## R8230 새 문장 128개에 관계 선택을 따로 학습하는 비교를 고정했다
+
+[실험 기록](experience-trust-followup.md#r8230-새-문장-128개에-관계-선택을-따로-학습하는-비교를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8231 Qwen의 관계 학습과 기존 가중치를 같은 문장에서 비교했다
+
+[실험 기록](experience-trust-followup.md#r8231-qwen의-관계-학습과-기존-가중치를-같은-문장에서-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R8232 Gemma의 두 응답과 여덟 후보 점수를 저장했다
+
+[실험 기록](experience-trust-followup.md#r8232-gemma의-두-응답과-여덟-후보-점수를-저장했다)에서 입력과 검증 범위를 확인한다.
+
+## R8233 실제 도구 응답을 보기 전에 두 분기의 예측을 묶었다
+
+[실험 기록](experience-trust-followup.md#r8233-실제-도구-응답을-보기-전에-두-분기의-예측을-묶었다)에서 입력과 검증 범위를 확인한다.
+
+## R8234 관계 선택을 학습하자 두 모델 모두 더 많은 문장을 맞혔다
+
+[실험 기록](experience-trust-followup.md#r8234-관계-선택을-학습하자-두-모델-모두-더-많은-문장을-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R8235 문장별 선택과 행동이 갈리는 지점을 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r8235-문장별-선택과-행동이-갈리는-지점을-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8236 모델이 고른 후보로 바로 답하는 두 방법을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8236-모델이-고른-후보로-바로-답하는-두-방법을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8237 Qwen은 관계를 고른 뒤 답으로 옮기는 과정에서 많이 잃었다
+
+[실험 기록](experience-trust-followup.md#r8237-qwen은-관계를-고른-뒤-답으로-옮기는-과정에서-많이-잃었다)에서 입력과 검증 범위를 확인한다.
+
+## R8238 후보별 부호와 완전 정답 구간을 독립 구현으로 확인했다
+
+[실험 기록](experience-trust-followup.md#r8238-후보별-부호와-완전-정답-구간을-독립-구현으로-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R8239 질의 위치를 맞추고 마지막 한 토큰만 바꾸는 실험을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8239-질의-위치를-맞추고-마지막-한-토큰만-바꾸는-실험을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8240 Qwen에서 쓰기 전 표현과 두 위치의 출력을 수집했다
+
+[실험 기록](experience-trust-followup.md#r8240-qwen에서-쓰기-전-표현과-두-위치의-출력을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R8241 Gemma에서 같은 질의 위치를 사용한 출력을 수집했다
+
+[실험 기록](experience-trust-followup.md#r8241-gemma에서-같은-질의-위치를-사용한-출력을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R8242 두 쓰기 위치에서 변경 전 질의가 같은지 검증했다
+
+[실험 기록](experience-trust-followup.md#r8242-두-쓰기-위치에서-변경-전-질의가-같은지-검증했다)에서 입력과 검증 범위를 확인한다.
+
+## R8243 한 위치로 모으면 Qwen은 크게 개선됐고 Gemma는 개선되지 않았다
+
+[실험 기록](experience-trust-followup.md#r8243-한-위치로-모으면-qwen은-크게-개선됐고-gemma는-개선되지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R8244 쓰기 위치와 정보 활용의 차이를 따로 검산했다
+
+[실험 기록](experience-trust-followup.md#r8244-쓰기-위치와-정보-활용의-차이를-따로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8245 일반 문장에서 기억 쓰기를 피하는 문턱을 정했다
+
+[실험 기록](experience-trust-followup.md#r8245-일반-문장에서-기억-쓰기를-피하는-문턱을-정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8246 일반 문장 간섭은 사라졌으나 필요한 쓰기도 줄었다
+
+[실험 기록](experience-trust-followup.md#r8246-일반-문장-간섭은-사라졌으나-필요한-쓰기도-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R8247 표현군 제외와 두 경로의 결합을 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r8247-표현군-제외와-두-경로의-결합을-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8248 경험과 보고가 충돌할 때 쓸 여섯 가지 판단을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8248-경험과-보고가-충돌할-때-쓸-여섯-가지-판단을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8249 틀릴 수 있는 보고를 무조건 따를 때보다 나았지만 단순 기준을 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8249-틀릴-수-있는-보고를-무조건-따를-때보다-나았지만-단순-기준을-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8250 점검 순서와 보고 오류를 열거해 여섯 정책을 대조했다
+
+[실험 기록](experience-trust-followup.md#r8250-점검-순서와-보고-오류를-열거해-여섯-정책을-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R8251 일곱 예측을 함께 보고 보고값별로 경로를 골랐다
+
+[실험 기록](experience-trust-followup.md#r8251-일곱-예측을-함께-보고-보고값별로-경로를-골랐다)에서 입력과 검증 범위를 확인한다.
+
+## R8252 보고별 선택의 이득은 한 모델의 한 조건에만 나타났다
+
+[실험 기록](experience-trust-followup.md#r8252-보고별-선택의-이득은-한-모델의-한-조건에만-나타났다)에서 입력과 검증 범위를 확인한다.
+
+## R8253 선택 경로와 최빈 규칙 및 직접 대조까지 독립적으로 재현했다
+
+[실험 기록](experience-trust-followup.md#r8253-선택-경로와-최빈-규칙-및-직접-대조까지-독립적으로-재현했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -16945,6 +17041,30 @@ python research/evaluations/rtm_repair_memotutor_verify.py
 python research/evaluations/rtm_repair_memofreshaudit_policy.py
 python research/evaluations/rtm_repair_memofreshaudit_score.py
 python research/evaluations/rtm_repair_memofreshaudit_verify.py
+python research/evaluations/rtm_repair_memomentor_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memomentor_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOMENTOR_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memomentor_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOMENTOR_GEMMA_OUT"
+python research/evaluations/rtm_repair_memomentor_policy.py
+python research/evaluations/rtm_repair_memomentor_score.py
+python research/evaluations/rtm_repair_memomentor_verify.py
+python research/evaluations/rtm_repair_memoruleview_policy.py
+python research/evaluations/rtm_repair_memoruleview_score.py
+python research/evaluations/rtm_repair_memoruleview_verify.py
+python research/evaluations/rtm_repair_memoplaceone_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoplaceone_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOPLACEONE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memoplaceone_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPLACEONE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memoplaceone_policy.py
+python research/evaluations/rtm_repair_memoplaceone_score.py
+python research/evaluations/rtm_repair_memoplaceone_verify.py
+python research/evaluations/rtm_repair_memowritescope_policy.py
+python research/evaluations/rtm_repair_memowritescope_score.py
+python research/evaluations/rtm_repair_memowritescope_verify.py
+python research/evaluations/rtm_repair_memoselectreport_policy.py
+python research/evaluations/rtm_repair_memoselectreport_score.py
+python research/evaluations/rtm_repair_memoselectreport_verify.py
+python research/evaluations/rtm_repair_memobranchrisk_policy.py
+python research/evaluations/rtm_repair_memobranchrisk_score.py
+python research/evaluations/rtm_repair_memobranchrisk_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
