@@ -9880,6 +9880,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7369-이름과-입력이-같은-도구에-두-가지-가능한-작동-규칙을-준비했다)에서 입력과 검증 범위를 확인한다.
 
+## R7370 Qwen에서 새 출력 예측과 과거 표기 변경을 실행했다
+
+[실험 기록](experience-trust-followup.md#r7370-qwen에서-새-출력-예측과-과거-표기-변경을-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R7371 Gemma에서도 같은 입력과 비교 조건으로 예측을 수집했다
+
+[실험 기록](experience-trust-followup.md#r7371-gemma에서도-같은-입력과-비교-조건으로-예측을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R7372 두 세계의 예측과 직접 계산 246개를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7372-두-세계의-예측과-직접-계산-246개를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7375 열여섯 묶음 중 정확히 여덟 곳을 확인하는 확률을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7375-열여섯-묶음-중-정확히-여덟-곳을-확인하는-확률을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7378 두 신뢰도 가설과 연산 간 반복 검사 일치에 따른 정정을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7378-두-신뢰도-가설과-연산-간-반복-검사-일치에-따른-정정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7381 두 번 검사해도 같은 분포를 만드는 조건과 세 번째 검사를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7381-두-번-검사해도-같은-분포를-만드는-조건과-세-번째-검사를-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12645,6 +12669,12 @@ python research/evaluations/rtm_repair_ruletransfer_policy.py
 python research/evaluations/rtm_repair_ruletransfer_score.py
 python research/evaluations/rtm_repair_ruletransfer_verify.py
 python research/evaluations/rtm_repair_forward_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_forward_run.py qwen "$QWEN_DIR" research/results "$NEW_FORWARD_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_forward_run.py gemma "$GEMMA_DIR" research/results "$NEW_FORWARD_GEMMA_OUT"
+python research/evaluations/rtm_repair_forward_policy.py
+python research/evaluations/rtm_repair_forwardhalf_policy.py
+python research/evaluations/rtm_repair_forwardsource_policy.py
+python research/evaluations/rtm_repair_forwardthird_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

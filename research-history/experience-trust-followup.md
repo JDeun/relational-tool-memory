@@ -50659,3 +50659,39 @@ R7378의 첫 관측에서 두 환경은 구분할 수 없다. 반복 오류가 �
 모델의 현재 쌍을 빼고 다른 3개 또는 4개 묶음에서 두 번째와 세 번째 응답이 같은 규칙을 지지했는지를 센다. 두 번의 추가 확인 사이에 불일치할 확률 2q(1−q)(1−c²)을 써서 높은 우도의 환경을 고른다. 동률은 반반이다. 가능한 두 분포를 미리 알고 실제 환경 번호는 모르는 설정이다. 8쌍에 한 번씩 주는 대조는 관측 우도가 같을 때 균등 혼합이다. 첫 검사에 대한 정정과 내부 예측, 직접 대조는 R7378을 따른다. 이 비교는 현재 도구의 추가 응답을 직접 정답으로 쓰는 최적화까지 포함하지 않는다.
 
 두 모델에서 4쌍에 두 번씩 주는 방법이 두 환경 평균에서 균등 혼합과 고정 방식 각각보다 1%p 이상 우세하고 한 연산 쌍씩 채점에서 빼도 우세하며 출처를 맞힐 확률이 평균 55% 이상이면 주 기준을 통과한다. 개별 환경에서는 한쪽으로 치우칠 수 있다. 내부 고유 이득은 같은 정보의 직접 계산보다 평균 1%p, 미사용보다 3%p 앞서고 각 쌍 제외 시 양수여야 한다. 불일치 가능성이 낮아 작은 개선만 예상한다. 추가 스트레스에서는 두 검사가 하나의 복사 선택을 공유한다. 이 경우 두 추가 검사끼리의 불일치율도 같아져 해당 정책의 이득이 사라질 것으로 예측한다.
+
+### R7370 Qwen에서 새 출력 예측과 과거 표기 변경을 실행했다
+
+블록 12 입력에서 개별 기록을 읽고 블록 22 입력에 썼다. 블록 번호는 0부터 센다. 31조건 7,936행 2349056토큰에 더해 과거 192행, 개입 전후 일반 질의 48행, 차단과 강제 재사용 등을 확인하는 72행을 수집했다. 전체 실행 시간은 약 530초다. 규칙 신호와 사례·관계 기억을 결합해 마지막에서 두 번째 블록에 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_forward_run.py) · [실험 정보](../research/results/rtm-autoresearch-7370-prefix-repair-forward-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7370-prefix-repair-forward-qwen.npz)
+
+### R7371 Gemma에서도 같은 입력과 비교 조건으로 예측을 수집했다
+
+블록 14와 33에서 같은 방식으로 시험했다. 도구 질의는 7,936행 2364928토큰이며 추가 행 수는 Qwen과 같다. 두 모델에서 추가 일반 질의 72행의 토큰 수는 liveTokens 합의 세 배다. 전체 실행 시간은 약 524초다. 로컬로 옮긴 메타데이터와 원본의 해시를 GB10과 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_forward_run.py) · [실험 정보](../research/results/rtm-autoresearch-7371-prefix-repair-forward-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7371-prefix-repair-forward-gemma.npz)
+
+### R7372 두 세계의 예측과 직접 계산 246개를 고정했다
+
+첫 세계에 대한 네 표기 상태와 관측한 응답에 따른 두 경로를 별도로 저장했다. 계산 코드가 현재 세계와 정답 열을 사용하지 않는지 확인했다. 검사로 가능해진 규칙만 따르는 직접 대조를 기존 245개에 더했다. 모든 직접 대조는 내부 쓰기 이후의 로짓 없이 결정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_forward_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7372-prefix-repair-forward-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7372-prefix-repair-forward-policy.npz)
+
+### R7375 열여섯 묶음 중 정확히 여덟 곳을 확인하는 확률을 고정했다
+
+단조 표와 과거 두 관측을 모두 설명하는 규칙의 존재 여부로 불일치를 검출한다. 다른 열다섯 묶음의 불일치 수가 0부터 15일 때 세 정책의 검사 포함 확률을 저장했다. 어떤 과거 구성에도 배정은 정확히 여덟 곳이다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardhalf_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7375-prefix-repair-forwardhalf-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7375-prefix-repair-forwardhalf-policy.npz)
+
+### R7378 두 신뢰도 가설과 연산 간 반복 검사 일치에 따른 정정을 고정했다
+
+두 가설에서 한 번의 검사로 보이는 여덟 가지 조합의 확률은 같다. 새 비정렬 입력을 골라 서로 다른 두 번째 검사를 실행했다. 과거 후보와 두 검사에서 같은 규칙을 지지하는지 확인하고 다른 일곱 연산 중 몇 곳에서 일치하느냐에 따른 정정 기준을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardsource_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7378-prefix-repair-forwardsource-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7378-prefix-repair-forwardsource-policy.npz)
+
+### R7381 두 번 검사해도 같은 분포를 만드는 조건과 세 번째 검사를 고정했다
+
+첫 검사와 뒤이은 검사가 같은 오류를 물려받을 수 있도록 설정했다. 두 신뢰도 가설에서 과거와 두 검사로 얻는 열여섯 관측의 확률이 각각 같은지 분수로 확인했다. 세 번째로 다른 비정렬 입력에서 실행한 원본과 연산 세 쌍 또는 네 쌍의 검사 일치 수에 따른 결정을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_forwardthird_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7381-prefix-repair-forwardthird-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7381-prefix-repair-forwardthird-policy.npz)
