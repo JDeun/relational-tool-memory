@@ -4,8 +4,8 @@ import rtm_repair_memodrifttrust_policy as p
 from rtm_repair_memodrifttrust_metrics import evaluate
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK8116"
-COMMIT = "COMMIT8116"
+LOCK = "47b2ec78f1c672043013c941bfa5df85c6f786fc5dd5de67ae168a6561a12a5a"
+COMMIT = "a467d03672fa125b7ddd98eec9710d74a9f74f8a"
 DEST = p.file(8117, "score")
 
 

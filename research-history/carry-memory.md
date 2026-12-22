@@ -12856,9 +12856,9 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8112-관측-이력만으로-두-서비스와-원인의-16개-조합을-추적해-재검산했다)에서 입력과 검증 범위를 확인한다.
 
-## R8114 원본 대조로 오류를 줄였으나 최신 위치 확인과 차이가 없었다
+## R8114 원본 대조로 오류를 줄였으나 최신 기록 확인을 앞서지 못했다
 
-[실험 기록](experience-trust-followup.md#r8114-원본-대조로-오류를-줄였으나-최신-위치-확인과-차이가-없었다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r8114-원본-대조로-오류를-줄였으나-최신-기록-확인을-앞서지-못했다)에서 입력과 검증 범위를 확인한다.
 
 ## R8115 실제 비트열을 열거하고 선택한 원본 하나로만 조건화해 재검산했다
 
@@ -12867,6 +12867,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R8116 도중에 신뢰도 표지의 의미가 뒤집히는 조건과 고정된 조건을 구분했다
 
 [실험 기록](experience-trust-followup.md#r8116-도중에-신뢰도-표지의-의미가-뒤집히는-조건과-고정된-조건을-구분했다)에서 입력과 검증 범위를 확인한다.
+
+## R8117 신뢰도 해석이 바뀌면 적응 방식은 최신 관측을 일부 거부했지만 사전 기준에 미달했다
+
+[실험 기록](experience-trust-followup.md#r8117-신뢰도-해석이-바뀌면-적응-방식은-최신-관측을-일부-거부했지만-사전-기준에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R8118 원본 대조 직전까지만 이용한 상태 예측을 별도 전이행렬로 검산했다
+
+[실험 기록](experience-trust-followup.md#r8118-원본-대조-직전까지만-이용한-상태-예측을-별도-전이행렬로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8119 두 상태 추정에 맞춰 요청을 함께 읽는 방식을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8119-두-상태-추정에-맞춰-요청을-함께-읽는-방식을-고정했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -16380,6 +16392,9 @@ python research/evaluations/rtm_repair_memodriftprobe_verify.py
 python research/evaluations/rtm_repair_memodriftreview_score.py
 python research/evaluations/rtm_repair_memodriftreview_verify.py
 python research/evaluations/rtm_repair_memodrifttrust_policy.py
+python research/evaluations/rtm_repair_memodrifttrust_score.py
+python research/evaluations/rtm_repair_memodrifttrust_verify.py
+python research/evaluations/rtm_repair_memodriftjoint_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

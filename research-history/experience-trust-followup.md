@@ -56874,7 +56874,7 @@ R8111에서는 두 방식 모두 관측한 비트를 무시한 적이 없었다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodriftprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8112-prefix-repair-memodriftprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8112-prefix-repair-memodriftprobe-verify.npz)
 
-### R8114 원본 대조로 오류를 줄였으나 최신 위치 확인과 차이가 없었다
+### R8114 원본 대조로 오류를 줄였으나 최신 기록 확인을 앞서지 못했다
 
 두 서비스 상태를 함께 맞힌 경로는 1,024개 중 미확인 603, 기대값 선택 665, 최신 668, 공시 오류율 660, 무작위 623개다. 마지막 위치를 고른 경우가 898개였다. 최강 동일 예산 대조보다 3개 낮아 위치 선택 우위 기준을 통과하지 못했다.
 
@@ -56899,3 +56899,21 @@ R8108은 두 기록 변화가 같을 때 128개를 전부 맞혔고 다를 때 �
 R8104의 서비스 32쌍과 점수를 다시 사용하므로 네 변화 조건의 성공 쌍 비교는 개발용이다. 시험용으로 시드 811901의 독립 경로를 128개 만든다. R8110의 생성 과정에서 원인 재추출 확률을 1/8에서 1/4, 변화 마스크를 균등 추출할 확률을 1/4에서 1/8, 관측 오류율을 1/8에서 3/16으로 바꾼다. 선택기와 확률 계산은 R8110 가정 그대로 둔다. 교대 및 능동 확인을 같은 방식으로 다시 실행하며 능동 확인 직후의 추정 상태만 주 판정에 쓴다. 이전 출력의 조합으로 추정 상태에서의 결정을 얻는다. 새로운 것은 변화 경로이며 문장이나 도구 자체의 독립 전이는 아니다.
 
 두 요청을 함께 맞힌 시점 비율이 내부 차분을 각 요청에 따로 쓰는 방식보다 3%p 이상, 항상 답을 반대로 고르는 기존 내부 원점수 대조보다 3%p 이상 높고 각각의 95% 짝 재표집 하한이 양수여야 개선이다. 내부 고유 이득은 개선과 함께 결합된 쓰기 제거와 외부 각각의 두 방식 중 최선, 직접 계산 열 가지의 최선보다 각각 2%p 이상 높고 세 하한도 양수여야 한다. 결합한 개별 및 공동 슬롯 제거보다도 각각 1%p 이상 높아야 한다. 시드 811902로 서비스 32쌍을 4,096회 재표집하며 매번 최선 대조를 다시 선택한다. 두 모델 모두 통과해야 공통 이득이다. 실제 상태와 추정이 다른 시점에서는 잘못된 관계도 강제할 수 있다. 완전 관측에서의 개선 폭보다 이 환경의 개선이 작을 것이고, 직접 계산을 앞서는 공통 이득은 어려울 것으로 예상한다.
+
+### R8117 신뢰도 해석이 바뀌면 적응 방식은 최신 관측을 일부 거부했지만 사전 기준에 미달했다
+
+전환 환경에서 관측과 다른 비트를 고른 268번 중 143번이 올바른 판단이었다. 실제 두 상태를 맞힌 횟수는 3,072번 중 적응 1,311번, 표지를 그대로 믿으면 1,244번, 관측 강제 채택 1,289번, 원본 확인을 생략하면 1,273번이다. 관측 강제 채택보다 0.72%p 높아 사전 1%p 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodrifttrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-8117-prefix-repair-memodrifttrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-8117-prefix-repair-memodrifttrust-score.npz)
+
+### R8118 원본 대조 직전까지만 이용한 상태 예측을 별도 전이행렬로 검산했다
+
+거부 후 같은 서비스를 한 번 더 본 254번 중 253번에서 새 관측과 일치했고 199번은 그 비트가 실제로 옳았다. 거부 시점에 원본을 대조한 사례는 이 중 12건이다. 공개 간격이 짝수라 원본 확인은 모두 첫 서비스였다. 다음 관측과의 일치를 정정으로 인한 회복으로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodrifttrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8118-prefix-repair-memodrifttrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8118-prefix-repair-memodrifttrust-verify.npz)
+
+### R8119 두 상태 추정에 맞춰 요청을 함께 읽는 방식을 고정했다
+
+R8107의 신경 점수 여덟 열에 같은 관계 제약을 적용했다. 128개 새 경로에는 더 자주 바뀌는 원인과 다른 관측 오류율을 적용했다. 관측과 결정을 배정하는 알고리즘의 모수는 그대로 뒀다. 6,144회 추가 검사를 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodriftjoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8119-prefix-repair-memodriftjoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8119-prefix-repair-memodriftjoint-policy.npz)
