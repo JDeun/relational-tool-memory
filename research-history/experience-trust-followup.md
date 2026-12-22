@@ -57167,3 +57167,15 @@ R8123의 내부 및 출력단 파라미터를 복원했다. 두 표시 순서의
 기록 확인 두 가지와 단독·동시 변경 세 가지의 잠재 응답을 저장했다. 모든 방법은 세 응답만 받는다. 다음 상태를 관측하기 전에 세 가능성에 대한 예측을 모두 고정했다. 첫 저장 시 현재 표시와 현재 예측의 필드명이 겹쳐 파일을 만들지 못했다. 입력 표시의 이름만 수정해 같은 시드로 재실행했다. 기존 가설만 쓰는 정책은 예상 이득과 동점 우선순위 때문에 기존 가설을 모두 배제하는 확인을 세 번 안에 스스로 고를 수 없다는 제약을 채점 전에 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memolinkexpand_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8152-prefix-repair-memolinkexpand-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8152-prefix-repair-memolinkexpand-policy.npz)
+
+### R8153 다음 예측도 고려하면 새 규칙을 더 자주 찾아냈지만 모든 관계를 시험하는 방식에는 뒤졌다
+
+세 가지 기존 관계로 설명되지 않는 4,084건 중 현재와 다음을 함께 고려한 방식은 3,061건, 현재만 고려한 방식은 515건을 검출했다. 두 상황의 평균 정답률은 각각 87.71%, 80.45%였다. 기존 가설 우선 방식은 72.08%로 새 규칙을 한 건도 검출하지 못했다. 세 개입을 모두 실행하는 고정 방식은 88.59%였고, 여덟 규칙에 같은 확률을 둔 순차 방식은 89.48%였다. 제안 방식은 고정 최고보다 0.88%p 낮아 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkexpand_score.py) · [실험 정보](../research/results/rtm-autoresearch-8153-prefix-repair-memolinkexpand-score.json) · [원본 배열](../research/results/rtm-autoresearch-8153-prefix-repair-memolinkexpand-score.npz)
+
+### R8154 상태와 규칙 32가지 조합에서 순차 확인과 다음 상태의 예측을 재계산했다
+
+각 방법이 선택한 검사와 확인한 응답만으로 상태 및 규칙 사후확률을 복원하고 원본과 대조했다. 세 가지 다음 상황에 대한 예측은 확인을 끝내기 전에 정해졌으며, 이후 실제로 뽑은 다음 상황으로 채점했다. 새 관계 검출의 거짓 양성이 없는 것은 모든 원본이 정확하고 기존 규칙을 전부 배제해야 검출로 정하는 실험 구조에서 따른다. 검출이 0건이면 정밀도는 정의되지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memolinkexpand_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8154-prefix-repair-memolinkexpand-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8154-prefix-repair-memolinkexpand-verify.npz)
