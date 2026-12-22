@@ -53035,3 +53035,15 @@ t=0.75에서 최적 정책끼리 두 기록 복원율 차이가 0.1%p에 도달�
 과거 환경이 현재와 같을 확률 다섯 가지별로 각 이력의 최적 행동을 고정했다. 최근 이력만으로 분산 오류 때 손실이 없는 정책은 같은 우도비에 같은 확률을 배정했다. 합성 시험 12개를 통과했다. R7648에서 과거 동반·현재 분산의 수치를 원본 80.454642%에 맞춰 소수 둘째 자리 80.45%로 바로잡았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoceiling_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7650-prefix-repair-memoceiling-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7650-prefix-repair-memoceiling-policy.npz)
+
+### R7651 과거 추가 가치의 상한과 환경별 손실 제약
+
+환경 유지 확률 75%에서 이력별 최적 정책의 두 기록 복원율은 85.9585%, 최근만 본 최적은 85.8897%로 차이는 +0.0687%p다. 이 조건의 평균 1.25회 정책은 과거 이력의 추가 가치가 R7647 목표인 +0.1%p에 이를 수 없다. 환경이 항상 같거나 항상 바뀌는 것을 알면 +0.59%p 수준이다. 최근 네 건만 보고 두 환경에서 손실을 제한하면 복원율은 동반 89.55%, 분산 81.25%, 평균 85.40%다. 두 모델에서 무작위 대비 주 판독 +1.15%p를 얻어 다음 시험 후보로 남긴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoceiling_score.py) · [실험 정보](../research/results/rtm-autoresearch-7651-prefix-repair-memoceiling-score.json) · [원본 배열](../research/results/rtm-autoresearch-7651-prefix-repair-memoceiling-score.npz)
+
+### R7652 이력별 최적값과 분산 오류 제약 검산
+
+이력별 최대 복원 질량을 직접 합산하고 제약 정책은 유리수로 계산한 쌍대 상한과 비교했다. 두 오류 유형의 생성 확률을 정확히 알고 이력별 비용이 같다는 조건이다. 두 유형 사이에 있는 미지의 분포나 과거 점검 자체가 잘못된 경우까지 보호한다고 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoceiling_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7652-prefix-repair-memoceiling-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7652-prefix-repair-memoceiling-verify.npz)
