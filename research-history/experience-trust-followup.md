@@ -53087,3 +53087,9 @@ R7641에서 수치·표기 과제의 정답 방향 이동 비율은 두 모델 �
 주 지표는 R7645와 같은 답안 순서 반전 후 무편집 대비 정답 쪽으로 움직인 비율이다. 우선 수치 표현을 다음 실험에 남길 조건은 두 모델 모두 수치군에서 55% 이상, 채널 차단 대비 3%p 이상 개선, 순서군 하락 2%p 이내, 실제 전체 최종 로짓 정답률이 차단 대비 낮지 않은 경우다. 수치군 여덟 군의 양측 부호 반전 256가지도 보고한다. 방향 개선이 곧 내부 결합의 우위라는 뜻은 아니다.
 
 내부 방식 채택은 위 조건에 더해 두 모델 각각 전체 60% 이상, 수치 차단 대비 1%p, 단독 변화의 합·외부 편집·쌍선형·직접 계산 네 가지 각각 대비 2%p, 개별 증거만 또는 관계만 남긴 경우보다 각각 0.5%p 이상 높아야 한다. 두 언어 각각 양수, 16군 전체 부호 반전 65,536가지로 스무 비교의 최대 양측 p값 0.05 이하를 요구하고 개별 해석에 Holm 보정을 쓴다. 실제 최종 로짓은 무편집 이상이어야 한다. 무편집과 좌우 단독 각각 50%, 어댑터를 끈 일반 문장 24개의 전후 로짓 일치, 모든 잘못된 두 기록 조합에서 올바른 기록으로 바꿔 다시 넣었을 때 로짓 일치, 64개 표시 네 경로 전체 순전파 오차 0.003 이하를 요구한다. 새 수치 표현은 수치군에서 개선될 것으로 기대하지만 직접 계산에도 비슷한 효과가 있을 것으로 예상한다.
+
+### R7656 새 입력에서 수치 변화와 위치 관계를 함께 쓰는 어댑터 고정
+
+[순서와 기호](../research/evaluations/rtm_repair_memonumeric_order.py), [수치와 표기](../research/evaluations/rtm_repair_memonumeric_other.py) 각 32과제에서 256개 입력과 512개 출력 정답을 점검했다. 과거 입력과 겹친 한 건을 측정 전에 바꾸고 앞선 열네 자료 비중복을 확인했다. [수치 쓰기](../research/evaluations/rtm_repair_memonumeric_layer.py)와 [실행 코드](../research/evaluations/rtm_repair_memonumeric_run.py)에서 네 경로의 훈련 예산을 맞췄다. 수치 차단 경로는 같은 수의 가중치를 할당하지만 숫자에 배정한 일부를 사용하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memonumeric_data.py) · [실험 정보](../research/results/rtm-autoresearch-7656-prefix-repair-memonumeric-data.json) · [원본 배열](../research/results/rtm-autoresearch-7656-prefix-repair-memonumeric-data.npz)
