@@ -55971,3 +55971,21 @@ R7997과 같은 모의 출처와 관측 법칙, 같은 입력 문맥과 신뢰�
 기존 기록과 정정한 기록에 모두 남긴 관측 한 건을 기준으로, 두 관측을 함께 설명하는 식의 최소 단계 수를 따졌다. 목표 입력과 답을 확인하지 않고 선택을 고정했다. 두 조합에서 같은 단계가 필요하면 감사 이력에서 오류가 더 적은 출처를 선택하고 동률이면 유지한다. R7994·7995의 13개 판독과 선택 조합을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memowitness_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7999-prefix-repair-memowitness-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7999-prefix-repair-memowitness-policy.npz)
+
+### R8000 공통식의 단순성만으로는 기록의 신뢰도를 판단하기 어렵다
+
+개발 자료에서 실제 관측값의 충돌 비율은 24.45%였다. 그중 더 단순한 식을 우선하고 동률에 감사 기준을 쓰면 정확한 기록을 택한 비율은 66.87%로, 감사만 적용한 72.49%보다 낮았다. 답의 점수는 Qwen 63.43%와 Gemma 63.29%였다. 감사만 사용한 경우보다 0.39%p와 0.38%p 낮았다. 재확인 오류율 45%에서 원래 기록 유지 대비 두 모델 모두 1%p 넘게 하락했다. 전체 교체 기준으로 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitness_score.py) · [실험 정보](../research/results/rtm-autoresearch-8000-prefix-repair-memowitness-score.json) · [원본 배열](../research/results/rtm-autoresearch-8000-prefix-repair-memowitness-score.npz)
+
+### R8001 두 입력에 동시에 적용한 식과 개발 점수를 독립 검산했다
+
+입력 두 개에 같은 변수와 연산을 적용해 판단을 대조했다. 표현식의 이름, 관측 위치를 뒤집은 결과 및 구현이 같은 값을 내는 경우를 별도 검사했다. 13개 방법의 분야별 점수와 판정 변화 확률을 독립적으로 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitness_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8001-prefix-repair-memowitness-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8001-prefix-repair-memowitness-verify.npz)
+
+### R8002 개별 기록과 통합 관계를 다르게 갱신할 새 도구와 선택 고정
+
+새 분야 16개에서 도구 64개를 실행했다. 192개 입력은 이전 아홉 자료와 겹치지 않으며 두 구현의 정수 반환값 384개를 확인했다. 개별 기록을 섞는 기준과 통합 관계를 선택할 공통식의 우열을 분리해 고정했다. 모델 실행을 확인할 256개 표시 문장을 미리 지정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memowitnesshold_data.py) · [실험 정보](../research/results/rtm-autoresearch-8002-prefix-repair-memowitnesshold-data.json) · [원본 배열](../research/results/rtm-autoresearch-8002-prefix-repair-memowitnesshold-data.npz)

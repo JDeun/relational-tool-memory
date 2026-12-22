@@ -6,8 +6,8 @@ from rtm_repair_memofixedmix_integrate import _masses, integrate
 from rtm_repair_memoretrust_score import adjusted
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7999"
-COMMIT = "COMMIT7999"
+LOCK = "362363a0f8f03201f3121f593eb4a1be7da8cf027a648e09b7ff1b55dce39ce2"
+COMMIT = "bfaadfba11d3c14e92f3674c31e1d47f62409f0e"
 DEST = p.file(8000, "score")
 
 
