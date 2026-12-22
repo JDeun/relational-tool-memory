@@ -51043,3 +51043,45 @@ R7424의 중단 규칙은 평가 조건 중 한 환경에서 정답률이 67.44%
 확인한 충돌 수, 그중 H와 맞는 수, 일치 사례에서 합의와 맞는 수별로 H를 선택할 확률을 둔다. 실제 환경과 c는 입력에 넣지 않는다. 두 환경과 c=0, 0.25, 0.5, 0.75, 1에서 평균 정답률을 최대화한다. 제약은 두 환경 각각에서 어떤 c에 대해서도 정답률이 79.5% 아래로 내려가지 않는 것이다. 세 번의 관측에서 정확히 몇 번을 복제했는지에 따른 조건부 기대값 네 개를 모두 제한하면, 임의의 c에서 이들의 볼록결합도 한계를 지킨다. 이 조건은 충분조건이며 이를 만족하는 표의 최적값만 주장한다. 같은 배정의 제약 없는 혼합 사후 결정을 비교한다. 한쪽을 매번 고정하는 대신 정보가 전혀 없을 때 균등하게 고르면 두 환경 모두 80%다.
 
 학습과 R7424에 쓰지 않은 복제율 (1,3,…,15)/16 여덟 점을 똑같이 평가한다. 제한 정책이 모든 c에서 가정한 하한을 지키고 평가 평균 81% 이상이어야 유용하다. 충돌 둘과 일치 하나가 충돌 우선의 제한 정책보다 0.5%p 이상 높아야 일치 사례의 추가 가치를 지지한다. 두 배정의 제약 없는 사후 결정이 잃는 최악의 폭도 계산한다. 손실 제한으로 평균 이득이 줄어들며 일치 사례가 복제 편향을 드러낼 수 있을 것으로 예상한다. 계산은 원 문제와 쌍대의 일치, 독립 응답 열거, 실제 3차 다항식의 극값을 대조한다.
+
+### R7424 적응 중단은 확인 횟수의 비용을 뺀 뒤 채택 기준에 도달하지 못했다
+
+새 복제율 네 개, 두 신뢰 환경에서 평균 정답률은 중단 규칙 86.93%, 사전 배정 86.59%, 충돌 시 세 번 고정 87.07%, 무확인 80.00%였다. 요청당 확인 수는 각각 1.045, 0.724, 1.095, 0회였다. 중단 규칙의 사전 배정 대비 순효용 차이는 평균 +0.000145이고 복제율 87.5%에서 −0.015671이었다. 평균 +0.002와 각 조건 −0.01 하한 모두 실패했다. 도달한 경로에서 일치 사례를 한 번도 고르지 않아 충돌 우선 중단 대비 차이는 0이었다. 두 신뢰 환경을 평균하지 않을 때 중단 규칙의 최저 정답률은 67.44%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_auditstop_score.py) · [실험 정보](../research/results/rtm-autoresearch-7424-prefix-repair-auditstop-score.json) · [원본 배열](../research/results/rtm-autoresearch-7424-prefix-repair-auditstop-score.npz)
+
+### R7425 가능한 826개 상태의 중단과 배정 및 새 조건의 응답 경로를 재구성했다
+
+[별도 유리수 계산](../research/evaluations/rtm_repair_auditstop_check.py)으로 두 중단 규칙과 과거를 따르는 결정, 다른 도구의 충돌 수별 고정 배정이 모두 일치했다. 새 네 조건에서 끝까지 가능한 응답열을 열거해 정답률과 비용을 검산했다. 고정 배정을 재생할 때 실제로는 도달할 수 없는 상태에서도 후속 경로를 조회해 첫 합성 시험이 실패했다. 확률 질량이 없는 상태를 제외한 뒤 채점했다.
+
+[계산 코드](../research/evaluations/rtm_repair_auditstop_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7425-prefix-repair-auditstop-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7425-prefix-repair-auditstop-verify.npz)
+
+### R7412 Qwen에서 호출식 전체를 복사한 예측과 대조 출력을 수집했다
+
+25조건에 각 320행을 실행했다. 일반 질문은 24개를 처음과 마지막에 확인했다. GB10에서 모델을 올리고 실행한 시간은 약 375초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_apibind_run.py) · [실험 정보](../research/results/rtm-autoresearch-7412-prefix-repair-apibind-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7412-prefix-repair-apibind-qwen.npz)
+
+### R7413 Gemma에서 동일한 호출식과 출력 보기 순서를 실행했다
+
+25조건에 각 320행을 실행했다. 모델을 올리고 실행하는 데 약 416초가 걸렸다. 두 모델 모두 GB10과 로컬에 저장한 파일 두 개씩의 SHA256이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_apibind_run.py) · [실험 정보](../research/results/rtm-autoresearch-7413-prefix-repair-apibind-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7413-prefix-repair-apibind-gemma.npz)
+
+### R7414 이전 층과 배율을 유지하고 반환값에 대한 예측을 고정했다
+
+두 모델에서 이전 8쌍에 대한 보정 선택은 1번 블록 배율 1로 유지됐다. 평가 128사건 각각 두 표시에서 토큰 수가 일치했다. R7408의 순서대로 여섯 방법을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_apibind_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7414-prefix-repair-apibind-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7414-prefix-repair-apibind-policy.npz)
+
+### R7420 정정된 내부 출력과 비개입 출력 및 직접 계산을 호출식 번호에 연결했다
+
+과거와 검사 각각의 양쪽 방향, 과거 유지와 검사 채택, 내부 기억 켬과 끔 및 규칙 직접 계산의 각 경우를 미리 연결했다. 반환값 정답은 연결에 사용하지 않는다. R7417의 사전 고정 결정을 조합해 목표에서 과거 합의를 따를 확률을 구했다.
+
+[계산 코드](../research/evaluations/rtm_repair_auditroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7420-prefix-repair-auditroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7420-prefix-repair-auditroute-policy.npz)
+
+### R7426 복제 횟수별 하한을 만족하는 두 배정의 결정표를 고정했다
+
+활용 가능한 관측 20종별로 과거 합의를 고를 확률을 정했다. 확률은 관측된 충돌 수와 추가 확인이 과거와 일치한 횟수만 사용한다. 실제 복제 횟수와 실제 오류 환경은 학습 제약의 계산과 검산에만 쓰인다. 제약 없는 사후 판정도 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_auditbound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7426-prefix-repair-auditbound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7426-prefix-repair-auditbound-policy.npz)

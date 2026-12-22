@@ -10056,6 +10056,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7423-추가-네-번-안에서-확인-대상을-바꾸거나-멈추는-규칙을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R7424 적응 중단은 확인 횟수의 비용을 뺀 뒤 채택 기준에 도달하지 못했다
+
+[실험 기록](experience-trust-followup.md#r7424-적응-중단은-확인-횟수의-비용을-뺀-뒤-채택-기준에-도달하지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R7425 가능한 826개 상태의 중단과 배정 및 새 조건의 응답 경로를 재구성했다
+
+[실험 기록](experience-trust-followup.md#r7425-가능한-826개-상태의-중단과-배정-및-새-조건의-응답-경로를-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R7412 Qwen에서 호출식 전체를 복사한 예측과 대조 출력을 수집했다
+
+[실험 기록](experience-trust-followup.md#r7412-qwen에서-호출식-전체를-복사한-예측과-대조-출력을-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R7413 Gemma에서 동일한 호출식과 출력 보기 순서를 실행했다
+
+[실험 기록](experience-trust-followup.md#r7413-gemma에서-동일한-호출식과-출력-보기-순서를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R7414 이전 층과 배율을 유지하고 반환값에 대한 예측을 고정했다
+
+[실험 기록](experience-trust-followup.md#r7414-이전-층과-배율을-유지하고-반환값에-대한-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R7420 정정된 내부 출력과 비개입 출력 및 직접 계산을 호출식 번호에 연결했다
+
+[실험 기록](experience-trust-followup.md#r7420-정정된-내부-출력과-비개입-출력-및-직접-계산을-호출식-번호에-연결했다)에서 입력과 검증 범위를 확인한다.
+
+## R7426 복제 횟수별 하한을 만족하는 두 배정의 결정표를 고정했다
+
+[실험 기록](experience-trust-followup.md#r7426-복제-횟수별-하한을-만족하는-두-배정의-결정표를-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -12865,6 +12893,13 @@ python research/evaluations/rtm_repair_keybudget_verify.py
 python research/evaluations/rtm_repair_apibind_data.py
 python research/evaluations/rtm_repair_conflictaudit_policy.py
 python research/evaluations/rtm_repair_auditstop_policy.py
+python research/evaluations/rtm_repair_auditstop_score.py
+python research/evaluations/rtm_repair_auditstop_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_apibind_run.py qwen "$QWEN_DIR" research/results "$NEW_APIBIND_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_apibind_run.py gemma "$GEMMA_DIR" research/results "$NEW_APIBIND_GEMMA_OUT"
+python research/evaluations/rtm_repair_apibind_policy.py
+python research/evaluations/rtm_repair_auditroute_policy.py
+python research/evaluations/rtm_repair_auditbound_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
