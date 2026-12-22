@@ -5,8 +5,8 @@ import rtm_repair_memopairall_policy as p
 from rtm_repair_memopair_observe import draws, historical, interval, present
 
 io, PINS = p.io, p.PINS
-LOCK = "CHECK8281"
-COMMIT = "LOCKHEAD"
+LOCK = "6cf3f016057a7b4088764e233b56daeabbb71e3bbfcbe62a54d127c0606046dc"
+COMMIT = "a6c2dae95a3fa2fec73c6a412b07372ef112b096"
 DEST = p.file(8282, "score")
 
 

@@ -13492,6 +13492,86 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8272-같은-뜻의-한영-문장과-별도-과거-기록을-준비했다)에서 입력과 검증 범위를 확인한다.
 
+## R8273 Qwen에서 일부 오류와 전체 반전의 예측을 분리했다
+
+[실험 기록](experience-trust-followup.md#r8273-qwen에서-일부-오류와-전체-반전의-예측을-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R8274 Gemma에서 한영 짝 자료의 두 응답을 저장했다
+
+[실험 기록](experience-trust-followup.md#r8274-gemma에서-한영-짝-자료의-두-응답을-저장했다)에서 입력과 검증 범위를 확인한다.
+
+## R8275 현재 확인과 과거 확인의 예측을 따로 고정했다
+
+[실험 기록](experience-trust-followup.md#r8275-현재-확인과-과거-확인의-예측을-따로-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8276 손상된 기억의 비중을 줄여도 직접 계산을 앞서지 못했다
+
+[실험 기록](experience-trust-followup.md#r8276-손상된-기억의-비중을-줄여도-직접-계산을-앞서지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8277 문장과 기록에서 정답 및 대조군을 다시 구성했다
+
+[실험 기록](experience-trust-followup.md#r8277-문장과-기록에서-정답-및-대조군을-다시-구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R8278 기존 과거 확인 전략을 짝지은 문장에 재적용했다
+
+[실험 기록](experience-trust-followup.md#r8278-기존-과거-확인-전략을-짝지은-문장에-재적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R8279 한 건 전체 반전에서는 Gemma에서만 확인 선택 기준을 통과했다
+
+[실험 기록](experience-trust-followup.md#r8279-한-건-전체-반전에서는-gemma에서만-확인-선택-기준을-통과했다)에서 입력과 검증 범위를 확인한다.
+
+## R8280 기존 이득이 영어 밖으로 옮겨갔는지 검산했다
+
+[실험 기록](experience-trust-followup.md#r8280-기존-이득이-영어-밖으로-옮겨갔는지-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8281 두 칸 손상의 모든 위치에서 확인 대상 선택을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8281-두-칸-손상의-모든-위치에서-확인-대상-선택을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8282 두 칸 오류에서는 현재 확인이 과거 확인보다 유리했다
+
+[실험 기록](experience-trust-followup.md#r8282-두-칸-오류에서는-현재-확인이-과거-확인보다-유리했다)에서 입력과 검증 범위를 확인한다.
+
+## R8283 손상 위치를 독립 표본으로 세지 않고 다시 검산했다
+
+[실험 기록](experience-trust-followup.md#r8283-손상-위치를-독립-표본으로-세지-않고-다시-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8284 상위 두 관계의 답이 갈리는 질문을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8284-상위-두-관계의-답이-갈리는-질문을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8285 상위 두 관계를 가르는 질문의 실측 이득은 작았다
+
+[실험 기록](experience-trust-followup.md#r8285-상위-두-관계를-가르는-질문의-실측-이득은-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R8286 한 비트의 이론상 상한과 관측 결과를 대조했다
+
+[실험 기록](experience-trust-followup.md#r8286-한-비트의-이론상-상한과-관측-결과를-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R8287 이번 요청에서 기억 사용이 철회됐는지 묻는 문구를 구성했다
+
+[실험 기록](experience-trust-followup.md#r8287-이번-요청에서-기억-사용이-철회됐는지-묻는-문구를-구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R8288 Qwen의 지시문별 쓰기 직전 표현과 출력 변화를 기록했다
+
+[실험 기록](experience-trust-followup.md#r8288-qwen의-지시문별-쓰기-직전-표현과-출력-변화를-기록했다)에서 입력과 검증 범위를 확인한다.
+
+## R8289 Gemma에서 같은 지시 철회 비교를 수집했다
+
+[실험 기록](experience-trust-followup.md#r8289-gemma에서-같은-지시-철회-비교를-수집했다)에서 입력과 검증 범위를 확인한다.
+
+## R8290 훈련 문장의 내부 표현으로 두 허용 판단기를 고정했다
+
+[실험 기록](experience-trust-followup.md#r8290-훈련-문장의-내부-표현으로-두-허용-판단기를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8291 마지막 토큰의 선형 판단은 지시 철회에 실패했다
+
+[실험 기록](experience-trust-followup.md#r8291-마지막-토큰의-선형-판단은-지시-철회에-실패했다)에서 입력과 검증 범위를 확인한다.
+
+## R8292 철회 지시의 의미와 같은 길이의 문장 쌍을 다시 확인했다
+
+[실험 기록](experience-trust-followup.md#r8292-철회-지시의-의미와-같은-길이의-문장-쌍을-다시-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17160,6 +17240,26 @@ python research/evaluations/rtm_repair_memopeerfix_policy.py
 python research/evaluations/rtm_repair_memopeerfix_score.py
 python research/evaluations/rtm_repair_memopeerfix_verify.py
 python research/evaluations/rtm_repair_memopair_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memopair_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOPAIR_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memopair_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOPAIR_GEMMA_OUT"
+python research/evaluations/rtm_repair_memopair_policy.py
+python research/evaluations/rtm_repair_memopair_score.py
+python research/evaluations/rtm_repair_memopair_verify.py
+python research/evaluations/rtm_repair_memopairroute_policy.py
+python research/evaluations/rtm_repair_memopairroute_score.py
+python research/evaluations/rtm_repair_memopairroute_verify.py
+python research/evaluations/rtm_repair_memopairall_policy.py
+python research/evaluations/rtm_repair_memopairall_score.py
+python research/evaluations/rtm_repair_memopairall_verify.py
+python research/evaluations/rtm_repair_memopairtop_policy.py
+python research/evaluations/rtm_repair_memopairtop_score.py
+python research/evaluations/rtm_repair_memopairtop_verify.py
+python research/evaluations/rtm_repair_memorevoke_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memorevoke_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOREVOKE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memorevoke_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOREVOKE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memorevoke_policy.py
+python research/evaluations/rtm_repair_memorevoke_score.py
+python research/evaluations/rtm_repair_memorevoke_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

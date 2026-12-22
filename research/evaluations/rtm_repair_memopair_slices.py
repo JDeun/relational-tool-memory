@@ -19,6 +19,32 @@ def leave_one_out(diff, index):
     return [float(changes.min()), float(changes.max())]
 
 
+def permission(m):
+    import rtm_repair_memorevoke_data as scope
+    from rtm_repair_memorevoke_text import TEST
+
+    v = read(scope, 8287, "data")
+    gate = read(scope, 8290, "policy")
+    capture = read(scope, 8288 + m, p.MODELS[m])
+    allow = set(np.array(TEST)[:, :, 1].flat)
+    order = np.argsort(
+        [
+            2 * i + int(text in allow)
+            for i, text in zip(v["testIndex"], v["testText"], strict=True)
+        ]
+    ).reshape(-1, 2)
+    hidden = capture["testQuery"][order].astype(float)
+    unit = hidden / np.linalg.norm(hidden, axis=-1, keepdims=True)
+    score = gate["scores"][m, order, 0]
+    return {
+        "exactCollision": int(np.all(hidden[:, 0] == hidden[:, 1], axis=1).sum()),
+        "medianCosine": float(np.median((unit[:, 0] * unit[:, 1]).sum(1))),
+        "enabledRanksHigher": int((score[:, 1] > score[:, 0]).sum()),
+        "equalScore": int((score[:, 1] == score[:, 0]).sum()),
+        "ordinaryAllowed": gate["allow"][m, 256:].sum(0).tolist(),
+    }
+
+
 def breakdown(m):
     h = read(p, 8275, "policy")
     result = read(p, 8276)
@@ -69,6 +95,7 @@ def breakdown(m):
         ]
     return {
         "model": p.MODELS[m],
+        "permission": permission(m),
         "byGroup": groups,
         "replication": {
             "selected": int(prior["audit"][m].sum()),

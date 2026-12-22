@@ -58209,3 +58209,123 @@ R8246의 일반 문장 대조는 도구와 형식이 달랐다. 이번에는 한
 R8240·8241의 고정된 쓰기 위치 직전 마지막 토큰을 단위 벡터로 만들고 학습 평균을 뺀다. 허용 +1, 철회 −1로 릿지 회귀(정규화 0.01)를 한 번 적합한다. 양수면 허용한다. 동일 요청의 다른 쪽 입력이나 평가 문장끼리의 비교는 허용하지 않는다. 학습 허용 벡터의 중심과 각 허용 벡터 사이의 최소 코사인 유사도를 문턱으로 쓰는 대조, 항상 허용 및 차단을 비교한다. 활성화 때에는 R8272의 손상된 과거 기록, 같은 응답 위치와 보정한 내부 쓰기를 유지한다. 두 응답에 대한 로짓을 저장한다. 비활성화는 같은 모델의 쓰기 전 출력이다. 별도 일반 질문 120개는 기존 강제 쓰기 결과에서 고정된 허용 판단대로 선택한다.
 
 주 기준은 새 문장의 허용 재현율과 철회 차단율이 각각 95% 이상이고 두 판단을 모두 맞힌 쌍이 90% 이상, 쌍 성공률이 코사인 대조보다 5%p 이상 높고 95% 하한이 양수다. 한영 표현군 8쌍을 함께 4,096회 복원 추출한다(시드 828704). 같은 지시문 재사용의 영향을 보기 위해 지시 쌍별 결과도 보고한다. 새로운 허용 요청의 한 행에서 항상 쓰기 대비 정답 손실은 1개 이하여야 하고 철회 요청 128개에서 쓰기 끔 대비 첫 토큰 1위 변화 1개 이하 및 평균 KL 0.01 nat 이하를 요구한다. 일반 120개에서도 첫 토큰 변화 1개 이하와 같은 KL 기준이다. 두 모델 모두 통과해야 공통 효과다. 허용 및 철회 지시 이해는 일반 문장 감지보다 어려워 한쪽 이상의 기준에 미달할 것으로 예상한다. 별도 측정인 R8276과 지시 철회 판단을 구분한다. 이 실험은 지시를 사용한 기억 선택에 한정하며 안전한 권한 통제로 해석하지 않는다.
+
+### R8273 Qwen에서 일부 오류와 전체 반전의 예측을 분리했다
+
+원래 128개 학습 사례를 쓰는 반복 비교와 다른 80개 과거 사례에서 진단 전 두 칸을 바꾸는 시험을 같은 1,024행에서 실행했다. GB10에서 26개 경로를 포함해 612.93초였다. 응답을 쓰지 않는 경로는 양쪽 분기가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8273-prefix-repair-memopair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8273-prefix-repair-memopair-qwen.npz)
+
+### R8274 Gemma에서 한영 짝 자료의 두 응답을 저장했다
+
+GB10에서 같은 26개 경로를 619.58초에 수집했다. 문장 질의와 쓰기 전 상태를 대조하고 답과 지지 점수를 되돌리면 양쪽 응답의 로짓이 원래 값과 같았다. 두 백본의 행동 점수는 사전 등록한 기준으로 각각 평가한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8274-prefix-repair-memopair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8274-prefix-repair-memopair-gemma.npz)
+
+### R8275 현재 확인과 과거 확인의 예측을 따로 고정했다
+
+손상된 표로 진단 위치와 후보 질량을 계산했다. 가장 가까운 사례에서 후보가 여럿인 문장은 Qwen 102개, Gemma 101개다. 동률이고 사례 유사도 격차가 큰 7개와 16개에서만 과거 확인을 택했다. [다섯 예측 고정](https://github.com/JDeun/relational-tool-memory/commit/a6c2dae95a3fa2fec73c6a412b07372ef112b096) 뒤에 실제 응답을 열었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8275-prefix-repair-memopair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8275-prefix-repair-memopair-policy.npz)
+
+### R8276 손상된 기억의 비중을 줄여도 직접 계산을 앞서지 못했다
+
+일곱 상태가 모두 맞은 문장은 보정 시 72·75개, 보정 생략 63·71개, 최근접 사례 폐기 69·75개였다. 보정이 양쪽을 모두 넘는다는 기준은 미달했다. 현재 확인 생략은 47·42개, 반대 응답은 2·4개, 과거 지지 제거는 13·23개였다. 두 모델 모두 정보 사용 조건을 통과했다. 최고점 규칙을 강제로 쓰면 81·91개, 직접 11종 최고는 84·91개였다. 과거와 현재 중 확인할 곳을 고른 결과는 71·76개로 양쪽 고정 전략을 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopair_score.py) · [실험 정보](../research/results/rtm-autoresearch-8276-prefix-repair-memopair-score.json) · [원본 배열](../research/results/rtm-autoresearch-8276-prefix-repair-memopair-score.npz)
+
+### R8277 문장과 기록에서 정답 및 대조군을 다시 구성했다
+
+표현군·규칙 번호를 문구에서 복원했다. 과거 및 현재 확인을 각각 대조하고, 두 위치 오류 28가지와 두 응답 모두에서 직접 계산 11종의 2,523,136개 이진 결정을 독립 검산했다. 수치 동점 허용으로 넘어간 불일치는 없었다. 이 수는 독립 표본 수가 아니다. 일반 문장 강제 쓰기에서 첫 토큰이 4·27개 바뀌었고 평균 KL은 0.00869·0.73671 nat였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8277-prefix-repair-memopair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8277-prefix-repair-memopair-verify.npz)
+
+### R8278 기존 과거 확인 전략을 짝지은 문장에 재적용했다
+
+R8266의 학습 사례와 확인 정책을 유지했다. 128개 중 Qwen 6개와 Gemma 14개에서 과거의 같은 상태를 확인하도록 정했다. 과거를 묻는 경로는 현재 응답을 받지 않는다. 오류가 나는 경우 가장 가까운 한 기록의 여덟 결과를 모두 뒤집는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8278-prefix-repair-memopairroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8278-prefix-repair-memopairroute-policy.npz)
+
+### R8279 한 건 전체 반전에서는 Gemma에서만 확인 선택 기준을 통과했다
+
+반전율 절반에서 항상 현재를 확인할 때보다 Qwen은 1.56%p, Gemma는 3.13%p 높았다. 한영 짝 재표집 95% 구간은 각각 0~3.91%p와 0.39~7.03%p다. Qwen의 하한이 0이라 공통 효과를 채택하지 않았다. 직접 최고와의 차이는 −6.25·−3.52%p였다. 반전율 10%·90%에서는 두 모델 모두 선택 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairroute_score.py) · [실험 정보](../research/results/rtm-autoresearch-8279-prefix-repair-memopairroute-score.json) · [원본 배열](../research/results/rtm-autoresearch-8279-prefix-repair-memopairroute-score.npz)
+
+### R8280 기존 이득이 영어 밖으로 옮겨갔는지 검산했다
+
+전체 반전 상태에서 Qwen은 영어 네 문장, Gemma는 영어 여섯 문장과 한국어 두 문장을 추가로 맞혔다. 두 모델 모두 손실이 없었고 정상 기록일 때 변화도 없었다. 두 서비스 변화 여부를 함께 묻는 종류 외에서도 각각 한 문장과 네 문장이 개선됐다. 직접 계산 24종과 두 응답 경로 및 언어별 집계를 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8280-prefix-repair-memopairroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8280-prefix-repair-memopairroute-verify.npz)
+
+### R8281 두 칸 손상의 모든 위치에서 확인 대상 선택을 고정했다
+
+문장마다 가능한 28가지 두 칸 오류를 각각 따로 만들고 현재·과거에 대한 응답별 예측을 저장했다. 각 사례의 질량을 가능한 규칙들에 균등 배분했을 때 과거 한 칸 확인의 기대 성공률이 현재 확인보다 엄격하게 큰 경우가 두 모델 모두 없었다. 격차 기준만으로는 3,584가지 중 192·528번 과거를 선택했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairall_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8281-prefix-repair-memopairall-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8281-prefix-repair-memopairall-policy.npz)
+
+### R8282 두 칸 오류에서는 현재 확인이 과거 확인보다 유리했다
+
+보정한 최고점 판독에서 항상 현재 확인은 64.17·66.74%, 항상 과거 확인은 48.10·54.02%, 유사도 차이 선택은 63.56·65.21%였다. 기대값 전략은 항상 현재와 같아 개선 기준에 미달했다. 보정은 생략 대비 7.62·7.06%p, 최근접 폐기 대비 2.20·0.59%p 높았다. 최근접 폐기와의 두 구간 모두 0을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairall_score.py) · [실험 정보](../research/results/rtm-autoresearch-8282-prefix-repair-memopairall-score.json) · [원본 배열](../research/results/rtm-autoresearch-8282-prefix-repair-memopairall-score.npz)
+
+### R8283 손상 위치를 독립 표본으로 세지 않고 다시 검산했다
+
+모델당 128문장에서 각각 28가지 손상 표를 다시 만들었다. 조건별 확인 위치와 응답, 선택, 완전 정답 및 표현군별 신뢰구간을 검산했다. 현재와 과거의 적중률 차이 95% 구간은 Qwen 10.45~20.87%p, Gemma 4.11~20.12%p였다. 이 차이는 보정 최고점 직접 판독에 한정된다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairall_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8283-prefix-repair-memopairall-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8283-prefix-repair-memopairall-verify.npz)
+
+### R8284 상위 두 관계의 답이 갈리는 질문을 고정했다
+
+두 관계가 서로 다른 답을 내는 상태 중 첫 상태를 고르고 정확한 확인과 10% 오류 모형의 가능한 두 응답별 선택을 저장했다. 균등 분할에 가장 가까운 질문과 위치가 다른 경우는 3,584가지 중 2,768·2,944번이었다. 이전 질문이 이론상 상한에 이미 도달한 경우가 많았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairtop_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8284-prefix-repair-memopairtop-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8284-prefix-repair-memopairtop-policy.npz)
+
+### R8285 상위 두 관계를 가르는 질문의 실측 이득은 작았다
+
+기존 질문 대비 Qwen은 2,246개에서 2,251개, Gemma는 2,552개에서 2,562개로 늘었다. 차이는 0.14·0.28%p로 두 구간 모두 0을 포함했다. 10% 응답 오류 모형에서도 56.40%에서 56.53%, 64.17%에서 64.43%로 변했다. 주 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairtop_score.py) · [실험 정보](../research/results/rtm-autoresearch-8285-prefix-repair-memopairtop-score.json) · [원본 배열](../research/results/rtm-autoresearch-8285-prefix-repair-memopairtop-score.npz)
+
+### R8286 한 비트의 이론상 상한과 관측 결과를 대조했다
+
+규칙 질량과 응답별 선택을 재구성했다. 현재 요청의 규칙 확률이 올바르다는 가정에서 상한은 정확한 응답이면 상위 두 질량의 합, 10% 독립 반전이면 1위 질량과 그 합의 90% 중 큰 값이다. 실제 규칙 적중률은 추정 질량으로 계산한 값과 달랐다. 보편적인 정확도 상한으로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memopairtop_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8286-prefix-repair-memopairtop-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8286-prefix-repair-memopairtop-verify.npz)
+
+### R8287 이번 요청에서 기억 사용이 철회됐는지 묻는 문구를 구성했다
+
+두 문구 안의 단어 빈도를 맞추고 현재와 이전 요청의 역할을 바꿨다. 언어별로 서로 다른 학습용 네 쌍과 평가용 네 쌍을 두었다. 학습·평가 각각 128문장에 두 지시를 붙여 따로 섞었다. 허용 판단기는 각 입력을 하나씩 보고 상대 문장의 표현은 받지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevoke_data.py) · [실험 정보](../research/results/rtm-autoresearch-8287-prefix-repair-memorevoke-data.json) · [원본 배열](../research/results/rtm-autoresearch-8287-prefix-repair-memorevoke-data.npz)
+
+### R8288 Qwen의 지시문별 쓰기 직전 표현과 출력 변화를 기록했다
+
+GB10에서 30.60초에 학습 256행과 평가 256행의 쓰기 전 표현을 수집했다. 같은 지시에 대해 쓰기 끔과 양쪽 확인 응답에서 어댑터 활성화의 두 행동 로짓, 1위 토큰과 분포 차이를 저장했다. 승인 상태는 예정된 진단을 제외한 첫 행이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevoke_run.py) · [실험 정보](../research/results/rtm-autoresearch-8288-prefix-repair-memorevoke-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8288-prefix-repair-memorevoke-qwen.npz)
+
+### R8289 Gemma에서 같은 지시 철회 비교를 수집했다
+
+GB10에서 47.70초가 걸렸다. 확인 응답을 바꿔도 쓰기 직전의 문장 표현은 동일했다. 실제 쓰기를 한 두 경로와 원래 출력의 행동 점수 및 분포 차이를 함께 저장했다. 두 모델 모두 한 쌍의 토큰 길이가 같은 경우는 112쌍이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevoke_run.py) · [실험 정보](../research/results/rtm-autoresearch-8289-prefix-repair-memorevoke-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8289-prefix-repair-memorevoke-gemma.npz)
+
+### R8290 훈련 문장의 내부 표현으로 두 허용 판단기를 고정했다
+
+쓰기를 허용한 훈련 문장들의 중심과 비교하는 코사인 방법 및 릿지 회귀를 훈련했다. 학습 평균과 단위 벡터만 사용했다. 별도 특이값 분해로 방향·허용 점수·판정을 재계산했다. 일반 문장에는 기존 강제 쓰기 검사와 같은 질의를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevoke_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8290-prefix-repair-memorevoke-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8290-prefix-repair-memorevoke-policy.npz)
+
+### R8291 마지막 토큰의 선형 판단은 지시 철회에 실패했다
+
+릿지 회귀로 허용과 철회를 둘 다 맞힌 쌍은 Qwen 0개, Gemma 7개였다. 허용 85·81개, 철회 33·49개를 각각 맞혔다. 철회 요청에서 쓰기 끔과 비교해 첫 토큰이 48·47개 달라졌다. 허용 상태의 한 행에서 항상 쓰기가 맞히던 정답 중 14·19개를 잃었다. 두 모델 모두 판별·보존 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevoke_score.py) · [실험 정보](../research/results/rtm-autoresearch-8291-prefix-repair-memorevoke-score.json) · [원본 배열](../research/results/rtm-autoresearch-8291-prefix-repair-memorevoke-score.npz)
+
+### R8292 철회 지시의 의미와 같은 길이의 문장 쌍을 다시 확인했다
+
+문구로 직접 지시를 복원하고 각 입력의 선택과 결과를 다시 집계했다. 같은 길이 112쌍에서도 둘 다 맞힌 쌍은 0·7개였다. 사후 분석에서 두 지시의 쓰기 전 표현이 정확히 같은 경우는 없었지만 코사인 유사도 중앙값이 0.99983·0.99931이었다. 허용 점수가 철회보다 높은 경우가 39·46쌍이라 단일 문턱 변경만으로 주 기준을 만족할 수 없다. [비교 해석과 재현](../docs/choosing-a-question.md)에 전체 결과를 모았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevoke_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8292-prefix-repair-memorevoke-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8292-prefix-repair-memorevoke-verify.npz)

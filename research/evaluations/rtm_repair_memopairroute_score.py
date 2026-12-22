@@ -5,8 +5,8 @@ from rtm_repair_memoauditwhich_score import historical, inspect_record, paths
 from rtm_repair_memopairroute_metrics import metrics
 
 io, PINS = p.io, p.PINS
-LOCK = "CHECK8278"
-COMMIT = "LOCKHEAD"
+LOCK = "5a80266a439c396af682ce21d03979f02fc97660da6391bdb29bf5e7420feebc"
+COMMIT = "a6c2dae95a3fa2fec73c6a412b07372ef112b096"
 DEST = p.file(8279, "score")
 
 

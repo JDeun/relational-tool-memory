@@ -7,8 +7,8 @@ from rtm_repair_memorevoke_text import TEST
 
 d, io, PINS = h.d, h.io, h.PINS
 DEST = d.file(8291, "score")
-LOCK = "CHECK8290"
-COMMIT = "LOCKHEAD"
+LOCK = "150cafb321e2cbe3d349f98c82bbc28ae0133458b719faf615aba8a0eb5ada42"
+COMMIT = "a6c2dae95a3fa2fec73c6a412b07372ef112b096"
 
 
 def evaluate(x, old, allow, ix, z, j, template):
