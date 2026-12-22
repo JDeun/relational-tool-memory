@@ -6,8 +6,8 @@ from rtm_repair_memoupdate_score import exact, holm
 
 io, PINS = p.io, p.PINS
 DEST = p.file(7591, "score")
-LOCK = "LOCK7590"
-COMMIT = "COMMIT7590"
+LOCK = "78e1a61dbfdf41dfbd694fa0f81a659d73b89be66fe884c48cc5217afba5ab84"
+COMMIT = "3c08746d6d71203f423f4bdb1f74cdd156ea539b"
 
 
 def weights(z):

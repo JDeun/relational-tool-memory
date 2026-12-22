@@ -10748,6 +10748,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7590-갱신에-쓸-신뢰도와-적용-조건-고정)에서 입력과 검증 범위를 확인한다.
 
+## R7585 편집은 대칭이지만 정답률은 대칭이 아니었다
+
+[실험 기록](experience-trust-followup.md#r7585-편집은-대칭이지만-정답률은-대칭이-아니었다)에서 입력과 검증 범위를 확인한다.
+
+## R7586 표시별 예측과 역전 보호 재계산
+
+[실험 기록](experience-trust-followup.md#r7586-표시별-예측과-역전-보호-재계산)에서 입력과 검증 범위를 확인한다.
+
+## R7588 편집을 줄이면 일반 문장의 교란과 도구 답변의 이득이 함께 줄었다
+
+[실험 기록](experience-trust-followup.md#r7588-편집을-줄이면-일반-문장의-교란과-도구-답변의-이득이-함께-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R7589 제한 비율과 분포 변화 검산
+
+[실험 기록](experience-trust-followup.md#r7589-제한-비율과-분포-변화-검산)에서 입력과 검증 범위를 확인한다.
+
+## R7591 새 점검은 역전 손실을 줄였지만 과거까지 쓴 이득은 불확실했다
+
+[실험 기록](experience-trust-followup.md#r7591-새-점검은-역전-손실을-줄였지만-과거까지-쓴-이득은-불확실했다)에서 입력과 검증 범위를 확인한다.
+
+## R7592 가능한 점검과 오류 패턴을 다시 열거했다
+
+[실험 기록](experience-trust-followup.md#r7592-가능한-점검과-오류-패턴을-다시-열거했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -13730,6 +13754,12 @@ python research/evaluations/rtm_repair_memosigned_data.py
 python research/evaluations/rtm_repair_memosigned_policy.py
 python research/evaluations/rtm_repair_memoclip_policy.py
 python research/evaluations/rtm_repair_memorenew_policy.py
+python research/evaluations/rtm_repair_memosigned_score.py
+python research/evaluations/rtm_repair_memosigned_verify.py
+python research/evaluations/rtm_repair_memoclip_score.py
+python research/evaluations/rtm_repair_memoclip_verify.py
+python research/evaluations/rtm_repair_memorenew_score.py
+python research/evaluations/rtm_repair_memorenew_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

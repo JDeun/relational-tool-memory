@@ -52511,3 +52511,39 @@ GB10에서 167.77초 동안 실행했다. 전체 순전파와 재계산의 최�
 두 시점과 두 출처에서 얻는 오류 수 조합 81개를 모두 열거했다. 사후 우세의 방향은 최근 오류 수가 다르면 최근, 같으면 과거 순으로 적게 틀린 출처를 따르는 것과 일치했다. 사용 횟수를 맞춘 대조는 동점이 아닌 경우에 고정 확률로만 표시를 사용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memorenew_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7590-prefix-repair-memorenew-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7590-prefix-repair-memorenew-policy.npz)
+
+### R7585 편집은 대칭이지만 정답률은 대칭이 아니었다
+
+점검 시점의 신뢰도가 유지될 때 내부 편집으로 바뀐 선호의 기대 정답률은 Qwen 56.36%, Gemma 57.36%였다. 같은 예산에서 위치 코사인은 두 모델 모두 62.97%였다. 가린 경우 대비 완전 역전 시 손실은 각각 1.49%p, 2.06%p였다. 표시 방향의 기여는 두 모델에서 모두 +1.02%p였고 방향과 무관한 변화는 −0.47%p, −1.04%p였다. 대칭성과 우위 두 판정 모두 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosigned_score.py) · [실험 정보](../research/results/rtm-autoresearch-7585-prefix-repair-memosigned-score.json) · [원본 배열](../research/results/rtm-autoresearch-7585-prefix-repair-memosigned-score.npz)
+
+### R7586 표시별 예측과 역전 보호 재계산
+
+표시 순서와 숨은 규칙을 바꿔 같은 관측에 대한 답을 재구성했다. 여덟 묶음의 기대값과 14개 비교 및 방향별 효과를 독립 계산으로 확인했다. 가장 작은 Holm 보정 p값은 0.798이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memosigned_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7586-prefix-repair-memosigned-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7586-prefix-repair-memosigned-verify.npz)
+
+### R7588 편집을 줄이면 일반 문장의 교란과 도구 답변의 이득이 함께 줄었다
+
+일반 문장 24개에 무관한 기억을 주입한 조건에서 평균 총변동 거리는 Qwen 0.06528에서 0.00334, Gemma 0.13285에서 0.01006으로 줄었다. 최상위 토큰 변경은 두 모델 모두 제한 후 72조건 중 0건이었다. 실제 함수 요청에서 최종 로짓 정답률이 4.27~6.27%p 하락해 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoclip_score.py) · [실험 정보](../research/results/rtm-autoresearch-7588-prefix-repair-memoclip-score.json) · [원본 배열](../research/results/rtm-autoresearch-7588-prefix-repair-memoclip-score.npz)
+
+### R7589 제한 비율과 분포 변화 검산
+
+출처 표시 세 가지에 같은 비율로 적용한 제한을 검산했다. 어휘 구간별로 저장한 총변동 거리와 KL 발산의 기여분을 합산하고 최상위 토큰 및 두 가지 판독의 손실을 대조했다. 원래 일반 문장에 대한 전체 어휘 재계산 오차는 0.000046 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoclip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7589-prefix-repair-memoclip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7589-prefix-repair-memoclip-verify.npz)
+
+### R7591 새 점검은 역전 손실을 줄였지만 과거까지 쓴 이득은 불확실했다
+
+한쪽 기록만 틀리고 신뢰도가 역전될 때 두 모델 모두 과거 네 건만 사용하면 47.89%, 신뢰도 문턱으로 갱신하면 51.86%, 최근 네 건만 사용하면 52.11%였다. 점검 전체 여덟 건에서 각 대조가 참고하는 부분만 달랐다. 유지 대 역전을 3 대 1로 섞은 전체 기대 정답률은 내부가 56.17%, 57.30%, 같은 문턱을 사용한 위치 코사인이 63.66%였다. 두 모델 모두 역전 보호는 통과했지만 우위 기준에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorenew_score.py) · [실험 정보](../research/results/rtm-autoresearch-7591-prefix-repair-memorenew-score.json) · [원본 배열](../research/results/rtm-autoresearch-7591-prefix-repair-memorenew-score.npz)
+
+### R7592 가능한 점검과 오류 패턴을 다시 열거했다
+
+여덟 점검과 두 기록의 오류 조합을 독립적으로 전개했다. 출처를 표시하는 비율은 문턱 사용과 무작위 모두 54.60%였다. 혼합 분포에서 둘 중 한 기록만 잘못되면 동률에 절반을 부여한 출처 선택은 61.69%, 최종 내부 편집의 변화 방향이 고른 답은 52.19%였다. 출처 선택의 이득 전체가 답으로 이어지지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorenew_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7592-prefix-repair-memorenew-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7592-prefix-repair-memorenew-verify.npz)

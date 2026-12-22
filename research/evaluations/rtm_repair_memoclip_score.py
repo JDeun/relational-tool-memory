@@ -6,8 +6,8 @@ from rtm_repair_memoaudit_score import DEN, integrate
 
 io, PINS, src = p.io, p.PINS, p.src
 DEST = p.file(7588, "score")
-LOCK = "LOCK7587"
-COMMIT = "COMMIT7587"
+LOCK = "ed7325cc9aac947a89d74c9b6e83e23ff65c3749a82059d678760edbf8dc6217"
+COMMIT = "3c08746d6d71203f423f4bdb1f74cdd156ea539b"
 
 
 def evaluate(z, raw):

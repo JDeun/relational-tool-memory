@@ -6,8 +6,8 @@ import rtm_repair_memosigned_policy as p
 
 io, PINS, src = p.io, p.PINS, p.src
 DEST = src.file(7585, "score")
-LOCK = "LOCK7584"
-COMMIT = "COMMIT7584"
+LOCK = "cf851b6819f1b9812052a17b3c86c5eb45e375ac06aa5143f7ca692ae4e4059d"
+COMMIT = "3c08746d6d71203f423f4bdb1f74cdd156ea539b"
 DEN = 256 * prior.DEN
 
 
