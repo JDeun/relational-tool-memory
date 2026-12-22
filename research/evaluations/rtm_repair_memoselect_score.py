@@ -6,8 +6,8 @@ from rtm_repair_memobind_score import exact, holm
 
 io, PINS, src = p.io, p.PINS, p.src
 DEST = src.file(7570, "score")
-LOCK = "LOCK7569"
-COMMIT = "COMMIT7569"
+LOCK = "07ce7e1ba6518041030b52868e5633228a5ab87e5ea582c55fe90a30a0937026"
+COMMIT = "262b1b89e328a942c32ac0f8c680013d363fb28b"
 
 
 def usage(z):

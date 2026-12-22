@@ -7,8 +7,8 @@ import rtm_repair_memoaudit_policy as p
 from rtm_repair_memobind_score import holm
 
 io, PINS = p.io, p.PINS
-LOCK = "LOCK7572"
-COMMIT = "COMMIT7572"
+LOCK = "a09afabe75c5e8d9c2f72d5536d7863ef9bcbc8ca5bc1e51c93b2400b726fdc2"
+COMMIT = "262b1b89e328a942c32ac0f8c680013d363fb28b"
 DEST = p.file(7573, "score")
 DEN = 5 * 2 * 2 * 20**10
 
