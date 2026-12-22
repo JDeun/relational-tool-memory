@@ -56371,3 +56371,21 @@ R8048에서 두 내부 모델은 모호한 현재 관측에서 과거 승인 여
 [변경한 층](../research/evaluations/rtm_repair_memoquotapair_layer.py)은 공동 슬롯의 첫 선형식에 10개 곱의 가중합을 더한다. 새 가중치 80개는 0으로 시작한다. 단위 시험에서 같은 시드로 만든 두 구조의 초기 출력이 일치하고 누락한 과거와 연결된 항에 기울기가 생기지 않음을 확인했다. R8041과 자료 배열의 해시가 같다.
 
 [계산 코드](../research/evaluations/rtm_repair_memoquotapair_data.py) · [실험 정보](../research/results/rtm-autoresearch-8050-prefix-repair-memoquotapair-data.json) · [원본 배열](../research/results/rtm-autoresearch-8050-prefix-repair-memoquotapair-data.npz)
+
+### R8051 Qwen 공동 슬롯에 관측의 곱을 넣고 두 가지 위치를 학습했다
+
+내부와 외부 투영 모두 33,040개 파라미터를 학습했다. 동일한 첫 배치에서 손실은 기존 구조와 각각 같았다. 학습에 각각 28.03초, 11.43초가 걸렸다. 이전 기록을 재구성한 뒤의 점수 차이와 일반 입력 비활성 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotapair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8051-prefix-repair-memoquotapair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8051-prefix-repair-memoquotapair-qwen.npz)
+
+### R8052 Gemma에서 같은 조합 항의 영향을 검사했다
+
+내부와 외부 투영 각각 49,424개 파라미터를 학습했으며 학습 시간은 14.53초와 10.08초였다. 두 방식 모두 첫 학습 손실은 기존 방식과 같았고, 과거를 복원한 뒤의 점수 차이와 비활성 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotapair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8052-prefix-repair-memoquotapair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8052-prefix-repair-memoquotapair-gemma.npz)
+
+### R8053 기존 구조와 입력 및 학습 조건을 대조해 새 예측을 저장했다
+
+입력 토큰, 쓰기 위치, 관측 키, 두 과제의 허용 어휘와 학습 순서가 같았다. 내부와 외부 각각 8행 10열 가중치 하나만 추가됐다. 같은 북부 빈도표를 사용한다. 채점 전에 원본을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoquotapair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8053-prefix-repair-memoquotapair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8053-prefix-repair-memoquotapair-policy.npz)
