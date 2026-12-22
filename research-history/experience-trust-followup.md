@@ -50869,3 +50869,15 @@ R7394에서 한 토큰으로 명시한 숫자조차 바꿨을 때 선택이 달�
 R7393의 보정 선택을 유지했다. 두 번호를 모두 넣은 로짓 차이와 중립을 뺀 점수를 명시적·내부 방식에 각각 계산했다. 여러 언어를 합친 판독과 같은 언어, 다른 언어 판독을 저장했다. 여덟 보정 쌍의 연결 정답을 뒤집는 256개 대조도 같은 자료에서 계산했다. 기존 방식의 예측이 R7393과 모두 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_keycontrast_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7396-prefix-repair-keycontrast-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7396-prefix-repair-keycontrast-policy.npz)
+
+### R7397 두 번호의 응답을 빼자 내부 번호에 따른 차이가 드러났다
+
+R7393에서 선택한 내부 쓰기의 기본·중립 차감·반대 번호 차감 순서로 Qwen 51.17·57.42·73.44%, Gemma 50.39·53.13·63.28%였다. 기본 대비 +22.27·12.89%p로 양 언어와 각 물건 제외 기준을 통과했다. 그러나 같은 두 번의 실행으로 숫자를 명시하면 75.00·73.44%였다. 한 번의 외부 릿지는 72.66·86.72%였다. 반대 번호의 점수를 빼는 방식은 고유 이득에 미달했다. 번호를 바꿀 때의 차이가 정확한 방향이었던 사건 수는 128개 중 내부 94·81개, 명시적 96·94개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycontrast_score.py) · [실험 정보](../research/results/rtm-autoresearch-7397-prefix-repair-keycontrast-score.json) · [원본 배열](../research/results/rtm-autoresearch-7397-prefix-repair-keycontrast-score.npz)
+
+### R7398 언어 사이에서 옮긴 판독과 여덟 쌍 정답의 반전 대조를 검산했다
+
+반대 언어의 보정 예시 32행만 사용한 외부 판독은 영어 평가에서 Qwen 79.69%, Gemma 82.81%, 한국어에서 57.81·75.00%였다. 네 값 모두 사전 기준 55%를 넘겼다. 보정 물건별 정답 연결을 뒤집은 256가지 중 원래 연결 이상의 평균 성적은 각각 17·20가지였다. 실제 대응이 무작위 대응을 일관되게 압도한다고 보기는 어렵다. [독립 계산](../research/evaluations/rtm_repair_keycontrast_counts.py)으로 모든 판독과 대비를 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_keycontrast_verify.py) · [실험 정보](../research/results/rtm-autoresearch-7398-prefix-repair-keycontrast-verify.json) · [원본 배열](../research/results/rtm-autoresearch-7398-prefix-repair-keycontrast-verify.npz)
