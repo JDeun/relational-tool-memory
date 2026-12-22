@@ -11836,6 +11836,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r7858-어느-기록이-틀려도-정정할-수-있는-새-도구-64개와-비교-설계)에서 입력과 검증 범위를 확인한다.
 
+## R7859 Qwen3.5 0.8B Base의 두 방향 정정 학습 및 실제 내부 개입
+
+[실험 기록](experience-trust-followup.md#r7859-qwen35-08b-base의-두-방향-정정-학습-및-실제-내부-개입)에서 입력과 검증 범위를 확인한다.
+
+## R7860 Gemma 4 E2B의 두 방향 정정 학습 및 실제 내부 개입
+
+[실험 기록](experience-trust-followup.md#r7860-gemma-4-e2b의-두-방향-정정-학습-및-실제-내부-개입)에서 입력과 검증 범위를 확인한다.
+
+## R7861 어느 한 기록의 정정 전후 판정과 열다섯 판독 고정
+
+[실험 기록](experience-trust-followup.md#r7861-어느-한-기록의-정정-전후-판정과-열다섯-판독-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7864 출처 신뢰도의 차이에 따른 자리 바꿈 확률 고정
+
+[실험 기록](experience-trust-followup.md#r7864-출처-신뢰도의-차이에-따른-자리-바꿈-확률-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7867 다시 실행할 관측의 선택 확률 고정
+
+[실험 기록](experience-trust-followup.md#r7867-다시-실행할-관측의-선택-확률-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7870 기대 손실을 1%p 이내로 제한하는 오류 횟수 차이 고정
+
+[실험 기록](experience-trust-followup.md#r7870-기대-손실을-1p-이내로-제한하는-오류-횟수-차이-고정)에서 입력과 검증 범위를 확인한다.
+
+## R7873 개별 관측 및 관계의 독립 판독과 점수 잔차 고정
+
+[실험 기록](experience-trust-followup.md#r7873-개별-관측-및-관계의-독립-판독과-점수-잔차-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -15090,6 +15118,13 @@ python research/evaluations/rtm_repair_memopickguard_policy.py
 python research/evaluations/rtm_repair_memopickguard_score.py
 python research/evaluations/rtm_repair_memopickguard_verify.py
 python research/evaluations/rtm_repair_memorevise_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memorevise_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOREVISE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memorevise_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOREVISE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memorevise_policy.py
+python research/evaluations/rtm_repair_memoreviseorder_policy.py
+python research/evaluations/rtm_repair_memoreviseprobe_policy.py
+python research/evaluations/rtm_repair_memorevisebound_policy.py
+python research/evaluations/rtm_repair_memorevisejoint_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

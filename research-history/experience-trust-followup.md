@@ -54811,3 +54811,45 @@ R7864의 다섯 조건과 같은 검증 예산으로 이 규칙, 원래 순서, 
 같은 가중치, 같은 문장과 두 기록을 유지한 채 내부 쓰기에서만 일부를 가린다. R7858의 주 모델에서 개별 관측 두 개를 모두 남기고 통합 특징을 0으로 둔 경로, 통합만 남긴 경로, 과거 또는 최근만 남긴 경로를 사용한다. 개별 둘의 판독과 통합의 판독을 각각 계산하고 두 표시를 정렬한 점수 차를 더한 뒤 무편집 점수 차를 한 번 뺀다. 두 개별 기록도 따로 계산해 같은 방식으로 조합한다. 부호 판정은 조합한 후에 하며 절댓값 10⁻¹² 이하는 반점이다. 이 조합은 주 모델에 비해 경로를 더 계산하는 진단용 대조다.
 
 R7862와 같은 네 오류 조건을 평균한다. 모든 기록을 한 번에 쓴 경로가 개별 두 기록만 사용하거나 통합만 쓴 두 대조보다 두 모델 모두 각 1%p 이상 높고 네 검정의 보정 p값 모두 0.05 이하여야 상보성을 인정한다. 독립 판독의 점수 합보다 1%p 이상, 상태 조건을 상수로 고정해 재훈련한 대조보다 1%p 이상 높고 별도 네 검정의 보정 p값 모두 0.05 이하여야 이 두 대조에 대한 추가 이득으로 인정한다. 개별 둘을 함께 쓴 경로와 따로 쓴 경로의 합도 비교한다. 두 버전의 평균 전 각 사례에서 도움과 손해를 따로 집계한다. 모든 검정은 16군 양측 부호 반전 및 Holm 보정이다. 내부 비선형성에 따라 점수가 달라지더라도 답을 더 많이 맞힐지는 불확실하다. 통합 특징 안에도 개별 특징의 평균이 있으므로 이 시험은 R7858 표현의 각 묶음이 미치는 영향만 판단한다.
+
+### R7859 Qwen3.5 0.8B Base의 두 방향 정정 학습 및 실제 내부 개입
+
+일곱 경로를 과거 훈련 자료에서 각각 80회 학습했다. 새 시험 표시 1,024건에서 실제 내부 쓰기와 분리 계산의 로짓 차이는 최대 0.00000763이었다. 과거 또는 최근 한 건을 정정해 다시 구성한 각 512개 표시의 최대 차이는 양쪽 모두 0.00001526이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevise_run.py) · [실험 정보](../research/results/rtm-autoresearch-7859-prefix-repair-memorevise-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-7859-prefix-repair-memorevise-qwen.npz)
+
+### R7860 Gemma 4 E2B의 두 방향 정정 학습 및 실제 내부 개입
+
+같은 자료와 설정에서 일곱 경로를 학습했다. 실제 내부 쓰기와 분리 계산의 최대 오차는 0.00001526, 과거와 최근을 바로잡은 두 경우에는 각각 0.00002289였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevise_run.py) · [실험 정보](../research/results/rtm-autoresearch-7860-prefix-repair-memorevise-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-7860-prefix-repair-memorevise-gemma.npz)
+
+### R7861 어느 한 기록의 정정 전후 판정과 열다섯 판독 고정
+
+살아 있는 모델 내부에 썼을 때와 분리 계산, 두 방향의 근거 재구성에서 표시 순서를 합친 판정의 일치를 확인했다. 한 관측이 두 버전에서 같은 값이면 해당 버전 표지를 바꿔도 답이 동일했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevise_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7861-prefix-repair-memorevise-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7861-prefix-repair-memorevise-policy.npz)
+
+### R7864 출처 신뢰도의 차이에 따른 자리 바꿈 확률 고정
+
+오류 횟수 두 개를 각 이력 길이에서 모두 합산했다. 최근 기록을 항상 따르는 합성 대조에서 감사 12건이 평균 이득을 내더라도 (25%,10%)에서 2.51%p 손실을 내므로 채택되지 않는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviseorder_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7864-prefix-repair-memoreviseorder-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7864-prefix-repair-memoreviseorder-policy.npz)
+
+### R7867 다시 실행할 관측의 선택 확률 고정
+
+이전 R7822 도구에서만 구별 가능성을 학습하고 새 도구에서 각 관측에 적용했다. 다른 위치의 관측 값을 바꿔도 이 추정이 달라지지 않는지 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memoreviseprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7867-prefix-repair-memoreviseprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7867-prefix-repair-memoreviseprobe-policy.npz)
+
+### R7870 기대 손실을 1%p 이내로 제한하는 오류 횟수 차이 고정
+
+출처별 검증 12건에서 최근 출처의 오류 수가 과거보다 세 건 이상 많을 때 교환한다. 최근이 열세가 아닌 영역에서 이론상 기대 손실 상한은 0.703%p였다. 차이가 두 건일 때에는 최악 손실의 하한이 1.345%p였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisebound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7870-prefix-repair-memorevisebound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7870-prefix-repair-memorevisebound-policy.npz)
+
+### R7873 개별 관측 및 관계의 독립 판독과 점수 잔차 고정
+
+각 부분의 점수 차에서 중복한 무편집 기여를 한 차례 뺐다. 전체 쓰기와 별도로 계산한 합 사이의 차이를 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memorevisejoint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-7873-prefix-repair-memorevisejoint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-7873-prefix-repair-memorevisejoint-policy.npz)
