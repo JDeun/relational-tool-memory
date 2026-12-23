@@ -17392,6 +17392,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9247-원래-판정과-시계-및-수요-단위를-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R9248 한 번 계산한 두 출처 점수를 같은 저장 한도로 재사용했다
+
+[실험 기록](experience-trust-followup.md#r9248-한-번-계산한-두-출처-점수를-같은-저장-한도로-재사용했다)에서 입력과 검증 범위를 확인한다.
+
+## R9249 정정 시간은 비슷해졌고 최초 판독 비용은 남았다
+
+[실험 기록](experience-trust-followup.md#r9249-정정-시간은-비슷해졌고-최초-판독-비용은-남았다)에서 입력과 검증 범위를 확인한다.
+
+## R9250 관계 재조인과 상태별 판정 및 최초 점수 복원을 검산했다
+
+[실험 기록](experience-trust-followup.md#r9250-관계-재조인과-상태별-판정-및-최초-점수-복원을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22035,6 +22047,9 @@ python research/evaluations/rtm_repair_memodaygatecross_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayfirstcost_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayfirstcost_score.py
 python research/evaluations/rtm_repair_memodayfirstcost_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypaircache_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaypaircache_score.py
+python research/evaluations/rtm_repair_memodaypaircache_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
