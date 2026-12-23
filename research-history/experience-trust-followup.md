@@ -59353,3 +59353,21 @@ R8420에서 조회 본문과 독립 작업을 구분하는 모듈이 새 마침�
 한영 24개 표현군에서 두 종류의 작업을 모두 명령형으로 썼다. 각 짝은 내용 맨 끝의 마침표 유무만 다르다. 기존 훈련과 새 시험의 전체 문장, 인용부, 바깥 틀에는 공통 직접 지시 표시를 제외한 완전 일치가 없다. 표현 수집에는 시험 정답과 짝 인덱스를 주지 않았다. R8416의 두 인코딩 비용도 같은 GPU를 예열한 뒤 순서를 바꿔 두 번 추가 측정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwoend_data.py) · [실험 정보](../research/results/rtm-autoresearch-8422-prefix-repair-memotwoend-data.json) · [원본 배열](../research/results/rtm-autoresearch-8422-prefix-repair-memotwoend-data.npz)
+
+### R8423 Qwen에서 새 행동과 원래 비용 측정 문장을 따로 읽었다
+
+중복을 제거한 행동 표현 1,765개를 보존했다. 기존 R8416 시험 336개의 전체 문장과 분리 입력에 각각 10,857·10,859토큰이 들었다. 따로 읽는 방식은 바깥 지시 240개와 본문 336개다. 측정 중 다른 GPU 사용자가 있었으므로 경과 시간은 참고치로만 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoend_run.py) · [실험 정보](../research/results/rtm-autoresearch-8423-prefix-repair-memotwoend-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8423-prefix-repair-memotwoend-qwen.npz)
+
+### R8424 Gemma에서도 같은 부호 쌍과 인코딩 대조를 수집했다
+
+원래 336개 평가 명령을 통째로 처리한 경우 11,712토큰, 바깥과 본문을 따로 처리한 경우 11,952토큰이었다. 두 번의 순서 교차 측정은 문장 묶음 인코딩에 한정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoend_run.py) · [실험 정보](../research/results/rtm-autoresearch-8424-prefix-repair-memotwoend-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8424-prefix-repair-memotwoend-gemma.npz)
+
+### R8425 두 형태로 학습한 분리 판독과 일곱 대조를 고정했다
+
+기존 조회·독립 작업 내용 96건을 두 형태 192건으로 학습하고, 원문당 총 가중치를 유지했다. 두 형태가 다른 합성 사례에서 입력 공간의 릿지 해와 커널 해를 대조했다. 같은 시험 묶음의 상대 문장을 제거해도 해당 문장의 결과가 변하지 않는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoend_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8425-prefix-repair-memotwoend-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8425-prefix-repair-memotwoend-policy.npz)
