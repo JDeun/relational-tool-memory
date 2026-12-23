@@ -53,9 +53,9 @@ def _codes(ep, rule):
     return live, correction
 
 
-def confirm(ep, public, lock, raw, i):
-    """Check 17 readers for one model and return the per-order archive XOR."""
-    order = data.permutation()
+def confirm(ep, public, lock, raw, i, config=data):
+    """Check paired readers for one model and return the per-order archive XOR."""
+    order = config.permutation()
     swap = np.asarray(public["swap"])
     if swap.shape != (256,) or swap.dtype.kind not in "iu":
         raise ValueError("Expected one integer partner per notice")
@@ -71,8 +71,8 @@ def confirm(ep, public, lock, raw, i):
     ):
         raise ValueError("Invalid current day pairs")
     saved = lock["prediction"][i]
-    if saved.shape != (3, 17, 256, 32, 4) or saved.dtype.kind not in "iu":
-        raise ValueError("Expected three seeds and seventeen integral date predictions")
+    if saved.shape != (3, len(config.ARMS), 256, 32, 4) or saved.dtype.kind not in "iu":
+        raise ValueError("Expected three seeds and complete integral date predictions")
     for field, shape in (
         (lock["hidden"][i], (2, 256, 2)),
         (lock["text"], (2, 256, 2)),
@@ -91,7 +91,7 @@ def confirm(ep, public, lock, raw, i):
         np.testing.assert_array_equal(
             saved[:, arm],
             np.broadcast_to(expected, (3, 256, 32, 4)),
-            err_msg=data.ARMS[arm],
+            err_msg=config.ARMS[arm],
         )
 
     def paired(scores):
@@ -122,4 +122,6 @@ def confirm(ep, public, lock, raw, i):
     for arm, role in enumerate(lock["role"][i], start=13):
         standard = np.where(role[:, None, None] >= 0, normal // 2, normal % 2)
         check(arm, dates[accounts, standard])
+    if config.ARMS[-1] == "previousSymmetric":
+        check(17, read(paired(raw["previous"]), write=True))
     return correction

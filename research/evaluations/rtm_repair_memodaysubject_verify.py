@@ -66,14 +66,14 @@ def native(raw, ep, public, correction):
     }
 
 
-def report():
-    public, ep, lock, score = [data.read(n) for n in (8681, 8682, 8685, 8686)]
-    order = data.permutation().argsort()
+def evaluate(config, first, recount_fn):
+    public, ep, lock, score = [config.read(first + n) for n in (0, 1, 4, 5)]
+    order = config.permutation().argsort()
     pred = lock["prediction"]
     np.testing.assert_equal(ep["calls"], 224)
     np.testing.assert_array_equal(public["trainSwap"], np.arange(128) ^ 2)
     np.testing.assert_array_equal(
-        ep["trainY"], np.array(data.GRID).T[np.arange(128) % 4 // 2]
+        ep["trainY"], np.array(config.GRID).T[np.arange(128) % 4 // 2]
     )
     grid = _decode(ep).reshape(32, 4)
     live = np.stack([grid // 2, grid % 2], axis=-1)
@@ -87,18 +87,18 @@ def report():
         row[:] = ep["dates"][np.arange(32)[:, None], trial.astype(int)]
     np.testing.assert_array_equal(score["target"], target)
     np.testing.assert_array_equal(score["conflict"], different)
-    replay = recount(pred[:, :, :, order], target, different)
+    replay = recount_fn(pred[:, :, :, order], target, different)
     for k, v in replay.items():
         np.testing.assert_allclose(score[k], v, atol=1e-12, rtol=0)
     records = []
     for i in range(2):
-        raw = data.read(8683 + i)
-        correction = confirm(ep, public, lock, raw, i)
+        raw = config.read(first + 2 + i)
+        correction = confirm(ep, public, lock, raw, i, config)
         stats = native(raw, ep, public, correction)
         paired = {k: raw["paired_" + k] for k in ("time", "timedPred", "order", "plan")}
         for k in ("order", "plan"):
             np.testing.assert_array_equal(paired[k], raw[k])
-        measurements = cost(paired, pred[i, 0, :13], target[data.permutation()])
+        measurements = cost(paired, pred[i, 0, :13], target[config.permutation()])
         for k, v in measurements.items():
             np.testing.assert_allclose(score["cost_" + k][i], v, atol=1e-10, rtol=1e-12)
         checks = [
@@ -127,9 +127,9 @@ def report():
     np.testing.assert_array_equal(score["directGate"], direct)
     valid = out["traceValid"] & restored
     return {
-        "run": 8687,
-        "registration": data.REG,
-        "sources": [data.PINS[n] for n in range(8681, 8687)],
+        "run": first + 6,
+        "registration": config.REG,
+        "sources": [config.PINS[n] for n in range(first, first + 6)],
         "layout": "Replay 17 panels, all native sample logits, family intervals and four timed outputs. Separate measurement validity from scientific criteria.",
     }, {
         **out,
@@ -142,6 +142,10 @@ def report():
         "efficient": score["efficient"] & valid,
         "costValid": score["cost_valid"],
     }
+
+
+def report():
+    return evaluate(data, 8681, recount)
 
 
 if __name__ == "__main__":

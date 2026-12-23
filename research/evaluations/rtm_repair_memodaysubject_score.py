@@ -8,22 +8,22 @@ from rtm_repair_memodaystatus_sql import generate
 from rtm_repair_memodaysubject_grade import grade
 
 
-def report():
-    ep, lock = data.read(8682), data.read(8685)
-    visible, sealed = generate(868102, 32)
+def evaluate(config, first, seed, grade_fn):
+    ep, lock = config.read(first + 1), config.read(first + 4)
+    visible, sealed = generate(seed, 32)
     for k, v in visible.items():
         np.testing.assert_array_equal(ep[k], v)
-    perm = data.permutation()
+    perm = config.permutation()
     order = perm.argsort()
     pred = lock["prediction"]
     status = sealed["status"]
     target = targets(ep["dates"], status)
     moved = ep["histFlags"][order, :, None, :] != status
     conflict = moved[..., 0] != moved[..., 1]
-    out = grade(pred[:, :, :, order], target, conflict)
+    out = grade_fn(pred[:, :, :, order], target, conflict)
     cost = []
     for i in range(2):
-        raw = data.read(8683 + i)
+        raw = config.read(first + 2 + i)
         paired = {
             k.removeprefix("paired_"): v
             for k, v in raw.items()
@@ -44,11 +44,11 @@ def report():
         & (mem[:, :1] <= mem[:, 1:3])
     ).all(axis=1)
     return {
-        "run": 8686,
-        "registration": data.REG,
-        "sources": [data.PINS[n] for n in range(8682, 8686)],
-        "arms": data.ARMS,
-        "timed": data.PROFILE["paired_timed"],
+        "run": first + 5,
+        "registration": config.REG,
+        "sources": [config.PINS[n] for n in range(first + 1, first + 5)],
+        "arms": config.ARMS,
+        "timed": config.PROFILE["paired_timed"],
         "layout": "Canonical order. Overall, conflicting and agreeing changes. Paired prompt family intervals. Accuracy gates pending independent replay and general controls. Timings exclude encoding, indexing setup and SQL.",
     }, {
         **out,
@@ -61,6 +61,10 @@ def report():
         "directGate": unique,
         "efficient": efficient,
     }
+
+
+def report():
+    return evaluate(data, 8681, 868102, grade)
 
 
 if __name__ == "__main__":

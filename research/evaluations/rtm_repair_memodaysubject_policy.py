@@ -10,7 +10,7 @@ from rtm_repair_memodaysubject_reference import contrast
 from rtm_repair_memodaysubject_swap import symmetric
 
 
-def propose(raw, ep, text, hidden, role, swap):
+def propose(raw, ep, text, hidden, role, swap, *, previous=False):
     p = np.arange(256)
     seed = np.arange(3)[:, None, None, None]
     signs = status(ep, ep["newProbe"])
@@ -46,16 +46,18 @@ def propose(raw, ep, text, hidden, role, swap):
     )
     for preference in role:
         proposed.append(read(grid[(preference < 0).astype(int)], write=False))
+    if previous:
+        proposed.append(read(symmetric(raw["previous"], swap)))
     return np.stack(proposed, axis=1)
 
 
-def report():
-    public, ep = data.read(8681), data.read(8682)
+def evaluate(config, first, *, previous=False):
+    public, ep = config.read(first), config.read(first + 1)
     y = ep["trainY"] @ np.array(data.GRID) / 4
     text = ridge.text(public["train"], public["test"], y)
     rows, states, roles = [], [], []
-    for n in (8683, 8684):
-        raw = data.read(n)
+    for n in (first + 2, first + 3):
+        raw = config.read(n)
         hidden = ridge.hidden(raw["train"], raw["test"], y)
         role = contrast(
             public["train"],
@@ -65,14 +67,16 @@ def report():
             public["swap"],
             ep["trainY"][:, 1],
         )
-        rows.append(propose(raw, ep, text, hidden, role, public["swap"]))
+        rows.append(
+            propose(raw, ep, text, hidden, role, public["swap"], previous=previous)
+        )
         states.append(hidden)
         roles.append(role)
     return {
-        "run": 8685,
-        "registration": data.REG,
-        "sources": [data.PINS[n] for n in range(8681, 8685)],
-        "arms": data.ARMS,
+        "run": first + 4,
+        "registration": config.REG,
+        "sources": [config.PINS[n] for n in range(first, first + 4)],
+        "arms": config.ARMS,
         "layout": "Shuffled prompts. Only feature vectors cross the swap. All account observations and date writes use the original order. No current labels.",
     }, {
         "prediction": np.stack(rows),
@@ -80,6 +84,10 @@ def report():
         "text": text,
         "role": np.stack(roles),
     }
+
+
+def report():
+    return evaluate(data, 8681)
 
 
 if __name__ == "__main__":

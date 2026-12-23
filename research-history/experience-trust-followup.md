@@ -61543,3 +61543,21 @@ R8683과 같은 순서로 첫 초기값 256개 요청에서 표현 획득 이후
 처리하는 입력 행 수와 학습률을 유지하고, 64개 짝 중 48개는 두 조건이 충돌하게 했다. 이전 두 백본에서 얻은 세 초기값의 원래 판독기 가중치도 같은 새 입력에 사용하도록 동결했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayfocus_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8703-prefix-repair-memodayfocus-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8703-prefix-repair-memodayfocus-extra.npz)
+
+### R8704 Qwen의 충돌 학습 원본
+
+384단계 세 초기값에서 각각 훈련한 내부와 직접 대조, 기존 가중치를 적용한 결과를 보존했다. 원문과 교환문 개입과 날짜 쓰기를 실제 백본으로 다시 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocus_run.py) · [실험 정보](../research/results/rtm-autoresearch-8704-prefix-repair-memodayfocus-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8704-prefix-repair-memodayfocus-qwen.npz)
+
+### R8705 Gemma의 충돌 학습 원본
+
+동일 일정으로 독점 실행했고 GB10에서 얻은 두 백본의 원본 해시를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocus_run.py) · [실험 정보](../research/results/rtm-autoresearch-8705-prefix-repair-memodayfocus-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8705-prefix-repair-memodayfocus-gemma.npz)
+
+### R8706 기존 판독기를 포함한 18개 선택 동결
+
+평가의 문형과 언어 순서를 공개하지 않고 입력 문구로만 교환 짝을 찾았다. 이전 가중치도 같은 교환과 개별 주문 정보로 평가한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocus_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8706-prefix-repair-memodayfocus-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8706-prefix-repair-memodayfocus-policy.npz)
