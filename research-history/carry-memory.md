@@ -15016,6 +15016,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8653-손익분기와-두-지역-공동-성공률-검산)에서 입력과 검증 범위를 확인한다.
 
+## R8654 GB10 CPU에서 같은 SQL 조회와 문구 분류 계측
+
+[실험 기록](experience-trust-followup.md#r8654-gb10-cpu에서-같은-sql-조회와-문구-분류-계측)에서 입력과 검증 범위를 확인한다.
+
+## R8655 동일한 256건의 정답과 시간 비교
+
+[실험 기록](experience-trust-followup.md#r8655-동일한-256건의-정답과-시간-비교)에서 입력과 검증 범위를 확인한다.
+
+## R8656 검사 순서와 두 구현의 동일성 독립 검산
+
+[실험 기록](experience-trust-followup.md#r8656-검사-순서와-두-구현의-동일성-독립-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19065,6 +19077,9 @@ python research/evaluations/rtm_repair_memodayprobe_verify.py
 python research/evaluations/rtm_repair_memodaynoise_policy.py
 python research/evaluations/rtm_repair_memodaynoise_score.py
 python research/evaluations/rtm_repair_memodaynoise_verify.py
+# CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_memodaycpu_run.py research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycpu_score.py
+python research/evaluations/rtm_repair_memodaycpu_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

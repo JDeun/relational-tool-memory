@@ -1,10 +1,10 @@
 # 두 지역의 규칙이 같을 때와 다를 때
 
-R8641∼8653 · Qwen3.5-0.8B-Base와 Gemma 4 E2B · GB10
+R8641∼8656 · Qwen3.5-0.8B-Base와 Gemma 4 E2B · GB10
 
 두 지역이 모두 같은 규칙을 따르는 공지에서 기존 RTM은 두 답을 동시에 맞히지 못했다. 공통 규칙도 학습하자 이 비율은 Qwen 51.56%, Gemma 50.00%까지 올랐다. 하지만 **서로 다른 규칙을 구분하는 능력이 약해져 채택을 보류했다.** 대상 지역의 문구만 읽은 분류기가 전체 정답률 92.58%로 두 모델보다 앞섰다.
 
-같은 정보를 읽고 동일한 점수로 날짜를 직접 고르는 방식과 비교하면, **모델 내부에 쓰는 방식이 더 효율적이라는 증거도 없었다.** 256건을 처리하는 시간은 각각 0.24%, 0.78% 늘었고 정답당 GPU 에너지 차이는 두 모델 모두 1% 미만이었다. [시간과 자원 측정](#처리-시간과-자원)에서 기존 RTM, 입력을 한 번만 읽는 경로와도 비교한다.
+같은 정보를 읽고 동일한 점수로 날짜를 직접 고르는 방식과 비교하면, **모델 내부에 쓰는 방식이 더 효율적이라는 증거도 없었다.** 256건을 처리하는 시간은 각각 0.24%, 0.78% 늘었고 정답당 GPU 에너지 차이는 두 모델 모두 1% 미만이었다. [시간과 자원 측정](#처리-시간과-자원)에서 기존 RTM, 입력을 한 번만 읽는 경로와도 비교한다. [CPU 문구 분류](#cpu-문구-분류의-비용)는 같은 256건 중 238건을 맞히고 21.24 ms 만에 마쳤다.
 
 ## 왜 같은 규칙을 시험했나
 
@@ -138,6 +138,24 @@ GB10에서 모델을 하나씩 실행했다. 첫 초기값의 섞인 첫 256건 
 - 같은 점수 직접 대비 정답당 GPU 에너지는 Qwen +0.72%, Gemma −0.53%였다. Gemma는 정답 한 건이 더 많았고 전체 에너지는 872.92 J와 872.55 J였다. 두 모델 모두 시간과 정답당 에너지를 각각 5% 이상 줄이는 사전 기준을 충족하지 못했다. 작은 측정 차이로 속도 우열을 단정할 수 없다.
 - 원문 직접 대비 새 RTM의 초당 정답은 각각 5.46%, 11.53% 적었다. CPU는 프로세스 시간이며 CUDA는 PyTorch 할당량이다. NVML은 구간 내 동기화를 포함해 장치 전체를 계측한다. 시스템 전력과 총메모리는 측정하지 않았다. 모델 로딩·훈련·예열·네트워크·자유 생성·추가 진단·정정은 제외했다. 이 표에서는 대상 문구 분류의 비용을 측정하지 않았다.
 
+## CPU 문구 분류의 비용
+
+R8654∼8656에서 가장 정확했던 문구 분류기도 같은 GB10에서 [따로 계측했다](https://github.com/JDeun/relational-tool-memory/commit/ec28bcbc65bd8979737299f7527f831507526ae9). 이미 본 시험의 비용을 확인하는 후속 비교다. [문구 분류기의 학습 결과](../research/evaluations/rtm_repair_memodaycpu_layer.py)를 문자 조각별 계수와 절편으로 합쳤다. 백본 호출은 0회다. 두 SQL 조회와 지역 표시, 후보 날짜 계산에 같은 코드와 순서를 사용했다. 매번 원문에서 문자 조각을 새로 세고 날짜까지 반환했다. 모델과 문구 경로 모두 로딩과 학습을 제외했다.
+
+| 방식 | 정답/256 | 256건 총시간 ms | 8건 중앙값 ms | 8건 95백분위 ms | 정답/초 | CPU ms/건 |
+|---|---:|---:|---:|---:|---:|---:|
+| CPU 문구 분류 | 238 | 21.24 | 0.670 | 0.810 | 11,203.56 | 0.083 |
+| Qwen RTM | 197 | 18,263.79 | 568.72 | 609.57 | 10.79 | 71.39 |
+| Gemma RTM | 174 | 18,593.29 | 579.05 | 620.27 | 9.36 | 72.65 |
+
+CPU에서 네 묶음을 예열한 뒤 같은 256건을 11회 반복했다. 첫 반복은 37.67 ms, 전체 범위는 21.21∼37.67 ms였다. 표의 CPU 분류 총시간과 건당 CPU 시간은 11회 중앙값이고, 묶음 지연은 352묶음에서 계산했다. 모델 경로는 위의 단일 계측이다. 반복은 시간 변동을 확인하기 위한 것으로 정확도 표본은 256건이다. 이 하위 표본의 문구 정답률은 92.97%이고 전체 시험에서는 92.58%다.
+
+- [독립 검산](../research/evaluations/rtm_repair_memodaycpu_verify.py)으로 11회 모든 예측이 R8645와 일치하고 점수의 최대 차이가 $1.08\times10^{-14}$ 미만임을 확인했다. 첫 256건의 정답 수를 유지하면서 총시간 절반 이하와 초당 정답 두 배 이상이라는 사전 기준을 두 모델에 대해 모두 충족했다.
+- 계수 5,085개와 절편을 담은 파이썬 객체의 크기를 합하면 498,432바이트다. 이는 프로세스 전체 사용량이나 위의 CUDA 최고 할당량과 직접 비교할 수 없다. CPU 에너지나 시스템 전체 전력은 측정하지 않았다.
+- **이 형식의 공지에서 날짜만 반환한다면 문구 분류가 가장 빠르고 정확했다.** 대상 문장에 단서가 있고 두 날짜 후보가 주어졌다. 이 과제로 일반 대화나 다른 도구에서의 성능, 기억이 필요한 요청의 효율을 판단할 수 없다.
+
+[CPU 계측 코드](../research/evaluations/rtm_repair_memodaycpu_run.py) · [원본](../research/results/rtm-autoresearch-8654-prefix-repair-memodaycpu-run.npz) · [채점](../research/results/rtm-autoresearch-8655-prefix-repair-memodaycpu-score.npz) · [검산](../research/results/rtm-autoresearch-8656-prefix-repair-memodaycpu-verify.npz)
+
 ## 재현
 
 [입력 고정](https://github.com/JDeun/relational-tool-memory/commit/58881f5c9ce98d95c665f91a71e26bc00a701c57) · [Qwen 원본](../research/results/rtm-autoresearch-8643-prefix-repair-memodayboth-qwen.npz) · [Gemma 원본](../research/results/rtm-autoresearch-8644-prefix-repair-memodayboth-gemma.npz) · [채점](../research/results/rtm-autoresearch-8646-prefix-repair-memodayboth-score.npz) · [독립 검산](../research/results/rtm-autoresearch-8647-prefix-repair-memodayboth-verify.npz)
@@ -146,7 +164,15 @@ GB10에서 모델을 하나씩 실행했다. 첫 초기값의 섞인 첫 256건 
 
 ```sh
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
-python research/evaluations/rtm_repair_reproduce.py --first 8641 --last 8653 --jobs 3
+python research/evaluations/rtm_repair_reproduce.py --first 8641 --last 8656 --jobs 3
 ```
 
-이 명령은 저장된 모델 출력의 무결성을 검사하고 나머지 계산을 다시 한다. [GB10 실행 예시](role-contrast.md)에서 `tag=dayboth`, `start=8641`을 쓰고 마지막 명령에 `--serial`을 붙이면 새 계측을 얻는다. 로더에 MCP 의존성이 필요하다. 다음 검증에는 대상 문구를 그대로 유지한 채 다른 곳에서 관측한 사실에 따라 정답이 달라지는 문제도 필요하다.
+이 명령은 저장된 모델 출력과 CPU 계측 원본의 무결성을 검사하고 나머지 계산을 다시 한다. [GB10 실행 예시](role-contrast.md)에서 `tag=dayboth`, `start=8641`을 쓰고 마지막 명령에 `--serial`을 붙이면 새 계측을 얻는다. 로더에 MCP 의존성이 필요하다. 다음 검증에는 대상 문구를 그대로 유지한 채 다른 곳에서 관측한 사실에 따라 정답이 달라지는 문제도 필요하다.
+
+위와 같은 환경에서 CPU만으로 다시 계측하려면 새 출력 폴더를 사용한다. 기존 SQL 준비 코드를 가져오므로 PyTorch 등 연구 환경의 의존성은 필요하다. 백본 가중치를 읽지는 않는다.
+
+```sh
+out=$(mktemp -d)
+CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  python research/evaluations/rtm_repair_memodaycpu_run.py research/results "$out"
+```

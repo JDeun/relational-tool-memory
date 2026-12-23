@@ -61147,3 +61147,21 @@ R8646의 정답률과 네 가지 모델 경로의 자원 사용은 이미 공개
 R8643과 R8644의 섞인 첫 256건과 주문 배치 순서를 그대로 사용한다. 8건 단위 네 번 예열 후 32묶음 전부를 연속 11회 측정한다. 주 비교는 256건의 총시간 중앙값, 256건 중 맞힌 수, 초당 정답, 8건 지연의 중앙값과 95백분위, CPU 시간이다. 첫 반복과 전체 반복 범위를 함께 남긴다. 계수 저장 크기와 모델 호출 수를 분리한다. CPU 전력과 시스템 전력은 장비 전체 계측이 없어 비교하지 않는다.
 
 모든 반복의 예측이 R8645 문구 경로와 같고 점수 최대 오차가 1e−10 이내여야 한다. 모든 방법이 요청당 두 번만 조회하고 주문 순서가 일치하는지 확인한다. 첫 256건에서 두 새 RTM만큼 많이 맞히면서 총시간이 각각 절반 이하고 초당 정답이 두 배 이상일 것으로 예상한다. 시험을 이미 본 뒤의 진단이므로 별도 일반화 증거로 세지 않는다. 모든 판단을 독립 검산한다.
+
+### R8654 GB10 CPU에서 같은 SQL 조회와 문구 분류 계측
+
+R8643·8644와 동일한 256건을 네 묶음 예열 후 11회 반복했다. 합성 SQL 조회 수는 예열을 포함해 5,696회다. 5,085개 가중치를 사용했다. 첫 반복은 37.67 ms, 256건 총시간 중앙값은 21.24 ms였다. [범위와 재현](../docs/independent-policies.md)에 GPU 계측과의 차이를 적었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycpu_run.py) · [실험 정보](../research/results/rtm-autoresearch-8654-prefix-repair-memodaycpu-run.json) · [원본 배열](../research/results/rtm-autoresearch-8654-prefix-repair-memodaycpu-run.npz)
+
+### R8655 동일한 256건의 정답과 시간 비교
+
+대상 문구 분류가 238건을 맞혀 Qwen RTM 197건, Gemma RTM 174건을 앞섰다. 8건 지연의 95백분위는 0.810 ms, 초당 정답은 11,204건이었다. CPU나 시스템 전체 에너지는 측정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycpu_score.py) · [실험 정보](../research/results/rtm-autoresearch-8655-prefix-repair-memodaycpu-score.json) · [원본 배열](../research/results/rtm-autoresearch-8655-prefix-repair-memodaycpu-score.npz)
+
+### R8656 검사 순서와 두 구현의 동일성 독립 검산
+
+2,816건의 문구 경로 예측은 R8645와 전부 일치했고 원래 점수와 차이는 최대 1.08e−14 미만이었다. 각 요청의 정답과 두 RTM의 시간도 원본에서 다시 계산했다. 이 합성 문형에서는 CPU 경로가 비용 기준을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycpu_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8656-prefix-repair-memodaycpu-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8656-prefix-repair-memodaycpu-verify.npz)

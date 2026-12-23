@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–8653 from the 305 frozen backbone captures."""
+"""Read-only replay of R6879–8656 from 305 frozen backbone captures and one CPU benchmark."""
 
 import argparse
 import json
@@ -446,6 +446,7 @@ ROUNDS = (
     ("memodayboth", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
     ("memodayprobe", ("policy", "score", "verify")),
     ("memodaynoise", ("policy", "score", "verify")),
+    ("memodaycpu", ("run", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -753,6 +754,7 @@ CAPTURES = {
     8636,
     8643,
     8644,
+    8654,
 }
 
 
@@ -779,6 +781,8 @@ def _verify(item):
     meta = json.loads(p.read_text())
     if meta["run"] != n or not set(meta["sources"]).issubset(PINS.values()):
         raise ValueError(f"Incorrect source for R{n}")
+    if n == 8654:
+        return n, "verified saved CPU benchmark", len(saved)
     if n in CAPTURES:
         return n, "verified saved model capture", len(saved)
     module = import_module(f"rtm_repair_{family}_{label}")
