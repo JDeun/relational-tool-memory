@@ -64202,3 +64202,15 @@ GB10에서 Qwen과 Gemma를 차례로 측정한다. 모델마다 다음 다섯 �
 SQL 응답과 분석식 확률을 다시 계산했다. 후단 보정과 쓰기 제거 점수, 중간 종료와 요청별 지연, 단계별 시간 합의 일관성을 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9028-prefix-repair-memodayrate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9028-prefix-repair-memodayrate-policy.npz)
+
+### R9029 여덟 건씩 처리하자 Qwen 내부 경로의 초당 정답이 3.84배가 됐다
+
+단건과 같은 답으로 정답당 GPU 에너지는 48.6% 줄었다. 준비를 포함하면 직접 기본은 683건과 초당 70.17건, 내부 쓰기는 724건과 66.17건, 직접 후단은 724건과 66.22건이다. Gemma는 내부 762건과 직접 후단 759건이다. 별도 GPU 부하 때문에 Gemma의 시간과 에너지로는 판정하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrate_score.py) · [실험 정보](../research/results/rtm-autoresearch-9029-prefix-repair-memodayrate-score.json) · [원본 배열](../research/results/rtm-autoresearch-9029-prefix-repair-memodayrate-score.npz)
+
+### R9030 비용 수식과 묶음별 지연 및 정답을 다시 계산했다
+
+두 백본의 사전 수식을 재현했다. Qwen은 배치 처리 기준을 통과했다. Gemma의 수식 결과도 참이지만 계측이 겹쳐 보류한다. 두 모델 모두 내부 고유 우위 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9030-prefix-repair-memodayrate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9030-prefix-repair-memodayrate-verify.npz)

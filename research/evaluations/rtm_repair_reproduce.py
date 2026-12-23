@@ -548,6 +548,7 @@ ROUNDS = (
     ("memodaypacked", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
     ("memodayprobevalue", ("data", "fit", "policy", "score", "verify")),
     ("memodaytrail", ("data", "fit", "policy", "score", "verify")),
+    ("memodayrate", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -921,6 +922,8 @@ CAPTURES = {
     8994,
     9009,
     9010,
+    9026,
+    9027,
 }
 
 
