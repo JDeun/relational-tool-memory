@@ -64724,3 +64724,27 @@ R9084에서는 실제 담당이 바뀔 사전 확률이 절반이라, 무관한 
 동적 계획, 무조건 공유, 개별 수정, 최초 변화 한 번만 재확인하는 방식의 실제 SQLite 응답과 결정 배열을 동결했다. 점검을 위해서는 같은 그룹의 서로 다른 사이트를 선택한다. 과거만 쓰는 대조에는 현재 조회를 하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaydoublecheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9094-prefix-repair-memodaydoublecheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9094-prefix-repair-memodaydoublecheck-policy.npz)
+
+### R9095 최적 검사 계획의 이득이 단순 재확인보다 작거나 비슷했다
+
+변경률 25%에서 동적 계획의 오분류는 평균 8.93개로 무조건 공유 10.60개, 개별 수정 14.43개보다 낮았다. 항상 공유 대비 1.67개 차이는 목표 2개보다 작다. 내부 정답은 평균 385.07건, 첫 변화 한 번만 다시 확인하면 384.78건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydoublecheck_score.py) · [실험 정보](../research/results/rtm-autoresearch-9095-prefix-repair-memodaydoublecheck-score.json) · [원본 배열](../research/results/rtm-autoresearch-9095-prefix-repair-memodaydoublecheck-score.npz)
+
+### R9096 동적 계획과 실제 조회 순서를 정수 연산으로 다시 확인했다
+
+변경률 25%에서 한 그룹당 첫 응답만 확인한 두 원인의 기록은 완전히 같았다. 기대 오분류 개선 기준과 단순 재확인 대비 강한 우위는 미달이다. 동적 계획의 검사와 같은 출처를 직접 읽으면 387.27건으로 내부 경로보다 2.21건 높았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydoublecheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9096-prefix-repair-memodaydoublecheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9096-prefix-repair-memodaydoublecheck-verify.npz)
+
+### R9088 18번째 블록 안에서 실제 기울기를 측정하고 학습과 시험을 분리했다
+
+첫 묶음 양방향 16개 도함수의 중앙차분과 자동미분 차이는 최대 0.000269였다. 지정한 0.02 이내다. 추가 학습 계산 중 내부 분기와 역전파에는 30.28초가 걸렸다. 보정 계수는 각 방법에서 32,800바이트다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-9088-prefix-repair-memodaygradwrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9088-prefix-repair-memodaygradwrite-qwen.npz)
+
+### R9089 학습한 두 보정 계수를 재구성하고 오염 전후 판독을 동결했다
+
+직접 보정은 같은 초기값과 정규화 조건으로 따로 학습했다. 내부용 보정을 그대로 판독 후 적용하는 대조도 포함했다. 같은 문장에서 두 방향을 모델로 실행하고 이전 기록과 정정된 기록을 사용한 예측 점수 복원을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9089-prefix-repair-memodaygradwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9089-prefix-repair-memodaygradwrite-policy.npz)
