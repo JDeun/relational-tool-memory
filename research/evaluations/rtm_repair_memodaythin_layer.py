@@ -144,7 +144,14 @@ def early(net, lines, device, *, binding=None, task=None, probability=None):
             layers[stop].register_forward_pre_hook(finish, with_kwargs=True)
         )
         try:
-            net(input_ids=ids, use_cache=True, logits_to_keep=1)
+            # Shared KV layers may slice the sequence before this head.
+            # Keep every row's real end, which can precede the last padded token.
+            keep = (
+                0
+                if hasattr(net.model.language_model, "first_kv_shared_layer_idx")
+                else 1
+            )
+            net(input_ids=ids, use_cache=True, logits_to_keep=keep)
         except _StopRead:
             pass
     if len(recorded) != 1 or len(routed) != int(mix):

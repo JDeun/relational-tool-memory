@@ -58,7 +58,11 @@ class Net(nn.Module):
     def forward(self, *, input_ids, use_cache, logits_to_keep):
         self.ids = input_ids.clone()
         h = self.table(input_ids)
-        for block in self.blocks:
+        for i, block in enumerate(self.blocks):
+            if i == getattr(
+                self.model.language_model, "first_kv_shared_layer_idx", None
+            ):
+                h = h[:, -logits_to_keep:]
             h = block(hidden_states=h) if self.keyword else block(h)
         return h
 
@@ -77,6 +81,17 @@ def candidate(lines, net, p=None):
 
 
 class ThinLayerTest(unittest.TestCase):
+    def test_shared_kv_keeps_each_real_endpoint(self):
+        import rtm_repair_memodaythin_layer as live
+
+        net = Net()
+        net.model.language_model.first_kv_shared_layer_idx = 4
+        lines = [[1, 2], [3, 4, 5, 6]]
+        h, _, _ = live.early(net, lines, "cpu", probability=0.7)
+        np.testing.assert_allclose(
+            h.detach().numpy(), candidate(lines, net, 0.7), atol=2e-5
+        )
+
     def setUp(self):
         self.tok = Tokenizer()
         self.obs = {"symbols": np.tile(["C", "D"], (32, 1))}
