@@ -15260,6 +15260,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8714-원본은-유지하고-쌍의-방향만-임시-수정)에서 입력과 검증 범위를 확인한다.
 
+## R8715 공동 정정의 효과와 조건
+
+[실험 기록](experience-trust-followup.md#r8715-공동-정정의-효과와-조건)에서 입력과 검증 범위를 확인한다.
+
+## R8716 다른 계정의 기록만 사용했는지 검산
+
+[실험 기록](experience-trust-followup.md#r8716-다른-계정의-기록만-사용했는지-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8717 기존 시험에서 여섯 판독기의 정정 전후 재구성
+
+[실험 기록](experience-trust-followup.md#r8717-기존-시험에서-여섯-판독기의-정정-전후-재구성)에서 입력과 검증 범위를 확인한다.
+
+## R8718 공동 정정 이득이 동일한 이유 검산
+
+[실험 기록](experience-trust-followup.md#r8718-공동-정정-이득이-동일한-이유-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19370,6 +19386,10 @@ python research/evaluations/rtm_repair_memodaytwin_score.py
 python research/evaluations/rtm_repair_memodaytwin_verify.py
 python research/evaluations/rtm_repair_memodaycoflip_policy.py
 python research/evaluations/rtm_repair_memodaycoflip_observe.py
+python research/evaluations/rtm_repair_memodaycoflip_score.py
+python research/evaluations/rtm_repair_memodaycoflip_verify.py
+python research/evaluations/rtm_repair_memodayattribution_policy.py
+python research/evaluations/rtm_repair_memodayattribution_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

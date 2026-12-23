@@ -61637,3 +61637,27 @@ R8715의 네 환경에서 두 백본의 개선 폭이 정확히 같았다. 이 �
 A와 B가 과거 약정의 방향에서 한 좌표만 다를 때만 정정 뒤 상대적 관계를 보존하는지에 따라 최종 답이 달라질 수 있다. 이 중 B가 지금 두 원인에 대해 같은 날짜를 지지한 경우만 변화할 것으로 예상한다. 그러면 두 선택 모두 이미 두 부호가 같으므로 어떤 원인을 선택하는지가 중요하지 않다. 경로별로 확인한 A만 정정할 때의 예측과 조건부 공동 정정 예측을 재구성해 차이가 생긴 위치, 틀리다 맞은 건수, 맞다 틀린 건수를 전건 대조한다. 판독기는 R8714의 내부, 같은 크기 대칭 직접, 문자 차이, 은닉 차이, 운송사 고정과 내부 점수 단독이다. 부호가 같은 경우에도 틀리는 판독기에서 이 설명이 성립하지 않을 수 있으므로 별도 대조한다.
 
 두 부호가 같은 답을 지지한 경우에는 문구 해석을 생략하고 해당 날짜를 바로 고르는 모의 경로도 확인한다. 생략 가능한 요청 수와 정답 일치만 세며 실제 시간 절감이나 내부 상태 등가는 주장하지 않는다.
+
+### R8715 공동 정정의 효과와 조건
+
+첫 기록만 정정할 때보다 완전 공유 오류에서 두 모델 모두 +1.67%p, 90% 공유에서 +1.15%p였다. 50% 공유에서는 +0.01%p, 독립에서는 −0.05%p였다. 무작위 재확인과의 차이와 강한 직접 방식에 대한 우세는 전체 기준에 도달하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycoflip_score.py) · [실험 정보](../research/results/rtm-autoresearch-8715-prefix-repair-memodaycoflip-score.json) · [원본 배열](../research/results/rtm-autoresearch-8715-prefix-repair-memodaycoflip-score.npz)
+
+### R8716 다른 계정의 기록만 사용했는지 검산
+
+각 결정에서 해당 계정을 빼고 남은 31개의 모순 수를 세었다. 네 환경에서 조회 위치와 응답, 지표 및 구간이 독립 계산과 일치했다. 조건부 공동 정정은 사전 기준을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycoflip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8716-prefix-repair-memodaycoflip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8716-prefix-repair-memodaycoflip-verify.npz)
+
+### R8717 기존 시험에서 여섯 판독기의 정정 전후 재구성
+
+같은 응답을 한 기록에만 반영한 경우를 여섯 판독기에서 다시 계산했다. 두 원인이 같은 날짜를 지지할 때 판독을 생략하는 모의 결과도 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayattribution_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8717-prefix-repair-memodayattribution-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8717-prefix-repair-memodayattribution-policy.npz)
+
+### R8718 공동 정정 이득이 동일한 이유 검산
+
+완전 공통 오류의 32,768개 조합 중 1,032개에서 결정이 바뀌었다. 두 원인이 같은 날짜를 지지하면 그 날짜를 고르는 다섯 경로는 790개를 고치고 242개를 새로 틀렸다. 모델마다 개선된 주문까지 일치했다. [결과와 검증 범위](../docs/shared-errors.md)에 같은 크기 직접 대조의 예외와 해석을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayattribution_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8718-prefix-repair-memodayattribution-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8718-prefix-repair-memodayattribution-verify.npz)
