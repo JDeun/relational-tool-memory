@@ -192,21 +192,25 @@ def capture(tail, tok, d, device, archive, fitted):
 
 
 @torch.no_grad()
-def run(name, path, root, out, device="cuda"):
+def run(name, path, root, out, device="cuda", dataset=src, base=8476):
     start = perf_counter()
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
-    j = src.MODELS.index(name)
-    n = 8478 + j
-    dest = out / src.file(n, name).name
+    j = dataset.MODELS.index(name)
+    n = base + 2 + j
+    dest = out / dataset.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
-    d = src.io.load(root / src.file(8476, "data").name, src.PINS[8476])
-    d["extra"] = src.io.load(root / src.file(8477, "extra").name, src.PINS[8477])[
-        "extra"
-    ]
-    fitted = src.io.load(root / trained.file(8453 + j, name).name, src.PINS[8453 + j])
-    archive = src.io.load(root / prior.file(8384 + j, name).name, src.PINS[8384 + j])
+    d = dataset.io.load(root / dataset.file(base, "data").name, dataset.PINS[base])
+    d["extra"] = dataset.io.load(
+        root / dataset.file(base + 1, "extra").name, dataset.PINS[base + 1]
+    )["extra"]
+    fitted = dataset.io.load(
+        root / trained.file(8453 + j, name).name, dataset.PINS[8453 + j]
+    )
+    archive = dataset.io.load(
+        root / prior.file(8384 + j, name).name, dataset.PINS[8384 + j]
+    )
     net, tok, rev, mapped = checkpoint.reader(name, path, out)
     if (
         net.training
@@ -223,16 +227,16 @@ def run(name, path, root, out, device="cuda"):
         np.isfinite(x).all() for x in raw.values()
     ):
         raise ValueError("Changed parameters or nonfinite trace")
-    src.io.save(
+    dataset.io.save(
         dest,
         {
             "run": n,
-            "registration": src.REG,
+            "registration": dataset.REG,
             "sources": [
-                src.PINS[8476],
-                src.PINS[8477],
-                src.PINS[8384 + j],
-                src.PINS[8453 + j],
+                dataset.PINS[base],
+                dataset.PINS[base + 1],
+                dataset.PINS[8384 + j],
+                dataset.PINS[8453 + j],
             ],
             "name": name,
             "revision": rev,

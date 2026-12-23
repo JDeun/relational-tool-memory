@@ -12,8 +12,8 @@ from rtm_repair_memodaythird_grade import ARMS, CONTRASTS, SEED, SUBSETS, grade
 from rtm_repair_memodaythird_plan import plan as allocate
 
 
-def report():
-    frozen = data.read(8480)
+def evaluate(data, base):
+    frozen = data.read(base + 4)
     choice = frozen["choice"]
     seed, streams, length, switch, _, _ = data.TEST
     n = streams * length
@@ -25,7 +25,7 @@ def report():
     ):
         raise ValueError("Missing or invalid frozen day predictions")
 
-    public = data.read(8476)
+    public = data.read(base)
     world = matrix.simulate(seed, n, True)
     fork, item, korean = store._schedule(*data.TEST)
     state, age = _regimes(seed, streams, length, switch)
@@ -59,7 +59,7 @@ def report():
         np.testing.assert_array_equal(public[key], expected, err_msg=key, strict=True)
     selected = allocation["selected"]
     extra = np.where(selected, days[rows, allocation["sku"]], -1).astype(np.int64)
-    np.testing.assert_array_equal(data.read(8477)["extra"], extra, strict=True)
+    np.testing.assert_array_equal(data.read(base + 1)["extra"], extra, strict=True)
     for name in ("trainExtra", "testExtra"):
         post = frozen[name]
         if post.shape != (4, n, 4) or not ((post >= 0) & (post <= 1)).all():
@@ -69,9 +69,9 @@ def report():
             np.testing.assert_array_equal(post[arm, ~mask], post[3, ~mask])
     np.testing.assert_array_equal(frozen["testExtra"][3], frozen["filter"])
     return {
-        "run": 8481,
+        "run": base + 5,
         "registration": data.REG,
-        "sources": [data.PINS[k] for k in (8476, 8477, 8480)],
+        "sources": [data.PINS[base + k] for k in (0, 1, 4)],
         "models": data.MODELS,
         "seeds": [seed, seed + 1, SEED],
         "sqlite": sqlite3.sqlite_version,
@@ -94,6 +94,10 @@ def report():
         "age": age,
         **grade(choice, target, age),
     }
+
+
+def report():
+    return evaluate(data, 8476)
 
 
 if __name__ == "__main__":

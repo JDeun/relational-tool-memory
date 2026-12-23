@@ -21,10 +21,10 @@ def _extra(panel, sku, extra, forecast, low, high):
     return out
 
 
-def report():
-    public = data.read(8476)
+def evaluate(data, base):
+    public = data.read(base)
     panel = data.panel(public)
-    extra = data.read(8477)["extra"]
+    extra = data.read(base + 1)["extra"]
     _, streams, length, switch, low, high = data.TEST
     n = streams * length
     selected, sku = public["selected"], public["sku"]
@@ -53,7 +53,7 @@ def report():
     choice[..., 14] = panel["h"][np.arange(n), panel["item"]]
     choice[..., 15:19] = train_extra.argmax(axis=-1).T
     choice[..., 19:23] = test_extra.argmax(axis=-1).T
-    for model, run in enumerate((8478, 8479)):
+    for model, run in enumerate((base + 2, base + 3)):
         logits = data.read(run)["logits"]
         if (
             logits.shape != (3, n, 14, 4)
@@ -64,9 +64,9 @@ def report():
         choice[model, ..., :14] = logits.argmax(axis=-1)
 
     return {
-        "run": 8480,
+        "run": base + 4,
         "registration": data.REG,
-        "sources": [data.PINS[k] for k in (8476, 8477, 8478, 8479)],
+        "sources": [data.PINS[base + k] for k in (0, 1, 2, 3)],
         "models": data.MODELS,
         "arms": ARMS,
         "layout": (
@@ -81,6 +81,10 @@ def report():
         "trainExtra": train_extra,
         "testExtra": test_extra,
     }
+
+
+def report():
+    return evaluate(data, 8476)
 
 
 if __name__ == "__main__":

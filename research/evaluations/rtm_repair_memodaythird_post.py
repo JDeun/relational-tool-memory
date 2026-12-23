@@ -47,9 +47,9 @@ def _forecast(base, mass, sku, selected, extra):
     return forecast
 
 
-def verify(public, extra, policy, truth):
+def verify(public, extra, policy, truth, test=None):
     """Validate the sealed third-query plan, receipts, probabilities and argmaxes."""
-    seed, streams, length, *test = data.TEST
+    seed, streams, length, *params_test = data.TEST if test is None else test
     n = streams * length
     panel = data.panel(public)
     if len(panel["h"]) != n:
@@ -66,7 +66,7 @@ def verify(public, extra, policy, truth):
     _receipts(public, extra, np.asarray(truth["fork"]), seed)
     for start, key, params in (
         (15, "trainExtra", (1 / 32, 0.1, 0.9)),
-        (19, "testExtra", test),
+        (19, "testExtra", params_test),
     ):
         filtered = _filter(panel, streams, length, *params)
         mass = (

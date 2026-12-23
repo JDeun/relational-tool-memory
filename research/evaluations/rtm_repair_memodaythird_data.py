@@ -34,24 +34,24 @@ def attenuation(c):
     return np.maximum(0, (32 * c - 1) / (30 * c + 1))
 
 
-def report():
+def prepare(spec, run, registration):
     import rtm_repair_memodaypair_data as base
     from rtm_repair_memodayalarm_gate import gates
     from rtm_repair_memodayflow_store import collect
 
-    test = collect(*TEST)
+    test = collect(*spec)
     if set(test) != set(FIELDS):
         raise ValueError("Unexpected account field")
-    c = gates(test, TEST[2])
+    c = gates(test, spec[2])
     gate = attenuation(c)
     if not np.all((gate >= 0) & (gate <= 1)):
         raise ValueError("Out-of-range attenuation")
-    first = np.arange(len(c)) % TEST[2] < TEST[2] // 2
-    prefix = gates({k: v[first] for k, v in test.items()}, TEST[2] // 2)
+    first = np.arange(len(c)) % spec[2] < spec[2] // 2
+    prefix = gates({k: v[first] for k, v in test.items()}, spec[2] // 2)
     np.testing.assert_allclose(prefix, c[first], rtol=0, atol=1e-12)
     from rtm_repair_memodayflow_bayes import estimate
 
-    plausible = estimate(test, TEST[2], 1 / 32, 0.1, 0.9)["static"] > 0
+    plausible = estimate(test, spec[2], 1 / 32, 0.1, 0.9)["static"] > 0
     old = test["previous"]
     alternatives = (old[:, None] + np.arange(1, 5)) % 4
     legal = np.take_along_axis(np.roll(plausible, 1, axis=0), alternatives, axis=1)
@@ -59,24 +59,24 @@ def report():
     if not np.any(old != wrong_day):
         raise AssertionError("No feasible erroneous record")
     corrupt = {**test, "previous": wrong_day}
-    wrong = attenuation(gates(corrupt, TEST[2]))
+    wrong = attenuation(gates(corrupt, spec[2]))
     corrupt["previous"] = test["previous"].copy()
-    restored = attenuation(gates(corrupt, TEST[2]))
+    restored = attenuation(gates(corrupt, spec[2]))
     np.testing.assert_array_equal(restored, gate)
     from rtm_repair_memodaythird_plan import plan
 
-    allocation = plan(test, TEST[2])
+    allocation = plan(test, spec[2])
     from rtm_repair_memodaythird_check import check
 
-    check(test, allocation, TEST[2])
+    check(test, allocation, spec[2])
     source = base.read(8383)
     return {
-        "run": 8476,
-        "registration": REG,
+        "run": run,
+        "registration": registration,
         "sources": [PINS[8383]],
         "sqlite": sqlite3.sqlite_version,
-        "seeds": [847603, 847604],
-        "test": TEST,
+        "seeds": [spec[0], spec[0] + 1],
+        "test": spec,
         "assumed": [1 / 32, 0.1, 0.9],
         "layout": "Two probes per order. Delayed confirmations, train-law posterior switch probability and current attenuation. No hidden labels. Prospective third diagnostic SKU and allocation masks: expected gain, uncertainty, rotation. No third receipt.",
     }, {
@@ -89,6 +89,10 @@ def report():
         "prompts": source["prompts"],
         "general": source["general"],
     }
+
+
+def report():
+    return prepare(TEST, 8476, REG)
 
 
 if __name__ == "__main__":
