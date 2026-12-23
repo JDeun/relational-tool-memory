@@ -60931,3 +60931,21 @@ R8627의 새 자료를 채점하기 전에 고정하는 후속 비교다. 한 �
 0번은 내부 혼합 판단의 절대 점수가 작은 두 건부터 재독한다. 처음에는 R8627의 0번, 재독하면 16번의 날짜를 쓴다. 이 두 결정을 유지한 채 우선순위만 바꾸는 대조는 1번 절대 z가 작은 순, 3번 무작위 두 건(863003, 세 초기값과 두 모델 공통), 4번 정답만 학습한 절대 점수가 작은 순, 5번 교사만 학습한 점수와 정답만 학습한 점수의 절대 차이가 큰 순이다. 2번은 1번의 위치에 처음과 재독 모두 직접 계산을 적용한다(R8627의 3번과 17번). 6번은 내부 재독 없음, 7번은 0번 위치에 같은 직접 계산 두 방법을 적용한다. 8번은 내부 전수, 9번은 직접 전수다.
 
 주 효과는 0 대 1에서 재확인 위치만 바꿨을 때의 차이다. 두 모델, 전체·반전 쌍에서 각각 2%p 이상 높고 문형·주문 4,096회 교차 재표집의 95% 하한이 양수여야 순서 개선으로 본다(863103). 내부 선택 우위는 1~7번 모두에서 같은 조건을 요구한다. 각 문장의 내부 점수와 z의 부호 불일치, 두 선택 집합이 서로 교체한 건수, 교체에 의한 전체 정답률 차이의 수학적 최댓값도 확인한다. 호출 횟수와 실측 지연은 다른 문제라 이 분석으로 추정하지 않는다. 두 선택의 날짜가 비슷하더라도 재확인 대상에는 차이가 있고 양쪽에서 내부 우위를 보이기에는 부족할 것으로 예상한다.
+
+### R8628 한 번 읽은 판단과 교사 신호의 기여 분리
+
+두 모델에서 한 번 읽고 내부에 반영한 경우와 같은 혼합 점수로 직접 고른 경우의 날짜가 모두 같았다. 이전 첫 판단 대비 반전 쌍 성공은 Qwen에서 21.35%p, Gemma에서 18.23%p 높았다. 정답만 학습한 대조에 비해서는 전체 정확도가 4.43%p, 5.73%p 낮았다. 두 번 읽던 방식에 비해 처리 시간과 정답당 GPU 에너지를 줄였지만 정확도 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayteach_score.py) · [실험 정보](../research/results/rtm-autoresearch-8628-prefix-repair-memodayteach-score.json) · [원본 배열](../research/results/rtm-autoresearch-8628-prefix-repair-memodayteach-score.npz)
+
+### R8629 실제 개입과 계수의 독립 검산
+
+[계수 검산](../research/evaluations/rtm_repair_memodayteach_math.py)과 실제 개입 재생을 확인했다. 두 모델에서 학습 점수와 내부 개입의 출처 선택이 같고, 정정 후의 예측이 원래 결과로 복원됐다. 일반 입력에 날짜를 강제로 쓰면 최상위 토큰이 바뀌는 한계도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayteach_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8629-prefix-repair-memodayteach-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8629-prefix-repair-memodayteach-verify.npz)
+
+### R8630 같은 판단에서 재확인 순서만 바꾼 대조
+
+여덟 건 중 두 건을 고르는 위치를 고정했다. 첫 판단과 재독 후의 답을 공유하면서 내부 점수와 학습 점수의 순위를 비교한다. 이미 측정한 자료를 다시 쓰므로 이 선택 전략의 실제 시간과 에너지는 별도로 판단해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrefer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8630-prefix-repair-memodayrefer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8630-prefix-repair-memodayrefer-policy.npz)
