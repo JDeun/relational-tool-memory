@@ -59701,3 +59701,15 @@ R8453·8454의 세 초기값에 대응하는 동결 내부·외부·직접 판�
 동일한 전환 추정치를 쓰는 경로, 이를 빼고 학습한 경로, 고정 약화와 완전 초기화, 지연, 무개입, 기록 복사와 세 확률 계산을 보존했다. 내부 고유 이득은 두 모델에서 각각 최강 대조와 무개입을 모두 넘어야 한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytune_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8467-prefix-repair-memodaytune-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8467-prefix-repair-memodaytune-policy.npz)
+
+### R8468 학습한 신뢰 조절은 전환 직후 개선됐지만 안정기에 손해를 냈다
+
+세 시드 평균에서 기존 기억 유지 대비 전환 첫 주문은 Qwen +1.620%p, Gemma +1.108%p였고 직후 네 주문(1,449건)은 +0.621%p[0.160, 1.132]와 +0.460%p[0.024, 0.889]였다. 그러나 종전 약화와 한 건 늦은 약화를 일관되게 앞서지 못했다. 안정기 6,279건에서 −0.255%p[−0.399, −0.111], −0.563%p[−0.769, −0.374]였다. 전체 정확도는 94.759·94.653%, 종전 약화는 94.922·95.052%, 기존 훈련 법칙을 가정한 순방향 계산은 공통 96.216%다. 적응 기준과 내부 고유 이득은 양쪽 모두 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytune_score.py) · [실험 정보](../research/results/rtm-autoresearch-8468-prefix-repair-memodaytune-score.json) · [원본 배열](../research/results/rtm-autoresearch-8468-prefix-repair-memodaytune-score.npz)
+
+### R8469 안정기에도 약 3분의 1씩 기억을 약화했다
+
+평균 약화율은 전환 직후 36.5·40.1%, 안정기 33.2·35.1%다. 종전 규칙은 같은 구간에서 15.0%, 2.4%였다. 지나친 약화가 안정기 손실을 설명할 가능성이 있어 다음에는 변화 근거로 약화의 상한을 제한한다. 정정 대상 2,506건을 복원해 다시 계산하자 예측이 전부 돌아왔다. 실모델과 재현 차이는 0.000046 미만, 독립 계산과 순환 상태 오차는 0.001064 미만, 학습 신호는 0.00000019 미만이다. 일반 문장에 강제로 쓰면 120건 중 Qwen 44~70건, Gemma 5~9건의 최상위 토큰이 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytune_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8469-prefix-repair-memodaytune-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8469-prefix-repair-memodaytune-verify.npz)
