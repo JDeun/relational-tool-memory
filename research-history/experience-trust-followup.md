@@ -62792,3 +62792,21 @@ R8860의 같은 자료로 처리 경로를 섞어 보는 모의실험이다. 이
 이력이 다르거나 버전이 바뀐 정책에서만 두 보고를 함께 읽는다. 비교군은 같은 수의 정책을 균등 비복원 추출한다. 경로를 결정할 때 정답·측정 시간·출력 점수는 읽지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayquota_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8867-prefix-repair-memodayquota-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8867-prefix-repair-memodayquota-policy.npz)
+
+### R8855 Qwen의 보고 판독과 여섯 비용 경로
+
+GB10에서 일곱 접두사 분기와 직접 경로를 판독했다. 별도 비용 계측은 정책마다 섞인 첫 질문 한 건이며 두 숫자 배정을 함께 처리했다. 진단에서만 한 질문 안에 반복된 직접 입력을 공유했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynotice_run.py) · [실험 정보](../research/results/rtm-autoresearch-8855-prefix-repair-memodaynotice-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8855-prefix-repair-memodaynotice-qwen.npz)
+
+### R8856 Gemma의 보고 판독과 여섯 비용 경로
+
+Qwen이 종료된 뒤 같은 장치에서 같은 순서로 측정했다. 직접 경로도 같은 모델에 선택한 문장을 제시한다. 모델 실행 전 할당과 추가 최대 할당을 구분했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynotice_run.py) · [실험 정보](../research/results/rtm-autoresearch-8856-prefix-repair-memodaynotice-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8856-prefix-repair-memodaynotice-gemma.npz)
+
+### R8857 두 출처별 이진 예측 확정
+
+두 숫자 배정에서 점수 차이를 빼 디코딩했다. 각 도구를 지시한 경우를 모두 저장한 뒤 관측으로 선택한 도구와 실제 정책 출처에 대해 별도 채점한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynotice_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8857-prefix-repair-memodaynotice-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8857-prefix-repair-memodaynotice-policy.npz)
