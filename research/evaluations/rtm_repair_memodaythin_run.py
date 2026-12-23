@@ -140,10 +140,21 @@ def math_panel(tail, tok, device):
 
 
 @torch.no_grad()
-def collect(name, tail, tok, obs, ep, device):
+def collect(
+    name,
+    tail,
+    tok,
+    obs,
+    ep,
+    device,
+    *,
+    trainer=None,
+    timer=serve,
+    intervene=diagnostics,
+):
     if device != "cuda":
         raise ValueError("CUDA required")
-    threshold = ep["threshold"][data.MODELS.index(name)]
+    threshold = ep["threshold"][data.MODELS.index(name)] if "threshold" in ep else None
     math0, labels = math_panel(tail, tok, device)
     with ExitStack() as stack:
         cuda, meter = _gpu(stack)
@@ -152,8 +163,11 @@ def collect(name, tail, tok, obs, ep, device):
         base = cuda.memory_allocated()
         before = _energy(meter)
         start = now()
-        train = layer.calibrate(tail, tok, obs, device)
-        head = layer.Reader(train, device)
+        if trainer is None:
+            train = layer.calibrate(tail, tok, obs, device)
+            head = layer.Reader(train, device)
+        else:
+            train, head = trainer(tail, tok, obs, device)
         cuda.synchronize()
         trainingMs = (now() - start) / 1e6
         trainingMJ = np.array([before, _energy(meter)])
@@ -161,7 +175,7 @@ def collect(name, tail, tok, obs, ep, device):
     print("calibrated", name, trainingMs, flush=True)
 
     def series(i, k):
-        return serve(tail, tok, head, obs, ep, threshold, i, k, device)
+        return timer(tail, tok, head, obs, ep, threshold, i, k, device)
 
     for k in range(7):
         series(0, k)
@@ -186,11 +200,11 @@ def collect(name, tail, tok, obs, ep, device):
     }
     rows = []
     for i in range(32):
-        rows.append(diagnostics(tail, tok, head, obs, ep, i, device))
+        rows.append(intervene(tail, tok, head, obs, ep, i, device))
         if i % 8 == 7:
             print("intervention", name, i + 1, flush=True)
     checks = {k: np.stack([r[k] for r in rows]) for k in rows[0]}
-    for key in ("interventionScore", "interventionP"):
+    for key in (k for k in checks if k.startswith("intervention")):
         checks[key] = checks[key].transpose(1, 2, 0, 3).reshape(4, 64, 4)
     checks["diagnosticHidden"] = (
         checks["diagnosticHidden"].swapaxes(0, 1).reshape(64, 4, 2, -1)

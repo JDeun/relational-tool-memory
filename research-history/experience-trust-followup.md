@@ -63350,3 +63350,15 @@ R8925에서는 기존 네 응답을 골라 쓰는 규칙만 바꿔서는 새 선
 주 가설은 각 모델에서 조건부 수정이 기존 내부 평균과 쓰기 제거보다 각각 6건 이상 더 맞히고 두 차이의 95% 구간 하한이 양수이며, 충돌한 128건에서 출처 반전으로 답이 32건 이상 바뀌고, 다른 업무 변경에 따른 답 변화가 2건 이하이고 복원·재실행·기본 산수 전후 판정이 모두 일치하는 것이다. 수정 자체의 이득은 같은 두 행에서 수정 생략 대비 4건 이상 더 맞히고 구간 하한이 양수일 때만 인정한다. 16개 두 업무 한영 묶음을 짝 재표집하고 4,096회, 난수 892707이다. 두 모델 모두 통과해야 한다.
 
 강한 우위는 주 기준과 수정 자체 이득에 더해 한 보고 선형 직접과 판독 후 점수 결합을 각각 6건 이상 웃돌고 두 구간 하한이 양수이며 초당 정답은 많고 p95·최대 추가 할당·정답당 GPU 에너지는 더 크지 않아야 한다. 내부 저장 자체 우위는 같은 확률을 외부에서 주는 대조에도 같은 조건을 요구한다. 이전 내부 평균 대비 처리 자원도 따로 기록한다. 설정과 판독기 학습 비용은 요청 비용과 구별한다.
+
+### R8927 박물관과 공연 보고를 새로 고정했다
+
+새 질문 32개를 영어와 한국어로 각각 작성했다. 요청 256건의 보고 512개가 서로 다르고 학습에 쓰는 상품·스포츠, 직전 평가에 쓴 공공시설·정원과 겹치지 않는다. 학습용 보고의 긍정과 부정만 입력에 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorread_data.py) · [실험 정보](../research/results/rtm-autoresearch-8927-prefix-repair-memodayanchorread-data.json) · [원본 배열](../research/results/rtm-autoresearch-8927-prefix-repair-memodayanchorread-data.npz)
+
+### R8928 출처와 실행 순서를 관측으로 정했다
+
+버전이 바뀌거나 두 경험의 출처가 엇갈리면 우선 확인한다. SQL 조회 결과 24개 중 6개를 반대로 바꿨다. 이전 세 집단의 신뢰도를 사용하고 각 32건마다 일곱 경로 실행 순서를 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorread_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8928-prefix-repair-memodayanchorread-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8928-prefix-repair-memodayanchorread-extra.npz)

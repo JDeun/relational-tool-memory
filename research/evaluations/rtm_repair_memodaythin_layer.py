@@ -93,13 +93,25 @@ def depth(net):
     return total, total // 2, (3 * total) // 4
 
 
-def early(net, lines, device, *, binding=None, task=None, probability=None):
+def early(
+    net,
+    lines,
+    device,
+    *,
+    binding=None,
+    task=None,
+    probability=None,
+    transform=None,
+    observer=None,
+):
     """Read the last real token. Right-hand padding is outside each causal cone."""
     if not lines or any(not line for line in lines):
         raise ValueError("Empty token sequence")
     if binding is not None and probability is not None:
         raise ValueError("An internal read must not receive an external probability")
     mix = binding is not None or probability is not None
+    if transform is not None and not mix:
+        raise ValueError("Transform requires either internal or external evidence")
     if mix and len(lines) != 2:
         raise ValueError("Expected two independent report rows")
     layers = net.model.language_model.layers
@@ -115,6 +127,10 @@ def early(net, lines, device, *, binding=None, task=None, probability=None):
 
     def combine(module, args, kwargs):
         h = args[0] if args else kwargs["hidden_states"]
+        if observer is not None:
+            observer(h[row, col].float())
+        if not mix:
+            return None
         p = (
             binding(task)
             if binding is not None
@@ -122,7 +138,10 @@ def early(net, lines, device, *, binding=None, task=None, probability=None):
         )
         pair = h[row, col].float()
         out = h.clone()
-        out[row, col] = ((1 - p) * pair[0] + p * pair[1]).to(h.dtype)
+        edit = (
+            (1 - p) * pair[0] + p * pair[1] if transform is None else transform(pair, p)
+        )
+        out[row, col] = edit.to(h.dtype)
         routed.append(p)
         if args:
             return (out, *args[1:]), kwargs
@@ -136,7 +155,7 @@ def early(net, lines, device, *, binding=None, task=None, probability=None):
         raise _StopRead
 
     with ExitStack() as hooks:
-        if mix:
+        if mix or observer is not None:
             hooks.enter_context(
                 layers[at].register_forward_pre_hook(combine, with_kwargs=True)
             )
@@ -183,7 +202,7 @@ def fit(x, truth):
     return {k: np.stack([r[k] for r in rows]) for k in rows[0]}
 
 
-def calibrate(tail, tok, obs, device):
+def calibrate(tail, tok, obs, device, *, observer=None):
     lines = [
         prompt(tok, i, q, r)
         for i, q in enumerate(obs["trainQuestions"])
@@ -192,7 +211,7 @@ def calibrate(tail, tok, obs, device):
     parts = []
     for start in range(0, len(lines), 16):
         batch = lines[start : start + 16]
-        parts.append(early(tail.net, batch, device)[0].cpu().numpy())
+        parts.append(early(tail.net, batch, device, observer=observer)[0].cpu().numpy())
     train = np.concatenate(parts).reshape(64, 4, 2, -1)
     info = fit(train, obs["trainTruth"])
     return {"trainHidden": train, **info}
