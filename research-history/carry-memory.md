@@ -15780,6 +15780,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8844-불일치-뒤-두-묶음-대기와-연속-확인-대조-봉인)에서 입력과 검증 범위를 확인한다.
 
+## R8845 간헐 및 기존 확인 방법의 정답 공개
+
+[실험 기록](experience-trust-followup.md#r8845-간헐-및-기존-확인-방법의-정답-공개)에서 입력과 검증 범위를 확인한다.
+
+## R8846 두 묶음 대기 후 첫 표본 기준 충족
+
+[실험 기록](experience-trust-followup.md#r8846-두-묶음-대기-후-첫-표본-기준-충족)에서 입력과 검증 범위를 확인한다.
+
+## R8847 감시 대기와 판정 독립 검산
+
+[실험 기록](experience-trust-followup.md#r8847-감시-대기와-판정-독립-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20020,6 +20032,9 @@ python research/evaluations/rtm_repair_memodaystopflip_score.py
 python research/evaluations/rtm_repair_memodaystopflip_verify.py
 python research/evaluations/rtm_repair_memodaycadence_data.py
 python research/evaluations/rtm_repair_memodaycadence_policy.py
+python research/evaluations/rtm_repair_memodaycadence_observe.py
+python research/evaluations/rtm_repair_memodaycadence_score.py
+python research/evaluations/rtm_repair_memodaycadence_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

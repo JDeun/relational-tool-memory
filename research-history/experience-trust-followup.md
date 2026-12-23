@@ -62674,3 +62674,21 @@ R8838과 똑같은 문턱을 새 표본에서 적용한다. 75% 조건에서 후
 감시 이력 불일치 이후 두 묶음에서 감시를 생략하고 보통의 조회 순위를 쓴다. 그 사이 오류 추정이 절반 이하로 돌아가면 대기까지 초기화한다. 매번 확인한 조건도 같은 입력으로 별도 기록했다. 예전 R8838∼8842의 계산 결과가 그대로 재현되는지 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycadence_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8844-prefix-repair-memodaycadence-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8844-prefix-repair-memodaycadence-policy.npz)
+
+### R8845 간헐 및 기존 확인 방법의 정답 공개
+
+두 방법의 신호·조회와 선택 기록을 고정한 뒤 실제 출처와 조회 응답을 열었다. 오류 구간 밖에서 잠재 응답이 같고 각 방법의 관측이 호출한 결과와 같은지 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycadence_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8845-prefix-repair-memodaycadence-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8845-prefix-repair-memodaycadence-observe.npz)
+
+### R8846 두 묶음 대기 후 첫 표본 기준 충족
+
+75% 조건에서 간헐 확인은 51,705건, 무시는 50,871건으로 +1.27%p다. 회복 직후 2,112건 중 간헐 확인 1,601건, 무시 1,544건, 반대 해석 1,298건이었다. 확인용 조회는 연속 확인 1,878회에서 944회로 줄고 전체 정답은 355건 증가했다. 같은 회복 구간에서는 연속 확인보다 86건 적었다. 40% 조건의 전체 성적은 무시보다 13건 적었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycadence_score.py) · [실험 정보](../research/results/rtm-autoresearch-8846-prefix-repair-memodaycadence-score.json) · [원본 배열](../research/results/rtm-autoresearch-8846-prefix-repair-memodaycadence-score.npz)
+
+### R8847 감시 대기와 판정 독립 검산
+
+질의 시점과 누락, 두 번의 대기와 초기화, 실제 얻은 응답, 네 가지 판단 및 재표집 비교를 재계산했다. 등록한 두 기준을 모두 통과했다. 전체 반대 해석 대비 정확도 차이의 95% 구간은 −0.08∼+0.24%p로 우위를 확정할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycadence_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8847-prefix-repair-memodaycadence-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8847-prefix-repair-memodaycadence-verify.npz)
