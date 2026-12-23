@@ -14680,6 +14680,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8569-세-번의-실제-내부-개입과-반대-정책의-독립-검산)에서 입력과 검증 범위를 확인한다.
 
+## R8570 문장별로 방향이 바뀌는 출처 판별 시험
+
+[실험 기록](experience-trust-followup.md#r8570-문장별로-방향이-바뀌는-출처-판별-시험)에서 입력과 검증 범위를 확인한다.
+
+## R8571 이전 가중치와 추가 진단 응답을 고정
+
+[실험 기록](experience-trust-followup.md#r8571-이전-가중치와-추가-진단-응답을-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -18645,6 +18653,8 @@ python research/evaluations/rtm_repair_memodayscope_extra.py
 python research/evaluations/rtm_repair_memodayscope_policy.py
 python research/evaluations/rtm_repair_memodayscope_score.py
 python research/evaluations/rtm_repair_memodayscope_verify.py
+python research/evaluations/rtm_repair_memodayrank_data.py
+python research/evaluations/rtm_repair_memodayrank_extra.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

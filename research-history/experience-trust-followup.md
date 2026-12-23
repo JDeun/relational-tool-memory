@@ -60485,3 +60485,15 @@ R8568의 같은 벡터를 모든 문장에 더하는 출처 선택은 직접 분
 시험은 앞선 여섯 시험에 없는 한영 문형 32쌍과 32개 새 주문을 쓴다. 문장 셔플 857001, 주문 857002, SQLite 진단 조회는 주문당 두 번이다. 선택한 기억의 쓰기와 모델 전체 실행, 잘못된 증거와 복원, 일반 질문 비활성·강제 개입 검사는 R8565와 같다. R8567 열 0~17은 공통 벡터를 새 개입으로 바꿔 사용한다. 18은 기존 공통 벡터와 내부 쓰기, 19는 동일 2D개 변수의 직접 분류, 20은 t 부호로 고른 날짜의 직접 복사, 21은 개입 방향만 반전하고 원문에서 날짜를 쓴 결과다. 권고 조건은 전체와 반대 정책 쌍 각각에서 1, 2, 최고 직접 계산(3~10 및 19), 11, 12, 13, 18, 19, 20에 모두 2%p 이상 앞서고 각 95% 하한도 양수인 것이다. 두 모델 모두에서 요구한다. 두 축 교차 재표집 4,096회(857503)마다 직접법 순위를 다시 구한다. 14는 같은 내부 선택을 그대로 복사하는 단계 분리용이다.
 
 내부 경로는 두 백본 모두에서 공통 벡터보다 5%p 이상 높아지되 t만으로 고른 답과 95% 이상 일치하고 최고 직접법에 대한 독자적 이득은 작을 것으로 예상한다. t와의 일치가 높으면 내부 계산의 기여 여부를 고친 오답과 새로 만든 오답의 수로 검토한다. 첫 시드의 판단 비용은 R8565의 네 경로를 0·14·19·20으로 바꿔 측정한다. 입력 인코딩 제외, 단건 128회·8건 32회와 앞 네 묶음 예열, 표본 시드 856504, 시간 구간 시드 856805, 동일 모델의 답과 불일치한 경로는 시간 판정 보류다.
+
+### R8570 문장별로 방향이 바뀌는 출처 판별 시험
+
+[문형 32쌍](../research/evaluations/rtm_repair_memodayrank_text.py)을 앞선 훈련과 여섯 시험에서 분리했다. 원문과 역할 교환문에 이전과 같은 규칙 질문을 붙였다. 날짜 후보는 이 두 문장에 들어가지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrank_data.py) · [실험 정보](../research/results/rtm-autoresearch-8570-prefix-repair-memodayrank-data.json) · [원본 배열](../research/results/rtm-autoresearch-8570-prefix-repair-memodayrank-data.npz)
+
+### R8571 이전 가중치와 추가 진단 응답을 고정
+
+세 초기값의 날짜 쓰기, 공통 벡터와 직접 대조를 그대로 가져왔다. [새 두 벡터](../research/evaluations/rtm_repair_memodayrank_layer.py)는 문장 차이로 세기를 계산해 한 방향에 곱한다. 같은 수의 매개변수를 쓰는 직접 대조를 함께 훈련한다. 시험 주문은 새 진단 응답 64개에서 얻었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrank_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8571-prefix-repair-memodayrank-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8571-prefix-repair-memodayrank-extra.npz)
