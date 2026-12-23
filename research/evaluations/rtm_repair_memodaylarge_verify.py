@@ -40,9 +40,13 @@ def check(raw, score, old, ref):
         ]
     )
     point = diffs.sum(0) / (data.N * 192)
-    eq(point, score["point"])
+    np.testing.assert_allclose(
+        point, score["point"], atol=1e-14, rtol=0, equal_nan=False
+    )
     small = diffs.reshape(-1, 16, 4).sum(1) / (16 * 192)
-    eq(small, score["batches"])
+    np.testing.assert_allclose(
+        small, score["batches"], atol=1e-14, rtol=0, equal_nan=False
+    )
     eq((small[:, 0] <= old_saving[:3].mean()).sum(), score["tail"])
     rng = np.random.default_rng(914205)
     samples = np.stack(
