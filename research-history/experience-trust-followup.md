@@ -62206,3 +62206,21 @@ R8773에서 최근 16묶음 선택은 오류율 75% 구간에서만 고정 조�
 688,128개 선택과 방식별 총 239,832회 조회를 재구성했다. 직전 감시만 쓰는 시간 조건, 같은 위치 및 사용 여부, 구간별 결과와 흐름 단위 신뢰구간을 검산했다. 동일 감시 예산에서의 신호 개선만 통과했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaymonitor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8789-prefix-repair-memodaymonitor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8789-prefix-repair-memodaymonitor-verify.npz)
+
+### R8780 Qwen 훈련용 상태와 독립 시험의 마지막 토큰
+
+배송 1,024건은 다섯 분기, 보관함 예약 256건은 일곱 분기에서 출력층 입력을 측정했다. 매 문형 첫 정책은 후크를 제거해 같은 점수가 나오는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonestate_run.py) · [실험 정보](../research/results/rtm-autoresearch-8780-prefix-repair-memodayonestate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8780-prefix-repair-memodayonestate-qwen.npz)
+
+### R8781 Gemma 네 주문별 출처와 복구 대조
+
+Qwen 종료 후 같은 방법으로 출처 대조와 산수 점수를 계측했다. 상태는 최종 정규화 이후이며 시간과 에너지는 훈련용 상태 추출과 시험용 진단으로 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonestate_run.py) · [실험 정보](../research/results/rtm-autoresearch-8781-prefix-repair-memodayonestate-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8781-prefix-repair-memodayonestate-gemma.npz)
+
+### R8782 한 상태만 읽는 세 회귀 헤드 고정
+
+쓰기 제거, 내부 복사, 입력에 명시한 대조를 각각 고정한 배송일 자료로 적합했다. 시험에서 보관함 선택은 최종 상태 하나와 숫자순 후보만 사용한다. 원래 출력과 두 출처의 차이 대조도 정답 채점 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonestate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8782-prefix-repair-memodayonestate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8782-prefix-repair-memodayonestate-policy.npz)
