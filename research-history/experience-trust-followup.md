@@ -62167,6 +62167,36 @@ Qwen과 Gemma에서 0부터 두 번째 블록의 어텐션 전 복사, 명시적
 
 [계산 코드](../research/evaluations/rtm_repair_memodayonestate_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8779-prefix-repair-memodayonestate-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8779-prefix-repair-memodayonestate-extra.npz)
 
+### R8780 Qwen 훈련용 상태와 독립 시험의 마지막 토큰
+
+배송 1,024건은 다섯 분기, 보관함 예약 256건은 일곱 분기에서 출력층 입력을 측정했다. 매 문형 첫 정책은 후크를 제거해 같은 점수가 나오는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonestate_run.py) · [실험 정보](../research/results/rtm-autoresearch-8780-prefix-repair-memodayonestate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8780-prefix-repair-memodayonestate-qwen.npz)
+
+### R8781 Gemma 네 주문별 출처와 복구 대조
+
+Qwen 종료 후 같은 방법으로 출처 대조와 산수 점수를 계측했다. 상태는 최종 정규화 이후이며 시간과 에너지는 훈련용 상태 추출과 시험용 진단으로 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonestate_run.py) · [실험 정보](../research/results/rtm-autoresearch-8781-prefix-repair-memodayonestate-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8781-prefix-repair-memodayonestate-gemma.npz)
+
+### R8782 한 상태만 읽는 세 회귀 헤드 고정
+
+쓰기 제거, 내부 복사, 입력에 명시한 대조를 각각 고정한 배송일 자료로 적합했다. 시험에서 보관함 선택은 최종 상태 하나와 숫자순 후보만 사용한다. 원래 출력과 두 출처의 차이 대조도 정답 채점 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonestate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8782-prefix-repair-memodayonestate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8782-prefix-repair-memodayonestate-policy.npz)
+
+### R8783 한 상태만 읽는 회귀는 원래 출력보다 악화
+
+실제 출처는 55/64개 맞혔다. 내부 단일 상태 학습의 정답은 Qwen 120건, Gemma 141건으로 원래 162건과 170건에 미달했다. 같은 주문에 대한 두 지시를 모두 맞힌 경우도 92→10, 106→36이었다. 두 상태 차이 대조는 195건과 220건, 직접 인덱스는 220건을 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonestate_score.py) · [실험 정보](../research/results/rtm-autoresearch-8783-prefix-repair-memodayonestate-score.json) · [원본 배열](../research/results/rtm-autoresearch-8783-prefix-repair-memodayonestate-score.npz)
+
+### R8784 정규방정식과 잘못된 근거 및 복구 검산
+
+각 학습기의 정규방정식 잔차는 최대 3.08×10⁻¹²였다. 예측과 정답 수를 독립 구현으로 재현했다. 두 모델 모두 반대 및 복구 256건이 대응 분기와 일치했지만 학습 기준에는 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonestate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8784-prefix-repair-memodayonestate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8784-prefix-repair-memodayonestate-verify.npz)
+
 ### R8785∼8789 사전 등록 · 확정 전의 안정된 합의로 조회 장애를 빨리 알아차릴 수 있나
 
 R8773에서 최근 16묶음 선택은 오류율 75% 구간에서만 고정 조회를 이겼다. R8772 비공개 결과를 본 뒤 설계한 가설을 새 난수 878501∼878596의 96개 흐름에서 검증한다. 48개는 R8770과 같은 네 환경을 섞고, 다른 48개는 마지막 환경의 오류율만 75%에서 40%로 바꾼다. 전환 순서, 시점, 오류율은 판정기에 주지 않는다. 실제 출처는 네 묶음 뒤 공개한다. 각 묶음은 8정책이고 상한은 SQL 조회 3회다.
@@ -62207,24 +62237,6 @@ R8773에서 최근 16묶음 선택은 오류율 75% 구간에서만 고정 조�
 
 [계산 코드](../research/evaluations/rtm_repair_memodaymonitor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8789-prefix-repair-memodaymonitor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8789-prefix-repair-memodaymonitor-verify.npz)
 
-### R8780 Qwen 훈련용 상태와 독립 시험의 마지막 토큰
-
-배송 1,024건은 다섯 분기, 보관함 예약 256건은 일곱 분기에서 출력층 입력을 측정했다. 매 문형 첫 정책은 후크를 제거해 같은 점수가 나오는지 확인했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayonestate_run.py) · [실험 정보](../research/results/rtm-autoresearch-8780-prefix-repair-memodayonestate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8780-prefix-repair-memodayonestate-qwen.npz)
-
-### R8781 Gemma 네 주문별 출처와 복구 대조
-
-Qwen 종료 후 같은 방법으로 출처 대조와 산수 점수를 계측했다. 상태는 최종 정규화 이후이며 시간과 에너지는 훈련용 상태 추출과 시험용 진단으로 분리했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayonestate_run.py) · [실험 정보](../research/results/rtm-autoresearch-8781-prefix-repair-memodayonestate-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8781-prefix-repair-memodayonestate-gemma.npz)
-
-### R8782 한 상태만 읽는 세 회귀 헤드 고정
-
-쓰기 제거, 내부 복사, 입력에 명시한 대조를 각각 고정한 배송일 자료로 적합했다. 시험에서 보관함 선택은 최종 상태 하나와 숫자순 후보만 사용한다. 원래 출력과 두 출처의 차이 대조도 정답 채점 전에 고정했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayonestate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8782-prefix-repair-memodayonestate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8782-prefix-repair-memodayonestate-policy.npz)
-
 ### R8790∼8794 사전 등록 · 고쳐야 할 주문을 밀어내지 않는 탐색
 
 상시 감시는 전환 직후의 판독을 개선했지만 정상 구간의 확인 기회를 뺏었다. R8785 입력 규칙을 유지하고 새 난수 879001∼879096, 흐름 재표집 879097을 쓴다. 75% 및 40% 패널에서 동일하게 정답이 네 묶음 뒤 도착한다. 이번에는 최근 확정 16묶음 또는 4묶음의 추정으로 사용할 만한 조회를 먼저 모두 배치한다. 그 수가 0일 때에만 최소 한 번의 탐색을 활용한다. 새 응답을 즉시 쓸 감시 밖의 주문을 줄이지 않는다.
@@ -62232,24 +62244,6 @@ Qwen 종료 후 같은 방법으로 출처 대조와 산수 점수를 계측했�
 고정 세 건, 16 및 4묶음 원래 탐색, 16 및 4묶음의 여유 조회 감시, 16 및 4묶음의 회복 신호 사용을 비교한다. 원래 탐색은 쓸 만한 대상이 없으면 최우선 한 건을 조회만 한다. 여유 조회 감시는 이때 안정된 합의 한 건으로 바꾼다. 해당 항목이 없을 때는 원래 탐색을 그대로 한다. 회복 방식도 같은 규칙이지만, 직전 네 묶음에서 실제로 감시한 결과 중 세 건 이상이 기존 합의와 일치하고 현재 쓸 만한 대상이 없으면 충돌 또는 변경된 합의 중 가장 우선하는 한 건을 대신 조회해 사용한다. 그런 대상도 없을 때는 감시를 유지한다. 회복 여부가 확정되기 전까지 이 신호만으로 쓰는 조회는 한 번으로 제한한다. 이후 확정된 오류율 추정은 각 방법의 실제 관측만 쓴다.
 
 같은 정책의 조회 오류는 출처와 독립이므로 감시로 인해 뒤늦게 추정한 오류율은 방법별로 달라질 수 있다. 세 건 상한이 같아도 실현 호출 수가 같다고 가정하지 않는다. 주 시험은 75%에서 10% 이하로 돌아온 직후 8묶음에서 16묶음 회복이 같은 길이의 원래 탐색과 신호 없는 감시 두 가지를 모두 이기는지다. 48개 흐름을 짝 재표집한 4096회 95% 양측 구간 하한이 각각 0을 넘어야 한다. 회복 및 장애 시점별 결과를 분리한다. 운영 후보로는 각 패널에서 해당 길이의 원래 탐색보다 전체 정답이 늘고 조회가 늘지 않아야 채택한다. 4묶음도 같은 기준으로 보조 평가한다.
-
-### R8783 한 상태만 읽는 회귀는 원래 출력보다 악화
-
-실제 출처는 55/64개 맞혔다. 내부 단일 상태 학습의 정답은 Qwen 120건, Gemma 141건으로 원래 162건과 170건에 미달했다. 같은 주문에 대한 두 지시를 모두 맞힌 경우도 92→10, 106→36이었다. 두 상태 차이 대조는 195건과 220건, 직접 인덱스는 220건을 맞혔다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayonestate_score.py) · [실험 정보](../research/results/rtm-autoresearch-8783-prefix-repair-memodayonestate-score.json) · [원본 배열](../research/results/rtm-autoresearch-8783-prefix-repair-memodayonestate-score.npz)
-
-### R8784 정규방정식과 잘못된 근거 및 복구 검산
-
-각 학습기의 정규방정식 잔차는 최대 3.08×10⁻¹²였다. 예측과 정답 수를 독립 구현으로 재현했다. 두 모델 모두 반대 및 복구 256건이 대응 분기와 일치했지만 학습 기준에는 실패했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayonestate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8784-prefix-repair-memodayonestate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8784-prefix-repair-memodayonestate-verify.npz)
-
-### R8795∼8797 사전 등록 · 선택한 한 출처와 쓰기를 끈 상태의 차이
-
-R8783의 단일 상태 학습 실패를 보고 대안을 정했다. 선택하지 않은 반대 출처 대신 중립 접두사를 기준으로 쓴다. 외부에서 정답 방향이나 출처를 판독기에 넘기지 않는다. 두 번의 실행과 두 캐시가 필요하다. 동일 주문에서 선택 출처를 쓴 모델의 숫자 점수에서 기억을 끈 모델의 숫자 점수를 빼고, 정렬한 두 후보 중 값이 큰 쪽을 고른다. 동점이면 작은 번호다. 두 출처를 바꿔 모두 시험하고 명시 대조에도 같은 절차를 적용한다.
-
-R8783은 개발 자료로만 쓴다. 기존 시험에서 한 번도 보지 않은 임의의 상수가 없도록 계수는 1로 고정한다. R8745∼46 배송일, R8755∼56 보관함을 재분석해 원래 단일 읽기와 두 출처 차이 및 명시 대조와 비교한다. 이미 관측한 자료의 사후 분석으로 구분한다. 두 백본에서 두 업무 모두에 대해 두 지시 동시 성공률이 원래 한 출처보다 5%p 이상 향상되고 실제 정답이 줄지 않아야 후속 대상으로 삼는다. 동시에 두 출처 차이보다 동시 성공이 2%p보다 많이 하락하는지 별도 보고한다. 후보, 점수, 손상과 복원 응답은 고정된 원본에서 다시 계산한다. 속도 개선이나 일반 능력 향상은 주장하지 않는다.
 
 ### R8790 여유 조회 실험용 두 패널의 독립 관측
 
@@ -62259,7 +62253,7 @@ R8783은 개발 자료로만 쓴다. 기존 시험에서 한 번도 보지 않�
 
 ### R8791 일반 재확인 대상이 없을 때의 탐색 기록
 
-일반 선택이 비어 있을 때만 기존 탐색 한 건을 감시나 회복 판단으로 돌렸다. 이력별 조회와 사용 여부를 별도 고정했다.
+R8791은 미확정 조회 상한을 묶음당 한 건으로 구현했다. 정답을 받기 전에 여러 번 사용할 수 있으므로 엄격한 기준은 R8798∼8802에서 검증했다. 일반 선택이 비어 있을 때만 기존 탐색 한 건을 감시나 회복 판단으로 돌렸다. 이력별 조회와 사용 여부를 별도 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayspare_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8791-prefix-repair-memodayspare-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8791-prefix-repair-memodayspare-policy.npz)
 
@@ -62280,6 +62274,12 @@ R8783은 개발 자료로만 쓴다. 기존 시험에서 한 번도 보지 않�
 688,128개 판단과 총 220,054회 조회에서 감시 조건과 결과 공개 시점, 회복 신호를 확인했다. 회복 직후의 신호 개선은 통과했다. 조회 증가 없이 전체 정답을 늘리는 조건은 어느 추정 기간도 두 패널 모두에서 만족하지 못했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayspare_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8794-prefix-repair-memodayspare-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8794-prefix-repair-memodayspare-verify.npz)
+
+### R8795∼8797 사전 등록 · 선택한 한 출처와 쓰기를 끈 상태의 차이
+
+R8783의 단일 상태 학습 실패를 보고 대안을 정했다. 선택하지 않은 반대 출처 대신 중립 접두사를 기준으로 쓴다. 외부에서 정답 방향이나 출처를 판독기에 넘기지 않는다. 두 번의 실행과 두 캐시가 필요하다. 동일 주문에서 선택 출처를 쓴 모델의 숫자 점수에서 기억을 끈 모델의 숫자 점수를 빼고, 정렬한 두 후보 중 값이 큰 쪽을 고른다. 동점이면 작은 번호다. 두 출처를 바꿔 모두 시험하고 명시 대조에도 같은 절차를 적용한다.
+
+R8783은 개발 자료로만 쓴다. 기존 시험에서 한 번도 보지 않은 임의의 상수가 없도록 계수는 1로 고정한다. R8745∼46 배송일, R8755∼56 보관함을 재분석해 원래 단일 읽기와 두 출처 차이 및 명시 대조와 비교한다. 이미 관측한 자료의 사후 분석으로 구분한다. 두 백본에서 두 업무 모두에 대해 두 지시 동시 성공률이 원래 한 출처보다 5%p 이상 향상되고 실제 정답이 줄지 않아야 후속 대상으로 삼는다. 동시에 두 출처 차이보다 동시 성공이 2%p보다 많이 하락하는지 별도 보고한다. 후보, 점수, 손상과 복원 응답은 고정된 원본에서 다시 계산한다. 속도 개선이나 일반 능력 향상은 주장하지 않는다.
 
 ### R8795 판독기에 외부 출처를 주지 않는 중립 대조
 
@@ -62318,3 +62318,21 @@ R8790의 원래 난수 96개로 수정 효과를 재구성하고 별도로 독�
 신호로 답을 바꾼 뒤 세 묶음 동안 그 방식과 흐름에만 신호 사용을 막았다. 일반 추정은 계속 동작한다. 모든 조회와 선택을 다시 진행했으며 기존 다섯 대조 방법은 원래 로그와 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaypending_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8799-prefix-repair-memodaypending-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8799-prefix-repair-memodaypending-policy.npz)
+
+### R8800 엄격한 규칙의 응답과 새 자료 공개
+
+모든 감시와 일반 조회에 대해 반환한 출처가 선택 로그와 일치했다. 재검증 자료의 잠재 응답과 실제 출처가 종전 표본과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypending_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8800-prefix-repair-memodaypending-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8800-prefix-repair-memodaypending-observe.npz)
+
+### R8801 미확정 상한을 지킨 회복 신호의 독립 검증
+
+원표본 1,600건에서 16묶음 회복 방식은 기존 탐색보다 30건 더 맞혔다. 신규 표본에서는 회복 직후 1,408건 중 20건이 늘었고 차이의 95% 구간은 −0.83∼+3.67%p였다. 신호 없는 감시보다 16건 늘었지만 원래 탐색 대조까지 통과하지 못했다. 75% 패널에서는 전체 조회 횟수도 148회 늘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypending_score.py) · [실험 정보](../research/results/rtm-autoresearch-8801-prefix-repair-memodaypending-score.json) · [원본 배열](../research/results/rtm-autoresearch-8801-prefix-repair-memodaypending-score.npz)
+
+### R8802 미확정 한 건 규칙과 두 탐색 기간 검산
+
+두 자료에서 총 1,376,256개 선택을 독립 재구성했다. 신호 사용 후 세 묶음의 재진입 방지와 확정 직후 재허용을 검증했다. 16묶음과 4묶음 어느 쪽도 모든 조건을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypending_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8802-prefix-repair-memodaypending-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8802-prefix-repair-memodaypending-verify.npz)

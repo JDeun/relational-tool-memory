@@ -15520,26 +15520,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8779-24번-재확인한-선택과-복구-대조-고정)에서 입력과 검증 범위를 확인한다.
 
-## R8785 감시 조회를 위한 새 96개 흐름
-
-[실험 기록](experience-trust-followup.md#r8785-감시-조회를-위한-새-96개-흐름)에서 입력과 검증 범위를 확인한다.
-
-## R8786 감시 신호를 한 묶음 늦춰 사용한 선택 고정
-
-[실험 기록](experience-trust-followup.md#r8786-감시-신호를-한-묶음-늦춰-사용한-선택-고정)에서 입력과 검증 범위를 확인한다.
-
-## R8787 감시된 예약의 결과와 정답 복원
-
-[실험 기록](experience-trust-followup.md#r8787-감시된-예약의-결과와-정답-복원)에서 입력과 검증 범위를 확인한다.
-
-## R8788 같은 감시 결과를 쓰면 전환 직후에는 이득
-
-[실험 기록](experience-trust-followup.md#r8788-같은-감시-결과를-쓰면-전환-직후에는-이득)에서 입력과 검증 범위를 확인한다.
-
-## R8789 감시 비용을 포함한 절약형은 두 조건에서 탈락
-
-[실험 기록](experience-trust-followup.md#r8789-감시-비용을-포함한-절약형은-두-조건에서-탈락)에서 입력과 검증 범위를 확인한다.
-
 ## R8780 Qwen 훈련용 상태와 독립 시험의 마지막 토큰
 
 [실험 기록](experience-trust-followup.md#r8780-qwen-훈련용-상태와-독립-시험의-마지막-토큰)에서 입력과 검증 범위를 확인한다.
@@ -15559,6 +15539,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R8784 정규방정식과 잘못된 근거 및 복구 검산
 
 [실험 기록](experience-trust-followup.md#r8784-정규방정식과-잘못된-근거-및-복구-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8785 감시 조회를 위한 새 96개 흐름
+
+[실험 기록](experience-trust-followup.md#r8785-감시-조회를-위한-새-96개-흐름)에서 입력과 검증 범위를 확인한다.
+
+## R8786 감시 신호를 한 묶음 늦춰 사용한 선택 고정
+
+[실험 기록](experience-trust-followup.md#r8786-감시-신호를-한-묶음-늦춰-사용한-선택-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8787 감시된 예약의 결과와 정답 복원
+
+[실험 기록](experience-trust-followup.md#r8787-감시된-예약의-결과와-정답-복원)에서 입력과 검증 범위를 확인한다.
+
+## R8788 같은 감시 결과를 쓰면 전환 직후에는 이득
+
+[실험 기록](experience-trust-followup.md#r8788-같은-감시-결과를-쓰면-전환-직후에는-이득)에서 입력과 검증 범위를 확인한다.
+
+## R8789 감시 비용을 포함한 절약형은 두 조건에서 탈락
+
+[실험 기록](experience-trust-followup.md#r8789-감시-비용을-포함한-절약형은-두-조건에서-탈락)에서 입력과 검증 범위를 확인한다.
 
 ## R8790 여유 조회 실험용 두 패널의 독립 관측
 
@@ -15599,6 +15599,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R8799 직전 신호가 확정되기 전의 재사용 차단
 
 [실험 기록](experience-trust-followup.md#r8799-직전-신호가-확정되기-전의-재사용-차단)에서 입력과 검증 범위를 확인한다.
+
+## R8800 엄격한 규칙의 응답과 새 자료 공개
+
+[실험 기록](experience-trust-followup.md#r8800-엄격한-규칙의-응답과-새-자료-공개)에서 입력과 검증 범위를 확인한다.
+
+## R8801 미확정 상한을 지킨 회복 신호의 독립 검증
+
+[실험 기록](experience-trust-followup.md#r8801-미확정-상한을-지킨-회복-신호의-독립-검증)에서 입력과 검증 범위를 확인한다.
+
+## R8802 미확정 한 건 규칙과 두 탐색 기간 검산
+
+[실험 기록](experience-trust-followup.md#r8802-미확정-한-건-규칙과-두-탐색-기간-검산)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -19775,16 +19787,16 @@ python research/evaluations/rtm_repair_memodayarrival_score.py
 python research/evaluations/rtm_repair_memodayarrival_verify.py
 python research/evaluations/rtm_repair_memodayonestate_data.py
 python research/evaluations/rtm_repair_memodayonestate_extra.py
-python research/evaluations/rtm_repair_memodaymonitor_data.py
-python research/evaluations/rtm_repair_memodaymonitor_policy.py
-python research/evaluations/rtm_repair_memodaymonitor_observe.py
-python research/evaluations/rtm_repair_memodaymonitor_score.py
-python research/evaluations/rtm_repair_memodaymonitor_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayonestate_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYONESTATE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayonestate_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYONESTATE_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodayonestate_policy.py
 python research/evaluations/rtm_repair_memodayonestate_score.py
 python research/evaluations/rtm_repair_memodayonestate_verify.py
+python research/evaluations/rtm_repair_memodaymonitor_data.py
+python research/evaluations/rtm_repair_memodaymonitor_policy.py
+python research/evaluations/rtm_repair_memodaymonitor_observe.py
+python research/evaluations/rtm_repair_memodaymonitor_score.py
+python research/evaluations/rtm_repair_memodaymonitor_verify.py
 python research/evaluations/rtm_repair_memodayspare_data.py
 python research/evaluations/rtm_repair_memodayspare_policy.py
 python research/evaluations/rtm_repair_memodayspare_observe.py
@@ -19795,6 +19807,9 @@ python research/evaluations/rtm_repair_memodayneutral_score.py
 python research/evaluations/rtm_repair_memodayneutral_verify.py
 python research/evaluations/rtm_repair_memodaypending_data.py
 python research/evaluations/rtm_repair_memodaypending_policy.py
+python research/evaluations/rtm_repair_memodaypending_observe.py
+python research/evaluations/rtm_repair_memodaypending_score.py
+python research/evaluations/rtm_repair_memodaypending_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
