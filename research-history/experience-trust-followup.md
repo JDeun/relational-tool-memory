@@ -60407,3 +60407,15 @@ R8559에서 두 날짜가 다른 56가지 조합의 출처가 일정한 문장�
 R8559의 표에서 두 후보가 다른 56가지 조합 전체를 같은 출처로 답하는 문장을 표시했다. 조합별 출처 다수결과 일관되지 않은 경우에만 직접 선택을 따르는 대안을 만들었다. 새 주문 32개의 진단 결과와 모든 예측을 고정했다. 문장과 기존 결과를 이미 본 사후 분석이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayceiling_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8560-prefix-repair-memodayceiling-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8560-prefix-repair-memodayceiling-policy.npz)
+
+### R8561 고정된 출처 오판이 차지하는 비중
+
+[분석과 상한](../docs/fixed-source-errors.md)에서 새 주문의 오답 중 Qwen 93.00%, Gemma 87.10%는 두 날짜가 달라도 항상 같은 잘못된 출처를 선택한 경우였다. 나머지를 모두 정답으로 교정하더라도 전체 정답률은 69.53%, 60.94%에 그쳤다. 이 오류군을 보존한 채 두 백본에서 직접 계산보다 2%p 높일 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayceiling_score.py) · [실험 정보](../research/results/rtm-autoresearch-8561-prefix-repair-memodayceiling-score.json) · [원본 배열](../research/results/rtm-autoresearch-8561-prefix-repair-memodayceiling-score.npz)
+
+### R8562 가능한 56개 서로 다른 날짜 쌍에서 상한 재검증
+
+기존 주문, 새 주문과 모든 날짜 조합을 [독립 열거](../research/evaluations/rtm_repair_memodayceiling_audit.py)했다. 고정 오답이 속한 반대 정책 쌍을 중복 없이 세어 쌍 기준 상한도 검산했다. 날짜가 달라도 일관된 선택을 옳다고 간주하는 규칙을 기각한다. 새 정책을 이해해 기존 약정의 적용 범위를 바꾸는 구조까지 배제하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayceiling_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8562-prefix-repair-memodayceiling-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8562-prefix-repair-memodayceiling-verify.npz)
