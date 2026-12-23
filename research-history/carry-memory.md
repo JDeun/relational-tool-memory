@@ -16060,10 +16060,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8914-출처의-방향과-신뢰도-및-실행-순서를-고정했다)에서 입력과 검증 범위를 확인한다.
 
-## R8920 어느 기록을 얼마나 신뢰할지 확정했다
-
-[실험 기록](experience-trust-followup.md#r8920-어느-기록을-얼마나-신뢰할지-확정했다)에서 입력과 검증 범위를 확인한다.
-
 ## R8915 Qwen에서 중간층 결합과 비교 일곱 경로 실행
 
 [실험 기록](experience-trust-followup.md#r8915-qwen에서-중간층-결합과-비교-일곱-경로-실행)에서 입력과 검증 범위를 확인한다.
@@ -16075,6 +16071,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R8917 이력 확률과 새 판독기 응답을 봉인했다
 
 [실험 기록](experience-trust-followup.md#r8917-이력-확률과-새-판독기-응답을-봉인했다)에서 입력과 검증 범위를 확인한다.
+
+## R8918 기존 숫자 직접보다는 개선됐지만 새 선형 직접이 더 강했다
+
+[실험 기록](experience-trust-followup.md#r8918-기존-숫자-직접보다는-개선됐지만-새-선형-직접이-더-강했다)에서 입력과 검증 범위를 확인한다.
+
+## R8919 판정과 시간 및 기억 정정 결과를 독립 검산했다
+
+[실험 기록](experience-trust-followup.md#r8919-판정과-시간-및-기억-정정-결과를-독립-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8920 어느 기록을 얼마나 신뢰할지 확정했다
+
+[실험 기록](experience-trust-followup.md#r8920-어느-기록을-얼마나-신뢰할지-확정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8921 세 강도를 배정해도 단일 강도를 모두 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8921-세-강도를-배정해도-단일-강도를-모두-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8922 세 강도의 개수를 고정한 채 가능한 최선과 최악을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8922-세-강도의-개수를-고정한-채-가능한-최선과-최악을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8923 첫 판독기 학습까지 포함하면 두 모델의 이득 시점이 달랐다
+
+[실험 기록](experience-trust-followup.md#r8923-첫-판독기-학습까지-포함하면-두-모델의-이득-시점이-달랐다)에서 입력과 검증 범위를 확인한다.
+
+## R8924 경계에서 동률을 제외하고 학습 비용 회수 시점을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8924-경계에서-동률을-제외하고-학습-비용-회수-시점을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8925 신뢰도와 방향만 바꿀 때의 상한을 사후 계산했다
+
+[실험 기록](experience-trust-followup.md#r8925-신뢰도와-방향만-바꿀-때의-상한을-사후-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8926 네 가지 내부 결합이 모두 놓치는 요청을 대조했다
+
+[실험 기록](experience-trust-followup.md#r8926-네-가지-내부-결합이-모두-놓치는-요청을-대조했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -20386,10 +20418,18 @@ python research/evaluations/rtm_repair_memodayreusecost_score.py
 python research/evaluations/rtm_repair_memodayreusecost_verify.py
 python research/evaluations/rtm_repair_memodaythin_data.py
 python research/evaluations/rtm_repair_memodaythin_extra.py
-python research/evaluations/rtm_repair_memodaystrength_policy.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaythin_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYTHIN_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaythin_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYTHIN_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaythin_policy.py
+python research/evaluations/rtm_repair_memodaythin_score.py
+python research/evaluations/rtm_repair_memodaythin_verify.py
+python research/evaluations/rtm_repair_memodaystrength_policy.py
+python research/evaluations/rtm_repair_memodaystrength_score.py
+python research/evaluations/rtm_repair_memodaystrength_verify.py
+python research/evaluations/rtm_repair_memodaypayoff_score.py
+python research/evaluations/rtm_repair_memodaypayoff_verify.py
+python research/evaluations/rtm_repair_memodayceiling4_score.py
+python research/evaluations/rtm_repair_memodayceiling4_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
