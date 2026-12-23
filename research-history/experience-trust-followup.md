@@ -60497,3 +60497,21 @@ R8568의 같은 벡터를 모든 문장에 더하는 출처 선택은 직접 분
 세 초기값의 날짜 쓰기, 공통 벡터와 직접 대조를 그대로 가져왔다. [새 두 벡터](../research/evaluations/rtm_repair_memodayrank_layer.py)는 문장 차이로 세기를 계산해 한 방향에 곱한다. 같은 수의 매개변수를 쓰는 직접 대조를 함께 훈련한다. 시험 주문은 새 진단 응답 64개에서 얻었다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrank_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8571-prefix-repair-memodayrank-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8571-prefix-repair-memodayrank-extra.npz)
+
+### R8572 Qwen에서 반대 부호를 갖는 내부 수정
+
+두 문장의 차이에서 구한 값 t로 같은 방향을 반대 부호로 적용했다. 수정한 모델이 고른 출처와 t의 부호만 읽은 출처를 별도로 기록했다. t를 해석하는 방향은 훈련 데이터만으로 결정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrank_run.py) · [실험 정보](../research/results/rtm-autoresearch-8572-prefix-repair-memodayrank-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8572-prefix-repair-memodayrank-qwen.npz)
+
+### R8573 Gemma의 같은 크기 직접 대조와 내부 개입
+
+Qwen의 종료를 확인한 같은 장비에서 세 초기값을 차례로 훈련했다. 공통 벡터와 날짜 쓰기는 이전 가중치를 보존했다. 두 벡터를 쓰는 직접 선형 모형을 같은 초기화와 훈련 일정으로 새로 학습했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrank_run.py) · [실험 정보](../research/results/rtm-autoresearch-8573-prefix-repair-memodayrank-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8573-prefix-repair-memodayrank-gemma.npz)
+
+### R8574 네 가지 새 대조를 포함한 22개 경로 고정
+
+기존 18개 방법의 내부 벡터를 조건부 개입으로 바꾸고, 공통 개입, 같은 크기 직접 분류, 부호만 사용, 내부 개입 방향 반전을 추가했다. 새 예측을 고정하고 실제 측정한 판단과의 일치 여부를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8574-prefix-repair-memodayrank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8574-prefix-repair-memodayrank-policy.npz)
