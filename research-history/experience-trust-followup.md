@@ -64310,3 +64310,23 @@ R9040에서는 환경 하나의 주된 원인이 모든 묶음에 통했다. 여
 학습 경로와 과거 고정, 관계 제거, 최근 자료만 사용, 두 가지 직접 계산의 관계 추정과 128쌍씩의 예측을 채점 전에 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaysignshift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9044-prefix-repair-memodaysignshift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9044-prefix-repair-memodaysignshift-policy.npz)
+
+### R9045 같은 집합 안의 관계가 바뀌면 적응이 유효했고 구조 전체가 바뀌면 새 학습이 나았다
+
+부호가 바뀐 조건에서 학습 갱신은 과거 고정보다 2.75건, 관계 제거보다 2.63건 더 맞혔다. 기존 구조와 다른 집합이 만들어지면 최근 정보만 쓰는 계산보다 1.22건 적게 맞혔다. 베이즈 대조들에 대한 강한 우위는 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignshift_score.py) · [실험 정보](../research/results/rtm-autoresearch-9045-prefix-repair-memodaysignshift-score.json) · [원본 배열](../research/results/rtm-autoresearch-9045-prefix-repair-memodaysignshift-score.npz)
+
+### R9046 독립 구조를 단위로 정답과 관계 방향을 다시 계산했다
+
+각 구조의 28개 관계 중 같은 방향, 반대 방향과 무관함을 구분한 비율은 유지 99.1%, 부호 반전 94.2%, 전체 교체 50.3%였다. 구조 24개에서 4,096번 재표집해 주 예측 통과와 강한 우위 미달을 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignshift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9046-prefix-repair-memodaysignshift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9046-prefix-repair-memodaysignshift-verify.npz)
+
+### R9047∼9051 사전 등록 · 기존 구조를 유지할지 처음부터 추정할지 결정하기
+
+R9045의 전체 교체 실패를 보고 구조를 새로 뽑는 가설을 추가한다. 새 구조 48개에 R9042와 같은 네 조건, 과거 384회, 최근 96회, 평가 128쌍씩을 쓴다. 최초 난수만 90470000+1000×구조 번호로 바꾸고 세부 순서와 진단 선택은 같다. 기존 24개 평가 구조의 관측은 쓰지 않는다.
+
+과거에서 학습한 구조와 강도는 그대로 사용한다. 현재 구조 사전 확률은 과거 그대로 1/2, 두 부호 반전 1/4, 모든 2,240개 후보에 균등 재배정 1/4이다. 최근 96회 관측의 우도에 따라 세 가설을 가중 평균한다. 설치한 장치가 초기화를 알려주지 않으며 언제 교체할지 정답을 주지 않는다. 후속 에피소드의 검사 두 번과 판정 규칙은 R9044와 같다. 비교 순서는 새 추정 허용, 이전처럼 부호 반전만 허용, 최근 자료만 사용, 관계 제거, 생성 확률과 모든 과거 후보의 불확실성을 아는 베이즈 재시작, 과거 고정이다. 최근 관측 한 건을 정정하면 가설 확률과 행렬이 정확히 복원되는지도 확인한다.
+
+주 예측은 전체 교체 때 새 방식이 부호 반전만 허용한 방식보다 64건당 0.75건 이상 더 맞히고 짝 95% 구간 하한이 양수인 것이다. 유지와 부호만 반전될 때 같은 대조 대비 평균 손실은 각각 0.25건 이하, 전체 교체 때 최근 자료만 쓰는 방식 대비 손실도 0.25건 이하여야 한다. 베이즈 재시작 대비 강한 우위는 전체 교체에서 0.5건 이상과 양수 하한을 추가로 요구한다. 난수 905005로 구조 48개를 4,096회 짝 재표집한다. 약한 관계로 바뀌는 네 번째 조건과 새 추정 가설의 평균 확률은 보조 결과다. 현재 단계는 백본 외부의 관계 추론만 판정한다.
