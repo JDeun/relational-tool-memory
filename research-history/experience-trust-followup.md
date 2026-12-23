@@ -61743,3 +61743,21 @@ R8719의 순서와 1,024건을 그대로 두고 3차와 4차에는 각 8건의 �
 R8726의 경로가 다시 읽어야 하는 원문과 역할 교환문을 동일한 오프라인 토크나이저로 각각 세어 보완한다. 별도 프로파일러를 끼우지 않는다. 원문 순서, 한 묶음 안에서의 적중 우선 규칙과 길이별 8개 이하 분할로 예상되는 본체 순전파 수·토큰 수를 복원한다. SQL, 꼬리 블록 재실행과 CPU 문자 경로의 비용은 이 토큰 수에 넣지 않는다.
 
 R8726의 고정 순서에서 각 문구를 한 번만 계산하고도 모든 후속 요청을 처리하는 데 필요한 최소 LRU 보존 바이트를 구한다. 적중 시 마지막 사용 이후 만난 서로 다른 문구와 자기 자신의 크기 합의 최댓값, 그리고 단일 문구 최대 크기를 함께 고려한다. 한 묶음에서 이미 적중한 항목은 먼저 갱신되므로 이 순서를 반영한다. 경계 바로 아래와 경계에서 구현을 다시 돌려 확인한다. 256 KiB와 4 MiB의 미스 횟수는 독립 검산한 R8728∼29와 일치해야 한다. 4비트 압축은 FP32 대비 최소 용량을 70% 이상 아끼고 256 KiB에서 큰 저장소와 같은 토큰 수가 될 것으로 예상한다. 점수 두 개만 보관하는 대조가 더 작을 것으로 예상한다. 시간과 소비 전력은 이 계산으로 추정하지 않는다.
+
+### R8728 Qwen의 보존 용량별 단독 실행
+
+각 방식에 별도 프로세스를 할당했다. 제한을 작은 쪽에서 큰 쪽 순으로 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybytes_run.py) · [실험 정보](../research/results/rtm-autoresearch-8728-prefix-repair-memodaybytes-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8728-prefix-repair-memodaybytes-qwen.npz)
+
+### R8729 Gemma의 보존 용량별 단독 실행
+
+같은 절차로 용량 순서를 뒤집었다. 두 모델 모두 문자 경로는 PyTorch를 불러오지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybytes_run.py) · [실험 정보](../research/results/rtm-autoresearch-8729-prefix-repair-memodaybytes-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8729-prefix-repair-memodaybytes-gemma.npz)
+
+### R8730 저장소 퇴출과 원장 변경 검산 후 답 고정
+
+묶음별 접근, 퇴출, 현재 및 최대 용량을 별도 계산으로 검산했다. 각 방식의 날짜를 정답과 비교하기 전에 동결했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybytes_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8730-prefix-repair-memodaybytes-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8730-prefix-repair-memodaybytes-policy.npz)
