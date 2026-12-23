@@ -61423,3 +61423,15 @@ R8686에서 시험 문구를 이미 읽은 이후의 계산을 측정했다. 같
 비교는 대칭 내부, 단일 원문 내부, 두 층의 차이에서 대상을 판별하는 릿지 0.01, 문자 차이로 판별하는 릿지 1이다. 직접 대조는 R8686의 강한 후보 중 선택했으므로 새로운 정확도 경쟁으로 해석하지 않는다. 네 방식은 모두 요청마다 과거와 현재 영수증에 대해 메모리 SQLite에서 세 번 읽고 같은 날짜 후보와 부호를 쓴다. 내부와 은닉 직접은 질문 작성, 토큰화와 패딩 없는 백본 실행부터 CPU 날짜 반환까지 포함한다. 두 문장이 필요한 경우 두 명사를 바꾸는 작업과 교환문 처리도 포함한다. 문자는 별도 CPU 가중치 사전으로 처리한다. 동일한 GB10에 모델이 상주하는 비교이므로 문자 경로의 상주 메모리로 해석하지 않는다.
 
 R8685의 선택과 전건 일치 및 조회 수 확인을 방식별 측정 유효 조건으로 둔다. 경과 시간, 묶음 p50·p95, CPU 시간, 추가 CUDA 할당과 초당 정답을 보고한다. 묶음을 단위로 4,096회 짝 재표집(868801)하여 총 시간 비율의 양측 95% 구간을 계산한다. 두 백본 모두에서 대칭 내부의 시간 비율 상한이 각 대조 대비 1 미만이고 초당 정답이 더 많으며 p95와 추가 할당이 더 크지 않아야 처리 비용도 우세하다. 문자를 직접 읽는 방식에 비해 불리하고 동등하게 두 입력을 읽는 은닉 직접과는 시간 차이가 줄 것으로 예상한다. 캐시를 활용한 별도 처리와 전력 우세는 이 시험에서 판정하지 않는다.
+
+### R8688 원문과 처리 순서 고정
+
+R8683의 첫 256건을 그대로 사용한다. 이전 시험의 은닉값이나 교환문을 제공하지 않고 요청을 받을 때마다 다시 처리한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfresh_data.py) · [실험 정보](../research/results/rtm-autoresearch-8688-prefix-repair-memodayfresh-data.json) · [원본 배열](../research/results/rtm-autoresearch-8688-prefix-repair-memodayfresh-data.npz)
+
+### R8689 첫 초기값과 훈련 자료만으로 직접 대조 준비
+
+첫 초기값의 개입과 날짜 쓰기, 두 은닉층의 훈련 평균과 선형 계수, SQL에 넣을 기존 응답을 고정했다. 문자는 CPU 희소 가중치 사전으로 판독한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfresh_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8689-prefix-repair-memodayfresh-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8689-prefix-repair-memodayfresh-extra.npz)

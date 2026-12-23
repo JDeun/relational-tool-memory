@@ -15152,6 +15152,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8687-두-백본의-기록-정정과-네-경로-시간-대조-통과)에서 입력과 검증 범위를 확인한다.
 
+## R8688 원문과 처리 순서 고정
+
+[실험 기록](experience-trust-followup.md#r8688-원문과-처리-순서-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8689 첫 초기값과 훈련 자료만으로 직접 대조 준비
+
+[실험 기록](experience-trust-followup.md#r8689-첫-초기값과-훈련-자료만으로-직접-대조-준비)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19235,6 +19243,8 @@ python research/evaluations/rtm_repair_memodaylag_verify.py
 python research/evaluations/rtm_repair_memodaysubject_policy.py
 python research/evaluations/rtm_repair_memodaysubject_score.py
 python research/evaluations/rtm_repair_memodaysubject_verify.py
+python research/evaluations/rtm_repair_memodayfresh_data.py
+python research/evaluations/rtm_repair_memodayfresh_extra.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
