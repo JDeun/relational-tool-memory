@@ -37,14 +37,44 @@
 - 정해진 합성 생성 규칙과 정확한 시험 확률을 아는 베이즈 계산은 같은 관측으로 얻을 수 있는 기대 정확도의 상한이다. 시험 확률을 모르는 학습 모델에는 더 어려운 비교다.
 - 비활성화한 일반 입력은 표본에서 원래 출력과 같았다. 강제로 켜면 두 번째 시험에서 120건 중 Qwen 44~64건, Gemma 3~6건의 첫 예측 토큰이 달라졌다. 일반 대화 품질과 상용 성능은 여기서 판단할 수 없다.
 
+## 현재 조회가 과거 경험과 충돌하면 기억의 비중을 줄여 봤다
+
+R8458~8463에서 두 진단과 이미 도착한 과거 결과로 전환 가능성을 추정했다. 훈련 때의 전환율과 예외 유지율만 사용했다. 전환 쪽에 근거가 더 많을 때 그 주문에서 읽는 기억의 비중을 낮추고 누적 상태 자체는 보존했다. 사람이 정한 이 규칙을 동결된 세 가지 판독 방식에 동일하게 적용했다. 추가 조회는 없었고 전환 확률을 계산하는 연산이 들어갔다.
+
+| 새 8,192건의 시험 | Qwen | Gemma |
+|---|---:|---:|
+| 선택적 약화의 전체 정확도 | 94.735% | 94.775% |
+| 기억 유지 대비 전체 변화 | +0.053%p | +0.020%p |
+| 전환 직후 네 건에서의 변화 | +0.261%p | +0.174%p |
+| 안정 구간에서의 변화 | +0.005%p | −0.016%p |
+| 훈련 분포를 가정한 직접 계산 | 96.069% | 96.069% |
+| 시험 분포를 아는 직접 계산 | 96.216% | 96.216% |
+
+전환 직후 1,532건에서 개선 폭의 95% 구간은 Qwen 0.067~0.483%p, Gemma 0.000~0.395%p였다. 두 모델 모두 목표인 0.5%p에 미달해 **이번 약화 규칙은 채택하지 않았다.** 전환 첫 주문 424건에서는 약화 판독이 90.17·89.94%, 초기화가 92.53·92.77%였다. 실제 전환 시점은 채점에서만 알 수 있다.
+
+사후에 정답을 기준으로 전환 직후의 오답을 나눴다. 다음 표의 건수는 1,532개 주문을 세 번 판독한 결과다. 세 번의 판독은 동일한 주문을 사용했다.
+
+| 판독 결과 | Qwen | Gemma |
+|---|---:|---:|
+| 기존 기억을 비웠다면 고쳤을 오답 | 102 | 98 |
+| 이 중 약화 신호가 사실상 없었음 | 37 | 40 |
+| 이 중 신호가 있어도 답이 그대로였음 | 49 | 48 |
+| 이 중 실제로 고쳤음 | 16 | 10 |
+| 별도로 기존 정답을 잃었음 | 4 | 2 |
+
+이 규칙이 일부 오답을 놓친 이유는 두 가지였다. 변화의 증거를 충분히 잡지 못했거나, 증거를 받아도 원래 선택을 뒤집을 만큼 기억을 줄이지 못했다. 세기를 높이면 안정기에 잃는 정답도 늘어날 수 있다. 이 자료로 고른 새 규칙에는 별도 시험이 필요하다.
+
+[사후 분해 코드](../research/evaluations/rtm_repair_memodayalarm_diagnose.py) · [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/708efede55a5031aa294665a2c553841acffa314) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/2f40b2fc578f09796a04de7bdd0dea4cd3a0efc8) · [실험 기록](../research-history/experience-trust-followup.md#r8458-새-관측으로만-계산한-변화-신호와-판독-조건을-고정했다) · [전체 점수](../research/results/rtm-autoresearch-8462-prefix-repair-memodayalarm-score.npz)
+
 ## 확인과 재현
 
 - [R8446~8451 기록](../research-history/experience-trust-followup.md#r8446-한-주문-늦게-결과가-돌아오는-독립-흐름을-만들었다) · [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/1b2e615b957896cbd0822d1c1656795bf5426bbe) · [채점 전 예측](https://github.com/JDeun/relational-tool-memory/commit/2ee2e138d86d3aa3ccb0963448554daa97e8bbc8) · [점수](../research/results/rtm-autoresearch-8450-prefix-repair-memodayflow-score.npz)
 - [R8452~8457 기록](../research-history/experience-trust-followup.md#r8452-고정된-네-가지-과거-기록-조건과-새-주문-흐름) · [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/005e928f3ad3afbc1da4ec62779ca3c4770d27bf) · [채점 전 예측](https://github.com/JDeun/relational-tool-memory/commit/2684bf0c2806be048a09719dcec4a09b6a614c5a) · [점수](../research/results/rtm-autoresearch-8456-prefix-repair-memodayblind-score.npz)
 
-GB10에서 저장한 출력 네 쌍을 검증하고 다른 여덟 단계를 재계산한다.
+GB10에서 저장한 출력 여섯 쌍을 검증하고 다른 열두 단계를 재계산한다.
 
 ```sh
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
-python research/evaluations/rtm_repair_reproduce.py --jobs 3 --first 8446 --last 8457
+python research/evaluations/rtm_repair_reproduce.py --jobs 3 --first 8446 --last 8463
+python research/evaluations/rtm_repair_memodayalarm_diagnose.py
 ```

@@ -59651,3 +59651,17 @@ GB10에서 동결한 세 판독 경로의 순환 상태와 11개 판독 코드, 
 복사, 정적 계산, 훈련 전환율을 가정한 계산, 시험 법칙을 아는 순방향 계산까지 16개 예측을 먼저 보존했다. 구간과 정답은 동결 뒤에 재구성한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayalarm_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8461-prefix-repair-memodayalarm-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8461-prefix-repair-memodayalarm-policy.npz)
+
+### R8462 선택적 약화는 변화 직후 두 모델 모두 목표에 못 미쳤다
+
+새 8,192건에서 전체 정답률은 Qwen 94.735%, Gemma 94.775%였다. 실제 전환 직후 네 건에 해당하는 1,532건에서 유지보다 +0.261%p[0.067, 0.483]와 +0.174%p[0.000, 0.395]였다. 두 모델 모두 목표 0.5%p에 못 미쳤다. 고정 약화와 한 건 늦은 약화를 모두 확실히 앞서지도 못했다. 안정기 하한은 −0.064·−0.096%p로 보호 기준은 통과했다. 전체에서 훈련 분포를 가정한 직접 필터가 96.069%, 시험 분포를 아는 필터가 96.216%였다. 내부 고유 이득은 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalarm_score.py) · [실험 정보](../research/results/rtm-autoresearch-8462-prefix-repair-memodayalarm-score.json) · [원본 배열](../research/results/rtm-autoresearch-8462-prefix-repair-memodayalarm-score.npz)
+
+### R8463 변화 신호가 있어도 기존 답을 바꾸지 못한 오답을 확인했다
+
+독립 재계산에서 순환 상태 오차는 0.00138 미만, 11개 판독 코드 오차는 0.000003 미만이다. 가능성이 있는 다른 날로 2,646건을 바꿔 예측이 변한 뒤 정정하고 순서대로 다시 계산하자 전부 복원됐다. 전반부·정정·비활성 오차는 모두 0이다.
+
+[사후 분해](../research/evaluations/rtm_repair_memodayalarm_diagnose.py)에서 전환 직후 1,532건에 대한 세 시드 판독 중 초기화로 고칠 수 있는 오답은 102·98건이었다. 약화 신호가 거의 없던 경우는 37·40건, 신호가 있어도 답이 그대로인 경우는 49·48건이었다. 각각 16·10건을 고쳤고 기존 정답 4·2건을 잃었다. 이 분해는 정답을 본 뒤 실시했으며 세 반복은 서로 독립인 시험이 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalarm_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8463-prefix-repair-memodayalarm-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8463-prefix-repair-memodayalarm-verify.npz)
