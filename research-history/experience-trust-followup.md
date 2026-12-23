@@ -60611,3 +60611,21 @@ R8582의 시간 대부분은 문장을 읽는 데 들었다. 이제 첫 판단�
 새 시험의 원본을 열기 전에 R8588의 1과 16(내부), 21과 17(출력 선형)을 각각 첫 답과 재독 답으로 고정한다. 입력 순서와 8개씩 묶는 방식도 그대로 쓴다. 각 모델·시드·묶음에서 각 문장과 32개 주문에 대해 두 답의 정답 개수 차이를 구한다. 문장별로 재독 여부를 고르고 해당 문장의 주문 32개는 동일한 선택을 공유한다. 재독 수를 0~8개로 바꾸면서 정확히 그 수를 고른 모든 부분집합의 최댓값과 최솟값, 균등 무작위 평균, 각 경로가 가장 자신 없는 문장부터 읽는 실제 정책을 비교한다. 별도 계산으로는 개선 폭을 정렬한 누적합과 무작위 선택의 포함 확률로 검증한다. 예약된 2건에서 동점은 원래 도착 순서이며 R8588의 열 0·10을 정확히 복원해야 한다.
 
 부가적으로 첫 답이 틀리고 재독이 맞는 경우와 첫 답만 맞는 경우를 약정 유지와 공급사 일정별로 나눈다. 첫 판정이 맞는지 미리 아는 방식은 진단 상한으로만 해석한다. 두 모델에서 내부 경로가 2건을 완벽히 배정하면 같은 두 답의 전수 재독에 비해 격차를 2%p 이내로 줄일 수 있지만, 실제 낮은 확신 순서로는 그 상한보다 5%p 이상 낮을 것으로 예상한다. 두 경우 모두 8,192건의 전체 정답률을 세 초기값 평균으로 보고한다. 전수 재독을 앞선 경우에도 격차 조건을 충족한다. 같은 표본의 수학적 진단이므로 채택 기준과 실제 연산 효율 판정을 바꾸지 않는다.
+
+### R8586 Qwen의 첫 읽기 학습과 재독 예산 확인
+
+같은 128문장의 출처를 첫 입력만으로 구분하게 학습했다. 각 시드의 실제 모델에서 첫 개입과 두 역할의 개입, 최종 날짜 개입을 대조했다. [시간 측정](../research/evaluations/rtm_repair_memodayselect_clock.py)에서는 먼저 읽은 정보로 요청을 정한 뒤 그 행에만 추가 모델 입력을 보냈다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselect_run.py) · [실험 정보](../research/results/rtm-autoresearch-8586-prefix-repair-memodayselect-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8586-prefix-repair-memodayselect-qwen.npz)
+
+### R8587 Gemma에서 같은 조건으로 선택과 전수 재독 비교
+
+Qwen의 작업 종료 후 같은 장비에서 학습과 측정을 실행했다. 이미 두 역할이 필요한 전수 재독은 두 문장을 함께 처리할 수 있도록 했다. 추가 요청이 없는 조건도 따로 쟀다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselect_run.py) · [실험 정보](../research/results/rtm-autoresearch-8587-prefix-repair-memodayselect-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8587-prefix-repair-memodayselect-gemma.npz)
+
+### R8588 추가 문장을 읽을 위치와 22개 경로 예측 고정
+
+첫 판단의 점수가 작은 순으로 두 위치를 고른 뒤 해당 위치의 판단만 교체했다. 내부 방식이 고른 위치를 직접 분류가 읽는 대조군도 포함했다. [독립 선택 검산](../research/evaluations/rtm_repair_memodayselect_recount.py)에 사용할 원시 점수를 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselect_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8588-prefix-repair-memodayselect-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8588-prefix-repair-memodayselect-policy.npz)

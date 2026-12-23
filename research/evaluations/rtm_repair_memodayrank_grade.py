@@ -25,9 +25,9 @@ def _inputs(pred, pairs, permutation):
     return pred, pairs, permutation
 
 
-def _draw_totals(cells):
+def _draw_totals(cells, seed=SEED):
     """The first row is the observed total. All other rows use paired resamples."""
-    draw = np.random.default_rng(SEED).integers(32, size=(4096, 2, 32))
+    draw = np.random.default_rng(seed).integers(32, size=(4096, 2, 32))
     rows = cells.reshape(-1, 1024).astype(np.float64)
     totals = np.empty((4097, len(rows)))
     totals[0] = rows.sum(axis=1)
@@ -39,7 +39,7 @@ def _draw_totals(cells):
     return totals.reshape(-1, 2, 2, 22)
 
 
-def grade(pred, pairs, permutation):
+def grade(pred, pairs, permutation, *, seed=SEED):
     """Score individual decisions and policy reversals with the destination fixed."""
     pred, pairs, perm = _inputs(pred, pairs, permutation)
     source = ((perm // 2) ^ perm) % 2
@@ -48,7 +48,7 @@ def grade(pred, pairs, permutation):
     aligned = canonical.reshape(2, 3, 22, 32, 2, 2, 2, 32)
     matched = aligned.all(axis=5)
     cells = np.stack((aligned.sum(axis=(4, 5, 6)), matched.sum(axis=(4, 5))), axis=2)
-    totals = _draw_totals(cells.sum(axis=1))
+    totals = _draw_totals(cells.sum(axis=1), seed)
     old = scope._gaps(totals)
     added = (totals[..., :1] - totals[..., 18:21]) / (3 * scope._DENOM)
     # Direct arm 19 competes with the old eight only after pooling each draw.
@@ -86,7 +86,7 @@ def _replay_gaps(totals):
     return np.concatenate((original, audit._differences(projected)[..., 3:]), axis=-1)
 
 
-def recount(pred, pairs, permutation):
+def recount(pred, pairs, permutation, *, seed=SEED):
     """Independently join displayed rows and resample explicit family/order cells."""
     pred, pairs, perm = _inputs(pred, pairs, permutation)
     display = np.empty_like(perm)
@@ -106,7 +106,7 @@ def recount(pred, pairs, permutation):
     counts = by_seed.sum(axis=1)
     np.testing.assert_array_equal(counts, cells.sum(axis=(0, 1)))
     delta = _replay_gaps(counts)
-    rng = np.random.default_rng(857503)
+    rng = np.random.default_rng(seed)
     samples = np.empty((4096, 2, 2, 9))
     for block in np.split(samples, 16):
         draw = rng.integers(32, size=(len(block), 2, 32))
