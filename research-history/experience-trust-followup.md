@@ -63910,3 +63910,21 @@ R8989에서 양쪽 과거 이력의 신뢰도가 같은 조건에는 순서에 �
 평가 경로는 관계 제거, 학습한 두 항, 다른 묶음의 관계를 한 칸 회전, 신뢰도 0.9를 가정한 직접 계산, 실제 조건의 신뢰도를 아는 직접 계산이다. 직접 계산은 두 순번의 우선 가능성을 같은 확률로 더하고 256개 출처 가설에 진단 오류 조합의 가능도를 곱한다. 반반에서 10의 −12승 이내이면 A를 쓴다. 세 응답을 차례로 기록하고, 첫 진단의 반전과 복원 및 무관한 묶음 격리를 검사한다.
 
 주 예측은 학습에서 보지 못한 0.7 조건에서 관계 제거와 회전 각각보다 평균 64개당 1개 이상 더 맞히고 두 구간 하한이 양수인 것이다. 두 직접 계산에도 같은 기준을 충족하고 브라이어 점수도 더 낮아야 강한 우위를 인정한다. 0.9와 0.5는 별도 보고한다. 0.5에서 관계 제거에 비해 오차가 커지면 신뢰 근거가 약해진 상황에서의 실패로 기록한다. 256개 환경 단위의 4,096회 짝 재표집, 난수 899807, 양측 95% 구간이다. 기존 백본에서 자동으로 이런 관계를 찾아낸 실험으로 해석하지 않는다.
+
+### R8998 이력이 엇갈린 묶음에서 우선 순번의 신뢰도만 바꾸는 시험을 준비했다
+
+학습용 1,024개 환경과 평가용 256개 환경은 겹치지 않는다. 평가의 세 신뢰도 조건은 같은 24회 진단을 사용하며 6회는 잘못된 값을 반환했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriority_data.py) · [실험 정보](../research/results/rtm-autoresearch-8998-prefix-repair-memodaypriority-data.json) · [원본 배열](../research/results/rtm-autoresearch-8998-prefix-repair-memodaypriority-data.npz)
+
+### R8999 자기 진단과 동료의 진단을 각각 얼마나 믿을지 학습했다
+
+자기 진단 계수는 1.1150, 동료들의 순번 일치도 계수는 0.6065로 학습됐다. 자기 진단은 동료 신호에서 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriority_fit.py) · [실험 정보](../research/results/rtm-autoresearch-8999-prefix-repair-memodaypriority-fit.json) · [원본 배열](../research/results/rtm-autoresearch-8999-prefix-repair-memodaypriority-fit.npz)
+
+### R9000 다섯 경로의 예측과 진단을 정정한 결과를 고정했다
+
+동료를 지우거나 다른 묶음으로 바꾼 대조, 학습 시 신뢰도를 가정한 식, 실제 신뢰도를 아는 식을 비교한다. 첫 진단 반전 시 다른 묶음 점수와 정정 후 원래의 모든 점수가 유지됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriority_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9000-prefix-repair-memodaypriority-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9000-prefix-repair-memodaypriority-policy.npz)
