@@ -63578,3 +63578,21 @@ R8948의 문장과 출처·가중치, 판독기를 재사용한다. 각 질문�
 사례를 쓰는 다섯 경로에는 같은 참조 자료를 준비한다. 나머지 두 경로는 한 보고를 처리하고 조기 종료 여부만 다르다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaypairedhint_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8956-prefix-repair-memodaypairedhint-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8956-prefix-repair-memodaypairedhint-extra.npz)
+
+### R8957 Qwen에서 질문별 공통 표현을 뺀 뒤 두 번째 판독기로 답했다
+
+기준 사례를 읽을 때의 중간 표현과 나중 표현, 사용 여부와 기억 벡터를 저장했다. 일곱 경로의 측정과 업무별 첫 요청에서의 기억 변경 검사를 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairedhint_run.py) · [실험 정보](../research/results/rtm-autoresearch-8957-prefix-repair-memodaypairedhint-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8957-prefix-repair-memodaypairedhint-qwen.npz)
+
+### R8958 Gemma에서도 같은 사례와 두 직접 보정 경로를 측정했다
+
+기준 사례를 읽는 비용과 요청을 처리하는 비용을 따로 남겼다. 한 쌍의 두 기억을 교환하거나 제거하는 대조도 같은 문장을 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairedhint_run.py) · [실험 정보](../research/results/rtm-autoresearch-8958-prefix-repair-memodaypairedhint-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8958-prefix-repair-memodaypairedhint-gemma.npz)
+
+### R8959 개입한 주소와 복원 후 판정을 검증해 잠갔다
+
+두 깊이의 사례 순위와 보정 벡터, 출처를 검산했다. 기억 제거와 이전 두 직접 경로의 재현, 다른 업무만 바꾸거나 원래 벡터로 복원한 뒤의 판정도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairedhint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8959-prefix-repair-memodaypairedhint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8959-prefix-repair-memodaypairedhint-policy.npz)
