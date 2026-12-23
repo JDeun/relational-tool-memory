@@ -60007,3 +60007,15 @@ R8502에서 과거와 같은 추가 응답을 무시하자 기존 정답을 지�
 실제 출처 및 정답을 열기 전에 36개 예측을 저장했다. 직접 계산은 훈련 가정과 시험 설정에서 각각 도구 상태를 추적하거나 과거값 반환율을 0.5로 고정한다. 어느 쪽에도 실제 출처를 알려주지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaymix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8508-prefix-repair-memodaymix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8508-prefix-repair-memodaymix-policy.npz)
+
+### R8509 최신 응답 추정 개선이 배송일 이득으로 이어지는지 판정
+
+추가 조회 2,048건에서 Brier 점수는 0.17711에서 0.09349로 줄었다. 차이의 95% 구간은 [0.07137, 0.09503]이다. Qwen과 Gemma의 내부 혼합은 이전 보호 규칙보다 각각 0.134·0.216%p 앞섰으나 고정 방식 대비 −0.033·+0.016%p였다. 출력 점수 혼합보다 0.045·0.024%p 낮았다. 출처 추정만 통과했고 내부 위치, 종합 개선, 두 번 대비 차이 및 내부 고유 이득 기준은 미달했다. [자세한 결과](../docs/changing-tool-trust.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymix_score.py) · [실험 정보](../research/results/rtm-autoresearch-8509-prefix-repair-memodaymix-score.json) · [원본 배열](../research/results/rtm-autoresearch-8509-prefix-repair-memodaymix-score.npz)
+
+### R8510 숨겨진 출처와 기억 혼합 검산
+
+실제 최신값과 다른 보관값 370건을 포함해 입력과 출처를 복원했다. 독립 필터와 재표집, 상태와 혼합 코드를 확인했다. 실제 쓰기 최대 오차 0.000051 이하였고 과거 결과 정정 후 혼합 코드와 판정이 전부 복구됐다. R8446~8510의 45단계를 다시 계산하고 모델 원본 20개를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymix_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8510-prefix-repair-memodaymix-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8510-prefix-repair-memodaymix-verify.npz)
