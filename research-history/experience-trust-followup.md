@@ -60351,3 +60351,15 @@ R8547의 첫 가중치와 두 백본을 고정한다. 미사용 한영 정책 32
 등록한 누적 요청 수는 1, 5, 10, 15회다. 인코딩 포함과 제외 모두 준비 비용을 넣는다. 경과 시간, 50·95백분위, 처리량, CPU 시간, CUDA 최고와 증가분, 저장할 텐서 크기를 기록한다. 단계별 평균과 두 직접 경로끼리, 두 RTM끼리, 양쪽 저장끼리, 양쪽 재실행끼리 총 시간 비율을 구한다. 32문형을 짝지어 4,096회 복원 추출한다(855803). 차이 5% 초과와 95% 구간의 0 배제를 모두 요구한다. 인코딩 제외 15회에서 RTM 표가 RTM 재실행보다 20% 이상 빠르며, 첫 1회에는 이득이 없고 미리 계산한 직접 결정보다 빠르지 않을 것으로 예상한다. 누적 구간 중 처음 기준을 넘긴 지점을 보고한다.
 
 새 8,192건 전체에 대해서 정상·오류·정정을 다시 검산한다. 저장한 결과는 같은 모델 재실행과 모든 조건 및 측정 요청에서 하나도 달라지지 않아야 한다. 오류로 바뀐 예측이 실제로 있어야 하며 정정 후 전부 원상 복원돼야 한다. 두 기억을 끈 동일 모델의 출력도 함께 비교한다. 정책을 뒤집은 두 답을 모두 맞힌 비율과 전체 정답률 모두에서 직접 계산과 기억 제거보다 2%p 이상 높고 문형과 주문의 교차 재표집 구간 하한이 양수인지를 두 백본에서 검사한다(855804). 정확도 우위는 기대하지 않는다. 시간 이득으로 이 조건을 대신하지 않는다.
+
+### R8553 새 한영 정책과 반복 요청 고정
+
+[문형](../research/evaluations/rtm_repair_memodayreuse_text.py) 32쌍을 두 지역과 두 정책 배치에 교차해 256문장을 구성했다. 훈련과 앞선 네 시험에 없는 지역 역할 문장이다. 각 문장에 주문 다섯 개를 배정하고 세 번 반복할 순서와 네 경로의 실행 순서를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreuse_data.py) · [실험 정보](../research/results/rtm-autoresearch-8553-prefix-repair-memodayreuse-data.json) · [원본 배열](../research/results/rtm-autoresearch-8553-prefix-repair-memodayreuse-data.npz)
+
+### R8554 두 관측의 교체와 정정을 포함한 시험 원본
+
+새 주문 32개에서 [두 진단 조회](../research/evaluations/rtm_repair_memodaycontext_sql.py)로 공급사를 특정했다. 개별 약정은 보존하고 두 응답 변경으로 공급사 후보 날짜를 바꾼 뒤 원래 기록을 복원한다. [미리 계산하는 함수](../research/evaluations/rtm_repair_memodayreuse_table.py)는 주문별 후보 날짜와 정답을 입력받지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreuse_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8554-prefix-repair-memodayreuse-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8554-prefix-repair-memodayreuse-extra.npz)
