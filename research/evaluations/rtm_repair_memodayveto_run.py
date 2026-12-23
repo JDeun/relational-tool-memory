@@ -13,7 +13,7 @@ from rtm_repair_memodayveto_grade import ARMS
 from rtm_repair_memodayveto_layer import features, predict
 
 
-def decide(net, tail, rec, x, previous, ids, g, w, reset=False):
+def decide(net, tail, rec, x, previous, ids, g, w, reset=False, *, echo=None):
     """Two tentative reads followed by one final read of the chosen code."""
     state = net.history(x[1], previous, "reset" if reset else "joint")
     three, two = (encode(net, slots, state, g.to(x.dtype)) for slots in x)
@@ -24,6 +24,11 @@ def decide(net, tail, rec, x, previous, ids, g, w, reset=False):
     scores = predict(f, w)
     decision = np.column_stack((scores >= 0, f[:, 3] >= f[:, 2]))
     decision[a.argmax(1) == b.argmax(1)] = True
+    if echo is not None:
+        match = echo[:, : previous.shape[1]].reshape(-1)
+        decision = np.column_stack(
+            (decision[:, 0] & ~match, decision[:, 0], ~match, decision[:, 1])
+        )
     mask = torch.as_tensor(decision, device=x.device)
     code = torch.where(mask[:, 0, None], three, two)
     chosen = read(net, tail, rec, code, ids)
@@ -38,7 +43,7 @@ def decide(net, tail, rec, x, previous, ids, g, w, reset=False):
 
 
 @torch.no_grad()
-def capture(tail, tok, d, device, archive, fitted, *, model):
+def capture(tail, tok, d, device, archive, fitted, *, model, echo=None):
     rec, lines = live.collect(tail, tok, d["prompts"], device)
     base, _ = live.collect(tail, tok, d["general"], device)
     for k, v in rec.items():
@@ -69,7 +74,7 @@ def capture(tail, tok, d, device, archive, fitted, *, model):
             net.load_state_dict(weights, strict=True)
             net = net.eval().requires_grad_(False).to(device)
             logits, block, state, s, dec = decide(
-                net, tail, rec, x, previous, ids, g, w[kpath]
+                net, tail, rec, x, previous, ids, g, w[kpath], echo=echo
             )
             states.append(state)
             outputs.extend(logits)
@@ -93,7 +98,7 @@ def capture(tail, tok, d, device, archive, fitted, *, model):
                     internal = net
                     _, forced = flow.read(net, tail, base, block[0][sample], net.path)
         reset, block, _, s, dec = decide(
-            internal, tail, rec, x, previous, ids, g, w[0], reset=True
+            internal, tail, rec, x, previous, ids, g, w[0], reset=True, echo=echo
         )
         outputs.append(rec["logits"][ids.reshape(-1)])
         outputs.extend(reset[:3])
@@ -101,8 +106,8 @@ def capture(tail, tok, d, device, archive, fitted, *, model):
         scores.append(s)
         decisions.append(dec)
 
-        def variant(*params, weights=w[0]):
-            return decide(*params, weights)[0][0]
+        def variant(*params, weights=w[0], echo=echo):
+            return decide(*params, weights, echo=echo)[0][0]
 
         cut = width // 2
         prefix = variant(
@@ -131,7 +136,12 @@ def capture(tail, tok, d, device, archive, fitted, *, model):
         wrong = variant(internal, tail, rec, x, ledger, ids, weak)
         ledger.copy_(previous)
         weak.copy_(g)
-        restored = variant(internal, tail, rec, x, ledger, ids, weak)
+        restored_output = decide(
+            internal, tail, rec, x, ledger, ids, weak, w[0], echo=echo
+        )
+        restored = restored_output[0][0]
+        if echo is not None:
+            np.testing.assert_array_equal(decisions[0], restored_output[-1])
         if (restored - outputs[0]).abs().max() > 0.003:
             raise ValueError("Correction check failed")
         traces.append(
@@ -149,6 +159,8 @@ def capture(tail, tok, d, device, archive, fitted, *, model):
                 "control": live.general(tail, tok, d["general"], device, base, forced),
             }
         )
+        if echo is not None:
+            traces[-1]["restoredDecision"] = restored_output[-1]
         print(seed, "frozen", len(outputs), flush=True)
     out.update({k: np.stack([d[k] for d in traces]) for k in traces[0]})
     return out

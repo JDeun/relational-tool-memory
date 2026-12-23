@@ -59927,3 +59927,9 @@ R8490의 회귀 계수와 R8453·8454의 모델 가중치를 그대로 고정한
 이전 회귀 계수와 학습 표본 수를 R8490에서 복사해 고정했다. 시드 849703과 849704의 모의 주문 8,192건에서 추가로 물어볼 상품과 배정을 정했다. 추가 응답이 실제 최신값인지 여부를 담은 배열은 만들지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayecho_data.py) · [실험 정보](../research/results/rtm-autoresearch-8497-prefix-repair-memodayecho-data.json) · [원본 배열](../research/results/rtm-autoresearch-8497-prefix-repair-memodayecho-data.npz)
+
+### R8498 과거값을 반환할 수 있는 단일 SQL 실행
+
+새 주문에서 예정한 2,048건에 한해 SQL 한 번으로 보관값 또는 최신값을 받았다. 저장한 응답은 1×8,192 배열 하나이며 미선택 행은 −1이다. 판독기는 응답과 공개된 동일 상품 기록을 비교할 수 있다. 모의 도구가 어느 출처를 택했는지는 주지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayecho_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8498-prefix-repair-memodayecho-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8498-prefix-repair-memodayecho-extra.npz)
