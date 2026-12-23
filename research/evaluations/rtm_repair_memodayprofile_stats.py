@@ -13,13 +13,13 @@ def _change(totals):
     return 100 * (totals[..., arm] / totals[..., reference] - 1)
 
 
-def summarize(raw):
+def summarize(raw, *, seed=SEED):
     """Rows are settings. Change and interval columns follow COMPARISONS.
 
     Other columns follow the measured arm order. p50 and p95 are milliseconds
     per batch, cpuMs is per request, and rps uses total elapsed wall time.
     """
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed)
     result = {
         key: np.empty((4, 4), dtype=np.float64)
         for key in ("p50", "p95", "rps", "cpuMs", "peakMiB", "incrementMiB", "change")

@@ -60549,3 +60549,21 @@ R8570과 R8571의 문장과 주문을 사용했다. 길이 정렬 뒤 경로의 
 두 모델에서 첫 훈련 시드의 직접 선형 분류, 훈련 평균, 두 내부 벡터, 날짜 쓰기 벡터와 훈련 때 정한 부호만 추출했다. 답과 입력 은닉 상태는 넘기지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaylatency_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8578-prefix-repair-memodaylatency-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8578-prefix-repair-memodaylatency-extra.npz)
+
+### R8579 Qwen의 전체 요청과 캐시 시간 측정
+
+[공통 시계](../research/evaluations/rtm_repair_memodayprofile_clock.py)로 측정 전후 CUDA를 동기화하고 CPU 배열 반환까지 기록했다. 각 요청에서 네 경로를 모두 실행했다. 캐시에는 답을 넣지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatency_run.py) · [실험 정보](../research/results/rtm-autoresearch-8579-prefix-repair-memodaylatency-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8579-prefix-repair-memodaylatency-qwen.npz)
+
+### R8580 Gemma의 최종 출력 분류와 내부 쓰기 비용
+
+한 GB10의 같은 잠금 안에서 Qwen을 내린 후 Gemma를 실행했다. 같은 정책과 주문 조합을 사용하고 토큰 길이는 Gemma의 토크나이저에 맞춰 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatency_run.py) · [실험 정보](../research/results/rtm-autoresearch-8580-prefix-repair-memodaylatency-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8580-prefix-repair-memodaylatency-gemma.npz)
+
+### R8581 측정한 답과 기존 예측의 경로별 대응 확인
+
+저장된 R8574 첫 초기값에서 열 10, 0, 14, 20을 이 순서대로 가져와 대조했다. 묶음 정렬 후에도 원래 문장과 주문이 같은 쌍을 이루는지 먼저 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatency_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8581-prefix-repair-memodaylatency-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8581-prefix-repair-memodaylatency-policy.npz)
