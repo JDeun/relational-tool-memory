@@ -66329,6 +66329,8 @@ R9290의 동치 점수 계산은 평균 91.57%를 줄였지만 후속 층에 넘
 
 ### R9286 새 이력 이백오십육 개에 검증 규칙을 반복한다
 
+> 이후 서로 다른 이력에서 시드가 겹친 사실을 확인했다. R9286∼9288은 최초 실행 기록으로 남기며, 독립 재현 판정은 [R9295∼9297](../docs/field-seeds.md)을 따른다.
+
 새 이력을 연속 64개씩 네 묶음으로 나눠 다섯 정책의 SQL을 별도로 실행했다. 이력별로 과거 16단계와 네 조건의 64단계 시험을 구성했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayfieldrepeat_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9286-prefix-repair-memodayfieldrepeat-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9286-prefix-repair-memodayfieldrepeat-measure.npz)
@@ -66387,3 +66389,21 @@ R9286의 이력 256개에서 훈련·시험·동률 해소 시드가 각각 100�
 
 - 새 256개 이력은 묶음 b=0∼3 및 묶음 안 번호 j=0∼63에 대해 R9274의 이력 번호 3000+400b+j를 쓴다. 과거, 시험, 동률 해소에는 그 번호에 9275000, 9275100, 9275200을 각각 더한다. 768개 시드의 중복이 없고 이전 네 자료와 겹치지 않아야 한다. 측정 순서와 재표집의 시드는 929504와 929601이다. 실제 SQLite를 새로 질의하며 R9286의 관측·정책·평가 기준을 고정한다.
 - 앞서 보조였던 조회 횟수 균등은 전체 및 네 묶음 중 적어도 세 묶음에서 통과하고 두 손실의 전체 하한까지 충족할 것으로 예상한다. 무작위로 한 곳을 감사하는 기본 두 번 방식은 손실 한도 부근에서 불안정할 것으로 예상한다. 채택 신호는 R9286과 같이 전체와 네 묶음 중 세 묶음 이상 통과다. 구간 하한 기준은 별도 표시한다. R9286을 합산하지 않는다.
+
+### R9295 이력마다 서로 다른 난수 시드를 사용해 다시 관측했다
+
+R9286의 이력 사이 시드 중복으로 해당 실행을 확증에서 제외했다. 새 256개 이력에서 훈련과 시험, 동률 해소에 쓰는 768개 시드를 모두 분리했다. 이전 네 실행과 겹치는 시드는 0개다. 동일 SQL 예산을 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldseeds_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9295-prefix-repair-memodayfieldseeds-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9295-prefix-repair-memodayfieldseeds-measure.npz)
+
+### R9296 확인 기회를 고르게 나누면 네 묶음 모두 통과했다
+
+고정 불확실 대비 확인 횟수 균등은 영구 반전에서 16곳당 +0.989개로 구간은 +0.927∼+1.049개였다. 유지 손실은 0.410개였다. 영구 평균은 67.59µs에서 88.30µs로 늘었다. 기본 두 번은 전체와 세 묶음의 채택 기준을 지켰지만 한 번 대비 영구 손실 구간이 허용치를 넘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldseeds_score.py) · [실험 정보](../research/results/rtm-autoresearch-9296-prefix-repair-memodayfieldseeds-score.json) · [원본 배열](../research/results/rtm-autoresearch-9296-prefix-repair-memodayfieldseeds-score.npz)
+
+### R9297 고유 시드와 손실 한도를 검산했다
+
+네 묶음의 모든 이력과 조건에서 선택·관측·갱신 및 실행 순서를 복원했다. 조회 횟수 균등만 전체와 각 묶음에서 두 손실 구간 하한까지 충족했다. 누적 제한의 복귀 이득은 +0.057개로 목표 0.25개에 미달했다. 이 결과는 출처 선택에 한정된다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldseeds_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9297-prefix-repair-memodayfieldseeds-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9297-prefix-repair-memodayfieldseeds-verify.npz)

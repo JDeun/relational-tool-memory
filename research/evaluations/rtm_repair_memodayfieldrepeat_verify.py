@@ -9,7 +9,7 @@ from rtm_repair_memodayreadcost_verify import _percentile
 eq = np.testing.assert_array_equal
 
 
-def _schema(raw):
+def _schema(raw, seed=928604):
     eq(m.base.ARMS, ("uncertain", "one", "two", "balanced", "clipped"))
     eq(m.base.prev.REGIMES, ("retained", "permanent", "transient", "independent"))
     grid = (256, 4, 64, 5)
@@ -33,7 +33,7 @@ def _schema(raw):
     if np.any(raw["wall"] <= 0) or np.any(raw["cpu"] <= 0):
         raise ValueError("Expected positive elapsed and CPU durations")
     # One execution stream spans the four blocks without resetting at their edges.
-    rng = np.random.default_rng(928604)
+    rng = np.random.default_rng(seed)
     for sequence in raw["sequence"]:
         expected = np.stack([rng.permutation(5) for _ in range(4 * 64)])
         eq(sequence.reshape(-1, 5), expected)
@@ -65,8 +65,8 @@ def _sample(hits, rng):
     return totals.sum(0) / (64 * n), contrasts.sum(0) / (64 * n), interval
 
 
-def _summary(raw, hits):
-    rng = np.random.default_rng(928701)
+def _summary(raw, hits, seed=928701):
+    rng = np.random.default_rng(seed)
     samples = [_sample(group, rng) for group in (hits, *np.split(hits, 4))]
     averages, effect, ci = (np.stack(values) for values in zip(*samples, strict=True))
     # Index zero is the pooled estimate. Columns compare two and balanced.
@@ -97,11 +97,13 @@ def _summary(raw, hits):
     }
 
 
-def check(bank, raw, score):
-    _schema(raw)
+def check(bank, raw, score, *, order=928604, resample=928701, offset=1600, gap=0):
+    _schema(raw, order)
     eq(raw["past"], _direction(bank)[0, 0, ::4] > 0)
-    hits = np.stack([_trace(raw, i, offset=1600) for i in range(256)])
-    expected = _summary(raw, hits)
+    hits = np.stack(
+        [_trace(raw, i, offset=offset + gap * (i // 64)) for i in range(256)]
+    )
+    expected = _summary(raw, hits, resample)
     for key, value in expected.items():
         actual = score[key]
         if actual.shape != value.shape or actual.dtype != value.dtype:

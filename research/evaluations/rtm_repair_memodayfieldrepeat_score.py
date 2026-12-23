@@ -22,7 +22,7 @@ def rules(effect, ci):
     }
 
 
-def grade(raw):
+def grade(raw, seed=928701):
     if (
         not (raw["calls"] == 2).all()
         or (raw["wall"] <= 0).any()
@@ -45,7 +45,7 @@ def grade(raw):
     delta = np.column_stack(
         [*contrasts, final[:, 4] - final[:, 2], by[:, 1, 4] - by[:, 1, 2]]
     )
-    rng = np.random.default_rng(928701)
+    rng = np.random.default_rng(seed)
     hits, effects, bounds = [], [], []
     for group in [slice(None), *(slice(i, i + 64) for i in range(0, 256, 64))]:
         paired = delta[group]
