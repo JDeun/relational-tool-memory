@@ -18064,6 +18064,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9415-후보-행동과-물리적-회신의-독립-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9416 새로운 이력에서의 압축 시험
+
+[실험 기록](experience-trust-followup.md#r9416-새로운-이력에서의-압축-시험)에서 입력과 검증 범위를 확인한다.
+
+## R9417 전체 표와 압축본의 시간 원본
+
+[실험 기록](experience-trust-followup.md#r9417-전체-표와-압축본의-시간-원본)에서 입력과 검증 범위를 확인한다.
+
+## R9418 첫 준비를 포함한 평균과 비용 구간
+
+[실험 기록](experience-trust-followup.md#r9418-첫-준비를-포함한-평균과-비용-구간)에서 입력과 검증 범위를 확인한다.
+
+## R9419 모든 응답 조합의 검산
+
+[실험 기록](experience-trust-followup.md#r9419-모든-응답-조합의-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22875,6 +22891,10 @@ python research/evaluations/rtm_repair_memodayplanlookup_plan.py
 # python research/evaluations/rtm_repair_memodayplanlookup_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayplanlookup_score.py
 python research/evaluations/rtm_repair_memodayplanlookup_verify.py
+python research/evaluations/rtm_repair_memodaycompact_data.py
+# python research/evaluations/rtm_repair_memodaycompact_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycompact_score.py
+python research/evaluations/rtm_repair_memodaycompact_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -67352,3 +67352,34 @@ R9414에서 위치 선택 자체의 이득이 작았다. 여덟 번째는 새 �
 - 시드 9416000∼9416127과 941601의 새 이력, 같은 여섯 변화·다섯 원인, 첫 코드 1과 7+1 응답을 쓴다. 네 방식은 원래 새 위치, 원래 보완, 전체 계획에서 새 위치 고정, 부호만 저장해 새 위치 고정이다. 941701로 각 이력의 120회 실행 순서를 섞는다. 정정과 철회 때도 조회 위치는 고정한다. 각 이력에서 모든 방식에 공통인 과거 집단 복원을 한 번, 추가 표 작성은 941702로 두 방식 순서를 섞어 한 번씩 따로 잰다. 공통 복원과 표 작성 모두 CPU와 경과 시간을 기록한다. 매 요청의 순위 계산과 두 SQL 및 판정까지가 조회 시간이다.
 - 모든 128×256 조합과 실제 세 단계에서 두 새 위치 판독의 부호, 모델 정답, 복원이 완전히 같아야 한다. 추가 보존 배열은 이력당 1,024바이트 이내여야 한다. 공통 준비를 포함해 30회 사용 기준 평균 총 경과 시간이 전체 표의 절반 이하이고 원래 새 위치의 1.25배 이하여야 비용 개선을 인정한다. 시드 941801로 이력을 짝지어 4,096회 재표집하고 두 시간 비율의 95% 상한도 이 기준 안이어야 한다. 1회 및 30회, 조회 p95와 CPU, 평균 시간의 손익분기 재사용 횟수를 함께 보고한다.
 - 별도로 원래 두 방법 대비 평균 +0.25곳과 각각 95% 하한 양수, 원래 보완 대비 환경별 하한 −0.50곳 이상을 유지하고 실제 변화에서의 손실을 확인한다. 적응식 위치 선정은 제거했으므로 그 효과로 해석하지 않는다. 이번 시험은 이전 모델 판독의 재채점과 맥의 로컬 SQLite에 한정한다.
+
+### R9416 새로운 이력에서의 압축 시험
+
+시드 9416000∼9416127과 941601로 만든 이력과 오염 순위를 고정했다. [입력 및 측정 코드](https://github.com/JDeun/relational-tool-memory/commit/46aee347cda2a9f1685f37105467fd53624ddde7)에서 각 방식이 7+1 응답만 쓰는지 확인한다. 비교하는 전체 표와 [압축 구현](../research/evaluations/rtm_repair_memodaycompact_kernel.py)은 모두 여덟째에 새 위치를 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompact_data.py) · [실험 정보](../research/results/rtm-autoresearch-9416-prefix-repair-memodaycompact-data.json) · [원본 배열](../research/results/rtm-autoresearch-9416-prefix-repair-memodaycompact-data.npz)
+
+### R9417 전체 표와 압축본의 시간 원본
+
+공통 집단 복원과 두 방식의 추가 준비 비용을 따로 기록했다. 15,360건의 최초 판단과 같은 위치의 정정 및 롤백을 [채점 전에 보존](https://github.com/JDeun/relational-tool-memory/commit/335b778575af7255a14e10174e2b56b6c0727974)했다. 표 작성과 판정의 순서를 각각 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompact_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9417-prefix-repair-memodaycompact-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9417-prefix-repair-memodaycompact-measure.npz)
+
+### R9418 첫 준비를 포함한 평균과 비용 구간
+
+이력당 추가 보존 배열은 524,416→1,024바이트다. 30회 사용 시 전체 표 138.11µs, 압축 48.52µs, 기존 새 위치 41.36µs다. 압축과 두 비교 방식의 비율 상한은 각각 0.5047과 1.6805로 비용 기준을 넘었다. 첫 압축 표의 40.474ms는 전체 압축 준비의 75.3%다. 이 값을 포함해 기존 새 위치의 비용을 회수하려면 평균 62회 사용해야 한다. 기존 두 방법보다 32곳당 +0.1128, +0.0516곳으로 정확도 기준도 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompact_score.py) · [실험 정보](../research/results/rtm-autoresearch-9418-prefix-repair-memodaycompact-score.json) · [원본 배열](../research/results/rtm-autoresearch-9418-prefix-repair-memodaycompact-score.npz)
+
+### R9419 모든 응답 조합의 검산
+
+[별도 검산](../research/evaluations/rtm_repair_memodaycompact_audit.py)으로 각 이력의 262×35개 잠재 사건을 펼쳐 32,768개 관측 조합의 1,048,576개 부호를 확인했다. 새 위치 고정에서는 두 표가 같은 답을 냈고 수정 철회 후 복원도 일치했다. 위치를 바꾸거나 다른 확신도를 출력하는 기능은 보존 범위에서 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompact_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9419-prefix-repair-memodaycompact-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9419-prefix-repair-memodaycompact-verify.npz)
+
+### R9420∼9422 사전 등록 · 첫 표의 긴 준비 시간이 새 프로세스마다 반복될까
+
+R9417의 극단값을 보존한 채 같은 128개 이력을 32개 새 파이썬 프로세스에 네 개씩 배정한다. 942001로 이력을 섞고 전체 표 먼저와 압축 먼저를 16개 프로세스씩 배정한다. 프로세스 안에서는 이력마다 순서를 뒤집는다. 각 이력에서 공통 복원, 추가 표 두 개와 최초 조회 120건을 다시 잰다. 순서는 R9417의 조회 순서를 쓴다. 프로세스를 순차 실행하며 인터프리터 시작과 파일 로딩, SQLite 환경 생성은 제외한다. 검산과 원본 저장도 타이머 밖이다. 새 이력이나 독립된 정확도 검증으로 세지 않는다.
+
+- 첫 압축 준비가 10ms 이상인 프로세스가 16개 이상이면 긴 초기화를 반복 현상으로 본다. 첫 표가 이후 세 표보다 평균적으로 느리지만 10ms 이상은 드물 것으로 예상한다. 처리 시간과 CPU를 별개로 기록하고 첫 이력과 이후 세 이력의 추가 준비 시간, 조회 평균·p95를 나눈다.
+- 같은 순서의 SQL과 판정이 R9417 최초 값과 전부 일치해야 한다. 첫 이력과 이후 이력을 분리해 30회 사용 시 공통 준비와 추가 준비를 포함한 압축 총 경과 시간 대 전체 표 비율 0.50 이하, 기존 새 위치 대비 1.25 이하가 기준이다. 시드 942101로 프로세스 단위로 4,096회 짝 재표집한 95% 상한도 두 기준을 만족해야 각 구간의 비용 개선을 인정한다. 두 구간이 모두 통과하더라도 R9418의 기존 판정과 정확도 실패는 유지한다.
