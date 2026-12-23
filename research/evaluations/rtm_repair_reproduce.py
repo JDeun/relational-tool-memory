@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–8725 from 319 frozen backbone captures and one CPU benchmark."""
+"""Read-only replay of R6879–8735 from 321 frozen backbone captures, one tokenizer capture and one CPU benchmark."""
 
 import argparse
 import json
@@ -460,6 +460,8 @@ ROUNDS = (
     ("memodaycoflip", ("policy", "observe", "score", "verify")),
     ("memodayattribution", ("policy", "verify")),
     ("memodaydefer", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
+    ("memodaybytes", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
+    ("memodaywork", ("tokens", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -782,6 +784,9 @@ CAPTURES = {
     8705,
     8721,
     8722,
+    8728,
+    8729,
+    8733,
 }
 
 
@@ -808,6 +813,8 @@ def _verify(item):
     meta = json.loads(p.read_text())
     if meta["run"] != n or not set(meta["sources"]).issubset(PINS.values()):
         raise ValueError(f"Incorrect source for R{n}")
+    if n == 8733:
+        return n, "verified saved tokenizer lengths", len(saved)
     if n == 8654:
         return n, "verified saved CPU benchmark", len(saved)
     if n in CAPTURES:

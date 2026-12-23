@@ -61761,3 +61761,33 @@ R8726의 고정 순서에서 각 문구를 한 번만 계산하고도 모든 후
 묶음별 접근, 퇴출, 현재 및 최대 용량을 별도 계산으로 검산했다. 각 방식의 날짜를 정답과 비교하기 전에 동결했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaybytes_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8730-prefix-repair-memodaybytes-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8730-prefix-repair-memodaybytes-policy.npz)
+
+### R8731 작은 한도에서 4비트로 총 시간과 정답당 GPU 에너지 약 55% 감소
+
+256 KiB에서 Qwen은 18.487초에서 8.288초, Gemma는 19.831초에서 8.947초로 줄었다. 두 모델의 1,024건씩에서 내부 답은 보존됐다. 4 MiB에서는 각각 약 0.37%와 0.15% 더 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybytes_score.py) · [실험 정보](../research/results/rtm-autoresearch-8731-prefix-repair-memodaybytes-score.json) · [원본 배열](../research/results/rtm-autoresearch-8731-prefix-repair-memodaybytes-score.npz)
+
+### R8732 압축은 반복 검증 후보로 유지, 직접 계산 우위는 미달
+
+재현·정정과 압축의 선별 기준은 두 모델에서 통과했다. 내부 쓰기를 생략하는 점수 대조, 은닉값 직접 및 문자 직접에 대한 우위는 확인하지 못했다. 대기는 모의 계산이고 CPU 에너지는 측정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybytes_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8732-prefix-repair-memodaybytes-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8732-prefix-repair-memodaybytes-verify.npz)
+
+### R8733 두 체크포인트의 원문·교환문 토큰 수 기록
+
+동일한 오프라인 토크나이저를 사용했다. 시험 문구 256개와 교환문 256개의 길이를 각 모델에서 셌다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywork_tokens.py) · [실험 정보](../research/results/rtm-autoresearch-8733-prefix-repair-memodaywork-tokens.json) · [원본 배열](../research/results/rtm-autoresearch-8733-prefix-repair-memodaywork-tokens.npz)
+
+### R8734 최소 보존 용량과 입력 토큰 검산
+
+재계산을 피할 최소 저장량이 4비트에서 Qwen 108,375바이트, Gemma 160,773바이트로 줄었다. 256 KiB에서 입력은 Qwen 17,808토큰, Gemma 19,422토큰이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywork_score.py) · [실험 정보](../research/results/rtm-autoresearch-8734-prefix-repair-memodaywork-score.json) · [원본 배열](../research/results/rtm-autoresearch-8734-prefix-repair-memodaywork-score.npz)
+
+### R8735 경계 바로 아래에서 두 모델 모두 재계산 발생
+
+모든 경로의 최소 보존 바이트에서 문구 115건을 계산했고 한 바이트 적게 허용하면 116회가 됐다. [원자료, 한도와 측정 범위](../docs/memory-budget.md)를 정리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywork_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8735-prefix-repair-memodaywork-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8735-prefix-repair-memodaywork-verify.npz)

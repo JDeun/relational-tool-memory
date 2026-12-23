@@ -15324,6 +15324,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8730-저장소-퇴출과-원장-변경-검산-후-답-고정)에서 입력과 검증 범위를 확인한다.
 
+## R8731 작은 한도에서 4비트로 총 시간과 정답당 GPU 에너지 약 55% 감소
+
+[실험 기록](experience-trust-followup.md#r8731-작은-한도에서-4비트로-총-시간과-정답당-gpu-에너지-약-55-감소)에서 입력과 검증 범위를 확인한다.
+
+## R8732 압축은 반복 검증 후보로 유지, 직접 계산 우위는 미달
+
+[실험 기록](experience-trust-followup.md#r8732-압축은-반복-검증-후보로-유지-직접-계산-우위는-미달)에서 입력과 검증 범위를 확인한다.
+
+## R8733 두 체크포인트의 원문·교환문 토큰 수 기록
+
+[실험 기록](experience-trust-followup.md#r8733-두-체크포인트의-원문교환문-토큰-수-기록)에서 입력과 검증 범위를 확인한다.
+
+## R8734 최소 보존 용량과 입력 토큰 검산
+
+[실험 기록](experience-trust-followup.md#r8734-최소-보존-용량과-입력-토큰-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8735 경계 바로 아래에서 두 모델 모두 재계산 발생
+
+[실험 기록](experience-trust-followup.md#r8735-경계-바로-아래에서-두-모델-모두-재계산-발생)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19450,6 +19470,11 @@ python research/evaluations/rtm_repair_memodaybytes_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaybytes_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYBOTH_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaybytes_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYBOTH_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaybytes_policy.py
+python research/evaluations/rtm_repair_memodaybytes_score.py
+python research/evaluations/rtm_repair_memodaybytes_verify.py
+python research/evaluations/rtm_repair_memodaywork_tokens.py
+python research/evaluations/rtm_repair_memodaywork_score.py
+python research/evaluations/rtm_repair_memodaywork_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
