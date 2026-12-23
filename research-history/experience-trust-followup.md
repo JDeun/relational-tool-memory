@@ -61063,3 +61063,27 @@ GB10에서 첫 초기값의 섞인 첫 256건을 8개씩 묶어 새 내부, 기�
 R8624의 두 입력 선택기, 개입 방향 부호, 날짜 벡터를 가져왔다. 각 지역의 출처 표시는 훈련에만 제공했다. 새 주문 32개의 후보 날짜와 공급사 진단 관측의 변경·정정 조건을 동결했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayboth_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8642-prefix-repair-memodayboth-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8642-prefix-repair-memodayboth-extra.npz)
+
+### R8643 Qwen에서 독립 정책을 따른 내부 선택
+
+두 목적지에서 얻은 상태의 평균과 차이에서 두 성분을 학습했다. 세 초기값에서 출처 개입과 날짜 쓰기 표본을 실제 출력과 대조하고 첫 초기값의 네 방식에서 비용을 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboth_run.py) · [실험 정보](../research/results/rtm-autoresearch-8643-prefix-repair-memodayboth-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8643-prefix-repair-memodayboth-qwen.npz)
+
+### R8644 Gemma에서 동일한 독립 정책 대조
+
+동일한 훈련 문장과 별도의 시험 문장으로 순차 실행했다. 세 초기값의 근거 변경·정정과 일반 입력에 날짜 쓰기를 강제했을 때의 변화도 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboth_run.py) · [실험 정보](../research/results/rtm-autoresearch-8644-prefix-repair-memodayboth-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8644-prefix-repair-memodayboth-gemma.npz)
+
+### R8645 독립 정책의 예측 고정
+
+새 내부와 기존 내부, 같은 점수 직접 계산과 한 문장 대조, 두 성분의 개별 제거, 규제 변경과 기억 비활성화 및 문구 분류까지 아홉 가지 예측을 시험 정답과 대조하기 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboth_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8645-prefix-repair-memodayboth-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8645-prefix-repair-memodayboth-policy.npz)
+
+### R8648 진단 응답을 보기 전 선택 고정
+
+섞인 512건에서 각 여덟 건 중 두 건을 골랐다. 첫 판단을 유지하며 순서만 바꾸는 경우, 선택된 위치를 공유하는 직접 계산, 자체 선택을 하는 직접 계산의 검사 위치를 먼저 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8648-prefix-repair-memodayprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8648-prefix-repair-memodayprobe-policy.npz)

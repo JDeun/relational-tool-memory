@@ -14972,6 +14972,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8642-조건-분해를-위한-방향과-별도-주문)에서 입력과 검증 범위를 확인한다.
 
+## R8643 Qwen에서 독립 정책을 따른 내부 선택
+
+[실험 기록](experience-trust-followup.md#r8643-qwen에서-독립-정책을-따른-내부-선택)에서 입력과 검증 범위를 확인한다.
+
+## R8644 Gemma에서 동일한 독립 정책 대조
+
+[실험 기록](experience-trust-followup.md#r8644-gemma에서-동일한-독립-정책-대조)에서 입력과 검증 범위를 확인한다.
+
+## R8645 독립 정책의 예측 고정
+
+[실험 기록](experience-trust-followup.md#r8645-독립-정책의-예측-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8648 진단 응답을 보기 전 선택 고정
+
+[실험 기록](experience-trust-followup.md#r8648-진단-응답을-보기-전-선택-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19010,6 +19026,10 @@ python research/evaluations/rtm_repair_memodaylru_score.py
 python research/evaluations/rtm_repair_memodaylru_verify.py
 python research/evaluations/rtm_repair_memodayboth_data.py
 python research/evaluations/rtm_repair_memodayboth_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayboth_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYBOTH_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayboth_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYBOTH_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodayboth_policy.py
+python research/evaluations/rtm_repair_memodayprobe_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
