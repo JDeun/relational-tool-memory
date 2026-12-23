@@ -629,6 +629,7 @@ ROUNDS = (
     ("memodaycompete", ("data", "measure", "policy", "score", "verify")),
     ("memodaygroupcost", ("qwen", "gemma", "score", "verify")),
     ("memodayprobeagain", ("data", "measure", "score", "verify")),
+    ("memodayuniquereply", ("data", "measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1071,6 +1072,7 @@ CAPTURES = {
     9348,
     9349,
     9353,
+    9357,
 }
 
 

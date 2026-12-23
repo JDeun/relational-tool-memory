@@ -17824,6 +17824,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9355-재확인한-답변과-비용을-독립-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9356 유일한 모순을 찾는 새 이력
+
+[실험 기록](experience-trust-followup.md#r9356-유일한-모순을-찾는-새-이력)에서 입력과 검증 범위를 확인한다.
+
+## R9357 재확인할 위치가 유일한지 판정
+
+[실험 기록](experience-trust-followup.md#r9357-재확인할-위치가-유일한지-판정)에서 입력과 검증 범위를 확인한다.
+
+## R9358 새 위치와 임의의 재조회보다 선택이 개선됐다
+
+[실험 기록](experience-trust-followup.md#r9358-새-위치와-임의의-재조회보다-선택이-개선됐다)에서 입력과 검증 범위를 확인한다.
+
+## R9359 독립적인 변화를 오인하는 손실이 줄었다
+
+[실험 기록](experience-trust-followup.md#r9359-독립적인-변화를-오인하는-손실이-줄었다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22575,6 +22591,10 @@ python research/evaluations/rtm_repair_memodayprobeagain_data.py
 # python research/evaluations/rtm_repair_memodayprobeagain_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayprobeagain_score.py
 python research/evaluations/rtm_repair_memodayprobeagain_verify.py
+python research/evaluations/rtm_repair_memodayuniquereply_data.py
+# python research/evaluations/rtm_repair_memodayuniquereply_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayuniquereply_score.py
+python research/evaluations/rtm_repair_memodayuniquereply_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
