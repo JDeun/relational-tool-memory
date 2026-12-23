@@ -63473,16 +63473,28 @@ R8927의 같은 256개 요청으로 구현 비용을 분리한다. 이미 판정
 
 직접 계산과 내부 기억 모두 동일한 두 판독기를 사용한다. 각 요청의 출처 확률과 절반 지점 종료 여부, 처리 토큰과 자원 측정값을 저장했다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-8943-prefix-repair-memodaybudgetexit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8943-prefix-repair-memodaybudgetexit-qwen.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_run.py) · [실험 정보](../research/results/rtm-autoresearch-8943-prefix-repair-memodaybudgetexit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8943-prefix-repair-memodaybudgetexit-qwen.npz)
 
 ### R8944 Gemma에서 같은 다섯 경로를 순서표에 따라 실측했다
 
 이전 두 보고 조건부 방식도 같은 실행에서 다시 측정했다. 처음 기억을 쓴 요청과 나머지를 모두 포함한다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-8944-prefix-repair-memodaybudgetexit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8944-prefix-repair-memodaybudgetexit-gemma.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_run.py) · [실험 정보](../research/results/rtm-autoresearch-8944-prefix-repair-memodaybudgetexit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8944-prefix-repair-memodaybudgetexit-gemma.npz)
 
 ### R8945 조기 종료와 원래 판정, 선택 출처를 검증하고 비교 전 판정을 고정했다
 
 같은 경로에서 내부 기억과 직접 계산의 출처와 판정이 일치하는지 확인했다. 임계값과 남은 층을 계산한 요청의 점수, 원래 두 방식의 판정을 대조했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8945-prefix-repair-memodaybudgetexit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8945-prefix-repair-memodaybudgetexit-policy.npz)
+
+### R8946 절반에서 멈춘 89건과 84건 덕분에 초당 정답이 늘었다
+
+내부 기억에서 출처를 고른 뒤 조기 종료하자 Qwen 정답은 199→198, Gemma는 165→170이었다. 3/4 층까지 처리한 한 보고 내부 대비 초당 정답은 각각 12.3%, 19.3% 늘었다. 정답당 장치 에너지는 각각 9.9%, 18.4% 감소했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_score.py) · [실험 정보](../research/results/rtm-autoresearch-8946-prefix-repair-memodaybudgetexit-score.json) · [원본 배열](../research/results/rtm-autoresearch-8946-prefix-repair-memodaybudgetexit-score.npz)
+
+### R8947 조기 종료는 통과했고 같은 조기 종료를 적용한 직접 계산 대비 내부 고유 이득은 없었다
+
+두 모델 모두 내부와 직접의 출처 선택과 조기 종료, 정답 판정이 각각 256건 모두 일치했다. 직접 조기 종료와 비교하면 내부 조기 종료의 초당 정답 차이는 0.2% 이내다. 두 보고에서 한 보고로만 바꾼 비교는 Qwen의 초당 정답이 4.90% 늘어 두 모델 동시 기준에 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8947-prefix-repair-memodaybudgetexit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8947-prefix-repair-memodaybudgetexit-verify.npz)

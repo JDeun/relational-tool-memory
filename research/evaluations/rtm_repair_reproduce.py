@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–8940 from 355 frozen backbone captures, one tokenizer capture and one CPU benchmark."""
+"""Read-only replay of R6879–8947 from 357 frozen backbone captures, one tokenizer capture and one CPU benchmark."""
 
 import argparse
 import json
@@ -524,6 +524,10 @@ ROUNDS = (
         ("data", "extra", "qwen", "gemma", "policy", "score", "verify"),
     ),
     ("memodayimpact", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
+    (
+        "memodaybudgetexit",
+        ("data", "extra", "qwen", "gemma", "policy", "score", "verify"),
+    ),
 )
 CAPTURES = {
     6880,
@@ -883,6 +887,8 @@ CAPTURES = {
     8930,
     8936,
     8937,
+    8943,
+    8944,
 }
 
 
