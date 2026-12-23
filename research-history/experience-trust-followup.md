@@ -61087,3 +61087,37 @@ R8624의 두 입력 선택기, 개입 방향 부호, 날짜 벡터를 가져왔�
 섞인 512건에서 각 여덟 건 중 두 건을 골랐다. 첫 판단을 유지하며 순서만 바꾸는 경우, 선택된 위치를 공유하는 직접 계산, 자체 선택을 하는 직접 계산의 검사 위치를 먼저 기록했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8648-prefix-repair-memodayprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8648-prefix-repair-memodayprobe-policy.npz)
+
+### R8646 공통 규칙에서 회복하고 반대 조건에서 잃은 성능
+
+기존 RTM 대비 전체가 Qwen +16.67%p, Gemma +9.70%p 높았다. 같은 규칙 두 답을 맞히는 경우는 0%에서 51.56%, 50.00%로 늘었으나 서로 다른 규칙의 유지 기준에 미달했다. 문구 대조가 전체 92.58%로 강했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboth_score.py) · [실험 정보](../research/results/rtm-autoresearch-8646-prefix-repair-memodayboth-score.json) · [원본 배열](../research/results/rtm-autoresearch-8646-prefix-repair-memodayboth-score.npz)
+
+### R8647 공통·차이 성분과 실제 개입 수치 검산
+
+축소한 고유값 분해와 원래 계산의 점수 차이는 두 모델 모두 4.43×10⁻¹² 미만이다. 예측과 실측은 일치하고 근거 정정 후 예측이 복원됐다. 같은 점수를 직접 읽을 때와 비교하면 Qwen은 출처 선택이 모두 같고 Gemma는 초기값마다 512건 중 하나만 달랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboth_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8647-prefix-repair-memodayboth-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8647-prefix-repair-memodayboth-verify.npz)
+
+### R8649 두 건의 진단 주문에 따른 효과
+
+초기 내부 판단을 유지하고 검사 순서만 바꾸자 내부 불확실성 기준이 무작위보다 Qwen +3.52%p, Gemma +3.58%p 높았다. 결합 점수를 직접 활용했을 때보다 두 모델 모두 낮았다. 진단 주문에 의한 출처 확인을 합성 서비스로 제한했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-8649-prefix-repair-memodayprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-8649-prefix-repair-memodayprobe-score.npz)
+
+### R8650 구매한 관측과 가능한 검사 조합 전수 검산
+
+선택한 행에만 응답이 있었으며 4,608회 조회를 검산했다. 매 묶음에서 가능한 28가지 선택을 전부 대조해 같은 검사 예산의 사후 상한이 Qwen 95.51%, Gemma 88.87%임을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8650-prefix-repair-memodayprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8650-prefix-repair-memodayprobe-verify.npz)
+
+### R8651~8653 사전 등록 · 확인 응답이 틀린다면 언제 기존 판단을 지키나
+
+R8646에서 대상 문구 분류가 92.58%를 기록했고 R8649의 추가 검사 결과도 이미 보았다. 같은 시험을 이용하는 후속 민감도 분석이며 독립 일반화 근거로 세지 않는다. 이 문구 분류에도 같은 예산을 주고, 잘못된 진단 응답에 대한 손익분기점을 계산한다. 새 문형이나 모델 학습 없이 검사 대상과 교체 허용 여부를 먼저 고정한다.
+
+각 여덟 건에서 두 건을 검사한다. 두 방법이 약정과 공급사 중 어디를 택할지 다르면 우선하고 그 안에서는 내부 점수 절댓값이 작은 순으로 선택한다. 나머지 자리도 내부 점수 절댓값이 작은 순으로 채우며 모든 동점은 도착 순서다. 0은 RTM의 원래 답에서 두 방법이 다른 선택을 했을 때만 검사 응답을 채택한다. 1은 문구 분류에서 출발해 같은 위치와 같은 조건을 쓴다. 2는 기존 내부 방식, 3은 문구 분류가 각자 자신의 점수 절댓값이 작은 두 건을 검사해 모두 채택한다. 4와 5는 각각 0과 1의 검사 위치를 유지하면서 응답을 모두 채택한다. 선택과 교체 허용은 정답을 보지 않고 계산한다.
+
+같은 진단용 SQLite 서비스를 쓴다. 응답이 정확한 경우와 다른 유효한 날짜로 바뀌는 경우 각각을 기존 모델의 조건부 날짜 쓰기 또는 직접 계산으로 재생한다. 응답이 독립적으로 잘못될 확률 p가 0, 1/8, 1/4, 1/2, 1일 때의 기대 전체 정답률과 두 지역 공동 성공률을 계산한다. 응답을 실제 채택한 위치만 모아 새 응답이 이득을 주는 최대 오류 확률을 산출한다. 초기값별로도 검산한다. 다른 도구의 오류나 서로 연동된 장애에 대한 추정으로 확장하지 않는다.
+
+주 판정은 p=1/4에서 0이 4보다 전체 정답률 +2%p 이상 높고 문형·주문 4,096회 교차 재표집(864503) 하한이 양수이며 같은 규칙과 다른 규칙의 하한이 각각 −2%p보다 높은지다. 기존 내부 2 및 같은 위치의 문구 대조 1과 자체 선택 문구 대조 3에도 이 기준을 별도로 적용한다. 두 모델 모두에서 충족해야 한다. 일치하는 기존 답을 보호하면 강제 교체보다 나아질 수 있지만 문구 대조를 앞서기 어렵다고 예상한다. 새 응답 오류는 모의 조건이며 GPU 지연을 추가로 추정하지 않는다.
