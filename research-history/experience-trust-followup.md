@@ -64090,3 +64090,33 @@ R8999의 자기 진단 v와 동료 일치 신호 u를 사용한다. 상태 m은 
 비교 경로는 학습 상태, 같은 계수에서 m을 지움, 상태 없는 별도 훈련, 세 조건의 균일 혼합 직접 계산, 전날까지의 K에서 조건별 확률을 갱신하는 직접 계산이다. 마지막은 훈련 전환 확률을 가정하고 하루의 24곳 중 여섯 오류를 조건으로 K의 가능도를 계산한다. 당일 진단은 모든 경로가 묶음별로만 사용한다.
 
 주 예측은 조건이 달라지는 96개 흐름 전체에서 학습 상태가 상태 제거와 별도 훈련 각각에 대해 브라이어 오차를 0.0005 이상 낮추고 95% 구간 하한이 양수인 것이다. 강한 우위는 두 직접 계산에도 같은 기준을 요구한다. 변화 후 첫 3단계와 마지막 3단계 및 각 12단계의 오차를 보고한다. 첫 번째 흐름 종류에서 약화와 재사용은 미진단 업무의 평균 절대 확신 |p−0.5|가 중간 구간 끝 3단계에 처음 구간 끝보다 작고 마지막 구간 끝에 다시 커져야 인정한다. 변화가 없는 흐름도 별도로 평가한다. 흐름 단위로 4,096회 짝 재표집하며 난수는 901908이다. 이 실험은 시간에 따른 출처 선택의 보정만 다룬다.
+
+### R9017 학습한 추가 확인 순서는 강한 관계에서 효과가 컸다
+
+주 시험인 신뢰도 70%에서 무작위 대비 64개당 0.297개를 더 맞혔다. 구간은 양수였지만 최소 차이 0.5개를 넘지 못했다. 90%에서는 1.355개를 더 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-9017-prefix-repair-memodayprobevalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-9017-prefix-repair-memodayprobevalue-score.npz)
+
+### R9018 선택한 진단 예산과 평가를 독립 재현했다
+
+각 조건과 경로가 사용한 관측은 환경당 20회다. 학습한 방식과 세 가설 직접 계산은 모든 환경에서 같은 네 묶음을 선택했다. 강한 우위는 어느 조건에서도 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9018-prefix-repair-memodayprobevalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9018-prefix-repair-memodayprobevalue-verify.npz)
+
+### R9019 상태 학습과 별도의 전환·복귀 평가 흐름을 구성했다
+
+96개 학습 흐름과 128개 평가 흐름은 환경 초기값을 공유하지 않는다. 평가 입력에서 실제 우선 순번, 신뢰도 순서와 채점용 출처를 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrail_data.py) · [실험 정보](../research/results/rtm-autoresearch-9019-prefix-repair-memodaytrail-data.json) · [원본 배열](../research/results/rtm-autoresearch-9019-prefix-repair-memodaytrail-data.npz)
+
+### R9020 전날까지의 관측 일치도가 동료 신호를 바꾸도록 회귀 계수를 학습했다
+
+동료 항의 계수는 0.1862에 직전까지의 상태를 1.6467배 더한다. 상태 없는 별도 훈련에서는 동료 계수가 0.2437이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrail_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9020-prefix-repair-memodaytrail-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9020-prefix-repair-memodaytrail-fit.npz)
+
+### R9021 학습 상태와 제거 대조 및 두 직접 계산의 예측을 확정했다
+
+현재 요약을 바꿔도 당일 예측은 같았다. 첫 요약을 잘못 넣고 올바른 기록으로 복구하면 모든 예측이 원래대로 돌아왔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrail_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9021-prefix-repair-memodaytrail-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9021-prefix-repair-memodaytrail-policy.npz)

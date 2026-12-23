@@ -16448,6 +16448,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9016-학습무작위반대직접-계산의-조회와-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R9017 학습한 추가 확인 순서는 강한 관계에서 효과가 컸다
+
+[실험 기록](experience-trust-followup.md#r9017-학습한-추가-확인-순서는-강한-관계에서-효과가-컸다)에서 입력과 검증 범위를 확인한다.
+
+## R9018 선택한 진단 예산과 평가를 독립 재현했다
+
+[실험 기록](experience-trust-followup.md#r9018-선택한-진단-예산과-평가를-독립-재현했다)에서 입력과 검증 범위를 확인한다.
+
+## R9019 상태 학습과 별도의 전환·복귀 평가 흐름을 구성했다
+
+[실험 기록](experience-trust-followup.md#r9019-상태-학습과-별도의-전환복귀-평가-흐름을-구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R9020 전날까지의 관측 일치도가 동료 신호를 바꾸도록 회귀 계수를 학습했다
+
+[실험 기록](experience-trust-followup.md#r9020-전날까지의-관측-일치도가-동료-신호를-바꾸도록-회귀-계수를-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R9021 학습 상태와 제거 대조 및 두 직접 계산의 예측을 확정했다
+
+[실험 기록](experience-trust-followup.md#r9021-학습-상태와-제거-대조-및-두-직접-계산의-예측을-확정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20855,6 +20875,11 @@ python research/evaluations/rtm_repair_memodaypacked_extra.py
 python research/evaluations/rtm_repair_memodayprobevalue_data.py
 python research/evaluations/rtm_repair_memodayprobevalue_fit.py
 python research/evaluations/rtm_repair_memodayprobevalue_policy.py
+python research/evaluations/rtm_repair_memodayprobevalue_score.py
+python research/evaluations/rtm_repair_memodayprobevalue_verify.py
+python research/evaluations/rtm_repair_memodaytrail_data.py
+python research/evaluations/rtm_repair_memodaytrail_fit.py
+python research/evaluations/rtm_repair_memodaytrail_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
