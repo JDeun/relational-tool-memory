@@ -59449,3 +59449,21 @@ R8384·8385의 학습 결과를 바꾸지 않는다. 새 이력 2,048개(843401)
 새 이력 2,048건을 만들고 네 가지 목표 상품과 두 언어의 조합을 256개씩 배정했다. 이 단계의 공개 입력에는 기준표, 과거 배송일, 목표, 언어와 프롬프트만 들어 있다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytree_data.py) · [실험 정보](../research/results/rtm-autoresearch-8434-prefix-repair-memodaytree-data.json) · [원본 배열](../research/results/rtm-autoresearch-8434-prefix-repair-memodaytree-data.npz)
+
+### R8435 Qwen에서 실제 응답을 받기 전에 가능한 관측 경로를 전부 판독했다
+
+상품이 겹치지 않는 192가지 조합씩 판독기별 393,216개 가상 경로를 실행했다. 공통 질문 표현을 재사용해 꼬리 층을 계산했다. 내부와 외부의 실제 전체 순전파는 120개씩 따로 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytree_run.py) · [실험 정보](../research/results/rtm-autoresearch-8435-prefix-repair-memodaytree-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8435-prefix-repair-memodaytree-qwen.npz)
+
+### R8436 Gemma에서 같은 질문 후보와 관측 경로를 계산했다
+
+표현과 파라미터를 고정한 상태로 내부·외부·학습 직접 판독을 수집했다. 가상 응답은 0~3의 모든 값이며 실제 응답을 사용하지 않았다. 모델 준비와 검증이 포함된 전체 시간은 GPU 공유와 입출력의 영향을 받아 판독기 비용으로 사용할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytree_run.py) · [실험 정보](../research/results/rtm-autoresearch-8436-prefix-repair-memodaytree-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8436-prefix-repair-memodaytree-gemma.npz)
+
+### R8437 예상 적중 수를 기준으로 판독기별 두 단계 질문을 고정했다
+
+32개 가설마다 가상의 응답에서 맞힐지를 세고 첫 응답별 두 번째 질문과 첫 질문을 순서대로 정했다. 공용 탐욕, 목표별 베이즈, 내부·외부·학습 직접 판독에 맞춘 다섯 방식의 질문표와 예측을 고정했다. 실제 SQL은 아직 열지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytree_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8437-prefix-repair-memodaytree-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8437-prefix-repair-memodaytree-policy.npz)
