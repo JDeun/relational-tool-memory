@@ -66774,3 +66774,41 @@ R9341에서 과거 관계를 잘 찾아도 항상 적용하면 기관 변화에�
 - 여섯 기존 방법과 경쟁 선택을 비교한다. 과거와 최근이 다른 곳의 조회에서 최근을 지지하면 +1, 과거를 지지하면 −1을 센다. 기관 또는 발견 집단마다 부호 합의 절댓값을 구한 뒤 두 값을 합친다. 발견 집단의 합이 더 큰 경우에만 그 집단별 과반을 채택한다. 나머지는 기관별 과반이다. 두 설명의 입력과 사후 조정은 동일하다. 실제 집단과 환경은 선택에 사용하지 않는다.
 - 128개 이력을 4,096회 짝 재표집한다. 시드 934601이다. 정상·오염·복원 각각 같은 선택의 정답이 32곳 중 몇 곳인지와 R9335의 512건 기준 판독기 일곱 개의 이득을 따로 구한다. 정상에서 과거 집단이 유지될 때 기관 고정보다, 기관 단위 변화에서 발견 집단 고정보다 각각 +2곳 이상과 하한 양수여야 한다. 모든 환경에서 두 고정 방식 각각에 대한 하한 −1곳 이상과 원복 후 모든 결정 복원을 요구한다. 같은 기준을 오염 중에도 지키는지 별도 판정한다.
 - 위 관계 기준에 더해 모델별 내부 판독은 두 목표 환경에서 각각 +8건과 하한 양수, 모든 환경에서 둘에 대해 하한 −8건 이상이어야 한다. 정상에서 경쟁 선택 내부 판독과 쓰기 제거·직접 네 경로·hz를 비교해 여섯 환경과 여섯 대조 각각 +8건 및 하한 양수일 때만 내부 고유 우위다. 직접 내적으로 결정한 정책의 정답과 비교도 함께 공개한다.
+
+### R9343 두 가지 설명을 처음 보는 이력에서 비교
+
+시드 9343000∼9343127로 과거 사건과 현재 이상을 만들었다. 기관 경계와 과거에 함께 바뀐 집단의 경계가 다르며 어느 설명이 맞는지 미리 주지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompete_data.py) · [실험 정보](../research/results/rtm-autoresearch-9343-prefix-repair-memodaycompete-data.json) · [원본 배열](../research/results/rtm-autoresearch-9343-prefix-repair-memodaycompete-data.npz)
+
+### R9344 한 회신을 바꾸고 원래대로 되돌리는 개입
+
+이력마다 여섯 환경에서 위치를 골라 SQL로 실제 여덟 응답을 확인했다. 이력별로 같은 위치의 회신 하나를 오염 대상으로 지정했다. 정답과 관측 이력은 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompete_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9344-prefix-repair-memodaycompete-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9344-prefix-repair-memodaycompete-measure.npz)
+
+### R9345 관측한 반례가 적은 설명만 적용
+
+불일치를 확인한 응답 중에서 최근을 지지한 수와 과거를 지지한 수를 비교했다. 각 집단의 순지지 수 절댓값을 합한 결과가 더 클 때만 과거에 발견한 집단을 적용했다. 동점은 기관별로 판단했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompete_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9345-prefix-repair-memodaycompete-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9345-prefix-repair-memodaycompete-policy.npz)
+
+### R9346 한 설명만 유지하는 선택의 손실을 줄였다
+
+과거 집단 변화에서 기관별 과반보다 4.13곳, 기관 변화에서 발견 집단 과반보다 4.38곳 더 맞혔다. 정상과 한 회신 오염에서 관계와 두 모델의 개선 기준을 통과했다. 같은 선택을 사용하는 여섯 대조 모두에 대한 내부 고유 우위는 기각했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompete_score.py) · [실험 정보](../research/results/rtm-autoresearch-9346-prefix-repair-memodaycompete-score.json) · [원본 배열](../research/results/rtm-autoresearch-9346-prefix-repair-memodaycompete-score.npz)
+
+### R9347 선택한 설명과 정정 후 복원 확인
+
+[검산](../research/evaluations/rtm_repair_memodaycompete_audit.py)에서 오염 위치, 과반 차이, 설명 선택, 응답 정정과 모든 정책의 복원을 확인했다. 한 회신이 오염돼도 두 목표 환경에서 각각 3.49곳과 4.15곳의 이득이 있었다. 이때도 직접 계산에 같은 선택을 허용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycompete_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9347-prefix-repair-memodaycompete-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9347-prefix-repair-memodaycompete-verify.npz)
+
+### R9348∼9351 사전 등록 · 두 모델에서 과거 관계를 반영하고 회신을 고치는 시간
+
+R9346에서 확인한 선택 규칙을 모델 안에 텐서로 저장하고 현재의 여덟 회신에 따라 매번 새로 적용한다. 관계를 반영한 뒤에도 두 보고를 함께 쓰는 내부 경로가 직접 경로들보다 느릴 것으로 예상한다. 이득이 지워지는지 두 모델을 별도로 본다.
+
+- 동일한 원본 R9343∼9345에서 처음 24개 이력, 여섯 환경, 정상·한 응답 오염·복원의 세 단계를 사용한다. 과거 사건과 서명된 관측 이력, 두 합계를 보존하고 각 이력의 과거 사건에서 PyTorch로 집단을 다시 찾는다. GPU에 올라간 회신을 받아 매번 기관과 집단의 설명을 비교하고 출처를 고른다. 같은 계산을 공유하는 내부 h, 쓰기 끔, 직접 어텐션 x, 직접 블록 z, 한 보고로 읽는 hz를 비교한다. 직접 경로는 고유한 네 보고만 계산한다. 모든 경로가 두 기관 512개 상태와 점수와 판정을 출력한다.
+- GB10에서 R9324∼9325의 어텐션 직후 입력과 R9269·R9311의 계수, 원래 두 백본의 17층 FP32 가중치를 사용한다. TF32를 끄고 세 번 예열한다. 시드 934801로 이력과 환경마다 다섯 경로의 순서를 섞고 각 경로의 세 단계는 순서대로 실행한다. 각 단계 앞뒤 CUDA를 동기화한다. 경과 시간, CPU 시간, PyTorch 추가 최고 할당량, 원본 이력 및 관계 버퍼의 실제 바이트를 기록한다. 이력 준비, 문장 인코딩, SQL, CPU로 결과 반환, 후속 층과 검산은 시간에서 제외한다. 경로 간에 블록 출력과 판독 점수를 재사용하지 않는다.
+- 집단과 선택은 기존 고정 결정과 같아야 한다. 모든 상태와 점수는 원래 R9324∼9326의 선택 방향과 절대 오차 0.0001 이내, 판정 차이 0, 정정 후 점수 완전 복원을 요구한다. 두 모델별로 각 이력의 여섯 환경과 세 단계 합계를 단위로 시드 935001에서 24개 이력을 4,096회 짝 재표집한다. 내부 방식이 쓰기 제거보다 총정답이 늘고 직접 x·z 및 hz 각각보다 총정답이 같거나 많고 초당 정답 비율의 하한이 1을 넘어야 효율 우위다. 이 측정은 고정 문항의 처리 비용을 검산한다. 별도 에너지 측정이나 새 문항의 정확도 검증으로 세지 않는다.

@@ -626,6 +626,7 @@ ROUNDS = (
     ("memodayscalelog", ("data", "measure", "score", "verify")),
     ("memodayprobehistory", ("data", "measure", "policy", "score", "verify")),
     ("memodaylatentgroup", ("data", "measure", "policy", "score", "verify")),
+    ("memodaycompete", ("data", "measure", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1064,6 +1065,7 @@ CAPTURES = {
     9330,
     9334,
     9339,
+    9344,
 }
 
 

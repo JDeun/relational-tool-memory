@@ -17772,6 +17772,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9342-집단-방향과-전파-손실의-독립-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9343 두 가지 설명을 처음 보는 이력에서 비교
+
+[실험 기록](experience-trust-followup.md#r9343-두-가지-설명을-처음-보는-이력에서-비교)에서 입력과 검증 범위를 확인한다.
+
+## R9344 한 회신을 바꾸고 원래대로 되돌리는 개입
+
+[실험 기록](experience-trust-followup.md#r9344-한-회신을-바꾸고-원래대로-되돌리는-개입)에서 입력과 검증 범위를 확인한다.
+
+## R9345 관측한 반례가 적은 설명만 적용
+
+[실험 기록](experience-trust-followup.md#r9345-관측한-반례가-적은-설명만-적용)에서 입력과 검증 범위를 확인한다.
+
+## R9346 한 설명만 유지하는 선택의 손실을 줄였다
+
+[실험 기록](experience-trust-followup.md#r9346-한-설명만-유지하는-선택의-손실을-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R9347 선택한 설명과 정정 후 복원 확인
+
+[실험 기록](experience-trust-followup.md#r9347-선택한-설명과-정정-후-복원-확인)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22510,6 +22530,11 @@ python research/evaluations/rtm_repair_memodaylatentgroup_data.py
 python research/evaluations/rtm_repair_memodaylatentgroup_policy.py
 python research/evaluations/rtm_repair_memodaylatentgroup_score.py
 python research/evaluations/rtm_repair_memodaylatentgroup_verify.py
+python research/evaluations/rtm_repair_memodaycompete_data.py
+# python research/evaluations/rtm_repair_memodaycompete_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycompete_policy.py
+python research/evaluations/rtm_repair_memodaycompete_score.py
+python research/evaluations/rtm_repair_memodaycompete_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
