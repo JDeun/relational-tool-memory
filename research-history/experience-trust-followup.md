@@ -60593,3 +60593,15 @@ R8582의 시간 대부분은 문장을 읽는 데 들었다. 이제 첫 판단�
 시간은 기존 GB10 순차 측정 방식으로 배치 8건 32회, 예열 4회, 정렬 없이 조회·토큰화·모델 실행·CPU 반환까지 잰다. 열 0·10·17·21 순으로 비교하며 주문과 순서 시드는 858404다. 토큰화와 인코딩은 배정된 재독 대상에만 추가한다. 예측과 재독 마스크가 저장된 것과 하나라도 다르면 해당 비용 비교를 보류한다. 내부 선택 대 출력 선형 선택, 각각 대 출력 선형 전수 재독 및 내부 선택 대 출력 선형 한 번의 시간 차이는 짝지은 묶음 재표집 4,096회(858905)로 구한다. 차이 5% 초과와 95% 구간이 0 제외 시 뚜렷하다고 본다. 초당 정답, 95백분위, CPU와 CUDA 할당량도 보고한다.
 
 두 모델 모두 내부 선택은 무작위 재독보다 전체 2%p 이상 개선하고 전수 직접 재독보다 전체 시간 10% 이상을 절약하되 직접 선택보다 초당 정답이 적을 것으로 예상한다. 개선이 내부 개입 덕분인지와 두 번째 문장 자체의 효과를 분리한다.
+
+### R8584 새 약정 공지와 고정된 재독 순서
+
+[새 문형](../research/evaluations/rtm_repair_memodayselect_text.py)은 앞선 훈련과 일곱 시험에서 분리했다. 각 대기열에는 연속된 여덟 원문이 있다. [첫 판단](../research/evaluations/rtm_repair_memodayselect_layer.py)은 반대 지역의 입력에 접근하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselect_data.py) · [실험 정보](../research/results/rtm-autoresearch-8584-prefix-repair-memodayselect-data.json) · [원본 배열](../research/results/rtm-autoresearch-8584-prefix-repair-memodayselect-data.npz)
+
+### R8585 이전 두 입력 가중치와 새 공급사 기록
+
+기존에 학습한 두 입력 출처 벡터와 날짜 벡터를 고정했다. 주문 32건의 진단 상품 두 개씩을 실제 SQLite에서 조회했다. 두 번 읽을 때도 추가 조회는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselect_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8585-prefix-repair-memodayselect-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8585-prefix-repair-memodayselect-extra.npz)
