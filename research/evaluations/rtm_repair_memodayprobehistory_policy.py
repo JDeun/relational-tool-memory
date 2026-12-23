@@ -2,6 +2,7 @@
 
 import numpy as np
 import rtm_repair_memodayprobehistory_data as m
+import rtm_repair_memodaytransferpair_data as transfer
 
 READERS = (0, 1, 6, 7, 8, 9, 10)
 POLICIES = ("old", "recent", "pooled", "institution", "unanimous")
@@ -63,7 +64,7 @@ def make_payoff(base, policy):
     clean = pred[:, 0][:, READERS]
     first = direction[0, 0, :, None] > 0
     answers = np.where(first, clean, clean[:, :, ::-1])
-    labels = m.transfer.focus.labels(index)
+    labels = transfer.focus.labels(index)
     correct = answers[..., None] == labels
     # Reduce two questions × two languages × four edges within a context.
     counts = correct.reshape(2, 7, 2, 16, 16, 2).sum(4, dtype=np.int64)
@@ -73,13 +74,13 @@ def make_payoff(base, policy):
 def report():
     bank, live = m.read(9333), m.read(9334)
     sign = choose(bank["totals"], live["probe"])
-    payoff = make_payoff(m.transfer.read(9323), m.transfer.read(9326))
+    payoff = make_payoff(transfer.read(9323), transfer.read(9326))
     return {
         "run": 9335,
         "registration": m.REG,
         "sources": [m.PINS[n] for n in (9323, 9326, 9333, 9334)],
         "policies": POLICIES,
-        "readers": [m.transfer.ARMS[k] for k in READERS],
+        "readers": [transfer.ARMS[k] for k in READERS],
         "layout": "Sign by stream, size, world, policy and institution-major address. Payoff out of 16 by model, reader, context, chosen source and true source. Index 0 denotes +1 and 1 denotes -1.",
     }, {"sign": sign, "payoff": payoff}
 
