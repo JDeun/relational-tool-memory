@@ -59727,3 +59727,21 @@ R8468은 전환 직후 손해를 줄였으나 안정기에도 평균 3분의 1�
 새 시험 8,192건에서 기존 훈련 분포의 전환 신호를 사용한다. 확인된 두 응답과 지연된 결과를 모든 판독기에 동일하게 제공한다. 학습 가중치는 이전 시험에서 저장한 것을 그대로 사용한다. 고정 비중과 학습한 비중을 교환했을 때 독립 검산이 차이를 감지하도록 시험했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycap_data.py) · [실험 정보](../research/results/rtm-autoresearch-8470-prefix-repair-memodaycap-data.json) · [원본 배열](../research/results/rtm-autoresearch-8470-prefix-repair-memodaycap-data.npz)
+
+### R8471 Qwen에서 근거가 약한 약화에 상한을 적용했다
+
+R8453의 동결된 기억과 R8465의 세 시드별 판독 비중을 불러왔다. 재학습 없이 현재 주문에서만 읽는 비중을 바꿨다. 모든 경로의 19개 판독 코드와 비활성을 포함한 20개 예측, 독립 검산용 내부 값을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycap_run.py) · [실험 정보](../research/results/rtm-autoresearch-8471-prefix-repair-memodaycap-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8471-prefix-repair-memodaycap-qwen.npz)
+
+### R8472 Gemma에서 같은 약화 상한과 고정 비중을 비교했다
+
+R8454와 R8466을 고정했다. 같은 이력에 대한 실모델 표본과 정정, 과거의 단서로 전환을 판단하는 비중을 수집했다. 원격과 로컬에서 두 결과의 해시가 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycap_run.py) · [실험 정보](../research/results/rtm-autoresearch-8472-prefix-repair-memodaycap-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8472-prefix-repair-memodaycap-gemma.npz)
+
+### R8473 고정 비중과 학습 비중을 포함한 24개 예측을 보존했다
+
+모델별로 동일한 관측과 전환 신호를 사용했다. 모든 예측은 전환 구간과 정답 복원 전에 고정했다. 고정 비중과의 차이는 변화에 대한 적응 및 내부 고유 이득과 별도로 판정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8473-prefix-repair-memodaycap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8473-prefix-repair-memodaycap-policy.npz)
