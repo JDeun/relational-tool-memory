@@ -589,6 +589,7 @@ ROUNDS = (
     ),
     ("memodaylosscap", ("measure", "score", "verify")),
     ("memodaybundle", ("data", "measure", "score", "verify")),
+    ("memodaylater", ("data", "train", "fit", "qwen", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -989,6 +990,8 @@ CAPTURES = {
     9181,
     9185,
     9189,
+    9193,
+    9195,
 }
 
 

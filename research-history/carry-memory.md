@@ -17168,6 +17168,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9191-묶음-효과는-확인하고-생략-한도-재배분의-추가-채택은-보류했다)에서 입력과 검증 범위를 확인한다.
 
+## R9192 출처가 결정에 필요한 경우와 필요 없는 경우를 반씩 나눴다
+
+[실험 기록](experience-trust-followup.md#r9192-출처가-결정에-필요한-경우와-필요-없는-경우를-반씩-나눴다)에서 입력과 검증 범위를 확인한다.
+
+## R9193 보고를 모두 읽은 뒤 한 번만 표시 토큰에 썼다
+
+[실험 기록](experience-trust-followup.md#r9193-보고를-모두-읽은-뒤-한-번만-표시-토큰에-썼다)에서 입력과 검증 범위를 확인한다.
+
+## R9194 공유 판독기와 출처별 판독기를 새 질문 평가 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r9194-공유-판독기와-출처별-판독기를-새-질문-평가-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9195 두 기관의 캐시를 교환하고 복원했다
+
+[실험 기록](experience-trust-followup.md#r9195-두-기관의-캐시를-교환하고-복원했다)에서 입력과 검증 범위를 확인한다.
+
+## R9196 내부 점수는 모두 달라졌으나 최종 판정은 같았다
+
+[실험 기록](experience-trust-followup.md#r9196-내부-점수는-모두-달라졌으나-최종-판정은-같았다)에서 입력과 검증 범위를 확인한다.
+
+## R9197 두 출처가 충돌할 때 두 기관을 동시에 맞힌 쌍이 없었다
+
+[실험 기록](experience-trust-followup.md#r9197-두-출처가-충돌할-때-두-기관을-동시에-맞힌-쌍이-없었다)에서 입력과 검증 범위를 확인한다.
+
+## R9198 후속 질문으로 기억이 전달됐지만 결정 개선 기준에는 미달했다
+
+[실험 기록](experience-trust-followup.md#r9198-후속-질문으로-기억이-전달됐지만-결정-개선-기준에는-미달했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21755,6 +21783,13 @@ python research/evaluations/rtm_repair_memodaybundle_data.py
 # python research/evaluations/rtm_repair_memodaybundle_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaybundle_score.py
 python research/evaluations/rtm_repair_memodaybundle_verify.py
+python research/evaluations/rtm_repair_memodaylater_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaylater_train.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaylater_fit.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaylater_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaylater_policy.py
+python research/evaluations/rtm_repair_memodaylater_score.py
+python research/evaluations/rtm_repair_memodaylater_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
