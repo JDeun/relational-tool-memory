@@ -16824,6 +16824,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9105-현재-확률-모형에서-기대-오분류-두-개를-더-줄이려던-목표의-한계를-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R9106 한영 보고 512건을 세 경로에서 각각 처음부터 처리했다
+
+[실험 기록](experience-trust-followup.md#r9106-한영-보고-512건을-세-경로에서-각각-처음부터-처리했다)에서 입력과 검증 범위를 확인한다.
+
+## R9107 초당 정답은 기억 제거보다 71.9% 많고 직접 계산보다 7.7% 적었다
+
+[실험 기록](experience-trust-followup.md#r9107-초당-정답은-기억-제거보다-719-많고-직접-계산보다-77-적었다)에서 입력과 검증 범위를 확인한다.
+
+## R9108 경로별 행동 1536개가 고정된 조치와 모두 일치했다
+
+[실험 기록](experience-trust-followup.md#r9108-경로별-행동-1536개가-고정된-조치와-모두-일치했다)에서 입력과 검증 범위를 확인한다.
+
+## R9109 256개 새 환경 쌍에서 8개 주소를 두 번에 나눠 확인했다
+
+[실험 기록](experience-trust-followup.md#r9109-256개-새-환경-쌍에서-8개-주소를-두-번에-나눠-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R9110 일곱 곳 뒤 한 곳을 확인하면 최적 적응형과 기대 오류 차이가 0.025곳이었다
+
+[실험 기록](experience-trust-followup.md#r9110-일곱-곳-뒤-한-곳을-확인하면-최적-적응형과-기대-오류-차이가-0025곳이었다)에서 입력과 검증 범위를 확인한다.
+
+## R9111 두 번의 묶음 확인이 순차 요청 대비 사전 기준을 통과했다
+
+[실험 기록](experience-trust-followup.md#r9111-두-번의-묶음-확인이-순차-요청-대비-사전-기준을-통과했다)에서 입력과 검증 범위를 확인한다.
+
+## R9112 세 순차 대조마다 가능한 256개 응답 경로를 모두 고정했다
+
+[실험 기록](experience-trust-followup.md#r9112-세-순차-대조마다-가능한-256개-응답-경로를-모두-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9113 적응형도 네 곳씩 확인하면 모든 경로가 세 단계에서 끝났다
+
+[실험 기록](experience-trust-followup.md#r9113-적응형도-네-곳씩-확인하면-모든-경로가-세-단계에서-끝났다)에서 입력과 검증 범위를 확인한다.
+
+## R9114 비교 대상도 최적화하면 고정된 일곱 곳과 한 곳의 두 묶음은 절반 단축 기준에 미달했다
+
+[실험 기록](experience-trust-followup.md#r9114-비교-대상도-최적화하면-고정된-일곱-곳과-한-곳의-두-묶음은-절반-단축-기준에-미달했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21325,6 +21361,15 @@ python research/evaluations/rtm_repair_memodaystrengthen_verify.py
 # OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_memodaycheckcost_measure.py
 python research/evaluations/rtm_repair_memodaycheckcost_score.py
 python research/evaluations/rtm_repair_memodaycheckcost_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 TOKENIZERS_PARALLELISM=false python research/evaluations/rtm_repair_memodayactioncost_measure.py "$QWEN_DIR" research/results "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayactioncost_score.py
+python research/evaluations/rtm_repair_memodayactioncost_verify.py
+python research/evaluations/rtm_repair_memodaywaves_policy.py
+python research/evaluations/rtm_repair_memodaywaves_score.py
+python research/evaluations/rtm_repair_memodaywaves_verify.py
+python research/evaluations/rtm_repair_memodaywaitproof_paths.py
+python research/evaluations/rtm_repair_memodaywaitproof_schedule.py
+python research/evaluations/rtm_repair_memodaywaitproof_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -64839,6 +64839,24 @@ Qwen3.5-0.8B-Base 고정 리비전, 맥 CPU 4개 Torch 스레드, 기존 8개 �
 
 각각 실제로 쓰는 추가 텐서의 저장 바이트와 중간 상태 복사량을 구분한다. 총 프로세스 최대 상주 메모리는 공유 실행에서만 기록하며 경로별 차이로 귀속하지 않는다. 8건 단위 중앙값과 95백분위, 총 시간, 초당 정답 수, 정답당 시간, 양 기관 동시 정답을 보고한다. 난수 910705로 정책을 4,096회 짝 재표집하고 양 기관과 번역을 함께 유지한다. 내부를 각 대조와 따로 비교한다. 정상 정답 감소가 4건 이내이고, CPU 및 경과 시간당 정답이 각각 5% 이상 늘고 그 비율의 양측 95% 구간 하한이 모두 1 초과이고, 95백분위 경과 시간이 5% 넘게 늘지 않아야 비용 기준 통과다. 이 구간은 정책과 실행 순서에 따른 변동을 나타낸다. 다른 장비 및 날짜의 반복 변동은 포함하지 않는다.
 
+### R9106 한영 보고 512건을 세 경로에서 각각 처음부터 처리했다
+
+질문당 실제 토큰을 읽고 마지막 부호를 정할 때까지의 경과 시간과 CPU 시간을 각각 기록했다. 직접 경로는 17개 블록, 내부와 제거는 18개 블록을 사용했다. 세 경로가 처리한 패딩 포함 토큰은 각각 24,288개다. 필요 텐서는 증폭 내부 72,208바이트, 직접 31,240바이트, 제거 24,576바이트다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayactioncost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9106-prefix-repair-memodayactioncost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9106-prefix-repair-memodayactioncost-measure.npz)
+
+### R9107 초당 정답은 기억 제거보다 71.9% 많고 직접 계산보다 7.7% 적었다
+
+내부, 직접, 제거의 정답은 429건, 434건, 256건이다. 경과 시간은 각각 231.95초, 216.66초, 237.99초다. 내부의 경과 시간당 정답 비율은 직접 대비 0.923 [0.895, 0.953], 제거 대비 1.719 [1.627, 1.813]이었다. CPU 시간당 비율은 0.921과 1.707이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayactioncost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9107-prefix-repair-memodayactioncost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9107-prefix-repair-memodayactioncost-score.npz)
+
+### R9108 경로별 행동 1536개가 고정된 조치와 모두 일치했다
+
+원점수의 최대 절대 차이는 내부 0.000002385, 직접 0.000001908, 제거 0이었다. 8건 단위 95백분위 경과 시간은 각각 4.291초, 3.960초, 4.621초다. 실행 순서와 시계 중첩, 판독 깊이 및 정책별 재표집을 검산했다. 내부는 제거 대비 채택 기준을 통과하고 직접 대비 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayactioncost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9108-prefix-repair-memodayactioncost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9108-prefix-repair-memodayactioncost-verify.npz)
+
 ### R9109∼9111 사전 등록 · 같은 여덟 번의 검사를 두 번에 나눠 요청하기
 
 한 번의 호출이 오래 걸리면 CPU 시간을 줄여도 대기 시간이 남는다. R9092의 8그룹·64곳·공동 또는 독립 변화 모형과 세 변경률을 유지하고 난수 9109000부터 새 256개 배치를 만든다. 동일한 과거, 두 기관, R9078의 동결된 점수, 같은 진단 입력과 SQLite 모의 도구를 사용한다. 답을 재생하므로 새 모델 실행으로 세지 않는다. 대조로 기존 순차 적응형과 항상 공유, 개별 수정, 한 차례 재확인도 이 배치에서 다시 실행한다.
@@ -64849,6 +64867,24 @@ Qwen3.5-0.8B-Base 고정 리비전, 맥 CPU 4개 Torch 스레드, 기존 8개 �
 
 k=1부터 7까지 결과를 모두 공개한다. 주 후보는 바꾸지 않는다. 가능한 256개 응답 순서의 정확한 기대값과 별도 닫힌 식이 일치해야 한다. 모든 입력·응답과 오분류를 검산한다. 강한 직접 방식과 기억 제거는 동일한 방향에서 별도로 비교한다. 이 시험은 검사 대기 단계 단축과 예측 보존을 평가한다. 내부 RTM의 고유 우위 판정을 대신하지 않는다.
 
+### R9109 256개 새 환경 쌍에서 8개 주소를 두 번에 나눠 확인했다
+
+세 변경률에서 각 첫 묶음 크기별로 2개 SQL 질의로 나눠 확인했다. 같은 조회 예산의 순차 대조와 별개로 저장했다. 첫 묶음에서 확인한 답으로 다음 주소를 모두 정한 뒤 두 번째 응답을 받았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywaves_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9109-prefix-repair-memodaywaves-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9109-prefix-repair-memodaywaves-policy.npz)
+
+### R9110 일곱 곳 뒤 한 곳을 확인하면 최적 적응형과 기대 오류 차이가 0.025곳이었다
+
+변경률 25%에서 이 방식은 64곳 중 평균 8.636곳, 적응형은 8.612곳의 분류를 틀릴 것으로 계산됐다. 새 모의 환경에 R9078 판독을 적용하면 내부 정답은 388.68건과 388.52건이었다. 적응형에서 첫 방식을 뺀 정답 차이는 −0.16건 [−0.83, 0.48]이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywaves_score.py) · [실험 정보](../research/results/rtm-autoresearch-9110-prefix-repair-memodaywaves-score.json) · [원본 배열](../research/results/rtm-autoresearch-9110-prefix-repair-memodaywaves-score.npz)
+
+### R9111 두 번의 묶음 확인이 순차 요청 대비 사전 기준을 통과했다
+
+첫 묶음 일곱 곳, 동시 한도 네 곳이면 세 단계를 기다린다. 개별 요청을 차례로 보낼 때의 여덟 단계와 비교한 결과다. 같은 방향을 직접 쓰면 391.54건, 기억을 지우면 256건이었다. 응답 순서 전수 계산과 닫힌 식이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywaves_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9111-prefix-repair-memodaywaves-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9111-prefix-repair-memodaywaves-verify.npz)
+
 ### R9112∼9114 사전 등록 · 순차 비교 대상도 대기 단계를 최소화할 수 있을까
 
 R9109의 대조는 한 번에 한 곳씩 확인하도록 작성됐다. 어떤 응답이 오더라도 결국 확인할 장소를 미리 함께 보낼 수 있으면 순차 대조 역시 더 빨라질 수 있다. 같은 8개 장소의 같은 응답과 최종 판정을 유지하는 최단 일정을 구한다. 앞선 검사 기준은 그대로 둔다. 정확도는 변하지 않아야 한다.
@@ -64856,3 +64892,29 @@ R9109의 대조는 한 번에 한 곳씩 확인하도록 작성됐다. 어떤 �
 R9093에서 고정한 적응형, 무조건 공유, 한 번 재확인의 응답 256개 순서를 각각 전부 열거한다. 모든 관측은 정적이며 순서와 무관하다. 현재까지의 응답과 일치하는 모든 경로가 공통으로 검사할 장소만 다음 묶음으로 보낼 수 있다. 나중에 필요 없는 주소를 미리 검사하거나 정답을 보고 고를 수 없다. 한 단계에서 최대 1, 2, 4, 7, 8개를 확인할 때 변경률 25%에서 공동·독립 환경을 절반씩 혼합한 **기대 대기 단계**가 가장 작은 일정을 계산한다. 묶음 안은 요청 시간이 같고 앞 묶음을 모두 받은 뒤 다음 묶음을 보낸다. 이 값은 실제 모델·망 응답 시간이 아니다.
 
 주 예측은 한 번 재확인은 동시 한도 7에서 항상 두 단계로 실행 가능하고, 적응형은 같은 한도에서 평균 두 단계를 넘는다는 것이다. 두 방식의 모든 경로에서 조회 주소 집합과 판정을 그대로 보존해야 한다. 동시 한도 4에서도 R9109의 7+1 규칙이 최적화한 적응형 대비 대기 단계를 절반 이하로 줄이는지 따로 판정한다. 무조건 공유의 단계 수는 8을 동시 한도로 나눈 뒤 올림한 값이어야 한다. 변경률 12.5%와 37.5%에서는 25%로 정한 일정을 바꾸지 않고 평가한다.
+
+### R9112 세 순차 대조마다 가능한 256개 응답 경로를 모두 고정했다
+
+과거와 다른 경우만 1로 표시한다. 같은 그룹이 함께 변하는 원인과 독립 원인의 확률을 같은 비중으로 더했다. 어떤 경로에서도 검사할 여덟 주소와 최종 조치를 바꾸지 않는 재정렬만 허용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywaitproof_paths.py) · [실험 정보](../research/results/rtm-autoresearch-9112-prefix-repair-memodaywaitproof-paths.json) · [원본 배열](../research/results/rtm-autoresearch-9112-prefix-repair-memodaywaitproof-paths.npz)
+
+### R9113 적응형도 네 곳씩 확인하면 모든 경로가 세 단계에서 끝났다
+
+다음 응답을 받기 전에 확실히 필요한 주소는 적응형 여섯 곳, 무조건 공유 여덟 곳, 최초 변화 재확인 일곱 곳이었다. 변경률 25%와 동시 한도 일곱 곳에서 적응형은 평균 2.347단계, 한 차례 재확인은 항상 두 단계가 필요했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywaitproof_schedule.py) · [실험 정보](../research/results/rtm-autoresearch-9113-prefix-repair-memodaywaitproof-schedule.json) · [원본 배열](../research/results/rtm-autoresearch-9113-prefix-repair-memodaywaitproof-schedule.npz)
+
+### R9114 비교 대상도 최적화하면 고정된 일곱 곳과 한 곳의 두 묶음은 절반 단축 기준에 미달했다
+
+동시 네 곳까지 허용할 때 고정된 두 묶음과 재정렬한 적응형은 둘 다 세 단계다. 대조군의 원래 관측과 결정을 보존했으며, 동시 한도별 하한·상한과 모든 경로의 발송 시점에 사용할 수 있던 정보를 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywaitproof_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9114-prefix-repair-memodaywaitproof-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9114-prefix-repair-memodaywaitproof-verify.npz)
+
+### R9115∼9116 사전 등록 · 앞선 네 응답으로 여덟 번째 주소를 확정하면
+
+R9113에서 고정 두 묶음은 최적화된 적응형보다 대기 단계가 적지 않았다. 동시 네 곳을 허용할 때 7+1의 검사 집합과 판단을 완전히 보존하며 일찍 끝내는 일정으로 바꾼다. 결과를 본 뒤 정한 후속 검산이다. R9109 자료를 다시 처리하므로 새 모델 성능 표본으로 세지 않는다.
+
+첫 네 곳에서 변화가 보이면 남은 세 그룹의 첫 장소와 첫 변화 그룹의 두 번째 장소를 한꺼번에 확인한다. 첫 네 곳에 변화가 없으면 다음 세 곳을 먼저 조사한 뒤 처음 변화가 있던 그룹의 두 번째 장소 또는 마지막 그룹의 첫 장소를 요청한다. 같은 도구에 대한 중복 조회, 미래 응답에 의존하는 주소 선택, 검사 집합과 조치의 모든 차이를 기각한다. 원래 R9109와 같은 1,536개 상황에서 SQLite 응답과 여덟 주소, 최종 64개 판단이 모두 같아야 한다.
+
+두 원인 모두 첫 네 그룹이 모두 그대로일 확률은 (1−p)⁴이다. 따라서 기대 대기 단계는 2+(1−p)⁴이다. 첫 네 응답이 전부 과거와 같으면 어느 일곱 후보 중 네 곳을 먼저 확인했든 마지막 주소를 아직 알 수 없다. 이 아래로는 줄일 수 없다고 예측한다. 세 변경률에서 R9113 한 번 재확인의 최적 단계와 같은지 확인한다. 주 기준은 변경률 25%에서 응답과 행동을 전부 보존하고 재정렬된 적응형 세 단계 대비 기대 대기 단계를 20% 이상 줄이는 것이다. 이 차이는 고정된 호출 지연과 네 개 동시 실행을 가정한 대기 횟수이며, 실제 시간 절감으로 해석하지 않는다.

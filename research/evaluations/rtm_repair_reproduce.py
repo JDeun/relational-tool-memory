@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–9023 from 369 frozen backbone captures, one tokenizer capture and one CPU benchmark."""
+"""Read-only replay of registered stages with frozen model, timing and tokenizer captures."""
 
 import argparse
 import json
@@ -564,6 +564,9 @@ ROUNDS = (
     ("memodaydoublecheck", ("data", "fit", "policy", "score", "verify")),
     ("memodaystrengthen", ("data", "extra", "qwen", "policy", "score", "verify")),
     ("memodaycheckcost", ("measure", "score", "verify")),
+    ("memodayactioncost", ("measure", "score", "verify")),
+    ("memodaywaves", ("policy", "score", "verify")),
+    ("memodaywaitproof", ("paths", "schedule", "verify")),
 )
 CAPTURES = {
     6880,
@@ -948,6 +951,7 @@ CAPTURES = {
     9088,
     9099,
     9103,
+    9106,
 }
 
 
@@ -976,7 +980,7 @@ def _verify(item):
         raise ValueError(f"Incorrect source for R{n}")
     if n == 8733:
         return n, "verified saved tokenizer lengths", len(saved)
-    if n in (8654, 9052, 9061, 9103):
+    if n in (8654, 9052, 9061, 9103, 9106):
         return n, "verified saved CPU benchmark", len(saved)
     if n in CAPTURES:
         return n, "verified saved model capture", len(saved)
