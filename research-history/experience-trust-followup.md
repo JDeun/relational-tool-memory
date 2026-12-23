@@ -61992,3 +61992,15 @@ IndexError: index 2 is out of bounds for dimension 0 with size 2
 각 정책이 본 증거로 출처를 고르고 선택 결과를 고정했다. 후보 날짜를 읽을 때와 같은 점수 차이, 정렬과 동점 처리를 사용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytransfer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8757-prefix-repair-memodaytransfer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8757-prefix-repair-memodaytransfer-policy.npz)
+
+### R8758 새 도구에서 점수 차이는 개선됐으나 두 모델 모두 통과하지는 못함
+
+버전 변경 또는 불일치 우선으로 실제 출처 50건, 불일치 우선 47건, 무작위 45건을 맞혔다. 두 후보에서 복사 차이의 실제 정답은 Qwen 182건, Gemma 200건이다. 같은 출처를 직접 적용하면 200건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransfer_score.py) · [실험 정보](../research/results/rtm-autoresearch-8758-prefix-repair-memodaytransfer-score.json) · [원본 배열](../research/results/rtm-autoresearch-8758-prefix-repair-memodaytransfer-score.npz)
+
+### R8759 새 정책의 개입과 변경, 캐시 복제와 판독 검산
+
+Qwen은 출처별 230/256이라 요구한 90%에 한 건 부족했다. Gemma는 두 후보에서 256건 모두 지시를 따랐지만 두 기호를 직접 명시한 대조도 동일했다. 근거를 원복한 선택은 두 모델 모두 256건 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransfer_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8759-prefix-repair-memodaytransfer-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8759-prefix-repair-memodaytransfer-verify.npz)
