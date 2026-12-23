@@ -556,6 +556,8 @@ ROUNDS = (
     ("memodaysigncost", ("measure", "score", "verify")),
     ("memodayreroute", ("data", "extra", "qwen", "policy", "score", "verify")),
     ("memodayroutecost", ("measure", "score", "verify")),
+    ("memodayanchorvote", ("data", "extra", "qwen", "policy", "score", "verify")),
+    ("memodayproofbudget", ("data", "fit", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -935,6 +937,7 @@ CAPTURES = {
     9052,
     9057,
     9061,
+    9066,
 }
 
 

@@ -64435,18 +64435,6 @@ R9033에서 오연결 128건 중 97건을 무시했지만 주소 복구에는 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreroute_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9056-prefix-repair-memodayreroute-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9056-prefix-repair-memodayreroute-extra.npz)
 
-### R9059 보조 분석 등록 · 종이 승선권
-
-실행 중 문항 검토에서 야간 여객선 첫 질문의 세 번째 보고는 모바일 승선권만으로 탈 수 없다고 했으나 필요한 추가 서류가 종이 승선권인지 신분증인지 모호할 수 있었다. 원자료와 주 판정은 그대로 유지한다. 채점 전에 이 정책의 한영 보고 8건 전체를 제외한 248건의 정답 수도 함께 공개하기로 했다. 검색 후보는 동일하며 이 보조 수치로 주 판정을 바꾸지 않는다.
-
-### R9061∼9063 사전 등록 · 거절한 기억만 다시 찾는 방식과 후보 묶음을 읽는 방식의 비용
-
-R9057 원본 고정 후 맥 CPU의 수치 연산을 한 스레드로 제한한다. 실제 256건의 18번째 블록 직전 벡터와 보정 전 점수를 사용해 정상 및 교환 배치에서 후보 수 4, 8, 16, 32개를 비교한다. 8건씩 같은 순서로 처리한다. 시간에는 주소 지정, 유사도 계산, 재검색, 최종 토큰에 벡터를 더하거나 기존 점수에 평균 보정을 더하는 단계까지 포함한다. 동결 모델의 블록, 보고 인코딩, 원문과 SQL은 제외한다. 검색 입력의 검증과 준비는 분리한다. 준비 전과 후의 영구 배열 내용은 별도로 기록한다.
-
-기존 구현은 지정된 사례가 거절될 때만 후보 벡터를 가져와 각 코사인을 계산한다. 새 구현은 후보를 언어별 연속 행렬로 준비한 뒤 8건의 전체 후보 점수를 행렬 곱으로 구한다. 원래 주소가 승인되면 다른 점수는 무시한다. 모든 후보에 대한 계산을 수행하므로 두 구현은 같은 판단을 하기 위해 다른 연산량과 메모리 접근을 쓴다. 주소를 신뢰하는 단순 후단 평균도 포함한다. 벡터 쓰기와 후단 보정 모두 각 검색 방법에서 같은 사례를 사용해야 한다. 어느 쪽에도 정답 주소를 주지 않는다.
-
-초기 1회 예열 후 난수 906101로 모든 조합의 실행 순서를 15회 섞는다. 주 예측은 오연결·후보 32개 조건에서 새 내부 구현의 256건 처리 CPU 시간 중앙값이 이전 내부 구현보다 15% 이상 낮고 경과 시간도 낮은 것이다. 같은 조건의 새 직접 후단 대비 내부 구현의 효율 우위는 CPU 시간 10% 이상 감소, 경과 시간 감소, R9059 정답 수 이상을 동시에 요구한다. 매 실행에서 선택은 R9058과 완전 일치하고 출력 벡터 또는 보정한 점수 차이는 최대 0.00002 이하여야 한다. 검색 후보가 늘어날 때의 중앙값, 준비 비용, 보관할 배열 바이트, 코사인 계산 횟수를 분리한다. 여기서 CPU 시간 감소를 전체 모델에 적용하지 않는다.
-
 ### R9057 Qwen에서 문맥을 공유하고 검색 결과별로 마지막 판독 블록을 다시 실행했다
 
 확인 사례 준비에는 60.90초, 보고를 읽고 보정 전 점수를 계산하기까지 122.98초가 걸렸다. 256건의 지운 벡터는 전체 실행과 일치했다. 첫 8건에 대한 오연결 단계의 무조건 쓰기 및 32개 후보 재검색도 전체 경로와 최대 차이가 0이었다. 저장 배열에는 원본 판독값과 실제로 바꾼 블록의 재판독값을 함께 남겼다.
@@ -64459,6 +64447,10 @@ R9057 원본 고정 후 맥 CPU의 수치 연산을 한 스레드로 제한한�
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9058-prefix-repair-memodayreroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9058-prefix-repair-memodayreroute-policy.npz)
 
+### R9059 보조 분석 등록 · 종이 승선권
+
+실행 중 문항 검토에서 야간 여객선 첫 질문의 세 번째 보고는 모바일 승선권만으로 탈 수 없다고 했으나 필요한 추가 서류가 종이 승선권인지 신분증인지 모호할 수 있었다. 원자료와 주 판정은 그대로 유지한다. 채점 전에 이 정책의 한영 보고 8건 전체를 제외한 248건의 정답 수도 함께 공개하기로 했다. 검색 후보는 동일하며 이 보조 수치로 주 판정을 바꾸지 않는다.
+
 ### R9059 후보를 늘리자 잘못 연결된 질문에서 정확한 복구가 줄었다
 
 기존 조건부 내부는 179건, 32개 재검색 내부는 180건, 같은 재검색의 후단 평균은 184건을 맞혔다. 내부 재검색의 기존 대비 +1건 구간은 [−4, 7]이다. 여객선 첫 정책 제외 시 175, 176, 180건이었다. 잘못 붙은 128건에서 4개 후보는 올바른 53건과 틀린 8건을 더 썼고 32개 후보는 42건과 26건을 더 썼다.
@@ -64470,6 +64462,14 @@ R9057 원본 고정 후 맥 CPU의 수치 연산을 한 스레드로 제한한�
 누락됐던 주소 42건은 기준을 넘었지만 잘못 추가한 26건이 한도 8건을 초과했다. 내부 정확도 개선과 고유 우위 조건도 실패했다. 원래 주소로 정정한 뒤에는 모든 점수가 정확히 복원됐다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9060-prefix-repair-memodayreroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9060-prefix-repair-memodayreroute-verify.npz)
+
+### R9061∼9063 사전 등록 · 거절한 기억만 다시 찾는 방식과 후보 묶음을 읽는 방식의 비용
+
+R9057 원본 고정 후 맥 CPU의 수치 연산을 한 스레드로 제한한다. 실제 256건의 18번째 블록 직전 벡터와 보정 전 점수를 사용해 정상 및 교환 배치에서 후보 수 4, 8, 16, 32개를 비교한다. 8건씩 같은 순서로 처리한다. 시간에는 주소 지정, 유사도 계산, 재검색, 최종 토큰에 벡터를 더하거나 기존 점수에 평균 보정을 더하는 단계까지 포함한다. 동결 모델의 블록, 보고 인코딩, 원문과 SQL은 제외한다. 검색 입력의 검증과 준비는 분리한다. 준비 전과 후의 영구 배열 내용은 별도로 기록한다.
+
+기존 구현은 지정된 사례가 거절될 때만 후보 벡터를 가져와 각 코사인을 계산한다. 새 구현은 후보를 언어별 연속 행렬로 준비한 뒤 8건의 전체 후보 점수를 행렬 곱으로 구한다. 원래 주소가 승인되면 다른 점수는 무시한다. 모든 후보에 대한 계산을 수행하므로 두 구현은 같은 판단을 하기 위해 다른 연산량과 메모리 접근을 쓴다. 주소를 신뢰하는 단순 후단 평균도 포함한다. 벡터 쓰기와 후단 보정 모두 각 검색 방법에서 같은 사례를 사용해야 한다. 어느 쪽에도 정답 주소를 주지 않는다.
+
+초기 1회 예열 후 난수 906101로 모든 조합의 실행 순서를 15회 섞는다. 주 예측은 오연결·후보 32개 조건에서 새 내부 구현의 256건 처리 CPU 시간 중앙값이 이전 내부 구현보다 15% 이상 낮고 경과 시간도 낮은 것이다. 같은 조건의 새 직접 후단 대비 내부 구현의 효율 우위는 CPU 시간 10% 이상 감소, 경과 시간 감소, R9059 정답 수 이상을 동시에 요구한다. 매 실행에서 선택은 R9058과 완전 일치하고 출력 벡터 또는 보정한 점수 차이는 최대 0.00002 이하여야 한다. 검색 후보가 늘어날 때의 중앙값, 준비 비용, 보관할 배열 바이트, 코사인 계산 횟수를 분리한다. 여기서 CPU 시간 감소를 전체 모델에 적용하지 않는다.
 
 ### R9061 두 검색 방법과 단순 후단을 모두 15회씩 측정했다
 
@@ -64511,9 +64511,33 @@ R9057과 같은 실제 내부 쓰기와 제거, 같은 선택의 후단 평균 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9065-prefix-repair-memodayanchorvote-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9065-prefix-repair-memodayanchorvote-extra.npz)
 
+### R9066 온전한 후보와 필요한 후보가 빠진 상태에서 실제 Qwen 표현을 바꿨다
+
+주어진 쓰기를 지운 결과는 모든 보고에서 원래 경로와 일치했다. 첫 8건에 대한 교환 단계에서 새 검색과 이전 검색을 전체 모델 경로와 대조했다. 각각 6건과 8건이 벡터를 바꿨으며 블록 재실행 결과와의 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_run.py) · [실험 정보](../research/results/rtm-autoresearch-9066-prefix-repair-memodayanchorvote-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9066-prefix-repair-memodayanchorvote-qwen.npz)
+
+### R9067 같은 보고에서 선택한 세 가지 후보를 후단 대조와 연결하고 정정을 검산했다
+
+모든 경로에서 누락된 후보를 고른 경우는 없었고 처음과 복원 후의 개별 점수가 같았다. 누락된 후보 대신 다른 잘못된 후보를 쓸 수 있는 상태다. 일반 질문 24개에서 새 규칙은 기억을 한 번도 사용하지 않아 평균 KL과 최고 토큰 변화가 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9067-prefix-repair-memodayanchorvote-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9067-prefix-repair-memodayanchorvote-policy.npz)
+
 ### R9068 보조 분석 등록 · 세 가지 검색 단서
 
 채점 전에 새 검색에서 한 번에 하나씩 변경한다. 문자 항을 빼거나, 후보 평균을 R9033 원점으로 되돌리거나, 지정 주소 가산점만 뺀다. 네 단계에서 사용한 주소의 맞음·틀림·거절 수를 교환 대상으로 지정한 128건과 나머지로 나눈다. 선택이 바뀐 경우의 모델 출력은 추정하지 않는다.
+
+### R9068 거절 기준을 바꿔 잘못된 재사용을 줄였으나 문자열만 쓴 방식이 더 정확하게 찾았다
+
+오연결 128건에서 새 선택은 맞음 52건, 틀림 7건, 거절 69건이다. 이전 선택은 28건, 100건, 0건이었다. 문자열 단독은 70건, 0건, 58건이었다. 내부 정답은 전체 256건 중 184건으로 쓰기를 껐을 때와 같고 같은 검색의 후단 190건보다 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_score.py) · [실험 정보](../research/results/rtm-autoresearch-9068-prefix-repair-memodayanchorvote-score.json) · [원본 배열](../research/results/rtm-autoresearch-9068-prefix-repair-memodayanchorvote-score.npz)
+
+### R9069 올바른 사례가 없을 때의 사용 한도와 내부 우위를 충족하지 못했다
+
+누락된 128건에서 잘못된 사용을 127건에서 33건으로 줄였다. 상대 개선과 정상 보존, 복원은 통과했지만 절대 허용 한도 16건보다 높다. 문자열 단독은 2건이었다. 새 검색에서 문자 항을 빼면 교환된 128건에서 올바른 선택이 52건에서 19건으로 줄었다. [검색 요소를 분리한 추가 계산](../research/evaluations/rtm_repair_memodayanchorvote_supplement.py)은 선택 수만 재계산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9069-prefix-repair-memodayanchorvote-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9069-prefix-repair-memodayanchorvote-verify.npz)
 
 ### R9070∼9074 사전 등록 · 제한된 출처 검사로 잘못 쓰는 경험을 더 줄일 수 있을까
 
@@ -64535,20 +64559,24 @@ R9057과 같은 실제 내부 쓰기와 제거, 같은 선택의 후단 평균 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodayproofbudget_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9071-prefix-repair-memodayproofbudget-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9071-prefix-repair-memodayproofbudget-fit.npz)
 
-### R9066 온전한 후보와 필요한 후보가 빠진 상태에서 실제 Qwen 표현을 바꿨다
-
-주어진 쓰기를 지운 결과는 모든 보고에서 원래 경로와 일치했다. 첫 8건에 대한 교환 단계에서 새 검색과 이전 검색을 전체 모델 경로와 대조했다. 각각 6건과 8건이 벡터를 바꿨으며 블록 재실행 결과와의 차이는 0이었다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_run.py) · [실험 정보](../research/results/rtm-autoresearch-9066-prefix-repair-memodayanchorvote-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9066-prefix-repair-memodayanchorvote-qwen.npz)
-
-### R9067 같은 보고에서 선택한 세 가지 후보를 후단 대조와 연결하고 정정을 검산했다
-
-모든 경로에서 누락된 후보를 고른 경우는 없었고 처음과 복원 후의 개별 점수가 같았다. 누락된 후보 대신 다른 잘못된 후보를 쓸 수 있는 상태다. 일반 질문 24개에서 새 규칙은 기억을 한 번도 사용하지 않아 평균 KL과 최고 토큰 변화가 모두 0이었다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9067-prefix-repair-memodayanchorvote-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9067-prefix-repair-memodayanchorvote-policy.npz)
-
 ### R9072 모의 출처 원장에 실제로 조회하고 연결 하나를 공유하는 모든 보고에 반영했다
 
 난수로 구분한 요청과 사례의 토큰을 SQLite에서 대조했다. 응답은 해당 연결의 유효 여부 한 비트다. 연결을 거절하면 같은 보고에서 이미 측정한 쓰기 제거 경로로 되돌렸다. 원장과 연결 정보의 정확성은 가정이며 고객 서비스 호출은 없다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayproofbudget_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9072-prefix-repair-memodayproofbudget-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9072-prefix-repair-memodayproofbudget-policy.npz)
+
+### R9073 같은 16회 검사로 잘못 쓰는 보고를 더 많이 차단했다
+
+누락 단계의 전체 256건에서 학습 순서는 잘못된 사용 44건 중 26건을 막았다. 낮은 문자 유사도 우선과 재사용 횟수 우선은 각 7건, 무작위는 12건이다. 학습 순서의 검사 16회 모두 무효 연결을 찾았으며 같은 연결을 쓴 보고가 여럿이라 차단 수가 검사 수보다 많다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayproofbudget_score.py) · [실험 정보](../research/results/rtm-autoresearch-9073-prefix-repair-memodayproofbudget-score.json) · [원본 배열](../research/results/rtm-autoresearch-9073-prefix-repair-memodayproofbudget-score.npz)
+
+### R9074 검사 효과와 정답을 따로 검산해 내부 점수의 하락을 확인했다
+
+학습 순서는 무작위 및 두 비교 대비 출처 검사 기준을 통과했다. 그러나 누락 단계의 내부 정답은 186건에서 검사 후 184건으로 줄었다. 같은 검사를 한 후단 평균은 187건이다. 원래 답과 잘못된 사례의 보정 효과가 우연히 맞아떨어질 수 있으므로 정답 수와 출처의 유효성을 함께 보고한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayproofbudget_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9074-prefix-repair-memodayproofbudget-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9074-prefix-repair-memodayproofbudget-verify.npz)
+
+### R9074 추가 검산 등록 · 한 번 뽑은 무작위 순서에 따라 결론이 달라질까
+
+R9073에서 관측한 누락 단계의 26건 대 12건을 보고 추가 분석을 정했다. 원래 판정은 유지한다. 같은 요청과 후보의 묶음 중 16개를 균등 비복원추출하는 모든 경우를 동적 계획법으로 센다. 차단하는 보고 수와 내부 정답 수 변화 각각의 평균·중앙 95% 범위 및 학습 순서 이상일 확률을 정상·교환·누락에서 산출한다. 한 연결이 반복되면 해당 보고를 한꺼번에 반영한다. 합계가 가능한 조합 수와 같고 기대값이 선형성으로 계산한 평균과 일치해야 한다. 고정된 사례에서 순서만 바꾸는 보조 분석이다.

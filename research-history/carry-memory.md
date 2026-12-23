@@ -16664,14 +16664,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9065-올바른-후보가-누락돼도-검색-범위와-지정-사례는-일정하게-유지했다)에서 입력과 검증 범위를 확인한다.
 
-## R9070 이전 식물원과 여객선에서 검증할 연결의 위험도 학습 표본을 구성했다
-
-[실험 기록](experience-trust-followup.md#r9070-이전-식물원과-여객선에서-검증할-연결의-위험도-학습-표본을-구성했다)에서 입력과 검증 범위를 확인한다.
-
-## R9071 채택한 연결 440건에서 출처를 잘못 연결할 위험을 추정했다
-
-[실험 기록](experience-trust-followup.md#r9071-채택한-연결-440건에서-출처를-잘못-연결할-위험을-추정했다)에서 입력과 검증 범위를 확인한다.
-
 ## R9066 온전한 후보와 필요한 후보가 빠진 상태에서 실제 Qwen 표현을 바꿨다
 
 [실험 기록](experience-trust-followup.md#r9066-온전한-후보와-필요한-후보가-빠진-상태에서-실제-qwen-표현을-바꿨다)에서 입력과 검증 범위를 확인한다.
@@ -16680,9 +16672,33 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9067-같은-보고에서-선택한-세-가지-후보를-후단-대조와-연결하고-정정을-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R9068 거절 기준을 바꿔 잘못된 재사용을 줄였으나 문자열만 쓴 방식이 더 정확하게 찾았다
+
+[실험 기록](experience-trust-followup.md#r9068-거절-기준을-바꿔-잘못된-재사용을-줄였으나-문자열만-쓴-방식이-더-정확하게-찾았다)에서 입력과 검증 범위를 확인한다.
+
+## R9069 올바른 사례가 없을 때의 사용 한도와 내부 우위를 충족하지 못했다
+
+[실험 기록](experience-trust-followup.md#r9069-올바른-사례가-없을-때의-사용-한도와-내부-우위를-충족하지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R9070 이전 식물원과 여객선에서 검증할 연결의 위험도 학습 표본을 구성했다
+
+[실험 기록](experience-trust-followup.md#r9070-이전-식물원과-여객선에서-검증할-연결의-위험도-학습-표본을-구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R9071 채택한 연결 440건에서 출처를 잘못 연결할 위험을 추정했다
+
+[실험 기록](experience-trust-followup.md#r9071-채택한-연결-440건에서-출처를-잘못-연결할-위험을-추정했다)에서 입력과 검증 범위를 확인한다.
+
 ## R9072 모의 출처 원장에 실제로 조회하고 연결 하나를 공유하는 모든 보고에 반영했다
 
 [실험 기록](experience-trust-followup.md#r9072-모의-출처-원장에-실제로-조회하고-연결-하나를-공유하는-모든-보고에-반영했다)에서 입력과 검증 범위를 확인한다.
+
+## R9073 같은 16회 검사로 잘못 쓰는 보고를 더 많이 차단했다
+
+[실험 기록](experience-trust-followup.md#r9073-같은-16회-검사로-잘못-쓰는-보고를-더-많이-차단했다)에서 입력과 검증 범위를 확인한다.
+
+## R9074 검사 효과와 정답을 따로 검산해 내부 점수의 하락을 확인했다
+
+[실험 기록](experience-trust-followup.md#r9074-검사-효과와-정답을-따로-검산해-내부-점수의-하락을-확인했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -21145,11 +21161,15 @@ python research/evaluations/rtm_repair_memodayroutecost_score.py
 python research/evaluations/rtm_repair_memodayroutecost_verify.py
 python research/evaluations/rtm_repair_memodayanchorvote_data.py
 python research/evaluations/rtm_repair_memodayanchorvote_extra.py
-python research/evaluations/rtm_repair_memodayproofbudget_data.py
-python research/evaluations/rtm_repair_memodayproofbudget_fit.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayanchorvote_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYANCHORVOTE_QWEN_OUT"
 python research/evaluations/rtm_repair_memodayanchorvote_policy.py
+python research/evaluations/rtm_repair_memodayanchorvote_score.py
+python research/evaluations/rtm_repair_memodayanchorvote_verify.py
+python research/evaluations/rtm_repair_memodayproofbudget_data.py
+python research/evaluations/rtm_repair_memodayproofbudget_fit.py
 python research/evaluations/rtm_repair_memodayproofbudget_policy.py
+python research/evaluations/rtm_repair_memodayproofbudget_score.py
+python research/evaluations/rtm_repair_memodayproofbudget_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
