@@ -64458,3 +64458,43 @@ R9057 원본 고정 후 맥 CPU의 수치 연산을 한 스레드로 제한한�
 독립적으로 재계산한 검색과 실제 모델에서 사용한 주소가 일치했다. 처음의 연결로 정정하면 모든 점수가 복원됐다. 일반 문항 24건에서 평균 KL은 0.01404, 최고 토큰 변화는 0건이었다. 이 검사는 정답 정확도를 측정하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9058-prefix-repair-memodayreroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9058-prefix-repair-memodayreroute-policy.npz)
+
+### R9059 후보를 늘리자 잘못 연결된 질문에서 정확한 복구가 줄었다
+
+기존 조건부 내부는 179건, 32개 재검색 내부는 180건, 같은 재검색의 후단 평균은 184건을 맞혔다. 내부 재검색의 기존 대비 +1건 구간은 [−4, 7]이다. 여객선 첫 정책 제외 시 175, 176, 180건이었다. 잘못 붙은 128건에서 4개 후보는 올바른 53건과 틀린 8건을 더 썼고 32개 후보는 42건과 26건을 더 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreroute_score.py) · [실험 정보](../research/results/rtm-autoresearch-9059-prefix-repair-memodayreroute-score.json) · [원본 배열](../research/results/rtm-autoresearch-9059-prefix-repair-memodayreroute-score.npz)
+
+### R9060 모든 재검색과 복원을 검산했으나 주 예측을 기각했다
+
+누락됐던 주소 42건은 기준을 넘었지만 잘못 추가한 26건이 한도 8건을 초과했다. 내부 정확도 개선과 고유 우위 조건도 실패했다. 원래 주소로 정정한 뒤에는 모든 점수가 정확히 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9060-prefix-repair-memodayreroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9060-prefix-repair-memodayreroute-verify.npz)
+
+### R9061 두 검색 방법과 단순 후단을 모두 15회씩 측정했다
+
+정상과 교환 배치, 검색 너비 네 가지와 다섯 구현 조합을 매회 섞었다. 총 600회에서 선택이 모두 일치했고 기준값 대비 최대 오차는 0.00000015 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroutecost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9061-prefix-repair-memodayroutecost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9061-prefix-repair-memodayroutecost-measure.npz)
+
+### R9062 벡터를 한꺼번에 읽으면 코사인 계산이 늘어도 검색 시간이 단축됐다
+
+교환 단계 32개 후보의 256건을 처리할 때 내부 쓰기의 CPU 중앙값은 4.741ms에서 2.691ms로 줄었다. 코사인 계산은 3,200회에서 8,192회로 늘었다. 같은 검색의 후단 평균은 2.352ms였다. 언어 모델 실행 시간은 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroutecost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9062-prefix-repair-memodayroutecost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9062-prefix-repair-memodayroutecost-score.npz)
+
+### R9063 시계와 배열 크기 및 정확도를 검산해 검색 구현의 절감 범위를 확인했다
+
+전체 후보를 묶으면 내부 경로의 CPU 시간이 43.24% 줄었지만 같은 검색을 쓰는 후단보다 14.41% 길었다. 처리 시간 단축은 통과했으나 직접 보정 대비 내부 쓰기 효율 우위는 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroutecost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9063-prefix-repair-memodayroutecost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9063-prefix-repair-memodayroutecost-verify.npz)
+
+### R9064∼9069 사전 등록 · 올바른 사례가 사라졌을 때도 재검색을 믿어야 할까
+
+R9059에서 32개 후보를 다시 찾으면 42건을 복구하며 26건을 새로 잘못 골랐다. 새로운 지역 라디오 방송국과 동물 보호소 정책 32개를 한영으로 시험한다. R9055와 같은 형태로 512문장, 난수 906401로 보고를 섞고 906402로 정책을 묶어 같은 분야에서 절반을 교환한다. 정상, 절반 교환, 교환된 요청에 한해 해당 요청의 원래 사례를 후보에서 제거, 정상 복원의 네 단계다. 누락 단계의 해당 질문에서는 빠진 사례를 R9055의 같은 순번·언어 경험으로 교체해 전체 후보 수를 언어별 32개로 고정한다. 다른 질문은 영향을 받지 않는다. 모의 누락을 만드는 평가기만 실제 주소를 안다. 검색기는 단계나 누락 여부를 입력받지 않는다.
+
+기존 방식은 R9057의 지정 주소 우선 검사와 거절 후 재검색을 따른다. 새 방식은 전체 후보의 평균을 빼고 질의와 사례 중심 사이의 코사인을 구한다. 현재 질문·보고와 과거 질문·확인 사례 두 건에서 각 문장의 영숫자와 한글을 남기고 소문자로 바꾼 뒤 인접 두 글자 집합을 만든다. 문장별 집합을 합치며 문장 사이의 경계는 넘지 않는다. 두 집합의 Dice 계수에 0.75를 곱하고 코사인에 더한다. 지정 사례에 0.05를 더한다. 가장 높은 후보가 0.20 이상이고 다음 후보에 0.10 이상 앞서며 긍정 사례 판독이 부정 사례보다 높아야 사용한다. 아니면 기억을 끈다. 직접 방식도 같은 원문과 벡터를 볼 수 있다. 문자열만 쓰는 대조도 같은 가산점과 문턱을 적용하되 Dice 계수 자체를 쓴다. 개별 보고는 서로 보지 않는다.
+
+R9057과 같은 실제 내부 쓰기와 제거, 같은 선택의 후단 평균 및 선형 투영, 이전 방식의 내부 쓰기와 후단 평균, 문자열만으로 선택한 후단 평균, 지정 사례 무조건 후단 평균을 비교한다. 평균을 빼는 원점은 검색에서만 바꾸며 쓰기 원점은 R9033에서 고정한다. 검색, 기각 및 재사용은 자동으로 하되 정상 상태의 복원은 외부 정정으로 처리한다. 일반 질문 24건에는 원문을 넣고 기억을 검색한다. 평균 KL 0.02 이하, 최고 토큰 변화 1건 이하가 보존 조건이다.
+
+주 예측은 교환된 128건에서 원래 사례 선택을 이전 방식보다 16건 이상 늘리고 잘못된 선택은 16건 이상 줄이며, 누락 128건에서 잘못 쓰는 횟수도 이전보다 32건 이상 줄이는 것이다. 정상 단계 정답 손실은 이전 내부 대비 4건 이내, 복원한 점수는 모두 같아야 한다. 추가로 누락 조건에서 잘못 쓰는 절대 횟수가 16건 이하인지 보고한다. 고유 우위는 정상·교환·누락 모두에서 쓰기 제거와 모든 후단 대조 각각보다 정답 4건 이상 우위와 95% 짝 구간 하한 양수를 요구한다. 906805로 정책 16쌍을 4,096회 재표집한다. 전처리와 도구 호출을 숨긴 속도 주장을 하지 않는다. 백본 처리 비용과 언어별 판독기는 공통이며 두 검색의 원문 처리와 계산량은 별도다.

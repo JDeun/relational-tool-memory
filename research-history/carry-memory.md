@@ -16636,6 +16636,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9058-검색-주소와-거절한-사례를-다시-계산한-뒤-모든-후단-대조를-동결했다)에서 입력과 검증 범위를 확인한다.
 
+## R9059 후보를 늘리자 잘못 연결된 질문에서 정확한 복구가 줄었다
+
+[실험 기록](experience-trust-followup.md#r9059-후보를-늘리자-잘못-연결된-질문에서-정확한-복구가-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R9060 모든 재검색과 복원을 검산했으나 주 예측을 기각했다
+
+[실험 기록](experience-trust-followup.md#r9060-모든-재검색과-복원을-검산했으나-주-예측을-기각했다)에서 입력과 검증 범위를 확인한다.
+
+## R9061 두 검색 방법과 단순 후단을 모두 15회씩 측정했다
+
+[실험 기록](experience-trust-followup.md#r9061-두-검색-방법과-단순-후단을-모두-15회씩-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9062 벡터를 한꺼번에 읽으면 코사인 계산이 늘어도 검색 시간이 단축됐다
+
+[실험 기록](experience-trust-followup.md#r9062-벡터를-한꺼번에-읽으면-코사인-계산이-늘어도-검색-시간이-단축됐다)에서 입력과 검증 범위를 확인한다.
+
+## R9063 시계와 배열 크기 및 정확도를 검산해 검색 구현의 절감 범위를 확인했다
+
+[실험 기록](experience-trust-followup.md#r9063-시계와-배열-크기-및-정확도를-검산해-검색-구현의-절감-범위를-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21090,6 +21110,11 @@ python research/evaluations/rtm_repair_memodayreroute_data.py
 python research/evaluations/rtm_repair_memodayreroute_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayreroute_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYREROUTE_QWEN_OUT"
 python research/evaluations/rtm_repair_memodayreroute_policy.py
+python research/evaluations/rtm_repair_memodayreroute_score.py
+python research/evaluations/rtm_repair_memodayreroute_verify.py
+# OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_memodayroutecost_measure.py
+python research/evaluations/rtm_repair_memodayroutecost_score.py
+python research/evaluations/rtm_repair_memodayroutecost_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
