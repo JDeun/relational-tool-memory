@@ -63392,3 +63392,27 @@ Qwen이 끝난 뒤 동일한 GB10에서 순서표대로 실행했다. 선택한 
 이전 자료의 릿지 정규방정식과 두 업무 주소에서 읽은 확률을 검산했다. 부호 차이와 가중 근거의 크기, 반전·복원까지 확인한 뒤 새 정답을 열기 전 판정을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayanchorread_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8931-prefix-repair-memodayanchorread-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8931-prefix-repair-memodayanchorread-policy.npz)
+
+### R8932 Qwen의 조건부 판정이 이전 평균보다 19건 늘었지만 보고 하나만 읽어도 같은 수를 맞혔다
+
+선형 직접과 조건부 수정은 Qwen 199→199, Gemma 165→159건이었다. 수정 시 Qwen은 한 건을 살리고 한 건을 잃었다. Gemma에서는 여섯 건을 잃었다. 초당 정답은 Qwen 18.57→17.60, Gemma 10.92→9.81로 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorread_score.py) · [실험 정보](../research/results/rtm-autoresearch-8932-prefix-repair-memodayanchorread-score.json) · [원본 배열](../research/results/rtm-autoresearch-8932-prefix-repair-memodayanchorread-score.npz)
+
+### R8933 두 모델 모두 수정의 독립적인 이득과 자원 기준을 통과하지 못했다
+
+충돌한 128건 중 출처를 반대로 썼을 때 Qwen 93건과 Gemma 49건이 바뀌었다. 다른 업무를 바꾼 경우와 원상 복원 후에는 차이가 없었다. 같은 신뢰도를 외부에서 주면 두 모델 모두 256건 전부 같은 답이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8933-prefix-repair-memodayanchorread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8933-prefix-repair-memodayanchorread-verify.npz)
+
+### R8934 두 보고의 독립 점수와 이전 판독기를 고정했다
+
+새 시험에 사용할 박물관과 공연 질문, 두 도구가 개입 없이 내는 점수, 이미 학습한 두 판독기를 저장했다. 이전 정책에서 선택한 출처를 우선순위에 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayimpact_data.py) · [실험 정보](../research/results/rtm-autoresearch-8934-prefix-repair-memodayimpact-data.json) · [원본 배열](../research/results/rtm-autoresearch-8934-prefix-repair-memodayimpact-data.npz)
+
+### R8935 새 이력 128개 환경에서 같은 조회 예산을 배정했다
+
+각 모델과 환경에서 이력 우선·첫 요청 차이 우선·무작위·전체 차이 우선 네 방법으로 24회씩 조회했다. 각 방법에서 6개 응답을 반대로 바꿨다. 전체 차이 우선은 네 요청이 모두 주어진 경우에만 가능하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayimpact_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8935-prefix-repair-memodayimpact-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8935-prefix-repair-memodayimpact-extra.npz)
