@@ -61605,3 +61605,21 @@ R8711의 공통 오류에서는 관계 모순이 한 번도 일어나지 않았�
 같은 문구의 다른 31개 계정 중 모순이 1건 이하면 오류를 공유할 수 있다고 추정한다. 여기에 해당하고 확인 결과가 A와 다를 때는 A와 B의 방향을 함께 뒤집어 두 기록 사이 관계를 유지한다. 나머지는 A만 확인 결과에 맞춘다. 어느 경우에도 원본은 덮어쓰지 않는다. 독립 오류에서는 두 기록의 상대 상태 변화가 같은 확률 1/2과 두 기록 중 하나만 틀릴 확률 0.32의 곱만큼 모순이 발생한다. 31건의 기대 모순 수는 독립에서 4.96건, 90% 공유에서 0.496건이다. 한 건을 임계값으로 고정한다.
 
 비교는 A만 정정하는 기존 방식, 무작위 조회와 동일 추정, 항상 공동 정정, 재조회 생략 및 R8710의 동일 판독 대조 여섯 개다. 각 백본에서 기존 방식보다 완전 공통 오류 때 +1%p 이상과 신뢰구간 하한 양수, 독립과 두 혼합 환경에서 하한 −1%p 초과를 요구한다. 무작위 확인보다 좋은지와 내부 고유 우세는 앞선 기준으로 따로 본다. 4,096회 언어별 짝 문형 재표집은 R8711의 870903을 유지한다. 완전 공통 환경에서 개선되고 중간 혼합에서는 잘못된 추정으로 일부 손실이 날 것으로 예상한다. 이 시험에서는 새 과거 주문에 대한 선택만 검증하며, 새 문구로의 일반화나 실제 독립된 고객 집단에 대한 효과를 추정하지 않는다.
+
+### R8711 오류가 독립일 때만 드러난 모순
+
+독립 오류에서는 원인 후보가 모두 탈락한 1,326건 중 A가 틀린 사례가 657건이었다. 무작위 재확인과 비교한 정답률은 Qwen +1.58%p, Gemma +2.34%p였다. 공통 오류에서는 모순이 0건이며 이 차이가 각각 −0.06%p와 −0.45%p로 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwin_score.py) · [실험 정보](../research/results/rtm-autoresearch-8711-prefix-repair-memodaytwin-score.json) · [원본 배열](../research/results/rtm-autoresearch-8711-prefix-repair-memodaytwin-score.npz)
+
+### R8712 기록 오류와 조회 우선순위 검산 통과
+
+두 환경 모두 모델과 무관하게 같은 계정을 재조회했는지, 모든 응답이 원본 이력과 일치하는지 확인했다. 두 모델 모두 두 환경에서 재조회 방식 채택이나 내부 고유 이득 조건에 도달하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwin_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8712-prefix-repair-memodaytwin-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8712-prefix-repair-memodaytwin-verify.npz)
+
+### R8713 다른 계정의 모순 수에 따른 공동 정정 여부 동결
+
+다른 계정 31개의 관측을 집계한다. 확인할 계정의 관측은 이 집계에서 빼고 추가 조회 여부는 기존과 같은 예산으로 결정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycoflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8713-prefix-repair-memodaycoflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8713-prefix-repair-memodaycoflip-policy.npz)
