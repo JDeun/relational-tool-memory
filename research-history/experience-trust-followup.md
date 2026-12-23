@@ -60463,3 +60463,15 @@ R8562에서는 숫자에 관계없이 약정 적용 조건을 잘못 읽는 경�
 모델별·시드별 256문장과 32주문에서 어느 출처의 날짜가 선택됐는지와 쓰기를 마친 최종 예측을 고정했다. 직접 대조군은 두 시점의 선형·릿지와 입력의 비선형 분류기, 벡터를 제거한 동결 모델 선택을 포함한다. 첫 시드의 시간 측정 답도 동일 출력인지 확인한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayscope_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8567-prefix-repair-memodayscope-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8567-prefix-repair-memodayscope-policy.npz)
+
+### R8568 출처를 먼저 고를 때의 정확도와 비용
+
+[정확도와 처리 시간](../docs/source-before-value.md)에서 내부 벡터는 Qwen 70.31%, Gemma 63.02%였고 최고 직접 선택은 85.94%, 83.85%였다. 49,152건에서 날짜 쓰기가 고치거나 망친 답은 모두 0건이었다. 이 단계의 추가 시간은 단건 판단 기준 각각 43.43%, 48.14%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayscope_score.py) · [실험 정보](../research/results/rtm-autoresearch-8568-prefix-repair-memodayscope-score.json) · [원본 배열](../research/results/rtm-autoresearch-8568-prefix-repair-memodayscope-score.npz)
+
+### R8569 세 번의 실제 내부 개입과 반대 정책의 독립 검산
+
+출처 원문과 반대문, 날짜 쓰기를 각각 전체 모델에서 확인했다. 로짓 오차는 0.0002 미만이고 정정 뒤 원래 답을 모두 복원했다. 무관한 일반 질문에 출처 벡터를 강제로 쓰면 첫 토큰이 많이 바뀌었다. [개입 수치](../research/evaluations/rtm_repair_memodayscope_math.py)와 [쌍별 채점](../research/evaluations/rtm_repair_memodayscope_recount.py)을 다시 계산했다. 두 백본 모두 정확도 기준 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayscope_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8569-prefix-repair-memodayscope-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8569-prefix-repair-memodayscope-verify.npz)
