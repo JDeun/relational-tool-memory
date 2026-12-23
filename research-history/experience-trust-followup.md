@@ -64368,3 +64368,15 @@ R9050의 192개 구조·변화 조합에서 학습 초기화 방식과 전체 �
 학습은 과거의 최상위 구조 번호와 추정 강도만 유지하고 전체 방식은 같은 구조 유지 1/2, 부호 변화 1/4, 임의 교체 1/4을 반영한 사전 확률 벡터를 유지한다. 전체 방식은 새 조건의 정확한 강도를 쓴다. 양쪽 모두 2,240개 후보의 최근 우도를 같은 벡터식으로 계산한다. 학습 사전은 값이 같은 배경 확률을 쓰고 이전 후보와 그 이웃에만 확률을 더해 같은 갱신을 계산한다. 원본 R9049의 각 경로에 대해 모든 행렬 차이 10⁻¹⁰ 이내와 판정 완전 일치를 요구한다. 28개 관계의 사후 평균을 병렬 계산한다.
 
 주 예측은 과거부터 최종 추정까지 모든 조합을 처리한 회차별 CPU 시간 중앙값이 학습 쪽에서 20% 이상 낮고 벽시계 시간 중앙값도 낮은 것이다. 이미 압축한 과거에서 출발한 최근 갱신과 이후 판정의 합, 단계별 소요, 추가 보관 상태 바이트 및 공통 표 크기를 별도로 보고한다. 저장 크기는 배열 내용만 세고 최대 프로세스 할당과 구별한다. 비용 판정은 선택한 두 구현에 국한한다.
+
+### R9033 Qwen의 판독 직전 블록에서 사례 평균 벡터를 쓰거나 지웠다
+
+여덟 행씩 한영 질문을 처리했다. 정상과 오연결 및 정정에서 쓰기 제거, 조건부 쓰기와 무조건 쓰기를 각각 모델로 실행했다. 일반 질문 24개는 정상 주소로 복구한 뒤 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_run.py) · [실험 정보](../research/results/rtm-autoresearch-9033-prefix-repair-memodaycenterbank-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9033-prefix-repair-memodaycenterbank-qwen.npz)
+
+### R9034 정정 전후의 판독 점수와 후단 보정 및 주소 허용 여부를 검산했다
+
+모델이 저장한 벡터에서 신뢰도와 후단 비교의 보정량을 다시 계산했다. 수정 전 상태와 쓰기를 제거한 판독은 같았고 정정 후 모든 방법의 점수가 정확히 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9034-prefix-repair-memodaycenterbank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9034-prefix-repair-memodaycenterbank-policy.npz)
