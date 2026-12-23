@@ -62188,3 +62188,21 @@ R8773에서 최근 16묶음 선택은 오류율 75% 구간에서만 고정 조�
 조회당 한 번씩 독립적인 SQLite 결과를 읽었다. 감시 고정 세 방식은 서로 동일한 질의를 보냈다. 16묶음과 4묶음 추정은 확정된 결과만 읽으며, 감시 신호는 직전 네 묶음의 관측만 사용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaymonitor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8786-prefix-repair-memodaymonitor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8786-prefix-repair-memodaymonitor-policy.npz)
+
+### R8787 감시된 예약의 결과와 정답 복원
+
+관측 로그를 고정한 뒤 98,304개 정책의 실제 출처와 조회 가능한 번호를 열었다. 실제 조회가 있었던 위치의 기록과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymonitor_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8787-prefix-repair-memodaymonitor-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8787-prefix-repair-memodaymonitor-observe.npz)
+
+### R8788 같은 감시 결과를 쓰면 전환 직후에는 이득
+
+심한 장애와 정상 구간 사이 53회 전환의 첫 8묶음 3,392건에서 조기 신호가 동일 위치를 조회한 16묶음과 4묶음 대조보다 각각 163건과 56건 더 맞혔다. 하지만 감시용 조회까지 포함한 절약형은 원래 탐색보다 두 패널 모두 정답이 적고 더 자주 조회했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymonitor_score.py) · [실험 정보](../research/results/rtm-autoresearch-8788-prefix-repair-memodaymonitor-score.json) · [원본 배열](../research/results/rtm-autoresearch-8788-prefix-repair-memodaymonitor-score.npz)
+
+### R8789 감시 비용을 포함한 절약형은 두 조건에서 탈락
+
+688,128개 선택과 방식별 총 239,832회 조회를 재구성했다. 직전 감시만 쓰는 시간 조건, 같은 위치 및 사용 여부, 구간별 결과와 흐름 단위 신뢰구간을 검산했다. 동일 감시 예산에서의 신호 개선만 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymonitor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8789-prefix-repair-memodaymonitor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8789-prefix-repair-memodaymonitor-verify.npz)
