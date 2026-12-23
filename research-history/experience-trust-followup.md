@@ -67615,3 +67615,27 @@ R9448에서 128행 분할이 느렸다. 보고 네 개가 한 질문과 언어�
 - R9445의 자료, 기기, 정정과 철회, 3회 예열, 24회 반복, 추가 할당 및 시간 정의를 유지한다. 시드 944901로 길이와 여덟 방식을 섞는다. 기존 교차항 보관과 임시 배열을 줄인 256행, 두 입력을 재사용하는 Triton과 별도 결과를 쓰는 같은 연산, 직접 x, 기존 직접 z와 임시 배열을 줄인 직접 z 256·128행을 비교한다. 정해진 주 후보는 두 입력을 재사용하는 구현이다. 최초 연산 호출의 시간도 별도로 기록하고 반복 측정과 구분한다.
 - 각 묶음의 네 행과 열 범위는 한 프로그램만 쓰도록 한다. 같은 입력의 PyTorch 식과 두 방식이 만든 두 곱을 모두 대조한다. 모델 입력에서 두 곱의 오차가 0이고, R9448과 동일한 세 길이 전체 판정·복원·상태·점수·보관 한도를 만족해야 한다. 기존 교차항 보관 대비 최장 이력에서 추가 최고 할당 70% 이하와 아홉 단계 총 경과 평균 비율과 95% 상한 모두 1.10 이하가 기준이다. 시드 945101로 회차를 4,096회 짝 재표집한다.
 - 직전 256행과도 별도로 비교한다. 추가 메모리가 더 줄고 평균 시간 비율 상한이 1.10 이하일 때만 기존 탐색보다 나아졌다고 판정한다. 영구 캐시 크기와 임시 메모리를 분리하고 직접 대조의 자원 비용도 제시한다. 모델 정확도 개선이나 차후 전체 생성 품질의 근거로 세지 않는다.
+
+### R9449 Qwen에서 보고별 곱과 두 보고의 차이 곱을 동시에 계산
+
+[측정 코드](https://github.com/JDeun/relational-tool-memory/commit/d237879c757b7212dd00cfe55ca784a34cc90af5)를 먼저 고정했다. GB10에서 Qwen3.5-0.8B-Base의 17층 어텐션 직후 상태를 입력으로 사용한다. [하나의 커널](../research/evaluations/rtm_repair_memodayfusedtrust_layer.py)이 보고 네 행과 128열을 전담한다. 기존 두 입력 배열을 쓰는 경우와 새 배열을 쓰는 경우 모두 두 곱이 PyTorch와 정확히 일치했다. 순차적으로 처음 호출한 시간은 484.881ms와 0.145ms였다. 첫 호출에는 컴파일 비용이 포함될 수 있다. 이 순서로 두 방식의 첫 실행 성능을 비교할 수 없다. Qwen 로더는 선택 라이브러리 부재로 기본 PyTorch 경로를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfusedtrust_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9449-prefix-repair-memodayfusedtrust-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9449-prefix-repair-memodayfusedtrust-qwen.npz)
+
+### R9450 Gemma의 두 곱과 같은 조건의 정정 비용
+
+같은 GB10에서 Gemma 4 E2B도 두 곱의 최대 오차가 0이었다. 고정 순서의 첫 호출은 680.693ms와 1.449ms였다. 두 모델 모두 최초 곱 검증과 세 번의 예열 후 세 이력 길이와 여덟 방식을 섞어 24회 측정했다. [두 모델의 측정 원본](https://github.com/JDeun/relational-tool-memory/commit/095432b6e4e7431f7c0e63446f4b376426d6e8d6)을 채점 전에 고정했다. 모든 시간은 준비된 입력부터 측정하며, 도구 호출과 문장 처리, 이후 생성 시간은 제외한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfusedtrust_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9450-prefix-repair-memodayfusedtrust-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9450-prefix-repair-memodayfusedtrust-gemma.npz)
+
+### R9451 최초 준비와 누적 정정에 걸리는 시간 및 추가 할당
+
+131,072건에서 기존 교차항 보관 대비 입력 배열을 재사용한 후보의 9단계 평균 시간은 Qwen 2.746→2.623ms, Gemma 7.401→6.705ms였다. 시간 비율의 짝 재표집 95% 구간은 0.9433∼0.9731과 0.8915∼0.9200이었다. Qwen의 p95는 2.768→2.808ms로 소폭 늘었다. 추가 최고 할당은 59→40.5MiB와 119→57.5MiB였다. 직전 256행 대비 시간 비율 상한은 0.9713 미만과 0.9288 미만이며 추가 할당은 5.5MiB와 15MiB 줄었다. 두 기준 모두 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfusedtrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-9451-prefix-repair-memodayfusedtrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-9451-prefix-repair-memodayfusedtrust-score.npz)
+
+### R9452 복원과 자원 기준을 별도 계산으로 검산
+
+각 회차의 등장 횟수로 4,096개의 시간 비율을 재구성했다. 전체 세 길이와 모든 정정·철회에서 R9426과 R9427의 대응 판정이 유지됐다. 주 후보의 상태와 점수도 기존 교차항 방식과 정확히 같았다. 별도 배열에 두 곱을 쓰는 방법도 같은 추가 최고 할당을 보였다. 메모리 절약을 제자리 쓰기만의 공으로 돌릴 수 없다. 최장 이력에서 직접 x의 평균은 1.513ms와 1.576ms이며 내부보다 각각 9건과 182건을 더 맞혔다. [전체 비교](../docs/fused-trust.md)는 내부 구현의 비용 절감과 직접 계산 대비 우위를 따로 판정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfusedtrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9452-prefix-repair-memodayfusedtrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9452-prefix-repair-memodayfusedtrust-verify.npz)

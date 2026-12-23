@@ -18196,6 +18196,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9448-기준-상태와-세-이력-길이-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9449 Qwen에서 보고별 곱과 두 보고의 차이 곱을 동시에 계산
+
+[실험 기록](experience-trust-followup.md#r9449-qwen에서-보고별-곱과-두-보고의-차이-곱을-동시에-계산)에서 입력과 검증 범위를 확인한다.
+
+## R9450 Gemma의 두 곱과 같은 조건의 정정 비용
+
+[실험 기록](experience-trust-followup.md#r9450-gemma의-두-곱과-같은-조건의-정정-비용)에서 입력과 검증 범위를 확인한다.
+
+## R9451 최초 준비와 누적 정정에 걸리는 시간 및 추가 할당
+
+[실험 기록](experience-trust-followup.md#r9451-최초-준비와-누적-정정에-걸리는-시간-및-추가-할당)에서 입력과 검증 범위를 확인한다.
+
+## R9452 복원과 자원 기준을 별도 계산으로 검산
+
+[실험 기록](experience-trust-followup.md#r9452-복원과-자원-기준을-별도-계산으로-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -23040,6 +23056,10 @@ python research/evaluations/rtm_repair_memodayjointsplit_verify.py
 # python research/evaluations/rtm_repair_memodaychunktrust_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaychunktrust_score.py
 python research/evaluations/rtm_repair_memodaychunktrust_verify.py
+# python research/evaluations/rtm_repair_memodayfusedtrust_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayfusedtrust_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfusedtrust_score.py
+python research/evaluations/rtm_repair_memodayfusedtrust_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
