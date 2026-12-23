@@ -59127,3 +59127,21 @@ R8384·8385의 세 판독과 모든 가중치를 동결한다. 추가 학습·�
 같은 확인 방식에서 새 이력 4,096개를 만들었다. 공개 자료와 질문 번호만 지정했다. 이전 R8384·8385의 저장된 파라미터로 내부·외부 상태와 직접 판독 로짓을 CPU에서 표본 재계산했다. 별도 훈련 자료는 만들지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayhold_data.py) · [실험 정보](../research/results/rtm-autoresearch-8392-prefix-repair-memodayhold-data.json) · [원본 배열](../research/results/rtm-autoresearch-8392-prefix-repair-memodayhold-data.npz)
+
+### R8393 새 이력에 동결한 Qwen 어댑터를 적용했다
+
+R8384의 세 판독을 다시 학습하지 않고 불러왔다. 4,096개 계정의 21개 분기에서 네 상품에 대한 로짓을 각각 저장했다. 120개씩 내부·외부 실행을 대조해 최대 오차 0.000035 미만을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhold_run.py) · [실험 정보](../research/results/rtm-autoresearch-8393-prefix-repair-memodayhold-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8393-prefix-repair-memodayhold-qwen.npz)
+
+### R8394 Gemma의 같은 어댑터를 다시 불러와 예측했다
+
+R8385의 세 판독을 사용했다. 첫 응답을 반영한 뒤 두 번째 응답을 틀리게 넣었다가 정정한 120개 표본에서 원래 로짓과의 최대 차이는 0.000026 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhold_run.py) · [실험 정보](../research/results/rtm-autoresearch-8394-prefix-repair-memodayhold-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8394-prefix-repair-memodayhold-gemma.npz)
+
+### R8395 첫 예측을 유지할 수 있는 조건을 모든 경로에 적용했다
+
+내부·외부 쓰기, 학습한 직접 판독, 알려진 분포의 베이즈 판독, 과거 복사의 원래 예측과 두 응답 모두 과거와 맞을 때의 보호 조건을 현재 시험 정답 조회 전에 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhold_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8395-prefix-repair-memodayhold-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8395-prefix-repair-memodayhold-policy.npz)
