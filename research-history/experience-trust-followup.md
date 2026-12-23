@@ -64172,3 +64172,15 @@ GB10에서 Qwen과 Gemma를 차례로 측정한다. 모델마다 다음 다섯 �
 실행 전에 각 경로를 예열한다. 보정 사례는 경로마다 8행씩 한 번 준비하고 네 환경에서 재사용한다. 시간과 GPU 에너지에 이 비용을 한 번 더한다. 환경마다 경로별로 히스토리와 새 SQL 진단을 다시 읽고 출처를 계산한 다음 토큰화부터 판정까지 256건을 처리한다. 합성 데이터베이스의 생성, 계측을 위한 사후 배열 정리, 로딩과 대기 시간은 제외한다. 동일 배치의 요청들은 해당 배치의 시작부터 응답 완료까지 같은 지연을 기록한다. p95는 이 지연이며 준비와 SQL은 별도로 측정한다. 추가 메모리는 사례 준비와 해당 경로의 상주 사례를 포함한 처리 중 더 큰 PyTorch 최대 추가 할당이다.
 
 주 예측은 ②가 ⑤보다 1,024건에서 정답 손실 4건 이내, 초당 정답 2배 이상, 정답당 GPU 에너지 이하를 동시에 달성하는 것이다. 내부의 고유 우위는 ①③④ 각각에 8건 이상 더 맞히며 초당 정답에서도 앞서야 인정한다. 이 기준은 이번 처리 실험 안의 기준이다. 반복 문장과 단일 장비 측정으로 새 도메인이나 일반 능력에 대한 채택 판정을 바꾸지 않는다. 시간, 에너지, 메모리, 판정이 달라진 건수와 실제 읽은 문장 길이를 따로 기록한다.
+
+### R9024 새 SQL 환경 네 개에 동일한 공방과 여객선 문장을 배치했다
+
+지난 시험과 다른 난수로 구한 진단 위치와 오류를 고정했다. 이전의 한영 질문과 판독기를 그대로 사용하므로 언어 일반화의 독립 근거로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrate_data.py) · [실험 정보](../research/results/rtm-autoresearch-9024-prefix-repair-memodayrate-data.json) · [원본 배열](../research/results/rtm-autoresearch-9024-prefix-repair-memodayrate-data.npz)
+
+### R9025 각 경로의 준비와 환경별 실행 순서를 섞었다
+
+출처와 조기 종료가 같은 두 방식의 시간을 비교한다. 각 실행에서 읽은 두 기록과 세 진단으로 직접 계산하거나 이미 학습한 계수를 적용한다. 측정 전에 정답을 제공하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrate_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9025-prefix-repair-memodayrate-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9025-prefix-repair-memodayrate-extra.npz)
