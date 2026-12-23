@@ -59413,3 +59413,21 @@ R8384·8385의 학습 결과를 바꾸지 않는다. 새 이력 2,048개(843401)
 질문 전략은 기존 공용 탐욕 방식, 목표 상품의 베이즈 기대 정답을 최대화하는 두 단계 방식, 내부·외부·학습 직접 판독 각각의 기대 정답을 최대화하는 세 방식이다. 결정표와 모의 응답을 먼저 고정한 뒤 SQLite에서 실제로 첫 상품을 묻고 그 결과에 따라 두 번째 상품을 조회한다. 각 전략의 같은 응답으로 내부·외부·학습 직접·베이즈를 전부 채점하고 과거 복사와 기억 제거도 대조한다. 내부 쓰기와 외부 쓰기의 실제 순전파 표본과 정정 복원, 일반 120개 비활성 출력의 허용 오차는 0.003이다.
 
 주 후보는 내부 전용 질문 계획과 내부 쓰기의 조합이다. 계정 2,048개를 단위로 네 미래를 묶어 4,096회 짝지어 재표집한다(843804). 공용 탐욕과 베이즈 최적 질문을 사용하는 내부 쓰기 각각보다 2%p 이상 높고 양측 95% 구간 하한이 양수이면 계획의 효과로 판정한다. 내부 전용 질문에서 쓰기 끔, 같은 질문에서 외부·학습 직접·베이즈·과거 최고, 모든 질문 전략에서 이들 최고와 비교해 같은 기준을 모두 충족해야 내부 이득이다. 최고는 매회 다시 뽑는다. 두 모델 모두 통과해야 한다. 과거 예외가 있던 대상에서 공급사가 그대로이고 예외가 철회되거나 유지된 조건도 따로 본다. 주 후보가 공용 탐욕보다 유리할 가능성은 있지만 목표별 최적 베이즈 질문의 추가 이득은 작고 최적 베이즈의 기대 상한을 넘을 수 없다고 예측한다.
+
+### R8429 Qwen에서 세 경로의 내부와 외부 쓰기를 모두 실행했다
+
+1,784개 요청·이력·계정 조합에서 4개 후보 일수의 전체 순전파와 마지막 블록 재계산 결과를 기록했다. 접근하지 않는 요청 504개에서 쓰지 않았을 때의 전체 어휘 출력도 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwocross_run.py) · [실험 정보](../research/results/rtm-autoresearch-8429-prefix-repair-memotwocross-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8429-prefix-repair-memotwocross-qwen.npz)
+
+### R8430 Gemma에서 같은 세 경로와 두 가지 쓰기 위치를 실행했다
+
+1,916개 고유 조합의 내·외부 쓰기와 학습한 직접 판독, 쓰기 끔, 짧은 질문의 결과를 수집했다. 실제 응답의 둘째 값을 바꿔 재계산한 출력과 정정한 출력도 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwocross_run.py) · [실험 정보](../research/results/rtm-autoresearch-8430-prefix-repair-memotwocross-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8430-prefix-repair-memotwocross-gemma.npz)
+
+### R8431 세 계정 선택과 일곱 예측 방식을 교차한 결정을 고정했다
+
+실제 모델의 내·외부 개입과 동일한 계정 및 두 조회를 학습 직접 판독과 베이즈 계산에도 적용했다. 쓰기 끔, 짧은 질문, 과거 배송일 복사를 추가했다. 채점에 쓰는 실제 배송일은 아직 열지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwocross_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8431-prefix-repair-memotwocross-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8431-prefix-repair-memotwocross-policy.npz)
