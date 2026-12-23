@@ -1,0 +1,148 @@
+"""Paired passenger permissions at a fictional ferry operator."""
+
+ROWS = (
+    (
+        (
+            "Can I choose my seat when booking?",
+            "May I split the fare between two cards?",
+            "Passengers choose their seats at booking. Payment may be split between two cards.",
+            "Passengers choose their seats at booking. The full fare must go on one card.",
+            "The booking system assigns seats without passenger input. Payment may be split between two cards.",
+            "The booking system assigns seats without passenger input. The full fare must go on one card.",
+        ),
+        (
+            "예약할 때 좌석을 직접 고를 수 있나요?",
+            "운임을 카드 두 장으로 나눠 결제해도 되나요?",
+            "예약할 때 승객이 좌석을 직접 고릅니다. 카드 두 장으로 나눠 결제할 수 있습니다.",
+            "예약할 때 승객이 좌석을 직접 고릅니다. 운임 전액을 카드 한 장으로 결제해야 합니다.",
+            "승객의 선택 없이 예약 시스템이 좌석을 배정합니다. 카드 두 장으로 나눠 결제할 수 있습니다.",
+            "승객의 선택 없이 예약 시스템이 좌석을 배정합니다. 운임 전액을 카드 한 장으로 결제해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "May I transfer my ticket to a friend?",
+            "Can I switch to an earlier sailing?",
+            "Passengers may switch to an earlier sailing. Tickets can be transferred to friends.",
+            "Passengers must keep their original sailing time. Tickets can be transferred to friends.",
+            "Passengers may switch to an earlier sailing. Only the original ticket holder may use the ticket.",
+            "Passengers must keep their original sailing time. Only the original ticket holder may use the ticket.",
+        ),
+        (
+            "제 승선권을 친구에게 양도해도 되나요?",
+            "더 이른 출항편으로 바꿀 수 있나요?",
+            "더 이른 출항편으로 변경할 수 있습니다. 승선권을 친구에게 양도할 수 있습니다.",
+            "처음 예약한 출항 시간을 그대로 지켜야 합니다. 승선권을 친구에게 양도할 수 있습니다.",
+            "더 이른 출항편으로 변경할 수 있습니다. 승선권은 처음 발급받은 본인만 사용할 수 있습니다.",
+            "처음 예약한 출항 시간을 그대로 지켜야 합니다. 승선권은 처음 발급받은 본인만 사용할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can passengers borrow blankets in the lounge?",
+            "May I charge my phone at the lounge outlets?",
+            "The lounge lends blankets to passengers. Lounge outlets are available for charging phones.",
+            "The lounge lends blankets to passengers. Lounge outlets are reserved for crew equipment.",
+            "Lounge blankets are for crew use only. Lounge outlets are available for charging phones.",
+            "Lounge blankets are for crew use only. Lounge outlets are reserved for crew equipment.",
+        ),
+        (
+            "승객이 휴게실에서 담요를 빌릴 수 있나요?",
+            "휴게실 콘센트로 휴대폰을 충전해도 되나요?",
+            "휴게실에서 승객에게 담요를 빌려줍니다. 휴게실 콘센트로 휴대폰을 충전할 수 있습니다.",
+            "휴게실에서 승객에게 담요를 빌려줍니다. 휴게실 콘센트는 승무원 장비 전용입니다.",
+            "휴게실 담요는 승무원 전용입니다. 휴게실 콘센트로 휴대폰을 충전할 수 있습니다.",
+            "휴게실 담요는 승무원 전용입니다. 휴게실 콘센트는 승무원 장비 전용입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I eat my own sandwich in the ferry café?",
+            "May I get my café coffee in a personal tumbler?",
+            "The café fills personal tumblers with coffee. Customers may eat sandwiches brought from home in the café.",
+            "The café serves coffee exclusively in its own cups. Customers may eat sandwiches brought from home in the café.",
+            "The café fills personal tumblers with coffee. Only food purchased at the café may be eaten there.",
+            "The café serves coffee exclusively in its own cups. Only food purchased at the café may be eaten there.",
+        ),
+        (
+            "집에서 싸 온 샌드위치를 선내 카페에서 먹어도 되나요?",
+            "카페에서 커피를 개인 텀블러에 받아도 되나요?",
+            "카페에서 개인 텀블러에 커피를 담아 드립니다. 집에서 싸 온 샌드위치를 카페에서 드셔도 됩니다.",
+            "카페에서는 매장 컵에만 커피를 담아 드립니다. 집에서 싸 온 샌드위치를 카페에서 드셔도 됩니다.",
+            "카페에서 개인 텀블러에 커피를 담아 드립니다. 카페 안에서는 매장에서 구입한 음식만 드실 수 있습니다.",
+            "카페에서는 매장 컵에만 커피를 담아 드립니다. 카페 안에서는 매장에서 구입한 음식만 드실 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "May I leave luggage in a terminal locker overnight?",
+            "Can I take a luggage cart onto the pier?",
+            "Terminal lockers allow overnight storage. Luggage carts may be taken onto the pier.",
+            "Terminal lockers allow overnight storage. Luggage carts must stay inside the terminal.",
+            "Terminal lockers must be emptied each evening. Luggage carts may be taken onto the pier.",
+            "Terminal lockers must be emptied each evening. Luggage carts must stay inside the terminal.",
+        ),
+        (
+            "터미널 보관함에 짐을 하룻밤 맡겨도 되나요?",
+            "짐수레를 부두까지 끌고 가도 되나요?",
+            "터미널 보관함에 짐을 하룻밤 둘 수 있습니다. 짐수레를 부두까지 가져가도 됩니다.",
+            "터미널 보관함에 짐을 하룻밤 둘 수 있습니다. 짐수레는 터미널 건물 안에서만 사용해야 합니다.",
+            "터미널 보관함은 매일 저녁 비워야 합니다. 짐수레를 부두까지 가져가도 됩니다.",
+            "터미널 보관함은 매일 저녁 비워야 합니다. 짐수레는 터미널 건물 안에서만 사용해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I bring a tandem bicycle aboard?",
+            "May I check a surfboard as baggage?",
+            "Surfboards are accepted as checked baggage. Tandem bicycles are welcome aboard.",
+            "Surfboards are excluded from checked baggage. Tandem bicycles are welcome aboard.",
+            "Surfboards are accepted as checked baggage. The ferry carries only single-rider bicycles.",
+            "Surfboards are excluded from checked baggage. The ferry carries only single-rider bicycles.",
+        ),
+        (
+            "배에 2인용 자전거를 실을 수 있나요?",
+            "서핑보드를 위탁 수하물로 맡겨도 되나요?",
+            "서핑보드를 위탁 수하물로 받습니다. 2인용 자전거를 배에 실을 수 있습니다.",
+            "서핑보드는 위탁 수하물에서 제외됩니다. 2인용 자전거를 배에 실을 수 있습니다.",
+            "서핑보드를 위탁 수하물로 받습니다. 이 배에는 1인용 자전거만 실을 수 있습니다.",
+            "서핑보드는 위탁 수하물에서 제외됩니다. 이 배에는 1인용 자전거만 실을 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I bring my dog into a private cabin?",
+            "May I order breakfast for delivery to my cabin?",
+            "Dogs are allowed in private cabins. Breakfast can be delivered to cabins.",
+            "Dogs are allowed in private cabins. Breakfast is served exclusively in the dining room.",
+            "Private cabins are reserved for passengers without dogs. Breakfast can be delivered to cabins.",
+            "Private cabins are reserved for passengers without dogs. Breakfast is served exclusively in the dining room.",
+        ),
+        (
+            "개를 데리고 개인 객실에 들어가도 되나요?",
+            "아침 식사를 객실로 배달해 달라고 주문할 수 있나요?",
+            "개를 데리고 개인 객실에 들어갈 수 있습니다. 아침 식사를 객실로 배달해 드립니다.",
+            "개를 데리고 개인 객실에 들어갈 수 있습니다. 아침 식사는 식당에서만 제공합니다.",
+            "개를 동반하지 않은 승객만 개인 객실을 이용할 수 있습니다. 아침 식사를 객실로 배달해 드립니다.",
+            "개를 동반하지 않은 승객만 개인 객실을 이용할 수 있습니다. 아침 식사는 식당에서만 제공합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I mail postcards from the ferry?",
+            "May I pay with points at the souvenir shop?",
+            "The souvenir shop accepts points as payment. Passengers may mail postcards aboard.",
+            "The souvenir shop accepts cash only. Passengers may mail postcards aboard.",
+            "The souvenir shop accepts points as payment. Postcards must be mailed ashore.",
+            "The souvenir shop accepts cash only. Postcards must be mailed ashore.",
+        ),
+        (
+            "배에서 엽서를 부칠 수 있나요?",
+            "기념품점에서 포인트로 결제해도 되나요?",
+            "기념품점에서 포인트로 결제할 수 있습니다. 배에서 엽서를 부칠 수 있습니다.",
+            "기념품점에서는 현금만 받습니다. 배에서 엽서를 부칠 수 있습니다.",
+            "기념품점에서 포인트로 결제할 수 있습니다. 엽서는 육지에서 부쳐야 합니다.",
+            "기념품점에서는 현금만 받습니다. 엽서는 육지에서 부쳐야 합니다.",
+        ),
+    ),
+)
