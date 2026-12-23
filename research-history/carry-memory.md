@@ -16584,6 +16584,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9049-새-가설을-적용한-결과와-기존-갱신-최근-자료만-쓴-판정을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R9050 구조 전체를 교체할 수 있게 하자 기존 갱신보다 64건당 1.01건 개선됐다
+
+[실험 기록](experience-trust-followup.md#r9050-구조-전체를-교체할-수-있게-하자-기존-갱신보다-64건당-101건-개선됐다)에서 입력과 검증 범위를 확인한다.
+
+## R9051 새 구조를 허용하는 조건과 기존 기억 보존 한도를 독립 검산했다
+
+[실험 기록](experience-trust-followup.md#r9051-새-구조를-허용하는-조건과-기존-기억-보존-한도를-독립-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21025,6 +21033,8 @@ python research/evaluations/rtm_repair_memodaysignshift_verify.py
 python research/evaluations/rtm_repair_memodaysignreset_data.py
 python research/evaluations/rtm_repair_memodaysignreset_fit.py
 python research/evaluations/rtm_repair_memodaysignreset_policy.py
+python research/evaluations/rtm_repair_memodaysignreset_score.py
+python research/evaluations/rtm_repair_memodaysignreset_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

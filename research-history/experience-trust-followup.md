@@ -64348,3 +64348,23 @@ R9045의 전체 교체 실패를 보고 구조를 새로 뽑는 가설을 추가
 모든 경로가 같은 두 곳을 확인했다. 관계 제거, 전체 베이즈 갱신과 과거 고정도 대조했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaysignreset_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9049-prefix-repair-memodaysignreset-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9049-prefix-repair-memodaysignreset-policy.npz)
+
+### R9050 구조 전체를 교체할 수 있게 하자 기존 갱신보다 64건당 1.01건 개선됐다
+
+전체 교체에서 55.96건을 맞혀 이전 방식보다 1.014건 높았다. 정상과 부분 반전에서 차이는 +0.049건과 −0.047건이다. 베이즈 방식보다 0.027건 적었고 그 차이는 불분명했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignreset_score.py) · [실험 정보](../research/results/rtm-autoresearch-9050-prefix-repair-memodaysignreset-score.json) · [원본 배열](../research/results/rtm-autoresearch-9050-prefix-repair-memodaysignreset-score.npz)
+
+### R9051 새 구조를 허용하는 조건과 기존 기억 보존 한도를 독립 검산했다
+
+주 예측과 허용 손실 기준은 통과했다. 전체 교체 조건에서 베이즈 방식과 비교한 차이 구간은 −0.109에서 +0.060건이라 강한 우위는 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignreset_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9051-prefix-repair-memodaysignreset-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9051-prefix-repair-memodaysignreset-verify.npz)
+
+### R9052∼9054 사전 등록 · 비슷한 정답 수를 내는 두 가지 상태 갱신 비용
+
+R9050의 192개 구조·변화 조합에서 학습 초기화 방식과 전체 베이즈 초기화 방식이 같은 계산량을 쓰는지 측정한다. 기존 정확도를 사용하므로 이 시험은 계산 비용에 관한 재실행이다. 맥에서 Qwen이 끝난 후 수치 연산을 한 스레드로 제한하고 실행한다. 경로 순서는 난수 905201로 한 번 예열 후 9회씩 교차한다. 각 경로는 조합마다 과거 증거 압축, 최근 관측 갱신, 이후 128쌍의 판정을 실행한다. 표준화한 입력은 28개 관계별 과거·최근 부호 곱 합과 관측 횟수, 평가용 진단과 응답이다. SQL, 공통 관측 집계, 후보 구조와 전이표 생성 및 모델 판독은 제외한다.
+
+학습은 과거의 최상위 구조 번호와 추정 강도만 유지하고 전체 방식은 같은 구조 유지 1/2, 부호 변화 1/4, 임의 교체 1/4을 반영한 사전 확률 벡터를 유지한다. 전체 방식은 새 조건의 정확한 강도를 쓴다. 양쪽 모두 2,240개 후보의 최근 우도를 같은 벡터식으로 계산한다. 학습 사전은 값이 같은 배경 확률을 쓰고 이전 후보와 그 이웃에만 확률을 더해 같은 갱신을 계산한다. 원본 R9049의 각 경로에 대해 모든 행렬 차이 10⁻¹⁰ 이내와 판정 완전 일치를 요구한다. 28개 관계의 사후 평균을 병렬 계산한다.
+
+주 예측은 과거부터 최종 추정까지 모든 조합을 처리한 회차별 CPU 시간 중앙값이 학습 쪽에서 20% 이상 낮고 벽시계 시간 중앙값도 낮은 것이다. 이미 압축한 과거에서 출발한 최근 갱신과 이후 판정의 합, 단계별 소요, 추가 보관 상태 바이트 및 공통 표 크기를 별도로 보고한다. 저장 크기는 배열 내용만 세고 최대 프로세스 할당과 구별한다. 비용 판정은 선택한 두 구현에 국한한다.
