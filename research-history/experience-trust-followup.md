@@ -61865,3 +61865,21 @@ R8721∼25에서 마지막 MLP 개입은 생성 캐시를 바꾸지 못했다. R
 모든 회차에서 동결한 날짜와 일치했다. 두 개입 점수를 저장한 대조와 내부 날짜 쓰기의 답도 전건 같았다. 세 순서에서 압축 기준은 통과했지만 어떤 대조에도 효율 우위 기준을 통과하지 못했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayorder_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8742-prefix-repair-memodayorder-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8742-prefix-repair-memodayorder-verify.npz)
+
+### R8745 Qwen 앞쪽 출처 쓰기와 다섯 독립 후속 분기
+
+네 주문과 산수 응답에 같은 캐시를 복제해 전달했다. 처음부터 다시 만든 반전·복원 대조와 단독 실행 시간을 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybranch_run.py) · [실험 정보](../research/results/rtm-autoresearch-8745-prefix-repair-memodaybranch-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8745-prefix-repair-memodaybranch-qwen.npz)
+
+### R8746 Gemma 앞쪽 출처 쓰기와 다섯 독립 후속 분기
+
+공유 키·값 레이어를 고려해 실제 저장 상태와 일곱 분기를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybranch_run.py) · [실험 정보](../research/results/rtm-autoresearch-8746-prefix-repair-memodaybranch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8746-prefix-repair-memodaybranch-gemma.npz)
+
+### R8747 실제 배송 결과 조회 전 출처 반전과 후속 답을 동결
+
+출처 선택에 따른 생성 상태와 읽기 점수의 변화를 기록했다. 네 주문의 실제 배송일은 별도 평가 함수에서 조회한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybranch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8747-prefix-repair-memodaybranch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8747-prefix-repair-memodaybranch-policy.npz)

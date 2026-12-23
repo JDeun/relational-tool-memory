@@ -15380,6 +15380,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8742-순서별-정정과-자원-비용을-검산)에서 입력과 검증 범위를 확인한다.
 
+## R8745 Qwen 앞쪽 출처 쓰기와 다섯 독립 후속 분기
+
+[실험 기록](experience-trust-followup.md#r8745-qwen-앞쪽-출처-쓰기와-다섯-독립-후속-분기)에서 입력과 검증 범위를 확인한다.
+
+## R8746 Gemma 앞쪽 출처 쓰기와 다섯 독립 후속 분기
+
+[실험 기록](experience-trust-followup.md#r8746-gemma-앞쪽-출처-쓰기와-다섯-독립-후속-분기)에서 입력과 검증 범위를 확인한다.
+
+## R8747 실제 배송 결과 조회 전 출처 반전과 후속 답을 동결
+
+[실험 기록](experience-trust-followup.md#r8747-실제-배송-결과-조회-전-출처-반전과-후속-답을-동결)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19520,6 +19532,9 @@ python research/evaluations/rtm_repair_memodaybranch_extra.py
 python research/evaluations/rtm_repair_memodayorder_policy.py
 python research/evaluations/rtm_repair_memodayorder_score.py
 python research/evaluations/rtm_repair_memodayorder_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaybranch_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYBOTH_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaybranch_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYBOTH_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodaybranch_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
