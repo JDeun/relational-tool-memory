@@ -63426,3 +63426,21 @@ R8927의 같은 256개 요청으로 구현 비용을 분리한다. 이미 판정
 경로별 256건 누계 시간, p95, 최대 추가 할당, 처리 토큰, 조기 종료 횟수, 초당 정답과 정답당 장치 에너지를 측정한다. 한 보고 내부 대 두 보고 내부, 조기 종료 내부 대 한 보고 내부, 조기 종료 내부 대 한 보고 직접, 조기 종료 내부 대 조기 종료 직접, 조기 종료 직접 대 한 보고 직접 순으로 평가한다. 각 비교에서 두 모델 모두 정답 감소가 2건 이내이고 초당 정답 5% 이상 증가, 정답당 에너지 5% 이상 절감, p95 증가 3% 이내, 최대 추가 할당 증가 1% 이내일 때만 채택한다. 내부 고유 이득을 주장하려면 조기 종료 직접과 비교해서도 통과해야 한다.
 
 같은 방식의 내부와 직접이 읽은 출처와 판정, 조기 종료가 모두 같은지 확인한다. 한 보고 직접과 두 보고 조건부 내부는 R8931에서 고정한 판정과 비교한다. 불일치와 자원 계측 누락은 성공으로 세지 않는다. SQL, 모델 적재, 공통 판독기 준비는 요청 시간에서 제외한다. 측정은 GB10 한 대에서 순차로 한 차례 진행하므로 주어진 장치와 업무에 대한 후보 선별로 한정한다.
+
+### R8936 Qwen의 두 주소에 각각 여섯 가지 신뢰 상태를 썼다
+
+이력별 선택을 모델에 보내지 않고 두 방향과 신뢰도 세 수준에서 모두 판정했다. 각 업무를 마칠 때마다 원래의 중립 상태와 같은지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayimpact_run.py) · [실험 정보](../research/results/rtm-autoresearch-8936-prefix-repair-memodayimpact-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8936-prefix-repair-memodayimpact-qwen.npz)
+
+### R8937 Gemma에서도 선택을 알리기 전에 모든 기억 상태에 따른 답을 받았다
+
+같은 판독기 계수를 사용해 모든 경우를 독립적으로 계산했다. 선택하지 않은 보고와 아무 개입도 하지 않은 보고의 점수를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayimpact_run.py) · [실험 정보](../research/results/rtm-autoresearch-8937-prefix-repair-memodayimpact-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8937-prefix-repair-memodayimpact-gemma.npz)
+
+### R8938 이전 선택의 재현 여부와 여섯 상태의 판정을 고정했다
+
+수정 조건과 수정하지 않은 행의 점수, 선택 확률을 확인했다. 이전 시험에서 조건부 수정, 수정 생략, 판독 후 결합, 출처 반전 결과와 일치하는 수를 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayimpact_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8938-prefix-repair-memodayimpact-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8938-prefix-repair-memodayimpact-policy.npz)
