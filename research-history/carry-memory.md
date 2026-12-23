@@ -18168,6 +18168,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9441-새-한영-문항과-계수-및-복원-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9442 교차 학습과 판독의 네 조합
+
+[실험 기록](experience-trust-followup.md#r9442-교차-학습과-판독의-네-조합)에서 입력과 검증 범위를 확인한다.
+
+## R9443 Gemma에서 직접 변화량으로 남는 개선
+
+[실험 기록](experience-trust-followup.md#r9443-gemma에서-직접-변화량으로-남는-개선)에서 입력과 검증 범위를 확인한다.
+
+## R9444 두 분해 경로와 신뢰도 상한 검산
+
+[실험 기록](experience-trust-followup.md#r9444-두-분해-경로와-신뢰도-상한-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -23005,6 +23017,9 @@ python research/evaluations/rtm_repair_memodayjointread_fit.py
 python research/evaluations/rtm_repair_memodayjointread_policy.py
 python research/evaluations/rtm_repair_memodayjointread_score.py
 python research/evaluations/rtm_repair_memodayjointread_verify.py
+python research/evaluations/rtm_repair_memodayjointsplit_policy.py
+python research/evaluations/rtm_repair_memodayjointsplit_score.py
+python research/evaluations/rtm_repair_memodayjointsplit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

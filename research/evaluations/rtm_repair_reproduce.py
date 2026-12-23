@@ -661,6 +661,7 @@ ROUNDS = (
     ("memodaypolyhistory", ("qwen", "gemma", "score", "verify")),
     ("memodayblindrank", ("data", "measure", "policy", "score", "verify")),
     ("memodayjointread", ("data", "fit", "qwen", "gemma", "policy", "score", "verify")),
+    ("memodayjointsplit", ("policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
