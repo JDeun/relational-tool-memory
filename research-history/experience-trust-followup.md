@@ -59261,3 +59261,21 @@ R8402에서는 문장을 따로 인코딩할 때보다 함께 입력한 구간 �
 새 한영 24개 표현군에서 요청 384개와 각각의 인용·취소 및 이력이 필요 없는 주변 과제 768건을 만들었다. 일반 문장 72개는 별도 평가한다. 훈련에는 새로운 부정 예시 384개와 이전 일반 문장 120개를 추가한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwoswap_data.py) · [실험 정보](../research/results/rtm-autoresearch-8410-prefix-repair-memotwoswap-data.json) · [원본 배열](../research/results/rtm-autoresearch-8410-prefix-repair-memotwoswap-data.npz)
+
+### R8411 Qwen에서 표현을 바꾼 요청과 새 부정 예시를 읽었다
+
+추가 학습용 부정 문장 384개와 시험 문장 1,152개, 일반 문장 72개를 별도로 인코딩했다. 같은 문맥에서 계정 설명의 위치를 바꾼 입력도 함께 수집했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoswap_run.py) · [실험 정보](../research/results/rtm-autoresearch-8411-prefix-repair-memotwoswap-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8411-prefix-repair-memotwoswap-qwen.npz)
+
+### R8412 Gemma에서 동일한 새 언어 패널을 수집했다
+
+새 입력 1,608개와 문맥에 의존하지 않는 576개 설명·지칭 문장을 수집했다. 기존 훈련 요청은 R8400의 동결 표현을 재사용하고 이전 시험의 계정별 요청은 학습에서 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoswap_run.py) · [실험 정보](../research/results/rtm-autoresearch-8412-prefix-repair-memotwoswap-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8412-prefix-repair-memotwoswap-gemma.npz)
+
+### R8413 부정 예시를 학습하고 두 순서의 결정을 합쳤다
+
+각 훈련 표현군과 일반 문장 5개를 함께 뺀 릿지 예측에서 가장 큰 부정 점수와 0 중 큰 값을 문턱으로 삼았다. 두 순서에서 모두 문턱을 넘을 때만 계정을 선택한다. 교차 검증의 블록 제거 계산을 훈련 자료를 줄여 다시 푸는 합성 시험과 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoswap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8413-prefix-repair-memotwoswap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8413-prefix-repair-memotwoswap-policy.npz)
