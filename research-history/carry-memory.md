@@ -16240,6 +16240,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8959-개입한-주소와-복원-후-판정을-검증해-잠갔다)에서 입력과 검증 범위를 확인한다.
 
+## R8960 두 사례로 마지막 점수를 보정할 때 내부 보정보다 더 많이 맞혔다
+
+[실험 기록](experience-trust-followup.md#r8960-두-사례로-마지막-점수를-보정할-때-내부-보정보다-더-많이-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R8961 자기 업무의 관계를 반대로 썼을 때만 답이 달라졌다
+
+[실험 기록](experience-trust-followup.md#r8961-자기-업무의-관계를-반대로-썼을-때만-답이-달라졌다)에서 입력과 검증 범위를 확인한다.
+
+## R8962 정답을 보고 보정 여부를 고르는 경우에도 내부 두 경로의 정답 상한은 191건과 202건이다
+
+[실험 기록](experience-trust-followup.md#r8962-정답을-보고-보정-여부를-고르는-경우에도-내부-두-경로의-정답-상한은-191건과-202건이다)에서 입력과 검증 범위를 확인한다.
+
+## R8963 준비와 선택이 무료여도 기록된 두 내부 경로를 고르는 방식은 속도 기준을 넘을 수 없다
+
+[실험 기록](experience-trust-followup.md#r8963-준비와-선택이-무료여도-기록된-두-내부-경로를-고르는-방식은-속도-기준을-넘을-수-없다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20595,6 +20611,10 @@ python research/evaluations/rtm_repair_memodaypairedhint_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypairedhint_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYPAIREDHINT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypairedhint_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYPAIREDHINT_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaypairedhint_policy.py
+python research/evaluations/rtm_repair_memodaypairedhint_score.py
+python research/evaluations/rtm_repair_memodaypairedhint_verify.py
+python research/evaluations/rtm_repair_memodayselecthint_score.py
+python research/evaluations/rtm_repair_memodayselecthint_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
