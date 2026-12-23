@@ -66845,3 +66845,27 @@ R9346에서 오염된 회신을 외부에서 고치면 결정이 복원됐다. �
 - 세 방법 모두 메모리 SQLite에서 앞선 규칙의 상위 일곱 곳을 한 번에 읽고 마지막 한 곳을 별도로 조회한다. 한 이력과 환경 안에서 처음 일곱 사이트와 응답은 같다. 원래 여덟 곳을 보는 방법, 의심 신호가 있으면 앞선 일곱 곳 중 시드 935303으로 고른 임의의 한 곳을 다시 조회하는 방법, 같은 신호에서 가장 의심스러운 회신을 다시 확인하는 방법을 비교한다. 두 번째 회신이 기존 회신을 대체한다. 시드 935301로 이력별 환경·오류·방법 순서를 섞는다.
 - 기관과 발견 집단의 순지지 수 절댓값 합 중 더 큰 값을 일치도로 정의한다. 앞선 일곱 개 중 한 개를 빼고 일치도가 가장 커지는 주소를 우선순위가 빠른 순으로 하나 고른다. 일치도가 원래보다 높을 때만 재조회하고 아니면 여덟 번째 새 곳을 확인한다. 마지막 응답까지 반영해 R9345의 경쟁 선택을 동일하게 적용한다. 집단 계산과 이력 준비 및 DB 초기화는 시간에서 제외한다. 우선순위 결정부터 두 질의와 설명 선택까지 CPU 시간과 경과 시간을 잰다.
 - 시드 935401로 128개 이력을 4,096회 짝 재표집한다. 일회성 오류의 기존 집단 변화와 기관 변화 두 환경을 같은 비율로 평균해 표적 재조회가 새 위치와 조건부 임의 재조회 각각보다 관계 +0.25곳 이상 및 하한 양수이고, 나머지 모든 환경·오류 조합에서 두 대조 각각에 대한 하한 −0.5곳 이상이어야 채택한다. 같은 두 환경에서 R9335의 내부 경로 정답 차이는 각각 +1건 이상과 양의 하한, 나머지는 하한 −3건을 지켜야 모델별 개선이다. 전체 관측 수가 같은 조건이며 더 걸린 시간과 실제로 틀린 응답을 고른 횟수를 별도 보고한다.
+
+### R9352 재조회 여부를 정하기 위한 독립 이력
+
+R9343과 분리한 시드 9352000∼9352127로 새 이력을 만들었다. 과거 관계와 실제 변화의 여섯 조합을 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobeagain_data.py) · [실험 정보](../research/results/rtm-autoresearch-9352-prefix-repair-memodayprobeagain-data.json) · [원본 배열](../research/results/rtm-autoresearch-9352-prefix-repair-memodayprobeagain-data.npz)
+
+### R9353 일곱 곳을 먼저 보고 여덟 번째 위치 선택
+
+메모리 SQLite에서 일곱 곳과 마지막 한 곳을 별도 질의했다. 정상, 일회성 오류, 반복되는 오류에서 매번 새 위치, 의심 신호가 있으면 임의 재조회, 같은 신호에서 표적 재조회의 6,912개 실행을 보존했다. 첫 일곱 회신과 마지막 응답, 최종 출처, 순서와 시간을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobeagain_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9353-prefix-repair-memodayprobeagain-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9353-prefix-repair-memodayprobeagain-measure.npz)
+
+### R9354 일회성 오류는 줄었으나 공통 적용은 기각
+
+기존 집단 또는 기관 변화에서 일회성 오류가 있으면 표적 재조회는 새 위치보다 32곳 중 0.77곳 더 맞혔다. Qwen +2.37건과 Gemma +4.52건으로 이어졌다. 반면 정상 회신인데 실제 변화가 주소별 독립이면 평균 0.55곳을 잃고 하한이 −0.75곳까지 내려가 허용 범위를 넘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobeagain_score.py) · [실험 정보](../research/results/rtm-autoresearch-9354-prefix-repair-memodayprobeagain-score.json) · [원본 배열](../research/results/rtm-autoresearch-9354-prefix-repair-memodayprobeagain-score.npz)
+
+### R9355 재확인한 답변과 비용을 독립 검산
+
+[검산 코드](../research/evaluations/rtm_repair_memodayprobeagain_audit.py)에서 응답 하나씩을 뺀 일치도와 동점 처리, 회신 대체, 대조별 이득을 다시 확인했다. 새 위치와 표적 재조회는 평균 34.92µs와 49.79µs였다. Qwen 판독 손실 한도는 지켰지만 Gemma와 관계 선택은 기각했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobeagain_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9355-prefix-repair-memodayprobeagain-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9355-prefix-repair-memodayprobeagain-verify.npz)
