@@ -63028,3 +63028,21 @@ Qwen 내부 142→164건, Gemma 내부 132→127건이었다. 고정 경계를 �
 고정 경계에서 16개의 틀린 출처를 모두 고치면 Qwen 내부의 오답 두 건이 정답이 됐고 다른 정답 두 건을 잃었다. Gemma는 다섯 건을 얻고 일곱 건을 잃었다. 한 지시 학습 판독의 사후 상한으로는 Gemma에 여지가 남았다. 모든 판독이나 새로운 구조에 대한 불가능성 증명은 아니다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayproofread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8886-prefix-repair-memodayproofread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8886-prefix-repair-memodayproofread-verify.npz)
+
+### R8889 Qwen의 빈 보고 기준과 추가 자원
+
+각 정책에서 직접 방식은 같은 질문으로 빈 보고 한 건을 읽었다. 나머지는 접두사를 한 번 만들고 A 먼저와 B 먼저인 두 배치의 점수를 구했다. 정책별 추가 시간·할당·토큰 수를 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblankreport_run.py) · [실험 정보](../research/results/rtm-autoresearch-8889-prefix-repair-memodayblankreport-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8889-prefix-repair-memodayblankreport-qwen.npz)
+
+### R8890 Gemma의 빈 보고 기준과 추가 자원
+
+GB10의 Qwen이 끝난 뒤 같은 입력으로 추가 연산을 측정했다. 기준용 보고의 내용은 모두 줄표 한 글자였다. 각 지시의 에너지는 여덟 정책씩 별도로 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblankreport_run.py) · [실험 정보](../research/results/rtm-autoresearch-8890-prefix-repair-memodayblankreport-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8890-prefix-repair-memodayblankreport-gemma.npz)
+
+### R8891 질문별 기준을 뺀 출력 고정
+
+표시 순서와 지시를 맞춘 빈 보고 점수를 원래 로짓 차이에서 뺐다. 선택한 출처와 실제 정답은 경계 선정에 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblankreport_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8891-prefix-repair-memodayblankreport-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8891-prefix-repair-memodayblankreport-policy.npz)
