@@ -64434,3 +64434,7 @@ R9033에서 오연결 128건 중 97건을 무시했지만 주소 복구에는 �
 섞은 정책 네 개 중 두 정책의 주소를 바꿨다. 작은 범위에도 지정·원래 주소가 모두 있으며 32주소에서는 다른 분야의 사례까지 검색할 수 있다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreroute_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9056-prefix-repair-memodayreroute-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9056-prefix-repair-memodayreroute-extra.npz)
+
+### R9059 보조 분석 등록 · 종이 승선권
+
+실행 중 문항 검토에서 야간 여객선 첫 질문의 세 번째 보고는 모바일 승선권만으로 탈 수 없다고 했으나 필요한 추가 서류가 종이 승선권인지 신분증인지 모호할 수 있었다. 원자료와 주 판정은 그대로 유지한다. 채점 전에 이 정책의 한영 보고 8건 전체를 제외한 248건의 정답 수도 함께 공개하기로 했다. 검색 후보는 동일하며 이 보조 수치로 주 판정을 바꾸지 않는다.
