@@ -18016,6 +18016,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9403-관측-동등성과-정정-철회-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9404 오염 방향을 모르는 새 이력과 정상 대조
+
+[실험 기록](experience-trust-followup.md#r9404-오염-방향을-모르는-새-이력과-정상-대조)에서 입력과 검증 범위를 확인한다.
+
+## R9405 시작 코드를 바꾼 30,720개 SQLite 결정
+
+[실험 기록](experience-trust-followup.md#r9405-시작-코드를-바꾼-30720개-sqlite-결정)에서 입력과 검증 범위를 확인한다.
+
+## R9406 보완 조회로 고치는 경우와 오히려 틀리는 경우
+
+[실험 기록](experience-trust-followup.md#r9406-보완-조회로-고치는-경우와-오히려-틀리는-경우)에서 입력과 검증 범위를 확인한다.
+
+## R9407 뒤집은 코드와 원인의 대칭성 검산
+
+[실험 기록](experience-trust-followup.md#r9407-뒤집은-코드와-원인의-대칭성-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22815,6 +22831,10 @@ python research/evaluations/rtm_repair_memodaymirrorprobe_data.py
 # python research/evaluations/rtm_repair_memodaymirrorprobe_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaymirrorprobe_score.py
 python research/evaluations/rtm_repair_memodaymirrorprobe_verify.py
+python research/evaluations/rtm_repair_memodayblindmirror_data.py
+# python research/evaluations/rtm_repair_memodayblindmirror_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayblindmirror_score.py
+python research/evaluations/rtm_repair_memodayblindmirror_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
