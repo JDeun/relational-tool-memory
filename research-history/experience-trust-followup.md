@@ -61345,3 +61345,9 @@ R8675에서 과거 오류율을 고정하면 관계가 반전된 환경에서 �
 128개 흐름의 시점별 감사 한 건만 지연 공개했다. 모의 주문 65,536건을 같은 입력의 안정·일시 반전 두 환경에서 짝지었다. 여섯 경로의 검사 위치를 응답 조회 전에 확정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaylag_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8677-prefix-repair-memodaylag-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8677-prefix-repair-memodaylag-policy.npz)
+
+### R8678 조회 응답과 13개 방식의 다음 날짜 선택 동결
+
+사전에 선택한 위치에서만 SQL을 실행했다. 전환 상태를 아는 참고용 선택은 별도로 기록했다. 내부와 직접 판독은 같은 필터 조회 결과를 공유하며 현재 주문 정답과 비교하기 전 예측을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylag_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8678-prefix-repair-memodaylag-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8678-prefix-repair-memodaylag-observe.npz)
