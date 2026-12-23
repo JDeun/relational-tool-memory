@@ -65837,3 +65837,135 @@ R9240에서 내부 단독은 정답 수가 두 직접 대조보다 높았지만 
 - 맥 CPU 4스레드, 예열 후 R9237 정상 32규정을 하나씩 읽는다. 한 묶음은 한 규정의 영·한 질문과 네 쌍으로 된 입력 8개를 두 기관이 함께 사용해 판정 16개를 낸다. 시드 924501로 규정 순서를 섞고 같은 난수열로 각 규정별 5회에 걸쳐 네 경로 순서를 섞는다. 토큰화부터 동결 Qwen 17층 어텐션 후 잔차와 구간 평균까지 규정당 한 번 측정한다. 모델 로드와 두 단계 기록 조인, SQL 재확인, 네트워크, 후속 층과 문장 생성은 제외한다.
 - R9239의 내부 단독, 같은 판독기에서 내부 쓰기 제거, 질문·보고 직접, 원래 MLP·보고 직접을 쓴다. 기관끼리 질문 계산은 공유한다. 값 선택에서 이진 판정까지 경과와 프로세스 CPU를 재며 각 규정의 5회 중앙값을 쓴다. 비활성 대조는 보고 선택을 생략한다. 모든 반복에서 R9239 점수와 최대 차이 0.0001 이내와 판정 차이 0건을 요구한다. 공통 상태 x,a,b의 바이트 수, 판독 계수 바이트 수, 전체 프로세스 최대 RSS도 기록한다. RSS는 공유 측정값이다.
 - 첫 판정은 규정별 공통 시간과 각 경로 중앙값의 합, 재판독은 중앙값만으로 정의한다. 두 경우 경과 시간 합계, 묶음 p95, CPU 시간 합계, 초당 판정과 초당 정답을 보고한다. 시드 924601로 32개 규정을 4,096회 짝 재표집하여 내부 단독의 초당 정답 상대 차이의 95% 백분위 구간을 두 직접 대조별로 낸다. 구간 하한이 둘 다 양수일 때만 해당 조건에서 효율 우위를 인정한다. R9240의 정확도 기준을 대체하지 않는다. 공통 처리를 한 번만 지불하고 매번 판독을 다시 해야 할 때 1·10·100·1000회 기준도 계산한다. 실제로 같은 정답을 저장할 수 있는 경우에는 적용하지 않는다.
+
+### R9223 관현악단과 숙소의 새 규정을 두 기관에 배정했다
+
+각 16개 규정에서 한국어와 영어 질문 64개와 보고 256개를 만들었다. 기관마다 두 단계 기록으로 보고 하나를 선택한다. 규정 절반을 잘못 연결하고 되돌리는 두 상태를 함께 저장했다. 첫 자료 생성 준비 중 아직 쓰지 않은 모듈을 가져오려던 오류를 고쳤다. 그때 생성된 시험 원본은 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygate_data.py) · [실험 정보](../research/results/rtm-autoresearch-9223-prefix-repair-memodaygate-data.json) · [원본 배열](../research/results/rtm-autoresearch-9223-prefix-repair-memodaygate-data.npz)
+
+### R9224 질문의 게이트와 보고의 값 변환을 분리했다
+
+R9207의 훈련 상태 위에서 17층 MLP의 값 변환 입력만 바꿨다. 질문 잔차를 고정하고 두 출처, 게이트·값 교환, 이전 합산을 같은 동결 가중치로 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygate_train.py) · [실험 정보](../research/results/rtm-autoresearch-9224-prefix-repair-memodaygate-train.json) · [원본 배열](../research/results/rtm-autoresearch-9224-prefix-repair-memodaygate-train.npz)
+
+### R9225 일곱 판독기를 이전 훈련 자료에만 맞췄다
+
+R9192 정답과 R9224 상태에서 언어별 표준화 릿지 계수를 만들었다. 각 출처가 절반의 가중치를 갖는다. 내부 제거와 반전, 양쪽 출처 제거에는 주 경로 계수를 유지한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygate_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9225-prefix-repair-memodaygate-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9225-prefix-repair-memodaygate-fit.npz)
+
+### R9226 실제 모델 경로와 저장 상태로 계산한 답 위치를 비교했다
+
+첫 묶음 두 방향의 지정 위치와 다른 위치의 최대 차이는 모두 0이었다. 32개 묶음의 원래 MLP와 명시적 계산 검산도 최대 차이 0이었다. 일반 입력 24개 다음 토큰 점수 차이도 0이다. 진단 시간에 여러 방법이 함께 들어 있어 속도 비교에는 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygate_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9226-prefix-repair-memodaygate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9226-prefix-repair-memodaygate-qwen.npz)
+
+### R9227 외부의 보고를 고정하고 내부의 출처만 바꿨다
+
+정상·오염·복원에 대해 열 경로의 부호와 점수를 고정했다. 두 기관의 정답은 정상 경험에서 정하고 오염 중에도 그대로 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9227-prefix-repair-memodaygate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9227-prefix-repair-memodaygate-policy.npz)
+
+### R9228 분리한 게이트가 합산을 앞섰지만 직접 판독을 넘지 못했다
+
+512건에서 주 경로는 361→331→361건이었다. 정상에서 합산보다 +21건 [7, 34], 내부 끔보다 +68건 [50, 87], 내부 반전보다 +7건 [−4, 18]이다. 직접 두 방법은 각각 365건이다. 충돌 128쌍 중 다른 답 51쌍과 양쪽 정답 43쌍으로 효용과 내부 효과 및 후보 기준을 모두 놓쳤다. 탐색에서 내부 단독이 377건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygate_score.py) · [실험 정보](../research/results/rtm-autoresearch-9228-prefix-repair-memodaygate-score.json) · [원본 배열](../research/results/rtm-autoresearch-9228-prefix-repair-memodaygate-score.npz)
+
+### R9229 두 기관의 충돌과 복원 여부를 다시 계산했다
+
+규정 단위 짝 재표집과 대조별 수치, 판독기, 정상 점수 복원을 검산했다. 탐색에서 높았던 단독 방식은 R9237부터 별도 문항으로 재시험한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9229-prefix-repair-memodaygate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9229-prefix-repair-memodaygate-verify.npz)
+
+### R9230 같은 SQLite 회신에서 출처 변경 확률을 복원했다
+
+R9214의 여덟 곳과 아홉 곳 관측을 R9128·9134 표에 대입했다. 12자리 반올림 후 0.5 초과 기준의 교체 결정이 전부 일치했다. 실제 변경 지도는 출처 선택에 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysoftgate_data.py) · [실험 정보](../research/results/rtm-autoresearch-9230-prefix-repair-memodaysoftgate-data.json) · [원본 배열](../research/results/rtm-autoresearch-9230-prefix-repair-memodaysoftgate-data.npz)
+
+### R9231 출처 하나를 고르거나 두 점수를 섞는 다섯 전략을 고정했다
+
+R9227 내부와 내부 끔, 직접 두 경로에서 과거 유지, 여덟 곳 단일·가중, 아홉 곳 단일·가중을 비교한다. 새 도구 호출 없이 같은 회신을 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysoftgate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9231-prefix-repair-memodaysoftgate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9231-prefix-repair-memodaysoftgate-policy.npz)
+
+### R9232 아홉 곳 가중의 작은 개선이 기준에 미달했다
+
+주 상황 12,288개에서 내부 가중은 단일보다 512건당 +0.512건 [0.034, 1.012], 제곱 오차 감소 0.000789였다. 각각 +1과 0.001에 미달했다. 가중 직접 두 방식보다 2.914건과 6.248건 적었다. 여덟 곳에서는 +1.040건 [0.363, 1.749]이었다. 두 곳 예외 4,096개에서 아홉 곳 가중은 −0.073건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysoftgate_score.py) · [실험 정보](../research/results/rtm-autoresearch-9232-prefix-repair-memodaysoftgate-score.json) · [원본 배열](../research/results/rtm-autoresearch-9232-prefix-repair-memodaysoftgate-score.npz)
+
+### R9233 고정한 규정에서 이력을 다시 뽑아 검산했다
+
+가중 선택과 단일 선택, 정답과 제곱 오차 및 보조 비교를 재현했다. 이 구간은 고정 문항에서 이력 64개만 바꾼 결과다. R9242부터 새 규정의 편차도 따로 반영한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysoftgate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9233-prefix-repair-memodaysoftgate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9233-prefix-repair-memodaysoftgate-verify.npz)
+
+### R9234 두 보고를 한 번에 읽을 때의 시간을 측정했다
+
+맥 CPU 4스레드로 이력 24개에서 512건씩 다섯 방식을 섞어 실행했다. 질문 게이트는 두 번 판독에서도 공유했다. 17층 요약과 출처 확률이 주어진 시점부터 기관별 출처 선택·변환·판독만 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixgate_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9234-prefix-repair-memodaymixgate-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9234-prefix-repair-memodaymixgate-measure.npz)
+
+### R9235 정규화 뒤의 결합이 판정을 보존하고 시간을 줄였다
+
+내부 두 번 329.15ms에서 한 번 203.24ms로 38.25% [36.26, 40.53] 단축했다. 질문·보고 직접도 16.60ms에서 10.76ms로 35.21% [31.47, 38.27] 줄었다. 두 경로 모두 정규화 순서를 지키면 판정 차이가 없었다. 정규화 전 결합은 18건 달랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixgate_score.py) · [실험 정보](../research/results/rtm-autoresearch-9235-prefix-repair-memodaymixgate-score.json) · [원본 배열](../research/results/rtm-autoresearch-9235-prefix-repair-memodaymixgate-score.npz)
+
+### R9236 시간 절감과 점수 일치를 별도로 검산했다
+
+정규화 후 내부 한 번의 최대 오차는 약 0.00000155다. 합성 시험에서 정확히 10% 절감 경계가 부동소수점 반올림으로 탈락해 판정식과 확인식을 정수 나노초 비교로 고쳤다. 실제 원본과 판정은 그대로이며 저장 결과를 다시 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixgate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9236-prefix-repair-memodaymixgate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9236-prefix-repair-memodaymixgate-verify.npz)
+
+### R9237 신문과 보드게임 카페에서 새 규정으로 재시험했다
+
+한영 합계 64개 질문과 보고 256개를 구성했다. 이전 평가와 훈련 문장의 정확한 중복을 검사했다. 내부 단독의 탐색 성적은 이번 시험과 합치지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonly_data.py) · [실험 정보](../research/results/rtm-autoresearch-9237-prefix-repair-memodayonly-data.json) · [원본 배열](../research/results/rtm-autoresearch-9237-prefix-repair-memodayonly-data.npz)
+
+### R9238 동결 상태와 일반 입력 진단을 판독 전에 고정했다
+
+추가 훈련 없이 17층 질문 게이트와 선택한 보고의 값 변환을 실제 Qwen에서 실행했다. 지정 위치와 나머지 위치, 원래 MLP 및 두 부호 검산, 일반 입력 24개의 다음 토큰 점수에서 최대 차이가 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonly_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9238-prefix-repair-memodayonly-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9238-prefix-repair-memodayonly-qwen.npz)
+
+### R9239 판독기에 보고를 따로 주지 않고 내부 쓰기만 바꿨다
+
+R9225의 단독 계수에 정상·내부 제거·내부 반전 상태를 제공했다. 두 직접 경로와 보고를 추가로 읽는 게이트, 교환, 합산, 보고 단독을 함께 평가한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonly_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9239-prefix-repair-memodayonly-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9239-prefix-repair-memodayonly-policy.npz)
+
+### R9240 내부 단독은 합계가 높았지만 충돌 쌍에서 약했다
+
+512건 중 정상 359, 오염 353, 복원 359건이었다. 내부 끔보다 +101 [84, 118], 반전보다 +40 [20, 62]였다. 질문·보고 직접보다 +12 [−5, 29], 원래 MLP·보고 직접보다 +9 [−9, 27]였다. 충돌 128쌍 중 다른 답은 32쌍, 양쪽 정답은 26쌍으로 각각 64와 80에 미달했다. 후보로 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonly_score.py) · [실험 정보](../research/results/rtm-autoresearch-9240-prefix-repair-memodayonly-score.json) · [원본 배열](../research/results/rtm-autoresearch-9240-prefix-repair-memodayonly-score.npz)
+
+### R9241 맞은 답을 일치와 충돌로 나눠 재검산했다
+
+일치 256건에서는 내부 단독 211건과 원래 MLP·보고 직접 197건, 충돌 256건에서는 각각 148건과 153건을 맞혔다. 직접 대비 합계 차이는 일치 쪽에서 왔다. 오염 때 내부 단독의 판정 44건이 바뀌었고 정정 후 정상 점수를 모두 복원했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayonly_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9241-prefix-repair-memodayonly-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9241-prefix-repair-memodayonly-verify.npz)
+
+### R9242 관측 이력은 유지하고 새 문항으로 신뢰 규칙을 옮겼다
+
+R9231의 선택과 확률을 R9239의 내부 단독과 꺼짐 및 두 직접 대조에 적용했다. 새 문항과 달리 이력과 변경 지도는 재사용했다. 첫 시험에서 보고를 추가로 읽었던 주 판독기와도 구별해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygatecross_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9242-prefix-repair-memodaygatecross-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9242-prefix-repair-memodaygatecross-policy.npz)
+
+### R9243 가중의 이득은 재현되지 않았고 확인 후 단일 선택은 과거 고수보다 나았다
+
+내부 단독에서 여덟 곳과 아홉 곳의 가중은 각각 단일보다 512건당 −2.771건과 −2.366건이었다. 이력·규정 이중 구간은 [−6.418, 0.538]과 [−5.481, 0.378]이었다. 여덟 곳 단일은 과거 유지보다 +16.300 [7.568, 25.609]이었다. 여덟 곳 가중은 직접들보다 +9.211과 +5.477이지만 두 이중 구간 모두 0을 포함했다. 신호와 후보 조건 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygatecross_score.py) · [실험 정보](../research/results/rtm-autoresearch-9243-prefix-repair-memodaygatecross-score.json) · [원본 배열](../research/results/rtm-autoresearch-9243-prefix-repair-memodaygatecross-score.npz)
+
+### R9244 이력과 규정을 함께 뽑을 때의 수요를 다시 계산했다
+
+각 표본의 총수요로 다시 나눴다. 여덟 곳 가중과 원래 MLP·보고 직접 간 차이의 95% 구간은 이력만 뽑으면 [3.116, 7.819], 규정도 뽑으면 [−9.930, 22.301]이었다. 64개 이력에서 반복한 판정을 서로 독립인 새 규정으로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygatecross_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9244-prefix-repair-memodaygatecross-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9244-prefix-repair-memodaygatecross-verify.npz)

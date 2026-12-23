@@ -17292,6 +17292,94 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9222-동일한-공통-시간이-더해져도-이-판독기의-초당-정답-순위가-유지된다)에서 입력과 검증 범위를 확인한다.
 
+## R9223 관현악단과 숙소의 새 규정을 두 기관에 배정했다
+
+[실험 기록](experience-trust-followup.md#r9223-관현악단과-숙소의-새-규정을-두-기관에-배정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9224 질문의 게이트와 보고의 값 변환을 분리했다
+
+[실험 기록](experience-trust-followup.md#r9224-질문의-게이트와-보고의-값-변환을-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R9225 일곱 판독기를 이전 훈련 자료에만 맞췄다
+
+[실험 기록](experience-trust-followup.md#r9225-일곱-판독기를-이전-훈련-자료에만-맞췄다)에서 입력과 검증 범위를 확인한다.
+
+## R9226 실제 모델 경로와 저장 상태로 계산한 답 위치를 비교했다
+
+[실험 기록](experience-trust-followup.md#r9226-실제-모델-경로와-저장-상태로-계산한-답-위치를-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R9227 외부의 보고를 고정하고 내부의 출처만 바꿨다
+
+[실험 기록](experience-trust-followup.md#r9227-외부의-보고를-고정하고-내부의-출처만-바꿨다)에서 입력과 검증 범위를 확인한다.
+
+## R9228 분리한 게이트가 합산을 앞섰지만 직접 판독을 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r9228-분리한-게이트가-합산을-앞섰지만-직접-판독을-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R9229 두 기관의 충돌과 복원 여부를 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r9229-두-기관의-충돌과-복원-여부를-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9230 같은 SQLite 회신에서 출처 변경 확률을 복원했다
+
+[실험 기록](experience-trust-followup.md#r9230-같은-sqlite-회신에서-출처-변경-확률을-복원했다)에서 입력과 검증 범위를 확인한다.
+
+## R9231 출처 하나를 고르거나 두 점수를 섞는 다섯 전략을 고정했다
+
+[실험 기록](experience-trust-followup.md#r9231-출처-하나를-고르거나-두-점수를-섞는-다섯-전략을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9232 아홉 곳 가중의 작은 개선이 기준에 미달했다
+
+[실험 기록](experience-trust-followup.md#r9232-아홉-곳-가중의-작은-개선이-기준에-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R9233 고정한 규정에서 이력을 다시 뽑아 검산했다
+
+[실험 기록](experience-trust-followup.md#r9233-고정한-규정에서-이력을-다시-뽑아-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9234 두 보고를 한 번에 읽을 때의 시간을 측정했다
+
+[실험 기록](experience-trust-followup.md#r9234-두-보고를-한-번에-읽을-때의-시간을-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9235 정규화 뒤의 결합이 판정을 보존하고 시간을 줄였다
+
+[실험 기록](experience-trust-followup.md#r9235-정규화-뒤의-결합이-판정을-보존하고-시간을-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R9236 시간 절감과 점수 일치를 별도로 검산했다
+
+[실험 기록](experience-trust-followup.md#r9236-시간-절감과-점수-일치를-별도로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9237 신문과 보드게임 카페에서 새 규정으로 재시험했다
+
+[실험 기록](experience-trust-followup.md#r9237-신문과-보드게임-카페에서-새-규정으로-재시험했다)에서 입력과 검증 범위를 확인한다.
+
+## R9238 동결 상태와 일반 입력 진단을 판독 전에 고정했다
+
+[실험 기록](experience-trust-followup.md#r9238-동결-상태와-일반-입력-진단을-판독-전에-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9239 판독기에 보고를 따로 주지 않고 내부 쓰기만 바꿨다
+
+[실험 기록](experience-trust-followup.md#r9239-판독기에-보고를-따로-주지-않고-내부-쓰기만-바꿨다)에서 입력과 검증 범위를 확인한다.
+
+## R9240 내부 단독은 합계가 높았지만 충돌 쌍에서 약했다
+
+[실험 기록](experience-trust-followup.md#r9240-내부-단독은-합계가-높았지만-충돌-쌍에서-약했다)에서 입력과 검증 범위를 확인한다.
+
+## R9241 맞은 답을 일치와 충돌로 나눠 재검산했다
+
+[실험 기록](experience-trust-followup.md#r9241-맞은-답을-일치와-충돌로-나눠-재검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9242 관측 이력은 유지하고 새 문항으로 신뢰 규칙을 옮겼다
+
+[실험 기록](experience-trust-followup.md#r9242-관측-이력은-유지하고-새-문항으로-신뢰-규칙을-옮겼다)에서 입력과 검증 범위를 확인한다.
+
+## R9243 가중의 이득은 재현되지 않았고 확인 후 단일 선택은 과거 고수보다 나았다
+
+[실험 기록](experience-trust-followup.md#r9243-가중의-이득은-재현되지-않았고-확인-후-단일-선택은-과거-고수보다-나았다)에서 입력과 검증 범위를 확인한다.
+
+## R9244 이력과 규정을 함께 뽑을 때의 수요를 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r9244-이력과-규정을-함께-뽑을-때의-수요를-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21910,6 +21998,28 @@ python research/evaluations/rtm_repair_memodayspanfee_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayspanmatch_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayspanmatch_score.py
 python research/evaluations/rtm_repair_memodayspanmatch_verify.py
+python research/evaluations/rtm_repair_memodaygate_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaygate_train.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaygate_fit.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaygate_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaygate_policy.py
+python research/evaluations/rtm_repair_memodaygate_score.py
+python research/evaluations/rtm_repair_memodaygate_verify.py
+python research/evaluations/rtm_repair_memodaysoftgate_data.py
+python research/evaluations/rtm_repair_memodaysoftgate_policy.py
+python research/evaluations/rtm_repair_memodaysoftgate_score.py
+python research/evaluations/rtm_repair_memodaysoftgate_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaymixgate_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaymixgate_score.py
+python research/evaluations/rtm_repair_memodaymixgate_verify.py
+python research/evaluations/rtm_repair_memodayonly_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayonly_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayonly_policy.py
+python research/evaluations/rtm_repair_memodayonly_score.py
+python research/evaluations/rtm_repair_memodayonly_verify.py
+python research/evaluations/rtm_repair_memodaygatecross_policy.py
+python research/evaluations/rtm_repair_memodaygatecross_score.py
+python research/evaluations/rtm_repair_memodaygatecross_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
