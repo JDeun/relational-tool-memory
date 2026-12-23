@@ -15984,18 +15984,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8895-기존-판정-경계와-처리-순서-고정)에서 입력과 검증 범위를 확인한다.
 
-## R8901 보고와 정답을 보기 전 필터 적용 여부 고정
-
-[실험 기록](experience-trust-followup.md#r8901-보고와-정답을-보기-전-필터-적용-여부-고정)에서 입력과 검증 범위를 확인한다.
-
-## R8904 서로 다른 32개 기호 쌍으로 두 업무를 묶었다
-
-[실험 기록](experience-trust-followup.md#r8904-서로-다른-32개-기호-쌍으로-두-업무를-묶었다)에서 입력과 검증 범위를 확인한다.
-
-## R8905 두 업무에서 이전 출처와 경계를 유지했다
-
-[실험 기록](experience-trust-followup.md#r8905-두-업무에서-이전-출처와-경계를-유지했다)에서 입력과 검증 범위를 확인한다.
-
 ## R8896 Qwen의 캐시 필터와 반전 및 실측
 
 [실험 기록](experience-trust-followup.md#r8896-qwen의-캐시-필터와-반전-및-실측)에서 입력과 검증 범위를 확인한다.
@@ -16016,6 +16004,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8900-저장-위치와-실제-요청-판정을-별도로-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R8901 보고와 정답을 보기 전 필터 적용 여부 고정
+
+[실험 기록](experience-trust-followup.md#r8901-보고와-정답을-보기-전-필터-적용-여부-고정)에서 입력과 검증 범위를 확인한다.
+
 ## R8902 출처가 맞는 비율만으로 필터 이득을 보장하지 못했다
 
 [실험 기록](experience-trust-followup.md#r8902-출처가-맞는-비율만으로-필터-이득을-보장하지-못했다)에서 입력과 검증 범위를 확인한다.
@@ -16024,13 +16016,13 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8903-오류-위치에-따른-양끝을-독립-계산했다)에서 입력과 검증 범위를 확인한다.
 
-## R8911 첫 요청 뒤에도 두 모델에서 시간이 더 들었다
+## R8904 서로 다른 32개 기호 쌍으로 두 업무를 묶었다
 
-[실험 기록](experience-trust-followup.md#r8911-첫-요청-뒤에도-두-모델에서-시간이-더-들었다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r8904-서로-다른-32개-기호-쌍으로-두-업무를-묶었다)에서 입력과 검증 범위를 확인한다.
 
-## R8912 실측 구간을 함께 재표집해 정답당 비용을 검산했다
+## R8905 두 업무에서 이전 출처와 경계를 유지했다
 
-[실험 기록](experience-trust-followup.md#r8912-실측-구간을-함께-재표집해-정답당-비용을-검산했다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r8905-두-업무에서-이전-출처와-경계를-유지했다)에서 입력과 검증 범위를 확인한다.
 
 ## R8906 Qwen에서 두 관계를 함께 쓴 기록
 
@@ -16043,6 +16035,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R8908 두 업무 판정과 주소를 고정했다
 
 [실험 기록](experience-trust-followup.md#r8908-두-업무-판정과-주소를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8909 두 위치를 정확히 읽어도 다른 업무의 답이 바뀌었다
+
+[실험 기록](experience-trust-followup.md#r8909-두-위치를-정확히-읽어도-다른-업무의-답이-바뀌었다)에서 입력과 검증 범위를 확인한다.
+
+## R8910 한쪽을 고칠 때의 간섭과 복원 검산
+
+[실험 기록](experience-trust-followup.md#r8910-한쪽을-고칠-때의-간섭과-복원-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8911 첫 요청 뒤에도 두 모델에서 시간이 더 들었다
+
+[실험 기록](experience-trust-followup.md#r8911-첫-요청-뒤에도-두-모델에서-시간이-더-들었다)에서 입력과 검증 범위를 확인한다.
+
+## R8912 실측 구간을 함께 재표집해 정답당 비용을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8912-실측-구간을-함께-재표집해-정답당-비용을-검산했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -20335,21 +20343,23 @@ python research/evaluations/rtm_repair_memodayblankreport_score.py
 python research/evaluations/rtm_repair_memodayblankreport_verify.py
 python research/evaluations/rtm_repair_memodayvalve_data.py
 python research/evaluations/rtm_repair_memodayvalve_extra.py
-python research/evaluations/rtm_repair_memodayvalvebound_policy.py
-python research/evaluations/rtm_repair_memodaytwoslot_data.py
-python research/evaluations/rtm_repair_memodaytwoslot_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayvalve_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYVALVE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayvalve_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYVALVE_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodayvalve_policy.py
 python research/evaluations/rtm_repair_memodayvalve_score.py
 python research/evaluations/rtm_repair_memodayvalve_verify.py
+python research/evaluations/rtm_repair_memodayvalvebound_policy.py
 python research/evaluations/rtm_repair_memodayvalvebound_score.py
 python research/evaluations/rtm_repair_memodayvalvebound_verify.py
-python research/evaluations/rtm_repair_memodayreusecost_score.py
-python research/evaluations/rtm_repair_memodayreusecost_verify.py
+python research/evaluations/rtm_repair_memodaytwoslot_data.py
+python research/evaluations/rtm_repair_memodaytwoslot_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaytwoslot_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYTWOSLOT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaytwoslot_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYTWOSLOT_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaytwoslot_policy.py
+python research/evaluations/rtm_repair_memodaytwoslot_score.py
+python research/evaluations/rtm_repair_memodaytwoslot_verify.py
+python research/evaluations/rtm_repair_memodayreusecost_score.py
+python research/evaluations/rtm_repair_memodayreusecost_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
