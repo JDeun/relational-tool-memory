@@ -59065,3 +59065,21 @@ R8387 채점 전에 동일한 이력과 동결된 예측을 쓰는 별도 분석
 현재 가장 유력한 답을 고정하고 두 번째 응답별 예측에서 그 답보다 더 유력한 답의 확률 차이를 계산한다. 모든 후보 응답의 차이를 질문 선택기가 아는 응답 확률로 가중하고 네 상품을 평균한다. 이 점수가 큰 순서로 검증한다. 아직 실제 두 번째 답은 없다. 미래의 가능한 네 응답에 대한 모델 계산 비용이 있는 방법이다. 조회 비용을 통제하며 단순 불확실성보다 계산이 싸다고 가정하지 않는다.
 
 대조는 첫 예측의 평균 최고 확률이 낮은 순서, 가치 역순, 무작위 배정의 기대, 각자 같은 가치 기준을 쓰는 외부 쓰기·학습 직접·공동 유지 베이즈다. 동률은 이력 번호순이다. 내부 방식은 같은 내부 모형의 두 번째 답 반영 여부만 바꾼다. 직접 대조는 각자 자기 답을 사용한다. 네 묶음과 네 상품의 평균 정확도를 비교한다. 이력별 짝지은 복원추출 4,096회(838904)마다 배정과 직접 최고를 다시 계산한다. 두 모델 모두 내부 대조 각각에 2%p 이상 앞서고 차이의 95% 구간 하한이 양수여야 개선이다. 같은 기준을 직접 최고에도 요구해야 내부 고유 이득이다. 무작위보다 좋지만 불확실성 대비 차이는 작을 수 있다. 외부 질문 선택기를 포함한 자원 배정 시험이며 모델이 확인을 스스로 실행하는 능력은 평가하지 않는다.
+
+### R8384 Qwen에서 두 응답으로 예외 상태를 갱신했다
+
+계정당 21개 분기와 네 상품에서 모델 출력을 고정했다. 33,661개 파라미터의 내부·외부 쓰기와 897개 파라미터의 직접 판독을 같은 1,024회 일정으로 학습했다. 정정한 상태의 로짓은 원래와 최대 0.000030 차이였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8384-prefix-repair-memodaypair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8384-prefix-repair-memodaypair-qwen.npz)
+
+### R8385 Gemma에서 같은 순서로 공급사와 예외 상태를 갱신했다
+
+내부·외부 학습 파라미터 수는 각각 50,045개였다. 두 위치의 개입을 별도로 검증했다. 각 120회에서 실제 모델 실행과 재계산 간 로짓 차이는 0.000026 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypair_run.py) · [실험 정보](../research/results/rtm-autoresearch-8385-prefix-repair-memodaypair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8385-prefix-repair-memodaypair-gemma.npz)
+
+### R8386 가능한 두 응답의 16가지 조합을 고정했다
+
+첫 응답 전과 첫 응답만 있는 경우까지 합쳐 계정마다 21개 분기를 고정했다. 확인할 상품을 정한 외부 계산은 모든 비교가 공유했다. 아직 두 질문에 대한 실제 시험 응답은 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8386-prefix-repair-memodaypair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8386-prefix-repair-memodaypair-policy.npz)
