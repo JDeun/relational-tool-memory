@@ -62018,3 +62018,15 @@ R8758에서 변경 또는 불일치 우선이 3개 더 많은 출처를 맞혔�
 다섯 가지 불일치 개수 조합을 두 집단에서 각각 고려한다. 모순, 버전이 바뀐 일치, 기존 버전의 일치에 대한 확인 배분을 정확한 분수로 저장한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayriskorder_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8760-prefix-repair-memodayriskorder-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8760-prefix-repair-memodayriskorder-policy.npz)
+
+### R8761 버전 표시와 불일치만으로 조회 가치를 비교
+
+실제 변경 가능성이 약 34.22%인 지점에서 불일치만 먼저 확인하는 방법과 버전 표시·불일치를 같은 순위로 보는 방법의 기댓값이 같다. 세 단계로 정렬하면 두 방법보다 기대 정답이 낮은 조건이 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayriskorder_score.py) · [실험 정보](../research/results/rtm-autoresearch-8761-prefix-repair-memodayriskorder-score.json) · [원본 배열](../research/results/rtm-autoresearch-8761-prefix-repair-memodayriskorder-score.npz)
+
+### R8762 256개 불일치 조합을 독립 열거해 분수 계산 검산
+
+12개 조건 중 3개에서 기존 판단보다 오류율이 높은 재조회를 건너뛰면 조회를 줄이면서 기대 정답도 늘었다. [새 과제 결과와 제한](../docs/locker-transfer.md)에 식과 수치를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayriskorder_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8762-prefix-repair-memodayriskorder-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8762-prefix-repair-memodayriskorder-verify.npz)
