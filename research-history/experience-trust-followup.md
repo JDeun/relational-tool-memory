@@ -63554,3 +63554,27 @@ R8948의 문장과 출처·가중치, 판독기를 재사용한다. 각 질문�
 이전 판정이 없는 새 보고에서 동일한 검사를 재사용했다. 같은 규칙에서 내부와 직접의 출처와 종료 여부, 판정이 일치하는지 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaynewexit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8952-prefix-repair-memodaynewexit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8952-prefix-repair-memodaynewexit-policy.npz)
+
+### R8953 조기 종료가 두 업무에서 정답당 에너지를 줄였다
+
+한 보고 내부에서 조기 종료를 켜면 Qwen 186→192건, Gemma 193→197건이다. 두 모델 모두 절반 지점에서 각각 100건과 87건을 마쳤다. 잘못된 출처를 고른 경우에도 각각 20건과 17건을 일찍 끝냈다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynewexit_score.py) · [실험 정보](../research/results/rtm-autoresearch-8953-prefix-repair-memodaynewexit-score.json) · [원본 배열](../research/results/rtm-autoresearch-8953-prefix-repair-memodaynewexit-score.npz)
+
+### R8954 같은 조기 종료를 적용한 직접 방식과 내부 방식은 새 업무에서도 판정이 일치했다
+
+기존 내부 방식 대비 초당 정답은 18.3%, 18.8% 늘었다. 두 모델 모두 같은 조기 종료 직접에 대한 비용 우위는 없었다. 32개 질문을 재표집한 정답 수 차이 구간은 0∼13건과 −4∼12건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynewexit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8954-prefix-repair-memodaynewexit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8954-prefix-repair-memodaynewexit-verify.npz)
+
+### R8955 각 질문에 확인한 사례 두 개씩을 더했다
+
+평가 문장 512개와 다른 문장으로 질문마다 긍정과 부정 사례를 하나씩 만들었다. 어느 보고가 해당 질문의 답을 정하는지 알려 주는 정보는 추가하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairedhint_data.py) · [실험 정보](../research/results/rtm-autoresearch-8955-prefix-repair-memodaypairedhint-data.json) · [원본 배열](../research/results/rtm-autoresearch-8955-prefix-repair-memodaypairedhint-data.npz)
+
+### R8956 기존 출처와 가중치를 유지하고 일곱 경로 순서를 고정했다
+
+사례를 쓰는 다섯 경로에는 같은 참조 자료를 준비한다. 나머지 두 경로는 한 보고를 처리하고 조기 종료 여부만 다르다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairedhint_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8956-prefix-repair-memodaypairedhint-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8956-prefix-repair-memodaypairedhint-extra.npz)
