@@ -60113,3 +60113,15 @@ Qwen3.5-0.8B-Base, Gemma 4 E2B를 동결한다. 마지막 MLP 입력을 훈련 �
 내부·외부·직접 경로의 8일 점수와 두 종류의 게이트로부터 후보를 그대로 택하는 대조, 훈련 문장만으로 맞춘 릿지 대조 넷, 쓰기 끔 및 두 기억 제거와 반반 혼합의 예측을 모두 고정했다. 릿지와 별도 이진 게이트의 훈련 신호는 두 후보와 훈련 정답의 일치에서 얻었다. 시험 시 주문별 공급사를 고르는 계산은 모든 방식에서 공통이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycontext_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8522-prefix-repair-memodaycontext-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8522-prefix-repair-memodaycontext-policy.npz)
+
+### R8523 두 후보를 알아도 적용 지역을 바꾸지 못한 경우
+
+[정책 반전 결과](../docs/policy-reversals.md)에서 내부 쓰기 전체 정답률은 Qwen 49.146%, Gemma 55.310%였다. 같은 대상에 대해 약정 유지와 일반 일정으로 바뀐 두 답을 모두 맞힌 비율은 각각 7.340%, 13.338%였다. 쌍 정답률에서 최강 직접 대조와의 차이는 −0.993%p, −1.953%p였다. 두 기억 중 하나를 지우는 대조보다 높았지만 고유 이득 기준은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontext_score.py) · [실험 정보](../research/results/rtm-autoresearch-8523-prefix-repair-memodaycontext-score.json) · [원본 배열](../research/results/rtm-autoresearch-8523-prefix-repair-memodaycontext-score.npz)
+
+### R8524 독립 검산과 오기록 정정
+
+[별도 계산](../research/evaluations/rtm_repair_memodaycontext_recount.py)으로 모든 방법의 전체와 정책 반전 쌍 정답률을 대조했다. 응답 정정 후 모델·초기값별 8,192개 전부의 코드와 점수가 정확히 복원됐다. 일반 문장에서 쓰기를 끄면 변화가 없었지만 강제 적용하면 최상위 토큰이 Qwen 68.3%, Gemma 27.5% 바뀌었다. 278개 테스트와 R8446~8524의 55단계 재계산 및 동결 모델 원본 24단계 확인을 마치고 전체 1,646쌍과 참조 해시를 검증했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontext_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8524-prefix-repair-memodaycontext-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8524-prefix-repair-memodaycontext-verify.npz)
