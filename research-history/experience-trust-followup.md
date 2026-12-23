@@ -63794,3 +63794,21 @@ SQL 이력 조회 직전부터 마지막 판정과 장치 동기화까지의 경
 출처 확률과 조회 계획은 건네지 않는다. 실제 요청에서 관측을 토대로 각각 계산해야 한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayservice_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8981-prefix-repair-memodayservice-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8981-prefix-repair-memodayservice-extra.npz)
+
+### R8982 Qwen이 새 혼합 환경에서 조회부터 판독까지 2,048건을 처리했다
+
+세 번의 진단과 32개 답을 한 구간으로 묶었다. 경과 시간, 첫 답, 조회와 선택 시간, 프로세스 CPU 시간, 토큰, GPU 추가 할당과 에너지를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayservice_run.py) · [실험 정보](../research/results/rtm-autoresearch-8982-prefix-repair-memodayservice-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8982-prefix-repair-memodayservice-qwen.npz)
+
+### R8983 Gemma도 같은 SQL 환경과 실행 순서에서 측정했다
+
+네 경로가 16묶음의 실제 진단 결과를 각자 다시 읽었다. GPU 경합을 피하기 위해 Qwen 종료 후 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayservice_run.py) · [실험 정보](../research/results/rtm-autoresearch-8983-prefix-repair-memodayservice-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8983-prefix-repair-memodayservice-gemma.npz)
+
+### R8984 SQL 관측과 직접 계산을 재현하고 모든 판정을 고정했다
+
+전체 환경 단위의 별도 코드로 과거 이력과 변경 여부, 조회 순서와 응답, 분석식 확률을 대조했다. 같은 모듈의 내부와 외부 실행은 두 백본 각각에서 출처 확률, 토큰 수, 조기 종료, 답이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayservice_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8984-prefix-repair-memodayservice-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8984-prefix-repair-memodayservice-policy.npz)
