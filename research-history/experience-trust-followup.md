@@ -61909,3 +61909,15 @@ R8748에서 출처 쓰기는 모든 질문의 점수를 바꿨지만 날짜를 �
 두 출처의 점수 차이는 FP64에서 계산한다. 후보를 제한할 때는 순서를 지워 읽기에 출처와 날짜의 대응이 노출되지 않게 했다. 기존 관측의 보조 분석이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaydifference_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8750-prefix-repair-memodaydifference-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8750-prefix-repair-memodaydifference-policy.npz)
+
+### R8751 후보를 두 개로 한정할 때만 양쪽 출처의 차이 읽기 개선
+
+Qwen은 188건에서 244건, Gemma는 188건에서 236건으로 개선했다. 같은 조건의 명시적 대조는 247·229건이었다. 여덟 날짜에서 Gemma는 188건에서 174건으로 낮아졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydifference_score.py) · [실험 정보](../research/results/rtm-autoresearch-8751-prefix-repair-memodaydifference-score.json) · [원본 배열](../research/results/rtm-autoresearch-8751-prefix-repair-memodaydifference-score.npz)
+
+### R8752 문형 재표집과 부호·동점 규칙 독립 확인
+
+두 날짜에서 사전 개선 및 지시 일치 기준은 두 모델 모두 통과했다. 원점수 재사용이며 두 출처를 각각 처리해야 해 계산 절감 근거로는 사용할 수 없다. 직접 인덱스 248건은 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydifference_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8752-prefix-repair-memodaydifference-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8752-prefix-repair-memodaydifference-verify.npz)
