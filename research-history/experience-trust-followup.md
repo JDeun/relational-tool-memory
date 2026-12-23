@@ -64706,3 +64706,21 @@ R9084에서는 실제 담당이 바뀔 사전 확률이 절반이라, 무관한 
 비교는 그룹마다 한 번만 검사해 항상 공유, 한 번씩 검사하되 해당 사이트만 수정, 처음 변경을 만났을 때 같은 그룹 두 번째 확인을 한 번만 추가해 두 번 모두 변했으면 기존·이후 확인을 모두 공유하고 다르면 전부 개별 수정, 무검사 과거 유지다. 단순 재확인은 마지막 한 회만 남았다면 개별 수정하며, 정확히 한 그룹만 두 번 검사한다. 동적 정책과 같은 관측·결정의 s f 직접 계산과 쓰기 제거도 비교한다. 한 그룹당 한 번의 검사만으로는 두 가설이 동일한 관측 분포를 가진다는 것을 수식과 짝 자료로 확인한다.
 
 주 예측은 p=1/4에서 두 원인을 같은 가중치로 합친 적응형 정책의 사이트 오분류가 항상 공유와 개별 수정 두 가지보다 각각 평균 2개 이상 적고, 내부 정답도 각각 8건 이상 높으며 모든 짝 95% 구간 하한이 양수인 것이다. 단순 재확인 대비 강한 우위는 평균 0.5개 이상 적은 오분류와 구간 하한 양수를, 내부 고유 우위는 같은 적응형 직접 계산 및 제거 대비 각각 정답 8건 이상과 양수 하한을 요구한다. 난수 909505로 환경 256개를 4,096회 짝 재표집한다. 이동 조건과 실제 검사 배분, 원인별 손실은 별도 공개한다.
+
+### R9092 그룹 하나당 한 곳을 볼 때 함께 바뀐 환경과 독립 환경이 같게 보이도록 고정했다
+
+과거 지문이 같은 8개 사이트에서 첫 사이트의 현재 응답을 양쪽 환경이 공유한다. 다른 사이트는 한쪽에서는 모두 같이, 다른 쪽에서는 독립적으로 바뀐다. 같은 임의 수를 1/4, 1/8, 3/8의 변경률에 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydoublecheck_data.py) · [실험 정보](../research/results/rtm-autoresearch-9092-prefix-repair-memodaydoublecheck-data.json) · [원본 배열](../research/results/rtm-autoresearch-9092-prefix-repair-memodaydoublecheck-data.npz)
+
+### R9093 유한한 8회 검사 예산에서 기대 오분류를 최소화하는 검사 순서를 계산했다
+
+일치하는 관측 수와 변화 방향으로 상태 434개를 만들었다. 각 그룹에서 상반된 응답을 보는 순간 독립 상태로 확정한다. 사전 가정하의 최적 기대 오류는 64개 중 8.612개였다. 계산은 유리수로 수행했고 저장할 때만 실수로 바꿨다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydoublecheck_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9093-prefix-repair-memodaydoublecheck-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9093-prefix-repair-memodaydoublecheck-fit.npz)
+
+### R9094 같은 진단 입력으로 8번씩 확인하며 첫 변화 이후의 대응을 비교했다
+
+동적 계획, 무조건 공유, 개별 수정, 최초 변화 한 번만 재확인하는 방식의 실제 SQLite 응답과 결정 배열을 동결했다. 점검을 위해서는 같은 그룹의 서로 다른 사이트를 선택한다. 과거만 쓰는 대조에는 현재 조회를 하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydoublecheck_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9094-prefix-repair-memodaydoublecheck-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9094-prefix-repair-memodaydoublecheck-policy.npz)

@@ -16752,6 +16752,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9087-새-중간-코드와-두-기관의-관측-기록을-배치했다)에서 입력과 검증 범위를 확인한다.
 
+## R9092 그룹 하나당 한 곳을 볼 때 함께 바뀐 환경과 독립 환경이 같게 보이도록 고정했다
+
+[실험 기록](experience-trust-followup.md#r9092-그룹-하나당-한-곳을-볼-때-함께-바뀐-환경과-독립-환경이-같게-보이도록-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9093 유한한 8회 검사 예산에서 기대 오분류를 최소화하는 검사 순서를 계산했다
+
+[실험 기록](experience-trust-followup.md#r9093-유한한-8회-검사-예산에서-기대-오분류를-최소화하는-검사-순서를-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9094 같은 진단 입력으로 8번씩 확인하며 첫 변화 이후의 대응을 비교했다
+
+[실험 기록](experience-trust-followup.md#r9094-같은-진단-입력으로-8번씩-확인하며-첫-변화-이후의-대응을-비교했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21235,6 +21247,9 @@ python research/evaluations/rtm_repair_memodaytenantflip_score.py
 python research/evaluations/rtm_repair_memodaytenantflip_verify.py
 python research/evaluations/rtm_repair_memodaygradwrite_data.py
 python research/evaluations/rtm_repair_memodaygradwrite_extra.py
+python research/evaluations/rtm_repair_memodaydoublecheck_data.py
+python research/evaluations/rtm_repair_memodaydoublecheck_fit.py
+python research/evaluations/rtm_repair_memodaydoublecheck_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
