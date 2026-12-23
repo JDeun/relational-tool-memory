@@ -60043,3 +60043,21 @@ R8509에서는 최신 응답 확률 추정이 좋아져도 대부분 같은 답�
 세 정책이 시점 순서대로 독립적으로 조회했다. 교대와 연속 일치도 각자 받은 응답으로 신뢰도를 계산했다. 같은 시점에 같은 도구를 고르면 응답이 같고 각 방법이 그 응답을 얻는 비용을 별도로 지불한다. 합성 SQL 실행 횟수와 미래 응답의 격리, 원본의 무손실 복원 및 정책별 입력 분리를 검사했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayroute_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8512-prefix-repair-memodayroute-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8512-prefix-repair-memodayroute-extra.npz)
+
+### R8513 Qwen 3개 분기의 원본 기록과 복원 검사
+
+각 선택 정책이 얻은 응답과 신뢰도만 분리해 같은 동결 모델에 제공했다. 교대와 연속 일치 경로의 원본은 첫 경로와 달라진 바이트를 가역적으로 저장했다. 세 경로를 복원한 후 모든 배열의 자료형·형상·바이트를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroute_run.py) · [실험 정보](../research/results/rtm-autoresearch-8513-prefix-repair-memodayroute-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8513-prefix-repair-memodayroute-qwen.npz)
+
+### R8514 Gemma에서 같은 도구 선택과 기억 쓰기 평가
+
+같은 세 분기에서 각각 초기값 세 개를 평가했다. 실제 내부·외부 판독 표본, 순환 상태, 혼합 코드, 앞부분 및 정정 후 출력을 저장하고 원격과 로컬의 해시를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroute_run.py) · [실험 정보](../research/results/rtm-autoresearch-8514-prefix-repair-memodayroute-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8514-prefix-repair-memodayroute-gemma.npz)
+
+### R8515 세 분기 전체 예측 동결
+
+각 도구 선택 정책의 36가지 판독을 한꺼번에 고정했다. 신뢰도 계산은 도구별로 과거값을 반환할 확률을 반대로 적용했다. 정정 대조와 시험 법칙 계산에서도 실제 조회한 도구를 유지한다. 채점 뒤 도구 상태 전환 직후와 1~3회, 그 이후를 구분하는 보조 분석은 판정 조건에 넣지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8515-prefix-repair-memodayroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8515-prefix-repair-memodayroute-policy.npz)
