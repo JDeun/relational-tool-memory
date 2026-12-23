@@ -63184,3 +63184,21 @@ Qwen 종료 후 같은 장치와 같은 순서표에서 별도로 실행했다. 
 같은 구간의 다섯 경로 중 직접과 필터 내부의 결과를 짝지었다. 두 모델 모두 4,096회 재표집 결과와 손익분기점 검산이 일치했다. 정답당 GPU 에너지 차이는 각각 +1.229 J와 +1.234 J였다. 시간 및 효율 기준은 두 모델 모두 미달했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreusecost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8912-prefix-repair-memodayreusecost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8912-prefix-repair-memodayreusecost-verify.npz)
+
+### R8906 Qwen에서 두 관계를 함께 쓴 기록
+
+상품·스포츠에서 각자 두 기호 중 하나를 가리키는 네 조합, 입력 명시·외부·주소 반전·중립 및 재작성 세 경로의 값을 보존했다. 모든 지시에서 두 업무의 질문을 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwoslot_run.py) · [실험 정보](../research/results/rtm-autoresearch-8906-prefix-repair-memodaytwoslot-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8906-prefix-repair-memodaytwoslot-qwen.npz)
+
+### R8907 Gemma에서 두 관계를 함께 쓴 기록
+
+Qwen이 끝나고 같은 장치에서 실행했다. 기호·저장 위치의 값과 유사도, 실제 가림 방향과 출력 로짓, 산수 응답을 저장했다. 경로를 묶어 측정했으므로 개별 비용을 주장하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwoslot_run.py) · [실험 정보](../research/results/rtm-autoresearch-8907-prefix-repair-memodaytwoslot-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8907-prefix-repair-memodaytwoslot-gemma.npz)
+
+### R8908 두 업무 판정과 주소를 고정했다
+
+관측으로 선택한 출처의 정답과 비교하기 전에 양방향 지시와 간섭 대조의 답을 고정했다. 경로별 이전 경계와 공통 내부 경계를 모두 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwoslot_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8908-prefix-repair-memodaytwoslot-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8908-prefix-repair-memodaytwoslot-policy.npz)
