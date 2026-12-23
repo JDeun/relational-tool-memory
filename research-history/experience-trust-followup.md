@@ -59779,3 +59779,21 @@ R8454와 R8466을 고정했다. 같은 이력에 대한 실모델 표본과 정�
 사전에 계획한 세 방식이 각각 2,048건을 조회했다. 같은 시점의 네 주문 중 한 건만 확인했고 각 방식에서 선택되지 않은 행은 −1이다. 예상 이득과 불확실성 기준은 1,186건에서 같은 주문을 골랐다. 추가 응답은 해당 주문의 현재 판독에서만 사용한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaythird_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8477-prefix-repair-memodaythird-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8477-prefix-repair-memodaythird-extra.npz)
+
+### R8478 Qwen에서 세 번째 실제 응답을 관계 기억에 적용했다
+
+세 번째 응답이 있는 주문의 공급사 가중치와 예외 상태를 추가로 갱신했다. 기존 두 응답으로 얻은 주문 간 상태를 공통으로 썼다. 실제 내부와 외부 쓰기 표본은 예상 이득 배정으로 추가 조회한 주문 120건에서 채집했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythird_run.py) · [실험 정보](../research/results/rtm-autoresearch-8478-prefix-repair-memodaythird-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8478-prefix-repair-memodaythird-qwen.npz)
+
+### R8479 Gemma에서도 두 응답과 세 응답의 내부 갱신을 따로 저장했다
+
+세 시드와 각 판독 경로에서 같은 추가 응답을 사용했다. 추가 확인이 없는 행은 두 응답만 받은 원본으로 유지했다. 학습 가중치를 고정했고 두 모델 모두 내부 개별 경험과 관계의 중간 값이 독립 재계산과 0.0000003 이내로 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythird_run.py) · [실험 정보](../research/results/rtm-autoresearch-8479-prefix-repair-memodaythird-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8479-prefix-repair-memodaythird-gemma.npz)
+
+### R8480 읽은 정보를 맞춘 23개 예측을 고정했다
+
+세 배정 방식과 추가 조회 없는 방식을 각 경로에서 계산했다. 같은 예산의 두 직접 확률 계산도 추가 응답을 현재 주문에서만 사용한다. 정정 시험은 조회 기록을 고정한 상태에서 잘못 들어간 이전 배송일과 그로부터 계산한 신호를 수정하는 시험이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythird_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8480-prefix-repair-memodaythird-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8480-prefix-repair-memodaythird-policy.npz)
