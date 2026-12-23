@@ -2452,4 +2452,5 @@ PINS: dict[int, str] = {
     8389: "02d04e25cfeaab9e1e9a76b76abfafd3acbccf49d8ca8a1bc538049576848f78",
     8390: "4a64f8c9abdbe014f6deeead6c8cefbaf8d76afe04e621d327fe9d372d4acca9",
     8391: "abfb129a1c6e92678adaefee94e94b3270208f44e04e3b49fb69fda72543e009",
+    8392: "76df5f7c9eea07bed16138fe77e5fa90b56b65cb21f6a7a47a8845f86112c814",
 }

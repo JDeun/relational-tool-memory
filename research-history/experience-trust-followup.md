@@ -59121,3 +59121,9 @@ R8384·8385의 세 판독과 모든 가중치를 동결한다. 추가 학습·�
 이력별로 한 미래씩만 보는 네 묶음에서 추가 확인 후보 256건을 매번 다시 선별했다. 가치 기준과 불확실성 기준의 공통 선택은 148~165건이었다. 무작위보다 앞서도 내부 쓰기 자체의 고유 이득은 없었다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8391-prefix-repair-memodaycost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8391-prefix-repair-memodaycost-verify.npz)
+
+### R8392 동결한 어댑터를 위한 독립 이력을 만들었다
+
+같은 확인 방식에서 새 이력 4,096개를 만들었다. 공개 자료와 질문 번호만 지정했다. 이전 R8384·8385의 저장된 파라미터로 내부·외부 상태와 직접 판독 로짓을 CPU에서 표본 재계산했다. 별도 훈련 자료는 만들지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhold_data.py) · [실험 정보](../research/results/rtm-autoresearch-8392-prefix-repair-memodayhold-data.json) · [원본 배열](../research/results/rtm-autoresearch-8392-prefix-repair-memodayhold-data.npz)
