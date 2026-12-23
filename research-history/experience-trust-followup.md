@@ -64184,3 +64184,21 @@ GB10에서 Qwen과 Gemma를 차례로 측정한다. 모델마다 다음 다섯 �
 출처와 조기 종료가 같은 두 방식의 시간을 비교한다. 각 실행에서 읽은 두 기록과 세 진단으로 직접 계산하거나 이미 학습한 계수를 적용한다. 측정 전에 정답을 제공하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrate_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9025-prefix-repair-memodayrate-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9025-prefix-repair-memodayrate-extra.npz)
+
+### R9026 Qwen에서 사례와 SQL을 포함한 다섯 경로를 순차 측정했다
+
+각 경로에서 1,024건씩 실행했다. 추가 보정을 사용하는 네 경로는 8행씩 별도로 사례를 준비했다. 각 환경에서 같은 요청 순서를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrate_run.py) · [실험 정보](../research/results/rtm-autoresearch-9026-prefix-repair-memodayrate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9026-prefix-repair-memodayrate-qwen.npz)
+
+### R9027 Gemma의 측정 중 외부 GPU 사용이 겹쳐 시간과 에너지 판정을 보류했다
+
+모듈 누락으로 측정 전에 중단된 시도는 결과가 없다. 같은 커밋의 런타임과 기존 MCP 경로를 갖춘 뒤 Gemma만 별도 잠금으로 실행했다. 완료된 Qwen 원본을 그대로 사용했다. 채점 전 점검에서 Gemma 작업은 23시 24분 59초부터 27분 51초까지 진행됐고 26분 52초부터 별도 vLLM 프로세스가 시작됐음을 확인했다. KST 기준이다. 함께 실행된 구간의 부하가 경로마다 다를 수 있다. 원본과 사전 수식의 결과는 남기고 이 실행의 비용으로 Gemma 성능을 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrate_run.py) · [실험 정보](../research/results/rtm-autoresearch-9027-prefix-repair-memodayrate-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9027-prefix-repair-memodayrate-gemma.npz)
+
+### R9028 같은 진단과 출처 및 배치별 종료 결정을 채점 전에 대조했다
+
+SQL 응답과 분석식 확률을 다시 계산했다. 후단 보정과 쓰기 제거 점수, 중간 종료와 요청별 지연, 단계별 시간 합의 일관성을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9028-prefix-repair-memodayrate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9028-prefix-repair-memodayrate-policy.npz)
