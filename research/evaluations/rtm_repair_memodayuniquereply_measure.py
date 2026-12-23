@@ -72,7 +72,7 @@ def measure(bank):
     out.update(
         probe=np.empty((*shape, 32), np.int8), sign=np.empty((*shape, 32), np.int8)
     )
-    first = np.zeros((128, 6, 3, 42), np.int8)
+    first = np.zeros((128, 6, 3, 32), np.int8)
     order = np.empty((128, 8), np.int64)
     conn = sqlite3.connect(":memory:")
     route = bank["route"]
