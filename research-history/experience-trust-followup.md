@@ -67707,3 +67707,69 @@ R9472의 보수적 가중치는 균등 사전분포보다 3 대 1 브라이어 �
 - R9470의 관측과 여섯 출처 추정 방식, R9460의 고정 점수를 사용한다. 동적 계획의 실제 조회는 같다. 이력과 모든 오류 조건에서 정정·철회 후 같은 쓰기와 같은 판정을 확인한다. 3 대 1 조건의 평균을 주 비교로, 중간·완전 공유·완전 독립을 보조로 둔다. 가중치 변화량, 여덟 등분 뒤 다른 비율의 주소 수, 내부 쓰기·블록 직후 이동·두 최종 로짓 혼합·직접 x 각각의 최종 판정 변경 수와 순증을 구한다. 추가 GPU 실행 비용이나 속도 이득을 추산하지 않는다.
 - 보수 가중의 내부 답변이 균등과 과거 전부 사용, 독립 가정 각각보다 512건당 평균 1건 이상 많고 95% 하한이 양수여야 확률 개선이 답변 개선으로 이어졌다고 본다. 두 모델에 각각 적용한다. 시드 947501로 이력 1,024개와 상황 16개를 짝지어 4,096회 재표집한다. 내부 결합 자체의 고유 이득은 R9462 판정을 그대로 둔다.
 - 출처 비율만 조절해서 도달할 수 있는 상한도 구한다. 모든 주소에서 아홉 비율 중 가장 유리한 값으로 바꾸더라도, 현재 균등 정책과 판정이 달라질 수 있는 문항 수가 충분한지 확인한다. 실제 정답을 보고 최적을 고른 값은 도달 가능성의 상한으로만 쓴다.
+
+### R9463 과거와 현재의 오류 공유 확률을 분리한 이력
+
+[계획](https://github.com/JDeun/relational-tool-memory/commit/38e2268bbab6634dd6037c89fb070cef1bb3b3b0)에 따라 과거에 임의 주소의 복사본 두 개를 관측한 32회 기록과 새 이력 512개를 만들었다. 과거 복사 확률은 1/8 또는 7/8이다. 반전, 중간값, 완전 공유, 완전 독립과 유지 조건이 현재의 첫 응답을 공유한다. [생성과 조회 코드 및 이력](https://github.com/JDeun/relational-tool-memory/commit/244299933d09d9372ca7edd56fe160083ad6a00f)을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyprior_data.py) · [실험 정보](../research/results/rtm-autoresearch-9463-prefix-repair-memodaycopyprior-data.json) · [원본 배열](../research/results/rtm-autoresearch-9463-prefix-repair-memodaycopyprior-data.npz)
+
+### R9464 현재 여덟 응답에 다섯 판독기를 적용
+
+동적 계획에서 같은 실제 조회로 현재 신뢰도를 계산하고 원본 정정·철회에서 다시 실행했다. [오염 결과와 예측](https://github.com/JDeun/relational-tool-memory/commit/4990997da4bd23d9fffb203464094275db49c660)을 채점 전에 고정했다. 여덟 조회와 기존 동적 계획의 평균은 21.54µs, 다섯 판독기의 추가 계산 합계 평균은 24.84µs였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyprior_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9464-prefix-repair-memodaycopyprior-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9464-prefix-repair-memodaycopyprior-measure.npz)
+
+### R9465 과거 불일치 기록으로 오류 공유 성향을 추정
+
+관측된 과거 응답 쌍의 불일치 빈도를 이용해 두 복사 성향의 확률을 구했다. 균등, 과거 전부, 과거 절반 방식은 현재 여덟 응답을 본 뒤 오류 공유 성향과 실제 규칙 변화의 가능성을 함께 갱신한다. 실행 시점의 확률과 판단을 현재의 숨겨진 복사율이나 정답 없이 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyprior_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9465-prefix-repair-memodaycopyprior-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9465-prefix-repair-memodaycopyprior-policy.npz)
+
+### R9466 유지와 반전의 혼합은 개선되고 전이 기준은 미달
+
+유지 3 대 반전 1로 고정한 조건에서 과거 절반 후보의 브라이어 오차는 0.143076이었다. 균등보다 0.000354, 전부 사용보다 0.000478 낮았다. 그러나 전부 복사되는 조건에서는 균등보다 0.0010723 악화돼 0.001 한도를 초과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyprior_score.py) · [실험 정보](../research/results/rtm-autoresearch-9466-prefix-repair-memodaycopyprior-score.json) · [원본 배열](../research/results/rtm-autoresearch-9466-prefix-repair-memodaycopyprior-score.npz)
+
+### R9467 관측 순서와 과거 영향의 독립 재계산
+
+정수 우도와 매 응답 직전의 선택을 검산했고 정정 및 철회 후 확률과 판정을 복원했다. [혼합 조건과 전이](../docs/copy-prior.md)의 채점 결과를 확인했다. 3 대 1은 과거 확률 절반 사용과 일치하는 가정이다. 이 비중이 일반 운영에서 참이라는 근거는 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyprior_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9467-prefix-repair-memodaycopyprior-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9467-prefix-repair-memodaycopyprior-verify.npz)
+
+### R9468 여덟 응답의 모든 경로로 과거 가중치 제한
+
+[계획](https://github.com/JDeun/relational-tool-memory/commit/4f13b1544534322603e8012dceb598002473d313)에서 과거 불일치 횟수 33개와 현재 응답열 256개를 계산했다. 완전 공유에서 서로 다른 두 응답은 확률이 0인데 처음에는 이를 조건부로 나누다 예외가 났다. 해당 경로의 결합 확률을 0으로 명시해 원래의 전체 합을 계산했다. 가중치 30/64를 [별도 표본 생성 전에 고정](https://github.com/JDeun/relational-tool-memory/commit/c8ed1346406e96faf32506f985bde3523f813726)했다. 균등 대비 추가 오차의 베른슈타인 계수 최댓값은 0.00072618 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopybound_theory.py) · [실험 정보](../research/results/rtm-autoresearch-9468-prefix-repair-memodaycopybound-theory.json) · [원본 배열](../research/results/rtm-autoresearch-9468-prefix-repair-memodaycopybound-theory.npz)
+
+### R9469 선택 후 새 이력 1024개를 생성
+
+시드 946901로 복사 성향 유지와 반전, 중간·완전 공유·완전 독립의 다섯 조건을 만들었다. 이전 512개 이력의 관측과 정답은 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopybound_data.py) · [실험 정보](../research/results/rtm-autoresearch-9469-prefix-repair-memodaycopybound-data.json) · [원본 배열](../research/results/rtm-autoresearch-9469-prefix-repair-memodaycopybound-data.npz)
+
+### R9470 조건별 여덟 조회와 가중치 제한의 실제 비용
+
+[새 입력과 실행 기록](https://github.com/JDeun/relational-tool-memory/commit/48ae8579e2e53ba1bfd3219dbdbcc109e8bcbc5a)을 보존했다. 조회 및 동적 계획의 평균은 21.42µs였다. 같은 응답을 다시 사용한 후보 단독 계산은 11.21µs였으며 첫 준비 비용은 제외했다. 다른 다섯 판독기의 합계와 한 후보의 시간을 일대일 속도 개선으로 해석할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopybound_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9470-prefix-repair-memodaycopybound-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9470-prefix-repair-memodaycopybound-measure.npz)
+
+### R9471 고정 가중치의 판정을 같은 관측열에서 재현
+
+주소별 응답이 과거와 일치하는지와 과거의 불일치 횟수만으로 현재 반전 확률과 부호를 재구성했다. 응답의 주소와 복사본 순서가 일치해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopybound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9471-prefix-repair-memodaycopybound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9471-prefix-repair-memodaycopybound-policy.npz)
+
+### R9472 새 이력에서 균등과 과거 전부 대비 확률 오차 감소
+
+3 대 1 혼합에서 후보 오차는 0.1439693으로 균등 및 과거 전부 사용보다 0.0002572와 0.0007091 낮았다. 중간·전부 복사·독립에서 균등 대비 손실은 0.0003355, 0.0006867, 0.0002109였다. 세 조건이 모두 허용 범위에 들었다. 절반 방식도 이 표본에서 기준 안이었고 두 방식의 정답 수는 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopybound_score.py) · [실험 정보](../research/results/rtm-autoresearch-9472-prefix-repair-memodaycopybound-score.json) · [원본 배열](../research/results/rtm-autoresearch-9472-prefix-repair-memodaycopybound-score.npz)
+
+### R9473 가중치 상한과 교체 판정을 별도 식으로 확인
+
+경로별 계산과 별개로 남은 조회 수와 관측 종류의 개수를 세고 네 번의 복사 기회 중 실제 복사 횟수에 따라 계수를 구했다. 과거의 전체 우도와 모든 SQL 조회 및 후보 판단을 다시 계산했다. [채택 조건](../docs/copy-bound.md)은 통과했으나 절반보다 나은 평균 오차의 신뢰구간은 0을 포함한다. 이는 모델 내부 개입에 대한 판정과 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopybound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9473-prefix-repair-memodaycopybound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9473-prefix-repair-memodaycopybound-verify.npz)

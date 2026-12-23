@@ -18228,6 +18228,50 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9456-두-복사본의-독립성이-필요한-범위)에서 입력과 검증 범위를 확인한다.
 
+## R9463 과거와 현재의 오류 공유 확률을 분리한 이력
+
+[실험 기록](experience-trust-followup.md#r9463-과거와-현재의-오류-공유-확률을-분리한-이력)에서 입력과 검증 범위를 확인한다.
+
+## R9464 현재 여덟 응답에 다섯 판독기를 적용
+
+[실험 기록](experience-trust-followup.md#r9464-현재-여덟-응답에-다섯-판독기를-적용)에서 입력과 검증 범위를 확인한다.
+
+## R9465 과거 불일치 기록으로 오류 공유 성향을 추정
+
+[실험 기록](experience-trust-followup.md#r9465-과거-불일치-기록으로-오류-공유-성향을-추정)에서 입력과 검증 범위를 확인한다.
+
+## R9466 유지와 반전의 혼합은 개선되고 전이 기준은 미달
+
+[실험 기록](experience-trust-followup.md#r9466-유지와-반전의-혼합은-개선되고-전이-기준은-미달)에서 입력과 검증 범위를 확인한다.
+
+## R9467 관측 순서와 과거 영향의 독립 재계산
+
+[실험 기록](experience-trust-followup.md#r9467-관측-순서와-과거-영향의-독립-재계산)에서 입력과 검증 범위를 확인한다.
+
+## R9468 여덟 응답의 모든 경로로 과거 가중치 제한
+
+[실험 기록](experience-trust-followup.md#r9468-여덟-응답의-모든-경로로-과거-가중치-제한)에서 입력과 검증 범위를 확인한다.
+
+## R9469 선택 후 새 이력 1024개를 생성
+
+[실험 기록](experience-trust-followup.md#r9469-선택-후-새-이력-1024개를-생성)에서 입력과 검증 범위를 확인한다.
+
+## R9470 조건별 여덟 조회와 가중치 제한의 실제 비용
+
+[실험 기록](experience-trust-followup.md#r9470-조건별-여덟-조회와-가중치-제한의-실제-비용)에서 입력과 검증 범위를 확인한다.
+
+## R9471 고정 가중치의 판정을 같은 관측열에서 재현
+
+[실험 기록](experience-trust-followup.md#r9471-고정-가중치의-판정을-같은-관측열에서-재현)에서 입력과 검증 범위를 확인한다.
+
+## R9472 새 이력에서 균등과 과거 전부 대비 확률 오차 감소
+
+[실험 기록](experience-trust-followup.md#r9472-새-이력에서-균등과-과거-전부-대비-확률-오차-감소)에서 입력과 검증 범위를 확인한다.
+
+## R9473 가중치 상한과 교체 판정을 별도 식으로 확인
+
+[실험 기록](experience-trust-followup.md#r9473-가중치-상한과-교체-판정을-별도-식으로-확인)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -23080,6 +23124,17 @@ python research/evaluations/rtm_repair_memodaytwincache_data.py
 # python research/evaluations/rtm_repair_memodaytwincache_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaytwincache_score.py
 python research/evaluations/rtm_repair_memodaytwincache_verify.py
+python research/evaluations/rtm_repair_memodaycopyprior_data.py
+# python research/evaluations/rtm_repair_memodaycopyprior_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycopyprior_policy.py
+python research/evaluations/rtm_repair_memodaycopyprior_score.py
+python research/evaluations/rtm_repair_memodaycopyprior_verify.py
+python research/evaluations/rtm_repair_memodaycopybound_theory.py
+python research/evaluations/rtm_repair_memodaycopybound_data.py
+# python research/evaluations/rtm_repair_memodaycopybound_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycopybound_policy.py
+python research/evaluations/rtm_repair_memodaycopybound_score.py
+python research/evaluations/rtm_repair_memodaycopybound_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
