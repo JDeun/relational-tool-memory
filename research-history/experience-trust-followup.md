@@ -62089,6 +62089,24 @@ R8760에서는 오류율을 알고 있었다. 이번에는 48개 독립 흐름�
 
 ### R8774 결정 344064건과 개입 83482회의 시점 검산
 
-누적합으로 각 시점에 확인 가능한 자료를 재구성하고 정수 비교와 독립 순위 계산으로 확인했다. 재표집 추정과 28개 회복 구간도 일치했다. 신뢰 탐색 기준은 통과했고 비용 문턱 가설은 기각했다.
+누적합으로 각 시점에 확인 가능한 자료를 재구성하고 정수 비교와 독립 순위 계산으로 확인했다. 재표집 추정과 28개 회복 구간도 일치했다. 신뢰 탐색 기준은 통과했지만 비용 문턱을 더한 방법의 순효용 개선은 입증하지 못했다. 전체 정답 환산 차이의 95% 구간은 −123.36∼+22.46건으로 0을 포함했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayadaptive_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8774-prefix-repair-memodayadaptive-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8774-prefix-repair-memodayadaptive-verify.npz)
+
+### R8765 Qwen 단건과 네 건 동시 처리 계측
+
+GB10에서 각 방식 예열 후 한 문형씩 순서를 바꿨다. 실제 토큰화부터 CPU 번호 반환까지 측정하고 GPU 에너지는 여덟 정책 단위로 읽었다. CPU 직접 계산은 정책별 512회 평균이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_run.py) · [실험 정보](../research/results/rtm-autoresearch-8765-prefix-repair-memodayserve-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8765-prefix-repair-memodayserve-qwen.npz)
+
+### R8766 Gemma 단건과 네 건 동시 처리 계측
+
+Qwen 종료 후 같은 정책과 순서로 계측했다. 두 분기는 각각 접두사를 보관한다. 도착한 네 건에 응답할 때 각 캐시 텐서를 네 벌로 확장하고 한 번에 실행한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_run.py) · [실험 정보](../research/results/rtm-autoresearch-8766-prefix-repair-memodayserve-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8766-prefix-repair-memodayserve-gemma.npz)
+
+### R8767 예약별 응답과 자원 계측 고정
+
+두 모델에 대해 단건과 묶음, 직접 및 다섯 모델 조건에서 반환한 번호를 저장된 점수로 복원했다. 입력 토큰과 보관 캐시의 분기 수 비례, 호출 수와 시간 및 할당량의 일관성을 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8767-prefix-repair-memodayserve-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8767-prefix-repair-memodayserve-policy.npz)
