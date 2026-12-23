@@ -59029,3 +59029,15 @@ R8372의 닫힌 규칙표에서 벗어나 공급사별 자료와 주문 경험�
 학습한 세 경로, 쓰기를 끈 모델, 세 제거 대조와 과거 복사·기준 열 최빈·독립 유지 추론·공동 유지 추론의 확률을 저장했다. 현재 응답을 조회하지 않고 훈련 분포의 기대 이득으로 질문 하나를 선택했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memomatrix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8380-prefix-repair-memomatrix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8380-prefix-repair-memomatrix-policy.npz)
+
+### R8381 한 번 확인한 뒤 학습한 관계와 개별 경험의 기여를 분리했다
+
+같은 1,024개 이력의 네 미래에서 각각 여섯 상품을 맞혔다. Qwen은 24,576개 중 19,622개, Gemma는 19,655개를 맞혔다. 과거 복사는 15,069개, 훈련 분포를 아는 직접 계산은 19,715개다. 공급사 유지·예외 철회 시 과거 예외 상품에 한정한 정확도는 13.64·13.37%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomatrix_score.py) · [실험 정보](../research/results/rtm-autoresearch-8381-prefix-repair-memomatrix-score.json) · [원본 배열](../research/results/rtm-autoresearch-8381-prefix-repair-memomatrix-score.npz)
+
+### R8382 가능한 공급사 전환과 예외 유지 가설을 열거해 검산했다
+
+32개 가설의 정수 가중치를 합산하고 부트스트랩은 이력별 출현 횟수로 다시 계산했다. 선택한 질문으로 가능한 기대 상한은 79.87%, 직접 계산은 79.57%, 내부 쓰기는 79.41·79.45%다. 비활성 보존과 정정 후 로짓 복원은 통과했고 내부 쓰기 자체의 고유 우위는 입증되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomatrix_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8382-prefix-repair-memomatrix-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8382-prefix-repair-memomatrix-verify.npz)
