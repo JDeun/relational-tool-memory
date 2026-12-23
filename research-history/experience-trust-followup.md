@@ -64534,3 +64534,21 @@ R9057과 같은 실제 내부 쓰기와 제거, 같은 선택의 후단 평균 �
 학습 자료 중 83건이 잘못된 연결이었다. 과거 질문을 다른 상태에서 반복 사용한 수이므로 독립 문항 수와 구별한다. 표준화한 회귀계수는 지정 사례와의 일치 및 문자 단독 선택과의 일치에서 각각 −0.177, −0.105였다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayproofbudget_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9071-prefix-repair-memodayproofbudget-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9071-prefix-repair-memodayproofbudget-fit.npz)
+
+### R9066 온전한 후보와 필요한 후보가 빠진 상태에서 실제 Qwen 표현을 바꿨다
+
+주어진 쓰기를 지운 결과는 모든 보고에서 원래 경로와 일치했다. 첫 8건에 대한 교환 단계에서 새 검색과 이전 검색을 전체 모델 경로와 대조했다. 각각 6건과 8건이 벡터를 바꿨으며 블록 재실행 결과와의 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_run.py) · [실험 정보](../research/results/rtm-autoresearch-9066-prefix-repair-memodayanchorvote-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9066-prefix-repair-memodayanchorvote-qwen.npz)
+
+### R9067 같은 보고에서 선택한 세 가지 후보를 후단 대조와 연결하고 정정을 검산했다
+
+모든 경로에서 누락된 후보를 고른 경우는 없었고 처음과 복원 후의 개별 점수가 같았다. 누락된 후보 대신 다른 잘못된 후보를 쓸 수 있는 상태다. 일반 질문 24개에서 새 규칙은 기억을 한 번도 사용하지 않아 평균 KL과 최고 토큰 변화가 모두 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorvote_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9067-prefix-repair-memodayanchorvote-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9067-prefix-repair-memodayanchorvote-policy.npz)
+
+### R9072 모의 출처 원장에 실제로 조회하고 연결 하나를 공유하는 모든 보고에 반영했다
+
+난수로 구분한 요청과 사례의 토큰을 SQLite에서 대조했다. 응답은 해당 연결의 유효 여부 한 비트다. 연결을 거절하면 같은 보고에서 이미 측정한 쓰기 제거 경로로 되돌렸다. 원장과 연결 정보의 정확성은 가정이며 고객 서비스 호출은 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayproofbudget_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9072-prefix-repair-memodayproofbudget-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9072-prefix-repair-memodayproofbudget-policy.npz)
