@@ -60,7 +60,7 @@ def main(path, dest, gemma=False):
             "torch": str(torch.__version__),
             "transformers": transformers.__version__,
             "tf32": False,
-            "layout": "Layer 17 mixed factors and mixed products under nine first-side probabilities. Covariance and endpoint replay diagnostics.",
+            "layout": "Paired Yes / No logits by context, tick, before/after/off, side, item and token. Wall and CPU ns and extra CUDA bytes. Formula, non-target and unbound checks.",
         },
         raw,
     )

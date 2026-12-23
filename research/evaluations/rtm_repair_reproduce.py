@@ -665,6 +665,10 @@ ROUNDS = (
     ("memodaychunktrust", ("qwen", "gemma", "score", "verify")),
     ("memodayfusedtrust", ("qwen", "gemma", "score", "verify")),
     ("memodaytwincache", ("data", "measure", "score", "verify")),
+    ("memodaytwinnative", ("data", "qwen", "gemma", "policy", "score", "verify")),
+    ("memodaycopyprior", ("data", "measure", "policy", "score", "verify")),
+    ("memodaycopybound", ("theory", "data", "measure", "policy", "score", "verify")),
+    ("memodaycopyreach", ("policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1138,6 +1142,10 @@ CAPTURES = {
     9449,
     9450,
     9454,
+    9458,
+    9459,
+    9464,
+    9470,
 }
 
 
