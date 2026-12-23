@@ -63970,3 +63970,21 @@ R8998과 같은 생성 방식으로 초기값을 900301∼900303으로 바꾼 �
 일곱 경로의 예측을 저장했다. 혼합 분석식은 세 신뢰도 가설을 균일하게 놓은 다음 세 응답에 맞춰 각 가설의 확률을 조정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayvetopeer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9004-prefix-repair-memodayvetopeer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9004-prefix-repair-memodayvetopeer-policy.npz)
+
+### R8993 Qwen에서 중간 표현과 후단 점수를 바꿔 두 세계에 걸쳐 측정했다
+
+같은 보고로 일곱 방식의 요청을 512건씩 측정했다. 확인 사례 준비와 일반 질문 24개의 어휘 분포 변화는 별도로 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_run.py) · [실험 정보](../research/results/rtm-autoresearch-8993-prefix-repair-memodayaxis-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8993-prefix-repair-memodayaxis-qwen.npz)
+
+### R8994 Gemma에서 동일한 두 세계를 쓰고 중간층 개입을 재실행했다
+
+Qwen 종료 후 독립 실행했다. 자기 관계 방향 반전, 다른 주소 반전과 정정 및 일반 질문에 대한 강제 개입을 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_run.py) · [실험 정보](../research/results/rtm-autoresearch-8994-prefix-repair-memodayaxis-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8994-prefix-repair-memodayaxis-gemma.npz)
+
+### R8995 쓰기 제거와 후단 보정, 개입 복원까지 채점 전에 확인했다
+
+쓰기 제거의 원래 점수, 같은 보고의 조기 종료, 두 후단 보정의 수식과 무관한 주소 및 원상복구 시 원래 점수와의 일치 여부를 점검했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8995-prefix-repair-memodayaxis-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8995-prefix-repair-memodayaxis-policy.npz)
