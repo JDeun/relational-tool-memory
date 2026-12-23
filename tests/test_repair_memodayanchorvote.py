@@ -9,6 +9,17 @@ import rtm_repair_memodayanchorvote_verify as verify
 
 
 class AnchorVoteTest(unittest.TestCase):
+    def test_frozen_inputs_match_source_and_capture(self):
+        import json
+
+        prior = data.read(9064)
+        _, rebuilt = data.report()
+        self.assertEqual(set(prior), set(rebuilt))
+        for key in prior:
+            np.testing.assert_array_equal(prior[key], rebuilt[key], err_msg=key)
+        capture = json.loads(data.file(9066, "qwen").read_text())
+        self.assertEqual(capture["sources"], [data.PINS[9064], data.PINS[9065]])
+
     def test_fixed_width(self):
         plan = extra.assignment()
         for phase, i in np.ndindex(4, 64):

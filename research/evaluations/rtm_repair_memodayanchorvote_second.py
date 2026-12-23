@@ -117,7 +117,7 @@ ROWS = (
             "Must I live within the county to adopt a dog from this shelter?",
             "We place dogs exclusively with people who live in the county.",
             "Families living in neighboring counties may adopt our dogs.",
-            "The shelter turns down dog adoption requests from people who live outside the county.",
+            "The shelter rules out dog applicants whose homes are outside the county.",
             "Dog adoptions are open to local and out-of-county households alike.",
             "A home address in this county is compulsory for anyone adopting a dog.",
             "Living beyond the county line does not disqualify a person from adopting a dog.",
@@ -136,7 +136,7 @@ ROWS = (
     (
         (
             "May visitors give the shelter cats treats brought from home?",
-            "Can I feed the cats some cat treats I packed at home for my visit?",
+            "Can I feed the cats my own snacks from home during a visit?",
             "People visiting the cats may offer them treats they have brought along from home.",
             "Visitors may feed the cats only snacks supplied by the shelter.",
             "There is no ban on giving the cats treats from home when visiting.",
@@ -146,7 +146,7 @@ ROWS = (
         ),
         (
             "방문객이 집에서 가져온 간식을 보호소 고양이에게 줘도 되나요?",
-            "집에서 챙겨 온 고양이 간식을 방문 중에 고양이에게 먹여도 괜찮나요?",
+            "견학 중에 집에서 챙겨 온 먹거리를 고양이에게 간식으로 먹여도 괜찮나요?",
             "고양이를 보러 오신 분은 집에서 가져온 간식을 고양이에게 주실 수 있습니다.",
             "방문객은 보호소에서 제공하는 간식만 고양이에게 먹일 수 있습니다.",
             "방문할 때 고양이에게 집에서 가져온 간식을 주는 것은 금지 사항이 아닙니다.",
@@ -159,7 +159,7 @@ ROWS = (
         (
             "Is filming the dogs in the exercise yard forbidden for visitors?",
             "Does the shelter ban visitors from recording videos of dogs in the outdoor run?",
-            "Guests must keep their video cameras off whenever they watch the dogs in the yard.",
+            "Visitors must stop recording video of the dogs before entering the yard and keep cameras off inside.",
             "Guests may take videos of dogs playing in the exercise yard.",
             "Visitors can take still pictures of dogs in the run but video recording is prohibited.",
             "There are no restrictions on visitors filming dogs in the outdoor exercise area.",
@@ -169,7 +169,7 @@ ROWS = (
         (
             "방문객이 운동장에서 개를 동영상으로 촬영하는 것은 금지되나요?",
             "보호소는 방문자가 야외 활동장에서 개의 영상을 찍는 것을 금지하나요?",
-            "방문객은 운동장에 있는 개를 구경할 때 동영상 촬영 기능을 꺼 두셔야 합니다.",
+            "방문객은 운동장에 들어가기 전에 개를 찍던 동영상을 중단하고 안에서는 카메라를 꺼 두어야 합니다.",
             "손님은 운동장에서 노는 개를 동영상으로 찍어도 됩니다.",
             "방문객은 활동장에 있는 개의 사진은 찍을 수 있으나 동영상 촬영은 금지됩니다.",
             "방문자가 야외 운동장에서 개를 동영상으로 찍는 데에는 아무런 제한이 없습니다.",
@@ -201,7 +201,7 @@ ROWS = (
     ),
     (
         (
-            "Must a foster carer get shelter approval before booking a routine vet checkup?",
+            "Must a foster carer get shelter approval before booking a routine vet visit?",
             "Do I need the shelter's consent to schedule a nonurgent checkup for my foster animal?",
             "A routine checkup for a foster animal cannot be booked until the shelter approves it.",
             "Foster carers are free to book regular checkups without asking the shelter first.",
@@ -211,7 +211,7 @@ ROWS = (
             "Foster families do not need the shelter's permission to arrange routine vet checkups.",
         ),
         (
-            "임시 보호자가 정기 검진을 예약하기 전에 보호소 승인을 받아야 하나요?",
+            "임시 보호자가 정기 진료를 예약하기 전에 보호소 승인을 받아야 하나요?",
             "임시로 맡은 동물의 일반 검진 일정을 잡을 때 보호소의 사전 동의가 필요한가요?",
             "임시 보호 동물의 정기 검진은 보호소의 허락을 받은 뒤에만 예약할 수 있습니다.",
             "임시 보호자는 보호소에 먼저 묻지 않고도 정기 검진을 예약할 수 있습니다.",
@@ -224,7 +224,7 @@ ROWS = (
     (
         (
             "Can a foster placement for a cat last just two nights?",
-            "Would the shelter accept a two-night stay if I offered to foster a cat?",
+            "Will the shelter let me foster a cat for only a pair of nights?",
             "Two nights is an accepted length of stay for a cat in foster care.",
             "Foster families must keep each cat for at least three nights.",
             "We can arrange for a foster cat to arrive Friday evening and return Sunday morning.",
@@ -234,20 +234,20 @@ ROWS = (
         ),
         (
             "고양이 임시 보호를 딱 이틀 밤만 해도 되나요?",
-            "고양이를 2박 동안만 맡겠다고 해도 보호소에서 받아 주나요?",
+            "보호소에서 고양이를 두 밤만 맡아 줄 사람도 받나요?",
             "고양이 임시 보호 기간으로 이틀 밤도 인정됩니다.",
             "임시 보호 가정은 고양이를 최소 사흘 밤 동안 돌봐야 합니다.",
             "금요일 저녁에 고양이를 임시로 맡았다가 일요일 아침에 돌려보내는 일정도 가능합니다.",
             "고양이 임시 보호 프로그램에 참여하기에 이틀 밤은 너무 짧습니다.",
-            "보호소는 딱 2박 동안만 고양이를 임시로 돌보겠다는 신청도 받습니다.",
+            "보호소는 정확히 두 밤 동안만 고양이를 임시로 돌보겠다는 신청도 받습니다.",
             "모든 고양이 임시 보호 기간은 일주일 이상이어야 합니다.",
         ),
     ),
     (
         (
-            "Do shelter staff deliver foster animals to foster homes?",
+            "Does the shelter deliver foster animals to foster homes?",
             "Will staff bring a pet to the household that has agreed to foster it?",
-            "Shelter staff run a delivery service taking animals to their foster families.",
+            "The shelter runs a delivery service taking animals to their foster families.",
             "Every foster family has to collect the animal at the shelter because home delivery is unavailable.",
             "Our staff can drive a foster pet directly to the carer's house.",
             "Animals starting foster care must be picked up in person and staff do not transport them to homes.",
@@ -255,9 +255,9 @@ ROWS = (
             "The shelter offers no transport to the homes of foster carers.",
         ),
         (
-            "보호소 직원이 임시 보호를 맡은 가정까지 동물을 데려다주나요?",
+            "보호소가 임시 보호를 맡은 가정까지 동물을 데려다주나요?",
             "동물을 임시로 돌보기로 한 집으로 직원이 직접 데려와 주나요?",
-            "보호소 직원들이 동물을 임시 보호 가정에 데려다주는 서비스를 운영합니다.",
+            "보호소는 동물을 임시 보호 가정에 데려다주는 서비스를 운영합니다.",
             "집까지 데려다주는 서비스가 없어서 임시 보호 가족이 보호소에 직접 와서 동물을 데려가야 합니다.",
             "직원이 임시 보호자의 집까지 차로 동물을 데려다줄 수 있습니다.",
             "임시 보호를 시작할 때는 동물을 직접 데리러 와야 하며 직원이 집으로 데려다주지 않습니다.",
@@ -312,7 +312,7 @@ ROWS = (
     (
         (
             "Is there a volunteer shift that starts at six on Wednesday evenings?",
-            "Does the Wednesday volunteer schedule include a 6 p.m. start?",
+            "Can volunteers sign up to start work at 6 p.m. on Wednesdays?",
             "A Wednesday volunteer team starts its shift at six in the evening.",
             "All Wednesday volunteer shifts end by five in the afternoon.",
             "The shelter offers volunteers a choice of a noon start or a six o'clock evening start each Wednesday.",
@@ -322,7 +322,7 @@ ROWS = (
         ),
         (
             "수요일 저녁 여섯 시에 시작하는 자원봉사 근무가 있나요?",
-            "수요일 봉사활동 시간표에 오후 6시 시작하는 조가 있나요?",
+            "봉사자가 매주 수요일 오후 6시부터 일하는 시간대에 신청할 수 있나요?",
             "수요일 자원봉사자 중 한 조는 저녁 여섯 시에 활동을 시작합니다.",
             "수요일 봉사활동은 모든 조가 오후 다섯 시까지 마칩니다.",
             "매주 수요일 봉사자는 정오에 시작하는 조와 저녁 여섯 시에 시작하는 조 중에서 고를 수 있습니다.",
@@ -344,8 +344,8 @@ ROWS = (
         ),
         (
             "보호소는 이미 개봉한 개 사료도 기부받나요?",
-            "반려견 사료 봉지를 뜯은 뒤에도 후원 물품으로 낼 수 있나요?",
-            "포장을 뜯은 개 사료도 기부함에 넣어 주시면 감사하겠습니다.",
+            "강아지 사료 봉지의 밀봉을 뜯은 뒤에도 후원 물품으로 낼 수 있나요?",
+            "한 번 열어 본 개 사료 봉지도 기부함에 넣어 주시면 감사하겠습니다.",
             "공장에서 밀봉한 상태 그대로인 개 사료만 기부할 수 있습니다.",
             "보호소에서 개 사료를 기부받을 때 반드시 미개봉 상태일 필요는 없습니다.",
             "보호소는 봉지가 이미 개봉된 개 사료의 기부를 거절합니다.",
