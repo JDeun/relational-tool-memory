@@ -636,6 +636,20 @@ ROUNDS = (
     ("memodayconfidenceprompt", ("qwen", "gemma", "score", "verify")),
     ("memodaymatchedprompt", ("qwen", "gemma", "score", "verify")),
     ("memodaytrustlimit", ("data", "score", "verify")),
+    (
+        "memodaymixfit",
+        (
+            "data",
+            "trainq",
+            "traing",
+            "fit",
+            "qwen",
+            "gemma",
+            "policy",
+            "score",
+            "verify",
+        ),
+    ),
 )
 CAPTURES = {
     6880,
@@ -1088,6 +1102,10 @@ CAPTURES = {
     9376,
     9379,
     9380,
+    9387,
+    9388,
+    9390,
+    9391,
 }
 
 

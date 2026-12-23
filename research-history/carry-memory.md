@@ -17944,6 +17944,42 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9385-출처-오류와-두-사실의-충돌을-구분해-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9386 서로 다른 질문을 받는 식물원과 도예 공방
+
+[실험 기록](experience-trust-followup.md#r9386-서로-다른-질문을-받는-식물원과-도예-공방)에서 입력과 검증 범위를 확인한다.
+
+## R9387 Qwen 훈련 쌍의 아홉 신뢰도 재생
+
+[실험 기록](experience-trust-followup.md#r9387-qwen-훈련-쌍의-아홉-신뢰도-재생)에서 입력과 검증 범위를 확인한다.
+
+## R9388 Gemma 훈련 쌍의 아홉 신뢰도 재생
+
+[실험 기록](experience-trust-followup.md#r9388-gemma-훈련-쌍의-아홉-신뢰도-재생)에서 입력과 검증 범위를 확인한다.
+
+## R9389 신뢰도와 일치하는 연속 표적 학습
+
+[실험 기록](experience-trust-followup.md#r9389-신뢰도와-일치하는-연속-표적-학습)에서 입력과 검증 범위를 확인한다.
+
+## R9390 Qwen의 새 문장과 아홉 가중치
+
+[실험 기록](experience-trust-followup.md#r9390-qwen의-새-문장과-아홉-가중치)에서 입력과 검증 범위를 확인한다.
+
+## R9391 Gemma의 새 문장과 아홉 가중치
+
+[실험 기록](experience-trust-followup.md#r9391-gemma의-새-문장과-아홉-가중치)에서 입력과 검증 범위를 확인한다.
+
+## R9392 학습과 추론 상태를 교차한 열세 방식
+
+[실험 기록](experience-trust-followup.md#r9392-학습과-추론-상태를-교차한-열세-방식)에서 입력과 검증 범위를 확인한다.
+
+## R9393 신뢰도에 맞춘 훈련의 효과
+
+[실험 기록](experience-trust-followup.md#r9393-신뢰도에-맞춘-훈련의-효과)에서 입력과 검증 범위를 확인한다.
+
+## R9394 학습 해와 교차 대조 및 분할 검산
+
+[실험 기록](experience-trust-followup.md#r9394-학습-해와-교차-대조-및-분할-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22725,6 +22761,15 @@ python research/evaluations/rtm_repair_memodaymatchedprompt_verify.py
 python research/evaluations/rtm_repair_memodaytrustlimit_data.py
 python research/evaluations/rtm_repair_memodaytrustlimit_score.py
 python research/evaluations/rtm_repair_memodaytrustlimit_verify.py
+python research/evaluations/rtm_repair_memodaymixfit_data.py
+# python research/evaluations/rtm_repair_memodaymixfit_trainq.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaymixfit_traing.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaymixfit_fit.py
+# python research/evaluations/rtm_repair_memodaymixfit_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaymixfit_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaymixfit_policy.py
+python research/evaluations/rtm_repair_memodaymixfit_score.py
+python research/evaluations/rtm_repair_memodaymixfit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

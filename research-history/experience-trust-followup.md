@@ -67121,3 +67121,66 @@ R9385는 기존 학습 계수에서 선택 변경만으로 목표에 이를 수 
 - 모델별 새 패널에서는 R9366과 같은 FP32 호출로 원래 블록과 양끝·동일식·훅 오차 0.0001 이내, 지정 외 위치와 일반 입력 24개 로짓 차이 0을 요구한다. 원본은 양쪽 모두 고정한 다음 채점한다. 언어별 기울기 정상방정식과 독립 판독으로 재검산한다.
 - 방법 순서는 새 내부, 새 평균 x, 새 평균 z, 새 곱 평균, 새 내부 계수로 평균 z 읽기, 새 평균 z 계수로 내부 읽기, 기존 계수의 내부, 기존 softHz, 기존 단일 x, 단일 z, 단일 hz, 내부 쓰기 꺼짐, 새 내부 계수로 내부 쓰기 꺼짐이다. 두 쓰기 제거 방식은 R9366과 동일하게 두 잔차를 평균한 뒤 원래 블록만 적용한다. 판정은 점수 양수일 때만 긍정이다. 보고 충돌 여부 및 출처 선택 오류를 분리하고, 기존의 확신 조정 상한도 다시 계산한다.
 - 이력 128개와 상황 16개를 독립적으로 복원 추출하고 방법은 짝지어 4,096회 재표집한다. 시드 939301. 기본 세 단계와 여섯 환경 평균의 512건당 차이를 쓴다. 진단과 정정 철회 후 복원 통과, 6번 기존 내부 대비 +8, 12번 쓰기 끔 대비 +24에 각각 95% 하한 양수여야 내부 개선이다. 4번보다 +8과 양의 하한이 있어야 추론 내부 결합의 추가 이득이다. 직접 우위는 내부 개선에 더해 1·2·3·4·7·8·9·10 각각보다 +8 이상과 양의 하한이 필요하다. 동일 평균 z를 쓰면서 4번이 2번보다 +8과 양의 하한일 때만 내부 훈련 효과를 인정한다. 백본별로 보고하고 이미 알려진 외부 등가식의 한계는 유지한다.
+
+### R9386 서로 다른 질문을 받는 식물원과 도예 공방
+
+16개 새 상황을 두 언어로 작성했다. 질문과 보고 총 192개는 과거 훈련 자료와 앞선 세 시험의 문장과 겹치지 않는다. 출처 선택과 신뢰도는 R9363의 기존 이력을 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_data.py) · [실험 정보](../research/results/rtm-autoresearch-9386-prefix-repair-memodaymixfit-data.json) · [원본 배열](../research/results/rtm-autoresearch-9386-prefix-repair-memodaymixfit-data.npz)
+
+### R9387 Qwen 훈련 쌍의 아홉 신뢰도 재생
+
+훈련용 어텐션 잔차에서 17층의 내부 결합과 곱 평균을 FP32로 계산했다. 공분산 재구성과 양끝 오차는 각각 0.000000239와 0.00000215 이내였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_trainq.py) · [실험 정보](../research/results/rtm-autoresearch-9387-prefix-repair-memodaymixfit-trainq.json) · [원본 배열](../research/results/rtm-autoresearch-9387-prefix-repair-memodaymixfit-trainq.npz)
+
+### R9388 Gemma 훈련 쌍의 아홉 신뢰도 재생
+
+하향 투영 뒤 정규화를 포함해 같은 계산을 했다. 공분산 재구성 오차는 0.00000763 이내, 양끝 오차는 0.00009156 이내였다. 두 훈련 원본은 판독기 학습 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_traing.py) · [실험 정보](../research/results/rtm-autoresearch-9388-prefix-repair-memodaymixfit-traing.json) · [원본 배열](../research/results/rtm-autoresearch-9388-prefix-repair-memodaymixfit-traing.npz)
+
+### R9389 신뢰도와 일치하는 연속 표적 학습
+
+각 백본의 언어 두 개와 상태 네 가지에 각각 쌍당 총 가중치 1인 릿지 회귀를 맞췄다. 독립 정상방정식 최대 절대 잔차는 두 모델에서 1.59×10⁻¹² 이내였다. 새 자료에 적용하기 전에 모든 계수를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9389-prefix-repair-memodaymixfit-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9389-prefix-repair-memodaymixfit-fit.npz)
+
+### R9390 Qwen의 새 문장과 아홉 가중치
+
+지정한 토큰의 실제 개입 오차는 0.000000597 이내였다. 지정하지 않은 위치와 미지정 일반 입력 24개의 로짓 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9390-prefix-repair-memodaymixfit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9390-prefix-repair-memodaymixfit-qwen.npz)
+
+### R9391 Gemma의 새 문장과 아홉 가중치
+
+지정한 토큰의 개입 오차는 0.00001526 이내였고 지정 외 위치와 미지정 일반 입력 24개의 로짓 차이는 0이었다. 두 백본의 새 원본을 판독 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9391-prefix-repair-memodaymixfit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9391-prefix-repair-memodaymixfit-gemma.npz)
+
+### R9392 학습과 추론 상태를 교차한 열세 방식
+
+같은 훈련 문장으로 학습한 네 방식과 내부·평균 z 교차 판독, 기존 다섯 방식과 쓰기를 제거한 두 방식의 출력 점수를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9392-prefix-repair-memodaymixfit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9392-prefix-repair-memodaymixfit-policy.npz)
+
+### R9393 신뢰도에 맞춘 훈련의 효과
+
+내부 평균은 Qwen 377.93건, Gemma 419.30건이었다. 기존 내부보다 +0.50건과 −8.76건이었다. 평균 x는 각각 386.47건과 445.77건을 맞혔다. 내부 개선, 추론 중 결합, 내부 학습 효과, 직접 방식 대비 우위 모두 사전 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_score.py) · [실험 정보](../research/results/rtm-autoresearch-9393-prefix-repair-memodaymixfit-score.json) · [원본 배열](../research/results/rtm-autoresearch-9393-prefix-repair-memodaymixfit-score.npz)
+
+### R9394 학습 해와 교차 대조 및 분할 검산
+
+계수와 정답 수를 별도로 재구성했다. 선택과 확신을 정정 후 철회하면 같은 점수로 복원됐다. 새 내부와 같은 계수를 평균 z에 적용한 방식에 대한 문항별 최선 상한도 Qwen +0.993건과 Gemma +7.103건으로 +8건에 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixfit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9394-prefix-repair-memodaymixfit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9394-prefix-repair-memodaymixfit-verify.npz)
+
+### R9395∼9399 사전 등록 · 한 번 더 확인할 가치가 있는가
+
+R9357은 유일한 모순을 다시 확인해 일회성 오류를 줄였지만 독립적으로 바뀔 때 정상 응답을 의심하기도 했다. 새 시도는 일곱 회신 후 같은 예산의 두 실제 행동 중 어느 것이 더 많은 정답으로 이어졌는지 학습한다. 제각각 바뀌는 경우 불필요한 재조회를 줄이는 대신 일회성 오류를 놓칠 위험이 있다고 예상한다.
+
+- R9356·9357의 기존 새 위치와 유일한 모순 재조회 두 실측을 훈련 자료로 쓴다. 유일한 모순이 없으면 새 위치다. 후보가 있으면 네 가지 이진 특징을 쓴다. 의심한 한 응답을 뺀 나머지 여섯 지지표가 모두 같은지, 두 분할 모두 나머지를 완전히 설명하는지, 의심 응답을 반대로 바꿀 때 현재의 32개 예측 중 두 곳 이상이 바뀌는지, 새 위치가 ±1을 돌려준 두 경우 사이에 예측이 두 곳 이상 달라지는지다. 과거·최근 합계와 집단 분할, 순위 및 첫 일곱 회신만 사용한다. 실제 여덟 번째 회신과 숨은 조건은 특징에 넣지 않는다.
+- 16개 칸에 두 행동의 32곳 정답 수 차이와 표본 수를 합산하고 재조회 순이득이 양수일 때만 다시 읽는다. 빈 칸은 새 위치다. 새 시드 9396000∼9396127로 R9338의 이력 128개와 여섯 환경을 생성한다. R9395 표와 입력 이력을 먼저 고정한다. 오염 순위는 시드 939702로 앞 여덟 곳 중 한 곳이다. 조건은 정상, 한 번 틀린 뒤 회복, 반복 오염이다.
+- 시드 939701로 이력마다 순서를 섞어 새 위치, R9357 유일 모순, 학습한 정책을 동일 SQLite 회신 환경에서 각각 7+1번 관측한다. 각 방법은 여덟 번째 실제 응답 전에 행동을 결정한다. 일회성과 지속 오류의 첫 일곱 응답이 같으면 행동도 동일해야 한다. 순위·두 SQL 실행과 정책·최종 방향 산출의 경과 및 CPU 시간, p95 지연, 재조회·실제 오류 발견 횟수, 32개 예측과 R9392의 양쪽 모델 출력을 재채점한다. 모델은 확신 1의 0번과 1번 및 새 쓰기 제거 12번을 동일하게 사용한다. 마지막 측정은 고정 점수 조회이며 GPU 실행 비용으로 읽지 않는다.
+- 기본 단계 외에 일회성 오류가 남은 관측값을 외부에서 정정한 경우와 그 정정을 철회한 경우를 동일한 최종 위치에서 복원한다. 이력 단위로 시드 939801, 4,096회 짝 재표집한다. 주 판정은 재편·독립 변화 두 환경과 세 기본 단계에서 유일 모순 정책보다 32곳당 평균 +0.10곳과 95% 하한 양수, 과거 집단·기관 단위 변화의 일회성 오류에서 그 정책 대비 하한 −0.10곳 이상과 새 위치 대비 +0.25곳 및 양의 하한이다. 18개 조건별로 기존 유일 모순 대비 하한 −0.50곳 이상과 철회 후 복원이 필요하다. 측정 평균 지연이 유일 모순의 1.25배를 넘으면 예측 개선과 별도로 비용 실패다. 미달해도 두 후보 중 정답을 알고 고른 경우의 개선 상한을 기록한다.
