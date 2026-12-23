@@ -64982,3 +64982,27 @@ A의 방향, B의 내부 판독과 블록 뒤 보정 판독, 같은 전체 보�
 두 표의 중간 코드를 결합하고 실제 모델의 두 방향 출력을 선택했다. 직접 비교에는 전체 두 학습 자료의 단일 층과 두 층 결합, 내부 읽기 계수를 쓰는 직접 경로, 같은 변위를 블록 뒤에서 적용하는 두 방식을 포함했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreflect_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9121-prefix-repair-memodayreflect-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9121-prefix-repair-memodayreflect-policy.npz)
+
+### R9122 17번째 블록에서 내부 374건과 같은 깊이의 직접 370건을 맞혔고 더 이른 직접 판독은 380건이었다
+
+총 512개 조치에서 내부는 쓰기 제거보다 118건 [95, 141] 우위였다. 17번째 직접 대비 +4건 [−21, 30]과 16번째 직접 대비 −6건 [−30, 18]이었다. 기관 양쪽을 모두 맞힌 보고가 170건으로 192건 기준에 미달했다. 절반 오염에서 266건으로 하락하고 정정 후 374건으로 돌아왔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreflect_score.py) · [실험 정보](../research/results/rtm-autoresearch-9122-prefix-repair-memodayreflect-score.json) · [원본 배열](../research/results/rtm-autoresearch-9122-prefix-repair-memodayreflect-score.npz)
+
+### R9123 블록의 추가 반응으로 맞게 바뀐 조치와 틀리게 바뀐 조치가 세 건씩이었다
+
+같은 내부 판독기로 동일 변위를 블록 뒤에 적용한 경우와 374건 동률이었다. 별도 학습한 우회 판독기는 373건이다. 계수 정규방정식, 반사, 이전 부호와 정정, 모든 행동과 차이 구간을 검산했다. 같은 깊이에서의 실용성과 고유 우위 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreflect_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9123-prefix-repair-memodayreflect-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9123-prefix-repair-memodayreflect-verify.npz)
+
+### R9124 같은 과거 순서를 유지하거나 한 장소가 예외가 되거나 순서가 달라지는 조건을 만들었다
+
+서로 다른 여덟 이력에서 31개 분리 기록을 주었다. 32곳 중 한 곳의 추가 반전과 전체 재배열을 포함하고 각 조건에서 64가지 변경을 입력했다. 정책에 현재의 실제 분리 위치와 순서를 제공하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywal_data.py) · [실험 정보](../research/results/rtm-autoresearch-9124-prefix-repair-memodaywal-data.json) · [원본 배열](../research/results/rtm-autoresearch-9124-prefix-repair-memodaywal-data.npz)
+
+### R9125 1,536개 상황에서 같은 SQLite 스냅숏과 새로 읽은 응답을 비교했다
+
+두 표를 결합해 각 장소의 긍정 입력으로 현재 동작을 확인했다. 처음에는 같은 스냅숏에서 32곳의 변경 표시를 확인하고, 다섯 검사 정책마다 여덟 주소의 실제 응답과 몇 단계에서 선택했는지를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywal_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9125-prefix-repair-memodaywal-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9125-prefix-repair-memodaywal-policy.npz)

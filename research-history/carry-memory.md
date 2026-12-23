@@ -16888,6 +16888,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9121-오염과-정정을-포함해-아홉-가지-경로의-두-기관-조치를-동결했다)에서 입력과 검증 범위를 확인한다.
 
+## R9122 17번째 블록에서 내부 374건과 같은 깊이의 직접 370건을 맞혔고 더 이른 직접 판독은 380건이었다
+
+[실험 기록](experience-trust-followup.md#r9122-17번째-블록에서-내부-374건과-같은-깊이의-직접-370건을-맞혔고-더-이른-직접-판독은-380건이었다)에서 입력과 검증 범위를 확인한다.
+
+## R9123 블록의 추가 반응으로 맞게 바뀐 조치와 틀리게 바뀐 조치가 세 건씩이었다
+
+[실험 기록](experience-trust-followup.md#r9123-블록의-추가-반응으로-맞게-바뀐-조치와-틀리게-바뀐-조치가-세-건씩이었다)에서 입력과 검증 범위를 확인한다.
+
+## R9124 같은 과거 순서를 유지하거나 한 장소가 예외가 되거나 순서가 달라지는 조건을 만들었다
+
+[실험 기록](experience-trust-followup.md#r9124-같은-과거-순서를-유지하거나-한-장소가-예외가-되거나-순서가-달라지는-조건을-만들었다)에서 입력과 검증 범위를 확인한다.
+
+## R9125 1,536개 상황에서 같은 SQLite 스냅숏과 새로 읽은 응답을 비교했다
+
+[실험 기록](experience-trust-followup.md#r9125-1536개-상황에서-같은-sqlite-스냅숏과-새로-읽은-응답을-비교했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21405,6 +21421,10 @@ python research/evaluations/rtm_repair_memodayreflect_data.py
 python research/evaluations/rtm_repair_memodayreflect_fit.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 TOKENIZERS_PARALLELISM=false python research/evaluations/rtm_repair_memodayreflect_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayreflect_policy.py
+python research/evaluations/rtm_repair_memodayreflect_score.py
+python research/evaluations/rtm_repair_memodayreflect_verify.py
+python research/evaluations/rtm_repair_memodaywal_data.py
+python research/evaluations/rtm_repair_memodaywal_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
