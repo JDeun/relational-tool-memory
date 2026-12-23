@@ -67658,3 +67658,27 @@ R9448에서 128행 분할이 느렸다. 보고 네 개가 한 질문과 언어�
 - 주 후보는 17층 어텐션 직후 잔차 두 행 xL, xR의 답변 위치 각각에 (p−1/2)(xL−xR)을 더하고 정규화, 피드포워드와 이후 모든 층을 실행한 뒤 두 행의 최종 로짓 차를 평균한다. 대조는 같은 블록 직후 잔차 z에서 같은 이동, 쓰기 제거, 두 원래 최종 점수의 가중 평균·확률 평균·한쪽 선택, 직접 x와 z, 출처 반전, 항상 과거 유지다. 한쪽 선택에서 p=1/2이면 점수를 평균한다. 빈 기억의 일반 입력 24건에 최종 로짓 변화가 없어야 한다.
 - 후크 수식과 쓰기 대상 밖의 오차가 0.001 이내이고 중립 p=1/2에서 기존 점수와 판정이 보존되며 정정·철회 후 위치·신뢰도·판정이 복원돼야 한다. 채점과 별도로 9개 비율마다 상태를 실측하며 같은 입력과 같은 신뢰도에서만 조회 결과를 재사용한다. 같은 크기의 입력 배치 32행에 대해 예열 후 세 실행 순서를 시드 945801로 섞어 동기화 경과 시간, CPU 시간과 최고 추가 할당을 측정한다. 이는 문장 준비와 도구 시간을 제외한 전체 모델 실행 구간이다.
 - 독립 캐시에 오류가 있는 두 환경의 평균에서 주 후보가 쓰기 제거보다 512건당 8건 이상 개선되고 짝 재표집 95% 하한이 양수이면 기억 반영을 유효로 본다. 고유 이득은 나머지 대조 각각에도 같은 조건을 적용하고 공유 오류에서 직접 계산 각각 대비 평균 손실이 1건 이하여야 한다. 이력과 상황을 따로 4,096회 복원 추출하고 시드 946101을 쓴다. 언어와 일치·충돌별 결과도 공개한다. 직접 방식 대비 비용 이득은 정확도 조건 외에 초당 정답 수가 10% 이상 높고 최고 추가 할당이 더 크지 않아야 한다. 합성 두 도메인과 두 토큰 선택 시험으로 한정한다.
+
+### R9453 과거가 변했을 때와 캐시가 틀렸을 때의 같은 관측
+
+[사전 계획](https://github.com/JDeun/relational-tool-memory/commit/51f5fc46519d59dcdcbf69b2248b833aaa119688)에 따라 512개 이력에서 32곳씩 32회 두 코드에 대한 실행 기록을 만들었다. 과거 다수결에 실제 변화와 첫 캐시 오류를 각각 붙이고 두 역할을 교환했다. 첫 캐시의 응답은 양쪽에서 정확히 같았다. 첫 자료 생성 때 키 배열과 코드 배열의 축이 맞지 않아 파일을 쓰기 전에 멈췄다. 코드 축을 명시한 뒤 같은 시드로 생성하고 [자료와 정책을 고정](https://github.com/JDeun/relational-tool-memory/commit/68a96620d1091bda72c4b82e1481a6f0749f550f)했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwincache_data.py) · [실험 정보](../research/results/rtm-autoresearch-9453-prefix-repair-memodaytwincache-data.json) · [원본 배열](../research/results/rtm-autoresearch-9453-prefix-repair-memodaytwincache-data.npz)
+
+### R9454 여덟 번의 실제 캐시 조회와 정정 철회
+
+SQLite의 원본과 두 복사본에서 정상·오염·원본 복구·복구 철회를 실행했다. 다섯 방식의 응답, 재조회 위치, 확률, 비용을 [채점 전 고정](https://github.com/JDeun/relational-tool-memory/commit/46db9d8db4cbe561675f148a6ecadcc346607d76)했다. 판정 40,960회에 조회는 327,680회다. 첫 준비에서 동적 계획을 계산하는 데 25.330ms가 걸렸다. 측정은 로컬 메모리 DB에서 어드레스 선택, 여덟 번의 조회와 32곳의 확률 반환까지다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwincache_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9454-prefix-repair-memodaytwincache-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9454-prefix-repair-memodaytwincache-measure.npz)
+
+### R9455 첫 조회가 같은 두 원인을 독립 복사본으로 구별
+
+독립 오류에서 새 여덟 곳과 동적 계획의 기대 정답은 32곳 중 25.5와 26.31656이었다. 실측은 25.414와 26.200으로 차이가 평균 +0.786곳, 95% 구간 +0.725∼+0.849였다. 평균 시간은 20.33→22.11µs다. 여섯 곳 뒤 충돌부터 재확인하면 26.161곳을 20.48µs에 맞혔다. 공유 오류에서는 동적 계획의 이득이 0이었고, 확률의 브라이어 점수는 0.14964에서 0.17123으로 악화됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwincache_score.py) · [실험 정보](../research/results/rtm-autoresearch-9455-prefix-repair-memodaytwincache-score.json) · [원본 배열](../research/results/rtm-autoresearch-9455-prefix-repair-memodaytwincache-score.npz)
+
+### R9456 두 복사본의 독립성이 필요한 범위
+
+주소별 조회 순서를 재실행하고 모든 응답의 우도를 정수로 다시 곱해 32곳의 사후확률을 검산했다. 정정과 복구 철회 때 각 경로의 선택과 응답, 확률을 정확히 복원했다. [두 복사본의 차이](../docs/twin-cache.md)에 따라 독립 조건만 통과했다. 두 환경이 반반이라는 가정하에 오류를 공유하는 복사본을 거듭 확인해도 두 원인을 식별할 수 없다. 이는 관측 선택의 한계다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwincache_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9456-prefix-repair-memodaytwincache-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9456-prefix-repair-memodaytwincache-verify.npz)

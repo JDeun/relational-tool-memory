@@ -18212,6 +18212,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9452-복원과-자원-기준을-별도-계산으로-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9453 과거가 변했을 때와 캐시가 틀렸을 때의 같은 관측
+
+[실험 기록](experience-trust-followup.md#r9453-과거가-변했을-때와-캐시가-틀렸을-때의-같은-관측)에서 입력과 검증 범위를 확인한다.
+
+## R9454 여덟 번의 실제 캐시 조회와 정정 철회
+
+[실험 기록](experience-trust-followup.md#r9454-여덟-번의-실제-캐시-조회와-정정-철회)에서 입력과 검증 범위를 확인한다.
+
+## R9455 첫 조회가 같은 두 원인을 독립 복사본으로 구별
+
+[실험 기록](experience-trust-followup.md#r9455-첫-조회가-같은-두-원인을-독립-복사본으로-구별)에서 입력과 검증 범위를 확인한다.
+
+## R9456 두 복사본의 독립성이 필요한 범위
+
+[실험 기록](experience-trust-followup.md#r9456-두-복사본의-독립성이-필요한-범위)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -23060,6 +23076,10 @@ python research/evaluations/rtm_repair_memodaychunktrust_verify.py
 # python research/evaluations/rtm_repair_memodayfusedtrust_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayfusedtrust_score.py
 python research/evaluations/rtm_repair_memodayfusedtrust_verify.py
+python research/evaluations/rtm_repair_memodaytwincache_data.py
+# python research/evaluations/rtm_repair_memodaytwincache_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaytwincache_score.py
+python research/evaluations/rtm_repair_memodaytwincache_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

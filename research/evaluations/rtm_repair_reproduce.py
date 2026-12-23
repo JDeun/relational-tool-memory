@@ -664,6 +664,7 @@ ROUNDS = (
     ("memodayjointsplit", ("policy", "score", "verify")),
     ("memodaychunktrust", ("qwen", "gemma", "score", "verify")),
     ("memodayfusedtrust", ("qwen", "gemma", "score", "verify")),
+    ("memodaytwincache", ("data", "measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1136,6 +1137,7 @@ CAPTURES = {
     9446,
     9449,
     9450,
+    9454,
 }
 
 
