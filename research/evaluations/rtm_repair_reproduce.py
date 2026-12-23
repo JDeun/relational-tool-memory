@@ -669,6 +669,7 @@ ROUNDS = (
     ("memodaycopyprior", ("data", "measure", "policy", "score", "verify")),
     ("memodaycopybound", ("theory", "data", "measure", "policy", "score", "verify")),
     ("memodaycopyreach", ("policy", "score", "verify")),
+    ("memodayanswercenter", ("qwen", "gemma", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1146,6 +1147,8 @@ CAPTURES = {
     9459,
     9464,
     9470,
+    9477,
+    9478,
 }
 
 

@@ -18228,6 +18228,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9456-두-복사본의-독립성이-필요한-범위)에서 입력과 검증 범위를 확인한다.
 
+## R9457 마리나와 도예 공방의 한영 문항
+
+[실험 기록](experience-trust-followup.md#r9457-마리나와-도예-공방의-한영-문항)에서 입력과 검증 범위를 확인한다.
+
+## R9458 Qwen의 전체 모델에서 내부 쓰기와 최종 두 답
+
+[실험 기록](experience-trust-followup.md#r9458-qwen의-전체-모델에서-내부-쓰기와-최종-두-답)에서 입력과 검증 범위를 확인한다.
+
+## R9459 Gemma의 전체 모델로 같은 개입 재현
+
+[실험 기록](experience-trust-followup.md#r9459-gemma의-전체-모델로-같은-개입-재현)에서 입력과 검증 범위를 확인한다.
+
+## R9460 신뢰도별 최종 두 토큰과 중간층의 판정
+
+[실험 기록](experience-trust-followup.md#r9460-신뢰도별-최종-두-토큰과-중간층의-판정)에서 입력과 검증 범위를 확인한다.
+
+## R9461 내부 이동과 직접 계산 및 기억 제거 비교
+
+[실험 기록](experience-trust-followup.md#r9461-내부-이동과-직접-계산-및-기억-제거-비교)에서 입력과 검증 범위를 확인한다.
+
+## R9462 전체 모델의 상태 보존과 판정 재검산
+
+[실험 기록](experience-trust-followup.md#r9462-전체-모델의-상태-보존과-판정-재검산)에서 입력과 검증 범위를 확인한다.
+
 ## R9463 과거와 현재의 오류 공유 확률을 분리한 이력
 
 [실험 기록](experience-trust-followup.md#r9463-과거와-현재의-오류-공유-확률을-분리한-이력)에서 입력과 검증 범위를 확인한다.
@@ -18271,6 +18295,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R9473 가중치 상한과 교체 판정을 별도 식으로 확인
 
 [실험 기록](experience-trust-followup.md#r9473-가중치-상한과-교체-판정을-별도-식으로-확인)에서 입력과 검증 범위를 확인한다.
+
+## R9474 위험 추정에서 신뢰도 단계까지
+
+[실험 기록](experience-trust-followup.md#r9474-위험-추정에서-신뢰도-단계까지)에서 입력과 검증 범위를 확인한다.
+
+## R9475 달라진 신뢰도가 최종 답까지 미치는 영향
+
+[실험 기록](experience-trust-followup.md#r9475-달라진-신뢰도가-최종-답까지-미치는-영향)에서 입력과 검증 범위를 확인한다.
+
+## R9476 답변 비트를 묶어 정답과 상한 검산
+
+[실험 기록](experience-trust-followup.md#r9476-답변-비트를-묶어-정답과-상한-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9477 별도 학습 문항의 Qwen 응답 편향
+
+[실험 기록](experience-trust-followup.md#r9477-별도-학습-문항의-qwen-응답-편향)에서 입력과 검증 범위를 확인한다.
+
+## R9478 Gemma의 언어별 로짓 차 측정
+
+[실험 기록](experience-trust-followup.md#r9478-gemma의-언어별-로짓-차-측정)에서 입력과 검증 범위를 확인한다.
+
+## R9479 언어별 평균을 뺀 여덟 최종 답 계산
+
+[실험 기록](experience-trust-followup.md#r9479-언어별-평균을-뺀-여덟-최종-답-계산)에서 입력과 검증 범위를 확인한다.
+
+## R9480 보정 후 기억 제거와 강한 대조를 다시 비교
+
+[실험 기록](experience-trust-followup.md#r9480-보정-후-기억-제거와-강한-대조를-다시-비교)에서 입력과 검증 범위를 확인한다.
+
+## R9481 답변 편향과 정정 복원 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9481-답변-편향과-정정-복원-독립-검산)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -23124,6 +23180,12 @@ python research/evaluations/rtm_repair_memodaytwincache_data.py
 # python research/evaluations/rtm_repair_memodaytwincache_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaytwincache_score.py
 python research/evaluations/rtm_repair_memodaytwincache_verify.py
+python research/evaluations/rtm_repair_memodaytwinnative_data.py
+# python research/evaluations/rtm_repair_memodaytwinnative_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaytwinnative_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaytwinnative_policy.py
+python research/evaluations/rtm_repair_memodaytwinnative_score.py
+python research/evaluations/rtm_repair_memodaytwinnative_verify.py
 python research/evaluations/rtm_repair_memodaycopyprior_data.py
 # python research/evaluations/rtm_repair_memodaycopyprior_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaycopyprior_policy.py
@@ -23135,6 +23197,14 @@ python research/evaluations/rtm_repair_memodaycopybound_data.py
 python research/evaluations/rtm_repair_memodaycopybound_policy.py
 python research/evaluations/rtm_repair_memodaycopybound_score.py
 python research/evaluations/rtm_repair_memodaycopybound_verify.py
+python research/evaluations/rtm_repair_memodaycopyreach_policy.py
+python research/evaluations/rtm_repair_memodaycopyreach_score.py
+python research/evaluations/rtm_repair_memodaycopyreach_verify.py
+# python research/evaluations/rtm_repair_memodayanswercenter_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayanswercenter_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayanswercenter_policy.py
+python research/evaluations/rtm_repair_memodayanswercenter_score.py
+python research/evaluations/rtm_repair_memodayanswercenter_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
