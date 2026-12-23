@@ -62850,3 +62850,21 @@ Qwen 내부 단일은 정답이 133건에서 155건으로 늘었다. 보정된 �
 평가하는 업무를 제외한 128개 점수의 가운데 두 값을 평균했다. 두 모델의 원래 판정과 보정 판정 및 각 긍정·부정 쌍에 대한 순위, 구간과 통과 여부를 검산했다. Qwen 개선은 기존 표본의 편향을 본 뒤 만든 탐색 결과다. 추가 모델 실행은 없으며 보정된 총비용은 별도로 재지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycentered_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8872-prefix-repair-memodaycentered-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8872-prefix-repair-memodaycentered-verify.npz)
+
+### R8862 Qwen 연속 요청 256건 실측
+
+여섯 방식 각각 네 건을 한 건씩 처리했다. 모델에 들어가는 숫자 배정은 매번 두 가지다. 첫 요청에는 접두사 생성이 포함된다. 장치 계측은 예열 후 여덟 정책씩 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_run.py) · [실험 정보](../research/results/rtm-autoresearch-8862-prefix-repair-memodaylifetime-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8862-prefix-repair-memodaylifetime-qwen.npz)
+
+### R8863 Gemma 연속 요청 256건 실측
+
+같은 보고를 Qwen 종료 후 재생했다. 지연은 토큰화부터 CPU 응답까지이며 모델 가중치의 변경, 재사용 캐시의 변화, 후크 잔류 여부도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_run.py) · [실험 정보](../research/results/rtm-autoresearch-8863-prefix-repair-memodaylifetime-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8863-prefix-repair-memodaylifetime-gemma.npz)
+
+### R8864 요청 순서별 이진 판정 고정
+
+두 모델에서 각 요청의 두 숫자 배정과 로짓을 사용해 정답을 읽기 전 이진 판정을 고정했다. 모의실험과 달리 모든 경로의 연속 네 요청은 실제 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8864-prefix-repair-memodaylifetime-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8864-prefix-repair-memodaylifetime-policy.npz)
