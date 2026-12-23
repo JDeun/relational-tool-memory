@@ -61725,3 +61725,15 @@ R8719의 순서와 1,024건을 그대로 두고 3차와 4차에는 각 8건의 �
 경과 시간과 CPU, 8건 p50·95·99, 재계산·퇴출, 초기화와 상주 메모리, 추가 할당량, 이용 가능 시 GPU 누적 에너지와 정답당 에너지를 보고한다. CPU 및 시스템 에너지는 미측정이다. 8건씩 100ms 간격으로 들어올 경우의 단일 서버 대기 포함 지연을 실측 서비스 시간으로 계산하고 500ms 내 정답 수를 보조 보고한다. 실제 부하 재현과 구분한다.
 
 두 모델 모두에서 위 일치 조건, 256 KiB에서 재계산 감소, 총 서비스 시간 20% 이상 감소, p95 비증가, 4 MiB에서 총 시간 악화 10% 이내를 압축 후보의 다음 반복 시험 진입 기준으로 정한다. 압축으로 작은 한도에서는 절약하지만 큰 한도에서는 변환 비용이 들 것으로 예상한다. 두 직접 계산과 점수 대조 각각에 대해서는 두 용량에서 초당 정답 증가, 정답 수·기한 내 정답 수 비감소와 p95 비증가를 두 모델 모두에 요구한다. 단일 실행의 선별 기준이며 우위의 독립 입증은 반복 실험이 필요하다.
+
+### R8726 같은 1,024건과 두 저장 한도 고정
+
+256 KiB와 4 MiB를 각각 비운 상태에서 시작한다. 계정과 주문 순서는 R8719와 같다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybytes_data.py) · [실험 정보](../research/results/rtm-autoresearch-8726-prefix-repair-memodaybytes-data.json) · [원본 배열](../research/results/rtm-autoresearch-8726-prefix-repair-memodaybytes-data.npz)
+
+### R8727 실제 SQLite 변경과 정정에 사용할 원본 고정
+
+작업 프로세스마다 독립 사본을 만들고 과거 두 날짜와 재확인 결과를 한 트랜잭션에서 변경한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybytes_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8727-prefix-repair-memodaybytes-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8727-prefix-repair-memodaybytes-extra.npz)
