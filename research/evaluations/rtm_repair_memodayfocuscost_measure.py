@@ -42,12 +42,34 @@ def pack(x, index):
     return state, ids
 
 
-def schedule():
-    rng = np.random.default_rng(928901)
-    return np.stack([rng.permutation(7) for _ in range(24)])
+def schedule(seed=928901, count=7):
+    rng = np.random.default_rng(seed)
+    return np.stack([rng.permutation(count) for _ in range(24)])
 
 
-def measure(block):
+def project(down, hidden, arm):
+    """Return the full transform and its first physical input for diagnostics."""
+    if arm == 0:
+        return down(hidden), hidden
+    if arm not in (7, 8):
+        raise ValueError("Invalid down projection mode")
+    flat = hidden.contiguous().view(-1, hidden.shape[-1])
+    if arm == 7:
+        return down(flat).view(*hidden.shape[:-1], -1), flat
+    import torch
+
+    first, second = flat.chunk(2, dim=0)
+    return torch.cat((down(first), down(second)), dim=0).view(
+        *hidden.shape[:-1], -1
+    ), first
+
+
+def describe(v):
+    pad = (0,) * (4 - v.ndim)
+    return [(*pad, *v.shape), (*pad, *v.stride())]
+
+
+def measure(block, seed=928901, count=7):
     import torch
     from rtm_repair_memodaygate_layer import GateMemory
 
@@ -64,9 +86,10 @@ def measure(block):
     state, ids = map(torch.from_numpy, pack(x, bank["index"]))
     pack_ns = perf_counter_ns() - t
     readers = []
-    prep = np.empty(7, np.int64)
+    prep = np.empty(count, np.int64)
     for i, key in enumerate(
         ["shared", "shared", "direct", "post", "concat", "postConcat", "shared"]
+        + ["shared"] * (count - 7)
     ):
         t = perf_counter_ns()
         loc, sd, w, b = [
@@ -90,7 +113,7 @@ def measure(block):
             .reshape(v.shape[:-1])
         )
 
-    def run(arm, phase):
+    def run(arm, phase, diagnostic=False):
         a, b, *r = readers[arm]
         if arm in (2, 3, 4, 5):
             # Score each unique prompt once. A linear score of a mean
@@ -109,8 +132,12 @@ def measure(block):
             else:
                 gate = mlp.act_fn(mlp.gate_proj(norm(mean)))
                 hidden = gate * mlp.up_proj(norm(state))[ids]
-                if arm == 0:
-                    scores = dot(pair + mlp.down_proj(hidden), a)
+                if arm in (0, 7, 8):
+                    out, first = project(mlp.down_proj, hidden, arm)
+                    result = pair + out
+                    if diagnostic:
+                        return result.numpy(), [describe(hidden), describe(first)]
+                    scores = dot(result, a)
                 else:
                     scores = dot(pair, a) + dot(hidden, r[0])
         y = torch.where(signs[phase][..., None] > 0, scores[0], scores[1])
@@ -118,18 +145,18 @@ def measure(block):
         return y, y > 0
 
     raw = {
-        "order": schedule(),
-        "wall": np.empty((24, 7), np.int64),
-        "cpu": np.empty((24, 7), np.int64),
-        "scores": np.empty((26, 7, 2, 64, 4), np.float32),
-        "pred": np.empty((26, 7, 2, 64, 4), bool),
+        "order": schedule(seed, count),
+        "wall": np.empty((24, count), np.int64),
+        "cpu": np.empty((24, count), np.int64),
+        "scores": np.empty((26, count, 2, 64, 4), np.float32),
+        "pred": np.empty((26, count, 2, 64, 4), bool),
         "size": np.array([size(x) for x in readers]),
         "common": np.array([size([v]) for v in (state, ids, signs[0])]),
         "prep": prep,
         "packNs": np.asarray(pack_ns),
     }
     for _ in range(3):
-        for arm in range(7):
+        for arm in range(count):
             run(arm, 0)
     for j, row in enumerate(raw["order"]):
         for arm in row.tolist():
@@ -140,43 +167,51 @@ def measure(block):
             raw["scores"][j, arm] = y.numpy()
             raw["pred"][j, arm] = pred.numpy()
     for phase in (1, 2):
-        for arm in range(7):
+        for arm in range(count):
             y, pred = run(arm, phase)
             raw["scores"][23 + phase, arm] = y.numpy()
             raw["pred"][23 + phase, arm] = pred.numpy()
+    if count == 9:
+        states, layout = zip(*(run(i, 0, True) for i in (0, 7, 8)), strict=True)
+        raw["states"] = np.stack(states)
+        raw["layout"] = np.asarray(layout, np.int64)
     return raw
 
 
-def main(path, dest):
+def capture(path, dest, output, stage, registration, arms, seed):
     import qwen35_checkpoint as q
     import torch
 
-    out = dest / file(9289, "measure").name
+    out = dest / output.name
     if out.exists() or out.with_suffix(".npz").exists():
         raise FileExistsError(out)
     torch.set_num_threads(4)
     model, _ = q.load_checkpoint(path)
     versions = [p._version for p in model.parameters()]
     with torch.inference_mode():
-        raw = measure(model.model.language_model.layers[16])
+        raw = measure(model.model.language_model.layers[16], seed, len(arms))
     if versions != [p._version for p in model.parameters()]:
         raise ValueError("Model weights changed")
     io.save(
         out,
         {
-            "run": 9289,
-            "registration": REG,
+            "run": stage,
+            "registration": registration,
             "sources": [PINS[n] for n in (9267, 9269, 9270)],
             "revision": q.REVISION,
             "torch": str(torch.__version__),
             "platform": platform.platform(),
             "threads": 4,
-            "seed": 928901,
-            "arms": ARMS,
+            "seed": seed,
+            "arms": arms,
             "layout": "24 randomized rounds of 512 decisions plus untimed perturbation and restoration. Wall, process CPU and setup in ns. Common packed states, addresses and one relation table in bytes. Size counts prepared coefficients only.",
         },
         raw,
     )
+
+
+def main(path, dest):
+    capture(path, dest, file(9289, "measure"), 9289, REG, ARMS, 928901)
 
 
 if __name__ == "__main__":
