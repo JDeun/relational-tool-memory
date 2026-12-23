@@ -59989,3 +59989,21 @@ R8502에서 과거와 같은 추가 응답을 무시하자 기존 정답을 지�
 도구마다 한 시점에 한 번씩 추가 SQL을 수행했다. 2,048건의 추가 응답으로 매 시점의 최신 출처 확률을 계산했다. 도구별 이력을 이용하거나 사전 반환율을 0.5로 유지하는 경우를 계산하고, 잘못된 이전 배송일에서도 두 절차를 반복했다. 모든 흐름의 전반부 재계산 결과가 같았다. 숨겨진 출처 표지는 전달하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaymix_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8505-prefix-repair-memodaymix-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8505-prefix-repair-memodaymix-extra.npz)
+
+### R8506 Qwen에서 현재 관측의 코드와 점수 혼합 비교
+
+질문과 응답은 동일하게 유지했다. 신뢰도를 마지막 내부 쓰기 직전 두 기억의 차이에 곱했다. 같은 신뢰도로 네 가지 배송일 점수를 섞는 대조, 고정 위험을 가정하는 대조, 임계값으로 고르는 대조를 함께 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymix_run.py) · [실험 정보](../research/results/rtm-autoresearch-8506-prefix-repair-memodaymix-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8506-prefix-repair-memodaymix-qwen.npz)
+
+### R8507 Gemma의 내부·외부 경로와 상태 초기화 대조
+
+같은 주문에서 세 경로의 코드 혼합을 평가했다. 단일 GB10 예약에서 Qwen과 동시에 두 프로세스를 실행해 45.67초에 두 모델 원본을 모두 저장했다. 각 모델의 압축 배열 및 실행 정보 해시가 로컬 사본과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymix_run.py) · [실험 정보](../research/results/rtm-autoresearch-8507-prefix-repair-memodaymix-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8507-prefix-repair-memodaymix-gemma.npz)
+
+### R8508 36가지 판독 예측과 신뢰도 비교 고정
+
+실제 출처 및 정답을 열기 전에 36개 예측을 저장했다. 직접 계산은 훈련 가정과 시험 설정에서 각각 도구 상태를 추적하거나 과거값 반환율을 0.5로 고정한다. 어느 쪽에도 실제 출처를 알려주지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8508-prefix-repair-memodaymix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8508-prefix-repair-memodaymix-policy.npz)

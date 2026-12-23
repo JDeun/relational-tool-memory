@@ -50,6 +50,28 @@ def fits(data, public):
     return residual
 
 
+def verify_ledger(public, p, length, train):
+    """Validate the causal switch, deliberately wrong day and attenuation."""
+    c = attenuation(p, length, public["gate"])
+    np.testing.assert_allclose(c, public["posterior"], atol=1e-12, rtol=0)
+    wrong = public["wrongPrevious"]
+    support = train["static"] > 0
+    for i in range(len(wrong)):
+        if i % length == 0:
+            if wrong[i] != -1:
+                raise AssertionError("Cross-stream record")
+            continue
+        expected = next(
+            (p["previous"][i] + k) % 4
+            for k in range(1, 5)
+            if support[i - 1, (p["previous"][i] + k) % 4]
+        )
+        if expected != wrong[i]:
+            raise AssertionError("Unexpected feedback alteration")
+    attenuation({**p, "previous": wrong}, length, public["wrongGate"])
+    return wrong
+
+
 def evaluate(data, base, *, echo_audit=None):
     """Replay a seven-run panel against the same frozen training captures."""
     public, policy, score = map(data.read, (base, base + 4, base + 5))
@@ -68,23 +90,7 @@ def evaluate(data, base, *, echo_audit=None):
         recount(choice, truth["target"], truth["age"], score)
     else:
         rule, additional = echo_audit(data, public, extra, policy, truth, score)
-    c = attenuation(p, length, public["gate"])
-    np.testing.assert_allclose(c, public["posterior"], atol=1e-12, rtol=0)
-    wrong = public["wrongPrevious"]
-    support = train["static"] > 0
-    for i in range(len(wrong)):
-        if i % length == 0:
-            if wrong[i] != -1:
-                raise AssertionError("Cross-stream record")
-            continue
-        expected = next(
-            (p["previous"][i] + k) % 4
-            for k in range(1, 5)
-            if support[i - 1, (p["previous"][i] + k) % 4]
-        )
-        if expected != wrong[i]:
-            raise AssertionError("Unexpected feedback alteration")
-    attenuation({**p, "previous": wrong}, length, public["wrongGate"])
+    wrong = verify_ledger(public, p, length, train)
     stats = []
     slot_checks = []
     for j in range(2):
