@@ -61974,3 +61974,21 @@ Traceback (most recent call last):
                          ~~~~~~^^^
 IndexError: index 2 is out of bounds for dimension 0 with size 2
 ```
+
+### R8755 Qwen 새 보관함 정책과 두 출처 쌍 계측
+
+새 문구에 기존 개입을 적용했다. 문형별 첫 정책에서 두 출처 복사와 두 명시 입력의 동시 처리 시간을 추가 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransfer_run.py) · [실험 정보](../research/results/rtm-autoresearch-8755-prefix-repair-memodaytransfer-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8755-prefix-repair-memodaytransfer-qwen.npz)
+
+### R8756 Gemma 새 보관함 정책과 두 출처 쌍 계측
+
+같은 도구 변경과 이력을 사용해 새 후보 번호를 평가했다. 시간 비교에는 캐시 복제 시간을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransfer_run.py) · [실험 정보](../research/results/rtm-autoresearch-8756-prefix-repair-memodaytransfer-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8756-prefix-repair-memodaytransfer-gemma.npz)
+
+### R8757 재확인 정책별 선택과 후속 응답 동결
+
+각 정책이 본 증거로 출처를 고르고 선택 결과를 고정했다. 후보 날짜를 읽을 때와 같은 점수 차이, 정렬과 동점 처리를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransfer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8757-prefix-repair-memodaytransfer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8757-prefix-repair-memodaytransfer-policy.npz)
