@@ -62904,3 +62904,15 @@ R8871의 보정 가설은 내부 단일의 정답이 보정 전보다 8건 이�
 비용은 64개 정책의 네 요청을 차례로 실제 실행한다. 순서는 R8873에 섞어 둔 순서다. 직접, 직접에 같은 질문과 같은 선택 보고의 결과 저장을 허용한 경로, 내부 재사용, 명시 재사용, 쓰기 제거 재사용 다섯 가지다. 직접 저장은 매 정책 안에서만 허용하고 선택한 출처와 문장 전체 및 질문이 같아야 한다. 경계도 정책 안에서 같다. 두 보고를 함께 읽는 경로는 네 요청이 모두 다르다. GB10에서 모델을 하나씩 예열한 뒤 여덟 정책 단위의 처리 순서를 887306으로 섞는다. 첫 요청에 접두사 생성을 포함하고 토큰화에서 CPU 반환까지의 시간·p95·초당 정답·추가 최대 할당·정답당 GPU 에너지를 남긴다. 모델 적재와 공통 이력 처리는 제외한다.
 
 내부 방식의 비용 우위는 고유 이득에 더해 직접 두 경로보다 초당 정답이 많고 p95·추가 최대 할당·정답당 GPU 에너지가 모두 증가하지 않아야 한다. 실측과 진단 판정의 일치도 요구한다. 보조 가설은 직접 결과를 저장하면 직접 재실행과 같은 답을 유지하고 총시간을 35% 이상 줄인다는 것이다. 이는 반복이 많은 한정된 구성의 시험이다.
+
+### R8873 제조 물류와 문화 출판의 새 한영 질문
+
+앞선 두 업무와 문장이 겹치지 않는 32개 질문군을 만들었다. 각 언어의 두 도구에서 긍정·부정 네 조합을 제시한다. 두 언어의 이력과 출처는 각각 따로 생성했다. 관측에는 문장과 표시 순서, 이력·버전·조회 기록이 들어간다. 정답 비트는 별도로 계산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybulletin_data.py) · [실험 정보](../research/results/rtm-autoresearch-8873-prefix-repair-memodaybulletin-data.json) · [원본 배열](../research/results/rtm-autoresearch-8873-prefix-repair-memodaybulletin-data.npz)
+
+### R8874 새 보고를 보기 전 출처와 기존 경계를 확정했다
+
+소프트웨어 보고에서 추정한 R8870의 첫 경계를 제조·물류에, 생활 서비스의 두 번째 경계를 문화·출판에 적용한다. 출처는 조회했으면 응답을 쓰고 그 외에는 첫 기록을 따른다. 여덟 정책마다 다섯 경로를 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybulletin_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8874-prefix-repair-memodaybulletin-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8874-prefix-repair-memodaybulletin-extra.npz)
