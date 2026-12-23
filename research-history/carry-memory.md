@@ -15048,6 +15048,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8661-채점-전-상태별-판정과-복원-고정)에서 입력과 검증 범위를 확인한다.
 
+## R8662 현재 관계를 알려 주어도 불충분한 날짜 판정
+
+[실험 기록](experience-trust-followup.md#r8662-현재-관계를-알려-주어도-불충분한-날짜-판정)에서 입력과 검증 범위를 확인한다.
+
+## R8663 두 부호의 홀함수와 복원 및 실측 검산
+
+[실험 기록](experience-trust-followup.md#r8663-두-부호의-홀함수와-복원-및-실측-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8664 변경 이력과 두 관측을 이용한 검사 위치 고정
+
+[실험 기록](experience-trust-followup.md#r8664-변경-이력과-두-관측을-이용한-검사-위치-고정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19105,6 +19117,9 @@ python research/evaluations/rtm_repair_memodaystatus_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaystatus_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYBOTH_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaystatus_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYBOTH_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaystatus_policy.py
+python research/evaluations/rtm_repair_memodaystatus_score.py
+python research/evaluations/rtm_repair_memodaystatus_verify.py
+python research/evaluations/rtm_repair_memodayhazard_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

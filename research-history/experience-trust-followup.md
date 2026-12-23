@@ -61217,3 +61217,21 @@ R8657의 공지와 두 백본을 동결하고 독립적인 시뮬레이션으로
 3. 먼저 요청과 이력, 검사 위치를 고정한다. 그 뒤 선택된 검사만 실행한다. 같은 요청을 고른 경우 결과는 동일하다. 저장한 상태별 백본 점수와 날짜 쓰기 결과를 재생하며 SQL 실행 외에 새로운 GPU 시간으로 해석하지 않는다. 두 환경에서 별도 채점한다. 절감한 검사 수와 잘못 바뀐 답도 센다.
 
 1번이 예전 관계 고정 및 두 무작위 경로보다 각각 정답률 +2%p 이상이고 512묶음 단위 4,096회 재표집(866403)의 95% 하한이 양수일 때 이득으로 본다. 이력 순으로 항상 두 건 확인 대비 10% 이상 조회를 줄이고 정답률 차이 하한이 −1%p보다 클 때만 절감으로 본다. 두 모델에서 각각 판단하며 환경 B도 통과해야 변화에 강하다고 판정한다. 예측은 A에서 효과가 있고 B에서 반대로 악화될 수 있다는 것이다. 모델 고유 이득은 직접 세 종류 대비 +2%p와 하한 양수가 두 모델과 양쪽 환경에서 모두 필요하다.
+
+### R8662 현재 관계를 알려 주어도 불충분한 날짜 판정
+
+내부 정답률은 Qwen 49.93%, Gemma 50.46%이고 두 조건이 서로 다를 때는 50.00%, 50.39%다. 새 관계 확인·내부 고유·속도 기준을 만족하지 못했다. 직접 문자 릿지의 최고 정답률은 53.13%다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystatus_score.py) · [실험 정보](../research/results/rtm-autoresearch-8662-prefix-repair-memodaystatus-score.json) · [원본 배열](../research/results/rtm-autoresearch-8662-prefix-repair-memodaystatus-score.npz)
+
+### R8663 두 부호의 홀함수와 복원 및 실측 검산
+
+모든 입력에서 내부 점수는 두 기저값으로 정확히 복원했다. 정정 복원 오차, 비활성 변화, 실제 개입과 계측 선택 불일치 모두 0건이다. 일반 질의에 쓰기를 강제한 경우는 최상위 토큰이 49.72%, 6.11% 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystatus_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8663-prefix-repair-memodaystatus-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8663-prefix-repair-memodaystatus-verify.npz)
+
+### R8664 변경 이력과 두 관측을 이용한 검사 위치 고정
+
+새 주문 8,192건에서 각 묶음의 검사 위치만 고정했다. 과거 검증 17회의 채널 변동을 이용하고 관계가 바뀌어도 두 날짜의 선택에 영향이 없는 요청은 주 방식의 검사 대상에서 제외한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhazard_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8664-prefix-repair-memodayhazard-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8664-prefix-repair-memodayhazard-policy.npz)
