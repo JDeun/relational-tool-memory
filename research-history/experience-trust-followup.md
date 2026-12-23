@@ -66735,3 +66735,42 @@ R9336에서 기관별 확인은 실제 변화가 기관 단위일 때 효과적�
 - 과거 변화의 사건별 주소 평균을 뺀 행렬의 첫 오른쪽 특이벡터 부호로 두 집단을 나눈다. 불일치를 확인한 뒤 적용하는 방법은 전체 과반, 기관별 과반, 발견 집단별 과반, 발견 집단별 둘 이상 만장일치, 과거 변화 내적을 가중치로 한 확인 투표, 과거 고수다. 내적은 중심화 전 +1과 −1 기록 사이에서 구한다. 모든 방법에서 확인한 여덟 곳은 즉시 실제 결과를 쓴다. 과반 및 내적 투표는 엄격한 양수일 때만 최근을 채택한다.
 - 주 비교는 발견 집단 과반과 기관 과반이다. 방향을 맞춘 집단 복원 평균 90% 이상, 집단 유지에서 관계 +2곳 및 하한 양수, 나머지 다섯 환경에서 각각 하한 −1곳 이상이어야 범용 채택한다. 별도로 처음 네 대안 환경인 재편·독립·전체 변화·관측 오류만 손실 한도를 지키고 원래 집단 유지에서 이득이면 제한적 효과로 기록한다. 직접 내적 투표보다 집단 유지에서 +1곳과 양의 하한이 있어야 관계 압축 이득으로 인정한다.
 - R9335와 같은 두 모델과 일곱 경로에서 512건의 정답을 재생한다. 내부 경로의 발견 집단 과반이 기관별 과반보다 집단 유지에서 +8건과 양의 하한을 지키고 나머지 다섯 환경 각각 하한 −8건 이상이어야 모델별 전파를 채택한다. 모델 내부 고유 우위는 발견 집단 과반에서 모든 환경과 여섯 대조에 대해 +8건 및 양의 하한을 요구한다. 시드 934101, 128개 이력의 4,096회 짝 재표집이다. 이 실험의 집단 발견은 모델 외부 통계 계산이고 단독으로 내부 이득을 입증할 수 없다.
+
+### R9338 이름을 숨긴 두 집단의 변화 기록
+
+새 이력 128개마다 사건 32개에서 기관을 가로지르는 두 집단의 변화 방향을 독립적으로 정했다. 기록 오류를 15% 섞고 현재 규정은 여섯 환경으로 나눴다. 판단 입력은 공동 변화 이력과 현재의 관측 합계와 조회 응답이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatentgroup_data.py) · [실험 정보](../research/results/rtm-autoresearch-9338-prefix-repair-memodaylatentgroup-data.json) · [원본 배열](../research/results/rtm-autoresearch-9338-prefix-repair-memodaylatentgroup-data.npz)
+
+### R9339 공동 변화의 여섯 환경에서 실제 조회
+
+같은 이상 위치가 보이는 여섯 환경에서 SQL로 각각 여덟 주소를 조회했다. 이력 안에서 선택한 위치는 정확히 같았다. 조회 전에는 실제 현재 규정과 집단을 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatentgroup_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9339-prefix-repair-memodaylatentgroup-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9339-prefix-repair-memodaylatentgroup-measure.npz)
+
+### R9340 사건별 평균을 빼고 관계 집단 발견
+
+중심화한 과거 이력의 첫 오른쪽 특이벡터 부호로 두 집단을 나눴다. 같은 여덟 응답으로 전체·기관별·발견 집단별 과반과 만장일치, 직접 내적, 과거 유지의 여섯 판단을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatentgroup_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9340-prefix-repair-memodaylatentgroup-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9340-prefix-repair-memodaylatentgroup-policy.npz)
+
+### R9341 집단 복원은 성공하고 고정 적용은 실패
+
+집단 소속은 평균 99.80% 복원됐다. 그 집단을 따라 바뀌면 기관 과반보다 +3.73곳이지만 한 기관만 바뀌면 −4.15곳이었다. 집단 유지에서 직접 내적 대비 +0.17곳으로 사전 기준 +1곳에는 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatentgroup_score.py) · [실험 정보](../research/results/rtm-autoresearch-9341-prefix-repair-memodaylatentgroup-score.json) · [원본 배열](../research/results/rtm-autoresearch-9341-prefix-repair-memodaylatentgroup-score.npz)
+
+### R9342 집단 방향과 전파 손실의 독립 검산
+
+[정수 공분산 검산](../research/evaluations/rtm_repair_memodaylatentgroup_audit.py)과 원본 출력 재채점으로 확인했다. 집단 유지에서 내부 정답이 Qwen 11.78건과 Gemma 21.66건 늘었으나 한 기관 변화에서 12.50건과 24.16건 줄었다. 범용 전파와 내부 고유 우위는 기각했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatentgroup_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9342-prefix-repair-memodaylatentgroup-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9342-prefix-repair-memodaylatentgroup-verify.npz)
+
+### R9343∼9347 사전 등록 · 여덟 응답으로 두 설명 중 어느 쪽을 믿을지 결정한다
+
+R9341에서 과거 관계를 잘 찾아도 항상 적용하면 기관 변화에서 손실이 컸다. 이번에는 같은 조회에서 어느 설명이 반례를 덜 만드는지 직접 비교한다. 두 종류 변화에서 각각 고정한 유리한 방법에 근접할 것으로 예상하나 확인 응답 자체가 틀리거나 집단이 재편된 뒤에는 이득이 작을 수 있다.
+
+- R9338의 생성 절차를 새 시드 9343000∼9343127에서 실행한다. 같은 여섯 환경에 R9339와 같은 방식으로 SQL 조회를 실행하고 환경 순서는 시드 934401로 섞는다. 시드 934402로 이력마다 확인한 여덟 응답 중 하나를 고르고 회신 부호를 반전시켰다가 원복한다. 정답은 변하지 않는다. 응답 정정은 외부에서 제공한다.
+- 여섯 기존 방법과 경쟁 선택을 비교한다. 과거와 최근이 다른 곳의 조회에서 최근을 지지하면 +1, 과거를 지지하면 −1을 센다. 기관 또는 발견 집단마다 부호 합의 절댓값을 구한 뒤 두 값을 합친다. 발견 집단의 합이 더 큰 경우에만 그 집단별 과반을 채택한다. 나머지는 기관별 과반이다. 두 설명의 입력과 사후 조정은 동일하다. 실제 집단과 환경은 선택에 사용하지 않는다.
+- 128개 이력을 4,096회 짝 재표집한다. 시드 934601이다. 정상·오염·복원 각각 같은 선택의 정답이 32곳 중 몇 곳인지와 R9335의 512건 기준 판독기 일곱 개의 이득을 따로 구한다. 정상에서 과거 집단이 유지될 때 기관 고정보다, 기관 단위 변화에서 발견 집단 고정보다 각각 +2곳 이상과 하한 양수여야 한다. 모든 환경에서 두 고정 방식 각각에 대한 하한 −1곳 이상과 원복 후 모든 결정 복원을 요구한다. 같은 기준을 오염 중에도 지키는지 별도 판정한다.
+- 위 관계 기준에 더해 모델별 내부 판독은 두 목표 환경에서 각각 +8건과 하한 양수, 모든 환경에서 둘에 대해 하한 −8건 이상이어야 한다. 정상에서 경쟁 선택 내부 판독과 쓰기 제거·직접 네 경로·hz를 비교해 여섯 환경과 여섯 대조 각각 +8건 및 하한 양수일 때만 내부 고유 우위다. 직접 내적으로 결정한 정책의 정답과 비교도 함께 공개한다.
