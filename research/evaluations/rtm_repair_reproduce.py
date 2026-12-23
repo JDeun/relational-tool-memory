@@ -601,6 +601,7 @@ ROUNDS = (
     ("memodaymixgate", ("measure", "score", "verify")),
     ("memodayonly", ("data", "qwen", "policy", "score", "verify")),
     ("memodaygatecross", ("policy", "score", "verify")),
+    ("memodayfirstcost", ("measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1013,6 +1014,7 @@ CAPTURES = {
     9226,
     9234,
     9238,
+    9245,
 }
 
 

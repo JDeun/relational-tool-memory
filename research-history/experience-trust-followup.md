@@ -65969,3 +65969,21 @@ R9231의 선택과 확률을 R9239의 내부 단독과 꺼짐 및 두 직접 대
 각 표본의 총수요로 다시 나눴다. 여덟 곳 가중과 원래 MLP·보고 직접 간 차이의 95% 구간은 이력만 뽑으면 [3.116, 7.819], 규정도 뽑으면 [−9.930, 22.301]이었다. 64개 이력에서 반복한 판정을 서로 독립인 새 규정으로 해석할 수 없다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaygatecross_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9244-prefix-repair-memodaygatecross-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9244-prefix-repair-memodaygatecross-verify.npz)
+
+### R9245 첫 판정의 공통 처리와 두 기관의 판독을 분리해 측정했다
+
+맥 CPU 4스레드에서 32규정을 한 번씩 읽고 각 규정의 16개 판정에 네 경로를 5회씩 순서를 섞어 적용했다. 토큰화부터 질문과 두 보고의 17층 요약까지 120.429초였다. 공통 벡터 98,304바이트, 판독기 49,168 또는 98,320바이트, 한 프로세스 전체의 최대 RSS는 2,760,491,008바이트였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfirstcost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9245-prefix-repair-memodayfirstcost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9245-prefix-repair-memodayfirstcost-measure.npz)
+
+### R9246 처음 읽을 때와 다시 판독할 때 비용 차이가 달랐다
+
+512건에서 내부 단독과 질문·보고 직접의 첫 판정은 각각 120.531초와 120.437초, 재판독만 보면 101.624ms와 8.248ms였다. 내부의 초당 정답 차이는 첫 판정 +3.38% [−1.47, 8.94], 재판독 −91.60% [−92.36, −90.64]다. 원래 MLP·보고 직접 대비 두 구간은 모두 0을 포함했다. 효율 우위는 어느 조건에서도 통과하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfirstcost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9246-prefix-repair-memodayfirstcost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9246-prefix-repair-memodayfirstcost-score.npz)
+
+### R9247 원래 판정과 시계 및 수요 단위를 검산했다
+
+네 경로 모두 R9239 대비 최대 점수 오차와 판정 불일치가 0이었다. 규정별 반복 중앙값, 묶음 p95, CPU와 경과 시간, 4,096회 짝 재표집 및 반복 횟수별 초당 정답을 재현했다. 첫 판정은 공통 시간과 판독 시간의 합이며 생성과 도구 호출은 제외한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfirstcost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9247-prefix-repair-memodayfirstcost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9247-prefix-repair-memodayfirstcost-verify.npz)
