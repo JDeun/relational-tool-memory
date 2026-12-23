@@ -16532,6 +16532,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9032-기억의-절반이-엉뚱한-질문에-연결되는-순열과-측정-순서를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R9033 Qwen의 판독 직전 블록에서 사례 평균 벡터를 쓰거나 지웠다
+
+[실험 기록](experience-trust-followup.md#r9033-qwen의-판독-직전-블록에서-사례-평균-벡터를-쓰거나-지웠다)에서 입력과 검증 범위를 확인한다.
+
+## R9034 정정 전후의 판독 점수와 후단 보정 및 주소 허용 여부를 검산했다
+
+[실험 기록](experience-trust-followup.md#r9034-정정-전후의-판독-점수와-후단-보정-및-주소-허용-여부를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9035 오연결 때 신뢰 검사가 내부 쓰기의 손실을 줄였고 후단 평균 보정이 앞섰다
+
+[실험 기록](experience-trust-followup.md#r9035-오연결-때-신뢰-검사가-내부-쓰기의-손실을-줄였고-후단-평균-보정이-앞섰다)에서 입력과 검증 범위를 확인한다.
+
+## R9036 같은 주소로 복귀한 모든 판정과 짝 차이의 구간을 검산했다
+
+[실험 기록](experience-trust-followup.md#r9036-같은-주소로-복귀한-모든-판정과-짝-차이의-구간을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## R9037 정책이 바뀐 경우와 진단 도구가 잘못된 경우의 관측을 같게 만들었다
 
 [실험 기록](experience-trust-followup.md#r9037-정책이-바뀐-경우와-진단-도구가-잘못된-경우의-관측을-같게-만들었다)에서 입력과 검증 범위를 확인한다.
@@ -16592,13 +16608,17 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9051-새-구조를-허용하는-조건과-기존-기억-보존-한도를-독립-검산했다)에서 입력과 검증 범위를 확인한다.
 
-## R9033 Qwen의 판독 직전 블록에서 사례 평균 벡터를 쓰거나 지웠다
+## R9052 과거 구조 하나만 남기는 방식과 사전 확률 전체를 보관하는 경로를 아홉 번씩 측정했다
 
-[실험 기록](experience-trust-followup.md#r9033-qwen의-판독-직전-블록에서-사례-평균-벡터를-쓰거나-지웠다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r9052-과거-구조-하나만-남기는-방식과-사전-확률-전체를-보관하는-경로를-아홉-번씩-측정했다)에서 입력과 검증 범위를 확인한다.
 
-## R9034 정정 전후의 판독 점수와 후단 보정 및 주소 허용 여부를 검산했다
+## R9053 처음 압축할 때 CPU 시간이 줄고 그 뒤 갱신과 판정은 비슷했다
 
-[실험 기록](experience-trust-followup.md#r9034-정정-전후의-판독-점수와-후단-보정-및-주소-허용-여부를-검산했다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r9053-처음-압축할-때-cpu-시간이-줄고-그-뒤-갱신과-판정은-비슷했다)에서 입력과 검증 범위를 확인한다.
+
+## R9054 시작과 종료 카운터에서 중앙값과 판정 일치를 검산했다
+
+[실험 기록](experience-trust-followup.md#r9054-시작과-종료-카운터에서-중앙값과-판정-일치를-검산했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -21028,6 +21048,10 @@ python research/evaluations/rtm_repair_memodayrate_score.py
 python research/evaluations/rtm_repair_memodayrate_verify.py
 python research/evaluations/rtm_repair_memodaycenterbank_data.py
 python research/evaluations/rtm_repair_memodaycenterbank_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaycenterbank_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYCENTERBANK_QWEN_OUT"
+python research/evaluations/rtm_repair_memodaycenterbank_policy.py
+python research/evaluations/rtm_repair_memodaycenterbank_score.py
+python research/evaluations/rtm_repair_memodaycenterbank_verify.py
 python research/evaluations/rtm_repair_memodaytwincause_data.py
 python research/evaluations/rtm_repair_memodaytwincause_fit.py
 python research/evaluations/rtm_repair_memodaytwincause_policy.py
@@ -21043,8 +21067,9 @@ python research/evaluations/rtm_repair_memodaysignreset_fit.py
 python research/evaluations/rtm_repair_memodaysignreset_policy.py
 python research/evaluations/rtm_repair_memodaysignreset_score.py
 python research/evaluations/rtm_repair_memodaysignreset_verify.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaycenterbank_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYCENTERBANK_QWEN_OUT"
-python research/evaluations/rtm_repair_memodaycenterbank_policy.py
+python research/evaluations/rtm_repair_memodaysigncost_measure.py
+python research/evaluations/rtm_repair_memodaysigncost_score.py
+python research/evaluations/rtm_repair_memodaysigncost_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

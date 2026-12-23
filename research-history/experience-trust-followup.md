@@ -64239,6 +64239,30 @@ R9029의 Qwen은 사례 보정을 내부 한 방향에 쓰거나 같은 수를 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9032-prefix-repair-memodaycenterbank-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9032-prefix-repair-memodaycenterbank-extra.npz)
 
+### R9033 Qwen의 판독 직전 블록에서 사례 평균 벡터를 쓰거나 지웠다
+
+여덟 행씩 한영 질문을 처리했다. 정상과 오연결 및 정정에서 쓰기 제거, 조건부 쓰기와 무조건 쓰기를 각각 모델로 실행했다. 일반 질문 24개는 정상 주소로 복구한 뒤 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_run.py) · [실험 정보](../research/results/rtm-autoresearch-9033-prefix-repair-memodaycenterbank-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9033-prefix-repair-memodaycenterbank-qwen.npz)
+
+### R9034 정정 전후의 판독 점수와 후단 보정 및 주소 허용 여부를 검산했다
+
+모델이 저장한 벡터에서 신뢰도와 후단 비교의 보정량을 다시 계산했다. 수정 전 상태와 쓰기를 제거한 판독은 같았고 정정 후 모든 방법의 점수가 정확히 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9034-prefix-repair-memodaycenterbank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9034-prefix-repair-memodaycenterbank-policy.npz)
+
+### R9035 오연결 때 신뢰 검사가 내부 쓰기의 손실을 줄였고 후단 평균 보정이 앞섰다
+
+오연결 때 조건부 내부 쓰기는 215건으로 무조건 내부 쓰기 210건보다 5건, 구간은 1∼9건 더 맞혔다. 사례 평균을 후단에서 조건부로 뺀 경로는 222건이었고 내부 고유 우위는 실패했다. 교환된 128건에 한정하면 기본이 112건, 조건부 내부가 111건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_score.py) · [실험 정보](../research/results/rtm-autoresearch-9035-prefix-repair-memodaycenterbank-score.json) · [원본 배열](../research/results/rtm-autoresearch-9035-prefix-repair-memodaycenterbank-score.npz)
+
+### R9036 같은 주소로 복귀한 모든 판정과 짝 차이의 구간을 검산했다
+
+32개 질문 단위의 결과를 다시 계산했다. 주소 교환 쌍을 한 단위로 묶어도 오연결 상태에서 무조건 내부 대비 이득의 95% 구간은 1∼10건이다. 외부에서 주소를 바로잡은 후 6개 경로 모두 처음과 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9036-prefix-repair-memodaycenterbank-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9036-prefix-repair-memodaycenterbank-verify.npz)
+
 ### R9037∼9041 사전 등록 · 정책 변화와 진단 도구 고장을 구분하는 개입
 
 같은 질문에 대한 과거 기록이 틀려진 것인지, 확인 도구가 틀린 것인지가 최초 관찰로는 구분되지 않는 상황을 만든다. 8개 묶음에 각각 8개 업무가 있다. 오래된 기록은 독립 균등 이진값이다. 각 묶음에서 실제 정책 변화 S와 진단기 반전 B를 서로 독립으로 뽑고 둘의 확률은 환경 전체에서 각각 큰 값과 작은 값 또는 그 반대다. 짝 환경은 S와 B 자체를 맞바꾼다. 정답은 과거 기록 XOR S다. 첫 진단은 과거 기록 XOR S XOR B라 두 환경에서 같다. 변경된 진단의 표시 D는 S XOR B다. 두 원인 해석은 사전 동률이다.
@@ -64369,14 +64393,20 @@ R9050의 192개 구조·변화 조합에서 학습 초기화 방식과 전체 �
 
 주 예측은 과거부터 최종 추정까지 모든 조합을 처리한 회차별 CPU 시간 중앙값이 학습 쪽에서 20% 이상 낮고 벽시계 시간 중앙값도 낮은 것이다. 이미 압축한 과거에서 출발한 최근 갱신과 이후 판정의 합, 단계별 소요, 추가 보관 상태 바이트 및 공통 표 크기를 별도로 보고한다. 저장 크기는 배열 내용만 세고 최대 프로세스 할당과 구별한다. 비용 판정은 선택한 두 구현에 국한한다.
 
-### R9033 Qwen의 판독 직전 블록에서 사례 평균 벡터를 쓰거나 지웠다
+### R9052 과거 구조 하나만 남기는 방식과 사전 확률 전체를 보관하는 경로를 아홉 번씩 측정했다
 
-여덟 행씩 한영 질문을 처리했다. 정상과 오연결 및 정정에서 쓰기 제거, 조건부 쓰기와 무조건 쓰기를 각각 모델로 실행했다. 일반 질문 24개는 정상 주소로 복구한 뒤 검사했다.
+한 스레드로 실행했다. 압축 이후 보관 상태는 16바이트와 17,920바이트였으며 공통 후보와 전이표는 1,290,240바이트다. 각 경로에서 이전에 고정한 판정과의 불일치는 없었다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_run.py) · [실험 정보](../research/results/rtm-autoresearch-9033-prefix-repair-memodaycenterbank-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9033-prefix-repair-memodaycenterbank-qwen.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodaysigncost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9052-prefix-repair-memodaysigncost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9052-prefix-repair-memodaysigncost-measure.npz)
 
-### R9034 정정 전후의 판독 점수와 후단 보정 및 주소 허용 여부를 검산했다
+### R9053 처음 압축할 때 CPU 시간이 줄고 그 뒤 갱신과 판정은 비슷했다
 
-모델이 저장한 벡터에서 신뢰도와 후단 비교의 보정량을 다시 계산했다. 수정 전 상태와 쓰기를 제거한 판독은 같았고 정정 후 모든 방법의 점수가 정확히 복원됐다.
+192개 조합 전체의 CPU 중앙값은 학습 32.28ms와 전체 사전 48.50ms였다. 과거 상태를 이미 보관하면 각각 29.99ms와 29.71ms였다. SQL이나 백본 실행을 제외한 측정이다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9034-prefix-repair-memodaycenterbank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9034-prefix-repair-memodaycenterbank-policy.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodaysigncost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9053-prefix-repair-memodaysigncost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9053-prefix-repair-memodaysigncost-score.npz)
+
+### R9054 시작과 종료 카운터에서 중앙값과 판정 일치를 검산했다
+
+각 경로의 가중 평균 관계 행렬은 해당 R9049 원본과 최대 6.89×10⁻¹⁵ 이내로 일치했다. 처음부터 시작하는 경우의 CPU 20% 절감과 벽시계 시간 감소 기준을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysigncost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9054-prefix-repair-memodaysigncost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9054-prefix-repair-memodaysigncost-verify.npz)
