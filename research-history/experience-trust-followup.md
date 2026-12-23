@@ -66440,3 +66440,21 @@ R9298의 직접 어텐션 상태와 평균 결합 경로에서 각각 한 구간
 전체 내부 상태 최대 오차는 0.000003 미만이었고 판정 차이는 없었다. 각 실행 전 할당을 빼고 경로별 추가 최고치를 재계산했다. 시간 구간에서 분할 절감률은 52.15∼54.11%였다. 분할의 초당 정답은 원래 블록 직접 대비 68.77%로 효율 우위는 확인되지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayfocusgpu_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9300-prefix-repair-memodayfocusgpu-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9300-prefix-repair-memodayfocusgpu-verify.npz)
+
+### R9301 짧았던 에너지 측정을 경로별 최소 이 초로 늘렸다
+
+같은 FP32 모델·입력으로 빠른 두 경로는 구간당 65,536회, 직접 블록과 두 내부 전체 상태 경로는 각각 4,096회 실행했다. 순서를 섞어 네 번씩 측정했다. 모든 구간에서 GPU 동기화 전후의 기기 누적 mJ와 마지막 점수를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusenergy_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9301-prefix-repair-memodayfocusenergy-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9301-prefix-repair-memodayfocusenergy-measure.npz)
+
+### R9302 연장한 구간에서 직접 계산이 정답당 에너지를 적게 썼다
+
+모든 구간이 2.476∼4.241초였고 카운터가 증가했다. 정답 한 건당 기기 전체 에너지는 직접 어텐션 0.00160mJ, 어텐션과 평균 0.00271mJ, 직접 블록 0.09670mJ, 내부 연속 0.13990mJ, 내부 분할 0.14125mJ였다. 공통 전처리와 후속 층 비용은 포함하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusenergy_score.py) · [실험 정보](../research/results/rtm-autoresearch-9302-prefix-repair-memodayfocusenergy-score.json) · [원본 배열](../research/results/rtm-autoresearch-9302-prefix-repair-memodayfocusenergy-score.npz)
+
+### R9303 모든 장시간 구간의 판정과 에너지 순서를 검산했다
+
+경로별 마지막 점수의 최대 절대 오차는 0.000004 미만이고 판정이 모두 같았다. 다섯 경로가 에너지 유효성 기준을 충족했다. 직접 어텐션 두 경로의 최댓값은 모두 내부 두 경로의 최솟값보다 작았다. 원래 블록 직접 대조의 네 구간 범위도 내부 범위와 겹치지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusenergy_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9303-prefix-repair-memodayfocusenergy-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9303-prefix-repair-memodayfocusenergy-verify.npz)
