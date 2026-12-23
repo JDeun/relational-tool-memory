@@ -62040,3 +62040,15 @@ R8753의 한영 보관함 과제와 출처 변경·오류 확률, 변경 또는 
 네 건 완료 시간 중앙값·95백분위, 초당 정답, 단건 첫 답과 후속 지연, 처리 토큰과 호출 수, 유지한 캐시 바이트, 모델 상주 후 CUDA 최대 추가 할당, CPU 시간과 가능할 때 GPU 장치 에너지를 기록한다. 에너지는 방식별 8정책 묶음에서 계측하며 CPU 전력과 기기 전체 전력을 추정하지 않는다. 직접 방식 GPU 전력은 해당 없음이다. 관측치 0 또는 누락을 무료로 보지 않는다.
 
 내부 두 출처 방식의 네 건 동시 실행은 순차 대비 두 모델 모두에서 정답 감소 1%p 이내, 결정 일치 99% 이상, 네 건 중앙값과 95백분위 모두 25% 이상 단축, 초당 정답 증가를 예상한다. 최대 추가 할당까지 늘지 않아야 메모리 손해 없는 개선으로 판정한다. 같은 도착 조건에서 직접 대비 정답 증가, 중앙값과 95백분위 및 추가 GPU 할당 비증가, 초당 정답 증가를 모두 만족할 때만 직접 우위를 인정한다. 구조화된 출처가 이미 주어져 있으므로 직접 우위는 예상하지 않는다. 같은 비용 항목을 명시 대조와도 비교한다. 단건 처리 시 미래 주문을 미리 쓰지 않는다.
+
+### R8763 새 보관함 요청과 관측 고정
+
+새 난수에서 64개 정책과 256개 예약을 생성했다. 버전 변경 또는 과거 불일치를 우선해 조회한 24건만 사용한다. 판독할 정답은 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_data.py) · [실험 정보](../research/results/rtm-autoresearch-8763-prefix-repair-memodayserve-data.json) · [원본 배열](../research/results/rtm-autoresearch-8763-prefix-repair-memodayserve-data.npz)
+
+### R8764 출처 선택과 방식별 실행 순서 고정
+
+첫 영수증 또는 실제 조회한 결과에서 출처를 다시 결정해 확인했다. 문형 8개마다 단건과 묶음, 6개 방식의 실행 순서를 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8764-prefix-repair-memodayserve-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8764-prefix-repair-memodayserve-extra.npz)
