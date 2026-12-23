@@ -17020,6 +17020,50 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9154-처음부터-다른-답을-낸-보고에서-내부와-직접-계산의-정답-차이는-모두-0이었다)에서 입력과 검증 범위를 확인한다.
 
+## R9155 16번째 판독 축과 분리해 17번째 선형 어텐션 질의의 부호를 바꾸는 시험을 고정했다
+
+[실험 기록](experience-trust-followup.md#r9155-16번째-판독-축과-분리해-17번째-선형-어텐션-질의의-부호를-바꾸는-시험을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9156 학습 보고의 질의를 반전시키면서 누적 상태와 다른 토큰을 유지했다
+
+[실험 기록](experience-trust-followup.md#r9156-학습-보고의-질의를-반전시키면서-누적-상태와-다른-토큰을-유지했다)에서 입력과 검증 범위를 확인한다.
+
+## R9157 같은 훈련 자료의 내부 및 후단 판독기와 네 직접 판독기를 동결했다
+
+[실험 기록](experience-trust-followup.md#r9157-같은-훈련-자료의-내부-및-후단-판독기와-네-직접-판독기를-동결했다)에서 입력과 검증 범위를 확인한다.
+
+## R9158 새 한영 보고에서 기관별 관측으로 실제 질의 개입을 실행했다
+
+[실험 기록](experience-trust-followup.md#r9158-새-한영-보고에서-기관별-관측으로-실제-질의-개입을-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R9159 두 기관의 실측 결과에서 아홉 가지 판독과 근거 정정 과정을 재생했다
+
+[실험 기록](experience-trust-followup.md#r9159-두-기관의-실측-결과에서-아홉-가지-판독과-근거-정정-과정을-재생했다)에서 입력과 검증 범위를 확인한다.
+
+## R9160 새 질의 쓰기는 364건을 맞혔고 16번째 직접은 420건을 맞혔다
+
+[실험 기록](experience-trust-followup.md#r9160-새-질의-쓰기는-364건을-맞혔고-16번째-직접은-420건을-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R9161 반 차이와 어텐션 직접 계산이 실제로 54건에서 다른 행동을 냈다
+
+[실험 기록](experience-trust-followup.md#r9161-반-차이와-어텐션-직접-계산이-실제로-54건에서-다른-행동을-냈다)에서 입력과 검증 범위를 확인한다.
+
+## R9162 추가 조회의 정보 가치를 32개 장소별로 분해했다
+
+[실험 기록](experience-trust-followup.md#r9162-추가-조회의-정보-가치를-32개-장소별로-분해했다)에서 입력과 검증 범위를 확인한다.
+
+## R9163 새 이력 64개에서 수요를 반영해 마지막 확인 장소를 선택했다
+
+[실험 기록](experience-trust-followup.md#r9163-새-이력-64개에서-수요를-반영해-마지막-확인-장소를-선택했다)에서 입력과 검증 범위를 확인한다.
+
+## R9164 현재 수요가 정확하면 같은 조회 횟수에서 내부 정답이 평균 3.04건 늘었다
+
+[실험 기록](experience-trust-followup.md#r9164-현재-수요가-정확하면-같은-조회-횟수에서-내부-정답이-평균-304건-늘었다)에서 입력과 검증 범위를 확인한다.
+
+## R9165 균등 조회 대비 개선과 오래된 수요의 손해를 확인하고 단순 우선순위 대비 우위는 보류했다
+
+[실험 기록](experience-trust-followup.md#r9165-균등-조회-대비-개선과-오래된-수요의-손해를-확인하고-단순-우선순위-대비-우위는-보류했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21570,6 +21614,17 @@ python research/evaluations/rtm_repair_memodaypaircost_verify.py
 python research/evaluations/rtm_repair_memodaysecant_data.py
 python research/evaluations/rtm_repair_memodaysecant_score.py
 python research/evaluations/rtm_repair_memodaysecant_verify.py
+python research/evaluations/rtm_repair_memodayquerysign_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayquerysign_train.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayquerysign_fit.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayquerysign_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayquerysign_policy.py
+python research/evaluations/rtm_repair_memodayquerysign_score.py
+python research/evaluations/rtm_repair_memodayquerysign_verify.py
+python research/evaluations/rtm_repair_memodaydemand_data.py
+python research/evaluations/rtm_repair_memodaydemand_policy.py
+python research/evaluations/rtm_repair_memodaydemand_score.py
+python research/evaluations/rtm_repair_memodaydemand_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

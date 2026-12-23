@@ -65257,3 +65257,69 @@ R9147에서 새 내부 방식과 축의 직접 계산이 각각 366건을 맞혔
 - 과거 이력으로 복원한 순서를 따라 공통 3+3+2곳을 새 SQLite 읽기로 조회한다. 아홉 번째는 ① 기존의 전체 오분류 기대 감소 최대, ② 자주 쓰는 곳의 가중치를 반영한 전체 오분류 기대 감소 최대, ③ 그 장소 하나의 가중치와 오분류 확률의 곱 최대, ④ 잘못 옮긴 가중치로 전체 감소 최대인 곳을 각각 선택해 실제 응답을 받는다. 모두 R9128과 R9134의 고정된 확률만 사용하며 동률은 12자리 반올림 후 복원 순위 우선이다. 답변 뒤 과거를 바꿀 확률 문턱은 0.5 초과다. 각 방법은 9곳을 네 차례에 걸쳐 본다. 첫 여덟 곳에서의 판단을 참고용으로 보존한다.
 - 비용 단위는 실제 가중치를 곱한 오분류 수를 2로 나눈 32곳 환산 오류다. 512건 환산 행동은 R9159의 내부·제거·직접 등 아홉 방식에서 기관 방향별로 실측한 출력을 재생한다. 신뢰 정책을 정할 때 직접·내부의 출력이나 정답은 쓰지 않는다. 대기 시간·추론 속도를 측정하지 않는다.
 - ②는 ①보다 평균 가중 오류를 0.05곳 이상 줄이고 ③보다 0.02곳 이상 줄여야 한다. 내부 정답이 ①보다 평균 1건 이상 늘어야 하며, ④가 ①보다 평균 0.05곳 넘게 나빠지면 과거 수요가 바뀔 때 안전하지 않다고 본다. 개선과 악화 모두 이력 단위 4,096회 짝 재표집 95% 구간 하한 양수도 요구한다. 난수는 916405다. ① 대비 오류 개선은 통과하되 ③ 대비 개선과 내부 행동 기준은 미달할 것으로 예상한다. 수요 변화 시 악화도 예상한다. 모든 후보의 ② 경로 순위를 보고한다. 조회 정책 자체의 이득을 내부 쓰기의 고유 이득으로 판정하지 않는다.
+
+### R9155 16번째 판독 축과 분리해 17번째 선형 어텐션 질의의 부호를 바꾸는 시험을 고정했다
+
+모든 판독기는 같은 훈련군 B의 한영 보고 256개만 사용한다. 처음 쓰는 장난감 대여소 16개와 야간 수목원 16개 정책에서 기관별 입력과 두 단계 연결을 새로 생성했다. 저장한 개별 경험과 버퍼의 결합 방향으로 활성 토큰 중 마지막 토큰의 질의만 바꾼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerysign_data.py) · [실험 정보](../research/results/rtm-autoresearch-9155-prefix-repair-memodayquerysign-data.json) · [원본 배열](../research/results/rtm-autoresearch-9155-prefix-repair-memodayquerysign-data.npz)
+
+### R9156 학습 보고의 질의를 반전시키면서 누적 상태와 다른 토큰을 유지했다
+
+Qwen의 17번째 블록에서 두 부호로 실행했다. 32묶음에서 질의와 어텐션 출력의 반대 방향 오차, 다른 토큰과 누적 상태 차이는 모두 0이었다. 첫 묶음 전체 진입점 대조와 R9118의 16·17번째 원본 대조 차이도 0이었다. 진단을 포함한 묶음 시간 합은 127.37초다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerysign_train.py) · [실험 정보](../research/results/rtm-autoresearch-9156-prefix-repair-memodayquerysign-train.json) · [원본 배열](../research/results/rtm-autoresearch-9156-prefix-repair-memodayquerysign-train.npz)
+
+### R9157 같은 훈련 자료의 내부 및 후단 판독기와 네 직접 판독기를 동결했다
+
+양쪽 부호에 반씩 가중한 내부 및 후단 판독과 16번째 출력, 순수 어텐션, 17번째 출력, 16·17번째 결합의 직접 판독을 학습했다. 두 언어의 표준화와 기울기, 절편을 정규방정식으로 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerysign_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9157-prefix-repair-memodayquerysign-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9157-prefix-repair-memodayquerysign-fit.npz)
+
+### R9158 새 한영 보고에서 기관별 관측으로 실제 질의 개입을 실행했다
+
+보고 256개에서 기관 두 곳을 각각 연결하고 반대 방향의 출력을 저장했다. 질의와 마지막 어텐션 출력의 반전 오차, 다른 토큰과 누적 상태의 차이, 첫 묶음의 전체 실행 차이는 모두 0이다. 기관 없는 일반 질문 24개에서 원래 다음 토큰 전체 점수와 차이가 0이었다. 진단 묶음 시간 합은 130.03초였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerysign_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9158-prefix-repair-memodayquerysign-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9158-prefix-repair-memodayquerysign-qwen.npz)
+
+### R9159 두 기관의 실측 결과에서 아홉 가지 판독과 근거 정정 과정을 재생했다
+
+y₊−2a로 블록 뒤에서 보정하는 두 방식과 직접 판독 네 방식, 쓰기 제거와 두 부호 반 차이를 포함했다. 후단 보정은 음수 분기 출력을 사용하지 않는다. 정책 절반의 관측을 뒤집고 원본을 복원한 각 단계에서 관계 부호에 따라 실제 출력을 선택했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerysign_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9159-prefix-repair-memodayquerysign-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9159-prefix-repair-memodayquerysign-policy.npz)
+
+### R9160 새 질의 쓰기는 364건을 맞혔고 16번째 직접은 420건을 맞혔다
+
+기억을 쓰지 않았을 때보다 108건 [90, 126] 늘었다. 16번째 직접 대비 −56건 [−73, −39], 17번째 직접 대비 −44건 [−61, −26]이었다. 양쪽 모두 정답은 142쌍이다. 두 방향을 모두 판독해 공통 부분을 제거하면 380건으로 늘어도 최고 직접 계산에는 미치지 못했다. 쓰기와 복원은 동작했으나 채택 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerysign_score.py) · [실험 정보](../research/results/rtm-autoresearch-9160-prefix-repair-memodayquerysign-score.json) · [원본 배열](../research/results/rtm-autoresearch-9160-prefix-repair-memodayquerysign-score.npz)
+
+### R9161 반 차이와 어텐션 직접 계산이 실제로 54건에서 다른 행동을 냈다
+
+서로 다른 결정 54건 중 36건은 두 방향 반 차이가 맞혔고 18건은 어텐션 직접 판독이 맞혔다. 반사 방식의 이전 일치 현상을 이 구조로 일반화할 수 없다. 새 분기 두 개를 함께 쓴 비용이 있고, 더 이른 16번째 직접에 40건 뒤졌다. 독립 검산에서 아홉 방식의 행동과 조건별 점수, 복원, 일반 입력과 판정 기준을 재현했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerysign_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9161-prefix-repair-memodayquerysign-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9161-prefix-repair-memodayquerysign-verify.npz)
+
+### R9162 추가 조회의 정보 가치를 32개 장소별로 분해했다
+
+가능한 256개 응답과 남은 24곳에서 각 조회의 두 응답 확률을 사용했다. 32개 장소 각각에 대해 기대 오분류 감소를 계산한다. 가중치 없이 합산하면 기존 R9134의 정보 가치와 일치했다. 후보를 선택하는 데 모델의 시험 정답은 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydemand_data.py) · [실험 정보](../research/results/rtm-autoresearch-9162-prefix-repair-memodaydemand-data.json) · [원본 배열](../research/results/rtm-autoresearch-9162-prefix-repair-memodaydemand-data.npz)
+
+### R9163 새 이력 64개에서 수요를 반영해 마지막 확인 장소를 선택했다
+
+합성 정책 16,384개 상황에서 처음 여덟 곳의 응답은 공유하고 이후 네 방법이 SQLite를 따로 조회했다. 가중치가 9인 네 곳과 1인 스물여덟 곳의 현재 수요 및 다른 네 곳이 자주 쓰였다고 가정한 과거 수요를 보관했다. 주 평가 12,288개 상황에서 현재 수요로 전체 이득을 비교하면 균등 기준과 10,588번, 해당 장소만 고려하는 방식과 543번 다른 위치를 봤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydemand_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9163-prefix-repair-memodaydemand-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9163-prefix-repair-memodaydemand-policy.npz)
+
+### R9164 현재 수요가 정확하면 같은 조회 횟수에서 내부 정답이 평균 3.04건 늘었다
+
+세 조건 평균에서 기대 감소를 수요에 맞춰 합산하면 가중 오류가 2.58012곳에서 2.13932곳으로 줄었다. 해당 장소의 수요와 불확실성만 보는 방식은 2.15426곳이었다. 내부 판독은 348.12건에서 351.16건, 16층 직접은 392.81건에서 397.21건으로 늘었다. 수요가 틀리면 오히려 오류가 2.72652곳으로 늘었다. 점수는 실제 수요 가중치를 적용한 512건 환산치다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydemand_score.py) · [실험 정보](../research/results/rtm-autoresearch-9164-prefix-repair-memodaydemand-score.json) · [원본 배열](../research/results/rtm-autoresearch-9164-prefix-repair-memodaydemand-score.npz)
+
+### R9165 균등 조회 대비 개선과 오래된 수요의 손해를 확인하고 단순 우선순위 대비 우위는 보류했다
+
+수요를 반영하면 균등 대비 가중 오류가 0.44080곳 [0.33927, 0.56268] 줄고 내부 정답은 3.04167건 [2.14713, 4.16684] 늘었다. 해당 장소만 고려할 때와 비교하면 0.01493곳 [−0.00983, 0.04658] 개선에 그쳤다. 잘못된 수요를 쓰면 균등보다 오류가 0.14640곳 [0.05938, 0.23759] 늘었다. 새 이력과 실제 SQL 응답, 기관별 예측, 재표집과 조건별 판정을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydemand_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9165-prefix-repair-memodaydemand-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9165-prefix-repair-memodaydemand-verify.npz)
