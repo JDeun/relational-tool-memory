@@ -63130,3 +63130,21 @@ GB10 실행을 시작한 뒤 R8896∼8897의 결과를 내려받거나 점수를
 전체에서 필터 내부가 직접에 비해 추가로 쓴 시간과 GPU 에너지, 초당 정답 차이를 측정한다. R8895에서 실행 순서를 섞은 8개 구간을 두 경로에서 함께 4,096회 복원 추출한다. 두 모델은 같은 추출을 쓰고 난수는 891101이다. 첫 요청과 후속 요청의 평균 시간 차이, 전체 초당 정답 차이, 정답당 GPU 에너지 차이의 양측 95% 백분위 구간을 보고한다. 에너지나 분모가 유효하지 않으면 해당 효과는 미확인으로 둔다.
 
 두 모델에서 각각 후속 시간 차이 구간 상한이 음수이고 네 번 이내에 총시간 손익이 개선되는지 본다. 초당 정답 차이 하한이 양수이며 정답당 에너지 차이 상한이 0 이하인지도 따로 본다. 질문 및 측정 구간의 변동성을 나타낸다. 독립된 날짜나 장치의 변동은 평가하지 않는다.
+
+### R8896 Qwen의 캐시 필터와 반전 및 실측
+
+GB10에서 캐시의 기호 위치와 저장 위치 값을 보존했다. 일반·필터·반전 진단에 이어 직접과 네 캐시 방식의 시간·추가 할당·에너지를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalve_run.py) · [실험 정보](../research/results/rtm-autoresearch-8896-prefix-repair-memodayvalve-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8896-prefix-repair-memodayvalve-qwen.npz)
+
+### R8897 Gemma의 캐시 필터와 반전 및 실측
+
+Qwen 종료 후 같은 장치와 같은 순서표에서 별도로 실행했다. 각 정책의 첫 요청에는 캐시를 만드는 시간도 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalve_run.py) · [실험 정보](../research/results/rtm-autoresearch-8897-prefix-repair-memodayvalve-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8897-prefix-repair-memodayvalve-gemma.npz)
+
+### R8898 세 가지 읽기에서 판정과 경로 고정
+
+기존 판정 경계를 적용했다. 필터에서 내부 복사·명시·쓰기 제거를 구별했고 두 출처 지시와 반전·복원 뒤 판정을 모두 봉인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalve_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8898-prefix-repair-memodayvalve-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8898-prefix-repair-memodayvalve-policy.npz)
