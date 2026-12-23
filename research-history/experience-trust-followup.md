@@ -64058,3 +64058,21 @@ R9005에서는 개인 진단을 믿고 미확인 업무에만 동료 정보를 �
 평가에서는 예측한 이득이 높은 묶음부터 세 번째 업무를 확인하고 응답을 반영한다. 같은 비용으로 순서를 무작위로 정하거나 이득이 낮은 곳을 우선하거나, 같은 조회에서 동료 신호를 지우는 경우도 둔다. 비교할 직접 방식은 묶음 안의 세 응답 가능성과 신뢰도 가설을 사용한다. 두 번 조회한 뒤 남은 세 번째 후보의 응답 두 가지가 가져올 묶음 정답 수의 조건부 기대 증가를 계산한다. 세 신뢰도를 똑같이 가정한 직접 방식과 실제 조건을 아는 직접 방식을 포함한다. 이 계산은 묶음 내 오류의 비복원 추출 확률을 쓰며 다른 묶음에서의 오류 개수는 모른다. 전체 묶음 간 오류 의존성까지 푸는 최적성은 주장하지 않는다. 경로 순서는 학습, 무작위, 반대 순, 학습과 같은 조회에서 동료 제거, 세 가설 직접 계획과 판정, 실제 신뢰도 직접 계획과 판정, 학습과 같은 조회에서 세 가설 직접 판정이다.
 
 주 예측은 학습하지 않은 70% 조건에서 학습한 선택이 무작위와 반대 순 각각보다 64개당 평균 0.5개 이상 더 맞히며 두 구간 하한이 양수인 것이다. 90%와 50%는 별도로 보고한다. 세 직접 방식에도 같은 기준을 적용해 모두 넘을 때만 강한 우위를 인정한다. 모든 경로의 조회 횟수, 세 번째 조회를 받은 묶음과 판정을 채점 전에 고정한다. 512개 환경을 4,096회 짝 재표집하며 난수 901405와 양측 95% 구간을 쓴다.
+
+### R9014 여덟 업무 묶음에 쓸 추가 조회 네 번과 환경을 고정했다
+
+기존 학습·평가와 다른 512개 초기값에 같은 세 후보, 오류 위치와 동률 순서를 배정했다. 실제로 선택한 조회만 응답을 받는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_data.py) · [실험 정보](../research/results/rtm-autoresearch-9014-prefix-repair-memodayprobevalue-data.json) · [원본 배열](../research/results/rtm-autoresearch-9014-prefix-repair-memodayprobevalue-data.npz)
+
+### R9015 추가 확인의 가치를 나타내는 네 부호의 곱을 학습했다
+
+15개 후보에서 첫 이력 두 개와 진단 두 개를 모두 곱한 분할이 선택됐다. 학습 묶음에서 두 진단의 순번 판단이 서로 다르면 세 번째 진단으로 1.116개 늘고 일치하면 0.025개 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9015-prefix-repair-memodayprobevalue-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9015-prefix-repair-memodayprobevalue-fit.npz)
+
+### R9016 학습·무작위·반대·직접 계산의 조회와 예측을 고정했다
+
+처음 16개 응답은 공통이다. 각 방법은 나머지 4곳을 고른 뒤 실제로 해당 응답을 받았다. 선택하지 않은 진단은 0으로 표시했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9016-prefix-repair-memodayprobevalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9016-prefix-repair-memodayprobevalue-policy.npz)
