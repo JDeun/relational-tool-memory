@@ -61489,3 +61489,21 @@ R8686의 점수표는 최초 생성 비용을 빼고 이전 문구를 재사용�
 같은 계정의 과거 날짜만 바뀐 두 개의 SQL 스냅샷과 동결 판독기를 준비했다. 원래 날짜와 수정된 날짜는 요청마다 지정한 한쪽에서만 읽는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycycle_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8696-prefix-repair-memodaycycle-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8696-prefix-repair-memodaycycle-extra.npz)
+
+### R8697 Qwen에서 재사용 경로 측정
+
+독립 슬롯 집합 네 개로 각각 여덟 차례 순회했다. 계산 텐서의 용량과 실제 응답, 묶음별 시간과 조회 원본을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycycle_run.py) · [실험 정보](../research/results/rtm-autoresearch-8697-prefix-repair-memodaycycle-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8697-prefix-repair-memodaycycle-qwen.npz)
+
+### R8698 Gemma에서 재사용 경로 측정
+
+같은 순서를 적용했고 Qwen과 GPU를 공유하지 않았다. 두 모델 모두 예열이 끝난 뒤 측정용 캐시를 새로 만들었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycycle_run.py) · [실험 정보](../research/results/rtm-autoresearch-8698-prefix-repair-memodaycycle-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8698-prefix-repair-memodaycycle-gemma.npz)
+
+### R8699 조회 예산과 고정된 판독 비교 동결
+
+경로마다 실제 조회 3,072건과 최초·교체 때 각 128회의 표 구성을 확인했다. 교체 전 문구의 관계 점수만 남겼다고 가정한 비교를 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycycle_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8699-prefix-repair-memodaycycle-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8699-prefix-repair-memodaycycle-policy.npz)
