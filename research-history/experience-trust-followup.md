@@ -59821,3 +59821,9 @@ R8476과 같은 코드와 사전 기준을 적용한다. 3개 학습 시드를 �
 첫 시험과 동일한 계산을 사용해 추가 확인 대상과 상품을 확정했다. 두 실행이 코드와 판정 기준을 공유하도록 정리한 뒤, 원래 시험의 R8476~8482 출력 7쌍이 모두 재현되거나 동결 원본과 일치함을 확인했다. 새로운 조회 응답과 점수는 아직 반영하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrepeat_data.py) · [실험 정보](../research/results/rtm-autoresearch-8483-prefix-repair-memodayrepeat-data.json) · [원본 배열](../research/results/rtm-autoresearch-8483-prefix-repair-memodayrepeat-data.npz)
+
+### R8484 새 계정에서 같은 예산으로 세 번째 응답을 수집했다
+
+각 배정에서 같은 시점의 네 주문 중 한 건씩 2,048번 조회했다. 추가 조회 결과는 선택된 현재 주문에서만 사용한다. 세 방법은 같은 주문을 골라도 별도로 SQL을 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeat_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8484-prefix-repair-memodayrepeat-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8484-prefix-repair-memodayrepeat-extra.npz)
