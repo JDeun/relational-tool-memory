@@ -62110,3 +62110,15 @@ Qwen 종료 후 같은 정책과 순서로 계측했다. 두 분기는 각각 �
 두 모델에 대해 단건과 묶음, 직접 및 다섯 모델 조건에서 반환한 번호를 저장된 점수로 복원했다. 입력 토큰과 보관 캐시의 분기 수 비례, 호출 수와 시간 및 할당량의 일관성을 검사했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayserve_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8767-prefix-repair-memodayserve-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8767-prefix-repair-memodayserve-policy.npz)
+
+### R8768 묶음 읽기는 빨라졌고 최대 추가 할당은 증가
+
+내부 두 출처를 읽어 Qwen은 192/256, Gemma는 216/256건을 맞혔다. 직접 인덱싱은 모두 216건이었다. 예약 네 건이 동시에 있으면 전체 응답 계산 시간은 각각 48.0%, 52.7% 줄었고 정답당 GPU 에너지는 32.6%, 33.1% 줄었다. 추가 최대 할당은 137.68→332.54 MiB, 59.06→130.57 MiB로 늘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_score.py) · [실험 정보](../research/results/rtm-autoresearch-8768-prefix-repair-memodayserve-score.json) · [원본 배열](../research/results/rtm-autoresearch-8768-prefix-repair-memodayserve-score.npz)
+
+### R8769 단건과 묶음의 동등성 및 비용 기준 재검산
+
+대상별 선택과 실제 예약 번호, 64개 정책의 시간과 메모리, 에너지, 처리량과 판정을 재계산했다. 모든 방식의 256개 결정이 두 실행에서 일치했다. 두 모델의 묶음 속도 기준은 통과했고, 메모리 손해 없는 개선과 직접 및 명시 대조 동시 우위는 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8769-prefix-repair-memodayserve-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8769-prefix-repair-memodayserve-verify.npz)
