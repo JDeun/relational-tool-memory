@@ -61051,3 +61051,15 @@ GB10에서 첫 초기값의 섞인 첫 256건을 8개씩 묶어 새 내부, 기�
 ### R8641~8647 추가 대조 사전 등록 · 문구만 읽는 직접 분류
 
 학습 문구에 공급사 표현이 단서로 작용할 수 있어 모델을 실행하기 전에 어휘 대조를 추가한다. 질문을 제외한 두 문장 중 대상 지역 표시가 있는 한 문장만 선택한다. 대소문자와 공백을 정규화하고 앞뒤에 한 칸씩 붙인 뒤 공백·구두점을 포함하는 연속 2·3·4글자 빈도를 세어 전체 벡터를 단위 길이로 만든다. 훈련 256개 출처에 절편 무규제, 규제 1 릿지를 맞춘다. 시험에서는 같은 두 날짜에서 직접 선택한다. 문장 경계와 대상 표시를 이용하는 구조적 대조다. 기존 채택 기준을 그대로 기록하고, 이 대조보다도 세 지표 모두 +2%p 이상이고 하한이 양수인 경우에만 문구 단서 이상의 우세를 주장한다. 이 단순 대조가 강할 것으로 예상한다.
+
+### R8641 두 지역 규칙이 독립적인 공지
+
+훈련 문형 16쌍과 시험 문형 32쌍에 두 지역 규칙과 목적지를 각각 바꿔 넣었다. 훈련 256개와 시험 512개의 역할 쌍과 지명 중복을 점검했다. 두 지역의 규칙이 같은 경우와 다른 경우가 절반씩이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboth_data.py) · [실험 정보](../research/results/rtm-autoresearch-8641-prefix-repair-memodayboth-data.json) · [원본 배열](../research/results/rtm-autoresearch-8641-prefix-repair-memodayboth-data.npz)
+
+### R8642 조건 분해를 위한 방향과 별도 주문
+
+R8624의 두 입력 선택기, 개입 방향 부호, 날짜 벡터를 가져왔다. 각 지역의 출처 표시는 훈련에만 제공했다. 새 주문 32개의 후보 날짜와 공급사 진단 관측의 변경·정정 조건을 동결했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboth_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8642-prefix-repair-memodayboth-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8642-prefix-repair-memodayboth-extra.npz)

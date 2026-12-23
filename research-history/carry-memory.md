@@ -14964,6 +14964,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8640-키-재사용-거리와-작은-순열-전수-검산)에서 입력과 검증 범위를 확인한다.
 
+## R8641 두 지역 규칙이 독립적인 공지
+
+[실험 기록](experience-trust-followup.md#r8641-두-지역-규칙이-독립적인-공지)에서 입력과 검증 범위를 확인한다.
+
+## R8642 조건 분해를 위한 방향과 별도 주문
+
+[실험 기록](experience-trust-followup.md#r8642-조건-분해를-위한-방향과-별도-주문)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19000,6 +19008,8 @@ python research/evaluations/rtm_repair_memodaymirror_score.py
 python research/evaluations/rtm_repair_memodaymirror_verify.py
 python research/evaluations/rtm_repair_memodaylru_score.py
 python research/evaluations/rtm_repair_memodaylru_verify.py
+python research/evaluations/rtm_repair_memodayboth_data.py
+python research/evaluations/rtm_repair_memodayboth_extra.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
