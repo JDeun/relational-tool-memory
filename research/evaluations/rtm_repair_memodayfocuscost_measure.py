@@ -69,7 +69,7 @@ def describe(v):
     return [(*pad, *v.shape), (*pad, *v.stride())]
 
 
-def measure(block, seed=928901, count=7):
+def measure(block, seed=928901, count=7, meter=None):
     import torch
     from rtm_repair_memodaygate_layer import GateMemory
 
@@ -101,6 +101,13 @@ def measure(block, seed=928901, count=7):
             head += ((a @ mlp.down_proj.weight.double()).float(),)
         readers.append(head)
         prep[i] = perf_counter_ns() - t
+
+    if meter is not None:
+        block.cuda()
+        signs = [v.cuda() for v in signs]
+        state, ids = state.cuda(), ids.cuda()
+        readers = [tuple(v.cuda() for v in head) for head in readers]
+        torch.cuda.synchronize()
 
     def size(items):
         return sum(x.numel() * x.element_size() for x in items)
@@ -136,7 +143,7 @@ def measure(block, seed=928901, count=7):
                     out, first = project(mlp.down_proj, hidden, arm)
                     result = pair + out
                     if diagnostic:
-                        return result.numpy(), [describe(hidden), describe(first)]
+                        return result.cpu().numpy(), [describe(hidden), describe(first)]
                     scores = dot(result, a)
                 else:
                     scores = dot(pair, a) + dot(hidden, r[0])
@@ -155,6 +162,8 @@ def measure(block, seed=928901, count=7):
         "prep": prep,
         "packNs": np.asarray(pack_ns),
     }
+    if meter is not None:
+        return meter(run, raw)
     for _ in range(3):
         for arm in range(count):
             run(arm, 0)
