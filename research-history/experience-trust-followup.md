@@ -62062,3 +62062,15 @@ R8760에서는 오류율을 알고 있었다. 이번에는 48개 독립 흐름�
 첫 기록 유지, 무작위 세 건, 우선순위 고정 세 건, 누적 추정에 따른 선택, 최근 확정 16묶음 추정에 따른 선택, 최근 16묶음에 최소 한 번의 탐색을 더한 선택을 비교한다. 고정 세 건 방식은 항상 새 결과를 따른다. 선택 방식은 추정 기존 오류율이 추정 조회 오류율을 넘는 항목을 최대 세 건까지 조회하고 사용한다. 탐색 방식은 쓸 만한 항목이 하나도 없을 때도 최우선 한 건을 확인하되 기존 판단을 유지한다. 비용 민감형은 같은 탐색 방식에서 예상 오류 감소가 0.1을 넘어야 새 답을 쓴다. 실제 오류율을 아는 조건부 기댓값 기준도 참고용으로만 계산한다.
 
 최근 16묶음과 최소 탐색은 고정 세 건과 비교해 전체 정확도를 올리고 조회 수를 20% 이상 줄여야 한다. 누적 추정과 탐색 없는 최근 추정보다 정확도가 높아야 한다. 흐름 단위 짝 재표집 4096회(난수 877049)에서 각 정확도 차의 양측 95% 구간 하한이 0을 넘어야 한다. 오류율 75% 이후 오류율 10% 이하로 바뀌면 최초 8묶음과 최종 8묶음의 확인·사용량과 정확도를 비교한다. 조회당 정답 0.1건 가정에서 비용 민감형이 일반 탐색보다 순효용을 높이는지 별도 검증한다. 비용은 정답 환산 가정이고 GPU 시간이나 실제 서비스 요금이 아니다.
+
+### R8770 오류율을 가린 48개 흐름
+
+128묶음씩 49,152개 정책의 두 영수증과 버전 변경 여부, 동점 순서를 고정했다. 구간 경계와 현재 출처는 관측 입력에서 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayadaptive_data.py) · [실험 정보](../research/results/rtm-autoresearch-8770-prefix-repair-memodayadaptive-data.json) · [원본 배열](../research/results/rtm-autoresearch-8770-prefix-repair-memodayadaptive-data.npz)
+
+### R8771 네 묶음 뒤 정답을 받는 일곱 방식의 판단 고정
+
+조회할 항목을 고른 다음에만 해당 SQLite 응답을 읽었다. 재확인 후 새 답을 사용한 경우와 신뢰도를 측정하기 위해 조회만 한 경우를 분리했다. 과거 판단을 바꾸는 방식으로 뒤늦게 받은 정답을 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayadaptive_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8771-prefix-repair-memodayadaptive-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8771-prefix-repair-memodayadaptive-policy.npz)
