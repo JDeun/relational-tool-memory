@@ -68,8 +68,8 @@ def _update(w, old, current, state, days, archived, reply):
     return updated, revised
 
 
-def errors(public, extra, raw, pair):
-    """Return the four maximum slot deviations, leaving thresholds to the caller."""
+def errors(public, extra, raw, pair, *, methods=3):
+    """Return per-branch maximum slot deviations, leaving thresholds to the caller."""
     n = 128 * 64
     w = _weights(pair)
     a = _codes(public, "a", (n, 4, 8), 0, 3)
@@ -79,7 +79,10 @@ def errors(public, extra, raw, pair):
     receipts = _codes(public, "receipts", (n, 2), 0, 3)
     sku = _codes(public, "sku", (n,), 0, 3)
     selected = np.asarray(public["selected"])
-    extra = _codes({"extra": extra}, "extra", (3, n), -1, 3)
+    if methods not in (1, 3) or selected.shape != (3, n):
+        raise ValueError("Invalid number of allocations")
+    selected = selected[:methods]
+    extra = _codes({"extra": extra}, "extra", (methods, n), -1, 3)
     if (
         selected.dtype.kind != "b"
         or not np.array_equal(extra >= 0, selected)
@@ -89,12 +92,12 @@ def errors(public, extra, raw, pair):
         raise ValueError("Inconsistent extra reads or repeated probes")
     slots = np.asarray(raw["slots"])
     if (
-        slots.shape != (4, 128, 64, 4, 11)
+        slots.shape != (methods + 1, 128, 64, 4, 11)
         or slots.dtype.kind != "f"
         or not np.isfinite(slots).all()
     ):
         raise ValueError("Malformed slot capture")
-    slots = slots.reshape(4, n, 4, 11)
+    slots = slots.reshape(methods + 1, n, 4, 11)
     rows = np.arange(n)
     current = w["match"][h[:, None, :], a].sum(axis=2)
     old = _softmax(current)
@@ -113,8 +116,8 @@ def errors(public, extra, raw, pair):
     expected[:, :, 1] = (target * old[:, :, None]).sum(1)
     expected[:, :, 2] = (target * _softmax(current)[:, :, None]).sum(1)
     expected[:, :, 3:] = state[:, None, :]
-    result = np.empty(4)
-    result[3] = np.abs(expected - slots[3]).max()
+    result = np.empty(methods + 1)
+    result[-1] = np.abs(expected - slots[-1]).max()
     for j, mask in enumerate(selected):
         updated, revised = _update(
             w,

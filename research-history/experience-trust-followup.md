@@ -59881,3 +59881,21 @@ R8476·8483의 과거 두 시험에서 두 번과 세 번 조회 중 한쪽만 �
 R8490에서 예상 이득으로 고른 네 주문 중 한 건씩만 SQLite에서 실제로 더 조회했다. 조회하지 않은 6,144건에는 −1을 남겼다. 합성 자료의 SQL 실행 기록으로 조회 예산을 검사했다. Qwen·Gemma에서 두 후보를 읽고 하나의 코드를 골라 다시 쓰는 구현과 채점 기준을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayveto_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8491-prefix-repair-memodayveto-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8491-prefix-repair-memodayveto-extra.npz)
+
+### R8492 Qwen 모델의 기억 선택과 재판독
+
+GB10에서 별도 프로세스로 Gemma와 함께 실행했다. 고정한 세 초기값별로 내부·외부·직접 경로의 두 코드와 두 예측을 계산한 뒤 학습 규칙이 선택한 코드를 다시 읽었다. 세 번째 응답은 현재 주문에서만 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayveto_run.py) · [실험 정보](../research/results/rtm-autoresearch-8492-prefix-repair-memodayveto-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8492-prefix-repair-memodayveto-qwen.npz)
+
+### R8493 Gemma 모델의 기억 선택과 재판독
+
+R8492와 같은 질문·추가 응답을 받았다. 실험 전체를 단일 GPU 잠금으로 보호하고 서로 다른 프로세스와 입력·출력 디렉터리를 사용했다. 두 모델 모두 원격 원본과 로컬 사본의 해시가 일치했다. 병렬 실행 시간은 단일 모델 성능 평가에 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayveto_run.py) · [실험 정보](../research/results/rtm-autoresearch-8493-prefix-repair-memodayveto-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8493-prefix-repair-memodayveto-gemma.npz)
+
+### R8494 총 28가지 배송일 예측 고정
+
+동결한 두 모델의 22가지 출력을 계정 기록 복사, 두 확률 법칙별 두 번 및 세 번 조회, 훈련 법칙으로 내부 두 답 중 하나를 고르는 방법과 함께 고정했다. 모형의 참 법칙까지 아는 계산은 추가 정보를 받은 참고 기준이며 사전 등록한 가장 강한 대조에도 포함한다. 정답을 열기 전 예측과 독립 검산 코드를 함께 기록한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayveto_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8494-prefix-repair-memodayveto-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8494-prefix-repair-memodayveto-policy.npz)
