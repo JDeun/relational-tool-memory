@@ -59,6 +59,15 @@ class CheckBranch(unittest.TestCase):
             prefill(net, torch.tensor([[4, 7, 0]]), [(0, 2)], 2)
         self.assertFalse(net.block._forward_pre_hooks)
 
+    def test_two_row_profile(self):
+        net = Toy()
+        cache = prefill(net, torch.tensor([[4, 7, 0]] * 2), [(0, 0), (1, 1)], 2)
+        tail = SimpleNamespace(net=net, ids=torch.arange(8))
+        scores, delta, _ = ask(tail, cache, torch.ones(2, 1, dtype=torch.long), "cpu")
+        self.assertEqual(delta, 3)
+        self.assertEqual(scores[:, 0].tolist(), [4, 7])
+        self.assertEqual(cache.get_seq_length(), 3)
+
     def test_index(self):
         pairs = np.arange(16).reshape(2, 4, 2)
         out, _ = direct(pairs, np.array([1, 0]))

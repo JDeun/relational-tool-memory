@@ -61943,3 +61943,34 @@ Qwen은 188건에서 244건, Gemma는 188건에서 236건으로 개선했다. �
 변경 또는 불일치 우선을 주 방식으로 고정했다. 다른 방식은 같은 두 출처에 대한 후속 점수를 공유한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytransfer_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8754-prefix-repair-memodaytransfer-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8754-prefix-repair-memodaytransfer-extra.npz)
+
+### R8755 첫 계측 실행 중단 및 재시도
+
+108693cb의 Qwen 첫 정책에서 별도 두 분기의 시간 측정 중 진단 함수가 세 번째 행을 읽어 중지했다. GB10 실행 로그의 SHA-256은 `de2ea4e5803b487d2586a7d4689a1676b2323d5e05493d662997fb351bbb4865`다. 결과 파일은 없으며 Gemma 차례 전이었다. 두 분기만 있는 경우 0·1행을 비교하도록 바꾸고 회귀 시험을 추가했다. 일곱 분기 검사, 입력 및 후보 선택은 바꾸지 않았다. 새 실행 폴더에서 두 모델을 모두 다시 측정한다.
+
+아래는 설치 경로만 생략한 오류 기록이다.
+
+```text
+Traceback (most recent call last):
+  File "rtm_repair_memodaytransfer_run.py", line 56, in <module>
+    run(
+  File "rtm_repair_memodaybranch_run.py", line 94, in run
+    raw = capture(name, tail, tok, obs, ep, device)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "rtm_repair_memodaytransfer_run.py", line 35, in collect
+    timed[j] = trial(*args, controls[j], prompts=text)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "rtm_repair_memodaybranch_live.py", line 126, in trial
+    result = ask(
+             ^^^^
+  File "rtm_repair_memodaybranch_live.py", line 100, in ask
+    delta = (logits[1] - logits[2]).abs().max().item()
+                         ~~~~~~^^^
+IndexError: index 2 is out of bounds for dimension 0 with size 2
+```

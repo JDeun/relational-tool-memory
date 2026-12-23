@@ -96,8 +96,10 @@ def ask(tail, cache, ids, device):
     end = clock(device)
     if out.past_key_values.get_seq_length() != cache.get_seq_length() + ids.shape[1]:
         raise ValueError("Cache length mismatch")
-    if len(ids) > 1:
+    if len(ids) >= 3:
         delta = (logits[1] - logits[2]).abs().max().item()
+    elif len(ids) == 2:
+        delta = (logits[0] - logits[1]).abs().max().item()
     else:
         delta = 0.0
     return small, delta, [1000 * (copied - start), 1000 * (end - copied)]
