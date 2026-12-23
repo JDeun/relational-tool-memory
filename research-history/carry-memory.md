@@ -16664,6 +16664,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9065-올바른-후보가-누락돼도-검색-범위와-지정-사례는-일정하게-유지했다)에서 입력과 검증 범위를 확인한다.
 
+## R9070 이전 식물원과 여객선에서 검증할 연결의 위험도 학습 표본을 구성했다
+
+[실험 기록](experience-trust-followup.md#r9070-이전-식물원과-여객선에서-검증할-연결의-위험도-학습-표본을-구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R9071 채택한 연결 440건에서 출처를 잘못 연결할 위험을 추정했다
+
+[실험 기록](experience-trust-followup.md#r9071-채택한-연결-440건에서-출처를-잘못-연결할-위험을-추정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21125,6 +21133,8 @@ python research/evaluations/rtm_repair_memodayroutecost_score.py
 python research/evaluations/rtm_repair_memodayroutecost_verify.py
 python research/evaluations/rtm_repair_memodayanchorvote_data.py
 python research/evaluations/rtm_repair_memodayanchorvote_extra.py
+python research/evaluations/rtm_repair_memodayproofbudget_data.py
+python research/evaluations/rtm_repair_memodayproofbudget_fit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
