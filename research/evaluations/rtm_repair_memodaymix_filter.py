@@ -8,7 +8,24 @@ TRAIN = (1 / 32, 0.1, 0.9)
 HELD = (0.04, 0.02, 0.98)
 
 
-def track(m, match, selected, length, source):
+def update(p, same, base, source, second):
+    """A feedback likelihood reverses when the other tool is selected."""
+    hazard, lo, hi = source
+    low = np.where(second, hi, lo)
+    high = np.where(second, lo, hi)
+    q = (1 - p) * low + p * high
+
+    def evidence(rate):
+        return np.where(same, rate + (1 - rate) * base, (1 - rate) * (1 - base))
+
+    upper = p * evidence(high)
+    norm = upper + (1 - p) * evidence(low)
+    if (norm <= 0).any():
+        raise ValueError("Impossible observation")
+    return q, hazard + (1 - 2 * hazard) * upper / norm
+
+
+def track(m, match, selected, length, source, *, route=None):
     """Return the pre-read replay risk and posterior weight of a fresh reply.
 
     The order filter is exogenous: the tool's earlier replies are not fed back
@@ -34,6 +51,15 @@ def track(m, match, selected, length, source):
     hazard, lo, hi = source
     if not 0 <= hazard <= 1 or not 0 < lo < hi < 1:
         raise ValueError("Invalid source dynamics")
+    if route is None:
+        route = np.where(selected, 0, -1)
+    if (
+        route.shape != (n,)
+        or route.dtype.kind != "i"
+        or (route[~selected] != -1).any()
+        or not np.isin(route[selected], [0, 1]).all()
+    ):
+        raise ValueError("Unexpected tool assignment")
     m = np.clip(m, 0, 1)
     rows = np.arange(n).reshape(mask.shape)
     active = (rows * mask).sum(axis=1)
@@ -44,25 +70,15 @@ def track(m, match, selected, length, source):
     for row in active.T:
         same = match[row]
         base = m[row]
-        q = (1 - p) * lo + p * hi
+        q, p = update(p, same, base, source, route[row] == 1)
         risk[row] = q
         weight[row] = np.where(same, (1 - q) * base / (q + (1 - q) * base), 1.0)
         fixed[row] = np.where(same, base / (1 + base), 1.0)
 
-        # Integrate over the unobserved source. A mismatch rules out copying,
-        # but the identity of the particular different value is not required.
-        def evidence(rate, same=same, base=base):
-            return np.where(same, rate + (1 - rate) * base, (1 - rate) * (1 - base))
-
-        high = p * evidence(hi)
-        norm = high + (1 - p) * evidence(lo)
-        if (norm <= 0).any():
-            raise ValueError("Impossible observation")
-        p = hazard + (1 - 2 * hazard) * high / norm
     return risk, weight, fixed
 
 
-def forecast(panel, sku, extra, length, order=TRAIN, source=TRAIN):
+def forecast(panel, sku, extra, length, order=TRAIN, source=TRAIN, *, route=None):
     """Forecast targets by marginalising the two possible receipt sources."""
     n = len(panel["h"])
     sku, extra = map(np.asarray, (sku, extra))
@@ -88,7 +104,7 @@ def forecast(panel, sku, extra, length, order=TRAIN, source=TRAIN):
     observed = extra[0]
     seen = observed >= 0
     same = observed == old
-    risk, weight, fixed = track(m, same, seen, length, source)
+    risk, weight, fixed = track(m, same, seen, length, source, route=route)
     # A fresh response uses its joint mass, a replay is independent of the
     # current target conditional on the archive, so its day law remains base.
     picked = rows[seen]

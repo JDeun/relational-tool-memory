@@ -7,10 +7,13 @@ from rtm_repair_memodaymix_filter import HELD, forecast
 from rtm_repair_memodaymix_grade import ARMS
 
 
-def evaluate(data, base):
-    public = data.read(base)
+def evaluate(data, base, *, lookup=None):
+    read = data.read if lookup is None else lookup
+    public = read(base)
     panel = data.panel(public)
-    extra = data.read(base + 1)["extra"]
+    frozen = read(base + 1)
+    extra = frozen["extra"]
+    route = frozen.get("route")
     _, streams, length, switch, low, high = data.TEST
     n = streams * length
     selected, sku = public["selected"][:1], public["sku"]
@@ -31,11 +34,10 @@ def evaluate(data, base):
     ):
         raise ValueError("Invalid allocation or receipt for the third diagnostic")
 
-    _, train_extra, w, f = forecast(panel, sku, extra, length)
+    _, train_extra, w, f = forecast(panel, sku, extra, length, route=route)
     test, test_extra, _, _ = forecast(
-        panel, sku, extra, length, (switch, low, high), HELD
+        panel, sku, extra, length, (switch, low, high), HELD, route=route
     )
-    frozen = data.read(base + 1)
     np.testing.assert_array_equal(frozen["trust"], w)
     np.testing.assert_array_equal(frozen["fixed"], f)
     choice = np.empty((len(data.MODELS), 3, n, len(ARMS)), dtype=np.int8)
@@ -43,7 +45,7 @@ def evaluate(data, base):
     choice[..., 26:29] = train_extra.argmax(axis=-1).T
     choice[..., 29:32] = test_extra.argmax(axis=-1).T
     for model, run in enumerate((base + 2, base + 3)):
-        logits = data.read(run)["logits"]
+        logits = read(run)["logits"]
         if (
             logits.shape != (3, n, 28, 4)
             or logits.dtype.kind != "f"

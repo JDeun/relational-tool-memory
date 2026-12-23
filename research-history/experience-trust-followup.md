@@ -60037,3 +60037,9 @@ R8509에서는 최신 응답 확률 추정이 좋아져도 대부분 같은 답�
 새로운 주문 8,192건에서 두 차례 진단과 추가로 물을 상품을 고정했다. 도구의 상태, 추가 회신과 배송일 정답은 제공하지 않았다. 모든 정책은 같은 순서로 같은 2,048개 질문을 처리하고 어느 도구에 물어볼지만 결정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayroute_data.py) · [실험 정보](../research/results/rtm-autoresearch-8511-prefix-repair-memodayroute-data.json) · [원본 배열](../research/results/rtm-autoresearch-8511-prefix-repair-memodayroute-data.npz)
+
+### R8512 각자 받은 응답으로 다음 도구 선택
+
+세 정책이 시점 순서대로 독립적으로 조회했다. 교대와 연속 일치도 각자 받은 응답으로 신뢰도를 계산했다. 같은 시점에 같은 도구를 고르면 응답이 같고 각 방법이 그 응답을 얻는 비용을 별도로 지불한다. 합성 SQL 실행 횟수와 미래 응답의 격리, 원본의 무손실 복원 및 정책별 입력 분리를 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroute_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8512-prefix-repair-memodayroute-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8512-prefix-repair-memodayroute-extra.npz)
