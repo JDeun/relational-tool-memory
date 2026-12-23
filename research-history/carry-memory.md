@@ -15028,6 +15028,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8656-검사-순서와-두-구현의-동일성-독립-검산)에서 입력과 검증 범위를 확인한다.
 
+## R8657 운송사와 출고 창고에 따른 약정 유지 조건
+
+[실험 기록](experience-trust-followup.md#r8657-운송사와-출고-창고에-따른-약정-유지-조건)에서 입력과 검증 범위를 확인한다.
+
+## R8658 과거와 현재의 진단 관계 및 실제 개입
+
+[실험 기록](experience-trust-followup.md#r8658-과거와-현재의-진단-관계-및-실제-개입)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19080,6 +19088,8 @@ python research/evaluations/rtm_repair_memodaynoise_verify.py
 # CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_memodaycpu_run.py research/results "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaycpu_score.py
 python research/evaluations/rtm_repair_memodaycpu_verify.py
+python research/evaluations/rtm_repair_memodaystatus_data.py
+python research/evaluations/rtm_repair_memodaystatus_extra.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

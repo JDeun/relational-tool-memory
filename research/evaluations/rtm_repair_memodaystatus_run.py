@@ -1,0 +1,156 @@
+"""R8659/60. Learn to interpret two status edits inside the frozen decoder."""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import rtm_failure_log_read as checkpoint
+import rtm_repair_memodaystatus_data as data
+import rtm_repair_memodaystatus_layer as layer
+import rtm_repair_memomatrix_live as live
+import torch
+from rtm_repair_memodaycontext_run import asarray, make_tail, validate
+from rtm_repair_memodaypair_run import REVISIONS, clock
+from rtm_repair_memodaystatus_clock import benchmark
+from rtm_repair_memodaystatus_sql import infer
+
+scope = layer.scope
+
+
+def stack(x):
+    return asarray(torch.stack((x["h"], x["final"])))
+
+
+def replay(tail, rec, w, writer, signed, dates):
+    z, logits, delta = layer.intervene(tail, rec, w, signed)
+    days = scope.lookup(z, dates)
+    output, edit = scope.write(tail, rec, writer, days, "internal")
+    return z, logits, delta, output, edit
+
+
+@torch.no_grad()
+def capture(tail, tok, public, ep, name, device):
+    tr, _ = live.collect(tail, tok, public["trainPrompts"], device)
+    a, lines = live.collect(tail, tok, public["prompts"], device)
+    base, _ = live.collect(tail, tok, public["general"], device)
+    out = {"train": stack(tr), "test": stack(a), "off": asarray(a["logits"])}
+    center = tr["h"].float().mean(0)
+    targets = torch.as_tensor(ep["trainY"], device=device)
+    p = torch.arange(120, device=device) * 256 // 120
+    selected = layer.pick(a, p)
+    order = np.random.default_rng(865705).permutation(128)[:120]
+    out["sample"] = order
+    dates = torch.as_tensor(ep["dates"][order // 4], device=device)
+    rows = []
+    for j, seed in enumerate(data.SEEDS):
+        writer = torch.as_tensor(ep[name + "_internal_v"][j], device=device)
+        w, loss = layer.fit(tail, tr, targets, seed, "internal")
+        linear, direct_loss = layer.fit(tail, tr, targets, seed, "matched")
+        raw, direct, logits = layer.grid_scores(tail, a, center, w, linear)
+        values = scope.all_days(tail, a, writer, "internal")
+        old = ep["base"]
+        # A damaged calibration points to the other diagnostic channel.
+        wrong = np.where(ep["newProbe"] == old, (old + 1) % 8, old)
+        receipts, native = [], []
+        for k, probe in enumerate((ep["newProbe"], wrong, ep["newProbe"])):
+            status = infer(old, probe, ep["current"]).reshape(128, 2)[order]
+            s = a["h"].new_tensor(status)
+            z, src, delta, predicted, edit = replay(tail, selected, w, writer, s, dates)
+            receipts.append(torch.cat((z[:, None], predicted), dim=1))
+            if k == 0:
+                for dx, expected in (
+                    (delta, src[:, 0]),
+                    (-delta, src[:, 1]),
+                    (edit, predicted),
+                ):
+                    live_values, _ = validate(tail, lines, p, dx, expected, False)
+                    native.append(asarray(live_values))
+                general = live.general(tail, tok, public["general"], device, base, edit)
+        rows.append(
+            {
+                "w": asarray(w),
+                "linear": asarray(linear),
+                "loss": asarray(torch.stack((loss, direct_loss))),
+                "score": asarray(raw),
+                "direct": asarray(direct),
+                "logits": asarray(logits),
+                "values": asarray(values),
+                "receipt": asarray(torch.stack(receipts)),
+                "native": np.stack(native),
+                "general": general,
+            }
+        )
+        print("validated", seed, flush=True)
+        if j == 0:
+            out.update(
+                benchmark(
+                    tail,
+                    a,
+                    ep,
+                    center,
+                    w,
+                    linear,
+                    writer,
+                    raw[:, :2].contiguous(),
+                    device,
+                )
+            )
+            print("profiled", flush=True)
+    out.update({k: np.stack([row[k] for row in rows]) for k in rows[0]})
+    return out
+
+
+def run(name, path, root, out, device="cuda"):
+    start = clock(device)
+    torch.set_num_threads(4)
+    torch.set_float32_matmul_precision("highest")
+    j = data.MODELS.index(name)
+    n = 8659 + j
+    dest = out / data.file(n, name).name
+    if dest.exists() or dest.with_suffix(".npz").exists():
+        raise FileExistsError(dest)
+    public, ep = [
+        data.io.load(root / data.file(i, label).name, data.PINS[i])
+        for i, label in ((8657, "data"), (8658, "extra"))
+    ]
+    net, tok, rev, mapped = checkpoint.reader(name, path, out)
+    if (
+        net.training
+        or any(t.requires_grad for t in net.parameters())
+        or rev != REVISIONS[j]
+    ):
+        raise ValueError("Unexpected checkpoint")
+    net.to(device)
+    tail = make_tail(net, tok)
+    versions = [t._version for t in net.parameters()]
+    raw = capture(tail, tok, public, ep, name, device)
+    if versions != [t._version for t in net.parameters()] or not all(
+        np.isfinite(x).all() for x in raw.values()
+    ):
+        raise ValueError("Changed parameters or nonfinite trace")
+    data.io.save(
+        dest,
+        {
+            "run": n,
+            "registration": data.REG,
+            "sources": [data.PINS[8657], data.PINS[8658]],
+            "name": name,
+            "revision": rev,
+            "mapped": mapped,
+            "device": device,
+            "hardware": torch.cuda.get_device_name() if device == "cuda" else "CPU",
+            "torch": str(torch.__version__),
+            "seconds": clock(device) - start,
+            "ids": tail.ids.tolist(),
+            "seeds": data.SEEDS,
+            "steps": 384,
+            "batch": 128,
+            "timed": ["internal", "copy", "matched", "compiled"],
+            "layout": "Cached post-encoding timings, 4 passes of 32 groups of 8. Live checks for both edits and day writing. Receipts in clean/damaged/restored order.",
+        },
+        raw,
+    )
+
+
+if __name__ == "__main__":
+    run(sys.argv[1], *(Path(s) for s in sys.argv[2:5]), *sys.argv[5:])
