@@ -62700,3 +62700,15 @@ R8843∼8847의 공통 입력 설계와 판정, 추정 기간·동점·대기·�
 두 번째 판정은 관계 선택의 개선이 모델 내부 읽기에 전달되는지 본다. 75% 조건의 R8849 네 가지 방식에서 고른 도구를 고정하고 R8815∼8817 회의실 및 R8828∼8830 승강장 점수를 재사용한다. 각 시점 t와 정책 위치 j는 문형 t mod 8, 위치 j에 해당하는 네 요청을 쓴다. 매번 두 캐시를 사용해 선택 출처에서 대안의 원점수를 뺀 뒤 두 번호 중 하나를 고른다. 같은 방식의 명시 대조, 쓰기 제거 두 행의 동점 판독과 직접 선택을 함께 비교한다. 이 부분은 이미 측정한 문장에 새 도구 관계를 대응한 모의 재생이다.
 
 각 업무와 각 모델의 내부 두 캐시에서 간헐 확인이 무시보다 0.5%p 이상 높고 흐름별 차이 95% 구간 하한이 양수여야 전이를 인정한다. 직접·명시·쓰기 제거 대조를 각각 1%p 이상 이기고 구간 하한도 양수여야 내부 방식의 고유 이득으로 본다. 각 구간은 R8846과 같은 재표집 순서로 구한다. 전이 판정과 관계 판단 자체의 재현 여부를 따로 보고한다.
+
+### R8848 검증용 64개 흐름으로 입력 교체
+
+최초 통과 표본의 배정과 임계값을 그대로 두고 독립적인 884801∼884864 흐름을 만들었다. 최고 오류율 두 조건은 같은 잠재 정책과 난수를 공유한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeatflip_data.py) · [실험 정보](../research/results/rtm-autoresearch-8848-prefix-repair-memodayrepeatflip-data.json) · [원본 배열](../research/results/rtm-autoresearch-8848-prefix-repair-memodayrepeatflip-data.npz)
+
+### R8849 기존 간헐 확인 코드와 상시 대조 재실행
+
+원래 정책 함수를 그대로 불러 두 입력 조건에서 모든 방법의 조회·응답·출처 선택과 신호를 기록했다. 모델 판독을 다르게 적용할 때도 이 선택을 유지한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeatflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8849-prefix-repair-memodayrepeatflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8849-prefix-repair-memodayrepeatflip-policy.npz)
