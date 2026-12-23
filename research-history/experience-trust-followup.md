@@ -60275,3 +60275,15 @@ R8537의 두 벡터는 같은 위치에서 합쳐졌다. 이번에는 마지막 
 같은 가중치에서 두 위치를 함께 바꾸거나 값만 바꾼 경우, 한 칸을 차단하거나 두 기억의 비율을 같게 만든 경우를 포함해 23가지 방법의 예측을 고정했다. 가중치 직접 대입은 전체 헤드의 평균으로 선택하며 동점은 개별 약정을 고른다. 두 기억에 배정하는 최소 비중은 수식으로 따로 검증하고 채택 판정에는 더하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaykeys_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8543-prefix-repair-memodaykeys-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8543-prefix-repair-memodaykeys-policy.npz)
+
+### R8544 어텐션 키와 직접 계산의 비교
+
+[결과](../docs/two-memory-keys.md)에서 내부 두 키는 Qwen 59.55%, Gemma 69.37%로 두 백본 모두 가장 강한 직접 계산에 미달했다. 같은 크기의 직접 투영과 비교한 차이의 방향도 백본에 따라 달랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaykeys_score.py) · [실험 정보](../research/results/rtm-autoresearch-8544-prefix-repair-memodaykeys-score.json) · [원본 배열](../research/results/rtm-autoresearch-8544-prefix-repair-memodaykeys-score.npz)
+
+### R8545 두 기억의 최소 비중과 복원 검산
+
+키와 값을 함께 재배열하면 예측은 그대로였고 값만 교환하면 양쪽 모두 대다수가 바뀌었다. 잘못 들어온 기록을 바로잡자 전부 복원됐다. 대칭 점수의 기억 비중이 최소 1/2임을 확인하고 전체 비중을 별도로 제어하는 식을 단위 시험했다. 새 식의 정확도 향상은 미검증이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaykeys_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8545-prefix-repair-memodaykeys-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8545-prefix-repair-memodaykeys-verify.npz)
