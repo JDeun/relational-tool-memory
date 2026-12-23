@@ -15352,6 +15352,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8737-동일한-두-영수증과-가중치-고정)에서 입력과 검증 범위를 확인한다.
 
+## R8743 SQLite에서 64개 새 출처 정책과 개입 결과를 수집
+
+[실험 기록](experience-trust-followup.md#r8743-sqlite에서-64개-새-출처-정책과-개입-결과를-수집)에서 입력과 검증 범위를 확인한다.
+
+## R8744 기록과 개입 결과로 선택한 출처 한 개를 동결
+
+[실험 기록](experience-trust-followup.md#r8744-기록과-개입-결과로-선택한-출처-한-개를-동결)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19485,6 +19493,8 @@ python research/evaluations/rtm_repair_memodaywork_score.py
 python research/evaluations/rtm_repair_memodaywork_verify.py
 python research/evaluations/rtm_repair_memodayorder_data.py
 python research/evaluations/rtm_repair_memodayorder_extra.py
+python research/evaluations/rtm_repair_memodaybranch_data.py
+python research/evaluations/rtm_repair_memodaybranch_extra.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -61823,3 +61823,15 @@ R8721∼25에서 마지막 MLP 개입은 생성 캐시를 바꾸지 못했다. R
 각 모델에서 양쪽 출처 각각 목표 일치율 90% 이상, 같은 주문의 두 개입을 모두 맞힌 비율 80% 이상, 네 상태와 두 개입을 모두 맞힌 정책 비율 60% 이상을 요구한다. 같은 질문의 점수와 접두사 캐시가 두 개입 사이에서 달라져야 한다. 명시적 출처보다 목표 일치가 2%p 초과 낮지 않고 기억 끔 대비 20%p 이상 높아야 한다. 원복은 해당 출처로 만든 상태와 모든 날짜 선택이 일치해야 하고, 산수 정답률은 끔 대비 2%p 넘게 하락하면 안 된다. 출처 복사로 후속 점수는 달라지지만 두 모델에서 모든 문형의 결합 성공 기준을 만족하지 못할 것으로 예상한다. 네 상태를 함께 평가하므로 표본 수는 정책 64개, 문형 8개다. 모델이 두 가설을 처음부터 스스로 발명했다는 주장은 하지 않는다.
 
 기본 5가지와 반전·원복 두 분기의 동시 실행에서 상태 바이트, 최초 입력과 복제 비용, 후속 처리 시간 및 입력 토큰, 가능한 경우 GPU 에너지를 기록한다. 8개 문형의 첫 정책에서는 선택된 복사·명시 입력·기억 끔을 따로 실행해 각 단독 비용과 선택 일치를 진단한다. 직접 인덱스 적용 시간은 별도 표시한다. 캐시를 남긴 채 잘못된 출처를 계속 쓰는 경우와 새로 계산한 정정 결과를 구분한다.
+
+### R8743 SQLite에서 64개 새 출처 정책과 개입 결과를 수집
+
+두 과거의 해석이 엇갈린 경우에만 새 주문을 한 번 제시해 출처를 확인한다. 네 후속 주문의 후보만 넘기며 배송 결과와 실제 출처는 평가 단계에서 조회한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybranch_data.py) · [실험 정보](../research/results/rtm-autoresearch-8743-prefix-repair-memodaybranch-data.json) · [원본 배열](../research/results/rtm-autoresearch-8743-prefix-repair-memodaybranch-data.npz)
+
+### R8744 기록과 개입 결과로 선택한 출처 한 개를 동결
+
+실제 출처를 조회하지 않고 과거 후보와 응답에서 출처를 다시 계산했다. 이 출처의 과거 표현을 한 번만 복사한 뒤 새 주문을 제시한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybranch_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8744-prefix-repair-memodaybranch-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8744-prefix-repair-memodaybranch-extra.npz)
