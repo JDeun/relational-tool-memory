@@ -61189,3 +61189,31 @@ R8646의 문구 대조는 공지만으로도 높은 점수를 냈다. 이번 시
 32개 계정에 대해 SQLite에서 224회 조회했다. 두 상품 가운데 어느 것이 운송사에 반응하는지는 운송사만 바꾼 시험으로 확인한다. 기존 대응을 유지한 경우와 바뀐 경우가 각각 16개다. 계정별 상태와 실제 대응은 판독기 파일에서 제외했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaystatus_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8658-prefix-repair-memodaystatus-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8658-prefix-repair-memodaystatus-extra.npz)
+
+### R8659 Qwen 내부 두 방향과 동일 크기 직접 읽기
+
+동결 Qwen3.5-0.8B-Base에서 세 초기값으로 학습했다. 각 120건에서 두 부호의 개입과 날짜 쓰기를 원래 모델로 실행했다. 상태를 읽은 이후의 처리 시간을 별도 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystatus_run.py) · [실험 정보](../research/results/rtm-autoresearch-8659-prefix-repair-memodaystatus-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8659-prefix-repair-memodaystatus-qwen.npz)
+
+### R8660 Gemma 내부 두 방향과 동일 크기 직접 읽기
+
+같은 조회와 조건을 사용해 Gemma 4 E2B에서 세 초기값으로 학습했다. GB10을 단독 사용해 같은 방식으로 계측했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystatus_run.py) · [실험 정보](../research/results/rtm-autoresearch-8660-prefix-repair-memodaystatus-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8660-prefix-repair-memodaystatus-gemma.npz)
+
+### R8661 채점 전 상태별 판정과 복원 고정
+
+현재 운송사 개입, 과거 대응 고정, 새 대응 훼손과 재복원, 내·외부 판독 및 문구 대조 등 13가지의 날짜를 먼저 고정했다. 계정별 정답 상태와 공지의 원래 순서는 채점에서만 복원한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystatus_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8661-prefix-repair-memodaystatus-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8661-prefix-repair-memodaystatus-policy.npz)
+
+### R8664∼8666 사전 등록 · 예전 관계를 재확인할 가치와 도구 오차
+
+R8657의 공지와 두 백본을 동결하고 독립적인 시뮬레이션으로 관계 변화의 이력을 추가한다. 같은 공지를 다시 사용하므로 언어 전이의 추가 표본으로 보지 않는다. 새 주문 8개씩 1,024묶음, 두 환경에 각각 512묶음을 둔다. 각 환경에서 각 공지의 출현 횟수를 맞춘다. 한 주문에는 한 계정과 네 상태 중 하나만 있다. 이력은 과거 운송사 단독 개입의 검증된 채널 17개다. 과거 변경 확률은 계정별로 0.05 또는 0.45를 동전으로 뽑는다. 환경 A에서는 같은 확률을 현재도 따르고 환경 B에서는 두 확률을 맞바꾼다. 정책에는 환경, 위험률과 정답이 제공되지 않는다. 현재 두 진단 상품의 변화 여부를 관측하고, 추가 개입은 매 8건당 최대 2건이다. 별도 SQL이 운송사에 반응하는 상품을 돌려주며 20% 확률로 다른 상품을 지목한다. 추가 확인은 각 정책이 골라 둔 위치에만 수행한다. 난수 866401을 쓴다.
+
+1. 과거 16구간의 변경 횟수 k로 (k+1)/18을 추정한다. 두 상품의 변화 여부가 다를 때만 관계가 중요하다. 추정치가 0.2를 초과한 곳에서 추정치가 큰 순으로 최대 두 건만 다시 확인하고 응답을 반영한다. 그 밖에는 마지막으로 검증한 관계를 유지한다. 동점은 도착 순이다.
+2. 대조는 예전 관계 고정, 여덟 건 중 무작위 두 건, 두 상품이 다른 곳을 무작위로 최대 두 건 선택, 이력 순으로 유효한 두 건을 항상 확인, 두 위험률과 그 사전 확률을 아는 베이즈 방식이다. 베이즈 방식도 환경 반전을 알지 못한다. 같은 위험 순위에서 내부 판독, 동일 크기 직접, 두 층 릿지와 문자 릿지(둘 다 규제 1)를 비교한다.
+3. 먼저 요청과 이력, 검사 위치를 고정한다. 그 뒤 선택된 검사만 실행한다. 같은 요청을 고른 경우 결과는 동일하다. 저장한 상태별 백본 점수와 날짜 쓰기 결과를 재생하며 SQL 실행 외에 새로운 GPU 시간으로 해석하지 않는다. 두 환경에서 별도 채점한다. 절감한 검사 수와 잘못 바뀐 답도 센다.
+
+1번이 예전 관계 고정 및 두 무작위 경로보다 각각 정답률 +2%p 이상이고 512묶음 단위 4,096회 재표집(866403)의 95% 하한이 양수일 때 이득으로 본다. 이력 순으로 항상 두 건 확인 대비 10% 이상 조회를 줄이고 정답률 차이 하한이 −1%p보다 클 때만 절감으로 본다. 두 모델에서 각각 판단하며 환경 B도 통과해야 변화에 강하다고 판정한다. 예측은 A에서 효과가 있고 B에서 반대로 악화될 수 있다는 것이다. 모델 고유 이득은 직접 세 종류 대비 +2%p와 하한 양수가 두 모델과 양쪽 환경에서 모두 필요하다.
