@@ -61853,3 +61853,15 @@ R8721∼25에서 마지막 MLP 개입은 생성 캐시를 바꾸지 못했다. R
 회차별 원래 순서로 답을 재배열하고 미스, 토큰, 순전파와 원장 변경을 검산했다. 대기시간 계산에는 실제 도착 순서를 보존했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayorder_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8740-prefix-repair-memodayorder-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8740-prefix-repair-memodayorder-policy.npz)
+
+### R8741 재방문이 늦을 때만 큰 시간·에너지 이득
+
+회차마다 섞으면 4비트 경로의 시간과 정답당 GPU 에너지가 Qwen에서 약 52%, Gemma에서 약 54% 줄었다. 같은 묶음에 연속으로 질문하면 두 모델 모두 시간 차이가 0.4% 이내였다. 8묶음에서는 Gemma에서만 재계산을 줄였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorder_score.py) · [실험 정보](../research/results/rtm-autoresearch-8741-prefix-repair-memodayorder-score.json) · [원본 배열](../research/results/rtm-autoresearch-8741-prefix-repair-memodayorder-score.npz)
+
+### R8742 순서별 정정과 자원 비용을 검산
+
+모든 회차에서 동결한 날짜와 일치했다. 두 개입 점수를 저장한 대조와 내부 날짜 쓰기의 답도 전건 같았다. 세 순서에서 압축 기준은 통과했지만 어떤 대조에도 효율 우위 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorder_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8742-prefix-repair-memodayorder-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8742-prefix-repair-memodayorder-verify.npz)
