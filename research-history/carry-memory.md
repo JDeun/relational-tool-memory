@@ -17860,6 +17860,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9364-구간별-실제-적중과-표본-독립-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9365 수족관과 인쇄소의 새 두 질문
+
+[실험 기록](experience-trust-followup.md#r9365-수족관과-인쇄소의-새-두-질문)에서 입력과 검증 범위를 확인한다.
+
+## R9366 Qwen의 아홉 가중치 개입
+
+[실험 기록](experience-trust-followup.md#r9366-qwen의-아홉-가중치-개입)에서 입력과 검증 범위를 확인한다.
+
+## R9367 Gemma의 아홉 가중치 개입
+
+[실험 기록](experience-trust-followup.md#r9367-gemma의-아홉-가중치-개입)에서 입력과 검증 범위를 확인한다.
+
+## R9368 같은 출처 선택과 확신을 받는 열네 방식
+
+[실험 기록](experience-trust-followup.md#r9368-같은-출처-선택과-확신을-받는-열네-방식)에서 입력과 검증 범위를 확인한다.
+
+## R9369 확신을 알맞은 곳에 주는 효과와 결합의 한계
+
+[실험 기록](experience-trust-followup.md#r9369-확신을-알맞은-곳에-주는-효과와-결합의-한계)에서 입력과 검증 범위를 확인한다.
+
+## R9370 보고 대응부터 교차 재표집까지 다시 계산
+
+[실험 기록](experience-trust-followup.md#r9370-보고-대응부터-교차-재표집까지-다시-계산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22620,6 +22644,12 @@ python research/evaluations/rtm_repair_memodayconfidencelog_data.py
 # python research/evaluations/rtm_repair_memodayconfidencelog_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayconfidencelog_score.py
 python research/evaluations/rtm_repair_memodayconfidencelog_verify.py
+python research/evaluations/rtm_repair_memodayconfidencepair_data.py
+# python research/evaluations/rtm_repair_memodayconfidencepair_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayconfidencepair_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayconfidencepair_policy.py
+python research/evaluations/rtm_repair_memodayconfidencepair_score.py
+python research/evaluations/rtm_repair_memodayconfidencepair_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

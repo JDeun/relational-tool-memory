@@ -631,6 +631,7 @@ ROUNDS = (
     ("memodayprobeagain", ("data", "measure", "score", "verify")),
     ("memodayuniquereply", ("data", "measure", "score", "verify")),
     ("memodayconfidencelog", ("fit", "data", "measure", "score", "verify")),
+    ("memodayconfidencepair", ("data", "qwen", "gemma", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1075,6 +1076,8 @@ CAPTURES = {
     9353,
     9357,
     9362,
+    9366,
+    9367,
 }
 
 

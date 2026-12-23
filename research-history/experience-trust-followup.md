@@ -66950,3 +66950,48 @@ R9357의 유일 후보 방식에서 확인 상태, 불일치, 과거 선택, 소
 - GB10에서 p=0,1/8,…,1 모두를 FP32로 계산한다. 실제 17층 훅을 첫 상황의 아홉 가중치에서 적용해 마지막 위치가 수동식과 같은지, 다른 위치가 변하지 않는지 확인한다. 원래 블록·가중치 양끝·등가식 오차 0.0001 이내와 미지정 일반 입력 24개에 대한 다음 토큰 로짓 차이 0이 필요하다. 원본을 모두 고정한 후 채점한다.
 - 후보 외에 쓰기 끔, 기존 hh, 선택한 한 보고의 x·z·hz, 같은 p로 두 보고의 x·z·hz 판독 점수를 각각 섞는 방법, 투영 전에 곱의 평균을 쓰는 방법, 기존 hh의 두 점수를 같은 p로 섞는 방법, 같은 기관 안에서 확신만 다음 상황으로 순환한 후보, 선택 보고와 두 보고 평균을 결합한 직접 두 방법을 비교한다. 확신 순환은 출처 선택을 보존한다. 정상·일회성·지속 오류 18개 조합을 균등 평균하고 외부 정정과 철회는 분리한다.
 - 이력 128개와 상황 16개를 서로 독립적으로 복원 추출하고 각 축에서 모든 방법을 짝지어 4,096회 재표집한다. 시드 936901이다. 모델별로 512건당 기존 hh보다 +8건 이상과 하한 양수, 쓰기 끔보다 +24건 이상과 하한 양수, hz보다 손실 하한 −4건 이상, 진단과 정정 철회 후 점수 복원까지 통과하면 기존 내부의 대체 후보다. 확신 순환보다 +1건과 양의 하한일 때만 확신을 배정한 효과를 인정한다. 나머지 한 보고·평균·혼합 대조 각각보다 +8건 이상과 하한 양수여야 비교한 판독기들에 대한 우위다. 두 모델을 독립 보고한다. 동일식 외부 구현과 같은 정보의 한계를 유지한다.
+
+### R9365 수족관과 인쇄소의 새 두 질문
+
+각 여덟 상황과 두 언어에서 질문 두 개와 보고 네 개를 만들었다. 192개 문장은 서로 다르며 이전 세 자료의 훈련·평가 문장과 겹치지 않았다. 시드 936501의 보고 쌍과 R9363의 기관별 선택을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidencepair_data.py) · [실험 정보](../research/results/rtm-autoresearch-9365-prefix-repair-memodayconfidencepair-data.json) · [원본 배열](../research/results/rtm-autoresearch-9365-prefix-repair-memodayconfidencepair-data.npz)
+
+### R9366 Qwen의 아홉 가중치 개입
+
+17층에서 지정한 위치의 최대 절대 오차는 0.000000358 이하였다. 다른 위치와 미지정 일반 입력 24개에서 차이는 0이었다. 공분산을 뺀 식도 0.000000239 이내로 재현됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidencepair_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9366-prefix-repair-memodayconfidencepair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9366-prefix-repair-memodayconfidencepair-qwen.npz)
+
+### R9367 Gemma의 아홉 가중치 개입
+
+하향 투영 다음의 정규화를 포함했다. 대상 오차는 0.00003052 이내였고 재구성 오차는 0.00001145 이내였다. 다른 위치와 미지정 입력 24개의 로짓은 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidencepair_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9367-prefix-repair-memodayconfidencepair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9367-prefix-repair-memodayconfidencepair-gemma.npz)
+
+### R9368 같은 출처 선택과 확신을 받는 열네 방식
+
+고정한 계수를 두 언어별로 적용해 방향 두 개와 확신 다섯 값의 모든 점수를 만들었다. 확신 순환은 이 단계에서 후보의 점수를 복사하고 적용 단계에서 확신만 옆 주소로 바꾼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidencepair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9368-prefix-repair-memodayconfidencepair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9368-prefix-repair-memodayconfidencepair-policy.npz)
+
+### R9369 확신을 알맞은 곳에 주는 효과와 결합의 한계
+
+512건당 내부 후보는 Qwen 415.56건, Gemma 427.35건이다. 확신만 순환하면 각각 4.79건과 4.89건 줄었다. 기존 내부 대비 각각 +3.77건과 +3.16건으로 사전 기준 +8건에 못 미쳤다. 한 보고 hz보다 각각 1.36건과 1.12건 낮았다. 두 백본 모두 확신 배정만 통과했고 내부 대체와 직접 우위는 기각했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidencepair_score.py) · [실험 정보](../research/results/rtm-autoresearch-9369-prefix-repair-memodayconfidencepair-score.json) · [원본 배열](../research/results/rtm-autoresearch-9369-prefix-repair-memodayconfidencepair-score.npz)
+
+### R9370 보고 대응부터 교차 재표집까지 다시 계산
+
+가중치를 표준화와 합친 판독과 별도의 주소별 집계로 점수와 판정, 4,096개 이력·상황 재표집의 구간을 확인했다. 외부 정정 철회 후 선택과 확신, 점수가 모두 복원됐다. 두 표현의 수학적 등가성은 내부 구현의 고유한 이득을 뜻하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidencepair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9370-prefix-repair-memodayconfidencepair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9370-prefix-repair-memodayconfidencepair-verify.npz)
+
+### R9371∼9374 사전 등록 · 같은 신뢰도에서 정답당 비용과 확신 시 계산 생략
+
+R9369의 내부 후보는 두 보고를 항상 결합한다. 확신이 1이면 평소 블록의 결과와 일치하므로 이 주소의 재결합을 생략하면 같은 판정에 필요한 시간을 줄일 수 있다고 예측한다. 직접 어텐션 판독보다 여전히 느릴 것으로 예상한다.
+
+- R9363 이력 앞 24개, 여섯 환경과 기본 세 단계에서 R9365의 512개 판정 점수를 한 번에 계산한다. R9366·9367의 어텐션 직후 고유 256개 입력, 고정 계수와 보고 인덱스, 출처 선택과 신뢰도만 장치에 미리 올린다. 주소별 경로 계산부터 최종 점수까지 매번 실행한다. 문장 인코딩, 출처를 정하기까지의 조회, 이전 층, 후속 생성, 검산용 복사는 제외한다. 중간 블록과 점수의 사전 계산은 금지한다.
+- R9368 순번 0·3·4·5·6·7·8·9·12·13 및 0의 조건부 구현을 비교한다. 조건부 구현은 원래 256개 블록을 실행하고 확신이 1 미만인 주소에만 결합 투영을 더 한다. 주소 추출과 동기화도 비용에 포함한다. 한 보고 방식과 점수를 섞는 방식에는 선형성을 이용한 스칼라 계산을 허용한다. R9368과 FP32 점수 최대 절대 오차 0.0001 이내이며 각 판정이 일치해야 한다.
+- GB10 단독 실행, TF32 끔, 각 방식 세 번 예열, 매 호출 묶음마다 시드 937101의 무작위 순서다. 모델당 방식별 432회에서 CUDA 동기화 경과 시간의 평균과 p95, 프로세스 CPU 시간, 추가 PyTorch CUDA 할당 최고 바이트, 평균 정답과 전체 경과 시간당 정답을 공개한다. 시드 937301로 이력 24개를 4,096회 짝 재표집해 총 정답을 총 시간으로 나눈 비율의 95% 구간을 구한다.
+- 조건부 구현이 원래 내부 결합보다 초당 정답 비율 하한 1을 넘고 추가 할당 최고치가 늘지 않으면 절감으로 채택한다. 각 직접 대조에 대한 우위는 평균 정답이 낮지 않고 추가 메모리가 늘지 않으며 초당 정답 비율 하한이 1을 넘는 경우에만 인정한다. 두 백본의 원본을 모두 고정한 후 채점한다. 해당 표본에서의 비용으로만 해석한다.
