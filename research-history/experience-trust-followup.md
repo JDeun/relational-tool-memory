@@ -62176,3 +62176,15 @@ R8773에서 최근 16묶음 선택은 오류율 75% 구간에서만 고정 조�
 고정 세 건, R8771의 최소 탐색 16묶음, 같은 방식의 4묶음, 감시 한 건 포함 고정 세 건의 16묶음 판독과 4묶음 판독, 같은 감시 기록에서 16묶음에 위 조기 신호를 더한 판독, 같은 신호를 쓰되 실제로 쓸 항목과 감시만 조회하는 절약형을 비교한다. 절약형에 감시와 사용이 모두 없으면 최우선 한 건을 탐색한다. 16묶음과 4묶음 모두 각자 관측한 조회 결과와 확정 출처에 베타(1,1) 평활을 적용한다. 동순위와 잠재 응답은 전부 공통이다.
 
 75% 환경과 오류율 10% 이하 환경 사이의 양방향 전환 직후 8묶음을 합쳐 조기 신호가 같은 기록의 16묶음 및 4묶음 대조를 모두 이길 것으로 예측한다. 양방향을 따로도 보고 각 구간 1∼4, 5∼8, 9∼16, 17∼32묶음의 정답과 조회·사용 수를 보고한다. 첫 패널의 흐름 48개를 짝지어 재표집한다(4096회, 난수 878597). 원래 표본 전체와 재표집마다 해당 전환에 속한 정책만 분모로 계산한다. 두 차이의 양측 95% 구간 하한이 모두 양수여야 신호 개선을 인정한다. 절약형은 각 패널에서 원래 탐색 방식 둘 다보다 전체 정답이 늘고 조회가 늘지 않아야 채택한다. 감시용 조회의 손실을 포함한다. 모델 내부 효과와 구분한다.
+
+### R8785 감시 조회를 위한 새 96개 흐름
+
+첫 48개에는 오류율 75%의 구간이 있고 나머지에는 그 대신 40% 구간이 있다. 공개 입력은 각 정책의 이력, 버전 여부와 동점 순서뿐이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymonitor_data.py) · [실험 정보](../research/results/rtm-autoresearch-8785-prefix-repair-memodaymonitor-data.json) · [원본 배열](../research/results/rtm-autoresearch-8785-prefix-repair-memodaymonitor-data.npz)
+
+### R8786 감시 신호를 한 묶음 늦춰 사용한 선택 고정
+
+조회당 한 번씩 독립적인 SQLite 결과를 읽었다. 감시 고정 세 방식은 서로 동일한 질의를 보냈다. 16묶음과 4묶음 추정은 확정된 결과만 읽으며, 감시 신호는 직전 네 묶음의 관측만 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymonitor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8786-prefix-repair-memodaymonitor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8786-prefix-repair-memodaymonitor-policy.npz)
