@@ -66048,3 +66048,99 @@ R9261에서 단일 증폭률로는 모든 자료에서 목표 두 개를 함께 
 - R9192의 훈련 정답과 R9224 훈련 상태만 쓴다. 두 보고의 정답이 다르면 +1, 같으면 −1이다. 언어별로 내부 단독 상태 두 개의 차이, 선택 전 두 보고 벡터의 차이를 각각 단위 길이로 만든다. 훈련 차이 벡터와의 내적 제곱을 커널로 쓰면 출처 순서에 불변이다. 각 128개를 대상으로 커널 릿지의 대각선에 0.1을 더해 푼다. 절편은 두 종류가 같은 수인 훈련 분포에서 0으로 둔다. 영벡터 입력은 0으로 둔다. 판정은 점수 0 초과로 고정한다. 문항 묶음 내의 다른 쌍, 다른 언어, 실제 정답 비율을 추론에 사용하지 않는다.
 - 이전 세 집합에서 R9260의 세 판독기를 쓴다. 충돌을 예측하면 기관 두 점수 중 높은 쪽만 긍정한다. 동일 점수이거나 충돌을 예측하지 않으면 두 점수 평균의 부호를 함께 쓴다. 이 방식은 판정 수준에서 개별 증폭률을 허용하는 것과 동등하다. 모델에 큰 수를 쓰지 않는다. 주 경로는 내부 상태 차이로 충돌을 예측한 내부 단독이다. 각 경로에 내부 차이와 보고 차이 두 판별기를 모두 적용하고, 원래 부호, 항상 공통 답, 항상 높은 쪽만 긍정, 실제 충돌 여부를 준 진단도 비교한다. 진단은 순위에서 제외한다.
 - 3개 집합별 판별기 민감도와 오탐, 정상·오염·복원 합계, 일치와 충돌 및 양쪽 정답을 분리한다. 기존 내부 단독 대비 각 집합에서 양쪽 정답 +8쌍 이상, 일치 손실 4건 이내, 합계 감소 없음, 전체 규정 층화 재표집에서 충돌 양쪽 차이 하한 양수일 때 개선으로 본다. 세 집합 모두 80쌍 이상 및 각 집합의 두 직접 방식에서 보고 차이로 판별한 결과보다 각 +8건, 전체 층화 구간 하한 양수여야 후속 후보로 둔다. 시드 926501로 4,096×3×32개 규정 번호를 복원추출하고 같은 집합 내 언어와 두 기관을 함께 유지한다. 차이는 세 집합 평균으로 512건 단위다. 앞선 진단에 쓰인 문항이므로 새로운 독립 입증으로 보지 않는다.
+
+### R9251 도예 공방과 식물원의 한영 문항을 고정했다
+
+규정 32개의 두 언어 질문과 보고 총 320개 문장을 구성했다. 훈련과 이전 세 평가의 문장과 정확히 일치하는 항목은 없었다. 두 기관의 두 단계 경험과 16개 규정의 잘못된 연결 및 복원을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterwrite_data.py) · [실험 정보](../research/results/rtm-autoresearch-9251-prefix-repair-memodaycenterwrite-data.json) · [원본 배열](../research/results/rtm-autoresearch-9251-prefix-repair-memodaycenterwrite-data.npz)
+
+### R9252 정규화한 값의 차이를 세 배로 키워 17층에 주입했다
+
+원래 게이트를 고정하고 선택한 보고의 정규화 값 두 배에서 다른 보고의 정규화 값을 뺐다. 첫 묶음의 실제 주입 결과는 해당 위치에서 재실행과 일치했고 다른 위치 변화도 0이었다. 상태 항등식과 원래 MLP 진단 최대 오차는 약 0.00000608, 미지정 일반 입력 24개 다음 토큰의 최대 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterwrite_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9252-prefix-repair-memodaycenterwrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9252-prefix-repair-memodaycenterwrite-qwen.npz)
+
+### R9253 직접 판독과 외부 점수 조합을 포함한 열 경로를 비교했다
+
+모든 경로에 기존 R9225 판독기를 동결했다. 외부 비교는 원래 단독의 두 출처 점수를 얻은 뒤 선택 점수 두 배에서 상대 점수를 뺐다. 두 직접 대조에도 보고 차이를 같은 비율로 키운 변형을 추가했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9253-prefix-repair-memodaycenterwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9253-prefix-repair-memodaycenterwrite-policy.npz)
+
+### R9254 충돌 양쪽 정답은 늘고 일치 정답은 줄었다
+
+내부 단독에서 차이를 세 배로 키우자 512건 중 372→385건으로 늘었다. 충돌에서 양쪽 정답은 31→70쌍으로 +39 [30, 47], 일치는 220→200건으로 −20이었다. 규정 절반의 오염 때 323건으로 줄고 정정 후 385건과 원래 점수를 복원했다. 기존 직접 두 경로와의 차이는 +7과 +6으로 두 구간 모두 0을 포함했다. 개선과 후보 조건에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterwrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-9254-prefix-repair-memodaycenterwrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-9254-prefix-repair-memodaycenterwrite-score.npz)
+
+### R9255 내부 변경과 외부 점수 결합이 같은 판정을 냈다
+
+전체 상태에서 외부 조합과 내부 판정이 같고 최대 점수 차이는 약 0.00000884였다. 답이 다른 쌍의 수와 양쪽 정답, 한영을 함께 둔 규정별 재표집을 검산했다. 고정한 게이트와 선형 판독에서는 내부에서만 가능한 이득으로 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterwrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9255-prefix-repair-memodaycenterwrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9255-prefix-repair-memodaycenterwrite-verify.npz)
+
+### R9256 실제 출처를 가르기 전에 판정이 바뀔 수 있는 요청 수를 계산했다
+
+이전 평가에 쓰이지 않은 64개 이력에서 변화 순서를 복구하고 수요를 구성했다. R9253의 여섯 판독기가 출처를 바꾸면 다르게 답하는 판정 수를 각 규정에서 구했다. 내부 끔은 출처에 무관하므로 수요 방식으로 비교한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayactionpick_data.py) · [실험 정보](../research/results/rtm-autoresearch-9256-prefix-repair-memodayactionpick-data.json) · [원본 배열](../research/results/rtm-autoresearch-9256-prefix-repair-memodayactionpick-data.npz)
+
+### R9257 일곱 정책이 같은 상황마다 각각 아홉 곳을 조회했다
+
+SQLite에서 16,384개 변화 상황을 만들고 세 곳, 세 곳, 두 곳, 한 곳 순으로 새 회신을 받았다. 예열 외에 458,752회 조회와 1,032,192개 위치 관측을 기록했다. 처음 여덟 회신은 같고 마지막 위치는 각 정책의 정보와 수요에 따라 고르게 했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayactionpick_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9257-prefix-repair-memodayactionpick-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9257-prefix-repair-memodayactionpick-measure.npz)
+
+### R9258 재확인은 도움이 됐지만 민감도에 따라 위치를 바꾼 추가 이득은 작았다
+
+주 상황에서 내부 증폭은 과거 유지 327.19건, 여덟 곳 확인 374.65건, 아홉 곳 수요 377.38건, 민감도 추가 377.46건이었다. 수요 대비 +0.077 [−0.939, 1.218]로 기준에 미달했다. 두 곳 예외에서 −0.154건이었다. 네 번 조회 시간은 58.98µs와 59.01µs였다. 직접 네 방식 대비 구간도 모두 0을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayactionpick_score.py) · [실험 정보](../research/results/rtm-autoresearch-9258-prefix-repair-memodayactionpick-score.json) · [원본 배열](../research/results/rtm-autoresearch-9258-prefix-repair-memodayactionpick-score.npz)
+
+### R9259 실제 회신과 가지별 확인 순서 및 이중 구간을 재구성했다
+
+내부 증폭은 주 상황의 39.72%에서 수요 방식과 다른 아홉 번째 위치를 골랐다. 이력과 규정을 함께 뽑고 각 표본의 수요를 반영한 과거 유지 대비 차이는 +50.27 [33.06, 66.39], 여덟 곳 종료 대비 +2.81 [1.15, 4.78]이었다. 조회 로그와 정답 판정, 정책별 시간 및 채택 실패를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayactionpick_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9259-prefix-repair-memodayactionpick-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9259-prefix-repair-memodayactionpick-verify.npz)
+
+### R9260 이미 확인한 세 문항 집합에서 원래 점수와 정답을 모았다
+
+R9227과 R9239, R9253에서 내부 단독과 두 직접 판독기 점수를 추출했다. 정답을 사용한 사후 진단이다. 세 집합 각각에서 허용할 수 있는 공통 증폭률이 하나라도 있는지 묻는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygainlimit_data.py) · [실험 정보](../research/results/rtm-autoresearch-9260-prefix-repair-memodaygainlimit-data.json) · [원본 배열](../research/results/rtm-autoresearch-9260-prefix-repair-memodaygainlimit-data.npz)
+
+### R9261 전역 증폭률의 모든 경계와 구간을 계산했다
+
+한 기관의 두 점수 합과 차이를 유리수로 계산하면 부호를 바꾸는 비음수 영점을 찾을 수 있다. 각 집합과 경로에서 0을 포함한 경계 257개와 각 경계 오른쪽 열린 구간 257개를 평가했다. 일치 손실 4건 이내에서 최대 충돌 양쪽 정답은 내부 단독 49·38·45쌍이다. 80쌍에 필요한 최소 일치 손실은 각각 33·54·33건이다. 직접 여섯 조합도 동시에 충족할 수 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygainlimit_score.py) · [실험 정보](../research/results/rtm-autoresearch-9261-prefix-repair-memodaygainlimit-score.json) · [원본 배열](../research/results/rtm-autoresearch-9261-prefix-repair-memodaygainlimit-score.npz)
+
+### R9262 영점에서는 동률을 음성으로 처리하고 열린 구간을 정수로 검산했다
+
+입력의 이진 부동소수점 값을 공통 분모의 정수로 옮겨 경계와 구간의 대표점에서 직접 판정했다. 세 내부 판독의 충돌 중 점수 방향이 맞는 경우는 92·96·98쌍이다. 일치 조건을 풀면 큰 단일 증폭률에서도 이 수에 도달한다. 이 상한만으로 개별 쌍을 선별하는 규칙이 존재하거나 일반화된다고 볼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygainlimit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9262-prefix-repair-memodaygainlimit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9262-prefix-repair-memodaygainlimit-verify.npz)
+
+### R9263 출처 순서에 불변인 두 충돌 판별기를 고정했다
+
+이전 훈련 32규정에서 내부 상태 차이 또는 보고 상태 차이의 방향을 구했다. 언어별 128개 차이의 코사인 제곱을 커널로 쓰고 0.1의 대각 페널티로 두 정답이 다른지 학습했다. 평가 자료는 계수 계산에 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairselect_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9263-prefix-repair-memodaypairselect-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9263-prefix-repair-memodaypairselect-fit.npz)
+
+### R9264 실제 정답을 가져오기 전에 기관별 판정을 고정했다
+
+이전 세 집합 각각에서 내부와 보고 차이로 충돌 여부를 예측해 높은 쪽만 긍정하거나 평균을 함께 적용했다. 동점은 평균을 따른다. 원래 판정, 항상 평균과 항상 순위를 포함해 정상·오염·복원에 같은 규칙을 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairselect_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9264-prefix-repair-memodaypairselect-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9264-prefix-repair-memodaypairselect-policy.npz)
+
+### R9265 충돌 판별기의 오탐으로 전체 정확도가 떨어졌다
+
+주 경로는 실제 충돌 384쌍 중 194쌍을 감지했고 일치 384쌍 중 172쌍을 잘못 갈랐다. 기존 단독 대비 집합당 양쪽 정답은 평균 +16.33쌍 [9.00, 23.67]인 반면 전체는 −31.33건 [−43.33, −19.46]이었다. 첫 채점 시 규정별 합산 축을 잘못 지정해 배열 차원 검사에서 멈췄고 결과 파일 생성 전에 8개 문항을 규정 안에서 합산하도록 수정했다. 고정한 예측과 기준은 바뀌지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairselect_score.py) · [실험 정보](../research/results/rtm-autoresearch-9265-prefix-repair-memodaypairselect-score.json) · [원본 배열](../research/results/rtm-autoresearch-9265-prefix-repair-memodaypairselect-score.npz)
+
+### R9266 학습식과 기관별 판정 및 정답을 본 진단을 다시 계산했다
+
+실제 충돌 여부를 알려 주면 내부 단독은 각 집합에서 408·404·422건을 맞혔지만 학습 판별기로는 335·332·347건이었다. 정답을 본 수치는 채택에 쓰지 않았다. 이전 세 집합에서 정상·오염·복원, 판별기 방정식, 규정별 층화 재표집을 독립 검산했다. 개선과 후보 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypairselect_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9266-prefix-repair-memodaypairselect-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9266-prefix-repair-memodaypairselect-verify.npz)

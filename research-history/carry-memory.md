@@ -17404,6 +17404,70 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9250-관계-재조인과-상태별-판정-및-최초-점수-복원을-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R9251 도예 공방과 식물원의 한영 문항을 고정했다
+
+[실험 기록](experience-trust-followup.md#r9251-도예-공방과-식물원의-한영-문항을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9252 정규화한 값의 차이를 세 배로 키워 17층에 주입했다
+
+[실험 기록](experience-trust-followup.md#r9252-정규화한-값의-차이를-세-배로-키워-17층에-주입했다)에서 입력과 검증 범위를 확인한다.
+
+## R9253 직접 판독과 외부 점수 조합을 포함한 열 경로를 비교했다
+
+[실험 기록](experience-trust-followup.md#r9253-직접-판독과-외부-점수-조합을-포함한-열-경로를-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R9254 충돌 양쪽 정답은 늘고 일치 정답은 줄었다
+
+[실험 기록](experience-trust-followup.md#r9254-충돌-양쪽-정답은-늘고-일치-정답은-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R9255 내부 변경과 외부 점수 결합이 같은 판정을 냈다
+
+[실험 기록](experience-trust-followup.md#r9255-내부-변경과-외부-점수-결합이-같은-판정을-냈다)에서 입력과 검증 범위를 확인한다.
+
+## R9256 실제 출처를 가르기 전에 판정이 바뀔 수 있는 요청 수를 계산했다
+
+[실험 기록](experience-trust-followup.md#r9256-실제-출처를-가르기-전에-판정이-바뀔-수-있는-요청-수를-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9257 일곱 정책이 같은 상황마다 각각 아홉 곳을 조회했다
+
+[실험 기록](experience-trust-followup.md#r9257-일곱-정책이-같은-상황마다-각각-아홉-곳을-조회했다)에서 입력과 검증 범위를 확인한다.
+
+## R9258 재확인은 도움이 됐지만 민감도에 따라 위치를 바꾼 추가 이득은 작았다
+
+[실험 기록](experience-trust-followup.md#r9258-재확인은-도움이-됐지만-민감도에-따라-위치를-바꾼-추가-이득은-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R9259 실제 회신과 가지별 확인 순서 및 이중 구간을 재구성했다
+
+[실험 기록](experience-trust-followup.md#r9259-실제-회신과-가지별-확인-순서-및-이중-구간을-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R9260 이미 확인한 세 문항 집합에서 원래 점수와 정답을 모았다
+
+[실험 기록](experience-trust-followup.md#r9260-이미-확인한-세-문항-집합에서-원래-점수와-정답을-모았다)에서 입력과 검증 범위를 확인한다.
+
+## R9261 전역 증폭률의 모든 경계와 구간을 계산했다
+
+[실험 기록](experience-trust-followup.md#r9261-전역-증폭률의-모든-경계와-구간을-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9262 영점에서는 동률을 음성으로 처리하고 열린 구간을 정수로 검산했다
+
+[실험 기록](experience-trust-followup.md#r9262-영점에서는-동률을-음성으로-처리하고-열린-구간을-정수로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9263 출처 순서에 불변인 두 충돌 판별기를 고정했다
+
+[실험 기록](experience-trust-followup.md#r9263-출처-순서에-불변인-두-충돌-판별기를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9264 실제 정답을 가져오기 전에 기관별 판정을 고정했다
+
+[실험 기록](experience-trust-followup.md#r9264-실제-정답을-가져오기-전에-기관별-판정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9265 충돌 판별기의 오탐으로 전체 정확도가 떨어졌다
+
+[실험 기록](experience-trust-followup.md#r9265-충돌-판별기의-오탐으로-전체-정확도가-떨어졌다)에서 입력과 검증 범위를 확인한다.
+
+## R9266 학습식과 기관별 판정 및 정답을 본 진단을 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r9266-학습식과-기관별-판정-및-정답을-본-진단을-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22050,6 +22114,22 @@ python research/evaluations/rtm_repair_memodayfirstcost_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypaircache_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaypaircache_score.py
 python research/evaluations/rtm_repair_memodaypaircache_verify.py
+python research/evaluations/rtm_repair_memodaycenterwrite_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaycenterwrite_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycenterwrite_policy.py
+python research/evaluations/rtm_repair_memodaycenterwrite_score.py
+python research/evaluations/rtm_repair_memodaycenterwrite_verify.py
+python research/evaluations/rtm_repair_memodayactionpick_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayactionpick_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayactionpick_score.py
+python research/evaluations/rtm_repair_memodayactionpick_verify.py
+python research/evaluations/rtm_repair_memodaygainlimit_data.py
+python research/evaluations/rtm_repair_memodaygainlimit_score.py
+python research/evaluations/rtm_repair_memodaygainlimit_verify.py
+python research/evaluations/rtm_repair_memodaypairselect_fit.py
+python research/evaluations/rtm_repair_memodaypairselect_policy.py
+python research/evaluations/rtm_repair_memodaypairselect_score.py
+python research/evaluations/rtm_repair_memodaypairselect_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
