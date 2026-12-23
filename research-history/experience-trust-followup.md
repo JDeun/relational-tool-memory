@@ -60855,3 +60855,27 @@ R8601의 계수를 그대로 유지했다. [실시간 실행](../research/evalua
 각 자료·모델에서 초기값 셋을 합쳐 최대 192건 중 20% 이상 아끼면서 고정 두 건 대비 전체와 반전 쌍의 정답률 차이가 각각 −2%p보다 큰지 검사한다. 추가로 같은 재확인 위치를 받는 출력 선형과 추가 자료로 한 번만 읽는 직접 계산 모두에 각 지표에서 2%p 이상 앞설 수 있는지도 본다. 첫 조건과 두 조건을 함께 만족하는 구간을 각각 구하고 네 조합에서 공통 임계값이 존재하는지 확인한다. 각 자료에서 공통 임계값 0.30도 다시 검산한다. 모든 임계값에서 전체 요청과 정책 반전 쌍의 성공 수를 독립적인 순차 갱신으로 재구성한다.
 
 이 조건은 채택에 필요한 점수 일부만 따진다. 한계가 확인돼도 기존 첫 판단과 재독, 묶음, 점수를 고정한 이 두 시험의 단일 임계값에 한정한다. 가능 구간이 있어도 신뢰구간, 실제 시간과 에너지, 나머지 대조와 미사용 자료의 검증은 별도다. 구간을 보고 특정 숫자를 새 성능 주장에 쓰지 않는다. 절약과 정확도 유지 두 가지만 만족하는 수가 일부 자료에 있어도, 두 직접 계산까지 이기는 수가 네 조합에 공통으로 존재하지 않을 것으로 예측한다.
+
+### R8619 재확인을 건너뛴 결과와 실측 비용
+
+[주 시험과 판정](../docs/when-to-skip.md)에서 Qwen은 재독 44회, Gemma는 147회를 생략했다. 기존 두 건 고정과 비교해 전체 정확도는 각각 2.34%p, 2.73%p 낮아졌다. 반전 쌍에서 두 모델 모두 정확도 손실을 허용 범위 안에 유지하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystop_score.py) · [실험 정보](../research/results/rtm-autoresearch-8619-prefix-repair-memodaystop-score.json) · [원본 배열](../research/results/rtm-autoresearch-8619-prefix-repair-memodaystop-score.npz)
+
+### R8620 생략한 재확인의 반사실 결과와 복원 검증
+
+순이득 학습과 묶음별 선택 수, 실제 전력 구간, 네 단계 개입과 근거 정정을 검산했다. 두 모델 모두 복원 불일치가 없었고 실측 경로의 날짜와 재확인 위치가 전부 일치했다. Gemma에서 시간과 정답당 에너지 절감 기준을 통과했으나 두 모델 모두 중단 정책과 내부 우위 채택에 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystop_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8620-prefix-repair-memodaystop-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8620-prefix-repair-memodaystop-verify.npz)
+
+### R8621 두 시험과 두 백본에서 가능한 모든 공통 임계값
+
+R8604와 R8618에서 묶음별 상위 두 건의 순이득이 기준을 넘을 때만 재확인하는 모든 경우를 계산했다. [점수와 횟수의 한계](../docs/when-to-skip.md)는 기존 예측을 고정한 진단이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycurve_score.py) · [실험 정보](../research/results/rtm-autoresearch-8621-prefix-repair-memodaycurve-score.json) · [원본 배열](../research/results/rtm-autoresearch-8621-prefix-repair-memodaycurve-score.npz)
+
+### R8622 임계값 경계를 넘을 때 변경된 문장과 반전 짝만 갱신
+
+[순차 계산](../research/evaluations/rtm_repair_memodaycurve_scan.py)으로 경계 542점과 최솟값 직전의 모든 정답 수를 재현했다. 공통 구간 543개 중 274개가 재독을 20% 이상 줄였고 그중 두 지표 모두 손실이 2%p 미만인 경우는 없었다. 다음 변경은 현재 이득 점수의 순위와 첫 판단을 대상으로 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycurve_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8622-prefix-repair-memodaycurve-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8622-prefix-repair-memodaycurve-verify.npz)

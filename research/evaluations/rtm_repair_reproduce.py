@@ -1,4 +1,4 @@
-"""Read-only replay of R6879–8613 from the 297 frozen backbone captures."""
+"""Read-only replay of R6879–8622 from the 299 frozen backbone captures."""
 
 import argparse
 import json
@@ -437,6 +437,8 @@ ROUNDS = (
     ("memodaypack", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
     ("memodaygain", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
     ("memodayjoule", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
+    ("memodaystop", ("data", "extra", "qwen", "gemma", "policy", "score", "verify")),
+    ("memodaycurve", ("score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -736,6 +738,8 @@ CAPTURES = {
     8603,
     8609,
     8610,
+    8616,
+    8617,
 }
 
 

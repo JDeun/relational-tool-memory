@@ -14876,6 +14876,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8618-가변-예산의-선택과-26개-경로-응답-동결)에서 입력과 검증 범위를 확인한다.
 
+## R8619 재확인을 건너뛴 결과와 실측 비용
+
+[실험 기록](experience-trust-followup.md#r8619-재확인을-건너뛴-결과와-실측-비용)에서 입력과 검증 범위를 확인한다.
+
+## R8620 생략한 재확인의 반사실 결과와 복원 검증
+
+[실험 기록](experience-trust-followup.md#r8620-생략한-재확인의-반사실-결과와-복원-검증)에서 입력과 검증 범위를 확인한다.
+
+## R8621 두 시험과 두 백본에서 가능한 모든 공통 임계값
+
+[실험 기록](experience-trust-followup.md#r8621-두-시험과-두-백본에서-가능한-모든-공통-임계값)에서 입력과 검증 범위를 확인한다.
+
+## R8622 임계값 경계를 넘을 때 변경된 문장과 반전 짝만 갱신
+
+[실험 기록](experience-trust-followup.md#r8622-임계값-경계를-넘을-때-변경된-문장과-반전-짝만-갱신)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -18890,6 +18906,10 @@ python research/evaluations/rtm_repair_memodaystop_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaystop_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYSTOP_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaystop_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYSTOP_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaystop_policy.py
+python research/evaluations/rtm_repair_memodaystop_score.py
+python research/evaluations/rtm_repair_memodaystop_verify.py
+python research/evaluations/rtm_repair_memodaycurve_score.py
+python research/evaluations/rtm_repair_memodaycurve_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
