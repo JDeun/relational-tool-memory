@@ -67,16 +67,43 @@ L(w) = ‖Dw − y‖² + λ‖Mw‖² + 102.4‖w‖²
 
 [원시 시각·점수](../research-history/experience-trust-followup.md#r9149-두-기관이-같은-보고를-받을-때-한-번만-인코딩해-열여섯-조치를-반환했다) · [처리율 비교](../research-history/experience-trust-followup.md#r9150-내부-방식은-16번째-직접보다-초당-정답이-약-10퍼센트-적었다) · [독립 검산](../research-history/experience-trust-followup.md#r9151-네-경로의-모든-결정과-원본-시각을-검산했다)
 
+## 공통 점수를 완전히 없애면
+
+가중치를 높여도 같은 답을 내는 문제가 남았다. [추가 확인](https://github.com/JDeun/relational-tool-memory/commit/4ce6507ea47b33ef7119cc552db86702199ef831)에서는 두 기관의 응답을 모두 받는 조건에서 공통 부분을 정확히 빼 보았다. 부호별 실제 점수를 g₊와 g₋, 평균을 m, 반 차이를 Δ라고 하자.
+
+```text
+m = (g₊ + g₋) / 2
+Δ = (g₊ − g₋) / 2
+원래 내부 점수 = m + sΔ
+공통 부분 제거 = sΔ
+16층 축 직접 계산 = s f
+```
+
+각 보고에서 Δ와 f가 모두 양수이거나 모두 음수이면 마지막 두 규칙은 같은 행동을 낸다. 모델 내부의 반응 크기가 다르더라도 양수인지 여부로 결정하기 때문이다. 원래 두 기관에 다른 답을 냈고 동점이 없을 때는 공통 부분을 빼도 그 두 답이 유지된다.
+
+| 사용한 보고 | 가중치 | 원래 내부 정답 | 두 기관에 같은 답 | 공통 제거 후 정답 | 축 직접 정답 | 공통 제거와 직접의 결정 차이 |
+|---|---:|---:|---:|---:|---:|---:|
+| 유리 공방과 스쿼시 | 1 | 374 | 34 | 374 | 374 | 0 |
+| 유리 공방과 스쿼시 | 4 | 376 | 36 | 374 | 374 | 0 |
+| 인쇄소와 컬링 | 1 | 365 | 47 | 366 | 366 | 0 |
+| 인쇄소와 컬링 | 4 | 366 | 46 | 366 | 366 | 0 |
+
+**공통 부분을 제거한 2,048개 결정 모두 축에 부호만 곱한 결과와 일치했다.** 보고 512개에 판독기 두 개와 기관 두 곳을 적용한 것이다. 각 보고에서 Δ와 f의 곱이 양수였고 동점은 없었다. 직접 축과의 정답 차이 구간도 네 경우 모두 [0, 0]이었다. 원래 내부의 득실은 두 기관에 같은 답을 준 경우에서만 생겼다.
+
+이는 이 두 자료 묶음에서 확인한 범위다. 다른 입력에서 17번째 블록이 축의 부호를 바꿀 가능성은 남아 있다. 반 차이 규칙은 두 방향의 출력을 모두 요구하므로 한 기관만 이용할 때는 추가 비용도 든다.
+
+[두 부호 원본](../research-history/experience-trust-followup.md#r9152-두-자료-묶음에-두-판독기를-교차해-기관별-점수를-분리했다) · [점수와 결정](../research-history/experience-trust-followup.md#r9153-공통-점수를-뺀-뒤의-2048개-결정이-전부-축-직접-계산과-같았다) · [다른 계산으로 검산](../research-history/experience-trust-followup.md#r9154-처음부터-다른-답을-낸-보고에서-내부와-직접-계산의-정답-차이는-모두-0이었다)
+
 ## 원본과 재현
 
 [학습](../research-history/experience-trust-followup.md#r9144-두-부호에-공통인-점수의-손실-가중치를-네-배로-늘렸다) · [Qwen 원본](../research-history/experience-trust-followup.md#r9145-실제-qwen에서-새-두-기관의-반대-기억을-적용했다) · [채점](../research-history/experience-trust-followup.md#r9147-같은-답은-한-쌍-줄고-두-기관을-모두-맞힌-보고는-한-쌍-늘었다) · [검산](../research-history/experience-trust-followup.md#r9148-단일-축의-직접-계산과-내부-정답-수가-같아-내부-쓰기의-고유-이득은-확인하지-못했다)
 
-첫 실행은 Qwen과 시간 측정 원본의 무결성을 확인하고 나머지 여섯 단계를 재계산한다. 마지막 두 명령은 고정한 [체크포인트](../research/runtime/qwen35_checkpoint.py)에서 분기별 상태를 새로 수집하고 네 방식의 시간을 다시 측정한다.
+첫 실행은 Qwen과 시간 측정 원본의 무결성을 확인하고 나머지 아홉 단계를 재계산한다. 마지막 두 명령은 고정한 [체크포인트](../research/runtime/qwen35_checkpoint.py)에서 분기별 상태를 새로 수집하고 네 방식의 시간을 다시 측정한다.
 
 ```sh
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
-python research/evaluations/rtm_repair_reproduce.py --first 9144 --last 9151
+python research/evaluations/rtm_repair_reproduce.py --first 9144 --last 9154
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 TOKENIZERS_PARALLELISM=false
 NEW_OUTPUT=$(mktemp -d)
 python research/evaluations/rtm_repair_memodaypairedloss_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
