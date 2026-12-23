@@ -14900,6 +14900,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8624-두-번-읽은-교사-점수를-포함한-릿지-계수-동결)에서 입력과 검증 범위를 확인한다.
 
+## R8625 Qwen의 단일 입력과 반대 방향 개입
+
+[실험 기록](experience-trust-followup.md#r8625-qwen의-단일-입력과-반대-방향-개입)에서 입력과 검증 범위를 확인한다.
+
+## R8626 Gemma의 같은 출처 학습과 정정 시험
+
+[실험 기록](experience-trust-followup.md#r8626-gemma의-같은-출처-학습과-정정-시험)에서 입력과 검증 범위를 확인한다.
+
+## R8627 새 정책의 출처와 날짜 예측 동결
+
+[실험 기록](experience-trust-followup.md#r8627-새-정책의-출처와-날짜-예측-동결)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -18920,6 +18932,9 @@ python research/evaluations/rtm_repair_memodaycurve_score.py
 python research/evaluations/rtm_repair_memodaycurve_verify.py
 python research/evaluations/rtm_repair_memodayteach_data.py
 python research/evaluations/rtm_repair_memodayteach_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayteach_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYTEACH_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayteach_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYTEACH_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodayteach_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

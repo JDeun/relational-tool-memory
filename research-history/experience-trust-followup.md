@@ -60905,3 +60905,29 @@ R8627의 22개 열은 0 내부 혼합, 1 이전 내부, 2 내부 y, 3 직접 혼
 혼합·정답 전용·교사 전용 목표와 세 특징, 세 규제 크기를 고정했다. [독립 재구성](../research/evaluations/rtm_repair_memodayteach_math.py)은 과거 활성값과 두 번째 판단만 사용해 새 질문에 대한 점수를 다시 계산한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayteach_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8624-prefix-repair-memodayteach-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8624-prefix-repair-memodayteach-extra.npz)
+
+### R8625 Qwen의 단일 입력과 반대 방향 개입
+
+한 문장을 인코딩한 뒤 마지막 층을 반대 방향으로 두 번 실행해 출처를 결정했다. [실측 코드](../research/evaluations/rtm_repair_memodayteach_clock.py)로 직접 계산과 두 입력의 비용을 함께 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayteach_run.py) · [실험 정보](../research/results/rtm-autoresearch-8625-prefix-repair-memodayteach-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8625-prefix-repair-memodayteach-qwen.npz)
+
+### R8626 Gemma의 같은 출처 학습과 정정 시험
+
+세 초기값에서 두 방향의 실제 모델 개입과 적용 날짜 쓰기를 확인했다. 주문 근거 변경 후 동일한 출처에 날짜를 다시 쓰고 복원했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayteach_run.py) · [실험 정보](../research/results/rtm-autoresearch-8626-prefix-repair-memodayteach-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8626-prefix-repair-memodayteach-gemma.npz)
+
+### R8627 새 정책의 출처와 날짜 예측 동결
+
+[22개 경로](../research/evaluations/rtm_repair_memodayteach_policy.py)에서 추가 학습 자료의 효과와 교사 신호, 두 방향의 개입, 날짜 쓰기의 영향을 나눠 확인할 수 있게 했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayteach_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8627-prefix-repair-memodayteach-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8627-prefix-repair-memodayteach-policy.npz)
+
+### R8630~8632 사전 등록 · 같은 답이라도 내부 개입의 차이가 재확인 순서를 개선하는가
+
+R8627의 새 자료를 채점하기 전에 고정하는 후속 비교다. 한 번 읽은 출처 판단이 일치해도 점수 크기의 순위가 다르면 언제 재확인할지가 달라질 수 있다. 여덟 건마다 정확히 두 건, 동점은 도착 순서다. 재독할 때만 두 입력의 결과를 쓰는 정책을 동결한 예측으로 모의 실행한다. 별도 표본으로 세지 않는다.
+
+0번은 내부 혼합 판단의 절대 점수가 작은 두 건부터 재독한다. 처음에는 R8627의 0번, 재독하면 16번의 날짜를 쓴다. 이 두 결정을 유지한 채 우선순위만 바꾸는 대조는 1번 절대 z가 작은 순, 3번 무작위 두 건(863003, 세 초기값과 두 모델 공통), 4번 정답만 학습한 절대 점수가 작은 순, 5번 교사만 학습한 점수와 정답만 학습한 점수의 절대 차이가 큰 순이다. 2번은 1번의 위치에 처음과 재독 모두 직접 계산을 적용한다(R8627의 3번과 17번). 6번은 내부 재독 없음, 7번은 0번 위치에 같은 직접 계산 두 방법을 적용한다. 8번은 내부 전수, 9번은 직접 전수다.
+
+주 효과는 0 대 1에서 재확인 위치만 바꿨을 때의 차이다. 두 모델, 전체·반전 쌍에서 각각 2%p 이상 높고 문형·주문 4,096회 교차 재표집의 95% 하한이 양수여야 순서 개선으로 본다(863103). 내부 선택 우위는 1~7번 모두에서 같은 조건을 요구한다. 각 문장의 내부 점수와 z의 부호 불일치, 두 선택 집합이 서로 교체한 건수, 교체에 의한 전체 정답률 차이의 수학적 최댓값도 확인한다. 호출 횟수와 실측 지연은 다른 문제라 이 분석으로 추정하지 않는다. 두 선택의 날짜가 비슷하더라도 재확인 대상에는 차이가 있고 양쪽에서 내부 우위를 보이기에는 부족할 것으로 예상한다.
