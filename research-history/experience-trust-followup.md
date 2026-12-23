@@ -59215,3 +59215,21 @@ R8398의 시험을 채점하기 전에 후속 단계도 고정한다. 첫 판독
 주 경로는 각 모델에서 384개 요청에 대해 이력과 두 응답을 읽었다. 첫 응답 이후 다음 확인 상품을 골랐다. 다른 판독의 별도 읽기와 쿼리 기록을 남겼다. 요청 상품의 현재 배송일은 채점할 때까지 조회하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwofetch_data.py) · [실험 정보](../research/results/rtm-autoresearch-8404-prefix-repair-memotwofetch-data.json) · [원본 배열](../research/results/rtm-autoresearch-8404-prefix-repair-memotwofetch-data.npz)
+
+### R8405 Qwen에서 실제 요청을 읽은 마지막 층에 선택한 이력을 썼다
+
+주 판독이 고른 384건에 두 확인을 반영했다. 실제 모델의 내부·외부 쓰기를 재계산한 결과와 비교해 최대 오차 0.000027 미만을 확인했다. 나머지 504건은 원문을 유지했고 조회 전과 같은 최상위 토큰을 냈다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwofetch_run.py) · [실험 정보](../research/results/rtm-autoresearch-8405-prefix-repair-memotwofetch-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8405-prefix-repair-memotwofetch-qwen.npz)
+
+### R8406 Gemma에서 같은 어댑터의 긴 문맥과 짧은 문맥 출력을 수집했다
+
+384건의 실제 요청에서 내부와 외부 개입의 최대 로짓 오차는 0.000030 미만이었다. 잘못된 두 번째 응답에서 150건의 예측이 바뀌었고 정정 후 처음부터 정확한 응답으로 계산한 로짓이 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwofetch_run.py) · [실험 정보](../research/results/rtm-autoresearch-8406-prefix-repair-memotwofetch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8406-prefix-repair-memotwofetch-gemma.npz)
+
+### R8407 원래 문맥과 표준 질의, 직접 계산의 답을 고정했다
+
+주 판독이 선택한 동일한 계정에서 다섯 경로와 베이즈 계산이 같은 두 응답을 공유한다. 다른 여섯 계정 선택과 결합한 베이즈도 계산했다. 실제 조회해야 했던 목표 상품의 현재 정답은 아직 전달하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwofetch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8407-prefix-repair-memotwofetch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8407-prefix-repair-memotwofetch-policy.npz)
