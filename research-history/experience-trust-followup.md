@@ -60661,3 +60661,15 @@ R8589에서 일부만 재독한 두 방법 모두 전수 직접 분류보다 시
 선택한 문장보다 더 큰 이득이 남아 있다면 서로 바꿔 합계를 늘릴 수 있다. 이 교환 논증으로 모든 예산의 최고점과 최저점을 다시 계산했다. 실제 내부 정책은 두 건의 배정 상한에 Qwen 19.79%p, Gemma 20.96%p 미달했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaylimit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8592-prefix-repair-memodaylimit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8592-prefix-repair-memodaylimit-verify.npz)
+
+### R8593 두 역할 묶음 실험을 위한 원문 동결
+
+기존 선택 재독과 같은 256개 원문을 같은 순서로 사용한다. 두 역할의 질문은 시간 측정 중 다시 만들고, 기존 질문은 측정이 끝난 뒤 토큰 길이를 확인하는 데 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypack_data.py) · [실험 정보](../research/results/rtm-autoresearch-8593-prefix-repair-memodaypack-data.json) · [원본 배열](../research/results/rtm-autoresearch-8593-prefix-repair-memodaypack-data.npz)
+
+### R8594 출력 선형과 내부 전수 재독 가중치 추출
+
+각 모델에서 첫 시드의 가중치만 고정하고 날짜 후보는 두 조회 결과로 다시 계산한다. 원문마다 두 역할을 처리하므로 각 방법은 동일한 문장 전체를 읽는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypack_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8594-prefix-repair-memodaypack-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8594-prefix-repair-memodaypack-extra.npz)
