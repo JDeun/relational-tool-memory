@@ -1,0 +1,148 @@
+"""Paired questions about classes and services at a fictional pottery studio."""
+
+ROWS = (
+    (
+        (
+            "Can I take a beginner wheel class on Saturday?",
+            "Does the studio lend out aprons for the beginner wheel class?",
+            "We teach the beginner wheel class on Saturdays. Students can borrow aprons from the studio.",
+            "We teach the beginner wheel class on Saturdays. Students must bring their own aprons.",
+            "The beginner wheel class runs only on Tuesdays. Students can borrow aprons from the studio.",
+            "The beginner wheel class runs only on Tuesdays. Students must bring their own aprons.",
+        ),
+        (
+            "토요일에 물레 입문 수업을 들을 수 있나요?",
+            "물레 입문 수업 때 공방에서 앞치마를 빌려 주시나요?",
+            "토요일에 물레 입문 수업을 진행합니다. 앞치마는 공방에서 빌려 드립니다.",
+            "토요일에 물레 입문 수업을 진행합니다. 앞치마는 각자 가져오셔야 합니다.",
+            "물레 입문 수업은 화요일에만 진행합니다. 앞치마는 공방에서 빌려 드립니다.",
+            "물레 입문 수업은 화요일에만 진행합니다. 앞치마는 각자 가져오셔야 합니다.",
+        ),
+    ),
+    (
+        (
+            "May I stamp my initials on the bottom of my mug?",
+            "Can I choose a yellow glaze for my mug?",
+            "Yellow glaze is available for mugs. You may stamp your initials on the underside of your mug.",
+            "We glaze mugs exclusively in white. You may stamp your initials on the underside of your mug.",
+            "Yellow glaze is available for mugs. The underside of every mug must stay blank.",
+            "We glaze mugs exclusively in white. The underside of every mug must stay blank.",
+        ),
+        (
+            "머그잔 바닥에 제 이니셜을 찍어도 되나요?",
+            "머그잔에 노란색 유약을 선택할 수 있나요?",
+            "머그잔에는 노란색 유약도 쓸 수 있습니다. 머그잔 바닥에 이니셜을 찍어도 됩니다.",
+            "머그잔에는 흰색 유약만 씁니다. 머그잔 바닥에 이니셜을 찍어도 됩니다.",
+            "머그잔에는 노란색 유약도 쓸 수 있습니다. 머그잔 바닥은 아무 표시 없이 비워 두셔야 합니다.",
+            "머그잔에는 흰색 유약만 씁니다. 머그잔 바닥은 아무 표시 없이 비워 두셔야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Will you fire pieces I made at another studio?",
+            "Do you charge for firing by weight?",
+            "We fire pieces made at other studios. The firing fee depends on the weight of the pieces.",
+            "We fire pieces made at other studios. We charge a flat firing fee per piece regardless of weight.",
+            "We only fire pieces made here. The firing fee depends on the weight of the pieces.",
+            "We only fire pieces made here. We charge a flat firing fee per piece regardless of weight.",
+        ),
+        (
+            "다른 공방에서 만든 작품도 가마에 구워 주시나요?",
+            "가마에 굽는 비용은 작품 무게에 따라 달라지나요?",
+            "다른 공방에서 만든 작품도 구워 드립니다. 굽는 비용은 작품 무게에 따라 달라집니다.",
+            "다른 공방에서 만든 작품도 구워 드립니다. 굽는 비용은 무게와 관계없이 작품 한 점당 정액입니다.",
+            "저희 공방에서 만든 작품만 구워 드립니다. 굽는 비용은 작품 무게에 따라 달라집니다.",
+            "저희 공방에서 만든 작품만 구워 드립니다. 굽는 비용은 무게와 관계없이 작품 한 점당 정액입니다.",
+        ),
+    ),
+    (
+        (
+            "Do the planters you sell have drainage holes?",
+            "Is a saucer included in the price of each planter?",
+            "Each planter comes with a saucer at no extra cost. All our planters have drainage holes.",
+            "Saucers are sold separately. All our planters have drainage holes.",
+            "Each planter comes with a saucer at no extra cost. All our planters have solid bases without holes.",
+            "Saucers are sold separately. All our planters have solid bases without holes.",
+        ),
+        (
+            "공방에서 판매하는 화분에 물 빠짐 구멍이 있나요?",
+            "화분 가격에 받침도 포함되나요?",
+            "화분 가격에 받침이 포함됩니다. 판매하는 화분에는 모두 물 빠짐 구멍이 있습니다.",
+            "받침은 별도로 구매하셔야 합니다. 판매하는 화분에는 모두 물 빠짐 구멍이 있습니다.",
+            "화분 가격에 받침이 포함됩니다. 판매하는 화분은 모두 바닥에 구멍이 없는 형태입니다.",
+            "받침은 별도로 구매하셔야 합니다. 판매하는 화분은 모두 바닥에 구멍이 없는 형태입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I leave an unfinished bowl on the drying shelf for two weeks?",
+            "Should I put my name on the drying shelf label for my bowl?",
+            "Unfinished bowls can stay on the shelf for up to two weeks. Write your name on the shelf label.",
+            "Unfinished bowls can stay on the shelf for up to two weeks. Put only your member number on the shelf label.",
+            "Unfinished bowls can stay on the shelf for at most one week. Write your name on the shelf label.",
+            "Unfinished bowls can stay on the shelf for at most one week. Put only your member number on the shelf label.",
+        ),
+        (
+            "만들다 만 그릇을 건조대에 2주 동안 두어도 되나요?",
+            "그릇을 놓은 건조대의 표지에 제 이름을 적어야 하나요?",
+            "미완성 그릇은 건조대에 최대 2주까지 둘 수 있습니다. 건조대 표지에 이름을 적어 주세요.",
+            "미완성 그릇은 건조대에 최대 2주까지 둘 수 있습니다. 건조대 표지에는 회원 번호만 적어 주세요.",
+            "미완성 그릇은 건조대에 최대 1주까지만 둘 수 있습니다. 건조대 표지에 이름을 적어 주세요.",
+            "미완성 그릇은 건조대에 최대 1주까지만 둘 수 있습니다. 건조대 표지에는 회원 번호만 적어 주세요.",
+        ),
+    ),
+    (
+        (
+            "Does each person get two tiles in the tile painting workshop?",
+            "May I use a stencil in the tile painting workshop?",
+            "Stencils are allowed in the workshop. Each painter receives two tiles.",
+            "All designs must be painted freehand without stencils. Each painter receives two tiles.",
+            "Stencils are allowed in the workshop. Each painter receives just one tile.",
+            "All designs must be painted freehand without stencils. Each painter receives just one tile.",
+        ),
+        (
+            "타일 그림 수업에서 한 사람당 타일을 두 장씩 받나요?",
+            "타일 그림 수업에서 스텐실 도안을 써도 되나요?",
+            "수업 중에 스텐실 도안을 써도 됩니다. 타일은 한 사람당 두 장씩 드립니다.",
+            "스텐실 도안 없이 손으로 직접 그리셔야 합니다. 타일은 한 사람당 두 장씩 드립니다.",
+            "수업 중에 스텐실 도안을 써도 됩니다. 타일은 한 사람당 한 장씩만 드립니다.",
+            "스텐실 도안 없이 손으로 직접 그리셔야 합니다. 타일은 한 사람당 한 장씩만 드립니다.",
+        ),
+    ),
+    (
+        (
+            "Can six people book a group pottery lesson together?",
+            "Does a group pottery lesson come with a private room?",
+            "Group pottery lessons are available for six people. Each group has a room to itself.",
+            "Group pottery lessons are available for six people. Every group shares a room with other students.",
+            "Group pottery lessons require at least eight people. Each group has a room to itself.",
+            "Group pottery lessons require at least eight people. Every group shares a room with other students.",
+        ),
+        (
+            "여섯 명이 함께 도예 단체 수업을 예약할 수 있나요?",
+            "도예 단체 수업을 예약하면 우리 일행만 쓰는 방이 있나요?",
+            "도예 단체 수업은 여섯 명도 예약할 수 있습니다. 단체마다 별도의 방을 단독으로 씁니다.",
+            "도예 단체 수업은 여섯 명도 예약할 수 있습니다. 모든 단체가 다른 수강생과 같은 방을 씁니다.",
+            "도예 단체 수업은 여덟 명 이상이어야 예약할 수 있습니다. 단체마다 별도의 방을 단독으로 씁니다.",
+            "도예 단체 수업은 여덟 명 이상이어야 예약할 수 있습니다. 모든 단체가 다른 수강생과 같은 방을 씁니다.",
+        ),
+    ),
+    (
+        (
+            "Can I collect my finished pottery at seven in the evening?",
+            "Can a friend collect my finished pottery for me?",
+            "A friend may collect your finished pottery on your behalf. Pickups run from noon to eight in the evening.",
+            "Only the person who made the pottery may collect it. Pickups run from noon to eight in the evening.",
+            "A friend may collect your finished pottery on your behalf. Pickups end at five in the afternoon.",
+            "Only the person who made the pottery may collect it. Pickups end at five in the afternoon.",
+        ),
+        (
+            "저녁 7시에 완성된 도자기를 찾으러 가도 되나요?",
+            "친구가 제 대신 완성된 도자기를 찾아가도 되나요?",
+            "친구가 대신 도자기를 수령해도 됩니다. 수령 시간은 낮 12시부터 저녁 8시까지입니다.",
+            "도자기를 만든 본인만 수령할 수 있습니다. 수령 시간은 낮 12시부터 저녁 8시까지입니다.",
+            "친구가 대신 도자기를 수령해도 됩니다. 수령은 오후 5시에 마감합니다.",
+            "도자기를 만든 본인만 수령할 수 있습니다. 수령은 오후 5시에 마감합니다.",
+        ),
+    ),
+)
