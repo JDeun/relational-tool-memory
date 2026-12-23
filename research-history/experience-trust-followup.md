@@ -63374,3 +63374,21 @@ R8927의 출력을 내려받기 전에 후속 시험을 등록한다. 조회를 
 난수 893401의 생성기로 독립적인 이력·변경 세계 128개의 초기값을 뽑고 각 세계에서 R8927과 같은 SQLite 환경에 네 방법의 선택을 적용한다. 동순위와 오류 위치는 난수 893402로 세계별 새 순열을 만들되 방법 사이에 공유한다. 매 방법에서 뽑은 24개 중 공유된 오류 우선순위가 가장 높은 6개에 오류를 넣는다. 각 방법은 자기 조회 응답만 받는다. 비교 단위는 같은 세계이며 문장과 모델은 반복 사용한다.
 
 주 가설은 두 모델에서 첫 요청 우선의 조건부 판정이 이력 우선보다 첫 요청 64건에서 평균 1건 이상 늘고, 전체 256건에서도 평균 1건 이상 늘며, 두 짝 구간의 하한이 양수인 것이다. 이후 세 건에서도 차이를 분리한다. 추가로 같은 조회 배정에서 조건부 수정과 수정 생략, 판독 후 결합을 비교한다. 내부 조건부가 두 대조보다 세계당 평균 4건 이상 더 맞히고 두 구간 하한이 양수일 때만 수정 이득을 인정한다. 128개 세계를 4,096회 짝 재표집한다. 난수 893403, 양측 95% 구간이며 같은 32개 질문에 조건부인 변동성이다. 네 건 전체를 사전에 보는 배정은 온라인 비교에서 제외한다.
+
+### R8929 Qwen에서 이전 평균과 선택 보고의 조건부 수정을 비교했다
+
+같은 입력을 한 번 처리하면서 절반과 3/4 층의 선형 판독기를 학습했다. 일곱 경로에서 실제 응답과 메모리, 시간, 구간 에너지, 원래 보고와 반대 보고의 개입 점수를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorread_run.py) · [실험 정보](../research/results/rtm-autoresearch-8929-prefix-repair-memodayanchorread-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8929-prefix-repair-memodayanchorread-qwen.npz)
+
+### R8930 Gemma에서 같은 박물관과 음악 공연 업무를 처리했다
+
+Qwen이 끝난 뒤 동일한 GB10에서 순서표대로 실행했다. 선택한 보고와 다른 보고의 두 중간 점수, 조건 성립 여부와 실제 판정을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorread_run.py) · [실험 정보](../research/results/rtm-autoresearch-8930-prefix-repair-memodayanchorread-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8930-prefix-repair-memodayanchorread-gemma.npz)
+
+### R8931 두 판독기와 조건부 수정 시점을 검증하고 예측을 고정했다
+
+이전 자료의 릿지 정규방정식과 두 업무 주소에서 읽은 확률을 검산했다. 부호 차이와 가중 근거의 크기, 반전·복원까지 확인한 뒤 새 정답을 열기 전 판정을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchorread_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8931-prefix-repair-memodayanchorread-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8931-prefix-repair-memodayanchorread-policy.npz)
