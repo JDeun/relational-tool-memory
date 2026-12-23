@@ -65455,3 +65455,87 @@ R9185 탐색에서 여섯 응답 후 다음 두 곳의 결과 네 가지가 어�
 - 여덟 곳에서 종료, 매번 한 곳 추가(기존 순서), 매번 추가하되 가능한 조회를 묶음, R9185 한 건 한도와 묶음, 매번 추가할 때 묶을 수 없는 응답에서만 R9185의 동일한 한도를 순서대로 배분하고 묶음을 유지하는 새 방법을 비교한다. 다섯 경로 모두 같은 자료구조와 동일한 SQLite 조회 코드를 사용한다. 같은 응답의 묶음은 각 여섯 비트 뒤 가능한 네 경우에 추가 주소가 모두 같고 음수가 아닐 때만 허용한다. 조회 위치나 횟수를 늘려 기다림을 숨기지 않는다. 각 단계가 볼 수 있는 정보와 1회당 최대 세 위치 제한을 검산한다.
 - 새 이력 64개(9189000+i)와 4조건 × 64지도, 현재 이용 빈도 순열 [918903,i]를 사용한다. 시드 918904로 이력 안의 네 조건과 지도를 순서대로 펴서 다섯 지도마다 임의 순열을 골라 다섯 번 회전한다. 마지막 한 지도는 첫 회전만 쓴다. R9185와 같은 관측·준비 비용 경계를 사용한다. 주 세 조건 평균과 두 곳 예외를 분리한다.
 - 묶음 자체는 매번 추가한 기존 순서와 모든 위치·결정 일치, SQL·경과·CPU 각각 5% 이상 절약, p95 경과 시간 5% 이내 증가를 요구한다. 묶을 수 없는 곳에 한도를 배분한 새 방식은 매번 추가하면서 묶은 대조보다 같은 세 지표를 각각 5% 이상 줄이고, 경과 p95 증가 5% 이내, R9159와 R9182의 두 내부·두 직접 응답에서 정답 손실 각 1건 이내, R9175 기준의 조회 포함 비용은 여덟 곳에서 멈춤 및 매번 추가 각각보다 0.05 이상 줄여야 한다. 두 비교의 시간 절감 및 새 방법의 두 비용 감소는 시드 919005로 64이력 짝 재표집 4,096회의 95% 구간 하한이 양수여야 한다. 묶음 자체는 성공하되 재배분의 추가 효과는 시간 또는 비용 기준을 넘기기 어려울 것으로 예상한다.
+
+### R9178 새 여객선 터미널과 의류 수선실 규정을 시험용으로 고정했다
+
+규정 32개에 두 언어와 네 보고를 조합한다. 같은 보고에 두 기관의 반대 규칙을 적용해 512개 결정을 얻는다. 훈련 보고와 새 평가 문장을 분리했다. 각 기관의 개별 기록과 관계를 연결할 중간 코드, 규정 절반의 오염과 복원 기록도 만들었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresidualsign_data.py) · [실험 정보](../research/results/rtm-autoresearch-9178-prefix-repair-memodayresidualsign-data.json) · [원본 배열](../research/results/rtm-autoresearch-9178-prefix-repair-memodayresidualsign-data.npz)
+
+### R9179 이전 훈련 입력에 두 종류의 잔차 반전을 적용했다
+
+R9156의 동결 상태를 다시 사용했다. 언어별로 어텐션과 이전 층 출력의 합을 평균해 중심을 만들었다. 중심과 원점 각각에서 반전한 입력을 Qwen 17층의 원래 정규화와 MLP에 통과시켰다. 원래 양의 분기와의 최대 차이는 0이었다. 첫 실행은 Transformers의 SiLUActivation을 PyTorch SiLU 클래스로 가정한 검사에서 중단됐다. 설치된 클래스의 실제 연산을 확인하고 검사 대상을 수정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresidualsign_train.py) · [실험 정보](../research/results/rtm-autoresearch-9179-prefix-repair-memodayresidualsign-train.json) · [원본 배열](../research/results/rtm-autoresearch-9179-prefix-repair-memodayresidualsign-train.npz)
+
+### R9180 여덟 판독기를 훈련군으로 고정했다
+
+R9157의 질의 반전·16층·17층·결합 계수를 보존했다. 중간 잔차 직접 판독과 중심·원점 기준의 반전, 후단 전용 판독을 추가 학습했다. 두 부호를 쓰는 경우 각 훈련 보고의 총 가중치는 한 건으로 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresidualsign_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9180-prefix-repair-memodayresidualsign-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9180-prefix-repair-memodayresidualsign-fit.npz)
+
+### R9181 실제 17층에서 마지막 토큰의 잔차와 정규화 입력을 함께 바꿨다
+
+두 기관의 관계 버퍼를 실제로 갱신하고 마지막 토큰에서만 잔차를 바꿨다. 첫 묶음의 모델 진입점과 블록 실행, 다른 토큰, 수식에 따른 MLP 출력의 차이는 모두 0이었다. 비활성 일반 질문 24개의 다음 토큰 전체 어휘 점수도 보존됐다. 계산과 진단을 포함한 32묶음의 시간 합은 157.02초다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresidualsign_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9181-prefix-repair-memodayresidualsign-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9181-prefix-repair-memodayresidualsign-qwen.npz)
+
+### R9182 두 외부 수식과 내부 쓰기를 세 시점에서 비교했다
+
+중심 반전은 최종 행렬과 판독 계수를 합쳐 전체 블록 출력 없이 점수를 계산했다. 원점 반전은 보통 방향의 출력과 게이트 곱을 사용해 반대 점수를 복구했다. 열두 방식의 입력 자료, 기관 및 시점은 동일하다. 두 방향을 모두 요구하는 반 차이는 별도 대조다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresidualsign_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9182-prefix-repair-memodayresidualsign-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9182-prefix-repair-memodayresidualsign-policy.npz)
+
+### R9183 두 기관 모두 맞힌 보고가 질의 반전보다 45쌍 늘었다
+
+주 후보는 256쌍 중 168쌍, 기존 질의 반전은 123쌍을 모두 맞혔다. 차이 구간은 [27, 64]였다. 두 기관에 같은 답을 준 보고는 79쌍에서 8쌍으로 줄었다. 전체 정답은 325건에서 344건으로 늘었지만 증가 구간은 [−8, 47]이었다. 16층 직접 346건, 중간 잔차 직접 356건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresidualsign_score.py) · [실험 정보](../research/results/rtm-autoresearch-9183-prefix-repair-memodayresidualsign-score.json) · [원본 배열](../research/results/rtm-autoresearch-9183-prefix-repair-memodayresidualsign-score.npz)
+
+### R9184 두 외부 계산은 모든 내부 결정을 재현했다
+
+양쪽 수식의 최대 절대오차는 각각 1.75×10⁻⁶과 3.19×10⁻⁶ 미만이었다. 정정 후 점수도 복원됐고 동시 정답 개선 기준을 통과했다. 동시 정답 192쌍에 미달해 효용은 보류했다. 두 외부 대조와 대응하는 내부 결정이 완전히 같아 고유 우위는 없었다. 훈련 릿지의 정규방정식과 각 부호·판독·짝 구간을 별도로 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresidualsign_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9184-prefix-repair-memodayresidualsign-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9184-prefix-repair-memodayresidualsign-verify.npz)
+
+### R9185 관측을 생략할 때 잃을 수 있는 기대 정답 수를 먼저 제한했다
+
+R9177에서 고정한 문턱으로 발생한 정답 손실을 줄이기 위해 세 모형의 응답 확률과 가중 오류 감소로 전체 예측 손실 상한을 계산했다. 새 이력 64개에서 한도 방식의 모형상 상한 평균은 0.9115건이었고 최댓값은 0.9998건이었다. 실제 SQLite 응답은 매 방식이 독립적으로 받았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylosscap_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9185-prefix-repair-memodaylosscap-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9185-prefix-repair-memodaylosscap-measure.npz)
+
+### R9186 네 가지 판독 모두 정답 손실을 1건 안으로 줄였다
+
+주 평가 12,288개 중 3,426개에서 아홉 번째 위치를 확인하지 않았다. 매번 확인할 때보다 R9159 내부·직접에서 0.324건·0.574건, R9182 내부·직접에서 0.253건·0.246건 줄었다. 모형에 없는 두 곳 예외에서는 기존 직접 판독이 1.46건 감소했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylosscap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9186-prefix-repair-memodaylosscap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9186-prefix-repair-memodaylosscap-score.npz)
+
+### R9187 SQL 호출은 줄었지만 두 시간 기준을 넘지 못했다
+
+매번 확인할 때보다 SQL 호출 6.97%, 경과 4.62%, CPU 4.43%를 절약했다. 실제 위치와 관측·결정, 한도와 모형상 생략 확률을 검산했다. 정답 보호와 조회 비용은 통과했지만 두 시간 모두 5% 이상 절감 조건에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylosscap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9187-prefix-repair-memodaylosscap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9187-prefix-repair-memodaylosscap-verify.npz)
+
+### R9188 새 이력에서 관측 전의 순서와 이용 빈도를 분리했다
+
+64개 이력에서 과거 규정의 관계로 장소 순서를 복구했다. 각 이력에서 네 곳의 이용 빈도를 다른 장소의 아홉 배로 두었다. 새 변경 지도와 응답을 보지 않고 결정표를 만든다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybundle_data.py) · [실험 정보](../research/results/rtm-autoresearch-9188-prefix-repair-memodaybundle-data.json) · [원본 배열](../research/results/rtm-autoresearch-9188-prefix-repair-memodaybundle-data.npz)
+
+### R9189 네 가지 가능한 대답에서 모두 필요한 조회만 같은 호출에 넣었다
+
+여섯 곳의 결과를 받은 뒤 일곱째와 여덟째의 두 비트가 무엇이든 아홉 번째 장소가 같을 때만 최대 세 곳을 한 번에 조회했다. 새 SQLite 상황 16,384개에서 다섯 방식을 실행했다. 주 평가 12,288개 중 6,286개에서 매번 아홉 곳을 확인하면서 호출을 하나 줄였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybundle_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9189-prefix-repair-memodaybundle-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9189-prefix-repair-memodaybundle-measure.npz)
+
+### R9190 같은 아홉 곳을 확인하면서 조회 시간을 8.40퍼센트 줄였다
+
+항상 아홉 곳을 보는 두 방식에서 모든 위치와 관측·출처 선택이 일치했다. 평균 경과는 64.60µs에서 59.18µs, CPU는 64.89µs에서 59.43µs로 감소했다. 조회 묶음 채택 기준을 통과했다. 추가로 묶을 수 없는 곳에만 생략 한도를 쓰면 56.80µs가 됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybundle_score.py) · [실험 정보](../research/results/rtm-autoresearch-9190-prefix-repair-memodaybundle-score.json) · [원본 배열](../research/results/rtm-autoresearch-9190-prefix-repair-memodaybundle-score.npz)
+
+### R9191 묶음 효과는 확인하고 생략 한도 재배분의 추가 채택은 보류했다
+
+묶음으로 SQL 호출은 12.79% 줄고 시간 절감 구간은 경과 [7.84%, 8.95%], CPU [7.88%, 8.95%]였다. 한도 재배분은 이 대조보다 SQL 6.66%, 경과 4.02%, CPU 4.21%를 더 줄였지만 시간 기준을 통과하지 못했다. 이력과 지도·응답·판독 결과·짝 구간을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybundle_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9191-prefix-repair-memodaybundle-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9191-prefix-repair-memodaybundle-verify.npz)

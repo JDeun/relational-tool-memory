@@ -17112,6 +17112,62 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9177-조회-비용은-줄었으나-정답-보존-기준에-미달해-선택적-확인을-보류했다)에서 입력과 검증 범위를 확인한다.
 
+## R9178 새 여객선 터미널과 의류 수선실 규정을 시험용으로 고정했다
+
+[실험 기록](experience-trust-followup.md#r9178-새-여객선-터미널과-의류-수선실-규정을-시험용으로-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9179 이전 훈련 입력에 두 종류의 잔차 반전을 적용했다
+
+[실험 기록](experience-trust-followup.md#r9179-이전-훈련-입력에-두-종류의-잔차-반전을-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R9180 여덟 판독기를 훈련군으로 고정했다
+
+[실험 기록](experience-trust-followup.md#r9180-여덟-판독기를-훈련군으로-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9181 실제 17층에서 마지막 토큰의 잔차와 정규화 입력을 함께 바꿨다
+
+[실험 기록](experience-trust-followup.md#r9181-실제-17층에서-마지막-토큰의-잔차와-정규화-입력을-함께-바꿨다)에서 입력과 검증 범위를 확인한다.
+
+## R9182 두 외부 수식과 내부 쓰기를 세 시점에서 비교했다
+
+[실험 기록](experience-trust-followup.md#r9182-두-외부-수식과-내부-쓰기를-세-시점에서-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R9183 두 기관 모두 맞힌 보고가 질의 반전보다 45쌍 늘었다
+
+[실험 기록](experience-trust-followup.md#r9183-두-기관-모두-맞힌-보고가-질의-반전보다-45쌍-늘었다)에서 입력과 검증 범위를 확인한다.
+
+## R9184 두 외부 계산은 모든 내부 결정을 재현했다
+
+[실험 기록](experience-trust-followup.md#r9184-두-외부-계산은-모든-내부-결정을-재현했다)에서 입력과 검증 범위를 확인한다.
+
+## R9185 관측을 생략할 때 잃을 수 있는 기대 정답 수를 먼저 제한했다
+
+[실험 기록](experience-trust-followup.md#r9185-관측을-생략할-때-잃을-수-있는-기대-정답-수를-먼저-제한했다)에서 입력과 검증 범위를 확인한다.
+
+## R9186 네 가지 판독 모두 정답 손실을 1건 안으로 줄였다
+
+[실험 기록](experience-trust-followup.md#r9186-네-가지-판독-모두-정답-손실을-1건-안으로-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R9187 SQL 호출은 줄었지만 두 시간 기준을 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r9187-sql-호출은-줄었지만-두-시간-기준을-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R9188 새 이력에서 관측 전의 순서와 이용 빈도를 분리했다
+
+[실험 기록](experience-trust-followup.md#r9188-새-이력에서-관측-전의-순서와-이용-빈도를-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R9189 네 가지 가능한 대답에서 모두 필요한 조회만 같은 호출에 넣었다
+
+[실험 기록](experience-trust-followup.md#r9189-네-가지-가능한-대답에서-모두-필요한-조회만-같은-호출에-넣었다)에서 입력과 검증 범위를 확인한다.
+
+## R9190 같은 아홉 곳을 확인하면서 조회 시간을 8.40퍼센트 줄였다
+
+[실험 기록](experience-trust-followup.md#r9190-같은-아홉-곳을-확인하면서-조회-시간을-840퍼센트-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R9191 묶음 효과는 확인하고 생략 한도 재배분의 추가 채택은 보류했다
+
+[실험 기록](experience-trust-followup.md#r9191-묶음-효과는-확인하고-생략-한도-재배분의-추가-채택은-보류했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21685,6 +21741,20 @@ python research/evaluations/rtm_repair_memodayfoldcost_verify.py
 # python research/evaluations/rtm_repair_memodaydemandcost_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaydemandcost_score.py
 python research/evaluations/rtm_repair_memodaydemandcost_verify.py
+python research/evaluations/rtm_repair_memodayresidualsign_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayresidualsign_train.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayresidualsign_fit.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayresidualsign_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayresidualsign_policy.py
+python research/evaluations/rtm_repair_memodayresidualsign_score.py
+python research/evaluations/rtm_repair_memodayresidualsign_verify.py
+# python research/evaluations/rtm_repair_memodaylosscap_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaylosscap_score.py
+python research/evaluations/rtm_repair_memodaylosscap_verify.py
+python research/evaluations/rtm_repair_memodaybundle_data.py
+# python research/evaluations/rtm_repair_memodaybundle_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaybundle_score.py
+python research/evaluations/rtm_repair_memodaybundle_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
