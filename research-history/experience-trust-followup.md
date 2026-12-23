@@ -61701,3 +61701,15 @@ R8718에서 두 원인이 같은 날짜를 지지하는 조합은 약 75%였다.
 기존 판단과 실행 결과, 최초 및 후속 선택과 캐시 변화를 고정했다. 반전 예측의 대칭 가정은 별도의 원시 점수 검산에서 확인한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaydefer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8723-prefix-repair-memodaydefer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8723-prefix-repair-memodaydefer-policy.npz)
+
+### R8724 두 백본 모두 생략으로 기존 RTM 총 시간 절반, 은닉 직접보다 느림
+
+1,024건씩 Qwen 8.268초, Gemma 8.917초다. 은닉 직접 대비 시간 비율 구간이 각각 1.018∼1.026과 1.072∼1.092다. 생략하지 않은 RTM 대비 효율 기준만 통과했다. 후속에 날짜를 다시 쓰지 않으면 기억을 끈 대조와 전체 어휘 점수가 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydefer_score.py) · [실험 정보](../research/results/rtm-autoresearch-8724-prefix-repair-memodaydefer-score.json) · [원본 배열](../research/results/rtm-autoresearch-8724-prefix-repair-memodaydefer-score.npz)
+
+### R8725 원래 개입과 원시 기록에서 독립 검산
+
+두 백본·네 방식에서 모든 출력이 각각의 동결된 판단과 일치했다. 별도 상태 없이 후속에 날짜를 유지한다는 가설은 마지막 MLP 쓰기에서 실패했다. [비용과 해석](../docs/cache-continuation.md)을 정리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydefer_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8725-prefix-repair-memodaydefer-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8725-prefix-repair-memodaydefer-verify.npz)

@@ -15296,6 +15296,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8723-현재-정답을-합치기-전-네-경로와-두-가지-쓰기-고정)에서 입력과 검증 범위를 확인한다.
 
+## R8724 두 백본 모두 생략으로 기존 RTM 총 시간 절반, 은닉 직접보다 느림
+
+[실험 기록](experience-trust-followup.md#r8724-두-백본-모두-생략으로-기존-rtm-총-시간-절반-은닉-직접보다-느림)에서 입력과 검증 범위를 확인한다.
+
+## R8725 원래 개입과 원시 기록에서 독립 검산
+
+[실험 기록](experience-trust-followup.md#r8725-원래-개입과-원시-기록에서-독립-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19415,6 +19423,8 @@ python research/evaluations/rtm_repair_memodaydefer_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaydefer_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYBOTH_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaydefer_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYBOTH_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaydefer_policy.py
+python research/evaluations/rtm_repair_memodaydefer_score.py
+python research/evaluations/rtm_repair_memodaydefer_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
