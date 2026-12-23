@@ -63946,3 +63946,27 @@ R8998과 같은 생성 방식으로 초기값을 900301∼900303으로 바꾼 �
 5번은 현재 묶음의 관측만으로 세 가설의 가중치를 갱신한다. 동률 처리는 R9000과 같다. 직접 확인한 24곳과 미확인 40곳의 정답 수를 따로 보고한다. 새 진단을 항상 믿으면 그중 정확히 18개가 맞아야 한다.
 
 주 예측은 0.7과 0.5 조건에서 세 번째 방식이 기존 학습보다 평균 64개당 1개 이상 더 맞히고 두 구간 하한이 양수이며 직접 확인하지 않은 업무의 선택은 변하지 않는 것이다. 0.9 조건에서 1개 이상 잃으면 범용 개선으로 채택하지 않는다. 네 번째 방식과 혼합 직접 계산도 비교하고 각 조건에서 관계 제거보다 브라이어 점수가 나빠지는지 별도로 계산한다. 환경 512개를 짝지어 4,096회 재표집한 양측 95% 구간, 난수 900304다. 이 실험은 출처 선택만 다루며 새로 관측한 정보나 재학습은 없다.
+
+### R9001 순번 신뢰도가 떨어지자 학습 때의 이득이 사라졌다
+
+관계 제거 대비 0.9에서 10.16개, 0.7에서 0.46개를 더 맞혔고 0.5에서는 오히려 2.64개를 덜 맞혔다. 0.7에서는 차이의 구간이 0을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriority_score.py) · [실험 정보](../research/results/rtm-autoresearch-9001-prefix-repair-memodaypriority-score.json) · [원본 배열](../research/results/rtm-autoresearch-9001-prefix-repair-memodaypriority-score.npz)
+
+### R9002 신뢰도 변화에 대한 검증은 실패했고 강한 우위를 확인하지 못했다
+
+세 조건의 전체 묶음에서 우선 순번 두 가지와 오류 조합 여덟 가지를 직접 열거해 두 분석식을 독립 검산했다. 관계를 켜면 0.7과 0.5에서 모두 브라이어 점수가 악화됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriority_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9002-prefix-repair-memodaypriority-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9002-prefix-repair-memodaypriority-verify.npz)
+
+### R9003 연속된 두 평가가 겹치지 않게 새 환경 512개를 준비했다
+
+업무마다 과거 응답 둘이 반대인 상황에서 같은 진단 24건을 모든 방법에 제공한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvetopeer_data.py) · [실험 정보](../research/results/rtm-autoresearch-9003-prefix-repair-memodayvetopeer-data.json) · [원본 배열](../research/results/rtm-autoresearch-9003-prefix-repair-memodayvetopeer-data.npz)
+
+### R9004 직접 확인한 응답을 보호하거나 동료 가중치를 낮춘 출처 확률을 고정했다
+
+일곱 경로의 예측을 저장했다. 혼합 분석식은 세 신뢰도 가설을 균일하게 놓은 다음 세 응답에 맞춰 각 가설의 확률을 조정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvetopeer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9004-prefix-repair-memodayvetopeer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9004-prefix-repair-memodayvetopeer-policy.npz)
