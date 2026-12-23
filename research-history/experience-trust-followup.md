@@ -61127,3 +61127,15 @@ R8646에서 대상 문구 분류가 92.58%를 기록했고 R8649의 추가 검�
 기존 문구 분류와 모델 내부 판단이 다른 지역을 우선 검사한다. 신뢰 여부는 검사 결과를 보기 전 확정했다. 두 방식 모두 검사 예산은 여덟 건당 두 건이며, 의견이 같은 경우 검사했어도 원래 답을 유지하는 조건을 별도로 두었다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaynoise_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8651-prefix-repair-memodaynoise-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8651-prefix-repair-memodaynoise-policy.npz)
+
+### R8652 잘못된 진단 응답이 미치는 영향
+
+오류율 25%에서 불일치를 우선 확인하고 합의를 보호한 RTM의 기대 정답률은 Qwen 88.26%, Gemma 81.59%다. 같은 위치 전부 반영 대비 +0.83%p, +0.73%p로 사전 기준 +2%p에 못 미쳤다. 문구 분류의 자체 선택은 양쪽 92.77%다. [조건과 비용](../docs/independent-policies.md)에 계산 가정을 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynoise_score.py) · [실험 정보](../research/results/rtm-autoresearch-8652-prefix-repair-memodaynoise-score.json) · [원본 배열](../research/results/rtm-autoresearch-8652-prefix-repair-memodaynoise-score.npz)
+
+### R8653 손익분기와 두 지역 공동 성공률 검산
+
+검사 조합의 네 가지 응답과 교체 대상의 기존 오답 수로 확인했다. 불일치 위치에서 새 응답을 신뢰할 수 있는 손익분기는 출발점이 RTM일 때 83.17%, 91.74%이고 문구 분류일 때 16.83%, 8.26%다. 같은 자료를 사용한 모의 민감도 분석으로 [해석 범위](../docs/independent-policies.md)를 제한한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynoise_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8653-prefix-repair-memodaynoise-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8653-prefix-repair-memodaynoise-verify.npz)
