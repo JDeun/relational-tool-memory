@@ -63770,3 +63770,27 @@ SQL 이력 조회 직전부터 마지막 판정과 장치 동기화까지의 경
 시간을 측정한 3,072건 모두 중간 점수와 선택한 점수, 토큰 수, 조기 종료와 최종 판정이 일치했다. 나머지 환경은 출처별 결과를 조합했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayalignment_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8977-prefix-repair-memodayalignment-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8977-prefix-repair-memodayalignment-policy.npz)
+
+### R8978 공유 전환에서는 두 모델의 답이 개선됐다
+
+기존 전체 모델 대비 256건 중 평균 정답이 Qwen 1.98건, Gemma 1.56건 늘었다. 혼합과 독립 환경은 사전 기준 미달이다. 혼합 분석식 대비 공유 환경에서 Qwen은 0.38건 앞서고 Gemma는 0.73건 뒤졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalignment_score.py) · [실험 정보](../research/results/rtm-autoresearch-8978-prefix-repair-memodayalignment-score.json) · [원본 배열](../research/results/rtm-autoresearch-8978-prefix-repair-memodayalignment-score.npz)
+
+### R8979 학습 모듈의 개선과 배치 위치의 효과를 구분했다
+
+17개 항목을 검산했다. 같은 계산을 외부에서 해도 두 모델에서 결과가 일치했다. 강한 우위와 처리 효율 판정을 통과한 모델은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalignment_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8979-prefix-repair-memodayalignment-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8979-prefix-repair-memodayalignment-verify.npz)
+
+### R8980 신규 혼합 전환 두 세계와 실행 순서를 고정했다
+
+이전 훈련과 평가에 쓰지 않은 두 환경이다. 보고 문구와 판독기를 고정하며 16묶음에서 각기 다른 방식 순서로 처리한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayservice_data.py) · [실험 정보](../research/results/rtm-autoresearch-8980-prefix-repair-memodayservice-data.json) · [원본 배열](../research/results/rtm-autoresearch-8980-prefix-repair-memodayservice-data.npz)
+
+### R8981 신경망의 학습 파라미터와 일치도 계수만 전달했다
+
+출처 확률과 조회 계획은 건네지 않는다. 실제 요청에서 관측을 토대로 각각 계산해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayservice_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8981-prefix-repair-memodayservice-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8981-prefix-repair-memodayservice-extra.npz)
