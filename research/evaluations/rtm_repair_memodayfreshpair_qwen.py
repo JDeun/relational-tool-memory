@@ -8,16 +8,13 @@ import rtm_repair_memodayfreshpair_data as m
 from rtm_repair_memodayfocusgpu_measure import exclusive
 
 
-def main(path, dest, gemma=False):
+def capture_panel(path, dest, gemma, module, n, bank, sources):
     import torch
     import transformers
 
-    n = 9319 if gemma else 9318
-    out = dest / m.file(n, m.NAMES[n - 9316]).name
+    out = dest / module.file(n, "gemma" if gemma else "qwen").name
     if out.exists() or out.with_suffix(".npz").exists():
         raise FileExistsError(out)
-    m.read(9317)
-    bank = m.read(9316)
     exclusive()
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
@@ -49,8 +46,8 @@ def main(path, dest, gemma=False):
         out,
         {
             "run": n,
-            "registration": m.REG,
-            "sources": [m.PINS[k] for k in (9316, 9317)],
+            "registration": module.REG,
+            "sources": [m.PINS[k] for k in sources],
             "revision": revision,
             "torch": str(torch.__version__),
             "transformers": transformers.__version__,
@@ -60,6 +57,13 @@ def main(path, dest, gemma=False):
             "layout": "New two-question panel after freezing all readouts. Actual sign-conditioned intervention on both routes in the first context. Unbound probes outside the question panel.",
         },
         raw,
+    )
+
+
+def main(path, dest, gemma=False):
+    m.read(9317)
+    capture_panel(
+        path, dest, gemma, m, 9319 if gemma else 9318, m.read(9316), (9316, 9317)
     )
 
 

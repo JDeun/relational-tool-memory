@@ -15,7 +15,7 @@ def reliable(panel):
     )
 
 
-def grade(policy, labels, train, raw):
+def grade(policy, labels, train, raw, seed=927201):
     signs = policy["direction"]
     target = np.where(signs[0, ..., None] > 0, labels[..., 0], labels[..., 1])
     mask = labels[..., 0] != labels[..., 1]
@@ -28,7 +28,7 @@ def grade(policy, labels, train, raw):
     different = (pred[:, :, 0] != pred[:, :, 1])[..., mask].sum(-1)
     joint = correct.reshape(3, 10, 2, 16, 2, 2, 4).all((2, 4)).sum((2, 3, 4))
     by = correct[0].reshape(10, 2, 16, 16).sum((1, 3))
-    draw = np.random.default_rng(927201).integers(16, size=(4096, 16))
+    draw = np.random.default_rng(seed).integers(16, size=(4096, 16))
     ci = np.quantile((by[:1] - by)[:, draw].sum(-1), [0.025, 0.975], axis=-1).T
     g = raw["general"]
     scores = policy["scores"]

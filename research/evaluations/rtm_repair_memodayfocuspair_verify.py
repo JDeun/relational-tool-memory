@@ -120,7 +120,7 @@ def _decisions(raw, heads, signs, policy):
     return expected > 0
 
 
-def _metrics(pred, labels, signs):
+def _metrics(pred, labels, signs, seed=927201):
     # Use clean targets even when the evidence has been corrupted.
     use_b = (signs[0] < 0).astype(int)
     truth = labels[np.arange(64)[None, :, None], np.arange(4), use_b[..., None]]
@@ -136,12 +136,12 @@ def _metrics(pred, labels, signs):
     # in that question's slot, when all four responses are correct.
     complete = (pair == 2) & (pair[:, :, np.arange(64) ^ 2] == 2)
     joint = complete[..., conflict].sum(-1)
-    eq(joint, (pair.reshape(3, 10, 16, 2, 2, 4) == 2).all(3).sum((2, 3, 4)))
+    eq(joint, (pair.reshape(3, pred.shape[1], 16, 2, 2, 4) == 2).all(3).sum((2, 3, 4)))
     eq(net, 128 + 2 * both - different)
     eq(net[:, 0] + net[:, 2], 256)
     eq(agree[:, 0], agree[:, 2])
-    counts = pair[0].reshape(10, 16, -1).sum(2)
-    draws = np.random.default_rng(927201).integers(16, size=(4096, 16))
+    counts = pair[0].reshape(pred.shape[1], 16, -1).sum(2)
+    draws = np.random.default_rng(seed).integers(16, size=(4096, 16))
     freq = np.stack([np.bincount(row, minlength=16) for row in draws])
     ordered = np.sort(freq @ (counts[0] - counts).T, axis=0)
     ci = np.column_stack([_percentile(ordered, q) for q in (1, 39)])
