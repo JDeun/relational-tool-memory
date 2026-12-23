@@ -29,7 +29,7 @@ if Path(checkpoint).resolve() != Path.cwd().parents[1] / ("checkpoint-" + model)
 print("capture-" + model)
 print("diagnostic-" + model, file=sys.stderr)
 
-if mode == "overlap":
+if mode in ("overlap", "serial"):
     with (Path("..") / "rtm-ordered-gpu.lock").open("r") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -37,6 +37,7 @@ if mode == "overlap":
             pass
         else:
             raise RuntimeError("launcher released lock before child exit")
+if mode == "overlap":
     other = "gemma" if model == "qwen" else "qwen"
     Path("started").touch()
     deadline = time.monotonic() + 4
@@ -44,6 +45,16 @@ if mode == "overlap":
         if time.monotonic() >= deadline:
             raise RuntimeError("sibling did not start concurrently")
         time.sleep(0.01)
+if mode == "serial":
+    if model == "qwen":
+        if Path("../gemma/run.log").exists():
+            raise RuntimeError("Gemma started too early")
+    elif not Path("../qwen/finished").exists():
+        raise RuntimeError("Qwen did not finish before Gemma started")
+if mode == "late-output" and model == "qwen":
+    Path("../gemma/out/rtm-autoresearch-1-prefix-repair-test-gemma.json").write_text("preserve")
+if mode == "late-script" and model == "qwen":
+    (Path("../gemma") / sys.argv[0]).write_text("changed")
 
 dest = Path(output) / ("rtm-autoresearch-1-prefix-repair-test-" + model)
 if mode != "missing-json-" + model and mode != "empty-" + model:
@@ -56,6 +67,8 @@ if mode == "late-summary-" + model:
     Path("pair-summary.json").write_text("preserve")
 if mode == "fail-" + model:
     sys.exit(7)
+if mode == "serial":
+    Path("finished").touch()
 """
 
 
@@ -79,8 +92,10 @@ class ParallelCaptureTest(unittest.TestCase):
             checkpoint.mkdir(exist_ok=True)
             self.paths[folder.name + "_path"] = checkpoint
 
-    def launch(self):
-        return run(self.root, _SCRIPT, self.qwen, self.gemma, **self.paths)
+    def launch(self, *, serial=False):
+        return run(
+            self.root, _SCRIPT, self.qwen, self.gemma, serial=serial, **self.paths
+        )
 
     def cli(self):
         return [
@@ -148,6 +163,66 @@ class ParallelCaptureTest(unittest.TestCase):
                     for path in files
                 },
             )
+
+    def test_serial_cli_keeps_lock_and_runs_qwen_before_gemma(self):
+        self.prepare(mode="serial")
+        result = subprocess.run(
+            [*self.cli(), "--serial"], capture_output=True, check=True, timeout=20
+        )
+        info = json.loads(result.stdout)
+        self.assertEqual(set(info["captures"]), {"qwen", "gemma"})
+        elapsed = sum(v["seconds"] for v in info["captures"].values())
+        self.assertGreaterEqual(info["wallSeconds"], elapsed)
+        for folder in (self.qwen, self.gemma):
+            self.assertTrue((folder / "finished").is_file())
+            self.assertEqual((folder / "pair-summary.json").read_bytes(), result.stdout)
+        with (self.root / "rtm-ordered-gpu.lock").open("a+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_serial_rejects_conflicts_before_launch(self):
+        self.prepare(mode="serial")
+        with (self.root / "rtm-ordered-gpu.lock").open("a+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaises(BlockingIOError):
+                self.launch(serial=True)
+        self.assert_not_started()
+        self.assert_no_summary()
+        existing = self.gemma / "out" / "prior.npz"
+        existing.write_bytes(b"preserve")
+        with self.assertRaises(FileExistsError):
+            self.launch(serial=True)
+        self.assertEqual(existing.read_bytes(), b"preserve")
+        self.assertFalse((self.qwen / "run.log").exists())
+        self.assert_no_summary()
+
+    def test_serial_failure_stops_without_summary(self):
+        for mode in ("fail-qwen", "missing-json-qwen", "fail-gemma", "zero-gemma"):
+            with self.subTest(mode=mode):
+                self.prepare(mode, mode)
+                with self.assertRaises(RuntimeError):
+                    self.launch(serial=True)
+                self.assert_no_summary()
+                self.assertTrue((self.qwen / "run.log").exists())
+                self.assertEqual(
+                    (self.gemma / "run.log").exists(), mode.endswith("gemma")
+                )
+                with (self.root / "rtm-ordered-gpu.lock").open("a+") as lock:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_serial_rechecks_second_staging(self):
+        for mode, error in (
+            ("late-output", FileExistsError),
+            ("late-script", ValueError),
+        ):
+            with self.subTest(mode=mode):
+                self.prepare(mode, mode)
+                with self.assertRaises(error):
+                    self.launch(serial=True)
+                self.assert_no_summary()
+                self.assertFalse((self.gemma / "run.log").exists())
+                if mode == "late-output":
+                    (existing,) = (self.gemma / "out").iterdir()
+                    self.assertEqual(existing.read_text(), "preserve")
 
     def test_cli_closed_stdout_still_leaves_both_summaries(self):
         self.prepare()

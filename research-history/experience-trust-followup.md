@@ -60297,3 +60297,15 @@ GB10 잠금 안에서 Qwen과 Gemma를 순서대로 실행한다. 1건 요청 12
 전체 시간은 원문 처리와 두 SQLite 응답 재조회, 두 역할의 토큰화와 같은 모델 실행, 각 판단과 CPU 반환까지다. 동일한 모델 상태 수집 경로를 쓴다. 캐시 조건은 같은 입력의 모델 상태와 두 후보가 GPU에 있을 때 판단과 CPU 반환만 잰다. 모델 로딩, 훈련, 캐시 구축, 정렬, 외부 네트워크와 자유 생성은 제외한다. 시간 전후 CUDA를 동기화한다. 경로별 중앙값과 95백분위, 총 요청 수를 총 시간으로 나눈 처리량, 프로세스 CPU 시간, PyTorch CUDA 최고 할당량과 증가분, 별도 판단 가중치 용량을 기록한다. 전력과 전체 시스템 메모리는 추정하지 않는다.
 
 내부 두 키가 최고 직접 계산보다 캐시 한 건에서 5% 넘게 느리고, 전체 한 건에서는 차이가 5% 이내로 줄 것으로 예상한다. 스칼라·두 키·직접 투영 각각 대 최고 직접 계산, 두 키 대 직접 투영의 시간 합 비율 차이를 계산한다. 동일 묶음을 짝지어 4,096회 재표집한다(855104). 차이가 5%를 넘고 95% 구간이 0을 벗어날 때만 뚜렷한 방향으로 해석한다. 다중 비교를 교정하지 않은 한 기기 안의 기술 통계다. 작은 차이나 넓은 구간을 동등성 근거로 쓰지 않는다. 비용만으로 기존 정확도 채택 판정을 바꾸지 않는다.
+
+### R8546 처리 시간 비교용 요청과 순서 고정
+
+같은 시험 입력과 두 진단 응답을 각 경로에 제공한다. [로컬 요청 처리](../research/evaluations/rtm_repair_memodayprofile_front.py)는 원문마다 지역을 표시하고 저장해 둔 SQLite 응답을 두 차례 다시 읽는다. 외부 서버 왕복은 포함하지 않는다. 길이를 맞추기 전 요청 번호와 실행 순서를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprofile_data.py) · [실험 정보](../research/results/rtm-autoresearch-8546-prefix-repair-memodayprofile-data.json) · [원본 배열](../research/results/rtm-autoresearch-8546-prefix-repair-memodayprofile-data.npz)
+
+### R8547 측정 대상 가중치와 계산 경계 고정
+
+R8541·8542의 첫 시드를 추출했다. Gemma 직접 계산은 같은 훈련 데이터로 구한 선형식을 한 벡터로 합쳤고 기존 256개 점수의 부호와 대조했다. [측정기](../research/evaluations/rtm_repair_memodayprofile_clock.py)와 [순차 실행기](../research/evaluations/rtm_repair_parallel_capture.py)는 네 경로의 실행 순서 균형과 모델 간 배타적 실행을 위한 것이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprofile_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8547-prefix-repair-memodayprofile-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8547-prefix-repair-memodayprofile-extra.npz)
