@@ -653,6 +653,7 @@ ROUNDS = (
     ("memodayeighthvalue", ("fit", "data", "measure", "score", "verify")),
     ("memodaymirrorprobe", ("data", "measure", "score", "verify")),
     ("memodayblindmirror", ("data", "measure", "score", "verify")),
+    ("memodaymirrorbound", ("data", "score", "verify")),
 )
 CAPTURES = {
     6880,
