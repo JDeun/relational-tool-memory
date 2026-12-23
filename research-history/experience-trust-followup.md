@@ -61571,3 +61571,21 @@ R8700에서 과거 한 건을 반대 날짜로 바꾸면 선택도 모두 반대
 주 방식은 확인한 A 또는 원래 A와 B에서 두 좌표를 대조한다. 한 가지 원인만 남으면 그 좌표에서 두 기록이 공통으로 지지하는 답을 적용한다. 구체적으로 현재 상태를 곱한 두 부호가 같은 쪽의 기록을 채택한다. 두 기록이 여전히 모순이면 A를 사용한다. 이 선택은 모델 바깥에서 구현하고 해당 부호로 기존 내부 개입과 날짜 기록을 재생한다. 실제 관측으로 구분 가능한 경우를 직접 계산하는 효과와 내부 우세를 구분한다.
 
 대조는 같은 예산의 무작위 조회 후 같은 선택, 조회 없이 같은 선택, 같은 위치 재확인 뒤 A만 쓰기, 조회 없이 A만 쓰기다. 직접 대조로는 같은 두 기록의 선택을 적용해 R8706의 같은 크기 대칭 직접, 문자 차이 1, 은닉 차이 0.01, 운송사 고정, 기억 끔, 대칭 내부 점수만으로 날짜 선택을 둔다. 두 환경에서 동일한 무작위 우선순위를 사용한다. 두 환경과 두 모델 각각에서 주 방식이 무작위 대비 +2%p 이상 및 95% 하한 양수, 조회 없는 같은 선택 대비 하한 양수여야 재확인 정책을 채택한다. 독립 오류에서 이득을, 공통 오류에서 모순 신호의 소멸을 예상한다. 강한 직접 대조 네 개 및 기억 끔 대비 전체 +2%p 이상과 하한 양수를 두 환경과 두 모델에서 요구한다. 언어별 문형 32개를 4,096회 독립 짝 재표집한다(870903). 저장된 내부 점수와 날짜 쓰기를 재생하므로 새 실시간 GPU 성능 주장은 하지 않는다.
+
+### R8707 Gemma의 개선과 Qwen의 불확실한 변화
+
+같은 새 입력에서 이전 대칭 판독 대비 Qwen −1.17%p, Gemma +8.07%p였다. Gemma만 전체·충돌·일치 조건 개선 기준을 통과했다. 언어별 60% 및 강한 직접 대조에 대한 우세는 두 모델 모두 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocus_score.py) · [실험 정보](../research/results/rtm-autoresearch-8707-prefix-repair-memodayfocus-score.json) · [원본 배열](../research/results/rtm-autoresearch-8707-prefix-repair-memodayfocus-score.npz)
+
+### R8708 재표집과 이전 가중치 및 실제 개입 대조
+
+영어와 한국어를 독립적으로 뽑고 각 규칙과 주문은 함께 유지했다. 18개 경로의 선택을 재구성하고 원래 훈련 근거와 이전 가중치, 실제 개입, 날짜 복원, 모든 시간 측정의 일치를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocus_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8708-prefix-repair-memodayfocus-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8708-prefix-repair-memodayfocus-verify.npz)
+
+### R8709 관계의 불일치 수로 재조회 위치 고정
+
+두 과거 주문에서 각 대상별로 추론한 부호가 얼마나 다른지 세고 조회 우선순위를 정했다. 공통 오류 환경도 같은 난수를 쓰며 추가 확인 전의 위치를 동결했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwin_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8709-prefix-repair-memodaytwin-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8709-prefix-repair-memodaytwin-policy.npz)
