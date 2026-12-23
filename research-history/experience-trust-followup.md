@@ -60777,3 +60777,21 @@ R8602·03과 같은 순서로 SQL 조회 2번, 질문 구성, 토큰화, 모델 
 실제 SQL 입력과 동결 가중치를 분리했다. [측정 코드](../research/evaluations/rtm_repair_memodayjoule_meter.py)는 경로별 64건 구간의 누적 GPU 에너지 차이를 보존한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayjoule_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8608-prefix-repair-memodayjoule-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8608-prefix-repair-memodayjoule-extra.npz)
+
+### R8609 Qwen의 GPU 에너지와 걸린 시간
+
+첫 기동은 체크포인트 로더의 경로가 없어 측정 전에 중단됐다. 모델 두 개의 기존 모듈 경로를 확인하고 새 폴더에서 같은 코드를 실행했다. [네 가지 방법](../research/evaluations/rtm_repair_memodayjoule_clock.py)을 64건 단위로 순환해 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjoule_run.py) · [실험 정보](../research/results/rtm-autoresearch-8609-prefix-repair-memodayjoule-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8609-prefix-repair-memodayjoule-qwen.npz)
+
+### R8610 Gemma의 선택 재독과 한 번 읽기 비용
+
+Qwen 종료 후 같은 장비에서 첫 초기값만 실행했다. 전수 방법은 앞선 비교의 Gemma 출력 선형을 썼다. 누적 GPU 에너지의 시작값과 끝값을 모두 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjoule_run.py) · [실험 정보](../research/results/rtm-autoresearch-8610-prefix-repair-memodayjoule-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8610-prefix-repair-memodayjoule-gemma.npz)
+
+### R8611 계측할 때의 날짜와 재확인 위치 대조
+
+R8604의 답과 재확인 위치에 대해 불일치 건수를 따로 보관했다. 한 번만 읽는 직접 재학습도 같은 주문 배정에서 실제로 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjoule_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8611-prefix-repair-memodayjoule-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8611-prefix-repair-memodayjoule-policy.npz)

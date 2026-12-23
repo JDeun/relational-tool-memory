@@ -14836,6 +14836,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8608-한-번-읽기와-선택-및-전수-방식의-첫-초기값-고정)에서 입력과 검증 범위를 확인한다.
 
+## R8609 Qwen의 GPU 에너지와 걸린 시간
+
+[실험 기록](experience-trust-followup.md#r8609-qwen의-gpu-에너지와-걸린-시간)에서 입력과 검증 범위를 확인한다.
+
+## R8610 Gemma의 선택 재독과 한 번 읽기 비용
+
+[실험 기록](experience-trust-followup.md#r8610-gemma의-선택-재독과-한-번-읽기-비용)에서 입력과 검증 범위를 확인한다.
+
+## R8611 계측할 때의 날짜와 재확인 위치 대조
+
+[실험 기록](experience-trust-followup.md#r8611-계측할-때의-날짜와-재확인-위치-대조)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -18840,6 +18852,9 @@ python research/evaluations/rtm_repair_memodaygain_score.py
 python research/evaluations/rtm_repair_memodaygain_verify.py
 python research/evaluations/rtm_repair_memodayjoule_data.py
 python research/evaluations/rtm_repair_memodayjoule_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayjoule_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYJOULE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayjoule_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYJOULE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodayjoule_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
