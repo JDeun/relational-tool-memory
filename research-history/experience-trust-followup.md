@@ -61385,3 +61385,21 @@ GB10에서 백본별로 첫 초기값 256건을 8건 묶음으로 순환해 네 
 미래 기록을 뒤집은 64개 절단점에서 아직 도착하지 않은 정보가 이전 선택을 바꾸지 않았다. 조건별 도착한 감사 7,936건과 추가 조회 16,384건, 전 방식 최종 날짜와 구간을 대조했다. 사후확률 절대 오차는 최대 1.12×10⁻¹⁵ 이하였다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaylag_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8680-prefix-repair-memodaylag-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8680-prefix-repair-memodaylag-verify.npz)
+
+### R8683 Qwen의 대상 교환과 시간 원본
+
+GB10 단독 실행에서 세 초기값의 원문과 교환문 개입 및 날짜 기록을 수집했다. 첫 초기값으로 비용 비교 네 경로의 응답을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysubject_run.py) · [실험 정보](../research/results/rtm-autoresearch-8683-prefix-repair-memodaysubject-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8683-prefix-repair-memodaysubject-qwen.npz)
+
+### R8684 Gemma의 대상 교환과 시간 원본
+
+Qwen 작업이 종료된 뒤 같은 절차로 실행했다. 두 백본의 JSON과 배열 해시가 GB10 실행 기록과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysubject_run.py) · [실험 정보](../research/results/rtm-autoresearch-8684-prefix-repair-memodaysubject-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8684-prefix-repair-memodaysubject-gemma.npz)
+
+### R8685 시험 채점 전 17가지 선택 동결
+
+교환문에서는 표현만 가져오고 동일 주문의 관측 부호 두 개를 반대 순서로 적용했다. 대상 차이를 직접 학습한 릿지 네 종류와 정정, 과거 제거, 기억 비활성 대조를 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysubject_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8685-prefix-repair-memodaysubject-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8685-prefix-repair-memodaysubject-policy.npz)
