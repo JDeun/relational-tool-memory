@@ -67383,3 +67383,28 @@ R9417의 극단값을 보존한 채 같은 128개 이력을 32개 새 파이썬 
 
 - 첫 압축 준비가 10ms 이상인 프로세스가 16개 이상이면 긴 초기화를 반복 현상으로 본다. 첫 표가 이후 세 표보다 평균적으로 느리지만 10ms 이상은 드물 것으로 예상한다. 처리 시간과 CPU를 별개로 기록하고 첫 이력과 이후 세 이력의 추가 준비 시간, 조회 평균·p95를 나눈다.
 - 같은 순서의 SQL과 판정이 R9417 최초 값과 전부 일치해야 한다. 첫 이력과 이후 이력을 분리해 30회 사용 시 공통 준비와 추가 준비를 포함한 압축 총 경과 시간 대 전체 표 비율 0.50 이하, 기존 새 위치 대비 1.25 이하가 기준이다. 시드 942101로 프로세스 단위로 4,096회 짝 재표집한 95% 상한도 두 기준을 만족해야 각 구간의 비용 개선을 인정한다. 두 구간이 모두 통과하더라도 R9418의 기존 판정과 정확도 실패는 유지한다.
+
+### R9420 프로세스 32개에서 첫 실행과 이후 실행 분리
+
+[실행기](https://github.com/JDeun/relational-tool-memory/commit/b0ad92c3e5c7fa91f5934d34be2c7a81983a8fbb)에서 같은 이력 128개를 네 개씩 나눠 매번 새 파이썬을 시작했다. 16개는 압축부터, 16개는 전체 표부터 준비했다. [준비와 조회 원본](https://github.com/JDeun/relational-tool-memory/commit/460009c34f3173df90f669b668ba2bb80281c2b8)에 15,360건의 판정을 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrestart_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9420-prefix-repair-memodayrestart-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9420-prefix-repair-memodayrestart-measure.npz)
+
+### R9421 첫 표에서 32회 모두 10ms 초과
+
+드물 것이라는 예상이 틀렸다. 첫 압축 표 준비 평균은 37.574ms, 범위는 35.632∼40.859ms, 이후 평균은 0.144ms다. 압축부터 만든 16개와 전체 표부터 만든 16개의 첫 압축 준비 평균은 37.785ms와 37.362ms였다. 30회 사용 기준 첫 이력의 압축 비용은 건당 1,295.66µs다. 이후 이력의 42.55µs는 원래 새 위치 44.76µs와 전체 표 143.43µs 대비 비용 기준을 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrestart_score.py) · [실험 정보](../research/results/rtm-autoresearch-9421-prefix-repair-memodayrestart-score.json) · [원본 배열](../research/results/rtm-autoresearch-9421-prefix-repair-memodayrestart-score.npz)
+
+### R9422 모든 최초 판단과 시간 검산
+
+R9417의 응답, 선택 주소와 코드, 예측, 보존 배열이 모두 일치했다. 프로세스별로 짝지은 비용 비율의 95% 상한은 첫 이력에서 기존 새 위치 대비 26.4315, 전체 표 대비 8.4122다. 이후에는 각각 0.9623, 0.3009다. 이력과 정답을 재사용한 구현 시험으로 분류한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrestart_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9422-prefix-repair-memodayrestart-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9422-prefix-repair-memodayrestart-verify.npz)
+
+### R9423∼9425 사전 등록 · 여덟 주소의 중복 검사 비용 분리
+
+R9422 후 한 번의 탐색 추적에서 압축 함수의 np.unique(order) 줄이 약 41ms를 썼고 호출 뒤 numpy.ma 계열 모듈이 추가됐다. 중복 검사를 동일한 정수 여덟 개의 집합 크기로 바꾸면 첫 준비 비용이 줄고 출력은 그대로일 것으로 예상한다. 검사를 삭제하지 않는다.
+
+- R9420의 32개 묶음 각각에 새 프로세스를 두 개씩 사용하고 시드 942301로 두 구현 중 먼저 실행할 쪽을 16쌍씩 배정한다. 전체 표, 공통 복원과 조회 순서는 R9420과 같다. 각 압축 준비 직전과 직후 numpy.ma 로드 여부를 관찰한다. 준비와 SQL 응답 시간에 검산과 인터프리터 시작은 포함하지 않는다.
+- 시드 942401로 32쌍을 4,096회 짝 재표집한다. 변경 후 첫 압축 준비의 평균이 1ms 미만이고 원래 대비 평균 비율의 95% 상한이 0.10 이하여야 원인에 대한 가설을 지지한다. 중복 주소 거부, 보존 표와 모든 판정의 완전 일치가 필수다. 첫 이력과 이후 이력 각각 30회 사용 때 압축 비용의 기존 새 위치 대비 비율 1.25 이하와 전체 표 대비 0.50 이하를 평균과 95% 상한에 모두 요구한다. 개선 범위는 CPU의 고정 위치 판정 구현에 한정한다.
