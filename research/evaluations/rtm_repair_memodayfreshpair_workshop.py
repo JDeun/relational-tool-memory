@@ -1,0 +1,148 @@
+"""Paired questions about workshops at a fictional public makerspace."""
+
+ROWS = (
+    (
+        (
+            "Can I submit my laser cutting file on a USB drive?",
+            "May I take home pieces from the offcut bin?",
+            "The laser station accepts files on USB drives. Visitors may take offcuts home.",
+            "The laser station accepts files on USB drives. Offcuts must stay in the workshop.",
+            "The laser station accepts online submissions only. Visitors may take offcuts home.",
+            "The laser station accepts online submissions only. Offcuts must stay in the workshop.",
+        ),
+        (
+            "레이저 절단용 파일을 USB 메모리로 제출해도 되나요?",
+            "자투리 재료함에 있는 조각을 집에 가져가도 되나요?",
+            "레이저 절단실에서는 USB 메모리로 파일을 받습니다. 자투리 재료는 집에 가져가도 됩니다.",
+            "레이저 절단실에서는 USB 메모리로 파일을 받습니다. 자투리 재료는 공방 밖으로 가져갈 수 없습니다.",
+            "레이저 절단용 파일은 온라인으로만 받습니다. 자투리 재료는 집에 가져가도 됩니다.",
+            "레이저 절단용 파일은 온라인으로만 받습니다. 자투리 재료는 공방 밖으로 가져갈 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the sewing class fee include thread?",
+            "Can I borrow a paper pattern to use at home?",
+            "Students may take paper patterns home on loan. The sewing class fee covers thread.",
+            "Paper patterns are for use in the sewing room only. The sewing class fee covers thread.",
+            "Students may take paper patterns home on loan. Thread costs extra in the sewing class.",
+            "Paper patterns are for use in the sewing room only. Thread costs extra in the sewing class.",
+        ),
+        (
+            "재봉 수강료에 실값도 포함되나요?",
+            "종이 옷본을 빌려서 집에서 써도 되나요?",
+            "종이 옷본은 집으로 빌려 갈 수 있습니다. 재봉 수강료에는 실값이 포함됩니다.",
+            "종이 옷본은 재봉실 안에서만 쓸 수 있습니다. 재봉 수강료에는 실값이 포함됩니다.",
+            "종이 옷본은 집으로 빌려 갈 수 있습니다. 재봉 수업에 쓰는 실값은 별도로 받습니다.",
+            "종이 옷본은 재봉실 안에서만 쓸 수 있습니다. 재봉 수업에 쓰는 실값은 별도로 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Is it free to borrow clamps in the woodshop?",
+            "Can I leave an unfinished project in the woodshop overnight?",
+            "The woodshop lends clamps free of charge. Unfinished projects may stay overnight.",
+            "The woodshop lends clamps free of charge. Visitors must take unfinished projects home at closing time.",
+            "The woodshop charges a fee for clamp loans. Unfinished projects may stay overnight.",
+            "The woodshop charges a fee for clamp loans. Visitors must take unfinished projects home at closing time.",
+        ),
+        (
+            "목공실에서 클램프를 무료로 빌릴 수 있나요?",
+            "만들다 만 작품을 목공실에 하룻밤 두어도 되나요?",
+            "목공실에서는 클램프를 무료로 빌려줍니다. 미완성 작품은 하룻밤 맡길 수 있습니다.",
+            "목공실에서는 클램프를 무료로 빌려줍니다. 미완성 작품은 문을 닫기 전에 가져가야 합니다.",
+            "목공실에서는 클램프 대여료를 받습니다. 미완성 작품은 하룻밤 맡길 수 있습니다.",
+            "목공실에서는 클램프 대여료를 받습니다. 미완성 작품은 문을 닫기 전에 가져가야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I get a text when my 3D print is ready?",
+            "Can I pick up a finished print on Sunday?",
+            "Sunday pickup is available. The 3D printing desk sends completion notices by text.",
+            "Sunday pickup is unavailable. The 3D printing desk sends completion notices by text.",
+            "Sunday pickup is available. The 3D printing desk sends completion notices by email only.",
+            "Sunday pickup is unavailable. The 3D printing desk sends completion notices by email only.",
+        ),
+        (
+            "3D 프린팅이 끝나면 문자로 알림을 받을 수 있나요?",
+            "완성된 출력물을 일요일에 찾아갈 수 있나요?",
+            "일요일에도 출력물을 찾아갈 수 있습니다. 3D 프린팅 완료 알림은 문자로 보냅니다.",
+            "일요일에는 출력물을 찾아갈 수 없습니다. 3D 프린팅 완료 알림은 문자로 보냅니다.",
+            "일요일에도 출력물을 찾아갈 수 있습니다. 3D 프린팅 완료 알림은 이메일로만 보냅니다.",
+            "일요일에는 출력물을 찾아갈 수 없습니다. 3D 프린팅 완료 알림은 이메일로만 보냅니다.",
+        ),
+    ),
+    (
+        (
+            "Does every soldering bench have a magnifying lamp?",
+            "Do I need to scan my badge to enter the electronics room?",
+            "Each soldering bench has a magnifying lamp. A badge scan is required at the door.",
+            "Each soldering bench has a magnifying lamp. Entry is allowed without a badge scan.",
+            "None of the soldering benches have magnifying lamps. A badge scan is required at the door.",
+            "None of the soldering benches have magnifying lamps. Entry is allowed without a badge scan.",
+        ),
+        (
+            "납땜 작업대마다 확대경 조명이 있나요?",
+            "전자 공작실에 들어가려면 출입증을 찍어야 하나요?",
+            "모든 납땜 작업대에 확대경 조명이 있습니다. 입구에서 반드시 출입증을 찍어야 합니다.",
+            "모든 납땜 작업대에 확대경 조명이 있습니다. 출입증을 찍지 않고도 들어갈 수 있습니다.",
+            "어느 납땜 작업대에도 확대경 조명이 없습니다. 입구에서 반드시 출입증을 찍어야 합니다.",
+            "어느 납땜 작업대에도 확대경 조명이 없습니다. 출입증을 찍지 않고도 들어갈 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "May I use my own ink in the screen printing class?",
+            "Does the studio lend aprons to students?",
+            "Students can borrow studio aprons. Students may use their own screen printing ink.",
+            "The studio has no aprons to lend. Students may use their own screen printing ink.",
+            "Students can borrow studio aprons. Only ink supplied by the studio may be used.",
+            "The studio has no aprons to lend. Only ink supplied by the studio may be used.",
+        ),
+        (
+            "실크스크린 수업에서 제가 가져온 잉크를 써도 되나요?",
+            "공방에서 수강생에게 앞치마를 빌려주나요?",
+            "수강생은 공방에서 앞치마를 빌릴 수 있습니다. 실크스크린용 잉크는 직접 가져와서 써도 됩니다.",
+            "공방에는 빌려줄 앞치마가 없습니다. 실크스크린용 잉크는 직접 가져와서 써도 됩니다.",
+            "수강생은 공방에서 앞치마를 빌릴 수 있습니다. 공방에서 제공하는 잉크만 써야 합니다.",
+            "공방에는 빌려줄 앞치마가 없습니다. 공방에서 제공하는 잉크만 써야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I make a hardcover book in the bookbinding class?",
+            "Is the binding guide available in braille?",
+            "The class offers hardcover binding. The binding guide comes in braille.",
+            "The class offers hardcover binding. There is no braille edition of the binding guide.",
+            "The class offers paperback binding only. The binding guide comes in braille.",
+            "The class offers paperback binding only. There is no braille edition of the binding guide.",
+        ),
+        (
+            "제본 수업에서 양장본을 만들 수 있나요?",
+            "제본 안내서가 점자판으로도 나오나요?",
+            "수업에서 양장본을 만들 수 있습니다. 제본 안내서는 점자판으로도 나옵니다.",
+            "수업에서 양장본을 만들 수 있습니다. 제본 안내서에는 점자판이 없습니다.",
+            "수업에서는 소프트커버 책만 만듭니다. 제본 안내서는 점자판으로도 나옵니다.",
+            "수업에서는 소프트커버 책만 만듭니다. 제본 안내서에는 점자판이 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I buy tire patches at the bike repair desk?",
+            "Can I book a bike repair stand online?",
+            "Repair stands can be reserved online. The bike repair desk sells tire patches.",
+            "Repair stands can be reserved only in person. The bike repair desk sells tire patches.",
+            "Repair stands can be reserved online. The bike repair desk does not sell tire patches.",
+            "Repair stands can be reserved only in person. The bike repair desk does not sell tire patches.",
+        ),
+        (
+            "자전거 정비소 안내대에서 타이어 패치를 살 수 있나요?",
+            "자전거 정비 거치대를 온라인으로 예약할 수 있나요?",
+            "정비 거치대는 온라인 예약이 가능합니다. 자전거 정비소 안내대에서 타이어 패치를 판매합니다.",
+            "정비 거치대는 현장에서만 예약할 수 있습니다. 자전거 정비소 안내대에서 타이어 패치를 판매합니다.",
+            "정비 거치대는 온라인 예약이 가능합니다. 자전거 정비소 안내대에서는 타이어 패치를 팔지 않습니다.",
+            "정비 거치대는 현장에서만 예약할 수 있습니다. 자전거 정비소 안내대에서는 타이어 패치를 팔지 않습니다.",
+        ),
+    ),
+)

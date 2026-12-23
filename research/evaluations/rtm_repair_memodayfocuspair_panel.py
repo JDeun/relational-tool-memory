@@ -89,7 +89,7 @@ def _labels(index, seed):
     return labels
 
 
-def _direction(bank):
+def _direction(bank, seed=926703):
     left, right = bank["left"], bank["right"]
     if (
         left.shape != (2, 64, 2)
@@ -98,7 +98,7 @@ def _direction(bank):
         or right.dtype.kind not in "iu"
     ):
         raise ValueError("Invalid two-hop experience layout")
-    rng = np.random.default_rng(926703)
+    rng = np.random.default_rng(seed)
     keys = rng.choice(10**6, (16, 2), replace=False)
     rule = rng.integers(2, size=16)
     first = rng.integers(2, size=(2, 16))

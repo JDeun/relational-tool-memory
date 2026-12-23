@@ -91,8 +91,8 @@ def flatten(rows):
     return questions, reports
 
 
-def experience():
-    rng = np.random.default_rng(926703)
+def experience(seed=926703):
+    rng = np.random.default_rng(seed)
     code = rng.choice(10**6, size=(16, 2), replace=False)
     rule = rng.integers(2, size=16)
     left = np.tile(code[None], (2, 1, 1)).repeat(4, axis=1)
