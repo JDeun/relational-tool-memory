@@ -14620,6 +14620,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8554-두-관측의-교체와-정정을-포함한-시험-원본)에서 입력과 검증 범위를 확인한다.
 
+## R8555 Qwen의 한 정책 아래 열다섯 번의 조회
+
+[실험 기록](experience-trust-followup.md#r8555-qwen의-한-정책-아래-열다섯-번의-조회)에서 입력과 검증 범위를 확인한다.
+
+## R8556 Gemma의 직접 선택과 내부 표
+
+[실험 기록](experience-trust-followup.md#r8556-gemma의-직접-선택과-내부-표)에서 입력과 검증 범위를 확인한다.
+
+## R8557 재사용 결과와 실시간 결정의 일치 검사
+
+[실험 기록](experience-trust-followup.md#r8557-재사용-결과와-실시간-결정의-일치-검사)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -18570,6 +18582,9 @@ python research/evaluations/rtm_repair_memodayprofile_score.py
 python research/evaluations/rtm_repair_memodayprofile_verify.py
 python research/evaluations/rtm_repair_memodayreuse_data.py
 python research/evaluations/rtm_repair_memodayreuse_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayreuse_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYREUSE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayreuse_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYREUSE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodayreuse_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

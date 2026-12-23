@@ -60363,3 +60363,21 @@ R8547의 첫 가중치와 두 백본을 고정한다. 미사용 한영 정책 32
 새 주문 32개에서 [두 진단 조회](../research/evaluations/rtm_repair_memodaycontext_sql.py)로 공급사를 특정했다. 개별 약정은 보존하고 두 응답 변경으로 공급사 후보 날짜를 바꾼 뒤 원래 기록을 복원한다. [미리 계산하는 함수](../research/evaluations/rtm_repair_memodayreuse_table.py)는 주문별 후보 날짜와 정답을 입력받지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreuse_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8554-prefix-repair-memodayreuse-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8554-prefix-repair-memodayreuse-extra.npz)
+
+### R8555 Qwen의 한 정책 아래 열다섯 번의 조회
+
+직접 계산은 마지막 MLP 입력을, RTM은 어텐션 재실행에 필요한 상태를 수집했다. [측정 경계](../research/evaluations/rtm_repair_memodayreuse_session.py)는 문장 인코딩, 준비, 개별 주문 처리로 나누었다. 반복 요청마다 두 응답에서 후보를 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreuse_run.py) · [실험 정보](../research/results/rtm-autoresearch-8555-prefix-repair-memodayreuse-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8555-prefix-repair-memodayreuse-qwen.npz)
+
+### R8556 Gemma의 직접 선택과 내부 표
+
+같은 GB10에서 Qwen을 마친 뒤 Gemma를 실행했다. 직접 선택에는 릿지에 필요한 마지막 출력만 수집했다. 캐시가 없는 조건에서도 같은 정책은 한 번만 인코딩했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreuse_run.py) · [실험 정보](../research/results/rtm-autoresearch-8556-prefix-repair-memodayreuse-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8556-prefix-repair-memodayreuse-gemma.npz)
+
+### R8557 재사용 결과와 실시간 결정의 일치 검사
+
+SQL 결과 세 버전에서 전체 32주문, 실제 측정한 5주문, 두 기억을 제거한 상태를 기록했다. 두 버전의 후보가 항상 달라야 하며, 같은 응답으로 복원할 때 같은 예측이어야 한다. 다시 읽은 결과와 표가 달라지는 건수를 시간과 정확도 분석 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8557-prefix-repair-memodayreuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8557-prefix-repair-memodayreuse-policy.npz)
