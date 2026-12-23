@@ -67507,3 +67507,53 @@ R9394에서 평균 x가 내부 혼합보다 강했다. 원래 상태가 가진 �
 - 천문대와 제작실의 새 상황 16개, 두 언어, 같은 보고의 두 질문, 네 조합, 두 기관이다. R9267·9316·9323·9365·9386의 문장과 재사용하지 않는다. 시드 943501로 보고 조합, 943502로 후크용 이력만 정한다. 계수를 고정한 다음 GB10에서 두 모델에 입력한다. R9430∼9432의 128개 이력, 여섯 정책 중 네 구간 추출의 구간 혼합과 구간 다수결을 재사용한다. 첫 두 단계의 모든 환경을 균등 평균하며 정정·철회는 복원 검사에 쓴다. 새 이력이 아니라 새 언어 문항 시험이다.
 - R9267·9268·9310과 R9387·9388의 훈련 자료로 언어·모델별 9개 출처 비율에 R9389와 같은 표준화와 폭에 비례한 릿지를 쓴다. 학습 표적은 두 정답의 비율 가중 평균이다. 두 배 폭에서 [x,h−x]와 [x,z−x], [x,d−x], [x,x], [x,p(1−p)|x₁−x₂|]를 비교한다. z는 각 보고를 원래 블록에 거친 결과의 가중 평균, d는 게이트와 상향 투영의 곱부터 가중 평균해 하향 투영 및 정규화한 뒤 x를 더한 값이다. 같은 내부 계수로 [x,z−x]를 읽는 교체 대조와 두 보고 평균을 원래 블록에 넣은 쓰기 제거를 포함한다. 기존 단일 h·x·z 판독과 양쪽 비율을 1/2로 고정한 내부 대조도 포함한다. 새 학습은 판독기에 한정한다.
 - 두 백본마다 구간 혼합에서 분리 판독이 단일 h보다 512건당 8건 이상 앞서고 95% 하한 양수면 개선이다. 내부 고유 우위는 모든 직접 대조와 쓰기 제거 각각에 대해서도 같은 기준을 충족하고 다수결에서 직접 대조 대비 평균 손실이 1건 이하일 때만 인정한다. 시드 944001로 이력과 상황을 각각 짝지어 4,096회 재표집한다. 판정과 철회 후 점수 복원, 후크를 사용하지 않은 일반 입력의 로짓 보존, 실제 후크와 혼합 수식의 오차 0.001 이하를 확인한다. 단순 실행 시간이나 상용성은 판정하지 않는다.
+
+### R9435 천문대와 제작실의 새 한영 문항
+
+두 분야에서 각 여덟 상황과 두 질문·네 보고를 두 언어로 작성했다. 192개 문장은 과거 다섯 자료의 문장과 겹치지 않았다. 시드 943501과 943502가 보고 순서와 후크용 경험을 정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointread_data.py) · [실험 정보](../research/results/rtm-autoresearch-9435-prefix-repair-memodayjointread-data.json) · [원본 배열](../research/results/rtm-autoresearch-9435-prefix-repair-memodayjointread-data.npz)
+
+### R9436 같은 폭의 두 채널 판독 학습
+
+첫 채널은 어텐션 직후의 가중 평균이다. 둘째 채널은 내부 변화량, 직접 변화량, 곱 평균 변화량, 첫 채널 복제, 두 입력 간 절대 차에 p(1−p)를 곱한 값으로 나눴다. [정규 방정식](../research/evaluations/rtm_repair_memodayjointread_certificate.py)의 최대 잔차는 2.60×10⁻¹² 이하다. [모든 계수](https://github.com/JDeun/relational-tool-memory/commit/c894944c54e352fde1ee86398edc5e4bfdf59c0f)를 새 문장 추론 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointread_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9436-prefix-repair-memodayjointread-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9436-prefix-repair-memodayjointread-fit.npz)
+
+### R9437 Qwen의 신뢰도별 후크와 상태
+
+GB10에서 Qwen3.5-0.8B-Base의 고정 블록에 왼쪽 신뢰도를 아홉 단계로 주었다. 수식과 모델 후크 검산 최대 오차는 0.00000060 이하였다. 일반 문항 24개에서 개입이 없을 때 다음 토큰 로짓이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointread_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9437-prefix-repair-memodayjointread-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9437-prefix-repair-memodayjointread-qwen.npz)
+
+### R9438 Gemma의 신뢰도별 후크와 상태
+
+같은 문항에 Gemma 4 E2B의 정규화를 적용했다. 후크 검산 최대 오차는 0.000016 이하였다. 일반 문항 24개의 개입 없는 로짓도 일치했다. [두 모델의 원본](https://github.com/JDeun/relational-tool-memory/commit/cbddd1a511a19d933296fc5d20d25b9c8f9008f5)을 채점 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointread_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9438-prefix-repair-memodayjointread-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9438-prefix-repair-memodayjointread-gemma.npz)
+
+### R9439 새 문항의 열한 가지 판독
+
+같은 폭으로 학습한 다섯 방식, 같은 계수에 직접 변화량을 넣은 교체, 쓰기 제거, 기존 단일 채널 세 개, 신뢰도 1/2 고정을 비교했다. 이력과 평가 정답을 읽기 전에 아홉 신뢰도의 점수를 모두 구했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointread_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9439-prefix-repair-memodayjointread-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9439-prefix-repair-memodayjointread-policy.npz)
+
+### R9440 원래 신호를 분리한 판독의 개선 폭
+
+512건당 새 내부 판독의 기존 대비 증가는 Qwen −2.18건, Gemma +20.43건이다. Gemma의 짝지은 95% 구간은 +6.24∼+35.76건이다. 같은 폭의 직접 블록 판독 대비 증가는 각각 +0.03건과 +0.05건에 그쳤다. 단일 x는 내부보다 각각 11.30건과 11.14건 더 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointread_score.py) · [실험 정보](../research/results/rtm-autoresearch-9440-prefix-repair-memodayjointread-score.json) · [원본 배열](../research/results/rtm-autoresearch-9440-prefix-repair-memodayjointread-score.npz)
+
+### R9441 새 한영 문항과 계수 및 복원 검산
+
+[독립 검산기](../research/evaluations/rtm_repair_memodayjointread_audit.py)에서 표준화와 계수를 두 선형식으로 바꿔 모든 판정을 재현했다. 두 모델의 128개 이력과 16개 상황 재표집, 정정 및 철회도 일치했다. 기존 내부 대비 개선 기준은 Gemma만 통과했다. 고유 우위는 두 모델 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9441-prefix-repair-memodayjointread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9441-prefix-repair-memodayjointread-verify.npz)
+
+### R9442∼9444 사전 등록 · Gemma의 개선 중 내부 결합에만 귀속할 수 있는 부분
+
+같은 폭의 직접 변화량을 써도 R9440의 Gemma 개선이 대부분 남을 것으로 예상한다. 내부 변화량과 직접 블록 변화량 중 무엇으로 학습하고 무엇으로 판독하는지 두 축을 교차한다. 후보를 선택하기 위한 사후 원인 분석이며 새 독립 시험은 아니다.
+
+- R9436의 두 계수 세트와 R9437∼9438의 두 표현을 교차한다. 내부 학습·직접 판독과 그 역방향을 포함한 네 조합이다. R9439의 세 조합과 기존 단일 h를 재사용한다. R9440의 두 정책별로 내부 두 채널의 단일 h 대비 정답 증가를 직접 두 채널의 단일 h 대비 증가, 두 학습 효과의 평균, 두 판독 효과의 평균으로 분해한다. 두 평균은 상대 축의 두 값을 동일 비중으로 둔다.
+- 128개 이력과 16개 상황을 시드 944301로 4,096회 짝 재표집한다. 주 정책은 구간 혼합이다. 학습과 판독의 합이 +8건 이상이고 95% 하한이 양수여야 내부 결합의 순효과를 인정한다. 직접만 쓴 두 채널의 단일 h 대비 개선이 Gemma에서 +8건과 하한 양수인지를 별도 확인한다. 단일 h 대비 직접의 증가는 입력 표현과 판독 폭이 함께 달라진 효과다.
+- 주소마다 실제 정답을 아는 가상의 선택기가 아홉 비율 중 내부에 가장 유리한 것을 고를 때의 차이도 계산한다. 한 주소의 16개 질문·언어·보고 조합은 같은 비율을 쓰며 직접에도 같은 비율을 준다. 두 내부·직접 훈련 및 추론 조합끼리의 차이와 같은 내부 계수에서 추론만 바꾼 차이를 구분한다. 평균 상한이 +8건보다 작으면 이 고정 패널과 비율 범위에서 신뢰도 선택만으로 기존 기준에 도달할 수 없다.
