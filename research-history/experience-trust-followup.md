@@ -60537,3 +60537,15 @@ GB10 잠금 안에서 Qwen과 Gemma를 순서대로 실행한다. 1건 요청 12
 전체 시간은 원문 처리와 두 SQLite 응답 재조회, 두 역할의 토큰화와 같은 모델 실행, 각 판단과 CPU 반환까지다. 동일한 모델 상태 수집 경로를 쓴다. 캐시 조건은 같은 입력의 모델 상태와 두 후보가 GPU에 있을 때 판단과 CPU 반환만 잰다. 모델 로딩, 훈련, 캐시 구축, 정렬, 외부 네트워크와 자유 생성은 제외한다. 시간 전후 CUDA를 동기화한다. 경로별 중앙값과 95백분위, 총 요청 수를 총 시간으로 나눈 처리량, 프로세스 CPU 시간, PyTorch CUDA 최고 할당량과 증가분, 별도 판단 가중치 용량을 기록한다. 전력과 전체 시스템 메모리는 추정하지 않는다.
 
 내부 판단과 쓰기는 직접 선형 분류보다 캐시 단건에서 5% 넘게 느리고 전체 단건에서는 차이가 5% 이내로 줄 것으로 예상한다. 측정 조건마다 내부 판단과 쓰기, 내부 판단과 복사, 부호와 복사를 각각 직접 선형 분류와 비교한다. 내부 판단과 복사 대 부호와 복사도 비교한다. 같은 묶음을 짝지어 4,096회 재표집한다(858201). 총 시간 비율 차이가 5%를 넘고 95% 구간이 0을 벗어나는 경우에만 뚜렷한 방향으로 해석한다. 한 장비에서 얻은 기술 통계로 다중 비교를 교정하지 않는다. 측정 중 맞힌 요청 수를 총 경과 시간으로 나눈 초당 정답을 함께 보고한다.
+
+### R8577 원문부터 CPU 반환까지 같은 요청 배정
+
+R8570과 R8571의 문장과 주문을 사용했다. 길이 정렬 뒤 경로의 실행 순서를 네 묶음마다 균형 있게 배정했다. 원문 조건은 두 SQLite 응답을 다시 읽고, 두 문장 모두에 규칙 질문을 붙인다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatency_data.py) · [실험 정보](../research/results/rtm-autoresearch-8577-prefix-repair-memodaylatency-data.json) · [원본 배열](../research/results/rtm-autoresearch-8577-prefix-repair-memodaylatency-data.npz)
+
+### R8578 시간 측정용 가중치 동결
+
+두 모델에서 첫 훈련 시드의 직접 선형 분류, 훈련 평균, 두 내부 벡터, 날짜 쓰기 벡터와 훈련 때 정한 부호만 추출했다. 답과 입력 은닉 상태는 넘기지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatency_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8578-prefix-repair-memodaylatency-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8578-prefix-repair-memodaylatency-extra.npz)
