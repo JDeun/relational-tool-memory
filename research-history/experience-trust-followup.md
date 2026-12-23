@@ -59607,3 +59607,15 @@ GB10에서 각 35,380개 파라미터를 학습했다. 매 시드별 전체 정�
 두 백본과 세 시드의 예측을 모두 동결했다. 네 대조인 과거 복사, 정적 관계 계산, 과거 진단 누적, 전체 순방향 계산은 원래 입력으로만 만들었다. 전체 순방향 계산은 생성기의 시험 확률을 안다. 점수와 전환 시점은 이 커밋 뒤에 확인한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayblind_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8455-prefix-repair-memodayblind-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8455-prefix-repair-memodayblind-policy.npz)
+
+### R8456 과거 진단이 없을 때 실제 결과가 큰 도움을 줬다
+
+새 시험 8,192건의 세 초기값 평균이다. 실제 결과의 추가 이득은 과거 진단이 있는 조건에서 Qwen +0.033%p[−0.122, 0.187], Gemma +0.122%p[−0.041, 0.281]로 미확정이다. 진단 기록이 없을 때는 각각 +1.343%p[1.005, 1.693], +1.351%p[0.972, 1.721]다. 두 효과의 차이는 +1.310%p[0.968, 1.668], +1.229%p[0.883, 1.577]로 대체 가능한 단서 기준을 통과했다. 내부 전체 정보 94.95·95.04%, 외부 95.11·95.06%, 학습 직접 95.05·94.97%, 생성 법칙을 아는 계산 96.17%로 내부 고유 이득은 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblind_score.py) · [실험 정보](../research/results/rtm-autoresearch-8456-prefix-repair-memodayblind-score.json) · [원본 배열](../research/results/rtm-autoresearch-8456-prefix-repair-memodayblind-score.npz)
+
+### R8457 실제 전환 직후의 비용이 새 흐름에서도 나타났다
+
+주문 간 기억은 전체에서 매번 초기화보다 +2.07·+2.37%p였다. 실제 전환 직후 네 건에 속하는 1,441건에서는 −0.72·−0.30%p, 같은 상태가 네 주문 이상 이어진 6,276건에서는 +2.84·+3.04%p였다. 부분 구간 차이는 점추정이다. 세 시드, 두 모델의 8개 상태 경로와 4,096회 재표집을 독립 검산했다. 순환 상태 최대 오차는 0.001 미만이며 앞부분, 정정, 비활성 오차는 모두 0이다. 일반 입력에 강제로 쓰면 120건 중 Qwen 44~64건, Gemma 3~6건의 최상위 토큰이 바뀐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblind_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8457-prefix-repair-memodayblind-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8457-prefix-repair-memodayblind-verify.npz)
