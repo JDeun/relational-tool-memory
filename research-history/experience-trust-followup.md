@@ -63070,3 +63070,15 @@ R8885의 상한은 같은 두 출력을 유지한 채 출처만 바꾸는 방법
 주 가설은 내부 필터의 출처 판독이 128개 지시 중 124개 이상 맞고, 두 보고가 충돌한 128건에서 A와 B를 각각 지시해 두 답을 모두 맞힌 수가 기존 내부와 반전 대조보다 각각 12건 이상 많으며, 실제 정답이 기존 내부보다 8건 이상 늘고 정답률 차이 구간 하한이 양수라는 것이다. 정정과 복원에서 각각 해당 지시 답 256건 전부를 재현하고, 산수 정답이 쓰기 제거 대비 1건 넘게 하락하지 않아야 한다. 32개 질문군을 4,096회 짝 재표집하며 난수 889405, 양측 95% 구간이다.
 
 고유 우위는 필터 내부가 직접·필터 명시·필터 쓰기 제거보다 실제 정답을 각각 6건 이상 늘리고 세 구간 하한이 모두 양수일 때만 인정한다. 비용 우위는 고유 우위와 복원·산수 보존에 더해 직접보다 초당 정답이 많고 p95·최대 추가 할당·정답당 GPU 에너지가 커지지 않으며 다섯 경로 실측과 진단 판정이 전부 일치해야 한다. 같은 내부 방식에서 필터를 추가한 영향도 따로 기록한다. 두 모델 모두에서 충족해야 한다.
+
+### R8894 중복이 없는 새 보고와 정책별 네 요청
+
+제품과 스포츠 분야의 질문 32쌍과 보고 512개를 준비했다. 도구별 극성 조합 네 가지에서 같은 결론의 두 문구도 섞어 배정했다. [초안](../research/results/rejected/r8894/README.md)은 장치 전송 전 원문 대조에서 제외했다. 이력과 조회, 표시 순서를 그대로 두고 최종 문장으로 생성해 다시 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalve_data.py) · [실험 정보](../research/results/rtm-autoresearch-8894-prefix-repair-memodayvalve-data.json) · [원본 배열](../research/results/rtm-autoresearch-8894-prefix-repair-memodayvalve-data.npz)
+
+### R8895 기존 판정 경계와 처리 순서 고정
+
+조회한 출처를 우선하고 나머지에는 첫 기록을 사용했다. 기존 두 업무의 경계를 그대로 적용한다. 직접·기존 내부·필터 내부·필터 명시·필터 쓰기 제거의 처리 순서를 여덟 정책씩 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalve_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8895-prefix-repair-memodayvalve-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8895-prefix-repair-memodayvalve-extra.npz)
