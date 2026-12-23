@@ -61835,3 +61835,21 @@ R8721∼25에서 마지막 MLP 개입은 생성 캐시를 바꾸지 못했다. R
 실제 출처를 조회하지 않고 과거 후보와 응답에서 출처를 다시 계산했다. 이 출처의 과거 표현을 한 번만 복사한 뒤 새 주문을 제시한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaybranch_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8744-prefix-repair-memodaybranch-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8744-prefix-repair-memodaybranch-extra.npz)
+
+### R8738 Qwen 요청 순서별 비용 원본
+
+두 내부 경로, 점수·은닉·문자 대조와 학습 기억을 끈 경로를 세 순서에서 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorder_run.py) · [실험 정보](../research/results/rtm-autoresearch-8738-prefix-repair-memodayorder-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8738-prefix-repair-memodayorder-qwen.npz)
+
+### R8739 Gemma 요청 순서별 비용 원본
+
+세 순서를 반대로 돌렸다. 각 프로세스와 각 순서에서 캐시는 따로 시작했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorder_run.py) · [실험 정보](../research/results/rtm-autoresearch-8739-prefix-repair-memodayorder-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8739-prefix-repair-memodayorder-gemma.npz)
+
+### R8740 상태 순서와 캐시 비용 검산 후 출력 동결
+
+회차별 원래 순서로 답을 재배열하고 미스, 토큰, 순전파와 원장 변경을 검산했다. 대기시간 계산에는 실제 도착 순서를 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorder_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8740-prefix-repair-memodayorder-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8740-prefix-repair-memodayorder-policy.npz)
