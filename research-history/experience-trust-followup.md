@@ -60327,3 +60327,15 @@ Qwen 프로세스 종료와 결과 기록을 확인한 다음 같은 잠금을 �
 같은 첫 시드에서 사전에 고른 네 출력의 요청 번호와 결과를 확인했다. 99.9% 일치 기준은 128건과 256건 모두 한 건의 불일치도 허용하지 않는다. 조건별 통과 여부를 비용 계산 전에 기록한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayprofile_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8550-prefix-repair-memodayprofile-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8550-prefix-repair-memodayprofile-policy.npz)
+
+### R8551 처음부터 처리할 때와 기억을 다시 읽을 때의 차이
+
+[처리 시간과 메모리](../docs/cost-of-inference.md)에서 단건 전체 시간은 두 키가 직접 계산보다 Qwen 0.77%, Gemma 2.49% 더 길었다. 상태를 미리 계산해 둔 단건 판단에서는 총 시간의 비율이 6.11배와 31.41배였다. 초당 정답은 측정 표본에서의 보조 분석이다. 기존 정확도 판정은 유지한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprofile_score.py) · [실험 정보](../research/results/rtm-autoresearch-8551-prefix-repair-memodayprofile-score.json) · [원본 배열](../research/results/rtm-autoresearch-8551-prefix-repair-memodayprofile-score.npz)
+
+### R8552 단건과 묶음의 정답 및 처리량 검산
+
+6,144개 결정이 이전 예측과 모두 일치했다. 독립 코드로 측정 순서에 따른 표본, 경과 시간, CPU, 처리량, 할당량, 재표집 구간과 SQL 횟수를 다시 계산했다. 후속 연구에서는 공통 모델 실행과 경로별 추가 비용을 구분하고, 캐시 재사용 중 근거가 정정되었을 때의 복원도 검증한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprofile_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8552-prefix-repair-memodayprofile-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8552-prefix-repair-memodayprofile-verify.npz)

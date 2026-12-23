@@ -41,7 +41,7 @@ $$
 
 내부와 외부의 실제 쓰기를 모델·초기값별 120행에서 확인했다. 재생 점수 최대 오차는 0.000042 이내, 어텐션 가중치 최대 오차는 0.000002 이내였다. 저장해 둔 공급사 응답 하나를 잘못 기록하면 Qwen 12,346개, Gemma 12,204개의 예측이 달라졌다. 응답을 바로잡자 각 24,576개가 원래 점수로 돌아왔다. 일반 질문 120개에서 쓰기를 끄면 변화가 없었다. 무관한 기억을 강제로 읽히면 최상위 토큰이 Qwen 36.67%, Gemma 1.39% 바뀌었다.
 
-첫 시도는 검증 점수를 저장하는 과정에서 GPU 텐서를 NumPy 배열로 바로 변환해 실패했다. 두 결과를 텐서로 합친 뒤 CPU로 옮기도록 고쳤다. 원래 입력과 학습 조건을 유지한 재실행에서 두 모델의 결과를 회수했다. 156.65초는 두 모델의 학습과 검사를 병렬로 마친 시간이다. 요청 한 건당 처리 속도는 따로 측정해야 한다.
+첫 시도는 검증 점수를 저장하는 과정에서 GPU 텐서를 NumPy 배열로 바로 변환해 실패했다. 두 결과를 텐서로 합친 뒤 CPU로 옮기도록 고쳤다. 원래 입력과 학습 조건을 유지한 재실행에서 두 모델의 결과를 회수했다. 156.65초는 두 모델의 학습과 검사를 병렬로 마친 시간이다. 요청 한 건당 처리 속도와 메모리는 [별도 순차 실행](cost-of-inference.md)에서 측정했다.
 
 [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/a71facbfed90c7c48e8eda07a57e938f7993e143) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/8241d5d2be5dfd29f5e9936b4b54909d2781105c) · [실제 어텐션](../research/evaluations/rtm_repair_memodaykeys_attention.py) · [독립 수치 검산](../research/evaluations/rtm_repair_memodaykeys_math.py) · [채점](../research/results/rtm-autoresearch-8544-prefix-repair-memodaykeys-score.json) · [검산](../research/results/rtm-autoresearch-8545-prefix-repair-memodaykeys-verify.json)
 
