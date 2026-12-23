@@ -60195,3 +60195,9 @@ R8530에서는 하나의 게이트가 쓰기 전에 사실상 답을 골랐다. 
 [독립 문형 32개](../research/evaluations/rtm_repair_memodaydual_text.py)에서 도시 64개를 새로 골랐다. 두 언어에서 각각 약정 우선과 일반 일정 우선 문형이 16개씩이다. 문형·언어·정책 배치·대상별로 만든 시험 문자열 256개에 대상 표시를 적용한 뒤 역할을 교환했다. 기존 훈련 및 시험 문자열과 겹치지 않음을 검사했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaydual_data.py) · [실험 정보](../research/results/rtm-autoresearch-8532-prefix-repair-memodaydual-data.json) · [원본 배열](../research/results/rtm-autoresearch-8532-prefix-repair-memodaydual-data.npz)
+
+### R8533 단일 게이트와 두 벡터에 같은 상품 응답 제공
+
+훈련과 시험 주문을 새로 32건씩 만들어 주문마다 두 상품을 SQLite로 조회했다. 공급사 후보표와 두 응답, 과거 개별 약정일, 응답 하나를 잘못 기록한 경우와 정정한 경우를 고정했다. 두 구조에 동일한 일수 후보를 주고 훈련 배송일만 공개했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydual_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8533-prefix-repair-memodaydual-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8533-prefix-repair-memodaydual-extra.npz)
