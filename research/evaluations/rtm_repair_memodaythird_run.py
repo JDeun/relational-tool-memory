@@ -206,6 +206,7 @@ def run(
     capture_fn=capture,
     arms=ARMS[:14],
     layout=None,
+    extra_fields=("extra",),
 ):
     start = perf_counter()
     torch.set_num_threads(4)
@@ -216,9 +217,12 @@ def run(
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
     d = dataset.io.load(root / dataset.file(base, "data").name, dataset.PINS[base])
-    d["extra"] = dataset.io.load(
+    additional = dataset.io.load(
         root / dataset.file(base + 1, "extra").name, dataset.PINS[base + 1]
-    )["extra"]
+    )
+    if set(additional) != set(extra_fields) or set(d).intersection(additional):
+        raise ValueError("Unexpected third-query fields")
+    d.update(additional)
     fitted = dataset.io.load(
         root / trained.file(8453 + j, name).name, dataset.PINS[8453 + j]
     )

@@ -22,7 +22,7 @@ WHERE c.fork = ? AND h.store = ? AND h.sku = ? AND h.sku BETWEEN 0 AND 3
 """
 
 
-def collect(panel, plan, seed, streams, length, switch, low, high):
+def collect(panel, plan, seed, streams, length, switch, low, high, *, replay=None):
     """Return a single stream-major receipt vector, with -1 outside the budget."""
     seed, streams, length = map(index, (seed, streams, length))
     if streams < 4 or streams % 4 or length < 1:
@@ -59,7 +59,13 @@ def collect(panel, plan, seed, streams, length, switch, low, high):
     np.testing.assert_array_equal(panel["korean"], korean)
 
     # Draw on the entire panel so selecting an account cannot shift another draw.
-    stale = np.random.default_rng(seed + 2).random(n) < 0.5
+    stale = (
+        np.random.default_rng(seed + 2).random(n) < 0.5
+        if replay is None
+        else replay(seed, streams, length)
+    )
+    if stale.shape != (n,) or stale.dtype.kind != "b":
+        raise ValueError("Expected a boolean source mask")
     extra = np.full((1, n), -1, dtype=np.int64)
     reads = 0
     with closing(sqlite3.connect(":memory:")) as db:

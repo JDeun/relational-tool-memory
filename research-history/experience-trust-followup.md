@@ -59983,3 +59983,9 @@ R8502에서 과거와 같은 추가 응답을 무시하자 기존 정답을 지�
 처음 보는 주문 8,192건의 두 응답과 이전 주문 결과를 기록했다. 한 묶음 네 흐름에서 세 번째 조회를 받을 주문과 상품을 R8497과 같은 방법으로 골랐다. 기존 보호 규칙의 계수는 R8490의 값을 그대로 쓴다. 추가 응답과 출처는 포함하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaymix_data.py) · [실험 정보](../research/results/rtm-autoresearch-8504-prefix-repair-memodaymix-data.json) · [원본 배열](../research/results/rtm-autoresearch-8504-prefix-repair-memodaymix-data.npz)
+
+### R8505 신뢰도 추정과 과거 기록 오류 대조 고정
+
+도구마다 한 시점에 한 번씩 추가 SQL을 수행했다. 2,048건의 추가 응답으로 매 시점의 최신 출처 확률을 계산했다. 도구별 이력을 이용하거나 사전 반환율을 0.5로 유지하는 경우를 계산하고, 잘못된 이전 배송일에서도 두 절차를 반복했다. 모든 흐름의 전반부 재계산 결과가 같았다. 숨겨진 출처 표지는 전달하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymix_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8505-prefix-repair-memodaymix-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8505-prefix-repair-memodaymix-extra.npz)
