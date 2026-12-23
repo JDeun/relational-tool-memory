@@ -62508,3 +62508,15 @@ R8815∼8816 계측을 시작했고 새 측정값과 답을 열기 전에 등록
 각 문형에서 전체 8개, 확인된 3개, 미확인 5개 중 3개에 두 캐시를 준다. 포함 확률은 각각 3/8, 1, 3/5이며 대상 밖에는 배정하지 않는다. 각 정책의 호출 여부만 읽어 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaybudgetpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8823-prefix-repair-memodaybudgetpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8823-prefix-repair-memodaybudgetpair-policy.npz)
+
+### R8824 재확인한 근거를 더 충실히 전달할 때의 이득
+
+한 캐시 복사와 두 캐시 차이를 섞되 처리량에 포함한 토큰을 맞췄다. 전체 균등 배정의 정답 기댓값 대비 확인 우선이 보관함 Qwen +7.75·Gemma +3.50건, 회의실 +21.75·+15.125건이었다. 경과 시간 차이는 네 비교 모두 0.1% 이내였다. 보관함 Gemma가 5.12건 조건에 미달해 공통 개선 가설은 채택하지 않는다. 확인 우선도 직접 계산에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetpair_score.py) · [실험 정보](../research/results/rtm-autoresearch-8824-prefix-repair-memodaybudgetpair-score.json) · [원본 배열](../research/results/rtm-autoresearch-8824-prefix-repair-memodaybudgetpair-score.npz)
+
+### R8825 두 번째 캐시 배정의 모든 조합 검산
+
+각 문형에서 전체 균등 56가지와 미확인 균등 10가지, 확인 우선 1가지를 열거해 포함 확률과 정답·시간 기댓값을 확인했다. 회의실에서 틀린 출처를 따른 정책 13개에 두 캐시를 쓰면 한 캐시 대비 Qwen은 정답 0건을 얻고 21건을 잃었고 Gemma는 2건을 얻고 22건을 잃었다. 같은 계산을 더 많이 해도 최초 근거 오류가 커질 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetpair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8825-prefix-repair-memodaybudgetpair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8825-prefix-repair-memodaybudgetpair-verify.npz)
