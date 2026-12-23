@@ -568,6 +568,9 @@ ROUNDS = (
     ("memodaywaves", ("policy", "score", "verify")),
     ("memodaywaitproof", ("paths", "schedule", "verify")),
     ("memodayearlywave", ("policy", "verify")),
+    ("memodayreflect", ("data", "train", "fit", "qwen", "policy", "score", "verify")),
+    ("memodaywal", ("data", "policy", "score", "verify")),
+    ("memodaybeliefline", ("data", "policy", "qwen", "actions", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -953,6 +956,9 @@ CAPTURES = {
     9099,
     9103,
     9106,
+    9118,
+    9120,
+    9130,
 }
 
 
