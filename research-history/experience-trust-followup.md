@@ -65675,3 +65675,95 @@ R9213의 규정별 한도를 쓰려면 다른 출처를 믿었을 때의 결정�
 - CPU 4스레드에서 R9209의 17층 어텐션 직후 상태 x와 a,b를 이미 보유했다고 가정한다. 32개 규정의 한영 8쌍을 규정별로 묶는다. 첫 기관만, 반대 기관만, 두 기관을 한 묶음으로 판독하는 경우를 내부·선택한 평균 직접에 각각 적용한다. 실제 동결 Qwen의 17층 정규화와 MLP 및 잔차, 출처 선택과 학습한 판독기를 사용한다. 직접은 선택한 평균을 즉시 판독한다. 두 경로 모두 개별 경험을 조인한 같은 관계를 미리 보유한다. 토큰화·이전 층·보고 평균 계산·파일 로드는 제외한다. 두 기관 동시 경로와 반대 기관만 추가하는 경로는 두 판정의 비교와 한도 생성까지 포함한다.
 - 여섯 방식을 모두 예열한 뒤 시드 921701로 순서를 돌려 24회씩 실행한다. 판정은 512건 모두 R9210과 일치하고 한도도 R9213과 일치해야 한다. 경과·CPU 시간, 중앙값과 p95 및 상태 바이트를 공개한다. 시간은 최종 단계만의 비용이다.
 - 기본 비교는 이미 첫 기관의 답이 있는 상태에서 반대 판정을 추가하는 시간의 중앙값과 항상 아홉 곳 묶음 대비 추가 결정표 구성 시간의 중앙값 차이(음수면 0)를 더한다. 이를 R9215의 상황당 평균 조회 시간 절감으로 나눠 올림한다. 분모가 0 이하면 회수 불가다. 같은 한 이력의 세 주 평가 상황 192건 내에 회수하고 R9215의 해당 기준도 통과해야 이 가정에서 비용상 유리하다고 본다. 기존 한도 대비도 별도 계산한다. 이력이나 보고가 먼저 바뀌면 회수 조건이 달라진다. 이미 두 기관의 답을 계산하는 상황은 반대 판정의 추가 비용을 분리해 해석한다.
+
+### R9206 새 박물관과 녹음실 규정으로 한영 보고를 묶었다
+
+두 분야 각 16개 규정에 질문과 보고 총 320문구를 만들었다. 이전 훈련과 시험 문구와의 완전 중복을 배제했다. 영한 각각 규정별로 두 출처의 정답이 00·01·10·11이 한 번씩 나오게 했다. 두 기관의 개별 경험을 두 단계로 연결하고 16개 규정의 결과를 오염시켰다가 복원한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspan_data.py) · [실험 정보](../research/results/rtm-autoresearch-9206-prefix-repair-memodayspan-data.json) · [원본 배열](../research/results/rtm-autoresearch-9206-prefix-repair-memodayspan-data.npz)
+
+### R9207 이전 훈련 보고 구간의 평균을 질문 끝에서 선택했다
+
+동결 Qwen3.5-0.8B-Base 17층 어텐션 직후 출처에 따른 구간 평균을 더하고 같은 층의 MLP와 잔차를 거친다. 훈련에서 첫 묶음의 두 부호에 대한 전체 호출과 마지막 토큰 재실행 오차는 최대 0.000000477 이하였다. 미수정 토큰은 동일했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspan_train.py) · [실험 정보](../research/results/rtm-autoresearch-9207-prefix-repair-memodayspan-train.json) · [원본 배열](../research/results/rtm-autoresearch-9207-prefix-repair-memodayspan-train.npz)
+
+### R9208 내부 쓰기와 직접 비교에 쓸 언어별 계수를 고정했다
+
+두 출처에서 같은 판독기를 쓰는 경우 한 보고 쌍의 총 가중치를 1로 둔다. 16층과 17층의 원래 상태를 쓰는 직접 판독은 출처별 계수를 학습한다. 선택한 보고, 질문과 보고를 이어 붙인 벡터, 수정한 입력, 후단 변환도 각각 훈련했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspan_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9208-prefix-repair-memodayspan-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9208-prefix-repair-memodayspan-fit.npz)
+
+### R9209 실제 모델 진입점과 축약 실행 및 비활성 일반 질문을 검증했다
+
+평가 32개 묶음에서 수정 전 마지막 토큰 출력의 재실행 오차는 0이었다. 첫 묶음에서 쓰기를 켠 두 부호의 최대 오차는 0.000000477 이하였고 다른 위치는 그대로였다. 일반 입력 24개에서 미지정 경로의 전체 다음 토큰 점수 오차는 0이었다. 진단 실행에서 A와 B 모두를 읽은 시간은 단일 경로의 속도로 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspan_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9209-prefix-repair-memodayspan-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9209-prefix-repair-memodayspan-qwen.npz)
+
+### R9210 여덟 경로에서 정상 오염 정정의 점수와 결정을 남겼다
+
+출처별 두 경험을 조인한 결과를 사용했다. 16개 규정의 잘못된 증거에서 내부 판정이 84건 바뀌었고 근거가 정정되면 모든 점수가 복원됐다. 제거 경로는 동일한 내부 판독기를 쓰고 입력의 쓰기만 생략했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspan_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9210-prefix-repair-memodayspan-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9210-prefix-repair-memodayspan-policy.npz)
+
+### R9211 내부 쓰기는 제거보다 101건 더 맞히고 질문과 보고를 이어 붙인 방식보다 32건 덜 맞혔다
+
+내부 367건, 제거 266건, 질문과 보고를 이어 붙인 직접 399건이다. 각 차이의 95% 짝 구간은 각각 +81∼+120건과 −45∼−21건이다. 수정한 입력을 MLP 이전에 즉시 판독하면 379건이다. 오염 중 내부 정답은 347건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspan_score.py) · [실험 정보](../research/results/rtm-autoresearch-9211-prefix-repair-memodayspan-score.json) · [원본 배열](../research/results/rtm-autoresearch-9211-prefix-repair-memodayspan-score.npz)
+
+### R9212 영향은 확인됐고 충돌 처리와 고유 이득은 기준 미달이었다
+
+새 문구의 배치와 두 경험의 조인, 18개 언어별 적합식, 8개 경로와 재표집을 별도 검산했다. 출처가 충돌한 128쌍 중 다른 답을 낸 경우는 58쌍, 양쪽 정답은 48쌍이다. 64쌍과 80쌍이라는 기준을 넘지 못했다. 서로 다른 보고와 질문을 하나의 벡터로 줄이면서 생긴 손실과 MLP 이후 손실을 분리할 필요가 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspan_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9212-prefix-repair-memodayspan-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9212-prefix-repair-memodayspan-verify.npz)
+
+### R9213 추가 관측으로 달라질 수 있는 결정 수를 정답 없이 셌다
+
+영향을 받을 수 있는 최대 결정 수는 내부 판독 174건, 보고 평균 직접 188건이다. 새 이력 64개에서 업무 순서를 추론하고 자주 쓰는 네 곳의 수요를 아홉 배로 설정했다. 추가 확인 한도에 실제 정답을 사용하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspancap_data.py) · [실험 정보](../research/results/rtm-autoresearch-9213-prefix-repair-memodayspancap-data.json) · [원본 배열](../research/results/rtm-autoresearch-9213-prefix-repair-memodayspancap-data.npz)
+
+### R9214 새 상황 16384개마다 다섯 정책으로 SQLite를 독립 조회했다
+
+첫 여덟 곳의 실제 회신을 사용하고, 미리 묶기 어려운 아홉 번째 후보를 생략할 때 모형에서 기대하는 손실 상한의 합을 1 이내로 제한했다. 주 평가 12,288건과 두 곳 예외 4,096건을 분리했다. 시간은 위치 선택·조회·출처 반환에 한정한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspancap_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9214-prefix-repair-memodayspancap-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9214-prefix-repair-memodayspancap-measure.npz)
+
+### R9215 내부 판정 수 한도에서 조회 시간이 5.81퍼센트 줄었다
+
+매번 아홉 곳을 묶어 확인할 때 대비 내부는 SQL 호출 8.56%, 경과 5.81%, CPU 5.79% 감소했다. 512건당 가중 정답 손실은 0.167건이다. 평균 직접은 8.52%, 5.93%, 5.89% 감소하고 0.182건을 잃었다. 기존 한도 대비 SQL 절감률은 각각 2.01%와 1.97%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspancap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9215-prefix-repair-memodayspancap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9215-prefix-repair-memodayspancap-score.npz)
+
+### R9216 모형 기댓값의 한도가 실제 이력 하나마다 보장되지는 않았다
+
+두 방식 모두 관측 단계의 기준을 통과했다. 그러나 각 방식에서 이력 64개 중 3개는 실제 평균 정답 손실이 1건을 넘었다. 최대 손실은 내부 1.875건과 평균 직접 1.406건이다. 모든 조회 위치와 응답, 규정별 상한, 실제 변화에 따른 기관 교환과 구간을 독립 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspancap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9216-prefix-repair-memodayspancap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9216-prefix-repair-memodayspancap-verify.npz)
+
+### R9217 두 번째 출처의 판정을 준비하는 마지막 단계만 별도 측정했다
+
+17층 어텐션을 거친 상태를 보유한 조건이다. 규정별 8쌍을 묶어 첫 기관, 반대 기관과 한도 생성, 두 기관 동시와 한도 생성을 각각 내부와 평균 직접에서 24회 측정했다. 내부는 실제 Qwen 17층 정규화·MLP·잔차와 선형 판독을 거쳤다. 앞선 층과 구간 평균 계산은 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspanfee_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9217-prefix-repair-memodayspanfee-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9217-prefix-repair-memodayspanfee-measure.npz)
+
+### R9218 반대쪽을 별도로 계산한 비용은 한 이력의 192회 안에 회수되지 않았다
+
+첫 기관의 답이 있는 상태에서 반대 기관 256개 판정과 한도를 추가하는 중앙값은 내부 94.411ms, 평균 직접 3.597ms다. 매번 아홉 곳을 확인할 때와 비교하면 각각 27,912회와 1,042회에서 추가 준비비를 회수한다. 기존 한도 대비로는 134,619회와 4,665회다. 두 기관이 동시에 필요한 경우에는 이 비용 가정을 적용하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspanfee_score.py) · [실험 정보](../research/results/rtm-autoresearch-9218-prefix-repair-memodayspanfee-score.json) · [원본 배열](../research/results/rtm-autoresearch-9218-prefix-repair-memodayspanfee-score.npz)
+
+### R9219 두 출처를 계산하는 여섯 방식과 회수 조건을 검산했다
+
+분리 및 동시 실행의 판정과 한도는 모두 원본과 일치했다. 보관한 입력의 크기, 시간 순서와 분위수, 최소 회수 횟수의 부등식을 확인했다. 한 기관을 위해 반대쪽 결과를 따로 만드는 제안은 채택하지 않는다. 조회 감소만으로 전체 자원 이득을 추론할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspanfee_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9219-prefix-repair-memodayspanfee-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9219-prefix-repair-memodayspanfee-verify.npz)
+
+### R9220∼9222 사전 등록 · 가장 높은 정답을 낸 결합 판독 경로도 같은 시점부터 잰다
+
+R9217에서는 350건을 맞힌 평균 단독을 썼다. 399건을 맞힌 결합 판독기의 시간은 측정하지 않았다. 결합 판독은 두 벡터를 그대로 사용해 17층 MLP를 생략할 수 있으므로, 같은 위치에서 시작하면 내부보다 빠르고 정답도 많을 것으로 예상한다. 이미 본 정확도 패널에서 하는 비용 비교다.
+
+- Qwen3.5-0.8B-Base와 훈련 계수를 그대로 둔다. Apple M4 CPU 4스레드, 32개 규정의 각 8쌍으로 묶은 질문과 두 보고의 요약에서 시작한다. 기관마다 별도 호출하며 정상·오염·복원 3회 모두 같은 조건에서 측정한다. 매 단계 첫 작업은 두 경험을 다시 조인하는 것이다. 내부와 쓰기 제거는 정규화와 실제 17층 MLP·잔차까지 포함한다. 비교 경로는 선택한 보고 평균 단독, 질문과 보고를 이어 붙인 직접 판독, 같은 계수를 미리 정리한 결합 판독, 수정한 MLP 입력을 직접 읽는 경우다. 여섯 방식의 예열 후 24회씩 시드 922001로 순서를 돌려 잰다.
+- 계수를 정리한 결합 방식은 표준화와 절편을 접고 두 부분의 내적을 더해 연결 벡터 생성을 생략한다. 한 번의 준비 시간도 기록한다. 매 요청의 정답과 점수를 R9210과 비교한다. 모든 조합에서 결정 불일치 0건, 점수 최대 절대 오차 0.0001 이하와 정정 후 점수 복원을 요구한다. 정상·오염·정정 세 단계 총시간의 24회 중앙값에서 기본 결합 판독보다 10% 이상 절감하고 24개 회차를 짝 재표집한 95% 구간 하한이 양수여야 계수 정리의 시간 이득을 인정한다. 시드 922101, 4,096회다.
+- 단계별 경과·CPU·p95, 처리된 정답 수와 마지막 단계 초당 정답, 판독기 가중치와 유지하는 입력 텐서를 구분한다. 공통 전처리, 17층 어텐션까지의 계산, 입력 요약과 모델 로드는 제외한다. 추가로 공통 시간 C가 걸린다고 할 때 같은 정확도와 시간을 보존하는지, 더 빠르고 정확한 경로가 어떤 C ≥ 0에서도 초당 정답 순위를 유지하는지 조건부로 확인한다. 전체 응답 배속으로 해석하지 않는다.

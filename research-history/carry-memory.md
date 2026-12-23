@@ -17224,6 +17224,62 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9205-관측-결과와-실제-변화를-나눠-뒤바뀐-기관의-정답-수를-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R9206 새 박물관과 녹음실 규정으로 한영 보고를 묶었다
+
+[실험 기록](experience-trust-followup.md#r9206-새-박물관과-녹음실-규정으로-한영-보고를-묶었다)에서 입력과 검증 범위를 확인한다.
+
+## R9207 이전 훈련 보고 구간의 평균을 질문 끝에서 선택했다
+
+[실험 기록](experience-trust-followup.md#r9207-이전-훈련-보고-구간의-평균을-질문-끝에서-선택했다)에서 입력과 검증 범위를 확인한다.
+
+## R9208 내부 쓰기와 직접 비교에 쓸 언어별 계수를 고정했다
+
+[실험 기록](experience-trust-followup.md#r9208-내부-쓰기와-직접-비교에-쓸-언어별-계수를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9209 실제 모델 진입점과 축약 실행 및 비활성 일반 질문을 검증했다
+
+[실험 기록](experience-trust-followup.md#r9209-실제-모델-진입점과-축약-실행-및-비활성-일반-질문을-검증했다)에서 입력과 검증 범위를 확인한다.
+
+## R9210 여덟 경로에서 정상 오염 정정의 점수와 결정을 남겼다
+
+[실험 기록](experience-trust-followup.md#r9210-여덟-경로에서-정상-오염-정정의-점수와-결정을-남겼다)에서 입력과 검증 범위를 확인한다.
+
+## R9211 내부 쓰기는 제거보다 101건 더 맞히고 질문과 보고를 이어 붙인 방식보다 32건 덜 맞혔다
+
+[실험 기록](experience-trust-followup.md#r9211-내부-쓰기는-제거보다-101건-더-맞히고-질문과-보고를-이어-붙인-방식보다-32건-덜-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R9212 영향은 확인됐고 충돌 처리와 고유 이득은 기준 미달이었다
+
+[실험 기록](experience-trust-followup.md#r9212-영향은-확인됐고-충돌-처리와-고유-이득은-기준-미달이었다)에서 입력과 검증 범위를 확인한다.
+
+## R9213 추가 관측으로 달라질 수 있는 결정 수를 정답 없이 셌다
+
+[실험 기록](experience-trust-followup.md#r9213-추가-관측으로-달라질-수-있는-결정-수를-정답-없이-셌다)에서 입력과 검증 범위를 확인한다.
+
+## R9214 새 상황 16384개마다 다섯 정책으로 SQLite를 독립 조회했다
+
+[실험 기록](experience-trust-followup.md#r9214-새-상황-16384개마다-다섯-정책으로-sqlite를-독립-조회했다)에서 입력과 검증 범위를 확인한다.
+
+## R9215 내부 판정 수 한도에서 조회 시간이 5.81퍼센트 줄었다
+
+[실험 기록](experience-trust-followup.md#r9215-내부-판정-수-한도에서-조회-시간이-581퍼센트-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R9216 모형 기댓값의 한도가 실제 이력 하나마다 보장되지는 않았다
+
+[실험 기록](experience-trust-followup.md#r9216-모형-기댓값의-한도가-실제-이력-하나마다-보장되지는-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R9217 두 번째 출처의 판정을 준비하는 마지막 단계만 별도 측정했다
+
+[실험 기록](experience-trust-followup.md#r9217-두-번째-출처의-판정을-준비하는-마지막-단계만-별도-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9218 반대쪽을 별도로 계산한 비용은 한 이력의 192회 안에 회수되지 않았다
+
+[실험 기록](experience-trust-followup.md#r9218-반대쪽을-별도로-계산한-비용은-한-이력의-192회-안에-회수되지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R9219 두 출처를 계산하는 여섯 방식과 회수 조건을 검산했다
+
+[실험 기록](experience-trust-followup.md#r9219-두-출처를-계산하는-여섯-방식과-회수-조건을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21825,6 +21881,20 @@ python research/evaluations/rtm_repair_memodaycontrastread_fit.py
 python research/evaluations/rtm_repair_memodaycontrastread_policy.py
 python research/evaluations/rtm_repair_memodaycontrastread_score.py
 python research/evaluations/rtm_repair_memodaycontrastread_verify.py
+python research/evaluations/rtm_repair_memodayspan_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayspan_train.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayspan_fit.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayspan_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayspan_policy.py
+python research/evaluations/rtm_repair_memodayspan_score.py
+python research/evaluations/rtm_repair_memodayspan_verify.py
+python research/evaluations/rtm_repair_memodayspancap_data.py
+# python research/evaluations/rtm_repair_memodayspancap_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayspancap_score.py
+python research/evaluations/rtm_repair_memodayspancap_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayspanfee_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayspanfee_score.py
+python research/evaluations/rtm_repair_memodayspanfee_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
