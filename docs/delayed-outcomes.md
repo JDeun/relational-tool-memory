@@ -83,15 +83,36 @@ R8458~8463에서 두 진단과 이미 도착한 과거 결과로 전환 가능�
 
 [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/1c0c47725de809e0db5501c85476ca169824330b) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/e074fbbe8783eeb3540674b6df9009090212152a) · [실험 기록](../research-history/experience-trust-followup.md#r8464-빈번한-전환을-겪는-훈련-흐름과-별개-시험-흐름을-고정했다) · [전체 점수](../research/results/rtm-autoresearch-8468-prefix-repair-memodaytune-score.npz)
 
+## 변화의 근거가 약하면 경험을 보호한다
+
+방금 학습한 가중치를 고정하고 다시 새 주문 8,192건을 시험했다. 이전 수식의 약화율을 s, 학습한 비율을 u로 두고 최종 약화율을 아래와 같이 제한했다.
+
+$$b=s+(1-s)\min(1,3s)u$$
+
+두 입력이 0~1 사이이면 s≤b≤1이다. s가 0이면 기억을 전부 보존하며, 학습된 값이 추가로 줄일 수 있는 몫은 최대 3s다. 이 수식은 사람이 설계했다. 같은 수식에 u=1/3을 대입해 학습한 비율이 필요한지 확인했다.
+
+| 같은 시험의 내부 판독 | Qwen | Gemma |
+|---|---:|---:|
+| 학습한 비율만 적용 | 94.840% | 94.767% |
+| 기억 유지 | 95.121% | 95.076% |
+| 기존 수식 s | 95.186% | 95.113% |
+| 제한 수식에 비율 1/3 고정 | 95.166% | 95.117% |
+| 제한 수식에 학습한 비율 사용 | 95.146% | 95.117% |
+| 비교용 직접 계산, 기존 훈련 확률 가정 | 96.387% | 96.387% |
+
+제한 전과 비교하면 전체에서 +0.305%p(95% 구간 0.155~0.456)와 +0.350%p(0.175~0.513)였다. 안정기에는 기억을 약 3%만 줄여 정확도 손실 하한 기준을 통과했다. **학습한 비율은 1/3로 고정한 경우보다 낫다는 증거가 없었다.** 전환 뒤 네 주문에서 기억 유지보다 0.379·0.335%p 개선돼 목표 0.5%p에도 못 미쳤다. 반영 비중의 조절만으로 해결하기 어려운 사례에 추가 확인을 배정하는 실험으로 이어진다.
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/781fa04e5be46ae78c0b1f9d644178158bf277c0) · [예측 고정](https://github.com/JDeun/relational-tool-memory/commit/d88ce480f4ac8fcfb95e69e4a59951668b7137a5) · [실험 기록](../research-history/experience-trust-followup.md#r8470-변화-근거가-약할-때-기존-경험을-보호하는-실험을-고정했다) · [전체 점수](../research/results/rtm-autoresearch-8474-prefix-repair-memodaycap-score.npz)
+
 ## 확인과 재현
 
 - [R8446~8451 기록](../research-history/experience-trust-followup.md#r8446-한-주문-늦게-결과가-돌아오는-독립-흐름을-만들었다) · [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/1b2e615b957896cbd0822d1c1656795bf5426bbe) · [채점 전 예측](https://github.com/JDeun/relational-tool-memory/commit/2ee2e138d86d3aa3ccb0963448554daa97e8bbc8) · [점수](../research/results/rtm-autoresearch-8450-prefix-repair-memodayflow-score.npz)
 - [R8452~8457 기록](../research-history/experience-trust-followup.md#r8452-고정된-네-가지-과거-기록-조건과-새-주문-흐름) · [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/005e928f3ad3afbc1da4ec62779ca3c4770d27bf) · [채점 전 예측](https://github.com/JDeun/relational-tool-memory/commit/2684bf0c2806be048a09719dcec4a09b6a614c5a) · [점수](../research/results/rtm-autoresearch-8456-prefix-repair-memodayblind-score.npz)
 
-GB10에서 저장한 출력 여덟 쌍을 검증하고 다른 열여섯 단계를 재계산한다.
+GB10에서 저장한 출력 열 쌍을 검증하고 다른 스무 단계를 재계산한다.
 
 ```sh
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
-python research/evaluations/rtm_repair_reproduce.py --jobs 3 --first 8446 --last 8469
+python research/evaluations/rtm_repair_reproduce.py --jobs 3 --first 8446 --last 8475
 python research/evaluations/rtm_repair_memodayalarm_diagnose.py
 ```

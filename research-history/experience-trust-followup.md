@@ -59745,3 +59745,15 @@ R8454와 R8466을 고정했다. 같은 이력에 대한 실모델 표본과 정�
 모델별로 동일한 관측과 전환 신호를 사용했다. 모든 예측은 전환 구간과 정답 복원 전에 고정했다. 고정 비중과의 차이는 변화에 대한 적응 및 내부 고유 이득과 별도로 판정한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycap_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8473-prefix-repair-memodaycap-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8473-prefix-repair-memodaycap-policy.npz)
+
+### R8474 약화에 상한을 두자 안정기 손실은 줄었지만 고정 비중을 넘지 못했다
+
+전환 뒤 네 주문 1,494건에서 기존 기억 유지보다 Qwen +0.379%p[0.116, 0.675], Gemma +0.335%p[0.099, 0.607]다. 사전 목표 0.5%p에 미달이다. 안정기 6,226건에서 −0.059%p[−0.137, 0.011], −0.032%p[−0.101, 0.037]로 허용 하한 −0.2%p를 통과했다. 전체에서 제한 전 학습 대비 +0.305%p와 +0.350%p였으나 같은 상한에서 1/3을 고정하면 차이는 −0.020%p와 0이다. 전체 95.146·95.117%이며 기존 훈련 법칙 직접 계산은 공통 96.387%였다. 적응·학습한 비중의 추가 이득·내부 고유 이득 모두 두 모델에서 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycap_score.py) · [실험 정보](../research/results/rtm-autoresearch-8474-prefix-repair-memodaycap-score.json) · [원본 배열](../research/results/rtm-autoresearch-8474-prefix-repair-memodaycap-score.npz)
+
+### R8475 안정기 평균 약화율이 두 모델 모두 약 3%가 됐다
+
+같은 시험에서 제한 전 학습은 안정기에도 32.6·35.9%를 줄였다. 제한 뒤 전환 직후에는 19.9·19.4%, 안정기에는 두 모델 모두 3.0%다. 근거가 없는 상태에서 무조건 과거를 약하게 읽는 문제는 줄였다. 기억 반영량 조절만으로 부족해 다음은 추가 확인 대상을 비교한다. 순환 상태 최대 오차는 0.001075 미만, 판독 코드 0.000003 미만이다. 2,618건의 일수를 바꿨다가 바로잡아 다시 계산하자 원래 선택이 모두 돌아왔다. 강제 활성화한 일반 문장의 최상위 토큰은 Qwen 43~73건, Gemma 6~7건 바뀌었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8475-prefix-repair-memodaycap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8475-prefix-repair-memodaycap-verify.npz)
