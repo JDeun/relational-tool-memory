@@ -11,9 +11,9 @@ from rtm_prefix_cache import inspect, tensors
 from rtm_repair_memodaypair_run import clock
 
 
-def prefills(tok, i, choice, arms):
-    blank, donors, dest = text.prefix(tok, i)
-    explicit = [text.prefix(tok, i, b)[0] for b in range(2)]
+def prefills(tok, i, choice, arms, prompts=text):
+    blank, donors, dest = prompts.prefix(tok, i)
+    explicit = [prompts.prefix(tok, i, b)[0] for b in range(2)]
     if any(
         v[:-1] != blank[:-1] or v[-1] != blank[donors[b]]
         for b, v in enumerate(explicit)
@@ -104,8 +104,8 @@ def ask(tail, cache, ids, device):
 
 
 @torch.no_grad()
-def trial(name, tail, tok, i, choice, pairs, device, arms):
-    lines, writes, dest = prefills(tok, i, choice, arms)
+def trial(name, tail, tok, i, choice, pairs, device, arms, prompts=text):
+    lines, writes, dest = prefills(tok, i, choice, arms, prompts)
     tokens = torch.tensor(lines, device=device)
     start = clock(device)
     cache = prefill(tail.net, tokens, writes, dest)
@@ -113,8 +113,8 @@ def trial(name, tail, tok, i, choice, pairs, device, arms):
     if cache.get_seq_length() != len(lines[0]):
         raise ValueError("Unconsumed prefix")
     # Only after prefilling do future offers get encoded.
-    questions = [text.suffix(tok, i, j, pair) for j, pair in enumerate(pairs)]
-    arithmetic, label = text.general(tok, i)
+    questions = [prompts.suffix(tok, i, j, pair) for j, pair in enumerate(pairs)]
+    arithmetic, label = prompts.general(tok, i)
     questions.append(arithmetic)
     extra = {}
     if len(arms) == 7:

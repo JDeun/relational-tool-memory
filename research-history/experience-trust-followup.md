@@ -61931,3 +61931,15 @@ Qwen은 188건에서 244건, Gemma는 188건에서 236건으로 개선했다. �
 두 모델과 명시적 기호 대조, 기억 끔, 선택한 출처로 구조화된 번호를 직접 꺼내는 방식에 같은 관측을 준다. 0부터 1번 블록 입력 복사와 캐시 복제, 반대 근거, 올바른 근거로 다시 구축하는 대조를 유지한다. 뒤집힌 분기와 원복 분기 사이에서도 같은 차이를 적용한다. 산수는 두 분기의 점수를 평균해 고른다. 일반 질의 구분은 주어진다. 문형당 첫 정책에서 두 출처 복사 쌍, 두 명시적 기호 쌍, 기억을 끈 단일 입력의 준비와 캐시 복제 및 5회 후속 비용을 따로 잰다.
 
 두 후보의 복사 차이는 두 모델 모두에서 원래 복사보다 지시 일치와 양쪽 동시 성공을 각각 5%p 이상 개선하고 실제 정답을 줄이지 않아야 한다. 출처별 90%, 양쪽 동시 80%, 정책 전체 60%, 같은 명시적 차이보다 2%p 이내 하락, 해당 상태 원복 후 선택 256개 복원, 산수는 기억 끔 대비 2%p 이내 하락을 요구한다. 문형 재표집은 R8751과 동일하다. 출처 선택 개선은 변경 또는 불일치 우선이 같은 24회 예산에서 두 대조 모두보다 올바른 출처 수를 늘려야 한다. 전달 개선과 직접 계산 우위는 구분한다. 직접과의 비용·성능 우위는 같은 정보에서 정답 증가와 시간 비증가를 동시에 요구한다. 출처는 이미 인덱스이므로 그 직접 대조를 이기지 못할 것으로 예상한다.
+
+### R8753 버전 변경이 있는 보관함 예약의 세 가지 확인 정책
+
+정책당 과거 기록 두 건, 여덟 정책당 세 번의 구별 주문을 각 선별 방식에 허용했다. 같은 정책의 개입은 같은 응답을 받는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransfer_data.py) · [실험 정보](../research/results/rtm-autoresearch-8753-prefix-repair-memodaytransfer-data.json) · [원본 배열](../research/results/rtm-autoresearch-8753-prefix-repair-memodaytransfer-data.npz)
+
+### R8754 새 주문의 정답을 보기 전 버전과 이력으로 출처 선택
+
+변경 또는 불일치 우선을 주 방식으로 고정했다. 다른 방식은 같은 두 출처에 대한 후속 점수를 공유한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransfer_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8754-prefix-repair-memodaytransfer-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8754-prefix-repair-memodaytransfer-extra.npz)

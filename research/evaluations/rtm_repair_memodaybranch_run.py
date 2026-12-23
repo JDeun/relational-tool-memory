@@ -57,18 +57,29 @@ def collect(name, tail, tok, obs, ep, device):
     }
 
 
-def run(name, path, root, out, device="cuda"):
+def run(
+    name,
+    path,
+    root,
+    out,
+    device="cuda",
+    *,
+    study=data,
+    base=8743,
+    capture=collect,
+    layout=None,
+):
     start = clock(device)
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
-    i = data.MODELS.index(name)
-    n = 8745 + i
-    dest = out / data.file(n, name).name
+    i = study.MODELS.index(name)
+    n = base + 2 + i
+    dest = out / study.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
     obs, ep = [
-        data.io.load(root / data.file(k, label).name, data.PINS[k])
-        for k, label in ((8743, "data"), (8744, "extra"))
+        study.io.load(root / study.file(k, label).name, study.PINS[k])
+        for k, label in ((base, "data"), (base + 1, "extra"))
     ]
     net, tok, rev, mapped = checkpoint.reader(name, path, out)
     if (
@@ -80,17 +91,17 @@ def run(name, path, root, out, device="cuda"):
     net.to(device)
     tail = make_tail(net, tok)
     versions = [t._version for t in net.parameters()]
-    raw = collect(name, tail, tok, obs, ep, device)
+    raw = capture(name, tail, tok, obs, ep, device)
     if versions != [t._version for t in net.parameters()] or not all(
         np.isfinite(x).all() for x in raw.values()
     ):
         raise ValueError("Changed checkpoint or nonfinite measurement")
-    data.io.save(
+    study.io.save(
         dest,
         {
             "run": n,
-            "registration": data.REG,
-            "sources": [data.PINS[8743], data.PINS[8744]],
+            "registration": study.REG,
+            "sources": [study.PINS[base], study.PINS[base + 1]],
             "name": name,
             "device": device,
             "hardware": torch.cuda.get_device_name() if device == "cuda" else "CPU",
@@ -98,10 +109,11 @@ def run(name, path, root, out, device="cuda"):
             "mapped": mapped,
             "torch": str(torch.__version__),
             "seconds": clock(device) - start,
-            "arms": data.ARMS,
+            "arms": study.ARMS,
             "block": 1,
             "ids": tail.ids.tolist(),
-            "layout": "Policy by arm by four unseen orders and arithmetic by eight dates. Timing in ms: prefill then copy/read per suffix. Singles are chosen, explicit, off. Aggregate energy includes diagnostics.",
+            "layout": layout
+            or "Policy by arm by four unseen orders and arithmetic by eight dates. Timing in ms: prefill then copy/read per suffix. Singles are chosen, explicit, off. Aggregate energy includes diagnostics.",
         },
         raw,
     )
