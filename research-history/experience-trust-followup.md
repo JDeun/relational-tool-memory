@@ -61379,3 +61379,9 @@ GB10에서 백본별로 첫 초기값 256건을 8건 묶음으로 순환해 네 
 과거 주문 8,192건과 별도 현재 조회, 훈련용 정답 및 날짜 기록 벡터를 고정했다. 현재 시험 정답은 백본에 전달하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaysubject_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8682-prefix-repair-memodaysubject-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8682-prefix-repair-memodaysubject-extra.npz)
+
+### R8680 계산 순서, 공개 범위 및 선택 검산 통과
+
+미래 기록을 뒤집은 64개 절단점에서 아직 도착하지 않은 정보가 이전 선택을 바꾸지 않았다. 조건별 도착한 감사 7,936건과 추가 조회 16,384건, 전 방식 최종 날짜와 구간을 대조했다. 사후확률 절대 오차는 최대 1.12×10⁻¹⁵ 이하였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylag_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8680-prefix-repair-memodaylag-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8680-prefix-repair-memodaylag-verify.npz)
