@@ -61623,3 +61623,9 @@ R8711의 공통 오류에서는 관계 모순이 한 번도 일어나지 않았�
 다른 계정 31개의 관측을 집계한다. 확인할 계정의 관측은 이 집계에서 빼고 추가 조회 여부는 기존과 같은 예산으로 결정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycoflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8713-prefix-repair-memodaycoflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8713-prefix-repair-memodaycoflip-policy.npz)
+
+### R8714 원본은 유지하고 쌍의 방향만 임시 수정
+
+기존 방식과 항상 함께 수정하는 두 대조, 조건부로 수정하는 방식은 동일한 A 응답을 공유한다. 원본 B를 보존하고 해당 예측에 쓰는 방향만 조건부로 반전했다. 각 경로의 다음 날짜를 정답과 결합하기 전에 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycoflip_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8714-prefix-repair-memodaycoflip-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8714-prefix-repair-memodaycoflip-observe.npz)
