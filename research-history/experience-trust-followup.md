@@ -62053,6 +62053,36 @@ R8753의 한영 보관함 과제와 출처 변경·오류 확률, 변경 또는 
 
 [계산 코드](../research/evaluations/rtm_repair_memodayserve_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8764-prefix-repair-memodayserve-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8764-prefix-repair-memodayserve-extra.npz)
 
+### R8765 Qwen 단건과 네 건 동시 처리 계측
+
+GB10에서 각 방식 예열 후 한 문형씩 순서를 바꿨다. 실제 토큰화부터 CPU 번호 반환까지 측정하고 GPU 에너지는 여덟 정책 단위로 읽었다. CPU 직접 계산은 정책별 512회 평균이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_run.py) · [실험 정보](../research/results/rtm-autoresearch-8765-prefix-repair-memodayserve-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8765-prefix-repair-memodayserve-qwen.npz)
+
+### R8766 Gemma 단건과 네 건 동시 처리 계측
+
+Qwen 종료 후 같은 정책과 순서로 계측했다. 두 분기는 각각 접두사를 보관한다. 도착한 네 건에 응답할 때 각 캐시 텐서를 네 벌로 확장하고 한 번에 실행한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_run.py) · [실험 정보](../research/results/rtm-autoresearch-8766-prefix-repair-memodayserve-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8766-prefix-repair-memodayserve-gemma.npz)
+
+### R8767 예약별 응답과 자원 계측 고정
+
+두 모델에 대해 단건과 묶음, 직접 및 다섯 모델 조건에서 반환한 번호를 저장된 점수로 복원했다. 입력 토큰과 보관 캐시의 분기 수 비례, 호출 수와 시간 및 할당량의 일관성을 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8767-prefix-repair-memodayserve-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8767-prefix-repair-memodayserve-policy.npz)
+
+### R8768 묶음 읽기는 빨라졌고 최대 추가 할당은 증가
+
+내부 두 출처를 읽어 Qwen은 192/256, Gemma는 216/256건을 맞혔다. 직접 인덱싱은 모두 216건이었다. 예약 네 건이 동시에 있으면 전체 응답 계산 시간은 각각 48.0%, 52.7% 줄었고 정답당 GPU 에너지는 32.6%, 33.1% 줄었다. 추가 최대 할당은 137.68→332.54 MiB, 59.06→130.57 MiB로 늘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_score.py) · [실험 정보](../research/results/rtm-autoresearch-8768-prefix-repair-memodayserve-score.json) · [원본 배열](../research/results/rtm-autoresearch-8768-prefix-repair-memodayserve-score.npz)
+
+### R8769 단건과 묶음의 동등성 및 비용 기준 재검산
+
+대상별 선택과 실제 예약 번호, 64개 정책의 시간과 메모리, 에너지, 처리량과 판정을 재계산했다. 모든 방식의 256개 결정이 두 실행에서 일치했다. 두 모델의 묶음 속도 기준은 통과했고, 메모리 손해 없는 개선과 직접 및 명시 대조 동시 우위는 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayserve_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8769-prefix-repair-memodayserve-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8769-prefix-repair-memodayserve-verify.npz)
+
 ### R8770∼8774 사전 등록 · 조회 비용이 있고 새 응답도 틀릴 때의 신뢰 회복
 
 R8760에서는 오류율을 알고 있었다. 이번에는 48개 독립 흐름마다 8건 묶음 128개를 순서대로 관측한다. 32묶음마다 바뀌는 환경 순서는 흐름마다 섞는다. 버전 변경 표시가 있는 4개 정책의 실제 전환 확률과 조회 오류율 쌍은 (0, 0), (0.5, 0.1), (0.25, 0.35), (0.5, 0.75)다. 나머지 정책은 그대로다. 초기 출처는 각각 독립 공정 추첨이다. 과거 영수증 두 장은 각각 독립적으로 20% 확률로 틀린다. 조회 시 출처를 구분하는 주문을 SQLite에 넣어 새로운 번호를 관측한다. 동일한 정책에서 어떤 방식이든 같은 조회 결과를 얻는다. 난수 877001부터 877048까지 사용한다. 모델이 개입하는 앞선 시험과 별도로 공통 관측 단계만 검증한다.
@@ -62093,36 +62123,6 @@ R8760에서는 오류율을 알고 있었다. 이번에는 48개 독립 흐름�
 
 [계산 코드](../research/evaluations/rtm_repair_memodayadaptive_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8774-prefix-repair-memodayadaptive-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8774-prefix-repair-memodayadaptive-verify.npz)
 
-### R8765 Qwen 단건과 네 건 동시 처리 계측
-
-GB10에서 각 방식 예열 후 한 문형씩 순서를 바꿨다. 실제 토큰화부터 CPU 번호 반환까지 측정하고 GPU 에너지는 여덟 정책 단위로 읽었다. CPU 직접 계산은 정책별 512회 평균이다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayserve_run.py) · [실험 정보](../research/results/rtm-autoresearch-8765-prefix-repair-memodayserve-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8765-prefix-repair-memodayserve-qwen.npz)
-
-### R8766 Gemma 단건과 네 건 동시 처리 계측
-
-Qwen 종료 후 같은 정책과 순서로 계측했다. 두 분기는 각각 접두사를 보관한다. 도착한 네 건에 응답할 때 각 캐시 텐서를 네 벌로 확장하고 한 번에 실행한다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayserve_run.py) · [실험 정보](../research/results/rtm-autoresearch-8766-prefix-repair-memodayserve-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8766-prefix-repair-memodayserve-gemma.npz)
-
-### R8767 예약별 응답과 자원 계측 고정
-
-두 모델에 대해 단건과 묶음, 직접 및 다섯 모델 조건에서 반환한 번호를 저장된 점수로 복원했다. 입력 토큰과 보관 캐시의 분기 수 비례, 호출 수와 시간 및 할당량의 일관성을 검사했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayserve_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8767-prefix-repair-memodayserve-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8767-prefix-repair-memodayserve-policy.npz)
-
-### R8768 묶음 읽기는 빨라졌고 최대 추가 할당은 증가
-
-내부 두 출처를 읽어 Qwen은 192/256, Gemma는 216/256건을 맞혔다. 직접 인덱싱은 모두 216건이었다. 예약 네 건이 동시에 있으면 전체 응답 계산 시간은 각각 48.0%, 52.7% 줄었고 정답당 GPU 에너지는 32.6%, 33.1% 줄었다. 추가 최대 할당은 137.68→332.54 MiB, 59.06→130.57 MiB로 늘었다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayserve_score.py) · [실험 정보](../research/results/rtm-autoresearch-8768-prefix-repair-memodayserve-score.json) · [원본 배열](../research/results/rtm-autoresearch-8768-prefix-repair-memodayserve-score.npz)
-
-### R8769 단건과 묶음의 동등성 및 비용 기준 재검산
-
-대상별 선택과 실제 예약 번호, 64개 정책의 시간과 메모리, 에너지, 처리량과 판정을 재계산했다. 모든 방식의 256개 결정이 두 실행에서 일치했다. 두 모델의 묶음 속도 기준은 통과했고, 메모리 손해 없는 개선과 직접 및 명시 대조 동시 우위는 통과하지 못했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayserve_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8769-prefix-repair-memodayserve-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8769-prefix-repair-memodayserve-verify.npz)
-
 ### R8775∼8777 사전 등록 · 네 건을 모으는 동안 사용자가 기다리는 시간
 
 R8765∼8766의 실제 처리 시간을 고정하고 도착만 바꾸는 사후 모의실험이다. 모델 선택이나 성능 판정을 다시 조정하지 않는다. 정책별 독립된 네 건이 0, d, 2d, 3d ms에 도착한다. d는 0, 5, 10, 15, 20, 25, 30, 40, 60, 80, 120 ms다. 순차 방식은 도착과 직전 응답이 모두 충족될 때 다음 연산을 시작한다. 첫 건만 접두사를 준비하며 나머지 캐시는 유지한다. 묶음 방식은 네 번째 도착 후 접두사를 준비하고 한 번에 답한다. 정책 간 대기열, 미리 준비한 접두사, 부하와 유휴 상태에 따른 시간 변화는 가정하지 않는다.
@@ -62134,3 +62134,15 @@ R8765∼8766의 실제 처리 시간을 고정하고 도착만 바꾸는 사후 
 모형을 새로 실행하지 않았다. 같은 정책에서 순차와 동시 실행의 번호가 모두 같음을 확인하고 첫 응답과 각 후속 응답에 실제로 걸린 시간을 분리했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayarrival_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8775-prefix-repair-memodayarrival-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8775-prefix-repair-memodayarrival-policy.npz)
+
+### R8776 네 건을 모으는 지연과 평균 역전 구간
+
+모든 예약이 동시에 도착하면 내부 두 출처의 평균과 95백분위가 모두 개선됐지만 첫 응답은 늦었다. 평균 응답 시간의 손익분기 도착 간격은 Qwen 18.84 ms, Gemma 25.75 ms였다. 40 ms 간격에서는 순차가 유리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayarrival_score.py) · [실험 정보](../research/results/rtm-autoresearch-8776-prefix-repair-memodayarrival-score.json) · [원본 배열](../research/results/rtm-autoresearch-8776-prefix-repair-memodayarrival-score.npz)
+
+### R8777 도착별 대기 시간과 임계점 검산
+
+각 도착 시각과 남은 서비스 시간을 따로 계산하는 방법으로 11개 간격의 응답과 독립적인 손익분기 계산을 검증했다. 직접 인덱싱에서는 5 ms 이상인 모든 시험 간격에서 순차 평균이 더 짧았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayarrival_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8777-prefix-repair-memodayarrival-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8777-prefix-repair-memodayarrival-verify.npz)

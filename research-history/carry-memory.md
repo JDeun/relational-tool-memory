@@ -15460,26 +15460,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8764-출처-선택과-방식별-실행-순서-고정)에서 입력과 검증 범위를 확인한다.
 
-## R8770 오류율을 가린 48개 흐름
-
-[실험 기록](experience-trust-followup.md#r8770-오류율을-가린-48개-흐름)에서 입력과 검증 범위를 확인한다.
-
-## R8771 네 묶음 뒤 정답을 받는 일곱 방식의 판단 고정
-
-[실험 기록](experience-trust-followup.md#r8771-네-묶음-뒤-정답을-받는-일곱-방식의-판단-고정)에서 입력과 검증 범위를 확인한다.
-
-## R8772 늦게 도착한 확정 출처와 비공개 조회 결과 대조
-
-[실험 기록](experience-trust-followup.md#r8772-늦게-도착한-확정-출처와-비공개-조회-결과-대조)에서 입력과 검증 범위를 확인한다.
-
-## R8773 탐색용 재확인의 비용과 적응 효과
-
-[실험 기록](experience-trust-followup.md#r8773-탐색용-재확인의-비용과-적응-효과)에서 입력과 검증 범위를 확인한다.
-
-## R8774 결정 344064건과 개입 83482회의 시점 검산
-
-[실험 기록](experience-trust-followup.md#r8774-결정-344064건과-개입-83482회의-시점-검산)에서 입력과 검증 범위를 확인한다.
-
 ## R8765 Qwen 단건과 네 건 동시 처리 계측
 
 [실험 기록](experience-trust-followup.md#r8765-qwen-단건과-네-건-동시-처리-계측)에서 입력과 검증 범위를 확인한다.
@@ -15500,9 +15480,37 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8769-단건과-묶음의-동등성-및-비용-기준-재검산)에서 입력과 검증 범위를 확인한다.
 
+## R8770 오류율을 가린 48개 흐름
+
+[실험 기록](experience-trust-followup.md#r8770-오류율을-가린-48개-흐름)에서 입력과 검증 범위를 확인한다.
+
+## R8771 네 묶음 뒤 정답을 받는 일곱 방식의 판단 고정
+
+[실험 기록](experience-trust-followup.md#r8771-네-묶음-뒤-정답을-받는-일곱-방식의-판단-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8772 늦게 도착한 확정 출처와 비공개 조회 결과 대조
+
+[실험 기록](experience-trust-followup.md#r8772-늦게-도착한-확정-출처와-비공개-조회-결과-대조)에서 입력과 검증 범위를 확인한다.
+
+## R8773 탐색용 재확인의 비용과 적응 효과
+
+[실험 기록](experience-trust-followup.md#r8773-탐색용-재확인의-비용과-적응-효과)에서 입력과 검증 범위를 확인한다.
+
+## R8774 결정 344064건과 개입 83482회의 시점 검산
+
+[실험 기록](experience-trust-followup.md#r8774-결정-344064건과-개입-83482회의-시점-검산)에서 입력과 검증 범위를 확인한다.
+
 ## R8775 네 건의 응답이 같았던 방식별 실행 시간 고정
 
 [실험 기록](experience-trust-followup.md#r8775-네-건의-응답이-같았던-방식별-실행-시간-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8776 네 건을 모으는 지연과 평균 역전 구간
+
+[실험 기록](experience-trust-followup.md#r8776-네-건을-모으는-지연과-평균-역전-구간)에서 입력과 검증 범위를 확인한다.
+
+## R8777 도착별 대기 시간과 임계점 검산
+
+[실험 기록](experience-trust-followup.md#r8777-도착별-대기-시간과-임계점-검산)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -19664,17 +19672,19 @@ python research/evaluations/rtm_repair_memodayriskorder_score.py
 python research/evaluations/rtm_repair_memodayriskorder_verify.py
 python research/evaluations/rtm_repair_memodayserve_data.py
 python research/evaluations/rtm_repair_memodayserve_extra.py
-python research/evaluations/rtm_repair_memodayadaptive_data.py
-python research/evaluations/rtm_repair_memodayadaptive_policy.py
-python research/evaluations/rtm_repair_memodayadaptive_observe.py
-python research/evaluations/rtm_repair_memodayadaptive_score.py
-python research/evaluations/rtm_repair_memodayadaptive_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayserve_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYSERVE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayserve_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYSERVE_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodayserve_policy.py
 python research/evaluations/rtm_repair_memodayserve_score.py
 python research/evaluations/rtm_repair_memodayserve_verify.py
+python research/evaluations/rtm_repair_memodayadaptive_data.py
+python research/evaluations/rtm_repair_memodayadaptive_policy.py
+python research/evaluations/rtm_repair_memodayadaptive_observe.py
+python research/evaluations/rtm_repair_memodayadaptive_score.py
+python research/evaluations/rtm_repair_memodayadaptive_verify.py
 python research/evaluations/rtm_repair_memodayarrival_policy.py
+python research/evaluations/rtm_repair_memodayarrival_score.py
+python research/evaluations/rtm_repair_memodayarrival_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
