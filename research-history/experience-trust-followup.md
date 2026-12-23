@@ -59563,3 +59563,15 @@ R8384·8385에서 학습한 내부 기억이 계산한 과거 상품 일수, 관
 주문당 14개 방식을 채점 전에 고정했다. 정적 계산과 과거의 검사만 쓰는 계산, 직전 일수까지 사용한 순방향 필터를 별도로 계산했다. 베이즈 대조는 실제 시험의 전환 및 유지 확률을 알고 있다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayflow_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8449-prefix-repair-memodayflow-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8449-prefix-repair-memodayflow-policy.npz)
+
+### R8450 연속 주문의 기억은 유효, 지연된 정답의 기여는 미확정
+
+128개 독립 흐름 8,192건에서 내부 기억은 Qwen 7,766건(94.80%), Gemma 7,763건(94.76%)을 맞혔다. 매번 초기화할 때보다 +1.94%p[1.44, 2.48]와 +1.83%p[1.33, 2.31], 기존 동결 판독보다 +1.46%p와 +1.70%p로 두 모델 모두 주문 간 적응 기준을 통과했다. 직전 정답을 가리면 차이가 +0.22%p와 +0.04%p, 하루씩 틀리면 +0.11%p와 +0.31%p여서 피드백 기준은 미달이다. 학습 직접 판독은 각각 7,761건과 7,764건, 생성 확률을 아는 순방향 필터는 공통 7,887건(96.28%)이다. 내부 고유 이득은 입증되지 않았다. 해당 필터는 같은 관측에서 이 합성 분포의 기대 정확도를 최대화하므로 이 과제에서 이를 지속적으로 넘기를 기대하기 어렵다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayflow_score.py) · [실험 정보](../research/results/rtm-autoresearch-8450-prefix-repair-memodayflow-score.json) · [원본 배열](../research/results/rtm-autoresearch-8450-prefix-repair-memodayflow-score.npz)
+
+### R8451 전환 직후 낡은 신뢰의 비용과 정정 검산
+
+사전 지정한 처음 4건에는 흐름의 시작이 포함된다. 사후에 실제 상태 전환 직후만 분리한 1,489건에서 내부는 1,356·1,363건, 초기화는 1,380·1,390건을 맞혔다. 상태가 네 주문 이상 유지된 6,237건에서는 내부가 178·169건 더 맞혔다. 정답 오기록으로 바뀐 71·100건은 원래 순서대로 재계산해 모두 복원했다. 앞부분만 계산한 결과와 정정 후 최대 차이는 0, 독립 GRU 재계산 최대 차이는 0.00065 미만이다. 일반 입력 비활성 검사를 통과했지만 강제로 켜면 120건 중 40·1건에서 최상위 토큰이 바뀐다. 일반 능력 전체를 보장하지 않는다. 다음에는 관측 기록과 정답을 학습 때부터 분리한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayflow_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8451-prefix-repair-memodayflow-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8451-prefix-repair-memodayflow-verify.npz)
