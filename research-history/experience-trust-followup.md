@@ -60141,3 +60141,9 @@ R8523은 한쪽 날짜를 계속 고르는 경향이 강했다. 이번에는 요
 [새 문형](../research/evaluations/rtm_repair_memodayanchor_text.py)은 이전 시험과 훈련에 없던 도시 64개를 사용한다. [지역명 처리](../research/evaluations/rtm_repair_memodayanchor_names.py)는 각 요청에 포함된 두 이름만으로 현재 대상과 다른 곳을 찾고 질문을 고정한 채 공지 속 역할을 서로 맞바꾼다. 새 시험 원문은 256개다. 지역명 대신 역할을 넣으면 같은 뜻을 가진 두 배치가 겹쳐 서로 다른 문장은 128개다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayanchor_data.py) · [실험 정보](../research/results/rtm-autoresearch-8525-prefix-repair-memodayanchor-data.json) · [원본 배열](../research/results/rtm-autoresearch-8525-prefix-repair-memodayanchor-data.npz)
+
+### R8526 역할 표시 세 경로에 공통인 조회 기록
+
+새 주문 64개에서 두 번씩 조회했다. 입력 경로가 달라도 같은 공급사표, 기록, 응답과 배송일 후보를 받는다. 시험 주문에서 잘못된 응답 하나가 항상 일반일을 바꾸며 정정하면 두 후보가 모두 복원됨을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchor_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8526-prefix-repair-memodayanchor-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8526-prefix-repair-memodayanchor-extra.npz)
