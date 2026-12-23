@@ -65767,3 +65767,21 @@ R9217에서는 350건을 맞힌 평균 단독을 썼다. 399건을 맞힌 결합
 - Qwen3.5-0.8B-Base와 훈련 계수를 그대로 둔다. Apple M4 CPU 4스레드, 32개 규정의 각 8쌍으로 묶은 질문과 두 보고의 요약에서 시작한다. 기관마다 별도 호출하며 정상·오염·복원 3회 모두 같은 조건에서 측정한다. 매 단계 첫 작업은 두 경험을 다시 조인하는 것이다. 내부와 쓰기 제거는 정규화와 실제 17층 MLP·잔차까지 포함한다. 비교 경로는 선택한 보고 평균 단독, 질문과 보고를 이어 붙인 직접 판독, 같은 계수를 미리 정리한 결합 판독, 수정한 MLP 입력을 직접 읽는 경우다. 여섯 방식의 예열 후 24회씩 시드 922001로 순서를 돌려 잰다.
 - 계수를 정리한 결합 방식은 표준화와 절편을 접고 두 부분의 내적을 더해 연결 벡터 생성을 생략한다. 한 번의 준비 시간도 기록한다. 매 요청의 정답과 점수를 R9210과 비교한다. 모든 조합에서 결정 불일치 0건, 점수 최대 절대 오차 0.0001 이하와 정정 후 점수 복원을 요구한다. 정상·오염·정정 세 단계 총시간의 24회 중앙값에서 기본 결합 판독보다 10% 이상 절감하고 24개 회차를 짝 재표집한 95% 구간 하한이 양수여야 계수 정리의 시간 이득을 인정한다. 시드 922101, 4,096회다.
 - 단계별 경과·CPU·p95, 처리된 정답 수와 마지막 단계 초당 정답, 판독기 가중치와 유지하는 입력 텐서를 구분한다. 공통 전처리, 17층 어텐션까지의 계산, 입력 요약과 모델 로드는 제외한다. 추가로 공통 시간 C가 걸린다고 할 때 같은 정확도와 시간을 보존하는지, 더 빠르고 정확한 경로가 어떤 C ≥ 0에서도 초당 정답 순위를 유지하는지 조건부로 확인한다. 전체 응답 배속으로 해석하지 않는다.
+
+### R9220 가장 높은 정답을 낸 직접 경로와 내부 경로의 마지막 계산을 계측했다
+
+17층 어텐션 직후 저장한 상태에서 시작해 여섯 방식의 정상·오염·복원 각 512개 결정을 24회씩 측정했다. 각 단계에서 경험을 다시 조인했다. 출처별 두 기관을 별도 묶음으로 실행했다. 판독기 표준화와 절편을 미리 합친 경로는 6.963ms의 일회성 준비 시간을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspanmatch_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9220-prefix-repair-memodayspanmatch-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9220-prefix-repair-memodayspanmatch-measure.npz)
+
+### R9221 질문과 보고를 이어 붙인 직접 방식은 더 빠르고 정답도 많았다
+
+세 단계 총시간 중앙값은 내부 533.705ms, 결합 직접 22.505ms, 계수를 정리한 결합 직접 16.200ms다. 해당 단계의 정답 합계는 각각 1,081건과 1,163건과 1,163건이었다. 계수 정리의 경과 시간 절감률은 28.02% [27.58, 28.68]다. 한 차례의 준비 비용까지 합치면 첫 세 단계에서 23.163ms로 기본 결합보다 느렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspanmatch_score.py) · [실험 정보](../research/results/rtm-autoresearch-9221-prefix-repair-memodayspanmatch-score.json) · [원본 배열](../research/results/rtm-autoresearch-9221-prefix-repair-memodayspanmatch-score.npz)
+
+### R9222 동일한 공통 시간이 더해져도 이 판독기의 초당 정답 순위가 유지된다
+
+R9210의 결정과 차이가 없었고 최대 점수 차이는 0.000000294 이하였다. 기준 결합 판독의 시간과 정답 수가 모두 유리하므로 같은 양의 처리 시간을 더해도 초당 정답이 더 높다. 이는 같은 입력 요약과 같은 상위 호출 비용을 가정한다. 정정 후 점수는 모두 복원됐다. 측정값을 모델 전체의 배속으로 사용할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspanmatch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9222-prefix-repair-memodayspanmatch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9222-prefix-repair-memodayspanmatch-verify.npz)

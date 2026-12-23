@@ -17280,6 +17280,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9219-두-출처를-계산하는-여섯-방식과-회수-조건을-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R9220 가장 높은 정답을 낸 직접 경로와 내부 경로의 마지막 계산을 계측했다
+
+[실험 기록](experience-trust-followup.md#r9220-가장-높은-정답을-낸-직접-경로와-내부-경로의-마지막-계산을-계측했다)에서 입력과 검증 범위를 확인한다.
+
+## R9221 질문과 보고를 이어 붙인 직접 방식은 더 빠르고 정답도 많았다
+
+[실험 기록](experience-trust-followup.md#r9221-질문과-보고를-이어-붙인-직접-방식은-더-빠르고-정답도-많았다)에서 입력과 검증 범위를 확인한다.
+
+## R9222 동일한 공통 시간이 더해져도 이 판독기의 초당 정답 순위가 유지된다
+
+[실험 기록](experience-trust-followup.md#r9222-동일한-공통-시간이-더해져도-이-판독기의-초당-정답-순위가-유지된다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21895,6 +21907,9 @@ python research/evaluations/rtm_repair_memodayspancap_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayspanfee_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayspanfee_score.py
 python research/evaluations/rtm_repair_memodayspanfee_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayspanmatch_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayspanmatch_score.py
+python research/evaluations/rtm_repair_memodayspanmatch_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
