@@ -60061,3 +60061,15 @@ R8509에서는 최신 응답 확률 추정이 좋아져도 대부분 같은 답�
 각 도구 선택 정책의 36가지 판독을 한꺼번에 고정했다. 신뢰도 계산은 도구별로 과거값을 반환할 확률을 반대로 적용했다. 정정 대조와 시험 법칙 계산에서도 실제 조회한 도구를 유지한다. 채점 뒤 도구 상태 전환 직후와 1~3회, 그 이후를 구분하는 보조 분석은 판정 조건에 넣지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayroute_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8515-prefix-repair-memodayroute-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8515-prefix-repair-memodayroute-policy.npz)
+
+### R8516 이력 추정으로 최신 회신은 늘었지만 최종 이득은 제한적
+
+2,048번 중 이력 추정이 최신 응답을 받은 횟수는 1,661회, 교대는 1,004회, 세 번 일치 후 전환은 1,337회였다. 직접 비교에서 최신 응답 비율은 각각 32.08·15.82%p 올라 조회 선택 기준을 통과했다. 배송일 정답률은 교대 대비 Qwen +0.244·Gemma +0.199%p, 세 번 일치 후 전환 대비 +0.045·+0.057%p였다. 후자에서 구간이 0을 포함하고 두 추정치가 모두 0.1%p에 미달했다. 내부 적용 위치와 전체 최강 직접 대조 대비 우위도 확인되지 않았다. [상세 결과](../docs/choosing-a-source.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroute_score.py) · [실험 정보](../research/results/rtm-autoresearch-8516-prefix-repair-memodayroute-score.json) · [원본 배열](../research/results/rtm-autoresearch-8516-prefix-repair-memodayroute-score.npz)
+
+### R8517 세 경로 공통 이력·오류 복원과 역할 전환 직후 검산
+
+정책별 순차 선택과 응답을 독립적으로 재계산했다. 세 경로의 두 번째 관측까지의 상태와 예측은 일치했다. 잘못된 과거 결과 2,599건을 고친 뒤 모든 혼합 코드와 최종 답이 복원됐다. 도구 전환 순간 이력 추정에서 받은 최신값은 10/82건, 4회 이상 경과 후에는 800/894건이었다. 사후 분석에서 과거와 선택을 고정하고 전환 여부만 바꾸면 현재 최신 응답을 받을 두 조건부 확률의 합이 1임을 확인했다. 적용 범위는 전환을 미리 알 수 없는 상보적 도구 쌍이다. [재현 코드](../research/evaluations/rtm_repair_memodayroute_switch.py)
+
+[계산 코드](../research/evaluations/rtm_repair_memodayroute_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8517-prefix-repair-memodayroute-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8517-prefix-repair-memodayroute-verify.npz)

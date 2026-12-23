@@ -14464,6 +14464,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8515-세-분기-전체-예측-동결)에서 입력과 검증 범위를 확인한다.
 
+## R8516 이력 추정으로 최신 회신은 늘었지만 최종 이득은 제한적
+
+[실험 기록](experience-trust-followup.md#r8516-이력-추정으로-최신-회신은-늘었지만-최종-이득은-제한적)에서 입력과 검증 범위를 확인한다.
+
+## R8517 세 경로 공통 이력·오류 복원과 역할 전환 직후 검산
+
+[실험 기록](experience-trust-followup.md#r8517-세-경로-공통-이력오류-복원과-역할-전환-직후-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -18375,6 +18383,8 @@ python research/evaluations/rtm_repair_memodayroute_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayroute_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYROUTE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayroute_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYROUTE_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodayroute_policy.py
+python research/evaluations/rtm_repair_memodayroute_score.py
+python research/evaluations/rtm_repair_memodayroute_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
