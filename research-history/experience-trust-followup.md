@@ -59899,3 +59899,15 @@ R8492와 같은 질문·추가 응답을 받았다. 실험 전체를 단일 GPU 
 동결한 두 모델의 22가지 출력을 계정 기록 복사, 두 확률 법칙별 두 번 및 세 번 조회, 훈련 법칙으로 내부 두 답 중 하나를 고르는 방법과 함께 고정했다. 모형의 참 법칙까지 아는 계산은 추가 정보를 받은 참고 기준이며 사전 등록한 가장 강한 대조에도 포함한다. 정답을 열기 전 예측과 독립 검산 코드를 함께 기록한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayveto_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8494-prefix-repair-memodayveto-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8494-prefix-repair-memodayveto-policy.npz)
+
+### R8495 기존 정답 보호와 추가 조회의 효과 구분
+
+기존 정답 손실 중 Qwen 45/94회, Gemma 23/70회를 막고, 고칠 수 있는 오답 308/334회와 293/307회를 고쳤다. 세 초기값을 합친 횟수다. 항상 반영 대비 +0.077·+0.037%p의 95% 구간은 모두 0을 포함해 보호 판정은 미달했다. 두 번만 조회한 기준 대비 +1.054·+1.001%p로 추가 확인의 이득은 통과했다. 최강 직접 계산 대비 −1.355·−1.184%p로 내부 고유 이득은 실패했다. [상세 결과](../docs/receipt-veto.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memodayveto_score.py) · [실험 정보](../research/results/rtm-autoresearch-8495-prefix-repair-memodayveto-score.json) · [원본 배열](../research/results/rtm-autoresearch-8495-prefix-repair-memodayveto-score.npz)
+
+### R8496 기억과 선택 규칙을 독립적으로 재계산
+
+이전 두 시험에서 훈련 대상을 다시 추출했다. 회귀식의 최대 기울기 잔차는 2.25×10⁻¹⁰ 이하, 내부·외부 실측 최대 오차는 0.000047 이하였다. 실제 입력의 앞부분과 정정 뒤 최종 점수 및 판정이 동일했다. 비활성 출력은 같았고 강제 쓰기에서는 일반 입력 최상위 토큰 변화가 있었다. 판정·재표집과 사후확률을 독립적으로 재현했다. 재현 범위 R8446~8496의 35단계를 재계산하고 모델 원본 16개를 검증했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayveto_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8496-prefix-repair-memodayveto-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8496-prefix-repair-memodayveto-verify.npz)
