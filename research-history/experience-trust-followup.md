@@ -61435,3 +61435,21 @@ R8683의 첫 256건을 그대로 사용한다. 이전 시험의 은닉값이나 
 첫 초기값의 개입과 날짜 쓰기, 두 은닉층의 훈련 평균과 선형 계수, SQL에 넣을 기존 응답을 고정했다. 문자는 CPU 희소 가중치 사전으로 판독한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayfresh_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8689-prefix-repair-memodayfresh-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8689-prefix-repair-memodayfresh-extra.npz)
+
+### R8690 Qwen 전체 처리 측정
+
+각 방식에서 예열 이후 32묶음, 총 256건의 원문부터 날짜 반환까지 CPU와 GPU 기록을 수집했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfresh_run.py) · [실험 정보](../research/results/rtm-autoresearch-8690-prefix-repair-memodayfresh-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8690-prefix-repair-memodayfresh-qwen.npz)
+
+### R8691 Gemma 전체 처리 측정
+
+같은 요청 순서와 처리 순환 계획을 단독 GPU에서 실행했다. GB10이 기록한 두 백본의 메타데이터와 배열 해시를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfresh_run.py) · [실험 정보](../research/results/rtm-autoresearch-8691-prefix-repair-memodayfresh-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8691-prefix-repair-memodayfresh-gemma.npz)
+
+### R8692 기존 선택과의 일치 확인
+
+각 방식은 예열 96회와 본 측정 768회의 SQL 조회를 수행했다. 두 모델에서 합계 2,048건이 이전 선택과 정확히 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfresh_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8692-prefix-repair-memodayfresh-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8692-prefix-repair-memodayfresh-policy.npz)
