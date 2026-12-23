@@ -63874,3 +63874,27 @@ R8955의 사례 평균 빼기는 후단 보정을 넘지 못했다. 이번에는
 각 모델 512건에서 내부 방식이 원래 조기 종료, 외부 수정, 쓰기 제거, 주소 교환, 후단 보정, 혼합 분석식 각각보다 4건 이상 더 맞히고 모든 차이의 95% 구간 하한이 양수여야 한다. 같은 질문과 다른 언어, 교환 주소 및 두 환경이 함께 남도록 업무 8개 묶음과 32칸 떨어진 짝을 합친 4개 단위로 4,096회 짝 재표집한다. 난수는 899105이며 적은 묶음에 대한 기술적 비교다. 자기 방향 반전으로 적어도 한 답은 바뀌어야 한다. 모델별로 판정한다.
 
 두 백본은 GB10에서 순차 실행한다. 32건씩 16구간에서 경로 순서를 난수 899104로 섞는다. SQL과 출처 계산은 공통 사전 계산이며 시간 표에서 제외한다. 사례 준비 시간과 GPU 에너지는 사용하는 경로에 한 번씩 더한다. 사례를 쓰지 않는 두 경로에는 더하지 않는다. 효율까지 인정하려면 위 판정을 모두 통과하고 두 기본 경로, 외부 수정, 후단 보정 각각보다 초당 정답이 많으며 개별 요청 p95 시간, 정답당 GPU 에너지와 최대 추가 할당이 크지 않아야 한다.
+
+### R8989 혼합 환경에서 순서에 따른 선택 변경은 사라졌지만 오차 개선 기준은 미달했다
+
+혼합 조건의 16,384개 출처 중 이력 반전에 따른 선택 변경은 1,697건에서 0건으로 줄었다. 브라이어 점수 개선은 0.000124였고 구간은 −0.000022부터 0.000271이다. 보정 후에도 확률 자체는 11,914곳에서 달랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorderless_score.py) · [실험 정보](../research/results/rtm-autoresearch-8989-prefix-repair-memodayorderless-score.json) · [원본 배열](../research/results/rtm-autoresearch-8989-prefix-repair-memodayorderless-score.npz)
+
+### R8990 공유와 독립 조건만 검산에서 두 기준을 함께 통과했다
+
+관측 이력에서 교정 대상과 분석식 동률을 재확인했다. 공유와 독립에서도 순서에 따른 선택 변경은 각 한 건 남았다. 판정 안정성과 정답 개선을 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorderless_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8990-prefix-repair-memodayorderless-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8990-prefix-repair-memodayorderless-verify.npz)
+
+### R8991 새 혼합 환경 두 개와 기존 질문별 확인 사례를 준비했다
+
+학습과 평가에 쓰인 적 없는 두 전환을 뽑고 이력과 변경 표시에서 실제 세 진단을 순서대로 실행했다. 보고 문구와 확인 사례는 기존 개발 자료를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_data.py) · [실험 정보](../research/results/rtm-autoresearch-8991-prefix-repair-memodayaxis-data.json) · [원본 배열](../research/results/rtm-autoresearch-8991-prefix-repair-memodayaxis-data.npz)
+
+### R8992 일치도 모듈과 혼합 분석식의 출처 확률 및 실행 순서를 고정했다
+
+충돌하고 미조회인 주소는 0.5로 두었다. 타이머 밖에서 계산한 두 방식의 확률을 기록했다. 16개 구간에서 일곱 방식의 순서를 무작위로 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8992-prefix-repair-memodayaxis-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8992-prefix-repair-memodayaxis-extra.npz)
