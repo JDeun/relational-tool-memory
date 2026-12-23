@@ -62262,3 +62262,27 @@ R8783은 개발 자료로만 쓴다. 기존 시험에서 한 번도 보지 않�
 일반 선택이 비어 있을 때만 기존 탐색 한 건을 감시나 회복 판단으로 돌렸다. 이력별 조회와 사용 여부를 별도 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayspare_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8791-prefix-repair-memodayspare-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8791-prefix-repair-memodayspare-policy.npz)
+
+### R8792 여유 감시만 허용한 비공개 응답 복원
+
+일반 확인과 감시에서 실제로 읽은 자료만 선택에 반영됐는지 확인했다. 미조회 자료는 사후 채점에서만 공개했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspare_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8792-prefix-repair-memodayspare-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8792-prefix-repair-memodayspare-observe.npz)
+
+### R8793 여유 조회 감시가 심한 오류에서 회복할 때의 이득
+
+25개 회복 구간 첫 8묶음의 1,600건에서 16묶음 회복 방식은 기존 탐색보다 38건, 회복 신호 없는 감시보다 24건 더 맞혔다. 전체에서는 75% 패널의 조회도 72회 늘었다. 40% 패널에서는 10회 적게 조회하며 정답이 21건 늘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspare_score.py) · [실험 정보](../research/results/rtm-autoresearch-8793-prefix-repair-memodayspare-score.json) · [원본 배열](../research/results/rtm-autoresearch-8793-prefix-repair-memodayspare-score.npz)
+
+### R8794 실제 사용과 탐색의 검산
+
+688,128개 판단과 총 220,054회 조회에서 감시 조건과 결과 공개 시점, 회복 신호를 확인했다. 회복 직후의 신호 개선은 통과했다. 조회 증가 없이 전체 정답을 늘리는 조건은 어느 추정 기간도 두 패널 모두에서 만족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspare_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8794-prefix-repair-memodayspare-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8794-prefix-repair-memodayspare-verify.npz)
+
+### R8795 판독기에 외부 출처를 주지 않는 중립 대조
+
+원래 한 출처 점수에서 쓰기를 끈 같은 주문의 점수를 뺀 뒤 작은 번호 동점 규칙을 적용했다. 원래 단일 읽기와 두 출처 차이도 함께 재구성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayneutral_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8795-prefix-repair-memodayneutral-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8795-prefix-repair-memodayneutral-policy.npz)
