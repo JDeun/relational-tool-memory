@@ -60445,3 +60445,21 @@ R8562에서는 숫자에 관계없이 약정 적용 조건을 잘못 읽는 경�
 [두 단계 학습](../research/evaluations/rtm_repair_memodayscope_layer.py)은 128개 훈련 문장의 정답으로 출처 라벨을 복원한다. 새 시험 주문 32개의 진단 결과와 오류 및 복원 버전만 제공한다. [시간 측정](../research/evaluations/rtm_repair_memodayscope_clock.py)은 같은 문장 인코딩 이후의 네 가지 판단 경로를 비교한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayscope_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8564-prefix-repair-memodayscope-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8564-prefix-repair-memodayscope-extra.npz)
+
+### R8565 Qwen의 내부 출처 판별과 기억 쓰기
+
+세 시드에 대해 날짜를 알기 전 두 문장의 출처 점수와 날짜별 쓰기를 따로 학습했다. 출처 선택 벡터 하나와 날짜별 벡터 여덟 개는 마지막 MLP 입력에 적용한다. 날짜 쓰기는 원문 상태에서 새로 시작한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayscope_run.py) · [실험 정보](../research/results/rtm-autoresearch-8565-prefix-repair-memodayscope-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8565-prefix-repair-memodayscope-qwen.npz)
+
+### R8566 Gemma의 동일 훈련과 실제 모델 대조
+
+같은 입력과 시드로 Gemma를 순차 실행했다. 각 시드마다 양쪽 출처 입력과 최종 날짜 쓰기를 120건의 전체 모델 실행에서 대조하고 일반 질문의 비활성 및 강제 쓰기를 따로 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayscope_run.py) · [실험 정보](../research/results/rtm-autoresearch-8566-prefix-repair-memodayscope-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8566-prefix-repair-memodayscope-gemma.npz)
+
+### R8567 18가지 경로의 예측 고정
+
+모델별·시드별 256문장과 32주문에서 어느 출처의 날짜가 선택됐는지와 쓰기를 마친 최종 예측을 고정했다. 직접 대조군은 두 시점의 선형·릿지와 입력의 비선형 분류기, 벡터를 제거한 동결 모델 선택을 포함한다. 첫 시드의 시간 측정 답도 동일 출력인지 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayscope_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8567-prefix-repair-memodayscope-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8567-prefix-repair-memodayscope-policy.npz)
