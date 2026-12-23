@@ -59797,3 +59797,15 @@ R8454와 R8466을 고정했다. 같은 이력에 대한 실모델 표본과 정�
 세 배정 방식과 추가 조회 없는 방식을 각 경로에서 계산했다. 같은 예산의 두 직접 확률 계산도 추가 응답을 현재 주문에서만 사용한다. 정정 시험은 조회 기록을 고정한 상태에서 잘못 들어간 이전 배송일과 그로부터 계산한 신호를 수정하는 시험이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaythird_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8480-prefix-repair-memodaythird-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8480-prefix-repair-memodaythird-policy.npz)
+
+### R8481 추가 확인의 효과는 통과, 불확실성 기준 대비 배정 우위는 미확정
+
+8,192건에서 예상 이득으로 조회를 배정하면 내부 정답률은 Qwen 95.992%, Gemma 96.195%였다. 두 번만 확인한 경우 대비 +0.505%p[0.313, 0.704], +0.590%p[0.364, 0.830]로 두 모델 모두 유용성 기준을 통과했다. 같은 예산의 순환 배정보다 +0.496·+0.582%p 높았으나 불확실성이 큰 주문을 우선하는 방식과 비교하면 +0.090%p[−0.098, 0.289], +0.094%p[−0.081, 0.285]였다. 배정법은 미채택이다. 같은 관측과 원래 훈련 확률로 계산한 필터는 97.473%, 시험 법칙을 아는 필터는 97.583%여서 내부 고유 이득은 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythird_score.py) · [실험 정보](../research/results/rtm-autoresearch-8481-prefix-repair-memodaythird-score.json) · [원본 배열](../research/results/rtm-autoresearch-8481-prefix-repair-memodaythird-score.npz)
+
+### R8482 세 번째 응답과 누적 기억이 분리되는지 검산했다
+
+추가 확인은 예상 이득 배정에서 전환 직후 네 주문 1,388건의 정답률을 두 번만 확인할 때보다 +0.768·+0.985%p 개선했다. 전환 첫 주문 389건만 보면 +0.000·+0.771%p이며 두 구간 모두 0을 포함한다. 독립 단위는 조회 기회를 공유한 32개 집단이다. 세 번째 응답을 받지 않은 주문의 기억과 선택은 두 조회 방식과 동일했다. 개인 및 관계 슬롯의 최대 오차는 0.0000003 미만, 순환 상태는 0.001051 미만이다. 정정 후 예측이 복원됐다. 일반 문장에 강제 활성화하면 Qwen 46~64건, Gemma 4건의 최상위 토큰이 바뀌었다. 첫 시험의 Qwen 평균이 문턱에 가까워 추가 표본으로 같은 조건을 재시험한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythird_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8482-prefix-repair-memodaythird-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8482-prefix-repair-memodaythird-verify.npz)
