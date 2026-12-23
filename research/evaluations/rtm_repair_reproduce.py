@@ -575,6 +575,7 @@ ROUNDS = (
     ("memodayreadcost", ("measure", "score", "verify")),
     ("memodaylarge", ("data", "score", "verify")),
     ("memodaypairedloss", ("data", "qwen", "policy", "score", "verify")),
+    ("memodaypaircost", ("measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -965,6 +966,7 @@ CAPTURES = {
     9130,
     9138,
     9145,
+    9149,
 }
 
 
@@ -993,7 +995,7 @@ def _verify(item):
         raise ValueError(f"Incorrect source for R{n}")
     if n == 8733:
         return n, "verified saved tokenizer lengths", len(saved)
-    if n in (8654, 9052, 9061, 9103, 9106, 9138):
+    if n in (8654, 9052, 9061, 9103, 9106, 9138, 9149):
         return n, "verified saved CPU benchmark", len(saved)
     if n in CAPTURES:
         return n, "verified saved model capture", len(saved)
