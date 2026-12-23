@@ -65039,3 +65039,15 @@ R9125의 순서가 깨진 조건에서 평균 8.34곳의 원인을 잘못 짚었
 SQLite의 기존 스냅숏에 보이는 변경 표시 32개와 새로 조회한 응답 여덟 개를 상황별로 저장했다. 4,096개 상황의 모든 주소가 직전까지의 응답으로 정해졌는지 검산했다. 두 곳이 더 바뀌는 경우는 사전 가설에서 제외하고 평가에만 사용했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaybeliefline_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9129-prefix-repair-memodaybeliefline-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9129-prefix-repair-memodaybeliefline-policy.npz)
+
+### R9130 아홉 강도로 내부 기억을 적용하고 실제 관측 버퍼에서 네 가지 조건을 다시 실행했다
+
+공통 입력부터 기본 17번째 상태까지 112.56초, 아홉 강도의 추가 블록 실행은 강도별 7.33∼7.89초였다. 첫 이력의 지정 지도에서 네 조건을 직접 실행한 경우 해당 버퍼의 신뢰 계수는 −1, 0.25, 1이었다. 다른 중간값의 사용 빈도와 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybeliefline_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9130-prefix-repair-memodaybeliefline-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9130-prefix-repair-memodaybeliefline-qwen.npz)
+
+### R9131 새 관측에 따른 실제 내부 상태가 같은 강도를 선택한 표와 일치했다
+
+첫 이력의 네 조건에서 두 표를 결합하고 여덟 개 응답으로 신뢰도를 갱신한 모델과 강도별 결과의 차이는 0이었다. 두 극단의 점수와 상태는 R9120∼9121의 두 기관 출력과 일치했다. 일곱 경로와 추가 16번째 직접 판독을 채점 전에 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybeliefline_actions.py) · [실험 정보](../research/results/rtm-autoresearch-9131-prefix-repair-memodaybeliefline-actions.json) · [원본 배열](../research/results/rtm-autoresearch-9131-prefix-repair-memodaybeliefline-actions.npz)
