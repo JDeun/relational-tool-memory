@@ -67061,3 +67061,27 @@ R9377에서 조건부 내부가 두 문장을 항상 읽는 softHz보다 빨랐�
 - 순서대로 조건부 내부, 조건부 softHz, 조건부 softX, 한 문장 hz, 한 문장 x, 항상 두 문장인 기존 내부, 항상 두 문장인 softHz를 시험한다. R9368 순번은 0·8·6·5·3·0·8이다. 앞 세 방식은 확신 1일 때 각각 hz·hz·x를, 그 외에는 내부 결합·softHz·softX를 실행한다. 앞 두 방식은 확신 1에서 같은 함수를 호출한다. 보고 수와 패딩 전후 토큰 수가 앞 세 방식에서 모두 같아야 한다.
 - 시드 937902로 질의 64개와 각 질의 안의 일곱 방식 순서를 섞는다. 확신 1, 1 미만에 해당하는 첫 두 개씩으로 전 방식을 예열한다. R9375와 같은 GB10 단일 요청 측정 구간과 FP32, TF32 끔, 점수 허용 오차 0.001과 판정 일치를 유지한다. 양쪽 실측을 저장하고 고정한 뒤 채점한다. 총 정답 수와 입력, 평균과 p95 경과 시간, CPU 시간, 추가 최고 메모리와 정답당 시간을 함께 기록한다.
 - 16개 상황을 시드 938101로 4,096회 짝 재표집한다. 내부 조건부와 softHz 조건부 각각의 시간당 정답 비율을 다른 모든 방식에 대해 계산한다. 평균 정답 비열세, 비율의 95% 하한 1 초과, p95·추가 메모리 비증가 기준을 모두 충족해야 해당 상대 대비 효율 우위로 인정한다. 각 조건부와 자기 방식의 항상 두 문장 구현 사이에는 토큰 감소도 필요하다. 조건부 내부와 조건부 softHz의 차이를 주 비교로 두며 64건만으로 정확도 일반화를 주장하지 않는다.
+
+### R9379 두 보고를 읽는 조건을 맞춘 Qwen
+
+각 질문의 보고 쌍 번호를 하나씩 옮기고 이력·환경·단계·기관을 다시 뽑았다. 64건 중 49건은 신뢰도 1이었다. 세 조건부 방식은 각각 79개 보고와 3,377개 입력 토큰을 읽었다. 패딩을 포함하면 3,401개다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedprompt_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9379-prefix-repair-memodaymatchedprompt-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9379-prefix-repair-memodaymatchedprompt-qwen.npz)
+
+### R9380 두 보고를 읽는 조건을 맞춘 Gemma
+
+세 조건부 방식 모두 3,557토큰과 패딩 포함 3,578토큰을 읽었다. 한 보고 hz에서 198.35ms의 지연이 발생했다. 원인을 추정하거나 제외하지 않았고 이 방법의 중앙값은 32.83ms였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedprompt_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9380-prefix-repair-memodaymatchedprompt-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9380-prefix-repair-memodaymatchedprompt-gemma.npz)
+
+### R9381 입력 생략 규칙의 효과를 두 방식에서 분리
+
+첫 집계에서 이전 실험의 여덟 방식이 배열 크기에 남아 저장 전에 계산이 중단됐다. 일곱 방식의 실제 길이를 사용해 고정한 원본으로 재계산했다. 조건부 내부와 조건부 softHz의 평균 시간은 Qwen 39.589·39.652ms, Gemma 33.170·33.138ms다. 각각의 두 문장 실행과 비교한 절감은 모두 통과했다. 두 조건부 구현 사이의 초당 정답 비율 구간은 두 모델에서 1을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedprompt_score.py) · [실험 정보](../research/results/rtm-autoresearch-9381-prefix-repair-memodaymatchedprompt-score.json) · [원본 배열](../research/results/rtm-autoresearch-9381-prefix-repair-memodaymatchedprompt-score.npz)
+
+### R9382 문항 순서와 두 가지 예열 및 결과 검산
+
+확신 두 조건의 예열 표본, 요청 순서와 토큰 수, 896개 판정과 4,096회 재표집 결과를 재구성했다. 조건부 내부와 조건부 softHz는 두 백본에서 각 64건의 판정이 전부 같았다. 두 모델 모두 내부 결합 고유의 단건 비용 우위를 인정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedprompt_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9382-prefix-repair-memodaymatchedprompt-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9382-prefix-repair-memodaymatchedprompt-verify.npz)
