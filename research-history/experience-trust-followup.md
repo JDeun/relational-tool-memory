@@ -62838,3 +62838,15 @@ R8857의 점수에서 모델·언어·방법별로 상대 업무의 지시 두 �
 생활 보고를 읽을 때는 소프트웨어 업무의 점수만, 소프트웨어 보고를 읽을 때는 생활 업무의 점수만 사용해 판정 경계를 정했다. 두 출처는 한 경계를 공유한다. 보정에 실제 출처나 정답은 들어가지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycentered_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8870-prefix-repair-memodaycentered-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8870-prefix-repair-memodaycentered-policy.npz)
+
+### R8871 보정으로 Qwen만 개선됐고 명시 방식과 한 건 차이였다
+
+Qwen 내부 단일은 정답이 133건에서 155건으로 늘었다. 보정된 직접·쓰기 제거·명시는 140·140·154건이다. Gemma는 내부 123건 그대로이며 보정된 직접·쓰기 제거·명시는 138·128·129건이다. 고유 우위 기준은 둘 다 미달했다. 같은 질문 안에서 긍정과 부정 보고의 순서를 맞힌 비율은 직접 84.38%·75%, 내부 75.39%·48.83%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycentered_score.py) · [실험 정보](../research/results/rtm-autoresearch-8871-prefix-repair-memodaycentered-score.json) · [원본 배열](../research/results/rtm-autoresearch-8871-prefix-repair-memodaycentered-score.npz)
+
+### R8872 업무 분리와 동점 순위 검산
+
+평가하는 업무를 제외한 128개 점수의 가운데 두 값을 평균했다. 두 모델의 원래 판정과 보정 판정 및 각 긍정·부정 쌍에 대한 순위, 구간과 통과 여부를 검산했다. Qwen 개선은 기존 표본의 편향을 본 뒤 만든 탐색 결과다. 추가 모델 실행은 없으며 보정된 총비용은 별도로 재지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycentered_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8872-prefix-repair-memodaycentered-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8872-prefix-repair-memodaycentered-verify.npz)
