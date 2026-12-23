@@ -60745,3 +60745,15 @@ R8588의 22개 열 중 자체 선택 방법들은 이득 순서로 바꾼다. 15
 [배정 코드](../research/evaluations/rtm_repair_memodaygain_policy.py)로 두 번째 입력에 접근하기 전에 읽을 위치를 정했다. 실시간으로 처리한 주문 256건에서 배정과 응답이 일치하는지를 경로별로 보관한 뒤 정확도를 채점한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaygain_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8604-prefix-repair-memodaygain-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8604-prefix-repair-memodaygain-policy.npz)
+
+### R8605 재독의 순이득 학습과 실제 처리 시간
+
+[정확도와 비용](../docs/learned-rereading.md)에서 Qwen은 55.60%, Gemma는 53.78%를 기록했다. 둘 다 같은 재독 예산의 최고 직접 분류보다 낮았다. 적게 읽어도 묶음별 호출 수가 늘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygain_score.py) · [실험 정보](../research/results/rtm-autoresearch-8605-prefix-repair-memodaygain-score.json) · [원본 배열](../research/results/rtm-autoresearch-8605-prefix-repair-memodaygain-score.npz)
+
+### R8606 대기열과 이득 예측의 독립 검산
+
+원본 가중치와 과거 정답에서 다시 푼 예측과 26개 경로의 선택, 수정과 실제 처리 내역을 확인했다. 균등 재독 기대값의 반전 쌍은 두 문장을 동시에 고를 확률로 수정하고 28개 선택지를 열거했다. 모든 시간 비교에 필요한 경로 일치 검사를 통과했고 정확도 채택은 두 모델 모두 보류했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygain_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8606-prefix-repair-memodaygain-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8606-prefix-repair-memodaygain-verify.npz)

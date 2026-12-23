@@ -42,6 +42,30 @@ def queues(single, utility, pred, target):
     return np.stack(result)
 
 
+def uniform_pairs(pred, target, canonical):
+    """Enumerate two-slot queues shared by policy reversals."""
+    from itertools import combinations
+
+    choices = np.array(list(combinations(range(8), 2)))
+    idx = canonical.argsort()
+    # Policy opposites differ in bit 1, with unchanged language and destination.
+    left = idx[np.arange(256) % 4 < 2]
+    right = idx[np.arange(256) % 4 >= 2]
+    success = pred[:, :, [1, 16]] == target
+    totals = []
+    for a, b in zip(left, right, strict=True):
+        x, y = success[:, :, :, a], success[:, :, :, b]
+        if a // 8 == b // 8:
+            options = [(int(a % 8 in row), int(b % 8 in row)) for row in choices]
+            val = sum((x[:, :, p] & y[:, :, q]).sum((1, 2)) for p, q in options) / 28
+        else:
+            val = ((3 * x[:, :, 0] + x[:, :, 1]) * (3 * y[:, :, 0] + y[:, :, 1])).sum(
+                (1, 2)
+            ) / 16
+        totals.append(val)
+    return np.sum(totals, axis=0) / (3 * 4096)
+
+
 def report():
     public, orders, frozen, score = [data.read(n) for n in (8600, 8601, 8604, 8605)]
     train, test = _recover(orders, "train"), _recover(orders, "test")
@@ -55,10 +79,16 @@ def report():
     for k, x in recovered.items():
         np.testing.assert_allclose(x, score[k], atol=1e-11, rtol=1e-12, err_msg=k)
     np.testing.assert_allclose(
-        (3 * recovered["rate"][:, :, 1] + recovered["rate"][:, :, 16]) / 4,
-        score["uniform"],
+        (3 * recovered["rate"][:, 0, 1] + recovered["rate"][:, 0, 16]) / 4,
+        score["uniform"][:, 0],
         rtol=0,
         atol=1e-12,
+    )
+    np.testing.assert_allclose(
+        uniform_pairs(frozen["prediction"], recovered["target"], canonical),
+        score["uniform"][:, 1],
+        atol=1e-12,
+        rtol=0,
     )
     runs = []
     for j, n in enumerate((8602, 8603)):

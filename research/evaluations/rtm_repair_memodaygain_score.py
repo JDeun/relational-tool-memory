@@ -41,6 +41,19 @@ def flips(pred, target):
     }
 
 
+def uniform(pred, target, order):
+    """Joint success under independent two-of-eight draws in each queue."""
+    ids = np.argsort(order).reshape(-1, 4)
+    i, j = ids[:, :2].ravel(), ids[:, 2:].ravel()
+    a = (pred[:, :, 1] == target).astype(float)
+    b = (pred[:, :, 16] == target).astype(float) - a
+    marg = a + b / 4
+    joint = marg[:, :, i] * marg[:, :, j]
+    # In a shared queue P(both reread) is 1/28 instead of 1/16.
+    joint += (i // 8 == j // 8)[:, None] * (1 / 28 - 1 / 16) * b[:, :, i] * b[:, :, j]
+    return np.stack((marg.mean((1, 2, 3)), joint.mean((1, 2, 3))), axis=1)
+
+
 def report():
     order = np.random.default_rng(data.SHUFFLE).permutation(256)
     np.testing.assert_array_equal(data.read(8600)["prompts"], np.asarray(bank())[order])
@@ -51,7 +64,7 @@ def report():
     out.update(difference(pred, target))
     out.update(stack([flips(p, target) for p in pred]))
     out["bestDirect"] = np.asarray(DIRECT)[out["rate"][:, :, DIRECT].argmax(-1)]
-    out["uniform"] = 0.75 * out["rate"][:, :, 1] + 0.25 * out["rate"][:, :, 16]
+    out["uniform"] = uniform(pred, target, order)
     out["mismatch"] = frozen["mismatch"]
     rows, stats, queues = [], [], []
     for j, n in enumerate((8602, 8603)):

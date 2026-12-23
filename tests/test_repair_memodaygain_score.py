@@ -5,8 +5,8 @@ import unittest
 import numpy as np
 import rtm_repair_memodaygain_policy as policy
 from rtm_repair_memodaygain_recount import check
-from rtm_repair_memodaygain_score import arrival, flips
-from rtm_repair_memodaygain_verify import queues
+from rtm_repair_memodaygain_score import arrival, flips, uniform
+from rtm_repair_memodaygain_verify import queues, uniform_pairs
 from test_repair_memodayselect_recount import panel
 
 
@@ -34,6 +34,17 @@ class DayGain(unittest.TestCase):
         self.inputs = (raw, pairs, signs, u, direct)
         self.pred, self.mask, self.first = day, mask, first
         self.target = pairs.T[rng.integers(2, size=256)]
+
+    def test_two_reversals_need_two_slots(self):
+        pred = np.zeros((1, 3, 17, 256, 32), dtype=np.int8)
+        target = np.ones((256, 32), dtype=np.int8)
+        pred[:, :, 16] = 1
+        for perm, p in (
+            (np.arange(256), 1 / 28),
+            (np.arange(256).reshape(8, 32).T.ravel(), 1 / 16),
+        ):
+            np.testing.assert_allclose(uniform(pred, target, perm), [[0.25, p]])
+            np.testing.assert_allclose(uniform_pairs(pred, target, perm), [p])
 
     def test_ties_and_signed_gains(self):
         out = check(*self.inputs)
