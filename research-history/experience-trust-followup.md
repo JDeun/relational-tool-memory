@@ -61883,3 +61883,15 @@ R8721∼25에서 마지막 MLP 개입은 생성 캐시를 바꾸지 못했다. R
 출처 선택에 따른 생성 상태와 읽기 점수의 변화를 기록했다. 네 주문의 실제 배송일은 별도 평가 함수에서 조회한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaybranch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8747-prefix-repair-memodaybranch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8747-prefix-repair-memodaybranch-policy.npz)
+
+### R8748 출처를 한 번 쓰면 후속 행동이 달라지지만 결합 정답은 낮음
+
+상태는 두 모델에서 64개 전부, 후속 점수는 256건 전부 달라졌다. 두 출처를 모두 맞힌 주문은 Qwen 73건, Gemma 120건이다. 실제 정답은 기억을 끈 86·134건에서 복사 후 143·188건이 됐다. 같은 정보로 출처를 직접 적용하면 248건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybranch_score.py) · [실험 정보](../research/results/rtm-autoresearch-8748-prefix-repair-memodaybranch-score.json) · [원본 배열](../research/results/rtm-autoresearch-8748-prefix-repair-memodaybranch-score.npz)
+
+### R8749 실제 개입·오염·원복과 보조 질문 검산
+
+21건의 추가 확인으로 올바른 출처 선택이 47개에서 62개로 늘었다. 두 출처에서 모든 상태를 맞힌 정책은 각각 10개와 14개로 기준에 미달했다. 잘못된 출처를 고친 뒤 원래 선택은 각각 256건 모두 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybranch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8749-prefix-repair-memodaybranch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8749-prefix-repair-memodaybranch-verify.npz)
