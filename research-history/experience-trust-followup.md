@@ -59773,3 +59773,9 @@ R8454와 R8466을 고정했다. 같은 이력에 대한 실모델 표본과 정�
 128개 흐름의 같은 시점에 네 주문을 묶었다. 예상 이득, 불확실성, 순환 방식 각각 2,048개 주문에만 한 번 더 묻는다. 세 번째 응답을 보지 않은 두 계산에서 주문과 상품 번호가 모두 일치했다. 반올림 결과 한 건이 0.154544006274와 0.154544006273으로 달라 십진수 한 칸의 차이가 부동소수점 뺄셈에서 1e−12를 근소하게 넘었다. 반올림 단위로 비교해 한 칸 이내인지 확인하도록 수정했다. 어떤 주문이나 상품을 고르는지에 대한 일치 기준은 그대로다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaythird_data.py) · [실험 정보](../research/results/rtm-autoresearch-8476-prefix-repair-memodaythird-data.json) · [원본 배열](../research/results/rtm-autoresearch-8476-prefix-repair-memodaythird-data.npz)
+
+### R8477 배정된 주문만 실제 SQLite에서 한 번 더 확인했다
+
+사전에 계획한 세 방식이 각각 2,048건을 조회했다. 같은 시점의 네 주문 중 한 건만 확인했고 각 방식에서 선택되지 않은 행은 −1이다. 예상 이득과 불확실성 기준은 1,186건에서 같은 주문을 골랐다. 추가 응답은 해당 주문의 현재 판독에서만 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythird_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8477-prefix-repair-memodaythird-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8477-prefix-repair-memodaythird-extra.npz)
