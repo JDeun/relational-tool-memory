@@ -62286,3 +62286,23 @@ R8783은 개발 자료로만 쓴다. 기존 시험에서 한 번도 보지 않�
 원래 한 출처 점수에서 쓰기를 끈 같은 주문의 점수를 뺀 뒤 작은 번호 동점 규칙을 적용했다. 원래 단일 읽기와 두 출처 차이도 함께 재구성했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayneutral_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8795-prefix-repair-memodayneutral-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8795-prefix-repair-memodayneutral-policy.npz)
+
+### R8796 중립 캐시 차이는 보관함에서만 개선
+
+원래 한 캐시 대비 보관함은 두 모델 모두 두 지시 동시 성공이 늘고 정답이 각각 5건과 19건 증가했다. 배송일에서는 실제 정답이 8건과 11건 감소했다. 두 출처 점수 차이의 동시 성공률은 유지하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayneutral_score.py) · [실험 정보](../research/results/rtm-autoresearch-8796-prefix-repair-memodayneutral-score.json) · [원본 배열](../research/results/rtm-autoresearch-8796-prefix-repair-memodayneutral-score.npz)
+
+### R8797 두 과제의 입력별 숫자 차이 독립 검산
+
+후보별 점수 차이의 순서를 바꾸어 원본에서 직접 대조했다. 반대 및 복구의 일관성은 전부 재현되었지만 전 과제 개선과 두 캐시 대조에 대한 2%p 허용 조건은 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayneutral_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8797-prefix-repair-memodayneutral-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8797-prefix-repair-memodayneutral-verify.npz)
+
+### R8798∼8802 사전 등록 · 미확정 회복 조회를 한 건으로 제한하고 다시 검증
+
+R8790에서 확정 전 한 번이라고 썼지만 R8791 코드는 묶음당 한 번을 허용했다. 예를 들어 난수 879001의 0 기준 묶음 31과 32에서 신호를 연속 사용했고 앞선 결과는 35에 확정됐다. R8793은 이 완화된 구현의 근거로만 남긴다. 기존 응답을 나중에 잘라내지 않고 관측과 추정을 다시 실행한다.
+
+과거 기록만으로는 채택할 새 응답이 없고 직전 네 묶음에서 실제 감시했던 결과와 기존 기록의 일치가 세 건 이상이면 회복 신호를 쓸 수 있다. 그 신호만으로 응답을 채택한 묶음 t 이후 t+1, t+2, t+3에서는 그 신호만으로는 더 채택할 수 없다. t+4에 확정 응답을 받아 갱신한 직후부터 다시 허용한다. 일반 추정에 따른 선택과 탐색 조회는 그대로다. 이전에 장애를 반드시 겪어야 발동하는 조건은 없다.
+
+R8790의 원래 난수 96개로 수정 효과를 재구성하고 별도로 독립 난수 879801∼879896에서 같은 실험을 수행한다. 흐름과 환경 배분 및 방법 순서는 유지한다. 75% 구간에서 10% 이하로 돌아온 직후 8묶음에 대해 16묶음과 보조 4묶음 각각 원래 탐색과 신호 없는 감시 대비 정답률 차이를 모두 기록한다. 재표집은 기존 879097, 신규 879897로 4096회씩 진행한다. 주 판정은 새 표본의 16묶음 두 차이에 대한 양측 95% 구간 하한이 모두 양수이며 두 실패율 패널에서 원래 탐색보다 전체 정답이 늘고 조회가 증가하지 않는지다. 제한으로 회복 효과는 작아질 것으로 예상한다. 상한 준수와 신호를 사용한 시점은 모든 판정마다 독립 검증한다.
