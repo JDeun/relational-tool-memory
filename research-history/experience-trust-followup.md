@@ -62532,3 +62532,15 @@ GPU에서 25% 오류 조건을 실제 실행한다. 첫 행에 선택 도구, �
 별도 진단은 쓰기 제거 한 행, 내부와 명시 두 출처, 선택 반전 후 두 행과 복원 후 두 행으로 한다. 양쪽 지시 충실도와 산수를 포함하고 선택을 고정한 뒤 채점한다. 0·75% 오류는 두 출처별 원점수로 다시 계산하며 지연을 추정하지 않는다. 25%도 실제 답과 진단을 대조한다. 조회 우선의 균등 기댓값 대비 이득이 0%에서 75%로 갈 때 두 모델 모두 5%p 이상 떨어진다고 예측한다.
 
 주 판정은 25% 실측에서 합의 우선이 조회 우선 및 균등 각각보다 6건 이상 더 맞히고 총시간 증가가 2% 이내이며 초당 정답이 높고 정답당 GPU 에너지 증가가 5% 이내여야 한다. 양쪽 모델 모두 충족해야 채택한다. 내부 쓰기 고유의 이득은 명시와 쓰기 제거보다 각각 6건 이상 우세하고 반전·복원 전건 일치, 산수 쓰기 제거 대비 1건 이내 하락, 단일 진단과 실제 선택 전건 일치를 추가로 요구한다. 직접 우위는 정답 증가와 p50·p95·추가 최대 할당 비증가를 별도 요구한다. 결과와 무관하게 원본과 판단 근거를 남긴다.
+
+### R8826 새 승강장 안내와 응답 오류 개입
+
+독립 한영 문형 네 쌍과 새 정책 64개를 만들었다. 각 조건의 재조회 24건 중 반대 도구의 번호가 돌아오는 건수를 0·6·18건으로 조절했다. 후속 후보는 고정했다. 정답은 저장하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_data.py) · [실험 정보](../research/results/rtm-autoresearch-8826-prefix-repair-memodayplatform-data.json) · [원본 배열](../research/results/rtm-autoresearch-8826-prefix-repair-memodayplatform-data.npz)
+
+### R8827 출처 결정과 두 캐시를 쓸 정책 고정
+
+각 조건에서 그 조건의 관측만 사용했다. 같은 버전의 기존 기록이 현재 선택을 지지하는 정도에 재조회 1점을 더한 값, 재조회 여부, 균등한 순번을 각각 기준으로 문형마다 3개 정책을 고른다. 실측에서 불러올 여덟 방법의 순서도 뽑았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8827-prefix-repair-memodayplatform-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8827-prefix-repair-memodayplatform-extra.npz)
