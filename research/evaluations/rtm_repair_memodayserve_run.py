@@ -63,8 +63,8 @@ def fork(cache, width):
     return deepcopy(cache, memo)
 
 
-def respond(tail, tok, i, cache, pairs, start, bit, branches, device):
-    lines = [text.suffix(tok, i, start + j, pair) for j, pair in enumerate(pairs)]
+def respond(tail, tok, i, cache, pairs, start, bit, branches, device, *, prompts=text):
+    lines = [prompts.suffix(tok, i, start + j, pair) for j, pair in enumerate(pairs)]
     ids = torch.tensor(lines * branches, device=device)
     branch = fork(cache, len(lines))
     out = tail.net(
@@ -88,7 +88,9 @@ def respond(tail, tok, i, cache, pairs, start, bit, branches, device):
     )
 
 
-def policy(tail, tok, i, bit, pairs, arm, batch, device):
+def policy(
+    tail, tok, i, bit, pairs, arm, batch, device, *, prepare_fn=prepare, prompts=text
+):
     """No timing of score diagnostics or cache byte accounting."""
     scores = np.zeros((4, 2, 8), dtype=np.float32)
     logical = storage = tokens = calls = peak = base = reserved = 0
@@ -102,13 +104,22 @@ def policy(tail, tok, i, bit, pairs, arm, batch, device):
         branches = 2 if arm >= 4 else 1
         cpu0 = cpu()
         begin = now()
-        cache, used = prepare(tail, tok, i, bit, arm, device)
+        cache, used = prepare_fn(tail, tok, i, bit, arm, device)
         pred = np.empty(4, dtype=np.int64)
         rows = []
         stamps = []
         for j in range(0, 4, width):
             row = respond(
-                tail, tok, i, cache, pairs[j : j + width], j, bit, branches, device
+                tail,
+                tok,
+                i,
+                cache,
+                pairs[j : j + width],
+                j,
+                bit,
+                branches,
+                device,
+                prompts=prompts,
             )
             pred[j : j + width] = row[0]
             torch.cuda.synchronize()

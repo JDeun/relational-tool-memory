@@ -62412,3 +62412,27 @@ R8782의 쓰기 제거·내부 쓰기·명시용 판독기를 다시 학습하�
 R8778의 배송일 자료에 한영 쌍 한 집단씩 제외한 내부 판독을 재현하니 Qwen 377→444건, Gemma 466→502건이다. 전체 훈련 기록으로 보정치를 다시 구해 네 조건에 고정했다. 복구와 반대 근거에는 내부 쓰기와 같은 보정치를 썼다. 실제 정답을 쓰지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayoffset_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8810-prefix-repair-memodayoffset-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8810-prefix-repair-memodayoffset-policy.npz)
+
+### R8811 숫자 보정의 전이 실패
+
+보관함과 새 기호를 함께 쓰면 원래 내부 읽기 대비 두 지시 동시 성공은 Qwen 92→87, Gemma 117→103건이다. 실제 정답은 150→152, 160→157건이다. 훈련 내 교차검증 이득이 전이되지 않았고 전체 채택 기준도 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoffset_score.py) · [실험 정보](../research/results/rtm-autoresearch-8811-prefix-repair-memodayoffset-score.json) · [원본 배열](../research/results/rtm-autoresearch-8811-prefix-repair-memodayoffset-score.npz)
+
+### R8812 숫자 보정식과 예측 독립 재계산
+
+그래프 라플라시안으로 훈련 보정과 한영 집단 제외 결과를 재구성했다. 정규방정식 최대 절대 잔차가 2.85×10⁻¹³ 미만이다. 네 조건의 두 모델 판정이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoffset_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8812-prefix-repair-memodayoffset-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8812-prefix-repair-memodayoffset-verify.npz)
+
+### R8813 새 회의실 배정과 두 기록
+
+정책 64개에 두 기록과 후속 예약 네 건씩을 만들었다. 24개 재확인은 이력 충돌 또는 버전 변경을 우선한다. 바뀐 문형과 새 기호 네 쌍을 적용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypush_data.py) · [실험 정보](../research/results/rtm-autoresearch-8813-prefix-repair-memodaypush-data.json) · [원본 배열](../research/results/rtm-autoresearch-8813-prefix-repair-memodaypush-data.npz)
+
+### R8814 근거와 처리 순서 고정
+
+기록과 재확인만으로 선택한 도구를 다시 계산했다. 문형별 정책 8개씩 네 방식의 측정 순서를 섞었다. 정답은 호출하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypush_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8814-prefix-repair-memodaypush-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8814-prefix-repair-memodaypush-extra.npz)
