@@ -59951,3 +59951,15 @@ Qwen과 같은 자료와 순서, 동일 조회·판독 횟수로 세 초기값�
 과거값이 돌아올 확률 0.5를 반영해 훈련 법칙과 시험 법칙 각각에서 세 번째 응답과 배송일의 결합확률을 계산했다. 지연 결과와 첫 두 관측은 다음 주문에 이월하고 세 번째 응답은 현재 주문에만 사용했다. 개별 출처와 정답을 채점에 쓰기 전에 모든 예측과 검산 코드를 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayecho_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8501-prefix-repair-memodayecho-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8501-prefix-repair-memodayecho-policy.npz)
+
+### R8502 과거값이 돌아오는 도구에서 중복 응답 거부 효과
+
+8,192건 중 2,048건만 추가로 확인했다. 1,061건은 실제 과거 기록을 반환했고 그중 364건은 최신값과 달랐다. 기존 학습 규칙보다 Qwen +0.863%p, Gemma +0.936%p가 올라 주 기준을 통과했다. 같은 값이면 버리는 규칙만 썼을 때와 차이는 +0.012·−0.016%p로 구간이 모두 0을 포함했다. 피해의 98.2·98.6%를 막았지만 고칠 수 있는 오답 중 41.3·43.8%만 고쳤다. 정정 유지율과 두 번 확인 대비 이득, 내부 방식의 고유 이득 기준은 미달했다. [상세 결과와 대조](../docs/cached-replies.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memodayecho_score.py) · [실험 정보](../research/results/rtm-autoresearch-8502-prefix-repair-memodayecho-score.json) · [원본 배열](../research/results/rtm-autoresearch-8502-prefix-repair-memodayecho-score.npz)
+
+### R8503 출처·거부 규칙·정정 후 코드 선택을 독립 검산
+
+실제 반환 출처와 최신값, 알려진 혼합률로 계산한 두 가지 사후확률을 독립 검산했다. 이력에 오류를 넣은 뒤 정정하자 최종 일수와 내부의 네 가지 선택이 모두 복원됐다. 동일한 입력을 [병렬 실행기](../research/evaluations/rtm_repair_parallel_capture.py)로 GB10에서 다시 실행했다. 48.34초에 두 모델이 모두 끝났고 각각 14개 배열과 NPZ 해시가 기존 원본과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayecho_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8503-prefix-repair-memodayecho-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8503-prefix-repair-memodayecho-verify.npz)
