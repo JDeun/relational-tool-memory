@@ -60795,3 +60795,15 @@ Qwen 종료 후 같은 장비에서 첫 초기값만 실행했다. 전수 방법
 R8604의 답과 재확인 위치에 대해 불일치 건수를 따로 보관했다. 한 번만 읽는 직접 재학습도 같은 주문 배정에서 실제로 실행했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayjoule_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8611-prefix-repair-memodayjoule-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8611-prefix-repair-memodayjoule-policy.npz)
+
+### R8612 시간과 정답당 GPU 에너지 동시 비교
+
+[요청당·정답당 자원 사용량](../docs/energy-per-answer.md)에서 내부 선택은 전수 직접 계산보다 요청당 에너지가 Qwen 17.98%, Gemma 19.27% 적었다. 정답당 비교는 Qwen +11.60%, Gemma −2.88%로 달랐다. 한 번만 읽는 직접 계산의 정답당 비용이 두 모델에서 가장 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjoule_score.py) · [실험 정보](../research/results/rtm-autoresearch-8612-prefix-repair-memodayjoule-score.json) · [원본 배열](../research/results/rtm-autoresearch-8612-prefix-repair-memodayjoule-score.npz)
+
+### R8613 측정 구간과 채택 판단 재구성
+
+실제 실행 순서로 카운터의 단조성과 경과 시간을 검산했다. 총 2,048건에서 동결한 응답과 재확인 위치가 전부 일치했다. Gemma는 전수보다 정답당 에너지가 낮은 구간이 네 구간 중 둘이었다. 세 대조 모두 효율 우세 기준을 충족하지 못했다. [후속 평가 절차](autoresearch-program.md)에 비용 계측을 반영했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjoule_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8613-prefix-repair-memodayjoule-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8613-prefix-repair-memodayjoule-verify.npz)
