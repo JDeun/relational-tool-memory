@@ -59515,3 +59515,15 @@ R8438에서는 과거에 예외였던 상품 540개에 한정하면 내부 전�
 각 판독기의 324개 질문표에서 네 환경의 기대 적중률을 정수 가중치로 계산했다. 평균과 최대 후회 최소화 각각의 질의와 가상 응답표를 저장했다. 베이즈의 답 선택은 두 계획 모두 평균 환경으로 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8443-prefix-repair-memodayrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8443-prefix-repair-memodayrisk-policy.npz)
+
+### R8444 불리한 환경의 정답률을 높였으나 외부 쓰기가 더 높았다
+
+[질문표 고정](https://github.com/JDeun/relational-tool-memory/commit/a0326c4668aded21c87e23086f36b55c2ade2480) 후 네 미래에 대해 총 262,144번의 진단용 조회를 실행했다. 각 환경 가중 정답률 중 최솟값은 Qwen 92.307→92.581%, Gemma 92.222→92.800%다. 차이는 +0.273%p [0.137, 0.430], +0.579%p [0.369, 0.813]였다. 평균은 0.000·−0.037%p 변했다. 변화 대응 기준을 통과했다. 같은 질문의 외부 쓰기는 93.311·93.396%로 내부 쓰기 고유 이득은 미통과다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrisk_score.py) · [실험 정보](../research/results/rtm-autoresearch-8444-prefix-repair-memodayrisk-score.json) · [원본 배열](../research/results/rtm-autoresearch-8444-prefix-repair-memodayrisk-score.npz)
+
+### R8445 324개 질문표와 두 번의 실제 응답, 환경별 최솟값을 독립 검산했다
+
+판독기별 최적 질문과 최대 후회 최소화 결과를 32개 가설에서 재계산했다. 내부용 전체 질문표가 바뀐 계정은 Qwen 63개, Gemma 74개였다. 4,096회 계정 재표집에서 방법별 최저 환경과 최고 대조를 매회 재선택했다. 두 번째 기록 정정 후 각각 120개 검증 표본에 답 변경이 남지 않았다. [계정 선택과 두 번의 확인](../docs/two-questions.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrisk_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8445-prefix-repair-memodayrisk-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8445-prefix-repair-memodayrisk-verify.npz)
