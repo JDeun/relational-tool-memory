@@ -15844,6 +15844,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8857-두-출처별-이진-예측-확정)에서 입력과 검증 범위를 확인한다.
 
+## R8858 숫자 배정을 바꿔도 의미 판독이 불안정했다
+
+[실험 기록](experience-trust-followup.md#r8858-숫자-배정을-바꿔도-의미-판독이-불안정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8859 두 출처의 문장과 출력 및 자원 검산
+
+[실험 기록](experience-trust-followup.md#r8859-두-출처의-문장과-출력-및-자원-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20100,6 +20108,8 @@ python research/evaluations/rtm_repair_memodayquota_policy.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaynotice_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYNOTICE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaynotice_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYNOTICE_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaynotice_policy.py
+python research/evaluations/rtm_repair_memodaynotice_score.py
+python research/evaluations/rtm_repair_memodaynotice_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

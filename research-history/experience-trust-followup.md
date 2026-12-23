@@ -62810,3 +62810,15 @@ Qwen이 종료된 뒤 같은 장치에서 같은 순서로 측정했다. 직접 
 두 숫자 배정에서 점수 차이를 빼 디코딩했다. 각 도구를 지시한 경우를 모두 저장한 뒤 관측으로 선택한 도구와 실제 정책 출처에 대해 별도 채점한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaynotice_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8857-prefix-repair-memodaynotice-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8857-prefix-repair-memodaynotice-policy.npz)
+
+### R8858 숫자 배정을 바꿔도 의미 판독이 불안정했다
+
+올바른 출처를 45/64개 골랐다. 직접과 내부 단일은 Qwen 128·133건, Gemma 128·123건으로 256건 중 절반 근처였다. 두 배 보정은 Qwen 내부에서만 보조 기준을 넘었다. 64건 실측에서 직접과 내부 단일의 중앙값은 각각 63.3·125.8 ms와 69.5·136.5 ms였다. 두 모델 모두 정확도와 비용 채택 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynotice_score.py) · [실험 정보](../research/results/rtm-autoresearch-8858-prefix-repair-memodaynotice-score.json) · [원본 배열](../research/results/rtm-autoresearch-8858-prefix-repair-memodaynotice-score.npz)
+
+### R8859 두 출처의 문장과 출력 및 자원 검산
+
+정답 극성과 순서, 출처 선택, 반대 쓰기와 복원, 산수, 재표집과 에너지까지 재계산했다. 두 모델 각각 여섯 방식 × 64건에서 측정한 판정은 묶음 진단과 같았다. 반대 쓰기와 복원 각각 256건 일치는 그 출처의 기존 출력을 재현했다는 뜻이며 정답 복구 횟수와 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynotice_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8859-prefix-repair-memodaynotice-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8859-prefix-repair-memodaynotice-verify.npz)
