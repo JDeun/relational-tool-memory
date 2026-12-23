@@ -63172,3 +63172,15 @@ Qwen 종료 후 같은 장치와 같은 순서표에서 별도로 실행했다. 
 동적 계획법을 사용해 정답 출처 수 0∼64의 극값과 평균을 대조했다. 기존 내부 대비 최소 한 건을 더 맞히는 최악 배치 경계는 Qwen 64개였다. Gemma에서는 전부 맞혀도 이 조건을 충족하지 못했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayvalvebound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8903-prefix-repair-memodayvalvebound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8903-prefix-repair-memodayvalvebound-verify.npz)
+
+### R8911 첫 요청 뒤에도 두 모델에서 시간이 더 들었다
+
+필터 내부에서 직접을 뺀 첫 요청 시간은 Qwen +63.91 ms, Gemma +67.49 ms였다. 이후 세 건에서도 평균 +3.96 ms와 +1.30 ms였다. 이 차이가 유지되는 계산에서는 손익분기점이 없다. 초당 정답 수 차이의 95% 구간은 각각 −3.27∼−1.50, −1.88∼−0.44건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreusecost_score.py) · [실험 정보](../research/results/rtm-autoresearch-8911-prefix-repair-memodayreusecost-score.json) · [원본 배열](../research/results/rtm-autoresearch-8911-prefix-repair-memodayreusecost-score.npz)
+
+### R8912 실측 구간을 함께 재표집해 정답당 비용을 검산했다
+
+같은 구간의 다섯 경로 중 직접과 필터 내부의 결과를 짝지었다. 두 모델 모두 4,096회 재표집 결과와 손익분기점 검산이 일치했다. 정답당 GPU 에너지 차이는 각각 +1.229 J와 +1.234 J였다. 시간 및 효율 기준은 두 모델 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreusecost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8912-prefix-repair-memodayreusecost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8912-prefix-repair-memodayreusecost-verify.npz)
