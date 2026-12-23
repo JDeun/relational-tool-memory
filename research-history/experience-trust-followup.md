@@ -64250,3 +64250,21 @@ R9029의 Qwen은 사례 보정을 내부 한 방향에 쓰거나 같은 수를 �
 평가 환경은 훈련과 분리해 조건마다 512쌍이다. 확률은 훈련과 같은 0.45와 0.05, 차이가 작아진 0.35와 0.15, 커진 0.55와 0.05, 같은 0.30과 0.30 순이다. 난수는 훈련 903701, 조회 순서 903702, 평가 903711∼903714, 무작위 대조 903721∼903724를 사용한다. 비교는 학습 계획과 판정, 학습 계획에서 미확인 묶음에 대한 타 묶음의 영향만 제거한 훈련 빈도, 무작위 계획에 학습 판정, 훈련 확률을 쓰는 두 원인 베이즈 최적 계획과 판정, 평가 확률을 아는 베이즈 계획과 판정, 학습이 고른 곳에서 훈련 조건의 베이즈 판정, 개입 없이 과거와 첫 진단이 갈릴 때 첫 진단을 유지하는 대조다. 개입 경로는 모두 실제 두 응답만 본다. 같은 개입에서 첫 응답만 뒤집고 복원해 판정을 다시 계산한다.
 
 주 예측은 미학습 0.35와 0.15 조건에서 학습 계획이 동료 영향 제거와 무작위 계획 각각보다 64건당 평균 1건 이상 개선하고 짝 차이의 95% 구간 하한이 양수인 것이다. 세 베이즈 방식까지 같은 기준으로 넘을 때만 강한 우위로 본다. 확률이 같은 조건의 손실도 보고한다. 짝 전체를 묶어 난수 903740으로 4,096회 재표집한다. 서로 다른 원인이 같은 첫 관측을 만든다는 점과 개입하지 않는 방법의 짝 평균 정확도 상한을 별도로 검산한다. 이 결과만으로 백본 내부 우위를 주장하지 않는다.
+
+### R9037 정책이 바뀐 경우와 진단 도구가 잘못된 경우의 관측을 같게 만들었다
+
+훈련 8,192쌍에 무작위 두 대조 입력을 사용했다. 정답은 별도 SQL에서 읽었다. 시험에서는 두 원인의 발생 확률만 다른 세 조건과 훈련 조건을 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwincause_data.py) · [실험 정보](../research/results/rtm-autoresearch-9037-prefix-repair-memodaytwincause-data.json) · [원본 배열](../research/results/rtm-autoresearch-9037-prefix-repair-memodaytwincause-data.npz)
+
+### R9038 숨은 원인의 이름을 주지 않고 확인 결과에 따른 오류 확률을 학습했다
+
+다른 두 묶음에서 모두 대조 입력을 잘못 처리하면 아직 조회하지 않은 불일치가 도구 오류일 확률은 0.908이었다. 모두 맞으면 0.092이며 한 곳만 맞으면 0.487∼0.513이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwincause_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9038-prefix-repair-memodaytwincause-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9038-prefix-repair-memodaytwincause-fit.npz)
+
+### R9039 개입 없는 대조와 실제 조회 두 번을 쓰는 여섯 경로의 판정을 동결했다
+
+각 조건의 512쌍에서 처음 관찰은 같고 선택한 두 곳의 실제 응답만 다를 수 있다. 첫 응답을 뒤집었다가 정정하면 학습과 직접 계산의 확률이 모두 원래와 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwincause_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9039-prefix-repair-memodaytwincause-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9039-prefix-repair-memodaytwincause-policy.npz)

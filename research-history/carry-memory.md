@@ -16532,6 +16532,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9032-기억의-절반이-엉뚱한-질문에-연결되는-순열과-측정-순서를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R9037 정책이 바뀐 경우와 진단 도구가 잘못된 경우의 관측을 같게 만들었다
+
+[실험 기록](experience-trust-followup.md#r9037-정책이-바뀐-경우와-진단-도구가-잘못된-경우의-관측을-같게-만들었다)에서 입력과 검증 범위를 확인한다.
+
+## R9038 숨은 원인의 이름을 주지 않고 확인 결과에 따른 오류 확률을 학습했다
+
+[실험 기록](experience-trust-followup.md#r9038-숨은-원인의-이름을-주지-않고-확인-결과에-따른-오류-확률을-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R9039 개입 없는 대조와 실제 조회 두 번을 쓰는 여섯 경로의 판정을 동결했다
+
+[실험 기록](experience-trust-followup.md#r9039-개입-없는-대조와-실제-조회-두-번을-쓰는-여섯-경로의-판정을-동결했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20960,6 +20972,9 @@ python research/evaluations/rtm_repair_memodayrate_score.py
 python research/evaluations/rtm_repair_memodayrate_verify.py
 python research/evaluations/rtm_repair_memodaycenterbank_data.py
 python research/evaluations/rtm_repair_memodaycenterbank_extra.py
+python research/evaluations/rtm_repair_memodaytwincause_data.py
+python research/evaluations/rtm_repair_memodaytwincause_fit.py
+python research/evaluations/rtm_repair_memodaytwincause_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
