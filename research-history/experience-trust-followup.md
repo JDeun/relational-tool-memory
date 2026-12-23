@@ -60637,3 +60637,27 @@ R8589에서 일부만 재독한 두 방법 모두 전수 직접 분류보다 시
 각 방법당 첫 네 묶음 예열 뒤 32개를 측정한다. 모델 호출 수와 길이를 기록하고 기존 17·16 예측과 하나라도 다르면 해당 시간 비교는 보류한다. 이전과 같은 전체 시간 범위와 자원 지표를 사용한다. 1 대 0, 3 대 2, 2 대 0, 3 대 1의 짝지은 시간 합을 4,096회 재표집(859805)한다. 차이가 5%를 넘고 95% 구간이 0을 벗어나야 뚜렷한 차이로 본다. 두 백본 모두 같은 문장을 분할하면 실제 공통 모델 호출 수가 증가하고 두 가지 판단에서 모두 평균 시간이 10% 이상 늘어날 것으로 예상한다. 이 시험으로 앞선 선택 재독의 추가 시간을 전부 설명할 수는 없다.
 
 같은 시험에서 전수 재독 내부 개입의 Qwen 점수가 출력 선형보다 높았던 사실을 이미 관측했다. 전수 재독 직접 대조군을 기존 9개 모두로 늘려 보조 분석한다. 앞선 두 입력 원시 점수에서 입력 선형·비선형·릿지 네 가지·동결·출력 선형·같은 크기의 결합을 다시 읽는다. 전체와 정책 반전 두 답의 정확도에서 각각 매번 최고 직접 대조군을 다시 고르는 문형·주문 재표집 4,096회(859803)를 적용한다. 두 모델 두 지표에서 각 차이가 2%p 이상이고 95% 하한이 양수여야 한다. 두 모델에서 동시에 기준을 넘지 못할 것으로 예상한다. 새 독립 정확도 증거로 쓰지 않는다.
+
+### R8589 확신이 낮은 순으로 고른 재독이 균등 선택보다 낮았다
+
+8개 중 두 건만 다시 읽으면 내부 정답률은 Qwen 54.95%, Gemma 55.86%였다. 64가지 도착 순서에 대해 배정 민감도를 분석했다. [측정](../research/evaluations/rtm_repair_memodayselect_cost.py)은 같은 묶음에서 비교했다. 전수 출력 선형보다 시간이 각각 6.17%, 14.99% 길었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselect_score.py) · [실험 정보](../research/results/rtm-autoresearch-8589-prefix-repair-memodayselect-score.json) · [원본 배열](../research/results/rtm-autoresearch-8589-prefix-repair-memodayselect-score.npz)
+
+### R8590 첫 판단과 두 입력의 점수 및 실제 모델 재검산
+
+[수치 검산](../research/evaluations/rtm_repair_memodayselect_math.py)과 네 단계의 실제 모델 대조를 통과했다. 측정한 답과 재독 위치가 모두 일치했고 근거를 정정하면 원래 답이 복원됐다. 내부 선택 재독은 두 모델에서 채택 기준을 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselect_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8590-prefix-repair-memodayselect-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8590-prefix-repair-memodayselect-verify.npz)
+
+### R8591 각 묶음의 가능한 재독 부분집합 256개 전수 계산
+
+각 문장의 32주문을 한 단위로 두었다. 두 자리에서 내부 방식의 균등 무작위 평균은 Qwen 57.29%, Gemma 57.55%였다. 정답을 알아야 도달할 수 있는 최고점은 각각 74.74%, 76.82%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylimit_score.py) · [실험 정보](../research/results/rtm-autoresearch-8591-prefix-repair-memodaylimit-score.json) · [원본 배열](../research/results/rtm-autoresearch-8591-prefix-repair-memodaylimit-score.npz)
+
+### R8592 추가로 맞히는 수를 정렬해 상한 재검산
+
+선택한 문장보다 더 큰 이득이 남아 있다면 서로 바꿔 합계를 늘릴 수 있다. 이 교환 논증으로 모든 예산의 최고점과 최저점을 다시 계산했다. 실제 내부 정책은 두 건의 배정 상한에 Qwen 19.79%p, Gemma 20.96%p 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylimit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8592-prefix-repair-memodaylimit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8592-prefix-repair-memodaylimit-verify.npz)
