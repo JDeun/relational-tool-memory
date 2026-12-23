@@ -64330,3 +64330,21 @@ R9045의 전체 교체 실패를 보고 구조를 새로 뽑는 가설을 추가
 과거에서 학습한 구조와 강도는 그대로 사용한다. 현재 구조 사전 확률은 과거 그대로 1/2, 두 부호 반전 1/4, 모든 2,240개 후보에 균등 재배정 1/4이다. 최근 96회 관측의 우도에 따라 세 가설을 가중 평균한다. 설치한 장치가 초기화를 알려주지 않으며 언제 교체할지 정답을 주지 않는다. 후속 에피소드의 검사 두 번과 판정 규칙은 R9044와 같다. 비교 순서는 새 추정 허용, 이전처럼 부호 반전만 허용, 최근 자료만 사용, 관계 제거, 생성 확률과 모든 과거 후보의 불확실성을 아는 베이즈 재시작, 과거 고정이다. 최근 관측 한 건을 정정하면 가설 확률과 행렬이 정확히 복원되는지도 확인한다.
 
 주 예측은 전체 교체 때 새 방식이 부호 반전만 허용한 방식보다 64건당 0.75건 이상 더 맞히고 짝 95% 구간 하한이 양수인 것이다. 유지와 부호만 반전될 때 같은 대조 대비 평균 손실은 각각 0.25건 이하, 전체 교체 때 최근 자료만 쓰는 방식 대비 손실도 0.25건 이하여야 한다. 베이즈 재시작 대비 강한 우위는 전체 교체에서 0.5건 이상과 양수 하한을 추가로 요구한다. 난수 905005로 구조 48개를 4,096회 짝 재표집한다. 약한 관계로 바뀌는 네 번째 조건과 새 추정 가설의 평균 확률은 보조 결과다. 현재 단계는 백본 외부의 관계 추론만 판정한다.
+
+### R9047 새 구조 48개에 이전과 같은 조건과 관측 예산을 사용했다
+
+정답이나 원인을 관측에 넣지 않았다. 과거와 최근에 각각 384회와 96회 두 곳씩 확인하고 다음 128쌍을 평가용으로 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignreset_data.py) · [실험 정보](../research/results/rtm-autoresearch-9047-prefix-repair-memodaysignreset-data.json) · [원본 배열](../research/results/rtm-autoresearch-9047-prefix-repair-memodaysignreset-data.npz)
+
+### R9048 관계 전체를 다시 추정하는 가설을 추가했다
+
+과거 그대로, 부호 일부 반전, 새 구조의 세 가설을 비교했다. 새 구조일 사후 확률의 평균은 유지 조건 5.3%, 부호 반전 29.8%, 전체 교체 74.7%였다. 192개 중 181곳에서 첫 응답을 바꾸면 행렬이 달라졌으며 정정 후 모두 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignreset_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9048-prefix-repair-memodaysignreset-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9048-prefix-repair-memodaysignreset-fit.npz)
+
+### R9049 새 가설을 적용한 결과와 기존 갱신, 최근 자료만 쓴 판정을 고정했다
+
+모든 경로가 같은 두 곳을 확인했다. 관계 제거, 전체 베이즈 갱신과 과거 고정도 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignreset_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9049-prefix-repair-memodaysignreset-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9049-prefix-repair-memodaysignreset-policy.npz)
