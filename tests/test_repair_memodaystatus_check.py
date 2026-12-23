@@ -6,7 +6,7 @@ import numpy as np
 from rtm_repair_memodaystatus_check import inspect_trace
 
 
-def fixture():
+def fixture(correction=None):
     rng = np.random.default_rng(17)
     d = 6
     train = rng.normal(size=(2, 128, d))
@@ -36,11 +36,22 @@ def fixture():
     sample = np.random.default_rng(865705).permutation(128)[:120]
     native = np.empty((3, 3, 120, 8))
     receipt = np.empty((3, 3, 120, 9))
+
+    def code(p, s, damage=False):
+        signs = flags[ids.ravel()[s]]
+        if correction is not None:
+            signs = signs * flags[correction[p, s // 4]]
+            if damage:
+                signs = -signs
+        elif damage:
+            signs = signs[::-1]
+        return np.flatnonzero((flags == signs).all(axis=1))[0]
+
     for i, s in enumerate(sample):
         p = i * 256 // 120
-        k = ids.ravel()[s]
+        k = code(p, s)
         native[:, :2, i] = logits[:, p, k]
-        for stage, state in enumerate((k, [0, 2, 1, 3][k], k)):
+        for stage, state in enumerate((k, code(p, s, True), k)):
             value = score[:, p, state]
             receipt[:, stage, i, 0] = value
             day = dates[s // 4, (value < 0).astype(int)]
@@ -54,7 +65,7 @@ def fixture():
         rows.extend(np.roll(start, i) for i in timer.permutation(4))
     pred = np.empty((128, 4, 8), dtype=np.int64)
     for p, s in enumerate(order):
-        k = ids.ravel()[s]
+        k = code(p, s)
         choice = int(score[0, p, k] < 0)
         matched = int(direct[0, p, k] < 0)
         pred[p // 8 :: 32, :, p % 8] = dates[s // 4, [choice, choice, matched, choice]]
@@ -78,6 +89,8 @@ def fixture():
         "order": order,
         "timedPred": pred,
     }
+    if correction is not None:
+        raw.update(previous=-score, previousLogits=logits[:, :, :, ::-1].copy())
     return raw, {"dates": dates, "current": current, "base": base, "newProbe": probe}
 
 
@@ -97,6 +110,41 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(
             all(value.shape == () and np.isfinite(value) for value in out.values())
         )
+
+    def test_episode_correction(self):
+        codes = np.random.default_rng(37).integers(4, size=(256, 32), dtype=np.uint64)
+        raw, ep = fixture(codes)
+        good = inspect_trace(raw, ep, correction=codes)
+        self.assertTrue(good["valid"], good)
+        self.assertEqual(good["previousError"], 0)
+        self.assertEqual(good["previousOddError"], 0)
+        self.assertEqual(good["timedFlips"], 0)
+        self.assertNotIn("previousError", inspect_trace(raw, ep))
+        wrong = inspect_trace(raw, ep, codes ^ 3)
+        for k in ("timedFlips", "nativeFlips", "receiptFlips"):
+            self.assertGreater(wrong[k], 0)
+        raw["previousLogits"][2, 5, 1, 0, 0] += 10
+        self.assertFalse(inspect_trace(raw, ep, codes)["valid"])
+
+    def test_episode_damage_even_without_sign_correction(self):
+        codes = np.zeros((256, 32), dtype=np.int64)
+        raw, ep = fixture(codes)
+        self.assertTrue(inspect_trace(raw, ep, codes)["valid"])
+        raw["receipt"][:, 1] = raw["receipt"][:, 0]
+        damaged = inspect_trace(raw, ep, codes)
+        self.assertFalse(damaged["valid"])
+        self.assertGreater(damaged["receiptFlips"], 0)
+        self.assertEqual(damaged["restoreFlips"], 0)
+
+    def test_correction_validation(self):
+        codes = np.zeros((256, 32), dtype=np.int64)
+        raw, ep = fixture(codes)
+        for bad in (codes.astype(float), codes[:, :31], codes + 4, codes - 1):
+            with self.assertRaises(ValueError):
+                inspect_trace(raw, ep, bad)
+        raw["previous"][0, 0, 3] = np.nan
+        with self.assertRaises(ValueError):
+            inspect_trace(raw, ep, codes)
 
     def test_tampering(self):
         raw, ep = fixture()

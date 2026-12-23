@@ -30,14 +30,14 @@ def criteria(out):
     return {"better": better, "currentBenefit": gain, "unique": unique, "faster": fast}
 
 
-def report():
-    ep, lock = data.read(8658), data.read(8661)
-    public, hidden = generate(SEED, 32)
+def evaluate(config, first, seed):
+    ep, lock = config.read(first + 1), config.read(first + 4)
+    public, hidden = generate(seed, 32)
     for k, v in public.items():
         np.testing.assert_array_equal(ep[k], v)
     state = hidden["status"]
     target = targets(ep["dates"], state)
-    perm = data.permutation()
+    perm = config.permutation()
     ordered = lock["prediction"][:, :, :, perm.argsort()]
     out = grade(ordered, target, state)
     switched = hidden["oldChannel"] != hidden["newChannel"]
@@ -51,15 +51,22 @@ def report():
     out["changes"] = np.count_nonzero(ordered[:, :, :1] != ordered, axis=(3, 4, 5))
     out["byRule"] = (
         (ordered == target)
-        .reshape(2, 3, len(data.ARMS), 64, 4, 32, 4)
+        .reshape(2, 3, len(config.ARMS), 64, 4, 32, 4)
         .mean((1, 3, 5, 6))
     )
     costs = [
-        summarize(data.read(8659 + i), lock["prediction"][i, 0], target[perm])
+        summarize(
+            config.read(first + 2 + i), lock["prediction"][i, 0, :13], target[perm]
+        )
         for i in range(2)
     ]
     out.update({"cost_" + k: np.stack([x[k] for x in costs]) for k in costs[0]})
     out.update(criteria(out))
+    return out
+
+
+def report():
+    out = evaluate(data, 8657, SEED)
     return {
         "run": 8662,
         "registration": data.REG,

@@ -61269,3 +61269,21 @@ R8657의 공지와 두 백본을 동결하고 독립적인 시뮬레이션으로
 과거 주문의 두 후보 날짜와 실제 응답, 당시 운송사와 창고 상태를 8,192개 조합마다 기록했다. 현재 상태는 새 합성 계정에서 224회 조회했다. 시험 계정의 현재 정답은 포함하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayepisode_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8668-prefix-repair-memodayepisode-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8668-prefix-repair-memodayepisode-extra.npz)
+
+### R8669 Qwen의 과거 기록 반영과 원래 선택기 재실행
+
+새 256개 지시문에서 2개의 개입 방향을 다시 학습하고 과거 주문을 쓰지 않는 R8659 동결 방향도 실행했다. 첫 초기값의 256건을 네 차례 계측했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayepisode_run.py) · [실험 정보](../research/results/rtm-autoresearch-8669-prefix-repair-memodayepisode-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8669-prefix-repair-memodayepisode-qwen.npz)
+
+### R8670 Gemma의 과거 기록 반영과 원래 선택기 재실행
+
+R8660 방향을 대조로 두고 동일한 지시문과 같은 기록에서 다시 학습했다. 두 모델 모두 이전 주문을 다른 유효한 날짜로 바꾼 뒤 복원했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayepisode_run.py) · [실험 정보](../research/results/rtm-autoresearch-8670-prefix-repair-memodayepisode-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8670-prefix-repair-memodayepisode-gemma.npz)
+
+### R8671 조건별 날짜와 사전식 판독 고정
+
+동일한 관측에서 14개 경로의 날짜를 고정했다. 사전식은 공지에 쓰인 용어만으로 어떤 조건이 적용되는지 정하고 방향은 과거 주문에서 읽는다. 시험 정답 조회 전에 모든 선택을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayepisode_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8671-prefix-repair-memodayepisode-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8671-prefix-repair-memodayepisode-policy.npz)

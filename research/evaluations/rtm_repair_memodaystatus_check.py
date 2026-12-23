@@ -59,7 +59,7 @@ def _date_flips(a, b):
     return np.asarray(np.count_nonzero(a.argmax(-1) != b.argmax(-1)), dtype=np.int64)
 
 
-def _timed(raw, grid, dates, score, direct, compiled, values):
+def _timed(raw, grid, dates, score, direct, compiled, values, correction):
     """Verify the four repeated profiles, each measured for seed zero."""
     ids = _get(raw, "order", (256,), integer=True)
     plan = _get(raw, "plan", (128, 4), integer=True)
@@ -81,9 +81,12 @@ def _timed(raw, grid, dates, score, direct, compiled, values):
     ):
         raise ValueError("Malformed timings")
     p = np.arange(256)
+    codes = grid[ids]
+    if correction is not None:
+        codes ^= correction[p, ids // 4]
     picks = []
     for arm in (score, direct, compiled):
-        sel = (arm[0, p, grid[ids]] < 0).astype(int)
+        sel = (arm[0, p, codes] < 0).astype(int)
         picks.append(dates[ids // 4, sel])
     written = values[0, p, picks[0]].argmax(-1)
     expected = np.stack([written, *picks]).reshape(4, 32, 8).swapaxes(0, 1)
@@ -92,7 +95,7 @@ def _timed(raw, grid, dates, score, direct, compiled, values):
     )
 
 
-def inspect_trace(raw, ep):
+def inspect_trace(raw, ep, correction=None):
     """Verify source, write, receipt and timing traces without private labels."""
     h = np.asarray(raw["train"])
     if h.ndim != 3 or not h.shape[-1]:
@@ -127,10 +130,24 @@ def inspect_trace(raw, ep):
     source = _source(raw["logits"]).astype(np.float64)
     compiled = np.concatenate((score[:, :, :2], -score[:, :, 1::-1]), axis=2)
 
-    # Wrong calibration exchanges the two bits. It does not invert either one.
-    good = grid[sample]
-    bad = (good % 2) * 2 + good // 2
     p = np.arange(120) * 256 // 120
+    good = grid[sample]
+    if correction is None:
+        # The original damaged calibration exchanges the two channels.
+        bad = (good % 2) * 2 + good // 2
+    else:
+        correction = np.asarray(correction)
+        if (
+            correction.shape != (256, 32)
+            or correction.dtype.kind not in "iu"
+            or (correction < 0).any()
+            or (correction > 3).any()
+        ):
+            raise ValueError("Expected a two-bit correction per notice and account")
+        correction = correction.astype(np.int64, copy=False)
+        good ^= correction[p, sample // 4]
+        # A damaged prior day negates both signs without reordering them.
+        bad = 3 - good
     seed = np.arange(3)[:, None]
     expected = []
     for code in (good, bad, good):
@@ -162,11 +179,22 @@ def inspect_trace(raw, ep):
         + _sign_flips(receipts[:, 0, :, 0], receipts[:, 2, :, 0]),
         "disabledMax": np.abs(general[..., 0]).max(),
         "forcedFlip": np.mean(general[..., 2] != general[..., 3]),
-        "timedFlips": _timed(raw, grid, dates, score, direct, compiled, values),
+        "timedFlips": _timed(
+            raw, grid, dates, score, direct, compiled, values, correction
+        ),
     }
+    if correction is not None:
+        previous = _get(raw, "previous", score.shape)
+        _get(raw, "previousLogits", logits.shape)
+        reconstructed = _source(raw["previousLogits"]).astype(np.float64)
+        result["previousError"] = _max_gap(previous, reconstructed)
+        result["previousFlips"] = _sign_flips(previous, reconstructed)
+        result["previousOddError"] = _max_gap(previous, -previous[:, :, ::-1])
     valid = (
         result["scoreError"] < 0.003
         and result["oddError"] == 0
+        and result.get("previousError", 0) < 0.003
+        and result.get("previousOddError", 0) == 0
         and result["directError"] < 0.001
         and result["nativeError"] < 0.003
         and result["receiptError"] < 0.003

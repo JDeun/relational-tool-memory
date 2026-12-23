@@ -41,9 +41,9 @@ def restore(raw, locked, ep, hid, i):
         np.testing.assert_array_equal(guess[:, arm], expected)
 
 
-def report():
-    ep, locked, score = [data.read(n) for n in (8658, 8661, 8662)]
-    public, hid = generate(865702, 32)
+def verify(config, first, seed, rebuild):
+    ep, locked, score = [config.read(first + i) for i in (1, 4, 5)]
+    public, hid = generate(seed + 1, 32)
     for k in public:
         np.testing.assert_array_equal(public[k], ep[k])
     if ep["calls"] != 224:
@@ -53,17 +53,17 @@ def report():
         [state[..., 0], 1 - state[..., 0], state[..., 1], 1 - state[..., 1]]
     )
     target = np.tile(ep["dates"][np.arange(32)[:, None], conditions], (64, 1, 1))
-    perm = np.random.default_rng(865701).permutation(256)
+    perm = np.random.default_rng(seed).permutation(256)
     panel = np.empty_like(locked["prediction"])
     panel[:, :, :, perm] = locked["prediction"]
     for k, v in recount(panel, target, state).items():
         np.testing.assert_allclose(score[k], v, rtol=0, atol=1e-12, err_msg=k)
     rows = []
     for i in range(2):
-        raw = data.read(8659 + i)
-        restore(raw, locked, ep, hid, i)
-        check = inspect_trace(raw, ep)
-        cost = time_recount(raw, locked["prediction"][i, 0], target[perm])
+        raw = config.read(first + 2 + i)
+        correction = rebuild(raw, locked, ep, hid, i)
+        check = inspect_trace(raw, ep, correction)
+        cost = time_recount(raw, locked["prediction"][i, 0, :13], target[perm])
         for k, v in cost.items():
             np.testing.assert_allclose(
                 score["cost_" + k][i], v, rtol=1e-10, atol=1e-10, err_msg=k
@@ -75,6 +75,11 @@ def report():
     out = {k: np.stack([row[k] for row in rows]) for k in rows[0]}
     for k in ("currentBenefit", "unique", "faster"):
         out[k] = score[k] & out["valid"]
+    return out
+
+
+def report():
+    out = verify(data, 8657, 865701, restore)
     return {
         "run": 8663,
         "registration": data.REG,
