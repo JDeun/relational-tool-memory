@@ -60991,3 +60991,15 @@ R8635~36의 실측은 교환 가능한 정책이 한 구간에 모인 경우다.
 내부 상태 2C개를 허용하면 교환형 키는 C개, 한 방향 키는 2C개를 저장할 수 있다. C는 0·1·4·8·16·32·48·64다. 점수와 문자열·컨테이너 크기는 이 비교에서 제외한다. 별도로 두 방식 모두 같은 개수 C개를 허용하고, 직접 계산이 64개 점수만 보존할 경우도 기록한다. R8633 순서와 64가지 정책을 한 번씩 모두 방문한 뒤 방향과 목적지 조합을 바꿔 반복하는 순서, 그리고 863901로 만든 4,096개 균등 무작위 순열에서 새로 두 문장을 인코딩해야 하는 요청 수를 센다. 8건 단위 묶음이나 뒤의 요청을 미리 보지 않는다.
 
 n개 키가 각각 r번 등장하는 무작위 순열에서 C개를 담는 LRU의 평균 미스 수가 nr−(r−1)min(C,n)이라고 예측한다. 서로 다른 키가 두 연속 출현 사이에 몇 종류 있는지 세는 독립 계산과 실제 LRU 처리가 전 순열에서 일치해야 한다. 작은 경우 전수 열거로 식을 확인하고, 모의 평균이 이론에서 1건 이상 벗어나면 분포와 구현을 다시 점검한다. C=16일 때 동일한 내부 상태 개수에서 교환형이 방향 고정형보다 무작위 순서의 평균 재계산을 10% 이상 줄이는지 시험한다. 개별 요청 수로 평가하며, 모의실험 95% 구간은 순서별 분포로 제시한다. 평균 차이는 기준에 미달하고 순환 순서에서는 이득이 사라질 것으로 예상한다.
+
+### R8635 Qwen에서 역할별 재사용 비용 측정
+
+동결한 초기값 셋에서 네 방식을 각각 256건씩 실행했다. 같은 문장 쌍에서 내부 양방향 개입과 날짜 쓰기를 확인하고, 새 영수증 및 정정은 시간 측정 바깥에서 캐시를 유지한 채 재생했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymirror_run.py) · [실험 정보](../research/results/rtm-autoresearch-8635-prefix-repair-memodaymirror-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8635-prefix-repair-memodaymirror-qwen.npz)
+
+### R8636 Gemma에서 같은 순서로 재사용 비용 측정
+
+같은 GB10에서 Qwen을 종료한 뒤 실행했다. 두 실험 원본의 메타데이터와 배열을 원격 실행 기록의 해시와 대조했다. 두 모델 모두 초기값별 관측과 비용을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymirror_run.py) · [실험 정보](../research/results/rtm-autoresearch-8636-prefix-repair-memodaymirror-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8636-prefix-repair-memodaymirror-gemma.npz)
