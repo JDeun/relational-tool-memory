@@ -60829,3 +60829,29 @@ GB10 첫 초기값 비용은 R8609·10과 동일한 장비 잠금과 실행 순�
 R8601의 계수를 그대로 유지했다. [실시간 실행](../research/evaluations/rtm_repair_memodaystop_clock.py)은 여덟 건마다 재확인할 가치가 높은 0~2건만 두 번째로 읽고 모두 생략할 때도 내부에 날짜를 쓴다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaystop_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8615-prefix-repair-memodaystop-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8615-prefix-repair-memodaystop-extra.npz)
+
+### R8616 Qwen에서 0~2건 재확인과 고정 두 건 동시 측정
+
+[첫 판단](../research/evaluations/rtm_repair_memodaystop_clock.py)에서 예측한 순이득이 엄격히 0.30을 넘는 두 건까지 허용했다. 첫 초기값은 실제 제출과 에너지를 별도로 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystop_run.py) · [실험 정보](../research/results/rtm-autoresearch-8616-prefix-repair-memodaystop-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8616-prefix-repair-memodaystop-qwen.npz)
+
+### R8617 Gemma의 선택적 재확인과 정정 검증
+
+동일한 기준에서 세 초기값의 후보 예측과 실제 표본 개입, 근거 정정 및 비활성화 결과를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystop_run.py) · [실험 정보](../research/results/rtm-autoresearch-8617-prefix-repair-memodaystop-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8617-prefix-repair-memodaystop-gemma.npz)
+
+### R8618 가변 예산의 선택과 26개 경로 응답 동결
+
+[재독 순서와 개수](../research/evaluations/rtm_repair_memodaystop_policy.py)를 첫 판단만으로 고정한다. 같은 개수를 주는 대조와 위치까지 고정하는 대조, 직접 스스로 중단하는 대조를 구분했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystop_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8618-prefix-repair-memodaystop-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8618-prefix-repair-memodaystop-policy.npz)
+
+### R8621~8622 사전 등록 · 중단 기준 숫자만 바꾸면 현재 한계를 해결할 수 있는가
+
+이미 확보한 R8604와 R8618의 처음·재독 예측 및 순이득 점수를 고정한다. 새 독립 시험이 아닌 진단이다. 두 자료 각각에서 초기값별, 묶음별 최고 두 개를 동점 도착 순으로 뽑는다. 이득이 단일 임계값보다 엄격히 클 때만 실행하는 모든 경우를 계산한다. 점수가 같은 항목은 동시에 바꾼다. 모든 수의 임계값에 대해 선택이 바뀌는 지점은 선택 후보의 서로 다른 이득뿐이므로 그 점들과 최솟값 바로 아래 한 점으로 전 범위를 대표한다.
+
+각 자료·모델에서 초기값 셋을 합쳐 최대 192건 중 20% 이상 아끼면서 고정 두 건 대비 전체와 반전 쌍의 정답률 차이가 각각 −2%p보다 큰지 검사한다. 추가로 같은 재확인 위치를 받는 출력 선형과 추가 자료로 한 번만 읽는 직접 계산 모두에 각 지표에서 2%p 이상 앞설 수 있는지도 본다. 첫 조건과 두 조건을 함께 만족하는 구간을 각각 구하고 네 조합에서 공통 임계값이 존재하는지 확인한다. 각 자료에서 공통 임계값 0.30도 다시 검산한다. 모든 임계값에서 전체 요청과 정책 반전 쌍의 성공 수를 독립적인 순차 갱신으로 재구성한다.
+
+이 조건은 채택에 필요한 점수 일부만 따진다. 한계가 확인돼도 기존 첫 판단과 재독, 묶음, 점수를 고정한 이 두 시험의 단일 임계값에 한정한다. 가능 구간이 있어도 신뢰구간, 실제 시간과 에너지, 나머지 대조와 미사용 자료의 검증은 별도다. 구간을 보고 특정 숫자를 새 성능 주장에 쓰지 않는다. 절약과 정확도 유지 두 가지만 만족하는 수가 일부 자료에 있어도, 두 직접 계산까지 이기는 수가 네 조합에 공통으로 존재하지 않을 것으로 예측한다.
