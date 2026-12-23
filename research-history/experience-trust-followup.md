@@ -67408,3 +67408,21 @@ R9422 후 한 번의 탐색 추적에서 압축 함수의 np.unique(order) 줄�
 
 - R9420의 32개 묶음 각각에 새 프로세스를 두 개씩 사용하고 시드 942301로 두 구현 중 먼저 실행할 쪽을 16쌍씩 배정한다. 전체 표, 공통 복원과 조회 순서는 R9420과 같다. 각 압축 준비 직전과 직후 numpy.ma 로드 여부를 관찰한다. 준비와 SQL 응답 시간에 검산과 인터프리터 시작은 포함하지 않는다.
 - 시드 942401로 32쌍을 4,096회 짝 재표집한다. 변경 후 첫 압축 준비의 평균이 1ms 미만이고 원래 대비 평균 비율의 95% 상한이 0.10 이하여야 원인에 대한 가설을 지지한다. 중복 주소 거부, 보존 표와 모든 판정의 완전 일치가 필수다. 첫 이력과 이후 이력 각각 30회 사용 때 압축 비용의 기존 새 위치 대비 비율 1.25 이하와 전체 표 대비 0.50 이하를 평균과 95% 상한에 모두 요구한다. 개선 범위는 CPU의 고정 위치 판정 구현에 한정한다.
+
+### R9423 같은 이력에서 중복 검사만 교체
+
+[두 경로의 고정 코드](https://github.com/JDeun/relational-tool-memory/commit/38369f38c3318bc306fd667f05c1da00c76f69f8)에서 정수 여덟 개의 고유값 수를 NumPy와 파이썬 집합으로 계산했다. 32쌍의 새 프로세스에서 각 구현이 먼저 실행되는 쌍을 16개씩 배정하고 같은 관측을 재생했다. [채점 전 시간과 모듈 상태](https://github.com/JDeun/relational-tool-memory/commit/bab14d9415b7384937e4855f770a04fe1eb74548)에 매번 압축 준비 전후의 numpy.ma 유무도 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydistinct_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9423-prefix-repair-memodaydistinct-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9423-prefix-repair-memodaydistinct-measure.npz)
+
+### R9424 첫 압축 표 준비 37.685ms에서 0.239ms로 감소
+
+평균 비율은 0.00635, 짝 재표집 95% 구간은 0.00581∼0.00694다. 첫 준비 직전에는 64개 모두 numpy.ma가 없었고 직후에는 기존 방식 32개 모두에서만 확인됐다. 30회 사용 시 공통 복원을 포함한 압축 건당 비용은 첫 이력 52.67µs, 이후 42.32µs다. 같은 프로세스의 원래 새 위치는 각각 51.24µs, 45.01µs였다. 첫 이력에서 원래 새 위치보다 빠르다고 결론낼 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydistinct_score.py) · [실험 정보](../research/results/rtm-autoresearch-9424-prefix-repair-memodaydistinct-score.json) · [원본 배열](../research/results/rtm-autoresearch-9424-prefix-repair-memodaydistinct-score.npz)
+
+### R9425 중복 거부와 30,720건 판정 검산
+
+두 구현의 64개 프로세스에서 보존 표, 7+1회 응답과 판정이 R9420과 일치했다. 두 경로 모두 중복 입력을 거부했고 변경 구현은 두 구간의 비용 기준을 통과했다. [결과 해석](../docs/distinct.md)처럼 CPU 선택기의 제한된 구현 개선이다. R9418의 예측 기준 미달과 두 모델에서 아직 입증되지 않은 내부 결합의 고유 효과를 분리한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydistinct_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9425-prefix-repair-memodaydistinct-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9425-prefix-repair-memodaydistinct-verify.npz)

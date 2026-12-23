@@ -14,6 +14,21 @@ def report():
     prev = m.source.read(9417)
     r = m.read(9420)
     s = m.read(9421)
+    check_arm(prev, r, s, 942101)
+    return {
+        "run": 9422,
+        "registration": m.REG,
+        "sources": [m.PINS[n] for n in (9417, 9420, 9421)],
+        "layout": "Exact observation and sign match for every original decision, separate process counts and independent paired estimates.",
+    }, {
+        "reproduced": np.asarray(True),
+        "same": np.asarray(True),
+        "budget": s["budget"],
+        "repeat": s["repeat"],
+    }
+
+
+def check_arm(prev, r, s, seed):
     rng = np.random.default_rng(942001)
     idx = rng.permutation(128).reshape(32, 4)
     first = rng.permutation(np.arange(32) % 2)
@@ -29,7 +44,7 @@ def report():
     for k in ("wall", "cpu", "prep"):
         if np.min(r[k]) <= 0:
             raise ValueError("Invalid duration")
-    draws = np.random.default_rng(942101).integers(32, size=(4096, 32))
+    draws = np.random.default_rng(seed).integers(32, size=(4096, 32))
     long = np.count_nonzero(r["prep"][:, 0, 2, 0] / 1e6 >= 10)
     eq([s["long"], s["repeat"]], [long, long >= 16])
     for j, indices in enumerate(([0], [1, 2, 3])):
@@ -62,17 +77,6 @@ def report():
                 for a, limit in ((0, 1.25), (2, 0.5))
             ),
         )
-    return {
-        "run": 9422,
-        "registration": m.REG,
-        "sources": [m.PINS[n] for n in (9417, 9420, 9421)],
-        "layout": "Exact observation and sign match for every original decision, separate process counts and independent paired estimates.",
-    }, {
-        "reproduced": np.asarray(True),
-        "same": np.asarray(True),
-        "budget": s["budget"],
-        "repeat": s["repeat"],
-    }
 
 
 if __name__ == "__main__":

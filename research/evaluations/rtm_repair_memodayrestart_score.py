@@ -4,10 +4,10 @@ import numpy as np
 import rtm_repair_memodayrestart_measure as m
 
 
-def evaluate(r):
+def evaluate(r, seed=942101):
     prep = r["prep"] / 1000
     long = (r["prep"][:, 0, 2, 0] >= 10_000_000).sum()
-    sample = np.random.default_rng(942101).integers(32, size=(4096, 32))
+    sample = np.random.default_rng(seed).integers(32, size=(4096, 32))
     freq = np.stack([np.bincount(row, minlength=32) for row in sample])
     values = []
     for segment in (slice(0, 1), slice(1, 4)):
