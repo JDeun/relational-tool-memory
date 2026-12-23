@@ -59371,3 +59371,15 @@ R8420에서 조회 본문과 독립 작업을 구분하는 모듈이 새 마침�
 기존 조회·독립 작업 내용 96건을 두 형태 192건으로 학습하고, 원문당 총 가중치를 유지했다. 두 형태가 다른 합성 사례에서 입력 공간의 릿지 해와 커널 해를 대조했다. 같은 시험 묶음의 상대 문장을 제거해도 해당 문장의 결과가 변하지 않는지 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwoend_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8425-prefix-repair-memotwoend-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8425-prefix-repair-memotwoend-policy.npz)
+
+### R8426 마침표 하나에 바뀌던 판단은 줄었지만 잘못된 허용은 남았다
+
+두 부호 형태 보강으로 336쌍의 판단 반전은 Qwen 181→26건, Gemma 165→21건으로 줄었다. 14개 결정 동시 성공은 48묶음 중 0→9개와 0→18개였다. 사전 등록한 회복 기준은 통과했다. 항상 끝을 정리한 판독은 12·23개에 성공했다. 보강한 내용의 평균만 사용한 대조가 22·34개로 가장 높았지만 잘못된 허용이 480건 중 72·30건 남았다. 대조 대비 우위와 엄격한 허용 기준은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoend_score.py) · [실험 정보](../research/results/rtm-autoresearch-8426-prefix-repair-memotwoend-score.json) · [원본 배열](../research/results/rtm-autoresearch-8426-prefix-repair-memotwoend-score.npz)
+
+### R8427 336쌍의 유일한 변경 위치와 집단별 성공률을 별도로 검산했다
+
+각 인용부 또는 지시 끝에만 마침표가 추가됐고 공통 바깥 지시는 유지됐다. 행 인덱스를 독립 복원하고 24군의 재표집과 문자 대조 재선택을 검산했다. 본문 평균만 사용하는 후보의 성적은 독립 문항으로 확인해야 한다. 데이터베이스 접근과 내부 RTM의 우위는 이 시험의 지표에 없다. [마침표에 따른 조회 판단](../docs/choosing-an-account.md#4-마침표가-판단을-바꿨을까)
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoend_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8427-prefix-repair-memotwoend-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8427-prefix-repair-memotwoend-verify.npz)
