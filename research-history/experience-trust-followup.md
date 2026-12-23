@@ -60673,3 +60673,21 @@ R8589에서 일부만 재독한 두 방법 모두 전수 직접 분류보다 시
 각 모델에서 첫 시드의 가중치만 고정하고 날짜 후보는 두 조회 결과로 다시 계산한다. 원문마다 두 역할을 처리하므로 각 방법은 동일한 문장 전체를 읽는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaypack_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8594-prefix-repair-memodaypack-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8594-prefix-repair-memodaypack-extra.npz)
+
+### R8595 Qwen의 모델 실행 묶음만 변경
+
+[실행 코드](../research/evaluations/rtm_repair_memodaypack_clock.py)는 전체 16개 문장 또는 역할별 8개 문장 안에서만 같은 길이를 모은다. 두 경우 모두 읽는 입력과 순서를 고정하고 실제 모델 호출 수를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypack_run.py) · [실험 정보](../research/results/rtm-autoresearch-8595-prefix-repair-memodaypack-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8595-prefix-repair-memodaypack-qwen.npz)
+
+### R8596 Gemma의 동시 제출과 분할 제출
+
+같은 순서로 네 경로를 각각 실행했다. 토큰 길이는 모델별로 다르므로 측정 후 해당 토크나이저로 다시 계산해 원본에 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypack_run.py) · [실험 정보](../research/results/rtm-autoresearch-8596-prefix-repair-memodaypack-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8596-prefix-repair-memodaypack-gemma.npz)
+
+### R8597 기존 두 입력 예측과 실시간 응답 대조
+
+두 제출 방법이 R8588 첫 시드의 17번과 16번 예측을 각각 재현하는지 확인했다. 이전 시간 측정과 주문 조합, 네 경로의 실험 순서가 같아야 통과한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypack_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8597-prefix-repair-memodaypack-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8597-prefix-repair-memodaypack-policy.npz)
