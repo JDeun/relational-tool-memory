@@ -59325,3 +59325,15 @@ GB10에서 사건 문맥 384개와 행동 표현 1,057개를 읽었다. 훈련�
 이전 실험의 계정 선택기를 유지하고 인용된 행동과 내용의 점수 부호를 함께 사용했다. 전체 문장, 결합 커널, 각 경로 단독, 보조 라벨을 일치시킨 문자 분리 회귀와 문자 전체 회귀도 같은 계정 판정에 적용했다. 실제 계정 이력을 열지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwoquote_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8419-prefix-repair-memotwoquote-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8419-prefix-repair-memotwoquote-policy.npz)
+
+### R8420 행동과 내용을 분리하자 필요한 조회까지 차단했다
+
+두 종류의 허용과 다섯 차단을 모두 맞힌 행동 묶음은 48개 중 Qwen 0개, Gemma 8개였다. 계정까지 맞힌 상황은 384개 중 0·56개로 전체 은닉 회귀 136·168개, 같은 보조 라벨을 쓴 문자 분리 회귀 238·242개보다 낮았다. 잘못된 허용은 0건이지만 필요한 조회를 768·616건 거부했다. 두 기준 모두 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoquote_score.py) · [실험 정보](../research/results/rtm-autoresearch-8420-prefix-repair-memotwoquote-score.json) · [원본 배열](../research/results/rtm-autoresearch-8420-prefix-repair-memotwoquote-score.npz)
+
+### R8421 인용과 직접 지시 쌍을 검산하고 문장부호의 영향을 의심했다
+
+24개 표현군에서 모든 원문·분리·계정 배정·허용과 4,096회 재표집을 독립 검산했다. 사후 점검에서 훈련 조회 본문 48개는 끝에 문장부호가 없고 독립 작업 48개는 온점이나 물음표가 있었다. 시험 조회 본문 48개는 모두 온점으로 끝났다. 문장부호와 표현군이 함께 바뀌었으므로 원인 판정은 다음의 짝지은 새 시험으로 넘긴다. [계정 선택과 조회 허용](../docs/choosing-an-account.md)
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoquote_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8421-prefix-repair-memotwoquote-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8421-prefix-repair-memotwoquote-verify.npz)
