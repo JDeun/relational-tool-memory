@@ -62556,3 +62556,15 @@ R8826 계측 결과를 보기 전에 별도 모의실험을 정한다. R8770의 
 R8830의 내부 복사와 두 캐시 출처별 결정을 재사용한다. 매 묶음마다 8문형 중 하나를 순환시키고 그 안의 정책 위치를 유지한다. 이 모의실험은 새로운 도구 관계에 기존 256개 문장의 판독을 붙인 것이다. 직접 계산은 같은 출처를 그대로 따른다. 같은 문형과 캐시 수로 입력에 명시한 방식과 쓰기 제거도 대조한다. 실측 시간과 에너지를 추정하지 않으며 64개 흐름을 짝지어 4,096회 재표집한다. 난수는 883402다.
 
 후보의 출처 정확도가 무시 결합보다 1%p 이상 늘고 차이의 95% 구간 하한이 양수이며 회복 직후 첫 8묶음에서 하락이 2%p 이내여야 채택한다. 조회 오류율이 높을 때 반대로 쓰는 것이 도움이 되는지와 회복 때의 피해를 별도로 보고한다. 후보의 신뢰도 순 배정이 같은 선택의 균등 배정 대비 내부 정답률을 두 모델에서 1%p 이상 올리고 구간 하한이 각각 양수라고 예상한다. 고유 이득은 같은 후보의 직접 계산·명시·쓰기 제거 각각을 두 모델에서 1%p 이상 앞서고 모든 차이 구간 하한도 양수여야 한다. 이진 대안, 조건부 독립 및 확정 지연의 가정을 넘어선 주장은 하지 않는다.
+
+### R8833 64개 흐름과 두 종류의 순위 고정
+
+정책 65,536개에 이력 두 건, 버전 변경 여부, 순위와 별도 균등 순위를 준비했다. 최초 생성한 48개 흐름은 등록한 64개보다 적어 결정 전 제외했다. [초기 입력과 제외 사유](../research/results/rejected/r8833/README.md)를 보존하고 난수의 끝을 고쳐 64개 전부 다시 생성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayopposite_data.py) · [실험 정보](../research/results/rtm-autoresearch-8833-prefix-repair-memodayopposite-data.json) · [원본 배열](../research/results/rtm-autoresearch-8833-prefix-repair-memodayopposite-data.npz)
+
+### R8834 공통 조회와 지연 피드백에 따른 여섯 결정 봉인
+
+각 흐름의 128묶음에서 매번 세 번씩 총 24,576회 SQLite 응답을 읽었다. 실제 조회한 건만 응답 신뢰도에 반영했다. 네 묶음 뒤 받은 결과까지 최근 여덟 묶음의 확정 횟수와 실패 횟수, 첫 기록·해당 응답·오류율 비교·무시 결합·반대 증거 결합 및 균등 연산 대조의 선택과 캐시 예산을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayopposite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8834-prefix-repair-memodayopposite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8834-prefix-repair-memodayopposite-policy.npz)
