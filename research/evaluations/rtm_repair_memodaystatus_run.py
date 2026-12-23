@@ -29,7 +29,9 @@ def replay(tail, rec, w, writer, signed, dates):
 
 
 @torch.no_grad()
-def capture(tail, tok, public, ep, name, device, history=None, extension=None):
+def capture(
+    tail, tok, public, ep, name, device, history=None, extension=None, trainer=None
+):
     tr, _ = live.collect(tail, tok, public["trainPrompts"], device)
     a, lines = live.collect(tail, tok, public["prompts"], device)
     base, _ = live.collect(tail, tok, public["general"], device)
@@ -43,11 +45,13 @@ def capture(tail, tok, public, ep, name, device, history=None, extension=None):
     dates = torch.as_tensor(ep["dates"][order // 4], device=device)
     factors = history(ep) if history is not None else None
     sampled = p.cpu().numpy()
+    fit = layer.fit if trainer is None else trainer
+    options = {} if trainer is None else {"swap": public["trainSwap"]}
     rows = []
     for j, seed in enumerate(data.SEEDS):
         writer = torch.as_tensor(ep[name + "_internal_v"][j], device=device)
-        w, loss = layer.fit(tail, tr, targets, seed, "internal")
-        linear, direct_loss = layer.fit(tail, tr, targets, seed, "matched")
+        w, loss = fit(tail, tr, targets, seed, "internal", **options)
+        linear, direct_loss = fit(tail, tr, targets, seed, "matched", **options)
         raw, direct, logits = layer.grid_scores(tail, a, center, w, linear)
         values = scope.all_days(tail, a, writer, "internal")
         old = ep["base"]
@@ -150,6 +154,7 @@ def run(
     first=8657,
     history=None,
     extension=None,
+    trainer=None,
 ):
     start = clock(device)
     torch.set_num_threads(4)
@@ -173,7 +178,7 @@ def run(
     net.to(device)
     tail = make_tail(net, tok)
     versions = [t._version for t in net.parameters()]
-    raw = capture(tail, tok, public, ep, name, device, history, extension)
+    raw = capture(tail, tok, public, ep, name, device, history, extension, trainer)
     if versions != [t._version for t in net.parameters()] or not all(
         np.isfinite(x).all() for x in raw.values()
     ):
