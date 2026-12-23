@@ -59875,3 +59875,9 @@ R8476·8483의 예상 이득 우선 배정에서만 훈련한다. 두 후보 중
 R8476·8483의 과거 두 시험에서 두 번과 세 번 조회 중 한쪽만 맞은 사례가 경로·모델·초기값별 228~315건이었다. 내부 판독의 경우 Qwen은 정답 손실 67~88건과 정정 185~196건, Gemma는 손실 53~62건과 정정 175~181건이었다. 각 조건에서 전체·확신도만·기억만 쓰는 회귀식을 별도로 학습해 54개 계수 묶음을 고정했다. 새 8,192건은 첫 두 조회, 이전 주문 결과와 세 번째 물음만 잠갔다. 세 번째 응답과 현 주문 정답은 학습에 쓰지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayveto_data.py) · [실험 정보](../research/results/rtm-autoresearch-8490-prefix-repair-memodayveto-data.json) · [원본 배열](../research/results/rtm-autoresearch-8490-prefix-repair-memodayveto-data.npz)
+
+### R8491 추가 응답 2,048건 고정
+
+R8490에서 예상 이득으로 고른 네 주문 중 한 건씩만 SQLite에서 실제로 더 조회했다. 조회하지 않은 6,144건에는 −1을 남겼다. 합성 자료의 SQL 실행 기록으로 조회 예산을 검사했다. Qwen·Gemma에서 두 후보를 읽고 하나의 코드를 골라 다시 쓰는 구현과 채점 기준을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayveto_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8491-prefix-repair-memodayveto-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8491-prefix-repair-memodayveto-extra.npz)

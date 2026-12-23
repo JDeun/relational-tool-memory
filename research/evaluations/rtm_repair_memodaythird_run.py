@@ -18,7 +18,9 @@ from rtm_repair_memodaythird_grade import ARMS
 from rtm_repair_memomatrix_tail import MultiTail, days_ids
 
 
-def setup(net, d, device):
+def setup(net, d, device, *, methods=3):
+    if methods not in (1, 3):
+        raise ValueError("Unknown diagnostic budget")
     p = src.panel(d)
     length = src.TEST[2]
 
@@ -38,13 +40,13 @@ def setup(net, d, device):
     previous = idx("previous").reshape(-1, length)
     ids = (idx("item") - 2 + idx("korean") * 6).reshape(-1, length)
     sku = torch.as_tensor(d["sku"], device=device, dtype=torch.long)
-    selected = torch.as_tensor(d["selected"], device=device, dtype=torch.bool)
+    selected = torch.as_tensor(d["selected"][:methods], device=device, dtype=torch.bool)
     extra = torch.as_tensor(d["extra"], device=device, dtype=torch.long)
     if not torch.equal(extra >= 0, selected) or not (selected.sum(1) == 2048).all():
         raise ValueError("Unexpected read mask")
     a, h, probes, receipts, item = args
     variants = []
-    for m in range(3):
+    for m in range(methods):
         active = selected[m].nonzero().flatten()
         third = (
             a[active],
@@ -192,7 +194,19 @@ def capture(tail, tok, d, device, archive, fitted):
 
 
 @torch.no_grad()
-def run(name, path, root, out, device="cuda", dataset=src, base=8476):
+def run(
+    name,
+    path,
+    root,
+    out,
+    device="cuda",
+    dataset=src,
+    base=8476,
+    *,
+    capture_fn=capture,
+    arms=ARMS[:14],
+    layout=None,
+):
     start = perf_counter()
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
@@ -222,7 +236,7 @@ def run(name, path, root, out, device="cuda", dataset=src, base=8476):
     ids = days_ids(tok)
     params = list(net.parameters())
     versions = [t._version for t in params]
-    raw = capture(MultiTail(net, ids), tok, d, device, archive, fitted)
+    raw = capture_fn(MultiTail(net, ids), tok, d, device, archive, fitted)
     if versions != [t._version for t in params] or not all(
         np.isfinite(x).all() for x in raw.values()
     ):
@@ -246,9 +260,10 @@ def run(name, path, root, out, device="cuda", dataset=src, base=8476):
             "torch": str(torch.__version__),
             "seconds": perf_counter() - start,
             "ids": ids,
-            "arms": ARMS[:14],
+            "arms": arms,
             "seeds": flow.SEEDS,
-            "layout": "Seed, stream-major active four-day logits by arm. Prefix and restoration logits from the internal reader. Frozen readers, gain/uncertainty/rotation/two slots, shared two-receipt recurrent states, disabled drift, forced general outputs and live check rows.",
+            "layout": layout
+            or "Seed, stream-major active four-day logits by arm. Prefix and restoration logits from the internal reader. Frozen readers, gain/uncertainty/rotation/two slots, shared two-receipt recurrent states, disabled drift, forced general outputs and live check rows.",
         },
         raw,
     )

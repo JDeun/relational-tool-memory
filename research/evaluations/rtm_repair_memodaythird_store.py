@@ -9,7 +9,7 @@ from rtm_repair_memodayflow_store import _schedule
 from rtm_repair_memodaytree_store import _PROBE, _install
 
 
-def collect(panel, plan, seed, streams, length, switch, low, high):
+def collect(panel, plan, seed, streams, length, switch, low, high, *, methods=3):
     """Return third receipts in stream-major order, with -1 on unselected rows."""
     seed, streams, length = map(index, (seed, streams, length))
     if streams < 4 or streams % 4 or length < 1:
@@ -45,7 +45,10 @@ def collect(panel, plan, seed, streams, length, switch, low, high):
     np.testing.assert_array_equal(panel["item"], item)
     np.testing.assert_array_equal(panel["korean"], korean)
 
-    extra = np.full((3, n), -1, dtype=np.int64)
+    if methods not in (1, 3):
+        raise ValueError("Expected only gain or all three allocations")
+    selected = selected[:methods]
+    extra = np.full((methods, n), -1, dtype=np.int64)
     count = 0
     with closing(sqlite3.connect(":memory:")) as db:
         _install(db, seed, a, h)
@@ -57,6 +60,6 @@ def collect(panel, plan, seed, streams, length, switch, low, high):
                 raise ValueError("Invalid diagnostic receipt")
             extra[method, row] = day
             count += 1
-    if count != 3 * n // 4 or not np.array_equal(extra >= 0, selected):
+    if count != methods * n // 4 or not np.array_equal(extra >= 0, selected):
         raise AssertionError("The diagnostic read budget was violated")
     return extra
