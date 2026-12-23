@@ -59845,3 +59845,15 @@ R8476과 같은 코드와 사전 기준을 적용한다. 3개 학습 시드를 �
 이득 우선, 불확실성 우선, 순환, 기본 두 조회 등 동일한 23개 열을 동결했다. 채점 뒤에는 첫 시험과 재시험을 분리해 보고한다. 추가 확인으로 정답이 바뀐 방향의 분해는 사후 설명용이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrepeat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8487-prefix-repair-memodayrepeat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8487-prefix-repair-memodayrepeat-policy.npz)
+
+### R8488 선택적 추가 확인이 양쪽 모델의 독립 시험에서도 효과를 냈다
+
+예상 이득 배정은 두 번 확인할 때보다 Qwen +0.859%p[0.533, 1.188], Gemma +0.883%p[0.590, 1.196]였다. 두 모델 모두 유용성 기준을 다시 통과했다. 같은 예산의 순환보다 +0.700·+0.667%p 높았다. 불확실성 우선보다 +0.179%p[0.016, 0.346], +0.134%p[−0.023, 0.305]로 배정법은 Qwen에서만 통과했다. 전체 정확도는 95.829·95.939%, 원래 훈련 확률을 가정한 순방향 계산 97.327%, 시험 확률을 아는 계산 97.412%다. 내부 고유 이득은 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeat_score.py) · [실험 정보](../research/results/rtm-autoresearch-8488-prefix-repair-memodayrepeat-score.json) · [원본 배열](../research/results/rtm-autoresearch-8488-prefix-repair-memodayrepeat-score.npz)
+
+### R8489 정정과 복구, 추가 확인으로 고친 오답과 잃은 정답을 검산했다
+
+같은 8,192건의 세 학습 시드를 따로 집계했다. [사후 분해](../research/evaluations/rtm_repair_memodaythird_flips.py)에서 추가 확인이 Qwen 오답 102~108건, Gemma 오답 102~106건을 고쳤다. 반대로 Qwen은 정답 32~39건, Gemma는 정답 26~35건을 잃었다. 이전 배송일 2,554건을 가능한 다른 값으로 바꿨다가 원래 기록으로 되돌려 재계산하자 모든 예측이 복원됐다. 일반 입력에 강제 활성화하면 120건 중 Qwen 53~76건, Gemma 3~7건의 최상위 토큰이 달라졌다. 일반 능력 보존과 내부 방식의 고유한 장점은 추가 검증이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeat_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8489-prefix-repair-memodayrepeat-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8489-prefix-repair-memodayrepeat-verify.npz)
