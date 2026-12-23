@@ -60165,3 +60165,15 @@ R8523은 한쪽 날짜를 계속 고르는 경향이 강했다. 이번에는 요
 입력별로 같은 13가지 예측을 채점 전에 고정했다. 대조 경로에서는 직접 계산도 같은 역할 교환 정보를 받는다. 양쪽 정답과 반대 답, 같은 후보 고집 및 후보 밖의 예측을 나누는 분석은 결과 해석을 돕는 보조 지표로만 쓴다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayanchor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8529-prefix-repair-memodayanchor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8529-prefix-repair-memodayanchor-policy.npz)
+
+### R8530 역할을 바꿔 비교할 때의 적용 대상 판단
+
+[세 입력 비교](../docs/role-contrast.md)에서 두 정책을 모두 맞힌 비율이 Qwen 11.61%에서 66.03%, Gemma 20.15%에서 76.33%로 올랐다. 원문 대비 전체 정답률 차이는 +13.11%p와 +18.61%p였다. Qwen의 95% 구간 하한이 −0.23%p라 입력 개선 기준은 Gemma에서만 통과했다. 같은 차이를 사용하는 최강 직접 계산보다 쌍 정답률이 7.41%p와 2.31%p 낮았고 내부 쓰기의 우위는 양쪽에서 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchor_score.py) · [실험 정보](../research/results/rtm-autoresearch-8530-prefix-repair-memodayanchor-score.json) · [원본 배열](../research/results/rtm-autoresearch-8530-prefix-repair-memodayanchor-score.npz)
+
+### R8531 역할 교환의 방향 오류와 같은 게이트 대입의 상한
+
+세 경로에서 응답을 정정하면 코드와 점수가 모두 복원됐다. [오답 구분](../research/evaluations/rtm_repair_memodayanchor_switch.py)에서 역할 대조가 정책을 거꾸로 해석한 비율은 Qwen 33.45%, Gemma 21.37%였다. [관측된 출력의 차이](../research/evaluations/rtm_repair_memodayanchor_bounds.py)로 전체 정답률의 이득 상한을 계산하면 각각 0.2604%p와 1.1475%p다. 현재 내부 쓰기와 같은 게이트를 그대로 대입한 두 출력이 고정됐을 때의 한계다. R8446~8531의 60단계 재계산과 26단계 모델 원본 대조, 1,653쌍의 해시 확인, 302개 테스트를 마쳤다. 병렬 완료 요약을 두 작업 폴더에 남기는 변경도 로컬에서 검증했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8531-prefix-repair-memodayanchor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8531-prefix-repair-memodayanchor-verify.npz)

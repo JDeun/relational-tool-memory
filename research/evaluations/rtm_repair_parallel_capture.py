@@ -9,8 +9,37 @@ import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack, suppress
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from time import perf_counter
+
+_SUMMARY = "pair-summary.json"
+
+
+def _rollback(source, target):
+    """Only remove a link we published, never a replacement."""
+    with suppress(FileNotFoundError):
+        if os.path.samestat(source.stat(), target.lstat()):
+            target.unlink()
+
+
+def _publish(folders, payload):
+    """Stage both files, then install complete files without replacing any name."""
+    with ExitStack() as staged, ExitStack() as rollback:
+        links = []
+        for folder in folders:
+            stream = staged.enter_context(
+                NamedTemporaryFile(dir=folder, prefix=".pair-summary-")
+            )
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+            links.append((Path(stream.name), folder / _SUMMARY))
+        for source, target in links:
+            os.link(source, target)
+            rollback.callback(_rollback, source, target)
+        rollback.pop_all()
 
 
 def _worker(name, folder, script, checkpoint, lock):
@@ -55,7 +84,10 @@ def _worker(name, folder, script, checkpoint, lock):
         )
     folder = folder / "out"
     pairs = list(folder.glob(f"rtm-autoresearch-*-{name}.json"))
-    if len(pairs) != 1 or not pairs[0].with_suffix(".npz").is_file():
+    if len(pairs) != 1 or not all(
+        path.is_file() and path.stat().st_size
+        for path in (pairs[0], pairs[0].with_suffix(".npz"))
+    ):
         raise RuntimeError(f"{name} produced an incomplete capture in {folder}")
     digests = {}
     for path in (pairs[0], pairs[0].with_suffix(".npz")):
@@ -64,8 +96,9 @@ def _worker(name, folder, script, checkpoint, lock):
     return {"seconds": perf_counter() - start, "sha256": digests}
 
 
-def run(root, script, qwen, gemma, *, qwen_path=None, gemma_path=None):
+def _capture(root, script, qwen, gemma, *, qwen_path=None, gemma_path=None):
     """Both job directories must be staged with inputs and unused outputs."""
+    started = perf_counter()
     root = Path(root).resolve(strict=True)
     if not re.fullmatch(r"rtm_repair_[a-z0-9_]+_run\.py", script):
         raise ValueError("Expected a repair capture script filename")
@@ -86,7 +119,12 @@ def run(root, script, qwen, gemma, *, qwen_path=None, gemma_path=None):
         code = []
         for name, folder in folders.items():
             out = folder / "out"
-            if out.is_symlink() or any(out.iterdir()) or (folder / "run.log").exists():
+            if (
+                out.is_symlink()
+                or any(out.iterdir())
+                or os.path.lexists(folder / "run.log")
+                or os.path.lexists(folder / _SUMMARY)
+            ):
                 raise FileExistsError(
                     f"Job already started or output not empty in {folder}"
                 )
@@ -101,7 +139,21 @@ def run(root, script, qwen, gemma, *, qwen_path=None, gemma_path=None):
                 )
                 for name, folder in folders.items()
             }
-            return {name: job.result() for name, job in jobs.items()}
+            captures = {name: job.result() for name, job in jobs.items()}
+        summary = json.dumps(
+            {"wallSeconds": perf_counter() - started, "captures": captures},
+            sort_keys=True,
+        )
+        _publish(folders.values(), (summary + "\n").encode("utf-8"))
+        return captures, summary
+
+
+def run(root, script, qwen, gemma, *, qwen_path=None, gemma_path=None):
+    """Save a summary in both job directories and return the per-model captures."""
+    captures, _ = _capture(
+        root, script, qwen, gemma, qwen_path=qwen_path, gemma_path=gemma_path
+    )
+    return captures
 
 
 if __name__ == "__main__":
@@ -112,11 +164,5 @@ if __name__ == "__main__":
     parser.add_argument("gemma", type=Path)
     parser.add_argument("--qwen-path", type=Path)
     parser.add_argument("--gemma-path", type=Path)
-    started = perf_counter()
-    captures = run(**vars(parser.parse_args()))
-    print(
-        json.dumps(
-            {"wallSeconds": perf_counter() - started, "captures": captures},
-            sort_keys=True,
-        )
-    )
+    _, summary = _capture(**vars(parser.parse_args()))
+    print(summary)

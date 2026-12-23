@@ -1,10 +1,15 @@
 """Exercise the two-process capture launcher with local stand-ins only."""
 
 import fcntl
+import hashlib
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+import rtm_repair_parallel_capture as launcher
 from rtm_repair_parallel_capture import run
 
 _SCRIPT = "rtm_repair_memodayecho_run.py"
@@ -45,6 +50,10 @@ if mode != "missing-json-" + model and mode != "empty-" + model:
     dest.with_suffix(".json").write_text("{}")
 if mode != "missing-npz-" + model and mode != "empty-" + model:
     dest.with_suffix(".npz").write_bytes(model.encode())
+if mode == "zero-" + model:
+    dest.with_suffix(".npz").write_bytes(b"")
+if mode == "late-summary-" + model:
+    Path("pair-summary.json").write_text("preserve")
 if mode == "fail-" + model:
     sys.exit(7)
 """
@@ -73,6 +82,25 @@ class ParallelCaptureTest(unittest.TestCase):
     def launch(self):
         return run(self.root, _SCRIPT, self.qwen, self.gemma, **self.paths)
 
+    def cli(self):
+        return [
+            sys.executable,
+            launcher.__file__,
+            self.root,
+            _SCRIPT,
+            self.qwen,
+            self.gemma,
+            "--qwen-path",
+            self.paths["qwen_path"],
+            "--gemma-path",
+            self.paths["gemma_path"],
+        ]
+
+    def assert_no_summary(self):
+        for folder in (self.qwen, self.gemma):
+            self.assertFalse((folder / "pair-summary.json").exists())
+            self.assertFalse(list(folder.glob(".pair-summary-*")))
+
     def assert_not_started(self):
         for folder in (self.qwen, self.gemma):
             self.assertFalse((folder / "started").exists())
@@ -84,6 +112,8 @@ class ParallelCaptureTest(unittest.TestCase):
         result = self.launch()
         self.assertEqual(set(result), {"qwen", "gemma"})
         for folder, sibling in ((self.qwen, self.gemma), (self.gemma, self.qwen)):
+            summary = json.loads((folder / "pair-summary.json").read_text())
+            self.assertEqual(summary["captures"], result)
             self.assertTrue((folder / "started").exists())
             log = (folder / "run.log").read_text()
             self.assertIn("capture-" + folder.name, log)
@@ -97,6 +127,59 @@ class ParallelCaptureTest(unittest.TestCase):
         with (self.root / "rtm-ordered-gpu.lock").open("a+") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
+    def test_cli_summary_is_identical_to_stdout_and_outside_capture(self):
+        self.prepare()
+        result = subprocess.run(self.cli(), capture_output=True, check=True, timeout=20)
+        info = json.loads(result.stdout)
+        self.assertEqual(set(info), {"wallSeconds", "captures"})
+        self.assertEqual(set(info["captures"]), {"qwen", "gemma"})
+        for folder in (self.qwen, self.gemma):
+            self.assertEqual((folder / "pair-summary.json").read_bytes(), result.stdout)
+            self.assertFalse(list(folder.glob(".pair-summary-*")))
+            capture = info["captures"][folder.name]
+            self.assertGreater(capture["seconds"], 0)
+            self.assertGreaterEqual(info["wallSeconds"], capture["seconds"])
+            files = list((folder / "out").iterdir())
+            self.assertEqual(len(files), 2)
+            self.assertEqual(
+                capture["sha256"],
+                {
+                    path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                    for path in files
+                },
+            )
+
+    def test_cli_closed_stdout_still_leaves_both_summaries(self):
+        self.prepare()
+        with subprocess.Popen(
+            self.cli(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+        ) as process:
+            process.stdout.close()
+            process.wait(timeout=20)
+        qwen = (self.qwen / "pair-summary.json").read_bytes()
+        self.assertEqual(qwen, (self.gemma / "pair-summary.json").read_bytes())
+        self.assertEqual(set(json.loads(qwen)["captures"]), {"qwen", "gemma"})
+
+    def test_summary_conflict_rejected_before_either_launch(self):
+        for name in ("qwen", "gemma"):
+            with self.subTest(name=name):
+                self.prepare(name)
+                path = self.root / name / "pair-summary.json"
+                path.write_bytes(b"preserve")
+                with self.assertRaises(FileExistsError):
+                    self.launch()
+                self.assert_not_started()
+                self.assertEqual(path.read_bytes(), b"preserve")
+                self.assertEqual(list(self.root.glob("*/pair-summary.json")), [path])
+
+    def test_late_conflict_preserves_existing_file_and_rolls_back_first_link(self):
+        self.prepare(mode="late-summary-gemma")
+        with self.assertRaises(FileExistsError):
+            self.launch()
+        self.assertFalse((self.qwen / "pair-summary.json").exists())
+        self.assertEqual((self.gemma / "pair-summary.json").read_text(), "preserve")
+        self.assertFalse(list(self.root.glob("*/.pair-summary-*")))
+
     def test_preexisting_lock_blocks_both_children(self):
         self.prepare()
         with (self.root / "rtm-ordered-gpu.lock").open("a+") as lock:
@@ -104,6 +187,7 @@ class ParallelCaptureTest(unittest.TestCase):
             with self.assertRaises(BlockingIOError):
                 self.launch()
         self.assert_not_started()
+        self.assert_no_summary()
 
     def test_repeated_directories_or_different_programs(self):
         self.prepare()
@@ -135,17 +219,24 @@ class ParallelCaptureTest(unittest.TestCase):
                     RuntimeError, model + " failed with exit 7"
                 ):
                     self.launch()
+                self.assert_no_summary()
                 for folder in (self.qwen, self.gemma):
                     self.assertEqual(len(list((folder / "out").iterdir())), 2)
                 with (self.root / "rtm-ordered-gpu.lock").open("a+") as lock:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
     def test_missing_or_partial_output(self):
-        for mode in ("empty-qwen", "missing-json-gemma", "missing-npz-qwen"):
+        for mode in (
+            "empty-qwen",
+            "missing-json-gemma",
+            "missing-npz-qwen",
+            "zero-gemma",
+        ):
             with self.subTest(mode=mode):
                 self.prepare(mode, mode)
                 with self.assertRaisesRegex(RuntimeError, "incomplete capture"):
                     self.launch()
+                self.assert_no_summary()
 
 
 if __name__ == "__main__":
