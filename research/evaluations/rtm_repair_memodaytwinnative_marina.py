@@ -1,0 +1,148 @@
+"""Bilingual questions and reports from a fictional marina and boat rental desk."""
+
+ROWS = (
+    (
+        (
+            "Can three adults ride together in one pedal boat?",
+            "Is the pedal boat fare charged per rider?",
+            "Each pedal boat seats up to four adults. The desk charges a fare for each rider.",
+            "Each pedal boat seats up to four adults. The desk charges a flat rate per boat.",
+            "Each pedal boat seats up to two adults. The desk charges a fare for each rider.",
+            "Each pedal boat seats up to two adults. The desk charges a flat rate per boat.",
+        ),
+        (
+            "어른 세 명이 페달 보트 한 대에 함께 탈 수 있나요?",
+            "페달 보트 이용료는 사람 수대로 내나요?",
+            "페달 보트 한 대에 어른은 네 명까지 탈 수 있습니다. 이용료는 탑승 인원수에 따라 계산합니다.",
+            "페달 보트 한 대에 어른은 네 명까지 탈 수 있습니다. 이용료는 보트 한 대당 정액입니다.",
+            "페달 보트 한 대에 어른은 두 명까지 탈 수 있습니다. 이용료는 탑승 인원수에 따라 계산합니다.",
+            "페달 보트 한 대에 어른은 두 명까지 탈 수 있습니다. 이용료는 보트 한 대당 정액입니다.",
+        ),
+    ),
+    (
+        (
+            "Do I pick up my kayak paddle at the boathouse?",
+            "Does the kayak rental fee include a waterproof phone pouch?",
+            "The rental fee covers a waterproof phone pouch. Pick up your paddle at the boathouse.",
+            "Waterproof phone pouches cost extra. Pick up your paddle at the boathouse.",
+            "The rental fee covers a waterproof phone pouch. Paddles are issued only at the beach kiosk.",
+            "Waterproof phone pouches cost extra. Paddles are issued only at the beach kiosk.",
+        ),
+        (
+            "카약을 빌리면 노를 보트 보관소에서 받나요?",
+            "카약 대여료에 휴대폰 방수팩도 포함되나요?",
+            "대여료에 휴대폰 방수팩이 포함됩니다. 노는 보트 보관소에서 받으세요.",
+            "휴대폰 방수팩은 추가 요금을 받습니다. 노는 보트 보관소에서 받으세요.",
+            "대여료에 휴대폰 방수팩이 포함됩니다. 노는 해변 매점에서만 나눠 드립니다.",
+            "휴대폰 방수팩은 추가 요금을 받습니다. 노는 해변 매점에서만 나눠 드립니다.",
+        ),
+    ),
+    (
+        (
+            "Is the electric boat rental desk open at 5:30 p.m. on Saturdays?",
+            "Can I rent an electric boat for exactly 90 minutes?",
+            "On Saturdays the desk is open from 9 a.m. to 6 p.m. Electric boats are rented in half-hour blocks.",
+            "On Saturdays the desk is open from 9 a.m. to 6 p.m. Electric boats are rented for whole hours only.",
+            "On Saturdays the desk is open from 9 a.m. to 5 p.m. Electric boats are rented in half-hour blocks.",
+            "On Saturdays the desk is open from 9 a.m. to 5 p.m. Electric boats are rented for whole hours only.",
+        ),
+        (
+            "토요일 오후 5시 반에 전기 보트 대여 창구가 열려 있나요?",
+            "전기 보트를 딱 90분 동안 빌릴 수 있나요?",
+            "토요일 창구 운영 시간은 오전 9시부터 오후 6시까지입니다. 전기 보트는 30분 단위로 빌려 드립니다.",
+            "토요일 창구 운영 시간은 오전 9시부터 오후 6시까지입니다. 전기 보트는 한 시간 단위로만 빌려 드립니다.",
+            "토요일 창구 운영 시간은 오전 9시부터 오후 5시까지입니다. 전기 보트는 30분 단위로 빌려 드립니다.",
+            "토요일 창구 운영 시간은 오전 9시부터 오후 5시까지입니다. 전기 보트는 한 시간 단위로만 빌려 드립니다.",
+        ),
+    ),
+    (
+        (
+            "Does the harbor tour pass the lighthouse before the old fort?",
+            "Does the tour boat leave from the east pier?",
+            "The boat leaves from the east pier. We pass the lighthouse first and then the old fort.",
+            "The boat leaves from the west pier. We pass the lighthouse first and then the old fort.",
+            "The boat leaves from the east pier. We pass the old fort first and then the lighthouse.",
+            "The boat leaves from the west pier. We pass the old fort first and then the lighthouse.",
+        ),
+        (
+            "항구 유람선은 옛 요새보다 등대를 먼저 지나나요?",
+            "유람선은 동쪽 부두에서 출발하나요?",
+            "유람선은 동쪽 부두에서 출발합니다. 등대를 먼저 지나고 그다음에 옛 요새를 지납니다.",
+            "유람선은 서쪽 부두에서 출발합니다. 등대를 먼저 지나고 그다음에 옛 요새를 지납니다.",
+            "유람선은 동쪽 부두에서 출발합니다. 옛 요새를 먼저 지나고 그다음에 등대를 지납니다.",
+            "유람선은 서쪽 부두에서 출발합니다. 옛 요새를 먼저 지나고 그다음에 등대를 지납니다.",
+        ),
+    ),
+    (
+        (
+            "Can I reschedule my rowboat booking in the marina app?",
+            "Is there a fee if I reschedule three hours before departure?",
+            "The app lets you change your departure time. Changes are free until four hours before departure and cost extra after that.",
+            "The app lets you change your departure time. Changes are free until two hours before departure and cost extra after that.",
+            "Departure times can be changed only by phone. Changes are free until four hours before departure and cost extra after that.",
+            "Departure times can be changed only by phone. Changes are free until two hours before departure and cost extra after that.",
+        ),
+        (
+            "마리나 앱에서 노 젓는 보트의 예약 시간을 바꿀 수 있나요?",
+            "출발 세 시간 전에 예약 시간을 바꾸면 수수료가 붙나요?",
+            "앱에서 출발 시간을 바꿀 수 있습니다. 출발 네 시간 전까지는 변경이 무료이고 이후에는 수수료가 붙습니다.",
+            "앱에서 출발 시간을 바꿀 수 있습니다. 출발 두 시간 전까지는 변경이 무료이고 이후에는 수수료가 붙습니다.",
+            "출발 시간은 전화로만 바꿀 수 있습니다. 출발 네 시간 전까지는 변경이 무료이고 이후에는 수수료가 붙습니다.",
+            "출발 시간은 전화로만 바꿀 수 있습니다. 출발 두 시간 전까지는 변경이 무료이고 이후에는 수수료가 붙습니다.",
+        ),
+    ),
+    (
+        (
+            "Do beginners practice tying knots before going out on the water?",
+            "Does each student sail a separate boat during practice?",
+            "Each student gets a separate sailboat. We practice knots on shore before setting sail.",
+            "Two students share each boat. We practice knots on shore before setting sail.",
+            "Each student gets a separate sailboat. Knot practice starts only after we return to shore.",
+            "Two students share each boat. Knot practice starts only after we return to shore.",
+        ),
+        (
+            "초급 요트 수업에서는 바다로 나가기 전에 매듭 묶기를 연습하나요?",
+            "실습 때 수강생마다 요트를 한 척씩 타나요?",
+            "수강생 한 명당 요트 한 척을 배정합니다. 출항 전에 육지에서 매듭 묶기를 연습합니다.",
+            "수강생 두 명이 요트 한 척을 함께 탑니다. 출항 전에 육지에서 매듭 묶기를 연습합니다.",
+            "수강생 한 명당 요트 한 척을 배정합니다. 육지에 돌아온 뒤에야 매듭 연습을 시작합니다.",
+            "수강생 두 명이 요트 한 척을 함께 탑니다. 육지에 돌아온 뒤에야 매듭 연습을 시작합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the overnight mooring fee depend on the length of my boat?",
+            "Is electricity at the dock included in the overnight fee?",
+            "We charge a nightly rate per meter of boat length. The fee covers electricity at the dock.",
+            "We charge a nightly rate per meter of boat length. Electricity at the dock is billed separately.",
+            "Boats of all lengths pay the same nightly rate. The fee covers electricity at the dock.",
+            "Boats of all lengths pay the same nightly rate. Electricity at the dock is billed separately.",
+        ),
+        (
+            "하룻밤 배를 대는 요금이 배 길이에 따라 달라지나요?",
+            "부두 전기 사용료가 야간 계류 요금에 포함되나요?",
+            "배 길이를 미터 단위로 재서 야간 계류 요금을 매깁니다. 부두 전기 사용료가 요금에 포함됩니다.",
+            "배 길이를 미터 단위로 재서 야간 계류 요금을 매깁니다. 부두 전기 사용료는 따로 청구합니다.",
+            "배 길이에 관계없이 야간 계류 요금은 같습니다. 부두 전기 사용료가 요금에 포함됩니다.",
+            "배 길이에 관계없이 야간 계류 요금은 같습니다. 부두 전기 사용료는 따로 청구합니다.",
+        ),
+    ),
+    (
+        (
+            "Are there more single kayaks than double kayaks available today?",
+            "Does a blue icon on the booking screen stand for a double kayak?",
+            "Blue icons mark doubles and green icons mark singles. Today six singles and four doubles are available.",
+            "Blue icons mark singles and green icons mark doubles. Today six singles and four doubles are available.",
+            "Blue icons mark doubles and green icons mark singles. Today four singles and six doubles are available.",
+            "Blue icons mark singles and green icons mark doubles. Today four singles and six doubles are available.",
+        ),
+        (
+            "오늘 빌릴 수 있는 카약 중에 1인승이 2인승보다 많나요?",
+            "예약 화면에서 파란색 아이콘은 2인승 카약을 뜻하나요?",
+            "파란색은 2인승, 초록색은 1인승입니다. 오늘은 1인승 여섯 대와 2인승 네 대를 빌릴 수 있습니다.",
+            "파란색은 1인승, 초록색은 2인승입니다. 오늘은 1인승 여섯 대와 2인승 네 대를 빌릴 수 있습니다.",
+            "파란색은 2인승, 초록색은 1인승입니다. 오늘은 1인승 네 대와 2인승 여섯 대를 빌릴 수 있습니다.",
+            "파란색은 1인승, 초록색은 2인승입니다. 오늘은 1인승 네 대와 2인승 여섯 대를 빌릴 수 있습니다.",
+        ),
+    ),
+)
