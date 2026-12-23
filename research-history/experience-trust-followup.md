@@ -60715,3 +60715,15 @@ R8588의 22개 열 중 자체 선택 방법들은 이득 순서로 바꾼다. 15
 시간은 R8589 방식으로 실제 배정한 문장만 추가 인코딩한다. 8건 32회, 앞 4묶음 예열, 주문과 경로 순서 시드 858404다. 경로는 내부 이득 선택, 출력 선형 이득 선택, 출력 선형 전수, 입력 릿지 0.01 전수다. 마지막 두 방법은 R8598의 백본별 최고 직접 계산이다. 길이별로 최대 8개씩 묶는다. 토큰과 공통 모델 호출 수, 전체 처리 시간, 95백분위, CPU, CUDA 할당량, 초당 정답을 함께 기록한다. 예측 또는 재독 위치가 불일치하는 경로의 시간 비교는 보류한다. 시간 합의 비교는 0 대 1, 0 대 2, 0 대 3, 1 대 2 순서로 4,096회 짝지어 재표집한다(860505). 차이 5% 초과와 95% 구간의 0 제외를 함께 요구한다.
 
 두 모델 모두 학습한 순이득으로 재독하면 첫 점수 차이를 쓸 때보다 전체 2%p 이상 높고 오답 가능성으로 배정할 때보다 높지만 최고 직접 계산과의 격차는 채택 수준에 못 미칠 것으로 예상한다. 내부 선택의 초당 정답은 각 백본에서 직전 최고였던 전수 직접 분류보다 낮을 것으로 예상한다.
+
+### R8600 새 적용 조건과 질문 256개 분리
+
+[시험 문형](../research/evaluations/rtm_repair_memodaygain_text.py) 32쌍은 이전 여덟 시험과 원래 훈련 자료에서 분리했다. 훈련에 활용한 R8584 문장을 새 정확도 평가에서는 제외한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygain_data.py) · [실험 정보](../research/results/rtm-autoresearch-8600-prefix-repair-memodaygain-data.json) · [원본 배열](../research/results/rtm-autoresearch-8600-prefix-repair-memodaygain-data.npz)
+
+### R8601 128개 과거 판단에서 검증의 가치 학습
+
+[학습 코드](../research/evaluations/rtm_repair_memodaygain_value.py)는 첫 판단 특징만 받아 재독의 순이득과 첫 오류 여부를 예측한다. 같은 기록의 출처를 직접 학습하는 릿지 회귀도 두었다. 새 주문 32개에 필요한 공급사 확인 두 건씩을 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygain_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8601-prefix-repair-memodaygain-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8601-prefix-repair-memodaygain-extra.npz)
