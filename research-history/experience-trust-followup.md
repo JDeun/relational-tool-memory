@@ -60309,3 +60309,21 @@ GB10 잠금 안에서 Qwen과 Gemma를 순서대로 실행한다. 1건 요청 12
 R8541·8542의 첫 시드를 추출했다. Gemma 직접 계산은 같은 훈련 데이터로 구한 선형식을 한 벡터로 합쳤고 기존 256개 점수의 부호와 대조했다. [측정기](../research/evaluations/rtm_repair_memodayprofile_clock.py)와 [순차 실행기](../research/evaluations/rtm_repair_parallel_capture.py)는 네 경로의 실행 순서 균형과 모델 간 배타적 실행을 위한 것이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayprofile_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8547-prefix-repair-memodayprofile-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8547-prefix-repair-memodayprofile-extra.npz)
+
+### R8548 Qwen 요청당 지연과 할당량 원본
+
+공통 모델과 두 지역 역할을 동일하게 읽는다. [측정기](../research/evaluations/rtm_repair_memodayprofile_clock.py)는 CUDA를 동기화하고 CPU로 일수 결정을 돌려받을 때까지 재며, 전체 요청과 이미 만들어 둔 상태에서의 판단을 분리한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprofile_run.py) · [실험 정보](../research/results/rtm-autoresearch-8548-prefix-repair-memodayprofile-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8548-prefix-repair-memodayprofile-qwen.npz)
+
+### R8549 Gemma의 동일 조건 순차 실행
+
+Qwen 프로세스 종료와 결과 기록을 확인한 다음 같은 잠금을 유지한 채 Gemma를 실행했다. 원문의 두 역할 입력 길이에 따라 8건 묶음 안의 모델 호출 수는 달라질 수 있다. 각 모델 안에서는 네 경로가 같은 묶음을 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprofile_run.py) · [실험 정보](../research/results/rtm-autoresearch-8549-prefix-repair-memodayprofile-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8549-prefix-repair-memodayprofile-gemma.npz)
+
+### R8550 측정한 답과 이전 예측의 대조
+
+같은 첫 시드에서 사전에 고른 네 출력의 요청 번호와 결과를 확인했다. 99.9% 일치 기준은 128건과 256건 모두 한 건의 불일치도 허용하지 않는다. 조건별 통과 여부를 비용 계산 전에 기록한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprofile_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8550-prefix-repair-memodayprofile-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8550-prefix-repair-memodayprofile-policy.npz)
