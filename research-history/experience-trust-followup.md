@@ -60765,3 +60765,15 @@ R8605의 동일 주문과 모델을 다시 실행해 비용을 비교한다. 정
 R8602·03과 같은 순서로 SQL 조회 2번, 질문 구성, 토큰화, 모델 호출, 개입, 날짜 반환을 포함한다. 길이별 최대 8개, 묶음당 8건, 각 방법 예열 4묶음 후 32묶음이다. 인접 8묶음씩 총 4블록으로 나누고 블록 안에서는 한 방법이 해당 64건을 끝낼 때까지 순서대로 처리한다. 경로 순서는 [0,1,3,2]를 블록 번호만큼 왼쪽으로 회전한다. 장비 잠금 아래 두 모델을 순차 실행한다. 블록별로 GPU 동기화 후 시작과 끝의 NVML 누적 에너지(mJ)와 경과 시간을 기록한다. GPU 한 대만 보여야 하고 카운터 감소나 0인 구간, 마스크나 예측 불일치가 있으면 해당 비교를 보류한다. 4블록 총 GPU 에너지를 256과 실제 정답 수로 각각 나눈다. 블록 사이 사용량은 제외한다. 총 경과 시간, 8건 95백분위 지연, CPU, CUDA 할당량, 토큰 수, 백본 실행 횟수와 초당 정답도 함께 기록한다.
 
 내부 선택이 비교 대상보다 정확도가 낮지 않고 총 처리 시간과 정답당 에너지가 각각 5% 이상 낮으며 네 블록 모두 정답당 에너지가 낮을 때만 이 표본에서 효율 우세로 판정한다. 0정답 블록은 우세를 판정하지 않는다. 4블록은 측정 방향 확인에만 쓴다. 사전 예상은 두 백본 모두 한 번 읽기 경로에서 건당 에너지가 가장 낮고 내부 선택의 정답당 에너지가 전수 직접 계산보다 높다는 것이다. 첫 판단 이후 선택에 따른 토큰 절감이 GPU의 추가 실행 비용을 상쇄하는지는 별도로 보고한다. 기기 전원 전체나 사용자별 전력에 관한 결론은 내리지 않는다.
+
+### R8607 같은 문장으로 GPU 에너지 비교 준비
+
+[기존 실험](../docs/learned-rereading.md)의 문장과 순서를 유지하고 실시간 경로에 채점 결과를 주지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjoule_data.py) · [실험 정보](../research/results/rtm-autoresearch-8607-prefix-repair-memodayjoule-data.json) · [원본 배열](../research/results/rtm-autoresearch-8607-prefix-repair-memodayjoule-data.npz)
+
+### R8608 한 번 읽기와 선택 및 전수 방식의 첫 초기값 고정
+
+실제 SQL 입력과 동결 가중치를 분리했다. [측정 코드](../research/evaluations/rtm_repair_memodayjoule_meter.py)는 경로별 64건 구간의 누적 GPU 에너지 차이를 보존한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjoule_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8608-prefix-repair-memodayjoule-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8608-prefix-repair-memodayjoule-extra.npz)
