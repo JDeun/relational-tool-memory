@@ -67314,3 +67314,41 @@ R9410에서는 독립 변화가 한 위치의 재확인에 주는 기대 순이�
 - R9404의 다섯 원인과 첫 일곱 안의 한 오류 위치에 균등 사전 확률을 둔다. 코드 1의 최초 응답을 과거와 다른 자리의 비트열로 나타낸다. 각 비트열에서 가능한 행동은 일곱 위치 중 하나의 코드 0을 확인하거나 새 위치의 코드 1을 읽는 것이다. 각 행동과 정규화된 마지막 응답에 대해 32개 실제 방향의 가중 합을 기록한다. 두 응답별 32개 합의 절댓값을 모두 더한 값이 가장 큰 행동을 택한다. 동점은 새 위치 우선, 그 다음 앞 순위다. 관측 뒤 가중 합의 부호로 결정하고 0이면 과거를 유지한다. 표에는 첫 일곱을 얻기 전의 정보만 사용하며 현재 변화의 참값·실제 오염 위치를 입력하지 않는다.
 - 비교 방식은 기존 새 위치, 기존 유일 모순 보완, 새 위치와 새 판독기, 계획한 위치와 새 판독기다. 시드 941301로 이력별 120개 실행 순서를 섞어 R9405의 로컬 SQLite에서 각 방법의 두 SQL과 7+1회신, 같은 계획의 정정과 롤백을 검산한다. 표 작성은 별도로 측정한다. 경과 시간·CPU·추가 보존 바이트와 정답 수, 표를 한 번만 쓰거나 30회 재사용한 경우를 구분한다. R9392의 고정된 내부와 평균 x 및 쓰기 제거의 확신 1 점수를 재채점한다.
 - 기본 다섯 원인과 여섯 환경을 균등 평균해 시드 941401로 128개 이력을 4,096회 짝 재표집한다. 기존 두 방법 각각보다 +0.25곳 이상, 95% 하한 양수, 환경별 기존 보완 대비 하한 −0.50곳 이상과 철회 후 복원이 예측 채택 기준이다. 계획과 같은 판독기의 새 위치 대비 +0.10곳과 하한 양수여야 위치 선정의 추가 효과를 인정한다. 표를 30회 나눈 준비 시간과 계획 조회 평균 시간의 합이 기존 보완의 1.25배 이내일 때만 비용 기준을 통과한다. 가설과 오염 유형은 생성기에 맞춰 설계했고 재편 분할은 직접 주지 않는다. 내부 RTM의 승리로 세지 않는다.
+
+### R9411 다섯 원인을 짝지은 새 이력
+
+시드 9411000∼9411127에서 과거 사건과 주소별 표를 만들고 941101로 첫 일곱 중 오류 순위를 고정했다. 실제 변화, 첫 응답만 낡음, 둘 다 낡음, 반대 코드만 낡음, 정상이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplanlookup_data.py) · [실험 정보](../research/results/rtm-autoresearch-9411-prefix-repair-memodayplanlookup-data.json) · [원본 배열](../research/results/rtm-autoresearch-9411-prefix-repair-memodayplanlookup-data.npz)
+
+### R9412 관측 전 행동별 가중 합 고정
+
+여덟 순위 안의 방향 조합에 독립 성분의 질량 512와 여섯 구조적 가설의 질량 1,024를 배분했다. 128가지 첫 응답에 대해 8개 행동과 2개 회신, 32곳의 부호 합을 보존했다. [관측 전 표와 실행 코드](https://github.com/JDeun/relational-tool-memory/commit/a82e9074ad8d852b143f52ef118b661cbdff8b80)에 현재 정답과 오염 순위는 입력하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplanlookup_plan.py) · [실험 정보](../research/results/rtm-autoresearch-9412-prefix-repair-memodayplanlookup-plan.json) · [원본 배열](../research/results/rtm-autoresearch-9412-prefix-repair-memodayplanlookup-plan.npz)
+
+### R9413 계획 생성과 조회 비용을 분리한 SQLite 시험
+
+정책당 3,840회, 총 15,360회 최초 판정을 기록했다. 각각 같은 위치의 정정과 철회도 기록했다. 코드를 바꿔 재확인한 건수는 기존 보완 1,611회와 새 계획 102회다. 모두 SQL 2문과 응답 8개를 사용했다. [채점 전 원본](https://github.com/JDeun/relational-tool-memory/commit/85d2cdf11627f07dfda7a5650ba1f5f1b8538930)에 한 번의 전체 준비와 섞인 순서의 개별 시간을 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplanlookup_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9413-prefix-repair-memodayplanlookup-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9413-prefix-repair-memodayplanlookup-measure.npz)
+
+### R9414 계획의 추가 정답과 비용 모두 미달
+
+32곳 중 기존 새 위치 29.7268, 기존 보완 29.7911, 새 판독기로 새 위치 고정 29.9083, 계획 29.9188곳을 맞혔다. 계획의 증가량은 각각 +0.1919, +0.1276, +0.0104다. 마지막 차이의 95% 구간은 −0.0018∼+0.0227이다. 준비 비용을 이력당 30회에 나눠도 144.33µs로 기존 보완의 58.38µs보다 컸다. 실제 변화에서 기존 보완의 30.0443곳이 계획으로 29.5169곳까지 줄었다. 기존 512건 점수에 계획을 적용하면 내부와 직접 평균 x는 Qwen 376.52와 385.80건, Gemma 421.14와 447.02건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplanlookup_score.py) · [실험 정보](../research/results/rtm-autoresearch-9414-prefix-repair-memodayplanlookup-score.json) · [원본 배열](../research/results/rtm-autoresearch-9414-prefix-repair-memodayplanlookup-score.npz)
+
+### R9415 후보 행동과 물리적 회신의 독립 검산
+
+[별도 검산기](../research/evaluations/rtm_repair_memodayplanlookup_audit.py)로 네 이력마다 262가지 가설과 35개 오류 조건을 펼쳤다. 전체 이력의 행동, 조회값, 두 모델의 정답, 불확실성 구간, 시간과 철회 후 복원을 재확인했다. 정확도·위치 선정·비용 모두 기각한다. 이 결과는 이력 기반 선택기에 대한 것이며 모델 내부의 우위를 입증하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplanlookup_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9415-prefix-repair-memodayplanlookup-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9415-prefix-repair-memodayplanlookup-verify.npz)
+
+### R9416∼9419 사전 등록 · 새 위치 고정의 예측을 1KiB에 담으면 비용을 회수할까
+
+R9414에서 위치 선택 자체의 이득이 작았다. 여덟 번째는 새 곳만 확인하고 이때 실제 쓰는 256개 관측 조합별 32개 부호만 남긴다. 계획을 모두 생성한 뒤 같은 새 위치만 쓰는 방식과 판단이 완전히 같고 준비 포함 비용이 줄 것으로 예상한다. 이는 구현의 비용 가설이다. 예측 채택 기준은 R9414 그대로 둔다.
+
+- 시드 9416000∼9416127과 941601의 새 이력, 같은 여섯 변화·다섯 원인, 첫 코드 1과 7+1 응답을 쓴다. 네 방식은 원래 새 위치, 원래 보완, 전체 계획에서 새 위치 고정, 부호만 저장해 새 위치 고정이다. 941701로 각 이력의 120회 실행 순서를 섞는다. 정정과 철회 때도 조회 위치는 고정한다. 각 이력에서 모든 방식에 공통인 과거 집단 복원을 한 번, 추가 표 작성은 941702로 두 방식 순서를 섞어 한 번씩 따로 잰다. 공통 복원과 표 작성 모두 CPU와 경과 시간을 기록한다. 매 요청의 순위 계산과 두 SQL 및 판정까지가 조회 시간이다.
+- 모든 128×256 조합과 실제 세 단계에서 두 새 위치 판독의 부호, 모델 정답, 복원이 완전히 같아야 한다. 추가 보존 배열은 이력당 1,024바이트 이내여야 한다. 공통 준비를 포함해 30회 사용 기준 평균 총 경과 시간이 전체 표의 절반 이하이고 원래 새 위치의 1.25배 이하여야 비용 개선을 인정한다. 시드 941801로 이력을 짝지어 4,096회 재표집하고 두 시간 비율의 95% 상한도 이 기준 안이어야 한다. 1회 및 30회, 조회 p95와 CPU, 평균 시간의 손익분기 재사용 횟수를 함께 보고한다.
+- 별도로 원래 두 방법 대비 평균 +0.25곳과 각각 95% 하한 양수, 원래 보완 대비 환경별 하한 −0.50곳 이상을 유지하고 실제 변화에서의 손실을 확인한다. 적응식 위치 선정은 제거했으므로 그 효과로 해석하지 않는다. 이번 시험은 이전 모델 판독의 재채점과 맥의 로컬 SQLite에 한정한다.

@@ -654,6 +654,7 @@ ROUNDS = (
     ("memodaymirrorprobe", ("data", "measure", "score", "verify")),
     ("memodayblindmirror", ("data", "measure", "score", "verify")),
     ("memodaymirrorbound", ("data", "score", "verify")),
+    ("memodayplanlookup", ("data", "plan", "measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1113,6 +1114,7 @@ CAPTURES = {
     9397,
     9401,
     9405,
+    9413,
 }
 
 
