@@ -59933,3 +59933,21 @@ R8490의 회귀 계수와 R8453·8454의 모델 가중치를 그대로 고정한
 새 주문에서 예정한 2,048건에 한해 SQL 한 번으로 보관값 또는 최신값을 받았다. 저장한 응답은 1×8,192 배열 하나이며 미선택 행은 −1이다. 판독기는 응답과 공개된 동일 상품 기록을 비교할 수 있다. 모의 도구가 어느 출처를 택했는지는 주지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayecho_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8498-prefix-repair-memodayecho-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8498-prefix-repair-memodayecho-extra.npz)
+
+### R8499 Qwen에서 관측한 값의 일치 여부로 기억 선택
+
+GB10에서 R8500과 동시에 실행했다. 세 번째 응답이 그 상품의 과거 기록과 같으면 앞선 두 응답으로 만든 코드를 선택한다. 이외에는 R8490의 학습 규칙을 유지했다. 정정 직후 최종 일수와 함께 내부 네 가지 선택도 별도 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayecho_run.py) · [실험 정보](../research/results/rtm-autoresearch-8499-prefix-repair-memodayecho-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8499-prefix-repair-memodayecho-qwen.npz)
+
+### R8500 Gemma에서 동일한 2,048개 추가 응답 판독
+
+Qwen과 같은 자료와 순서, 동일 조회·판독 횟수로 세 초기값을 시험했다. 두 모델의 입력과 출력을 별도 경로로 격리하고 원본 해시를 대조했다. 내부·외부·학습 직접 판독은 모두 보관값을 비교할 수 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayecho_run.py) · [실험 정보](../research/results/rtm-autoresearch-8500-prefix-repair-memodayecho-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8500-prefix-repair-memodayecho-gemma.npz)
+
+### R8501 출처를 모르는 28개 예측 확정
+
+과거값이 돌아올 확률 0.5를 반영해 훈련 법칙과 시험 법칙 각각에서 세 번째 응답과 배송일의 결합확률을 계산했다. 지연 결과와 첫 두 관측은 다음 주문에 이월하고 세 번째 응답은 현재 주문에만 사용했다. 개별 출처와 정답을 채점에 쓰기 전에 모든 예측과 검산 코드를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayecho_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8501-prefix-repair-memodayecho-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8501-prefix-repair-memodayecho-policy.npz)

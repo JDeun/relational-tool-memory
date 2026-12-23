@@ -50,7 +50,7 @@ def fits(data, public):
     return residual
 
 
-def evaluate(data, base):
+def evaluate(data, base, *, echo_audit=None):
     """Replay a seven-run panel against the same frozen training captures."""
     public, policy, score = map(data.read, (base, base + 4, base + 5))
     choice = policy["choice"]
@@ -61,7 +61,13 @@ def evaluate(data, base):
     streams, length = data.TEST[1:3]
     train = _filter(p, streams, length, 1 / 32, 0.1, 0.9)
     extra = data.read(base + 1)["extra"]
-    verify_extra(public, extra, policy, truth, data.TEST)
+    rule = None
+    additional = {}
+    if echo_audit is None:
+        verify_extra(public, extra, policy, truth, data.TEST)
+        recount(choice, truth["target"], truth["age"], score)
+    else:
+        rule, additional = echo_audit(data, public, extra, policy, truth, score)
     c = attenuation(p, length, public["gate"])
     np.testing.assert_allclose(c, public["posterior"], atol=1e-12, rtol=0)
     wrong = public["wrongPrevious"]
@@ -79,7 +85,6 @@ def evaluate(data, base):
         if expected != wrong[i]:
             raise AssertionError("Unexpected feedback alteration")
     attenuation({**p, "previous": wrong}, length, public["wrongGate"])
-    recount(choice, truth["target"], truth["age"], score)
     stats = []
     slot_checks = []
     for j in range(2):
@@ -93,6 +98,7 @@ def evaluate(data, base):
                 choice[j],
                 training.read(8453 + j),
                 public["weights"][j],
+                rule=rule,
             )
         )
         err = errors(public, extra, capture, pair.read(8384 + j), methods=1)
@@ -118,11 +124,13 @@ def evaluate(data, base):
                 *data.HISTORICAL,
                 8480,
                 8487,
+                *((8490,) if echo_audit is not None else ()),
                 *range(base, base + 6),
             )
         ],
         "layout": "For each seed: maximum live internal, live external, prefix, correction, disabled, GRU, code and veto score errors, live, prefix and restoration mismatches, flips on feasible corruption and forced ordinary top-token changes. Training gradients verified per model, seed and path. Slot errors include every two and three diagnostic update.",
     }, {
+        **additional,
         "checks": np.stack(stats),
         "slotErrors": np.stack(slot_checks),
         "gradient": fits(data, public),

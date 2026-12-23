@@ -14,7 +14,7 @@ _WEIGHTS = (
 )
 
 
-def checks(public, raw, pred, archive, weights):
+def checks(public, raw, pred, archive, weights, *, rule=None):
     """Return eight maximum errors and five decision-change counts per seed."""
     from rtm_repair_memodayveto_replay import check as replay_codes
     from rtm_repair_memodayveto_rule import check as replay_scores
@@ -75,7 +75,8 @@ def checks(public, raw, pred, archive, weights):
         raise ValueError("Invalid third-receipt decisions")
     if weights.shape != (3, 3, 3, 15) or not np.isfinite(weights).all():
         raise ValueError("Invalid logistic weights")
-    score_error = float(replay_scores(raw, weights, public["gate"]))
+    verify_rule = replay_scores if rule is None else rule
+    score_error = float(verify_rule(raw, weights, public["gate"]))
     if not 0 <= score_error <= 1e-8:
         raise AssertionError("Third-receipt score mismatch")
     out = np.empty((3, 13), dtype=np.float64)
