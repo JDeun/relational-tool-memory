@@ -1,0 +1,148 @@
+"""Bilingual questions and reports from a fictional fabrication workshop."""
+
+ROWS = (
+    (
+        (
+            "Can the 3D printer handle a model that needs 90 minutes in one run?",
+            "Does the print fee depend on how much filament the printer uses?",
+            "Each print run can last up to two hours. We bill by the gram of filament used.",
+            "Each print run can last up to two hours. We bill by the minute of printing time alone.",
+            "Each print run can last up to one hour. We bill by the gram of filament used.",
+            "Each print run can last up to one hour. We bill by the minute of printing time alone.",
+        ),
+        (
+            "3D 프린터로 출력에 90분이 걸리는 모형을 한 번에 뽑을 수 있나요?",
+            "출력 요금은 프린터가 쓴 필라멘트의 양에 따라 달라지나요?",
+            "한 번에 최대 두 시간까지 출력할 수 있습니다. 요금은 사용한 필라멘트 무게를 그램 단위로 계산합니다.",
+            "한 번에 최대 두 시간까지 출력할 수 있습니다. 요금은 출력 시간만 기준으로 분 단위로 계산합니다.",
+            "한 번에 최대 한 시간까지 출력할 수 있습니다. 요금은 사용한 필라멘트 무게를 그램 단위로 계산합니다.",
+            "한 번에 최대 한 시간까지 출력할 수 있습니다. 요금은 출력 시간만 기준으로 분 단위로 계산합니다.",
+        ),
+    ),
+    (
+        (
+            "In the bag class, do we embroider the fabric before sewing the side seams?",
+            "Does each student get a sewing machine of their own to use in class?",
+            "Each student has a separate machine. We embroider the flat fabric first and then sew up the sides.",
+            "Two students share each machine. We embroider the flat fabric first and then sew up the sides.",
+            "Each student has a separate machine. We sew up the sides first and then add the embroidery.",
+            "Two students share each machine. We sew up the sides first and then add the embroidery.",
+        ),
+        (
+            "가방 수업에서 옆선을 꿰매기 전에 천에 자수를 놓나요?",
+            "수업 중에는 수강생마다 재봉틀을 한 대씩 쓰나요?",
+            "재봉틀은 한 사람당 한 대씩 배정합니다. 천을 펼쳐 자수를 먼저 놓고 옆선을 꿰맵니다.",
+            "재봉틀은 두 사람이 한 대를 함께 씁니다. 천을 펼쳐 자수를 먼저 놓고 옆선을 꿰맵니다.",
+            "재봉틀은 한 사람당 한 대씩 배정합니다. 옆선을 먼저 꿰매고 자수를 놓습니다.",
+            "재봉틀은 두 사람이 한 대를 함께 씁니다. 옆선을 먼저 꿰매고 자수를 놓습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I collect a laser-cut sign at noon on Friday?",
+            "Will I get a text message when the sign is ready?",
+            "The Friday pickup counter is open from ten in the morning to two in the afternoon. We send pickup notices by text.",
+            "The Friday pickup counter is open from ten in the morning to two in the afternoon. We send pickup notices by email only.",
+            "The Friday pickup counter is open from two to six in the afternoon. We send pickup notices by text.",
+            "The Friday pickup counter is open from two to six in the afternoon. We send pickup notices by email only.",
+        ),
+        (
+            "레이저로 자른 간판을 금요일 낮 12시에 찾을 수 있나요?",
+            "간판이 완성되면 문자 메시지를 보내 주시나요?",
+            "금요일 수령 창구는 오전 10시부터 오후 2시까지 엽니다. 수령 안내는 문자로 보내 드립니다.",
+            "금요일 수령 창구는 오전 10시부터 오후 2시까지 엽니다. 수령 안내는 이메일로만 보내 드립니다.",
+            "금요일 수령 창구는 오후 2시부터 6시까지 엽니다. 수령 안내는 문자로 보내 드립니다.",
+            "금요일 수령 창구는 오후 2시부터 6시까지 엽니다. 수령 안내는 이메일로만 보내 드립니다.",
+        ),
+    ),
+    (
+        (
+            "Do the robots in the build session move on wheels?",
+            "Can a team of three enter the robot race?",
+            "Race teams consist of two to four people. Each robot rolls on a pair of wheels.",
+            "Race teams consist of exactly two people. Each robot rolls on a pair of wheels.",
+            "Race teams consist of two to four people. Each robot walks on six legs and has no wheels.",
+            "Race teams consist of exactly two people. Each robot walks on six legs and has no wheels.",
+        ),
+        (
+            "조립 시간에 만드는 로봇은 바퀴로 움직이나요?",
+            "세 명이 한 팀으로 로봇 경주에 나갈 수 있나요?",
+            "경주에는 두 명에서 네 명까지 한 팀으로 참가합니다. 로봇은 바퀴 두 개로 굴러갑니다.",
+            "경주에는 정확히 두 명이 한 팀으로 참가합니다. 로봇은 바퀴 두 개로 굴러갑니다.",
+            "경주에는 두 명에서 네 명까지 한 팀으로 참가합니다. 로봇은 바퀴 없이 여섯 다리로 걷습니다.",
+            "경주에는 정확히 두 명이 한 팀으로 참가합니다. 로봇은 바퀴 없이 여섯 다리로 걷습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the screen printing kit come with a shirt?",
+            "Can I use two ink colors on a single shirt during the workshop?",
+            "One blank shirt is included in the kit. The ink limit is three colors per shirt.",
+            "One blank shirt is included in the kit. The ink limit is one color per shirt.",
+            "Blank shirts are sold separately from the kit. The ink limit is three colors per shirt.",
+            "Blank shirts are sold separately from the kit. The ink limit is one color per shirt.",
+        ),
+        (
+            "실크스크린 재료 세트에 티셔츠가 들어 있나요?",
+            "실습 때 티셔츠 한 장에 잉크 두 가지 색을 쓸 수 있나요?",
+            "재료 세트에 무지 티셔츠 한 장이 들어 있습니다. 티셔츠 한 장당 잉크는 세 가지 색까지 쓸 수 있습니다.",
+            "재료 세트에 무지 티셔츠 한 장이 들어 있습니다. 티셔츠 한 장당 잉크는 한 가지 색만 쓸 수 있습니다.",
+            "무지 티셔츠는 재료 세트와 별도로 판매합니다. 티셔츠 한 장당 잉크는 세 가지 색까지 쓸 수 있습니다.",
+            "무지 티셔츠는 재료 세트와 별도로 판매합니다. 티셔츠 한 장당 잉크는 한 가지 색만 쓸 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the 3D scanning booth on the same floor as reception?",
+            "Will the download link for my scan still work ten days after the session?",
+            "Download links remain active for two weeks. Reception and the scanning booth are both on the ground floor.",
+            "Download links expire after one week. Reception and the scanning booth are both on the ground floor.",
+            "Download links remain active for two weeks. The scanning booth is one floor above reception.",
+            "Download links expire after one week. The scanning booth is one floor above reception.",
+        ),
+        (
+            "3D 스캔 부스와 안내 데스크가 같은 층에 있나요?",
+            "스캔한 날로부터 열흘 뒤에도 다운로드 링크가 유효한가요?",
+            "다운로드 링크는 두 주 동안 유효합니다. 안내 데스크와 스캔 부스는 모두 1층에 있습니다.",
+            "다운로드 링크는 한 주 뒤에 만료됩니다. 안내 데스크와 스캔 부스는 모두 1층에 있습니다.",
+            "다운로드 링크는 두 주 동안 유효합니다. 스캔 부스는 안내 데스크보다 한 층 위에 있습니다.",
+            "다운로드 링크는 한 주 뒤에 만료됩니다. 스캔 부스는 안내 데스크보다 한 층 위에 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I leave an unfinished scarf on the loom overnight?",
+            "Does the weaving room have more floor looms than table looms?",
+            "Your scarf can stay on the loom until the next morning. The room has six floor looms and four table looms.",
+            "Your scarf can stay on the loom until the next morning. The room has four floor looms and six table looms.",
+            "You must remove your scarf from the loom before closing each day. The room has six floor looms and four table looms.",
+            "You must remove your scarf from the loom before closing each day. The room has four floor looms and six table looms.",
+        ),
+        (
+            "짜다 만 목도리를 밤새 베틀에 걸어 두어도 되나요?",
+            "직조실에는 탁상형 베틀보다 바닥형 베틀이 더 많나요?",
+            "목도리는 다음 날 아침까지 베틀에 걸어 두셔도 됩니다. 직조실에는 바닥형 베틀 여섯 대와 탁상형 베틀 네 대가 있습니다.",
+            "목도리는 다음 날 아침까지 베틀에 걸어 두셔도 됩니다. 직조실에는 바닥형 베틀 네 대와 탁상형 베틀 여섯 대가 있습니다.",
+            "매일 문을 닫기 전에 목도리를 베틀에서 떼어 내셔야 합니다. 직조실에는 바닥형 베틀 여섯 대와 탁상형 베틀 네 대가 있습니다.",
+            "매일 문을 닫기 전에 목도리를 베틀에서 떼어 내셔야 합니다. 직조실에는 바닥형 베틀 네 대와 탁상형 베틀 여섯 대가 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can visitors operate the prototypes at the makers' fair booths?",
+            "Is the audience vote held after the live demonstrations?",
+            "The audience votes after the last demonstration. Visitors can operate the prototypes at the booths.",
+            "The audience votes before the first demonstration. Visitors can operate the prototypes at the booths.",
+            "The audience votes after the last demonstration. Only exhibitors may operate the prototypes at the booths.",
+            "The audience votes before the first demonstration. Only exhibitors may operate the prototypes at the booths.",
+        ),
+        (
+            "메이커 박람회 부스에서 관람객이 시제품을 직접 작동해 볼 수 있나요?",
+            "현장 시연이 끝난 뒤에 관객 투표를 하나요?",
+            "마지막 시연이 끝나면 관객 투표를 합니다. 부스에서 관람객이 시제품을 직접 작동해 볼 수 있습니다.",
+            "첫 시연을 시작하기 전에 관객 투표를 합니다. 부스에서 관람객이 시제품을 직접 작동해 볼 수 있습니다.",
+            "마지막 시연이 끝나면 관객 투표를 합니다. 부스에서 시제품을 작동할 수 있는 사람은 출품자뿐입니다.",
+            "첫 시연을 시작하기 전에 관객 투표를 합니다. 부스에서 시제품을 작동할 수 있는 사람은 출품자뿐입니다.",
+        ),
+    ),
+)

@@ -1,0 +1,148 @@
+"""Bilingual visitor questions at a fictional observatory."""
+
+ROWS = (
+    (
+        (
+            "Does the meteor watch start at nine in the evening?",
+            "Do we meet on the roof for the meteor watch?",
+            "The meteor watch starts at nine in the evening. Everyone meets on the roof.",
+            "The meteor watch starts at nine in the evening. Everyone meets in the courtyard.",
+            "The meteor watch starts at eleven in the evening. Everyone meets on the roof.",
+            "The meteor watch starts at eleven in the evening. Everyone meets in the courtyard.",
+        ),
+        (
+            "유성 관측 행사는 밤 아홉 시에 시작하나요?",
+            "유성 관측 행사에 참가하려면 옥상에 모이나요?",
+            "유성 관측 행사는 밤 아홉 시에 시작합니다. 참가자는 모두 옥상에 모입니다.",
+            "유성 관측 행사는 밤 아홉 시에 시작합니다. 참가자는 모두 안뜰에 모입니다.",
+            "유성 관측 행사는 밤 열한 시에 시작합니다. 참가자는 모두 옥상에 모입니다.",
+            "유성 관측 행사는 밤 열한 시에 시작합니다. 참가자는 모두 안뜰에 모입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I borrow two pairs of binoculars on one visitor pass at the same time?",
+            "Can I keep the binoculars for an hour in a single loan?",
+            "Each binocular loan lasts up to one hour. A visitor pass covers up to two pairs at a time.",
+            "Each binocular loan lasts up to twenty minutes. A visitor pass covers up to two pairs at a time.",
+            "Each binocular loan lasts up to one hour. A visitor pass covers one pair at a time.",
+            "Each binocular loan lasts up to twenty minutes. A visitor pass covers one pair at a time.",
+        ),
+        (
+            "방문증 한 장으로 쌍안경 두 대를 동시에 빌릴 수 있나요?",
+            "쌍안경을 한 번 빌리면 한 시간 동안 써도 되나요?",
+            "쌍안경은 한 번에 최대 한 시간까지 대여합니다. 방문증 한 장으로 동시에 두 대까지 빌릴 수 있습니다.",
+            "쌍안경은 한 번에 최대 이십 분까지 대여합니다. 방문증 한 장으로 동시에 두 대까지 빌릴 수 있습니다.",
+            "쌍안경은 한 번에 최대 한 시간까지 대여합니다. 방문증 한 장으로 한 번에 한 대씩 빌릴 수 있습니다.",
+            "쌍안경은 한 번에 최대 이십 분까지 대여합니다. 방문증 한 장으로 한 번에 한 대씩 빌릴 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Do dome tour reservations open a month before the tour?",
+            "Do I pay for the dome tour when I arrive?",
+            "Booking for each dome tour opens one month in advance. The full fee is due on arrival.",
+            "Booking for each dome tour opens one month in advance. The full fee is due at the time of booking.",
+            "Booking for each dome tour opens three days in advance. The full fee is due on arrival.",
+            "Booking for each dome tour opens three days in advance. The full fee is due at the time of booking.",
+        ),
+        (
+            "관측 돔 견학은 견학일 한 달 전부터 예약을 받나요?",
+            "관측 돔 견학비는 도착할 때 내나요?",
+            "관측 돔 견학 예약은 견학일 한 달 전부터 받습니다. 견학비는 도착할 때 전액 납부합니다.",
+            "관측 돔 견학 예약은 견학일 한 달 전부터 받습니다. 견학비는 예약할 때 전액 납부합니다.",
+            "관측 돔 견학 예약은 견학일 사흘 전부터 받습니다. 견학비는 도착할 때 전액 납부합니다.",
+            "관측 돔 견학 예약은 견학일 사흘 전부터 받습니다. 견학비는 예약할 때 전액 납부합니다.",
+        ),
+    ),
+    (
+        (
+            "Is north at the top of the printed Moon map?",
+            "Are the crater names on the printed Moon map in red?",
+            "The Moon map prints crater names in red. The top edge of the map marks north.",
+            "The Moon map prints crater names in blue. The top edge of the map marks north.",
+            "The Moon map prints crater names in red. The top edge of the map marks south.",
+            "The Moon map prints crater names in blue. The top edge of the map marks south.",
+        ),
+        (
+            "인쇄된 달 지도의 위쪽이 북쪽인가요?",
+            "인쇄된 달 지도에 크레이터 이름이 빨간색으로 적혀 있나요?",
+            "달 지도에는 크레이터 이름을 빨간색으로 인쇄합니다. 지도의 위쪽은 북쪽입니다.",
+            "달 지도에는 크레이터 이름을 파란색으로 인쇄합니다. 지도의 위쪽은 북쪽입니다.",
+            "달 지도에는 크레이터 이름을 빨간색으로 인쇄합니다. 지도의 위쪽은 남쪽입니다.",
+            "달 지도에는 크레이터 이름을 파란색으로 인쇄합니다. 지도의 위쪽은 남쪽입니다.",
+        ),
+    ),
+    (
+        (
+            "Do visitors adjust the focus themselves at the west telescope?",
+            "Does the west telescope track stars automatically?",
+            "Visitors set the focus on the west telescope themselves. A motor tracks the stars automatically.",
+            "Visitors set the focus on the west telescope themselves. The guide turns a hand crank to track the stars.",
+            "The guide alone sets the focus on the west telescope. A motor tracks the stars automatically.",
+            "The guide alone sets the focus on the west telescope. The guide turns a hand crank to track the stars.",
+        ),
+        (
+            "서쪽 망원경은 관람객이 직접 초점을 맞추나요?",
+            "서쪽 망원경은 별을 자동으로 추적하나요?",
+            "서쪽 망원경의 초점은 관람객이 직접 맞춥니다. 모터가 별의 움직임을 자동으로 따라갑니다.",
+            "서쪽 망원경의 초점은 관람객이 직접 맞춥니다. 안내원이 손잡이를 직접 돌려 별의 움직임을 따라갑니다.",
+            "서쪽 망원경의 초점은 안내원만 조절합니다. 모터가 별의 움직임을 자동으로 따라갑니다.",
+            "서쪽 망원경의 초점은 안내원만 조절합니다. 안내원이 손잡이를 직접 돌려 별의 움직임을 따라갑니다.",
+        ),
+    ),
+    (
+        (
+            "Does the dawn shuttle to the observatory leave from the train station?",
+            "Is the scheduled ride on the dawn shuttle thirty minutes long?",
+            "The timetable allows thirty minutes for the dawn shuttle ride. The shuttle departs from the train station.",
+            "The timetable allows fifty minutes for the dawn shuttle ride. The shuttle departs from the train station.",
+            "The timetable allows thirty minutes for the dawn shuttle ride. The shuttle departs from the ferry terminal.",
+            "The timetable allows fifty minutes for the dawn shuttle ride. The shuttle departs from the ferry terminal.",
+        ),
+        (
+            "천문대로 가는 새벽 셔틀은 기차역에서 출발하나요?",
+            "시간표상 새벽 셔틀의 운행 시간은 삼십 분인가요?",
+            "시간표상 새벽 셔틀의 소요 시간은 삼십 분입니다. 셔틀은 기차역에서 출발합니다.",
+            "시간표상 새벽 셔틀의 소요 시간은 오십 분입니다. 셔틀은 기차역에서 출발합니다.",
+            "시간표상 새벽 셔틀의 소요 시간은 삼십 분입니다. 셔틀은 여객선 터미널에서 출발합니다.",
+            "시간표상 새벽 셔틀의 소요 시간은 오십 분입니다. 셔틀은 여객선 터미널에서 출발합니다.",
+        ),
+    ),
+    (
+        (
+            "Do we make the base of the rotating star chart out of cardboard?",
+            "Do we work in pairs in the star chart workshop?",
+            "We cut the base of each rotating star chart from cardboard. Participants work in pairs.",
+            "We cut the base of each rotating star chart from cardboard. Each participant works alone.",
+            "We cut the base of each rotating star chart from thin plywood. Participants work in pairs.",
+            "We cut the base of each rotating star chart from thin plywood. Each participant works alone.",
+        ),
+        (
+            "회전 별자리판의 밑판은 두꺼운 종이로 만드나요?",
+            "별자리판 만들기 수업에서는 두 명씩 짝을 지어 작업하나요?",
+            "회전 별자리판의 밑판은 두꺼운 종이를 잘라 만듭니다. 참가자는 두 명씩 짝을 지어 작업합니다.",
+            "회전 별자리판의 밑판은 두꺼운 종이를 잘라 만듭니다. 참가자는 각자 혼자 작업합니다.",
+            "회전 별자리판의 밑판은 얇은 합판을 잘라 만듭니다. 참가자는 두 명씩 짝을 지어 작업합니다.",
+            "회전 별자리판의 밑판은 얇은 합판을 잘라 만듭니다. 참가자는 각자 혼자 작업합니다.",
+        ),
+    ),
+    (
+        (
+            "Will my souvenir photo of Saturn come as a PNG file?",
+            "Will my Saturn photo be ready on the day of my visit?",
+            "Your Saturn photo is ready on the day of your visit. The file format is PNG.",
+            "Your Saturn photo is ready two days after your visit. The file format is PNG.",
+            "Your Saturn photo is ready on the day of your visit. The file format is JPEG.",
+            "Your Saturn photo is ready two days after your visit. The file format is JPEG.",
+        ),
+        (
+            "기념으로 받는 토성 사진은 PNG 파일인가요?",
+            "토성 사진은 방문 당일에 완성되나요?",
+            "토성 사진은 방문 당일에 완성됩니다. 파일 형식은 PNG입니다.",
+            "토성 사진은 방문 이틀 뒤에 완성됩니다. 파일 형식은 PNG입니다.",
+            "토성 사진은 방문 당일에 완성됩니다. 파일 형식은 JPEG입니다.",
+            "토성 사진은 방문 이틀 뒤에 완성됩니다. 파일 형식은 JPEG입니다.",
+        ),
+    ),
+)

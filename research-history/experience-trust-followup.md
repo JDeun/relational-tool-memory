@@ -67469,3 +67469,41 @@ R9422 후 한 번의 탐색 추적에서 압축 함수의 np.unique(order) 줄�
 - 구간 혼합은 무변화, 연속 구간 한 곳 반전, 각 8개짜리 구간의 독립 반전, 각 주소의 독립 반전 가설에 각각 1/4을 준다. 연속 구간 길이는 4의 배수인 4∼32에서 균등, 각 길이의 시작점도 균등이다. 관측과 가설이 다를 때마다 우도에 1/7을 곱한다. 독립 성분에서 미관측 반전 확률은 1/2, 관측은 7/8 신뢰한다. 사후 왼쪽 확률에 8을 곱해 최근접 정수로 반올림하고 동점은 짝수다. 관계 판정에서 정확히 1/2인 곳은 기대 0.5점, 모델에서는 양쪽 가중치를 1/2씩 쓴다. 최초 두 단계의 균등 평균만 성능에 사용한다.
 - 사전 지정한 네 구간 추출과 구간 혼합을 기준 후보로 한다. 일곱 환경 균등 평균에서 상위 여덟과 전체 균등의 같은 판독보다 각각 32곳당 +0.5곳 이상, 95% 하한 양수여야 추출의 이득을 인정한다. 첫 두 세계의 9∼16위에서 평균 6곳 이상도 요구한다. 같은 네 구간 추출에서 단순 관측 교체·구간 다수결·기존 표 각각보다 평균 +0.25곳과 하한 양수, 관측 교체 대비 환경별 하한 −1곳 이상이어야 새 판독을 채택한다. 양쪽 모두 미관측인 곳의 차이는 보조 진단이다. 정정의 완전 복원과 철회 복원은 필수다.
 - R9392의 0·1·2·4·12번을 같은 선택과 확신으로 다시 채점한다. 512건당 내부가 모든 직접 방식과 쓰기 제거를 각각 8건 이상 앞서고 95% 하한 양수여야 이 패널에서 내부 이득을 인정한다. 시드 943301로 이력 128개를 4,096회 짝 재표집한다. 문항은 재사용했고 구간 변화는 설계에 맞췄으므로 새 영역에서의 일반화로 세지 않는다.
+
+### R9430 새 과거 이력과 순위 밖의 변화
+
+시드 9430000∼9430127로 순위 32개와 여덟 개씩의 네 추출을 만들었다. [고정한 입력](https://github.com/JDeun/relational-tool-memory/commit/f4dcd34cf4c212847e67b9fa041234bc0d2893b6)에서 변화 위치는 공개 순위에 의해 정하고 임의 추출과 모델 정답은 입력하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblindrank_data.py) · [실험 정보](../research/results/rtm-autoresearch-9430-prefix-repair-memodayblindrank-data.json) · [원본 배열](../research/results/rtm-autoresearch-9430-prefix-repair-memodayblindrank-data.npz)
+
+### R9431 주소별 오염과 정정 및 철회
+
+일곱 변화와 네 추출마다 깨끗한 캐시·오염·정정·롤백을 차례로 조회했다. SQLite SELECT와 회신 여덟 개의 인출에 평균 5.86µs가 걸렸다. 추출과 판독, 캐시 적재 및 모델 실행은 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblindrank_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9431-prefix-repair-memodayblindrank-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9431-prefix-repair-memodayblindrank-measure.npz)
+
+### R9432 순위별 여덟 응답으로 관계 추론
+
+구간별 고정 가설과 연속 구간 가설을 실제 회신에 따라 재가중했다. 145개 구조적 가설과 주소별 독립 성분의 질량을 정수 단위로 합산해 확신을 1/8 단위로 정했다. [회신과 여섯 정책의 고정본](https://github.com/JDeun/relational-tool-memory/commit/5d3e5e373117e14457f042977d327566371fd45c)을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblindrank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9432-prefix-repair-memodayblindrank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9432-prefix-repair-memodayblindrank-policy.npz)
+
+### R9433 조회 위치와 판독 효과의 분리
+
+네 구간에서 두 곳씩 확인하면 같은 구간 혼합에서 상위만 보는 경우보다 32곳당 +6.5823곳, 전체 균등보다 +1.2257곳이다. 첫 두 세계에서 9∼16위 적중은 평균 4→7.5371곳이었다. 구간 다수결의 28.5039곳이 혼합의 28.2447곳보다 높았다. 두 모델 내부 혼합은 직접 x보다 512건당 각각 5.61건과 24.74건을 덜 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblindrank_score.py) · [실험 정보](../research/results/rtm-autoresearch-9433-prefix-repair-memodayblindrank-score.json) · [원본 배열](../research/results/rtm-autoresearch-9433-prefix-repair-memodayblindrank-score.npz)
+
+### R9434 구간 확률과 공통 미관측 위치 검산
+
+[검산기](../research/evaluations/rtm_repair_memodayblindrank_audit.py)로 실제 조회, 오염 및 복원, 각 구간의 누적 우도와 모든 점수를 다시 계산했다. 상위 여덟 응답만으로 첫 두 세계를 구분할 수 없었다. 추출 개선만 이 조건에서 채택하며 혼합 판독과 내부 고유 이득은 기각한다. 순위 밖에 변화를 배치한 시험이므로 임의 환경에 일반화하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblindrank_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9434-prefix-repair-memodayblindrank-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9434-prefix-repair-memodayblindrank-verify.npz)
+
+### R9435∼9441 사전 등록 · 원래 상태와 내부 변화량의 가중치를 따로 학습한다
+
+R9394에서 평균 x가 내부 혼합보다 강했다. 원래 상태가 가진 신호를 잃지 않도록 17층 어텐션 직후 두 보고의 가중 평균 x와 내부 결합이 여기에 더하는 벡터 h−x를 분리해서 읽는다. 합쳐진 h만 읽을 때보다 나아지지만 같은 차원의 직접 대조를 일관되게 앞서지는 못할 것으로 예상한다.
+
+- 천문대와 제작실의 새 상황 16개, 두 언어, 같은 보고의 두 질문, 네 조합, 두 기관이다. R9267·9316·9323·9365·9386의 문장과 재사용하지 않는다. 시드 943501로 보고 조합, 943502로 후크용 이력만 정한다. 계수를 고정한 다음 GB10에서 두 모델에 입력한다. R9430∼9432의 128개 이력, 여섯 정책 중 네 구간 추출의 구간 혼합과 구간 다수결을 재사용한다. 첫 두 단계의 모든 환경을 균등 평균하며 정정·철회는 복원 검사에 쓴다. 새 이력이 아니라 새 언어 문항 시험이다.
+- R9267·9268·9310과 R9387·9388의 훈련 자료로 언어·모델별 9개 출처 비율에 R9389와 같은 표준화와 폭에 비례한 릿지를 쓴다. 학습 표적은 두 정답의 비율 가중 평균이다. 두 배 폭에서 [x,h−x]와 [x,z−x], [x,d−x], [x,x], [x,p(1−p)|x₁−x₂|]를 비교한다. z는 각 보고를 원래 블록에 거친 결과의 가중 평균, d는 게이트와 상향 투영의 곱부터 가중 평균해 하향 투영 및 정규화한 뒤 x를 더한 값이다. 같은 내부 계수로 [x,z−x]를 읽는 교체 대조와 두 보고 평균을 원래 블록에 넣은 쓰기 제거를 포함한다. 기존 단일 h·x·z 판독과 양쪽 비율을 1/2로 고정한 내부 대조도 포함한다. 새 학습은 판독기에 한정한다.
+- 두 백본마다 구간 혼합에서 분리 판독이 단일 h보다 512건당 8건 이상 앞서고 95% 하한 양수면 개선이다. 내부 고유 우위는 모든 직접 대조와 쓰기 제거 각각에 대해서도 같은 기준을 충족하고 다수결에서 직접 대조 대비 평균 손실이 1건 이하일 때만 인정한다. 시드 944001로 이력과 상황을 각각 짝지어 4,096회 재표집한다. 판정과 철회 후 점수 복원, 후크를 사용하지 않은 일반 입력의 로짓 보존, 실제 후크와 혼합 수식의 오차 0.001 이하를 확인한다. 단순 실행 시간이나 상용성은 판정하지 않는다.

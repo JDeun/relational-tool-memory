@@ -18120,6 +18120,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9429-전체-상태와-복원-및-시간의-교차-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9430 새 과거 이력과 순위 밖의 변화
+
+[실험 기록](experience-trust-followup.md#r9430-새-과거-이력과-순위-밖의-변화)에서 입력과 검증 범위를 확인한다.
+
+## R9431 주소별 오염과 정정 및 철회
+
+[실험 기록](experience-trust-followup.md#r9431-주소별-오염과-정정-및-철회)에서 입력과 검증 범위를 확인한다.
+
+## R9432 순위별 여덟 응답으로 관계 추론
+
+[실험 기록](experience-trust-followup.md#r9432-순위별-여덟-응답으로-관계-추론)에서 입력과 검증 범위를 확인한다.
+
+## R9433 조회 위치와 판독 효과의 분리
+
+[실험 기록](experience-trust-followup.md#r9433-조회-위치와-판독-효과의-분리)에서 입력과 검증 범위를 확인한다.
+
+## R9434 구간 확률과 공통 미관측 위치 검산
+
+[실험 기록](experience-trust-followup.md#r9434-구간-확률과-공통-미관측-위치-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22945,6 +22965,11 @@ python research/evaluations/rtm_repair_memodaydistinct_verify.py
 # python research/evaluations/rtm_repair_memodaypolyhistory_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaypolyhistory_score.py
 python research/evaluations/rtm_repair_memodaypolyhistory_verify.py
+python research/evaluations/rtm_repair_memodayblindrank_data.py
+# python research/evaluations/rtm_repair_memodayblindrank_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayblindrank_policy.py
+python research/evaluations/rtm_repair_memodayblindrank_score.py
+python research/evaluations/rtm_repair_memodayblindrank_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
