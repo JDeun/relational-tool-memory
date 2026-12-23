@@ -62394,3 +62394,21 @@ R8778 배송일 훈련 자료만으로 네 한영 집단을 한 집단씩 빼 �
 R8782의 쓰기 제거·내부 쓰기·명시용 판독기를 다시 학습하지 않고 적용했다. 각 분기의 원래 점수와 정렬된 두 후보, 두 출처 점수 차이에 대한 양 방향 선택도 함께 봉인한다. 실제 정책 정답은 아직 사용하지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayfactor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8807-prefix-repair-memodayfactor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8807-prefix-repair-memodayfactor-policy.npz)
+
+### R8808 문구 변경이 더 큰 손실을 내지만 기호에도 취약
+
+한 캐시 내부 학습 판독의 두 지시 동시 성공은 00·01·10·11 순으로 Qwen 137·56·23·21건, Gemma 180·57·36·40건이다. 문구 손실이 기호 손실보다 각각 12.89·8.20%p 크고 기호쌍 4개 중 3개에서 같은 방향이다. 훈련 대비 00의 하락은 14.16·15.92%p로 20%p 기준에는 이르지 않았다. 두 변화가 함께 있는 11에서 실제 정답은 133·135건으로 두 캐시 196·212건, 직접 212건에 미달했다. 어느 조건도 채택되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfactor_score.py) · [실험 정보](../research/results/rtm-autoresearch-8808-prefix-repair-memodayfactor-score.json) · [원본 배열](../research/results/rtm-autoresearch-8808-prefix-repair-memodayfactor-score.npz)
+
+### R8809 새 번호와 조건별 효과 검산
+
+훈련에서 문형·도구 표시 순서별로 33∼40개의 서로 다른 번호 배정을 확인했다. 16개 집단마다 새 16개씩을 대조했다. 각 모델의 네 조건에서 선택과 효과, 기준을 재계산했다. 문구는 업무와 길이도 함께 바꾼다. 기호별 효과도 일정하지 않다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfactor_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8809-prefix-repair-memodayfactor-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8809-prefix-repair-memodayfactor-verify.npz)
+
+### R8810 숫자별 고정 보정과 한 캐시 결정 봉인
+
+R8778의 배송일 자료에 한영 쌍 한 집단씩 제외한 내부 판독을 재현하니 Qwen 377→444건, Gemma 466→502건이다. 전체 훈련 기록으로 보정치를 다시 구해 네 조건에 고정했다. 복구와 반대 근거에는 내부 쓰기와 같은 보정치를 썼다. 실제 정답을 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoffset_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8810-prefix-repair-memodayoffset-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8810-prefix-repair-memodayoffset-policy.npz)
