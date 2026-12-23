@@ -63752,3 +63752,21 @@ R8974의 모듈과 판독기, 출처 신뢰도 0.70과 중간 점수 절댓값 0
 각 방식은 묶음당 출처 8개를 한 번씩 정해 보고 32건을 한 건씩 읽는다. 백본마다 16묶음과 네 방식, 총 2,048건이다. 보고 문장은 R8948을 재사용한다. 한 묶음씩 예열하고 898003으로 묶음별 네 방식 순서를 섞는다. 두 백본을 순차 실행한다. 모든 방식이 같은 조회와 응답을 사용해야 한다. 내부와 외부의 확률, 조기 종료, 판정이 다르면 비교를 중단한다. 정답은 예측 고정 뒤에 읽는다.
 
 SQL 이력 조회 직전부터 마지막 판정과 장치 동기화까지의 경과 시간, 첫 판정까지의 시간, 공통 조회·계획과 출처 선택 시간, 프로세스 CPU 시간, 토큰 수, GPU 최대 추가 할당 및 GPU 에너지를 측정한다. 공통 본체와 판독기에 더한 모듈의 상주 할당도 해당 방식에 포함한다. 주 판정은 내부 일치도가 혼합 분석식과 동일 외부 계산 각각에 대해 512건 중 정답 수가 적지 않고 초당 정답이 더 많으며 첫 응답 시간의 95백분위, 최대 추가 할당, 정답당 에너지가 더 크지 않은 경우다. 두 백본을 따로 판정한다. 16개 묶음에서 한 차례 잰 결과만으로 장치와 상황에 무관한 우위를 주장하지 않는다.
+
+### R8975 Qwen에서 세 전환 조건의 관계 모듈과 보고 출력을 측정했다
+
+같은 보고에서 A와 B를 각각 읽고 단계별 점수를 저장했다. 혼합 첫 세계는 6개 경로로 256건씩 직접 처리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalignment_run.py) · [실험 정보](../research/results/rtm-autoresearch-8975-prefix-repair-memodayalignment-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8975-prefix-repair-memodayalignment-qwen.npz)
+
+### R8976 Gemma에서 같은 관측과 보고로 여섯 경로를 실행했다
+
+이전 백본 종료 후에 측정했다. 진단 반전과 복원, 다른 묶음 격리, 외부 모듈 점수 일치 검사를 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalignment_run.py) · [실험 정보](../research/results/rtm-autoresearch-8976-prefix-repair-memodayalignment-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8976-prefix-repair-memodayalignment-gemma.npz)
+
+### R8977 두 백본에서 조합한 판정과 실제 응답을 대조해 고정했다
+
+시간을 측정한 3,072건 모두 중간 점수와 선택한 점수, 토큰 수, 조기 종료와 최종 판정이 일치했다. 나머지 환경은 출처별 결과를 조합했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalignment_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8977-prefix-repair-memodayalignment-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8977-prefix-repair-memodayalignment-policy.npz)
