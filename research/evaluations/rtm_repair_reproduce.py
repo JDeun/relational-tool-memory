@@ -579,6 +579,10 @@ ROUNDS = (
     ("memodaysecant", ("data", "score", "verify")),
     ("memodayquerysign", ("data", "train", "fit", "qwen", "policy", "score", "verify")),
     ("memodaydemand", ("data", "policy", "score", "verify")),
+    ("memodayquerycost", ("measure", "score", "verify")),
+    ("memodaycrossdemand", ("data", "score", "verify")),
+    ("memodayfoldcost", ("measure", "score", "verify")),
+    ("memodaydemandcost", ("measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -972,6 +976,9 @@ CAPTURES = {
     9149,
     9156,
     9158,
+    9166,
+    9172,
+    9175,
 }
 
 

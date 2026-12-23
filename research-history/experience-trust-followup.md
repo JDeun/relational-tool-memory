@@ -65355,3 +65355,77 @@ R9169∼9171에서 아홉 번째 조회의 평균 가치는 양수였다. 모든
 - 처음 여덟 곳에서 멈춤, 가중 전체 기대 오류 감소로 항상 하나 더 확인, 해당 장소 이용 빈도와 불확실성만으로 항상 하나 더 확인, 가중 전체 기대 감소가 0.5를 초과할 때만 추가 확인을 비교한다. 12자리 반올림 후 동률이면 앞 순위, 문턱 동률이면 생략한다. 사전 확률표 외에 미래 응답·정답은 사용하지 않는다.
 - 같은 WAL 데이터에서 매 방법이 실제로 따로 읽는다. 순서는 시드 917504로 네 방식의 순열을 뽑아 네 지도에 걸쳐 회전한다. 시계는 조회 주소 선택, SQL, 출처 결정 반환을 포함한다. 이력 순서 발견·상황 게시·고정 확률표 생성·모델 추론은 제외한다. 방법별 결정표를 만드는 시간과 저장량은 별도다. R9159의 두 기관 한영 응답에서 내부와 16층 직접의 가중 512건 환산 정답 수를 재생한다.
 - 선택적 확인은 매번 전체 기대로 아홉 곳을 확인할 때보다 SQL 호출·합계 경과·CPU 시간 모두 5% 이상 감소하고 경과 p95 증가가 5% 이내이며, 두 방식의 환산 정답 손실은 각각 1건 이내여야 한다. 주 평가에서 가중 오류에 추가 조회 횟수의 0.5배를 더한 비용도 여덟 곳 종료와 매번 전체 기대로 아홉 곳 확인 각각보다 0.05 이상 줄어야 한다. 두 비용 개선과 경과·CPU 절감은 시드 917605의 이력 64개 짝 재표집 4,096회에서 95% 구간 하한이 0을 넘어야 한다. 선택적 확인이 SQL과 시간을 줄이지만 1건 이내의 정답 손실 기준을 지키기 어려울 것으로 예상한다. 단순 방식 대비 차이는 보조로만 보고한다.
+
+### R9166 네 방식을 열여섯 프로세스에서 한 기관씩 독립 실행했다
+
+맥 M4에서 각 경로는 영어·한국어 단건 64회와 여덟 보고씩 묶음 32회를 처리했다. 16층 직접은 일찍 종료했다. 내부·17층 직접·제거는 마지막 실제 토큰만 17층 MLP에 보냈다. 내부와 두 직접이 유지한 판독기 및 관계 텐서는 모두 55,824바이트였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerycost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9166-prefix-repair-memodayquerycost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9166-prefix-repair-memodayquerycost-measure.npz)
+
+### R9167 내부의 초당 정답은 16층 직접보다 단건에서 21.8퍼센트 묶음에서 18.5퍼센트 적었다
+
+단건은 내부 43/64와 16층 직접 52/64였다. 묶음은 내부 181/256과 16층 직접 210/256이었다. 내부 묶음의 초당 정답 1.626건은 17층 직접 1.796건보다 낮고 제거 1.132건보다 높았다. 측정 단계는 토큰화부터 판정까지였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerycost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9167-prefix-repair-memodayquerycost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9167-prefix-repair-memodayquerycost-score.npz)
+
+### R9168 모든 판정이 기존 계산과 일치했고 직접 계산 대비 효율 기준은 미달했다
+
+1,280개 판정과 원본 시각, 경로 순서, 토큰과 복사량을 검산했다. 16층 직접 대비 초당 정답 비율의 짝 구간은 단건 [0.638, 0.935], 묶음 [0.750, 0.884]였다. 제거 대비 묶음만 기준을 넘었고 두 크기를 동시에 통과한 비교는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquerycost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9168-prefix-repair-memodayquerycost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9168-prefix-repair-memodayquerycost-verify.npz)
+
+### R9169 새 관측 뒤의 확신을 두 백본에서 측정한 세 수준에 연결했다
+
+R9163이 저장한 실제 조회 응답을 R9128과 R9134의 확률표에 넣었다. 모든 위치에서 이전의 출처 전환 결정이 유지됐다. 주 세 조건에서 현재 이용 빈도를 반영한 경우 393,216개 판단 중 344,050개가 가장 높은 신뢰도로 대응됐다. 관측·배치의 수를 독립 문항 수로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycrossdemand_data.py) · [실험 정보](../research/results/rtm-autoresearch-9169-prefix-repair-memodaycrossdemand-data.json) · [원본 배열](../research/results/rtm-autoresearch-9169-prefix-repair-memodaycrossdemand-data.npz)
+
+### R9170 아홉 번째 확인의 가치는 Qwen에서 4.64건이고 Gemma에서 2.81건이었다
+
+가중 512건 중 여덟 곳에서 멈출 때와 비교한 내부 판독의 정답 증가량이다. 주 세 조건에서 같은 아홉 곳 예산의 균등 정책보다는 각각 2.54건과 1.50건 늘었다. 같은 출처 직접 계산 대비 내부의 차이는 +0.16건과 −4.74건이고 확신 조절은 최고 고정 대비 −0.03건과 −0.12건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycrossdemand_score.py) · [실험 정보](../research/results/rtm-autoresearch-9170-prefix-repair-memodaycrossdemand-score.json) · [원본 배열](../research/results/rtm-autoresearch-9170-prefix-repair-memodaycrossdemand-score.npz)
+
+### R9171 두 기관의 출처 전환을 검산하고 수요에 따른 확인 선택만 채택했다
+
+이력별로 별도 지도 하나씩을 네 조건에서 다시 계산하고 여섯 방법의 일치·불일치 정답 합계를 확인했다. 64개 이력의 전체 지도 평균으로 재구성한 구간에서 현재 수요 대비 균등의 내부 정답 열세는 Qwen 1.87∼3.32건, Gemma 1.06∼2.08건이었다. 내부 고유 이득과 확신 조절 채택은 모두 미달했다. 기존 두 백본 출력의 재생이고 추론 비용 실측을 포함하지 않는다.
+
+첫 재현 검사에서 [초기 검산 기록](../research/results/rejected/r9171/initial-metadata.json)의 입력 목록에 보고 배치 R8927이 빠져 있었다. 검산을 다시 실행해 결과 배열이 동일함을 확인하고 출처 목록에 R8927을 추가했다. 원본 배열과 등록한 판정 기준은 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycrossdemand_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9171-prefix-repair-memodaycrossdemand-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9171-prefix-repair-memodaycrossdemand-verify.npz)
+
+### R9172 마지막 MLP 행렬을 이진 판독 계수에 미리 결합했다
+
+Qwen 16층 상태와 17층 어텐션을 다시 사용했다. 각 언어에 3,584개 계수를 추가하고 마지막 행렬 곱을 내적으로 바꿨다. 실제 관계를 갱신한 세 시점의 두 기관과 정상 첫 기관의 반복 실행을 기록했다. 첫 기관의 여덟 건 묶음 32개를 경로마다 일곱 번씩 순서를 바꿔 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfoldcost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9172-prefix-repair-memodayfoldcost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9172-prefix-repair-memodayfoldcost-measure.npz)
+
+### R9173 마지막 판정에 걸리는 시간은 내부에서 30.2퍼센트 17층 직접에서 31.1퍼센트 줄었다
+
+224묶음 합계에서 내부는 0.63034초에서 0.43974초로, 직접은 0.63750초에서 0.43938초로 줄었다. 제거에서도 1.437배 빨라졌다. 추가 계수 저장량은 경로당 56KiB다. 앞 블록이나 어텐션까지 포함한 전체 속도는 이 측정으로 판단하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfoldcost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9173-prefix-repair-memodayfoldcost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9173-prefix-repair-memodayfoldcost-score.npz)
+
+### R9174 일곱 경로에서 과거 정답과 정정 후 점수 복원을 확인했다
+
+R9159 대비 최대 점수 절대오차는 0.00000176 미만이고 달라진 결정은 없었다. 실제 정상·오염·복원 및 시간 측정의 반복 점수와 시계를 검산했다. 병합한 세 쌍 모두 마지막 단계의 채택 기준을 통과했다. 직접 판독에도 가능한 공통 최적화다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfoldcost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9174-prefix-repair-memodayfoldcost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9174-prefix-repair-memodayfoldcost-verify.npz)
+
+### R9175 새 이력에서 추가 확인 여부를 실제 SQLite 읽기로 비교했다
+
+64개 이력과 네 조건, 각 64개 변화 지도에서 매번 네 정책이 독립적으로 읽었다. 주 세 조건 12,288개 중 선택적 정책은 7,856개에서 여덟 곳 뒤 종료했고 4,432개에서 한 곳 더 확인했다. 정책표 저장량은 여덟 곳 종료 1,179바이트, 나머지 각각 2,459바이트였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydemandcost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9175-prefix-repair-memodaydemandcost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9175-prefix-repair-memodaydemandcost-measure.npz)
+
+### R9176 추가 확인을 골라서 실행하면 SQL 횟수는 15.98퍼센트 줄고 지연은 10.09퍼센트 줄었다
+
+가중 기대 감소가 0.5를 초과할 때만 확인하면 평균 조회 구간이 59.18µs에서 53.22µs로 줄었다. 가중 512건 환산 정답은 매번 가중 기대로 확인할 때보다 내부 1.49건, 16층 직접 2.18건 줄었다. 답은 R9159 재생이며 시간은 SQL과 출처 선택만 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydemandcost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9176-prefix-repair-memodaydemandcost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9176-prefix-repair-memodaydemandcost-score.npz)
+
+### R9177 조회 비용은 줄었으나 정답 보존 기준에 미달해 선택적 확인을 보류했다
+
+새 지도에서 조회 위치·응답·출처 결정과 처리 시간을 검산했다. 추가 조회를 오류 0.5곳으로 환산한 비용은 여덟 곳 종료보다 0.34045곳, 매번 전체 가중 아홉 곳 확인보다 0.10376곳 줄었다. 두 방법 모두 환산 정답 손실 허용치 1건을 넘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydemandcost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9177-prefix-repair-memodaydemandcost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9177-prefix-repair-memodaydemandcost-verify.npz)

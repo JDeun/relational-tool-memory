@@ -17064,6 +17064,54 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9165-균등-조회-대비-개선과-오래된-수요의-손해를-확인하고-단순-우선순위-대비-우위는-보류했다)에서 입력과 검증 범위를 확인한다.
 
+## R9166 네 방식을 열여섯 프로세스에서 한 기관씩 독립 실행했다
+
+[실험 기록](experience-trust-followup.md#r9166-네-방식을-열여섯-프로세스에서-한-기관씩-독립-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R9167 내부의 초당 정답은 16층 직접보다 단건에서 21.8퍼센트 묶음에서 18.5퍼센트 적었다
+
+[실험 기록](experience-trust-followup.md#r9167-내부의-초당-정답은-16층-직접보다-단건에서-218퍼센트-묶음에서-185퍼센트-적었다)에서 입력과 검증 범위를 확인한다.
+
+## R9168 모든 판정이 기존 계산과 일치했고 직접 계산 대비 효율 기준은 미달했다
+
+[실험 기록](experience-trust-followup.md#r9168-모든-판정이-기존-계산과-일치했고-직접-계산-대비-효율-기준은-미달했다)에서 입력과 검증 범위를 확인한다.
+
+## R9169 새 관측 뒤의 확신을 두 백본에서 측정한 세 수준에 연결했다
+
+[실험 기록](experience-trust-followup.md#r9169-새-관측-뒤의-확신을-두-백본에서-측정한-세-수준에-연결했다)에서 입력과 검증 범위를 확인한다.
+
+## R9170 아홉 번째 확인의 가치는 Qwen에서 4.64건이고 Gemma에서 2.81건이었다
+
+[실험 기록](experience-trust-followup.md#r9170-아홉-번째-확인의-가치는-qwen에서-464건이고-gemma에서-281건이었다)에서 입력과 검증 범위를 확인한다.
+
+## R9171 두 기관의 출처 전환을 검산하고 수요에 따른 확인 선택만 채택했다
+
+[실험 기록](experience-trust-followup.md#r9171-두-기관의-출처-전환을-검산하고-수요에-따른-확인-선택만-채택했다)에서 입력과 검증 범위를 확인한다.
+
+## R9172 마지막 MLP 행렬을 이진 판독 계수에 미리 결합했다
+
+[실험 기록](experience-trust-followup.md#r9172-마지막-mlp-행렬을-이진-판독-계수에-미리-결합했다)에서 입력과 검증 범위를 확인한다.
+
+## R9173 마지막 판정에 걸리는 시간은 내부에서 30.2퍼센트 17층 직접에서 31.1퍼센트 줄었다
+
+[실험 기록](experience-trust-followup.md#r9173-마지막-판정에-걸리는-시간은-내부에서-302퍼센트-17층-직접에서-311퍼센트-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R9174 일곱 경로에서 과거 정답과 정정 후 점수 복원을 확인했다
+
+[실험 기록](experience-trust-followup.md#r9174-일곱-경로에서-과거-정답과-정정-후-점수-복원을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R9175 새 이력에서 추가 확인 여부를 실제 SQLite 읽기로 비교했다
+
+[실험 기록](experience-trust-followup.md#r9175-새-이력에서-추가-확인-여부를-실제-sqlite-읽기로-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R9176 추가 확인을 골라서 실행하면 SQL 횟수는 15.98퍼센트 줄고 지연은 10.09퍼센트 줄었다
+
+[실험 기록](experience-trust-followup.md#r9176-추가-확인을-골라서-실행하면-sql-횟수는-1598퍼센트-줄고-지연은-1009퍼센트-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R9177 조회 비용은 줄었으나 정답 보존 기준에 미달해 선택적 확인을 보류했다
+
+[실험 기록](experience-trust-followup.md#r9177-조회-비용은-줄었으나-정답-보존-기준에-미달해-선택적-확인을-보류했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21625,6 +21673,18 @@ python research/evaluations/rtm_repair_memodaydemand_data.py
 python research/evaluations/rtm_repair_memodaydemand_policy.py
 python research/evaluations/rtm_repair_memodaydemand_score.py
 python research/evaluations/rtm_repair_memodaydemand_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayquerycost_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayquerycost_score.py
+python research/evaluations/rtm_repair_memodayquerycost_verify.py
+python research/evaluations/rtm_repair_memodaycrossdemand_data.py
+python research/evaluations/rtm_repair_memodaycrossdemand_score.py
+python research/evaluations/rtm_repair_memodaycrossdemand_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayfoldcost_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfoldcost_score.py
+python research/evaluations/rtm_repair_memodayfoldcost_verify.py
+# python research/evaluations/rtm_repair_memodaydemandcost_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaydemandcost_score.py
+python research/evaluations/rtm_repair_memodaydemandcost_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
