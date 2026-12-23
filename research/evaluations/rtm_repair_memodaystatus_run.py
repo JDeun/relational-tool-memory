@@ -29,7 +29,7 @@ def replay(tail, rec, w, writer, signed, dates):
 
 
 @torch.no_grad()
-def capture(tail, tok, public, ep, name, device):
+def capture(tail, tok, public, ep, name, device, history=None):
     tr, _ = live.collect(tail, tok, public["trainPrompts"], device)
     a, lines = live.collect(tail, tok, public["prompts"], device)
     base, _ = live.collect(tail, tok, public["general"], device)
@@ -41,6 +41,8 @@ def capture(tail, tok, public, ep, name, device):
     order = np.random.default_rng(865705).permutation(128)[:120]
     out["sample"] = order
     dates = torch.as_tensor(ep["dates"][order // 4], device=device)
+    factors = history(ep) if history is not None else None
+    sampled = p.cpu().numpy()
     rows = []
     for j, seed in enumerate(data.SEEDS):
         writer = torch.as_tensor(ep[name + "_internal_v"][j], device=device)
@@ -54,6 +56,12 @@ def capture(tail, tok, public, ep, name, device):
         receipts, native = [], []
         for k, probe in enumerate((ep["newProbe"], wrong, ep["newProbe"])):
             status = infer(old, probe, ep["current"]).reshape(128, 2)[order]
+            if history is not None:
+                # Corrupt the prior delivery only, retaining the current calibration.
+                status = infer(old, ep["newProbe"], ep["current"]).reshape(128, 2)[
+                    order
+                ]
+                status *= history(ep, damage=k == 1)[sampled, order // 4]
             s = a["h"].new_tensor(status)
             z, src, delta, predicted, edit = replay(tail, selected, w, writer, s, dates)
             receipts.append(torch.cat((z[:, None], predicted), dim=1))
@@ -80,6 +88,12 @@ def capture(tail, tok, public, ep, name, device):
                 "general": general,
             }
         )
+        if history is not None:
+            original = torch.as_tensor(ep[name + "_original"][j], device=device)
+            prev, _, prior_logits = layer.grid_scores(tail, a, center, original, linear)
+            rows[-1].update(
+                previous=asarray(prev), previousLogits=asarray(prior_logits)
+            )
         print("validated", seed, flush=True)
         if j == 0:
             out.update(
@@ -93,6 +107,7 @@ def capture(tail, tok, public, ep, name, device):
                     writer,
                     raw[:, :2].contiguous(),
                     device,
+                    factors=factors,
                 )
             )
             print("profiled", flush=True)
@@ -100,18 +115,18 @@ def capture(tail, tok, public, ep, name, device):
     return out
 
 
-def run(name, path, root, out, device="cuda"):
+def run(name, path, root, out, device="cuda", *, config=data, first=8657, history=None):
     start = clock(device)
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
-    j = data.MODELS.index(name)
-    n = 8659 + j
-    dest = out / data.file(n, name).name
+    j = config.MODELS.index(name)
+    n = first + 2 + j
+    dest = out / config.file(n, name).name
     if dest.exists() or dest.with_suffix(".npz").exists():
         raise FileExistsError(dest)
     public, ep = [
-        data.io.load(root / data.file(i, label).name, data.PINS[i])
-        for i, label in ((8657, "data"), (8658, "extra"))
+        config.io.load(root / config.file(i, label).name, config.PINS[i])
+        for i, label in ((first, "data"), (first + 1, "extra"))
     ]
     net, tok, rev, mapped = checkpoint.reader(name, path, out)
     if (
@@ -123,17 +138,17 @@ def run(name, path, root, out, device="cuda"):
     net.to(device)
     tail = make_tail(net, tok)
     versions = [t._version for t in net.parameters()]
-    raw = capture(tail, tok, public, ep, name, device)
+    raw = capture(tail, tok, public, ep, name, device, history)
     if versions != [t._version for t in net.parameters()] or not all(
         np.isfinite(x).all() for x in raw.values()
     ):
         raise ValueError("Changed parameters or nonfinite trace")
-    data.io.save(
+    config.io.save(
         dest,
         {
             "run": n,
-            "registration": data.REG,
-            "sources": [data.PINS[8657], data.PINS[8658]],
+            "registration": config.REG,
+            "sources": [config.PINS[first], config.PINS[first + 1]],
             "name": name,
             "revision": rev,
             "mapped": mapped,
@@ -142,7 +157,7 @@ def run(name, path, root, out, device="cuda"):
             "torch": str(torch.__version__),
             "seconds": clock(device) - start,
             "ids": tail.ids.tolist(),
-            "seeds": data.SEEDS,
+            "seeds": config.SEEDS,
             "steps": 384,
             "batch": 128,
             "timed": ["internal", "copy", "matched", "compiled"],

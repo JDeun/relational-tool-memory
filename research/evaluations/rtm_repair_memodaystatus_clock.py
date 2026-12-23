@@ -18,17 +18,23 @@ def design():
     )
 
 
-def benchmark(tail, a, ep, ctr, w, linear, writer, basis, device):
+def benchmark(tail, a, ep, ctr, w, linear, writer, basis, device, factors=None):
     order, plan = design()
     signed = infer(ep["base"], ep["newProbe"], ep["current"])
     flags = a["h"].new_tensor(signed.reshape(-1, 2)[order])
     pair = torch.as_tensor(ep["dates"][order // 4], device=device)
+
+    prior = None
+    if factors is not None:
+        prior = flags.new_tensor(factors[np.arange(256), order // 4])
 
     def entry(k):
         def run(i):
             start = (i % 32) * 8
             rows = slice(start, start + 8)
             status = flags[rows]
+            if prior is not None:
+                status = status * prior[rows]
             if k < 2:
                 rec = layer.pick(a, rows)
                 z = layer.intervene(tail, rec, w, status)[0]

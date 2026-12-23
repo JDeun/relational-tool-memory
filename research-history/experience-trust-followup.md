@@ -61257,3 +61257,15 @@ R8657의 공지와 두 백본을 동결하고 독립적인 시뮬레이션으로
 새 시험에서 과거 주문 한 건을 이용한 내부 방식과 이용하지 않은 R8659·8660 동결 방향을 비교한다. 같은 개별 경험을 쓰는 동일 크기 직접 학습, 두 상태 릿지와 문자 릿지(각 규제 1 및 0.01), 기억 끔, 글에 명시된 운송사·창고 용어를 제공한 사전식 직접 방식도 비교한다. 사전은 운송사에 carrier, courier, delivery company, shipping provider, 택배사, 운송사, 배송사, 운송 업체를 쓰고 창고에 warehouse, dispatch center, fulfillment center, shipping depot, 창고, 출고 센터, 물류 센터, 출하 거점을 쓴다. 양쪽에 해당하거나 어느 쪽에도 해당하지 않으면 운송사로 처리하고 건수를 센다. 사전식은 도메인 지식의 상한 대조다. 관측된 과거 날짜를 다른 후보로 바꿨다가 정정하고, 별도로 현재 개입 없이 과거 대응을 고정한다. 일반 입력 120개와 실제 개입·날짜 쓰기 각 120개를 검산한다.
 
 새 시험의 세 지표는 전체, 두 변화 여부가 서로 다를 때, 네 상태 공동 성공으로 유지한다. 과거 주문이 없을 때보다 세 지표 모두 +5%p 이상이고 문형·계정 4,096회 교차 재표집 하한이 양수이면 경험 추가 효과로 인정한다. 내부 고유 우세는 같은 경험의 다섯 학습 대조, 사전식, 기억 끔보다 세 지표 모두 +2%p 이상이고 하한이 양수여야 한다. 현재 추가 개입과 처리 시간의 판정은 R8657 기준을 유지한다. 두 모델에서 모두 충족해야 한다. 관측 한 건으로 조건의 방향을 제거하면 성적이 개선될 것으로 예상한다. 그 대가로 이 기록이 틀렸을 때 판단이 대거 반전될 수 있고, 같은 정보의 직접 계산을 이기기는 어려울 것으로 본다.
+
+### R8667 독립 출고 지시문에서 과거 주문 근거를 평가
+
+한영 32문형과 네 약정 조건을 조합했다. 이전 훈련과 시험 문장을 제외한 256개 문구에서 운송사와 창고를 나타내는 명칭을 각 네 개씩 교차했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayepisode_data.py) · [실험 정보](../research/results/rtm-autoresearch-8667-prefix-repair-memodayepisode-data.json) · [원본 배열](../research/results/rtm-autoresearch-8667-prefix-repair-memodayepisode-data.npz)
+
+### R8668 새로운 현재 진단과 이전 주문 실적 한 건씩 고정
+
+과거 주문의 두 후보 날짜와 실제 응답, 당시 운송사와 창고 상태를 8,192개 조합마다 기록했다. 현재 상태는 새 합성 계정에서 224회 조회했다. 시험 계정의 현재 정답은 포함하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayepisode_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8668-prefix-repair-memodayepisode-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8668-prefix-repair-memodayepisode-extra.npz)
