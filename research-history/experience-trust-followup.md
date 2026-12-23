@@ -60567,3 +60567,15 @@ R8570과 R8571의 문장과 주문을 사용했다. 길이 정렬 뒤 경로의 
 저장된 R8574 첫 초기값에서 열 10, 0, 14, 20을 이 순서대로 가져와 대조했다. 묶음 정렬 후에도 원래 문장과 주문이 같은 쌍을 이루는지 먼저 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaylatency_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8581-prefix-repair-memodaylatency-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8581-prefix-repair-memodaylatency-policy.npz)
+
+### R8582 출처 판단과 날짜 쓰기의 처리량 비교
+
+[측정 표와 시간 구간](../docs/decision-latency.md)에서 전체 단건 시간은 최고 정확도의 직접 선형보다 내부 방식이 Qwen 1.50%, Gemma 5.25% 더 길었다. 초당 정답은 9.05%, 8.87% 적었다. 단건 전체 차이가 두 모델 모두 5% 이내라는 예상은 Gemma에서 빗나갔다. 캐시 단건에서는 판단 시간이 각각 13.22배, 55.20배였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatency_score.py) · [실험 정보](../research/results/rtm-autoresearch-8582-prefix-repair-memodaylatency-score.json) · [원본 배열](../research/results/rtm-autoresearch-8582-prefix-repair-memodaylatency-score.npz)
+
+### R8583 전체 요청과 캐시의 예측 및 자원 검산
+
+측정한 6,144개 답 모두 각 경로의 기존 예측과 일치했다. 두 질문과 날짜 쌍, 조회 수와 요청 배정, 입력 캐시, 경로별 가중치 크기, 시간 구간과 초당 정답을 다시 계산했다. 부호를 읽는 간단한 경로는 전체 시간 차이를 줄였지만 최고 직접 선형의 초당 정답을 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylatency_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8583-prefix-repair-memodaylatency-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8583-prefix-repair-memodaylatency-verify.npz)
