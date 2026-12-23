@@ -61507,3 +61507,15 @@ R8686의 점수표는 최초 생성 비용을 빼고 이전 문구를 재사용�
 경로마다 실제 조회 3,072건과 최초·교체 때 각 128회의 표 구성을 확인했다. 교체 전 문구의 관계 점수만 남겼다고 가정한 비교를 함께 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycycle_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8699-prefix-repair-memodaycycle-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8699-prefix-repair-memodaycycle-policy.npz)
+
+### R8700 같은 수의 슬롯을 보존했을 때의 비용
+
+768회 적중 중 내부 쓰기는 Qwen 41.65ms, Gemma 128.26ms였다. 두 점수만 사용하면 7.24ms와 7.39ms, 은닉 차이 직접도 6.94ms와 7.10ms였다. 두 모델 모두 재사용에 따른 비용 우세는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycycle_score.py) · [실험 정보](../research/results/rtm-autoresearch-8700-prefix-repair-memodaycycle-score.json) · [원본 배열](../research/results/rtm-autoresearch-8700-prefix-repair-memodaycycle-score.npz)
+
+### R8701 모든 응답과 복원 및 문구 폐기 조건 검산 통과
+
+2개 모델과 4개 경로에서 8,192개 응답이 독립 계산과 일치했다. 정정 후에는 모두 원래 선택을 복원했다. 오류가 있는 동안은 매 건 선택이 뒤집혔다. 문구가 바뀐 뒤에도 이전 관계를 적용하면 내부 경로의 128건 중 60건이 달라졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycycle_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8701-prefix-repair-memodaycycle-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8701-prefix-repair-memodaycycle-verify.npz)
