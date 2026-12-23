@@ -64920,3 +64920,15 @@ R9113에서 고정 두 묶음은 최적화된 적응형보다 대기 단계가 �
 두 원인 모두 첫 네 그룹이 모두 그대로일 확률은 (1−p)⁴이다. 따라서 기대 대기 단계는 2+(1−p)⁴이다. 첫 네 응답이 전부 과거와 같으면 어느 일곱 후보 중 네 곳을 먼저 확인했든 마지막 주소를 아직 알 수 없다. 이 아래로는 줄일 수 없다고 예측한다. 세 변경률에서 R9113 한 번 재확인의 최적 단계와 같은지 확인한다. 주 기준은 변경률 25%에서 응답과 행동을 전부 보존하고 재정렬된 적응형 세 단계 대비 기대 대기 단계를 20% 이상 줄이는 것이다. 이 차이는 고정된 호출 지연과 네 개 동시 실행을 가정한 대기 횟수이며, 실제 시간 절감으로 해석하지 않는다.
 
 R9116 첫 검산 실행에서 정책 파일에 없는 sched 속성을 참조해 배열을 쓰기 전에 중단됐다. 검산기가 R9113 입력 모듈을 직접 가져오도록 수정했다. 저장한 R9115 응답과 판단, 비교 대상, 사전 기준을 유지했다.
+
+### R9115 네 응답만으로 여덟 번째 검사를 정할 수 있으면 남은 네 곳을 함께 보냈다
+
+R9109의 1,536개 환경에서 같은 여덟 응답을 새 SQLite 질의로 다시 얻었다. 첫 네 그룹에 변화가 있으면 두 단계, 없으면 세 단계로 실행했다. 변경률 25%의 512개 상황 중 350개가 두 단계에 끝났다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlywave_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9115-prefix-repair-memodayearlywave-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9115-prefix-repair-memodayearlywave-policy.npz)
+
+### R9116 검사와 행동을 유지한 채 한 번에 네 곳을 확인할 때의 최소 대기 횟수에 도달했다
+
+1,536개 상황에서 기존 7+1의 사이트·응답과 최종 판단이 모두 일치했다. 25%에서 기대 2.3164단계로 재정렬한 적응형의 세 단계보다 22.79% 적었다. 기대 대기는 12.5%와 37.5%에서는 각각 2.5862와 2.1526단계다. 이는 같은 비용의 정적 조회라는 조건에서의 단계 수이며, 7+1과 같은 주소 집합을 보존하는 범위의 최솟값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlywave_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9116-prefix-repair-memodayearlywave-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9116-prefix-repair-memodayearlywave-verify.npz)

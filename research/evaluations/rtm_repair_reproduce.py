@@ -567,6 +567,7 @@ ROUNDS = (
     ("memodayactioncost", ("measure", "score", "verify")),
     ("memodaywaves", ("policy", "score", "verify")),
     ("memodaywaitproof", ("paths", "schedule", "verify")),
+    ("memodayearlywave", ("policy", "verify")),
 )
 CAPTURES = {
     6880,

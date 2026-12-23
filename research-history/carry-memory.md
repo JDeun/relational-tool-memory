@@ -16860,6 +16860,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9114-비교-대상도-최적화하면-고정된-일곱-곳과-한-곳의-두-묶음은-절반-단축-기준에-미달했다)에서 입력과 검증 범위를 확인한다.
 
+## R9115 네 응답만으로 여덟 번째 검사를 정할 수 있으면 남은 네 곳을 함께 보냈다
+
+[실험 기록](experience-trust-followup.md#r9115-네-응답만으로-여덟-번째-검사를-정할-수-있으면-남은-네-곳을-함께-보냈다)에서 입력과 검증 범위를 확인한다.
+
+## R9116 검사와 행동을 유지한 채 한 번에 네 곳을 확인할 때의 최소 대기 횟수에 도달했다
+
+[실험 기록](experience-trust-followup.md#r9116-검사와-행동을-유지한-채-한-번에-네-곳을-확인할-때의-최소-대기-횟수에-도달했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21370,6 +21378,8 @@ python research/evaluations/rtm_repair_memodaywaves_verify.py
 python research/evaluations/rtm_repair_memodaywaitproof_paths.py
 python research/evaluations/rtm_repair_memodaywaitproof_schedule.py
 python research/evaluations/rtm_repair_memodaywaitproof_verify.py
+python research/evaluations/rtm_repair_memodayearlywave_policy.py
+python research/evaluations/rtm_repair_memodayearlywave_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
