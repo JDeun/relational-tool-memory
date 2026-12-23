@@ -607,6 +607,13 @@ ROUNDS = (
     ("memodayactionpick", ("data", "measure", "score", "verify")),
     ("memodaygainlimit", ("data", "score", "verify")),
     ("memodaypairselect", ("fit", "policy", "score", "verify")),
+    ("memodayfocuspair", ("data", "train", "fit", "qwen", "policy", "score", "verify")),
+    ("memodayfieldshift", ("measure", "score", "verify")),
+    ("memodaydriftfield", ("measure", "score", "verify")),
+    ("memodayconfirmfield", ("measure", "score", "verify")),
+    ("memodayfieldanswers", ("measure", "score", "verify")),
+    ("memodayfieldrepeat", ("measure", "score", "verify")),
+    ("memodayfocuscost", ("measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1023,6 +1030,14 @@ CAPTURES = {
     9248,
     9252,
     9257,
+    9268,
+    9270,
+    9274,
+    9277,
+    9280,
+    9283,
+    9286,
+    9289,
 }
 
 
