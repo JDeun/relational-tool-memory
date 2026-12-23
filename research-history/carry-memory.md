@@ -17732,6 +17732,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9332-모든-경험의-코드-연결과-원복-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9333 상반된 실제 변화와 같은 관측 이력
+
+[실험 기록](experience-trust-followup.md#r9333-상반된-실제-변화와-같은-관측-이력)에서 입력과 검증 범위를 확인한다.
+
+## R9334 확인할 위치를 고르고 현재 응답 조회
+
+[실험 기록](experience-trust-followup.md#r9334-확인할-위치를-고르고-현재-응답-조회)에서 입력과 검증 범위를 확인한다.
+
+## R9335 조회 결과를 어디까지 공유할지 결정
+
+[실험 기록](experience-trust-followup.md#r9335-조회-결과를-어디까지-공유할지-결정)에서 입력과 검증 범위를 확인한다.
+
+## R9336 기관별 확인 결과가 다른 주소에 미치는 효과
+
+[실험 기록](experience-trust-followup.md#r9336-기관별-확인-결과가-다른-주소에-미치는-효과)에서 입력과 검증 범위를 확인한다.
+
+## R9337 조회 예산과 관측 일치 및 두 모델의 이익 검산
+
+[실험 기록](experience-trust-followup.md#r9337-조회-예산과-관측-일치-및-두-모델의-이익-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22460,6 +22480,11 @@ python research/evaluations/rtm_repair_memodayscalelog_data.py
 # python research/evaluations/rtm_repair_memodayscalelog_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayscalelog_score.py
 python research/evaluations/rtm_repair_memodayscalelog_verify.py
+python research/evaluations/rtm_repair_memodayprobehistory_data.py
+# python research/evaluations/rtm_repair_memodayprobehistory_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayprobehistory_policy.py
+python research/evaluations/rtm_repair_memodayprobehistory_score.py
+python research/evaluations/rtm_repair_memodayprobehistory_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
