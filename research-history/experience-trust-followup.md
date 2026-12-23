@@ -66501,3 +66501,153 @@ R9321에서 훈련 손실을 바꾼 후보는 두 모델 모두 실패했다. �
 - 두 보고의 평균으로 게이트를 만든 h와 선택 보고 원래 블록 z를 훈련·추론 표현으로 교차한다. hh는 h에 학습한 판독기로 h를 읽기, hz는 같은 계수로 z를 읽기, zh는 z에 학습한 판독기로 h를 읽기, zz는 그 계수로 z를 읽기다. 직접 어텐션, 어텐션과 평균, 원래 블록과 평균, 쓰기 제거, 반전, 질문 교환을 포함해 기존 대조 열 개도 모두 유지한다. 오염 단계의 목표는 정상 상태의 정답이고 이후 근거를 원복한다.
 - 주 비교 hz−zz는 같은 추론 비용에서 훈련 표현만 바꾼 차이다. 평균 +8건과 하한 양수일 때 훈련 이득 신호다. 추론 표현의 효과 hh−hz와 zh−zz, 훈련 효과 hh−zh, 상호작용 (hh−hz)−(zh−zz)을 보고한다. hz의 hh 대비 대체는 R9321과 같은 −4건 이내 및 하한 −4 이상, 상대 교체 시 같은 보고의 부호 전환 0, 진단과 정정 후 원래 점수 복원일 때 인정한다. 추가로 오염 중 hz−hh가 −4건 아래면 잘못된 경험에서의 안전한 대체로 부르지 않는다.
 - 관계 훈련이 실용 우위가 있으려면 모델별 훈련 이득과 대체 및 오염 기준 외에 직접 어텐션과 평균 결합 두 방식 모두에 대해 +8건 이상 및 하한 양수이고, 충돌 양쪽 정답 80쌍과 두 질문 모두 정답 64개 이상이어야 한다. 내부 hh의 고유 우위는 기존 R9272 후보 기준에 더해 hz보다 +8건과 하한 양수까지 요구한다. 시드 932701로 16개 상황 4,096회 짝 재표집한다. 두 모델은 독립 보고하고 각 판정을 모델 간으로 부르려면 둘 다 통과해야 한다.
+
+### R9304 같은 출처를 다시 찾기
+
+R9267과 R9271의 정상 예측에서 질문과 선택 보고가 같고 상대 보고만 다른 256쌍을 찾았다. 152쌍은 기관도 같다. 기존 평가를 다시 분석한 진단이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycounterpart_data.py) · [실험 정보](../research/results/rtm-autoresearch-9304-prefix-repair-memodaycounterpart-data.json) · [원본 배열](../research/results/rtm-autoresearch-9304-prefix-repair-memodaycounterpart-data.npz)
+
+### R9305 선택 보고만 저장할 때 사라지는 판정
+
+상대 보고를 바꾸면 내부 판정은 4쌍, 쓰기를 끄면 84쌍에서 바뀌었다. 직접 어텐션과 원래 블록은 점수 차이가 없었다. 내부와 직접 어텐션의 전환율 차이는 1.56%p, 상황 단위 95% 구간은 0.39∼3.13%p였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycounterpart_score.py) · [실험 정보](../research/results/rtm-autoresearch-9305-prefix-repair-memodaycounterpart-score.json) · [원본 배열](../research/results/rtm-autoresearch-9305-prefix-repair-memodaycounterpart-score.npz)
+
+### R9306 재사용 키의 한계 검산
+
+기관도 같은 152쌍에 내부 전환 4개가 모두 포함됐다. 고정한 키 하나에 정반대 판정이 있으면 두 번 중 적어도 한 번은 원래 판정을 복제할 수 없다. 참값에 대한 오답 수와 구분해 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycounterpart_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9306-prefix-repair-memodaycounterpart-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9306-prefix-repair-memodaycounterpart-verify.npz)
+
+### R9307 GB10에서 재사용과 재계산 측정
+
+같은 Qwen 17층 입력으로 매번 두 단계 관계를 연결하고 두 기관 512개의 상태와 점수를 출력했다. 여덟 단계를 묶어 여덟 방식을 24회 섞었다. [첫 실행](../research/results/rejected/r9307/README.md)은 순서를 섞은 뒤 초기화 전 출처를 비교해 중단됐다. 첫 실행 경로를 기준으로 정한 뒤 원래 시드와 기준으로 다시 측정했다. 중단된 시간은 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreusefull_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9307-prefix-repair-memodayreusefull-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9307-prefix-repair-memodayreusefull-measure.npz)
+
+### R9308 상태 재사용의 이득과 비용
+
+여덟 단계 평균 합계는 내부 8.269→2.953ms, 직접 어텐션 0.978→0.735ms, 직접 블록 6.067→1.379ms였다. 내부의 64.29% 절감은 통과했다. 초당 정답은 재사용한 직접 어텐션의 24.59%, 직접 블록의 46.13%여서 효율 우위는 기각했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreusefull_score.py) · [실험 정보](../research/results/rtm-autoresearch-9308-prefix-repair-memodayreusefull-score.json) · [원본 배열](../research/results/rtm-autoresearch-9308-prefix-repair-memodayreusefull-score.npz)
+
+### R9309 재사용 중 상태와 비용 검산
+
+복원과 재조합을 포함한 판정 차이는 0이고 진단한 상태의 최대 절대 오차는 0.00000203 이하였다. 내부 상태와 점수는 2,099,200바이트에 인덱스 4,096바이트, 직접 블록은 1,049,600바이트였다. 최초 비용을 포함한 절감률 95% 구간은 63.34∼65.05%다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreusefull_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9309-prefix-repair-memodayreusefull-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9309-prefix-repair-memodayreusefull-verify.npz)
+
+### R9310 Gemma의 두 질문 훈련 상태 수집
+
+R9267의 등반장과 빙상장 자료를 고정 Gemma 4 E2B로 실행했다. 17층에서 피드포워드 후 정규화를 포함하고 층별 추가 입력 직전까지 1,536차원을 읽었다. 실제 개입과 수동 계산을 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgem_train.py) · [실험 정보](../research/results/rtm-autoresearch-9310-prefix-repair-memodayfocusgem-train.json) · [원본 배열](../research/results/rtm-autoresearch-9310-prefix-repair-memodayfocusgem-train.npz)
+
+### R9311 Gemma 판독 계수 고정
+
+각 언어에서 내부와 직접 네 경로에 대해 훈련 상태만 써서 릿지 계수를 맞췄다. 여객선과 인형극장 시험 전에 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgem_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9311-prefix-repair-memodayfocusgem-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9311-prefix-repair-memodayfocusgem-fit.npz)
+
+### R9312 두 질문의 Gemma 평가 상태
+
+Qwen과 같은 보고와 경험을 평가했다. 수동 계산 검산의 최대 차이는 0.00003052 이하였다. 개입 대상을 지정하지 않은 일반 입력 24개의 다음 토큰 로짓은 그대로였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgem_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9312-prefix-repair-memodayfocusgem-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9312-prefix-repair-memodayfocusgem-gemma.npz)
+
+### R9313 Gemma의 열 경로 비교
+
+정상, 오염, 정정의 세 단계에 같은 계수를 적용했다. 내부 쓰기 제거, 반전, 잔차와 값 각각의 효과, 질문 교환 및 직접 네 경로의 점수와 결정을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgem_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9313-prefix-repair-memodayfocusgem-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9313-prefix-repair-memodayfocusgem-policy.npz)
+
+### R9314 Gemma에서 내부 쓰기의 효용 판정
+
+내부 정답은 436→348→436건이었다. 정상일 때 쓰기 제거보다 82건 많고 직접 어텐션보다 10건 적었다. 충돌 양쪽 정답 85쌍과 두 질문 동시 정답 64개로 내부 효용과 질문 구별 기준을 통과했다. 직접 네 방식 모두를 앞서는 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgem_score.py) · [실험 정보](../research/results/rtm-autoresearch-9314-prefix-repair-memodayfocusgem-score.json) · [원본 배열](../research/results/rtm-autoresearch-9314-prefix-repair-memodayfocusgem-score.npz)
+
+### R9315 Gemma 이전 결과 재검산
+
+훈련 계수와 출처, 진단, 판정과 구간을 다시 확인했다. 내부와 직접 어텐션 차이의 95% 구간은 −23∼+5건이다. 같은 문항을 사용한 다른 모델의 결과로 기록한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgem_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9315-prefix-repair-memodayfocusgem-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9315-prefix-repair-memodayfocusgem-verify.npz)
+
+### R9316 천문관과 공동 제작실의 새 평가 자료
+
+16개 상황의 두 질문과 네 가지 보고 조합을 한영으로 만들었다. 이전 질문·보고와 전체 문자열이 겹치지 않고 두 기관의 기록과 오염을 새로 생성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfreshpair_data.py) · [실험 정보](../research/results/rtm-autoresearch-9316-prefix-repair-memodayfreshpair-data.json) · [원본 배열](../research/results/rtm-autoresearch-9316-prefix-repair-memodayfreshpair-data.npz)
+
+### R9317 같은 질문 안의 오차 차이 강조
+
+기존 훈련 상태와 릿지 규제를 유지했다. 질문별 여덟 행에서 평균 오차와의 차이에 세 배의 제곱 벌점을 추가했다. Qwen과 Gemma의 내부와 직접 네 경로에 같은 훈련 절차를 적용해 계수를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfreshpair_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9317-prefix-repair-memodayfreshpair-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9317-prefix-repair-memodayfreshpair-fit.npz)
+
+### R9318 천문관과 공동 제작실의 Qwen 상태
+
+GB10에서 새 질문과 보고를 인코딩했다. 17층 수동 검산 오차는 0.00000108 이하였다. 개입을 지정하지 않은 24개 입력의 다음 토큰 로짓은 바뀌지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfreshpair_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9318-prefix-repair-memodayfreshpair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9318-prefix-repair-memodayfreshpair-qwen.npz)
+
+### R9319 천문관과 공동 제작실의 Gemma 상태
+
+같은 문항을 Gemma 4 E2B에서 실행했다. 수동 검산 오차는 0.00002671 이하였다. 미지정 입력 진단을 통과했다. 두 모델의 원본을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfreshpair_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9319-prefix-repair-memodayfreshpair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9319-prefix-repair-memodayfreshpair-gemma.npz)
+
+### R9320 같은 계수로 한 보고만 읽기
+
+각 모델의 원래 훈련과 가중 훈련에 R9271의 열 경로를 적용했다. 내부 계수로 선택한 보고의 원래 블록만 읽는 경로를 추가했다. 추론 때 두 보고 평균을 계산할 필요가 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfreshpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9320-prefix-repair-memodayfreshpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9320-prefix-repair-memodayfreshpair-policy.npz)
+
+### R9321 질문별 가중 훈련 기각
+
+기존 대비 내부 정답은 Qwen 405→398건, Gemma 448→442건으로 감소했다. 기존 내부 계수로 한 보고만 읽으면 각각 414건과 454건이었다. 상대 보고를 바꿀 때 판정 전환이 3쌍과 8쌍에서 각각 0이 됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfreshpair_score.py) · [실험 정보](../research/results/rtm-autoresearch-9321-prefix-repair-memodayfreshpair-score.json) · [원본 배열](../research/results/rtm-autoresearch-9321-prefix-repair-memodayfreshpair-score.npz)
+
+### R9322 가중 훈련과 대체 판정 검산
+
+가중 훈련의 내부 정답 차이 구간은 Qwen −18∼+6건과 Gemma −22∼+9건이었다. 두 모델에서 개선과 직접 우위를 모두 기각했다. 기존 내부 계수로 한 보고만 읽는 대체 기준은 둘 다 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfreshpair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9322-prefix-repair-memodayfreshpair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9322-prefix-repair-memodayfreshpair-verify.npz)
+
+### R9323 기록관과 야영장으로 독립 시험 구성
+
+기존 훈련과 두 평가의 질문 및 보고를 제외했다. 기록관과 야영장 각 여덟 상황에 대해 한영 두 질문과 네 보고를 고정했다. 시드 932301로 보고 순서, 932302로 경험과 오염을 정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransferpair_data.py) · [실험 정보](../research/results/rtm-autoresearch-9323-prefix-repair-memodaytransferpair-data.json) · [원본 배열](../research/results/rtm-autoresearch-9323-prefix-repair-memodaytransferpair-data.npz)
+
+### R9324 기록관과 야영장의 Qwen 상태
+
+Qwen3.5-0.8B-Base의 17층에서 관계와 단일 보고 표현을 수집했다. 수동 계산 검산의 최대 차이는 0.00000084 이하였다. 두 모델 모두 R9317 가중 학습 계수를 사용하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransferpair_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9324-prefix-repair-memodaytransferpair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9324-prefix-repair-memodaytransferpair-qwen.npz)
+
+### R9325 기록관과 야영장의 Gemma 상태
+
+같은 보고와 경험으로 Gemma 4 E2B의 상태를 수집했다. 수동 계산 오차는 0.00003052 이하였다. 두 모델 모두 개입을 지정하지 않은 일반 입력 24개의 다음 토큰 로짓이 같았다. 채점 전에 두 원본을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransferpair_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9325-prefix-repair-memodaytransferpair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9325-prefix-repair-memodaytransferpair-gemma.npz)
+
+### R9326 학습과 추론에서 관계를 쓰는 시점 교차
+
+R9269와 R9311의 계수를 다시 맞추지 않고 학습과 추론에 각각 두 보고와 한 보고를 사용한 네 조합을 만들었다. 기존 대조를 포함한 열두 경로에 같은 두 기관의 정상·오염·정정 기록을 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransferpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9326-prefix-repair-memodaytransferpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9326-prefix-repair-memodaytransferpair-policy.npz)
+
+### R9327 관계 학습과 추론의 효과 판정
+
+추론을 한 보고로 맞추면 관계 학습 효과는 Qwen −2건과 Gemma +14건이었다. 95% 구간은 −6∼0건과 0∼+28건으로 양의 하한을 요구한 채택 기준에 미달했다. 추론만 한 보고로 바꾸면 기존 내부보다 각각 7건과 5건 더 맞혔다. 오염 중에도 각각 5건과 1건 많았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransferpair_score.py) · [실험 정보](../research/results/rtm-autoresearch-9327-prefix-repair-memodaytransferpair-score.json) · [원본 배열](../research/results/rtm-autoresearch-9327-prefix-repair-memodaytransferpair-score.npz)
+
+### R9328 교차 적용과 복원 검산
+
+입력 중복, 정규방정식, 열두 경로의 점수, 아홉 가지 차이와 구간, 상대 교체와 복원을 독립 검산했다. 한 보고 대체와 등록한 오염 기준은 두 모델 모두 통과했다. 관계 학습의 실용 우위와 추론 중 내부 방식 고유 우위는 모두 기각했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytransferpair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9328-prefix-repair-memodaytransferpair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9328-prefix-repair-memodaytransferpair-verify.npz)

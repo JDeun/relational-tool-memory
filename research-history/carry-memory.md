@@ -17616,6 +17616,106 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9303-모든-장시간-구간의-판정과-에너지-순서를-검산했다)에서 입력과 검증 범위를 확인한다.
 
+## R9304 같은 출처를 다시 찾기
+
+[실험 기록](experience-trust-followup.md#r9304-같은-출처를-다시-찾기)에서 입력과 검증 범위를 확인한다.
+
+## R9305 선택 보고만 저장할 때 사라지는 판정
+
+[실험 기록](experience-trust-followup.md#r9305-선택-보고만-저장할-때-사라지는-판정)에서 입력과 검증 범위를 확인한다.
+
+## R9306 재사용 키의 한계 검산
+
+[실험 기록](experience-trust-followup.md#r9306-재사용-키의-한계-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9307 GB10에서 재사용과 재계산 측정
+
+[실험 기록](experience-trust-followup.md#r9307-gb10에서-재사용과-재계산-측정)에서 입력과 검증 범위를 확인한다.
+
+## R9308 상태 재사용의 이득과 비용
+
+[실험 기록](experience-trust-followup.md#r9308-상태-재사용의-이득과-비용)에서 입력과 검증 범위를 확인한다.
+
+## R9309 재사용 중 상태와 비용 검산
+
+[실험 기록](experience-trust-followup.md#r9309-재사용-중-상태와-비용-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9310 Gemma의 두 질문 훈련 상태 수집
+
+[실험 기록](experience-trust-followup.md#r9310-gemma의-두-질문-훈련-상태-수집)에서 입력과 검증 범위를 확인한다.
+
+## R9311 Gemma 판독 계수 고정
+
+[실험 기록](experience-trust-followup.md#r9311-gemma-판독-계수-고정)에서 입력과 검증 범위를 확인한다.
+
+## R9312 두 질문의 Gemma 평가 상태
+
+[실험 기록](experience-trust-followup.md#r9312-두-질문의-gemma-평가-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9313 Gemma의 열 경로 비교
+
+[실험 기록](experience-trust-followup.md#r9313-gemma의-열-경로-비교)에서 입력과 검증 범위를 확인한다.
+
+## R9314 Gemma에서 내부 쓰기의 효용 판정
+
+[실험 기록](experience-trust-followup.md#r9314-gemma에서-내부-쓰기의-효용-판정)에서 입력과 검증 범위를 확인한다.
+
+## R9315 Gemma 이전 결과 재검산
+
+[실험 기록](experience-trust-followup.md#r9315-gemma-이전-결과-재검산)에서 입력과 검증 범위를 확인한다.
+
+## R9316 천문관과 공동 제작실의 새 평가 자료
+
+[실험 기록](experience-trust-followup.md#r9316-천문관과-공동-제작실의-새-평가-자료)에서 입력과 검증 범위를 확인한다.
+
+## R9317 같은 질문 안의 오차 차이 강조
+
+[실험 기록](experience-trust-followup.md#r9317-같은-질문-안의-오차-차이-강조)에서 입력과 검증 범위를 확인한다.
+
+## R9318 천문관과 공동 제작실의 Qwen 상태
+
+[실험 기록](experience-trust-followup.md#r9318-천문관과-공동-제작실의-qwen-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9319 천문관과 공동 제작실의 Gemma 상태
+
+[실험 기록](experience-trust-followup.md#r9319-천문관과-공동-제작실의-gemma-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9320 같은 계수로 한 보고만 읽기
+
+[실험 기록](experience-trust-followup.md#r9320-같은-계수로-한-보고만-읽기)에서 입력과 검증 범위를 확인한다.
+
+## R9321 질문별 가중 훈련 기각
+
+[실험 기록](experience-trust-followup.md#r9321-질문별-가중-훈련-기각)에서 입력과 검증 범위를 확인한다.
+
+## R9322 가중 훈련과 대체 판정 검산
+
+[실험 기록](experience-trust-followup.md#r9322-가중-훈련과-대체-판정-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9323 기록관과 야영장으로 독립 시험 구성
+
+[실험 기록](experience-trust-followup.md#r9323-기록관과-야영장으로-독립-시험-구성)에서 입력과 검증 범위를 확인한다.
+
+## R9324 기록관과 야영장의 Qwen 상태
+
+[실험 기록](experience-trust-followup.md#r9324-기록관과-야영장의-qwen-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9325 기록관과 야영장의 Gemma 상태
+
+[실험 기록](experience-trust-followup.md#r9325-기록관과-야영장의-gemma-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9326 학습과 추론에서 관계를 쓰는 시점 교차
+
+[실험 기록](experience-trust-followup.md#r9326-학습과-추론에서-관계를-쓰는-시점-교차)에서 입력과 검증 범위를 확인한다.
+
+## R9327 관계 학습과 추론의 효과 판정
+
+[실험 기록](experience-trust-followup.md#r9327-관계-학습과-추론의-효과-판정)에서 입력과 검증 범위를 확인한다.
+
+## R9328 교차 적용과 복원 검산
+
+[실험 기록](experience-trust-followup.md#r9328-교차-적용과-복원-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22315,6 +22415,31 @@ python research/evaluations/rtm_repair_memodayfocusgpu_verify.py
 # python research/evaluations/rtm_repair_memodayfocusenergy_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayfocusenergy_score.py
 python research/evaluations/rtm_repair_memodayfocusenergy_verify.py
+python research/evaluations/rtm_repair_memodaycounterpart_data.py
+python research/evaluations/rtm_repair_memodaycounterpart_score.py
+python research/evaluations/rtm_repair_memodaycounterpart_verify.py
+# python research/evaluations/rtm_repair_memodayreusefull_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayreusefull_score.py
+python research/evaluations/rtm_repair_memodayreusefull_verify.py
+# python research/evaluations/rtm_repair_memodayfocusgem_train.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfocusgem_fit.py
+# python research/evaluations/rtm_repair_memodayfocusgem_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfocusgem_policy.py
+python research/evaluations/rtm_repair_memodayfocusgem_score.py
+python research/evaluations/rtm_repair_memodayfocusgem_verify.py
+python research/evaluations/rtm_repair_memodayfreshpair_data.py
+python research/evaluations/rtm_repair_memodayfreshpair_fit.py
+# python research/evaluations/rtm_repair_memodayfreshpair_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayfreshpair_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfreshpair_policy.py
+python research/evaluations/rtm_repair_memodayfreshpair_score.py
+python research/evaluations/rtm_repair_memodayfreshpair_verify.py
+python research/evaluations/rtm_repair_memodaytransferpair_data.py
+# python research/evaluations/rtm_repair_memodaytransferpair_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaytransferpair_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaytransferpair_policy.py
+python research/evaluations/rtm_repair_memodaytransferpair_score.py
+python research/evaluations/rtm_repair_memodaytransferpair_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
