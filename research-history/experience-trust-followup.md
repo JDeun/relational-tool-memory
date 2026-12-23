@@ -59545,3 +59545,21 @@ R8384·8385에서 학습한 내부 기억이 계산한 과거 상품 일수, 관
 훈련 256개 흐름에 32건씩, 시험 128개 흐름에 64건씩 주문을 배정했다. 각 시점에서 먼저 직전 실제 결과를 받고, 새 계정에서 목표 이외의 상품을 두 번 확인했다. 훈련에만 정답 열이 있으며 시험의 마지막 목표는 읽지 않았다. 공통으로 동결한 두 응답 기억에서 직전 기록의 특징과 실제 일수를 만들고, 주문 간 16차원 상태를 학습한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayflow_data.py) · [실험 정보](../research/results/rtm-autoresearch-8446-prefix-repair-memodayflow-data.json) · [원본 배열](../research/results/rtm-autoresearch-8446-prefix-repair-memodayflow-data.npz)
+
+### R8447 Qwen의 세 판독기에 같은 순서의 주문을 학습시켰다
+
+판독기마다 학습 파라미터 35,380개를 사용했다. 직전 주문의 슬롯과 실제 결과를 16차원 순환 상태로 결합한다. 마지막 MLP 개입, 외부 쓰기, 모델 출력 잔차를 더하지 않는 학습 직접 판독의 파라미터와 예측을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayflow_run.py) · [실험 정보](../research/results/rtm-autoresearch-8447-prefix-repair-memodayflow-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8447-prefix-repair-memodayflow-qwen.npz)
+
+### R8448 Gemma에서 같은 정보와 학습 횟수로 세 판독기를 훈련했다
+
+판독기마다 학습 파라미터 51,764개다. 중간 상태, 전체 순전파 검증, 앞 32개 주문만 다시 읽은 결과, 과거 피드백이 틀렸거나 정정된 결과를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayflow_run.py) · [실험 정보](../research/results/rtm-autoresearch-8448-prefix-repair-memodayflow-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8448-prefix-repair-memodayflow-gemma.npz)
+
+### R8449 세 판독기와 이전 기록 제거 및 베이즈 대조를 고정했다
+
+주문당 14개 방식을 채점 전에 고정했다. 정적 계산과 과거의 검사만 쓰는 계산, 직전 일수까지 사용한 순방향 필터를 별도로 계산했다. 베이즈 대조는 실제 시험의 전환 및 유지 확률을 알고 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayflow_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8449-prefix-repair-memodayflow-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8449-prefix-repair-memodayflow-policy.npz)
