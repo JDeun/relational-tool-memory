@@ -16156,6 +16156,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8938-이전-선택의-재현-여부와-여섯-상태의-판정을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8939 첫 요청을 기준으로 재확인하면 Qwen은 나중에 일부를 잃고 Gemma는 첫 이득이 작았다
+
+[실험 기록](experience-trust-followup.md#r8939-첫-요청을-기준으로-재확인하면-qwen은-나중에-일부를-잃고-gemma는-첫-이득이-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R8940 이전 판정이 모두 재현됐고 128개 환경의 관측과 배정, 정답 수를 검산했다
+
+[실험 기록](experience-trust-followup.md#r8940-이전-판정이-모두-재현됐고-128개-환경의-관측과-배정-정답-수를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8941 같은 보고를 한 행만 읽어도 되는 비용 시험을 준비했다
+
+[실험 기록](experience-trust-followup.md#r8941-같은-보고를-한-행만-읽어도-되는-비용-시험을-준비했다)에서 입력과 검증 범위를 확인한다.
+
+## R8942 두 업무의 출처와 신뢰도를 유지하고 다섯 경로의 측정 순서를 섞었다
+
+[실험 기록](experience-trust-followup.md#r8942-두-업무의-출처와-신뢰도를-유지하고-다섯-경로의-측정-순서를-섞었다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20490,6 +20506,10 @@ python research/evaluations/rtm_repair_memodayimpact_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayimpact_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYIMPACT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayimpact_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYIMPACT_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodayimpact_policy.py
+python research/evaluations/rtm_repair_memodayimpact_score.py
+python research/evaluations/rtm_repair_memodayimpact_verify.py
+python research/evaluations/rtm_repair_memodaybudgetexit_data.py
+python research/evaluations/rtm_repair_memodaybudgetexit_extra.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
