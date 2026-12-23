@@ -14388,6 +14388,10 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8496-기억과-선택-규칙을-독립적으로-재계산)에서 입력과 검증 범위를 확인한다.
 
+## R8497 이전 판정기를 고정한 채 새 주문과 질문 배정
+
+[실험 기록](experience-trust-followup.md#r8497-이전-판정기를-고정한-채-새-주문과-질문-배정)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -18280,6 +18284,7 @@ python research/evaluations/rtm_repair_memodayveto_extra.py
 python research/evaluations/rtm_repair_memodayveto_policy.py
 python research/evaluations/rtm_repair_memodayveto_score.py
 python research/evaluations/rtm_repair_memodayveto_verify.py
+python research/evaluations/rtm_repair_memodayecho_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
