@@ -16976,6 +16976,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9143-같은-순열을-공유한-작은-표본에서-비용-결론이-달라질-수-있음을-확인했다)에서 입력과 검증 범위를 확인한다.
 
+## R9144 두 부호에 공통인 점수의 손실 가중치를 네 배로 늘렸다
+
+[실험 기록](experience-trust-followup.md#r9144-두-부호에-공통인-점수의-손실-가중치를-네-배로-늘렸다)에서 입력과 검증 범위를 확인한다.
+
+## R9145 실제 Qwen에서 새 두 기관의 반대 기억을 적용했다
+
+[실험 기록](experience-trust-followup.md#r9145-실제-qwen에서-새-두-기관의-반대-기억을-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R9146 같은 입력에서 학습 가중치만 되돌리는 대조까지 열 경로를 고정했다
+
+[실험 기록](experience-trust-followup.md#r9146-같은-입력에서-학습-가중치만-되돌리는-대조까지-열-경로를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9147 같은 답은 한 쌍 줄고 두 기관을 모두 맞힌 보고는 한 쌍 늘었다
+
+[실험 기록](experience-trust-followup.md#r9147-같은-답은-한-쌍-줄고-두-기관을-모두-맞힌-보고는-한-쌍-늘었다)에서 입력과 검증 범위를 확인한다.
+
+## R9148 단일 축의 직접 계산과 내부 정답 수가 같아 내부 쓰기의 고유 이득은 확인하지 못했다
+
+[실험 기록](experience-trust-followup.md#r9148-단일-축의-직접-계산과-내부-정답-수가-같아-내부-쓰기의-고유-이득은-확인하지-못했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21515,6 +21535,11 @@ python research/evaluations/rtm_repair_memodayreadcost_verify.py
 python research/evaluations/rtm_repair_memodaylarge_data.py
 python research/evaluations/rtm_repair_memodaylarge_score.py
 python research/evaluations/rtm_repair_memodaylarge_verify.py
+python research/evaluations/rtm_repair_memodaypairedloss_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypairedloss_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaypairedloss_policy.py
+python research/evaluations/rtm_repair_memodaypairedloss_score.py
+python research/evaluations/rtm_repair_memodaypairedloss_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
