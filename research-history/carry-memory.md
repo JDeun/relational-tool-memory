@@ -16172,6 +16172,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8942-두-업무의-출처와-신뢰도를-유지하고-다섯-경로의-측정-순서를-섞었다)에서 입력과 검증 범위를 확인한다.
 
+## R8943 Qwen의 한 보고 선택과 조기 종료를 GB10에서 실측했다
+
+[실험 기록](experience-trust-followup.md#r8943-qwen의-한-보고-선택과-조기-종료를-gb10에서-실측했다)에서 입력과 검증 범위를 확인한다.
+
+## R8944 Gemma에서 같은 다섯 경로를 순서표에 따라 실측했다
+
+[실험 기록](experience-trust-followup.md#r8944-gemma에서-같은-다섯-경로를-순서표에-따라-실측했다)에서 입력과 검증 범위를 확인한다.
+
+## R8945 조기 종료와 원래 판정, 선택 출처를 검증하고 비교 전 판정을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8945-조기-종료와-원래-판정-선택-출처를-검증하고-비교-전-판정을-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20510,6 +20522,9 @@ python research/evaluations/rtm_repair_memodayimpact_score.py
 python research/evaluations/rtm_repair_memodayimpact_verify.py
 python research/evaluations/rtm_repair_memodaybudgetexit_data.py
 python research/evaluations/rtm_repair_memodaybudgetexit_extra.py
+python research/evaluations/rtm_repair_memodaybudgetexit_qwen.py
+python research/evaluations/rtm_repair_memodaybudgetexit_gemma.py
+python research/evaluations/rtm_repair_memodaybudgetexit_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

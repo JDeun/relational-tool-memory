@@ -63468,3 +63468,21 @@ R8927의 같은 256개 요청으로 구현 비용을 분리한다. 이미 판정
 같은 256개 요청에 적용한다. 매 구간마다 다섯 개 경로의 순서를 따로 섞고 두 모델에서 같은 순서표를 쓴다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8942-prefix-repair-memodaybudgetexit-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8942-prefix-repair-memodaybudgetexit-extra.npz)
+
+### R8943 Qwen의 한 보고 선택과 조기 종료를 GB10에서 실측했다
+
+직접 계산과 내부 기억 모두 동일한 두 판독기를 사용한다. 각 요청의 출처 확률과 절반 지점 종료 여부, 처리 토큰과 자원 측정값을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-8943-prefix-repair-memodaybudgetexit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8943-prefix-repair-memodaybudgetexit-qwen.npz)
+
+### R8944 Gemma에서 같은 다섯 경로를 순서표에 따라 실측했다
+
+이전 두 보고 조건부 방식도 같은 실행에서 다시 측정했다. 처음 기억을 쓴 요청과 나머지를 모두 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-8944-prefix-repair-memodaybudgetexit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8944-prefix-repair-memodaybudgetexit-gemma.npz)
+
+### R8945 조기 종료와 원래 판정, 선택 출처를 검증하고 비교 전 판정을 고정했다
+
+같은 경로에서 내부 기억과 직접 계산의 출처와 판정이 일치하는지 확인했다. 임계값과 남은 층을 계산한 요청의 점수, 원래 두 방식의 판정을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybudgetexit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8945-prefix-repair-memodaybudgetexit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8945-prefix-repair-memodaybudgetexit-policy.npz)
