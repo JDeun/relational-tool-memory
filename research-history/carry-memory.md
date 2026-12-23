@@ -15932,6 +15932,30 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8888-빈-보고-계측-순서-고정)에서 입력과 검증 범위를 확인한다.
 
+## R8878 기존 경계의 개선은 Qwen에서 재현됐고 직접 판독이 더 앞섰다
+
+[실험 기록](experience-trust-followup.md#r8878-기존-경계의-개선은-qwen에서-재현됐고-직접-판독이-더-앞섰다)에서 입력과 검증 범위를 확인한다.
+
+## R8879 새 질문과 같은 언어 산수 및 실제 처리 경로 검산
+
+[실험 기록](experience-trust-followup.md#r8879-새-질문과-같은-언어-산수-및-실제-처리-경로-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8882 신뢰도 오차가 줄어도 최종 답이 늘지 않았다
+
+[실험 기록](experience-trust-followup.md#r8882-신뢰도-오차가-줄어도-최종-답이-늘지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R8883 증강 최소제곱과 정책별 출처 적중 검산
+
+[실험 기록](experience-trust-followup.md#r8883-증강-최소제곱과-정책별-출처-적중-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8885 출처 정정만으로는 현재 판독의 손실을 만회하기 어렵다
+
+[실험 기록](experience-trust-followup.md#r8885-출처-정정만으로는-현재-판독의-손실을-만회하기-어렵다)에서 입력과 검증 범위를 확인한다.
+
+## R8886 출처 교체로 바로잡은 답과 잃은 답을 분리했다
+
+[실험 기록](experience-trust-followup.md#r8886-출처-교체로-바로잡은-답과-잃은-답을-분리했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20210,6 +20234,12 @@ python research/evaluations/rtm_repair_memodaybulletin_policy.py
 python research/evaluations/rtm_repair_memodayridgegate_policy.py
 python research/evaluations/rtm_repair_memodayblankreport_data.py
 python research/evaluations/rtm_repair_memodayblankreport_extra.py
+python research/evaluations/rtm_repair_memodaybulletin_score.py
+python research/evaluations/rtm_repair_memodaybulletin_verify.py
+python research/evaluations/rtm_repair_memodayridgegate_score.py
+python research/evaluations/rtm_repair_memodayridgegate_verify.py
+python research/evaluations/rtm_repair_memodayproofread_score.py
+python research/evaluations/rtm_repair_memodayproofread_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

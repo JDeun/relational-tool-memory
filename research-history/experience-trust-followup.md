@@ -62992,3 +62992,39 @@ Qwen 종료 후 같은 입력을 GB10에서 처리했다. 각 모델에서 산�
 여덟 정책 단위의 묶음마다 임의 순서로 직접·쓰기 제거·내부 A와 B·명시 A와 B를 실행한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayblankreport_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8888-prefix-repair-memodayblankreport-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8888-prefix-repair-memodayblankreport-extra.npz)
+
+### R8878 기존 경계의 개선은 Qwen에서 재현됐고 직접 판독이 더 앞섰다
+
+Qwen 내부 142→164건, Gemma 내부 132→127건이었다. 고정 경계를 적용한 직접은 180·138건이었다. 직접 저장은 네 건당 두 번만 순전파해 두 모델 모두 같은 판정을 유지하며 처리 시간을 약 절반 줄였다. 내부 고유 우위와 비용 우위는 두 모델 모두 기준 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybulletin_score.py) · [실험 정보](../research/results/rtm-autoresearch-8878-prefix-repair-memodaybulletin-score.json) · [원본 배열](../research/results/rtm-autoresearch-8878-prefix-repair-memodaybulletin-score.npz)
+
+### R8879 새 질문과 같은 언어 산수 및 실제 처리 경로 검산
+
+출처 48/64개가 맞았다. 두 모델 모두 반전과 복원에서 해당 지시의 원래 답을 매번 재현했고 별도 계측 판정도 다섯 방식 전부 진단과 같았다. 같은 언어로 이어진 산수에서 쓰기 제거·내부·명시는 Qwen 10·45·46건, Gemma 47·58·60건이다. 한 종류의 산수 점검이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybulletin_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8879-prefix-repair-memodaybulletin-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8879-prefix-repair-memodaybulletin-verify.npz)
+
+### R8882 신뢰도 오차가 줄어도 최종 답이 늘지 않았다
+
+64개 출처에서 신뢰 예측의 평균제곱오차는 0.166으로 무조건 신뢰와 반반의 0.250보다 작았다. 내부 두 지시에서 가중치를 적용해 Qwen은 선택 쪽만 쓸 때보다 1건 늘고 Gemma는 5건 줄었다. 한 지시 학습 판독은 Gemma에서 16건 늘었지만 구간 하한이 음수였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayridgegate_score.py) · [실험 정보](../research/results/rtm-autoresearch-8882-prefix-repair-memodayridgegate-score.json) · [원본 배열](../research/results/rtm-autoresearch-8882-prefix-repair-memodayridgegate-score.npz)
+
+### R8883 증강 최소제곱과 정책별 출처 적중 검산
+
+회귀를 다른 방식으로 다시 적합해 0 경계에서 달라진 판정이 없었고 단일·복수 지시와 재표집 결과도 일치했다. 추가 지시를 읽을 때 입력 점수가 두 배 필요하므로 기존 요청 시간 그대로 얻는 개선으로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayridgegate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8883-prefix-repair-memodayridgegate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8883-prefix-repair-memodayridgegate-verify.npz)
+
+### R8885 출처 정정만으로는 현재 판독의 손실을 만회하기 어렵다
+
+여덟 번 더 확인해 출처가 48→51개로 늘었다. 균등 확인의 기댓값은 50개다. 전체 출처를 바로잡았을 때 고정 경계 내부 정답은 Qwen 164→164건, Gemma 127→125건이다. 사후에 더 잘 맞는 지시를 정책별로 골라도 170·139건이 한계였다. 같은 경계의 직접 방식은 올바른 출처로 190·144건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayproofread_score.py) · [실험 정보](../research/results/rtm-autoresearch-8885-prefix-repair-memodayproofread-score.json) · [원본 배열](../research/results/rtm-autoresearch-8885-prefix-repair-memodayproofread-score.npz)
+
+### R8886 출처 교체로 바로잡은 답과 잃은 답을 분리했다
+
+고정 경계에서 16개의 틀린 출처를 모두 고치면 Qwen 내부의 오답 두 건이 정답이 됐고 다른 정답 두 건을 잃었다. Gemma는 다섯 건을 얻고 일곱 건을 잃었다. 한 지시 학습 판독의 사후 상한으로는 Gemma에 여지가 남았다. 모든 판독이나 새로운 구조에 대한 불가능성 증명은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayproofread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8886-prefix-repair-memodayproofread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8886-prefix-repair-memodayproofread-verify.npz)
