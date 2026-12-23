@@ -616,6 +616,7 @@ ROUNDS = (
     ("memodayfocuscost", ("measure", "score", "verify")),
     ("memodayfocuslayout", ("measure", "score", "verify")),
     ("memodayfieldseeds", ("measure", "score", "verify")),
+    ("memodayfocusgpu", ("measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1042,6 +1043,7 @@ CAPTURES = {
     9289,
     9292,
     9295,
+    9298,
 }
 
 

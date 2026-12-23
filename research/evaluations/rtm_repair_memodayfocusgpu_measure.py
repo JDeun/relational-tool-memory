@@ -94,11 +94,10 @@ def meter(run, raw):
     return raw
 
 
-def main(path, dest):
+def capture(path, out, run_meter):
     import qwen35_checkpoint as q
     import torch
 
-    out = dest / file(9298, "measure").name
     if out.exists() or out.with_suffix(".npz").exists():
         raise FileExistsError(out)
     exclusive()
@@ -109,7 +108,7 @@ def main(path, dest):
     model, _ = q.load_checkpoint(path)
     block = copy.deepcopy(model.model.language_model.layers[16])
     with torch.no_grad():
-        raw = base.measure(block, 929801, 9, meter)
+        raw = base.measure(block, 929801, 9, run_meter)
     for source, after in zip(
         model.model.language_model.layers[16].parameters(),
         block.parameters(),
@@ -117,18 +116,26 @@ def main(path, dest):
     ):
         if not torch.equal(source, after.cpu()):
             raise ValueError("Block weights changed")
+    return {
+        "revision": q.REVISION,
+        "torch": str(torch.__version__),
+        "cuda": torch.version.cuda,
+        "device": torch.cuda.get_device_name(),
+        "precision": torch.get_float32_matmul_precision(),
+        "threads": 4,
+    }, raw
+
+
+def main(path, dest):
+    out = dest / file(9298, "measure").name
+    metadata, raw = capture(path, out, meter)
     io.save(
         out,
         {
             "run": 9298,
             "registration": REG,
             "sources": [PINS[n] for n in (9267, 9269, 9270)],
-            "revision": q.REVISION,
-            "torch": str(torch.__version__),
-            "cuda": torch.version.cuda,
-            "device": torch.cuda.get_device_name(),
-            "precision": torch.get_float32_matmul_precision(),
-            "threads": 4,
+            **metadata,
             "seeds": [929801, 929802],
             "arms": ARMS,
             "layout": "GPU-resident FP32 readers. Synchronized wall and CPU ns, base and peak allocated bytes. NVML cumulative mJ before and after 1024 batches per path, four blocks. Separate CPU packing and head preparation. Competition checks before and after timing blocks.",

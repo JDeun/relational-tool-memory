@@ -66422,3 +66422,21 @@ R9298의 직접 어텐션 상태와 평균 결합 경로에서 각각 한 구간
 
 - GB10의 같은 17층 FP32 연산과 처음 세 번 예열을 유지한다. R9298의 경로 번호 2·4·3·7·8을 이 순서의 목록으로 만들고 시드 930101로 매회 다섯 경로의 순서를 섞어 네 번 실행한다. 두 빠른 경로 2·4는 구간마다 각각 65,536회, 나머지 직접 블록·연속·분할은 각각 4,096회 동기화된 구간 안에서 연속 실행한다. 실행 중 다른 연산을 넣지 않고 시작과 끝에서 GPU를 동기화한다. NVML 기기 전체 mJ·실행 시간·마지막 점수와 판정을 기록한다. GPU 단독 확인은 R9298과 같은 방식이다.
 - 각 경로의 모든 구간이 2초 이상이며 에너지 차이가 양수이고 R9271과 점수 오차 0.0001 이하, 판정 불일치 0건이어야 해당 에너지 값을 사용한다. 512건당 mJ, 정답당 mJ, 네 구간의 정답당 최소·최대를 별도로 낸다. 두 직접 어텐션 경로의 최댓값이 모두 내부 전체 상태 두 경로의 최솟값보다 작아야 방향이 일관됐다고 판단한다. GPU 유휴 전력은 포함하며 R9298의 짧은 구간과 합산하지 않는다.
+
+### R9298 같은 판독 계산을 GB10에서 동기화해 측정했다
+
+고정한 Qwen3.5-0.8B-Base의 17층과 공통 입력을 GPU에 올렸다. FP32로 세 번 예열하고 순서를 섞어 정상 상태 24회와 별도 오염·복원을 실행했다. 각 실행의 추가 CUDA 할당량과 경과 시간, 별도 1,024회씩 네 구간의 누적 GPU 에너지를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgpu_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9298-prefix-repair-memodayfocusgpu-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9298-prefix-repair-memodayfocusgpu-measure.npz)
+
+### R9299 GB10에서도 내부 상태를 유지한 채 평균 시간이 줄었다
+
+기존 내부 평균 2.208ms는 연속 512행 0.965ms와 분할 1.037ms로 줄었다. 사전 등록한 분할 절감률은 53.04%로 예상보다 컸다. 추가 최고 할당량은 모두 54.5MiB였다. 원래 블록 직접은 0.724ms와 40.5MiB였고 어텐션 직후 직접은 0.049ms와 약 1MiB였다. 가장 짧은 두 직접 경로에서 0인 에너지 증가량이 발생해 해당 두 경로의 에너지 판정을 보류했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgpu_score.py) · [실험 정보](../research/results/rtm-autoresearch-9299-prefix-repair-memodayfocusgpu-score.json) · [원본 배열](../research/results/rtm-autoresearch-9299-prefix-repair-memodayfocusgpu-score.npz)
+
+### R9300 CUDA 메모리와 계산 결과를 재검산했다
+
+전체 내부 상태 최대 오차는 0.000003 미만이었고 판정 차이는 없었다. 각 실행 전 할당을 빼고 경로별 추가 최고치를 재계산했다. 시간 구간에서 분할 절감률은 52.15∼54.11%였다. 분할의 초당 정답은 원래 블록 직접 대비 68.77%로 효율 우위는 확인되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocusgpu_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9300-prefix-repair-memodayfocusgpu-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9300-prefix-repair-memodayfocusgpu-verify.npz)
