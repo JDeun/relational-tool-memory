@@ -15712,14 +15712,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8827-출처-결정과-두-캐시를-쓸-정책-고정)에서 입력과 검증 범위를 확인한다.
 
-## R8833 64개 흐름과 두 종류의 순위 고정
-
-[실험 기록](experience-trust-followup.md#r8833-64개-흐름과-두-종류의-순위-고정)에서 입력과 검증 범위를 확인한다.
-
-## R8834 공통 조회와 지연 피드백에 따른 여섯 결정 봉인
-
-[실험 기록](experience-trust-followup.md#r8834-공통-조회와-지연-피드백에-따른-여섯-결정-봉인)에서 입력과 검증 범위를 확인한다.
-
 ## R8828 Qwen 승강장 안내와 세 배정의 단독 측정
 
 [실험 기록](experience-trust-followup.md#r8828-qwen-승강장-안내와-세-배정의-단독-측정)에서 입력과 검증 범위를 확인한다.
@@ -15731,6 +15723,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R8830 출처 선택과 캐시 순서별 승강장 답 고정
 
 [실험 기록](experience-trust-followup.md#r8830-출처-선택과-캐시-순서별-승강장-답-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8831 새 조회의 오류와 추가 연산 가치
+
+[실험 기록](experience-trust-followup.md#r8831-새-조회의-오류와-추가-연산-가치)에서 입력과 검증 범위를 확인한다.
+
+## R8832 변경한 응답과 여덟 방법의 비용 검산
+
+[실험 기록](experience-trust-followup.md#r8832-변경한-응답과-여덟-방법의-비용-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8833 64개 흐름과 두 종류의 순위 고정
+
+[실험 기록](experience-trust-followup.md#r8833-64개-흐름과-두-종류의-순위-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8834 공통 조회와 지연 피드백에 따른 여섯 결정 봉인
+
+[실험 기록](experience-trust-followup.md#r8834-공통-조회와-지연-피드백에-따른-여섯-결정-봉인)에서 입력과 검증 범위를 확인한다.
+
+## R8835 지연된 최종 출처와 응답 공개
+
+[실험 기록](experience-trust-followup.md#r8835-지연된-최종-출처와-응답-공개)에서 입력과 검증 범위를 확인한다.
+
+## R8836 반대 증거 해석으로 누적 이득과 회복 손실 발생
+
+[실험 기록](experience-trust-followup.md#r8836-반대-증거-해석으로-누적-이득과-회복-손실-발생)에서 입력과 검증 범위를 확인한다.
+
+## R8837 시간 순서와 배정 효과 독립 재현
+
+[실험 기록](experience-trust-followup.md#r8837-시간-순서와-배정-효과-독립-재현)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -19955,11 +19975,16 @@ python research/evaluations/rtm_repair_memodaybudgetpair_score.py
 python research/evaluations/rtm_repair_memodaybudgetpair_verify.py
 python research/evaluations/rtm_repair_memodayplatform_data.py
 python research/evaluations/rtm_repair_memodayplatform_extra.py
-python research/evaluations/rtm_repair_memodayopposite_data.py
-python research/evaluations/rtm_repair_memodayopposite_policy.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayplatform_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYPLATFORM_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayplatform_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYPLATFORM_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodayplatform_policy.py
+python research/evaluations/rtm_repair_memodayplatform_score.py
+python research/evaluations/rtm_repair_memodayplatform_verify.py
+python research/evaluations/rtm_repair_memodayopposite_data.py
+python research/evaluations/rtm_repair_memodayopposite_policy.py
+python research/evaluations/rtm_repair_memodayopposite_observe.py
+python research/evaluations/rtm_repair_memodayopposite_score.py
+python research/evaluations/rtm_repair_memodayopposite_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

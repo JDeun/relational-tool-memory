@@ -62545,6 +62545,36 @@ GPU에서 25% 오류 조건을 실제 실행한다. 첫 행에 선택 도구, �
 
 [계산 코드](../research/evaluations/rtm_repair_memodayplatform_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8827-prefix-repair-memodayplatform-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8827-prefix-repair-memodayplatform-extra.npz)
 
+### R8828 Qwen 승강장 안내와 세 배정의 단독 측정
+
+진단용 아홉 분기와 별도로 여덟 방법을 예열하고 실행했다. 재조회 응답 여섯 건을 반대로 바꾼 상태에서 직접 계산과 일곱 모델 경로의 실제 답과 비용을 남겼다. 측정 시 후속 선택은 첫 행 또는 첫 행에서 둘째 행을 뺀 점수에만 의존한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_run.py) · [실험 정보](../research/results/rtm-autoresearch-8828-prefix-repair-memodayplatform-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8828-prefix-repair-memodayplatform-qwen.npz)
+
+### R8829 Gemma 승강장 안내와 세 배정의 단독 측정
+
+Qwen을 종료한 뒤 같은 순서로 측정했다. 네 건 동시 도착을 사용하고 직접 계산은 정책당 512회 평균이다. CPU 전력은 따로 계측하지 않는다. 전송 뒤 네 파일을 모두 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_run.py) · [실험 정보](../research/results/rtm-autoresearch-8829-prefix-repair-memodayplatform-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8829-prefix-repair-memodayplatform-gemma.npz)
+
+### R8830 출처 선택과 캐시 순서별 승강장 답 고정
+
+25% 조건의 실측 답을 보지 않고 아홉 진단 분기를 통해 오류 0·25·75% 조건의 답을 계산해 봉인했다. 단일 후보와 첫째·둘째 행의 차이는 정렬한 후보에서 큰 점수를 사용한다. 동점은 작은 번호로 푼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8830-prefix-repair-memodayplatform-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8830-prefix-repair-memodayplatform-policy.npz)
+
+### R8831 새 조회의 오류와 추가 연산 가치
+
+조회한 정책에 두 번째 캐시를 쓸 때 균등 기댓값보다 나은 정도는 반대 응답이 0건에서 18건으로 늘면 Qwen +18.25→−18건, Gemma +9.75→−10.875건으로 줄었다. 6건이 틀린 실측에서 합의 우선은 151·165건, 조회 우선은 152·154건, 균등 배정은 141·147건이었다. 합의의 채택 조건과 명시·쓰기 제거 대조를 함께 통과한 모델은 Gemma뿐이다. 같은 출처를 쓴 직접 계산은 188건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_score.py) · [실험 정보](../research/results/rtm-autoresearch-8831-prefix-repair-memodayplatform-score.json) · [원본 배열](../research/results/rtm-autoresearch-8831-prefix-repair-memodayplatform-score.npz)
+
+### R8832 변경한 응답과 여덟 방법의 비용 검산
+
+세 조건과 56개 균등 배정 조합, 캐시 순서와 토큰 예산을 다시 확인했다. 두 모델의 여덟 경로에서 모두 격리 계측 답이 진단 판독과 일치했다. 근거 반전과 복원은 각각 전건 일치했다. 출처 기호의 선택은 외부 판단이며 두 캐시 순서로 들어간다. 직접 계산보다 나은 자원·정확도 조합은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8832-prefix-repair-memodayplatform-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8832-prefix-repair-memodayplatform-verify.npz)
+
 ### R8833∼8837 사전 등록 · 새 조회가 자주 틀리면 무시할까 반대로 읽을까
 
 R8826 계측 결과를 보기 전에 별도 모의실험을 정한다. R8770의 이력과 지연 구조에서 새 난수 883301부터 883364까지 64개 독립 흐름을 만든다. 각 흐름은 8정책 128묶음이며, 응답 오류율 0·10·35·75%의 네 구간이 32묶음씩 무작위 순서로 나타난다. 결정자는 오류율과 전환 시점, 실제 출처를 볼 수 없다. 첫째 기록과 둘째 기록이 충돌하면 먼저 조회하고 그 뒤 버전이 바뀐 합의, 그대로인 합의 순으로 묶음마다 세 번 실제 SQLite를 읽는다. 확정 출처가 네 묶음 뒤 들어온다. 첫 기록과 조회 응답이 얼마나 자주 틀렸는지는 그때부터 갱신한다.
@@ -62569,20 +62599,20 @@ R8830의 내부 복사와 두 캐시 출처별 결정을 재사용한다. 매 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodayopposite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8834-prefix-repair-memodayopposite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8834-prefix-repair-memodayopposite-policy.npz)
 
-### R8828 Qwen 승강장 안내와 세 배정의 단독 측정
+### R8835 지연된 최종 출처와 응답 공개
 
-진단용 아홉 분기와 별도로 여덟 방법을 예열하고 실행했다. 재조회 응답 여섯 건을 반대로 바꾼 상태에서 직접 계산과 일곱 모델 경로의 실제 답과 비용을 남겼다. 측정 시 후속 선택은 첫 행 또는 첫 행에서 둘째 행을 뺀 점수에만 의존한다.
+선택과 배정 고정 후 실제 도구 출처와 조회를 실행했을 때의 응답, 구간 번호를 공개했다. 호출한 위치와 관측값이 일치하는지 확인했다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodayplatform_run.py) · [실험 정보](../research/results/rtm-autoresearch-8828-prefix-repair-memodayplatform-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8828-prefix-repair-memodayplatform-qwen.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodayopposite_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8835-prefix-repair-memodayopposite-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8835-prefix-repair-memodayopposite-observe.npz)
 
-### R8829 Gemma 승강장 안내와 세 배정의 단독 측정
+### R8836 반대 증거 해석으로 누적 이득과 회복 손실 발생
 
-Qwen을 종료한 뒤 같은 순서로 측정했다. 네 건 동시 도착을 사용하고 직접 계산은 정책당 512회 평균이다. CPU 전력은 따로 계측하지 않는다. 전송 뒤 네 파일을 모두 대조했다.
+무시 결합 51,087건 대비 반대 증거 결합은 51,834건이다. 정확도 차이는 +1.14%p이고 흐름별 재표집 구간은 +0.96∼+1.31%p다. 반면 도구가 회복된 직후 첫 1,792건에서는 1,278→1,037건으로 떨어져 채택에 실패했다. 같은 출처에서 신뢰도에 따른 두 캐시 배정은 균등 대비 Qwen +2.42·Gemma +2.01%p이나 직접 계산과 명시 대조에 미달했다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodayplatform_run.py) · [실험 정보](../research/results/rtm-autoresearch-8829-prefix-repair-memodayplatform-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8829-prefix-repair-memodayplatform-gemma.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodayopposite_score.py) · [실험 정보](../research/results/rtm-autoresearch-8836-prefix-repair-memodayopposite-score.json) · [원본 배열](../research/results/rtm-autoresearch-8836-prefix-repair-memodayopposite-score.npz)
 
-### R8830 출처 선택과 캐시 순서별 승강장 답 고정
+### R8837 시간 순서와 배정 효과 독립 재현
 
-25% 조건의 실측 답을 보지 않고 아홉 진단 분기를 통해 오류 0·25·75% 조건의 답을 계산해 봉인했다. 단일 후보와 첫째·둘째 행의 차이는 정렬한 후보에서 큰 점수를 사용한다. 동점은 작은 번호로 푼다.
+조회 24,576건, 여섯 방식의 선택 393,216건과 확정된 여덟 묶음의 집계를 검산했다. 256개 승강장 문장에서 실제 출처·선택·캐시 수별 표를 독립 생성해 두 모델의 정답 수와 9개 비교 구간을 재현했다. 65,536개의 새 관계가 모두 다른 문장에 대한 모델 추론을 뜻하지 않는다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodayplatform_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8830-prefix-repair-memodayplatform-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8830-prefix-repair-memodayplatform-policy.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodayopposite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8837-prefix-repair-memodayopposite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8837-prefix-repair-memodayopposite-verify.npz)
