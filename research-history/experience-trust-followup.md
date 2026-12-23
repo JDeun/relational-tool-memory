@@ -60727,3 +60727,21 @@ R8588의 22개 열 중 자체 선택 방법들은 이득 순서로 바꾼다. 15
 [학습 코드](../research/evaluations/rtm_repair_memodaygain_value.py)는 첫 판단 특징만 받아 재독의 순이득과 첫 오류 여부를 예측한다. 같은 기록의 출처를 직접 학습하는 릿지 회귀도 두었다. 새 주문 32개에 필요한 공급사 확인 두 건씩을 실행했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaygain_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8601-prefix-repair-memodaygain-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8601-prefix-repair-memodaygain-extra.npz)
+
+### R8602 Qwen에서 재확인할 문장 선택과 시간 측정
+
+과거 재독의 순이득을 첫 입력에서 예측해 여덟 건 중 두 건을 고른다. [시간 측정](../research/evaluations/rtm_repair_memodaygain_clock.py)에는 실제 선택한 두 문장만 추가로 읽는 경로와 전수 두 경로를 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygain_run.py) · [실험 정보](../research/results/rtm-autoresearch-8602-prefix-repair-memodaygain-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8602-prefix-repair-memodaygain-qwen.npz)
+
+### R8603 Gemma에서 같은 재독 정책과 직접 계산 실행
+
+같은 문장과 주문 순서로 첫 판단, 재독, 날짜 쓰기와 근거 정정까지 실행했다. 모형별 가중치와 토큰화는 각각 고정한 버전을 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygain_run.py) · [실험 정보](../research/results/rtm-autoresearch-8603-prefix-repair-memodaygain-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8603-prefix-repair-memodaygain-gemma.npz)
+
+### R8604 첫 판단에서 고른 위치와 26개 방법의 예측 동결
+
+[배정 코드](../research/evaluations/rtm_repair_memodaygain_policy.py)로 두 번째 입력에 접근하기 전에 읽을 위치를 정했다. 실시간으로 처리한 주문 256건에서 배정과 응답이 일치하는지를 경로별로 보관한 뒤 정확도를 채점한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygain_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8604-prefix-repair-memodaygain-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8604-prefix-repair-memodaygain-policy.npz)
