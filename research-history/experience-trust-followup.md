@@ -62638,3 +62638,21 @@ R8836의 회복 직후 손실을 줄이기 위해 새 64개 흐름을 두 조건
 네 전략은 모두 묶음당 세 번 조회한다. 안정된 이력의 재확인만 추가한 대조와 그 응답으로 해석까지 조절한 후보의 조회 위치는 같아야 한다. 확인한 응답과 이력의 일치, 반대 해석 중지와 임시 신뢰 여부를 남겼다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaystopflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8839-prefix-repair-memodaystopflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8839-prefix-repair-memodaystopflip-policy.npz)
+
+### R8840 확정된 64개 흐름과 오류율 조건 공개
+
+배정과 선택을 고정한 뒤 두 조건의 실제 출처와 응답을 열었다. 구간별 오류를 줄인 위치가 모두 최고 오류 구간에 속하고 다른 구간의 잠재 응답이 같은지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystopflip_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8840-prefix-repair-memodaystopflip-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8840-prefix-repair-memodaystopflip-observe.npz)
+
+### R8841 회복 초반에 318건 복구했지만 고장 구간에서 손실
+
+75% 조건에서 반대 해석 1,020건과 비교해 신호를 쓴 후보는 회복 직후 1,664건 중 1,338건을 맞혔다. 확인 위치만 바꾼 대조보다 233건 늘었다. 그러나 전체는 무시 대비 +439건으로 1%p에 미달했다. 반대 해석 대비 75% 구간의 손실은 812건이었다. 40% 조건에서는 무시보다 6건 적었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystopflip_score.py) · [실험 정보](../research/results/rtm-autoresearch-8841-prefix-repair-memodaystopflip-score.json) · [원본 배열](../research/results/rtm-autoresearch-8841-prefix-repair-memodaystopflip-score.npz)
+
+### R8842 감시 배정과 시간 순서 독립 대조
+
+모든 질의와 선택, 신호 초기화와 최근 3묶음의 일치 수, 후보와 대조의 회복 구간 차이를 검산했다. 75% 조건의 전체 개선은 +0.67%p, 95% 구간 +0.53∼+0.81%p로 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystopflip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8842-prefix-repair-memodaystopflip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8842-prefix-repair-memodaystopflip-verify.npz)

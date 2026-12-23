@@ -15760,6 +15760,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8839-세-번의-조회-안에서-회복-신호와-결정-고정)에서 입력과 검증 범위를 확인한다.
 
+## R8840 확정된 64개 흐름과 오류율 조건 공개
+
+[실험 기록](experience-trust-followup.md#r8840-확정된-64개-흐름과-오류율-조건-공개)에서 입력과 검증 범위를 확인한다.
+
+## R8841 회복 초반에 318건 복구했지만 고장 구간에서 손실
+
+[실험 기록](experience-trust-followup.md#r8841-회복-초반에-318건-복구했지만-고장-구간에서-손실)에서 입력과 검증 범위를 확인한다.
+
+## R8842 감시 배정과 시간 순서 독립 대조
+
+[실험 기록](experience-trust-followup.md#r8842-감시-배정과-시간-순서-독립-대조)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19995,6 +20007,9 @@ python research/evaluations/rtm_repair_memodayopposite_score.py
 python research/evaluations/rtm_repair_memodayopposite_verify.py
 python research/evaluations/rtm_repair_memodaystopflip_data.py
 python research/evaluations/rtm_repair_memodaystopflip_policy.py
+python research/evaluations/rtm_repair_memodaystopflip_observe.py
+python research/evaluations/rtm_repair_memodaystopflip_score.py
+python research/evaluations/rtm_repair_memodaystopflip_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
