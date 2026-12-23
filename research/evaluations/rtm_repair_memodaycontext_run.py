@@ -48,7 +48,7 @@ def asarray(t):
 
 
 @torch.no_grad()
-def capture(tail, tok, public, episodes, device, *, opposite=None, sample=None):
+def collect_view(tail, tok, public, device, opposite=None):
     a, _ = live.collect(tail, tok, public["trainPrompts"], device)
     rec, lines = live.collect(tail, tok, public["prompts"], device)
     base, _ = live.collect(tail, tok, public["general"], device)
@@ -58,6 +58,18 @@ def capture(tail, tok, public, episodes, device, *, opposite=None, sample=None):
     if opposite is not None:
         other, _ = live.collect(tail, tok, opposite, device)
         features = {k: v - other[k] for k, v in features.items()}
+    return a, rec, lines, base, features
+
+
+@torch.no_grad()
+def capture(tail, tok, public, episodes, device, *, opposite=None, sample=None):
+    view = collect_view(tail, tok, public, device, opposite)
+    return fit_scalar(tail, tok, public, episodes, device, view, sample)
+
+
+@torch.no_grad()
+def fit_scalar(tail, tok, public, episodes, device, view, sample):
+    a, rec, lines, base, features = view
     out = {k: asarray(v) for k, v in features.items()}
 
     def get(k):

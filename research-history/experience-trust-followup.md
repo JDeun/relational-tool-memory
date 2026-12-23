@@ -60201,3 +60201,21 @@ R8530에서는 하나의 게이트가 쓰기 전에 사실상 답을 골랐다. 
 훈련과 시험 주문을 새로 32건씩 만들어 주문마다 두 상품을 SQLite로 조회했다. 공급사 후보표와 두 응답, 과거 개별 약정일, 응답 하나를 잘못 기록한 경우와 정정한 경우를 고정했다. 두 구조에 동일한 일수 후보를 주고 훈련 배송일만 공개했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaydual_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8533-prefix-repair-memodaydual-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8533-prefix-repair-memodaydual-extra.npz)
+
+### R8534 Qwen의 두 기억 벡터와 같은 표본의 단일 게이트 학습
+
+같은 동결 표현을 한 번 저장하고 [두 후보의 쓰기](../research/evaluations/rtm_repair_memodaydual_layer.py)와 기존 13가지 판독에 공유했다. 응답 정정 후 두 후보의 쓰기, 모델에 적용한 벡터와 점수 전부를 대조했다. 같은 가중치로 개별 기억만 쓰거나 관계 기억만 쓴 점수도 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydual_run.py) · [실험 정보](../research/results/rtm-autoresearch-8534-prefix-repair-memodaydual-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8534-prefix-repair-memodaydual-qwen.npz)
+
+### R8535 Gemma의 벡터 쓰기와 동시 실행 검증
+
+역할 교환 쌍의 같은 표현 차이를 각 방식에 제공했다. 두 모델별 소요 시간은 Qwen 113.44초와 Gemma 147.67초이고 전체 동시 실행 시간은 147.67초다. 원격 결과 파일과 로컬 사본의 해시를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydual_run.py) · [실험 정보](../research/results/rtm-autoresearch-8535-prefix-repair-memodaydual-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8535-prefix-repair-memodaydual-gemma.npz)
+
+### R8536 두 벡터와 단일 게이트의 19개 예측 동결
+
+기존 방식 13개와 새 방식 6개의 예측을 전부 고정했다. 두 후보를 따로 쓴 점수를 더하는 대조에서는 비활성 점수가 두 번 들어가므로 한 번 뺐다. 개별 오답 변화와 두 후보만 허용한 재채점, 방향 성분 집중도는 보조 분석으로만 본다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydual_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8536-prefix-repair-memodaydual-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8536-prefix-repair-memodaydual-policy.npz)
