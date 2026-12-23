@@ -61003,3 +61003,27 @@ n개 키가 각각 r번 등장하는 무작위 순열에서 C개를 담는 LRU�
 같은 GB10에서 Qwen을 종료한 뒤 실행했다. 두 실험 원본의 메타데이터와 배열을 원격 실행 기록의 해시와 대조했다. 두 모델 모두 초기값별 관측과 비용을 기록했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaymirror_run.py) · [실험 정보](../research/results/rtm-autoresearch-8636-prefix-repair-memodaymirror-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8636-prefix-repair-memodaymirror-gemma.npz)
+
+### R8637 내부 방향 교환과 동일 예산 직접 계산의 비교
+
+반복 정책이 가까이 있는 조건에서 매번 두 관점을 처리하는 RTM보다 Qwen의 총시간은 71.45%, Gemma는 71.10% 줄었다. 정답당 GPU 에너지는 각각 73.22%, 72.73% 감소했다. 같은 방식으로 재사용한 직접 계산 대비 총시간은 0.50%, 1.93% 더 들었다. [조건별 비용](../docs/role-swap-reuse.md)을 참고한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymirror_score.py) · [실험 정보](../research/results/rtm-autoresearch-8637-prefix-repair-memodaymirror-score.json) · [원본 배열](../research/results/rtm-autoresearch-8637-prefix-repair-memodaymirror-score.npz)
+
+### R8638 역할 반전·개입·정정 검산
+
+실제 캐시에서 최초 등장보다 먼저 사용한 요청은 없었다. 매번 다시 계산한 RTM과 비교한 교차 예측 49,152개에서 날짜 차이가 없었다. 각 모델과 초기값에서 잘못된 근거로 128건의 예측이 바뀌고 근거를 정정한 뒤 모두 원래대로 돌아왔다. RTM 내 재사용 기준은 통과했고 직접 계산 대비 우세 기준은 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymirror_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8638-prefix-repair-memodaymirror-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8638-prefix-repair-memodaymirror-verify.npz)
+
+### R8639 캐시 용량과 도착 순서에 따른 재계산
+
+[메모리 한계와 순서별 예측](../docs/role-swap-reuse.md)에서 두 방향의 상태 16쌍을 저장하는 교환 방식은 단일 방향 32개에 비해 무작위 순서 평균 7.18% 적게 재계산했다. 순환 순서에서는 256건 전부 다시 계산해 이득이 없었다. 시간에 대한 외삽은 하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylru_score.py) · [실험 정보](../research/results/rtm-autoresearch-8639-prefix-repair-memodaylru-score.json) · [원본 배열](../research/results/rtm-autoresearch-8639-prefix-repair-memodaylru-score.npz)
+
+### R8640 키 재사용 거리와 작은 순열 전수 검산
+
+두 번의 출현 사이에서 다른 키의 종류를 세는 검산이 모든 LRU 실행과 일치했다. 작은 세 문제의 서로 다른 순열 4,270개를 전수 확인했다. 무작위 순열에서 4,096회 모의 평균과 이론의 최대 오차는 0.143건 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylru_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8640-prefix-repair-memodaylru-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8640-prefix-repair-memodaylru-verify.npz)

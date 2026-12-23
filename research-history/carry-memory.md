@@ -14948,6 +14948,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8636-gemma에서-같은-순서로-재사용-비용-측정)에서 입력과 검증 범위를 확인한다.
 
+## R8637 내부 방향 교환과 동일 예산 직접 계산의 비교
+
+[실험 기록](experience-trust-followup.md#r8637-내부-방향-교환과-동일-예산-직접-계산의-비교)에서 입력과 검증 범위를 확인한다.
+
+## R8638 역할 반전·개입·정정 검산
+
+[실험 기록](experience-trust-followup.md#r8638-역할-반전개입정정-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8639 캐시 용량과 도착 순서에 따른 재계산
+
+[실험 기록](experience-trust-followup.md#r8639-캐시-용량과-도착-순서에-따른-재계산)에서 입력과 검증 범위를 확인한다.
+
+## R8640 키 재사용 거리와 작은 순열 전수 검산
+
+[실험 기록](experience-trust-followup.md#r8640-키-재사용-거리와-작은-순열-전수-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -18978,8 +18994,12 @@ python research/evaluations/rtm_repair_memodayrefer_score.py
 python research/evaluations/rtm_repair_memodayrefer_verify.py
 python research/evaluations/rtm_repair_memodaymirror_data.py
 python research/evaluations/rtm_repair_memodaymirror_extra.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaymirror_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYTEACH_QWEN_OUT"
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaymirror_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYTEACH_GEMMA_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaymirror_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYMIRROR_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaymirror_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYMIRROR_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodaymirror_score.py
+python research/evaluations/rtm_repair_memodaymirror_verify.py
+python research/evaluations/rtm_repair_memodaylru_score.py
+python research/evaluations/rtm_repair_memodaylru_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
