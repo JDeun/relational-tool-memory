@@ -614,6 +614,7 @@ ROUNDS = (
     ("memodayfieldanswers", ("measure", "score", "verify")),
     ("memodayfieldrepeat", ("measure", "score", "verify")),
     ("memodayfocuscost", ("measure", "score", "verify")),
+    ("memodayfocuslayout", ("measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1038,6 +1039,7 @@ CAPTURES = {
     9283,
     9286,
     9289,
+    9292,
 }
 
 

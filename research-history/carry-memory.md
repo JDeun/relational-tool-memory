@@ -17468,6 +17468,118 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9266-학습식과-기관별-판정-및-정답을-본-진단을-다시-계산했다)에서 입력과 검증 범위를 확인한다.
 
+## R9267 같은 두 보고에서 질문과 변경 사실을 교차한다
+
+[실험 기록](experience-trust-followup.md#r9267-같은-두-보고에서-질문과-변경-사실을-교차한다)에서 입력과 검증 범위를 확인한다.
+
+## R9268 경험에 따라 잔차와 값 입력을 함께 바꾼다
+
+[실험 기록](experience-trust-followup.md#r9268-경험에-따라-잔차와-값-입력을-함께-바꾼다)에서 입력과 검증 범위를 확인한다.
+
+## R9269 두 질문용 판독기 다섯 개를 시험 전에 고정한다
+
+[실험 기록](experience-trust-followup.md#r9269-두-질문용-판독기-다섯-개를-시험-전에-고정한다)에서 입력과 검증 범위를 확인한다.
+
+## R9270 여객선과 인형극장의 실제 모델 상태를 저장한다
+
+[실험 기록](experience-trust-followup.md#r9270-여객선과-인형극장의-실제-모델-상태를-저장한다)에서 입력과 검증 범위를 확인한다.
+
+## R9271 보고를 고정한 채 질문과 출처를 바꾼다
+
+[실험 기록](experience-trust-followup.md#r9271-보고를-고정한-채-질문과-출처를-바꾼다)에서 입력과 검증 범위를 확인한다.
+
+## R9272 기억을 쓰면 정답이 늘지만 직접 방식은 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r9272-기억을-쓰면-정답이-늘지만-직접-방식은-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R9273 기관별 정정과 문항별 효과를 독립 계산한다
+
+[실험 기록](experience-trust-followup.md#r9273-기관별-정정과-문항별-효과를-독립-계산한다)에서 입력과 검증 범위를 확인한다.
+
+## R9274 첫 규정만 바뀐 경우와 두 규정이 함께 바뀐 경우를 구분한다
+
+[실험 기록](experience-trust-followup.md#r9274-첫-규정만-바뀐-경우와-두-규정이-함께-바뀐-경우를-구분한다)에서 입력과 검증 범위를 확인한다.
+
+## R9275 불확실한 규정부터 확인하면 안정된 관계에서 이득이다
+
+[실험 기록](experience-trust-followup.md#r9275-불확실한-규정부터-확인하면-안정된-관계에서-이득이다)에서 입력과 검증 범위를 확인한다.
+
+## R9276 조회 예산과 분포별 허용 손실을 재검산했다
+
+[실험 기록](experience-trust-followup.md#r9276-조회-예산과-분포별-허용-손실을-재검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9277 확신하는 규정에도 검증 한 자리를 배정한다
+
+[실험 기록](experience-trust-followup.md#r9277-확신하는-규정에도-검증-한-자리를-배정한다)에서 입력과 검증 범위를 확인한다.
+
+## R9278 한 번의 순반례에 반응하면 안정된 관계에서 손실이 크다
+
+[실험 기록](experience-trust-followup.md#r9278-한-번의-순반례에-반응하면-안정된-관계에서-손실이-크다)에서 입력과 검증 범위를 확인한다.
+
+## R9279 과거 우도와 복귀 구간을 검산했다
+
+[실험 기록](experience-trust-followup.md#r9279-과거-우도와-복귀-구간을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9280 더 많은 반례가 모인 뒤 관계를 전환한다
+
+[실험 기록](experience-trust-followup.md#r9280-더-많은-반례가-모인-뒤-관계를-전환한다)에서 입력과 검증 범위를 확인한다.
+
+## R9281 영구 반전 손실이 사전 한도에 근접했다
+
+[실험 기록](experience-trust-followup.md#r9281-영구-반전-손실이-사전-한도에-근접했다)에서 입력과 검증 범위를 확인한다.
+
+## R9282 경계에 걸친 채택과 복귀 실패를 확인했다
+
+[실험 기록](experience-trust-followup.md#r9282-경계에-걸친-채택과-복귀-실패를-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R9283 출처 판단을 두 기관의 실제 내부 조인에 적용했다
+
+[실험 기록](experience-trust-followup.md#r9283-출처-판단을-두-기관의-실제-내부-조인에-적용했다)에서 입력과 검증 범위를 확인한다.
+
+## R9284 변화 때의 정답 증가에 비해 유지 손실이 컸다
+
+[실험 기록](experience-trust-followup.md#r9284-변화-때의-정답-증가에-비해-유지-손실이-컸다)에서 입력과 검증 범위를 확인한다.
+
+## R9285 실제 변경과 추정 변경의 네 조합을 대조했다
+
+[실험 기록](experience-trust-followup.md#r9285-실제-변경과-추정-변경의-네-조합을-대조했다)에서 입력과 검증 범위를 확인한다.
+
+## R9286 새 이력 이백오십육 개에 검증 규칙을 반복한다
+
+[실험 기록](experience-trust-followup.md#r9286-새-이력-이백오십육-개에-검증-규칙을-반복한다)에서 입력과 검증 범위를 확인한다.
+
+## R9287 검증 기회를 고르게 배분한 보조 규칙만 재현됐다
+
+[실험 기록](experience-trust-followup.md#r9287-검증-기회를-고르게-배분한-보조-규칙만-재현됐다)에서 입력과 검증 범위를 확인한다.
+
+## R9288 신뢰구간 하한으로도 손실 제한을 확인했다
+
+[실험 기록](experience-trust-followup.md#r9288-신뢰구간-하한으로도-손실-제한을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R9289 공통 어텐션 상태에서 판독 일곱 경로의 비용을 잰다
+
+[실험 기록](experience-trust-followup.md#r9289-공통-어텐션-상태에서-판독-일곱-경로의-비용을-잰다)에서 입력과 검증 범위를 확인한다.
+
+## R9290 이진 점수 계산을 합치면 내부 출력 전체를 생략할 수 있다
+
+[실험 기록](experience-trust-followup.md#r9290-이진-점수-계산을-합치면-내부-출력-전체를-생략할-수-있다)에서 입력과 검증 범위를 확인한다.
+
+## R9291 저장량과 모든 판정의 동치를 검증했다
+
+[실험 기록](experience-trust-followup.md#r9291-저장량과-모든-판정의-동치를-검증했다)에서 입력과 검증 범위를 확인한다.
+
+## R9292 실제 내부 상태를 남기고 하향 투영의 배치를 바꾼다
+
+[실험 기록](experience-trust-followup.md#r9292-실제-내부-상태를-남기고-하향-투영의-배치를-바꾼다)에서 입력과 검증 범위를 확인한다.
+
+## R9293 투영을 두 번으로 나눠 내부 판독 비용을 줄였다
+
+[실험 기록](experience-trust-followup.md#r9293-투영을-두-번으로-나눠-내부-판독-비용을-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R9294 내부 출력과 모든 정정 결과가 그대로임을 확인했다
+
+[실험 기록](experience-trust-followup.md#r9294-내부-출력과-모든-정정-결과가-그대로임을-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22130,6 +22242,34 @@ python research/evaluations/rtm_repair_memodaypairselect_fit.py
 python research/evaluations/rtm_repair_memodaypairselect_policy.py
 python research/evaluations/rtm_repair_memodaypairselect_score.py
 python research/evaluations/rtm_repair_memodaypairselect_verify.py
+python research/evaluations/rtm_repair_memodayfocuspair_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayfocuspair_train.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfocuspair_fit.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayfocuspair_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfocuspair_policy.py
+python research/evaluations/rtm_repair_memodayfocuspair_score.py
+python research/evaluations/rtm_repair_memodayfocuspair_verify.py
+# python research/evaluations/rtm_repair_memodayfieldshift_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfieldshift_score.py
+python research/evaluations/rtm_repair_memodayfieldshift_verify.py
+# python research/evaluations/rtm_repair_memodaydriftfield_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaydriftfield_score.py
+python research/evaluations/rtm_repair_memodaydriftfield_verify.py
+# python research/evaluations/rtm_repair_memodayconfirmfield_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayconfirmfield_score.py
+python research/evaluations/rtm_repair_memodayconfirmfield_verify.py
+# python research/evaluations/rtm_repair_memodayfieldanswers_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfieldanswers_score.py
+python research/evaluations/rtm_repair_memodayfieldanswers_verify.py
+# python research/evaluations/rtm_repair_memodayfieldrepeat_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfieldrepeat_score.py
+python research/evaluations/rtm_repair_memodayfieldrepeat_verify.py
+# python research/evaluations/rtm_repair_memodayfocuscost_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfocuscost_score.py
+python research/evaluations/rtm_repair_memodayfocuscost_verify.py
+# python research/evaluations/rtm_repair_memodayfocuslayout_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayfocuslayout_score.py
+python research/evaluations/rtm_repair_memodayfocuslayout_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

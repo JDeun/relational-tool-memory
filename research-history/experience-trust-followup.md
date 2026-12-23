@@ -66212,3 +66212,178 @@ R9290의 동치 점수 계산은 평균 91.57%를 줄였지만 후속 층에 넘
 - R9289의 같은 기기·모델·공통 입력과 경로 일곱 개를 모두 다시 측정한다. 여기에 512행을 연속 메모리의 2차원 행렬로 바꾼 뒤 한 번에 하향 투영하는 방식, 같은 행렬을 연속 256행씩 두 번 투영하는 방식을 더한다. 주 비교는 256행 분할 대 원래 내부다. 나머지 연산은 동일하다. 묶음 크기와 제출 결정은 512건으로 유지한다. 외부 점수 방식과 달리 두 방식 모두 512×1024 내부 출력 전체를 만든다.
 - 시드 929201로 각 회의 9개 경로 순서를 섞고 예열 3회 후 24회 경과·CPU·점수·판정을 기록한다. 오염·복원은 따로 1회씩 실행한다. R9289의 원본 일치 기준과 함께, 별도 실행으로 얻은 기존·연속·분할 내부 전체가 R9270 h와 각각 최대 오차 0.0001 이내일 때만 비용 단축을 인정한다. 메모리 할당과 결합 시간은 경과에 포함한다. 부가로 하향 투영 직전 텐서와 실제 투영에 넣은 첫 행렬의 모양과 스트라이드를 기록한다.
 - 시드 929301로 4,096회 24개 회차를 짝 재표집한다. 평균 시간 기준 기존 대비 분할과 연속의 절감률, 분할의 직접 네 방식 대비 초당 정답 비율, 분할 대비 동치 점수의 절감률을 보고한다. 분할은 기존 대비 10% 이상 단축과 구간 하한 양수여야 채택한다. 직접 대비 효율 우위는 네 비율의 하한이 모두 1을 넘을 때만 인정한다. 이 실험의 구간은 기기에서 반복 측정한 시간에만 해당한다.
+
+### R9267 같은 두 보고에서 질문과 변경 사실을 교차한다
+
+등반장과 빙상장 훈련 문항에 있는 두 사실로 네 가지 조합을 만들었다. 새 평가는 여객선과 인형극장 각 여덟 상황에서 한 사실만 바뀌는 네 개의 변을 두 질문과 두 언어에 공유한다. 각 기관은 과거 두 단계의 경험을 연결해 서로 반대 출처를 고른다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuspair_data.py) · [실험 정보](../research/results/rtm-autoresearch-9267-prefix-repair-memodayfocuspair-data.json) · [원본 배열](../research/results/rtm-autoresearch-9267-prefix-repair-memodayfocuspair-data.npz)
+
+### R9268 경험에 따라 잔차와 값 입력을 함께 바꾼다
+
+동결 Qwen3.5-0.8B-Base의 17층에서 두 보고의 평균으로 게이트를 계산하고 선택한 보고를 잔차와 값에 사용했다. 훈련에서 첫 상황의 실제 개입과 수동 계산 최대 오차는 5.97×10⁻⁸ 미만이었다. 다른 토큰은 변하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuspair_train.py) · [실험 정보](../research/results/rtm-autoresearch-9268-prefix-repair-memodayfocuspair-train.json) · [원본 배열](../research/results/rtm-autoresearch-9268-prefix-repair-memodayfocuspair-train.npz)
+
+### R9269 두 질문용 판독기 다섯 개를 시험 전에 고정한다
+
+내부 게이트, 선택 보고의 어텐션 직후 상태, 원래 블록 출력, 두 직접 표현에 각각 두 출처 평균을 추가한 방식에 같은 언어별 릿지 규칙을 적용했다. 새 문항 추론 전에 [다섯 계수](https://github.com/JDeun/relational-tool-memory/commit/8bfb2330ac9d52711bc9ee0331f7c46712c47d93)를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuspair_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9269-prefix-repair-memodayfocuspair-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9269-prefix-repair-memodayfocuspair-fit.npz)
+
+### R9270 여객선과 인형극장의 실제 모델 상태를 저장한다
+
+첫 상황 양 출처 개입에서 지정 위치 차이는 최대 5.97×10⁻⁸ 미만이었고 다른 위치 변화는 0이었다. 전체 16개 상황 진단의 최대 오차는 1.67×10⁻⁶ 미만이다. 미지정 일반 입력 24개의 다음 토큰 점수는 그대로였다. 일반 지식 전체의 보존을 입증하는 검사는 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuspair_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9270-prefix-repair-memodayfocuspair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9270-prefix-repair-memodayfocuspair-qwen.npz)
+
+### R9271 보고를 고정한 채 질문과 출처를 바꾼다
+
+정상·오염·복원에 걸쳐 내부 판독, 쓰기 제거, 반전, 잔차만, 값만, 질문 교환과 직접 네 방식을 비교했다. 정답과 교차 질문의 점수는 선택에 사용하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuspair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9271-prefix-repair-memodayfocuspair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9271-prefix-repair-memodayfocuspair-policy.npz)
+
+### R9272 기억을 쓰면 정답이 늘지만 직접 방식은 넘지 못했다
+
+정상 내부 398/512, 제거 332, 반전 260, 질문 교환 304, 직접 406·404·406·401건이었다. 제거 대비 +66건의 상황별 재표집 구간은 +50∼+82건이다. 충돌 두 기관 정답은 71/128쌍, 두 질문과 두 기관이 모두 정답인 경우는 47/128로 각각 목표 80과 64에 미달했다. 오염 시 348건, 정정 후 398건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuspair_score.py) · [실험 정보](../research/results/rtm-autoresearch-9272-prefix-repair-memodayfocuspair-score.json) · [원본 배열](../research/results/rtm-autoresearch-9272-prefix-repair-memodayfocuspair-score.npz)
+
+### R9273 기관별 정정과 문항별 효과를 독립 계산한다
+
+두 단계 관계와 문항 조합, 훈련 계수, 모든 경로 점수와 16개 상황 짝 재표집을 다시 계산했다. 복원과 진단은 통과했다. 내부 효용의 결합 기준, 직접 우위, 질문 구별 기준은 모두 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuspair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9273-prefix-repair-memodayfocuspair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9273-prefix-repair-memodayfocuspair-verify.npz)
+
+### R9274 첫 규정만 바뀐 경우와 두 규정이 함께 바뀐 경우를 구분한다
+
+이력 64개에 각 16단계의 동반 변경 빈도를 관측했다. 세 조건에서 64단계씩 실제 SQLite로 매번 첫 규정 16곳과 두 번째 규정 중 네 곳을 조회했다. 네 선택 정책의 SQL 두 회와 읽는 위치 수가 같다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldshift_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9274-prefix-repair-memodayfieldshift-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9274-prefix-repair-memodayfieldshift-measure.npz)
+
+### R9275 불확실한 규정부터 확인하면 안정된 관계에서 이득이다
+
+둘째 출처 16개 중 불확실 우선은 평균 14.503개, 무작위는 13.386개를 맞혔다. 차이 +1.116개의 구간은 +1.083∼+1.149개였다. 평균 경과는 각각 64.88µs와 60.66µs였다. 일부 반전에서도 +0.549개였고, 독립 조건에서는 −0.020개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldshift_score.py) · [실험 정보](../research/results/rtm-autoresearch-9275-prefix-repair-memodayfieldshift-score.json) · [원본 배열](../research/results/rtm-autoresearch-9275-prefix-repair-memodayfieldshift-score.npz)
+
+### R9276 조회 예산과 분포별 허용 손실을 재검산했다
+
+선택 위치와 회신, 이력별 출처 정답 및 시간을 재현했다. 소요 증가 6.96%로 상한 25% 이내였고 다른 분포에서 평균 손실 제한을 지켰다. 모델의 실제 답은 별도 평가한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldshift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9276-prefix-repair-memodayfieldshift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9276-prefix-repair-memodayfieldshift-verify.npz)
+
+### R9277 확신하는 규정에도 검증 한 자리를 배정한다
+
+새 이력 64개에서 매 단계 불확실 세 곳과 과거가 강한 한 곳을 묻는다. 영구 반전과 일시 반전, 관계 유지, 독립 조건을 정책에서 숨겼다. 같은 회신에서 갱신 유무와 2% 전환 가정을 비교한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydriftfield_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9277-prefix-repair-memodaydriftfield-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9277-prefix-repair-memodaydriftfield-measure.npz)
+
+### R9278 한 번의 순반례에 반응하면 안정된 관계에서 손실이 크다
+
+누적 갱신은 고정 불확실 대비 영구 반전에서 +1.194개로 구간은 +1.042∼+1.344개였지만 유지에서 −0.637개라 한도 0.5개를 초과했다. 영구 반전 평균 경과는 86.19µs와 71.11µs였다. 전환 허용은 복귀 마지막 16회에서 누적 대비 −0.642개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydriftfield_score.py) · [실험 정보](../research/results/rtm-autoresearch-9278-prefix-repair-memodaydriftfield-score.json) · [원본 배열](../research/results/rtm-autoresearch-9278-prefix-repair-memodaydriftfield-score.npz)
+
+### R9279 과거 우도와 복귀 구간을 검산했다
+
+확신하는 곳에 대한 개별 사후확률, 조회 위치와 순서, 실제 응답 및 구간을 다시 계산했다. 두 채택 조건이 모두 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydriftfield_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9279-prefix-repair-memodaydriftfield-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9279-prefix-repair-memodaydriftfield-verify.npz)
+
+### R9280 더 많은 반례가 모인 뒤 관계를 전환한다
+
+새 이력 64개에 대해 과거 다수와 다른 관측 수에서 일치 수를 뺐다. 조회한 곳은 즉시 정정하고 이후 단계에서 순반례가 두 번 이상일 때 방향을 뒤집는다. 확신하는 곳을 무작위로 고르거나 조회 횟수가 가장 적은 곳부터 고른다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmfield_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9280-prefix-repair-memodayconfirmfield-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9280-prefix-repair-memodayconfirmfield-measure.npz)
+
+### R9281 영구 반전 손실이 사전 한도에 근접했다
+
+고정 대비 영구 +0.839개와 유지 −0.426개, 한 번 대비 유지 +0.222개와 영구 −0.24927개였다. 영구 손실 구간 −0.326∼−0.172개는 허용 한도 −0.25개를 가로지른다. 순반례 누적 제한의 복귀 이득 +0.074개는 기준에 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmfield_score.py) · [실험 정보](../research/results/rtm-autoresearch-9281-prefix-repair-memodayconfirmfield-score.json) · [원본 배열](../research/results/rtm-autoresearch-9281-prefix-repair-memodayconfirmfield-score.npz)
+
+### R9282 경계에 걸친 채택과 복귀 실패를 확인했다
+
+모든 확인 회신과 증거 변화를 재계산했다. 사전 평균 기준에 따라 이 이력에서는 통과로 남기고, 새 네 묶음에서의 재현을 별도로 요구했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmfield_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9282-prefix-repair-memodayconfirmfield-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9282-prefix-repair-memodayconfirmfield-verify.npz)
+
+### R9283 출처 판단을 두 기관의 실제 내부 조인에 적용했다
+
+첫 규정 16개 회신과 둘째 규정의 다섯 정책 판단으로 81,920회 내부 상태를 만들고 매번 두 기관의 최초 근거를 다시 적용했다. 숨겨진 실제 변경은 채점에서만 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldanswers_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9283-prefix-repair-memodayfieldanswers-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9283-prefix-repair-memodayfieldanswers-measure.npz)
+
+### R9284 변화 때의 정답 증가에 비해 유지 손실이 컸다
+
+질문과 보고별로 고정된 R9271의 점수를 출처에 따라 선택했다. 순반례 두 번은 고정 대비 영구 변화에서 +3.04건으로 구간은 +1.32∼+5.16건이었다. 유지 조건에서는 −1.99건으로 1건 손실 한도를 초과했다. 영구 변화에서 내부 평균 384.96건, 내부 끔 332건, 직접 388.05∼392.70건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldanswers_score.py) · [실험 정보](../research/results/rtm-autoresearch-9284-prefix-repair-memodayfieldanswers-score.json) · [원본 배열](../research/results/rtm-autoresearch-9284-prefix-repair-memodayfieldanswers-score.npz)
+
+### R9285 실제 변경과 추정 변경의 네 조합을 대조했다
+
+두 기관의 조인과 완전 복원, 질문별 정답 수를 다시 계산했다. 이력 64개와 상황 16개의 교차 재표집으로 열 개 대비를 검산했다. 정답 이전과 내부 우위 판정은 모두 실패했다. 상태별 점수 재생은 새 모델 추론 표본으로 세지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldanswers_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9285-prefix-repair-memodayfieldanswers-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9285-prefix-repair-memodayfieldanswers-verify.npz)
+
+### R9286 새 이력 이백오십육 개에 검증 규칙을 반복한다
+
+새 이력을 연속 64개씩 네 묶음으로 나눠 다섯 정책의 SQL을 별도로 실행했다. 이력별로 과거 16단계와 네 조건의 64단계 시험을 구성했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldrepeat_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9286-prefix-repair-memodayfieldrepeat-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9286-prefix-repair-memodayfieldrepeat-measure.npz)
+
+### R9287 검증 기회를 고르게 배분한 보조 규칙만 재현됐다
+
+기본 두 번 규칙은 한 번 대비 영구 손실이 0.25153개로 한도를 초과하고 네 묶음 중 둘에서만 통과했다. 조회 횟수 균등은 네 묶음 모두 통과했다. 고정 대비 영구 +1.018개, 유지 −0.418개였다. 영구 조건에서 평균 91.78µs와 70.27µs가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldrepeat_score.py) · [실험 정보](../research/results/rtm-autoresearch-9287-prefix-repair-memodayfieldrepeat-score.json) · [원본 배열](../research/results/rtm-autoresearch-9287-prefix-repair-memodayfieldrepeat-score.npz)
+
+### R9288 신뢰구간 하한으로도 손실 제한을 확인했다
+
+전체와 묶음별로 회신·선택·시간·증거 및 이력 짝 재표집을 검산했다. 균등 방식은 전체에서 두 손실 구간 하한도 기준을 지켰지만 묶음별 엄격 기준은 둘만 통과했다. 제한 누적의 복귀는 전체 및 모든 묶음에서 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfieldrepeat_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9288-prefix-repair-memodayfieldrepeat-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9288-prefix-repair-memodayfieldrepeat-verify.npz)
+
+### R9289 공통 어텐션 상태에서 판독 일곱 경로의 비용을 잰다
+
+맥 CPU 4스레드에서 256개 고유 질문·보고 상태를 512건의 판정에 재사용했다. 세 번 예열 후 실행 순서를 섞어 24번씩 측정했다. 내부·끄기·직접 네 방식에 내부의 이진 점수만 얻는 외부 계산을 추가했다. 원래 모델의 다음 층은 실행하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuscost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9289-prefix-repair-memodayfocuscost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9289-prefix-repair-memodayfocuscost-measure.npz)
+
+### R9290 이진 점수 계산을 합치면 내부 출력 전체를 생략할 수 있다
+
+기존 내부는 평균 102.38ms, 이진 점수로 합치면 8.63ms로 91.57% 단축됐다. 초당 정답은 내부 3,888건, 원래 블록 출력 직접 40,589건이었다. 입력 1MiB 외에 계수는 내부 8,200바이트, 점수 단독 36,872바이트였다. 직접 우위 기준은 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuscost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9290-prefix-repair-memodayfocuscost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9290-prefix-repair-memodayfocuscost-score.npz)
+
+### R9291 저장량과 모든 판정의 동치를 검증했다
+
+정상 24회와 오염·원복의 점수를 고정한 최초 판독과 대조했다. 최대 오차는 0.000003 미만이고 판정 차이가 없었다. 교차 실행한 시간 구간에서 동치 계산 절감률은 91.29∼91.88%였다. 내부 상태 생성이 필요한 경우에는 이 방식으로 대체할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuscost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9291-prefix-repair-memodayfocuscost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9291-prefix-repair-memodayfocuscost-verify.npz)
+
+### R9292 실제 내부 상태를 남기고 하향 투영의 배치를 바꾼다
+
+같은 입력에서 일곱 경로를 다시 측정하고 연속 512행과 256행 두 번으로 계산하는 두 방식을 추가했다. 메모리 정렬과 결합 시간을 포함했다. 측정과 별개로 세 내부 출력 512×1024개 성분과 텐서 모양·스트라이드를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuslayout_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9292-prefix-repair-memodayfocuslayout-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9292-prefix-repair-memodayfocuslayout-measure.npz)
+
+### R9293 투영을 두 번으로 나눠 내부 판독 비용을 줄였다
+
+512건 평균은 기존 101.23ms, 연속 14.17ms, 두 번 분할 14.48ms다. 주 비교인 분할 절감률 85.70%의 구간은 85.31∼86.07%다. 직접 원래 블록은 평균 10.27ms에 404건을 맞혔다. 분할은 398건으로 이 대조의 초당 정답 대비 69.9%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuslayout_score.py) · [실험 정보](../research/results/rtm-autoresearch-9293-prefix-repair-memodayfocuslayout-score.json) · [원본 배열](../research/results/rtm-autoresearch-9293-prefix-repair-memodayfocuslayout-score.npz)
+
+### R9294 내부 출력과 모든 정정 결과가 그대로임을 확인했다
+
+세 내부 경로의 전체 상태를 R9270과 비교한 최대 절대 오차는 각각 0이었다. 아홉 경로에서 정상 반복과 오염·복원의 판정 차이는 0건이다. 분할 단축 기준은 통과했고 직접 대비 효율 우위는 실패했다. 정확도와 경과의 적용 범위는 고정한 두 질문 과제의 17층 이후 제한된 판독이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfocuslayout_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9294-prefix-repair-memodayfocuslayout-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9294-prefix-repair-memodayfocuslayout-verify.npz)
+
+### R9295∼9297 사전 등록 · 이력 간 난수 재사용을 제거한 재현 시험
+
+R9286의 이력 256개에서 훈련·시험·동률 해소 시드가 각각 100씩 떨어져 있다. 한 이력 안의 세 용도는 분리됐으나 100번째 이후 다른 이력에서 같은 정수가 다시 쓰였다. 768개 배정 중 고유 시드는 456개다. 실제 관측과 계산은 보존하되 이력의 독립성을 전제한 R9287 재표집 결과를 확증으로 채택하지 않는다. 이력 64개짜리 이전 단계에서는 이 문제가 없었다.
+
+- 새 256개 이력은 묶음 b=0∼3 및 묶음 안 번호 j=0∼63에 대해 R9274의 이력 번호 3000+400b+j를 쓴다. 과거, 시험, 동률 해소에는 그 번호에 9275000, 9275100, 9275200을 각각 더한다. 768개 시드의 중복이 없고 이전 네 자료와 겹치지 않아야 한다. 측정 순서와 재표집의 시드는 929504와 929601이다. 실제 SQLite를 새로 질의하며 R9286의 관측·정책·평가 기준을 고정한다.
+- 앞서 보조였던 조회 횟수 균등은 전체 및 네 묶음 중 적어도 세 묶음에서 통과하고 두 손실의 전체 하한까지 충족할 것으로 예상한다. 무작위로 한 곳을 감사하는 기본 두 번 방식은 손실 한도 부근에서 불안정할 것으로 예상한다. 채택 신호는 R9286과 같이 전체와 네 묶음 중 세 묶음 이상 통과다. 구간 하한 기준은 별도 표시한다. R9286을 합산하지 않는다.
