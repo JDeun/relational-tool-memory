@@ -658,6 +658,7 @@ ROUNDS = (
     ("memodaycompact", ("data", "measure", "score", "verify")),
     ("memodayrestart", ("measure", "score", "verify")),
     ("memodaydistinct", ("measure", "score", "verify")),
+    ("memodaypolyhistory", ("qwen", "gemma", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1121,6 +1122,8 @@ CAPTURES = {
     9417,
     9420,
     9423,
+    9426,
+    9427,
 }
 
 
