@@ -63672,3 +63672,33 @@ R8965의 판정을 고정하고 정답을 열기 전에 등록한다. 분석식�
 첫째는 전체 모델, 둘째는 같은 가중치의 관계 제거, 셋째는 한 세계 내에서 묶음을 한 칸 돌린 관계, 넷째는 관계 없는 별도 학습, 다섯째와 여섯째는 같은 관측에 대한 혼합·독립 분석식이다. 로짓이 양수여야 B로 고른다. 세 환경 128개씩에서 묶음별 관측이 추가될 때마다 전체 모델의 출력을 기록한다. 첫 신규 관측을 반대로 바꿨다가 되돌려 확률 복원과 다른 묶음 간섭을 확인한다. 한 업무의 A와 B 부호 반전 검사는 로짓 오차 0.00001 이내다.
 
 공유 조건에서 전체 모델이 관계 제거, 회전, 별도 학습 각각보다 출처 64개당 평균 0.5개 이상 더 맞히고 세 구간 하한이 모두 양수여야 학습된 관계 이용의 이득을 인정한다. 혼합 분석식보다 평균 0.5개 이상 더 맞히고 구간 하한이 양수이며 브라이어 점수도 낮아야 분석식 우위를 인정한다. 혼합과 독립 조건은 별도로 같은 기준을 보고한다. 세계 128개를 4,096회 짝 재표집하는 양측 95% 구간이며 난수는 896806이다. 어느 분석식에도 내장 모델 자체의 고유 이득을 귀속하지 않는다.
+
+### R8966 전환을 공유할 때 다른 업무의 새 관측을 쓰면 64개 중 평균 2.05개를 더 맞혔다
+
+같은 관측을 준 독립 가설 대비 혼합 가설은 공유 조건에서 2.05개, 혼합에서 0.90개, 독립에서 0.08개 더 맞혔다. 재확인을 허용해도 선택된 경로는 전부 서로 다른 세 업무를 조회했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymigration_score.py) · [실험 정보](../research/results/rtm-autoresearch-8966-prefix-repair-memodaymigration-score.json) · [원본 배열](../research/results/rtm-autoresearch-8966-prefix-repair-memodaymigration-score.npz)
+
+### R8967 관계 이득은 공유와 혼합 조건에서 통과했고 재확인 이득은 없었다
+
+공유와 혼합에서 관계를 무시한 두 방법 모두를 넘었다. 독립 환경에서는 두 차이의 구간이 0을 포함했다. 재확인을 강제하면 공유·혼합·독립 순서로 0.55개, 1.31개, 1.98개를 덜 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymigration_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8967-prefix-repair-memodaymigration-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8967-prefix-repair-memodaymigration-verify.npz)
+
+### R8968 평가와 독립인 혼합 환경에서 별도 학습용 묶음 8192개를 생성했다
+
+세 번의 관측 위치는 직접 계산기가 결정한다. 신경망은 각 주소의 이력, 버전, 조회 횟수와 진단 응답만 입력으로 사용한다. 학습 데이터의 정답은 별도 SQL로 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycohort_data.py) · [실험 정보](../research/results/rtm-autoresearch-8968-prefix-repair-memodaycohort-data.json) · [원본 배열](../research/results/rtm-autoresearch-8968-prefix-repair-memodaycohort-data.npz)
+
+### R8969 같은 초기화와 배치로 관계 기억과 개인 기록 모델을 학습했다
+
+3,361개 파라미터를 각각 40회 순회 학습했다. 마지막 평균 손실은 두 모델 모두 0.4847 부근이었다. 훈련 손실과 최종 가중치를 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycohort_fit.py) · [실험 정보](../research/results/rtm-autoresearch-8969-prefix-repair-memodaycohort-fit.json) · [원본 배열](../research/results/rtm-autoresearch-8969-prefix-repair-memodaycohort-fit.npz)
+
+### R8970 관계 제거와 회전, 첫 응답 반전과 복원 결과를 고정했다
+
+전체 모델의 각 관측 단계, 같은 모델의 관계 제거와 다른 묶음 대입, 개인 기록만 학습한 모델을 저장했다. 첫 관측을 뒤집고 복원할 때 다른 묶음과 원래 출력이 유지되는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycohort_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8970-prefix-repair-memodaycohort-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8970-prefix-repair-memodaycohort-policy.npz)

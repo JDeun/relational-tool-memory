@@ -16264,6 +16264,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8965-일곱-방법의-실제-조회-순서와-결과를-확인해-출처-확률을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8966 전환을 공유할 때 다른 업무의 새 관측을 쓰면 64개 중 평균 2.05개를 더 맞혔다
+
+[실험 기록](experience-trust-followup.md#r8966-전환을-공유할-때-다른-업무의-새-관측을-쓰면-64개-중-평균-205개를-더-맞혔다)에서 입력과 검증 범위를 확인한다.
+
+## R8967 관계 이득은 공유와 혼합 조건에서 통과했고 재확인 이득은 없었다
+
+[실험 기록](experience-trust-followup.md#r8967-관계-이득은-공유와-혼합-조건에서-통과했고-재확인-이득은-없었다)에서 입력과 검증 범위를 확인한다.
+
+## R8968 평가와 독립인 혼합 환경에서 별도 학습용 묶음 8192개를 생성했다
+
+[실험 기록](experience-trust-followup.md#r8968-평가와-독립인-혼합-환경에서-별도-학습용-묶음-8192개를-생성했다)에서 입력과 검증 범위를 확인한다.
+
+## R8969 같은 초기화와 배치로 관계 기억과 개인 기록 모델을 학습했다
+
+[실험 기록](experience-trust-followup.md#r8969-같은-초기화와-배치로-관계-기억과-개인-기록-모델을-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R8970 관계 제거와 회전, 첫 응답 반전과 복원 결과를 고정했다
+
+[실험 기록](experience-trust-followup.md#r8970-관계-제거와-회전-첫-응답-반전과-복원-결과를-고정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20625,6 +20645,11 @@ python research/evaluations/rtm_repair_memodayselecthint_score.py
 python research/evaluations/rtm_repair_memodayselecthint_verify.py
 python research/evaluations/rtm_repair_memodaymigration_data.py
 python research/evaluations/rtm_repair_memodaymigration_policy.py
+python research/evaluations/rtm_repair_memodaymigration_score.py
+python research/evaluations/rtm_repair_memodaymigration_verify.py
+python research/evaluations/rtm_repair_memodaycohort_data.py
+python research/evaluations/rtm_repair_memodaycohort_fit.py
+python research/evaluations/rtm_repair_memodaycohort_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
