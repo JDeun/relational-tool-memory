@@ -16436,6 +16436,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9008-직접-확인을-보호하는-학습-규칙과-세-가설-혼합-계산의-출처를-맞췄다)에서 입력과 검증 범위를 확인한다.
 
+## R9009 Qwen에서 한 쌍과 여덟 쌍씩 사례를 준비하고 네 환경에서 판독했다
+
+[실험 기록](experience-trust-followup.md#r9009-qwen에서-한-쌍과-여덟-쌍씩-사례를-준비하고-네-환경에서-판독했다)에서 입력과 검증 범위를 확인한다.
+
+## R9010 Gemma에서도 같은 두 준비 방식과 여섯 판독 경로를 실행했다
+
+[실험 기록](experience-trust-followup.md#r9010-gemma에서도-같은-두-준비-방식과-여섯-판독-경로를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R9011 사례 신뢰 조건과 보정 수식 및 예측을 채점 전에 검산했다
+
+[실험 기록](experience-trust-followup.md#r9011-사례-신뢰-조건과-보정-수식-및-예측을-채점-전에-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9012 준비까지 포함한 후단 보정이 Qwen에서 초당 정답과 정답 수를 함께 높였다
+
+[실험 기록](experience-trust-followup.md#r9012-준비까지-포함한-후단-보정이-qwen에서-초당-정답과-정답-수를-함께-높였다)에서 입력과 검증 범위를 확인한다.
+
+## R9013 준비와 응답의 비용 및 기억 복원과 일반 질문 보존을 검산했다
+
+[실험 기록](experience-trust-followup.md#r9013-준비와-응답의-비용-및-기억-복원과-일반-질문-보존을-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## R9014 여덟 업무 묶음에 쓸 추가 조회 네 번과 환경을 고정했다
 
 [실험 기록](experience-trust-followup.md#r9014-여덟-업무-묶음에-쓸-추가-조회-네-번과-환경을-고정했다)에서 입력과 검증 범위를 확인한다.
@@ -16468,17 +16488,13 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9021-학습-상태와-제거-대조-및-두-직접-계산의-예측을-확정했다)에서 입력과 검증 범위를 확인한다.
 
-## R9009 Qwen에서 한 쌍과 여덟 쌍씩 사례를 준비하고 네 환경에서 판독했다
+## R9022 전날까지의 진단 일치도가 변하면 확신도 낮아졌다가 회복됐다
 
-[실험 기록](experience-trust-followup.md#r9009-qwen에서-한-쌍과-여덟-쌍씩-사례를-준비하고-네-환경에서-판독했다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r9022-전날까지의-진단-일치도가-변하면-확신도-낮아졌다가-회복됐다)에서 입력과 검증 범위를 확인한다.
 
-## R9010 Gemma에서도 같은 두 준비 방식과 여섯 판독 경로를 실행했다
+## R9023 시간 순서와 상태 정정 및 변화 후 확신의 회복을 검산했다
 
-[실험 기록](experience-trust-followup.md#r9010-gemma에서도-같은-두-준비-방식과-여섯-판독-경로를-실행했다)에서 입력과 검증 범위를 확인한다.
-
-## R9011 사례 신뢰 조건과 보정 수식 및 예측을 채점 전에 검산했다
-
-[실험 기록](experience-trust-followup.md#r9011-사례-신뢰-조건과-보정-수식-및-예측을-채점-전에-검산했다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r9023-시간-순서와-상태-정정-및-변화-후-확신의-회복을-검산했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -20884,6 +20900,11 @@ python research/evaluations/rtm_repair_memodayvetopeer_score.py
 python research/evaluations/rtm_repair_memodayvetopeer_verify.py
 python research/evaluations/rtm_repair_memodaypacked_data.py
 python research/evaluations/rtm_repair_memodaypacked_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypacked_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYPACKED_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypacked_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYPACKED_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodaypacked_policy.py
+python research/evaluations/rtm_repair_memodaypacked_score.py
+python research/evaluations/rtm_repair_memodaypacked_verify.py
 python research/evaluations/rtm_repair_memodayprobevalue_data.py
 python research/evaluations/rtm_repair_memodayprobevalue_fit.py
 python research/evaluations/rtm_repair_memodayprobevalue_policy.py
@@ -20892,9 +20913,8 @@ python research/evaluations/rtm_repair_memodayprobevalue_verify.py
 python research/evaluations/rtm_repair_memodaytrail_data.py
 python research/evaluations/rtm_repair_memodaytrail_fit.py
 python research/evaluations/rtm_repair_memodaytrail_policy.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypacked_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYPACKED_QWEN_OUT"
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypacked_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYPACKED_GEMMA_OUT"
-python research/evaluations/rtm_repair_memodaypacked_policy.py
+python research/evaluations/rtm_repair_memodaytrail_score.py
+python research/evaluations/rtm_repair_memodaytrail_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

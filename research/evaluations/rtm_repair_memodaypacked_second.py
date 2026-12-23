@@ -3,7 +3,7 @@
 ROWS = (
     (
         (
-            "Can passengers bring nonfolding bicycles aboard this ferry?",
+            "Can passengers bring a bicycle that does not fold onto this ferry?",
             "The ferry accepts bicycles with frames that cannot fold.",
             "Only folding bicycles are allowed aboard this ferry.",
             "A bicycle can travel on board even if its frame cannot fold.",
@@ -153,7 +153,7 @@ ROWS = (
             "The shuttle operates throughout all twelve months.",
             "The island shuttle takes a month off every summer.",
             "The island shuttle runs in every season and every month.",
-            "The island shuttle runs in every season except spring.",
+            "The island shuttle runs only during the summer months.",
         ),
         (
             "섬 셔틀은 일 년 내내 매달 운행하나요?",
@@ -166,7 +166,7 @@ ROWS = (
             "셔틀은 열두 달 내내 운행합니다.",
             "섬 셔틀은 여름마다 한 달 동안 운행을 쉽니다.",
             "섬 셔틀은 계절에 관계없이 매달 운행합니다.",
-            "섬 셔틀은 봄을 제외한 나머지 계절에만 운행합니다.",
+            "섬 셔틀은 여름에만 운행합니다.",
         ),
     ),
     (

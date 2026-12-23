@@ -64047,6 +64047,36 @@ GB10에서 모델을 한 번에 하나씩 실행한다. 확인 사례 128개를 
 
 측정 시작 후 예측과 정답을 대조하기 전에 문구만 검토했다. 셔틀이 여름에 한 달 쉰다는 문장은 온전한 한 달을 쉬는지 확정하지 못한다. 입항 시 영어 방송의 내용이 기항지인지, 날짜 변경 메뉴만으로 실제 변경까지 가능한지도 해석 여지가 있다. 원본, 모든 1,024건의 주 평가와 기준은 그대로 유지한다. 추가 분석에서만 영어와 한국어 두 버전을 함께 뺀다. 첫째는 0부터 센 주소 42, 43을 뺀 992건, 둘째는 42, 43, 50, 51, 52, 53을 뺀 928건이다. 각 방법의 정답 수와 기본 대비 차이를 보고한다.
 
+### R9009 Qwen에서 한 쌍과 여덟 쌍씩 사례를 준비하고 네 환경에서 판독했다
+
+사례 128건을 준비하는 과정을 각 방식으로 다섯 번씩 측정했다. 첫 번째 16행 방식의 기억을 재사용해 여섯 경로에서 각각 1,024건을 처리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypacked_run.py) · [실험 정보](../research/results/rtm-autoresearch-9009-prefix-repair-memodaypacked-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9009-prefix-repair-memodaypacked-qwen.npz)
+
+### R9010 Gemma에서도 같은 두 준비 방식과 여섯 판독 경로를 실행했다
+
+Qwen 종료 후 시작했다. 같은 기억을 뒤집고 복원하거나 일반 질문 24개에 무관한 기억을 배정한 결과를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypacked_run.py) · [실험 정보](../research/results/rtm-autoresearch-9010-prefix-repair-memodaypacked-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9010-prefix-repair-memodaypacked-gemma.npz)
+
+### R9011 사례 신뢰 조건과 보정 수식 및 예측을 채점 전에 검산했다
+
+두 출처 규칙의 선택과 초기 점수, 조기 종료, 쓰기 제거의 원래 점수, 후단 보정량, 다른 주소의 격리와 복원 여부를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypacked_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9011-prefix-repair-memodaypacked-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9011-prefix-repair-memodaypacked-policy.npz)
+
+### R9012 준비까지 포함한 후단 보정이 Qwen에서 초당 정답과 정답 수를 함께 높였다
+
+기본 대비 내부 쓰기는 Qwen 48건과 Gemma 17건을 추가로 맞혔다. 같은 종료 조건의 후단 보정에 비해 Qwen은 모든 답이 같고 Gemma는 6건 더 맞혔다. 내부의 고유 우위와 효율 기준은 두 모델에서 모두 미달이다. 1,024건을 그대로 채점했고 문구가 모호한 쌍을 뺀 두 추가 분석에서도 기본 대비 내부와 후단의 정답 수 차이가 유지됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypacked_score.py) · [실험 정보](../research/results/rtm-autoresearch-9012-prefix-repair-memodaypacked-score.json) · [원본 배열](../research/results/rtm-autoresearch-9012-prefix-repair-memodaypacked-score.npz)
+
+### R9013 준비와 응답의 비용 및 기억 복원과 일반 질문 보존을 검산했다
+
+같은 원본에서 업무 묶음별 구간과 비용을 다시 계산했다. 첫 16행 준비 비용을 한 번 반영했다. 16행과 2행 간 허용 주소 차이는 두 모델 모두 0개이며 준비 시간 절반 기준은 Qwen에서만 통과했다. 재현 중 문장 생성 코드에 남은 표현 세 곳을 GB10이 읽은 원본에 맞췄다. 측정 입력과 출력은 그대로다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypacked_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9013-prefix-repair-memodaypacked-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9013-prefix-repair-memodaypacked-verify.npz)
+
 ### R9014∼9018 사전 등록 · 동료의 과거 기록을 검증하려면 어느 묶음을 더 조회해야 하나
 
 R9005에서는 개인 진단을 믿고 미확인 업무에만 동료 정보를 쓰면 관계가 약해져도 정답 수 손실이 줄었다. 이제 모든 묶음을 세 번씩 확인하지 못하는 상황에서 어떤 관측 조합이 추가 검증의 가치를 예고하는지 학습한다. 백본을 쓰지 않고 도구의 출처 선택과 추가 조회에 한정한다.
@@ -64077,6 +64107,18 @@ R9005에서는 개인 진단을 믿고 미확인 업무에만 동료 정보를 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9016-prefix-repair-memodayprobevalue-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9016-prefix-repair-memodayprobevalue-policy.npz)
 
+### R9017 학습한 추가 확인 순서는 강한 관계에서 효과가 컸다
+
+주 시험인 신뢰도 70%에서 무작위 대비 64개당 0.297개를 더 맞혔다. 구간은 양수였지만 최소 차이 0.5개를 넘지 못했다. 90%에서는 1.355개를 더 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-9017-prefix-repair-memodayprobevalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-9017-prefix-repair-memodayprobevalue-score.npz)
+
+### R9018 선택한 진단 예산과 평가를 독립 재현했다
+
+각 조건과 경로가 사용한 관측은 환경당 20회다. 학습한 방식과 세 가설 직접 계산은 모든 환경에서 같은 네 묶음을 선택했다. 강한 우위는 어느 조건에서도 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9018-prefix-repair-memodayprobevalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9018-prefix-repair-memodayprobevalue-verify.npz)
+
 ### R9019∼9023 사전 등록 · 한동안 잘 맞던 이력이 약해졌다가 회복되면
 
 R9017에서 추가 검증을 배분하는 법은 학습할 수 있었지만 70%와 50%에서 별도 훈련 때의 관계를 계속 믿으면 확률 오차가 컸다. 이번에는 묶음의 우선 순번은 매일 바뀌지만 순번을 얼마나 믿어야 할지는 며칠간 유지되는 조건을 둔다. 당일에 맞힌 개수와 신뢰도 정답을 알려주지 않고, 오래된 기록에서 얻은 확신을 약화했다가 복원할 수 있는지 평가한다. 여기서 하루는 모의 실험의 단계다.
@@ -64090,18 +64132,6 @@ R8999의 자기 진단 v와 동료 일치 신호 u를 사용한다. 상태 m은 
 비교 경로는 학습 상태, 같은 계수에서 m을 지움, 상태 없는 별도 훈련, 세 조건의 균일 혼합 직접 계산, 전날까지의 K에서 조건별 확률을 갱신하는 직접 계산이다. 마지막은 훈련 전환 확률을 가정하고 하루의 24곳 중 여섯 오류를 조건으로 K의 가능도를 계산한다. 당일 진단은 모든 경로가 묶음별로만 사용한다.
 
 주 예측은 조건이 달라지는 96개 흐름 전체에서 학습 상태가 상태 제거와 별도 훈련 각각에 대해 브라이어 오차를 0.0005 이상 낮추고 95% 구간 하한이 양수인 것이다. 강한 우위는 두 직접 계산에도 같은 기준을 요구한다. 변화 후 첫 3단계와 마지막 3단계 및 각 12단계의 오차를 보고한다. 첫 번째 흐름 종류에서 약화와 재사용은 미진단 업무의 평균 절대 확신 |p−0.5|가 중간 구간 끝 3단계에 처음 구간 끝보다 작고 마지막 구간 끝에 다시 커져야 인정한다. 변화가 없는 흐름도 별도로 평가한다. 흐름 단위로 4,096회 짝 재표집하며 난수는 901908이다. 이 실험은 시간에 따른 출처 선택의 보정만 다룬다.
-
-### R9017 학습한 추가 확인 순서는 강한 관계에서 효과가 컸다
-
-주 시험인 신뢰도 70%에서 무작위 대비 64개당 0.297개를 더 맞혔다. 구간은 양수였지만 최소 차이 0.5개를 넘지 못했다. 90%에서는 1.355개를 더 맞혔다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_score.py) · [실험 정보](../research/results/rtm-autoresearch-9017-prefix-repair-memodayprobevalue-score.json) · [원본 배열](../research/results/rtm-autoresearch-9017-prefix-repair-memodayprobevalue-score.npz)
-
-### R9018 선택한 진단 예산과 평가를 독립 재현했다
-
-각 조건과 경로가 사용한 관측은 환경당 20회다. 학습한 방식과 세 가설 직접 계산은 모든 환경에서 같은 네 묶음을 선택했다. 강한 우위는 어느 조건에서도 통과하지 못했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayprobevalue_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9018-prefix-repair-memodayprobevalue-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9018-prefix-repair-memodayprobevalue-verify.npz)
 
 ### R9019 상태 학습과 별도의 전환·복귀 평가 흐름을 구성했다
 
@@ -64121,20 +64151,14 @@ R8999의 자기 진단 v와 동료 일치 신호 u를 사용한다. 상태 m은 
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytrail_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9021-prefix-repair-memodaytrail-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9021-prefix-repair-memodaytrail-policy.npz)
 
-### R9009 Qwen에서 한 쌍과 여덟 쌍씩 사례를 준비하고 네 환경에서 판독했다
+### R9022 전날까지의 진단 일치도가 변하면 확신도 낮아졌다가 회복됐다
 
-사례 128건을 준비하는 과정을 각 방식으로 다섯 번씩 측정했다. 첫 번째 16행 방식의 기억을 재사용해 여섯 경로에서 각각 1,024건을 처리했다.
+변화가 있는 96개 흐름에서 학습 상태는 제거 대조와 별도 훈련 대비 브라이어 점수를 0.003706과 0.001665 낮췄다. 시간 정보를 쓰는 직접 계산에 대한 우위는 확인하지 못했다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodaypacked_run.py) · [실험 정보](../research/results/rtm-autoresearch-9009-prefix-repair-memodaypacked-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9009-prefix-repair-memodaypacked-qwen.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodaytrail_score.py) · [실험 정보](../research/results/rtm-autoresearch-9022-prefix-repair-memodaytrail-score.json) · [원본 배열](../research/results/rtm-autoresearch-9022-prefix-repair-memodaytrail-score.npz)
 
-### R9010 Gemma에서도 같은 두 준비 방식과 여섯 판독 경로를 실행했다
+### R9023 시간 순서와 상태 정정 및 변화 후 확신의 회복을 검산했다
 
-Qwen 종료 후 시작했다. 같은 기억을 뒤집고 복원하거나 일반 질문 24개에 무관한 기억을 배정한 결과를 기록했다.
+90%에서 50%로 떨어졌다가 90%로 회복된 환경에서 미진단 업무의 마지막 3일 평균 절대 확신은 0.135, 0.066, 0.133이었다. 첫 기록 정정 후 점수가 복원됐고 직접 계산 대비 고유 우위 기준은 미달이다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodaypacked_run.py) · [실험 정보](../research/results/rtm-autoresearch-9010-prefix-repair-memodaypacked-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9010-prefix-repair-memodaypacked-gemma.npz)
-
-### R9011 사례 신뢰 조건과 보정 수식 및 예측을 채점 전에 검산했다
-
-두 출처 규칙의 선택과 초기 점수, 조기 종료, 쓰기 제거의 원래 점수, 후단 보정량, 다른 주소의 격리와 복원 여부를 확인했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaypacked_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9011-prefix-repair-memodaypacked-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9011-prefix-repair-memodaypacked-policy.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodaytrail_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9023-prefix-repair-memodaytrail-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9023-prefix-repair-memodaytrail-verify.npz)
