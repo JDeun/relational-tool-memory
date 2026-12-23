@@ -59467,3 +59467,15 @@ R8384·8385의 학습 결과를 바꾸지 않는다. 새 이력 2,048개(843401)
 32개 가설마다 가상의 응답에서 맞힐지를 세고 첫 응답별 두 번째 질문과 첫 질문을 순서대로 정했다. 공용 탐욕, 목표별 베이즈, 내부·외부·학습 직접 판독에 맞춘 다섯 방식의 질문표와 예측을 고정했다. 실제 SQL은 아직 열지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytree_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8437-prefix-repair-memodaytree-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8437-prefix-repair-memodaytree-policy.npz)
+
+### R8438 같은 두 질문 예산에서 판독기별 질문 선택의 효과를 측정했다
+
+[질문과 응답표 고정](https://github.com/JDeun/relational-tool-memory/commit/36fd55ef0e66771f35077836d6e619303cbd2058) 후 첫 응답을 실제로 읽고 다음 상품을 정했다. 두 모델과 다섯 전략에서 총 163,840회 조회했다. 내부 쓰기는 공용 탐욕, 목표별 베이즈, 내부 전용 질문 순으로 8,192건 중 Qwen 7,569→7,687→7,723건, Gemma 7,571→7,692→7,731건을 맞혔다. 공용 탐욕 대비 +1.88·1.95%p, 베이즈 질문 대비 +0.44·0.48%p로 차이의 하한은 양수지만 2%p에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytree_score.py) · [실험 정보](../research/results/rtm-autoresearch-8438-prefix-repair-memodaytree-score.json) · [원본 배열](../research/results/rtm-autoresearch-8438-prefix-repair-memodaytree-score.npz)
+
+### R8439 32개 가설과 모든 계정의 질문 경로를 다시 계산했다
+
+계정 2,048개에서 상정한 법칙으로 32개 가능성을 적분했다. 내부 전용 질문과 내부 쓰기의 기대 정확도는 94.369·94.370%로 같은 조건의 최적 베이즈 94.408%보다 0.039·0.038%p 낮았다. 표본 120개씩에서 내부·외부 전체 순전파의 일수 선택과 재계산 결과가 일치했다. 틀린 영수증에 답을 바꾼 71·66건은 정정 뒤 모두 원래 답으로 돌아왔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytree_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8439-prefix-repair-memodaytree-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8439-prefix-repair-memodaytree-verify.npz)
