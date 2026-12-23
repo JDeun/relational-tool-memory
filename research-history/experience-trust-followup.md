@@ -59011,3 +59011,21 @@ R8372의 닫힌 규칙표에서 벗어나 공급사별 자료와 주문 경험�
 훈련 8,192개 계정에서 공개 관측과 현재 배송일을 조회했다. 시험 1,024개 이력은 계정당 과거 8개와 기준 32개만 저장했다. 훈련 분포를 아는 질문 선택기는 476곳에서 두 번째 상품을 고른다. 시험 정답을 보기 전에 계산한 사후 최빈 예측의 기대 상한은 조회 전 61.14%, 첫 상품 조회 76.62%, 선택 조회 79.87%다. 훈련 분포를 아는 직접 계산도 선택 조회에서 기대 79.57%다. 이 문제의 관측 아래에서 이 직접 계산보다 평균 2%p 앞설 수 없다. 사전 기준을 유지하고 관계와 과거의 기여를 따로 평가한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memomatrix_data.py) · [실험 정보](../research/results/rtm-autoresearch-8377-prefix-repair-memomatrix-data.json) · [원본 배열](../research/results/rtm-autoresearch-8377-prefix-repair-memomatrix-data.npz)
+
+### R8378 Qwen에 과거 공급사와 확인 뒤 공급사 분포를 함께 썼다
+
+배송일을 묻는 한국어·영어 12개 문맥에서 61,440개 이력·질문·응답·상품 조합의 일곱 출력을 기록했다. 내부·외부 학습 파라미터는 각각 33,149개다. 경로별 120회 전 모델 실행과 재계산의 최대 로짓 차이는 0.000032 이하다. 무관한 일반 요청에 강제 쓰기를 하면 120개 중 57개에서 최상위 토큰이 바뀐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomatrix_run.py) · [실험 정보](../research/results/rtm-autoresearch-8378-prefix-repair-memomatrix-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8378-prefix-repair-memomatrix-qwen.npz)
+
+### R8379 Gemma에서 같은 경험과 관계를 학습했다
+
+내부·외부 학습 파라미터는 각각 49,533개다. 두 경로에서 전 모델 실행과 재계산의 최대 로짓 차이는 0.000028 이하다. 비활성 일반 출력은 같지만 강제 쓰기에서는 120개 중 4개의 최상위 토큰이 바뀐다. 두 모델 모두 현재 시험 응답은 학습·저장 전에 주지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomatrix_run.py) · [실험 정보](../research/results/rtm-autoresearch-8379-prefix-repair-memomatrix-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8379-prefix-repair-memomatrix-gemma.npz)
+
+### R8380 두 질문의 모든 분기와 네 직접 계산을 고정했다
+
+학습한 세 경로, 쓰기를 끈 모델, 세 제거 대조와 과거 복사·기준 열 최빈·독립 유지 추론·공동 유지 추론의 확률을 저장했다. 현재 응답을 조회하지 않고 훈련 분포의 기대 이득으로 질문 하나를 선택했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memomatrix_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8380-prefix-repair-memomatrix-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8380-prefix-repair-memomatrix-policy.npz)
