@@ -4,12 +4,12 @@ import numpy as np
 import rtm_repair_memodaystopflip_data as data
 
 
-def compare(hits, length):
+def compare(hits, length, seed=883901):
     diff = (hits[:, 3, None] - hits[:, :3]) / length
     n = diff.shape[-1]
     if n == 0:
         raise ValueError("No transition to low error")
-    sample = np.random.default_rng(883901).integers(n, size=(4096, n))
+    sample = np.random.default_rng(seed).integers(n, size=(4096, n))
     intervals = np.quantile(diff[:, :, sample].mean(-1), [0.025, 0.975], axis=2)
     return diff.mean(-1), np.moveaxis(intervals, 0, -1)
 
@@ -26,7 +26,7 @@ def gates(delta, ci):
     )
 
 
-def score(policy, hidden):
+def score(policy, hidden, seed=883901):
     correct = policy["choice"] == hidden["source"]
     regimes = hidden["regime"]
     blocks = regimes[:, ::32]
@@ -51,8 +51,8 @@ def score(policy, hidden):
         -1,
     )
     total = correct.sum((3, 4))
-    base, bc = compare(total, 1024)
-    short, sc = compare(early, 64)
+    base, bc = compare(total, 1024, seed)
+    short, sc = compare(early, 64, seed)
     delta = np.stack([base, short], axis=1)
     ci = np.stack([bc, sc], axis=1)
     by = np.stack(

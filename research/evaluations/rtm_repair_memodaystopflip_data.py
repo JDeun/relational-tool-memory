@@ -58,9 +58,9 @@ def generate(index):
 
 
 @contextmanager
-def channel():
+def channel(*, generate_panel=generate):
     """Deliver only the three registered observations per arm with lagged receipts."""
-    hidden = generate(1)
+    hidden = generate_panel(1)
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute(
             "CREATE TABLE reading(id INTEGER PRIMARY KEY,a INT,b INT,high INT,low INT)"

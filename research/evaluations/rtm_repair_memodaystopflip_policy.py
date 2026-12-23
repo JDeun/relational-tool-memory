@@ -47,7 +47,7 @@ def decide(first, groups, observed, old, failures, trials, override):
     return first ^ ((observed >= 0) & (flip > keep))
 
 
-def stream(public, events):
+def stream(public, events, *, select_monitor=None):
     first, second, changed, tie = (
         public[k] for k in ("first", "second", "changed", "tie")
     )
@@ -92,7 +92,18 @@ def stream(public, events):
         trials = 3 * min(8, max(0, u + 1))
         errors = failures.sum(0)
         active = 2 * (errors[:, 3] + 1) > trials + 2
-        mask, monitor = allocate(groups[:, t], tie[:, t], active)
+        eligible = (
+            active
+            if select_monitor is None
+            else select_monitor(t, active, signal[..., :t])
+        )
+        if (
+            eligible.shape != active.shape
+            or eligible.dtype != bool
+            or (eligible & ~active).any()
+        ):
+            raise ValueError("Invalid monitoring schedule")
+        mask, monitor = allocate(groups[:, t], tie[:, t], eligible)
         response = events.send(mask)
         if (
             response.shape != mask.shape
