@@ -64292,3 +64292,21 @@ R9040에서는 환경 하나의 주된 원인이 모든 묶음에 통했다. 여
 첫 방법은 이 학습 경로다. 대조는 과거 구조 고정, 관계 제거, 최근 자료만으로 모든 후보를 균등 사전에서 다시 추정, 알려진 생성 확률과 모든 과거 후보의 불확실성을 쓰는 베이즈 계산, 그 계산에서 최근 변화가 임의 구조일 가능성까지 허용한 균등 재시작 혼합이다. 마지막은 이전과 같은 가설 1/2, 부호 반전 가설 1/4, 임의 구조 1/4이다. 같은 선택과 같은 대조 입력으로 비교한다. 확인한 묶음은 D=1일 때 검사 결과를 따르고 D=0이면 반전하지 않는다. 확인하지 않은 곳은 D=1인 경우에만 다른 D=1의 검사 응답 부호를 해당 관계의 사후 평균으로 가중 합산해 양수일 때 반전한다. 0 근처 10⁻¹²는 동률로 본다. D=0이면 어떤 경우도 반전하지 않는다. 따라서 강한 방식의 우도와 사후 평균도 이 공통 판정 규칙에서 평가한다.
 
 주 예측은 ②에서 학습 적응이 과거 고정과 관계 제거 각각보다 64개당 평균 1건 이상 더 맞히고 95% 구간 하한이 양수이며 ①에서 과거 고정 대비 손실이 0.5건 이하인 것이다. 강한 우위는 ②에서 나머지 세 방법도 같은 개선 기준으로 넘어야 한다. 나머지 조건과 관계 행렬의 부호 일치율은 따로 보고한다. 구조 24개를 단위로 난수 904505로 4,096회 짝 재표집한다. 모든 경우 첫 최근 관측 기록을 훼손했다가 원상복구해 상태 복원을 검사한다. 새로운 백본 측정 없이 SQL 관계 선택만 평가한다.
+
+### R9042 숨은 관계 구조 24개에서 과거와 최근의 진단 결과만 수집했다
+
+결과 자료는 학습 구간에서 정답과 짝의 두 번째 응답을 빼고 불일치 위치와 두 대조 입력의 관측값만 남긴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignshift_data.py) · [실험 정보](../research/results/rtm-autoresearch-9042-prefix-repair-memodaysignshift-data.json) · [원본 배열](../research/results/rtm-autoresearch-9042-prefix-repair-memodaysignshift-data.npz)
+
+### R9043 과거에 찾은 관계와 부호가 바뀐 16개 가설의 신뢰도를 갱신했다
+
+학습한 강도 평균은 0.4944다. 이전 구조의 평균 확률은 유지 조건 96.4%, 부호 반전 7.9%였다. 첫 최근 응답을 거꾸로 입력해 상태가 달라진 38곳을 포함해 96개 모두 정정 후 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignshift_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9043-prefix-repair-memodaysignshift-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9043-prefix-repair-memodaysignshift-fit.npz)
+
+### R9044 여섯 방식이 같은 대조 입력 두 곳에서 얻은 답으로 진단 오류를 추정했다
+
+학습 경로와 과거 고정, 관계 제거, 최근 자료만 사용, 두 가지 직접 계산의 관계 추정과 128쌍씩의 예측을 채점 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysignshift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9044-prefix-repair-memodaysignshift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9044-prefix-repair-memodaysignshift-policy.npz)
