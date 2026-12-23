@@ -64658,3 +64658,15 @@ R9075의 표준화 벡터 z에 상수 10을 붙인다. 쓰기 크기의 보정 �
 검사는 실제 블록에서 새 내부와 초기 내부, 제거, 같은 계수의 후단 재현, 따로 학습한 직접 보정, s f, s a, s (a+f)/2를 비교한다. a는 편집 전 점수다. 시험의 기관별 보고에 대한 +1과 −1 두 경우를 모두 모델에 실행한 뒤, 오염과 정정은 네 개 기록의 관계를 다시 쓰고 해당 실제 분기를 재사용한다. 첫 묶음에 대해 모델 전체 경로와 일치해야 한다. 일반 요청은 기관 키가 없으면 쓰기를 건너뛴다. 이번에는 24문항 실측을 반복하지 않고 모든 시험 벡터의 키 없는 경로가 완전히 같은지 검사한다.
 
 주 예측은 정상 단계 512건에서 갱신한 내부 경로가 초기 내부보다 8건 이상 더 맞히고 차이의 양측 95% 구간 하한이 양수이며 기관별 두 답 모두 맞는 보고 수가 줄지 않는 것이다. 내부 고유 우위는 쓰기 제거와 다섯 후단·직접 방식 각각에 대해 같은 8건과 구간 하한 기준을 요구한다. 복원 점수가 모두 같고 도함수 검산도 통과해야 한다. 909005로 정책 32개를 4,096회 짝 재표집한다. 학습의 추가 시간과 계수 저장량은 초기 모델 로딩, 공통 인코딩과 분리해 보고한다. 실행에서 사용한 같은 시간 내에 직접 방식이 추가 학습을 수행한 경우까지 포괄하지 않는다.
+
+### R9077 기억을 쓴 Qwen 블록을 같은 전체 문맥에서 다시 실행했다
+
+기본 판독을 포함한 공통 처리에는 121.99초가 들었다. 최초 묶음의 두 기관·두 쓰기 경로에서 블록 재실행과 전체 실행은 일치했다. 기관별 개별 기록 및 결합한 방향 배열의 내용은 6,656바이트다. 투영 가중치와 모델 메모리는 별도다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_run.py) · [실험 정보](../research/results/rtm-autoresearch-9077-prefix-repair-memodaytenantflip-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9077-prefix-repair-memodaytenantflip-qwen.npz)
+
+### R9078 네 가지 직접 보정과 내부 판독을 같은 입력과 관측으로 동결했다
+
+정상과 외부 정정 이후 일곱 경로의 모든 점수가 같았다. 기관 키를 주지 않은 일반 질문 24개의 최고 토큰과 로그 확률 분포도 같았다. 등록된 업무의 오작동이 일반 질의에 미치는 영향은 별도 문제다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9078-prefix-repair-memodaytenantflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9078-prefix-repair-memodaytenantflip-policy.npz)
