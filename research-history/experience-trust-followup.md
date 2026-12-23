@@ -60691,3 +60691,15 @@ R8589에서 일부만 재독한 두 방법 모두 전수 직접 분류보다 시
 두 제출 방법이 R8588 첫 시드의 17번과 16번 예측을 각각 재현하는지 확인했다. 이전 시간 측정과 주문 조합, 네 경로의 실험 순서가 같아야 통과한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaypack_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8597-prefix-repair-memodaypack-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8597-prefix-repair-memodaypack-policy.npz)
+
+### R8598 재독을 나누면 실행 횟수가 두 배가 된다
+
+[실제 시간과 호출 수](../docs/grouping-requests.md)를 비교했다. 두 역할을 따로 제출할 때 같은 입력을 처리하는 내부 방식의 시간은 Qwen 64.62%, Gemma 74.71% 늘었다. [내부 재독 대상 선택](../docs/selective-rereading.md)에서도 첫 판단 이후에 두 번째 입력을 결정하면 함께 처리할 기회가 줄어든다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypack_score.py) · [실험 정보](../research/results/rtm-autoresearch-8598-prefix-repair-memodaypack-score.json) · [원본 배열](../research/results/rtm-autoresearch-8598-prefix-repair-memodaypack-score.npz)
+
+### R8599 토큰 길이와 직접 계산 9종 검산
+
+[호출 수와 시간 검산](../research/evaluations/rtm_repair_memodaypack_cost.py)에서 실제 실행 횟수가 길이별 계산과 일치했다. [두 입력 분류 비교](../research/evaluations/rtm_repair_memodaypack_grade.py)에서 Qwen은 내부 76.04%, 최고 직접 78.13%, Gemma는 64.58%, 69.79%였다. 새 독립 시험이 아닌 이전 예측의 추가 대조다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypack_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8599-prefix-repair-memodaypack-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8599-prefix-repair-memodaypack-verify.npz)
