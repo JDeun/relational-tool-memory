@@ -64226,3 +64226,15 @@ R9029의 Qwen은 사례 보정을 내부 한 방향에 쓰거나 같은 수를 �
 주 예측은 오연결 때 조건부 내부가 무조건 내부보다 최소 4개 더 맞히고 차이 구간 하한이 양수이며 정상 대비 손실이 4건 이내이고 정정 후 모든 판정을 복원하는 것이다. 고유 우위는 정상과 오연결에서 모두 기본과 두 조건부 후단 대조 각각에 최소 4건 우위와 양수 하한을 요구한다. 32개 질문을 영한 묶음으로 4,096회 짝 재표집하며 난수 903505와 양측 95% 구간을 쓴다. 같은 기억과 주소 배정에 조건부인 구간이다. 주소 교환 쌍 기준의 민감도도 별도로 보고한다. 일반 질문 24개의 비활성 전후 로짓이 같고 강제 주소 적용 시 평균 KL 0.02 nat 이내, 최상위 토큰 변화 한 건 이내인지 별도로 본다.
 
 로컬 CPU에서 8행씩 읽는다. 모든 방법은 같은 사례와 질문, 같은 판독 깊이를 쓴다. 세 번의 실제 모델 경로 순서는 난수 903103으로 섞는다. 후단 대조는 쓰기를 지운 기본 경로의 은닉값으로 계산하며 실제 시간을 따로 재지 않은 방식의 속도 우위를 주장하지 않는다. GB10을 다른 서비스가 사용하고 있어 Gemma 비용 재측정은 별도로 남긴다.
+
+### R9031 합창단과 공유 자전거의 새로운 한영 확인 사례와 보고를 준비했다
+
+질문 64개, 보고 256개와 사례 128개가 기존 다섯 자료와 R9007의 모든 문구와 다른지 확인했다. R8948 판독기의 계수는 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_data.py) · [실험 정보](../research/results/rtm-autoresearch-9031-prefix-repair-memodaycenterbank-data.json) · [원본 배열](../research/results/rtm-autoresearch-9031-prefix-repair-memodaycenterbank-data.npz)
+
+### R9032 기억의 절반이 엉뚱한 질문에 연결되는 순열과 측정 순서를 고정했다
+
+같은 분야 같은 언어 안에서만 교환한다. 같은 8행에 대한 쓰기 제거와 조건부·무조건 쓰기의 실행 순서를 각 단계에서 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycenterbank_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9032-prefix-repair-memodaycenterbank-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9032-prefix-repair-memodaycenterbank-extra.npz)
