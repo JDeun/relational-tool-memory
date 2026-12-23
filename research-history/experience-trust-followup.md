@@ -60251,3 +60251,9 @@ R8537의 두 벡터는 같은 위치에서 합쳐졌다. 이번에는 마지막 
 [새 문장](../research/evaluations/rtm_repair_memodaykeys_text.py)의 적용 위치와 대상을 뒤집어 256개 원문과 각각의 역할 교환 입력을 고정했다. 지명과 표현은 앞선 세 시험과 겹치지 않도록 분리했다. 훈련 128개와 시험 256개에서 지역명을 바꿔도 중복되는 문장 수는 각각 의도한 절반이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaykeys_data.py) · [실험 정보](../research/results/rtm-autoresearch-8539-prefix-repair-memodaykeys-data.json) · [원본 배열](../research/results/rtm-autoresearch-8539-prefix-repair-memodaykeys-data.npz)
+
+### R8540 어텐션과 직접 계산에 제공할 관측 고정
+
+학습과 시험 32건씩에서 두 진단 응답으로 일반 배송일을 얻고 과거의 개별 약정일과 함께 보존했다. 두 기억 칸의 값이 될 후보와 잘못 기록한 응답 및 정정한 관측을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaykeys_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8540-prefix-repair-memodaykeys-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8540-prefix-repair-memodaykeys-extra.npz)
