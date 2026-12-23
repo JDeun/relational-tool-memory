@@ -16868,6 +16868,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9116-검사와-행동을-유지한-채-한-번에-네-곳을-확인할-때의-최소-대기-횟수에-도달했다)에서 입력과 검증 범위를 확인한다.
 
+## R9117 기억을 쓸 방향과 반영된 상태를 읽을 판독기의 학습 문장을 분리했다
+
+[실험 기록](experience-trust-followup.md#r9117-기억을-쓸-방향과-반영된-상태를-읽을-판독기의-학습-문장을-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R9118 두 자료의 기존 17번째 상태와 새 실행의 차이가 없었다
+
+[실험 기록](experience-trust-followup.md#r9118-두-자료의-기존-17번째-상태와-새-실행의-차이가-없었다)에서 입력과 검증 범위를 확인한다.
+
+## R9119 학습한 내부 판독과 같은 크기의 우회 판독을 포함해 여섯 계수 집합을 동결했다
+
+[실험 기록](experience-trust-followup.md#r9119-학습한-내부-판독과-같은-크기의-우회-판독을-포함해-여섯-계수-집합을-동결했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21380,6 +21392,9 @@ python research/evaluations/rtm_repair_memodaywaitproof_schedule.py
 python research/evaluations/rtm_repair_memodaywaitproof_verify.py
 python research/evaluations/rtm_repair_memodayearlywave_policy.py
 python research/evaluations/rtm_repair_memodayearlywave_verify.py
+python research/evaluations/rtm_repair_memodayreflect_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 TOKENIZERS_PARALLELISM=false python research/evaluations/rtm_repair_memodayreflect_train.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayreflect_fit.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -64943,3 +64943,21 @@ R9106에서 직접 계산은 17개, 내부 쓰기는 18개 블록이 필요했�
 - 정상 512개 조치에서 17번째 내부 쓰기가 전체 A+B의 17번째 직접 계산보다 4건 넘게 떨어지지 않고, 쓰기 제거보다 80건 이상 높으며 양 기관을 모두 맞힌 보고가 192건 이상이고, 일반 문항과 정정 후 점수가 보존될 것으로 예측한다. 고유 우위는 모든 직접 경로 및 제거보다 각각 8건 이상 높고 32개 정책 단위 4,096회 짝 재표집 양측 95% 차이 구간의 하한이 모두 양수일 때만 인정한다. 난수는 912205다. 입력과 관측 수 및 판독 깊이를 통제하지만 깊이만으로 시간 우위를 판정하지 않는다. 반사 직후 항등 오차와 두 번 반사 후 최대 상태 오차는 각각 0.001 이내, 기존 상태와의 최대 차이는 0.0001 이내여야 한다. 기각된 후보의 결과도 남긴다.
 
 B의 양 부호로 학습할 때 한 원본의 합산 가중치를 1로 유지한다. 두 부호 행을 각각 1/2로 두고 같은 정규화 기준을 적용한다. 동일 보고를 두 기관이 한꺼번에 처리하는 구현에서는 직접 경로가 부호 적용 이전의 계산을 공유할 수 있다. 이번 모델 수집은 내부 판독의 기여를 분리하기 위한 양 부호 실험이다. 실제 독립 처리 시간을 별도로 재기 전까지 계산 깊이와 응답 지연을 구별한다.
+
+### R9117 기억을 쓸 방향과 반영된 상태를 읽을 판독기의 학습 문장을 분리했다
+
+R9064와 R9075의 한영 보고를 각각 256건씩 사용한다. A의 부호 분류기와 B의 조치 판독기가 같은 보고에서 학습하지 않도록 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreflect_data.py) · [실험 정보](../research/results/rtm-autoresearch-9117-prefix-repair-memodayreflect-data.json) · [원본 배열](../research/results/rtm-autoresearch-9117-prefix-repair-memodayreflect-data.npz)
+
+### R9118 두 자료의 기존 17번째 상태와 새 실행의 차이가 없었다
+
+Qwen3.5-0.8B-Base의 16번째와 17번째 상태를 각각 수집했다. A는 116.63초, B는 음수 분기를 포함해 116.35초 걸렸다. 두 자료의 17번째 상태가 모두 이전 실행과 일치했다. B의 첫 묶음에서 실제 반사 순전파와 블록 재실행의 차이도 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreflect_train.py) · [실험 정보](../research/results/rtm-autoresearch-9118-prefix-repair-memodayreflect-train.json) · [원본 배열](../research/results/rtm-autoresearch-9118-prefix-repair-memodayreflect-train.npz)
+
+### R9119 학습한 내부 판독과 같은 크기의 우회 판독을 포함해 여섯 계수 집합을 동결했다
+
+A의 방향, B의 내부 판독과 블록 뒤 보정 판독, 같은 전체 보고로 학습한 16번째와 17번째 및 결합 직접 판독의 정규방정식을 검산했다. 유리 공방·스쿼시 리그에서 만든 질문, 보고, 참고문장 총 512개는 이전 열두 자료의 문장과 겹치지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreflect_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9119-prefix-repair-memodayreflect-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9119-prefix-repair-memodayreflect-fit.npz)
