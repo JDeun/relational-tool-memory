@@ -64120,3 +64120,21 @@ R8999의 자기 진단 v와 동료 일치 신호 u를 사용한다. 상태 m은 
 현재 요약을 바꿔도 당일 예측은 같았다. 첫 요약을 잘못 넣고 올바른 기록으로 복구하면 모든 예측이 원래대로 돌아왔다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytrail_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9021-prefix-repair-memodaytrail-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9021-prefix-repair-memodaytrail-policy.npz)
+
+### R9009 Qwen에서 한 쌍과 여덟 쌍씩 사례를 준비하고 네 환경에서 판독했다
+
+사례 128건을 준비하는 과정을 각 방식으로 다섯 번씩 측정했다. 첫 번째 16행 방식의 기억을 재사용해 여섯 경로에서 각각 1,024건을 처리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypacked_run.py) · [실험 정보](../research/results/rtm-autoresearch-9009-prefix-repair-memodaypacked-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9009-prefix-repair-memodaypacked-qwen.npz)
+
+### R9010 Gemma에서도 같은 두 준비 방식과 여섯 판독 경로를 실행했다
+
+Qwen 종료 후 시작했다. 같은 기억을 뒤집고 복원하거나 일반 질문 24개에 무관한 기억을 배정한 결과를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypacked_run.py) · [실험 정보](../research/results/rtm-autoresearch-9010-prefix-repair-memodaypacked-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9010-prefix-repair-memodaypacked-gemma.npz)
+
+### R9011 사례 신뢰 조건과 보정 수식 및 예측을 채점 전에 검산했다
+
+두 출처 규칙의 선택과 초기 점수, 조기 종료, 쓰기 제거의 원래 점수, 후단 보정량, 다른 주소의 격리와 복원 여부를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypacked_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9011-prefix-repair-memodaypacked-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9011-prefix-repair-memodaypacked-policy.npz)
