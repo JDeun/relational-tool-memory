@@ -60893,3 +60893,15 @@ R8619에서 재독을 일찍 중단하면 정책 반전의 손실이 컸다. 이
 R8627의 22개 열은 0 내부 혼합, 1 이전 내부, 2 내부 y, 3 직접 혼합, 4 직접 y, 5 직접 t, 6·7 혼합 x의 규제 0.01·10, 8·9 혼합 h·f, 10 y h, 11 비활성, 12·13 개별·관계 제거, 14 내부 출처에서 날짜 복사, 15 z에서 직접 고르고 내부에 쓰기, 16 내부 두 입력, 17 출력 선형 두 입력, 18 y x 규제 0.01, 19 y f, 20 y x 규제 10, 21 양의 개입만 쓴 뒤 내부에 쓰기다. 문형과 주문을 4,096회 교차 재표집한다(862803). 직접 계산 9종 최고는 매회 3~10과 19에서 다시 고른다.
 
 전체와 반전 쌍 모두 두 백본에서 차이가 +2%p 이상이고 95% 하한이 양수여야 각각의 우세를 인정한다. 0 대 1은 첫 판단 개선, 0 대 2는 교사 신호의 추가 기여, 내부 고유 이득은 0 대 1·2·최고 직접·11·12·13·18·19·20·3·4·15·21 모두에 이 기준을 적용한다. 교사 대체는 두 지표에서 0 대 16의 하한이 −2%p보다 크고 실시간 0과 16의 선택 날짜가 고정 예측과 각각 일치하며 총시간과 정답당 GPU 에너지를 각각 5% 이상 절감할 때만 인정한다. 자료 정정과 실제 개입 재현에 실패하면 채택을 보류한다. 새 첫 판단은 예전보다 높아져도 두 입력 교사와 반전 쌍 격차를 메우기 어렵고, 내부의 양·음 개입이 z의 직접 선택과 거의 같아 고유 이득이 없을 것으로 예상한다.
+
+### R8623 한 번 읽은 판단을 시험할 새 정책 문장
+
+[새 한국어·영어 통지](../research/evaluations/rtm_repair_memodayteach_text.py) 32쌍은 예전 10개 시험과 훈련 문장에서 분리했다. 이전 세 묶음에서 역할 정규화 후 중복을 빼고 384개만 새 학생의 학습 자료로 썼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayteach_data.py) · [실험 정보](../research/results/rtm-autoresearch-8623-prefix-repair-memodayteach-data.json) · [원본 배열](../research/results/rtm-autoresearch-8623-prefix-repair-memodayteach-data.npz)
+
+### R8624 두 번 읽은 교사 점수를 포함한 릿지 계수 동결
+
+혼합·정답 전용·교사 전용 목표와 세 특징, 세 규제 크기를 고정했다. [독립 재구성](../research/evaluations/rtm_repair_memodayteach_math.py)은 과거 활성값과 두 번째 판단만 사용해 새 질문에 대한 점수를 다시 계산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayteach_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8624-prefix-repair-memodayteach-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8624-prefix-repair-memodayteach-extra.npz)
