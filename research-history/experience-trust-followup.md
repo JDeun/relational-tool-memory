@@ -60515,3 +60515,15 @@ Qwen의 종료를 확인한 같은 장비에서 세 초기값을 차례로 훈�
 기존 18개 방법의 내부 벡터를 조건부 개입으로 바꾸고, 공통 개입, 같은 크기 직접 분류, 부호만 사용, 내부 개입 방향 반전을 추가했다. 새 예측을 고정하고 실제 측정한 판단과의 일치 여부를 기록했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrank_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8574-prefix-repair-memodayrank-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8574-prefix-repair-memodayrank-policy.npz)
+
+### R8575 문장에 따라 바꾼 출처와 한 숫자의 부호 비교
+
+[출처 선택과 비용](../docs/conditional-source.md)을 같은 문장에서 비교했다. 내부 판단은 Qwen 75.00%, Gemma 73.44%로 최고 직접 분류 81.25%, 76.04%를 넘지 못했다. 내부 판단과 학습한 부호가 각각 98.44%, 99.48% 일치했다. 날짜 쓰기 49,152건 모두 복사와 동일했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrank_score.py) · [실험 정보](../research/results/rtm-autoresearch-8575-prefix-repair-memodayrank-score.json) · [원본 배열](../research/results/rtm-autoresearch-8575-prefix-repair-memodayrank-score.npz)
+
+### R8576 출처 개입과 시간 측정의 재검산
+
+문형과 주문을 교차 재표집해 아홉 직접 계산 중 최고를 매번 다시 골랐다. 실제 모델을 실행해 대조한 세 단계에서 선택 차이가 없었다. 시간 측정 중 3,072개 예측도 모두 일치했다. 두 모델에서 동시 채택 기준에 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrank_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8576-prefix-repair-memodayrank-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8576-prefix-repair-memodayrank-verify.npz)
