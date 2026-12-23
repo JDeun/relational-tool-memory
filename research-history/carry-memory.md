@@ -17196,6 +17196,34 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9198-후속-질문으로-기억이-전달됐지만-결정-개선-기준에는-미달했다)에서 입력과 검증 범위를 확인한다.
 
+## R9199 정정 전후 네 요청을 네 실행 경로에서 따로 계측했다
+
+[실험 기록](experience-trust-followup.md#r9199-정정-전후-네-요청을-네-실행-경로에서-따로-계측했다)에서 입력과 검증 범위를 확인한다.
+
+## R9200 상위 세 층만 다시 계산해 정정 후 응답 시간을 43.51퍼센트 줄였다
+
+[실험 기록](experience-trust-followup.md#r9200-상위-세-층만-다시-계산해-정정-후-응답-시간을-4351퍼센트-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R9201 구현 개선은 통과했으나 두 직접 방식에 대한 효율 우위는 없었다
+
+[실험 기록](experience-trust-followup.md#r9201-구현-개선은-통과했으나-두-직접-방식에-대한-효율-우위는-없었다)에서 입력과 검증 범위를 확인한다.
+
+## R9202 두 출처를 따랐을 때의 공통 부분과 차이를 분리해서 학습했다
+
+[실험 기록](experience-trust-followup.md#r9202-두-출처를-따랐을-때의-공통-부분과-차이를-분리해서-학습했다)에서 입력과 검증 범위를 확인한다.
+
+## R9203 평균 예측에 경험이 고른 방향으로 차이를 더했다
+
+[실험 기록](experience-trust-followup.md#r9203-평균-예측에-경험이-고른-방향으로-차이를-더했다)에서 입력과 검증 범위를 확인한다.
+
+## R9204 기관별 결정은 달라졌으나 정답은 13건 줄었다
+
+[실험 기록](experience-trust-followup.md#r9204-기관별-결정은-달라졌으나-정답은-13건-줄었다)에서 입력과 검증 범위를 확인한다.
+
+## R9205 관측 결과와 실제 변화를 나눠 뒤바뀐 기관의 정답 수를 검산했다
+
+[실험 기록](experience-trust-followup.md#r9205-관측-결과와-실제-변화를-나눠-뒤바뀐-기관의-정답-수를-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21790,6 +21818,13 @@ python research/evaluations/rtm_repair_memodaylater_fit.py
 python research/evaluations/rtm_repair_memodaylater_policy.py
 python research/evaluations/rtm_repair_memodaylater_score.py
 python research/evaluations/rtm_repair_memodaylater_verify.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayrevisioncost_measure.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayrevisioncost_score.py
+python research/evaluations/rtm_repair_memodayrevisioncost_verify.py
+python research/evaluations/rtm_repair_memodaycontrastread_fit.py
+python research/evaluations/rtm_repair_memodaycontrastread_policy.py
+python research/evaluations/rtm_repair_memodaycontrastread_score.py
+python research/evaluations/rtm_repair_memodaycontrastread_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

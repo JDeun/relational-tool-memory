@@ -65608,3 +65608,45 @@ R9197에서 20층 내부 쓰기는 점수를 바꾸고도 판정에 영향을 �
 - 기존 R9193 훈련 상태만 이용한다. 출처별 이진 정답을 ±1로 놓고 평균과 반차를 각각 예측한다. 20층 두 상태의 평균과 반차를 대응하는 입력으로 쓰며 18층도 동일하게 진단한다. **직접 대조**는 20층 원래 질문 끝과 17층 보고 끝 반차를 각각 입력으로 쓴다. 언어별로 훈련 128행, 표준화 릿지 페널티 0.1 × 차원, 절편 포함으로 고정한다. 결과는 평균 예측에 선택한 부호의 차이 예측을 더해 0보다 크면 긍정이다. 차이 제거와 기존 내부 20층, 직접 17·20층도 비교한다.
 - 기존 128개 충돌 쌍에서 주 평가인 20층 양방향 판독이 다른 답 64쌍 이상, 양쪽 정답 80쌍 이상, 차이 제거와 기존 내부 각각보다 전체 +24건과 구간 하한 양수, 일치 정답 손실 4건 이내여야 이후 독립 검증 대상으로 남긴다. 세 직접 대조를 각각 +8건 이상 앞서고 구간 하한이 양수여야 고유 이득 후보로 본다. 규정 32개를 시드 920401로 4,096회 짝 재표집한다. 기존 과제를 보고 제안한 분석이므로 독립 확인이나 효율 우위로 인정하지 않는다.
 - R9189의 관측과 선택을 그대로 재생한다. 기존 경험 유지, 여덟 곳 확인, 아홉 곳 묶음 확인, 선택적 아홉 번째 확인(마지막 방식)을 다룬다. 추정한 변화와 실제 변화가 다르면 그 규정의 두 기관 답을 서로 바꾼다. 보고가 일치할 수 있으므로 단순히 모든 정답을 뒤집지 않는다. 영역별로 정답이 달라지는 최대 건수를 각 규정에서 모델이 다른 결정을 내린 보고 쌍 수의 두 배로 제한한다. 주 평가 이력 64개와 세 변화 유형에서 가중 정답을 512건 단위로 보고하고 두 곳 예외는 분리한다. 아홉 곳 확인이 여덟 곳 대비 평균 +1건 이상이며 이력별 짝 95% 구간 하한이 양수일 때만 그 판독기에서 추가 확인의 효용 신호로 본다. 시드는 920402, 4,096회다. 재채점으로 측정하지 않은 지연이나 에너지 이득을 추정하지 않는다.
+
+### R9199 정정 전후 네 요청을 네 실행 경로에서 따로 계측했다
+
+Qwen3.5-0.8B-Base CPU 4스레드로 관계가 바뀐 16개 규정을 골랐다. 16개 입력에서 첫 준비와 응답, 재사용, 잘못된 근거 적용, 정정 후 응답을 각각 한 번씩 실행했다. 20층 전체와 부분 재실행, 20층·17층 직접 방식을 순서별로 돌아가며 측정했다. 각 경로는 접두사 604토큰과 질문 353토큰으로 시작했다. 캐시 사본을 만드는 시간을 포함했다. 공통 프로세스의 최대 RSS는 2,362.4MiB였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrevisioncost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9199-prefix-repair-memodayrevisioncost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9199-prefix-repair-memodayrevisioncost-measure.npz)
+
+### R9200 상위 세 층만 다시 계산해 정정 후 응답 시간을 43.51퍼센트 줄였다
+
+정정부터 응답까지 16건 합계는 전체 54.12초, 부분 30.57초다. 절감률의 규정별 95% 구간은 38.60∼47.31%다. 유지 텐서 합계는 약 1.00% 늘었다. 네 요청을 합친 초당 정답은 전체 0.210건, 부분 0.282건, 20층 직접 0.388건, 17층 직접 0.466건이다. 이 작은 표본에서 최종 정답은 각각 40·40·53·57건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrevisioncost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9200-prefix-repair-memodayrevisioncost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9200-prefix-repair-memodayrevisioncost-score.npz)
+
+### R9201 구현 개선은 통과했으나 두 직접 방식에 대한 효율 우위는 없었다
+
+256개 측정 판정이 고정된 원본과 일치했다. 내부 두 구현의 최대 점수 차이와 정정 후 점수 차이는 모두 0이다. 정정 시간과 추가 저장량 기준을 통과했다. 20층·17층 직접 대비 부분 재실행의 초당 정답 차이는 각각 −0.106건, −0.183건이며 두 구간 모두 0보다 낮다. 이 판독기는 출처에 따라 결론을 바꾸지 못한다. 향후 다른 판독기와 결합했을 때도 같은 효과가 나는지 확인해야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrevisioncost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9201-prefix-repair-memodayrevisioncost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9201-prefix-repair-memodayrevisioncost-verify.npz)
+
+### R9202 두 출처를 따랐을 때의 공통 부분과 차이를 분리해서 학습했다
+
+R9193의 두 부호에서 얻은 내부 상태 평균과 반차를 서로 다른 언어별 릿지로 학습했다. 20층을 주 평가로, 18층을 진단으로 쓴다. 외부 대조에서는 쓰기 없는 20층 질문 상태와 17층 보고 끝 차이를 사용한다. 훈련에 새 과제의 정답을 쓰지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontrastread_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9202-prefix-repair-memodaycontrastread-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9202-prefix-repair-memodaycontrastread-fit.npz)
+
+### R9203 평균 예측에 경험이 고른 방향으로 차이를 더했다
+
+양방향 내부 두 깊이, 외부 분리 판독, 차이 제거, 이전 단일 판독 및 두 직접 방식의 점수를 저장했다. 세 단계 모두 원래 기관의 정답을 기준으로 비교한다. 양방향은 두 내부 상태가 필요하다. 한 방향으로 실행한 R9199의 시간은 사용할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontrastread_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9203-prefix-repair-memodaycontrastread-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9203-prefix-repair-memodaycontrastread-policy.npz)
+
+### R9204 기관별 결정은 달라졌으나 정답은 13건 줄었다
+
+주 평가 20층은 충돌 128쌍에서 52쌍의 답이 달랐고 두 기관을 모두 맞힌 쌍은 28개였다. 전체는 341건으로 기존 내부 354건과 17층 직접 363건보다 낮다. 기존 내부 대비 −13건의 95% 구간은 −31∼+4건이다. 과거 경험을 그대로 쓸 때보다 여덟 곳을 확인하면 주 평가의 512건당 가중 정답이 4.67건 늘었다. 아홉 번째 확인의 추가 이득은 0.15건으로 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontrastread_score.py) · [실험 정보](../research/results/rtm-autoresearch-9204-prefix-repair-memodaycontrastread-score.json) · [원본 배열](../research/results/rtm-autoresearch-9204-prefix-repair-memodaycontrastread-score.npz)
+
+### R9205 관측 결과와 실제 변화를 나눠 뒤바뀐 기관의 정답 수를 검산했다
+
+판독기 정상방정식과 점수, 두 기관의 답을 교환했을 때 달라질 수 있는 최대 건수, 규정별·이력별 구간을 별도 계산했다. 기존 이력에서 세 가지 변화 12,288건과 별도 예외 4,096건을 재사용했다. 추가 확인의 평균 이득이 1건을 넘은 판독기는 없었다. 이 결과는 기존 패널에 대한 탐색 분석이며 주 평가 판독기는 채택하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontrastread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9205-prefix-repair-memodaycontrastread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9205-prefix-repair-memodaycontrastread-verify.npz)
