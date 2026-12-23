@@ -61403,3 +61403,15 @@ Qwen 작업이 종료된 뒤 같은 절차로 실행했다. 두 백본의 JSON�
 교환문에서는 표현만 가져오고 동일 주문의 관측 부호 두 개를 반대 순서로 적용했다. 대상 차이를 직접 학습한 릿지 네 종류와 정정, 과거 제거, 기억 비활성 대조를 포함했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaysubject_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8685-prefix-repair-memodaysubject-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8685-prefix-repair-memodaysubject-policy.npz)
+
+### R8686 원문에서 두 대상의 역할을 교환한 결과
+
+대칭 판독은 원문보다 Qwen +3.91%p, Gemma +5.53%p였다. 문형별 구간의 하한은 Gemma에서만 양수였다. 두 언어의 충돌 조건과 강한 직접 방식 대비 우세, 비용 우세는 둘 다 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysubject_score.py) · [실험 정보](../research/results/rtm-autoresearch-8686-prefix-repair-memodaysubject-score.json) · [원본 배열](../research/results/rtm-autoresearch-8686-prefix-repair-memodaysubject-score.npz)
+
+### R8687 두 백본의 기록, 정정과 네 경로 시간 대조 통과
+
+17개 선택과 32개 문형의 재표집을 다시 계산했다. 원문과 교환문의 실제 개입에서 선택 불일치가 없었다. 과거 기록을 정정하거나 문구당 두 개의 점수를 재사용할 때 모든 예측이 원래와 같았다. 두 모델의 시간 측정에서 각각 4,096건이 동결된 날짜와 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysubject_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8687-prefix-repair-memodaysubject-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8687-prefix-repair-memodaysubject-verify.npz)
