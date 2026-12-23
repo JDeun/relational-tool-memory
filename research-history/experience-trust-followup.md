@@ -62568,3 +62568,21 @@ R8830의 내부 복사와 두 캐시 출처별 결정을 재사용한다. 매 �
 각 흐름의 128묶음에서 매번 세 번씩 총 24,576회 SQLite 응답을 읽었다. 실제 조회한 건만 응답 신뢰도에 반영했다. 네 묶음 뒤 받은 결과까지 최근 여덟 묶음의 확정 횟수와 실패 횟수, 첫 기록·해당 응답·오류율 비교·무시 결합·반대 증거 결합 및 균등 연산 대조의 선택과 캐시 예산을 기록했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayopposite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8834-prefix-repair-memodayopposite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8834-prefix-repair-memodayopposite-policy.npz)
+
+### R8828 Qwen 승강장 안내와 세 배정의 단독 측정
+
+진단용 아홉 분기와 별도로 여덟 방법을 예열하고 실행했다. 재조회 응답 여섯 건을 반대로 바꾼 상태에서 직접 계산과 일곱 모델 경로의 실제 답과 비용을 남겼다. 측정 시 후속 선택은 첫 행 또는 첫 행에서 둘째 행을 뺀 점수에만 의존한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_run.py) · [실험 정보](../research/results/rtm-autoresearch-8828-prefix-repair-memodayplatform-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8828-prefix-repair-memodayplatform-qwen.npz)
+
+### R8829 Gemma 승강장 안내와 세 배정의 단독 측정
+
+Qwen을 종료한 뒤 같은 순서로 측정했다. 네 건 동시 도착을 사용하고 직접 계산은 정책당 512회 평균이다. CPU 전력은 따로 계측하지 않는다. 전송 뒤 네 파일을 모두 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_run.py) · [실험 정보](../research/results/rtm-autoresearch-8829-prefix-repair-memodayplatform-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8829-prefix-repair-memodayplatform-gemma.npz)
+
+### R8830 출처 선택과 캐시 순서별 승강장 답 고정
+
+25% 조건의 실측 답을 보지 않고 아홉 진단 분기를 통해 오류 0·25·75% 조건의 답을 계산해 봉인했다. 단일 후보와 첫째·둘째 행의 차이는 정렬한 후보에서 큰 점수를 사용한다. 동점은 작은 번호로 푼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayplatform_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8830-prefix-repair-memodayplatform-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8830-prefix-repair-memodayplatform-policy.npz)
