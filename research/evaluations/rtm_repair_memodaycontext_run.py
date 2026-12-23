@@ -48,11 +48,17 @@ def asarray(t):
 
 
 @torch.no_grad()
-def capture(tail, tok, public, episodes, device):
+def capture(tail, tok, public, episodes, device, *, opposite=None, sample=None):
     a, _ = live.collect(tail, tok, public["trainPrompts"], device)
     rec, lines = live.collect(tail, tok, public["prompts"], device)
     base, _ = live.collect(tail, tok, public["general"], device)
-    out = {k: asarray(torch.cat([a[k], rec[k]])) for k in ("h", "final")}
+    # An optional contrast changes the gate features only. The decoder still
+    # reads each actual request, as do the external and disabled baselines.
+    features = {k: torch.cat([a[k], rec[k]]) for k in ("h", "final")}
+    if opposite is not None:
+        other, _ = live.collect(tail, tok, opposite, device)
+        features = {k: v - other[k] for k, v in features.items()}
+    out = {k: asarray(v) for k, v in features.items()}
 
     def get(k):
         return torch.as_tensor(episodes[k], device=device, dtype=torch.long)
@@ -60,9 +66,8 @@ def capture(tail, tok, public, episodes, device):
     train, y, test, wrong, restored = map(
         get, ("train", "trainY", "test", "wrong", "restored")
     )
-    x = layer.centered(a["h"], a["h"])
-    xt = layer.centered(a["h"], rec["h"])
-    ix = torch.arange(120, device=device) * 8192 // 120
+    x, xt = layer.centered(features["h"][:128], features["h"]).split((128, 256))
+    ix = torch.arange(120, device=device) * 8192 // 120 if sample is None else sample
     p, o = ix // 32, ix % 32
     out["sample"] = asarray(ix)
     slots = torch.eye(8, device=device)[test[o]]

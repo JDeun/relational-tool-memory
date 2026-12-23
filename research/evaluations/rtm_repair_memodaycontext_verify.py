@@ -5,7 +5,7 @@ import rtm_repair_memodaycontext_data as data
 from rtm_repair_memodaycontext_recount import check
 
 
-def audit(raw, orders, prediction):
+def audit(raw, orders, prediction, *, sample=None):
     if not all(np.isfinite(v).all() for v in raw.values()):
         raise ValueError("Nonfinite capture")
     h = raw["h"].astype(np.float64)
@@ -16,7 +16,8 @@ def audit(raw, orders, prediction):
     x /= np.sqrt(np.maximum((x * x).mean(1, keepdims=True), 1e-12))
     counts = np.array([24 * width + 33] * 3 + [16 * width + 33])
     np.testing.assert_array_equal(raw["params"], np.tile(counts, (3, 1)))
-    sample = np.arange(120) * 8192 // 120
+    if sample is None:
+        sample = np.arange(120) * 8192 // 120
     np.testing.assert_array_equal(raw["sample"], sample)
     expected = raw["logits"][:, :2].reshape(3, 2, 8192, 8)[:, :, sample]
     if (

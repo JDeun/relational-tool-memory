@@ -60147,3 +60147,21 @@ R8523은 한쪽 날짜를 계속 고르는 경향이 강했다. 이번에는 요
 새 주문 64개에서 두 번씩 조회했다. 입력 경로가 달라도 같은 공급사표, 기록, 응답과 배송일 후보를 받는다. 시험 주문에서 잘못된 응답 하나가 항상 일반일을 바꾸며 정정하면 두 후보가 모두 복원됨을 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayanchor_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8526-prefix-repair-memodayanchor-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8526-prefix-repair-memodayanchor-extra.npz)
+
+### R8527 원문과 역할을 표시한 문장 및 그 차이로 Qwen 학습
+
+세 입력을 같은 동결 모델과 같은 학습 순서로 따로 평가했다. 대조 경로는 원래 요청 하나에서 만든 두 표현의 차이로 기억을 고른 뒤 현재 대상을 표시한 문장에 쓴다. 실제 쓰기 검사는 경로·위치·초기값별로 주문 32개를 모두 포함한 120행으로 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchor_run.py) · [실험 정보](../research/results/rtm-autoresearch-8527-prefix-repair-memodayanchor-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8527-prefix-repair-memodayanchor-qwen.npz)
+
+### R8528 Gemma의 세 가지 적용 조건 판독
+
+같은 세 입력, 주문과 초기값으로 Gemma를 병렬 실행했다. 두 모델을 병렬로 실행하던 중 SSH가 끊겨 전체 소요 시간과 부모 프로세스의 종료 상태는 확인하지 못했다. 재접속 후 두 작업의 로그에서 각각 세 경로와 아홉 번의 학습 완료, 최종 저장 기록을 확인했다. 원격에서 해시를 다시 계산해 로그 및 로컬 사본과 일치하는지 검사했다. 학습 손실과 전체 가중치, 동결 표현, 검사 출력과 정정 전후 코드를 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchor_run.py) · [실험 정보](../research/results/rtm-autoresearch-8528-prefix-repair-memodayanchor-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8528-prefix-repair-memodayanchor-gemma.npz)
+
+### R8529 세 입력과 13개 판독 방식의 예측 고정
+
+입력별로 같은 13가지 예측을 채점 전에 고정했다. 대조 경로에서는 직접 계산도 같은 역할 교환 정보를 받는다. 양쪽 정답과 반대 답, 같은 후보 고집 및 후보 밖의 예측을 나누는 분석은 결과 해석을 돕는 보조 지표로만 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayanchor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8529-prefix-repair-memodayanchor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8529-prefix-repair-memodayanchor-policy.npz)
