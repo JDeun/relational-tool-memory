@@ -61683,3 +61683,21 @@ R8718에서 두 원인이 같은 날짜를 지지하는 조합은 약 75%였다.
 50% 공통 오류 환경에서의 관측을 재사용한다. 동결된 개입과 훈련 전용 직접 가중치만 사용하며 기존 시험 응답은 넘기지 않는다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaydefer_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8720-prefix-repair-memodaydefer-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8720-prefix-repair-memodaydefer-extra.npz)
+
+### R8721 Qwen의 합의 생략과 기억 유지 대조
+
+네 경로의 실제 계산과 SQL, 별도 64개 접두사의 캐시 상태 및 전체 어휘 점수의 최대 변화를 수집했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydefer_run.py) · [실험 정보](../research/results/rtm-autoresearch-8721-prefix-repair-memodaydefer-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8721-prefix-repair-memodaydefer-qwen.npz)
+
+### R8722 Gemma의 합의 생략과 기억 유지 대조
+
+같은 순서와 근거로 Qwen 종료 후 측정했다. 두 모델을 동시에 실행하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydefer_run.py) · [실험 정보](../research/results/rtm-autoresearch-8722-prefix-repair-memodaydefer-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8722-prefix-repair-memodaydefer-gemma.npz)
+
+### R8723 현재 정답을 합치기 전 네 경로와 두 가지 쓰기 고정
+
+기존 판단과 실행 결과, 최초 및 후속 선택과 캐시 변화를 고정했다. 반전 예측의 대칭 가정은 별도의 원시 점수 검산에서 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydefer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8723-prefix-repair-memodaydefer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8723-prefix-repair-memodaydefer-policy.npz)
