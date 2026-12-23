@@ -60257,3 +60257,21 @@ R8537의 두 벡터는 같은 위치에서 합쳐졌다. 이번에는 마지막 
 학습과 시험 32건씩에서 두 진단 응답으로 일반 배송일을 얻고 과거의 개별 약정일과 함께 보존했다. 두 기억 칸의 값이 될 후보와 잘못 기록한 응답 및 정정한 관측을 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaykeys_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8540-prefix-repair-memodaykeys-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8540-prefix-repair-memodaykeys-extra.npz)
+
+### R8541 Qwen에서 원문에 기억 키와 값을 직접 추가
+
+마지막 질의에만 두 쌍의 키와 값을 추가하고 앞의 질의는 원래 연산을 그대로 통과시켰다. [어텐션 계산](../research/evaluations/rtm_repair_memodaykeys_attention.py)의 전체 모델 출력을 세 항으로 묶어 계산한 결과와 대조했다. 최초 두 모델 실행은 검증 점수 배열을 합치는 과정에서 CUDA 텐서를 NumPy에 전달해 저장 전에 종료됐다. 두 결과를 텐서로 합친 뒤 CPU로 복사하도록 고치고 두 작업의 종료를 확인한 후 원래 입력과 학습 조건으로 다시 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaykeys_run.py) · [실험 정보](../research/results/rtm-autoresearch-8541-prefix-repair-memodaykeys-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8541-prefix-repair-memodaykeys-qwen.npz)
+
+### R8542 Gemma 공유 캐시를 유지한 두 기억 판독
+
+원문 키와 값은 그대로 두고 마지막 질의가 볼 두 칸을 새 텐서에서 덧붙였다. 두 모델의 성공한 실행 소요 시간은 Qwen 121.88초와 Gemma 156.65초였다. 병렬 전체 시간은 156.65초다. 원격 결과와 로컬 사본의 해시를 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaykeys_run.py) · [실험 정보](../research/results/rtm-autoresearch-8542-prefix-repair-memodaykeys-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8542-prefix-repair-memodaykeys-gemma.npz)
+
+### R8543 내부 어텐션과 직접 판독 23가지 예측 고정
+
+같은 가중치에서 두 위치를 함께 바꾸거나 값만 바꾼 경우, 한 칸을 차단하거나 두 기억의 비율을 같게 만든 경우를 포함해 23가지 방법의 예측을 고정했다. 가중치 직접 대입은 전체 헤드의 평균으로 선택하며 동점은 개별 약정을 고른다. 두 기억에 배정하는 최소 비중은 수식으로 따로 검증하고 채택 판정에는 더하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaykeys_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8543-prefix-repair-memodaykeys-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8543-prefix-repair-memodaykeys-policy.npz)
