@@ -60817,3 +60817,15 @@ R8604의 기존 이득 예측값 분포만 보니 임계값 0이면 두 모델 �
 주 비교는 새 내부 방식과 기존 두 건 고정 방식이다. 두 백본에서 세 초기값 합산 재독 수를 각각 20% 이상 줄이고, 전체 및 반전 쌍 정답률 차이의 95% 하한이 각각 −2%p보다 커야 한다. 같은 문형과 주문을 짝지어 4,096회 교차 재표집한다(861903). 첫 초기값 실측에서 두 경로 모두 재독 위치·예측 일치와 검산을 통과하고, 총시간과 정답당 GPU 에너지가 각각 5% 이상 감소할 때만 이 절약 방식을 채택한다. 기준을 충족해도 내부 고유 이득은 별도다. R8605의 13개 비교와 자체 선택 출력 선형 대비 두 백본·두 정확도 지표 각각 +2%p 이상, 95% 하한 양수여야 내부 우위로 판정한다. 같은 도착 순서가 주 시험이며 64가지 순서(861904)는 민감도만 본다.
 
 GB10 첫 초기값 비용은 R8609·10과 동일한 장비 잠금과 실행 순서, 4묶음 예열, 네 구간 각 64건을 쓴다. 순서는 0·25·22·24번이다. 토큰, 호출, CPU 시간, 8건 지연, CUDA 할당량, GPU 에너지와 초당 정답을 함께 기록한다. 생략한 확인이 실제로 고쳤을 답과 망쳤을 답을 따로 센다. 두 모델에서 재확인 수가 20% 이상 줄고, Gemma의 시간과 정답당 에너지가 각각 5% 이상 감소하지만 반전 쌍에서 정답률 보존에 실패해 두 모델 공동 채택이 어려울 것으로 예상한다.
+
+### R8614 재확인을 생략할 새 통지와 질문
+
+[한국어와 영어 문형](../research/evaluations/rtm_repair_memodaystop_text.py) 32쌍을 만들고 지역 역할과 목적지를 각각 바꿨다. 이득 학습 및 이전 평가에 쓴 문장은 새 평가에서 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystop_data.py) · [실험 정보](../research/results/rtm-autoresearch-8614-prefix-repair-memodaystop-data.json) · [원본 배열](../research/results/rtm-autoresearch-8614-prefix-repair-memodaystop-data.npz)
+
+### R8615 새 주문 장부와 기존 이득 예측 가중치 고정
+
+R8601의 계수를 그대로 유지했다. [실시간 실행](../research/evaluations/rtm_repair_memodaystop_clock.py)은 여덟 건마다 재확인할 가치가 높은 0~2건만 두 번째로 읽고 모두 생략할 때도 내부에 날짜를 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystop_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8615-prefix-repair-memodaystop-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8615-prefix-repair-memodaystop-extra.npz)

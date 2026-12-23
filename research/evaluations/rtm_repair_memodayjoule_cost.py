@@ -45,7 +45,7 @@ def _budget(raw):
         raise ValueError("Identical selected views have inconsistent counts")
 
 
-def _inputs(raw, target, parity):
+def _inputs(raw, target, parity, *, budget=_budget):
     target = _integers(target, (256, 32), 8)
     pred = _integers(raw["timedPred"], (32, 4, 8), 8)
     order = _integers(raw["timedOrder"], (32, 8), 32)
@@ -54,7 +54,7 @@ def _inputs(raw, target, parity):
         raise ValueError("Unexpected order assignment")
     if parity.shape != (4,) or parity.dtype != bool:
         raise ValueError("One parity flag per reader required")
-    _budget(raw)
+    budget(raw)
     time = raw["time"]
     if (
         time.shape != (32, 4, 4)
@@ -97,9 +97,9 @@ def _inputs(raw, target, parity):
     return time, pred, order, target
 
 
-def summarize(raw, target, parity):
+def summarize(raw, target, parity, *, budget=_budget):
     """Time each batch separately, but use complete block spans for GPU power."""
-    time, pred, order, target = _inputs(raw, target, parity)
+    time, pred, order, target = _inputs(raw, target, parity, budget=budget)
     wall, cpu, inc, peak = np.moveaxis(time, -1, 0)
     gold = target[np.arange(256).reshape(32, 8), order]
     block_hits = (pred == gold[:, None, :]).reshape(4, 8, 4, 8).sum((1, 3))
@@ -133,7 +133,7 @@ def summarize(raw, target, parity):
         "blockJ": block_j,
         "blockHits": block_hits,
     }
-    other = recount(raw, target, parity)
+    other = recount(raw, target, parity, budget=budget)
     for k, x in out.items():
         if x.dtype.kind == "f":
             if not np.isfinite(x).all():
@@ -144,9 +144,9 @@ def summarize(raw, target, parity):
     return out
 
 
-def recount(raw, target, parity):
+def recount(raw, target, parity, *, budget=_budget):
     """Replay the rotation, adding integer deltas and per-request outcomes."""
-    time, pred, order, target = _inputs(raw, target, parity)
+    time, pred, order, target = _inputs(raw, target, parity, budget=budget)
     block_hits = np.zeros((4, 4), dtype=np.int64)
     block_j = np.zeros((4, 4))
     totals = [0] * 4

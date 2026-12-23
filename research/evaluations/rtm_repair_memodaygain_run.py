@@ -43,7 +43,7 @@ def frozen(episodes, name, j, device):
 
 
 @torch.no_grad()
-def capture(tail, tok, public, episodes, name, device):
+def capture(tail, tok, public, episodes, name, device, *, choose=None, meter=benchmark):
     train, _ = live.collect(tail, tok, public["train"], device)
     train_b, _ = live.collect(tail, tok, public["trainOther"], device)
     a, lines = live.collect(tail, tok, public["marked"], device)
@@ -119,15 +119,18 @@ def capture(tail, tok, public, episodes, name, device):
             ]
         )
         estimate = priority(a, single, gain, 0)
-        selection = torch.argsort(
-            estimate.view(-1, 8), dim=1, stable=True, descending=True
-        )[:, :2]
-        mask = (
-            torch.zeros_like(single, dtype=torch.bool)
-            .view(-1, 8)
-            .scatter_(1, selection, True)
-            .view(-1)
-        )
+        if choose is None:
+            selection = torch.argsort(
+                estimate.view(-1, 8), dim=1, stable=True, descending=True
+            )[:, :2]
+            mask = (
+                torch.zeros_like(single, dtype=torch.bool)
+                .view(-1, 8)
+                .scatter_(1, selection, True)
+                .view(-1)
+            )
+        else:
+            mask = choose(estimate)
         margin = torch.where(mask, dual, single)
         days = layer.all_days(tail, a, weights["internal"], "internal")
         chosen = layer.lookup(margin[p], test[o])
@@ -171,7 +174,7 @@ def capture(tail, tok, public, episodes, name, device):
         )
         if j == 0:
             out.update(
-                benchmark(
+                meter(
                     tail,
                     tok,
                     public,
