@@ -59091,3 +59091,33 @@ R8387에서 두 번째 확인은 공급사 유지·예외 철회 시 과거 예�
 R8384·8385의 세 판독과 모든 가중치를 동결한다. 추가 학습·후보 탐색은 없다. 새 SQLite 이력 4,096개(839202)에서 R8383과 같은 네 미래, 네 확인 후보, 네 예측 상품, 공통 질문 선택기를 쓴다. 한 번과 두 번 확인한 원래 예측을 비교한다. 두 조회 모두 과거와 같고 첫 예측이 해당 상품의 과거 일수와 같다면 두 번째에도 그 첫 예측을 유지하는 방법을 별도 후보로 둔다. 다른 경우에는 두 번째 예측을 그대로 쓴다. 이는 출력 선택 규칙이다. 내부·외부·학습 직접·베이즈·과거 복사에 같은 조건을 적용한다. 각 선택은 가능한 두 답을 전부 채점 전에 고정한다.
 
 이력 단위 짝지은 복원추출 4,096회(839604)로 차이의 양측 95% 구간을 구한다. 원래 두 번째 확인의 독립 재검증 기준은 두 모델에서 전체 개선 2%p 이상과 양의 하한, 공급사 유지 중 과거 예외가 철회된 경우 개선 10%p 이상과 양의 하한, 유지된 경우 하한 −2%p 이상이다. 첫 판단을 보호하는 별도 후보는 같은 기준과 원래 두 번 확인 대비 전체 하한 −0.5%p 이상을 요구한다. 두 방법 각각에서 출력 보호 적용·미적용을 포함한 직접 최고를 매번 다시 고른다. 2%p와 양의 하한을 넘어야 고유 우위다. 실제 전 모델 실행과 재계산, 잘못된 두 번째 응답 정정, 비활성 일반 출력의 오차는 0.003 이하여야 한다. 각 모델과 방법의 결과를 구분하고 다른 표본과 합산하지 않는다. 유효한 예외의 손실은 줄 것으로 예상한다. 유지·철회를 구별할 정보가 없는 경우 일부 철회에 대한 정답도 줄어들 수 있다. 이 패널은 개별 예외가 독립적으로 바뀌는 환경이나 자연어 요청 선택 능력의 시험이 아니다.
+
+### R8387 철회된 예외와 유지된 예외를 따로 채점했다
+
+두 번 확인하면 한 번에 비해 9.92·9.48%p 개선됐다. 공급사가 그대로일 때 철회된 예외는 27.62·27.43%p 개선됐고 유지된 예외는 0.38·0.58%p 하락했다. 유지의 구간 하한이 사전 한계 −2%p보다 낮아 선별적 복원은 두 모델 모두 미통과다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypair_score.py) · [실험 정보](../research/results/rtm-autoresearch-8387-prefix-repair-memodaypair-score.json) · [원본 배열](../research/results/rtm-autoresearch-8387-prefix-repair-memodaypair-score.npz)
+
+### R8388 추가 확인의 통계와 식별 한계를 검산했다
+
+공급사가 그대로인 과거 예외 상품의 기대 질량 중 약 34.5%에서 두 조회 모두 원래 예외가 없는 상품이었다. 이런 조건에서는 이전 공급사를 알아도 유지와 철회의 응답이 같다. 원래 두 번 확인한 내부 판독의 실제 정확도 92.77·92.61%는 공동 유지 직접 계산 93.48%에 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8388-prefix-repair-memodaypair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8388-prefix-repair-memodaypair-verify.npz)
+
+### R8389 추가 확인으로 첫 답이 바뀌는 가치를 미리 계산했다
+
+첫 응답별로 네 가지 가능한 두 번째 응답을 가중해, 두 번째 분포에서 첫 행동을 고수하는 것과 바꾸는 것의 확률 차이를 계산했다. 네 묶음의 배정 순서와 우선순위는 R8387 채점 전에 R8386과 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycost_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8389-prefix-repair-memodaycost-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8389-prefix-repair-memodaycost-policy.npz)
+
+### R8390 네 건 중 한 건에만 추가 확인을 배정했다
+
+가치 기준은 89.01·88.95%, 불확실성은 88.07·87.98%, 무작위 기대는 85.33·85.50%였다. 불확실성 대비 구간 하한은 양수지만 개선이 2%p에 못 미쳤다. 공동 유지 베이즈의 가치 배정은 89.55%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycost_score.py) · [실험 정보](../research/results/rtm-autoresearch-8390-prefix-repair-memodaycost-score.json) · [원본 배열](../research/results/rtm-autoresearch-8390-prefix-repair-memodaycost-score.npz)
+
+### R8391 제한된 예산을 다시 배정해 검산했다
+
+이력별로 한 미래씩만 보는 네 묶음에서 추가 확인 후보 256건을 매번 다시 선별했다. 가치 기준과 불확실성 기준의 공통 선택은 148~165건이었다. 무작위보다 앞서도 내부 쓰기 자체의 고유 이득은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8391-prefix-repair-memodaycost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8391-prefix-repair-memodaycost-verify.npz)
