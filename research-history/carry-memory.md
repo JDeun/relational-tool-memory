@@ -15672,6 +15672,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8817-회의실의-단일-판독과-두-출처-차이-결정-봉인)에서 입력과 검증 범위를 확인한다.
 
+## R8818 짧은 한 캐시 응답과 정확도 손실
+
+[실험 기록](experience-trust-followup.md#r8818-짧은-한-캐시-응답과-정확도-손실)에서 입력과 검증 범위를 확인한다.
+
+## R8819 격리 측정과 판독 일치 확인
+
+[실험 기록](experience-trust-followup.md#r8819-격리-측정과-판독-일치-확인)에서 입력과 검증 범위를 확인한다.
+
+## R8820 두 과제의 동시 도착 계측치 고정
+
+[실험 기록](experience-trust-followup.md#r8820-두-과제의-동시-도착-계측치-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8821 공통 지연과 두 출처 처리량의 교차
+
+[실험 기록](experience-trust-followup.md#r8821-공통-지연과-두-출처-처리량의-교차)에서 입력과 검증 범위를 확인한다.
+
+## R8822 부등식과 문형 재표집 검산
+
+[실험 기록](experience-trust-followup.md#r8822-부등식과-문형-재표집-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19885,6 +19905,11 @@ python research/evaluations/rtm_repair_memodaypush_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypush_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYPUSH_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaypush_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYPUSH_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaypush_policy.py
+python research/evaluations/rtm_repair_memodaypush_score.py
+python research/evaluations/rtm_repair_memodaypush_verify.py
+python research/evaluations/rtm_repair_memodayoverhead_policy.py
+python research/evaluations/rtm_repair_memodayoverhead_score.py
+python research/evaluations/rtm_repair_memodayoverhead_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
