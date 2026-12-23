@@ -620,6 +620,7 @@ ROUNDS = (
     ("memodayfocusenergy", ("measure", "score", "verify")),
     ("memodaycounterpart", ("data", "score", "verify")),
     ("memodayreusefull", ("measure", "score", "verify")),
+    ("memodayfocusgem", ("train", "fit", "gemma", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1049,6 +1050,8 @@ CAPTURES = {
     9298,
     9301,
     9307,
+    9310,
+    9312,
 }
 
 

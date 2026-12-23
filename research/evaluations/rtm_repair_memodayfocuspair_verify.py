@@ -22,10 +22,10 @@ ARMS = (
 )
 
 
-def _capture(raw, index, signs):
+def _capture(raw, index, signs, width=1024):
     eq(raw["direction"], signs)
     for key in ("x", "z", "h", "off"):
-        size = (64, 4, 1024) if key == "off" else (2, 64, 4, 1024)
+        size = (64, 4, width) if key == "off" else (2, 64, 4, width)
         if raw[key].shape != size or raw[key].dtype != np.float32:
             raise ValueError(f"Unexpected state {key}")
     if not all(np.isfinite(v).all() for v in raw.values()):
@@ -44,7 +44,7 @@ def _capture(raw, index, signs):
     eq(np.sort(ids, axis=1), np.tile(np.arange(4).repeat(2), (64, 1)))
     order = np.argsort(ids, axis=1)
     for key in ("x", "z"):
-        unique = raw[key].transpose(1, 2, 0, 3).reshape(64, 8, 1024)
+        unique = raw[key].transpose(1, 2, 0, 3).reshape(64, 8, width)
         row = np.arange(64)[:, None]
         eq(unique[row, order[:, ::2]], unique[row, order[:, 1::2]])
 
@@ -156,10 +156,10 @@ def _metrics(pred, labels, signs):
     }
 
 
-def check(old, bank, train, heads, raw, policy, score):
+def check(old, bank, train, heads, raw, policy, score, *, width=1024):
     train_labels, test_labels, signs = validate(old, bank)
-    train_ok = _capture(train, bank["train_index"], signs)
-    test_ok = _capture(raw, bank["index"], signs)
+    train_ok = _capture(train, bank["train_index"], signs, width)
+    test_ok = _capture(raw, bank["index"], signs, width)
     _heads(train, train_labels, heads)
     pred = _decisions(raw, heads, signs, policy)
     general = raw["general"]
