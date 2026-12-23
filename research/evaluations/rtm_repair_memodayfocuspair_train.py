@@ -92,7 +92,11 @@ def general(net, tok, mem):
     block = net.model.language_model.layers[16]
 
     def run(ids):
-        return net(input_ids=ids, use_cache=False, logits_to_keep=1).logits[0, -1]
+        return net(
+            input_ids=ids.to(next(net.parameters()).device),
+            use_cache=False,
+            logits_to_keep=1,
+        ).logits[0, -1]
 
     rows = []
     for text, _, _ in GENERAL:
@@ -103,7 +107,7 @@ def general(net, tok, mem):
         rows.append(
             torch.stack([(before - after).abs().max(), before.argmax(), after.argmax()])
         )
-    return torch.stack(rows).numpy()
+    return torch.stack(rows).cpu().numpy()
 
 
 @torch.no_grad()
@@ -116,6 +120,8 @@ def capture(net, tok, bank, training):
     for right in bank["right"]:
         mem.update(torch.from_numpy(bank["left"]), torch.from_numpy(right))
         signs.append(mem.relation.numpy().copy())
+    device = next(net.parameters()).device
+    mem.to(device)
     out = {k: np.empty((2, 64, 4, 1024), np.float32) for k in ("x", "z", "h")}
     out.update(
         off=np.empty((64, 4, 1024), np.float32),
@@ -129,6 +135,7 @@ def capture(net, tok, bank, training):
         sl = slice(4 * i, 4 * i + 4)
         tokens, end = inputs(tok, bank, prefix, 4 * i)
         index = torch.from_numpy(bank[prefix + "index"][sl])
+        tokens = tokens.to(device)
         _, attn, post = through(net, tokens)
         rows = torch.arange(16)
         lookup = indices(index)
@@ -146,11 +153,11 @@ def capture(net, tok, bank, training):
             .max()
             .item(),
         ]
-        out["off"][sl] = off.reshape(4, 4, -1).numpy()
+        out["off"][sl] = off.reshape(4, 4, -1).cpu().numpy()
         for k, arr in (("x", x), ("z", z), ("h", h)):
-            out[k][:, sl] = arr.reshape(2, 4, 4, -1).numpy()
+            out[k][:, sl] = arr.reshape(2, 4, 4, -1).cpu().numpy()
         if i == 0:
-            slots = torch.arange(4).repeat_interleave(4)
+            slots = torch.arange(4, device=device).repeat_interleave(4)
             for j, sign in enumerate((1, -1)):
                 tenant = (mem.relation[0, slots] != sign).long()
                 with route(block, mem, (end, index, slots, tenant)):
