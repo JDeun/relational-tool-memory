@@ -62444,3 +62444,21 @@ R8815∼8816 계측을 시작했고 새 측정값과 답을 열기 전에 등록
 두 출처를 P, 대조를 S라 한다. 각 방법의 정답 수 H와 응답 시간 합 T를 사용한다. D(x) = H_P × (T_S + 64x) − H_S × (T_P + 64x)가 양수면 두 출처의 초당 정답 수가 크다. 0, 25, 100, 500 ms에서 각각 비교한다. 8개 문형을 짝지어 복원 추출한 4,096개의 표본에서 전체 시간비, 정답 수 차이, 네 조건의 초당 정답 차이와 GPU 정답당 에너지 차이의 2.5·97.5 백분위수를 구한다. 표본은 난수 882001로 한 번 만들고 두 과제와 두 모델에 동일 적용한다. CPU 직접의 GPU 에너지는 비교하지 않는다.
 
 새 회의실에서 두 모델 모두 두 출처가 원래 복사보다 정답이 많고 느리며, 공통 비용 500 ms에서 초당 정답 차이 구간 하한이 양수라고 예측한다. 구조화된 직접 계산과는 두 모델 모두에서 모든 x ≥ 0에 대해 두 출처의 초당 정답 수가 작거나 같을 것으로 예상한다. 문형 8개의 변동만 반영한 기술적 구간으로 한정한다. 에너지나 피크 메모리 절감 여부는 처리량과 구분한다.
+
+### R8815 Qwen 회의실 배정과 비용 계측
+
+접두사 한 번에 아홉 진단 분기를 구성하고 예약 네 번과 별도 산수로 읽었다. 그 뒤 네 방법을 각각 예열하고 실제 응답만 따로 실행했다. 한 캐시와 두 캐시의 읽기는 같은 네 건을 동시에 받는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypush_run.py) · [실험 정보](../research/results/rtm-autoresearch-8815-prefix-repair-memodaypush-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8815-prefix-repair-memodaypush-qwen.npz)
+
+### R8816 Gemma 회의실 배정과 비용 계측
+
+Qwen이 끝난 뒤 같은 방식으로 실행했다. CPU 직접 계산의 장치 에너지는 비교하지 않는다. 입력, 할당, 보존 상태와 시간 외에 계측 도중 실제로 고른 번호와 원점수를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypush_run.py) · [실험 정보](../research/results/rtm-autoresearch-8816-prefix-repair-memodaypush-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8816-prefix-repair-memodaypush-gemma.npz)
+
+### R8817 회의실의 단일 판독과 두 출처 차이 결정 봉인
+
+아홉 분기에서 후보를 오름차순으로 정리해 큰 점수의 번호를 고른다. 두 출처를 모두 계산하는 경우에는 두 방향을 모두 고정했다. 저장된 시간 측정 중 응답은 별도로 대조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypush_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8817-prefix-repair-memodaypush-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8817-prefix-repair-memodaypush-policy.npz)
