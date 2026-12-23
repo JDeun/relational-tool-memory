@@ -31,8 +31,8 @@ def read(n):
     return io.load(file(n, NAMES[n - 9223]), PINS[n])
 
 
-def experience():
-    rng = np.random.default_rng(922302)
+def experience(seed=922302):
+    rng = np.random.default_rng(seed)
     code = rng.choice(10**6, size=(32, 2), replace=False)
     rule = rng.integers(2, size=32)
     left = np.tile(code[None], (2, 1, 1)).repeat(2, axis=1)

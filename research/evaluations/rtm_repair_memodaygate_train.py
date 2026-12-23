@@ -47,10 +47,16 @@ def live(net, tok, bank, i):
 
 
 @torch.no_grad()
-def capture(net, tok, training):
+def capture(net, tok, training, *, evaluation=None):
     block = net.model.language_model.layers[16]
-    bank = d.old.read(9207) if training else d.read(9223)
-    source = d.experience()
+    if training and evaluation is not None:
+        raise ValueError("Cannot inject an evaluation panel into training")
+    bank = (
+        (d.old.read(9207) if training else d.read(9223))
+        if evaluation is None
+        else evaluation
+    )
+    source = d.experience() if training else bank
     mem = GateMemory()
     directions = []
     for right in source["right"]:
