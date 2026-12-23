@@ -61315,3 +61315,15 @@ R8672에서 기록 추가 경로와 기존 경로의 성적은 이미 확인했�
 8,192건의 새 주문에서 과거 16개 정정 기록과 과거·현재 상태의 일치 여부를 확인했다. 최대 두 건을 다시 확인하는 다섯 정책의 선택을 응답 공개 전에 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayprior_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8674-prefix-repair-memodayprior-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8674-prefix-repair-memodayprior-policy.npz)
+
+### R8675 공지 없는 75% 대조와 새 주문의 선택적 재확인
+
+이전 주문과 현재 상태에서 운송사·창고가 서로 다른 답을 제안한 절반만 보면 Qwen 55.86%, Gemma 50.91%다. 이력과 현재 오류율이 비슷한 환경에서 이전 주문을 선택적으로 재확인하면 확인하지 않을 때보다 +4.43%p, +4.33%p였다. 오류율이 뒤집히면 −3.04%p, −3.07%p였다. [설계와 전체 표](../docs/one-prior-order.md)에 확인 비용도 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprior_score.py) · [실험 정보](../research/results/rtm-autoresearch-8675-prefix-repair-memodayprior-score.json) · [원본 배열](../research/results/rtm-autoresearch-8675-prefix-repair-memodayprior-score.npz)
+
+### R8676 과거 주문과 재확인 결과 및 조건별 판정 독립 검산
+
+8,192건의 응답 공개 범위와 원본 날짜를 확인했다. 날짜 선택 대조 9개와 무작위 재표집을 검산해 구간 오차는 7e−17 미만이었다. 우선순위 및 재확인 이득은 안정 환경에서만 기준에 도달했다. [내부 고유 효과와 비용](../docs/one-prior-order.md)은 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprior_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8676-prefix-repair-memodayprior-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8676-prefix-repair-memodayprior-verify.npz)
