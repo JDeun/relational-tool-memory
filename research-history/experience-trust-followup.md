@@ -59589,3 +59589,21 @@ R8446과 같은 흐름 생성 규칙으로 새 훈련 256×32건(845201·845202)
 훈련과 시험에 각각 새 8,192건을 만들었다. 관측 전 관계 점수는 진단 응답을 받기 전에 생성된다. 가린 열이 갱신 상태를 바꾸지 않는지, 현재 주문의 두 진단을 유지하는지와 앞부분의 시간 순서를 합성 자료에서 검사했다. 3개 초기값과 6개 판독기, 검산 코드와 집계 기준을 학습 전에 보존했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayblind_data.py) · [실험 정보](../research/results/rtm-autoresearch-8452-prefix-repair-memodayblind-data.json) · [원본 배열](../research/results/rtm-autoresearch-8452-prefix-repair-memodayblind-data.npz)
+
+### R8453 Qwen에서 조건별로 독립 훈련한 18개 판독기
+
+GB10에서 각 35,380개 파라미터를 학습했다. 매 시드별 전체 정보·과거 진단·과거 결과·두 단서 제거·외부 쓰기·직접 판독 여섯 가지와 초기화, 오기록, 비활성 예측을 저장했다. 각 주문의 목표 일수를 보기 전에 예측했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblind_run.py) · [실험 정보](../research/results/rtm-autoresearch-8453-prefix-repair-memodayblind-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8453-prefix-repair-memodayblind-qwen.npz)
+
+### R8454 Gemma에서도 세 초기값과 같은 조건 6개를 사용했다
+
+각 51,764개 파라미터의 판독기 18개를 훈련했다. 두 백본 모두 원래 가중치가 바뀌지 않았고 저장한 원본의 해시가 GB10과 일치한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblind_run.py) · [실험 정보](../research/results/rtm-autoresearch-8454-prefix-repair-memodayblind-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8454-prefix-repair-memodayblind-gemma.npz)
+
+### R8455 13개 예측과 비교 방법을 확정했다
+
+두 백본과 세 시드의 예측을 모두 동결했다. 네 대조인 과거 복사, 정적 관계 계산, 과거 진단 누적, 전체 순방향 계산은 원래 입력으로만 만들었다. 전체 순방향 계산은 생성기의 시험 확률을 안다. 점수와 전환 시점은 이 커밋 뒤에 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblind_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8455-prefix-repair-memodayblind-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8455-prefix-repair-memodayblind-policy.npz)
