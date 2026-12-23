@@ -28,7 +28,7 @@ def contrasts(t, hits):
     )
 
 
-def grade(panel, policy, prior, raw):
+def grade(panel, policy, prior, raw, resample=929301):
     phase = [0] * 24 + [1, 2]
     expected = policy["scores"][phase][:, PATHS]
     error = np.abs(raw["scores"] - expected).max((0, 2, 3, 4))
@@ -45,7 +45,7 @@ def grade(panel, policy, prior, raw):
     if np.any(wall <= 0) or np.any(raw["cpu"] <= 0):
         raise ValueError("Invalid reader timing")
     dt = wall.mean(0)
-    ids = np.random.default_rng(929301).integers(24, size=(4096, 24))
+    ids = np.random.default_rng(resample).integers(24, size=(4096, 24))
     ci = np.quantile(contrasts(wall[ids].mean(1), hits), [0.025, 0.975], axis=0).T
     return {
         "stateError": state_error,

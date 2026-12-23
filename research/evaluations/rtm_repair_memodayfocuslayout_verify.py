@@ -8,7 +8,7 @@ from rtm_repair_memodayreadcost_verify import _percentile
 eq = np.testing.assert_array_equal
 
 
-def _schema(raw):
+def _schema(raw, order=929201):
     for key, shape, dtype in (
         ("wall", (24, 9), np.int64),
         ("cpu", (24, 9), np.int64),
@@ -29,7 +29,7 @@ def _schema(raw):
         raw["packNs"].shape or raw["packNs"].dtype != np.int64 or raw["packNs"] <= 0
     ):
         raise ValueError("Invalid input packing time")
-    rng = np.random.default_rng(929201)
+    rng = np.random.default_rng(order)
     for row in raw["order"]:
         eq(row, rng.permutation(9))
     if not np.isfinite(raw["scores"]).all() or not np.isfinite(raw["states"]).all():
@@ -90,10 +90,10 @@ def _quality(bank, heads, panel, policy, prior, raw):
     return hits, errors, state_error, stable
 
 
-def _cost(raw, hits, stable):
+def _cost(raw, hits, stable, resample=929301):
     wall = raw["wall"]
     elapsed = wall.sum(axis=0)
-    draws = np.random.default_rng(929301).integers(24, size=(4096, 24))
+    draws = np.random.default_rng(resample).integers(24, size=(4096, 24))
     counts = np.stack([np.bincount(row, minlength=24) for row in draws])
     # Row zero uses each round once. The other rows preserve the same
     # multiplicity across all nine readers for each resampled round.
@@ -126,11 +126,13 @@ def _cost(raw, hits, stable):
     }
 
 
-def check(bank, heads, panel, policy, prior, raw, score):
-    _schema(raw)
+def check(
+    bank, heads, panel, policy, prior, raw, score, *, order=929201, resample=929301
+):
+    _schema(raw, order)
     _layout(raw["layout"])
     hits, errors, state_error, stable = _quality(bank, heads, panel, policy, prior, raw)
-    expected = _cost(raw, hits, stable) | {
+    expected = _cost(raw, hits, stable, resample) | {
         "maxError": errors,
         "stateError": state_error,
     }
