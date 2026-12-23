@@ -61477,3 +61477,15 @@ R8686의 점수표는 최초 생성 비용을 빼고 이전 문구를 재사용�
 백본마다 1,024개 요청을 8개씩 묶어 경로 순서를 순환한다. 예열 뒤 빈 상태로 시작한다. 처음 읽은 128건, 재사용 256건, 오류 256건, 복원 256건, 문구 교체 128건, 전체 적중 768건과 전체를 나눠 본다. 조회, 토큰화, 표 생성, 무효화, 정정 후 재계산과 CPU 결과 반환을 포함한다. 측정에 사용한 보존 텐서 바이트, 경과 및 CPU 시간, 추가 CUDA 할당량, 묶음 p95와 초당 정답을 본다. 시간 비율은 순회 내 묶음을 단위로 4,096회 짝 재표집(869502)한다.
 
 전건이 R8685 동결 판독과 같고, 근거 복원 뒤 전건 원래 선택으로 돌아와야 한다. 경로별 실측 SQL 3,072회, 최초·교체 시 각 128회 표 작성과 그 외 0회를 확인한다. 정정이나 문구 교체를 무시한 선택의 변경 수도 따로 센다. 두 모델의 전체와 적중 구간에서 대칭 내부가 두 강한 직접 대조 각각보다 시간 비율 95% 상한 1 미만, 초당 정답 증가, p95와 추가 CUDA 할당 비증가를 모두 보여야 비용 우세다. 대칭 판독의 내부 쓰기 유무는 별도 대조다. 동일한 재사용 기회를 주면 두 점수 방식의 절대 비용은 감소해도 내부가 직접 계산보다 유리해지지는 않을 것으로 예상한다.
+
+### R8695 정책 128개를 여덟 번 다시 읽는 순서 확정
+
+각 순회에 같은 128개 계정·상태 조합을 한 번씩 배정했다. 중간에 문구를 교체하고 매번 슬롯 순서를 바꿔 위치를 답으로 쓰지 못하게 했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycycle_data.py) · [실험 정보](../research/results/rtm-autoresearch-8695-prefix-repair-memodaycycle-data.json) · [원본 배열](../research/results/rtm-autoresearch-8695-prefix-repair-memodaycycle-data.npz)
+
+### R8696 영수증 정정과 재사용 비용 측정 코드 고정
+
+같은 계정의 과거 날짜만 바뀐 두 개의 SQL 스냅샷과 동결 판독기를 준비했다. 원래 날짜와 수정된 날짜는 요청마다 지정한 한쪽에서만 읽는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycycle_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8696-prefix-repair-memodaycycle-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8696-prefix-repair-memodaycycle-extra.npz)
