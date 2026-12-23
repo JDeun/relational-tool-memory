@@ -14008,6 +14008,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8401-일곱-가지-방법의-조회-결정을-배송-기록을-열기-전에-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8402 조회 지시와 계정 선택을 따로 채점했다
+
+[실험 기록](experience-trust-followup.md#r8402-조회-지시와-계정-선택을-따로-채점했다)에서 입력과 검증 범위를 확인한다.
+
+## R8403 한영 계정 배정과 판독 결정을 원문에서 다시 검증했다
+
+[실험 기록](experience-trust-followup.md#r8403-한영-계정-배정과-판독-결정을-원문에서-다시-검증했다)에서 입력과 검증 범위를 확인한다.
+
+## R8404 선택을 고정한 뒤 해당 계정의 두 배송일을 실제로 조회했다
+
+[실험 기록](experience-trust-followup.md#r8404-선택을-고정한-뒤-해당-계정의-두-배송일을-실제로-조회했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17805,6 +17817,9 @@ python research/evaluations/rtm_repair_memotwoacct_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotwoacct_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOTWOACCT_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotwoacct_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOTWOACCT_GEMMA_OUT"
 python research/evaluations/rtm_repair_memotwoacct_policy.py
+python research/evaluations/rtm_repair_memotwoacct_score.py
+python research/evaluations/rtm_repair_memotwoacct_verify.py
+python research/evaluations/rtm_repair_memotwofetch_data.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

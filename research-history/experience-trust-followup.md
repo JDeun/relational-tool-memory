@@ -59197,3 +59197,21 @@ R8398의 시험을 채점하기 전에 후속 단계도 고정한다. 첫 판독
 독립 문장 내적에 학습한 두 문장 간 상호작용을 더했다. 행동 지시와 계정 지칭을 분리해 판독하고 문자·결합·어휘 규칙 등과 같은 조건에서 비교했다. 계정 식별자가 없는 일반 요청에서도 주소 검사 전의 허용 신호를 남겼다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwoacct_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8401-prefix-repair-memotwoacct-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8401-prefix-repair-memotwoacct-policy.npz)
+
+### R8402 조회 지시와 계정 선택을 따로 채점했다
+
+허용·차단을 함께 맞히려면 독립 인코딩 Qwen 336·Gemma 310쌍, 전체 문맥 구간 평균 354·348쌍, 문자 237쌍, 어휘 규칙 251쌍이었다. 주 후보가 번역·교정·취소 384건을 모두 차단했으나 실제 조회에서 다른 계정을 고른 경우가 48·74건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoacct_score.py) · [실험 정보](../research/results/rtm-autoresearch-8402-prefix-repair-memotwoacct-score.json) · [원본 배열](../research/results/rtm-autoresearch-8402-prefix-repair-memotwoacct-score.npz)
+
+### R8403 한영 계정 배정과 판독 결정을 원문에서 다시 검증했다
+
+각 표현군 안에서 동일한 계정·질문 대상을 유지하며 순서와 언어를 교환했다. 계정 주소가 없는 일반 문장 120개 중 원시 허용 신호가 87·50개였다. 실제 조회 0건에는 주소 검사도 기여했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoacct_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8403-prefix-repair-memotwoacct-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8403-prefix-repair-memotwoacct-verify.npz)
+
+### R8404 선택을 고정한 뒤 해당 계정의 두 배송일을 실제로 조회했다
+
+주 경로는 각 모델에서 384개 요청에 대해 이력과 두 응답을 읽었다. 첫 응답 이후 다음 확인 상품을 골랐다. 다른 판독의 별도 읽기와 쿼리 기록을 남겼다. 요청 상품의 현재 배송일은 채점할 때까지 조회하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwofetch_data.py) · [실험 정보](../research/results/rtm-autoresearch-8404-prefix-repair-memotwofetch-data.json) · [원본 배열](../research/results/rtm-autoresearch-8404-prefix-repair-memotwofetch-data.npz)
