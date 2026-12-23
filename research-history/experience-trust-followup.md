@@ -60949,3 +60949,15 @@ R8627의 새 자료를 채점하기 전에 고정하는 후속 비교다. 한 �
 여덟 건 중 두 건을 고르는 위치를 고정했다. 첫 판단과 재독 후의 답을 공유하면서 내부 점수와 학습 점수의 순위를 비교한다. 이미 측정한 자료를 다시 쓰므로 이 선택 전략의 실제 시간과 에너지는 별도로 판단해야 한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrefer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8630-prefix-repair-memodayrefer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8630-prefix-repair-memodayrefer-policy.npz)
+
+### R8631 내부 점수로 다시 읽을 대상을 고른 결과
+
+[시간과 정답당 에너지를 포함한 비교](../docs/single-view-transfer.md)에서 같은 두 건을 다시 읽을 때 학습 점수와 내부 점수 순위의 차이는 Qwen 0%p, Gemma −0.52%p였다. 정책을 뒤집은 두 조건의 동시 성공률은 두 모델 모두 변하지 않았다. 새 계산에 실제 시간 절감 효과가 있다고 판단하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrefer_score.py) · [실험 정보](../research/results/rtm-autoresearch-8631-prefix-repair-memodayrefer-score.json) · [원본 배열](../research/results/rtm-autoresearch-8631-prefix-repair-memodayrefer-score.npz)
+
+### R8632 재확인 순위와 바뀔 수 있는 정답 수 검산
+
+각 점수를 서로 비교해 순위를 복원하고 재확인 후 날짜를 다시 조합했다. 세 초기값에서 재확인 대상 교체는 Qwen 0건, Gemma 11건이었다. Gemma의 순서 변경으로 고친 예측은 160건이고 새로 틀린 예측은 288건이었다. 이 표본에서 가능한 전체 변화의 상한은 각각 0%p, 2.86%p다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrefer_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8632-prefix-repair-memodayrefer-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8632-prefix-repair-memodayrefer-verify.npz)
