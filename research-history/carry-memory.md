@@ -17792,6 +17792,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9347-선택한-설명과-정정-후-복원-확인)에서 입력과 검증 범위를 확인한다.
 
+## R9348 Qwen에서 과거 집단과 현재 응답을 다시 결합
+
+[실험 기록](experience-trust-followup.md#r9348-qwen에서-과거-집단과-현재-응답을-다시-결합)에서 입력과 검증 범위를 확인한다.
+
+## R9349 Gemma에서 같은 개입과 정정 시간 측정
+
+[실험 기록](experience-trust-followup.md#r9349-gemma에서-같은-개입과-정정-시간-측정)에서 입력과 검증 범위를 확인한다.
+
+## R9350 설명 선택을 포함한 두 모델의 정답 처리량
+
+[실험 기록](experience-trust-followup.md#r9350-설명-선택을-포함한-두-모델의-정답-처리량)에서 입력과 검증 범위를 확인한다.
+
+## R9351 정정 복원과 GPU 수치 검증
+
+[실험 기록](experience-trust-followup.md#r9351-정정-복원과-gpu-수치-검증)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22535,6 +22551,10 @@ python research/evaluations/rtm_repair_memodaycompete_data.py
 python research/evaluations/rtm_repair_memodaycompete_policy.py
 python research/evaluations/rtm_repair_memodaycompete_score.py
 python research/evaluations/rtm_repair_memodaycompete_verify.py
+# python research/evaluations/rtm_repair_memodaygroupcost_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaygroupcost_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaygroupcost_score.py
+python research/evaluations/rtm_repair_memodaygroupcost_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

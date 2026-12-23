@@ -66812,3 +66812,27 @@ R9346에서 확인한 선택 규칙을 모델 안에 텐서로 저장하고 현�
 - 동일한 원본 R9343∼9345에서 처음 24개 이력, 여섯 환경, 정상·한 응답 오염·복원의 세 단계를 사용한다. 과거 사건과 서명된 관측 이력, 두 합계를 보존하고 각 이력의 과거 사건에서 PyTorch로 집단을 다시 찾는다. GPU에 올라간 회신을 받아 매번 기관과 집단의 설명을 비교하고 출처를 고른다. 같은 계산을 공유하는 내부 h, 쓰기 끔, 직접 어텐션 x, 직접 블록 z, 한 보고로 읽는 hz를 비교한다. 직접 경로는 고유한 네 보고만 계산한다. 모든 경로가 두 기관 512개 상태와 점수와 판정을 출력한다.
 - GB10에서 R9324∼9325의 어텐션 직후 입력과 R9269·R9311의 계수, 원래 두 백본의 17층 FP32 가중치를 사용한다. TF32를 끄고 세 번 예열한다. 시드 934801로 이력과 환경마다 다섯 경로의 순서를 섞고 각 경로의 세 단계는 순서대로 실행한다. 각 단계 앞뒤 CUDA를 동기화한다. 경과 시간, CPU 시간, PyTorch 추가 최고 할당량, 원본 이력 및 관계 버퍼의 실제 바이트를 기록한다. 이력 준비, 문장 인코딩, SQL, CPU로 결과 반환, 후속 층과 검산은 시간에서 제외한다. 경로 간에 블록 출력과 판독 점수를 재사용하지 않는다.
 - 집단과 선택은 기존 고정 결정과 같아야 한다. 모든 상태와 점수는 원래 R9324∼9326의 선택 방향과 절대 오차 0.0001 이내, 판정 차이 0, 정정 후 점수 완전 복원을 요구한다. 두 모델별로 각 이력의 여섯 환경과 세 단계 합계를 단위로 시드 935001에서 24개 이력을 4,096회 짝 재표집한다. 내부 방식이 쓰기 제거보다 총정답이 늘고 직접 x·z 및 hz 각각보다 총정답이 같거나 많고 초당 정답 비율의 하한이 1을 넘어야 효율 우위다. 이 측정은 고정 문항의 처리 비용을 검산한다. 별도 에너지 측정이나 새 문항의 정확도 검증으로 세지 않는다.
+
+### R9348 Qwen에서 과거 집단과 현재 응답을 다시 결합
+
+[이력 모듈](../research/evaluations/rtm_repair_memodaygroupcost_memory.py)은 과거 사건으로 두 집단을 다시 찾고, 회신마다 두 설명을 비교했다. [판독 모듈](../research/evaluations/rtm_repair_memodaygroupcost_layer.py)은 각 단계마다 Qwen의 원래 17층 가중치로 다섯 경로의 상태와 점수를 새로 만들었다. 24개 이력에서 방법마다 432회 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygroupcost_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9348-prefix-repair-memodaygroupcost-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9348-prefix-repair-memodaygroupcost-qwen.npz)
+
+### R9349 Gemma에서 같은 개입과 정정 시간 측정
+
+같은 이력, 회신, 실행 순서와 다섯 경로를 Gemma 4 E2B의 17층에서 측정했다. 피드포워드 출력 정규화까지 포함한다. 두 모델에서 GPU 실행은 분리하고 결과 원본을 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygroupcost_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9349-prefix-repair-memodaygroupcost-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9349-prefix-repair-memodaygroupcost-gemma.npz)
+
+### R9350 설명 선택을 포함한 두 모델의 정답 처리량
+
+512건 판독 평균은 Qwen 내부 1.006ms, 직접 블록 0.783ms, Gemma 내부 4.277ms, 직접 블록 3.329ms였다. 내부의 초당 정답은 각각 직접 블록의 76.13%, 79.59%로 효율 우위 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygroupcost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9350-prefix-repair-memodaygroupcost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9350-prefix-repair-memodaygroupcost-score.npz)
+
+### R9351 정정 복원과 GPU 수치 검증
+
+출처 선택, 집단과 판정이 일치했다. 정정 후 점수는 이전과 완전히 같았다. 전체 상태의 최대 오차는 Qwen 0.000000835 이하, Gemma 0.00003434 이하였다. 한 이력에서 18,048바이트의 버퍼를 보관했다. 모델 전체 추론이나 문장 생성 비용을 포함하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygroupcost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9351-prefix-repair-memodaygroupcost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9351-prefix-repair-memodaygroupcost-verify.npz)
