@@ -17840,6 +17840,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9359-독립적인-변화를-오인하는-손실이-줄었다)에서 입력과 검증 범위를 확인한다.
 
+## R9360 과거 자료로만 출처 신뢰도 보정
+
+[실험 기록](experience-trust-followup.md#r9360-과거-자료로만-출처-신뢰도-보정)에서 입력과 검증 범위를 확인한다.
+
+## R9361 보정 완료 뒤 독립 이력 생성
+
+[실험 기록](experience-trust-followup.md#r9361-보정-완료-뒤-독립-이력-생성)에서 입력과 검증 범위를 확인한다.
+
+## R9362 보정 밖에서 같은 확인 순서 재실행
+
+[실험 기록](experience-trust-followup.md#r9362-보정-밖에서-같은-확인-순서-재실행)에서 입력과 검증 범위를 확인한다.
+
+## R9363 주소별 신뢰도와 정정 영향
+
+[실험 기록](experience-trust-followup.md#r9363-주소별-신뢰도와-정정-영향)에서 입력과 검증 범위를 확인한다.
+
+## R9364 구간별 실제 적중과 표본 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9364-구간별-실제-적중과-표본-독립-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22595,6 +22615,11 @@ python research/evaluations/rtm_repair_memodayuniquereply_data.py
 # python research/evaluations/rtm_repair_memodayuniquereply_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayuniquereply_score.py
 python research/evaluations/rtm_repair_memodayuniquereply_verify.py
+python research/evaluations/rtm_repair_memodayconfidencelog_fit.py
+python research/evaluations/rtm_repair_memodayconfidencelog_data.py
+# python research/evaluations/rtm_repair_memodayconfidencelog_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayconfidencelog_score.py
+python research/evaluations/rtm_repair_memodayconfidencelog_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
