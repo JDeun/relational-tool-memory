@@ -68,6 +68,7 @@ def run(
     base=8743,
     capture=collect,
     layout=None,
+    block=1,
 ):
     start = clock(device)
     torch.set_num_threads(4)
@@ -110,7 +111,7 @@ def run(
             "torch": str(torch.__version__),
             "seconds": clock(device) - start,
             "arms": study.ARMS,
-            "block": 1,
+            "block": block(net) if callable(block) else block,
             "ids": tail.ids.tolist(),
             "layout": layout
             or "Policy by arm by four unseen orders and arithmetic by eight dates. Timing in ms: prefill then copy/read per suffix. Singles are chosen, explicit, off. Aggregate energy includes diagnostics.",
