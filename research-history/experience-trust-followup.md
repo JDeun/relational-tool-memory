@@ -63510,3 +63510,15 @@ R8941은 이미 결과를 본 문장으로 비용을 비교했다. 이번에는 
 주 예측은 조기 종료 내부가 한 보고 내부보다 두 모델 모두에서 정답 감소가 2건 이내이며 초당 정답이 5% 이상 늘고 정답당 GPU 에너지가 5% 이상 줄며 p95 증가가 3% 이내이고 최대 추가 할당 증가가 1% 이내라는 것이다. R8941의 나머지 네 비교에도 같은 기준을 쓴다. 같은 조기 종료 직접을 이기지 못하면 내부 기억 고유 이득으로 보지 않는다. 같은 출처와 점수만으로 결정하는 두 알고리즘은 동일한 판정을 낼 것으로 예상한다.
 
 조기 종료 내부 대비 한 보고 내부의 차이를 볼 때 늘어난 정답과 잃은 정답, 맞거나 틀린 출처에서의 종료 횟수, 업무·언어·신뢰도 집단별 정답을 남긴다. 조기 종료 내부에서 한 보고 내부를 뺀 정답 수 차이의 양측 95% 구간은 한영 질문 32개를 난수 894807로 4,096회 짝 재표집한다. 이 구간은 기술 통계이며 통과 기준은 변경하지 않는다.
+
+### R8948 씨앗 도서관과 천체투영관의 새 한영 보고 512개를 고정했다
+
+이전 학습과 평가에서 질문과 보고가 겹치지 않는지 검사했다. 판독기는 재학습하지 않았다. 새 환경의 두 과거 이력과 SQL 조회 결과를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynewexit_data.py) · [실험 정보](../research/results/rtm-autoresearch-8948-prefix-repair-memodaynewexit-data.json) · [원본 배열](../research/results/rtm-autoresearch-8948-prefix-repair-memodaynewexit-data.npz)
+
+### R8949 출처를 고르고 조기 종료 다섯 경로의 순서를 정했다
+
+충돌 또는 버전 변화를 우선해 조회 24건을 배정하고 그중 6건에 오류를 넣었다. 이전 연구의 신뢰도 세 값과 같은 실행 코드를 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynewexit_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8949-prefix-repair-memodaynewexit-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8949-prefix-repair-memodaynewexit-extra.npz)
