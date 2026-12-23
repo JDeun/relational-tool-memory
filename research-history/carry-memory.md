@@ -16936,6 +16936,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9133-여러-가설을-비교한-방향-판정은-기준을-통과했고-신뢰도에-비례한-쓰기는-미달했다)에서 입력과 검증 범위를 확인한다.
 
+## R9134 여덟 응답의 모든 조합에서 다음 한 곳을 정했다
+
+[실험 기록](experience-trust-followup.md#r9134-여덟-응답의-모든-조합에서-다음-한-곳을-정했다)에서 입력과 검증 범위를 확인한다.
+
+## R9135 새 이력 16개에서 추가 검사 요청을 정책별로 분리했다
+
+[실험 기록](experience-trust-followup.md#r9135-새-이력-16개에서-추가-검사-요청을-정책별로-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R9136 추가 조회는 정답을 평균 0.81건 늘렸고 가정한 비용으로는 여덟 곳에서 멈추는 편이 유리했다
+
+[실험 기록](experience-trust-followup.md#r9136-추가-조회는-정답을-평균-081건-늘렸고-가정한-비용으로는-여덟-곳에서-멈추는-편이-유리했다)에서 입력과 검증 범위를 확인한다.
+
+## R9137 독립 계산에서 추가 검사의 세 기준 모두 미달을 확인했다
+
+[실험 기록](experience-trust-followup.md#r9137-독립-계산에서-추가-검사의-세-기준-모두-미달을-확인했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21465,6 +21481,10 @@ python research/evaluations/rtm_repair_memodaybeliefline_policy.py
 python research/evaluations/rtm_repair_memodaybeliefline_actions.py
 python research/evaluations/rtm_repair_memodaybeliefline_score.py
 python research/evaluations/rtm_repair_memodaybeliefline_verify.py
+python research/evaluations/rtm_repair_memodayninth_data.py
+python research/evaluations/rtm_repair_memodayninth_policy.py
+python research/evaluations/rtm_repair_memodayninth_score.py
+python research/evaluations/rtm_repair_memodayninth_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

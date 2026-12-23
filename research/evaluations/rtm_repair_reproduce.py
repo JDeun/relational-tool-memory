@@ -571,6 +571,7 @@ ROUNDS = (
     ("memodayreflect", ("data", "train", "fit", "qwen", "policy", "score", "verify")),
     ("memodaywal", ("data", "policy", "score", "verify")),
     ("memodaybeliefline", ("data", "policy", "qwen", "actions", "score", "verify")),
+    ("memodayninth", ("data", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
