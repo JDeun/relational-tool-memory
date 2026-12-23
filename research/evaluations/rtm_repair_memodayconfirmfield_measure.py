@@ -73,7 +73,7 @@ def execute(db, past, counts, prior, visits, tie, arm):
     return sites, np.concatenate((first, seen)), decision, state, calls
 
 
-def measure(bank, *, count=64, offset=800, seed=928004):
+def measure(bank, *, count=64, offset=800, seed=928004, block_gap=0):
     past = (direction(bank)[0, 0, ::4] > 0).astype(np.uint8)
     addresses = 2 * bank["left"][0, ::2] + np.arange(32)[:, None] % 2
     shape = (count, 4, 64, 5)
@@ -93,7 +93,8 @@ def measure(bank, *, count=64, offset=800, seed=928004):
     seq = np.random.default_rng(seed)
     with Service(addresses, past.repeat(2)) as db:
         for i in range(count):
-            train, change = prev.world(i + offset - 400)
+            history = i + offset + block_gap * (i // 64)
+            train, change = prev.world(history - 400)
             raw["change"][i] = change
             for t, row in enumerate(train):
                 db.stage(row.ravel())
@@ -102,7 +103,7 @@ def measure(bank, *, count=64, offset=800, seed=928004):
                     ^ past[:, None]
                 )
             counts = prev.base.learn(raw["train"][i])
-            rng = np.random.default_rng(9275200 + offset + i)
+            rng = np.random.default_rng(9275200 + history)
             raw["ties"][i] = np.stack([rng.permutation(16) for _ in range(64)])
             for r in range(4):
                 state = np.zeros((5, 16), np.int8)
