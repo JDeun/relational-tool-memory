@@ -63834,3 +63834,15 @@ R8985의 차이를 사후 점검했다. 다른 출처를 택한 여덟 업무 �
 환경과 노이즈, 동률 난수 898701∼898703으로 새 256개 환경에서 R8973의 공유, 혼합, 독립 상황과 세 조회를 반복한다. 기존 R8974 일치도 모델의 모든 이력 순서를 뒤집었을 때와 원래 순서에서 출처를 비교한다. 수정은 해당 업무의 옛 이력이 충돌하고 새 관측이 없을 때만 확률을 0.5로 둔다. 나머지 확률은 고정한다. 같은 관측의 혼합 분석식도 기록하며 모두 동점일 때 A를 선택한다. 문장이나 언어 모델은 사용하지 않는다.
 
 주 예측은 혼합 조건에서 수정으로 순서 반전 시 출처 변경 수가 90% 이상 줄고, 환경당 전체 64건의 평균 브라이어 점수 개선량이 0.00005 이상이며 개선의 양측 95% 구간 하한이 양수인 것이다. 정확도 향상은 가정하지 않는다. 개선량은 기존 손실에서 수정 손실을 뺀 값이다. 256개 환경 단위로 4,096회 짝 재표집하고 난수 898704를 쓴다. 충돌한 미조회 업무의 혼합 분석식이 0.5에서 10의 −12승보다 많이 벗어나면 중단한다. 역순의 수정 점수가 달라진 사례 수와 나머지 조건도 보고한다.
+
+### R8987 기존 평가와 겹치지 않는 256개 초기값에서 세 전환을 생성했다
+
+공유·혼합·독립 조건에서 과거 응답과 변경 표시, 각 묶음의 세 진단 기록을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorderless_data.py) · [실험 정보](../research/results/rtm-autoresearch-8987-prefix-repair-memodayorderless-data.json) · [원본 배열](../research/results/rtm-autoresearch-8987-prefix-repair-memodayorderless-data.npz)
+
+### R8988 이력 순서를 바꾼 경우와 충돌 시 판단을 유보한 경우의 확률을 고정했다
+
+신규 관측이 없는 업무에서 두 이력이 서로 다르면 0.5로 예측했다. 나머지 확률을 유지했다. 혼합 분석식의 해당 예측은 전부 허용 오차 안에서 0.5였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorderless_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8988-prefix-repair-memodayorderless-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8988-prefix-repair-memodayorderless-policy.npz)
