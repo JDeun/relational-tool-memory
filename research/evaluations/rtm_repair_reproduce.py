@@ -650,6 +650,7 @@ ROUNDS = (
             "verify",
         ),
     ),
+    ("memodayeighthvalue", ("fit", "data", "measure", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1106,6 +1107,7 @@ CAPTURES = {
     9388,
     9390,
     9391,
+    9397,
 }
 
 
