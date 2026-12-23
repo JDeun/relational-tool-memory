@@ -59307,3 +59307,21 @@ R8414에서 두 모델이 과도하게 거부한 허용 요청 80개씩은 모�
 한영 각각 24개 표현군의 일곱 행동에 따옴표를 적용했다. 훈련과 시험 사이에 원문 336개씩, 서로 다른 인용 내용 96개씩의 중복은 0개였다. 바깥 문장도 직접 요청을 나타내는 공통 기호 외 중복이 없었다. 별도 사건 문맥 384개와 행동용 입력 1,057개를 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwoquote_data.py) · [실험 정보](../research/results/rtm-autoresearch-8416-prefix-repair-memotwoquote-data.json) · [원본 배열](../research/results/rtm-autoresearch-8416-prefix-repair-memotwoquote-data.npz)
+
+### R8417 Qwen에서 사건과 인용문을 따로 읽었다
+
+GB10에서 사건 문맥 384개와 행동 표현 1,057개를 읽었다. 훈련과 독립 시험 문장 전체, 인용부를 공통 기호로 바꾼 바깥 지시, 인용된 내용의 벡터와 토큰을 보존했다. 전체 수집 시간은 23.05초다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoquote_run.py) · [실험 정보](../research/results/rtm-autoresearch-8417-prefix-repair-memotwoquote-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8417-prefix-repair-memotwoquote-qwen.npz)
+
+### R8418 Gemma에 같은 일곱 종류의 지시를 제시했다
+
+같은 사건과 문구에서 깊이 3분의 1 지점의 표현을 고정했다. 전체 수집 시간은 36.96초다. 두 수집 시간은 여러 방식이 공유한 표현과 초기화 비용을 포함한다. 개별 방식의 지연 시간은 이 값에서 분리할 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoquote_run.py) · [실험 정보](../research/results/rtm-autoresearch-8418-prefix-repair-memotwoquote-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8418-prefix-repair-memotwoquote-gemma.npz)
+
+### R8419 계정과 일곱 방식의 조회 허용 결정을 채점 전에 고정했다
+
+이전 실험의 계정 선택기를 유지하고 인용된 행동과 내용의 점수 부호를 함께 사용했다. 전체 문장, 결합 커널, 각 경로 단독, 보조 라벨을 일치시킨 문자 분리 회귀와 문자 전체 회귀도 같은 계정 판정에 적용했다. 실제 계정 이력을 열지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoquote_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8419-prefix-repair-memotwoquote-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8419-prefix-repair-memotwoquote-policy.npz)
