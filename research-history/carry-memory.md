@@ -18000,6 +18000,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9399-훈련-보상과-원복-및-판독기-축-수정-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9400 세 원인이 같은 첫 일곱 응답을 만드는 조건
+
+[실험 기록](experience-trust-followup.md#r9400-세-원인이-같은-첫-일곱-응답을-만드는-조건)에서 입력과 검증 범위를 확인한다.
+
+## R9401 SQLite 저장점에서 서로 다른 조회와 복원
+
+[실험 기록](experience-trust-followup.md#r9401-sqlite-저장점에서-서로-다른-조회와-복원)에서 입력과 검증 범위를 확인한다.
+
+## R9402 하나만 낡은 경우의 보완 조회 효과
+
+[실험 기록](experience-trust-followup.md#r9402-하나만-낡은-경우의-보완-조회-효과)에서 입력과 검증 범위를 확인한다.
+
+## R9403 관측 동등성과 정정 철회 검산
+
+[실험 기록](experience-trust-followup.md#r9403-관측-동등성과-정정-철회-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -22795,6 +22811,10 @@ python research/evaluations/rtm_repair_memodayeighthvalue_data.py
 # python research/evaluations/rtm_repair_memodayeighthvalue_measure.py "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayeighthvalue_score.py
 python research/evaluations/rtm_repair_memodayeighthvalue_verify.py
+python research/evaluations/rtm_repair_memodaymirrorprobe_data.py
+# python research/evaluations/rtm_repair_memodaymirrorprobe_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaymirrorprobe_score.py
+python research/evaluations/rtm_repair_memodaymirrorprobe_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
