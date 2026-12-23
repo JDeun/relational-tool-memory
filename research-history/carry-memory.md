@@ -16284,6 +16284,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8970-관계-제거와-회전-첫-응답-반전과-복원-결과를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8971 학습한 관계는 공유 조건에서만 개인 기록 대조를 넘었다
+
+[실험 기록](experience-trust-followup.md#r8971-학습한-관계는-공유-조건에서만-개인-기록-대조를-넘었다)에서 입력과 검증 범위를 확인한다.
+
+## R8972 직접 계산 우위는 세 조건에서 모두 입증되지 않았다
+
+[실험 기록](experience-trust-followup.md#r8972-직접-계산-우위는-세-조건에서-모두-입증되지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R8973 새 이력과 진단 자료를 생성하고 실제 도구 보고는 고정했다
+
+[실험 기록](experience-trust-followup.md#r8973-새-이력과-진단-자료를-생성하고-실제-도구-보고는-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8974 학습 자료에서 동료의 일치도를 얼마나 반영할지 결정했다
+
+[실험 기록](experience-trust-followup.md#r8974-학습-자료에서-동료의-일치도를-얼마나-반영할지-결정했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -20650,6 +20666,10 @@ python research/evaluations/rtm_repair_memodaymigration_verify.py
 python research/evaluations/rtm_repair_memodaycohort_data.py
 python research/evaluations/rtm_repair_memodaycohort_fit.py
 python research/evaluations/rtm_repair_memodaycohort_policy.py
+python research/evaluations/rtm_repair_memodaycohort_score.py
+python research/evaluations/rtm_repair_memodaycohort_verify.py
+python research/evaluations/rtm_repair_memodayalignment_data.py
+python research/evaluations/rtm_repair_memodayalignment_extra.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

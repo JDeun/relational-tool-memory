@@ -63718,3 +63718,27 @@ R8964 및 R8968과 다른 128개 세계를 만들고 R8964의 세 종류 전환�
 혼합 조건 첫 번째 세계는 각 방법에 따라 256건씩 실제로 조기 종료하며 처리해 조합한 판정과 정확히 같아야 한다. 요청별 시간과 최대 추가 할당, 구간 GPU 에너지를 잰다. 실행 순서는 897304로 32건씩 여덟 구간에서 섞고 두 모델은 순차 실행한다. 도구 선택 확률은 모든 방법에서 미리 한 번 계산해 재사용한다. 이 표는 보고 처리 비용만 나타내며 SQL 조회·상태 준비·선택 계산의 비용은 별도다.
 
 주 예측은 공유 조건에서 일치도 추가가 기존 전체 모델과 관계 제거 각각보다 세계당 출처 0.5개 이상과 각 모델의 답 1건 이상을 더 맞히고 각각의 구간 하한이 양수인 것이다. 혼합 조건과 독립 조건도 같은 검사를 별도로 한다. 강한 우위는 같은 조건을 혼합 분석식과 동일 외부 계산에도 요구한다. 처리 효율까지 인정하려면 실측 세계에서 두 직접 대조보다 초당 정답이 많고 p95, 최대 추가 할당, 정답당 에너지가 더 크지 않아야 한다. 난수 897305로 128개 세계를 4,096번 짝 재표집한 양측 95% 구간이다.
+
+### R8971 학습한 관계는 공유 조건에서만 개인 기록 대조를 넘었다
+
+전체 모델은 64개당 48.11개를 맞혔다. 관계 제거 47.55개, 다른 묶음의 관계를 넣은 경우 47.61개보다 높았다. 같은 관측의 혼합 분석식은 49.89개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycohort_score.py) · [실험 정보](../research/results/rtm-autoresearch-8971-prefix-repair-memodaycohort-score.json) · [원본 배열](../research/results/rtm-autoresearch-8971-prefix-repair-memodaycohort-score.npz)
+
+### R8972 직접 계산 우위는 세 조건에서 모두 입증되지 않았다
+
+공유 환경에서 조회 전후 정답 수는 평균 41.24개에서 48.11개로 늘었다. 첫 진단을 반대로 주었다가 복원하면 관계 모듈의 원래 점수가 되돌아왔다. 각 업무의 출처 명칭을 반대로 했을 때의 대칭성도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycohort_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8972-prefix-repair-memodaycohort-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8972-prefix-repair-memodaycohort-verify.npz)
+
+### R8973 새 이력과 진단 자료를 생성하고 실제 도구 보고는 고정했다
+
+훈련 및 이전 평가와 겹치지 않는 128개 초기값에서 각각 세 전환 조건을 시험한다. 예측 시 같은 묶음에서 선택한 세 응답만 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalignment_data.py) · [실험 정보](../research/results/rtm-autoresearch-8973-prefix-repair-memodayalignment-data.json) · [원본 배열](../research/results/rtm-autoresearch-8973-prefix-repair-memodayalignment-data.npz)
+
+### R8974 학습 자료에서 동료의 일치도를 얼마나 반영할지 결정했다
+
+두 과거 출처의 부호 평균과 새 관측의 부호 합을 이용했다. 한 계수의 최솟값을 기울기 이분법으로 찾아 약 0.2812로 고정했다. 같은 관측에 대한 두 직접 계산과 CPU 기준 점수도 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalignment_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8974-prefix-repair-memodayalignment-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8974-prefix-repair-memodayalignment-extra.npz)
