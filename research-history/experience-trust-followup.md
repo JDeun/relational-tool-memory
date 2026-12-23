@@ -60433,3 +60433,15 @@ R8562에서는 숫자에 관계없이 약정 적용 조건을 잘못 읽는 경�
 전체 8,192건과 정책을 뒤집은 두 질문을 모두 맞히는 4,096쌍을 평가한다. 각 지표에서 1, 2, 3~10 중 최고, 11, 12, 13 대비 모두 2%p 이상이고 95% 하한이 양수여야 후보로 남긴다. 문형과 주문을 독립 축으로 짝지어 재표집하고 매번 최고 직접법을 다시 선택한다(4,096회, 856803). 14~17은 단계 분리용이다. 내부 출처를 복사하는 것만으로 같은 답을 얻으면 날짜 쓰기만의 추가 이득을 주장하지 않는다. 내부 출처 학습이 1을 개선하고 날짜 쓰기는 선택한 답의 99% 이상을 그대로 전달하되, 두 백본 모두에서 최고 직접법보다 낫기는 어려울 것으로 예상한다.
 
 모델별·시드별 120개 원문에서 두 출처 입력과 최종 날짜 쓰기를 실제 전체 모델 호출과 비교한다(최대 오차 0.003). 근거 정정 후 모든 날짜 예측이 복원돼야 한다. 일반 질문 120개는 비활성 출력 변화와 강제 쓰기의 영향을 별도 보고한다. GB10에서 두 모델을 순차 실행한다. 첫 시드는 공통 인코딩 후 출처와 일수 판단을 다시 수행하는 네 경로(0, 14, 4, 10)의 단건 128회·8건 32회 지연과 처리량, CPU 및 CUDA 메모리도 측정한다. 입력과 순서 시드 856504, 시간 재표집 856805, 각 네 묶음 예열이다. 타이밍 표본이 해당 전체 예측과 다르면 그 경로의 비용 판정은 보류한다. 모델 입력 비용을 뺀 시간만으로 서비스 속도를 주장하지 않는다.
+
+### R8563 후보 날짜 없이 출처를 묻는 두 입력 고정
+
+[새 한영 문형](../research/evaluations/rtm_repair_memodayscope_text.py) 32쌍을 두 지역과 두 정책 배치에 교차해 256문장을 만들었다. 기존 훈련 및 다섯 시험에서 쓰지 않은 문형과 지명이다. 각 문장과 지역별 역할을 바꾼 문장에 같은 규칙 선택 질문을 붙인다. 날짜는 공개하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayscope_data.py) · [실험 정보](../research/results/rtm-autoresearch-8563-prefix-repair-memodayscope-data.json) · [원본 배열](../research/results/rtm-autoresearch-8563-prefix-repair-memodayscope-data.npz)
+
+### R8564 출처 학습과 별도 날짜 쓰기 고정
+
+[두 단계 학습](../research/evaluations/rtm_repair_memodayscope_layer.py)은 128개 훈련 문장의 정답으로 출처 라벨을 복원한다. 새 시험 주문 32개의 진단 결과와 오류 및 복원 버전만 제공한다. [시간 측정](../research/evaluations/rtm_repair_memodayscope_clock.py)은 같은 문장 인코딩 이후의 네 가지 판단 경로를 비교한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayscope_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8564-prefix-repair-memodayscope-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8564-prefix-repair-memodayscope-extra.npz)
