@@ -16708,6 +16708,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9076-같은-입력에서-과거-연결에-따라-반대-조치가-필요한-기관-쌍을-배치했다)에서 입력과 검증 범위를 확인한다.
 
+## R9077 기억을 쓴 Qwen 블록을 같은 전체 문맥에서 다시 실행했다
+
+[실험 기록](experience-trust-followup.md#r9077-기억을-쓴-qwen-블록을-같은-전체-문맥에서-다시-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R9078 네 가지 직접 보정과 내부 판독을 같은 입력과 관측으로 동결했다
+
+[실험 기록](experience-trust-followup.md#r9078-네-가지-직접-보정과-내부-판독을-같은-입력과-관측으로-동결했다)에서 입력과 검증 범위를 확인한다.
+
+## R9079 같은 질문에 필요한 두 조치를 모두 맞힌 보고가 195건이었고 초기 직접 판독이 220건이었다
+
+[실험 기록](experience-trust-followup.md#r9079-같은-질문에-필요한-두-조치를-모두-맞힌-보고가-195건이었고-초기-직접-판독이-220건이었다)에서 입력과 검증 범위를 확인한다.
+
+## R9080 관계를 바꿔 답이 뒤집히는 경우와 실제로 맞힌 경우를 따로 검산했다
+
+[실험 기록](experience-trust-followup.md#r9080-관계를-바꿔-답이-뒤집히는-경우와-실제로-맞힌-경우를-따로-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## R9081 같은 과거와 같은 상태 화면에서 실제 교체와 표시 오류를 반대로 짝지었다
 
 [실험 기록](experience-trust-followup.md#r9081-같은-과거와-같은-상태-화면에서-실제-교체와-표시-오류를-반대로-짝지었다)에서 입력과 검증 범위를 확인한다.
@@ -16728,22 +16744,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9085-쌍별-무검사-상한과-출처를-선택한-뒤-직접-답하는-방식의-우위를-검산했다)에서 입력과 검증 범위를 확인한다.
 
-## R9077 기억을 쓴 Qwen 블록을 같은 전체 문맥에서 다시 실행했다
-
-[실험 기록](experience-trust-followup.md#r9077-기억을-쓴-qwen-블록을-같은-전체-문맥에서-다시-실행했다)에서 입력과 검증 범위를 확인한다.
-
-## R9078 네 가지 직접 보정과 내부 판독을 같은 입력과 관측으로 동결했다
-
-[실험 기록](experience-trust-followup.md#r9078-네-가지-직접-보정과-내부-판독을-같은-입력과-관측으로-동결했다)에서 입력과 검증 범위를 확인한다.
-
-## R9079 같은 질문에 필요한 두 조치를 모두 맞힌 보고가 195건이었고 초기 직접 판독이 220건이었다
-
-[실험 기록](experience-trust-followup.md#r9079-같은-질문에-필요한-두-조치를-모두-맞힌-보고가-195건이었고-초기-직접-판독이-220건이었다)에서 입력과 검증 범위를 확인한다.
-
-## R9080 관계를 바꿔 답이 뒤집히는 경우와 실제로 맞힌 경우를 따로 검산했다
-
-[실험 기록](experience-trust-followup.md#r9080-관계를-바꿔-답이-뒤집히는-경우와-실제로-맞힌-경우를-따로-검산했다)에서 입력과 검증 범위를 확인한다.
-
 ## R9086 블록 기울기 학습에 쓸 이전 자료와 새 독립 시험 문항을 분리했다
 
 [실험 기록](experience-trust-followup.md#r9086-블록-기울기-학습에-쓸-이전-자료와-새-독립-시험-문항을-분리했다)에서 입력과 검증 범위를 확인한다.
@@ -16751,6 +16751,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R9087 새 중간 코드와 두 기관의 관측 기록을 배치했다
 
 [실험 기록](experience-trust-followup.md#r9087-새-중간-코드와-두-기관의-관측-기록을-배치했다)에서 입력과 검증 범위를 확인한다.
+
+## R9088 18번째 블록 안에서 실제 기울기를 측정하고 학습과 시험을 분리했다
+
+[실험 기록](experience-trust-followup.md#r9088-18번째-블록-안에서-실제-기울기를-측정하고-학습과-시험을-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R9089 학습한 두 보정 계수를 재구성하고 오염 전후 판독을 동결했다
+
+[실험 기록](experience-trust-followup.md#r9089-학습한-두-보정-계수를-재구성하고-오염-전후-판독을-동결했다)에서 입력과 검증 범위를 확인한다.
+
+## R9090 동결 모델의 도함수로 갱신한 뒤 새 문항에서 정답이 늘지 않았다
+
+[실험 기록](experience-trust-followup.md#r9090-동결-모델의-도함수로-갱신한-뒤-새-문항에서-정답이-늘지-않았다)에서 입력과 검증 범위를 확인한다.
+
+## R9091 두 회귀식과 실제 도함수 및 판독을 검산하고 이번 갱신을 채택하지 않았다
+
+[실험 기록](experience-trust-followup.md#r9091-두-회귀식과-실제-도함수-및-판독을-검산하고-이번-갱신을-채택하지-않았다)에서 입력과 검증 범위를 확인한다.
 
 ## R9092 그룹 하나당 한 곳을 볼 때 함께 바뀐 환경과 독립 환경이 같게 보이도록 고정했다
 
@@ -16772,22 +16788,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9096-동적-계획과-실제-조회-순서를-정수-연산으로-다시-확인했다)에서 입력과 검증 범위를 확인한다.
 
-## R9088 18번째 블록 안에서 실제 기울기를 측정하고 학습과 시험을 분리했다
-
-[실험 기록](experience-trust-followup.md#r9088-18번째-블록-안에서-실제-기울기를-측정하고-학습과-시험을-분리했다)에서 입력과 검증 범위를 확인한다.
-
-## R9089 학습한 두 보정 계수를 재구성하고 오염 전후 판독을 동결했다
-
-[실험 기록](experience-trust-followup.md#r9089-학습한-두-보정-계수를-재구성하고-오염-전후-판독을-동결했다)에서 입력과 검증 범위를 확인한다.
-
-## R9090 동결 모델의 도함수로 갱신한 뒤 새 문항에서 정답이 늘지 않았다
-
-[실험 기록](experience-trust-followup.md#r9090-동결-모델의-도함수로-갱신한-뒤-새-문항에서-정답이-늘지-않았다)에서 입력과 검증 범위를 확인한다.
-
-## R9091 두 회귀식과 실제 도함수 및 판독을 검산하고 이번 갱신을 채택하지 않았다
-
-[실험 기록](experience-trust-followup.md#r9091-두-회귀식과-실제-도함수-및-판독을-검산하고-이번-갱신을-채택하지-않았다)에서 입력과 검증 범위를 확인한다.
-
 ## R9097 두 배 쓰기에 사용할 새 조합과 동호회 보고를 고정했다
 
 [실험 기록](experience-trust-followup.md#r9097-두-배-쓰기에-사용할-새-조합과-동호회-보고를-고정했다)에서 입력과 검증 범위를 확인한다.
@@ -16804,9 +16804,25 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9100-신호만-두-배로-했는지-계수를-검산하고-직접-보정도-동결했다)에서 입력과 검증 범위를 확인한다.
 
+## R9101 두 배 쓰기로 두 기관 모두 맞힌 보고는 10건 늘었고 전체 정답은 1건 늘었다
+
+[실험 기록](experience-trust-followup.md#r9101-두-배-쓰기로-두-기관-모두-맞힌-보고는-10건-늘었고-전체-정답은-1건-늘었다)에서 입력과 검증 범위를 확인한다.
+
+## R9102 관계 방향을 더 자주 따랐지만 두 기관이 함께 틀린 보고도 늘었다
+
+[실험 기록](experience-trust-followup.md#r9102-관계-방향을-더-자주-따랐지만-두-기관이-함께-틀린-보고도-늘었다)에서 입력과 검증 범위를 확인한다.
+
 ## R9103 조회한 답을 고정하고 판단 규칙만 아홉 번씩 다시 실행했다
 
 [실험 기록](experience-trust-followup.md#r9103-조회한-답을-고정하고-판단-규칙만-아홉-번씩-다시-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R9104 가능한 검사 경로를 모두 더하자 한 차례 재확인의 기대 손실은 최적 계획보다 0.083개 많았다
+
+[실험 기록](experience-trust-followup.md#r9104-가능한-검사-경로를-모두-더하자-한-차례-재확인의-기대-손실은-최적-계획보다-0083개-많았다)에서 입력과 검증 범위를 확인한다.
+
+## R9105 현재 확률 모형에서 기대 오분류 두 개를 더 줄이려던 목표의 한계를 검산했다
+
+[실험 기록](experience-trust-followup.md#r9105-현재-확률-모형에서-기대-오분류-두-개를-더-줄이려던-목표의-한계를-검산했다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -21280,31 +21296,35 @@ python research/evaluations/rtm_repair_memodayproofbudget_score.py
 python research/evaluations/rtm_repair_memodayproofbudget_verify.py
 python research/evaluations/rtm_repair_memodaytenantflip_data.py
 python research/evaluations/rtm_repair_memodaytenantflip_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaytenantflip_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYTENANTFLIP_QWEN_OUT"
+python research/evaluations/rtm_repair_memodaytenantflip_policy.py
+python research/evaluations/rtm_repair_memodaytenantflip_score.py
+python research/evaluations/rtm_repair_memodaytenantflip_verify.py
 python research/evaluations/rtm_repair_memodaydispatch_data.py
 python research/evaluations/rtm_repair_memodaydispatch_fit.py
 python research/evaluations/rtm_repair_memodaydispatch_policy.py
 python research/evaluations/rtm_repair_memodaydispatch_score.py
 python research/evaluations/rtm_repair_memodaydispatch_verify.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaytenantflip_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYTENANTFLIP_QWEN_OUT"
-python research/evaluations/rtm_repair_memodaytenantflip_policy.py
-python research/evaluations/rtm_repair_memodaytenantflip_score.py
-python research/evaluations/rtm_repair_memodaytenantflip_verify.py
 python research/evaluations/rtm_repair_memodaygradwrite_data.py
 python research/evaluations/rtm_repair_memodaygradwrite_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaygradwrite_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYGRADWRITE_QWEN_OUT"
+python research/evaluations/rtm_repair_memodaygradwrite_policy.py
+python research/evaluations/rtm_repair_memodaygradwrite_score.py
+python research/evaluations/rtm_repair_memodaygradwrite_verify.py
 python research/evaluations/rtm_repair_memodaydoublecheck_data.py
 python research/evaluations/rtm_repair_memodaydoublecheck_fit.py
 python research/evaluations/rtm_repair_memodaydoublecheck_policy.py
 python research/evaluations/rtm_repair_memodaydoublecheck_score.py
 python research/evaluations/rtm_repair_memodaydoublecheck_verify.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaygradwrite_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYGRADWRITE_QWEN_OUT"
-python research/evaluations/rtm_repair_memodaygradwrite_policy.py
-python research/evaluations/rtm_repair_memodaygradwrite_score.py
-python research/evaluations/rtm_repair_memodaygradwrite_verify.py
 python research/evaluations/rtm_repair_memodaystrengthen_data.py
 python research/evaluations/rtm_repair_memodaystrengthen_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaystrengthen_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYSTRENGTHEN_QWEN_OUT"
 python research/evaluations/rtm_repair_memodaystrengthen_policy.py
+python research/evaluations/rtm_repair_memodaystrengthen_score.py
+python research/evaluations/rtm_repair_memodaystrengthen_verify.py
 # OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_memodaycheckcost_measure.py
+python research/evaluations/rtm_repair_memodaycheckcost_score.py
+python research/evaluations/rtm_repair_memodaycheckcost_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

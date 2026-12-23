@@ -16,9 +16,7 @@ def outcomes(table, arm):
     for bits in product((0, 1), repeat=8):
         seq = iter(bits)
         result, events = inspect(past, groups, table, lambda _i, s=seq: next(s), arm)
-        if len({i for i, _ in events}) != 8 or any(
-            result[i] != v for i, v in events
-        ):
+        if len({i for i, _ in events}) != 8 or any(result[i] != v for i, v in events):
             raise ValueError("Checked sites must be distinct and corrected")
         changes = sum(bits)
         wrong_if_unchanged = int(result.sum()) - changes

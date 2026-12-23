@@ -64609,6 +64609,30 @@ R9068의 보고 자체가 긍정과 부정을 알려 주던 문제를 바꾼다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9076-prefix-repair-memodaytenantflip-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9076-prefix-repair-memodaytenantflip-extra.npz)
 
+### R9077 기억을 쓴 Qwen 블록을 같은 전체 문맥에서 다시 실행했다
+
+기본 판독을 포함한 공통 처리에는 121.99초가 들었다. 최초 묶음의 두 기관·두 쓰기 경로에서 블록 재실행과 전체 실행은 일치했다. 기관별 개별 기록 및 결합한 방향 배열의 내용은 6,656바이트다. 투영 가중치와 모델 메모리는 별도다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_run.py) · [실험 정보](../research/results/rtm-autoresearch-9077-prefix-repair-memodaytenantflip-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9077-prefix-repair-memodaytenantflip-qwen.npz)
+
+### R9078 네 가지 직접 보정과 내부 판독을 같은 입력과 관측으로 동결했다
+
+정상과 외부 정정 이후 일곱 경로의 모든 점수가 같았다. 기관 키를 주지 않은 일반 질문 24개의 최고 토큰과 로그 확률 분포도 같았다. 등록된 업무의 오작동이 일반 질의에 미치는 영향은 별도 문제다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9078-prefix-repair-memodaytenantflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9078-prefix-repair-memodaytenantflip-policy.npz)
+
+### R9079 같은 질문에 필요한 두 조치를 모두 맞힌 보고가 195건이었고 초기 직접 판독이 220건이었다
+
+내부 쓰기는 512건 중 435건, 단순 내부는 371건, 쓰기 제거는 256건이었다. 블록 전부터 직접 계산하는 방식은 440건이다. 가장 강한 직접 방식 대비 내부 차이는 −5건 [−21, 9]으로 고유 우위에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_score.py) · [실험 정보](../research/results/rtm-autoresearch-9079-prefix-repair-memodaytenantflip-score.json) · [원본 배열](../research/results/rtm-autoresearch-9079-prefix-repair-memodaytenantflip-score.npz)
+
+### R9080 관계를 바꿔 답이 뒤집히는 경우와 실제로 맞힌 경우를 따로 검산했다
+
+내부 방식의 답이 기관 간 달랐던 보고 211건에서 195건은 둘 다 맞고 16건은 둘 다 틀렸다. 오염 시 전체 정답은 253건으로 하락했으며 원래 관측을 넣으면 모든 점수와 435건이 복원됐다. 주 예측은 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9080-prefix-repair-memodaytenantflip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9080-prefix-repair-memodaytenantflip-verify.npz)
+
 ### R9081∼9085 사전 등록 · 과거에 함께 변한 업무끼리 출처 검사를 공유해도 될까
 
 새 한영 Qwen 시험과 병행해 R8936∼8938의 Qwen·Gemma에서 실제 측정한 여섯 내부 신뢰 설정을 재사용한다. 두 출처의 답이 다른 128건에서는 올바른 출처를 바꾸면 정답도 바뀐다. 같은 답을 주는 128건은 음성 대조다. 이전 문장을 새로운 모델 표본으로 세지 않는다.
@@ -64659,30 +64683,6 @@ R9075의 표준화 벡터 z에 상수 10을 붙인다. 쓰기 크기의 보정 �
 
 주 예측은 정상 단계 512건에서 갱신한 내부 경로가 초기 내부보다 8건 이상 더 맞히고 차이의 양측 95% 구간 하한이 양수이며 기관별 두 답 모두 맞는 보고 수가 줄지 않는 것이다. 내부 고유 우위는 쓰기 제거와 다섯 후단·직접 방식 각각에 대해 같은 8건과 구간 하한 기준을 요구한다. 복원 점수가 모두 같고 도함수 검산도 통과해야 한다. 909005로 정책 32개를 4,096회 짝 재표집한다. 학습의 추가 시간과 계수 저장량은 초기 모델 로딩, 공통 인코딩과 분리해 보고한다. 실행에서 사용한 같은 시간 내에 직접 방식이 추가 학습을 수행한 경우까지 포괄하지 않는다.
 
-### R9077 기억을 쓴 Qwen 블록을 같은 전체 문맥에서 다시 실행했다
-
-기본 판독을 포함한 공통 처리에는 121.99초가 들었다. 최초 묶음의 두 기관·두 쓰기 경로에서 블록 재실행과 전체 실행은 일치했다. 기관별 개별 기록 및 결합한 방향 배열의 내용은 6,656바이트다. 투영 가중치와 모델 메모리는 별도다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_run.py) · [실험 정보](../research/results/rtm-autoresearch-9077-prefix-repair-memodaytenantflip-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9077-prefix-repair-memodaytenantflip-qwen.npz)
-
-### R9078 네 가지 직접 보정과 내부 판독을 같은 입력과 관측으로 동결했다
-
-정상과 외부 정정 이후 일곱 경로의 모든 점수가 같았다. 기관 키를 주지 않은 일반 질문 24개의 최고 토큰과 로그 확률 분포도 같았다. 등록된 업무의 오작동이 일반 질의에 미치는 영향은 별도 문제다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9078-prefix-repair-memodaytenantflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9078-prefix-repair-memodaytenantflip-policy.npz)
-
-### R9079 같은 질문에 필요한 두 조치를 모두 맞힌 보고가 195건이었고 초기 직접 판독이 220건이었다
-
-내부 쓰기는 512건 중 435건, 단순 내부는 371건, 쓰기 제거는 256건이었다. 블록 전부터 직접 계산하는 방식은 440건이다. 가장 강한 직접 방식 대비 내부 차이는 −5건 [−21, 9]으로 고유 우위에 미달했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_score.py) · [실험 정보](../research/results/rtm-autoresearch-9079-prefix-repair-memodaytenantflip-score.json) · [원본 배열](../research/results/rtm-autoresearch-9079-prefix-repair-memodaytenantflip-score.npz)
-
-### R9080 관계를 바꿔 답이 뒤집히는 경우와 실제로 맞힌 경우를 따로 검산했다
-
-내부 방식의 답이 기관 간 달랐던 보고 211건에서 195건은 둘 다 맞고 16건은 둘 다 틀렸다. 오염 시 전체 정답은 253건으로 하락했으며 원래 관측을 넣으면 모든 점수와 435건이 복원됐다. 주 예측은 통과했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9080-prefix-repair-memodaytenantflip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9080-prefix-repair-memodaytenantflip-verify.npz)
-
 ### R9086 블록 기울기 학습에 쓸 이전 자료와 새 독립 시험 문항을 분리했다
 
 학습은 방송국·보호소에서만 수행한다. 새 퇴비 수거·극단 정책의 질문과 보고를 이전 열 자료와 대조하고 원문을 다시 읽어 입력 배열이 일치하는지 확인했다.
@@ -64694,6 +64694,30 @@ R9075의 표준화 벡터 z에 상수 10을 붙인다. 쓰기 크기의 보정 �
 두 기관에서 보고를 같은 코드로 바꿔도 마지막 조치는 서로 반대가 된다. 새 코드와 대응 관계를 무작위 배치하고 16개 정책에서 둘째 대응을 뒤집었다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9087-prefix-repair-memodaygradwrite-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9087-prefix-repair-memodaygradwrite-extra.npz)
+
+### R9088 18번째 블록 안에서 실제 기울기를 측정하고 학습과 시험을 분리했다
+
+첫 묶음 양방향 16개 도함수의 중앙차분과 자동미분 차이는 최대 0.000269였다. 지정한 0.02 이내다. 추가 학습 계산 중 내부 분기와 역전파에는 30.28초가 걸렸다. 보정 계수는 각 방법에서 32,800바이트다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-9088-prefix-repair-memodaygradwrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9088-prefix-repair-memodaygradwrite-qwen.npz)
+
+### R9089 학습한 두 보정 계수를 재구성하고 오염 전후 판독을 동결했다
+
+직접 보정은 같은 초기값과 정규화 조건으로 따로 학습했다. 내부용 보정을 그대로 판독 후 적용하는 대조도 포함했다. 같은 문장에서 두 방향을 모델로 실행하고 이전 기록과 정정된 기록을 사용한 예측 점수 복원을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9089-prefix-repair-memodaygradwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9089-prefix-repair-memodaygradwrite-policy.npz)
+
+### R9090 동결 모델의 도함수로 갱신한 뒤 새 문항에서 정답이 늘지 않았다
+
+512건 중 초기 내부 429건, 갱신 내부 420건, 같은 보정의 후단 424건, 별도 학습 후단 423건, 블록 전 직접 계산 436건이었다. 초기 대비 차이 구간은 [−21, 4]였고 양쪽 기관을 모두 맞힌 보고 수도 201건에서 195건으로 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-9090-prefix-repair-memodaygradwrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-9090-prefix-repair-memodaygradwrite-score.npz)
+
+### R9091 두 회귀식과 실제 도함수 및 판독을 검산하고 이번 갱신을 채택하지 않았다
+
+언어별 정규방정식의 상대 잔차는 최대 1.16×10⁻¹³ 이하였다. 갱신 내부는 영어 229건, 한국어 191건을 맞혔다. 실제 미분을 사용해도 독립 표본에서의 개선 및 내부 고유 우위 기준은 모두 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9091-prefix-repair-memodaygradwrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9091-prefix-repair-memodaygradwrite-verify.npz)
 
 ### R9092∼9096 사전 등록 · 드문 변화가 보이면 한 곳을 더 확인할까
 
@@ -64737,30 +64761,6 @@ R9084에서는 실제 담당이 바뀔 사전 확률이 절반이라, 무관한 
 
 [계산 코드](../research/evaluations/rtm_repair_memodaydoublecheck_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9096-prefix-repair-memodaydoublecheck-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9096-prefix-repair-memodaydoublecheck-verify.npz)
 
-### R9088 18번째 블록 안에서 실제 기울기를 측정하고 학습과 시험을 분리했다
-
-첫 묶음 양방향 16개 도함수의 중앙차분과 자동미분 차이는 최대 0.000269였다. 지정한 0.02 이내다. 추가 학습 계산 중 내부 분기와 역전파에는 30.28초가 걸렸다. 보정 계수는 각 방법에서 32,800바이트다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_run.py) · [실험 정보](../research/results/rtm-autoresearch-9088-prefix-repair-memodaygradwrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9088-prefix-repair-memodaygradwrite-qwen.npz)
-
-### R9089 학습한 두 보정 계수를 재구성하고 오염 전후 판독을 동결했다
-
-직접 보정은 같은 초기값과 정규화 조건으로 따로 학습했다. 내부용 보정을 그대로 판독 후 적용하는 대조도 포함했다. 같은 문장에서 두 방향을 모델로 실행하고 이전 기록과 정정된 기록을 사용한 예측 점수 복원을 확인했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9089-prefix-repair-memodaygradwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9089-prefix-repair-memodaygradwrite-policy.npz)
-
-### R9090 동결 모델의 도함수로 갱신한 뒤 새 문항에서 정답이 늘지 않았다
-
-512건 중 초기 내부 429건, 갱신 내부 420건, 같은 보정의 후단 424건, 별도 학습 후단 423건, 블록 전 직접 계산 436건이었다. 초기 대비 차이 구간은 [−21, 4]였고 양쪽 기관을 모두 맞힌 보고 수도 201건에서 195건으로 줄었다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-9090-prefix-repair-memodaygradwrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-9090-prefix-repair-memodaygradwrite-score.npz)
-
-### R9091 두 회귀식과 실제 도함수 및 판독을 검산하고 이번 갱신을 채택하지 않았다
-
-언어별 정규방정식의 상대 잔차는 최대 1.16×10⁻¹³ 이하였다. 갱신 내부는 영어 229건, 한국어 191건을 맞혔다. 실제 미분을 사용해도 독립 표본에서의 개선 및 내부 고유 우위 기준은 모두 미달이다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9091-prefix-repair-memodaygradwrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9091-prefix-repair-memodaygradwrite-verify.npz)
-
 ### R9097∼9102 사전 등록 · 회귀 갱신을 폐기하고 관계 신호만 두 배로 쓰기
 
 R9090에서 동결 블록의 도함수를 따른 갱신은 한 차례 독립 시험에서 정답 수가 낮아 채택하지 않는다. 새 32개 정책은 취미 양봉 조합의 방문·대여와 모형 철도 동호회의 이용 규칙이다. 문항 형태와 기관별 반대 조치·오염·정정은 R9086과 같고 난수는 909701과 909702다. 이전 11개 자료와 같은 문장을 제외한다. 학습된 계수는 R9075에서 동결한 것만 사용한다. 이번 시험에서는 모델과 어댑터의 계수를 새로 학습하지 않는다.
@@ -64768,14 +64768,6 @@ R9090에서 동결 블록의 도함수를 따른 갱신은 한 차례 독립 시
 입력에서 예측한 긍정 점수 f와 근사 기준점 b 중 관계 방향 s를 받는 f만 두 배로 한다. 초기 쓰기는 (s f − b)u, 후보는 (2s f − b)u이다. 확대를 위해 보정 특성에 동결된 f의 계수와 절편만 한 번 더 사용한다. Qwen 18번째 블록에서 두 방향 모두 실행한다. 비교는 초기 내부, 쓰기 제거, 후단 a+2s f−b, 후단 a+s f−b, 직접 s f, s a, s(a+f)/2다. 정확히 같은 배치의 수치 계산을 공유하며 오염과 정정은 해당 두 방향의 실측 판독으로 재생한다.
 
 주 예측은 정상 512건에서 두 기관 모두 맞히는 보고가 256건 중 초기보다 8건 이상 늘고 전체 정답은 4건 넘게 줄지 않으며 모든 점수가 정정 후 복원되는 것이다. 정확도 개선은 초기 대비 8건 이상 우위와 정책 단위 양측 95% 짝 구간 하한 양수, 고유 우위는 제거와 다섯 직접 방식 각각에 같은 조건을 요구한다. 난수 910105로 32개 정책을 4,096회 짝 재표집한다. |f|<0.25인 보고와 나머지에서 두 기관의 답이 같아지는 횟수, 둘 다 오답인 횟수 및 직접 s f와 달라진 답 수를 분리한다. f가 작을 때 실패가 많더라도 그것만으로 인과를 단정하지 않는다. 일반 요청은 R9088의 기관 없는 경로 항등 검사를 재사용한다.
-
-### R9103∼9105 사전 등록 · 8회 검사에서 남은 개선 여지와 판단 시간
-
-R9095의 오분류 차이가 목표에 미달한 이유를 추가로 분석한다. R9093의 적응형 계획, 항상 공유, 개별 수정, 한 번만 확인하는 정책은 그대로 둔다. 한 정책당 8개 이진 응답의 가능한 순서 256가지를 모두 실행한다. 현재 그룹이 함께 변할 때는 같은 그룹의 모든 응답이 같을 때만 가능한 경로로 보고 첫 응답 확률만 곱한다. 독립일 때는 각 응답 확률을 곱한다. 확인하지 않은 곳의 조건부 기대 오류를 더한다. 변경 확률 1/4, 1/8, 3/8에서 두 원인을 절반씩 혼합한 정확한 기대값을 구하며 적응 정책은 1/4 가정에 맞춘 그대로다.
-
-주 예측은 변경률 1/4에서 최적 적응 정책이 항상 공유보다 줄이는 기대 오분류가 2개 미만이고, 최초 변화 한 번 재확인보다 줄이는 기대 오분류도 0.5개 미만인 것이다. 충분한 표본으로 확인할 수 있는 모집단 차이와 유한 표본에서의 차이를 구분한다. 확률 합과 닫힌 식, 독립 정수 재귀와의 일치를 요구한다. R9095의 기존 결과나 판정은 바꾸지 않는다.
-
-Qwen 종료 후 맥 CPU에서 R9094의 1,536개 상황과 네 정책을 재실행한다. 이미 받은 응답의 주소·입력·결과를 보관하고 같은 선택·판정을 재현하는지 대조한다. 조회는 저장된 비트 반환으로 대체한다. 예열 한 번 뒤 난수 910301로 9회 실행 순서를 바꾼다. 정책별 CPU 및 경과 시간, 최초 동적 계획 생성 시간을 보고한다. 단순 재확인의 처리 CPU 시간이 적응형보다 20% 이상 작고 경과 시간도 작을지 별도 판정한다. 전체 모델과 데이터베이스 실행 시간은 제외한다.
 
 ### R9097 두 배 쓰기에 사용할 새 조합과 동호회 보고를 고정했다
 
@@ -64801,8 +64793,40 @@ Qwen 종료 후 맥 CPU에서 R9094의 1,536개 상황과 네 정책을 재실�
 
 [계산 코드](../research/evaluations/rtm_repair_memodaystrengthen_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9100-prefix-repair-memodaystrengthen-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9100-prefix-repair-memodaystrengthen-policy.npz)
 
+### R9101 두 배 쓰기로 두 기관 모두 맞힌 보고는 10건 늘었고 전체 정답은 1건 늘었다
+
+새 양봉 조합·모형 철도 512건에서 기본 내부 428건, 확대 429건, 직접 s f 434건, 쓰기 제거 256건이었다. 확대는 두 기관 모두 맞힌 보고를 192건에서 202건으로 늘렸다. 절반 오염에서 253건으로 하락하고 정정 후 429건으로 돌아왔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystrengthen_score.py) · [실험 정보](../research/results/rtm-autoresearch-9101-prefix-repair-memodaystrengthen-score.json) · [원본 배열](../research/results/rtm-autoresearch-9101-prefix-repair-memodaystrengthen-score.npz)
+
+### R9102 관계 방향을 더 자주 따랐지만 두 기관이 함께 틀린 보고도 늘었다
+
+신호가 약한 47건에서 같은 조치가 30건에서 22건으로 줄고 둘 다 오답은 9건에서 13건으로 늘었다. 다른 209건에서는 각각 14건에서 3건으로, 11건에서 16건으로 변했다. 동시 정답과 복원 기준은 통과했고 전체 정답 차이는 기본 대비 +1건 [−6, 8], s f 대비 −5건 [−14, 4]로 정확도와 고유 우위 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystrengthen_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9102-prefix-repair-memodaystrengthen-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9102-prefix-repair-memodaystrengthen-verify.npz)
+
+### R9103∼9105 사전 등록 · 8회 검사에서 남은 개선 여지와 판단 시간
+
+R9095의 오분류 차이가 목표에 미달한 이유를 추가로 분석한다. R9093의 적응형 계획, 항상 공유, 개별 수정, 한 번만 확인하는 정책은 그대로 둔다. 한 정책당 8개 이진 응답의 가능한 순서 256가지를 모두 실행한다. 현재 그룹이 함께 변할 때는 같은 그룹의 모든 응답이 같을 때만 가능한 경로로 보고 첫 응답 확률만 곱한다. 독립일 때는 각 응답 확률을 곱한다. 확인하지 않은 곳의 조건부 기대 오류를 더한다. 변경 확률 1/4, 1/8, 3/8에서 두 원인을 절반씩 혼합한 정확한 기대값을 구하며 적응 정책은 1/4 가정에 맞춘 그대로다.
+
+주 예측은 변경률 1/4에서 최적 적응 정책이 항상 공유보다 줄이는 기대 오분류가 2개 미만이고, 최초 변화 한 번 재확인보다 줄이는 기대 오분류도 0.5개 미만인 것이다. 충분한 표본으로 확인할 수 있는 모집단 차이와 유한 표본에서의 차이를 구분한다. 확률 합과 닫힌 식, 독립 정수 재귀와의 일치를 요구한다. R9095의 기존 결과나 판정은 바꾸지 않는다.
+
+Qwen 종료 후 맥 CPU에서 R9094의 1,536개 상황과 네 정책을 재실행한다. 이미 받은 응답의 주소·입력·결과를 보관하고 같은 선택·판정을 재현하는지 대조한다. 조회는 저장된 비트 반환으로 대체한다. 예열 한 번 뒤 난수 910301로 9회 실행 순서를 바꾼다. 정책별 CPU 및 경과 시간, 최초 동적 계획 생성 시간을 보고한다. 단순 재확인의 처리 CPU 시간이 적응형보다 20% 이상 작고 경과 시간도 작을지 별도 판정한다. 전체 모델과 데이터베이스 실행 시간은 제외한다.
+
 ### R9103 조회한 답을 고정하고 판단 규칙만 아홉 번씩 다시 실행했다
 
 1,536개 상황에서 검사 대상·응답·최종 결정이 원본과 모두 같았다. SQL과 모델 실행은 빼고 네 가지 규칙의 CPU와 경과 시간을 측정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycheckcost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9103-prefix-repair-memodaycheckcost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9103-prefix-repair-memodaycheckcost-measure.npz)
+
+### R9104 가능한 검사 경로를 모두 더하자 한 차례 재확인의 기대 손실은 최적 계획보다 0.083개 많았다
+
+변경률 25%에서 64곳의 기대 오분류는 적응형 8.61185개, 항상 공유 10.5개, 개별 수정 14개, 한 차례 재확인 8.69478개다. 1,536개 상황에 걸린 중앙 경과 시간은 순서대로 41.91, 39.68, 34.68, 37.58ms다. 재확인 정책의 CPU 시간 절약은 10.35%로 사전 기준 20%에 못 미쳤다. 도구 실행과 모델은 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycheckcost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9104-prefix-repair-memodaycheckcost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9104-prefix-repair-memodaycheckcost-score.npz)
+
+### R9105 현재 확률 모형에서 기대 오분류 두 개를 더 줄이려던 목표의 한계를 검산했다
+
+독립적인 정수 재귀로 구한 최솟값은 1128773/131072다. 무조건 공유 대비 최대 개선은 1.88815개다. 변경률 25%, 공동·독립 변화가 절반씩, 8회 조회와 주어진 관측만 허용한 경우에 한정된다. 변경률 37.5%에서는 25%에 맞춘 계획의 기대 오분류가 재확인 방식보다 0.239개 많았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycheckcost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9105-prefix-repair-memodaycheckcost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9105-prefix-repair-memodaycheckcost-verify.npz)
