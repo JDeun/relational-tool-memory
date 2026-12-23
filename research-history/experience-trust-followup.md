@@ -63148,3 +63148,27 @@ Qwen 종료 후 같은 장치와 같은 순서표에서 별도로 실행했다. 
 기존 판정 경계를 적용했다. 필터에서 내부 복사·명시·쓰기 제거를 구별했고 두 출처 지시와 반전·복원 뒤 판정을 모두 봉인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayvalve_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8898-prefix-repair-memodayvalve-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8898-prefix-repair-memodayvalve-policy.npz)
+
+### R8899 출처 지시는 모두 복원했지만 비용 기준에 미달했다
+
+두 모델 모두 캐시에서 지시를 128/128 읽었다. 충돌 시 양방향 정답은 기존 내부 대비 Qwen 14→31건, Gemma 6→19건으로 늘었다. 관측한 선택으로 채점한 실제 정답은 152→153건, 134→127건이었다. 직접과 필터 내부에서 초당 정답 수는 Qwen 9.64와 7.28, Gemma 6.87과 5.69였다. 두 모델 모두 고유 이득과 비용 우위 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalve_score.py) · [실험 정보](../research/results/rtm-autoresearch-8899-prefix-repair-memodayvalve-score.json) · [원본 배열](../research/results/rtm-autoresearch-8899-prefix-repair-memodayvalve-score.npz)
+
+### R8900 저장 위치와 실제 요청 판정을 별도로 검산했다
+
+저장된 값으로 복원한 코사인과 원본 차이의 최댓값은 두 모델 모두 0이었다. 각 모델의 다섯 경로 각각에서 실측 256건과 진단의 판정 차이는 0건이었다. 반전과 복원 재현·산수 보존 기준은 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalve_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8900-prefix-repair-memodayvalve-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8900-prefix-repair-memodayvalve-verify.npz)
+
+### R8902 출처가 맞는 비율만으로 필터 이득을 보장하지 못했다
+
+정확히 48개 출처가 맞을 때 균등 배치에서 기존 내부 대비 필터의 기댓값은 Qwen −1.25건, Gemma −5.25건이었다. 기존 이력 확률로 필터를 선택하면 각각 151건과 132건이었다. 항상 켜거나 끄는 방법과 같은 개수만 무작위로 켜는 방법을 모두 이기지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalvebound_score.py) · [실험 정보](../research/results/rtm-autoresearch-8902-prefix-repair-memodayvalvebound-score.json) · [원본 배열](../research/results/rtm-autoresearch-8902-prefix-repair-memodayvalvebound-score.npz)
+
+### R8903 오류 위치에 따른 양끝을 독립 계산했다
+
+동적 계획법을 사용해 정답 출처 수 0∼64의 극값과 평균을 대조했다. 기존 내부 대비 최소 한 건을 더 맞히는 최악 배치 경계는 Qwen 64개였다. Gemma에서는 전부 맞혀도 이 조건을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayvalvebound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8903-prefix-repair-memodayvalvebound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8903-prefix-repair-memodayvalvebound-verify.npz)
