@@ -26,7 +26,7 @@ def _last(first, sites, random_rank, old, recent, masks):
     return last
 
 
-def check(bank, raw):
+def check(bank, raw, seed=935701):
     """Verify the schedule, observation budget, replacements and final routing."""
     episodes = _array(bank, "episodes", (128, 32, 32), np.int8)
     totals = _array(bank, "totals", (128, 2, 32), np.int64)
@@ -48,9 +48,9 @@ def check(bank, raw):
     for clock in ("wall", "cpu"):
         if (_array(raw, clock, shape, np.int64) <= 0).any():
             raise ValueError(f"Invalid {clock} timing")
-    rng = np.random.default_rng(935701)
-    eq(damage, np.random.default_rng(935702).integers(8, size=128))
-    eq(random, np.random.default_rng(935703).integers(7, size=128))
+    rng = np.random.default_rng(seed)
+    eq(damage, np.random.default_rng(seed + 1).integers(8, size=128))
+    eq(random, np.random.default_rng(seed + 2).integers(7, size=128))
 
     institution = np.arange(32) < 16
     condition = np.arange(3)[None, :, None]

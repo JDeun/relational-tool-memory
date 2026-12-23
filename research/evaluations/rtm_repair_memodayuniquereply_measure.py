@@ -59,12 +59,12 @@ def decide(conn, route, total, tie, masks, method, alternate):
     )
 
 
-def measure(bank):
+def measure(bank, seed=935701):
     shape = (128, 6, 3, 4)
-    rng = np.random.default_rng(935701)
+    rng = np.random.default_rng(seed)
     run_order = np.stack([rng.permutation(72) for _ in range(128)])
-    bad = np.random.default_rng(935702).integers(8, size=128)
-    random = np.random.default_rng(935703).integers(7, size=128)
+    bad = np.random.default_rng(seed + 1).integers(8, size=128)
+    random = np.random.default_rng(seed + 2).integers(7, size=128)
     centered = bank["episodes"] - bank["episodes"].mean(2, keepdims=True)
     axis = np.linalg.svd(centered, full_matrices=False)[2][:, 0]
     group = (axis > 0) == (axis[:, :1] > 0)
