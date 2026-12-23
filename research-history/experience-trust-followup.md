@@ -62074,3 +62074,21 @@ R8760에서는 오류율을 알고 있었다. 이번에는 48개 독립 흐름�
 조회할 항목을 고른 다음에만 해당 SQLite 응답을 읽었다. 재확인 후 새 답을 사용한 경우와 신뢰도를 측정하기 위해 조회만 한 경우를 분리했다. 과거 판단을 바꾸는 방식으로 뒤늦게 받은 정답을 사용하지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayadaptive_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8771-prefix-repair-memodayadaptive-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8771-prefix-repair-memodayadaptive-policy.npz)
+
+### R8772 늦게 도착한 확정 출처와 비공개 조회 결과 대조
+
+전체 선택을 고정한 후 모든 예약에서 정답과 실제 조회한 응답을 따로 복원했다. 각 조회에서 두 도구의 번호는 서로 달랐다. 조회하지 않은 결과는 이 단계에서만 공개했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayadaptive_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8772-prefix-repair-memodayadaptive-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8772-prefix-repair-memodayadaptive-observe.npz)
+
+### R8773 탐색용 재확인의 비용과 적응 효과
+
+최근 16묶음 추정과 최소 한 번의 탐색은 49,152건 중 37,872건을 맞혔다. 고정 우선 확인 대비 281건 증가했고 조회는 18,432회에서 14,115회로 줄었다. 정확도 차이는 +0.57%p이고 흐름별 재표집 구간은 +0.32∼+0.82%p다. 조회당 정답 0.1건의 비용 문턱을 더한 후보의 순효용은 48.7건 낮아 개선 기준을 통과하지 못했다. 공통 관측 단계의 합성 시험이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayadaptive_score.py) · [실험 정보](../research/results/rtm-autoresearch-8773-prefix-repair-memodayadaptive-score.json) · [원본 배열](../research/results/rtm-autoresearch-8773-prefix-repair-memodayadaptive-score.npz)
+
+### R8774 결정 344064건과 개입 83482회의 시점 검산
+
+누적합으로 각 시점에 확인 가능한 자료를 재구성하고 정수 비교와 독립 순위 계산으로 확인했다. 재표집 추정과 28개 회복 구간도 일치했다. 신뢰 탐색 기준은 통과했고 비용 문턱 가설은 기각했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayadaptive_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8774-prefix-repair-memodayadaptive-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8774-prefix-repair-memodayadaptive-verify.npz)
