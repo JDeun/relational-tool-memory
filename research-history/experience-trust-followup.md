@@ -67583,3 +67583,35 @@ R9428에서 내부 방법은 최초 준비의 임시 배열로 인해 추가 최
 - R9426과 R9427의 공통 자료, 512∼131,072건 이력과 수정·철회, 두 백본 FP32를 유지한다. 여덟 방법은 기존 교차항 보관, 임시 배열을 줄인 256·128·64행 내부 준비, 직접 x, 기존 직접 z와 128·64행 직접 z다. 캐시 상한은 기존과 같고 읽기 코드는 같은 부모 구현을 사용한다. 기본 후보는 내부 128행이며 256·64행은 탐색이다. 두 모델 출력을 고정한 후 채점한다.
 - GB10 한 장에서 세 번 예열하고 24회 반복한다. 시드 944501로 매 회차의 세 길이와 여덟 방식 순서를 섞는다. 타이머에는 원본 검증·복사, 최초 준비, 정정·철회, CPU 신뢰도 산출, 장치 전달과 512행 상태 및 점수 생성, CUDA 동기화를 포함한다. 세션 직전 대비 추가 최고 CUDA 할당, 보관 바이트, 첫 판독과 이후 여덟 단계, CPU 및 총 경과 시간을 기록한다. R9426과 R9427의 각 해당 점수와 비교하며 같은 종류의 기준 상태와 모든 수정 단계 및 철회 후 상태도 확인한다.
 - 최초 포함 총 경과 시간의 평균 비율과 시드 944701의 회차 4,096회 짝 재표집 95% 상한이 기존 보관의 1.10 이하, 추가 최고 할당이 70% 이하인지를 최장 이력에서 각 모델에 요구한다. 각 모델의 판정은 분리한다. 전체 길이에서 기존 보관과의 상태 최대 절대 오차 0.001 이하, 점수 오차 0.0001 이하, 모든 판정과 철회 복원 일치, 추가 보존량 증가 없음이 전제다. 같은 128행 직접 z와 직접 x에 대한 비용도 보고한다. 내부 재사용 구현 개선과 모델 고유 이득은 구분한다.
+
+### R9445 Qwen 준비 시 임시 배열 측정
+
+[코드 고정](https://github.com/JDeun/relational-tool-memory/commit/2ab8d95821c0280c40bdc5f64b83a9c397c206c4) 후 기존 보관을 포함한 여덟 가지 구현을 시드 944501로 섞었다. 최장 이력의 기존 내부 보관에서 최고 59MiB였던 추가 CUDA 할당은 128행 준비에서 40.252MiB였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaychunktrust_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9445-prefix-repair-memodaychunktrust-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9445-prefix-repair-memodaychunktrust-qwen.npz)
+
+### R9446 Gemma 준비 시 임시 배열 측정
+
+같은 방법에서 최고 119MiB가 53.752MiB로 줄었다. 원래 블록을 직접 계산하는 대조에도 같은 분할 기회를 제공했다. [두 백본의 측정 원본](https://github.com/JDeun/relational-tool-memory/commit/67a4ed60a02f9f2a859d34d57dbe6f244a4d016c)에 최초와 이후 갱신을 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaychunktrust_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9446-prefix-repair-memodaychunktrust-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9446-prefix-repair-memodaychunktrust-gemma.npz)
+
+### R9447 분할 크기에 따른 처리 시간과 추가 메모리
+
+최장 이력의 128행 준비로 아홉 단계 총시간은 Qwen 15.73%, Gemma 35.48% 늘었다. 두 모델 모두 10% 상한을 초과했다. 탐색에서 256행의 배열 수명만 줄이면 추가 최고 메모리는 Qwen 46MiB와 Gemma 72.5MiB였고 시간은 각각 1.59%와 1.83% 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaychunktrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-9447-prefix-repair-memodaychunktrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-9447-prefix-repair-memodaychunktrust-score.npz)
+
+### R9448 기준 상태와 세 이력 길이 검산
+
+R9426과 R9427의 각 대응 방식에 비해 뒤집힌 판정은 없었다. 세 길이에서 수정과 철회 후 점수 및 상태 복원과 추가 보관 바이트도 일치했다. 주 후보인 128행은 기각했으며 256행은 Gemma에서만 탐색상 두 비용 기준에 들었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaychunktrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9448-prefix-repair-memodaychunktrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9448-prefix-repair-memodaychunktrust-verify.npz)
+
+### R9449∼9452 사전 등록 · 같은 행렬 곱을 유지하며 두 종류의 곱을 한 번에 만든다
+
+R9448에서 128행 분할이 느렸다. 보고 네 개가 한 질문과 언어에만 속하므로 게이트·상향 투영을 한 번씩 읽어 보고별 곱과 두 보고 차이의 곱을 함께 만들 수 있다. 256행 전체 행렬 곱을 유지하고 두 임시 입력 배열을 같은 위치에서 결과로 바꾸면 두 모델에서 시간 증가 없이 추가 메모리를 줄일 것으로 예상한다.
+
+- R9445의 자료, 기기, 정정과 철회, 3회 예열, 24회 반복, 추가 할당 및 시간 정의를 유지한다. 시드 944901로 길이와 여덟 방식을 섞는다. 기존 교차항 보관과 임시 배열을 줄인 256행, 두 입력을 재사용하는 Triton과 별도 결과를 쓰는 같은 연산, 직접 x, 기존 직접 z와 임시 배열을 줄인 직접 z 256·128행을 비교한다. 정해진 주 후보는 두 입력을 재사용하는 구현이다. 최초 연산 호출의 시간도 별도로 기록하고 반복 측정과 구분한다.
+- 각 묶음의 네 행과 열 범위는 한 프로그램만 쓰도록 한다. 같은 입력의 PyTorch 식과 두 방식이 만든 두 곱을 모두 대조한다. 모델 입력에서 두 곱의 오차가 0이고, R9448과 동일한 세 길이 전체 판정·복원·상태·점수·보관 한도를 만족해야 한다. 기존 교차항 보관 대비 최장 이력에서 추가 최고 할당 70% 이하와 아홉 단계 총 경과 평균 비율과 95% 상한 모두 1.10 이하가 기준이다. 시드 945101로 회차를 4,096회 짝 재표집한다.
+- 직전 256행과도 별도로 비교한다. 추가 메모리가 더 줄고 평균 시간 비율 상한이 1.10 이하일 때만 기존 탐색보다 나아졌다고 판정한다. 영구 캐시 크기와 임시 메모리를 분리하고 직접 대조의 자원 비용도 제시한다. 모델 정확도 개선이나 차후 전체 생성 품질의 근거로 세지 않는다.
