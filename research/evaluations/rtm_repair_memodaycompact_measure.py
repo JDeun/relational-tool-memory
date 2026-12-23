@@ -54,10 +54,10 @@ def groups(episodes):
     return np.stack((np.arange(32) < 16, (axis > 0) == (axis[0] > 0)))
 
 
-def prepare(total, tie, masks, compact):
+def prepare(total, tie, masks, compact, *, use_set=False):
     order, old, now = rank(total, tie)
     if compact:
-        return compile_new(old, now, order, masks)
+        return compile_new(old, now, order, masks, use_set=use_set)
     votes = table(old, now, order, masks)
     return choose(votes), votes
 

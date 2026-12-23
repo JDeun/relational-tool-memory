@@ -36,7 +36,7 @@ def ordering():
     return index, start[:, None] ^ (np.arange(4) % 2)
 
 
-def run(p):
+def run(p, timer=live.timed):
     bank = source.read(9416)
     prev = source.read(9417)
     index, modes = ordering()
@@ -63,7 +63,7 @@ def run(p):
             masks, raw["prep"][h, 0] = live.timed(live.groups, bank["episodes"][i])
             raw["group"][h] = masks[1]
             for mode in (modes[p, h], 1 - modes[p, h]):
-                result, raw["prep"][h, 1 + mode] = live.timed(
+                result, raw["prep"][h, 1 + mode] = timer(
                     live.prepare, total, tie, masks, mode
                 )
                 if mode:

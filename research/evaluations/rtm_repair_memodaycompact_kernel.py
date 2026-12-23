@@ -12,7 +12,7 @@ _OBSERVED = np.where(np.arange(256)[:, None] & _BITS, -1, 1).astype(np.int32)
 _OBSERVED *= np.array([62] * 7 + [70], np.int32)
 
 
-def compile_new(old, now, order, masks):
+def compile_new(old, now, order, masks, *, use_set=False):
     """Index by little-endian change bits and return packed positive signs."""
     old, now, order, masks = map(np.asarray, (old, now, order, masks))
     if (
@@ -22,7 +22,7 @@ def compile_new(old, now, order, masks):
         or order.dtype.kind not in "iu"
         or order.min() < 0
         or order.max() >= 32
-        or np.unique(order).size != 8
+        or (len(set(order.tolist())) if use_set else np.unique(order).size) != 8
         or masks.shape != (2, 32)
         or masks.dtype != np.bool_
         or not ((np.abs(old) == 1) & (np.abs(now) == 1)).all()
