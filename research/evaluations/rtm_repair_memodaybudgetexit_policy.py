@@ -5,7 +5,7 @@ import rtm_repair_memodaybudgetexit_data as data
 from rtm_repair_memodaythin_policy import _array, _close
 
 
-def policy(ep, raw, prior, width):
+def verify_paths(ep, raw, width):
     shape = (5, 64, 4)
     np.testing.assert_array_equal(raw["order"], ep["order"])
     p = np.where(ep["choice"], ep["weight"], 1.0 - ep["weight"])
@@ -39,6 +39,11 @@ def policy(ep, raw, prior, width):
     np.testing.assert_array_equal(pred, _array(raw, "pred", shape, "biu"))
     np.testing.assert_array_equal(early[2], early[3])
     np.testing.assert_array_equal(pred[[0, 2]], pred[[1, 3]])
+    return pred
+
+
+def policy(ep, raw, prior, width):
+    pred = verify_paths(ep, raw, width)
     matched = (pred[[0, 4]] == prior).sum((1, 2))
     if np.any(matched != 256):
         raise ValueError("Failed to reproduce the original decisions")

@@ -63536,3 +63536,21 @@ R8948의 문장과 출처·가중치, 판독기를 재사용한다. 각 질문�
 경로별 실행 순서를 난수 895501로 여덟 구간에서 섞고 두 모델은 순차로 측정한다. 준비 비용을 분리해 보이고, 사례를 쓰는 다섯 경로는 준비 비용을 각자 전부 부담한 값도 보고한다. 이는 보고의 사실 확인과 도구 응답 대기 비용을 제외한 모델 비용이다. 가장 높은 추가 메모리는 준비 및 요청 구간의 최댓값으로 산출한다. 준비한 사례가 계속 차지하는 메모리는 준비 전 기준으로 해당 경로의 요청에서도 포함한다.
 
 두 모델 모두 내부 보정이 한 보고 직접, 두 직접 보정, 기억 제거와 교환 각각보다 6건 이상 더 맞히고 차이의 95% 구간 하한이 양수여야 성능 우위를 인정한다. 32개 한영 질문을 짝으로 4,096회 재표집한다. 난수는 895502다. 효율 우위는 이 조건에 더해 조기 종료를 포함한 네 직접 방식보다 준비 포함 초당 정답이 많고 정답당 장치 에너지, 요청 p95와 준비 포함 최대 추가 할당이 더 크지 않아야 한다. 이전 시험과 질문을 공유하므로 판독기 전이 시험과 독립인 새 표본으로 중복 계산하지 않는다.
+
+### R8950 Qwen에서 같은 판독기와 조기 종료 규칙을 새 문장에 적용했다
+
+기존 판독기의 계수를 유지하고 다섯 경로의 선택, 판정과 측정 비용을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynewexit_run.py) · [실험 정보](../research/results/rtm-autoresearch-8950-prefix-repair-memodaynewexit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8950-prefix-repair-memodaynewexit-qwen.npz)
+
+### R8951 Gemma에서 같은 두 업무를 순서표대로 처리했다
+
+첫 쓰기와 패딩을 포함한 처리량, 요청 시간, 구간별 GPU 에너지와 조기 종료를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynewexit_run.py) · [실험 정보](../research/results/rtm-autoresearch-8951-prefix-repair-memodaynewexit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8951-prefix-repair-memodaynewexit-gemma.npz)
+
+### R8952 새 업무의 조기 종료 판정과 출처 선택을 고정했다
+
+이전 판정이 없는 새 보고에서 동일한 검사를 재사용했다. 같은 규칙에서 내부와 직접의 출처와 종료 여부, 판정이 일치하는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaynewexit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8952-prefix-repair-memodaynewexit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8952-prefix-repair-memodaynewexit-policy.npz)
