@@ -60381,3 +60381,15 @@ R8547의 첫 가중치와 두 백본을 고정한다. 미사용 한영 정책 32
 SQL 결과 세 버전에서 전체 32주문, 실제 측정한 5주문, 두 기억을 제거한 상태를 기록했다. 두 버전의 후보가 항상 달라야 하며, 같은 응답으로 복원할 때 같은 예측이어야 한다. 다시 읽은 결과와 표가 달라지는 건수를 시간과 정확도 분석 전에 고정했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayreuse_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8557-prefix-repair-memodayreuse-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8557-prefix-repair-memodayreuse-policy.npz)
+
+### R8558 같은 정책으로 15회 처리할 때의 비용과 정답률
+
+[분석](../docs/reusing-a-policy.md)에서 RTM 표는 인코딩과 준비 포함 15회 총 시간을 Qwen 10.60%, Gemma 24.31% 줄였다. 한 건만 처리하면 준비 부담이 컸다. 같은 정보를 사용하는 직접 선택을 저장한 쪽이 두 모델 모두 더 빨랐다. 새 시험에서 내부 방식의 정답률은 67.29%, 55.15%로 직접 계산보다 낮아 우위 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreuse_score.py) · [실험 정보](../research/results/rtm-autoresearch-8558-prefix-repair-memodayreuse-score.json) · [원본 배열](../research/results/rtm-autoresearch-8558-prefix-repair-memodayreuse-score.npz)
+
+### R8559 날짜 조합 전체의 선택과 근거 복원 확인
+
+각 모델의 24,576건과 측정 요청 3,840건 모두 저장한 표와 재실행 결과가 일치했다. 정정 후 모두 복원됐다. [독립 시간 계산](../research/evaluations/rtm_repair_memodayreuse_recount.py)과 [주문별 검산](../research/evaluations/rtm_repair_memodayreuse_audit.py)을 수행했다. 두 날짜가 다른 모든 조합에서 출처를 일관되게 선택한 정책은 256개 중 Qwen 250개, Gemma 240개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreuse_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8559-prefix-repair-memodayreuse-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8559-prefix-repair-memodayreuse-verify.npz)
