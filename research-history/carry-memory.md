@@ -15820,18 +15820,6 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8854-조회로-정한-출처와-계측-순서-확정)에서 입력과 검증 범위를 확인한다.
 
-## R8860 동일한 보고서로 비용 개입 준비
-
-[실험 기록](experience-trust-followup.md#r8860-동일한-보고서로-비용-개입-준비)에서 입력과 검증 범위를 확인한다.
-
-## R8861 정책별 요청 순서와 묶음별 실행 순서 고정
-
-[실험 기록](experience-trust-followup.md#r8861-정책별-요청-순서와-묶음별-실행-순서-고정)에서 입력과 검증 범위를 확인한다.
-
-## R8867 이력과 버전만으로 두 보고의 처리 경로 고정
-
-[실험 기록](experience-trust-followup.md#r8867-이력과-버전만으로-두-보고의-처리-경로-고정)에서 입력과 검증 범위를 확인한다.
-
 ## R8855 Qwen의 보고 판독과 여섯 비용 경로
 
 [실험 기록](experience-trust-followup.md#r8855-qwen의-보고-판독과-여섯-비용-경로)에서 입력과 검증 범위를 확인한다.
@@ -15852,17 +15840,13 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8859-두-출처의-문장과-출력-및-자원-검산)에서 입력과 검증 범위를 확인한다.
 
-## R8870 반대 업무의 점수로 보정값 고정
+## R8860 동일한 보고서로 비용 개입 준비
 
-[실험 기록](experience-trust-followup.md#r8870-반대-업무의-점수로-보정값-고정)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r8860-동일한-보고서로-비용-개입-준비)에서 입력과 검증 범위를 확인한다.
 
-## R8871 보정으로 Qwen만 개선됐고 명시 방식과 한 건 차이였다
+## R8861 정책별 요청 순서와 묶음별 실행 순서 고정
 
-[실험 기록](experience-trust-followup.md#r8871-보정으로-qwen만-개선됐고-명시-방식과-한-건-차이였다)에서 입력과 검증 범위를 확인한다.
-
-## R8872 업무 분리와 동점 순위 검산
-
-[실험 기록](experience-trust-followup.md#r8872-업무-분리와-동점-순위-검산)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r8861-정책별-요청-순서와-묶음별-실행-순서-고정)에서 입력과 검증 범위를 확인한다.
 
 ## R8862 Qwen 연속 요청 256건 실측
 
@@ -15875,6 +15859,38 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 ## R8864 요청 순서별 이진 판정 고정
 
 [실험 기록](experience-trust-followup.md#r8864-요청-순서별-이진-판정-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8865 재사용과 한 번 실행 모두 시간을 줄였다
+
+[실험 기록](experience-trust-followup.md#r8865-재사용과-한-번-실행-모두-시간을-줄였다)에서 입력과 검증 범위를 확인한다.
+
+## R8866 실행 순서와 요청별 소요량 및 보존 캐시 검산
+
+[실험 기록](experience-trust-followup.md#r8866-실행-순서와-요청별-소요량-및-보존-캐시-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8867 이력과 버전만으로 두 보고의 처리 경로 고정
+
+[실험 기록](experience-trust-followup.md#r8867-이력과-버전만으로-두-보고의-처리-경로-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8868 불확실한 경우에 두 보고를 함께 읽어도 개선이 작았다
+
+[실험 기록](experience-trust-followup.md#r8868-불확실한-경우에-두-보고를-함께-읽어도-개선이-작았다)에서 입력과 검증 범위를 확인한다.
+
+## R8869 균등 배정의 주변 확률과 시간 기댓값 검산
+
+[실험 기록](experience-trust-followup.md#r8869-균등-배정의-주변-확률과-시간-기댓값-검산)에서 입력과 검증 범위를 확인한다.
+
+## R8870 반대 업무의 점수로 보정값 고정
+
+[실험 기록](experience-trust-followup.md#r8870-반대-업무의-점수로-보정값-고정)에서 입력과 검증 범위를 확인한다.
+
+## R8871 보정으로 Qwen만 개선됐고 명시 방식과 한 건 차이였다
+
+[실험 기록](experience-trust-followup.md#r8871-보정으로-qwen만-개선됐고-명시-방식과-한-건-차이였다)에서 입력과 검증 범위를 확인한다.
+
+## R8872 업무 분리와 동점 순위 검산
+
+[실험 기록](experience-trust-followup.md#r8872-업무-분리와-동점-순위-검산)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -20126,20 +20142,24 @@ python research/evaluations/rtm_repair_memodayrepeatflip_score.py
 python research/evaluations/rtm_repair_memodayrepeatflip_verify.py
 python research/evaluations/rtm_repair_memodaynotice_data.py
 python research/evaluations/rtm_repair_memodaynotice_extra.py
-python research/evaluations/rtm_repair_memodaylifetime_data.py
-python research/evaluations/rtm_repair_memodaylifetime_extra.py
-python research/evaluations/rtm_repair_memodayquota_policy.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaynotice_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYNOTICE_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaynotice_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYNOTICE_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaynotice_policy.py
 python research/evaluations/rtm_repair_memodaynotice_score.py
 python research/evaluations/rtm_repair_memodaynotice_verify.py
-python research/evaluations/rtm_repair_memodaycentered_policy.py
-python research/evaluations/rtm_repair_memodaycentered_score.py
-python research/evaluations/rtm_repair_memodaycentered_verify.py
+python research/evaluations/rtm_repair_memodaylifetime_data.py
+python research/evaluations/rtm_repair_memodaylifetime_extra.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaylifetime_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYLIFETIME_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaylifetime_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYLIFETIME_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodaylifetime_policy.py
+python research/evaluations/rtm_repair_memodaylifetime_score.py
+python research/evaluations/rtm_repair_memodaylifetime_verify.py
+python research/evaluations/rtm_repair_memodayquota_policy.py
+python research/evaluations/rtm_repair_memodayquota_score.py
+python research/evaluations/rtm_repair_memodayquota_verify.py
+python research/evaluations/rtm_repair_memodaycentered_policy.py
+python research/evaluations/rtm_repair_memodaycentered_score.py
+python research/evaluations/rtm_repair_memodaycentered_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

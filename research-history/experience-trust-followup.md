@@ -62755,44 +62755,6 @@ SQLite와 이력 두 건, 버전 변경·충돌 우선 확인 24번을 R8826처�
 
 [계산 코드](../research/evaluations/rtm_repair_memodaynotice_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8854-prefix-repair-memodaynotice-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8854-prefix-repair-memodaynotice-extra.npz)
 
-### R8860∼8866 사전 등록 · 연속 질문에서 기억을 한 번만 쓰면 비용을 회수할까
-
-R8853의 한영 보고 256건과 R8854의 같은 출처를 그대로 쓴다. 새 독립 성능 표본으로 합산하지 않는다. 목적은 수명과 계산 비용의 개입이다. 같은 정책에 질문 네 건이 한 건씩 도착한다고 가정한다. 앞선 답을 돌려주기 전에는 다음 보고를 처리하지 않는다. 정책마다 네 건의 순서를 886001로 다시 섞는다. 지연을 잴 여섯 방식은 886002로 여덟 정책마다 순서를 섞는다. 모델은 GB10에서 한 번에 하나만 올리고 예열 뒤 계측한다.
-
-직접은 선택한 보고만 모델에 읽힌다. 매번 쓰기는 매 요청마다 출처를 모델 두 번째 블록에 복사하고 후속 질문을 처리한다. 재사용은 첫 요청에 한 번만 출처를 쓴 뒤 원래 접두사 캐시를 각 질문에 독립 복제한다. 출처 명시 재사용과 쓰기 제거 재사용도 같은 방식이다. 마지막으로 접두사와 질문을 한 번에 넣고 같은 위치에 내부 복사를 하는 한 번 실행 방식도 둔다. 한 번 실행은 두 숫자 배정에 접두사를 반복하며 재사용할 캐시를 남기지 않는다. 접두사에서 두 번째 블록 이전에는 뒤 문장을 볼 수 없지만 계산 모양이 달라 수치 오차가 있을 수 있다. 모든 방식에서 같은 두 숫자 배정과 판정식을 쓴다.
-
-각 요청에서 토큰화부터 CPU 이진 출력까지 시간과 CPU 시간, 토큰 수, 순전파 수, 유지 캐시, 추가 최대 할당을 잰다. 기준 할당은 각 정책 시작 직전이다. 첫 요청에 캐시 생성 비용을 포함한다. 공통 이력 조회·모델 적재·대기 시간은 제외한다. GPU 에너지는 여덟 정책 묶음에서 계측 부대 비용을 포함한 소비량이다. 첫 건·이후 건·전체의 중앙값과 p95, 1∼4건까지 누적 시간, 총시간과 처리량·초당 정답·정답당 GPU 에너지를 보고한다. 판정은 256건 전부 실측한다.
-
-주 가설은 내부 재사용이 매번 쓰기와 256건의 판정을 모두 같게 유지하고, 총시간을 20% 이상 줄이며, 정답당 에너지 15% 이상 절감, 전체 p95와 최대 추가 할당 각각 5% 이내 증가를 두 모델에서 만족한다는 것이다. 총시간 절감은 질문군 32개를 묶어 두 언어와 네 건을 함께 4,096회 짝지어 재표집한 95% 구간의 하한도 0을 넘어야 한다. 난수는 886003이다. 보조 가설은 한 번 실행에서 매번 쓰기 대비 판정 변화가 2건 이하이고 총시간이 20% 이상 준다는 것이다. 직접 방식보다 낫다는 별도 주장은 두 모델에서 내부 재사용이 정답 수·초당 정답에서 모두 앞서고 p95·최대 추가 할당·정답당 GPU 에너지가 증가하지 않을 때만 한다.
-
-### R8860 동일한 보고서로 비용 개입 준비
-
-R8853의 두 보고와 질문, 표시 순서만 복사했다. 같은 문제를 다시 풀며 시간과 계산량을 비교한다. 독립 추가 표본으로 집계하지 않는다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_data.py) · [실험 정보](../research/results/rtm-autoresearch-8860-prefix-repair-memodaylifetime-data.json) · [원본 배열](../research/results/rtm-autoresearch-8860-prefix-repair-memodaylifetime-data.npz)
-
-### R8861 정책별 요청 순서와 묶음별 실행 순서 고정
-
-R8854의 출처를 유지했다. 한 정책에 네 요청이 한 건씩 들어온다. GPU에서 여섯 방식을 처리할 순서와 요청 네 건의 실행 순서를 서로 다른 난수로 섞었다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8861-prefix-repair-memodaylifetime-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8861-prefix-repair-memodaylifetime-extra.npz)
-
-### R8867∼8869 사전 등록 · 출처를 덜 믿을 때 두 보고를 함께 읽을 가치
-
-R8860의 같은 자료로 처리 경로를 섞어 보는 모의실험이다. 이력 둘이 같은 도구를 지목하고 버전 변경도 없으면 신뢰, 그 외에는 불확실로 분류한다. 새로 조회했다면 그 응답의 출처를 쓰되 불확실 분류는 바꾸지 않는다. 분류와 경로는 보고서와 실측 결과를 열기 전에 고정한다. 추가 조회는 없다.
-
-고정 경로는 직접, 내부 재사용, 명시 재사용, 쓰기 제거 재사용이다. 혼합 경로는 신뢰할 때는 직접 보고 하나만 읽고 불확실할 때 두 보고를 내부·명시·쓰기 제거 중 한 방식으로 읽는다. 각 방식에서 같은 개수의 정책을 두 보고로 처리하되 신뢰도와 무관하게 균등 비복원 추출하는 대조의 기댓값도 계산한다. 정책마다 네 요청은 모두 같은 경로를 거친다. 같은 수의 정책을 보내도 토큰과 벽시계 시간까지 같지는 않다.
-
-출처와 보고가 전부 같은 R8862∼8864의 정책별 실측을 합해 정답·선택 출처를 따른 수·총시간·토큰·초당 정답을 계산한다. 실측 시간의 합에는 분류 비용과 경로 전환 부하가 빠진다. 정답 기댓값을 시간 기댓값으로 나눈다. 정책별 에너지 측정이 없으므로 혼합 경로의 에너지를 추정하지 않는다. 보조로 두 집단의 출처 선택 정답률과 보고 일치·충돌별 결과를 분리한다. 32개 질문군 단위로 4,096회 짝지어 95% 구간을 구하는 난수는 886701이다. 균등 대조는 원래 표본의 선택 비율로 고정한다.
-
-가설은 불확실할 때 내부 기억을 쓰는 경로가 같은 수의 정책에 균등 배정한 경우보다 정답 3건 이상, 초당 정답 1% 이상 개선되고 정답률 차이 구간 하한이 양수라는 것이다. 고유한 우위는 직접 단독 및 불확실할 때 명시·쓰기 제거를 쓰는 각 경로 대비 정답과 초당 정답을 모두 개선하고 정답률 차이 구간 하한이 모두 양수여야 한다. 두 모델에서 각각 통과해야 한다. 이전 자료의 경로 선택 가설이며 독립 재현으로 합산하지 않는다.
-
-### R8867 이력과 버전만으로 두 보고의 처리 경로 고정
-
-이력이 다르거나 버전이 바뀐 정책에서만 두 보고를 함께 읽는다. 비교군은 같은 수의 정책을 균등 비복원 추출한다. 경로를 결정할 때 정답·측정 시간·출력 점수는 읽지 않았다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayquota_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8867-prefix-repair-memodayquota-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8867-prefix-repair-memodayquota-policy.npz)
-
 ### R8855 Qwen의 보고 판독과 여섯 비용 경로
 
 GB10에서 일곱 접두사 분기와 직접 경로를 판독했다. 별도 비용 계측은 정책마다 섞인 첫 질문 한 건이며 두 숫자 배정을 함께 처리했다. 진단에서만 한 질문 안에 반복된 직접 입력을 공유했다.
@@ -62823,6 +62785,86 @@ Qwen이 종료된 뒤 같은 장치에서 같은 순서로 측정했다. 직접 
 
 [계산 코드](../research/evaluations/rtm_repair_memodaynotice_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8859-prefix-repair-memodaynotice-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8859-prefix-repair-memodaynotice-verify.npz)
 
+### R8860∼8866 사전 등록 · 연속 질문에서 기억을 한 번만 쓰면 비용을 회수할까
+
+R8853의 한영 보고 256건과 R8854의 같은 출처를 그대로 쓴다. 새 독립 성능 표본으로 합산하지 않는다. 목적은 수명과 계산 비용의 개입이다. 같은 정책에 질문 네 건이 한 건씩 도착한다고 가정한다. 앞선 답을 돌려주기 전에는 다음 보고를 처리하지 않는다. 정책마다 네 건의 순서를 886001로 다시 섞는다. 지연을 잴 여섯 방식은 886002로 여덟 정책마다 순서를 섞는다. 모델은 GB10에서 한 번에 하나만 올리고 예열 뒤 계측한다.
+
+직접은 선택한 보고만 모델에 읽힌다. 매번 쓰기는 매 요청마다 출처를 모델 두 번째 블록에 복사하고 후속 질문을 처리한다. 재사용은 첫 요청에 한 번만 출처를 쓴 뒤 원래 접두사 캐시를 각 질문에 독립 복제한다. 출처 명시 재사용과 쓰기 제거 재사용도 같은 방식이다. 마지막으로 접두사와 질문을 한 번에 넣고 같은 위치에 내부 복사를 하는 한 번 실행 방식도 둔다. 한 번 실행은 두 숫자 배정에 접두사를 반복하며 재사용할 캐시를 남기지 않는다. 접두사에서 두 번째 블록 이전에는 뒤 문장을 볼 수 없지만 계산 모양이 달라 수치 오차가 있을 수 있다. 모든 방식에서 같은 두 숫자 배정과 판정식을 쓴다.
+
+각 요청에서 토큰화부터 CPU 이진 출력까지 시간과 CPU 시간, 토큰 수, 순전파 수, 유지 캐시, 추가 최대 할당을 잰다. 기준 할당은 각 정책 시작 직전이다. 첫 요청에 캐시 생성 비용을 포함한다. 공통 이력 조회·모델 적재·대기 시간은 제외한다. GPU 에너지는 여덟 정책 묶음에서 계측 부대 비용을 포함한 소비량이다. 첫 건·이후 건·전체의 중앙값과 p95, 1∼4건까지 누적 시간, 총시간과 처리량·초당 정답·정답당 GPU 에너지를 보고한다. 판정은 256건 전부 실측한다.
+
+주 가설은 내부 재사용이 매번 쓰기와 256건의 판정을 모두 같게 유지하고, 총시간을 20% 이상 줄이며, 정답당 에너지 15% 이상 절감, 전체 p95와 최대 추가 할당 각각 5% 이내 증가를 두 모델에서 만족한다는 것이다. 총시간 절감은 질문군 32개를 묶어 두 언어와 네 건을 함께 4,096회 짝지어 재표집한 95% 구간의 하한도 0을 넘어야 한다. 난수는 886003이다. 보조 가설은 한 번 실행에서 매번 쓰기 대비 판정 변화가 2건 이하이고 총시간이 20% 이상 준다는 것이다. 직접 방식보다 낫다는 별도 주장은 두 모델에서 내부 재사용이 정답 수·초당 정답에서 모두 앞서고 p95·최대 추가 할당·정답당 GPU 에너지가 증가하지 않을 때만 한다.
+
+### R8860 동일한 보고서로 비용 개입 준비
+
+R8853의 두 보고와 질문, 표시 순서만 복사했다. 같은 문제를 다시 풀며 시간과 계산량을 비교한다. 독립 추가 표본으로 집계하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_data.py) · [실험 정보](../research/results/rtm-autoresearch-8860-prefix-repair-memodaylifetime-data.json) · [원본 배열](../research/results/rtm-autoresearch-8860-prefix-repair-memodaylifetime-data.npz)
+
+### R8861 정책별 요청 순서와 묶음별 실행 순서 고정
+
+R8854의 출처를 유지했다. 한 정책에 네 요청이 한 건씩 들어온다. GPU에서 여섯 방식을 처리할 순서와 요청 네 건의 실행 순서를 서로 다른 난수로 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8861-prefix-repair-memodaylifetime-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8861-prefix-repair-memodaylifetime-extra.npz)
+
+### R8862 Qwen 연속 요청 256건 실측
+
+여섯 방식 각각 네 건을 한 건씩 처리했다. 모델에 들어가는 숫자 배정은 매번 두 가지다. 첫 요청에는 접두사 생성이 포함된다. 장치 계측은 예열 후 여덟 정책씩 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_run.py) · [실험 정보](../research/results/rtm-autoresearch-8862-prefix-repair-memodaylifetime-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8862-prefix-repair-memodaylifetime-qwen.npz)
+
+### R8863 Gemma 연속 요청 256건 실측
+
+같은 보고를 Qwen 종료 후 재생했다. 지연은 토큰화부터 CPU 응답까지이며 모델 가중치의 변경, 재사용 캐시의 변화, 후크 잔류 여부도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_run.py) · [실험 정보](../research/results/rtm-autoresearch-8863-prefix-repair-memodaylifetime-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8863-prefix-repair-memodaylifetime-gemma.npz)
+
+### R8864 요청 순서별 이진 판정 고정
+
+두 모델에서 각 요청의 두 숫자 배정과 로짓을 사용해 정답을 읽기 전 이진 판정을 고정했다. 모의실험과 달리 모든 경로의 연속 네 요청은 실제 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8864-prefix-repair-memodaylifetime-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8864-prefix-repair-memodaylifetime-policy.npz)
+
+### R8865 재사용과 한 번 실행 모두 시간을 줄였다
+
+각 모델 256건에서 매번 쓰기와 같은 답을 유지했다. 내부 재사용은 Qwen·Gemma에서 총시간 35.5·36.1%, 정답당 GPU 에너지 28.3·28.9%를 절감했다. 한 번 실행은 총시간 42.3·44.4%를 절감했다. 직접만큼 빠른 방식은 없었다. 직접 방식이 1초에 7.84·7.22건을 맞혔고 내부 재사용은 6.30·5.52건을 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_score.py) · [실험 정보](../research/results/rtm-autoresearch-8865-prefix-repair-memodaylifetime-score.json) · [원본 배열](../research/results/rtm-autoresearch-8865-prefix-repair-memodaylifetime-score.npz)
+
+### R8866 실행 순서와 요청별 소요량 및 보존 캐시 검산
+
+순전파는 네 요청마다 매번 쓰기 8회, 재사용 5회, 직접과 한 번 실행은 4회였다. 정책별 할당 기준과 모든 판정을 재검산했다. 내부 재사용과 한 번 실행은 각각 매번 쓰기 대비 기준을 충족했고 직접 대비 우위는 두 모델에서 모두 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8866-prefix-repair-memodaylifetime-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8866-prefix-repair-memodaylifetime-verify.npz)
+
+### R8867∼8869 사전 등록 · 출처를 덜 믿을 때 두 보고를 함께 읽을 가치
+
+R8860의 같은 자료로 처리 경로를 섞어 보는 모의실험이다. 이력 둘이 같은 도구를 지목하고 버전 변경도 없으면 신뢰, 그 외에는 불확실로 분류한다. 새로 조회했다면 그 응답의 출처를 쓰되 불확실 분류는 바꾸지 않는다. 분류와 경로는 보고서와 실측 결과를 열기 전에 고정한다. 추가 조회는 없다.
+
+고정 경로는 직접, 내부 재사용, 명시 재사용, 쓰기 제거 재사용이다. 혼합 경로는 신뢰할 때는 직접 보고 하나만 읽고 불확실할 때 두 보고를 내부·명시·쓰기 제거 중 한 방식으로 읽는다. 각 방식에서 같은 개수의 정책을 두 보고로 처리하되 신뢰도와 무관하게 균등 비복원 추출하는 대조의 기댓값도 계산한다. 정책마다 네 요청은 모두 같은 경로를 거친다. 같은 수의 정책을 보내도 토큰과 벽시계 시간까지 같지는 않다.
+
+출처와 보고가 전부 같은 R8862∼8864의 정책별 실측을 합해 정답·선택 출처를 따른 수·총시간·토큰·초당 정답을 계산한다. 실측 시간의 합에는 분류 비용과 경로 전환 부하가 빠진다. 정답 기댓값을 시간 기댓값으로 나눈다. 정책별 에너지 측정이 없으므로 혼합 경로의 에너지를 추정하지 않는다. 보조로 두 집단의 출처 선택 정답률과 보고 일치·충돌별 결과를 분리한다. 32개 질문군 단위로 4,096회 짝지어 95% 구간을 구하는 난수는 886701이다. 균등 대조는 원래 표본의 선택 비율로 고정한다.
+
+가설은 불확실할 때 내부 기억을 쓰는 경로가 같은 수의 정책에 균등 배정한 경우보다 정답 3건 이상, 초당 정답 1% 이상 개선되고 정답률 차이 구간 하한이 양수라는 것이다. 고유한 우위는 직접 단독 및 불확실할 때 명시·쓰기 제거를 쓰는 각 경로 대비 정답과 초당 정답을 모두 개선하고 정답률 차이 구간 하한이 모두 양수여야 한다. 두 모델에서 각각 통과해야 한다. 이전 자료의 경로 선택 가설이며 독립 재현으로 합산하지 않는다.
+
+### R8867 이력과 버전만으로 두 보고의 처리 경로 고정
+
+이력이 다르거나 버전이 바뀐 정책에서만 두 보고를 함께 읽는다. 비교군은 같은 수의 정책을 균등 비복원 추출한다. 경로를 결정할 때 정답·측정 시간·출력 점수는 읽지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquota_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8867-prefix-repair-memodayquota-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8867-prefix-repair-memodayquota-policy.npz)
+
+### R8868 불확실한 경우에 두 보고를 함께 읽어도 개선이 작았다
+
+이력이 일치하고 버전이 그대로인 경우 17/21개, 그 외 28/43개에서 올바른 도구를 고정했다. 불확실할 때 내부 기억으로 두 보고를 읽으면 균등 43개 대비 256건에서 Qwen은 1.64건 더 맞혔고 Gemma는 0.64건 덜 맞혔다. 두 모델 모두 직접 단독의 초당 정답 수를 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquota_score.py) · [실험 정보](../research/results/rtm-autoresearch-8868-prefix-repair-memodayquota-score.json) · [원본 배열](../research/results/rtm-autoresearch-8868-prefix-repair-memodayquota-score.npz)
+
+### R8869 균등 배정의 주변 확률과 시간 기댓값 검산
+
+순환 배정으로 각 정책의 포함 확률과 기대 정답을 다시 계산했다. 측정한 시간의 합에 분류 및 전환 비용은 빠졌다. 같은 개수의 정책에 같은 방식을 쓰는 모의실험으로 실제 혼합 실행의 에너지나 메모리는 추정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayquota_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8869-prefix-repair-memodayquota-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8869-prefix-repair-memodayquota-verify.npz)
+
 ### R8870∼8872 사전 등록 · 추가 모델 호출 없는 판정 편향 보정
 
 R8858을 채점한 뒤 확인한 직접 판독의 긍정 답변은 Qwen 252/256건, Gemma 246/256건이다. 두 숫자 배정의 차이를 써도 긍정 자체를 선호할 수 있다. 보정 아이디어는 이 현상을 보고 만들었으므로 같은 자료의 사후 탐색으로 한정한다. 미래 요청의 정답이나 같은 질문에서 반복된 보고의 분포를 판정에 쓰지 않는다.
@@ -62850,21 +62892,3 @@ Qwen 내부 단일은 정답이 133건에서 155건으로 늘었다. 보정된 �
 평가하는 업무를 제외한 128개 점수의 가운데 두 값을 평균했다. 두 모델의 원래 판정과 보정 판정 및 각 긍정·부정 쌍에 대한 순위, 구간과 통과 여부를 검산했다. Qwen 개선은 기존 표본의 편향을 본 뒤 만든 탐색 결과다. 추가 모델 실행은 없으며 보정된 총비용은 별도로 재지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycentered_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8872-prefix-repair-memodaycentered-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8872-prefix-repair-memodaycentered-verify.npz)
-
-### R8862 Qwen 연속 요청 256건 실측
-
-여섯 방식 각각 네 건을 한 건씩 처리했다. 모델에 들어가는 숫자 배정은 매번 두 가지다. 첫 요청에는 접두사 생성이 포함된다. 장치 계측은 예열 후 여덟 정책씩 수행했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_run.py) · [실험 정보](../research/results/rtm-autoresearch-8862-prefix-repair-memodaylifetime-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8862-prefix-repair-memodaylifetime-qwen.npz)
-
-### R8863 Gemma 연속 요청 256건 실측
-
-같은 보고를 Qwen 종료 후 재생했다. 지연은 토큰화부터 CPU 응답까지이며 모델 가중치의 변경, 재사용 캐시의 변화, 후크 잔류 여부도 확인했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_run.py) · [실험 정보](../research/results/rtm-autoresearch-8863-prefix-repair-memodaylifetime-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8863-prefix-repair-memodaylifetime-gemma.npz)
-
-### R8864 요청 순서별 이진 판정 고정
-
-두 모델에서 각 요청의 두 숫자 배정과 로짓을 사용해 정답을 읽기 전 이진 판정을 고정했다. 모의실험과 달리 모든 경로의 연속 네 요청은 실제 실행했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8864-prefix-repair-memodaylifetime-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8864-prefix-repair-memodaylifetime-policy.npz)
