@@ -59431,3 +59431,21 @@ R8384·8385의 학습 결과를 바꾸지 않는다. 새 이력 2,048개(843401)
 실제 모델의 내·외부 개입과 동일한 계정 및 두 조회를 학습 직접 판독과 베이즈 계산에도 적용했다. 쓰기 끔, 짧은 질문, 과거 배송일 복사를 추가했다. 채점에 쓰는 실제 배송일은 아직 열지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwocross_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8431-prefix-repair-memotwocross-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8431-prefix-repair-memotwocross-policy.npz)
+
+### R8432 같은 이력에서 계정 판독과 내부 쓰기 효과를 분리했다
+
+내부 쓰기에서 설명을 개별 처리, 전체 문맥 처리, 순서 교환으로 바꿀 때 1,536쌍 중 Qwen 1,231→1,297→1,377쌍, Gemma 1,139→1,278→1,405쌍을 맞혔다. 순서 교환에서 같은 두 관측을 받은 베이즈는 1,392·1,428쌍이었다. 올바른 계정에서 내부만 맞힌 수와 베이즈만 맞힌 수는 39 대 54, 39 대 62였다. 계정 선택은 개선 기준을 통과했고 내부 쓰기 고유의 이득은 미통과다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwocross_score.py) · [실험 정보](../research/results/rtm-autoresearch-8432-prefix-repair-memotwocross-score.json) · [원본 배열](../research/results/rtm-autoresearch-8432-prefix-repair-memotwocross-score.npz)
+
+### R8433 선택부터 배송일까지 같은 경로의 실제 판독을 검산했다
+
+[예측 고정](https://github.com/JDeun/relational-tool-memory/commit/31328cce0828e9444fe5fb981f119b03ff4699dd) 후 32개 가설 열거와 독립 이력 복원으로 계정별 두 응답과 모든 채점 항목을 재계산했다. 두 번째 관측을 교란하면 고유 요청에서 예측이 789·725건 바뀌었고 정정한 로짓의 최대 복원 오차는 0이었다. 비활성 출력의 최대 오차도 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwocross_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8433-prefix-repair-memotwocross-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8433-prefix-repair-memotwocross-verify.npz)
+
+### R8434 미래를 열기 전에 목표 상품과 언어만 배정했다
+
+새 이력 2,048건을 만들고 네 가지 목표 상품과 두 언어의 조합을 256개씩 배정했다. 이 단계의 공개 입력에는 기준표, 과거 배송일, 목표, 언어와 프롬프트만 들어 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytree_data.py) · [실험 정보](../research/results/rtm-autoresearch-8434-prefix-repair-memodaytree-data.json) · [원본 배열](../research/results/rtm-autoresearch-8434-prefix-repair-memodaytree-data.npz)
