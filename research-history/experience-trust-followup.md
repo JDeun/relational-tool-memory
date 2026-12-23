@@ -62376,3 +62376,21 @@ R8778 배송일 훈련 자료만으로 네 한영 집단을 한 집단씩 빼 �
 주 가설은 기존 복사 대비 차이 강조의 두 지시 동시 성공률이 두 모델에서 모두 5%p 이상 늘고 실제 정답이 줄지 않으며 복구와 반대 상태가 모두 정확히 재현되는 것이다. 채택하려면 추가로 각 지시 90% 이상, 동시 성공 80% 이상, 단일 명시의 동시 성공보다 2%p 이내 하락, 산수는 쓰기 제거보다 2%p 이내 하락이어야 한다. 네 기호쌍 별로도 결과를 제시한다.
 
 비용은 네 요청 동시 도착 시 출처 판단 이후 토큰화부터 CPU 번호 반환까지 별도 계측한다. 기존 단일 복사, 차이 강조 한 캐시, 기존 두 출처 차이, 직접 계산을 비교한다. 진단 분기와 분리해 예열한 뒤 한영 문형별로 실행 순서를 섞는다. 단일 차이 강조는 두 출처 차이보다 토큰과 보존 캐시가 절반이어야 하며 네 건 완료 시간 중앙값과 추가 GPU 최대 할당이 모두 작을 것으로 예상한다. CPU 직접는 512회 평균이고 GPU 전력 비교에서 제외한다. 실제 정답 증가와 시간·추가 메모리 비증가를 함께 보이지 않으면 직접 우위를 주장하지 않는다.
+
+### R8805 Qwen 문구와 기호 네 조건 계측
+
+배송일과 보관함, 원래 기호와 바꾼 기호를 교차한 4개 조건마다 64개 접두사 정책으로 7개 상태를 만들었다. 각 상태에서 새 번호 배정 4건과 산수 1건을 분리한다. 원본은 GB10에서 단독 측정하고 전송 후 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfactor_run.py) · [실험 정보](../research/results/rtm-autoresearch-8805-prefix-repair-memodayfactor-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8805-prefix-repair-memodayfactor-qwen.npz)
+
+### R8806 Gemma 문구와 기호 네 조건 계측
+
+같은 번호와 근거, 조건과 순서를 사용했다. 모델 변경 시 앞 모델을 종료했다. 캐시별로 남긴 최종 표현과 숫자 점수에서 외부 출처 비트를 쓰는 판독과 쓰지 않는 판독을 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfactor_run.py) · [실험 정보](../research/results/rtm-autoresearch-8806-prefix-repair-memodayfactor-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8806-prefix-repair-memodayfactor-gemma.npz)
+
+### R8807 단일 캐시 세 판독과 두 캐시 대조 고정
+
+R8782의 쓰기 제거·내부 쓰기·명시용 판독기를 다시 학습하지 않고 적용했다. 각 분기의 원래 점수와 정렬된 두 후보, 두 출처 점수 차이에 대한 양 방향 선택도 함께 봉인한다. 실제 정책 정답은 아직 사용하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfactor_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8807-prefix-repair-memodayfactor-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8807-prefix-repair-memodayfactor-policy.npz)
