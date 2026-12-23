@@ -13732,6 +13732,74 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8332-같은-관측표에서-가능한-네-원인을-같은-횟수로-제시했다)에서 입력과 검증 범위를 확인한다.
 
+## R8333 Qwen의 응답별 내부 쓰기 경로를 저장했다
+
+[실험 기록](experience-trust-followup.md#r8333-qwen의-응답별-내부-쓰기-경로를-저장했다)에서 입력과 검증 범위를 확인한다.
+
+## R8334 Gemma의 응답별 내부 쓰기 경로를 저장했다
+
+[실험 기록](experience-trust-followup.md#r8334-gemma의-응답별-내부-쓰기-경로를-저장했다)에서 입력과 검증 범위를 확인한다.
+
+## R8335 같은 기록에서 출발하는 질문과 조건부 예측을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8335-같은-기록에서-출발하는-질문과-조건부-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8336 두 번의 신뢰 가능한 확인으로 두 모델이 모든 표를 복원했다
+
+[실험 기록](experience-trust-followup.md#r8336-두-번의-신뢰-가능한-확인으로-두-모델이-모든-표를-복원했다)에서 입력과 검증 범위를 확인한다.
+
+## R8337 관측이 같은 요청의 네 원인과 개입 복원을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8337-관측이-같은-요청의-네-원인과-개입-복원을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8338 같은 응답에서 내부 쓰기 여섯 가지와 직접 계산 일곱 가지를 고정했다
+
+[실험 기록](experience-trust-followup.md#r8338-같은-응답에서-내부-쓰기-여섯-가지와-직접-계산-일곱-가지를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8339 문장과 과거 후보를 함께 쓰면 개선됐지만 직접 계산을 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8339-문장과-과거-후보를-함께-쓰면-개선됐지만-직접-계산을-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8340 훈련 판독부터 답이 선택되지 않은 분기까지 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r8340-훈련-판독부터-답이-선택되지-않은-분기까지-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8341 현재 문장과 충돌하면 과거 후보 제한을 해제하도록 고정했다
+
+[실험 기록](experience-trust-followup.md#r8341-현재-문장과-충돌하면-과거-후보-제한을-해제하도록-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8342 기록을 뒤집은 조건에서 회복했지만 절반씩 섞으면 항상 해제에 졌다
+
+[실험 기록](experience-trust-followup.md#r8342-기록을-뒤집은-조건에서-회복했지만-절반씩-섞으면-항상-해제에-졌다)에서 입력과 검증 범위를 확인한다.
+
+## R8343 해제를 선택한 행과 과거의 유효성에 따른 차이를 검산했다
+
+[실험 기록](experience-trust-followup.md#r8343-해제를-선택한-행과-과거의-유효성에-따른-차이를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8344 두 번째 확인 32회를 배정할 기준을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8344-두-번째-확인-32회를-배정할-기준을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8345 확신이 낮은 요청부터 확인하면 무작위 기대보다 개선됐다
+
+[실험 기록](experience-trust-followup.md#r8345-확신이-낮은-요청부터-확인하면-무작위-기대보다-개선됐다)에서 입력과 검증 범위를 확인한다.
+
+## R8346 확인 예산과 똑같은 일곱 칸을 채점한 결과를 검산했다
+
+[실험 기록](experience-trust-followup.md#r8346-확인-예산과-똑같은-일곱-칸을-채점한-결과를-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8347 현재 응답도 틀릴 수 있을 때 재확인과 새 질문을 선택했다
+
+[실험 기록](experience-trust-followup.md#r8347-현재-응답도-틀릴-수-있을-때-재확인과-새-질문을-선택했다)에서 입력과 검증 범위를 확인한다.
+
+## R8348 재확인은 유용했지만 간단한 충돌 규칙을 넘지 못했다
+
+[실험 기록](experience-trust-followup.md#r8348-재확인은-유용했지만-간단한-충돌-규칙을-넘지-못했다)에서 입력과 검증 범위를 확인한다.
+
+## R8349 질문을 바꿀 때 첫 응답의 오류도 따라가도록 검산했다
+
+[실험 기록](experience-trust-followup.md#r8349-질문을-바꿀-때-첫-응답의-오류도-따라가도록-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17460,6 +17528,23 @@ python research/evaluations/rtm_repair_memotimemix_policy.py
 python research/evaluations/rtm_repair_memotimemix_score.py
 python research/evaluations/rtm_repair_memotimemix_verify.py
 python research/evaluations/rtm_repair_memotwin_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotwin_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOTWIN_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memotwin_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOTWIN_GEMMA_OUT"
+python research/evaluations/rtm_repair_memotwin_policy.py
+python research/evaluations/rtm_repair_memotwintext_policy.py
+python research/evaluations/rtm_repair_memotwinignore_policy.py
+python research/evaluations/rtm_repair_memotwinextra_policy.py
+python research/evaluations/rtm_repair_memotwinaudit_policy.py
+python research/evaluations/rtm_repair_memotwin_score.py
+python research/evaluations/rtm_repair_memotwin_verify.py
+python research/evaluations/rtm_repair_memotwintext_score.py
+python research/evaluations/rtm_repair_memotwintext_verify.py
+python research/evaluations/rtm_repair_memotwinignore_score.py
+python research/evaluations/rtm_repair_memotwinignore_verify.py
+python research/evaluations/rtm_repair_memotwinextra_score.py
+python research/evaluations/rtm_repair_memotwinextra_verify.py
+python research/evaluations/rtm_repair_memotwinaudit_score.py
+python research/evaluations/rtm_repair_memotwinaudit_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

@@ -7,8 +7,8 @@ from rtm_repair_memotwinaudit_metrics import metrics
 
 h, io, PINS = p.h, p.io, p.PINS
 DEST = p.file(8348, "score")
-LOCK = "CHECK8347"
-COMMIT = "LOCKHEAD"
+LOCK = "65a17397f28bbec7b4ab75072fb714d9bd7b19383073b8928d26ebebfe6c98cd"
+COMMIT = "ff887c3b455bb630ef79dc37077ef2268d9ca0a8"
 
 
 def observe(a, v, z):

@@ -6,8 +6,8 @@ from rtm_repair_memotwin_observe import observe
 
 p, io, PINS = h.p, h.io, h.PINS
 DEST = p.file(8336, "score")
-LOCK = "CHECK8335"
-COMMIT = "LOCKHEAD"
+LOCK = "de8e298a9b0eb9571acd5026ffdc64b6ec4a0765809bd407647ce0eaab343818"
+COMMIT = "ff887c3b455bb630ef79dc37077ef2268d9ca0a8"
 
 
 def evaluate(a, b, truth):
@@ -55,10 +55,26 @@ def report():
 
     for n, path, digest in (
         (8335, h.DEST, LOCK),
-        (8338, text.DEST, "CHECK8338"),
-        (8341, ignore.DEST, "CHECK8341"),
-        (8344, extra.DEST, "CHECK8344"),
-        (8347, audit.DEST, "CHECK8347"),
+        (
+            8338,
+            text.DEST,
+            "394f27f8d98ac3455ef363ff5c04897520fd7052fea7bbb9f0effddfb257c0d3",
+        ),
+        (
+            8341,
+            ignore.DEST,
+            "48456917943a61f8a270751ae4d7f456d9d1a6c239c8365b6fd989a48051acab",
+        ),
+        (
+            8344,
+            extra.DEST,
+            "435b10de3afc3f82e31f09e2e37c64b23f89fe353925374c143337e8335d4a41",
+        ),
+        (
+            8347,
+            audit.DEST,
+            "65a17397f28bbec7b4ab75072fb714d9bd7b19383073b8928d26ebebfe6c98cd",
+        ),
     ):
         if PINS[n] != digest:
             raise ValueError("Unfrozen reader")

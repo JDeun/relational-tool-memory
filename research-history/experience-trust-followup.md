@@ -58683,3 +58683,105 @@ R8336 채점 전에 별도 오류 모형을 고정한다. R8332의 유효한 과
 첫 질문을 제외한 첫 번째 표시 행의 결합 판독 점수에 8을 곱해 과거와 맞는 네 규칙의 상대 질량을 정한다. 첫 응답에 반대하는 두 규칙의 최고 질량에 0.25를 곱한 값이 첫 응답과 맞는 두 규칙 중 낮은 질량에 0.75를 곱한 값보다 크면 같은 질문을 감사한다. 그렇지 않으면 새 질문을 한다. 이는 규칙 식별을 목표로 할 때, 감사로 회복할 수 있는 확률과 새 구별 기회를 잃는 확률을 비교한 것이다. 보정이 정확하다고 전제하지 않는다. 결합 점수로 질문을 고르고 R8338의 가중 내부 쓰기를 사용하는 방법이 주 후보다. 선택은 한 행만으로 정하며 출력은 각 행의 표현만 쓴다. 모든 선택과 두 응답별 행동을 채점 전에 고정한다.
 
 내부 대조는 항상 새 질문, 항상 감사, 첫 응답과 가장 높은 규칙이 충돌하면 항상 감사하는 방법이다. 직접 대조는 같은 선택의 최상위 규칙 계산, 문장 평균·마지막 토큰·문자 빈도 각각의 같은 원리 선택과 직접 계산, 결합 판독으로 항상 감사·항상 새 질문이다. 4,096회 한영 표현군 8개 복원추출 시드 834704를 사용한다. 내부 대조 최고보다 2%p 이상 높고 95% 백분위수 구간 하한이 양수면 개선, 직접 최고에도 같은 조건을 만족하면 고유 이득이다. 매번 최고를 다시 고른다. 두 모델이 각각 통과해야 한다. 판단을 위해 실제로 보지 않은 응답은 대조의 잠재 결과 검산에만 쓴다. 이 방식은 항상 새 질문보다 개선될 여지가 있으나 강한 직접 대조를 넘기는 어려울 것으로 예상한다.
+
+### R8333 Qwen의 응답별 내부 쓰기 경로를 저장했다
+
+GB10에서 Qwen3.5-0.8B-Base의 조건 문장 평균과 마지막 위치를 읽었다. 각 1,024행의 14가지 내부 쓰기를 실행하고 중립 입력 256행의 두 가지 응답도 저장했다. 전체 수집 399.14초, 명시 조건의 경로당 23.62~23.70초였다. 이 시간은 직접 판독의 지연 시간과 비교한 값이 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwin_run.py) · [실험 정보](../research/results/rtm-autoresearch-8333-prefix-repair-memotwin-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8333-prefix-repair-memotwin-qwen.npz)
+
+### R8334 Gemma의 응답별 내부 쓰기 경로를 저장했다
+
+Gemma 4 E2B에서 별도 판독기를 학습했다. 같은 14가지 경로와 중립 대조를 수집했다. 전체 397.27초, 명시 조건의 경로당 22.69~22.73초였다. 두 모델 모두 훈련과 시험 사이에 기본 가중치와 기존 기억 쓰기 모듈이 바뀌지 않았는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwin_run.py) · [실험 정보](../research/results/rtm-autoresearch-8334-prefix-repair-memotwin-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8334-prefix-repair-memotwin-gemma.npz)
+
+### R8335 같은 기록에서 출발하는 질문과 조건부 예측을 고정했다
+
+64개 가능한 관측표에서 네 후보가 첫 응답에 두 개, 다음 응답에 하나로 좁혀졌다. 균등 후보와 중립 문장에서 표 복원 상한은 25·50·100%다. [채점 전 예측](https://github.com/JDeun/relational-tool-memory/commit/ff887c3b455bb630ef79dc37077ef2268d9ca0a8)에 R8335·8338·8341·8344·8347을 함께 저장했다. 각 단계의 JSON과 배열이 이 커밋의 바이트와 일치하고 같은 커밋에 결과가 없음을 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwin_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8335-prefix-repair-memotwin-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8335-prefix-repair-memotwin-policy.npz)
+
+### R8336 두 번의 신뢰 가능한 확인으로 두 모델이 모든 표를 복원했다
+
+한 번 물은 중립 문장의 미확인 일곱 칸을 모두 맞힌 수는 Qwen 47개, Gemma 48개로 상한 64개 이하다. 명시한 조건에서 두 번 확인하면 두 모델 모두 128개 요청에서 나머지 여섯 칸과 이미 확인한 두 칸을 전부 맞혔다. 같은 답을 받은 직접 계산도 128개다. 126개 이상, 응답 복원 및 비활성 보존을 모두 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwin_score.py) · [실험 정보](../research/results/rtm-autoresearch-8336-prefix-repair-memotwin-score.json) · [원본 배열](../research/results/rtm-autoresearch-8336-prefix-repair-memotwin-score.npz)
+
+### R8337 관측이 같은 요청의 네 원인과 개입 복원을 검산했다
+
+표현과 조건으로부터 규칙 표를 복원하고 응답 순서, 남은 후보, 실제 두 답에 해당하는 경로를 검산했다. 첫 답을 0에서 1로 바꾼 뒤 0으로 되돌리자 두 행동의 로짓이 모두 복원됐다. 요청마다 캐시를 초기화했다. 쓰기를 끈 일반 문장 120개의 전후 출력 차이는 두 모델 모두 0이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwin_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8337-prefix-repair-memotwin-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8337-prefix-repair-memotwin-verify.npz)
+
+### R8338 같은 응답에서 내부 쓰기 여섯 가지와 직접 계산 일곱 가지를 고정했다
+
+훈련 자료의 일곱 행동으로 회귀 표적을 재구성했다. 판독 점수를 내부에 쓰기 전 동결하고 같은 후보·같은 점수의 직접 계산, 평균·질의·문자·거리·기존 판독을 준비했다. 한 번의 응답으로 제한하고 다른 행이나 다른 요청의 점수를 합치지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwintext_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8338-prefix-repair-memotwintext-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8338-prefix-repair-memotwintext-policy.npz)
+
+### R8339 문장과 과거 후보를 함께 쓰면 개선됐지만 직접 계산을 넘지 못했다
+
+확인한 한 칸을 빼고 일곱 칸이 모두 맞은 요청은 내부 가중 쓰기 110·105개, 확인 생략 101·95개, 과거 제한 해제 101·98개, 중립 문장 47·48개, 쓰기 끔 0·0개다. 비교한 네 대조에는 사전 기준대로 개선됐다. 한 규칙 내부 쓰기와 같은 점수 직접 계산은 각각 112·112개, 문자 직접 계산은 123·123개다. 고유 이득은 두 모델 모두 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwintext_score.py) · [실험 정보](../research/results/rtm-autoresearch-8339-prefix-repair-memotwintext-score.json) · [원본 배열](../research/results/rtm-autoresearch-8339-prefix-repair-memotwintext-score.npz)
+
+### R8340 훈련 판독부터 답이 선택되지 않은 분기까지 다시 계산했다
+
+독립 커널 계산과 훈련 표적 복원으로 일곱 판독을 검증했다. 각 모델에서 최상위 규칙만 쓰면 896개 미확인 행동이 같은 점수의 직접 계산과 모두 일치했다. 가중 쓰기는 8·19개 행동에서 다르고, 직접 계산의 완전 정답 2·7개를 잃었으며 새로 맞힌 요청은 없다. 후자는 서술 분석이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwintext_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8340-prefix-repair-memotwintext-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8340-prefix-repair-memotwintext-verify.npz)
+
+### R8341 현재 문장과 충돌하면 과거 후보 제한을 해제하도록 고정했다
+
+과거 후보가 현재 정답을 포함하는 조건과 관측 전부를 뒤집어 배제하는 조건을 짝지었다. 같은 응답에서 제한 없이 고른 최고 규칙이 제한한 후보보다 0.20을 초과해 높을 때만 과거 제한을 풀었다. 모델 출력 두 경로를 행별로 선택했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinignore_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8341-prefix-repair-memotwinignore-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8341-prefix-repair-memotwinignore-policy.npz)
+
+### R8342 기록을 뒤집은 조건에서 회복했지만 절반씩 섞으면 항상 해제에 졌다
+
+유효한 과거에서 선별 해제는 108·102개, 항상 유지하면 110·105개였다. 뒤집은 조건에서는 선별 해제 87·85개, 항상 유지 0·0개다. 항상 해제는 두 조건 모두 101·98개였다. 두 조건을 같은 비율로 섞으면 선별 해제가 항상 해제보다 2.73·3.52%p 낮아 실패했다. 유효 조건의 손실 한도 2%p도 Gemma에서는 넘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinignore_score.py) · [실험 정보](../research/results/rtm-autoresearch-8342-prefix-repair-memotwinignore-score.json) · [원본 배열](../research/results/rtm-autoresearch-8342-prefix-repair-memotwinignore-score.npz)
+
+### R8343 해제를 선택한 행과 과거의 유효성에 따른 차이를 검산했다
+
+896행 중 유효한 기록은 35·41행, 뒤집은 기록은 677·685행에서 제한을 풀었다. 전달될 수 있는 두 응답 모두에 대해 후보와 점수 차이·채택 규칙·행동을 검산했다. 뒤집은 기록 비율을 바꿔 비교한 교점은 서술 분석이며 새 요청의 운영 기준으로 쓰지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinignore_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8343-prefix-repair-memotwinignore-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8343-prefix-repair-memotwinignore-verify.npz)
+
+### R8344 두 번째 확인 32회를 배정할 기준을 고정했다
+
+첫 답만 사용해 남은 후보들의 점수 차이가 작은 요청에 먼저 확인을 배정한다. 같은 내부 점수를 쓰는 역순과 무작위 기대, 결합·평균·마지막 토큰·문자 점수를 쓰는 직접 대조를 함께 고정했다. 한 번만 확인한 경우 두 번째 답은 전달하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinextra_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8344-prefix-repair-memotwinextra-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8344-prefix-repair-memotwinextra-policy.npz)
+
+### R8345 확신이 낮은 요청부터 확인하면 무작위 기대보다 개선됐다
+
+128개 중 가중 내부 쓰기 122·123개, 무작위 배정 기대 114.5·110.75개, 반대 순서 110·106개였다. 무작위 기대 대비 5.86·9.57%p 개선으로 내부 기준을 통과했다. 같은 점수의 직접 계산도 122·123개였고 문자 직접 계산은 126·126개로 고유 이득 기준은 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinextra_score.py) · [실험 정보](../research/results/rtm-autoresearch-8345-prefix-repair-memotwinextra-score.json) · [원본 배열](../research/results/rtm-autoresearch-8345-prefix-repair-memotwinextra-score.npz)
+
+### R8346 확인 예산과 똑같은 일곱 칸을 채점한 결과를 검산했다
+
+한영 표현군을 함께 복원추출할 때마다 점수 순위와 32건의 예산을 다시 계산했다. 두 번째로 확인한 칸도 포함해 일곱 칸을 일관되게 요구한 보조 평가에서 일곱 방법의 점수는 주 평가와 전부 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinextra_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8346-prefix-repair-memotwinextra-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8346-prefix-repair-memotwinextra-verify.npz)
+
+### R8347 현재 응답도 틀릴 수 있을 때 재확인과 새 질문을 선택했다
+
+첫 전달이 25% 확률로 뒤집히고 재확인은 정확하다고 가정했다. 첫 답에 반대하는 가장 강한 설명의 질량에 0.25를 곱한 값이 동의하는 두 설명 중 약한 설명의 질량에 0.75를 곱한 값보다 크면 원래 질문을 다시 묻는다. 그 외에는 두 설명을 구별하는 새 질문을 한다. 양쪽 분기의 질문과 여덟 행동을 미리 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinaudit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8347-prefix-repair-memotwinaudit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8347-prefix-repair-memotwinaudit-policy.npz)
+
+### R8348 재확인은 유용했지만 간단한 충돌 규칙을 넘지 못했다
+
+첫 답이 정상인 경우 122·115개, 반전인 경우 107·101개가 여덟 칸을 모두 맞혔다. 3대1 가중 기대 정답률은 92.38·87.11%다. 항상 새 질문은 75%, 최고 규칙과 충돌하면 다시 확인하는 방법은 92.19·86.72%, 문자 직접 판독과 선택은 98.83%였다. 내부 대조 최고 대비 차이가 2%p 미만이라 개선 기준은 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinaudit_score.py) · [실험 정보](../research/results/rtm-autoresearch-8348-prefix-repair-memotwinaudit-score.json) · [원본 배열](../research/results/rtm-autoresearch-8348-prefix-repair-memotwinaudit-score.npz)
+
+### R8349 질문을 바꿀 때 첫 응답의 오류도 따라가도록 검산했다
+
+전달된 답이 틀린 경우 그 값으로 정한 후속 질문을 실제로 다시 검사했다. 반복 감사는 두 번째 답으로 첫 값을 대체한다. 각 방법이 받는 답은 두 개다. 대조 계산의 잠재 응답과 선택 결과를 분리하고, 두 분기의 열 가지 행동 및 여덟 칸 성공 여부와 구간을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwinaudit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8349-prefix-repair-memotwinaudit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8349-prefix-repair-memotwinaudit-verify.npz)

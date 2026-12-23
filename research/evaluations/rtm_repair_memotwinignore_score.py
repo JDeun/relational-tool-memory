@@ -6,8 +6,8 @@ from rtm_repair_memotwinignore_metrics import metrics
 
 h, io, PINS = p.h, p.io, p.PINS
 DEST = p.file(8342, "score")
-LOCK = "CHECK8341"
-COMMIT = "LOCKHEAD"
+LOCK = "48456917943a61f8a270751ae4d7f456d9d1a6c239c8365b6fd989a48051acab"
+COMMIT = "ff887c3b455bb630ef79dc37077ef2268d9ca0a8"
 
 
 def one(a, z, j):

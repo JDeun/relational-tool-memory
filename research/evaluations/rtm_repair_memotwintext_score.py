@@ -6,8 +6,8 @@ from rtm_repair_memotwin_metrics import metrics
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8339, "score")
-LOCK = "CHECK8338"
-COMMIT = "LOCKHEAD"
+LOCK = "394f27f8d98ac3455ef363ff5c04897520fd7052fea7bbb9f0effddfb257c0d3"
+COMMIT = "ff887c3b455bb630ef79dc37077ef2268d9ca0a8"
 
 
 def evaluate(actions, z, j):
