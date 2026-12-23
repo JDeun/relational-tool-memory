@@ -64748,3 +64748,23 @@ R9084에서는 실제 담당이 바뀔 사전 확률이 절반이라, 무관한 
 직접 보정은 같은 초기값과 정규화 조건으로 따로 학습했다. 내부용 보정을 그대로 판독 후 적용하는 대조도 포함했다. 같은 문장에서 두 방향을 모델로 실행하고 이전 기록과 정정된 기록을 사용한 예측 점수 복원을 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9089-prefix-repair-memodaygradwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9089-prefix-repair-memodaygradwrite-policy.npz)
+
+### R9090 동결 모델의 도함수로 갱신한 뒤 새 문항에서 정답이 늘지 않았다
+
+512건 중 초기 내부 429건, 갱신 내부 420건, 같은 보정의 후단 424건, 별도 학습 후단 423건, 블록 전 직접 계산 436건이었다. 초기 대비 차이 구간은 [−21, 4]였고 양쪽 기관을 모두 맞힌 보고 수도 201건에서 195건으로 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-9090-prefix-repair-memodaygradwrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-9090-prefix-repair-memodaygradwrite-score.npz)
+
+### R9091 두 회귀식과 실제 도함수 및 판독을 검산하고 이번 갱신을 채택하지 않았다
+
+언어별 정규방정식의 상대 잔차는 최대 1.16×10⁻¹³ 이하였다. 갱신 내부는 영어 229건, 한국어 191건을 맞혔다. 실제 미분을 사용해도 독립 표본에서의 개선 및 내부 고유 우위 기준은 모두 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9091-prefix-repair-memodaygradwrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9091-prefix-repair-memodaygradwrite-verify.npz)
+
+### R9097∼9102 사전 등록 · 회귀 갱신을 폐기하고 관계 신호만 두 배로 쓰기
+
+R9090에서 동결 블록의 도함수를 따른 갱신은 한 차례 독립 시험에서 정답 수가 낮아 채택하지 않는다. 새 32개 정책은 취미 양봉 조합의 방문·대여와 모형 철도 동호회의 이용 규칙이다. 문항 형태와 기관별 반대 조치·오염·정정은 R9086과 같고 난수는 909701과 909702다. 이전 11개 자료와 같은 문장을 제외한다. 학습된 계수는 R9075에서 동결한 것만 사용한다. 이번 시험에서는 모델과 어댑터의 계수를 새로 학습하지 않는다.
+
+입력에서 예측한 긍정 점수 f와 근사 기준점 b 중 관계 방향 s를 받는 f만 두 배로 한다. 초기 쓰기는 (s f − b)u, 후보는 (2s f − b)u이다. 확대를 위해 보정 특성에 동결된 f의 계수와 절편만 한 번 더 사용한다. Qwen 18번째 블록에서 두 방향 모두 실행한다. 비교는 초기 내부, 쓰기 제거, 후단 a+2s f−b, 후단 a+s f−b, 직접 s f, s a, s(a+f)/2다. 정확히 같은 배치의 수치 계산을 공유하며 오염과 정정은 해당 두 방향의 실측 판독으로 재생한다.
+
+주 예측은 정상 512건에서 두 기관 모두 맞히는 보고가 256건 중 초기보다 8건 이상 늘고 전체 정답은 4건 넘게 줄지 않으며 모든 점수가 정정 후 복원되는 것이다. 정확도 개선은 초기 대비 8건 이상 우위와 정책 단위 양측 95% 짝 구간 하한 양수, 고유 우위는 제거와 다섯 직접 방식 각각에 같은 조건을 요구한다. 난수 910105로 32개 정책을 4,096회 짝 재표집한다. |f|<0.25인 보고와 나머지에서 두 기관의 답이 같아지는 횟수, 둘 다 오답인 횟수 및 직접 s f와 달라진 답 수를 분리한다. f가 작을 때 실패가 많더라도 그것만으로 인과를 단정하지 않는다. 일반 요청은 R9088의 기관 없는 경로 항등 검사를 재사용한다.
