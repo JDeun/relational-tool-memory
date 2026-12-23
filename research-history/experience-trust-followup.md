@@ -67028,3 +67028,36 @@ R9371∼9374는 어텐션 직후의 값에서 출발해 많은 요청을 묶었�
 - 내부 결합, 확신 1일 때만 한 문장을 인코딩하는 조건부 결합, 한 문장 직접 x·z·hz, 항상 두 문장을 읽고 같은 확신으로 섞는 softX·softHz, 두 문장을 읽되 선택한 문장의 x만 쓰는 직접 방식을 비교한다. R9368 순번은 0·0·3·4·5·6·8·3이다. 한 요청에서 두 문장은 한 번에 패딩해 입력한다. 시드 937502로 64개 요청의 순서를 섞은 후 요청마다 여덟 방식의 순서를 다시 섞는다. 방식별 첫 세 요청을 예열하고 64개를 전부 잰다.
 - GB10 단독 FP32, TF32 끔을 유지한다. 문장 구성과 토큰화, 장치 전송, 17층 어텐션까지 실제 모델 실행, 마지막 위치의 필요한 계산과 이진 점수 한 개를 호스트에서 받기까지 CUDA 동기화 경과 시간, CPU 시간, 추가 CUDA 할당 최고치, 보고 수, 패딩 전후 토큰 수를 저장한다. 모델 적재와 확신을 정하기까지의 도구 조회 및 후속 생성은 제외한다. 두 원본을 먼저 고정한다.
 - 배치 변경 전 R9368 대비 점수 최대 절대 오차 0.001 이내, 모든 판정 일치가 필요하다. 16개 상황을 시드 937701로 4,096회 짝 재표집한다. 총 시간당 정답 비율의 95% 구간을 보고한다. 조건부 구현은 원래 내부 구현보다 입력 토큰 합계가 줄고, 시간당 정답 비율 하한이 1을 넘으며, p95 지연과 추가 할당 최고치가 모두 늘지 않아야 절감으로 채택한다. 직접 대조별 우위에는 판정 일치 검산, 평균 정답 비열세, 시간당 정답 비율 하한 1 초과, p95와 최고 메모리 비증가가 필요하다. 두 문장을 읽는 직접 x와 한 문장 직접 x로 입력 비용을 분리한다.
+
+### R9375 Qwen 한 건씩 문장에서 판정까지
+
+한영 64건에서 질문 구성부터 점수 반환까지 실행했다. 확신 1은 45건이었다. 원래 내부는 두 보고씩 총 5,516토큰을, 조건부는 3,647토큰을 읽었다. 두 경우 모두 예열했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidenceprompt_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9375-prefix-repair-memodayconfidenceprompt-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9375-prefix-repair-memodayconfidenceprompt-qwen.npz)
+
+### R9376 Gemma 단건 지연과 입력 길이
+
+같은 문항을 Gemma 토큰으로 변환했다. 내부 결합 5,829토큰이 조건부에서 3,862토큰으로 줄었다. 추가 CUDA 최고 할당은 59.18→57.94MiB였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidenceprompt_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9376-prefix-repair-memodayconfidenceprompt-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9376-prefix-repair-memodayconfidenceprompt-gemma.npz)
+
+### R9377 확실할 때 한 문장만 읽는 효과
+
+정답은 그대로 Qwen 54건과 Gemma 52건이었다. Qwen 41.04→39.75ms와 Gemma 34.54→33.35ms로 두 모델 모두 내부 비용 절감 기준을 통과했다. 한 문장 x보다 각각 0.70ms와 1.69ms 느렸다. 항상 두 문장을 읽는 softHz와의 차이에는 문장 수가 영향을 준다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidenceprompt_score.py) · [실험 정보](../research/results/rtm-autoresearch-9377-prefix-repair-memodayconfidenceprompt-score.json) · [원본 배열](../research/results/rtm-autoresearch-9377-prefix-repair-memodayconfidenceprompt-score.npz)
+
+### R9378 토큰 수와 단건 판정 검산
+
+앞서 저장한 질문별 마지막 위치로 토큰 수를, 두 사실의 참값으로 정답 수를 재계산했다. 모든 점수의 부호가 고정 판독과 일치했고 최대 절대 오차는 0.00002462 이내였다. 도구 응답 대기와 모델의 후속 생성은 측정에서 빠졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfidenceprompt_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9378-prefix-repair-memodayconfidenceprompt-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9378-prefix-repair-memodayconfidenceprompt-verify.npz)
+
+### R9379∼9382 사전 등록 · 1일 때 한 번만 읽는 규칙을 직접 방식에도 준다
+
+R9377에서 조건부 내부가 두 문장을 항상 읽는 softHz보다 빨랐다. 같은 확신에서 직접 방식도 한 문장 처리를 허용하면 이 속도 차이는 사라질 것으로 예상한다. 확신이 1인 입력에서 softHz와 내부의 계산 결과가 같은 점을 이용한다.
+
+- 각 R9375 질문에 배정된 보고 쌍의 번호에 1을 더해 4로 나눈 나머지로 교체한다. 각 질문은 같은 문항의 다른 쌍으로 시험한다. 새 독립 도메인으로 세지 않는다. 시드 937901로 64개 이력·환경·기본 단계·기관을 다시 균일 추출한다. 원래 방향과 확신은 R9363 그대로 쓴다.
+- 순서대로 조건부 내부, 조건부 softHz, 조건부 softX, 한 문장 hz, 한 문장 x, 항상 두 문장인 기존 내부, 항상 두 문장인 softHz를 시험한다. R9368 순번은 0·8·6·5·3·0·8이다. 앞 세 방식은 확신 1일 때 각각 hz·hz·x를, 그 외에는 내부 결합·softHz·softX를 실행한다. 앞 두 방식은 확신 1에서 같은 함수를 호출한다. 보고 수와 패딩 전후 토큰 수가 앞 세 방식에서 모두 같아야 한다.
+- 시드 937902로 질의 64개와 각 질의 안의 일곱 방식 순서를 섞는다. 확신 1, 1 미만에 해당하는 첫 두 개씩으로 전 방식을 예열한다. R9375와 같은 GB10 단일 요청 측정 구간과 FP32, TF32 끔, 점수 허용 오차 0.001과 판정 일치를 유지한다. 양쪽 실측을 저장하고 고정한 뒤 채점한다. 총 정답 수와 입력, 평균과 p95 경과 시간, CPU 시간, 추가 최고 메모리와 정답당 시간을 함께 기록한다.
+- 16개 상황을 시드 938101로 4,096회 짝 재표집한다. 내부 조건부와 softHz 조건부 각각의 시간당 정답 비율을 다른 모든 방식에 대해 계산한다. 평균 정답 비열세, 비율의 95% 하한 1 초과, p95·추가 메모리 비증가 기준을 모두 충족해야 해당 상대 대비 효율 우위로 인정한다. 각 조건부와 자기 방식의 항상 두 문장 구현 사이에는 토큰 감소도 필요하다. 조건부 내부와 조건부 softHz의 차이를 주 비교로 두며 64건만으로 정확도 일반화를 주장하지 않는다.
