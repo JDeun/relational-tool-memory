@@ -59497,3 +59497,21 @@ R8438에서는 과거에 예외였던 상품 540개에 한정하면 내부 전�
 새로운 계정 2,048개에서 목표와 언어 배정을 고정했다. 예측 대상에 대한 현재 공급사와 예외, 실제 응답은 제공하지 않았다. 모의 판독과 적용 위치는 R8435·8436을 유지한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrisk_data.py) · [실험 정보](../research/results/rtm-autoresearch-8440-prefix-repair-memodayrisk-data.json) · [원본 배열](../research/results/rtm-autoresearch-8440-prefix-repair-memodayrisk-data.npz)
+
+### R8441 Qwen에서 새 계정의 가상 확인 경로를 수집했다
+
+새 목표와 과거에서 각 판독기의 가능한 두 질문과 응답 조합 393,216개를 계산했다. 예외 유지 확률이나 현재 답을 알려주지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrisk_run.py) · [실험 정보](../research/results/rtm-autoresearch-8441-prefix-repair-memodayrisk-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8441-prefix-repair-memodayrisk-qwen.npz)
+
+### R8442 Gemma에서 같은 경로를 수집하고 내부 정정을 실행했다
+
+같은 계정과 두 응답 조합으로 판독기별 일수 점수를 보존했다. 가상 경로 120개에서 실제 전체 순전파와 두 번째 값 변경·정정, 일반 입력에서 쓰기 끔과 강제 쓰기를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrisk_run.py) · [실험 정보](../research/results/rtm-autoresearch-8442-prefix-repair-memodayrisk-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8442-prefix-repair-memodayrisk-gemma.npz)
+
+### R8443 네 환경의 평균과 최대 손실에 따라 고른 질문을 각각 고정했다
+
+각 판독기의 324개 질문표에서 네 환경의 기대 적중률을 정수 가중치로 계산했다. 평균과 최대 후회 최소화 각각의 질의와 가상 응답표를 저장했다. 베이즈의 답 선택은 두 계획 모두 평균 환경으로 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrisk_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8443-prefix-repair-memodayrisk-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8443-prefix-repair-memodayrisk-policy.npz)
