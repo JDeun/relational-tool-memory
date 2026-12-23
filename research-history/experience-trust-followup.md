@@ -61361,3 +61361,21 @@ Qwen과 Gemma 각각 세 초기값으로 R8669와 같은 두 벡터 개입을 �
 두 모델 모두 전체에서 원문 내부 대비 +2%p 이상, 문형 단위 4096회 짝 재표집(868104) 양측 95% 하한 양수여야 개선이다. 적용 대상의 판별은 충돌 조건에서 양 언어 각 60% 이상이어야 한다. 내부 고유 우세는 전체에서 각 직접 대조와 기억 끔 대비 +2%p와 하한 양수, 복원 전건 일치, 비활성 일반 문항 보존까지 요구한다. 두 조건이 일치한 경우와 충돌한 경우를 나눠 보고한다. 독립 단위는 시험 문형 32개다.
 
 GB10에서 백본별로 첫 초기값 256건을 8건 묶음으로 순환해 네 번 잰다. 원문과 교환문의 은닉값을 이미 확보한 뒤부터 날짜를 CPU로 돌려줄 때까지 대칭 내부 기록, 원문 내부 기록, 대칭 동일 크기 직접 계산, 대칭 점수표의 시간과 추가 할당, 초당 정답을 잰다. 같은 측정 배치와 순번은 R8669의 것을 쓴다. 교환문 추가 인코딩 비용은 별도이며 실제 동적 질의에는 불리한 한계다. 모든 시간 측정의 예측이 동결 표와 일치해야 유효하다. 대칭 내부가 원문과 대칭 직접보다 각각 초당 정답이 많고 배치 p95와 추가 할당이 크지 않아야 비용까지 우세로 본다. 주 방식은 비용에서 불리할 것으로 예상한다. 일반 문항은 비활성 경로의 회귀 대조로 한정한다.
+
+### R8679 반전 도중의 개선과 복귀 기간 손실
+
+신뢰도가 역전된 동안 고정 대비 Qwen +6.50%p, Gemma +6.25%p였다. 복귀 기간에는 각각 약 2.35%p와 2.29%p 낮아 사전 기준에 미달했다. 무작위 대비로는 적응 기준을 통과했으나 두 모델 모두 직접 계산보다 나은 고유 이득을 보이지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylag_score.py) · [실험 정보](../research/results/rtm-autoresearch-8679-prefix-repair-memodaylag-score.json) · [원본 배열](../research/results/rtm-autoresearch-8679-prefix-repair-memodaylag-score.npz)
+
+### R8681 두 명사 공존 및 교환 짝 동결
+
+훈련 128건과 평가 256건이 겹치지 않는다. 공지 문구에서 두 명사를 치환한 결과로만 상대를 찾고 시험 순서를 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysubject_data.py) · [실험 정보](../research/results/rtm-autoresearch-8681-prefix-repair-memodaysubject-data.json) · [원본 배열](../research/results/rtm-autoresearch-8681-prefix-repair-memodaysubject-data.npz)
+
+### R8682 계정별 개입 결과와 과거 한 건 동결
+
+과거 주문 8,192건과 별도 현재 조회, 훈련용 정답 및 날짜 기록 벡터를 고정했다. 현재 시험 정답은 백본에 전달하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaysubject_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8682-prefix-repair-memodaysubject-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8682-prefix-repair-memodaysubject-extra.npz)

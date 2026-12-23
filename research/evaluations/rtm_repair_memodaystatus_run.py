@@ -29,7 +29,7 @@ def replay(tail, rec, w, writer, signed, dates):
 
 
 @torch.no_grad()
-def capture(tail, tok, public, ep, name, device, history=None):
+def capture(tail, tok, public, ep, name, device, history=None, extension=None):
     tr, _ = live.collect(tail, tok, public["trainPrompts"], device)
     a, lines = live.collect(tail, tok, public["prompts"], device)
     base, _ = live.collect(tail, tok, public["general"], device)
@@ -94,6 +94,30 @@ def capture(tail, tok, public, ep, name, device, history=None):
             rows[-1].update(
                 previous=asarray(prev), previousLogits=asarray(prior_logits)
             )
+        if extension is not None:
+            rows[-1].update(
+                extension(
+                    tail,
+                    tok,
+                    public,
+                    ep,
+                    device,
+                    a,
+                    lines,
+                    base,
+                    p,
+                    order,
+                    dates,
+                    factors,
+                    center,
+                    w,
+                    linear,
+                    writer,
+                    raw,
+                    j,
+                    out,
+                )
+            )
         print("validated", seed, flush=True)
         if j == 0:
             out.update(
@@ -115,7 +139,18 @@ def capture(tail, tok, public, ep, name, device, history=None):
     return out
 
 
-def run(name, path, root, out, device="cuda", *, config=data, first=8657, history=None):
+def run(
+    name,
+    path,
+    root,
+    out,
+    device="cuda",
+    *,
+    config=data,
+    first=8657,
+    history=None,
+    extension=None,
+):
     start = clock(device)
     torch.set_num_threads(4)
     torch.set_float32_matmul_precision("highest")
@@ -138,7 +173,7 @@ def run(name, path, root, out, device="cuda", *, config=data, first=8657, histor
     net.to(device)
     tail = make_tail(net, tok)
     versions = [t._version for t in net.parameters()]
-    raw = capture(tail, tok, public, ep, name, device, history)
+    raw = capture(tail, tok, public, ep, name, device, history, extension)
     if versions != [t._version for t in net.parameters()] or not all(
         np.isfinite(x).all() for x in raw.values()
     ):
@@ -161,6 +196,7 @@ def run(name, path, root, out, device="cuda", *, config=data, first=8657, histor
             "steps": 384,
             "batch": 128,
             "timed": ["internal", "copy", "matched", "compiled"],
+            **getattr(config, "PROFILE", {}),
             "layout": "Cached post-encoding timings, 4 passes of 32 groups of 8. Live checks for both edits and day writing. Receipts in clean/damaged/restored order.",
         },
         raw,
