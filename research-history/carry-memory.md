@@ -13984,6 +13984,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8395-첫-예측을-유지할-수-있는-조건을-모든-경로에-적용했다)에서 입력과 검증 범위를 확인한다.
 
+## R8396 새 이력 4,096개에서 유효한 개별 경험의 보존을 재시험했다
+
+[실험 기록](experience-trust-followup.md#r8396-새-이력-4096개에서-유효한-개별-경험의-보존을-재시험했다)에서 입력과 검증 범위를 확인한다.
+
+## R8397 실제 실행과 개별 예외의 이득과 손실을 다시 계산했다
+
+[실험 기록](experience-trust-followup.md#r8397-실제-실행과-개별-예외의-이득과-손실을-다시-계산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17775,6 +17783,8 @@ python research/evaluations/rtm_repair_memodayhold_data.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayhold_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYHOLD_QWEN_OUT"
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayhold_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYHOLD_GEMMA_OUT"
 python research/evaluations/rtm_repair_memodayhold_policy.py
+python research/evaluations/rtm_repair_memodayhold_score.py
+python research/evaluations/rtm_repair_memodayhold_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

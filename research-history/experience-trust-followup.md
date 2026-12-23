@@ -59145,3 +59145,15 @@ R8385의 세 판독을 사용했다. 첫 응답을 반영한 뒤 두 번째 응�
 내부·외부 쓰기, 학습한 직접 판독, 알려진 분포의 베이즈 판독, 과거 복사의 원래 예측과 두 응답 모두 과거와 맞을 때의 보호 조건을 현재 시험 정답 조회 전에 저장했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayhold_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8395-prefix-repair-memodayhold-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8395-prefix-repair-memodayhold-policy.npz)
+
+### R8396 새 이력 4,096개에서 유효한 개별 경험의 보존을 재시험했다
+
+첫 판단을 보호하며 두 번 확인한 경우 한 번 확인했을 때보다 9.30·9.23%p 개선됐고 선별적 복원 기준도 두 모델에서 통과했다. 보호하지 않은 원래 방식은 Gemma에서만 선별적 복원 기준을 통과했다. 강한 직접 계산이 보호한 내부 모델보다 0.63·0.74%p 앞섰다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhold_score.py) · [실험 정보](../research/results/rtm-autoresearch-8396-prefix-repair-memodayhold-score.json) · [원본 배열](../research/results/rtm-autoresearch-8396-prefix-repair-memodayhold-score.npz)
+
+### R8397 실제 실행과 개별 예외의 이득과 손실을 다시 계산했다
+
+유지·철회에서 같은 응답을 받은 과거 예외 1,297개에서는 한쪽에서 고친 225·158개를 다른 쪽에서 잃었다. 모든 조건에서 보호 규칙의 순이득은 65,536개 중 25·12개였다. [결과와 한계](../docs/delivery-exceptions.md)에 원래 두 번 확인, 보호 규칙, 외부 쓰기, 직접 계산을 나눠 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhold_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8397-prefix-repair-memodayhold-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8397-prefix-repair-memodayhold-verify.npz)
