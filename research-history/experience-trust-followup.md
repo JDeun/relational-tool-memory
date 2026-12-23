@@ -60089,3 +60089,9 @@ Qwen3.5-0.8B-Base, Gemma 4 E2B를 동결한다. 마지막 MLP 입력을 훈련 �
 [문장 생성기](../research/evaluations/rtm_repair_memodaycontext_text.py)에서 훈련 16문형과 시험 32문형을 분리했다. 두 도시 중 한 곳만 개별 배송 약속을 지킨다. 지역명 배치와 주문 지역을 교차하고 한국어와 영어를 짝지었다. 훈련 128개와 시험 256개를 고정했다. 시험 문자열은 개별로 섞었고 같은 쌍의 다른 문장은 추론에 주지 않는다. R8383의 일반 입력 120개도 함께 보존했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycontext_data.py) · [실험 정보](../research/results/rtm-autoresearch-8518-prefix-repair-memodaycontext-data.json) · [원본 배열](../research/results/rtm-autoresearch-8518-prefix-repair-memodaycontext-data.npz)
+
+### R8519 두 번의 조회와 경쟁하는 두 배송일
+
+[SQLite 실험](../research/evaluations/rtm_repair_memodaycontext_sql.py)에서 훈련 32건과 별도 시험 32건에 두 번씩 조회했다. 상품 하나로는 항상 공급사 두 곳이 남고 둘을 합쳐야 한 곳으로 좁혀진다. 목표 상품은 조회 서비스에 저장하지 않았다. 과거 약정과 일반 배송일이 다른 두 후보를 모든 경로가 공유한다. 시험 32건 각각의 응답 하나를 잘못 기록하면 일반 배송일만 바뀌고 정정하면 두 후보 모두 복원됐다. 학습에 제공하는 정답은 훈련 배송일뿐이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontext_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8519-prefix-repair-memodaycontext-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8519-prefix-repair-memodaycontext-extra.npz)
