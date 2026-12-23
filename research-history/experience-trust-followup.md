@@ -59633,3 +59633,21 @@ R8451과 R8457에서 실제 전환 직후 네 주문은 매번 초기화한 쪽�
 새 128개 흐름에 주문이 각각 64건이다. 훈련 법칙 아래에서 과거 정답, 이전 두 관측, 현재 두 관측을 순서대로 사용해 전환 우도비를 구했다. 독립적으로 앞부분만 계산해 미래 의존성을 검사했다. 정정 시험은 현재 기록에서 가능한 배송일을 순환 순서로 찾아 다른 일수가 있으면 그 값으로 바꾼다. 불가능한 일수로 바꾸면 조건부 확률이 정의되지 않기 때문이다. 원래 기록으로 되돌린 뒤 약화율이 복원되는지 확인했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayalarm_data.py) · [실험 정보](../research/results/rtm-autoresearch-8458-prefix-repair-memodayalarm-data.json) · [원본 배열](../research/results/rtm-autoresearch-8458-prefix-repair-memodayalarm-data.npz)
+
+### R8459 Qwen의 세 학습 결과에 현재 관측과 과거 기억을 함께 적용했다
+
+GB10에서 동결한 세 판독 경로의 순환 상태와 11개 판독 코드, 쓰기 끔을 포함한 12개 점수 및 전반부·정정·일반 입력·실모델 검증 표본을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalarm_run.py) · [실험 정보](../research/results/rtm-autoresearch-8459-prefix-repair-memodayalarm-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8459-prefix-repair-memodayalarm-qwen.npz)
+
+### R8460 Gemma에도 같은 전환 신호와 약화 조건을 적용했다
+
+세 훈련 시드에서 각 8,192건의 예측을 수집했다. 모든 시험에서 가중치를 고정했다. 모델별 저장 파일 해시가 원격 원본과 일치한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalarm_run.py) · [실험 정보](../research/results/rtm-autoresearch-8460-prefix-repair-memodayalarm-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8460-prefix-repair-memodayalarm-gemma.npz)
+
+### R8461 두 모델의 예측과 4개 관계 계산 대조를 고정했다
+
+복사, 정적 계산, 훈련 전환율을 가정한 계산, 시험 법칙을 아는 순방향 계산까지 16개 예측을 먼저 보존했다. 구간과 정답은 동결 뒤에 재구성한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayalarm_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8461-prefix-repair-memodayalarm-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8461-prefix-repair-memodayalarm-policy.npz)
