@@ -60095,3 +60095,21 @@ Qwen3.5-0.8B-Base, Gemma 4 E2B를 동결한다. 마지막 MLP 입력을 훈련 �
 [SQLite 실험](../research/evaluations/rtm_repair_memodaycontext_sql.py)에서 훈련 32건과 별도 시험 32건에 두 번씩 조회했다. 상품 하나로는 항상 공급사 두 곳이 남고 둘을 합쳐야 한 곳으로 좁혀진다. 목표 상품은 조회 서비스에 저장하지 않았다. 과거 약정과 일반 배송일이 다른 두 후보를 모든 경로가 공유한다. 시험 32건 각각의 응답 하나를 잘못 기록하면 일반 배송일만 바뀌고 정정하면 두 후보 모두 복원됐다. 학습에 제공하는 정답은 훈련 배송일뿐이다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaycontext_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8519-prefix-repair-memodaycontext-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8519-prefix-repair-memodaycontext-extra.npz)
+
+### R8520 Qwen의 적용 조건 학습과 쓰기 위치 비교
+
+동결 백본에서 훈련 문장으로 중심화한 마지막 MLP 입력을 [같은 폭의 게이트](../research/evaluations/rtm_repair_memodaycontext_layer.py)에 전달했다. 내부·외부·직접 경로의 초기값, 훈련 순서와 학습 파라미터 수를 맞췄다. 각 경로의 학습 시간과 손실, 가중치, 실제 쓰기와 재생 점수, 일반 문장 반응을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontext_run.py) · [실험 정보](../research/results/rtm-autoresearch-8520-prefix-repair-memodaycontext-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8520-prefix-repair-memodaycontext-qwen.npz)
+
+### R8521 Gemma에서 같은 조건과 두 가지 기억 후보 비교
+
+같은 문장과 주문, 초기값 셋 및 학습 절차를 적용했다. 두 모델을 GB10 한 대에서 겹쳐 실행해 전체 91.66초가 걸렸다. 각 프로세스의 소요 시간은 Qwen 64.18초와 Gemma 91.65초다. 단독 실행 시간과의 속도 비교는 하지 않았다. 두 모델의 원본과 메타데이터 해시를 원격과 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontext_run.py) · [실험 정보](../research/results/rtm-autoresearch-8521-prefix-repair-memodaycontext-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8521-prefix-repair-memodaycontext-gemma.npz)
+
+### R8522 문장 적용 조건 판독 13종의 예측 고정
+
+내부·외부·직접 경로의 8일 점수와 두 종류의 게이트로부터 후보를 그대로 택하는 대조, 훈련 문장만으로 맞춘 릿지 대조 넷, 쓰기 끔 및 두 기억 제거와 반반 혼합의 예측을 모두 고정했다. 릿지와 별도 이진 게이트의 훈련 신호는 두 후보와 훈련 정답의 일치에서 얻었다. 시험 시 주문별 공급사를 고르는 계산은 모든 방식에서 공통이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycontext_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8522-prefix-repair-memodaycontext-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8522-prefix-repair-memodaycontext-policy.npz)
