@@ -60219,3 +60219,15 @@ R8530에서는 하나의 게이트가 쓰기 전에 사실상 답을 골랐다. 
 기존 방식 13개와 새 방식 6개의 예측을 전부 고정했다. 두 후보를 따로 쓴 점수를 더하는 대조에서는 비활성 점수가 두 번 들어가므로 한 번 뺐다. 개별 오답 변화와 두 후보만 허용한 재채점, 방향 성분 집중도는 보조 분석으로만 본다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaydual_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8536-prefix-repair-memodaydual-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8536-prefix-repair-memodaydual-policy.npz)
+
+### R8537 두 벡터의 동시 쓰기와 각각 쓴 점수의 합 비교
+
+[두 벡터 비교](../docs/separate-delivery-writes.md)에서 쌍 정답률은 Qwen 66.23%, Gemma 48.70%였다. 가장 강한 직접 계산보다 각각 1.76%p와 9.11%p 낮았다. Gemma는 개별 점수 합보다 쌍 정답률이 3.14%p 높았지만 전체 정답률에서는 1.18%p 차이에 그쳤다. 두 모델 공통 채택 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydual_score.py) · [실험 정보](../research/results/rtm-autoresearch-8537-prefix-repair-memodaydual-score.json) · [원본 배열](../research/results/rtm-autoresearch-8537-prefix-repair-memodaydual-score.npz)
+
+### R8538 벡터 적용의 수치 검산과 후보 선택 오류
+
+[별도 검산](../research/evaluations/rtm_repair_memodaydual_math.py)에서 역할 차이와 각 기여를 재구성했다. 조회값 오염 후 정정하면 두 모델에서 각각 세 초기값 합계 24,576개 쓰기와 점수가 모두 복원됐다. 가능한 두 날짜만 선택하게 해도 두 모델의 전체 정답률 변화는 0.11%p 미만이었다. 318개 테스트와 R8446~8538의 65단계 재계산 및 모델 원본 28단계 대조를 마쳤다. 1,660쌍의 해시를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydual_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8538-prefix-repair-memodaydual-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8538-prefix-repair-memodaydual-verify.npz)
