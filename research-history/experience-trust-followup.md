@@ -64788,3 +64788,21 @@ Qwen 종료 후 맥 CPU에서 R9094의 1,536개 상황과 네 정책을 재실�
 난수 909702로 같은 보고에 필요한 두 조치를 정하고 첫 코드의 대응은 유지한 채 둘째 연결만 바꿨다가 복원했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaystrengthen_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9098-prefix-repair-memodaystrengthen-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9098-prefix-repair-memodaystrengthen-extra.npz)
+
+### R9099 같은 문맥에서 기본 쓰기와 관계 신호를 두 배로 한 쓰기를 실행했다
+
+공통 처리 124.35초, 두 방향의 기본 블록 재실행 15.83초, 확대 후 블록 재실행 15.68초가 걸렸다. 첫 묶음의 두 방향과 두 쓰기는 각각 전체 실행과 최대 차이가 0이었다. 시간 우위 판정을 위한 반복 계측은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystrengthen_run.py) · [실험 정보](../research/results/rtm-autoresearch-9099-prefix-repair-memodaystrengthen-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9099-prefix-repair-memodaystrengthen-qwen.npz)
+
+### R9100 신호만 두 배로 했는지 계수를 검산하고 직접 보정도 동결했다
+
+기준점 보정 계수는 바꾸지 않았다. 관계 신호 부분의 기존 계수와 절편을 한 번 더 사용해 실제 내부에 쓰고 같은 값을 직접 판독 후 적용하는 경로를 만들었다. 관측 정정 후 모든 점수가 복원됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystrengthen_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9100-prefix-repair-memodaystrengthen-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9100-prefix-repair-memodaystrengthen-policy.npz)
+
+### R9103 조회한 답을 고정하고 판단 규칙만 아홉 번씩 다시 실행했다
+
+1,536개 상황에서 검사 대상·응답·최종 결정이 원본과 모두 같았다. SQL과 모델 실행은 빼고 네 가지 규칙의 CPU와 경과 시간을 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycheckcost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9103-prefix-repair-memodaycheckcost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9103-prefix-repair-memodaycheckcost-measure.npz)

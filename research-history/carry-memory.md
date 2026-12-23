@@ -16796,6 +16796,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9098-이전-시험에서-가져온-대응표가-없도록-코드와-조치-관계를-새로-추출했다)에서 입력과 검증 범위를 확인한다.
 
+## R9099 같은 문맥에서 기본 쓰기와 관계 신호를 두 배로 한 쓰기를 실행했다
+
+[실험 기록](experience-trust-followup.md#r9099-같은-문맥에서-기본-쓰기와-관계-신호를-두-배로-한-쓰기를-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R9100 신호만 두 배로 했는지 계수를 검산하고 직접 보정도 동결했다
+
+[실험 기록](experience-trust-followup.md#r9100-신호만-두-배로-했는지-계수를-검산하고-직접-보정도-동결했다)에서 입력과 검증 범위를 확인한다.
+
+## R9103 조회한 답을 고정하고 판단 규칙만 아홉 번씩 다시 실행했다
+
+[실험 기록](experience-trust-followup.md#r9103-조회한-답을-고정하고-판단-규칙만-아홉-번씩-다시-실행했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21290,6 +21302,9 @@ python research/evaluations/rtm_repair_memodaygradwrite_score.py
 python research/evaluations/rtm_repair_memodaygradwrite_verify.py
 python research/evaluations/rtm_repair_memodaystrengthen_data.py
 python research/evaluations/rtm_repair_memodaystrengthen_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaystrengthen_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYSTRENGTHEN_QWEN_OUT"
+python research/evaluations/rtm_repair_memodaystrengthen_policy.py
+# OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 python research/evaluations/rtm_repair_memodaycheckcost_measure.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
