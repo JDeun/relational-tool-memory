@@ -59243,3 +59243,21 @@ R8402에서는 문장을 따로 인코딩할 때보다 함께 입력한 구간 �
 행동 허용은 추가 부정 예시로 학습한 행동 구간·마지막 벡터 결합 점수다. 한영 훈련 표현군 하나와 일반 5건을 함께 제외하는 24회 교차 검증에서 원래 순서의 부정 예측 점수 최댓값과 0 중 큰 값을 문턱으로 정한다. 주 후보는 원래와 뒤집은 두 점수가 모두 문턱을 넘을 때만 허용한다. 일반 문장은 원래 점수만 평가한다. 비교는 기존 훈련만 쓴 전체 문맥과 독립 구간, 추가 훈련 뒤 한 순서만 쓰고 문턱 0, 두 순서에 문턱 0, 한 순서와 보정한 문턱, 추가 예시를 반영한 문자 판독이다. 별도로 두 순서의 대상 선택이 일치하지 않으면 거부하는 경우를 측정한다. 계정 선택은 허용 여부와 분리해 모든 구조화된 요청에서 평가할 수 있다.
 
 주 지표는 세 요청을 함께 맞힌 묶음 수다. 이전 훈련의 전체 문맥 및 새 훈련의 한 순서·문턱 0보다 두 모델 각각 +2%p 이상, 표현군 단위 4,096회 짝지은 복원추출(841404)에서 차이의 95% 구간 하한이 양수여야 개선으로 판정한다. 문자에도 같은 기준을 요구한다. 계정 순서 효과는 행동 문턱을 적용하기 전 허용 요청에서의 지칭 정확도로 따로 보고한다. 엄격한 통과에는 잘못된 계정과 부정 요청 접근, 새 일반 문장의 원시 허용이 모두 0건이고 올바른 접근이 95% 이상이어야 한다. 부정 학습과 보정이 접근 오류를 줄여도 보수적인 문턱은 실제 조회 요청을 차단할 수 있다. 이 시험은 계정 선택까지 평가한다. 배송일 예측과 결합한 표본은 별도로 기록한다.
+
+### R8408 정확한 계정의 배송일과 대응하는 무조회까지 한 번에 채점했다
+
+내부 쓰기는 384쌍 중 296·276쌍, 동일 계정을 고른 베이즈는 308·284쌍, 전체 문맥으로 계정을 고른 베이즈는 323·318쌍이었다. 주 경로에서 계정은 틀렸어도 날짜가 맞은 6·14건은 실패로 셌다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwofetch_score.py) · [실험 정보](../research/results/rtm-autoresearch-8408-prefix-repair-memotwofetch-score.json) · [원본 배열](../research/results/rtm-autoresearch-8408-prefix-repair-memotwofetch-score.npz)
+
+### R8409 잘못된 대상과 추가 확인 기록을 계정별로 검산했다
+
+32개 가설을 독립적으로 열거해 두 조회의 상대와 응답을 재현했다. 장문 입력에서 쓰기 끔보다는 개선했으나 가장 강한 직접 대조에 비해 7.03·10.94%p 낮았다. 짧은 문맥으로 다시 입력했을 때와의 차이는 0·4건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwofetch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8409-prefix-repair-memotwofetch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8409-prefix-repair-memotwofetch-verify.npz)
+
+### R8410 새 표현과 상품을 언급하는 무조회 요청을 추가했다
+
+새 한영 24개 표현군에서 요청 384개와 각각의 인용·취소 및 이력이 필요 없는 주변 과제 768건을 만들었다. 일반 문장 72개는 별도 평가한다. 훈련에는 새로운 부정 예시 384개와 이전 일반 문장 120개를 추가한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoswap_data.py) · [실험 정보](../research/results/rtm-autoresearch-8410-prefix-repair-memotwoswap-data.json) · [원본 배열](../research/results/rtm-autoresearch-8410-prefix-repair-memotwoswap-data.npz)
