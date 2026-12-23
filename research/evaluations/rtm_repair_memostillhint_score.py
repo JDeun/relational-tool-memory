@@ -6,8 +6,8 @@ from rtm_repair_memostillhint_metrics import metrics, selected
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8375, "score")
-LOCK = "CHECK8374"
-COMMIT = "LOCKHEAD"
+LOCK = "3c5f557d8b8664050ec8f0438a955f4c6e48f2a0e08be513ef0c5f333e27d8ca"
+COMMIT = "7f403814b393f9edf8051a8d92de3a4b5d976b1c"
 
 
 def evaluate(a, z, prior, j):

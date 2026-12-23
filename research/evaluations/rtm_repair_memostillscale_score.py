@@ -6,8 +6,8 @@ from rtm_repair_memostillprobe_metrics import calibrated
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8369, "score")
-LOCK = "CHECK8368"
-COMMIT = "LOCKHEAD"
+LOCK = "1b078425bed9ceef10c4635a332e2956e86bd1f2293e7642331ea0a6108382b1"
+COMMIT = "7f403814b393f9edf8051a8d92de3a4b5d976b1c"
 
 
 def one(a, z, j):

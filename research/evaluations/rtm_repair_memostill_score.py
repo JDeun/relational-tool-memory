@@ -7,8 +7,8 @@ from rtm_repair_memostill_metrics import main
 
 p, io, PINS = h.p, h.io, h.PINS
 DEST = p.file(8354, "score")
-LOCK = "CHECK8353"
-COMMIT = "LOCKHEAD"
+LOCK = "596b75b34fc5444f34a61ca79efb850b019e1431664480dcf77aa532234b1328"
+COMMIT = "7f403814b393f9edf8051a8d92de3a4b5d976b1c"
 
 
 def observe(s, v, a, caller=ask):
@@ -63,12 +63,36 @@ def report():
 
     for n, path, digest in (
         (8353, h.DEST, LOCK),
-        (8356, trust.DEST, "CHECK8356"),
-        (8359, budget.DEST, "CHECK8359"),
-        (8365, diagnosis.DEST, "CHECK8365"),
-        (8368, scale.DEST, "CHECK8368"),
-        (8371, bound.DEST, "CHECK8371"),
-        (8374, hint.DEST, "CHECK8374"),
+        (
+            8356,
+            trust.DEST,
+            "228cf19110ae6ddf8b9468cfd6e3bec3a1f2c71a4c9d5366e76df5b302bab811",
+        ),
+        (
+            8359,
+            budget.DEST,
+            "7b3e565eeb87c3eb561e94e4e1bd4e7b289fc4b3bce9dc6a4ee7a03b3cb1c29a",
+        ),
+        (
+            8365,
+            diagnosis.DEST,
+            "899daccfb64ec06772b856c9ea52b57e953091394266fff3de2839f8bb0c0f60",
+        ),
+        (
+            8368,
+            scale.DEST,
+            "1b078425bed9ceef10c4635a332e2956e86bd1f2293e7642331ea0a6108382b1",
+        ),
+        (
+            8371,
+            bound.DEST,
+            "bf2882c1565731e15db2d8f4e57d1e1565f9c57113f98599ccca4939092b117c",
+        ),
+        (
+            8374,
+            hint.DEST,
+            "3c5f557d8b8664050ec8f0438a955f4c6e48f2a0e08be513ef0c5f333e27d8ca",
+        ),
     ):
         if PINS[n] != digest:
             raise ValueError("Unfrozen reader")

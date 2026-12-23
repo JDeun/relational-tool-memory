@@ -13804,6 +13804,110 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8350-조건-문장을-먼저-읽는-새-한영-시험을-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8351 Qwen에서 조건을 영수증보다 먼저 읽었다
+
+[실험 기록](experience-trust-followup.md#r8351-qwen에서-조건을-영수증보다-먼저-읽었다)에서 입력과 검증 범위를 확인한다.
+
+## R8352 Gemma에서 상태를 바꿔 조건 표현을 확인했다
+
+[실험 기록](experience-trust-followup.md#r8352-gemma에서-상태를-바꿔-조건-표현을-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R8353 상태별 판독과 문장별 판독의 예측을 고정했다
+
+[실험 기록](experience-trust-followup.md#r8353-상태별-판독과-문장별-판독의-예측을-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8354 한 번의 현재 확인과 조건 우선 판독을 비교했다
+
+[실험 기록](experience-trust-followup.md#r8354-한-번의-현재-확인과-조건-우선-판독을-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R8355 훈련 표적과 두 응답의 열 가지 선택을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8355-훈련-표적과-두-응답의-열-가지-선택을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8356 과거가 지지하는 규칙에 유한한 점수를 더했다
+
+[실험 기록](experience-trust-followup.md#r8356-과거가-지지하는-규칙에-유한한-점수를-더했다)에서 입력과 검증 범위를 확인한다.
+
+## R8357 유효한 과거와 반전 기록을 9대1로 평가했다
+
+[실험 기록](experience-trust-followup.md#r8357-유효한-과거와-반전-기록을-9대1로-평가했다)에서 입력과 검증 범위를 확인한다.
+
+## R8358 잘못된 과거를 포함한 가중 성공을 재구성했다
+
+[실험 기록](experience-trust-followup.md#r8358-잘못된-과거를-포함한-가중-성공을-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R8359 추가 질문 예산 64회의 조건별 순위를 고정했다
+
+[실험 기록](experience-trust-followup.md#r8359-추가-질문-예산-64회의-조건별-순위를-고정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8360 한 번 더 물을 대상을 불확실한 순서로 골랐다
+
+[실험 기록](experience-trust-followup.md#r8360-한-번-더-물을-대상을-불확실한-순서로-골랐다)에서 입력과 검증 범위를 확인한다.
+
+## R8361 중복 추출에서도 64개만 다시 골랐다
+
+[실험 기록](experience-trust-followup.md#r8361-중복-추출에서도-64개만-다시-골랐다)에서 입력과 검증 범위를 확인한다.
+
+## R8362 서로 다른 세 가지 질문의 역할을 열거했다
+
+[실험 기록](experience-trust-followup.md#r8362-서로-다른-세-가지-질문의-역할을-열거했다)에서 입력과 검증 범위를 확인한다.
+
+## R8363 Qwen에서 반대편 두 번째 관계도 실행했다
+
+[실험 기록](experience-trust-followup.md#r8363-qwen에서-반대편-두-번째-관계도-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8364 Gemma에서 반대편 두 번째 관계도 실행했다
+
+[실험 기록](experience-trust-followup.md#r8364-gemma에서-반대편-두-번째-관계도-실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8365 상위 두 원인을 가르는 질문을 선택했다
+
+[실험 기록](experience-trust-followup.md#r8365-상위-두-원인을-가르는-질문을-선택했다)에서 입력과 검증 범위를 확인한다.
+
+## R8366 유효성 확인과 원인 구별을 동일한 질문 수로 비교했다
+
+[실험 기록](experience-trust-followup.md#r8366-유효성-확인과-원인-구별을-동일한-질문-수로-비교했다)에서 입력과 검증 범위를 확인한다.
+
+## R8367 모든 질문의 실제 응답과 선택된 예측을 검산했다
+
+[실험 기록](experience-trust-followup.md#r8367-모든-질문의-실제-응답과-선택된-예측을-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8368 훈련 문장만으로 판독 점수의 배율을 정했다
+
+[실험 기록](experience-trust-followup.md#r8368-훈련-문장만으로-판독-점수의-배율을-정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8369 보정한 배율을 과거의 신뢰도와 결합했다
+
+[실험 기록](experience-trust-followup.md#r8369-보정한-배율을-과거의-신뢰도와-결합했다)에서 입력과 검증 범위를 확인한다.
+
+## R8370 보류한 문장을 빼고 어휘와 중심을 처음부터 재구성했다
+
+[실험 기록](experience-trust-followup.md#r8370-보류한-문장을-빼고-어휘와-중심을-처음부터-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R8371 모델별 16384개 단일 관계 행동을 정답 없이 정렬했다
+
+[실험 기록](experience-trust-followup.md#r8371-모델별-16384개-단일-관계-행동을-정답-없이-정렬했다)에서 입력과 검증 범위를 확인한다.
+
+## R8372 같은 관계를 선택할 때 얻을 수 있는 이득 상한을 계산했다
+
+[실험 기록](experience-trust-followup.md#r8372-같은-관계를-선택할-때-얻을-수-있는-이득-상한을-계산했다)에서 입력과 검증 범위를 확인한다.
+
+## R8373 전체 단일 관계 쓰기를 원래 로짓에서 재구성했다
+
+[실험 기록](experience-trust-followup.md#r8373-전체-단일-관계-쓰기를-원래-로짓에서-재구성했다)에서 입력과 검증 범위를 확인한다.
+
+## R8374 후보 행동이 다른 행에서 모델의 로짓 차이를 읽었다
+
+[실험 기록](experience-trust-followup.md#r8374-후보-행동이-다른-행에서-모델의-로짓-차이를-읽었다)에서 입력과 검증 범위를 확인한다.
+
+## R8375 가중 쓰기의 로짓으로 질문 우선순위를 정했다
+
+[실험 기록](experience-trust-followup.md#r8375-가중-쓰기의-로짓으로-질문-우선순위를-정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8376 첫 응답 양쪽의 행 선택과 점수 차이를 검산했다
+
+[실험 기록](experience-trust-followup.md#r8376-첫-응답-양쪽의-행-선택과-점수-차이를-검산했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -17550,6 +17654,32 @@ python research/evaluations/rtm_repair_memotwinextra_verify.py
 python research/evaluations/rtm_repair_memotwinaudit_score.py
 python research/evaluations/rtm_repair_memotwinaudit_verify.py
 python research/evaluations/rtm_repair_memostill_data.py
+python research/evaluations/rtm_repair_memostillprobe_data.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memostill_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOSTILL_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memostill_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOSTILL_GEMMA_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memostillprobe_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMOSTILLPROBE_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memostillprobe_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMOSTILLPROBE_GEMMA_OUT"
+python research/evaluations/rtm_repair_memostill_policy.py
+python research/evaluations/rtm_repair_memostilltrust_policy.py
+python research/evaluations/rtm_repair_memostillbudget_policy.py
+python research/evaluations/rtm_repair_memostillprobe_policy.py
+python research/evaluations/rtm_repair_memostillscale_policy.py
+python research/evaluations/rtm_repair_memostillbound_policy.py
+python research/evaluations/rtm_repair_memostillhint_policy.py
+python research/evaluations/rtm_repair_memostill_score.py
+python research/evaluations/rtm_repair_memostill_verify.py
+python research/evaluations/rtm_repair_memostilltrust_score.py
+python research/evaluations/rtm_repair_memostilltrust_verify.py
+python research/evaluations/rtm_repair_memostillbudget_score.py
+python research/evaluations/rtm_repair_memostillbudget_verify.py
+python research/evaluations/rtm_repair_memostillprobe_score.py
+python research/evaluations/rtm_repair_memostillprobe_verify.py
+python research/evaluations/rtm_repair_memostillscale_score.py
+python research/evaluations/rtm_repair_memostillscale_verify.py
+python research/evaluations/rtm_repair_memostillbound_score.py
+python research/evaluations/rtm_repair_memostillbound_verify.py
+python research/evaluations/rtm_repair_memostillhint_score.py
+python research/evaluations/rtm_repair_memostillhint_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

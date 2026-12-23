@@ -5,8 +5,8 @@ import rtm_repair_memostillbound_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8372, "score")
-LOCK = "CHECK8371"
-COMMIT = "LOCKHEAD"
+LOCK = "bf2882c1565731e15db2d8f4e57d1e1565f9c57113f98599ccca4939092b117c"
+COMMIT = "7f403814b393f9edf8051a8d92de3a4b5d976b1c"
 
 
 def bounds(internal, direct, target, keep):

@@ -7,8 +7,8 @@ from rtm_repair_memostillprobe_metrics import metrics
 
 d, h, io, PINS = p.d, p.h, p.io, p.PINS
 DEST = d.file(8366, "score")
-LOCK = "CHECK8365"
-COMMIT = "LOCKHEAD"
+LOCK = "899daccfb64ec06772b856c9ea52b57e953091394266fff3de2839f8bb0c0f60"
+COMMIT = "7f403814b393f9edf8051a8d92de3a4b5d976b1c"
 
 
 def observe(v, z, catalog, caller=ask):

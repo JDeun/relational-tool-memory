@@ -6,8 +6,8 @@ import rtm_repair_memostillbudget_policy as p
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8360, "score")
-LOCK = "CHECK8359"
-COMMIT = "LOCKHEAD"
+LOCK = "7b3e565eeb87c3eb561e94e4e1bd4e7b289fc4b3bce9dc6a4ee7a03b3cb1c29a"
+COMMIT = "7f403814b393f9edf8051a8d92de3a4b5d976b1c"
 
 
 def evaluate(a, z, j):

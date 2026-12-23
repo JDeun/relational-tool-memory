@@ -6,8 +6,8 @@ from rtm_repair_memostill_metrics import trust
 
 io, PINS = p.io, p.PINS
 DEST = p.file(8357, "score")
-LOCK = "CHECK8356"
-COMMIT = "LOCKHEAD"
+LOCK = "228cf19110ae6ddf8b9468cfd6e3bec3a1f2c71a4c9d5366e76df5b302bab811"
+COMMIT = "7f403814b393f9edf8051a8d92de3a4b5d976b1c"
 
 
 def one(a, z, j):

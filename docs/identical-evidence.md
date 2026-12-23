@@ -109,6 +109,8 @@
 
 한영 표현군을 짝지어 8개 단위로 4,096번 복원추출했다. 차이의 95% 구간은 양쪽 2.5%를 뺀 백분위수 범위다. 최고 대조와 비교할 때는 표본마다 최고를 다시 고른다. 개선 판정에는 사전 지정한 대조보다 2%p 이상 높고 하한이 양수여야 하며 두 모델 모두 통과해야 한다. 다섯 분석이 같은 시험 요청을 공유하므로 독립적인 다섯 번의 재현으로 세지 않는다.
 
+[후속 시험](limits-of-selection.md)에서는 조건 문장을 먼저 읽고 여덟 관계 각각을 모델에 실제로 써 보았다. 같은 관계를 고르는 직접 계산 대비 얻을 수 있는 이득의 상한을 계산했다.
+
 ## 원본과 재현
 
 [기본 세 시험 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/76e409be0b7170500b3d7f3e2bf531f6c3a23de5) · [32회 배정 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/5eef19c7910887178dc75b659af1e5d4305309fd) · [응답 오류 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/2ad70bce5226a7431db6818de0d6033cab3a5e69) · [다섯 예측 파일 고정](https://github.com/JDeun/relational-tool-memory/commit/ff887c3b455bb630ef79dc37077ef2268d9ca0a8)

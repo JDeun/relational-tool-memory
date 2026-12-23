@@ -58837,3 +58837,159 @@ R8350 주 평가를 열기 전에, 두 응답과 각각의 네 후보를 모델�
 단일 관계의 행동이 같더라도 가중 쓰기가 모델이 표현하는 불확실성을 바꿀 수 있다. 유효한 과거에서 첫 응답과 양립하는 두 규칙의 행동이 다른 첫 번째 표시 행을 정한다. 이 선택에는 해당 상황의 목표 행동을 쓰지 않는다. 그 행에서 두 관계를 섞어 쓴 모델의 0과 1 로짓 차이의 절댓값이 작을수록 추가 질문에 우선권을 준다. 동점은 원래 요청 순서로 정한다. 256개 중 64개만 확인하고 모든 방식이 첫 질문을 제외한 일곱 행에 같은 단일 결합 판독 규칙을 쓴다. 추가 확인을 받은 경우에만 두 후보를 구별하는 정확한 답으로 대신 고른다. R8360의 이미 고정한 두 결과 경로를 재사용한다. 추가 확인의 선택과 행동 쓰기가 다른 실행을 요구하는 경우가 있어 총 지연 개선을 주장하지 않는다.
 
 내부 대조는 균일한 64회 배정의 기대, 같은 행에서 쓰기를 끈 로짓 차이와 단일 최고 규칙을 쓴 로짓 차이, 결합·은닉·문자 판독의 후보 점수 차이로 각각 64건 배정한 결과다. 직접 대조는 결합·은닉·문자 각각의 배정 및 직접 규칙 적용, 같은 가중 쓰기의 신호로 배정하고 규칙은 직접 계산한 방법이다. 마지막 방법도 내부 쓰기에서 얻은 신호를 쓰므로 신호의 기여와 최종 행동의 기여를 구분한다. 앞 여섯 대조의 최고와 내부 가중 신호를 받지 않는 세 직접 대조 최고 각각보다 2%p 이상 높고 하한이 양수면 내부 불확실성 신호 이득이다. 같은 신호를 받는 직접 행동에도 같은 조건을 충족하면 최종 쓰기 고유 이득이다. R8350의 층화 한영 복원추출 4,096회(시드 837404)마다 예산과 최선 대조를 다시 정한다. 두 모델이 각각 통과해야 한다. 무작위보다는 유리할 수 있으나 판독 점수 차이보다 추가 정보가 적을 것으로 예상한다.
+
+### R8351 Qwen에서 조건을 영수증보다 먼저 읽었다
+
+GB10에서 고정한 모델로 실행했다. 전체 수집 505.1초, 경로별 2,048행을 실행하는 데 47.46~47.52초가 들었다. 같은 조건을 여덟 상태 앞에 놓았을 때 중간층 조건 평균의 최대 차이는 0이었다. 처음과 마지막의 응답 0에서 두 행동 로짓이 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostill_run.py) · [실험 정보](../research/results/rtm-autoresearch-8351-prefix-repair-memostill-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8351-prefix-repair-memostill-qwen.npz)
+
+### R8352 Gemma에서 상태를 바꿔 조건 표현을 확인했다
+
+GB10에서 고정한 모델로 실행했다. 전체 수집 501.76초, 경로별 2,048행을 실행하는 데 45.53~46.25초가 들었다. 같은 조건을 여덟 상태 앞에 놓았을 때 중간층 조건 평균의 최대 차이는 0이었다. 처음과 마지막의 응답 0에서 두 행동 로짓이 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostill_run.py) · [실험 정보](../research/results/rtm-autoresearch-8352-prefix-repair-memostill-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8352-prefix-repair-memostill-gemma.npz)
+
+### R8353 상태별 판독과 문장별 판독의 예측을 고정했다
+
+훈련 문장당 한 표현을 쓰는 결합·은닉·문자 릿지와 1,024행을 쓰는 결합 릿지를 다시 계산했다. [일곱 정책의 예측과 원본](https://github.com/JDeun/relational-tool-memory/commit/7f403814b393f9edf8051a8d92de3a4b5d976b1c)을 채점 전에 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostill_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8353-prefix-repair-memostill-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8353-prefix-repair-memostill-policy.npz)
+
+### R8354 한 번의 현재 확인과 조건 우선 판독을 비교했다
+
+256건의 일곱 행 완전 성공은 내부 단일 관계 252·251건, 은닉 단독 249·237건, 가중 쓰기 251·249건이었다. 같은 결합 점수의 직접 계산 252·251건과 문자 직접 계산 254·254건을 비교했다. 자세한 판정은 [비교표](../docs/limits-of-selection.md)에 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostill_score.py) · [실험 정보](../research/results/rtm-autoresearch-8354-prefix-repair-memostill-score.json) · [원본 배열](../research/results/rtm-autoresearch-8354-prefix-repair-memostill-score.npz)
+
+### R8355 훈련 표적과 두 응답의 열 가지 선택을 검산했다
+
+훈련의 일곱 행동에서 규칙을 복원하고 조건 어휘와 중심, 각 커널을 다시 계산했다. 두 응답의 실제 예측과 확인된 일곱 칸의 채점을 비교했다. 두 모델 모두 기억 비활성 일반 문장 120개에서 시험 전후 차이가 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostill_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8355-prefix-repair-memostill-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8355-prefix-repair-memostill-verify.npz)
+
+### R8356 과거가 지지하는 규칙에 유한한 점수를 더했다
+
+결합 점수의 8배와 log(9)로 과거의 영향력을 제한했다. 유효한 기록과 전체 반전에서 항상 유지·항상 해제·0.20 차이로 해제 및 직접 계산 세 가지의 행동을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostilltrust_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8356-prefix-repair-memostilltrust-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8356-prefix-repair-memostilltrust-policy.npz)
+
+### R8357 유효한 과거와 반전 기록을 9대1로 평가했다
+
+유한 가중치의 기대 정답률은 96.6·96.37%, 항상 유지 88.59·88.24%, 항상 해제 96.09·96.48%, 고정 차이 해제 96.99·96.33%다. 반전 비율은 가정값이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostilltrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-8357-prefix-repair-memostilltrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-8357-prefix-repair-memostilltrust-score.npz)
+
+### R8358 잘못된 과거를 포함한 가중 성공을 재구성했다
+
+유한 가중치의 256건 중 완전 성공은 유효 조건 250·250건, 반전 조건 223·217건이었다. 두 응답, 두 과거, 일곱 방법 및 신뢰도별 기대 점수와 구간이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostilltrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8358-prefix-repair-memostilltrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8358-prefix-repair-memostilltrust-verify.npz)
+
+### R8359 추가 질문 예산 64회의 조건별 순위를 고정했다
+
+첫 응답 뒤 두 후보 점수의 차이와 가능한 두 번째 답의 예측을 분리했다. 한 번만 확인하는 요청의 행동에는 다른 답을 주지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillbudget_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8359-prefix-repair-memostillbudget-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8359-prefix-repair-memostillbudget-policy.npz)
+
+### R8360 한 번 더 물을 대상을 불확실한 순서로 골랐다
+
+256개 중 결합 점수 차이가 작은 순서 256·255건, 무작위 기대 253·252.25건, 반대 순서 252·251건을 맞혔다. 같은 결합 판독을 직접 계산한 경우 256·255건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillbudget_score.py) · [실험 정보](../research/results/rtm-autoresearch-8360-prefix-repair-memostillbudget-score.json) · [원본 배열](../research/results/rtm-autoresearch-8360-prefix-repair-memostillbudget-score.npz)
+
+### R8361 중복 추출에서도 64개만 다시 골랐다
+
+한영 표현군 쌍을 익숙한 표현과 바꾼 표현에서 각각 여덟 개씩 다시 뽑고 예산과 최고 대조를 매회 다시 구했다. 두 번째로 물은 행도 성공 조건에 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillbudget_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8361-prefix-repair-memostillbudget-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8361-prefix-repair-memostillbudget-verify.npz)
+
+### R8362 서로 다른 세 가지 질문의 역할을 열거했다
+
+관측표 64개와 두 응답의 조합마다 과거 유효성을 가르는 상태 하나와 양쪽의 두 후보를 각각 구별하는 상태 두 개가 존재했다. 상위 두 후보 1,536가지 순서 조합에서 선택한 질문이 둘을 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillprobe_data.py) · [실험 정보](../research/results/rtm-autoresearch-8362-prefix-repair-memostillprobe-data.json) · [원본 배열](../research/results/rtm-autoresearch-8362-prefix-repair-memostillprobe-data.npz)
+
+### R8363 Qwen에서 반대편 두 번째 관계도 실행했다
+
+GB10에서 고정한 모델로 실행했다. 전체 수집 147.66초, 경로별 2,048행을 실행하는 데 47.63~48.1초가 들었다. 이전 수집과 같은 입력과 값 벡터를 사용했다. 공통 경로의 두 로짓이 같음을 검사하고 나머지 후보 두 개를 추가 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-8363-prefix-repair-memostillprobe-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8363-prefix-repair-memostillprobe-qwen.npz)
+
+### R8364 Gemma에서 반대편 두 번째 관계도 실행했다
+
+GB10에서 고정한 모델로 실행했다. 전체 수집 156.43초, 경로별 2,048행을 실행하는 데 45.4~45.62초가 들었다. 이전 수집과 같은 입력과 값 벡터를 사용했다. 공통 경로의 두 로짓이 같음을 검사하고 나머지 후보 두 개를 추가 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillprobe_run.py) · [실험 정보](../research/results/rtm-autoresearch-8364-prefix-repair-memostillprobe-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8364-prefix-repair-memostillprobe-gemma.npz)
+
+### R8365 상위 두 원인을 가르는 질문을 선택했다
+
+과거를 지지하는 쪽이 서로 다르면 유효성을 확인하고 같으면 양쪽을 각각 가르는 첫 상태를 확인한다. 세 고정 질문 및 확인 생략과 비교할 수 있게 양쪽 답의 행동을 모두 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillprobe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8365-prefix-repair-memostillprobe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8365-prefix-repair-memostillprobe-policy.npz)
+
+### R8366 유효성 확인과 원인 구별을 동일한 질문 수로 비교했다
+
+반전율을 25%로 가정하면 선택 전략은 99.9·99.71%, 항상 유효성 확인은 98.44·98.05%, 두 고정 구별 질문은 각각 98.14·98.14%와 99.8·99.32%였다. 같은 질문과 규칙의 직접 계산은 99.9·99.71%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillprobe_score.py) · [실험 정보](../research/results/rtm-autoresearch-8366-prefix-repair-memostillprobe-score.json) · [원본 배열](../research/results/rtm-autoresearch-8366-prefix-repair-memostillprobe-score.npz)
+
+### R8367 모든 질문의 실제 응답과 선택된 예측을 검산했다
+
+평가기가 요청하는 세 잠재 질문의 응답을 로컬 검증기에서 얻고, 각 질문을 선택했을 때의 규칙과 해당 쓰기를 독립적으로 복구했다. 정책별 추가 응답은 최대 한 개다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillprobe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8367-prefix-repair-memostillprobe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8367-prefix-repair-memostillprobe-verify.npz)
+
+### R8368 훈련 문장만으로 판독 점수의 배율을 정했다
+
+한영 표현군을 한 쌍씩 제외해 112개로 다시 학습한 예측을 사용했다. 결합·은닉·문자 순서의 배율은 Qwen 26.5·21.5·11, Gemma 18·10.5·11다. 시험 응답과 손상 여부를 보지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillscale_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8368-prefix-repair-memostillscale-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8368-prefix-repair-memostillscale-policy.npz)
+
+### R8369 보정한 배율을 과거의 신뢰도와 결합했다
+
+9대1 기대 완전 정답률은 훈련만으로 고른 배율 96.76·96.13%, 고정 배율 8은 96.6·96.37%다. 보정한 결합 판독을 직접 적용하면 96.76·96.13%다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillscale_score.py) · [실험 정보](../research/results/rtm-autoresearch-8369-prefix-repair-memostillscale-score.json) · [원본 배열](../research/results/rtm-autoresearch-8369-prefix-repair-memostillscale-score.npz)
+
+### R8370 보류한 문장을 빼고 어휘와 중심을 처음부터 재구성했다
+
+독립적으로 계산한 교차검증 점수, 배율별 로그손실과 동률 시 최솟값 선택을 검산했다. 고정 배율과 유지·해제 대조가 R8357과 같은지도 서술 분석에서 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillscale_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8370-prefix-repair-memostillscale-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8370-prefix-repair-memostillscale-verify.npz)
+
+### R8371 모델별 16384개 단일 관계 행동을 정답 없이 정렬했다
+
+응답별로 네 개씩 실행한 관계의 합집합을 확인했다. 같은 정보를 가진 직접 계산과 대조할 수 있게 여덟 관계의 행동을 규칙 번호 순으로 정렬했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillbound_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8371-prefix-repair-memostillbound-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8371-prefix-repair-memostillbound-policy.npz)
+
+### R8372 같은 관계를 선택할 때 얻을 수 있는 이득 상한을 계산했다
+
+16,384개 행동 중 불일치 0·0개, 한 요청에 한 관계를 쓰는 경우 최대 이득 0·0건, 상태마다 관계를 바꾸는 경우 최대 0·0건이었다. 2%p 개선에는 최소 6건이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillbound_score.py) · [실험 정보](../research/results/rtm-autoresearch-8372-prefix-repair-memostillbound-score.json) · [원본 배열](../research/results/rtm-autoresearch-8372-prefix-repair-memostillbound-score.npz)
+
+### R8373 전체 단일 관계 쓰기를 원래 로짓에서 재구성했다
+
+끼워 넣은 각 관계와 상황을 대조해 모든 행동의 불일치와 요청별·행별 상한을 검산했다. 이 증명은 유한 시험 입력과 동결한 단일 관계 쓰기에만 적용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillbound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8373-prefix-repair-memostillbound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8373-prefix-repair-memostillbound-verify.npz)
+
+### R8374 후보 행동이 다른 행에서 모델의 로짓 차이를 읽었다
+
+첫 응답 후 남은 두 관계의 행동이 다른 첫 표시 행을 찾았다. 그 행의 가중 쓰기·쓰기 끔·최고 관계 쓰기 로짓 차이와 세 판독의 점수 차이를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillhint_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8374-prefix-repair-memostillhint-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8374-prefix-repair-memostillhint-policy.npz)
+
+### R8375 가중 쓰기의 로짓으로 질문 우선순위를 정했다
+
+256개 중 가중 로짓 255·255건, 쓰기 끔 로짓 253·253건, 판독 점수 차이 256·255건이었다. 같은 가중 신호로 배정하고 직접 계산한 경우 255·255건이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillhint_score.py) · [실험 정보](../research/results/rtm-autoresearch-8375-prefix-repair-memostillhint-score.json) · [원본 배열](../research/results/rtm-autoresearch-8375-prefix-repair-memostillhint-score.npz)
+
+### R8376 첫 응답 양쪽의 행 선택과 점수 차이를 검산했다
+
+각 우선순위에서 64개를 다시 선택하고 가중 로짓 신호의 효과와 같은 신호를 쓰는 직접 계산에 대한 행동 차이를 나눠 검산했다. [전체 결과와 적용 범위](../docs/limits-of-selection.md)를 함께 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memostillhint_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8376-prefix-repair-memostillhint-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8376-prefix-repair-memostillhint-verify.npz)
