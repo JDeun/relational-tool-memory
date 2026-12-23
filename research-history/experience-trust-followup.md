@@ -64618,3 +64618,21 @@ R9068의 보고 자체가 긍정과 부정을 알려 주던 문제를 바꾼다.
 과거 이력의 해밍 거리를 이용한다. 첫 검사는 평균 거리가 가장 짧은 업무에, 다음부터 이미 고른 집합까지의 최소 거리가 최대인 업무에 쓴다. 동률이면 번호가 작은 순서다. 총 8건의 과거 입력을 SQLite 모의 실행기에 다시 보내 어느 출처로 전달되는지 확인한다. 검사는 오류가 없고 보고의 정답은 반환하지 않는다. 각 업무에 가장 가까운 검사의 교체 여부를 적용한다. 확인한 업무는 그 결과를 우선하고 신뢰 설정은 R8934의 0번, 미확인은 가장 가까운 거리 7 이하일 때 2번, 그 밖에는 1번이다. 결정에 사용한 거리·검사 주소·응답을 기록한다.
 
 대조는 같은 8회 확인에서 결과를 다른 업무에 공유하지 않는 방식, 무작위 8개를 확인하고 같은 거리로 공유하는 방식, 아무 검사 없이 과거 유지다. 선택한 출처를 직접 읽거나 같은 확률로 점수를 합산하는 직접 대조, 내부 기억 제거, 0·1로 알려준 현재 출처를 그대로 읽는 특권 대조를 분리한다. 관측과 공유를 고른 뒤 내부 판독과 직접 판독에 같은 선택과 정보를 쓴다. 주 예측은 그룹 유지 조건에서 출처가 다른 128건의 내부 정답이 두 백본 모두 공유하지 않을 때보다 평균 8건 이상 많고 무작위 검사 공유보다 2건 이상 많으며 두 비교의 95% 구간 하한이 양수인 것이다. 업무별 독립에서 공유하지 않을 때보다 2건 넘게 잃지 않아야 한다. 내부 고유 우위는 유지 조건에서 같은 선택의 직접 판독 두 가지와 쓰기 제거를 각각 2건 이상 앞서고 구간 하한이 양수여야 한다. 난수 908405로 쌍을 유지한 환경 96개를 4,096회 재표집한다. 재배정과 반분은 이동 조건, 출처와 무관한 128건은 보조 분석이다.
+
+### R9081 같은 과거와 같은 상태 화면에서 실제 교체와 표시 오류를 반대로 짝지었다
+
+이전 Qwen과 Gemma 판독을 동결한 채 새로운 변경 이력 96개를 만들었다. 각 이력에서 유지, 반분, 재편, 독립으로 네 조건을 만들고 현재 변경 여부가 정반대인 환경을 붙였다. 실제 출처와 그룹은 모의 실행기 및 채점에만 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydispatch_data.py) · [실험 정보](../research/results/rtm-autoresearch-9081-prefix-repair-memodaydispatch-data.json) · [원본 배열](../research/results/rtm-autoresearch-9081-prefix-repair-memodaydispatch-data.npz)
+
+### R9082 과거 변경의 일치 여부로 여덟 곳을 먼저 골랐다
+
+각 이력에서 평균 거리가 가장 짧은 업무로 시작하고 이미 선택한 곳에서 가장 먼 업무를 추가했다. 무작위 대조도 서로 다른 업무 8개를 쓴다. 두 선택은 현재 검사 응답과 판독 결과를 참조하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydispatch_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9082-prefix-repair-memodaydispatch-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9082-prefix-repair-memodaydispatch-fit.npz)
+
+### R9083 모의 실행기에서 과거 입력을 다시 보내고 두 모델의 실측 판독을 연결했다
+
+업무마다 입력 0을 보낼 때 현재 담당하는 이진 출처를 SQLite가 반환한다. 변경 여부만 가까운 이웃에 공유한다. 같은 선택을 Qwen과 Gemma의 동결된 내부 표현 개입, 선택한 출처의 개별 판독 및 두 점수의 확률 가중 평균에 적용했다. 실제 고객 시스템과 모델을 다시 호출하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydispatch_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9083-prefix-repair-memodaydispatch-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9083-prefix-repair-memodaydispatch-policy.npz)

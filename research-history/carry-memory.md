@@ -16708,6 +16708,18 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9076-같은-입력에서-과거-연결에-따라-반대-조치가-필요한-기관-쌍을-배치했다)에서 입력과 검증 범위를 확인한다.
 
+## R9081 같은 과거와 같은 상태 화면에서 실제 교체와 표시 오류를 반대로 짝지었다
+
+[실험 기록](experience-trust-followup.md#r9081-같은-과거와-같은-상태-화면에서-실제-교체와-표시-오류를-반대로-짝지었다)에서 입력과 검증 범위를 확인한다.
+
+## R9082 과거 변경의 일치 여부로 여덟 곳을 먼저 골랐다
+
+[실험 기록](experience-trust-followup.md#r9082-과거-변경의-일치-여부로-여덟-곳을-먼저-골랐다)에서 입력과 검증 범위를 확인한다.
+
+## R9083 모의 실행기에서 과거 입력을 다시 보내고 두 모델의 실측 판독을 연결했다
+
+[실험 기록](experience-trust-followup.md#r9083-모의-실행기에서-과거-입력을-다시-보내고-두-모델의-실측-판독을-연결했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21180,6 +21192,9 @@ python research/evaluations/rtm_repair_memodayproofbudget_score.py
 python research/evaluations/rtm_repair_memodayproofbudget_verify.py
 python research/evaluations/rtm_repair_memodaytenantflip_data.py
 python research/evaluations/rtm_repair_memodaytenantflip_extra.py
+python research/evaluations/rtm_repair_memodaydispatch_data.py
+python research/evaluations/rtm_repair_memodaydispatch_fit.py
+python research/evaluations/rtm_repair_memodaydispatch_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
