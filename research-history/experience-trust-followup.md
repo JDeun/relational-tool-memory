@@ -61364,7 +61364,7 @@ GB10에서 백본별로 첫 초기값 256건을 8건 묶음으로 순환해 네 
 
 ### R8679 반전 도중의 개선과 복귀 기간 손실
 
-신뢰도가 역전된 동안 고정 대비 Qwen +6.50%p, Gemma +6.25%p였다. 복귀 기간에는 각각 약 2.35%p와 2.29%p 낮아 사전 기준에 미달했다. 무작위 대비로는 적응 기준을 통과했으나 두 모델 모두 직접 계산보다 나은 고유 이득을 보이지 않았다.
+신뢰도가 역전된 동안 고정 대비 Qwen +6.50%p, Gemma +6.26%p였다. 복귀 기간에는 각각 약 2.35%p와 2.29%p 낮아 사전 기준에 미달했다. 무작위 대비로는 적응 기준을 통과했으나 두 모델 모두 직접 계산보다 나은 고유 이득을 보이지 않았다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaylag_score.py) · [실험 정보](../research/results/rtm-autoresearch-8679-prefix-repair-memodaylag-score.json) · [원본 배열](../research/results/rtm-autoresearch-8679-prefix-repair-memodaylag-score.npz)
 
@@ -61453,3 +61453,15 @@ R8683의 첫 256건을 그대로 사용한다. 이전 시험의 은닉값이나 
 각 방식은 예열 96회와 본 측정 768회의 SQL 조회를 수행했다. 두 모델에서 합계 2,048건이 이전 선택과 정확히 일치했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayfresh_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8692-prefix-repair-memodayfresh-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8692-prefix-repair-memodayfresh-policy.npz)
+
+### R8693 원문부터 날짜 반환까지의 시간과 초당 정답
+
+두 문장을 모두 읽는 대칭 내부는 은닉 차이 직접보다 Qwen 0.36%, Gemma 1.24% 더 걸렸다. 초당 정답 수는 대칭 내부 12.4와 12.5, 은닉 차이 15.3과 13.7이었다. CPU 문자 차이는 248/256건을 맞혔다. 비용 기준을 통과한 모델은 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfresh_score.py) · [실험 정보](../research/results/rtm-autoresearch-8693-prefix-repair-memodayfresh-score.json) · [원본 배열](../research/results/rtm-autoresearch-8693-prefix-repair-memodayfresh-score.npz)
+
+### R8694 전 경로 SQL과 총 시간 비율 대조 통과
+
+공통 표본의 조회 수와 부호, 정답, 각 방식의 원래 선택과 전건 일치 여부 및 총 시간 비율 구간을 별도로 검산했다. [정확도와 전체 처리 비용](../docs/delayed-rechecks.md)에 입력 재사용 조건과 한계를 정리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayfresh_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8694-prefix-repair-memodayfresh-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8694-prefix-repair-memodayfresh-verify.npz)
