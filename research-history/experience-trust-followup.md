@@ -64776,3 +64776,15 @@ R9095의 오분류 차이가 목표에 미달한 이유를 추가로 분석한�
 주 예측은 변경률 1/4에서 최적 적응 정책이 항상 공유보다 줄이는 기대 오분류가 2개 미만이고, 최초 변화 한 번 재확인보다 줄이는 기대 오분류도 0.5개 미만인 것이다. 충분한 표본으로 확인할 수 있는 모집단 차이와 유한 표본에서의 차이를 구분한다. 확률 합과 닫힌 식, 독립 정수 재귀와의 일치를 요구한다. R9095의 기존 결과나 판정은 바꾸지 않는다.
 
 Qwen 종료 후 맥 CPU에서 R9094의 1,536개 상황과 네 정책을 재실행한다. 이미 받은 응답의 주소·입력·결과를 보관하고 같은 선택·판정을 재현하는지 대조한다. 조회는 저장된 비트 반환으로 대체한다. 예열 한 번 뒤 난수 910301로 9회 실행 순서를 바꾼다. 정책별 CPU 및 경과 시간, 최초 동적 계획 생성 시간을 보고한다. 단순 재확인의 처리 CPU 시간이 적응형보다 20% 이상 작고 경과 시간도 작을지 별도 판정한다. 전체 모델과 데이터베이스 실행 시간은 제외한다.
+
+### R9097 두 배 쓰기에 사용할 새 조합과 동호회 보고를 고정했다
+
+관계에 곱하는 계수만 바꾼다. 32개 정책과 256건의 보고를 마련하고 R9075의 계수를 불러왔다. 이전 11개 자료에 같은 문장이 없는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystrengthen_data.py) · [실험 정보](../research/results/rtm-autoresearch-9097-prefix-repair-memodaystrengthen-data.json) · [원본 배열](../research/results/rtm-autoresearch-9097-prefix-repair-memodaystrengthen-data.npz)
+
+### R9098 이전 시험에서 가져온 대응표가 없도록 코드와 조치 관계를 새로 추출했다
+
+난수 909702로 같은 보고에 필요한 두 조치를 정하고 첫 코드의 대응은 유지한 채 둘째 연결만 바꿨다가 복원했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystrengthen_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9098-prefix-repair-memodaystrengthen-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9098-prefix-repair-memodaystrengthen-extra.npz)
