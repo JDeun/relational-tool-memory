@@ -13,18 +13,18 @@
 
 ## 실측한 시간과 에너지
 
-모델별로 같은 256건을 처리했다. **평균과 95백분위 시간은 8건을 한 묶음으로 완료하는 시간**이다. 초당 정답은 실측한 정답 수를 총 처리 시간으로 나눴다. CPU 시간은 건당 프로세스 시간이다.
+모델별로 같은 256건을 처리했다. 총시간은 256건의 합이다. **평균과 중앙값, 95백분위 시간은 8건을 한 묶음으로 완료하는 시간**이다. 초당 정답은 실측한 정답 수를 총 처리 시간으로 나눴다. CPU 시간은 건당 프로세스 시간이다.
 
-| 모델 | 방법 | 평균 ms | 95백분위 ms | 요청/초 | 정답/초 | CPU ms/건 | CUDA 최고 MiB | 최대 증가 MiB |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Qwen | 한 번 RTM | 423.42 | 475.55 | 18.89 | 10.33 | 52.94 | 3,365.75 | 100.29 |
-| Qwen | 같은 점수 직접 | 422.42 | 473.06 | 18.94 | 10.36 | 52.81 | 3,365.75 | 100.29 |
-| Qwen | 정답 학습 직접 | 422.54 | 473.41 | 18.93 | 11.24 | 52.83 | 3,365.75 | 100.29 |
-| Qwen | 두 번 RTM | 513.55 | 559.78 | 15.58 | 11.44 | 64.21 | 3,407.15 | 141.70 |
-| Gemma | 한 번 RTM | 446.38 | 556.74 | 17.92 | 9.80 | 55.84 | 19,589.10 | 78.27 |
-| Gemma | 같은 점수 직접 | 442.28 | 553.77 | 18.09 | 9.89 | 55.33 | 19,589.10 | 78.27 |
-| Gemma | 정답 학습 직접 | 442.34 | 553.30 | 18.09 | 10.88 | 55.34 | 19,589.10 | 78.27 |
-| Gemma | 두 번 RTM | 517.32 | 609.73 | 15.46 | 10.39 | 64.71 | 19,635.44 | 124.61 |
+| 모델 | 방법 | 총시간 s | 평균 ms | 중앙값 ms | 95백분위 ms | 요청/초 | 정답/초 | CPU ms/건 | CUDA 최고 MiB | 최대 증가 MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Qwen | 한 번 RTM | 13.550 | 423.42 | 447.81 | 475.55 | 18.89 | 10.33 | 52.94 | 3,365.75 | 100.29 |
+| Qwen | 같은 점수 직접 | 13.517 | 422.42 | 447.02 | 473.06 | 18.94 | 10.36 | 52.81 | 3,365.75 | 100.29 |
+| Qwen | 정답 학습 직접 | 13.521 | 422.54 | 447.30 | 473.41 | 18.93 | 11.24 | 52.83 | 3,365.75 | 100.29 |
+| Qwen | 두 번 RTM | 16.433 | 513.55 | 527.49 | 559.78 | 15.58 | 11.44 | 64.21 | 3,407.15 | 141.70 |
+| Gemma | 한 번 RTM | 14.284 | 446.38 | 432.72 | 556.74 | 17.92 | 9.80 | 55.84 | 19,589.10 | 78.27 |
+| Gemma | 같은 점수 직접 | 14.153 | 442.28 | 428.70 | 553.77 | 18.09 | 9.89 | 55.33 | 19,589.10 | 78.27 |
+| Gemma | 정답 학습 직접 | 14.155 | 442.34 | 426.89 | 553.30 | 18.09 | 10.88 | 55.34 | 19,589.10 | 78.27 |
+| Gemma | 두 번 RTM | 16.554 | 517.32 | 514.93 | 609.73 | 15.46 | 10.39 | 64.71 | 19,635.44 | 124.61 |
 
 | 모델 | 방식 | 정답/256 | GPU J/건 | GPU J/정답 | 평균 W | 입력 토큰 | 백본 실행 |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -84,7 +84,7 @@ Qwen3.5-0.8B-Base와 Gemma 4 E2B를 GB10에서 순차 실행했다. 초기값 85
 
 [독립 검산](../research/evaluations/rtm_repair_memodayteach_verify.py)에서 [별도 계산한 점수](../research/evaluations/rtm_repair_memodayteach_math.py)의 최대 오차는 6.15×10⁻¹² 미만이었다. 각 모델과 초기값에서 120개 표본으로 양·음 개입과 날짜 쓰기를 실제 모델에서 확인했다. 잘못된 근거를 바꾸고 다시 정정하면 모든 예측이 원래 값으로 돌아왔다. 이 결과는 원래 오답도 복원한다. 일반 입력에서 비활성 상태의 차이는 0이었다. 날짜 쓰기를 강제하면 최상위 토큰이 Qwen 27.22%, Gemma 37.22% 바뀌어 항상 켜 두는 방식의 일반 능력 보존은 확인되지 않았다.
 
-## 같은 비용으로 어디를 다시 읽을까
+## 재확인 횟수가 같을 때 어디를 다시 읽을까
 
 [주 시험 채점 전 등록한 후속 분석](https://github.com/JDeun/relational-tool-memory/commit/a35498dab21829e05ec72c6aaaccd5e4f7296957)은 8건마다 정확히 두 건을 다시 읽을 수 있다고 가정했다. 순서만 비교할 때는 첫 답과 재독 후의 답을 공유했다. 점수의 절댓값이 작은 순으로 고르고 동점은 도착 순서로 풀었다. 재독 횟수만 같게 한 모의 분석으로, 시간을 새로 측정하지 않았다.
 
@@ -110,6 +110,34 @@ Qwen에서는 내부 점수와 z로 고른 대상이 모두 같았다. Gemma에�
 
 ```sh
 PYTHONPATH=.:tests:research/runtime:research/evaluations python research/evaluations/rtm_repair_reproduce.py --first 8623 --last 8632 --jobs 3
+```
+
+실측 배열에서 총시간(초), 묶음 중앙값(ms), 초당 정답, 정답당 GPU 에너지(J)와 필요한 정답 수를 다시 계산할 수 있다. 0번 측정 경로가 한 번 RTM이고 2번이 정답만 학습한 직접 계산이다.
+
+```sh
+PYTHONPATH=.:tests:research/runtime:research/evaluations python - <<'PY'
+from math import ceil
+from statistics import median
+
+import numpy as np
+import rtm_repair_memodayteach_data as data
+
+score = data.read(8628)
+for j, model in enumerate(data.MODELS):
+    raw = data.read(8625 + j)
+    ms = raw["time"][:, :, 0]
+    ns = np.rint(ms * 1e6).astype(np.int64).sum(axis=0)
+    mj = (raw["mJ"][:, :, 1] - raw["mJ"][:, :, 0]).sum(axis=0)
+    hits = score["cost_hits"][j]
+    assert score["cost_valid"][j].all()
+    np.testing.assert_allclose(ns / 1e6, score["cost_wallSum"][j])
+    np.testing.assert_allclose(mj / 1000, score["cost_joules"][j])
+    for i, arm in enumerate(data.TIMED):
+        print(model, data.ARMS[arm], ns[i] / 1e9, median(ms[:, i]),
+              hits[i] * 1e9 / ns[i], mj[i] / (1000 * hits[i]))
+    needed = max(ceil(hits[2] * x[0] / x[2]) for x in (ns, mj))
+    print(model, "required", needed, "additional", needed - hits[0])
+PY
 ```
 
 GB10에서 다시 측정하려면 [실행 예시](role-contrast.md)의 변수를 `tag=dayteach`, `start=8623`으로 바꾸고 마지막 명령에 `--serial`을 붙인다. 한 GPU에서 NVML 누적 에너지를 읽으므로 다른 GPU 작업과 겹치지 않게 한다.
