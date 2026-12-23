@@ -15560,6 +15560,14 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8784-정규방정식과-잘못된-근거-및-복구-검산)에서 입력과 검증 범위를 확인한다.
 
+## R8790 여유 조회 실험용 두 패널의 독립 관측
+
+[실험 기록](experience-trust-followup.md#r8790-여유-조회-실험용-두-패널의-독립-관측)에서 입력과 검증 범위를 확인한다.
+
+## R8791 일반 재확인 대상이 없을 때의 탐색 기록
+
+[실험 기록](experience-trust-followup.md#r8791-일반-재확인-대상이-없을-때의-탐색-기록)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -19745,6 +19753,8 @@ python research/evaluations/rtm_repair_memodaymonitor_verify.py
 python research/evaluations/rtm_repair_memodayonestate_policy.py
 python research/evaluations/rtm_repair_memodayonestate_score.py
 python research/evaluations/rtm_repair_memodayonestate_verify.py
+python research/evaluations/rtm_repair_memodayspare_data.py
+python research/evaluations/rtm_repair_memodayspare_policy.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

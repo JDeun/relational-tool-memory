@@ -62250,3 +62250,15 @@ Qwen 종료 후 같은 방법으로 출처 대조와 산수 점수를 계측했�
 R8783의 단일 상태 학습 실패를 보고 대안을 정했다. 선택하지 않은 반대 출처 대신 중립 접두사를 기준으로 쓴다. 외부에서 정답 방향이나 출처를 판독기에 넘기지 않는다. 두 번의 실행과 두 캐시가 필요하다. 동일 주문에서 선택 출처를 쓴 모델의 숫자 점수에서 기억을 끈 모델의 숫자 점수를 빼고, 정렬한 두 후보 중 값이 큰 쪽을 고른다. 동점이면 작은 번호다. 두 출처를 바꿔 모두 시험하고 명시 대조에도 같은 절차를 적용한다.
 
 R8783은 개발 자료로만 쓴다. 기존 시험에서 한 번도 보지 않은 임의의 상수가 없도록 계수는 1로 고정한다. R8745∼46 배송일, R8755∼56 보관함을 재분석해 원래 단일 읽기와 두 출처 차이 및 명시 대조와 비교한다. 이미 관측한 자료의 사후 분석으로 구분한다. 두 백본에서 두 업무 모두에 대해 두 지시 동시 성공률이 원래 한 출처보다 5%p 이상 향상되고 실제 정답이 줄지 않아야 후속 대상으로 삼는다. 동시에 두 출처 차이보다 동시 성공이 2%p보다 많이 하락하는지 별도 보고한다. 후보, 점수, 손상과 복원 응답은 고정된 원본에서 다시 계산한다. 속도 개선이나 일반 능력 향상은 주장하지 않는다.
+
+### R8790 여유 조회 실험용 두 패널의 독립 관측
+
+새 난수로 생성한 98,304개 정책에서 기존과 같은 공개 항목만 고정했다. 직전 실험에서 쓴 응답이나 도착한 정답을 물려받지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspare_data.py) · [실험 정보](../research/results/rtm-autoresearch-8790-prefix-repair-memodayspare-data.json) · [원본 배열](../research/results/rtm-autoresearch-8790-prefix-repair-memodayspare-data.npz)
+
+### R8791 일반 재확인 대상이 없을 때의 탐색 기록
+
+일반 선택이 비어 있을 때만 기존 탐색 한 건을 감시나 회복 판단으로 돌렸다. 이력별 조회와 사용 여부를 별도 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayspare_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8791-prefix-repair-memodayspare-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8791-prefix-repair-memodayspare-policy.npz)
