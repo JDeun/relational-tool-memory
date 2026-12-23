@@ -73,16 +73,16 @@ def execute(db, past, counts, prior, visits, tie, arm):
     return sites, np.concatenate((first, seen)), decision, state, calls
 
 
-def measure(bank):
+def measure(bank, *, count=64, offset=800, seed=928004):
     past = (direction(bank)[0, 0, ::4] > 0).astype(np.uint8)
     addresses = 2 * bank["left"][0, ::2] + np.arange(32)[:, None] % 2
-    shape = (64, 4, 64, 5)
+    shape = (count, 4, 64, 5)
     raw = {k: np.empty(shape, np.int64) for k in ("wall", "cpu")}
     raw.update(
         past=past,
-        train=np.empty((64, 16, 16, 2), np.uint8),
-        change=np.empty((64, 4, 64, 16, 2), np.uint8),
-        ties=np.empty((64, 64, 16), np.int8),
+        train=np.empty((count, 16, 16, 2), np.uint8),
+        change=np.empty((count, 4, 64, 16, 2), np.uint8),
+        ties=np.empty((count, 64, 16), np.int8),
         sequence=np.empty(shape, np.int8),
         calls=np.empty(shape, np.int8),
         sites=np.empty((*shape, 4), np.int8),
@@ -90,10 +90,10 @@ def measure(bank):
         decision=np.empty((*shape, 16), np.uint8),
         prior=np.empty((*shape, 16), np.int8),
     )
-    seq = np.random.default_rng(928004)
+    seq = np.random.default_rng(seed)
     with Service(addresses, past.repeat(2)) as db:
-        for i in range(64):
-            train, change = prev.world(i + 400)
+        for i in range(count):
+            train, change = prev.world(i + offset - 400)
             raw["change"][i] = change
             for t, row in enumerate(train):
                 db.stage(row.ravel())
@@ -102,7 +102,7 @@ def measure(bank):
                     ^ past[:, None]
                 )
             counts = prev.base.learn(raw["train"][i])
-            rng = np.random.default_rng(9276000 + i)
+            rng = np.random.default_rng(9275200 + offset + i)
             raw["ties"][i] = np.stack([rng.permutation(16) for _ in range(64)])
             for r in range(4):
                 state = np.zeros((5, 16), np.int8)
