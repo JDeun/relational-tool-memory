@@ -635,6 +635,7 @@ ROUNDS = (
     ("memodayconfidencecost", ("qwen", "gemma", "score", "verify")),
     ("memodayconfidenceprompt", ("qwen", "gemma", "score", "verify")),
     ("memodaymatchedprompt", ("qwen", "gemma", "score", "verify")),
+    ("memodaytrustlimit", ("data", "score", "verify")),
 )
 CAPTURES = {
     6880,
