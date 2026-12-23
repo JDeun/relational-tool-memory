@@ -59683,3 +59683,21 @@ R8453·8454의 세 초기값에 대응하는 동결 내부·외부·직접 판�
 학습 16,384건과 시험 8,192건을 새로 생성했다. 시험에는 직전까지 공개된 결과와 기존 변화 신호만 사용하며, 동결 판독기에 연결한 625개 파라미터의 학습 코드와 판정 방법을 먼저 보존했다. 모델별 세 번의 반복에서 입력 순서, 초기값, 관측을 맞춘다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytune_data.py) · [실험 정보](../research/results/rtm-autoresearch-8464-prefix-repair-memodaytune-data.json) · [원본 배열](../research/results/rtm-autoresearch-8464-prefix-repair-memodaytune-data.npz)
+
+### R8465 Qwen에서 세 판독 경로의 신뢰 비중을 따로 학습했다
+
+기존 판독기는 동결했다. 세 초기값과 내부·외부·직접의 세 경로마다 보조 변화 신호를 넣거나 뺀 두 방식을 학습해 총 18개 가중치를 저장했다. 훈련 손실 384개씩과 선택된 반영 비중, 대조 경로의 예측, 정정 결과를 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytune_run.py) · [실험 정보](../research/results/rtm-autoresearch-8465-prefix-repair-memodaytune-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8465-prefix-repair-memodaytune-qwen.npz)
+
+### R8466 Gemma에서도 동일한 18개 학습과 20개 예측을 수집했다
+
+동일한 계정, 진단, 무작위 배치와 손실 함수를 썼다. 새로운 전환율에 노출되는 것은 게이트의 학습뿐이다. 두 모델의 가중치는 고정했고 결과 파일 해시는 GB10과 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytune_run.py) · [실험 정보](../research/results/rtm-autoresearch-8466-prefix-repair-memodaytune-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8466-prefix-repair-memodaytune-gemma.npz)
+
+### R8467 세 시드별 24개 예측을 채점 전에 확정했다
+
+동일한 전환 추정치를 쓰는 경로, 이를 빼고 학습한 경로, 고정 약화와 완전 초기화, 지연, 무개입, 기록 복사와 세 확률 계산을 보존했다. 내부 고유 이득은 두 모델에서 각각 최강 대조와 무개입을 모두 넘어야 한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytune_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8467-prefix-repair-memodaytune-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8467-prefix-repair-memodaytune-policy.npz)
