@@ -142,11 +142,12 @@ def check(raw, previous, schedule):
 
 def report():
     import rtm_repair_memodayearlywave_policy as data
+    import rtm_repair_memodaywaitproof_paths as sched
 
     previous = data.waves.read(9109)
     if len(previous["change"]) != 256:
         raise ValueError("Expected all 1,536 original scenarios")
-    checked = check(data.read(9115), previous, data.sched.read(9113))
+    checked = check(data.read(9115), previous, sched.read(9113))
     return {
         "run": 9116,
         "registration": data.REG,
