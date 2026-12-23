@@ -65105,3 +65105,21 @@ R9135에서 선택적 정책은 세 조건에서 매번 한 곳을 더 확인할
 - 동일한 맥에서 R9135의 4,096개 상황을 다시 만든다. 세 방식 모두 3+3+2곳을 실제 새 읽기로 독립 조회하고 선택에 따라 한 번 더 읽는다. 모든 주소, 응답, 판정은 R9135와 같아야 한다. 세 방식 예열이 끝난 뒤 각 상황에서 실행 순서를 바꾼다. 주 평가 3,072개 상황에서 순서 여섯 가지를 각각 512회 배정한다. 두 곳 예외는 따로 집계한다.
 - 순위 복원, 시험 데이터 갱신, 표 준비, Qwen 실행을 제외하고 주소 선택부터 마지막 판정의 실제 장소 순서 복원까지 경과 시간과 프로세스 CPU 시간을 측정한다. 지도별 원본, 평균, 경과 시간 중앙값과 95백분위, 두 시간의 합계 비율을 보관한다. 선택적 검사와 두 대조의 총시간 비율은 16개 이력을 짝지어 난수 913905로 4,096회 재표집한다. 95% 구간을 공개한다.
 - 주 예측은 선택적 검사가 매번 한 곳을 추가할 때보다 두 시간 모두 10% 이상 줄이고 비율 구간 상한이 각각 1 미만이며 경과 시간 95백분위가 5% 넘게 증가하지 않는 것이다. 여덟 곳 종료는 더 빠를 것으로 예상한다. 이 측정은 내부 RTM과 직접 계산이 공통으로 쓰는 확인 단계만 다룬다.
+
+### R9138 4,096개 상황을 세 방식이 각각 독립 조회했다
+
+3+3+2곳의 순위는 첫 응답 세 개와 여섯 개에 따라 결정한다. 읽기를 시작하기 전에 가능한 순위 155바이트와 경로별 판단을 보관했다. 여덟 곳에서 종료하는 표는 총 1,179바이트, 추가 조회가 가능한 두 표는 각각 2,459바이트다. 순위와 결과의 원래 장소 순서를 복원하는 단계까지 측정했다. 상황별 원본에는 두 시간과 실행 순서, 읽은 장소와 응답, 최종 판단을 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreadcost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9138-prefix-repair-memodayreadcost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9138-prefix-repair-memodayreadcost-measure.npz)
+
+### R9139 선택적 검사는 매번 한 곳을 추가할 때보다 경과 시간을 12.79% 줄였다
+
+3,072개 주 평가 상황의 평균 경과 시간은 여덟 곳에서 종료하면 48.28µs, 매번 한 곳을 추가하면 58.01µs, 선택적으로 확인하면 50.59µs였다. 선택적 확인과 매번 추가의 경과 시간 비율은 0.8721 [0.8671, 0.8772], CPU 시간 비율은 0.8737 [0.8690, 0.8786]이다. 경과 시간 95백분위는 각각 60.04µs와 63.19µs다. 시간 절감 기준을 통과했다. 여덟 곳에서 종료할 때보다 경과 시간이 4.79% 늘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreadcost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9139-prefix-repair-memodayreadcost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9139-prefix-repair-memodayreadcost-score.npz)
+
+### R9140 압축한 판단표에서 모든 조회와 결정을 재현하고 시간 기준을 검산했다
+
+세 방법으로 재실행한 12,288개 경로의 조회 주소, 응답, 판단이 R9135의 각 방법과 일치했다. 각 주 평가 이력에서 세 방식의 실행 순서 여섯 가지를 각각 32회씩 사용했다. 누적 시간의 비율과 이력 단위 4,096회 재표집 구간을 독립 계산했다. 모델 실행을 뺀 확인 단계이므로 RTM 내부 쓰기의 속도 이득을 뜻하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreadcost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9140-prefix-repair-memodayreadcost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9140-prefix-repair-memodayreadcost-verify.npz)

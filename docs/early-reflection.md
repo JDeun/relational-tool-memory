@@ -2,7 +2,7 @@
 
 **Qwen에 관계를 한 블록 일찍 써도 가장 좋은 직접 계산을 이기지 못했다.** 과거 순서가 무너졌을 때 세 가지 원인을 함께 검토하면 한 가지만 믿을 때보다 잘못 추정한 곳이 줄었다. 재확인은 매번 아홉 곳을 확인할 때보다 전체 조회를 8.74% 절약했지만, 여덟 곳에서 멈추는 방식에 비해 사전에 정한 이득은 얻지 못했다.
 
-[한 블록 일찍 적용](#17번째-블록에서-답을-낼-수-있을까) · [실제 읽기 상태 변경](#되돌린-정책을-다시-찾는-실험) · [세 가설](#한-곳이-예외이거나-전체-순서가-바뀌면) · [재현](#원본과-실행)
+[한 블록 일찍 적용](#17번째-블록에서-답을-낼-수-있을까) · [실제 읽기 상태 변경](#되돌린-정책을-다시-찾는-실험) · [세 가설](#한-곳이-예외이거나-전체-순서가-바뀌면) · [확인 시간](#조회를-줄이면-시간도-줄어들까) · [재현](#원본과-실행)
 
 ## 17번째 블록에서 답을 낼 수 있을까
 
@@ -97,19 +97,43 @@
 
 사후 민감도 분석으로, 선택 규칙은 고정하고 조회 단가만 c로 바꾸면 세 조건 표본에서 선택적 검사가 두 대조보다 유리한 범위는 290/2417 < c < 288/655다. 매번 추가할 때보다 오류 290곳이 늘고 조회 2,417회를 아꼈다. 8회 종료 대비 오류 288곳을 줄이는 데 조회 655회를 더 썼다. 이 교차점이 다른 환경에도 유지되는지는 확인해야 한다.
 
+## 조회를 줄이면 시간도 줄어들까
+
+[시간 측정 기준](https://github.com/JDeun/relational-tool-memory/commit/c0a0d6f80b68132238e9fdffa5dcb7f32571f2ff)을 정한 뒤 같은 4,096개 상황을 맥에서 다시 실행했다. 이번에는 세 방식이 첫 여덟 곳부터 독립적으로 실제 SQLite를 조회했다. 16번씩 예열하고 같은 상황에서 세 방식의 실행 순서를 바꿔 주 평가 3,072건에서 각 순서가 512번씩 나오게 했다. 각 방식이 선택한 장소, 응답과 마지막 판단은 앞 실험의 해당 방식과 전부 일치했다.
+
+| 한 상황의 32곳을 판정하는 방법 | 평균 SQL 쿼리 수 | 경과 평균 µs | CPU 평균 µs | 경과 중앙값 µs | 경과 95백분위 µs | 판단표 바이트 |
+|---|---:|---:|---:|---:|---:|---:|
+| 여덟 곳에서 종료 | 3 | 48.28 | 48.87 | 46.88 | 53.13 | 1,179 |
+| 매번 최선의 한 곳 추가 | 4 | 58.01 | 58.56 | 56.42 | 63.19 | 2,459 |
+| 선택적으로 추가 | 3.213 | 50.59 | 51.16 | 48.77 | 60.04 | 2,459 |
+
+**한 곳을 매번 추가할 때보다 선택적으로 확인하면 평균 7.42µs를 아꼈다.** 전체 조회 장소는 8.74%, SQL 쿼리는 19.67%, 경과 시간은 12.79%, CPU 시간은 12.63% 줄었다. 선택적 확인이 정답을 평균 0.65건 덜 맞힌 점도 함께 고려해야 한다. 이 차이는 512건 중 내부 방식의 정답 수를 비교한 것이다.
+
+| 선택적 확인 시간 ÷ 대조 시간 | 총 경과 시간 비율과 95% 구간 | 총 CPU 시간 비율과 95% 구간 |
+|---|---:|---:|
+| 매번 한 곳 추가 대비 | 0.8721 [0.8671, 0.8772] | 0.8737 [0.8690, 0.8786] |
+| 여덟 곳 종료 대비 | 1.0479 [1.0416, 1.0547] | 1.0469 [1.0411, 1.0531] |
+
+매번 추가할 때와 비교한 시간 절감 기준을 통과했다. 여덟 곳에서 종료할 때보다 평균 2.31µs가 더 들었다. 따로 둔 두 곳 예외 1,024건의 평균 경과 시간은 표의 순서대로 48.06µs, 58.35µs, 51.39µs였다. 구간은 주 평가의 이력 16개를 짝지어 4,096회 재표집했다. 장비나 날짜를 바꿨을 때의 변동은 포함하지 않는다.
+
+가능한 응답에 따른 순위를 3 + 8×3 + 64×2 = 155바이트에 보관했다. 8회 종료는 경로 256개마다 32곳의 결정을 4바이트로 쓴다. 추가 조회가 가능한 표는 각 경로당 주소 1바이트와 두 응답의 판단 8바이트를 쓴다. 위 크기는 배열 데이터만 합산했다. 고정된 사후확률에서 이 표를 만드는 데 각각 181µs, 215µs, 135µs가 걸렸다. 준비는 한 번만 측정했다.
+
+실측 구간은 주소 선택, SQL 조회, 기존 판단과 응답 비교, 실제 장소 순서로 결정 복원까지다. 확률표 생성, 과거 순위 발견, 데이터베이스의 시험 환경 변경, 네트워크와 모델 실행은 제외했다. **직접 계산과 내부 RTM 양쪽에 같은 확인 방법을 쓸 수 있다.** 이 절감량을 앞의 모델 실행 시간에서 빼면 안 된다.
+
 ## 원본과 실행
 
-[반사와 학습](../research-history/experience-trust-followup.md#r9117-기억을-쓸-방향과-반영된-상태를-읽을-판독기의-학습-문장을-분리했다) · [스냅숏 시험](../research-history/experience-trust-followup.md#r9124-같은-과거-순서를-유지하거나-한-장소가-예외가-되거나-순서가-달라지는-조건을-만들었다) · [세 가설의 신뢰도](../research-history/experience-trust-followup.md#r9128-가능한-256개-응답별로-과거-순서가-유지됐을-확률과-위치별-변화-확률을-구했다) · [추가 확인](../research-history/experience-trust-followup.md#r9134-여덟-응답의-모든-조합에서-다음-한-곳을-정했다)
+[반사와 학습](../research-history/experience-trust-followup.md#r9117-기억을-쓸-방향과-반영된-상태를-읽을-판독기의-학습-문장을-분리했다) · [스냅숏 시험](../research-history/experience-trust-followup.md#r9124-같은-과거-순서를-유지하거나-한-장소가-예외가-되거나-순서가-달라지는-조건을-만들었다) · [세 가설의 신뢰도](../research-history/experience-trust-followup.md#r9128-가능한-256개-응답별로-과거-순서가-유지됐을-확률과-위치별-변화-확률을-구했다) · [추가 확인](../research-history/experience-trust-followup.md#r9134-여덟-응답의-모든-조합에서-다음-한-곳을-정했다) · [시간 원본](../research-history/experience-trust-followup.md#r9138-4096개-상황을-세-방식이-각각-독립-조회했다)
 
-첫 명령은 R9117∼9137 중 저장한 Qwen 실행 3개의 무결성을 확인하고 나머지 18단계를 다시 계산한다. 이후 세 명령은 [지정한 체크포인트](../research/runtime/qwen35_checkpoint.py)를 준비한 환경에서 고정된 입력과 판독기로 모델을 다시 실행한다.
+첫 명령은 R9117∼9140 중 저장한 Qwen 실행 3개와 CPU 실측 1개의 무결성을 확인하고 나머지 20단계를 다시 계산한다. 아래 Qwen 명령 세 개는 [지정한 체크포인트](../research/runtime/qwen35_checkpoint.py)를 준비한 환경에서 고정된 입력과 판독기로 모델을 다시 실행한다. 마지막 명령은 별도로 확인 단계의 시간을 다시 측정한다.
 
 ```sh
 export PYTHONPATH=.:tests:research/runtime:research/evaluations
 export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
-python research/evaluations/rtm_repair_reproduce.py --first 9117 --last 9137 --jobs 2
+python research/evaluations/rtm_repair_reproduce.py --first 9117 --last 9140 --jobs 2
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 TOKENIZERS_PARALLELISM=false
 NEW_OUTPUT=$(mktemp -d)
 python research/evaluations/rtm_repair_memodayreflect_train.py "$QWEN_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodayreflect_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
 python research/evaluations/rtm_repair_memodaybeliefline_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayreadcost_measure.py "$NEW_OUTPUT"
 ```
