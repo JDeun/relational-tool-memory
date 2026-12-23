@@ -61589,3 +61589,9 @@ R8700에서 과거 한 건을 반대 날짜로 바꾸면 선택도 모두 반대
 두 과거 주문에서 각 대상별로 추론한 부호가 얼마나 다른지 세고 조회 우선순위를 정했다. 공통 오류 환경도 같은 난수를 쓰며 추가 확인 전의 위치를 동결했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytwin_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8709-prefix-repair-memodaytwin-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8709-prefix-repair-memodaytwin-policy.npz)
+
+### R8710 계정별 조회 응답과 11개 선택 동결
+
+조회 한도는 각 환경과 방식에서 2,048건이다. 선택된 A에 대해서만 실제로 SQL을 실행하고 두 기록이 한 원인에 동의할 때 해당 좌표를 지지하는 기록을 사용했다. 일정한 관측 예산으로 11개 경로의 선택을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytwin_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8710-prefix-repair-memodaytwin-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8710-prefix-repair-memodaytwin-observe.npz)
