@@ -16372,6 +16372,26 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r8992-일치도-모듈과-혼합-분석식의-출처-확률-및-실행-순서를-고정했다)에서 입력과 검증 범위를 확인한다.
 
+## R8993 Qwen에서 중간 표현과 후단 점수를 바꿔 두 세계에 걸쳐 측정했다
+
+[실험 기록](experience-trust-followup.md#r8993-qwen에서-중간-표현과-후단-점수를-바꿔-두-세계에-걸쳐-측정했다)에서 입력과 검증 범위를 확인한다.
+
+## R8994 Gemma에서 동일한 두 세계를 쓰고 중간층 개입을 재실행했다
+
+[실험 기록](experience-trust-followup.md#r8994-gemma에서-동일한-두-세계를-쓰고-중간층-개입을-재실행했다)에서 입력과 검증 범위를 확인한다.
+
+## R8995 쓰기 제거와 후단 보정, 개입 복원까지 채점 전에 확인했다
+
+[실험 기록](experience-trust-followup.md#r8995-쓰기-제거와-후단-보정-개입-복원까지-채점-전에-확인했다)에서 입력과 검증 범위를 확인한다.
+
+## R8996 중간층 수정은 원래 규칙 대비 Qwen에서 세 건을 잃고 Gemma에서 한 건을 얻었다
+
+[실험 기록](experience-trust-followup.md#r8996-중간층-수정은-원래-규칙-대비-qwen에서-세-건을-잃고-gemma에서-한-건을-얻었다)에서 입력과 검증 범위를 확인한다.
+
+## R8997 일반 질문 검사와 원상복구는 통과했지만 수정의 정확도와 효율 우위는 미달했다
+
+[실험 기록](experience-trust-followup.md#r8997-일반-질문-검사와-원상복구는-통과했지만-수정의-정확도와-효율-우위는-미달했다)에서 입력과 검증 범위를 확인한다.
+
 ## R8998 이력이 엇갈린 묶음에서 우선 순번의 신뢰도만 바꾸는 시험을 준비했다
 
 [실험 기록](experience-trust-followup.md#r8998-이력이-엇갈린-묶음에서-우선-순번의-신뢰도만-바꾸는-시험을-준비했다)에서 입력과 검증 범위를 확인한다.
@@ -16400,17 +16420,13 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9004-직접-확인한-응답을-보호하거나-동료-가중치를-낮춘-출처-확률을-고정했다)에서 입력과 검증 범위를 확인한다.
 
-## R8993 Qwen에서 중간 표현과 후단 점수를 바꿔 두 세계에 걸쳐 측정했다
+## R9005 직접 확인한 24곳을 보호하자 신뢰도가 낮아진 조건에서 정답 수가 늘었다
 
-[실험 기록](experience-trust-followup.md#r8993-qwen에서-중간-표현과-후단-점수를-바꿔-두-세계에-걸쳐-측정했다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r9005-직접-확인한-24곳을-보호하자-신뢰도가-낮아진-조건에서-정답-수가-늘었다)에서 입력과 검증 범위를 확인한다.
 
-## R8994 Gemma에서 동일한 두 세계를 쓰고 중간층 개입을 재실행했다
+## R9006 보호 규칙은 채택 기준을 통과했으며 직접 계산과의 선택 차이는 없었다
 
-[실험 기록](experience-trust-followup.md#r8994-gemma에서-동일한-두-세계를-쓰고-중간층-개입을-재실행했다)에서 입력과 검증 범위를 확인한다.
-
-## R8995 쓰기 제거와 후단 보정, 개입 복원까지 채점 전에 확인했다
-
-[실험 기록](experience-trust-followup.md#r8995-쓰기-제거와-후단-보정-개입-복원까지-채점-전에-확인했다)에서 입력과 검증 범위를 확인한다.
+[실험 기록](experience-trust-followup.md#r9006-보호-규칙은-채택-기준을-통과했으며-직접-계산과의-선택-차이는-없었다)에서 입력과 검증 범위를 확인한다.
 
 ## 저장한 자료로 재현
 
@@ -20800,6 +20816,11 @@ python research/evaluations/rtm_repair_memodayorderless_score.py
 python research/evaluations/rtm_repair_memodayorderless_verify.py
 python research/evaluations/rtm_repair_memodayaxis_data.py
 python research/evaluations/rtm_repair_memodayaxis_extra.py
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayaxis_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYAXIS_QWEN_OUT"
+# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayaxis_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYAXIS_GEMMA_OUT"
+python research/evaluations/rtm_repair_memodayaxis_policy.py
+python research/evaluations/rtm_repair_memodayaxis_score.py
+python research/evaluations/rtm_repair_memodayaxis_verify.py
 python research/evaluations/rtm_repair_memodaypriority_data.py
 python research/evaluations/rtm_repair_memodaypriority_fit.py
 python research/evaluations/rtm_repair_memodaypriority_policy.py
@@ -20807,9 +20828,8 @@ python research/evaluations/rtm_repair_memodaypriority_score.py
 python research/evaluations/rtm_repair_memodaypriority_verify.py
 python research/evaluations/rtm_repair_memodayvetopeer_data.py
 python research/evaluations/rtm_repair_memodayvetopeer_policy.py
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayaxis_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYAXIS_QWEN_OUT"
-# HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodayaxis_run.py gemma "$GEMMA_DIR" research/results "$NEW_MEMODAYAXIS_GEMMA_OUT"
-python research/evaluations/rtm_repair_memodayaxis_policy.py
+python research/evaluations/rtm_repair_memodayvetopeer_score.py
+python research/evaluations/rtm_repair_memodayvetopeer_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

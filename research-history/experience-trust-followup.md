@@ -63847,6 +63847,18 @@ R8985의 차이를 사후 점검했다. 다른 출처를 택한 여덟 업무 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodayorderless_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8988-prefix-repair-memodayorderless-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8988-prefix-repair-memodayorderless-policy.npz)
 
+### R8989 혼합 환경에서 순서에 따른 선택 변경은 사라졌지만 오차 개선 기준은 미달했다
+
+혼합 조건의 16,384개 출처 중 이력 반전에 따른 선택 변경은 1,697건에서 0건으로 줄었다. 브라이어 점수 개선은 0.000124였고 구간은 −0.000022부터 0.000271이다. 보정 후에도 확률 자체는 11,914곳에서 달랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorderless_score.py) · [실험 정보](../research/results/rtm-autoresearch-8989-prefix-repair-memodayorderless-score.json) · [원본 배열](../research/results/rtm-autoresearch-8989-prefix-repair-memodayorderless-score.npz)
+
+### R8990 공유와 독립 조건만 검산에서 두 기준을 함께 통과했다
+
+관측 이력에서 교정 대상과 분석식 동률을 재확인했다. 공유와 독립에서도 순서에 따른 선택 변경은 각 한 건 남았다. 판정 안정성과 정답 개선을 구분한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorderless_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8990-prefix-repair-memodayorderless-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8990-prefix-repair-memodayorderless-verify.npz)
+
 ### R8991∼8997 사전 등록 · 확인한 두 경험의 차이를 중간층에 쓰면 최종 답이 나아지는가
 
 R8955의 사례 평균 빼기는 후단 보정을 넘지 못했다. 이번에는 긍정과 부정 예시의 차이를 관계로 저장한다. 확신하지 못해 끝까지 읽을 때만 사용한다. 예측은 원래 판독기와 사례가 가리키는 방향 사이에 중간층 마지막 토큰을 조금 이동하면 외부 점수 보정보다 더 많은 답을 바로잡을 수 있다는 것이다.
@@ -63875,18 +63887,6 @@ R8955의 사례 평균 빼기는 후단 보정을 넘지 못했다. 이번에는
 
 두 백본은 GB10에서 순차 실행한다. 32건씩 16구간에서 경로 순서를 난수 899104로 섞는다. SQL과 출처 계산은 공통 사전 계산이며 시간 표에서 제외한다. 사례 준비 시간과 GPU 에너지는 사용하는 경로에 한 번씩 더한다. 사례를 쓰지 않는 두 경로에는 더하지 않는다. 효율까지 인정하려면 위 판정을 모두 통과하고 두 기본 경로, 외부 수정, 후단 보정 각각보다 초당 정답이 많으며 개별 요청 p95 시간, 정답당 GPU 에너지와 최대 추가 할당이 크지 않아야 한다.
 
-### R8989 혼합 환경에서 순서에 따른 선택 변경은 사라졌지만 오차 개선 기준은 미달했다
-
-혼합 조건의 16,384개 출처 중 이력 반전에 따른 선택 변경은 1,697건에서 0건으로 줄었다. 브라이어 점수 개선은 0.000124였고 구간은 −0.000022부터 0.000271이다. 보정 후에도 확률 자체는 11,914곳에서 달랐다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayorderless_score.py) · [실험 정보](../research/results/rtm-autoresearch-8989-prefix-repair-memodayorderless-score.json) · [원본 배열](../research/results/rtm-autoresearch-8989-prefix-repair-memodayorderless-score.npz)
-
-### R8990 공유와 독립 조건만 검산에서 두 기준을 함께 통과했다
-
-관측 이력에서 교정 대상과 분석식 동률을 재확인했다. 공유와 독립에서도 순서에 따른 선택 변경은 각 한 건 남았다. 판정 안정성과 정답 개선을 구분한다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayorderless_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8990-prefix-repair-memodayorderless-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8990-prefix-repair-memodayorderless-verify.npz)
-
 ### R8991 새 혼합 환경 두 개와 기존 질문별 확인 사례를 준비했다
 
 학습과 평가에 쓰인 적 없는 두 전환을 뽑고 이력과 변경 표시에서 실제 세 진단을 순서대로 실행했다. 보고 문구와 확인 사례는 기존 개발 자료를 사용했다.
@@ -63898,6 +63898,36 @@ R8955의 사례 평균 빼기는 후단 보정을 넘지 못했다. 이번에는
 충돌하고 미조회인 주소는 0.5로 두었다. 타이머 밖에서 계산한 두 방식의 확률을 기록했다. 16개 구간에서 일곱 방식의 순서를 무작위로 섞었다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayaxis_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8992-prefix-repair-memodayaxis-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8992-prefix-repair-memodayaxis-extra.npz)
+
+### R8993 Qwen에서 중간 표현과 후단 점수를 바꿔 두 세계에 걸쳐 측정했다
+
+같은 보고로 일곱 방식의 요청을 512건씩 측정했다. 확인 사례 준비와 일반 질문 24개의 어휘 분포 변화는 별도로 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_run.py) · [실험 정보](../research/results/rtm-autoresearch-8993-prefix-repair-memodayaxis-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8993-prefix-repair-memodayaxis-qwen.npz)
+
+### R8994 Gemma에서 동일한 두 세계를 쓰고 중간층 개입을 재실행했다
+
+Qwen 종료 후 독립 실행했다. 자기 관계 방향 반전, 다른 주소 반전과 정정 및 일반 질문에 대한 강제 개입을 포함한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_run.py) · [실험 정보](../research/results/rtm-autoresearch-8994-prefix-repair-memodayaxis-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8994-prefix-repair-memodayaxis-gemma.npz)
+
+### R8995 쓰기 제거와 후단 보정, 개입 복원까지 채점 전에 확인했다
+
+쓰기 제거의 원래 점수, 같은 보고의 조기 종료, 두 후단 보정의 수식과 무관한 주소 및 원상복구 시 원래 점수와의 일치 여부를 점검했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8995-prefix-repair-memodayaxis-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8995-prefix-repair-memodayaxis-policy.npz)
+
+### R8996 중간층 수정은 원래 규칙 대비 Qwen에서 세 건을 잃고 Gemma에서 한 건을 얻었다
+
+512건 중 내부 수정은 394건과 403건, 확인 사례 평균을 이용한 후단 보정은 409건과 410건을 맞혔다. 준비 비용을 포함하면 내부 수정은 초당 17.81건과 13.46건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_score.py) · [실험 정보](../research/results/rtm-autoresearch-8996-prefix-repair-memodayaxis-score.json) · [원본 배열](../research/results/rtm-autoresearch-8996-prefix-repair-memodayaxis-score.npz)
+
+### R8997 일반 질문 검사와 원상복구는 통과했지만 수정의 정확도와 효율 우위는 미달했다
+
+어휘 전체에서 강제 쓰기의 평균 KL은 각각 약 0.000013과 0.0000042 nat였다. 각 기기 실행에서 자기 방향 반전으로 바뀐 답은 한 건씩이었다. 무관한 주소를 바꿨을 때와 복원 후 점수는 원래와 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayaxis_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8997-prefix-repair-memodayaxis-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8997-prefix-repair-memodayaxis-verify.npz)
 
 ### R8998∼9002 사전 등록 · 이력끼리 충돌할 때 어느 쪽을 믿을지 다른 업무에서 학습할 수 있나
 
@@ -63929,6 +63959,18 @@ R8989에서 양쪽 과거 이력의 신뢰도가 같은 조건에는 순서에 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodaypriority_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9000-prefix-repair-memodaypriority-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9000-prefix-repair-memodaypriority-policy.npz)
 
+### R9001 순번 신뢰도가 떨어지자 학습 때의 이득이 사라졌다
+
+관계 제거 대비 0.9에서 10.16개, 0.7에서 0.46개를 더 맞혔고 0.5에서는 오히려 2.64개를 덜 맞혔다. 0.7에서는 차이의 구간이 0을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriority_score.py) · [실험 정보](../research/results/rtm-autoresearch-9001-prefix-repair-memodaypriority-score.json) · [원본 배열](../research/results/rtm-autoresearch-9001-prefix-repair-memodaypriority-score.npz)
+
+### R9002 신뢰도 변화에 대한 검증은 실패했고 강한 우위를 확인하지 못했다
+
+세 조건의 전체 묶음에서 우선 순번 두 가지와 오류 조합 여덟 가지를 직접 열거해 두 분석식을 독립 검산했다. 관계를 켜면 0.7과 0.5에서 모두 브라이어 점수가 악화됐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriority_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9002-prefix-repair-memodaypriority-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9002-prefix-repair-memodaypriority-verify.npz)
+
 ### R9003∼9006 사전 등록 · 새로 확인한 응답을 동료가 뒤집지 못하게 하면
 
 R9001에서 학습 계수 b의 두 배가 a보다 컸다. 먼저 직접 확인한 한 건과 나머지 두 업무의 신호가 완전히 반대라면 잘못된 우선 순번 관계를 믿고 직접 확인한 답을 바꿀 수 있다. 실제로 이 경우에만 관계 없는 정책 대비 손실이 나는지 신규 환경에서 점검한다.
@@ -63947,18 +63989,6 @@ R8998과 같은 생성 방식으로 초기값을 900301∼900303으로 바꾼 �
 
 주 예측은 0.7과 0.5 조건에서 세 번째 방식이 기존 학습보다 평균 64개당 1개 이상 더 맞히고 두 구간 하한이 양수이며 직접 확인하지 않은 업무의 선택은 변하지 않는 것이다. 0.9 조건에서 1개 이상 잃으면 범용 개선으로 채택하지 않는다. 네 번째 방식과 혼합 직접 계산도 비교하고 각 조건에서 관계 제거보다 브라이어 점수가 나빠지는지 별도로 계산한다. 환경 512개를 짝지어 4,096회 재표집한 양측 95% 구간, 난수 900304다. 이 실험은 출처 선택만 다루며 새로 관측한 정보나 재학습은 없다.
 
-### R9001 순번 신뢰도가 떨어지자 학습 때의 이득이 사라졌다
-
-관계 제거 대비 0.9에서 10.16개, 0.7에서 0.46개를 더 맞혔고 0.5에서는 오히려 2.64개를 덜 맞혔다. 0.7에서는 차이의 구간이 0을 포함했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaypriority_score.py) · [실험 정보](../research/results/rtm-autoresearch-9001-prefix-repair-memodaypriority-score.json) · [원본 배열](../research/results/rtm-autoresearch-9001-prefix-repair-memodaypriority-score.npz)
-
-### R9002 신뢰도 변화에 대한 검증은 실패했고 강한 우위를 확인하지 못했다
-
-세 조건의 전체 묶음에서 우선 순번 두 가지와 오류 조합 여덟 가지를 직접 열거해 두 분석식을 독립 검산했다. 관계를 켜면 0.7과 0.5에서 모두 브라이어 점수가 악화됐다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodaypriority_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9002-prefix-repair-memodaypriority-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9002-prefix-repair-memodaypriority-verify.npz)
-
 ### R9003 연속된 두 평가가 겹치지 않게 새 환경 512개를 준비했다
 
 업무마다 과거 응답 둘이 반대인 상황에서 같은 진단 24건을 모든 방법에 제공한다.
@@ -63971,20 +64001,14 @@ R8998과 같은 생성 방식으로 초기값을 900301∼900303으로 바꾼 �
 
 [계산 코드](../research/evaluations/rtm_repair_memodayvetopeer_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9004-prefix-repair-memodayvetopeer-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9004-prefix-repair-memodayvetopeer-policy.npz)
 
-### R8993 Qwen에서 중간 표현과 후단 점수를 바꿔 두 세계에 걸쳐 측정했다
+### R9005 직접 확인한 24곳을 보호하자 신뢰도가 낮아진 조건에서 정답 수가 늘었다
 
-같은 보고로 일곱 방식의 요청을 512건씩 측정했다. 확인 사례 준비와 일반 질문 24개의 어휘 분포 변화는 별도로 기록했다.
+기존 학습 대비 신뢰도 0.7에서 2.17개, 0.5에서 3.21개 늘었다. 0.9에서는 0.66개 줄었다. 미확인 40곳의 선택은 그대로였다. 확률 오차는 0.7과 0.5에서 여전히 관계 제거보다 컸다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodayaxis_run.py) · [실험 정보](../research/results/rtm-autoresearch-8993-prefix-repair-memodayaxis-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8993-prefix-repair-memodayaxis-qwen.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodayvetopeer_score.py) · [실험 정보](../research/results/rtm-autoresearch-9005-prefix-repair-memodayvetopeer-score.json) · [원본 배열](../research/results/rtm-autoresearch-9005-prefix-repair-memodayvetopeer-score.npz)
 
-### R8994 Gemma에서 동일한 두 세계를 쓰고 중간층 개입을 재실행했다
+### R9006 보호 규칙은 채택 기준을 통과했으며 직접 계산과의 선택 차이는 없었다
 
-Qwen 종료 후 독립 실행했다. 자기 관계 방향 반전, 다른 주소 반전과 정정 및 일반 질문에 대한 강제 개입을 포함한다.
+12,288개 묶음에서 직접 혼합 계산을 검산했다. [사후 열거](../research/evaluations/rtm_repair_memodayvetopeer_profile.py)에서도 이 설계의 2,048개 입력 조합에서 보호 규칙과 절반 가중치, 혼합 직접 계산의 이진 선택이 모두 일치했다. 확률의 차이는 남았다.
 
-[계산 코드](../research/evaluations/rtm_repair_memodayaxis_run.py) · [실험 정보](../research/results/rtm-autoresearch-8994-prefix-repair-memodayaxis-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8994-prefix-repair-memodayaxis-gemma.npz)
-
-### R8995 쓰기 제거와 후단 보정, 개입 복원까지 채점 전에 확인했다
-
-쓰기 제거의 원래 점수, 같은 보고의 조기 종료, 두 후단 보정의 수식과 무관한 주소 및 원상복구 시 원래 점수와의 일치 여부를 점검했다.
-
-[계산 코드](../research/evaluations/rtm_repair_memodayaxis_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8995-prefix-repair-memodayaxis-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8995-prefix-repair-memodayaxis-policy.npz)
+[계산 코드](../research/evaluations/rtm_repair_memodayvetopeer_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9006-prefix-repair-memodayvetopeer-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9006-prefix-repair-memodayvetopeer-verify.npz)
