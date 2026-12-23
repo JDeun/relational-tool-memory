@@ -59179,3 +59179,21 @@ R8398의 시험을 채점하기 전에 후속 단계도 고정한다. 첫 판독
 훈련·평가 표현군 각 24개에서 두 계정의 속성, 질문 대상, 계정 순서와 언어를 모두 바꿨다. 시험은 배송일 조회 384건과 번역·교정·철회 각 128건, 별도 일반 문장 120개다. 네 구간 각각에서 훈련·평가 간 동일 문장은 0개였다. 라우팅 입력에는 훈련 부호만 있고 시험 정답, 이력 및 짝 번호는 없다.
 
 [계산 코드](../research/evaluations/rtm_repair_memotwoacct_data.py) · [실험 정보](../research/results/rtm-autoresearch-8398-prefix-repair-memotwoacct-data.json) · [원본 배열](../research/results/rtm-autoresearch-8398-prefix-repair-memotwoacct-data.npz)
+
+### R8399 Qwen에서 기록을 읽기 전의 요청을 인코딩했다
+
+훈련·시험·일반 입력 1,656개와 독립적으로 인코딩한 설명 및 지칭 문장 576개를 수집했다. 계정별 배송 자료는 모델에 주지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoacct_run.py) · [실험 정보](../research/results/rtm-autoresearch-8399-prefix-repair-memotwoacct-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8399-prefix-repair-memotwoacct-qwen.npz)
+
+### R8400 Gemma에서 같은 1,656개 입력과 576개 독립 문장을 읽었다
+
+모델 깊이 약 1/3 위치에서 네 구간의 평균과 마지막 토큰 위치를 수집했다. 두 모델 모두 패딩 없이 실행하고 원문 토큰과 구간을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoacct_run.py) · [실험 정보](../research/results/rtm-autoresearch-8400-prefix-repair-memotwoacct-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8400-prefix-repair-memotwoacct-gemma.npz)
+
+### R8401 일곱 가지 방법의 조회 결정을 배송 기록을 열기 전에 고정했다
+
+독립 문장 내적에 학습한 두 문장 간 상호작용을 더했다. 행동 지시와 계정 지칭을 분리해 판독하고 문자·결합·어휘 규칙 등과 같은 조건에서 비교했다. 계정 식별자가 없는 일반 요청에서도 주소 검사 전의 허용 신호를 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memotwoacct_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8401-prefix-repair-memotwoacct-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8401-prefix-repair-memotwoacct-policy.npz)
