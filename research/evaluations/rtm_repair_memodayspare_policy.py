@@ -34,7 +34,7 @@ def decide(groups, tie, totals, agreements):
     return calls, use, checked
 
 
-def stream(public, events):
+def stream(public, events, *, selector=decide):
     first = public["first"]
     groups = category(first, public["second"], public["changed"])
     logs = []
@@ -62,7 +62,7 @@ def stream(public, events):
                     totals[arms] -= past[-1 - length][arms]
             if len(past) > 16:
                 past.pop(0)
-        calls, use, checked = decide(
+        calls, use, checked = selector(
             groups[:, t], public["tie"][:, t], totals, agreements
         )
         seen = events.send(calls)

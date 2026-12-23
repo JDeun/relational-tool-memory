@@ -26,11 +26,11 @@ def read(n):
     return io.load(file(n, NAMES[n - 8790]), PINS[n])
 
 
-def _sample(seed):
+def _sample(seed, *, split=879049):
     rng = np.random.default_rng(seed)
     regime = np.repeat(rng.permutation(4), 32)
     p, q = REGIMES[regime].T
-    if seed >= 879049:
+    if seed >= split:
         q[regime == 3] = 0.4
     changed = rng.random(SHAPE).argsort(axis=1) < 4
     old = rng.integers(2, size=SHAPE)
@@ -48,15 +48,15 @@ def _sample(seed):
     }, {"regime": regime, "source": source, "probe": source ^ error, "a": a, "b": b}
 
 
-def generate(index):
-    rows = [_sample(seed)[index] for seed in SEEDS]
+def generate(index, seeds=SEEDS):
+    rows = [_sample(seed, split=seeds[48])[index] for seed in seeds]
     return {k: np.stack([r[k] for r in rows]).astype(np.int8) for k in rows[0]}
 
 
 @contextmanager
-def channel():
+def channel(seeds=SEEDS):
     """Only query choices may read a current order. Release all sources with lag."""
-    truth = generate(1)
+    truth = generate(1, seeds)
     with closing(sqlite3.connect(":memory:")) as db:
         db.execute(
             "CREATE TABLE orders (id INTEGER PRIMARY KEY, a INT, b INT, side INT)"

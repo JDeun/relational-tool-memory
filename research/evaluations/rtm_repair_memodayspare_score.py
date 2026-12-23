@@ -4,10 +4,10 @@ import numpy as np
 import rtm_repair_memodayspare_data as data
 
 
-def estimate(hits, policies):
+def estimate(hits, policies, *, seed=879097):
     """Bootstrap paired 48-stream draws, pooling only eligible policy counts."""
     gains = hits[:, 5, None] - hits[:, [1, 3]]
-    draws = np.random.default_rng(879097).integers(48, size=(4096, 48))
+    draws = np.random.default_rng(seed).integers(48, size=(4096, 48))
     denominators = policies[draws].sum(1)
     if (denominators <= 0).any():
         raise ValueError("No eligible recovery policies in a paired resample")
@@ -16,7 +16,7 @@ def estimate(hits, policies):
     return gains.sum(0) / policies.sum(), interval
 
 
-def summarize(public, logs, truth):
+def summarize(public, logs, truth, *, seed=879097):
     """Use hidden regimes only for retrospective event alignment."""
     shape = (96, 128, 8)
     if truth["source"].shape != shape or truth["regime"].shape != shape[:2]:
@@ -58,7 +58,7 @@ def summarize(public, logs, truth):
                 hits[stream] += segment[:8, 0].sum(0)
                 policies[stream] += 8 * 8
 
-    delta, interval = estimate(hits, policies)
+    delta, interval = estimate(hits, policies, seed=seed)
     original, recovery = totals[:, :, 1:3], totals[:, :, 5:7]
     adopt = (recovery[:, 0] > original[:, 0]) & (recovery[:, 1] <= original[:, 1])
     return {
