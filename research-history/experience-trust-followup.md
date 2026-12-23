@@ -61799,3 +61799,15 @@ R8726의 고정 순서에서 각 문구를 한 번만 계산하고도 모든 후
 원래 FP32, 세 쓰기 입력만 4비트, 두 개입 점수만 보존, 은닉값 차이, 문자 직접의 다섯 방식과 같은 모델에서 학습한 관계와 날짜 쓰기를 모두 끈 대조를 각각 새 프로세스에서 실행한다. 합의 시 생략은 모두 같다. 기억 끔 대조는 두 원문에서 날짜 1과 2에 해당하는 점수 두 개씩을 평균해 첫 번째와 두 번째 날짜 중 하나를 고른다. 두 문구를 읽으며 캐시에 보관하는 점수는 FP32 두 개다. Qwen은 순서 0→1→2, Gemma는 역순으로 돌린다. 각 순서는 빈 저장소에서 시작한다. CUDA와 에너지 계측, 시간과 정정은 R8726을 따른다. 모의 대기시간은 단일 서버로 8건씩 100ms마다 도착하는 경우를 사용한다.
 
 기존 판단과 1,024건 전부가 일치하고 원복 후 256건 전부가 후속과 같아야 한다. 압축은 두 모델 모두 먼 간격에서 미스가 줄고 총 시간 및 정답당 GPU 에너지가 각 20% 이상 감소하며 p95가 늘지 않아야 한다. 나머지 순서에서도 시간이나 정답당 에너지 악화가 10%를 넘으면 무조건 적용을 보류한다. 즉시 재방문에서는 미스가 같고 압축으로 인한 시간 차이가 10% 이내일 것으로 본다. 8묶음 혼합에서는 폭이 넓은 Gemma의 재계산 가능성이 더 크다. 직접 우위는 각 대조를 상대로 두 모델과 모든 순서에서 초당 정답 증가, 총 정답과 모의 500ms 내 정답 비감소, p95 비증가를 요구한다. 같은 내부 점수만 남겨도 답이 같을 것이라는 반증 가설도 전건 검사한다.
+
+### R8736 세 가지 재방문 간격을 동결
+
+회차별 섞기, 같은 묶음 연속 처리, 여덟 묶음 안에서 섞기를 고정했다. 각 주문은 상태 변경, 이력 반전, 정정 순서를 지킨다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorder_data.py) · [실험 정보](../research/results/rtm-autoresearch-8736-prefix-repair-memodayorder-data.json) · [원본 배열](../research/results/rtm-autoresearch-8736-prefix-repair-memodayorder-data.npz)
+
+### R8737 동일한 두 영수증과 가중치 고정
+
+R8727의 원본을 그대로 쓴다. 기존 응답과 정답은 입력하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayorder_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8737-prefix-repair-memodayorder-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8737-prefix-repair-memodayorder-extra.npz)
