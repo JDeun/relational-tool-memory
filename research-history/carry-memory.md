@@ -16736,6 +16736,22 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9078-네-가지-직접-보정과-내부-판독을-같은-입력과-관측으로-동결했다)에서 입력과 검증 범위를 확인한다.
 
+## R9079 같은 질문에 필요한 두 조치를 모두 맞힌 보고가 195건이었고 초기 직접 판독이 220건이었다
+
+[실험 기록](experience-trust-followup.md#r9079-같은-질문에-필요한-두-조치를-모두-맞힌-보고가-195건이었고-초기-직접-판독이-220건이었다)에서 입력과 검증 범위를 확인한다.
+
+## R9080 관계를 바꿔 답이 뒤집히는 경우와 실제로 맞힌 경우를 따로 검산했다
+
+[실험 기록](experience-trust-followup.md#r9080-관계를-바꿔-답이-뒤집히는-경우와-실제로-맞힌-경우를-따로-검산했다)에서 입력과 검증 범위를 확인한다.
+
+## R9086 블록 기울기 학습에 쓸 이전 자료와 새 독립 시험 문항을 분리했다
+
+[실험 기록](experience-trust-followup.md#r9086-블록-기울기-학습에-쓸-이전-자료와-새-독립-시험-문항을-분리했다)에서 입력과 검증 범위를 확인한다.
+
+## R9087 새 중간 코드와 두 기관의 관측 기록을 배치했다
+
+[실험 기록](experience-trust-followup.md#r9087-새-중간-코드와-두-기관의-관측-기록을-배치했다)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -21215,6 +21231,10 @@ python research/evaluations/rtm_repair_memodaydispatch_score.py
 python research/evaluations/rtm_repair_memodaydispatch_verify.py
 # HF_DEACTIVATE_ASYNC_LOAD=1 python research/evaluations/rtm_repair_memodaytenantflip_run.py qwen "$QWEN_DIR" research/results "$NEW_MEMODAYTENANTFLIP_QWEN_OUT"
 python research/evaluations/rtm_repair_memodaytenantflip_policy.py
+python research/evaluations/rtm_repair_memodaytenantflip_score.py
+python research/evaluations/rtm_repair_memodaytenantflip_verify.py
+python research/evaluations/rtm_repair_memodaygradwrite_data.py
+python research/evaluations/rtm_repair_memodaygradwrite_extra.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

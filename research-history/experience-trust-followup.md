@@ -64670,3 +64670,27 @@ R9075의 표준화 벡터 z에 상수 10을 붙인다. 쓰기 크기의 보정 �
 정상과 외부 정정 이후 일곱 경로의 모든 점수가 같았다. 기관 키를 주지 않은 일반 질문 24개의 최고 토큰과 로그 확률 분포도 같았다. 등록된 업무의 오작동이 일반 질의에 미치는 영향은 별도 문제다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9078-prefix-repair-memodaytenantflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9078-prefix-repair-memodaytenantflip-policy.npz)
+
+### R9079 같은 질문에 필요한 두 조치를 모두 맞힌 보고가 195건이었고 초기 직접 판독이 220건이었다
+
+내부 쓰기는 512건 중 435건, 단순 내부는 371건, 쓰기 제거는 256건이었다. 블록 전부터 직접 계산하는 방식은 440건이다. 가장 강한 직접 방식 대비 내부 차이는 −5건 [−21, 9]으로 고유 우위에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_score.py) · [실험 정보](../research/results/rtm-autoresearch-9079-prefix-repair-memodaytenantflip-score.json) · [원본 배열](../research/results/rtm-autoresearch-9079-prefix-repair-memodaytenantflip-score.npz)
+
+### R9080 관계를 바꿔 답이 뒤집히는 경우와 실제로 맞힌 경우를 따로 검산했다
+
+내부 방식의 답이 기관 간 달랐던 보고 211건에서 195건은 둘 다 맞고 16건은 둘 다 틀렸다. 오염 시 전체 정답은 253건으로 하락했으며 원래 관측을 넣으면 모든 점수와 435건이 복원됐다. 주 예측은 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytenantflip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9080-prefix-repair-memodaytenantflip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9080-prefix-repair-memodaytenantflip-verify.npz)
+
+### R9086 블록 기울기 학습에 쓸 이전 자료와 새 독립 시험 문항을 분리했다
+
+학습은 방송국·보호소에서만 수행한다. 새 퇴비 수거·극단 정책의 질문과 보고를 이전 열 자료와 대조하고 원문을 다시 읽어 입력 배열이 일치하는지 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_data.py) · [실험 정보](../research/results/rtm-autoresearch-9086-prefix-repair-memodaygradwrite-data.json) · [원본 배열](../research/results/rtm-autoresearch-9086-prefix-repair-memodaygradwrite-data.npz)
+
+### R9087 새 중간 코드와 두 기관의 관측 기록을 배치했다
+
+두 기관에서 보고를 같은 코드로 바꿔도 마지막 조치는 서로 반대가 된다. 새 코드와 대응 관계를 무작위 배치하고 16개 정책에서 둘째 대응을 뒤집었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradwrite_extra.py) · [실험 정보](../research/results/rtm-autoresearch-9087-prefix-repair-memodaygradwrite-extra.json) · [원본 배열](../research/results/rtm-autoresearch-9087-prefix-repair-memodaygradwrite-extra.npz)
