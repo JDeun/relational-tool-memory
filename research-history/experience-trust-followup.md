@@ -62712,3 +62712,21 @@ R8843∼8847의 공통 입력 설계와 판정, 추정 기간·동점·대기·�
 원래 정책 함수를 그대로 불러 두 입력 조건에서 모든 방법의 조회·응답·출처 선택과 신호를 기록했다. 모델 판독을 다르게 적용할 때도 이 선택을 유지한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrepeatflip_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8849-prefix-repair-memodayrepeatflip-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8849-prefix-repair-memodayrepeatflip-policy.npz)
+
+### R8850 새 표본에서 같은 관측과 누락 위치 대조
+
+간헐 방식과 연속 확인이 각각 실제로 조회한 응답과 숨겨진 출처를 열었다. 두 장애 강도에서 오류율이 다른 구간만 잠재 응답이 달라진다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeatflip_observe.py) · [실험 정보](../research/results/rtm-autoresearch-8850-prefix-repair-memodayrepeatflip-observe.json) · [원본 배열](../research/results/rtm-autoresearch-8850-prefix-repair-memodayrepeatflip-observe.npz)
+
+### R8851 동결 재시험의 회복과 두 업무 전이 통과
+
+최고 75% 조건에서 무시 50,827건, 반대 해석 51,587건, 간헐 확인 51,646건이었다. 무시보다 819건 더 맞히고 회복 직후 첫 2,176건에서 반대 해석보다 291건 더 맞혔다. 연속 확인 대비 확인용 질의는 1,940회에서 940회로 줄고 전체 정답은 276건 늘었다. 40% 대조에서는 무시보다 27건 적었다. 간헐 방식과 무시 사이의 내부 두 캐시 응답 차이는 회의실 Qwen +1.23·Gemma +0.91%p, 승강장 +1.00·+1.06%p였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeatflip_score.py) · [실험 정보](../research/results/rtm-autoresearch-8851-prefix-repair-memodayrepeatflip-score.json) · [원본 배열](../research/results/rtm-autoresearch-8851-prefix-repair-memodayrepeatflip-score.npz)
+
+### R8852 두 표본 분리 판정과 판독 대조 검산
+
+다른 난수의 검증 표본에서도 판정 두 가지와 네 전이 비교가 통과했다. 회의실 Qwen은 도구를 명시했을 때와 동률이며 나머지 명시 비교와 직접 비교 모두에 미달했다. 정해진 판독 결과를 재사용한 실험으로 내부 RTM의 고유 이득은 입증되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeatflip_verify.py) · [실험 정보](../research/results/rtm-autoresearch-8852-prefix-repair-memodayrepeatflip-verify.json) · [원본 배열](../research/results/rtm-autoresearch-8852-prefix-repair-memodayrepeatflip-verify.npz)
