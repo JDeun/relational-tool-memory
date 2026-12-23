@@ -62764,3 +62764,15 @@ R8853의 한영 보고 256건과 R8854의 같은 출처를 그대로 쓴다. 새
 각 요청에서 토큰화부터 CPU 이진 출력까지 시간과 CPU 시간, 토큰 수, 순전파 수, 유지 캐시, 추가 최대 할당을 잰다. 기준 할당은 각 정책 시작 직전이다. 첫 요청에 캐시 생성 비용을 포함한다. 공통 이력 조회·모델 적재·대기 시간은 제외한다. GPU 에너지는 여덟 정책 묶음에서 계측 부대 비용을 포함한 소비량이다. 첫 건·이후 건·전체의 중앙값과 p95, 1∼4건까지 누적 시간, 총시간과 처리량·초당 정답·정답당 GPU 에너지를 보고한다. 판정은 256건 전부 실측한다.
 
 주 가설은 내부 재사용이 매번 쓰기와 256건의 판정을 모두 같게 유지하고, 총시간을 20% 이상 줄이며, 정답당 에너지 15% 이상 절감, 전체 p95와 최대 추가 할당 각각 5% 이내 증가를 두 모델에서 만족한다는 것이다. 총시간 절감은 질문군 32개를 묶어 두 언어와 네 건을 함께 4,096회 짝지어 재표집한 95% 구간의 하한도 0을 넘어야 한다. 난수는 886003이다. 보조 가설은 한 번 실행에서 매번 쓰기 대비 판정 변화가 2건 이하이고 총시간이 20% 이상 준다는 것이다. 직접 방식보다 낫다는 별도 주장은 두 모델에서 내부 재사용이 정답 수·초당 정답에서 모두 앞서고 p95·최대 추가 할당·정답당 GPU 에너지가 증가하지 않을 때만 한다.
+
+### R8860 동일한 보고서로 비용 개입 준비
+
+R8853의 두 보고와 질문, 표시 순서만 복사했다. 같은 문제를 다시 풀며 시간과 계산량을 비교한다. 독립 추가 표본으로 집계하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_data.py) · [실험 정보](../research/results/rtm-autoresearch-8860-prefix-repair-memodaylifetime-data.json) · [원본 배열](../research/results/rtm-autoresearch-8860-prefix-repair-memodaylifetime-data.npz)
+
+### R8861 정책별 요청 순서와 묶음별 실행 순서 고정
+
+R8854의 출처를 유지했다. 한 정책에 네 요청이 한 건씩 들어온다. GPU에서 여섯 방식을 처리할 순서와 요청 네 건의 실행 순서를 서로 다른 난수로 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylifetime_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8861-prefix-repair-memodaylifetime-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8861-prefix-repair-memodaylifetime-extra.npz)
