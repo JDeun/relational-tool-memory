@@ -63264,3 +63264,21 @@ SQL 확인을 받은 정책 24개는 약한 결합, 확인하지 않았지만 �
 총정답을 H, 묶음당 시간 또는 에너지를 C, 학습 부담을 F라 하자. 숫자 직접의 정답과 비용을 H₀와 C₀로 쓸 때 정답 한 건을 얻는 비용이 숫자 직접보다 작아지려면 K(H C₀ − H₀ C) > H₀ F여야 한다. 각 경로에 대해 두 비용이 모두 작아지는 최소 양의 정수 K를 계산한다. 차이가 0 이하이면 추정상 도달할 수 없으므로 −1, 계측이나 정답 분모가 유효하지 않으면 0으로 기록한다. 이익은 지연 시간과 정답 수 보존을 함께 요구하는 R8918의 채택 기준과 구분한다.
 
 주 예상은 내부 약한 결합이 두 모델에서 정답 수가 줄지 않고 K=4 이내에 두 비용을 모두 개선하는 것이다. K=1, 4에서 학습 부담을 넣은 초당 정답과 정답당 GPU 에너지를 제시한다. 실제 측정은 한 묶음이며 K가 1보다 크면 고정 처리량을 가정한 외삽이다. 학습과 각 경로 실행에서 별도로 측정한 최대 추가 할당량의 큰 값도 제시한다. 이 값은 두 단계의 기준 메모리가 달라 시스템 총 메모리로 해석할 수 없다.
+
+### R8915 Qwen에서 중간층 결합과 비교 일곱 경로 실행
+
+이전 보고 512개의 은닉 상태와 언어별 릿지 계수, 이번 두 기호의 임베딩과 업무별 기억을 저장했다. 각 요청의 판정과 시간, 묶음별 GPU 에너지와 자기·다른 위치 변경 후 판정을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythin_run.py) · [실험 정보](../research/results/rtm-autoresearch-8915-prefix-repair-memodaythin-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8915-prefix-repair-memodaythin-qwen.npz)
+
+### R8916 Gemma에서 공유 층의 실제 문장 끝을 유지해 측정
+
+[첫 실행](../research/results/rejected/r8916/README.md)은 학습용 은닉 상태를 모으던 중 종료됐다. 중간층 진입 전 열을 생략하지 않도록 수정하고 새 경로에서 Gemma만 다시 실행했다. 먼저 끝난 Qwen의 원본과 재실행한 Gemma 원본을 각각 해시로 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythin_run.py) · [실험 정보](../research/results/rtm-autoresearch-8916-prefix-repair-memodaythin-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8916-prefix-repair-memodaythin-gemma.npz)
+
+### R8917 이력 확률과 새 판독기 응답을 봉인했다
+
+이전 자료의 평균·표준편차와 릿지 정규방정식, 두 주소 투영에서 복원한 확률을 대조했다. 양수만 긍정으로 해석하고 정답을 열기 전에 일곱 경로와 네 번의 쓰기에서 얻은 판정을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaythin_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8917-prefix-repair-memodaythin-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8917-prefix-repair-memodaythin-policy.npz)
