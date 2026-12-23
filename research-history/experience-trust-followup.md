@@ -62956,3 +62956,39 @@ R8858에서 극성의 순서를 맞히는 비율과 0 기준으로 판정한 정
 GB10에서 모델을 순서대로 예열하고 여덟 정책씩 여섯 방법을 888701로 섞는다. 기준을 만드는 데 든 시간과 토큰·추가 할당을 실측한다. 직접은 한 정책의 네 요청에 한 기준을, 다른 경로는 두 기준을 재사용한다. 선택한 경로별로 기준 생성 시간의 합을 R8875∼8876의 기존 네 요청 총시간에 더해 예상 초당 정답을 계산한다. 이 합은 접두사 별도 생성 비용을 포함하고 판정 교체와 기준 검색 비용이 빠진다. 실제 종단 지연과 구분한다. 에너지는 여덟 정책 단위로 계측하므로 A와 B를 정책별로 조합한 소비량을 추정하지 않는다.
 
 직접과 내부에서 각각 R8877 고정 경계보다 8건 이상 개선하고 55% 이상, 32개 질문군을 4,096회 짝 재표집한 95% 구간 하한이 양수인지 본다. 난수는 888702다. 내부의 고유 이득은 같은 보정을 쓴 직접·쓰기 제거·명시보다 각각 6건 이상 앞서고 차이 하한이 양수일 때만 인정한다. 보조로 각 방식의 기존 판정 대비 예상 초당 정답 개선 여부를 구한다. 두 모델에서 같은 기준을 충족해야 한다. 빈 보고와 실제 보고의 길이 차이는 통제하지 않으므로 질문 편향만 제거했다고 단정할 수 없다.
+
+### R8875 Qwen 새 보고 진단과 연속 요청 처리
+
+64개 정책에서 직접·내부·명시·쓰기 제거의 진단과 정정 분기를 실행했다. 다섯 실측 경로는 정책마다 네 요청을 순서대로 받았다. 직접 저장은 출처와 질문, 선택한 문장이 모두 동일할 때만 같은 점수를 돌려준다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybulletin_run.py) · [실험 정보](../research/results/rtm-autoresearch-8875-prefix-repair-memodaybulletin-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8875-prefix-repair-memodaybulletin-qwen.npz)
+
+### R8876 Gemma 새 보고 진단과 연속 요청 처리
+
+Qwen 종료 후 같은 입력을 GB10에서 처리했다. 각 모델에서 산수는 지시와 언어가 일치하도록 64개 기존 문항의 순서만 바꿨다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybulletin_run.py) · [실험 정보](../research/results/rtm-autoresearch-8876-prefix-repair-memodaybulletin-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8876-prefix-repair-memodaybulletin-gemma.npz)
+
+### R8877 원래 경계와 이전 업무에서 정한 경계의 판정 고정
+
+두 출처의 지시별 점수와 0 경계, 이전 경계 판정을 모두 보관했다. 반전과 복원은 내부 단일과 같은 모델·분야·언어 경계로 비교한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybulletin_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8877-prefix-repair-memodaybulletin-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8877-prefix-repair-memodaybulletin-policy.npz)
+
+### R8881 이전 학습값으로 새 보고 네 경로의 출력을 고정했다
+
+단일 지시, 두 지시에서 선택 쪽만 사용, 이전 신뢰도에 따른 가중치, 균등 가중치를 비교한다. 새 자료에서 판독기·가중치를 다시 맞추지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayridgegate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8881-prefix-repair-memodayridgegate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8881-prefix-repair-memodayridgegate-policy.npz)
+
+### R8887 두 번째 보정에 쓸 질문과 표시 순서 분리
+
+새 업무의 질문과 표시 순서만 뽑았다. 각 보고를 줄표로 바꾸는 지시는 모든 정책에서 같다. 이전 업무의 보정 경계와도 독립적으로 계산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblankreport_data.py) · [실험 정보](../research/results/rtm-autoresearch-8887-prefix-repair-memodayblankreport-data.json) · [원본 배열](../research/results/rtm-autoresearch-8887-prefix-repair-memodayblankreport-data.npz)
+
+### R8888 빈 보고 계측 순서 고정
+
+여덟 정책 단위의 묶음마다 임의 순서로 직접·쓰기 제거·내부 A와 B·명시 A와 B를 실행한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayblankreport_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8888-prefix-repair-memodayblankreport-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8888-prefix-repair-memodayblankreport-extra.npz)
