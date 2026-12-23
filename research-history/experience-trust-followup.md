@@ -59827,3 +59827,21 @@ R8476과 같은 코드와 사전 기준을 적용한다. 3개 학습 시드를 �
 각 배정에서 같은 시점의 네 주문 중 한 건씩 2,048번 조회했다. 추가 조회 결과는 선택된 현재 주문에서만 사용한다. 세 방법은 같은 주문을 골라도 별도로 SQL을 실행했다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayrepeat_extra.py) · [실험 정보](../research/results/rtm-autoresearch-8484-prefix-repair-memodayrepeat-extra.json) · [원본 배열](../research/results/rtm-autoresearch-8484-prefix-repair-memodayrepeat-extra.npz)
+
+### R8485 Qwen의 고정된 판독기로 새 주문을 처리했다
+
+공통 두 조회로 주문 간 기억을 계산하고 선택된 주문에만 세 번째 응답을 반영했다. 세 초기값을 전부 보존했다. 동일한 모델 내부와 외부의 개입 표본 및 이전 기록 정정 전후를 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeat_run.py) · [실험 정보](../research/results/rtm-autoresearch-8485-prefix-repair-memodayrepeat-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-8485-prefix-repair-memodayrepeat-qwen.npz)
+
+### R8486 Gemma에서도 새 주문 흐름으로 같은 절차를 실행했다
+
+가중치와 시간 순서, 계획을 고정했다. 14개 모델 판독과 중간 상태의 원격 해시가 로컬과 일치했다. 두 모델 모두 첫 시험에서 선택한 결과에 따라 판독 방식을 바꾸지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeat_run.py) · [실험 정보](../research/results/rtm-autoresearch-8486-prefix-repair-memodayrepeat-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-8486-prefix-repair-memodayrepeat-gemma.npz)
+
+### R8487 독립 재시험 예측을 확정했다
+
+이득 우선, 불확실성 우선, 순환, 기본 두 조회 등 동일한 23개 열을 동결했다. 채점 뒤에는 첫 시험과 재시험을 분리해 보고한다. 추가 확인으로 정답이 바뀐 방향의 분해는 사후 설명용이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayrepeat_policy.py) · [실험 정보](../research/results/rtm-autoresearch-8487-prefix-repair-memodayrepeat-policy.json) · [원본 배열](../research/results/rtm-autoresearch-8487-prefix-repair-memodayrepeat-policy.npz)
