@@ -144,3 +144,32 @@ python "${d}_proof.py" "$pilot"
 - Dory 단독, 직접 X·Z, 반복 전 RTM의 네 경로에서 각각 반복 1회와 2회를 측정한다. 추가 후보는 자기 경로의 1회 판단에서 Yes와 No의 점수 차이 절댓값이 가장 작은 한 건만 배치마다 새로 2회 실행한다. 동점은 첫 위치를 택한다. 적응형의 시간에는 1회 전체 비용과 선택 및 1개 재실행 시간을 더한다. 메모리는 두 단계 중 큰 피크를 쓴다. 2회로 예산을 바꾸면 첫 반복의 조건도 달라져 처음부터 다시 실행해야 한다.
 - 8개씩 네 배치에서 경로·반복 순서를 교차하고 각 조합을 새 CPU 자식 프로세스에서 실행한다. 고정 2회 결과와 한 건 재실행의 부호 일치를 확인한다. 1회 예측과 재실행 대상 및 모든 결과를 봉인한 뒤 정답을 연다.
 - 탐색 기준은 해당 경로의 고정 2회와 같거나 더 많이 맞히면서 총시간이 10% 이상 줄고 피크가 1% 넘게 늘지 않는 것이다. 내부 적응형의 독자적 우위는 직접 X·Z 각각과 비교해 정답이 늘고 정답당 시간이 늘지 않을 때만 후속 검증 후보로 남긴다. 8개 상황만으로 일반 우위를 확정하지 않는다.
+
+### 실행과 회수
+
+2026-12-24 14:10 KST에 GB10의 분리된 폴더 `~/llm/rtm-runtime/dory2-d6a003a0/adaptive-85298fa84`에서 시작했다. [등록 커밋](https://github.com/JDeun/relational-tool-memory/commit/85298fa84b5c0afb8a62c3dc7ab66631e11b5a97) · [입력 상황](../research/evaluations/rtm_repair_memodaydory_conflicts.py) · [실행 코드](../research/evaluations/rtm_repair_memodaydory_adaptive.py) · [판정 코드](../research/evaluations/rtm_repair_memodaydory_adaptivescore.py). 4개 배치에 네 경로와 반복 두 가지를 교차해 32개 측정을 수집한다. 한 건 재실행은 1회 경로의 측정에 함께 들어간다. 첫 번째 CPU 예비 시험의 16개 학습 문항으로 얻은 계수를 재사용한다.
+
+CPU 전용 잠금 `cpu.lock`과 `compute.log`를 확인하고 중복 실행을 피한다. 실행 폴더의 `out/adaptive.json`과 `out/adaptive.npz` 두 파일이 완성되면 `research/results/rtm-dory2-cpu-adaptive-85298fa84/`에 보관하고 SHA-256과 실행 등록 정보를 확인한다. 입력 묶음은 `54ce38dcd660863894bde209ac15acac46ece76ea9da79c67f1fb5944cfcf008`, 학습 묶음은 `f2e3fcaf8bdff7f22bed2c4fcfa138a341298513b3429afc7fbe4c039f1bff85`다. 원격 연구 브랜치에 원본과 예측이 반영된 뒤에만 채점한다.
+
+재현 시 로컬에서 아래와 같이 준비한다. `work`는 비어 있는 작업 폴더다. 추론에는 보고서와 지정 출처, 기존 계수만 보낸다.
+
+```sh
+export PYTHONPATH=.:tests:research/evaluations:research/runtime
+d=research/evaluations/rtm_repair_memodaydory
+python "${d}_adaptive.py" "$work/conflicts.npz"
+cp research/results/rtm-dory2-cpu-dev-9790f9049/fit.npz "$work/"
+tar -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,adaptive}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+```
+
+GB10에서는 같은 작업 폴더에 두 NPZ 파일과 코드 묶음을 놓고 실행한다. GPU에서 다른 프로세스가 실행 중이면 별도 작업을 중단하지 않고 GPU 본 비교를 보류한다. 이번 CPU 경로는 그 작업과 통합 메모리 대역폭을 공유할 수 있다.
+
+```sh
+cd "$work"
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations"
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+flock -n "$RTM_RUNTIME/dory2-d6a003a0/cpu.lock" nice -n 12 python -u "$PYTHONPATH/rtm_repair_memodaydory_adaptive.py" "$DORY_MODEL" "$PWD/out"
+```
+
+봉인 후에는 로컬에서 `python "${d}_adaptivescore.py" "$output_directory" "$sealed_json_sha256"`를 실행한다. 결과의 축 순서는 고정 1회, 고정 2회, 선택 재실행 순이며 각 행에서 단독·직접 X·직접 Z·반복 전 RTM 순으로 읽는다. 1회에서 선택한 한 문항이 고정 2회와 다른 답을 내면 판정을 중단한다.
