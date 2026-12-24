@@ -68684,3 +68684,189 @@ R9610에서 문항마다 세기만 고르면 현재 조회 순서로는 과거 �
 
 - R9612에서 R9599의 판별 확률에 직접 x 평균 판독의 두 출처에서 예측 부호가 달라지는 표시를 곱한 뒤, 상황마다 16개 항을 합친다. R9613에서 시드 961301로 이력 512쌍을 만들고 각 동적 계획 단계에서 같은 행동 등급이면 이 점수가 높은 위치부터 확인한다. 동점은 원래 순서로 한다. 무작위 순서와 Qwen·Gemma 순서를 시드 961302로 섞는다. 실제 SQLite 조회와 정정 및 철회를 실행하며 정렬을 포함한 시간도 잰다.
 - R9614에서 각 순서의 응답으로부터 사후확률이 높은 쪽을 고른 예측을 봉인한다. 같은 모델의 모든 대조에 같은 조회와 문항 정보를 준다. R9615∼9616에서 독립 오류 직후 무작위 순서 대비 +1건, 짝지은 95% 하한 양수, 공유 오류에서 −1건 이상, 정정·철회 복원이면 순서 변경의 이득이다. 같은 순서의 직접 계산 5종에 각각 +8건, 하한 양수, 공유 오류 −1건 이상도 만족하는지 별도 확인한다. 이전의 전체 채택 기준은 유지한다. 과거 고정 대비 영향은 커지되 같은 순서를 준 직접 계산도 좋아질 것으로 예상한다.
+
+### R9586 화상 회의와 세탁 서비스 질문
+
+두 주제에 8개 상황씩, 64개 한·영 질문과 256개 보고 쌍을 고정했다. 학습 묶음 및 기존 판독기 학습 문장과의 중복을 검사했다. 주제별 뒤 4개 상황은 보고와 다른 표현을 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_data.py) · [실험 정보](../research/results/rtm-autoresearch-9586-prefix-repair-memodayselectgain-data.json) · [원본 배열](../research/results/rtm-autoresearch-9586-prefix-repair-memodayselectgain-data.npz)
+
+### R9587 복사본 오류를 구별하는 SQLite 조회
+
+512개 이력에 실제 변화와 오류의 빈도를 맞바꾼 두 환경을 붙였다. 독립·공유 오류, 정정과 철회를 포함한 네 단계, 다섯 방식에 각 8회씩 327,680회를 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9587-prefix-repair-memodayselectgain-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9587-prefix-repair-memodayselectgain-measure.npz)
+
+### R9588 Qwen 대조 질문 훈련 상태
+
+이전에 채점한 다섯 묶음에서 질문만 일반적인 질문으로 바꿔 GB10에서 17층 입력을 얻었다. 시험 문항은 넣지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_qtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9588-prefix-repair-memodayselectgain-qtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9588-prefix-repair-memodayselectgain-qtrain.npz)
+
+### R9589 Gemma 대조 질문 훈련 상태
+
+같은 보고에 대해 Gemma 4 E2B에서 대조 질문의 상태와 80묶음의 판독 비용을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_gtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9589-prefix-repair-memodayselectgain-gtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9589-prefix-repair-memodayselectgain-gtrain.npz)
+
+### R9590 대조 질문의 차이를 빼는 판별기
+
+과거 묶음 하나씩을 뺀 검증에서 대조 질문 사용과 미사용의 판별 정확도는 Qwen 62.50%와 63.59%, Gemma 68.52%와 72.66%였다. 두 판별기를 모두 동결했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9590-prefix-repair-memodayselectgain-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9590-prefix-repair-memodayselectgain-fit.npz)
+
+### R9591 Qwen 두 세기의 실제 개입
+
+17층에서 보통 및 두 배의 두 방향과 중립, 판별 결과에 따른 선택적 쓰기를 실행했다. 24개 무관한 질문과 시간 비교 12개 경로도 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9591-prefix-repair-memodayselectgain-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9591-prefix-repair-memodayselectgain-qwen.npz)
+
+### R9592 Gemma 두 세기의 실제 개입
+
+같은 비교를 Gemma에서 실행했다. 모델별 원본에는 보고와 대조 질문의 상태, 개입 전후 상태와 점수, 동기화한 비용이 있다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9592-prefix-repair-memodayselectgain-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9592-prefix-repair-memodayselectgain-gemma.npz)
+
+### R9593 대조 질문과 25개 비교의 예측 고정
+
+R9587의 관측으로 출처를 정하고 문항별 차단 여부와 경로별 점수를 고정했다. R9599와 함께 처음 채점하기 전에 푸시했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9593-prefix-repair-memodayselectgain-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9593-prefix-repair-memodayselectgain-policy.npz)
+
+### R9594 대조 질문으로 두 배 쓰기를 허용한 결과
+
+독립 오류에서 512건당 Qwen 313.36건, Gemma 341.37건이었다. 항상 두 배 이동보다 각각 13.32건과 7.70건 낮았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_score.py) · [실험 정보](../research/results/rtm-autoresearch-9594-prefix-repair-memodayselectgain-score.json) · [원본 배열](../research/results/rtm-autoresearch-9594-prefix-repair-memodayselectgain-score.npz)
+
+### R9595 두 세기와 출처 및 응답의 검산
+
+조회 원본에서 출처를 재구성하고 내부 이동, 직접 판독과 대조 질문을 별도 계산했다. 실제 선택적 개입과 재구성 결과가 일치했다. 두 모델 모두 개선 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9595-prefix-repair-memodayselectgain-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9595-prefix-repair-memodayselectgain-verify.npz)
+
+### R9596 대조 질문을 재사용할 때의 비용
+
+저장된 대조 상태를 재사용하면 512건의 내부 판독 시간이 Qwen 15.53초에서 8.15초, Gemma 20.36초에서 11.03초로 줄었다. 같은 재사용을 허용한 직접 z와 처리량이 비슷했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9596-prefix-repair-memodayselectgain-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9596-prefix-repair-memodayselectgain-cost.npz)
+
+### R9597 대조 질문 비용 검산
+
+측정한 32곳에서 12경로의 점수와 부호를 확인하고 두 시계와 메모리, 초당 정답을 다시 계산했다. 두 모델 모두 효율 우위는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayselectgain_check.py) · [실험 정보](../research/results/rtm-autoresearch-9597-prefix-repair-memodayselectgain-check.json) · [원본 배열](../research/results/rtm-autoresearch-9597-prefix-repair-memodayselectgain-check.npz)
+
+### R9598 한 번 읽은 상태로 관련성 추정
+
+과거 다섯 묶음에서 판별 점수와 두 보고의 판독 차이, 문장 겹침으로 로지스틱 회귀를 학습했다. 모델과 언어별 최대 기울기는 7.61×10⁻¹¹ 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixgain_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9598-prefix-repair-memodaymixgain-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9598-prefix-repair-memodaymixgain-fit.npz)
+
+### R9599 세 단계 쓰기와 대조의 예측 고정
+
+질문의 답이 달라질 확률이 1/3 미만이면 쓰기를 끄고 2/3 이상이면 두 배로 썼다. 중간이면 보통으로 썼다. R9593과 함께 정답을 연결하기 전에 봉인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixgain_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9599-prefix-repair-memodaymixgain-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9599-prefix-repair-memodaymixgain-policy.npz)
+
+### R9600 세 단계 쓰기의 정확도
+
+보통 세기 대비 512건당 Qwen +10.76건, Gemma +15.68건이었다. 항상 두 배인 경우와의 차이는 +7.63건과 +0.51건으로 두 모델 모두 8건에 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixgain_score.py) · [실험 정보](../research/results/rtm-autoresearch-9600-prefix-repair-memodaymixgain-score.json) · [원본 배열](../research/results/rtm-autoresearch-9600-prefix-repair-memodaymixgain-score.npz)
+
+### R9601 세 단계 판별과 응답 검산
+
+과거의 훈련 특성부터 26개 경로, 신뢰구간과 복원까지 독립 계산했다. 전체 관련성 정확도는 70.70%와 73.44%였으나 표현이 달라진 상황에서는 53.91%와 57.03%였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixgain_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9601-prefix-repair-memodaymixgain-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9601-prefix-repair-memodaymixgain-verify.npz)
+
+### R9602 직접 z 대비 공통 세기 선택의 상한
+
+독립 오류에서 문항마다 양쪽에 같은 세기를 정할 때 내부와 학습 직접 z의 차이는 최대 Qwen 11.97건, Gemma 13.38건이었다. 실제 성과로 해석하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytickcap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9602-prefix-repair-memodaytickcap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9602-prefix-repair-memodaytickcap-score.npz)
+
+### R9603 문항별 상한의 전수 검산
+
+모든 이력의 실제 정오 차이를 열거해 방향을 볼 수 있는 경우와 볼 수 없는 경우 및 결과까지 아는 경우를 구분했다. 두 후보는 방향을 사용하지 않는 상한 안에 있었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytickcap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9603-prefix-repair-memodaytickcap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9603-prefix-repair-memodaytickcap-verify.npz)
+
+### R9604 Qwen 세 단계 판독의 실제 시간
+
+시드 960401로 일곱 경로를 섞었다. 세 단계 경로에서 문장 겹침 계산과 전송을 포함해 GB10에서 32묶음씩 쟀다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixcost_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9604-prefix-repair-memodaymixcost-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9604-prefix-repair-memodaymixcost-qwen.npz)
+
+### R9605 Gemma 세 단계 판독의 실제 시간
+
+같은 시간 표본을 사용하고 매번 판별값과 선택한 세기를 새로 계산했다. 시험 정답이나 CPU 재구성 점수는 입력에 넣지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixcost_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9605-prefix-repair-memodaymixcost-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9605-prefix-repair-memodaymixcost-gemma.npz)
+
+### R9606 한 번 읽는 판별과 직접 계산의 비용
+
+내부와 같은 세기의 학습 직접 x는 초당 정답이 Qwen 39.68건과 39.68건, Gemma 30.29건과 31.90건이었다. 추가 CUDA 할당 최댓값은 각 모델 안에서 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixcost_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9606-prefix-repair-memodaymixcost-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9606-prefix-repair-memodaymixcost-cost.npz)
+
+### R9607 실제 비용과 봉인한 예측의 검산
+
+세 경로의 확률 최대 오차가 2.23×10⁻¹⁶ 미만이었다. 세기와 일곱 경로의 답이 모두 일치했다. 두 모델 모두 효율 기준을 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymixcost_check.py) · [실험 정보](../research/results/rtm-autoresearch-9607-prefix-repair-memodaymixcost-check.json) · [원본 배열](../research/results/rtm-autoresearch-9607-prefix-repair-memodaymixcost-check.npz)
+
+### R9608 여러 직접 계산에 대한 동시 상한
+
+같은 세기를 쓰는 직접 대조 5종과 각각 비교한 이득의 최솟값에 대해 가중 평균으로 상한을 찾았다. 8건을 배제하지 못했다. 이 상한을 달성할 수 있다는 뜻은 아니다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointcap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9608-prefix-repair-memodayjointcap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9608-prefix-repair-memodayjointcap-score.npz)
+
+### R9609 가중 상한 증명 검산
+
+정수 가중치와 정답 차이에서 부등식을 검산했다. 세 단계 쓰기의 직접 대조 5종 중 가장 높은 평균과의 차이는 Qwen +0.25건, Gemma −11.56건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayjointcap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9609-prefix-repair-memodayjointcap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9609-prefix-repair-memodayjointcap-verify.npz)
+
+### R9610 과거 고정과의 차이에 대한 상한
+
+R9587의 독립 오류에서 문항별 세기 선택만 바꿔 얻을 수 있는 최대 이득은 Qwen 3.99건, Gemma 4.39건이었다. 결과를 미리 알고 매번 골라도 6.51건과 7.20건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriorcap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9610-prefix-repair-memodaypriorcap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9610-prefix-repair-memodaypriorcap-score.npz)
+
+### R9611 과거를 뒤집는 선택의 전수 검산
+
+독립 오류에서 출처 선택이 32,768곳 중 1,262곳에서 달라졌다. 두 봉인 후보의 과거 고정 대비 이득을 각각 복원했다. 기존 방향과 조회를 유지한 채 세기만 바꾸는 개선은 이 시험에서 제외한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypriorcap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9611-prefix-repair-memodaypriorcap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9611-prefix-repair-memodaypriorcap-verify.npz)
+
+### R9612 답이 바뀔 만한 위치의 순위
+
+직접 x 평균으로 두 출처의 예측이 다를 때 관련성 확률을 합했다. 새 이력에 접근하기 전에 정한 규칙으로 모델별 순위를 만들었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobepriority_data.py) · [실험 정보](../research/results/rtm-autoresearch-9612-prefix-repair-memodayprobepriority-data.json) · [원본 배열](../research/results/rtm-autoresearch-9612-prefix-repair-memodayprobepriority-data.npz)
+
+### R9613 같은 예산으로 순서만 바꾼 실제 조회
+
+새 이력 512쌍에서 세 가지 순서로 196,608회 SQLite 조회를 실행했다. 우선순위 정렬과 여덟 번의 조회, 사후확률 계산을 함께 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobepriority_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9613-prefix-repair-memodayprobepriority-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9613-prefix-repair-memodayprobepriority-measure.npz)
+
+### R9614 세 순서의 새 이력 예측 봉인
+
+무작위 및 두 모델별 순서의 관측으로 출처를 정했다. 언어 판독은 R9599를 그대로 사용했다. 같은 모델의 우선순위 비교에서는 직접 경로에도 같은 조회 결과를 줬다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobepriority_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9614-prefix-repair-memodayprobepriority-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9614-prefix-repair-memodayprobepriority-policy.npz)
+
+### R9615 우선순위 조회의 평균 효과
+
+독립 오류에서 무작위 순서 대비 512건당 Qwen +3.70건, Gemma +2.68건이었으나 두 95% 구간에 모두 0이 들어갔다. 과거 고정 대비로는 +6.54건과 +6.03건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobepriority_score.py) · [실험 정보](../research/results/rtm-autoresearch-9615-prefix-repair-memodayprobepriority-score.json) · [원본 배열](../research/results/rtm-autoresearch-9615-prefix-repair-memodayprobepriority-score.npz)
+
+### R9616 조회 재생과 순서 효과 검산
+
+새 이력과 8회 조회의 순서, 정정·철회 복원, 아홉 경로와 지연 시간을 재계산했다. 순서 개선과 직접 대조 우위 모두 미통과다. 기존 문항을 그대로 사용해 새 주제에서의 효과는 알 수 없다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayprobepriority_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9616-prefix-repair-memodayprobepriority-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9616-prefix-repair-memodayprobepriority-verify.npz)

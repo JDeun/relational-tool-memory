@@ -18744,6 +18744,130 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9585-세기별-가능-이득과-손실의-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9586 화상 회의와 세탁 서비스 질문
+
+[실험 기록](experience-trust-followup.md#r9586-화상-회의와-세탁-서비스-질문)에서 입력과 검증 범위를 확인한다.
+
+## R9587 복사본 오류를 구별하는 SQLite 조회
+
+[실험 기록](experience-trust-followup.md#r9587-복사본-오류를-구별하는-sqlite-조회)에서 입력과 검증 범위를 확인한다.
+
+## R9588 Qwen 대조 질문 훈련 상태
+
+[실험 기록](experience-trust-followup.md#r9588-qwen-대조-질문-훈련-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9589 Gemma 대조 질문 훈련 상태
+
+[실험 기록](experience-trust-followup.md#r9589-gemma-대조-질문-훈련-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9590 대조 질문의 차이를 빼는 판별기
+
+[실험 기록](experience-trust-followup.md#r9590-대조-질문의-차이를-빼는-판별기)에서 입력과 검증 범위를 확인한다.
+
+## R9591 Qwen 두 세기의 실제 개입
+
+[실험 기록](experience-trust-followup.md#r9591-qwen-두-세기의-실제-개입)에서 입력과 검증 범위를 확인한다.
+
+## R9592 Gemma 두 세기의 실제 개입
+
+[실험 기록](experience-trust-followup.md#r9592-gemma-두-세기의-실제-개입)에서 입력과 검증 범위를 확인한다.
+
+## R9593 대조 질문과 25개 비교의 예측 고정
+
+[실험 기록](experience-trust-followup.md#r9593-대조-질문과-25개-비교의-예측-고정)에서 입력과 검증 범위를 확인한다.
+
+## R9594 대조 질문으로 두 배 쓰기를 허용한 결과
+
+[실험 기록](experience-trust-followup.md#r9594-대조-질문으로-두-배-쓰기를-허용한-결과)에서 입력과 검증 범위를 확인한다.
+
+## R9595 두 세기와 출처 및 응답의 검산
+
+[실험 기록](experience-trust-followup.md#r9595-두-세기와-출처-및-응답의-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9596 대조 질문을 재사용할 때의 비용
+
+[실험 기록](experience-trust-followup.md#r9596-대조-질문을-재사용할-때의-비용)에서 입력과 검증 범위를 확인한다.
+
+## R9597 대조 질문 비용 검산
+
+[실험 기록](experience-trust-followup.md#r9597-대조-질문-비용-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9598 한 번 읽은 상태로 관련성 추정
+
+[실험 기록](experience-trust-followup.md#r9598-한-번-읽은-상태로-관련성-추정)에서 입력과 검증 범위를 확인한다.
+
+## R9599 세 단계 쓰기와 대조의 예측 고정
+
+[실험 기록](experience-trust-followup.md#r9599-세-단계-쓰기와-대조의-예측-고정)에서 입력과 검증 범위를 확인한다.
+
+## R9600 세 단계 쓰기의 정확도
+
+[실험 기록](experience-trust-followup.md#r9600-세-단계-쓰기의-정확도)에서 입력과 검증 범위를 확인한다.
+
+## R9601 세 단계 판별과 응답 검산
+
+[실험 기록](experience-trust-followup.md#r9601-세-단계-판별과-응답-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9602 직접 z 대비 공통 세기 선택의 상한
+
+[실험 기록](experience-trust-followup.md#r9602-직접-z-대비-공통-세기-선택의-상한)에서 입력과 검증 범위를 확인한다.
+
+## R9603 문항별 상한의 전수 검산
+
+[실험 기록](experience-trust-followup.md#r9603-문항별-상한의-전수-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9604 Qwen 세 단계 판독의 실제 시간
+
+[실험 기록](experience-trust-followup.md#r9604-qwen-세-단계-판독의-실제-시간)에서 입력과 검증 범위를 확인한다.
+
+## R9605 Gemma 세 단계 판독의 실제 시간
+
+[실험 기록](experience-trust-followup.md#r9605-gemma-세-단계-판독의-실제-시간)에서 입력과 검증 범위를 확인한다.
+
+## R9606 한 번 읽는 판별과 직접 계산의 비용
+
+[실험 기록](experience-trust-followup.md#r9606-한-번-읽는-판별과-직접-계산의-비용)에서 입력과 검증 범위를 확인한다.
+
+## R9607 실제 비용과 봉인한 예측의 검산
+
+[실험 기록](experience-trust-followup.md#r9607-실제-비용과-봉인한-예측의-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9608 여러 직접 계산에 대한 동시 상한
+
+[실험 기록](experience-trust-followup.md#r9608-여러-직접-계산에-대한-동시-상한)에서 입력과 검증 범위를 확인한다.
+
+## R9609 가중 상한 증명 검산
+
+[실험 기록](experience-trust-followup.md#r9609-가중-상한-증명-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9610 과거 고정과의 차이에 대한 상한
+
+[실험 기록](experience-trust-followup.md#r9610-과거-고정과의-차이에-대한-상한)에서 입력과 검증 범위를 확인한다.
+
+## R9611 과거를 뒤집는 선택의 전수 검산
+
+[실험 기록](experience-trust-followup.md#r9611-과거를-뒤집는-선택의-전수-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9612 답이 바뀔 만한 위치의 순위
+
+[실험 기록](experience-trust-followup.md#r9612-답이-바뀔-만한-위치의-순위)에서 입력과 검증 범위를 확인한다.
+
+## R9613 같은 예산으로 순서만 바꾼 실제 조회
+
+[실험 기록](experience-trust-followup.md#r9613-같은-예산으로-순서만-바꾼-실제-조회)에서 입력과 검증 범위를 확인한다.
+
+## R9614 세 순서의 새 이력 예측 봉인
+
+[실험 기록](experience-trust-followup.md#r9614-세-순서의-새-이력-예측-봉인)에서 입력과 검증 범위를 확인한다.
+
+## R9615 우선순위 조회의 평균 효과
+
+[실험 기록](experience-trust-followup.md#r9615-우선순위-조회의-평균-효과)에서 입력과 검증 범위를 확인한다.
+
+## R9616 조회 재생과 순서 효과 검산
+
+[실험 기록](experience-trust-followup.md#r9616-조회-재생과-순서-효과-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -23725,6 +23849,37 @@ python research/evaluations/rtm_repair_memodayhardgap_score.py
 python research/evaluations/rtm_repair_memodayhardgap_verify.py
 python research/evaluations/rtm_repair_memodaystrengthcap_score.py
 python research/evaluations/rtm_repair_memodaystrengthcap_verify.py
+python research/evaluations/rtm_repair_memodayselectgain_data.py
+# python research/evaluations/rtm_repair_memodayselectgain_measure.py "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayselectgain_qtrain.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayselectgain_gtrain.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayselectgain_fit.py
+# python research/evaluations/rtm_repair_memodayselectgain_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayselectgain_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayselectgain_policy.py
+python research/evaluations/rtm_repair_memodayselectgain_score.py
+python research/evaluations/rtm_repair_memodayselectgain_verify.py
+python research/evaluations/rtm_repair_memodayselectgain_cost.py
+python research/evaluations/rtm_repair_memodayselectgain_check.py
+python research/evaluations/rtm_repair_memodaymixgain_fit.py
+python research/evaluations/rtm_repair_memodaymixgain_policy.py
+python research/evaluations/rtm_repair_memodaymixgain_score.py
+python research/evaluations/rtm_repair_memodaymixgain_verify.py
+python research/evaluations/rtm_repair_memodaytickcap_score.py
+python research/evaluations/rtm_repair_memodaytickcap_verify.py
+# python research/evaluations/rtm_repair_memodaymixcost_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaymixcost_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaymixcost_cost.py
+python research/evaluations/rtm_repair_memodaymixcost_check.py
+python research/evaluations/rtm_repair_memodayjointcap_score.py
+python research/evaluations/rtm_repair_memodayjointcap_verify.py
+python research/evaluations/rtm_repair_memodaypriorcap_score.py
+python research/evaluations/rtm_repair_memodaypriorcap_verify.py
+python research/evaluations/rtm_repair_memodayprobepriority_data.py
+# python research/evaluations/rtm_repair_memodayprobepriority_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayprobepriority_policy.py
+python research/evaluations/rtm_repair_memodayprobepriority_score.py
+python research/evaluations/rtm_repair_memodayprobepriority_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
