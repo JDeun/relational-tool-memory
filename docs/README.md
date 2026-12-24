@@ -2,7 +2,7 @@
 
 RTM은 관측에서 기억할 관계를 제안합니다. 실제 검사로 경쟁 설명을 가려내고, 확인된 관계는 동결 Qwen 내부에서 읽습니다. 관측과 개입 근거는 리비전 원장에 남습니다. 정정이나 철회가 들어오면 예측에 쓰는 관계를 다시 계산합니다. [원래 개념](concept-freeze-v0.3.md) · [현재 구조도](autonomous-relation-memory.md#구조) · [어댑터 결합 위치와 수식](observed-relation-design.md#데이터와-모델-경로)
 
-[원인별 내부 쓰기와 복사본 검증](cause-conditioned-write.md) · [질문에 따른 쓰기 세기와 조회 순서](selective-strength.md) · [학습한 내부 쓰기와 출처 선택의 반복 시험](learned-writer.md) · [17층 판독 비용과 문장 단서의 효과](early-gate.md) · [새 문항에서 질문별 기억 선택과 처리 비용](tail-pair.md) · [기준 요청을 믿을 수 있는 조건과 원장 확인](known-probes.md)
+[신뢰도와 쓰기 크기 및 재판독 비용](replica-trust.md) · [원인별 내부 쓰기와 복사본 검증](cause-conditioned-write.md) · [질문에 따른 쓰기 세기와 조회 순서](selective-strength.md) · [학습한 내부 쓰기와 출처 선택의 반복 시험](learned-writer.md) · [17층 판독 비용과 문장 단서의 효과](early-gate.md) · [새 문항에서 질문별 기억 선택과 처리 비용](tail-pair.md) · [기준 요청을 믿을 수 있는 조건과 원장 확인](known-probes.md)
 
 ## 완료 판정
 

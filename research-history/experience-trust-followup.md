@@ -69145,3 +69145,273 @@ R9677에서 전체 27개 상태를 생성하는 비용은 Gemma 내부에서 251
 
 - R9673과 동일한 네 시점의 128개 요청으로 세 경로를 비교한다. 반복마다 빈 캐시로 시작하고 5회 재며, 미리 계산한 전체 표와 무보관 판독도 같은 실행에서 다시 측정한다. 시드 968701로 아홉 경로 순서와 세 전체 표의 생성 순서를 섞는다. 저장한 점수의 바이트 수는 데이터 본체만 센다. 이전에 고정한 R9662 점수와 대조한다.
 - 시간 원본을 고정한 뒤 오차 0.0001 이내와 부호·복원 일치를 요구한다. 첫 계산과 복사를 모두 포함한 128개 요청 합계의 중앙값이 전체 표와 무보관 각각보다 10% 이상 낮아야 개선으로 본다. 내부 평가가 두 직접 대조보다 10% 이상 빠른지도 동일한 캐시 조건에서 별도로 본다. 같은 조합의 반복이 적을 때 절감 폭이 줄어들 것으로 예상한다.
+
+### R9648 태양광 대시보드와 풍력 단지 견학
+
+새 상황 16개에서 두 언어와 두 질문, 보고 쌍 네 가지를 조합했다. 192개 원문이 서로 다르고 이전 학습 및 비교 문장과 일치하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_data.py) · [실험 정보](../research/results/rtm-autoresearch-9648-prefix-repair-memodaypartial-data.json) · [원본 배열](../research/results/rtm-autoresearch-9648-prefix-repair-memodaypartial-data.npz)
+
+### R9649 독립과 완전 복제 사이의 도구 응답
+
+512쌍의 이력에서 복제 확률 세 가지와 다섯 조회 계획을 교차했다. 네 시점에 실제 SQLite 조회 491,520회를 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9649-prefix-repair-memodaypartial-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9649-prefix-repair-memodaypartial-measure.npz)
+
+### R9650 출처와 계수의 분리 봉인
+
+어느 위치에서도 응답이 엇갈리지 않으면 공통 계수로 복귀하되 출처는 갱신하는 규칙을 고정했다. 두 원인과 세 복제 확률을 함께 고려하는 대조도 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9650-prefix-repair-memodaypartial-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9650-prefix-repair-memodaypartial-policy.npz)
+
+### R9651 Qwen 선택 쓰기의 새 주제 개입
+
+17층의 공통 성분과 부호 성분에 개입했다. 세 계수와 세 출처, 이전의 단계별 세기 및 직접 대조를 같은 접두사에서 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9651-prefix-repair-memodaypartial-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9651-prefix-repair-memodaypartial-qwen.npz)
+
+### R9652 Gemma 선택 쓰기의 새 주제 개입
+
+동일한 신뢰 판단과 시간 표본으로 Gemma의 피드포워드 직전과 잔차 경로에 개입했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9652-prefix-repair-memodaypartial-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9652-prefix-repair-memodaypartial-gemma.npz)
+
+### R9653 복제 조건별 예측 봉인
+
+두 모델의 24경로와 여섯 가지 출처 규칙을 원본 해시와 함께 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9653-prefix-repair-memodaypartial-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9653-prefix-repair-memodaypartial-seal.npz)
+
+### R9654 계수만 복귀시킨 효과
+
+부분 복제에서 출처까지 과거로 되돌릴 때보다 Qwen 2.31건과 Gemma 2.04건을 더 맞혔다. 복제 확률을 추정하더라도 출처 부호만 바꾸면 차이는 0.10건 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_score.py) · [실험 정보](../research/results/rtm-autoresearch-9654-prefix-repair-memodaypartial-score.json) · [원본 배열](../research/results/rtm-autoresearch-9654-prefix-repair-memodaypartial-score.npz)
+
+### R9655 여섯 확률 모형과 개입 검산
+
+SQL 응답과 선택을 관측 순으로 재생했다. 정수로 계산한 사후확률이 일치했고 두 모델 모두 복원 기준을 통과했다. 강한 직접 대조에 대한 우위는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9655-prefix-repair-memodaypartial-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9655-prefix-repair-memodaypartial-verify.npz)
+
+### R9656 계수 복귀 후 처리량
+
+부분 복제의 고정 시간 표본에서 초당 정답은 Qwen 40.61건과 Gemma 29.94건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9656-prefix-repair-memodaypartial-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9656-prefix-repair-memodaypartial-cost.npz)
+
+### R9657 계수 복귀 후 시간 검산
+
+두 모델 모두 11개 경로의 부호가 일치했다. 처리량과 추가 메모리를 함께 본 효율 기준에는 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaypartial_check.py) · [실험 정보](../research/results/rtm-autoresearch-9657-prefix-repair-memodaypartial-check.json) · [원본 배열](../research/results/rtm-autoresearch-9657-prefix-repair-memodaypartial-check.npz)
+
+### R9658 나룻배와 도예의 새 문장
+
+이전에도 등장한 나룻배와 도예 주제에서 문장을 새로 만들었다. 주 문항과 같은 이력을 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_data.py) · [실험 정보](../research/results/rtm-autoresearch-9658-prefix-repair-memodaytrustscale-data.json) · [원본 배열](../research/results/rtm-autoresearch-9658-prefix-repair-memodaytrustscale-data.npz)
+
+### R9659 변화 확률을 쓰기 크기로 변환
+
+신뢰도의 부호와 크기를 분리하고 0.5 간격의 아홉 눈금과 여섯 정책을 봉인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9659-prefix-repair-memodaytrustscale-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9659-prefix-repair-memodaytrustscale-policy.npz)
+
+### R9660 Qwen 아홉 세기 개입
+
+두 문항 묶음의 모든 계수와 눈금을 17층에서 실행했다. 상황마다 각 계수에서 하나씩 뽑아 전체 접두사에도 개입했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9660-prefix-repair-memodaytrustscale-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9660-prefix-repair-memodaytrustscale-qwen.npz)
+
+### R9661 Gemma 아홉 세기 개입
+
+같은 계수 선택과 눈금에서 내부·직접 판독을 실행했다. 24개 무관 입력에 대해서도 출력을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9661-prefix-repair-memodaytrustscale-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9661-prefix-repair-memodaytrustscale-gemma.npz)
+
+### R9662 확률 세기 예측 봉인
+
+두 언어 묶음, 두 모델, 일곱 경로와 여섯 정책을 함께 봉인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9662-prefix-repair-memodaytrustscale-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9662-prefix-repair-memodaytrustscale-seal.npz)
+
+### R9663 확률 세기의 효과
+
+복제 가능성을 고려한 세기는 독립을 전제한 세기보다 부분 복제에서 3.41∼5.22건 더 맞혔다. 항상 두 배로 쓰는 대조에는 네 경우 모두 졌다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_score.py) · [실험 정보](../research/results/rtm-autoresearch-9663-prefix-repair-memodaytrustscale-score.json) · [원본 배열](../research/results/rtm-autoresearch-9663-prefix-repair-memodaytrustscale-score.npz)
+
+### R9664 확률 세기 대조 검산
+
+직접 판독, 실제 개입과 저장한 중간 상태, 두 언어 묶음별 짝 구간을 검산했다. 주변화 효과만 네 경우에서 모두 기준을 넘었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9664-prefix-repair-memodaytrustscale-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9664-prefix-repair-memodaytrustscale-verify.npz)
+
+### R9665 확률 세기의 판독 비용
+
+같은 512개 시간 표본에서 내부 판독은 Qwen 8.695초와 Gemma 12.331초였다. SQL과 토큰화는 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9665-prefix-repair-memodaytrustscale-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9665-prefix-repair-memodaytrustscale-cost.npz)
+
+### R9666 확률 세기의 처리량 검산
+
+다섯 직접 대조와 비교한 효율 기준에 도달하지 못했다. 점수 오차는 0.000005 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_check.py) · [실험 정보](../research/results/rtm-autoresearch-9666-prefix-repair-memodaytrustscale-check.json) · [원본 배열](../research/results/rtm-autoresearch-9666-prefix-repair-memodaytrustscale-check.npz)
+
+### R9667 같은 질문의 이전 방식과 연결
+
+기억 제거와 기존 부호에서 두 실험의 정답 수가 위치 쌍마다 일치했다. 이전 세 단계와 비교한 부분 복제 차이는 Qwen −12.11건과 Gemma +2.77건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytrustscale_compare.py) · [실험 정보](../research/results/rtm-autoresearch-9667-prefix-repair-memodaytrustscale-compare.json) · [원본 배열](../research/results/rtm-autoresearch-9667-prefix-repair-memodaytrustscale-compare.npz)
+
+### R9668 복제 가능성을 반영한 조회 계획
+
+모든 상태 294개에서 출처 적중과 브라이어 손실을 각각 최적화했다. 기존 행동과 달라진 상태는 26개와 59개였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyplan_data.py) · [실험 정보](../research/results/rtm-autoresearch-9668-prefix-repair-memodaycopyplan-data.json) · [원본 배열](../research/results/rtm-autoresearch-9668-prefix-repair-memodaycopyplan-data.npz)
+
+### R9669 세 조회 방식의 실제 실행
+
+새 이력 512쌍에서 세 방식에 같은 사후확률표와 위치 순서를 제공했다. SQLite 조회는 294,912회였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyplan_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9669-prefix-repair-memodaycopyplan-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9669-prefix-repair-memodaycopyplan-measure.npz)
+
+### R9670 세 조회 방식의 신뢰 선택 봉인
+
+실제 여덟 응답으로 선택한 계수와 눈금을 보관했다. R9662와 결합할 규칙을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyplan_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9670-prefix-repair-memodaycopyplan-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9670-prefix-repair-memodaycopyplan-policy.npz)
+
+### R9671 계획 변경이 최종 답에 준 효과
+
+부분 복제에서 브라이어 최적화의 최종 정답 증가는 네 경우 모두 0.37건 미만이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyplan_score.py) · [실험 정보](../research/results/rtm-autoresearch-9671-prefix-repair-memodaycopyplan-score.json) · [원본 배열](../research/results/rtm-autoresearch-9671-prefix-repair-memodaycopyplan-score.npz)
+
+### R9672 모든 조회 행동의 최적성 검산
+
+정수 질량으로 모든 정책과 손실 기댓값을 검산했다. 정정·철회 복원은 통과했지만 최종 답 개선은 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycopyplan_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9672-prefix-repair-memodaycopyplan-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9672-prefix-repair-memodaycopyplan-verify.npz)
+
+### R9673 근거만 달라지는 시간 표본
+
+R9659의 부분 복제 첫 이력에서 네 시점과 위치 32개의 순서를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreprice_data.py) · [실험 정보](../research/results/rtm-autoresearch-9673-prefix-repair-memodayreprice-data.json) · [원본 배열](../research/results/rtm-autoresearch-9673-prefix-repair-memodayreprice-data.npz)
+
+### R9674 Qwen 전체 표 생성과 복사
+
+실제 상태가 바뀔 때마다 계산하는 경우와 27개 출력을 미리 계산하고 골라 복사하는 경우를 각각 다섯 번 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreprice_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9674-prefix-repair-memodayreprice-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9674-prefix-repair-memodayreprice-qwen.npz)
+
+### R9675 Gemma 전체 표 생성과 복사
+
+입력 상태와 판독기, 관련성 판별을 고정해 같은 비교를 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreprice_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9675-prefix-repair-memodayreprice-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9675-prefix-repair-memodayreprice-gemma.npz)
+
+### R9676 전체 표의 재판독 봉인
+
+시간과 모든 점수를 원본에 보관하고 부호를 별도로 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreprice_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9676-prefix-repair-memodayreprice-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9676-prefix-repair-memodayreprice-seal.npz)
+
+### R9677 전체 표로 절감한 시간
+
+128묶음의 내부 판독이 Qwen 83.64ms에서 37.98ms, Gemma 300.94ms에서 252.43ms로 줄었다. 같은 표를 준 직접 판독은 더 빨랐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreprice_score.py) · [실험 정보](../research/results/rtm-autoresearch-9677-prefix-repair-memodayreprice-score.json) · [원본 배열](../research/results/rtm-autoresearch-9677-prefix-repair-memodayreprice-score.npz)
+
+### R9678 전체 표의 비용과 출력 검산
+
+각 경로의 표는 27KiB였다. 정답 부호가 모두 일치했고 두 모델의 세 경로 모두 총 시간이 10% 이상 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreprice_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9678-prefix-repair-memodayreprice-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9678-prefix-repair-memodayreprice-verify.npz)
+
+### R9679 열기구와 직물 박물관 질문
+
+이전 두 문항 묶음을 보정에 사용하고 새 16개 상황은 별도 시험으로 남겼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayutility_data.py) · [실험 정보](../research/results/rtm-autoresearch-9679-prefix-repair-memodayutility-data.json) · [원본 배열](../research/results/rtm-autoresearch-9679-prefix-repair-memodayutility-data.npz)
+
+### R9680 보정용 자료와 분리한 새 이력
+
+새 이력 512쌍에서 세 정책의 실제 SQLite 조회 294,912회를 수행했다. 분석에는 기존 정책의 여덟 조회만 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayutility_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9680-prefix-repair-memodayutility-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9680-prefix-repair-memodayutility-measure.npz)
+
+### R9681 각 판독 경로의 세기 학습
+
+앞선 두 문항 묶음에서 출처가 맞았을 때와 틀렸을 때의 정답 수를 관련성 구간과 세기별로 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayutility_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9681-prefix-repair-memodayutility-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9681-prefix-repair-memodayutility-fit.npz)
+
+### R9682 보정 시험의 Qwen 개입
+
+새 문장에서 아홉 눈금과 세 계수별 판독을 저장하고 접두사 개입을 교차 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayutility_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9682-prefix-repair-memodayutility-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9682-prefix-repair-memodayutility-qwen.npz)
+
+### R9683 보정 시험의 Gemma 개입
+
+같은 새 문장과 세기 조합에 개입했다. 이 시험의 처리 시간은 별도로 재지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayutility_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9683-prefix-repair-memodayutility-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9683-prefix-repair-memodayutility-gemma.npz)
+
+### R9684 보정한 세기와 답 봉인
+
+출처 확률로 가중한 예상 정답 수를 최대화했다. 각 직접 대조도 자체 보정표를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayutility_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9684-prefix-repair-memodayutility-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9684-prefix-repair-memodayutility-seal.npz)
+
+### R9685 보정 규칙의 전이 실패
+
+부분 복제에서 선형식보다 각각 1.48건과 1.77건 더 맞혔다. 두 배 고정보다 Qwen 1.95건과 Gemma 4.02건 덜 맞혔다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayutility_score.py) · [실험 정보](../research/results/rtm-autoresearch-9685-prefix-repair-memodayutility-score.json) · [원본 배열](../research/results/rtm-autoresearch-9685-prefix-repair-memodayutility-score.npz)
+
+### R9686 보정과 직접 대조의 검산
+
+실제 관측부터 세기 선택과 결과까지 재구성했다. 두 모델에서 물리 검사는 통과했고 보정과 내부 우위 기준은 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayutility_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9686-prefix-repair-memodayutility-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9686-prefix-repair-memodayutility-verify.npz)
+
+### R9687 요청한 조합만 저장하는 시험
+
+동일 시점과 질문에서 무보관·전체 표·요청 시 저장 방식을 비교하도록 순서를 새로 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylazy_data.py) · [실험 정보](../research/results/rtm-autoresearch-9687-prefix-repair-memodaylazy-data.json) · [원본 배열](../research/results/rtm-autoresearch-9687-prefix-repair-memodaylazy-data.npz)
+
+### R9688 Qwen 요청별 캐시
+
+반복마다 비어 있는 캐시에서 시작했다. 처음 요청한 조합의 계산과 모든 복사를 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylazy_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9688-prefix-repair-memodaylazy-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9688-prefix-repair-memodaylazy-qwen.npz)
+
+### R9689 Gemma 요청별 캐시
+
+같은 입력과 128개 요청으로 캐시 적중과 첫 판독을 다섯 번씩 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylazy_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9689-prefix-repair-memodaylazy-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9689-prefix-repair-memodaylazy-gemma.npz)
+
+### R9690 요청별 캐시 봉인
+
+세 방식과 세 경로의 시간 원본 및 출력 부호를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylazy_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9690-prefix-repair-memodaylazy-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9690-prefix-repair-memodaylazy-seal.npz)
+
+### R9691 요청별 캐시 비용
+
+실제 요청한 조합 31개만 저장하면 128묶음의 내부 판독은 Qwen 21.28ms와 Gemma 73.83ms였다. 같은 최적화를 적용한 직접 z는 각각 5.62ms와 6.25ms였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylazy_score.py) · [실험 정보](../research/results/rtm-autoresearch-9691-prefix-repair-memodaylazy-score.json) · [원본 배열](../research/results/rtm-autoresearch-9691-prefix-repair-memodaylazy-score.npz)
+
+### R9692 요청별 캐시 검산
+
+출력 부호와 복원이 일치했다. 요청할 때만 저장하면 세 경로 모두 10% 이상 빨라졌고 내부 경로의 직접 계산 대비 속도 기준은 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaylazy_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9692-prefix-repair-memodaylazy-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9692-prefix-repair-memodaylazy-verify.npz)

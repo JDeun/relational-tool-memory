@@ -18992,6 +18992,186 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9647-응답-차이에-의존한-복원과-대조-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9648 태양광 대시보드와 풍력 단지 견학
+
+[실험 기록](experience-trust-followup.md#r9648-태양광-대시보드와-풍력-단지-견학)에서 관측, 원본, 판정을 확인한다.
+
+## R9649 독립과 완전 복제 사이의 도구 응답
+
+[실험 기록](experience-trust-followup.md#r9649-독립과-완전-복제-사이의-도구-응답)에서 관측, 원본, 판정을 확인한다.
+
+## R9650 출처와 계수의 분리 봉인
+
+[실험 기록](experience-trust-followup.md#r9650-출처와-계수의-분리-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9651 Qwen 선택 쓰기의 새 주제 개입
+
+[실험 기록](experience-trust-followup.md#r9651-qwen-선택-쓰기의-새-주제-개입)에서 관측, 원본, 판정을 확인한다.
+
+## R9652 Gemma 선택 쓰기의 새 주제 개입
+
+[실험 기록](experience-trust-followup.md#r9652-gemma-선택-쓰기의-새-주제-개입)에서 관측, 원본, 판정을 확인한다.
+
+## R9653 복제 조건별 예측 봉인
+
+[실험 기록](experience-trust-followup.md#r9653-복제-조건별-예측-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9654 계수만 복귀시킨 효과
+
+[실험 기록](experience-trust-followup.md#r9654-계수만-복귀시킨-효과)에서 관측, 원본, 판정을 확인한다.
+
+## R9655 여섯 확률 모형과 개입 검산
+
+[실험 기록](experience-trust-followup.md#r9655-여섯-확률-모형과-개입-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9656 계수 복귀 후 처리량
+
+[실험 기록](experience-trust-followup.md#r9656-계수-복귀-후-처리량)에서 관측, 원본, 판정을 확인한다.
+
+## R9657 계수 복귀 후 시간 검산
+
+[실험 기록](experience-trust-followup.md#r9657-계수-복귀-후-시간-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9658 나룻배와 도예의 새 문장
+
+[실험 기록](experience-trust-followup.md#r9658-나룻배와-도예의-새-문장)에서 관측, 원본, 판정을 확인한다.
+
+## R9659 변화 확률을 쓰기 크기로 변환
+
+[실험 기록](experience-trust-followup.md#r9659-변화-확률을-쓰기-크기로-변환)에서 관측, 원본, 판정을 확인한다.
+
+## R9660 Qwen 아홉 세기 개입
+
+[실험 기록](experience-trust-followup.md#r9660-qwen-아홉-세기-개입)에서 관측, 원본, 판정을 확인한다.
+
+## R9661 Gemma 아홉 세기 개입
+
+[실험 기록](experience-trust-followup.md#r9661-gemma-아홉-세기-개입)에서 관측, 원본, 판정을 확인한다.
+
+## R9662 확률 세기 예측 봉인
+
+[실험 기록](experience-trust-followup.md#r9662-확률-세기-예측-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9663 확률 세기의 효과
+
+[실험 기록](experience-trust-followup.md#r9663-확률-세기의-효과)에서 관측, 원본, 판정을 확인한다.
+
+## R9664 확률 세기 대조 검산
+
+[실험 기록](experience-trust-followup.md#r9664-확률-세기-대조-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9665 확률 세기의 판독 비용
+
+[실험 기록](experience-trust-followup.md#r9665-확률-세기의-판독-비용)에서 관측, 원본, 판정을 확인한다.
+
+## R9666 확률 세기의 처리량 검산
+
+[실험 기록](experience-trust-followup.md#r9666-확률-세기의-처리량-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9667 같은 질문의 이전 방식과 연결
+
+[실험 기록](experience-trust-followup.md#r9667-같은-질문의-이전-방식과-연결)에서 관측, 원본, 판정을 확인한다.
+
+## R9668 복제 가능성을 반영한 조회 계획
+
+[실험 기록](experience-trust-followup.md#r9668-복제-가능성을-반영한-조회-계획)에서 관측, 원본, 판정을 확인한다.
+
+## R9669 세 조회 방식의 실제 실행
+
+[실험 기록](experience-trust-followup.md#r9669-세-조회-방식의-실제-실행)에서 관측, 원본, 판정을 확인한다.
+
+## R9670 세 조회 방식의 신뢰 선택 봉인
+
+[실험 기록](experience-trust-followup.md#r9670-세-조회-방식의-신뢰-선택-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9671 계획 변경이 최종 답에 준 효과
+
+[실험 기록](experience-trust-followup.md#r9671-계획-변경이-최종-답에-준-효과)에서 관측, 원본, 판정을 확인한다.
+
+## R9672 모든 조회 행동의 최적성 검산
+
+[실험 기록](experience-trust-followup.md#r9672-모든-조회-행동의-최적성-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9673 근거만 달라지는 시간 표본
+
+[실험 기록](experience-trust-followup.md#r9673-근거만-달라지는-시간-표본)에서 관측, 원본, 판정을 확인한다.
+
+## R9674 Qwen 전체 표 생성과 복사
+
+[실험 기록](experience-trust-followup.md#r9674-qwen-전체-표-생성과-복사)에서 관측, 원본, 판정을 확인한다.
+
+## R9675 Gemma 전체 표 생성과 복사
+
+[실험 기록](experience-trust-followup.md#r9675-gemma-전체-표-생성과-복사)에서 관측, 원본, 판정을 확인한다.
+
+## R9676 전체 표의 재판독 봉인
+
+[실험 기록](experience-trust-followup.md#r9676-전체-표의-재판독-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9677 전체 표로 절감한 시간
+
+[실험 기록](experience-trust-followup.md#r9677-전체-표로-절감한-시간)에서 관측, 원본, 판정을 확인한다.
+
+## R9678 전체 표의 비용과 출력 검산
+
+[실험 기록](experience-trust-followup.md#r9678-전체-표의-비용과-출력-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9679 열기구와 직물 박물관 질문
+
+[실험 기록](experience-trust-followup.md#r9679-열기구와-직물-박물관-질문)에서 관측, 원본, 판정을 확인한다.
+
+## R9680 보정용 자료와 분리한 새 이력
+
+[실험 기록](experience-trust-followup.md#r9680-보정용-자료와-분리한-새-이력)에서 관측, 원본, 판정을 확인한다.
+
+## R9681 각 판독 경로의 세기 학습
+
+[실험 기록](experience-trust-followup.md#r9681-각-판독-경로의-세기-학습)에서 관측, 원본, 판정을 확인한다.
+
+## R9682 보정 시험의 Qwen 개입
+
+[실험 기록](experience-trust-followup.md#r9682-보정-시험의-qwen-개입)에서 관측, 원본, 판정을 확인한다.
+
+## R9683 보정 시험의 Gemma 개입
+
+[실험 기록](experience-trust-followup.md#r9683-보정-시험의-gemma-개입)에서 관측, 원본, 판정을 확인한다.
+
+## R9684 보정한 세기와 답 봉인
+
+[실험 기록](experience-trust-followup.md#r9684-보정한-세기와-답-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9685 보정 규칙의 전이 실패
+
+[실험 기록](experience-trust-followup.md#r9685-보정-규칙의-전이-실패)에서 관측, 원본, 판정을 확인한다.
+
+## R9686 보정과 직접 대조의 검산
+
+[실험 기록](experience-trust-followup.md#r9686-보정과-직접-대조의-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9687 요청한 조합만 저장하는 시험
+
+[실험 기록](experience-trust-followup.md#r9687-요청한-조합만-저장하는-시험)에서 관측, 원본, 판정을 확인한다.
+
+## R9688 Qwen 요청별 캐시
+
+[실험 기록](experience-trust-followup.md#r9688-qwen-요청별-캐시)에서 관측, 원본, 판정을 확인한다.
+
+## R9689 Gemma 요청별 캐시
+
+[실험 기록](experience-trust-followup.md#r9689-gemma-요청별-캐시)에서 관측, 원본, 판정을 확인한다.
+
+## R9690 요청별 캐시 봉인
+
+[실험 기록](experience-trust-followup.md#r9690-요청별-캐시-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9691 요청별 캐시 비용
+
+[실험 기록](experience-trust-followup.md#r9691-요청별-캐시-비용)에서 관측, 원본, 판정을 확인한다.
+
+## R9692 요청별 캐시 검산
+
+[실험 기록](experience-trust-followup.md#r9692-요청별-캐시-검산)에서 관측, 원본, 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -24035,6 +24215,52 @@ python research/evaluations/rtm_repair_memodaycausedp_verify.py
 python research/evaluations/rtm_repair_memodaycausesafe_policy.py
 python research/evaluations/rtm_repair_memodaycausesafe_score.py
 python research/evaluations/rtm_repair_memodaycausesafe_verify.py
+# R9648–9692. Use a new capture directory for each measurement.
+python research/evaluations/rtm_repair_memodaypartial_data.py
+# python research/evaluations/rtm_repair_memodaypartial_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaypartial_policy.py
+# python research/evaluations/rtm_repair_memodaypartial_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaypartial_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaypartial_seal.py
+python research/evaluations/rtm_repair_memodaypartial_score.py
+python research/evaluations/rtm_repair_memodaypartial_verify.py
+python research/evaluations/rtm_repair_memodaypartial_cost.py
+python research/evaluations/rtm_repair_memodaypartial_check.py
+python research/evaluations/rtm_repair_memodaytrustscale_data.py
+python research/evaluations/rtm_repair_memodaytrustscale_policy.py
+# python research/evaluations/rtm_repair_memodaytrustscale_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaytrustscale_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaytrustscale_seal.py
+python research/evaluations/rtm_repair_memodaytrustscale_score.py
+python research/evaluations/rtm_repair_memodaytrustscale_verify.py
+python research/evaluations/rtm_repair_memodaytrustscale_cost.py
+python research/evaluations/rtm_repair_memodaytrustscale_check.py
+python research/evaluations/rtm_repair_memodaytrustscale_compare.py
+python research/evaluations/rtm_repair_memodaycopyplan_data.py
+# python research/evaluations/rtm_repair_memodaycopyplan_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycopyplan_policy.py
+python research/evaluations/rtm_repair_memodaycopyplan_score.py
+python research/evaluations/rtm_repair_memodaycopyplan_verify.py
+python research/evaluations/rtm_repair_memodayreprice_data.py
+# python research/evaluations/rtm_repair_memodayreprice_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayreprice_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayreprice_seal.py
+python research/evaluations/rtm_repair_memodayreprice_score.py
+python research/evaluations/rtm_repair_memodayreprice_verify.py
+python research/evaluations/rtm_repair_memodayutility_data.py
+# python research/evaluations/rtm_repair_memodayutility_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayutility_fit.py
+# python research/evaluations/rtm_repair_memodayutility_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayutility_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayutility_seal.py
+python research/evaluations/rtm_repair_memodayutility_score.py
+python research/evaluations/rtm_repair_memodayutility_verify.py
+python research/evaluations/rtm_repair_memodaylazy_data.py
+# python research/evaluations/rtm_repair_memodaylazy_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaylazy_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaylazy_seal.py
+python research/evaluations/rtm_repair_memodaylazy_score.py
+python research/evaluations/rtm_repair_memodaylazy_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
