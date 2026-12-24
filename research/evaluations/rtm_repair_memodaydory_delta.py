@@ -19,7 +19,7 @@ def _compatible(q, *xs):
         raise ValueError("Expected finite, colocated FP32 or FP64 tensors")
 
 
-def correction(q, k, log_g, beta, when, u, w):
+def correction(q, k, log_g, beta, when, u, w, *, neighbor=None):
     """GDP output delta for insertion after a given token's last update.
 
     Each row can select a different insertion token. Only a vector per
@@ -49,6 +49,11 @@ def correction(q, k, log_g, beta, when, u, w):
         raise ValueError("Expected nonexpansive gates")
     key = unit(k).repeat_interleave(n // h, dim=-2)
     query = unit(q).repeat_interleave(n // h, dim=-2)
+    if neighbor is not None:
+        if neighbor.shape != u.shape:
+            raise ValueError("Expected one protected key per value head")
+        _compatible(q, neighbor)
+        axis = neighbor / neighbor.norm(dim=-1, keepdim=True).clamp_min(1e-6)
     state = torch.zeros_like(u)
     response = []
     for i in range(t):
@@ -58,6 +63,9 @@ def correction(q, k, log_g, beta, when, u, w):
             state = (
                 state - a * (a * state).sum(-1, keepdim=True) * beta[:, i, j, :, None]
             )
+            if neighbor is not None:
+                # Project just the transported change, never the base state.
+                state = state - axis * (state * axis).sum(-1, keepdim=True)
         state = torch.where((when == i)[:, None, None], u, state)
         response.append((state * query[:, i]).sum(-1))
     return torch.stack(response, 1)[..., None] * w[:, None] / math.sqrt(d)

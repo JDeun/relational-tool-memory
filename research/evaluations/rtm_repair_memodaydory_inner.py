@@ -16,6 +16,7 @@ class Edit:
     neighbor: torch.Tensor
     value: torch.Tensor
     protect: bool = True
+    reproject: bool = False
 
 
 def factors(keys, read, edit):
@@ -48,6 +49,8 @@ class Edited(Compact):
             or not self.start <= edit.layer < self.end
             or self.c["layer_types"][edit.layer] != "linear_attention"
             or type(edit.protect) is not bool
+            or type(edit.reproject) is not bool
+            or (edit.reproject and not edit.protect)
         ):
             raise ValueError("Select one recurrent GDP layer")
         for x in (edit.when, edit.target, edit.neighbor):
@@ -91,7 +94,13 @@ class Edited(Compact):
             self._inject = False
 
     def _add(self, q, k, v, log_g, beta, base, u, w):
-        return base + correction(q, k, log_g, beta, self._edit.when, u, w)
+        neighbor = None
+        if self._edit.reproject:
+            key = k[torch.arange(len(q)), self._edit.neighbor, -1]
+            neighbor = key.repeat_interleave(u.size(1) // key.size(1), dim=1)
+        return base + correction(
+            q, k, log_g, beta, self._edit.when, u, w, neighbor=neighbor
+        )
 
     def _chunked(self, q, k, v, log_g, beta):
         base = super()._chunked(q, k, v, log_g, beta)
