@@ -15,7 +15,7 @@ from rtm_repair_memodaytrustscale_layer import collect, merge
 from rtm_repair_memodaywriter_core import coefficients
 
 
-def capture(net, tok, gemma, *, training=None, panel=None, policy=None):
+def capture(net, tok, gemma, *, training=None, panel=None, policy=None, second=None):
     import rtm_repair_memodayfocusgem_train as gem
     import rtm_repair_memodayfocuspair_train as qwen
     from rtm_repair_memodaypacked_layer import GENERAL
@@ -140,4 +140,17 @@ def capture(net, tok, gemma, *, training=None, panel=None, policy=None):
             pair_banks=pair_banks,
         )
     )
+    if second is not None:
+        alternate = geometry.benchmark(
+            block,
+            gemma,
+            head,
+            banks,
+            levels,
+            out,
+            policy,
+            pair_banks=pair_banks,
+            reader=second,
+        )
+        out.update({"odd_" + k: v for k, v in alternate.items()})
     return out

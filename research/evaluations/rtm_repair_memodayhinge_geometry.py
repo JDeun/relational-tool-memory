@@ -108,7 +108,9 @@ def decide(block, gemma, x, z, head, bank, arm, s, active, mask):
     return score(block, gemma, x, z, head, move, 0.0, True)
 
 
-def benchmark(block, gemma, head, banks, levels, raw, policy, *, pair_banks=None):
+def benchmark(
+    block, gemma, head, banks, levels, raw, policy, *, pair_banks=None, reader=decide
+):
     x, z, mask = (
         torch.as_tensor(v, device=levels.device)
         for v in (raw["x"][0], raw["z"][0], raw["prob"][0] >= 0.5)
@@ -122,7 +124,7 @@ def benchmark(block, gemma, head, banks, levels, raw, policy, *, pair_banks=None
         return (pair_banks if arm == 1 and pair_banks is not None else banks)[b]
 
     for arm in range(7):
-        decide(*pre[0], choose(arm, 0), arm, levels[8], True, mask[0, :, None])
+        reader(*pre[0], choose(arm, 0), arm, levels[8], True, mask[0, :, None])
     for rep in range(5):
         exclusive()
         results = {}
@@ -133,7 +135,7 @@ def benchmark(block, gemma, head, banks, levels, raw, policy, *, pair_banks=None
             gate = mask[ctx, :, None]
             for a in policy["order"][rep, phase, site].tolist():
                 values, ns[rep, phase, site, a] = timed(
-                    decide, *pre[ctx], choose(a, b), a, s, d != 1, gate
+                    reader, *pre[ctx], choose(a, b), a, s, d != 1, gate
                 )
                 results[phase, site, a] = values
                 del values

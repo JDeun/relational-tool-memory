@@ -37,16 +37,7 @@ def verify_model(raw, panel, i, scores, pack, mask):
     return fit, err, direct, paired, ok and live
 
 
-def verify(panel, bank, routes, seal, s, raws, seed):
-    ix, prior = observe(bank, seal, routes, seed + 100)
-    labels = _labels(panel["index"], seed).reshape(16, 16, 2)
-    mask = m.read(9703)["mask"]
-    pack = unpack(m.old.read(9619))
-    rows = [
-        verify_model(raws[i], panel, i, seal["scores"][i], pack, mask[i])
-        for i in range(2)
-    ]
-    fit, errors, direct, paired, hooks = map(np.stack, zip(*rows, strict=True))
+def check_counts(seal, s, ix, prior, bank, labels, hooks):
     context = contexts(seal["scores"], ix, prior, bank["truth"], labels)
     eq(s["context"], context)
     mean = context.mean(-2).sum(-1)
@@ -67,6 +58,20 @@ def verify(panel, bank, routes, seal, s, raws, seed):
     for k, v in flags.items():
         eq(s[k], v)
         flags[k] = v & hooks
+    return flags
+
+
+def verify(panel, bank, routes, seal, s, raws, seed):
+    ix, prior = observe(bank, seal, routes, seed + 100)
+    labels = _labels(panel["index"], seed).reshape(16, 16, 2)
+    mask = m.read(9703)["mask"]
+    pack = unpack(m.old.read(9619))
+    rows = [
+        verify_model(raws[i], panel, i, seal["scores"][i], pack, mask[i])
+        for i in range(2)
+    ]
+    fit, errors, direct, paired, hooks = map(np.stack, zip(*rows, strict=True))
+    flags = check_counts(seal, s, ix, prior, bank, labels, hooks)
     return {
         "reproduced": np.asarray(True),
         "lossErrors": fit,
