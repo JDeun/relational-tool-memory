@@ -19348,6 +19348,54 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9736-여덟-번-조회의-확률-상한)에서 관측, 원본, 판정을 확인한다.
 
+## R9737 산호초와 인형극의 새로운 질문
+
+[실험 기록](experience-trust-followup.md#r9737-산호초와-인형극의-새로운-질문)에서 관측, 원본, 판정을 확인한다.
+
+## R9738 반복 보정용 관측
+
+[실험 기록](experience-trust-followup.md#r9738-반복-보정용-관측)에서 관측, 원본, 판정을 확인한다.
+
+## R9739 관측 고정과 연산 순서
+
+[실험 기록](experience-trust-followup.md#r9739-관측-고정과-연산-순서)에서 관측, 원본, 판정을 확인한다.
+
+## R9740 Qwen 보정기 학습
+
+[실험 기록](experience-trust-followup.md#r9740-qwen-보정기-학습)에서 관측, 원본, 판정을 확인한다.
+
+## R9741 Gemma 보정기 학습
+
+[실험 기록](experience-trust-followup.md#r9741-gemma-보정기-학습)에서 관측, 원본, 판정을 확인한다.
+
+## R9742 Qwen 잔차와 반복 보정
+
+[실험 기록](experience-trust-followup.md#r9742-qwen-잔차와-반복-보정)에서 관측, 원본, 판정을 확인한다.
+
+## R9743 Gemma 잔차와 반복 보정
+
+[실험 기록](experience-trust-followup.md#r9743-gemma-잔차와-반복-보정)에서 관측, 원본, 판정을 확인한다.
+
+## R9744 반복 보정 예측 봉인
+
+[실험 기록](experience-trust-followup.md#r9744-반복-보정-예측-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9745 반복 보정 정답 비교
+
+[실험 기록](experience-trust-followup.md#r9745-반복-보정-정답-비교)에서 관측, 원본, 판정을 확인한다.
+
+## R9746 반복 보정의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9746-반복-보정의-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9747 반복 예산별 정답 한 건의 비용
+
+[실험 기록](experience-trust-followup.md#r9747-반복-예산별-정답-한-건의-비용)에서 관측, 원본, 판정을 확인한다.
+
+## R9748 반복 보정 비용의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9748-반복-보정-비용의-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -24482,6 +24530,19 @@ python research/evaluations/rtm_repair_memodayasymtrust_seal.py
 python research/evaluations/rtm_repair_memodayasymtrust_score.py
 python research/evaluations/rtm_repair_memodayasymtrust_verify.py
 python research/evaluations/rtm_repair_memodayasymtrust_bound.py
+# R9737–9748. Use a new capture directory for each measurement.
+python research/evaluations/rtm_repair_memodayloopfit_data.py
+# python research/evaluations/rtm_repair_memodayloopfit_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayloopfit_policy.py
+# python research/evaluations/rtm_repair_memodayloopfit_qtrain.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayloopfit_gtrain.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayloopfit_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayloopfit_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayloopfit_seal.py
+python research/evaluations/rtm_repair_memodayloopfit_score.py
+python research/evaluations/rtm_repair_memodayloopfit_verify.py
+python research/evaluations/rtm_repair_memodayloopfit_cost.py
+python research/evaluations/rtm_repair_memodayloopfit_check.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

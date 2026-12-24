@@ -69736,3 +69736,75 @@ R9736의 상한은 증거의 부족에 관한 결과다. 같은 관측을 여러
 - R9742∼9744는 세 계수와 이전·동률·반대 출처에서 예측을 봉인한다. 한 단계는 기존 쓰기, 두 단계는 추가 보정 한 번, 세 단계는 같은 모듈을 두 번 적용한다. 주 후보는 세 단계다. 게이트를 절반으로 고정, 두 추가 단계를 원래 상태에서 독립 실행해 평균, 두 번째 보정기의 입력만 처음으로 되돌리는 대조도 둔다. 같은 계수와 질문으로 비교한다. 현재 단계의 진전도와 총예산을 모듈에 알려준다. 동률에서는 개입하지 않는다. 상황별로 계수 하나를 돌려가며 실제 17층 잔차에 두 단계와 세 단계를 모두 쓴다.
 - R9745∼9746에서 개선 판정은 기존 한 단계 대비 독립·절반 복제 각각 +1건, 짝 구간 하한 양수와 완전 복제 −1건 이상이다. 반복의 고유 기여는 두 단계, 독립 평균과 입력 복귀 대조 각각에도 같은 조건을 요구한다. 내부 우위는 기존 학습 직접 x·z와 일반 x·z, 통과 후 이동, 쓰기 제거, 같은 두 단계와 세 단계 학습 직접 x·z 모두에 대해 독립에서 +8건과 하한 양수, 다른 두 조건 각각 −1건 이상이다. 512건당 평균, 짝 재표집 4,096회(946101), 정정·철회와 물리 검산 기준은 R9699와 같다.
 - R9747∼9748은 첫 절반 복제 이력 네 시점 128묶음의 후보, 기존 쓰기와 동등한 직접 경로를 순서를 섞어 다섯 번 측정한다(974701). 같은 시점의 실제 정답 수로 각 경로의 총시간을 나눈다. 정정 전과 후에는 같은 환경의 실제 관계를 목표로 둔다. 상태와 질문 판별은 준비돼 있다. 세 단계의 정답당 시간이 세 단계 직접 x·z 양쪽보다 10% 이상 짧고 추가 피크도 크지 않으며 내부 우위와 재현을 통과해야 종합 우위다.
+
+### R9737 산호초와 인형극의 새로운 질문
+
+한영 상황 16개, 서로 다른 문장 192개를 만들었다. 이전 여섯 학습 묶음과 최근 평가 묶음에 동일 문장이 없는지 확인했다. 주제 일부는 이전에도 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_data.py) · [실험 정보](../research/results/rtm-autoresearch-9737-prefix-repair-memodayloopfit-data.json) · [원본 배열](../research/results/rtm-autoresearch-9737-prefix-repair-memodayloopfit-data.npz)
+
+### R9738 반복 보정용 관측
+
+새로 만든 이력 512쌍의 원인 두 가지, 복제 확률 세 가지, 네 시점, 정책 세 가지에서 실제 SQLite 조회 294,912건을 수행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9738-prefix-repair-memodayloopfit-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9738-prefix-repair-memodayloopfit-measure.npz)
+
+### R9739 관측 고정과 연산 순서
+
+주 정책이 고른 8개 응답으로 계수와 출처를 한 번만 정했다. 반복 횟수와 무관하게 같은 이력을 사용하고 10개 판독의 시간 측정 순서를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9739-prefix-repair-memodayloopfit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9739-prefix-repair-memodayloopfit-policy.npz)
+
+### R9740 Qwen 보정기 학습
+
+기존 계수와 Qwen을 동결하고 랭크 4의 내부·직접 x·직접 z 보정기를 각각 학습했다. 학습 대상은 경로당 17,420개다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_qtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9740-prefix-repair-memodayloopfit-qtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9740-prefix-repair-memodayloopfit-qtrain.npz)
+
+### R9741 Gemma 보정기 학습
+
+같은 과거 1,536쌍에서 세 경로를 32번씩 갱신했다. 학습 대상은 경로당 26,124개다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_gtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9741-prefix-repair-memodayloopfit-gtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9741-prefix-repair-memodayloopfit-gtrain.npz)
+
+### R9742 Qwen 잔차와 반복 보정
+
+17번째 블록의 두 위치에서 기존 상태를 합치고 학습 보정 결과를 썼다. 반복과 대조군의 판독값, 개입 후 잔차와 추가 비용을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9742-prefix-repair-memodayloopfit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9742-prefix-repair-memodayloopfit-qwen.npz)
+
+### R9743 Gemma 잔차와 반복 보정
+
+같은 상황에서 보정 1회와 2회의 물리 개입, 개입을 끈 경우, 무관 입력 24개 및 실행 비용을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9743-prefix-repair-memodayloopfit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9743-prefix-repair-memodayloopfit-gemma.npz)
+
+### R9744 반복 보정 예측 봉인
+
+모델별 18개 경로와 세 계수, 세 출처의 점수를 정답 결합 전 원격에 저장했다. 반대 방향과 과거 출처의 대응 관계도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9744-prefix-repair-memodayloopfit-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9744-prefix-repair-memodayloopfit-seal.npz)
+
+### R9745 반복 보정 정답 비교
+
+절반 복제에서 기존 한 단계보다 세 단계가 Qwen 평균 6.09건, Gemma 30.06건 덜 맞혔다. Qwen 구간은 0을 포함했다. 반복 고유 기여와 내부 우위 기준은 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_score.py) · [실험 정보](../research/results/rtm-autoresearch-9745-prefix-repair-memodayloopfit-score.json) · [원본 배열](../research/results/rtm-autoresearch-9745-prefix-repair-memodayloopfit-score.npz)
+
+### R9746 반복 보정의 독립 검산
+
+실제 관측 경로와 복원, 학습 초기와 최종 손실의 예측 항, 물리적으로 기록한 이동량과 직접 계산을 검산했다. 두 모델에서 개입과 복원 검사가 통과했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9746-prefix-repair-memodayloopfit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9746-prefix-repair-memodayloopfit-verify.npz)
+
+### R9747 반복 예산별 정답 한 건의 비용
+
+첫 절반 복제 이력에서 세 단계 내부의 정답 한 건당 판독 시간은 Qwen 51.4µs와 Gemma 195.9µs였다. 세 단계 직접 z는 각각 26.6µs와 27.0µs였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9747-prefix-repair-memodayloopfit-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9747-prefix-repair-memodayloopfit-cost.npz)
+
+### R9748 반복 보정 비용의 독립 검산
+
+시간 측정 순서와 2,048개 판단의 정답 수, 각 반복의 예측과 피크, 부호 복원을 확인했다. 두 모델 모두 정확도와 비용을 함께 개선하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayloopfit_check.py) · [실험 정보](../research/results/rtm-autoresearch-9748-prefix-repair-memodayloopfit-check.json) · [원본 배열](../research/results/rtm-autoresearch-9748-prefix-repair-memodayloopfit-check.npz)
