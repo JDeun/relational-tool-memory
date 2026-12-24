@@ -686,3 +686,20 @@ GPU 작업은 직접 종료하거나 변경하지 않았다. 16:20에는 별도 
 - 두 출처를 지목한 입력의 단독 점수를 b, 보정한 점수를 d, 보정량을 e = d − b라고 한다. i와 j는 같은 질문의 반대편 출처다. 후보 점수는 dᵢ + (eᵢ − eⱼ)/2다. 직접 X와 Z는 보정 함수가 선형이어서 실수 연산에서는 특징 fᵢ + (fᵢ − fⱼ)/2를 사용한 값과 같다. RTM은 내부 상태 이동의 5% 상한과 뒤쪽 층의 비선형 연산이 있다. 따라서 RTM에 이 식을 사용하면 **출력 보정 대조**가 된다. 내부 쓰기를 강화하는 것과 같다고 가정하지 않는다.
 - 기존 7개 경로 자료, 이번 표준 실행 및 공통 구간 실행에서 각각 해당 구현의 점수만으로 계산한다. FP32 원본을 FP64로 변환하고 마지막 축에서만 출처를 교환한다. 기존에 측정한 강화 경로와의 차이, 표준 재측정과 공통 구간 계산 사이의 차이, 답의 부호 변화, 0에 가까운 점수 수를 각각 공개한다. 직접 계산은 기존 물리적 강화와 세 번의 재구성 사이에 답이 같고 각 최대 절대 오차가 0.002 이하여야 일치로 기록한다. 구현 간 오차는 직접 점수 최대 오차의 두 배와 단독 점수 최대 오차의 합을 넘을 수 없다.
 - 공통 구간 원본의 원격 봉인을 확인한 뒤 추가로 계산한 세 가지 보정의 예측을 연구 브랜치에 봉인한다. 그 뒤에 정답 수와 상충·불변별 변화를 확인한다. 기존에 채점한 문항에 대한 보조 검산이다. 강화 경로를 이번 CPU 비용 실험에서 직접 실행하지 않았으므로 강화의 지연·메모리는 추정하지 않는다.
+
+### 직접 보정 비교의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/1bf5e8286a2e6f2cc51197738a04c101c5b016d0) · [보정 계산](../research/evaluations/rtm_repair_memodaydory_residual.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_residualcheck.py) · [합성 검사](../tests/test_repair_memodaydory_residual.py)
+
+먼저 공통 구간 측정 원본의 원격 반영을 확인하고 다음 명령으로 보조 예측만 만든다. 변수는 [공통 구간 재현 절차](#공통-구간-재현-절차)와 같다. 이때 주 채점은 아직 실행하지 않는다.
+
+```sh
+python "${d}_residual.py" freeze "$bench" "$compact_sha256" "$prior"
+```
+
+`residual.json`과 `residual.npz`의 두 번째 원격 반영까지 확인한 후에 공통 구간의 주 채점, 독립 검산과 추가 비용 계산을 실행한다. 다음 명령으로 보조 비교를 확인한다. `residual_sha256`은 두 번째 봉인의 JSON 해시다.
+
+```sh
+python "${d}_residual.py" score "$bench" "$compact_sha256" "$prior" "$residual_sha256" > "$bench/residual-scores.json"
+python "${d}_residual.py" verify "$bench" "$compact_sha256" "$prior" "$residual_sha256" > "$bench/residual-check.json"
+```
