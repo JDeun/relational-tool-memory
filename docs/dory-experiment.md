@@ -1105,3 +1105,33 @@ GB10 CPU의 표준 FP32 구현에서 Dory2.0 4B를 한 번 반복했다. 훈련 
 - 실제 비교는 단독 1개, 기존 두 질문 16행의 직접 X·Z와 RTM 및 강화 직접 X, 새 64행의 기존 목적함수 네 경로, 같은 64행의 후보 목적함수 네 경로, 후보 RTM에서 명시적 보고서 차이만 제거한 경로까지 총 14개다. 전부 같은 공통 구간 구현, FP32 1회 반복, GDP 묶음 크기 2, 스레드 6개로 실행한다. 입력과 출처가 같고 내부 쓰기는 기존 5% 상한을 유지한다. 워밍업 한 번 뒤 배치 8개에서 경로 순서를 매번 난수 976903으로 섞는다. 계수와 입력의 해시를 확인하고 112개 측정을 모두 마친 뒤 예측 원본을 원격에 봉인한다.
 - **주 비교는 새 64행에서 학습 목표만 달리한 두 RTM이다.** 후보가 두 건 이상 더 맞히고 상충과 불변 양쪽의 정답 수가 감소하지 않아야 개선으로 본다. 우위 후보가 되려면 단독, 기존 16행 RTM, 9개 직접 대조와 명시적 차이 제거보다 모두 더 많이 맞히고, 최고 직접 대조의 정답당 초와 전체 피크 RSS의 1.05배 이내여야 한다. 직접 대조는 정답 수 내림차순, 총시간과 경로 번호 오름차순으로 정한다. 같은 배치에서 측정한 시간 분포와 전체·추가 피크 메모리, 정정·철회 복원도 확인한다. 복원은 기존에 봉인된 검사 항목 선택표와 두 방향 모두 결합한다.
 - 진행 중인 공통 상태 실측 및 GPU 본 실험을 바꾸지 않는다. GB10 모델 측정이 모두 끝난 뒤 GPU가 비면 R9752가 우선이다. 다른 서버가 계속 GPU를 사용할 때 이번 CPU 시험을 이어간다.
+
+### 이미 맞힌 답을 불필요하게 바꾸는지 확인한 결과
+
+**새 손실은 RTM이 확신한 답을 약화시키는 사례를 줄였다.** 두 훈련 묶음 모두 Dory 단독부터 16개를 전부 맞혔다. 직접 계산과 RTM 근사도 모두 16개를 맞혀 이 자료에서 실제 오류 교정 능력은 판정할 수 없었다.
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/db514a2a152e19db47778d2baf1ddfccb2740a78) · [예측 봉인](https://github.com/JDeun/relational-tool-memory/commit/e71add82a7d81b8bbcf69f87bc59db0765475aac) · [학습식](../research/evaluations/rtm_repair_memodaydory_marginfit.py) · [최적성 검산](../research/evaluations/rtm_repair_memodaydory_margincheck.py) · [상황별 훈련](../research/evaluations/rtm_repair_memodaydory_marginscreen.py) · [시험](../tests/test_repair_memodaydory_marginfit.py) · [입력 정보](../research/results/rtm-dory2-margin-db514a2a1/held.json) · [기록](../research/results/rtm-dory2-margin-db514a2a1/held.npz) · [집계](../research/results/rtm-dory2-margin-db514a2a1/scores.json) · [검산](../research/results/rtm-dory2-margin-db514a2a1/check.json)
+
+각 칸은 기존 제곱 오차에서 후보 제곱 힌지 손실로 바꾼 결과다. 정답 방향의 점수가 2보다 낮은 만큼을 부족분으로 센다. 하락은 2 이상에서 2 미만으로 내려간 건수이고, 상승은 반대로 2 이상이 된 건수다.
+
+| 훈련 | 경로 | 부족분 제곱 평균 | ±2에 대한 제곱 오차 | 하락 | 상승 |
+|---|---|---:|---:|---:|---:|
+| 예비 | 직접 X | 0.3060 → 0.3203 | 3.1880 → 2.4945 | 2 → 1 | 1 → 1 |
+| 예비 | 직접 Z | 0.4179 → 0.3257 | 1.9587 → 2.7499 | 4 → 1 | 1 → 1 |
+| 예비 | RTM 근사 | 0.3793 → 0.2836 | 1.1420 → 3.6685 | 4 → 1 | 1 → 1 |
+| 두 질문 | 직접 X | 0.0174 → 0.0348 | 3.5678 → 2.1281 | 1 → 0 | 4 → 2 |
+| 두 질문 | 직접 Z | 0.1010 → 0.0413 | 1.2797 → 2.2359 | 1 → 1 | 4 → 2 |
+| 두 질문 | RTM 근사 | 0.0803 → 0.0658 | 0.7932 → 2.3678 | 3 → 0 | 1 → 1 |
+
+처음부터 2점 이상인 예는 예비 훈련 12건, 두 질문 훈련 11건이었다. RTM의 이동량 평균은 1.048→0.664 및 1.008→0.538로 줄었다. 부족분 제곱 평균도 각각 25.22%, 18.12% 줄었다. 반면 ±2에 대한 제곱 오차는 두 묶음 모두 증가했다. 예비 훈련의 단독 부족분 제곱 평균은 0.2193이라 새 RTM의 0.2836보다도 낮았다. 두 질문 훈련에서는 새 직접 Z가 같은 목표의 RTM보다 부족분이 작았다. 이 결과로 채택 경로를 고르지 않았다.
+
+16개 중 4개씩 제외한 48개 학습 결과에서 원문제의 정상 조건과 기울기 부분공간을 검산했다. 단정밀도 계수의 반올림을 고려했고 정상 조건의 잔차 노름은 최대 1.10×10⁻⁶ 미만이었다. 합성 양의 정부호 행렬의 가능한 활성 집합을 전수 계산한 결과와도 대조했다.
+
+```sh
+d=research/evaluations/rtm_repair_memodaydory
+ms=research/results/rtm-dory2-margin-db514a2a1
+ms_sha256=005ae7a113b80dfabf7ced36fcaa4c473d3f8c302027611f8a60d52a93eae8e9
+python "${d}_marginscreen.py" freeze "$empty"
+python "${d}_marginscreen.py" score "$ms" "$ms_sha256" > "$ms/scores.json"
+python "${d}_marginscreen.py" verify "$ms" "$ms_sha256" > "$ms/check.json"
+```
