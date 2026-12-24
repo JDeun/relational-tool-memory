@@ -630,3 +630,37 @@ python "${d}_deferdiag.py" "$ans" "$prior"
 - 기존 특징은 답 직전의 단위 벡터 u, 지목한 보고서와 다른 보고서의 차이를 정규화한 벡터 r, 상수 1이다. 같은 질문에서 두 출처의 u를 더한 뒤 단위 벡터로 만든 q를 양쪽에서 공유한다. 후보는 r의 각 성분에 1 + √3072 × |q의 해당 성분|을 곱하고 전체를 다시 단위 벡터로 만든다. 공통 가중 대조는 훈련 6쌍의 q를 더해 정규화한 한 벡터를 쓴다. 기존 특징도 그대로 비교한다. 차원이 같고 훈련 이외의 다른 질문은 참조하지 않는다.
 - 직접 X, 직접 Z, 반복 전 RTM의 세 경로에서 세 특징 각각을 기존 릿지 식으로 맞춘다. RTM의 쓰기 기저는 그 분할의 훈련 기울기로만 구한다. 보류 상황에서는 기록된 1차 미분으로 점수 변화를 근사한다. 5% 이동 상한과 전체 비선형 계산을 재현하지 않으므로 후보를 거르는 용도다. 모델 재실행, 속도 개선, 정확도 검증으로 해석하지 않는다.
 - 각 상황의 예측을 모아 원격에 고정한 뒤 목표 점수 ±2에 대한 평균제곱오차와 정답 수를 비교한다. RTM 후보가 두 반복 깊이에서 각각 기존·공통 가중 RTM보다 평균제곱오차가 최소 5% 낮고 정답 수가 감소하지 않아야 물리 시험 후보로 둔다. 각 깊이에서 여섯 직접 경로보다도 오차가 낮은지는 따로 기록한다. 기존 두 질문 훈련과 GPU 본 시험은 바꾸지 않는다.
+
+### 질문별 특징 가중 결과
+
+**후보를 기각했다.** 1회 반복의 RTM 근사 오차는 기존보다 3.54% 커졌다. 2회에서 약 1.37% 줄었지만 공통 가중보다 컸다. 두 깊이에서 기본 RTM의 정답 수는 유지했다. 이 변경은 준비한 두 질문 훈련과 GPU 실험에 적용하지 않는다.
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/a1b17b18fc983a8c085800a4a5e233b4966acd38) · [예측 봉인](https://github.com/JDeun/relational-tool-memory/commit/138f83fd34ca0e2eef52a9bf4341d5813e064224) · [기록 정보](../research/results/rtm-dory2-cpu-weight-a1b17b18f/weight.json) · [예측](../research/results/rtm-dory2-cpu-weight-a1b17b18f/weight.npz) · [채점](../research/results/rtm-dory2-cpu-weight-a1b17b18f/scores.json) · [독립 검산](../research/results/rtm-dory2-cpu-weight-a1b17b18f/check.json)
+
+아래 각 값은 목표 점수에 대한 평균제곱오차다. 괄호 안은 16개 훈련 문항을 상황별로 빼고 예측한 정답 수다.
+
+| 반복 | 경로 | 기존 | 훈련 공통 가중 | 질문별 가중 |
+|---|---|---:|---:|---:|
+| 1 | 직접 X | 3.1880 (16) | 3.2722 (16) | 3.2414 (16) |
+| 1 | 직접 Z | 1.9587 (16) | 1.9445 (16) | 1.9387 (16) |
+| 1 | RTM 1차 근사 | 1.1420 (16) | 1.1805 (16) | 1.1824 (16) |
+| 2 | 직접 X | 9.8350 (15) | 10.0506 (16) | 9.9424 (16) |
+| 2 | 직접 Z | 4.6056 (16) | 4.4999 (16) | 4.6002 (15) |
+| 2 | RTM 1차 근사 | 2.7325 (15) | 2.6862 (15) | 2.6950 (15) |
+
+질문별 RTM 근사는 두 깊이에서 여섯 직접 계산의 평균제곱오차보다 낮았다. 기존 RTM도 그랬다. 정답 수에서 같은 결론을 내릴 수 없다. 예를 들어 2회에서는 직접 Z가 16개를 맞히고 RTM 근사는 15개를 맞혔다. 목표 점수 ±2에 가까운 것과 점수 부호가 올바른 것은 서로 다른 조건이다. RTM 근사는 보류한 입력의 기울기를 사용해 실제 내부 쓰기 후의 변화를 추정했다. 제품 추론에서 쓸 수 있는 점수나 속도 측정으로 보지 않는다.
+
+[예측 코드](../research/evaluations/rtm_repair_memodaydory_weight.py)는 훈련 기울기에서 구한 기저와 학습 계수로 점수를 계산했다. [독립 코드](../research/evaluations/rtm_repair_memodaydory_weightcheck.py)는 훈련 기울기의 특잇값 분해와 훈련·보류 입력 사이의 커널 행렬로 재계산했다. 두 계산의 최대 절대 차이는 8.15×10⁻⁸ 미만이었다. [검사](../tests/test_repair_memodaydory_weight.py)에서 보류한 정답을 바꾸더라도 해당 분할의 예측은 그대로였다.
+
+```sh
+export PYTHONPATH=.:tests:research/evaluations:research/runtime
+d=research/evaluations/rtm_repair_memodaydory
+weight=research/results/rtm-dory2-cpu-weight-a1b17b18f
+digest=394b0581c160f85eedd37f3db008bd75521917a66262064facde3006e3d904cc
+python -m unittest test_repair_memodaydory_weight
+python "${d}_weight.py" "$(mktemp -d)"
+python "${d}_weightscore.py" score "$weight" "$digest"
+python "${d}_weightscore.py" verify "$weight" "$digest"
+```
+
+[채점 프로그램](../research/evaluations/rtm_repair_memodaydory_weightscore.py)은 기존 분할의 점수와 평균제곱오차도 확인한다. 다른 환경에서는 기저 부호와 부동소수점 반올림이 달라질 수 있어 독립 검산 시 점수 차이 허용값을 10⁻⁵로 뒀다.
