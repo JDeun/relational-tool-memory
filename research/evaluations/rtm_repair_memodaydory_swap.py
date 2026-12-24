@@ -80,6 +80,11 @@ def report(folder, digest):
         from rtm_repair_memodaydory_twostate_prepare import design
 
         layout = design()[1]
+    elif len(names) == 17:
+        from rtm_repair_memodaydory_boundwrite_prepare import TEST
+        from rtm_repair_memodaydory_mistake_prepare import design
+
+        layout = design(TEST)[1]
     elif len(names) == 14:
         from rtm_repair_memodaydory_mistake_prepare import TEST, design
 

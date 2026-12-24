@@ -1514,3 +1514,84 @@ python "${d}_budget.py" verify "$mf" "$budget_sha256" > "$mf/budget-check.json"
 - 순서는 단독 0, 기존 훈련 r 포함 1∼3과 제거 4∼6, 제약 훈련 r 포함 7∼9와 제거 10∼12다. 세 경로는 직접 X, 직접 Z, 내부 쓰기 순이다. 후보는 12다. 13과 14에서는 후보의 쓰기 벡터만 두 출처의 평균 방향 또는 상대 출처 방향으로 바꾼다. 각 행에서 기존 이동 크기를 유지한다. 대체 방향의 길이가 0이고 원래 이동은 0이 아니면 중단한다. 15와 16은 4와 5의 계수로 두 출처 특징의 평균은 유지하고 그 평균으로부터의 거리를 두 배로 키운 직접 X와 Z다. 출처 간 비교에는 같은 배치에 이미 있는 두 지목을 쓴다. 추가 모델 호출은 허용하지 않는다.
 - **주 비교**는 12와 6이다. 제약 훈련으로 2건 이상 늘고 상충·불변 모두 감소가 없어야 한다. 제약을 둔 r 포함 RTM 9와 단독, 직접 대조 10개보다도 더 맞혀야 우위 후보가 된다. 비용은 가장 정확한 직접 대조 대비 정답당 시간과 전체 피크 RSS 모두 1.05배 이내여야 한다. 동률은 총시간, 경로 번호 오름차순으로 푼다. 추가로 12가 13과 14 각각보다 더 맞혀야 출처에 따라 쓰기 방향을 바꾼 효과로 구분한다. 배정한 두 방향 대조가 원래 쓰기와 사실상 같았는지 확인하려고 방향 내적 및 노름 오차도 기록한다. 출처 선택 정정·철회 재생과 출처별 진단 및 단독 복귀 상한은 이전과 같은 방법을 쓴다.
 - GB10의 Dory2.0 4B, CPU FP32 한 번 반복, 공통 구간 공유, GDP 묶음 크기 2, 스레드 6개를 유지한다. 워밍업 한 번과 본 측정 8배치 × 17경로를 한 번씩 실행한다. 같은 시간 구간과 메모리 집계, 지연 분포를 사용한다. 방향 진단은 시간 측정 뒤에 집계한다. 계수와 텍스트를 먼저 원격 고정하고 136개 측정 완료와 종료를 확인한 뒤 예측을 봉인한다. 원격 반영과 해시를 확인하기 전에 실제 시험 정답을 열지 않는다. 기존 실험이 끝나고 GPU가 비면 R9752를 우선한다.
+
+### 17개 경로의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/f154c418f8c18a7ec60c15b5c8c1c90873769255) · [상황 원문](../research/evaluations/rtm_repair_memodaydory_boundwrite_cases.py) · [입력 준비](../research/evaluations/rtm_repair_memodaydory_boundwrite_prepare.py) · [훈련](../research/evaluations/rtm_repair_memodaydory_boundwrite_fit.py) · [모델 실행](../research/evaluations/rtm_repair_memodaydory_boundwrite_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_boundwrite_score.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_boundwrite_check.py)
+
+#### 1. 측정 전에 확인할 입력과 계수
+
+[문항](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/questions.npz) · [계수](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/frozen.npz) · [훈련 정보](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/frozen.json) · [검산](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/fit.json) · [계수 시험](../tests/test_repair_memodaydory_boundwrite_fit.py) · [물리 경로 시험](../tests/test_repair_memodaydory_boundwrite_run.py) · [채점과 복원 시험](../tests/test_repair_memodaydory_boundwrite_score.py)
+
+입력 봉인 전 한영 질문과 보고서를 별도 검토했다. 자전거의 잠금 수단은 그 대여에서 실제 사용한 수단으로, 커튼 동작은 다음 예약의 동작으로 명확히 했다. 배정과 난수를 유지했고 예측을 생성하지 않았다. 문장 수정 전후 계수 파일은 바이트 단위로 같았다. 이전 두 질문 훈련·공통 상태 시험과 오류 교정의 훈련·시험 원문과 같은 문장이 없음을 검사했다.
+
+앞선 64행을 다시 사용해 12개 계수 묶음을 얻었다. σ는 1.916636이었다. 제약 학습 여섯 건의 배정밀도 해에서 최대 상대 쌍대 간격은 2.45×10⁻¹¹ 미만이고 한도 위반은 없었다. 단정밀도로 변환한 계수를 대조했으며 추론에서도 크기를 다시 제한한다. 작은 참조 모델에서 공통 구간을 공유하는 계산과 전체 계산이 17개 경로 모두 일치했다. 가상 자료로 동률, 영벡터, 방향 전환, 비용 경계, 상태 복원과 집계 변조까지 점검했다. 이 단계에서 실제 4B 시험 성능은 알 수 없다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+python -m unittest test_repair_memodaydory_boundwrite_fit test_repair_memodaydory_boundwrite_run test_repair_memodaydory_boundwrite_score
+temp=$(mktemp -d)
+python "${d}_boundwrite_prepare.py" "$temp"
+cmp "$bw/questions.npz" "$temp/questions.npz"
+python "${d}_boundwrite_fit.py" fit "$temp" > "$temp/fit.json"
+python "${d}_boundwrite_fit.py" verify "$temp" | cmp - "$temp/fit.json"
+cmp "$bw/frozen.npz" "$temp/frozen.npz"
+```
+
+계산 라이브러리에 따라 기저 부호나 반올림이 달라질 수 있다. 실측에는 등록한 질문 `47b5933bcd709e731dae395b53c30e910b7f0ec0958d2b08e9dccab492b6c410`과 계수 `ea39483685d58c90d963d3bad7c314a4a46c26e4fb4702d6b6d3f994f1d71c31`를 쓴다.
+
+#### 2. 전용 폴더 준비와 실행
+
+```sh
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$bw/frozen.npz" "$bw/questions.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,boundwrite_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz frozen.npz > files.sha256)
+```
+
+위의 네 파일만 GB10의 새 실험 폴더에 옮긴다. `sha256sum -c files.sha256`을 실행하고 코드를 풀고 빈 `out`을 만든다. 현재 시험의 배정기·정답·채점기는 전송하지 않는다. 오류 교정 시험의 종료와 예측 원격 봉인, 주 판정과 별도 검산, 정정 복원까지 마친 뒤에만 시작한다. GPU가 비면 본 시험 R9752가 우선이다. 기존 서버가 GPU를 사용 중이고 다른 연구가 없을 때만 아래 CPU 명령을 한 번 실행한다.
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/boundwrite-f154c418f"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../mistake-db514a2a1/eval
+test -s "$prior/out/mistake.json"
+test -s "$prior/out/mistake.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 112
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_boundwrite_run.py" "$PWD/../checkpoint" "$PWD/out" ea39483685d58c90d963d3bad7c314a4a46c26e4fb4702d6b6d3f994f1d71c31 > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+#### 3. 출처별 측정과 복원 검산
+
+프로세스 종료와 잠금 해제, 워밍업 한 건과 `batch-*.npz` 136개를 확인한다. GB10의 `out/boundwrite.json`과 `out/boundwrite.npz`를 함께 로컬의 `$bw`로 회수한다. 두 파일의 해시를 원격과 대조하고 등록·입력·가중치 정보와 출력 원본 해시가 맞는지 확인한다. 연구 브랜치에 원본 두 개를 함께 올려 원격 반영을 확인한 뒤에만 아래 명령을 실행한다.
+
+```sh
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+bw_sha256=$(shasum -a 256 "$bw/boundwrite.json" | cut -d " " -f 1)
+python ${d}_boundwrite_score.py score "$bw" "$bw_sha256" > "$bw/scores.json"
+python ${d}_boundwrite_score.py verify "$bw" "$bw_sha256" > "$bw/check.json"
+s=research/results/rtm-dory2-sentinel-ce0b7ded4
+sc=734003c780adbfe284acd035cda0cbeee14ce8e6f3faac4517eb9ce078746c7f
+python ${d}_sentinelscore.py score "$s" "$sc" "$bw" "$bw_sha256" > "$s/boundwrite-scores.json"
+python ${d}_sentinelscore.py verify "$s" "$sc" "$bw" "$bw_sha256" > "$s/boundwrite-check.json"
+python ${d}_swap.py "$bw" "$bw_sha256" > "$bw/swap.json"
+python ${d}_revert.py "$bw" "$bw_sha256" > "$bw/revert.json"
+```
+
+방향별 코사인 유사도는 원래 쓰기와 대조 쓰기가 모두 0인 경우 1로 정의한다. 방향 대조의 최대 노름 차이가 10⁻⁵보다 크면 중단한다. 12와 13·14의 답 차이는 해당 쓰기 방향에 대한 민감도다. 출처를 지목하는 문장과 원래 모델의 상태는 이 대조에서도 달라지지 않는다.

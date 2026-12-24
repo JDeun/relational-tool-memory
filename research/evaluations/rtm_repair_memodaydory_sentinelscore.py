@@ -32,6 +32,15 @@ def endpoints(folder, digest):
             np.arange(2) == flip[j, 0, None],
             constant[j, None] == 0,
         )
+    elif (folder / "boundwrite.json").is_file():
+        from rtm_repair_memodaydory_boundwrite_prepare import TEST
+        from rtm_repair_memodaydory_boundwrite_run import ARMS
+        from rtm_repair_memodaydory_boundwrite_score import report
+        from rtm_repair_memodaydory_mistake_prepare import targets
+
+        verified = report(folder, digest, True)
+        file = folder / "boundwrite.json"
+        yes, _, _ = targets(TEST)
     elif (folder / "mistake.json").is_file():
         from rtm_repair_memodaydory_mistake_prepare import TEST, targets
         from rtm_repair_memodaydory_mistake_run import ARMS
@@ -199,7 +208,9 @@ def report(folder, digest, panel, panel_sha, verify):
     }
     if not verify:
         return summary
-    stem = {7: "paired", 9: "focus", 13: "twostate", 14: "mistake"}[len(arms)]
+    stem = {7: "paired", 9: "focus", 13: "twostate", 14: "mistake", 17: "boundwrite"}[
+        len(arms)
+    ]
     saved = json.loads((folder / f"{stem}-scores.json").read_text())
     if saved != summary:
         raise ValueError("Changed scorecard")

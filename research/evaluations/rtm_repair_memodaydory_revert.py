@@ -62,6 +62,12 @@ def report(folder, digest):
         from rtm_repair_memodaydory_twostate_prepare import design
 
         candidate, layout, direct = 10, design()[1], (1, 2, 4, 5, 6, 8, 9, 11)
+    elif len(names) == 17:
+        from rtm_repair_memodaydory_boundwrite_prepare import TEST
+        from rtm_repair_memodaydory_boundwrite_run import DIRECT
+        from rtm_repair_memodaydory_mistake_prepare import design
+
+        candidate, layout, direct = 12, design(TEST)[1], DIRECT
     elif len(names) == 14:
         from rtm_repair_memodaydory_mistake_prepare import TEST, design
 
@@ -84,7 +90,7 @@ def report(folder, digest):
     return {
         "registration": REG,
         "source": digest,
-        "retrospective": len(names) != 14,
+        "retrospective": len(names) in (9, 13),
         "base": int(hits[0]),
         "bestDirect": names[k],
         "width": list(WIDTH),
