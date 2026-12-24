@@ -72,3 +72,70 @@ class Cube(unittest.TestCase):
                 (folder / f"{name}.json").write_text("{}")
             with self.assertRaisesRegex(ValueError, "primary"):
                 cube.physical(folder, "x", "y")
+
+    def test_archive_and_tampering(self):
+        import json
+        import shutil
+
+        with TemporaryDirectory() as d:
+            folder = Path(d)
+            for ext in ("json", "npz"):
+                shutil.copyfile(cube.ROOT / f"cube.{ext}", folder / f"cube.{ext}")
+            seal = "a3265cd1b8d1f187993e3a5f04be32c4a9ae154774ea9b98c12cae56742bfa66"
+            result = cube.grid(folder, seal)
+            self.assertEqual(result, json.loads((cube.ROOT / "grid.json").read_text()))
+            self.assertEqual(result["summary"]["uniqueSigns"], [1, 254, 1])
+            with self.assertRaises(ValueError):
+                cube.grid(folder, "invalid")
+            raw = folder / "cube.npz"
+            raw.write_bytes(raw.read_bytes() + b"0")
+            with self.assertRaises(ValueError):
+                cube.grid(folder, seal)
+
+    def test_stub_primary_replay_with_synthetic_masks(self):
+        import json
+        from types import SimpleNamespace
+
+        numeric = np.indices((8, 4))[0] < 4
+        conflict = np.indices((8, 4))[1] < 2
+        scores = np.zeros((22, 8, 4, 2))
+        scores[16, 0, 0, 0] = 1
+        fake = {
+            "rtm_repair_memodaydory_unit_score": SimpleNamespace(
+                report=lambda *_: {"seal": "test"}
+            ),
+            "rtm_repair_memodaydory_mistake_prepare": SimpleNamespace(
+                targets=lambda _: (np.ones((8, 4, 2), bool), conflict, None)
+            ),
+            "rtm_repair_memodaydory_unit_prepare": SimpleNamespace(TEST=0),
+        }
+        counts = [int(k == 16) for k in range(22)]
+        primary = {"hits": counts, "byType": [[k, 0] for k in counts]}
+        audit = {
+            **primary,
+            "seal": "test",
+            "quantities": {"hits": primary["byType"]},
+            "reproduced": True,
+        }
+        with TemporaryDirectory() as d, patch.dict("sys.modules", fake):
+            folder = Path(d)
+            for name, data in (
+                ("scores", primary),
+                ("check", audit),
+                ("detail", {"seal": "test"}),
+            ):
+                (folder / f"{name}.json").write_text(json.dumps(data))
+            grid_seal = cube.io.sha(cube.ROOT / "cube.json")
+            read = cube.io.load
+
+            def load(path, digest):
+                if path == folder / "unit.json":
+                    return {"numeric": numeric, "scores": scores}
+                return read(path, digest)
+
+            with patch.object(cube.io, "load", load):
+                report = cube.physical(folder, "test", grid_seal)
+                self.assertEqual(report["groups"]["numeric"]["uniqueSigns"], [1, 31, 0])
+                scores[16] = 0
+                with self.assertRaisesRegex(ArithmeticError, "primary counts"):
+                    cube.physical(folder, "test", grid_seal)
