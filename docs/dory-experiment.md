@@ -1453,3 +1453,33 @@ python "${d}_radius.py" verify "$mf" "$radius_sha256" > "$mf/radius-check.json"
 - 각 경로와 특징에서 기존 적합, 기존 적합 후 추론에서만 제한, 훈련 제약과 추론 제한을 모두 적용한 결과를 비교한다. 기존 RTM은 이미 추론에서 제한하므로 앞 두 값이 같다. 보류한 행의 추론에서는 필요하면 반지름 Rᵢ의 구에 투영한다. 훈련 제약은 볼록이고 계수의 제곱항으로 해가 유일하다. 훈련 제약을 두는 것과 제한 밖의 모든 출력을 투영한 뒤 비선형 목적함수를 직접 최적화하는 것은 다르다.
 - 학습에서는 제곱 힌지와 구 제약을 각각 분리한 ADMM을 사용한다. 합성 문제에서 해를 확인하고 원문제의 가능해와 쌍대 하한을 독립적으로 검산한다. 훈련에 속한 56행의 이중 계수와 보류 이동량·예측을 연구 브랜치에 원격 봉인한 뒤에만 집계한다. 수치 검산을 통과하지 못한 경우 정확도 비교를 유보한다.
 - 주 후보는 r을 포함해 제약을 두고 학습한 RTM이다. 기존 r 포함 RTM보다 정답이 두 개 이상 늘고, 상충·불변 각각에서 감소가 없고, 평균 부족분 제곱이 줄고, r을 제거해 제약을 두고 학습한 RTM과 단독을 각각 넘어야 후속 실측 후보로 둔다. 전체 직접 대조보다도 더 맞히는지는 별도로 기록한다. 단독의 정답을 잃거나 오류를 고친 수와 추론에서 제한에 걸린 행 수도 공개한다. 훈련 자료의 재분할 결과로 새 시험의 정답률, 처리 시간, 메모리를 추정하지 않는다.
+
+### 쓰기 한도를 둔 해의 검산과 재현
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/fee7451801db5dd138948c2e4e64e32e3814ec02) · [최적화](../research/evaluations/rtm_repair_memodaydory_budgetfit.py) · [훈련과 평가](../research/evaluations/rtm_repair_memodaydory_budget.py) · [쌍대 하한](../research/evaluations/rtm_repair_memodaydory_budgetcert.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_budgetcheck.py) · [해석해 시험](../tests/test_repair_memodaydory_budget.py) · [보류와 변조 시험](../tests/test_repair_memodaydory_budget_pipeline.py)
+
+aᵢ = yᵢgᵢ, tᵢ = 2 − yᵢbᵢ, λ = 0.1로 쓴다. 계수를 W = FᵀC 형태로 저장한다. 학습 행의 특징만으로 C를 결정한다. 훈련 행에서 v = FW를 복제해 한쪽에는 제곱 힌지 근접 연산을, 다른 쪽에는 구로의 투영을 적용한다. 같은 F에 두 제약을 모두 걸고 이중 변수를 별도로 갱신한다. ADMM 벌점은 4이며 8회마다 제약과 정상 조건의 잔차를 확인한다. 반복 40,000회까지 수렴하지 않으면 중단한다. 마지막에 행별 한도를 지키도록 필요하면 계수 전체에 같은 축소율을 적용한다.
+
+임의의 음이 아닌 α와 행별 벡터 B에 대해 다음 값은 최적 목적함수의 하한이다.
+
+```text
+Wd = Fᵀ(diag(α) A − B) / λ
+D  = tᵀα − ‖α‖²/2 − Σᵢ Rᵢ ‖Bᵢ‖ − λ ‖Wd‖²/2
+```
+
+양의 부족분 제곱의 절반을 α ≥ 0에서의 최대값으로 바꾸고, 반지름 Rᵢ인 구에서 Bᵢ와의 내적은 Rᵢ ‖Bᵢ‖ 이하임을 사용한 뒤 W에 대해 최소화하면 얻는다. 별도 구현에서 실현 가능한 계수의 목적함수와 이 하한 사이의 차이 G를 정상 조건 및 상보성 항들의 합과 대조한다. 한도 위반이 10⁻¹⁰을 초과하거나 G가 목적함수와 1 중 큰 값의 10⁻⁸을 초과하면 중단한다. 강볼록성으로 계수 오차는 √(2G/λ) 이하이고 추론의 구 투영은 거리를 늘리지 않는다. 이 오차와 보류 특징 및 기울기의 노름을 곱해 답 부호의 수치적 불확실성을 확인한다. 계산은 배정밀도이며 비선형 모델과의 차이는 이 한계에 포함하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+python -m unittest test_repair_memodaydory_budget test_repair_memodaydory_budget_pipeline
+# train, cross, radius 원본이 있고 budget 결과가 없는 폴더에서 실행한다.
+python "${d}_budget.py" freeze "$mf"
+# budget.json과 budget.npz를 함께 원격에 고정한 뒤에 실행한다.
+budget_sha256=$(shasum -a 256 "$mf/budget.json" | cut -d " " -f 1)
+python "${d}_budget.py" verify "$mf" "$budget_sha256" > "$mf/budget-check.json"
+```
+
+**수치 계산 중단 기록**. 첫 실행은 ADMM 벌점 0.5에서 두 번째 분할의 r 제거 직접 X가 40,000회에 도달해 예측 파일을 쓰기 전에 중단됐다. 구 제약에 해당하는 복제 변수의 최대 잔차 1.39×10⁻⁸이 내부 정지 허용값 9.50×10⁻¹¹보다 컸다. 훈련 행의 수렴 여부만 확인해 벌점을 4로 조정했다. 정규화 계수 λ, 실제 쓰기 한도, 목적함수, 허용 오차, 분할과 평가 기준은 그대로다. 같은 소스에서 `rho = 0.5`로 두면 최초 시도를 재현할 수 있다.
