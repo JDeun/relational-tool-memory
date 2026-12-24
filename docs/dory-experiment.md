@@ -1391,3 +1391,53 @@ python "${d}_revert.py" "$mf" "$mistake_sha256" > "$mf/revert.json"
 - 훈련 64행과 상황 하나씩을 제외한 여덟 분할만 사용한다. 답 직전 상태의 노름을 h, 점수 기울기를 g, 훈련 기울기 상위 네 방향의 직교 투영을 P라 한다. 1차 점수에서 5% 쓰기로 움직일 수 있는 최대 절댓값은 0.05 h ‖Pg‖이다. 3072개 방향을 모두 허용하면 0.05 h ‖g‖이다. 코시·슈바르츠 부등식으로 상한을 얻고 투영한 기울기 방향으로 이동해 등호를 확인한다.
 - 각 문항에서 양·음 양방향의 최대 이동량만 계산해 원격에 고정한다. 정답 결합 후 단독의 오류 중 최대 복구 수, 상충과 불변의 구분, 전체 최대 정답 수, 목표 점수까지 도달 가능한 수를 낸다. 양성 판정은 점수가 0보다 클 때뿐이다. 기저를 별도로 구해 수치 검산하고 기존 보류 예측이 이 상한을 벗어나지 않는지 점검한다.
 - 이 진단은 정답을 안다고 가정한 낙관적 한계다. 실제 내부 쓰기에는 비선형 효과가 있다. 5% 제한을 늘리거나 시험 정답을 활용하지 않는다.
+
+## 오류 교정 훈련과 내부 쓰기의 한계
+
+### 64행에서 계수 고정과 후속 실측 시작
+
+[실행 순서](#오류-교정-실측의-재현-순서) · [훈련 봉인](https://github.com/JDeun/relational-tool-memory/commit/e2c02e617da43ff0f7a7dda133a2f06882bb719f) · [훈련 특징](../research/results/rtm-dory2-cpu-mistake-db514a2a1/train.npz) · [측정 조건](../research/results/rtm-dory2-cpu-mistake-db514a2a1/train.json) · [고정한 계수](https://github.com/JDeun/relational-tool-memory/commit/2523758d3f0cde31afe3e454713fed718ba13ee0) · [계수 검산](../research/results/rtm-dory2-cpu-mistake-db514a2a1/fit.json)
+
+2026-12-24 19:07 KST에 16개 훈련 배치와 종료를 확인했다. `out/train.json`의 SHA-256은 `99f93d08be65ad2f120e49e1833ebc194eedac89bb6bb390c0a78e57b91966d7`이다. 원본 봉인 후 계수를 고정하고 검산 출력이 일치함을 확인했다. 기울기 계산은 합계 549.14초, 전체 피크 RSS 32,867.8MiB, 추가 피크 16,299.1MiB였다.
+
+훈련 64건에서 단독은 44건을 맞혔다. 정답 쪽 점수 차이가 2 이상인 것은 26건이었다. 학습에 사용한 문항에서 직접 X와 Z는 두 손실 모두 62건, 내부 쓰기의 1차 근사는 기존 릿지 52건과 제곱 힌지 48건이었다. 두 RTM 모두 64건 전부에서 쓰기 크기가 상한에 걸렸다. 제한 전 평균 노름은 각각 1.533과 1.893이었다. 이 수치는 새 문항의 정확도와 구분한다.
+
+19:08 KST에 다른 서버가 GPU를 사용하는 것을 확인한 뒤 GB10의 `mistake-db514a2a1/eval`에서 14개 경로 CPU 실측을 한 번 시작했다. 전송한 코드 묶음의 해시는 `2bedfb74503fa3b7c17e1884c50a8493cf8201b62f81e72da4f3c094954ba0bd`, 계수의 해시는 `cf66916ca18f64298945f37ba0417218bdae93ba27481b6a1f8a4ad677e4d227`이다. 워밍업과 첫 측정을 확인했다. 이 시점에 예측을 열지 않았다. 112건 완료 후 원격에 봉인하고 주 채점·검산, [정정 복원](#검사-항목-실험-재현), [출처 변경](#출처별-답과-정정의-독립-검산), [단독 복귀 상한](#단독으로-돌아가는-선택의-상한) 순서로 확인한다.
+
+### 훈련에서 한 상황씩 제외했을 때의 관계 특징
+
+[재현 절차](#질문과-관계의-결합을-검산하는-순서) · [예측 봉인](https://github.com/JDeun/relational-tool-memory/commit/e46e8ebb5675fd2046faf5d9e768b8a7a4def37e) · [보류 예측](../research/results/rtm-dory2-cpu-mistake-db514a2a1/cross.npz) · [집계](../research/results/rtm-dory2-cpu-mistake-db514a2a1/cross-scores.json) · [검산](../research/results/rtm-dory2-cpu-mistake-db514a2a1/cross-check.json)
+
+각 칸의 값은 기준 → 질문과 관계의 결합 → 명시적 관계 특징 없이 재학습한 순서다. RTM은 쓰기 상한을 적용한 기울기 근사다.
+
+| 경로 | 정답 /64 | 상충 /32 | 불변 /32 | 상충 양쪽 정답 /16 | 단독 오류 교정 | 단독 정답 손실 | 부족분 제곱 평균 |
+|---|---|---|---|---|---|---|---|
+| 직접 X | 42 → 43 → 49 | 19 → 20 → 24 | 23 → 23 → 25 | 5 → 5 → 8 | 11 → 12 → 15 | 13 → 13 → 10 | 3.554 → 3.331 → 2.719 |
+| 직접 Z | 39 → 39 → 49 | 17 → 17 → 22 | 22 → 22 → 27 | 5 → 5 → 6 | 6 → 6 → 12 | 11 → 11 → 7 | 3.851 → 3.593 → 2.639 |
+| 내부 RTM 근사 | 43 → 44 → 47 | 19 → 20 → 21 | 24 → 24 → 26 | 5 → 6 → 7 | 1 → 2 → 5 | 2 → 2 → 2 | 3.588 → 3.526 → 2.910 |
+
+결합 RTM의 개선은 한 건이었고 단독과 동률이었다. 명시적 관계 특징을 뺀 뒤 다시 학습한 대조가 세 경로 모두에서 더 많이 맞혔다. 등록한 결합 후보는 후속 실측 기준을 충족하지 못했다. 재학습한 대조에도 두 보고서와 지목한 출처의 정보는 남아 있다. 이를 관계 정보 전체가 불필요하다는 결론으로 확대할 수 없다. 72개 학습 문제에서 독립 검산과의 점수 차이는 최대 1.0×10⁻¹³ 이내, 정상 조건 잔차는 최대 6.8×10⁻¹⁴ 이내였다.
+
+### 쓰기 크기를 유지하고 방향만 더 늘릴 때
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/83688c31fc55d983ac0ba5cdabfe36edcd99e8dc) · [계산](../research/evaluations/rtm_repair_memodaydory_radius.py) · [경계값 시험](../tests/test_repair_memodaydory_radius.py) · [이동량 봉인](https://github.com/JDeun/relational-tool-memory/commit/86987a22c6011e2fd034e6a933b51e56870d3990) · [원본](../research/results/rtm-dory2-cpu-mistake-db514a2a1/radius.npz) · [결과와 검산](../research/results/rtm-dory2-cpu-mistake-db514a2a1/radius-check.json)
+
+| 허용한 방향 | 최대 이동량의 최소 / 중앙 / 최대 | 교정 가능한 상충 / 불변 오류 | 최대 정답 /64 | 정답 쪽 2점 이상 가능 /64 |
+|---|---|---|---:|---:|
+| 훈련 상위 네 방향 | 0.822 / 1.340 / 1.943 | 7 / 5 | 56 | 37 |
+| 전체 3072차원 | 1.109 / 1.651 / 2.763 | 7 / 5 | 56 | 39 |
+
+단독 오류 20개 중 12개만 1차 근사에서 방향을 완벽하게 고르면 고칠 수 있었다. 나머지 8개는 같은 5% 쓰기 한도에서 전체 방향을 허용해도 정답 경계를 넘을 수 없었다. 반면 네 방향에서도 최대 56건과 실제 보류 근사 43∼47건 사이에 차이가 있다. 방향의 수를 늘리기 전에 **학습 때부터 실제 쓰기 제한에 맞춰 방향을 고를 수 있는지** 확인할 이유다. 한 행마다 정답에 유리한 방향을 따로 주는 낙관적인 계산이며 실제 Dory의 비선형 추론에는 이 상한이 보장되지 않는다. 특잇값 분해와 별도 고윳값 분해·직교화로 구한 이동량 차이는 최대 1.4×10⁻¹⁴ 이내였다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+python -m unittest test_repair_memodaydory_radius
+# 등록된 훈련 원본이 있고 radius 결과가 없는 폴더에서 실행한다.
+python "${d}_radius.py" freeze "$mf"
+# radius.json 및 radius.npz 원격 봉인과 위 cross 예측의 봉인을 확인한 뒤 실행한다.
+radius_sha256=$(shasum -a 256 "$mf/radius.json" | cut -d " " -f 1)
+python "${d}_radius.py" verify "$mf" "$radius_sha256" > "$mf/radius-check.json"
+```
