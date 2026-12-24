@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional bus and tram ticketing service."""
+
+ROWS = (
+    (
+        (
+            "Is a second bus ride free 35 minutes after I get off?",
+            "Do I have to tap my fare card when leaving the bus?",
+            "Bus transfers are free within 45 minutes of exit. Riders must tap out.",
+            "Bus transfers are free within 45 minutes of exit. Tapping out is optional.",
+            "Bus transfers are free only within 20 minutes of exit. Riders must tap out.",
+            "Bus transfers are free only within 20 minutes of exit. Tapping out is optional.",
+        ),
+        (
+            "버스에서 내리고 35분 뒤에 다른 버스를 타면 환승이 무료인가요?",
+            "버스에서 내릴 때 교통카드를 꼭 찍어야 하나요?",
+            "하차 후 45분 이내에는 버스 간 환승이 무료입니다. 내릴 때 카드를 반드시 찍어야 합니다.",
+            "하차 후 45분 이내에는 버스 간 환승이 무료입니다. 내릴 때 카드를 찍는 것은 선택 사항입니다.",
+            "하차 후 20분 이내에만 버스 간 환승이 무료입니다. 내릴 때 카드를 반드시 찍어야 합니다.",
+            "하차 후 20분 이내에만 버스 간 환승이 무료입니다. 내릴 때 카드를 찍는 것은 선택 사항입니다.",
+        ),
+    ),
+    (
+        (
+            "Can six people travel on one group tram ticket?",
+            "Can members of a tram group board at different stops?",
+            "Group members may board separately at different stops. A group ticket covers up to eight riders.",
+            "All group members must board at the same stop. A group ticket covers up to eight riders.",
+            "Group members may board separately at different stops. A group ticket covers up to five riders.",
+            "All group members must board at the same stop. A group ticket covers up to five riders.",
+        ),
+        (
+            "트램 단체 승차권 한 장으로 여섯 명이 탈 수 있나요?",
+            "트램 단체 승객이 서로 다른 정류장에서 타도 되나요?",
+            "일행은 각자 다른 정류장에서 승차해도 됩니다. 단체권 한 장으로 최대 여덟 명까지 이용할 수 있습니다.",
+            "일행은 모두 같은 정류장에서 승차해야 합니다. 단체권 한 장으로 최대 여덟 명까지 이용할 수 있습니다.",
+            "일행은 각자 다른 정류장에서 승차해도 됩니다. 단체권 한 장으로 최대 다섯 명까지 이용할 수 있습니다.",
+            "일행은 모두 같은 정류장에서 승차해야 합니다. 단체권 한 장으로 최대 다섯 명까지 이용할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Will my commuter pass work on Saturdays?",
+            "Does the commuter pass cover express buses?",
+            "The pass is valid every day of the week. It covers local and express buses.",
+            "The pass is valid every day of the week. It covers local buses only.",
+            "The pass is valid Monday through Friday only. It covers local and express buses.",
+            "The pass is valid Monday through Friday only. It covers local buses only.",
+        ),
+        (
+            "토요일에도 통근 정기권을 쓸 수 있나요?",
+            "통근 정기권으로 급행버스를 탈 수 있나요?",
+            "정기권은 요일에 관계없이 유효합니다. 일반버스와 급행버스 모두 이용할 수 있습니다.",
+            "정기권은 요일에 관계없이 유효합니다. 일반버스만 이용할 수 있습니다.",
+            "정기권은 월요일부터 금요일까지만 유효합니다. 일반버스와 급행버스 모두 이용할 수 있습니다.",
+            "정기권은 월요일부터 금요일까지만 유효합니다. 일반버스만 이용할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I cancel my airport coach ticket two hours before departure?",
+            "Does the airport coach fare include two suitcases?",
+            "The fare includes two suitcases per person. Cancellations close one hour before departure.",
+            "The fare includes just one suitcase per person. Cancellations close one hour before departure.",
+            "The fare includes two suitcases per person. Cancellations close three hours before departure.",
+            "The fare includes just one suitcase per person. Cancellations close three hours before departure.",
+        ),
+        (
+            "공항버스 출발 두 시간 전에 표를 취소할 수 있나요?",
+            "공항버스 요금에 여행 가방 두 개의 운송비가 포함되나요?",
+            "운임에는 한 사람당 여행 가방 두 개가 포함됩니다. 취소는 출발 한 시간 전에 마감됩니다.",
+            "운임에는 한 사람당 여행 가방 한 개만 포함됩니다. 취소는 출발 한 시간 전에 마감됩니다.",
+            "운임에는 한 사람당 여행 가방 두 개가 포함됩니다. 취소는 출발 세 시간 전에 마감됩니다.",
+            "운임에는 한 사람당 여행 가방 한 개만 포함됩니다. 취소는 출발 세 시간 전에 마감됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can I apply for a student fare online?",
+            "Is a student ID enough to prove enrollment?",
+            "Students can apply on the ticketing website. A current student card alone proves enrollment.",
+            "Students can apply on the ticketing website. A separate enrollment certificate is required.",
+            "Students must apply in person at a counter. A current student card alone proves enrollment.",
+            "Students must apply in person at a counter. A separate enrollment certificate is required.",
+        ),
+        (
+            "학생 요금 적용을 온라인으로 신청할 수 있나요?",
+            "학생증만으로 재학 사실을 증명할 수 있나요?",
+            "학생 할인 신청은 예매 사이트에서도 받습니다. 유효한 학생증만 있으면 재학 사실을 인정합니다.",
+            "학생 할인 신청은 예매 사이트에서도 받습니다. 별도의 재학증명서가 필요합니다.",
+            "학생 할인 신청은 매표소에서 대면으로만 받습니다. 유효한 학생증만 있으면 재학 사실을 인정합니다.",
+            "학생 할인 신청은 매표소에서 대면으로만 받습니다. 별도의 재학증명서가 필요합니다.",
+        ),
+    ),
+    (
+        (
+            "May I pay cash for a night bus ticket on board?",
+            "Does a night bus ticket cost more after midnight?",
+            "A surcharge applies after midnight. Drivers take coins as well as cards.",
+            "The fare stays the same all night. Drivers take coins as well as cards.",
+            "A surcharge applies after midnight. Drivers accept card payments only.",
+            "The fare stays the same all night. Drivers accept card payments only.",
+        ),
+        (
+            "심야버스 안에서 현금으로 차비를 낼 수 있나요?",
+            "자정이 지나면 심야버스 요금이 더 비싸지나요?",
+            "밤 12시 이후에는 할증료가 붙습니다. 기사에게 카드나 동전으로 지불할 수 있습니다.",
+            "밤새 운임이 동일합니다. 기사에게 카드나 동전으로 지불할 수 있습니다.",
+            "밤 12시 이후에는 할증료가 붙습니다. 차내 결제는 카드로만 가능합니다.",
+            "밤새 운임이 동일합니다. 차내 결제는 카드로만 가능합니다.",
+        ),
+    ),
+    (
+        (
+            "Is a refund automatic when the operator cancels a tram?",
+            "Will my tram refund go back to the card I paid with?",
+            "Cancelled tram trips trigger refunds automatically. Refunds go to the original payment card.",
+            "Cancelled tram trips trigger refunds automatically. Refunds come as travel credit only.",
+            "Passengers must request a refund for a cancelled tram trip. Refunds go to the original payment card.",
+            "Passengers must request a refund for a cancelled tram trip. Refunds come as travel credit only.",
+        ),
+        (
+            "운영사가 트램 운행을 취소하면 자동으로 환불되나요?",
+            "트램 환불금은 제가 결제한 카드로 돌아오나요?",
+            "트램이 결행되면 자동으로 환불 절차가 시작됩니다. 처음 결제한 카드로 환불합니다.",
+            "트램이 결행되면 자동으로 환불 절차가 시작됩니다. 환불금은 승차 포인트로만 지급합니다.",
+            "트램 결행 시 승객이 직접 환불을 신청해야 합니다. 처음 결제한 카드로 환불합니다.",
+            "트램 결행 시 승객이 직접 환불을 신청해야 합니다. 환불금은 승차 포인트로만 지급합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I activate a visitor ticket ten days after purchase?",
+            "Once active, will my visitor ticket last 36 hours?",
+            "The ticket runs for 48 hours from activation. First use must be within 14 days of purchase.",
+            "The ticket runs for 24 hours from activation. First use must be within 14 days of purchase.",
+            "The ticket runs for 48 hours from activation. First use must be within 7 days of purchase.",
+            "The ticket runs for 24 hours from activation. First use must be within 7 days of purchase.",
+        ),
+        (
+            "관광객용 승차권을 구입한 지 열흘 뒤에 개시할 수 있나요?",
+            "관광객용 승차권을 개시한 뒤 36시간 동안 쓸 수 있나요?",
+            "사용을 시작한 시점부터 48시간 동안 유효합니다. 구입 후 14일 안에 처음 사용해야 합니다.",
+            "사용을 시작한 시점부터 24시간 동안 유효합니다. 구입 후 14일 안에 처음 사용해야 합니다.",
+            "사용을 시작한 시점부터 48시간 동안 유효합니다. 구입 후 7일 안에 처음 사용해야 합니다.",
+            "사용을 시작한 시점부터 24시간 동안 유효합니다. 구입 후 7일 안에 처음 사용해야 합니다.",
+        ),
+    ),
+)
