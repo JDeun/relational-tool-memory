@@ -154,3 +154,34 @@ class CompactCost(unittest.TestCase):
         np.testing.assert_allclose(np.delete(gaps, 3, axis=1), 10)
         with self.assertRaises(ValueError):
             cost.timing_sensitivity(ns[:, :, :7])
+
+    def test_per_correct_excluding_each_batch(self):
+        ns = np.full((2, 4, 8), 1_000_000_000, np.int64)
+        ns[1, 3, 0] = 5_000_000_000
+        hits = np.ones((2, 4, 8), np.int64)
+        hits[1, 3, 1:] = 0
+        data = cost.removal_cost(ns, hits)["perCorrectExcludingBatch"]
+        self.assertEqual(data[1][3], [None] + [11.0] * 7)
+        self.assertEqual(data[0][3], [1.0] * 8)
+        json.dumps(data, allow_nan=False)
+        hits[0, 0, 0] = 9
+        with self.assertRaises(ValueError):
+            cost.removal_cost(ns, hits)
+
+    def test_replay_restoration_and_nonmeasured_controls(self):
+        from rtm_repair_memodaydory_compactreplay import compare
+
+        saved = np.zeros((5, 7, 3, 3, 2, 4, 2, 32), dtype=bool)
+        proposed = saved.copy()
+        proposed[1, 3, 0, 1, 1, 1, 0, 5] = True
+        with self.assertRaises(AssertionError):
+            compare(saved, proposed)
+        proposed[1, 3, 0, 1, 1, 3, 0, 5] = True
+        report = compare(saved, proposed)
+        self.assertEqual(report["changes"][1][3], 2)
+        self.assertEqual(report["affectedHistories"][1][3], 1)
+        proposed[1, 4] = True
+        with self.assertRaises(AssertionError):
+            compare(saved, proposed)
+        with self.assertRaises(ValueError):
+            compare(saved, proposed[:, :-1])

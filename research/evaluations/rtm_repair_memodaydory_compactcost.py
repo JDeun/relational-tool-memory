@@ -74,6 +74,27 @@ def timing_sensitivity(ns):
     }
 
 
+def removal_cost(ns, hits):
+    """Post-score sensitivity of seconds per correct answer to each whole batch."""
+    ns, hits = map(np.asarray, (ns, hits))
+    if (
+        ns.shape != (2, 4, 8)
+        or ns.shape != hits.shape
+        or (hits < 0).any()
+        or (hits > 8).any()
+    ):
+        raise ValueError("Expected eight aligned batches of eight inputs")
+    if ns.dtype != np.int64 or hits.dtype.kind not in "iu" or (ns <= 0).any():
+        raise ValueError("Invalid counters")
+    totals = np.array([[sum(map(int, r)) for r in arm] for arm in ns], dtype=object)
+    elapsed = totals[..., None] - ns
+    retained = hits.sum(-1, keepdims=True) - hits
+    per = np.full(ns.shape, None, dtype=object)
+    valid = retained > 0
+    per[valid] = elapsed[valid] / (retained[valid] * 1e9)
+    return {"hitsByBatch": hits.tolist(), "perCorrectExcludingBatch": per.tolist()}
+
+
 def metrics(raw, previous):
     """Score the two new implementations directly, even if their signs differ."""
     scores, ns = raw["scores"], raw["ns"]
@@ -126,6 +147,7 @@ def metrics(raw, previous):
         "byType": split(right).tolist(),
         "seconds": [[t / 1e9 for t in row] for row in totals],
         "perCorrect": per_hit,
+        "postHocRemoval": removal_cost(ns, right.sum((-1, -2))),
         "corrected": count(gain).tolist(),
         "harmed": count(loss).tolist(),
         "correctedByType": split(gain).tolist(),
@@ -180,7 +202,8 @@ def report(folder, digest, prior, prior_sha):
             "and harmed compare compact to remeasured standard by arm. "
             "VsPrior compares each implementation with the prior paired run. "
             "Ratio is standard / compact wall time by arm and batch. Wins count "
-            "strictly faster compact batches out of eight. Ties are separate."
+            "strictly faster compact batches out of eight. Ties are separate. "
+            "Post hoc removal reports hits per batch and seconds per correct excluding each batch, with null for zero hits."
         ),
         "diagnostic": (
             "Exploratory only. Per arm, p is the inclusive two-sided tail of "
