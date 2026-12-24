@@ -1771,3 +1771,36 @@ python "${d}_replicate.py" "$mf" "$mistake_sha256" --second "$bw" "$bw_sha256" >
 - 같은 질문·언어에 대해 지목한 출처만 다른 이동 벡터를 A, B라 한다. 각 행의 원래 크기를 고정하고 방향을 (1) 자기 방향, (2) 두 벡터의 산술평균 방향, (3) 상대 출처의 방향으로 바꾼다. 대체 방향이 0이고 원래 이동이 0이 아니면 중단한다. 별도 대조로 (4) 평균 크기와 자기 방향, (5) 상대 크기와 자기 방향을 사용한다. (4)와 (5)는 행별 허용량 5%를 다시 적용한다. 허용량을 넘는 방향 변경은 인정하지 않는다.
 - r을 빼고 재학습한 경로가 주 비교 대상이다. 원래 방향이 평균 및 상대 방향보다 각각 더 맞히고, 상충 질문의 양쪽을 모두 맞힌 쌍이 각각 더 많고 불변 질문 정답이 감소하지 않을 때에만 출처별 방향의 이득이 일관된 것으로 기록한다. 영어·한국어와 상황별 차이, 교정과 손실, 상충과 불변에서의 쌍별 응답 변화, 방향 유사도와 크기 차이를 함께 집계한다.
 - 방향과 크기가 서로 연동될 수 있으므로 교환 결과만으로 인과 기전을 단정하지 않는다. 보류 점수와 이동을 원격 봉인한 뒤에만 정답을 결합한다. 네 좌표 계산과 3,072차원으로 복원한 검산 결과를 대조한다. 실제 모델 내부를 통과시킨 결과는 별도 17경로에서 확인한다.
+
+### 보류한 상황에서 내부 쓰기의 방향과 크기를 바꾼 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/96eab87c4d52286cf826a18e5482080b34323a13) · [네 좌표의 계산](../research/evaluations/rtm_repair_memodaydory_orient.py) · [전체 차원의 독립 검산](../research/evaluations/rtm_repair_memodaydory_orientcheck.py) · [이동 시험](../tests/test_repair_memodaydory_orient.py) · [판정 시험](../tests/test_repair_memodaydory_orient_score.py) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/60d5465e58f0bb2c9e7d083afe9a5018edfe5e0e) · [원본](../research/results/rtm-dory2-cpu-mistake-db514a2a1/orient.npz) · [집계와 검산](../research/results/rtm-dory2-cpu-mistake-db514a2a1/orient-check.json)
+
+**출처마다 다른 방향을 선택한 효과를 확인하지 못했다.** r을 빼고 훈련한 내부 쓰기의 다섯 경우는 64개 입력 모두에서 동일한 이진 답을 냈다. 지목한 출처 자체는 계속 본체에 입력했다. 아래는 훈련 내부에서 한 상황씩 제외한 1차 근사다.
+
+| r | 원래 방향과 크기 | 평균 방향 | 상대 방향 | 평균 크기 | 상대 크기 |
+|---|---:|---:|---:|---:|---:|
+| 포함, 정답 /64 | 43 | 44 | 46 | 44 | 45 |
+| 포함, 상충 양쪽 정답 /16 | 5 | 5 | 6 | 6 | 7 |
+| 포함, 불변 정답 /32 | 24 | 25 | 25 | 24 | 24 |
+| 제거, 정답 /64 | 50 | 50 | 50 | 50 | 50 |
+| 제거, 상충 양쪽 정답 /16 | 7 | 7 | 7 | 7 | 7 |
+| 제거, 불변 정답 /32 | 27 | 27 | 27 | 27 | 27 |
+
+- r을 제거했을 때 두 출처 쓰기의 코사인 유사도 평균은 상충 질문 0.999923, 불변 질문 0.999939였다. 크기 차이의 절댓값 평균도 각각 0.00774, 0.00624였다. 상대 방향으로 바꿔도 점수 변화의 절댓값은 최대 0.01634에 그쳤다. 두 출처에서 시작부터 비슷한 쓰기를 바꾼 셈이다.
+- r을 포함했을 때 코사인 유사도는 각각 0.822, 0.818이었다. 상대 방향을 사용하면 원래 방향보다 세 건을 더 맞혔다. 같은 언어와 질문의 두 보고서 사이에서 방향이 달랐다는 사실만으로 그 방향이 유용했다고 말할 수 없다.
+- 3,072차원으로 복원한 검산에서 최대 점수 차이는 2.67×10⁻¹⁵ 이내였고 최대 이동 노름 차이는 3.34×10⁻¹⁶ 이내였다. 이 대조는 같은 질문에서 지목한 출처만 바꿨다. 다른 질문이나 상황에 같은 쓰기를 적용해도 되는지는 별도로 판단해야 한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+python -m unittest test_repair_memodaydory_orient test_repair_memodaydory_orient_score
+temp=$(mktemp -d)
+cp "$mf"/{train,budget,response}.{json,npz} "$temp/"
+python "${d}_orient.py" freeze "$temp"
+# 두 원본을 원격에 고정한 뒤에만 실행한다.
+orient_sha256=$(shasum -a 256 "$temp/orient.json" | cut -d " " -f 1)
+python "${d}_orient.py" verify "$temp" "$orient_sha256" > "$temp/orient-check.json"
+```
