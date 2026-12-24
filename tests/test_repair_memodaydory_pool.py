@@ -90,3 +90,69 @@ class Pool(unittest.TestCase):
                 (root / name).write_text("{}")
             with self.assertRaisesRegex(ValueError, "independently"):
                 pool.physical(root, "x", "y")
+
+    def test_verify_synthetic_archive(self):
+        import shutil
+
+        with TemporaryDirectory() as d:
+            folder = Path(d)
+            for name in ("pool.npz", "pool.json"):
+                shutil.copyfile(pool.ROOT / name, folder / name)
+            digest = "e717354347b501fb982bb9ab008d372e038bfbd67b13052bdba35aac5bb25e02"
+            self.assertEqual(
+                pool.grid(folder, digest),
+                json.loads((pool.ROOT / "grid.json").read_text()),
+            )
+            with self.assertRaises(ValueError):
+                pool.grid(folder, "no")
+            path = folder / "pool.npz"
+            path.write_bytes(path.read_bytes() + b"x")
+            with self.assertRaises(ValueError):
+                pool.grid(folder, digest)
+
+    def test_mock_measured_flow(self):
+        from types import SimpleNamespace
+
+        x, shared, truth = fixture()
+        detail = {"seal": "fake"}
+        modules = {
+            "rtm_repair_memodaydory_equal_score": SimpleNamespace(
+                report=lambda *args: detail
+            ),
+            "rtm_repair_memodaydory_equal_prepare": SimpleNamespace(TEST=0),
+            "rtm_repair_memodaydory_mistake_prepare": SimpleNamespace(
+                targets=lambda _: (truth, None, None)
+            ),
+        }
+
+        def load(path, key):
+            if path.name == "equal.json":
+                return {"shared": shared, "scores": x}
+            return original(path, key)
+
+        original = pool.io.load
+        digest = "e717354347b501fb982bb9ab008d372e038bfbd67b13052bdba35aac5bb25e02"
+        check = {
+            "seal": "fake",
+            "reproduced": True,
+            "hits": ((x > 0) == truth).sum((1, 2, 3)).tolist(),
+            "quantities": {
+                "hits": ((x[:, shared] > 0) == truth[shared])
+                .sum((1, 2))
+                .reshape(-1, 1)
+                .tolist()
+            },
+        }
+        with (
+            TemporaryDirectory() as d,
+            patch.dict("sys.modules", modules),
+            patch.object(pool.io, "load", load),
+        ):
+            folder = Path(d)
+            (folder / "detail.json").write_text(json.dumps(detail))
+            (folder / "check.json").write_text(json.dumps(check))
+            self.assertTrue(pool.physical(folder, "fake", digest)["verified"])
+            check["hits"][18] += 1
+            (folder / "check.json").write_text(json.dumps(check))
+            with self.assertRaisesRegex(ArithmeticError, "counts"):
+                pool.physical(folder, "fake", digest)
