@@ -343,3 +343,29 @@ python "${d}_paircheck.py" "$out" "$sealed_json_sha256" > "$out/check.json"
 2. 주 지표는 절반 복제에서 오염 시점의 32건당 평균 정답 수다. 강화 RTM에서 제안 규칙과 고정 강화의 차이를 주 비교로 정한다. 단일 선택과의 차이도 별도로 공개한다. 두 대조 모두 차이가 양수이고 이력 쌍 512개를 복원 추출한 4,096회 대응 구간(976105)의 95% 하한이 양수이며 다른 복제율에서도 평균이 낮아지지 않아야 후보로 남긴다. 모든 복제율에서 불변 16건의 순손실은 평균 0.25건 이하여야 한다. 상충과 불변에서 각각 고친 건수와 잃은 건수를 제시한다.
 3. 같은 제안 규칙에서 강화 RTM과 다른 여섯 경로의 차이를 고정해 비교한다. 여섯 비교 모두 위 기준을 통과해야 내부 방식의 우위 후보로 남긴다. 각 재표집에서 여섯 격차의 최솟값도 기록한다. 정상과 수리 후, 오염과 철회 후의 관측·예측은 정확히 일치해야 한다.
 4. 세계와 대응 방향을 표본 수에 더하지 않는다. 95% 구간은 정해진 여덟 상황에서 이력 변동만 반영한다. 새 문장이나 실제 사용자에 관한 모집단 검증으로 확대하지 않는다.
+
+### 실행 상태와 봉인 절차
+
+[추가 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/010b434ff3a2651c9d6ed51d8ce93e9d345b16d9) · [SQL 실행 및 예측 코드](../research/evaluations/rtm_repair_memodaydory_modulate.py) · [조회 메타데이터](../research/results/rtm-dory2-cpu-modulation-010b434ff/measure.json) · [조회 원본](../research/results/rtm-dory2-cpu-modulation-010b434ff/measure.npz) · [채점](../research/evaluations/rtm_repair_memodaydory_modscore.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_modcheck.py)
+
+GB10의 물리 측정과 병행해 맥에서 새 SQLite 조회 294,912건을 마쳤다. 조회 자료는 앞선 이력과 별개이며 64개 입력의 정답을 생성하는 함수는 예측 단계에서 호출하지 않는다. 재실행할 때는 새 출력 폴더에서 `python "${d}_modulate.py" capture "$empty_directory"`를 사용한다. 측정 시간은 실행마다 달라지므로 아래 해시는 보관된 자료에만 해당한다.
+
+GB10 측정이 끝나면 `pair.json`과 `pair.npz`를 회수해 처음으로 원격에 봉인한다. 두 파일을 담은 커밋이 원격 브랜치에 반영됐는지 확인하고, 저장한 JSON의 SHA-256을 `sealed_json_sha256`에 지정한 후 아래를 실행한다.
+
+```sh
+export PYTHONPATH=.:tests:research/evaluations:research/runtime
+d=research/evaluations/rtm_repair_memodaydory
+out=research/results/rtm-dory2-cpu-paired-179bbbb33
+mod=research/results/rtm-dory2-cpu-modulation-010b434ff
+measure=1d8903cd6ca44e6c5fa652e9357cd35ceafb3f8846a7bfcc177bd07bd860bb83
+python "${d}_modulate.py" freeze "$mod" "$measure" "$out" "$sealed_json_sha256"
+```
+
+이 단계는 두 출처 점수를 같은 질문으로 묶고 관측으로 정해진 49개 예측만 저장한다. `$mod/seal.json`과 `$mod/seal.npz`의 두 번째 원격 반영을 확인한 후에만 위 물리 시험의 채점·독립 검산과 아래 추가 분석을 실행한다. `mod_sha256`은 두 번째 봉인 JSON의 해시다.
+
+```sh
+python "${d}_modscore.py" "$mod" "$mod_sha256" "$out" > "$mod/scores.json"
+python "${d}_modaudit.py" "$mod" "$mod_sha256" "$out" > "$mod/check.json"
+```
+
+[합성 경계 검사](../tests/test_repair_memodaydory_modulate.py)와 [별도 난수의 전체 검산](../tests/test_repair_memodaydory_modaudit.py)으로 과거와 반대 방향의 대칭, p=0.5 동점, 방향 교체, 기준 구간과 예측 변조 검출을 확인한다. 실제 결과를 검산할 때는 [검산 실행 코드](../research/evaluations/rtm_repair_memodaydory_modaudit.py)가 SQLite 조작과 조회 결과, 두 출처를 선택한 방향, 49개 예측의 부호와 이력별 차이 구간을 대조한다.
