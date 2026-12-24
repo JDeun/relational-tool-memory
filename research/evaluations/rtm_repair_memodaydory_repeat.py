@@ -81,6 +81,31 @@ def costs(raw, by_batch, direct, candidate):
     return {"fixedDirect": direct, "p95Seconds": p95.tolist(), "perHitRatio": result}
 
 
+def differences(good, yes, layout, direct, candidate):
+    """Descriptive comparison only, separate from the registered tests."""
+    contrast = yes[..., 0] != yes[..., 1]
+    mask = np.stack([contrast, ~contrast])
+    language = np.stack([layout % 2 == 0, layout % 2 == 1])
+
+    def breakdown(x):
+        return [[int(x[lang & kind].sum()) for kind in mask] for lang in language]
+
+    a, b = good[direct], good[candidate]
+    fixed = int(a[~contrast].sum()) - int(b[~contrast].sum())
+    change = int(a[contrast].sum()) - int(b[contrast].sum())
+    return {
+        "order": "Rows EN/KO, columns conflict/invariant, best direct compared to candidate RTM",
+        "direct": breakdown(a),
+        "candidate": breakdown(b),
+        "corrected": breakdown(a & ~b),
+        "harmed": breakdown(~a & b),
+        "directMinusCandidateAtZeroOrAllSources": [
+            (fixed - change) / 2,
+            (fixed + change) / 2,
+        ],
+    }
+
+
 def panel(folder, digest, second):
     if second:
         from rtm_repair_memodaydory_twostate_prepare import design
@@ -123,6 +148,7 @@ def panel(folder, digest, second):
         "perContext": by_context.tolist(),
         "batchHits": by_batch.tolist(),
         "resource": resource,
+        "exploratory": differences(good, yes, layout, primary["bestDirect"], candidate),
     }
 
 
