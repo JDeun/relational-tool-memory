@@ -8,7 +8,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
-| [두 중간 판독의 부호를 쓰는 20개 경로](#부호에-따라-차이를-조절하는-20개-경로의-재현-순서) | 제약 RTM이 이전에 학습한 보정 뒤에도 두 지목에서 같은 답을 지지하면 차이를 줄인다. 같은 정보를 쓴 직접 계산과 비교한다. [부호 반전 분해의 합성 검산](#합성-점수에서-네-성분을-분해한-검산-결과)도 마쳤다. |
+| [두 중간 판독의 부호를 쓰는 20개 경로](#부호에-따라-차이를-조절하는-20개-경로의-재현-순서) | 제약 RTM이 이전에 학습한 보정 뒤에도 두 지목에서 같은 답을 지지하면 차이를 줄인다. 같은 정보를 쓴 직접 계산과 비교한다. [부호 반전 분해](#합성-점수에서-네-성분을-분해한-검산-결과)와 [실행 순서 민감도](#실행-순서-민감도의-합성-검산-결과)를 합성 자료로 검산했다. |
 | [두 상태 비교 16개 경로](#같은-질문의-두-상태를-비교한-16개-경로의-결과) | 단독 51/64, 주 후보 50, 제약 RTM과 직접 최고 52였다. 주 후보의 답은 모두 [점수 차이 증폭으로 재현 가능한 범위](#증폭만으로-재현할-수-있었던-답)에 있었다. |
 | [마지막 질의 14개 경로](#마지막-질의-14개-경로의-실측-결과) | 단독과 새 후보는 같은 53/64, 기존 RTM 56, 직접 최고 57이었다. [출처 지목의 효과](#지목-문장과-본문-개입을-분리한-결과)와 [기존 릿지 RTM의 192개 고정 비교](#세-묶음에서-반복한-고정-대조)를 확인했다. |
 | [반복층 보존 12개 경로의 결과](#반복층-기억-보존-12개-경로의-실제-결과) | 후보와 단독은 같은 54개를 맞혔고 최고 직접 계산은 53개였다. [출처 점수 보정](#출처-간-점수-차이를-반영한-보조-판정)에서 상충 두 개를 더 맞히고 불변 두 개를 잃었다. |
@@ -3332,3 +3332,35 @@ python ${dy}_parityaudit.py physical "$cc" "$agree_sha256" > "$cc/parity.json"
 - 각 식에 $m-1$을 곱한 상수항을 $C$, 배치별 기울기 항의 정수 계수를 $L_b$라 하면 가능한 구간은 $C\pm\delta W$다. 기울기를 공유하면 $W=|\sum L_b|$, 독립이면 $W=\sum|L_b|$다. $W>0$이면 동점에 처음 도달하는 경계는 $|C|/W$다. 경계가 1 이상이면 허용 구간에서 뒤집히지 않는다. $W=0$이면 원래 부호가 유지된다. 1%와 5%에서 가능한 부호도 기록한다.
 - 합성 검산은 세 경로, 두 배치에서 각 두 경로의 서로 다른 위치 6가지, 두 시간에 각각 1·2·3, 비교식 양의 정수 가중치에 각각 1·2·3을 사용한다. 전체 $6^2 \times 3^4 \times 3^2=26{,}244$건에서 직접 열거한 기울기 양 끝의 최솟값·최댓값과 대조한다. 별도로 여덟 배치와 큰 정수, 동률과 정확한 한도를 시험한다.
 - 실제 시간과 경로 순서는 원본의 원격 봉인과 세 단계의 검산, 앞서 등록한 부호 반전 분해를 모두 마친 다음에만 대조한다. 합성 시험에 실측 기록을 사용하지 않는다. 소요 시간만의 민감도이며 앞선 경로가 다음 경로에 남긴 영향, 시간의 비선형 변화, 배치 간 변화까지 보정하지 않는다.
+
+### 실행 순서 민감도의 합성 검산 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/37d6c158fb0e749567071bf66377c25214076a63) · [계수 원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/664bdf42b30722d65ad261e33320bccbe70fcb6e) · [정수 계산](../research/evaluations/rtm_repair_memodaydory_skew.py) · [부호 전수 검산](../research/evaluations/rtm_repair_memodaydory_skewcheck.py) · [재현 코드](../research/evaluations/rtm_repair_memodaydory_skewaudit.py) · [실행 정보](../research/results/rtm-dory2-skew-37d6c158f/linear.json) · [계수 원본](../research/results/rtm-dory2-skew-37d6c158f/linear.npz) · [검산 결과](../research/results/rtm-dory2-skew-37d6c158f/grid.json)
+
+합성 격자 26,244건 모두에서 정수식과 모든 기울기 방향을 열거한 결과가 일치했다. 두 기울기 모형의 구간 폭이 같은 경우는 13,122건이었다. 모든 배치의 기울기가 고정되면 영향이 완전히 상쇄되지만 서로 다른 기울기를 허용하면 상쇄되지 않는 경우는 2,110건이었다. 허용 범위에서 배치별 기울기를 달리할 때만 양쪽 부호가 가능한 경우는 7,954건이었다. 이 중 378건은 원래 동점이었고 7,576건은 처음에 차이가 있었다. 수치는 합성 격자의 구성에 따른 개수라 실제로 뒤집힐 확률을 뜻하지 않는다. 로컬 회귀 검사 516건과 R9749∼R9751도 통과했다.
+
+예를 들어 다섯 경로를 두 배치에서 실행하고 비교 대상 A와 B가 첫째와 마지막 자리를 서로 바꾼다고 하자. A가 두 번 모두 11초, B가 두 번 모두 10초라면 총시간 차이는 2초다. 두 배치 기울기가 같으면 차이가 변하지 않는다. 기울기를 달리하면 가능한 차이가 $2\pm42\delta$초가 된다. 양 끝을 각각 1%까지 바꿔도 A가 더 느리지만 5%에서는 −0.1∼4.1초가 가능하다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+sk=research/results/rtm-dory2-skew-37d6c158f
+python -m unittest test_repair_memodaydory_skew{,check,audit}
+temp=$(mktemp -d)
+python ${dy}_skewaudit.py capture "$temp"
+cmp "$temp/linear.json" "$sk/linear.json"
+cmp "$temp/linear.npz" "$sk/linear.npz"
+python ${dy}_skewaudit.py grid "$sk" 1eaff28eece81d1cd0816c8edbac4c55e57581d739ec594edb484be212ca47ed > "$temp/grid.json"
+cmp "$temp/grid.json" "$sk/grid.json"
+```
+
+#### 부호 반전 분해 뒤의 시간 검산
+
+[기존 검산과 부호 분해](#20개-경로의-주-검산을-마친-뒤-실행할-보조-분해)를 모두 마친 뒤 아래 명령을 실행한다. `touch`는 동점 경계의 분자와 분모이고 기울기 영향이 없으면 비어 있다. `at1pct`와 `at5pct`는 각각 구간 양 끝의 부호다. 두 값이 −1과 +1이면 해당 조정 범위 안에서 순서가 바뀔 수 있다. 한쪽 끝이 0이면 동점에 도달할 수 있다. 정답당 비용 한도에서는 위쪽 끝이 0이면 한도 이내다. 모든 비교는 후보 8에서 대조 경로를 빼는 방향이다.
+
+```sh
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-agree-3f9fbb85e
+agree_sha256=$(shasum -a 256 "$cc/agree.json" | cut -d " " -f 1)
+python ${dy}_skewaudit.py physical "$cc" "$agree_sha256" > "$cc/skew.json"
+```
