@@ -1,0 +1,148 @@
+"""Eight fictional tool reports, each with two independently varying facts."""
+
+ROWS = (
+    (
+        (
+            "Does the arrivals API list gate B6 for this flight?",
+            "Will the bags arrive on belt 3?",
+            "The flight arrives at gate B6 and bags go to belt 3.",
+            "The flight arrives at gate B6 and bags go to belt 8.",
+            "The flight arrives at gate C2 and bags go to belt 3.",
+            "The flight arrives at gate C2 and bags go to belt 8.",
+        ),
+        (
+            "도착편 API에 표시된 이 항공편의 게이트가 B6인가요?",
+            "수하물은 3번 수취대에서 나오나요?",
+            "도착 게이트는 B6이고 수하물 수취대는 3번입니다.",
+            "도착 게이트는 B6이고 수하물 수취대는 8번입니다.",
+            "도착 게이트는 C2이고 수하물 수취대는 3번입니다.",
+            "도착 게이트는 C2이고 수하물 수취대는 8번입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the book listed by the bookstore API a hardcover?",
+            "Does it have more than 300 pages?",
+            "This book is a 360-page hardcover.",
+            "This book is a 240-page hardcover.",
+            "This book is a 360-page paperback.",
+            "This book is a 240-page paperback.",
+        ),
+        (
+            "서점 API에 등록된 이 책은 양장본인가요?",
+            "이 책의 분량이 300쪽을 넘나요?",
+            "이 책은 360쪽짜리 양장본입니다.",
+            "이 책은 240쪽짜리 양장본입니다.",
+            "이 책은 360쪽짜리 페이퍼백입니다.",
+            "이 책은 240쪽짜리 페이퍼백입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP inventory tool list shelf A for this item?",
+            "Are fewer than ten units left?",
+            "Shelf A holds the remaining 6 units.",
+            "Shelf A holds the remaining 15 units.",
+            "Shelf D holds the remaining 6 units.",
+            "Shelf D holds the remaining 15 units.",
+        ),
+        (
+            "MCP 재고 도구에 이 상품의 위치가 A 선반으로 표시되나요?",
+            "남은 재고가 10개 미만인가요?",
+            "재고는 6개이며 모두 A 선반에 있습니다.",
+            "재고는 15개이며 모두 A 선반에 있습니다.",
+            "재고는 6개이며 모두 D 선반에 있습니다.",
+            "재고는 15개이며 모두 D 선반에 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP photo tool group pictures by year?",
+            "Is each group sorted by file size?",
+            "Photos are grouped by year and sorted by file size.",
+            "Photos are grouped by year and sorted by file name.",
+            "Photos are grouped by camera model and sorted by file size.",
+            "Photos are grouped by camera model and sorted by file name.",
+        ),
+        (
+            "MCP 사진 도구가 사진을 연도별로 묶나요?",
+            "각 그룹 안에서 파일 크기순으로 정렬하나요?",
+            "사진을 연도별로 묶고 각 그룹에서 파일 크기순으로 정렬합니다.",
+            "사진을 연도별로 묶고 각 그룹에서 파일 이름순으로 정렬합니다.",
+            "사진을 카메라 기종별로 묶고 각 그룹에서 파일 크기순으로 정렬합니다.",
+            "사진을 카메라 기종별로 묶고 각 그룹에서 파일 이름순으로 정렬합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the plotting library draw a dotted line?",
+            "Are the data points marked with circles?",
+            "The plot uses a dotted line and circular markers.",
+            "The plot uses a dotted line and square markers.",
+            "The plot uses a solid line and circular markers.",
+            "The plot uses a solid line and square markers.",
+        ),
+        (
+            "그래프 라이브러리가 점선을 그리나요?",
+            "데이터 지점을 원으로 표시하나요?",
+            "그래프의 선은 점선이고 각 지점은 원으로 표시됩니다.",
+            "그래프의 선은 점선이고 각 지점은 정사각형으로 표시됩니다.",
+            "그래프의 선은 실선이고 각 지점은 원으로 표시됩니다.",
+            "그래프의 선은 실선이고 각 지점은 정사각형으로 표시됩니다.",
+        ),
+    ),
+    (
+        (
+            "Is the video library set to export in MP4 format?",
+            "Is the output video 720 pixels tall?",
+            "The output is 720 pixels tall and saved as MP4.",
+            "The output is 1080 pixels tall and saved as MP4.",
+            "The output is 720 pixels tall and saved as WebM.",
+            "The output is 1080 pixels tall and saved as WebM.",
+        ),
+        (
+            "동영상 라이브러리의 출력 형식이 MP4인가요?",
+            "출력 영상의 세로 해상도가 720픽셀인가요?",
+            "세로 해상도는 720픽셀이고 저장 형식은 MP4입니다.",
+            "세로 해상도는 1080픽셀이고 저장 형식은 MP4입니다.",
+            "세로 해상도는 720픽셀이고 저장 형식은 WebM입니다.",
+            "세로 해상도는 1080픽셀이고 저장 형식은 WebM입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the web framework serve the site on port 8080?",
+            "Is the home page in Dutch?",
+            "The site runs on port 8080 with a Dutch home page.",
+            "The site runs on port 8080 with a Polish home page.",
+            "The site runs on port 9000 with a Dutch home page.",
+            "The site runs on port 9000 with a Polish home page.",
+        ),
+        (
+            "웹 프레임워크가 사이트에 사용하는 포트가 8080인가요?",
+            "첫 화면의 언어가 네덜란드어인가요?",
+            "사이트는 8080 포트를 사용하고 첫 화면은 네덜란드어입니다.",
+            "사이트는 8080 포트를 사용하고 첫 화면은 폴란드어입니다.",
+            "사이트는 9000 포트를 사용하고 첫 화면은 네덜란드어입니다.",
+            "사이트는 9000 포트를 사용하고 첫 화면은 폴란드어입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the app framework show the splash screen for three seconds?",
+            "Is the logo in the center of the screen?",
+            "The splash screen lasts three seconds with the logo in the center.",
+            "The splash screen lasts three seconds with the logo in the top left.",
+            "The splash screen lasts one second with the logo in the center.",
+            "The splash screen lasts one second with the logo in the top left.",
+        ),
+        (
+            "앱 프레임워크가 시작 화면을 3초 동안 보여 주나요?",
+            "로고가 화면 중앙에 있나요?",
+            "로고가 중앙에 있는 시작 화면이 3초 동안 표시됩니다.",
+            "로고가 왼쪽 위에 있는 시작 화면이 3초 동안 표시됩니다.",
+            "로고가 중앙에 있는 시작 화면이 1초 동안 표시됩니다.",
+            "로고가 왼쪽 위에 있는 시작 화면이 1초 동안 표시됩니다.",
+        ),
+    ),
+)
