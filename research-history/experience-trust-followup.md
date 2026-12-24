@@ -68175,3 +68175,143 @@ R9499에서 실제 충돌을 놓친 경우가 두 모델 모두 많았다. 새 �
 - R9536은 두 보고가 마침표·물음표·느낌표와 공백을 경계로 각각 정확히 두 문장이고 같은 위치에 한 문장만 같으면 그 부분을 공통 내용으로 정한다. 질문과 각 문장을 소문자로 바꾸고 유니코드 문자·숫자만 남긴 뒤 서로 다른 연속 두 글자 집합을 만든다. 바뀐 두 문장 중 질문과 겹치는 개수가 더 큰 쪽과 공통 문장의 겹치는 개수를 비교한다. 전자가 크면 기억 허용, 작으면 차단, 동률 또는 분해 불가면 원래 R9497 판별을 유지한다. 보고의 좌우와 문장 순서를 뒤집어도 결과가 같아야 한다. 문항 순번과 정답은 쓰지 않는다. 이전 R9482와 새 R9518의 단서를 동결한다.
 - R9537은 새 이력의 질문별 허용만 바꾼다. 순서는 보완된 17층 내부, 기존 17층 내부, 중립 x, 보완한 직접 x와 z, 일반 직접 x와 z, 보완한 최종 내부, 방향 반전, 과거 고정이다. R9538∼9539는 주 비교로 R9524의 독립 오류 동적 계획과 짝지은 재표집을 사용한다. 이전과 새 문항 256쌍씩의 관련성 판별 정확도도 확인한다. 어떤 보고가 참인지와 관계없이 두 보고가 서로 다른 정답을 낼 때만 관련성이 있다고 본다.
 - 보완한 판별이 두 문항 묶음에서 기존 정확도보다 높고 새 문항에서 70% 이상, 17층 내부 기존 판별 대비 평균 +8건 이상과 95% 하한 양수, 공유 오염에서 −1건 이상, 복원과 후크 정상일 때만 개선으로 본다. 고유 우위는 모든 대조에 같은 정답 차이 조건을 요구한다. 판별 정확도 향상을 예상하지만 직접 z 대비 우위는 어려울 것으로 본다. 판별 시간과 자유형 대화 적용성은 평가에서 제외한다.
+
+### R9518 연습실과 배송 서비스의 새 문항
+
+이전 여덟 문항 묶음과 완전히 같은 문장이 없음을 확인했다. 한·영 질문 64개, 보고 128개, 두 보고가 한 사실에서 다른 256쌍이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_data.py) · [실험 정보](../research/results/rtm-autoresearch-9518-prefix-repair-memodayearlygate-data.json) · [원본 배열](../research/results/rtm-autoresearch-9518-prefix-repair-memodayearlygate-data.npz)
+
+### R9519 새 이력과 실제 캐시 조회
+
+두 환경과 두 오염 방식에서 여덟 번씩 조회했다. 첫 실행은 출력 경로 인자 누락으로 조회 전에 멈췄으며 새 파일이 없음을 확인한 뒤 출력 폴더를 지정했다. 정상, 오염, 정정, 철회 단계의 실제 SQL 조회는 327,680회다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9519-prefix-repair-memodayearlygate-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9519-prefix-repair-memodayearlygate-measure.npz)
+
+### R9520 일곱 판독 경로의 순서
+
+별도 시간 시험에 사용할 첫 이력의 주소 32곳과 주소마다 일곱 경로의 실행 순서를 고정했다. 이력과 정답은 측정 장치에 전달하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_plan.py) · [실험 정보](../research/results/rtm-autoresearch-9520-prefix-repair-memodayearlygate-plan.json) · [원본 배열](../research/results/rtm-autoresearch-9520-prefix-repair-memodayearlygate-plan.npz)
+
+### R9521 Qwen의 내부 쓰기와 조기 종료
+
+17층과 최종층에서 이전·이후 상태를 얻고 별도로 224번 시간을 쟀다. CPU 모형 시험은 처음에 토큰 번호 대신 임베딩을 넣어 입력 검사에서 중단됐다. 토큰과 임베딩을 구분해 시험을 수정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9521-prefix-repair-memodayearlygate-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9521-prefix-repair-memodayearlygate-qwen.npz)
+
+### R9522 Gemma의 내부 쓰기와 조기 종료
+
+17층 잔차를 층별 추가 입력 전에 읽었다. 최종 경로와 조기 종료 경로의 신뢰도와 판독기 계수를 동일하게 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9522-prefix-repair-memodayearlygate-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9522-prefix-repair-memodayearlygate-gemma.npz)
+
+### R9523 신뢰도별 판정 봉인
+
+허용 판별 점수, 허용했을 때의 결정과 열 경로별 응답을 시험 정답과 결합하기 전에 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9523-prefix-repair-memodayearlygate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9523-prefix-repair-memodayearlygate-policy.npz)
+
+### R9524 정확도 유지와 무작위 허용 대조
+
+[조기 종료](../docs/early-gate.md)에서 동적 계획의 독립 오염 조건을 주 분석으로 정했다. 같은 언어별 허용 비율로 무작위 선택한 경우의 기댓값도 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_score.py) · [실험 정보](../research/results/rtm-autoresearch-9524-prefix-repair-memodayearlygate-score.json) · [원본 배열](../research/results/rtm-autoresearch-9524-prefix-repair-memodayearlygate-score.npz)
+
+### R9525 이동과 판독의 검산
+
+이력과 캐시 조회 내역을 다시 만들고 17층과 최종 상태에서 계산한 답, 무관 질문과 중립 상태, 두 축 재표집과 채택 판단을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9525-prefix-repair-memodayearlygate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9525-prefix-repair-memodayearlygate-verify.npz)
+
+### R9526 두 번의 최종 계산과 조기 종료 비용
+
+최종 경로의 두 순전파와 17층에서 답 위치만 계산한 후보를 모두 쟀다. 직접 z도 답 위치에서만 FFN을 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9526-prefix-repair-memodayearlygate-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9526-prefix-repair-memodayearlygate-cost.npz)
+
+### R9527 실제 점수와 시간의 검산
+
+일곱 경로마다 실측 점수와 고정 점수의 부호, 추가 및 전체 할당량, 시간과 처리량의 비율을 재검산했다. [실측 표](../docs/early-gate.md)를 참조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayearlygate_check.py) · [실험 정보](../research/results/rtm-autoresearch-9527-prefix-repair-memodayearlygate-check.json) · [원본 배열](../research/results/rtm-autoresearch-9527-prefix-repair-memodayearlygate-check.npz)
+
+### R9528 원장을 확인할 수 있는 새 이력
+
+첫 일곱 캐시 조회 후 한 번을 어디에 쓸지 비교했다. 각 정책과 정정·철회 단계의 실제 SQL 조회 총 131,072회를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradegate_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9528-prefix-repair-memodaygradegate-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9528-prefix-repair-memodaygradegate-measure.npz)
+
+### R9529 연속 관련성 가중치 적용
+
+기억을 사용할지 이진으로 고르는 판독과 연속 가중으로 섞는 판독을 비교했다. 17층 내부 이동과 직접 x·z가 같은 가중치를 쓴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradegate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9529-prefix-repair-memodaygradegate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9529-prefix-repair-memodaygradegate-policy.npz)
+
+### R9530 두 캐시에서 연속 판독 평가
+
+신뢰도와 판별기의 입력을 유지하고 판독값을 합치는 규칙만 바꿨다. R9524와 같은 문항과 이력의 짝을 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradegate_score.py) · [실험 정보](../research/results/rtm-autoresearch-9530-prefix-repair-memodaygradegate-score.json) · [원본 배열](../research/results/rtm-autoresearch-9530-prefix-repair-memodaygradegate-score.npz)
+
+### R9531 원장 확인이 답에 반영된 정도
+
+같은 문항에 새 이력을 적용하고 충돌한 곳부터 확인할 때와 여덟 곳의 캐시만 볼 때의 차이를 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradegate_transfer.py) · [실험 정보](../research/results/rtm-autoresearch-9531-prefix-repair-memodaygradegate-transfer.json) · [원본 배열](../research/results/rtm-autoresearch-9531-prefix-repair-memodaygradegate-transfer.npz)
+
+### R9532 이진과 연속 판독 검산
+
+두 SQL 절차의 응답별 질량과 선택을 확인했다. 열 방식의 답을 다시 구하고 두 종류의 비교 구간과 복원을 재계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradegate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9532-prefix-repair-memodaygradegate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9532-prefix-repair-memodaygradegate-verify.npz)
+
+### R9533 판별 가중치가 답을 바꾸는 모든 경계
+
+기본값과 두 경로의 점수 차이를 유리수로 취급했다. 영점과 영점 사이의 대표점을 정답과 결합하기 전에 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradecap_paths.py) · [실험 정보](../research/results/rtm-autoresearch-9533-prefix-repair-memodaygradecap-paths.json) · [원본 배열](../research/results/rtm-autoresearch-9533-prefix-repair-memodaygradecap-paths.npz)
+
+### R9534 판별 점수의 눈금 조정 상한
+
+정답을 보고 한 문턱, 단조 함수, 항목별 자유 가중치를 정해 17층 내부 이동과 직접 z의 정답 수 차이를 최대화했다. 실제 예측으로 사용할 수 없는 진단이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradecap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9534-prefix-repair-memodaygradecap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9534-prefix-repair-memodaygradecap-score.npz)
+
+### R9535 최적 가중치와 상한 검산
+
+각 부호 변화 직전과 직후의 정수 연산을 확인했다. 반대 방향에서 동적 계획을 다시 풀어 최적값과 이를 달성하는 해를 모두 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaygradecap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9535-prefix-repair-memodaygradecap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9535-prefix-repair-memodaygradecap-verify.npz)
+
+### R9536 질문과 바뀐 문장의 두 글자 단서
+
+문장 구조를 본 뒤 설계한 보조 진단이다. 바뀐 문장과 공통 문장 중 질문과 더 많이 겹치는 쪽을 보고 동률일 때는 학습한 판별기에 맡긴다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayclausegate_data.py) · [실험 정보](../research/results/rtm-autoresearch-9536-prefix-repair-memodayclausegate-data.json) · [원본 배열](../research/results/rtm-autoresearch-9536-prefix-repair-memodayclausegate-data.npz)
+
+### R9537 문장 단서가 바꾼 기억 사용 결정
+
+내부와 직접 경로에 같은 단서를 전달했다. 답을 채점하기 전에 두 문항 묶음의 허용 여부와 새 문항의 점수를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayclausegate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9537-prefix-repair-memodayclausegate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9537-prefix-repair-memodayclausegate-policy.npz)
+
+### R9538 두 문항 묶음의 관련성 진단
+
+이전·새 문항에서 각각 관련성 판별을 채점하고 새 문항에서 17층 내부와 직접 대조의 최종 정답을 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayclausegate_score.py) · [실험 정보](../research/results/rtm-autoresearch-9538-prefix-repair-memodayclausegate-score.json) · [원본 배열](../research/results/rtm-autoresearch-9538-prefix-repair-memodayclausegate-score.npz)
+
+### R9539 문장 단서와 답의 검산
+
+두 보고의 순서와 문장 순서, 중립 처리, 대조별 판독과 이력·상황 재표집 구간을 다시 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayclausegate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9539-prefix-repair-memodayclausegate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9539-prefix-repair-memodayclausegate-verify.npz)
+
+### R9540∼9546 사전 등록 · 표현이 바뀌어도 내부 반응으로 기억을 고를 수 있는가
+
+R9538에서 문장 겹침으로 사용 여부를 결정하자 새 문항에서 정답이 늘었고 직접 z도 같은 답을 냈다. 두 문장 중 관련 있는 쪽이 질문의 단어를 반복하는 형식에 의존할 수 있다. 이번에는 질문을 바꾸어 말하고 두 문장에 같은 주제가 나오기도 하는 기록보관소·정원 문항을 만든다. 새 문항의 결과를 열기 전에 다음을 정한다.
+
+- R9540은 16개 상황, 영어와 한국어, 서로 다른 두 질문, 두 보고가 한 사실에서 다른 네 쌍을 사용한다. 순서 시드는 954001이다. R9536의 두 글자 단서를 수정 없이 고정한다. R9541은 R9519의 이력 시드만 954101로 교체하여 실제 캐시 327,680회를 새로 읽는다. R9542와 R9543은 R9521∼9522의 내부 상태 수집을 똑같이 실행한다. 시간 측정은 생략한다. 모든 신뢰도에서 직접 계산에도 같은 보고, 질문, 출처 신뢰도와 판독기를 준다.
+- R9544에서 판별기를 한 가지 바꾼다. 신뢰도를 양 끝으로 옮겼을 때 17층 잔차 z의 양측 평균 판독값이 0 초과에서 이하로 또는 그 반대로 바뀌는 경우에만 출처를 구분한다. 판별할 때는 중립을 빼기 전 점수 부호를 비교한다. 허용한 경우 실제 신뢰도에서 이동한 뒤 중립을 뺀 점수로 답한다. 차이가 0이거나 중립 또는 차단이면 x 평균을 쓴다. 직접 x와 z의 자체 판별에는 해당 양 끝 판독값의 부호 차이를 사용한다. 순서는 내부 반응 판별, 문장 단서 내부, R9497 내부, 직접 x와 z의 자체 판별, 일반 가중 직접 x와 z, 문장 단서 직접 z, 내부 반전, 과거 고정이다. 모두 채점 전에 봉인한다.
+- R9545∼9546은 R9524의 독립 오염 동적 계획, 같은 이력·상황 짝 재표집 4,096회, 훅 검사와 완전 복원을 적용한다. 개선은 문장 단서 및 R9497 내부를 각각 512건당 8건 이상 앞서고 차이의 95% 하한 양수, 공유 오염 차이 −1건 이상일 때 인정한다. 고유 우위는 나머지 전부에도 같은 조건을 요구한다. 판별 정확도는 보고별 답이 달라지는지에 대해 따로 계산한다. 문장 단서의 판별 정확도는 이전 91.8%에서 하락하고 반응 판별은 직접 z와 유사할 것으로 예상한다. 문항과 주제가 동시에 바뀌므로 문구 변경만의 인과 효과나 효율 우위는 주장하지 않는다.

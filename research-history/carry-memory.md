@@ -18472,6 +18472,94 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9517-선택과-특징-확장-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9518 연습실과 배송 서비스의 새 문항
+
+[실험 기록](experience-trust-followup.md#r9518-연습실과-배송-서비스의-새-문항)에서 입력과 검증 범위를 확인한다.
+
+## R9519 새 이력과 실제 캐시 조회
+
+[실험 기록](experience-trust-followup.md#r9519-새-이력과-실제-캐시-조회)에서 입력과 검증 범위를 확인한다.
+
+## R9520 일곱 판독 경로의 순서
+
+[실험 기록](experience-trust-followup.md#r9520-일곱-판독-경로의-순서)에서 입력과 검증 범위를 확인한다.
+
+## R9521 Qwen의 내부 쓰기와 조기 종료
+
+[실험 기록](experience-trust-followup.md#r9521-qwen의-내부-쓰기와-조기-종료)에서 입력과 검증 범위를 확인한다.
+
+## R9522 Gemma의 내부 쓰기와 조기 종료
+
+[실험 기록](experience-trust-followup.md#r9522-gemma의-내부-쓰기와-조기-종료)에서 입력과 검증 범위를 확인한다.
+
+## R9523 신뢰도별 판정 봉인
+
+[실험 기록](experience-trust-followup.md#r9523-신뢰도별-판정-봉인)에서 입력과 검증 범위를 확인한다.
+
+## R9524 정확도 유지와 무작위 허용 대조
+
+[실험 기록](experience-trust-followup.md#r9524-정확도-유지와-무작위-허용-대조)에서 입력과 검증 범위를 확인한다.
+
+## R9525 이동과 판독의 검산
+
+[실험 기록](experience-trust-followup.md#r9525-이동과-판독의-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9526 두 번의 최종 계산과 조기 종료 비용
+
+[실험 기록](experience-trust-followup.md#r9526-두-번의-최종-계산과-조기-종료-비용)에서 입력과 검증 범위를 확인한다.
+
+## R9527 실제 점수와 시간의 검산
+
+[실험 기록](experience-trust-followup.md#r9527-실제-점수와-시간의-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9528 원장을 확인할 수 있는 새 이력
+
+[실험 기록](experience-trust-followup.md#r9528-원장을-확인할-수-있는-새-이력)에서 입력과 검증 범위를 확인한다.
+
+## R9529 연속 관련성 가중치 적용
+
+[실험 기록](experience-trust-followup.md#r9529-연속-관련성-가중치-적용)에서 입력과 검증 범위를 확인한다.
+
+## R9530 두 캐시에서 연속 판독 평가
+
+[실험 기록](experience-trust-followup.md#r9530-두-캐시에서-연속-판독-평가)에서 입력과 검증 범위를 확인한다.
+
+## R9531 원장 확인이 답에 반영된 정도
+
+[실험 기록](experience-trust-followup.md#r9531-원장-확인이-답에-반영된-정도)에서 입력과 검증 범위를 확인한다.
+
+## R9532 이진과 연속 판독 검산
+
+[실험 기록](experience-trust-followup.md#r9532-이진과-연속-판독-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9533 판별 가중치가 답을 바꾸는 모든 경계
+
+[실험 기록](experience-trust-followup.md#r9533-판별-가중치가-답을-바꾸는-모든-경계)에서 입력과 검증 범위를 확인한다.
+
+## R9534 판별 점수의 눈금 조정 상한
+
+[실험 기록](experience-trust-followup.md#r9534-판별-점수의-눈금-조정-상한)에서 입력과 검증 범위를 확인한다.
+
+## R9535 최적 가중치와 상한 검산
+
+[실험 기록](experience-trust-followup.md#r9535-최적-가중치와-상한-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9536 질문과 바뀐 문장의 두 글자 단서
+
+[실험 기록](experience-trust-followup.md#r9536-질문과-바뀐-문장의-두-글자-단서)에서 입력과 검증 범위를 확인한다.
+
+## R9537 문장 단서가 바꾼 기억 사용 결정
+
+[실험 기록](experience-trust-followup.md#r9537-문장-단서가-바꾼-기억-사용-결정)에서 입력과 검증 범위를 확인한다.
+
+## R9538 두 문항 묶음의 관련성 진단
+
+[실험 기록](experience-trust-followup.md#r9538-두-문항-묶음의-관련성-진단)에서 입력과 검증 범위를 확인한다.
+
+## R9539 문장 단서와 답의 검산
+
+[실험 기록](experience-trust-followup.md#r9539-문장-단서와-답의-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -23385,6 +23473,28 @@ python research/evaluations/rtm_repair_memodaytailselect_fit.py
 python research/evaluations/rtm_repair_memodaytailselect_policy.py
 python research/evaluations/rtm_repair_memodaytailselect_score.py
 python research/evaluations/rtm_repair_memodaytailselect_verify.py
+python research/evaluations/rtm_repair_memodayearlygate_data.py
+# python research/evaluations/rtm_repair_memodayearlygate_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayearlygate_plan.py
+# python research/evaluations/rtm_repair_memodayearlygate_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayearlygate_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayearlygate_policy.py
+python research/evaluations/rtm_repair_memodayearlygate_score.py
+python research/evaluations/rtm_repair_memodayearlygate_verify.py
+python research/evaluations/rtm_repair_memodayearlygate_cost.py
+python research/evaluations/rtm_repair_memodayearlygate_check.py
+# python research/evaluations/rtm_repair_memodaygradegate_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaygradegate_policy.py
+python research/evaluations/rtm_repair_memodaygradegate_score.py
+python research/evaluations/rtm_repair_memodaygradegate_transfer.py
+python research/evaluations/rtm_repair_memodaygradegate_verify.py
+python research/evaluations/rtm_repair_memodaygradecap_paths.py
+python research/evaluations/rtm_repair_memodaygradecap_score.py
+python research/evaluations/rtm_repair_memodaygradecap_verify.py
+python research/evaluations/rtm_repair_memodayclausegate_data.py
+python research/evaluations/rtm_repair_memodayclausegate_policy.py
+python research/evaluations/rtm_repair_memodayclausegate_score.py
+python research/evaluations/rtm_repair_memodayclausegate_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed
