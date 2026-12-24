@@ -75,7 +75,10 @@ def evaluate(theory, bank, raw):
         "cost": cost,
         "gain": gain,
         "ci": ci,
-        "theoryGain": theory_gain,
+        # Match the published subtraction of R9501 floating point scores.
+        "theoryGain": np.array(
+            [float(values[-1]) - float(values[i]) for i in (int(theory["best"]), 0)]
+        ),
         "restored": np.asarray(restored),
         "useful": np.asarray(useful),
         "adaptive": np.asarray(adaptive),
@@ -89,7 +92,7 @@ def report():
         "registration": m.REG,
         "sources": [m.PINS[n] for n in (9501, 9502, 9503)],
         "scenarios": m.SCENARIOS,
-        "policies": m.ARMS,
+        "policies": ("adaptive", "bestFixed", "targets"),
         "seed": 950401,
         "layout": (
             "Hits per 32 sites by history, scenario, twin, phase and policy. "
