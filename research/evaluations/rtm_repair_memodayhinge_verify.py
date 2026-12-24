@@ -49,13 +49,15 @@ def validate(scores, raw):
         eq(out[14], out[11])
 
 
-def geometry(raw, panel, i):
+def geometry(raw, panel, i, *, params=None):
     alt = {k[4:]: v for k, v in raw.items() if k.startswith("rad_")}
     alt.update({k: raw[k][0] for k in ("x", "z", "prob")})
     base = m.prev.prev.prev
     head = heads(base.previous.pair.read(9486), i)
-    err = check(alt, base.read(9620 + i), head)
-    direct, ok = physical(raw, panel, 0, i, raw["grid"][0], match_first=False)
+    err = check(alt, base.read(9620 + i) if params is None else params, head)
+    direct, ok = physical(
+        raw, panel, 0, i, raw["grid"][0], match_first=False, params=params
+    )
     diag = alt["errors"]
     if diag.shape != (4, 16, 3) or not np.isfinite(diag).all() or diag.min() < 0:
         raise ValueError("Invalid spatial diagnostic")

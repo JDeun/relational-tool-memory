@@ -15,14 +15,14 @@ from rtm_repair_memodaytrustscale_layer import collect, merge
 from rtm_repair_memodaywriter_core import coefficients
 
 
-def capture(net, tok, gemma):
+def capture(net, tok, gemma, *, training=None, panel=None, policy=None):
     import rtm_repair_memodayfocusgem_train as gem
     import rtm_repair_memodayfocuspair_train as qwen
     from rtm_repair_memodaypacked_layer import GENERAL
 
     i = int(gemma)
     block = net.model.language_model.layers[16]
-    panels = (study.read(9693),)
+    panels = (study.read(9693) if panel is None else panel,)
     base = heads(m.previous.pair.read(9486), i)
     head = coefficients(base, "cuda")
     reader = detector_params(
@@ -35,11 +35,26 @@ def capture(net, tok, gemma):
     )
     gate = (detector, reader, params)
     through = (gem if gemma else qwen).through
-    trained = m.read(9620 + i)
+    trained = m.read(9620 + i) if training is None else training
     banks = [
-        [[torch.from_numpy(trained[k][c, j]).cuda() for k in "ABCVU"] for j in range(3)]
+        [
+            [torch.from_numpy(trained[k][c, j]).cuda() for k in "ABCVU"]
+            for j in (range(3) if training is None else (0, 2, 3))
+        ]
         for c in range(3)
     ]
+    pair_banks = (
+        None
+        if training is None
+        else [
+            [
+                [torch.from_numpy(trained[k][c, j]).cuda() for k in "ABCVU"]
+                for j in (1, 2, 3)
+            ]
+            for c in range(3)
+        ]
+    )
+    pairs = []
     levels = torch.arange(-4.0, 5.0, device="cuda") / 2
     panelrows = []
     for bank in panels:
@@ -52,6 +67,22 @@ def capture(net, tok, gemma):
                     net, block, through, gemma, bank, j, main, head, banks, gate, levels
                 )
             )
+            if pair_banks is not None:
+                pairs.append(
+                    collect(
+                        net,
+                        block,
+                        through,
+                        gemma,
+                        bank,
+                        j,
+                        main,
+                        head,
+                        pair_banks,
+                        gate,
+                        levels,
+                    )
+                )
             radii.append(
                 geometry.sample(
                     net,
@@ -73,6 +104,12 @@ def capture(net, tok, gemma):
         del main
         panelrows.append({**merge(groups), "lengths": np.asarray(lengths)})
     out = {k: np.stack([row[k] for row in panelrows]) for k in panelrows[0]}
+    if pairs:
+        for k, v in merge(pairs).items():
+            if k in ("x", "z", "prob"):
+                np.testing.assert_array_equal(v, out[k][0])
+            else:
+                out["pair_" + k] = v
     unbound = []
     for text, _, _ in GENERAL:
         tokens = torch.tensor(
@@ -92,6 +129,15 @@ def capture(net, tok, gemma):
 
     out.update(geometry.merge(radii))
     out.update(
-        geometry.benchmark(block, gemma, head, banks, levels, out, study.read(9695))
+        geometry.benchmark(
+            block,
+            gemma,
+            head,
+            banks,
+            levels,
+            out,
+            study.read(9695) if policy is None else policy,
+            pair_banks=pair_banks,
+        )
     )
     return out
