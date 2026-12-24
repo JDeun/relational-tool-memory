@@ -1135,3 +1135,110 @@ python "${d}_marginscreen.py" freeze "$empty"
 python "${d}_marginscreen.py" score "$ms" "$ms_sha256" > "$ms/scores.json"
 python "${d}_marginscreen.py" verify "$ms" "$ms_sha256" > "$ms/check.json"
 ```
+
+### 오류 교정 실측의 재현 순서
+
+[훈련 상황](../research/evaluations/rtm_repair_memodaydory_mistake_train.py) · [별도 시험 상황](../research/evaluations/rtm_repair_memodaydory_mistake_cases.py) · [문항 조립](../research/evaluations/rtm_repair_memodaydory_mistake_prepare.py) · [훈련 특징 추출](../research/evaluations/rtm_repair_memodaydory_mistake_trainrun.py) · [계수 학습](../research/evaluations/rtm_repair_memodaydory_mistake_fit.py) · [실측](../research/evaluations/rtm_repair_memodaydory_mistake_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_mistake_score.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_mistake_check.py)
+
+훈련 자료와 시험 자료를 각각 봉인한다. 훈련 자료의 단독 점수에 오류가 없어도 그대로 기록한다. 학습 과정에서 단독이 이미 맞힌 예의 비중과 모델 내부 쓰기가 5% 제한에 걸리는 빈도도 확인한다. 훈련 과정에서 계산하는 RTM 정답 수는 제한을 적용한 1차 근사다. 물리 검증에는 실제 내부 쓰기 후의 Dory 출력을 사용한다.
+
+#### 1. 공통 상태 비교가 끝난 뒤 훈련 특징 추출
+
+[훈련 입력](../research/results/rtm-dory2-cpu-mistake-db514a2a1/training-text.npz) · [시험 입력](../research/results/rtm-dory2-cpu-mistake-db514a2a1/questions.npz) · [훈련 시험](../tests/test_repair_memodaydory_mistake_trainrun.py) · [계수 및 파이프라인 시험](../tests/test_repair_memodaydory_mistake_fit.py) · [경로 시험](../tests/test_repair_memodaydory_mistake_run.py)
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+python -m unittest test_repair_memodaydory_marginfit test_repair_memodaydory_mistake_trainrun test_repair_memodaydory_mistake_fit test_repair_memodaydory_mistake_run
+work=$(mktemp -d)
+python "${d}_mistake_prepare.py" "$work"
+cp "$mf/training-text.npz" "$work/train.npz"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,mistake_trainrun}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz train.npz > files.sha256)
+```
+
+2026-12-24 18:22 KST에 GB10의 `mistake-db514a2a1`에 훈련용 `train.npz`, `code.tgz`, `files.sha256` 세 파일만 전송했다. 훈련 입력 해시는 `ad51a417e418c3f5a6b5703cb92165a0a780d1b868ca0c6e004a2c33481b5461`, 해당 코드 묶음 해시는 `c4d9be07bad4685872efa77fc66890cc22ee758754cd47b4bf052edb2e726358`이다. 검증과 압축 해제, 빈 `out` 생성까지 마쳤다. 새로 실행할 때도 같은 절차를 사용한다. 아직 GB10에서 실행하지 않았다.
+
+기존 공통 상태 비교 104건 완료, 종료, 원격 봉인, 주 판정 및 복원 검산과 고정 비교까지 확인한다. GPU가 비었으면 R9752부터 실행한다. GPU를 다른 서버가 사용 중이고 연구용 잠금이 해제됐다면 아래를 한 번 실행한다.
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/mistake-db514a2a1"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+test -s ../twostate-298d86319/out/twostate.json
+test -s ../twostate-298d86319/out/twostate.npz
+test "$(find ../twostate-298d86319/out -name "batch-*.npz" -size +0c | wc -l)" -eq 104
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_mistake_trainrun.py" "$PWD/../checkpoint" "$PWD/out" ad51a417e418c3f5a6b5703cb92165a0a780d1b868ca0c6e004a2c33481b5461 > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+#### 2. 훈련 봉인과 계수 학습
+
+작업 종료 후 `out/part-*.npz` 16건과 `out/train.json`, `out/train.npz`를 확인한다. `out/`의 두 통합 파일을 맥의 `$mf`에 같은 이름으로 회수한다. 입력 파일과 훈련 결과 파일의 이름이 같으므로 상위 폴더의 훈련 입력을 대신 가져오지 않도록 한다. 원격과 로컬 SHA-256, 메타데이터의 등록 및 원본 해시를 대조한다. 두 통합 파일을 함께 커밋하고 원격 반영을 확인한 뒤에만 다음을 실행한다.
+
+```sh
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+train_sha256=$(shasum -a 256 "$mf/train.json" | cut -d " " -f 1)
+python "${d}_mistake_fit.py" fit "$mf" "$train_sha256" > "$mf/fit.json"
+python "${d}_mistake_fit.py" verify "$mf" "$train_sha256" | cmp - "$mf/fit.json"
+shasum -a 256 "$mf"/weights.*; cat "$mf/fit.json"
+```
+
+계수 `weights.npz`, 메타데이터 `weights.json`, 학습 점검 `fit.json`을 함께 연구 브랜치에 고정한다. 오류 교정 비교의 훈련 결과로 시험 경로를 추가하거나 빼지 않는다.
+
+#### 3. 14개 경로 측정과 채점
+
+시험 입력 해시는 `23d5a2bcd8319db4d87a595e1f50d1d8058771c0e463d6dae245215571ae13b9`이다. 아래 코드 묶음과 평가 입력 및 계수, 해시 파일만 GB10 훈련 폴더 아래 새 `eval/`에 올린다. `sha256sum -c files.sha256`으로 검증하고 코드를 풀고 빈 `out/`을 만든다. 훈련용 원본이나 정답 생성기는 실행 묶음에 포함하지 않는다.
+
+```sh
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$mf/weights.npz" "$mf/questions.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz weights.npz > files.sha256)
+```
+
+다른 연구가 진행 중이면 대기하고 GPU가 비었으면 본 실험을 우선한다. 다른 서버가 GPU를 사용 중이고 두 연구 잠금이 해제됐으면 다음 명령을 한 번 실행한다.
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/mistake-db514a2a1/eval"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+test -s ../out/train.json
+test -s ../out/train.npz
+flock -n ../../cpu.lock true
+flock -n ../../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+weights_sha256=$(sha256sum weights.npz | cut -d " " -f 1)
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+nohup flock -n ../../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_mistake_run.py" "$PWD/../../checkpoint" "$PWD/out" "$weights_sha256" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+프로세스 종료와 워밍업 1건, 본 측정 112건을 확인한다. `eval/out/mistake.json`과 `eval/out/mistake.npz`를 `$mf`에 함께 회수해 등록 정보와 계수·입력·출력 해시를 대조한다. 두 원본을 연구 브랜치에 봉인하고 원격 확인을 마친 뒤에만 아래 순서로 실행한다.
+
+```sh
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+mistake_sha256=$(shasum -a 256 "$mf/mistake.json" | cut -d " " -f 1)
+python "${d}_mistake_score.py" score "$mf" "$mistake_sha256" > "$mf/scores.json"
+python "${d}_mistake_score.py" verify "$mf" "$mistake_sha256" > "$mf/check.json"
+s=research/results/rtm-dory2-sentinel-ce0b7ded4
+sc=734003c780adbfe284acd035cda0cbeee14ce8e6f3faac4517eb9ce078746c7f
+python "${d}_sentinelscore.py" score "$s" "$sc" "$mf" "$mistake_sha256" > "$s/mistake-scores.json"
+python "${d}_sentinelscore.py" verify "$s" "$sc" "$mf" "$mistake_sha256" > "$s/mistake-check.json"
+```
