@@ -6,7 +6,6 @@ from pathlib import Path
 
 import numpy as np
 import rtm_regex_alert as io
-from rtm_repair_memodaydory_pair import ARMS, design
 
 DIGEST = "9ae16485e0637f2604d5c62ddceacd9557e81ae6d4164fcabed71c5aad952764"
 
@@ -25,6 +24,8 @@ def locked(u, v, yes, lo, hi):
 
 
 def report(folder):
+    from rtm_repair_memodaydory_pair import ARMS, design
+
     raw = io.load(folder / "pair.json", DIGEST)
     counts = json.loads((folder / "scores.json").read_text())["byType"]
     fixed, flip, layout = design()

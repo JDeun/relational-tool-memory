@@ -499,3 +499,46 @@ python "${d}_gapbound.py" "$out" > "$out/gapbound.json"
 - Dory 1회, 기존 직접 X·Z 및 RTM, 직전 실험에서 가장 높았던 강화 직접 X, 새 훈련을 적용한 직접 X·Z 및 RTM과 강화 직접 X까지 9개를 비교한다. 공통 구간 비용 시험의 채택과 별개로 기존 표준 FP32 CPU 방식만 사용한다. 각 배치에서 9개 경로를 난수 976302로 섞고 독립 자식 프로세스에서 여섯 스레드로 측정한다. 1회 워밍업 뒤 8개 입력씩 8배치다. 총시간과 배치 중앙값·범위, 정답당 시간, 최대 RSS와 시작 대비 최대 증가량을 남긴다. 훈련 계수와 원본 예측을 함께 봉인하고 원격 반영을 확인한 뒤 정답을 결합한다.
 - 새 RTM이 기존 RTM보다 두 건 이상 더 맞히고 상충과 불변 중 어느 쪽에서도 감소가 없어야 개선 후보로 남긴다. 단독 및 여섯 직접 경로를 모두 이기고 정답당 시간과 피크 RSS가 최고 직접 계산의 1.05배 이내면 우위 후보로 남긴다. 최고 직접 계산은 정답 수, 총시간이 짧은 순, 경로 번호가 작은 순으로 정한다. 유형별 교정과 손실을 별도로 남긴다. 여덟 상황에서의 탐색이므로 별도 확인이 필요하다.
 - GB10에서 동시 모델 측정은 하지 않는다. 공통 구간 시험이 끝났을 때 GPU가 비어 있으면 R9752 본 실험이 우선이다. 이번 훈련은 CPU 연구 후보만 바꾸며 기존 본 실험의 학습 분할, 점수와 채택 기준은 유지한다.
+
+### 두 질문 훈련의 재현 절차
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/4683bbc25e2015b28d6a9579307b50798c060dc8) · [한영 상황](../research/evaluations/rtm_repair_memodaydory_focusdata.py) · [문항 조립](../research/evaluations/rtm_repair_memodaydory_focuspanel.py) · [훈련](../research/evaluations/rtm_repair_memodaydory_focusfit.py) · [실측](../research/evaluations/rtm_repair_memodaydory_focusrun.py) · [채점](../research/evaluations/rtm_repair_memodaydory_focusscore.py) · [검산](../research/evaluations/rtm_repair_memodaydory_focuscheck.py) · [시험](../tests/test_repair_memodaydory_focus.py)
+
+상황별로 보고서 두 개를 고정해 양쪽 질문에 제공한다. 예를 들어 설정값 하나가 달라져도 다른 설정값에 관한 질문의 답은 유지돼야 한다. 출처 A와 B 중 어디를 보라는 지시는 모든 경로에 동일하게 들어간다. 측정용 파일에는 질문, 두 보고서 외의 정보가 없다.
+
+맥에서 실험 자료를 생성하고 훈련 구성과 입력 해시를 확인했다. 합성 시험에서 기존과 새 학습 함수에 같은 자료를 주었을 때 1회 반복 계수가 일치했다. 별도의 작은 무작위 모델로 기울기 계산부터 아홉 경로의 실행까지 확인했다. 채점기는 실제 배정과 다른 난수로 검사했다. 4B 모델을 사용한 이 훈련 실험은 아직 실행하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/evaluations:research/runtime
+d=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_focus
+work=$(mktemp -d)
+python "${d}_focuspanel.py" "$work"
+cp research/results/rtm-dory2-cpu-dev-9790f9049/fit.npz "$work/"
+tar -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,focusfit,focusrun}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+```
+
+| 전송 파일 | SHA-256 |
+|---|---|
+| 훈련 `focus.npz` | `eff825af91a00cb84c52dff11a6b79fc9a6e8863a40f2c31933c394e8b31b83e` |
+| 질문 `questions.npz` | `32618f567526ab40cbb2b0e0f47ba4727580edec1f664319889c531aa400867e` |
+| 기존 계수 `fit.npz` | `f2e3fcaf8bdff7f22bed2c4fcfa138a341298513b3429afc7fbe4c039f1bff85` |
+
+현재 연구 작업이 없을 때 GB10의 전용 경로 아래 새 폴더 `focus-4683bbc25`로 위 세 파일과 `code.tgz`를 전송한다. 기존 폴더나 잠금이 있으면 먼저 진행 상태를 확인한다. 기존 GPU 본 시험이 시작됐다면 끝날 때까지 기다린다.
+
+```sh
+cd "$RTM_RUNTIME/dory2-d6a003a0/focus-4683bbc25"
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations"
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+flock -n "$RTM_RUNTIME/dory2-d6a003a0/cpu.lock" nice -n 12 python -u "$PYTHONPATH/rtm_repair_memodaydory_focusrun.py" "$DORY_MODEL" "$PWD/out" > compute.log 2>&1
+```
+
+훈련 4개와 워밍업 1개, 측정 72개를 확인한다. `out/focusfit.npz`, `out/panel.json`, `out/panel.npz`를 함께 회수해 메타데이터와 SHA-256을 대조하고 연구 브랜치에 봉인한다. 원격 반영을 확인하고 `panel_sha256`에 `panel.json`의 SHA-256을 지정한 뒤에만 아래 명령을 실행한다. 다른 CPU에서 고유벡터 부호가 달라질 수 있어 훈련 검산은 기저가 만드는 부분공간과 그 안에서의 선형 변환을 확인한다.
+
+```sh
+panel=research/results/rtm-dory2-cpu-focus-4683bbc25
+python "${d}_focusscore.py" score "$panel" "$panel_sha256" > "$panel/scores.json"
+python "${d}_focusscore.py" verify "$panel" "$panel_sha256" > "$panel/check.json"
+```
