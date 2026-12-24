@@ -4,6 +4,15 @@
 
 [처음 설계](dory-base.md) · [GPU 비교 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/7f69a019e8644942bd51de4fc8cca008d5eb4787) · [NVIDIA 체크포인트](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/tree/d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be)
 
+## 결과를 읽는 순서
+
+| 구분 | 무엇을 확인했는가 |
+|---|---|
+| [4B 모델 실측](#공통-상태-실측과-고정-비교-결과) | GB10 CPU의 한영 64개 입력에서 단독 47개, 내부 RTM 54개, 직접 X 55개를 맞혔다. 비용과 정정 복원, [두 묶음 반복 비교](#두-묶음에서-동일한-기존-rtm을-비교한-결과)를 함께 기록했다. |
+| [훈련 내부 진단](#쓰기-한도를-둔-훈련의-결과) | 5% 쓰기 한도를 학습에 반영했다. 명시적 보고서 차이를 유지한 주 후보는 실패했다. [같은 수의 계수를 쓴 직접 계산](#직접-반응-추정-결과)도 비교했다. 숫자는 훈련 중 일부를 빼고 구한 1차 근사다. |
+| [경험을 믿는 강도](#연속-신뢰도의-한계) | 같은 훈련 자료에서 보고서 차이에 주는 신뢰도를 조절하는 것만으로는 [다시 학습한 대조](#고정된-계수에서-보고서-차이만-무시한-결과)를 따라잡지 못했다. |
+| 사전 등록과 재현 | [14개 경로의 오류 교정](#오류-교정-실측의-재현-순서) · [17개 경로의 쓰기 방향 대조](#17개-경로의-재현-순서) · [두 시험에서 같은 계수 비교](#64행-계수-반복-검증-재현) |
+
 ## CPU 예비 시험 사전 등록
 
 GB10에서 다른 vLLM 작업이 GPU를 사용하고 있다. 그 작업을 중지하지 않고 CPU로 경로를 검증한다. GPU 본 실험의 평가 상황과 정답은 열지 않는다. 예비 시험의 결과로 본 실험의 설정도 바꾸지 않는다.
@@ -1734,3 +1743,22 @@ python "${d}_continuous.py" verify "$temp" "$continuous_sha256" > "$temp/continu
 - 주 비교는 같은 64행의 제곱 힌지로 학습한 **명시적 r 포함 RTM과 직접 X**다. 직접 Z는 별도 참고 대조다. 학습 단계에는 쓰기 제약을 적용하지 않았다. 첫 시험에서 단독·직접 X·직접 Z·RTM은 0·9·10·11이며, 두 번째에서 0·1·2·3이다. 같은 질문을 두 경로에 넣고 결과가 좋은 직접 경로를 사후 선택하지 않는다. 새 제약 학습 후보는 이 묶음에 넣지 않는다.
 - 각 시험의 예측 원격 봉인과 독립 검산을 마친 뒤 처음 여덟 상황과 전체 열여섯 상황을 차례로 보고한다. 한영 질문과 두 출처를 한 상황으로 묶어 RTM과 각 직접 계산 사이의 정답 수 차이, 우세·동률·열세, 한 상황 제외 범위, 부호 교환 확률과 묶음별 재표집 구간을 이전 반복 검증과 같은 방식으로 기록한다. 훈련 계수의 동일성과 문항 중복 여부를 재확인한다.
 - 시간은 각 시험별로만 비교한다. 각 경로의 8개 배치 정답 수와 전체·추가 피크 RSS, 정답당 시간 비율, 같은 배치 하나를 양쪽에서 제외한 비율 범위와 배치 p95를 대조한다. 실제 경로 채택 기준은 바꾸지 않는다. 첫 묶음의 결과만으로 다음 입력·계수·순서를 수정하지 않는다.
+
+### 64행 계수 반복 검증 재현
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/b11c3dd9195a42166ad513331d3a65668d3d158e) · [경로와 지표](../research/evaluations/rtm_repair_memodaydory_replicate.py) · [집계 시험](../tests/test_repair_memodaydory_replicate.py) · [상황별 통계 검산](../research/evaluations/rtm_repair_memodaydory_repeatcheck.py)
+
+계수 두 묶음의 해시와 공유하는 가중치 여섯 행렬을 확인했다. 정답 수가 0인 경우의 비용 비율은 정의하지 않는다. 각 시험의 원격 봉인과 주 검산이 끝난 다음에 해당 명령만 실행한다. 두 번째 비교는 두 시험의 원본이 모두 필요하다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+d=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_replicate
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+mistake_sha256=$(shasum -a 256 "$mf/mistake.json" | cut -d " " -f 1)
+python "${d}_replicate.py" "$mf" "$mistake_sha256" > "$mf/replicate.json"
+# 17개 경로까지 검산한 뒤 실행한다.
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+bw_sha256=$(shasum -a 256 "$bw/boundwrite.json" | cut -d " " -f 1)
+python "${d}_replicate.py" "$mf" "$mistake_sha256" --second "$bw" "$bw_sha256" > "$bw/replicate.json"
+```
