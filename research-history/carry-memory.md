@@ -18328,6 +18328,150 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9481-답변-편향과-정정-복원-독립-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9482 새 두 업무의 한국어와 영어 질문
+
+[실험 기록](experience-trust-followup.md#r9482-새-두-업무의-한국어와-영어-질문)에서 입력과 검증 범위를 확인한다.
+
+## R9483 새 이력과 여덟 조회의 실행
+
+[실험 기록](experience-trust-followup.md#r9483-새-이력과-여덟-조회의-실행)에서 입력과 검증 범위를 확인한다.
+
+## R9484 Qwen 훈련 문항의 세 상태
+
+[실험 기록](experience-trust-followup.md#r9484-qwen-훈련-문항의-세-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9485 Gemma 훈련 문항의 세 상태
+
+[실험 기록](experience-trust-followup.md#r9485-gemma-훈련-문항의-세-상태)에서 입력과 검증 범위를 확인한다.
+
+## R9486 공통 최종 판독기 고정
+
+[실험 기록](experience-trust-followup.md#r9486-공통-최종-판독기-고정)에서 입력과 검증 범위를 확인한다.
+
+## R9487 Qwen 내부 이동과 대조
+
+[실험 기록](experience-trust-followup.md#r9487-qwen-내부-이동과-대조)에서 입력과 검증 범위를 확인한다.
+
+## R9488 Gemma 내부 이동과 대조
+
+[실험 기록](experience-trust-followup.md#r9488-gemma-내부-이동과-대조)에서 입력과 검증 범위를 확인한다.
+
+## R9489 신뢰도별 열 가지 응답
+
+[실험 기록](experience-trust-followup.md#r9489-신뢰도별-열-가지-응답)에서 입력과 검증 범위를 확인한다.
+
+## R9490 새 이력과 평가 답의 결합
+
+[실험 기록](experience-trust-followup.md#r9490-새-이력과-평가-답의-결합)에서 입력과 검증 범위를 확인한다.
+
+## R9491 내부 이동과 판단 복원의 검산
+
+[실험 기록](experience-trust-followup.md#r9491-내부-이동과-판단-복원의-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9492 조기 종료 시간 측정 순서
+
+[실험 기록](experience-trust-followup.md#r9492-조기-종료-시간-측정-순서)에서 입력과 검증 범위를 확인한다.
+
+## R9493 Qwen 실제 판독 시간
+
+[실험 기록](experience-trust-followup.md#r9493-qwen-실제-판독-시간)에서 입력과 검증 범위를 확인한다.
+
+## R9494 Gemma 실제 판독 시간
+
+[실험 기록](experience-trust-followup.md#r9494-gemma-실제-판독-시간)에서 입력과 검증 범위를 확인한다.
+
+## R9495 속도와 정답 수를 함께 비교
+
+[실험 기록](experience-trust-followup.md#r9495-속도와-정답-수를-함께-비교)에서 입력과 검증 범위를 확인한다.
+
+## R9496 판독 결과와 자원 계산 검산
+
+[실험 기록](experience-trust-followup.md#r9496-판독-결과와-자원-계산-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9497 질문에 영향을 주는 차이의 학습
+
+[실험 기록](experience-trust-followup.md#r9497-질문에-영향을-주는-차이의-학습)에서 입력과 검증 범위를 확인한다.
+
+## R9498 질문과 관계없는 기억의 사용 제한
+
+[실험 기록](experience-trust-followup.md#r9498-질문과-관계없는-기억의-사용-제한)에서 입력과 검증 범위를 확인한다.
+
+## R9499 관련성 판별과 최종 효과
+
+[실험 기록](experience-trust-followup.md#r9499-관련성-판별과-최종-효과)에서 입력과 검증 범위를 확인한다.
+
+## R9500 관련성 판독 재검산
+
+[실험 기록](experience-trust-followup.md#r9500-관련성-판독-재검산)에서 입력과 검증 범위를 확인한다.
+
+## R9501 기준 요청 수의 이론적 최적화
+
+[실험 기록](experience-trust-followup.md#r9501-기준-요청-수의-이론적-최적화)에서 입력과 검증 범위를 확인한다.
+
+## R9502 기준 요청의 오류가 달라지는 새 이력
+
+[실험 기록](experience-trust-followup.md#r9502-기준-요청의-오류가-달라지는-새-이력)에서 입력과 검증 범위를 확인한다.
+
+## R9503 기준 요청의 실제 조회 내역
+
+[실험 기록](experience-trust-followup.md#r9503-기준-요청의-실제-조회-내역)에서 입력과 검증 범위를 확인한다.
+
+## R9504 기준 요청의 이득과 역전 손실
+
+[실험 기록](experience-trust-followup.md#r9504-기준-요청의-이득과-역전-손실)에서 입력과 검증 범위를 확인한다.
+
+## R9505 기준 요청 선택과 확률 검산
+
+[실험 기록](experience-trust-followup.md#r9505-기준-요청-선택과-확률-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9506 기준 요청의 모델 답변 영향
+
+[실험 기록](experience-trust-followup.md#r9506-기준-요청의-모델-답변-영향)에서 입력과 검증 범위를 확인한다.
+
+## R9507 가능한 관측열의 확률 계산
+
+[실험 기록](experience-trust-followup.md#r9507-가능한-관측열의-확률-계산)에서 입력과 검증 범위를 확인한다.
+
+## R9508 두 환경을 구별할 수 없는 조건
+
+[실험 기록](experience-trust-followup.md#r9508-두-환경을-구별할-수-없는-조건)에서 입력과 검증 범위를 확인한다.
+
+## R9509 원장 확인을 허용한 새 이력
+
+[실험 기록](experience-trust-followup.md#r9509-원장-확인을-허용한-새-이력)에서 입력과 검증 범위를 확인한다.
+
+## R9510 마지막 한 번의 원장 또는 캐시 조회
+
+[실험 기록](experience-trust-followup.md#r9510-마지막-한-번의-원장-또는-캐시-조회)에서 입력과 검증 범위를 확인한다.
+
+## R9511 충돌 위치를 확인한 효과
+
+[실험 기록](experience-trust-followup.md#r9511-충돌-위치를-확인한-효과)에서 입력과 검증 범위를 확인한다.
+
+## R9512 원장 선택과 복원의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9512-원장-선택과-복원의-독립-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9513 원장 확인의 최종 판정 영향
+
+[실험 기록](experience-trust-followup.md#r9513-원장-확인의-최종-판정-영향)에서 입력과 검증 범위를 확인한다.
+
+## R9514 관련성 입력에 최종 상태 추가
+
+[실험 기록](experience-trust-followup.md#r9514-관련성-입력에-최종-상태-추가)에서 입력과 검증 범위를 확인한다.
+
+## R9515 허용할 때와 차단할 때의 판정
+
+[실험 기록](experience-trust-followup.md#r9515-허용할-때와-차단할-때의-판정)에서 입력과 검증 범위를 확인한다.
+
+## R9516 같은 사용 빈도의 무작위 정책과 비교
+
+[실험 기록](experience-trust-followup.md#r9516-같은-사용-빈도의-무작위-정책과-비교)에서 입력과 검증 범위를 확인한다.
+
+## R9517 선택과 특징 확장 검산
+
+[실험 기록](experience-trust-followup.md#r9517-선택과-특징-확장-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -23205,6 +23349,42 @@ python research/evaluations/rtm_repair_memodaycopyreach_verify.py
 python research/evaluations/rtm_repair_memodayanswercenter_policy.py
 python research/evaluations/rtm_repair_memodayanswercenter_score.py
 python research/evaluations/rtm_repair_memodayanswercenter_verify.py
+python research/evaluations/rtm_repair_memodaytailpair_data.py
+# python research/evaluations/rtm_repair_memodaytailpair_measure.py "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaytailpair_qtrain.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaytailpair_gtrain.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaytailpair_fit.py
+# python research/evaluations/rtm_repair_memodaytailpair_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaytailpair_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaytailpair_policy.py
+python research/evaluations/rtm_repair_memodaytailpair_score.py
+python research/evaluations/rtm_repair_memodaytailpair_verify.py
+python research/evaluations/rtm_repair_memodaytailcost_plan.py
+# python research/evaluations/rtm_repair_memodaytailcost_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaytailcost_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaytailcost_score.py
+python research/evaluations/rtm_repair_memodaytailcost_verify.py
+python research/evaluations/rtm_repair_memodaytailgate_fit.py
+python research/evaluations/rtm_repair_memodaytailgate_policy.py
+python research/evaluations/rtm_repair_memodaytailgate_score.py
+python research/evaluations/rtm_repair_memodaytailgate_verify.py
+python research/evaluations/rtm_repair_memodayknown_theory.py
+python research/evaluations/rtm_repair_memodayknown_data.py
+# python research/evaluations/rtm_repair_memodayknown_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayknown_score.py
+python research/evaluations/rtm_repair_memodayknown_verify.py
+python research/evaluations/rtm_repair_memodayknown_transfer.py
+python research/evaluations/rtm_repair_memodayknownbound_paths.py
+python research/evaluations/rtm_repair_memodayknownbound_verify.py
+python research/evaluations/rtm_repair_memodayledger_data.py
+# python research/evaluations/rtm_repair_memodayledger_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayledger_score.py
+python research/evaluations/rtm_repair_memodayledger_verify.py
+python research/evaluations/rtm_repair_memodayledger_transfer.py
+python research/evaluations/rtm_repair_memodaytailselect_fit.py
+python research/evaluations/rtm_repair_memodaytailselect_policy.py
+python research/evaluations/rtm_repair_memodaytailselect_score.py
+python research/evaluations/rtm_repair_memodaytailselect_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

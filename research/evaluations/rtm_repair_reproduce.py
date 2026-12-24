@@ -670,6 +670,27 @@ ROUNDS = (
     ("memodaycopybound", ("theory", "data", "measure", "policy", "score", "verify")),
     ("memodaycopyreach", ("policy", "score", "verify")),
     ("memodayanswercenter", ("qwen", "gemma", "policy", "score", "verify")),
+    (
+        "memodaytailpair",
+        (
+            "data",
+            "measure",
+            "qtrain",
+            "gtrain",
+            "fit",
+            "qwen",
+            "gemma",
+            "policy",
+            "score",
+            "verify",
+        ),
+    ),
+    ("memodaytailcost", ("plan", "qwen", "gemma", "score", "verify")),
+    ("memodaytailgate", ("fit", "policy", "score", "verify")),
+    ("memodayknown", ("theory", "data", "measure", "score", "verify", "transfer")),
+    ("memodayknownbound", ("paths", "verify")),
+    ("memodayledger", ("data", "measure", "score", "verify", "transfer")),
+    ("memodaytailselect", ("fit", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1149,6 +1170,15 @@ CAPTURES = {
     9470,
     9477,
     9478,
+    9483,
+    9484,
+    9485,
+    9487,
+    9488,
+    9493,
+    9494,
+    9503,
+    9510,
 }
 
 
@@ -1179,6 +1209,8 @@ def _verify(item):
         return n, "verified saved tokenizer lengths", len(saved)
     if n in (8654, 9052, 9061, 9103, 9106, 9138, 9149):
         return n, "verified saved CPU benchmark", len(saved)
+    if n in (9483, 9503, 9510):
+        return n, "verified saved SQLite capture", len(saved)
     if n in CAPTURES:
         return n, "verified saved model capture", len(saved)
     module = import_module(f"rtm_repair_{family}_{label}")

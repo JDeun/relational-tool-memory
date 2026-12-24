@@ -67925,3 +67925,219 @@ R9499에서 Gemma의 평균은 25.10건 늘었다. 기본 답을 중립 x로 바
 - R9514는 동일 R9267 훈련 쌍에서 입력 특징만 바꾼다. 이전 17층 x 절대 차이에 쓰기 없는 최종 상태 h 절대 차이를 이어 붙인다. 언어·모델별 표준화와 폭의 0.1배 정규화, 양수일 때만 사용, 중립 x와 점수 차이, 신뢰도는 모두 R9497∼9499를 유지한다. 이미 쓰기 제거 경로를 읽은 경우를 가정한다.
 - R9515∼9516은 R9490 독립 오염 동적 계획에서 기존 판별, 확장 판별, 항상 허용, 항상 차단, 두 판별기 각각과 언어별 허용률이 같은 무작위 허용의 **기대 정답**을 비교한다. 무작위는 모델·언어별로 같은 개수의 질문에만 허용하고 모든 질문이 선택될 확률을 같게 한다. 항목별 허용과 차단 정답의 가중 평균으로 정확한 기댓값을 구한다. 내부 이동, 최종 선형 혼합, 직접 x와 z 네 경로에서 같은 절차를 쓴다.
 - 512개 이력과 16개 상황을 따로 4,096회 재표집한다. R9461의 짝과 시드를 유지한다. 기존 판별이 같은 비율의 무작위보다 Gemma에서 우수하되, 판별기에 h를 더해도 두 모델 모두 추가 개선을 보이기는 어려울 것으로 예측한다. 같은 비율의 무작위 대비 +8건과 차이 95% 하한 양수를 모두 만족할 때 질문을 골라 쓴 효과를 인정한다. 확장 판별 채택은 기존 판별 대비 +8건, 95% 하한 양수, 판별 정확도 하락 없음이 필요하다. R9517은 실제 허용된 항목과 가중 합, 구간을 다시 계산한다. 이 진단의 이득을 내부 구조의 고유 우위로 해석하지 않는다.
+
+### R9482 새 두 업무의 한국어와 영어 질문
+
+기록 보관소와 자전거 수리점 여덟 상황씩 새로 작성했다. 훈련 및 기존 패널과 중복 없는 질문 64개, 보고 128개를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_data.py) · [실험 정보](../research/results/rtm-autoresearch-9482-prefix-repair-memodaytailpair-data.json) · [원본 배열](../research/results/rtm-autoresearch-9482-prefix-repair-memodaytailpair-data.npz)
+
+### R9483 새 이력과 여덟 조회의 실행
+
+이력 512개에서 네 단계, 두 환경과 오류 공유 여부, 다섯 정책에 걸쳐 SQLite 조회 327,680회를 실행했다. 이력과 조회 결과는 GPU 입력에서 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9483-prefix-repair-memodaytailpair-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9483-prefix-repair-memodaytailpair-measure.npz)
+
+### R9484 Qwen 훈련 문항의 세 상태
+
+R9267 훈련 자료에서 FFN 전후 및 최종 상태를 얻었다. 어휘 투사 전까지 최초 호출을 포함한 16묶음의 합은 8.800초였다. 중간층 별도 추출은 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_qtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9484-prefix-repair-memodaytailpair-qtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9484-prefix-repair-memodaytailpair-qtrain.npz)
+
+### R9485 Gemma 훈련 문항의 세 상태
+
+같은 방식으로 최종 상태까지 23.349초를 썼다. Gemma의 17층 출력은 층별 추가 입력 직전 잔차다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_gtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9485-prefix-repair-memodaytailpair-gtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9485-prefix-repair-memodaytailpair-gtrain.npz)
+
+### R9486 공통 최종 판독기 고정
+
+모델·언어·위치별 릿지 회귀 12개를 맞췄다. 정상 방정식 최대 잔차는 2.12×10⁻¹² 이하였다. 평가 전에 계수를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9486-prefix-repair-memodaytailpair-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9486-prefix-repair-memodaytailpair-fit.npz)
+
+### R9487 Qwen 내부 이동과 대조
+
+FFN 전과 후 이동 및 쓰기 제거를 무작위 순서로 실행했다. 중립 상태와 쓰기 제거의 차이는 0이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9487-prefix-repair-memodaytailpair-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9487-prefix-repair-memodaytailpair-qwen.npz)
+
+### R9488 Gemma 내부 이동과 대조
+
+Qwen과 동일한 입력 구조와 신뢰도 아홉 단계를 적용했다. 모델 상태와 정답은 분리했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9488-prefix-repair-memodaytailpair-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9488-prefix-repair-memodaytailpair-gemma.npz)
+
+### R9489 신뢰도별 열 가지 응답
+
+두 모델에서 17층과 최종 판독으로 얻은 점수 46,080개를 정답과 결합하기 전에 저장했다. 과거 고정은 양 끝 점수만 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9489-prefix-repair-memodaytailpair-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9489-prefix-repair-memodaytailpair-policy.npz)
+
+### R9490 새 이력과 평가 답의 결합
+
+[같은 판독기 비교](../docs/tail-pair.md)에서 이력과 상황을 따로 재표집했다. 주 조건은 독립 오류에서 여덟 번 조회한 동적 계획이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_score.py) · [실험 정보](../research/results/rtm-autoresearch-9490-prefix-repair-memodaytailpair-score.json) · [원본 배열](../research/results/rtm-autoresearch-9490-prefix-repair-memodaytailpair-score.npz)
+
+### R9491 내부 이동과 판단 복원의 검산
+
+두 모델의 판독 계수, 중립과 무관 입력, 조회 내역 및 정정 후 판정을 검산했다. 복원은 같은 신뢰도에서 저장된 점수를 다시 선택한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailpair_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9491-prefix-repair-memodaytailpair-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9491-prefix-repair-memodaytailpair-verify.npz)
+
+### R9492 조기 종료 시간 측정 순서
+
+첫 이력의 동적 계획 결과로 매 묶음의 신뢰도를 정했다. 16개 상황을 두 환경에 한 번씩 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailcost_plan.py) · [실험 정보](../research/results/rtm-autoresearch-9492-prefix-repair-memodaytailcost-plan.json) · [원본 배열](../research/results/rtm-autoresearch-9492-prefix-repair-memodaytailcost-plan.npz)
+
+### R9493 Qwen 실제 판독 시간
+
+각 묶음에서 다섯 경로를 한 번씩 실행해 160회 측정했다. 모델에 준비된 입력부터 판독까지 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailcost_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9493-prefix-repair-memodaytailcost-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9493-prefix-repair-memodaytailcost-qwen.npz)
+
+### R9494 Gemma 실제 판독 시간
+
+두 직접 방식은 17층에서 각각 FFN 전과 층별 추가 입력 전에 멈췄다. 최종 경로와 각 16개 판단에 쓰인 입력을 맞췄다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailcost_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9494-prefix-repair-memodaytailcost-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9494-prefix-repair-memodaytailcost-gemma.npz)
+
+### R9495 속도와 정답 수를 함께 비교
+
+[측정 결과](../docs/tail-pair.md)에는 중앙값, 95백분위, CPU 합계와 PyTorch 추가·전체 할당 정점도 포함했다. 이력 전체의 평균과 이 고정 표본은 구별한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailcost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9495-prefix-repair-memodaytailcost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9495-prefix-repair-memodaytailcost-score.npz)
+
+### R9496 판독 결과와 자원 계산 검산
+
+FP32로 계산한 GPU 점수와 R9489 대응 점수의 차이 및 부호를 검사했다. 처리량 문턱은 유리수로 다시 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailcost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9496-prefix-repair-memodaytailcost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9496-prefix-repair-memodaytailcost-verify.npz)
+
+### R9497 질문에 영향을 주는 차이의 학습
+
+두 17층 입력 차이의 절댓값을 사용했다. 언어와 모델별로 128개 훈련 쌍을 사용했고 보고의 좌우를 뒤집어도 같은 점수를 내도록 했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailgate_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9497-prefix-repair-memodaytailgate-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9497-prefix-repair-memodaytailgate-fit.npz)
+
+### R9498 질문과 관계없는 기억의 사용 제한
+
+신뢰도가 중립이거나 질문의 답이 달라지지 않는다고 예측한 경우에는 양쪽 17층 x의 평균으로 답했다. 최종 점수 변화에는 별도 중립 판독이 필요하다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailgate_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9498-prefix-repair-memodaytailgate-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9498-prefix-repair-memodaytailgate-policy.npz)
+
+### R9499 관련성 판별과 최종 효과
+
+[관련성 시험](../docs/tail-pair.md)에서 예측한 충돌과 실제 충돌을 구별했다. 충돌 정답을 미리 준 진단은 채택 기준에서 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailgate_score.py) · [실험 정보](../research/results/rtm-autoresearch-9499-prefix-repair-memodaytailgate-score.json) · [원본 배열](../research/results/rtm-autoresearch-9499-prefix-repair-memodaytailgate-score.npz)
+
+### R9500 관련성 판독 재검산
+
+표준화와 정상 방정식, 신뢰도별 점수, 정정 및 철회 후 판정과 실제 충돌 여부를 제공한 진단을 별도 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailgate_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9500-prefix-repair-memodaytailgate-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9500-prefix-repair-memodaytailgate-verify.npz)
+
+### R9501 기준 요청 수의 이론적 최적화
+
+일치 조건에서 고정 세 번은 26.0715곳, 동적 계획은 26.0959곳이 기대 정답이다. 목표는 정답 수를 최대화하는 것이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayknown_theory.py) · [실험 정보](../research/results/rtm-autoresearch-9501-prefix-repair-memodayknown-theory.json) · [원본 배열](../research/results/rtm-autoresearch-9501-prefix-repair-memodayknown-theory.npz)
+
+### R9502 기준 요청의 오류가 달라지는 새 이력
+
+오류율 일치와 무정보, 역전의 세 조건을 만들었다. 이력 512개에서 같은 목표 조회 응답을 가진 두 환경을 짝지었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayknown_data.py) · [실험 정보](../research/results/rtm-autoresearch-9502-prefix-repair-memodayknown-data.json) · [원본 배열](../research/results/rtm-autoresearch-9502-prefix-repair-memodayknown-data.npz)
+
+### R9503 기준 요청의 실제 조회 내역
+
+매번 여덟 번 조회했다. 기준 요청도 호출 하나로 세었다. 전체 294,912회의 주소와 응답, 예측 확률과 실행 시간을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayknown_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9503-prefix-repair-memodayknown-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9503-prefix-repair-memodayknown-measure.npz)
+
+### R9504 기준 요청의 이득과 역전 손실
+
+[기준 요청 시험](../docs/known-probes.md)의 일치 조건에서 동적 조회는 32곳당 0.597곳을 더 맞혔다. 역전될 때는 0.613곳을 잃어 공통 정책으로 채택하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayknown_score.py) · [실험 정보](../research/results/rtm-autoresearch-9504-prefix-repair-memodayknown-score.json) · [원본 배열](../research/results/rtm-autoresearch-9504-prefix-repair-memodayknown-score.npz)
+
+### R9505 기준 요청 선택과 확률 검산
+
+정수 질량으로 고정 배분과 적응적 배분을 다시 계산했다. 다음 응답을 보기 전에 고른 주소, 실제 응답과 정정·철회 일치도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayknown_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9505-prefix-repair-memodayknown-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9505-prefix-repair-memodayknown-verify.npz)
+
+### R9506 기준 요청의 모델 답변 영향
+
+R9489의 고정 점수에 새 이력의 출처 신뢰도를 적용했다. 직접 방법과 내부 방법을 모두 재계산했다. 시험 문항은 재사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayknown_transfer.py) · [실험 정보](../research/results/rtm-autoresearch-9506-prefix-repair-memodayknown-transfer.json) · [원본 배열](../research/results/rtm-autoresearch-9506-prefix-repair-memodayknown-transfer.npz)
+
+### R9507 가능한 관측열의 확률 계산
+
+세 정책의 여덟 응답에 대한 768개 경로를 모두 열거했다. 동적 정책의 기대 개선은 일치와 역전에서 각각 +0.595928곳과 −0.595928곳이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayknownbound_paths.py) · [실험 정보](../research/results/rtm-autoresearch-9507-prefix-repair-memodayknownbound-paths.json) · [원본 배열](../research/results/rtm-autoresearch-9507-prefix-repair-memodayknownbound-paths.npz)
+
+### R9508 두 환경을 구별할 수 없는 조건
+
+[관측별 상한](../docs/known-probes.md)을 확인했다. 두 환경의 합산 기대 개선이 0을 넘지 못한다. 최대 손실을 0.1곳으로 제한하면 최선의 일치 조건 개선도 0.1곳이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayknownbound_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9508-prefix-repair-memodayknownbound-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9508-prefix-repair-memodayknownbound-verify.npz)
+
+### R9509 원장 확인을 허용한 새 이력
+
+두 복사본이 같은 오류를 낸다. 이력 512개를 새로 생성하고 모든 방식에서 같은 순서의 일곱 곳을 먼저 읽었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayledger_data.py) · [실험 정보](../research/results/rtm-autoresearch-9509-prefix-repair-memodayledger-data.json) · [원본 배열](../research/results/rtm-autoresearch-9509-prefix-repair-memodayledger-data.npz)
+
+### R9510 마지막 한 번의 원장 또는 캐시 조회
+
+SQLite로 실제 조회 131,072회를 실행했다. 원장은 정확하다고 가정했다. 원장 조회 위치만 다른 세 방법과 캐시만 보는 방법을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayledger_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9510-prefix-repair-memodayledger-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9510-prefix-repair-memodayledger-measure.npz)
+
+### R9511 충돌 위치를 확인한 효과
+
+[원장 한 번의 효과](../docs/known-probes.md)에서 위치 선택 기준을 비교했다. 같은 이력의 두 환경을 먼저 평균해 재표집했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayledger_score.py) · [실험 정보](../research/results/rtm-autoresearch-9511-prefix-repair-memodayledger-score.json) · [원본 배열](../research/results/rtm-autoresearch-9511-prefix-repair-memodayledger-score.npz)
+
+### R9512 원장 선택과 복원의 독립 검산
+
+여덟 응답의 결합 확률과 32곳의 사후확률, 원장 확인 대상, 정정·철회 내역과 채택 기준을 대조했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayledger_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9512-prefix-repair-memodayledger-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9512-prefix-repair-memodayledger-verify.npz)
+
+### R9513 원장 확인의 최종 판정 영향
+
+두 백본에서 R9489의 판독기를 유지하고 출처 신뢰도만 바꿨다. 주소의 방향을 맞힌 이득과 최종 질문을 더 맞힌 양을 구별했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayledger_transfer.py) · [실험 정보](../research/results/rtm-autoresearch-9513-prefix-repair-memodayledger-transfer.json) · [원본 배열](../research/results/rtm-autoresearch-9513-prefix-repair-memodayledger-transfer.npz)
+
+### R9514 관련성 입력에 최종 상태 추가
+
+기존 훈련 자료의 17층 입력 차이에 쓰기 제거 상태의 최종 은닉 차이를 추가했다. 나머지 판독 조건은 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailselect_fit.py) · [실험 정보](../research/results/rtm-autoresearch-9514-prefix-repair-memodaytailselect-fit.json) · [원본 배열](../research/results/rtm-autoresearch-9514-prefix-repair-memodaytailselect-fit.npz)
+
+### R9515 허용할 때와 차단할 때의 판정
+
+질문별 판별과 구분해 네 경로에서 허용할 때의 판정과 차단할 때의 기본 답을 먼저 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailselect_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9515-prefix-repair-memodaytailselect-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9515-prefix-repair-memodaytailselect-policy.npz)
+
+### R9516 같은 사용 빈도의 무작위 정책과 비교
+
+Gemma에서 내부 이동에 기존 판별을 적용한 효과는 무작위 허용 대비 +13.33건, Qwen은 +1.95건이었다. 직접 경로에도 이점이 있었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailselect_score.py) · [실험 정보](../research/results/rtm-autoresearch-9516-prefix-repair-memodaytailselect-score.json) · [원본 배열](../research/results/rtm-autoresearch-9516-prefix-repair-memodaytailselect-score.npz)
+
+### R9517 선택과 특징 확장 검산
+
+언어별 포함 확률과 항목별 가중 합을 다시 계산했다. 최종 상태를 추가한 효과는 Qwen +7.21건, Gemma +4.23건으로 8건 기준에 못 미쳤다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaytailselect_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9517-prefix-repair-memodaytailselect-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9517-prefix-repair-memodaytailselect-verify.npz)
