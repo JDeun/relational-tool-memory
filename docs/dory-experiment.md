@@ -2782,3 +2782,47 @@ $$
 - CPU에서 무작위 질의·키·값만 만든다. NumPy 난수 977801, 배치 2개, 질의 헤드 4개, 키 그룹 수 1·2, 차원 3·8, 항목 수 2·3, 비율 0·½·1·항목마다 다름, FP32·FP64를 교차한 64개 구성이다. 같은 구성의 네 비율과 두 정밀도에는 같은 난수를 쓴다. 두 출처의 항목 대응을 하나씩 순환해 어긋나게 만든 대조도 포함한다. 부호를 정하는 언어 정답이나 4B 가중치는 읽지 않는다.
 - 두 출처의 원래 항목별 질량, 대응이 맞을 때와 어긋날 때의 변화 벡터, 전체 읽기의 변화 벡터 및 철회 후 원래 읽기를 저장해 원격에서 확인한다. 별도 구현으로 모든 토큰의 확률을 재구성해 변화 벡터, 항목별 합과 구간 밖 확률 보존을 확인한다. 최대 절대 오차는 FP32에서 $10^{-5}$, FP64에서 $10^{-10}$으로 제한한다. 원본을 다시 읽었을 때는 같은 정밀도에서 완전히 일치해야 한다. 비율이 공통일 때만 위의 차이와 한도도 검사한다.
 - 두 항목의 스칼라 대조는 $P=Q=1/2$, $a_1,b_1$ 각각 0.1∼0.9를 0.1씩, $\alpha$는 0·½·1, 네 항목 값은 각각 −2·−1·1·2로 둔다. 62,208개 조합을 정수 산술로 검산한다. 두 방식이 읽기 부호를 바꾸는 경우, 양쪽의 항목별 값이 같을 때 원래 출력을 바꾸는 경우 및 옳은 대응만으로 부호 보존을 보장할 수 없는 반례를 기록한다. 양수만 양의 판정으로 센다. 이 유한 격자에서 바뀐 부호 수는 정확도가 아니다.
+
+### 항목별 읽기 보존의 검산 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/4e1dfe050e4d7b462cbe1ff40278ac4a7e1c707f) · [코드 고정](https://github.com/JDeun/relational-tool-memory/commit/26c999928e662ef278198dc7aab48b4dd3dd0abb) · [합성 원본 봉인](https://github.com/JDeun/relational-tool-memory/commit/8879d7b59ec7690abafb3ed8825833e6519c8cf4) · [설정](../research/results/rtm-dory2-field-4e1dfe050/field.json) · [행별 값](../research/results/rtm-dory2-field-4e1dfe050/field.npz) · [검산 결과](../research/results/rtm-dory2-field-4e1dfe050/check.json)
+
+**대응하는 항목의 값 벡터가 양쪽에서 모두 같을 때는 항목별 읽기가 원래 출력을 보존했다.** 항목의 이름이나 문장만 같은 경우에는 이 성질을 보장할 수 없다. 문맥을 거친 값 벡터가 달라질 수 있기 때문이다. 질문에 불필요한 항목까지 옮기는 위험도 남았다.
+
+| 스칼라 대조 | 경우의 수 | 항목별 방식의 출력 변화 / 부호 변화 | 전체 방식의 출력 변화 / 부호 변화 | 두 방식의 부호 불일치 |
+|---|---:|---:|---:|---:|
+| 두 항목의 값이 출처 간 각각 같음 | 3,888 | 0 / 0 | 1,728 / 304 | 304 |
+| 위 경우를 포함한 전체 | 62,208 | 54,072 / 12,540 | 39,992 / 10,360 | 6,492 |
+
+두 방식이 서로 다른 부호를 낸 6,492개 중 항목별 방식만 원래 부호를 바꾼 경우가 4,336개, 전체 방식만 바꾼 경우가 2,156개였다. 두 항목에 대한 차이의 한도는 62,208개 모두에서 정확히 등호가 됐다. 분모를 40으로 통일한 정수 계산을 별도 배열 연산으로 대조했다.
+
+예를 들어 두 보고서의 전체 비중은 같고 각 보고서 안에서 첫 항목 비중이 90%, 10%라고 하자. 첫 출처의 값은 (1, −2)이며 이쪽으로 비중을 모두 옮긴다.
+
+- 둘째 출처도 (1, −2)라면 원래 읽기 −0.50이 항목별 방식에서는 그대로고 전체 방식에서 +0.70으로 바뀐다.
+- 둘째 출처가 (1, 1)이면 원래 +0.85가 항목별 방식에서 −0.50, 전체 방식에서 +0.70이 된다. 첫 항목을 묻고 양쪽에서 같은 값을 줘도 둘째 항목의 차이가 부호를 바꿀 수 있다. **항목끼리 대응시키는 것만으로는 어느 항목이 질문과 관련 있는지 결정되지 않는다.**
+
+[합성 실행](../research/evaluations/rtm_repair_memodaydory_fieldtrial.py)은 한 출처의 항목만 순환해서 대응을 어긋나게 만든 경우까지 계산했다. 64개 구성 모두에서 대응을 틀리면 변화 벡터의 한 성분 이상이 0.00001 넘게 달라졌다. 원래 질의·키·값으로 다시 읽으면 64개 모두 처음과 비트 수준에서 일치했다. 이는 원본에 쓰지 않는 함수의 복원 성질이다. 지속적으로 바뀌는 서비스 메모리의 복원 성능은 따로 평가해야 한다.
+
+[항목별 계산](../research/evaluations/rtm_repair_memodaydory_field.py)을 [전체 토큰 확률 재구성](../research/evaluations/rtm_repair_memodaydory_fieldcheck.py)과 대조했다. 최대 절대 오차는 FP32에서 2.31×10⁻⁷, FP64에서 1.12×10⁻¹⁵ 이내였다. 공통 비율 48개 구성에서 차이의 식과 상한을 검사했고, 그중 두 항목을 쓴 24개에서 등호를 확인했다. 항목별 비율이 다른 나머지 16개에서는 평균 비율 ½로 전체 보고서 대조를 계산했고 공통 비율 수식 검산에서 제외했다.
+
+이 시험은 합성 헤드의 계산 검증이다. 4B 모델에서 실험한 14개 경로의 선택이나 판정은 변경하지 않는다. 항목의 대응과 관련성을 자동으로 찾는 능력, 4B에서의 정답률 및 비용은 검증하지 않았다.
+
+#### 항목별 읽기의 재현
+
+[독립 검산 실행기](../research/evaluations/rtm_repair_memodaydory_fieldproof.py) · [두 항목 정수 산술](../research/evaluations/rtm_repair_memodaydory_fieldgrid.py)
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+fld=research/results/rtm-dory2-field-4e1dfe050
+temp=$(mktemp -d)
+python -m unittest test_repair_memodaydory_field{,check,grid,proof}
+python ${dy}_fieldtrial.py "$temp"
+cmp "$fld/field.npz" "$temp/field.npz"
+python ${dy}_fieldproof.py "$fld" 6bf2b0029a2b78056d970ff20f2b90d4c0fb09ed3682fd103dc07a5c59d77205 > "$temp/check.json"
+cmp "$fld/check.json" "$temp/check.json"
+```
+
+같은 로컬 환경에서 구성을 다시 생성해 원본 두 파일과 검산 결과의 바이트 일치를 확인했다. 다른 환경에서는 PyTorch나 NumPy 버전에 따라 파일이 달라질 수 있다. 저장된 원본만 검산할 때는 재생성과 첫 번째 비교를 생략한다.
