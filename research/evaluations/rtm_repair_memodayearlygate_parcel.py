@@ -1,0 +1,148 @@
+"""Bilingual questions and reports from a fictional parcel delivery service."""
+
+ROWS = (
+    (
+        (
+            "Can I send an 8 kg parcel at the station kiosk?",
+            "Does the kiosk accept bank cards?",
+            "The kiosk takes parcels weighing up to 10 kg. You can pay by card or in cash.",
+            "The kiosk takes parcels weighing up to 10 kg. The machine takes cash only.",
+            "The kiosk takes parcels weighing up to 5 kg. You can pay by card or in cash.",
+            "The kiosk takes parcels weighing up to 5 kg. The machine takes cash only.",
+        ),
+        (
+            "역 안 무인 접수기에서 8kg짜리 소포를 보낼 수 있나요?",
+            "무인 접수기에서 카드로 결제할 수 있나요?",
+            "무인 접수기에서는 소포 한 개당 10kg까지 받습니다. 카드와 현금 모두 사용 가능합니다.",
+            "무인 접수기에서는 소포 한 개당 10kg까지 받습니다. 결제는 현금으로만 가능합니다.",
+            "무인 접수기에서는 소포 한 개당 5kg까지 받습니다. 카드와 현금 모두 사용 가능합니다.",
+            "무인 접수기에서는 소포 한 개당 5kg까지 받습니다. 결제는 현금으로만 가능합니다.",
+        ),
+    ),
+    (
+        (
+            "Will my parcel still be in the locker 36 hours after it arrives?",
+            "Do I get the locker code by text message?",
+            "We send the locker code by text message only. We hold parcels in the locker for 48 hours after arrival.",
+            "We send the locker code by email only. We hold parcels in the locker for 48 hours after arrival.",
+            "We send the locker code by text message only. We clear parcels from the locker 24 hours after arrival.",
+            "We send the locker code by email only. We clear parcels from the locker 24 hours after arrival.",
+        ),
+        (
+            "소포가 도착한 지 36시간이 지나도 보관함에 남아 있나요?",
+            "보관함 비밀번호는 문자로 받나요?",
+            "보관함 비밀번호는 문자로만 보내드립니다. 소포는 도착 후 48시간 동안 보관함에 둡니다.",
+            "보관함 비밀번호는 이메일로만 보내드립니다. 소포는 도착 후 48시간 동안 보관함에 둡니다.",
+            "보관함 비밀번호는 문자로만 보내드립니다. 소포는 도착 후 24시간이 지나면 보관함에서 꺼냅니다.",
+            "보관함 비밀번호는 이메일로만 보내드립니다. 소포는 도착 후 24시간이 지나면 보관함에서 꺼냅니다.",
+        ),
+    ),
+    (
+        (
+            "Does the delivery record include a photo?",
+            "Can I view the delivery record three weeks after delivery?",
+            "Each delivery record includes a photo of the parcel. Records stay online for four weeks after delivery.",
+            "Each delivery record includes a photo of the parcel. Records stay online for two weeks after delivery.",
+            "Each delivery record contains text only. Records stay online for four weeks after delivery.",
+            "Each delivery record contains text only. Records stay online for two weeks after delivery.",
+        ),
+        (
+            "배송 기록에 사진도 포함되나요?",
+            "배송을 마치고 3주가 지난 뒤에도 배송 기록을 볼 수 있나요?",
+            "모든 배송 기록에는 소포 사진이 들어갑니다. 배송 완료 후 4주 동안 기록을 조회할 수 있습니다.",
+            "모든 배송 기록에는 소포 사진이 들어갑니다. 배송 완료 후 2주 동안 기록을 조회할 수 있습니다.",
+            "모든 배송 기록은 글로만 작성합니다. 배송 완료 후 4주 동안 기록을 조회할 수 있습니다.",
+            "모든 배송 기록은 글로만 작성합니다. 배송 완료 후 2주 동안 기록을 조회할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I arrange for the driver to collect five returns in one visit?",
+            "Will the driver bring the return labels?",
+            "The driver brings a label for each return. A driver can collect up to six returns per visit.",
+            "Drivers carry no labels for returns. A driver can collect up to six returns per visit.",
+            "The driver brings a label for each return. A driver can collect up to four returns per visit.",
+            "Drivers carry no labels for returns. A driver can collect up to four returns per visit.",
+        ),
+        (
+            "기사님이 한 번 방문할 때 반품 소포 다섯 개를 맡길 수 있나요?",
+            "반품 운송장은 기사님이 가져오시나요?",
+            "반품 운송장은 기사님이 소포 수에 맞춰 가져옵니다. 기사님은 한 번에 반품 소포를 여섯 개까지 수거합니다.",
+            "기사님은 반품 운송장을 가지고 다니지 않습니다. 기사님은 한 번에 반품 소포를 여섯 개까지 수거합니다.",
+            "반품 운송장은 기사님이 소포 수에 맞춰 가져옵니다. 기사님은 한 번에 반품 소포를 네 개까지 수거합니다.",
+            "기사님은 반품 운송장을 가지고 다니지 않습니다. 기사님은 한 번에 반품 소포를 네 개까지 수거합니다.",
+        ),
+    ),
+    (
+        (
+            "Do I take a parcel with an orange sticker to the east counter?",
+            "Is the east counter open on Saturdays?",
+            "Orange stickers go to the east counter and blue ones to the west. The east counter opens Monday through Saturday.",
+            "Orange stickers go to the east counter and blue ones to the west. The east counter opens Monday through Friday only.",
+            "Orange stickers go to the west counter and blue ones to the east. The east counter opens Monday through Saturday.",
+            "Orange stickers go to the west counter and blue ones to the east. The east counter opens Monday through Friday only.",
+        ),
+        (
+            "주황색 스티커가 붙은 소포는 동쪽 창구로 가져가나요?",
+            "동쪽 창구는 토요일에도 문을 여나요?",
+            "주황색 스티커가 붙은 소포는 동쪽 창구에서, 파란색은 서쪽 창구에서 받습니다. 동쪽 창구는 월요일부터 토요일까지 운영합니다.",
+            "주황색 스티커가 붙은 소포는 동쪽 창구에서, 파란색은 서쪽 창구에서 받습니다. 동쪽 창구는 월요일부터 금요일까지만 운영합니다.",
+            "주황색 스티커가 붙은 소포는 서쪽 창구에서, 파란색은 동쪽 창구에서 받습니다. 동쪽 창구는 월요일부터 토요일까지 운영합니다.",
+            "주황색 스티커가 붙은 소포는 서쪽 창구에서, 파란색은 동쪽 창구에서 받습니다. 동쪽 창구는 월요일부터 금요일까지만 운영합니다.",
+        ),
+    ),
+    (
+        (
+            "After a missed delivery, can I request a second attempt online?",
+            "Can I choose an evening slot for the second attempt?",
+            "You can choose morning or evening redelivery. We accept redelivery requests through our website.",
+            "Only morning slots are available for redelivery. We accept redelivery requests through our website.",
+            "You can choose morning or evening redelivery. We take redelivery requests by phone only.",
+            "Only morning slots are available for redelivery. We take redelivery requests by phone only.",
+        ),
+        (
+            "부재로 배송을 못 받으면 온라인으로 재배송을 신청할 수 있나요?",
+            "재배송 시간대를 저녁으로 선택할 수 있나요?",
+            "재배송은 오전과 저녁 중 선택할 수 있습니다. 재배송 신청은 홈페이지에서 받습니다.",
+            "재배송은 오전 시간대만 선택할 수 있습니다. 재배송 신청은 홈페이지에서 받습니다.",
+            "재배송은 오전과 저녁 중 선택할 수 있습니다. 재배송 신청은 전화로만 받습니다.",
+            "재배송은 오전 시간대만 선택할 수 있습니다. 재배송 신청은 전화로만 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can a tube 85 cm long travel by express courier?",
+            "Does the courier need a signature at the door?",
+            "The express service accepts tubes up to 90 cm long. The courier must obtain a signature at the door.",
+            "The express service accepts tubes up to 90 cm long. The courier leaves the parcel at the door without a signature.",
+            "The express service accepts tubes up to 80 cm long. The courier must obtain a signature at the door.",
+            "The express service accepts tubes up to 80 cm long. The courier leaves the parcel at the door without a signature.",
+        ),
+        (
+            "길이가 85cm인 지관통을 특급 배송으로 보낼 수 있나요?",
+            "배송 기사가 문 앞에서 수령인 서명을 받아야 하나요?",
+            "특급 배송으로 보낼 수 있는 지관통의 최대 길이는 90cm입니다. 배송 기사는 문 앞에서 수령인 서명을 꼭 받아야 합니다.",
+            "특급 배송으로 보낼 수 있는 지관통의 최대 길이는 90cm입니다. 배송 기사는 서명을 받지 않고 문 앞에 소포를 놓고 갑니다.",
+            "특급 배송으로 보낼 수 있는 지관통의 최대 길이는 80cm입니다. 배송 기사는 문 앞에서 수령인 서명을 꼭 받아야 합니다.",
+            "특급 배송으로 보낼 수 있는 지관통의 최대 길이는 80cm입니다. 배송 기사는 서명을 받지 않고 문 앞에 소포를 놓고 갑니다.",
+        ),
+    ),
+    (
+        (
+            "Will 5,000 won cover the price of three small boxes?",
+            "Is packing tape free to use at the packing table?",
+            "Tape at the packing table is free to use. Small boxes cost 1,500 won each, including tax.",
+            "We charge for tape used at the packing table. Small boxes cost 1,500 won each, including tax.",
+            "Tape at the packing table is free to use. Small boxes cost 2,000 won each, including tax.",
+            "We charge for tape used at the packing table. Small boxes cost 2,000 won each, including tax.",
+        ),
+        (
+            "5천 원으로 소형 상자 세 개를 살 수 있나요?",
+            "포장대에서 테이프를 무료로 쓸 수 있나요?",
+            "포장대의 테이프는 무료로 이용할 수 있습니다. 소형 상자는 세금 포함 개당 1,500원입니다.",
+            "포장대의 테이프는 사용료를 받습니다. 소형 상자는 세금 포함 개당 1,500원입니다.",
+            "포장대의 테이프는 무료로 이용할 수 있습니다. 소형 상자는 세금 포함 개당 2,000원입니다.",
+            "포장대의 테이프는 사용료를 받습니다. 소형 상자는 세금 포함 개당 2,000원입니다.",
+        ),
+    ),
+)
