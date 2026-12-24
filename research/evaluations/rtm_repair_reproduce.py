@@ -797,6 +797,36 @@ ROUNDS = (
     ("memodaycausefact", ("policy", "score", "verify")),
     ("memodaycausedp", ("data", "measure", "policy", "score", "verify")),
     ("memodaycausesafe", ("measure", "policy", "score", "verify")),
+    (
+        "memodaypartial",
+        (
+            "data",
+            "measure",
+            "policy",
+            "qwen",
+            "gemma",
+            "seal",
+            "score",
+            "verify",
+            "cost",
+            "check",
+        ),
+    ),
+    (
+        "memodaytrustscale",
+        (
+            "data",
+            "policy",
+            "qwen",
+            "gemma",
+            "seal",
+            "score",
+            "verify",
+            "cost",
+            "check",
+            "compare",
+        ),
+    ),
 )
 CAPTURES = {
     6880,
@@ -1319,6 +1349,11 @@ CAPTURES = {
     9630,
     9640,
     9644,
+    9649,
+    9651,
+    9652,
+    9660,
+    9661,
 }
 
 
@@ -1363,6 +1398,7 @@ def _verify(item):
         9618,
         9640,
         9644,
+        9649,
     ):
         return n, "verified saved SQLite capture", len(saved)
     if n in CAPTURES:
