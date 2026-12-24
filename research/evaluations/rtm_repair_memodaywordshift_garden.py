@@ -1,0 +1,148 @@
+"""Bilingual questions and reports from a fictional community garden and nursery."""
+
+ROWS = (
+    (
+        (
+            "May I take home three packets from the seed library today?",
+            "Must I give the seed library some seeds from my harvest?",
+            "Each visitor may withdraw up to four envelopes a day. The seed library requires growers to give back some seeds from the crop.",
+            "Each visitor may withdraw up to four envelopes a day. The seed library makes all donations from the crop voluntary.",
+            "Each visitor may withdraw up to two envelopes a day. The seed library requires growers to give back some seeds from the crop.",
+            "Each visitor may withdraw up to two envelopes a day. The seed library makes all donations from the crop voluntary.",
+        ),
+        (
+            "오늘 씨앗 도서관에서 세 봉지를 받아 갈 수 있나요?",
+            "수확한 뒤 씨앗 도서관에 일부를 꼭 돌려줘야 하나요?",
+            "한 사람이 하루에 받아 갈 수 있는 양은 최대 네 봉입니다. 씨앗 도서관은 작물을 거둔 뒤 종자 일부를 반납하도록 정하고 있습니다.",
+            "한 사람이 하루에 받아 갈 수 있는 양은 최대 네 봉입니다. 씨앗 도서관은 작물을 거둔 뒤 종자를 기부할지 본인에게 맡깁니다.",
+            "한 사람이 하루에 받아 갈 수 있는 양은 최대 두 봉입니다. 씨앗 도서관은 작물을 거둔 뒤 종자 일부를 반납하도록 정하고 있습니다.",
+            "한 사람이 하루에 받아 갈 수 있는 양은 최대 두 봉입니다. 씨앗 도서관은 작물을 거둔 뒤 종자를 기부할지 본인에게 맡깁니다.",
+        ),
+    ),
+    (
+        (
+            "Can I get into the greenhouse at six in the evening on a Tuesday?",
+            "Does a visitor have to pay to see the greenhouse?",
+            "The greenhouse charges admission to every visitor. On weekdays the doors stay open from noon to 7 pm.",
+            "The greenhouse admits everyone free of charge. On weekdays the doors stay open from noon to 7 pm.",
+            "The greenhouse charges admission to every visitor. On weekdays the doors stay open from noon to 5 pm.",
+            "The greenhouse admits everyone free of charge. On weekdays the doors stay open from noon to 5 pm.",
+        ),
+        (
+            "화요일 저녁 여섯 시에 온실에 들어갈 수 있나요?",
+            "온실을 구경하려면 돈을 내야 하나요?",
+            "온실은 모든 관람객에게 입장료를 받습니다. 평일 입장 시간은 정오부터 오후 7시까지입니다.",
+            "온실은 누구에게나 무료로 개방합니다. 평일 입장 시간은 정오부터 오후 7시까지입니다.",
+            "온실은 모든 관람객에게 입장료를 받습니다. 평일 입장 시간은 정오부터 오후 5시까지입니다.",
+            "온실은 누구에게나 무료로 개방합니다. 평일 입장 시간은 정오부터 오후 5시까지입니다.",
+        ),
+    ),
+    (
+        (
+            "Will 10,000 won buy four sacks of compost at the nursery?",
+            "Can the nursery bring my compost to my house?",
+            "A sack of compost costs 2,000 won including tax. The nursery offers home delivery on all compost orders.",
+            "A sack of compost costs 2,000 won including tax. The nursery sells compost for pickup only.",
+            "A sack of compost costs 3,000 won including tax. The nursery offers home delivery on all compost orders.",
+            "A sack of compost costs 3,000 won including tax. The nursery sells compost for pickup only.",
+        ),
+        (
+            "묘목장에서 만 원으로 퇴비 네 포대를 살 수 있나요?",
+            "묘목장에서 퇴비를 집까지 가져다주나요?",
+            "퇴비는 세금 포함 한 포에 2,000원입니다. 묘목장은 퇴비 주문량과 관계없이 가정 배송을 합니다.",
+            "퇴비는 세금 포함 한 포에 2,000원입니다. 묘목장에서 파는 퇴비는 현장 수령만 가능합니다.",
+            "퇴비는 세금 포함 한 포에 3,000원입니다. 묘목장은 퇴비 주문량과 관계없이 가정 배송을 합니다.",
+            "퇴비는 세금 포함 한 포에 3,000원입니다. 묘목장에서 파는 퇴비는 현장 수령만 가능합니다.",
+        ),
+    ),
+    (
+        (
+            "Is a twelve-year-old old enough for the potting class?",
+            "Do I need to supply my own flowerpot for the class?",
+            "Everyone in the potting class must bring a container for their plant. Enrollment starts at age ten.",
+            "The potting class provides all containers, so nobody needs to bring one. Enrollment starts at age ten.",
+            "Everyone in the potting class must bring a container for their plant. Enrollment starts at age fourteen.",
+            "The potting class provides all containers, so nobody needs to bring one. Enrollment starts at age fourteen.",
+        ),
+        (
+            "만 열두 살도 분갈이 수업에 참여할 수 있는 나이인가요?",
+            "분갈이 수업에 쓸 화분은 제가 직접 준비해야 하나요?",
+            "분갈이 수업에 참여하는 사람은 각자 식물을 심을 용기를 가져와야 합니다. 수강 신청은 만 10세부터 받습니다.",
+            "분갈이 수업에서 심을 용기를 모두 제공하므로 따로 챙길 필요가 없습니다. 수강 신청은 만 10세부터 받습니다.",
+            "분갈이 수업에 참여하는 사람은 각자 식물을 심을 용기를 가져와야 합니다. 수강 신청은 만 14세부터 받습니다.",
+            "분갈이 수업에서 심을 용기를 모두 제공하므로 따로 챙길 필요가 없습니다. 수강 신청은 만 14세부터 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I keep a garden cart for an hour and a half on one loan?",
+            "May I drop off my garden cart at the south gate?",
+            "Each loan lasts up to 120 minutes. The garden accepts cart returns at both the north and south gates.",
+            "Each loan lasts up to 120 minutes. The garden accepts cart returns only at the north gate.",
+            "Each loan lasts up to 60 minutes. The garden accepts cart returns at both the north and south gates.",
+            "Each loan lasts up to 60 minutes. The garden accepts cart returns only at the north gate.",
+        ),
+        (
+            "텃밭 손수레를 한 번 빌려서 한 시간 반 동안 써도 되나요?",
+            "텃밭 남문에 손수레를 두고 반납할 수 있나요?",
+            "한 번 대여할 때 최장 120분까지 이용 가능합니다. 텃밭 손수레 회수 장소는 북문과 남문 두 곳입니다.",
+            "한 번 대여할 때 최장 120분까지 이용 가능합니다. 텃밭 손수레 회수 장소는 북문 한 곳뿐입니다.",
+            "한 번 대여할 때 최장 60분까지 이용 가능합니다. 텃밭 손수레 회수 장소는 북문과 남문 두 곳입니다.",
+            "한 번 대여할 때 최장 60분까지 이용 가능합니다. 텃밭 손수레 회수 장소는 북문 한 곳뿐입니다.",
+        ),
+    ),
+    (
+        (
+            "Will an empty seedling tray still qualify for a refund after ten days?",
+            "Do I get the tray deposit back in cash?",
+            "The nursery repays all seedling tray deposits in banknotes. We accept empty trays for refunds up to two weeks after purchase.",
+            "The nursery repays all seedling tray deposits by bank transfer only. We accept empty trays for refunds up to two weeks after purchase.",
+            "The nursery repays all seedling tray deposits in banknotes. We accept empty trays for refunds only during the first week after purchase.",
+            "The nursery repays all seedling tray deposits by bank transfer only. We accept empty trays for refunds only during the first week after purchase.",
+        ),
+        (
+            "모종판을 산 지 열흘 뒤에 빈 판을 가져가도 보증금을 돌려받나요?",
+            "모종판 보증금은 현금으로 돌려주나요?",
+            "묘목장에서는 모종판 보증금을 모두 지폐로 지급합니다. 구매 후 2주 이내에 빈 판을 반납하면 환급 대상입니다.",
+            "묘목장에서는 모종판 보증금을 계좌 이체로만 지급합니다. 구매 후 2주 이내에 빈 판을 반납하면 환급 대상입니다.",
+            "묘목장에서는 모종판 보증금을 모두 지폐로 지급합니다. 구매 후 1주 이내에 빈 판을 반납해야만 환급 대상입니다.",
+            "묘목장에서는 모종판 보증금을 계좌 이체로만 지급합니다. 구매 후 1주 이내에 빈 판을 반납해야만 환급 대상입니다.",
+        ),
+    ),
+    (
+        (
+            "Can my group of seven join a single orchard tour?",
+            "May I join an orchard tour without booking ahead?",
+            "The guide takes up to eight people per outing. Orchard tours welcome walk-ins.",
+            "The guide takes up to eight people per outing. Orchard tours require advance reservations.",
+            "The guide takes up to six people per outing. Orchard tours welcome walk-ins.",
+            "The guide takes up to six people per outing. Orchard tours require advance reservations.",
+        ),
+        (
+            "일곱 명이 한 팀으로 과수원 견학을 한 번에 할 수 있나요?",
+            "과수원 견학은 미리 신청하지 않고 당일에 가도 되나요?",
+            "해설사가 한 번에 안내하는 인원은 최대 여덟 명입니다. 과수원 견학은 예약 없이 현장에서 참여할 수 있습니다.",
+            "해설사가 한 번에 안내하는 인원은 최대 여덟 명입니다. 과수원 견학은 사전 예약이 필수입니다.",
+            "해설사가 한 번에 안내하는 인원은 최대 여섯 명입니다. 과수원 견학은 예약 없이 현장에서 참여할 수 있습니다.",
+            "해설사가 한 번에 안내하는 인원은 최대 여섯 명입니다. 과수원 견학은 사전 예약이 필수입니다.",
+        ),
+    ),
+    (
+        (
+            "At the strawberry patch, may I pick 750 grams of fruit in a day?",
+            "Can I use my own basket at the strawberry patch?",
+            "The strawberry patch lets visitors use containers from home. The daily picking limit per person is one kilogram.",
+            "Only containers issued by the strawberry patch are allowed. The daily picking limit per person is one kilogram.",
+            "The strawberry patch lets visitors use containers from home. The daily picking limit per person is half a kilogram.",
+            "Only containers issued by the strawberry patch are allowed. The daily picking limit per person is half a kilogram.",
+        ),
+        (
+            "딸기밭에서 하루에 혼자 750그램을 따도 되나요?",
+            "딸기밭에서 제가 가져온 바구니를 써도 되나요?",
+            "딸기밭에서는 집에서 챙겨 온 용기를 사용할 수 있습니다. 하루 수확 한도는 한 사람당 1킬로그램입니다.",
+            "딸기밭에서 나눠 주는 용기만 사용할 수 있습니다. 하루 수확 한도는 한 사람당 1킬로그램입니다.",
+            "딸기밭에서는 집에서 챙겨 온 용기를 사용할 수 있습니다. 하루 수확 한도는 한 사람당 500그램입니다.",
+            "딸기밭에서 나눠 주는 용기만 사용할 수 있습니다. 하루 수확 한도는 한 사람당 500그램입니다.",
+        ),
+    ),
+)
