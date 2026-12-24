@@ -13,7 +13,7 @@ from rtm_repair_memodaytrustscale_counts import contexts, routes
 eq = np.testing.assert_array_equal
 
 
-def physical(raw, panel, idx, i, ref):
+def physical(raw, panel, idx, i, ref, *, match_first=True):
     row = {
         k: raw[k][idx]
         for k in ("x", "z", "prob", "grid", "delta", "moved", "live", "errors")
@@ -33,7 +33,7 @@ def physical(raw, panel, idx, i, ref):
         row["prob"], expected.reshape(16, 16), rtol=0, atol=1e-9, equal_nan=False
     )
     eq(row["prob"] >= 0.5, expected.reshape(16, 16) >= 0.5)
-    if idx == 0:
+    if match_first and idx == 0:
         first = m.prev.read(9651 + i)
         for k in ("x", "z"):
             eq(first[k], row[k].reshape(first[k].shape))
