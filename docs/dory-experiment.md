@@ -2722,3 +2722,34 @@ $$
 - 32쌍을 **정답을 모른 채** $|T|$의 크기로 정렬하는 것이 상충 16쌍과 불변 16쌍을 구별하는 데 유리한지 본다. 대조는 단독·직접 5종·주 후보·균등·반대에서 각각 얻은 $|d_j|$ 및 $|B|$다. 계산 순서는 $T,B,d_0,d_1,d_2,d_3,d_5,d_8,d_{10},d_{11},d_{12}$다. 언어를 섞은 256개 상충·불변 조합과 각 언어의 64개 조합에서 높은 쪽에 1점, 동률에 반점을 주어 평균한 AUROC를 보고한다. 같은 상황과 언어 안에서 두 질문을 비교한 16개 결과도 따로 보고한다.
 - 주 진단이 유망하려면 $|T|$의 전체 AUROC가 $|d_0|$, $|d_8|$ 및 최고 직접 방식보다 모두 높아야 한다. 영어와 한국어 모두에서 $|d_0|$와 $|d_8|$ 중 높은 값 이상이어야 한다. 추가로 상충 16쌍 중 A의 정답이 긍정일 때 $T>0$, B가 긍정일 때 $T<0$인 쌍의 수와 0인 수를 보고한다. 표본 수는 상황 8개이며 256개를 독립 관측으로 세지 않는다.
 - 14개 실측 원본 봉인 후에만 11개 부호 있는 점수 차이를 저장한다. 파생값도 원격 봉인하고 확인한 후 원래 주 판정과 검산을 마치고 이 진단을 채점한다. 두 경로 8과 11을 모두 요구하므로 실행 비용은 두 경로 총시간을 더하고 순차 실행 피크 RSS 중 큰 값을 쓴다. 상충 여부의 순위 진단은 64행 정답률과 별개이며 8번 후보의 채택 판정을 바꾸지 않는다.
+
+### 지목 문장과 읽은 출처를 분리하는 진단의 재현 순서
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/3f192bbaff45c117387d751d5133c7b368812347) · [부호 있는 점수 차이와 순위](../research/evaluations/rtm_repair_memodaydory_factor.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_factorcheck.py) · [주 실험 재현](#마지막-질의-14개-경로의-재현-순서)
+
+두 지목별 읽기 효과를 독립된 식으로 다시 계산한다. 방향과 크기를 분리하기 위해 부호 있는 원본 차이를 먼저 보존한다. 지목을 바꿔도 답이 그대로여야 하는 질문에서 내부 읽기의 영향이 강하면 순위 성능이 낮아질 수 있다. 이 진단은 경험 중 어느 부분이 질문과 관련 있는지를 측정한다. 정보 출처가 실제로 믿을 만한지까지 판단하는 검사는 아니다.
+
+1. 14개 경로의 원본 두 건을 원격에서 확인한 직후, **정답을 열기 전에** 아래 명령으로 11개 차이를 봉인한다. 주 실험의 채점 파일이 이미 있으면 새로 봉인할 수 없다. 기존 결과를 검산할 때는 저장된 원본과 파생값을 사용한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-cpu-route-9c89de834
+fr=research/results/rtm-dory2-factor-3f192bbaf
+route_sha256=$(shasum -a 256 "$rr/route.json" | cut -d " " -f 1)
+mkdir "$fr"
+python ${dy}_factor.py freeze "$rr" "$route_sha256" "$fr"
+```
+
+2. `factor.json`과 `factor.npz`를 별도 커밋으로 원격 연구 브랜치에 올려 확인한다. 이후에만 [주 실험 3단계](#마지막-질의-14개-경로의-재현-순서)의 `score`, `verify`, `detail`을 마친다. 아래 명령은 주 판정을 다시 검산하고 나서 두 번째 봉인을 확인한 값으로 진단한다.
+
+```sh
+factor_sha256=$(shasum -a 256 "$fr/factor.json" | cut -d " " -f 1)
+python ${dy}_factor.py verify "$rr" "$route_sha256" "$fr" "$factor_sha256" > "$fr/check.json"
+```
+
+상충과 불변을 비교하는 순서, 언어별 순서, 같은 상황에서의 비교, 동률, 방향과 0점 수를 각각 검산한다. 순차 비용은 두 경로의 모델 실측을 합산한 것으로 순위를 계산하는 후처리 비용은 제외된다. 8과 11의 결과를 두 통계량에서 같이 사용하므로 두 번 합산하지 않는다. 가상 양언어 문항의 점수로 파일 변조와 봉인 순서를 검사하고, 기존 합성 SQLite 이력과 결합해 14개 경로의 정정·철회 검산부터 11개 차이의 순위 진단까지 확인했다.
+
+```sh
+python -m unittest test_repair_memodaydory_factor{,check,archive,replay}
+```
