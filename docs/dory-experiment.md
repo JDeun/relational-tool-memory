@@ -2607,3 +2607,118 @@ PY
 - 주 후보 8이 13보다 정답이 두 건 이상 많고 상충·불변 모두 줄지 않아야 한다. 8은 단독, 직접 대조 1·2·3·5·12, 기존 RTM 4·6, 균등과 반대 방향 10·11보다 각각 더 맞혀야 한다. 최고 직접 대조는 정답 수 내림차순, 총시간과 번호 오름차순으로 정한다. 이에 비해 정답당 시간과 전체 피크 RSS가 모두 1.05배 이내여야 한다. 7과 9는 위치 효과를 보는 탐색 경로다. 주 후보를 사후 교체하지 않는다.
 - 8과 12는 답 직전의 개입 벡터를 성분별로 비교한다. 8·10·11·12의 개입 전 확률 질량이 일치하는지 확인한다. FP32의 성분별 절대 오차 10⁻⁶, 상대 오차 10⁻⁵까지 허용한다. 모든 경로에서 출력 점수, 총시간과 배치 지연, 자식 프로세스의 전체·추가 피크 RSS를 수집한다. 진단값의 저장은 시간 측정 뒤에 한다. 새로운 출처를 조회하지 않고 기존 이력에 대한 수리·철회 재생도 검산한다.
 - 입력과 구현을 원격에 고정한다. 워밍업 한 건 및 112회 측정과 종료를 확인한다. 통합 원본 두 건을 회수해 원격 봉인 및 확인을 마친 뒤 채점한다. 12개 경로의 주 판정과 보조 검산을 완료했다. 다른 프로세스가 GPU를 사용할 때만 이 CPU 시험을 시작하고, 연구용 모델은 한 번에 한 개만 실행한다.
+
+### 마지막 질의 14개 경로의 재현 순서
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/9c89de8342345abb39b950f6a2a3fed62e710dad) · [구현과 입력 고정](https://github.com/JDeun/relational-tool-memory/commit/e37d7a29d47429a7265ce989156330d570e7233d) · [문항](../research/evaluations/rtm_repair_memodaydory_route_cases.py) · [본문 위치 검사](../research/evaluations/rtm_repair_memodaydory_routespans.py) · [층 내부 개입](../research/evaluations/rtm_repair_memodaydory_route.py) · [실행](../research/evaluations/rtm_repair_memodaydory_route_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_route_score.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_route_check.py)
+
+2026-12-24 22:18:54 KST에 GB10에서 시작했다. 직전 시험의 종료와 봉인을 확인했다. GPU는 별도 서버가 사용 중이었고 연구 잠금 두 개가 모두 비어 있었다. CPU만 사용하며 GPU 본 실험은 보류했다. 지목 문장의 A와 B가 토큰에서 구별됐고, 64행의 본문 범위와 토큰이 일치했다. 4B 모델 가중치는 한 벌을 공유한다. 13은 직전 후보의 GDP 개입을 그대로 사용하고 7∼12는 새 방식으로 읽는다. 실행 전 로컬 테스트 386개와 R9749∼R9751 검사를 통과했다.
+
+#### 1. 입력과 실행 파일
+
+96개 문장은 기존 여섯 묶음의 문장과 겹치지 않는다. 양쪽 언어의 API·MCP·라이브러리·프레임워크 보고서는 가상이다. 입력·고정 계수·코드 압축 파일의 SHA-256은 다음과 같다.
+
+| 파일 | 해시 |
+|---|---|
+| [questions.npz](../research/results/rtm-dory2-cpu-route-9c89de834/questions.npz) | `f8a933bb86d5039e6b54855fa5dcdbe6ef1abe4a7b47cf01d12f1a088c4b0485` |
+| [weights.npz](../research/results/rtm-dory2-cpu-mistake-db514a2a1/weights.npz) | `cf66916ca18f64298945f37ba0417218bdae93ba27481b6a1f8a4ad677e4d227` |
+| [frozen.npz](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/frozen.npz) | `ea39483685d58c90d963d3bad7c314a4a46c26e4fb4702d6b6d3f994f1d71c31` |
+| code.tgz | `7a0977a85d2f422b68b7d68e1b1e6ff1fdd872bf01603ac7904326e24a921c94` |
+
+코드 압축 파일에는 파일 시각도 들어가므로 다시 묶을 때 해시가 달라질 수 있다. 계수 두 개는 GB10에 있던 파일을 복사했다. 동일한 입력의 사본을 별도로 준비하고 실제로 전송한 파일은 코드, 질문, 해시 목록 세 개다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_route{,audit,check,spans,_run,_cases,_check,_score}
+temp=$(mktemp -d)
+python ${dy}_route_prepare.py "$temp"
+rr=research/results/rtm-dory2-cpu-route-9c89de834
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+cmp "$temp/questions.npz" "$rr/questions.npz"
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$rr/questions.npz" "$mf/weights.npz" "$bw/frozen.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,route_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz weights.npz frozen.npz > files.sha256)
+```
+
+#### 2. 입력만 먼저 검사한 뒤 실측
+
+새 폴더에서만 실행한다. 저장된 결과를 검산할 때는 3단계로 바로 간다. 앞선 실험이 모두 끝났고 GPU를 다른 서비스가 사용하며 연구 실행이 없을 때만 진행한다.
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/route-9c89de834"
+test ! -e out
+cp ../pulse-b6ba31145/weights.npz ../boundwrite-f154c418f/frozen.npz .
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" "$PYTHONPATH/rtm_repair_memodaydory_route_run.py" "$PWD/../checkpoint" "$PWD/out" --preflight
+test -z "$(ls -A out)"
+echo token-marks-verified
+date
+nvidia-smi --query-compute-apps=pid,name --format=csv
+nvidia-smi --query-gpu=utilization.gpu --format=csv
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/route-9c89de834"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../pulse-b6ba31145
+test -s "$prior/out/pulse.json"
+test -s "$prior/out/pulse.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 96
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+test ! -e lock.pid; test ! -e compute.log
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_route_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+#### 3. 원격 봉인과 검산
+
+워밍업 1건과 `batch-*.npz` 112건, 통합 파일 생성, 프로세스 종료, 잠금 해제를 확인한다. GB10의 `out/route.json`과 `out/route.npz`를 로컬의 `$rr`에 함께 회수한다. 두 장치에서 파일 해시를 대조하고, 실행 정보가 가리키는 사전 등록·체크포인트·표시 입력·두 계수·원본을 확인한다. **통합 원본 두 파일을 연구 브랜치에 올리고 원격 커밋을 확인하기 전에는 점수와 정답을 열지 않는다.** 별도 가설의 파생값을 봉인할 때는 이 단계와 아래 첫 채점 사이에 처리한다.
+
+```sh
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-cpu-route-9c89de834
+route_sha256=$(shasum -a 256 "$rr/route.json" | cut -d " " -f 1)
+python ${dy}_route_score.py score "$rr" "$route_sha256" > "$rr/scores.json"
+python ${dy}_route_score.py verify "$rr" "$route_sha256" > "$rr/check.json"
+python ${dy}_route_score.py detail "$rr" "$route_sha256" > "$rr/detail.json"
+```
+
+8과 12의 3,072차원 개입 벡터와 8·10·11·12의 24개 헤드별 원래 확률 질량을 검사한다. 개입이 5% 상한에 걸린 행 수와 실제 쓴 길이를 기록한다. 상한에 걸린 경우 본문 간 비중을 목표 방향으로 일부만 옮긴 것이다. 총시간은 8회 배치를 합친 값이며, 공통 입력 전처리·모델 로딩·자식 프로세스 생성·측정 파일 저장은 제외한다. 개입과 진단값을 계산하는 비용은 포함한다. 메모리는 배치별 자식 프로세스에서 관측한 최고 RSS와 시작 직전 대비 증가량을 각각 비교한다.
+
+## 별도 진단 등록 · 출처를 바꿀 때 답이 달라져야 하는 질문의 구별
+
+직전 [공통 점수 보정](#출처-간-점수-차이를-반영한-보조-판정)에서는 어느 보고서가 더 긍정적인지 잘 맞혀도, 출처를 바꾸면 답이 바뀌는 질문을 잘 구별해야 실제로 이득이 났다. 새 14개 경로를 그대로 두고 다음 진단을 별도 등록한다. 아직 새 측정의 점수나 답을 열지 않았다. 새 모델 호출과 정답에 따른 문턱 조정은 없다.
+
+보고서 A와 B를 각각 지목한 질문에서, 경로 $j$의 긍정 점수와 부정 점수 차이를 $s_{j,A},s_{j,B}$라고 둔다. $d_j=s_{j,A}-s_{j,B}$를 계산한다. 8은 지목한 쪽으로 읽기를 옮기고 11은 반대쪽으로 옮긴다. 지목 문장을 고정하면서 실제 읽는 쪽만 바꾼 효과를 두 지목에서 평균하면
+
+$$
+T=\tfrac12[(s_{8,A}-s_{11,A})+(s_{11,B}-s_{8,B})]=(d_8-d_{11})/2.
+$$
+
+두 방향에서 평균한 지목 문장 효과는 $B=(d_8+d_{11})/2$다. $T+B=d_8$이고 $B-T=d_{11}$이다. 이 식은 네 번의 출력에 관한 항등식이다. 쓰기 상한과 지목에 따라 바뀌는 모델 상태 때문에 $T$에는 지목과 무관한 절대적인 인과 효과라는 해석을 붙이지 않는다.
+
+- 32쌍을 **정답을 모른 채** $|T|$의 크기로 정렬하는 것이 상충 16쌍과 불변 16쌍을 구별하는 데 유리한지 본다. 대조는 단독·직접 5종·주 후보·균등·반대에서 각각 얻은 $|d_j|$ 및 $|B|$다. 계산 순서는 $T,B,d_0,d_1,d_2,d_3,d_5,d_8,d_{10},d_{11},d_{12}$다. 언어를 섞은 256개 상충·불변 조합과 각 언어의 64개 조합에서 높은 쪽에 1점, 동률에 반점을 주어 평균한 AUROC를 보고한다. 같은 상황과 언어 안에서 두 질문을 비교한 16개 결과도 따로 보고한다.
+- 주 진단이 유망하려면 $|T|$의 전체 AUROC가 $|d_0|$, $|d_8|$ 및 최고 직접 방식보다 모두 높아야 한다. 영어와 한국어 모두에서 $|d_0|$와 $|d_8|$ 중 높은 값 이상이어야 한다. 추가로 상충 16쌍 중 A의 정답이 긍정일 때 $T>0$, B가 긍정일 때 $T<0$인 쌍의 수와 0인 수를 보고한다. 표본 수는 상황 8개이며 256개를 독립 관측으로 세지 않는다.
+- 14개 실측 원본 봉인 후에만 11개 부호 있는 점수 차이를 저장한다. 파생값도 원격 봉인하고 확인한 후 원래 주 판정과 검산을 마치고 이 진단을 채점한다. 두 경로 8과 11을 모두 요구하므로 실행 비용은 두 경로 총시간을 더하고 순차 실행 피크 RSS 중 큰 값을 쓴다. 상충 여부의 순위 진단은 64행 정답률과 별개이며 8번 후보의 채택 판정을 바꾸지 않는다.
