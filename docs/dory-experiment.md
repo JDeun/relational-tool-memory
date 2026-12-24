@@ -8,7 +8,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
-| [질문 단위 환산 22개 경로](#질문의-단위-환산을-비교하는-22개-경로의-재현-순서) | 도구와 질문의 수치 단위를 맞춘 효과를 원래 문장과 비교한다. [환산과 두 쓰기를 구분하는 검산](#세-요인의-상호작용과-정답에-꼭-필요한-조작)을 준비했다. |
+| [질문 단위 환산 22개 경로](#질문의-단위-환산을-비교하는-22개-경로의-재현-순서) | 도구와 질문의 수치 단위를 맞춘 효과를 원래 문장과 비교한다. [환산과 두 쓰기를 구분하는 검산](#세-요인의-상호작용과-정답에-꼭-필요한-조작)과 [배치 길이 분석](#전체-길이가-줄어도-배치-최댓값이-늘어난-경우)을 준비했다. |
 | [마지막 층 직전 쓰기 30개 경로](#즉시-쓰기와-지연-쓰기를-비교한-30개-경로의-결과) | 단독 52/64, 분리 단독 58, 지연 RTM과 최고 직접은 같은 60개를 맞혔다. [한국어 오답](#네-오답이-모두-한국어-긍정인-이유를-좁히기)과 [부호 및 자원 민감도](#최종-보정-진단과-자원-민감도-결과)를 확인했다. |
 | [지목 본문 분리 24개 경로](#지목한-보고서의-본문을-분리한-24개-경로의-결과) | 단독 54/64, 분리 단독 58, 최고 직접 60, 주 후보 61이었다. 초기 RTM 뒤 최종 벡터 합산은 62였다. [시간과 메모리](#분리-후-시간과-메모리) 및 [잘못된 출처 선택](#지목-하나가-잘못되면-뒤집히는-우위)을 검산했다. |
 | [중간 부호 조절 20개 경로](#두-지목의-중간-판독-부호를-사용한-20개-경로의-결과) | 단독 53/64, 주 후보 51, 최고 직접 57이었다. [상충 두 건을 잃었고](#상충에서-잃은-두-답) [정답당 시간이 12.41% 길었다](#비용과-실행-순서의-영향). |
@@ -4280,3 +4280,41 @@ python ${dy}_cube.py physical "$cc" "$unit_sha256" a3265cd1b8d1f187993e3a5f04be3
 - 균등 순열에서 배치 수가 $b$이면 $E[D^2]=b E[d(S)^2]+b(b-1) E[d(S)d(U)]$다. 두 배치 $S,U$는 겹치지 않으며 독립 표본으로 취급하지 않는다. 부분집합별 합에 포함·배제를 적용한 계산과, 최댓값의 누적분포로 따로 구한 정수 조합 수를 유리수로 대조한다.
 - 합성 시험은 길이가 5·6·7·8인 쌍을 두 번 놓고 뒤 네 쌍에 각각 −2부터 +2까지 정수만큼 더하는 625가지다. 평균과 분산을 원격 봉인한 뒤 각 경우의 35개 분할 전수 및 위 두 구현을 대조한다. 전체 길이 합이 줄어도 $D>0$인 분할이 있는지, 평균도 양수인 경우가 있는지 센다.
 - 4B 실측에서는 원본 두 파일의 원격 봉인과 채점·독립 검산·상세 검산 및 세 요인 검산 후에만 배치별 길이를 사용한다. 유효 토큰 합, 실제 배치별 최댓값, $D$와 임의 순서에서의 평균·분산을 기록한다. 후보나 비용 판정은 바꾸지 않는다. 선형 투영에서 중복되는 위치를 공유하고 연산마다 패딩을 다르게 처리하므로 이 수치는 총연산량·처리 시간·실제 메모리를 대체할 수 없다.
+
+### 전체 길이가 줄어도 배치 최댓값이 늘어난 경우
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/d7fb4f67f68d2bab11cc2a8a38f049fc32fb249c) 후 [합성 길이와 계산값](../research/results/rtm-dory2-width-d7fb4f67f/width.npz) 및 [파일 정보](../research/results/rtm-dory2-width-d7fb4f67f/width.json)를 [원격에 봉인](https://github.com/JDeun/relational-tool-memory/commit/77d0d16d21f7dbe48e6447d3634562fac6bb74c9)했다. [부분집합을 합산한 값](../research/evaluations/rtm_repair_memodaydory_width.py), [최댓값 분포로 구한 값](../research/evaluations/rtm_repair_memodaydory_widthcheck.py), 35개 분할의 전수 계산이 두 지수에서 625가지 모두 일치했다. [검산 결과](../research/results/rtm-dory2-width-d7fb4f67f/grid.json)에서 길이 합이 감소한 270가지 중 167가지에 배치 최댓값 합이 증가하는 분할이 있었다. 그중 87가지는 모든 분할의 평균도 증가했다. 제곱합에서도 두 집계가 각각 167가지와 87가지였다.
+
+예를 들어 5·6·7·8·5·6·7·8의 뒤 네 길이를 3·4·5·9로 바꾸면 쌍별 길이의 합은 52에서 47로 줄어든다.
+
+| 1부터 센 쌍 번호로 나눈 두 배치 | 최대 길이의 변화 | 최댓값 합의 차이 | 제곱합의 차이 |
+|---|---|---:|---:|
+| 1·2·3·4와 5·6·7·8 | 8·8 → 8·9 | +1 | +17 |
+| 1·5·6·7과 2·3·4·8 | 7·8 → 5·9 | −1 | −7 |
+
+35개 분할 전체의 평균 차이는 각각 $6/7$과 $76/5$다. 두 배치가 같은 쌍을 가져갈 수 없으므로 분산을 계산할 때 양쪽에 들어간 쌍이 겹치는 항을 제외한다. $w_A=\sum_{S\supseteq A} d(S)$라 두면 $\sum_A(-1)^{|A|} w_A^2$에서 두 배치가 겹치는 항의 계수는 0이 된다. 서로소인 순서쌍만 계수가 1이다. 이 계산에서 시간이나 RSS의 개선 여부를 판정하지 않는다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-width-d7fb4f67f
+temp=$(mktemp -d)
+python -m unittest test_repair_memodaydory_width{,check}
+python ${dy}_width.py capture "$temp"
+cmp "$temp/width.json" "$cc/width.json"
+cmp "$temp/width.npz" "$cc/width.npz"
+python ${dy}_width.py grid "$temp" d7977c40da94cbb1b5c305efa054f0913bffe3e803268dbad78431b6333e0770 > "$temp/grid.json"
+cmp "$temp/grid.json" "$cc/grid.json"
+```
+
+#### 세 요인 검산 뒤에만 실행할 배치 길이 분석
+
+동일한 봉인으로 세 요인 검산까지 끝냈는지 먼저 확인한다. `lengths`는 두 보고서를 사용하는 경로, `isolatedLengths`는 한 보고서씩 처리하는 경로에 대응한다. 각 배열의 첫 행은 원문, 둘째 행은 환산문이다.
+
+```bash
+cc=research/results/rtm-dory2-cpu-unit-b7b2df568
+unit_sha256=$(shasum -a 256 "$cc/unit.json" | cut -d " " -f 1)
+temp=$(mktemp -d)
+python ${dy}_width.py physical "$cc" "$unit_sha256" d7977c40da94cbb1b5c305efa054f0913bffe3e803268dbad78431b6333e0770 > "$temp/width.json" &&
+  if test -f "$cc/width.json"; then cmp "$temp/width.json" "$cc/width.json"; else cp -n "$temp/width.json" "$cc/"; fi
+```

@@ -61,3 +61,21 @@ class Width(unittest.TestCase):
             (folder / "cube.json").write_text("{}")
             with self.assertRaisesRegex(ValueError, "factorial"):
                 w.physical(folder, "x", "y")
+
+    def test_grid_rejects_changed_archives(self):
+        import json
+        import shutil
+
+        with TemporaryDirectory() as d:
+            here = Path(d)
+            for suffix in ("json", "npz"):
+                name = f"width.{suffix}"
+                shutil.copyfile(w.ROOT / name, here / name)
+            digest = "d7977c40da94cbb1b5c305efa054f0913bffe3e803268dbad78431b6333e0770"
+            self.assertEqual(
+                w.grid(here, digest), json.loads((w.ROOT / "grid.json").read_text())
+            )
+            raw = here / "width.npz"
+            raw.write_bytes(raw.read_bytes() + b"void")
+            with self.assertRaises(ValueError):
+                w.grid(here, digest)
