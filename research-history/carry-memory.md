@@ -18868,6 +18868,130 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9616-조회-재생과-순서-효과-검산)에서 입력과 검증 범위를 확인한다.
 
+## R9617 촬영 장비 대여와 공동 정원 질문
+
+[실험 기록](experience-trust-followup.md#r9617-촬영-장비-대여와-공동-정원-질문)에서 입력과 검증 범위를 확인한다.
+
+## R9618 새 이력과 실제 복사본 조회
+
+[실험 기록](experience-trust-followup.md#r9618-새-이력과-실제-복사본-조회)에서 입력과 검증 범위를 확인한다.
+
+## R9619 과거 여섯 묶음의 훈련 입력
+
+[실험 기록](experience-trust-followup.md#r9619-과거-여섯-묶음의-훈련-입력)에서 입력과 검증 범위를 확인한다.
+
+## R9620 Qwen의 설명별 쓰기 학습
+
+[실험 기록](experience-trust-followup.md#r9620-qwen의-설명별-쓰기-학습)에서 입력과 검증 범위를 확인한다.
+
+## R9621 Gemma의 설명별 쓰기 학습
+
+[실험 기록](experience-trust-followup.md#r9621-gemma의-설명별-쓰기-학습)에서 입력과 검증 범위를 확인한다.
+
+## R9622 Qwen 원인 선택과 실제 내부 이동
+
+[실험 기록](experience-trust-followup.md#r9622-qwen-원인-선택과-실제-내부-이동)에서 입력과 검증 범위를 확인한다.
+
+## R9623 Gemma 원인 선택과 실제 내부 이동
+
+[실험 기록](experience-trust-followup.md#r9623-gemma-원인-선택과-실제-내부-이동)에서 입력과 검증 범위를 확인한다.
+
+## R9624 출처와 원인 선택의 첫 예측 봉인
+
+[실험 기록](experience-trust-followup.md#r9624-출처와-원인-선택의-첫-예측-봉인)에서 입력과 검증 범위를 확인한다.
+
+## R9625 설명에 따라 쓰는 방향을 고른 결과
+
+[실험 기록](experience-trust-followup.md#r9625-설명에-따라-쓰는-방향을-고른-결과)에서 입력과 검증 범위를 확인한다.
+
+## R9626 첫 후보 개입과 판독 검산
+
+[실험 기록](experience-trust-followup.md#r9626-첫-후보-개입과-판독-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9627 첫 후보의 판독 비용
+
+[실험 기록](experience-trust-followup.md#r9627-첫-후보의-판독-비용)에서 입력과 검증 범위를 확인한다.
+
+## R9628 첫 후보의 비용 검산
+
+[실험 기록](experience-trust-followup.md#r9628-첫-후보의-비용-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9629 Qwen에서 차이만 차단하는 실제 개입
+
+[실험 기록](experience-trust-followup.md#r9629-qwen에서-차이만-차단하는-실제-개입)에서 입력과 검증 범위를 확인한다.
+
+## R9630 Gemma에서 차이만 차단하는 실제 개입
+
+[실험 기록](experience-trust-followup.md#r9630-gemma에서-차이만-차단하는-실제-개입)에서 입력과 검증 범위를 확인한다.
+
+## R9631 차이만 차단하는 판독과 23개 대조의 예측 고정
+
+[실험 기록](experience-trust-followup.md#r9631-차이만-차단하는-판독과-23개-대조의-예측-고정)에서 입력과 검증 범위를 확인한다.
+
+## R9632 선택 쓰기의 효과
+
+[실험 기록](experience-trust-followup.md#r9632-선택-쓰기의-효과)에서 입력과 검증 범위를 확인한다.
+
+## R9633 공통 보정과 선택 쓰기 검산
+
+[실험 기록](experience-trust-followup.md#r9633-공통-보정과-선택-쓰기-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9634 선택 쓰기의 판독 비용
+
+[실험 기록](experience-trust-followup.md#r9634-선택-쓰기의-판독-비용)에서 입력과 검증 범위를 확인한다.
+
+## R9635 선택 쓰기의 비용 검산
+
+[실험 기록](experience-trust-followup.md#r9635-선택-쓰기의-비용-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9636 출처 선택과 설명 선택의 네 가지 조합 고정
+
+[실험 기록](experience-trust-followup.md#r9636-출처-선택과-설명-선택의-네-가지-조합-고정)에서 입력과 검증 범위를 확인한다.
+
+## R9637 실제 응답에 따라 출처를 바꾼 기여
+
+[실험 기록](experience-trust-followup.md#r9637-실제-응답에-따라-출처를-바꾼-기여)에서 입력과 검증 범위를 확인한다.
+
+## R9638 위치별 정오 전환과 상호작용 검산
+
+[실험 기록](experience-trust-followup.md#r9638-위치별-정오-전환과-상호작용-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9639 설명 적중률을 최대화하는 동적 계획
+
+[실험 기록](experience-trust-followup.md#r9639-설명-적중률을-최대화하는-동적-계획)에서 입력과 검증 범위를 확인한다.
+
+## R9640 두 동적 계획의 실제 조회
+
+[실험 기록](experience-trust-followup.md#r9640-두-동적-계획의-실제-조회)에서 입력과 검증 범위를 확인한다.
+
+## R9641 설명을 우선한 새 이력 예측 봉인
+
+[실험 기록](experience-trust-followup.md#r9641-설명을-우선한-새-이력-예측-봉인)에서 입력과 검증 범위를 확인한다.
+
+## R9642 설명 적중률과 최종 정답의 비교
+
+[실험 기록](experience-trust-followup.md#r9642-설명-적중률과-최종-정답의-비교)에서 입력과 검증 범위를 확인한다.
+
+## R9643 최적 행동과 최종 판정의 검산
+
+[실험 기록](experience-trust-followup.md#r9643-최적-행동과-최종-판정의-검산)에서 입력과 검증 범위를 확인한다.
+
+## R9644 복사본 일치를 다루는 새 이력
+
+[실험 기록](experience-trust-followup.md#r9644-복사본-일치를-다루는-새-이력)에서 입력과 검증 범위를 확인한다.
+
+## R9645 복사본의 답이 다를 때만 허용하는 규칙 봉인
+
+[실험 기록](experience-trust-followup.md#r9645-복사본의-답이-다를-때만-허용하는-규칙-봉인)에서 입력과 검증 범위를 확인한다.
+
+## R9646 복제된 응답에 대한 보호 효과
+
+[실험 기록](experience-trust-followup.md#r9646-복제된-응답에-대한-보호-효과)에서 입력과 검증 범위를 확인한다.
+
+## R9647 응답 차이에 의존한 복원과 대조 검산
+
+[실험 기록](experience-trust-followup.md#r9647-응답-차이에-의존한-복원과-대조-검산)에서 입력과 검증 범위를 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -23880,6 +24004,37 @@ python research/evaluations/rtm_repair_memodayprobepriority_data.py
 python research/evaluations/rtm_repair_memodayprobepriority_policy.py
 python research/evaluations/rtm_repair_memodayprobepriority_score.py
 python research/evaluations/rtm_repair_memodayprobepriority_verify.py
+python research/evaluations/rtm_repair_memodaycausewrite_data.py
+# python research/evaluations/rtm_repair_memodaycausewrite_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycausewrite_pack.py
+# python research/evaluations/rtm_repair_memodaycausewrite_qtrain.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaycausewrite_gtrain.py "$GEMMA_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaycausewrite_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaycausewrite_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycausewrite_policy.py
+python research/evaluations/rtm_repair_memodaycausewrite_score.py
+python research/evaluations/rtm_repair_memodaycausewrite_verify.py
+python research/evaluations/rtm_repair_memodaycausewrite_cost.py
+python research/evaluations/rtm_repair_memodaycausewrite_check.py
+# python research/evaluations/rtm_repair_memodaycausesplit_qwen.py "$QWEN_DIR" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaycausesplit_gemma.py "$GEMMA_DIR" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycausesplit_policy.py
+python research/evaluations/rtm_repair_memodaycausesplit_score.py
+python research/evaluations/rtm_repair_memodaycausesplit_verify.py
+python research/evaluations/rtm_repair_memodaycausesplit_cost.py
+python research/evaluations/rtm_repair_memodaycausesplit_check.py
+python research/evaluations/rtm_repair_memodaycausefact_policy.py
+python research/evaluations/rtm_repair_memodaycausefact_score.py
+python research/evaluations/rtm_repair_memodaycausefact_verify.py
+python research/evaluations/rtm_repair_memodaycausedp_data.py
+# python research/evaluations/rtm_repair_memodaycausedp_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycausedp_policy.py
+python research/evaluations/rtm_repair_memodaycausedp_score.py
+python research/evaluations/rtm_repair_memodaycausedp_verify.py
+# python research/evaluations/rtm_repair_memodaycausesafe_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaycausesafe_policy.py
+python research/evaluations/rtm_repair_memodaycausesafe_score.py
+python research/evaluations/rtm_repair_memodaycausesafe_verify.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

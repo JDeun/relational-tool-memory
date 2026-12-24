@@ -68911,3 +68911,189 @@ R9637의 완전 공유 오류에서 두 환경 각각 512개 이력 중 495개�
 
 - 기존 질문을 유지하고 시드 964401의 새 이력 512쌍, R9618과 같은 실제 SQLite 다섯 정책으로 고정한다. 주 비교는 위치별 출처를 최적화한 동적 계획이다. 모든 예측을 R9645에 고정한 뒤 채점한다. R9624와 R9631 내부·학습 직접 x·z 각각에 똑같이 적용한다. 원래 판단 유지, 과거와 공통 훈련 방향 고정, 설명별 방향만 또는 출처만 보수적으로 되돌리는 방법과 비교한다.
 - R9646∼9647에서 원래 판단 대비 공유 오류 +1건 이상과 95% 짝 구간 하한 양수, 독립 오류 −1건 이상, 정정·철회 후 완전 복원이면 보호 효과로 본다. 같은 리더에서 보수적인 규칙과 기존 판단을 비교하는 보조 연구다. 전체 채택 기준에는 영향을 주지 않는다. 완전 공유에서 항상 과거와 공통 훈련 방향으로 돌아갈 것으로 예상한다. 독립 오류에서는 실제 규칙 변경의 증거를 잃을 위험이 크다.
+
+### R9617 촬영 장비 대여와 공동 정원 질문
+
+한·영 256쌍을 고정했다. 주제별 앞 네 상황은 직접적인 표현, 뒤 네 상황은 바꾸어 말한 질문이다. 보고의 두 문장 순서를 번갈아 배치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_data.py) · [실험 정보](../research/results/rtm-autoresearch-9617-prefix-repair-memodaycausewrite-data.json) · [원본 배열](../research/results/rtm-autoresearch-9617-prefix-repair-memodaycausewrite-data.npz)
+
+### R9618 새 이력과 실제 복사본 조회
+
+시드 961801의 이력 512쌍에서 독립·공유 오류, 정정과 철회를 포함한 네 단계와 다섯 방법을 비교했다. 각 여덟 번씩 SQLite를 총 327,680회 읽었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9618-prefix-repair-memodaycausewrite-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9618-prefix-repair-memodaycausewrite-measure.npz)
+
+### R9619 과거 여섯 묶음의 훈련 입력
+
+이전에 평가한 1,536쌍만 사용했다. 17층 직전과 직후의 FP32 상태가 비트 단위로 같은 경우 하나만 보관하고 인덱스로 원래 배열의 복원을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_pack.py) · [실험 정보](../research/results/rtm-autoresearch-9619-prefix-repair-memodaycausewrite-pack.json) · [원본 배열](../research/results/rtm-autoresearch-9619-prefix-repair-memodaycausewrite-pack.npz)
+
+### R9620 Qwen의 설명별 쓰기 학습
+
+동일한 초기화로 설명별 계수 두 묶음과 공통으로 쓸 계수 한 묶음을 학습했다. 세 묶음의 내부 경로 학습은 4.72초, 직접 x와 z는 0.49초와 0.66초였다. 동결 상태 추출 시간은 제외했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_qtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9620-prefix-repair-memodaycausewrite-qtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9620-prefix-repair-memodaycausewrite-qtrain.npz)
+
+### R9621 Gemma의 설명별 쓰기 학습
+
+같은 조건에서 학습 내부 26.09초, 직접 x와 z 0.80초와 0.79초였다. 두 모델 모두 학습 경로마다 AdamW 48단계, 계수 묶음당 20D개다. D는 피드포워드 입력 차원이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_gtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9621-prefix-repair-memodaycausewrite-gtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9621-prefix-repair-memodaycausewrite-gtrain.npz)
+
+### R9622 Qwen 원인 선택과 실제 내부 이동
+
+세 설명의 각 두 방향과 중립을 17층에 적용했다. 여섯 개의 기존 세 단계 대조와 판별 결과, 관련 없는 질문 24개 및 동기화한 시간 표본도 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9622-prefix-repair-memodaycausewrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9622-prefix-repair-memodaycausewrite-qwen.npz)
+
+### R9623 Gemma 원인 선택과 실제 내부 이동
+
+같은 입력에서 Gemma를 실행했다. GitHub의 파일 크기 권장값 경고가 있었으며 실험 배열은 그대로 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9623-prefix-repair-memodaycausewrite-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9623-prefix-repair-memodaycausewrite-gemma.npz)
+
+### R9624 출처와 원인 선택의 첫 예측 봉인
+
+R9618의 관측에서 두 설명의 우도를 계산하고 위치마다 출처를 골랐다. 24경로의 모델별 점수를 고정한 뒤 다음 후보의 봉인까지 채점을 보류했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9624-prefix-repair-memodaycausewrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9624-prefix-repair-memodaycausewrite-policy.npz)
+
+### R9625 설명에 따라 쓰는 방향을 고른 결과
+
+독립 오류에서 이전 세 단계 내부 쓰기 대비 Qwen −18.43건, Gemma +11.74건이었다. 두 모델 모두 구간이 0을 포함했다. 학습 직접 z 대비 Qwen −7.90건, Gemma −0.87건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-9625-prefix-repair-memodaycausewrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-9625-prefix-repair-memodaycausewrite-score.npz)
+
+### R9626 첫 후보 개입과 판독 검산
+
+설명은 독립된 정수 계산으로 복원했다. 학습 손실과 직접 계산, 개입한 상태의 판독, 24경로와 구간을 검산했다. 두 모델 모두 설명별 선택과 기존 방식 대비 개선, 직접 계산 대비 우위가 확인되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9626-prefix-repair-memodaycausewrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9626-prefix-repair-memodaycausewrite-verify.npz)
+
+### R9627 첫 후보의 판독 비용
+
+각 모델에서 11경로를 32묶음씩 동기화해 쟀다. 내부와 학습 직접 x는 초당 정답이 각각 Qwen 39.05건과 40.58건, Gemma 31.51건과 31.56건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9627-prefix-repair-memodaycausewrite-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9627-prefix-repair-memodaycausewrite-cost.npz)
+
+### R9628 첫 후보의 비용 검산
+
+봉인된 부호와 실측 답이 모두 같았다. 시간 순서와 CPU·경과 시간, 메모리와 초당 정답을 별도 계산했다. 효율 우위는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausewrite_check.py) · [실험 정보](../research/results/rtm-autoresearch-9628-prefix-repair-memodaycausewrite-check.json) · [원본 배열](../research/results/rtm-autoresearch-9628-prefix-repair-memodaycausewrite-check.npz)
+
+### R9629 Qwen에서 차이만 차단하는 실제 개입
+
+관련성이 낮으면 공통 보정을 남기고 두 보고의 차이에 의존하는 항만 껐다. 공통 보정만 쓴 상태와 차이를 차단한 양방향의 실제 출력을 별도로 얻었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesplit_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9629-prefix-repair-memodaycausesplit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9629-prefix-repair-memodaycausesplit-qwen.npz)
+
+### R9630 Gemma에서 차이만 차단하는 실제 개입
+
+같은 R9617 질문에서 Gemma를 실행했다. 전체 쓰기·선택 쓰기와 같은 정보를 받은 직접 계산을 같은 시간 시험 안에 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesplit_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9630-prefix-repair-memodaycausesplit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9630-prefix-repair-memodaycausesplit-gemma.npz)
+
+### R9631 차이만 차단하는 판독과 23개 대조의 예측 고정
+
+R9624의 출처·설명 결정은 유지했다. 두 보고가 같은 답을 낼 것으로 추정되면 공통 성분만 쓰고 출처가 동률이면 전체 쓰기를 껐다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesplit_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9631-prefix-repair-memodaycausesplit-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9631-prefix-repair-memodaycausesplit-policy.npz)
+
+### R9632 선택 쓰기의 효과
+
+관련성 판별 정확도는 두 모델 모두 81.64%였다. 표현을 달리한 상황에서는 68.75%였다. 전체 쓰기 대비 독립 오류에서 512건당 −0.80건과 −2.05건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesplit_score.py) · [실험 정보](../research/results/rtm-autoresearch-9632-prefix-repair-memodaycausesplit-score.json) · [원본 배열](../research/results/rtm-autoresearch-9632-prefix-repair-memodaycausesplit-score.npz)
+
+### R9633 공통 보정과 선택 쓰기 검산
+
+예전 판독기의 관련성 판정과 새 실행의 차단 여부가 같았다. 공통 보정만 남긴 계산과 실제 개입, 두 방향의 부호와 정정·철회 후 복원이 모두 검산됐다. 분리 효과는 채택 기준 미달이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesplit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9633-prefix-repair-memodaycausesplit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9633-prefix-repair-memodaycausesplit-verify.npz)
+
+### R9634 선택 쓰기의 판독 비용
+
+512건을 처리하는 데 Qwen 8.76초, Gemma 11.79초가 걸렸다. 같은 실행에서 전체 쓰기는 8.74초와 11.78초였다. 판별 지연을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesplit_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9634-prefix-repair-memodaycausesplit-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9634-prefix-repair-memodaycausesplit-cost.npz)
+
+### R9635 선택 쓰기의 비용 검산
+
+위치별 11개 경로의 실행 순서와 부호, 소요 시간과 할당량을 검산했다. 전체 우위와 초당 정답 10% 증가를 함께 요구한 기준을 통과하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesplit_check.py) · [실험 정보](../research/results/rtm-autoresearch-9635-prefix-repair-memodaycausesplit-check.json) · [원본 배열](../research/results/rtm-autoresearch-9635-prefix-repair-memodaycausesplit-check.npz)
+
+### R9636 출처 선택과 설명 선택의 네 가지 조합 고정
+
+각 모델의 두 후보와 학습 직접 x·z에 대해 출처는 과거 또는 새 판단, 계수는 공통 훈련 또는 설명별 훈련으로 고정했다. 표적과 연결하지 않고 사용할 인덱스를 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausefact_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9636-prefix-repair-memodaycausefact-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9636-prefix-repair-memodaycausefact-policy.npz)
+
+### R9637 실제 응답에 따라 출처를 바꾼 기여
+
+독립 오류에서 계수를 고정하고 새 증거로 출처만 바꾸면 전체 쓰기가 Qwen +1.56건, Gemma +2.63건 개선됐다. 두 번 충돌한 위치의 순기여가 각각 +1.17건과 +1.95건으로 가장 컸다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausefact_score.py) · [실험 정보](../research/results/rtm-autoresearch-9637-prefix-repair-memodaycausefact-score.json) · [원본 배열](../research/results/rtm-autoresearch-9637-prefix-repair-memodaycausefact-score.npz)
+
+### R9638 위치별 정오 전환과 상호작용 검산
+
+사건별 열거와 집계표가 일치했다. 오류가 완전히 공유되면 두 실제 환경 모두 512건 가운데 495건에서 변화 우세를 선택했다. 이때 출처만 바꾼 이득은 각각 0.06건과 0.07건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausefact_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9638-prefix-repair-memodaycausefact-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9638-prefix-repair-memodaycausefact-verify.npz)
+
+### R9639 설명 적중률을 최대화하는 동적 계획
+
+가능한 294개 상태에서 8회 조회 후 어느 설명이 맞는지 판별하는 기댓값을 최대화했다. 독립 오류에서 기존 계획 82.03%, 새 계획 85.47%이고 완전 공유에서는 둘 다 50%다. 동률은 절반으로 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausedp_data.py) · [실험 정보](../research/results/rtm-autoresearch-9639-prefix-repair-memodaycausedp-data.json) · [원본 배열](../research/results/rtm-autoresearch-9639-prefix-repair-memodaycausedp-data.npz)
+
+### R9640 두 동적 계획의 실제 조회
+
+새 이력 512쌍에서 각 여덟 번의 조회로 총 131,072회 SQLite를 읽었다. 위치 순서와 판독 조건을 맞추고 두 정책의 시간 순서를 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausedp_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9640-prefix-repair-memodaycausedp-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9640-prefix-repair-memodaycausedp-measure.npz)
+
+### R9641 설명을 우선한 새 이력 예측 봉인
+
+두 동적 계획으로부터 출처와 전역 설명을 추정해 봉인했다. R9624와 R9631에서 미리 정한 언어 판독을 사용한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausedp_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9641-prefix-repair-memodaycausedp-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9641-prefix-repair-memodaycausedp-policy.npz)
+
+### R9642 설명 적중률과 최종 정답의 비교
+
+독립 오류 시험에서 설명 적중률은 82.81%에서 86.52%로 올랐다. 반면 위치 32곳의 출처 정답은 26.32곳에서 26.14곳으로 줄었다. 전체 쓰기의 순이득은 Qwen +0.86건, Gemma +0.15건이었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausedp_score.py) · [실험 정보](../research/results/rtm-autoresearch-9642-prefix-repair-memodaycausedp-score.json) · [원본 배열](../research/results/rtm-autoresearch-9642-prefix-repair-memodaycausedp-score.npz)
+
+### R9643 최적 행동과 최종 판정의 검산
+
+분수 점화식의 결과를 정수 질량 합산으로 검산했다. 새 응답과 사후확률, 동적 계획 두 가지, 정정·철회 복원과 짝 구간을 재생했다. 최종 정답 개선 기준을 넘은 경로는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausedp_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9643-prefix-repair-memodaycausedp-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9643-prefix-repair-memodaycausedp-verify.npz)
+
+### R9644 복사본 일치를 다루는 새 이력
+
+R9637에서 확인한 공유 오류의 오판을 줄이기 위해 새 이력 512쌍에 327,680회 SQLite 조회를 수행했다. 기존 질문은 그대로 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesafe_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9644-prefix-repair-memodaycausesafe-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9644-prefix-repair-memodaycausesafe-measure.npz)
+
+### R9645 복사본의 답이 다를 때만 허용하는 규칙 봉인
+
+같은 위치의 두 응답이 달랐던 곳이 전체 조회 중 하나라도 있는지로 판단한다. 없으면 과거 출처와 공통 훈련 방향으로 돌아간다. 각각 하나만 되돌리는 대조도 봉인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesafe_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9645-prefix-repair-memodaycausesafe-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9645-prefix-repair-memodaycausesafe-policy.npz)
+
+### R9646 복제된 응답에 대한 보호 효과
+
+Qwen 선택 쓰기에서 원래 판단 대비 완전 공유 오류 +8.90건, 독립 오류 +2.13건이었다. 같은 보호를 적용한 직접 z의 절대 정답은 두 환경에서 각각 8.57건과 7.93건 더 많았다. Gemma에서는 보호 기준을 넘지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesafe_score.py) · [실험 정보](../research/results/rtm-autoresearch-9646-prefix-repair-memodaycausesafe-score.json) · [원본 배열](../research/results/rtm-autoresearch-9646-prefix-repair-memodaycausesafe-score.npz)
+
+### R9647 응답 차이에 의존한 복원과 대조 검산
+
+같은 위치를 다시 읽은 실제 응답만으로 차단을 재구성했다. 완전 공유에서는 모두 과거와 공통 훈련 방향으로 복귀했다. 독립 오류의 실제 변화 우세 환경에서도 512번 중 439번 복귀했다. Qwen 선택 쓰기만 사전 등록한 보호 기준을 충족했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaycausesafe_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9647-prefix-repair-memodaycausesafe-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9647-prefix-repair-memodaycausesafe-verify.npz)

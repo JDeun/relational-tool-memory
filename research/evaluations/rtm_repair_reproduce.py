@@ -773,6 +773,30 @@ ROUNDS = (
     ("memodayjointcap", ("score", "verify")),
     ("memodaypriorcap", ("score", "verify")),
     ("memodayprobepriority", ("data", "measure", "policy", "score", "verify")),
+    (
+        "memodaycausewrite",
+        (
+            "data",
+            "measure",
+            "pack",
+            "qtrain",
+            "gtrain",
+            "qwen",
+            "gemma",
+            "policy",
+            "score",
+            "verify",
+            "cost",
+            "check",
+        ),
+    ),
+    (
+        "memodaycausesplit",
+        ("qwen", "gemma", "policy", "score", "verify", "cost", "check"),
+    ),
+    ("memodaycausefact", ("policy", "score", "verify")),
+    ("memodaycausedp", ("data", "measure", "policy", "score", "verify")),
+    ("memodaycausesafe", ("measure", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1286,6 +1310,15 @@ CAPTURES = {
     9604,
     9605,
     9613,
+    9618,
+    9620,
+    9621,
+    9622,
+    9623,
+    9629,
+    9630,
+    9640,
+    9644,
 }
 
 
@@ -1316,7 +1349,21 @@ def _verify(item):
         return n, "verified saved tokenizer lengths", len(saved)
     if n in (8654, 9052, 9061, 9103, 9106, 9138, 9149):
         return n, "verified saved CPU benchmark", len(saved)
-    if n in (9483, 9503, 9510, 9519, 9528, 9541, 9551, 9571, 9587, 9613):
+    if n in (
+        9483,
+        9503,
+        9510,
+        9519,
+        9528,
+        9541,
+        9551,
+        9571,
+        9587,
+        9613,
+        9618,
+        9640,
+        9644,
+    ):
         return n, "verified saved SQLite capture", len(saved)
     if n in CAPTURES:
         return n, "verified saved model capture", len(saved)
