@@ -709,6 +709,10 @@ ROUNDS = (
     ("memodaygradegate", ("measure", "policy", "score", "transfer", "verify")),
     ("memodaygradecap", ("paths", "score", "verify")),
     ("memodayclausegate", ("data", "policy", "score", "verify")),
+    (
+        "memodaywordshift",
+        ("data", "measure", "qwen", "gemma", "policy", "score", "verify"),
+    ),
 )
 CAPTURES = {
     6880,
@@ -1201,6 +1205,9 @@ CAPTURES = {
     9521,
     9522,
     9528,
+    9541,
+    9542,
+    9543,
 }
 
 
@@ -1231,7 +1238,7 @@ def _verify(item):
         return n, "verified saved tokenizer lengths", len(saved)
     if n in (8654, 9052, 9061, 9103, 9106, 9138, 9149):
         return n, "verified saved CPU benchmark", len(saved)
-    if n in (9483, 9503, 9510, 9519, 9528):
+    if n in (9483, 9503, 9510, 9519, 9528, 9541):
         return n, "verified saved SQLite capture", len(saved)
     if n in CAPTURES:
         return n, "verified saved model capture", len(saved)
