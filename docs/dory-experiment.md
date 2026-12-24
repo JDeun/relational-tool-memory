@@ -1698,3 +1698,31 @@ python "${d}_refit.py" verify "$temp" "$refit_sha256" > "$temp/refit-check.json"
 - 양 끝점, 구 경계와 만나는 지점, 외부 투영 구간의 미분이 0인 지점을 모두 확인한다. 내부는 선형이다. A = w·w, B = v·w, C = v·v, p = g·w, q = g·v라 하면 외부에서 도함수의 부호는 (pC − qB) + a(pB − qA)의 부호와 같다. 따라서 경계의 이차식과 위 일차식의 근 및 양 끝점만으로 최솟값과 최댓값을 구할 수 있다. 상수 이동과 접점도 시험한다.
 - 정답을 결합하기 전에 세 경로의 행별 최솟값과 최댓값 및 양 끝점 점수를 봉인한다. 별도 구현은 등간격 격자와 투영의 비팽창성을 사용한다. 간격 1/N에서 임의의 점은 격자점과 최대 1/(2N)만큼 떨어지므로 점수 오차 상한은 ‖g‖ ‖w‖/(2N)이다. 긍정은 0 초과, 부정은 0 이하로 판정하고 이 오차 범위가 경계를 가로지르면 수치적 미확정으로 표시한다.
 - 정답을 안다고 가정한 최대 정답 수를 양 끝점만 쓸 때와 비교한다. 특히 RTM 연속 선택 상한이 50개보다 작은지 본다. 이 결론은 고정된 선형화 모델에서 r 전체에 하나의 비음수 신뢰도를 주는 경우로 제한한다. 성분별 가중, 기억 갱신과 전체 비선형 모델은 이 범위 밖이다.
+
+### 연속 신뢰도의 한계
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/9b1a2b41be3a9f5319f3e01cf021a5f6e8c40c81) · [해석적 최적화](../research/evaluations/rtm_repair_memodaydory_continuous.py) · [격자 검산](../research/evaluations/rtm_repair_memodaydory_continuouscheck.py) · [합성 시험](../tests/test_repair_memodaydory_continuous.py) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/bd1986c593c3d5fde44a0111e7732eb469a3129d) · [이동 범위](../research/results/rtm-dory2-cpu-mistake-db514a2a1/continuous.npz) · [검산 결과](../research/results/rtm-dory2-cpu-mistake-db514a2a1/continuous-check.json)
+
+**정답을 보고 문항마다 최선의 신뢰도를 고를 수 있어도 RTM 근사에서 최대 46/64였다.** 훈련 계수를 다시 구한 경우의 50개에는 네 개 모자랐다. 이는 특정 보고서 차이에 곱하는 하나의 값만 조절하는 방법에 대한 제약이다. 도구 경험의 신뢰도를 배울 가능성 전체를 판정하는 검증은 아니다.
+
+| 경로 | 0 또는 1만 허용 | 0부터 1까지 허용 | 격자 검산의 하한∼상한 | 중간값으로 더 고친 수 |
+|---|---:|---:|---:|---:|
+| 직접 X | 47 | 47 | 47∼47 | 0 |
+| 직접 Z | 48 | 48 | 48∼48 | 0 |
+| 내부 RTM 근사 | 46 | 46 | 46∼46 | 0 |
+
+직접 계산은 스칼라를 구간으로 자르므로 양 끝점에서 점수의 범위가 결정된다. RTM의 네 좌표에서는 중간값에서만 정답이 되는 합성 예를 구성해 확인했다. 실제 훈련 보류 행에서는 중간값이 양 끝점의 점수 범위를 최대 0.00420까지 벗어났지만 추가로 정답 경계를 넘은 경우는 없었다. 8,192개 등간격 구간으로 따로 검산했다. 가장 큰 격자 오차 상한은 4.20×10⁻⁵ 미만이었고 부동소수점 오차에 10⁻⁹을 더 허용해도 세 경로 모두 미확정 행이 없었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+python -m unittest test_repair_memodaydory_continuous
+temp=$(mktemp -d)
+cp "$mf"/{train,budget,refit}.{json,npz} "$temp/"
+python "${d}_continuous.py" freeze "$temp"
+# 두 예측 원본의 원격 반영을 확인한 뒤 실행한다.
+continuous_sha256=$(shasum -a 256 "$temp/continuous.json" | cut -d " " -f 1)
+python "${d}_continuous.py" verify "$temp" "$continuous_sha256" > "$temp/continuous-check.json"
+```
