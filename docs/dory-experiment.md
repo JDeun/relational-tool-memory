@@ -8,6 +8,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [마지막 층 직전 쓰기 30개 경로](#쓰기를-마지막-층-직전까지-미루는-30개-경로의-재현-순서) | 42번 층에서 만든 벡터를 마지막 층 직전에 한 번만 더한다. 즉시 쓰기와 최종 판독, 초기 RTM을 제거한 직접 계산과 비교한다. |
 | [지목 본문 분리 24개 경로](#지목한-보고서의-본문을-분리한-24개-경로의-결과) | 단독 54/64, 분리 단독 58, 최고 직접 60, 주 후보 61이었다. 초기 RTM 뒤 최종 벡터 합산은 62였다. [시간과 메모리](#분리-후-시간과-메모리) 및 [잘못된 출처 선택](#지목-하나가-잘못되면-뒤집히는-우위)을 검산했다. |
 | [중간 부호 조절 20개 경로](#두-지목의-중간-판독-부호를-사용한-20개-경로의-결과) | 단독 53/64, 주 후보 51, 최고 직접 57이었다. [상충 두 건을 잃었고](#상충에서-잃은-두-답) [정답당 시간이 12.41% 길었다](#비용과-실행-순서의-영향). |
 | [두 상태 비교 16개 경로](#같은-질문의-두-상태를-비교한-16개-경로의-결과) | 단독 51/64, 주 후보 50, 제약 RTM과 직접 최고 52였다. 주 후보의 답은 모두 [점수 차이 증폭으로 재현 가능한 범위](#증폭만으로-재현할-수-있었던-답)에 있었다. |
@@ -3724,3 +3725,121 @@ PY
 - 24는 8보다 정답 두 건 이상 늘고 상충과 불변 각각 감소가 없어야 한다. 단독 0, 직접 대조 1·2·3·5·13·14·17·18·19·20·21·22·27·28·29, 기존 내부 4·6·7·10, 분리 대조 9·11·12·15·16·23·25·26 각각보다 정답 수가 많아야 한다. 최고 직접 대조는 정답 내림차순, 총시간과 번호 오름차순으로 선정한다. 이 경로 대비 정답당 시간과 전체 피크 RSS가 각각 105% 이내여야 한다. 이후 다른 후보를 주 후보로 바꾸지 않는다.
 - 24∼28은 42번 층에서 개입하기 전 실제 상태를 따로 저장한다. 벡터 방향과 크기를 상태로부터 재구성하고 24·26과 8·12, 25·27·28과 9를 비교한다. 28과 29의 점수 보정, 기존 대조의 일치, 유효 토큰, 정답 및 자원 판정과 정정·철회 뒤 선택과 예측 복원을 검산한다. FP32 검산은 상대 오차 $10^{-5}$, 절대 오차 $10^{-6}$를 유지한다. 28의 직접 보정량을 독립적으로 구할 때에는 20과 14 점수를 뺄 때 생기는 반올림 오차도 기록해 구분한다.
 - 문장과 구현을 원격 고정하고 워밍업 1건과 본 측정 240건을 한 차례 실행한다. 직접 보정, 내부 개입과 상태 추출, 본문을 고르는 시간은 포함하고 파일 저장은 제외한다. 원본 두 건을 먼저 원격에 봉인하고 확인한 다음에만 채점과 검산을 순서대로 진행한다. 이전 묶음의 보조 진단은 적용하지 않는다.
+
+
+### 쓰기를 마지막 층 직전까지 미루는 30개 경로의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/46f0282212a97e5d473454a020ed6afab85e9540) · [문장과 구현 고정](https://github.com/JDeun/relational-tool-memory/commit/4ce87fe8800fb3c395f47711b81533496cb03562) · [문항](../research/evaluations/rtm_repair_memodaydory_holdback_cases.py) · [본문 선택](../research/evaluations/rtm_repair_memodaydory_isolate_tokens.py) · [내부 개입](../research/evaluations/rtm_repair_memodaydory_holdback_model.py) · [실행기](../research/evaluations/rtm_repair_memodaydory_holdback_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_holdback_score.py) · [검산](../research/evaluations/rtm_repair_memodaydory_holdback_check.py)
+
+2026-12-25 03:18:28 KST에 GB10에서 한 번 시작했다. 앞선 192건의 종료와 원격 봉인, 주 판정과 공통 출처 오류 검산을 마쳤다. 기존 서버가 GPU를 사용하고 있었으며 연구 잠금 두 개는 비어 있었다. 분리한 64개 토큰열을 독립 토큰화와 대조하고 두 계수의 사전 검사를 마친 뒤 CPU로만 실행했다. GPU 훈련은 계속 보류했다.
+
+52개 층의 합성 모델에서 각 층을 한 번씩 지났고, 42∼49번 층의 출력은 초기 RTM만 적용한 경우와 같았다. 50번 층 뒤 답 위치에만 벡터를 더했다. FP32와 FP64에서 공통 구간을 공유하지 않은 별도 구현과 다섯 가지 새 판독을 비교했다. 모의 실행에서 워밍업 한 건, 본 측정 240건과 진단 배열을 확인했다. 모든 경로의 벡터 좌표를 똑같이 옮겨도 노름이나 경로별 비교로는 발견하기 어려운 오류를, 저장한 상태로부터 방향을 다시 구해 탐지하는 검사를 추가했다. 검산 테스트에서 모의 파일 읽기가 다른 모듈의 파일 읽기까지 가로챘다. 적용 범위를 테스트 폴더로 한정했고 로컬 검사 585건과 R9749∼R9751을 통과했다. 아직 새 4B 경로의 성능은 판정하지 않았다.
+
+#### 1. 입력 준비
+
+문장 96개는 지난 열 묶음에 쓴 960개 문장과 겹치지 않는다. API, MCP, 라이브러리, 프레임워크에 관한 한영 보고서는 가상이다. 모델은 30개 경로에서 한 번에 한 배치만 실행한다. 모든 시간에는 한 질문에 대한 두 지목의 계산이 포함된다. 단일 지목 요청의 지연으로 해석하지 않는다.
+
+| 입력 | SHA-256 |
+|---|---|
+| [questions.npz](../research/results/rtm-dory2-cpu-holdback-46f028221/questions.npz) | `0d5acad92c9d54080ceb65f84537afdfe1132d286ac9bf637860b0a629f12d6a` |
+| [weights.npz](../research/results/rtm-dory2-cpu-mistake-db514a2a1/weights.npz) | `cf66916ca18f64298945f37ba0417218bdae93ba27481b6a1f8a4ad677e4d227` |
+| [frozen.npz](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/frozen.npz) | `ea39483685d58c90d963d3bad7c314a4a46c26e4fb4702d6b6d3f994f1d71c31` |
+| code.tgz | `8ed72d1a40d6bf606a3ac00f6db04189aaa241fe69da3eb0b946029c2223bc69` |
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_holdback_{cases,model,run,check,score}
+temp=$(mktemp -d)
+python ${dy}_holdback_prepare.py "$temp"
+rr=research/results/rtm-dory2-cpu-holdback-46f028221
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+cmp "$temp/questions.npz" "$rr/questions.npz"
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$rr/questions.npz" "$mf/weights.npz" "$bw/frozen.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,holdback_model,holdback_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz weights.npz frozen.npz > files.sha256)
+```
+
+코드 압축 파일은 다시 만들 때 파일 시각에 따라 해시가 달라질 수 있다. GB10의 새 폴더에 코드 묶음, 질문, 해시 목록을 옮겼고 기존 계수 두 건은 서버에서 복사했다. 문항 배정이나 채점 코드는 실측에 쓰지 않는다.
+
+#### 2. 비어 있는 실행 폴더에서만 진행
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/holdback-46f028221"
+test ! -e out
+cp ../isolate-0024e98d9/weights.npz ../isolate-0024e98d9/frozen.npz .
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" "$PYTHONPATH/rtm_repair_memodaydory_holdback_run.py" "$PWD/../checkpoint" "$PWD/out" --preflight
+test -z "$(ls -A out)"
+echo token-marks-verified
+date
+nvidia-smi --query-compute-apps=pid,name --format=csv
+nvidia-smi --query-gpu=utilization.gpu --format=csv
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/holdback-46f028221"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../isolate-0024e98d9
+test -s "$prior/out/isolate.json"
+test -s "$prior/out/isolate.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 192
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+test ! -e lock.pid; test ! -e compute.log
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_holdback_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+#### 3. 원본을 원격에 봉인한 뒤 검산
+
+워밍업 한 건, 본 측정 240건과 통합 원본, 잠금 해제 및 프로세스 종료를 확인한다. GB10의 `out/holdback.json`과 `out/holdback.npz`를 로컬 `$cc`에 회수한다. 양쪽에서 해시와 실행 정보, 등록 번호, 고정 입력과 체크포인트를 확인한다. **두 파일을 먼저 원격 연구 브랜치에 커밋·푸시해 확인한 뒤에만** 다음 명령을 순서대로 실행한다. 이번에는 24∼28의 42번 층 상태를 사용해 검산한다. 직전 묶음의 별도 출처 오류 재생은 이번 원본에 적용하지 않는다.
+
+```sh
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-holdback-46f028221
+holdback_sha256=$(shasum -a 256 "$cc/holdback.json" | cut -d " " -f 1)
+python ${dy}_holdback_score.py score "$cc" "$holdback_sha256" > "$cc/scores.json"
+python ${dy}_holdback_score.py verify "$cc" "$holdback_sha256" > "$cc/check.json"
+python ${dy}_holdback_score.py detail "$cc" "$holdback_sha256" > "$cc/detail.json"
+```
+
+시간과 최대 상주 메모리는 직전 경로와 같은 범위에서 기록한다. 공통 입력 준비, 모델을 처음 불러오는 시간, 자식 프로세스 생성, 파일 저장은 제외한다. 분리 경로가 실제로 본문을 선택해 토큰을 옮기고 위치를 갱신하는 시간과 모델 내부에서 두 점수를 판독하고 개입 및 진단값을 계산하는 시간은 포함한다. 이때 유효 토큰 합의 감소가 실제 시간이나 전체 RSS의 같은 비율 감소를 뜻하지 않는다.
+
+모의 30개 경로의 채점부터 상세 복원까지 아래처럼 별도로 실행했다. 상태로부터 다시 구한 벡터의 최대 성분 오차는 $9.55\times10^{-9}$ 미만이었다. 합성 입력에 보관된 출처 선택 이력을 결합한 검산이며 새 모델의 정답이나 점수는 사용하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python - <<'PY'
+from test_repair_memodaydory_holdback_score import example
+from rtm_repair_memodaydory_holdback_score import detail,evaluate,diagnostics,io
+import numpy as np
+raw,(yes,c,e,order)=example()
+print('synthetic direction error',diagnostics(raw)['maxDirectionError'])
+summary=evaluate(raw,yes,c,e)
+layout=np.arange(32).reshape(8,4)
+d=detail(raw,yes,layout,summary,io.ROOT/'rtm-dory2-sentinel-ce0b7ded4')
+assert d['crossing']['reproduced'] and d['crossing']['restored'] and d['replay']['restored'] and d['crossing']['arms']==30
+print('synthetic detail and replay ok')
+PY
+```
