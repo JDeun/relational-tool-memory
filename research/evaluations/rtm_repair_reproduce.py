@@ -713,6 +713,7 @@ ROUNDS = (
         "memodaywordshift",
         ("data", "measure", "qwen", "gemma", "policy", "score", "verify"),
     ),
+    ("memodaybinarycap", ("paths", "score", "verify")),
 )
 CAPTURES = {
     6880,
