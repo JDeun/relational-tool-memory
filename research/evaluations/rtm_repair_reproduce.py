@@ -747,6 +747,7 @@ ROUNDS = (
             "check",
         ),
     ),
+    ("memodayreadoutcome", ("policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
