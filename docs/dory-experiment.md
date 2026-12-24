@@ -16,6 +16,8 @@
 | [재조회 개입](#복제-해제-개입의-결과) | 복제본을 새 응답으로 바꿀 수 있는 합성 도구에서 과거와 현재를 결합하면 세 가지 사전 조건을 통과했다. 과거와 무관하거나 반전되면 현재만 활용하는 쪽이 앞섰다. |
 | [출처 선택의 상한](#여덟-번의-출처-선택만-개선했을-때의-한계) | 공통 RTM의 언어 응답을 고정한 합성 비교에서, 세계를 알고 8회 독립 관측을 받아도 기대 정답 상한은 25.5586/32다. 일반 재조회를 쓴 공통 직접 X는 25.6063개였다. |
 | [출처를 바꾼 상태의 차이](#지목한-출처를-바꾼-차이의-훈련-결과) | 답 직전 두 상태의 차이에서 같은 언어의 훈련 평균을 제거한 내부 경로는 훈련 근사 44/64였다. 차이 항을 추론 시 없애도 답이 모두 같아 후속 실측에서 제외했다. |
+| [반복층 기억의 수학 검증](#반복층-내부-쓰기의-산술-검증) | 작은 무작위 모델에서 한 번의 개입을 검산했다. [릴레이 모의시험](#이웃을-계속-보호할-때의-정확도)에서 이웃을 지켰지만 수정 대상 정확도가 내려갔다. |
+| [반복층 기억 보존 시험 준비](#반복층-기억-보존-12개-경로의-재현-순서) | 12개 경로와 새 도구 상황의 입력을 고정했다. 먼저 시작한 17개 경로와 분리한다. |
 | 사전 등록과 재현 | [14개 경로의 오류 교정](#오류-교정-실측의-재현-순서) · [17개 경로의 쓰기 방향 대조](#17개-경로의-재현-순서) · [두 시험에서 같은 계수 비교](#64행-계수-반복-검증-재현) |
 
 ## CPU 예비 시험 사전 등록
@@ -2165,3 +2167,77 @@ python "${d}_relayedit.py" verify "$temp" "$relay_sha256" > "$temp/relayedit-che
 - 경로 번호는 0 단독, 1·2·3 기존 64행 릿지 직접 X·Z·강화 X, 4 기존 릿지 RTM, 5 새 키 원래 방향, 6 한 번 보호, 7 반복 보호, 8 마지막 읽기만 보존, 9 전체 보존, 10 값의 부호를 바꾼 보존, 11 전체 보존과 기존 강화 X 점수 보정의 합이다. 5∼10은 새로 학습하지 않는다. 기존 계수는 오류 교정 때 고정한 동일 파일을 사용한다. 11은 기존 직접 계산에 새로운 내부 변화가 더하는 효과를 보기 위한 별도 대조다. 단독·직접·내부가 동일한 언어 정보와 모델 반복 예산을 사용한다.
 - 주 비교 9가 7보다 두 건 이상 더 맞히고 상충과 불변 어느 쪽에서도 감소하지 않아야 한다. 9가 8과 10을 각각 넘고 단독과 기존 RTM, 세 직접 대조보다 더 맞혀야 우위 후보로 둔다. 직접 대조 중 정답 수, 총시간, 번호 순으로 가장 좋은 경로 대비 정답당 시간과 전체 피크 모두 1.05배 이내여야 한다. 11과 3의 차이는 탐색적이다. 결과를 보고 11을 주 후보로 바꾸지 않는다.
 - 입력·계수를 먼저 원격 고정한다. 워밍업 1건 후 96개 배치를 한 번씩 측정해 원본을 원격 봉인한 뒤 채점한다. 총·배치·정답당 시간, 전체와 추가 메모리, 출처별 정정·철회 재생, 지목 방향별 정답과 고침·손상을 확인한다. 보존과 마지막 읽기의 최종 GDP 읽기 차이가 수치 허용오차 안에서 일치하는지, 쓰기 크기와 활성 위치를 확인한다. 17개 경로의 완료·봉인·검산 이후 GPU가 비면 기존 R9752를 우선한다. 새 CPU 실측은 준비와 독립 검산이 끝나고 연구 장치가 비었을 때만 실행한다.
+
+### 반복층 기억 보존 12개 경로의 재현 순서
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/b6ba311459f4c6fddc2482c764a578dbab6c7edd) · [계수·입력과 구현 고정](https://github.com/JDeun/relational-tool-memory/commit/38f53d0ce48d398c1032389f409ed139ec1aa27a) · [새 문항](../research/evaluations/rtm_repair_memodaydory_pulse_cases.py) · [층 내부 개입](../research/evaluations/rtm_repair_memodaydory_pulse_model.py) · [실행기](../research/evaluations/rtm_repair_memodaydory_pulse_run.py) · [집계](../research/evaluations/rtm_repair_memodaydory_pulse_score.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_pulse_check.py)
+
+2026-12-24 20:35 KST에 GB10의 전용 `pulse-b6ba31145` 폴더에 실행 파일·표시 문장과 해시를 전송하고 기존 오류 교정 계수를 서버 안에서 복사해 대조했다. 이 시점에는 17개 경로 실측이 진행 중이라 새 폴더의 `out/`은 비어 있고 12개 경로는 미실행 상태였다. 체크포인트 설정과 토크나이저만 읽어 확인한 첫 반복 GDP 층은 0부터 세어 14번이며 키 헤드 8개, 값 헤드 96개다. 32쌍 모두 보고서를 지목하는 어절에서 두 입력이 처음 달라졌다. 이 확인 과정에서는 모델 가중치를 읽지 않았다.
+
+#### 1. 표시할 입력과 실측 코드
+
+[표시 문장](../research/results/rtm-dory2-cpu-pulse-b6ba31145/questions.npz)의 SHA-256은 `905c9a4cc2ca67ce9d401033726b9cc49a64912ea871213d8a1866ce9b251914`이다. [기존 계수](../research/results/rtm-dory2-cpu-mistake-db514a2a1/weights.npz)는 `cf66916ca18f64298945f37ba0417218bdae93ba27481b6a1f8a4ad677e4d227`이다. 두 언어의 문장 96개는 훈련과 앞선 두 질문·공통 상태·오류 교정·쓰기 한도 시험에서 사용한 문장과 겹치지 않았다. API·라이브러리·MCP 도구·프레임워크 등이 반환한 내용을 가정한 서술형 문항이며 해당 서비스 자체를 호출한 결과가 아니다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_pulse_model test_repair_memodaydory_pulse_run \
+  test_repair_memodaydory_pulse_check test_repair_memodaydory_pulse_score
+temp=$(mktemp -d)
+python "${d}_pulse_prepare.py" "$temp"
+pp=research/results/rtm-dory2-cpu-pulse-b6ba31145
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$pp/questions.npz" "$mf/weights.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz weights.npz > files.sha256)
+cmp "$temp/questions.npz" "$pp/questions.npz"
+```
+
+코드 묶음·표시 입력·계수·해시 목록 네 파일만 새 실행 폴더에 놓는다. 사용한 코드 묶음의 SHA-256은 `e782a7c4ca57e9e6f1571abba81dbf0532f08c249a651b832aff9f630c306a25`이다. 묶음을 다시 만들면 파일 시각 등으로 압축 파일의 해시가 달라질 수 있다. 원래 실행 폴더는 덮어쓰지 않는다. 새로 준비할 때는 `sha256sum -c files.sha256`으로 확인하고 `tar -xzf code.tgz` 후 빈 `out`을 만든다.
+
+#### 2. 선행 실측을 마친 뒤 GB10에서 한 번 실행
+
+이전 17개 경로의 프로세스 종료와 두 통합 원본의 원격 봉인, 주 판정·복원·반복 비교 및 비용 검산이 모두 끝나야 한다. GPU를 사용할 수 있으면 R9752가 먼저다. 다른 서버가 GPU를 사용하고 별도 연구가 없을 때 아래 명령을 GB10에서 실행한다. CPU 측정 중에는 다른 연구용 모델을 시작하지 않는다.
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/pulse-b6ba31145"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../boundwrite-f154c418f
+test -s "$prior/out/boundwrite.json"
+test -s "$prior/out/boundwrite.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 136
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_pulse_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+#### 3. 예측 원격 봉인 후 검산
+
+워밍업 한 건, 본 측정 96건, 프로세스 종료와 잠금 해제를 확인한다. GB10의 `out/pulse.json`과 `out/pulse.npz`를 로컬의 `$pp`에 함께 회수한다. 양쪽 SHA-256, 실행 등록과 표시 문장·계수·원본 해시를 대조하고 연구 브랜치에 통합 원본 두 개를 먼저 푸시한다. 원격 브랜치의 커밋을 확인한 뒤에만 진행한다.
+
+```sh
+pp=research/results/rtm-dory2-cpu-pulse-b6ba31145
+pulse_sha256=$(shasum -a 256 "$pp/pulse.json" | cut -d " " -f 1)
+python ${d}_pulse_score.py score "$pp" "$pulse_sha256" > "$pp/scores.json"
+python ${d}_pulse_score.py verify "$pp" "$pulse_sha256" > "$pp/check.json"
+python ${d}_pulse_score.py detail "$pp" "$pulse_sha256" > "$pp/detail.json"
+```
+
+8·9번 경로에서 끝 토큰의 GDP 읽기 변화 벡터를 성분별 절대 허용오차 10⁻⁶, 상대 허용오차 10⁻⁵로 비교한다. 크기만 같고 부호가 다른 경우도 거부한다. 9와 11의 점수 차이는 0과 3의 차이와 일치해야 한다. 새 경로의 진단용 벡터 저장과 크기 계산 시간은 원래 실행 시간에 포함하고, 해당 진단 구간을 `trace_ns`로 따로 기록한다. 측정된 비용에는 활성값 확인과 기록을 위한 메모리도 포함된다.
+
+소형 텐서에서 12개 경로와 전체 행렬 재계산, 시간·메모리 경계값, 한 번의 워밍업과 96회 실행을 모사한 검사를 통과했다. 가상 점수로 기존에 봉인된 출처 선택을 결합해 정정과 철회 검산도 확인했다. 이 절의 준비 기록에는 새 4B 실측 결과가 없다.
