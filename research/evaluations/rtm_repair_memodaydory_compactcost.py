@@ -51,6 +51,29 @@ def holm(p):
     return adjusted
 
 
+def timing_sensitivity(ns):
+    """Describe chronological blocks and all one-batch deletions, keeping pairs intact."""
+    values = np.asarray(ns)
+    if values.dtype != np.int64 or values.shape != (2, 4, 8) or (values <= 0).any():
+        raise ValueError("Need two positive time traces for each arm")
+
+    def savings(ix):
+        ref, trial = (v[:, ix].astype(np.float64).sum(-1) for v in values)
+        return 100 * (1 - trial / ref)
+
+    windows = [(0, 2), (2, 4), (4, 8)]
+    slices = [savings(slice(a, b)) for a, b in windows]
+    without = [savings(np.arange(8) != b) for b in range(8)]
+    paired = 100 * (1 - values[1] / values[0])
+    return {
+        "blocks": [[a, b - 1] for a, b in windows],
+        "timeSavedByBlockPct": np.stack(slices, axis=1).tolist(),
+        "timeSavedWithoutBatchPct": np.stack(without, axis=1).tolist(),
+        "medianPairedTimeSavedPct": np.median(paired, axis=-1).tolist(),
+        "worstPairedTimeSavedPct": paired.min(-1).tolist(),
+    }
+
+
 def metrics(raw, previous):
     """Score the two new implementations directly, even if their signs differ."""
     scores, ns = raw["scores"], raw["ns"]
@@ -164,9 +187,11 @@ def report(folder, digest, prior, prior_sha):
             "the absolute sum of paired nanosecond differences over all 256 sign "
             "flips. Holm adjusts the four p-values. Within-batch exchangeability "
             "can fail under load drift or carryover. No new accuracy sample or "
-            "change to the registered decision."
+            "change to the registered decision. Sensitivity uses chronological blocks (inclusive zero-based indices), "
+            "one whole batch dropped at a time by arm, and median and minimum paired savings across the eight batches."
         ),
         "metrics": result,
+        "loadSensitivity": timing_sensitivity(raw["ns"]),
     }
 
 

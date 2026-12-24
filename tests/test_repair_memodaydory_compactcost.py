@@ -137,3 +137,20 @@ class CompactCost(unittest.TestCase):
         for bad in ([0.5] * 3, [-0.1] * 4, [1.1] * 4, [np.nan] * 4):
             with self.assertRaises(ValueError):
                 cost.holm(bad)
+
+    def test_load_change_sensitivity(self):
+        # At the transition, one unusual pair should affect the sum-weighted
+        # comparison but not the paired median. Always drop both observations.
+        ns = np.full((2, 4, 8), 200, np.int64)
+        ns[1] = 100
+        ns[0, :, 3] = 800
+        ns[1, :, 3] = 1200
+        changes = cost.timing_sensitivity(ns)
+        np.testing.assert_allclose(changes["timeSavedByBlockPct"], [[50, -30, 50]] * 4)
+        np.testing.assert_allclose(changes["medianPairedTimeSavedPct"], [50] * 4)
+        np.testing.assert_allclose(changes["worstPairedTimeSavedPct"], [-50] * 4)
+        gaps = np.asarray(changes["timeSavedWithoutBatchPct"])
+        np.testing.assert_allclose(gaps[:, 3], 50)
+        np.testing.assert_allclose(np.delete(gaps, 3, axis=1), 10)
+        with self.assertRaises(ValueError):
+            cost.timing_sensitivity(ns[:, :, :7])
