@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional laundry and alterations service."""
+
+ROWS = (
+    (
+        (
+            "Can the large washer take a 9 kg load?",
+            "Can I pay for the large washer by card?",
+            "The large washer holds up to 12 kg. It accepts cards and coins.",
+            "The large washer holds up to 12 kg. It accepts coins only.",
+            "The large washer holds up to 8 kg. It accepts cards and coins.",
+            "The large washer holds up to 8 kg. It accepts coins only.",
+        ),
+        (
+            "대형 세탁기에 빨래 9kg을 넣어도 되나요?",
+            "대형 세탁기 요금을 카드로 낼 수 있나요?",
+            "대형 세탁기의 최대 용량은 12kg입니다. 카드와 동전 모두 사용 가능합니다.",
+            "대형 세탁기의 최대 용량은 12kg입니다. 동전만 사용 가능합니다.",
+            "대형 세탁기의 최대 용량은 8kg입니다. 카드와 동전 모두 사용 가능합니다.",
+            "대형 세탁기의 최대 용량은 8kg입니다. 동전만 사용 가능합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I add ten minutes to a running dryer?",
+            "Does the dryer have a low heat setting?",
+            "The dryer offers low and high heat. You can add ten minutes during a cycle.",
+            "The dryer runs on high heat only. You can add ten minutes during a cycle.",
+            "The dryer offers low and high heat. You cannot extend a cycle once it starts.",
+            "The dryer runs on high heat only. You cannot extend a cycle once it starts.",
+        ),
+        (
+            "건조기가 돌아가는 중에 10분을 추가할 수 있나요?",
+            "건조기에 저온 설정이 있나요?",
+            "건조기는 저온과 고온 중 선택할 수 있습니다. 작동 중에도 10분씩 추가할 수 있습니다.",
+            "건조기는 고온으로만 작동합니다. 작동 중에도 10분씩 추가할 수 있습니다.",
+            "건조기는 저온과 고온 중 선택할 수 있습니다. 작동을 시작한 후에는 시간을 늘릴 수 없습니다.",
+            "건조기는 고온으로만 작동합니다. 작동을 시작한 후에는 시간을 늘릴 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Do you pick up laundry on Sundays?",
+            "Will I get a text before the driver arrives?",
+            "We pick up laundry every day. The driver sends a text before arrival.",
+            "We pick up laundry every day. The driver calls before arrival instead of texting.",
+            "We pick up laundry Monday through Saturday only. The driver sends a text before arrival.",
+            "We pick up laundry Monday through Saturday only. The driver calls before arrival instead of texting.",
+        ),
+        (
+            "일요일에도 세탁물을 수거하나요?",
+            "기사님이 도착하기 전에 문자를 보내 주시나요?",
+            "세탁물은 매일 수거합니다. 기사님은 도착 전에 문자를 보냅니다.",
+            "세탁물은 매일 수거합니다. 기사님은 도착 전에 문자 없이 전화만 합니다.",
+            "세탁물은 월요일부터 토요일까지만 수거합니다. 기사님은 도착 전에 문자를 보냅니다.",
+            "세탁물은 월요일부터 토요일까지만 수거합니다. 기사님은 도착 전에 문자 없이 전화만 합니다.",
+        ),
+    ),
+    (
+        (
+            "Do you wash lined curtains?",
+            "Do I need an appointment to drop off curtains?",
+            "Curtain drop-offs require an appointment. We wash curtains with or without a lining.",
+            "You may bring in curtains without an appointment. We wash curtains with or without a lining.",
+            "Curtain drop-offs require an appointment. We wash unlined curtains only.",
+            "You may bring in curtains without an appointment. We wash unlined curtains only.",
+        ),
+        (
+            "안감이 있는 커튼도 세탁해 주시나요?",
+            "커튼을 맡기려면 예약이 필요한가요?",
+            "커튼은 예약한 경우에만 접수합니다. 안감 유무와 관계없이 커튼을 세탁합니다.",
+            "커튼은 예약 없이도 접수합니다. 안감 유무와 관계없이 커튼을 세탁합니다.",
+            "커튼은 예약한 경우에만 접수합니다. 안감이 없는 커튼만 세탁합니다.",
+            "커튼은 예약 없이도 접수합니다. 안감이 없는 커튼만 세탁합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I change my fitting time two hours beforehand?",
+            "Does moving my fitting cost extra?",
+            "You can reschedule until one hour before your appointment. A fee applies to each schedule change.",
+            "You can reschedule until one hour before your appointment. There is no charge for rescheduling.",
+            "Rescheduling closes four hours before your appointment. A fee applies to each schedule change.",
+            "Rescheduling closes four hours before your appointment. There is no charge for rescheduling.",
+        ),
+        (
+            "두 시간 전에 옷 치수 재는 시간을 바꿔도 되나요?",
+            "치수 측정 시간을 옮기면 돈을 더 내나요?",
+            "예약 변경은 방문 한 시간 전까지 가능합니다. 일정을 옮길 때마다 수수료가 부과됩니다.",
+            "예약 변경은 방문 한 시간 전까지 가능합니다. 일정 변경은 무료입니다.",
+            "예약 변경은 방문 네 시간 전에 마감됩니다. 일정을 옮길 때마다 수수료가 부과됩니다.",
+            "예약 변경은 방문 네 시간 전에 마감됩니다. 일정 변경은 무료입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I collect clean clothes at midnight?",
+            "Do I need my phone to unlock the compartment?",
+            "Each locker requires a scan from your smartphone. The pickup lockers are open around the clock.",
+            "A printed ticket alone opens the locker. The pickup lockers are open around the clock.",
+            "Each locker requires a scan from your smartphone. The pickup lockers close from ten at night until six in the morning.",
+            "A printed ticket alone opens the locker. The pickup lockers close from ten at night until six in the morning.",
+        ),
+        (
+            "밤 12시에도 세탁이 끝난 옷을 찾아갈 수 있나요?",
+            "보관함 문을 열려면 휴대폰이 꼭 필요한가요?",
+            "잠금 해제는 스마트폰 앱으로만 가능합니다. 무인 수령 서비스는 24시간 운영합니다.",
+            "종이 교환권만 있으면 잠금을 풀 수 있습니다. 무인 수령 서비스는 24시간 운영합니다.",
+            "잠금 해제는 스마트폰 앱으로만 가능합니다. 무인 수령 서비스는 밤 10시부터 다음 날 아침 6시까지 중단됩니다.",
+            "종이 교환권만 있으면 잠금을 풀 수 있습니다. 무인 수령 서비스는 밤 10시부터 다음 날 아침 6시까지 중단됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can I have two pairs of trousers shortened in one visit?",
+            "Must I pay before the tailor starts?",
+            "We accept up to three garments per appointment for hemming. We require full payment in advance.",
+            "We accept up to three garments per appointment for hemming. Customers settle the bill at collection.",
+            "We accept only one garment per appointment for hemming. We require full payment in advance.",
+            "We accept only one garment per appointment for hemming. Customers settle the bill at collection.",
+        ),
+        (
+            "한 번 방문해서 바지 두 벌의 길이를 줄여도 되나요?",
+            "재단사가 일을 시작하기 전에 돈을 내야 하나요?",
+            "밑단 수선은 예약 한 건당 세 벌까지 받습니다. 요금은 전액 선불입니다.",
+            "밑단 수선은 예약 한 건당 세 벌까지 받습니다. 요금은 완성된 옷을 찾을 때 결제합니다.",
+            "밑단 수선은 예약 한 건당 한 벌만 받습니다. 요금은 전액 선불입니다.",
+            "밑단 수선은 예약 한 건당 한 벌만 받습니다. 요금은 완성된 옷을 찾을 때 결제합니다.",
+        ),
+    ),
+    (
+        (
+            "Will ten shirts qualify for a lower price per item?",
+            "Will my order come back on hangers?",
+            "After pressing, we hang each shirt separately. The bulk rate starts at eight pieces.",
+            "After pressing, we fold everything into a box. The bulk rate starts at eight pieces.",
+            "After pressing, we hang each shirt separately. The bulk rate starts at twelve pieces.",
+            "After pressing, we fold everything into a box. The bulk rate starts at twelve pieces.",
+        ),
+        (
+            "셔츠 열 장을 맡기면 한 장당 가격이 내려가나요?",
+            "옷걸이에 걸린 상태로 돌려받나요?",
+            "다림질 후 셔츠를 한 장씩 옷걸이에 걸어 드립니다. 대량 할인은 여덟 장부터 적용됩니다.",
+            "다림질 후 전부 접어서 상자에 담아 드립니다. 대량 할인은 여덟 장부터 적용됩니다.",
+            "다림질 후 셔츠를 한 장씩 옷걸이에 걸어 드립니다. 대량 할인은 열두 장부터 적용됩니다.",
+            "다림질 후 전부 접어서 상자에 담아 드립니다. 대량 할인은 열두 장부터 적용됩니다.",
+        ),
+    ),
+)
