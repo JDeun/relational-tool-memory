@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional puppet theatre and its backstage services."""
+
+ROWS = (
+    (
+        (
+            "Can I book nine seats for a puppet show in one transaction?",
+            "Can I choose my seats on a seating chart?",
+            "The puppet theatre allows up to ten seats per transaction. Customers choose their seats on a seating chart.",
+            "The puppet theatre allows up to ten seats per transaction. The system assigns all seats automatically without offering a choice.",
+            "The puppet theatre allows up to eight seats per transaction. Customers choose their seats on a seating chart.",
+            "The puppet theatre allows up to eight seats per transaction. The system assigns all seats automatically without offering a choice.",
+        ),
+        (
+            "인형극 좌석 아홉 개를 한 번에 예매할 수 있나요?",
+            "좌석 배치도에서 제가 앉을 자리를 고를 수 있나요?",
+            "인형극은 한 번에 열 자리까지 예매할 수 있습니다. 예매자가 좌석 배치도에서 직접 자리를 선택합니다.",
+            "인형극은 한 번에 열 자리까지 예매할 수 있습니다. 좌석은 전부 자동 배정되며 예매자가 선택할 수 없습니다.",
+            "인형극은 한 번에 여덟 자리까지 예매할 수 있습니다. 예매자가 좌석 배치도에서 직접 자리를 선택합니다.",
+            "인형극은 한 번에 여덟 자리까지 예매할 수 있습니다. 좌석은 전부 자동 배정되며 예매자가 선택할 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I change the date of my puppet show booking online?",
+            "Is there a fee for changing the date?",
+            "The theatre charges a fee for every date change. The theatre accepts date changes on its website and at the ticket office.",
+            "All date changes are free of charge. The theatre accepts date changes on its website and at the ticket office.",
+            "The theatre charges a fee for every date change. The theatre accepts date changes only in person at the ticket office.",
+            "All date changes are free of charge. The theatre accepts date changes only in person at the ticket office.",
+        ),
+        (
+            "인형극 관람 날짜를 온라인으로 변경할 수 있나요?",
+            "관람 날짜를 바꾸면 수수료가 드나요?",
+            "관람 날짜를 바꿀 때마다 수수료가 부과됩니다. 관람 날짜 변경은 극장 홈페이지와 매표소에서 가능합니다.",
+            "관람 날짜는 횟수에 관계없이 무료로 변경할 수 있습니다. 관람 날짜 변경은 극장 홈페이지와 매표소에서 가능합니다.",
+            "관람 날짜를 바꿀 때마다 수수료가 부과됩니다. 관람 날짜 변경은 매표소를 직접 방문해야만 가능합니다.",
+            "관람 날짜는 횟수에 관계없이 무료로 변경할 수 있습니다. 관람 날짜 변경은 매표소를 직접 방문해야만 가능합니다.",
+        ),
+    ),
+    (
+        (
+            "Does a group of twelve qualify for the puppet theatre's group discount?",
+            "Does the group booking include a printed program for every guest?",
+            "The puppet theatre offers a group discount for ten or more people. Every guest on a group booking receives a printed program.",
+            "The puppet theatre offers a group discount for ten or more people. Group bookings include only a digital program.",
+            "The puppet theatre offers a group discount only for fifteen or more people. Every guest on a group booking receives a printed program.",
+            "The puppet theatre offers a group discount only for fifteen or more people. Group bookings include only a digital program.",
+        ),
+        (
+            "열두 명이 함께 인형극을 보면 단체 할인을 받을 수 있나요?",
+            "단체 예매를 하면 각자 종이 공연 안내책자를 받나요?",
+            "인형극 단체 할인은 10명부터 적용됩니다. 단체 예매 관객에게는 종이 공연 안내책자를 한 부씩 드립니다.",
+            "인형극 단체 할인은 10명부터 적용됩니다. 단체 예매 관객에게는 전자 안내책자만 드립니다.",
+            "인형극 단체 할인은 15명부터 적용됩니다. 단체 예매 관객에게는 종이 공연 안내책자를 한 부씩 드립니다.",
+            "인형극 단체 할인은 15명부터 적용됩니다. 단체 예매 관객에게는 전자 안내책자만 드립니다.",
+        ),
+    ),
+    (
+        (
+            "Is the shadow puppet screen available to rent for three days?",
+            "Does the screen rental include a stand?",
+            "The screen rental includes a stand. The shadow puppet screen can be rented for up to four days.",
+            "A stand must be rented separately. The shadow puppet screen can be rented for up to four days.",
+            "The screen rental includes a stand. The shadow puppet screen can be rented for up to two days.",
+            "A stand must be rented separately. The shadow puppet screen can be rented for up to two days.",
+        ),
+        (
+            "그림자 인형극용 스크린을 사흘 동안 빌릴 수 있나요?",
+            "스크린을 빌리면 거치대도 함께 주나요?",
+            "스크린 대여 시 거치대를 함께 제공합니다. 그림자 인형극용 스크린은 최대 나흘까지 대여할 수 있습니다.",
+            "거치대는 별도로 대여해야 합니다. 그림자 인형극용 스크린은 최대 나흘까지 대여할 수 있습니다.",
+            "스크린 대여 시 거치대를 함께 제공합니다. 그림자 인형극용 스크린은 최대 이틀까지 대여할 수 있습니다.",
+            "거치대는 별도로 대여해야 합니다. 그림자 인형극용 스크린은 최대 이틀까지 대여할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "If I get a seat offer, can I take a full 24 hours to decide?",
+            "Will the theatre send the offer to my email address?",
+            "The waiting list service holds a newly available seat for 30 hours after notification. The theatre notifies people on the waiting list by email.",
+            "The waiting list service holds a newly available seat for 30 hours after notification. The theatre contacts people on the waiting list by phone call only.",
+            "The waiting list service holds a newly available seat for only 12 hours after notification. The theatre notifies people on the waiting list by email.",
+            "The waiting list service holds a newly available seat for only 12 hours after notification. The theatre contacts people on the waiting list by phone call only.",
+        ),
+        (
+            "빈자리가 났다는 연락을 받으면 24시간 동안 고민해도 되나요?",
+            "자리가 났다는 소식을 이메일로 받게 되나요?",
+            "대기자에게 알린 시점부터 30시간 동안 빈 좌석을 확보해 둡니다. 극장은 대기자에게 전자우편으로 연락합니다.",
+            "대기자에게 알린 시점부터 30시간 동안 빈 좌석을 확보해 둡니다. 극장은 대기자에게 전화 통화로만 연락합니다.",
+            "대기자에게 알린 시점부터 12시간 동안만 빈 좌석을 확보해 둡니다. 극장은 대기자에게 전자우편으로 연락합니다.",
+            "대기자에게 알린 시점부터 12시간 동안만 빈 좌석을 확보해 둡니다. 극장은 대기자에게 전화 통화로만 연락합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I find out which shelf holds a puppet just by typing its name?",
+            "Can I see a picture of the puppet in the same catalog?",
+            "Each catalog entry includes a photograph of the puppet. The backstage inventory can locate a storage shelf from the puppet's name alone.",
+            "All catalog entries contain text only. The backstage inventory can locate a storage shelf from the puppet's name alone.",
+            "Each catalog entry includes a photograph of the puppet. The backstage inventory requires a numeric code for every shelf lookup.",
+            "All catalog entries contain text only. The backstage inventory requires a numeric code for every shelf lookup.",
+        ),
+        (
+            "인형 이름만 입력해도 어느 선반에 있는지 알 수 있나요?",
+            "같은 목록에서 인형이 어떻게 생겼는지도 사진으로 볼 수 있나요?",
+            "목록의 각 항목에는 인형 사진이 첨부됩니다. 무대 뒤 소품 관리 시스템에서 인형 이름으로 보관 선반을 검색할 수 있습니다.",
+            "목록의 모든 항목은 글자로만 구성됩니다. 무대 뒤 소품 관리 시스템에서 인형 이름으로 보관 선반을 검색할 수 있습니다.",
+            "목록의 각 항목에는 인형 사진이 첨부됩니다. 무대 뒤 소품 관리 시스템에서 보관 선반을 검색하려면 반드시 숫자 코드가 필요합니다.",
+            "목록의 모든 항목은 글자로만 구성됩니다. 무대 뒤 소품 관리 시스템에서 보관 선반을 검색하려면 반드시 숫자 코드가 필요합니다.",
+        ),
+    ),
+    (
+        (
+            "Can the puppeteers see the next scene number on the backstage display?",
+            "Can they tell from that screen how long they have until the curtain rises?",
+            "The cue monitor lists both the current and upcoming scene numbers. A countdown to curtain time appears on the monitor.",
+            "The cue monitor lists both the current and upcoming scene numbers. The monitor shows no timing information.",
+            "The cue monitor lists only the current scene number. A countdown to curtain time appears on the monitor.",
+            "The cue monitor lists only the current scene number. The monitor shows no timing information.",
+        ),
+        (
+            "인형극 배우들이 무대 뒤 화면에서 다음 장면 번호를 볼 수 있나요?",
+            "그 화면으로 막이 오를 때까지 얼마나 남았는지 알 수 있나요?",
+            "진행 안내 모니터에는 현재 장면과 다음 장면의 번호가 함께 나옵니다. 모니터에 개막까지 남은 시간을 초 단위로 표시합니다.",
+            "진행 안내 모니터에는 현재 장면과 다음 장면의 번호가 함께 나옵니다. 모니터에는 시간 정보가 전혀 표시되지 않습니다.",
+            "진행 안내 모니터에는 현재 장면의 번호만 나옵니다. 모니터에 개막까지 남은 시간을 초 단위로 표시합니다.",
+            "진행 안내 모니터에는 현재 장면의 번호만 나옵니다. 모니터에는 시간 정보가 전혀 표시되지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I keep both hands free while I turn the pages of my digital script?",
+            "Can I make the words bigger if the print looks too small?",
+            "The script reader offers adjustable font sizes. The rehearsal tablet supports page turns with a foot pedal.",
+            "The script reader has one fixed font size. The rehearsal tablet supports page turns with a foot pedal.",
+            "The script reader offers adjustable font sizes. Pages on the rehearsal tablet can be turned only by hand.",
+            "The script reader has one fixed font size. Pages on the rehearsal tablet can be turned only by hand.",
+        ),
+        (
+            "양손에 인형을 들고 손을 전혀 쓰지 않아도 전자 대본을 넘길 수 있나요?",
+            "글씨가 너무 작으면 크게 바꿔서 볼 수 있나요?",
+            "대본 열람 앱에서 글자 크기를 조절할 수 있습니다. 연습용 태블릿에서는 발판을 밟아 대본의 다음 쪽으로 넘어갈 수 있습니다.",
+            "대본 열람 앱의 글자 크기는 한 가지로 고정되어 있습니다. 연습용 태블릿에서는 발판을 밟아 대본의 다음 쪽으로 넘어갈 수 있습니다.",
+            "대본 열람 앱에서 글자 크기를 조절할 수 있습니다. 연습용 태블릿에서는 손으로만 대본을 넘길 수 있습니다.",
+            "대본 열람 앱의 글자 크기는 한 가지로 고정되어 있습니다. 연습용 태블릿에서는 손으로만 대본을 넘길 수 있습니다.",
+        ),
+    ),
+)
