@@ -1039,3 +1039,14 @@ python -m unittest test_repair_memodaydory_jointbound
 - 두 질문 훈련 시험과 공통 상태 시험에서 기존 16행 훈련 계수를 공유하는 첫 다섯 경로만 묶는다. Dory 단독, 직접 X·Z, 기존 RTM과 강화 직접 X다. 이전 일곱 경로 표본은 비교 대상을 선정하는 데 썼으므로 합산하지 않는다. 각 원본이 원격에 봉인되고 주 판정 및 독립 검산이 끝난 뒤 계산한다. 첫 8개 상황의 중간 결과와 두 번째 8개를 포함한 결과를 모두 남긴다.
 - 상황 하나의 질문 두 개, 두 언어와 두 출처를 항상 한 단위로 유지한다. 두 묶음 각각에서 여덟 상황씩 복원 추출해 기존 RTM과 강화 직접 X 사이의 정답 수 차이에 대한 95% 구간을 계산한다. 기본 난수 976801로 8,192회 추출한다. 상황 하나를 제외했을 때의 차이 범위와 상황별 우세·동률·열세 횟수 및 양측 부호 교환 확률도 기록한다. 작은 합성 표본이고 부호 교환은 대칭 가정을 두므로 이 값만으로 일반화나 우위를 선언하지 않는다.
 - 실측 시간과 메모리는 실행 구현 및 동시 부하가 다르므로 묶음별로만 비교한다. 모든 경로의 배치 95백분위수와 여덟 배치 중 같은 배치 하나를 양쪽에서 함께 뺐을 때의 정답당 시간 비율 범위를 계산한다. 각 묶음에서 기존 RTM과 새 RTM을 각각 사전 등록된 가장 정확한 직접 계산과 비교한다. 순위를 다시 골라 바꾸지 않는다.
+
+### 고정 비교의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/973b0b3a1bcda273ee6eb9e87d5a7c1e0f19a861) · [반복 비교](../research/evaluations/rtm_repair_memodaydory_repeat.py) · [부호 교환과 재표집 독립 검산](../research/evaluations/rtm_repair_memodaydory_repeatcheck.py) · [합성 시험](../tests/test_repair_memodaydory_repeat.py)
+
+두 질문 시험의 주 판정과 검산이 끝나면 첫 줄을 실행한다. 공통 상태 시험도 주 판정과 검산까지 끝나면 두 번째 줄을 실행한다. 입력 폴더와 해시 변수는 각 실측 재현 절차에서 지정한 값이다. 비용 비율의 분자는 경로 번호 쌍의 왼쪽이다. 0번은 단독, 3번은 기존 RTM, 4번은 강화 직접 X다. 새 RTM은 두 질문 훈련에서 7번, 공통 상태 시험에서 10번이다.
+
+```sh
+python "${d}_repeat.py" "$panel" "$panel_sha256" > "$panel/repeat.json"
+python "${d}_repeat.py" "$panel" "$panel_sha256" --second "$tw" "$tw_sha256" > "$tw/repeat.json"
+```
