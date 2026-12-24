@@ -1154,6 +1154,8 @@ mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
 python -m unittest test_repair_memodaydory_marginfit test_repair_memodaydory_mistake_trainrun test_repair_memodaydory_mistake_fit test_repair_memodaydory_mistake_run
 work=$(mktemp -d)
 python "${d}_mistake_prepare.py" "$work"
+cmp "$work/training-text.npz" "$mf/training-text.npz"
+cmp "$work/questions.npz" "$mf/questions.npz"
 cp "$mf/training-text.npz" "$work/train.npz"
 tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,mistake_trainrun}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
 (cd "$work" && shasum -a 256 code.tgz train.npz > files.sha256)
@@ -1251,3 +1253,23 @@ python "${d}_sentinelscore.py" verify "$s" "$sc" "$mf" "$mistake_sha256" > "$s/m
 - 같은 상황과 언어에서 상충일 때만 답을 바꾸는지를 검사한다. 바꿀 때와 유지할 때를 바르게 구분해도 방향이 반대일 수 있다. 출처 두 가지와 질문 두 가지를 모두 맞힌 상황 수도 영어·한국어 각각 8개 중에서 집계한다. 양쪽 언어에서 8개 답을 전부 맞힌 상황과 같은 질문·출처의 번역 간 답 일치도 따로 센다.
 - 단독 점수 차이의 절댓값이 2 이상인 입력과 미만인 입력을 나눠 각 경로가 단독의 오류를 고친 수와 원래 정답을 잃은 수를 기록한다. 경계 2는 기존 학습 목표다. 이 구분은 신뢰도가 확률로 보정됐음을 뜻하지 않는다. 1개 답을 평가하기 위해 추가 모델 호출을 수행하지 않으며, 분류 기준에 따라 경로를 다시 고르지 않는다.
 - 실제 추론이 끝나고 계수·예측의 원격 반영과 주 판정의 독립 검산을 마친 뒤 결합한다. 한 상황의 8개 답을 서로 독립인 사례로 보지 않는다. 명시적 보고서 차이를 지운 경로에도 보고서와 출처 지시가 들어가고 이동 크기가 달라질 수 있다. 이 대조는 명시적 차이 특징을 지웠을 때의 변화만 보여준다.
+
+### 출처별 답과 정정의 독립 검산
+
+[보조 등록](https://github.com/JDeun/relational-tool-memory/commit/8e616b2c972ec90e13b4a5fafd43d9a481d30831) · [계산](../research/evaluations/rtm_repair_memodaydory_swap.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_swapcheck.py) · [합성 시험](../tests/test_repair_memodaydory_swap.py) · [기존 두 질문 훈련의 사후 분석](../research/results/rtm-dory2-cpu-focus-4683bbc25/swap.json)
+
+실제 자료를 결합하기 전에 합성 자료의 정답 방향 반전, 동점, 번역 불일치, 경계값, 중복 문항 및 집계 변조를 시험했다. 예를 들어 모든 예측을 뒤집으면 상충에만 반응하는 경우는 16/16이지만 정답은 0/64다. 벡터 연산 결과와 문항 번호로 한 건씩 재구성한 결과를 대조한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+d=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_swap
+panel=research/results/rtm-dory2-cpu-focus-4683bbc25
+panel_sha256=9951a4aca05fbd2cfe9ad8caa2d4e91c0e55ee994da3b046c37528e5bb1b0df8
+python "${d}_swap.py" "$panel" "$panel_sha256" > "$panel/swap.json"
+# 각 패널의 원격 봉인, 주 채점 및 검산 이후에만 해당 명령을 실행한다.
+python "${d}_swap.py" "$tw" "$tw_sha256" > "$tw/swap.json"
+python "${d}_swap.py" "$mf" "$mistake_sha256" > "$mf/swap.json"
+```
+
+기존 두 질문 훈련 시험을 다시 나눠 보면, 단독 점수 차이의 절댓값이 2 이상인 34건에서 모든 경로가 같은 29건을 맞혔다. 나머지 30건에서 단독은 18건을 맞혔다. 두 질문 직접 Z는 단독의 오류 7건을 고치고 정답 4건을 잃었다. 두 질문 RTM은 오류 4건을 고치고 정답 5건을 잃었다. 상충 16쌍의 양쪽을 모두 맞힌 수는 단독 8, 직접 Z 6, RTM 5다. 불변 16쌍에서는 각각 11, 13, 12다. 영어와 한국어에서 모든 답을 맞힌 상황은 세 경로 모두 8개 중 하나뿐이었다. 이 사후 분석은 새 시험 결과에 포함하지 않는다.
