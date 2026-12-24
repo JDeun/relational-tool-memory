@@ -827,6 +827,7 @@ ROUNDS = (
             "compare",
         ),
     ),
+    ("memodaycopyplan", ("data", "measure", "policy", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1354,6 +1355,7 @@ CAPTURES = {
     9652,
     9660,
     9661,
+    9669,
 }
 
 
@@ -1399,6 +1401,7 @@ def _verify(item):
         9640,
         9644,
         9649,
+        9669,
     ):
         return n, "verified saved SQLite capture", len(saved)
     if n in CAPTURES:
