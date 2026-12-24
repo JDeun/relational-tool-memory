@@ -5069,3 +5069,111 @@ PY
 - 새 계산의 최대 성분 오차는 모든 재생과 비교해 FP64에서 $10^{-9}$ 이내, FP32에서 $5\times10^{-5}$ 이내여야 한다. 빈 구간·한 위치·둘 이상으로 나눠 근사와 새 계산의 차이가 어느 성분에서든 $10^{-5}$보다 큰 구간 수를 센다. 두 값의 절댓값이 모두 $10^{-5}$를 넘고 부호까지 갈리는 성분이 있는 구간 수를 별도로 센다. 스칼라 반례도 두 재생으로 확인한다.
 - 비용 시험은 별도 FP32 난수 979720으로 토큰 16개와 64개, 입력 한 열, 폭 16을 쓴다. 각 길이에서 비어 있지 않은 모든 구간을 구한다. 한 방법과 한 길이마다 별도 프로세스에서 입력 준비 후 CPU 한 스레드로 워밍업 1회와 측정 15회를 실행한다. 16에서는 순차 GDP 재생, 64에서는 새 계산을 먼저 실행한다. 중앙값과 p95, 입력·출력 바이트, 누적 최대 RSS와 계산 직전 최고치 대비 증가를 기록한다. 두 길이에서 각각 중앙값이 더 짧고 전체 피크가 재생의 105% 이내인지 검사한다. 시간용 입력도 별도로 순차 재생과 대조한다.
 - 진행 중인 Dory 4B 실측의 질문, 후보, 측정이나 판정은 변경하지 않는다. 이 검산은 기억에서 제외할 구간을 이미 아는 경우로 한정한다. 어떤 과거 경험을 신뢰할지 학습하거나 뒤쪽 층의 최종 언어 출력을 검증하는 시험은 별도로 남는다.
+
+### 여러 쓰기의 철회 효과가 합쳐지지 않는 경우
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/1ab604e26c302407d4c5e36bb1c0a51bbaa2e10e) · [구간 계산](../research/evaluations/rtm_repair_memodaydory_span.py) · [독립 재생](../research/evaluations/rtm_repair_memodaydory_spancheck.py) · [시간 측정](../research/evaluations/rtm_repair_memodaydory_spanbench.py) · [예측 봉인](https://github.com/JDeun/relational-tool-memory/commit/3e0b231a36344e61b6ca160b5f8e7519c43d4fd3) · [입력 조건](../research/results/rtm-dory2-span-1ab604e26/span.json) · [합성 원본](../research/results/rtm-dory2-span-1ab604e26/span.npz) · [검산 결과](../research/results/rtm-dory2-span-1ab604e26/grid.json)
+
+**한 보고서에서 파생된 여러 쓰기를 철회할 때, 각 위치만 지워 본 변화량을 더하면 마지막 판독의 부호까지 틀릴 수 있다.** 뒤의 쓰기는 앞에서 남긴 상태를 읽고 갱신한다. 앞을 철회한 다음에는 뒤에서 지울 양도 달라진다.
+
+세 토큰, 폭 1, 원시 키와 질의는 1, 시간 감쇠와 쓰기 게이트는 모두 ½인 예를 보자. 세 토큰에서 순서대로 (0, 0, 8), (−2, −2, −2), (−2, −2, −2)를 쓴다. 정규화한 키를 $\kappa=1/\sqrt{1+10^{-6}}$라 놓고 상태를 $S=\kappa z$로 쓰면 첫 토큰 직후 $z=4$다. $a=1-\kappa^2/2$일 때 뒤쪽 두 토큰의 원래 갱신은 각각 $z\leftarrow a^3z/2-(1+a+a^2)$이다. 쓰기를 무시하면 $z\leftarrow z/2$다. 두 갱신을 함께 빼면 마지막 $z$는 1이다.
+
+| 마지막 읽기의 계산 | 값 |
+|---|---:|
+| 원본 | −1.843749 |
+| 두 번째 토큰만 생략 | −1.624999 |
+| 세 번째 토큰만 생략 | −0.749999 |
+| 두 개별 결과의 합에서 원본을 한 번 뺌 | −0.531249 |
+| 두 토큰의 쓰기를 함께 생략 | +0.999999 |
+
+#### 구간의 시작과 끝으로 계산하기
+
+$S_i$를 위치 $i$의 감쇠가 일어나기 직전의 원래 상태로 둔다. 토큰 수가 $T$이고 정규화된 마지막 질의가 $q$이면 끝에서 $u_T=q$, $b_T=0$으로 시작한다. 구간 끝 $r$ 이후의 마지막 읽기는 어떤 입력 상태 $S$에도 $(u_r^\top S+b_r^\top)/\sqrt d$이다. 쓰기 하나를 역순으로 통과할 때 $w=\beta k^\top u$를 구하고 $b\leftarrow b+w v$, $u\leftarrow u-w k$로 바꾼다. 토큰 내부의 쓰기를 다 지나면 $u$에 그 토큰의 감쇠를 곱한다. 이것은 아핀 변환을 합성하는 절차라서 역행렬이 필요 없다.
+
+$[l,r)$의 쓰기를 모두 무시한 경우 구간 끝 상태는 $D_{l:r}S_l$이다. $D_{l:r}$는 그 구간에서 시간 감쇠만 곱한 값이다. 따라서
+
+$$
+y_{l:r}=\frac{D_{l:r}u_r^\top S_l+b_r^\top}{\sqrt d}.
+$$
+
+각 경계에 벡터 두 개를 저장하고 정방향으로 원래 상태 하나를 갱신한다. 시작 위치가 같으면 구간 감쇠도 함께 계산한다. 헤드와 폭이 고정됐을 때 모든 구간의 수와 그 결과를 계산하는 연산량은 길이의 제곱에 비례한다. 각 구간마다 전체 열을 재생하면 연산량은 길이의 세제곱에 비례한다. 짧은 구간 하나만 고치는 비용에는 이 비교를 그대로 적용할 수 없다.
+
+#### 구간 재생과 개별 변화량 합산의 차이
+
+| 정밀도 | 구간 길이 | 구간 수 | 개별 합산과 차이가 난 구간 | 그중 부호가 갈린 구간 |
+|---|---|---:|---:|---:|
+| FP64 | 0 | 208 | 0 | 0 |
+| FP64 | 1 | 192 | 0 | 0 |
+| FP64 | 2 이상 | 1,056 | 1,056 | 854 |
+| FP32 | 0 | 208 | 0 | 0 |
+| FP32 | 1 | 192 | 0 | 0 |
+| FP32 | 2 이상 | 1,056 | 1,056 | 820 |
+
+입력 열 하나당 구간은 91개이고 각 읽기는 32성분이다. 한 성분 이상이 기준을 넘은 구간을 한 번씩 셌다. 정밀도마다 해당 자료형으로 난수를 생성했으므로 두 열의 수치 차이를 정밀도 변화의 효과로 해석하지 않는다. 결과는 합성 기억의 성분에 대한 것이며 실제 질문의 오답 수를 뜻하지 않는다.
+
+새 계산과 두 독립 재생의 최대 오차는 FP64에서 $5.56\times10^{-16}$ 미만, FP32에서 $2.99\times10^{-7}$ 미만이었다. 빈 구간에서 원래 읽기를 복원한 최대 오차는 각각 $3.34\times10^{-16}$ 미만과 $1.79\times10^{-7}$ 미만이었다. [직전의 한 위치 계산](#쓰기를-없애는-것과-0으로-덮어쓰는-것의-차이)에서 얻은 출력으로도 개별 변화량 합계를 다시 검산했다.
+
+#### 모든 연속 구간을 조사한 시간과 메모리
+
+| 토큰 | 구간 수 | 계산 | 중앙값 ms | p95 ms | 전체 피크 MiB | 계산 전 최고치 대비 증가 MiB |
+|---:|---:|---|---:|---:|---:|---:|
+| 16 | 136 | [32개씩 재생](../research/results/rtm-dory2-span-1ab604e26/replay-16.json) | 12.417 | 12.728 | 225.14 | 2.83 |
+| 16 | 136 | [구간 계산](../research/results/rtm-dory2-span-1ab604e26/sweep-16.json) | 2.100 | 2.348 | 225.16 | 2.59 |
+| 64 | 2,080 | [32개씩 재생](../research/results/rtm-dory2-span-1ab604e26/replay-64.json) | 683.583 | 700.116 | 231.77 | 9.22 |
+| 64 | 2,080 | [구간 계산](../research/results/rtm-dory2-span-1ab604e26/sweep-64.json) | 9.858 | 10.374 | 225.31 | 2.91 |
+
+두 길이의 시간·메모리 기준을 통과했다. 순차 재생 중앙값과 새 계산 중앙값의 비율은 각각 5.91배와 69.34배다. **16개에서는 새 계산의 전체 피크가 16 KiB 더 컸다.** 64개에서는 6.45 MiB 작았다. 프로세스 최고치에는 PyTorch와 파이썬도 포함된다. 두 방법의 텐서 입력·출력은 16개에서 21,504·34,816바이트, 64개에서 86,016·532,480바이트였다. 두 시간용 입력도 별도 재생과 대조해 최대 성분 오차가 $1.94\times10^{-7}$ 미만이었다.
+
+맥 CPU에서 합성 GDP 한 층의 모든 연속 구간을 비교했다. 이 비율로 Dory 4B 추론이나 실제 도구 사용이 빨라진다고 볼 수 없다. 어떤 관측을 철회할지 정하고, 바뀐 판독으로 뒤쪽 층을 실행하는 비용은 포함하지 않았다.
+
+#### 여러 쓰기를 함께 철회하는 검산의 재현 순서
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+dd=research/results/rtm-dory2-span-1ab604e26
+temp=$(mktemp -d)
+python -m unittest test_repair_memodaydory_span{,bench,check}
+python ${dy}_span.py capture "$temp"
+cmp "$temp/span.npz" "$dd/span.npz"
+cmp "$temp/span.json" "$dd/span.json"
+python ${dy}_span.py grid "$temp" dbba4944f0c184f6510fd3fcb9874d0690895213955f27ef5b9c3810f9564961 > "$temp/grid.json"
+cmp "$temp/grid.json" "$dd/grid.json"
+for row in replay-16 sweep-16 sweep-64 replay-64
+do
+  python ${dy}_spanbench.py "${row%-*}" "${row#*-}" > "$temp/$row.json"
+done
+```
+
+같은 환경에서 원본과 검산 결과의 일치를 재확인했다. 새 합성 시험 17개를 포함해 테스트 785개와 R9749∼R9751을 통과했다. 시간과 메모리를 다시 측정하면 값이 달라질 수 있다. 다음 명령은 보존된 시간 자료에서 집계를 다시 구한다.
+
+```bash
+dd=research/results/rtm-dory2-span-1ab604e26
+python - "$dd" <<'PY'
+import json,sys
+from pathlib import Path
+folder=Path(sys.argv[1])
+grid=json.loads((folder/"grid.json").read_text())
+assert grid["verified"] and grid["seal"]=="dbba4944f0c184f6510fd3fcb9874d0690895213955f27ef5b9c3810f9564961"
+system=set()
+for length in (16,64):
+    pair=[]
+    for method in ("replay","sweep"):
+        record=json.loads((folder/f"{method}-{length}.json").read_text())
+        assert (record["threads"],record["length"],record["method"])==(1,length,method)
+        system.add(tuple(record[k] for k in ("platform","python","torch")))
+        ns=sorted(record["ns"])
+        assert len(ns)==15 and all(type(n) is int and n>0 for n in ns)
+        assert ns[7]==record["medianNs"]
+        assert (7*ns[13]+3*ns[14])/10==record["p95Ns"]
+        assert record["peakBytes"]-record["prePeakBytes"]==record["growthBytes"]>=0
+        assert (record["inputBytes"],record["outputBytes"])==(length*336*4,record["windowCount"]*64*4)
+        assert record["windowCount"]==length*(length+1)//2
+        pair.append(record)
+        print(length,method,ns[7]/1e6,record["p95Ns"]/1e6,record["peakBytes"]/2**20,record["growthBytes"]/2**20)
+    base,edit=pair
+    print(length,base["medianNs"]/edit["medianNs"],edit["medianNs"]<base["medianNs"],20*edit["peakBytes"]<=21*base["peakBytes"])
+assert len(system)==1
+PY
+```
