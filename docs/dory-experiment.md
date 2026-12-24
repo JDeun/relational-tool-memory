@@ -1,6 +1,6 @@
 # Dory2.0 실험 일지
 
-[한영 64개 입력 결과](#두-출처를-바꾼-64개-입력의-cpu-결과) · [출처 신뢰도와 복원](#과거-출처에-대한-신뢰도를-조절한-결과) · [비용 실험](#공통-구간-재현-절차)
+[한영 64개 입력 결과](#두-출처를-바꾼-64개-입력의-cpu-결과) · [출처 신뢰도와 복원](#과거-출처에-대한-신뢰도를-조절한-결과) · [비용 실험](#공통-구간-재현-절차) · [답변 유보](#32개-중-24개에만-답한-결과)
 
 [처음 설계](dory-base.md) · [GPU 비교 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/7f69a019e8644942bd51de4fc8cca008d5eb4787) · [NVIDIA 체크포인트](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/tree/d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be)
 
@@ -565,3 +565,59 @@ python "${d}_focusscore.py" verify "$panel" "$panel_sha256" > "$panel/check.json
 - 주 비교는 오염 단계의 기본 RTM에서 제안 규칙과 네 대조가 각각 맞힌 수의 차이다. 단독과 네 직접 경로, 강화 RTM과도 같은 제안 규칙으로 비교한다. 각자 고른 문항과 기본 RTM이 고른 공통 문항에서 모두 확인한다. 공통 문항의 선택에는 추가 모델 출력이 쓰이므로 진단용으로만 쓴다. 언어 및 상충·불변별 응답 건수와 정답 수, 응답·유보 집합의 출처 적중을 공개한다.
 - 이력 쌍 안에서 세계와 방향을 먼저 평균한다. 512쌍을 4,096번 복원 추출(976407)해 95% 대응 구간을 구한다. 절반 복제에서 네 대조와의 격차 중 최솟값의 구간 하한이 양수이고 다른 두 복제율에서도 각각 평균 손실이 없어야 선별 개선 후보로 둔다. 내부 우위 후보는 같은 조건을 여섯 경로의 두 비교 방식에도 전부 요구한다. 수리·철회 시 답과 선택 집합이 이전 상태로 모두 복원돼야 한다.
 - SQL 자료와 예측 및 선택 집합을 연구 브랜치에 원격 봉인하고 확인한 뒤에만 실제 출처와 정답을 결합한다. 새 이력에 대한 탐색이며 원래 문항은 이미 공개된 여덟 상황이다. 유보 문항도 모델 계산을 마쳤으므로 추론 시간 절감으로 집계하지 않는다. 진행 중인 공통 구간 및 두 질문 훈련 실험의 기준에는 영향을 주지 않는다.
+
+## 32개 중 24개에만 답한 결과
+
+**출처 신뢰도를 반영한 선별은 기각했다.** 절반 복제의 오염 단계에서 기본 RTM은 24건당 12.304개를 맞혔다. 같은 답에서 무작위로 24개를 고르면 12.572개, 선택한 출처의 점수 차이 절댓값으로 고르면 12.642개였다. 신뢰도를 섞은 대조보다 0.042개를 더 맞혔으나 나머지 세 대조에는 모두 뒤졌다.
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/9fe46512777cb7f32566fab35915f61a58953754) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/5ee26f05612752f045534456ec648c0f681f7b27) · [조회 원본](../research/results/rtm-dory2-cpu-defer-9fe465127/measure.npz) · [예측과 응답 집합](../research/results/rtm-dory2-cpu-defer-9fe465127/seal.npz) · [채점](../research/results/rtm-dory2-cpu-defer-9fe465127/scores.json) · [독립 검산](../research/results/rtm-dory2-cpu-defer-9fe465127/check.json) · [사후 진단](../research/results/rtm-dory2-cpu-defer-9fe465127/diagnostic.json)
+
+### 같은 답을 유지할 때의 선별 효과
+
+새 SQLite 이력 512쌍을 사용했다. 아래는 절반 복제에서 기본 RTM의 오염 시점 평균이다. 신뢰도를 섞으면 선택한 출처와 답은 유지되고, 답을 내보낼 순위를 정하는 데 쓰는 신뢰도와 문항의 대응만 달라진다. 격차는 제안 규칙에서 각 행의 정답 수를 뺀 값이다.
+
+| 선별 규칙 | 정답 /24 | 응답 중 출처 적중 /24 | 유보 중 출처 적중 /8 | 격차와 95% 구간 |
+|---|---:|---:|---:|---:|
+| 무작위 | 12.572 | 19.464 | 6.461 | −0.269 [−0.359, −0.178] |
+| 출처 신뢰도 | 12.604 | 19.790 | 6.135 | −0.300 [−0.384, −0.212] |
+| 선택한 출처의 점수 차이 절댓값 | 12.642 | 19.438 | 6.487 | −0.338 [−0.375, −0.302] |
+| 신뢰도 섞기 | 12.261 | 19.433 | 6.492 | +0.042 [+0.014, +0.070] |
+| 신뢰도 가중 | 12.304 | 19.432 | 6.493 | 기준 |
+
+네 격차 중 최소의 대응 구간은 [−0.389, −0.304]였다. 제안 규칙은 상충 11.880건과 불변 12.120건에 답했고 각각 6.374건과 5.930건을 맞혔다. 언어별로는 영어 11.208건과 한국어 12.792건에 답했고 6.105건과 6.199건을 맞혔다. 응답 비율이 다르므로 맞힌 수만으로 언어 능력을 비교하기 어렵다.
+
+### 똑같은 24개로 맞춰 본 경우
+
+| 경로 | 각 경로가 신뢰도로 가중해 고른 24개 | 기본 RTM이 고른 공통 24개 |
+|---|---:|---:|
+| Dory 단독 | 12.564 | 12.465 |
+| 직접 X | 11.895 | 11.625 |
+| 직접 Z | 11.667 | 12.304 |
+| RTM | 12.304 | 12.304 |
+| 강화 직접 X | 12.521 | 13.242 |
+| 강화 직접 Z | 11.762 | 11.292 |
+| 강화 RTM | 11.994 | 12.304 |
+
+강화 직접 X가 기본 RTM보다 두 비교 모두 앞섰다. 공통 문항에서 기본 RTM과 강화 직접 X의 격차는 −0.938건 [−1.000, −0.877]이었다. 위 구간은 이력 변동만 반영한다. 294,912건의 SQLite 응답과 조회 순서, 신뢰도 계산을 재구성했다. 모든 경로에서 수리 후의 답과 응답 집합은 정상 상태로 돌아갔고 수리를 철회하면 오염 상태로 되돌아왔다.
+
+**사후 분석**에서 신뢰도 가중은 점수 차이 절댓값 기준과 비교해 평균 1.183건을 교체했다. 빠진 문항 중 0.872건을 맞혔고 새로 들어온 문항 중 0.533건을 맞혔다. 빠진 문항은 1.066건이 출처를 바꾸면 예측도 바뀌는 문항이었다. 들어온 문항은 1.178건이 출처를 바꿔도 답이 같았다. 출처를 바꿔도 같은 답을 한다는 이유만으로 답을 믿기는 어렵다. 실제로 응답 집합을 고정하고 정답 출처를 알려 주는 사후 계산에서도 평균이 12.304개에서 12.384개로만 늘었다.
+
+이 추가 실험은 이전에 공개한 점수로 어떤 답을 유보할지 검토했다. 4B 모델을 다시 호출하지 않았고 8개를 유보해도 이미 쓴 추론 비용은 그대로다. CPU 실측은 [64개 입력 결과](#두-출처를-바꾼-64개-입력의-cpu-결과)에 따로 기록했다. 원인 판단 자체의 정확도와 유보 뒤 해결률은 여기서 측정하지 않았다.
+
+### 선택 응답 재현 절차
+
+[선별](../research/evaluations/rtm_repair_memodaydory_defer.py) · [순위 검증](../research/evaluations/rtm_repair_memodaydory_defercheck.py) · [채점](../research/evaluations/rtm_repair_memodaydory_deferscore.py) · [검산](../research/evaluations/rtm_repair_memodaydory_deferaudit.py) · [교체 분석](../research/evaluations/rtm_repair_memodaydory_deferdiag.py) · [합성 시험](../tests/test_repair_memodaydory_defer.py)
+
+```sh
+export PYTHONPATH=.:tests:research/evaluations:research/runtime
+d=research/evaluations/rtm_repair_memodaydory
+prior=research/results/rtm-dory2-cpu-paired-179bbbb33
+ans=research/results/rtm-dory2-cpu-defer-9fe465127
+seal=c7c904f618ca11f6979c20ebd9c7de723461bb9acd80bbf9cb4650f006be4d16
+python -m unittest test_repair_memodaydory_defer
+python "${d}_deferscore.py" score "$ans" "$seal" "$prior"
+python "${d}_deferscore.py" verify "$ans" "$seal" "$prior"
+python "${d}_deferdiag.py" "$ans" "$prior"
+```
+
+새 빈 폴더에서는 `python "${d}_defer.py" capture "$work"` 다음에 `python "${d}_defer.py" freeze "$work" "$measure_sha256" "$prior"`를 실행한다. 기존 [측정 정보](../research/results/rtm-dory2-cpu-defer-9fe465127/measure.json)의 해시는 `0393f1cc09f9a5fcdde985a00f37b399721f85b0f34ea5fdba7246f19c29b6d2`이다. 측정 시간은 재실행마다 다르므로 채점기는 위에 봉인한 자료에 고정했다. [선별 정보](../research/results/rtm-dory2-cpu-defer-9fe465127/seal.json)와 원본은 2026-12-24 16:20 KST에 원격 반영을 확인하고 채점했다.
