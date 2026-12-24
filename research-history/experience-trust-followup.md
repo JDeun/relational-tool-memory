@@ -68424,3 +68424,201 @@ R9568에서 과거 고정에 비해 정답이 늘었지만 반올림에 비한 �
 
 - R9579는 각 묶음의 동적 계획에서 단호한 선택, 반올림, 과거 고정, 여덟 곳을 한 번씩만 확인한 실제 관측에서 단호한 선택, 동적 계획의 마지막 응답, 미조회 위치만 단호한 선택과 그 밖의 반올림, 조회한 위치만 단호한 선택과 그 밖의 반올림을 저장한다. 두 정책은 각각 여덟 번 조회했다. 차이에는 재확인에 쓰면서 확인하지 못한 위치도 반영된다. R9567의 정의대로 각 관측 정책의 사후확률을 쓴다.
 - R9580∼9581은 두 묶음 각각에서 R9568의 다섯 판독기를 쓴다. 우선 학습 내부에서 독립 오염의 동적 계획이 여덟 곳을 한 번씩 확인한 방법보다 512건당 +1건 이상, 95% 하한 양수이고 공유 오류에서 −1건 이상, 정정·철회 복원과 해당 검사 통과이면 이득을 인정한다. 같은 정의로 과거 고정과의 차이, 반올림에서 단호한 선택으로 바꾼 차이도 본다. 후자의 기여를 조회한 곳과 그렇지 않은 곳으로 합이 맞게 분해한다. 동적 계획이 과거 고정보다 나을 것으로 보며, 공유 오류에서는 재확인의 이점이 작을 것으로 예상한다. 다른 판독기와의 차이는 보조 진단이다.
+
+### R9550 빌드 자동화와 장비 예약 질문
+
+각 도메인 여덟 상황으로 새 문항을 만들었다. 과거 질문과 같은 보고를 양 언어로 중복하지 않도록 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_data.py) · [실험 정보](../research/results/rtm-autoresearch-9550-prefix-repair-memodaywriter-data.json) · [원본 배열](../research/results/rtm-autoresearch-9550-prefix-repair-memodaywriter-data.npz)
+
+### R9551 출처 신뢰도를 결정하는 새 관측
+
+과거 실행에서 출처 방향을 추정하고 변화와 오류의 비율이 반대인 두 환경을 만들었다. 시드 955101의 실제 캐시 읽기는 327,680회다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9551-prefix-repair-memodaywriter-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9551-prefix-repair-memodaywriter-measure.npz)
+
+### R9552 첫 이력의 측정 순서
+
+정답 없이 위치별 신뢰도와 여덟 경로의 순서를 고정했다. 각 위치에서 두 보고를 읽어 16개 결정을 내린다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_plan.py) · [실험 정보](../research/results/rtm-autoresearch-9552-prefix-repair-memodaywriter-plan.json) · [원본 배열](../research/results/rtm-autoresearch-9552-prefix-repair-memodaywriter-plan.npz)
+
+### R9553 Qwen의 내부 쓰기와 두 직접 대조 학습
+
+과거 훈련 문항의 입력 상태로 내부, 직접 x, 직접 z 순서로 계수를 최적화했다. 각 경로는 학습 파라미터가 16,384개다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_qtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9553-prefix-repair-memodaywriter-qtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9553-prefix-repair-memodaywriter-qtrain.npz)
+
+### R9554 Gemma의 내부 쓰기와 두 직접 대조 학습
+
+같은 세 경로의 계수를 각각 24,576개 학습했다. 마지막 단계의 계수와 훈련 단계별 손실, 기울기 노름과 소요 시간을 보존했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_gtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9554-prefix-repair-memodaywriter-gtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9554-prefix-repair-memodaywriter-gtrain.npz)
+
+### R9555 Qwen에서 학습한 쓰기를 연결한 결과
+
+17층의 정규화 직전과 잔차 경로를 함께 수정했다. 답 위치만 처리한 구현과 전체 문맥의 상태를 비교하고 여덟 경로의 시간을 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9555-prefix-repair-memodaywriter-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9555-prefix-repair-memodaywriter-qwen.npz)
+
+### R9556 Gemma에서 학습한 쓰기를 연결한 결과
+
+추가 입력이 더해지기 전의 17층 상태를 읽었다. 모델을 동결하고 새 문항을 실행했으며 별도의 일반 질문도 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9556-prefix-repair-memodaywriter-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9556-prefix-repair-memodaywriter-gemma.npz)
+
+### R9557 학습한 세 방식과 대조의 답 봉인
+
+양수만 긍정으로 고정했다. 방향 반전과 과거 고정은 동일한 점수표에서 사용하는 신뢰도만 바꾼다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9557-prefix-repair-memodaywriter-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9557-prefix-repair-memodaywriter-policy.npz)
+
+### R9558 학습한 이동과 고정 이동의 짝 비교
+
+독립 오류와 공유 오류에서 각각 정답 차이를 확인했다. [새 방향 학습 결과](../docs/learned-writer.md)에서 쓰기 제거와 직접 계산을 구분했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_score.py) · [실험 정보](../research/results/rtm-autoresearch-9558-prefix-repair-memodaywriter-score.json) · [원본 배열](../research/results/rtm-autoresearch-9558-prefix-repair-memodaywriter-score.npz)
+
+### R9559 훈련 진단과 실제 개입의 검산
+
+훈련 손실을 저장된 판독값으로 확인했다. 별도의 FP64 구현으로 이동과 판독, 실제 관측으로 복원과 구간을 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9559-prefix-repair-memodaywriter-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9559-prefix-repair-memodaywriter-verify.npz)
+
+### R9560 내부와 직접 경로의 처리 자원
+
+입력 토큰부터 판독까지 GB10에서 잰 경과 시간과 프로세스 시간, 할당 정점, 처리량을 계산했다. 각 모델에서 동일한 32개 위치를 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9560-prefix-repair-memodaywriter-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9560-prefix-repair-memodaywriter-cost.npz)
+
+### R9561 시간과 정답 처리량의 검산
+
+첫 이력의 선택과 측정 순서를 재생했다. 정답 수와 시간의 정수 비율을 비교하고 판정이 바뀐 경우를 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywriter_check.py) · [실험 정보](../research/results/rtm-autoresearch-9561-prefix-repair-memodaywriter-check.json) · [원본 배열](../research/results/rtm-autoresearch-9561-prefix-repair-memodaywriter-check.npz)
+
+### R9562 Qwen의 불확실성 계수 제거
+
+저장된 x에서 동결된 피드포워드 층을 다시 실행했다. U 제거와 V 제거, U의 가중 방향 반전, 같은 계수를 유지한 대조를 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayweakwrite_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9562-prefix-repair-memodayweakwrite-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9562-prefix-repair-memodayweakwrite-qwen.npz)
+
+### R9563 Gemma의 불확실성 계수 제거
+
+같은 조작을 적용했다. 다른 학습 계수는 고정했다. 숫자 재현 여부는 별도 검산에서 확인한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayweakwrite_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9563-prefix-repair-memodayweakwrite-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9563-prefix-repair-memodayweakwrite-gemma.npz)
+
+### R9564 제거 실험의 판독값 봉인
+
+원래 경로는 전체 문맥에서 구한 값을 유지하고 조작한 경로만 바꿨다. 같은 출처 선택을 적용할 수 있게 아홉 신뢰도의 응답을 모두 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayweakwrite_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9564-prefix-repair-memodayweakwrite-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9564-prefix-repair-memodayweakwrite-policy.npz)
+
+### R9565 불확실성 방향이 정답에 끼친 영향
+
+학습 내부와 학습 직접 x, z 각각에서 U가 있을 때와 없을 때를 짝지어 비교했다. 같은 문항을 다시 쓴 진단이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayweakwrite_score.py) · [실험 정보](../research/results/rtm-autoresearch-9565-prefix-repair-memodayweakwrite-score.json) · [원본 배열](../research/results/rtm-autoresearch-9565-prefix-repair-memodayweakwrite-score.npz)
+
+### R9566 불확실성 계수와 기준 상태 검산
+
+양 끝과 중립에서 U의 기여가 0임을 검사했다. 원래 점수와 부분 재계산의 부호와 독립 판독의 구간을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayweakwrite_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9566-prefix-repair-memodayweakwrite-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9566-prefix-repair-memodayweakwrite-verify.npz)
+
+### R9567 여덟 응답으로 출처 선택 봉인
+
+사후확률이 큰 쪽을 선택하거나 1/8 간격으로 반올림한 경우를 과거, 중립, 마지막 응답과 비교했다. 응답 이력에 따라 여섯 경우로 분류했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresolve_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9567-prefix-repair-memodayresolve-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9567-prefix-repair-memodayresolve-policy.npz)
+
+### R9568 과거와 충돌한 뒤 출처를 바꾼 효과
+
+한 번과 두 번 충돌, 두 응답의 상충, 과거와 일치 및 미확인을 분리해 정답을 계산했다. [관측에 따른 결과](../docs/learned-writer.md#과거의-경험을-언제-뒤집었나)를 참조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresolve_score.py) · [실험 정보](../research/results/rtm-autoresearch-9568-prefix-repair-memodayresolve-score.json) · [원본 배열](../research/results/rtm-autoresearch-9568-prefix-repair-memodayresolve-score.npz)
+
+### R9569 출처 선택과 충돌별 정답 검산
+
+조회 내용만으로 출처 신뢰도와 분류를 재구성했다. 실제 정답, 이력과 상황을 함께 고려한 구간과 채택 조건을 검산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayresolve_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9569-prefix-repair-memodayresolve-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9569-prefix-repair-memodayresolve-verify.npz)
+
+### R9570 표 계산과 대중교통의 독립 문항
+
+질문 64개와 두 문장으로 구성된 보고 128개를 준비했다. 새 문항 묶음은 출처 선택의 재현성과 이동 세기를 함께 시험한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_data.py) · [실험 정보](../research/results/rtm-autoresearch-9570-prefix-repair-memodayboost-data.json) · [원본 배열](../research/results/rtm-autoresearch-9570-prefix-repair-memodayboost-data.npz)
+
+### R9571 반복 검증용 도구 실행
+
+이력 시드 957101을 사용했다. 실제 캐시 조회 327,680회를 새로 실행했다. 첫 이력의 선택만 시간 측정용으로 따로 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9571-prefix-repair-memodayboost-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9571-prefix-repair-memodayboost-measure.npz)
+
+### R9572 Qwen의 양 끝 이동을 두 배로 확장
+
+원래 신뢰도 아홉 단계 외에 두 배 이동과 중립을 물리적으로 실행했다. 같은 세기를 적용한 직접 방식의 판독 시간도 쟀다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9572-prefix-repair-memodayboost-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9572-prefix-repair-memodayboost-qwen.npz)
+
+### R9573 Gemma의 양 끝 이동을 두 배로 확장
+
+같은 순서로 같은 강도의 직접 대조와 내부 개입을 측정했다. 학습한 계수는 그대로 사용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9573-prefix-repair-memodayboost-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9573-prefix-repair-memodayboost-gemma.npz)
+
+### R9574 스물다섯 경로의 선택과 점수 봉인
+
+아홉 개의 기존 판독값과 세 개의 추가 판독값에서 사용할 주소별 선택 규칙을 유지했다. 정답을 열기 전에 신뢰도 표와 판독값을 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9574-prefix-repair-memodayboost-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9574-prefix-repair-memodayboost-policy.npz)
+
+### R9575 출처 선택과 증폭의 분리 평가
+
+첫 번째 비교는 원래 이동 크기에서 양 끝 선택과 반올림의 차이다. 두 번째 비교는 이미 한쪽을 선택한 뒤 이동 세기만 두 배로 바꾼 효과다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_score.py) · [실험 정보](../research/results/rtm-autoresearch-9575-prefix-repair-memodayboost-score.json) · [원본 배열](../research/results/rtm-autoresearch-9575-prefix-repair-memodayboost-score.npz)
+
+### R9576 반복 문항의 실제 상태와 정답 검산
+
+두 이동 크기에서 별도의 투영과 부호, 실제 이동 및 복원과 선택별 정답을 대조했다. [새 문항 결과](../docs/learned-writer.md#새-주제로-반복한-결과)를 참조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9576-prefix-repair-memodayboost-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9576-prefix-repair-memodayboost-verify.npz)
+
+### R9577 증폭한 경로의 처리 비용
+
+첫 이력에서 정한 출처 방향에 맞게 두 배 이동을 실행한 시간을 계산했다. 원래 신뢰도의 별도 표본과 시간 차이를 효과로 해석하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9577-prefix-repair-memodayboost-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9577-prefix-repair-memodayboost-cost.npz)
+
+### R9578 추가 개입의 시간과 처리량 검산
+
+시드 957201의 실행 순서와 첫 이력에서 선택한 출처를 확인했다. 원본 점수와 부호가 일치하는지 검사하고 추가 할당과 초당 정답을 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayboost_check.py) · [실험 정보](../research/results/rtm-autoresearch-9578-prefix-repair-memodayboost-check.json) · [원본 배열](../research/results/rtm-autoresearch-9578-prefix-repair-memodayboost-check.npz)
+
+### R9579 두 문항의 재확인과 단호한 선택 고정
+
+여덟 곳의 첫 응답을 읽은 경우와 필요할 때 재확인한 경우의 선택을 각각 구했다. 선택 강도를 조회한 곳과 미조회 위치 중 한쪽에서만 바꾼 두 대조도 동결했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreadoutcome_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9579-prefix-repair-memodayreadoutcome-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9579-prefix-repair-memodayreadoutcome-policy.npz)
+
+### R9580 실제 조회와 선택 강도의 기여 분해
+
+각 문항에서 일곱 규칙을 같은 다섯 판독기에 적용했다. 재확인에 할당한 비용까지 포함한 정책 비교와 반올림에서 단호한 선택으로 바꾼 효과를 구분했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreadoutcome_score.py) · [실험 정보](../research/results/rtm-autoresearch-9580-prefix-repair-memodayreadoutcome-score.json) · [원본 배열](../research/results/rtm-autoresearch-9580-prefix-repair-memodayreadoutcome-score.npz)
+
+### R9581 관측 정책과 신뢰도 계산의 검산
+
+두 문항에서 주소별 선택, 복원, 상황별 기여의 합과 모든 짝지은 구간을 독립 재계산했다. [재확인과 출처 선택](../docs/learned-writer.md#조회-전략의-기여)을 참조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayreadoutcome_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9581-prefix-repair-memodayreadoutcome-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9581-prefix-repair-memodayreadoutcome-verify.npz)
+
+### R9582∼9583 사후 진단 계획 · 단호한 선택에서 직접 계산과의 작은 차이
+
+R9580을 확인한 뒤 두 묶음의 독립 오류에서 단호한 선택을 동일하게 적용한 학습 내부가 직접 계산 네 가지보다 모두 조금 높은 평균을 보인 점을 따로 점검한다. 이미 관찰한 차이에 대한 사후 분석이며 새로운 검증이나 채택 근거로 세지 않는다.
+
+모델과 오염 조건을 나누고 두 문항 묶음은 합치지 않는다. 시드 958201과 958202로 이력과 상황을 4,096회 짝지어 재표집한다. 각 직접 계산과의 차이와 매 재표집에서 가장 높은 직접 계산을 다시 고른 경우의 차이를 모두 보존한다. 상황 하나씩을 제외하고 다시 512건 기준으로 맞춘 차이가 음수가 되는지도 확인한다. 직접 방식은 R9580에서 같은 출처 선택을 쓴 학습 x와 z, 일반 x와 z다. 이 진단에서 기존의 +8건 조건을 바꾸지 않는다.
