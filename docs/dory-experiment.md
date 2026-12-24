@@ -378,3 +378,38 @@ python "${d}_modaudit.py" "$mod" "$mod_sha256" "$out" > "$mod/check.json"
 - 고정 경로는 Dory 단독, 직접 X, 직접 Z, 반복 전 RTM이다. 같은 64개 입력과 계수, Dory 1회, FP32, CPU 여섯 스레드를 유지한다. 첫 실험과 다른 시각에 측정한 값만 비교하면 기기 부하가 섞일 수 있어 같은 자리에서 기존 실행과 후보 실행을 모두 측정한다. 여덟 배치마다 경로 네 개와 구현 두 가지를 무작위 순서로 교차한다(976201). 구현별 워밍업 한 건씩은 제외한다. 경로별 자식 프로세스를 분리하고 공통 위치 탐색과 배치 절단을 시간에 포함한다.
 - 후보가 축약한 투영 위치 수와 전체 위치 수, 배치 시간, 피크 RSS와 시작 대비 증가량을 기록한다. 먼저 원본·후보의 시간과 모든 점수를 봉인한다. 기존 연구 브랜치에 봉인한 64개 입력의 점수와 이번에 다시 계산한 기존 경로, 이번 기존 경로와 후보의 점수를 각각 비교한다. 둘 다 64개 문항 전부에서 답의 부호가 같고 최대 절대 점수 오차가 0.002 이하여야 동등성 후보로 남긴다.
 - 동등성 조건과 함께 경로별 총시간과 최대 추가 RSS가 각각 10% 이상 줄고 전체 피크가 늘지 않아야 비용 개선 후보로 남긴다. 원인 분리를 위해 일부 경로만 성공하면 해당 경로를 별도로 기록한다. 이 시험은 계산량과 메모리 절약을 검증한다. 정확도는 기존 문항의 재현 여부로만 판단하고 새 표본 수로 합산하지 않는다.
+
+### 공통 구간 재현 절차
+
+[비교 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/8889c333f3479544bf4ee06ae33922ecc3f2845a) · [공통 구간 투영](../research/evaluations/rtm_repair_memodaydory_compact.py) · [CPU 계측](../research/evaluations/rtm_repair_memodaydory_compactrun.py) · [비용 판정](../research/evaluations/rtm_repair_memodaydory_compactscore.py) · [검산](../research/evaluations/rtm_repair_memodaydory_compactcheck.py)
+
+하나의 질문에서 지정 출처만 바꾼 두 행을 이웃하게 둔다. 첫 불일치 위치와 두 마지막 토큰 중 가장 이른 위치를 경계로 삼는다. 경계 앞에서는 인과성 때문에 두 행의 입력과 앞선 문맥이 같다. 선형 투영 결과를 원래 순서로 복원한 뒤 합성곱과 어텐션은 각 행에 대해 따로 수행한다. 반복 전 쓰기는 마지막 위치에만 적용한다. 공유 구간의 상태가 바뀌었다면 중단한다. 이번 후보에는 오른쪽 패딩 제거와 삼각행렬 풀이 분할도 함께 들어가므로, 개별 기법의 기여도는 분리할 수 없다.
+
+- [작은 모델의 합성 시험](../tests/test_repair_memodaydory_compact.py)에서 두 반복 깊이의 유효 위치, 마지막 위치 개입, 입력 정정과 원상 복원, 잘못된 재사용 거부를 검사한다. [비용 판정 시험](../tests/test_repair_memodaydory_compactscore.py)에서는 10% 경계와 0 근처의 부호 변화, 실제 토큰과 공유 길이의 일치 여부를 확인한다.
+- 위 64개 입력용 `paired.npz`와 동결된 `fit.npz`를 사용한다. 기준 실행과 후보 실행의 모델 가중치는 같은 메모리에 올리되 서로 다른 자식 프로세스에서 측정한다. 총 64개로, 8개 배치 각각에서 두 구현과 네 경로를 실행한다. 입력 인덱스 구성과 투영 결과 복원은 시간에 포함한다. 실행 전에 예측이나 정답 파일은 전송하지 않는다.
+
+```sh
+tar -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,compactrun}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+```
+
+새 GB10 폴더에 두 입력과 코드 묶음을 전송한다. 다른 RTM 측정과 함께 실행하지 않는다.
+
+```sh
+cd "$work"
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations"
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+flock -n "$RTM_RUNTIME/dory2-d6a003a0/cpu.lock" nice -n 12 python -u "$PYTHONPATH/rtm_repair_memodaydory_compactrun.py" "$DORY_MODEL" "$PWD/out"
+```
+
+완료한 `compact.json`과 `compact.npz`를 연구 브랜치에 봉인한 뒤, 아래 명령으로 기준 실행의 원본 점수 재현 여부와 후보의 부호·자원 비용을 확인한다. `sealed_json_sha256`은 기존 64개 입력의 `pair.json` 해시이고 `compact_sha256`은 새 원본의 `compact.json` 해시다.
+
+```sh
+export PYTHONPATH=.:tests:research/evaluations:research/runtime
+d=research/evaluations/rtm_repair_memodaydory
+prior=research/results/rtm-dory2-cpu-paired-179bbbb33
+bench=research/results/rtm-dory2-cpu-compact-8889c333f
+python "${d}_compactscore.py" score "$bench" "$compact_sha256" "$prior" "$sealed_json_sha256" > "$bench/scores.json"
+python "${d}_compactscore.py" verify "$bench" "$compact_sha256" "$prior" "$sealed_json_sha256" > "$bench/check.json"
+```
