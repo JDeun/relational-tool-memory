@@ -69819,3 +69819,21 @@ R9748에서 판독기만 반복하는 방식은 비용까지 이기지 못했다
 - R9753은 새 문장별 두 출처의 예측과 실측을 저장한다. 반전·과거 고정·관계 차이 제거·쓰기 0을 점검한다. 동일한 배치 8개씩, 워밍업 후 32개 배치를 무작위 교차한다(975301). 입력 ID 준비 뒤부터 시간 측정, 가중치 적재·토큰화 및 공통 SQL은 별도다. 동기화한 벽시계 시간, p95, PyTorch 피크 할당량과 상주 가중치, 정답당 시간을 비교한다. 다른 GPU 작업과 겹치면 측정을 유보한다.
 - R9754는 모든 경로와 점수를 원격에 봉인한다. 그 후 R9755에서만 평가 정답과 결합한다. 32개 위치에 상황을 순환 배정하며 이력과 상황을 독립 재표집한 4,096회 대응 구간(946101)을 쓴다. 두 세계 평균으로 오래된 조회 상태의 512건당 정답 수를 비교하고 수리와 철회 후 복원을 확인한다. R9756은 비용, R9757은 독립 검산이다.
 - 기존 우위 기준을 유지한다. 반복별로 복제율 0에서 Dory와 두 직접 계산 및 반복 뒤 쓰기보다 각각 8건 이상 개선하고 95% 차이 구간 하한이 양수여야 한다. 절반·전부 복제에서는 각 1건 초과 하락을 허용하지 않는다. 비용 우위는 절반 복제에서 직접 계산 두 경로 대비 정답당 시간과 피크가 모두 증가하지 않을 때만 별도 인정한다. 최초 소규모 합성 시험으로 상용 판정을 내리지 않는다.
+
+### R9749 Dory용 한영 질문과 두 보고서
+
+제본·천문대 훈련 영역과 등대·양모 평가 영역을 분리했다. 두 언어 문장 192개가 모두 다르다. 한 문장을 바꾸면 한 사실만 달라지는 보고서 쌍을 만들었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydory_data.py) · [실험 정보](../research/results/rtm-autoresearch-9749-prefix-repair-memodaydory-data.json) · [원본 배열](../research/results/rtm-autoresearch-9749-prefix-repair-memodaydory-data.npz)
+
+### R9750 Dory에 보낼 SQLite 기록
+
+새 이력 512쌍과 복제 상태 세 가지, 두 세계와 네 시점에서 세 정책으로 294,912건을 실제 조회했다. 첫 정책의 여덟 조회와 확률표 조회는 중앙값 18.75µs였다. 이는 로컬 SQLite 비용이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydory_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9750-prefix-repair-memodaydory-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9750-prefix-repair-memodaydory-measure.npz)
+
+### R9751 과거 출처를 바꿀 조건
+
+판정 확률이 0.5를 초과할 때만 과거 선택을 뒤집었다. 오래된 캐시에서 실제 출처 선택이 바뀐 비율은 복제율 0·절반·1에서 3.88%·5.42%·7.57%였다. 수리와 철회 후 원래 선택이 모두 복원됐다. 예측 정확도는 별도 봉인 뒤 계산한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaydory_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9751-prefix-repair-memodaydory-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9751-prefix-repair-memodaydory-policy.npz)
