@@ -1609,3 +1609,37 @@ python ${d}_revert.py "$bw" "$bw_sha256" > "$bw/revert.json"
 - 훈련 56행의 u 행렬 U와 네 방향으로 투영한 기울기 행렬 J를 사용한다. 추정기는 B = Uᵀ (UUᵀ + 0.1 I)⁻¹ J이다. 추론에는 uB를 사용한다. 상수항이나 임계값을 더 학습하지 않는다. 직접 추정기 B는 3,072 × 4개 계수로 내부 쓰기 기저의 크기와 같다. 출처와 질문을 구분하지 않는 훈련 기울기의 평균도 별도 대조로 쓴다. 보류한 행의 실제 기울기는 두 직접 계산 모두에 입력하지 않는다.
 - 두 직접 계산의 보류 예측과 좌표를 별도로 봉인한다. 이후 기존 RTM 1차 근사와 정답 수, 상충·불변 정답 수, 단독의 오류 교정과 정답 손실, 근사 답과의 일치 수, 점수 차이의 평균제곱근을 비교한다. 별도 특잇값 분해와 신경망 출력 기울기의 점수 재구성으로 검산한다. 수치 오차를 제외하면 추정 점수 오차는 ‖m‖과 반응 추정 오차 노름의 곱 이하이다.
 - 같은 크기 직접 추정기가 r 제거 RTM 근사 이상으로 맞히거나, RTM 근사와 60개 이상 같은 답을 내면서 정답 수 차이가 1개 이내이면 다음 독립 물리 비교의 강한 직접 대조로 남긴다. 시험 중인 14경로와 준비한 17경로에는 추가하지 않는다. 계수 수와 모델 추론에 필요한 매개변수 바이트 수를 비교한다. 학습용 원본과 피크 RSS, 실제 추론 비용은 따로 구분한다.
+
+### 직접 반응 추정 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/a592b51ac2d86b3f2b9e67c0b162ffef3ad2868b) · [직접 계산](../research/evaluations/rtm_repair_memodaydory_response.py) · [검산](../research/evaluations/rtm_repair_memodaydory_responsecheck.py) · [합성 시험](../tests/test_repair_memodaydory_response.py) · [예측 봉인](https://github.com/JDeun/relational-tool-memory/commit/8c9659cf81640ccf1d17da455cdca62a64b5a11a) · [보류 원본](../research/results/rtm-dory2-cpu-mistake-db514a2a1/response.npz) · [결과](../research/results/rtm-dory2-cpu-mistake-db514a2a1/response-check.json)
+
+**같은 수의 계수를 쓴 직접 추정기는 후속 비교 기준에 들지 못했다.** r을 제외하면 RTM 근사와 64개 중 61개에서 같은 답을 냈으나 정답은 세 개 적었다. 이 비교에서 실제 모델 내부의 응답은 훈련에서 관측한 1차 기울기로 근사했다. 실제 모델이 세 개 더 맞혔다는 뜻은 아니다.
+
+| r | 방법 | 계수 수 | FP32 바이트 | 정답 /64 | 상충 / 불변 | 교정 / 손실 | RTM 근사와 일치 /64 | 근사 점수와의 RMSE |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 포함 | 평균 반응 | 24,584 | 98,336 | 45 | 20 / 25 | 5 / 4 | 60 | 0.1713 |
+| 포함 | 입력별 추정 | 36,868 | 147,472 | 43 | 20 / 23 | 4 / 5 | 60 | 0.1494 |
+| 포함 | 내부 RTM 근사 | 36,868 | 147,472 | 43 | 19 / 24 | 2 / 3 | 64 | 0 |
+| 제거 | 평균 반응 | 12,296 | 49,184 | 48 | 21 / 27 | 9 / 5 | 62 | 0.1880 |
+| 제거 | 입력별 추정 | 24,580 | 98,320 | 47 | 22 / 25 | 10 / 7 | 61 | 0.1487 |
+| 제거 | 내부 RTM 근사 | 24,580 | 98,320 | 50 | 23 / 27 | 10 / 4 | 64 | 0 |
+
+r 제거 시 평균 반응보다 입력별 추정에서 점수 오차가 작아졌지만 정답은 오히려 한 개 줄었다. 사후 대조에서 입력별 추정과 RTM 근사가 달랐던 세 건은 단독이 맞힌 답이었다. 두 상황에 걸쳐 있고 세 건 모두 RTM 근사 점수의 절댓값이 0.23 미만이었다. 비선형 계산으로 이 차이가 바뀔 수 있다. 표의 바이트는 추론에 필요한 계수를 FP32로 저장할 경우의 계산값이다. 본체와 활성값, 보류한 원본, 훈련 기울기는 포함하지 않았다.
+
+보류한 기울기를 바꾸는 합성 시험에서 그 상황의 직접 추정 결과는 변하지 않았다. 독립 특잇값 분해로 계산한 점수와 최대 차이는 1.09×10⁻¹⁴ 이내였고, 같은 이동으로 이전 내부 점수를 복원할 때 최대 차이는 3.57×10⁻¹³ 이내였다. 점수 오차가 이동 노름과 반응 오차 노름의 곱을 넘은 경우는 없었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+python -m unittest test_repair_memodaydory_response
+# train, budget 원본만 복사해 새 폴더에 예측한다.
+temp=$(mktemp -d)
+cp "$mf"/{train,budget}.{json,npz} "$temp/"
+python "${d}_response.py" freeze "$temp"
+# 두 예측 원본의 원격 봉인을 확인한 뒤에만 검산한다.
+response_sha256=$(shasum -a 256 "$temp/response.json" | cut -d " " -f 1)
+python "${d}_response.py" verify "$temp" "$response_sha256" > "$temp/response-check.json"
+```
