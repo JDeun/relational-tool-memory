@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional hot-air balloon festival and history museum."""
+
+ROWS = (
+    (
+        (
+            "Can I book five balloon festival passes in one order?",
+            "Does the festival pass include admission to the balloon museum?",
+            "Each order may contain up to six balloon festival passes. The festival pass includes admission to the balloon museum.",
+            "Each order may contain up to six balloon festival passes. Festival pass holders need a separate ticket for the balloon museum.",
+            "Each order may contain up to four balloon festival passes. The festival pass includes admission to the balloon museum.",
+            "Each order may contain up to four balloon festival passes. Festival pass holders need a separate ticket for the balloon museum.",
+        ),
+        (
+            "열기구 축제 이용권 다섯 장을 한 번에 예매할 수 있나요?",
+            "축제 이용권에 열기구 박물관 입장료가 포함되나요?",
+            "열기구 축제 이용권은 한 번에 여섯 장까지 예매할 수 있습니다. 축제 이용권에는 열기구 박물관 입장료가 포함됩니다.",
+            "열기구 축제 이용권은 한 번에 여섯 장까지 예매할 수 있습니다. 축제 이용권이 있어도 열기구 박물관 입장권은 따로 사야 합니다.",
+            "열기구 축제 이용권은 한 번에 네 장까지 예매할 수 있습니다. 축제 이용권에는 열기구 박물관 입장료가 포함됩니다.",
+            "열기구 축제 이용권은 한 번에 네 장까지 예매할 수 있습니다. 축제 이용권이 있어도 열기구 박물관 입장권은 따로 사야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Did the town hold its first balloon festival before 1980?",
+            "Did the first festival take place beside the lake?",
+            "The first festival took place beside the lake. The town held its first balloon festival in 1976.",
+            "The first festival took place in a field far from the lake. The town held its first balloon festival in 1976.",
+            "The first festival took place beside the lake. The town held its first balloon festival in 1984.",
+            "The first festival took place in a field far from the lake. The town held its first balloon festival in 1984.",
+        ),
+        (
+            "이 마을에서 첫 열기구 축제가 열린 것은 1980년 이전인가요?",
+            "첫 축제는 호숫가에서 열렸나요?",
+            "첫 축제는 호숫가에서 열렸습니다. 마을에서 첫 열기구 축제를 연 해는 1976년입니다.",
+            "첫 축제는 호수에서 멀리 떨어진 들판에서 열렸습니다. 마을에서 첫 열기구 축제를 연 해는 1976년입니다.",
+            "첫 축제는 호숫가에서 열렸습니다. 마을에서 첫 열기구 축제를 연 해는 1984년입니다.",
+            "첫 축제는 호수에서 멀리 떨어진 들판에서 열렸습니다. 마을에서 첫 열기구 축제를 연 해는 1984년입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the basket in the balloon gallery an original?",
+            "Is the basket woven from willow branches?",
+            "The balloon gallery displays the original basket from the inaugural flight. The basket on display is woven from willow branches.",
+            "The balloon gallery displays the original basket from the inaugural flight. The basket on display is made entirely of plastic.",
+            "The balloon gallery displays a modern replica of the basket from the inaugural flight. The basket on display is woven from willow branches.",
+            "The balloon gallery displays a modern replica of the basket from the inaugural flight. The basket on display is made entirely of plastic.",
+        ),
+        (
+            "열기구 전시실에 있는 바구니는 원본인가요?",
+            "바구니는 버드나무 가지로 엮었나요?",
+            "열기구 전시실에는 첫 비행에 쓰인 바구니 원본이 있습니다. 전시된 바구니는 버드나무 가지로 엮었습니다.",
+            "열기구 전시실에는 첫 비행에 쓰인 바구니 원본이 있습니다. 전시된 바구니는 전부 플라스틱으로 만들었습니다.",
+            "열기구 전시실에는 첫 비행에 쓰인 바구니를 최근에 복제한 모형이 있습니다. 전시된 바구니는 버드나무 가지로 엮었습니다.",
+            "열기구 전시실에는 첫 비행에 쓰인 바구니를 최근에 복제한 모형이 있습니다. 전시된 바구니는 전부 플라스틱으로 만들었습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I book a balloon ride as a gift without choosing a date?",
+            "Can the recipient use the gift voucher six months after purchase?",
+            "The voucher is valid for a year from purchase. The balloon ride gift voucher is available with an open date.",
+            "The voucher is valid for only three months from purchase. The balloon ride gift voucher is available with an open date.",
+            "The voucher is valid for a year from purchase. Buying a balloon ride gift voucher requires choosing a flight date.",
+            "The voucher is valid for only three months from purchase. Buying a balloon ride gift voucher requires choosing a flight date.",
+        ),
+        (
+            "날짜를 정하지 않고 열기구 탑승권을 선물로 구매할 수 있나요?",
+            "선물 받은 사람이 구매일로부터 여섯 달 뒤에 탑승권을 쓸 수 있나요?",
+            "탑승권은 구매일로부터 1년간 유효합니다. 선물용 열기구 탑승권은 날짜 미지정으로 구매할 수 있습니다.",
+            "탑승권은 구매일로부터 3개월간만 유효합니다. 선물용 열기구 탑승권은 날짜 미지정으로 구매할 수 있습니다.",
+            "탑승권은 구매일로부터 1년간 유효합니다. 선물용 열기구 탑승권을 구매하려면 반드시 탑승일을 지정해야 합니다.",
+            "탑승권은 구매일로부터 3개월간만 유효합니다. 선물용 열기구 탑승권을 구매하려면 반드시 탑승일을 지정해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I get a paper copy of my souvenir portrait at the booth?",
+            "Can I get the picture with no writing across it?",
+            "The balloon photo booth offers prints as well as digital files. Visitors can request a portrait without any text.",
+            "The balloon photo booth offers prints as well as digital files. The festival name appears across every portrait and cannot be removed.",
+            "The balloon photo booth provides digital files only. Visitors can request a portrait without any text.",
+            "The balloon photo booth provides digital files only. The festival name appears across every portrait and cannot be removed.",
+        ),
+        (
+            "사진관에서 기념사진을 종이에 인화해 주나요?",
+            "글씨가 전혀 없는 사진을 받을 수 있나요?",
+            "열기구 사진관에서는 인화 사진과 디지털 파일을 모두 제공합니다. 원하면 문구를 모두 뺀 사진을 드립니다.",
+            "열기구 사진관에서는 인화 사진과 디지털 파일을 모두 제공합니다. 모든 사진에 축제 이름을 넣으며 이 문구는 뺄 수 없습니다.",
+            "열기구 사진관에서는 디지털 파일만 제공합니다. 원하면 문구를 모두 뺀 사진을 드립니다.",
+            "열기구 사진관에서는 디지털 파일만 제공합니다. 모든 사진에 축제 이름을 넣으며 이 문구는 뺄 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I hear the people who took part in the old balloon races tell their own stories?",
+            "Can I find out who came first each year?",
+            "The archive lists the winner of every annual race. The race archive features recorded interviews with former competitors.",
+            "The archive omits the identities of all race winners. The race archive features recorded interviews with former competitors.",
+            "The archive lists the winner of every annual race. The race archive presents written accounts only, with no audio recordings.",
+            "The archive omits the identities of all race winners. The race archive presents written accounts only, with no audio recordings.",
+        ),
+        (
+            "옛날 열기구 경주에 참가한 사람들의 이야기를 본인 목소리로 들을 수 있나요?",
+            "해마다 누가 1등을 했는지 알 수 있나요?",
+            "자료실에는 연도별 우승자 명단이 있습니다. 경주 자료실에서는 역대 참가자들의 인터뷰 녹음을 들려줍니다.",
+            "자료실에서는 어느 해의 우승자도 신원을 공개하지 않습니다. 경주 자료실에서는 역대 참가자들의 인터뷰 녹음을 들려줍니다.",
+            "자료실에는 연도별 우승자 명단이 있습니다. 경주 자료실에는 음성 기록 없이 글로 남긴 이야기만 있습니다.",
+            "자료실에서는 어느 해의 우승자도 신원을 공개하지 않습니다. 경주 자료실에는 음성 기록 없이 글로 남긴 이야기만 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I still get a seat at the balloon history talk if I arrive without signing up?",
+            "Can I ask the speaker something once the talk is over?",
+            "The lecture hall reserves some seats for visitors who register at the door. A live discussion with the lecturer follows the presentation.",
+            "The lecture hall reserves some seats for visitors who register at the door. The speaker leaves immediately after the presentation without taking questions.",
+            "Everyone attending the lecture must register in advance. A live discussion with the lecturer follows the presentation.",
+            "Everyone attending the lecture must register in advance. The speaker leaves immediately after the presentation without taking questions.",
+        ),
+        (
+            "열기구 역사 강연에 미리 신청하지 않고 가도 현장에서 자리를 받을 수 있나요?",
+            "이야기가 끝나면 연사에게 궁금한 점을 물어볼 수 있나요?",
+            "강연장에서는 현장 접수용 좌석을 일부 따로 둡니다. 발표 후에는 강사와 직접 질의응답을 합니다.",
+            "강연장에서는 현장 접수용 좌석을 일부 따로 둡니다. 발표 후 강사는 질문을 받지 않고 곧바로 퇴장합니다.",
+            "강연에 참석하려면 누구나 사전 등록을 마쳐야 합니다. 발표 후에는 강사와 직접 질의응답을 합니다.",
+            "강연에 참석하려면 누구나 사전 등록을 마쳐야 합니다. 발표 후 강사는 질문을 받지 않고 곧바로 퇴장합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I browse last year's children's balloon designs from home?",
+            "Can I tell how old each young artist was?",
+            "Each design is labeled with the child's age at submission. The museum publishes the children's balloon designs from last year's contest in an online gallery.",
+            "The age of every child who entered is kept private. The museum publishes the children's balloon designs from last year's contest in an online gallery.",
+            "Each design is labeled with the child's age at submission. The children's balloon designs from last year's contest can be viewed only inside the museum.",
+            "The age of every child who entered is kept private. The children's balloon designs from last year's contest can be viewed only inside the museum.",
+        ),
+        (
+            "작년에 어린이들이 응모한 열기구 도안을 집에서도 볼 수 있나요?",
+            "각 그림을 그린 아이가 당시 몇 살이었는지 알 수 있나요?",
+            "도안마다 응모 당시 어린이의 나이를 표시합니다. 박물관은 지난해 어린이 열기구 디자인 공모작을 온라인 전시관에 공개합니다.",
+            "공모에 참가한 모든 어린이의 연령은 비공개입니다. 박물관은 지난해 어린이 열기구 디자인 공모작을 온라인 전시관에 공개합니다.",
+            "도안마다 응모 당시 어린이의 나이를 표시합니다. 지난해 어린이 열기구 디자인 공모작은 박물관 안에서만 관람할 수 있습니다.",
+            "공모에 참가한 모든 어린이의 연령은 비공개입니다. 지난해 어린이 열기구 디자인 공모작은 박물관 안에서만 관람할 수 있습니다.",
+        ),
+    ),
+)

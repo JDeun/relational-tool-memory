@@ -41,7 +41,7 @@ def _table(plan):
     return table
 
 
-def _replay(bank, plan):
+def _replay(bank, plan, seed=966903):
     table = _table(plan)
     n = len(bank["old"])
     shape = (n, 3, 2, 4, 3)
@@ -54,7 +54,7 @@ def _replay(bank, plan):
         values = bank[key]
         if values.shape != size or values.dtype.kind not in "iu" or (values <= 0).any():
             raise ValueError("Invalid SQLite timing or storage")
-    rng = np.random.default_rng(966903)
+    rng = np.random.default_rng(seed)
     expected = np.stack([rng.permutation(3) for _ in np.ndindex(shape[:-1])])
     eq(bank["schedule"], expected.reshape(shape))
     eq(np.sort(bank["order"]), np.broadcast_to(np.arange(32), (n, 32)))
@@ -90,11 +90,11 @@ def _replay(bank, plan):
     return groups
 
 
-def replay(bank, plan):
+def replay(bank, plan, seed=966901):
     """Regenerate the paired cache worlds and verify their recorded probes."""
-    sample = generate(history.read(9329)["route"], 966901)
+    sample = generate(history.read(9329)["route"], seed)
     original = sample["cache"]
-    mask = np.random.default_rng(966902).integers(2, size=(512, 32)).astype(bool)
+    mask = np.random.default_rng(seed + 1).integers(2, size=(512, 32)).astype(bool)
     middle = original[:, 0].copy()
     np.copyto(middle[:, :, 1], middle[:, :, 0], where=mask[:, None, :])
     eq(bank["mask"], mask, strict=True)
@@ -104,4 +104,4 @@ def replay(bank, plan):
         eq(bank[key], value, strict=True)
     same = (bank["keys"] == bank["route"][:, 1, None]) == bank["actions"]
     eq(bank["old"], np.where(same.sum((1, 3)) >= 32, 1, -1))
-    return _replay(bank, plan)
+    return _replay(bank, plan, seed + 2)

@@ -12,9 +12,9 @@ from rtm_repair_memodaytwincache_data import generate
 from rtm_repair_memodaytwincache_measure import GET, REPAIR
 
 
-def inputs(route):
-    bank = generate(route, 966901)
-    mask = np.random.default_rng(966902).integers(2, size=(512, 32)).astype(bool)
+def inputs(route, seed=966901):
+    bank = generate(route, seed)
+    mask = np.random.default_rng(seed + 1).integers(2, size=(512, 32)).astype(bool)
     a, b = bank["cache"][:, 0], bank["cache"][:, 1]
     mid = np.where(mask[:, None, None, :], b, a)
     return {**bank, "mask": mask, "cache": np.stack((a, mid, b), axis=1)}
@@ -57,7 +57,7 @@ def probe(query, old, order, table, belief):
     return transcript, belief[tuple(counts)][classes]
 
 
-def measure(bank, tables, belief):
+def measure(bank, tables, belief, seed=966903):
     if len(tables) != 3 or tables[0].keys() != tables[1].keys():
         raise ValueError("Expected three policies on the same evidence states")
     size = len(bank["old"])
@@ -65,7 +65,7 @@ def measure(bank, tables, belief):
     raw = {key: np.empty((*shape, 8), np.int8) for key in ("site", "copy", "reply")}
     raw["prob"] = np.empty((*shape, 32))
     raw["ns"] = np.empty((*shape, 2), np.int64)
-    rng = np.random.default_rng(966903)
+    rng = np.random.default_rng(seed)
     raw["schedule"] = (
         np.stack([rng.permutation(3) for _ in range(size * 24)])
         .reshape(*shape)
