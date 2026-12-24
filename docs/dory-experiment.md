@@ -8,7 +8,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
-| [두 중간 판독의 부호를 쓰는 20개 경로](#부호에-따라-차이를-조절하는-20개-경로의-재현-순서) | 제약 RTM이 이전에 학습한 보정 뒤에도 두 지목에서 같은 답을 지지하면 차이를 줄인다. 같은 정보를 쓴 직접 계산과 비교한다. |
+| [두 중간 판독의 부호를 쓰는 20개 경로](#부호에-따라-차이를-조절하는-20개-경로의-재현-순서) | 제약 RTM이 이전에 학습한 보정 뒤에도 두 지목에서 같은 답을 지지하면 차이를 줄인다. 같은 정보를 쓴 직접 계산과 비교한다. [부호 반전 분해의 합성 검산](#합성-점수에서-네-성분을-분해한-검산-결과)도 마쳤다. |
 | [두 상태 비교 16개 경로](#같은-질문의-두-상태를-비교한-16개-경로의-결과) | 단독 51/64, 주 후보 50, 제약 RTM과 직접 최고 52였다. 주 후보의 답은 모두 [점수 차이 증폭으로 재현 가능한 범위](#증폭만으로-재현할-수-있었던-답)에 있었다. |
 | [마지막 질의 14개 경로](#마지막-질의-14개-경로의-실측-결과) | 단독과 새 후보는 같은 53/64, 기존 RTM 56, 직접 최고 57이었다. [출처 지목의 효과](#지목-문장과-본문-개입을-분리한-결과)와 [기존 릿지 RTM의 192개 고정 비교](#세-묶음에서-반복한-고정-대조)를 확인했다. |
 | [반복층 보존 12개 경로의 결과](#반복층-기억-보존-12개-경로의-실제-결과) | 후보와 단독은 같은 54개를 맞혔고 최고 직접 계산은 53개였다. [출처 점수 보정](#출처-간-점수-차이를-반영한-보조-판정)에서 상충 두 개를 더 맞히고 불변 두 개를 잃었다. |
@@ -3276,3 +3276,48 @@ python ${dy}_agree_score.py detail "$cc" "$agree_sha256" > "$cc/detail.json"
 - $d$에서 출발해 네 성분을 더하는 24개 순서에서 성분별로 오답을 고친 횟수와 새로 틀린 횟수를 센다. 24로 나눈 순기여는 샤플리 값이다. 두 지목 각각의 순기여 합은 8과 16의 정답 차이와 정확히 같아야 한다. 부분합이 0이면 부정이다. 정답을 알기 전후에 계수를 바꾸지 않는다.
 - 로컬에서는 8개 점수가 각각 −1·0·1인 모든 조합과 두 정답의 가능한 부호를 함께 다룬다. 총 $3^8 \times 4=26{,}244$건이다. 이진 유리수를 공통 분모의 정수로 바꿔 구한 16개 부분집합의 판정과 가중 기여를 유리수 덧셈 및 직접 순열 검산과 대조한다. 처음과 끝의 답이 같아도 중간 합에서 서로 상쇄되는 수정과 손실이 있는지 확인한다. 실제 문항이나 모델 입력은 사용하지 않는다.
 - 물리 결과는 기존 원격 봉인과 주 검산 세 단계를 모두 마친 뒤에만 같은 기록으로 진단한다. 별도 모델 호출이나 예측 선택 없이 전체·상충·불변별로 8과 16의 변경과 네 성분의 수정·손실을 기록한다. 각 성분만 따로 켠 답을 대신 제출하지 않는다. 이 분해는 두 고정 경로 간 차이를 설명하는 한 방식이며 임의의 직접 계산을 넘는다는 증거로 쓰지 않는다.
+
+### 합성 점수에서 네 성분을 분해한 검산 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/0f230a89a1da2df2ee6691e378c5aecb3c2d9806) · [부분집합 판정 원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/ee0d94ffa5054b2d13aa9f8795641a3e189180cf) · [정수 계산](../research/evaluations/rtm_repair_memodaydory_parity.py) · [유리수와 순열 검산](../research/evaluations/rtm_repair_memodaydory_paritycheck.py) · [재현 코드](../research/evaluations/rtm_repair_memodaydory_parityaudit.py) · [실행 정보](../research/results/rtm-dory2-parity-0f230a89a/subsets.json) · [부호 원본](../research/results/rtm-dory2-parity-0f230a89a/subsets.npz) · [검산 결과](../research/results/rtm-dory2-parity-0f230a89a/grid.json)
+
+**합성 검산 26,244건에서 두 계산이 모두 일치했다.** 6,561개 점수 조합에서 먼저 정답을 쓰지 않고 부분집합별 판정 16개를 봉인했다. 이후 두 지목에 가능한 정답 네 가지를 붙여 검산했다. 정수 계산은 어느 성분보다 먼저 적용하는 다른 성분의 수가 0·1·2·3개일 때 해당 부분집합을 거치는 순서가 각각 6·2·2·6개라는 점을 이용한다. 별도 구현에서는 정확한 유리수로 24개 순서를 직접 확인했다.
+
+지목 하나를 한 행으로 보면 처음과 끝 답이 같은 행은 7,290개였다. 이 중 6,048개에서는 중간에 한 번 이상 답이 달라졌다가 돌아오는 순서가 있었다. 정답 조합을 네 번씩 세는 검산 파일에는 각각 29,160개와 24,192개로 기록했다. 예를 들어 두 지목 모두 $x=p=d=0$, $n=-4$이면 두 공통 성분은 +2와 −2다. +2를 먼저 적용하는 12개 순서에서 부정이 긍정으로 바뀌었다가 부정으로 돌아온다. 이때 고침 또는 손실 횟수 하나만 보면 처음과 끝이 같다는 사실을 놓친다.
+
+각 지목에서 정답의 순변화와 네 성분의 순기여 합이 일치했다. 반대 방향 끝점도 $2x-d-o+e=n$으로 정확히 복원했다. 동률과 매우 작은 값의 상쇄, 지목 순서 교환, 조작한 판정 거부를 포함한 로컬 회귀 검사 501건과 R9749∼R9751 검사를 통과했다. 위 빈도는 정수 격자에서 가능한 조합을 센 것이며 Dory 실측 빈도로 해석하지 않는다. 24개 순서도 독립 표본으로 세지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+pp=research/results/rtm-dory2-parity-0f230a89a
+python -m unittest test_repair_memodaydory_parity{,check,audit}
+temp=$(mktemp -d)
+python ${dy}_parityaudit.py capture "$temp"
+cmp "$temp/subsets.json" "$pp/subsets.json"
+cmp "$temp/subsets.npz" "$pp/subsets.npz"
+python ${dy}_parityaudit.py grid "$pp" 44718b6a11b53dbfd6524671e278648ee78c2b544b5f7550f1b92d6305b14d85 > "$temp/grid.json"
+cmp "$temp/grid.json" "$pp/grid.json"
+python - <<'PY'
+from pathlib import Path
+import numpy as np
+p=Path("research/results/rtm-dory2-parity-0f230a89a")
+with np.load(p / "subsets.npz",allow_pickle=False) as f:
+    a=f["predictions"]
+same=a[:,0]==a[:,-1]
+cancel=same & (a!=a[:,0:1]).any(axis=1)
+assert (int(same.sum()),int(cancel.sum()))==(7290,6048)
+print(a.shape,int(same.sum()),int(cancel.sum()))
+PY
+```
+
+#### 20개 경로의 주 검산을 마친 뒤 실행할 보조 분해
+
+[20개 경로의 재현 순서](#부호에-따라-차이를-조절하는-20개-경로의-재현-순서)에 따른 실측 원본의 원격 봉인 확인과 `score`, `verify`, `detail` 세 단계를 모두 마친 뒤에만 아래 명령을 사용한다. 앞서 저장한 세 결과와 실행 정보 해시, 세부 검산 재현 결과가 일치해야 한다. 네 성분의 분자 순서는 홀수 응답 잔차의 공통부·차이부, 짝수 응답의 공통부·차이부다. 각 분자를 24로 나눠 읽는다. `fixedFrom16`과 `lostFrom16`은 실측한 두 경로의 답을 바로 비교한 횟수라서 나누지 않는다.
+
+```sh
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-agree-3f9fbb85e
+agree_sha256=$(shasum -a 256 "$cc/agree.json" | cut -d " " -f 1)
+python ${dy}_parityaudit.py physical "$cc" "$agree_sha256" > "$cc/parity.json"
+```
