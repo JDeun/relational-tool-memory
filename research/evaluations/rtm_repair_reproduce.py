@@ -833,6 +833,7 @@ ROUNDS = (
         "memodayutility",
         ("data", "measure", "fit", "qwen", "gemma", "seal", "score", "verify"),
     ),
+    ("memodaylazy", ("data", "qwen", "gemma", "seal", "score", "verify")),
 )
 CAPTURES = {
     6880,
@@ -1366,6 +1367,8 @@ CAPTURES = {
     9680,
     9682,
     9683,
+    9688,
+    9689,
 }
 
 
