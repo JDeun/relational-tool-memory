@@ -8,7 +8,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
-| [지목 본문 분리 24개 경로](#지목한-본문을-분리하는-24개-경로의-재현-순서) | 같은 질문에서 각각 지목한 본문만 읽도록 했다. 분리 단독, 직접 계산, 내부 RTM에 같은 처리를 적용해 분리 자체와 내부 쓰기의 효과를 구분한다. |
+| [지목 본문 분리 24개 경로](#지목한-본문을-분리하는-24개-경로의-재현-순서) | 같은 질문에서 각각 지목한 본문만 읽도록 했다. 분리 단독, 직접 계산, 내부 RTM을 비교한다. [공통 출처 오류의 민감도](#공통-출처-오류를-두-상황에-배치한-합성-검산)는 합성 자료로 검산했다. |
 | [중간 부호 조절 20개 경로](#두-지목의-중간-판독-부호를-사용한-20개-경로의-결과) | 단독 53/64, 주 후보 51, 최고 직접 57이었다. [상충 두 건을 잃었고](#상충에서-잃은-두-답) [정답당 시간이 12.41% 길었다](#비용과-실행-순서의-영향). |
 | [두 상태 비교 16개 경로](#같은-질문의-두-상태를-비교한-16개-경로의-결과) | 단독 51/64, 주 후보 50, 제약 RTM과 직접 최고 52였다. 주 후보의 답은 모두 [점수 차이 증폭으로 재현 가능한 범위](#증폭만으로-재현할-수-있었던-답)에 있었다. |
 | [마지막 질의 14개 경로](#마지막-질의-14개-경로의-실측-결과) | 단독과 새 후보는 같은 53/64, 기존 RTM 56, 직접 최고 57이었다. [출처 지목의 효과](#지목-문장과-본문-개입을-분리한-결과)와 [기존 릿지 RTM의 192개 고정 비교](#세-묶음에서-반복한-고정-대조)를 확인했다. |
@@ -3561,3 +3561,57 @@ python ${dy}_isolate_score.py detail "$cc" "$isolate_sha256" > "$cc/detail.json"
 - 시간은 두 지목을 모두 계산한 동일한 전체 실측값 $T_A,T_B$를 유지한다. 정답 수를 $H_A,H_B$라 할 때 $H_A>H_B$인 경우와 동점인 경우를 구분한다. 둘 다 정답이 한 개 이상일 때만 $20T_AH_B\le21T_BH_A$를 정답당 시간 한도 통과로 센다. 정확도 우위와 시간 한도를 동시에 만족한 수도 계산한다. 하나라도 정답이 0이면 비용 비교에서 통과시키지 않는다. 이 계산에 재조회 비용은 들어가지 않고 RSS는 고정한다.
 - 합성 시험은 상황 두 개에 각각 상충 한 쌍과 불변 한 쌍을 둔다. 두 경로에 가능한 16개 이진 답의 $2^{16}$가지 조합을 모두 저장한다. 쌍의 정답은 상충에서 긍정·부정, 불변에서 부정·부정이다. 두 총시간은 각각 21·20으로 고정해 비용 경계를 포함한다. 합성 판정을 원격에 봉인해 확인한 뒤 모든 조합에서 실제로 예측을 바꾸는 독립 구현과 분포, 우위, 비용을 대조한다. 극단적인 시간과 여덟 상황도 별도로 시험한다.
 - 물리 시험은 원본 두 건을 원격에 봉인해 확인하고 원래 세 단계 검산을 마친 뒤에만 실행한다. 8 대 10·14·15·16·22 및 원래 최고 직접 대조, 14 대 0, 22 대 18의 비교를 사전 지정한다. 중복 대조는 한 번만 센다. 여덟 상황에서 가능한 256개 마스크는 민감도 계산에 쓰는 경우의 수다. 관측 이력 256개나 실제 발생 빈도가 아니다. 이 보조 진단으로 어떤 출처를 선택할지 사후에 학습하지 않는다.
+
+### 공통 출처 오류를 두 상황에 배치한 합성 검산
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/1554339938319a22d18c4467b51c0104d7c46553) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/8c85f94cfb63ce23b957fdbfcee3f9743e1341e7) · [분포 계산](../research/evaluations/rtm_repair_memodaydory_stale.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_stalecheck.py) · [재현 코드](../research/evaluations/rtm_repair_memodaydory_staleaudit.py) · [가정](../research/results/rtm-dory2-stale-155433993/stale.json) · [이진 판정](../research/results/rtm-dory2-stale-155433993/stale.npz) · [합성 검산 결과](../research/results/rtm-dory2-stale-155433993/grid.json)
+
+**두 상황 중 한 곳에서만 잘못된 출처를 사용하더라도 어떤 상황에서 잘못됐는지에 따라 우세한 경로가 바뀔 수 있다.** 가능한 이진 판정 65,536가지에서 두 방법이 계산한 정답 수의 결합분포와 비용 판정이 일치했다. 한 상황만 바꿀 때 다음 세 현상을 확인했다. 각 행의 조건은 서로 겹칠 수 있다.
+
+| 같은 한 건의 출처 오류를 첫째 상황 또는 둘째 상황에 두었을 때 | 해당 조합 수 |
+|---|---:|
+| 두 경로의 정답 수 차이가 달라짐 | 47,616 |
+| 동점 없이 정답 수 순위가 뒤집힘 | 22,348 |
+| 첫 경로가 정답 수 우위와 정답당 시간 한도를 동시에 만족하는지 달라짐 | 30,180 |
+
+예를 들어 두 경로가 불변 질문은 모두 맞히고 상충 질문에서는 각자 한 상황만 완벽히 맞히고 나머지는 두 지목 모두 틀린다고 하자. 서로 다른 상황을 맞히면 어느 쪽이든 처음에는 6/8이다. 첫 경로가 맞힌 상황에서만 지목을 뒤집으면 4 대 8, 다른 상황에서만 뒤집으면 8 대 4가 된다. 각 모델에 유리한 상황을 별도로 선택하지 않아도 순위가 바뀐다.
+
+합성 격자의 경우의 수를 실제 모델의 오류 확률로 해석하지 않는다. 시간은 21과 20으로 고정했으므로 양쪽의 정답 수가 양수이면 동률이 정확히 비용 한도다. 정답 수가 0인 경우는 한도 통과에서 제외한다. 별도 테스트에서 두 경로의 정답 수 우위와 비용 통과가 서로 다른 오류 배치에서만 나타나는 경우도 검산했다. 여덟 상황과 정확한 동점, 큰 정수, 지목 순서, 손상된 기록 거부를 포함해 로컬 검사 560건과 R9749∼R9751 검사가 통과했다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+st=research/results/rtm-dory2-stale-155433993
+python -m unittest test_repair_memodaydory_stale{,check,audit}
+temp=$(mktemp -d)
+python ${dy}_staleaudit.py capture "$temp"
+cmp "$temp/stale.json" "$st/stale.json"
+cmp "$temp/stale.npz" "$st/stale.npz"
+python ${dy}_staleaudit.py grid "$st" 430b853c7c2d2451a62db9e0d19dbf0ef40bf2be92f4d06e4a93d0ebd8c95e9e > "$temp/grid.json"
+cmp "$temp/grid.json" "$st/grid.json"
+python - <<'PY'
+import numpy as np
+with np.load("research/results/rtm-dory2-stale-155433993/stale.npz") as f:
+    answers = f["predictions"]
+truth = np.array([[True,False],[False,False]])
+gaps, joint = [], []
+for situation in [0,1]:
+    pred=answers.copy()
+    pred[:,:,situation]=answers[:,:,situation,...,::-1]
+    a,b=(pred==truth).sum((2,3,4)).T
+    gaps.append(a-b)
+    joint.append((a>b) & (b>0) & (20*21*b<=21*20*a))
+print((gaps[0]!=gaps[1]).sum(), (gaps[0]*gaps[1]<0).sum(), (joint[0]!=joint[1]).sum())
+PY
+```
+
+#### 24개 경로의 주 검산 뒤에만 실행할 출처 오류 재생
+
+[24개 경로 재현 순서](#지목한-본문을-분리하는-24개-경로의-재현-순서)에서 원격 봉인과 `score`, `verify`, `detail`을 모두 마친 뒤 아래 명령을 실행한다. 모든 지목이 정확할 때와 반대일 때의 결과가 주 검산의 양 끝과 맞아야 한다. `gap`은 같은 상황을 바꿨을 때 첫 경로에서 둘째 경로를 뺀 정답 수 차이의 범위다. `joint`는 같은 오류 배치에서 정답 수 우위와 시간 한도를 동시에 충족한 횟수다. 원래 최고 직접 계산과 주 후보의 번호는 고정한다.
+
+```sh
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-isolate-0024e98d9
+isolate_sha256=$(shasum -a 256 "$cc/isolate.json" | cut -d " " -f 1)
+python ${dy}_staleaudit.py physical "$cc" "$isolate_sha256" > "$cc/stale.json"
+```
