@@ -288,3 +288,38 @@ python "${d}_trustaudit.py" "$t" "$g" "$a"
 - Dory 1회, 기존 직접 X·Z, 기존 RTM 및 각각의 출처 차이 강화 경로 세 개를 비교한다. 출처별 특징을 f와 g라 할 때 새 후보는 f + (f − g)/2를 같은 계수에 넣는다. 두 특징 평균은 보존하고 차이는 두 배로 키운다. RTM은 반복 전 마지막 작업 상태에만 한 번 쓰며 노름 상한 5%를 유지한다. 직접 X와 Z도 같은 변환을 각 보정 앞에 적용한다. 지정 출처만 다른 두 입력을 모든 경로가 함께 계산하며 기존 CPU 학습 계수를 동결한다. 한 쌍이 두 번의 계산을 요구하므로 단일 호출 비용으로 해석하지 않는다.
 - 조건별로 네 쌍씩 여덟 배치를 준비한다. 같은 배치에서 일곱 경로를 무작위 순서(976002)로 별도 CPU 자식 프로세스에서 실행한다. 시작 후 피크와 시작 대비 증가량, 배치 중앙값·범위, 총시간과 정답당 비용을 기록한다. 고정 점수에서 두 출처 평균의 절반 또는 전부를 빼는 계산은 별도 사후 대조로 모든 경로에 똑같이 적용한다. 이것은 정확도 대조이고 실제 시간 측정에는 들어가지 않는다.
 - 원격 예측 봉인 후 정답을 결합한다. 강화 RTM이 기존 RTM보다 상충 32건에서 두 건 이상 더 맞히고 불변 32건에서 한 건 초과로 잃지 않아야 개선 후보로 남긴다. 직접 계산 네 경로 및 단독 각각보다 전체 정답이 더 많고 정답당 시간과 최대 RSS가 가장 정확한 직접 계산(동률이면 정답당 시간이 짧은 경로)의 1.05배 이하여야 비용을 포함한 우위 후보로 남긴다. 직접 계산의 사후 점수 보정으로 따라잡히는지도 별도로 밝힌다. 소표본이므로 이 기준 통과만으로 제품 성능을 판정하지 않는다.
+
+### 실행과 검산 절차
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/179bbbb33a5687e5c906c0c54970b9df3cf00e5f) · [경로 코드](../research/evaluations/rtm_repair_memodaydory_pair.py) · [채점](../research/evaluations/rtm_repair_memodaydory_pairscore.py) · [검산](../research/evaluations/rtm_repair_memodaydory_paircheck.py) · [원본 보존과 상한 검사](../tests/test_repair_memodaydory_pair.py)
+
+2026-12-24 14:52 KST에 GB10에서 CPU 시험을 시작했다. 전용 경로는 `~/llm/rtm-runtime/dory2-d6a003a0/paired-179bbbb33`다. 실행 당시 별도 vLLM 프로세스가 GPU를 사용하고 있었다. 이 시험은 CUDA를 끄고 CPU 여섯 스레드로 실행한다. GPU 본 시험 R9752는 해당 장치가 빌 때까지 보류한다.
+
+기존 CPU 실험의 `fit.npz`를 그대로 사용한다. 이 자료와 입력 텍스트 `paired.npz`만 전송한다. 모델에 전달되는 문장에는 위치를 섞은 질문과 보고서 쌍, 지목한 출처만 들어간다. 내부 특징 차이 증폭은 보고서 유형이나 정답을 받지 않는다. 입력 파일의 SHA-256은 `aaaf493035fa6040ff17e16b4d44da9edcb38dc0eb014781d6caa27bc0f3331a`다.
+
+```sh
+export PYTHONPATH=.:tests:research/evaluations:research/runtime
+d=research/evaluations/rtm_repair_memodaydory
+python "${d}_pair.py" "$work/paired.npz"
+cp research/results/rtm-dory2-cpu-dev-9790f9049/fit.npz "$work/"
+tar -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+```
+
+재현 실행은 GB10의 새 작업 폴더에 두 NPZ 파일과 코드 묶음을 복사하고 아래와 같이 시작한다. 기존 실험의 진행 여부는 `compute.log`와 `cpu.lock` 및 56개 측정 파일의 완결 여부로 확인한다. 첫 워밍업은 측정 수에 포함하지 않는다.
+
+```sh
+cd "$work"
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations"
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+flock -n "$RTM_RUNTIME/dory2-d6a003a0/cpu.lock" nice -n 12 python -u "$PYTHONPATH/rtm_repair_memodaydory_pair.py" "$DORY_MODEL" "$PWD/out"
+```
+
+`out/pair.json`과 `out/pair.npz`를 `research/results/rtm-dory2-cpu-paired-179bbbb33/`에 회수하고 해시를 대조한 뒤 연구 브랜치에 봉인한다. 원격 커밋을 확인한 후에만 아래 채점과 검산을 수행한다.
+
+```sh
+out=research/results/rtm-dory2-cpu-paired-179bbbb33
+python "${d}_pairscore.py" "$out" "$sealed_json_sha256" > "$out/scores.json"
+python "${d}_paircheck.py" "$out" "$sealed_json_sha256" > "$out/check.json"
+```
