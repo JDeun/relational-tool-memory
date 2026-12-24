@@ -797,3 +797,53 @@ python "${d}_compactreplay.py" "$bench" "$compact_sha256" "$prior" > "$bench/rep
 - 출처 선택과 언어 이해를 분리하기 위해 각 조회 위치를 32개 질문 쌍 및 두 방향과 모두 결합한다. 같은 상황의 두 질문과 두 언어는 항상 같은 출처를 받는다. 32개 질문에 대한 평균 정답 수로 환산하고 교차한 경우의 수를 표본 수에 더하지 않는다. 모델 점수, 질문 유형과 정답은 출처 선택에 사용하지 않는다.
 - 먼저 기존 7개 물리 경로의 공개된 점수를 사용한다. 두 질문 훈련 9개 경로에도 같은 규칙을 그대로 적용한다. 새 이력의 조회와 출처 선택표를 먼저 연구 브랜치에 봉인한다. 진행 중인 모델의 부분 출력이나 정답은 읽지 않는다. 전체 모델 점수와 출처 선택표 두 원본이 원격에 고정되면 어느 출력을 쓸지 모두 정해진다. 그때만 문항별 정답을 결합한다. 원래 9개 경로의 주 판정은 유지한다.
 - 이는 내부 RTM을 바꾸는 시험과 구별되는 공통 대조다. 조회 비용은 맥의 SQLite로 별도 측정하고, 모델 시간과 메모리는 GB10의 원래 물리 측정을 사용한다. 출처가 더 정확해져서 생긴 이득을 RTM만의 개선으로 해석하지 않는다.
+
+### 검사 세 개만으로는 출처를 일관되게 더 잘 고르지 못했다
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/ce0b7ded4daafcbfe42a91d7bfcb7afe30a30c92) · [조회와 선택 봉인](https://github.com/JDeun/relational-tool-memory/commit/d2fca918327fd1995d5e5f7da141f3a8f9e74bbf) · [기존 모델 봉인](https://github.com/JDeun/relational-tool-memory/commit/05759acd20655c68e86f9c56f821957b220753a8) · [조회 정보](../research/results/rtm-dory2-sentinel-ce0b7ded4/capture.json) · [원본](../research/results/rtm-dory2-sentinel-ce0b7ded4/capture.npz) · [일곱 경로 결과](../research/results/rtm-dory2-sentinel-ce0b7ded4/paired-scores.json) · [독립 검산](../research/results/rtm-dory2-sentinel-ce0b7ded4/paired-check.json)
+
+같은 오류 환경의 검사 항목은 과거를 그대로 따르는 것보다 32곳에서 평균 0.571곳 더 맞혔다. 그러나 독립적인 두 번째 캐시를 활용할 수 있을 때는 기존의 적응형 조회가 더 정확했다. **세 대조를 모두 이겨야 하는 사전 기준을 충족하지 못했다.**
+
+| 두 번째 캐시의 오류 복제율 | 과거 유지 | 대상 8개 | 기존 적응형 | 검사 3개와 대상 5개 | 세 대조 대비 최소 차이와 대응 95% 구간 |
+|---|---:|---:|---:|---:|---:|
+| 0% | 25.415 | 25.415 | 26.227 | 25.986 | −0.240 [−0.307, −0.170] |
+| 50% | 25.415 | 25.415 | 25.967 | 25.986 | +0.020 [−0.056, +0.097] |
+| 100% | 25.415 | 25.415 | 25.415 | 25.986 | +0.571 [+0.517, +0.628] |
+
+오염 단계에서 검사가 같은 환경을 반영할 때는 과거의 오류 0.886곳을 고치고 0.314곳을 망쳤다. 독립이면 둘 다 0.606곳이었다. 반대이면 0.314곳을 고치고 0.886곳을 망쳐 24.844곳에 그쳤다. 검사가 대상과 오류를 공유한다는 근거가 없는 상황에 이 규칙을 일반화할 수 없다. 수리 뒤에는 대상 8개 조회가 27.089곳으로 검사 방식의 26.478곳보다 정확했다.
+
+맥에서 실행한 SQLite 조회와 판단 61,440회, SQL 491,520건을 독립적으로 재구성했다. 50% 복제 오염 단계에서 경로당 1,024회 측정한 경과 시간 중앙값과 95백분위수는 대상 8개가 13.17·13.91µs, 기존 적응형이 22.92·24.13µs, 같은 환경 검사 방식이 13.58·14.25µs였다. 데이터베이스의 논리적 크기는 12,288바이트다. 이 값으로 프로세스 RSS를 추정하지 않는다. 수리와 수리 철회에서 조회와 선택이 각각 정상과 오염 상태로 모두 복원됐다.
+
+#### 기존 Dory 점수와 결합한 결과
+
+출처 적중이 한 곳 늘면 상충 32건 중 C건을 맞힌 모델에서 32문항당 정답 수가 (C−16)/32만큼 변한다. 모든 문항을 두 방향으로 배치했으므로 출처를 바꾸면 상충 정답 수는 32−C가 되고 불변 정답 수는 같다. 아래는 절반 복제 오염 단계의 평균이다.
+
+| 경로 | 과거 유지 | 기존 적응형 | 같은 환경 검사 | 과거 유지 대비 검사 효과 |
+|---|---:|---:|---:|---:|
+| Dory 단독 | 16.294 | 16.311 | 16.312 | +0.018 |
+| 직접 X | 16.088 | 16.123 | 16.124 | +0.036 |
+| 직접 Z | 16.588 | 16.623 | 16.624 | +0.036 |
+| RTM | 16.677 | 16.746 | 16.748 | +0.071 |
+| 강화 직접 X | 17.677 | 17.746 | 17.748 | +0.071 |
+| 강화 직접 Z | 14.500 | 14.500 | 14.500 | 0 |
+| 강화 RTM | 16.177 | 16.246 | 16.248 | +0.071 |
+
+기존 RTM과 강화 직접 X는 상충에서 둘 다 20건을 맞혔다. 두 모델은 어떤 공통 출처 정책을 쓰더라도 이 교차 방식에서 같은 폭으로 개선된다. 불변에서 두 건 더 맞힌 강화 직접 X가 환산 후에도 한 건 앞선다. 이 격차를 줄이려면 모델이 문항을 해석하는 방식까지 개선해야 한다. 위 표는 봉인된 문항 점수의 재계산이다. 모델 측정 시간과 메모리는 일곱 경로의 기존 물리 실행에만 해당하며 이력 512쌍이 독립적인 언어 평가 표본을 추가하지 않는다.
+
+#### 검사 항목 실험 재현
+
+[이력 생성](../research/evaluations/rtm_repair_memodaydory_sentinel.py) · [실측](../research/evaluations/rtm_repair_memodaydory_sentinelmeasure.py) · [조회 검산](../research/evaluations/rtm_repair_memodaydory_sentinelcheck.py) · [이론과 교차 검산](../research/evaluations/rtm_repair_memodaydory_sentinelmath.py) · [채점](../research/evaluations/rtm_repair_memodaydory_sentinelscore.py) · [합성 시험](../tests/test_repair_memodaydory_sentinel.py) · [채점 시험](../tests/test_repair_memodaydory_sentinelscore.py)
+
+빈 디렉터리에서 `python "${d}_sentinel.py" "$empty"`로 조회를 다시 측정할 수 있다. 시간에 따라 해시가 달라지므로 아래 명령은 연구 브랜치의 봉인본을 사용한다. 새 두 질문 훈련 비교는 예측 봉인과 주 판정 검산을 마친 뒤에만 마지막 두 줄을 실행한다. 이 보조 비교로 주 판정을 대체하지 않는다.
+
+```sh
+s=research/results/rtm-dory2-sentinel-ce0b7ded4
+sc=734003c780adbfe284acd035cda0cbeee14ce8e6f3faac4517eb9ce078746c7f
+p=research/results/rtm-dory2-cpu-paired-179bbbb33
+ps=9ae16485e0637f2604d5c62ddceacd9557e81ae6d4164fcabed71c5aad952764
+python "${d}_sentinelscore.py" score "$s" "$sc" "$p" "$ps" > "$s/paired-scores.json"
+python "${d}_sentinelscore.py" verify "$s" "$sc" "$p" "$ps" > "$s/paired-check.json"
+
+python "${d}_sentinelscore.py" score "$s" "$sc" "$panel" "$panel_sha256" > "$s/focus-scores.json"
+python "${d}_sentinelscore.py" verify "$s" "$sc" "$panel" "$panel_sha256" > "$s/focus-check.json"
+```
