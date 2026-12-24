@@ -1657,3 +1657,35 @@ D(F − R) = D(F₀ − Z₀) + D((F − F₀) − (Z − Z₀)) + D(Z − R)
 
 - 차례로 제한 전 r의 효과, 두 경로의 제한 효과 차이, 공통 계수를 유지했을 때와 다시 학습했을 때의 차이다. 같은 출처에서 질문을 바꿔도 r이 같다면 고정한 선형 직접 계산의 첫 항은 0이다. 실제 r의 차이와 이 차이에 따른 수치 상한을 검산한다. RTM은 행별로 기울기가 달라 첫 항이 0일 필요가 없다.
 - 상충에서 방향을 정한 점수 차이, 불변에서 불필요한 절대 점수 차이, 각 유형에서 양쪽을 모두 맞힌 쌍의 수, 정답 수와 각 항의 크기를 기록한다. 영어와 한국어를 한 상황 안에서 평균한 뒤 여덟 상황을 평균한다. D만 커졌다는 이유로 개선이라 판정하지 않는다. F와 Z 중 하나를 정답을 알고 선택할 때의 최대 정답 수도 답·출처 쌍·한영 질문·상황별로 계산한다. 선택 상한이 R에 못 미치면 이 고정된 두 경로의 선택만으로는 재학습의 효과를 따라갈 수 없다는 의미다. 검증은 보류 훈련의 사후 진단으로 한정한다.
+
+### 고정된 계수에서 보고서 차이만 무시한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/c85a0898242e099f7d92c5b70d0fe58bcdc4553b) · [계산](../research/evaluations/rtm_repair_memodaydory_refit.py) · [교차 내적 검산](../research/evaluations/rtm_repair_memodaydory_refitcheck.py) · [시험](../tests/test_repair_memodaydory_refit.py) · [예측 봉인](https://github.com/JDeun/relational-tool-memory/commit/aad3b57b780529644ac4c72f97eab3be329dbea4) · [원본](../research/results/rtm-dory2-cpu-mistake-db514a2a1/refit.npz) · [결과](../research/results/rtm-dory2-cpu-mistake-db514a2a1/refit-check.json)
+
+**고정된 RTM에서 r을 지우면 43개에서 46개로 늘었지만, r 없이 다시 학습했을 때의 50개에는 미치지 못했다.** r을 지워서 얻은 세 정답은 서로 다른 상황에서 나왔다. 원래 r을 썼을 때 맞혔던 답은 그대로 맞혔다. 따라서 문항별 정답을 미리 알아도 이 고정된 두 답 중에서 고르는 것만으로는 46개가 최대다. 반면 직접 X·Z에서는 추론 때만 지운 쪽이 각각 47개로, 재학습한 경우보다 두 개씩 더 맞혔다.
+
+각 칸은 r 포함 F → 추론에서만 무시 Z → r 없이 재학습 R이다. 마지막 열은 F와 Z를 선택할 수 있는 단위가 답·출처 쌍·한영 질문·상황일 때의 상한이다.
+
+| 경로 | 정답 /64 | 상충 양쪽 /16 | 불변 양쪽 /16 | 상충 점수 차이 | 불변 절대 점수 차이 | 선택 상한 /64 |
+|---|---|---|---|---|---|---|
+| 직접 X | 44 → 47 → 45 | 5 → 6 → 6 | 11 → 12 → 11 | 1.988 → 2.123 → 2.119 | 0.677 → 0.541 → 0.541 | 47 / 47 / 47 / 47 |
+| 직접 Z | 41 → 47 → 45 | 5 → 6 → 5 | 11 → 12 → 11 | 1.864 → 2.185 → 2.089 | 0.889 → 0.547 → 0.517 | 48 / 47 / 47 / 47 |
+| RTM 근사 | 43 → 46 → 50 | 5 → 7 → 7 | 11 → 12 → 13 | 2.046 → 2.175 → 2.033 | 0.678 → 0.554 → 0.524 | 46 / 46 / 46 / 46 |
+
+같은 출처에서 질문만 바꿀 때 r의 차이 노름 ‖Δr‖는 X에서 최대 2.90×10⁻⁶ 미만, Z에서는 3.95×10⁻⁶ 미만이었다. 직접 X·Z의 제한 전 첫 항은 절댓값이 각각 최대 5.63×10⁻⁷, 1.70×10⁻⁶ 이내였다. 두 출처의 ‖Δr‖ 합에 r 계수의 노름을 곱한 상한을 모든 경우에 만족했다. 질문이 달라져도 거의 같은 값이 더해지므로, 상충과 불변을 구별하는 데 이 항만으로는 효과가 작았다.
+
+RTM에서 D의 각 항은 절댓값 평균으로 0.0625, 0.0024, 0.1437이었다. 부호를 유지한 평균으로는 0.0186 + 0.0013 + 0.1265 = 0.1464였다. 차이의 큰 부분은 다른 계수를 다시 학습한 효과였다. R은 Z보다 상충의 평균 점수 차이가 작았지만 정답은 네 개 더 많았다. 이 두 경로가 다르게 답한 여덟 건 중 R이 여섯 건, Z가 두 건을 맞혔다. 모든 계산은 같은 훈련 보류 행을 이용했고, 새 모델 호출은 없었다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+python -m unittest test_repair_memodaydory_refit
+temp=$(mktemp -d)
+cp "$mf"/{train,budget}.{json,npz} "$temp/"
+python "${d}_refit.py" freeze "$temp"
+# 예측 두 파일의 원격 고정 후 검산한다.
+refit_sha256=$(shasum -a 256 "$temp/refit.json" | cut -d " " -f 1)
+python "${d}_refit.py" verify "$temp" "$refit_sha256" > "$temp/refit-check.json"
+```
