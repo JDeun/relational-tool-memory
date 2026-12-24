@@ -68622,3 +68622,15 @@ R9568에서 과거 고정에 비해 정답이 늘었지만 반올림에 비한 �
 R9580을 확인한 뒤 두 묶음의 독립 오류에서 단호한 선택을 동일하게 적용한 학습 내부가 직접 계산 네 가지보다 모두 조금 높은 평균을 보인 점을 따로 점검한다. 이미 관찰한 차이에 대한 사후 분석이며 새로운 검증이나 채택 근거로 세지 않는다.
 
 모델과 오염 조건을 나누고 두 문항 묶음은 합치지 않는다. 시드 958201과 958202로 이력과 상황을 4,096회 짝지어 재표집한다. 각 직접 계산과의 차이와 매 재표집에서 가장 높은 직접 계산을 다시 고른 경우의 차이를 모두 보존한다. 상황 하나씩을 제외하고 다시 512건 기준으로 맞춘 차이가 음수가 되는지도 확인한다. 직접 방식은 R9580에서 같은 출처 선택을 쓴 학습 x와 z, 일반 x와 z다. 이 진단에서 기존의 +8건 조건을 바꾸지 않는다.
+
+### R9582 단호한 선택에서 작은 정답 차이의 민감도
+
+같은 선택을 준 직접 대조 네 가지와의 차이를 구했다. 이력과 상황을 다시 뽑을 때 각 표본에서 가장 높은 직접 계산도 다시 골랐다. 결과를 본 뒤 시행한 진단이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhardgap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9582-prefix-repair-memodayhardgap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9582-prefix-repair-memodayhardgap-score.npz)
+
+### R9583 상황 하나씩 제외한 비교의 검산
+
+상황별 가중치와 별도의 정수 도수로 모든 재표집과 한 상황을 뺀 결과를 다시 계산했다. [작은 차이의 해석](../docs/learned-writer.md#내부-방식의-우위는-얼마나-확실한가)을 참조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhardgap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9583-prefix-repair-memodayhardgap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9583-prefix-repair-memodayhardgap-verify.npz)

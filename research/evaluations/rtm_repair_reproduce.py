@@ -748,6 +748,7 @@ ROUNDS = (
         ),
     ),
     ("memodayreadoutcome", ("policy", "score", "verify")),
+    ("memodayhardgap", ("score", "verify")),
 )
 CAPTURES = {
     6880,
