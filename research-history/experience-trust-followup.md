@@ -68634,3 +68634,15 @@ R9580을 확인한 뒤 두 묶음의 독립 오류에서 단호한 선택을 동
 상황별 가중치와 별도의 정수 도수로 모든 재표집과 한 상황을 뺀 결과를 다시 계산했다. [작은 차이의 해석](../docs/learned-writer.md#내부-방식의-우위는-얼마나-확실한가)을 참조한다.
 
 [계산 코드](../research/evaluations/rtm_repair_memodayhardgap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9583-prefix-repair-memodayhardgap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9583-prefix-repair-memodayhardgap-verify.npz)
+
+### R9584 같은 세기를 고를 때 생길 수 있는 최대 차이
+
+이미 채점한 두 번째 문항의 각 응답에 대해 양쪽이 함께 쓰기를 끄거나 보통 또는 두 배로 옮긴다고 가정했다. 정답까지 아는 선택기에게 유리한 경우의 합을 세었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystrengthcap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9584-prefix-repair-memodaystrengthcap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9584-prefix-repair-memodaystrengthcap-score.npz)
+
+### R9585 세기별 가능 이득과 손실의 검산
+
+실제 출처와 방향별로 묶어 독립적으로 재계산했다. 한 응답에서 두 세기 모두 내부만 맞히더라도 한 번만 센다. [관측된 답에서의 한계](../docs/learned-writer.md#세기를-다르게-고르면-가능성이-있나)를 참조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaystrengthcap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9585-prefix-repair-memodaystrengthcap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9585-prefix-repair-memodaystrengthcap-verify.npz)
