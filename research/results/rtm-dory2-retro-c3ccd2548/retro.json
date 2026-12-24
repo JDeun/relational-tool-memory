@@ -1,0 +1,1 @@
+{"benchmarkLengths":[16,64],"benchmarkSeed":979620,"dtypes":["fp64","fp32"],"modes":["skip","half","reverse","blank","restore"],"raw":"16ca36d74de5f2c9805f26b1d55a92d28a6a6f3050ca1fa65536b8eaac5500eb","registration":"c3ccd25480f27ed39fe47ee6e057a76bf105f9fd","seeds":[979601,979602,979603,979604,979605,979606,979607,979608],"shape":[2,12,3,2,4,8,8]}
