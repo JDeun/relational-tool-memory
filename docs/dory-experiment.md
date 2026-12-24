@@ -892,3 +892,59 @@ python "${d}_center.py" verify "$center" "$center_sha256" > "$center/check.json"
 - 위 13개를 GB10 CPU에서 같은 공통 구간 구현으로 비교한다. FP32, 1회 반복, GDP 묶음 크기 2, 스레드 6개다. 워밍업 1회 후 8개 입력씩 8배치에서 경로 순서를 난수 976602로 매번 섞는다. 준비와 쓰기를 포함한 경과 시간, 배치 중앙값과 범위, 95백분위수, 정답당 초, 전체와 추가 피크 RSS를 기록한다. 계수와 예측을 봉인하고 원격 반영을 확인한 뒤에만 채점한다.
 - 공통 상태 RTM이 기존 RTM보다 두 건 이상 더 맞히고 상충과 불변 각각에서 감소가 없어야 개선이다. 우위 후보가 되려면 단독, 여덟 개 직접 계산, 개별 정규화 RTM 및 명시적 차이 제거보다 각각 더 많이 맞히고 최고 직접 계산의 정답당 시간과 전체 피크 RSS의 1.05배 이내여야 한다. 최고 직접 경로는 정답 수가 많고 총시간이 짧고 경로 번호가 작은 순서다. 오류가 없었던 출처를 사용한 주 판정과 별도로, 이미 봉인한 검사 항목의 출처 선택에 따른 정정과 복원을 모든 모델 경로에서 재생한다.
 - 기존 두 질문 측정이 끝나고 GPU가 비어 있으면 R9752부터 우선한다. 다른 GPU 작업이 계속되는 동안에만 별도 CPU 측정을 시작한다. 본 실험의 경로나 채택 기준은 바꾸지 않는다.
+
+### 공통 상태 실측 재현 절차
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/298d86319065f31837b5f3eadc23e4e3c592baa4) · [한영 상황](../research/evaluations/rtm_repair_memodaydory_twostate_data.py) · [훈련과 입력 준비](../research/evaluations/rtm_repair_memodaydory_twostate_prepare.py) · [모델 내부 적용](../research/evaluations/rtm_repair_memodaydory_twostate_apply.py) · [측정](../research/evaluations/rtm_repair_memodaydory_twostate_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_twostate_score.py) · [검산](../research/evaluations/rtm_repair_memodaydory_twostate_check.py) · [입력](../research/results/rtm-dory2-cpu-twostate-298d86319/questions.npz) · [계수](../research/results/rtm-dory2-cpu-twostate-298d86319/weights.npz)
+
+맥에서 계수와 입력 원문을 준비했다. 계산 순서와 라이브러리에 따른 부동소수점 오차를 피하도록 실측은 고정한 계수를 쓴다. [합성 시험](../tests/test_repair_memodaydory_twostate.py)은 별도 난수를 사용해 문항 배정과 채점을 대조한다. [경로 시험](../tests/test_repair_memodaydory_twostate_apply.py)은 모든 경로에서 작은 참조 모델의 전체 계산과 공통 구간 계산을 비교한다.
+
+```sh
+export PYTHONPATH=.:tests:research/evaluations:research/runtime
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+tw=research/results/rtm-dory2-cpu-twostate-298d86319
+python -m unittest test_repair_memodaydory_twostate test_repair_memodaydory_twostate_apply
+work=$(mktemp -d)
+python "${d}_twostate_prepare.py" "$work"
+tar -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,twostate_apply,twostate_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+```
+
+| GB10 전송 자료 | SHA-256 |
+|---|---|
+| 질문과 보고서 `questions.npz` | `a191b5b7e5dcd5d782df8bcf9048f9d019fb4575c1232ba39f9e8cd4be4d9f83` |
+| 1회 반복 계수 `weights.npz` | `3e0dd2347dc4b6ad95c54501524f6ecc883c08fac5309c4b037f9fbc647b4fb4` |
+| 이 실행의 코드 묶음 `code.tgz` | `1ff83489510e00add2b13409756ad7fc126b7c49e45d8a06f18e1ecfb6ee99fb` |
+
+2026-12-24 17:30 KST에 GB10의 `twostate-298d86319`에 위 세 파일과 `files.sha256`을 준비하고 검증했다. 재현 시에는 새 폴더에 고정 입력과 코드 묶음을 놓고 해당 묶음의 해시로 검증 파일을 만든다. 압축을 풀고 빈 `out`을 만든다. 측정에 필요한 코드 13개에 시험 정답 생성기와 채점기는 들어 있지 않다.
+
+**이 시점에 실행 중인 측정은 앞선 두 질문 훈련뿐이다.** 그 측정이 끝나면 먼저 원본을 회수하고 연구 브랜치에 봉인한 뒤 주 판정과 검사 항목 재생을 검증한다. GPU가 비었으면 R9752를 우선한다. 다른 서버가 GPU를 사용 중이고 두 연구 잠금이 모두 풀린 경우 아래를 한 번 실행한다. 기존 출력을 덮어쓰지 않는다.
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/twostate-298d86319"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+test -s ../focus-4683bbc25/out/panel.npz
+test -s ../focus-4683bbc25/out/panel.json
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_twostate_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+프로세스 종료 및 잠금 해제, 워밍업 한 건과 `batch-*.npz` 104개를 확인한다. `out/twostate.json`과 `out/twostate.npz`를 위의 `$tw`에 회수하고 해시 및 등록 정보를 대조한다. 두 파일을 연구 브랜치에 함께 커밋하고 원격 반영을 확인한다. `tw_sha256`은 JSON 파일의 SHA-256이다. 주 판정 검증이 끝난 뒤 검사 항목의 복원도 검산한다.
+
+```sh
+python "${d}_twostate_score.py" score "$tw" "$tw_sha256" > "$tw/scores.json"
+python "${d}_twostate_score.py" verify "$tw" "$tw_sha256" > "$tw/check.json"
+s=research/results/rtm-dory2-sentinel-ce0b7ded4
+sc=734003c780adbfe284acd035cda0cbeee14ce8e6f3faac4517eb9ce078746c7f
+python "${d}_sentinelscore.py" score "$s" "$sc" "$tw" "$tw_sha256" > "$s/twostate-scores.json"
+python "${d}_sentinelscore.py" verify "$s" "$sc" "$tw" "$tw_sha256" > "$s/twostate-check.json"
+```

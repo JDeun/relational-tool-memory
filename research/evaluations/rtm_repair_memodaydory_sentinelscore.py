@@ -32,6 +32,13 @@ def endpoints(folder, digest):
             np.arange(2) == flip[j, 0, None],
             constant[j, None] == 0,
         )
+    elif (folder / "twostate.json").is_file():
+        from rtm_repair_memodaydory_twostate_apply import ARMS
+        from rtm_repair_memodaydory_twostate_score import report, targets
+
+        verified = report(folder, digest, True)
+        file = folder / "twostate.json"
+        yes, _, _ = targets()
     else:
         from rtm_repair_memodaydory_focuspanel import design
         from rtm_repair_memodaydory_focusrun import ARMS
@@ -184,7 +191,7 @@ def report(folder, digest, panel, panel_sha, verify):
     }
     if not verify:
         return summary
-    stem = "paired" if panel_sha == source.PAIRED else "focus"
+    stem = {7: "paired", 9: "focus", 13: "twostate"}[len(arms)]
     saved = json.loads((folder / f"{stem}-scores.json").read_text())
     if saved != summary:
         raise ValueError("Changed scorecard")
