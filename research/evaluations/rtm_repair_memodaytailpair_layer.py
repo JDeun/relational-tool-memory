@@ -69,3 +69,78 @@ def train(net, tok, bank, gemma):
         "lengths": np.array(lengths),
         "ns": np.array(ns),
     }
+
+
+def capture(net, tok, bank, gemma):
+    import rtm_repair_memodayfocusgem_train as gem
+    import rtm_repair_memodayfocuspair_train as qwen
+    from rtm_repair_memodayfocusgpu_measure import exclusive
+    from rtm_repair_memodaypacked_layer import GENERAL
+
+    block = net.model.language_model.layers[16]
+    from rtm_repair_memodaytwinnative_layer import controls
+
+    rng = np.random.default_rng(948701)
+    order = np.stack([rng.permutation(27) for _ in range(16)])
+    ns = np.empty((16, 9, 3, 3), np.int64)
+    h, shifted = [], []
+    neutral, unchanged = 0.0, 0.0
+    x, z, errors, lengths = [], [], [], []
+    for i, row in enumerate(order):
+        ids, positions = setup(tok, bank, i)
+        lengths.append([int(positions[1].sum()) + 32, ids.numel()])
+        error, a, b = controls(
+            net, block, gemma, ids, positions, gem if gemma else qwen
+        )
+        x.append(a.cpu().numpy())
+        z.append(b.cpu().numpy())
+        errors.append(error.cpu().numpy())
+        if i == 0:
+            for arm in (0, 1, 2):
+                terminal(net, block, gemma, ids, positions, arm, 3)
+        # Retain only paired means and the control endpoints after verifying all repeats.
+        captured = np.empty((9, 3, *a.shape), np.float32)
+        del a, b, error
+        for entry in row:
+            level, arm = divmod(int(entry), 3)
+            pair, ns[i, level, arm] = timed(
+                terminal, net, block, gemma, ids, positions, arm, level
+            )
+            captured[level, arm] = pair.cpu().numpy()
+            del pair
+        off = captured[0, 2]
+        unchanged = max(unchanged, float(np.max(np.abs(captured[:, 2] - off))))
+        neutral = max(neutral, float(np.max(np.abs(captured[4, :2] - off))))
+        h.append(off.copy())
+        shifted.append(captured[:, :2].mean(2))
+        del off, captured
+        if i % 4 == 3:
+            print("Contexts", i + 1, flush=True)
+            exclusive()
+    unbound = []
+    for text, _, _ in GENERAL:
+        ids = torch.tensor(
+            [tok(text, add_special_tokens=True).input_ids], device="cuda"
+        )
+        kwargs = {"input_ids": ids, "use_cache": False, "logits_to_keep": 1}
+        base = net(**kwargs).logits[0, -1]
+        with shift(block, gemma, None, 0, 8):
+            same = net(**kwargs).logits[0, -1]
+        unbound.append(
+            torch.stack([(base - same).abs().max(), base.argmax(), same.argmax()])
+            .cpu()
+            .numpy()
+        )
+    return {
+        "h": np.stack(h, axis=1).reshape(2, 64, 4, -1),
+        "shifted": np.stack(shifted, axis=2).swapaxes(0, 1).reshape(2, 9, 64, 4, -1),
+        "neutral": np.asarray(neutral),
+        "unchanged": np.asarray(unchanged),
+        "lengths": np.array(lengths),
+        "order": order,
+        "ns": ns,
+        "errors": np.stack(errors),
+        "unbound": np.stack(unbound),
+        "x": np.stack(x, axis=1).reshape(2, 64, 4, -1),
+        "z": np.stack(z, axis=1).reshape(2, 64, 4, -1),
+    }
