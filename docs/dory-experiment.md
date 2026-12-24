@@ -2232,6 +2232,8 @@ echo $! > lock.pid
 
 #### 3. 예측 원격 봉인 후 검산
 
+출처 간 차이를 이용한 [보조 예측의 원격 봉인과 검산 순서](#출처-간-차이에-따른-보조-시험의-재현-순서)를 아래 두 원본의 원격 확인과 첫 채점 사이에 적용한다.
+
 워밍업 한 건, 본 측정 96건, 프로세스 종료와 잠금 해제를 확인한다. GB10의 `out/pulse.json`과 `out/pulse.npz`를 로컬의 `$pp`에 함께 회수한다. 양쪽 SHA-256, 실행 등록과 표시 문장·계수·원본 해시를 대조하고 연구 브랜치에 통합 원본 두 개를 먼저 푸시한다. 원격 브랜치의 커밋을 확인한 뒤에만 진행한다.
 
 ```sh
@@ -2480,3 +2482,37 @@ python "${d}_envelope.py" "$bw" "$bw_sha256" > "$bw/envelope.json"
 - 각 경로에 원래 점수, 위 조건부 보정, 항상 공통 성분 제거, 조건이 거짓일 때만 (m, m)을 쓰고 참일 때 (d, −d)를 쓰는 대조, 조건이 참일 때만 차이의 부호를 반대로 쓰는 대조를 적용한다. 추가 관측이나 모델 호출은 없다. 입력이 두 개 준비되는 기존 비용은 사라지지 않는다.
 - 주 보조 비교는 경로 9의 조건부 보정과 원래 9다. 정답이 두 개 이상 늘고, 상충 쌍의 두 답을 모두 맞힌 수가 증가하고, 불변 정답 수가 줄지 않으며, 차이 반전 대조보다 더 맞히는지 본다. 단독과 세 직접 경로에 같은 보정을 적용했을 때보다 높은지는 분리한다. 다른 경로에 이득이 나더라도 주 후보를 바꾸지 않는다. 보정한 정답 수에 물리 시험 시간을 그대로 붙여 정답당 비용을 주장하지 않는다.
 - 물리 시험 두 원본의 원격 봉인 확인 후, 정답을 열기 전에 추가 계산한 점수도 별도 원격 봉인하고 확인한다. 물리 시험의 score, verify, detail 검산을 마친 뒤에 보조 결과를 채점한다. 정답률·수정·손상과 출처 간 점수 차이가 두 답을 구분할 수 있는지를 확인한다.
+
+### 출처 간 차이에 따른 보조 시험의 재현 순서
+
+[보조 분석 등록](https://github.com/JDeun/relational-tool-memory/commit/b14204f66381378e6e3462b240cb0ad7157b17d4) · [변환과 집계](../research/evaluations/rtm_repair_memodaydory_pairbias.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_pairbiascheck.py)
+
+[반복층 기억 보존 실측의 3단계](#반복층-기억-보존-12개-경로의-재현-순서)에서 `pulse.json`과 `pulse.npz`의 원격 반영을 확인한 뒤, 아직 정답을 열지 않은 상태에서 아래 보조 예측을 별도로 만든다. 이 계산은 물리 경로에 손대지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_pairbias test_repair_memodaydory_pairbiascheck
+pp=research/results/rtm-dory2-cpu-pulse-b6ba31145
+pulse_sha256=$(shasum -a 256 "$pp/pulse.json" | cut -d " " -f 1)
+pb=research/results/rtm-dory2-pairbias-b14204f66
+mkdir "$pb"
+python ${d}_pairbias.py freeze "$pp" "$pulse_sha256" "$pb"
+shasum -a 256 "$pb/pairbias.json" "$pb/pairbias.npz"
+```
+
+`pairbias.json`과 `pairbias.npz` 두 파일도 연구 브랜치에 푸시하고 커밋이 원격 브랜치에 반영됐는지 확인한다. 물리 시험의 기존 세 명령을 이 시점에 한 번 실행하고 마지막에 보조 검산을 붙인다.
+
+```sh
+pp=research/results/rtm-dory2-cpu-pulse-b6ba31145
+pulse_sha256=$(shasum -a 256 "$pp/pulse.json" | cut -d " " -f 1)
+python ${d}_pulse_score.py score "$pp" "$pulse_sha256" > "$pp/scores.json"
+python ${d}_pulse_score.py verify "$pp" "$pulse_sha256" > "$pp/check.json"
+python ${d}_pulse_score.py detail "$pp" "$pulse_sha256" > "$pp/detail.json"
+pb=research/results/rtm-dory2-pairbias-b14204f66
+pb_sha256=$(shasum -a 256 "$pb/pairbias.json" | cut -d " " -f 1)
+python ${d}_pairbias.py verify "$pp" "$pulse_sha256" "$pb" "$pb_sha256" > "$pb/check.json"
+```
+
+현재 준비 기록에는 인위적인 점수로 변환·동률·변조 검출을 확인한 결과만 있다. 이 보조 분석은 쌍으로 준비된 점수에 의존하므로 단일 요청의 추론 개선을 직접 보여 주지 않는다.
