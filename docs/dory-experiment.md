@@ -1282,3 +1282,26 @@ python "${d}_swap.py" "$mf" "$mistake_sha256" > "$mf/swap.json"
 - 두 행의 내적을 각각 U, R, Q라 할 때 기준 커널은 1 + U + R, 후보는 1 + U + R(1 + Q)/2, 제거 대조는 1 + U다. 제거 대조도 처음부터 다시 학습한다. 후보는 r과 q ⊗ r에 각각 1/√2를 곱해 이어 붙인 특징과 같다. 두 부분의 제곱 노름 합이 1이므로 기준과 같은 크기다. Q가 1, 0, −1일 때 R의 계수는 각각 1, 1/2, 0이다. 출처 순서에 대한 반대칭을 유지한다. 3072²차원 배열을 만들지 않고 내적만 계산한다.
 - 직접 X, 직접 Z, 반복 전 RTM 세 경로에서 각 특징을 같은 제곱 힌지 손실로 학습한다. RTM은 훈련 기울기 상위 네 방향과 5% 이동 상한을 쓰고 보류한 행의 기울기로 1차 근사한다. 직접 계산과 내부 쓰기의 커널은 각 경로의 동일한 입력 단계에서 구성한다. 작은 명시적 바깥곱과의 수치 일치, 출처 교환, 학습과 보류의 분리, 정상 조건, 별도 구현으로 보류 점수를 검산한다.
 - 원래 훈련 자료의 정답은 이미 사용한 자료다. 이 단계의 보류 예측과 이동량을 따로 원격에 고정한 뒤 집계한다. 후보 RTM이 기준 RTM보다 정답이 두 건 이상 늘고 상충과 불변 각각에서 감소가 없으며 제거 대조보다 더 맞히고 평균 부족분 제곱이 기준 이하이면 후속 실측을 고려한다. 단독과 여섯 직접 경로를 각각 넘는지도 기록한다. 정확도와 상충 쌍의 양쪽 정답, 단독의 정답을 잃거나 오류를 고친 수, 잘린 이동 수를 함께 공개한다. 훈련 내부의 근사 결과로 모델 속도나 실측 우위를 주장하지 않는다.
+
+### 질문과 관계의 결합을 검산하는 순서
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/dd653cef37ab5e75f347a1f0133222099fb76050) · [훈련 및 집계](../research/evaluations/rtm_repair_memodaydory_cross.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_crosscheck.py) · [합성 시험](../tests/test_repair_memodaydory_cross.py)
+
+기준, 결합, 제거의 순서로 기록한다. 훈련 행 i와 j의 특징 내적을 Kᵢⱼ, 정답의 부호를 yᵢ, 단독 점수를 bᵢ라고 한다. gᵢ는 훈련 기울기 상위 네 방향으로 투영한 점수 기울기이며 직접 계산에서는 1이다. 정규화 강도 λ는 훈련 행에서 g의 제곱 노름 평균의 1/10이다. 대각선에 λ를 더한 행렬 Hᵢⱼ = Kᵢⱼ yᵢ yⱼ ⟨gᵢ,gⱼ⟩ + λδᵢⱼ는 양의 정부호다. 두 내적의 곱은 바깥곱의 내적이고 λ가 양수이기 때문이다. 따라서 α ≥ 0 위에서 ½αᵀHα − Σᵢ(2 − yᵢbᵢ)αᵢ의 최솟값을 주는 해는 유일하다. 이동 상한을 적용하기 전 훈련 행의 양의 부족분이 λα와 일치하는지도 확인한다.
+
+합성 시험에서 작은 바깥곱을 명시적으로 만들었을 때와 커널이 일치했고, 상황 하나의 보류 정답을 전부 뒤집어도 해당 상황의 예측은 변하지 않았다. 별도 검산은 특잇값 분해와 비음수 영역으로 투영하는 반복법을 사용한다. 학습 결과와 근사 계산은 배정밀도다. 실제 모델의 단정밀도 쓰기와 동일한 값으로 가정하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+python -m unittest test_repair_memodaydory_cross
+# 오류 교정 훈련과 물리 시험용 계수를 원격에 고정한 뒤 새 출력 경로에서 실행한다.
+train_sha256=$(shasum -a 256 "$mf/train.json" | cut -d " " -f 1)
+python "${d}_cross.py" freeze "$mf" "$train_sha256"
+# cross.json과 cross.npz의 원격 봉인을 확인한 뒤에만 실행한다.
+cross_sha256=$(shasum -a 256 "$mf/cross.json" | cut -d " " -f 1)
+python "${d}_cross.py" score "$mf" "$train_sha256" "$cross_sha256" > "$mf/cross-scores.json"
+python "${d}_cross.py" verify "$mf" "$train_sha256" "$cross_sha256" > "$mf/cross-check.json"
+```
