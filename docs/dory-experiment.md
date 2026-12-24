@@ -8,6 +8,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [지목 본문 분리 24개 경로](#지목한-본문을-분리하는-24개-경로의-재현-순서) | 같은 질문에서 각각 지목한 본문만 읽도록 했다. 분리 단독, 직접 계산, 내부 RTM에 같은 처리를 적용해 분리 자체와 내부 쓰기의 효과를 구분한다. |
 | [중간 부호 조절 20개 경로](#두-지목의-중간-판독-부호를-사용한-20개-경로의-결과) | 단독 53/64, 주 후보 51, 최고 직접 57이었다. [상충 두 건을 잃었고](#상충에서-잃은-두-답) [정답당 시간이 12.41% 길었다](#비용과-실행-순서의-영향). |
 | [두 상태 비교 16개 경로](#같은-질문의-두-상태를-비교한-16개-경로의-결과) | 단독 51/64, 주 후보 50, 제약 RTM과 직접 최고 52였다. 주 후보의 답은 모두 [점수 차이 증폭으로 재현 가능한 범위](#증폭만으로-재현할-수-있었던-답)에 있었다. |
 | [마지막 질의 14개 경로](#마지막-질의-14개-경로의-실측-결과) | 단독과 새 후보는 같은 53/64, 기존 RTM 56, 직접 최고 57이었다. [출처 지목의 효과](#지목-문장과-본문-개입을-분리한-결과)와 [기존 릿지 RTM의 192개 고정 비교](#세-묶음에서-반복한-고정-대조)를 확인했다. |
@@ -3451,3 +3452,102 @@ PY
 - **분리 경로의 유일한 주 후보 8**은 10과 같은 초기 제약 RTM과 42번 층 양의 증폭을 쓴다. 두 상태 반차를 두 노름 중 작은 값의 5%로 제한하고 $g=|m_A-m_B|/(|m_A-m_B|+\ln 3)$를 곱해 한쪽에 더하고 다른 쪽에서 뺀다. 초기 쓰기의 한도는 별도로 유지한다. 9는 초기 쓰기 제거, 11은 방향 반전, 12는 같은 벡터를 마지막 정규화 직전에만 합산한다. 14는 분리 단독, 15는 분리 초기 RTM, 16은 15의 최종 점수 반차에 8과 같은 $g$를 곱해 최종 점수만 조정한다. 17·19·20은 분리 직접 X·Z·제약 X다. 21·22는 14·19의 최종 점수로 증폭률을 정해 최종 점수를 보정한다. 23은 분리한 상태에서 7의 부호 조절을 쓴다.
 - 8은 7보다 정답 두 건 이상 늘고 상충과 불변 각각 감소가 없어야 한다. 0 및 직접 1·2·3·5·13·14·17·18·19·20·21·22, 기존 내부 4·6·10, 분리 대조 9·11·12·15·16·23을 각각 이겨야 한다. 직접 대조 중 정답 수 내림차순, 총시간과 번호 오름차순으로 고른 경로 대비 정답당 시간과 전체 피크 RSS는 각 105% 이내여야 한다. 다른 후보로 대체하지 않는다.
 - 질문과 본문 토큰을 독립 인코딩과 대조한다. 원래 길이와 분리 후 길이, 7∼12·16·23의 중간 점수, 계수, 쓰기 한도와 벡터를 저장한다. 8·11·12·16의 동일한 중간 상태 판독, 변화 방향과 동일성, 23과의 배율, 직접 보정을 FP32 상대 오차 $10^{-5}$, 절대 오차 $10^{-6}$ 안에서 검산한다. 시간 분포, 최대·추가 RSS, 정정과 철회 후 선택과 예측 복원을 확인한다. 입력과 구현 원격 고정 후 워밍업 한 건과 본 측정 192건이 끝나면 원본을 먼저 원격에 봉인하고 확인한 뒤 채점한다.
+
+### 지목한 본문을 분리하는 24개 경로의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/0024e98d99b57d855415b4a9b96afd224099cebf) · [문장과 구현 고정](https://github.com/JDeun/relational-tool-memory/commit/68f4a5b09f536bb197ea5cc84933b1d8460a09d5) · [문항](../research/evaluations/rtm_repair_memodaydory_isolate_cases.py) · [본문 선택](../research/evaluations/rtm_repair_memodaydory_isolate_tokens.py) · [내부 개입](../research/evaluations/rtm_repair_memodaydory_isolate_model.py) · [실행기](../research/evaluations/rtm_repair_memodaydory_isolate_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_isolate_score.py) · [검산](../research/evaluations/rtm_repair_memodaydory_isolate_check.py)
+
+2026-12-25 01:53:35 KST에 GB10에서 한 번 시작했다. 앞선 160건의 종료와 원격 봉인, 주 판정과 두 보조 검산을 마쳤다. 기존 서버가 GPU를 사용하고 있었으며 연구 잠금 두 개는 비어 있었다. 분리한 64개 토큰열을 독립 토큰화와 대조하고 두 계수의 사전 검사를 마친 뒤 CPU로만 실행했다. GPU 훈련은 계속 보류했다.
+
+합성 모델의 단일 보고서 처리 11가지를 공유 없는 계산과 FP32·FP64로 비교했다. 같은 접두부, 본문 길이가 다를 때의 위치, 지목 순서 교환, 다른 질문의 입력을 바꿨을 때 같은 쌍의 출력 보존, 초기 쓰기·역방향·최종 벡터·직접 계산, 예외 뒤 상태 해제도 검사했다. 로컬 회귀 검사 544건과 R9749∼R9751을 확인했다. 아직 새 4B 경로를 채점하지 않았다.
+
+#### 1. 입력 준비
+
+문장 96개는 지난 아홉 묶음에 쓴 864개 문장과 겹치지 않는다. API, MCP, 라이브러리, 프레임워크에 관한 한영 보고서는 가상이다. 모델은 24개 경로에서 한 번에 한 배치만 실행한다. 모든 시간에는 한 질문에 대한 두 지목의 계산이 포함된다. 단일 지목 요청의 지연으로 해석하지 않는다.
+
+| 입력 | SHA-256 |
+|---|---|
+| [questions.npz](../research/results/rtm-dory2-cpu-isolate-0024e98d9/questions.npz) | `d325e0e2767939f66c5a7ca576e20428da2778758c19f538820a2efcd0a29990` |
+| [weights.npz](../research/results/rtm-dory2-cpu-mistake-db514a2a1/weights.npz) | `cf66916ca18f64298945f37ba0417218bdae93ba27481b6a1f8a4ad677e4d227` |
+| [frozen.npz](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/frozen.npz) | `ea39483685d58c90d963d3bad7c314a4a46c26e4fb4702d6b6d3f994f1d71c31` |
+| code.tgz | `6c01cf151daa4c8507d868e5b479d8a13594bef3c4fdd0af793e89cd0d82c52e` |
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_isolate_{cases,tokens,model,run,check,score}
+temp=$(mktemp -d)
+python ${dy}_isolate_prepare.py "$temp"
+rr=research/results/rtm-dory2-cpu-isolate-0024e98d9
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+cmp "$temp/questions.npz" "$rr/questions.npz"
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$rr/questions.npz" "$mf/weights.npz" "$bw/frozen.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,isolate_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz weights.npz frozen.npz > files.sha256)
+```
+
+코드 압축 파일은 다시 만들 때 파일 시각에 따라 해시가 달라질 수 있다. GB10의 새 폴더에 코드 묶음, 질문, 해시 목록을 옮겼고 기존 계수 두 건은 서버에서 복사했다. 문항 배정이나 채점 코드는 실측에 쓰지 않는다.
+
+#### 2. 비어 있는 실행 폴더에서만 진행
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/isolate-0024e98d9"
+test ! -e out
+cp ../agree-3f9fbb85e/weights.npz ../agree-3f9fbb85e/frozen.npz .
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" "$PYTHONPATH/rtm_repair_memodaydory_isolate_run.py" "$PWD/../checkpoint" "$PWD/out" --preflight
+test -z "$(ls -A out)"
+echo token-marks-verified
+date
+nvidia-smi --query-compute-apps=pid,name --format=csv
+nvidia-smi --query-gpu=utilization.gpu --format=csv
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/isolate-0024e98d9"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../agree-3f9fbb85e
+test -s "$prior/out/agree.json"
+test -s "$prior/out/agree.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 160
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+test ! -e lock.pid; test ! -e compute.log
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_isolate_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+#### 3. 원본을 원격에 봉인한 뒤 검산
+
+워밍업 한 건, 본 측정 192건과 통합 원본, 잠금 해제 및 프로세스 종료를 확인한다. GB10의 `out/isolate.json`과 `out/isolate.npz`를 로컬 `$cc`에 회수한다. 양쪽에서 해시와 실행 정보, 등록 번호, 고정 입력과 체크포인트를 확인한다. **두 파일을 먼저 원격 연구 브랜치에 커밋·푸시해 확인한 뒤에만** 다음 명령을 순서대로 실행한다. 직전 묶음의 보조 진단은 이번 연구에 사용하지 않는다.
+
+```sh
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-isolate-0024e98d9
+isolate_sha256=$(shasum -a 256 "$cc/isolate.json" | cut -d " " -f 1)
+python ${dy}_isolate_score.py score "$cc" "$isolate_sha256" > "$cc/scores.json"
+python ${dy}_isolate_score.py verify "$cc" "$isolate_sha256" > "$cc/check.json"
+python ${dy}_isolate_score.py detail "$cc" "$isolate_sha256" > "$cc/detail.json"
+```
+
+시간과 최대 상주 메모리는 직전 경로와 같은 범위에서 기록한다. 공통 입력 준비, 모델을 처음 불러오는 시간, 자식 프로세스 생성, 파일 저장은 제외한다. 분리 경로가 실제로 본문을 선택해 토큰을 옮기고 위치를 갱신하는 시간과 모델 내부에서 두 점수를 판독하고 개입 및 진단값을 계산하는 시간은 포함한다. 이때 유효 토큰 합의 감소가 실제 시간이나 전체 RSS의 같은 비율 감소를 뜻하지 않는다.
