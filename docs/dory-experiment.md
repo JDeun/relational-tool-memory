@@ -8,6 +8,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [수치 비교식을 덧붙인 28개 경로](#수치-비교식을-덧붙인-28개-경로의-재현-순서) | [등록한 비교](#추가-등록--수치-질문에-계산하지-않은-비교식-덧붙이기)에서 같은 식을 직접 계산과 내부 RTM 모두에 주고 13개 경로의 전후를 비교한다. 정답을 계산하지 않고 식을 만드는 비용까지 잰다. |
 | [같은 측정값을 비교한 20개 경로](#같은-측정값에서-내부-상태를-좁힌-20개-경로의-결과) | 원문 단독 45/64, 주 후보 50, 최고 직접 51이었다. [14개 오답이 모두 수치 질문](#이미-일치한-오답과-수치-비교)에 있었고 [주 후보의 답을 최종 평균으로 재현](#최종-판독으로-재현한-답과-다음-실험의-기준)했다. |
 | [질문 단위 환산 22개 경로](#질문-단위-환산을-비교한-22개-경로의-결과) | 원문 단독 45/64, 환산 단독 48, 최고 직접 52, 환산 지연 RTM 53이었다. [즉시 쓰기와 같은 답](#환산-효과와-두-쓰기의-기여)이었고 [정답당 시간](#환산에서의-처리-비용과-정정-후-복원)은 최고 직접보다 4.09% 짧았다. |
 | [마지막 층 직전 쓰기 30개 경로](#즉시-쓰기와-지연-쓰기를-비교한-30개-경로의-결과) | 단독 52/64, 분리 단독 58, 지연 RTM과 최고 직접은 같은 60개를 맞혔다. [한국어 오답](#네-오답이-모두-한국어-긍정인-이유를-좁히기)과 [부호 및 자원 민감도](#최종-보정-진단과-자원-민감도-결과)를 확인했다. |
@@ -4768,3 +4769,122 @@ PY
 - **주 후보 21**은 직전 12와 동일한 초기 RTM 및 42번 층 개입을 쓴다. 두 보고서가 같은 수치를 제시하면 두 끝점을 좁힌다. 나머지에서는 기존 점수 차이에 따라 두 끝점 사이를 넓힌다. 8과 21 사이에서 바꾸는 것은 수치 질문의 표현뿐이다. 동일한 식을 15의 분리 단독, 18·19·20·25·26·27의 직접 대조와 모든 내부 대조에도 제공한다.
 - 21이 8보다 두 건 이상 개선되고 상충·불변 모두 감소가 없어야 한다. 0, 직접 대조 1·2·5·6·7·12·13·14·15·18·19·20·25·26·27, 기존 내부 3·4·9·10·11, 식을 추가한 내부 16·17·22·23·24를 각각 엄격히 앞서야 한다. 최고 직접은 정답 수 내림차순, 총시간 및 번호 오름차순으로 정한다. 정답당 시간과 전체 피크 RSS는 최고 직접의 105% 이내여야 한다.
 - 한글·영어별 수치 비교, 같은 수치·다른 수치·비수치, 긍정·부정에서 고친 답과 잃은 답, 같은 값에서 갈린 답을 점검한다. 독립적인 토큰 재구성과 비수치 입력 보존을 검사한다. 계산 비용에는 식을 구성하고 토큰을 갱신하는 시간도 포함한다. 정정·철회·예측 복원을 검산한다. 구현과 입력의 원격 고정 후 워밍업 1건과 본 측정 224건을 한 번 실행한다. 원본 두 파일을 먼저 원격에 봉인해 확인한 후에만 채점·독립 검산·상세 검산을 진행한다.
+
+### 수치 비교식을 덧붙인 28개 경로의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ac13cb28d84204ec479cdf35321ac8d6336c175d) · [문장과 구현 고정](https://github.com/JDeun/relational-tool-memory/commit/c176e877adf5272087ce4b5b67fd6431edec1a8e) · [문항](../research/evaluations/rtm_repair_memodaydory_formula_cases.py) · [단위 환산](../research/evaluations/rtm_repair_memodaydory_unit_tokens.py) · [본문 선택](../research/evaluations/rtm_repair_memodaydory_isolate_tokens.py) · [비교식 추가](../research/evaluations/rtm_repair_memodaydory_formula_tokens.py) · [내부 개입](../research/evaluations/rtm_repair_memodaydory_equal_model.py) · [실행기](../research/evaluations/rtm_repair_memodaydory_formula_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_formula_score.py) · [검산](../research/evaluations/rtm_repair_memodaydory_formula_check.py)
+
+2026-12-25 07:43:47 KST에 GB10에서 한 번 시작했다. 앞선 160건의 원본 봉인, 채점, 검산, 최종 점수 결합 분석을 마쳤다. 외부 서버가 GPU를 쓰고 연구 잠금 두 개는 비어 있어 CPU로 실행했다. 코드, 질문, 계수, 체크포인트를 대조하고 비교식까지 포함한 토큰열과 지목 위치를 별도로 재구성해 확인했다.
+
+실행 전 입력 점검 중 직전 묶음에서 가져온 일치 쌍 수 검사에 오류가 있었다. 이번 배정에서 수치가 같은 경우는 8쌍으로 예상했으나 실제로는 **4쌍**이었다. 서로 다른 수치가 12쌍, 비수치가 16쌍이다. 해당 검사를 바로잡고 사전 등록한 배정, 실행 순서, 경로, 채택 기준을 유지했다. 같은 수치에 대한 판단은 지목을 양쪽으로 바꾼 8행에 한정한다.
+
+로컬에서 합성 점수로 두 묶음의 42번 층 개입 방향, 최종 평균, 제약 X 보정, 비수치 토큰 보존과 정정·철회 후 복원을 확인했다. 모의 실행에서 워밍업과 224회의 기록 순서, 진단 배열과 상태를 점검했다. 테스트 734개와 R9749∼R9751을 통과했다. 새 4B 실측의 정답과 예측은 열지 않았다.
+
+#### 1. 입력 준비
+
+문장 96개는 지난 열세 묶음에 쓴 1,248개 문장과 겹치지 않는다. API, MCP, 라이브러리, 프레임워크에 관한 한영 보고서는 가상이다. 모델은 28개 경로에서 한 번에 한 배치만 실행한다. 모든 시간에는 한 질문에 대한 두 지목의 계산이 포함된다. 단일 지목 요청의 지연으로 해석하지 않는다.
+
+| 입력 | SHA-256 |
+|---|---|
+| [questions.npz](../research/results/rtm-dory2-cpu-formula-ac13cb28d/questions.npz) | `72c89e3e1a76411e0b2473c5bd616e66dbf7b0dc8f8a2b376669aa7f2899c3cd` |
+| [weights.npz](../research/results/rtm-dory2-cpu-mistake-db514a2a1/weights.npz) | `cf66916ca18f64298945f37ba0417218bdae93ba27481b6a1f8a4ad677e4d227` |
+| [frozen.npz](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/frozen.npz) | `ea39483685d58c90d963d3bad7c314a4a46c26e4fb4702d6b6d3f994f1d71c31` |
+| code.tgz | `5933931fc9cfd0c9bce1bfbf8598173952ea70d9e95e572942709a7f10b85b1b` |
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_formula_{cases,tokens,run,check,score}
+temp=$(mktemp -d)
+python ${dy}_formula_prepare.py "$temp"
+rr=research/results/rtm-dory2-cpu-formula-ac13cb28d
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+cmp "$temp/questions.npz" "$rr/questions.npz"
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$rr/questions.npz" "$mf/weights.npz" "$bw/frozen.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,holdback_model,unit_tokens,unit_run,equal_model,equal_run,formula_tokens,formula_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz weights.npz frozen.npz > files.sha256)
+```
+
+코드 압축 파일은 다시 만들 때 파일 시각에 따라 해시가 달라질 수 있다. GB10의 새 폴더에 코드 묶음, 질문, 해시 목록을 옮겼고 기존 계수 두 건은 서버에서 복사했다. 문항 배정과 채점 코드는 실측에 쓰지 않는다. 일치 여부를 사용하는 경로에서는 두 보고서의 수치 표기를 읽어 같은지 확인한다. 식을 구성할 때 질문의 기준값과 보고서의 관측값 중 어느 쪽이 더 큰지 계산하지 않는다.
+
+#### 2. 비어 있는 실행 폴더에서만 진행
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/formula-ac13cb28d"
+test ! -e out
+cp ../equal-d20d20496/weights.npz ../equal-d20d20496/frozen.npz .
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" "$PYTHONPATH/rtm_repair_memodaydory_formula_run.py" "$PWD/../checkpoint" "$PWD/out" --preflight
+test -z "$(ls -A out)"
+echo token-marks-verified
+date
+nvidia-smi --query-compute-apps=pid,name --format=csv
+nvidia-smi --query-gpu=utilization.gpu --format=csv
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/formula-ac13cb28d"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../equal-d20d20496
+test -s "$prior/out/equal.json"
+test -s "$prior/out/equal.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 160
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+test ! -e lock.pid; test ! -e compute.log
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_formula_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+#### 3. 원본을 원격에 봉인한 뒤 검산
+
+워밍업 한 건, 본 측정 224건과 통합 원본, 잠금 해제 및 프로세스 종료를 확인한다. GB10의 `out/formula.json`과 `out/formula.npz`를 로컬 `$cc`에 회수한다. 양쪽에서 해시와 실행 정보, 등록 번호, 고정 입력과 체크포인트를 확인한다. **두 파일을 먼저 원격 연구 브랜치에 커밋·푸시해 확인한 뒤에만** 다음 명령을 순서대로 실행한다. 두 묶음의 42번 층 원래 상태와 개입 방향, 13개 대응 경로의 답 변화, 식을 더한 경우의 토큰 증가, 일치 쌍에서 최종 점수 평균을 확인한다. 21과 8을 먼저 비교하고 21과 최고 직접 계산의 차이를 별도로 확인한다. 직전 실측의 보조 검산은 이번 원본에 적용하지 않는다.
+
+```sh
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-formula-ac13cb28d
+formula_sha256=$(shasum -a 256 "$cc/formula.json" | cut -d " " -f 1)
+python ${dy}_formula_score.py score "$cc" "$formula_sha256" > "$cc/scores.json"
+python ${dy}_formula_score.py verify "$cc" "$formula_sha256" > "$cc/check.json"
+python ${dy}_formula_score.py detail "$cc" "$formula_sha256" > "$cc/detail.json"
+```
+
+시간과 최대 상주 메모리는 직전 경로와 같은 범위에서 기록한다. 공통 입력 준비, 모델을 처음 불러오는 시간, 자식 프로세스 생성, 파일 저장은 제외한다. 환산 경로는 질문 변환과 재인코딩을 포함하고 8∼14와 21∼27은 두 측정값의 일치 판정을 다시 수행하는 시간도 포함한다. 15∼27은 비교식을 조립하고 토큰을 갱신하는 비용도 잰다. 분리 경로가 실제로 본문을 선택해 토큰을 옮기고 위치를 갱신하는 시간과 모델 내부에서 두 점수를 판독하고 개입 및 진단값을 계산하는 시간은 포함한다. 이때 유효 토큰 합의 감소가 실제 시간이나 전체 RSS의 같은 비율 감소를 뜻하지 않는다.
+
+다음은 합성 점수로 28개 경로의 상세 검산과 복원 절차를 확인한 명령이다. 측정 중인 모델의 점수나 정답은 사용하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python - <<'PY'
+from test_repair_memodaydory_formula_score import example
+from rtm_repair_memodaydory_formula_score import detail,evaluate,diagnostics,io
+import numpy as np
+raw,(yes,c,e,order)=example()
+print('synthetic direction error',[v['maxDirectionError'] for v in diagnostics(raw)['blocks']])
+summary=evaluate(raw,yes,c,e)
+layout=np.arange(32).reshape(8,4)
+d=detail(raw,yes,layout,summary,io.ROOT/'rtm-dory2-sentinel-ce0b7ded4')
+assert d['crossing']['reproduced'] and d['crossing']['restored'] and d['replay']['restored'] and d['crossing']['arms']==28
+print('synthetic detail and replay ok')
+PY
+```
