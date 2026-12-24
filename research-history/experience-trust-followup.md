@@ -68323,3 +68323,63 @@ R9524와 R9538의 두 판별기에서 모두 내부와 직접 z의 답이 같았
 - R9547은 R9518과 R9540 두 문항에서 아홉 신뢰도별로 기억을 항상 허용했을 때 17층 내부와 직접 z의 응답 부호를 채점 전에 고정한다. R9523과 동일한 판독, 각자 변화가 0 또는 중립이면 공통 x 평균으로 돌아간다. 판별을 끄면 두 방법은 동일한 x 평균을 쓴다. 양쪽에 같은 판별과 신뢰도를 준다.
 - R9548은 양쪽을 모두 허용했을 때 내부만 맞힌 건수 W와 직접만 맞힌 건수 L을 센다. 허용하면 정답 수 차이가 +1, 0, −1 중 하나이고 차단하면 0이다. 정답까지 아는 판별기가 매번 두 방법을 같이 켜거나 끌 때 가능한 차이는 합계로 −L에서 W까지다. 독립 오염과 공유 오염을 나눠 동적 계획의 오염 직후 단계에서 이력 512개와 두 환경을 합산하고 1,024로 나눈다. R9549는 각 신뢰도의 불일치와 그중 정답 수를 재검산한다.
 - 두 문항 묶음과 두 모델 모두 독립 오염에서 W가 8,192 미만일 것으로 예상한다. 그 경우 이 고정된 조건에서 공통 이진 판별을 바꾸는 것만으로 +8건에 도달할 수 없다. 신뢰도를 바꾸거나 다른 판독기, 다른 내부 쓰기, 서로 다른 판별을 쓰는 방법에는 적용하지 않는다. 이전 문항은 결과를 보고 세운 진단이며 새 문항을 따로 보고한다.
+
+### R9540 표현이 달라진 기록관과 정원 질문
+
+두 언어에서 서로 다른 질문을 같은 보고에 연결했다. 이전 두 묶음과 첫 문항·훈련 묶음에서 같은 질문이나 보고가 없음을 확인했다. 문장 단서도 그대로 적용했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywordshift_data.py) · [실험 정보](../research/results/rtm-autoresearch-9540-prefix-repair-memodaywordshift-data.json) · [원본 배열](../research/results/rtm-autoresearch-9540-prefix-repair-memodaywordshift-data.npz)
+
+### R9541 추가 이력과 오류가 있는 캐시
+
+시드 954101로 이력 512개를 생성했다. 동적 계획과 네 대조에서 실제 SQL 요청 327,680건을 수집했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywordshift_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9541-prefix-repair-memodaywordshift-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9541-prefix-repair-memodaywordshift-measure.npz)
+
+### R9542 Qwen에서 양 끝 신뢰도의 반응
+
+재학습 없이 17층 양 끝과 아홉 이동 상태, 최종층 출력, 무관한 입력의 변동과 중립 조건을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywordshift_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9542-prefix-repair-memodaywordshift-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9542-prefix-repair-memodaywordshift-qwen.npz)
+
+### R9543 Gemma에서 양 끝 신뢰도의 반응
+
+같은 질문과 신뢰도를 순서대로 실행했다. 새 문항의 처리 속도는 측정하지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywordshift_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9543-prefix-repair-memodaywordshift-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9543-prefix-repair-memodaywordshift-gemma.npz)
+
+### R9544 내부 반응과 문장 단서의 선택 봉인
+
+양 끝에서 긍정과 부정이 달라지는지를 17층 내부와 직접 계산에서 각각 비교했다. 문장 단서와 기존 판별기를 포함한 열 방식의 답을 채점 전에 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywordshift_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9544-prefix-repair-memodaywordshift-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9544-prefix-repair-memodaywordshift-policy.npz)
+
+### R9545 바꿔 말한 질문의 판별과 정답
+
+원래 판별과 문장 단서가 있는 두 내부 대조를 모두 앞서는지와 직접 계산 대비 결과를 구분했다. [결과와 한계](../docs/early-gate.md#표현이-달라진-질문)를 참조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywordshift_score.py) · [실험 정보](../research/results/rtm-autoresearch-9545-prefix-repair-memodaywordshift-score.json) · [원본 배열](../research/results/rtm-autoresearch-9545-prefix-repair-memodaywordshift-score.npz)
+
+### R9546 반응과 판별 검산
+
+양 끝 판독과 보고의 사실, 이력 생성, SQL 응답, 정정·철회 복원과 채택 조건을 다시 계산했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaywordshift_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9546-prefix-repair-memodaywordshift-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9546-prefix-repair-memodaywordshift-verify.npz)
+
+### R9547 공통 이진 판별의 한계 시험
+
+신뢰도와 질문별로 양쪽 모두 기억을 쓸 때의 답을 고정했다. 사용하지 않을 때는 양쪽 모두 x 평균으로 일치한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybinarycap_paths.py) · [실험 정보](../research/results/rtm-autoresearch-9547-prefix-repair-memodaybinarycap-paths.json) · [원본 배열](../research/results/rtm-autoresearch-9547-prefix-repair-memodaybinarycap-paths.npz)
+
+### R9548 정답을 아는 판별기의 최대 이득
+
+내부만 맞힌 경우와 직접 z만 맞힌 경우를 신뢰도·상황·실제 출처별 도수로 집계했다. 모든 경우에서 허용 또는 차단을 결정할 수 있다고 가정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybinarycap_score.py) · [실험 정보](../research/results/rtm-autoresearch-9548-prefix-repair-memodaybinarycap-score.json) · [원본 배열](../research/results/rtm-autoresearch-9548-prefix-repair-memodaybinarycap-score.npz)
+
+### R9549 각 응답에 대한 상한 검산
+
+두 문항 묶음 모두에서 신뢰도를 다시 구하고 개별 응답을 열거해 최대 이득과 최대 손실을 확인했다. [이진 판별 상한](../docs/early-gate.md#공통-이진-판별의-한계)을 참조한다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaybinarycap_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9549-prefix-repair-memodaybinarycap-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9549-prefix-repair-memodaybinarycap-verify.npz)
