@@ -2095,3 +2095,20 @@ python research/evaluations/rtm_repair_memodaydory_overlap.py "$mf" 73a8f62f74c3
 ### 쓰기 한도 훈련의 17개 경로 시작
 
 2026-12-24 20:19 KST에 기존 오류 교정 시험의 종료·원격 봉인·채점과 독립 검산을 마쳤다. GPU는 기존 서버에서 사용 중이었고 두 연구 잠금은 해제됐다. [기존에 고정한 17개 경로](#17개-경로의-재현-순서)의 입력과 계수를 다시 확인하고 빈 출력 폴더에서 CPU 실행을 한 번 시작했다. 워밍업 한 건과 첫 본 측정을 확인했다. 앞의 14개 경로 결과에 따라 입력·계수·실행 순서를 수정하지 않았다.
+
+## 반복층 내부 쓰기의 산술 검증
+
+[사전 명세](https://github.com/JDeun/relational-tool-memory/commit/772ba884fc9f3ee11fa95459f24783137867936a) · [벡터 전파](../research/evaluations/rtm_repair_memodaydory_delta.py) · [공통 구간 구현과 결합](../research/evaluations/rtm_repair_memodaydory_inner.py) · [전체 행렬을 쓰는 별도 구현](../research/evaluations/rtm_repair_memodaydory_deltacheck.py) · [무작위 소형 모델의 12개 결과](../research/results/rtm-dory2-inner-772ba884f/arithmetic.json)
+
+**수정한 행렬 전체를 따로 보관하지 않고도 같은 위치에 개입할 수 있었다.** 하나의 GDP 갱신을 S′ = (I − βkkᵀ)S + βkvᵀ로 쓰면, 같은 입력에서 두 상태를 빼는 순간 마지막 항이 없어지고 차이만 왼쪽 행렬을 따라 이동한다. 토큰마다 첫 갱신 전에 감쇠를 한 번 적용한다. 기저 상태에 대한 랭크 1 변화가 그 층에서 랭크 1 이하로 유지되는 이유다. 현재 코드는 합성 검증을 위해 시퀀스의 읽기 차이도 생성하므로 전체 실행의 메모리 절감을 주장하지 않는다.
+
+- 기존 소형 Dory의 고정 난수 가중치와 네 행을 사용했다. FP32·FP64, 반복 1·2회, GDP 묶음 크기 1·2·4의 12가지 조합에서 최종 은닉 상태의 최대 절대 오차가 각각 1.38×10⁻⁶, 1.12×10⁻¹⁵ 미만이었다. 모든 경우 실제 출력이 달라졌고, 개입 이전 위치는 원래 값과 정확히 같았다. 같은 입력을 개입 없이 다시 실행하면 원래 상태가 정확히 재현됐다. 저장된 세션 상태를 실시간으로 수정한 시험은 아니다.
+- [국소 검산](../tests/test_repair_memodaydory_delta.py)은 순차·병렬과 미분을 비교한다. [층 연결 시험](../tests/test_repair_memodaydory_inner.py)은 반복을 늘려도 같은 근거를 한 번만 쓰는지, 공유 구간에서 상충하는 쓰기를 거부하는지 검사한다. [크기와 간섭 검사](../tests/test_repair_memodaydory_inner_cap.py)는 실제 행렬의 5% 이내인지 확인하고 반례도 만든다.
+- **한 번 수직으로 쓰는 것만으로는 이웃 기억을 계속 보호할 수 없다.** u와 이웃 방향 b가 수직이어도 다음 갱신 뒤 내적은 −β(bᵀk)(kᵀu)다. k가 양쪽 방향과 모두 겹치면 이웃의 읽기까지 달라진다. 이 결과는 새 내부 쓰기의 수학·코드 검증이다. 채점한 14개 경로나 실행 중인 17개 경로에는 이 변경을 적용하지 않았다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python -m unittest test_repair_memodaydory_delta test_repair_memodaydory_inner test_repair_memodaydory_inner_cap
+python research/evaluations/rtm_repair_memodaydory_inner_replay.py
+```
