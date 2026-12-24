@@ -881,6 +881,7 @@ ROUNDS = (
         ),
     ),
     ("memodayoddbatch", ("data", "qwen", "gemma", "seal", "score", "verify")),
+    ("memodayasymtrust", ("measure", "seal", "score", "verify", "bound")),
 )
 CAPTURES = {
     6880,
@@ -1428,6 +1429,7 @@ CAPTURES = {
     9720,
     9727,
     9728,
+    9732,
 }
 
 
@@ -1477,6 +1479,7 @@ def _verify(item):
         9680,
         9694,
         9717,
+        9732,
     ):
         return n, "verified saved SQLite capture", len(saved)
     if n in CAPTURES:

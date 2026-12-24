@@ -19172,6 +19172,182 @@ R3372의 Qwen3.5-0.8B 학습 가중치를 그대로 사용했고 첫 확인과 �
 
 [실험 기록](experience-trust-followup.md#r9692-요청별-캐시-검산)에서 관측, 원본, 판정을 확인한다.
 
+## R9693 우표와 얼음 조각
+
+[실험 기록](experience-trust-followup.md#r9693-우표와-얼음-조각)에서 관측, 원본, 판정을 확인한다.
+
+## R9694 새 이력의 복제된 조회 결과
+
+[실험 기록](experience-trust-followup.md#r9694-새-이력의-복제된-조회-결과)에서 관측, 원본, 판정을 확인한다.
+
+## R9695 하나로 합치기 전 출처 선택
+
+[실험 기록](experience-trust-followup.md#r9695-하나로-합치기-전-출처-선택)에서 관측, 원본, 판정을 확인한다.
+
+## R9696 Qwen에서 두 상태 사이의 거리
+
+[실험 기록](experience-trust-followup.md#r9696-qwen에서-두-상태-사이의-거리)에서 관측, 원본, 판정을 확인한다.
+
+## R9697 Gemma에서 두 상태 사이의 거리
+
+[실험 기록](experience-trust-followup.md#r9697-gemma에서-두-상태-사이의-거리)에서 관측, 원본, 판정을 확인한다.
+
+## R9698 두 상태와 한 상태 예측 봉인
+
+[실험 기록](experience-trust-followup.md#r9698-두-상태와-한-상태-예측-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9699 기존 보정과 상태 합치기
+
+[실험 기록](experience-trust-followup.md#r9699-기존-보정과-상태-합치기)에서 관측, 원본, 판정을 확인한다.
+
+## R9700 한 상태에 대한 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9700-한-상태에-대한-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9701 합치기의 시간과 메모리
+
+[실험 기록](experience-trust-followup.md#r9701-합치기의-시간과-메모리)에서 관측, 원본, 판정을 확인한다.
+
+## R9702 합치기 비용의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9702-합치기-비용의-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9703 실제 질문 관련성에 맞춘 학습
+
+[실험 기록](experience-trust-followup.md#r9703-실제-질문-관련성에-맞춘-학습)에서 관측, 원본, 판정을 확인한다.
+
+## R9704 Qwen 네 경로 재학습
+
+[실험 기록](experience-trust-followup.md#r9704-qwen-네-경로-재학습)에서 관측, 원본, 판정을 확인한다.
+
+## R9705 Gemma 네 경로 재학습
+
+[실험 기록](experience-trust-followup.md#r9705-gemma-네-경로-재학습)에서 관측, 원본, 판정을 확인한다.
+
+## R9706 Qwen에 재학습한 계수 적용
+
+[실험 기록](experience-trust-followup.md#r9706-qwen에-재학습한-계수-적용)에서 관측, 원본, 판정을 확인한다.
+
+## R9707 Gemma에 재학습한 계수 적용
+
+[실험 기록](experience-trust-followup.md#r9707-gemma에-재학습한-계수-적용)에서 관측, 원본, 판정을 확인한다.
+
+## R9708 재학습 후 예측 봉인
+
+[실험 기록](experience-trust-followup.md#r9708-재학습-후-예측-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9709 쓰기 방식과 학습 방식의 일치
+
+[실험 기록](experience-trust-followup.md#r9709-쓰기-방식과-학습-방식의-일치)에서 관측, 원본, 판정을 확인한다.
+
+## R9710 학습과 판독 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9710-학습과-판독-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9711 재학습 판독 비용
+
+[실험 기록](experience-trust-followup.md#r9711-재학습-판독-비용)에서 관측, 원본, 판정을 확인한다.
+
+## R9712 재학습 시간 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9712-재학습-시간-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9713 출처 두 방향의 차이 봉인
+
+[실험 기록](experience-trust-followup.md#r9713-출처-두-방향의-차이-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9714 출처와 무관한 점수 제거
+
+[실험 기록](experience-trust-followup.md#r9714-출처와-무관한-점수-제거)에서 관측, 원본, 판정을 확인한다.
+
+## R9715 방향 차이 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9715-방향-차이-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9716 해시계와 연
+
+[실험 기록](experience-trust-followup.md#r9716-해시계와-연)에서 관측, 원본, 판정을 확인한다.
+
+## R9717 재시험의 SQLite 이력
+
+[실험 기록](experience-trust-followup.md#r9717-재시험의-sqlite-이력)에서 관측, 원본, 판정을 확인한다.
+
+## R9718 재시험의 관측과 순서
+
+[실험 기록](experience-trust-followup.md#r9718-재시험의-관측과-순서)에서 관측, 원본, 판정을 확인한다.
+
+## R9719 Qwen에서 두 계수 묶음 재시험
+
+[실험 기록](experience-trust-followup.md#r9719-qwen에서-두-계수-묶음-재시험)에서 관측, 원본, 판정을 확인한다.
+
+## R9720 Gemma에서 두 계수 묶음 재시험
+
+[실험 기록](experience-trust-followup.md#r9720-gemma에서-두-계수-묶음-재시험)에서 관측, 원본, 판정을 확인한다.
+
+## R9721 네 종류의 판독 봉인
+
+[실험 기록](experience-trust-followup.md#r9721-네-종류의-판독-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9722 재시험의 정답
+
+[실험 기록](experience-trust-followup.md#r9722-재시험의-정답)에서 관측, 원본, 판정을 확인한다.
+
+## R9723 정답 재현과 잔차 검산
+
+[실험 기록](experience-trust-followup.md#r9723-정답-재현과-잔차-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9724 재시험에서 합치기의 비용
+
+[실험 기록](experience-trust-followup.md#r9724-재시험에서-합치기의-비용)에서 관측, 원본, 판정을 확인한다.
+
+## R9725 네 비용 기록 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9725-네-비용-기록-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9726 두 방향을 한 묶음으로 계산하기
+
+[실험 기록](experience-trust-followup.md#r9726-두-방향을-한-묶음으로-계산하기)에서 관측, 원본, 판정을 확인한다.
+
+## R9727 Qwen 두 방향 동시 판독
+
+[실험 기록](experience-trust-followup.md#r9727-qwen-두-방향-동시-판독)에서 관측, 원본, 판정을 확인한다.
+
+## R9728 Gemma 두 방향 동시 판독
+
+[실험 기록](experience-trust-followup.md#r9728-gemma-두-방향-동시-판독)에서 관측, 원본, 판정을 확인한다.
+
+## R9729 동시 판독 봉인
+
+[실험 기록](experience-trust-followup.md#r9729-동시-판독-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9730 동시 판독 비용과 반올림
+
+[실험 기록](experience-trust-followup.md#r9730-동시-판독-비용과-반올림)에서 관측, 원본, 판정을 확인한다.
+
+## R9731 동시 판독 검산
+
+[실험 기록](experience-trust-followup.md#r9731-동시-판독-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9732 복제 확률이 가정과 어긋난 이력
+
+[실험 기록](experience-trust-followup.md#r9732-복제-확률이-가정과-어긋난-이력)에서 관측, 원본, 판정을 확인한다.
+
+## R9733 수정 비용별 출처 선택 봉인
+
+[실험 기록](experience-trust-followup.md#r9733-수정-비용별-출처-선택-봉인)에서 관측, 원본, 판정을 확인한다.
+
+## R9734 잘못된 정정의 비용이 세 배라면
+
+[실험 기록](experience-trust-followup.md#r9734-잘못된-정정의-비용이-세-배라면)에서 관측, 원본, 판정을 확인한다.
+
+## R9735 비용과 언어 정답의 독립 검산
+
+[실험 기록](experience-trust-followup.md#r9735-비용과-언어-정답의-독립-검산)에서 관측, 원본, 판정을 확인한다.
+
+## R9736 여덟 번 조회의 확률 상한
+
+[실험 기록](experience-trust-followup.md#r9736-여덟-번-조회의-확률-상한)에서 관측, 원본, 판정을 확인한다.
+
 ## 저장한 자료로 재현
 
 저장소 루트에서 연구용 Python 환경을 사용한다. 아래 명령은 예측 생성 파일을 덮어쓰지 않고, 저장된 원본과 채점 결과를 대조한다. GB10 학습은 필요하지 않다.
@@ -24261,6 +24437,51 @@ python research/evaluations/rtm_repair_memodaylazy_data.py
 python research/evaluations/rtm_repair_memodaylazy_seal.py
 python research/evaluations/rtm_repair_memodaylazy_score.py
 python research/evaluations/rtm_repair_memodaylazy_verify.py
+# R9693–9736. Use a new capture directory for each measurement.
+python research/evaluations/rtm_repair_memodayhinge_data.py
+# python research/evaluations/rtm_repair_memodayhinge_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayhinge_policy.py
+# python research/evaluations/rtm_repair_memodayhinge_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayhinge_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayhinge_seal.py
+python research/evaluations/rtm_repair_memodayhinge_score.py
+python research/evaluations/rtm_repair_memodayhinge_verify.py
+python research/evaluations/rtm_repair_memodayhinge_cost.py
+python research/evaluations/rtm_repair_memodayhinge_check.py
+python research/evaluations/rtm_repair_memodaymatchedfit_data.py
+# python research/evaluations/rtm_repair_memodaymatchedfit_qtrain.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaymatchedfit_gtrain.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaymatchedfit_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodaymatchedfit_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodaymatchedfit_seal.py
+python research/evaluations/rtm_repair_memodaymatchedfit_score.py
+python research/evaluations/rtm_repair_memodaymatchedfit_verify.py
+python research/evaluations/rtm_repair_memodaymatchedfit_cost.py
+python research/evaluations/rtm_repair_memodaymatchedfit_check.py
+python research/evaluations/rtm_repair_memodayoddread_seal.py
+python research/evaluations/rtm_repair_memodayoddread_score.py
+python research/evaluations/rtm_repair_memodayoddread_verify.py
+python research/evaluations/rtm_repair_memodayconfirmradius_data.py
+# python research/evaluations/rtm_repair_memodayconfirmradius_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayconfirmradius_policy.py
+# python research/evaluations/rtm_repair_memodayconfirmradius_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayconfirmradius_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayconfirmradius_seal.py
+python research/evaluations/rtm_repair_memodayconfirmradius_score.py
+python research/evaluations/rtm_repair_memodayconfirmradius_verify.py
+python research/evaluations/rtm_repair_memodayconfirmradius_cost.py
+python research/evaluations/rtm_repair_memodayconfirmradius_check.py
+python research/evaluations/rtm_repair_memodayoddbatch_data.py
+# python research/evaluations/rtm_repair_memodayoddbatch_qwen.py "$QWEN_MODEL" "$NEW_OUTPUT"
+# python research/evaluations/rtm_repair_memodayoddbatch_gemma.py "$GEMMA_MODEL" "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayoddbatch_seal.py
+python research/evaluations/rtm_repair_memodayoddbatch_score.py
+python research/evaluations/rtm_repair_memodayoddbatch_verify.py
+# python research/evaluations/rtm_repair_memodayasymtrust_measure.py "$NEW_OUTPUT"
+python research/evaluations/rtm_repair_memodayasymtrust_seal.py
+python research/evaluations/rtm_repair_memodayasymtrust_score.py
+python research/evaluations/rtm_repair_memodayasymtrust_verify.py
+python research/evaluations/rtm_repair_memodayasymtrust_bound.py
 check_result retained_score 1641-retained
 python research/evaluations/rtm_carry_crossed.py
 check_result crossed_score 1643-crossed

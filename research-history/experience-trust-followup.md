@@ -69462,3 +69462,267 @@ R9713은 두 판단의 차이를 읽는다. 매번 두 번 실행하면 출처�
 - R9732는 새로운 이력 512쌍과 SQLite에서 복제 확률을 1/4·1/2·3/4로 바꾼다(973201∼973203). 위치별로 같은 난수를 세 조건에서 공유한다. 추정기는 그대로 0·1/2·1만 가정한다. 세 조회 정책 중 기존 첫 정책의 여덟 관측을 사용한다.
 - R9733은 원인별 계수를 동일하게 고정하고 과거 고정, 변화 확률 1/2 초과, 3/4 초과에서만 출처를 뒤집는 규칙을 비교한다. 동률이면 과거 유지다. 틀리게 뒤집기 비용 3, 변화를 놓치는 비용 1일 때 바꾸면 3(1−p), 유지하면 p이므로 기준은 3/4이다. R9698과 R9721 기존 계수의 점수표를 그대로 써서 모든 경로를 봉인한다. 새 이력 일반화 시험이고 새 문장 시험은 아니다.
 - R9734∼9735는 32곳당 위 손실의 감소와 512건당 정답 차이를 구한다. 세 복제 조건 모두에서 두 비교 규칙 대비 평균 손실 감소와 이력 짝 95% 구간 하한 양수여야 비용 개선이다. 4,096회 이력 재표집(973401), 언어 비교는 R9699와 같은 이력·상황 재표집이다. 두 언어 묶음의 두 모델 각각에서 절반 기준보다 세 조건 모두 평균 −1건 이상이어야 정답 유지다. 원인별 계수를 공유한 두 직접 학습 대조와의 차이도 별도로 확인한다. 비용 개선과 정답 유지를 분리해 판정한다.
+
+### R9693 우표와 얼음 조각
+
+한·영 상황 16개의 문장 192개를 고정했다. 기존 학습 묶음과 최근 평가 묶음에 없는 문장임을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_data.py) · [실험 정보](../research/results/rtm-autoresearch-9693-prefix-repair-memodayhinge-data.json) · [원본 배열](../research/results/rtm-autoresearch-9693-prefix-repair-memodayhinge-data.npz)
+
+### R9694 새 이력의 복제된 조회 결과
+
+정상·오류·수정·철회 네 시점에 세 가지 복제 환경, 두 원인과 세 조회 계획에서 294,912회 SQLite 조회를 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9694-prefix-repair-memodayhinge-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9694-prefix-repair-memodayhinge-measure.npz)
+
+### R9695 하나로 합치기 전 출처 선택
+
+주 대조군과 후보에 같은 여덟 개 관측을 제공했다. 재조회 두 번의 결과가 달랐던 위치가 없으면 원인별 계수만 공통값으로 돌린다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9695-prefix-repair-memodayhinge-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9695-prefix-repair-memodayhinge-policy.npz)
+
+### R9696 Qwen에서 두 상태 사이의 거리
+
+동일한 이동을 고정하고 반간격 배수를 0·0.5·1·2로 바꿨다. 질문별 상태와 실제 잔차 개입을 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9696-prefix-repair-memodayhinge-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9696-prefix-repair-memodayhinge-qwen.npz)
+
+### R9697 Gemma에서 두 상태 사이의 거리
+
+17층에 같은 개입과 직접 대조를 적용했다. 질문과 관측이 고정된 128묶음의 처리 비용도 다섯 번씩 저장했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9697-prefix-repair-memodayhinge-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9697-prefix-repair-memodayhinge-gemma.npz)
+
+### R9698 두 상태와 한 상태 예측 봉인
+
+두 모델과 15개 경로에서 질문별 점수, 사용할 계수와 출처를 고정했다. R9708과 R9713도 원격에 저장한 뒤 채점했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9698-prefix-repair-memodayhinge-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9698-prefix-repair-memodayhinge-seal.npz)
+
+### R9699 기존 보정과 상태 합치기
+
+절반 복제에서 한 상태가 두 상태보다 Qwen 0.017건, Gemma 0.762건 더 맞혔다. 두 모델 모두 3개 조건에서 평균 정답 유지 기준을 통과했다. 개선과 직접 계산 대비 우위는 미충족이다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_score.py) · [실험 정보](../research/results/rtm-autoresearch-9699-prefix-repair-memodayhinge-score.json) · [원본 배열](../research/results/rtm-autoresearch-9699-prefix-repair-memodayhinge-score.npz)
+
+### R9700 한 상태에 대한 독립 검산
+
+SQLite 재생, 잔차 이동과 판독, 방향별 예측 부호, 제자리 복원과 이력 및 상황의 짝 재표집을 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9700-prefix-repair-memodayhinge-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9700-prefix-repair-memodayhinge-verify.npz)
+
+### R9701 합치기의 시간과 메모리
+
+기존 보정을 쓰면 128묶음의 판독 시간은 Qwen 82.04→56.58ms, Gemma 300.60→269.82ms였다. 두 모델 모두 최대 추가 CUDA 할당량도 줄었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9701-prefix-repair-memodayhinge-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9701-prefix-repair-memodayhinge-cost.npz)
+
+### R9702 합치기 비용의 독립 검산
+
+다섯 회 총시간 중앙값과 640개 묶음의 95백분위 시간을 독립 계산했다. 두 모델에서 정답 유지와 10% 이상 시간 단축을 통과했고 직접 계산 대비 비용 우위는 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayhinge_check.py) · [실험 정보](../research/results/rtm-autoresearch-9702-prefix-repair-memodayhinge-check.json) · [원본 배열](../research/results/rtm-autoresearch-9702-prefix-repair-memodayhinge-check.npz)
+
+### R9703 실제 질문 관련성에 맞춘 학습
+
+동결한 판별기로 여섯 과거 묶음 1,536쌍의 관련성을 예측했다. 새 시험 문장은 학습에서 배제했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_data.py) · [실험 정보](../research/results/rtm-autoresearch-9703-prefix-repair-memodaymatchedfit-data.json) · [원본 배열](../research/results/rtm-autoresearch-9703-prefix-repair-memodaymatchedfit-data.npz)
+
+### R9704 Qwen 네 경로 재학습
+
+세 신뢰도에서 병합·두 상태·직접 x·z를 각각 48회 학습했다. 병합과 두 상태의 세 계수 학습에 2.63초와 4.43초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_qtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9704-prefix-repair-memodaymatchedfit-qtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9704-prefix-repair-memodaymatchedfit-qtrain.npz)
+
+### R9705 Gemma 네 경로 재학습
+
+같은 보정 크기와 질문 판정으로 네 경로를 각각 학습했다. 병합과 두 상태의 세 계수 학습에 13.24초와 25.79초가 걸렸다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_gtrain.py) · [실험 정보](../research/results/rtm-autoresearch-9705-prefix-repair-memodaymatchedfit-gtrain.json) · [원본 배열](../research/results/rtm-autoresearch-9705-prefix-repair-memodaymatchedfit-gtrain.npz)
+
+### R9706 Qwen에 재학습한 계수 적용
+
+R9696과 같은 문장을 사용했다. 한 상태용 계수를 두 상태에 쓰는 대조도 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9706-prefix-repair-memodaymatchedfit-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9706-prefix-repair-memodaymatchedfit-qwen.npz)
+
+### R9707 Gemma에 재학습한 계수 적용
+
+각 경로에 맞춘 보정과 원래 읽기 방법을 분리하고 실제 개입과 비용을 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9707-prefix-repair-memodaymatchedfit-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9707-prefix-repair-memodaymatchedfit-gemma.npz)
+
+### R9708 재학습 후 예측 봉인
+
+별도로 학습한 두 내부·두 직접 경로 등 15개 경로를 같은 R9695 이력에서 봉인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9708-prefix-repair-memodaymatchedfit-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9708-prefix-repair-memodaymatchedfit-seal.npz)
+
+### R9709 쓰기 방식과 학습 방식의 일치
+
+절반 복제에서 기존 한 상태보다 Qwen 11.36건과 Gemma 19.76건 덜 맞혔다. 세 조건의 짝 구간이 모두 음수였다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_score.py) · [실험 정보](../research/results/rtm-autoresearch-9709-prefix-repair-memodaymatchedfit-score.json) · [원본 배열](../research/results/rtm-autoresearch-9709-prefix-repair-memodaymatchedfit-score.npz)
+
+### R9710 학습과 판독 독립 검산
+
+초기와 최종 학습 오차와 정규화 항, 직접 계산, 이동과 예측 복원 및 이전 계수와의 차이를 확인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9710-prefix-repair-memodaymatchedfit-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9710-prefix-repair-memodaymatchedfit-verify.npz)
+
+### R9711 재학습 판독 비용
+
+재학습한 한 상태는 Qwen 57.02ms와 Gemma 269.44ms가 걸렸다. 시간은 줄었으나 두 상태 대비 정답을 유지하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9711-prefix-repair-memodaymatchedfit-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9711-prefix-repair-memodaymatchedfit-cost.npz)
+
+### R9712 재학습 시간 독립 검산
+
+측정 중 예측과 봉인한 부호가 모두 일치했다. 정답 유지 조건 때문에 두 모델 모두 종합 절감 기준을 충족하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodaymatchedfit_check.py) · [실험 정보](../research/results/rtm-autoresearch-9712-prefix-repair-memodaymatchedfit-check.json) · [원본 배열](../research/results/rtm-autoresearch-9712-prefix-repair-memodaymatchedfit-check.npz)
+
+### R9713 출처 두 방향의 차이 봉인
+
+질문 판별값이 0.5 이상이면 선택한 출처와 반대 출처의 판독값 차이를 반으로 나눴다. 출처가 동률이면 바꾸지 않았다. 쓰기 제거는 유지했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddread_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9713-prefix-repair-memodayoddread-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9713-prefix-repair-memodayoddread-seal.npz)
+
+### R9714 출처와 무관한 점수 제거
+
+절반 복제에서 재학습한 한 상태보다 Qwen은 5.06건, Gemma는 19.03건 개선했다. 사전 개선 기준은 Gemma에서만 통과했다. 두 모델 모두 직접 대조 대비 우위를 입증하지 못했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddread_score.py) · [실험 정보](../research/results/rtm-autoresearch-9714-prefix-repair-memodayoddread-score.json) · [원본 배열](../research/results/rtm-autoresearch-9714-prefix-repair-memodayoddread-score.npz)
+
+### R9715 방향 차이 독립 검산
+
+각 점수에서 두 방향의 평균을 빼서 봉인 점수를 검산했다. 변경 전후 대조와의 정답 차이와 짝 구간 및 판정이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddread_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9715-prefix-repair-memodayoddread-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9715-prefix-repair-memodayoddread-verify.npz)
+
+### R9716 해시계와 연
+
+새 한영 상황 16개를 구성하고 첫 시험과 과거 학습 묶음과의 문장 중복을 검사했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_data.py) · [실험 정보](../research/results/rtm-autoresearch-9716-prefix-repair-memodayconfirmradius-data.json) · [원본 배열](../research/results/rtm-autoresearch-9716-prefix-repair-memodayconfirmradius-data.npz)
+
+### R9717 재시험의 SQLite 이력
+
+새 512쌍의 이력으로 실제 조회 294,912건을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9717-prefix-repair-memodayconfirmradius-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9717-prefix-repair-memodayconfirmradius-measure.npz)
+
+### R9718 재시험의 관측과 순서
+
+세 복제 조건에서 새 이력과 이전과 같은 판별 절차를 사용했다. 반복 비용 측정 순서를 고정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_policy.py) · [실험 정보](../research/results/rtm-autoresearch-9718-prefix-repair-memodayconfirmradius-policy.json) · [원본 배열](../research/results/rtm-autoresearch-9718-prefix-repair-memodayconfirmradius-policy.npz)
+
+### R9719 Qwen에서 두 계수 묶음 재시험
+
+같은 질문에서 기존 학습과 재학습의 원본 활성값을 비교했다. 방향 차이도 별도 측정했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9719-prefix-repair-memodayconfirmradius-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9719-prefix-repair-memodayconfirmradius-qwen.npz)
+
+### R9720 Gemma에서 두 계수 묶음 재시험
+
+같은 관측에 한 상태와 두 상태의 개입 및 직접 대조를 각각 실행했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9720-prefix-repair-memodayconfirmradius-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9720-prefix-repair-memodayconfirmradius-gemma.npz)
+
+### R9721 네 종류의 판독 봉인
+
+두 학습 방식에 출처 간 점수 차이를 사용하거나 생략한 네 가지 예측과 같은 관측 경로를 원격에 보관했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9721-prefix-repair-memodayconfirmradius-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9721-prefix-repair-memodayconfirmradius-seal.npz)
+
+### R9722 재시험의 정답
+
+기존 한 상태는 절반 복제에서 Qwen 364.32건, Gemma 370.93건이었다. 재학습한 Gemma에 두 방향 비교를 추가했을 때의 차이는 +6.30건이지만 구간에 0을 포함했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_score.py) · [실험 정보](../research/results/rtm-autoresearch-9722-prefix-repair-memodayconfirmradius-score.json) · [원본 배열](../research/results/rtm-autoresearch-9722-prefix-repair-memodayconfirmradius-score.npz)
+
+### R9723 정답 재현과 잔차 검산
+
+두 시험 모두 기존 계수로 두 상태를 하나로 줄여도 정답 유지 기준을 통과했다. 모든 직접 대조 대비 우위는 확인되지 않았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9723-prefix-repair-memodayconfirmradius-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9723-prefix-repair-memodayconfirmradius-verify.npz)
+
+### R9724 재시험에서 합치기의 비용
+
+기존 한 상태는 두 상태보다 Qwen 30.00%, Gemma 9.69% 빨랐다. Gemma는 10% 기준에 미달했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_cost.py) · [실험 정보](../research/results/rtm-autoresearch-9724-prefix-repair-memodayconfirmradius-cost.json) · [원본 배열](../research/results/rtm-autoresearch-9724-prefix-repair-memodayconfirmradius-cost.npz)
+
+### R9725 네 비용 기록 독립 검산
+
+모든 묶음의 정정·철회와 예측 부호, 시간과 추가 피크 판정이 일치했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayconfirmradius_check.py) · [실험 정보](../research/results/rtm-autoresearch-9725-prefix-repair-memodayconfirmradius-check.json) · [원본 배열](../research/results/rtm-autoresearch-9725-prefix-repair-memodayconfirmradius-check.npz)
+
+### R9726 두 방향을 한 묶음으로 계산하기
+
+같은 이동의 공통항과 부호항을 한 번씩 계산한다. 두 번 따로 계산하는 방법과 함께 여덟 경로를 섞었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddbatch_data.py) · [실험 정보](../research/results/rtm-autoresearch-9726-prefix-repair-memodayoddbatch-data.json) · [원본 배열](../research/results/rtm-autoresearch-9726-prefix-repair-memodayoddbatch-data.npz)
+
+### R9727 Qwen 두 방향 동시 판독
+
+한 상태·두 상태·직접 x·z의 각 두 가지 실행 방법을 640묶음에서 비교했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddbatch_qwen.py) · [실험 정보](../research/results/rtm-autoresearch-9727-prefix-repair-memodayoddbatch-qwen.json) · [원본 배열](../research/results/rtm-autoresearch-9727-prefix-repair-memodayoddbatch-qwen.npz)
+
+### R9728 Gemma 두 방향 동시 판독
+
+같은 네 경로에서 시간과 추가 CUDA 할당량을 기록했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddbatch_gemma.py) · [실험 정보](../research/results/rtm-autoresearch-9728-prefix-repair-memodayoddbatch-gemma.json) · [원본 배열](../research/results/rtm-autoresearch-9728-prefix-repair-memodayoddbatch-gemma.npz)
+
+### R9729 동시 판독 봉인
+
+정답을 새로 사용하지 않고 경과 시간, CPU 시간, 추가 할당량과 점수를 봉인했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddbatch_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9729-prefix-repair-memodayoddbatch-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9729-prefix-repair-memodayoddbatch-seal.npz)
+
+### R9730 동시 판독 비용과 반올림
+
+병합 상태에서 두 방향을 동시에 계산하면 Qwen 28.35%, Gemma 44.70% 빨랐으나 추가 메모리가 늘었다. 직접 계산 두 개는 두 기준을 충족했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddbatch_score.py) · [실험 정보](../research/results/rtm-autoresearch-9730-prefix-repair-memodayoddbatch-score.json) · [원본 배열](../research/results/rtm-autoresearch-9730-prefix-repair-memodayoddbatch-score.npz)
+
+### R9731 동시 판독 검산
+
+예측 부호가 바뀐 사례가 없었고 최대 점수 오차는 0.00000114 미만이었다. 정정과 철회 후에도 같았다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayoddbatch_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9731-prefix-repair-memodayoddbatch-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9731-prefix-repair-memodayoddbatch-verify.npz)
+
+### R9732 복제 확률이 가정과 어긋난 이력
+
+새로운 이력 512쌍에 1/4·1/2·3/4 확률로 응답을 복제했다. 첫째와 셋째는 추정기의 세 가설에 정확히 일치하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayasymtrust_measure.py) · [실험 정보](../research/results/rtm-autoresearch-9732-prefix-repair-memodayasymtrust-measure.json) · [원본 배열](../research/results/rtm-autoresearch-9732-prefix-repair-memodayasymtrust-measure.npz)
+
+### R9733 수정 비용별 출처 선택 봉인
+
+원인 계수를 일치시키고 변화 확률 1/2 초과·3/4 초과·과거 유지 세 규칙만 바꿨다. 두 기존 문장 묶음의 점수는 동결했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayasymtrust_seal.py) · [실험 정보](../research/results/rtm-autoresearch-9733-prefix-repair-memodayasymtrust-seal.json) · [원본 배열](../research/results/rtm-autoresearch-9733-prefix-repair-memodayasymtrust-seal.npz)
+
+### R9734 잘못된 정정의 비용이 세 배라면
+
+3/4 기준은 모든 상황에서 과거를 유지했다. 1/2 기준보다 세 조건에서 각각 평균 0.087·0.720·1.466만큼 손실이 줄었지만 과거 고정보다 나을 수 없었다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayasymtrust_score.py) · [실험 정보](../research/results/rtm-autoresearch-9734-prefix-repair-memodayasymtrust-score.json) · [원본 배열](../research/results/rtm-autoresearch-9734-prefix-repair-memodayasymtrust-score.npz)
+
+### R9735 비용과 언어 정답의 독립 검산
+
+자료를 다시 생성하고 조회와 복원, 잘못된 변경과 놓친 변경, 두 언어 묶음의 판독 정답 수를 확인했다. 3/4 기준은 비용 개선과 정답 유지 모두 실패했다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayasymtrust_verify.py) · [실험 정보](../research/results/rtm-autoresearch-9735-prefix-repair-memodayasymtrust-verify.json) · [원본 배열](../research/results/rtm-autoresearch-9735-prefix-repair-memodayasymtrust-verify.npz)
+
+### R9736 여덟 번 조회의 확률 상한
+
+사후 진단으로 105개 종료 상태를 유리수와 정수 계산으로 각각 열거했다. 점유된 위치에서 변화 확률의 최댓값은 주 계획 65.68%, 모든 허용 계획에서 66.97%다. 추정기의 가정 바깥으로 확대하지 않는다.
+
+[계산 코드](../research/evaluations/rtm_repair_memodayasymtrust_bound.py) · [실험 정보](../research/results/rtm-autoresearch-9736-prefix-repair-memodayasymtrust-bound.json) · [원본 배열](../research/results/rtm-autoresearch-9736-prefix-repair-memodayasymtrust-bound.npz)
