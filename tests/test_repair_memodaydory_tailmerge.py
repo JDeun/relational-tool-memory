@@ -27,3 +27,31 @@ class TailMerge(unittest.TestCase):
         for k in (True, 2, 1.0):
             with self.assertRaises(ValueError):
                 t.decisions([(1, 0)], k)
+
+    def test_history_and_grid(self):
+        import json
+        import shutil
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            digest = "3cf055665162022ee590fddb9cd3151106d138a4b155a6950d653340dc3a3607"
+            for name in ("tailmerge.npz", "tailmerge.json"):
+                shutil.copyfile(
+                    t.io.ROOT / "rtm-dory2-tailmerge-ebf353a22" / name, root / name
+                )
+            r = t.grid(root, digest)
+            self.assertEqual(
+                r,
+                json.loads(
+                    (
+                        t.io.ROOT / "rtm-dory2-tailmerge-ebf353a22" / "grid.json"
+                    ).read_text()
+                ),
+            )
+            self.assertEqual(r["gdpFinalPositive"], [1, 0, 1, 1])
+            path = root / "tailmerge.npz"
+            path.write_bytes(path.read_bytes() + b"X")
+            with self.assertRaises(ValueError):
+                t.grid(root, digest)

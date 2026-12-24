@@ -4609,3 +4609,34 @@ python ${dy}_pool.py physical "$cc" "$equal_sha256" e717354347b501fb982bb9ab008d
 1. 이전 문맥을 읽는 계산을 분리한다. 길이 2에 토큰당 세 번 갱신하는 스칼라 GDP를 쓴다. 두 입력에서 질의와 키는 모두 1, 감쇠와 갱신률은 모두 1/2이다. 첫 토큰 값만 +1과 −1로 바꾸고 마지막 값은 모두 0으로 둔다. [병렬 계산과 순차 계산](../research/evaluations/rtm_repair_memodaydory_model.py)을 닫힌식과 대조한다. 두 입력의 이전 값까지 일치시킨 대조도 검사한다.
 2. MLP만 남았을 때를 분리한다. 입력은 $x=(1,\pm a/1024,b/4096)$이다. 두 번째 성분을 반대 부호로 투영해 ReLU 제곱을 적용하고 합에 $k$를 곱해 셋째 성분에만 잔차로 더한다. RMS 정규화의 안정화 상수는 $10^{-6}$, 정규화 가중치는 1이고 반복 조건의 영향은 0으로 둔다. 최종 정규화 뒤 셋째 성분이 양수일 때만 긍정이다.
 3. $a=0,\ldots,128$, $b=-16,\ldots,16$, $k=-1,0,1$인 12,771개 조합이다. 지목 쌍의 반차를 작은 쪽 노름의 5%까지 잘라 두 상태를 좁힌다. 조작 없음, MLP 직전, MLP 직후의 판정과 직전 조작의 상한 여부를 기록한다. 같은 입력에 두 지목의 판정이 다른지도 검사한다. 원격 봉인 뒤 독립적인 유리수 부호 검산과 대조한다. 양방향 판정 전환을 따로 세며 이 합성 자료에는 어느 방향이 정답이라는 가정이 없다.
+
+### 동일한 끝점과 최종 점수의 부호를 구분한 합성 검산
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/ebf353a222aff5518f694f03c954e4066fc4dd32)을 마치고 [합성 입력과 판정](../research/results/rtm-dory2-tailmerge-ebf353a22/tailmerge.npz) 및 [파일 정보](../research/results/rtm-dory2-tailmerge-ebf353a22/tailmerge.json)를 [원격에 봉인](https://github.com/JDeun/relational-tool-memory/commit/37fbd6e52b0e9bdf7e940ef1f95acbc125109968)했다. [기존 Dory 연산을 쓴 작은 예](../research/evaluations/rtm_repair_memodaydory_tailmerge.py)와 [제곱근을 제거한 정수 검산](../research/evaluations/rtm_repair_memodaydory_tailmergecheck.py)을 대조했다.
+
+**첫째, 마지막 입력이 같아도 앞선 관측 때문에 다른 답이 나올 수 있다.** 스칼라 GDP에서 한 갱신 후 남는 상태 비중을 $r=1-1/(2(1+10^{-6}))$로 두면 첫 토큰 값이 $s$일 때 두 번째 출력은 $s(1-r^3)r^3/2$다. 마지막 입력은 같지만 이전 값만 반대로 두면 약 +0.05469와 −0.05469로 갈렸다. 이전 값까지 같게 하면 두 값이 같았다. 순차 및 병렬 계산은 각각 절대 오차 $10^{-12}$ 안에서 닫힌식과 일치했다.
+
+**둘째, MLP에 들어가기 전의 개입으로 기존 두 점수의 부호를 함께 뒤집을 수 있다.** 예를 들어 $a=32$, $b=-4$, $k=1$이면 두 지목의 세 번째 성분은 처음에 −1/1024다. MLP에서 제곱한 항이 더해지면 두 값 모두 양수가 된다. 먼저 두 상태를 중점으로 옮기면 둘째 성분이 0이 되어 이 항이 사라지고 두 값 모두 음수로 남는다. 양수인 두 최종 점수 사이에서는 이 답을 얻을 수 없다. $b=4$, $k=-1$에서는 반대 방향의 전환도 가능하다.
+
+| MLP 직전 개입 | 합성 조합 | 부정 → 긍정 | 긍정 → 부정 | MLP 직후에만 개입해 바뀐 조합 |
+|---|---:|---:|---:|---:|
+| 중점에 도달 | 5,148 | 412 | 463 | 0 |
+| 5% 상한으로 도달하지 못함 | 7,623 | 408 | 408 | 0 |
+| 전체 | 12,771 | 820 | 871 | 0 |
+
+[모든 조합의 부호와 상한 검산](../research/results/rtm-dory2-tailmerge-ebf353a22/grid.json)이 일치했다. 중점에 도달한 경우 두 전환 수의 차이 51개는 $b=0$, $k=1$, $1\le a\le51$에서 0을 부정으로 읽은 결과다. MLP 직후 개입으로 전환이 생기지 않은 이유는 두 출력에서 셋째 성분이 이미 같고, 마지막 정규화는 부호를 유지하기 때문이다.
+
+이는 합성 가중치로 확인한 가능성이다. 4B에서 동일한 전환이 생겼다거나 정답이 늘었다는 증거는 아니다. 두 지목의 최종 상태 자체를 이용하는 다른 직접 계산에는 이 점수 범위 제한이 없다. 진행 중인 20개 경로는 50번 층에서 차이를 새로 구하는 동작을 포함하지 않는다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-tailmerge-ebf353a22
+temp=$(mktemp -d)
+python -m unittest test_repair_memodaydory_tailmerge{,check}
+python ${dy}_tailmerge.py capture "$temp"
+cmp "$temp/tailmerge.json" "$cc/tailmerge.json"
+cmp "$temp/tailmerge.npz" "$cc/tailmerge.npz"
+python ${dy}_tailmerge.py grid "$temp" 3cf055665162022ee590fddb9cd3151106d138a4b155a6950d653340dc3a3607 > "$temp/grid.json"
+cmp "$temp/grid.json" "$cc/grid.json"
+```
