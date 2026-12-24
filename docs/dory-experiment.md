@@ -4951,3 +4951,111 @@ python ${dy}_deadline.py physical "$cc" "$formula_sha256" "$grid_sha256" > "$cc/
 - 합성 시험의 난수는 979601∼979608이다. 각 난수와 정밀도에 대해 두 열, 토큰 12개, 키 헤드 2개와 값 헤드 4개, 두 폭 모두 8, 토큰당 쓰기 3회를 쓴다. 질의·키·값은 독립 표준 정규, 로그 감쇠는 −0.1과 0 사이의 균등 추첨, 쓰기 게이트는 0과 1 사이의 균등 추첨이다. 각 조건의 마지막 읽기를 예측해 원격에 먼저 봉인한다. 이후에만 기존 두 풀이와 대조한다. 별도로 쓰기 생략과 0 덮어쓰기, 게이트 절반과 양 끝 읽기의 평균이 한 성분이라도 $10^{-5}$보다 많이 다른 위치 수를 센다.
 - 자원 비교는 맥의 독립 프로세스로 한 방법과 한 길이씩 실행한다. 난수 979620, FP32 한 열, 토큰 16개와 64개, 폭 16, 나머지 헤드 수와 쓰기 수는 위와 같다. 입력 생성과 검사는 타이머 밖에 둔다. CPU 한 스레드에서 워밍업 한 번 이후 15회씩 모든 위치·다섯 방식의 마지막 읽기 전체를 잰다. 중앙값, p95, 입력·출력 바이트, 프로세스 누적 최대 RSS와 첫 계산 직전의 누적 최대치 대비 증가를 보고한다. 길이 16에서는 재생을 먼저, 64에서는 새 계산을 먼저 잰다. 두 길이에서 각각 중앙값이 더 짧고 전체 최대 RSS가 재생의 105%를 넘지 않는지 확인한다. 커널 하나에 대한 비교이며 맥의 시간이나 누적 최대치 증가를 GB10의 전체 추론 지연이나 배치 시작 대비 RSS와 합치지 않는다.
 - 실측 중인 28개 경로와 채택 기준은 변경하지 않는다. 이 분석은 한 층 안에서 과거 경험을 무시하거나 약화할 때의 계산을 검증한다. 어느 경험을 고칠지 알아내는 판단과 뒤쪽 층의 언어 출력은 별도 문제다.
+
+### 쓰기를 없애는 것과 0으로 덮어쓰는 것의 차이
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/c3ccd25480f27ed39fe47ee6e057a76bf105f9fd) · [새 계산](../research/evaluations/rtm_repair_memodaydory_retro.py) · [전체 재생](../research/evaluations/rtm_repair_memodaydory_retrocheck.py) · [측정기](../research/evaluations/rtm_repair_memodaydory_retrobench.py) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/3d90ce88bac35af219dbaec69a312f9b53fa09aa) · [합성 조건](../research/results/rtm-dory2-retro-c3ccd2548/retro.json) · [예측](../research/results/rtm-dory2-retro-c3ccd2548/retro.npz) · [독립 검산](../research/results/rtm-dory2-retro-c3ccd2548/grid.json)
+
+**이전 쓰기를 무시하려고 값만 0으로 만들면, 유지하려던 다른 기억까지 약해질 수 있다.** GDP의 한 번의 쓰기는 $S \leftarrow S + k r^\top$, $r=\beta(v-S^\top k)$이다. 값 $v$가 0이어도 이전 기억에서 $\beta kk^\top S$를 빼는 항이 남는다. 게이트 $\beta$가 0일 때 이 항까지 사라진다. 이때도 시간에 따른 감쇠는 그대로 남겨 둔다.
+
+| 합성 시험 | 토큰 위치 수 | 쓰기 생략과 0 덮어쓰기가 다름 | 절반 게이트와 두 끝의 평균이 다름 | 순차 재생과의 최대 오차 | 병렬 재생과의 최대 오차 |
+|---|---:|---:|---:|---:|---:|
+| FP64 | 192 | 176 | 192 | 4.45 × 10⁻¹⁶ 미만 | 5.00 × 10⁻¹⁶ 미만 |
+| FP32 | 192 | 176 | 192 | 1.94 × 10⁻⁷ 미만 | 2.39 × 10⁻⁷ 미만 |
+
+각 정밀도에서 여덟 난수와 두 입력 열, 열마다 12개 위치를 조사했다. 한 위치의 세 쓰기를 동시에 바꿨다. 초기 상태가 0이므로 각 열의 첫 토큰에서 쓰기 생략과 0 덮어쓰기는 언제나 같다. 나머지 176곳은 마지막 읽기의 한 성분 이상에서 차이가 $10^{-5}$를 넘었다. 원본 조건으로 되돌린 출력은 두 정밀도에서 순차 재생 원본과 오차가 0이었다. 원본에서 매번 한 위치만 바꿔 구한 결과이며, 수정된 상태에 역연산을 반복해서 원본을 복구했다는 뜻은 아니다.
+
+#### 부호까지 바뀌는 세 토큰 예
+
+원시 질의와 키는 모두 1이고 정규화하면 $\kappa=1/\sqrt{1+10^{-6}}$이다. 시간 감쇠와 기본 게이트는 각각 ½이다. 세 토큰의 값은 순서대로 (0, 0, 32), (−4, −4, −4), (−1, 0, 0)이다. 가운데 토큰만 바꾼다. 상태를 $S=\kappa z$로 쓰면 각 갱신은 $z\leftarrow (1-\beta\kappa^2)z+\beta v$다. 두 번째 토큰의 감쇠 직후 $z=8$이다. 세 갱신을 거치므로 이 토큰의 게이트를 모두 같은 배율로 바꾸면 그 배율의 3차 항까지 생긴다.
+
+| 가운데 토큰 | 마지막 읽기 |
+|---|---:|
+| 쓰기 생략 | +0.375001 |
+| 값만 0 | −0.062500 |
+| 게이트 절반 | −0.058594 |
+| 쓰기 생략과 원본 출력의 산술 평균 | +0.046875 |
+| 값의 부호 정정 | +0.156251 |
+| 원본 복원 | −0.281250 |
+
+따라서 **기억의 신뢰도를 절반으로 정할 때 어디에 적용할지가 중요하다.** 이 예에서는 쓰기 게이트를 약화한 경우와 최종 판독 두 개를 평균한 경우의 부호가 반대였다. 어느 것이 실제 질문의 정답인지는 이 예로 판정할 수 없다.
+
+#### 모든 위치의 철회 효과를 한 번에 구하는 방법
+
+하나의 위치 $t$에서 $j$번째 쓰기 직전의 예측 $p_j=S^\top k_j$와 갱신량 $r_j=\beta_j(v_j-p_j)$를 기록한다. 토큰 안에서 먼저 고친 쓰기가 다음 예측에 주는 변화를 반영해 다음과 같이 계산한다.
+
+$$
+\Delta r_j=\beta'_j\left(v'_j-p_j-\sum_{a<j}(k_j^\top k_a)\Delta r_a\right)-r_j .
+$$
+
+토큰 뒤의 변환은 두 조건에서 같은 아핀 변환이다. 후속 쓰기의 상수항은 차를 취하면 사라진다. 시간 감쇠와 행렬 $I-\beta kk^\top$의 곱으로 이루어진 후속 선형 변환을 $P_t$로 둔다. 마지막 질의 $q$를 역순으로 전파해 $u_t=P_t^\top q$를 얻으면 최종 읽기의 변화는 다음과 같다.
+
+$$
+\Delta y_t=\frac{1}{\sqrt d}\sum_j (u_t^\top k_j)\Delta r_j .
+$$
+
+같은 $u_t$를 그 토큰의 다섯 조건에 쓸 수 있다. 헤드 수와 폭, 토큰당 쓰기 수를 고정하면 모든 위치를 별도로 재생할 때 길이의 제곱에 비례하던 연산량이 길이에 비례한다. 서로 다른 두 위치를 **동시에** 고치면 앞의 수정이 다음 위치의 예측을 바꾸므로 개별 변화량을 그대로 더할 수 없다. 다른 층의 입력까지 달라지면 이 식만으로 그 층의 결과를 구할 수 없다.
+
+#### 맥에서 한 층의 마지막 읽기를 구한 비용
+
+| 토큰 | 계산 | 중앙값 ms | p95 ms | 전체 피크 MiB | 계산 전 최고치 대비 증가 MiB |
+|---:|---|---:|---:|---:|---:|
+| 16 | [전체 재생](../research/results/rtm-dory2-retro-c3ccd2548/replay-16.json) | 5.487 | 6.295 | 226.91 | 4.52 |
+| 16 | [역순 전파](../research/results/rtm-dory2-retro-c3ccd2548/adjoint-16.json) | 1.396 | 1.435 | 224.97 | 1.83 |
+| 64 | [전체 재생](../research/results/rtm-dory2-retro-c3ccd2548/replay-64.json) | 90.557 | 94.660 | 289.13 | 66.86 |
+| 64 | [역순 전파](../research/results/rtm-dory2-retro-c3ccd2548/adjoint-64.json) | 4.901 | 4.943 | 224.09 | 1.83 |
+
+**두 길이의 비용 기준을 통과했다.** 재생 시간 중앙값을 역순 전파 시간 중앙값으로 나눈 비율은 3.93배와 18.48배였다. 각 행은 CPU 한 스레드와 새 프로세스에서 모든 위치에 대한 다섯 조건을 계산한 15회의 요약이다. 한 번에 16개 토큰은 80개, 64개는 320개 결과를 반환한다. 두 구현의 입력과 출력 크기는 16개에서 각각 21,504와 20,480바이트, 64개에서 86,016과 81,920바이트였다. 두 길이의 시간 측정용 입력도 별도로 전체 순차 재생과 대조해 최대 성분 오차가 $1.35\times10^{-7}$ 미만이었다.
+
+대조 구현은 위치와 조건을 모두 배치로 펼치고 기존 GDP의 모든 시점을 재생해 마지막 결과만 가져온다. 한 번의 정정, 접두부를 보존한 재생, 작은 배치로 나눈 재생의 비용은 다를 수 있다. 전체 피크에는 파이썬과 PyTorch도 들어간다. **이 합성 계산의 속도 비율은 Dory2.0 4B의 추론 속도나 RTM과 직접 계산 간의 속도 차이를 나타내지 않는다.** 시간 실측은 macOS arm64, Python 3.13.13, PyTorch 2.15.0 환경이다.
+
+#### 지연된 쓰기 정정의 재현 순서
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+dd=research/results/rtm-dory2-retro-c3ccd2548
+temp=$(mktemp -d)
+python -m unittest test_repair_memodaydory_retro{,bench,check}
+python ${dy}_retro.py capture "$temp"
+cmp "$temp/retro.npz" "$dd/retro.npz"
+cmp "$temp/retro.json" "$dd/retro.json"
+python ${dy}_retro.py grid "$temp" fdbe8fdc27d30048a8c0487ec56a4f01a46fee4cc2ec7db84b039deba88fc123 > "$temp/grid.json"
+cmp "$temp/grid.json" "$dd/grid.json"
+for row in replay-16 adjoint-16 adjoint-64 replay-64
+do
+  python ${dy}_retrobench.py "${row%-*}" "${row#*-}" > "$temp/$row.json"
+done
+```
+
+같은 환경에서 합성 예측, 해시와 검산 결과를 다시 만들어 일치를 확인했다. 새 합성 테스트 17개를 포함해 회귀 테스트 768개와 R9749∼R9751 검사를 통과했다. 새로 측정한 시간과 메모리는 원본과 달라질 수 있다. 아래 코드는 보관한 네 개의 시간 원본을 다시 검산한다.
+
+```bash
+dd=research/results/rtm-dory2-retro-c3ccd2548
+python - "$dd" <<'PY'
+import json,sys
+from pathlib import Path
+folder=Path(sys.argv[1])
+grid=json.loads((folder/"grid.json").read_text())
+assert grid["verified"] and grid["seal"]=="fdbe8fdc27d30048a8c0487ec56a4f01a46fee4cc2ec7db84b039deba88fc123"
+system=set()
+for length in (16,64):
+    pair=[]
+    for method in ("replay","adjoint"):
+        record=json.loads((folder/f"{method}-{length}.json").read_text())
+        assert (record["threads"],record["length"],record["method"])==(1,length,method)
+        system.add(tuple(record[k] for k in ("platform","python","torch")))
+        ns=sorted(record["ns"])
+        assert len(ns)==15 and all(type(n) is int and n>0 for n in ns)
+        assert ns[7]==record["medianNs"]
+        assert (7*ns[13]+3*ns[14])/10==record["p95Ns"]
+        assert record["peakBytes"]-record["prePeakBytes"]==record["growthBytes"]>=0
+        assert (record["inputBytes"],record["outputBytes"])==(length*336*4,length*320*4)
+        pair.append(record)
+        print(length,method,ns[7]/1e6,record["p95Ns"]/1e6,record["peakBytes"]/2**20,record["growthBytes"]/2**20)
+    base,edit=pair
+    print(length,base["medianNs"]/edit["medianNs"],edit["medianNs"]<base["medianNs"],20*edit["peakBytes"]<=21*base["peakBytes"])
+assert len(system)==1
+PY
+```
