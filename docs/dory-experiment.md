@@ -416,6 +416,18 @@ python "${d}_compactscore.py" score "$bench" "$compact_sha256" "$prior" "$sealed
 python "${d}_compactscore.py" verify "$bench" "$compact_sha256" "$prior" "$sealed_json_sha256" > "$bench/check.json"
 ```
 
+### 공통 구간 시험의 추가 검산
+
+[추가 계산](../research/evaluations/rtm_repair_memodaydory_compactcost.py) · [합성 검증](../tests/test_repair_memodaydory_compactcost.py)
+
+공통 구간 측정이 진행 중일 때 추가한 탐색 분석이다. 진행 로그의 일부 배치 시간은 확인했고, 미봉인 점수는 읽지 않았다. 원래 판정 기준은 그대로 둔다. **공통 구간 원본의 원격 봉인과 본 채점 및 독립 검산이 끝난 뒤에만** 실행한다. 두 구현 각각의 실제 정답 수로 시간을 나눈다. 정답이 없으면 비용은 정의하지 않는다. 답이 바뀌면 교정과 손실을 나누고 등록된 동등성 실패는 유지한다.
+
+```sh
+python "${d}_compactcost.py" "$bench" "$compact_sha256" "$prior" "$sealed_json_sha256" > "$bench/cost.json"
+```
+
+각 경로에서 같은 8개 배치의 시간 차이에 가능한 256가지 부호를 붙여 차이 합의 절댓값을 비교한다. 네 비교에 Holm 보정을 적용한다. 동시 시스템 부하나 앞선 실행의 영향이 있으면 부호 교환 가정이 깨질 수 있다. 이 계산은 배치별 시간 차이의 일관성을 확인하는 참고 자료다.
+
 ## 두 출처를 바꾼 64개 입력의 CPU 결과
 
 **기본 RTM은 단독보다 2개 더 맞혔고, 강화 직접 X보다 2개 덜 맞혔다.** 같은 출처 차이를 입력 특징에서 두 배로 키웠을 때 직접 X는 4개를 더 맞혔으나 RTM은 한 개를 잃었다. 이 변경은 기각한다. 8개 상황의 한영 질문을 변형해 만든 작은 시험이므로 점수 순위를 일반화할 수 없다.
