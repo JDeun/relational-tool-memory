@@ -4899,3 +4899,45 @@ PY
 - 직접 대조 1·2·5·6·7·12·13·14·15·18·19·20·25·26·27을 각각 비교하고, 마감마다 이들 중 정답 수가 가장 높은 경로를 고른 상한도 별도로 계산한다. 이때 순위별 최소 도달 시간이 상한의 도달 시간이다. 이 상한은 단일 구현의 성능으로 보고하지 않는다. 원문 0 및 식을 뺀 같은 RTM 8과의 비교는 따로 둔다.
 - 대조의 메모리는 배치 중 가장 큰 전체 RSS와 시작 대비 증가량의 최댓값으로 정한다. 한도 없음, 21의 전체 피크 이내, 21의 추가 피크 이내, 둘 다 충족, 두 한도에 각각 5% 여유를 둔 경우를 구분한다. 한도가 넘는 경로는 통째로 제외한다. 대조가 남지 않으면 비교 불가로 기록한다. 전체 여덟 배치와 같은 배치 하나씩을 양쪽에서 제외한 여덟 경우를 점검한다. 한 번 관측한 RSS가 배포 환경의 최대 한도를 보장하지 않는다.
 - 합성 검산은 세 배치에서 각각 시간 19·20·21과 정답 수 0·1·2를 조합한 729개 경로 전체에 대해 순서가 있는 531,441쌍과 두 시간 조건을 봉인한다. 이후 독립적으로 모든 마감에서 직접 합산해 대조한다. 실제 4B 진단은 원본 두 파일의 원격 봉인, 주 채점과 독립·상세 검산을 모두 마친 뒤에만 실행한다. 이 분석으로 경로나 임계값을 다시 고르지 않는다.
+
+### 정답 도달 순위와 마감별 직접 합산의 대조
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/5af3ed77e0e3d15d0654b2d5b1d25a6bc1ac5097)한 대로 [순위에서 계산한 부족분](../research/evaluations/rtm_repair_memodaydory_deadline.py)의 [합성 원본](../research/results/rtm-dory2-deadline-5af3ed77e/deadline.npz)과 [실행 정보](../research/results/rtm-dory2-deadline-5af3ed77e/deadline.json)를 [먼저 봉인](https://github.com/JDeun/relational-tool-memory/commit/841afee32388ab9840810ba1c9effbf96908df27)했다. 그 뒤 [마감별 직접 합산](../research/evaluations/rtm_repair_memodaydory_deadlinecheck.py)으로 [두 시간 조건의 1,062,882개 값](../research/results/rtm-dory2-deadline-5af3ed77e/grid.json)을 모두 재현했다.
+
+**마감별로 가장 좋은 직접 계산을 모으면 어느 한 경로보다 좋아질 수 있다.** 배치 두 개가 각각 한 건을 맞힌다고 하자. 후보의 배치 지연은 (2, 4), 직접 A는 (2, 5), 직접 B는 (3, 4)다. 마감 2에서는 B가 한 건 뒤지고 마감 4에서는 A가 한 건 뒤진다. 각각에 5% 여유를 줘도 같다. 마감 2에서 A, 마감 4에서 B를 택한 상한은 모든 마감에서 후보와 같다. 하나의 직접 구현이 후보와 같다는 결론은 낼 수 없다.
+
+**계산이 일치하는 이유.** 임의의 마감에서 $k=C_j(t)>0$이라면 $T_j(k)\le t$다. 따라서 $C_j(t)-C_i(st)\le k-C_i(sT_j(k))$이다. 역으로 $t=T_j(k)$에서 $C_j(t)\ge k$이므로 해당 마감의 차이가 순위 계산값 이상이다. 0과 함께 최댓값을 취하면 양쪽이 일치한다. 이 증명에는 두 경로가 같은 수의 정답을 내야 한다는 가정이 없다.
+
+| 첫 경로에 허용한 시간 | 최대 부족분 0 | 최대 부족분 1 | 최대 부족분 2 이상 | 양쪽 모두 부족한 마감이 있는 순서쌍 |
+|---|---:|---:|---:|---:|
+| 동일 | 212,598 | 115,812 | 203,031 | 120,768 |
+| 5% 추가 | 240,873 | 114,696 | 175,872 | 84,700 |
+
+마지막 열은 앞선 열들과 겹친다. 5%를 허용하면 65,386쌍의 부족분이 줄었고 그중 28,275쌍은 0이 됐다. 첫 전수 단위 테스트에서 비교용 기대값에 음수 차이를 0으로 처리하는 단계가 빠져 이를 수정했다. 봉인된 원본을 변경하지 않았다. 두 방식으로 합성 입력을 대조한 테스트 17개를 포함해 로컬 테스트 751개와 R9749∼R9751 검사를 통과했다. 이 개수는 합성 조합이며 Dory의 성능이나 측정 오차의 분포를 뜻하지 않는다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+dd=research/results/rtm-dory2-deadline-5af3ed77e
+temp=$(mktemp -d)
+python ${dy}_deadline.py capture "$temp"
+cmp "$temp/deadline.npz" "$dd/deadline.npz"
+cmp "$temp/deadline.json" "$dd/deadline.json"
+grid_sha256=0f953acf21cdbba8344130ec681f1e7ae7898a6aafcccb72436f7b0019bb9b2f
+python ${dy}_deadline.py grid "$dd" "$grid_sha256" > "$temp/grid.json"
+cmp "$temp/grid.json" "$dd/grid.json"
+python -m unittest test_repair_memodaydory_deadline{,check,replay}
+```
+
+#### 수치 비교식의 주 검산 뒤에만 실행할 마감별 분석
+
+4B 실측의 [원본 봉인과 검산 세 단계](#수치-비교식을-덧붙인-28개-경로의-재현-순서)를 마친 뒤에만 다음 명령을 실행한다. 검산기는 합성 봉인과 상세 검산을 다시 확인한 다음 순위 계산과 마감별 합산을 비교한다. `single`의 각 행은 경로 번호, 동일 시간의 21과 상대 경로 부족분, 5% 여유를 각각 준 두 방향의 부족분이다. `deficit`은 마감별 상한과 21을 비교한 값이다. 메모리 기준에 드는 경로가 하나도 없으면 `null`이다.
+
+```bash
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-formula-ac13cb28d
+grid_sha256=0f953acf21cdbba8344130ec681f1e7ae7898a6aafcccb72436f7b0019bb9b2f
+formula_sha256=$(shasum -a 256 "$cc/formula.json" | cut -d " " -f 1)
+python ${dy}_deadline.py physical "$cc" "$formula_sha256" "$grid_sha256" > "$cc/deadline.json"
+```
