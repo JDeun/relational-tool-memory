@@ -2006,3 +2006,24 @@ python "${d}_switch.py" verify "$temp" "$switch_sha256" > "$temp/switch-check.js
 - 14개 시험의 경로 11과 17개 시험의 경로 12를 각각 단독과 해당 시험의 가장 정확한 직접 경로에 비교한다. 직접 경로 동률은 기존처럼 총시간, 경로 번호 순으로 푼다. 정답당 시간 비율을 총시간 비율과 역정답 수 비율의 곱으로 분해한다. 현재 소요 시간에서 직접 경로와 동률 및 5% 한도를 만족하기 위해 필요한 정답 수를 각각 올림으로 구한다. 5%를 맞추기 위해 필요한 시간 단축률과 전체 피크 RSS 단축률은 따로 구한다.
 - 전체 및 여덟 번의 배치 하나 제외에서 원래의 직접 경로를 고정한 결과와 남은 배치에서 다시 고른 결과를 구한다. 정답당 시간과 전체 피크의 5% 조건을 동시에 통과한 횟수를 각각 기록한다. 기존 반복 검증의 네 경로와 구별한다. 배치는 상황을 섞은 실행 단위이므로 배치 제거 범위는 문항 일반화의 신뢰구간이 아니다.
 - 정답 수가 적지 않고 총시간·배치 p95·전체 피크가 모두 크지 않으며 한 항목 이상 엄격히 우수한 대조가 있는지 확인한다. 가능한 모든 경로 및 단독·직접만을 기준으로 따로 집계한다. 비용과 경계는 정수 및 분수로, 배치 p95는 기존 선형 보간으로 계산한다. 한 번의 관측으로 상시 지연이나 메모리 우위를 선언하지 않는다.
+
+### 비용 분해의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/6bf4a3474d0362655123077eb54fe8e4a488e010) · [비용과 자원 경계](../research/evaluations/rtm_repair_memodaydory_breakdown.py) · [합성 경계 검사](../tests/test_repair_memodaydory_breakdown.py)
+
+경로의 총시간·정답 수·전체 피크를 각각 T, H, M으로, 대조의 해당 값을 t, h, m으로 표기한다. 정답당 시간 비율은 (T/t) × (h/H)다. 동점에 필요한 최소 정답 수는 ⌈Th/t⌉, 시간 5% 한도에는 ⌈20Th/(21t)⌉가 필요하다. 이 값이 전체 행보다 크면 시간 단축 없이 그 기준에 도달할 수 없다. 정답 수가 0인 경로와의 정답당 시간 비교는 제외하며 통과로 세지 않는다. 피크 조건 20M ≤ 21m은 따로 확인한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+d=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_breakdown
+# 14개 경로의 실측 원격 봉인과 주 검산·복원·반복 검증 완료 후
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+mistake_sha256=$(shasum -a 256 "$mf/mistake.json" | cut -d " " -f 1)
+python "${d}_breakdown.py" "$mf" "$mistake_sha256" > "$mf/breakdown.json"
+# 17개 경로도 그 시험의 봉인과 검산을 모두 마친 뒤 별도로 실행
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+bw_sha256=$(shasum -a 256 "$bw/boundwrite.json" | cut -d " " -f 1)
+python "${d}_breakdown.py" "$bw" "$bw_sha256" > "$bw/breakdown.json"
+```
