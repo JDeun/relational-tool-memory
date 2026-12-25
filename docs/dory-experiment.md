@@ -9,6 +9,7 @@
 | 구분 | 무엇을 확인했는가 |
 |---|---|
 | [초기 쓰기 선택 재검증 18개 경로](#초기-쓰기-선택과-04-보정-18개-경로의-결과) | **우위 재현 실패**. 원문 45, 축약 61, 선택 RTM 60, 초기 쓰기를 뺀 RTM 62/64. 선택 RTM은 수치 부정 답 3건을 잃고 범주 1건을 고쳤다. |
+| [질문 유형과 반대 방향 쓰기 27개 경로](#질문-유형과-반대-방향-쓰기-27개-경로의-재현-순서) | [등록](#추가-등록--수치-질문에는-초기-쓰기를-끄고-범주-질문에는-차이가-있을-때만-쓰기) 후 새 상황에서 수치 질문의 초기 쓰기를 끄는 주 후보와 같은 조건의 직접 계산, 양쪽에 반대로 쓰는 보조 경로를 포함한 GB10 실측을 시작했다. |
 | [보고서 표기 위치의 영향](#보고서-위치로-답을-맞히는-지름길) | 합성 배치에서 질문 종류와 지목한 보고서의 접두어만으로 20/32를 맞힐 수 있다. 위치를 반대로 한 표를 같은 비중으로 합치면 이 단서만으로는 16/32가 한계다. |
 | [접두어와 수치 변경 위치를 따로 교차](#두-표기-변경을-독립적으로-교차한-결과) | 합성 검산에서 두 단서를 함께 반전하거나 네 조합을 균등하게 쓰면 위치 정보로만 답을 추측한 상한이 62.5%에서 50%로 낮아졌다. |
 | [반대 방향 쓰기의 정확한 철회](#반대-방향의-쓰기에서-반올림과-원래-값-복원) | FP32 합성 32쌍 중 16쌍은 역연산만으로 복원되지 않았다. 실패 위치와 원래 값을 저장하면 전부 복원됐다. |
@@ -6766,3 +6767,104 @@ PY
 - 공통 방향의 영향을 확인할 보조 경로로 19∼21은 9와 같은 신호에서만 [반대 방향 쓰기](#두-끝점의-차이에-같은-처리를-한-직접-대조)를 사용한다. 두 단위 상태의 차이를 19는 완만하게 정규화하고, 20은 19의 부호를 뒤집고, 21은 차이의 절반을 사용한다. 기존 12번 계수에서 상수항을 제외하고 두 방향에 같은 길이 상한을 적용한다. 22와 23은 19와 같은 신호·변환에 맞춘 직접 계산이다. 22는 끝점만 쓰는 10번 계수, 23은 보고서 대비도 쓰는 7번 계수를 쓴다. 19∼23도 모두 별개의 측정이며 어느 것도 18을 대신할 수 없다.
 - 18이 9보다 두 건 이상 더 맞히고 상충·불변 각각에서 줄지 않아야 한다. 0과 직접 1∼5·11∼17·22∼26, 다른 내부 대조 6∼10·19∼21 각각보다 더 맞혀야 한다. 최고 직접은 정답 수 내림차순, 총시간·번호 오름차순으로 고른다. 정답당 시간과 전체 피크 RSS가 각각 최고 직접의 105% 이내여야 한다. 추가 피크·배치 지연·토큰·상황별 손익·정정과 복원도 보고한다. 19∼21은 쓰기 계획과 실제 FP32 변화를 구별해 검산한다.
 - GB10 CPU 6스레드, FP32, Dory2.0 4B 반복 한 번, GDP 분할 크기 2로 워밍업 1건과 27경로 × 8배치인 본 측정 216건을 실행한다. 등록·구현·입력·계수를 고정하고 새 원본 두 개를 연구 브랜치에 올려 원격에서 확인한 다음에만 채점·독립 검산·상세 검산을 진행한다.
+
+### 질문 유형과 반대 방향 쓰기 27개 경로의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/491e9636bf5887849762fd176a43713dbd7f215e) · [문장과 구현 고정](https://github.com/JDeun/relational-tool-memory/commit/4c723c437326c971da7c798bfdbe3633e111d1cc) · [문항](../research/evaluations/rtm_repair_memodaydory_divide_cases.py) · [입력 생성](../research/evaluations/rtm_repair_memodaydory_divide_prepare.py) · [초기 쓰기](../research/evaluations/rtm_repair_memodaydory_toggle_model.py) · [반대 방향 쓰기](../research/evaluations/rtm_repair_memodaydory_gappath_model.py) · [직접 계산](../research/evaluations/rtm_repair_memodaydory_gapdirect_model.py) · [실행기](../research/evaluations/rtm_repair_memodaydory_divide_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_divide_score.py) · [검산](../research/evaluations/rtm_repair_memodaydory_divide_check.py) · [수치 검산](../research/evaluations/rtm_repair_memodaydory_gaptrace.py)
+
+2026-12-25 13:30:20 KST에 GB10에서 처음 시작했다. 직전 144건의 두 원본 봉인·검산과 연구 브랜치 반영을 확인했다. 연구 잠금은 풀렸고 외부 GPU 서버가 계속 실행 중이어서 CPU를 사용했다. 실행 전 사전 검사에서 8개 배치, 각 8행, 원문 토큰 폭 88을 확인했다. 측정 코드에는 질문과 두 보고서의 문장만 전달한다. 정답과 상황 번호는 제외한다.
+
+#### 1. 입력·구현과 검산 절차 고정
+
+모의 실행으로 워밍업 1건과 27경로 × 8배치, 초기 쓰기 및 직접 대조에 필요한 조건, 공통 끝점 일치 여부와 잘못된 기록의 거부를 점검했다. 로컬 Dory 관련 테스트 945개와 R9749∼R9751 재현 검사를 통과했다. 별도 합성 예시로 27개 경로의 상세 검산도 확인했다. 이때 처음에는 두 언어를 같은 질문으로 연결하지 않은 임시 배열을 사용해 검산기가 거부했다. 합성 배열의 언어 짝을 맞춘 다음 검산을 통과했다. 실제 입력 및 채점 기준은 바꾸지 않았다.
+
+| 입력 | SHA-256 |
+|---|---|
+| [questions.npz](../research/results/rtm-dory2-cpu-divide-491e9636b/questions.npz) | `7e4bbcc93ddaac414da80ccb58bdb9659c99cd4652d4d594964de6aecb089281` |
+| [weights.npz](../research/results/rtm-dory2-cpu-mistake-db514a2a1/weights.npz) | `cf66916ca18f64298945f37ba0417218bdae93ba27481b6a1f8a4ad677e4d227` |
+| [frozen.npz](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/frozen.npz) | `ea39483685d58c90d963d3bad7c314a4a46c26e4fb4702d6b6d3f994f1d71c31` |
+| code.tgz | `7648d7304ca1e3c0c28fb1e85a0ffefb55f6eec6fbcde717cbdd20afd5ae5e32` |
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_divide_{cases,check,run,score}
+temp=$(mktemp -d)
+python ${dy}_divide_prepare.py "$temp"
+rr=research/results/rtm-dory2-cpu-divide-491e9636b
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+cmp "$temp/questions.npz" "$rr/questions.npz"
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$rr/questions.npz" "$mf/weights.npz" "$bw/frozen.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,holdback_model,unit_tokens,unit_run,equal_model,equal_run,formula_tokens,brief_tokens,toggle_model,toggle_run,repeat_run,gap_model,gappath_model,gapdirect_model,divide_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz weights.npz frozen.npz > files.sha256)
+```
+
+묶음 파일은 시각에 따라 해시가 달라질 수 있다. 풀어낸 모든 파일을 고정한 코드와 대조했다. 새 실행 폴더에는 `code.tgz`, `questions.npz`, `files.sha256`만 전송했다. 두 계수는 앞선 실험에서 가져와 해시를 확인했다.
+
+#### 2. 토큰과 체크포인트 검사 후 실행
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/divide-491e9636b"
+test ! -e out
+cp ../repeat-613f25677/weights.npz ../repeat-613f25677/frozen.npz .
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" "$PYTHONPATH/rtm_repair_memodaydory_divide_run.py" "$PWD/../checkpoint" "$PWD/out" --preflight
+test -z "$(ls -A out)"
+echo token-marks-verified
+date
+nvidia-smi --query-compute-apps=pid,name --format=csv
+nvidia-smi --query-gpu=utilization.gpu --format=csv
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/divide-491e9636b"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../repeat-613f25677
+test -s "$prior/out/repeat.json"
+test -s "$prior/out/repeat.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 144
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+test ! -e lock.pid; test ! -e compute.log
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_divide_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+측정 구간은 [앞선 실험](#초기-쓰기-선택과-04-보정-18개-경로의-결과)과 같다. 모든 비교에서 분기 판단, 변환, 쓰기 및 최종 점수 계산을 해당 경로 시간에 포함한다. 19∼23은 같은 입력 끝점을 사용했는지, 22·23은 보고서 끝점도 서로 일치하는지 확인한다. 19∼21은 계획한 변화, 더한 결과, 실제 변화량을 별도로 저장한다.
+
+#### 3. 완료 뒤 원격 봉인과 세 차례 검산
+
+워밍업 한 건과 216개 본 측정, 프로세스 종료와 잠금 해제를 확인한다. GB10에서 `out/divide.json`과 `out/divide.npz`를 아래 폴더로 회수해 양쪽 해시와 등록·입력·구현·계수·실행 정보를 대조한다. **두 원본을 커밋하고 연구 브랜치에 푸시한 뒤 원격에서 확인할 때까지 정답과 예측을 열지 않는다.**
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-divide-491e9636b
+digest=$(shasum -a 256 "$cc/divide.json" | cut -d " " -f 1)
+python ${dy}_divide_score.py score "$cc" "$digest" > "$cc/scores.json"
+python ${dy}_divide_score.py verify "$cc" "$digest" > "$cc/check.json"
+python ${dy}_divide_score.py detail "$cc" "$digest" > "$cc/detail.json"
+```
+
+기존 경로의 조건과 계산을 확인한 뒤, 18의 점수와 상태는 수치일 때 8, 범주일 때 9와 비교한다. 24∼26은 각각 같은 조건에서 2와 17·11·12에 대응한다. 19∼21에서 쓰기를 끈 행은 8과 같아야 하며, 켠 행의 실제 변화량이 반올림으로 사라질 수 있으므로 미리 정한 방향만으로 쓰기가 성공했다고 세지 않는다. 22·23은 보정 전의 출력을 2와 대조하고 FP32 보정을 독립 재계산한다. 정정과 철회 뒤 전체 경로의 예측을 검산한다.
