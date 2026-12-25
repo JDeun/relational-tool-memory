@@ -10507,3 +10507,58 @@ python "${dy}_commit_audit.py" "$rr" \
 원본 실행 전 [A의 배정 함수](../research/evaluations/rtm_repair_memodaydory_mistake_prepare.py)를 대조해 등록 0e6fc0483의 1항 중 ‘각 상황을 배치로’라는 기술을 정정한다. A는 32쌍의 순서를 섞어 네 쌍씩 배치하므로 한 물리 배치에 여러 상황이 섞인다. 기존 토큰과 배치 순서는 바꾸지 않는다. 물리 배치 0~7과 0의 반복에서 각각 두 번씩 실행하고 자원 비용은 이 순서에서 계산한다. 채점할 때만 원래 시드 984101의 32쌍 배정을 역순열로 풀어 상태와 정답을 같은 순서로 복원한다. 배정 번호를 4로 나눈 몫이 같은 네 쌍을 함께 빼고 학습한다. 이로써 번역 또는 다른 질문을 통해 제외한 상황이 학습에 섞이는 것을 막는다. 소형 검산은 별개 합성 묶음을 그대로 유지한다.
 
 모든 경로는 공통 PackedLast의 기존 42번 무개입 판독을 유지한다. 이때 내부 상태를 변경하지 않는다. 상태를 보관하는 실행에서만 52개 층의 끝점을 추가로 복사한다. 물리 배치 번호, 훈련용 진단과 실측 비교, 신호가 있는 위치와 실제 채택을 구분한다.
+
+### 개입 위치를 바꾼 아홉 구조의 소형 검산 결과
+
+[사전 등록](#사전-등록--한-위치와-여러-위치에-나눠-쓰는-소형-검산) [0e6fc0483](https://github.com/JDeun/relational-tool-memory/commit/0e6fc0483ec3646bfb7721157a98ae747f900ace) · [배치 구분 정정](#52개-위치-진단의-배치와-상황-구분) [ca371dcbb](https://github.com/JDeun/relational-tool-memory/commit/ca371dcbb672033e538d488b2bf5b0c391be4abc) · 구현 [1261ab6ee](https://github.com/JDeun/relational-tool-memory/commit/1261ab6ee6b10a9569409b66f835b86d40ffaae0) · 원격 원본 [548dc6c99](https://github.com/JDeun/relational-tool-memory/commit/548dc6c99a0ab2bc76e8de816682ebdc39642cd7) · [검산표](../research/results/rtm-dory2-sites-0e6fc0483/checks.json)
+
+**여러 곳에 나눠 쓰자 최종 점수가 바뀐 행이 늘었지만, 이 합성 표본의 최종 선택은 그대로였다.** 5번 한 곳에 쓴 FP32에서만 무개입 대비 한 건의 선택이 바뀌었다. 올바른 답을 고쳤다는 의미는 없다. 작은 무작위 모형의 입력·배선 검사로, 층의 순위나 실제 4B 성능을 추정하지 않는다.
+
+각 셀은 64행 중 무개입 대비 점수가 바뀐 수 / 무개입 대비 부호가 바뀐 수 / 정방향과 반전의 부호가 다른 수다. 두 정밀도에서는 무작위 가중치가 달라진다.
+
+| 쓰기 위치 | FP32 | FP64 |
+|---|---:|---:|
+| 5 | 32 / 1 / 2 | 32 / 0 / 1 |
+| 20 | 32 / 0 / 0 | 32 / 0 / 0 |
+| 34 | 32 / 0 / 0 | 32 / 0 / 0 |
+| 42 | 32 / 0 / 0 | 32 / 0 / 0 |
+| 5 → 20 | 43 / 0 / 1 | 46 / 0 / 0 |
+| 20 → 34 | 44 / 0 / 0 | 40 / 0 / 0 |
+| 34 → 42 | 44 / 0 / 0 | 41 / 0 / 0 |
+| 5 → 42 | 49 / 0 / 1 | 49 / 0 / 0 |
+| 5 → 20 → 34 | 49 / 0 / 1 | 51 / 0 / 0 |
+
+- 각 위치에서 32행에 썼다. 두 번째 위치에 도달했을 때 32행의 상태가 달라졌고, 세 번째 위치에서는 FP32 42행과 FP64 46행이 달라졌다. 이전 쓰기가 이후 판독에 전달되는 것을 확인했다. 같은 64행을 각 구조가 다시 사용했다.
+- 위치별 양을 나눈 뒤 정해 둔 한도를 통과했다. 상태를 직접 변경한 뒤의 개별 판독값과 같은 계수의 스칼라 계산 사이의 최대 절대 오차는 FP32 3.22×10⁻⁸ 미만, FP64 1.67×10⁻¹⁶ 미만이었다. 모든 학습 계수를 별도의 정규방정식으로 대조했다.
+- 두 정밀도에서 모든 구조의 첫 개입 전 상태가 일치했다. 쓰기 신호를 0으로 두고 처음부터 재실행한 결과는 무개입과, 다시 적용한 실행은 원래 쓰기와 저장한 상태 및 점수의 모든 비트가 일치했다. 이 검사는 개별 경험을 삭제해 재학습하거나 실제 4B에서 재실행하는 검증을 대신하지 않는다.
+
+아래는 원본을 열기 전에 구현을 고정한 뒤, 원본 봉인 이후 수행한 검산이다. 두 번 생성한 JSON의 SHA256은 모두 `4ee8db59cfb8c7a1bb258017ae18a3f91020b8bd2b7f029136323cea245b7333`이다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-sites-0e6fc0483
+python -m unittest test_repair_memodaydory_site_{model,fit,toy,run,score} -q
+python "${dy}_site_audit.py" "$rr" d3c2b532ffaa91b1ce0fd5c756be32728cb40fec5291d3d44fa9a5397b817b77 | cmp - "$rr/checks.json"
+```
+
+### 52개 위치의 GB10 실행 준비
+
+[훈련 진단 등록](#사전-등록--52개-위치의-훈련용-진단)과 [배치 구분 정정](#52개-위치-진단의-배치와-상황-구분)에 따른 실행기와 채점기는 [e3b0e4f16](https://github.com/JDeun/relational-tool-memory/commit/e3b0e4f166ec65088936380993a0e432a484644f)로 고정했다. 새 검사 23건이 통과했다. 56개 소스 파일을 두 번 묶어 바이트 일치와 별도 디렉터리에서의 임포트를 확인했다. 아래 SHA256은 코드와 훈련 A 입력에 해당한다. 실측 결과는 아직 없다.
+
+| 파일 | SHA256 |
+|---|---|
+| code.tgz | `956c3aec3f083e64281e5cdee939d67d7501e4782d999c1d631eb7cbb92a3b6b` |
+| questions.npz | `c70972e72ac3d86fe0b1ff0f15fe7b9e00d8f63f616b637af9151b04203a87fd` |
+
+```bash
+work=$(mktemp -d)
+cp research/results/rtm-dory2-cpu-slope-c295ae6dd/train.npz "$work/questions.npz"
+python "${dy}_site_pack.py" "$work"
+(cd "$work" && shasum -a 256 -c files.sha256)
+```
+
+C가 끝나고 원본을 원격에 보존한 뒤에만 별도 실행 디렉터리에 코드와 훈련 문장, 해시 목록을 옮긴다. 두 잠금이 비었는지 확인한 뒤 해시를 검증한다. GB10의 Linux CPU 환경에서 CUDA를 비활성화하고 압축을 푼 뒤 체크포인트와 빈 출력 디렉터리를 [수집기](../research/evaluations/rtm_repair_memodaydory_site_run.py)에 넘긴다. 먼저 `--preflight`로 점검하고 같은 인수에서 이 옵션을 빼고 실행한다. 실제 측정 중 두 잠금을 모두 유지한다.
+
+종료와 잠금 해제, profile·endpoint 각 9건과 두 집계 파일의 존재를 확인한다. 코드·입력·원본 해시와 실행 명세를 대조한 뒤 `sites.json`과 `sites.npz` 두 파일만 먼저 원격 봉인한다. 이후 GB10에서 18개 하위 파일과 집계본을 대조한다. 맥에서 `python "${dy}_site_score.py" "$rr" "$seal"`을 두 번 실행해 비교한다. seal은 sites.json의 SHA256이다. 학습 A에서만 3,418개 유효 토큰과 패딩 포함 3,848개를 기대한다. 이번 층별 비용은 대조를 생략한 훈련 진단이므로, 이후 최종 비교에서는 동일한 최적화를 적용한 직접 계산의 실측이 필요하다.
