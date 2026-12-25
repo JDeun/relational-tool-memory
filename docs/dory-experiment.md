@@ -10260,3 +10260,40 @@ cmp "$tmp/independent.json" "$rr/independent.json"
 - GB10 CPU FP32 6스레드, 한 번 반복, 2행 단위 처리다. 모든 방법에서 [내적 공유와 두 행 합성곱](#합성곱-입력부터-gdp-출력까지-함께-측정한-결과) 및 적합한 마지막 두 층의 단축을 공통 적용한다. 따라서 B의 절대 시간과 비교한 개선을 RTM에 귀속하지 않는다. 준비 한 건 이후 시드 985102로 회차·배치별 경로 순서를 섞어 3×8×19건을 실행한다. 동일 토큰·관측·가중치·실행 환경과 B의 측정 범위를 유지한다. 반복마다 상태와 판정을 비교한다.
 - 11번이 다른 모든 경로보다 정답이 많고 각 상황을 제외할 때마다 직접 0·3·4·5·6·8·9·10·12·13·14·16 중 최고보다 많아야 한다. 세 회차의 총시간과 전체·추가 피크가 각각 모든 직접 경로보다 작아야 한다. 직접 경로도 조기 종료하므로 자원 기준 통과는 특히 어렵다고 예상한다. 11번과 12번의 판독 차이와 실제 미결 행 차이를 보고하고 임계점 반올림을 별도로 표시한다. 축소 후 미결 행 점수의 전체 계산 대비 오차 한도는 $0.0002(1+|기준|)$이다. 약한 근거의 오판·정답 전환과 정정·철회·재적용은 분리해 검증한다.
 - 준비와 구현 고정 후 원본 두 파일을 먼저 원격 봉인한다. GB10에 보내는 묶음에는 검증 정답과 배정 코드를 포함하지 않는다. 조건을 모두 통과해도 별도 상황에서의 독립 재현과 일반 능력 검증이 남는다.
+
+### 검증 C 구현 고정과 재현 순서
+
+사전 등록 f8adce34a에 따른 [실행 코드](../research/evaluations/rtm_repair_memodaydory_flow_run.py)의 첫 적합 배정은 985174다. 985101부터 수치 공유·근접·경계 조건과 측정값을 1만큼 바꿀 때 비교 결과가 유지되는지 검사했다. 이전 패널과 정규화 문장이 겹치지 않는다. 학습 A에서 정한 계수, 공통 판독기와 실행 순서 시드는 고정했다. GB10 묶음에 배정 코드나 평가 정답을 넣지 않는다.
+
+| 파일 | SHA-256 |
+| --- | --- |
+| 실행 소스 59개를 담은 `code.tgz` | `c597d1dbe71a474c664d8e44dc632097ab4660b18b678c33bce4b3aba71b95ee` |
+| [문장만 담은 입력](../research/results/rtm-dory2-flow-f8adce34a/questions.npz) | `01ac73070730b7936e4dfd1139ea234514abc8669a32e24f22842367fdcd6030` |
+| [관계 및 방향 판독기](../research/results/rtm-dory2-refresh-5d6c6af97/readout.npz) | `779114ea64f7b8f6cca738f764b5308c35bae3718044fa78877c69b1af4c3c82` |
+| [A의 학습 계수](../research/results/rtm-dory2-cpu-slope-c295ae6dd/params.npz) | `a719bb751cba67277fb1efa5d7295c3f81f99e07819221e6ede610b01919bcf7` |
+
+저장소 루트에서 아래 순서로 입력과 실행 묶음을 검산한다. B와 같은 CPU 환경에서 빈 출력 폴더와 체크포인트를 지정해 `flow_run.py`의 `--preflight`가 통과한 뒤에만 본 실행을 한다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-flow-f8adce34a
+mem=research/results/rtm-dory2-refresh-5d6c6af97
+work=$(mktemp -d)
+python ${dy}_flow_prepare.py "$work"
+cmp "$work/questions.npz" "$rr/questions.npz"
+cp "$mem/readout.npz" research/results/rtm-dory2-cpu-slope-c295ae6dd/params.npz "$work/"
+python ${dy}_flow_pack.py "$work"
+(cd "$work" && shasum -a 256 -c files.sha256)
+```
+
+먼저 `flow.json`과 `flow.npz` 두 원본을 별도로 커밋하고 연구 브랜치 원격과 일치함을 확인한다. 그 후에만 아래 순서로 검산한다. 같은 검산을 두 번 실행해 각각의 JSON이 일치하는지 확인한다. GB10에서는 [하위 기록 검사](../research/evaluations/rtm_repair_memodaydory_flow_children.py)에 출력 폴더와 같은 봉인 해시를 넘겨 별도 대조한다.
+
+```sh
+seal=$(shasum -a 256 "$rr/flow.json" | cut -d' ' -f1)
+python ${dy}_flow_score.py verify "$rr" "$mem/readout.npz" "$seal" > "$rr/checks.json"
+python ${dy}_flow_score.py score "$rr" "$mem/readout.npz" "$seal" > "$rr/scores.json"
+python ${dy}_flow_score.py detail "$rr" "$mem/readout.npz" "$seal" > "$rr/detail.json"
+```
+
+조기 종료한 행은 최종 점수가 없으므로 정답 비교에는 조기 판정을 쓰고 최종 점수 차이에서는 제외한다. 11번과 12번의 상태 판독 차이, 실제로 후속 층을 계산한 행의 차이, 부호가 뒤집힌 수를 구분한다. 정정 후 복원은 저장한 상태와 두 판독기에 한정한다. 이전 11경로의 추가 분석 필드는 시간과 피크 측정이 끝난 뒤 구성한다. 새 8경로의 개입 직후 상태는 연산 중 직접 수집한다.
