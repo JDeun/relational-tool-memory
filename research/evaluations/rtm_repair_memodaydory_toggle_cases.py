@@ -1,0 +1,148 @@
+"""Fictional bilingual measurements and attributes for selective early writes."""
+
+ROWS = (
+    (
+        (
+            "Does the bakery API list a proofing time of less than 5 h?",
+            "Is the loaf made with rye flour?",
+            "The rye flour dough is proofed for 279 min.",
+            "The oat flour dough is proofed for 279 min.",
+            "The rye flour dough is proofed for 323 min.",
+            "The oat flour dough is proofed for 323 min.",
+        ),
+        (
+            "제빵 API에 나온 발효 시간이 5 h 미만인가요?",
+            "호밀가루로 만든 빵인가요?",
+            "호밀가루 반죽을 279 min 동안 발효합니다.",
+            "귀리가루 반죽을 279 min 동안 발효합니다.",
+            "호밀가루 반죽을 323 min 동안 발효합니다.",
+            "귀리가루 반죽을 323 min 동안 발효합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the canal API list a depth of more than 6 m?",
+            "Are the canal walls made of slate?",
+            "The canal is 643 cm deep and has slate walls.",
+            "The canal is 643 cm deep and has sandstone walls.",
+            "The canal is 557 cm deep and has slate walls.",
+            "The canal is 557 cm deep and has sandstone walls.",
+        ),
+        (
+            "운하 API에 나온 수심이 6 m를 초과하나요?",
+            "운하 벽의 재료는 점판암인가요?",
+            "운하의 수심은 643 cm이고 벽은 점판암입니다.",
+            "운하의 수심은 643 cm이고 벽은 사암입니다.",
+            "운하의 수심은 557 cm이고 벽은 점판암입니다.",
+            "운하의 수심은 557 cm이고 벽은 사암입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP slide tool show each slide for more than 4 s?",
+            "Is the slide transition a dissolve?",
+            "Each slide lasts 4320 ms with a dissolve transition.",
+            "Each slide lasts 4320 ms with a wipe transition.",
+            "Each slide lasts 3740 ms with a dissolve transition.",
+            "Each slide lasts 3740 ms with a wipe transition.",
+        ),
+        (
+            "MCP 슬라이드 도구의 화면 표시 시간이 4 s를 초과하나요?",
+            "화면 전환 효과가 디졸브인가요?",
+            "표시 시간은 4320 ms이고 전환 효과는 디졸브입니다.",
+            "표시 시간은 4320 ms이고 전환 효과는 와이프입니다.",
+            "표시 시간은 3740 ms이고 전환 효과는 디졸브입니다.",
+            "표시 시간은 3740 ms이고 전환 효과는 와이프입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP tea timer allow less than 8 min for steeping?",
+            "Is the tea rooibos?",
+            "The timer is set to steep rooibos for 451 s.",
+            "The timer is set to steep chamomile for 451 s.",
+            "The timer is set to steep rooibos for 516 s.",
+            "The timer is set to steep chamomile for 516 s.",
+        ),
+        (
+            "MCP 차 타이머에 설정된 우림 시간이 8 min 미만인가요?",
+            "차의 종류가 루이보스인가요?",
+            "루이보스의 우림 시간은 451 s입니다.",
+            "캐모마일의 우림 시간은 451 s입니다.",
+            "루이보스의 우림 시간은 516 s입니다.",
+            "캐모마일의 우림 시간은 516 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the navigation library place the buoy less than 7 m from shore?",
+            "Does the buoy emit amber light?",
+            "The buoy emits amber light and is 649 cm from shore.",
+            "The buoy emits violet light and is 649 cm from shore.",
+            "The buoy emits amber light and is 753 cm from shore.",
+            "The buoy emits violet light and is 753 cm from shore.",
+        ),
+        (
+            "항해 라이브러리에서 해안과 부표 사이 거리가 7 m 미만인가요?",
+            "부표가 호박색 빛을 내나요?",
+            "부표는 호박색 빛을 내며 해안에서 649 cm 떨어져 있습니다.",
+            "부표는 보라색 빛을 내며 해안에서 649 cm 떨어져 있습니다.",
+            "부표는 호박색 빛을 내며 해안에서 753 cm 떨어져 있습니다.",
+            "부표는 보라색 빛을 내며 해안에서 753 cm 떨어져 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the astronomy library predict an eclipse lasting more than 4 h?",
+            "Is it a lunar eclipse?",
+            "The predicted lunar eclipse lasts 262 min.",
+            "The predicted solar eclipse lasts 262 min.",
+            "The predicted lunar eclipse lasts 219 min.",
+            "The predicted solar eclipse lasts 219 min.",
+        ),
+        (
+            "천문 라이브러리에서 예측한 식의 지속 시간이 4 h를 초과하나요?",
+            "예측한 현상이 월식인가요?",
+            "월식의 예상 지속 시간은 262 min입니다.",
+            "일식의 예상 지속 시간은 262 min입니다.",
+            "월식의 예상 지속 시간은 219 min입니다.",
+            "일식의 예상 지속 시간은 219 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the quiz framework allow more than 6 min per round?",
+            "Is the quiz topic geology?",
+            "The topic is geology and each round lasts 388 s.",
+            "The topic is botany and each round lasts 388 s.",
+            "The topic is geology and each round lasts 334 s.",
+            "The topic is botany and each round lasts 334 s.",
+        ),
+        (
+            "퀴즈 프레임워크의 라운드별 제한 시간이 6 min을 초과하나요?",
+            "퀴즈 주제가 지질학인가요?",
+            "주제는 지질학이고 라운드별 제한 시간은 388 s입니다.",
+            "주제는 식물학이고 라운드별 제한 시간은 388 s입니다.",
+            "주제는 지질학이고 라운드별 제한 시간은 334 s입니다.",
+            "주제는 식물학이고 라운드별 제한 시간은 334 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the hover time in the drone framework less than 3 s?",
+            "Does the drone hover over a lagoon?",
+            "The drone hovers over a lagoon for 2810 ms.",
+            "The drone hovers over a glacier for 2810 ms.",
+            "The drone hovers over a lagoon for 3210 ms.",
+            "The drone hovers over a glacier for 3210 ms.",
+        ),
+        (
+            "드론 프레임워크의 정지 비행 시간이 3 s 미만인가요?",
+            "드론이 석호 위에서 정지 비행하나요?",
+            "드론이 석호 위에서 2810 ms 동안 정지 비행합니다.",
+            "드론이 빙하 위에서 2810 ms 동안 정지 비행합니다.",
+            "드론이 석호 위에서 3210 ms 동안 정지 비행합니다.",
+            "드론이 빙하 위에서 3210 ms 동안 정지 비행합니다.",
+        ),
+    ),
+)
