@@ -16,6 +16,7 @@
 | [개별 방향 확인](#묶음-전체를-빼고-학습한-방향-확인-결과)과 [직접 조기 종료](#같은-답을-더-일찍-낸-직접-대조와-남은-40개-지목) | 이전 합성 자료에서 관계로 답을 복원하는 대신 같은 67쌍의 방향을 즉시 읽어도 결과가 같았다. 지목별로 152개를 종료한 뒤 남은 40개에서 규칙 경로가 단독보다 3개 더 맞혔다. [행 선택 구현](#선택한-행만-계속하는-합성-구현)은 작은 모형에서 검증했다. |
 | [짝의 방향 전달](#확실한-짝을-이용한-42층-전달-결과)과 [정정 민감도](#과거-한-상황의-정정에-대한-민감도) | 이전 묶음에서 남은 40개 중 10개를 추가 종료했다. 학습 상황 하나의 모든 정정에서 같은 답이 나와야 한다는 조건은 좋은 답까지 보류해 탈락했다. |
 | [42층 직후 판독의 직접 재현](#42층-직후-판독의-직접-재현-결과) | 학습한 관계가 종료 수를 152→156개로 늘렸으나, 개입 직후의 정규화 선형 판독은 직접 계산으로 모두 재현됐다. 이후 층을 통과한 최종 성능은 별도 문제다. |
+| [42층 정정 뒤 마지막 토큰 재계산](#42층-정정-뒤-마지막-토큰을-다시-계산한-결과) | 합성 모형에서 네 번 정정까지 전체 재실행보다 빨랐다. 직접 계산보다 느리고 유지 공간이 컸으며 20개 구성 중 2개는 수치 검산에 실패했다. |
 | [수축과 판정선 이동의 한계](#수축과-판정선-이동을-함께-허용한-합성-검산-결과) | 같은 답이 맞는 세 쌍에서는 부분 수축이 개별 정답 수를 높인 경우에도 양쪽을 모두 맞힌 쌍 수의 최댓값은 완전 평균으로 얻을 수 있었다. 33개 경로 실측의 보조 검산을 준비했다. |
 | [보고서 표기 위치의 영향](#보고서-위치로-답을-맞히는-지름길) | 합성 배치에서 질문 종류와 지목한 보고서의 접두어만으로 20/32를 맞힐 수 있다. 위치를 반대로 한 표를 같은 비중으로 합치면 이 단서만으로는 16/32가 한계다. |
 | [접두어와 수치 변경 위치를 따로 교차](#두-표기-변경을-독립적으로-교차한-결과) | 합성 검산에서 두 단서를 함께 반전하거나 네 조합을 균등하게 쓰면 위치 정보로만 답을 추측한 상한이 62.5%에서 50%로 낮아졌다. |
@@ -8163,3 +8164,73 @@ python -m unittest test_repair_memodaydory_digit_review -q
 4. 각 구성에서 최초 계수 $(1,-0.5,0,0.75)$, 반전, 0으로 철회, 둘째 쌍만 0.5로 바꾼 정정, 원래 계수 재적용을 각각 같은 근거에서 계산한다. 정정 결과를 다음 쓰기의 입력으로 삼지 않는다. 독립 구현으로 매번 전체 52개 층을 통과하고 쓰기 전 상태, 벡터, 최종 상태, 두 답의 점수 차를 확인한다. FP32 절대·상대 허용 오차 각각 $2\times10^{-5}$, FP64 각각 $10^{-12}$다. 점수 부호가 완전히 같고, 한 쌍만 바꿀 때 다른 쌍이 변하지 않고, 같은 캐시에서 재적용한 결과가 비트 단위로 같아야 한다. 반올림 때문에 전체 재실행과 마지막 토큰 재생 사이에 비트 차이가 나는지는 따로 보고한다.
 5. 맥 CPU 한 스레드, 종료 48, FP32, 두 길이에서 각 경로 3회 준비 후 15회 측정한다. 경로 순서를 순환한다. 최초 계산, 반전 한 번, 철회까지 두 번, 정정과 재적용까지 네 번의 총시간과 정정별 중앙값·p95를 비교한다. 입력 생성과 모형 준비는 시간에서 뺀다. 캐시와 직접 경로의 유지 텐서 크기를 보고하며 가중치와 실행 중 임시 공간, 프로세스 RSS는 구분한다. 저장된 컨텍스트는 매 반복 새로 만든다. 두 길이에서 모두 정확성 기준을 만족하고 네 번 정정까지 합친 총시간 중앙값이 각각 전체 재계산보다 작아야 재사용 후보로 남긴다. 직접 계산에 대해서도 동일하게 시간과 보관 크기를 대조한다.
 6. 원본과 시간 기록을 원격 봉인한 후에만 독립 검산하고 판정한다. 마지막 토큰 캐시가 전체 재실행보다 유리하더라도 처음 보는 입력의 속도나 4B 실측의 추가 피크 메모리, 정답률 우위로 확대하지 않는다.
+
+## 42층 정정 뒤 마지막 토큰을 다시 계산한 결과
+
+**탈락했다.** 같은 입력을 네 번 정정했을 때, 마지막 토큰만 새로 계산하면 전체를 매번 다시 실행할 때보다 두 길이에서 총시간 중앙값이 각각 63%, 74% 짧았다. 그러나 출력에서 같은 관계 강도를 적용하는 직접 계산보다 84%, 30% 오래 걸렸다. 보관할 텐서도 컸고, 20개 구성 중 2개는 [사전 등록한 수치 기준](#사전-등록--42층의-관계를-정정할-때-마지막-토큰만-다시-계산하기)에 미달했다. 작은 합성 모형에서 확인한 정정 비용이다. 이 실험에는 실제 정답이나 관계를 학습하는 과정이 없다.
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/013d9c0cc6a68e0dce5a7b2890d33ace03ac6170) · [구현 고정](https://github.com/JDeun/relational-tool-memory/commit/481c62da5378f16423c91f08f8826e649d68a21d) · [원본 봉인](https://github.com/JDeun/relational-tool-memory/commit/00256060844b885c23d234eb7a292ba18a30e712) · [환경](../research/results/rtm-dory2-last-013d9c0cc/last.json) · [상태와 시간](../research/results/rtm-dory2-last-013d9c0cc/last.npz) · [구성별 검산](../research/results/rtm-dory2-last-013d9c0cc/audit.json)
+
+### 정확성 점검
+
+- [기존 전체 실행](../research/evaluations/rtm_repair_memodaydory_model.py)과 [순환식 전체 실행](../research/evaluations/rtm_repair_memodaydory_last_check.py)을 모두 비교했다. 20개 구성 전부에서 부호가 일치했다. 한 쌍을 정정하면 그 둘의 점수만 달라졌고 같은 캐시에서 원래 쓰기를 재적용하면 네 배열이 비트 단위로 복원됐다. 다만 **최초 전체 실행과 캐시 재생**의 점수는 20개 중 1개 구성에서만 모든 비트가 같았다. 게이트를 반전해도 어느 구성에서도 판정이 바뀌지 않았다. 부호 일치만으로 관계가 답변을 개선했다고 볼 수 없다.
+- 같은 병렬 방식의 전체 실행 대비 최종 상태 최대 절대 오차는 FP32에서 $7.31\times10^{-7}$ 미만, FP64에서 $1.12\times10^{-15}$ 미만이다. 순환식 전체 실행을 기준으로 FP32에서 42층 상태, 쓰기 벡터, 최종 상태, 점수 차의 최대 오차는 각각 $5.72\times10^{-6}$, $4.62\times10^{-7}$, $2.85\times10^{-5}$, $4.11\times10^{-6}$ 수준이었다. FP64는 네 배열 모두 $6.18\times10^{-14}$ 미만이었다.
+- FP32 길이 64에서 반복 종료가 42 또는 43일 때 최종 상태가 허용 범위를 넘었다. **사후 원인 점검**에서 캐시를 전혀 쓰지 않고 병렬 방식으로 전체를 재계산해도 다섯 계수 모두 같은 위치인 4번 행의 3번 성분에서 실패했다. 0부터 세며, 게이트가 0인 쌍이다. 앞부분도 순환 방식으로 바꿔 재생하면 두 구성 모두 최대 오차가 $3.58\times10^{-7}$ 미만으로 줄었다. 계산 순서 차이가 원인이라는 설명과 맞는다. 이 변경을 기존 판정이나 시간에 반영하지 않았다.
+
+### 정정 비용
+
+맥 arm64 CPU, PyTorch 2.15.0, 1스레드, 폭 8, 8행, FP32, 종료 48에서 경로별 준비 3회 후 순환 순서로 15회 측정했다. 단위는 최초 계산부터 해당 변경까지 **누적 밀리초 중앙값 / p95**다. 마지막 열은 다음 변경을 위해 계속 보관한 텐서의 고유 저장 공간이다. 입력, 가중치, 결과와 임시 텐서, 파이썬 객체는 제외했다. 프로세스 피크 RSS와는 다른 수치다.
+
+| 길이 | 경로 | 최초 | 반전까지 | 철회까지 | 정정·재적용까지 | 유지 바이트 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 16 | 전체 | 6.621 / 8.382 | 13.148 / 16.210 | 19.685 / 23.909 | 33.222 / 41.492 | 0 |
+| 16 | 끝만 | 7.960 / 12.351 | 9.086 / 13.791 | 10.158 / 15.096 | 12.247 / 17.808 | 9,792 |
+| 16 | 직접 | 6.538 / 8.604 | 6.573 / 8.655 | 6.607 / 8.693 | 6.670 / 8.770 | 32 |
+| 64 | 전체 | 31.072 / 32.890 | 62.521 / 71.142 | 93.922 / 104.214 | 156.217 / 165.735 | 0 |
+| 64 | 끝만 | 36.307 / 36.837 | 37.560 / 38.115 | 38.745 / 39.237 | 40.966 / 41.637 | 22,080 |
+| 64 | 직접 | 31.315 / 32.796 | 31.352 / 32.833 | 31.387 / 32.870 | 31.452 / 32.935 | 32 |
+
+- [마지막 토큰 경로](../research/evaluations/rtm_repair_memodaydory_last_model.py)는 최초 실행 때 [선형 어텐션 상태](../research/evaluations/rtm_repair_memodaydory_last_gdp.py)와 [일반 어텐션 키·값](../research/evaluations/rtm_repair_memodaydory_last_kv.py)을 따로 구축한다. 그래서 최초 실행은 느리고 정정 한 번부터 전체 재계산보다 빨랐다. 정정 한 건만 보면 네 단계의 중앙값 범위는 길이 16에서 1.04∼1.11ms, 길이 64에서 1.07∼1.26ms였다.
+- 직접 계산은 8개 점수만 보관한 뒤 매번 같은 계수로 반차를 조절한다. 각 변경의 중앙값은 0.032∼0.038ms였다. 각 단계의 시간 분포는 검산 파일의 `interval_us`에 중앙값과 p95 순으로 담았다. 두 방식은 서로 다른 연산을 한다. 이 시간은 두 방식이 같은 답을 낸다는 전제에 의존하지 않는다.
+
+### 마지막 토큰 실험 재현
+
+원격 원본 확인 뒤 독립 검산을 두 번 실행해 같은 파일을 얻었다. 아래의 마지막 단계는 별도 임시 폴더에 새 시간을 측정한다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m unittest test_repair_memodaydory_last_{gdp,kv,model,check} -q
+program=research/evaluations/rtm_repair_memodaydory_last.py
+folder=research/results/rtm-dory2-last-013d9c0cc
+tmp=$(mktemp -d)
+python "$program" audit "$folder/last.json" --sha e16f820c5728b3045332f9c8f0d6471d37d91ff5c05fe76babe5cd723367756b > "$tmp/audit.json"
+cmp "$folder/audit.json" "$tmp/audit.json"
+python "$program" collect "$tmp/last.json"
+```
+
+사후 원인 점검은 같은 환경에서 다음을 실행한다. 기존 원본을 바꾸지 않는다.
+
+```python
+import torch
+import numpy as np
+import rtm_repair_memodaydory_last as run
+from rtm_repair_memodaydory_last_check import reference
+from rtm_repair_memodaydory_model import recurrent
+from pathlib import Path
+raw=run.io.load(Path("research/results/rtm-dory2-last-013d9c0cc/last.json"),"e16f820c5728b3045332f9c8f0d6471d37d91ff5c05fe76babe5cd723367756b")
+torch.set_num_threads(1)
+for end in (42,43):
+    net,ids,last,gates=run.fixture(torch.float32,end,64)
+    name=f"float32_{end}_64_final"
+    expect=np.stack([reference(net.c,net.w,ids,last,g)[2].numpy() for g in gates])
+    full=np.stack([net.full(ids,last,g)[2].numpy() for g in gates])
+    copied=raw[name][1:]
+    net.gdp=recurrent
+    ctx,_=net.capture(ids,last,gates[0])
+    recurrence=np.stack([net.replay(ctx,g)[2].numpy() for g in gates])
+    for label,values in (("full",full),("last",copied),("recurrent",recurrence)):
+        diff=np.abs(values-expect)
+        failed=~np.isclose(values,expect,rtol=2e-5,atol=2e-5)
+        print(end,label,diff.max(),np.argwhere(failed).tolist())
+```
