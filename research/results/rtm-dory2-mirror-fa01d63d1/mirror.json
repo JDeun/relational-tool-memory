@@ -1,0 +1,1 @@
+{"basis":["standard","hadamard"],"epsilon":0.0009765625,"grid":64,"raw":"97c1e19a28e0b7adba1487b88134dc3c91f2611185e28fb9955fd8e3fee3e612","registration":"fa01d63d12c9c9d08b0bd1f6ffff7b6671ae8c2d","scores":["before","after","scalar"],"writes":["difference","shared","relation","unequal"]}
