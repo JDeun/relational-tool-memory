@@ -25,6 +25,9 @@ class ProjectionTests(unittest.TestCase):
             for k in ref:
                 np.testing.assert_allclose(ref[k], s[k], rtol=1.0e-7, atol=1.0e-11)
             b = project(p, h, e, w, block=3)
+            reduced = project(p, h, e, w, block=3, row_norm=True)
+            for key, value in reduced.items():
+                np.testing.assert_allclose(value, s[key], rtol=1.0e-7, atol=1.0e-11)
             for k in b:
                 np.testing.assert_allclose(b[k], s[k], rtol=1.0e-7, atol=1.0e-11)
             with self.assertRaises(ValueError):

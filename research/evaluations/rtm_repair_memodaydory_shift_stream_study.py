@@ -50,8 +50,8 @@ def fixture(seed, kind):
     return p, h, e, weights
 
 
-def streaming(p, h, e, w):
-    out = project(p, h, e, w, block=BLOCK)
+def streaming(p, h, e, w, *, row_norm=False):
+    out = project(p, h, e, w, block=BLOCK, row_norm=row_norm)
     scale = (out["length"] * out["gain"])[:, None]
     step = np.empty_like(h)
     for j in range(0, h.shape[1], BLOCK):
@@ -62,11 +62,11 @@ def streaming(p, h, e, w):
     return out
 
 
-def allocations(args):
+def allocations(args, method=streaming):
     # Count only allocations visible to Python's tracer in this call.
-    methods = (propose, streaming)
-    for method in methods:
-        method(*args)
+    methods = (propose, method)
+    for warm in methods:
+        warm(*args)
     values = np.zeros((3, 2), dtype=np.int64)
     for rep in range(3):
         for k in (0, 1) if rep != 1 else (1, 0):
@@ -98,18 +98,18 @@ def metadata():
     }
 
 
-def generate():
+def generate(seeds=SEEDS, method=streaming):
     result = {k: [] for k in KEYS}
     for kind in KINDS:
-        for seed in SEEDS:
+        for seed in seeds:
             args = fixture(seed, kind)
-            left, right = propose(*args), streaming(*args)
+            left, right = propose(*args), method(*args)
             for k in KEYS:
                 if left[k].dtype != right[k].dtype or left[k].shape != right[k].shape:
                     raise ValueError(k)
                 result[k].append(np.stack((left[k], right[k])))
     return {
-        k: np.stack(rows).reshape(len(KINDS), len(SEEDS), 2, *rows[0].shape[1:])
+        k: np.stack(rows).reshape(len(KINDS), len(seeds), 2, *rows[0].shape[1:])
         for k, rows in result.items()
     }
 

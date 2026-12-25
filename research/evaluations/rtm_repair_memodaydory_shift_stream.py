@@ -79,15 +79,51 @@ def _add(projected, tile, heads, offset):
     projected[:, 3] += tile @ heads["d"][weights]
 
 
-def project(p, h, e, heads, block=128):
+def _row_divisors(p, h):
+    """Match the dense last-axis length reduction without a dense FP64 batch."""
+
+    def read(row):
+        if not np.isfinite(row).all():
+            raise ValueError("Nonfinite endpoint")
+        scale = float(abs(row).max()) or 1.0
+        row /= scale
+        norm = float(np.linalg.norm(row, axis=0))
+        divisor = norm or 1.0
+        row /= divisor
+        return scale, divisor, norm != 0
+
+    n = len(h)
+    lengths = np.empty(n)
+    params = np.empty((3, 3, n))
+    for i in range(n):
+        now = h[i].astype(float)
+        old = p[i].astype(float)
+        lengths[i] = np.linalg.norm(now, axis=0)
+        params[0, :, i] = read(old)
+        params[1, :, i] = read(now)
+        now -= old
+        params[2, :, i] = read(now)
+
+    def unpack(triple):
+        return triple[0, :, None], triple[1, :, None], triple[2].astype(bool)
+
+    return (*unpack(params[0]), *unpack(params[1]), lengths, *unpack(params[2])[:2])
+
+
+def project(p, h, e, heads, block=128, *, row_norm=False):
     """Return the paired proposal factored into gain, length and direction."""
     _validate(p, h, e, heads, block)
     n, width = h.shape
     block = min(block, max(1, width // 2))
-    ps, pn, pvalid, _ = _divisors(lambda s: p[:, s].astype(np.float64), n, width, block)
-    hs, hn, hvalid, length = _divisors(
-        lambda s: h[:, s].astype(np.float64), n, width, block, raw_length=True
-    )
+    if row_norm:
+        ps, pn, pvalid, hs, hn, hvalid, length, cs, cn = _row_divisors(p, h)
+    else:
+        ps, pn, pvalid, _ = _divisors(
+            lambda s: p[:, s].astype(np.float64), n, width, block
+        )
+        hs, hn, hvalid, length = _divisors(
+            lambda s: h[:, s].astype(np.float64), n, width, block, raw_length=True
+        )
 
     def endpoints(s):
         old = p[:, s].astype(np.float64)
@@ -103,7 +139,8 @@ def project(p, h, e, heads, block=128):
         now -= old
         return now
 
-    cs, cn, _, _ = _divisors(change, n, width, block)
+    if not row_norm:
+        cs, cn, _, _ = _divisors(change, n, width, block)
     w = heads["read"][SITES.index(25)]
     u = np.zeros(n)
     scores = np.zeros((n, 4))
