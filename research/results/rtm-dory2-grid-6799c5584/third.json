@@ -1,0 +1,121 @@
+{
+  "data": [
+    {
+      "k": 0,
+      "raw": "'p'",
+      "t": 0,
+      "x": 5,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "ValueError",
+      "t": 0,
+      "x": 5,
+      "y": false
+    },
+    {
+      "k": 0,
+      "raw": "SyntaxError",
+      "t": 1,
+      "x": 3,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "SyntaxError",
+      "t": 1,
+      "x": 3,
+      "y": false
+    },
+    {
+      "k": 0,
+      "raw": "['late', 'pine']",
+      "t": 2,
+      "x": 3,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "['late']",
+      "t": 2,
+      "x": 3,
+      "y": false
+    },
+    {
+      "k": 0,
+      "raw": "'AeII'",
+      "t": 3,
+      "x": 1,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "'Ae\\u2161'",
+      "t": 3,
+      "x": 1,
+      "y": false
+    },
+    {
+      "k": 0,
+      "raw": "2",
+      "t": 4,
+      "x": 5,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "3",
+      "t": 4,
+      "x": 5,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "True",
+      "t": 5,
+      "x": 5,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "True",
+      "t": 5,
+      "x": 5,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "(-5, 1)",
+      "t": 6,
+      "x": 7,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "(-2, 2)",
+      "t": 6,
+      "x": 7,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "4",
+      "t": 7,
+      "x": 4,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "5",
+      "t": 7,
+      "x": 4,
+      "y": true
+    }
+  ],
+  "metadata": {
+    "previous": "e7140db24a67a926a9c5e8ee61ba6eb66ecab5af7106dfba650990c87c6723f9",
+    "registration": "6799c5584b41df6bda200183f62d6644d9126258",
+    "stage": "third"
+  }
+}
