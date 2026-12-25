@@ -1,0 +1,1164 @@
+{
+  "arms": {
+    "992301": {
+      "direct": {
+        "all": {
+          "choiceLoss": 0.020594697282667208,
+          "expectedAccuracy": 0.7034344293272865,
+          "expectedBrier": 0.2031129577572217,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.051266634907139466
+        },
+        "distractor": {
+          "choiceLoss": 0.015514900513020811,
+          "expectedAccuracy": 0.734077380952381,
+          "expectedBrier": 0.1784755915110551,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.03170906543061926
+        },
+        "en": {
+          "choiceLoss": 0.028850943542672865,
+          "expectedAccuracy": 0.6568357898715041,
+          "expectedBrier": 0.22646387583708144,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.06636130672699354
+        },
+        "ko": {
+          "choiceLoss": 0.012338451022661548,
+          "expectedAccuracy": 0.7500330687830689,
+          "expectedBrier": 0.17976203967736198,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.03617196308728538
+        },
+        "paraphrase": {
+          "choiceLoss": 0.03146305010778695,
+          "expectedAccuracy": 0.6407029478458051,
+          "expectedBrier": 0.24834942203469362,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0856347463594916
+        },
+        "plain": {
+          "choiceLoss": 0.014806141227193858,
+          "expectedAccuracy": 0.7355229591836735,
+          "expectedBrier": 0.18251385972591644,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.03645609293130753
+        }
+      },
+      "fixed": {
+        "all": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.664044784580499,
+          "expectedBrier": 0.21020042492601843,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.049336516904215644
+        },
+        "distractor": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6591340702947845,
+          "expectedBrier": 0.20871018038960748,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.047846272367804706
+        },
+        "en": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6653580876795162,
+          "expectedBrier": 0.2098677355571418,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04900382753533905
+        },
+        "ko": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6627314814814815,
+          "expectedBrier": 0.210533114294895,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04966920627309222
+        },
+        "paraphrase": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6592616213151927,
+          "expectedBrier": 0.2132894734231725,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.052425565401369736
+        },
+        "plain": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6737386621315192,
+          "expectedBrier": 0.20860162096527524,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04773771294347248
+        }
+      },
+      "folded": {
+        "all": {
+          "choiceLoss": 0.026524797570850203,
+          "expectedAccuracy": 0.6758125472411187,
+          "expectedBrier": 0.20747868490352459,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04970226176525935
+        },
+        "distractor": {
+          "choiceLoss": 0.02490845526653797,
+          "expectedAccuracy": 0.6804776077097505,
+          "expectedBrier": 0.20447585498575516,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04831577415180216
+        },
+        "en": {
+          "choiceLoss": 0.025641940766000917,
+          "expectedAccuracy": 0.6801634542705971,
+          "expectedBrier": 0.20592217261107082,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04902860627765485
+        },
+        "ko": {
+          "choiceLoss": 0.02740765437569949,
+          "expectedAccuracy": 0.6714616402116401,
+          "expectedBrier": 0.2090351971959784,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05037591725286387
+        },
+        "paraphrase": {
+          "choiceLoss": 0.029430245506373322,
+          "expectedAccuracy": 0.6674957482993197,
+          "expectedBrier": 0.21320354510661157,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0525216740328232
+        },
+        "plain": {
+          "choiceLoss": 0.02523569193963931,
+          "expectedAccuracy": 0.6794642857142857,
+          "expectedBrier": 0.20475665461820708,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04826933711115272
+        }
+      },
+      "internal": {
+        "all": {
+          "choiceLoss": 0.026524797570850203,
+          "expectedAccuracy": 0.6758125472411187,
+          "expectedBrier": 0.20747868490352459,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04970226176525935
+        },
+        "distractor": {
+          "choiceLoss": 0.02490845526653797,
+          "expectedAccuracy": 0.6804776077097505,
+          "expectedBrier": 0.20447585498575516,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04831577415180215
+        },
+        "en": {
+          "choiceLoss": 0.025641940766000917,
+          "expectedAccuracy": 0.6801634542705971,
+          "expectedBrier": 0.20592217261107082,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04902860627765485
+        },
+        "ko": {
+          "choiceLoss": 0.02740765437569949,
+          "expectedAccuracy": 0.6714616402116401,
+          "expectedBrier": 0.2090351971959784,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05037591725286387
+        },
+        "paraphrase": {
+          "choiceLoss": 0.029430245506373322,
+          "expectedAccuracy": 0.6674957482993197,
+          "expectedBrier": 0.21320354510661157,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0525216740328232
+        },
+        "plain": {
+          "choiceLoss": 0.02523569193963931,
+          "expectedAccuracy": 0.6794642857142857,
+          "expectedBrier": 0.20475665461820708,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04826933711115272
+        }
+      },
+      "linear": {
+        "all": {
+          "choiceLoss": 0.01101263053988618,
+          "expectedAccuracy": 0.7580900415721844,
+          "expectedBrier": 0.17091019617118236,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.028645940063881124
+        },
+        "distractor": {
+          "choiceLoss": 0.00382599824987043,
+          "expectedAccuracy": 0.7956986961451248,
+          "expectedBrier": 0.14625795377174136,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.011180329954455892
+        },
+        "en": {
+          "choiceLoss": 0.0031633435486818945,
+          "expectedAccuracy": 0.8025510204081633,
+          "expectedBrier": 0.14209880703700495,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.007683837920908011
+        },
+        "ko": {
+          "choiceLoss": 0.018861917531090462,
+          "expectedAccuracy": 0.7136290627362056,
+          "expectedBrier": 0.19972158530535974,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04960804220685424
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02921189336978811,
+          "expectedAccuracy": 0.6599702380952381,
+          "expectedBrier": 0.23416541478949116,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.07370189585228798
+        },
+        "plain": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.8186011904761905,
+          "expectedBrier": 0.13230721995231454,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0010555943848994886
+        }
+      },
+      "neutralHistory": {
+        "all": {
+          "choiceLoss": 0.02230222659545968,
+          "expectedAccuracy": 0.6852796674225246,
+          "expectedBrier": 0.2027106557569461,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0491568035940714
+        },
+        "distractor": {
+          "choiceLoss": 0.023572262324142022,
+          "expectedAccuracy": 0.6668225623582766,
+          "expectedBrier": 0.20371177810694835,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04888789021539129
+        },
+        "en": {
+          "choiceLoss": 0.024315566638874908,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20426342346563112,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04869623125934114
+        },
+        "ko": {
+          "choiceLoss": 0.020288886552044444,
+          "expectedAccuracy": 0.7027588813303098,
+          "expectedBrier": 0.20115788804826115,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.049617375928801666
+        },
+        "paraphrase": {
+          "choiceLoss": 0.025487632668083796,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20883419134176454,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05209493310626571
+        },
+        "plain": {
+          "choiceLoss": 0.017846784794153213,
+          "expectedAccuracy": 0.7212159863945579,
+          "expectedBrier": 0.19558599782212546,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04648758746055721
+        }
+      },
+      "noKey": {
+        "all": {
+          "choiceLoss": 0.027929175774100586,
+          "expectedAccuracy": 0.6711427626606198,
+          "expectedBrier": 0.20998181513987169,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050801013798356054
+        },
+        "distractor": {
+          "choiceLoss": 0.024763865833414708,
+          "expectedAccuracy": 0.6764172335600906,
+          "expectedBrier": 0.20530451115120324,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04928901975037349
+        },
+        "en": {
+          "choiceLoss": 0.02671822913928177,
+          "expectedAccuracy": 0.6760487528344671,
+          "expectedBrier": 0.20791322180082464,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04994336709412784
+        },
+        "ko": {
+          "choiceLoss": 0.029140122408919403,
+          "expectedAccuracy": 0.6662367724867726,
+          "expectedBrier": 0.2120504084789187,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05165866050258426
+        },
+        "paraphrase": {
+          "choiceLoss": 0.032180228605980486,
+          "expectedAccuracy": 0.6632369614512472,
+          "expectedBrier": 0.21725999321848788,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.053828139045092344
+        },
+        "plain": {
+          "choiceLoss": 0.026843432882906568,
+          "expectedAccuracy": 0.6737740929705215,
+          "expectedBrier": 0.20738094104992394,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04928588259960233
+        }
+      },
+      "noValue": {
+        "all": {
+          "choiceLoss": 0.02245346508128463,
+          "expectedAccuracy": 0.6757227891156462,
+          "expectedBrier": 0.20370425328934594,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04999916264064625
+        },
+        "distractor": {
+          "choiceLoss": 0.02071843757746013,
+          "expectedAccuracy": 0.6931689342403629,
+          "expectedBrier": 0.2016005511947818,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04963048804990661
+        },
+        "en": {
+          "choiceLoss": 0.020526430962521186,
+          "expectedAccuracy": 0.6946239606953893,
+          "expectedBrier": 0.2011818773314581,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04940382080152186
+        },
+        "ko": {
+          "choiceLoss": 0.024380499200048072,
+          "expectedAccuracy": 0.6568216175359033,
+          "expectedBrier": 0.20622662924723378,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05059450447977066
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02413196296185018,
+          "expectedAccuracy": 0.6616425736961451,
+          "expectedBrier": 0.2060528181391174,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05066922960985218
+        },
+        "plain": {
+          "choiceLoss": 0.022509994704543578,
+          "expectedAccuracy": 0.6723568594104309,
+          "expectedBrier": 0.2034593905341386,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.049697770262179995
+        }
+      },
+      "reverse": {
+        "all": {
+          "choiceLoss": 0.026069538544162604,
+          "expectedAccuracy": 0.6621645880574453,
+          "expectedBrier": 0.21930300693811,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.061981842826532345
+        },
+        "distractor": {
+          "choiceLoss": 0.030830042138312815,
+          "expectedAccuracy": 0.6453514739229025,
+          "expectedBrier": 0.237940485477264,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.07585881777153614
+        },
+        "en": {
+          "choiceLoss": 0.02794961492141943,
+          "expectedAccuracy": 0.6540107709750567,
+          "expectedBrier": 0.21894016582489736,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05973892533606287
+        },
+        "ko": {
+          "choiceLoss": 0.024189462166905776,
+          "expectedAccuracy": 0.6703184051398338,
+          "expectedBrier": 0.21966584805132264,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0642247603170018
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02016468775585317,
+          "expectedAccuracy": 0.6869756235827665,
+          "expectedBrier": 0.20083053870435366,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04941422538108543
+        },
+        "plain": {
+          "choiceLoss": 0.027213885738321827,
+          "expectedAccuracy": 0.6541666666666667,
+          "expectedBrier": 0.21913799663271236,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.06067248532697547
+        }
+      },
+      "swap": {
+        "all": {
+          "choiceLoss": 0.028372927824055642,
+          "expectedAccuracy": 0.6696712018140589,
+          "expectedBrier": 0.2115698517166042,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.051945298325133525
+        },
+        "distractor": {
+          "choiceLoss": 0.0305773606093155,
+          "expectedAccuracy": 0.6648951247165533,
+          "expectedBrier": 0.21663964581014591,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05481065963341536
+        },
+        "en": {
+          "choiceLoss": 0.030003276798389582,
+          "expectedAccuracy": 0.6649234693877552,
+          "expectedBrier": 0.2147597721864262,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05350486982062156
+        },
+        "ko": {
+          "choiceLoss": 0.026742578849721706,
+          "expectedAccuracy": 0.6744189342403628,
+          "expectedBrier": 0.20837993124678225,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05038572682964548
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02538715513809499,
+          "expectedAccuracy": 0.6806264172335601,
+          "expectedBrier": 0.20596595099582748,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04932717029031747
+        },
+        "plain": {
+          "choiceLoss": 0.029154267724756447,
+          "expectedAccuracy": 0.6634920634920635,
+          "expectedBrier": 0.21210395834383922,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.051698065051667734
+        }
+      },
+      "uniform": {
+        "all": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6687074829931973,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "distractor": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6687074829931974,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "en": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6687074829931973,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "ko": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6687074829931973,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6687074829931974,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "plain": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6687074829931974,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        }
+      },
+      "upper": {
+        "all": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "distractor": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "en": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "ko": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "paraphrase": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "plain": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        }
+      },
+      "zero": {
+        "all": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20469604327127608,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05056038444388792
+        },
+        "distractor": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20469604327127608,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05056038444388792
+        },
+        "en": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20469604327127608,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05056038444388792
+        },
+        "ko": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20469604327127608,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05056038444388792
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20469604327127608,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05056038444388792
+        },
+        "plain": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20469604327127608,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05056038444388792
+        }
+      }
+    },
+    "992302": {
+      "direct": {
+        "all": {
+          "choiceLoss": 0.021202758394487715,
+          "expectedAccuracy": 0.6983560090702947,
+          "expectedBrier": 0.20963633323953104,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.057181949277628305
+        },
+        "distractor": {
+          "choiceLoss": 0.017339083848482345,
+          "expectedAccuracy": 0.7193027210884354,
+          "expectedBrier": 0.19499841919536462,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04640770977946724
+        },
+        "en": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6517620937263794,
+          "expectedBrier": 0.23516206637399417,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0742981583521914
+        },
+        "ko": {
+          "choiceLoss": 0.012793234334587717,
+          "expectedAccuracy": 0.7449499244142102,
+          "expectedBrier": 0.18411060010506797,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.040065740203065206
+        },
+        "paraphrase": {
+          "choiceLoss": 0.03146305010778695,
+          "expectedAccuracy": 0.6405966553287982,
+          "expectedBrier": 0.2503696340541292,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.08765495837892721
+        },
+        "plain": {
+          "choiceLoss": 0.014806141227193858,
+          "expectedAccuracy": 0.7351686507936508,
+          "expectedBrier": 0.18354094646909938,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.03748317967449047
+        }
+      },
+      "fixed": {
+        "all": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6646683673469388,
+          "expectedBrier": 0.20972851937029532,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04886461134849256
+        },
+        "distractor": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6683319160997733,
+          "expectedBrier": 0.207446007585264,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04658209956346124
+        },
+        "en": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6654667422524566,
+          "expectedBrier": 0.20860405382720304,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.047740145805400286
+        },
+        "ko": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6638699924414211,
+          "expectedBrier": 0.21085298491338758,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04998907689158484
+        },
+        "paraphrase": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6597718253968253,
+          "expectedBrier": 0.21385559550051625,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05299168747871348
+        },
+        "plain": {
+          "choiceLoss": 0.029612282454387715,
+          "expectedAccuracy": 0.6659013605442178,
+          "expectedBrier": 0.20788395502510576,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.047020047003302985
+        }
+      },
+      "folded": {
+        "all": {
+          "choiceLoss": 0.024795236092228574,
+          "expectedAccuracy": 0.677232142857143,
+          "expectedBrier": 0.20598080301565092,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04993394135600729
+        },
+        "distractor": {
+          "choiceLoss": 0.022589577715517565,
+          "expectedAccuracy": 0.6794146825396825,
+          "expectedBrier": 0.20186631029453128,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04802510701159868
+        },
+        "en": {
+          "choiceLoss": 0.022861649002626445,
+          "expectedAccuracy": 0.6792800453514739,
+          "expectedBrier": 0.20290995411278043,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.048796679542738926
+        },
+        "ko": {
+          "choiceLoss": 0.0267288231818307,
+          "expectedAccuracy": 0.6751842403628118,
+          "expectedBrier": 0.20905165191852138,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05107120316927566
+        },
+        "paraphrase": {
+          "choiceLoss": 0.028247334432484807,
+          "expectedAccuracy": 0.6643282312925171,
+          "expectedBrier": 0.21345492724501922,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05395596724511938
+        },
+        "plain": {
+          "choiceLoss": 0.023548796128683346,
+          "expectedAccuracy": 0.687953514739229,
+          "expectedBrier": 0.2026211715074022,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.047820749811303805
+        }
+      },
+      "internal": {
+        "all": {
+          "choiceLoss": 0.024795236092228574,
+          "expectedAccuracy": 0.677232142857143,
+          "expectedBrier": 0.2059808030156509,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04993394135600728
+        },
+        "distractor": {
+          "choiceLoss": 0.022589577715517565,
+          "expectedAccuracy": 0.6794146825396825,
+          "expectedBrier": 0.20186631029453128,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04802510701159868
+        },
+        "en": {
+          "choiceLoss": 0.022861649002626445,
+          "expectedAccuracy": 0.6792800453514739,
+          "expectedBrier": 0.20290995411278043,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.048796679542738926
+        },
+        "ko": {
+          "choiceLoss": 0.0267288231818307,
+          "expectedAccuracy": 0.6751842403628118,
+          "expectedBrier": 0.20905165191852138,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05107120316927565
+        },
+        "paraphrase": {
+          "choiceLoss": 0.028247334432484807,
+          "expectedAccuracy": 0.6643282312925171,
+          "expectedBrier": 0.21345492724501922,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05395596724511938
+        },
+        "plain": {
+          "choiceLoss": 0.023548796128683346,
+          "expectedAccuracy": 0.687953514739229,
+          "expectedBrier": 0.2026211715074022,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.047820749811303805
+        }
+      },
+      "linear": {
+        "all": {
+          "choiceLoss": 0.020264190696521522,
+          "expectedAccuracy": 0.7037863756613757,
+          "expectedBrier": 0.20709083482018129,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05557501855624472
+        },
+        "distractor": {
+          "choiceLoss": 0.01670282724794003,
+          "expectedAccuracy": 0.7241354875283447,
+          "expectedBrier": 0.19585602804493019,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0479015752295751
+        },
+        "en": {
+          "choiceLoss": 0.028575216763186688,
+          "expectedAccuracy": 0.6577475434618292,
+          "expectedBrier": 0.23468343199246963,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0748565896618679
+        },
+        "ko": {
+          "choiceLoss": 0.011953164629856359,
+          "expectedAccuracy": 0.7498252078609221,
+          "expectedBrier": 0.17949823764789294,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.03629344745062153
+        },
+        "paraphrase": {
+          "choiceLoss": 0.030478455754771545,
+          "expectedAccuracy": 0.645967970521542,
+          "expectedBrier": 0.24872913529983431,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.08699905397764773
+        },
+        "plain": {
+          "choiceLoss": 0.013611289086852996,
+          "expectedAccuracy": 0.7412556689342403,
+          "expectedBrier": 0.17668734111577936,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.03182442646151132
+        }
+      },
+      "neutralHistory": {
+        "all": {
+          "choiceLoss": 0.02213144249234475,
+          "expectedAccuracy": 0.6856953892668178,
+          "expectedBrier": 0.20303023660576555,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04964716854600576
+        },
+        "distractor": {
+          "choiceLoss": 0.024464227501821485,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20459314975258636,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04887729668334981
+        },
+        "en": {
+          "choiceLoss": 0.023973998432645048,
+          "expectedAccuracy": 0.6630291005291006,
+          "expectedBrier": 0.20440358983339063,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04917796583333054
+        },
+        "ko": {
+          "choiceLoss": 0.020288886552044444,
+          "expectedAccuracy": 0.7083616780045352,
+          "expectedBrier": 0.20165688337814047,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050116371258680986
+        },
+        "paraphrase": {
+          "choiceLoss": 0.025329426212884858,
+          "expectedAccuracy": 0.6606434240362812,
+          "expectedBrier": 0.2100189229418451,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0534378711615452
+        },
+        "plain": {
+          "choiceLoss": 0.016600673762327895,
+          "expectedAccuracy": 0.7286422902494332,
+          "expectedBrier": 0.1944786371228652,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04662633779312227
+        }
+      },
+      "noKey": {
+        "all": {
+          "choiceLoss": 0.026796193781156188,
+          "expectedAccuracy": 0.6703561980347694,
+          "expectedBrier": 0.20912014638002224,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05107232703145099
+        },
+        "distractor": {
+          "choiceLoss": 0.025878263653639592,
+          "expectedAccuracy": 0.6675595238095239,
+          "expectedBrier": 0.2061045488470974,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04897465962604274
+        },
+        "en": {
+          "choiceLoss": 0.025727168821153782,
+          "expectedAccuracy": 0.6686838624338625,
+          "expectedBrier": 0.20638783550748846,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04940904111891963
+        },
+        "ko": {
+          "choiceLoss": 0.02786521874115859,
+          "expectedAccuracy": 0.6720285336356765,
+          "expectedBrier": 0.211852457252556,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.052735612943982345
+        },
+        "paraphrase": {
+          "choiceLoss": 0.03050327304274673,
+          "expectedAccuracy": 0.6645266439909298,
+          "expectedBrier": 0.21686231679067672,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.055107418180514935
+        },
+        "plain": {
+          "choiceLoss": 0.02400704464708224,
+          "expectedAccuracy": 0.6789824263038549,
+          "expectedBrier": 0.20439357350229256,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.049134903287795274
+        }
+      },
+      "noValue": {
+        "all": {
+          "choiceLoss": 0.02166791103633209,
+          "expectedAccuracy": 0.6842285525321239,
+          "expectedBrier": 0.20288304790869685,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04996351130494972
+        },
+        "distractor": {
+          "choiceLoss": 0.022772537612763176,
+          "expectedAccuracy": 0.6719387755102041,
+          "expectedBrier": 0.20427832771209095,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05025416453191272
+        },
+        "en": {
+          "choiceLoss": 0.020351090638684625,
+          "expectedAccuracy": 0.6972978080120937,
+          "expectedBrier": 0.2010458458611373,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04944312965503764
+        },
+        "ko": {
+          "choiceLoss": 0.02298473143397955,
+          "expectedAccuracy": 0.6711592970521543,
+          "expectedBrier": 0.2047202499562564,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483892954861796
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02065955191425116,
+          "expectedAccuracy": 0.6915674603174603,
+          "expectedBrier": 0.20187298705184423,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04996180957017801
+        },
+        "plain": {
+          "choiceLoss": 0.021571643581981926,
+          "expectedAccuracy": 0.6891794217687075,
+          "expectedBrier": 0.2024978289621554,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04967455981275842
+        }
+      },
+      "reverse": {
+        "all": {
+          "choiceLoss": 0.027495316400391587,
+          "expectedAccuracy": 0.6614465230536659,
+          "expectedBrier": 0.22204807550627592,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.06330113353846929
+        },
+        "distractor": {
+          "choiceLoss": 0.028876289124409427,
+          "expectedAccuracy": 0.6530895691609977,
+          "expectedBrier": 0.2380813276695396,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.07795341297771514
+        },
+        "en": {
+          "choiceLoss": 0.02829335701892093,
+          "expectedAccuracy": 0.655640589569161,
+          "expectedBrier": 0.222167935145129,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.06262295255879304
+        },
+        "ko": {
+          "choiceLoss": 0.026697275781862248,
+          "expectedAccuracy": 0.6672524565381708,
+          "expectedBrier": 0.22192821586742287,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.06397931451814555
+        },
+        "paraphrase": {
+          "choiceLoss": 0.026001284429855855,
+          "expectedAccuracy": 0.6724985827664399,
+          "expectedBrier": 0.20972259508560095,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05246968508833004
+        },
+        "plain": {
+          "choiceLoss": 0.02760837564690948,
+          "expectedAccuracy": 0.6587514172335601,
+          "expectedBrier": 0.2183403037636872,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0594803025493627
+        }
+      },
+      "swap": {
+        "all": {
+          "choiceLoss": 0.029286427231915952,
+          "expectedAccuracy": 0.6668934240362812,
+          "expectedBrier": 0.21479449385282898,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05425644105349795
+        },
+        "distractor": {
+          "choiceLoss": 0.032722829801777174,
+          "expectedAccuracy": 0.6546272675736962,
+          "expectedBrier": 0.2240946710477737,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.060120215678581466
+        },
+        "en": {
+          "choiceLoss": 0.03398738229189357,
+          "expectedAccuracy": 0.6545918367346938,
+          "expectedBrier": 0.22126876030995415,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05602975245064556
+        },
+        "ko": {
+          "choiceLoss": 0.024585472171938336,
+          "expectedAccuracy": 0.6791950113378684,
+          "expectedBrier": 0.20832022739570372,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.052483129656350345
+        },
+        "paraphrase": {
+          "choiceLoss": 0.024815501228095213,
+          "expectedAccuracy": 0.6827947845804989,
+          "expectedBrier": 0.2057295774851962,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.04966245068968596
+        },
+        "plain": {
+          "choiceLoss": 0.03032095066587548,
+          "expectedAccuracy": 0.6632582199546486,
+          "expectedBrier": 0.21455923302551694,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.05298665679222643
+        }
+      },
+      "uniform": {
+        "all": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6687074829931973,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "distractor": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6687074829931974,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "en": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6687074829931973,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "ko": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6687074829931973,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6687074829931974,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        },
+        "plain": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6687074829931974,
+          "expectedBrier": 0.20461884982185735,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050483190994469185
+        }
+      },
+      "upper": {
+        "all": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "distractor": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "en": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "ko": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "paraphrase": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        },
+        "plain": {
+          "choiceLoss": 0.0,
+          "expectedAccuracy": 0.819047619047619,
+          "expectedBrier": 0.13125162556741504,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.0
+        }
+      },
+      "zero": {
+        "all": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20474928242236126,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050613623594973116
+        },
+        "distractor": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20474928242236126,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050613623594973116
+        },
+        "en": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20474928242236126,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050613623594973116
+        },
+        "ko": {
+          "choiceLoss": 0.022884033259973107,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20474928242236126,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050613623594973116
+        },
+        "paraphrase": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20474928242236126,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050613623594973116
+        },
+        "plain": {
+          "choiceLoss": 0.02288403325997311,
+          "expectedAccuracy": 0.6678004535147393,
+          "expectedBrier": 0.20474928242236126,
+          "floor": 0.13125162556741504,
+          "readingLoss": 0.050613623594973116
+        }
+      }
+    }
+  },
+  "verification": {
+    "checked": 1296,
+    "minTrainingSeparation": "108/6125",
+    "population": {
+      "knownFixedAccuracy": "23/30",
+      "knownFixedRisk": "2294603/14264250",
+      "optimalAccuracy": "86/105",
+      "optimalRisk": "133729/1018875",
+      "uniformAccuracy": "983/1470",
+      "uniformRisk": "20431141/99849750"
+    }
+  }
+}
