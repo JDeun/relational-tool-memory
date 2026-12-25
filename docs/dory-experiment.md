@@ -8785,3 +8785,45 @@ done
 2. 기준 판정에서 바꿀 수 있는 집합을 다섯 가지로 정한다. A는 양쪽 모두 보류하고 관계를 신뢰한 쌍, B는 조기 종료하지 않은 모든 지목, C는 B에 더해 두 방향이 모두 확실하되 관계를 신뢰하고 부호 조합이 그 관계와 충돌하는 쌍, D는 C에 더해 짝의 판정을 전달한 쌍 전체, E는 전체다. 이 집합은 모두 정답을 보지 않고 구한다. 판정이 바뀐 위치가 A 밖에도 있는지 확인한다. 실제 2와 3의 종료 판정이 하나라도 다르면 비교를 중단한다.
 3. 집합 안에서만 모든 오답을 맞힐 수 있다고 놓으면 상한은 기준 정답 수에 집합 안의 오답 수를 더한 값이다. 특정 상황을 빼면 그 상황의 정답과 집합 안 오답을 함께 뺀다. 이 상한도 주 등록의 두 정확도 조건을 만족하지 못하면 해당 범위의 변경만으로는 불가능하다. **A의 상한이 한 상황 제외에서 막힐 것**으로 예상한다. 비용과 모델이 실제로 고칠 가능성은 이 상한 계산에 포함하지 않는다.
 4. 상한 통과에 필요한 최소 정정 지목 수도 구한다. 상황 i의 기준 오답 중 변경 가능한 수를 mᵢ, 상황 i를 뺀 기준과 최고 직접의 정답 차이를 dᵢ, 전체 정정 개수를 k라 한다. 상황 i에서 고치는 수는 k + dᵢ − 1 이하여야 한 상황 제외 후에도 이긴다. 이 상한과 mᵢ 중 작은 값이 모두 음이 아니고 그 합이 k 이상이면 k개 배정이 가능하다. 총점도 넘는 최초의 k를 찾는다. 작은 합성 예시에서는 가능한 정정 조합을 전부 열거해 검산한다. 정답은 사후 상한에만 사용하며 이 결과로 새 패널의 임계값을 고르지 않는다.
+
+### 남은 행만 고칠 때의 한계와 규칙의 역할
+
+[검산 등록](https://github.com/JDeun/relational-tool-memory/commit/da1854d4f99d1b20a392d32c7c549dbc887234fa) · [구현](https://github.com/JDeun/relational-tool-memory/commit/d9264e768a01fc8fde8d5215e38633c516f2a8db) · [정수 계산](../research/evaluations/rtm_repair_memodaydory_bridge_bound.py) · [전수 열거 대조](../tests/test_repair_memodaydory_bridge_bound.py) · [이전 24상황의 집계](../research/results/rtm-dory2-relay-fc6e69e0f/bound.json)
+
+같은 조기 판정과 관계 전달을 적용한 **과거 모의 결과**를 기준으로 나머지 오답을 어디까지 고쳐야 하는지 계산했다. 비교 기준은 두 후속 경로 중 189/192를 기록한 규칙 8이다. 이전 경로 2는 같은 입력의 단독 계산으로, 새 실측의 주 후보 번호와 구분해야 한다. 당시 다른 종료 규칙까지 포함하면 190/192인 대조도 있으므로 이 표는 전체 최고 성능을 나타내지 않는다.
+
+| 변경 가능한 지목 | 개수 | 이전 2 상한 / 한 상황 제외 최저 차이 / 필요 정정 | 이전 8 상한 / 한 상황 제외 최저 차이 / 필요 정정 |
+| --- | ---: | ---: | ---: |
+| A 양쪽 보류·관계 신뢰 | 18 | 190 / −1 / 불가능 | 192 / +1 / 2 |
+| B 조기 종료하지 않은 행 | 30 | 192 / +1 / 4 | 192 / +1 / 2 |
+| C 확신과 관계 충돌 추가 | 30 | 192 / +1 / 4 | 192 / +1 / 2 |
+| D 전달한 쌍까지 추가 | 50 | 192 / +1 / 4 | 192 / +1 / 2 |
+| E 모든 행 | 192 | 192 / +1 / 4 | 192 / +1 / 2 |
+
+- 이전 2는 187개를 맞혔다. A의 세 오답을 전부 고치면 총점은 이기지만, 두 오답이 몰린 10번 상황을 빼면 여전히 한 개 뒤진다. 6번·20번에 하나씩 있는 A 바깥 오답은 모두 B 안에 있다. 고칠 범위를 B까지 넓히면 5개 오답 중 최소 4개를 적절하게 고쳐야 두 정확도 조건이 성립한다.
+- 이전 8은 A 바깥의 두 오답을 이미 맞혔다. 따라서 A만으로도 10번과 23번에서 각각 한 개 이상 고치면 된다. A로는 두 경로에서 모두 한계에 걸릴 것이라는 예상은 **한쪽에서만 맞았다**. 이 계산은 나머지 맞힌 답을 유지할 때의 한계다. 192는 이론상 상한이다.
+- 다음 설계에서는 학습 관계를 보류한 지목에서도 유용한 기본 계산을 보존해야 한다. 규칙을 양쪽에 똑같이 적용하고 추가 쓰기의 순기여를 분리하는 대조가 필요하다. 규칙의 두 정답을 학습의 성과로 셀 수 없다.
+
+정정 개수의 최소값을 합성 조건 4,130가지에서 독립적인 전수 열거와 대조했다. 신뢰 여부·두 부호·관계 게이트의 80가지 조합과 좌우 교환도 검증했다. 아래 첫 부분은 이전 원본만 읽는다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+py=${py:-python}
+dy=research/evaluations/rtm_repair_memodaydory
+rrprev=research/results/rtm-dory2-relay-fc6e69e0f
+tb=$(mktemp -d)
+"$py" ${dy}_bridge_bound.py > "$tb/a.json"
+"$py" ${dy}_bridge_bound.py > "$tb/b.json"
+cmp "$tb/a.json" "$tb/b.json"
+if test -f "$rrprev/bound.json"; then cmp "$tb/a.json" "$rrprev/bound.json"; else cp -n "$tb/a.json" "$rrprev/bound.json"; fi
+```
+
+아래 부분은 [12경로의 봉인과 다섯 검산](#12경로-봉인-후-다섯-검산)을 전부 마치고 그때의 셸 변수를 사용한다. 이 상한으로 주 판정을 바꾸지 않는다.
+
+```bash
+"$py" ${dy}_bridge_bound.py --folder "$rr" --seal "$digest" > "$tmp/first.json"
+"$py" ${dy}_bridge_bound.py --folder "$rr" --seal "$digest" > "$tmp/second.json"
+cmp "$tmp/first.json" "$tmp/second.json"
+if test -f "$rr/bound.json"; then cmp "$tmp/first.json" "$rr/bound.json"; else cp -n "$tmp/first.json" "$rr/bound.json"; fi
+```
