@@ -1,0 +1,1 @@
+{"block":128,"kinds":["independent","same","zero","triple","oneULP"],"methods":["dense","stream"],"numpy":"2.5.5","python":"3.13.13","raw":"cd1464e137634b8eb8f7cbff3bbeb4d5aa5d95c0b021cb8a1f19c7de092b0104","registration":"4b212e59a6189fd0692b33dca1c94974655aa48f","seeds":[988201,988202,988203,988204,988205,988206,988207,988208],"synthetic":true,"threshold":1e-10,"width":3072}
