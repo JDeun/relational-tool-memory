@@ -1,0 +1,249 @@
+{
+  "held": false,
+  "numpy": "2.5.5",
+  "predictions": null,
+  "python": "3.13.13",
+  "registration": "e363dd49640c24de06416a92016e67edfaf5f4c1",
+  "rows": [
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        0,
+        0,
+        0
+      ],
+      "input": "\"oak '#tag' ash\"",
+      "option": "comments=True",
+      "output": "['oak', '#tag', 'ash']",
+      "tool": "shlex.split"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        0,
+        0,
+        1
+      ],
+      "input": "\"oak '#tag' ash\"",
+      "option": "comments=False",
+      "output": "['oak', '#tag', 'ash']",
+      "tool": "shlex.split"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        1,
+        0,
+        0
+      ],
+      "input": "'a&lt;b &amp; c'",
+      "option": "xml.sax.saxutils.unescape",
+      "output": "'a<b & c'",
+      "tool": "Entity decoding"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        1,
+        0,
+        1
+      ],
+      "input": "'a&lt;b &amp; c'",
+      "option": "html.unescape",
+      "output": "'a<b & c'",
+      "tool": "Entity decoding"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        2,
+        0,
+        0
+      ],
+      "input": "'ab,\"c,d\",ef'",
+      "option": "strict=False",
+      "output": "['ab', 'c,d', 'ef']",
+      "tool": "next(csv.reader([input], ...))"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        2,
+        0,
+        1
+      ],
+      "input": "'ab,\"c,d\",ef'",
+      "option": "strict=True",
+      "output": "['ab', 'c,d', 'ef']",
+      "tool": "next(csv.reader([input], ...))"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        3,
+        0,
+        0
+      ],
+      "input": "'ice cream'",
+      "option": "width=4, break_long_words=True",
+      "output": "['ice', 'crea', 'm']",
+      "tool": "textwrap.wrap"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        3,
+        0,
+        1
+      ],
+      "input": "'ice cream'",
+      "option": "width=4, break_long_words=False",
+      "output": "['ice', 'cream']",
+      "tool": "textwrap.wrap"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        4,
+        0,
+        0
+      ],
+      "input": "00 01 01 00",
+      "option": "dtype='<i2'",
+      "output": "[256, 1]",
+      "tool": "numpy.frombuffer(bytes.fromhex(input), dtype)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        4,
+        0,
+        1
+      ],
+      "input": "00 01 01 00",
+      "option": "dtype='<i4'",
+      "output": "[65792]",
+      "tool": "numpy.frombuffer(bytes.fromhex(input), dtype)"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        5,
+        0,
+        0
+      ],
+      "input": "123",
+      "option": "base=2",
+      "output": "ValueError",
+      "tool": "int(input, base)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        5,
+        0,
+        1
+      ],
+      "input": "123",
+      "option": "base=8",
+      "output": "83",
+      "tool": "int(input, base)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        6,
+        0,
+        0
+      ],
+      "input": "80 01",
+      "option": "fmt='>h'",
+      "output": "(-32767,)",
+      "tool": "struct.unpack(fmt, bytes.fromhex(input))"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        6,
+        0,
+        1
+      ],
+      "input": "80 01",
+      "option": "fmt='<i'",
+      "output": "error",
+      "tool": "struct.unpack(fmt, bytes.fromhex(input))"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        7,
+        0,
+        0
+      ],
+      "input": "lib/io.py",
+      "option": "path=PureWindowsPath(input)",
+      "output": "True",
+      "tool": "path.match('lib/*.py')"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        7,
+        0,
+        1
+      ],
+      "input": "lib/io.py",
+      "option": "path=PurePosixPath(input)",
+      "output": "True",
+      "tool": "path.match('lib/*.py')"
+    }
+  ]
+}
