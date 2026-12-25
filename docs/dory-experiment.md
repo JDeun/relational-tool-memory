@@ -13,6 +13,7 @@
 | [수치 일치와 경계 보류 33개 경로](#수치-일치와-경계-보류-33개-경로의-결과) | 주 후보 27은 63/64로 최고 직접 31의 62개를 넘었지만 8·21·32와 모든 판정이 같았다. 근접 수축의 추가 이득이 없고, 18은 64개였다. [상태와 복원](#33개-경로의-상태와-정정-복원)도 검산했다. |
 | [42층 학습 관계 기억](#42층-학습-기억-10개-경로의-결과) | 28쌍의 관계를 모두 맞히고 4쌍을 보류했다. 내부 쓰기와 입력 단독은 같은 62/64였고 시간과 두 피크 기준도 실패했다. [같은 관계를 양쪽에 전달한 모의 결과](#직접-계산에도-같은-전달을-허용했을-때)는 모두 64/64였다. |
 | [42층 방향 쓰기 12경로](#사전-등록--같은-조기-판독과-관계-전달-뒤에-남는-42층-방향-쓰기) | 같은 조기 판독과 전달을 직접 계산에도 허용하고, 남은 두 보고에만 쓰는 학습 방향의 효과를 분리한다. [실행과 검산 순서](#방향-쓰기-12경로의-재현과-봉인-순서) |
+| [42층 방향 쓰기와 46층 종료](#방향-쓰기와-잔차만-전달하는-대조의-결과) | 합성 모형에서 규칙과 전달만 썼을 때보다 계산은 줄었으나 출력 직접 보정보다 더 많은 행을 계산했다. [가중치를 고정한 교차 검산](#가중치를-고정하고-정밀도만-바꾼-검산-결과)에서 모형별 차이를 확인했다. |
 | [42층 이후 한쪽만 계산한 모의 결과](#42층-이후-계산을-줄일-때-관계와-개별-답의-오류) | 이전 자료에서 86개 관계를 맞혔어도 잘못 남긴 답이 전파됐다. 같은 입력 단독 184→186, 규칙 188→188이지만 한 상황 제외 기준을 통과하지 못했다. 토큰×층의 7.76% 감소는 실측 시간이나 메모리 감소율이 아니다. |
 | [개별 방향 확인](#묶음-전체를-빼고-학습한-방향-확인-결과)과 [직접 조기 종료](#같은-답을-더-일찍-낸-직접-대조와-남은-40개-지목) | 이전 합성 자료에서 관계로 답을 복원하는 대신 같은 67쌍의 방향을 즉시 읽어도 결과가 같았다. 지목별로 152개를 종료한 뒤 남은 40개에서 규칙 경로가 단독보다 3개 더 맞혔다. [행 선택 구현](#선택한-행만-계속하는-합성-구현)은 작은 모형에서 검증했다. |
 | [짝의 방향 전달](#확실한-짝을-이용한-42층-전달-결과)과 [정정 민감도](#과거-한-상황의-정정에-대한-민감도) | 이전 묶음에서 남은 40개 중 10개를 추가 종료했다. 학습 상황 하나의 모든 정정에서 같은 답이 나와야 한다는 조건은 좋은 답까지 보류해 탈락했다. |
@@ -8894,3 +8895,39 @@ if test -f "$rc/scores.json"; then cmp "$tmp/score-1.json" "$rc/scores.json"; el
 1. 같은 48개 구성과 일곱 경로를 사용한다. FP32로 생성한 전체 가중치를 FP64로 변환한 경우와 FP64로 생성한 전체 가중치를 FP32로 변환한 경우를 각각 한 번씩 추가한다. 관계·방향 계수는 각 구성의 동일한 FP64 원본을 실행 정밀도로 변환한다. 생성한 두 가중치 집합의 텐서별 차이도 확인한다.
 2. 실험 구현과 원본을 순서대로 원격에 고정하고, 원래 생성 정밀도에서 봉인된 결과와 비교한다. 행 축소 없이 재계산한 독립 결과와 같은 정밀도에서의 비트 재현 검증은 위 절차와 동일하다. 두 실행 정밀도 간에는 각 경로의 종료 위치·전달·최종 판정이 전부 같고, 두 대조보다 먼저 종료한 위치도 같을 것으로 예측한다. 집계가 같아도 위치가 다르면 실패다.
 3. 같은 가중치의 수치 민감도 검증으로 한정한다. 새 독립 표본으로 세지 않으며 기존 계산량 판정을 대체하지 않는다.
+
+### 가중치를 고정하고 정밀도만 바꾼 검산 결과
+
+**두 가중치 집합의 차이가 조기 종료 결과를 갈랐다.** 각 집합을 유지하고 실행 정밀도만 바꾸면 일곱 경로의 종료 층, 짝 전달 여부, 최종 판정이 모두 원래 위치에서 재현됐다. 학습 방향을 쓴 경로만 두 대조보다 먼저 종료한 0행과 4행의 차이도 그대로였다. 두 경우 모두 출력만 보정하는 직접 대조보다 계산량이 많았다.
+
+[검산 등록](https://github.com/JDeun/relational-tool-memory/commit/527388a456a4e355dc451a378beb4bcd0bb21a04) · [구현 고정](https://github.com/JDeun/relational-tool-memory/commit/7d2dc66f746e72bfc70082348fe53b11c6c59f37) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/25e9df3febfc8f1f1a56472f27d25501a8f5b2ac) · [계산](../research/evaluations/rtm_repair_memodaydory_crossing_cast.py) · [메타데이터](../research/results/rtm-dory2-crossing-cast-527388a45/cast.json) · [원본](../research/results/rtm-dory2-crossing-cast-527388a45/cast.npz) · [검산](../research/results/rtm-dory2-crossing-cast-527388a45/scores.json)
+
+| 가중치 생성 | 실행 | 두 대조보다 먼저 종료한 위치 | 내부 쓰기 행×층 | 판독 보정 행×층 |
+| --- | --- | --- | ---: | ---: |
+| FP32 | FP32와 FP64 | 없음 | 1,821 | 1,381 |
+| FP64 | FP64와 FP32 | 구성 6의 4·5행과 구성 14의 0·1행 | 1,547 | 1,227 |
+
+두 원래 모형의 가중치를 FP32로 맞춘 후 비교하면 713개 이름 모두에서 한 성분 이상 차이가 있었다. 이름별로 합산한 차이는 26,485개다. 합성 모형은 여러 층에서 같은 텐서를 다시 참조하므로 고유한 매개변수 개수로 해석하지 않는다. 정밀도를 바꿔 추가한 두 조합도 독립 계산과의 허용 오차 및 비트 재현 검사를 통과했다. 두 번의 검산 결과가 일치했다. 두 모형 모두 합성 계수이며 실제 4B의 시간·메모리나 관계 정확도는 이 결과에서 알 수 없다.
+
+다음 명령은 두 실험의 원격 봉인 확인 후 실행한다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+py=${py:-python}
+dy=research/evaluations/rtm_repair_memodaydory
+"$py" -m unittest discover -s tests -p 'test_repair_memodaydory_crossing*.py'
+rebuild=$(mktemp -d)
+"$py" ${dy}_crossing_cast.py collect "$rebuild/cast.json"
+for ext in npz json; do cmp "$rebuild/cast.$ext" "research/results/rtm-dory2-crossing-cast-527388a45/cast.$ext"; done
+rc=research/results/rtm-dory2-crossing-d8f67fdd8
+cc=research/results/rtm-dory2-crossing-cast-527388a45
+tmp=$(mktemp -d)
+seal=e845c50306809dae8056d0c249306a1edde38368de0449a37e9ba5c06bbd8dc5
+for i in 1 2; do
+    "$py" ${dy}_crossing_cast.py score "$cc/cast.json" --seal "$seal" --prior "$rc/crossing.json" > "$tmp/score-$i.json"
+done
+cmp "$tmp/score-1.json" "$tmp/score-2.json"
+if test -f "$cc/scores.json"; then cmp "$tmp/score-1.json" "$cc/scores.json"; else cp -n "$tmp/score-1.json" "$cc/scores.json"; fi
+```
