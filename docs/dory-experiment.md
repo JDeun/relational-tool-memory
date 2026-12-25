@@ -17,6 +17,7 @@
 | [짝의 방향 전달](#확실한-짝을-이용한-42층-전달-결과)과 [정정 민감도](#과거-한-상황의-정정에-대한-민감도) | 이전 묶음에서 남은 40개 중 10개를 추가 종료했다. 학습 상황 하나의 모든 정정에서 같은 답이 나와야 한다는 조건은 좋은 답까지 보류해 탈락했다. |
 | [42층 직후 판독의 직접 재현](#42층-직후-판독의-직접-재현-결과) | 학습한 관계가 종료 수를 152→156개로 늘렸으나, 개입 직후의 정규화 선형 판독은 직접 계산으로 모두 재현됐다. 이후 층을 통과한 최종 성능은 별도 문제다. |
 | [42층 정정 뒤 마지막 토큰 재계산](#42층-정정-뒤-마지막-토큰을-다시-계산한-결과) | 합성 모형에서 네 번 정정까지 전체 재실행보다 빨랐다. 직접 계산보다 느리고 유지 공간이 컸으며 20개 구성 중 2개는 수치 검산에 실패했다. |
+| [42층에서 보류하고 46층에서 다시 판단](#네-층-뒤에-다시-판단한-합성-결과) | 합성 계수로 내부 쓰기 후 점수가 달라졌지만, 같은 관계를 전달만 한 경우와 종료 시점과 판정이 같았다. 추가 계산을 줄이지 못했다. |
 | [수축과 판정선 이동의 한계](#수축과-판정선-이동을-함께-허용한-합성-검산-결과) | 같은 답이 맞는 세 쌍에서는 부분 수축이 개별 정답 수를 높인 경우에도 양쪽을 모두 맞힌 쌍 수의 최댓값은 완전 평균으로 얻을 수 있었다. 33개 경로 실측의 보조 검산을 준비했다. |
 | [보고서 표기 위치의 영향](#보고서-위치로-답을-맞히는-지름길) | 합성 배치에서 질문 종류와 지목한 보고서의 접두어만으로 20/32를 맞힐 수 있다. 위치를 반대로 한 표를 같은 비중으로 합치면 이 단서만으로는 16/32가 한계다. |
 | [접두어와 수치 변경 위치를 따로 교차](#두-표기-변경을-독립적으로-교차한-결과) | 합성 검산에서 두 단서를 함께 반전하거나 네 조합을 균등하게 쓰면 위치 정보로만 답을 추측한 상한이 62.5%에서 50%로 낮아졌다. |
@@ -8350,3 +8351,58 @@ fi
 3. 폭 8, 52개 층, 한 번 반복, [가상 보고서 8행](../tests/test_repair_memodaydory_isolate_model.py), [가중치 구성](../tests/test_repair_memodaydory_suffix_model.py)을 쓴다. 인덱스 0∼23에 대해 생성기 시드 981101에 인덱스를 더한다. 0은 패딩으로 보존하고 1∼31을 한 번 무작위 치환한다. 이어 표준정규분포에서 관계 계수 18개와 방향 계수 9개를 뽑아 각각 0.28, 0.31을 곱하고 방향 절편은 0으로 둔다. 반복 종료는 6·42·43·46·47·50 순서로 네 번 반복한다. 동일한 인덱스에서 FP64로 뽑고 FP32로도 변환한다. 이 계수는 조기 종료와 보류를 시험하기 위한 합성 값이다. 이번에는 관계를 새로 학습하거나 실제 정답을 부여하지 않는다.
 4. 각 정밀도에서 행을 줄이지 않는 독립 순환식 구현과 대조한다. 판정, 종료 층, 전달 여부는 전부 일치하고 지목별 종료 판독, 게이트, 쓰기 벡터는 FP64 절대·상대 오차 각각 $10^{-12}$, FP32 각각 $2\times10^{-5}$ 안에 들어야 한다. 42번에서 전부 종료, 한쪽만 계속, 이후 일부가 더 종료, 최종 층까지 계속하는 조건은 별도 합성 검사에서도 확인한다. 재계산한 결과는 같은 구현에서 비트 단위로 재현돼야 한다.
 5. 원본을 원격 봉인한 뒤 위 검산과 함께 각 경로의 종료 층별 행 수와 전달 횟수, 42번 이후 더 계산한 행×층 수를 보고한다. 46번에서 끝나면 4, 최종까지 가면 9다. **쓰기 이후 층이 판정 과정에 영향을 준다면** 42번에서 같은 행을 남긴 `learned`와 `plain`의 46번 종료 여부가 한 곳 이상 달라질 것으로 예측한다. `direct`와의 비교, 쓰기 반전, 차이가 양방향으로 나는지를 구분한다. 두 정밀도에서 모두 독립 검산이 통과하고 뒤쪽 계산량이 `plain`과 `direct`보다 작아야 이 합성 시험에서 계산 절감 후보로 남긴다. 종료가 바뀌어도 성능·시간·메모리 우위를 뜻하지 않는다.
+
+### 네 층 뒤에 다시 판단한 합성 결과
+
+**계산 절감 후보에서 탈락했다.** 42번 층에서 확실한 답을 짝에게 전달한 뒤, 나머지 행에 내부 쓰기를 적용해도 전달만 한 `plain`에 비해 46번에서 더 끝난 행이 하나도 없었다. 두 경로의 최종 판정도 같았다. 이번에는 합성 계수를 사용했고 실제 정답은 없다. `learned`는 향후 학습 계수를 넣을 경로 이름이다.
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/e2911c0528bcaba8ba90135390e9a9cfebd304a3) · [구현](https://github.com/JDeun/relational-tool-memory/commit/75b30eb8eb460386909ff346ecf4aa3c2235918b) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/d3706cf87b51577b7c3187a0725b226df62d1584) · [실행 정보](../research/results/rtm-dory2-cascade-e2911c052/cascade.json) · [판정·종료 층 원본](../research/results/rtm-dory2-cascade-e2911c052/cascade.npz) · [검산](../research/results/rtm-dory2-cascade-e2911c052/scores.json)
+
+| 모형 | 경로 | 42 / 46 / 51번 종료 행 | 42 / 46번 전달 행 | 마지막까지 간 배치 | 42번 이후 행×층 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| FP32 | `learned` | 75 / 17 / 100 | 13 / 4 | 23 | 968 |
+| FP32 | `plain` | 75 / 17 / 100 | 13 / 4 | 23 | 968 |
+| FP32 | `direct` | 75 / 11 / 106 | 13 / 3 | 22 | 998 |
+| FP32 | `reverse` | 75 / 17 / 100 | 13 / 4 | 23 | 968 |
+| FP32 | `zero` | 62 / 13 / 117 | 0 / 0 | 23 | 1,105 |
+| FP64 | `learned` | 96 / 4 / 92 | 14 / 0 | 19 | 844 |
+| FP64 | `plain` | 96 / 4 / 92 | 14 / 0 | 19 | 844 |
+| FP64 | `direct` | 96 / 4 / 92 | 14 / 0 | 19 | 844 |
+| FP64 | `reverse` | 96 / 6 / 90 | 14 / 1 | 19 | 834 |
+| FP64 | `zero` | 82 / 6 / 104 | 0 / 0 | 22 | 960 |
+
+- **전달과 쓰기를 구분했다.** FP32에서는 관계를 0으로 지울 때와 비교해 전달만으로도 137행×층, FP64에서는 116행×층을 줄였다. 별도로 42번 층에 쓴 경우에 더 줄어든 양은 두 구성 모두 0이다. `direct` 대비 FP32에서는 8행이 먼저 끝나고 2행이 늦게 끝나서 30행×층이 줄었다. 최종 층까지 가야 하는 배치는 오히려 하나 더 많았다. FP64에서는 `direct`와도 계산량이 같았다.
+- **점수가 달라져도 결정을 바꾸지는 않았다.** 봉인 자료의 추가 점검에서 FP32는 90행에 0이 아닌 쓰기가 있었고 54행이 42번에서 보류됐다. 그 54행 모두 종료 시점의 자체 점수가 `plain`과 달랐다. 최대 차이는 0.06552였다. FP64는 80행 중 30행을 더 계산했고 30행의 점수가 달라졌으며 최대 차이는 0.06065였다. 반대 방향으로 썼을 때 FP64에서 두 행이 더 빨리 끝났고 최종 판정 두 개가 달라졌다. 바뀐 두 집합은 같지 않다.
+- **수치와 구현 검산은 통과했다.** [행을 두 번 줄인 구현](../research/evaluations/rtm_repair_memodaydory_cascade_model.py)과 [전체 행을 유지한 순환식 대조](../research/evaluations/rtm_repair_memodaydory_cascade_check.py) 사이에 종료 층·부호·전달 여부의 차이가 없었다. 종료 점수·게이트·벡터의 최대 절대 오차는 FP32에서 $1.73\times10^{-6}$ 미만, FP64에서 $4.56\times10^{-15}$ 미만이었다. 같은 구현의 재실행 결과도 비트 단위로 일치했다. [원래 쌍 유지](../research/evaluations/rtm_repair_memodaydory_cascade_rows.py)와 [전달 조건](../research/evaluations/rtm_repair_memodaydory_cascade_exit.py)을 포함한 합성 검사 17개가 통과했다.
+- 두 구성의 입력과 판독 계수는 같은 난수에서 변환했지만, 기존 소형 모형의 본체 가중치는 자료형별로 난수를 새로 생성한다. 예를 들어 임베딩의 최대 차이는 약 0.71이다. 따라서 표의 두 묶음 사이 차이를 정밀도의 효과로 볼 수 없다. 각 묶음 안에서는 경로끼리 같은 본체와 입력을 사용했다. 192개 행은 단계별 제어 흐름을 점검한 행 수다.
+
+### 두 단계 종료 검산 재현
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m unittest test_repair_memodaydory_cascade_{check,exit,rows,model} -q
+tmp=$(mktemp -d)
+f=research/results/rtm-dory2-cascade-e2911c052
+script=research/evaluations/rtm_repair_memodaydory_cascade.py
+python "$script" score "$f/cascade.json" --sha 409cd401d9e66fb5dc58104c470412431c94392cedaf9f02ef5d39ecc283800b > "$tmp/scores.json"
+cmp "$tmp/scores.json" "$f/scores.json"
+python "$script" collect "$tmp/cascade.json"
+cmp "$tmp/cascade.npz" "$f/cascade.npz"
+```
+
+종료 시점 자체 점수가 달라진 행은 아래와 같이 확인한다. 전송받은 답의 부호와 수신자의 자체 점수는 다를 수 있다.
+
+```python
+import numpy as np
+import rtm_regex_alert as io
+from pathlib import Path
+x=io.load(Path("research/results/rtm-dory2-cascade-e2911c052/cascade.json"),"409cd401d9e66fb5dc58104c470412431c94392cedaf9f02ef5d39ecc283800b")
+for f in ("fp32","fp64"):
+    exits=x[f+"_exit"][:,0]
+    written=(x[f+"_delta"][:,0]!=0).any(-1)
+    reached=(exits>42) & written
+    difference=np.abs(x[f+"_point"][:,0]-x[f+"_point"][:,1])
+    print(f, written.sum(), reached.sum(), (reached & (exits==46)).sum(),
+          (difference>0).sum(), difference.max())
+```
