@@ -6577,3 +6577,16 @@ cmp "$temp/undo.npz" "$undo/undo.npz"
 python ${dy}_undo.py audit "$temp" 960dfc6ba2975d052c5e92d9bf2e5db23ed2d93b7bcf12ad1336cea5fb390a0d > "$temp/audit.json"
 cmp "$temp/audit.json" "$undo/audit.json"
 ```
+
+### 두 끝점의 차이에 같은 처리를 한 직접 대조
+
+[초기 쓰기와 같은 차이 계산](../research/evaluations/rtm_repair_memodaydory_gap_model.py)을 [직접 계산](../research/evaluations/rtm_repair_memodaydory_gapdirect_model.py)에도 연결했다. 첫 대조는 각 질문의 마지막 토큰에서 얻은 두 상태를, 둘째는 각 보고서가 끝나는 지점의 상태도 함께 쓴다. 둘 다 모델의 상태를 바꾸지 않고 한 번의 반복으로 얻은 원래 점수에 반대 부호인 수를 더한다. 마지막 항인 상수 계수는 사용하지 않는다. 따라서 동일한 방향으로 두 답을 보정하는 기존 상수 대조를 따로 유지할 필요가 있다.
+
+마지막 상태를 각각 단위 길이로 바꾼 차이를 $v$라 하면 주 변환은 $v / \sqrt{\|v\|^2 + (1/16)^2}$이다. 보고서까지 쓰는 대조는 두 보고서 끝점의 **차이를 먼저** 구해 단위 길이로 바꾸고 입력에 이어 붙인다. 기존 학습 계수를 적용한 뒤 두 질문 끝점 중 짧은 길이의 5%에 훈련 때 고정한 점수 환산 계수를 곱한 값으로 크기를 제한한다. $v/2$로 변환을 교체한 경우에는 제한을 걸기 전 두 직접 점수 보정값의 반차와 일치함을 모의 모델에서 확인했다.
+
+[NumPy 검산기](../research/evaluations/rtm_repair_memodaydory_gaptrace.py)는 같은 변환과 한계를 FP64로 다시 계산한다. 누적 연산의 허용 오차는 FP32 기계 엡실론의 16배에서 시작한 경험적 한계다. 정규화·뺄셈과 행렬의 절댓값을 통해 전파하므로 차이가 극소일 때 방향 검증이 느슨해질 수 있다. 반대 부호, 마스크, 덧셈 뒤 실제 값과 실제 변화는 FP32 비트로 별도 대조한다. 직접 보정에서는 마스크와 실제 점수를 대조한다. 7·128·3,072차원 합성 배열 및 장난감 모델로 확인했다. 이 검증만으로 실제 모델의 성능을 판정하지 않는다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python -m unittest test_repair_memodaydory_gapdirect_model test_repair_memodaydory_gaptrace
+```
