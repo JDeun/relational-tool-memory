@@ -1,0 +1,1452 @@
+{
+  "adopted": false,
+  "audit": {
+    "allOppositePairs": 768,
+    "ambiguous": {
+      "before": 192,
+      "chosen": 0,
+      "irrelevant": 192,
+      "orthogonal": 384,
+      "withdrawn": 192
+    },
+    "bothCorrectDirect": 384,
+    "counts": {
+      "before": 384,
+      "chosen": 768,
+      "irrelevant": 384,
+      "orthogonal": 384,
+      "withdrawn": 384
+    },
+    "groups": {
+      "before": 192,
+      "chosen": 384,
+      "irrelevant": 192,
+      "orthogonal": 384,
+      "withdrawn": 192
+    },
+    "matchedPairs": 384,
+    "rows": 768,
+    "selectorUniqueIfJoined": 768,
+    "selectorsPerHistory": {
+      "before": 4,
+      "chosen": 2,
+      "irrelevant": 4,
+      "orthogonal": 2,
+      "withdrawn": 4
+    }
+  },
+  "mechanism": true,
+  "pairLoss": true,
+  "pairedRows": 768,
+  "rows": 1536,
+  "rowsPerTool": 192,
+  "seeds": {
+    "991001": {
+      "arms": {
+        "chosen": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "edited": {
+          "agreeChosen": 0,
+          "answered": 1536,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 0,
+          "byTool": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "8": 0,
+            "9": 0
+          },
+          "correct": 0,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 1536,
+          "language": {
+            "en": {
+              "correct": 0,
+              "deferred": 0,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 0,
+              "deferred": 0,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "8": 0,
+            "9": 0
+          },
+          "lostVsChosen": 1536,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "folded": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "irrelevant": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 268,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "memory": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "orthogonal": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 253,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "plain": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 384,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "posterior": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "restored": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "reverse": {
+          "agreeChosen": 656,
+          "answered": 1440,
+          "answeredCorrect": 576,
+          "bothLanguagesCorrect": 272,
+          "byTool": {
+            "10": 84,
+            "11": 84,
+            "12": 84,
+            "13": 78,
+            "14": 84,
+            "15": 84,
+            "8": 74,
+            "9": 84
+          },
+          "correct": 656,
+          "deferChanges": 96,
+          "deferred": 96,
+          "fixedVsChosen": 0,
+          "flips": 880,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 0,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 272,
+              "deferred": 96,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 572,
+            "11": 572,
+            "12": 572,
+            "13": 578,
+            "14": 572,
+            "15": 572,
+            "8": 582,
+            "9": 572
+          },
+          "lostVsChosen": 880,
+          "oppositeDecisions": 112,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "single": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "tangent": {
+          "agreeChosen": 836,
+          "answered": 44,
+          "answeredCorrect": 44,
+          "bothLanguagesCorrect": 292,
+          "byTool": {
+            "10": 108,
+            "11": 108,
+            "12": 96,
+            "13": 108,
+            "14": 108,
+            "15": 108,
+            "8": 92,
+            "9": 108
+          },
+          "correct": 836,
+          "deferChanges": 1492,
+          "deferred": 1492,
+          "fixedVsChosen": 0,
+          "flips": 700,
+          "language": {
+            "en": {
+              "correct": 452,
+              "deferred": 768,
+              "pairsBothCorrect": 76
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 724,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 728,
+            "11": 728,
+            "12": 740,
+            "13": 728,
+            "14": 728,
+            "15": 728,
+            "8": 744,
+            "9": 728
+          },
+          "lostVsChosen": 700,
+          "oppositeDecisions": 84,
+          "pairsBothCorrect": 76,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "withdrawn": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 384,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "zero": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 384,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        }
+      },
+      "checks": {
+        "chosen": true,
+        "edited": true,
+        "irrelevant": true,
+        "orthogonal": true,
+        "pairs": true,
+        "privateRestored": true,
+        "publicRestored": true,
+        "withdrawn": true
+      },
+      "editedFlipsToOppositeTruth": 1536,
+      "editedOppositeCorrect": 1536,
+      "mechanism": true,
+      "pairLoss": true,
+      "privateReplay": {
+        "brier": {
+          "chosen": 1.0499699604961508e-06,
+          "edited": 0.9987601366921983,
+          "folded": 1.0499699604961726e-06,
+          "irrelevant": 0.2524810084099504,
+          "memory": 2.2931513442955354e-08,
+          "orthogonal": 0.25257445826475583,
+          "plain": 0.2536577166970634,
+          "posterior": 0.0,
+          "restored": 1.0499699604961508e-06,
+          "reverse": 0.5435563197736711,
+          "single": 2.8761431383046768e-06,
+          "tangent": 0.25814691328514,
+          "withdrawn": 0.25,
+          "zero": 0.25
+        },
+        "foldBitChanges": 0,
+        "foldError": 4.440892098500626e-14,
+        "restored": true,
+        "scoreRestored": true,
+        "shiftRestored": true,
+        "stateChanged": true,
+        "stateRestored": true,
+        "tangentBitChanges": 700,
+        "tangentError": 12.389298676232944
+      }
+    },
+    "991002": {
+      "arms": {
+        "chosen": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "edited": {
+          "agreeChosen": 0,
+          "answered": 1536,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 0,
+          "byTool": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "8": 0,
+            "9": 0
+          },
+          "correct": 0,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 1536,
+          "language": {
+            "en": {
+              "correct": 0,
+              "deferred": 0,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 0,
+              "deferred": 0,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "8": 0,
+            "9": 0
+          },
+          "lostVsChosen": 1536,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "folded": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "irrelevant": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 258,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "memory": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "orthogonal": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 278,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "plain": {
+          "agreeChosen": 768,
+          "answered": 768,
+          "answeredCorrect": 384,
+          "bothLanguagesCorrect": 384,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 768,
+          "deferred": 768,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 0,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "posterior": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "restored": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "reverse": {
+          "agreeChosen": 598,
+          "answered": 1390,
+          "answeredCorrect": 576,
+          "bothLanguagesCorrect": 214,
+          "byTool": {
+            "10": 78,
+            "11": 72,
+            "12": 78,
+            "13": 76,
+            "14": 72,
+            "15": 78,
+            "8": 72,
+            "9": 72
+          },
+          "correct": 598,
+          "deferChanges": 146,
+          "deferred": 146,
+          "fixedVsChosen": 0,
+          "flips": 938,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 2,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 214,
+              "deferred": 144,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 520,
+            "11": 526,
+            "12": 520,
+            "13": 522,
+            "14": 526,
+            "15": 520,
+            "8": 526,
+            "9": 526
+          },
+          "lostVsChosen": 938,
+          "oppositeDecisions": 170,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "single": {
+          "agreeChosen": 1536,
+          "answered": 1536,
+          "answeredCorrect": 1536,
+          "bothLanguagesCorrect": 768,
+          "byTool": {
+            "10": 192,
+            "11": 192,
+            "12": 192,
+            "13": 192,
+            "14": 192,
+            "15": 192,
+            "8": 192,
+            "9": 192
+          },
+          "correct": 1536,
+          "deferChanges": 0,
+          "deferred": 0,
+          "fixedVsChosen": 0,
+          "flips": 0,
+          "language": {
+            "en": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            },
+            "ko": {
+              "correct": 768,
+              "deferred": 0,
+              "pairsBothCorrect": 384
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 1344,
+            "11": 1344,
+            "12": 1344,
+            "13": 1344,
+            "14": 1344,
+            "15": 1344,
+            "8": 1344,
+            "9": 1344
+          },
+          "lostVsChosen": 0,
+          "oppositeDecisions": 768,
+          "pairsBothCorrect": 768,
+          "pairsBothLanguagesCorrect": 384
+        },
+        "tangent": {
+          "agreeChosen": 768,
+          "answered": 172,
+          "answeredCorrect": 92,
+          "bothLanguagesCorrect": 96,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1364,
+          "deferred": 1364,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 596,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "withdrawn": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 384,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        },
+        "zero": {
+          "agreeChosen": 768,
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 384,
+          "byTool": {
+            "10": 96,
+            "11": 96,
+            "12": 96,
+            "13": 96,
+            "14": 96,
+            "15": 96,
+            "8": 96,
+            "9": 96
+          },
+          "correct": 768,
+          "deferChanges": 1536,
+          "deferred": 1536,
+          "fixedVsChosen": 0,
+          "flips": 768,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 768,
+              "pairsBothCorrect": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "10": 672,
+            "11": 672,
+            "12": 672,
+            "13": 672,
+            "14": 672,
+            "15": 672,
+            "8": 672,
+            "9": 672
+          },
+          "lostVsChosen": 768,
+          "oppositeDecisions": 0,
+          "pairsBothCorrect": 0,
+          "pairsBothLanguagesCorrect": 0
+        }
+      },
+      "checks": {
+        "chosen": true,
+        "edited": true,
+        "irrelevant": true,
+        "orthogonal": true,
+        "pairs": true,
+        "privateRestored": true,
+        "publicRestored": true,
+        "withdrawn": true
+      },
+      "editedFlipsToOppositeTruth": 1536,
+      "editedOppositeCorrect": 1536,
+      "mechanism": true,
+      "pairLoss": true,
+      "privateReplay": {
+        "brier": {
+          "chosen": 1.4504202180281827e-06,
+          "edited": 0.9985209119455517,
+          "folded": 1.4504202180281844e-06,
+          "irrelevant": 0.2513703609143499,
+          "memory": 5.677017048630745e-08,
+          "orthogonal": 0.25184227099855294,
+          "plain": 0.2886932677462013,
+          "posterior": 0.0,
+          "restored": 1.4504202180281827e-06,
+          "reverse": 0.5453876046293106,
+          "single": 2.3627461957266444e-06,
+          "tangent": 0.2716107641640276,
+          "withdrawn": 0.25,
+          "zero": 0.25
+        },
+        "foldBitChanges": 0,
+        "foldError": 5.3290705182007514e-14,
+        "restored": true,
+        "scoreRestored": true,
+        "shiftRestored": true,
+        "stateChanged": true,
+        "stateRestored": true,
+        "tangentBitChanges": 768,
+        "tangentError": 12.85940950630688
+      }
+    }
+  },
+  "tools": 8
+}
