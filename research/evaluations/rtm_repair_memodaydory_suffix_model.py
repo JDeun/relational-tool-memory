@@ -66,6 +66,9 @@ class Suffix(LeanMixin, Recall):
         self.n_unique = len(self.gather)
         return keep
 
+    def _checkpoint(self, label, rows):
+        """Optional scalar-only RSS hook, inactive on ordinary suffix reads."""
+
     def _one_loop(self, select):
         # Dory.finish with one iteration. The cutoff can fall on either side
         # of the recurrent exit, so narrow its two residual inputs as well.
@@ -74,15 +77,20 @@ class Suffix(LeanMixin, Recall):
         combined = state + state
         x = combined
         for j in range(self.start, self.end):
+            if j == 42:
+                self._checkpoint("before42", 8)
             x = self.layer(x, j, cond)
             if j == 42:
+                self._checkpoint("after42", 8)
                 keep = self._retain(select)
+                self._checkpoint("selected", len(keep))
                 if not len(keep):
                     return keep, None
                 if len(keep) < 8:
                     x = x.index_select(0, keep)
                     state = state.index_select(0, keep)
                     combined = combined.index_select(0, keep)
+                    self._checkpoint("gathered", len(keep))
         mix = F.softplus(self.w["model.state_update.base_alpha_raw"])
         step = torch.sigmoid(self.linear("model.state_update.proj", combined)) * mix
         proposal = state + step * (x - state)
@@ -91,13 +99,18 @@ class Suffix(LeanMixin, Recall):
         )
         del x, combined, step, proposal
         for j in range(self.end, 52):
+            if j == 42:
+                self._checkpoint("before42", 8)
             state = self.layer(state, j, cond)
             if j == 42:
+                self._checkpoint("after42", 8)
                 keep = self._retain(select)
+                self._checkpoint("selected", len(keep))
                 if not len(keep):
                     return keep, None
                 if len(keep) < 8:
                     state = state.index_select(0, keep)
+                    self._checkpoint("gathered", len(keep))
         return keep, self.norm(state) * self.w["model.norm_f.weight"]
 
     @torch.no_grad()
@@ -171,6 +184,7 @@ class Suffix(LeanMixin, Recall):
             scores = core.margin(self, z, core.positions(self._marks))
             if not torch.isfinite(scores).all():
                 raise ArithmeticError("Nonfinite retained margin")
+            self._checkpoint("tail", len(keep))
             return keep, scores
         finally:
             self._recall_request = self._recall_trace = None
