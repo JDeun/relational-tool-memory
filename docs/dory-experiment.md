@@ -11077,3 +11077,11 @@ $$
 - 현재 두 층을 모두 통과시키는 후보는 $K=0$이다. 더 적게 계산하려면 7번보다 최소 $\lfloor 2|A|/(51-e)\rfloor+1$개 적게 남겨야 한다. 기존의 봉인한 훈련 A 기회 검사에서 얻은 46행과 61행이 그대로 재현된다면 두 후보 모두 최소 6행이다. 28번 후보의 비활성 행은 3개뿐이므로 이 가정에서 뒤쪽 30번에서 전부 끝내도 역전할 수 없다.
 - 이 수식은 실제 7번의 시간을 대체하지 않는다. 이번 7번도 두 층을 모두 실행한다. 일찍 줄인 배치에서의 반올림과 상태 재배치, 공유 계산, 층별 비용, 실행 시간과 RSS는 별도다. 원래 실측·판정 기준은 유지한다.
 - 본 채점과 선택 상한 검산을 마친 뒤에만 두 위치를 따로 계산한다. 관측한 미결 마스크가 전제와 다르면 수식을 적용하지 않는다. 다음 설계에서는 미결 행을 줄이는 다른 위치의 판독이나 앞서 끝낼 수 있는 구조를 검토한다. 같은 조기 판정 기회를 직접 계산에도 준다.
+
+[등록 eec0b9c35](https://github.com/JDeun/relational-tool-memory/commit/eec0b9c359e516f183d16e59cf383e55c04ed875) 후 [계산기](../research/evaluations/rtm_repair_memodaydory_joint_floor.py)와 [독립 합성 검증](../tests/test_repair_memodaydory_joint_floor.py)을 추가했다. 8행에서 활성 여부, 기본 미결, 대상 행의 잔류 여부를 나타내는 세 마스크의 $256^3$개 조합을 전부 대조했다. 두 위치에서 활성 행 0~64개 각각에 대해 층별로 직접 센 횟수로 엄격한 역전 조건을 확인했다. 선택 상한 검사와 함께 15건의 테스트 및 Ruff를 통과했다. 비활성 행의 실측 차이는 별도 표시한다.
+
+```bash
+python -m unittest test_repair_memodaydory_joint_floor
+# 앞선 oracle.json 검산까지 끝난 경우에만 실행
+python "${dy}_joint_floor.py" "$rr" "$seal" > "$rr/joint_floor.json"
+```
