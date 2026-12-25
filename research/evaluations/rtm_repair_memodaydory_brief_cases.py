@@ -1,0 +1,148 @@
+"""Fictional bilingual tool reports with a numeric question first in every case."""
+
+ROWS = (
+    (
+        (
+            "Does the pottery studio API list a firing time of more than 3 h?",
+            "Is the glaze celadon green?",
+            "The firing takes 193 min and the glaze is celadon green.",
+            "The firing takes 193 min and the glaze is ivory white.",
+            "The firing takes 167 min and the glaze is celadon green.",
+            "The firing takes 167 min and the glaze is ivory white.",
+        ),
+        (
+            "도예 공방 API에 표시된 소성 시간이 3 h를 초과하나요?",
+            "유약의 색상이 청자색인가요?",
+            "소성 시간은 193 min이고 유약은 청자색입니다.",
+            "소성 시간은 193 min이고 유약은 상아색입니다.",
+            "소성 시간은 167 min이고 유약은 청자색입니다.",
+            "소성 시간은 167 min이고 유약은 상아색입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the kite shop API give a wingspan of less than 4 m?",
+            "Is the kite shaped like a diamond?",
+            "The kite is shaped like a diamond and spans 378 cm.",
+            "The kite is shaped like a pentagon and spans 378 cm.",
+            "The kite is shaped like a diamond and spans 421 cm.",
+            "The kite is shaped like a pentagon and spans 421 cm.",
+        ),
+        (
+            "연 판매점 API에 나온 연의 날개 폭이 4 m 미만인가요?",
+            "연의 모양이 마름모인가요?",
+            "마름모 모양의 연으로 날개 폭은 378 cm입니다.",
+            "오각형 모양의 연으로 날개 폭은 378 cm입니다.",
+            "마름모 모양의 연으로 날개 폭은 421 cm입니다.",
+            "오각형 모양의 연으로 날개 폭은 421 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP aquarium tool run the feeder for less than 2 s?",
+            "Does the feeder dispense flakes?",
+            "The feeder dispenses flakes for 1870 ms.",
+            "The feeder dispenses pellets for 1870 ms.",
+            "The feeder dispenses flakes for 2120 ms.",
+            "The feeder dispenses pellets for 2120 ms.",
+        ),
+        (
+            "MCP 수족관 도구에서 급이기 작동 시간이 2 s 미만인가요?",
+            "급이기가 박편 사료를 공급하나요?",
+            "급이기는 1870 ms 동안 박편 사료를 공급합니다.",
+            "급이기는 1870 ms 동안 과립 사료를 공급합니다.",
+            "급이기는 2120 ms 동안 박편 사료를 공급합니다.",
+            "급이기는 2120 ms 동안 과립 사료를 공급합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP walking tour tool list a duration of more than 7 min?",
+            "Does the tour start at the lighthouse?",
+            "The tour starts at the lighthouse and lasts 448 s.",
+            "The tour starts at the windmill and lasts 448 s.",
+            "The tour starts at the lighthouse and lasts 391 s.",
+            "The tour starts at the windmill and lasts 391 s.",
+        ),
+        (
+            "MCP 도보 관광 도구에 나온 관광 시간이 7 min을 초과하나요?",
+            "관광 코스가 등대에서 시작하나요?",
+            "등대에서 출발하며 관광 시간은 448 s입니다.",
+            "풍차에서 출발하며 관광 시간은 448 s입니다.",
+            "등대에서 출발하며 관광 시간은 391 s입니다.",
+            "풍차에서 출발하며 관광 시간은 391 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the embroidery library draw a border more than 5 m long?",
+            "Does the border use a satin stitch?",
+            "The border is 527 cm long and uses a satin stitch.",
+            "The border is 527 cm long and uses a chain stitch.",
+            "The border is 468 cm long and uses a satin stitch.",
+            "The border is 468 cm long and uses a chain stitch.",
+        ),
+        (
+            "자수 라이브러리가 그리는 테두리의 길이가 5 m를 초과하나요?",
+            "테두리에 새틴 스티치를 사용하나요?",
+            "테두리의 길이는 527 cm이며 새틴 스티치를 사용합니다.",
+            "테두리의 길이는 527 cm이며 체인 스티치를 사용합니다.",
+            "테두리의 길이는 468 cm이며 새틴 스티치를 사용합니다.",
+            "테두리의 길이는 468 cm이며 체인 스티치를 사용합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the tide library predict a low-water window of less than 6 h?",
+            "Is the tide station on Juniper Island?",
+            "The station on Juniper Island predicts a low-water window of 336 min.",
+            "The station on Cedar Island predicts a low-water window of 336 min.",
+            "The station on Juniper Island predicts a low-water window of 382 min.",
+            "The station on Cedar Island predicts a low-water window of 382 min.",
+        ),
+        (
+            "조석 라이브러리가 예측한 저수위 지속 시간이 6 h 미만인가요?",
+            "조위 관측소는 향나무섬에 있나요?",
+            "향나무섬 관측소의 예상 저수위 지속 시간은 336 min입니다.",
+            "삼나무섬 관측소의 예상 저수위 지속 시간은 336 min입니다.",
+            "향나무섬 관측소의 예상 저수위 지속 시간은 382 min입니다.",
+            "삼나무섬 관측소의 예상 저수위 지속 시간은 382 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the planetarium framework run the show for less than 9 min?",
+            "Is Orion the featured constellation?",
+            "The show lasts 508 s and the featured constellation is Orion.",
+            "The show lasts 508 s and the featured constellation is Lyra.",
+            "The show lasts 575 s and the featured constellation is Orion.",
+            "The show lasts 575 s and the featured constellation is Lyra.",
+        ),
+        (
+            "천체 투영관 프레임워크의 상영 시간이 9 min 미만인가요?",
+            "주요 별자리가 오리온자리인가요?",
+            "상영 시간은 508 s이고 주요 별자리는 오리온자리입니다.",
+            "상영 시간은 508 s이고 주요 별자리는 거문고자리입니다.",
+            "상영 시간은 575 s이고 주요 별자리는 오리온자리입니다.",
+            "상영 시간은 575 s이고 주요 별자리는 거문고자리입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the robotics framework pause the gripper for more than 1 s?",
+            "Is the gripper pneumatic?",
+            "The pneumatic gripper pauses for 1060 ms.",
+            "The hydraulic gripper pauses for 1060 ms.",
+            "The pneumatic gripper pauses for 935 ms.",
+            "The hydraulic gripper pauses for 935 ms.",
+        ),
+        (
+            "로봇 프레임워크에서 그리퍼의 일시 정지 시간이 1 s를 초과하나요?",
+            "그리퍼가 공압식인가요?",
+            "공압식 그리퍼는 1060 ms 동안 일시 정지합니다.",
+            "유압식 그리퍼는 1060 ms 동안 일시 정지합니다.",
+            "공압식 그리퍼는 935 ms 동안 일시 정지합니다.",
+            "유압식 그리퍼는 935 ms 동안 일시 정지합니다.",
+        ),
+    ),
+)
