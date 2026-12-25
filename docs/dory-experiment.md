@@ -10377,3 +10377,36 @@ python ${dy}_after42_check.py "$rr" "$seal" > "$temp/after42.json"
 - 위 세 차이와 3 대 0, 5 대 4, 0∼3 각각 대 4를 비교한다. 앞의 값에서 뒤의 기준값을 빼고 절댓값을 취해 $1+|기준|$으로 나눈다. 5 대 4는 $10^{-12}$, 나머지는 $2×10^{-5}$가 한계다. 최초 초과 층, 42번과 마지막 점수의 최대 오차와 초과 묶음, 최종 부호 변화를 기록한다.
 - 42번에서 저장한 끝점을 FP64로 읽고 같은 합성 관계·방향·쓰기 벡터로 C의 이차식과 5% 한도를 적용한다. 종료·전달·조기 판정 차이만 비교한다. 이 계산은 저장한 상태의 차이가 주는 영향을 분리하며, FP32의 실제 쓰기나 후속 층의 검증을 대체하지 않는다.
 - 3 대 2는 모든 묶음의 42번과 최종 점수에서 한계 이내이고 종료·전달·판정이 같을 것으로 예상한다. 반면 3 대 0은 42번에서 한계 초과가 한 번 이상일 것으로 예상한다. FP64 두 계산의 일치 여부도 독립적으로 기록한다. 원본 원격 봉인 뒤 전부 재생하고 두 번 검산한다. 과거 합성 실패를 번복하거나 실제 4B의 판정 안정성을 단정하지 않는다.
+
+### 같은 가중치에서 공통 최적화와 GDP 방식의 차이
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/6ecbba7d54e3bf8ac6fecb321d4c3bcbcea23b82) · [구현 고정](https://github.com/JDeun/relational-tool-memory/commit/80cae7b5e6affc205d0e5989e697d75e00ec0c2a) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/7ba4169e83bb2e11aef7d5031fd0ca879b48ab80) · [실행 정보](../research/results/rtm-dory2-prefill-6ecbba7d5/prefill.json) · [층별 끝점](../research/results/rtm-dory2-prefill-6ecbba7d5/prefill.npz) · [오차와 판정](../research/results/rtm-dory2-prefill-6ecbba7d5/checks.json)
+
+**기존 실행과 새 공통 최적화의 42번 끝점은 32묶음 모두 비트까지 같았다.** 앞서 본 FP32 오차는 전체 토큰을 함께 처리하더라도 GDP를 순차 계산에서 병렬 계산으로 바꾸면 나타났다. 이 합성 시험에서 `PackedLast`를 기존 실행으로 되돌려도 순차 기준과의 42번 차이는 그대로 남는다.
+
+| 경로 대 기준 | 42번 초과 묶음 | 42번 최대 오차 비율 | 최종 초과 묶음 | 최종 최대 오차 비율 | 최종 부호 변화 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 대 2 | 0 | 0.000e+0 | 0 | 6.461e-8 | 0 |
+| 2 대 1 | 0 | 1.053e-5 | 0 | 5.193e-6 | 0 |
+| 1 대 0 | 15 | 1.219e-4 | 4 | 2.383e-4 | 0 |
+| 3 대 0 | 16 | 1.219e-4 | 4 | 2.383e-4 | 0 |
+| 5 대 4 | 0 | 5.528e-13 | 0 | 3.283e-13 | 0 |
+| 0 대 4 | 19 | 1.162e-4 | 3 | 1.704e-4 | 0 |
+| 1 대 4 | 21 | 9.589e-5 | 6 | 4.087e-4 | 0 |
+| 2 대 4 | 21 | 9.589e-5 | 6 | 4.087e-4 | 0 |
+| 3 대 4 | 21 | 9.589e-5 | 6 | 4.087e-4 | 0 |
+
+- [여섯 실행](../research/evaluations/rtm_repair_memodaydory_prefill_trace.py)에서 0·1은 FP32 순차·병렬, 2·3은 기존·새 공통 최적화, 4·5는 같은 FP32 가중치를 승격한 FP64 순차·병렬이다. 2·3에서 GDP를 두 행으로 나누고, 전체 토큰 대조에서는 여덟 행을 한꺼번에 처리한다. 여덟 행의 입력과 52개 층은 같다.
+- 3 대 2는 0∼42번 모든 층의 끝점에 차이가 없었다. 2 대 1은 최대 오차 비율이 전체 43개 층에서 $1.47×10^{-5}$ 이하였다. 1 대 0과 3 대 0은 각각 27묶음에서 한 번 이상 한계를 넘었고 가장 이른 초과는 13번이었다. 42번만 보았을 때 1 대 0과 달리 3 대 0에서 추가로 한계를 넘은 묶음은 시드 985410이다. [구간별 차이](../research/evaluations/rtm_repair_memodaydory_prefill_error.py)의 부호를 유지해 합하면 모든 상태와 점수에서 3 대 0과 일치했다.
+- [공통 FP64 판독](../research/evaluations/rtm_repair_memodaydory_prefill_study.py)에서 256행 중 조기 종료한 159행과 나머지 97행의 구분은 모두 같았다. 종료·전달 방식과 조기 판정도 같았다. 실제 쓰기를 하지 않은 최종 점수의 부호 역시 전부 같았다. 이는 서로 다른 수치 경로가 이 합성 입력에서 판정까지 바꾸지 않았다는 뜻이다. 허용 오차를 넘은 경로가 동등해지거나 이전 후보의 결과가 달라지지는 않는다.
+- 원본을 재생해 두 번 검산했고 두 검산표의 SHA-256이 일치했다. 별도 스칼라 계산으로 아홉 비교의 42번·최종 오차와 초과 묶음을 대조했다. 관련 합성 단위 검사 49개와 Ruff 검사를 통과했다. 실제 Dory2.0 4B의 수치 민감도는 이 결과만으로 확정할 수 없다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-prefill-6ecbba7d5
+python -m unittest test_repair_memodaydory_prefill_{error,trace,study} -q
+temp=$(mktemp -d)
+python ${dy}_prefill_study.py "$rr" 2c05a0caa4542b8b7aace2826b4f4973bb9e4893660e5e9548b135d038e88d98 > "$temp/prefill.json"
+cmp "$temp/prefill.json" "$rr/checks.json"
+```
