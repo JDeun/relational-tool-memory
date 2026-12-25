@@ -1,0 +1,121 @@
+{
+  "data": [
+    {
+      "k": 0,
+      "raw": "'21'",
+      "t": 0,
+      "x": 0,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "ValueError",
+      "t": 0,
+      "x": 0,
+      "y": false
+    },
+    {
+      "k": 0,
+      "raw": "SyntaxError",
+      "t": 1,
+      "x": 6,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "Module",
+      "t": 1,
+      "x": 6,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "['light', 'late']",
+      "t": 2,
+      "x": 6,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "[]",
+      "t": 2,
+      "x": 6,
+      "y": false
+    },
+    {
+      "k": 0,
+      "raw": "'fieII'",
+      "t": 3,
+      "x": 5,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "'\\ufb01e\\u2161'",
+      "t": 3,
+      "x": 5,
+      "y": false
+    },
+    {
+      "k": 0,
+      "raw": "1",
+      "t": 4,
+      "x": 0,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "2",
+      "t": 4,
+      "x": 0,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "False",
+      "t": 5,
+      "x": 0,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "True",
+      "t": 5,
+      "x": 0,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "(2, 1)",
+      "t": 6,
+      "x": 2,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "(0, 7)",
+      "t": 6,
+      "x": 2,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "5",
+      "t": 7,
+      "x": 3,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "7",
+      "t": 7,
+      "x": 3,
+      "y": true
+    }
+  ],
+  "metadata": {
+    "previous": "2b223a920581246cb7442d21d0f1c3ab58536c632e9c2b5fccadd8fb80c0ca28",
+    "registration": "6799c5584b41df6bda200183f62d6644d9126258",
+    "stage": "second"
+  }
+}
