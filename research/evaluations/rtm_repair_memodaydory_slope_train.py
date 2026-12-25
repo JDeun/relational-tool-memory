@@ -20,6 +20,27 @@ def amplitude(h42, relation, theta):
     return scale.reshape(-1), g
 
 
+def separate_bounds(original, replay):
+    """Also enforce the two bounds individually, including exact zero."""
+    base = original.astype(np.float64)
+    diff = np.abs(replay.astype(np.float64) - base)
+    nonzero = base != 0
+    relative = diff[nonzero] / np.abs(base[nonzero])
+    absolute_failures = int(np.count_nonzero(diff > run.TOL))
+    relative_failures = int(np.count_nonzero(diff > run.TOL * np.abs(base)))
+    sign_failures = int(np.count_nonzero(np.sign(original) != np.sign(replay)))
+    return {
+        "absoluteFailures": absolute_failures,
+        "relativeFailures": relative_failures,
+        "maxRelativeNonzero": float(relative.max(initial=0)),
+        "zeroMismatches": int(np.count_nonzero(diff[~nonzero])),
+        "signFailures": sign_failures,
+        "independentBounds": not (
+            absolute_failures or relative_failures or sign_failures
+        ),
+    }
+
+
 def train(folder, seal, readout, output):
     path = folder / "slope.json"
     raw = io.load(path, seal)
@@ -39,11 +60,12 @@ def train(folder, seal, readout, output):
     run.validate(repeated, raw, 0)
     repeat = all(raw[k][0].tobytes() == repeated[k].tobytes() for k in run.FIELDS)
     status = run.assess(*(raw[k] for k in run.FIELDS))
+    status.update(separate_bounds(raw["original"], raw["replay"]))
     status.update(
         repeatExact=repeat,
         seal=seal,
         registration=run.REG,
-        usable=bool(status["valid"] and repeat),
+        usable=bool(status["valid"] and status["independentBounds"] and repeat),
         seconds=(raw["ns"] / 1e9).tolist(),
         peakMiB=(raw["peak"] / 2**20).tolist(),
         extraMiB=((raw["peak"] - raw["baseline"]) / 2**20).tolist(),

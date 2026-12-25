@@ -37,6 +37,20 @@ class SlopeHarness(unittest.TestCase):
         w[-1] = -0.249
         np.testing.assert_array_equal(train.amplitude(h, w, theta)[0], 0)
 
+    def test_individual_error_limits(self):
+        original = np.array([0, 0.01, 2], np.float32)
+        self.assertTrue(train.separate_bounds(original, original)["independentBounds"])
+        for i, offset in enumerate((1e-7, 1e-4, 3e-4)):
+            changed = original.copy()
+            changed[i] += offset
+            self.assertLess(
+                abs(float(changed[i] - original[i])),
+                run.TOL * (1 + abs(float(original[i]))),
+            )
+            self.assertFalse(
+                train.separate_bounds(original, changed)["independentBounds"]
+            )
+
     def test_missing_measurements(self):
         m = np.ones(8, np.float32)
         h = np.ones((8, 4), np.float32)
