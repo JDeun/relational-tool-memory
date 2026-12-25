@@ -12,6 +12,7 @@
 | [질문 유형과 반대 방향 쓰기 27개 경로](#질문-유형과-반대-방향-쓰기-27개-경로의-결과) | [등록](#추가-등록--수치-질문에는-초기-쓰기를-끄고-범주-질문에는-차이가-있을-때만-쓰기)한 18은 62/64로 이전 9보다 3건 개선했지만 최고 직접과 동점이다. 42층만 쓴 8은 63/64였다. [철회와 복원](#27개-경로의-내부-상태와-복원)도 검산했다. |
 | [수치 일치와 경계 보류 33개 경로](#수치-일치와-경계-보류-33개-경로의-결과) | 주 후보 27은 63/64로 최고 직접 31의 62개를 넘었지만 8·21·32와 모든 판정이 같았다. 근접 수축의 추가 이득이 없고, 18은 64개였다. [상태와 복원](#33개-경로의-상태와-정정-복원)도 검산했다. |
 | [42층 학습 관계 기억](#42층-학습-기억-10개-경로의-결과) | 28쌍의 관계를 모두 맞히고 4쌍을 보류했다. 내부 쓰기와 입력 단독은 같은 62/64였고 시간과 두 피크 기준도 실패했다. [같은 관계를 양쪽에 전달한 모의 결과](#직접-계산에도-같은-전달을-허용했을-때)는 모두 64/64였다. |
+| [42층 방향 쓰기 12경로](#사전-등록--같은-조기-판독과-관계-전달-뒤에-남는-42층-방향-쓰기) | 같은 조기 판독과 전달을 직접 계산에도 허용하고, 남은 두 보고에만 쓰는 학습 방향의 효과를 분리한다. [실행과 검산 순서](#방향-쓰기-12경로의-재현과-봉인-순서) |
 | [42층 이후 한쪽만 계산한 모의 결과](#42층-이후-계산을-줄일-때-관계와-개별-답의-오류) | 이전 자료에서 86개 관계를 맞혔어도 잘못 남긴 답이 전파됐다. 같은 입력 단독 184→186, 규칙 188→188이지만 한 상황 제외 기준을 통과하지 못했다. 토큰×층의 7.76% 감소는 실측 시간이나 메모리 감소율이 아니다. |
 | [개별 방향 확인](#묶음-전체를-빼고-학습한-방향-확인-결과)과 [직접 조기 종료](#같은-답을-더-일찍-낸-직접-대조와-남은-40개-지목) | 이전 합성 자료에서 관계로 답을 복원하는 대신 같은 67쌍의 방향을 즉시 읽어도 결과가 같았다. 지목별로 152개를 종료한 뒤 남은 40개에서 규칙 경로가 단독보다 3개 더 맞혔다. [행 선택 구현](#선택한-행만-계속하는-합성-구현)은 작은 모형에서 검증했다. |
 | [짝의 방향 전달](#확실한-짝을-이용한-42층-전달-결과)과 [정정 민감도](#과거-한-상황의-정정에-대한-민감도) | 이전 묶음에서 남은 40개 중 10개를 추가 종료했다. 학습 상황 하나의 모든 정정에서 같은 답이 나와야 한다는 조건은 좋은 답까지 보류해 탈락했다. |
@@ -8627,3 +8628,160 @@ cmp "$tmp/review.json" "$rr/review.json"
 - 준비 두 건에서 원래 연산과 메모리를 줄인 연산의 끝 점수·42층 비트 일치를 확인한다. 시드 981202로 각 배치 안에서 12경로 순서를 섞고 별도 자식 프로세스에서 8배치 × 3회, 총 288건을 잰다. 입력 재토큰화부터 최종 판정까지 시간을 재고, 호출 전 RSS와 프로세스 피크를 기록한다. 주 실측 뒤 0·2·3에 각 8건을 추가로 실행하여 42층 전후, 행 선택·수집과 남은 층의 시간·RSS를 분해한다. 이 24건은 주 비교에 넣지 않는다. 0은 모든 행을 남기며 같은 끝 점수를 얻는지 검사한다.
 - 2가 다른 11경로 전부보다 맞힌 지목이 많고, 정답 수 내림차순·합산 시간 오름차순·번호순으로 고른 최고 직접에 대해 어느 한 상황을 빼도 우위가 남아야 한다. 각 반복의 총시간, 최대 전체 RSS, 최대 추가 RSS가 직접 0·3·4·5·7·8·10·11 **각각보다 모두 작아야** 다음 재현으로 간다. 동률·한 항목 실패도 탈락이다. 전달·공통 조기 종료·입력 축약의 이득을 쓰기의 이득으로 합산하지 않는다.
 - 두 원본의 원격 봉인 뒤에만 채점한다. 정답당 시간, 배치 중앙값·p95, 쌍과 상황별 고침·잃음, 언어·질문·수치·관계·보류, 토큰 수와 상태·개입·제거·복원, 반복 비트 일치와 계수 변경의 가역성을 검산한다. 이 패널 단독으로 개입을 통한 원인 발견이나 일반 능력 보존을 주장하지 않는다.
+
+### 방향 쓰기 12경로의 재현과 봉인 순서
+
+[실험 등록](https://github.com/JDeun/relational-tool-memory/commit/8f4aea2c128dd58b876d9d1860272998aadf3b8d) · [실행 고정](https://github.com/JDeun/relational-tool-memory/commit/89b4479636ce7aa2c3b113173965f11f5d6ea159) · [검산 고정](https://github.com/JDeun/relational-tool-memory/commit/fcf89db02dd10036e3e94a6acd343022657da3dd) · [문항 생성](../research/evaluations/rtm_repair_memodaydory_bridge_prepare.py) · [42층 변경](../research/evaluations/rtm_repair_memodaydory_bridge_model.py) · [실측](../research/evaluations/rtm_repair_memodaydory_bridge_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_bridge_score.py) · [상태 복원](../research/evaluations/rtm_repair_memodaydory_bridge_detail.py) · [비용 분해](../research/evaluations/rtm_repair_memodaydory_bridge_phase.py)
+
+로컬에서 두 번 독립 생성해 압축 파일과 두 입력을 바이트 단위로 대조했다. 실행 묶음에는 정답·문항 생성기·채점기를 넣지 않는다. [질문](../research/results/rtm-dory2-cpu-bridge-8f4aea2c1/questions.npz)과 두 판독 계수의 해시는 [등록](#사전-등록--같은-조기-판독과-관계-전달-뒤에-남는-42층-방향-쓰기)에 있고 `code.tgz`의 SHA-256은 `f864dd485cfd16a2e60e7e6b0b48a89c51944267f7d97736c9882b83cdd6552a`이다. 12경로의 작은 합성 모델 검사와 계수·임계·복원·비용·채점의 합성 검사 29건을 통과했다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations PYTHONDONTWRITEBYTECODE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+py=${py:-python}
+rr=research/results/rtm-dory2-cpu-bridge-8f4aea2c1
+mem=research/results/rtm-dory2-refresh-5d6c6af97
+dy=research/evaluations/rtm_repair_memodaydory
+dest=llm/rtm-runtime/dory2-d6a003a0/bridge-8f4aea2c1
+branch=research/rtm-cross-backbone-evaluation
+work=$(mktemp -d)
+echo "$work"
+"$py" ${dy}_bridge_prepare.py "$work"
+cp "$mem/readout.npz" "$work/"
+"$py" - "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,holdback_model,unit_tokens,unit_run,equal_model,equal_run,formula_tokens,brief_tokens,toggle_model,toggle_run,repeat_run,gap_model,gappath_model,gapdirect_model,divide_run,digit_run,lean_model,recall_model,recall_run,suffix_model,suffix_rss,suffix_phase,relay_model,bridge_model,bridge_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py <<'PY'
+import gzip, io, sys, tarfile
+from pathlib import Path
+with open(sys.argv[1],"xb") as f, gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0, compresslevel=9) as g:
+    with tarfile.open(mode="w",fileobj=g,format=tarfile.USTAR_FORMAT) as t:
+        for name in sys.argv[2:]:
+            data=Path(name).read_bytes()
+            entry=tarfile.TarInfo(name)
+            entry.size=len(data)
+            t.addfile(entry,io.BytesIO(data))
+PY
+(cd "$work" && shasum -a 256 code.tgz questions.npz readout.npz > files.sha256 && cat files.sha256 && tar -xzf code.tgz && PYTHONPATH="$PWD/research/evaluations" "$py" -c 'import rtm_repair_memodaydory_bridge_run as run; assert len(run.ARMS)==12')
+```
+
+이전 10경로의 원본·검산과 현재 브랜치가 원격에 있고 새 실행 폴더가 없을 때만 같은 셸에서 전송한다. 체크포인트·토큰·위치 검사는 추론 전에 수행한다.
+
+```bash
+test "$(git branch --show-current)" = "$branch"
+test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$branch | cut -f1)"
+before=research/results/rtm-dory2-cpu-recall-143037f2f
+for f in "$before"/{recall.json,recall.npz,scores.json,check.json,detail.json,floor.json,parity.json,survive.json,review.json}; do
+    test -s "$f"
+    git cat-file -e "HEAD:$f"
+    git diff --exit-code HEAD -- "$f"
+done
+for f in research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,holdback_model,unit_tokens,unit_run,equal_model,equal_run,formula_tokens,brief_tokens,toggle_model,toggle_run,repeat_run,gap_model,gappath_model,gapdirect_model,divide_run,digit_run,lean_model,recall_model,recall_run,suffix_model,suffix_rss,suffix_phase,relay_model,bridge_model,bridge_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py; do cmp "$work/$f" "$f"; done
+cmp "$work/questions.npz" "$rr/questions.npz"
+cmp "$work/readout.npz" "$mem/readout.npz"
+(cd "$work" && shasum -a 256 -c files.sha256)
+ssh -o BatchMode=yes gb10 'set -e;cd ~/llm/rtm-runtime/dory2-d6a003a0;flock -n cpu.lock true;flock -n ../rtm-ordered-gpu.lock true;mkdir bridge-8f4aea2c1'
+scp -q -o BatchMode=yes "$work"/{code.tgz,questions.npz,readout.npz,files.sha256} gb10:"$dest"/
+ssh -o BatchMode=yes gb10 'bash -s' <<'REMOTE'
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/bridge-8f4aea2c1"
+test ! -e out
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" "$PYTHONPATH/rtm_repair_memodaydory_bridge_run.py" "$PWD/../checkpoint" "$PWD/out" --preflight
+test -z "$(ls -A out)"
+echo token-marks-verified
+date
+nvidia-smi --query-compute-apps=pid,name --format=csv
+nvidia-smi --query-gpu=utilization.gpu --format=csv
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+REMOTE
+```
+
+다른 실측과 회수 작업이 없고 두 연구 잠금이 풀렸을 때 한 번만 시작한다. 외부 모델 서버에는 간섭하지 않는다.
+
+```bash
+ssh -o BatchMode=yes gb10 'bash -s' <<'REMOTE'
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/bridge-8f4aea2c1"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../recall-143037f2f
+test -s "$prior/out/recall.json"
+test -s "$prior/out/recall.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 240
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+test -s "$prior/out/warm.npz"
+test -s "$prior/out/reference.npz"
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test ! -e lock.pid; test ! -e compute.log
+nohup flock -n ../cpu.lock flock -n ../../rtm-ordered-gpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_bridge_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+date; cat lock.pid; sleep 4
+ps -p "$(cat lock.pid)" -o pid,etime,comm
+tail -2 compute.log
+REMOTE
+```
+
+#### 12경로 봉인 후 다섯 검산
+
+준비 두 파일, `batch-*.npz` 288개와 `phase-*.npz` 24개, 프로세스 종료 및 두 잠금 해제를 확인한다. 원격 실행 소스·압축 파일·질문·계수와 로컬 고정본을 비교한다. 그 뒤에만 `out/bridge.json`과 `out/bridge.npz`를 회수한다. 양쪽 SHA-256과 JSON의 실행 정보·원본 해시를 검증한다. 정답이나 NPZ를 열기 전에 이 두 원본만 연구 브랜치에 커밋·푸시하고 원격 일치를 확인한다. 채점과 검산은 각각 두 번 생성하고 대조한다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+py=${py:-python}
+rr=research/results/rtm-dory2-cpu-bridge-8f4aea2c1
+mem=research/results/rtm-dory2-refresh-5d6c6af97
+dy=research/evaluations/rtm_repair_memodaydory
+dest=llm/rtm-runtime/dory2-d6a003a0/bridge-8f4aea2c1
+branch=research/rtm-cross-backbone-evaluation
+test "$(git branch --show-current)" = "$branch"
+test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$branch | cut -f1)"
+for f in "$rr"/{bridge.json,bridge.npz,questions.npz} "$mem/readout.npz"; do
+    git cat-file -e "HEAD:$f"
+    git diff --exit-code HEAD -- "$f"
+done
+digest=$(shasum -a 256 "$rr/bridge.json" | cut -d " " -f 1)
+tmp=$(mktemp -d)
+for stage in score verify detail review phase; do
+    case "$stage" in score) name=scores;; verify) name=check;; *) name="$stage";; esac
+    for pass in 1 2; do
+        target="$tmp/$name-$pass.json"
+        case "$stage" in
+            review) "$py" ${dy}_bridge_detail.py "$rr" "$mem/readout.npz" --seal "$digest" > "$target" ;;
+            phase) "$py" ${dy}_bridge_phase.py "$rr" --seal "$digest" > "$target" ;;
+            *) "$py" ${dy}_bridge_score.py "$stage" "$rr" "$mem/readout.npz" "$digest" > "$target" ;;
+        esac
+    done
+    cmp "$tmp/$name-1.json" "$tmp/$name-2.json"
+    if test -f "$rr/$name.json"; then
+        cmp "$target" "$rr/$name.json"
+    else
+        cp -n "$target" "$rr/$name.json"
+    fi
+done
+```
+
+`phase.json`의 추가 실측에는 측정 도구 자체의 비용이 포함된다. 각 시점의 RSS는 근사치이며 피크는 프로세스가 시작된 뒤 누적 최대다. 해당 구간만의 독립 최대값으로 해석하지 않는다. `review.json`의 철회와 재적용은 저장한 42층 벡터와 두 판독 계수의 복원 검사다. 후속 아홉 층 재추론이나 새 근거에 따른 모델 재학습은 별도 과제다.
+
+2026-12-25 18:29:47 KST에 GB10에서 체크포인트와 토큰 위치를 확인했다. CPU 실행은 18:30:22에 시작했다. 18:31:49에 준비 두 건의 비트 일치와 첫 실측 파일을 확인했다. 사전 점검과 첫 실측 확인 당시 외부 `llama-server`가 GPU를 사용 중이었다. 공유 메모리와 부하에 따른 변동을 고려해 전체 실행 시간과 세 번의 결과를 분리해 보고한다.
+
+### 보조 검산 등록 · 판정을 이미 내린 행이 만드는 정확도 상한
+
+[12경로](#사전-등록--같은-조기-판독과-관계-전달-뒤에-남는-42층-방향-쓰기)는 모든 쓰기 대조에 같은 조기 종료를 제공했다. 이때 **판정을 내린 행에서 생긴 오답은 뒤에서 아무리 잘 써도 복구할 수 없다**. 더 좁게는 3과 비교해 쓰기 대상 쌍 밖의 판정이 같으면 개선 여지는 대상 쌍 안의 오답뿐이다. 직전 [모의 실험](#직접-계산에도-같은-전달을-허용했을-때)처럼 공통 전달 덕분에 점수가 높을수록 이 한계에 걸릴 수 있다.
+
+1. 이미 검산한 [상황 제외 24개](#확실한-짝을-이용한-42층-전달-결과)의 두 종류 후속 판정에 먼저 적용한다. 12경로에서는 **원격 봉인과 다섯 검산 뒤에만** 3을 기준으로 적용한다. 예측은 추가로 만들지 않는다. 24상황에서는 이전 두 후속 경로 중 높은 정답 수와 비교하고 동률은 입력 단독을 쓴다. 12경로에서는 주 후보를 제외한 11개 전부와 총점을 비교하고 한 상황 제외는 주 등록의 최고 직접과 비교한다.
+2. 기준 판정에서 바꿀 수 있는 집합을 다섯 가지로 정한다. A는 양쪽 모두 보류하고 관계를 신뢰한 쌍, B는 조기 종료하지 않은 모든 지목, C는 B에 더해 두 방향이 모두 확실하되 관계를 신뢰하고 부호 조합이 그 관계와 충돌하는 쌍, D는 C에 더해 짝의 판정을 전달한 쌍 전체, E는 전체다. 이 집합은 모두 정답을 보지 않고 구한다. 판정이 바뀐 위치가 A 밖에도 있는지 확인한다. 실제 2와 3의 종료 판정이 하나라도 다르면 비교를 중단한다.
+3. 집합 안에서만 모든 오답을 맞힐 수 있다고 놓으면 상한은 기준 정답 수에 집합 안의 오답 수를 더한 값이다. 특정 상황을 빼면 그 상황의 정답과 집합 안 오답을 함께 뺀다. 이 상한도 주 등록의 두 정확도 조건을 만족하지 못하면 해당 범위의 변경만으로는 불가능하다. **A의 상한이 한 상황 제외에서 막힐 것**으로 예상한다. 비용과 모델이 실제로 고칠 가능성은 이 상한 계산에 포함하지 않는다.
+4. 상한 통과에 필요한 최소 정정 지목 수도 구한다. 상황 i의 기준 오답 중 변경 가능한 수를 mᵢ, 상황 i를 뺀 기준과 최고 직접의 정답 차이를 dᵢ, 전체 정정 개수를 k라 한다. 상황 i에서 고치는 수는 k + dᵢ − 1 이하여야 한 상황 제외 후에도 이긴다. 이 상한과 mᵢ 중 작은 값이 모두 음이 아니고 그 합이 k 이상이면 k개 배정이 가능하다. 총점도 넘는 최초의 k를 찾는다. 작은 합성 예시에서는 가능한 정정 조합을 전부 열거해 검산한다. 정답은 사후 상한에만 사용하며 이 결과로 새 패널의 임계값을 고르지 않는다.
