@@ -10,6 +10,7 @@
 |---|---|
 | [수치 질문과 상수 보정을 대조하는 32개 경로](#수치-질문을-줄이고-상수-보정을-대조하는-32개-경로의-재현-순서) | [사전 등록](#추가-등록--수치-질문을-비교식만으로-읽고-상수-보정과-대조)한 새 문항에서 비교식만 남긴 수치 질문과 고정 상수 0.8의 효과를 분리한다. |
 | [이전 답을 보존하는 상수의 한계](#상수-보정으로-이전-답을-보존할-때의-합성-검산) | 합성 검산에서 이전 답을 유지하며 새 RTM의 답을 재현하는 것과 정답 수를 따라잡는 것을 구분했다. [실측 검산 순서](#질문-축약의-주-검산-뒤에만-실행할-상수-보정-분석) |
+| [정정 뒤에 이어 쓸 기억 행렬](#원본-한-건을-정정할-때와-여섯-대안을-비교할-때) | 합성 GDP 한 층에서 [준비 시간을 포함](#정정의-준비-시간과-캐시)하면 한 건은 중간 상태 보관이, 여섯 대안은 키 전파가 빨랐다. |
 | [수치 비교식을 덧붙인 28개 경로](#수치-비교식을-덧붙인-28개-경로의-결과) | 원문 41/64, 식을 본 분리 단독 55, 최고 직접 61, 내부 RTM 62였다. [비교식으로 13건을 고쳤고](#비교식이-고친-답과-남은-오답) [사후 상수 보정으로 62건을 재현](#사후에-상수-하나로-같은-답을-만들-수-있는가)했다. |
 | [같은 측정값을 비교한 20개 경로](#같은-측정값에서-내부-상태를-좁힌-20개-경로의-결과) | 원문 단독 45/64, 주 후보 50, 최고 직접 51이었다. [14개 오답이 모두 수치 질문](#이미-일치한-오답과-수치-비교)에 있었고 [주 후보의 답을 최종 평균으로 재현](#최종-판독으로-재현한-답과-다음-실험의-기준)했다. |
 | [질문 단위 환산 22개 경로](#질문-단위-환산을-비교한-22개-경로의-결과) | 원문 단독 45/64, 환산 단독 48, 최고 직접 52, 환산 지연 RTM 53이었다. [즉시 쓰기와 같은 답](#환산-효과와-두-쓰기의-기여)이었고 [정답당 시간](#환산에서의-처리-비용과-정정-후-복원)은 최고 직접보다 4.09% 짧았다. |
@@ -5586,3 +5587,105 @@ cp -n "$work/offset.json" "$cc/offset.json"
 - 맥 CPU의 합성 입력은 난수 979901∼979908, FP32와 FP64, 입력 두 열, 원래 토큰 12개, 이후 토큰 3개, 토큰마다 쓰기 3회, 키 헤드 2개와 값 헤드 4개, 키·값 폭 8이다. 기존과 같은 표준 정규 질의·키·값과 대체 값, −0.1과 0 사이 로그 감쇠, 0과 1 사이 게이트를 쓴다. 모든 위치에서 두 정정의 전체 상태, 원본과 정정 후의 후속 읽기를 먼저 봉인한다. 원격 확인 뒤 같은 입력을 처음부터 다시 실행한 별도 순차 계산과 대조한다. 기존 GDP의 삼각행렬 풀이로도 후속 읽기를 확인한다. 모든 최대 성분 오차 한도는 FP64에서 $10^{-9}$, FP32에서 $5\times10^{-5}$다. 철회 직후 상태는 원본과 비트까지 같아야 한다.
 - 자원 측정은 맥 CPU 한 스레드에서 FP32, 난수 979920, 한 열, 두 폭 모두 64, 원래 길이 16·64다. 각 길이에서 첫 토큰, 0부터 센 $T/2$번째, 마지막 토큰에 두 정정을 적용한다. 이 입력의 예측도 함께 봉인하고 독립 검산한다. 길이 16은 매 위치 보관, 11개 간격, 키 전파 순서이고 64는 역순이다. 방법과 길이마다 새 프로세스에서 워밍업 한 번과 반복 15회로 준비, 한 건 정정, 준비와 한 건 정정 시간의 중앙값과 p95를 기록한다. 한 반복에서 캐시는 한 번 만들고 독립된 정정 여섯 건의 측정 순서는 한 칸씩 돌린다. 준비와 한 건의 합은 같은 반복의 두 구간을 더한다. 입력 생성·검사와 후속 읽기는 시간에서 제외한다.
 - 공통 입력, 유지한 캐시의 텐서 바이트, 한 결과의 크기, 프로세스 전체 최고 RSS와 계산 전 최고치 대비 증가를 구분한다. 각 길이에서 두 대조보다 여섯 조건 평균 정정 시간의 중앙값이 짧고, 매 위치 보관보다 캐시가 작으며, 전체 최고 RSS가 각 대조의 105% 이내인지 확인한다. 한 번만 정정할 경우와 여러 대안을 같은 원본에서 조회할 경우의 준비비를 분리한다. 이 분석으로 새 4B 실측의 후보와 채택 기준은 바꾸지 않는다.
+
+### 원본 한 건을 정정할 때와 여섯 대안을 비교할 때
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ad099f7f0c67b7881e09aaf7fb70480e45bdee6e) · [상태 수정](../research/evaluations/rtm_repair_memodaydory_resume.py) · [순차 재생](../research/evaluations/rtm_repair_memodaydory_resumecheck.py) · [시간 측정](../research/evaluations/rtm_repair_memodaydory_resumebench.py) · [실행과 집계](../research/evaluations/rtm_repair_memodaydory_resumerun.py) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/4d8646aaa6d87bb208714c60658f6e0623f8a7b5) · [조건](../research/results/rtm-dory2-resume-ad099f7f0/resume.json) · [예측](../research/results/rtm-dory2-resume-ad099f7f0/resume.npz) · [오차](../research/results/rtm-dory2-resume-ad099f7f0/grid.json) · [비용](../research/results/rtm-dory2-resume-ad099f7f0/timings.json)
+
+**한 번 정정하고 끝내면 중간 상태를 저장해 두고 다시 계산하는 편이 빨랐다.** 한 원본에서 여섯 가지 대안을 비교할 때는 뒤쪽 갱신이 각 키에 미치는 영향을 미리 계산해 두는 편이 빨랐다. 64토큰에서 여섯 대안을 준비부터 처리하는 데 전자는 중앙값 16.75∼18.45 ms, 후자는 9.51 ms가 걸렸다. 이는 맥 CPU에서 합성한 GDP 한 층의 결과다. Dory 4B의 답이 좋아졌는지, 전체 추론이 빨라지는지는 이 값으로 알 수 없다.
+
+#### 정정한 상태에서 다음 세 토큰을 읽는 방법
+
+한 토큰에서 시간 감쇠를 적용한 다음 세 번 쓴다. 각 쓰기의 직전 상태를 $S$, 정규화된 키를 $k_j$, 값을 $v_j$, 게이트를 $\beta_j$라고 하면 실제로 쓴 잔차는 $r_j=\beta_j(v_j-S^\top k_j)$이고 상태에 $k_j r_j^\top$을 더한다. 이후 토큰들은 키와 게이트가 고정되어 있으므로 두 상태의 차이에 같은 선형 변환을 가한다. 이 변환을 $L$이라 하고 세 키에 대한 $Lk_j$를 미리 저장한다.
+
+- 현재 토큰 전체의 쓰기를 무시하면 각 잔차 변화량은 $\delta_j=-r_j$다. 시간 감쇠는 남는다.
+- 값 세 개를 바꿀 때는 $\delta_j=\beta_j(v'_j-v_j-\sum_{a<j}(k_j^\top k_a)\delta_a)$다. 앞에서 바꾼 값 때문에 뒤의 잔차도 달라진다.
+- 새 최종 상태는 $S'_T=S_T+\sum_j(Lk_j)\delta_j^\top$이다. $L$은 끝에서 항등행렬로 시작해 뒤에서 앞으로 각 쓰기의 $I-\beta kk^\top$을 오른쪽에 곱하고 해당 토큰의 시간 감쇠를 반영하면 얻는다. 역행렬은 필요하지 않다. 정정은 이 한 토큰에만 적용한다. 철회할 때는 보관한 원본으로 돌아간다.
+
+모든 위치를 시험한 12토큰 조건에서 정밀도별로 $8\times2\times12\times2=384$개 정정을 확인했다. 시간용 입력에서도 두 길이에 각각 여섯 정정을 확인했다. 원본과 각 정정 후의 전체 행렬을 영행렬부터 다시 쓴 결과와 대조했다. 그 상태로 새 토큰 세 개의 쓰기와 읽기를 이어갔다. **모든 조건에서 오차 기준을 통과했고, 정정을 철회한 원본 행렬과 후속 읽기는 비트까지 같았다.** 원본을 보관한 방식이므로 바뀐 행렬만으로 잃은 경험을 추론해 복원하는 능력은 시험하지 않았다.
+
+| 키 전파의 최대 절대 오차 | 전체 행렬 | 후속 읽기 · 순차 | 후속 읽기 · 삼각행렬 |
+|---|---:|---:|---:|
+| FP64, 12토큰 | 1.78 × 10⁻¹⁵ 미만 | 4.45 × 10⁻¹⁶ 미만 | 6.67 × 10⁻¹⁶ 미만 |
+| FP32, 12토큰 | 7.16 × 10⁻⁷ 미만 | 2.39 × 10⁻⁷ 미만 | 2.99 × 10⁻⁷ 미만 |
+| FP32, 시간용 16·64토큰 | 5.37 × 10⁻⁷ 미만 | 4.48 × 10⁻⁸ 미만 | 7.46 × 10⁻⁸ 미만 |
+
+#### 정정의 준비 시간과 캐시
+
+각 칸은 중앙값 / p95이며 단위는 ms다. 같은 반복의 여섯 조건을 균등하게 평균해 한 건의 시간을 구했다. 준비 포함 한 건은 각 반복에서 그 평균에 준비 시간을 더했다. 마지막 열은 보조 집계로, 각 반복의 준비 시간과 독립된 여섯 정정 시간을 더했다. 서로 다른 정정의 효과를 연쇄 적용하지 않았다.
+
+| 길이 | 방법과 원자료 | 준비 | 준비 후 한 건 | 준비 포함 한 건 | 준비 포함 여섯 건 |
+|---:|---|---:|---:|---:|---:|
+| 16 | [매 위치](../research/results/rtm-dory2-resume-ad099f7f0/16-dense.json) | 1.178 / 1.200 | 0.517 / 0.520 | 1.693 / 1.718 | 4.278 / 4.311 |
+| 16 | [11개 간격](../research/results/rtm-dory2-resume-ad099f7f0/16-sparse.json) | 1.151 / 1.355 | 0.753 / 0.833 | 1.915 / 2.197 | 5.660 / 6.536 |
+| 16 | [키 전파](../research/results/rtm-dory2-resume-ad099f7f0/16-transport.json) | 2.503 / 2.525 | 0.042 / 0.043 | 2.545 / 2.567 | 2.754 / 2.781 |
+| 64 | [매 위치](../research/results/rtm-dory2-resume-ad099f7f0/64-dense.json) | 4.474 / 4.511 | 2.045 / 2.052 | 6.517 / 6.557 | 16.748 / 16.816 |
+| 64 | [11개 간격](../research/results/rtm-dory2-resume-ad099f7f0/64-sparse.json) | 4.206 / 4.251 | 2.375 / 2.385 | 6.583 / 6.634 | 18.451 / 18.550 |
+| 64 | [키 전파](../research/results/rtm-dory2-resume-ad099f7f0/64-transport.json) | 9.271 / 9.332 | 0.040 / 0.042 | 9.311 / 9.375 | 9.512 / 9.582 |
+
+아래에서 마지막 세 열은 정정만 실행한 시간의 중앙값이며 **쓰기 생략 / 값 교체** 순서다. RSS는 프로세스 누적 최고치와 시도 전 최고치 대비 증가다. 공통 입력은 각각 147,648·543,936바이트이고 정정 결과 하나는 65,536바이트다. 캐시 크기에는 기본 최종 행렬과 보관한 키·값·감쇠·게이트도 들어 있다.
+
+| 길이 | 방법 | 캐시 KiB | 전체 / 증가 RSS MiB | 처음 μs | 중간 μs | 마지막 μs |
+|---:|---|---:|---:|---:|---:|---:|
+| 16 | 매 위치 | 1121 | 223.84 / 1.97 | 973.1 / 1036.2 | 462.5 / 528.5 | 12.8 / 82.9 |
+| 16 | 11개 간격 | 225 | 223.92 / 1.88 | 949.7 / 1014.6 | 948.0 / 1010.4 | 265.6 / 332.7 |
+| 16 | 키 전파 | 257 | 224.42 / 2.31 | 19.9 / 63.3 | 20.0 / 63.5 | 19.9 / 63.6 |
+| 64 | 매 위치 | 4484 | 228.02 / 5.91 | 4025.5 / 4086.1 | 1989.9 / 2060.7 | 13.3 / 84.3 |
+| 64 | 11개 간격 | 772 | 224.17 / 1.92 | 3960.6 / 3994.1 | 2581.0 / 2615.6 | 517.8 / 578.8 |
+| 64 | 키 전파 | 836 | 224.30 / 2.30 | 18.9 / 61.4 | 19.0 / 62.6 | 18.9 / 61.5 |
+
+두 길이에서 사전 등록한 정정 시간·캐시·전체 RSS 조건을 통과했다. **11개 간격으로 보관한 경우보다 키 전파의 캐시는 각각 32·64 KiB 컸다.** 마지막 위치의 쓰기를 무시할 때는 매 위치 보관이 가장 빨랐다. 이전 상태를 꺼내 시간 감쇠만 적용하면 되기 때문이다. 따라서 정정 위치와 횟수, 준비비를 포함하는지에 따라 선택이 달라진다. 특정 구현과 입력 분포에 대한 결과다. 실제로 어느 쓰기를 신뢰할지 판별하는 비용, 다른 층의 갱신과 도구 실행은 측정에 들어 있지 않다.
+
+#### 전체 행렬과 후속 읽기 검산 재현
+
+맥의 Python 3.13.13, PyTorch 2.15.0, arm64에서 실행했다. 이 실험의 테스트 18개를 포함해 `test_repair_memodaydory*.py`로 찾은 836개가 통과했다. 아래에서 보존된 원본으로 독립 재생과 자원 집계를 확인할 수 있다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_resume{,bench,check,run}
+cdp=research/results/rtm-dory2-resume-ad099f7f0
+tmpdir=$(mktemp -d)
+python ${dy}_resumerun.py capture "$tmpdir"
+seal=bc0ce4ec3f67d240d993381c78b5ac8e035da3293c944899e815d5474343ea12
+python ${dy}_resumerun.py grid "$cdp" "$seal" > "$tmpdir/grid.json"
+cmp "$tmpdir/grid.json" "$cdp/grid.json"
+python ${dy}_resumerun.py timings "$cdp" > "$tmpdir/timings.json"
+cmp "$tmpdir/timings.json" "$cdp/timings.json"
+python - "$cdp" "$tmpdir" <<'PY'
+from pathlib import Path
+from statistics import median,quantiles
+import json,sys
+import numpy as np
+p,w=map(Path,sys.argv[1:])
+with np.load(p/'resume.npz',allow_pickle=False) as x, np.load(w/'resume.npz',allow_pickle=False) as y:
+    assert set(x.files)==set(y.files)
+    for k in x.files:
+        np.testing.assert_array_equal(x[k],y[k])
+for path in sorted(p.glob('*-*.json')):
+    d=json.loads(path.read_text())
+    total=[(b+sum(row))/1e6 for b,row in zip(d['buildNs'],d['editNs'],strict=True)]
+    print(path.stem,median(total),quantiles(total,n=20,method='inclusive')[18])
+PY
+```
+
+시간을 다시 재려면 같은 환경에서 아래 명령을 사용한다. 실측 시간과 메모리는 실행마다 달라질 수 있다.
+
+```bash
+cdp=$(mktemp -d)
+tmpdir=$(mktemp -d)
+for n in 16 64; do
+ if [ "$n" = 16 ]; then set -- dense sparse transport; else set -- transport sparse dense; fi
+ for m in "$@"; do
+   test ! -e "$cdp/$n-$m.json"
+   python ${dy}_resumebench.py "$m" "$n" > "$tmpdir/$n-$m.json"
+   cp -n "$tmpdir/$n-$m.json" "$cdp/$n-$m.json"
+   echo "timed $n $m"
+ done
+done
+test ! -e "$cdp/timings.json"
+python ${dy}_resumerun.py timings "$cdp" > "$tmpdir/timings.json"
+cp -n "$tmpdir/timings.json" "$cdp/timings.json"
+```
