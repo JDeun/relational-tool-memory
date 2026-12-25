@@ -3,12 +3,18 @@
 import unittest
 
 import numpy as np
-import rtm_repair_memodaydory_tangent as study
-import rtm_repair_memodaydory_tangent_fit as fit
-import rtm_repair_memodaydory_tangent_trial as trial
-import torch
+
+try:
+    import torch
+except ModuleNotFoundError:
+    torch = None
+else:
+    import rtm_repair_memodaydory_tangent as study
+    import rtm_repair_memodaydory_tangent_fit as fit
+    import rtm_repair_memodaydory_tangent_trial as trial
 
 
+@unittest.skipIf(torch is None, "requires torch")
 class ToyExperiment(unittest.TestCase):
     def test_pair_process(self):
         for rate, sign in ((0.0, -1), (1.0, 1)):
