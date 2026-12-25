@@ -11055,3 +11055,11 @@ python "${dy}_field_score.py" score "$rr" "$seal" > "$rr/scores.json"
 - 한 쌍이 같은 행동을 하거나 각 행이 따로 행동할 수 있는 경우, 무시·쓰기 두 선택과 반전을 포함한 세 선택을 구분한다. 쓰기량이 0인 행은 무개입 판정과 미결 여부에 고정한다. 그 외에는 0·1·2 경로의 관찰된 결과만 사용한다. 도구 상황별로 가능한 정답 수마다 최소 미결 행 수를 구한다.
 - 전체가 $X$개 정답이고 상황 $s$에서 $x_s$개를 맞히면 그 상황을 뺐을 때 $X-x_s$개다. 해당 부분집합의 최상위 직접 대조가 $D_s$개라면 $x_s\le X-D_s-1$이어야 한다. 이를 만족하는 모든 전체 정답 수에서 최소 미결 행 수를 구한다. 전체와 각 상황 제외에서 직접 대조를 모두 넘을 수 있는지 확인한다. 실측 직접 0·5·7과 기회 검산의 직접 여섯 가지를 모두 포함한다. 최소 미결 수가 실측 직접의 최솟값보다 작은지도 따로 본다.
 - 쓰기 고정 대비 선택의 여지와 실제로 고칠 수 없는 오답을 구분한다. 신뢰도를 새로 맞추지 않는다. 이 진단은 선택 규칙을 학습했거나 속도·메모리가 줄었다는 증거를 제공하지 않는다. 다른 행 조합으로 인한 연산 순서와 반올림 차이는 허용하지 않으며, 측정한 선택지의 재조합 밖으로 확대하지 않는다.
+
+[보조 등록 8b54bbf02](https://github.com/JDeun/relational-tool-memory/commit/8b54bbf02bd7f5f8378ba24d1a7b2b897fa6cbc4)에 따라 [상황별 동적 계획법](../research/evaluations/rtm_repair_memodaydory_oracle_dp.py)과 [봉인 후 검산기](../research/evaluations/rtm_repair_memodaydory_oracle_audit.py)를 분리했다. 개별 행의 정오와 미결 여부를 한 선택지로 묶고 각 개입 위치를 따로 분석한다. 최소 미결 수는 정답 우위를 요구할 때와 요구하지 않을 때를 나눠 기록한다. 합성 메뉴 60개에서 완전탐색으로 대조했다. 위치가 섞인 쌍, 한 상황에만 몰린 이득, 미결 동률, 0 쓰기 고정, 검산 선행 조건을 포함한 테스트 10건과 Ruff가 통과했다. 실측 파일을 열지 않고 검사했다.
+
+```bash
+python -m unittest test_repair_memodaydory_oracle_dp test_repair_memodaydory_oracle_audit
+# 원본 봉인, 하위 대조, 검산과 본 채점 완료 후
+python "${dy}_oracle_audit.py" "$rr" "$seal" > "$rr/oracle.json"
+```
