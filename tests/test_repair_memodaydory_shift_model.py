@@ -183,6 +183,69 @@ class ShiftTests(unittest.TestCase):
                     )
                     self.assertFalse(r[name][~mask].any())
 
+    def test_extra_controls_replay_independent_rows_once(self):
+        base, trace = self.full.sites(self.ids, self.loc, LAYERS)
+        mask = torch.arange(8) % 2 == 0
+        step = displacement(trace[25]) * mask[:, None]
+        original = self.net.audit(
+            self.ids, self.loc, lambda _: (step, mask), torch.zeros_like
+        )
+        for rows in (([1, 4, 7], [2, 5]), ([], list(range(8)))):
+            extras = {}
+            sizes = []
+            for name, keep, scale in zip(
+                ("corrected", "single"), rows, (-0.5, 1.5), strict=True
+            ):
+                selected = torch.tensor([j in keep for j in range(8)])
+                move = scale * displacement(trace[25]) * selected[:, None]
+                extras[name] = move.requires_grad_(), selected
+                if keep:
+                    sizes.append(len(keep))
+            with patch.object(self.net, "_replay", wraps=self.net._replay) as replay:
+                result = self.net.audit(
+                    self.ids,
+                    self.loc,
+                    lambda _, extras=extras: (step, mask, extras),
+                    torch.zeros_like,
+                )
+            self.clean()
+            self.assertEqual(
+                [len(c.args[0]) for c in replay.call_args_list],
+                [4] * 4 + sizes + [8, 8],
+            )
+            self.assertEqual(set(result), set(original) | set(extras))
+            self.same(result["margin"], base)
+            for name, value in original.items():
+                self.same(result[name], value)
+            for name, (delta, selected) in extras.items():
+                ref = selected_forward(self.ref, self.ids, self.loc, delta, selected)
+                self.same(result[name], ref)
+                self.assertFalse(result[name].requires_grad)
+                self.assertFalse(result[name][~selected].any())
+
+    def test_invalid_extra_controls(self):
+        mask = torch.arange(8) % 2 == 0
+        z = torch.zeros((8, self.net.w["model.embed_tokens.weight"].shape[1]))
+        valid = z, mask
+        for bad in (
+            None,
+            {},
+            {"corrected": valid},
+            {"corrected": valid, "single": valid, "unknown": valid},
+            {"corrected": valid, "single": (z,)},
+            {"corrected": (z.double(), mask), "single": valid},
+            {"corrected": valid, "single": (z, mask.long())},
+            {"corrected": (torch.ones_like(z), mask), "single": valid},
+        ):
+            with self.assertRaises(ValueError):
+                self.net.audit(
+                    self.ids,
+                    self.loc,
+                    lambda _, bad=bad: (z, mask, bad),
+                    torch.zeros_like,
+                )
+            self.clean()
+
     def test_invalid_selection_reentry_exception_and_recovery(self):
         ids, loc = self.ids, self.loc
 

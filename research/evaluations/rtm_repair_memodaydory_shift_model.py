@@ -57,9 +57,11 @@ class Shift(PackedLast):
         z = self.norm(x) * self.w["model.norm_f.weight"]
         return _checked(core.margin(self, z, pos), (8,))
 
-    def _counterfactuals(self, source, cond, write, result):
-        h = result["h25"]
-        delta, selected = write(h.clone())
+    @staticmethod
+    def _choice(h, proposal):
+        if not isinstance(proposal, tuple) or len(proposal) != 2:
+            raise ValueError("Expected a displacement and selection mask")
+        delta, selected = proposal
         step = _checked(delta, h.shape).clone()
         if (
             not isinstance(selected, torch.Tensor)
@@ -70,21 +72,41 @@ class Shift(PackedLast):
             or step[~selected].any()
         ):
             raise ValueError("Require an eight-row mask and zero shifts outside it")
+        return step, selected.clone()
+
+    def _counterfactuals(self, source, cond, write, result):
+        h = result["h25"]
+        response = write(h.clone())
+        if not isinstance(response, tuple) or len(response) not in (2, 3):
+            raise ValueError("Expected a write with optional history controls")
+        step, selected = self._choice(h, response[:2])
+        choices = {"positive": (step, selected)}
+        if len(response) == 3:
+            extras = response[2]
+            if not isinstance(extras, dict) or extras.keys() != {"corrected", "single"}:
+                raise ValueError("Expected corrected and single history controls")
+            for name in ("corrected", "single"):
+                choices[name] = self._choice(h, extras[name])
         result["delta"] = step
-        result["selected"] = selected.clone()
-        with self._selected_rows(h, result["selected"]) as keep:
-            move = step.index_select(0, keep)
-            for name, shift in (
-                ("positive", move),
-                ("reverse", -move),
-                ("erase", torch.zeros_like(move)),
-                ("reapply", move),
-            ):
-                endpoint = torch.zeros_like(h)
-                if len(keep):
-                    x = source.index_select(0, keep)
-                    endpoint[keep] = self._replay(x, shift, cond, range(26, 32))
-                result[name] = endpoint
+        result["selected"] = selected
+        for branch, (delta, mask) in choices.items():
+            with self._selected_rows(h, mask) as keep:
+                move = delta.index_select(0, keep)
+                shifts = [(branch, move)]
+                if branch == "positive":
+                    shifts.extend(
+                        (
+                            ("reverse", -move),
+                            ("erase", torch.zeros_like(move)),
+                            ("reapply", move),
+                        )
+                    )
+                for name, shift in shifts:
+                    endpoint = torch.zeros_like(h)
+                    if len(keep):
+                        x = source.index_select(0, keep)
+                        endpoint[keep] = self._replay(x, shift, cond, range(26, 32))
+                    result[name] = endpoint
         # Both controls recompute from the same untouched selected source.
         result["plain"] = result["erase"].clone()
 
@@ -116,6 +138,8 @@ class Shift(PackedLast):
     def audit(self, ids, loc, write, legacy):
         """Run write(h25) and legacy(h42) on independent endpoint copies.
 
+        The writer returns (delta, mask) or (delta, mask, extras), where
+        extras holds independent (delta, mask) pairs for corrected and single.
         Each layer-31 counterfactual is scattered to the original eight rows,
         with zeros in unselected positions. h31 is the full passive read.
         """
