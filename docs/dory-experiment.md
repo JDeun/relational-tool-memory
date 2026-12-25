@@ -11014,3 +11014,44 @@ python "${dy}_field_audit.py" "$rr" f145b8a2bfd19d820a170460863e9d0677cf8b2d5cac
 - 준비 1건은 첫 조합, 배치 0, 무개입이다. 본 실행은 배치마다 두 조합 × 여덟 경로의 순서를 NumPy 시드 986901로 섞어 8×16건이다. 매번 독립 자식 프로세스에서 입력 정리부터 판정까지 시간과 시작 RSS, 전체와 시작 대비 추가 피크를 기록한다. 각 조합에서 8배치의 합계·중앙값·p95·정답당 시간·피크를 구한다. 시간과 메모리는 한 회차 선별 자료다. 최종 채택에는 동일한 강한 대조와 3회 실측 및 별도 미학습 재현이 필요하다.
 - 원격 봉인 후, 같은 앞부분·쓰기 전 상태와 기존 A 상태, 0과 3, 1과 4의 결과 일치, 1과 6의 중간 상태를 바이트로 대조한다. 1의 실제 미결 행과 6의 전체 점수, 0·5·7의 미결 행과 무개입 전체 점수는 부호가 같고 절대 오차가 $0.0002(1+|기준|)$ 이하여야 한다. 학습 계수와 저장 상태로 독립 재계산한 방향·관계·크기는 FP64에서 절대 오차 $10^{-9}$ 이하를 요구한다. 전체 실행을 다시 시작하는 3·4의 일치와 가동 중인 단일 상태 철회를 구분한다.
 - 각 조합에서 1이 0·2·3·5·7 및 직전 기회 검사의 여섯 직접 대조보다 더 많이 맞히고, 상황 하나씩 제외해도 모든 직접 대조를 이겨야 한다. 0·5·7 각각보다 총시간·전체·추가 피크도 모두 작아야 한다. 선별 실패 시 개선 여부를 과장하지 않고 실제 후속 층에서의 변경, 종료 결정, 고침과 잃음, 비용 원인을 구분한다. 두 조합의 기준을 섞지 않는다.
+
+### 두 위치 조합의 실제 실행 고정과 재현
+
+[사전 등록](#사전-등록--층간-변화로-쓴-관계를-실제-4b-후속-층에서-읽기) [60b025b4a](https://github.com/JDeun/relational-tool-memory/commit/60b025b4a1be0b1b2851c96bca77c39f07103d16) → 계수 생성기 [4724ab2e2](https://github.com/JDeun/relational-tool-memory/commit/4724ab2e23c64169147ef477f2567cc2875a8a43) → 실행과 검산 구현 [814df4bbe](https://github.com/JDeun/relational-tool-memory/commit/814df4bbeea2159fb51abda24dc65d69cdc6ac49) 순으로 고정했다. [상황별 계수를 물리 배치로 매핑하는 코드](../research/evaluations/rtm_repair_memodaydory_field_params.py)와 [두 시점의 실제 판독](../research/evaluations/rtm_repair_memodaydory_field_forward.py)을 분리했다. 맥에서 41개 검사와 Ruff가 통과했다. 첫 통합 검사에서 보조 출력 키의 대소문자를 맞춘 후 재검사했다. 실제 실험에서는 판정 기준을 변경하지 않았다.
+
+| 항목 | SHA256 |
+|---|---|
+| 58개 소스의 실행 묶음 | `d7bde1afbc943a464825c680bf835bb88c86b75a78a97036aca0129713f8a478` |
+| [훈련 A 입력](../research/results/rtm-dory2-cpu-slope-c295ae6dd/train.npz) | `c70972e72ac3d86fe0b1ff0f15fe7b9e00d8f63f616b637af9151b04203a87fd` |
+| [상황 제외 계수](../research/results/rtm-dory2-field-pass-60b025b4a/params.npz) | `4ef696528de232632b135e6c9ec92a5e5f80e3522a43000118a00c9e3b69ae64` |
+
+계수와 실행 묶음을 각각 두 번 만들어 바이트 일치를 확인했다. 2026년 12월 26일 02:04:28 KST에 별도 디렉터리에서 두 잠금을 잡고 준비 1건과 본 실행 128건을 시작했다. 실제 판정과 자원 기록은 모두 끝난 뒤에만 연다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-field-pass-60b025b4a
+work=$(mktemp -d)
+python "${dy}_field_params.py" research/results/rtm-dory2-sites-0e6fc0483 "$work/train"
+cmp "$work/train/params.npz" "$rr/params.npz"
+cp research/results/rtm-dory2-cpu-slope-c295ae6dd/train.npz "$work/train/questions.npz"
+python "${dy}_field_pack.py" "$work/train"
+(cd "$work/train" && shasum -a 256 -c files.sha256)
+```
+
+Linux CPU에서 빈 출력 폴더와 체크포인트를 지정해 [실행기](../research/evaluations/rtm_repair_memodaydory_field_pass.py)의 `--preflight`로 먼저 확인한다. 실측 종료, 두 잠금 해제, 준비 1건과 128건을 확인한 뒤 원본 `pass.json`과 `pass.npz`만 먼저 원격 봉인한다. 그 후에 GB10에서 [하위 대조](../research/evaluations/rtm_repair_memodaydory_field_children.py)에 출력 디렉터리와 `pass.json` 해시를 넘겨 `children.json`을 얻는다. 다음 단계를 순서대로 두 번씩 대조한다.
+
+```bash
+seal=$(shasum -a 256 "$rr/pass.json" | cut -d' ' -f1)
+python "${dy}_field_score.py" verify "$rr" "$seal" > "$rr/checks.json"
+python "${dy}_field_score.py" score "$rr" "$seal" > "$rr/scores.json"
+```
+
+### 보조 검산 등록 · 신뢰와 무시를 완벽하게 선택해도 개선할 수 있는가
+
+실행 시작 후 출력 회수 전에 등록하는 별도 진단이다. 본 실험의 입력·실행·채택 기준은 고정한다. 기존 검산과 채점이 모두 끝난 뒤에만 본다. 임의의 신뢰 규칙이 낼 수 있는 이득의 한계를 살피기 위해, 정답을 이미 안다고 가정하고 **실제 관찰한 경로 중 가장 유리한 판정**을 고르게 한다.
+
+- 한 쌍이 같은 행동을 하거나 각 행이 따로 행동할 수 있는 경우, 무시·쓰기 두 선택과 반전을 포함한 세 선택을 구분한다. 쓰기량이 0인 행은 무개입 판정과 미결 여부에 고정한다. 그 외에는 0·1·2 경로의 관찰된 결과만 사용한다. 도구 상황별로 가능한 정답 수마다 최소 미결 행 수를 구한다.
+- 전체가 $X$개 정답이고 상황 $s$에서 $x_s$개를 맞히면 그 상황을 뺐을 때 $X-x_s$개다. 해당 부분집합의 최상위 직접 대조가 $D_s$개라면 $x_s\le X-D_s-1$이어야 한다. 이를 만족하는 모든 전체 정답 수에서 최소 미결 행 수를 구한다. 전체와 각 상황 제외에서 직접 대조를 모두 넘을 수 있는지 확인한다. 실측 직접 0·5·7과 기회 검산의 직접 여섯 가지를 모두 포함한다. 최소 미결 수가 실측 직접의 최솟값보다 작은지도 따로 본다.
+- 쓰기 고정 대비 선택의 여지와 실제로 고칠 수 없는 오답을 구분한다. 신뢰도를 새로 맞추지 않는다. 이 진단은 선택 규칙을 학습했거나 속도·메모리가 줄었다는 증거를 제공하지 않는다. 다른 행 조합으로 인한 연산 순서와 반올림 차이는 허용하지 않으며, 측정한 선택지의 재조합 밖으로 확대하지 않는다.
