@@ -2,9 +2,16 @@ import unittest
 
 import numpy as np
 from rtm_repair_memodaydory_grid_bayes import posterior
-from rtm_repair_memodaydory_switch_fit import REVISIONS, fit, memory
+
+try:
+    import torch
+except ModuleNotFoundError:
+    torch = None
+else:
+    from rtm_repair_memodaydory_switch_fit import REVISIONS, fit, memory
 
 
+@unittest.skipIf(torch is None, "requires torch")
 class Memory(unittest.TestCase):
     def setUp(self):
         self.x = [0, 1, 2, 3, 5, 6]
