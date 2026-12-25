@@ -11,7 +11,7 @@
 | [초기 쓰기 선택 재검증 18개 경로](#초기-쓰기-선택과-04-보정-18개-경로의-결과) | **우위 재현 실패**. 원문 45, 축약 61, 선택 RTM 60, 초기 쓰기를 뺀 RTM 62/64. 선택 RTM은 수치 부정 답 3건을 잃고 범주 1건을 고쳤다. |
 | [질문 유형과 반대 방향 쓰기 27개 경로](#질문-유형과-반대-방향-쓰기-27개-경로의-결과) | [등록](#추가-등록--수치-질문에는-초기-쓰기를-끄고-범주-질문에는-차이가-있을-때만-쓰기)한 18은 62/64로 이전 9보다 3건 개선했지만 최고 직접과 동점이다. 42층만 쓴 8은 63/64였다. [철회와 복원](#27개-경로의-내부-상태와-복원)도 검산했다. |
 | [수치 일치와 경계 보류 33개 경로](#수치-일치와-경계-보류-33개-경로의-재현-순서) | [등록](#추가-등록--임계값-근처에서-42층의-수치-일치-판단-보류하기)한 27은 임계값을 넘을 수 있는 쌍을 따로 두고 내부 상태를 가깝게 만든다. 같은 조건으로 최종 점수를 평균하는 대조를 포함해 GB10 실측을 시작했다. |
-| [42층 학습 관계 기억](#42층-관계-기억의-상황-제외-검산) | [새 목표](#새-연구-목표--학습한-관계-기억을-42층에서-사용하기)는 입력을 맞추고 정확도·시간·메모리를 모두 개선하는 것이다. 이전 합성 상황을 하나씩 빼고 관계만 판별했을 때 92/96이었다. 4B 최종 답과 자원 효과는 별도 시험으로 남아 있다. |
+| [42층 학습 관계 기억](#42층-관계-기억의-상황-제외-검산) | [새 목표](#새-연구-목표--학습한-관계-기억을-42층에서-사용하기)는 입력을 맞추고 정확도·시간·메모리를 모두 개선하는 것이다. 이전 합성 상황을 하나씩 빼고 관계만 판별했을 때 92/96이었다. 4B 최종 답과 자원 효과를 볼 [10개 경로 실측](#42층-학습-기억-10개-경로의-재현-순서)을 준비했다. |
 | [수축과 판정선 이동의 한계](#수축과-판정선-이동을-함께-허용한-합성-검산-결과) | 같은 답이 맞는 세 쌍에서는 부분 수축이 개별 정답 수를 높인 경우에도 양쪽을 모두 맞힌 쌍 수의 최댓값은 완전 평균으로 얻을 수 있었다. 33개 경로 실측의 보조 검산을 준비했다. |
 | [보고서 표기 위치의 영향](#보고서-위치로-답을-맞히는-지름길) | 합성 배치에서 질문 종류와 지목한 보고서의 접두어만으로 20/32를 맞힐 수 있다. 위치를 반대로 한 표를 같은 비중으로 합치면 이 단서만으로는 16/32가 한계다. |
 | [접두어와 수치 변경 위치를 따로 교차](#두-표기-변경을-독립적으로-교차한-결과) | 합성 검산에서 두 단서를 함께 반전하거나 네 조합을 균등하게 쓰면 위치 정보로만 답을 추측한 상한이 62.5%에서 50%로 낮아졌다. |
@@ -7534,3 +7534,168 @@ cmp "$temp/scores.json" "$rr/scores.json"
 3. GB10 CPU 6스레드, FP32, GDP 분할 크기 2, 한 번 반복이다. 공통 실행 최적화의 사용 전후 단독 점수와 42층 상태가 같아야 한다. 두 준비 실행은 시간에서 뺀다. 10개 경로를 8배치에 무작위 순서로 각각 3회 측정한다. 별도 프로세스에서 토큰 처리·관계 계산과 개입 및 최종 판독까지 잰다. 같은 경로에서 반복마다 점수와 내부 기록이 바뀌면 중단한다. 반복은 표본 수에 합산하지 않는다.
 4. 2가 다른 모든 경로보다 엄격히 더 맞히고, 가장 정확한 직접 대조보다 상황을 하나씩 빼도 우위가 유지돼야 한다. 최고 직접은 정답 수 내림차순, 세 번의 총시간 합과 번호 오름차순으로 정한다. 세 번 각각에서 2의 총시간·전체 및 추가 피크 RSS가 **각 직접 대조**보다 작아야 한다. 배치 지연 중앙값·p95와 정답당 시간, 보류·정정·복원 및 상황별 고침·잃음도 보고한다. 여러 지표 중 하나만 앞서거나 한 번만 통과하면 채택하지 않는다. 통과하더라도 별도의 새 상황에서 재현해야 한다.
 5. 체크포인트·계수·입력 및 구현을 고정하고 측정 240건이 모두 끝나면 두 원본과 실행 정보를 원격 봉인한 뒤 채점한다. 이전 원본에 대한 분석 코드를 그대로 적용하지 않는다. 진단에서는 관계 판별과 개별 답의 정오를 분리한다. 저신뢰 유보에서 원래 답을 유지하고 모든 경로의 정정·철회 후 출처와 판정이 복원되는지 확인한다.
+
+### 42층 학습 기억 10개 경로의 재현 순서
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/143037f2f491f54e0707dff2ea5cd4aaa8feccb5)과 [고정한 구현](https://github.com/JDeun/relational-tool-memory/commit/98513390b6a01f3c38293dd5fd4a3f450057832d)을 사용한다. **실측 전 준비 기록**이다. 24개 과거 상황을 쓴 관계 판별 결과를 아래 8개 새 상황의 정답률에 더하지 않는다. 새 질문의 표기 위치를 바꿔도 학습한 기억이 전이되는지 본다. 변형 전후를 같은 상황에서 무작위로 비교하는 시험은 아니므로 표기와 상황의 효과를 분리해서 추정할 수는 없다.
+
+| 측정 대상 | 해석 |
+|---|---|
+| 2와 0·3·4·7·8 | 같은 입력에서 학습한 관계를 모델 내부에 적용할 때의 순효과를 비교한다. 3·4는 2와 같은 계수와 은닉 상태로 마지막 점수만 바꾼다. |
+| 2와 1·9 | 규칙을 적용할 때보다 학습한 개입이 더 유용한지 살핀다. |
+| 2와 5·6 | 방향 반전과 가중치 제거의 영향을 나눠 본다. 6은 관계를 계산해도 실제 쓰기를 건너뛰므로 쓰기 비용이 같다고 가정하지 않는다. |
+| 시간 | 자식 프로세스에서 입력의 단위 변환과 재토큰화부터 최종 점수까지 잰다. 최초 토큰화, 모델 적재, 준비 실행, 프로세스 생성, 기록 저장은 제외한다. 배치 지연의 중앙값과 p95는 반복별 8개 배치 기준이다. |
+| 메모리 | 별도 자식의 최대 RSS와 해당 자식의 측정 직전 대비 증가량을 각각 8개 배치의 최댓값으로 비교한다. 부모의 캡처 버퍼는 첫 측정 전에 전부 채운다. 세 번의 반복마다 두 수치가 직접 대조 5개보다 모두 작아야 한다. 프로세스 RSS는 시스템 전체의 점유량과 다를 수 있다. |
+| 복원 | [내부 상태 검산](../research/evaluations/rtm_repair_memodaydory_recall_check.py)과 기존 개입 기록을 이용한 정정·철회 재생을 따로 확인한다. 재생만으로 새 체크포인트를 재학습해 복원했거나 실제 서비스에서 복구했다고 해석하지 않는다. |
+
+[실행기](../research/evaluations/rtm_repair_memodaydory_recall_run.py)는 3회의 상태와 점수를 비트 단위로 대조한다. [채점](../research/evaluations/rtm_repair_memodaydory_recall_score.py)과 [독립 검산](../research/evaluations/rtm_repair_memodaydory_recall_cost.py)은 정답 수가 같거나 시간·메모리 중 하나라도 동점인 경우를 우위에서 제외한다. 최고 직접 대조는 전체 묶음에서 한 번 정한다. 각 상황을 뺄 때 같은 대조와의 차이를 보고한다. 아래 명령을 실측 전에 로컬에서 확인했다. 관계 기억 테스트 36개, 공통 실행 방식 테스트 3개가 통과했고 R9749~R9751 검산을 다시 수행했다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python -m unittest discover -s tests -p 'test_repair_memodaydory_recall*.py' -q
+python -m unittest test_repair_memodaydory_lean_model -q
+python research/evaluations/rtm_repair_reproduce.py --first 9749 --last 9751
+```
+
+#### 입력과 실행 코드 준비
+
+맥에서 같은 환경으로 두 번 생성해 바이트가 일치했다. 압축 라이브러리 버전이 달라지면 소스별로도 비교한다. 전송 전에는 아래 세 해시가 모두 맞는지 확인한다.
+
+| 파일 | SHA-256 |
+|---|---|
+| `code.tgz` | `345dfac6d40da0fe2f7e8854df8d3e63c61a96cd92159df9629f840bfe9e8f43` |
+| [questions.npz](../research/results/rtm-dory2-cpu-recall-143037f2f/questions.npz) | `c40caf96e0eb8abb52b4aececffc0a6962066279f48381d762cebfb1ffe9a3d0` |
+| [weight.npz](../research/results/rtm-dory2-recall-0aded71f4/weight.npz) | `17bcdf4897f3b249ce3f284a7f62dc092189f143ddbf6340b341fe5f591f914f` |
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+py=${py:-python}
+dy=research/evaluations/rtm_repair_memodaydory
+temp=$(mktemp -d)
+"$py" ${dy}_recall_prepare.py "$temp"
+rr=research/results/rtm-dory2-cpu-recall-143037f2f
+mem=research/results/rtm-dory2-recall-0aded71f4
+cmp "$temp/questions.npz" "$rr/questions.npz"
+work=$(mktemp -d)
+cp "$rr/questions.npz" "$mem/weight.npz" "$work/"
+"$py" - "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,holdback_model,unit_tokens,unit_run,equal_model,equal_run,formula_tokens,brief_tokens,toggle_model,toggle_run,repeat_run,gap_model,gappath_model,gapdirect_model,divide_run,digit_run,lean_model,recall_model,recall_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py <<'PY'
+import gzip, io, sys, tarfile
+from pathlib import Path
+with open(sys.argv[1],"xb") as f, gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0, compresslevel=9) as g:
+    with tarfile.open(mode="w",fileobj=g,format=tarfile.USTAR_FORMAT) as t:
+        for name in sys.argv[2:]:
+            data=Path(name).read_bytes()
+            entry=tarfile.TarInfo(name)
+            entry.size=len(data)
+            t.addfile(entry,io.BytesIO(data))
+PY
+(cd "$work" && shasum -a 256 code.tgz questions.npz weight.npz > files.sha256)
+(cd "$work" && tar -xzf code.tgz && cat files.sha256)
+```
+
+#### 이전 실측 검산 후 한 번만 시작
+
+[33개 경로의 원본 봉인과 후속 검산](#33개-경로의-봉인과-세-검산-뒤에만-실행할-수축-대조)까지 원격 반영 후 진행한다. 앞선 새 문항과 한 문장이라도 겹치면 중단한다. 위와 같은 셸에서 전용 경로가 없고 다른 회수·실측이 없을 때만 실행한다. 사전 점검 실패 시 원인을 기록하고 출력을 덮어쓰지 않는다. 외부 모델 서비스는 건드리지 않는다.
+
+```bash
+set -e
+dest=llm/rtm-runtime/dory2-d6a003a0/recall-143037f2f
+branch=research/rtm-cross-backbone-evaluation
+test "$(git branch --show-current)" = "$branch"
+test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$branch | cut -f1)"
+before=research/results/rtm-dory2-cpu-digit-ef908366d
+for f in "$before"/{digit.json,digit.npz,scores.json,check.json,detail.json,fuse.json}; do
+    test -s "$f"
+    git cat-file -e "HEAD:$f"
+    git diff --exit-code HEAD -- "$f"
+done
+"$py" -c 'from rtm_repair_memodaydory_recall_prepare import verify_retired_digit; verify_retired_digit()'
+for f in research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,holdback_model,unit_tokens,unit_run,equal_model,equal_run,formula_tokens,brief_tokens,toggle_model,toggle_run,repeat_run,gap_model,gappath_model,gapdirect_model,divide_run,digit_run,lean_model,recall_model,recall_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py; do cmp "$work/$f" "$f"; done
+cmp "$work/questions.npz" "research/results/rtm-dory2-cpu-recall-143037f2f/questions.npz"
+cmp "$work/weight.npz" "$mem/weight.npz"
+(cd "$work" && shasum -a 256 -c files.sha256)
+ssh -o BatchMode=yes gb10 'set -e;cd ~/llm/rtm-runtime/dory2-d6a003a0;flock -n cpu.lock true;flock -n ../rtm-ordered-gpu.lock true;mkdir recall-143037f2f'
+scp -q -o BatchMode=yes "$work"/{code.tgz,questions.npz,weight.npz,files.sha256} gb10:"$dest"/
+ssh -o BatchMode=yes gb10 'bash -s' <<'REMOTE'
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/recall-143037f2f"
+test ! -e out
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" "$PYTHONPATH/rtm_repair_memodaydory_recall_run.py" "$PWD/../checkpoint" "$PWD/out" --preflight
+test -z "$(ls -A out)"
+echo token-marks-verified
+date
+nvidia-smi --query-compute-apps=pid,name --format=csv
+nvidia-smi --query-gpu=utilization.gpu --format=csv
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+REMOTE
+```
+
+기존 실험의 프로세스와 잠금이 해제되고 위 점검을 통과해야 한다. 아래 실행은 GB10 CPU만 사용하고 동시 실측을 막기 위해 두 연구 잠금을 모두 보유한다.
+
+```bash
+ssh -o BatchMode=yes gb10 'bash -s' <<'REMOTE'
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/recall-143037f2f"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../digit-ef908366d
+test -s "$prior/out/digit.json"
+test -s "$prior/out/digit.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 264
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+test -s "$prior/out/warm.npz"
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test ! -e lock.pid; test ! -e compute.log
+nohup flock -n ../cpu.lock flock -n ../../rtm-ordered-gpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_recall_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+date; cat lock.pid; sleep 4
+ps -p "$(cat lock.pid)" -o pid,etime,comm
+tail -2 compute.log
+REMOTE
+```
+
+#### 새 원본 봉인 후 채점
+
+실행 프로세스 종료, 두 연구 잠금 해제, `out/warm.npz`와 `out/reference.npz`, 240개의 `out/batch-*.npz` 및 마지막 두 원본을 확인한다. GB10 실행 파일과 입력 해시를 다시 확인한 뒤 `out/recall.json`과 `out/recall.npz` 두 파일만 `$rr`에 복사한다. 원본 SHA-256을 양쪽에서 비교하고 JSON 안의 실행 정보와 NPZ 해시를 대조한다. 점수나 정답은 열지 않는다. 두 원본을 먼저 연구 브랜치에 커밋·푸시하고 원격 커밋 일치를 확인한다. 그 뒤 아래 순서로 채점한다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+py=${py:-python}
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-cpu-recall-143037f2f
+branch=research/rtm-cross-backbone-evaluation
+test "$(git branch --show-current)" = "$branch"
+test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$branch | cut -f1)"
+for f in "$rr"/{recall.json,recall.npz}; do
+    git cat-file -e "HEAD:$f"
+    git diff --exit-code HEAD -- "$f"
+done
+digest=$(shasum -a 256 "$rr/recall.json" | cut -d " " -f 1)
+temp=$(mktemp -d)
+for stage in score verify detail; do
+    case "$stage" in score) dest=scores;; verify) dest=check;; detail) dest=detail;; esac
+    "$py" ${dy}_recall_score.py "$stage" "$rr" "$digest" > "$temp/$dest.json"
+    if test -f "$rr/$dest.json"; then
+        cmp "$temp/$dest.json" "$rr/$dest.json"
+    else
+        cp -n "$temp/$dest.json" "$rr/"
+    fi
+done
+```
+
+`scores.json`의 판정은 `check.json`의 재현 및 `detail.json`의 복원까지 확인한 뒤에만 사용한다. 표본은 8개 상황이고 최대 64개 지목에 대한 결과다. 신뢰 구간이나 실제 사용 환경의 지연 분포로 일반화하지 않는다.
