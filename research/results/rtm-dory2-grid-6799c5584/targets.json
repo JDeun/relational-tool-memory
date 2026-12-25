@@ -1,0 +1,122 @@
+{
+  "data": [
+    {
+      "k": 1,
+      "raw": "'21'",
+      "t": 0,
+      "x": 4,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "'p'",
+      "t": 0,
+      "x": 3,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "Module",
+      "t": 1,
+      "x": 0,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "SyntaxError",
+      "t": 1,
+      "x": 7,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "['pine']",
+      "t": 2,
+      "x": 7,
+      "y": false
+    },
+    {
+      "k": 0,
+      "raw": "['light', 'late']",
+      "t": 2,
+      "x": 0,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "'fieZ'",
+      "t": 3,
+      "x": 4,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "'AeeII'",
+      "t": 3,
+      "x": 3,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "1",
+      "t": 4,
+      "x": 4,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "3",
+      "t": 4,
+      "x": 3,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "False",
+      "t": 5,
+      "x": 3,
+      "y": false
+    },
+    {
+      "k": 1,
+      "raw": "True",
+      "t": 5,
+      "x": 4,
+      "y": true
+    },
+    {
+      "k": 1,
+      "raw": "(-2, 3)",
+      "t": 6,
+      "x": 1,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "(4, 2)",
+      "t": 6,
+      "x": 6,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "6",
+      "t": 7,
+      "x": 7,
+      "y": true
+    },
+    {
+      "k": 0,
+      "raw": "3",
+      "t": 7,
+      "x": 0,
+      "y": false
+    }
+  ],
+  "metadata": {
+    "blind": "cbdc6be745ad55c51adcc7fc0c81e7a7a0d9a5a7838cf76b0b6ced5fbea59bd2",
+    "previous": "0af2688de6530e539ac2e46615a9d914c66fc462c5841ef344f9f38e5200c493",
+    "registration": "6799c5584b41df6bda200183f62d6644d9126258",
+    "stage": "targets"
+  }
+}
