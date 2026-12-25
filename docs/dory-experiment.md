@@ -11692,3 +11692,18 @@ python research/evaluations/rtm_repair_memodaydory_recap_study.py score "$d" "$a
 ### 후속 합성 시험 등록 · 정규화 순서 보존
 
 직전 실패에서 의심한 원인을 분리한다. 열 블록의 곱셈과 네 개 스칼라를 먼저 구하는 순서는 유지한다. **행별 길이와 정규화 분모만** 원래 방식처럼 너비 전체를 한 행씩 모아 구한다. 각 행의 정규화 분모는 세 단계 모두 원래 계산 순서를 보존한다. 이전의 오류가 큰 표본을 골라 재시험하지 않는다. 시드 988301~988308의 독립 합성 다섯 유형을 동일한 방법과 기준으로 측정한다. 두 방법의 스칼라, 판정과 FP32 변위, 표준 입력의 추적 할당량 세 회를 보관한다. 수치 조건과 추적 할당량 감소를 모두 확인해야 이후의 공통 구현 후보로 남긴다. 통과해도 모든 입력에 대한 비트 일치의 증명은 아니다.
+
+### 합성 재검증 · 길이는 한 행씩, 판독은 128열씩
+
+[등록 b214e5769](https://github.com/JDeun/relational-tool-memory/commit/b214e57691a5f979d2993146c5d8234d1839c334)과 [구현 a5d90d3f9](https://github.com/JDeun/relational-tool-memory/commit/a5d90d3f906a0f4ff2b9749bcb1079668f10ef59)을 고정한 뒤 [원본 d2eedab3e](https://github.com/JDeun/relational-tool-memory/commit/d2eedab3e08bc371f7874c741131ec8ecdd74926)을 보존하고 [수치 비교](../research/results/rtm-dory2-rownorm-b214e5769/scores.json)를 두 번 검산했다.
+
+**공통 구현 후보로 남긴다.** 독립 시드 8개 × 다섯 유형 × 8행의 320개 합성 상태에서 스칼라의 최대 절댓값 차이는 1.32e−14 미만이었다. 선택·약화·판정과 FP32 변위가 모두 일치했다. 직전의 취약 유형인 한 좌표만 미세하게 다른 경우도 새 시드 64행 전부 일치했다. 이전 시험과 시드가 달라서 분모의 연산 순서가 유일한 원인이라고 단정할 수 없다.
+
+| 최대 추적 할당량, 바이트 | 첫 번째 | 두 번째 | 세 번째 |
+|---|---:|---:|---:|
+| 원래 구현 | 2,365,768 | 2,365,736 | 2,365,736 |
+| 행별 길이와 열별 내적 | 154,216 | 154,216 | 154,216 |
+
+중앙값 기준 **93.48% 감소**는 작은 판독 연산의 임시 할당에 한정한다. 두 방법 모두 원래 상태를 읽고 전체 FP32 변위를 출력했다. 직접 계산도 같은 변환을 사용할 수 있다. GB10 전체 RSS와 모델 속도는 이 합성 수치에서 알 수 없다.
+
+`python research/evaluations/rtm_repair_memodaydory_shift_rownorm.py score research/results/rtm-dory2-rownorm-b214e5769 c657c3cd17abc1eb593a313ff39c38262ad3ea3e22da21a63067ba9fdf8d8158`로 검산할 수 있다.
