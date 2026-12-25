@@ -76,6 +76,7 @@ def fit(h, y):
     truth = sign[:, 8:].ravel()
     mean, diff = separate(f)
     m, d = separate(truth)
+    magnitude = abs(d)
     changed = d != 0
     diff = _unit(diff[changed])
     d = d[changed]
@@ -83,7 +84,7 @@ def fit(h, y):
     return {
         "read": read,
         "g": ridge(f, truth),
-        "ma": ridge(mean, np.column_stack((m, abs(d)))),
+        "ma": ridge(mean, np.column_stack((m, magnitude))),
         "d": ridge(np.concatenate((diff, -diff)), np.r_[d, -d])
         if len(d)
         else np.zeros(f.shape[1]),
