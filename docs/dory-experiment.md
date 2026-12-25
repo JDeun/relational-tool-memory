@@ -8838,3 +8838,59 @@ if test -f "$rr/bound.json"; then cmp "$tmp/first.json" "$rr/bound.json"; else c
 4. 추가 대조 `bypass`는 42층 방향 벡터를 내부 상태에 쓰지 않고 46층의 **판독에만** 더한다. 43∼46층 사이의 혼합 연산이 만드는 차이가 없다고 가정한 값이다. 그 사이 반복부에서 나가면 42층 변화가 잔차 경로를 통해 전달되는 비율인 상태 갱신 계수와 1+출구 게이트의 곱을 성분별로 한 번 반영한다. 이 대조는 46층에서 보류한 지목의 최종 점수를 바꾸지 않는다. 방향 벡터의 단순 전달로 설명되지 않는 변화를 살피는 대조이며 그 차이 전부를 비선형성만의 효과로 해석하지 않는다.
 5. 46층에서도 같은 방향 판독과 전달을 쓰고 보류한 행만 최종 판독까지 계산한다. 종료 행·전달·최종 판정을 행 축소 없이 계산한 독립 구현과 정확히 비교한다. 점수·개입·상태의 절대 및 상대 오차는 FP64 각각 $10^{-12}$, FP32 각각 $2×10^{-5}$ 이내여야 한다. 실행을 반복해 배열의 비트 일치를 확인한다. 원본을 연구 브랜치에 먼저 올리고 원격 일치를 확인한 뒤에만 집계한다.
 6. `learned`가 46층에서 종료하지만 `plain`과 `bypass`가 둘 다 계속하는 행이 있을 것으로 예측한다. 두 정밀도 모두 이 조건을 충족하고 42층 뒤 전체 행×층이 `plain`·`direct`·`bypass` 각각보다 작으며 마지막까지 가는 배치 수가 각각보다 많지 않아야 이 합성 계산량 기준을 통과한다. 남은 행마다 46층 종료는 4, 최종은 9로 센다. 입력 폭 12는 공통으로 패딩을 잘라 9가 된다. 시간·피크 RSS·정답률의 이득은 따로 실측해야 한다.
+
+### 방향 쓰기와 잔차만 전달하는 대조의 결과
+
+**계산량 절감 기준에서 탈락했다.** 보류한 관계에 같은 규칙을 적용한 뒤 방향을 내부에 썼을 때, 전달과 규칙만 쓴 `plain`보다 두 모형에서 모두 적은 행을 계산했다. 그러나 판독에만 0.4 계수를 적용한 `direct`보다 두 모형 모두 더 많은 행을 계산했다. 합성 입력에는 정답이 없어서 어느 쪽이 더 정확한지는 알 수 없다.
+
+[사전 등록](https://github.com/JDeun/relational-tool-memory/commit/d8f67fdd8cbdd1f2c2c3e84fa05cbe69ebf59a93) · [구현 고정](https://github.com/JDeun/relational-tool-memory/commit/e3e6920594331be7adc13bd5b28b46373504e669) · [원격 봉인](https://github.com/JDeun/relational-tool-memory/commit/34f8081d4226d13e0258c50d894452ccf26c147e) · [실행](../research/evaluations/rtm_repair_memodaydory_crossing.py) · [보류 규칙](../research/evaluations/rtm_repair_memodaydory_crossing_policy.py) · [행 축소](../research/evaluations/rtm_repair_memodaydory_crossing_model.py) · [독립 계산](../research/evaluations/rtm_repair_memodaydory_crossing_check.py) · [판정](../research/evaluations/rtm_repair_memodaydory_crossing_effect.py) · [실행 정보](../research/results/rtm-dory2-crossing-d8f67fdd8/crossing.json) · [배열](../research/results/rtm-dory2-crossing-d8f67fdd8/crossing.npz) · [검산](../research/results/rtm-dory2-crossing-d8f67fdd8/scores.json)
+
+| 모형 생성 | 경로 | 42 / 46 / 51 종료 | 46 전달 | 최종 배치 | 42층 뒤 행×층 | 42층 뒤 패딩 토큰×층 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| FP32 | `learned` | 170 / 21 / 193 | 7 | 37 | 1821 | 16389 |
+| FP32 | `plain` | 170 / 19 / 195 | 6 | 37 | 1831 | 16479 |
+| FP32 | `direct` | 170 / 109 / 105 | 17 | 34 | 1381 | 12429 |
+| FP32 | `bypass` | 170 / 23 / 191 | 9 | 37 | 1811 | 16299 |
+| FP32 | `reverse` | 170 / 13 / 201 | 4 | 38 | 1861 | 16749 |
+| FP32 | `zero` | 138 / 16 / 230 | 0 | 43 | 2134 | 19206 |
+| FP32 | `off` | 170 / 20 / 194 | 6 | 37 | 1826 | 16434 |
+| FP64 | `learned` | 201 / 20 / 163 | 6 | 30 | 1547 | 13923 |
+| FP64 | `plain` | 201 / 12 / 171 | 3 | 32 | 1587 | 14283 |
+| FP64 | `direct` | 201 / 84 / 99 | 18 | 26 | 1227 | 11043 |
+| FP64 | `bypass` | 201 / 16 / 167 | 4 | 31 | 1567 | 14103 |
+| FP64 | `reverse` | 201 / 14 / 169 | 4 | 31 | 1577 | 14193 |
+| FP64 | `zero` | 180 / 14 / 190 | 0 | 39 | 1766 | 15894 |
+| FP64 | `off` | 201 / 12 / 171 | 3 | 32 | 1587 | 14283 |
+
+- 각 모형에 48구성 × 8행이다. `learned`의 방향 쓰기는 FP32에서 130행, FP64에서 94행이며 별도로 보류 규칙이 40행과 45행에 적용됐다. 정방향 쓰기와 잔차 대조의 46층 신호는 129행과 94행에서 각각 절대 허용 오차보다 크게 달랐다. 최대 차이는 각각 0.01894와 0.00891이었다.
+- FP32에서는 `plain`보다 두 행 먼저 종료했지만 `bypass`보다 두 행 늦었다. 두 대조가 모두 최종까지 가는데 내부 쓰기만 먼저 종료한 행은 없었다. FP64에서는 이 조건을 충족한 것이 6번 구성의 4·5행과 14번 구성의 0·1행이었다. `direct`와 비교하면 오히려 88행과 64행을 더 길게 계산했다. 이 숫자는 정확도나 실제 처리 시간을 나타내지 않는다.
+- 22개 단위 검사를 통과했다. 맥 CPU 한 스레드, PyTorch 2.15.0, NumPy 2.5.5에서 실행했다. 조기 종료·전달·최종 판정은 독립적인 전체 행 계산과 일치했고 경로별 배열을 비트 단위로 재현했다. 독립 계산과의 최대 절대 오차는 42층 상태에서 각각 $6.37×10^{-5}$와 $5.78×10^{-14}$ 이하였다. FP32의 일부 성분은 절대 오차만 보면 $2×10^{-5}$를 넘으며, 등록한 절대 오차와 상대 오차를 합한 허용 범위에는 들어간다.
+- [합성 모형 생성기](../tests/test_repair_memodaydory_compact.py)는 같은 시드로 각 자료형에서 직접 가중치를 뽑는다. FP32와 FP64의 생성 가중치가 같다는 보장이 없다. 두 모형의 차이를 반올림 탓으로 돌리지 않는다.
+
+재현은 원격 봉인 확인 뒤 다음과 같이 한다. 첫 명령은 새 폴더에서만 원본을 다시 만든다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+py=${py:-python}
+dy=research/evaluations/rtm_repair_memodaydory
+rc=research/results/rtm-dory2-crossing-d8f67fdd8
+tmp=$(mktemp -d)
+"$py" ${dy}_crossing.py collect "$tmp/crossing.json"
+for ext in npz json; do cmp "$tmp/crossing.$ext" "$rc/crossing.$ext"; done
+seal=bbb9af112d40a75b1f3248c35a3e6ca320b598826c17955d21a6de174d8eb492
+for i in 1 2;do
+    "$py" ${dy}_crossing.py score "$rc/crossing.json" --seal "$seal" > "$tmp/score-$i.json"
+done
+cmp "$tmp/score-1.json" "$tmp/score-2.json"
+if test -f "$rc/scores.json"; then cmp "$tmp/score-1.json" "$rc/scores.json"; else cp -n "$tmp/score-1.json" "$rc/scores.json"; fi
+```
+
+### 보조 검산 등록 · 같은 가중치에서 연산 정밀도만 교차하기
+
+위 두 모형에서 잔차 대조가 포착하지 못한 조기 종료 수가 0과 4로 달랐다. 원래 두 결과는 유지한다. 생성 가중치를 고정하면 이 차이가 사라지는지를 별도로 검사한다.
+
+1. 같은 48개 구성과 일곱 경로를 사용한다. FP32로 생성한 전체 가중치를 FP64로 변환한 경우와 FP64로 생성한 전체 가중치를 FP32로 변환한 경우를 각각 한 번씩 추가한다. 관계·방향 계수는 각 구성의 동일한 FP64 원본을 실행 정밀도로 변환한다. 생성한 두 가중치 집합의 텐서별 차이도 확인한다.
+2. 실험 구현과 원본을 순서대로 원격에 고정하고, 원래 생성 정밀도에서 봉인된 결과와 비교한다. 행 축소 없이 재계산한 독립 결과와 같은 정밀도에서의 비트 재현 검증은 위 절차와 동일하다. 두 실행 정밀도 간에는 각 경로의 종료 위치·전달·최종 판정이 전부 같고, 두 대조보다 먼저 종료한 위치도 같을 것으로 예측한다. 집계가 같아도 위치가 다르면 실패다.
+3. 같은 가중치의 수치 민감도 검증으로 한정한다. 새 독립 표본으로 세지 않으며 기존 계산량 판정을 대체하지 않는다.
