@@ -7027,3 +7027,15 @@ cmp "$temp/mirror.npz" "$m/mirror.npz"
 python ${dy}_mirror.py audit "$temp" 7e064ac99c7377a478f9d1660658ccfb71eecc7a7102474a06eda1f019283940 > "$temp/audit.json"
 cmp "$temp/audit.json" "$m/audit.json"
 ```
+
+### 초기 쓰기와 반사를 같은 모형에서 비교하는 합성 검산
+
+[모형](../research/evaluations/rtm_repair_memodaydory_mirrorpath_model.py) · [독립 검산](../research/evaluations/rtm_repair_memodaydory_mirrorpath_check.py) · [교차 테스트](../tests/test_repair_memodaydory_mirrorpath.py)
+
+앞 절의 반사 대조를 작은 합성 모형에서 첫 반복 직전의 쓰기에 연결했다. 고정된 두 입력 끝점과 Yes–No 판독 벡터가 만드는 부분공간에 대한 직교 투영을 P라고 한다. 두 입력에 같은 반사 R = 2P − I를 쓰면 원래 쓰기 u와 Ru는 길이와 쌍의 내적, 즉시 RMS 정규화한 판독값이 수학적으로 같다. 이후 층을 통과한 결과가 달라질 수 있다. (u + Ru)/2와 (u − Ru)/2를 따로 쓰는 경로는 각각 부분공간 안과 밖의 기여를 확인한다. 이 둘에는 길이와 판독값이 보존된다는 보장이 없다.
+
+초기 쓰기 두 종류(학습한 쓰기와 두 끝점의 차이를 쓴 쓰기), 네 경로, FP32·FP64에 대해 실제로 더한 뒤의 값과 변화량, 쓰지 않을 때의 상태, 5% 크기 제한, 직교성, 즉시 판독을 NumPy로 다시 계산했다. 고의로 한 좌표를 바꾸면 검산이 거부한다. 결합한 판독 벡터 하나를 검산에 사용했다. 반올림에 따른 오차 한계가 있으며 반사와 국소 판독 네 번은 추가 연산이다. 기존 첫 반복과 42층의 규칙은 그대로 두었다. 아래 합성 테스트 9개가 통과했다. 27개 경로 실측의 입력이나 실행 중인 코드를 바꾸지 않았다. 실제 4B에서 이 방향이 유리한지는 여기서 판단할 수 없다.
+
+```sh
+PYTHONPATH=.:tests:research/runtime:research/evaluations python -m unittest discover -s tests -p 'test_repair_memodaydory_mirrorpath*.py' -q
+```
