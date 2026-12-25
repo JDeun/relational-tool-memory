@@ -8295,3 +8295,48 @@ fi
 3. 2번과 각 직접 대조의 같은 반복·배치별 비용 차이 및 빠름·동률·느림 횟수, 피크를 만든 배치와 시작 RSS를 확인한다. 실행 순서 민감도도 함께 계산한다. 각 배치의 첫 위치부터 끝 위치까지의 선형 시간 변화가 10경로 평균의 $\delta$배 이내이고 배치마다 기울기가 다를 때, 두 경로의 총시간 차이에 생기는 최대 오차는 $\delta\sum_i |k_{2i}-k_{ji}|\sum_a t_{ai}/90$이다. 위치는 0∼9다. 동점에 이르는 최소 비율과 1%, 5%에서 순위가 유지되는지 보고한다. 해당 교란이 실제로 존재하거나 그 크기가 이 범위라는 가정은 하지 않는다.
 4. 별도 합성 검증에서 시간과 메모리의 병목이 다르거나 시작 RSS만으로 실패하는 경우, 엄격한 동점 처리, 추가 피크 0과 정수 범위를 점검한다. 이후 실행을 위해 시작·42층 직전·직후·행 선택·재배치·뒤쪽 계산·반환 직후의 시간과 메모리를 기록하는 선택적 계측도 소형 모형으로 검사한다. 기존 실측에는 중간 단계 기록이 없다. 전체 피크만 보고 42층 이전이나 이후의 비용을 확정하지 않는다.
 5. 기존 실측의 원격 봉인과 채점, 독립·상세 검산 및 [방향 분해](#10개-경로의-원격-봉인과-세-검산을-마친-뒤-방향을-분해하는-순서)까지 마친 뒤에만 이 보조 계산을 실행한다. 세 반복을 독립적인 상황으로 세지 않는다.
+
+### 두 피크의 기준과 바꿔야 할 배치가 서로 다른 경우
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/9dda1e326993fff8c9e3ccf5652253f60567a15d) · [구현](https://github.com/JDeun/relational-tool-memory/commit/85a664918125e8c54fd1d87e12f209d059539e6a) · [이론 한계](../research/evaluations/rtm_repair_memodaydory_recall_floor.py) · [독립 전수 계산](../research/evaluations/rtm_repair_memodaydory_floor_check.py) · [순서 효과](../research/evaluations/rtm_repair_memodaydory_floor_drift.py) · [단계 계측](../research/evaluations/rtm_repair_memodaydory_suffix_phase.py)
+
+합성 검사에서 직접 경로의 가장 낮은 전체 피크가 90바이트, 가장 낮은 추가 피크가 40바이트라고 하자. 첫 반복 0번 배치가 60에서 91바이트가 되면 전체 피크 때문에 2바이트 이상 줄여야 한다. 둘째 반복 1번 배치가 40에서 83바이트가 되면 추가 피크 때문에 4바이트 이상 줄여야 한다. 다른 모든 조건이 이미 통과했다면 두 배치를 바꿀 수 있는 64개 집합이 가능하다. 셋째 반복에서 3번 배치도 전체 피크가 90바이트가 되면 세 배치가 필수이고 가능한 집합은 32개로 줄어든다. 시간이 아무리 빨라도 시작 RSS가 90바이트인 배치가 하나라도 있으면 주어진 가정에서 통과할 수 없다.
+
+같은 코드로 256개 집합마다 후보 비용을 직접 바꿔 얻은 결과와 부등식 계산을 대조했다. 순서 효과는 배치별 256가지 기울기 부호를 모두 확인했다. 단계별 계측을 포함해 합성 검사 34개가 통과했다.
+
+- 이후 실측의 별도 진단에서만 `PhaseSuffix.phase`를 쓴다. 42층 전후, 행 선택과 실제 재배치, 남은 층 및 상태 정리 후를 나눠 누적 시간과 현재 RSS, 누적 최고 RSS를 기록한다. 필요 없는 단계는 건너뛴다. 시계와 메모리 조회 비용이 섞이므로 주 비교는 계측 없이 실행한다. 지금은 가상 시계와 RSS로 동작을 시험했다.
+- 구간 중 누적 피크가 높아지면 그 구간에서 이전 최댓값을 넘어선 것이다. 피크가 변하지 않은 구간의 실제 최대 사용량은 이 기록만으로 알 수 없다. 운영체제 측정 이전의 할당도 누적 최고치에 영향을 줄 수 있다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python -m unittest test_repair_memodaydory_{floor_check,floor_drift,recall_floor,suffix_phase,suffix_rss,suffix_model,relay_model} -q
+```
+
+### 10개 경로의 방향 분해 뒤 비용 하한을 확인하는 순서
+
+[방향 분해](#10개-경로의-원격-봉인과-세-검산을-마친-뒤-방향을-분해하는-순서) 파일까지 전부 확인한 뒤 아래를 실행한다. `subsets.joint.minSize`가 0이면 원래 수치로 세 자원 조건을 통과한다. 양수이면 적어도 그만큼의 배치에 개선이 필요하다. `null`이면 시작 RSS와 직접 계산 비용을 고정한 가정에서 해가 없다. 정확도나 실현 가능한 단축률을 뜻하지 않는다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+rr=research/results/rtm-dory2-cpu-recall-143037f2f
+branch=research/rtm-cross-backbone-evaluation
+test "$(git branch --show-current)" = "$branch"
+test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$branch | cut -f1)"
+for f in "$rr"/{recall.json,recall.npz}; do
+    git cat-file -e "HEAD:$f"
+    git diff --exit-code HEAD -- "$f"
+done
+for f in "$rr"/{scores,check,detail,parity}.json; do test -s "$f"; done
+digest=$(shasum -a 256 "$rr/recall.json" | cut -d " " -f 1)
+temp=$(mktemp -d)
+for i in 1 2; do
+    python research/evaluations/rtm_repair_memodaydory_recall_floor.py "$rr" "$digest" > "$temp/$i.json"
+done
+cmp "$temp/1.json" "$temp/2.json"
+if test -f "$rr/floor.json"; then
+    cmp "$temp/1.json" "$rr/floor.json"
+else
+    cp -n "$temp/1.json" "$rr/floor.json"
+fi
+```
