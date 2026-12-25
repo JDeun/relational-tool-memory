@@ -8,6 +8,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [초기 쓰기 선택 재검증 18개 경로](#초기-쓰기-선택과-04-보정-18개-경로의-재현-순서) | [등록](#추가-등록--같은-선택-규칙을-새-상황과-상수-04로-재검증) 후 새 한영 문항에서 같은 RTM과 0.4 보정 두 가지를 포함한 GB10 비교를 시작했다. |
 | [질문별 초기 쓰기 선택 16개 경로](#질문별-초기-쓰기-선택-16개-경로의-결과) | **사전 기준 통과**. RTM 64/64, 최고 직접 63/64였다. [사후 상수 0.4도 전부 재현했다](#상수-하나로-같은-64개-답을-만든-사후-반례). 별도 문항에서 재현이 필요하다. |
 | [초기 쓰기를 켜는 위치의 한계](#초기-쓰기의-위치를-바꾸는-합성-검산) | 직접 대조도 같은 선택으로 다시 계산하면 내부 정답 수가 늘어도 우위가 사라질 수 있다. [주 검산 이후의 실측 진단](#초기-쓰기-선택의-주-검산-뒤에만-실행할-비교) |
 | [두 벡터의 차이와 크기 제한](#같은-방향의-두-끝점에서-불필요한-차이가-생기는-조건) | 합성 검산에서 각자 크기를 제한한 뒤 차이를 구하면 방향이 같아도 차이가 남았다. 차이를 먼저 구하면 이 현상이 사라졌다. |
@@ -6316,3 +6317,102 @@ PY
 - [직전 경로 0∼15](#추가-등록--질문과-관련된-보고서-차이로-초기-쓰기를-켜고-끄기)를 모두 유지한다. 추가 직접 대조 16은 2를 새로 실행하고 모든 점수에 FP32 0.4를 더한다. 17은 2를 새로 실행하고 9와 같은 신호를 계산해 해당 쌍에만 0.4를 더한다. 실측 시간에 이를 포함한다. 입력에서 수치의 대소를 계산하지 않는다. 신호가 있지만 답은 바뀌지 않는 여덟 쌍을 별도로 본다.
 - 주 후보 9는 7보다 두 건 이상 더 맞혀야 하고 상충과 불변 각각 손실이 없어야 한다. 0과 모든 직접 대조 1∼5·11∼17, 내부 대조 6·8·10 각각보다 더 맞혀야 한다. 정답당 시간과 전체 최고 RSS는 최고 직접의 105% 이내다. 최고 직접은 정답 수 내림차순, 총시간과 경로 번호 오름차순으로 선택한다. 이 판정과 별도로 직전 최고 직접 11 및 새 16·17 각각과 비교해 두 묶음에서 일관성이 있는지 기록한다. 이전 16·17 상당의 계산은 사후 분석이므로 새 측정과 합친 채택 판정은 하지 않는다.
 - GB10 CPU 6스레드, FP32, Dory2.0 4B 한 번 반복, GDP 분할 크기 2, 기존 계수로 워밍업 한 건과 18경로 × 8배치의 본 측정 144건을 진행한다. 새 입력·구현을 고정하고 원본 두 건의 원격 반영을 확인한 뒤 채점·독립 검산·상세 검산한다. 지연 분포, 정답당 시간과 전체·추가 피크 RSS, 질문과 상황별 손익, 초기 쓰기 및 42층, 출처 정정·철회와 예측 복원을 확인한다.
+
+### 초기 쓰기 선택과 0.4 보정 18개 경로의 재현 순서
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/613f25677cc7e26e2d227bc6c90fb0ad1388cbb0) · [문장과 구현 고정](https://github.com/JDeun/relational-tool-memory/commit/cd36b3d5ae0f54ae929b4cf5afef24ac1f3e53dd) · [문항](../research/evaluations/rtm_repair_memodaydory_repeat_cases.py) · [단위 환산](../research/evaluations/rtm_repair_memodaydory_unit_tokens.py) · [본문 선택](../research/evaluations/rtm_repair_memodaydory_isolate_tokens.py) · [비교식 추가](../research/evaluations/rtm_repair_memodaydory_formula_tokens.py) · [질문 축약](../research/evaluations/rtm_repair_memodaydory_brief_tokens.py) · [내부 개입](../research/evaluations/rtm_repair_memodaydory_toggle_model.py) · [실행기](../research/evaluations/rtm_repair_memodaydory_repeat_run.py) · [채점](../research/evaluations/rtm_repair_memodaydory_repeat_score.py) · [검산](../research/evaluations/rtm_repair_memodaydory_repeat_check.py)
+
+2026-12-25 12:29:07 KST에 GB10에서 한 번 시작했다. 직전 128개 본 측정의 봉인과 검산을 마쳤다. 연구 잠금은 풀렸고 GPU는 기존 서버가 사용 중이라 CPU에서 실측했다. 이전 경로 0∼15는 같은 실행 함수를 호출한다. 16·17도 매번 같은 모델로 경로 2의 계산을 새로 수행하고, 조건부 경로에서는 표기 차이 판정까지 측정한다. 9의 학습 계수와 쓰기 정책은 유지했다.
+
+#### 1. 독립 문장과 두 보정의 고정
+
+새 한영 문장 96개가 이전 16개 묶음과 중복되지 않음을 확인했다. 모의 모델에서 워밍업 한 번과 144개 본 측정 순서를 재현하고, 0.4 보정의 FP32 결과·선택 조건·복원 및 손상 감지 절차를 확인했다. 로컬 Dory 관련 테스트 888개와 R9749∼R9751 재현 검사를 통과했다.
+
+| 입력 | SHA-256 |
+|---|---|
+| [questions.npz](../research/results/rtm-dory2-cpu-repeat-613f25677/questions.npz) | `0603fe24fe1018ff9243609dde465330ffc9021b53f49608b3d20b0d155c8974` |
+| [weights.npz](../research/results/rtm-dory2-cpu-mistake-db514a2a1/weights.npz) | `cf66916ca18f64298945f37ba0417218bdae93ba27481b6a1f8a4ad677e4d227` |
+| [frozen.npz](../research/results/rtm-dory2-cpu-boundwrite-f154c418f/frozen.npz) | `ea39483685d58c90d963d3bad7c314a4a46c26e4fb4702d6b6d3f994f1d71c31` |
+| code.tgz | `4f9f0b7b95da0b332ddb5df6b80c307e4330c7396ca3279bffedb1a5a612c395` |
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+python -m unittest test_repair_memodaydory_repeat_{cases,check,run}
+temp=$(mktemp -d)
+python ${dy}_repeat_prepare.py "$temp"
+rr=research/results/rtm-dory2-cpu-repeat-613f25677
+mf=research/results/rtm-dory2-cpu-mistake-db514a2a1
+bw=research/results/rtm-dory2-cpu-boundwrite-f154c418f
+cmp "$temp/questions.npz" "$rr/questions.npz"
+work=$(mktemp -d)
+export COPYFILE_DISABLE=1
+cp "$rr/questions.npz" "$mf/weights.npz" "$bw/frozen.npz" "$work/"
+tar --no-xattrs -czf "$work/code.tgz" research/evaluations/rtm_repair_memodaydory_{core,model,pilot,fit,data,train,read,pair,compact,mistake_run,delta,inner,pulse_model,pulse_run,boundwrite_run,route,routespans,contrast_model,agree_model,isolate_model,isolate_tokens,holdback_model,unit_tokens,unit_run,equal_model,equal_run,formula_tokens,brief_tokens,toggle_model,toggle_run,repeat_run}.py research/evaluations/rtm_{regex_alert,prefix_locks}.py
+(cd "$work" && shasum -a 256 code.tgz questions.npz weights.npz frozen.npz > files.sha256)
+```
+
+압축 파일의 해시는 재생성 시 파일 시각에 따라 달라질 수 있다. 압축을 풀어 각 파일을 원래 구현과 대조했다. 새 실행 폴더에 `code.tgz`, `questions.npz`, `files.sha256`만 전송하고 두 계수는 이전 폴더에서 복사했다. 실행기는 문항 배정과 정답을 받지 않는다.
+
+#### 2. 체크포인트와 토큰 확인 후 실행
+
+```sh
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/repeat-613f25677"
+test ! -e out
+cp ../toggle-10bdce16e/weights.npz ../toggle-10bdce16e/frozen.npz .
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" "$PYTHONPATH/rtm_repair_memodaydory_repeat_run.py" "$PWD/../checkpoint" "$PWD/out" --preflight
+test -z "$(ls -A out)"
+echo token-marks-verified
+date
+nvidia-smi --query-compute-apps=pid,name --format=csv
+nvidia-smi --query-gpu=utilization.gpu --format=csv
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+set -e
+cd "$HOME/llm/rtm-runtime/dory2-d6a003a0/repeat-613f25677"
+sha256sum -c files.sha256
+test ! -e lock.pid
+test ! -e compute.log
+test -z "$(ls -A out)"
+prior=../toggle-10bdce16e
+test -s "$prior/out/toggle.json"
+test -s "$prior/out/toggle.npz"
+test "$(find "$prior/out" -name "batch-*.npz" -size +0c | wc -l)" -eq 128
+if ps -p "$(cat "$prior/lock.pid")" >/dev/null; then exit 1; fi
+flock -n ../cpu.lock true
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+export PYTHONPATH="$PWD/research/evaluations" PYTHONDONTWRITEBYTECODE=1
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+"$HOME/llm/eval-venv/bin/python" -c "from pathlib import Path; from rtm_repair_memodaydory_core import HASHES,hashlib; base=Path('../checkpoint'); assert all(hashlib.file_digest((base/name).open('rb'),'sha256').hexdigest()==digest for name,digest in HASHES.items())"
+flock -n ../../rtm-ordered-gpu.lock true
+test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
+test ! -e lock.pid; test ! -e compute.log
+nohup flock -n ../cpu.lock nice -n 12 "$HOME/llm/eval-venv/bin/python" -u "$PYTHONPATH/rtm_repair_memodaydory_repeat_run.py" "$PWD/../checkpoint" "$PWD/out" > compute.log 2>&1 < /dev/null &
+echo $! > lock.pid
+```
+
+사전 검사에서 8개 배치, 각 8행, 원문에 맞춘 토큰 폭 84, 수치 16쌍, 같은 수치 4쌍, 질문 관련 표기 차이 24쌍을 확인했다. CPU 6스레드, 반복 한 번으로 경로마다 8개 배치를 실행하고 측정 구간은 [이전 16개 경로](#질문별-초기-쓰기-선택-16개-경로의-재현-순서)와 동일하게 유지한다.
+
+#### 3. 새 원본 두 파일의 원격 봉인과 검산
+
+워밍업 한 건과 144개의 본 측정, 종료 및 잠금 해제를 확인한다. GB10의 `out/repeat.json`과 `out/repeat.npz`를 아래 로컬 결과 폴더로 회수해 양쪽의 원본 해시와 등록·입력·코드·계수·실행 정보를 확인한다. **새 원본 두 건을 연구 브랜치에 커밋·푸시하고 원격 반영을 확인한 뒤에만** 다음을 수행한다.
+
+```sh
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-repeat-613f25677
+repeat_sha256=$(shasum -a 256 "$cc/repeat.json" | cut -d " " -f 1)
+python ${dy}_repeat_score.py score "$cc" "$repeat_sha256" > "$cc/scores.json"
+python ${dy}_repeat_score.py verify "$cc" "$repeat_sha256" > "$cc/check.json"
+python ${dy}_repeat_score.py detail "$cc" "$repeat_sha256" > "$cc/detail.json"
+```
+
+상수 0.4를 모든 행에 더한 16과 신호가 있을 때만 더한 17이 2에서 재현되는지 검산한다. 이전 16개 경로 전용 선택 상한 코드를 이 원본에 적용하지 않는다. 승패 기준은 새 묶음의 사전 등록으로 고정하고, 앞선 64건에서 사후에 확인한 두 대조는 따로 표시한다.
