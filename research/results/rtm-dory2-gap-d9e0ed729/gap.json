@@ -1,0 +1,1 @@
+{"axes":["scale","bias","different_reports","ratio","t"],"dtypes":["float32","float64"],"fields":["d1","d2","d3","d4","direct","directWithReport","gap","cap"],"modes":["half","unit","soft"],"panels":1128,"raw":"bfa1dc186f072f3440e1e40460eeabc2585ff7912f00f8b769f76f6bda615d55","registration":"d9e0ed729121893bbe13b5e4bac0b10291ad103c"}
