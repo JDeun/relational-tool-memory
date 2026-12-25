@@ -8243,3 +8243,45 @@ for end in (42,43):
 2. 방향 쪽이 의미가 있다면 2가 5보다 맞히는 수가 많고, 0에 네 항을 더하는 24가지 순서를 평균했을 때 앞 두 항의 정답 수 기여 합도 양수일 것으로 예측한다. 8개 상황 전체와 하나씩 뺐을 때 각각 두 조건이 유지되는지 구분한다. 관계를 맞힌 쌍, 잘못 읽은 쌍, 보류한 쌍도 따로 센다. 16개 부분합의 부호, 고침과 잃음, 두 답을 모두 맞힌 쌍, 각 항의 기여 분자와 정정 가능한 근거 위치를 기록한다. 분모는 24이고 기여 합은 2와 0의 정답 수 차여야 한다. 순서별 분해는 추가 모델 실행이나 새로운 표본이 아니다.
 3. 한 쌍씩 임의로 다른 $t\geq0$를 허용해 원래 평균 $m$과 반차 $d$에서 $(m+td,m-td)$로 2와 같은 두 판정을 낼 수 있는지 검사한다. 허용 범위는 3·4의 이론식보다 넓다. 불가능한 쌍에서 실제로 고친 답과 잃은 답을 나눠 센다. 실제 3·4도 같은 방식으로 검사해 유한 정밀도 예외를 밝힌다. 공통 이동을 허용한 직접 계산이나 다른 종류의 판독에 대한 불가능성으로 확대하지 않는다.
 4. 부호 판정은 엄격한 양수다. 저장된 FP32 점수는 정수로 정확히 환산해 계산한다. 독립 유리수 계산과 모든 16개 부분합의 판정 및 항별 정답 기여가 일치해야 한다. 합성 영점·동률·반전·최소 양수·큰 크기 차이와 상쇄를 검사한다. 판독 오차의 영향을 구분하기 위해 0·2·5 중 점수 절댓값이 $10^{-5}$ 이하인 지목 수와 이들을 모두 빼고 남은 기여도 보고한다. 새로운 채택 임계값으로 사용하지 않는다.
+
+### 두 점수의 공통 이동에 대한 합성 검산
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/ab71c8b8f81b95de644c506512fd26cc5f8addfa) · [구현](https://github.com/JDeun/relational-tool-memory/commit/2a9129ce0eb26e77156cb628ba3b759cf37216e8) · [반차로 가능한 판정](../research/evaluations/rtm_repair_memodaydory_parity_gap.py) · [정수와 유리수 비교](../research/evaluations/rtm_repair_memodaydory_parity_check.py) · [검산기](../research/evaluations/rtm_repair_memodaydory_recall_parity.py)
+
+- 평균을 고정하고 반차에 음이 아닌 수를 곱할 때, 같은 두 판정은 배율을 0으로 놓으면 얻는다. 원래 두 점수의 합이 양수면 둘 다 긍정, 그 밖에는 둘 다 부정이다. 반대쪽으로 함께 옮기면 합의 부호 조건이 깨진다. 다른 두 판정은 원래 두 점수가 다를 때 더 큰 쪽만 긍정인 경우에 한해 가능하다. 충분히 큰 유한 배율이면 된다. 이때 필요한 정보는 두 점수의 대소와 한쪽이 다른 쪽의 음수보다 큰지뿐이다. 합을 반올림할 필요가 없다.
+- 가령 두 원점수가 모두 −0.125이고 학습 방향은 각각 0.25, 반전 방향은 각각 −0.5라면 방향에 따라 달라지는 공통 이동만으로 두 답이 달라진다. 반차가 0이라 배율 조절로는 두 답을 바꿀 수 없다. 반대로 두 개입에서 모두 같은 변화가 관측되면 방향에 따른 기여는 0이다. 이 구분을 합성 입력으로 확인했다.
+- 이전 20경로 검산의 [정수](../research/evaluations/rtm_repair_memodaydory_parity.py)와 [유리수](../research/evaluations/rtm_repair_memodaydory_paritycheck.py) 구현을 재사용했다. 두 참조 점수에 모두 0번 경로를 넣어 내부 쓰기 없는 상태에서 출발했다. 조합 수로 계산한 고침·잃음과 24개 순서를 모두 계산한 결과를 대조한다. 합성 검사 23개가 통과했다. 특정 상황에만 이득이 생기는 반례에서 전체 방향 조건은 참이고 한 상황 제외 조건은 거짓이었다.
+
+```bash
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+python -m unittest test_repair_memodaydory_{parity,paritycheck,parity_check,parity_gap,recall_parity} -q
+```
+
+### 10개 경로의 원격 봉인과 세 검산을 마친 뒤 방향을 분해하는 순서
+
+[원본 채점과 검산](#새-원본-봉인-후-채점)이 모두 끝난 뒤 아래 명령을 실행한다. 이 절차는 기존 판정 파일 세 개를 다시 계산해 비교한다. `consistent_direction`은 여덟 상황 전체와 각각 하나를 뺀 경우의 방향 조건이다. `outside_contrast`는 평균을 고정하면 반차 배율로는 같은 판정을 낼 수 없는 쌍이다. 검산에 쓰인 부분합을 새 경로나 실측으로 해석하지 않는다.
+
+```bash
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+rr=research/results/rtm-dory2-cpu-recall-143037f2f
+branch=research/rtm-cross-backbone-evaluation
+test "$(git branch --show-current)" = "$branch"
+test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/$branch | cut -f1)"
+for f in "$rr"/{recall.json,recall.npz}; do
+    git cat-file -e "HEAD:$f"
+    git diff --exit-code HEAD -- "$f"
+done
+for f in "$rr"/{scores,check,detail}.json; do test -s "$f"; done
+digest=$(shasum -a 256 "$rr/recall.json" | cut -d " " -f 1)
+temp=$(mktemp -d)
+for i in 1 2; do
+    python research/evaluations/rtm_repair_memodaydory_recall_parity.py "$rr" "$digest" > "$temp/$i.json"
+done
+cmp "$temp/1.json" "$temp/2.json"
+if test -f "$rr/parity.json"; then
+    cmp "$temp/1.json" "$rr/parity.json"
+else
+    cp -n "$temp/1.json" "$rr/parity.json"
+fi
+```
