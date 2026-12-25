@@ -10318,3 +10318,52 @@ python ${dy}_flow_score.py detail "$rr" "$mem/readout.npz" "$seal" > "$rr/detail
 등록 범위 밖인 합성 시드 8643의 FP32 단위 검사에서 42번 쓰기 전부터 순차 GDP와의 최대 오차 비율 $|오차|/(1+|기준|)$이 약 $3.07×10^{-5}$로 기존 한계를 넘었다. 판정 차이는 없었다. 등록한 시드의 원본을 만들기 전에 보조 검사를 추가한다. 기존 전체 순차 계산의 허용 오차와 통과 조건은 유지한다.
 
 별도로 양쪽의 42번 입력 이력을 일치시키기 위해 공통 실행기로 **쓰기 전 42번 출력 전체**를 얻는다. 이 지점에서 시작해 독립 구현으로 쓸 양을 계산하고, 43∼51번을 순차 GDP로 모든 위치에서 재계산한다. 양쪽 검산의 실패 시드와 오차를 구분해 보고한다. 이 보조 검사가 통과해도 전체 순차 계산과 불일치하면 검증을 통과한 것으로 처리하지 않는다.
+
+### 43번 위치별 계산을 재사용한 결과
+
+[등록](https://github.com/JDeun/relational-tool-memory/commit/020d5fae3fe395d54cd9f9f400a79e538b7aae69) · [구간 검산 추가](https://github.com/JDeun/relational-tool-memory/commit/5478fff27b45cce915787114acfbe0337b44a77d) · [구현 고정](https://github.com/JDeun/relational-tool-memory/commit/2a85a3d5b704053a2646573a59f28cb620e99cc5) · [원본 봉인](https://github.com/JDeun/relational-tool-memory/commit/88326b10abe3b8addba374df51268b11abcbcd3f) · [실행 정보](../research/results/rtm-dory2-step43-020d5fae3/step43.json) · [원본](../research/results/rtm-dory2-step43-020d5fae3/step43.npz) · [검산표](../research/results/rtm-dory2-step43-020d5fae3/checks.json)
+
+**계산 절감 후보로 채택하지 않았다.** 43번에서 가상 쓰기를 따로 계산한 대조와 비교하면 실제 쓰기가 FP32에서 108개, FP64에서 109개의 끝점 재계산을 피했다. 하지만 FP32에서 43번을 추가 판독해 일찍 끝난 행은 0개였다. 원래 42번의 스칼라 판독만 쓰면 같은 1,874개 위치를 24번 호출로 처리했다. 주 경로는 48번 호출했다.
+
+| 정밀도 | 경로 | 42번 뒤 미결 | 43번 자체 종료 / 전달 | 뒤에 남은 행 / 배치 | 재사용 | 43번 투영 위치 / 호출 | 주 경로와 다른 판정 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 | `write43` | 108 | 0 / 0 | 108 / 24 | 108 | 1874 / 48 | 0 |
+| 32 | `virtual43` | 108 | 0 / 0 | 108 / 24 | 0 | 1982 / 48 | 2 |
+| 32 | `proxy43` | 108 | 0 / 0 | 108 / 24 | 0 | 1982 / 48 | 1 |
+| 32 | `plain43` | 108 | 0 / 0 | 108 / 24 | 108 | 1874 / 48 | 2 |
+| 32 | `direct42` | 108 | 0 / 0 | 108 / 24 | 0 | 1874 / 24 | 2 |
+| 32 | `write42` | 108 | 0 / 0 | 108 / 24 | 0 | 1874 / 24 | 0 |
+| 32 | `reverse43` | 110 | 0 / 0 | 110 / 24 | 110 | 1903 / 48 | 3 |
+| 32 | `erase43` | 151 | 2 / 0 | 149 / 32 | 149 | 2655 / 64 | 22 |
+| 64 | `write43` | 114 | 4 / 1 | 109 / 27 | 109 | 1843 / 54 | 0 |
+| 64 | `virtual43` | 114 | 4 / 1 | 109 / 27 | 0 | 1952 / 54 | 0 |
+| 64 | `proxy43` | 114 | 4 / 1 | 109 / 27 | 0 | 1952 / 54 | 1 |
+| 64 | `plain43` | 114 | 2 / 1 | 111 / 27 | 111 | 1886 / 54 | 2 |
+| 64 | `direct42` | 114 | 0 / 0 | 114 / 27 | 0 | 1925 / 27 | 4 |
+| 64 | `write42` | 114 | 0 / 0 | 114 / 27 | 0 | 1925 / 27 | 4 |
+| 64 | `reverse43` | 117 | 2 / 1 | 114 / 27 | 114 | 1941 / 54 | 7 |
+| 64 | `erase43` | 154 | 4 / 0 | 150 / 32 | 150 | 2651 / 64 | 24 |
+
+- 전체 32묶음에서 정밀도마다 256개 지목을 비교했다. 43번 주 경로와 가상 경로는 두 정밀도 모두 조기 판독과 종료·전달이 일치했다. 같은 행의 최종 점수가 변한 경우는 각각 108개와 109개지만 실제로 부호가 달라진 것은 2개와 0개였다. 상태별 직접 보정과 비교하면 두 정밀도에서 각각 1개였다. 합성 입력에는 정답이 없어 어느 쪽이 더 정확한지는 알 수 없다.
+- FP64는 단순 43번 판독보다 투영 위치가 43개 적었으나 차이 전부가 시드 985323의 6·7번 행에서 나왔다. 이 한 묶음을 빼면 동점이다. 생성기가 정밀도별로 난수를 뽑아 가중치와 판독기가 다를 수 있다. 두 정밀도 간 차이를 반올림 하나로 설명할 수 없다.
+- [전체 순차 계산과 42번부터의 독립 계산](../research/evaluations/rtm_repair_memodaydory_step43_dense.py) 모두 종료와 전달, 재사용, 최종 판정이 일치했다. [투영 위치와 호출](../research/evaluations/rtm_repair_memodaydory_step43_cost.py)도 일치했다. 주 경로를 지운 관계와 반전 등을 거친 뒤 재실행해 모든 기록이 비트까지 같았다. 이는 요청 사이의 상태 분리를 검증하며 학습 자료를 수정한 실험과는 범위가 다르다.
+- 전체 순차 계산에서 FP32는 32개 중 16개가 오차 기준을 넘었다. 16개 모두 42번 쓰기 전부터 차이가 있었다. 최대 $|오차|/(1+|기준|)$은 쓰기 전 약 0.002042, 43번 끝점에서 0.003279, 최종 점수에서 0.00009323이었다. 동일한 42번 출력으로 시작하면 32개 모두 통과하고 최대값이 $4.01×10^{-7}$ 이하였다. FP64의 전체 최대값은 $8.16×10^{-13}$ 이하였다. 어느 구간의 오류인지 좁혔지만 개별 연산의 기여를 확정하지 않았다.
+- 실행을 두 번 재생하고 원격 봉인 자료와 비트 일치, 두 검산표의 SHA-256 일치를 확인했다. 43번 투영 위치 하나는 MLP가 한 토큰을 처리하는 단위다. 공통 앞단의 피크나 행렬 호출 증가를 감안하면 이 숫자로 총시간이나 RSS 감소를 주장할 수 없다. GB10의 검증 C와 별개다.
+
+```sh
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-step43-020d5fae3
+python -m unittest test_repair_memodaydory_step43_{cost,dense,model,study} test_repair_memodaydory_after42_{bound,check} -q
+temp=$(mktemp -d)
+python ${dy}_step43_study.py "$rr" f3c5a0be591bd2d771ff995e0a499672839ab0557ba49936fb55dc76a869eb2d > "$temp/step43.json"
+cmp "$temp/step43.json" "$rr/checks.json"
+```
+
+검증 C는 세 가지 원래 검산을 원격 봉인 뒤 먼저 마친다. 이후에만 아래 [256개 조합의 보조 검산](../research/evaluations/rtm_repair_memodaydory_after42_check.py)을 추가한다. 전체 행에서 정답과 자원을 직접 다시 세어 [상한 계산](../research/evaluations/rtm_repair_memodaydory_after42_bound.py)과 비교한다.
+
+```sh
+rr=research/results/rtm-dory2-flow-f8adce34a
+seal=$(shasum -a 256 "$rr/flow.json" | cut -d' ' -f1)
+python ${dy}_after42_check.py "$rr" "$seal" > "$temp/after42.json"
+```
