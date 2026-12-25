@@ -6876,3 +6876,16 @@ python ${dy}_divide_score.py detail "$cc" "$digest" > "$cc/detail.json"
 - 27개 경로 원본을 원격 봉인하고 주 채점·독립 검산·상세 검산이 모두 끝난 뒤에만 19·20·21의 `xend`, `planned`, `post`, `early`와 `signal`을 사용한다. 개입을 켠 24쌍을 경로마다 따로 검산한다. 나머지 8쌍은 비트 보존만 확인하며 절감률 분모에 넣지 않는다.
 - 한 쌍의 두 방향이 정확히 반대인지, 저장한 계획으로 두 상태를 재현할 수 있는지 확인한다. 두 실제 변화량 합이 0이 아닌 좌표, 쓰기 계획이 0이 아닌데 값이 바뀌지 않은 성분, 단순 역연산이 실패한 성분·쌍과 최대 오차를 기록한다. [기존 원복 연산](../research/evaluations/rtm_repair_memodaydory_undo.py)과 [독립 스칼라 검산](../research/evaluations/rtm_repair_memodaydory_undo_check.py)을 모두 통과하고 원본의 모든 비트가 같아야 복원 성공이다.
 - 두 끝점을 전부 보관한 경우, 실패 비트맵과 원래 성분만 보관한 경우, 여기에 쓰기 벡터 하나까지 보관하는 경우를 배열 바이트 단위로 비교한다. 파일 크기·프로세스 RSS 절감이나 이후 층 재계산을 생략할 수 있다는 뜻으로 확대하지 않는다. 세 경로와 두 언어는 반복된 관측이며 독립 표본 수를 늘리지 않는다.
+
+[등록 고정](https://github.com/JDeun/relational-tool-memory/commit/63a2f1812c9b8076226bf592c5dd35a2ad780ea6) · [사후 검산기](../research/evaluations/rtm_repair_memodaydory_divide_undo.py) · [합성 테스트](../tests/test_repair_memodaydory_divide_undo.py)
+
+합성 테스트 4개로 비활성 쌍 제외, 부호가 있는 0의 보존, 손상된 기록 거부, 이전 단계 미완료 시 실행 거부, 세 경로의 합성 배열 복원을 점검했다. 실측 검산 실행 시점은 [두 원본의 원격 봉인과 주 검산](#질문-유형과-반대-방향-쓰기-27개-경로의-재현-순서) 이후다. 아래 명령은 이미 저장된 상세 결과를 다시 검산한 뒤 비트 단위 복원을 계산한다.
+
+```sh
+set -e
+export PYTHONPATH=.:tests:research/runtime:research/evaluations
+dy=research/evaluations/rtm_repair_memodaydory
+cc=research/results/rtm-dory2-cpu-divide-491e9636b
+digest=$(shasum -a 256 "$cc/divide.json" | cut -d " " -f 1)
+python ${dy}_divide_undo.py "$cc" "$digest" > "$cc/undo.json"
+```
