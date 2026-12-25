@@ -1,0 +1,37 @@
+{
+  "4": {
+    "certainBefore": 2048,
+    "impossible": 0,
+    "rows": 16384,
+    "strictlyUseful": 28800,
+    "unchanged": 3968
+  },
+  "5": {
+    "certainBefore": 22,
+    "impossible": 18,
+    "rows": 48,
+    "strictlyUseful": 44,
+    "unchanged": 34
+  },
+  "7": {
+    "certainBefore": 18,
+    "impossible": 17,
+    "rows": 48,
+    "strictlyUseful": 50,
+    "unchanged": 29
+  },
+  "12": {
+    "certainBefore": 17,
+    "impossible": 16,
+    "rows": 48,
+    "strictlyUseful": 62,
+    "unchanged": 18
+  },
+  "64": {
+    "certainBefore": 17,
+    "impossible": 16,
+    "rows": 48,
+    "strictlyUseful": 61,
+    "unchanged": 19
+  }
+}
