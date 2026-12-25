@@ -14,6 +14,7 @@
 | [42층 학습 관계 기억](#42층-학습-기억-10개-경로의-결과) | 28쌍의 관계를 모두 맞히고 4쌍을 보류했다. 내부 쓰기와 입력 단독은 같은 62/64였고 시간과 두 피크 기준도 실패했다. [같은 관계를 양쪽에 전달한 모의 결과](#직접-계산에도-같은-전달을-허용했을-때)는 모두 64/64였다. |
 | [42층 방향 쓰기 12경로](#42층-방향-쓰기-12경로의-결과) | 동일 입력 단독 61/64, 후보와 최고 직접은 모두 62/64다. 조기 판독으로 단독보다 총시간이 18.11% 줄었지만 학습 쓰기 대상은 0쌍이었다. [다음 실험](#사전-등록--마지막-판정의-오차로-학습하는-42층-쓰기)은 실제 후속 층의 미분으로 쓰기 방향을 학습한다. |
 | [최종 판정에서 학습한 쓰기 11경로](#사전-등록--학습-쓰기와-최종-점수-보정-11경로) | 별도 8개 상황의 실제 Dory 4B 미분에서 쓰기 방향을 구하고, 새 8개 상황에서 같은 정보로 최종 점수를 보정한 결과와 비교한다. |
+| [실제 후속 층의 미분으로 학습](#실제-4b의-마지막-판정에서-쓰기-방향을-학습한-결과) | A의 64행에서 점수 재계산과 미분 검사를 통과했다. 평균을 사용하는 직접 계산도 학습 손실 기울기의 98.17%를 설명했다. [B의 11경로 검증 절차](#학습과-검증을-재현하는-순서) |
 | [42층 방향 쓰기와 46층 종료](#방향-쓰기와-잔차만-전달하는-대조의-결과) | 합성 모형에서 규칙과 전달만 썼을 때보다 계산은 줄었으나 출력 직접 보정보다 더 많은 행을 계산했다. [가중치를 고정한 교차 검산](#가중치를-고정하고-정밀도만-바꾼-검산-결과)에서 모형별 차이를 확인했다. |
 | [과거 다섯 쌍의 근거 정정](#다섯-쌍의-근거를-정정했을-때) | [통합 판독](#학습한-쌍-방향과-확신만-높인-대조의-결과)은 전부 보류했다. [학습 평균을 제거](#학습-평균을-제거한-다섯-쌍의-결과)하자 5쌍 10개를 일찍 맞혔고 직접 계산도 같았다. 개선은 한 상황에 집중됐으며 근거 정정 검사로 추가한 이득은 없었다. |
 | [즉시 판독을 보존한 회전](#즉시-판독을-보존한-회전의-결과) | 정답 있는 소형 합성 시험에서 42층 판독은 유지되고 46층 부호가 바뀌었다. 두 안정 환경 모두 무개입보다 정답이 줄었고 확신만 높인 직접 계산보다 행×층이 컸다. |
@@ -9450,3 +9451,109 @@ B의 주 가설은 학습 방향으로 쓴 뒤 후속 층을 계산하면 **같�
 - 2는 나머지 10개 각각보다 정답이 많고, **상황 1개씩 제외할 때마다 그때의 최상위 직접 계산**보다 많아야 한다. 시간은 배치 8개의 합, 전체 피크는 자식별 피크의 최댓값, 추가 피크는 각 자식의 피크에서 해당 시작 RSS를 뺀 값의 최댓값이다. 3회 각각 세 값 모두 0·3·4·5·6·8·9·10 각각보다 엄격히 작아야 한다. 반올림 전 정수로 비교한다. 재현용 지표에는 32쌍 동시 정답, 고침과 잃음, 배치 중앙값과 p95, 정답당 시간, 언어·질문·도구별 결과를 포함한다.
 - 모든 반복에서 판정·경로·점수·내부 상태·쓰기의 비트를 비교한다. 준비 배치는 첫 실측과 대조한다. 같은 상태와 계수가 실제로 쓰였는지, 미개입과 반전·제거가 설계와 맞는지, 두 직접 근사와 실제 효과의 차이, 양·음 쓰기 효과에서 부호가 바뀌는 부분과 유지되는 부분을 검산한다. 최종 점수가 없는 조기 종료는 로그 손실에서 제외한다. 철회·정정·재적용 검사는 저장된 42층 상태와 두 판독기의 복원까지만 다룬다. 4B 전체의 재실행과 일반 능력 보존은 따로 검증해야 한다.
 - 이번 기준을 통과하면 다른 미학습 상황에서 반복할 후보다. 검증 범위는 한영 도구 보고의 두 지목 판정이다. 원래 구상 전체, 임의의 도구에서의 일반화, 장기 기억의 신뢰성이나 제품 출시 준비 상태는 이 실험 하나로 판정할 수 없다. 실제 고객 트래픽과 배포는 연구 범위에서 제외한다.
+
+## 실제 4B의 마지막 판정에서 쓰기 방향을 학습한 결과
+
+[학습 원본 봉인](https://github.com/JDeun/relational-tool-memory/commit/9883ba2eaee89c61f36b2c7fc6308d918b94a26a) · [수치 검산](../research/results/rtm-dory2-cpu-slope-c295ae6dd/fit.json) · [고정한 세 계수](../research/results/rtm-dory2-cpu-slope-c295ae6dd/params.npz) · [11경로 비교 기준](#사전-등록--학습-쓰기와-최종-점수-보정-11경로)
+
+**42층을 어느 방향으로 바꾸면 학습 자료에서 오차가 줄어들지 계산했다.** 같은 관계와 계수를 최종 점수에 적용하는 간단한 대조도 국소적인 손실 감소 기울기의 대부분을 설명했다. 이 결과만으로 내부 쓰기가 정답을 늘리거나 자원을 절약했다고 볼 수 없다.
+
+2026년 12월 25일 GB10 CPU에서 학습 전용 A의 한영 8개 상황, 32쌍, 64지목을 측정했다. 본 배치의 총 3,418토큰은 패딩 포함 3,848토큰이다. 계산 301.606초, 전체 피크 17,817.20 MiB, 추가 피크 1,119.77 MiB로, 미분을 포함한 학습 자료 수집 비용이다. 0번 배치의 별도 재실행은 시간에서 제외했다. 외부 서버는 그대로 두었다.
+
+- 42층까지 원래 상태를 사용하고 이후 층을 재계산했을 때 점수의 최대 절대 오차는 0.00000755, 최대 상대 오차는 0.00007530이었다. 두 개별 기준을 통과했고 64행의 부호가 모두 같았다. 0번 배치의 원래 점수, 재계산 점수, 42층 상태, 미분은 비트 단위로 일치했다.
+- 지목별 미분 노름은 최솟값 0.4765, 중앙값 0.6105, 최댓값 0.9116이었다. 기존 판독기가 사용한 관계 28쌍 중 27쌍이 맞았고 4쌍은 보류했다. 학습에 쓴 56행은 양의 방향 31개와 음의 방향 25개다. 적용할 수 있는 행 수이며 실제 쓰기로 개선된 행 수는 B에서 확인한다.
+- 3,072차원 쓰기 방향의 노름은 0.9999999971이었다. 독립적으로 합산해 구한 벡터와의 차이는 L2 기준 2.40×10⁻⁸이다. 상태별 직접 계산의 회귀 계수는 특잇값 분해로 검산한 값과 1.53×10⁻⁸ 차이였다. 맥에서 두 번 학습한 보고서와 계수가 모두 바이트 단위로 일치했다.
+
+| A 학습 자료에서의 계산 | 쓰기 강도 0에서 합산 손실의 기울기 | 내부 쓰기 기울기 대비 크기 | 지목별 변화율 근사의 RMSE |
+|---|---:|---:|---:|
+| 실제 후속 층을 미분한 방향 | −42.8408 | 100% | 기준 |
+| 평균으로 최종 점수 보정 | −42.0554 | 98.17% | 0.08375 |
+| 현재 상태로 최종 점수 보정 | −41.6299 | 97.17% | 0.06468 |
+
+지목별 근사가 더 정밀하더라도 전체 손실의 기울기에 더 가까울 필요는 없다. 같은 학습 자료에 대한 1차 근사에 한정된 비율이다. 5%까지 쓰는 실제 개입의 최종 효과와 B에서의 정확도는 이 표로 추정하지 않는다.
+
+### 실행 파일 확인값
+
+| 자료 | SHA256 |
+|---|---|
+| A 코드 49개 | `a1ecc28b2ee389939de043f910e367709bdc4705b0683b3083e58752af64d2be` |
+| A 문항 | `c70972e72ac3d86fe0b1ff0f15fe7b9e00d8f63f616b637af9151b04203a87fd` |
+| A 원본 JSON | `72948f8550f4a696cf8af5bb79090dc32aab781845277da7a7215bec48f78be4` |
+| A 원본 NPZ | `b4586cf1d4a7dcac081a7d99ba5284dea2b3082dae42bac75251075666a54145` |
+| B 코드 51개 | `6d61966b075b3218b5c160ad8b1ac56a1427dd9fa2c29db72b395ff0315fbb93` |
+| B 문항 | `f73bb18bc1ac451cc44b7321aecfc2ebcbab25316c0ade6579f19c6d901ffeef` |
+| 공통 두 판독기 | `779114ea64f7b8f6cca738f764b5308c35bae3718044fa78877c69b1af4c3c82` |
+| 쓰기 벡터와 직접 회귀·평균 | `a719bb751cba67277fb1efa5d7295c3f81f99e07819221e6ede610b01919bcf7` |
+
+두 번 만든 B 코드 묶음과 입력 명세가 같았다. 검증 작업자에는 B의 텍스트와 계수만 주고 정답, A의 실측 미분과 이번 실험의 계수 학습·채점 스크립트는 주지 않는다. 작은 합성 모형의 전 경로 호출과 독립 NumPy 검산을 포함한 관련 로컬 테스트 42개를 통과했다.
+
+### 학습과 검증을 재현하는 순서
+
+[학습 등록](https://github.com/JDeun/relational-tool-memory/commit/c295ae6dd47c70ba4d92959180814a571eececb2) · [학습 구현과 두 입력](https://github.com/JDeun/relational-tool-memory/commit/d8ab1adcbf216cb29fe82d1a5a2f41d4cb98296a) · [개별 수치 검사와 검증 등록](https://github.com/JDeun/relational-tool-memory/commit/ef56423290258d052c8a33a01bd95d6b9368d6e6)
+
+아래는 저장소 루트에서 실행하는 예다. 이미 기록한 파일은 덮어쓰지 않는다. 학습 A와 검증 B는 GB10에서 한 번에 하나씩 실행한다.
+
+```bash
+set -e
+export PYTHONPATH=.:research/runtime:research/evaluations
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+rr=research/results/rtm-dory2-cpu-slope-c295ae6dd
+heads=research/results/rtm-dory2-refresh-5d6c6af97/readout.npz
+work=$(mktemp -d)
+mkdir "$work/train" "$work/dev"
+python "${dy}_slope_prepare.py" "$work/train" 0
+python "${dy}_slope_prepare.py" "$work/dev" 1
+cmp "$work/train/questions.npz" "$rr/train.npz"
+cmp "$work/dev/questions.npz" "$rr/dev.npz"
+python "${dy}_slope_pack.py" "$work/train" train
+```
+
+GB10에서 `checkpoint`와 같은 상위 디렉터리를 쓰는 빈 실험 폴더에 해당 묶음의 `files.sha256`과 그 목록의 파일만 옮긴다. 아래의 `stage`는 A에서 `run`, B에서 `eval`이다. 사전 점검을 통과한 뒤에만 측정한다. CPU와 GPU 순서 잠금은 두 실측이 겹치는 일을 방지한다. 외부 서버는 변경하지 않는다.
+
+```bash
+set -e
+sha256sum -c files.sha256
+tar -xzf code.tgz
+mkdir out
+export PYTHONPATH="$PWD/research/evaluations" CUDA_VISIBLE_DEVICES=""
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+py="$HOME/llm/eval-venv/bin/python"
+runner="$PYTHONPATH/rtm_repair_memodaydory_slope_${stage}.py"
+"$py" "$runner" "$PWD/../checkpoint" "$PWD/out" --preflight
+flock -n ../cpu.lock flock -n ../../rtm-ordered-gpu.lock nice -n 12 \
+  "$py" -u "$runner" "$PWD/../checkpoint" "$PWD/out"
+```
+
+A는 8개 학습 배치와 0번 재실행 1건, B는 준비 배치 1건과 본 실측 264건의 파일이 있어야 한다. 프로세스 종료와 두 잠금 해제를 확인한다. 양쪽 컴퓨터에서 코드 묶음의 모든 항목을 추출한 파일 및 고정한 소스와 대조한다. A는 49개, B는 51개다. 입력과 계수의 SHA256, 원본 두 파일의 SHA256, JSON의 실행 정보·버전과 NPZ 해시를 대조한다. 각 단계에서 원본 두 개만 먼저 연구 브랜치에 커밋하고 푸시해 원격 커밋이 같은지 확인한다. 원본 배열은 이 절차가 끝난 뒤에만 연다.
+
+맥에서 A의 `slope.json`과 `slope.npz` 봉인 후 학습한다. 두 번의 검산에서 학습 보고서와 계수가 바이트 단위로 일치하고 `usable`이 참일 때만 B를 준비한다.
+
+```bash
+seal=$(shasum -a 256 "$rr/slope.json" | cut -d ' ' -f 1)
+for i in 1 2; do
+  python "${dy}_slope_train.py" "$rr" "$heads" "$work/params-$i.npz" \
+    --seal "$seal" > "$work/fit-$i.json"
+done
+cmp "$work/fit-1.json" "$work/fit-2.json"
+cmp "$work/params-1.npz" "$work/params-2.npz"
+cmp "$work/fit-1.json" "$rr/fit.json"
+cmp "$work/params-1.npz" "$rr/params.npz"
+cp "$heads" "$rr/params.npz" "$work/dev/"
+python "${dy}_slope_pack.py" "$work/dev" dev
+```
+
+B의 `devrun.json`과 `devrun.npz` 원격 봉인 후에만 아래 검산을 진행한다. 첫 채점에서는 단계별 두 결과가 같을 때만 첫 결과를 해당 경로에 새로 저장한다. 재현 시에는 기존 파일과 비교한다.
+
+```bash
+seal=$(shasum -a 256 "$rr/devrun.json" | cut -d ' ' -f 1)
+for stage in verify score detail; do
+  case "$stage" in verify) name=checks;; score) name=scores;; detail) name=detail;; esac
+  for i in 1 2; do
+    python "${dy}_slope_score.py" "$stage" "$rr" "$heads" "$seal" > "$work/$name-$i.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-2.json"
+  if test ! -f "$rr/$name.json"; then cp -n "$work/$name-1.json" "$rr/$name.json"; fi
+  cmp "$work/$name-1.json" "$rr/$name.json"
+done
+```
