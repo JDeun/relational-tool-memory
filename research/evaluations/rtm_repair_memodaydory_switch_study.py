@@ -150,6 +150,8 @@ def measure(z, heads):
         direction[name] = {
             k: differences(z["positive_" + k], z[name + "_" + k])
             for k in ("choice", "slots", "h6", "middle", "query", "key", "h12", "h13")
+            # Zero changes only displacement. Its input slots are shared, not saved twice.
+            if (name, k) != ("zero", "slots")
         }
     for mode in ("edited", "withdrawn", "restored"):
         direction[mode]["changedPosteriors"] = int(

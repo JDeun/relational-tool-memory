@@ -53,6 +53,15 @@ class Replay(unittest.TestCase):
             self.assertLessEqual(g["crossingRows"], g["changedRows"])
             self.assertLessEqual(g["changedRows"], 192)
 
+    def test_persisted_fields_only(self):
+        from rtm_repair_memodaydory_switch_study import measure
+
+        d = measure(self.raw, self.heads)
+        json.dumps(d, allow_nan=False)
+        self.assertNotIn("slots", d["effects"]["zero"])
+        self.assertEqual(d["effects"]["restored"]["slots"]["changed"], 0)
+        self.assertEqual(sum(d["byChoice"]), 192)
+
     def test_prior_and_wrong_source(self):
         for key in (
             "edited_mass",
