@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [반복되는 오류와 신뢰도](#출처가-같은-오류와-오래-유지되는-관계를-구분하기) | 합성 도구에서 오류의 출처를 따로 조작해 신뢰도를 추정했다. 0·2·4번에서 기록을 정정하고 복원했지만, 같은 정책을 직접 계산해도 답이 같았다. 확인을 일찍 멈춘 뒤 정정으로 재확인이 필요한 경우를 찾았다. |
 | [도구의 역할이 바뀔 때](#과거-도구의-역할이-바뀔-때-무엇을-다시-확인해야-할까) | 합성 장치에서 과거를 신뢰할 비중을 추정하고, 원인을 알아내도 답이 나아지지 않는 경우를 구분했다. BF16에서 쓰기 위치를 고르면 새 입력의 토큰 변경이 1,080회에서 319회로 줄었다. 같은 네 값을 별도로 두면 도구 결정이 같고 토큰 변화가 없었다. |
 | [오류를 함께 내는 장치](#두-도구가-같은-실수를-할-때-관계를-배우고-활용하는-법) | 맥의 합성 사건 8,192건에서 확인 전후의 판독을 연결하자 2번 층의 동시 적중이 5,591건에서 5,625건으로 늘었다. 관계 직접식은 5,630건이었다. 내부 기록은 다음 입력이 정해져 있을 때 한 단계 더 원래 판독을 보존했다. |
 | [사본과 독립 확인을 가려 쓰기](#같은-원본을-다시-물을-때와-독립된-도구로-확인할-때) | 새로운 합성 장치에서 여섯 값에 관계별 신뢰도를 저장하자 둘째 확인이 39.53%에서 11.57%로 줄고 동시 적중이 51.37%에서 52.97%로 올랐다. 같은 학습 관계를 직접 계산해도 동점이었다. |
@@ -27206,3 +27207,264 @@ POLENTA의 작은 직접 표는 두 일치 수를 모두 안다고 가정한다.
 
 - **SEMOLINA.** 역할 128쌍 후 전달 128쌍, 반대 순서, 역할부터 한 쌍씩 교대하는 세 순서를 고정한다. 현재까지 관측한 두 일치 수와 두 잔여 횟수가 만드는 직사각형에서 모든 완성의 행동과 답이 같아지는 순간 멈춘다. 이웃 정책이 다른 가로·세로 변의 누적합을 사용한다. 새 두 상관 (ρ_r,ρ_c)은 (1/8,1/8), (1/8,7/8), (7/8,1/8), (7/8,7/8), (1/2,1/2)다. 양쪽 출처에 독립 부호를 쓴다. 각 순서에서 최종 정책별 확률이 전부 측정한 이항 분포와 같고 평균적으로 256쌍 미만이라는 가설이다. 한 순서가 다섯 조건 모두에서 나머지를 엄격히 이기는지 본다.
 - **COUSCOUS.** 같은 세 순서로 도달 가능한 최초 중지 직사각형에서 이미 관측한 부호 하나를 고친다. 고친 직사각형이 두 정책 이상을 포함할 수 있는지, 모든 완성에서 같은 정책으로 바뀌는 경우가 있는지 센다. 입력은 관측한 쌍에 한정한다. 두 방향 모두 가능한 부호 변경을 한 방향씩 센다. 원본 위치의 수나 경로 확률로 가중하지 않는다. 미관측 부분에서 답이 갈릴 경우 두 가지 구체적인 완성을 제시한다. 이때 예전 중지 결정과 누적 일치 수만으로 정정 후 답을 보장할 수 없다는 가설이다.
+
+## 출처가 같은 오류와 오래 유지되는 관계를 구분하기
+
+**같은 실수가 반복돼도 장치의 특성이 유지됐다고 결론 내릴 수 없었다.** 맥의 합성 장치에서 오류를 주는 출처만 따로 조작할 수 있으면 그 영향을 분리할 수 있었다. 조작 방법에 따라 결론이 뒤집혔다. 한 환경에서 잘 맞은 보정이 다른 환경에서는 고정된 신뢰 비중보다 나빠졌다.
+
+**Dory 안에서 관계를 읽는 방식은 직접 계산과 동점이었다.** 0·2·4번에서 내부에 저장한 학습값으로 도구 결정을 고쳤고 철회와 재적용으로 복원했다. 이때 사용한 망은 무작위 가중치에 폭 8인 작은 망이다. 직접 계산도 같은 관계를 학습하고 결정을 정확히 재현했다. 현재와 같은 두 가지 속성의 문제에서는 직접 경로가 일치 수 두 바이트와 작은 공유 표만으로 작동한다. 아래의 보정 비용은 가정한 도구 호출 단가다. 측정한 처리 시간이나 피크 메모리를 뜻하지 않는다.
+
+### 어떤 오류가 반복됐는지 구별하려면
+
+과거와 현재 장치의 속성을 부호 T,T′로, 오류를 함께 일으키는 출처를 S,S′로 나타냈다. 두 시점의 속성 상관이 ρ, 출처 상관이 γ다. 각 속성은 확률 ρ로 유지되고, 그 외에는 공정하게 다시 뽑힌다. 이 모형에서 **속성이 같은 확률은 (1+ρ)/2**다. 예를 들어 ρ=0일 때도 절반은 같다.
+
+TEFF에서는 두 쌍이 서로 독립이고 측정값 D의 조건부 평균이 (aT+bS)/16이다. 과거와 현재 측정의 곱 평균은 (a²ρ+b²γ)/256이다. 공정한 두 부호의 결합분포는 이 값 하나로 정해진다. a=b=8이면 아래 두 설명은 평소에 어떤 크기의 표본을 모아도 구별되지 않는다.
+
+| 실제 ρ | 실제 γ | 평소 두 측정 일치 | 출처만 새로 뽑은 뒤 | 장치만 새로 뽑은 뒤 |
+|---:|---:|---:|---:|---:|
+| 3/4 | 1/4 | 62.5% | 59.375% | 53.125% |
+| 1/4 | 3/4 | 62.5% | 53.125% | 59.375% |
+
+출처를 독립으로 바꾼 뒤의 곱 평균을 4배 하면 ρ를 추정할 수 있다. 이때 추정량의 분산은 (16−ρ²)/쌍 수다. 단, 두 개입이 각각 +1/8과 −1/8의 상관을 남기면 오차가 상쇄된다. 개입 두 가지의 곱 평균을 더해 평소 곱 평균이 나오더라도 각각의 추정치는 잘못될 수 있다. 여기서 음수는 반대로 움직이는 상관을 나타낸다.
+
+### 관계가 유지되는 비중을 학습한 결과
+
+BARLEY는 역할·편향·전달의 ρ가 (0, 1/2, 1)의 여섯 순열과 (1/2, 1/2, 1/2)인 집단을 만들었다. 각 속성에 γ=1−ρ를 적용했다. 집단별로 독립적인 보정 묶음을 16회 만들고 속성별·개입별 512쌍씩 저장했다. 세 표본 크기는 같은 원본의 앞부분을 사용했다. SPELT는 참 비중을 보지 않고 추정했다. 아래는 WHEAT의 평균 제곱 오차다.
+
+| 속성당 쌍 | 수동 | 출처 교체 | 세 속성 합산 | 수동과 장치 교체에 절반씩 |
+|---:|---:|---:|---:|---:|
+| 32 | 0.327939 | 0.182478 | 0.248512 | 0.289435 |
+| 128 | 0.298131 | 0.088507 | 0.188070 | 0.166248 |
+| 512 | 0.341290 | 0.024581 | 0.151886 | 0.067362 |
+
+RICE에서는 과거 부호를 7/8로 맞히는 기록 H와 관측 U,V,W를 보고, 멈추거나 전달 방향을 골라 한 번 더 물었다. 실제로 받은 응답에 따라 X,Y와 그 곱을 일관되게 답했다. 세 속성의 평균 3ρH/4를 쓴 계산은 숨은 속성을 일일이 합산한 3,584개 확률과 모두 같았다. MILLET에서는 각 보정 결과를 고정하고 질문의 모든 경우를 실제 발생 확률로 합산했다.
+
+이하 적중과 호출은 %, 순점수는 적중률에서 질문 중 호출률의 1/64을 뺀 값이다. 각 속성당 n쌍을 모은 경우 추가 호출은 집단당 6n회다. 질문 Q건에 걸친 순점수에서는 100×6n/(64Q)를 더 뺀다.
+
+| 추정과 사용 방식 | 동시 적중 | 질문 중 호출 | 보정 비용 전 | 1천 건 | 1만 건 | 10만 건 |
+|---|---:|---:|---:|---:|---:|---:|
+| 과거 반전 | 35.3718 | 74.4141 | 34.2091 | 34.2091 | 34.2091 | 34.2091 |
+| 과거 무시 | 46.1578 | 48.8281 | 45.3949 | 45.3949 | 45.3949 | 45.3949 |
+| 전부 유지 | 45.4083 | 74.4141 | 44.2455 | 44.2455 | 44.2455 | 44.2455 |
+| 반반 | 47.5779 | 48.8281 | 46.8149 | 46.8149 | 46.8149 | 46.8149 |
+| 수동 512쌍 | 46.1595 | 67.4465 | 45.1057 | 40.3057 | 44.6257 | 45.0577 |
+| 합산 512쌍 | 47.5779 | 48.8281 | 46.8149 | 42.0149 | 46.3349 | 46.7669 |
+| 출처 교체 32쌍 | 47.1831 | 52.2548 | 46.3666 | 46.0666 | 46.3366 | 46.3636 |
+| 출처 교체 128쌍 | 47.6440 | 50.7699 | 46.8507 | 45.6507 | 46.7307 | 46.8387 |
+| 출처 교체 512쌍 | 47.8078 | 50.5415 | 47.0181 | 42.2181 | 46.5381 | 46.9701 |
+| 참 비중을 알고 시작 | 47.8512 | 50.6557 | 47.0597 | 47.0597 | 47.0597 | 47.0597 |
+
+512쌍의 출처 교체는 보정 비용 전 한 집단씩 제외해도 수동보다 최소 1.7228점, 합산과 반반보다 최소 0.1252점 앞섰다. 반반 대비 전체 평균으로는 **23,621건부터** 보정 비용을 회수한다. 일곱 집단 중 세 곳은 비용 전에도 반반보다 나빴다. 16회 반복은 보정 표본의 변동을 확인하기 위한 것이다. 이 손익분기점은 정해진 합성 모형과 단가에 한정된다.
+
+### 한 번 더 물을 가치와 장기적인 효과
+
+MAIZE부터는 일곱 집단의 후보 목록을 미리 알고 있다. 다음 한 문항에서 각 행동과 응답별 답의 조합을 고정하면 기대 순점수는 세 유지 비중의 일차식이다. 따라서 집단의 사후 평균 세 값으로 다음 문항을 풀 수 있다. 이후 보정까지 내다볼 때는 일곱 집단의 가중치를 유지했다. 0~3쌍의 1,885개 관측 경로에서 서로 다른 가중치 453개를 검산했다.
+
+LENTIL은 정해진 질문 수 전체에서 얻을 순점수에 비해 한 쌍의 확인 비용 2/64가 작은지 따졌다. 매번 멈추거나 여섯 개입 중 하나를 선택했다. 최대 8쌍의 113,685개 상태를 계산했다. EMMER는 선택한 트리를 실제 집단별로 다시 적분했다. 20가지 총점이 모두 일치했다.
+
+| 이후 질문 수 | 평균 관측 쌍 | 한 쌍 앞만 고려 | 한 종류만 반복한 최선 | 여섯 개입 허용 | 한 집단 제외 시 무보정 대비 최저 차이 |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 0 | 46.814919 | 46.814919 | 46.814919 | 0 |
+| 1,000 | 0 | 46.814919 | 46.814919 | 46.814919 | 0 |
+| 10,000 | 6.145 | 46.814919 | 46.823333 | 46.824061 | −0.019030 |
+| 100,000 | 6.464 | 46.814919 | 46.825583 | 46.825824 | −0.017415 |
+
+한 쌍만 미리 보면 언제나 멈췄다. 몇 번 더 확인할 수 있다면 1만 건과 10만 건에서 전달의 출처를 먼저 바꾸는 편이 좋았다. 다만 7집단 중 4곳에서 손해였고 평균 이득이 특정 집단에 의존했다.
+
+### 한 집단을 제외해도 이긴 방식이 새 환경에서 실패한 이유
+
+DURUM은 어떤 집단 하나를 뺀 후에도 해당 문맥의 기대 순점수가 높을 때만 정책을 바꿨다. KAMUT은 남은 응답이 무엇이어도 같은 결정을 내릴 수 있는 시점에 멈췄다. 일치 개수의 이항 분포를 끝까지 계산할 때와 정책별 확률이 정확히 일치했다. 1천·1만 건에서 비용까지 포함해 한 집단 제외 기준을 통과한 것은 72개 중 0개였다. 10만 건에서는 제한 없는 36개 중 8개, 변경을 제한한 36개 중 20개가 통과했다.
+
+변경 제한을 둔 후보 중 최선은 전달 속성을 검사하면서 **장치만 바꾸는 방법**이었다. 최대 256쌍에서 일치 수가 151 이하, 152~154, 155 이상인지 구분하면 됐다. 평균 231.70쌍만 관측하고 10만 건에서 평균 0.09862점, 한 집단 제외 최저 0.02519점을 얻었다. 제한 없는 최선의 최저 차이는 0.02974점으로 더 컸다. 새 법칙은 등록대로 변경 제한 후보 하나에만 적용했다.
+
+| QUINOA의 새 27개 법칙 | 10만 건 평균 차이 | 한 집단 제외 최저 차이 | 손실 집단 |
+|---|---:|---:|---:|
+| 출처 상관이 1−ρ | +0.02275 | +0.01201 | 18 |
+| 출처 상관이 ρ | −0.10743 | −0.11187 | 24 |
+| 출처 상관이 ρ이고 교체 후 1/8 잔류 | −0.13351 | −0.13977 | 21 |
+
+**전이 가설을 기각했다.** 장치를 바꾼 뒤 남은 출처의 상관으로 원래 장치를 추측했다. 이 관계 자체가 달라지면 추정 방향이 뒤집혔다. 한 집단을 빼는 검사는 이미 포함된 환경에 대한 의존성을 보여주지만 새 인과관계에서의 안전성을 보장하지 않는다.
+
+### 출처의 영향을 직접 분리한 방법
+
+FLAX에서는 측정기의 장치 항을 그대로 두고 출처 항의 방향만 독립적으로 바꿀 수 있다고 가정했다. 두 시점에서 각각 공정한 부호를 뽑아 출처에 곱한다. 잠재 부호를 모두 고정해도 무작위 부호를 평균내면 출처 항은 각각 사라지고 장치 항의 절반만 남는다. 16가지 잠재 조합에서 두 측정의 결합분포가 독립 출처 대조와 같았다. 두 시점에 같은 부호를 주면 두 출처 항의 곱이 남고, 장치까지 같이 뒤집으면 장치에 관한 정보가 사라진다.
+
+CHIA는 역할과 전달에 128쌍씩 배정하고 서로 독립인 다섯 후보 비중에서 각각 사후 평균을 구했다. 편향 비중은 1/2로 뒀다. FARRO는 두 출처를 각각 해당 장치와 같게 하거나 두 번째 출처만 반대로 둔 다른 27개 법칙에서 검증했다. 다음은 512회 측정 비용을 10만 건에 나눠 반반과 비교한 결과다.
+
+| 개입 | 두 번째 출처 | 적중률 | 평균 순점수 차이 | 한 집단 제외 최저 차이 | 손실 집단 |
+|---|---|---:|---:|---:|---:|
+| 없음 | 같은 방향 | 47.2184% | −0.50753 | −0.54446 | 18 |
+| 없음 | 반대 방향 | 47.1939% | −0.31241 | −0.33012 | 24 |
+| 두 번째만 무작위 | 두 경우 각각 | 47.5483% | −0.01720 | −0.03555 | 17 |
+| 양쪽 독립 무작위 | 두 경우 각각 | 47.5552% | +0.04669 | +0.03373 | 15 |
+
+두 시점의 출처를 독립적으로 조작하면 이상적인 독립 출처와 일치 수 분포, 정책의 확률, 점수가 모두 같았다. 1만 건이면 아직 0.02531점 손해였다. 이 조작을 지원하는 합성 측정기의 결과다. 일반 API에서 내부 오류의 방향을 따로 바꿀 수 있다는 근거는 없다.
+
+### 학습한 값을 행렬에 저장하고 행동을 고친 결과
+
+**저장과 복구.** RYE는 BF16 24단어의 부호와 가수를 보존하고 지수만 기준값과의 차이로 기록한다. 3비트 모드와 8비트 기준을 쓰고 폭 w에서 범위를 벗어난 지수 k개에 각 8비트를 더 쓴다. 48비트 관계까지 필요한 비트는 251+24w+8k다. 384비트를 넘으면 원본을 모두 보존해 435비트, 정렬 후 28단어가 필요하다. 완전 무작위 1,024행은 모두 이 경우였고, 지수가 가까운 1,024행 중 722행은 24단어 안에 들어갔다. 모든 비트가 복구됐다.
+
+OATS에서는 새 접두사 128개를 네 개의 서로 다른 무작위 망에 나눠 적용했다. 선택한 층의 순환 행렬을 두 경로 모두 BF16으로 반올림했다. 이 부분에서 관계에는 시험 상수만 넣었다. 원래 상태와 복원한 상태에서 접두사 끝, 다음 토큰 32개, 24단계 탐욕 생성을 대조했다. 21,888회 전부 24단어에 들어갔고 700,416개 모의 로짓과 최다 점수 토큰이 같았다. 같은 접두사에서 뻗은 경로와 다른 층에서의 반복을 독립 사례로 세지 않았다.
+
+| 선택 층 | 저장 시도 | 예외 지수가 있던 행 | 원래 상태 복구 단어 합 | 가변 길이로 채운 단어 합 | 같은 압축의 직접 경로 |
+|---|---:|---:|---:|---:|---:|
+| 0 | 7,296 | 4,005 | 175,104 | 154,206 | 154,206 |
+| 2 | 7,296 | 4,010 | 175,104 | 154,415 | 154,415 |
+| 4 | 7,296 | 3,682 | 175,104 | 153,866 | 153,866 |
+
+가변 길이 합은 색인과 임시 작업 공간을 양쪽 모두 제외했다. 매 갱신에서 풀고 다시 압축해야 한다. 원본 24단어와 관계 3단어를 따로 둘 때보다 작아질 여지가 있지만, 직접 경로도 같은 방법을 쓸 수 있다. 모든 행에 최악의 저장량을 미리 할당하면 이 방식은 27단어에서 28단어로 늘어난다.
+
+**판독과 보정.** BEAN의 두 일치 수 조합 16,641개에는 서로 다른 정책이 22개 있었다. 한 정책은 64문맥의 행동과 응답별 답을 모두 지정한다. 각 문맥에서 가능한 선택은 하나인 경우가 24개, 둘이 32개, 셋이 8개였다. 첫 선택 대비 나머지 선택의 점수 차이는 (1, 역할 유지 비중, 전달 유지 비중)과 세 계수의 내적이다. 이 차이로 정한 1,065,024개 선택은 정수 전수식과 일치했다. 공동 최고는 없었다.
+
+SORGHUM은 두 값 헤드의 첫 열에 학습한 값을 쓰고 질의 방향으로 두 점수 차이를 읽었다. 도구용 판독에서 질의 방향과 해당 열은 어댑터가 지정한다. 정규화된 질의의 배율을 복구하고 게이트를 거치기 전의 값을 사용했다. 각 차이의 계수 절댓값 합에 반올림 오차 한계를 곱하고 산술 여유를 더했다. 1위와 2위의 격차가 **모든 후보 중 최대 오차 한계의 두 배 이하**이면 원래 일치 수로 정수식을 다시 계산했다. 재계산 여부는 정답을 보지 않고 정했다.
+
+| 두 값 저장 방식 | 보정 전 다른 선택 | 정책 전체가 달라진 조합 | 재계산 | 보정 후 다른 선택 |
+|---|---:|---:|---:|---:|
+| FP64 | 0 | 0 | 0 | 0 |
+| BF16 | 192 | 46 | 3,350 | 0 |
+| 1/2을 뺀 BF16 | 136 | 34 | 1,695 | 0 |
+
+중심화하면 전체 선택의 약 0.159%만 재계산해 전부 일치했다. BF16은 저장값에 적용했고 점수 계산은 FP64로 했다. 4B 전체를 BF16으로 실행했을 때의 오차를 추정하지 않는다.
+
+**정정과 철회.** LUPIN은 새 27종의 장치에서 각각 네 묶음의 관측을 생성했다. EINKORN은 반복 순서에 따라 4개 망을 배정했다. 따라서 망과 출처 방향이 독립인 비교가 아니다. 일부 숫자 시드는 두 실험에 걸쳐 겹치지만 측정 생성은 Python, 망은 PyTorch의 별도 생성기를 사용했다. 조건 비교는 같은 입력 안에서만 했다.
+
+- 0·2·4번에 각각 108묶음을 기록했다. 두 평균과 일치 수를 담은 행렬을 풀어서 판독했다. 일치 수가 같은 정정은 한 번 판독하고 해당 원본 수로 가중했다. 층마다 432가지 다른 정정 입력, 철회와 재적용을 포함한 1,404개 기록이 모두 24단어에 들어갔다.
+- 층마다 27,648건 중 2,739건에서 정책이 바뀌었다. 모든 정정과 문맥을 합쳐 행동 선택 6,132개가 변했다. 행동이 유지된 경우에도 응답 분기별 답 5,428개가 변했다. 철회와 재적용에서 원본, 저장 비트와 정책이 복원됐다. 실제 정답이 개선된 수로 볼 수는 없다.
+- 층마다 89,856개 판독 중 208개를 재확인해 남아 있던 차이 36개를 없앴다. 직접식과 불일치는 0개였다. 무관한 후속 입력 3,456개씩의 로짓도 같았다. 일반 상태를 복구하고 별도의 임시 열에서만 읽었으므로 이 실험으로는 특정 층의 우위를 판단할 수 없다. 실제 언어 성능이나 대화 전체를 검증한 결과도 아니다.
+
+### 직접 계산의 비용과 정정 가능한 기억의 하한
+
+당장 22개 정책을 구분하는 데는 5비트면 된다. GROAT에서는 이미 검증한 한 건의 변경을 역할 또는 전달 일치 수의 ±1로 받는 경우를 봤다. 서로 다른 두 상태의 차이를 d라고 하자. 영을 제외하고 부호 대칭을 묶은 33,024개 변위 각각에서 정책이 달라지는 x와 x+d가 있었다. 두 상태를 같은 단위 이동열로 이 두 점까지 옮길 수 있다. 양쪽에 모두 유효한 첫 점의 범위는 직사각형이므로 두 축을 차례로 옮겨도 범위를 벗어나지 않는다. 처음 두 상태를 같게 기억했다면 그 뒤 서로 다른 두 답을 낼 수 없다.
+
+따라서 **원본을 다시 읽지 않고 임의 개수의 유효한 정정을 정확히 반영하려면 16,641개 상태, 최소 15비트가 필요하고 충분하다.** 원본 신원을 확인하거나 잘못된 명령을 걸러 내는 저장량은 별도다.
+
+POLENTA는 일치 수 두 바이트와 모든 요청이 공유하는 표를 사용한다. 연속한 같은 정책은 구간으로 합쳤다. 양쪽 모두 16,641개 상태와 유효한 단일 갱신 66,048개가 모두 정확했다.
+
+| 먼저 읽는 축 | 행 번호 | 오프셋 | 구간 | 행동과 답 | 공유 표 합계 | 최악 구간 검사 수 |
+|---|---:|---:|---:|---:|---:|---:|
+| 역할 | 129 B | 118 B | 696 B | 1,408 B | 2,351 B | 8 |
+| 전달 | 129 B | 122 B | 654 B | 1,408 B | 2,313 B | 7 |
+
+표는 위 확률식과 128쌍씩의 고정 조건에 한정된다. 내부 판독도 이 축약을 허용한다. 같은 정보를 주면 직접식이 정책을 그대로 재현할 수 있으므로 이 계열에서 엄격한 정확도 우위는 불가능하다. 가설 전체의 불가능성으로 확대하지 않는다.
+
+### 미리 멈췄다가 정정이 오면 어떻게 할까
+
+SEMOLINA에서 관측한 역할·전달 일치 수가 (i,j)이고 각 축에 남은 관측이 (u,v)라면 최종 일치 수는 [i,i+u] × [j,j+v] 안에 있다. 이 직사각형 안에서 정책이 달라지는 이웃 경계가 하나도 없으면 더 물어도 선택이 같다. 중지 시점까지의 경로 확률을 끝까지 관측하는 이항 분포와 비교하니 세 순서와 다섯 법칙에서 정책별 확률이 모두 같았다.
+
+| 역할과 전달의 유지 비중 | 역할 먼저 | 전달 먼저 | 번갈아 관측 |
+|---|---:|---:|---:|
+| 1/8, 1/8 | 249.00 | 249.48 | 249.54 |
+| 1/8, 7/8 | 246.88 | 244.98 | 246.45 |
+| 7/8, 1/8 | 241.89 | 243.85 | 241.54 |
+| 7/8, 7/8 | 249.32 | 244.74 | 247.46 |
+| 1/2, 1/2 | 247.87 | 246.06 | 247.37 |
+
+평균 확인 수가 256쌍에서 241.54~249.54쌍으로 줄었다. 모든 조건에서 최선인 순서는 없었다. 경계 판정을 위한 누적합과 시간은 앞의 POLENTA 저장량에 포함하지 않았다.
+
+COUSCOUS에서는 중지한 상태의 관측 하나를 바꾸면 확정이 깨지는 경우를 찾았다. 번갈아 확인한 예에서 역할 70쌍이 전부 일치하고 전달 69쌍은 모두 불일치했다. 여기서 멈춰도 정책 13으로 확정된다. 그런데 역할 한 건이 잘못돼 일치가 69건으로 줄면, 나머지를 관측했을 때 (69,0)은 정책 12, (69,47)은 정책 13이다. 이전에 멈췄던 정보만으로는 이제 두 경우를 구분할 수 없다.
+
+| 관측 순서 | 중지 상태 | 유효한 변경 방향 | 같은 정책 확정 | 다른 정책 확정 | 재확인 필요 |
+|---|---:|---:|---:|---:|---:|
+| 역할 먼저 | 18,415 | 73,126 | 49,610 | 1,999 | 21,517 |
+| 전달 먼저 | 18,650 | 74,054 | 49,229 | 2,201 | 22,624 |
+| 번갈아 관측 | 19,412 | 77,085 | 52,120 | 2,249 | 22,716 |
+
+이 수치는 중지 상태마다 유효한 변경 방향을 한 번씩 센 것이다. 실제로 재확인을 요청할 확률로 해석할 수 없다.
+
+### 재현과 다음 실험 · 출처 개입과 정정 비용
+
+**채택 기준 미달.** 두 시점의 출처에 각각 개입할 수 있으면 신뢰도 추정과 정정이 가능했고, 한쪽만 바꾼 경우의 반례를 찾았다. 같은 자료와 관계를 사용하는 직접 경로가 내부 경로의 예측을 모두 재현했다. 정확도 기준에서 탈락해 이 구조는 4B의 3회 자원 측정과 독립 채택 시험으로 넘기지 않았다. 일반 능력, 실제 언어 질의와 새로운 도구에서의 전이는 이 합성 검사가 다루지 않는다.
+
+등록, 구현과 결과를 따로 기록했다. 한 번의 등록이나 구현에 들어간 실험은 해당 커밋을 공유한다. 계산식의 전수 확인과 합성 표본의 평가는 별개다.
+
+| 실험 | 등록 | 구현 | 결과 | 파일 |
+|---|---|---|---|---|
+| TEFF | [983b0e69c](https://github.com/JDeun/relational-tool-memory/commit/983b0e69c71e4d8fdf374351f506f499750521b2) | [0754499e3](https://github.com/JDeun/relational-tool-memory/commit/0754499e3c1f216882f26b95e762866463f059c0) | [794906e55](https://github.com/JDeun/relational-tool-memory/commit/794906e5526590a3aa933b84126ea92c185f5ab1) | [코드](../research/evaluations/rtm_repair_memodaydory_teff.py) · [검사](../tests/test_repair_memodaydory_teff.py) · [결과](../research/results/rtm-dory2-teff-983b0e69c/teff.json) |
+| RYE | [983b0e69c](https://github.com/JDeun/relational-tool-memory/commit/983b0e69c71e4d8fdf374351f506f499750521b2) | [0754499e3](https://github.com/JDeun/relational-tool-memory/commit/0754499e3c1f216882f26b95e762866463f059c0) | [bc01cdf50](https://github.com/JDeun/relational-tool-memory/commit/bc01cdf50733cdc55b06d589af6db73e7a448c49) | [코드](../research/evaluations/rtm_repair_memodaydory_rye.py) · [검사](../tests/test_repair_memodaydory_rye.py) · [결과](../research/results/rtm-dory2-rye-983b0e69c/rye.json) |
+| OATS | [983b0e69c](https://github.com/JDeun/relational-tool-memory/commit/983b0e69c71e4d8fdf374351f506f499750521b2) | [cb47bec79](https://github.com/JDeun/relational-tool-memory/commit/cb47bec79c1302d97675e9d9dd199793821a874b) | [bde0f4609](https://github.com/JDeun/relational-tool-memory/commit/bde0f4609c26c3fdb1f8a3652a9ef948a77da4f5) | [코드](../research/evaluations/rtm_repair_memodaydory_oats.py) · [검사](../tests/test_repair_memodaydory_oats.py) · [결과](../research/results/rtm-dory2-oats-983b0e69c/oats.json) |
+| BARLEY | [18f537b0b](https://github.com/JDeun/relational-tool-memory/commit/18f537b0becc03265af4334756502abaf101ddcc) | [cb47bec79](https://github.com/JDeun/relational-tool-memory/commit/cb47bec79c1302d97675e9d9dd199793821a874b) | [3fdc4a0c1](https://github.com/JDeun/relational-tool-memory/commit/3fdc4a0c1792abf384fe6a96a46b0d3a13d37ef8) | [코드](../research/evaluations/rtm_repair_memodaydory_barley.py) · [검사](../tests/test_repair_memodaydory_barley.py) · [결과](../research/results/rtm-dory2-barley-18f537b0b/barley.json) |
+| SPELT | [18f537b0b](https://github.com/JDeun/relational-tool-memory/commit/18f537b0becc03265af4334756502abaf101ddcc) | [7789ee894](https://github.com/JDeun/relational-tool-memory/commit/7789ee8947adfb12dba5904b38979d1a188dccd9) | [3c8a720c8](https://github.com/JDeun/relational-tool-memory/commit/3c8a720c82fba8841e522f7f8b290da263272d08) | [코드](../research/evaluations/rtm_repair_memodaydory_spelt.py) · [검사](../tests/test_repair_memodaydory_spelt.py) · [결과](../research/results/rtm-dory2-spelt-18f537b0b/spelt.json) |
+| WHEAT | [18f537b0b](https://github.com/JDeun/relational-tool-memory/commit/18f537b0becc03265af4334756502abaf101ddcc) | [7789ee894](https://github.com/JDeun/relational-tool-memory/commit/7789ee8947adfb12dba5904b38979d1a188dccd9) | [a94b6c350](https://github.com/JDeun/relational-tool-memory/commit/a94b6c3508823cbe9347f30d55b62de80915ef79) | [코드](../research/evaluations/rtm_repair_memodaydory_wheat.py) · [검사](../tests/test_repair_memodaydory_wheat.py) · [결과](../research/results/rtm-dory2-wheat-18f537b0b/wheat.json) |
+| RICE | [18f537b0b](https://github.com/JDeun/relational-tool-memory/commit/18f537b0becc03265af4334756502abaf101ddcc) | [63d1d631f](https://github.com/JDeun/relational-tool-memory/commit/63d1d631f59367b2b74a8dd62f3c4b1717287448) | [366164f09](https://github.com/JDeun/relational-tool-memory/commit/366164f094bdbace78acfcb02268595540a1d908) | [코드](../research/evaluations/rtm_repair_memodaydory_rice.py) · [검사](../tests/test_repair_memodaydory_rice.py) · [결과](../research/results/rtm-dory2-rice-18f537b0b/rice.json) |
+| MILLET | [18f537b0b](https://github.com/JDeun/relational-tool-memory/commit/18f537b0becc03265af4334756502abaf101ddcc) | [63d1d631f](https://github.com/JDeun/relational-tool-memory/commit/63d1d631f59367b2b74a8dd62f3c4b1717287448) | [fb635c9b1](https://github.com/JDeun/relational-tool-memory/commit/fb635c9b1fde34c0fba99a769fd1bc1096348928) | [코드](../research/evaluations/rtm_repair_memodaydory_millet.py) · [검사](../tests/test_repair_memodaydory_millet.py) · [결과](../research/results/rtm-dory2-millet-18f537b0b/millet.json) |
+| MAIZE | [ce4ebc8bb](https://github.com/JDeun/relational-tool-memory/commit/ce4ebc8bb0dbc7f013bf9b06843cf1e3c595996d) | [c9101f050](https://github.com/JDeun/relational-tool-memory/commit/c9101f050de568512a2b86519ba68220ddac525b) | [0833a7409](https://github.com/JDeun/relational-tool-memory/commit/0833a7409e68ac18ae3e4be560e27c8c595f7d4d) | [코드](../research/evaluations/rtm_repair_memodaydory_maize.py) · [검사](../tests/test_repair_memodaydory_maize.py) · [결과](../research/results/rtm-dory2-maize-ce4ebc8bb/maize.json) |
+| LENTIL | [ce4ebc8bb](https://github.com/JDeun/relational-tool-memory/commit/ce4ebc8bb0dbc7f013bf9b06843cf1e3c595996d) | [0cdceb258](https://github.com/JDeun/relational-tool-memory/commit/0cdceb2585a81d9908cb00d3f54a5168dc55e506) | [91cf36e77](https://github.com/JDeun/relational-tool-memory/commit/91cf36e77c3863696837588e16c360ec70ea6f6c) | [코드](../research/evaluations/rtm_repair_memodaydory_lentil.py) · [검사](../tests/test_repair_memodaydory_lentil.py) · [결과](../research/results/rtm-dory2-lentil-ce4ebc8bb/lentil.json) |
+| EMMER | [ce4ebc8bb](https://github.com/JDeun/relational-tool-memory/commit/ce4ebc8bb0dbc7f013bf9b06843cf1e3c595996d) | [0cdceb258](https://github.com/JDeun/relational-tool-memory/commit/0cdceb2585a81d9908cb00d3f54a5168dc55e506) | [a9aa3ad6e](https://github.com/JDeun/relational-tool-memory/commit/a9aa3ad6ed5b4062560262d05dc29c103d558398) | [코드](../research/evaluations/rtm_repair_memodaydory_emmer.py) · [검사](../tests/test_repair_memodaydory_emmer.py) · [결과](../research/results/rtm-dory2-emmer-ce4ebc8bb/emmer.json) |
+| DURUM | [4f039b9ff](https://github.com/JDeun/relational-tool-memory/commit/4f039b9ffa791bded690a9e8d07bfc61325bffd9) | [a52a31cd2](https://github.com/JDeun/relational-tool-memory/commit/a52a31cd2e4042e5d66f7177864989c6b5efad84) | [6a0c1be7d](https://github.com/JDeun/relational-tool-memory/commit/6a0c1be7d46f8b069fcefdf0c9c5f61e82a13070) | [코드](../research/evaluations/rtm_repair_memodaydory_durum.py) · [검사](../tests/test_repair_memodaydory_durum.py) · [결과](../research/results/rtm-dory2-durum-4f039b9ff/durum.json) |
+| KAMUT | [4f039b9ff](https://github.com/JDeun/relational-tool-memory/commit/4f039b9ffa791bded690a9e8d07bfc61325bffd9) | [2631c821e](https://github.com/JDeun/relational-tool-memory/commit/2631c821e1edbc1c580a3fc295475c7b69a44711) | [a26b69299](https://github.com/JDeun/relational-tool-memory/commit/a26b69299faf0195ba50f292bb87a468645e0625) | [코드](../research/evaluations/rtm_repair_memodaydory_kamut.py) · [검사](../tests/test_repair_memodaydory_kamut.py) · [결과](../research/results/rtm-dory2-kamut-4f039b9ff/kamut.json) |
+| QUINOA | [4f039b9ff](https://github.com/JDeun/relational-tool-memory/commit/4f039b9ffa791bded690a9e8d07bfc61325bffd9) | [2631c821e](https://github.com/JDeun/relational-tool-memory/commit/2631c821e1edbc1c580a3fc295475c7b69a44711) | [11a0dc94a](https://github.com/JDeun/relational-tool-memory/commit/11a0dc94ac6a15d624809c042a080fbec7ffe475) | [코드](../research/evaluations/rtm_repair_memodaydory_quinoa.py) · [검사](../tests/test_repair_memodaydory_quinoa.py) · [결과](../research/results/rtm-dory2-quinoa-4f039b9ff/quinoa.json) |
+| FLAX | [11e2a1019](https://github.com/JDeun/relational-tool-memory/commit/11e2a1019e64e10b3ffa76281b179d7437947087) | [c90dccafe](https://github.com/JDeun/relational-tool-memory/commit/c90dccafe17965aebdee34c5fb28fc79b443574e) | [e8822ff53](https://github.com/JDeun/relational-tool-memory/commit/e8822ff537675090375a4607e53dffadb0e508b0) | [코드](../research/evaluations/rtm_repair_memodaydory_flax.py) · [검사](../tests/test_repair_memodaydory_flax.py) · [결과](../research/results/rtm-dory2-flax-11e2a1019/flax.json) |
+| CHIA | [11e2a1019](https://github.com/JDeun/relational-tool-memory/commit/11e2a1019e64e10b3ffa76281b179d7437947087) | [c90dccafe](https://github.com/JDeun/relational-tool-memory/commit/c90dccafe17965aebdee34c5fb28fc79b443574e) | [a4a84ed8c](https://github.com/JDeun/relational-tool-memory/commit/a4a84ed8c52894895f89884c009cf15a4ed5b077) | [코드](../research/evaluations/rtm_repair_memodaydory_chia.py) · [검사](../tests/test_repair_memodaydory_chia.py) · [결과](../research/results/rtm-dory2-chia-11e2a1019/chia.json) |
+| FARRO | [11e2a1019](https://github.com/JDeun/relational-tool-memory/commit/11e2a1019e64e10b3ffa76281b179d7437947087) | [a28be763e](https://github.com/JDeun/relational-tool-memory/commit/a28be763e09e5c7cafbc537e73dbdc401990ec8d) | [c993c71ce](https://github.com/JDeun/relational-tool-memory/commit/c993c71ce9e38d34c93c77aeba9c8c6e1354abb1) | [코드](../research/evaluations/rtm_repair_memodaydory_farro.py) · [검사](../tests/test_repair_memodaydory_farro.py) · [결과](../research/results/rtm-dory2-farro-11e2a1019/farro.json) |
+| LUPIN | [9444c9b61](https://github.com/JDeun/relational-tool-memory/commit/9444c9b61d27f6951a0d7ac49affbf35940fa85b) | [04c324837](https://github.com/JDeun/relational-tool-memory/commit/04c324837e0e6bd0c6e40bdb7dd90cda2b7d7fb5) | [c7320ce0f](https://github.com/JDeun/relational-tool-memory/commit/c7320ce0fc822d896c4f864b47917d6c3c462271) | [코드](../research/evaluations/rtm_repair_memodaydory_lupin.py) · [검사](../tests/test_repair_memodaydory_lupin.py) · [결과](../research/results/rtm-dory2-lupin-9444c9b61/lupin.json) |
+| BEAN | [9444c9b61](https://github.com/JDeun/relational-tool-memory/commit/9444c9b61d27f6951a0d7ac49affbf35940fa85b) | [19116bc00](https://github.com/JDeun/relational-tool-memory/commit/19116bc0061bd06e456b0d93a766b99b57c00aff) | [b74a1ad7a](https://github.com/JDeun/relational-tool-memory/commit/b74a1ad7a37cf03c0f3642213e8563100e987d26) | [코드](../research/evaluations/rtm_repair_memodaydory_bean.py) · [검사](../tests/test_repair_memodaydory_bean.py) · [결과](../research/results/rtm-dory2-bean-9444c9b61/bean.json) |
+| SORGHUM | [9444c9b61](https://github.com/JDeun/relational-tool-memory/commit/9444c9b61d27f6951a0d7ac49affbf35940fa85b) | [62cee12b1](https://github.com/JDeun/relational-tool-memory/commit/62cee12b1dcfdee5837f34abdaec3a4cddf9713e) | [ee6a34062](https://github.com/JDeun/relational-tool-memory/commit/ee6a340625fc13077eab7ad4f11c745d401ad522) | [코드](../research/evaluations/rtm_repair_memodaydory_sorghum.py) · [검사](../tests/test_repair_memodaydory_sorghum.py) · [결과](../research/results/rtm-dory2-sorghum-9444c9b61/sorghum.json) |
+| EINKORN | [9444c9b61](https://github.com/JDeun/relational-tool-memory/commit/9444c9b61d27f6951a0d7ac49affbf35940fa85b) | [41d51a302](https://github.com/JDeun/relational-tool-memory/commit/41d51a302d6a7c4c296b7df1e2b4e51066686d97) | [3437b07b3](https://github.com/JDeun/relational-tool-memory/commit/3437b07b3489e854b7bd299ed5abc31db3895588) | [코드](../research/evaluations/rtm_repair_memodaydory_einkorn.py) · [검사](../tests/test_repair_memodaydory_einkorn.py) · [결과](../research/results/rtm-dory2-einkorn-9444c9b61/einkorn.json) |
+| GROAT | [b67c25379](https://github.com/JDeun/relational-tool-memory/commit/b67c25379dcb6ca83db948f171126d5091ecb69c) | [382e67110](https://github.com/JDeun/relational-tool-memory/commit/382e671107cb66ba5ee182b2b9173031eeac6899) | [adcf81730](https://github.com/JDeun/relational-tool-memory/commit/adcf8173032cf3869dd74ff941309380ece842ae) | [코드](../research/evaluations/rtm_repair_memodaydory_groat.py) · [검사](../tests/test_repair_memodaydory_groat.py) · [결과](../research/results/rtm-dory2-groat-b67c25379/groat.json) |
+| POLENTA | [b67c25379](https://github.com/JDeun/relational-tool-memory/commit/b67c25379dcb6ca83db948f171126d5091ecb69c) | [382e67110](https://github.com/JDeun/relational-tool-memory/commit/382e671107cb66ba5ee182b2b9173031eeac6899) | [ff4c41fa6](https://github.com/JDeun/relational-tool-memory/commit/ff4c41fa620b3149cff1778d56b92a442b9db199) | [코드](../research/evaluations/rtm_repair_memodaydory_polenta.py) · [검사](../tests/test_repair_memodaydory_polenta.py) · [결과](../research/results/rtm-dory2-polenta-b67c25379/polenta.json) |
+| SEMOLINA | [4c8a300e3](https://github.com/JDeun/relational-tool-memory/commit/4c8a300e3fefc046e6d90317277d81f287dd4bf6) | [f8f9ef80e](https://github.com/JDeun/relational-tool-memory/commit/f8f9ef80ef783baad940aab5ae88024e409d317c) | [6c78ef62a](https://github.com/JDeun/relational-tool-memory/commit/6c78ef62a8e018532845dd93a279e4224ae493ee) | [코드](../research/evaluations/rtm_repair_memodaydory_semolina.py) · [검사](../tests/test_repair_memodaydory_semolina.py) · [결과](../research/results/rtm-dory2-semolina-4c8a300e3/semolina.json) |
+| COUSCOUS | [4c8a300e3](https://github.com/JDeun/relational-tool-memory/commit/4c8a300e3fefc046e6d90317277d81f287dd4bf6) | [f8f9ef80e](https://github.com/JDeun/relational-tool-memory/commit/f8f9ef80ef783baad940aab5ae88024e409d317c) | [04d68d565](https://github.com/JDeun/relational-tool-memory/commit/04d68d56577dd9dbee4a90583aa1b17eef851212) | [코드](../research/evaluations/rtm_repair_memodaydory_couscous.py) · [검사](../tests/test_repair_memodaydory_couscous.py) · [결과](../research/results/rtm-dory2-couscous-4c8a300e3/couscous.json) |
+
+맥 CPU의 Python 3.13.13과 PyTorch 2.15.0에서 각 단계의 Git 보관본으로 결과 25개를 바이트 단위로 재현했다. 새 파일 50개의 형식 검사와 단위 검사 79건을 통과했다. 부동소수점 결과는 환경에 따라 달라질 수 있다. 같은 환경에서 저장소 루트를 기준으로 재현할 수 있다.
+
+```bash
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+dy=research/evaluations/rtm_repair_memodaydory
+python3 -S "${dy}_teff.py" > "$work/teff.json"
+cmp "$work/teff.json" research/results/rtm-dory2-teff-983b0e69c/teff.json
+python3 -S "${dy}_rye.py" > "$work/rye.json"
+cmp "$work/rye.json" research/results/rtm-dory2-rye-983b0e69c/rye.json
+python3 "${dy}_oats.py" > "$work/oats.json"
+cmp "$work/oats.json" research/results/rtm-dory2-oats-983b0e69c/oats.json
+python3 -S "${dy}_barley.py" > "$work/barley.json"
+cmp "$work/barley.json" research/results/rtm-dory2-barley-18f537b0b/barley.json
+python3 -S "${dy}_spelt.py" research/results/rtm-dory2-barley-18f537b0b/barley.json > "$work/spelt.json"
+cmp "$work/spelt.json" research/results/rtm-dory2-spelt-18f537b0b/spelt.json
+python3 -S "${dy}_wheat.py" research/results/rtm-dory2-spelt-18f537b0b/spelt.json > "$work/wheat.json"
+cmp "$work/wheat.json" research/results/rtm-dory2-wheat-18f537b0b/wheat.json
+python3 -S "${dy}_rice.py" > "$work/rice.json"
+cmp "$work/rice.json" research/results/rtm-dory2-rice-18f537b0b/rice.json
+python3 -S "${dy}_millet.py" research/results/rtm-dory2-spelt-18f537b0b/spelt.json > "$work/millet.json"
+cmp "$work/millet.json" research/results/rtm-dory2-millet-18f537b0b/millet.json
+python3 -S "${dy}_maize.py" > "$work/maize.json"
+cmp "$work/maize.json" research/results/rtm-dory2-maize-ce4ebc8bb/maize.json
+python3 -S "${dy}_lentil.py" > "$work/lentil.json"
+cmp "$work/lentil.json" research/results/rtm-dory2-lentil-ce4ebc8bb/lentil.json
+python3 -S "${dy}_emmer.py" research/results/rtm-dory2-lentil-ce4ebc8bb/lentil.json > "$work/emmer.json"
+cmp "$work/emmer.json" research/results/rtm-dory2-emmer-ce4ebc8bb/emmer.json
+python3 -S "${dy}_durum.py" > "$work/durum.json"
+cmp "$work/durum.json" research/results/rtm-dory2-durum-4f039b9ff/durum.json
+python3 -S "${dy}_kamut.py" research/results/rtm-dory2-durum-4f039b9ff/durum.json > "$work/kamut.json"
+cmp "$work/kamut.json" research/results/rtm-dory2-kamut-4f039b9ff/kamut.json
+python3 -S "${dy}_quinoa.py" research/results/rtm-dory2-durum-4f039b9ff/durum.json research/results/rtm-dory2-kamut-4f039b9ff/kamut.json > "$work/quinoa.json"
+cmp "$work/quinoa.json" research/results/rtm-dory2-quinoa-4f039b9ff/quinoa.json
+python3 -S "${dy}_flax.py" > "$work/flax.json"
+cmp "$work/flax.json" research/results/rtm-dory2-flax-11e2a1019/flax.json
+python3 -S "${dy}_chia.py" > "$work/chia.json"
+cmp "$work/chia.json" research/results/rtm-dory2-chia-11e2a1019/chia.json
+python3 -S "${dy}_farro.py" research/results/rtm-dory2-chia-11e2a1019/chia.json > "$work/farro.json"
+cmp "$work/farro.json" research/results/rtm-dory2-farro-11e2a1019/farro.json
+python3 -S "${dy}_lupin.py" > "$work/lupin.json"
+cmp "$work/lupin.json" research/results/rtm-dory2-lupin-9444c9b61/lupin.json
+python3 -S "${dy}_bean.py" research/results/rtm-dory2-chia-11e2a1019/chia.json > "$work/bean.json"
+cmp "$work/bean.json" research/results/rtm-dory2-bean-9444c9b61/bean.json
+python3 "${dy}_sorghum.py" research/results/rtm-dory2-bean-9444c9b61/bean.json > "$work/sorghum.json"
+cmp "$work/sorghum.json" research/results/rtm-dory2-sorghum-9444c9b61/sorghum.json
+python3 "${dy}_einkorn.py" research/results/rtm-dory2-bean-9444c9b61/bean.json research/results/rtm-dory2-lupin-9444c9b61/lupin.json > "$work/einkorn.json"
+cmp "$work/einkorn.json" research/results/rtm-dory2-einkorn-9444c9b61/einkorn.json
+python3 -S "${dy}_groat.py" research/results/rtm-dory2-chia-11e2a1019/chia.json > "$work/groat.json"
+cmp "$work/groat.json" research/results/rtm-dory2-groat-b67c25379/groat.json
+python3 -S "${dy}_polenta.py" research/results/rtm-dory2-chia-11e2a1019/chia.json > "$work/polenta.json"
+cmp "$work/polenta.json" research/results/rtm-dory2-polenta-b67c25379/polenta.json
+python3 -S "${dy}_semolina.py" research/results/rtm-dory2-chia-11e2a1019/chia.json > "$work/semolina.json"
+cmp "$work/semolina.json" research/results/rtm-dory2-semolina-4c8a300e3/semolina.json
+python3 -S "${dy}_couscous.py" research/results/rtm-dory2-chia-11e2a1019/chia.json > "$work/couscous.json"
+cmp "$work/couscous.json" research/results/rtm-dory2-couscous-4c8a300e3/couscous.json
+```
+
+12월 27일 04:28 KST에 GB10에서 두 실험 잠금이 비어 있고 TANDEM 디렉터리가 없음을 읽기 전용으로 확인했다. 별도 vLLM 서비스는 실행 중이었다. TANDEM은 앞선 최초 실행과 허용된 재시도가 모두 자동 승인 검토 시간 초과로 시작하지 못한 상태다. 다시 요청하거나 우회하지 않았다. 기기의 기존 생성 원본은 반출하지 않는다. 해시만으로 기기 외부의 원본 보존과 재현을 보증할 수 없다.
+
+**다음 실험.** 조기 중지로 아낀 확인 수에서 뒤늦은 정정 때문에 다시 물어야 하는 횟수를 차감한다. 바로 더 물어볼지 또는 원본이 고쳐질 때까지 보류할지, 정정될 가능성과 남은 도구 접근 비용에 따라 비교한다. 출처만 골라 조작할 수 없는 경우에도 서로 다른 관측 채널을 조합해 어떤 범위까지 신뢰 비중을 식별할 수 있는지 조사한다. 내부 저장 방식은 유한 표로 그대로 옮길 수 없는 새로운 문맥에서도 학습한 관계를 활용할 수 있어야 한다. 같은 축약과 개입을 직접 계산에도 적용한다.
