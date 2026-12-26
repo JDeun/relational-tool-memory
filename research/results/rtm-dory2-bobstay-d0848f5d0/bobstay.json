@@ -1,0 +1,3137 @@
+{
+  "alphaPerTail": "1/40",
+  "byIntersection": {
+    "1/32": {
+      "bestControlNet": "39/64",
+      "candidateNet": "157/256",
+      "firstNet": "39/64",
+      "grid": {
+        "1024": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6131896991429707,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.003814699142970684,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 9.155085702931628e-05,
+              "lossVsBestOfTwo": 9.155085702931628e-05,
+              "noSwitch": 0.023437019399504967,
+              "switch": 0.9765629806004951,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6131896991429707,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.003814699142970684,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 9.155085702931628e-05,
+              "lossVsBestOfTwo": 9.155085702931628e-05,
+              "noSwitch": 0.023437019399504967,
+              "switch": 0.9765629806004951,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6131896991429707,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.003814699142970684,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 9.155085702931628e-05,
+              "lossVsBestOfTwo": 9.155085702931628e-05,
+              "noSwitch": 0.023437019399504967,
+              "switch": 0.9765629806004951,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6131896991429707,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.003814699142970684,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 9.155085702931628e-05,
+              "lossVsBestOfTwo": 9.155085702931628e-05,
+              "noSwitch": 0.023437019399504967,
+              "switch": 0.9765629806004951,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                7,
+                47
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6132644561051996,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0038894561051995946,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 1.6793894800405595e-05,
+              "lossVsBestOfTwo": 1.6793894800405595e-05,
+              "noSwitch": 0.004299237068903832,
+              "switch": 0.9957007629310962,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                14,
+                94
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.613280720974436,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0039057209744359335,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 5.290255640663267e-07,
+              "lossVsBestOfTwo": 5.290255640663267e-07,
+              "noSwitch": 0.00013543054440097964,
+              "switch": 0.999864569455599,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6131896991429707,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.003814699142970684,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 9.155085702931628e-05,
+              "lossVsBestOfTwo": 9.155085702931628e-05,
+              "noSwitch": 0.023437019399504967,
+              "switch": 0.9765629806004951,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                6,
+                50
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6132774208534968,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0039024208534967383,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 3.829146503261709e-06,
+              "lossVsBestOfTwo": 3.829146503261709e-06,
+              "noSwitch": 0.0009802615048349974,
+              "switch": 0.999019738495165,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                24,
+                201
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6132812499981131,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0039062499981130944,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 1.886905689462721e-12,
+              "lossVsBestOfTwo": 1.886905689462721e-12,
+              "noSwitch": 4.830478565024566e-10,
+              "switch": 0.9999999995169522,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6131896991429707,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.003814699142970684,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 9.155085702931628e-05,
+              "lossVsBestOfTwo": 9.155085702931628e-05,
+              "noSwitch": 0.023437019399504967,
+              "switch": 0.9765629806004951,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                6,
+                52
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.613279950127871,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0039049501278709603,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 1.299872129039751e-06,
+              "lossVsBestOfTwo": 1.299872129039751e-06,
+              "noSwitch": 0.0003327672650341763,
+              "switch": 0.9996672327349658,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                43,
+                419
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.61328125,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.00390625,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 2.9007482380091406e-24,
+              "lossVsBestOfTwo": 2.9007482380091406e-24,
+              "noSwitch": 7.4259154893034e-22,
+              "switch": 1.0,
+              "tinyTail": {
+                "noSwitch": "7.4259154893E-22"
+              }
+            }
+          }
+        },
+        "16": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          }
+        },
+        "256": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6109788659942356,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0016038659942355666,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0023023840057644334,
+              "lossVsBestOfTwo": 0.0023023840057644334,
+              "noSwitch": 0.589410305475695,
+              "switch": 0.41058969452430505,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6109788659942356,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0016038659942355666,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0023023840057644334,
+              "lossVsBestOfTwo": 0.0023023840057644334,
+              "noSwitch": 0.589410305475695,
+              "switch": 0.41058969452430505,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6109788659942356,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0016038659942355666,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0023023840057644334,
+              "lossVsBestOfTwo": 0.0023023840057644334,
+              "noSwitch": 0.589410305475695,
+              "switch": 0.41058969452430505,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6109788659942356,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0016038659942355666,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0023023840057644334,
+              "lossVsBestOfTwo": 0.0023023840057644334,
+              "noSwitch": 0.589410305475695,
+              "switch": 0.41058969452430505,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                3,
+                9
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6121322587776985,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.002757258777698471,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0011489912223015292,
+              "lossVsBestOfTwo": 0.0011489912223015292,
+              "noSwitch": 0.2941417529091915,
+              "switch": 0.7058582470908086,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                6,
+                18
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6122804210600911,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0029054210600910767,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0010008289399089235,
+              "lossVsBestOfTwo": 0.0010008289399089235,
+              "noSwitch": 0.2562122086166844,
+              "switch": 0.7437877913833156,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6109788659942356,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0016038659942355666,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0023023840057644334,
+              "lossVsBestOfTwo": 0.0023023840057644334,
+              "noSwitch": 0.589410305475695,
+              "switch": 0.41058969452430505,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                3,
+                10
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6125246107777464,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0031496107777464815,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0007566392222535185,
+              "lossVsBestOfTwo": 0.0007566392222535185,
+              "noSwitch": 0.19369964089690073,
+              "switch": 0.8063003591030993,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6131896991429707,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.003814699142970684,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 9.155085702931628e-05,
+              "lossVsBestOfTwo": 9.155085702931628e-05,
+              "noSwitch": 0.023437019399504967,
+              "switch": 0.9765629806004951,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6109788659942356,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0016038659942355666,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0023023840057644334,
+              "lossVsBestOfTwo": 0.0023023840057644334,
+              "noSwitch": 0.589410305475695,
+              "switch": 0.41058969452430505,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                2,
+                11
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6128468294242098,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0034718294242097407,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00043442057579025915,
+              "lossVsBestOfTwo": 0.00043442057579025915,
+              "noSwitch": 0.11121166740230634,
+              "switch": 0.8887883325976936,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                14,
+                94
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.613280720974436,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0039057209744359335,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 5.290255640663267e-07,
+              "lossVsBestOfTwo": 5.290255640663267e-07,
+              "noSwitch": 0.00013543054440097964,
+              "switch": 0.999864569455599,
+              "tinyTail": null
+            }
+          }
+        },
+        "64": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                1,
+                1
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6104321292941812,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0010571292941812505,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0028491207058187495,
+              "lossVsBestOfTwo": 0.0028491207058187495,
+              "noSwitch": 0.7293749006895999,
+              "switch": 0.27062509931040013,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6109788659942356,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0016038659942355666,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0023023840057644334,
+              "lossVsBestOfTwo": 0.0023023840057644334,
+              "noSwitch": 0.589410305475695,
+              "switch": 0.41058969452430505,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00390625,
+              "lossVsBestOfTwo": 0.00390625,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                1,
+                2
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6115063090608492,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0021313090608492953,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0017749409391507047,
+              "lossVsBestOfTwo": 0.0017749409391507047,
+              "noSwitch": 0.4543848804225804,
+              "switch": 0.5456151195774196,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                6,
+                18
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6122804210600911,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0029054210600910767,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0010008289399089235,
+              "lossVsBestOfTwo": 0.0010008289399089235,
+              "noSwitch": 0.2562122086166844,
+              "switch": 0.7437877913833156,
+              "tinyTail": null
+            }
+          }
+        }
+      },
+      "independentNet": "155/256",
+      "naiveBoundaryExcess": null,
+      "noProbeNet": [
+        "7/16",
+        "9/16"
+      ],
+      "strictlyBetter": true
+    },
+    "3/32": {
+      "bestControlNet": "315/512",
+      "candidateNet": "309/512",
+      "firstNet": "39/64",
+      "grid": {
+        "1024": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609374999998651,
+              "failsStrictSuperiority": 2.3022678706954793e-10,
+              "gainVsFirst": -1.3489850804856323e-12,
+              "harmfulSwitch": 2.3022678706954793e-10,
+              "lossVsBestFixed": 0.005859375001348985,
+              "lossVsBestOfTwo": 1.3489850804856323e-12,
+              "noSwitch": 0.9999999997697732,
+              "switch": 2.3022678706954793e-10,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609374999998651,
+              "failsStrictSuperiority": 2.3022678706954793e-10,
+              "gainVsFirst": -1.3489850804856323e-12,
+              "harmfulSwitch": 2.3022678706954793e-10,
+              "lossVsBestFixed": 0.005859375001348985,
+              "lossVsBestOfTwo": 1.3489850804856323e-12,
+              "noSwitch": 0.9999999997697732,
+              "switch": 2.3022678706954793e-10,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609374999998651,
+              "failsStrictSuperiority": 2.3022678706954793e-10,
+              "gainVsFirst": -1.3489850804856323e-12,
+              "harmfulSwitch": 2.3022678706954793e-10,
+              "lossVsBestFixed": 0.005859375001348985,
+              "lossVsBestOfTwo": 1.3489850804856323e-12,
+              "noSwitch": 0.9999999997697732,
+              "switch": 2.3022678706954793e-10,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609374999998651,
+              "failsStrictSuperiority": 2.3022678706954793e-10,
+              "gainVsFirst": -1.3489850804856323e-12,
+              "harmfulSwitch": 2.3022678706954793e-10,
+              "lossVsBestFixed": 0.005859375001348985,
+              "lossVsBestOfTwo": 1.3489850804856323e-12,
+              "noSwitch": 0.9999999997697732,
+              "switch": 2.3022678706954793e-10,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                7,
+                47
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093749999643382,
+              "failsStrictSuperiority": 6.086285857154164e-09,
+              "gainVsFirst": -3.566183119426268e-11,
+              "harmfulSwitch": 6.086285857154164e-09,
+              "lossVsBestFixed": 0.005859375035661831,
+              "lossVsBestOfTwo": 3.566183119426268e-11,
+              "noSwitch": 0.9999999939137142,
+              "switch": 6.086285857154164e-09,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                14,
+                94
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 2.416547803799081e-16,
+              "gainVsFirst": -1.4159459787885238e-18,
+              "harmfulSwitch": 2.416547803799081e-16,
+              "lossVsBestFixed": 0.005859375000000002,
+              "lossVsBestOfTwo": 1.4159459787885238e-18,
+              "noSwitch": 0.9999999999999998,
+              "switch": 2.416547803799081e-16,
+              "tinyTail": {
+                "switch": "2.4165478038E-16"
+              }
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609374999998651,
+              "failsStrictSuperiority": 2.3022678706954793e-10,
+              "gainVsFirst": -1.3489850804856323e-12,
+              "harmfulSwitch": 2.3022678706954793e-10,
+              "lossVsBestFixed": 0.005859375001348985,
+              "lossVsBestOfTwo": 1.3489850804856323e-12,
+              "noSwitch": 0.9999999997697732,
+              "switch": 2.3022678706954793e-10,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                6,
+                50
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093749996696147,
+              "failsStrictSuperiority": 5.638575198806564e-08,
+              "gainVsFirst": -3.3038526555507214e-10,
+              "harmfulSwitch": 5.638575198806564e-08,
+              "lossVsBestFixed": 0.005859375330385265,
+              "lossVsBestOfTwo": 3.3038526555507214e-10,
+              "noSwitch": 0.999999943614248,
+              "switch": 5.638575198806564e-08,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                24,
+                201
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 7.284759395242781e-27,
+              "gainVsFirst": -4.2684137081500676e-29,
+              "harmfulSwitch": 7.284759395242781e-27,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 4.2684137081500676e-29,
+              "noSwitch": 1.0,
+              "switch": 7.284759395242781e-27,
+              "tinyTail": {
+                "switch": "7.2847593952E-27"
+              }
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609374999998651,
+              "failsStrictSuperiority": 2.3022678706954793e-10,
+              "gainVsFirst": -1.3489850804856323e-12,
+              "harmfulSwitch": 2.3022678706954793e-10,
+              "lossVsBestFixed": 0.005859375001348985,
+              "lossVsBestOfTwo": 1.3489850804856323e-12,
+              "noSwitch": 0.9999999997697732,
+              "switch": 2.3022678706954793e-10,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                6,
+                52
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093749986851329,
+              "failsStrictSuperiority": 2.2440398974858108e-07,
+              "gainVsFirst": -1.3148671274330922e-09,
+              "harmfulSwitch": 2.2440398974858108e-07,
+              "lossVsBestFixed": 0.0058593763148671275,
+              "lossVsBestOfTwo": 1.3148671274330922e-09,
+              "noSwitch": 0.9999997755960103,
+              "switch": 2.2440398974858108e-07,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                43,
+                419
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 6.329431919129175e-47,
+              "gainVsFirst": -3.708651515114751e-49,
+              "harmfulSwitch": 6.329431919129175e-47,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 3.708651515114751e-49,
+              "noSwitch": 1.0,
+              "switch": 6.329431919129175e-47,
+              "tinyTail": {
+                "switch": "6.3294319191E-47"
+              }
+            }
+          }
+        },
+        "16": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          }
+        },
+        "256": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093748505436473,
+              "failsStrictSuperiority": 2.550721753522147e-05,
+              "gainVsFirst": -1.494563527454383e-07,
+              "harmfulSwitch": 2.550721753522147e-05,
+              "lossVsBestFixed": 0.005859524456352745,
+              "lossVsBestOfTwo": 1.494563527454383e-07,
+              "noSwitch": 0.9999744927824648,
+              "switch": 2.550721753522147e-05,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093748505436473,
+              "failsStrictSuperiority": 2.550721753522147e-05,
+              "gainVsFirst": -1.494563527454383e-07,
+              "harmfulSwitch": 2.550721753522147e-05,
+              "lossVsBestFixed": 0.005859524456352745,
+              "lossVsBestOfTwo": 1.494563527454383e-07,
+              "noSwitch": 0.9999744927824648,
+              "switch": 2.550721753522147e-05,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093748505436473,
+              "failsStrictSuperiority": 2.550721753522147e-05,
+              "gainVsFirst": -1.494563527454383e-07,
+              "harmfulSwitch": 2.550721753522147e-05,
+              "lossVsBestFixed": 0.005859524456352745,
+              "lossVsBestOfTwo": 1.494563527454383e-07,
+              "noSwitch": 0.9999744927824648,
+              "switch": 2.550721753522147e-05,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093748505436473,
+              "failsStrictSuperiority": 2.550721753522147e-05,
+              "gainVsFirst": -1.494563527454383e-07,
+              "harmfulSwitch": 2.550721753522147e-05,
+              "lossVsBestFixed": 0.005859524456352745,
+              "lossVsBestOfTwo": 1.494563527454383e-07,
+              "noSwitch": 0.9999744927824648,
+              "switch": 2.550721753522147e-05,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                3,
+                9
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093734728660083,
+              "failsStrictSuperiority": 0.0002606308679104722,
+              "gainVsFirst": -1.527133991662923e-06,
+              "harmfulSwitch": 0.0002606308679104722,
+              "lossVsBestFixed": 0.005860902133991663,
+              "lossVsBestOfTwo": 1.527133991662923e-06,
+              "noSwitch": 0.9997393691320895,
+              "switch": 0.0002606308679104722,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                6,
+                18
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093749985726713,
+              "failsStrictSuperiority": 2.4359742692669837e-07,
+              "gainVsFirst": -1.4273286733986233e-09,
+              "harmfulSwitch": 2.4359742692669837e-07,
+              "lossVsBestFixed": 0.005859376427328674,
+              "lossVsBestOfTwo": 1.4273286733986233e-09,
+              "noSwitch": 0.9999997564025731,
+              "switch": 2.4359742692669837e-07,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093748505436473,
+              "failsStrictSuperiority": 2.550721753522147e-05,
+              "gainVsFirst": -1.494563527454383e-07,
+              "harmfulSwitch": 2.550721753522147e-05,
+              "lossVsBestFixed": 0.005859524456352745,
+              "lossVsBestOfTwo": 1.494563527454383e-07,
+              "noSwitch": 0.9999744927824648,
+              "switch": 2.550721753522147e-05,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                3,
+                10
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093708672496209,
+              "failsStrictSuperiority": 0.0007053227313725947,
+              "gainVsFirst": -4.132750379136297e-06,
+              "harmfulSwitch": 0.0007053227313725947,
+              "lossVsBestFixed": 0.005863507750379136,
+              "lossVsBestOfTwo": 4.132750379136297e-06,
+              "noSwitch": 0.9992946772686274,
+              "switch": 0.0007053227313725947,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609374999998651,
+              "failsStrictSuperiority": 2.3022678706954793e-10,
+              "gainVsFirst": -1.3489850804856323e-12,
+              "harmfulSwitch": 2.3022678706954793e-10,
+              "lossVsBestFixed": 0.005859375001348985,
+              "lossVsBestOfTwo": 1.3489850804856323e-12,
+              "noSwitch": 0.9999999997697732,
+              "switch": 2.3022678706954793e-10,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093748505436473,
+              "failsStrictSuperiority": 2.550721753522147e-05,
+              "gainVsFirst": -1.494563527454383e-07,
+              "harmfulSwitch": 2.550721753522147e-05,
+              "lossVsBestFixed": 0.005859524456352745,
+              "lossVsBestOfTwo": 1.494563527454383e-07,
+              "noSwitch": 0.9999744927824648,
+              "switch": 2.550721753522147e-05,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                2,
+                11
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093648391859446,
+              "failsStrictSuperiority": 0.0017341122654511263,
+              "gainVsFirst": -1.0160814055377692e-05,
+              "harmfulSwitch": 0.0017341122654511263,
+              "lossVsBestFixed": 0.005869535814055377,
+              "lossVsBestOfTwo": 1.0160814055377692e-05,
+              "noSwitch": 0.9982658877345488,
+              "switch": 0.0017341122654511263,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                14,
+                94
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 2.416547803799081e-16,
+              "gainVsFirst": -1.4159459787885238e-18,
+              "harmfulSwitch": 2.416547803799081e-16,
+              "lossVsBestFixed": 0.005859375000000002,
+              "lossVsBestOfTwo": 1.4159459787885238e-18,
+              "noSwitch": 0.9999999999999998,
+              "switch": 2.416547803799081e-16,
+              "tinyTail": {
+                "switch": "2.4165478038E-16"
+              }
+            }
+          }
+        },
+        "64": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                1,
+                1
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093037757675733,
+              "failsStrictSuperiority": 0.012155602334157146,
+              "gainVsFirst": -7.122423242670202e-05,
+              "harmfulSwitch": 0.012155602334157146,
+              "lossVsBestFixed": 0.005930599232426702,
+              "lossVsBestOfTwo": 7.122423242670202e-05,
+              "noSwitch": 0.9878443976658429,
+              "switch": 0.012155602334157146,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093748505436473,
+              "failsStrictSuperiority": 2.550721753522147e-05,
+              "gainVsFirst": -1.494563527454383e-07,
+              "harmfulSwitch": 2.550721753522147e-05,
+              "lossVsBestFixed": 0.005859524456352745,
+              "lossVsBestOfTwo": 1.494563527454383e-07,
+              "noSwitch": 0.9999744927824648,
+              "switch": 2.550721753522147e-05,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.005859375,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                1,
+                2
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6090716830101829,
+              "failsStrictSuperiority": 0.05176609959546233,
+              "gainVsFirst": -0.0003033169898171621,
+              "harmfulSwitch": 0.05176609959546233,
+              "lossVsBestFixed": 0.006162691989817162,
+              "lossVsBestOfTwo": 0.0003033169898171621,
+              "noSwitch": 0.9482339004045377,
+              "switch": 0.05176609959546233,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                6,
+                18
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6093749985726713,
+              "failsStrictSuperiority": 2.4359742692669837e-07,
+              "gainVsFirst": -1.4273286733986233e-09,
+              "harmfulSwitch": 2.4359742692669837e-07,
+              "lossVsBestFixed": 0.005859376427328674,
+              "lossVsBestOfTwo": 1.4273286733986233e-09,
+              "noSwitch": 0.9999997564025731,
+              "switch": 2.4359742692669837e-07,
+              "tinyTail": null
+            }
+          }
+        }
+      },
+      "independentNet": "315/512",
+      "naiveBoundaryExcess": null,
+      "noProbeNet": [
+        "9/16",
+        "7/16"
+      ],
+      "strictlyBetter": false
+    },
+    "7/1888": {
+      "bestControlNet": "583/944",
+      "candidateNet": "583/944",
+      "firstNet": "39/64",
+      "grid": {
+        "1024": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609504022495428,
+              "failsStrictSuperiority": 0.015715772346323122,
+              "gainVsFirst": 0.00012902249542797055,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008080723267283894,
+              "lossVsBestOfTwo": 0.008080723267283894,
+              "noSwitch": 0.9842842276536768,
+              "switch": 0.015715772346323122,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609504022495428,
+              "failsStrictSuperiority": 0.015715772346323122,
+              "gainVsFirst": 0.00012902249542797055,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008080723267283894,
+              "lossVsBestOfTwo": 0.008080723267283894,
+              "noSwitch": 0.9842842276536768,
+              "switch": 0.015715772346323122,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609504022495428,
+              "failsStrictSuperiority": 0.015715772346323122,
+              "gainVsFirst": 0.00012902249542797055,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008080723267283894,
+              "lossVsBestOfTwo": 0.008080723267283894,
+              "noSwitch": 0.9842842276536768,
+              "switch": 0.015715772346323122,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609504022495428,
+              "failsStrictSuperiority": 0.015715772346323122,
+              "gainVsFirst": 0.00012902249542797055,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008080723267283894,
+              "lossVsBestOfTwo": 0.008080723267283894,
+              "noSwitch": 0.9842842276536768,
+              "switch": 0.015715772346323122,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                7,
+                47
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6101154645504258,
+              "failsStrictSuperiority": 0.09019335943250191,
+              "gainVsFirst": 0.0007404645504257307,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0074692812122861335,
+              "lossVsBestOfTwo": 0.0074692812122861335,
+              "noSwitch": 0.909806640567498,
+              "switch": 0.09019335943250191,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                14,
+                94
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095668918504819,
+              "failsStrictSuperiority": 0.02337366540063146,
+              "gainVsFirst": 0.00019189185048187904,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008017853912229986,
+              "lossVsBestOfTwo": 0.008017853912229986,
+              "noSwitch": 0.9766263345993685,
+              "switch": 0.02337366540063146,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609504022495428,
+              "failsStrictSuperiority": 0.015715772346323122,
+              "gainVsFirst": 0.00012902249542797055,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008080723267283894,
+              "lossVsBestOfTwo": 0.008080723267283894,
+              "noSwitch": 0.9842842276536768,
+              "switch": 0.015715772346323122,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                6,
+                50
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6108824165516803,
+              "failsStrictSuperiority": 0.18361306126274035,
+              "gainVsFirst": 0.0015074165516803365,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.006702329211031528,
+              "lossVsBestOfTwo": 0.006702329211031528,
+              "noSwitch": 0.8163869387372596,
+              "switch": 0.18361306126274035,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                24,
+                201
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095544174724864,
+              "failsStrictSuperiority": 0.02185420568092606,
+              "gainVsFirst": 0.00017941747248641628,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008030328290225448,
+              "lossVsBestOfTwo": 0.008030328290225448,
+              "noSwitch": 0.9781457943190739,
+              "switch": 0.02185420568092606,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609504022495428,
+              "failsStrictSuperiority": 0.015715772346323122,
+              "gainVsFirst": 0.00012902249542797055,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008080723267283894,
+              "lossVsBestOfTwo": 0.008080723267283894,
+              "noSwitch": 0.9842842276536768,
+              "switch": 0.015715772346323122,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                6,
+                52
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6108824165516803,
+              "failsStrictSuperiority": 0.18361306126274035,
+              "gainVsFirst": 0.0015074165516803365,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.006702329211031528,
+              "lossVsBestOfTwo": 0.006702329211031528,
+              "noSwitch": 0.8163869387372596,
+              "switch": 0.18361306126274035,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                43,
+                419
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095192058216964,
+              "failsStrictSuperiority": 0.017565199442759895,
+              "gainVsFirst": 0.00014420582169638683,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008065539941015477,
+              "lossVsBestOfTwo": 0.008065539941015477,
+              "noSwitch": 0.9824348005572401,
+              "switch": 0.017565199442759895,
+              "tinyTail": null
+            }
+          }
+        },
+        "16": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          }
+        },
+        "256": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095048074461321,
+              "failsStrictSuperiority": 0.015811384406281565,
+              "gainVsFirst": 0.00012980744613207853,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008079938316579787,
+              "lossVsBestOfTwo": 0.008079938316579787,
+              "noSwitch": 0.9841886155937184,
+              "switch": 0.015811384406281565,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095048074461321,
+              "failsStrictSuperiority": 0.015811384406281565,
+              "gainVsFirst": 0.00012980744613207853,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008079938316579787,
+              "lossVsBestOfTwo": 0.008079938316579787,
+              "noSwitch": 0.9841886155937184,
+              "switch": 0.015811384406281565,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095048074461321,
+              "failsStrictSuperiority": 0.015811384406281565,
+              "gainVsFirst": 0.00012980744613207853,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008079938316579787,
+              "lossVsBestOfTwo": 0.008079938316579787,
+              "noSwitch": 0.9841886155937184,
+              "switch": 0.015811384406281565,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095048074461321,
+              "failsStrictSuperiority": 0.015811384406281565,
+              "gainVsFirst": 0.00012980744613207853,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008079938316579787,
+              "lossVsBestOfTwo": 0.008079938316579787,
+              "noSwitch": 0.9841886155937184,
+              "switch": 0.015811384406281565,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                3,
+                9
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6099566560496378,
+              "failsStrictSuperiority": 0.07084945946555359,
+              "gainVsFirst": 0.0005816560496377545,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0076280897130741095,
+              "lossVsBestOfTwo": 0.0076280897130741095,
+              "noSwitch": 0.9291505405344465,
+              "switch": 0.07084945946555359,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                6,
+                18
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6094816456952263,
+              "failsStrictSuperiority": 0.012990133715308974,
+              "gainVsFirst": 0.00010664569522631837,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008103100067485547,
+              "lossVsBestOfTwo": 0.008103100067485547,
+              "noSwitch": 0.987009866284691,
+              "switch": 0.012990133715308974,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095048074461321,
+              "failsStrictSuperiority": 0.015811384406281565,
+              "gainVsFirst": 0.00012980744613207853,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008079938316579787,
+              "lossVsBestOfTwo": 0.008079938316579787,
+              "noSwitch": 0.9841886155937184,
+              "switch": 0.015811384406281565,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                3,
+                10
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609956656500224,
+              "failsStrictSuperiority": 0.07084951434987234,
+              "gainVsFirst": 0.0005816565002240579,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.007628089262487807,
+              "lossVsBestOfTwo": 0.007628089262487807,
+              "noSwitch": 0.9291504856501277,
+              "switch": 0.07084951434987234,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609504022495428,
+              "failsStrictSuperiority": 0.015715772346323122,
+              "gainVsFirst": 0.00012902249542797055,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008080723267283894,
+              "lossVsBestOfTwo": 0.008080723267283894,
+              "noSwitch": 0.9842842276536768,
+              "switch": 0.015715772346323122,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095048074461321,
+              "failsStrictSuperiority": 0.015811384406281565,
+              "gainVsFirst": 0.00012980744613207853,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008079938316579787,
+              "lossVsBestOfTwo": 0.008079938316579787,
+              "noSwitch": 0.9841886155937184,
+              "switch": 0.015811384406281565,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                2,
+                11
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6113905621937812,
+              "failsStrictSuperiority": 0.24550847882960972,
+              "gainVsFirst": 0.002015562193781224,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.00619418356893064,
+              "lossVsBestOfTwo": 0.00619418356893064,
+              "noSwitch": 0.7544915211703903,
+              "switch": 0.24550847882960972,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                14,
+                94
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095668918504819,
+              "failsStrictSuperiority": 0.02337366540063146,
+              "gainVsFirst": 0.00019189185048187904,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008017853912229986,
+              "lossVsBestOfTwo": 0.008017853912229986,
+              "noSwitch": 0.9766263345993685,
+              "switch": 0.02337366540063146,
+              "tinyTail": null
+            }
+          }
+        },
+        "64": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                1,
+                1
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6109166098775488,
+              "failsStrictSuperiority": 0.18777802895562157,
+              "gainVsFirst": 0.0015416098775488,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.006668135885163065,
+              "lossVsBestOfTwo": 0.006668135885163065,
+              "noSwitch": 0.8122219710443784,
+              "switch": 0.18777802895562157,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6095048074461321,
+              "failsStrictSuperiority": 0.015811384406281565,
+              "gainVsFirst": 0.00012980744613207853,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008079938316579787,
+              "lossVsBestOfTwo": 0.008079938316579787,
+              "noSwitch": 0.9841886155937184,
+              "switch": 0.015811384406281565,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008209745762711865,
+              "lossVsBestOfTwo": 0.008209745762711865,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                1,
+                2
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.6110973249110414,
+              "failsStrictSuperiority": 0.20979028593845758,
+              "gainVsFirst": 0.0017223249110413625,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.006487420851670502,
+              "lossVsBestOfTwo": 0.006487420851670502,
+              "noSwitch": 0.7902097140615424,
+              "switch": 0.20979028593845758,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                6,
+                18
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.6094816456952263,
+              "failsStrictSuperiority": 0.012990133715308974,
+              "gainVsFirst": 0.00010664569522631837,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.008103100067485547,
+              "lossVsBestOfTwo": 0.008103100067485547,
+              "noSwitch": 0.987009866284691,
+              "switch": 0.012990133715308974,
+              "tinyTail": null
+            }
+          }
+        }
+      },
+      "independentNet": "1135/1888",
+      "naiveBoundaryExcess": [
+        [
+          64,
+          4
+        ],
+        [
+          64,
+          8
+        ],
+        [
+          256,
+          2
+        ],
+        [
+          256,
+          4
+        ],
+        [
+          256,
+          8
+        ],
+        [
+          1024,
+          2
+        ],
+        [
+          1024,
+          4
+        ],
+        [
+          1024,
+          8
+        ]
+      ],
+      "noProbeNet": [
+        "361/944",
+        "583/944"
+      ],
+      "strictlyBetter": false
+    },
+    "9/160": {
+      "bestControlNet": "39/64",
+      "candidateNet": "39/64",
+      "firstNet": "39/64",
+      "grid": {
+        "1024": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0242223199985512,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9757776800014488,
+              "switch": 0.0242223199985512,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0242223199985512,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9757776800014488,
+              "switch": 0.0242223199985512,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0242223199985512,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9757776800014488,
+              "switch": 0.0242223199985512,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0242223199985512,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9757776800014488,
+              "switch": 0.0242223199985512,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                7,
+                47
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.08229605915975614,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9177039408402439,
+              "switch": 0.08229605915975614,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                14,
+                94
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.021118911308140937,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9788810886918591,
+              "switch": 0.021118911308140937,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0242223199985512,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9757776800014488,
+              "switch": 0.0242223199985512,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                6,
+                50
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.16801851633836587,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.8319814836616342,
+              "switch": 0.16801851633836587,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                24,
+                201
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.02327797760956122,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9767220223904388,
+              "switch": 0.02327797760956122,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0242223199985512,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9757776800014488,
+              "switch": 0.0242223199985512,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                6,
+                52
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.24786002786897826,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.7521399721310217,
+              "switch": 0.24786002786897826,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                43,
+                419
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.02263328698065759,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9773667130193424,
+              "switch": 0.02263328698065759,
+              "tinyTail": null
+            }
+          }
+        },
+        "16": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          }
+        },
+        "256": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.022147144245044468,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9778528557549555,
+              "switch": 0.022147144245044468,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.022147144245044468,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9778528557549555,
+              "switch": 0.022147144245044468,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.022147144245044468,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9778528557549555,
+              "switch": 0.022147144245044468,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.022147144245044468,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9778528557549555,
+              "switch": 0.022147144245044468,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                3,
+                9
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.085446948788879,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.914553051211121,
+              "switch": 0.085446948788879,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                6,
+                18
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.01891682443000356,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9810831755699965,
+              "switch": 0.01891682443000356,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.022147144245044468,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9778528557549555,
+              "switch": 0.022147144245044468,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                3,
+                10
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.14317304267570466,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.8568269573242954,
+              "switch": 0.14317304267570466,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                9,
+                43
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0242223199985512,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9757776800014488,
+              "switch": 0.0242223199985512,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.022147144245044468,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9778528557549555,
+              "switch": 0.022147144245044468,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                2,
+                11
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.2201604277845185,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.7798395722154815,
+              "switch": 0.2201604277845185,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                14,
+                94
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.021118911308140937,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9788810886918591,
+              "switch": 0.021118911308140937,
+              "tinyTail": null
+            }
+          }
+        },
+        "64": {
+          "1": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "2": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            }
+          },
+          "4": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                1,
+                1
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0938191022550721,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9061808977449279,
+              "switch": 0.0938191022550721,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                4,
+                7
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.022147144245044468,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9778528557549555,
+              "switch": 0.022147144245044468,
+              "tinyTail": null
+            }
+          },
+          "8": {
+            "eventOnce": {
+              "eventCounts": null,
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.0,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 1.0,
+              "switch": 0.0,
+              "tinyTail": null
+            },
+            "naive": {
+              "eventCounts": [
+                1,
+                2
+              ],
+              "exceedsAlpha": true,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.269962913442575,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.7300370865574249,
+              "switch": 0.269962913442575,
+              "tinyTail": null
+            },
+            "newEvents": {
+              "eventCounts": [
+                6,
+                18
+              ],
+              "exceedsAlpha": false,
+              "expectedNet": 0.609375,
+              "failsStrictSuperiority": 0.01891682443000356,
+              "gainVsFirst": 0.0,
+              "harmfulSwitch": 0.0,
+              "lossVsBestFixed": 0.0,
+              "lossVsBestOfTwo": 0.0,
+              "noSwitch": 0.9810831755699965,
+              "switch": 0.01891682443000356,
+              "tinyTail": null
+            }
+          }
+        }
+      },
+      "independentNet": "39/64",
+      "naiveBoundaryExcess": [
+        [
+          64,
+          4
+        ],
+        [
+          64,
+          8
+        ],
+        [
+          256,
+          2
+        ],
+        [
+          256,
+          4
+        ],
+        [
+          256,
+          8
+        ],
+        [
+          1024,
+          2
+        ],
+        [
+          1024,
+          4
+        ],
+        [
+          1024,
+          8
+        ]
+      ],
+      "noProbeNet": [
+        "39/80",
+        "41/80"
+      ],
+      "strictlyBetter": false
+    }
+  },
+  "candidate": "01/1",
+  "first": "0/1",
+  "independent": "0/01",
+  "strictInterval": [
+    "7/1888",
+    "9/160"
+  ],
+  "tinyTailThreshold": "1/1000000000000"
+}
