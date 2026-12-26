@@ -97,3 +97,9 @@ def report() -> dict:
             ),
         ],
     }
+
+
+if __name__ == "__main__":
+    import json
+
+    print(json.dumps(report(), sort_keys=True))
