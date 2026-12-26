@@ -6,6 +6,7 @@ from pathlib import Path
 
 import rtm_repair_memodaydory_scantling as fit
 import torch
+from rtm_repair_memodaydory_camber import SEEDS
 from rtm_repair_memodaydory_scantling import cache, cw, ff, j, law, sp, ts
 
 MAIN = "compact"
@@ -160,10 +161,12 @@ def revisions(net, c, seed, v, history, e, after):
                 else:
                     delta = x[~scope]
                     other = a[k][~scope]
-                    if k in ("hidden", "score"):
-                        gap = max(gap, float((delta - other).abs().max()))
+                    if k in ("write", "hidden", "score"):
+                        error = float((delta - other).abs().max())
+                        require(error <= 1e-9, f"Unrelated {k} unstable")
+                        gap = max(gap, error)
                     else:
-                        require(torch.equal(delta, other), "Unrelated row changed")
+                        require(torch.equal(delta, other), f"Unrelated {k} changed")
             changed = (a["tab"] != start["tab"]).any(-1)
             require(torch.equal(changed, scope) and gap <= 1e-9, "Change scope")
             require(
@@ -293,7 +296,7 @@ def trial(seed, c):
 @torch.no_grad()
 def report(path):
     packed = json.loads(Path(path).read_bytes())
-    trials = {i: trial(i, fit.load(packed[str(i)])) for i in fit.SEEDS[:-1]}
+    trials = {i: trial(i, fit.load(packed[str(i)])) for i in SEEDS}
     failed = {
         k
         for panels in trials.values()

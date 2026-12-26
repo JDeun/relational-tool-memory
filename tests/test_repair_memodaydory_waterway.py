@@ -54,3 +54,14 @@ class WaterwayTests(unittest.TestCase):
         moves, error = w.revisions(net, c, 22458, v, h, e, out)
         self.assertEqual(moves[:2], [32, 16])
         self.assertLess(max(gap, error), 1e-9)
+
+    def test_write_batch_width(self):
+        torch.set_num_threads(1)
+        g = torch.Generator().manual_seed(7777)
+        x = torch.randn(208, 8, generator=g, dtype=torch.float64)
+        c = 0.32 * torch.randn(49, generator=g, dtype=x.dtype)
+        a = w.sp.slot(x, c)
+        for cut in [176, 192, 208]:
+            torch.testing.assert_close(
+                a[:cut], w.sp.slot(x[:cut], c), rtol=0, atol=1e-9
+            )
