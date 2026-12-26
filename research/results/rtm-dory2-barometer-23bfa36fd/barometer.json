@@ -1,0 +1,1734 @@
+{
+  "all_depths_witness": {
+    "any_string_probability": "q**ones * (1-q)**zeros",
+    "iid_p_one": "3/8",
+    "joint_law_depth_2": [
+      "25/64",
+      "15/64",
+      "15/64",
+      "9/64"
+    ],
+    "transition_rows_equal_initial": true,
+    "worlds": [
+      {
+        "a": "1/4",
+        "c": "0",
+        "h": "1/4",
+        "r": "1"
+      },
+      {
+        "a": "3/8",
+        "c": "0",
+        "h": "0",
+        "r": "1"
+      }
+    ]
+  },
+  "grid": {
+    "a": [
+      "1/8",
+      "1/4",
+      "3/8"
+    ],
+    "c": [
+      "0",
+      "1/2",
+      "1"
+    ],
+    "h": [
+      "0",
+      "1/4",
+      "1/2",
+      "3/4",
+      "1"
+    ],
+    "r": [
+      "0",
+      "1/2",
+      "1"
+    ]
+  },
+  "law_order": "lexicographic binary strings of the given depth",
+  "rows": [
+    {
+      "depth": 1,
+      "fixed": [
+        {
+          "ah_conflict_classes": 3,
+          "c": "0",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "1/2",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "0",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "1/2",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "0",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "1",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "1/2",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "1",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "1",
+          "worlds": 15
+        }
+      ],
+      "varying": {
+        "ah_conflict_classes": 3,
+        "conflicts": [
+          {
+            "ah": [
+              [
+                "1/8",
+                "1/2"
+              ],
+              [
+                "1/4",
+                "1/2"
+              ],
+              [
+                "3/8",
+                "1/2"
+              ]
+            ],
+            "distinct_h": 1,
+            "law": [
+              "1/2",
+              "1/2"
+            ],
+            "worlds": 27
+          },
+          {
+            "ah": [
+              [
+                "1/4",
+                "1/4"
+              ],
+              [
+                "3/8",
+                "0"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "5/8",
+              "3/8"
+            ],
+            "worlds": 18
+          },
+          {
+            "ah": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "3/8",
+                "1"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "3/8",
+              "5/8"
+            ],
+            "worlds": 18
+          }
+        ],
+        "h_conflict_classes": 2,
+        "h_conflict_world_pairs": 162,
+        "law_classes": 11,
+        "worlds": 135
+      }
+    },
+    {
+      "depth": 2,
+      "fixed": [
+        {
+          "ah_conflict_classes": 0,
+          "c": "0",
+          "conflicts": [],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 15,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 0,
+          "c": "1/2",
+          "conflicts": [],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 15,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "0",
+                "0",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "0",
+                "0",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "0",
+                "0",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 0,
+          "c": "0",
+          "conflicts": [],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 15,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 0,
+          "c": "1/2",
+          "conflicts": [],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 15,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 1,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "3/8",
+                "1/8",
+                "1/8",
+                "3/8"
+              ],
+              "worlds": 3
+            }
+          ],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 13,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "0",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/4",
+                "1/4",
+                "1/4",
+                "1/4"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "25/64",
+                "15/64",
+                "15/64",
+                "9/64"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "9/64",
+                "15/64",
+                "15/64",
+                "25/64"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "1",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 1,
+          "c": "1/2",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/4",
+                "1/4",
+                "1/4",
+                "1/4"
+              ],
+              "worlds": 3
+            }
+          ],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 13,
+          "r": "1",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 1,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/4",
+                "1/4",
+                "1/4",
+                "1/4"
+              ],
+              "worlds": 3
+            }
+          ],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 13,
+          "r": "1",
+          "worlds": 15
+        }
+      ],
+      "varying": {
+        "ah_conflict_classes": 7,
+        "conflicts": [
+          {
+            "ah": [
+              [
+                "1/4",
+                "1/4"
+              ],
+              [
+                "3/8",
+                "0"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "25/64",
+              "15/64",
+              "15/64",
+              "9/64"
+            ],
+            "worlds": 4
+          },
+          {
+            "ah": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "3/8",
+                "1"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "9/64",
+              "15/64",
+              "15/64",
+              "25/64"
+            ],
+            "worlds": 4
+          },
+          {
+            "ah": [
+              [
+                "1/8",
+                "1/2"
+              ],
+              [
+                "1/4",
+                "1/2"
+              ],
+              [
+                "3/8",
+                "1/2"
+              ]
+            ],
+            "distinct_h": 1,
+            "law": [
+              "1/2",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "worlds": 3
+          },
+          {
+            "ah": [
+              [
+                "1/4",
+                "1/4"
+              ],
+              [
+                "3/8",
+                "0"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "5/8",
+              "0",
+              "0",
+              "3/8"
+            ],
+            "worlds": 4
+          },
+          {
+            "ah": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "3/8",
+                "1"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "3/8",
+              "0",
+              "0",
+              "5/8"
+            ],
+            "worlds": 4
+          },
+          {
+            "ah": [
+              [
+                "1/8",
+                "1/2"
+              ],
+              [
+                "1/4",
+                "1/2"
+              ],
+              [
+                "3/8",
+                "1/2"
+              ]
+            ],
+            "distinct_h": 1,
+            "law": [
+              "3/8",
+              "1/8",
+              "1/8",
+              "3/8"
+            ],
+            "worlds": 3
+          },
+          {
+            "ah": [
+              [
+                "1/8",
+                "1/2"
+              ],
+              [
+                "1/4",
+                "1/2"
+              ],
+              [
+                "3/8",
+                "1/2"
+              ]
+            ],
+            "distinct_h": 1,
+            "law": [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ],
+            "worlds": 9
+          }
+        ],
+        "h_conflict_classes": 4,
+        "h_conflict_world_pairs": 12,
+        "law_classes": 77,
+        "worlds": 135
+      }
+    },
+    {
+      "depth": 3,
+      "fixed": [
+        {
+          "ah_conflict_classes": 0,
+          "c": "0",
+          "conflicts": [],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 15,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 0,
+          "c": "1/2",
+          "conflicts": [],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 15,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/2",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "1/2"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "5/8",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "3/8"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "3/8",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "5/8"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "0",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 0,
+          "c": "0",
+          "conflicts": [],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 15,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 0,
+          "c": "1/2",
+          "conflicts": [],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 15,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 1,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "9/32",
+                "3/32",
+                "1/32",
+                "3/32",
+                "3/32",
+                "1/32",
+                "3/32",
+                "9/32"
+              ],
+              "worlds": 3
+            }
+          ],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 13,
+          "r": "1/2",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 3,
+          "c": "0",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8"
+              ],
+              "worlds": 3
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "1/4"
+                ],
+                [
+                  "3/8",
+                  "0"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "125/512",
+                "75/512",
+                "75/512",
+                "45/512",
+                "75/512",
+                "45/512",
+                "45/512",
+                "27/512"
+              ],
+              "worlds": 2
+            },
+            {
+              "ah": [
+                [
+                  "1/4",
+                  "3/4"
+                ],
+                [
+                  "3/8",
+                  "1"
+                ]
+              ],
+              "distinct_h": 2,
+              "law": [
+                "27/512",
+                "45/512",
+                "45/512",
+                "75/512",
+                "45/512",
+                "75/512",
+                "75/512",
+                "125/512"
+              ],
+              "worlds": 2
+            }
+          ],
+          "h_conflict_classes": 2,
+          "h_conflict_world_pairs": 2,
+          "law_classes": 11,
+          "r": "1",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 1,
+          "c": "1/2",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8"
+              ],
+              "worlds": 3
+            }
+          ],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 13,
+          "r": "1",
+          "worlds": 15
+        },
+        {
+          "ah_conflict_classes": 1,
+          "c": "1",
+          "conflicts": [
+            {
+              "ah": [
+                [
+                  "1/8",
+                  "1/2"
+                ],
+                [
+                  "1/4",
+                  "1/2"
+                ],
+                [
+                  "3/8",
+                  "1/2"
+                ]
+              ],
+              "distinct_h": 1,
+              "law": [
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8"
+              ],
+              "worlds": 3
+            }
+          ],
+          "h_conflict_classes": 0,
+          "h_conflict_world_pairs": 0,
+          "law_classes": 13,
+          "r": "1",
+          "worlds": 15
+        }
+      ],
+      "varying": {
+        "ah_conflict_classes": 7,
+        "conflicts": [
+          {
+            "ah": [
+              [
+                "1/4",
+                "1/4"
+              ],
+              [
+                "3/8",
+                "0"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "125/512",
+              "75/512",
+              "75/512",
+              "45/512",
+              "75/512",
+              "45/512",
+              "45/512",
+              "27/512"
+            ],
+            "worlds": 4
+          },
+          {
+            "ah": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "3/8",
+                "1"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "27/512",
+              "45/512",
+              "45/512",
+              "75/512",
+              "45/512",
+              "75/512",
+              "75/512",
+              "125/512"
+            ],
+            "worlds": 4
+          },
+          {
+            "ah": [
+              [
+                "1/8",
+                "1/2"
+              ],
+              [
+                "1/4",
+                "1/2"
+              ],
+              [
+                "3/8",
+                "1/2"
+              ]
+            ],
+            "distinct_h": 1,
+            "law": [
+              "1/2",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1/2"
+            ],
+            "worlds": 3
+          },
+          {
+            "ah": [
+              [
+                "1/4",
+                "1/4"
+              ],
+              [
+                "3/8",
+                "0"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "5/8",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "3/8"
+            ],
+            "worlds": 4
+          },
+          {
+            "ah": [
+              [
+                "1/4",
+                "3/4"
+              ],
+              [
+                "3/8",
+                "1"
+              ]
+            ],
+            "distinct_h": 2,
+            "law": [
+              "3/8",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "5/8"
+            ],
+            "worlds": 4
+          },
+          {
+            "ah": [
+              [
+                "1/8",
+                "1/2"
+              ],
+              [
+                "1/4",
+                "1/2"
+              ],
+              [
+                "3/8",
+                "1/2"
+              ]
+            ],
+            "distinct_h": 1,
+            "law": [
+              "9/32",
+              "3/32",
+              "1/32",
+              "3/32",
+              "3/32",
+              "1/32",
+              "3/32",
+              "9/32"
+            ],
+            "worlds": 3
+          },
+          {
+            "ah": [
+              [
+                "1/8",
+                "1/2"
+              ],
+              [
+                "1/4",
+                "1/2"
+              ],
+              [
+                "3/8",
+                "1/2"
+              ]
+            ],
+            "distinct_h": 1,
+            "law": [
+              "1/8",
+              "1/8",
+              "1/8",
+              "1/8",
+              "1/8",
+              "1/8",
+              "1/8",
+              "1/8"
+            ],
+            "worlds": 9
+          }
+        ],
+        "h_conflict_classes": 4,
+        "h_conflict_world_pairs": 12,
+        "law_classes": 77,
+        "worlds": 135
+      }
+    }
+  ],
+  "study": "BAROMETER"
+}
