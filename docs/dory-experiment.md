@@ -13731,3 +13731,28 @@ BEACON에서 확인 비용을 반영한 효용이 올라가도 정답률이 떨�
 #### 후속 검산 등록 · 격자 사이의 경계
 
 95%가 최소 필요 정확도인지 판단하려면 격자 밖도 확인해야 한다. 과거 16묶음에서 불일치 수별 독립 구조 확률을 $p$라 하면 단서를 반영한 두 방향 중 큰 쪽은 $1/2+(r-1/2)|2p-1|$이다. 이 값이 $11/12$가 될 때마다 취소 대상이 바뀐다. 경계 사이에서는 두 환경에서 정답 변화와 확인 절감이 각각 $r$에 관한 일차식이다. 이들 식이 동시에 양수인 구간과 끝점 포함 여부를 유리수로 구하고 경계와 구간 내부에서 기존 이항 계산으로 검증한다. VANE에서 결과를 본 뒤 추가한 분석이다.
+
+#### 연속 구간의 검산 결과
+
+과거 16묶음에서 [정확한 하한과 끝점](../research/results/rtm-dory2-vane-f1ea032ee/interval.json)을 구했다. 두 환경 모두 정답률이 높고 확인 비율이 낮은 구간은 하나였다. 단서의 대칭 정확도가 **약 92.81235%인 하한을 엄격히 넘어야** 하며 100%도 포함한다. 하한에서는 한 환경의 정답 이득이 0이다. [검산기](../research/evaluations/rtm_repair_memodaydory_vane_interval.py)는 양 끝을 포함한 16개 분할점에서 취소 대상이 바뀌는 경우를 계산하고 구간별 정답·확인 변화의 부호를 판정했다. 분할점과 중간점, 최종 구간의 양 끝과 중간을 별도 이항식으로 대조했다. 관측 잡음, 과거 길이, 신호 비율과 정책이 달라지면 경계도 달라진다. 실제 모델의 정확도 목표나 모든 환경에 적용할 기준으로 사용해서는 안 된다.
+
+#### 재현과 다음 실험
+
+- 장치 단계는 등록 `5402e28f7`, 구현 `4a0e775c0`, 난수 `ed8c42c9e`, 과거와 문장 `1464c69ef`, 훈련 호출 `0d7a0caeb`, 감독 `e991da5ce`, Dory 판독 `6e824ec65`, 확인 선택 `e66c1ab84`, 응답 전 조건부 검산 `a80c30b44`, 확인 응답 `bba73a60b`, 예측 `cf4ac1113`, 정답 `33af003ef`, 복원 `44687aae8`, 재채점 `189ce8d35` 순이다. Git 보관본에서 검사한 12개 파일에 원본 18개의 SHA256을 기록했다. GB10에서 해시 일치와 확인 선택·예측 재현 및 장치 내 두 번의 채점 일치를 검증했다. `jetty_check.py`는 장치 안에 만든 검사 전용 사본에서만 사용했다.
+- 공개 검산은 `research/evaluations/rtm_repair_memodaydory_` 뒤에 아래 파일명을 붙여 실행한다. 동결한 구현의 독립 보관본에서 JETTY 42건, BUOY·BEACON·VANE 13건을 검증했다. 무작위 정답이나 새 도구의 이력 없이 가능한 절차다.
+
+```sh
+p=research/evaluations/rtm_repair_memodaydory
+python3 -S ${p}_jetty_digest.py research/results/rtm-dory2-jetty-5402e28f7
+python3 ${p}_jetty_risk.py verify
+python3 -S ${p}_jetty_risk.py reliability | cmp - research/results/rtm-dory2-buoy-79a78a6e2/reliability.json
+python3 -S ${p}_buoy.py | cmp - research/results/rtm-dory2-buoy-79a78a6e2/summary.json
+python3 -S ${p}_beacon.py | cmp - research/results/rtm-dory2-buoy-79a78a6e2/beacon.json
+python3 -S ${p}_vane.py | cmp - research/results/rtm-dory2-vane-f1ea032ee/summary.json
+python3 -S ${p}_vane_bound.py
+python3 -S ${p}_vane_interval.py | cmp - research/results/rtm-dory2-vane-f1ea032ee/interval.json
+```
+
+다음에는 **현재의 지시가 과거 관계의 적용 조건을 충족하는지 지시문 안에서 판별할 수 있는가**부터 본다. 과거가 여전히 유효하다는 표시를 정답처럼 주지 않는다. 미학습 도구에서 변화의 단서와 무관한 문구를 교차하고, 각 도구에서 정정·부정과 앞·뒤 절의 위치를 독립적으로 바꾼다. 관측으로 단서의 신뢰도를 학습해 부정확하면 이력을 초기화하고 신뢰할 만한 경우에만 추가 확인을 취소한다. 확인을 생략해서 놓친 정답과 오히려 회복한 정답을 따로 계산한다.
+
+위치 탐색에서는 7번 끝에서 단일 값만 바꾼 뒤 같은 두 곳을 읽는 계열을 종료한다. 5번 이전의 내부 관계가 **다음 토큰의 경로와 이후 층의 계산량**을 바꾸도록, 관례의 영향을 받는 토큰과 그렇지 않은 토큰에 서로 다른 계산을 배정하는 후보를 검토한다. 새 검증 자료 전에 훈련이나 독립 합성으로 직접 계산도 같은 토큰을 선택하고 같은 함수를 정확히 축약할 수 있는지 먼저 확인한다. 가능하면 같은 정확도일 구조를 채택 시험에서 일찍 탈락시킨다. 동등한 선택·축약·조기 종료 권한과 원래 네 가지 지표 기준을 고수한다. 지난 검증으로 재조정하지 않고 독립 시험은 계속 잠가 둔다.
