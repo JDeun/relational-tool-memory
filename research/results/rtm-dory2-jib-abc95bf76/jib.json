@@ -1,0 +1,626 @@
+{
+  "byCalibrationSize": {
+    "128": {
+      "byCopyRate": {
+        "0": {
+          "firstRejectedK": 60,
+          "point": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.703725684894,
+            "changeOther": 0.0488372274313,
+            "corrected": 0.211898592129,
+            "lost": 0.000660749668114,
+            "meanNet": 0.211237842461,
+            "meanWithinBudget": true,
+            "revised": 0.851862842461,
+            "underestimate": 0.0
+          },
+          "precedingTail": 0.0599328669573,
+          "tail": 0.0415015192894,
+          "upper": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.699698475474,
+            "changeOther": 0.0474400323265,
+            "corrected": 0.209864440432,
+            "lost": 0.000640202681277,
+            "meanNet": 0.209224237751,
+            "meanWithinBudget": true,
+            "revised": 0.849849237751,
+            "underestimate": 0.0
+          }
+        },
+        "1": {
+          "firstRejectedK": 1,
+          "point": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.49,
+            "changeOther": 0.05,
+            "corrected": 0.1575,
+            "lost": 0.0025,
+            "meanNet": 0.155,
+            "meanWithinBudget": true,
+            "revised": 0.795625,
+            "underestimate": 0.0
+          },
+          "precedingTail": 1.0,
+          "tail": 0.0,
+          "upper": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.49,
+            "changeOther": 0.05,
+            "corrected": 0.1575,
+            "lost": 0.0025,
+            "meanNet": 0.155,
+            "meanWithinBudget": true,
+            "revised": 0.795625,
+            "underestimate": 0.0
+          }
+        },
+        "1/2": {
+          "firstRejectedK": 33,
+          "point": {
+            "breach": 0.0745930038059,
+            "calls": 0.25,
+            "change11": 0.687965715299,
+            "changeOther": 0.0496677595064,
+            "corrected": 0.207178756718,
+            "lost": 0.00206349173607,
+            "meanNet": 0.205115264982,
+            "meanWithinBudget": true,
+            "revised": 0.845740264982,
+            "underestimate": 0.0745930038059
+          },
+          "precedingTail": 0.0745930038059,
+          "tail": 0.0492592581947,
+          "upper": {
+            "breach": 0.0492592581947,
+            "calls": 0.25,
+            "change11": 0.687280545445,
+            "changeOther": 0.0494300045289,
+            "corrected": 0.206832644115,
+            "lost": 0.00205999564253,
+            "meanNet": 0.204772648473,
+            "meanWithinBudget": true,
+            "revised": 0.845397648473,
+            "underestimate": 0.0492592581947
+          }
+        },
+        "1/4": {
+          "firstRejectedK": 47,
+          "point": {
+            "breach": 0.119059561023,
+            "calls": 0.25,
+            "change11": 0.698808658081,
+            "changeOther": 0.0490859789595,
+            "corrected": 0.210148546639,
+            "lost": 0.00136810210098,
+            "meanNet": 0.208780444538,
+            "meanWithinBudget": true,
+            "revised": 0.849405444538,
+            "underestimate": 0.119059561023
+          },
+          "precedingTail": 0.0598689214419,
+          "tail": 0.0406744991707,
+          "upper": {
+            "breach": 0.0406744991707,
+            "calls": 0.25,
+            "change11": 0.695357138052,
+            "changeOther": 0.0478885128268,
+            "corrected": 0.208405176828,
+            "lost": 0.00135049230491,
+            "meanNet": 0.207054684523,
+            "meanWithinBudget": true,
+            "revised": 0.847679684523,
+            "underestimate": 0.0406744991707
+          }
+        },
+        "3/4": {
+          "firstRejectedK": 19,
+          "point": {
+            "breach": 0.0420972829873,
+            "calls": 0.25,
+            "change11": 0.597415875983,
+            "changeOther": 0.0505919953513,
+            "corrected": 0.184855626629,
+            "lost": 0.00244233888024,
+            "meanNet": 0.182413287749,
+            "meanWithinBudget": false,
+            "revised": 0.823038287749,
+            "underestimate": 0.0420972829873
+          },
+          "precedingTail": 0.0721428063882,
+          "tail": 0.0420972829873,
+          "upper": {
+            "breach": 0.0420972829873,
+            "calls": 0.25,
+            "change11": 0.600341913688,
+            "changeOther": 0.0505919937548,
+            "corrected": 0.185576130672,
+            "lost": 0.00245334306594,
+            "meanNet": 0.183122787606,
+            "meanWithinBudget": false,
+            "revised": 0.823747787606,
+            "underestimate": 0.0420972829873
+          }
+        }
+      },
+      "calibrationReads": 256
+    },
+    "32": {
+      "byCopyRate": {
+        "0": {
+          "firstRejectedK": 18,
+          "point": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.698689981369,
+            "changeOther": 0.0471254661961,
+            "corrected": 0.209381007892,
+            "lost": 0.000635587096883,
+            "meanNet": 0.208745420796,
+            "meanWithinBudget": true,
+            "revised": 0.849370420796,
+            "underestimate": 0.0
+          },
+          "precedingTail": 0.0733909134159,
+          "tail": 0.0355689129921,
+          "upper": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.671502950062,
+            "changeOther": 0.0380820756312,
+            "corrected": 0.195934583814,
+            "lost": 0.000502710425278,
+            "meanNet": 0.195431873388,
+            "meanWithinBudget": true,
+            "revised": 0.836056873388,
+            "underestimate": 0.0
+          }
+        },
+        "1": {
+          "firstRejectedK": 1,
+          "point": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.49,
+            "changeOther": 0.05,
+            "corrected": 0.1575,
+            "lost": 0.0025,
+            "meanNet": 0.155,
+            "meanWithinBudget": true,
+            "revised": 0.795625,
+            "underestimate": 0.0
+          },
+          "precedingTail": 1.0,
+          "tail": 0.0,
+          "upper": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.49,
+            "changeOther": 0.05,
+            "corrected": 0.1575,
+            "lost": 0.0025,
+            "meanNet": 0.155,
+            "meanWithinBudget": true,
+            "revised": 0.795625,
+            "underestimate": 0.0
+          }
+        },
+        "1/2": {
+          "firstRejectedK": 11,
+          "point": {
+            "breach": 0.275799808826,
+            "calls": 0.25,
+            "change11": 0.672088453972,
+            "changeOther": 0.0496153553496,
+            "corrected": 0.203209389346,
+            "lost": 0.00202424065874,
+            "meanNet": 0.201185148688,
+            "meanWithinBudget": true,
+            "revised": 0.841810148688,
+            "underestimate": 0.275799808826
+          },
+          "precedingTail": 0.0777861635634,
+          "tail": 0.0345679283202,
+          "upper": {
+            "breach": 0.0345679283202,
+            "calls": 0.25,
+            "change11": 0.618603536432,
+            "changeOther": 0.0421747801162,
+            "corrected": 0.184445543805,
+            "lost": 0.00183642538991,
+            "meanNet": 0.182609118415,
+            "meanWithinBudget": true,
+            "revised": 0.823234118415,
+            "underestimate": 0.0345679283202
+          }
+        },
+        "1/4": {
+          "firstRejectedK": 15,
+          "point": {
+            "breach": 0.320162408474,
+            "calls": 0.25,
+            "change11": 0.69489827539,
+            "changeOther": 0.0485300840075,
+            "corrected": 0.208764881043,
+            "lost": 0.00135725081014,
+            "meanNet": 0.207407630233,
+            "meanWithinBudget": true,
+            "revised": 0.848032630233,
+            "underestimate": 0.320162408474
+          },
+          "precedingTail": 0.0570306478359,
+          "tail": 0.0260072028748,
+          "upper": {
+            "breach": 0.0260072028748,
+            "calls": 0.25,
+            "change11": 0.65588967312,
+            "changeOther": 0.0386635584563,
+            "corrected": 0.19177018853,
+            "lost": 0.00119989859229,
+            "meanNet": 0.190570289938,
+            "meanWithinBudget": true,
+            "revised": 0.831195289938,
+            "underestimate": 0.0260072028748
+          }
+        },
+        "3/4": {
+          "firstRejectedK": 7,
+          "point": {
+            "breach": 0.196547888978,
+            "calls": 0.25,
+            "change11": 0.604567739643,
+            "changeOther": 0.0528113569355,
+            "corrected": 0.188272637121,
+            "lost": 0.00247781549123,
+            "meanNet": 0.18579482163,
+            "meanWithinBudget": false,
+            "revised": 0.82641982163,
+            "underestimate": 0.196547888978
+          },
+          "precedingTail": 0.0855565683147,
+          "tail": 0.0316520737921,
+          "upper": {
+            "breach": 0.0316520737921,
+            "calls": 0.25,
+            "change11": 0.595120167997,
+            "changeOther": 0.0504457530386,
+            "corrected": 0.184181216926,
+            "lost": 0.00243313985168,
+            "meanNet": 0.181748077075,
+            "meanWithinBudget": false,
+            "revised": 0.822373077075,
+            "underestimate": 0.0316520737921
+          }
+        }
+      },
+      "calibrationReads": 64
+    },
+    "8": {
+      "byCopyRate": {
+        "0": {
+          "firstRejectedK": 6,
+          "point": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.675252228156,
+            "changeOther": 0.0436752858129,
+            "corrected": 0.2009832954,
+            "lost": 0.000586225998606,
+            "meanNet": 0.200397069402,
+            "meanWithinBudget": true,
+            "revised": 0.841022069402,
+            "underestimate": 0.0
+          },
+          "precedingTail": 0.158060146227,
+          "tail": 0.0436952067833,
+          "upper": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.588080806719,
+            "changeOther": 0.0209451646401,
+            "corrected": 0.162474905936,
+            "lost": 0.000254169224017,
+            "meanNet": 0.162220736712,
+            "meanWithinBudget": true,
+            "revised": 0.802845736712,
+            "underestimate": 0.0
+          }
+        },
+        "1": {
+          "firstRejectedK": 1,
+          "point": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.49,
+            "changeOther": 0.05,
+            "corrected": 0.1575,
+            "lost": 0.0025,
+            "meanNet": 0.155,
+            "meanWithinBudget": true,
+            "revised": 0.795625,
+            "underestimate": 0.0
+          },
+          "precedingTail": 1.0,
+          "tail": 0.0,
+          "upper": {
+            "breach": 0.0,
+            "calls": 0.25,
+            "change11": 0.49,
+            "changeOther": 0.05,
+            "corrected": 0.1575,
+            "lost": 0.0025,
+            "meanNet": 0.155,
+            "meanWithinBudget": true,
+            "revised": 0.795625,
+            "underestimate": 0.0
+          }
+        },
+        "1/2": {
+          "firstRejectedK": 5,
+          "point": {
+            "breach": 0.481390994713,
+            "calls": 0.25,
+            "change11": 0.629068657671,
+            "changeOther": 0.0504704602287,
+            "corrected": 0.193194489777,
+            "lost": 0.0019255198128,
+            "meanNet": 0.191268969964,
+            "meanWithinBudget": false,
+            "revised": 0.831893969964,
+            "underestimate": 0.481390994713
+          },
+          "precedingTail": 0.0516552769423,
+          "tail": 0.00926828210917,
+          "upper": {
+            "breach": 0.00926828210917,
+            "calls": 0.25,
+            "change11": 0.573707865794,
+            "changeOther": 0.0409652864244,
+            "corrected": 0.172433617294,
+            "lost": 0.00171731397317,
+            "meanNet": 0.170716303321,
+            "meanWithinBudget": true,
+            "revised": 0.811341303321,
+            "underestimate": 0.00926828210917
+          }
+        },
+        "1/4": {
+          "firstRejectedK": 6,
+          "point": {
+            "breach": 0.428466979466,
+            "calls": 0.25,
+            "change11": 0.659882057194,
+            "changeOther": 0.0470012711507,
+            "corrected": 0.198922192946,
+            "lost": 0.00129927471529,
+            "meanNet": 0.197622918231,
+            "meanWithinBudget": true,
+            "revised": 0.838247918231,
+            "underestimate": 0.428466979466
+          },
+          "precedingTail": 0.0521382809639,
+          "tail": 0.00982040694171,
+          "upper": {
+            "breach": 0.00982040694171,
+            "calls": 0.25,
+            "change11": 0.581783348898,
+            "changeOther": 0.0300781627131,
+            "corrected": 0.166988052321,
+            "lost": 0.00101640693818,
+            "meanNet": 0.165971645383,
+            "meanWithinBudget": true,
+            "revised": 0.806596645383,
+            "underestimate": 0.00982040694171
+          }
+        },
+        "3/4": {
+          "firstRejectedK": 3,
+          "point": {
+            "breach": 0.17922757927,
+            "calls": 0.25,
+            "change11": 0.577177118004,
+            "changeOther": 0.0534438901921,
+            "corrected": 0.181999946468,
+            "lost": 0.00237725067675,
+            "meanNet": 0.179622695792,
+            "meanWithinBudget": false,
+            "revised": 0.820247695792,
+            "underestimate": 0.17922757927
+          },
+          "precedingTail": 0.17922757927,
+          "tail": 0.0355725144584,
+          "upper": {
+            "breach": 0.0355725144584,
+            "calls": 0.25,
+            "change11": 0.554967766478,
+            "changeOther": 0.0505020728291,
+            "corrected": 0.174336143114,
+            "lost": 0.0022823531273,
+            "meanNet": 0.172053789987,
+            "meanWithinBudget": false,
+            "revised": 0.812678789987,
+            "underestimate": 0.0355725144584
+          }
+        }
+      },
+      "calibrationReads": 16
+    }
+  },
+  "pointCounterexample": true,
+  "reference": {
+    "0": {
+      "disagreement": 0.3896484375,
+      "fixed": {
+        "calls": 0.25,
+        "change11": 0.504411764706,
+        "changeOther": 0.05,
+        "corrected": 0.162904411765,
+        "initial": 0.640625,
+        "lost": 0.000698529411765,
+        "revised": 0.802830882353,
+        "withinBudget": true
+      },
+      "known": {
+        "calls": 0.25,
+        "change11": 0.707077205882,
+        "changeOther": 0.05,
+        "corrected": 0.213591452206,
+        "initial": 0.640625,
+        "lost": 0.000677849264706,
+        "revised": 0.853538602941,
+        "withinBudget": true
+      }
+    },
+    "1": {
+      "disagreement": 0,
+      "fixed": {
+        "calls": 0.25,
+        "change11": 0.49,
+        "changeOther": 0.05,
+        "corrected": 0.1575,
+        "initial": 0.640625,
+        "lost": 0.0025,
+        "revised": 0.795625,
+        "withinBudget": true
+      },
+      "known": {
+        "calls": 0.25,
+        "change11": 0.49,
+        "changeOther": 0.05,
+        "corrected": 0.1575,
+        "initial": 0.640625,
+        "lost": 0.0025,
+        "revised": 0.795625,
+        "withinBudget": true
+      }
+    },
+    "1/2": {
+      "disagreement": 0.19482421875,
+      "fixed": {
+        "calls": 0.25,
+        "change11": 0.497205882353,
+        "changeOther": 0.05,
+        "corrected": 0.160202205882,
+        "initial": 0.640625,
+        "lost": 0.00159926470588,
+        "revised": 0.799227941176,
+        "withinBudget": true
+      },
+      "known": {
+        "calls": 0.25,
+        "change11": 0.695818014706,
+        "changeOther": 0.05,
+        "corrected": 0.209369255515,
+        "initial": 0.640625,
+        "lost": 0.00208524816176,
+        "revised": 0.847909007353,
+        "withinBudget": true
+      }
+    },
+    "1/4": {
+      "disagreement": 0.292236328125,
+      "fixed": {
+        "calls": 0.25,
+        "change11": 0.500808823529,
+        "changeOther": 0.05,
+        "corrected": 0.161553308824,
+        "initial": 0.640625,
+        "lost": 0.00114889705882,
+        "revised": 0.801029411765,
+        "withinBudget": true
+      },
+      "known": {
+        "calls": 0.25,
+        "change11": 0.701447610294,
+        "changeOther": 0.05,
+        "corrected": 0.21148035386,
+        "initial": 0.640625,
+        "lost": 0.00138154871324,
+        "revised": 0.850723805147,
+        "withinBudget": true
+      }
+    },
+    "3/4": {
+      "disagreement": 0.097412109375,
+      "fixed": {
+        "calls": 0.25,
+        "change11": 0.493602941176,
+        "changeOther": 0.05,
+        "corrected": 0.158851102941,
+        "initial": 0.640625,
+        "lost": 0.00204963235294,
+        "revised": 0.797426470588,
+        "withinBudget": true
+      },
+      "known": {
+        "calls": 0.25,
+        "change11": 0.594612286002,
+        "changeOther": 0.05,
+        "corrected": 0.183723564955,
+        "initial": 0.640625,
+        "lost": 0.00242950654582,
+        "revised": 0.821919058409,
+        "withinBudget": true
+      }
+    }
+  },
+  "singleRead": {
+    "calls": 0.0,
+    "change11": 0.49,
+    "changeOther": 0.05,
+    "corrected": 0.1575,
+    "initial": 0.640625,
+    "lost": 0.0025,
+    "revised": 0.795625,
+    "withinBudget": true
+  },
+  "units": "Probabilities, 12 significant digits for display. Exact fractions for decisions. Calls are extra reads per new case.",
+  "upperCertifiedOnGrid": true,
+  "worst": {
+    "point": {
+      "breach": {
+        "cases": [
+          [
+            8,
+            "1/2"
+          ]
+        ],
+        "maximum": 0.481390994713
+      },
+      "changeOther": {
+        "cases": [
+          [
+            8,
+            "3/4"
+          ]
+        ],
+        "maximum": 0.0534438901921
+      }
+    },
+    "upper": {
+      "breach": {
+        "cases": [
+          [
+            128,
+            "1/2"
+          ]
+        ],
+        "maximum": 0.0492592581947
+      },
+      "changeOther": {
+        "cases": [
+          [
+            128,
+            "3/4"
+          ]
+        ],
+        "maximum": 0.0505919937548
+      }
+    }
+  }
+}
