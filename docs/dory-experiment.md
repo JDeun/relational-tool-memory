@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [방해 토큰과 학습한 기억](#방해-토큰-뒤에-남은-관계와-원래-계산의-보존) | 0번에 학습한 갱신을 유지하고 변화 속도를 추정했다. 1/8 고정 대비 7,690 → 8,064개를 맞혔다. 같은 증거의 직접식과 동점이고 같은 환경의 과거 보고를 묶음당 192건 더 읽었다. |
 | [장치 변화와 지연된 기억](#장치가-달라졌을-때-무엇을-확인하고-어디에-기억할까) | 새 기준 장치에서 점검을 고르면 기대 적중률이 75.00%에서 86.48%로 올랐다. 같은 점검을 쓴 직접식과 동점이었다. 방해열 12토큰 뒤에는 선형 판독이 512쌍 중 양쪽을 모두 맞힌 쌍이 없었다. |
 | [관계에 따른 위치 선택과 확률 추출](#관계가-필요한-순간과-확률-추출-뒤의-정정) | 맥의 새 망 24개에서 채널 순서를 바꿔 두 번 읽으면 다수결과 같았다. 대칭이 깨진 합성 환경 45개 중 22개에서는 다수결이 손해였다. 정정 후 원래 경로 전체를 다시 읽지 않아도 됐지만 직접 계산도 같았다. |
 | [복사된 관측과 생성 복원](#복사한-응답과-정정-뒤-달라지는-토큰) | 맥 합성에서 재측정이 드물면 유료 확인을 포기하는 편이 유리했다. 정정 뒤 21,504개 토큰 중 5,585개를 재생성해 전수 계산과 같은 답과 상태를 복원했다. 직접식도 같은 수를 생성했다. |
@@ -29577,3 +29578,308 @@ WEAVER에서는 참 규칙이 고정이면 합산, 자주 바뀌면 마지막 �
 세 변화율의 균등 사전에서 과거 도구 0·1·2·4·8개의 보고 가능도로 가중치를 갱신한다. 현재 도구의 세 조건·여덟 시점도 반영해 아홉 조건부 평균을 세 속도별 사후질량으로 합친다. 어떤 질문의 정답도 다른 질문에 쓰지 않는다. 직접식은 같은 정보와 확률 갱신을 쓴다. 추정 신뢰도를 쓰는 1/8 고정 및 0·3/8 고정, 추정 방향에 따른 최신만, 실제 신뢰도와 변화율을 아는 참고 대조를 둔다.
 
 보정 도구 8개를 쓸 때 0번에서 훈련 에너지가 작은 좌표 12개에 아홉 평균과 세 로그 가중치를 1/1024 배율로 보존한다. 이력의 각 보고에서 해당 조건과 가중치를 갱신한 뒤 무관 토큰 12개 동안 보호한다. 같은 관측을 한 번씩 처리한 직접식과 수치 오차와 판정을 확인한다. 환경별·전체 개별 및 공동 적중, 1/8 고정과 고침·잃음, 한 망 제외와 추정 변화율 분류를 본다. 보정에는 도구당 24건을 별도로 읽는다. 이 비용과 12개 좌표를 쓰는 부담은 시간·메모리 우위로 간주하지 않는다.
+
+## 방해 토큰 뒤에 남은 관계와 원래 계산의 보존
+
+**세 조건의 기억을 실제 순환 행렬에 유지하면 무작위 토큰이 끼어들어도 학습한 규칙을 읽을 수 있었다. 같은 갱신을 따로 계산한 경로도 같은 답을 냈다.** 가장 큰 차이를 만든 요인은 과거 관계가 아직 맞는지, 얼마나 빨리 변하는지 다시 추정한 것이었다. 한편 내부 좌표를 보호하면 평소 모델 계산에 간섭이 생겼다.
+
+맥에서 0·2·4번 선형 주의와 1·3번 MLP를 가진 폭 8 무작위 Dory로 검사했다. 실제 Dory2.0 4B의 성능을 뜻하지 않는다. 새 시드와 새 관측을 썼고, 한 도구의 여러 질문과 같은 방해열을 공유한 부호 쌍은 독립 표본으로 합치지 않았다. 아래 20개 검증에서 망의 상태 차이가 작아도 일반 대화 성능이 유지된다고 판정하지 않았다. [핵심 결과 요약](dory-delayed-memory.md)에서 실험의 연결을 볼 수 있다.
+
+### 부호가 남아 있어도 읽지 못하는 이유
+
+0번 위치에서 신호 토큰 뒤로 방해 토큰이 세 개 들어오면 합성곱 이력 세 칸에서 신호가 빠진다. 이후 같은 방해열을 읽을 때 두 순환 행렬은 같은 선형 변환 M과 이동 B를 받는다. 시차 3의 행렬이 X이면 나중의 행렬은 MX+B다. 신호만 반대인 쌍의 차이에는 B가 없지만 실제 판독기는 한쪽만 본다. 비교용 반대 예를 시험 입력에 주지 않았다.
+
+KESTREL은 8개 망에서 같은 방해열에 두 부호를 넣어 1,024쌍을 검사했다. 점수의 반차를 d, 평균을 m이라 하면 양쪽이 맞으려면 d>0이고 −d≤m<d여야 한다. 아래는 일반 릿지의 실패를 두 이유로 나누고 다른 판독의 공동 적중과 비교한 결과다.
+
+| 시차 | 두 부호 모두 적중 | 방향 오류 | 방향은 맞고 중심 오류 | 쌍 차이로 훈련한 공동 적중 | 이차항을 더한 공동 적중 |
+|---|---:|---:|---:|---:|---:|
+| 3 | 612 | 85 | 327 | 466 | 785 |
+| 6 | 38 | 240 | 746 | 24 | 25 |
+| 12 | 0 | 348 | 676 | 0 | 0 |
+| 18 | 0 | 397 | 627 | 0 | 0 |
+
+시차 12의 릿지에서는 676쌍의 순서가 맞았는데도 결정 경계가 쌍 사이를 지나지 못했다. 쌍의 차이로 훈련하면 690쌍에서 방향이 맞았지만 여전히 공동 적중은 없었다. 개별 적중은 세 방법 모두 1,024/2,048이다.
+
+FINFOOT은 별도 여섯 망에서 방해열이 만드는 이동 B를 빼 봤다. 시차 3부터 같은 합성곱 이력으로 영행렬을 갱신해 B를 얻었다. 각 시점의 단독 적중은 1,152개 기준이다.
+
+| 시차 | 원 행렬 | 이동만 판독 | 이동을 뺀 뒤 | 뺀 뒤 헤드별 단위화 | 같은 단위화 직접 전개 | 단위화 공동 적중 |
+|---|---:|---:|---:|---:|---:|---:|
+| 3 | 941 | 576 | 941 | 917 | 917 | 352/576 |
+| 6 | 590 | 576 | 838 | 847 | 847 | 293/576 |
+| 12 | 576 | 576 | 715 | 741 | 741 | 212/576 |
+| 18 | 576 | 576 | 643 | 679 | 679 | 160/576 |
+
+이동 제거로 원인의 일부를 분리했다. 하지만 추가 행렬을 보존하고 갱신해야 한다. 같은 선형 부분만 전개하는 직접식도 같은 적중이다. 시차 18에서 이동을 뺀 값과 직접 전개의 최대 오차는 9.01×10⁻¹⁷ 이하다. 단위화하면 작은 성분을 나눠 최대 오차가 1.74×10⁻⁵까지 커졌다.
+
+### 역변환과 정밀도 한계
+
+열벡터 k, v를 사용한 한 번의 혁신은 S′=S+βk(v−Sᵀk)ᵀ이다. 새 잔차는 이전 잔차에 1−β‖k‖²을 곱한 값이므로 1−β‖k‖²≠0이면 각 혁신을 역순으로 풀고 마지막에 감쇠를 나눌 수 있다. 분모와 감쇠가 작으면 오차가 증폭된다. THRUSH는 방해 토큰을 재투영해 시차 3의 행렬을 추정했다. 참조 판독은 768개 중 607개가 정답이었다. 아래는 그 판독과 같은 답을 낸 개수다. 마지막 저장 형식만 바꾸고 모든 역산은 FP64로 했다.
+
+| 시차 | FP64 | FP32 | BF16 | FP64의 최대 행렬 복원 오차 |
+|---|---:|---:|---:|---:|
+| 6 | 768 | 768 | 648 | 9.04×10⁻¹⁴ |
+| 12 | 768 | 562 | 376 | 1.64×10⁻⁷ |
+| 18 | 766 | 368 | 391 | 0.121 |
+| 24 | 405 | 399 | 373 | 116,208 |
+
+HARRIER는 별도 망과 시차에서 작은 특잇값을 버릴 문턱을 훈련으로 정했다. 전 성분 역변환 → 훈련에서 고른 역변환의 **실제 정답 수**이며 각 칸의 분모는 1,152다.
+
+| 시차 | FP64 | FP32 |
+|---|---:|---:|
+| 6 | 882 → 882 | 882 → 882 |
+| 12 | 882 → 882 | 767 → 852 |
+| 18 | 874 → 875 | 582 → 667 |
+| 24 | 591 → 738 | 576 → 581 |
+
+FP32에서 시차 24의 선택은 6개 망 중 5개에서 문턱 2⁻⁸이었다. 정확도는 거의 절반에 그쳤다. M과 B를 구하고 특잇값을 분해하는 비용도 든다.
+
+WAXBILL은 판독기를 정하지 않고 한계를 확인했다. 2,048쌍에서 최종 행렬이 같은 쌍이 c개이고 같은 합성곱 이력만 주어지면 단독 적중은 최대 4,096−c개, 공동 적중은 최대 2,048−c쌍이다. 반대 정답에 같은 관측이 들어오기 때문이다. 추가로 앞의 원본이나 다른 층을 읽으면 이 상한의 전제가 바뀐다.
+
+| 시차 | 마지막 FP32 | 마지막 FP16 | 마지막 BF16 | 매 단계 BF16 | FP64에서 좌표 오차 2⁻²⁴에 겹치는 쌍 |
+|---|---:|---:|---:|---:|---:|
+| 3 | 0 | 0 | 0 | 0 | 0 |
+| 6 | 0 | 0 | 0 | 0 | 0 |
+| 9 | 0 | 0 | 5 | 3 | 0 |
+| 12 | 0 | 94 | 859 | 966 | 0 |
+| 16 | 0 | 1,528 | 1,911 | 1,952 | 786 |
+| 24 | 1,026 | 2,046 | 2,047 | 2,048 | 2,048 |
+| 32 | 2,028 | 2,048 | 2,048 | 2,048 | 2,048 |
+
+표는 같은 행렬이 된 쌍의 수다. 마지막 열은 두 행렬 좌표의 최대 거리가 2ε 이하이면 중점까지 각각 ε 이내이므로 공통 입력을 만들 수 있다는 강건성 검사다. 매 단계 반올림은 원래 공통 접두사 경계부터 적용했다. 연산과 합성곱 이력은 FP64다. FP64 자체에서 완전히 같은 행렬은 시차 32까지 한 쌍도 없었다. 그렇더라도 그 작은 차이를 판독기가 쓸 수 있다고 단정할 수 없다.
+
+### 내부 상태를 실제로 보호하면 원래 출력도 온전한가
+
+TOUCAN은 시차 24에서 한 번만 쓰면 768개 중 384개를 맞혔고 매번 지정하거나 필요한 때만 투영하면 양쪽 모두 768개를 맞혔다. 지정 부호 쪽으로 여유 1/1024 이상 떨어진 가장 가까운 값을 쓰면 실제 변경은 19,200회에서 8,959회로 줄고, 무개입 대비 0번과 다음 MLP까지의 누적 출력 오차 제곱합은 253.54에서 168.82로 줄었다. 별도 한 비트는 같은 답에 이 오차가 0이었다.
+
+한 좌표에서 시작한 변화는 다음 혁신마다 같은 헤드의 같은 값 열 안에서 퍼진다. PIGEON의 9,216개 단위 변화가 한 단계 뒤 모두 세 좌표에 영향을 주었다. 나머지 열에는 차이가 없었다. 원래 한 좌표만 보정하면 시차 1·3·6·12의 행렬 복원은 매번 9,216개 모두 실패했다. 같은 열의 3차원 차이 벡터를 직접 전개해 빼면 네 시차 전체에서 행렬 최대 오차 2.64×10⁻¹⁶ 이하, 정규화 전 판독 최대 오차 1.38×10⁻¹⁶ 이하였다.
+
+GOLDFINCH는 현재 질의에 수직인 변화로 쓰는 가설을 검증했다. 지정 좌표 i의 변화가 δ라면 나머지에 −δ qᵢ q₋ᵢ/‖q₋ᵢ‖²를 더한다. 질의와 변화의 내적이 0이고, 직교 제약을 만족하는 변화 중 노름이 가장 작다. 768개 항목과 19시점에서 분모 0은 없었다.
+
+| 쓰기 방식 | 시차 18 부호 적중 | 누적 수정 제곱합 | 현재 수정 전후 출력 최대 차이 | 무개입 대비 누적 출력 오차 제곱합 |
+|---|---:|---:|---:|---:|
+| 한 좌표에 지정 | 768 | 4.983 | 0.690 | 228.709 |
+| 현재 질의에 수직 | 768 | 19.967 | 4.45×10⁻¹⁶ 이하 | 92.422 |
+| 분모에 1/64 추가 | 768 | 9.422 | 0.398 | 72.737 |
+| 별도 한 비트 | 768 | 0 | 0 | 0 |
+
+현재 수정은 보이지 않아도 앞선 수정의 영향이 남았다. 수직 방식의 출력은 최초 시점을 제외한 13,824개 전부 무개입과 10⁻¹⁰ 넘게 달랐다.
+
+NIGHTINGALE은 열 8개마다 다섯 방향을 후보로 두고 훈련 때의 출력 오차로 하나를 골랐다. 네 망·13시점·4,992개 판독 모두 부호를 보존했다. 표는 무개입 대비 은닉값 오차 제곱합이다. 층 번호 0과 2는 각각 다음 MLP까지 포함한다.
+
+| 훈련에서 선택한 기준 | 0번 | 2번 | 4번 |
+|---|---:|---:|---:|
+| 좌표의 평균 제곱 | 66.22 | 505.17 | 1,070.07 |
+| 상태의 최소 고유값 | 55.16 | 421.23 | 930.22 |
+| 질의의 최소 고유값 | 101.05 | 519.93 | 1,265.89 |
+| 0번 출력 오차 | 10.34 | 71.10 | 255.20 |
+| 별도 한 비트 | 0 | 0 | 0 |
+
+훈련한 방향은 네 망 모두에서 좌표 기준보다 0번 오차가 낮았으나 한 망은 4번에서 오히려 커졌다. 은닉 오차는 일반 질의 정확도와 단위가 다르다.
+
+ORIOLE은 쓰기 전 좌표를 보조 실수 하나에 남기고 다음 갱신 직전에 원래 값을 복원했다. 시차 16의 768개 부호가 모두 맞아도 상태 또는 최종 은닉값 복원 실패는 FP64 0개, FP32 765개, BF16 768개, 0 대체 768개였다. FP64에서는 일반 경로와 내부 부호를 분리했고 쓰기를 반전하면 768개 답이 모두 바뀌면서 일반 경로는 유지됐다. 한 비트를 지키기 위해 별도 FP64 값과 추가 저장·복원이 필요해 외부 한 비트 대조보다 메모리 이득을 주장할 수 없다.
+
+### 나중에 물어볼 조건을 모른 채 세 관계를 지키기
+
+MAGPIE는 세 조건별로 관측 세 건의 지지 수 차이를 0번 행렬의 세 좌표에 담았다. 현재 어떤 질문이 올지는 쓰기 때 알 수 없다. 망 여섯 개, 시험 도구 1,536개의 4,608개 단독 및 1,536개 공동 적중이다.
+
+| 시차 12 | 단독 | 세 조건 모두 |
+|---|---:|---:|
+| 쓰기 제거 | 2,249 | 178 |
+| 보고가 끝나면 보호 중단 | 2,249 | 178 |
+| 마지막 보고만 | 3,464 | 652 |
+| 보호 유지 | 3,904 | 927 |
+| 반전 | 704 | 5 |
+| 별도 직접 누적 | 3,904 | 927 |
+
+두 번째 조건의 첫 보고를 고치자 단독 적중이 3,594개에서 3,904개가 됐다. 436개를 고치고 126개를 잃었다. 다른 두 조건의 답은 바뀌지 않았다. 기록의 지지 수만 고쳐도 정정·철회·재적용 후 세 좌표와 예측은 정확했지만, 시차 12에서 1,534개 도구의 전체 행렬은 허용 오차를 넘었다. 오류 직전부터 다시 실행하면 최대 오차가 0이었다.
+
+CANARY는 새 자료에서 잘못된 보고와 바른 보고를 오류 직전 체크포인트에서 각각 읽었다. 세 후속 토큰 뒤에는 합성곱 이력이 같아져 두 경로의 차이만 선형 변환에 통과시키고 보호 좌표의 알려진 변화만 다시 대입했다. 최종 좌표 밖의 차이가 10⁻¹⁰ 이하일 때만 그 부분의 보상을 생략했다. 1,536개 중 생략 가능 건수는 시차 0·3·6·12에서 0개, 18에서 207개, 24에서 256개였다. 잘못 생략하거나 불필요하게 보상한 경우는 없었다. 정정·철회·재적용을 모두 보상했을 때 최대 오차는 8.33×10⁻¹⁷ 이하였고 선택적 보상의 최대 오차는 9.54×10⁻¹¹ 이하였다. 생략 여부를 알려면 여전히 차이를 전개해야 한다.
+
+### 조건과 출처를 임베딩에서 학습하는 어댑터
+
+HARLEQUIN은 어떤 보고가 어떤 조건에 어떤 방향으로 기여할지 강제 실험의 정답으로 학습했다. 토큰 임베딩을 8 → 16 → r로 변환하면서 중간에 tanh를 쓰고, 각 보고의 r차원 갱신 벡터를 내부 좌표에 누적한 뒤 아핀 함수로 읽는다. 최초 구현 [88c7fe41d](https://github.com/JDeun/relational-tool-memory/commit/88c7fe41dc9076bf94f3e5d30e4ae4debfdfa959)는 MAGPIE에서 선택한 세 좌표만 반환해 r=4·6을 수용하지 못했다. 결과 파일은 비어 있었다. 여섯 좌표까지 같은 방법으로 선택하도록 수정하고 모든 크기의 검사와 구현을 다시 고정한 뒤 처음으로 채점했다.
+
+| 18개 무관 토큰 뒤 | 단독 적중 / 9,216 | 세 조건 공동 적중 / 3,072 |
+|---|---:|---:|
+| r=2 | 6,970 | 1,255 |
+| r=3 주 후보 | 7,975 | 1,968 |
+| r=4 | 7,981 | 1,973 |
+| r=6 | 7,975 | 1,968 |
+| r=3 쓰기 제거 | 4,599 | 378 |
+| r=3 보고 직후 보호 중단 | 4,614 | 384 |
+| r=3 반전 | 1,285 | 5 |
+| 빈도 릿지 | 7,975 | 1,966 |
+| 출처 신뢰도를 추정한 직접식 | 7,998 | 1,982 |
+
+주 후보는 여섯 망 모두에서 여섯 가지 조건·출처의 방향을 맞게 배웠다. 개별 조건 적중은 2,650·2,700·2,625개다. 출처 신뢰도 직접식에서 42개를 고치고 65개를 잃었다. 같은 갱신의 순차 직접식과 점수 차이는 0, 빈도 직접식과 최대 차이는 4.45×10⁻¹⁵ 이하였고 답은 같았다.
+
+PELICAN은 같은 확률 모형에서 12³가지 보고 수를 전수 적분했다. 서로 다른 정답 세 개를 아핀 판독 세 개로 조합할 때 차원 r에서 만들 수 있는 부호 조합은 0부터 min(r,3)까지 이항계수 C(3,j)의 합 이하다. 초평면을 하나 추가할 때 새 조각은 그 면에 앞선 경계들이 만드는 조각 수를 넘지 못한다. 경계값 0을 양수로 읽는 경우에는 실현한 각 조합의 대표점 하나씩만 골라 모든 음수 여유보다 작게 절편을 양으로 옮기면 부호를 유지한 채 경계를 피한다.
+
+| 차원 | 조합 수 상한 | 기대 단독 적중률 상한 | 기대 공동 적중률 상한 |
+|---|---:|---:|---:|
+| 1 | 4 | 78.248% | 42.724% |
+| 2 | 7 | 84.738% | 59.902% |
+| 3 이상 | 8 | 86.902% | 65.628% |
+
+각 관측에서 허용된 조합 중 목적마다 별도 최선의 조합을 고르게 한 상한이다. 선형 누적으로 반드시 달성할 수 있다는 보장은 없다. 이 상한은 모집단에 적용되며 미니배치나 유한 표본의 점수 제한으로 쓰지 않는다.
+
+MACAW는 출처별 일치율을 바꾸고 새로 학습했다. 조건에 무관한 계수와 절편을 제거하고 두 보고 부호의 기여를 반대 방향으로 정리하면 6,144개 중 적중은 5,668 → 5,716개였다. 조건끼리 같은 신뢰도라는 구조를 사용해 출처별 효과를 평균하면 5,730개, 공동 적중은 2,048개 중 1,659개였다. 원래 갱신에서 94개를 고치고 32개를 잃었다. 망 하나를 제외해도 최소 27개 늘었다. 보고 하나를 바꿨을 때 무관한 답 변화는 61,440건 중 724 → 0건이었다. 출처별 신뢰도 직접식과 같은 갱신의 직접 누적도 5,730개를 맞혔다.
+
+### 무관한 조건을 지우면 안 되는 반례
+
+TANAGER는 A와 B를 독립 균등 부호로 뽑고 C를 A, B, 잡음 부호 세 개의 곱으로 정했다. 잡음 부호의 평균을 ρ라 하면 세 규칙 (a,b,c)의 확률은 (1+ρabc)/8이다. 어느 한 부호를 합산해도 나머지 두 부호의 결합확률은 1/4이므로 둘씩은 독립이다. 개별 증거만 읽은 사후 평균을 mᵢ라 할 때 이 결합확률을 곱하고 합산하면 조건 i의 평균은 (mᵢ+ρ mⱼmₖ)/(1+ρ m₁m₂m₃)다. 분모와 분자를 모두 관측 열거로 검산했다.
+
+| ρ=3/4 환경 | C 적중 | 평균 개별 적중 | 공동 적중 |
+|---|---:|---:|---:|
+| 독립으로 가정 | 62.50% | 77.08% | 44.49% |
+| 결합 후 개별 선택 | 68.71% | 79.15% | 57.84% |
+| 결합 후 가장 가능성 높은 세 답 선택 | 67.72% | 78.82% | 62.29% |
+| 관계 방향 반전 | 39.20% | 69.32% | 17.80% |
+| 한 번 더 선택적으로 확인 | 72.41% | 80.92% | 62.92% |
+
+확인 비용 1/64일 때 37.55%에서만 보고를 더 받아 순점수는 80.34%였다. ρ=0이면 같은 비용에서 추가 확인이 없었다.
+
+FLICKER에서는 훈련 강제 실험으로 ρ와 보고 신뢰도를 추정했다. 0번 행렬 안에 세 조건의 근거를 보존하고 열두 토큰 뒤에 읽었다. 시험 조건의 변화는 알려주지 않았다.
+
+| 시험 관계 | 독립으로 판단 / 6,144 | 학습 관계 사용 / 6,144 | 고침 | 잃음 | 세 답 모두 적중 / 2,048 |
+|---|---:|---:|---:|---:|---:|
+| 유지 | 4,712 | 4,800 | 413 | 325 | 886 → 1,172 |
+| 사라짐 | 4,790 | 4,567 | 295 | 518 | 958 → 760 |
+| 반전 | 4,756 | 4,262 | 172 | 666 | 911 → 339 |
+
+변화는 모두 C에 집중됐다. 관계 유지에서 망 하나를 제외한 최소 이득은 48개다. 정작 관계가 반전된 경우에는 같은 과거의 관계를 그대로 쓰다가 494개를 더 놓쳤다. 같은 근거를 외부에서 결합해도 모든 점수와 답이 일치했다.
+
+SPARROW는 다른 세 환경에서 독립 도구의 세 조건을 실제로 확인한 부호 곱으로 관계를 다시 추정했다. 같은 도구의 세 답은 한 관측이다. 개입 수를 0~12로 미리 정할 때 여러 환경을 함께 반영한 순점수의 최선은 다음과 같다.
+
+| 독립 도구 확인 한 번의 비용 | 1회 사용 | 8회 사용 | 64회 사용 |
+|---|---:|---:|---:|
+| 1/256 | 2건, 80.27% | 9건, 81.53% | 12건, 82.02% |
+| 1/64 | 0건, 79.73% | 4건, 80.74% | 12건, 81.80% |
+
+12건은 검토한 범위의 끝이다. 그 이상도 최적인지는 확인하지 않았다. 이 비용은 가정한 비용이며 실제 장치의 실행 시간이 아니다.
+
+### 변화하는 규칙에 맞춰 얼마나 잊어야 하는가
+
+WEAVER는 각 조건의 마지막 규칙으로만 출처별 계수를 학습했다. 유효한 증거의 방향이 과거와 다를 때 기억을 버리는지 확인했다. 네 망에서 첫 출처 계수는 모두 양수, 두 번째는 모두 음수였다. 훈련과 같은 변화율에서 내용 기반 보존율 평균은 과거를 지지할 때 0.518, 충돌할 때 0.573이었다. 이는 관측값의 평균이고, 충돌을 일으키면 인과적으로 항상 보존율이 올라간다는 증거는 아니다.
+
+| 추론 방식 | 고정 규칙 | 변화 확률 1/8 | 변화 확률 3/8 |
+|---|---:|---:|---:|
+| 전부 합산 | 6,038 | 4,469 | 3,775 |
+| 가장 최근 보고만 | 4,975 | 4,978 | 4,980 |
+| 출처별 고정 보존율 학습 | 5,521 | 5,111 | 4,775 |
+| 내용별 보존율 학습 | 5,546 | 5,121 | 4,742 |
+| 시점별 릿지 | 5,324 | 5,079 | 4,896 |
+| 훈련에서 추정한 사후 계산 | 5,516 | 5,124 | 4,736 |
+| 실제 변화율과 신뢰도를 아는 사후 계산 | 6,041 | 5,132 | 4,980 |
+
+각 열 6,144개다. 훈련과 같은 환경에서 내용 기반은 합산 대비 1,034개를 고치고 382개를 잃었다. 최종 시점에 실제로 규칙이 바뀐 775개만 보면 최근 보고가 605개, 내용 기반은 450개를 맞혔다. 변화가 없으면 전부 합산하는 쪽이 492개 앞섰고 빠르게 변하면 최근 보고가 238개 앞섰다. 같은 학습 보존율로 외부에서 순차 갱신한 점수와 각 환경의 내부 점수는 같았다.
+
+CRANE은 훈련 도구의 최종 정답과 마지막 보고로 출처 신뢰도를 추정했다. 시험할 때는 참값 없이 현재 및 과거의 보고 순서로 변화 속도를 추정했다. 가정한 변화율 h에서 이전 평균 z의 예측은 u=(1−2h)z다. 신뢰도 p를 추정한 출처가 s를 보고할 때 v=(2p−1)s로 두면 관측 가능도는 (1+uv)/2, 새 평균은 (u+v)/(1+uv)다. 세 변화율의 가중치를 이 가능도로 갱신했다. 예측은 변화율별 평균을 사후확률로 가중평균했다. 최빈 변화율은 분류 평가에만 썼다.
+
+| 시험 변화 확률 | 1/8 고정 | 과거 도구 0개 | 1개 | 2개 | 4개 | 8개 | 8개로 변화율 구분 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 2,743 | 2,916 | 2,958 | 2,984 | 2,995 | 3,004 | 998/1,024 |
+| 1/8 | 2,593 | 2,528 | 2,540 | 2,547 | 2,561 | 2,591 | 956/1,024 |
+| 3/8 | 2,354 | 2,403 | 2,435 | 2,454 | 2,463 | 2,469 | 989/1,024 |
+| 합계 | 7,690 | 7,847 | 7,933 | 7,985 | 8,019 | 8,064 | 2,943/3,072 |
+
+각 환경에 단독 판단 3,072개가 있다. 과거 도구 0개도 현재 보고로 변화율별 가중치를 조절할 수 있다. 8개까지 보면 1/8 고정 대비 530개를 고치고 156개를 잃어 83.44%에서 87.50%로 올랐다. 세 답 공동 적중은 1,810 → 2,109개다. 한 망을 제외하면 최소 272개 늘었지만, 1/8만 따로 보면 2개 줄었다. 실제 계수를 미리 알려 준 경우의 합계는 8,075개였다.
+
+추가 관측은 도구당 24개씩 여덟 도구로 묶음당 192개다. 현재 도구만 관측한 경우와 같은 비용으로 얻은 차이가 아니다. 내부는 아홉 조건부 평균과 세 로그 가중치에 0번 순환 행렬 24개 중 12개 좌표를 썼고, 같은 근거로 직접 계산하면 8,064개로 같았다. 내부 값과 판정 차이도 0이었다.
+
+### 실제로 더 필요했던 저장과 계산
+
+아래 수치는 구현에서 센 항목에 한정된다. 한 행의 행렬 크기나 곱셈 횟수로 프로세스의 전체·추가 피크 RSS나 지연 시간을 추정하지 않았다.
+
+| 실험 | 추가 작업과 대조 | 해석 |
+|---|---|---|
+| FINFOOT 시차 18 | 이동 경로와 선형 직접식 각각 별도 FP64 행렬 192바이트, 15단계 갱신과 곱셈 2,880회 | 이동 경로는 덧셈·뺄셈 2,160회에 마지막 뺄셈 24회가 더 들고 선형 직접식은 1,800회다. |
+| HARRIER 시차 18 | 뒤 토큰 18개 재투영, 3×3 특잇값 분해 4회 | 큰 오차를 줄이려는 역산에 추가 계산이 필요했다. |
+| MAGPIE 시차 12 | 도구당 세 좌표 초기화 후 매번 보호하면 63회, 보고 동안만 보호하면 27회 대입 | 뒤 12개 토큰에서 세 값을 계속 다시 썼다. 외부 수 차이는 무관 토큰에 갱신할 필요가 없다. |
+| ORIOLE 시차 16 | 768개 항목에서 내부 쓰기 13,056회, 원래 값 복원과 보조 값 읽기 각각 12,288회 | 별도 비트 방식은 이 세 동작을 생략했다. |
+| CANARY 시차 24 | 두 이력 국소 전개 8단계와 차이 전개 28단계의 곱셈 합계 6,912회, 체크포인트부터 단일 재실행 32단계는 6,144회 | 차이 전개로 보상할 양을 알더라도 계산량이 반드시 줄지는 않는다. |
+
+### 구조에 대한 판정
+
+보호된 좌표를 읽는 구조의 동점에는 수학적인 이유가 있다. P가 선택한 직교 좌표이고 상태 S에서 PᵀS만 꺼내 갱신한 뒤 새 값 z를 넣는다고 하자. 원래 갱신 결과가 U일 때 새 상태는 U+P(z−PᵀU)다. PᵀP=I이므로 여기서 읽은 값은 z다. z가 이전 보호 값과 공개된 입력만의 함수이고 최종 판단에도 z만 쓰면, 외부에서 똑같은 함수를 누적해 모든 시점의 z를 재현할 수 있다. 합산·비선형 보존·여러 변화율의 사후 갱신에 모두 적용된다. 부동소수점 차이는 별도로 검사했다.
+
+이 증명은 보호 좌표 외의 상태와 상호작용하지 않는 판독에 한정된다. 일반 질의에서 원래 출력을 보존하거나 임의의 모델에서 기억을 구성하는 일 전체에 대한 불가능성 증명은 아니다. 내부 방식이 모든 강한 직접식을 정확도에서 넘어선 후보가 없어 총시간·배치 중앙값과 p95·정답당 시간·전체 및 추가 피크 RSS의 3회 비교와 독립 채택 시험은 열지 않았다. 입력을 줄인 효과나 공통 계산 개선도 성과에 더하지 않았다.
+
+### 재현과 다음 실험 · 관계와 다음 관측의 상호작용
+
+| 실험 | 등록 | 구현 | 결과 | 파일 |
+|---|---|---|---|---|
+| KESTREL | [4036c3629](https://github.com/JDeun/relational-tool-memory/commit/4036c36292c1fd25754123c1fdf9299a5eccbbb4) | [5a0b18aae](https://github.com/JDeun/relational-tool-memory/commit/5a0b18aae8139aff76f281da663ea6e8ada7586a) | [279fcd0e4](https://github.com/JDeun/relational-tool-memory/commit/279fcd0e4efdae622b854aef350a6997d7945f00) | [코드](../research/evaluations/rtm_repair_memodaydory_kestrel.py) · [검사](../tests/test_repair_memodaydory_kestrel.py) · [결과](../research/results/rtm-dory2-kestrel-4036c3629/kestrel.json) |
+| FINFOOT | [4036c3629](https://github.com/JDeun/relational-tool-memory/commit/4036c36292c1fd25754123c1fdf9299a5eccbbb4) | [5a0b18aae](https://github.com/JDeun/relational-tool-memory/commit/5a0b18aae8139aff76f281da663ea6e8ada7586a) | [6794fa23d](https://github.com/JDeun/relational-tool-memory/commit/6794fa23db7e0867f1c6eb7c2f09440081fbb9df) | [코드](../research/evaluations/rtm_repair_memodaydory_finfoot.py) · [검사](../tests/test_repair_memodaydory_finfoot.py) · [결과](../research/results/rtm-dory2-finfoot-4036c3629/finfoot.json) |
+| THRUSH | [4036c3629](https://github.com/JDeun/relational-tool-memory/commit/4036c36292c1fd25754123c1fdf9299a5eccbbb4) | [5a0b18aae](https://github.com/JDeun/relational-tool-memory/commit/5a0b18aae8139aff76f281da663ea6e8ada7586a) | [9897ad238](https://github.com/JDeun/relational-tool-memory/commit/9897ad238f48644497e92a6a5a86c92a440b7e25) | [코드](../research/evaluations/rtm_repair_memodaydory_thrush.py) · [검사](../tests/test_repair_memodaydory_thrush.py) · [결과](../research/results/rtm-dory2-thrush-4036c3629/thrush.json) |
+| WAXBILL | [4036c3629](https://github.com/JDeun/relational-tool-memory/commit/4036c36292c1fd25754123c1fdf9299a5eccbbb4) | [5a0b18aae](https://github.com/JDeun/relational-tool-memory/commit/5a0b18aae8139aff76f281da663ea6e8ada7586a) | [318d61d2c](https://github.com/JDeun/relational-tool-memory/commit/318d61d2cc3104bb68de09662248cc78781bcc0b) | [코드](../research/evaluations/rtm_repair_memodaydory_waxbill.py) · [검사](../tests/test_repair_memodaydory_waxbill.py) · [결과](../research/results/rtm-dory2-waxbill-4036c3629/waxbill.json) |
+| TOUCAN | [fabfbe9e8](https://github.com/JDeun/relational-tool-memory/commit/fabfbe9e8ae0a81114e73f2f05c3c61b0344d7cc) | [5983a08b3](https://github.com/JDeun/relational-tool-memory/commit/5983a08b3fcbc42e0a8eb7c2e3a75d3e9e4b6f49) | [7b324e5dc](https://github.com/JDeun/relational-tool-memory/commit/7b324e5dc1fcfbc013e69a46de8b3be0ae8a52ec) | [코드](../research/evaluations/rtm_repair_memodaydory_toucan.py) · [검사](../tests/test_repair_memodaydory_toucan.py) · [결과](../research/results/rtm-dory2-toucan-fabfbe9e8/toucan.json) |
+| HARRIER | [fabfbe9e8](https://github.com/JDeun/relational-tool-memory/commit/fabfbe9e8ae0a81114e73f2f05c3c61b0344d7cc) | [5983a08b3](https://github.com/JDeun/relational-tool-memory/commit/5983a08b3fcbc42e0a8eb7c2e3a75d3e9e4b6f49) | [c41f9831e](https://github.com/JDeun/relational-tool-memory/commit/c41f9831ed4f939dbbd9d243cb9a1227da84e029) | [코드](../research/evaluations/rtm_repair_memodaydory_harrier.py) · [검사](../tests/test_repair_memodaydory_harrier.py) · [결과](../research/results/rtm-dory2-harrier-fabfbe9e8/harrier.json) |
+| PIGEON | [fabfbe9e8](https://github.com/JDeun/relational-tool-memory/commit/fabfbe9e8ae0a81114e73f2f05c3c61b0344d7cc) | [5983a08b3](https://github.com/JDeun/relational-tool-memory/commit/5983a08b3fcbc42e0a8eb7c2e3a75d3e9e4b6f49) | [c70a1307a](https://github.com/JDeun/relational-tool-memory/commit/c70a1307afe61e3bf0bafdc1149d078f2360f9a0) | [코드](../research/evaluations/rtm_repair_memodaydory_pigeon.py) · [검사](../tests/test_repair_memodaydory_pigeon.py) · [결과](../research/results/rtm-dory2-pigeon-fabfbe9e8/pigeon.json) |
+| MAGPIE | [fabfbe9e8](https://github.com/JDeun/relational-tool-memory/commit/fabfbe9e8ae0a81114e73f2f05c3c61b0344d7cc) | [5983a08b3](https://github.com/JDeun/relational-tool-memory/commit/5983a08b3fcbc42e0a8eb7c2e3a75d3e9e4b6f49) | [40e78fbf3](https://github.com/JDeun/relational-tool-memory/commit/40e78fbf368ed5b4546617ebc42a85c521a588da) | [코드](../research/evaluations/rtm_repair_memodaydory_magpie.py) · [검사](../tests/test_repair_memodaydory_magpie.py) · [결과](../research/results/rtm-dory2-magpie-fabfbe9e8/magpie.json) |
+| GOLDFINCH | [770f53f67](https://github.com/JDeun/relational-tool-memory/commit/770f53f674ab93aad930c71e613d5ead82507d87) | [09d16f0f4](https://github.com/JDeun/relational-tool-memory/commit/09d16f0f4ff532e92420a6bdd018a18d68fa16ff) | [5c7c5b14c](https://github.com/JDeun/relational-tool-memory/commit/5c7c5b14c45bfe314852f995d2471b64b3930aaf) | [코드](../research/evaluations/rtm_repair_memodaydory_goldfinch.py) · [검사](../tests/test_repair_memodaydory_goldfinch.py) · [결과](../research/results/rtm-dory2-goldfinch-770f53f67/goldfinch.json) |
+| NIGHTINGALE | [770f53f67](https://github.com/JDeun/relational-tool-memory/commit/770f53f674ab93aad930c71e613d5ead82507d87) | [09d16f0f4](https://github.com/JDeun/relational-tool-memory/commit/09d16f0f4ff532e92420a6bdd018a18d68fa16ff) | [1b7150163](https://github.com/JDeun/relational-tool-memory/commit/1b7150163ec98e73ded57fe7d4ccfd916918cd7e) | [코드](../research/evaluations/rtm_repair_memodaydory_nightingale.py) · [검사](../tests/test_repair_memodaydory_nightingale.py) · [결과](../research/results/rtm-dory2-nightingale-770f53f67/nightingale.json) |
+| ORIOLE | [770f53f67](https://github.com/JDeun/relational-tool-memory/commit/770f53f674ab93aad930c71e613d5ead82507d87) | [09d16f0f4](https://github.com/JDeun/relational-tool-memory/commit/09d16f0f4ff532e92420a6bdd018a18d68fa16ff) | [2b01e146c](https://github.com/JDeun/relational-tool-memory/commit/2b01e146c9bfbe1ef1a511b278742ed5a6531565) | [코드](../research/evaluations/rtm_repair_memodaydory_oriole.py) · [검사](../tests/test_repair_memodaydory_oriole.py) · [결과](../research/results/rtm-dory2-oriole-770f53f67/oriole.json) |
+| HARLEQUIN | [460572887](https://github.com/JDeun/relational-tool-memory/commit/46057288795af20efbeb0e730b428c9fd86cf485) | [8cdcd3c7f](https://github.com/JDeun/relational-tool-memory/commit/8cdcd3c7fcdb206b74a4947f349094b24cd520ff) | [86690ec1c](https://github.com/JDeun/relational-tool-memory/commit/86690ec1c07a54f9029febdcbf2be9476fd9d27e) | [코드](../research/evaluations/rtm_repair_memodaydory_harlequin.py) · [검사](../tests/test_repair_memodaydory_harlequin.py) · [결과](../research/results/rtm-dory2-harlequin-460572887/harlequin.json) |
+| MACAW | [6907fd555](https://github.com/JDeun/relational-tool-memory/commit/6907fd555eb62bfa6ee26bd8f2fb22ee8d8438c8) | [44ba331af](https://github.com/JDeun/relational-tool-memory/commit/44ba331afe3f22048273798a67e158090e720056) | [a1a2fd031](https://github.com/JDeun/relational-tool-memory/commit/a1a2fd031273e91fc808b8929d12cdb60f1cf461) | [코드](../research/evaluations/rtm_repair_memodaydory_macaw.py) · [검사](../tests/test_repair_memodaydory_macaw.py) · [결과](../research/results/rtm-dory2-macaw-6907fd555/macaw.json) |
+| PELICAN | [6907fd555](https://github.com/JDeun/relational-tool-memory/commit/6907fd555eb62bfa6ee26bd8f2fb22ee8d8438c8) | [44ba331af](https://github.com/JDeun/relational-tool-memory/commit/44ba331afe3f22048273798a67e158090e720056) | [4ac0b4be0](https://github.com/JDeun/relational-tool-memory/commit/4ac0b4be013327e85808fc137fceefef16b71e1d) | [코드](../research/evaluations/rtm_repair_memodaydory_pelican.py) · [검사](../tests/test_repair_memodaydory_pelican.py) · [결과](../research/results/rtm-dory2-pelican-6907fd555/pelican.json) |
+| CANARY | [6907fd555](https://github.com/JDeun/relational-tool-memory/commit/6907fd555eb62bfa6ee26bd8f2fb22ee8d8438c8) | [44ba331af](https://github.com/JDeun/relational-tool-memory/commit/44ba331afe3f22048273798a67e158090e720056) | [23d3389d7](https://github.com/JDeun/relational-tool-memory/commit/23d3389d76a31fe232bbdd31212c068475d41088) | [코드](../research/evaluations/rtm_repair_memodaydory_canary.py) · [검사](../tests/test_repair_memodaydory_canary.py) · [결과](../research/results/rtm-dory2-canary-6907fd555/canary.json) |
+| WEAVER | [c2ec9d618](https://github.com/JDeun/relational-tool-memory/commit/c2ec9d618a332849f122d4b52a3fd4b3fd21961f) | [df25622a8](https://github.com/JDeun/relational-tool-memory/commit/df25622a83fc75a6b6c4b105c4ae8cd50f0af876) | [8af97ff4d](https://github.com/JDeun/relational-tool-memory/commit/8af97ff4d21efc7faa993d29eff8b16da6e6c71f) | [코드](../research/evaluations/rtm_repair_memodaydory_weaver.py) · [검사](../tests/test_repair_memodaydory_weaver.py) · [결과](../research/results/rtm-dory2-weaver-c2ec9d618/weaver.json) |
+| TANAGER | [22b7deefe](https://github.com/JDeun/relational-tool-memory/commit/22b7deefedae5d50923a114424d40130a89af42d) | [2445d07ec](https://github.com/JDeun/relational-tool-memory/commit/2445d07ec966aefea2a1af353a488712c13a90d8) | [d60871c81](https://github.com/JDeun/relational-tool-memory/commit/d60871c81ceb7b83e1e586b49580d2ad5cceedfb) | [코드](../research/evaluations/rtm_repair_memodaydory_tanager.py) · [검사](../tests/test_repair_memodaydory_tanager.py) · [결과](../research/results/rtm-dory2-tanager-22b7deefe/tanager.json) |
+| FLICKER | [22b7deefe](https://github.com/JDeun/relational-tool-memory/commit/22b7deefedae5d50923a114424d40130a89af42d) | [2445d07ec](https://github.com/JDeun/relational-tool-memory/commit/2445d07ec966aefea2a1af353a488712c13a90d8) | [321af0eec](https://github.com/JDeun/relational-tool-memory/commit/321af0eec9d82682da8827c73ac348291c60f8a3) | [코드](../research/evaluations/rtm_repair_memodaydory_flicker.py) · [검사](../tests/test_repair_memodaydory_flicker.py) · [결과](../research/results/rtm-dory2-flicker-22b7deefe/flicker.json) |
+| SPARROW | [22b7deefe](https://github.com/JDeun/relational-tool-memory/commit/22b7deefedae5d50923a114424d40130a89af42d) | [2445d07ec](https://github.com/JDeun/relational-tool-memory/commit/2445d07ec966aefea2a1af353a488712c13a90d8) | [e42069021](https://github.com/JDeun/relational-tool-memory/commit/e42069021c6aa5fc379ed4f610504f2c60a036ce) | [코드](../research/evaluations/rtm_repair_memodaydory_sparrow.py) · [검사](../tests/test_repair_memodaydory_sparrow.py) · [결과](../research/results/rtm-dory2-sparrow-22b7deefe/sparrow.json) |
+| CRANE | [0a6608829](https://github.com/JDeun/relational-tool-memory/commit/0a660882907eae09c7caaf7fe9573e0169293564) | [4325150b7](https://github.com/JDeun/relational-tool-memory/commit/4325150b77819646de81510851a946e35dd5145f) | [2b7c49b4a](https://github.com/JDeun/relational-tool-memory/commit/2b7c49b4a3c30e0e31fa623cf1abc68ef06b5087) | [코드](../research/evaluations/rtm_repair_memodaydory_crane.py) · [검사](../tests/test_repair_memodaydory_crane.py) · [결과](../research/results/rtm-dory2-crane-0a6608829/crane.json) |
+
+파이썬과 PyTorch가 있는 동일한 맥 환경에서 저장소 루트 기준으로 실행한다. 구현별로 고정한 소스 보관본과 모든 결과를 포함하는 최종 보관본에서 바이트 단위로 비교했다. 부동소수점 계산이 다른 환경에서는 같은 해시를 보장하지 않는다.
+
+```bash
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+dy=research/evaluations/rtm_repair_memodaydory
+python3 "${dy}_kestrel.py" > "$work/kestrel.json"
+cmp "$work/kestrel.json" research/results/rtm-dory2-kestrel-4036c3629/kestrel.json
+python3 "${dy}_finfoot.py" > "$work/finfoot.json"
+cmp "$work/finfoot.json" research/results/rtm-dory2-finfoot-4036c3629/finfoot.json
+python3 "${dy}_thrush.py" > "$work/thrush.json"
+cmp "$work/thrush.json" research/results/rtm-dory2-thrush-4036c3629/thrush.json
+python3 "${dy}_waxbill.py" > "$work/waxbill.json"
+cmp "$work/waxbill.json" research/results/rtm-dory2-waxbill-4036c3629/waxbill.json
+python3 "${dy}_toucan.py" > "$work/toucan.json"
+cmp "$work/toucan.json" research/results/rtm-dory2-toucan-fabfbe9e8/toucan.json
+python3 "${dy}_harrier.py" > "$work/harrier.json"
+cmp "$work/harrier.json" research/results/rtm-dory2-harrier-fabfbe9e8/harrier.json
+python3 "${dy}_pigeon.py" > "$work/pigeon.json"
+cmp "$work/pigeon.json" research/results/rtm-dory2-pigeon-fabfbe9e8/pigeon.json
+python3 "${dy}_magpie.py" > "$work/magpie.json"
+cmp "$work/magpie.json" research/results/rtm-dory2-magpie-fabfbe9e8/magpie.json
+python3 "${dy}_goldfinch.py" > "$work/goldfinch.json"
+cmp "$work/goldfinch.json" research/results/rtm-dory2-goldfinch-770f53f67/goldfinch.json
+python3 "${dy}_nightingale.py" > "$work/nightingale.json"
+cmp "$work/nightingale.json" research/results/rtm-dory2-nightingale-770f53f67/nightingale.json
+python3 "${dy}_oriole.py" > "$work/oriole.json"
+cmp "$work/oriole.json" research/results/rtm-dory2-oriole-770f53f67/oriole.json
+python3 "${dy}_harlequin.py" > "$work/harlequin.json"
+cmp "$work/harlequin.json" research/results/rtm-dory2-harlequin-460572887/harlequin.json
+python3 "${dy}_macaw.py" > "$work/macaw.json"
+cmp "$work/macaw.json" research/results/rtm-dory2-macaw-6907fd555/macaw.json
+python3 -S "${dy}_pelican.py" > "$work/pelican.json"
+cmp "$work/pelican.json" research/results/rtm-dory2-pelican-6907fd555/pelican.json
+python3 "${dy}_canary.py" > "$work/canary.json"
+cmp "$work/canary.json" research/results/rtm-dory2-canary-6907fd555/canary.json
+python3 "${dy}_weaver.py" > "$work/weaver.json"
+cmp "$work/weaver.json" research/results/rtm-dory2-weaver-c2ec9d618/weaver.json
+python3 -S "${dy}_tanager.py" > "$work/tanager.json"
+cmp "$work/tanager.json" research/results/rtm-dory2-tanager-22b7deefe/tanager.json
+python3 "${dy}_flicker.py" > "$work/flicker.json"
+cmp "$work/flicker.json" research/results/rtm-dory2-flicker-22b7deefe/flicker.json
+python3 -S "${dy}_sparrow.py" > "$work/sparrow.json"
+cmp "$work/sparrow.json" research/results/rtm-dory2-sparrow-22b7deefe/sparrow.json
+python3 "${dy}_crane.py" > "$work/crane.json"
+cmp "$work/crane.json" research/results/rtm-dory2-crane-0a6608829/crane.json
+```
+
+12월 27일 07시 58분 KST 읽기 전용 확인에서 GB10의 CPU와 GPU 잠금이 비었고 TANDEM 디렉터리가 없었다. 시드 생성 및 공개 SHA256 기록을 묶은 최초 요청과 허용된 재시도가 모두 자동 승인 검토 시간 초과로 실행 전에 끝났다. 이번에는 추가 시도와 우회를 하지 않았다. 장치에서 생성되는 자료와 집계는 장치에만 남기고 해당 원본의 SHA256만 연구 브랜치에 기록한다. 해시만으로는 원본을 복원할 수 없어 장치 외부 원본 보존 및 완전한 재현 조건을 충족하지 못했다.
+
+다음에는 보호 좌표의 독립 누적을 벗어나도록 한다. 같은 관측 순서와 예산에서 먼저 쓴 관계가 다음 토큰의 은닉 특징을 실제로 바꾸고, 바뀐 특징이 다음 근거의 신뢰도를 정하게 한다. 판독만 늦게 더하는 대조, 깨끗한 특징에서 같은 함수를 누적하는 직접식, 변화를 정확히 전개한 직접식, 무개입·기억 제거·반전과 비교한다. 단순한 덧셈으로 축약할 수 있는지 먼저 검산한다. 정정·철회·재적용으로 장기 상태뿐 아니라 일반 경로도 복원되는지 보고, 새 조건에서 한 환경을 제외했을 때에도 이득이 남는지 확인한다. 외부 경로의 축약이 가능하면 구조의 고유 이득으로 세지 않는다.
