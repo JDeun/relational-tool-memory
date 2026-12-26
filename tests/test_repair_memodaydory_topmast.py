@@ -19,8 +19,8 @@ class Topmast(unittest.TestCase):
         choices, clean = tm.decide((8, 2, 1, 2))
         self.assertTrue(clean)
         self.assertEqual(choices["gated"], (1, 1))
-        # h=15,f=9, C=5,D=3 also stays. A larger difference, with
-        # a smaller mass, can move a weighted flip back to a hold.
+        # h=15, f=12, C=5, D=6. Raw contrast wins, but hC=75
+        # exceeds fD=72 after gating, so the decision becomes a hold.
         choices, clean = tm.decide((10, 3, 1, 5))
         self.assertTrue(clean)
         self.assertEqual(choices["weighted"], (1, -1))
