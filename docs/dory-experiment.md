@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [관계에 따른 위치 선택과 확률 추출](#관계가-필요한-순간과-확률-추출-뒤의-정정) | 맥의 새 망 24개에서 채널 순서를 바꿔 두 번 읽으면 다수결과 같았다. 대칭이 깨진 합성 환경 45개 중 22개에서는 다수결이 손해였다. 정정 후 원래 경로 전체를 다시 읽지 않아도 됐지만 직접 계산도 같았다. |
 | [복사된 관측과 생성 복원](#복사한-응답과-정정-뒤-달라지는-토큰) | 맥 합성에서 재측정이 드물면 유료 확인을 포기하는 편이 유리했다. 정정 뒤 21,504개 토큰 중 5,585개를 재생성해 전수 계산과 같은 답과 상태를 복원했다. 직접식도 같은 수를 생성했다. |
 | [반복 확인과 늦게 도착한 질문](#반복-확인의-한계와-늦게-도착한-질문의-기억) | 네 사건 후에 결정되는 두 질문을 한 헤드에서 복구했다. 직접식과 같았다. 중간 층에서 한 시점만 고치면 합성곱 이력은 네 시각 뒤에 같아져도 행렬 차이는 남았다. |
 | [검사 신뢰도와 사건 누적](#검사기를-언제-믿고-어떤-사건을-남길까) | 검사기의 방향을 모르면 반복 검사만으로 최저 점수가 오르지 않았다. 맥의 소형 망에서 한 헤드에 저장한 값으로 정정 후 답을 복원했고, 새 과제에서 직접식과 같은 88.67%를 얻었다. |
@@ -28806,3 +28807,271 @@ REDSHANK의 두 방식은 A를 두 번 지지한 경계에서만 다수결과 �
 ### WILLET · 채널 대칭 가정이 무너질 때
 
 독립 유리수 계산으로 두 채널 지지 건수 0~5의 모든 분포에서 사전확률이 비대칭일 때의 손실을 계산한다. 충돌 다섯 건에서 채널별 신뢰도 5/8·3/4·7/8의 모든 쌍, A 사전확률 1/8·1/4·1/2·3/4·7/8을 교차한다. 정답은 적합 채널의 현재 부호다. 현재 네 신호 조합을 균등하게 대입한다. 최적 비대칭 판독, 다수결, 반대 지지 수에서 서로 반대 채널을 골라야 하는 8개 규칙 중 분포별 최선, 추가 독립 충돌 확인 한 번을 비용 1/128에 요청할 수 있는 비대칭 판독을 비교한다. 비용은 현재 신호와 기존 기록을 본 뒤 확인을 요청한 경우에만 지불한다. 추가 확인의 순이득, 모든 대칭 판독의 한계, 어떤 조건에서 약한 근거를 다시 확인할지 계산한다. 동률은 무확인, A 선택 순이다. 두 질문이 같은 부호를 요구하므로 확인 비용을 중복 산정하지 않는다. 직접 계산과 같은 분포 정보를 쓴다.
+
+## 관계가 필요한 순간과 확률 추출 뒤의 정정
+
+**조건이 맞으면 관계 기억을 내부에 써서 강한 직접 계산과 같은 판단을 내릴 수 있었다.** 신호가 충돌할 때 채널을 바꿔 두 번 읽자 새로운 망 24개에서 가능한 1,152개 조합 모두 다수 채널과 같았다. 하지만 비대칭 장치 45개 중 22개에서는 다수결보다 더 나은 규칙이 있었다. 확률적으로 뽑은 답을 정정할 때 원래 경로 전체를 다시 실행할 필요도 줄었지만 직접 계산도 같은 이득을 얻었다.
+
+아래는 맥의 폭 8 무작위 망과 독립 확률 계산이다. 각 망은 선형 주의 0·2·4번과 MLP 1·3번을 사용한다. 도구의 두 신호와 출력이 합성이며 한 도구에서 질문을 반복한 것을 별도 독립 관측으로 세지 않았다. 실제 Dory2.0 4B의 성능이나 하드웨어 효율은 이번 결과로 판정하지 않았다. 직접 계산보다 높은 정확도 조건을 넘지 않아 채택 후보와 독립 실측이 없다.
+
+### 위치를 고르면 고정한 한 층보다 나은가
+
+AUK의 새 도구는 두 신호 A와 B 중 하나를 따른다. 어느 쪽인지는 숨겨져 있다. 과거 여덟 번 각각 진짜 채널과 같은 결과를 낼 확률은 7/8이다. 두 신호와 과거 결과가 일치한 부호의 평균을 기록하고, 현재 신호에 답할 때 한 번만 첫 값 헤드에 쓴다. 맥의 무작위 소형 망 세 개마다 학습 도구 192개 안에서 세 묶음 교차검증으로 위치를 골랐다. 학습 후 만든 평가 도구는 망마다 192개다. 한 도구에 네 신호 조합과 두 질문을 주며 같은 조합에서 지금 답하거나 한 토큰 뒤에 답한다.
+
+| 방식 | 전체 4,608개 | 신호가 다를 때 2,304개 | 두 질문 모두 맞힌 쌍 2,304개 |
+|---|---:|---:|---:|
+| 기억 없이 별도 판독 학습 | 3,400 | 1,096 | 1,700 |
+| 0번 고정 | 4,044 | 1,837 | 1,775 |
+| 2번 고정 | 4,140 | 1,863 | 1,894 |
+| 4번 고정 | 3,528 | 1,224 | 1,699 |
+| 관계 강도와 시점으로 위치 선택 | 4,212 | 1,928 | 1,948 |
+| 선택 위치에 쓰기 생략 | 3,450 | 1,146 | 1,453 |
+| 두 열 교환 | 2,680 | 391 | 1,180 |
+| 같은 위치에서 정규화 전 직접 덧셈 | 4,212 | 1,928 | 1,948 |
+| 최종 은닉값과 관계의 교차곱을 넣은 판독 | 4,524 | 2,220 | 2,262 |
+| 과거와 더 자주 일치한 채널 선택 | 4,536 | 2,232 | 2,268 |
+
+선택한 층은 즉시·지연 질문에서 각각 약한 관계와 강한 관계 순으로 첫 망 (0,0)·(0,2), 둘째 (2,2)·(2,0), 셋째 (2,2)·(2,2)였다. 2번 고정과 비교해 149개를 고치고 77개를 잃었다. 셋째 망은 2번 고정과 같았고 둘째 망에서 0번 고정과의 차이는 도구 하나를 빼면 최저 −1이었다. 신호가 일치할 때 무기억 경로가 맞힌 20개를 잃었다. 채널 선택과 비교하면 35개를 고치고 359개를 잃었다.
+
+여기서는 **어느 채널이 적합한지에 대한 사후확률이 직접 계산의 한계도 알려 준다.** A와 B가 맞은 횟수를 i,j라 하면 두 가설의 사전확률이 같고 각 관측의 우도비가 7, 1, 1/7 중 하나이므로 사후비는 7^(i−j)다. 다른 채널이 공정한 독립 부호이므로 진짜 채널의 일치 횟수는 이항(8,7/8), 다른 쪽은 독립 이항(8,1/2)이다. 두 분포를 전부 합하면 다수 채널의 기대 적중률은 충돌에서 95.38336%, 전체에서 97.69168%다. 이 분포와 정보만으로 이보다 높은 기대 적중률은 불가능하다. 이 한계는 미지의 규칙이나 다른 도구 환경 전반에 대한 결론으로 확장할 수 없다.
+
+### 관계가 필요한 질문에만 쓰고 결과를 정정하기
+
+KITTIWAKE는 신호가 같으면 쓰지 않고, 충돌할 때만 답이 필요한 시점에 개입했다. 새 도구에서 두 신호를 같게 만든 관측 3건과 다르게 만든 관측 5건을 분리했다. 각 관측 결과는 3/4 확률로 진짜 채널을 따른다. 충돌에서 A를 지지하는 수에서 B를 지지하는 수를 뺀 값을 d라고 놓고, A를 따를 확률 p=3^d/(1+3^d)와 B의 확률 1−p를 사용했다. 이 규칙은 실험의 알려진 확률 모형에서 주어졌다. 학습한 것은 입력 신호를 읽는 키, 개입 위치와 최종 판독이다.
+
+두 충돌 토큰의 A 부호에 맞춰 키 k를 학습했다. 정규화한 첫 헤드 질의 q에 대해 임시 행렬 증가분 √3 k(p,1−p)ᵀ의 판독 효과는 (qᵀk)(p,1−p)다. 직접 경로는 이 두 수를 같은 위치에서 정규화 전에 더한다. 앞의 3은 키 차원이다. 쓰기를 생략하는 신호 일치 조건과 전송 오류를 주입한 새 시험이므로 AUK와 단순히 적중률 차이를 빼서 구조 변화의 효과로 해석할 수 없다.
+
+| 방식 | 전송 오류가 있을 때 | 원기록으로 정정 후 | 정정 후 두 질문 동시 적중 |
+|---|---:|---:|---:|
+| 무기억 | 3,456 | 3,456 | 1,728 |
+| 조합 토큰에서만 쓰기 | 3,982 | 4,337 | 2,131 |
+| 0번 고정 | 3,980 | 4,310 | 2,104 |
+| 2번 고정 | 3,994 | 4,340 | 2,139 |
+| 4번 고정 | 3,810 | 3,999 | 1,850 |
+| 질문 시점에 선택한 위치에 쓰기 | 4,012 | 4,368 | 2,184 |
+| 선택 위치에서 쓰기 제거 | 3,468 | 3,468 | 1,254 |
+| 채널 확률 교환 | 2,900 | 2,544 | 1,272 |
+| 직접 덧셈, 다수 채널, 출력 교차곱 각각 | 4,012 | 4,368 | 2,184 |
+
+첫 충돌의 전송 오류를 원래 관측과 대조해 바로잡자 620개 판단이 바뀌었다. **488개를 고치고 132개를 잃어 4,608개 중 4,368개(94.79%)를 맞혔다.** 원래 도구 관측도 1/4 확률로 틀리므로 전송 오류를 고쳐도 개별 답이 틀릴 수 있다. 신호 일치 2,304개는 모두 맞혔다. 세 망에서 즉시·지연 선택 위치는 (2,0), (0,2), (0,2)였다. 2번 고정 대비 45개를 고치고 17개를 잃었다. 둘째 망에서는 2번과, 셋째 망에서는 4번과 동점이었다.
+
+철회와 재적용, 채널 구분에 무관한 일치 관측 한 건 반전에서 의도한 가중치·기입 행렬·후속 상태·은닉값·점수와 예측을 복원했다. 최대 오차는 0이었다. 다수 채널과 출력 교차곱, 같은 위치 직접 덧셈 모두 정정 전후 개별 판단까지 일치했다. 직접 계산보다 앞선다는 주장은 기각했다.
+
+### 약한 근거에서 같은 선택을 재현하는지 전수 검사
+
+DUNLIN에서는 이전 자료를 쓰지 않고 새 망 12개를 각각 새 학습 도구 192개로 훈련했다. 다섯 번의 충돌 중 A를 지지한 수 i가 0부터 5까지인 여섯 경우와 현재 신호 네 조합, 두 시점을 모두 확인했다. 평가용 정답은 예측 후에 확률 질량으로 붙였다. 정확히 같은 채널을 따르는 두 질문이므로 각각의 성공 확률을 곱하지 않았다.
+
+**576개 조합 중 하나가 다수 채널과 달랐다.** 아홉 번째 망에서 A를 두 번만 지지하고 지금 신호가 (−1,+1)인 즉시 질문이었다. 이 망은 즉시 2번, 지연 4번을 골랐다. 12개 망 모두에서 같은 위치의 직접 덧셈은 내부 쓰기와 모든 선택이 같았다. 576은 독립 표본 수가 아니다.
+
+숨은 채널을 따를 확률을 r이라 두면 A 채널이면서 지지 수 i일 질량은 이항(5,r)의 i번째 질량의 절반이다. B 채널이면 같은 분포에서 5−i번째 질량의 절반이다. 실제 분포만 바꾸고 학습한 판독과 기록 가중치 계산은 유지했다. 아래 수치는 12개 망을 균등하게 평균한 기대 적중률이다.
+
+| r | 무기억 | 조합 시점에만 쓰기 | 2번 고정 | 선택한 위치에서 쓰기 | 두 질문 동시 적중 | 다수 채널과 출력 보정 각각 |
+|---|---:|---:|---:|---:|---:|---:|
+| 5/8 | 75% | 84.82189% | 85.73895% | 86.16810% | 85.88200% | 86.23962% |
+| 3/4 | 75% | 92.66968% | 94.18335% | 94.73267% | 94.54956% | 94.82422% |
+| 7/8 | 75% | 97.21775% | 98.87028% | 99.15066% | 99.08835% | 99.19739% |
+
+동시 적중 열만 선택한 내부 방식의 두 질문 공동 확률이다. 두 직접 대조는 각 질문과 동시 적중이 같다. 관측 결과를 전부 복구해도 신호가 충돌하면 다수결과 반대로 고르는 것이 기대 손실로 이어진다. 두 질문 중 하나만 반대로 고르면 그 쌍의 동시 적중은 불가능하다.
+
+### 드문 기록에 가중치를 줄 때와 두 채널을 바꿔서 읽을 때
+
+REDSHANK는 다시 새 망 12개를 학습했다. 학습 묶음 안에서 지지 수별로 도구의 총 가중치를 같게 했다. 없는 관측은 더하지 않았다. 가중치를 주지 않은 경우 576개 중 2개가 다수 채널과 달랐다. 균형을 맞추자 3개가 달라졌다. 모두 A를 두 번 지지한 경우였다. r=3/4에서 개별 적중률이 94.64111%에서 94.54956%, 동시 적중률이 94.27490%에서 94.00024%로 내려갔다. 다른 두 신뢰도에서도 낮아져 빈도 조정은 기각했다.
+
+SANDERLING은 두 채널이 동등한 역할을 한다는 가정 자체를 이용했다. 현재 신호가 다를 때만 같은 판독기로 (p,1−p)와 (1−p,p)를 읽었다. 첫 점수에서 둘째 점수를 빼면 두 방향에 공통인 편향은 사라진다. 이때 충돌 한 건의 **판독 비용이 한 번에서 두 번으로 늘어난다.** 망과 도구는 전부 새로 만들었다.
+
+| 24개 망 평균 | 원래 한 번 판독 | 한 번 판독의 공동 적중 | 두 점수 차이의 개별·공동 적중 | 직접 덧셈 두 번·다수 채널·출력 보정 각각 |
+|---|---:|---:|---:|---:|
+| r=5/8 | 86.16810% | 85.88200% | 86.23962% | 86.23962% |
+| r=3/4 | 94.73267% | 94.54956% | 94.82422% | 94.82422% |
+| r=7/8 | 99.15066% | 99.08835% | 99.19739% | 99.19739% |
+
+한 번 판독에서는 1,152개 조합 중 2개가 다수결과 달랐다. 두 번 판독하면 다른 선택이 없었고 충돌에서 다수 채널 방향으로 잰 최소 점수 차이는 0.47316이었다. 등록한 개선 조건은 통과했지만 **다수결과 전부 같다는 것은 다수결의 오류도 같이 낸다는 뜻**이다. 같은 위치에서 계산한 직접 대조와도 모든 선택이 같았다. 다른 입력 부호 체계나 다른 망 전반에서 성립하는 보장은 없다.
+
+### 비대칭 도구에서는 대칭 규칙이 언제 손해인가
+
+WILLET은 실제 망을 쓰지 않고 분포 자체에서 손실을 계산했다. 숨은 채널 A의 사전확률 다섯 가지와 각 채널이 맞을 때 해당 채널을 지지할 확률 u,v 세 가지씩을 교차했다. A 지지 수 i와 5−i에서 서로 반대 채널을 선택하는 여덟 규칙 중 최선은 45개 환경 모두에서 다수결이었다. 하지만 **22개 환경에서 가장 좋은 대칭 규칙도 비대칭 사후확률 판독에 뒤졌다.** 평균 손실은 2.22384%p였다. u=5/8, v=7/8, A의 사전확률 7/8 또는 그 반대 조건에서는 8.77190%p를 잃었다.
+
+관측을 읽은 뒤 A일 확률을 q라 하고 추가로 독립적인 충돌을 한 번 만들어 확인하는 비용을 f=1/128이라 하자. A를 보고할 때와 B를 보고할 때 각각 선택을 바꿔 얻을 수 있는 이득이 비용을 넘으려면 다음 두 부등식이 모두 필요하다.
+
+- q·u − (1−q)·(1−v) > f
+- (1−q)·v − q·(1−u) > f
+
+따라서 신호가 충돌하고 (1−v+f)/(1+u−v) < q < (v−f)/(1−u+v)인 경우에만 추가 확인했다. 현재 신호가 같으면 어느 채널이 맞아도 답이 같아 확인하지 않았다. 다섯 건의 지지가 모두 한쪽이면 이번 범위에서는 추가 확인이 한 번도 필요하지 않았다. 반면 A를 한 번만 지지했는데도 확인할 가치가 있던 환경이 7개였다. 지지 수만으로 결정하기 어렵다.
+
+| 45개 환경 균등 평균 | 적중률 | 비용을 뺀 순점수 |
+|---|---:|---:|
+| 최선의 대칭 규칙 | 93.42041% | 93.42041 |
+| 사전확률과 채널별 신뢰도를 반영 | 95.64425% | 95.64425 |
+| 필요할 때만 한 번 더 확인 | 96.20967% | 96.16971 |
+
+전체 요청의 5.11576%에 추가로 확인했고, 42개 환경에서 순점수가 올랐다. 하나의 행동 결과를 예측하며 두 질문을 독립 기회로 합산하지 않았다. 이 수치는 각 환경의 실제 확률을 알고 있을 때의 기댓값이다. 그러한 확률을 새 도구에서 학습하는 비용은 들어 있지 않다. 추가 확인 뒤 가능한 네 가지 반응을 직접 열거해도 같은 최적값이었다.
+
+### 장치가 과거 결과를 복사할 때 언제 다시 확인할까
+
+ARCTICTERN에서는 처음에 좋은 상태일 확률이 7/8이고, 시기마다 확률 1/8로 상태가 바뀐다. 강한 후보와 비교할 때 기준 장치의 새 측정률 p는 좋은 상태에서 3/4, 나쁜 상태에서 1/4이다. 약한 후보와 비교할 때는 항상 새로 측정한다. 어느 시기에 별도 점검을 할지 고를 수 있다. 점검은 강한 쪽에서 새로 측정했는지 알려 준다. 이 비트만 다음 시기 판단에 넘긴다.
+
+후보가 강한지 약한지는 반반이다. 첫 부호를 확인해 음수일 때만 초기화하거나, 항상 초기화하거나, 둘 다 하지 않고 적중률 75%인 수단을 쓸 수 있다. 초기화 뒤 부호가 바뀔 때만 다음 사건에서 후보를 신뢰한다. 여덟 시기의 점검비와 첫 확인·초기화 비용을 모두 뺀 평균 순점수다.
+
+| 점검 한 번의 비용 | 점검 없이 최초 판단 유지 | 최선 주기적 점검 | 사전에 고른 최선 일정 | 상황에 따른 점검 | 평균 점검 수 | 무시 후 다시 신뢰할 기회를 연 확률 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 75.24106 | 75.33501 | 75.33501 | 75.33501 | 7.549 | 43.66% |
+| 1/1024 | 75.24106 | 75.25491 | 75.26843 | 75.27613 | 2.831 | 39.79% |
+| 1/256 | 75.24106 | 75.19223 | 75.24106 | 75.24106 | 0 | 0% |
+| 1/64 | 75.24106 | 75.04575 | 75.24106 | 75.24106 | 0 | 0% |
+
+1/1024에서 미리 정한 최선의 일정은 5·7시기였다. 반면 적응 방식은 4시기에 처음 점검하고 그 결과에 따라 뒤의 점검을 선택했다. 사후확률 대신 정규화 전 상태별 확률 질량을 직접 전파한 경우도 같은 최적값을 얻었다. 전환이 없는 장치에 이 계획을 그대로 쓰면 점검 없이 75.54321점이던 것이 75.49219점으로 낮아졌다. 전환 확률 1/2일 때는 75.06256점에서 75.09618점으로 높아졌다.
+
+### 변화가 있는지 불명확할 때도 점검할 가치가 있을까
+
+WHIMBREL은 새로운 여섯 시기를 사용했다. 최초 좋은 상태 확률은 15/16, 강한 쪽의 좋은 상태·나쁜 상태 독립 측정률은 13/16과 3/16이다. 상태가 고정된 S와 시기마다 전환 확률이 1/4인 D 중 하나가 계속 유지된다. 각 세계를 미리 알되 점검하지 않는 최적 계획을 기준으로, 두 세계 중 작은 개선량을 최대화했다.
+
+| 비용 | S의 개선량 | D의 개선량 | 보장하는 개선량 | 두 세계를 반반으로 가정한 계획의 최저 개선량 |
+|---|---:|---:|---:|---:|
+| 1/4096 | +0.01558 | +0.02245 | +0.01558 | −0.01192 |
+| 1/2048 | +0.00918 | +0.01049 | +0.00918 | −0.03493 |
+| 1/1024 | 0 | 0 | 0 | −0.03631 |
+| 1/512 | 0 | 0 | 0 | 0 |
+| 1/256 | 0 | 0 | 0 | 0 |
+
+1/2048에서 S의 최적 계획 하나로 두 세계에서 모두 개선됐다. S에서 이보다 잘할 수 없으므로 하한과 상한이 같다. 기대 점검 횟수는 S에서 1.398회, D에서 1.452회다. 무시 후 다시 신뢰 기회를 여는 확률은 각각 3.98%와 5.20%다. 1/1024 이상에서는 점검 없이 얻는 점수를 두 세계 모두에서 엄격히 넘는 계획이 없었다. 혼합비별 최적 계획과 최악 개선량을 유리수로 맞추고 별도의 전방 계산으로 검산했다. 이 보장은 명시한 두 세계와 관측 권한에 한정되며 직접식에도 그대로 적용된다.
+
+### 1위가 그대로여도 실제 추출한 답은 바뀐다
+
+BLUEGANNET의 두 토큰 예시에서 비정규 가중치가 (3,1)에서 (2,1)로 바뀌면 둘 다 첫 토큰이 1위다. 그러나 균등수 0.7은 첫 토큰의 누적확률 0.75보다 작고 2/3보다 크다. 정정 전에는 첫 토큰을 뽑고 정정 후에는 둘째를 뽑는다.
+
+원래 선택에 바로 앞선 누적확률의 최댓값이 균등수 이하이고, 선택까지 누적확률의 최솟값이 균등수보다 크면 같은 토큰을 뽑는다. 좌표별 범위를 독립적으로 허용하면 앞쪽 가중치를 모두 높이고 뒤쪽 가중치를 모두 낮출 때 첫 경계의 최대를 얻는다. 다음 경계에서는 방향을 바꾸면 최솟값을 얻는다. 따라서 이 조건은 그 상자에서는 필요충분하다. λ=5/4에서 합성 360개 중 좌표별 범위를 쓰면 210개, 가장 넓은 범위로 통일하면 145개를 보장했다. 83개는 탐색 끝까지 안전했다. 나머지 277개에서는 마지막 안전 격자의 바로 다음에서 선택이 바뀌는 꼭짓점이 있었다.
+
+SKUA는 망 세 개에서 이 문제를 시험했다. 검벨 추출은 온도로 나눈 각 점수에 해당 시각과 토큰에 고정한 검벨 난수를 더하고 1위를 고른다. 같은 난수로 비교할 때는 원래 점수 차이 대신 난수까지 포함한 차이를 써야 한다. 역누적 추출은 토큰 번호 순으로 확률을 더해 균등수를 처음 넘는 토큰을 고른다. 각 방식의 정정 전후에 같은 난수를 주었다.
+
+한 경계 양쪽 집합을 A,B라 하고 점수 변화를 hᵢ라 하자. 앞뒤 확률 질량의 로그 비율 변화는 A 안의 exp(hᵢ)의 가중평균 로그에서 B의 대응값을 뺀 것이다. 따라서 경계 양쪽에서 하나씩 택한 모든 쌍의 점수 차이 변화 중 최솟값과 최댓값 사이에 있다. 균등수의 로그 오즈와 원래 로그 비율의 차이가 이 변화 상한보다 충분히 클 때만 판독을 생략했다. 경계에 닿는 경우는 보수적으로 다시 읽었다.
+
+| 추출과 온도 | 첫 분기가 있던 행 / 672 | 뒤에서 처음 분기 | 분기 시 1위가 같던 행 | 기존 1위 기준의 거짓 통과 | 검사 가능 시각 | 전체 쌍 공통 상한으로 통과 | 경계별 상한으로 통과 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 역누적 0.5 | 96 | 35 | 76 | 21 | 9,367 | 7,404 | 7,430 |
+| 역누적 1.5 | 26 | 12 | 23 | 5 | 10,389 | 8,847 | 8,878 |
+| 검벨 0.5 | 23 | 9 | 15 | 3 | 10,421 | 9,673 | 9,985 |
+| 검벨 1.5 | 8 | 0 | 7 | 0 | 10,632 | 10,305 | 10,467 |
+
+두 추출 방식에서 새 경계 검사는 첫 분기를 잘못 통과시키지 않았다. 같은 행에서 정정 전후 입력이 같은 시각까지만 셌다. 서로 다른 추출 방식에 쓰인 난수표는 서로 다르다.
+
+### 확률 추출 후 정정·철회·재적용을 검증한 결과
+
+FULMAR는 새 망 세 개에서 원래 답을 생성할 때 앞부분 0·1·2·4·8개를 각각 제외한 뒤쪽의 최소 반경을 저장했다. 정정 후 바뀐 4번 행렬의 차이로 통과 가능한 가장 짧은 앞부분을 골랐다. 그만큼 다시 생성한 결과가 같으면 나머지를 복사하고 마지막 상태를 고쳤다. 다르면 남은 토큰도 다시 생성했다. MURRE는 첫 분기와 앞부분 길이만으로 생성량을 따로 검산했다.
+
+| 추출과 온도 | 행렬이 달라진 행 | 답이 달라진 행 | 뒤쪽 복사 성공 행 | 재생성 토큰 / 10,752 | 도구 하나 제외 시 최소 절약 토큰 |
+|---|---:|---:|---:|---:|---:|
+| 역누적 0.5 | 672 | 87 | 578 | 4,181 | 5,538 |
+| 역누적 1.5 | 672 | 26 | 644 | 2,734 | 6,801 |
+| 검벨 0.5 | 672 | 23 | 648 | 1,105 | 8,193 |
+| 검벨 1.5 | 672 | 10 | 662 | 500 | 8,767 |
+
+각 행에서 정정할 때마다 네 입력을 다시 읽었다. 672행이면 표에 2,688단계를 더한다. 철회에서는 이후 재생성 수가 0이었다. 재적용은 첫 정정과 같았다. 정정과 무관한 도구 7을 별도 검사했다. 세 층의 순환 행렬과 합성곱 이력을 전수 계산과 비교한 최대 오차는 2.08×10⁻¹⁴ 이하였다. 토큰 오류도, 같은 행에서 직접 계산과 달라진 작업량도 없었다.
+
+저장 비용은 서로 다르다. 입력·생성 토큰과 마지막 캐시 외에 시각 3의 행렬, 마지막 전달 행렬, 내림한 다섯 반경이 행당 490바이트다. 별도로 난수표를 FP64로 두면 16개 토큰에 역누적은 128바이트, 검벨은 4,096바이트다. 무관 도구까지 포함한 768행에서 온도와 경로에 같이 쓰는 난수표는 각각 98,304바이트와 3,145,728바이트였다. 이 실험은 표를 저장했다. 난수를 다시 만드는 구현에서는 메모리와 계산 비용이 달라진다.
+
+### 원래 토큰을 더 많이 보존하는 추출
+
+GODWIT은 출처를 고르고 그 출처의 응답을 뽑는 두 단계 합성 모형을 유리수로 검산했다. 정정 전후의 각 분포는 같게 유지하면서, 원래 경로와 새 경로를 어떻게 짝짓는지 바꿨다.
+
+| 추출 결과를 짝짓는 방법 | 전체 경로 일치율 | 첫 분기부터 다시 만드는 기대 토큰 | 정정 때 원래 분포 조회 | 새 분포 조회 | 계산에 두는 확률 수 |
+|---|---:|---:|---:|---:|---:|
+| 두 단계에 같은 균등수 사용 | 1/6 | 4/3 | 0 | 2 | 3 |
+| 직전까지 같을 때 이번 일치량 최대화 | 1/3 | 7/6 | 3/2 | 2 | 6 |
+| 여섯 경로 전체에서 일치량 최대화 | 1/2 | 1 | 3 | 3 | 12 |
+
+첫 출처가 달라질 확률은 모두 1/2였다. 남은 응답까지 생각해야 전체 경로의 가능 한계인 1−총변동거리=1/2에 도달했다. 마지막 방법은 길이 L과 선택지 B에서 두 경로표에 2·B^L개가 필요하다. 매번 조건부로 최대한 보존하는 방법도 기존 역누적과 같은 난수를 썼을 때 서로 다른 새 경로를 줄 확률이 3/8이다. 추출 규칙 자체를 바꿀 수 있을 때만 적용하는 것이 타당하다.
+
+AVOCET은 원래 토큰 i의 누적확률 구간에서 균등수의 상대 위치 v를 이용했다. 원래와 정정 분포를 p,q라 하자. v가 min(1,qᵢ/pᵢ)보다 작으면 i를 유지한다. 그러면 각 토큰에서 min(pᵢ,qᵢ)만큼 원래 선택을 남긴다. 거절 시 남은 구간을 다시 0~1로 펴서 max(q−p,0)에 비례해 뽑는다. 따라서 최종 질량은 원래 남긴 몫과 부족한 몫의 합인 q다. 한 번 갈라진 뒤에는 정정 경로에서 일반 역누적을 계속했다.
+
+정정 전후 i와 다른 토큰의 점수 차이가 Lᵢ‖Δ‖ 이하로 바뀌면 qᵢ/pᵢ는 1/(pᵢ+(1−pᵢ)exp(Lᵢ‖Δ‖)) 이상이다. 이 하한이 v를 넘는지로 같은 토큰을 보장했다. 새 망에서 온도 0.5일 때 672행 가운데 첫 분기 행이 58개에서 11개, 달라진 토큰은 635개에서 118개로 줄었다. 온도 1.5에서는 22행·111개에서 0행·0개로 줄었다. 이는 이 난수표에서 나온 관측이며 정정 분포 자체가 같다는 의미는 없다.
+
+### 원래 분포를 복구하는 비용까지 줄이기
+
+LAPWING은 새 망에서 일치량을 늘리려고 원래 망까지 다시 실행하는 비용을 셌다. 검사할 앞부분이 있는 행은 최초 네 입력부터 다시 계산했다. 최초 분기까지 또는 검사할 앞부분의 끝까지만 원래 경로를 유지했다. 아래는 각 온도에서 정정 대상 672행의 첫 정정이다. 역누적과 조건부 결합은 각각 자기 방식으로 처음부터 생성한 결과를 기준으로 검증했다.
+
+| 온도 | 방식 | 정정 입력 | 원래 입력 재실행 | 새 토큰 | 원래 토큰 재계산 | 전체 단계 | 첫 분기 행 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0.5 | 역누적 | 2,688 | 0 | 3,833 | 0 | 6,521 | 55 |
+| 0.5 | 조건부 결합 | 2,688 | 1,844 | 1,226 | 981 | 6,739 | 17 |
+| 1.5 | 역누적 | 2,688 | 0 | 2,527 | 0 | 5,215 | 18 |
+| 1.5 | 조건부 결합 | 2,688 | 1,068 | 604 | 517 | 4,877 | 6 |
+
+온도 0.5에서 새로 만든 토큰이 2,607개나 줄었는데도 실제 전체 망 단계는 218개 늘었다. 두 온도 모두에서 작업량을 줄인다는 가설은 기각했다. 철회 때는 양쪽 모두 네 입력만 처리했고 재적용은 정정과 같았다. 최대 상태 오차는 1.87×10⁻¹⁴ 이하였다.
+
+SANDPIPER는 이 비용을 두 부분으로 나눴다. 먼저 2번의 임시 판독을 고쳐도 시각 3에서 0·2번 전체 상태와 4번 합성곱 이력은 그대로였다. 보관한 원래 4번 행렬만 대입해 원래 시작 상태를 복구할 수 있었다. 다음으로 두 경로가 같은 토큰을 읽는 동안에는 **원래 망을 다시 돌리지 않고 4번 행렬 차이만 전달**했다. 매 시각 원래 행렬에서 정정 행렬을 뺀 차이에 같은 감쇠와 세 갱신을 적용하고, 이를 질의로 읽어 정규화 직전에 더했다. 이 보조 판독은 원래 확률을 얻기 위한 것이며 실제 토큰이 달라지면 즉시 멈췄다.
+
+| 새 망의 온도 | 전수 생성 | 역누적 | 두 경로 모두 재실행할 때 | 원래 시작 상태만 복구할 때 | 차이 전달 시 전체 망 단계 | 별도 차이 전달과 보조 판독 횟수 각각 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.5 | 13,440 | 6,204 | 6,168 | 4,508 | 3,687 | 821 |
+| 1.5 | 13,440 | 5,012 | 4,334 | 3,498 | 3,137 | 361 |
+
+두 경로를 모두 재실행하는 비용과 시작 상태만 복구하는 비용은 실제 첫 분기와 검사 길이로 재구성했다. 차이 전달 방식과 역누적은 직접 실행했다. 차이 전달 방식에서 정정 후 생성한 토큰은 각각 999개와 449개였다. 무관 도구와 철회·재적용까지 모든 토큰이 전수 계산과 같았고 최대 상태 오차는 7.11×10⁻¹⁵ 이하였다. 전체 망 단계는 두 온도에서 모두 줄었다. 같은 원리를 직접식에 적용하면 보조 판독 횟수까지 같았다.
+
+각 행의 최초 준비에는 네 입력과 16개 생성, 매 생성 위치에서의 전달과 반경 계산이 필요하다. 490바이트와 난수 128바이트 외에 보조 판독용 임시 텐서가 필요하다. 검산용 전수 대조는 16×32개 원래 확률까지 따로 들고 있다. 표는 정정 때만 센 단계이며 특정 하드웨어에서의 실행 시간, 할당량, 전체·추가 피크 RSS가 줄었다는 증거로 쓰지 않는다.
+
+### 재현과 다음 실험 · 채널 비대칭과 선택적 확인
+
+| 실험 | 등록 | 구현 | 결과 | 파일 |
+|---|---|---|---|---|
+| ARCTICTERN | [bdd0a95ea](https://github.com/JDeun/relational-tool-memory/commit/bdd0a95ea437bbda26df5b15d4698db7e78da017) | [39be1ab27](https://github.com/JDeun/relational-tool-memory/commit/39be1ab2728f96dd79dbfdbcdd502dd5d54974b8) | [88b96dde2](https://github.com/JDeun/relational-tool-memory/commit/88b96dde2b6ec9899673788c6fb43228f61c6b30) | [코드](../research/evaluations/rtm_repair_memodaydory_arctictern.py) · [검사](../tests/test_repair_memodaydory_arctictern.py) · [결과](../research/results/rtm-dory2-arctictern-bdd0a95ea/arctictern.json) |
+| BLUEGANNET | [bdd0a95ea](https://github.com/JDeun/relational-tool-memory/commit/bdd0a95ea437bbda26df5b15d4698db7e78da017) | [39be1ab27](https://github.com/JDeun/relational-tool-memory/commit/39be1ab2728f96dd79dbfdbcdd502dd5d54974b8) | [5201346f6](https://github.com/JDeun/relational-tool-memory/commit/5201346f6a042be73da3d221e58c08c2e57c9267) | [코드](../research/evaluations/rtm_repair_memodaydory_bluegannet.py) · [검사](../tests/test_repair_memodaydory_bluegannet.py) · [결과](../research/results/rtm-dory2-bluegannet-bdd0a95ea/bluegannet.json) |
+| AUK | [bdd0a95ea](https://github.com/JDeun/relational-tool-memory/commit/bdd0a95ea437bbda26df5b15d4698db7e78da017) | [39be1ab27](https://github.com/JDeun/relational-tool-memory/commit/39be1ab2728f96dd79dbfdbcdd502dd5d54974b8) | [7e3a3e78b](https://github.com/JDeun/relational-tool-memory/commit/7e3a3e78bec166eb524ff998d6802bb452c780dd) | [코드](../research/evaluations/rtm_repair_memodaydory_auk.py) · [검사](../tests/test_repair_memodaydory_auk.py) · [결과](../research/results/rtm-dory2-auk-bdd0a95ea/auk.json) |
+| SKUA | [851cf2a99](https://github.com/JDeun/relational-tool-memory/commit/851cf2a99bb4e49b0bc224317c9fe2d814fa4186) | [42ef1dea7](https://github.com/JDeun/relational-tool-memory/commit/42ef1dea79d7d3efaecc718c8613fb365a455fff) | [0fe09ab14](https://github.com/JDeun/relational-tool-memory/commit/0fe09ab14b32f73d50ce892fe2e7154043d82aab) | [코드](../research/evaluations/rtm_repair_memodaydory_skua.py) · [검사](../tests/test_repair_memodaydory_skua.py) · [결과](../research/results/rtm-dory2-skua-851cf2a99/skua.json) |
+| FULMAR | [851cf2a99](https://github.com/JDeun/relational-tool-memory/commit/851cf2a99bb4e49b0bc224317c9fe2d814fa4186) | [a109de8f5](https://github.com/JDeun/relational-tool-memory/commit/a109de8f551dd8b67dde0fedbfee5f6b26872c69) | [de905c4be](https://github.com/JDeun/relational-tool-memory/commit/de905c4be449bb03fcd251519f09b2f9d9d7bf6c) | [코드](../research/evaluations/rtm_repair_memodaydory_fulmar.py) · [검사](../tests/test_repair_memodaydory_fulmar.py) · [결과](../research/results/rtm-dory2-fulmar-851cf2a99/fulmar.json) |
+| MURRE | [851cf2a99](https://github.com/JDeun/relational-tool-memory/commit/851cf2a99bb4e49b0bc224317c9fe2d814fa4186) | [a109de8f5](https://github.com/JDeun/relational-tool-memory/commit/a109de8f551dd8b67dde0fedbfee5f6b26872c69) | [06d391ec0](https://github.com/JDeun/relational-tool-memory/commit/06d391ec06bac786b75aeadc3f5072e6966e45a1) | [코드](../research/evaluations/rtm_repair_memodaydory_murre.py) · [검사](../tests/test_repair_memodaydory_murre.py) · [결과](../research/results/rtm-dory2-murre-851cf2a99/murre.json) |
+| WHIMBREL | [32893360c](https://github.com/JDeun/relational-tool-memory/commit/32893360c79cbd809d6a7da8384812f5aad14ef4) | [eddb85613](https://github.com/JDeun/relational-tool-memory/commit/eddb85613c8dfa6f94f26f3424e12bd5a33e50ff) | [6d746d005](https://github.com/JDeun/relational-tool-memory/commit/6d746d005564fb8ca992113165becbdd7561e100) | [코드](../research/evaluations/rtm_repair_memodaydory_whimbrel.py) · [검사](../tests/test_repair_memodaydory_whimbrel.py) · [결과](../research/results/rtm-dory2-whimbrel-32893360c/whimbrel.json) |
+| KITTIWAKE | [32893360c](https://github.com/JDeun/relational-tool-memory/commit/32893360c79cbd809d6a7da8384812f5aad14ef4) | [eddb85613](https://github.com/JDeun/relational-tool-memory/commit/eddb85613c8dfa6f94f26f3424e12bd5a33e50ff) | [84670618e](https://github.com/JDeun/relational-tool-memory/commit/84670618e5dd65fed52fbd9086c49a7d4d73ee5e) | [코드](../research/evaluations/rtm_repair_memodaydory_kittiwake.py) · [검사](../tests/test_repair_memodaydory_kittiwake.py) · [결과](../research/results/rtm-dory2-kittiwake-32893360c/kittiwake.json) |
+| GODWIT | [433b21acc](https://github.com/JDeun/relational-tool-memory/commit/433b21acc149b676bc6cbe3c14c4a754cc09a01c) | [ba01d4a27](https://github.com/JDeun/relational-tool-memory/commit/ba01d4a2766f39940bf2893272391975461cbcb7) | [8b06570c2](https://github.com/JDeun/relational-tool-memory/commit/8b06570c2d516a8f2622ee3cb934baf8e277fb5f) | [코드](../research/evaluations/rtm_repair_memodaydory_godwit.py) · [검사](../tests/test_repair_memodaydory_godwit.py) · [결과](../research/results/rtm-dory2-godwit-433b21acc/godwit.json) |
+| AVOCET | [433b21acc](https://github.com/JDeun/relational-tool-memory/commit/433b21acc149b676bc6cbe3c14c4a754cc09a01c) | [ba01d4a27](https://github.com/JDeun/relational-tool-memory/commit/ba01d4a2766f39940bf2893272391975461cbcb7) | [9f835ba33](https://github.com/JDeun/relational-tool-memory/commit/9f835ba335ec3bf459027caa85dfc214faf011ce) | [코드](../research/evaluations/rtm_repair_memodaydory_avocet.py) · [검사](../tests/test_repair_memodaydory_avocet.py) · [결과](../research/results/rtm-dory2-avocet-433b21acc/avocet.json) |
+| LAPWING | [433b21acc](https://github.com/JDeun/relational-tool-memory/commit/433b21acc149b676bc6cbe3c14c4a754cc09a01c) | [c08bca870](https://github.com/JDeun/relational-tool-memory/commit/c08bca87030b7f0bd39efd0ef9269f4f39f863b5) | [700e98e8b](https://github.com/JDeun/relational-tool-memory/commit/700e98e8b6d1e1c6b10dcd3023de3c97ddbfc944) | [코드](../research/evaluations/rtm_repair_memodaydory_lapwing.py) · [검사](../tests/test_repair_memodaydory_lapwing.py) · [결과](../research/results/rtm-dory2-lapwing-433b21acc/lapwing.json) |
+| DUNLIN | [457c645ed](https://github.com/JDeun/relational-tool-memory/commit/457c645edb99a43e3eff959eb2e756aa44198b38) | [c08bca870](https://github.com/JDeun/relational-tool-memory/commit/c08bca87030b7f0bd39efd0ef9269f4f39f863b5) | [a48fafadc](https://github.com/JDeun/relational-tool-memory/commit/a48fafadc454106e5d1044ebe6f4fea661899cf0) | [코드](../research/evaluations/rtm_repair_memodaydory_dunlin.py) · [검사](../tests/test_repair_memodaydory_dunlin.py) · [결과](../research/results/rtm-dory2-dunlin-457c645ed/dunlin.json) |
+| REDSHANK | [70f56da1b](https://github.com/JDeun/relational-tool-memory/commit/70f56da1b8bd5ecd14785fa75bb4a0343a168a0d) | [2b88f213f](https://github.com/JDeun/relational-tool-memory/commit/2b88f213fa5c3892d06a308ce8d7d9bf787372c4) | [181a222cb](https://github.com/JDeun/relational-tool-memory/commit/181a222cb98cda8c6c106b6d3d6dd96b722a2ee0) | [코드](../research/evaluations/rtm_repair_memodaydory_redshank.py) · [검사](../tests/test_repair_memodaydory_redshank.py) · [결과](../research/results/rtm-dory2-redshank-70f56da1b/redshank.json) |
+| SANDPIPER | [70f56da1b](https://github.com/JDeun/relational-tool-memory/commit/70f56da1b8bd5ecd14785fa75bb4a0343a168a0d) | [2b88f213f](https://github.com/JDeun/relational-tool-memory/commit/2b88f213fa5c3892d06a308ce8d7d9bf787372c4) | [7b7c7c9f6](https://github.com/JDeun/relational-tool-memory/commit/7b7c7c9f642a3ff9b8da1a8b0237b5739d14c2c7) | [코드](../research/evaluations/rtm_repair_memodaydory_sandpiper.py) · [검사](../tests/test_repair_memodaydory_sandpiper.py) · [결과](../research/results/rtm-dory2-sandpiper-70f56da1b/sandpiper.json) |
+| SANDERLING | [9b9da22e5](https://github.com/JDeun/relational-tool-memory/commit/9b9da22e52e593262ccdc8eb2ad04320e0029e6d) | [d7a3d43fc](https://github.com/JDeun/relational-tool-memory/commit/d7a3d43fc1595915c468b9559f992e0252a76a4a) | [3a17ff129](https://github.com/JDeun/relational-tool-memory/commit/3a17ff1294df8e7162efcc17f68d18f8575127be) | [코드](../research/evaluations/rtm_repair_memodaydory_sanderling.py) · [검사](../tests/test_repair_memodaydory_sanderling.py) · [결과](../research/results/rtm-dory2-sanderling-9b9da22e5/sanderling.json) |
+| WILLET | [9b9da22e5](https://github.com/JDeun/relational-tool-memory/commit/9b9da22e52e593262ccdc8eb2ad04320e0029e6d) | [c61482a02](https://github.com/JDeun/relational-tool-memory/commit/c61482a02b7eeaf7c3d656242701b39c1671cd00) | [da4173515](https://github.com/JDeun/relational-tool-memory/commit/da4173515a021fde7be88e584ac8c54802b708d4) | [코드](../research/evaluations/rtm_repair_memodaydory_willet.py) · [검사](../tests/test_repair_memodaydory_willet.py) · [결과](../research/results/rtm-dory2-willet-9b9da22e5/willet.json) |
+
+맥 CPU, Python 3.13.13, PyTorch 2.15.0으로 공개 결과 16개를 Git 보관본에서 다시 만들고 바이트 단위로 비교했다. 저장소 최상위에서 같은 환경의 python3으로 실행한다. MURRE는 이번에 고정한 FULMAR 공개 결과만 읽으며 다른 실험은 과거 생성 파일을 읽지 않는다. 공개 구현을 재사용할 때도 각 실험의 새 관측·가중치·예측과 난수를 사용했다. 유리수 계산의 분포 가정과 소형 망에서 측정한 수치는 구별한다.
+
+```bash
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+dy=research/evaluations/rtm_repair_memodaydory
+python3 -S "${dy}_arctictern.py" > "$work/arctictern.json"
+cmp "$work/arctictern.json" research/results/rtm-dory2-arctictern-bdd0a95ea/arctictern.json
+python3 -S "${dy}_bluegannet.py" > "$work/bluegannet.json"
+cmp "$work/bluegannet.json" research/results/rtm-dory2-bluegannet-bdd0a95ea/bluegannet.json
+python3 "${dy}_auk.py" > "$work/auk.json"
+cmp "$work/auk.json" research/results/rtm-dory2-auk-bdd0a95ea/auk.json
+python3 "${dy}_skua.py" > "$work/skua.json"
+cmp "$work/skua.json" research/results/rtm-dory2-skua-851cf2a99/skua.json
+python3 "${dy}_fulmar.py" > "$work/fulmar.json"
+cmp "$work/fulmar.json" research/results/rtm-dory2-fulmar-851cf2a99/fulmar.json
+python3 -S "${dy}_murre.py" research/results/rtm-dory2-fulmar-851cf2a99/fulmar.json > "$work/murre.json"
+cmp "$work/murre.json" research/results/rtm-dory2-murre-851cf2a99/murre.json
+python3 -S "${dy}_whimbrel.py" > "$work/whimbrel.json"
+cmp "$work/whimbrel.json" research/results/rtm-dory2-whimbrel-32893360c/whimbrel.json
+python3 "${dy}_kittiwake.py" > "$work/kittiwake.json"
+cmp "$work/kittiwake.json" research/results/rtm-dory2-kittiwake-32893360c/kittiwake.json
+python3 -S "${dy}_godwit.py" > "$work/godwit.json"
+cmp "$work/godwit.json" research/results/rtm-dory2-godwit-433b21acc/godwit.json
+python3 "${dy}_avocet.py" > "$work/avocet.json"
+cmp "$work/avocet.json" research/results/rtm-dory2-avocet-433b21acc/avocet.json
+python3 "${dy}_lapwing.py" > "$work/lapwing.json"
+cmp "$work/lapwing.json" research/results/rtm-dory2-lapwing-433b21acc/lapwing.json
+python3 "${dy}_dunlin.py" > "$work/dunlin.json"
+cmp "$work/dunlin.json" research/results/rtm-dory2-dunlin-457c645ed/dunlin.json
+python3 "${dy}_redshank.py" > "$work/redshank.json"
+cmp "$work/redshank.json" research/results/rtm-dory2-redshank-70f56da1b/redshank.json
+python3 "${dy}_sandpiper.py" > "$work/sandpiper.json"
+cmp "$work/sandpiper.json" research/results/rtm-dory2-sandpiper-70f56da1b/sandpiper.json
+python3 "${dy}_sanderling.py" > "$work/sanderling.json"
+cmp "$work/sanderling.json" research/results/rtm-dory2-sanderling-9b9da22e5/sanderling.json
+python3 -S "${dy}_willet.py" > "$work/willet.json"
+cmp "$work/willet.json" research/results/rtm-dory2-willet-9b9da22e5/willet.json
+```
+
+12월 27일 06시 58분 KST 읽기 전용 확인에서 GB10의 CPU와 GPU 잠금이 비어 있었고 TANDEM 작업 디렉터리는 없었다. 시드 생성과 공개 SHA256 기록을 묶은 첫 요청 및 허용된 재시도는 자동 승인 검토 시간 초과로 실행 전에 중단됐다. 추가 시도와 우회를 하지 않았다. 장치 생성 원본 및 집계는 장치 안에서만 취급하고 해당 원본의 SHA256만 연구 브랜치에 남길 수 있다. 해시로 원본을 복구할 수 없으므로 외부 원본 보존 및 완전 재현 조건은 충족하지 못했다.
+
+다음 과제는 비대칭 관계를 훈련 도구의 실제 개입 이력에서 학습하는 것이다. 새 도구의 숨은 원인과 현재 정답을 입력하지 않고 역할별 신뢰도와 사전확률의 불확실성을 반영한다. 관측 신뢰도나 사전확률이 바뀔 때의 손해, 유료 확인 후 고침과 잃음, 기록 정정·철회·재적용을 측정한다. 추정값을 넣은 직접 계산과 사후분포 전체를 전파한 직접 계산을 모두 대조한다. 두 채널을 두 번 읽는 비용을 줄이더라도 같은 개선을 직접식에 제공한다. 입력과 답의 단순한 대칭성이 깨진 환경에서 검증한다.
