@@ -1,0 +1,280 @@
+{
+  "cases": 28336,
+  "checks": {
+    "hOtherAtHalf": 456,
+    "incremental": 28336,
+    "reapplication": 28336,
+    "soloMarginal": 28336,
+    "tv": 28336,
+    "withdrawal": 28336
+  },
+  "denominator": 20,
+  "distributions": 1771,
+  "experiment": "RIVET",
+  "objectives": {
+    "H": {
+      "all": {
+        "both": 240,
+        "cases": 28336,
+        "certified": 9580,
+        "correctedOnly": 9864,
+        "none": 18016,
+        "otherOnly": 216,
+        "violations": 0
+      },
+      "tiedEither": {
+        "both": 240,
+        "cases": 4056,
+        "certified": 0,
+        "correctedOnly": 1424,
+        "none": 2176,
+        "otherOnly": 216,
+        "violations": 0
+      },
+      "uniqueBoth": {
+        "both": 0,
+        "cases": 24280,
+        "certified": 9580,
+        "correctedOnly": 8440,
+        "none": 15840,
+        "otherOnly": 0,
+        "violations": 0
+      },
+      "uniqueOtherExamples": {}
+    },
+    "J": {
+      "all": {
+        "both": 996,
+        "cases": 28336,
+        "certified": 10176,
+        "correctedOnly": 8840,
+        "none": 17644,
+        "otherOnly": 856,
+        "violations": 0
+      },
+      "tiedEither": {
+        "both": 412,
+        "cases": 2776,
+        "certified": 0,
+        "correctedOnly": 776,
+        "none": 1316,
+        "otherOnly": 272,
+        "violations": 0
+      },
+      "uniqueBoth": {
+        "both": 584,
+        "cases": 25560,
+        "certified": 10176,
+        "correctedOnly": 8064,
+        "none": 16328,
+        "otherOnly": 584,
+        "violations": 0
+      },
+      "uniqueOtherExamples": {
+        "both": {
+          "actions": [
+            0,
+            3
+          ],
+          "gaps": [
+            4,
+            4
+          ],
+          "outputs": [
+            [
+              10,
+              0,
+              1,
+              9
+            ],
+            [
+              2,
+              8,
+              1,
+              9
+            ]
+          ],
+          "q": [
+            2,
+            1,
+            9,
+            8
+          ],
+          "responses": [
+            0,
+            1
+          ],
+          "secondPrefix": [
+            0,
+            0,
+            1
+          ]
+        },
+        "otherOnly": {
+          "actions": [
+            3,
+            2
+          ],
+          "gaps": [
+            4,
+            8
+          ],
+          "outputs": [
+            [
+              8,
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              0,
+              11,
+              9
+            ]
+          ],
+          "q": [
+            0,
+            3,
+            9,
+            8
+          ],
+          "responses": [
+            0,
+            2
+          ],
+          "secondPrefix": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "balanced": {
+      "all": {
+        "both": 820,
+        "cases": 28336,
+        "certified": 10728,
+        "correctedOnly": 9124,
+        "none": 17740,
+        "otherOnly": 652,
+        "violations": 0
+      },
+      "tiedEither": {
+        "both": 316,
+        "cases": 2144,
+        "certified": 0,
+        "correctedOnly": 644,
+        "none": 972,
+        "otherOnly": 212,
+        "violations": 0
+      },
+      "uniqueBoth": {
+        "both": 504,
+        "cases": 26192,
+        "certified": 10728,
+        "correctedOnly": 8480,
+        "none": 16768,
+        "otherOnly": 440,
+        "violations": 0
+      },
+      "uniqueOtherExamples": {
+        "both": {
+          "actions": [
+            0,
+            3
+          ],
+          "gaps": [
+            2,
+            2
+          ],
+          "outputs": [
+            [
+              8,
+              0,
+              5,
+              7
+            ],
+            [
+              0,
+              8,
+              5,
+              7
+            ]
+          ],
+          "q": [
+            0,
+            5,
+            7,
+            8
+          ],
+          "responses": [
+            0,
+            1
+          ],
+          "secondPrefix": [
+            0,
+            0,
+            1
+          ]
+        },
+        "otherOnly": {
+          "actions": [
+            3,
+            2
+          ],
+          "gaps": [
+            4,
+            6
+          ],
+          "outputs": [
+            [
+              8,
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              0,
+              11,
+              9
+            ]
+          ],
+          "q": [
+            0,
+            3,
+            9,
+            8
+          ],
+          "responses": [
+            0,
+            2
+          ],
+          "secondPrefix": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "order": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "solo": {
+    "correctedChanged": 10120,
+    "otherChanged": 0
+  },
+  "strictGapMultipliers": {
+    "H": 4,
+    "J": 8,
+    "balanced": 6
+  },
+  "utilityDenominator": 80
+}
