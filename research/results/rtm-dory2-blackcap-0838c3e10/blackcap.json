@@ -1,0 +1,2511 @@
+{
+  "budget": 4,
+  "events": "Probability of ever checking when the chosen or every available action preserves the answer on both reports, checking where greedy stops, or using both kinds of checks. These events overlap. Evidence is evaluated at the pooled belief even in individual-world scores.",
+  "fees": {
+    "0": {
+      "adaptive_minus": {
+        "forced": "323817/32000000",
+        "greedy": "28089/1280000",
+        "target": "4910569/32000000"
+      },
+      "methods": {
+        "adaptive": {
+          "by_world": {
+            "00": {
+              "A": "41012063/40000000",
+              "B": "17202171/40000000",
+              "T": "16716911/80000000",
+              "chosen_cannot_change": "15851051/40000000",
+              "cost": "0",
+              "hit": "3665303173/4000000000",
+              "mixed": "1080577/8000000",
+              "myopic_stop": "1441347/4000000",
+              "net": "3665303173/4000000000",
+              "none_can_change": "12842551/40000000",
+              "probes": "133145379/80000000"
+            },
+            "01": {
+              "A": "28924479/20000000",
+              "B": "2532173/20000000",
+              "T": "5576943/40000000",
+              "chosen_cannot_change": "7913763/20000000",
+              "cost": "0",
+              "hit": "1785205879/2000000000",
+              "mixed": "95649/1000000",
+              "myopic_stop": "1419507/4000000",
+              "net": "1785205879/2000000000",
+              "none_can_change": "6047013/20000000",
+              "probes": "68490247/40000000"
+            },
+            "10": {
+              "A": "39388533/40000000",
+              "B": "20261801/40000000",
+              "T": "14203941/80000000",
+              "chosen_cannot_change": "15014201/40000000",
+              "cost": "0",
+              "hit": "3676563927/4000000000",
+              "mixed": "973227/8000000",
+              "myopic_stop": "1470977/4000000",
+              "net": "3676563927/4000000000",
+              "none_can_change": "11280701/40000000",
+              "probes": "133504609/80000000"
+            },
+            "11": {
+              "A": "29598269/20000000",
+              "B": "2054183/20000000",
+              "T": "5442253/40000000",
+              "chosen_cannot_change": "8350313/20000000",
+              "cost": "0",
+              "hit": "1771502821/2000000000",
+              "mixed": "80099/1000000",
+              "myopic_stop": "1455577/4000000",
+              "net": "1771502821/2000000000",
+              "none_can_change": "6846063/20000000",
+              "probes": "68747157/40000000"
+            }
+          },
+          "delayed": [
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": false,
+              "full_net_gain": "9107/99033",
+              "k": 0,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "45535/4093364",
+              "k": 0,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "240685/9639212",
+              "k": 0,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": false,
+              "full_net_gain": "2135/26277",
+              "k": 1,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "10675/1086116",
+              "k": 1,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "56425/2557628",
+              "k": 1,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "528799/2696800",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "0",
+              "path": ""
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "37229/213712",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "0",
+              "path": "Ta"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "15387/121102",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "0",
+              "path": "TaTb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "17381/366354",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "TbAa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "47489/647820",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "8973/762988",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaAa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "19055/1050908",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "1981/21993",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "9905/909044",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "52355/2140652",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "4697/50517",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "23485/2088036",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "124135/4916988",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            }
+          ],
+          "first_by_k": [
+            "A",
+            "A",
+            "T",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "49361523/40000000",
+            "B": "11659171/40000000",
+            "T": "13239811/80000000",
+            "chosen_cannot_change": "15848351/40000000",
+            "cost": "0",
+            "hit": "28910569/32000000",
+            "mixed": "864947/8000000",
+            "myopic_stop": "361713/1000000",
+            "net": "28910569/32000000",
+            "none_can_change": "12477351/40000000",
+            "probes": "135281199/80000000"
+          },
+          "trees_by_k": [
+            "ABAbAbaBBabbAAbAbaAAbaa",
+            "ABAbAbaBBabbAAbAbaAAbaa",
+            "TTAaAabTAabAbaAAbBabABaba",
+            "AATaTabAaAabAAaAabAAabb",
+            "ABAaAabBBbaaAAaAabAAabb",
+            "ABAaAabBBbaaAAaAabAAabb"
+          ]
+        },
+        "forced": {
+          "by_world": {
+            "00": {
+              "A": "477/500",
+              "B": "343/500",
+              "T": "0",
+              "chosen_cannot_change": "3699519/10000000",
+              "cost": "0",
+              "hit": "447678321/500000000",
+              "mixed": "0",
+              "myopic_stop": "79/200",
+              "net": "447678321/500000000",
+              "none_can_change": "3699519/10000000",
+              "probes": "41/25"
+            },
+            "01": {
+              "A": "777/500",
+              "B": "151/1000",
+              "T": "0",
+              "chosen_cannot_change": "3676869/10000000",
+              "cost": "0",
+              "hit": "444811141/500000000",
+              "mixed": "0",
+              "myopic_stop": "21/50",
+              "net": "444811141/500000000",
+              "none_can_change": "3676869/10000000",
+              "probes": "341/200"
+            },
+            "10": {
+              "A": "477/500",
+              "B": "343/500",
+              "T": "0",
+              "chosen_cannot_change": "3426869/10000000",
+              "cost": "0",
+              "hit": "458199579/500000000",
+              "mixed": "0",
+              "myopic_stop": "79/200",
+              "net": "458199579/500000000",
+              "none_can_change": "3426869/10000000",
+              "probes": "41/25"
+            },
+            "11": {
+              "A": "777/500",
+              "B": "151/1000",
+              "T": "0",
+              "chosen_cannot_change": "3949519/10000000",
+              "cost": "0",
+              "hit": "435982959/500000000",
+              "mixed": "0",
+              "myopic_stop": "21/50",
+              "net": "435982959/500000000",
+              "none_can_change": "3949519/10000000",
+              "probes": "341/200"
+            }
+          },
+          "delayed": [
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": false,
+              "full_net_gain": "9107/99033",
+              "k": 0,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "45535/4093364",
+              "k": 0,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "240685/9639212",
+              "k": 0,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": false,
+              "full_net_gain": "2135/26277",
+              "k": 1,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "10675/1086116",
+              "k": 1,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "56425/2557628",
+              "k": 1,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": false,
+              "full_net_gain": "203/10113",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "1015/418004",
+              "k": 2,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "5365/984332",
+              "k": 2,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "721/10797",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "3605/446276",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "19055/1050908",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "1981/21993",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "9905/909044",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "52355/2140652",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "4697/50517",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "B",
+              "chosen_cannot_change": true,
+              "full_net_gain": "23485/2088036",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AaBb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "124135/4916988",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "0",
+              "path": "AbAb"
+            }
+          ],
+          "first_by_k": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "627/500",
+            "B": "837/2000",
+            "T": "0",
+            "chosen_cannot_change": "1844097/5000000",
+            "cost": "0",
+            "hit": "111667/125000",
+            "mixed": "0",
+            "myopic_stop": "163/400",
+            "net": "111667/125000",
+            "none_can_change": "1844097/5000000",
+            "probes": "669/400"
+          },
+          "trees_by_k": [
+            "ABAbAbaBBabbAAbAbaAAbaa",
+            "ABAbAbaBBabbAAbAbaAAbaa",
+            "ABAbAbaBBabbAAbAbaAAbaa",
+            "ABAaAabBBbaaAAaAabAAabb",
+            "ABAaAabBBbaaAAaAabAAabb",
+            "ABAaAabBBbaaAAaAabAAabb"
+          ]
+        },
+        "greedy": {
+          "by_world": {
+            "00": {
+              "A": "26713643/40000000",
+              "B": "21/200",
+              "T": "467413/4000000",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "1835025093/2000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "0",
+              "net": "1835025093/2000000000",
+              "none_can_change": "0",
+              "probes": "35587773/40000000"
+            },
+            "01": {
+              "A": "4727731/5000000",
+              "B": "2/25",
+              "T": "952929/8000000",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "1697584453/2000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "0",
+              "net": "1697584453/2000000000",
+              "none_can_change": "0",
+              "probes": "45786493/40000000"
+            },
+            "10": {
+              "A": "26683193/40000000",
+              "B": "21/200",
+              "T": "502599/4000000",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "1832074007/2000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "0",
+              "net": "1832074007/2000000000",
+              "none_can_change": "0",
+              "probes": "35909183/40000000"
+            },
+            "11": {
+              "A": "4737881/5000000",
+              "B": "2/25",
+              "T": "892707/8000000",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "1687402447/2000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "0",
+              "net": "1687402447/2000000000",
+              "none_can_change": "0",
+              "probes": "45566583/40000000"
+            }
+          },
+          "delayed": [],
+          "first_by_k": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "32280433/40000000",
+            "B": "37/400",
+            "T": "189283/1600000",
+            "chosen_cannot_change": "0",
+            "cost": "0",
+            "hit": "3526043/4000000",
+            "mixed": "3371/40000",
+            "myopic_stop": "0",
+            "net": "3526043/4000000",
+            "none_can_change": "0",
+            "probes": "10178127/10000000"
+          },
+          "trees_by_k": [
+            "AbABAbaba",
+            "AbABAbaba",
+            "ATTaTabbTABbaTbaABaba",
+            "AaABAabab",
+            "AaABAabab",
+            "AaABAabab"
+          ]
+        },
+        "target": {
+          "by_world": {
+            "00": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "7/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "7/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "01": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "7/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "7/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "10": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "5/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "5/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "11": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "5/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "5/8",
+              "none_can_change": "0",
+              "probes": "0"
+            }
+          },
+          "delayed": [],
+          "first_by_k": [
+            "stop",
+            "stop",
+            "stop",
+            "stop",
+            "stop",
+            "stop"
+          ],
+          "mean": {
+            "A": "0",
+            "B": "0",
+            "T": "0",
+            "chosen_cannot_change": "0",
+            "cost": "0",
+            "hit": "3/4",
+            "mixed": "0",
+            "myopic_stop": "0",
+            "net": "3/4",
+            "none_can_change": "0",
+            "probes": "0"
+          },
+          "trees_by_k": [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        }
+      },
+      "strict_over_both": true
+    },
+    "1/16": {
+      "adaptive_minus": {
+        "forced": "29/64000",
+        "greedy": "10360469/2560000000",
+        "target": "181524469/2560000000"
+      },
+      "methods": {
+        "adaptive": {
+          "by_world": {
+            "00": {
+              "A": "105043871/160000000",
+              "B": "207753/16000000",
+              "T": "6017/80000",
+              "chosen_cannot_change": "6017/80000",
+              "cost": "119155401/2560000000",
+              "hit": "7093179263/8000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "83/500",
+              "net": "53766549079/64000000000",
+              "none_can_change": "0",
+              "probes": "119155401/160000000"
+            },
+            "01": {
+              "A": "4171593/5000000",
+              "B": "25143/1000000",
+              "T": "7467/80000",
+              "chosen_cannot_change": "7467/80000",
+              "cost": "9527991/160000000",
+              "hit": "427272813/500000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "5959/16000",
+              "net": "3179982729/4000000000",
+              "none_can_change": "0",
+              "probes": "9527991/10000000"
+            },
+            "10": {
+              "A": "105120821/160000000",
+              "B": "528003/16000000",
+              "T": "7467/80000",
+              "chosen_cannot_change": "7467/80000",
+              "cost": "125334851/2560000000",
+              "hit": "7139316437/8000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "99/500",
+              "net": "53981160221/64000000000",
+              "none_can_change": "0",
+              "probes": "125334851/160000000"
+            },
+            "11": {
+              "A": "4057243/5000000",
+              "B": "9893/1000000",
+              "T": "6017/80000",
+              "chosen_cannot_change": "6017/80000",
+              "cost": "8965541/160000000",
+              "hit": "430556487/500000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "5077/16000",
+              "net": "3220313371/4000000000",
+              "none_can_change": "0",
+              "probes": "8965541/10000000"
+            }
+          },
+          "delayed": [
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "14642129/580993600",
+              "k": 0,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-102921/5809936",
+              "path": "Ab"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "176427/15415840",
+              "k": 1,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-35349/1541584",
+              "path": "Ab"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "145/26968",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/16",
+              "path": ""
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "2935409/129025600",
+              "k": 4,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-24041/1290256",
+              "path": "Ab"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "238237/8980800",
+              "k": 5,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-4639/269424",
+              "path": "Ab"
+            }
+          ],
+          "first_by_k": [
+            "A",
+            "A",
+            "T",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "118371861/160000000",
+            "B": "324083/16000000",
+            "T": "3371/40000",
+            "chosen_cannot_change": "3371/40000",
+            "cost": "135096691/2560000000",
+            "hit": "55915529/64000000",
+            "mixed": "3371/40000",
+            "myopic_stop": "843/3200",
+            "net": "2101524469/2560000000",
+            "none_can_change": "0",
+            "probes": "135096691/160000000"
+          },
+          "trees_by_k": [
+            "AbAAbAbaa",
+            "AbABaba",
+            "TAabAba",
+            "Aab",
+            "AaAAaAabb",
+            "AaAAaAabb"
+          ]
+        },
+        "forced": {
+          "by_world": {
+            "00": {
+              "A": "93009871/160000000",
+              "B": "207753/16000000",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "95087401/2560000000",
+              "hit": "7132901263/8000000000",
+              "mixed": "0",
+              "myopic_stop": "7263/80000",
+              "net": "54686025079/64000000000",
+              "none_can_change": "0",
+              "probes": "95087401/160000000"
+            },
+            "01": {
+              "A": "7409811/10000000",
+              "B": "25143/1000000",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "7661241/160000000",
+              "hit": "108608547/125000000",
+              "mixed": "0",
+              "myopic_stop": "2791/10000",
+              "net": "3283942479/4000000000",
+              "none_can_change": "0",
+              "probes": "7661241/10000000"
+            },
+            "10": {
+              "A": "90186821/160000000",
+              "B": "528003/16000000",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "95466851/2560000000",
+              "hit": "6813954437/8000000000",
+              "mixed": "0",
+              "myopic_stop": "8373/80000",
+              "net": "52124964221/64000000000",
+              "none_can_change": "0",
+              "probes": "95466851/160000000"
+            },
+            "11": {
+              "A": "7362361/10000000",
+              "B": "9893/1000000",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "7461291/160000000",
+              "hit": "104818153/125000000",
+              "mixed": "0",
+              "myopic_stop": "2421/10000",
+              "net": "3167648621/4000000000",
+              "none_can_change": "0",
+              "probes": "7461291/10000000"
+            }
+          },
+          "delayed": [
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "14642129/580993600",
+              "k": 0,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-102921/5809936",
+              "path": "Ab"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "176427/15415840",
+              "k": 1,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-35349/1541584",
+              "path": "Ab"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "2935409/129025600",
+              "k": 4,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-24041/1290256",
+              "path": "Ab"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "238237/8980800",
+              "k": 5,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-4639/269424",
+              "path": "Ab"
+            }
+          ],
+          "first_by_k": [
+            "A",
+            "A",
+            "stop",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "104887861/160000000",
+            "B": "324083/16000000",
+            "T": "0",
+            "chosen_cannot_change": "0",
+            "cost": "108128691/2560000000",
+            "hit": "55212329/64000000",
+            "mixed": "0",
+            "myopic_stop": "14333/80000",
+            "net": "2100364469/2560000000",
+            "none_can_change": "0",
+            "probes": "108128691/160000000"
+          },
+          "trees_by_k": [
+            "AbAAbAbaa",
+            "AbABaba",
+            "a",
+            "Aab",
+            "AaAAaAabb",
+            "AaAAaAabb"
+          ]
+        },
+        "greedy": {
+          "by_world": {
+            "00": {
+              "A": "33983/80000",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "33983/1280000",
+              "hit": "3357803/4000000",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "26012849/32000000",
+              "none_can_change": "0",
+              "probes": "33983/80000"
+            },
+            "01": {
+              "A": "32533/80000",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "32533/1280000",
+              "hit": "1773579/2000000",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "27563939/32000000",
+              "none_can_change": "0",
+              "probes": "32533/80000"
+            },
+            "10": {
+              "A": "32533/80000",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "32533/1280000",
+              "hit": "3163897/4000000",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "24497851/32000000",
+              "none_can_change": "0",
+              "probes": "32533/80000"
+            },
+            "11": {
+              "A": "33983/80000",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "33983/1280000",
+              "hit": "1708321/2000000",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "26483561/32000000",
+              "none_can_change": "0",
+              "probes": "33983/80000"
+            }
+          },
+          "delayed": [],
+          "first_by_k": [
+            "A",
+            "A",
+            "stop",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "16629/40000",
+            "B": "0",
+            "T": "0",
+            "chosen_cannot_change": "0",
+            "cost": "16629/640000",
+            "hit": "26971/32000",
+            "mixed": "0",
+            "myopic_stop": "0",
+            "net": "522791/640000",
+            "none_can_change": "0",
+            "probes": "16629/40000"
+          },
+          "trees_by_k": [
+            "Aba",
+            "Aba",
+            "a",
+            "Aab",
+            "Aab",
+            "Aab"
+          ]
+        },
+        "target": {
+          "by_world": {
+            "00": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "7/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "7/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "01": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "7/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "7/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "10": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "5/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "5/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "11": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "5/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "5/8",
+              "none_can_change": "0",
+              "probes": "0"
+            }
+          },
+          "delayed": [],
+          "first_by_k": [
+            "stop",
+            "stop",
+            "stop",
+            "stop",
+            "stop",
+            "stop"
+          ],
+          "mean": {
+            "A": "0",
+            "B": "0",
+            "T": "0",
+            "chosen_cannot_change": "0",
+            "cost": "0",
+            "hit": "3/4",
+            "mixed": "0",
+            "myopic_stop": "0",
+            "net": "3/4",
+            "none_can_change": "0",
+            "probes": "0"
+          },
+          "trees_by_k": [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        }
+      },
+      "strict_over_both": true
+    },
+    "1/256": {
+      "adaptive_minus": {
+        "forced": "50464417/5120000000",
+        "greedy": "100652391/5120000000",
+        "target": "753631177/5120000000"
+      },
+      "methods": {
+        "adaptive": {
+          "by_world": {
+            "00": {
+              "A": "4979497/4000000",
+              "B": "2574481/80000000",
+              "T": "16716911/80000000",
+              "chosen_cannot_change": "3286357/8000000",
+              "cost": "29720333/5120000000",
+              "hit": "3683197357/4000000000",
+              "mixed": "1080577/8000000",
+              "myopic_stop": "1441347/4000000",
+              "net": "117119307099/128000000000",
+              "none_can_change": "2103923/8000000",
+              "probes": "29720333/20000000"
+            },
+            "01": {
+              "A": "2439319/1600000",
+              "B": "478089/20000000",
+              "T": "5576943/40000000",
+              "chosen_cannot_change": "217467/500000",
+              "cost": "1054939/160000000",
+              "hit": "1774046031/2000000000",
+              "mixed": "95649/1000000",
+              "myopic_stop": "1419507/4000000",
+              "net": "3521718587/4000000000",
+              "none_can_change": "285531/1000000",
+              "probes": "1054939/625000"
+            },
+            "10": {
+              "A": "978791/800000",
+              "B": "4834011/80000000",
+              "T": "14203941/80000000",
+              "chosen_cannot_change": "3316807/8000000",
+              "cost": "29229263/5120000000",
+              "hit": "3698211343/4000000000",
+              "mixed": "973227/8000000",
+              "myopic_stop": "1470977/4000000",
+              "net": "117612031401/128000000000",
+              "none_can_change": "1000273/8000000",
+              "probes": "29229263/20000000"
+            },
+            "11": {
+              "A": "12393689/8000000",
+              "B": "254619/20000000",
+              "T": "5442253/40000000",
+              "chosen_cannot_change": "216017/500000",
+              "cost": "1061249/160000000",
+              "hit": "1762277869/2000000000",
+              "mixed": "80099/1000000",
+              "myopic_stop": "1455577/4000000",
+              "net": "3498024513/4000000000",
+              "none_can_change": "336081/1000000",
+              "probes": "1061249/625000"
+            }
+          },
+          "delayed": [
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "647025329/7605734400",
+              "k": 0,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "123635269/6169095680",
+              "k": 0,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "150195101/2018073600",
+              "k": 1,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "28044961/1636881920",
+              "k": 1,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "157434093/862976000",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "-1/256",
+              "path": ""
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "111775771/683878400",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "-1/256",
+              "path": "Ta"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "924217/7750528",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "-1/256",
+              "path": "TaTb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": false,
+              "full_net_gain": "1102557/26051840",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "TbAa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "5291239/82920960",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "3127329/488312320",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AaAa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "8880521/672581120",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "140524609/1689062400",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "26755349/1370017280",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "333980621/3879705600",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "63937681/3146872320",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            }
+          ],
+          "first_by_k": [
+            "A",
+            "A",
+            "T",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "11084297/8000000",
+            "B": "2584831/80000000",
+            "T": "13239811/80000000",
+            "chosen_cannot_change": "3384727/8000000",
+            "cost": "31666903/5120000000",
+            "hit": "28908113/32000000",
+            "mixed": "864947/8000000",
+            "myopic_stop": "361713/1000000",
+            "net": "4593631177/5120000000",
+            "none_can_change": "2019273/8000000",
+            "probes": "31666903/20000000"
+          },
+          "trees_by_k": [
+            "AAbAbAbaAAbAbaAAbaa",
+            "AAbAbAbaAAbAbaAAbaa",
+            "TTAaAabTAabAbaABAbabABaba",
+            "AATaTabAaAabAAaAabAAabb",
+            "AAaAaAabAAaAabAAabb",
+            "AAaAaAabAAaAabAAabb"
+          ]
+        },
+        "forced": {
+          "by_world": {
+            "00": {
+              "A": "2699/2000",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "79/200",
+              "cost": "2699/512000",
+              "hit": "901204323/1000000000",
+              "mixed": "0",
+              "myopic_stop": "79/200",
+              "net": "7167462709/8000000000",
+              "none_can_change": "539519/2000000",
+              "probes": "2699/2000"
+            },
+            "01": {
+              "A": "209/125",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "21/50",
+              "cost": "209/32000",
+              "hit": "110340021/125000000",
+              "mixed": "0",
+              "myopic_stop": "21/50",
+              "net": "438094459/500000000",
+              "none_can_change": "345267/1000000",
+              "probes": "209/125"
+            },
+            "10": {
+              "A": "2699/2000",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "79/200",
+              "cost": "2699/512000",
+              "hit": "923093377/1000000000",
+              "mixed": "0",
+              "myopic_stop": "79/200",
+              "net": "7342575141/8000000000",
+              "none_can_change": "266869/2000000",
+              "probes": "2699/2000"
+            },
+            "11": {
+              "A": "209/125",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "21/50",
+              "cost": "209/32000",
+              "hit": "108242079/125000000",
+              "mixed": "0",
+              "myopic_stop": "21/50",
+              "net": "429702691/500000000",
+              "none_can_change": "384217/1000000",
+              "probes": "209/125"
+            }
+          },
+          "delayed": [
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "647025329/7605734400",
+              "k": 0,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "123635269/6169095680",
+              "k": 0,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "150195101/2018073600",
+              "k": 1,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "28044961/1636881920",
+              "k": 1,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "10572569/776678400",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "328909/629972480",
+              "k": 2,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "49785061/829209600",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "8880521/672581120",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "140524609/1689062400",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "26755349/1370017280",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "333980621/3879705600",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "63937681/3146872320",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/256",
+              "path": "AbAb"
+            }
+          ],
+          "first_by_k": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "6043/4000",
+            "B": "0",
+            "T": "0",
+            "chosen_cannot_change": "163/400",
+            "cost": "6043/1024000",
+            "hit": "7145909/8000000",
+            "mixed": "0",
+            "myopic_stop": "163/400",
+            "net": "113579169/128000000",
+            "none_can_change": "566339/2000000",
+            "probes": "6043/4000"
+          },
+          "trees_by_k": [
+            "AAbAbAbaAAbAbaAAbaa",
+            "AAbAbAbaAAbAbaAAbaa",
+            "AAbAbAbaAAbAbaAAbaa",
+            "AAaAaAabAAaAabAAabb",
+            "AAaAaAabAAaAabAAabb",
+            "AAaAaAabAAaAabAAabb"
+          ]
+        },
+        "greedy": {
+          "by_world": {
+            "00": {
+              "A": "26713643/40000000",
+              "B": "21/200",
+              "T": "467413/4000000",
+              "chosen_cannot_change": "0",
+              "cost": "35587773/10240000000",
+              "hit": "1835025093/2000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "0",
+              "net": "233993517579/256000000000",
+              "none_can_change": "0",
+              "probes": "35587773/40000000"
+            },
+            "01": {
+              "A": "4727731/5000000",
+              "B": "2/25",
+              "T": "952929/8000000",
+              "chosen_cannot_change": "0",
+              "cost": "45786493/10240000000",
+              "hit": "1697584453/2000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "0",
+              "net": "216146147659/256000000000",
+              "none_can_change": "0",
+              "probes": "45786493/40000000"
+            },
+            "10": {
+              "A": "26683193/40000000",
+              "B": "21/200",
+              "T": "502599/4000000",
+              "chosen_cannot_change": "0",
+              "cost": "35909183/10240000000",
+              "hit": "1832074007/2000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "0",
+              "net": "233607743321/256000000000",
+              "none_can_change": "0",
+              "probes": "35909183/40000000"
+            },
+            "11": {
+              "A": "4737881/5000000",
+              "B": "2/25",
+              "T": "892707/8000000",
+              "chosen_cannot_change": "0",
+              "cost": "45566583/10240000000",
+              "hit": "1687402447/2000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "0",
+              "net": "214848348641/256000000000",
+              "none_can_change": "0",
+              "probes": "45566583/40000000"
+            }
+          },
+          "delayed": [],
+          "first_by_k": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "32280433/40000000",
+            "B": "37/400",
+            "T": "189283/1600000",
+            "chosen_cannot_change": "0",
+            "cost": "10178127/2560000000",
+            "hit": "3526043/4000000",
+            "mixed": "3371/40000",
+            "myopic_stop": "0",
+            "net": "2246489393/2560000000",
+            "none_can_change": "0",
+            "probes": "10178127/10000000"
+          },
+          "trees_by_k": [
+            "AbABAbaba",
+            "AbABAbaba",
+            "ATTaTabbTABbaTbaABaba",
+            "AaABAabab",
+            "AaABAabab",
+            "AaABAabab"
+          ]
+        },
+        "target": {
+          "by_world": {
+            "00": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "7/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "7/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "01": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "7/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "7/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "10": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "5/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "5/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "11": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "5/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "5/8",
+              "none_can_change": "0",
+              "probes": "0"
+            }
+          },
+          "delayed": [],
+          "first_by_k": [
+            "stop",
+            "stop",
+            "stop",
+            "stop",
+            "stop",
+            "stop"
+          ],
+          "mean": {
+            "A": "0",
+            "B": "0",
+            "T": "0",
+            "chosen_cannot_change": "0",
+            "cost": "0",
+            "hit": "3/4",
+            "mixed": "0",
+            "myopic_stop": "0",
+            "net": "3/4",
+            "none_can_change": "0",
+            "probes": "0"
+          },
+          "trees_by_k": [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        }
+      },
+      "strict_over_both": true
+    },
+    "1/64": {
+      "adaptive_minus": {
+        "forced": "10993509/1280000000",
+        "greedy": "34083017/2560000000",
+        "target": "330038029/2560000000"
+      },
+      "methods": {
+        "adaptive": {
+          "by_world": {
+            "00": {
+              "A": "98094671/80000000",
+              "B": "2574481/80000000",
+              "T": "1036607/8000000",
+              "chosen_cannot_change": "1999/5000",
+              "cost": "55517611/2560000000",
+              "hit": "3676298157/4000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "2794737/8000000",
+              "net": "57432830237/64000000000",
+              "none_can_change": "1007983/4000000",
+              "probes": "55517611/40000000"
+            },
+            "01": {
+              "A": "59207743/40000000",
+              "B": "478089/20000000",
+              "T": "1088277/8000000",
+              "chosen_cannot_change": "7959/20000",
+              "cost": "32802653/1280000000",
+              "hit": "1775743881/2000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "1271571/4000000",
+              "net": "27591835771/32000000000",
+              "none_can_change": "248547/1000000",
+              "probes": "32802653/20000000"
+            },
+            "10": {
+              "A": "97171781/80000000",
+              "B": "4834011/80000000",
+              "T": "1088277/8000000",
+              "chosen_cannot_change": "2047/5000",
+              "cost": "56444281/2560000000",
+              "hit": "3677513743/4000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "2900347/8000000",
+              "net": "57429112863/64000000000",
+              "none_can_change": "479333/4000000",
+              "probes": "56444281/40000000"
+            },
+            "11": {
+              "A": "58215613/40000000",
+              "B": "254619/20000000",
+              "T": "1036607/8000000",
+              "chosen_cannot_change": "7077/20000",
+              "cost": "31953943/1280000000",
+              "hit": "1767371419/2000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "1142841/4000000",
+              "net": "27479094129/32000000000",
+              "none_can_change": "257897/1000000",
+              "probes": "31953943/20000000"
+            }
+          },
+          "delayed": [
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "125584529/1901433600",
+              "k": 0,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "8106469/1542273920",
+              "k": 0,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "27951101/504518400",
+              "k": 1,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "960961/409220480",
+              "k": 1,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "30522333/215744000",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "-1/64",
+              "path": ""
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "22426171/170969600",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "-1/64",
+              "path": "Ta"
+            },
+            {
+              "answer_before": "a",
+              "choice": "T",
+              "chosen_cannot_change": true,
+              "full_net_gain": "185641/1937632",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "A",
+              "one_step_net_gain": "-1/64",
+              "path": "TaTb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "B",
+              "chosen_cannot_change": false,
+              "full_net_gain": "526711/19538880",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "TbAa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "8502661/207302400",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "27098209/422265600",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "1624949/342504320",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "65043821/969926400",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "4352881/786718080",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "AbAb"
+            }
+          ],
+          "first_by_k": [
+            "A",
+            "A",
+            "T",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "107528291/80000000",
+            "B": "2584831/80000000",
+            "T": "531221/4000000",
+            "chosen_cannot_change": "1561/4000",
+            "cost": "60368771/2560000000",
+            "hit": "5776017/6400000",
+            "mixed": "3371/40000",
+            "myopic_stop": "2630977/8000000",
+            "net": "2250038029/2560000000",
+            "none_can_change": "878273/4000000",
+            "probes": "60368771/40000000"
+          },
+          "trees_by_k": [
+            "AAbAbAbaAAbAbaAAbaa",
+            "AAbAbAbaAAbAbaAAbaa",
+            "TTAaAabTAabAbaABAbabABaba",
+            "AAaAaAabAAaAabb",
+            "AAaAaAabAAaAabAAabb",
+            "AAaAaAabAAaAabAAabb"
+          ]
+        },
+        "forced": {
+          "by_world": {
+            "00": {
+              "A": "24511737/20000000",
+              "B": "126357/8000000",
+              "T": "0",
+              "chosen_cannot_change": "25967/80000",
+              "cost": "49655259/2560000000",
+              "hit": "1795082481/2000000000",
+              "mixed": "0",
+              "myopic_stop": "277721/800000",
+              "net": "56201257917/64000000000",
+              "none_can_change": "1007983/4000000",
+              "probes": "49655259/40000000"
+            },
+            "01": {
+              "A": "14835061/10000000",
+              "B": "7467/500000",
+              "T": "0",
+              "chosen_cannot_change": "24369/80000",
+              "cost": "14984401/640000000",
+              "hit": "6868491/7812500",
+              "mixed": "0",
+              "myopic_stop": "151713/400000",
+              "net": "13692059543/16000000000",
+              "none_can_change": "248547/1000000",
+              "probes": "14984401/10000000"
+            },
+            "10": {
+              "A": "24201587/20000000",
+              "B": "156807/8000000",
+              "T": "0",
+              "chosen_cannot_change": "5057/16000",
+              "cost": "49187209/2560000000",
+              "hit": "1838655419/2000000000",
+              "mixed": "0",
+              "myopic_stop": "275251/800000",
+              "net": "57607293183/64000000000",
+              "none_can_change": "479333/4000000",
+              "probes": "49187209/40000000"
+            },
+            "11": {
+              "A": "14620511/10000000",
+              "B": "6017/500000",
+              "T": "0",
+              "chosen_cannot_change": "22291/80000",
+              "cost": "14740851/640000000",
+              "hit": "6799609/7812500",
+              "mixed": "0",
+              "myopic_stop": "135523/400000",
+              "net": "13557077957/16000000000",
+              "none_can_change": "257897/1000000",
+              "probes": "14740851/10000000"
+            }
+          },
+          "delayed": [
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "125584529/1901433600",
+              "k": 0,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "8106469/1542273920",
+              "k": 0,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "27951101/504518400",
+              "k": 1,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "960961/409220480",
+              "k": 1,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": false,
+              "full_net_gain": "61263/23731840",
+              "k": 2,
+              "none_can_change": false,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-13881/2373184",
+              "path": "Ab"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "8502661/207302400",
+              "k": 3,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "27098209/422265600",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "1624949/342504320",
+              "k": 4,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "AbAb"
+            },
+            {
+              "answer_before": "a",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "65043821/969926400",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "Aa"
+            },
+            {
+              "answer_before": "b",
+              "choice": "A",
+              "chosen_cannot_change": true,
+              "full_net_gain": "4352881/786718080",
+              "k": 5,
+              "none_can_change": true,
+              "one_step_choice": "stop",
+              "one_step_net_gain": "-1/64",
+              "path": "AbAb"
+            }
+          ],
+          "first_by_k": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "26906117/20000000",
+            "B": "124727/8000000",
+            "T": "0",
+            "chosen_cannot_change": "12239/40000",
+            "cost": "54435869/2560000000",
+            "hit": "14265543/16000000",
+            "mixed": "0",
+            "myopic_stop": "281861/800000",
+            "net": "2228051011/2560000000",
+            "none_can_change": "878273/4000000",
+            "probes": "54435869/40000000"
+          },
+          "trees_by_k": [
+            "AAbAbAbaAAbAbaAAbaa",
+            "AAbAbAbaAAbAbaAAbaa",
+            "AbABaba",
+            "AAaAaAabAAaAabb",
+            "AAaAaAabAAaAabAAabb",
+            "AAaAaAabAAaAabAAabb"
+          ]
+        },
+        "greedy": {
+          "by_world": {
+            "00": {
+              "A": "26713643/40000000",
+              "B": "21/200",
+              "T": "467413/4000000",
+              "chosen_cannot_change": "0",
+              "cost": "35587773/2560000000",
+              "hit": "1835025093/2000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "0",
+              "net": "57831108651/64000000000",
+              "none_can_change": "0",
+              "probes": "35587773/40000000"
+            },
+            "01": {
+              "A": "4727731/5000000",
+              "B": "2/25",
+              "T": "952929/8000000",
+              "chosen_cannot_change": "0",
+              "cost": "45786493/2560000000",
+              "hit": "1697584453/2000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "0",
+              "net": "53178040171/64000000000",
+              "none_can_change": "0",
+              "probes": "45786493/40000000"
+            },
+            "10": {
+              "A": "26683193/40000000",
+              "B": "21/200",
+              "T": "502599/4000000",
+              "chosen_cannot_change": "0",
+              "cost": "35909183/2560000000",
+              "hit": "1832074007/2000000000",
+              "mixed": "7467/80000",
+              "myopic_stop": "0",
+              "net": "57728638649/64000000000",
+              "none_can_change": "0",
+              "probes": "35909183/40000000"
+            },
+            "11": {
+              "A": "4737881/5000000",
+              "B": "2/25",
+              "T": "892707/8000000",
+              "chosen_cannot_change": "0",
+              "cost": "45566583/2560000000",
+              "hit": "1687402447/2000000000",
+              "mixed": "6017/80000",
+              "myopic_stop": "0",
+              "net": "52857713729/64000000000",
+              "none_can_change": "0",
+              "probes": "45566583/40000000"
+            }
+          },
+          "delayed": [],
+          "first_by_k": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "mean": {
+            "A": "32280433/40000000",
+            "B": "37/400",
+            "T": "189283/1600000",
+            "chosen_cannot_change": "0",
+            "cost": "10178127/640000000",
+            "hit": "3526043/4000000",
+            "mixed": "3371/40000",
+            "myopic_stop": "0",
+            "net": "553988753/640000000",
+            "none_can_change": "0",
+            "probes": "10178127/10000000"
+          },
+          "trees_by_k": [
+            "AbABAbaba",
+            "AbABAbaba",
+            "ATTaTabbTABbaTbaABaba",
+            "AaABAabab",
+            "AaABAabab",
+            "AaABAabab"
+          ]
+        },
+        "target": {
+          "by_world": {
+            "00": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "7/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "7/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "01": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "7/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "7/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "10": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "5/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "5/8",
+              "none_can_change": "0",
+              "probes": "0"
+            },
+            "11": {
+              "A": "0",
+              "B": "0",
+              "T": "0",
+              "chosen_cannot_change": "0",
+              "cost": "0",
+              "hit": "5/8",
+              "mixed": "0",
+              "myopic_stop": "0",
+              "net": "5/8",
+              "none_can_change": "0",
+              "probes": "0"
+            }
+          },
+          "delayed": [],
+          "first_by_k": [
+            "stop",
+            "stop",
+            "stop",
+            "stop",
+            "stop",
+            "stop"
+          ],
+          "mean": {
+            "A": "0",
+            "B": "0",
+            "T": "0",
+            "chosen_cannot_change": "0",
+            "cost": "0",
+            "hit": "3/4",
+            "mixed": "0",
+            "myopic_stop": "0",
+            "net": "3/4",
+            "none_can_change": "0",
+            "probes": "0"
+          },
+          "trees_by_k": [
+            "a",
+            "a",
+            "a",
+            "a",
+            "a",
+            "a"
+          ]
+        }
+      },
+      "strict_over_both": true
+    }
+  },
+  "history": 5,
+  "policy": "Preorder TAB nodes with children after reports a,b. Lowercase leaves choose a channel. Paths encode action-report pairs. k counts initial A reports.",
+  "scope": "World keys are prior flip and rate exchange. Values are pi and the two P(report A) rates. Hit and event probabilities include agreement queries. T rechecks the fixed target. A and B force a separate channel.",
+  "worlds": {
+    "00": [
+      "3/4",
+      "7/10",
+      "1/5"
+    ],
+    "01": [
+      "3/4",
+      "1/5",
+      "7/10"
+    ],
+    "10": [
+      "1/4",
+      "7/10",
+      "1/5"
+    ],
+    "11": [
+      "1/4",
+      "1/5",
+      "7/10"
+    ]
+  }
+}
