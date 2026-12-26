@@ -191,10 +191,24 @@ def audit(stack, idx, fit, baseline, test, external):
     }
 
 
+def order(energy):
+    return energy.argsort(stable=True)[: max(RANKS)]
+
+
+def allocation(stack, tokens):
+    # MAGPIE's fixed three cells cover only two of the four ranks.
+    cache = k.t.expand(stack.prev[0], len(tokens))
+    energy = torch.zeros(24, dtype=DT)
+    for word in tokens.T:
+        cache = m.advance(stack, cache, word)
+        energy += cache.state.flatten(1).square().mean(0)
+    return order(energy)
+
+
 def run(seed):
     stack = k.t.make(seed)
     training = generate(seed + 100, N, 16)
-    idx = m.choose(stack, training.words)
+    idx = allocation(stack, training.words)
     models = {r: train(stack, seed, r, training) for r in RANKS}
     test = generate(seed + 200, N, 24)
     external = controls(training, test.words)

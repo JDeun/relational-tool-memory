@@ -5,6 +5,13 @@ import torch
 
 
 class Features(unittest.TestCase):
+    def test_all_ranks(self):
+        values = torch.tensor([5, 0, 1, 1, 2, 3, 2, 4])
+        order = h.order(values)
+        self.assertEqual(order.tolist(), [1, 2, 3, 4, 6, 5])
+        for r in h.RANKS:
+            self.assertEqual(len(order[:r]), r)
+
     def test_ignore_distractors(self):
         x = torch.tensor([[31] + [3] * 15 + [0] * 18])
         self.assertEqual(h.counts(x)[0, 3], 15)
