@@ -1,0 +1,1358 @@
+{
+  "fasterAndSmaller": false,
+  "maxError": 3.7311950404350647e-14,
+  "panels": {
+    "longIndependent": {
+      "adaptive": {
+        "blind": {
+          "bothErrors": 26,
+          "checks": 46,
+          "firstErrors": 53,
+          "hits": 145,
+          "n": 128,
+          "net16": 878,
+          "pairs": 43,
+          "secondErrors": 58
+        },
+        "cueDirect": {
+          "bothErrors": 24,
+          "checks": 76,
+          "firstErrors": 56,
+          "hits": 153,
+          "n": 128,
+          "net16": 928,
+          "pairs": 49,
+          "secondErrors": 47
+        },
+        "exact": {
+          "bothErrors": 27,
+          "checks": 73,
+          "firstErrors": 58,
+          "hits": 151,
+          "n": 128,
+          "net16": 931,
+          "pairs": 50,
+          "secondErrors": 47
+        },
+        "product": {
+          "bothErrors": 21,
+          "checks": 95,
+          "firstErrors": 52,
+          "hits": 164,
+          "n": 128,
+          "net16": 1017,
+          "pairs": 57,
+          "secondErrors": 40
+        },
+        "repeat": {
+          "bothErrors": 27,
+          "checks": 73,
+          "firstErrors": 58,
+          "hits": 151,
+          "n": 128,
+          "net16": 931,
+          "pairs": 50,
+          "secondErrors": 47
+        },
+        "stream": {
+          "bothErrors": 27,
+          "checks": 73,
+          "firstErrors": 58,
+          "hits": 151,
+          "n": 128,
+          "net16": 931,
+          "pairs": 50,
+          "secondErrors": 47
+        },
+        "transport": {
+          "bothErrors": 23,
+          "checks": 100,
+          "firstErrors": 52,
+          "hits": 164,
+          "n": 128,
+          "net16": 1028,
+          "pairs": 59,
+          "secondErrors": 40
+        }
+      },
+      "both": {
+        "blind": {
+          "bothErrors": 26,
+          "checks": 256,
+          "firstErrors": 52,
+          "hits": 154,
+          "n": 128,
+          "net16": 776,
+          "pairs": 52,
+          "secondErrors": 50
+        },
+        "cueDirect": {
+          "bothErrors": 26,
+          "checks": 256,
+          "firstErrors": 50,
+          "hits": 156,
+          "n": 128,
+          "net16": 800,
+          "pairs": 54,
+          "secondErrors": 50
+        },
+        "exact": {
+          "bothErrors": 26,
+          "checks": 256,
+          "firstErrors": 48,
+          "hits": 160,
+          "n": 128,
+          "net16": 848,
+          "pairs": 58,
+          "secondErrors": 48
+        },
+        "product": {
+          "bothErrors": 23,
+          "checks": 256,
+          "firstErrors": 51,
+          "hits": 162,
+          "n": 128,
+          "net16": 848,
+          "pairs": 57,
+          "secondErrors": 43
+        },
+        "repeat": {
+          "bothErrors": 26,
+          "checks": 256,
+          "firstErrors": 48,
+          "hits": 160,
+          "n": 128,
+          "net16": 848,
+          "pairs": 58,
+          "secondErrors": 48
+        },
+        "stream": {
+          "bothErrors": 26,
+          "checks": 256,
+          "firstErrors": 48,
+          "hits": 160,
+          "n": 128,
+          "net16": 848,
+          "pairs": 58,
+          "secondErrors": 48
+        },
+        "transport": {
+          "bothErrors": 24,
+          "checks": 256,
+          "firstErrors": 51,
+          "hits": 161,
+          "n": 128,
+          "net16": 844,
+          "pairs": 57,
+          "secondErrors": 44
+        }
+      }
+    },
+    "longShared": {
+      "adaptive": {
+        "blind": {
+          "bothErrors": 23,
+          "checks": 53,
+          "firstErrors": 57,
+          "hits": 146,
+          "n": 128,
+          "net16": 859,
+          "pairs": 41,
+          "secondErrors": 53
+        },
+        "cueDirect": {
+          "bothErrors": 24,
+          "checks": 86,
+          "firstErrors": 53,
+          "hits": 154,
+          "n": 128,
+          "net16": 930,
+          "pairs": 50,
+          "secondErrors": 49
+        },
+        "exact": {
+          "bothErrors": 25,
+          "checks": 74,
+          "firstErrors": 58,
+          "hits": 152,
+          "n": 128,
+          "net16": 926,
+          "pairs": 49,
+          "secondErrors": 46
+        },
+        "product": {
+          "bothErrors": 23,
+          "checks": 93,
+          "firstErrors": 52,
+          "hits": 160,
+          "n": 128,
+          "net16": 987,
+          "pairs": 55,
+          "secondErrors": 44
+        },
+        "repeat": {
+          "bothErrors": 25,
+          "checks": 74,
+          "firstErrors": 58,
+          "hits": 152,
+          "n": 128,
+          "net16": 926,
+          "pairs": 49,
+          "secondErrors": 46
+        },
+        "stream": {
+          "bothErrors": 25,
+          "checks": 74,
+          "firstErrors": 58,
+          "hits": 152,
+          "n": 128,
+          "net16": 926,
+          "pairs": 49,
+          "secondErrors": 46
+        },
+        "transport": {
+          "bothErrors": 22,
+          "checks": 101,
+          "firstErrors": 53,
+          "hits": 158,
+          "n": 128,
+          "net16": 947,
+          "pairs": 52,
+          "secondErrors": 45
+        }
+      },
+      "both": {
+        "blind": {
+          "bothErrors": 22,
+          "checks": 256,
+          "firstErrors": 51,
+          "hits": 158,
+          "n": 128,
+          "net16": 792,
+          "pairs": 52,
+          "secondErrors": 47
+        },
+        "cueDirect": {
+          "bothErrors": 25,
+          "checks": 256,
+          "firstErrors": 49,
+          "hits": 159,
+          "n": 128,
+          "net16": 828,
+          "pairs": 56,
+          "secondErrors": 48
+        },
+        "exact": {
+          "bothErrors": 22,
+          "checks": 256,
+          "firstErrors": 47,
+          "hits": 159,
+          "n": 128,
+          "net16": 804,
+          "pairs": 53,
+          "secondErrors": 50
+        },
+        "product": {
+          "bothErrors": 24,
+          "checks": 256,
+          "firstErrors": 53,
+          "hits": 159,
+          "n": 128,
+          "net16": 820,
+          "pairs": 55,
+          "secondErrors": 44
+        },
+        "repeat": {
+          "bothErrors": 22,
+          "checks": 256,
+          "firstErrors": 47,
+          "hits": 159,
+          "n": 128,
+          "net16": 804,
+          "pairs": 53,
+          "secondErrors": 50
+        },
+        "stream": {
+          "bothErrors": 22,
+          "checks": 256,
+          "firstErrors": 47,
+          "hits": 159,
+          "n": 128,
+          "net16": 804,
+          "pairs": 53,
+          "secondErrors": 50
+        },
+        "transport": {
+          "bothErrors": 23,
+          "checks": 256,
+          "firstErrors": 50,
+          "hits": 162,
+          "n": 128,
+          "net16": 848,
+          "pairs": 57,
+          "secondErrors": 44
+        }
+      }
+    },
+    "shortIndependent": {
+      "adaptive": {
+        "blind": {
+          "bothErrors": 19,
+          "checks": 52,
+          "firstErrors": 47,
+          "hits": 158,
+          "n": 128,
+          "net16": 972,
+          "pairs": 49,
+          "secondErrors": 51
+        },
+        "cueDirect": {
+          "bothErrors": 21,
+          "checks": 64,
+          "firstErrors": 52,
+          "hits": 153,
+          "n": 128,
+          "net16": 916,
+          "pairs": 46,
+          "secondErrors": 51
+        },
+        "exact": {
+          "bothErrors": 20,
+          "checks": 88,
+          "firstErrors": 49,
+          "hits": 164,
+          "n": 128,
+          "net16": 1016,
+          "pairs": 56,
+          "secondErrors": 43
+        },
+        "product": {
+          "bothErrors": 21,
+          "checks": 120,
+          "firstErrors": 49,
+          "hits": 165,
+          "n": 128,
+          "net16": 1004,
+          "pairs": 58,
+          "secondErrors": 42
+        },
+        "repeat": {
+          "bothErrors": 20,
+          "checks": 88,
+          "firstErrors": 49,
+          "hits": 164,
+          "n": 128,
+          "net16": 1016,
+          "pairs": 56,
+          "secondErrors": 43
+        },
+        "stream": {
+          "bothErrors": 20,
+          "checks": 88,
+          "firstErrors": 49,
+          "hits": 164,
+          "n": 128,
+          "net16": 1016,
+          "pairs": 56,
+          "secondErrors": 43
+        },
+        "transport": {
+          "bothErrors": 20,
+          "checks": 118,
+          "firstErrors": 48,
+          "hits": 166,
+          "n": 128,
+          "net16": 1010,
+          "pairs": 58,
+          "secondErrors": 42
+        }
+      },
+      "both": {
+        "blind": {
+          "bothErrors": 21,
+          "checks": 256,
+          "firstErrors": 44,
+          "hits": 165,
+          "n": 128,
+          "net16": 868,
+          "pairs": 58,
+          "secondErrors": 47
+        },
+        "cueDirect": {
+          "bothErrors": 22,
+          "checks": 256,
+          "firstErrors": 49,
+          "hits": 160,
+          "n": 128,
+          "net16": 816,
+          "pairs": 54,
+          "secondErrors": 47
+        },
+        "exact": {
+          "bothErrors": 20,
+          "checks": 256,
+          "firstErrors": 42,
+          "hits": 171,
+          "n": 128,
+          "net16": 932,
+          "pairs": 63,
+          "secondErrors": 43
+        },
+        "product": {
+          "bothErrors": 22,
+          "checks": 256,
+          "firstErrors": 48,
+          "hits": 165,
+          "n": 128,
+          "net16": 876,
+          "pairs": 59,
+          "secondErrors": 43
+        },
+        "repeat": {
+          "bothErrors": 20,
+          "checks": 256,
+          "firstErrors": 42,
+          "hits": 171,
+          "n": 128,
+          "net16": 932,
+          "pairs": 63,
+          "secondErrors": 43
+        },
+        "stream": {
+          "bothErrors": 20,
+          "checks": 256,
+          "firstErrors": 42,
+          "hits": 171,
+          "n": 128,
+          "net16": 932,
+          "pairs": 63,
+          "secondErrors": 43
+        },
+        "transport": {
+          "bothErrors": 24,
+          "checks": 256,
+          "firstErrors": 48,
+          "hits": 165,
+          "n": 128,
+          "net16": 892,
+          "pairs": 61,
+          "secondErrors": 43
+        }
+      }
+    },
+    "shortShared": {
+      "adaptive": {
+        "blind": {
+          "bothErrors": 19,
+          "checks": 50,
+          "firstErrors": 46,
+          "hits": 156,
+          "n": 128,
+          "net16": 950,
+          "pairs": 47,
+          "secondErrors": 54
+        },
+        "cueDirect": {
+          "bothErrors": 21,
+          "checks": 76,
+          "firstErrors": 49,
+          "hits": 157,
+          "n": 128,
+          "net16": 952,
+          "pairs": 50,
+          "secondErrors": 50
+        },
+        "exact": {
+          "bothErrors": 19,
+          "checks": 88,
+          "firstErrors": 48,
+          "hits": 164,
+          "n": 128,
+          "net16": 1008,
+          "pairs": 55,
+          "secondErrors": 44
+        },
+        "product": {
+          "bothErrors": 20,
+          "checks": 115,
+          "firstErrors": 48,
+          "hits": 164,
+          "n": 128,
+          "net16": 989,
+          "pairs": 56,
+          "secondErrors": 44
+        },
+        "repeat": {
+          "bothErrors": 19,
+          "checks": 88,
+          "firstErrors": 48,
+          "hits": 164,
+          "n": 128,
+          "net16": 1008,
+          "pairs": 55,
+          "secondErrors": 44
+        },
+        "stream": {
+          "bothErrors": 19,
+          "checks": 88,
+          "firstErrors": 48,
+          "hits": 164,
+          "n": 128,
+          "net16": 1008,
+          "pairs": 55,
+          "secondErrors": 44
+        },
+        "transport": {
+          "bothErrors": 20,
+          "checks": 117,
+          "firstErrors": 45,
+          "hits": 167,
+          "n": 128,
+          "net16": 1023,
+          "pairs": 59,
+          "secondErrors": 44
+        }
+      },
+      "both": {
+        "blind": {
+          "bothErrors": 18,
+          "checks": 256,
+          "firstErrors": 39,
+          "hits": 169,
+          "n": 128,
+          "net16": 892,
+          "pairs": 59,
+          "secondErrors": 48
+        },
+        "cueDirect": {
+          "bothErrors": 21,
+          "checks": 256,
+          "firstErrors": 45,
+          "hits": 161,
+          "n": 128,
+          "net16": 820,
+          "pairs": 54,
+          "secondErrors": 50
+        },
+        "exact": {
+          "bothErrors": 21,
+          "checks": 256,
+          "firstErrors": 42,
+          "hits": 169,
+          "n": 128,
+          "net16": 916,
+          "pairs": 62,
+          "secondErrors": 45
+        },
+        "product": {
+          "bothErrors": 22,
+          "checks": 256,
+          "firstErrors": 46,
+          "hits": 167,
+          "n": 128,
+          "net16": 900,
+          "pairs": 61,
+          "secondErrors": 43
+        },
+        "repeat": {
+          "bothErrors": 21,
+          "checks": 256,
+          "firstErrors": 42,
+          "hits": 169,
+          "n": 128,
+          "net16": 916,
+          "pairs": 62,
+          "secondErrors": 45
+        },
+        "stream": {
+          "bothErrors": 21,
+          "checks": 256,
+          "firstErrors": 42,
+          "hits": 169,
+          "n": 128,
+          "net16": 916,
+          "pairs": 62,
+          "secondErrors": 45
+        },
+        "transport": {
+          "bothErrors": 22,
+          "checks": 256,
+          "firstErrors": 46,
+          "hits": 168,
+          "n": 128,
+          "net16": 912,
+          "pairs": 62,
+          "secondErrors": 42
+        }
+      }
+    }
+  },
+  "sealed": "ba4a8b255467fc1d20b7559a0541641c4c90d72f5ff9f1d63b290206e2d163b1",
+  "timing": [
+    {
+      "addedBytes": 4620288,
+      "individualNs": 14120.047293879616,
+      "medianNs": 2312312.5,
+      "mode": "repeat",
+      "p95Ns": 2391291,
+      "pairNs": 39428.437146892655,
+      "peakBytes": 321585152,
+      "round": 0,
+      "scope": "both",
+      "totalNs": 55830667
+    },
+    {
+      "addedBytes": 4636672,
+      "individualNs": 13488.1239251391,
+      "medianNs": 2213291.5,
+      "mode": "stream",
+      "p95Ns": 2282792,
+      "pairNs": 37663.871468926554,
+      "peakBytes": 320651264,
+      "round": 0,
+      "scope": "both",
+      "totalNs": 53332042
+    },
+    {
+      "addedBytes": 6946816,
+      "individualNs": 22081.93171471927,
+      "medianNs": 2415792.0,
+      "mode": "exact",
+      "p95Ns": 6925417,
+      "pairNs": 61660.98728813559,
+      "peakBytes": 322961408,
+      "round": 0,
+      "scope": "both",
+      "totalNs": 87311958
+    },
+    {
+      "addedBytes": 4702208,
+      "individualNs": 13791.365583075336,
+      "medianNs": 2221812.0,
+      "mode": "blind",
+      "p95Ns": 2281917,
+      "pairNs": 40313.22247360483,
+      "peakBytes": 321044480,
+      "round": 0,
+      "scope": "both",
+      "totalNs": 53455333
+    },
+    {
+      "addedBytes": 3751936,
+      "individualNs": 6663.205188679245,
+      "medianNs": 1052500.0,
+      "mode": "cueDirect",
+      "p95Ns": 1095625,
+      "pairNs": 19439.44266055046,
+      "peakBytes": 321388544,
+      "round": 0,
+      "scope": "both",
+      "totalNs": 25426791
+    },
+    {
+      "addedBytes": 3407872,
+      "individualNs": 5947.800304878048,
+      "medianNs": 950042.0,
+      "mode": "transport",
+      "p95Ns": 1046500,
+      "pairNs": 16463.10970464135,
+      "peakBytes": 319619072,
+      "round": 0,
+      "scope": "both",
+      "totalNs": 23410542
+    },
+    {
+      "addedBytes": 3424256,
+      "individualNs": 5935.734558448188,
+      "medianNs": 960395.5,
+      "mode": "product",
+      "p95Ns": 1012666,
+      "pairNs": 16707.045977011494,
+      "peakBytes": 286572544,
+      "round": 0,
+      "scope": "both",
+      "totalNs": 23256208
+    },
+    {
+      "addedBytes": 4964352,
+      "individualNs": 22206.726624405706,
+      "medianNs": 3476270.5,
+      "mode": "stream",
+      "p95Ns": 3660084,
+      "pairNs": 66725.9261904762,
+      "peakBytes": 283426816,
+      "round": 0,
+      "scope": "adaptive",
+      "totalNs": 84074667
+    },
+    {
+      "addedBytes": 5128192,
+      "individualNs": 22365.854463814052,
+      "medianNs": 3516229.0,
+      "mode": "exact",
+      "p95Ns": 3597667,
+      "pairNs": 67204.06746031746,
+      "peakBytes": 297680896,
+      "round": 0,
+      "scope": "adaptive",
+      "totalNs": 84677125
+    },
+    {
+      "addedBytes": 4521984,
+      "individualNs": 17240.82865013774,
+      "medianNs": 2599646.0,
+      "mode": "blind",
+      "p95Ns": 2661916,
+      "pairNs": 57948.34074074074,
+      "peakBytes": 321437696,
+      "round": 0,
+      "scope": "adaptive",
+      "totalNs": 62584208
+    },
+    {
+      "addedBytes": 0,
+      "individualNs": 10054.801458670989,
+      "medianNs": 1535583.5,
+      "mode": "cueDirect",
+      "p95Ns": 1634041,
+      "pairNs": 31814.423076923078,
+      "peakBytes": 309264384,
+      "round": 0,
+      "scope": "adaptive",
+      "totalNs": 37222875
+    },
+    {
+      "addedBytes": 0,
+      "individualNs": 8478.742493638676,
+      "medianNs": 1374271.0,
+      "mode": "transport",
+      "p95Ns": 1451167,
+      "pairNs": 24357.790935672514,
+      "peakBytes": 308969472,
+      "round": 0,
+      "scope": "adaptive",
+      "totalNs": 33321458
+    },
+    {
+      "addedBytes": 4046848,
+      "individualNs": 9603.539305768249,
+      "medianNs": 1378688.0,
+      "mode": "product",
+      "p95Ns": 2387792,
+      "pairNs": 27748.279498525073,
+      "peakBytes": 301285376,
+      "round": 0,
+      "scope": "adaptive",
+      "totalNs": 37626667
+    },
+    {
+      "addedBytes": 10010624,
+      "individualNs": 35742.516376122556,
+      "medianNs": 5630937.0,
+      "mode": "repeat",
+      "p95Ns": 5686500,
+      "pairNs": 107397.7515873016,
+      "peakBytes": 326909952,
+      "round": 0,
+      "scope": "adaptive",
+      "totalNs": 135321167
+    },
+    {
+      "addedBytes": 4997120,
+      "individualNs": 22708.97173798204,
+      "medianNs": 3567208.5,
+      "mode": "exact",
+      "p95Ns": 3650334,
+      "pairNs": 68235.05317460318,
+      "peakBytes": 321732608,
+      "round": 1,
+      "scope": "adaptive",
+      "totalNs": 85976167
+    },
+    {
+      "addedBytes": 4718592,
+      "individualNs": 17549.51790633609,
+      "medianNs": 2644937.5,
+      "mode": "blind",
+      "p95Ns": 2719500,
+      "pairNs": 58985.87962962963,
+      "peakBytes": 321699840,
+      "round": 1,
+      "scope": "adaptive",
+      "totalNs": 63704750
+    },
+    {
+      "addedBytes": 4161536,
+      "individualNs": 10020.259319286872,
+      "medianNs": 1537771.0,
+      "mode": "cueDirect",
+      "p95Ns": 1605792,
+      "pairNs": 31705.128205128207,
+      "peakBytes": 320831488,
+      "round": 1,
+      "scope": "adaptive",
+      "totalNs": 37095000
+    },
+    {
+      "addedBytes": 0,
+      "individualNs": 8420.610687022901,
+      "medianNs": 1367125.0,
+      "mode": "transport",
+      "p95Ns": 1448250,
+      "pairNs": 24190.78947368421,
+      "peakBytes": 264355840,
+      "round": 1,
+      "scope": "adaptive",
+      "totalNs": 33093000
+    },
+    {
+      "addedBytes": 0,
+      "individualNs": 8368.672281776417,
+      "medianNs": 1356875.0,
+      "mode": "product",
+      "p95Ns": 1426250,
+      "pairNs": 24180.278761061945,
+      "peakBytes": 264044544,
+      "round": 1,
+      "scope": "adaptive",
+      "totalNs": 32788458
+    },
+    {
+      "addedBytes": 0,
+      "individualNs": 35837.95562599049,
+      "medianNs": 5652583.5,
+      "mode": "repeat",
+      "p95Ns": 5798375,
+      "pairNs": 107684.52380952382,
+      "peakBytes": 300744704,
+      "round": 1,
+      "scope": "adaptive",
+      "totalNs": 135682500
+    },
+    {
+      "addedBytes": 5046272,
+      "individualNs": 21827.676439513998,
+      "medianNs": 3431208.5,
+      "mode": "stream",
+      "p95Ns": 3506833,
+      "pairNs": 65586.97063492064,
+      "peakBytes": 321519616,
+      "round": 1,
+      "scope": "adaptive",
+      "totalNs": 82639583
+    },
+    {
+      "addedBytes": 4653056,
+      "individualNs": 13883.159184726523,
+      "medianNs": 2228021.0,
+      "mode": "blind",
+      "p95Ns": 2326042,
+      "pairNs": 40581.54223227753,
+      "peakBytes": 321650688,
+      "round": 1,
+      "scope": "both",
+      "totalNs": 53811125
+    },
+    {
+      "addedBytes": 3702784,
+      "individualNs": 6543.173480083858,
+      "medianNs": 1033916.0,
+      "mode": "cueDirect",
+      "p95Ns": 1080333,
+      "pairNs": 19089.258409785933,
+      "peakBytes": 320274432,
+      "round": 1,
+      "scope": "both",
+      "totalNs": 24968750
+    },
+    {
+      "addedBytes": 0,
+      "individualNs": 6237.762449186992,
+      "medianNs": 980354.0,
+      "mode": "transport",
+      "p95Ns": 1281875,
+      "pairNs": 17265.70534458509,
+      "peakBytes": 245334016,
+      "round": 1,
+      "scope": "both",
+      "totalNs": 24551833
+    },
+    {
+      "addedBytes": 3358720,
+      "individualNs": 6033.637570188872,
+      "medianNs": 957354.0,
+      "mode": "product",
+      "p95Ns": 1118083,
+      "pairNs": 16982.6091954023,
+      "peakBytes": 319733760,
+      "round": 1,
+      "scope": "both",
+      "totalNs": 23639792
+    },
+    {
+      "addedBytes": 4489216,
+      "individualNs": 14532.456499747092,
+      "medianNs": 2353229.5,
+      "mode": "repeat",
+      "p95Ns": 2603084,
+      "pairNs": 40580.03742937853,
+      "peakBytes": 322322432,
+      "round": 1,
+      "scope": "both",
+      "totalNs": 57461333
+    },
+    {
+      "addedBytes": 4390912,
+      "individualNs": 13704.381638846737,
+      "medianNs": 2247146.0,
+      "mode": "stream",
+      "p95Ns": 2315916,
+      "pairNs": 38267.7436440678,
+      "peakBytes": 321126400,
+      "round": 1,
+      "scope": "both",
+      "totalNs": 54187125
+    },
+    {
+      "addedBytes": 4866048,
+      "individualNs": 14250.031613555893,
+      "medianNs": 2332937.5,
+      "mode": "exact",
+      "p95Ns": 2404459,
+      "pairNs": 39791.40183615819,
+      "peakBytes": 321044480,
+      "round": 1,
+      "scope": "both",
+      "totalNs": 56344625
+    },
+    {
+      "addedBytes": 4718592,
+      "individualNs": 6532.309224318658,
+      "medianNs": 1029187.5,
+      "mode": "cueDirect",
+      "p95Ns": 1087334,
+      "pairNs": 19057.562691131498,
+      "peakBytes": 239124480,
+      "round": 2,
+      "scope": "both",
+      "totalNs": 24927292
+    },
+    {
+      "addedBytes": 3375104,
+      "individualNs": 5821.127540650406,
+      "medianNs": 947313.0,
+      "mode": "transport",
+      "p95Ns": 992333,
+      "pairNs": 16112.488045007032,
+      "peakBytes": 320667648,
+      "round": 2,
+      "scope": "both",
+      "totalNs": 22911958
+    },
+    {
+      "addedBytes": 3342336,
+      "individualNs": 5911.157988769781,
+      "medianNs": 954791.5,
+      "mode": "product",
+      "p95Ns": 1005792,
+      "pairNs": 16637.871408045976,
+      "peakBytes": 319979520,
+      "round": 2,
+      "scope": "both",
+      "totalNs": 23159917
+    },
+    {
+      "addedBytes": 4456448,
+      "individualNs": 14731.938290338898,
+      "medianNs": 2376167.0,
+      "mode": "repeat",
+      "p95Ns": 2569917,
+      "pairNs": 41137.06497175141,
+      "peakBytes": 321568768,
+      "round": 2,
+      "scope": "both",
+      "totalNs": 58250084
+    },
+    {
+      "addedBytes": 4423680,
+      "individualNs": 13671.629994941832,
+      "medianNs": 2217187.5,
+      "mode": "stream",
+      "p95Ns": 2399625,
+      "pairNs": 38176.28884180791,
+      "peakBytes": 320733184,
+      "round": 2,
+      "scope": "both",
+      "totalNs": 54057625
+    },
+    {
+      "addedBytes": 4571136,
+      "individualNs": 14510.706373292867,
+      "medianNs": 2363458.0,
+      "mode": "exact",
+      "p95Ns": 2464333,
+      "pairNs": 40519.30296610169,
+      "peakBytes": 321519616,
+      "round": 2,
+      "scope": "both",
+      "totalNs": 57375333
+    },
+    {
+      "addedBytes": 4538368,
+      "individualNs": 13937.295665634674,
+      "medianNs": 2245395.5,
+      "mode": "blind",
+      "p95Ns": 2321167,
+      "pairNs": 40739.78733031674,
+      "peakBytes": 322748416,
+      "round": 2,
+      "scope": "both",
+      "totalNs": 54020958
+    },
+    {
+      "addedBytes": 3866624,
+      "individualNs": 8314.493384223919,
+      "medianNs": 1350875.5,
+      "mode": "transport",
+      "p95Ns": 1411959,
+      "pairNs": 23885.934941520467,
+      "peakBytes": 320618496,
+      "round": 2,
+      "scope": "adaptive",
+      "totalNs": 32675959
+    },
+    {
+      "addedBytes": 3784704,
+      "individualNs": 8592.628126595202,
+      "medianNs": 1392604.0,
+      "mode": "product",
+      "p95Ns": 1453458,
+      "pairNs": 24827.372418879055,
+      "peakBytes": 320192512,
+      "round": 2,
+      "scope": "adaptive",
+      "totalNs": 33665917
+    },
+    {
+      "addedBytes": 9912320,
+      "individualNs": 35613.77443211833,
+      "medianNs": 5593833.0,
+      "mode": "repeat",
+      "p95Ns": 5755583,
+      "pairNs": 107010.91269841269,
+      "peakBytes": 326959104,
+      "round": 2,
+      "scope": "adaptive",
+      "totalNs": 134833750
+    },
+    {
+      "addedBytes": 0,
+      "individualNs": 21953.82118330692,
+      "medianNs": 3457916.5,
+      "mode": "stream",
+      "p95Ns": 3542958,
+      "pairNs": 65966.00555555556,
+      "peakBytes": 244056064,
+      "round": 2,
+      "scope": "adaptive",
+      "totalNs": 83117167
+    },
+    {
+      "addedBytes": 5111808,
+      "individualNs": 22677.22081352351,
+      "medianNs": 3574229.5,
+      "mode": "exact",
+      "p95Ns": 3625792,
+      "pairNs": 68139.6492063492,
+      "peakBytes": 321404928,
+      "round": 2,
+      "scope": "adaptive",
+      "totalNs": 85855958
+    },
+    {
+      "addedBytes": 4685824,
+      "individualNs": 17226.836639118457,
+      "medianNs": 2597770.5,
+      "mode": "blind",
+      "p95Ns": 2649042,
+      "pairNs": 57901.31203703704,
+      "peakBytes": 322076672,
+      "round": 2,
+      "scope": "adaptive",
+      "totalNs": 62533417
+    },
+    {
+      "addedBytes": 4456448,
+      "individualNs": 11726.004051863858,
+      "medianNs": 1609354.5,
+      "mode": "cueDirect",
+      "p95Ns": 2863625,
+      "pairNs": 37102.27948717949,
+      "peakBytes": 321323008,
+      "round": 2,
+      "scope": "adaptive",
+      "totalNs": 43409667
+    }
+  ],
+  "total": {
+    "adaptive": {
+      "blind": {
+        "bothErrors": 87,
+        "checks": 201,
+        "firstErrors": 203,
+        "hits": 605,
+        "n": 512,
+        "net16": 3659,
+        "pairs": 180,
+        "secondErrors": 216
+      },
+      "cueDirect": {
+        "bothErrors": 90,
+        "checks": 302,
+        "firstErrors": 210,
+        "hits": 617,
+        "n": 512,
+        "net16": 3726,
+        "pairs": 195,
+        "secondErrors": 197
+      },
+      "exact": {
+        "bothErrors": 91,
+        "checks": 323,
+        "firstErrors": 213,
+        "hits": 631,
+        "n": 512,
+        "net16": 3881,
+        "pairs": 210,
+        "secondErrors": 180
+      },
+      "product": {
+        "bothErrors": 85,
+        "checks": 423,
+        "firstErrors": 201,
+        "hits": 653,
+        "n": 512,
+        "net16": 3997,
+        "pairs": 226,
+        "secondErrors": 170
+      },
+      "repeat": {
+        "bothErrors": 91,
+        "checks": 323,
+        "firstErrors": 213,
+        "hits": 631,
+        "n": 512,
+        "net16": 3881,
+        "pairs": 210,
+        "secondErrors": 180
+      },
+      "stream": {
+        "bothErrors": 91,
+        "checks": 323,
+        "firstErrors": 213,
+        "hits": 631,
+        "n": 512,
+        "net16": 3881,
+        "pairs": 210,
+        "secondErrors": 180
+      },
+      "transport": {
+        "bothErrors": 85,
+        "checks": 436,
+        "firstErrors": 198,
+        "hits": 655,
+        "n": 512,
+        "net16": 4008,
+        "pairs": 228,
+        "secondErrors": 171
+      }
+    },
+    "both": {
+      "blind": {
+        "bothErrors": 87,
+        "checks": 1024,
+        "firstErrors": 186,
+        "hits": 646,
+        "n": 512,
+        "net16": 3328,
+        "pairs": 221,
+        "secondErrors": 192
+      },
+      "cueDirect": {
+        "bothErrors": 94,
+        "checks": 1024,
+        "firstErrors": 193,
+        "hits": 636,
+        "n": 512,
+        "net16": 3264,
+        "pairs": 218,
+        "secondErrors": 195
+      },
+      "exact": {
+        "bothErrors": 89,
+        "checks": 1024,
+        "firstErrors": 179,
+        "hits": 659,
+        "n": 512,
+        "net16": 3500,
+        "pairs": 236,
+        "secondErrors": 186
+      },
+      "product": {
+        "bothErrors": 91,
+        "checks": 1024,
+        "firstErrors": 198,
+        "hits": 653,
+        "n": 512,
+        "net16": 3444,
+        "pairs": 232,
+        "secondErrors": 173
+      },
+      "repeat": {
+        "bothErrors": 89,
+        "checks": 1024,
+        "firstErrors": 179,
+        "hits": 659,
+        "n": 512,
+        "net16": 3500,
+        "pairs": 236,
+        "secondErrors": 186
+      },
+      "stream": {
+        "bothErrors": 89,
+        "checks": 1024,
+        "firstErrors": 179,
+        "hits": 659,
+        "n": 512,
+        "net16": 3500,
+        "pairs": 236,
+        "secondErrors": 186
+      },
+      "transport": {
+        "bothErrors": 93,
+        "checks": 1024,
+        "firstErrors": 195,
+        "hits": 656,
+        "n": 512,
+        "net16": 3496,
+        "pairs": 237,
+        "secondErrors": 173
+      }
+    }
+  },
+  "verified": 42,
+  "vs": {
+    "adaptive": {
+      "blind": {
+        "addedBytes": 1,
+        "individualNs": 0,
+        "medianNs": 0,
+        "p95Ns": 0,
+        "pairNs": 0,
+        "peakBytes": 3,
+        "totalNs": 0
+      },
+      "cueDirect": {
+        "addedBytes": 1,
+        "individualNs": 0,
+        "medianNs": 0,
+        "p95Ns": 0,
+        "pairNs": 0,
+        "peakBytes": 2,
+        "totalNs": 0
+      },
+      "exact": {
+        "addedBytes": 2,
+        "individualNs": 3,
+        "medianNs": 3,
+        "p95Ns": 2,
+        "pairNs": 3,
+        "peakBytes": 3,
+        "totalNs": 3
+      },
+      "product": {
+        "addedBytes": 1,
+        "individualNs": 0,
+        "medianNs": 0,
+        "p95Ns": 0,
+        "pairNs": 0,
+        "peakBytes": 2,
+        "totalNs": 0
+      },
+      "repeat": {
+        "addedBytes": 2,
+        "individualNs": 3,
+        "medianNs": 3,
+        "p95Ns": 3,
+        "pairNs": 3,
+        "peakBytes": 2,
+        "totalNs": 3
+      },
+      "transport": {
+        "addedBytes": 1,
+        "individualNs": 0,
+        "medianNs": 0,
+        "p95Ns": 0,
+        "pairNs": 0,
+        "peakBytes": 2,
+        "totalNs": 0
+      }
+    },
+    "both": {
+      "blind": {
+        "addedBytes": 3,
+        "individualNs": 3,
+        "medianNs": 2,
+        "p95Ns": 1,
+        "pairNs": 3,
+        "peakBytes": 3,
+        "totalNs": 1
+      },
+      "cueDirect": {
+        "addedBytes": 1,
+        "individualNs": 0,
+        "medianNs": 0,
+        "p95Ns": 0,
+        "pairNs": 0,
+        "peakBytes": 1,
+        "totalNs": 0
+      },
+      "exact": {
+        "addedBytes": 3,
+        "individualNs": 3,
+        "medianNs": 3,
+        "p95Ns": 3,
+        "pairNs": 3,
+        "peakBytes": 2,
+        "totalNs": 3
+      },
+      "product": {
+        "addedBytes": 0,
+        "individualNs": 0,
+        "medianNs": 0,
+        "p95Ns": 0,
+        "pairNs": 0,
+        "peakBytes": 0,
+        "totalNs": 0
+      },
+      "repeat": {
+        "addedBytes": 2,
+        "individualNs": 3,
+        "medianNs": 3,
+        "p95Ns": 3,
+        "pairNs": 3,
+        "peakBytes": 3,
+        "totalNs": 3
+      },
+      "transport": {
+        "addedBytes": 0,
+        "individualNs": 0,
+        "medianNs": 0,
+        "p95Ns": 0,
+        "pairNs": 0,
+        "peakBytes": 0,
+        "totalNs": 0
+      }
+    }
+  }
+}
