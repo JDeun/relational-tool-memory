@@ -1,0 +1,20 @@
+[
+  {
+    "exact_cells": 5376,
+    "histories": 192,
+    "seed": 1755101,
+    "zero_rows": 96
+  },
+  {
+    "exact_cells": 5376,
+    "histories": 192,
+    "seed": 1755102,
+    "zero_rows": 96
+  },
+  {
+    "exact_cells": 5376,
+    "histories": 192,
+    "seed": 1755103,
+    "zero_rows": 96
+  }
+]
