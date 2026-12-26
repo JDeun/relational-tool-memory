@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [답을 가리고 기억을 선택한 결과](#답을-미리-보지-않고-관계를-신뢰할-때를-배울-수-있을까) | 합성 도구의 주된 원인이 바뀌는지 점검하면 74.2110%에서 76.6733%로 올랐다. 직접 계산도 동점이었다. 계산을 나중으로 미룰 때 필요한 저장량과 복구 비용도 비교했다. |
 | [경험을 읽어야 할 때와 정답이 늘어날 때](#경험을-읽어야-할-때와-읽으면-정답이-늘어날-때) | 합성에서 고칠 답과 잃을 답을 함께 고려하자 읽기 비중이 50%에서 20.86%로 줄며 정답률이 0.2651%p 올랐다. 같은 선택을 직접 계산에도 적용하면 동점이었다. |
 | [현재 답과 다음 계산의 분리](#현재-답만-바꾸고-다음-계산을-보존할-수-있을까) | 작은 Dory의 세 위치에서 고정 후속 입력을 보존했다. 직접식과 동점이었다. 선택 근거가 뒤집힐 때 통제 사건으로 확인하는 비용을 별도로 계산했다. |
 | [반복 표시와 다음 토큰](#반복해서-들은-근거를-믿을-때와-한-번만-읽을-때) | 복사된 표시를 독립으로 믿을 때의 손해를 구했다. 0·2번 쓰기는 직접 전개와 동점이었다. 보호한 첫 토큰의 효과가 다음 토큰으로 넘어가는 경로와 복원 조건을 확인했다. |
@@ -23825,3 +23826,531 @@ PALLADIUM은 미선택 행마다 0번 입력, 정규화값, 질의 22개 실수�
 
 - 기준은 모든 행의 정상 캐시를 계산한 경우와 22개 실수를 보관한 경우다. 경량 보류는 0번 갱신 후 질의만 보관하고 정규화와 입력은 토큰 번호로 재계산한다. 재실행은 미선택 행의 0번 갱신도 보류하고 토큰 번호로 0번부터 다시 계산한다. 행 번호와 토큰 번호는 각각 int64로 센다. 미선택 행에 원래 토큰을 잘못 연결하면 어떻게 되는지도 확인한다.
 - 두 개입 방식의 선택·판독, 후속 요청이 없거나 짝수 행이거나 전부인 경우의 캐시와 고정 후속 토큰 5 출력을 비교한다. FP64 허용 오차 1e−10이다. 상태 복원이 일치하고 추가 저장 바이트가 감소해야 보류 방식에 가치가 있다. 재계산 추가 투영 및 정규화 횟수, 공통 입력과 보류에 필요한 저장 공간을 구분한다. 정규 토큰으로 되돌릴 수 없는 임의 벡터에는 적용하지 않는다.
+
+## 답을 미리 보지 않고 관계를 신뢰할 때를 배울 수 있을까
+
+**부호를 가리고도 먼저 확인할 가치가 있는지 배울 수 있었다.** 집단이 바뀌었을 때 별도 도구 15개의 반응을 점검하자 합성 적중률이 74.2110%에서 76.6733%로 올랐다. 같은 점검과 학습 계수를 받은 직접 계산도 76.6733%였다. 지연 계산으로 일부 본체 연산을 줄일 수 있었지만 직접 계산에도 같은 효과가 있었다. 이번 내부 구조는 기각한다.
+
+2026년 12월 27일 KST. 맥의 폭 8 무작위 Dory와 유한 확률 모형에서 계산했다. 아래 적중률은 가정한 모집단에서의 기댓값이다. Dory2.0 4B 실측, 자연어 이해도, 고객 환경의 정확도는 이 실험의 범위 밖이다. 두 학습 실험의 훈련과 판정은 각각 분리했다. 세 시드의 산술평균으로 보고하고 같은 이력의 질문·품질·통제 응답·모델 반복은 독립 사례로 합산하지 않았다.
+
+### 같은 이력도 질문에 따라 신뢰도가 바뀐다
+
+두 원인이 관찰만으로는 똑같이 보인다. 두 입력을 00·11로 바꾸면 어느 쪽이 원인이든 같은 참값을 낸다. 01·10에서 답이 갈린다. 원인이 A일 확률 π, 01의 오류율 r을 바꾸며 잠재 상태 네 개를 직접 합한 SULFUR와 두 쌍의 우도를 먼저 줄인 HELIUM을 대조했다. 모든 9조건 × 24이력에서 관측 질량, 두 평균과 원인 확률이 기약분수로 일치했다.
+
+| π | r | q 변경 시 방향 변경 | 강도 변경 | 강도 변경 확률 % | 통제 전 원인 적중 % | 통제 후 원인 적중 % | 통제 전 q=1 % | 통제 후 q=1 % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1/4 | 1/8 | 16 | 16 | 71.48 | 75.00 | 81.98 | 68.75 | 87.79 |
+| 1/4 | 1/4 | 17 | 24 | 100.00 | 75.00 | 77.44 | 68.75 | 78.52 |
+| 1/4 | 3/8 | 16 | 24 | 100.00 | 75.00 | 76.03 | 68.75 | 73.54 |
+| 1/2 | 1/8 | 12 | 16 | 71.48 | 50.00 | 78.12 | 50.00 | 87.50 |
+| 1/2 | 1/4 | 12 | 24 | 100.00 | 50.00 | 68.75 | 50.00 | 75.00 |
+| 1/2 | 3/8 | 12 | 24 | 100.00 | 50.00 | 64.06 | 50.00 | 68.75 |
+| 3/4 | 1/8 | 8 | 16 | 71.48 | 75.00 | 81.98 | 68.75 | 87.79 |
+| 3/4 | 1/4 | 7 | 24 | 100.00 | 75.00 | 77.44 | 68.75 | 78.52 |
+| 3/4 | 3/8 | 8 | 24 | 100.00 | 75.00 | 76.03 | 68.75 | 73.54 |
+
+방향 변경과 강도 변경은 24개 이력 중 개수다. 방향에서 동점은 +1로 처리했다. π=1/2, r=1/8에서 원인 적중은 50%에서 78.12%로 올랐다. q=1 답은 87.50%였다. 원인을 구분할 확률과 다음 답을 맞힐 확률은 다르다.
+
+BORON은 π=3/4에서 다음 질문과 장치 품질이 들어오기 전에 구별해야 하는 상태 수를 구했다. 다음 정정 한 번으로 서로 다른 판정을 내는 상태를 반복해서 나눴다. 안정된 분할은 임의 횟수의 정정에도 충분하며 분리된 두 상태마다 구별하는 정정열이 있다.
+
+| 보존할 값 | 처음 상태 수 | 정정 후까지 필요한 수 | 초기 비트 | 정정 지원 비트 |
+| --- | --- | --- | --- | --- |
+| 두 평균 | 24 | 24 | 5 | 5 |
+| 두 평균과 원인 | 24 | 24 | 5 | 5 |
+| 강도만 | 12 | 12 | 4 | 4 |
+| 방향만 | 12 | 24 | 4 | 5 |
+
+예를 들어 독립 이력 (−,−,−,−)과 (−,−,−,+)는 방향만 보면 처음에는 한 묶음이다. 첫 관측 x₁을 정정하면 q=0, r=1/8에서 답이 각각 −와 +로 갈린다. 강도에는 전체 부호 반전 쌍을 합쳐도 되지만 방향과 정정을 함께 지원하려면 처음의 24개 상태가 모두 필요하다. 이 하한은 유한 모형의 상태에 한정된다. 사건 ID·관측 시각·출처 원본 보존 비용은 별도다.
+
+### 앞에서 충돌을 읽고 뒤에서 답을 정하기
+
+첫 판독은 네 부호의 쌍별 일치·충돌, 복사 표시, q와 r만 본다. 현재 답 B₀와 개별 부호는 감춘다. 4번 방향 판독을 먼저 학습하고 독립적으로 뽑은 이력에서 그 판독의 성공과 실패를 앞 판독의 학습 표적으로 삼았다. 훈련 표에서 정답이나 강도를 미리 인출하지 않는다. 같은 격자점의 표본을 합친 가중 평균제곱오차는 각 표본의 오차 평균과 같다. 각 단계와 시드에 65,536건을 새로 뽑았다.
+
+폭 8 본체의 같은 정상 토큰에 임시 쓰기를 건다. 이력과 질문의 정보는 별도 특징으로 들어간다. 해당 위치의 출력 투영까지만 따로 읽고 정상 계산만 다음 층에 보낸다. 0·2번의 선택에 따라 4번이 방향을 읽는 구조다. 이력의 의미를 언어 입력에서 스스로 추출하거나 내부에 장기간 보관하는 능력은 여기서 평가하지 않았다.
+
+| 시드 | 4번 훈련 오차 | 0번 훈련 오차 | 2번 훈련 오차 | 정책 수 | 직접 계산과 최대 차이 |
+| --- | --- | --- | --- | --- | --- |
+| 1712101 | 0.43988 | 0.44987 | 0.44877 | 37 | 2.78e-16 |
+| 1712102 | 0.44383 | 0.44735 | 0.44726 | 37 | 3.33e-16 |
+| 1712103 | 0.44302 | 0.44312 | 0.44264 | 37 | 4.44e-16 |
+
+SODIUM의 학습은 정확히 전개한 식으로 진행했다. OSMIUM은 임시 행렬과 직접식을 모두 실행해 답과 행동 계획을 고정했다. 정책 수는 모든 대조를 포함해 중복을 제거한 값이다. 표의 오차 세 열은 훈련 오차다. 출력 보정은 정상 출력이 일정해서 최종 편향으로도 표현된다. 질문마다 본체 문맥이 달라지는 실험이 더 필요하다.
+
+**STEEL 판정**에서 현재 답만 유지하면 39/64가 맞는다. 순증가는 적중률 차이에서 (R+3F)/1024를 뺀 값이다. R은 보통 확인, F는 독립 사건 확인의 기대 횟수다. N은 경험이 통하는 조건이다. 정답 고침과 잃음은 전체 중 비율이다. 알려진 법칙은 현재 답을 보지 않는 같은 선택 조건에서 순증가를 최적화한 참조다. 적중률만 최대화한 해와는 구별한다.
+
+| 경로 | 적중 % | 순증가 %p | 선택 % | 고침 % | 잃음 % | R | F |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 현재 답 유지 | 60.9375 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.000 | 0.000 |
+| 항상 뒤 판독 | 66.9067 | 5.9692 | 100.0000 | 27.9846 | 22.0154 | 0.000 | 0.000 |
+| 외부 확인 생략 | 68.8470 | 7.9095 | 75.3920 | 22.8028 | 14.8932 | 0.000 | 0.000 |
+| N만 확인 | 75.8525 | 14.4602 | 50.0000 | 19.9575 | 5.0425 | 1.000 | 1.219 |
+| 선택 후 무조건 답 반전 | 59.0228 | -2.2562 | 53.6821 | 25.8837 | 27.7984 | 1.049 | 0.816 |
+| 앞 쓰기 제거 | 75.9443 | 14.6497 | 53.6359 | 20.9124 | 5.9056 | 1.038 | 0.873 |
+| 뒤 쓰기 제거 | 59.9802 | -1.2989 | 53.6821 | 12.9418 | 13.8992 | 1.049 | 0.816 |
+| 뒤 관계 반전 | 43.9458 | -17.3332 | 53.6821 | 4.9247 | 21.9164 | 1.049 | 0.816 |
+| 통제 이력 제거 후 학습 | 73.3290 | 12.0382 | 53.0441 | 19.4568 | 7.0653 | 1.157 | 0.820 |
+| 복사 표시 무시 | 75.6850 | 14.4055 | 54.2716 | 20.9416 | 6.1942 | 1.034 | 0.823 |
+| 0→4번 | 76.0145 | 14.7354 | 53.6821 | 20.9590 | 5.8820 | 1.049 | 0.816 |
+| 0→4번 직접 | 76.0145 | 14.7354 | 53.6821 | 20.9590 | 5.8820 | 1.049 | 0.816 |
+| 2→4번 | 76.0118 | 14.7335 | 53.4692 | 20.9045 | 5.8302 | 1.044 | 0.815 |
+| 2→4번 직접 | 76.0118 | 14.7335 | 53.4692 | 20.9045 | 5.8302 | 1.044 | 0.815 |
+| 선형 | 76.0174 | 14.7335 | 54.0663 | 21.0565 | 5.9766 | 1.052 | 0.832 |
+| 비선형 | 76.0182 | 14.7346 | 54.0286 | 21.0475 | 5.9668 | 1.048 | 0.832 |
+| 출력 보정 | 76.0188 | 14.7367 | 53.9000 | 21.0157 | 5.9343 | 1.047 | 0.827 |
+| 뒤 점수 크기 선계산 | 76.0313 | 14.7559 | 53.0366 | 20.8061 | 5.7122 | 1.029 | 0.811 |
+| 알려진 법칙 | 76.0416 | 14.7683 | 52.8892 | 20.7744 | 5.6702 | 1.024 | 0.805 |
+
+앞 쓰기를 빼면 평균 0.0702%p, 뒤 쓰기를 빼면 16.0343%p 낮아졌다. 선택 후 무조건 현재 답을 뒤집는 대조도 59.0228%에 그쳤다. 세 시드 모두 두 판독의 사용 가치에 대한 사전 기준을 통과했다. 뒤 점수를 매번 구해 크기부터 보는 대조는 세 시드 모두 두 단계보다 나았다. 직접식은 두 위치에서 전부 동점이었다.
+
+<details>
+<summary>시드별 차이와 질문·복사·오류율별 적중</summary>
+
+아래 차이는 0→4번에서 각 대조를 뺀 %p다. 1·2·3은 시드 1712101~1712103이다.
+
+| 0→4번에서 뺀 대조 | 시드 1 적중 | 시드 2 적중 | 시드 3 적중 | 시드 1 순증가 | 시드 2 순증가 | 시드 3 순증가 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 외부 확인 생략 | 7.18798 | 7.14039 | 7.17410 | 6.84546 | 6.80364 | 6.82869 |
+| N만 확인 | 0.16861 | 0.14988 | 0.16769 | 0.28080 | 0.26785 | 0.27699 |
+| 선택 후 무조건 답 반전 | 17.00021 | 16.95040 | 17.02445 | 17.00021 | 16.95040 | 17.02445 |
+| 앞 쓰기 제거 | 0.06166 | 0.08650 | 0.06235 | 0.07285 | 0.11232 | 0.07197 |
+| 뒤 쓰기 제거 | 16.04424 | 16.00691 | 16.05189 | 16.04424 | 16.00691 | 16.05189 |
+| 0→4번 직접 | 0.00000 | 0.00000 | 0.00000 | 0.00000 | 0.00000 | 0.00000 |
+| 2→4번 | 0.02803 | -0.01958 | -0.00036 | 0.02231 | -0.01608 | -0.00047 |
+| 선형 | 0.00562 | -0.01448 | 0.00010 | 0.00911 | -0.00556 | 0.00241 |
+| 비선형 | 0.00432 | -0.01719 | 0.00175 | 0.00791 | -0.00829 | 0.00302 |
+| 출력 보정 | 0.00298 | -0.01249 | -0.00344 | 0.00359 | -0.00516 | -0.00218 |
+| 뒤 점수 크기 선계산 | -0.01106 | -0.02197 | -0.01741 | -0.01637 | -0.02068 | -0.02427 |
+
+| 0→4번의 조건 | 적중 % | 순증가 %p | 선택 % | 고침 % | 잃음 % | R | F |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| q=0 | 77.8141 | 16.5370 | 54.3243 | 22.0194 | 5.1428 | 1.025 | 0.818 |
+| q=1 | 74.2149 | 12.9339 | 53.0398 | 19.8986 | 6.6213 | 1.073 | 0.815 |
+| 독립 이력 | 76.6601 | 15.3796 | 54.0219 | 21.3668 | 5.6442 | 1.044 | 0.823 |
+| 복사 이력 | 75.3689 | 14.0913 | 53.3422 | 20.5513 | 6.1199 | 1.054 | 0.809 |
+| 독립 R | 76.0277 | 14.7483 | 53.4998 | 20.9200 | 5.8299 | 1.056 | 0.815 |
+| 복사 R | 76.0013 | 14.7226 | 53.8643 | 20.9980 | 5.9342 | 1.041 | 0.818 |
+| r=3/32 | 78.5916 | 17.3157 | 54.4804 | 22.4471 | 4.7931 | 1.006 | 0.820 |
+| r=5/32 | 77.2927 | 16.0116 | 54.5656 | 21.8190 | 5.4638 | 1.028 | 0.830 |
+| r=7/32 | 76.1035 | 14.8293 | 53.1895 | 20.8804 | 5.7144 | 1.023 | 0.808 |
+| r=9/32 | 75.1595 | 13.8814 | 53.2835 | 20.4319 | 6.2099 | 1.064 | 0.808 |
+| r=11/32 | 74.6750 | 13.3931 | 53.4249 | 20.2250 | 6.4875 | 1.084 | 0.814 |
+| r=13/32 | 74.2647 | 12.9817 | 53.1485 | 19.9508 | 6.6235 | 1.088 | 0.817 |
+
+</details>
+
+| π | 0→4번 % | 2→4번 % | 선형 % | 출력 보정 % | 앞 쓰기 제거 % | 복사 무시 % | 알려진 법칙 % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 3/4 | 76.0145 | 76.0118 | 76.0174 | 76.0188 | 75.9443 | 75.6850 | 76.0416 |
+| 1/2 | 74.2332 | 74.1953 | 74.3801 | 74.3430 | 74.2374 | 74.5195 | 75.3532 |
+| 1/4 | 72.4520 | 72.3788 | 72.7429 | 72.6672 | 72.5305 | 73.3541 | 76.0416 |
+
+훈련의 π=3/4를 1/4로 바꾸면 0→4번이 72.4520%로 하락했다. 앞 쓰기를 제거한 쪽이 오히려 높았고 복사를 독립이라고 잘못 센 대조도 상대적으로 좋아졌다. 기존의 신뢰 규칙이 환경 변화에 취약하다는 반례다. 집단 전환을 따로 점검한 이유다.
+
+### 실제로 생략한 계산과 정정 뒤 달라진 답
+
+LITHIUM의 전체·부분·무선택 검산 최대 오차는 5.28×10⁻¹⁶ 미만이었다. AMETHYST는 이력·질문·품질·현재 답의 신뢰도·단서를 교차한 4,608행씩에서 실제 선택 행만 읽었다. 미선택 행의 뒤 특징과 판독은 생략했다. 전체 판독 후 선택한 참조 및 직접식과 비교해 선택·답 불일치는 없었다. 함께 부호를 뒤집어도 첫 판독과 요청은 같았다. 뒤 답까지 같아져 반전 대칭을 어긴 쌍은 조건당 최대 7쌍이었다.
+
+<details>
+<summary>선택한 행과 임시 행렬 원소 수 검산</summary>
+
+| 시드 | 앞 위치 | R·F 응답 | 뒤 판독 행 | 반전 쌍 | 같은 답인 쌍 | 특징 투영 MAC | 임시 행렬 원소 | 직접 임시 행렬 원소 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1712101 | 0 | 000·110 | 3074 | 1537 | 7 | 1573120 | 184368 | 0 |
+| 1712101 | 0 | 101·010 | 2746 | 1373 | 6 | 1531136 | 176496 | 0 |
+| 1712101 | 2 | 000·110 | 3034 | 1517 | 0 | 1568000 | 183408 | 0 |
+| 1712101 | 2 | 101·010 | 2676 | 1338 | 0 | 1522176 | 174816 | 0 |
+| 1712102 | 0 | 000·110 | 2972 | 1486 | 0 | 1560064 | 181920 | 0 |
+| 1712102 | 0 | 101·010 | 2686 | 1343 | 6 | 1523456 | 175056 | 0 |
+| 1712102 | 2 | 000·110 | 2982 | 1491 | 0 | 1561344 | 182160 | 0 |
+| 1712102 | 2 | 101·010 | 2688 | 1344 | 6 | 1523712 | 175104 | 0 |
+| 1712103 | 0 | 000·110 | 3140 | 1570 | 1 | 1581568 | 185952 | 0 |
+| 1712103 | 0 | 101·010 | 2792 | 1396 | 3 | 1537024 | 177600 | 0 |
+| 1712103 | 2 | 000·110 | 3098 | 1549 | 1 | 1576192 | 184944 | 0 |
+| 1712103 | 2 | 101·010 | 2772 | 1386 | 3 | 1534464 | 177120 | 0 |
+
+</details>
+
+선택률을 p라 하면 행당 특징 투영에 256+128p번의 곱누산이 든다. 임시 행렬은 누계 24(1+p)개 실수 원소다. 질의 벡터를 u, 차원을 d, 쓰기 효과를 e라 하면 추가 행렬은 √d·u eᵀ/(uᵀu)이다. 같은 u로 읽고 √d로 나누면 정확히 e가 더해진다. 직접식은 같은 마스크와 특징 계산을 쓰면서 이 추가 행렬을 생략한다. 이 계산은 특징 생성·계획·색인·출력 비용 또는 메모리 피크를 나타내지 않는다.
+
+MALACHITE는 y₁이 정정되면 같은 출처의 복사에도 전파했다. 두 B₀의 답 변화 수가 같은 것은 모든 이력과 그 정정본을 함께 검사했기 때문이다. 철회·재적용과 무관 행에서 판독 및 정상 캐시 오차가 0이었다. 이력으로부터 다시 실행한 복원이다. 영속 저장소의 트랜잭션 복원과 구별한다.
+
+| 시드 | R·F 응답 | 요청 변경 | 열림 | 닫힘 | 계속 열리고 부호 반전 | B₀=0 답 변경 | B₀=1 답 변경 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1712101 | 000·110 | 1808 | 410 | 410 | 798 | 1208 | 1208 |
+| 1712101 | 111·010 | 1808 | 358 | 358 | 724 | 1082 | 1082 |
+| 1712102 | 000·110 | 1864 | 480 | 480 | 752 | 1232 | 1232 |
+| 1712102 | 111·010 | 1864 | 406 | 406 | 680 | 1086 | 1086 |
+| 1712103 | 000·110 | 1660 | 332 | 332 | 958 | 1290 | 1290 |
+| 1712103 | 111·010 | 1660 | 320 | 320 | 810 | 1130 | 1130 |
+
+OSMIUM의 동결 정책을 정정된 이력 순열에 연결해 위 여섯 조건의 요청과 답 변경을 별도로 검산했다. STEEL의 동결 경로 18개 × 세 시드 × 세 집단에 대해서도 잠재 상태와 B₀ 양쪽을 열거해 선택·고침·잃음·적중·순증가를 다시 계산했다. 162건 모두 차이가 1e−11 이하였다.
+
+### 관계가 뒤집힌 집단에 적응하기
+
+SCANDIUM은 시드와 훈련 표본을 새로 뽑고 이전과 겹치지 않는 r 다섯 개에서 정책을 고정했다. SAPPHIRE와 RADIUM은 별도 도구에서 00과 01을 실행한 뒤 두 응답의 부호가 같은지 본다. 도구의 실제 원인이나 정답은 점검에 쓰지 않는다. 다수의 부호가 다르면 집단의 주된 원인이 바뀌었다고 본다. 이때 y₁·y₂를 함께 반전하고 q=1일 때만 예측의 부호를 되돌린다.
+
+π=1/8과 7/8인 두 집단을 반반 섞었다. 15쌍을 살핀 뒤 16개 질문에 비용을 나누는 주 조건에서 세 시드 모두 적중과 순증가가 올랐다. 시드별 순증가는 현재 답 유지 대비 %p다. 집단 점검과 각 질문의 R·F 비용을 모두 뺐다.
+
+| 시드 | 점검 전 적중 % | 점검 후 적중 % | 점검 전 순증가 | 점검 후 순증가 | 직접 적중 % | 직접 순증가 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1713101 | 74.3494 | 76.6040 | 13.0736 | 15.1438 | 76.6040 | 15.1438 |
+| 1713102 | 74.2018 | 76.6848 | 12.9308 | 15.2271 | 76.6848 | 15.2271 |
+| 1713103 | 74.0819 | 76.7310 | 12.8039 | 15.2683 | 76.7310 | 15.2683 |
+
+**15쌍을 매번 점검하면 손해를 보는 경우도 있다.** 이미 훈련 방향에 맞는 집단에서는 오판과 점검 비용이 더해졌다. 두 방향이 동등한 집단에서는 점검 비용만 들었다. 아래 mix는 양 극단을 반반 섞은 조건이다.
+
+| π | 점검 전 적중 % | 점검 후 적중 % | 점검 전 순증가 | 점검 후 순증가 | 순증가 차이 |
+| --- | --- | --- | --- | --- | --- |
+| 1/8 | 71.5313 | 76.6733 | 10.2586 | 15.2131 | 4.9544 |
+| 1/2 | 74.2110 | 74.2110 | 12.9361 | 12.7530 | -0.1831 |
+| 7/8 | 76.8908 | 76.6733 | 15.6135 | 15.2131 | -0.4005 |
+| mix | 74.2110 | 76.6733 | 12.9361 | 15.2131 | 2.2770 |
+
+| 별도 도구 수 | 호출 수 | 두 집단 평균 오판 % | 첫 쌍 정정 시 방향 변화 % | 적중 % | 1회 순증가 | 16회 순증가 | 256회 순증가 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 50.0000 | 0.0000 | 74.2110 | 12.9361 | 12.9361 | 12.9361 |
+| 1 | 2 | 28.9062 | 100.0000 | 75.3416 | 13.8703 | 14.0534 | 14.0649 |
+| 3 | 6 | 20.2365 | 41.1011 | 75.8062 | 13.9440 | 14.4933 | 14.5276 |
+| 7 | 14 | 11.2300 | 17.3580 | 76.2889 | 13.6450 | 14.9267 | 15.0068 |
+| 15 | 30 | 4.0593 | 5.3126 | 76.6733 | 12.4665 | 15.2131 | 15.3847 |
+| 31 | 62 | 0.6475 | 0.7639 | 76.8561 | 9.5242 | 15.2005 | 15.5552 |
+| 63 | 126 | 0.0209 | 0.0232 | 76.8897 | 3.3077 | 14.8434 | 15.5644 |
+
+점검 전에는 한 번만 물어도 순증가가 12.9361%p다. 한 번을 위해 15쌍을 점검하면 12.4665%p로 떨어진다. 첫 쌍의 부호 정정이 다수결을 바꾸려면 나머지 표가 동점이어야 한다. 이를 이항 확률과 정정 상태 열거로 각각 검산했다. 같은 결과를 16번 쓰면 비교한 일곱 가지 중 15쌍에서 순증가가 가장 컸다. 최적 표본 수를 모든 환경에 적용할 근거는 없다.
+
+<details>
+<summary>같은 15쌍을 제공한 대조군</summary>
+
+| 15쌍 점검 경로 | 적중 % | 16회 순증가 | 고침 % | 잃음 % | 선택 % |
+| --- | --- | --- | --- | --- | --- |
+| 현재 답 유지 | 60.9375 | -0.1831 | 0.0000 | 0.0000 | 0.0000 |
+| 항상 뒤 판독 | 67.5974 | 6.4768 | 28.3299 | 21.6701 | 100.0000 |
+| 외부 확인 생략 | 69.3336 | 8.2130 | 23.0246 | 14.6284 | 75.3060 |
+| N만 확인 | 76.4937 | 14.9184 | 20.2781 | 4.7219 | 50.0000 |
+| 앞 쓰기 제거 | 71.3976 | 10.0416 | 14.2347 | 3.7746 | 36.0186 |
+| 뒤 쓰기 제거 | 59.9839 | -1.4763 | 12.8478 | 13.8014 | 53.2983 |
+| 뒤 관계 반전 | 43.2945 | -18.1657 | 4.5031 | 22.1461 | 53.2983 |
+| 통제 이력 제거 후 학습 | 74.9673 | 13.4938 | 20.2697 | 6.2399 | 53.0192 |
+| 복사 표시 무시 | 75.9020 | 14.4427 | 20.9471 | 5.9826 | 53.8594 |
+| 0→4번 | 76.6733 | 15.2131 | 21.1925 | 5.4567 | 53.2983 |
+| 0→4번 직접 | 76.6733 | 15.2131 | 21.1925 | 5.4567 | 53.2983 |
+| 2→4번 | 76.6689 | 15.2094 | 21.1766 | 5.4452 | 53.2436 |
+| 2→4번 직접 | 76.6689 | 15.2094 | 21.1766 | 5.4452 | 53.2436 |
+| 선형 | 76.6109 | 15.1491 | 21.2096 | 5.5362 | 53.4917 |
+| 비선형 | 76.6153 | 15.1552 | 21.1606 | 5.4828 | 53.2870 |
+| 출력 보정 | 76.6243 | 15.1640 | 21.1815 | 5.4947 | 53.3523 |
+| 뒤 점수 크기 선계산 | 76.6734 | 15.2125 | 21.2005 | 5.4646 | 53.3303 |
+
+현재 답 유지에도 강제로 30회 점검 비용을 부과한 표다. 점검 자체를 생략하고 현재 답을 유지하면 순증가는 0이다. 세 시드 중 하나에서는 앞 쓰기 제거 후 전혀 선택하지 않았다. 이 제거 효과를 전부 학습한 신뢰도의 평균 이점으로 해석하기 어렵다.
+
+</details>
+
+### 점검 장비가 바뀌면 같은 원인을 알아낼 수 있을까
+
+별도 수학 검산에서 집단 방향 S와 장치의 공통 부호 W를 바꿨다. 여기서 W는 첫 실험의 질문별 통제 환경과 별도다. T는 확인할 도구 쌍, J는 두 참값이 같은 기준 도구 쌍이다.
+
+| S | W | 도구 T 일치 확률 | 기준 J 일치 확률 |
+| --- | --- | --- | --- |
+| -1 | -1 | 173/256 | 7/32 |
+| -1 | 1 | 83/256 | 25/32 |
+| 1 | -1 | 83/256 | 7/32 |
+| 1 | 1 | 173/256 | 25/32 |
+
+GALLIUM에서 T가 일치하는 확률은 (1+45SW/128)/2다. 네 순서쌍의 확률도 SW에만 의존한다. 장치와 집단을 함께 뒤집어도 같은 관측 분포이므로 T를 아무리 반복해도 둘을 구분할 수 없다. J의 일치 확률 (1+9W/16)/2는 W만 반영한다. 둘을 관측하면 네 분포가 다르다. 유한한 횟수에 정답이 보장되지는 않는다.
+
+SELENIUM은 S와 W가 독립이고 모두 공정한 주 조건에서 16개 질문의 방향 오류와 점검 비용을 더했다. 방향을 잘못 고르면 질문당 1/16을 잃는다고 **가정**했다. 현재까지 관측한 T·J의 일치 및 불일치 수로 각 잠재 상태의 우도를 갱신했다. 매번 멈출 때의 손실, T 또는 J를 한 번 더 관측했을 때의 기대 손실을 비교했다. 계산한 정책을 네 잠재 상태에서 다시 실행해 총손실과 대조했다.
+
+| 점검 정책 | 방향 오판 % | 도구 T 쌍 | 기준 J 쌍 | 기대 총손실 |
+| --- | --- | --- | --- | --- |
+| 생략 | 50.0000 | 0.000 | 0.000 | 0.500000 |
+| T만 순차 | 50.0000 | 0.000 | 0.000 | 0.500000 |
+| 최적 고정 | 18.5314 | 9.000 | 5.000 | 0.222424 |
+| 둘 다 순차 | 13.7369 | 8.216 | 4.677 | 0.171683 |
+
+고정된 9쌍과 5쌍을 점검하는 것보다 순차 선택에서 방향 오판과 총손실이 모두 작았다. 반면 집단 방향이 거의 확실하고 질문이 한 번이면 모든 장치 조건에서 점검을 생략했다. 장치가 보통 맞지만 가끔 반대로 작동할 때에는 두 장치 상태에서 오판이 크게 다를 수 있다.
+
+<details>
+<summary>집단과 장치의 사전확률을 바꾼 결과</summary>
+
+| S 양수 확률 | W 양수 확률 | 질문 수 | 무점검 손실 | T만 순차 손실 | 최적 고정 손실 | 둘 다 순차 손실 | W 양수 오판 % | W 음수 오판 % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1/2 | 1/2 | 1 | 0.03125 | 0.03125 | 0.03093 | 0.03093 | 40.112 | 40.112 |
+| 1/2 | 1/2 | 16 | 0.50000 | 0.50000 | 0.22242 | 0.17168 | 13.737 | 13.737 |
+| 1/2 | 7/8 | 1 | 0.03125 | 0.02354 | 0.02496 | 0.02354 | 18.753 | 81.247 |
+| 1/2 | 7/8 | 16 | 0.50000 | 0.20321 | 0.19049 | 0.14662 | 9.484 | 27.412 |
+| 1/2 | 1 | 1 | 0.03125 | 0.01866 | 0.02131 | 0.01866 | 18.753 | 해당 없음 |
+| 1/2 | 1 | 16 | 0.50000 | 0.09763 | 0.10557 | 0.09763 | 7.715 | 해당 없음 |
+| 15/16 | 1/2 | 1 | 0.00391 | 0.00391 | 0.00391 | 0.00391 | 6.250 | 6.250 |
+| 15/16 | 1/2 | 16 | 0.06250 | 0.06250 | 0.06250 | 0.06250 | 6.250 | 6.250 |
+| 15/16 | 7/8 | 1 | 0.00391 | 0.00391 | 0.00391 | 0.00391 | 6.250 | 6.250 |
+| 15/16 | 7/8 | 16 | 0.06250 | 0.06250 | 0.06250 | 0.05565 | 4.414 | 7.967 |
+| 15/16 | 1 | 1 | 0.00391 | 0.00391 | 0.00391 | 0.00391 | 6.250 | 해당 없음 |
+| 15/16 | 1 | 16 | 0.06250 | 0.04108 | 0.05773 | 0.04108 | 3.103 | 해당 없음 |
+
+</details>
+
+### 본체 실행을 미루면 얼마나 줄어드는가
+
+PALLADIUM은 초기 0번 판독 뒤 선택한 행에만 정상 0번 출력과 MLP, 2·4번의 투영과 상태 갱신을 실행했다. 각 시드마다 3,840행이다. 전체 실행의 투영은 11,520행, MLP는 7,680행이다. 후속 요청이 없을 때 MLP가 40.68~41.77% 줄었다. 다음 토큰이 전부 필요하면 모든 절감분이 사라졌다. 짝수 행은 단서 배열과 연동하므로 무작위 50% 재개율을 뜻하지 않는다.
+
+| 시드 | 후속 요청 | 초기 선택 | 복구 행 | 누계 투영 | 누계 MLP | 미복구 시 다음 출력 변화 | 복구 후 변화 | 초기 보류 KiB |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1713101 | 0 | 2238 | 0 | 8316 | 4476 | 해당 없음 | 해당 없음 | 287.86 |
+| 1713101 | 1920 | 2238 | 244 | 8804 | 4964 | 244 | 0 | 287.86 |
+| 1713101 | 3840 | 2238 | 1602 | 11520 | 7680 | 1602 | 0 | 287.86 |
+| 1713102 | 0 | 2236 | 0 | 8312 | 4472 | 해당 없음 | 해당 없음 | 288.22 |
+| 1713102 | 1920 | 2236 | 238 | 8788 | 4948 | 238 | 0 | 288.22 |
+| 1713102 | 3840 | 2236 | 1604 | 11520 | 7680 | 1604 | 0 | 288.22 |
+| 1713103 | 0 | 2278 | 0 | 8396 | 4556 | 해당 없음 | 해당 없음 | 280.67 |
+| 1713103 | 1920 | 2278 | 208 | 8812 | 4972 | 208 | 0 | 280.67 |
+| 1713103 | 3840 | 2278 | 1562 | 11520 | 7680 | 1562 | 0 | 280.67 |
+
+후속 요청마다 필요한 행의 캐시를 먼저 채웠다. 생략했던 행을 복구하지 않으면 고정한 다음 토큰 5의 출력이 해당 행 전부에서 달라졌다. 복구 후에는 오차 한계 내에서 모두 같았다. 누계는 현재 토큰에서 보류를 해소하는 비용까지다. 다음 토큰 자체의 공통 연산은 양쪽에 따로 든다. 첫 판독·특징·정책 생성 비용은 남아 있고 직접 계산도 똑같이 보류할 수 있다.
+
+**BISMUTH의 저장량 검산**에는 별도의 일반 토큰 4·5·6과 새 시드, 고정 선택률 1/4을 썼다. 432행 중 324행을 미뤘다. 기존 방식은 행마다 FP64 실수 22개와 행 번호를 합쳐 184바이트, 총 59,616바이트가 필요하다. 질의 여섯 실수와 번호 두 개를 남기면 64바이트, 두 번호만 남기면 16바이트다. 세 시드와 내부·직접 방식에서 표가 같았다.
+
+| 보류 방식 | 후속 요청 | 복구 행 | 보류 바이트 | 누계 투영 | 추가 단독 정규화 | 후속 출력 오류 | 토큰 오연결 시 오류 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 질의 보관 | 0 | 0 | 20736 | 648 | 0 | 해당 없음 | 해당 없음 |
+| 질의 보관 | 216 | 108 | 20736 | 864 | 108 | 0 | 108 |
+| 질의 보관 | 432 | 324 | 20736 | 1296 | 324 | 0 | 324 |
+| 토큰 재실행 | 0 | 0 | 5184 | 648 | 0 | 해당 없음 | 해당 없음 |
+| 토큰 재실행 | 216 | 108 | 5184 | 972 | 0 | 0 | 108 |
+| 토큰 재실행 | 432 | 324 | 5184 | 1620 | 0 | 0 | 324 |
+
+전체 복구 시 기준 1,296행 대비 토큰 재실행은 1,620행의 투영이 필요했다. 후속 요청을 받는 보류 행이 b개이면 전체 실행에 비해 투영이 3b−648행 늘어난다. b가 216보다 작아야 투영이 줄어든다. 토큰 번호를 틀리게 붙이면 모든 복구 행에서 다음 출력도 달라졌다.
+
+공통 토큰 번호 입력 3,456바이트, 임베딩 27,648바이트와 기존 캐시는 보류 바이트에 포함하지 않았다. 실행 검산은 원래의 큰 버퍼에서 작은 표현을 만들어 비교했다. 큰 버퍼가 할당되지 않는 구현이나 피크 RSS 감소를 입증하지 않았다. 임의의 내부 벡터는 토큰 번호만으로 재구성하지 못한다.
+
+
+### 재현과 다음 실험 · 관계 적응과 지연 실행
+
+| 실험 | 등록 | 구현 | 결과 | 파일 |
+|---|---|---|---|---|
+| SULFUR | [89f1941bd](https://github.com/JDeun/relational-tool-memory/commit/89f1941bd8f9c66fb7bc875bef4c0d6f8062cd69) | [212b01175](https://github.com/JDeun/relational-tool-memory/commit/212b01175ba5c4c2d84c1c3cfda9ebc4b1b98ea1) | [1cf9d4f87](https://github.com/JDeun/relational-tool-memory/commit/1cf9d4f87875ebb966a1e2ec9f30b0d8db9fe65d) | [코드](../research/evaluations/rtm_repair_memodaydory_sulfur.py) · [검사](../tests/test_repair_memodaydory_sulfur.py) · [결과](../research/results/rtm-dory2-sulfur-89f1941bd/sulfur.json) |
+| HELIUM | [89f1941bd](https://github.com/JDeun/relational-tool-memory/commit/89f1941bd8f9c66fb7bc875bef4c0d6f8062cd69) | [c22658b11](https://github.com/JDeun/relational-tool-memory/commit/c22658b11801952153616f6b3521d15117787331) | [11caea495](https://github.com/JDeun/relational-tool-memory/commit/11caea4953ac3de1ada93c59c185905db6d2412f) | [코드](../research/evaluations/rtm_repair_memodaydory_helium.py) · [검사](../tests/test_repair_memodaydory_helium.py) · [결과](../research/results/rtm-dory2-helium-89f1941bd/helium.json) |
+| BORON | [89f1941bd](https://github.com/JDeun/relational-tool-memory/commit/89f1941bd8f9c66fb7bc875bef4c0d6f8062cd69) | [a9e9c9609](https://github.com/JDeun/relational-tool-memory/commit/a9e9c960924976fca845ad83581e50d5bd217b2c) | [0e2dc1207](https://github.com/JDeun/relational-tool-memory/commit/0e2dc12071a44a5089555e8a764d8639d5a9f96c) | [코드](../research/evaluations/rtm_repair_memodaydory_boron.py) · [검사](../tests/test_repair_memodaydory_boron.py) · [결과](../research/results/rtm-dory2-boron-89f1941bd/boron.json) |
+| LITHIUM | [89f1941bd](https://github.com/JDeun/relational-tool-memory/commit/89f1941bd8f9c66fb7bc875bef4c0d6f8062cd69) | [410f4b275](https://github.com/JDeun/relational-tool-memory/commit/410f4b275c45eaa080c54ffd63e5d9474e55b0e6) | [066b4874c](https://github.com/JDeun/relational-tool-memory/commit/066b4874ceaca4fa0d9d0f941045f43d18f9e457) | [코드](../research/evaluations/rtm_repair_memodaydory_lithium.py) · [검사](../tests/test_repair_memodaydory_lithium.py) · [결과](../research/results/rtm-dory2-lithium-89f1941bd/lithium.json) |
+| SODIUM | [18a406e40](https://github.com/JDeun/relational-tool-memory/commit/18a406e40d7360b10d9157381f9da7a8aa5e5ed8) | [df93b105c](https://github.com/JDeun/relational-tool-memory/commit/df93b105c31266b80838eb04ecc934c00b255232) | [abf3483b5](https://github.com/JDeun/relational-tool-memory/commit/abf3483b5c3accf3a944884d688fd3dc9ad33801) | [코드](../research/evaluations/rtm_repair_memodaydory_sodium.py) · [검사](../tests/test_repair_memodaydory_sodium.py) · [결과](../research/results/rtm-dory2-sodium-18a406e40/sodium.json) |
+| OSMIUM | [18a406e40](https://github.com/JDeun/relational-tool-memory/commit/18a406e40d7360b10d9157381f9da7a8aa5e5ed8) | [a80c34384](https://github.com/JDeun/relational-tool-memory/commit/a80c343849564a5894f2517361f4286daca9d1bf) | [8c0b5f983](https://github.com/JDeun/relational-tool-memory/commit/8c0b5f983b42bd0985cb83f397a87980d0c393ce) | [코드](../research/evaluations/rtm_repair_memodaydory_osmium.py) · [검사](../tests/test_repair_memodaydory_osmium.py) · [결과](../research/results/rtm-dory2-osmium-18a406e40/osmium.json) |
+| AMETHYST | [18a406e40](https://github.com/JDeun/relational-tool-memory/commit/18a406e40d7360b10d9157381f9da7a8aa5e5ed8) | [b075a0e3e](https://github.com/JDeun/relational-tool-memory/commit/b075a0e3e4db13f18edc7c24633cf927f456b922) | [e5f23693e](https://github.com/JDeun/relational-tool-memory/commit/e5f23693ed384474555855313126f3248c95ee96) | [코드](../research/evaluations/rtm_repair_memodaydory_amethyst.py) · [검사](../tests/test_repair_memodaydory_amethyst.py) · [결과](../research/results/rtm-dory2-amethyst-18a406e40/amethyst.json) |
+| MALACHITE | [18a406e40](https://github.com/JDeun/relational-tool-memory/commit/18a406e40d7360b10d9157381f9da7a8aa5e5ed8) | [a17921bc4](https://github.com/JDeun/relational-tool-memory/commit/a17921bc48c32a410230b692835b3def6ad4de28) | [37825b261](https://github.com/JDeun/relational-tool-memory/commit/37825b261e0d94da21e2e858ec701947630fc30f) | [코드](../research/evaluations/rtm_repair_memodaydory_malachite.py) · [검사](../tests/test_repair_memodaydory_malachite.py) · [결과](../research/results/rtm-dory2-malachite-18a406e40/malachite.json) |
+| STEEL | [18a406e40](https://github.com/JDeun/relational-tool-memory/commit/18a406e40d7360b10d9157381f9da7a8aa5e5ed8) | [c1c1c37b6](https://github.com/JDeun/relational-tool-memory/commit/c1c1c37b60165013e82581d8db18e870a15864d4) | [1b7753b51](https://github.com/JDeun/relational-tool-memory/commit/1b7753b51cca818d968fff23011a161e39840705) | [코드](../research/evaluations/rtm_repair_memodaydory_steel.py) · [검사](../tests/test_repair_memodaydory_steel.py) · [결과](../research/results/rtm-dory2-steel-18a406e40/steel.json) |
+| SCANDIUM | [76d6ab80f](https://github.com/JDeun/relational-tool-memory/commit/76d6ab80f1712f2b70adc1c4e721c6a5f0c182f6) | [23a4ff24e](https://github.com/JDeun/relational-tool-memory/commit/23a4ff24e5a8d94b7294477639057f2b58de75a6) | [2f142e378](https://github.com/JDeun/relational-tool-memory/commit/2f142e3782e8001d81d922c8b234be8175a521c9) | [코드](../research/evaluations/rtm_repair_memodaydory_scandium.py) · [검사](../tests/test_repair_memodaydory_scandium.py) · [결과](../research/results/rtm-dory2-scandium-76d6ab80f/scandium.json) |
+| PALLADIUM | [76d6ab80f](https://github.com/JDeun/relational-tool-memory/commit/76d6ab80f1712f2b70adc1c4e721c6a5f0c182f6) | [90b34a87d](https://github.com/JDeun/relational-tool-memory/commit/90b34a87d1baf5838722873697a710b64aa9e9b8) | [acf41412e](https://github.com/JDeun/relational-tool-memory/commit/acf41412e3f8a8b478e2fd68f0f90e06289a70e7) | [코드](../research/evaluations/rtm_repair_memodaydory_palladium.py) · [검사](../tests/test_repair_memodaydory_palladium.py) · [결과](../research/results/rtm-dory2-palladium-76d6ab80f/palladium.json) |
+| SAPPHIRE | [76d6ab80f](https://github.com/JDeun/relational-tool-memory/commit/76d6ab80f1712f2b70adc1c4e721c6a5f0c182f6) | [5a476c9fe](https://github.com/JDeun/relational-tool-memory/commit/5a476c9fed679c1bf816e2869a9da08c07322822) | [90cabc764](https://github.com/JDeun/relational-tool-memory/commit/90cabc7649cada6cb89ed27b9fba7880c37c68d9) | [코드](../research/evaluations/rtm_repair_memodaydory_sapphire.py) · [검사](../tests/test_repair_memodaydory_sapphire.py) · [결과](../research/results/rtm-dory2-sapphire-76d6ab80f/sapphire.json) |
+| RADIUM | [76d6ab80f](https://github.com/JDeun/relational-tool-memory/commit/76d6ab80f1712f2b70adc1c4e721c6a5f0c182f6) | [0dbb8d73b](https://github.com/JDeun/relational-tool-memory/commit/0dbb8d73b8f609804b18a2bd1301f20d9d6eb50d) | [dd0407f22](https://github.com/JDeun/relational-tool-memory/commit/dd0407f22b97223095e93e724a40b6a1431a7f5d) | [코드](../research/evaluations/rtm_repair_memodaydory_radium.py) · [검사](../tests/test_repair_memodaydory_radium.py) · [결과](../research/results/rtm-dory2-radium-76d6ab80f/radium.json) |
+| GALLIUM | [c13c0d974](https://github.com/JDeun/relational-tool-memory/commit/c13c0d97422ea3ed5a9f2af2466683a53d522883) | [ae1634ebb](https://github.com/JDeun/relational-tool-memory/commit/ae1634ebbcef981ef62c6a9a6a21e3e12f9dcc61) | [397a653e3](https://github.com/JDeun/relational-tool-memory/commit/397a653e3a2df888ceded8c2efd63199d9072caf) | [코드](../research/evaluations/rtm_repair_memodaydory_gallium.py) · [검사](../tests/test_repair_memodaydory_gallium.py) · [결과](../research/results/rtm-dory2-gallium-c13c0d974/gallium.json) |
+| SELENIUM | [c13c0d974](https://github.com/JDeun/relational-tool-memory/commit/c13c0d97422ea3ed5a9f2af2466683a53d522883) | [a2aaecdc6](https://github.com/JDeun/relational-tool-memory/commit/a2aaecdc6cc727db519d2063a34e17f701fca926) | [3fa15495a](https://github.com/JDeun/relational-tool-memory/commit/3fa15495ad31fdf6ed7fe02e2ae5c8c599276f67) | [코드](../research/evaluations/rtm_repair_memodaydory_selenium.py) · [검사](../tests/test_repair_memodaydory_selenium.py) · [결과](../research/results/rtm-dory2-selenium-c13c0d974/selenium.json) |
+| BISMUTH | [97f312c0f](https://github.com/JDeun/relational-tool-memory/commit/97f312c0fc533790d04faddaa9445d33f234c735) | [71979325b](https://github.com/JDeun/relational-tool-memory/commit/71979325b4b7b2a6dd3d582c5ced30c9c1a33930) | [1fc7e152b](https://github.com/JDeun/relational-tool-memory/commit/1fc7e152b3a4889ccd551fe564f16139172ac2e9) | [코드](../research/evaluations/rtm_repair_memodaydory_bismuth.py) · [검사](../tests/test_repair_memodaydory_bismuth.py) · [결과](../research/results/rtm-dory2-bismuth-97f312c0f/bismuth.json) |
+
+<details>
+<summary>맥 공개 합성 실험 16개 재현</summary>
+
+저장소 루트에서 Python 3.13.13과 PyTorch 2.15.0으로 실행했다. 구현별 커밋에서 결과를 만들고 각 결과 커밋을 새 디렉터리에 풀어 다시 대조했다. 이어서 마지막 결과 커밋에서 85개 검사와 아래 16개 출력의 바이트 일치를 확인했다. 환경에 따라 부동소수점 끝자리가 달라질 수 있다.
+
+```bash
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+dy=research/evaluations/rtm_repair_memodaydory
+python3 -m unittest test_repair_memodaydory_{sulfur,helium,boron,lithium,sodium,osmium,amethyst,malachite,steel,scandium,palladium,sapphire,radium,gallium,selenium,bismuth}
+python3 -S "${dy}_sulfur.py" > "$work/sulfur.json"
+cmp "$work/sulfur.json" research/results/rtm-dory2-sulfur-89f1941bd/sulfur.json
+python3 -S "${dy}_helium.py" > "$work/helium.json"
+cmp "$work/helium.json" research/results/rtm-dory2-helium-89f1941bd/helium.json
+python3 -S "${dy}_boron.py" > "$work/boron.json"
+cmp "$work/boron.json" research/results/rtm-dory2-boron-89f1941bd/boron.json
+python3 "${dy}_lithium.py" > "$work/lithium.json"
+cmp "$work/lithium.json" research/results/rtm-dory2-lithium-89f1941bd/lithium.json
+python3 "${dy}_sodium.py" > "$work/sodium.json"
+cmp "$work/sodium.json" research/results/rtm-dory2-sodium-18a406e40/sodium.json
+python3 "${dy}_osmium.py" research/results/rtm-dory2-sodium-18a406e40/sodium.json > "$work/osmium.json"
+cmp "$work/osmium.json" research/results/rtm-dory2-osmium-18a406e40/osmium.json
+python3 "${dy}_amethyst.py" research/results/rtm-dory2-sodium-18a406e40/sodium.json > "$work/amethyst.json"
+cmp "$work/amethyst.json" research/results/rtm-dory2-amethyst-18a406e40/amethyst.json
+python3 "${dy}_malachite.py" research/results/rtm-dory2-sodium-18a406e40/sodium.json > "$work/malachite.json"
+cmp "$work/malachite.json" research/results/rtm-dory2-malachite-18a406e40/malachite.json
+python3 "${dy}_steel.py" research/results/rtm-dory2-osmium-18a406e40/osmium.json > "$work/steel.json"
+cmp "$work/steel.json" research/results/rtm-dory2-steel-18a406e40/steel.json
+python3 "${dy}_scandium.py" > "$work/scandium.json"
+cmp "$work/scandium.json" research/results/rtm-dory2-scandium-76d6ab80f/scandium.json
+python3 "${dy}_palladium.py" research/results/rtm-dory2-scandium-76d6ab80f/scandium.json > "$work/palladium.json"
+cmp "$work/palladium.json" research/results/rtm-dory2-palladium-76d6ab80f/palladium.json
+python3 -S "${dy}_sapphire.py" > "$work/sapphire.json"
+cmp "$work/sapphire.json" research/results/rtm-dory2-sapphire-76d6ab80f/sapphire.json
+python3 "${dy}_radium.py" research/results/rtm-dory2-scandium-76d6ab80f/scandium.json > "$work/radium.json"
+cmp "$work/radium.json" research/results/rtm-dory2-radium-76d6ab80f/radium.json
+python3 -S "${dy}_gallium.py" > "$work/gallium.json"
+cmp "$work/gallium.json" research/results/rtm-dory2-gallium-c13c0d974/gallium.json
+python3 -S "${dy}_selenium.py" > "$work/selenium.json"
+cmp "$work/selenium.json" research/results/rtm-dory2-selenium-c13c0d974/selenium.json
+python3 "${dy}_bismuth.py" > "$work/bismuth.json"
+cmp "$work/bismuth.json" research/results/rtm-dory2-bismuth-97f312c0f/bismuth.json
+```
+
+</details>
+
+<details>
+<summary>정정 경로 6개와 집단별 점수 162개를 다른 계산으로 검산하기</summary>
+
+위와 같은 저장소 루트에서 실행한다. 통제 나무를 잠재 상태별로 순회하고 U와 V를 열거한다. 알려진 법칙의 참조를 제외한 18가지 경로의 혼합 점수를 비교한다.
+
+```bash
+PYTHONPATH=research/evaluations python3 -S - <<'PY'
+import json
+from math import prod
+from functools import cache
+from fractions import Fraction as F
+from itertools import product
+from collections import Counter
+import rtm_repair_memodaydory_sulfur as su
+
+paths = {
+    "osmium": "research/results/rtm-dory2-osmium-18a406e40/osmium.json",
+    "steel": "research/results/rtm-dory2-steel-18a406e40/steel.json",
+    "malachite": "research/results/rtm-dory2-malachite-18a406e40/malachite.json",
+}
+raw = {n: json.load(open(v)) for n, v in paths.items()}
+
+
+def follow(tree, R, X):
+    path = ""
+    while isinstance(tree, list):
+        action = tree[0]
+        idx = path.count(action)
+        tree = tree[1 + int((R if action == "R" else X)[idx])]
+        path += action
+    return path, tree
+
+
+rows = list(product(su.histories(), (0, 1), (3, 5, 7, 9, 11, 13)))
+rowid = {x: i for i, x in enumerate(rows)}
+
+
+def trace(m, i, j, c, tape):
+    path = m["paths"]["main"]
+    tree = m["trees"][path["policy"][i][j]][c]
+    calls, on = follow(tree, *tape)
+    return calls, on, tuple((int(path["sign"][i] > 0) if on else b) for b in range(2))
+
+
+def audit(m, entry):
+    x = Counter()
+    for i, ((d, x1, x2, y1, y2), q, k) in enumerate(rows):
+        other = rowid[(d, x1, x2, -y1, -y2 if d else y2), q, k]
+        for j, c in product(range(2), range(8)):
+            p, a, u = trace(m, i, j, c, entry["tape"])
+            r, b, v = trace(m, other, j, c, entry["tape"])
+            x["requests"] += p != r
+            x["open"] += a < b
+            x["close"] += a > b
+            x["both_flip"] += bool(a and b and u != v)
+            x["B0"] += u[0] != v[0]
+            x["B1"] += u[1] != v[1]
+    assert all(entry["total"][k] == count for k, count in x.items()), x
+
+
+def count(tree, copy, n, w, first=None):
+    if type(tree) == int:
+        return (tree if n == 0 else 0, tree if n == 1 else 0, 0, 0)
+    act, lo, hi = tree
+    p = first if copy and act == "R" and first is not None else (7 if w == 0 else 1) / 8
+
+    def successor(z, y):
+        return count(z, copy, n, w, y if act == "R" and first is None else first)
+
+    a, b = successor(lo, 0), successor(hi, 1)
+    return tuple(
+        (1 - p) * x + p * y + int(i == 2 + (act == "F"))
+        for i, (x, y) in enumerate(zip(a, b))
+    )
+
+
+def exposure(trees):
+    stats = Counter()
+    for j, cue in enumerate(product(range(2), repeat=3)):
+        for n, w, c in product(range(2), repeat=3):
+            a = w ^ n
+            mass = (
+                prod(
+                    [
+                        (1 - e if u == v else e)
+                        for u, v, e in zip(cue, (a, a, 1 - a), (1 / 8, 1 / 4, 1 / 32))
+                    ]
+                )
+                / 8
+            )
+            for col, val in enumerate(count(trees[j], c, n, w)):
+                stats[col] += mass * val
+    return tuple(stats[i] for i in range(4))
+
+
+@cache
+def law(pi):
+    return [
+        [
+            (u if q == 0 else v, float(m))
+            for u, v, m in su.worlds(hist, F(pi), F(k, 32), "marked")
+        ]
+        for hist, q, k in rows
+    ]
+
+
+def hitcheck(model, sc):
+    calls = [exposure(tree) for tree in model["trees"]]
+    for p, totals in sc["scores"].items():
+        masses = law(p)
+        for name, met in model["paths"].items():
+            fix = lose = read = fee = 0
+            for i, weights in enumerate(masses):
+                for price, idx in zip((1 / 8, 3 / 4), met["policy"][i]):
+                    zero, one, r, f = calls[idx]
+                    for target, mass in weights:
+                        read += mass * (zero + one) / 24
+                        fee += mass * (r + 3 * f) / 24576
+                        for base in (-1, 1):
+                            pred = -base if name == "flip" else met["sign"][i]
+                            if pred != base:
+                                fix += (
+                                    mass
+                                    * (zero * (1 - price) / 2 + one * (pred == target))
+                                    / 48
+                                )
+                                lose += (
+                                    mass
+                                    * (zero * (1 + price) / 2 + one * (base == target))
+                                    / 48
+                                )
+            agg = totals[name]["mix"]
+            for key, value in (
+                ("read", read),
+                ("fix", fix),
+                ("lose", lose),
+                ("hit", 39 / 64 + fix - lose),
+                ("net", fix - lose - fee),
+            ):
+                assert abs(agg[key] - value) <= 1e-11, (name, key, value, agg[key])
+
+
+for m, z, sc in zip(raw["osmium"], raw["malachite"], raw["steel"], strict=True):
+    for e in z["tapes"]:
+        audit(m, e)
+    hitcheck(m, sc)
+print(
+    "edits checked",
+    len(raw["malachite"]) * 2,
+    "aggregate score comparisons",
+    sum(len(m["paths"]) * 3 for m in raw["osmium"]),
+)
+PY
+```
+
+</details>
+
+**이번 결정**은 집단 방향 점검과 후속 계산 보류를 공통 대조에도 유지하고, 같은 질의로 곧바로 읽는 임시 행렬은 후보에서 제외하는 것이다. 정확한 직접식과 동점이라 시간·전체 피크 RSS·추가 피크 RSS 세 번의 비교와 독립 시험에 진입하지 않았다. 현재 결과로는 실제 4B에서의 자원 절감과 일반 능력 보존을 판단할 수 없다. 관계 기억 연구 전체를 폐기할 근거도 부족하다.
+
+GB10의 TANDEM은 시드 시작 단계에 대한 최초 자동 승인 검토와 허용된 재시도 모두 시간 안에 끝나지 않았다. 이번에는 장치의 실행 상태만 확인했고 해당 단계를 다시 요청하지 않았다. GB10에서 새 판정이 생성되지 않았다. 이전 장치 원본은 외부 보존 조건이 충족되지 않아 공개 해시만으로 재현할 수 없다.
+
+다음에는 현재 질의에 맞춘 쓰기를 피하고, 뒤 질문을 알기 전에 개별 경험·출처를 보존하면서 여러 잠재 원인의 관계를 저장한다. 새 질문과 별도 기준 도구의 응답을 받은 뒤 어느 가설을 따를지 결정한다. 정상 맥락 자체가 바뀌는 독립 합성 입력에서 선행 갱신과 질의별 재계산을 비교한다. 직접식에도 같은 영속 상태·순차 확인·희소 갱신·정확 축약을 제공한다. 관계와 장치가 함께 뒤집히는 경우, 실제 정정 전후 상태의 롤백 및 이전 질문과 후속 질문이 같은 정보를 공유하는 경우를 넣는다.
