@@ -1,0 +1,1862 @@
+{
+  "bySize": {
+    "0": {
+      "byLambda": {
+        "-3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.0,
+            "overIndependent": 0.0,
+            "overPairMode": 0.0
+          },
+          "pairMode": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          }
+        },
+        "0": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.0,
+            "overIndependent": 0.0,
+            "overPairMode": 0.0
+          },
+          "pairMode": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          }
+        },
+        "3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "independent": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0,
+            "harms": 0.0,
+            "net": 0.8075,
+            "orAccuracy": 0.8075,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.0,
+            "xorAccuracy": 0.83
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.0,
+            "overIndependent": 0.0,
+            "overPairMode": 0.0
+          },
+          "pairMode": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          }
+        }
+      },
+      "fullCountClasses": 1,
+      "prior": {
+        "disagreeMean": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "disagreeMode": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "independent": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "oracle": {
+          "answerDisagreement": 0.0,
+          "fixes": 0.0206,
+          "harms": 0.015233333333333333,
+          "net": 0.8045333333333333,
+          "orAccuracy": 0.8053666666666667,
+          "oracleGap": 0.0,
+          "probeDisagreement": 0.0,
+          "probeRate": 0.16666666666666666,
+          "xorAccuracy": 0.8
+        },
+        "pairMean": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "pairMeanDeltas": {
+          "overDisagreeMean": 0.0,
+          "overIndependent": 0.0,
+          "overPairMode": 0.0
+        },
+        "pairMode": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        }
+      }
+    },
+    "1": {
+      "byLambda": {
+        "-3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.044275,
+            "fixes": 0.008142,
+            "harms": 0.005083,
+            "net": 0.7952715,
+            "orAccuracy": 0.795559,
+            "oracleGap": 0.0092785,
+            "probeDisagreement": 0.1925,
+            "probeRate": 0.0575,
+            "xorAccuracy": 0.77
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.0,
+            "overIndependent": 0.0,
+            "overPairMode": 0.0092785
+          },
+          "pairMode": {
+            "answerDisagreement": 0.044275,
+            "fixes": 0.008142,
+            "harms": 0.005083,
+            "net": 0.7952715,
+            "orAccuracy": 0.795559,
+            "oracleGap": 0.0092785,
+            "probeDisagreement": 0.1925,
+            "probeRate": 0.0575,
+            "xorAccuracy": 0.77
+          }
+        },
+        "0": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.04,
+            "fixes": 0.00528,
+            "harms": 0.00472,
+            "net": 0.80031,
+            "orAccuracy": 0.80056,
+            "oracleGap": 0.00124,
+            "probeDisagreement": 0.2,
+            "probeRate": 0.05,
+            "xorAccuracy": 0.8
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.0,
+            "overIndependent": 0.0,
+            "overPairMode": 0.00124
+          },
+          "pairMode": {
+            "answerDisagreement": 0.04,
+            "fixes": 0.00528,
+            "harms": 0.00472,
+            "net": 0.80031,
+            "orAccuracy": 0.80056,
+            "oracleGap": 0.00124,
+            "probeDisagreement": 0.2,
+            "probeRate": 0.05,
+            "xorAccuracy": 0.8
+          }
+        },
+        "3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.007225,
+            "fixes": 0.002958,
+            "harms": 0.004267,
+            "net": 0.8059785,
+            "orAccuracy": 0.806191,
+            "oracleGap": 0.0015215,
+            "probeDisagreement": 0.0425,
+            "probeRate": 0.0425,
+            "xorAccuracy": 0.83
+          },
+          "independent": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0,
+            "harms": 0.0,
+            "net": 0.8075,
+            "orAccuracy": 0.8075,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.0,
+            "xorAccuracy": 0.83
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.0,
+            "overIndependent": 0.0,
+            "overPairMode": -0.0074285
+          },
+          "pairMode": {
+            "answerDisagreement": 0.007225,
+            "fixes": 0.002958,
+            "harms": 0.004267,
+            "net": 0.8059785,
+            "orAccuracy": 0.806191,
+            "oracleGap": 0.0015215,
+            "probeDisagreement": 0.0425,
+            "probeRate": 0.0425,
+            "xorAccuracy": 0.83
+          }
+        }
+      },
+      "fullCountClasses": 3,
+      "prior": {
+        "disagreeMean": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "disagreeMode": {
+          "answerDisagreement": 0.0305,
+          "fixes": 0.00546,
+          "harms": 0.00469,
+          "net": 0.80052,
+          "orAccuracy": 0.80077,
+          "oracleGap": 0.004013333333333333,
+          "probeDisagreement": 0.145,
+          "probeRate": 0.05,
+          "xorAccuracy": 0.8
+        },
+        "independent": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "oracle": {
+          "answerDisagreement": 0.0,
+          "fixes": 0.0206,
+          "harms": 0.015233333333333333,
+          "net": 0.8045333333333333,
+          "orAccuracy": 0.8053666666666667,
+          "oracleGap": 0.0,
+          "probeDisagreement": 0.0,
+          "probeRate": 0.16666666666666666,
+          "xorAccuracy": 0.8
+        },
+        "pairMean": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "pairMeanDeltas": {
+          "overDisagreeMean": 0.0,
+          "overIndependent": 0.0,
+          "overPairMode": 0.00103
+        },
+        "pairMode": {
+          "answerDisagreement": 0.0305,
+          "fixes": 0.00546,
+          "harms": 0.00469,
+          "net": 0.80052,
+          "orAccuracy": 0.80077,
+          "oracleGap": 0.004013333333333333,
+          "probeDisagreement": 0.145,
+          "probeRate": 0.05,
+          "xorAccuracy": 0.8
+        }
+      }
+    },
+    "16": {
+      "byLambda": {
+        "-3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.005074447144580661,
+            "fixes": 0.03227590558403208,
+            "harms": 0.02014964727138726,
+            "net": 0.8034865723810053,
+            "orAccuracy": 0.8046262583126448,
+            "oracleGap": 0.0010634276189947299,
+            "probeDisagreement": 0.022062813672089832,
+            "probeRate": 0.22793718632791016,
+            "xorAccuracy": 0.77
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.014475465814885064,
+            "fixes": 0.026488148002662065,
+            "harms": 0.016536386182452872,
+            "net": 0.8015164458596632,
+            "orAccuracy": 0.8024517618202092,
+            "oracleGap": 0.003033554140336783,
+            "probeDisagreement": 0.06293680789080462,
+            "probeRate": 0.18706319210919536,
+            "xorAccuracy": 0.77
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "pairMean": {
+            "answerDisagreement": 0.009238812390481412,
+            "fixes": 0.029712105067425356,
+            "harms": 0.018549082542093233,
+            "net": 0.8026138662729513,
+            "orAccuracy": 0.8036630225253322,
+            "oracleGap": 0.0019361337270487132,
+            "probeDisagreement": 0.040168749523832224,
+            "probeRate": 0.20983125047616777,
+            "xorAccuracy": 0.77
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": -0.0008727061080539833,
+            "overIndependent": -0.0019361337270487132,
+            "overPairMode": 0.002155137328507556
+          },
+          "pairMode": {
+            "answerDisagreement": 0.019522662713235307,
+            "fixes": 0.02338083026002557,
+            "harms": 0.014596507026739125,
+            "net": 0.8004587289444437,
+            "orAccuracy": 0.8012843232332865,
+            "oracleGap": 0.004091271055556268,
+            "probeDisagreement": 0.08488114223145786,
+            "probeRate": 0.16511885776854215,
+            "xorAccuracy": 0.77
+          }
+        },
+        "0": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0070368744177664,
+            "fixes": 0.02268453030741934,
+            "harms": 0.020278595274814258,
+            "net": 0.8013318568930492,
+            "orAccuracy": 0.802405935032605,
+            "oracleGap": 0.0002181431069507584,
+            "probeDisagreement": 0.035184372088832,
+            "probeRate": 0.214815627911168,
+            "xorAccuracy": 0.8
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.017592186044416,
+            "fixes": 0.017111325768548354,
+            "harms": 0.015296488187035648,
+            "net": 0.8010046422326231,
+            "orAccuracy": 0.8018148375815127,
+            "oracleGap": 0.000545357767376896,
+            "probeDisagreement": 0.08796093022208,
+            "probeRate": 0.16203906977792,
+            "xorAccuracy": 0.8
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "pairMean": {
+            "answerDisagreement": 0.01208364159074304,
+            "fixes": 0.020019837240087674,
+            "harms": 0.017896521169169285,
+            "net": 0.801175407110687,
+            "orAccuracy": 0.8021233160709184,
+            "oracleGap": 0.0003745928893130342,
+            "probeDisagreement": 0.0604182079537152,
+            "probeRate": 0.1895817920462848,
+            "xorAccuracy": 0.8
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": -0.00015644978236227584,
+            "overIndependent": -0.0003745928893130342,
+            "overPairMode": 0.00033033933308952577
+          },
+          "pairMode": {
+            "answerDisagreement": 0.02273974910976,
+            "fixes": 0.01439341247004672,
+            "harms": 0.01286683842019328,
+            "net": 0.8008450677775975,
+            "orAccuracy": 0.8015265740498534,
+            "oracleGap": 0.00070493222240256,
+            "probeDisagreement": 0.1136987455488,
+            "probeRate": 0.1363012544512,
+            "xorAccuracy": 0.8
+          }
+        },
+        "3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.03327877394452212,
+            "fixes": 0.013624721567874937,
+            "harms": 0.01965405237664718,
+            "net": 0.8004918817222713,
+            "orAccuracy": 0.8014706691912278,
+            "oracleGap": 0.0070081182777287756,
+            "probeDisagreement": 0.19575749379130658,
+            "probeRate": 0.19575749379130658,
+            "xorAccuracy": 0.83
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.022425486328571907,
+            "fixes": 0.009181257932168263,
+            "harms": 0.013244228396403645,
+            "net": 0.8027774564084537,
+            "orAccuracy": 0.8034370295357646,
+            "oracleGap": 0.00472254359154632,
+            "probeDisagreement": 0.13191462546218768,
+            "probeRate": 0.13191462546218768,
+            "xorAccuracy": 0.83
+          },
+          "independent": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0,
+            "harms": 0.0,
+            "net": 0.8075,
+            "orAccuracy": 0.8075,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.0,
+            "xorAccuracy": 0.83
+          },
+          "pairMean": {
+            "answerDisagreement": 0.027745297661062797,
+            "fixes": 0.01135925127770571,
+            "harms": 0.016386046383357087,
+            "net": 0.8016571667278468,
+            "orAccuracy": 0.8024732048943486,
+            "oracleGap": 0.005842833272153224,
+            "probeDisagreement": 0.1632076333003694,
+            "probeRate": 0.1632076333003694,
+            "xorAccuracy": 0.83
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.0011652850055755514,
+            "overIndependent": 0.003107166727846776,
+            "overPairMode": -0.002099870724136115
+          },
+          "pairMode": {
+            "answerDisagreement": 0.017773844501757223,
+            "fixes": 0.007276821043072369,
+            "harms": 0.010497023458684853,
+            "net": 0.8037570374519829,
+            "orAccuracy": 0.8042797975843875,
+            "oracleGap": 0.0037429625480171094,
+            "probeDisagreement": 0.10455202648092483,
+            "probeRate": 0.10455202648092483,
+            "xorAccuracy": 0.83
+          }
+        }
+      },
+      "fullCountClasses": 153,
+      "prior": {
+        "disagreeMean": {
+          "answerDisagreement": 0.015130031835623059,
+          "fixes": 0.022861719153108785,
+          "harms": 0.020027431640949566,
+          "net": 0.8017701036654419,
+          "orAccuracy": 0.8028342875121592,
+          "oracleGap": 0.0027632296678914213,
+          "probeDisagreement": 0.08433489318407614,
+          "probeRate": 0.21283676934346157,
+          "xorAccuracy": 0.8
+        },
+        "disagreeMode": {
+          "answerDisagreement": 0.018164379395957657,
+          "fixes": 0.01759357723445956,
+          "harms": 0.015025700921964055,
+          "net": 0.8017661815002467,
+          "orAccuracy": 0.8025678763124955,
+          "oracleGap": 0.0027671518330866663,
+          "probeDisagreement": 0.09427078785835744,
+          "probeRate": 0.1603389624497677,
+          "xorAccuracy": 0.8
+        },
+        "independent": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "oracle": {
+          "answerDisagreement": 0.0,
+          "fixes": 0.0206,
+          "harms": 0.015233333333333333,
+          "net": 0.8045333333333333,
+          "orAccuracy": 0.8053666666666667,
+          "oracleGap": 0.0,
+          "probeDisagreement": 0.0,
+          "probeRate": 0.16666666666666666,
+          "xorAccuracy": 0.8
+        },
+        "pairMean": {
+          "answerDisagreement": 0.01635591721409575,
+          "fixes": 0.020363731195072912,
+          "harms": 0.017610550031539867,
+          "net": 0.8018154800371616,
+          "orAccuracy": 0.802753181163533,
+          "oracleGap": 0.002717853296171657,
+          "probeDisagreement": 0.0879315302593056,
+          "probeRate": 0.187540225274274,
+          "xorAccuracy": 0.8
+        },
+        "pairMeanDeltas": {
+          "overDisagreeMean": 4.5376371719764074e-05,
+          "overIndependent": 0.00026548003716167615,
+          "overPairMode": 0.00012853531248698886
+        },
+        "pairMode": {
+          "answerDisagreement": 0.020012085441584178,
+          "fixes": 0.015017021257714886,
+          "harms": 0.01265345630187242,
+          "net": 0.8016869447246747,
+          "orAccuracy": 0.8023635649558425,
+          "oracleGap": 0.002846388608658646,
+          "probeDisagreement": 0.10104397142039423,
+          "probeRate": 0.13532404623355565,
+          "xorAccuracy": 0.8
+        }
+      }
+    },
+    "256": {
+      "byLambda": {
+        "-3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.00458234486020422,
+            "fixes": 0.032578869425196014,
+            "harms": 0.02033878571459977,
+            "net": 0.8035896999032094,
+            "orAccuracy": 0.8047400837105962,
+            "oracleGap": 0.0009603000967906233,
+            "probeDisagreement": 0.01992323852262704,
+            "probeRate": 0.23007676147737297,
+            "xorAccuracy": 0.77
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.002466037437086243,
+            "fixes": 0.0338817786909069,
+            "harms": 0.021152183872006854,
+            "net": 0.804033204328402,
+            "orAccuracy": 0.8052295948189,
+            "oracleGap": 0.0005167956715980735,
+            "probeDisagreement": 0.01072190190037497,
+            "probeRate": 0.23927809809962503,
+            "xorAccuracy": 0.77
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "pairMean": {
+            "answerDisagreement": 0.004002238943718867,
+            "fixes": 0.03293601289378004,
+            "harms": 0.020561748162501097,
+            "net": 0.8037112699257076,
+            "orAccuracy": 0.804874264731279,
+            "oracleGap": 0.0008387300742923886,
+            "probeDisagreement": 0.017401038885734205,
+            "probeRate": 0.23259896111426578,
+            "xorAccuracy": 0.77
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.00012157002249823472,
+            "overIndependent": -0.0008387300742923886,
+            "overPairMode": -0.0004232022717455503
+          },
+          "pairMode": {
+            "answerDisagreement": 0.001982809016302341,
+            "fixes": 0.03417927931865908,
+            "harms": 0.021337911665038577,
+            "net": 0.8041344721974532,
+            "orAccuracy": 0.8053413676536205,
+            "oracleGap": 0.00041552780254683835,
+            "probeDisagreement": 0.008620908766531916,
+            "probeRate": 0.2413790912334681,
+            "xorAccuracy": 0.77
+          }
+        },
+        "0": {
+          "disagreeMean": {
+            "answerDisagreement": 0.020046874236225344,
+            "fixes": 0.01581525040327302,
+            "harms": 0.014137875360501638,
+            "net": 0.800928546898677,
+            "orAccuracy": 0.8016773750427714,
+            "oracleGap": 0.0006214531013229857,
+            "probeDisagreement": 0.10023437118112671,
+            "probeRate": 0.1497656288188733,
+            "xorAccuracy": 0.8
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.014258966448768784,
+            "fixes": 0.018871265715050083,
+            "harms": 0.016869767836181136,
+            "net": 0.8011079720400882,
+            "orAccuracy": 0.802001497878869,
+            "oracleGap": 0.00044202795991183226,
+            "probeDisagreement": 0.07129483224384392,
+            "probeRate": 0.17870516775615608,
+            "xorAccuracy": 0.8
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "pairMean": {
+            "answerDisagreement": 0.01950201507173543,
+            "fixes": 0.01610293604212369,
+            "harms": 0.014395048886140877,
+            "net": 0.8009454375327762,
+            "orAccuracy": 0.8017078871559828,
+            "oracleGap": 0.0006045624672237984,
+            "probeDisagreement": 0.09751007535867716,
+            "probeRate": 0.15248992464132283,
+            "xorAccuracy": 0.8
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 1.6890634099187243e-05,
+            "overIndependent": -0.0006045624672237984,
+            "overPairMode": -0.00019215621868481165
+          },
+          "pairMode": {
+            "answerDisagreement": 0.013303427372225379,
+            "fixes": 0.019375790347465,
+            "harms": 0.017320782280309623,
+            "net": 0.801137593751461,
+            "orAccuracy": 0.8020550080671554,
+            "oracleGap": 0.00041240624853898674,
+            "probeDisagreement": 0.0665171368611269,
+            "probeRate": 0.1834828631388731,
+            "xorAccuracy": 0.8
+          }
+        },
+        "3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.006787573223926881,
+            "fixes": 0.0027789123316782995,
+            "harms": 0.004008660892248582,
+            "net": 0.8060706169328437,
+            "orAccuracy": 0.8062702514394298,
+            "oracleGap": 0.0014293830671563668,
+            "probeDisagreement": 0.03992690131721695,
+            "probeRate": 0.03992690131721695,
+            "xorAccuracy": 0.83
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.01065267031259767,
+            "fixes": 0.004361328551510575,
+            "harms": 0.006291341761087094,
+            "net": 0.8052566729577,
+            "orAccuracy": 0.8055699867904235,
+            "oracleGap": 0.0022433270422999797,
+            "probeDisagreement": 0.06266276654469217,
+            "probeRate": 0.06266276654469217,
+            "xorAccuracy": 0.83
+          },
+          "independent": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0,
+            "harms": 0.0,
+            "net": 0.8075,
+            "orAccuracy": 0.8075,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.0,
+            "xorAccuracy": 0.83
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0067390593244793144,
+            "fixes": 0.0027590501704927075,
+            "harms": 0.003980009153986607,
+            "net": 0.8060808333893156,
+            "orAccuracy": 0.806279041016506,
+            "oracleGap": 0.0014191666106844673,
+            "probeDisagreement": 0.03964152543811361,
+            "probeRate": 0.03964152543811361,
+            "xorAccuracy": 0.83
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 1.0216456471899405e-05,
+            "overIndependent": 0.007530833389315533,
+            "overPairMode": 0.0008923843260587612
+          },
+          "pairMode": {
+            "answerDisagreement": 0.010976638526434325,
+            "fixes": 0.004493964949646053,
+            "harms": 0.006482673576788273,
+            "net": 0.8051884490632568,
+            "orAccuracy": 0.8055112913728578,
+            "oracleGap": 0.002311550936743229,
+            "probeDisagreement": 0.06456846192020192,
+            "probeRate": 0.06456846192020192,
+            "xorAccuracy": 0.83
+          }
+        }
+      },
+      "fullCountClasses": 33153,
+      "prior": {
+        "disagreeMean": {
+          "answerDisagreement": 0.010472264106785482,
+          "fixes": 0.017057677386715778,
+          "harms": 0.01282844065578333,
+          "net": 0.80352962124491,
+          "orAccuracy": 0.8042292367309325,
+          "oracleGap": 0.0010037120884233252,
+          "probeDisagreement": 0.053361503673656906,
+          "probeRate": 0.13992309720448773,
+          "xorAccuracy": 0.8
+        },
+        "disagreeMode": {
+          "answerDisagreement": 0.009125891399484231,
+          "fixes": 0.019038124319155855,
+          "harms": 0.014771097823091694,
+          "net": 0.8034659497753968,
+          "orAccuracy": 0.8042670264960642,
+          "oracleGap": 0.0010673835579366284,
+          "probeDisagreement": 0.048226500229637016,
+          "probeRate": 0.1602153441334911,
+          "xorAccuracy": 0.8
+        },
+        "independent": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "oracle": {
+          "answerDisagreement": 0.0,
+          "fixes": 0.0206,
+          "harms": 0.015233333333333333,
+          "net": 0.8045333333333333,
+          "orAccuracy": 0.8053666666666667,
+          "oracleGap": 0.0,
+          "probeDisagreement": 0.0,
+          "probeRate": 0.16666666666666666,
+          "xorAccuracy": 0.8
+        },
+        "pairMean": {
+          "answerDisagreement": 0.010081104446644538,
+          "fixes": 0.017265999702132145,
+          "harms": 0.012978935400876194,
+          "net": 0.8035791802825998,
+          "orAccuracy": 0.804287064301256,
+          "oracleGap": 0.0009541530507335515,
+          "probeDisagreement": 0.05151754656084166,
+          "probeRate": 0.14157680373123407,
+          "xorAccuracy": 0.8
+        },
+        "pairMeanDeltas": {
+          "overDisagreeMean": 4.955903768977379e-05,
+          "overIndependent": 0.002029180282599782,
+          "overPairMode": 9.234194520946644e-05
+        },
+        "pairMode": {
+          "answerDisagreement": 0.008754291638320682,
+          "fixes": 0.019349678205256713,
+          "harms": 0.015047122507378824,
+          "net": 0.8034868383373903,
+          "orAccuracy": 0.8043025556978779,
+          "oracleGap": 0.001046494995943018,
+          "probeDisagreement": 0.04656883584928691,
+          "probeRate": 0.16314347209751437,
+          "xorAccuracy": 0.8
+        }
+      }
+    },
+    "4": {
+      "byLambda": {
+        "-3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.020212998575,
+            "fixes": 0.022955823486,
+            "harms": 0.014331177939,
+            "net": 0.8003140585595,
+            "orAccuracy": 0.801124645547,
+            "oracleGap": 0.0042359414405,
+            "probeDisagreement": 0.0878826025,
+            "probeRate": 0.1621173975,
+            "xorAccuracy": 0.77
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0009192728046875,
+            "fixes": 0.034834047699375,
+            "harms": 0.0217466794959375,
+            "net": 0.8043573523948437,
+            "orAccuracy": 0.8055873682034375,
+            "oracleGap": 0.00019264760515625,
+            "probeDisagreement": 0.00399683828125,
+            "probeRate": 0.24600316171875,
+            "xorAccuracy": 0.77
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": -0.00019264760515625,
+            "overIndependent": -0.00019264760515625,
+            "overPairMode": 0.00477936543434375
+          },
+          "pairMode": {
+            "answerDisagreement": 0.023725373425,
+            "fixes": 0.020793422274,
+            "harms": 0.012981204301,
+            "net": 0.7995779869605,
+            "orAccuracy": 0.800312217973,
+            "oracleGap": 0.0049720130395,
+            "probeDisagreement": 0.1031537975,
+            "probeRate": 0.1468462025,
+            "xorAccuracy": 0.77
+          }
+        },
+        "0": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.02048,
+            "fixes": 0.01558656,
+            "harms": 0.01393344,
+            "net": 0.80091512,
+            "orAccuracy": 0.80165312,
+            "oracleGap": 0.00063488,
+            "probeDisagreement": 0.1024,
+            "probeRate": 0.1476,
+            "xorAccuracy": 0.8
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "pairMean": {
+            "answerDisagreement": 0.00104,
+            "fixes": 0.02585088,
+            "harms": 0.02310912,
+            "net": 0.80151776,
+            "orAccuracy": 0.80274176,
+            "oracleGap": 3.224e-05,
+            "probeDisagreement": 0.0052,
+            "probeRate": 0.2448,
+            "xorAccuracy": 0.8
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": -3.224e-05,
+            "overIndependent": -3.224e-05,
+            "overPairMode": 0.00070184
+          },
+          "pairMode": {
+            "answerDisagreement": 0.02368,
+            "fixes": 0.01389696,
+            "harms": 0.01242304,
+            "net": 0.80081592,
+            "orAccuracy": 0.80147392,
+            "oracleGap": 0.00073408,
+            "probeDisagreement": 0.1184,
+            "probeRate": 0.1316,
+            "xorAccuracy": 0.8
+          }
+        },
+        "3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.022330213575,
+            "fixes": 0.009142252146,
+            "harms": 0.013187961429,
+            "net": 0.8027975197295,
+            "orAccuracy": 0.803454290717,
+            "oracleGap": 0.0047024802705,
+            "probeDisagreement": 0.1313541975,
+            "probeRate": 0.1313541975,
+            "xorAccuracy": 0.83
+          },
+          "independent": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0,
+            "harms": 0.0,
+            "net": 0.8075,
+            "orAccuracy": 0.8075,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.0,
+            "xorAccuracy": 0.83
+          },
+          "pairMean": {
+            "answerDisagreement": 0.0413701309921875,
+            "fixes": 0.016937418335625,
+            "harms": 0.0244327126565625,
+            "net": 0.7987879371204688,
+            "orAccuracy": 0.8000047056790625,
+            "oracleGap": 0.00871206287953125,
+            "probeDisagreement": 0.24335371171875,
+            "probeRate": 0.24335371171875,
+            "xorAccuracy": 0.83
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.00023793712046875,
+            "overIndependent": 0.00023793712046875,
+            "overPairMode": -0.00458911283003125
+          },
+          "pairMode": {
+            "answerDisagreement": 0.019578254425,
+            "fixes": 0.008015567694,
+            "harms": 0.011562686731,
+            "net": 0.8033770499505,
+            "orAccuracy": 0.803952880963,
+            "oracleGap": 0.0041229500495,
+            "probeDisagreement": 0.1151662025,
+            "probeRate": 0.1151662025,
+            "xorAccuracy": 0.83
+          }
+        }
+      },
+      "fullCountClasses": 15,
+      "prior": {
+        "disagreeMean": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "disagreeMode": {
+          "answerDisagreement": 0.021007737383333332,
+          "fixes": 0.015894878544,
+          "harms": 0.013817526456,
+          "net": 0.801342232763,
+          "orAccuracy": 0.802077352088,
+          "oracleGap": 0.003191100570333333,
+          "probeDisagreement": 0.10721226666666667,
+          "probeRate": 0.147023865,
+          "xorAccuracy": 0.8
+        },
+        "independent": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "oracle": {
+          "answerDisagreement": 0.0,
+          "fixes": 0.0206,
+          "harms": 0.015233333333333333,
+          "net": 0.8045333333333333,
+          "orAccuracy": 0.8053666666666667,
+          "oracleGap": 0.0,
+          "probeDisagreement": 0.0,
+          "probeRate": 0.16666666666666666,
+          "xorAccuracy": 0.8
+        },
+        "pairMean": {
+          "answerDisagreement": 0.014443134598958334,
+          "fixes": 0.025874115345,
+          "harms": 0.0230961707175,
+          "net": 0.8015543498384375,
+          "orAccuracy": 0.8027779446275,
+          "oracleGap": 0.0029789834948958332,
+          "probeDisagreement": 0.08418351666666667,
+          "probeRate": 0.2447189578125,
+          "xorAccuracy": 0.8
+        },
+        "pairMeanDeltas": {
+          "overDisagreeMean": 4.3498384375e-06,
+          "overIndependent": 4.3498384375e-06,
+          "overPairMode": 0.0002973642014375
+        },
+        "pairMode": {
+          "answerDisagreement": 0.02232787595,
+          "fixes": 0.014235316656,
+          "harms": 0.012322310344,
+          "net": 0.801256985637,
+          "orAccuracy": 0.801913006312,
+          "oracleGap": 0.003276347696333333,
+          "probeDisagreement": 0.11224,
+          "probeRate": 0.131204135,
+          "xorAccuracy": 0.8
+        }
+      }
+    },
+    "64": {
+      "byLambda": {
+        "-3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.00976658942122701,
+            "fixes": 0.02938717799110546,
+            "harms": 0.018346232587667533,
+            "net": 0.8025032625647689,
+            "orAccuracy": 0.8035409454034379,
+            "oracleGap": 0.0020467374352310516,
+            "probeDisagreement": 0.042463432266204394,
+            "probeRate": 0.2075365677337956,
+            "xorAccuracy": 0.77
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.00976658942122701,
+            "fixes": 0.02938717799110546,
+            "harms": 0.018346232587667533,
+            "net": 0.8025032625647689,
+            "orAccuracy": 0.8035409454034379,
+            "oracleGap": 0.0020467374352310516,
+            "probeDisagreement": 0.042463432266204394,
+            "probeRate": 0.2075365677337956,
+            "xorAccuracy": 0.77
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0354,
+            "harms": 0.0221,
+            "net": 0.80455,
+            "orAccuracy": 0.8058,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.77
+          },
+          "pairMean": {
+            "answerDisagreement": 0.009280389233137506,
+            "fixes": 0.029686508193859693,
+            "harms": 0.0185331025730028,
+            "net": 0.8026051532128816,
+            "orAccuracy": 0.8036534056208569,
+            "oracleGap": 0.0019448467871183814,
+            "probeDisagreement": 0.040349518404945675,
+            "probeRate": 0.20965048159505434,
+            "xorAccuracy": 0.77
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 0.00010189064811267024,
+            "overIndependent": -0.0019448467871183814,
+            "overPairMode": 0.0003523486070370727
+          },
+          "pairMode": {
+            "answerDisagreement": 0.010961720760492831,
+            "fixes": 0.028651392783974848,
+            "harms": 0.01788688645553232,
+            "net": 0.8022528046058446,
+            "orAccuracy": 0.8032645063284425,
+            "oracleGap": 0.002297195394155454,
+            "probeDisagreement": 0.047659655480403615,
+            "probeRate": 0.2023403445195964,
+            "xorAccuracy": 0.77
+          }
+        },
+        "0": {
+          "disagreeMean": {
+            "answerDisagreement": 0.017616125690665778,
+            "fixes": 0.01709868563532847,
+            "harms": 0.015285188674005752,
+            "net": 0.8010039001035894,
+            "orAccuracy": 0.8018134969613228,
+            "oracleGap": 0.0005460998964106392,
+            "probeDisagreement": 0.0880806284533289,
+            "probeRate": 0.1619193715466711,
+            "xorAccuracy": 0.8
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.017616125690665778,
+            "fixes": 0.01709868563532847,
+            "harms": 0.015285188674005752,
+            "net": 0.8010039001035894,
+            "orAccuracy": 0.8018134969613228,
+            "oracleGap": 0.0005460998964106392,
+            "probeDisagreement": 0.0880806284533289,
+            "probeRate": 0.1619193715466711,
+            "xorAccuracy": 0.8
+          },
+          "independent": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0264,
+            "harms": 0.0236,
+            "net": 0.80155,
+            "orAccuracy": 0.8028,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.8
+          },
+          "pairMean": {
+            "answerDisagreement": 0.017363433338274805,
+            "fixes": 0.017232107197390902,
+            "harms": 0.015404459464334292,
+            "net": 0.8010117335665135,
+            "orAccuracy": 0.8018276477330566,
+            "oracleGap": 0.000538266433486519,
+            "probeDisagreement": 0.08681716669137403,
+            "probeRate": 0.16318283330862596,
+            "xorAccuracy": 0.8
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 7.833462924120159e-06,
+            "overIndependent": -0.000538266433486519,
+            "overPairMode": 6.733500385005506e-05
+          },
+          "pairMode": {
+            "answerDisagreement": 0.019535530236663677,
+            "fixes": 0.016085240035041578,
+            "harms": 0.014379229728294744,
+            "net": 0.8009443985626634,
+            "orAccuracy": 0.8017060103067468,
+            "oracleGap": 0.0006056014373365741,
+            "probeDisagreement": 0.09767765118331839,
+            "probeRate": 0.1523223488166816,
+            "xorAccuracy": 0.8
+          }
+        },
+        "3/4": {
+          "disagreeMean": {
+            "answerDisagreement": 0.01719819568280865,
+            "fixes": 0.007041143644255776,
+            "harms": 0.010157052038552872,
+            "net": 0.8038782623209144,
+            "orAccuracy": 0.8043840916057029,
+            "oracleGap": 0.0036217376790855862,
+            "probeDisagreement": 0.10116585695769793,
+            "probeRate": 0.10116585695769793,
+            "xorAccuracy": 0.83
+          },
+          "disagreeMode": {
+            "answerDisagreement": 0.01719819568280865,
+            "fixes": 0.007041143644255776,
+            "harms": 0.010157052038552872,
+            "net": 0.8038782623209144,
+            "orAccuracy": 0.8043840916057029,
+            "oracleGap": 0.0036217376790855862,
+            "probeDisagreement": 0.10116585695769793,
+            "probeRate": 0.10116585695769793,
+            "xorAccuracy": 0.83
+          },
+          "independent": {
+            "answerDisagreement": 0.0425,
+            "fixes": 0.0174,
+            "harms": 0.0251,
+            "net": 0.79855,
+            "orAccuracy": 0.7998,
+            "oracleGap": 0.00895,
+            "probeDisagreement": 0.25,
+            "probeRate": 0.25,
+            "xorAccuracy": 0.83
+          },
+          "oracle": {
+            "answerDisagreement": 0.0,
+            "fixes": 0.0,
+            "harms": 0.0,
+            "net": 0.8075,
+            "orAccuracy": 0.8075,
+            "oracleGap": 0.0,
+            "probeDisagreement": 0.0,
+            "probeRate": 0.0,
+            "xorAccuracy": 0.83
+          },
+          "pairMean": {
+            "answerDisagreement": 0.017172355417271707,
+            "fixes": 0.007030564335541827,
+            "harms": 0.010141791081729877,
+            "net": 0.8038837039768334,
+            "orAccuracy": 0.804388773253812,
+            "oracleGap": 0.00361629602316663,
+            "probeDisagreement": 0.10101385539571592,
+            "probeRate": 0.10101385539571592,
+            "xorAccuracy": 0.83
+          },
+          "pairMeanDeltas": {
+            "overDisagreeMean": 5.44165591895632e-06,
+            "overIndependent": 0.005333703976833371,
+            "overPairMode": -0.00039966348009924755
+          },
+          "pairMode": {
+            "answerDisagreement": 0.015274512076018295,
+            "fixes": 0.006253564944063961,
+            "harms": 0.009020947131954334,
+            "net": 0.8042833674569326,
+            "orAccuracy": 0.8047326178121096,
+            "oracleGap": 0.003216632543067382,
+            "probeDisagreement": 0.08985007103540174,
+            "probeRate": 0.08985007103540174,
+            "xorAccuracy": 0.83
+          }
+        }
+      },
+      "fullCountClasses": 2145,
+      "prior": {
+        "disagreeMean": {
+          "answerDisagreement": 0.014860303598233813,
+          "fixes": 0.017842335756896567,
+          "harms": 0.014596157766742052,
+          "net": 0.8024618083297576,
+          "orAccuracy": 0.8032461779901545,
+          "oracleGap": 0.002071525003575759,
+          "probeDisagreement": 0.07723663922574374,
+          "probeRate": 0.1568739320793882,
+          "xorAccuracy": 0.8
+        },
+        "disagreeMode": {
+          "answerDisagreement": 0.014860303598233813,
+          "fixes": 0.017842335756896567,
+          "harms": 0.014596157766742052,
+          "net": 0.8024618083297576,
+          "orAccuracy": 0.8032461779901545,
+          "oracleGap": 0.002071525003575759,
+          "probeDisagreement": 0.07723663922574374,
+          "probeRate": 0.1568739320793882,
+          "xorAccuracy": 0.8
+        },
+        "independent": {
+          "answerDisagreement": 0.014166666666666666,
+          "fixes": 0.0264,
+          "harms": 0.0236,
+          "net": 0.80155,
+          "orAccuracy": 0.8028,
+          "oracleGap": 0.0029833333333333335,
+          "probeDisagreement": 0.08333333333333333,
+          "probeRate": 0.25,
+          "xorAccuracy": 0.8
+        },
+        "oracle": {
+          "answerDisagreement": 0.0,
+          "fixes": 0.0206,
+          "harms": 0.015233333333333333,
+          "net": 0.8045333333333333,
+          "orAccuracy": 0.8053666666666667,
+          "oracleGap": 0.0,
+          "probeDisagreement": 0.0,
+          "probeRate": 0.16666666666666666,
+          "xorAccuracy": 0.8
+        },
+        "pairMean": {
+          "answerDisagreement": 0.014605392662894671,
+          "fixes": 0.017983059908930808,
+          "harms": 0.014693117706355657,
+          "net": 0.8025001969187429,
+          "orAccuracy": 0.8032899422025751,
+          "oracleGap": 0.00203313641459051,
+          "probeDisagreement": 0.07606018016401188,
+          "probeRate": 0.1579490567664654,
+          "xorAccuracy": 0.8
+        },
+        "pairMeanDeltas": {
+          "overDisagreeMean": 3.8388588985248905e-05,
+          "overIndependent": 0.0009501969187428233,
+          "overPairMode": 6.673376929293384e-06
+        },
+        "pairMode": {
+          "answerDisagreement": 0.015257254357724934,
+          "fixes": 0.016996732587693464,
+          "harms": 0.0137623544385938,
+          "net": 0.8024935235418136,
+          "orAccuracy": 0.8032343781490997,
+          "oracleGap": 0.0020398097915198033,
+          "probeDisagreement": 0.07839579256637458,
+          "probeRate": 0.14817092145722657,
+          "xorAccuracy": 0.8
+        }
+      }
+    }
+  },
+  "checks": {
+    "fourSeparates": true,
+    "oneMeanAlwaysAsks": true,
+    "oneModeAsksOnlyOnDisagreement": true,
+    "strictPriorGain": {
+      "16": true,
+      "256": true,
+      "4": true,
+      "64": true
+    },
+    "thresholdMatchesEnumeration": true
+  },
+  "cost": "1/200",
+  "study": "FENDER",
+  "threshold": "31/280",
+  "witnesses": {
+    "1": [
+      {
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "mean": "1/80",
+        "meanAsks": true,
+        "mode": "3/4",
+        "modeAsks": false
+      },
+      {
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "mean": "-3/40",
+        "meanAsks": true,
+        "mode": "-3/4",
+        "modeAsks": true
+      },
+      {
+        "counts": [
+          0,
+          0,
+          1
+        ],
+        "mean": "3/80",
+        "meanAsks": true,
+        "mode": "3/4",
+        "modeAsks": false
+      }
+    ],
+    "4": [
+      {
+        "counts": [
+          4,
+          0,
+          0
+        ],
+        "mean": "192120/3849601",
+        "meanAsks": true,
+        "mode": "3/4",
+        "modeAsks": false
+      },
+      {
+        "counts": [
+          0,
+          0,
+          4
+        ],
+        "mean": "193080/1308827",
+        "meanAsks": false,
+        "mode": "3/4",
+        "modeAsks": false
+      }
+    ]
+  }
+}
