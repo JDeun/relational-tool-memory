@@ -1,0 +1,181 @@
+{
+  "mode": "mid",
+  "q_eighths": [
+    2,
+    3,
+    5,
+    6
+  ],
+  "runs": [
+    {
+      "device": 1752101,
+      "linked_after_correction": 70,
+      "phases": [
+        {
+          "action_changed": 0,
+          "answer_changed": 0,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "original",
+          "unaffected_rows_checked": 0
+        },
+        {
+          "action_changed": 67,
+          "answer_changed": 1,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "correct",
+          "unaffected_rows_checked": 128
+        },
+        {
+          "action_changed": 67,
+          "answer_changed": 1,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "undo",
+          "unaffected_rows_checked": 128
+        },
+        {
+          "action_changed": 67,
+          "answer_changed": 1,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "redo",
+          "unaffected_rows_checked": 128
+        }
+      ],
+      "rows": 128,
+      "seed": 1754501
+    },
+    {
+      "device": 1752102,
+      "linked_after_correction": 66,
+      "phases": [
+        {
+          "action_changed": 0,
+          "answer_changed": 0,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "original",
+          "unaffected_rows_checked": 0
+        },
+        {
+          "action_changed": 72,
+          "answer_changed": 7,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "correct",
+          "unaffected_rows_checked": 128
+        },
+        {
+          "action_changed": 72,
+          "answer_changed": 7,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "undo",
+          "unaffected_rows_checked": 128
+        },
+        {
+          "action_changed": 72,
+          "answer_changed": 7,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "redo",
+          "unaffected_rows_checked": 128
+        }
+      ],
+      "rows": 128,
+      "seed": 1754502
+    },
+    {
+      "device": 1752103,
+      "linked_after_correction": 64,
+      "phases": [
+        {
+          "action_changed": 0,
+          "answer_changed": 0,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "original",
+          "unaffected_rows_checked": 0
+        },
+        {
+          "action_changed": 77,
+          "answer_changed": 11,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "correct",
+          "unaffected_rows_checked": 128
+        },
+        {
+          "action_changed": 77,
+          "answer_changed": 11,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "undo",
+          "unaffected_rows_checked": 128
+        },
+        {
+          "action_changed": 77,
+          "answer_changed": 11,
+          "discrete_mismatches": 0,
+          "max_error": {
+            "caches": 0.0,
+            "reads": 0.0,
+            "scores": 0.0
+          },
+          "phase": "redo",
+          "unaffected_rows_checked": 128
+        }
+      ],
+      "rows": 128,
+      "seed": 1754503
+    }
+  ],
+  "study": "JAY",
+  "tol": 1e-09
+}
