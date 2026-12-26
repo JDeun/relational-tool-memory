@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [경험을 읽어야 할 때와 정답이 늘어날 때](#경험을-읽어야-할-때와-읽으면-정답이-늘어날-때) | 합성에서 고칠 답과 잃을 답을 함께 고려하자 읽기 비중이 50%에서 20.86%로 줄며 정답률이 0.2651%p 올랐다. 같은 선택을 직접 계산에도 적용하면 동점이었다. |
 | [현재 답과 다음 계산의 분리](#현재-답만-바꾸고-다음-계산을-보존할-수-있을까) | 작은 Dory의 세 위치에서 고정 후속 입력을 보존했다. 직접식과 동점이었다. 선택 근거가 뒤집힐 때 통제 사건으로 확인하는 비용을 별도로 계산했다. |
 | [반복 표시와 다음 토큰](#반복해서-들은-근거를-믿을-때와-한-번만-읽을-때) | 복사된 표시를 독립으로 믿을 때의 손해를 구했다. 0·2번 쓰기는 직접 전개와 동점이었다. 보호한 첫 토큰의 효과가 다음 토큰으로 넘어가는 경로와 복원 조건을 확인했다. |
 | [재검사 결과를 신뢰할 조건](#같은-사건을-다시-확인할-때와-다른-사건이-돌아올-때) | 합성 이력에서 확인이 같은 사건을 가리킬 때와 새 사건을 가리킬 때의 손익을 구했다. 장치를 보정하면 손실이 줄지만 직접 전개와 동점이었다. |
@@ -23480,3 +23481,289 @@ N과 환경 W는 독립 공정 비트다. 세 단서의 원래 값은 (N⊕W, N�
 - FELDSPAR는 실제 δ 다섯 조건의 고정 계획을 채점한다. 점검 사건은 각각 보통 요청 1회와 원래 경로 점검 1회로 구성하고 비용 4c를 매번 낸다. 평가 답이나 통제 응답은 재사용하지 않는다. 과거 보정 통계만 256개 후속 판단에 쓰며, 한 번만 쓸 때의 비용도 보고한다. 과거와 평가의 δ가 같을 때, δ가 1−δ로 바뀔 때, 첫 점검 쌍이 복사돼 모든 쌍을 독립이라고 오인할 때를 비교한다. 주 조건은 부호를 감춘 4번과 독립 16쌍, 256회 분담이다. δ 균등 평균에서 확인 생략과 δ=0 고정보다 비용 차감 후 유리해야 보정의 가치를 인정한다. 정확 직접식과의 동점은 미채택이다.
 
 직접식과 단순 대조에도 같은 보정 정보와 선택을 허용한다. 같은 기초 과정을 여러 번 계산한 것을 독립적인 실전 증거로 세지 않는다.
+
+## 경험을 읽어야 할 때와 읽으면 정답이 늘어날 때
+
+**경험을 쓸지 결정할 때는 그 경험이 맞을 확률과 지금 답을 바꿀 위험을 함께 봐야 했다.** 맥의 작은 Dory에서 과거 관계가 통하는지를 맞히는 데 집중하면 63.4750%, 답을 바꿔 얻고 잃을 정답까지 고려하면 63.7401%였다. 읽기 비중도 50%에서 20.86%로 줄었다. 같은 선택을 직접 계산에 적용하면 동일한 성과를 얻었다.
+
+이 숫자는 합성 환경의 이론적 적중률이다. 현재 신호의 이진 답 B는 외부에서 주었다. 학습한 관계가 통하는 경우를 N=1이라고 썼다. 실제 Dory2.0 4B 측정과 구분한다. 이 절에서는 [원래 구상의 신뢰·약화·수정](concept-freeze-v0.3.md)을 시험하고, 어느 부분에서 판독 없이도 같은 결과가 나오는지 확인한다.
+
+### 판단을 바꿀 때의 손익
+
+[판단 규칙](#사전-등록--선택-실수와-실제-답-손실을-구별하기)을 숫자로 살펴보자. 과거 경험을 써도 좋아질 여지가 작고 현재 신호는 아주 정확한 경우다. N=1에서 답을 바꾸면 기대 정답이 1/16만큼 증가하고, N=0에서 바꾸면 3/4만큼 감소한다. 확인 단가는 1/1024이다.
+
+| 선택 목적 | 오선택 % | 고침 % | 잃음 % | 적중 % | R | F | 순증가 %p |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 항상 유지 | 50.0000 | 0.0000 | 0.0000 | 67.1875 | 0.000 | 0.000 | 0.0000 |
+| 항상 반대 | 50.0000 | 32.8125 | 67.1875 | 32.8125 | 0.000 | 0.000 | -34.3750 |
+| 확인 생략 | 50.0000 | 0.0000 | 0.0000 | 67.1875 | 0.000 | 0.000 | 0.0000 |
+| N 판단 | 7.1533 | 25.1095 | 24.8905 | 67.4065 | 1.000 | 1.219 | -0.2357 |
+| 답의 가치 | 21.8201 | 15.1108 | 13.4964 | 68.8019 | 0.852 | 0.758 | 1.3090 |
+
+N 판단은 N=1일 때 답을 바꾸고 N=0일 때 유지하는 것을 목표로 한다. 오선택은 이 기준과 실제 선택이 다른 비율이다. 고침과 잃음은 전체 중 각각 오답이 정답으로, 정답이 오답으로 바뀌는 비율이다. R은 보통 통제 요청의 평균 횟수다. 절반의 장치는 첫 응답을 복사한다. F는 별도 사건을 만드는 평균 횟수다. 세 배의 비용을 내고 독립된 잡음으로 새 응답을 얻는다. 순증가는 고침에서 잃음과 R·F 비용을 뺀 값이다.
+
+경험이 통할 사후확률을 q라 하면 바로 답을 바꿨을 때의 기대 이득은 qG − (1−q)H다. G와 H가 위의 값이면 q가 **12/13을 넘어야** 답을 바꾸는 편이 유리하다. 확인할 기회가 남아 있을 때는 확인 후의 기대 이득에서 비용을 뺀 값까지 비교한다. 그래서 N을 잘 맞히면 더 많은 오답을 고치지만 그만큼 정답도 많이 잃는 경우가 있었다.
+
+| 가치 기준 지표 | N보다 큼 | 같음 | 작음 | 무확인보다 큼 | 같음 | 작음 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 오선택 | 28 | 2 | 0 | 0 | 16 | 14 |
+| 적중 | 18 | 2 | 10 | 14 | 16 | 0 |
+| 순증가 | 28 | 2 | 0 | 14 | 16 | 0 |
+
+ZINC의 순차 계획, IRON의 단서별 723개 계획 전수 열거, TIN의 정수 계산에서 30조건의 최적 순증가가 모두 분수 단위로 일치했다. 28조건에서는 오선택이 더 많아도 순증가가 높았다. 적중률만 보면 오히려 10조건에서 낮았다. 이 30개는 독립적인 실사용 표본이 아니다.
+
+### 같은 통제가 서로 반대인 결론을 만들 때
+
+통제 쪽의 방향이 실제와 다를 확률을 δ로 두었다. 한 사건에서 잘못된 방향이 정해지면 새 사건 요청도 같은 방향을 기준으로 한다. 잡음만 다시 뽑는다. SILICA에서는 G=1/4, H=1/8, 단가 1/1024로 고정했다.
+
+| 공통 반전 확률 | 고정 적중 % | 고정 순증가 | 확률을 알 때 | 확인 생략 | 최악 보장 |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 58.1088 | 10.8021 | 10.8021 | 6.2500 | 6.2500 |
+| 1/4 | 54.1337 | 6.8271 | 6.9685 | 6.2500 | 6.2500 |
+| 1/2 | 50.1587 | 2.8521 | 6.2500 | 6.2500 | 6.2500 |
+| 3/4 | 46.1837 | -1.1230 | 6.9685 | 6.2500 | 6.2500 |
+| 1 | 42.2086 | -5.0980 | 10.8021 | 6.2500 | 6.2500 |
+
+고정 계획은 δ=0을 믿고 확인한다. 순증가 열의 단위는 %p다. 실제로 절반에서 방향이 바뀌면 자연 단서와 통제를 모두 보아도 N의 사후확률은 1/2이다. **이 경우 확인 없이 항상 답을 바꾸면 6.25%p의 순증가가 보장된다.** 이는 여기서 정한 G와 H에만 해당한다.
+
+그 이유는 N과 W가 공정하고 독립이라서 자연 단서의 원인 N⊕W가 W와 독립이기 때문이다. 통제는 공통 반전이 붙은 W만 본다. δ가 0인 세계와 1인 세계는 같은 관측에 대해 N의 조건부 확률이 반대이면서 관측의 확률은 같다. 단서 8조합과 길이 0~3의 요청·응답 이력 85가지를 모두 확인했다. 이력에 따라 다음 요청을 바꾸어도 이미 본 관측을 더 세는 것만으로는 δ를 알아낼 수 없다.
+
+
+### 선택기를 내부 판독에 연결한 결과
+
+[LEAD부터 XENON까지의 사전 등록](#사전-등록--학습한-선택으로-실제-내부-판독을-호출하기)에서 주 후보는 4번 판독, 단가 1/1024, 독립·복사 반반이다. 신호 B의 품질은 둘 중 하나다. N=0이면 약한 신호는 56.25%, 강한 신호는 87.5% 확률로 맞는다. N=1에서는 B와 무관하게 과거의 조건부 관계가 이어진다. 현재와 다음 시점의 정답 확률은 같은 사건과 새 사건을 구별하는 [공개 확률 모형](../research/evaluations/rtm_repair_memodaydory_alhena.py)에서 따로 구했다.
+
+각 시드에서 이력 장치 두 종류에 각각 65,536건을 새로 만들었다. 선택기는 보조 관측을 보정해 1/64 단위의 확률 m을 학습했다. 세 단서의 오류율과 통제 오류율, 복사율은 별도 합성 8,192건으로 추정했다. **학습에서 얻은 값만으로 질문별 확인 순서와 가능한 모든 응답에 따른 결정을 먼저 고정했다.** 새 질문의 정답을 다른 질문에서 사용하지 않았다.
+
+| 4번 선택 규칙 | 오선택 % | 읽기 % | 답 변경 % | 고침 % | 잃음 % | 적중 % | 순증가 %p | R | F |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 답의 가치 | 31.4891 | 20.8637 | 20.8257 | 11.8142 | 9.0116 | 63.7401 | 2.6355 | 0.504 | 0.403 |
+| N 판단 | 7.1533 | 50.0000 | 25.0000 | 13.7687 | 11.2313 | 63.4750 | 2.0828 | 1.000 | 1.219 |
+| 확인 생략 | 50.0000 | 8.5051 | 8.5051 | 4.6008 | 3.9043 | 61.6340 | 0.6965 | 0.000 | 0.000 |
+| 항상 읽기 | 50.0000 | 100.0000 | 50.0000 | 21.3191 | 28.6809 | 53.5757 | -7.3618 | 0.000 | 0.000 |
+| 항상 유지 | 50.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 60.9375 | 0.0000 | 0.000 | 0.000 |
+| 독립 단정 | 32.0505 | 22.4207 | 22.3759 | 12.3069 | 10.0691 | 63.1753 | 2.1459 | 0.941 | 0.000 |
+| 자체 확률 | 31.4037 | 20.9487 | 20.9487 | 11.8772 | 9.0715 | 63.7433 | 2.6365 | 0.526 | 0.402 |
+
+가치 선택은 N 판단보다 적중률이 **0.2651%p** 높았다. 더 적은 오답을 고치고도 이득을 냈다. 고치는 비율은 약 1.95%p 줄고, 원래 맞던 답을 잃는 비율은 약 2.22%p 줄었기 때문이다. 확인을 생략했을 때와 비교해 적중률과 비용 차감 후 순증가가 모두 커졌다. 가장 많이 기억을 사용한 경로의 적중률은 가장 낮았다.
+
+표의 오선택은 N과 읽기 결정이 다른 비율이다. 관계가 통해도 답이 바뀌지 않거나 기대 이득이 작으면 읽지 않을 수 있다. 31.49%를 잘못된 답의 비율로 해석하면 안 된다. 비용은 요청에 매긴 값이다. 선택기 실행이나 모델 계산 시간은 이 수치에 포함하지 않았다.
+
+| 판독 | 공통 적중 % | 공통 순증가 | 자체 적중 % | 자체 순증가 |
+| --- | --- | --- | --- | --- |
+| 0번 | 63.73112 | 2.62647 | 63.70856 | 2.60526 |
+| 2번 | 63.73310 | 2.62845 | 63.73141 | 2.62160 |
+| 4번 | 63.74010 | 2.63545 | 63.74326 | 2.63651 |
+| 4번 직접식 | 63.74010 | 2.63545 | 63.74326 | 2.63651 |
+| 4번 쓰기 제거 | 62.42649 | 1.32185 | 60.47187 | -0.60816 |
+| 4번 관계 반전 | 62.05013 | 0.94548 | 59.26876 | -1.85632 |
+| 앞단 행렬 | 63.73969 | 2.63504 | 63.74498 | 2.63731 |
+| 선형 | 63.74056 | 2.63592 | 63.75162 | 2.64197 |
+| 비선형 | 63.74011 | 2.63547 | 63.74898 | 2.63974 |
+| 출력 보정 | 63.74056 | 2.63592 | 63.75092 | 2.64101 |
+| 빈도표 | 63.73986 | 2.63521 | 63.73986 | 2.63521 |
+
+공통 선택은 훈련 빈도표에서 얻은 m을 사용한다. 자체 선택은 각 후보의 훈련된 확률로 읽기 계획을 정한다. 후자는 그 확률을 얻는 연산이 필요하다. 여기의 순증가 단위는 %p다. **4번 임시 행렬과 같은 학습 관계를 쓰는 4번 직접식은 모든 시드와 조건에서 동점이었다.** 공통 선택을 쓴 선형·출력 보정도 4번을 근소하게 앞섰다. 소수점 아래의 작은 차이는 가정한 이론 분포에 대한 결과다. 독립 현장 표본에서 확인한 차이가 아니다.
+
+| 단가 | 장치 | 적중 % | 가치 순증가 | N 순증가 | 확인 생략 순증가 | 독립 단정 순증가 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1/1024 | I | 63.7472 | 2.6423 | 2.0828 | 0.6965 | 2.7231 |
+| 1/1024 | C | 63.7330 | 2.6286 | 2.0828 | 0.6965 | 1.5686 |
+| 1/1024 | mix | 63.7401 | 2.6355 | 2.0828 | 0.6965 | 2.1459 |
+| 1/128 | I | 63.3961 | 2.0051 | -0.9913 | 0.6965 | 2.1812 |
+| 1/128 | C | 63.3773 | 1.9877 | -0.9932 | 0.6965 | 1.4216 |
+| 1/128 | mix | 63.3867 | 1.9964 | -0.9922 | 0.6965 | 1.8014 |
+| 1/32 | I | 62.7168 | 1.2564 | -4.2143 | 0.6965 | 1.3303 |
+| 1/32 | C | 62.6832 | 1.2261 | -4.6699 | 0.6965 | 1.0613 |
+| 1/32 | mix | 62.7000 | 1.2412 | -4.4421 | 0.6965 | 1.1958 |
+
+I는 보통 응답이 독립인 장치, C는 첫 응답을 복사하는 장치, mix는 둘의 균등 혼합이다. 장치가 실제로 독립일 때에는 이를 가정하는 방법이 유리했다. 복사 장치에도 독립을 가정하면 같은 응답을 과신해 주 단가에서 순증가가 2.6286%p에서 1.5686%p로 낮아졌다.
+
+### 선택과 정정이 실제로 호출한 행
+
+NEON에서 80가지 이력·검사 조합, 두 질문 시점, B 두 값, 품질 두 값과 여덟 단서를 전부 순회했다. 정해 둔 두 응답 순서와 세 시드를 포함해 위치마다 30,720개 계산 행이 된다. 아래 왼쪽은 NEON의 선택 동작이다. 오른쪽은 MERCURY에서 첫 보통 응답을 정정해 그 복사본도 함께 바꾼 별도 검사다.
+
+| 위치 | 선택 | 읽고 유지 | 읽고 변경 | 미선택 호출 | 직접식 오차 | 정정 시 선택 전환 | 정정 시 답 변경 | 철회·재적용 오차 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 5847 | 135 | 5712 | 0 | 1.33e-15 | 6452 | 6127 | 0.0 |
+| 2 | 5847 | 103 | 5744 | 0 | 7.77e-16 | 6452 | 6207 | 0.0 |
+| 4 | 5847 | 14 | 5833 | 0 | 4.44e-16 | 6452 | 6390 | 0.0 |
+
+미선택 행에서 관계 계산 호출이 없었다. 전체를 읽었다가 선택 결과만 취하는 참조와 실제 선택 판독의 이진 답이 같았다. 원래 저장 상태와 합성곱 이력은 보존됐다. 정정 후에는 읽을지뿐 아니라 **무엇을 확인할지도 바뀌었다.** 철회와 재적용 때는 처음부터 요청 순서를 따라가며 새 사건의 응답 위치를 다시 계산했다.
+
+| 훈련 시드 | 테이프 | R 미요청 | 요청 종류나 순서 변경 | F 횟수 변경 | 선택 변경 | 4번 답 변경 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1702101 | 1 | 3216 | 1884 | 1832 | 531 | 526 |
+| 1702101 | 2 | 3216 | 1884 | 1832 | 1590 | 1585 |
+| 1702102 | 1 | 3226 | 1860 | 1860 | 501 | 496 |
+| 1702102 | 2 | 3226 | 1860 | 1860 | 1600 | 1595 |
+| 1702103 | 1 | 3140 | 1952 | 1900 | 568 | 548 |
+| 1702103 | 2 | 3140 | 1952 | 1900 | 1662 | 1640 |
+
+R을 요청한 적 없는 행은 정정 후에도 그대로였다. 4번에서 6,390개 답이 바뀌었으며, 이 수는 정답으로 고친 횟수가 아니다. 합성 응답 순서를 미리 정한 기능 검사라서 모집단 오선택률이나 일반 능력에 관한 표본으로 쓰지 않았다.
+
+### 통제의 방향이 바뀌면 어디까지 믿을 수 있나
+
+XENON의 표는 새로 조정하지 않은 가치 선택의 순증가에서 확인 생략의 순증가를 뺀 %p다. 음수이면 확인하는 편이 손해다. δ는 한 사건의 모든 확인에 함께 적용되는 반전 확률이다. 표면 오류는 자연 단서 세 개 중 마지막 단서가 틀릴 확률이다.
+
+| 표면 오류 | 판독 | δ=0 | δ=1∕4 | δ=1∕2 | δ=3∕4 | δ=1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1/32 | 4번 | 1.9390 | -0.6868 | -3.3125 | -5.9382 | -8.5639 |
+| 1/32 | 4번 직접식 | 1.9390 | -0.6868 | -3.3125 | -5.9382 | -8.5639 |
+| 1/32 | 빈도표 | 1.9387 | -0.6905 | -3.3196 | -5.9488 | -8.5780 |
+| 1/2 | 4번 | -0.5570 | -1.3652 | -2.1734 | -2.9816 | -3.7898 |
+| 1/2 | 4번 직접식 | -0.5570 | -1.3652 | -2.1734 | -2.9816 | -3.7898 |
+| 1/2 | 빈도표 | -0.5584 | -1.3681 | -2.1777 | -2.9874 | -3.7971 |
+| 31/32 | 4번 | -3.0530 | -2.0437 | -1.0343 | -0.0250 | 0.9843 |
+| 31/32 | 4번 직접식 | -3.0530 | -2.0437 | -1.0343 | -0.0250 | 0.9843 |
+| 31/32 | 빈도표 | -3.0556 | -2.0457 | -1.0359 | -0.0260 | 0.9838 |
+
+표면 오류가 1/32로 그대로일 때 **통제 방향이 잘못될 확률이 약 18.4~18.5%를 넘으면** 확인을 생략하는 편이 나았다. 확률의 경계는 각 시드에서 두 끝점의 기대 손익을 선형 보간해 구했다. 오차율과 δ를 함께 바꾼 15점은 네 모서리에서 계산한 값으로도 정확히 복원됐다. 두 문제가 함께 뒤집히면 일부가 상쇄돼 겉보기에는 나아질 수 있다.
+
+| 훈련 시드 | 오류율과 복사율의 분자 | 가치 적중 % | N 적중 % | 무확인 적중 % | δ 경계 % |
+| --- | --- | --- | --- | --- | --- |
+| 1702101 | 133·260·31·130·527 | 63.73866 | 63.47650 | 61.64160 | 18.4372 |
+| 1702102 | 127·253·34·128·497 | 63.73906 | 63.47650 | 61.63205 | 18.5118 |
+| 1702103 | 121·263·27·123·510 | 63.74258 | 63.47196 | 61.62835 | 18.4349 |
+
+오류율과 복사율의 분모는 모두 1,024다. 순서대로 세 자연 단서의 오류율, 통제 오류율, 복사율이다. 세 시드에서 N 중심 선택과 확인 생략을 모두 앞섰지만, 방향이 불확실한 경우 이 계획을 그대로 쓸 수 없었다.
+
+
+### 선택할 때 답을 이미 정했는지 검증
+
+[방향을 가리는 추가 실험](#사전-등록--정답-방향을-숨긴-선택과-통제의-신뢰도-보정)을 했다. 확률 m이 1/2보다 큰지 작은지 아는 선택기는 빈도표의 이진 답까지 알고 있다. 가치 선택에서 기대 이득이 양수이려면 B와 그 답이 달라야 한다. 그렇다면 **선택한 뒤 빈도표를 다시 읽는 대신 B를 뒤집기만 해도 된다.** 이 반례는 빈도표의 판정에 정확히 적용된다. 별도로 학습한 신경망이 매번 같은 답을 낸다는 뜻은 아니다.
+
+| 방향 | 모형 조건 | 도달 말단 | 읽기 말단 | 읽은 뒤 B와 같음 | 읽은 뒤 반대 | 읽기 % | 순증가 | 무판독 반전 순증가 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 제공 | 3900 | 50480 | 18480 | 0 | 18480 | 27.8537 | 7.6540 | 7.6540 |
+| 가림 | 3900 | 62464 | 33280 | 33280 | 33280 | 55.7293 | 7.3435 | -5.5383 |
+
+TUNGSTEN은 65개의 m, 두 B, 두 H, 세 가격과 다섯 δ를 순회했다. 방향을 제공한 조건에서는 읽기를 선택한 18,480개 말단에서 예외가 없었다. 방향을 가린 조건에서는 선택기가 |2m−1|만 사용하고 m과 1−m 양쪽으로 같은 계획을 검사했다. 그래서 읽기 말단 하나에 두 방향의 비교가 있다. 방향을 가린 뒤에는 B만 반전하는 대조에서 순손실이 생겼다. 판독에서 방향을 알아내는 기능을 분리해 볼 수 있게 됐다.
+
+### 다른 사건의 경험을 이용한 보정
+
+원래 경로와 통제 경로의 방향을 같은 과거 사건에서 각각 한 번씩 기록했다. 두 기록이 각각 독립적으로 1/8 확률로 틀리면 불일치 확률은 7/32 + 9δ/16이다. 이 두 기록이 있어야 방향의 일치 여부를 배울 수 있다. 평가할 질문의 정답은 사용하지 않았다. CARBON은 δ가 0, 1/4, 1/2, 3/4, 1에서 균등하다고 보고 불일치 수로 추정했다. 아래는 평균 제곱오차다.
+
+| 점검 쌍 | 독립 | 복사를 독립으로 처리 | 첫 쌍만 | 반대 환경 |
+| --- | --- | --- | --- | --- |
+| 0 | 0.125000 | 0.125000 | 0.125000 | 0.125000 |
+| 1 | 0.105225 | 0.105225 | 0.105225 | 0.184326 |
+| 4 | 0.070949 | 0.152636 | 0.105225 | 0.287154 |
+| 16 | 0.029748 | 0.227006 | 0.105225 | 0.410757 |
+
+KRYPTON은 새 시드 세 개로 내부와 직접 예측을 다시 학습했다. GYPSUM은 불일치 횟수별로 요청과 선택을 먼저 고정했다. FELDSPAR는 실제 δ별로 채점했다. **주 조건**은 방향을 가린 선택, 4번 내부 판독, 독립된 과거 16쌍, 점검 비용을 향후 256회에 나누는 경우다. 보정 통계만 공유한다. 각 질문에서 통제할 때마다 새로 비용을 낸다.
+
+| 과거 쌍 | 정답 % | 읽기 % | 256회 순증가 | 1회 순증가 | 복사 오인 | 반대 환경 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 확인 생략 | 61.6371 | 18.4211 | 0.6996 | 0.6996 | 0.6996 | 0.6996 |
+| 반전 없음 가정 | 58.7139 | 40.2557 | -2.5002 | -2.5002 | -2.5002 | -2.5002 |
+| 0 | 61.6371 | 18.4211 | 0.6996 | 0.6996 | 0.6996 | 0.6996 |
+| 1 | 61.8334 | 21.8104 | 0.8624 | 0.4733 | 0.8624 | 0.3406 |
+| 4 | 62.0363 | 20.4393 | 1.0376 | -0.5188 | 0.4122 | -0.2932 |
+| 16 | 62.3544 | 25.1760 | 1.2937 | -4.9319 | -0.6689 | -1.6166 |
+
+정답률이 확인 생략의 61.6371%에서 62.3544%로 올랐다. 비용 차감 후 순증가도 0.6996%p에서 1.2937%p로 높아졌다. 과거 점검 비용을 한 번에 다 부담하면 같은 16쌍의 순증가는 −4.9319%p였다. 복사 오인과 반대 환경 열은 256회 분담이다. 같은 관측을 독립인 것처럼 세거나 과거와 현재의 방향이 반대이면 확인 생략보다 손해였다.
+
+| 점검 쌍 | 점검비 차감 전 추가 이득 %p | 누적 점검비 | 확인 생략을 앞설 최소 사용 횟수 |
+| --- | --- | --- | --- |
+| 1 | 0.16434 | 1/256 | 3 |
+| 4 | 0.34416 | 1/64 | 5 |
+| 16 | 0.61856 | 1/16 | 11 |
+
+위 사용 횟수는 같은 분포에서 보정 통계를 반복 사용할 수 있다고 가정한 사후 계산이다. 평가 한 건당 점검비를 빼기 전 이득을 a, 과거 n쌍의 비용을 4nc라 하면 사용 횟수가 4nc/a보다 커야 한다. 실행 시간이나 메모리의 손익분기점이 아니다.
+
+| 실제 δ | 확인 생략 | 반전 없음 가정 | 독립 16쌍 | 복사 오인 | 과거와 반대 |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0.6996 | 2.4729 | 2.1601 | 0.5473 | -3.7168 |
+| 1/4 | 0.6996 | -0.0137 | 0.8448 | -1.2770 | -0.5542 |
+| 1/2 | 0.6996 | -2.5002 | 0.4588 | -1.8851 | 0.4588 |
+| 3/4 | 0.6996 | -4.9868 | 0.8448 | -1.2770 | -0.5542 |
+| 1 | 0.6996 | -7.4733 | 2.1601 | 0.5473 | -3.7168 |
+
+단위는 %p다. 환경을 가리지 않고 이득인 방법은 아니었다. 실제 δ가 0이면 방향이 바뀌지 않았다고 가정하는 것이 유리했다. 실제 δ가 1/2이면 16쌍을 써도 확인을 생략하는 편이 유리했다.
+
+| 후속 판독 | 방향 제공 적중 % | 제공 순증가 | 방향 가림 적중 % | 가림 순증가 |
+| --- | --- | --- | --- | --- |
+| 4번 | 62.38863 | 1.35458 | 62.35437 | 1.29373 |
+| 4번 직접식 | 62.38863 | 1.35458 | 62.35437 | 1.29373 |
+| 쓰기 제거 | 61.86486 | 0.83081 | 60.68088 | -0.37976 |
+| 쓰기 반전 | 61.65429 | 0.62024 | 60.11184 | -0.94880 |
+| 선형 | 62.38857 | 1.35452 | 62.35445 | 1.29381 |
+| 비선형 | 62.38841 | 1.35436 | 62.35428 | 1.29364 |
+| 출력 보정 | 62.38854 | 1.35449 | 62.35424 | 1.29360 |
+| 빈도표 | 62.38828 | 1.35423 | 62.35416 | 1.29352 |
+| 읽지 않고 B 반전 | 62.38828 | 1.35423 | 59.58105 | -1.47959 |
+
+방향을 가리자 읽지 않고 B를 뒤집는 대조가 59.58105%로 떨어졌다. 4번의 쓰기를 제거해도 60.68088%로 내려갔다. **판독이 정답을 바꾸는 역할은 남았지만 같은 계수를 쓰는 직접식 역시 62.35437%였다.** 선형도 62.35445%였다. 이 차이의 소수점 아래 크기에 실용적인 의미를 부여하지 않는다.
+
+### 재현과 다음 실험 · 신뢰도와 판독 시점
+
+| 실험 | 등록 | 구현 | 결과 | 파일 |
+|---|---|---|---|---|
+| ZINC | [2395b334a](https://github.com/JDeun/relational-tool-memory/commit/2395b334a26d1acad64b67cae8bde6ed5b7407d2) | [5fa1e6fea](https://github.com/JDeun/relational-tool-memory/commit/5fa1e6feaeaef41b4b75cfa4b6e50008bae6f8e2) | [67164767e](https://github.com/JDeun/relational-tool-memory/commit/67164767e032fc62e93dbde507ce9261f1121f9b) | [코드](../research/evaluations/rtm_repair_memodaydory_zinc.py) · [검사](../tests/test_repair_memodaydory_zinc.py) · [결과](../research/results/rtm-dory2-zinc-2395b334a/zinc.json) |
+| IRON | [2395b334a](https://github.com/JDeun/relational-tool-memory/commit/2395b334a26d1acad64b67cae8bde6ed5b7407d2) | [bb06aedf5](https://github.com/JDeun/relational-tool-memory/commit/bb06aedf5aac480f9299ef048791a20b43f7b703) | [cbf012662](https://github.com/JDeun/relational-tool-memory/commit/cbf012662557a693d9363de4fdda86be24535f63) | [코드](../research/evaluations/rtm_repair_memodaydory_iron.py) · [검사](../tests/test_repair_memodaydory_iron.py) · [결과](../research/results/rtm-dory2-iron-2395b334a/iron.json) |
+| SILICA | [2395b334a](https://github.com/JDeun/relational-tool-memory/commit/2395b334a26d1acad64b67cae8bde6ed5b7407d2) | [c57ed4226](https://github.com/JDeun/relational-tool-memory/commit/c57ed4226c47b6e96ae8f4b8b5bad01450038dba) | [8037c1f9b](https://github.com/JDeun/relational-tool-memory/commit/8037c1f9b64e49d85e6db5856ff99941be6954f1) | [코드](../research/evaluations/rtm_repair_memodaydory_silica.py) · [검사](../tests/test_repair_memodaydory_silica.py) · [결과](../research/results/rtm-dory2-silica-2395b334a/silica.json) |
+| TIN | [2395b334a](https://github.com/JDeun/relational-tool-memory/commit/2395b334a26d1acad64b67cae8bde6ed5b7407d2) | [db29a6661](https://github.com/JDeun/relational-tool-memory/commit/db29a66613f33a69ceb6ca0a1770d2ffe318b2dd) | [bb0592237](https://github.com/JDeun/relational-tool-memory/commit/bb05922373e2a32d29f145dbd4b28cce71d0efd9) | [코드](../research/evaluations/rtm_repair_memodaydory_tin.py) · [검사](../tests/test_repair_memodaydory_tin.py) · [결과](../research/results/rtm-dory2-tin-2395b334a/tin.json) |
+| LEAD | [d2f36cde5](https://github.com/JDeun/relational-tool-memory/commit/d2f36cde58d6f2c9bcb5438fc253deb99c2c5191) | [7c3789654](https://github.com/JDeun/relational-tool-memory/commit/7c3789654828e27a3dc33abbe90d020ecbc7ac7f) | [9b2abf53d](https://github.com/JDeun/relational-tool-memory/commit/9b2abf53d5f5e128816f4e563dd7561c2138359d) | [코드](../research/evaluations/rtm_repair_memodaydory_lead.py) · [검사](../tests/test_repair_memodaydory_lead.py) · [결과](../research/results/rtm-dory2-lead-d2f36cde5/lead.json) |
+| GOLD | [d2f36cde5](https://github.com/JDeun/relational-tool-memory/commit/d2f36cde58d6f2c9bcb5438fc253deb99c2c5191) | [b7c8601a5](https://github.com/JDeun/relational-tool-memory/commit/b7c8601a5508221bf1384ce6c52f7fc25650371a) | [c992bc461](https://github.com/JDeun/relational-tool-memory/commit/c992bc461c3f9443f1cc173da204fd380562282d) | [코드](../research/evaluations/rtm_repair_memodaydory_gold.py) · [검사](../tests/test_repair_memodaydory_gold.py) · [결과](../research/results/rtm-dory2-gold-d2f36cde5/gold.json) |
+| NEON | [d2f36cde5](https://github.com/JDeun/relational-tool-memory/commit/d2f36cde58d6f2c9bcb5438fc253deb99c2c5191) | [c07df770e](https://github.com/JDeun/relational-tool-memory/commit/c07df770e4cba7c621306f543ae01aa93f32ae59) | [95aaa8e1e](https://github.com/JDeun/relational-tool-memory/commit/95aaa8e1eb6ec295d0799da633de46cfd5865c68) | [코드](../research/evaluations/rtm_repair_memodaydory_neon.py) · [검사](../tests/test_repair_memodaydory_neon.py) · [결과](../research/results/rtm-dory2-neon-d2f36cde5/neon.json) |
+| MERCURY | [d2f36cde5](https://github.com/JDeun/relational-tool-memory/commit/d2f36cde58d6f2c9bcb5438fc253deb99c2c5191) | [206acfd96](https://github.com/JDeun/relational-tool-memory/commit/206acfd96047d650882693674d3ed1e51facfdb8) | [dd9198f74](https://github.com/JDeun/relational-tool-memory/commit/dd9198f74c1bb204f09d15a766273b61e117fd7f) | [코드](../research/evaluations/rtm_repair_memodaydory_mercury.py) · [검사](../tests/test_repair_memodaydory_mercury.py) · [결과](../research/results/rtm-dory2-mercury-d2f36cde5/mercury.json) |
+| PLATINUM | [d2f36cde5](https://github.com/JDeun/relational-tool-memory/commit/d2f36cde58d6f2c9bcb5438fc253deb99c2c5191) | [825c8c264](https://github.com/JDeun/relational-tool-memory/commit/825c8c2645ce177cd07d78e2c1176718589b166b) | [a7dbb6ccb](https://github.com/JDeun/relational-tool-memory/commit/a7dbb6ccb3edf26f5e11b470cb9889e49fc9eac0) | [코드](../research/evaluations/rtm_repair_memodaydory_platinum.py) · [검사](../tests/test_repair_memodaydory_platinum.py) · [결과](../research/results/rtm-dory2-platinum-d2f36cde5/platinum.json) |
+| XENON | [d2f36cde5](https://github.com/JDeun/relational-tool-memory/commit/d2f36cde58d6f2c9bcb5438fc253deb99c2c5191) | [9a8507465](https://github.com/JDeun/relational-tool-memory/commit/9a8507465afa3bce219813b68e612c1fe4f38cfd) | [2ee811e82](https://github.com/JDeun/relational-tool-memory/commit/2ee811e821876eee292eb40af3abb5e898c70940) | [코드](../research/evaluations/rtm_repair_memodaydory_xenon.py) · [검사](../tests/test_repair_memodaydory_xenon.py) · [결과](../research/results/rtm-dory2-xenon-d2f36cde5/xenon.json) |
+| CARBON | [fd6b8fc4a](https://github.com/JDeun/relational-tool-memory/commit/fd6b8fc4ad5080915c85a42b2ab20866d9ed533c) | [ca68dac69](https://github.com/JDeun/relational-tool-memory/commit/ca68dac695531c8111737b64a634b2cbc8c6288b) | [3489f148d](https://github.com/JDeun/relational-tool-memory/commit/3489f148df5f148b3516f7b7a284add0a292efae) | [코드](../research/evaluations/rtm_repair_memodaydory_carbon.py) · [검사](../tests/test_repair_memodaydory_carbon.py) · [결과](../research/results/rtm-dory2-carbon-fd6b8fc4a/carbon.json) |
+| TUNGSTEN | [fd6b8fc4a](https://github.com/JDeun/relational-tool-memory/commit/fd6b8fc4ad5080915c85a42b2ab20866d9ed533c) | [9d1086e4c](https://github.com/JDeun/relational-tool-memory/commit/9d1086e4c9c27d03fdb7f94c40bb9bf5a78001fe) | [b0a5ea810](https://github.com/JDeun/relational-tool-memory/commit/b0a5ea810f105e2e87d4f706136897ee1c6baf83) | [코드](../research/evaluations/rtm_repair_memodaydory_tungsten.py) · [검사](../tests/test_repair_memodaydory_tungsten.py) · [결과](../research/results/rtm-dory2-tungsten-fd6b8fc4a/tungsten.json) |
+| KRYPTON | [fd6b8fc4a](https://github.com/JDeun/relational-tool-memory/commit/fd6b8fc4ad5080915c85a42b2ab20866d9ed533c) | [474cab415](https://github.com/JDeun/relational-tool-memory/commit/474cab415871761746b2f5c4ad653041c564bf3d) | [0e0a1ae85](https://github.com/JDeun/relational-tool-memory/commit/0e0a1ae85cc19d7736e3993c2f76c3f53705a713) | [코드](../research/evaluations/rtm_repair_memodaydory_krypton.py) · [검사](../tests/test_repair_memodaydory_krypton.py) · [결과](../research/results/rtm-dory2-krypton-fd6b8fc4a/krypton.json) |
+| GYPSUM | [fd6b8fc4a](https://github.com/JDeun/relational-tool-memory/commit/fd6b8fc4ad5080915c85a42b2ab20866d9ed533c) | [aecf0f425](https://github.com/JDeun/relational-tool-memory/commit/aecf0f42530421eda476206bf18ec77cbbd963a7) | [09b23a6fa](https://github.com/JDeun/relational-tool-memory/commit/09b23a6fa37af1c583b7c94e76269325f2b38ac3) | [코드](../research/evaluations/rtm_repair_memodaydory_gypsum.py) · [검사](../tests/test_repair_memodaydory_gypsum.py) · [결과](../research/results/rtm-dory2-gypsum-fd6b8fc4a/gypsum.json) |
+| FELDSPAR | [fd6b8fc4a](https://github.com/JDeun/relational-tool-memory/commit/fd6b8fc4ad5080915c85a42b2ab20866d9ed533c) | [b90f3665e](https://github.com/JDeun/relational-tool-memory/commit/b90f3665ec9425c7c0b95cb23ccd3e1bd92253d6) | [910d97824](https://github.com/JDeun/relational-tool-memory/commit/910d978241f27fc905c33b0af21352543da2e4b2) | [코드](../research/evaluations/rtm_repair_memodaydory_feldspar.py) · [검사](../tests/test_repair_memodaydory_feldspar.py) · [결과](../research/results/rtm-dory2-feldspar-fd6b8fc4a/feldspar.json) |
+
+<details>
+<summary>합성 학습과 유한 분포의 검산 재현</summary>
+
+Python 3.13.13, PyTorch 2.15.0 환경에서 각 구현을 고정한 뒤 그 커밋의 아카이브로 계산했다. 개별 결과를 재현하고 최종 결과 커밋에서 15개를 함께 다시 실행해 파일이 일치하는지 검사했다. 단위 검사 87건을 통과했다. 아래 명령은 저장소 루트에서 실행한다. 소프트웨어와 수치 연산 환경이 다르면 바이트 재현이 달라질 수 있다.
+
+```bash
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+dy=research/evaluations/rtm_repair_memodaydory
+python3 -m unittest test_repair_memodaydory_{zinc,iron,silica,tin,lead,gold,neon,mercury,platinum,xenon,carbon,tungsten,krypton,gypsum,feldspar}
+python3 -S "${dy}_zinc.py" > "$work/zinc.json"
+cmp "$work/zinc.json" research/results/rtm-dory2-zinc-2395b334a/zinc.json
+python3 -S "${dy}_iron.py" > "$work/iron.json"
+cmp "$work/iron.json" research/results/rtm-dory2-iron-2395b334a/iron.json
+python3 -S "${dy}_silica.py" > "$work/silica.json"
+cmp "$work/silica.json" research/results/rtm-dory2-silica-2395b334a/silica.json
+python3 -S "${dy}_tin.py" > "$work/tin.json"
+cmp "$work/tin.json" research/results/rtm-dory2-tin-2395b334a/tin.json
+python3 "${dy}_lead.py" > "$work/lead.json"
+cmp "$work/lead.json" research/results/rtm-dory2-lead-d2f36cde5/lead.json
+python3 "${dy}_gold.py" research/results/rtm-dory2-lead-d2f36cde5/lead.json > "$work/gold.json"
+cmp "$work/gold.json" research/results/rtm-dory2-gold-d2f36cde5/gold.json
+python3 "${dy}_neon.py" research/results/rtm-dory2-lead-d2f36cde5/lead.json > "$work/neon.json"
+cmp "$work/neon.json" research/results/rtm-dory2-neon-d2f36cde5/neon.json
+python3 "${dy}_mercury.py" research/results/rtm-dory2-lead-d2f36cde5/lead.json > "$work/mercury.json"
+cmp "$work/mercury.json" research/results/rtm-dory2-mercury-d2f36cde5/mercury.json
+python3 "${dy}_platinum.py" research/results/rtm-dory2-gold-d2f36cde5/gold.json > "$work/platinum.json"
+cmp "$work/platinum.json" research/results/rtm-dory2-platinum-d2f36cde5/platinum.json
+python3 "${dy}_xenon.py" research/results/rtm-dory2-gold-d2f36cde5/gold.json > "$work/xenon.json"
+cmp "$work/xenon.json" research/results/rtm-dory2-xenon-d2f36cde5/xenon.json
+python3 -S "${dy}_carbon.py" > "$work/carbon.json"
+cmp "$work/carbon.json" research/results/rtm-dory2-carbon-fd6b8fc4a/carbon.json
+python3 -S "${dy}_tungsten.py" > "$work/tungsten.json"
+cmp "$work/tungsten.json" research/results/rtm-dory2-tungsten-fd6b8fc4a/tungsten.json
+python3 "${dy}_krypton.py" > "$work/krypton.json"
+cmp "$work/krypton.json" research/results/rtm-dory2-krypton-fd6b8fc4a/krypton.json
+python3 "${dy}_gypsum.py" research/results/rtm-dory2-krypton-fd6b8fc4a/krypton.json > "$work/gypsum.json"
+cmp "$work/gypsum.json" research/results/rtm-dory2-gypsum-fd6b8fc4a/gypsum.json
+python3 "${dy}_feldspar.py" research/results/rtm-dory2-gypsum-fd6b8fc4a/gypsum.json > "$work/feldspar.json"
+cmp "$work/feldspar.json" research/results/rtm-dory2-feldspar-fd6b8fc4a/feldspar.json
+```
+
+</details>
+
+**현재 답의 가치에 따른 선택과 별도 경험을 이용한 신뢰도 보정은 각각 등록한 주 조건에서 효과가 있었다.** 내부 쓰기 세 위치는 정확히 전개한 직접식과 동점으로 미채택이다. 직접식에도 같은 계획과 조건부 생략을 허용했다. 합성에서 확인 요청이 줄었다고 해서 실제 시간이 짧거나 두 피크 RSS가 작다는 의미는 없다.
+
+**실행 범위는 맥 공개 합성에 한정했다.** 12월 27일 00시 28분 KST에 GB10의 연구 잠금 두 개가 비어 있었고 GPU 계산 목록과 [TANDEM](#tandem-실행-대기) 디렉터리에 해당 실행은 없었다. 이전 두 번의 자동 승인 검토가 시간 내에 끝나지 않은 시작 단계는 재시도하지 않았다. 새 승인이 있기 전에는 보류한다. 외부 작업을 변경하거나 기기 원본을 반출하지 않았다. 기존 기기 원본의 공개 보존과 외부 재현 한계가 남는다. 실제 4B의 최근 [GUDGEON](#원문에서-두-위치를-바꾸고-계측을-선택한-실제-dory-결과)은 정확도 단계에서 기각한 그대로다.
+
+**다음 실험에서는 관계의 강도를 언제 알 수 있는지 검증한다.** 이번에는 선택기가 방향을 모르더라도 관계의 강도를 표에서 미리 받을 수 있었다. 다음에는 질문이 들어올 때 이력과 새 관측이 만나야 비로소 강도와 방향을 계산할 수 있게 한다. 첫 판독은 강도와 추가 확인 여부만 정하고, 필요할 때만 뒤의 판독이 다른 맥락의 상태에서 방향을 복원하도록 한다. 질문마다 먼저 방향까지 계산하는 비용을 줄이는지, 표나 저차원 직접 계산으로 대체 가능한지를 같은 예산에서 검증한다. 정정과 출처 중복이 있을 때도 선택과 읽기의 이득을 따로 판정한다.
