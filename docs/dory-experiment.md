@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [현재 답과 다음 계산의 분리](#현재-답만-바꾸고-다음-계산을-보존할-수-있을까) | 작은 Dory의 세 위치에서 고정 후속 입력을 보존했다. 직접식과 동점이었다. 선택 근거가 뒤집힐 때 통제 사건으로 확인하는 비용을 별도로 계산했다. |
 | [반복 표시와 다음 토큰](#반복해서-들은-근거를-믿을-때와-한-번만-읽을-때) | 복사된 표시를 독립으로 믿을 때의 손해를 구했다. 0·2번 쓰기는 직접 전개와 동점이었다. 보호한 첫 토큰의 효과가 다음 토큰으로 넘어가는 경로와 복원 조건을 확인했다. |
 | [재검사 결과를 신뢰할 조건](#같은-사건을-다시-확인할-때와-다른-사건이-돌아올-때) | 합성 이력에서 확인이 같은 사건을 가리킬 때와 새 사건을 가리킬 때의 손익을 구했다. 장치를 보정하면 손실이 줄지만 직접 전개와 동점이었다. |
 | [기억을 고치고 다음 시점을 예측하기](#기억을-고치고-다음-시점을-예측하기) | 3비트에 담을 관계를 발견해 필요한 헤드만 수정했다. 현재와 다음 시점에 서로 다른 기록이 필요한 이유와 원본을 다시 읽는 비용을 확인했다. 직접 전개와 동점이었다. |
@@ -23247,3 +23248,195 @@ COPPER에서 표면 단서가 뒤집히면 학습한 선택기가 실패했다. 
 - ARGON은 BRONZE와 독립적으로 가능한 통제 계획을 모두 열거한다. 미래 세 단서의 최적 선택까지 정확 합산해 비용과 오선택이 동시에 열등하지 않은 점 및 네 단가의 하한을 확인한다. 계획은 요청 결과에 따라 다음 행동을 다르게 하는 깊이 3 이하의 이진 트리다. 동률인 계획은 같은 손실로 인정한다.
 
 두 검산의 최솟값이 같고 한 단가 이상에서 보통만 쓸 때보다 두 요청을 함께 허용한 손실이 작아야 새 사건의 추가 가치를 인정한다. 직접 계산에도 같은 정책을 허용하며 이를 RTM 단독의 향상으로 보지 않는다.
+
+## 현재 답만 바꾸고 다음 계산을 보존할 수 있을까
+
+**같은 토큰이 이어질 때는 가능했다.** 맥에서 새로 만든 폭 8의 무작위 Dory에서는 0·2·4번 어디서 읽어도 현재 은닉값을 바꾸면서 다음 계산을 원래대로 유지했다. 모델이 자기 출력으로 다음 토큰을 정하면 입력 자체가 달라져 같은 보장이 사라졌다. 학습된 관계를 판독에 더하는 직접식은 세 위치에서 모두 같은 판정을 냈다.
+
+실제 Dory2.0 4B에서 마지막으로 마친 [GUDGEON](#원문에서-두-위치를-바꾸고-계측을-선택한-실제-dory-결과)은 정확도 단계에서 탈락했다. 이 절의 숫자는 공개 합성과 수학 검산에 한정한다. [원래 가설](concept-freeze-v0.3.md)에 필요한 정정 가능성, 보존, 선택적 신뢰를 따로 검사했다. 이 세 기능이 결합된 4B 모델의 우위를 입증한 결과로 해석할 수 없다.
+
+### 판독과 상태를 분리했을 때의 차이
+
+[사전 등록](#사전-등록--판독과-저장을-분리하는-위치)에 따라 각 위치에서 시드 3개 × 이력·장치 80조합을 계산했다. 각 위치의 240행은 같은 조합에 대한 반복이다. 0·2·4는 이 작은 모형의 층 번호다. 판정 기준은 행별 최대 절대 차이 1e−10이다.
+
+| 위치 | 현재 변경 행 | 직접식과 최대 차이 | 후속 세 토큰 차이 행 | 실패한 대조 | 대조 차이 행 |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 240 | 1.94e-15 | 0·0·0 | 2번 잔차만 전달 | 240 |
+| 2 | 240 | 7.77e-16 | 0·0·0 | 4번 잔차만 전달 | 240 |
+| 4 | 240 | 2.22e-16 | 0·0·0 | 변경 행렬 저장 후 다음 토큰 | 240 |
+
+헤드의 현재 상태를 S, 질의를 q, 학습하거나 지정한 판독 변화량을 d라고 하자. **원래 S를 다음 시점에 저장한다.** 현재 판독에서만 임시 행렬 S′를 사용한다. 질의는 정규화에 작은 상수가 들어가 길이가 정확히 1은 아니다. 영벡터에는 이 식을 적용할 수 없다.
+
+$$
+S' = S + \frac{\sqrt{3}\,q d^\top}{q^\top q},
+\qquad
+\frac{(S')^\top q}{\sqrt{3}}
+= \frac{S^\top q}{\sqrt{3}} + d .
+$$
+
+그래서 직접 계산은 임시 행렬을 만들 필요가 없다. 오른쪽 항을 정규화 전에 더하면 된다. 같은 d를 받는 한 작은 반올림 차이를 제외하면 이 방식으로 직접 계산보다 높은 정확도를 내기 어렵다.
+
+- **4번**에서는 저장할 계산이 모두 끝난 뒤 한 번만 읽으면 된다. 임시 행렬까지 영구 저장하는 대조에서는 240행 모두 바로 다음 은닉값이 달라졌다.
+- **2번**에서는 원래 입력으로 4번의 새 상태를 만든다. 바뀐 입력은 따로 3번을 거친다. 4번에서 질의에 갱신을 역순으로 적용해 이전 상태에서 읽을 값만 계산한다. 바뀐 입력용 새 행렬은 남기지 않는다.
+- **0번**에서는 이 절차를 2번과 4번에 모두 적용한다. 변화량을 잔차로만 통과시키면 2번의 게이트와 질의 변화를 잃는다. 2번에서 시작해 4번을 그대로 두는 경우도 같은 문제가 있었다.
+
+| 80행 중 20행 선택 | 입력 투영 | 상태 갱신 | 역순 판독 | 출력 투영 | MLP | 저장 원소 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 일반 | 240 | 240 | 0 | 240 | 160 | 40320 |
+| 선택 행 전체 재계산 | 300 | 300 | 0 | 300 | 200 | 40320 |
+| 0번 분리 | 280 | 240 | 40 | 280 | 200 | 40320 |
+| 2번 분리 | 260 | 240 | 20 | 260 | 180 | 40320 |
+| 4번 분리 | 240 | 240 | 0 | 240 | 160 | 40320 |
+
+표는 GRANITE가 실제로 센 층별 처리 행 수다. 입력 투영 한 행에 여러 행렬 연산이 포함된다. 전체 재계산은 선택한 20행만 일반 경로를 한 번 더 통과시켜 비교했다. 저장 원소에는 세 층의 상태와 합성곱 이력을 센다. 행당 3 × (24 + 144)개다. 임시 쓰기는 20행에 480개 원소를 가진 별도 행렬을 만들었고 직접 덧셈은 이를 생략했다. 미선택에서는 추가 판독을 호출하지 않았다. 선택기 비용, 인덱싱, 중간 텐서와 메모리 할당이 있어 이 수치로 속도나 RSS를 판정하지 않는다.
+
+
+### 관계를 학습한 뒤의 판정과 정정
+
+[학습과 평가 조건](#사전-등록--어떤-토큰에서-경험을-읽어야-하는가)을 고정했다. COBALT는 각 시드와 장치에서 새로 발생시킨 65,536개 이력에서 보조 관측의 일치율을 학습했다. 세 위치는 같은 초기화와 예산으로 따로 학습했다. 정확히 축약한 식으로 학습하고 평가 때 임시 행렬을 실제로 만들었다. NICKEL의 계산은 이력으로 장치의 상태를 추정하고, 필요하면 표시를 사거나 재검사한 다음, 도구가 실제로 성공할지를 맞히는 과정이다. 세 학습 시드에 대한 이론 분포의 기댓값을 평균했다. 백분율의 자릿수는 수치 비교를 위한 것이며 실제 모델의 추정 정밀도를 뜻하지 않는다.
+
+| 경로 | 현재 적중 % | 순가치 차이 μ | 원인 % | 표시 수 | 다음 적중 % | 순가치 차이 μ | 원인 % | 표시 수 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0번 | 52.06016 | -1.606 | 63.141 | 0.613 | 52.02944 | -0.877 | 52.597 | 0.000 |
+| 2번 | 52.06145 | -0.509 | 63.486 | 0.294 | 52.03196 | -0.953 | 52.386 | 0.000 |
+| 4번 | 52.06218 | -0.055 | 63.543 | 0.250 | 52.02972 | -0.818 | 52.654 | 0.034 |
+| 선형 | 52.06238 | 0.000 | 63.543 | 0.250 | 52.03165 | 0.000 | 53.746 | 0.001 |
+| 비선형 | 52.06232 | -0.103 | 63.539 | 0.250 | 52.03365 | 0.968 | 54.191 | 0.011 |
+| 출력 보정 | 52.06236 | -0.052 | 63.543 | 0.247 | 52.03309 | 0.682 | 53.853 | 0.051 |
+| 앞단 행렬 | 52.06251 | -0.070 | 63.544 | 0.250 | 52.03040 | -0.169 | 53.105 | 0.000 |
+
+현재와 다음은 확인 비용을 각각 256회와 1,024회에 나눈다. 원인은 두 환경 중 어느 쪽인지 맞힌 비율이다. 순가치 차이는 각 시점에서 해당 방식의 순가치에서 선형 직접 계산의 값을 뺀 수치다. 1μ는 순가치의 백만분의 일이다. 표시는 보통 요청이 독립 응답인지 첫 응답의 복사인지 모를 때 장치 종류에 관해 묻는 평균 횟수다.
+
+| 위치 | 시점 | 제거 대비 | 반전 대비 | 직접식 대비 | 추가 조건 선형 대비 | 독립에서 가정 차이 | 복사에서 가정 차이 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0번 | 현재 | 355.423 | 982.992 | 0.000 | -1.534 | -0.289 | 1.006 |
+| 0번 | 다음 | 60.006 | 81.008 | 0.000 | -0.880 | 0.145 | 0.308 |
+| 2번 | 현재 | 400.539 | 942.870 | 0.000 | -0.616 | -0.290 | 1.750 |
+| 2번 | 다음 | 46.240 | 120.219 | 0.000 | -0.957 | 0.041 | 0.063 |
+| 4번 | 현재 | 359.876 | 977.277 | 0.000 | -0.059 | -0.364 | 2.195 |
+| 4번 | 다음 | 22.177 | 114.166 | 0.000 | -0.870 | 0.000 | 0.000 |
+
+두 번째 표의 단위도 μ다. 앞의 세 열은 각 위치의 결과에서 해당 대조를 뺀 값이다. 주 조건은 표시 오류 1/4, 누락 0, 상대 가격 1/32이고 추가 조건은 1/16, 1/4, 1/8이다. 마지막 두 열은 실제 장치별로 두 종류를 모두 고려한 계획에서 독립만 가정한 계획을 뺀 차이다.
+
+**학습한 관계를 제거하거나 반전하면 순가치가 떨어졌다. 같은 학습값을 직접 계산해도 내부 쓰기와 동일한 결과가 나왔다.** 세 시드, 세 위치에서 모든 평가 지표가 직접식과 일치했다. 주 조건에서 4번은 현재 순가치가 선형보다 0.055μ 낮았고, 다음 시점의 순가치는 비선형이 세 위치보다 높았다. 복사 가능성을 반영하면 복사 장치의 현재 예측에 유리했고 독립 장치에서는 손해였다.
+
+| 위치 | 임시 행렬 | 은닉값 | 점수 | 현재 이진 | 다음 이진 | 둘 중 하나 이상 | 첫 토큰 분기 | 후속 상태 차이 | 고정 시 은닉 차이 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 192 | 192 | 192 | 44 | 52 | 84 | 231 | 231·231·231 | 0·0·0 |
+| 2 | 192 | 192 | 192 | 32 | 24 | 56 | 180 | 180·180·180 | 0·0·0 |
+| 4 | 192 | 192 | 192 | 50 | 44 | 82 | 162 | 162·162·162 | 0·0·0 |
+
+위 표의 왼쪽은 SILVER의 **위치별 192개 정정 행**이다. 두 일반 토큰을 거친 동일한 상태에서 정정 전후의 기록을 각각 읽었다. 지연 중 기록의 자동 갱신이나 잠복한 파급 효과는 이 검사에서 다루지 않았다. 임시 행렬과 점수는 매번 바뀌었다. 두 이진 판정 중 하나라도 바뀐 행은 56~84개다. 철회·재적용에서는 각각 이전 값과 정정한 값으로 돌아왔다. 수정 대상이 아닌 48행, 저장한 상태와 그다음 토큰도 보존됐다. 답이 달라진 횟수로 정답 수의 증가를 판단하지 않는다.
+
+오른쪽 세 열은 GRAPHITE의 **위치별 240개 조합**이다. 같은 입력에서 4번 판독을 바꾼 뒤 임베딩 내적으로 다음 어휘를 고르면 162개 조합에서 첫 선택이 달라졌다. 후속 세 토큰에서 저장 상태에도 차이가 생겼다. 무개입 경로가 고른 어휘를 두 경로에 똑같이 주면 차이가 사라졌다. 임시 행렬과 직접식은 자유롭게 고른 토큰까지 같았다. 이 검사는 작은 모형의 되먹임을 보여 주며 실제 자연어 응답의 품질을 측정하지 않는다.
+
+### 학습한 단서를 믿을 때와 새로 확인할 때
+
+COPPER에서는 어떤 질문에 관계 읽기가 필요한지를 합성 비트로 정의했다. 두 단서는 각각 1/8, 1/4 확률로 틀린다. 훈련할 때 가장 믿음직한 표면 단서는 1/32 확률로 틀린다. 세 단서를 함께 학습한 선택기는 표면 단서를 그대로 따랐다. **전체 개입률이 50%로 같아도 선택 오류는 3.125%에서 96.875%까지 늘었다.**
+
+| 선택 규칙 | 표면 반전 | 잘못 개입 % | 놓침 % | 선택 % | 오선택 % | 0번 이탈 % | 2번 이탈 % | 4번 이탈 % |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 모든 단서 | 1/32 | 3.125 | 3.125 | 50.000 | 3.125 | 2.148 | 1.523 | 2.096 |
+| 모든 단서 | 1/2 | 50.000 | 50.000 | 50.000 | 50.000 | 34.375 | 24.375 | 33.542 |
+| 모든 단서 | 31/32 | 96.875 | 96.875 | 50.000 | 96.875 | 66.602 | 47.227 | 64.987 |
+| 앞의 두 단서 | 전부 | 12.500 | 12.500 | 50.000 | 12.500 | 8.594 | 6.094 | 8.385 |
+| 항상 읽기 | 전부 | 100.000 | 0.000 | 100.000 | 50.000 | 34.375 | 24.375 | 33.542 |
+| 항상 무시 | 전부 | 0.000 | 100.000 | 0.000 | 50.000 | 34.375 | 24.375 | 33.542 |
+
+잘못 개입은 불필요한 경우 중 개입한 비율, 놓침은 필요한 경우 중 건너뛴 비율이다. 이탈은 읽어야 할 때만 읽는 이상적 선택과 비교해 두 이진 판정 중 하나 이상이 다른 비율이다. 실제 답의 정오와 구별한다. 앞의 두 단서만 쓰면 세 조건에서 모두 12.5%를 잘못 골랐다. 단서가 바뀔 때도 무엇이 안정적인지 안다는 가정이 필요하다.
+
+[별도의 확률 모형](#사전-등록--표면-단서가-뒤집혔는지-알아내는-비용)에서는 첫 두 단서가 함께 뒤집혔을 가능성도 열어 두었다. 읽기 필요 여부가 반반이면 환경과 필요 여부를 동시에 뒤집어도 세 관측의 분포가 같다. 관측만으로는 어느 쪽이 뒤집혔는지 알 수 없다. CHALK에서 256개 규칙을 모두 열거해 이를 확인했다.
+
+| 주어진 정보 | 최소 오선택 | 백분율 |
+| --- | --- | --- |
+| 자연 관측만, 평균 | 1/2 | 50.0000 |
+| 자연 관측만, 최악 | 1/2 | 50.0000 |
+| 환경을 알고 있음 | 1/32 | 3.1250 |
+| 통제 한 번 | 19/128 | 14.8438 |
+| 독립 통제 세 번 | 293/4096 | 7.1533 |
+
+읽기가 필요한 별도 사건을 만들어 첫 단서의 방향을 확인하면 두 설명을 구별할 수 있다. BRONZE는 보통 요청을 복사하는 장치까지 고려해 어느 때 더 비싼 새 사건을 만들지 계산했다. 새 사건의 단가는 보통 요청의 세 배다. 표의 횟수와 오선택률은 두 요청을 모두 허용한 계획의 값이다. 네 계획의 손실은 오선택 확률에 요청 비용을 더하고 100을 곱했다. 오른쪽 열은 ARGON이 723개 계획을 독립 열거해 얻은 원래 단위의 최소 손실이다.
+
+| 단가 | 보통 횟수 | 새 사건 횟수 | 오선택 % | 둘 다 허용 | 보통만 | 새 사건만 | 독립 가정 | 열거 하한 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1/256 | 1 | 39/32 | 7.1533 | 8.9722 | 11.8225 | 9.7534 | 11.8225 | 735/8192 |
+| 1/64 | 135/64 | 0 | 10.9985 | 14.2944 | 14.2944 | 17.5537 | 14.2944 | 1171/8192 |
+| 1/32 | 135/64 | 0 | 10.9985 | 17.5903 | 17.5903 | 24.2188 | 17.5903 | 1441/8192 |
+| 1/8 | 1 | 0 | 14.8438 | 27.3438 | 27.3438 | 50.0000 | 27.3438 | 35/128 |
+
+단가 1/256에서는 보통 요청 한 번 뒤에 새 사건 하나를 만들고, 두 응답이 다를 때만 새 사건을 한 번 더 만드는 계획이 최적이었다. 오선택이 보통 요청만 쓸 때의 10.9985%에서 7.1533%로 줄었다. 1/64와 1/32에서는 보통 요청으로만 확인하고, 1/8에서는 첫 응답 뒤 멈췄다. 네 가격의 최소 손실이 두 계산에서 분수로 일치했다.
+
+| 비용 단위 | 오선택 | 직전 점 대비 오류 감소 ÷ 단위 증가 |
+| --- | --- | --- |
+| 0 | 1/2 | — |
+| 1 | 19/128 | 45/128 |
+| 199/128 | 2117/16384 | 315/9088 |
+| 135/64 | 901/8192 | 315/9088 |
+| 433/128 | 1487/16384 | 315/20864 |
+| 149/32 | 293/4096 | 315/20864 |
+
+위 여섯 점은 오류와 비용 중 하나를 줄이려면 다른 하나를 늘려야 하는 조합이다. 마지막 열은 추가 확인이 이득인 단가의 경계다. 예를 들어 315/20864보다 낮은 양의 단가에서는 새 사건까지 활용하는 것이 유리하다. 같은 값을 갖는 경계에서는 여러 계획이 동률이다. 이 결과는 주어진 오류율과 복사 규칙에서의 최적 **확인 정책**이다. 내부 쓰기와 직접 계산 모두 사용할 수 있고 위의 학습된 선택기에 적용한 결과는 아직 없다.
+
+
+### 재현과 다음 실험 · 질문 선택과 독립 확인
+
+| 실험 | 등록 | 구현 | 결과 | 파일 |
+|---|---|---|---|---|
+| OBSIDIAN | [69908dd66](https://github.com/JDeun/relational-tool-memory/commit/69908dd6699e89662804e8133e2a9c6ca119d391) | [927ced7d0](https://github.com/JDeun/relational-tool-memory/commit/927ced7d0f936345717c4e1a6c20f0c3c2585e9a) | [bfdc0368f](https://github.com/JDeun/relational-tool-memory/commit/bfdc0368f2cdcde3292ea7cc462f34d743e4c3eb) | [코드](../research/evaluations/rtm_repair_memodaydory_obsidian.py) · [검사](../tests/test_repair_memodaydory_obsidian.py) · [결과](../research/results/rtm-dory2-obsidian-69908dd66/obsidian.json) |
+| IVORY | [69908dd66](https://github.com/JDeun/relational-tool-memory/commit/69908dd6699e89662804e8133e2a9c6ca119d391) | [4d77e2bd8](https://github.com/JDeun/relational-tool-memory/commit/4d77e2bd8f8f990bdf910d220726134123b2a088) | [e7cb57a06](https://github.com/JDeun/relational-tool-memory/commit/e7cb57a066420d84fc795feeacf115d69838ea42) | [코드](../research/evaluations/rtm_repair_memodaydory_ivory.py) · [검사](../tests/test_repair_memodaydory_ivory.py) · [결과](../research/results/rtm-dory2-ivory-69908dd66/ivory.json) |
+| PERIDOT | [69908dd66](https://github.com/JDeun/relational-tool-memory/commit/69908dd6699e89662804e8133e2a9c6ca119d391) | [9d90d41ac](https://github.com/JDeun/relational-tool-memory/commit/9d90d41aca30bf85220ab9e02c6c943f861cca8d) | [a937d9a9a](https://github.com/JDeun/relational-tool-memory/commit/a937d9a9ac534f5ef0d0b7af122f0c9e2526e33b) | [코드](../research/evaluations/rtm_repair_memodaydory_peridot.py) · [검사](../tests/test_repair_memodaydory_peridot.py) · [결과](../research/results/rtm-dory2-peridot-69908dd66/peridot.json) |
+| GRANITE | [69908dd66](https://github.com/JDeun/relational-tool-memory/commit/69908dd6699e89662804e8133e2a9c6ca119d391) | [0c4de6309](https://github.com/JDeun/relational-tool-memory/commit/0c4de63091c390237354f3db3f402b65046a0420) | [5832aa6ca](https://github.com/JDeun/relational-tool-memory/commit/5832aa6caeade0aff5cc0195edf8d875e3b3ead4) | [코드](../research/evaluations/rtm_repair_memodaydory_granite.py) · [검사](../tests/test_repair_memodaydory_granite.py) · [결과](../research/results/rtm-dory2-granite-69908dd66/granite.json) |
+| COBALT | [ad4e60e04](https://github.com/JDeun/relational-tool-memory/commit/ad4e60e044242eaea77e9a40efdbe37e2920c6c2) | [cc5c3ca5b](https://github.com/JDeun/relational-tool-memory/commit/cc5c3ca5be7d486f6c8f0228d92db57c8561c726) | [9dd8ae876](https://github.com/JDeun/relational-tool-memory/commit/9dd8ae876094afcdb7ac81aa84722cf6d61b43a6) | [코드](../research/evaluations/rtm_repair_memodaydory_cobalt.py) · [검사](../tests/test_repair_memodaydory_cobalt.py) · [결과](../research/results/rtm-dory2-cobalt-ad4e60e04/cobalt.json) |
+| NICKEL | [ad4e60e04](https://github.com/JDeun/relational-tool-memory/commit/ad4e60e044242eaea77e9a40efdbe37e2920c6c2) | [e22addd51](https://github.com/JDeun/relational-tool-memory/commit/e22addd51ba862c0cd3706263771fc7304eca4a0) | [76761c14e](https://github.com/JDeun/relational-tool-memory/commit/76761c14e1e261ac01fa214487f8056b03c2f7b7) | [코드](../research/evaluations/rtm_repair_memodaydory_nickel.py) · [검사](../tests/test_repair_memodaydory_nickel.py) · [결과](../research/results/rtm-dory2-nickel-ad4e60e04/nickel.json) |
+| COPPER | [ad4e60e04](https://github.com/JDeun/relational-tool-memory/commit/ad4e60e044242eaea77e9a40efdbe37e2920c6c2) | [948e15be0](https://github.com/JDeun/relational-tool-memory/commit/948e15be0fa907138668af6c6341a5ff71ac43f2) | [97318131f](https://github.com/JDeun/relational-tool-memory/commit/97318131fa85c2149cae05bb0a743ab0e2bbce9a) | [코드](../research/evaluations/rtm_repair_memodaydory_copper.py) · [검사](../tests/test_repair_memodaydory_copper.py) · [결과](../research/results/rtm-dory2-copper-ad4e60e04/copper.json) |
+| SILVER | [ad4e60e04](https://github.com/JDeun/relational-tool-memory/commit/ad4e60e044242eaea77e9a40efdbe37e2920c6c2) | [38774894e](https://github.com/JDeun/relational-tool-memory/commit/38774894e4ee659c48fd6df55aa4e28757ce4550) | [a89f3773c](https://github.com/JDeun/relational-tool-memory/commit/a89f3773cf5427521c1b28c18e5024d614b6d92a) | [코드](../research/evaluations/rtm_repair_memodaydory_silver.py) · [검사](../tests/test_repair_memodaydory_silver.py) · [결과](../research/results/rtm-dory2-silver-ad4e60e04/silver.json) |
+| GRAPHITE | [ad4e60e04](https://github.com/JDeun/relational-tool-memory/commit/ad4e60e044242eaea77e9a40efdbe37e2920c6c2) | [6b167578e](https://github.com/JDeun/relational-tool-memory/commit/6b167578eea4ca798274bc44ece5c36e676c71d9) | [4a2dbebea](https://github.com/JDeun/relational-tool-memory/commit/4a2dbebeafbb5f33bc4e0f4eaba757c0e717b7d7) | [코드](../research/evaluations/rtm_repair_memodaydory_graphite.py) · [검사](../tests/test_repair_memodaydory_graphite.py) · [결과](../research/results/rtm-dory2-graphite-ad4e60e04/graphite.json) |
+| CHALK | [41fa5a429](https://github.com/JDeun/relational-tool-memory/commit/41fa5a429eb171201451ab758402b8693f81c4ed) | [67ed2bd47](https://github.com/JDeun/relational-tool-memory/commit/67ed2bd4781b6bb4fbbb9d5f2e9a5e6166077faa) | [f35904ff9](https://github.com/JDeun/relational-tool-memory/commit/f35904ff99e5d2638eba21b8f775a36a5169c404) | [코드](../research/evaluations/rtm_repair_memodaydory_chalk.py) · [검사](../tests/test_repair_memodaydory_chalk.py) · [결과](../research/results/rtm-dory2-chalk-41fa5a429/chalk.json) |
+| BRONZE | [41fa5a429](https://github.com/JDeun/relational-tool-memory/commit/41fa5a429eb171201451ab758402b8693f81c4ed) | [6ab7590d3](https://github.com/JDeun/relational-tool-memory/commit/6ab7590d30a6741d8317d9c90856d488f3802950) | [749c60f56](https://github.com/JDeun/relational-tool-memory/commit/749c60f569db356c221902c29b53bbedfd8ea89c) | [코드](../research/evaluations/rtm_repair_memodaydory_bronze.py) · [검사](../tests/test_repair_memodaydory_bronze.py) · [결과](../research/results/rtm-dory2-bronze-41fa5a429/bronze.json) |
+| ARGON | [41fa5a429](https://github.com/JDeun/relational-tool-memory/commit/41fa5a429eb171201451ab758402b8693f81c4ed) | [80a40ff21](https://github.com/JDeun/relational-tool-memory/commit/80a40ff21c216cc3b0937f54362e892c8c3b6bb0) | [177d3169b](https://github.com/JDeun/relational-tool-memory/commit/177d3169be6d5ab1c83e161c773051d862b3fa33) | [코드](../research/evaluations/rtm_repair_memodaydory_argon.py) · [검사](../tests/test_repair_memodaydory_argon.py) · [결과](../research/results/rtm-dory2-argon-41fa5a429/argon.json) |
+
+<details>
+<summary>맥 공개 합성 및 분수 검산 재현</summary>
+
+Python 3.13.13과 PyTorch 2.15.0을 사용했다. 저장소 루트에서 실행한다. 구현마다 고정한 커밋의 아카이브에서 결과를 생성했다. 개별 결과 커밋과 마지막 결과 커밋 양쪽에서 재현했으며 12개 파일이 바이트 단위로 일치하고 단위 검사 65건을 통과했다. 환경에 따라 부동소수점 연산의 마지막 자리는 달라질 수 있다.
+
+```bash
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+dy=research/evaluations/rtm_repair_memodaydory
+python3 -m unittest test_repair_memodaydory_{obsidian,ivory,peridot,granite,cobalt,nickel,copper,silver,graphite,chalk,bronze,argon}
+python3 "${dy}_obsidian.py" > "$work/obsidian.json"
+cmp "$work/obsidian.json" research/results/rtm-dory2-obsidian-69908dd66/obsidian.json
+python3 "${dy}_ivory.py" > "$work/ivory.json"
+cmp "$work/ivory.json" research/results/rtm-dory2-ivory-69908dd66/ivory.json
+python3 "${dy}_peridot.py" > "$work/peridot.json"
+cmp "$work/peridot.json" research/results/rtm-dory2-peridot-69908dd66/peridot.json
+python3 "${dy}_granite.py" > "$work/granite.json"
+cmp "$work/granite.json" research/results/rtm-dory2-granite-69908dd66/granite.json
+python3 "${dy}_cobalt.py" > "$work/cobalt.json"
+cmp "$work/cobalt.json" research/results/rtm-dory2-cobalt-ad4e60e04/cobalt.json
+python3 "${dy}_nickel.py" research/results/rtm-dory2-cobalt-ad4e60e04/cobalt.json > "$work/nickel.json"
+cmp "$work/nickel.json" research/results/rtm-dory2-nickel-ad4e60e04/nickel.json
+python3 "${dy}_copper.py" research/results/rtm-dory2-cobalt-ad4e60e04/cobalt.json > "$work/copper.json"
+cmp "$work/copper.json" research/results/rtm-dory2-copper-ad4e60e04/copper.json
+python3 "${dy}_silver.py" research/results/rtm-dory2-cobalt-ad4e60e04/cobalt.json > "$work/silver.json"
+cmp "$work/silver.json" research/results/rtm-dory2-silver-ad4e60e04/silver.json
+python3 "${dy}_graphite.py" research/results/rtm-dory2-cobalt-ad4e60e04/cobalt.json > "$work/graphite.json"
+cmp "$work/graphite.json" research/results/rtm-dory2-graphite-ad4e60e04/graphite.json
+python3 -S "${dy}_chalk.py" > "$work/chalk.json"
+cmp "$work/chalk.json" research/results/rtm-dory2-chalk-41fa5a429/chalk.json
+python3 -S "${dy}_bronze.py" > "$work/bronze.json"
+cmp "$work/bronze.json" research/results/rtm-dory2-bronze-41fa5a429/bronze.json
+python3 -S "${dy}_argon.py" > "$work/argon.json"
+cmp "$work/argon.json" research/results/rtm-dory2-argon-41fa5a429/argon.json
+```
+
+</details>
+
+**판정**은 세 위치 모두 미채택이다. 판독과 저장을 분리하면 고정 입력의 보존 문제를 풀 수 있었다. 같은 정보를 가진 직접식은 이 저장 방식까지 쓸 수 있었고 성능 차이는 없었다. 신뢰도 확인의 효과와 내부 쓰기의 효과를 구별한다. 입력 단축, 처리 속도, 전체 및 추가 피크 RSS의 우위를 주장하지 않는다.
+
+**실행 범위**는 공개 합성 검산이다. 12월 27일 00시 00분 KST에 GB10 두 잠금이 비어 있고 [TANDEM](#tandem-실행-대기) 디렉터리가 없음을 확인했다. 이전 자동 승인 검토 두 차례가 시간 안에 끝나지 않아 시작 단계는 추가 재시도 승인을 기다린다. 외부 GPU 작업을 변경하거나 기기 원본을 가져오지 않았다. 새 기기 실측이 없으며 기존 원본의 공개 보존과 외부 재현 한계도 남아 있다.
+
+**다음 실험**에서는 통제 사건으로 알아낸 방향을 실제로 학습하는 선택기에 연결한다. 현재의 오선택 비용은 모든 질문에서 같다. 다음에는 읽지 않으면 잃는 정답과 잘못 읽으면 잃는 정답을 구별해 확인할 질문을 고른다. 새 사건이 원래 사건과 다른 환경을 따르거나 표면 단서까지 동시에 바뀌는 경우도 반증한다. 대조에도 같은 단서·확인·학습과 계산 생략을 허용한다.
