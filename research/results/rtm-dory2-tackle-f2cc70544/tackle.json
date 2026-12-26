@@ -1,0 +1,63 @@
+{
+  "uniform": {
+    "conditionalDirect": 16,
+    "encoderDecoderPairs": 4096,
+    "oneBitBest": 13,
+    "oneBitHitCounts": {
+      "10": 240,
+      "11": 282,
+      "12": 20,
+      "13": 2,
+      "3": 2,
+      "4": 20,
+      "5": 282,
+      "6": 240,
+      "7": 1252,
+      "8": 504,
+      "9": 1252
+    },
+    "optimalEncoders": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "questions": 16,
+    "selectBeforeEncoding": 16,
+    "twoBit": 16
+  },
+  "weighted": {
+    "denominator": 64,
+    "encoderMajorityChecks": 15504,
+    "minimumErrorCounts": {
+      "0": 4,
+      "1": 6,
+      "10": 102,
+      "11": 93,
+      "12": 100,
+      "13": 81,
+      "14": 81,
+      "15": 52,
+      "16": 45,
+      "2": 15,
+      "3": 19,
+      "4": 33,
+      "5": 39,
+      "6": 58,
+      "7": 66,
+      "8": 87,
+      "9": 88
+    },
+    "singleModeWeights": 4,
+    "weightSum": 16,
+    "weights": 969
+  }
+}
