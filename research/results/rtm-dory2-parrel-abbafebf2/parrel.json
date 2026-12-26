@@ -1,0 +1,1875 @@
+{
+  "associatedCases": 14,
+  "bySize": {
+    "0": {
+      "-3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.75,
+          "cost": 0.015625,
+          "differentTree": 1.0,
+          "first": 1.0,
+          "net": 0.734375,
+          "regret": 0.02850341796875,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/1": 1.0
+          }
+        },
+        "independent": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "reversed": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        }
+      },
+      "0": {
+        "disagreementOnly": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.75,
+          "cost": 0.015625,
+          "differentTree": 1.0,
+          "first": 1.0,
+          "net": 0.734375,
+          "regret": 0.0400390625,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/1": 1.0
+          }
+        },
+        "independent": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "reversed": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        }
+      },
+      "3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.75,
+          "cost": 0.015625,
+          "differentTree": 1.0,
+          "first": 1.0,
+          "net": 0.734375,
+          "regret": 0.05157470703125,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/1": 1.0
+          }
+        },
+        "independent": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "reversed": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        }
+      }
+    },
+    "1": {
+      "-3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.109649658203125,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.0019249767065048218,
+          "second": 0.390625,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7471427917480469,
+          "cost": 0.006583213806152344,
+          "differentTree": 0.890350341796875,
+          "first": 0.42132568359375,
+          "net": 0.7405595779418945,
+          "regret": 0.02424381673336029,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.57867431640625,
+            "0/1": 0.42132568359375
+          }
+        },
+        "independent": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.109649658203125,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.0019249767065048218,
+          "second": 0.390625,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.7841916978359222,
+          "cost": 0.01938830316066742,
+          "differentTree": 0.0,
+          "first": 0.890350341796875,
+          "net": 0.7648033946752548,
+          "regret": 0.0,
+          "second": 0.35050106048583984,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.109649658203125,
+            "0/01": 0.890350341796875
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.7841916978359222,
+          "cost": 0.01938830316066742,
+          "differentTree": 0.0,
+          "first": 0.890350341796875,
+          "net": 0.7648033946752548,
+          "regret": 0.0,
+          "second": 0.35050106048583984,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.109649658203125,
+            "0/01": 0.890350341796875
+          }
+        },
+        "reversed": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.109649658203125,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.0019249767065048218,
+          "second": 0.390625,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        }
+      },
+      "0": {
+        "disagreementOnly": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.75,
+          "cost": 0.015625,
+          "differentTree": 1.0,
+          "first": 1.0,
+          "net": 0.734375,
+          "regret": 0.0400390625,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/1": 1.0
+          }
+        },
+        "independent": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "reversed": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        }
+      },
+      "3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.75494384765625,
+          "cost": 0.0123291015625,
+          "differentTree": 1.0,
+          "first": 0.7890625,
+          "net": 0.74261474609375,
+          "regret": 0.0433349609375,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.2109375,
+            "0/1": 0.7890625
+          }
+        },
+        "independent": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7984873354434967,
+          "cost": 0.019574180245399475,
+          "differentTree": 0.098114013671875,
+          "first": 0.901885986328125,
+          "net": 0.7789131551980972,
+          "regret": 0.007036551833152771,
+          "second": 0.3508615493774414,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.098114013671875,
+            "0/01": 0.901885986328125
+          }
+        }
+      }
+    },
+    "16": {
+      "-3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.799579152905635,
+          "cost": 0.012762042178824652,
+          "differentTree": 0.017505654400232752,
+          "first": 0.5752027528337292,
+          "net": 0.7868171107268103,
+          "regret": 0.0003805785364096134,
+          "second": 0.24156794661104855,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.4247972471662708,
+            "0/01": 0.5740798323900838,
+            "0/1": 0.0011229204436454044
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7713998569224517,
+          "cost": 0.007842858256169321,
+          "differentTree": 0.5680023148905251,
+          "first": 0.5019429283948366,
+          "net": 0.7635569986662825,
+          "regret": 0.023640690596937484,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.4980570716051635,
+            "0/1": 0.5019429283948366
+          }
+        },
+        "independent": {
+          "accuracy": 0.796640416357633,
+          "cost": 0.015618237677417409,
+          "differentTree": 0.16608465336963457,
+          "first": 0.7164960736066459,
+          "net": 0.7810221786802157,
+          "regret": 0.006175510583004231,
+          "second": 0.28307113774806814,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.28350392639335403,
+            "0/01": 0.6936710763657435,
+            "0/1": 0.022824997240902378
+          }
+        },
+        "joint": {
+          "accuracy": 0.7998529513643915,
+          "cost": 0.012655262101171606,
+          "differentTree": 0.0,
+          "first": 0.5706193661842195,
+          "net": 0.78719768926322,
+          "regret": 0.0,
+          "second": 0.2393174082907633,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.42938063381578057,
+            "0/01": 0.5680023148905251,
+            "0/1": 0.0026170512936943197
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.7998558394037625,
+          "cost": 0.012658702484050764,
+          "differentTree": 0.000161748139141832,
+          "first": 0.570781104723443,
+          "net": 0.7871971369197117,
+          "regret": 5.523435082034024e-07,
+          "second": 0.2393758542558059,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.429218895276557,
+            "0/01": 0.5681640630296669,
+            "0/1": 0.0026170416937760714
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7867980056056266,
+          "cost": 0.01972737341464441,
+          "differentTree": 0.4141920409580946,
+          "first": 0.9308902017553093,
+          "net": 0.7670706321909823,
+          "regret": 0.02012705707223772,
+          "second": 0.3316616967819329,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.06910979824469071,
+            "0/01": 0.8396517469436154,
+            "0/1": 0.0912384548116939
+          }
+        }
+      },
+      "0": {
+        "disagreementOnly": {
+          "accuracy": 0.7998119469388367,
+          "cost": 0.017362093260803332,
+          "differentTree": 0.02520465156292665,
+          "first": 0.8156643495101683,
+          "net": 0.7824498536780334,
+          "regret": 0.00013493730745737918,
+          "second": 0.295509619181245,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.1843356504898317,
+            "0/01": 0.7475656887608204,
+            "0/1": 0.06809866074934792
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7621568562149967,
+          "cost": 0.007368503448296891,
+          "differentTree": 0.7426960838522549,
+          "first": 0.47158422069100103,
+          "net": 0.7547883527666999,
+          "regret": 0.027796438218790912,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.528415779308999,
+            "0/1": 0.47158422069100103
+          }
+        },
+        "independent": {
+          "accuracy": 0.7998988779133035,
+          "cost": 0.01731408692781271,
+          "differentTree": 0.0,
+          "first": 0.8145650713301792,
+          "net": 0.7825847909854908,
+          "regret": 0.0,
+          "second": 0.29353649204983445,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.18543492866982084,
+            "0/01": 0.7426960838522549,
+            "0/1": 0.07186898747792422
+          }
+        },
+        "joint": {
+          "accuracy": 0.7998988779133035,
+          "cost": 0.01731408692781271,
+          "differentTree": 0.0,
+          "first": 0.8145650713301792,
+          "net": 0.7825847909854908,
+          "regret": 0.0,
+          "second": 0.29353649204983445,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.18543492866982084,
+            "0/01": 0.7426960838522549,
+            "0/1": 0.07186898747792422
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.7998988779133035,
+          "cost": 0.01731408692781271,
+          "differentTree": 0.0,
+          "first": 0.8145650713301792,
+          "net": 0.7825847909854908,
+          "regret": 0.0,
+          "second": 0.29353649204983445,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.18543492866982084,
+            "0/01": 0.7426960838522549,
+            "0/1": 0.07186898747792422
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7998988779133035,
+          "cost": 0.01731408692781271,
+          "differentTree": 0.0,
+          "first": 0.8145650713301792,
+          "net": 0.7825847909854908,
+          "regret": 0.0,
+          "second": 0.29353649204983445,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.18543492866982084,
+            "0/01": 0.7426960838522549,
+            "0/1": 0.07186898747792422
+          }
+        }
+      },
+      "3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.8061890186682331,
+          "cost": 0.019711652663945714,
+          "differentTree": 0.044209540851462004,
+          "first": 0.9880140551345573,
+          "net": 0.7864773660042873,
+          "regret": 4.819575469726073e-05,
+          "second": 0.2735317153579685,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.011985944865442709,
+            "0/01": 0.7288686332395,
+            "0/1": 0.2591454218950573
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7714601348333261,
+          "cost": 0.007893381186647811,
+          "differentTree": 0.7051345643097244,
+          "first": 0.5051763959454599,
+          "net": 0.7635667536466783,
+          "regret": 0.022958808112306366,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.49482360405454007,
+            "0/1": 0.5051763959454599
+          }
+        },
+        "independent": {
+          "accuracy": 0.8031573394689739,
+          "cost": 0.01900993617820802,
+          "differentTree": 0.23552833229865508,
+          "first": 0.9126340690537124,
+          "net": 0.7841474032907659,
+          "regret": 0.0023781584682187377,
+          "second": 0.3040018463516008,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.08736593094628765,
+            "0/01": 0.7917210913387663,
+            "0/1": 0.12091297771494607
+          }
+        },
+        "joint": {
+          "accuracy": 0.806063165568804,
+          "cost": 0.019537603809819407,
+          "differentTree": 0.0,
+          "first": 0.987104971688519,
+          "net": 0.7865255617589846,
+          "regret": 0.0,
+          "second": 0.26330167213992317,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.012895028311481056,
+            "0/01": 0.7051345643097244,
+            "0/1": 0.2819704073787946
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.80598269603441,
+          "cost": 0.019459130971798362,
+          "differentTree": 0.011304176288442271,
+          "first": 0.9869761906389667,
+          "net": 0.7865235650626117,
+          "regret": 1.9966963729568947e-06,
+          "second": 0.25840819155612854,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.013023809361033312,
+            "0/01": 0.6938303880212822,
+            "0/1": 0.2931458026176846
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7872925522769479,
+          "cost": 0.016278336789470833,
+          "differentTree": 0.4405983244956317,
+          "first": 0.7578583596422105,
+          "net": 0.7710142154874772,
+          "regret": 0.015511346271507477,
+          "second": 0.2839551948839228,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.24214164035778954,
+            "0/01": 0.74051315558545,
+            "0/1": 0.017345204056760506
+          }
+        }
+      }
+    },
+    "2": {
+      "-3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.7819044337957166,
+          "cost": 0.013883655279641971,
+          "differentTree": 0.009221702814102173,
+          "first": 0.6325705647468567,
+          "net": 0.7680207785160746,
+          "regret": 0.00018587145314086229,
+          "second": 0.25598337315022945,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.3674294352531433,
+            "0/01": 0.6325705647468567
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7562514562159777,
+          "cost": 0.008657177444547415,
+          "differentTree": 0.6233488619327545,
+          "first": 0.5540593564510345,
+          "net": 0.7475942787714303,
+          "regret": 0.02061237119778525,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.44594064354896545,
+            "0/1": 0.5540593564510345
+          }
+        },
+        "independent": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.3766511380672455,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.005328232000465505,
+          "second": 0.390625,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.7818933091766667,
+          "cost": 0.013686659207451157,
+          "differentTree": 0.0,
+          "first": 0.6233488619327545,
+          "net": 0.7682066499692155,
+          "regret": 0.0,
+          "second": 0.25259732734411955,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.3766511380672455,
+            "0/01": 0.6233488619327545
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.7862919194012647,
+          "cost": 0.01866594849707326,
+          "differentTree": 0.23248140513896942,
+          "first": 0.8558302670717239,
+          "net": 0.7676259709041915,
+          "regret": 0.0005806790650240146,
+          "second": 0.33879043674096465,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.14416973292827606,
+            "0/01": 0.8558302670717239
+          }
+        },
+        "reversed": {
+          "accuracy": 0.78460693359375,
+          "cost": 0.021728515625,
+          "differentTree": 0.3766511380672455,
+          "first": 1.0,
+          "net": 0.76287841796875,
+          "regret": 0.005328232000465505,
+          "second": 0.390625,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        }
+      },
+      "0": {
+        "disagreementOnly": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7462158203125,
+          "cost": 0.007415771484375,
+          "differentTree": 1.0,
+          "first": 0.474609375,
+          "net": 0.738800048828125,
+          "regret": 0.035614013671875,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.525390625,
+            "0/1": 0.474609375
+          }
+        },
+        "independent": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "reversed": {
+          "accuracy": 0.796142578125,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7744140625,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        }
+      },
+      "3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7582923173904419,
+          "cost": 0.010608464479446411,
+          "differentTree": 1.0,
+          "first": 0.6789417266845703,
+          "net": 0.7476838529109955,
+          "regret": 0.03826585412025452,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.3210582733154297,
+            "0/1": 0.6789417266845703
+          }
+        },
+        "independent": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "joint": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 0.0,
+          "second": 0.390625,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7799677497532684,
+          "cost": 0.014600978422095068,
+          "differentTree": 0.3272303640842438,
+          "first": 0.6727696359157562,
+          "net": 0.7653667713311734,
+          "regret": 0.020582935700076632,
+          "second": 0.2616929830983281,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.3272303640842438,
+            "0/01": 0.6727696359157562
+          }
+        }
+      }
+    },
+    "32": {
+      "-3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.8023015306166197,
+          "cost": 0.012271196646411842,
+          "differentTree": 0.00359114980670902,
+          "first": 0.5562156203131561,
+          "net": 0.7900303339702078,
+          "regret": 6.915294800179632e-05,
+          "second": 0.22914096505720188,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.443784379686844,
+            "0/01": 0.5397339388470553,
+            "0/1": 0.01648168146610074
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7755955965962105,
+          "cost": 0.00796277560675427,
+          "differentTree": 0.5386638658203025,
+          "first": 0.5096176388322733,
+          "net": 0.7676328209894562,
+          "regret": 0.022466665928753377,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.4903823611677267,
+            "0/1": 0.5096176388322733
+          }
+        },
+        "independent": {
+          "accuracy": 0.8016591880025059,
+          "cost": 0.013360436038153714,
+          "differentTree": 0.07979828415242872,
+          "first": 0.6142488789354972,
+          "net": 0.7882987519643522,
+          "regret": 0.001800734953857422,
+          "second": 0.2408190275063405,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.38575112106450277,
+            "0/01": 0.5753392654029587,
+            "0/1": 0.03890961353253855
+          }
+        },
+        "joint": {
+          "accuracy": 0.8023607091891231,
+          "cost": 0.012261222270913445,
+          "differentTree": 0.0,
+          "first": 0.5560120370679548,
+          "net": 0.7900994869182096,
+          "regret": 0.0,
+          "second": 0.22870618827050568,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.44398796293204523,
+            "0/01": 0.5386638658203025,
+            "0/1": 0.017348171247652304
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.8023643781502773,
+          "cost": 0.012265417034261787,
+          "differentTree": 0.00019645643152716534,
+          "first": 0.5562081110224003,
+          "net": 0.7900989611160154,
+          "regret": 5.258021941380021e-07,
+          "second": 0.22877857917035402,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.4437918889775997,
+            "0/01": 0.5388603222518296,
+            "0/1": 0.017347788770570704
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7963502748900022,
+          "cost": 0.015680877314286763,
+          "differentTree": 0.21738486576426533,
+          "first": 0.7354054623572733,
+          "net": 0.7806693975757154,
+          "regret": 0.009430089342494197,
+          "second": 0.26817068575707953,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.26459453764272667,
+            "0/01": 0.6579347606134618,
+            "0/1": 0.07747070174381156
+          }
+        }
+      },
+      "0": {
+        "disagreementOnly": {
+          "accuracy": 0.8024066071726954,
+          "cost": 0.015689162400977747,
+          "differentTree": 0.00807712974531979,
+          "first": 0.7579705284742543,
+          "net": 0.7867174447717177,
+          "regret": 4.134464051418068e-05,
+          "second": 0.24613586518832162,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.24202947152574572,
+            "0/01": 0.622606075016144,
+            "0/1": 0.13536445345811032
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7710267602251022,
+          "cost": 0.008062607823425362,
+          "differentTree": 0.6172867293477091,
+          "first": 0.5160069006992232,
+          "net": 0.7629641524016768,
+          "regret": 0.02379463701055502,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.48399309930077683,
+            "0/1": 0.5160069006992232
+          }
+        },
+        "independent": {
+          "accuracy": 0.8024104199106624,
+          "cost": 0.015651630498430512,
+          "differentTree": 0.0,
+          "first": 0.757887072732596,
+          "net": 0.7867587894122319,
+          "regret": 0.0,
+          "second": 0.24381727916695664,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.24211292726740397,
+            "0/01": 0.6172867293477091,
+            "0/1": 0.1406003433848869
+          }
+        },
+        "joint": {
+          "accuracy": 0.8024104199106624,
+          "cost": 0.015651630498430512,
+          "differentTree": 0.0,
+          "first": 0.757887072732596,
+          "net": 0.7867587894122319,
+          "regret": 0.0,
+          "second": 0.24381727916695664,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.24211292726740397,
+            "0/01": 0.6172867293477091,
+            "0/1": 0.1406003433848869
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.8024104199106624,
+          "cost": 0.015651630498430512,
+          "differentTree": 0.0,
+          "first": 0.757887072732596,
+          "net": 0.7867587894122319,
+          "regret": 0.0,
+          "second": 0.24381727916695664,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.24211292726740397,
+            "0/01": 0.6172867293477091,
+            "0/1": 0.1406003433848869
+          }
+        },
+        "reversed": {
+          "accuracy": 0.8024104199106624,
+          "cost": 0.015651630498430512,
+          "differentTree": 0.0,
+          "first": 0.757887072732596,
+          "net": 0.7867587894122319,
+          "regret": 0.0,
+          "second": 0.24381727916695664,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.24211292726740397,
+            "0/01": 0.6172867293477091,
+            "0/1": 0.1406003433848869
+          }
+        }
+      },
+      "3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.8062676974124707,
+          "cost": 0.01833878688319804,
+          "differentTree": 0.0068068487166113275,
+          "first": 0.9541235096788762,
+          "net": 0.7879289105292727,
+          "regret": 2.3076135825761524e-05,
+          "second": 0.21955885084579824,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.04587649032112379,
+            "0/01": 0.6000836339291371,
+            "0/1": 0.3540398757497391
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7755981496198766,
+          "cost": 0.007965048974742392,
+          "differentTree": 0.596960051121979,
+          "first": 0.5097631343835131,
+          "net": 0.7676331006451341,
+          "regret": 0.02031888601996426,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.4902368656164869,
+            "0/1": 0.5097631343835131
+          }
+        },
+        "independent": {
+          "accuracy": 0.8031616518188188,
+          "cost": 0.017942824958707308,
+          "differentTree": 0.1669325532802488,
+          "first": 0.9015252665296949,
+          "net": 0.7852188268601116,
+          "regret": 0.002733159804986892,
+          "second": 0.2468155308275728,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.09847473347030515,
+            "0/01": 0.6592341932924597,
+            "0/1": 0.2422910732372352
+          }
+        },
+        "joint": {
+          "accuracy": 0.8062656242428133,
+          "cost": 0.01831363757771492,
+          "differentTree": 0.0,
+          "first": 0.953854472084579,
+          "net": 0.7879519866650985,
+          "regret": 0.0,
+          "second": 0.21821833288917605,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.04614552791542107,
+            "0/01": 0.596960051121979,
+            "0/1": 0.35689442096259993
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.8062560230695193,
+          "cost": 0.01830428934415601,
+          "differentTree": 0.0012573559444257751,
+          "first": 0.9537980451291593,
+          "net": 0.7879517337253632,
+          "regret": 2.529397352065595e-07,
+          "second": 0.21767647289682535,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.04620195487084066,
+            "0/01": 0.5957026951775533,
+            "0/1": 0.3580953499516061
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7929241276718249,
+          "cost": 0.0166983390631137,
+          "differentTree": 0.3336699096168126,
+          "first": 0.807956624457458,
+          "net": 0.7762257886087112,
+          "regret": 0.011726198056387246,
+          "second": 0.26073707558181886,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.19204337554254197,
+            "0/01": 0.6894603349478957,
+            "0/1": 0.1184962895095623
+          }
+        }
+      }
+    },
+    "4": {
+      "-3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.7891952980937231,
+          "cost": 0.013828356009107007,
+          "differentTree": 0.023546171782463432,
+          "first": 0.6280151712838347,
+          "net": 0.7753669420846161,
+          "regret": 0.00039639261866906625,
+          "second": 0.2569996132990138,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.37198482871616534,
+            "0/01": 0.6280151712838347
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7618042888841141,
+          "cost": 0.00846080132312832,
+          "differentTree": 0.6044689995013712,
+          "first": 0.5414912846802125,
+          "net": 0.7533434875609858,
+          "regret": 0.022419847142299342,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.45850871531978754,
+            "0/1": 0.5414912846802125
+          }
+        },
+        "independent": {
+          "accuracy": 0.7882439321711241,
+          "cost": 0.019304568029265265,
+          "differentTree": 0.28070097610459754,
+          "first": 0.8851651611275848,
+          "net": 0.7689393641418588,
+          "regret": 0.006823970561426331,
+          "second": 0.35032719274539215,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.11483483887241519,
+            "0/01": 0.8851603466492008,
+            "0/1": 4.8144783839632055e-06
+          }
+        },
+        "joint": {
+          "accuracy": 0.7890881368757617,
+          "cost": 0.013324802172476596,
+          "differentTree": 0.0,
+          "first": 0.6044689995013712,
+          "net": 0.7757633347032852,
+          "regret": 0.0,
+          "second": 0.2483183395371309,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.39553100049862877,
+            "0/01": 0.6044689995013712
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.790470376580982,
+          "cost": 0.014910952067484887,
+          "differentTree": 0.07398094654480758,
+          "first": 0.6784499460461788,
+          "net": 0.775559424513497,
+          "regret": 0.00020391018978808267,
+          "second": 0.275850986272854,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.3215500539538212,
+            "0/01": 0.6784499460461788
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7845894430474678,
+          "cost": 0.021720418968084812,
+          "differentTree": 0.396629250406189,
+          "first": 1.0,
+          "net": 0.762869024079383,
+          "regret": 0.012894310623902156,
+          "second": 0.39010681395742786,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 0.9986846207033473,
+            "0/1": 0.0013153792966527078
+          }
+        }
+      },
+      "0": {
+        "disagreementOnly": {
+          "accuracy": 0.7944158638590404,
+          "cost": 0.018653744351136425,
+          "differentTree": 0.056107119308222764,
+          "first": 0.8561575842356888,
+          "net": 0.775762119507904,
+          "regret": 4.0068758386246905e-06,
+          "second": 0.33768205423704245,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.14384241576431123,
+            "0/01": 0.8561575842356888
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.754082202911377,
+          "cost": 0.011028170585632324,
+          "differentTree": 0.9114876139855141,
+          "first": 0.7058029174804688,
+          "net": 0.7430540323257446,
+          "regret": 0.032712094057997965,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.29419708251953125,
+            "0/1": 0.7058029174804688
+          }
+        },
+        "independent": {
+          "accuracy": 0.7956028074367439,
+          "cost": 0.019836681053001348,
+          "differentTree": 0.0,
+          "first": 0.9115015344574573,
+          "net": 0.7757661263837425,
+          "regret": 0.0,
+          "second": 0.358046052934629,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.0884984655425427,
+            "0/01": 0.9114876139855141,
+            "0/1": 1.3920471943151824e-05
+          }
+        },
+        "joint": {
+          "accuracy": 0.7956028074367439,
+          "cost": 0.019836681053001348,
+          "differentTree": 0.0,
+          "first": 0.9115015344574573,
+          "net": 0.7757661263837425,
+          "regret": 0.0,
+          "second": 0.358046052934629,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.0884984655425427,
+            "0/01": 0.9114876139855141,
+            "0/1": 1.3920471943151824e-05
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.7956028074367439,
+          "cost": 0.019836681053001348,
+          "differentTree": 0.0,
+          "first": 0.9115015344574573,
+          "net": 0.7757661263837425,
+          "regret": 0.0,
+          "second": 0.358046052934629,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.0884984655425427,
+            "0/01": 0.9114876139855141,
+            "0/1": 1.3920471943151824e-05
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7956028074367439,
+          "cost": 0.019836681053001348,
+          "differentTree": 0.0,
+          "first": 0.9115015344574573,
+          "net": 0.7757661263837425,
+          "regret": 0.0,
+          "second": 0.358046052934629,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.0884984655425427,
+            "0/01": 0.9114876139855141,
+            "0/1": 1.3920471943151824e-05
+          }
+        }
+      },
+      "3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.80767822265625,
+          "cost": 0.021728515625,
+          "differentTree": 0.0043156219397140205,
+          "first": 1.0,
+          "net": 0.78594970703125,
+          "regret": 1.5248000809642975e-06,
+          "second": 0.390625,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 1.0
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7628563582961139,
+          "cost": 0.009516068733213867,
+          "differentTree": 0.995684378060286,
+          "first": 0.6090283989256875,
+          "net": 0.7533402895629,
+          "regret": 0.03261094226843096,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.3909716010743125,
+            "0/1": 0.6090283989256875
+          }
+        },
+        "independent": {
+          "accuracy": 0.8029616827023638,
+          "cost": 0.02036879407673743,
+          "differentTree": 0.0664546876868819,
+          "first": 0.9378379077873298,
+          "net": 0.7825928886256264,
+          "regret": 0.00335834320570458,
+          "second": 0.36576491312386583,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.06216209221267022,
+            "0/01": 0.9378148813218274,
+            "0/1": 2.3026465502340443e-05
+          }
+        },
+        "joint": {
+          "accuracy": 0.8076503891385595,
+          "cost": 0.021699157307228545,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.785951231831331,
+          "regret": 0.0,
+          "second": 0.388746067662627,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 0.995684378060286,
+            "0/1": 0.0043156219397140205
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.807581244787616,
+          "cost": 0.021633093324533295,
+          "differentTree": 0.009725759085000618,
+          "first": 1.0,
+          "net": 0.7859481514630826,
+          "regret": 3.0803682483510064e-06,
+          "second": 0.384517972770131,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 0.9859586189752854,
+            "0/1": 0.014041381024714639
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7772534014565211,
+          "cost": 0.01453116360608241,
+          "differentTree": 0.33113929664623143,
+          "first": 0.6727722195033081,
+          "net": 0.7627222378504387,
+          "regret": 0.023228993980892315,
+          "second": 0.2572222512859661,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.3272277804966919,
+            "0/01": 0.6727722195033081
+          }
+        }
+      }
+    },
+    "8": {
+      "-3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.7937607059663151,
+          "cost": 0.012262452480277287,
+          "differentTree": 0.05514919228890633,
+          "first": 0.5532418599094794,
+          "net": 0.7814982534860379,
+          "regret": 0.0008651914526656615,
+          "second": 0.23155509882826705,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.4467581400905207,
+            "0/01": 0.5532418599094794
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7674102698296982,
+          "cost": 0.008378849523895325,
+          "differentTree": 0.5910030489080473,
+          "first": 0.5362463695293008,
+          "net": 0.7590314203058028,
+          "regret": 0.023332024632900645,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.4637536304706992,
+            "0/1": 0.5362463695293008
+          }
+        },
+        "independent": {
+          "accuracy": 0.7927419688378764,
+          "cost": 0.017197639519904544,
+          "differentTree": 0.19787602097800538,
+          "first": 0.7858377202253135,
+          "net": 0.7755443293179719,
+          "regret": 0.006819115620731597,
+          "second": 0.3148112090485773,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.21416227977468646,
+            "0/01": 0.7827824653502593,
+            "0/1": 0.0030552548750542746
+          }
+        },
+        "joint": {
+          "accuracy": 0.7954410245784188,
+          "cost": 0.013077579639715403,
+          "differentTree": 0.0,
+          "first": 0.5910100015152049,
+          "net": 0.7823634449387035,
+          "regret": 0.0,
+          "second": 0.24595509542658095,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.40898999848479517,
+            "0/01": 0.5910030489080473,
+            "0/1": 6.9526071575689475e-06
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.7954410245784188,
+          "cost": 0.013077579639715403,
+          "differentTree": 0.0,
+          "first": 0.5910100015152049,
+          "net": 0.7823634449387035,
+          "regret": 0.0,
+          "second": 0.24595509542658095,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.40898999848479517,
+            "0/01": 0.5910030489080473,
+            "0/1": 6.9526071575689475e-06
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7841426958698634,
+          "cost": 0.021505656288492294,
+          "differentTree": 0.43104861429634944,
+          "first": 1.0,
+          "net": 0.7626370395813712,
+          "regret": 0.019726405357332322,
+          "second": 0.3763620024635067,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 0.9629699303855163,
+            "0/1": 0.03703006961448373
+          }
+        }
+      },
+      "0": {
+        "disagreementOnly": {
+          "accuracy": 0.7963053815991704,
+          "cost": 0.01783044191862463,
+          "differentTree": 0.0407347660847241,
+          "first": 0.8168963502159491,
+          "net": 0.7784749396805457,
+          "regret": 0.00033321379756327075,
+          "second": 0.3242519325760272,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.1831036497840509,
+            "0/01": 0.8168963502159491
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.7584524445192073,
+          "cost": 0.010346847308028373,
+          "differentTree": 0.837597231456915,
+          "first": 0.6621982277138159,
+          "net": 0.748105597211179,
+          "regret": 0.03070255626693004,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.33780177228618413,
+            "0/1": 0.6621982277138159
+          }
+        },
+        "independent": {
+          "accuracy": 0.7972145435300713,
+          "cost": 0.01840639005196222,
+          "differentTree": 0.0,
+          "first": 0.8468433058761451,
+          "net": 0.778808153478109,
+          "regret": 0.0,
+          "second": 0.331165657449437,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.15315669412385494,
+            "0/01": 0.837597231456915,
+            "0/1": 0.00924607441923003
+          }
+        },
+        "joint": {
+          "accuracy": 0.7972145435300713,
+          "cost": 0.01840639005196222,
+          "differentTree": 0.0,
+          "first": 0.8468433058761451,
+          "net": 0.778808153478109,
+          "regret": 0.0,
+          "second": 0.331165657449437,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.15315669412385494,
+            "0/01": 0.837597231456915,
+            "0/1": 0.00924607441923003
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.7972145435300713,
+          "cost": 0.01840639005196222,
+          "differentTree": 0.0,
+          "first": 0.8468433058761451,
+          "net": 0.778808153478109,
+          "regret": 0.0,
+          "second": 0.331165657449437,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.15315669412385494,
+            "0/01": 0.837597231456915,
+            "0/1": 0.00924607441923003
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7972145435300713,
+          "cost": 0.01840639005196222,
+          "differentTree": 0.0,
+          "first": 0.8468433058761451,
+          "net": 0.778808153478109,
+          "regret": 0.0,
+          "second": 0.331165657449437,
+          "strictLoss": false,
+          "treeProbability": {
+            "0": 0.15315669412385494,
+            "0/01": 0.837597231456915,
+            "0/1": 0.00924607441923003
+          }
+        }
+      },
+      "3/4": {
+        "disagreementOnly": {
+          "accuracy": 0.8074147340285549,
+          "cost": 0.021445041493642368,
+          "differentTree": 0.07485137887847614,
+          "first": 1.0,
+          "net": 0.7859696925349126,
+          "regret": 2.477830868919104e-05,
+          "second": 0.37248265559311144,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 0.9584434001241829,
+            "0/1": 0.041556599875817044
+          }
+        },
+        "firstOnly": {
+          "accuracy": 0.767457647785751,
+          "cost": 0.008462136924318164,
+          "differentTree": 0.892856719439232,
+          "first": 0.5415767631563625,
+          "net": 0.7589955108614329,
+          "regret": 0.026998959982168922,
+          "second": 0.0,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.45842323684363745,
+            "0/1": 0.5415767631563625
+          }
+        },
+        "independent": {
+          "accuracy": 0.801687118222266,
+          "cost": 0.019615140584019895,
+          "differentTree": 0.1838574950703857,
+          "first": 0.9078488915269766,
+          "net": 0.7820719776382462,
+          "regret": 0.003922493205355619,
+          "second": 0.3475201058502967,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.09215110847302338,
+            "0/01": 0.8924119975635708,
+            "0/1": 0.015436893963405788
+          }
+        },
+        "joint": {
+          "accuracy": 0.8069951494212271,
+          "cost": 0.021000678577625245,
+          "differentTree": 0.0,
+          "first": 1.0,
+          "net": 0.7859944708436017,
+          "regret": 0.0,
+          "second": 0.3440434289680156,
+          "strictLoss": false,
+          "treeProbability": {
+            "0/01": 0.892856719439232,
+            "0/1": 0.1071432805607681
+          }
+        },
+        "marginalMeans": {
+          "accuracy": 0.8068511297742681,
+          "cost": 0.020864762571335745,
+          "differentTree": 0.020018079188475507,
+          "first": 1.0,
+          "net": 0.7859863672029324,
+          "regret": 8.103640669453971e-06,
+          "second": 0.3353448045654876,
+          "strictLoss": true,
+          "treeProbability": {
+            "0/01": 0.8728386402507564,
+            "0/1": 0.1271613597492436
+          }
+        },
+        "reversed": {
+          "accuracy": 0.7791903399223506,
+          "cost": 0.014967834548999175,
+          "differentTree": 0.3874099312258869,
+          "first": 0.6935372188900254,
+          "net": 0.7642225053733515,
+          "regret": 0.021771965470250308,
+          "second": 0.2644041922459218,
+          "strictLoss": true,
+          "treeProbability": {
+            "0": 0.30646278110997466,
+            "0/01": 0.6934915354672698,
+            "0/1": 4.5683422755515093e-05
+          }
+        }
+      }
+    }
+  },
+  "copyRates": [
+    "0",
+    "7/8"
+  ],
+  "costPerRequest": "1/64",
+  "errorRates": [
+    "3/16",
+    "3/8"
+  ],
+  "noiseCountsPer128": [
+    [
+      72,
+      8,
+      48
+    ],
+    [
+      93,
+      29,
+      6
+    ]
+  ],
+  "versusJointForNonzeroCorrelation": {
+    "disagreementOnly": {
+      "allStrict": false,
+      "strictLosses": 10,
+      "ties": 4
+    },
+    "firstOnly": {
+      "allStrict": true,
+      "strictLosses": 14,
+      "ties": 0
+    },
+    "independent": {
+      "allStrict": false,
+      "strictLosses": 10,
+      "ties": 4
+    },
+    "marginalMeans": {
+      "allStrict": false,
+      "strictLosses": 8,
+      "ties": 6
+    },
+    "reversed": {
+      "allStrict": false,
+      "strictLosses": 12,
+      "ties": 2
+    }
+  }
+}
