@@ -1,0 +1,74 @@
+{
+  "analyticOptimumSetsMatched": 6125,
+  "compositions": 35,
+  "contextsPerDistribution": 2,
+  "distributions": 1225,
+  "meanMaximum": {
+    "balanced": "584422/1414875",
+    "flip": "512803/771750",
+    "hold": "512803/771750",
+    "individual": "22/35",
+    "joint": "31/70"
+  },
+  "noCommonAcrossAll": 1225,
+  "noCommonOptimum": {
+    "flip_balanced": 1086,
+    "flip_hold": 1225,
+    "hold_balanced": 1086,
+    "individual_balanced": 120,
+    "individual_flip": 600,
+    "individual_hold": 600,
+    "individual_joint": 0,
+    "joint_balanced": 296,
+    "joint_flip": 825,
+    "joint_hold": 825
+  },
+  "optimalRuleCountHistogram": {
+    "balanced": {
+      "1": 944,
+      "16": 3,
+      "2": 216,
+      "4": 54,
+      "8": 8
+    },
+    "flip": {
+      "1": 676,
+      "2": 468,
+      "4": 81
+    },
+    "hold": {
+      "1": 676,
+      "2": 468,
+      "4": 81
+    },
+    "individual": {
+      "1": 400,
+      "16": 9,
+      "2": 480,
+      "4": 264,
+      "8": 72
+    },
+    "joint": {
+      "1": 784,
+      "16": 1,
+      "2": 336,
+      "4": 92,
+      "8": 12
+    }
+  },
+  "ridge": {
+    "alpha": "1/10",
+    "balancedOptimalAtStrictPositiveThreshold": 775,
+    "coefficientEqualities": 4900,
+    "scoreEqualities": 4900,
+    "weightPerStratum": 8
+  },
+  "ruleEvaluations": 19600,
+  "rulesPerDistribution": 16,
+  "strictFlipAndHoldGains": {
+    "eachIndividualOptimum": 0,
+    "oneRuleBeatsAllIndividualOptima": 0,
+    "someIndividualOptimum": 54,
+    "withinIndividualOptima": 54
+  }
+}
