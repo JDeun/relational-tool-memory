@@ -1,0 +1,262 @@
+{
+  "brier": {
+    "gain": 0.17425496797357765,
+    "offMatched": 0.4436647512576975,
+    "old": 0.17542025304629166,
+    "on": 0.1746341650291701,
+    "original_fixed": 0.1704186551744919,
+    "original_given": 0.16759162735294597,
+    "original_half": 0.1701292598292403,
+    "original_high": 0.16796870174890807,
+    "original_ignore": 0.17787812378005333,
+    "swapped_fixed": 0.1902419084059835,
+    "swapped_given": 0.22725058825073846,
+    "swapped_half": 0.17945692019874737,
+    "swapped_high": 0.1827382835224245,
+    "swapped_ignore": 0.17787812378005333
+  },
+  "cases": 2048,
+  "confirmations": 256,
+  "firstInspections": 1024,
+  "high": {
+    "original_given": {
+      "gain": -0.0003770743959620923,
+      "interval": [
+        -0.0007260371879658956,
+        -2.612067659418627e-05
+      ],
+      "novel": -0.00013927581972860982,
+      "pass": false,
+      "perRun": [
+        -0.00034543360659731196,
+        -0.00040871518532687264
+      ]
+    },
+    "original_ignore": {
+      "gain": 0.009909422031145278,
+      "interval": [
+        0.006286129968670025,
+        0.013454267718192126
+      ],
+      "novel": 0.006862651205685768,
+      "pass": true,
+      "perRun": [
+        0.011582880189831288,
+        0.00823596387245927
+      ]
+    },
+    "swapped_given": {
+      "gain": 0.04451230472831396,
+      "interval": [
+        0.03600214747025111,
+        0.053070310305724615
+      ],
+      "novel": 0.061062006972118,
+      "pass": true,
+      "perRun": [
+        0.04976255098283272,
+        0.0392620584737952
+      ]
+    },
+    "swapped_ignore": {
+      "gain": -0.0048601597423711534,
+      "interval": [
+        -0.007562930659964323,
+        -0.0022650675531894825
+      ],
+      "novel": -0.005001109784576248,
+      "pass": false,
+      "perRun": [
+        -0.0023228026061435777,
+        -0.007397516878598728
+      ]
+    }
+  },
+  "highPass": true,
+  "internal": {
+    "747": {
+      "gain": {
+        "gain": -0.0005524280478913981,
+        "interval": [
+          -0.0013207620932474762,
+          0.00020161627785078698
+        ],
+        "novel": 0.00012161305641697912,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.261265273661755,
+        "interval": [
+          0.24062501159297447,
+          0.2817145044805934
+        ],
+        "novel": 0.3003013535642846,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.0006723342388613604,
+        "interval": [
+          -9.229644469366024e-06,
+          0.001361110761081538
+        ],
+        "novel": 0.001534004021365604,
+        "pass": false
+      }
+    },
+    "748": {
+      "gain": {
+        "gain": -0.00020596606329353916,
+        "interval": [
+          -0.0008166422954487705,
+          0.00038861477273929287
+        ],
+        "novel": -0.00032995118646401,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.27679589879529976,
+        "interval": [
+          0.25477126995506516,
+          0.29837774707543324
+        ],
+        "novel": 0.345204872324182,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.0008998417953817684,
+        "interval": [
+          -3.3294655486543635e-07,
+          0.0017810850952293732
+        ],
+        "novel": 0.003325238293331114,
+        "pass": false
+      }
+    }
+  },
+  "internalPass": false,
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 41,
+      "afterLogLoss": 1.3165276646614075,
+      "beforeCorrect": 41,
+      "beforeLogLoss": 1.3165276646614075,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 27,
+      "afterLogLoss": 1.2534287571907043,
+      "beforeCorrect": 27,
+      "beforeLogLoss": 1.2534287571907043,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 17,
+      "afterLogLoss": 1.4527498483657837,
+      "beforeCorrect": 17,
+      "beforeLogLoss": 1.4527498483657837,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 20,
+      "afterLogLoss": 1.3918286263942719,
+      "beforeCorrect": 20,
+      "beforeLogLoss": 1.3918286263942719,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 19,
+      "afterLogLoss": 1.3880422413349152,
+      "beforeCorrect": 19,
+      "beforeLogLoss": 1.3880422413349152,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 82,
+      "afterLogLoss": 1.2896144620159216,
+      "beforeCorrect": 82,
+      "beforeLogLoss": 1.2896144620159216,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "ordinaryPreserved": true,
+  "pairedBrier": {
+    "fixed": 0.18033028179023772,
+    "given": 0.19742110780184222,
+    "half": 0.17479309001399385,
+    "high": 0.17535349263566627,
+    "ignore": 0.17787812378005333
+  },
+  "policy": {
+    "fixed": {
+      "gain": 0.0055371917762438595,
+      "interval": [
+        0.0033411562293496904,
+        0.007777179879649602
+      ],
+      "novel": 0.008658628412927366,
+      "pass": true,
+      "perRun": [
+        0.0057296924425588236,
+        0.005344691109928896
+      ]
+    },
+    "given": {
+      "gain": 0.02262801778784837,
+      "interval": [
+        0.01771923876951723,
+        0.02769905176470239
+      ],
+      "novel": 0.03212244902474842,
+      "pass": true,
+      "perRun": [
+        0.024818876456162556,
+        0.020437159119534185
+      ]
+    },
+    "high": {
+      "gain": 0.0005604026216724351,
+      "interval": [
+        -0.00045773131656260107,
+        0.0016102403758824508
+      ],
+      "novel": 0.0016610834485537344,
+      "pass": false,
+      "perRun": [
+        0.00011031776804484861,
+        0.0010104874753000216
+      ]
+    },
+    "ignore": {
+      "gain": 0.003085033766059498,
+      "interval": [
+        0.0017738939209665523,
+        0.004410994439771627
+      ],
+      "novel": 0.002591854159108494,
+      "pass": true,
+      "perRun": [
+        0.0047403565598887025,
+        0.001429710972230293
+      ]
+    }
+  },
+  "policyPass": true,
+  "releaseEligible": false,
+  "runs": [
+    747,
+    748
+  ],
+  "seal": "a3d715c364ab4596394d6d5a8c578e8d5f80ac9e0fb643c6cbf606677083e45e"
+}

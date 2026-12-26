@@ -1,0 +1,1046 @@
+{
+  "adopted": false,
+  "episodes": 512,
+  "improved": false,
+  "rows": 1024,
+  "rowsPerBitCount": 512,
+  "rowsPerTool": 256,
+  "seeds": {
+    "991001": {
+      "arms": {
+        "balanced": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "edited": {
+          "answered": 1024,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 0,
+          "byBitCount": {
+            "1": 0,
+            "3": 0
+          },
+          "byTool": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "correct": 0,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 1024,
+          "language": {
+            "en": {
+              "correct": 0,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 0,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "lostVsRaw": 1024
+        },
+        "folded": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "irrelevant": {
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 213,
+          "byBitCount": {
+            "1": 228,
+            "3": 282
+          },
+          "byTool": {
+            "0": 128,
+            "1": 124,
+            "2": 126,
+            "3": 132
+          },
+          "correct": 510,
+          "deferred": 1024,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 514,
+          "language": {
+            "en": {
+              "correct": 248,
+              "deferred": 512
+            },
+            "ko": {
+              "correct": 262,
+              "deferred": 512
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 382,
+            "1": 386,
+            "2": 384,
+            "3": 378
+          },
+          "lostVsRaw": 514
+        },
+        "memory": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "memoryBalanced": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "plain": {
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 256,
+          "byBitCount": {
+            "1": 256,
+            "3": 256
+          },
+          "byTool": {
+            "0": 128,
+            "1": 128,
+            "2": 128,
+            "3": 128
+          },
+          "correct": 512,
+          "deferred": 1024,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 512,
+          "language": {
+            "en": {
+              "correct": 256,
+              "deferred": 512
+            },
+            "ko": {
+              "correct": 256,
+              "deferred": 512
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 384,
+            "1": 384,
+            "2": 384,
+            "3": 384
+          },
+          "lostVsRaw": 512
+        },
+        "posterior": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "prior": {
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 384,
+          "byBitCount": {
+            "1": 384,
+            "3": 384
+          },
+          "byTool": {
+            "0": 192,
+            "1": 192,
+            "2": 192,
+            "3": 192
+          },
+          "correct": 768,
+          "deferred": 1024,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 256,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 512
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 512
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 576,
+            "1": 576,
+            "2": 576,
+            "3": 576
+          },
+          "lostVsRaw": 256
+        },
+        "raw": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "rawIrrelevant": {
+          "answered": 1024,
+          "answeredCorrect": 768,
+          "bothLanguagesCorrect": 384,
+          "byBitCount": {
+            "1": 384,
+            "3": 384
+          },
+          "byTool": {
+            "0": 192,
+            "1": 192,
+            "2": 192,
+            "3": 192
+          },
+          "correct": 768,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 256,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 576,
+            "1": 576,
+            "2": 576,
+            "3": 576
+          },
+          "lostVsRaw": 256
+        },
+        "restored": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "reverse": {
+          "answered": 960,
+          "answeredCorrect": 384,
+          "bothLanguagesCorrect": 187,
+          "byBitCount": {
+            "1": 222,
+            "3": 221
+          },
+          "byTool": {
+            "0": 108,
+            "1": 111,
+            "2": 112,
+            "3": 112
+          },
+          "correct": 443,
+          "deferred": 64,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 581,
+          "language": {
+            "en": {
+              "correct": 256,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 187,
+              "deferred": 64
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 335,
+            "1": 332,
+            "2": 331,
+            "3": 331
+          },
+          "lostVsRaw": 581
+        },
+        "withdrawn": {
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 256,
+          "byBitCount": {
+            "1": 256,
+            "3": 256
+          },
+          "byTool": {
+            "0": 128,
+            "1": 128,
+            "2": 128,
+            "3": 128
+          },
+          "correct": 512,
+          "deferred": 1024,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 512,
+          "language": {
+            "en": {
+              "correct": 256,
+              "deferred": 512
+            },
+            "ko": {
+              "correct": 256,
+              "deferred": 512
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 384,
+            "1": 384,
+            "2": 384,
+            "3": 384
+          },
+          "lostVsRaw": 512
+        }
+      },
+      "checks": {
+        "accuracy": true,
+        "edited": true,
+        "gain": false,
+        "restored": true,
+        "withdrawn": true
+      },
+      "deferRestored": true,
+      "gain": 0,
+      "improved": false
+    },
+    "991002": {
+      "arms": {
+        "balanced": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "edited": {
+          "answered": 1024,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 0,
+          "byBitCount": {
+            "1": 0,
+            "3": 0
+          },
+          "byTool": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "correct": 0,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 1024,
+          "language": {
+            "en": {
+              "correct": 0,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 0,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0
+          },
+          "lostVsRaw": 1024
+        },
+        "folded": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "irrelevant": {
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 162,
+          "byBitCount": {
+            "1": 252,
+            "3": 280
+          },
+          "byTool": {
+            "0": 138,
+            "1": 124,
+            "2": 136,
+            "3": 134
+          },
+          "correct": 532,
+          "deferred": 1024,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 492,
+          "language": {
+            "en": {
+              "correct": 260,
+              "deferred": 512
+            },
+            "ko": {
+              "correct": 272,
+              "deferred": 512
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 394,
+            "1": 408,
+            "2": 396,
+            "3": 398
+          },
+          "lostVsRaw": 492
+        },
+        "memory": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "memoryBalanced": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "plain": {
+          "answered": 512,
+          "answeredCorrect": 256,
+          "bothLanguagesCorrect": 256,
+          "byBitCount": {
+            "1": 256,
+            "3": 256
+          },
+          "byTool": {
+            "0": 128,
+            "1": 128,
+            "2": 128,
+            "3": 128
+          },
+          "correct": 512,
+          "deferred": 512,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 512,
+          "language": {
+            "en": {
+              "correct": 256,
+              "deferred": 512
+            },
+            "ko": {
+              "correct": 256,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 384,
+            "1": 384,
+            "2": 384,
+            "3": 384
+          },
+          "lostVsRaw": 512
+        },
+        "posterior": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "prior": {
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 384,
+          "byBitCount": {
+            "1": 384,
+            "3": 384
+          },
+          "byTool": {
+            "0": 192,
+            "1": 192,
+            "2": 192,
+            "3": 192
+          },
+          "correct": 768,
+          "deferred": 1024,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 256,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 512
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 512
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 576,
+            "1": 576,
+            "2": 576,
+            "3": 576
+          },
+          "lostVsRaw": 256
+        },
+        "raw": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "rawIrrelevant": {
+          "answered": 1024,
+          "answeredCorrect": 768,
+          "bothLanguagesCorrect": 384,
+          "byBitCount": {
+            "1": 384,
+            "3": 384
+          },
+          "byTool": {
+            "0": 192,
+            "1": 192,
+            "2": 192,
+            "3": 192
+          },
+          "correct": 768,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 256,
+          "language": {
+            "en": {
+              "correct": 384,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 384,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 576,
+            "1": 576,
+            "2": 576,
+            "3": 576
+          },
+          "lostVsRaw": 256
+        },
+        "restored": {
+          "answered": 1024,
+          "answeredCorrect": 1024,
+          "bothLanguagesCorrect": 512,
+          "byBitCount": {
+            "1": 512,
+            "3": 512
+          },
+          "byTool": {
+            "0": 256,
+            "1": 256,
+            "2": 256,
+            "3": 256
+          },
+          "correct": 1024,
+          "deferred": 0,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 0,
+          "language": {
+            "en": {
+              "correct": 512,
+              "deferred": 0
+            },
+            "ko": {
+              "correct": 512,
+              "deferred": 0
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 768,
+            "1": 768,
+            "2": 768,
+            "3": 768
+          },
+          "lostVsRaw": 0
+        },
+        "reverse": {
+          "answered": 924,
+          "answeredCorrect": 384,
+          "bothLanguagesCorrect": 143,
+          "byBitCount": {
+            "1": 201,
+            "3": 198
+          },
+          "byTool": {
+            "0": 96,
+            "1": 98,
+            "2": 101,
+            "3": 104
+          },
+          "correct": 399,
+          "deferred": 100,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 625,
+          "language": {
+            "en": {
+              "correct": 256,
+              "deferred": 8
+            },
+            "ko": {
+              "correct": 143,
+              "deferred": 92
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 303,
+            "1": 301,
+            "2": 298,
+            "3": 295
+          },
+          "lostVsRaw": 625
+        },
+        "withdrawn": {
+          "answered": 0,
+          "answeredCorrect": 0,
+          "bothLanguagesCorrect": 256,
+          "byBitCount": {
+            "1": 256,
+            "3": 256
+          },
+          "byTool": {
+            "0": 128,
+            "1": 128,
+            "2": 128,
+            "3": 128
+          },
+          "correct": 512,
+          "deferred": 1024,
+          "fixedVsRaw": 0,
+          "flipsVsBalanced": 512,
+          "language": {
+            "en": {
+              "correct": 256,
+              "deferred": 512
+            },
+            "ko": {
+              "correct": 256,
+              "deferred": 512
+            }
+          },
+          "leaveOneToolOut": {
+            "0": 384,
+            "1": 384,
+            "2": 384,
+            "3": 384
+          },
+          "lostVsRaw": 512
+        }
+      },
+      "checks": {
+        "accuracy": true,
+        "edited": true,
+        "gain": false,
+        "restored": true,
+        "withdrawn": true
+      },
+      "deferRestored": true,
+      "gain": 0,
+      "improved": false
+    }
+  }
+}

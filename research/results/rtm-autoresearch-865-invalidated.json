@@ -1,0 +1,104 @@
+{
+  "checks": {
+    "olmo-1b": {
+      "ordinary": true,
+      "replay": 0.0,
+      "restoration": 0.0,
+      "sha256": "54fb5f684f0475e9694a22c85095ccbdbc99b0874cdc3a871212c7286ace4fde"
+    },
+    "qwen-2b": {
+      "ordinary": true,
+      "replay": 0.0,
+      "restoration": 0.0,
+      "sha256": "4942e0dd42bccfd86ef3e546d570d3d3a087fa715914c24e4ec9a61602b8bd62"
+    }
+  },
+  "heldTargets": 1024,
+  "inputDigest": "a3073def3117bf655d5cd64a6729d0edec84cf16116d2680dd6d4c1ea4d990bd",
+  "invariant": {
+    "bilinear": false,
+    "direct": true,
+    "linear": false,
+    "olmo-1b": false,
+    "qwen-2b": false
+  },
+  "newTargets": 0,
+  "panels": {
+    "843": {
+      "bilinear": {
+        "abovePoint01": 92,
+        "aboveTolerance": 481,
+        "flips": 10,
+        "maxAbs": 0.25632762908935547,
+        "meanAbs": 0.011155227199196815
+      },
+      "direct": {
+        "abovePoint01": 0,
+        "aboveTolerance": 0,
+        "flips": 0,
+        "maxAbs": 0.0,
+        "meanAbs": 0.0
+      },
+      "linear": {
+        "abovePoint01": 104,
+        "aboveTolerance": 486,
+        "flips": 15,
+        "maxAbs": 0.39017796516418457,
+        "meanAbs": 0.014341357164084911
+      },
+      "olmo-1b": {
+        "abovePoint01": 225,
+        "aboveTolerance": 486,
+        "flips": 16,
+        "maxAbs": 0.13346442580223083,
+        "meanAbs": 0.013088506470012362
+      },
+      "qwen-2b": {
+        "abovePoint01": 177,
+        "aboveTolerance": 492,
+        "flips": 17,
+        "maxAbs": 0.19084084033966064,
+        "meanAbs": 0.01202757629835105
+      }
+    },
+    "848": {
+      "bilinear": {
+        "abovePoint01": 81,
+        "aboveTolerance": 461,
+        "flips": 11,
+        "maxAbs": 0.15597498416900635,
+        "meanAbs": 0.009817859157919884
+      },
+      "direct": {
+        "abovePoint01": 0,
+        "aboveTolerance": 0,
+        "flips": 0,
+        "maxAbs": 0.0,
+        "meanAbs": 0.0
+      },
+      "linear": {
+        "abovePoint01": 97,
+        "aboveTolerance": 473,
+        "flips": 8,
+        "maxAbs": 0.25077974796295166,
+        "meanAbs": 0.011592624709010124
+      },
+      "olmo-1b": {
+        "abovePoint01": 209,
+        "aboveTolerance": 483,
+        "flips": 18,
+        "maxAbs": 0.11221891641616821,
+        "meanAbs": 0.011859541344165336
+      },
+      "qwen-2b": {
+        "abovePoint01": 143,
+        "aboveTolerance": 486,
+        "flips": 22,
+        "maxAbs": 0.12659591436386108,
+        "meanAbs": 0.010294573788996786
+      }
+    }
+  },
+  "run": 865,
+  "valid": true
+}

@@ -1,0 +1,1877 @@
+{
+  "gridGap": 0.0005529236476145977,
+  "methods": [
+    "first",
+    "F",
+    "unscaledF",
+    "oddsF",
+    "direct",
+    "mlp",
+    "untied",
+    "relationOff",
+    "linearized",
+    "internal"
+  ],
+  "registration": "39890b3804621558d1ddb20f4d92cee9d8fcbb8f",
+  "results": {
+    "Gemma4388": {
+      "*/*": {
+        "guardSlopes": [
+          1.6568239014564736e-06,
+          1.020808478454992e-05,
+          8.183663320599888e-06,
+          9.691180548218382e-06,
+          1.9022749855440295e-05,
+          5.571730721666229e-06,
+          -1.473171453754182e-05,
+          7.983573699833456e-06,
+          9.82294472247494e-06,
+          1.7932387177585976e-05,
+          0.00023614445208525447,
+          -1.5583863052504676e-06,
+          2.752847570135803e-05,
+          6.455034467065532e-05,
+          7.319113460066817e-05,
+          0.00022257534617924098,
+          -1.4731714537541835e-05,
+          2.548342175106283e-05,
+          6.274528976987636e-05,
+          6.706213743400207e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 0.4390981051382341,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0,
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.5609018948617659,
+          "usual/fourth/matchedReturn": 0.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault",
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": -1.4731714537541835e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.07607078938348821,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.9239292106165118
+        },
+        "mixtureSlopes": [
+          -1.4833196796065846e-05,
+          -2.9717426859155787e-05,
+          -1.473171453754183e-05,
+          -2.2225909747763618e-05,
+          -2.270520813241659e-05,
+          -1.4731714537541828e-05,
+          -2.2719705270747084e-05,
+          -2.189322284420048e-05,
+          -1.8170051524428967e-05
+        ],
+        "single": [],
+        "status": "excluded",
+        "upper": -1.4731714537541828e-05
+      },
+      "*/alarm": {
+        "gains": [
+          3.075506993862834e-08,
+          1.43575819011303e-08,
+          7.617085319695374e-08,
+          8.445103833516121e-08,
+          1.7544102857232358e-07,
+          2.024894658474123e-06,
+          7.909350549969588e-09,
+          2.325811623863671e-07,
+          5.404043178475182e-07,
+          7.060736313995695e-07
+        ],
+        "guardSlopes": [
+          3.40454359315317e-06,
+          1.707762832941943e-06,
+          8.282999861836157e-06,
+          9.16991890090278e-06,
+          1.8994841325155598e-05,
+          0.00021910069364827352,
+          1.707762832941949e-06,
+          2.524975020826141e-05,
+          5.864446755817951e-05,
+          7.647590453876124e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.41599786976694353,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.5840021302330565,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault"
+        ],
+        "lower": 1.707762832941943e-06,
+        "methodWeights": {
+          "F": 0.8843053698747886,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.11569463012521142,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          1.4946811548318811e-06,
+          -6.2883978293668435e-06,
+          3.3364406027808196e-06,
+          -5.2266881313132265e-06,
+          -5.6562450369179724e-06,
+          3.336440602780821e-06,
+          -5.662216892567107e-06,
+          -4.9059051914025336e-06,
+          -1.0318126115633874e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.009262820805561407,
+        "upper": 3.336440602780821e-06
+      },
+      "*/fourth": {
+        "guardSlopes": [
+          5.571730721666229e-06,
+          -1.473171453754182e-05,
+          7.983573699833456e-06,
+          9.82294472247494e-06,
+          1.7932387177585976e-05,
+          0.00022257534617924098,
+          -1.4731714537541835e-05,
+          2.548342175106283e-05,
+          6.274528976987636e-05,
+          6.706213743400207e-05
+        ],
+        "guardWeights": {
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 0.4390981051382341,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.5609018948617659,
+          "usual/fourth/matchedReturn": 0.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": -1.4731714537541835e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.07607078938348821,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.9239292106165118
+        },
+        "mixtureSlopes": [
+          -1.4833196796065846e-05,
+          -2.9717426859155787e-05,
+          -1.473171453754183e-05,
+          -2.2225909747763618e-05,
+          -2.270520813241659e-05,
+          -1.4731714537541828e-05,
+          -2.2719705270747084e-05,
+          -2.189322284420048e-05,
+          -1.8170051524428967e-05
+        ],
+        "single": [],
+        "status": "excluded",
+        "upper": -1.4731714537541828e-05
+      },
+      "shifted/*": {
+        "gains": [
+          7.827958053932369e-07,
+          1.2633820532367466e-06,
+          4.555913501288569e-07,
+          6.291355365446907e-07,
+          1.2615086470486197e-06,
+          2.0005057188560923e-06,
+          4.712001343294777e-08,
+          4.565046928748977e-07,
+          6.936790056941017e-07,
+          1.221425529918072e-06
+        ],
+        "guardSlopes": [
+          1.3667723263102036e-05,
+          2.1988721646032895e-05,
+          8.009180102918586e-06,
+          1.08352841157231e-05,
+          2.1286478454070765e-05,
+          3.409042326057126e-05,
+          1.5602919466150987e-06,
+          8.024086787767785e-06,
+          1.1917240376585252e-05,
+          2.0620934147636302e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 1.0,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault"
+        ],
+        "lower": 1.5602919466150987e-06,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 1.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          -1.863270462201658e-06,
+          1.5602919466150987e-06,
+          -0.00016219983033420224,
+          -2.676590413090977e-06,
+          -2.647966763323175e-06,
+          -2.5900744111709452e-06,
+          -2.660054742635095e-06,
+          -2.6333347764185188e-06,
+          -2.7065146839679328e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.060398970250625274,
+        "upper": 1.5602919466150987e-06
+      },
+      "shifted/alarm": {
+        "gains": [
+          1.6893933591642344e-06,
+          5.7856780141171485e-06,
+          2.215697388739259e-06,
+          3.163204250914557e-06,
+          6.994607736346455e-06
+        ],
+        "guardSlopes": [
+          8.244537653836343e-06,
+          2.1039026761223676e-05,
+          8.244537653836343e-06,
+          1.0214375349917384e-05,
+          1.9549920383325928e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.04159331196302607,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.9584066880369739,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault"
+        ],
+        "lower": 8.244537653836343e-06,
+        "methodWeights": {
+          "F": 0.5342923865162232,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.4657076134837768,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          8.244537653836343e-06,
+          8.244537653836343e-06,
+          6.823132483142406e-06,
+          7.977313661840794e-06,
+          8.150827711272938e-06,
+          8.001856953427069e-06,
+          8.222355724203319e-06,
+          7.953301756885995e-06,
+          7.859805907742183e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4098212489521779,
+        "upper": 8.244537653836343e-06
+      },
+      "shifted/fourth": {
+        "gains": [
+          2.0005057188560923e-06,
+          4.712001343294777e-08,
+          4.565046928748977e-07,
+          6.936790056941017e-07,
+          1.221425529918072e-06
+        ],
+        "guardSlopes": [
+          3.409042326057126e-05,
+          1.5602919466150987e-06,
+          8.024086787767785e-06,
+          1.1917240376585252e-05,
+          2.0620934147636302e-05
+        ],
+        "guardWeights": {
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 1.0,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault"
+        ],
+        "lower": 1.5602919466150987e-06,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 1.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          -1.863270462201658e-06,
+          1.5602919466150987e-06,
+          -0.00016219983033420224,
+          -2.676590413090977e-06,
+          -2.647966763323175e-06,
+          -2.5900744111709452e-06,
+          -2.660054742635095e-06,
+          -2.6333347764185188e-06,
+          -2.7065146839679328e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.060398970250625274,
+        "upper": 1.5602919466150987e-06
+      },
+      "usual/*": {
+        "gains": [
+          9.551680805987225e-05,
+          2.5401661844186274e-05,
+          1.6055425857231018e-05,
+          2.2865093213949965e-05,
+          3.434269921661476e-05,
+          9.478719051763274e-05,
+          2.3350167023544408e-05,
+          1.4690728354825142e-05,
+          2.2991550666285456e-05,
+          3.17072581892197e-05
+        ],
+        "guardSlopes": [
+          0.00023920065651263897,
+          0.00010524056010589197,
+          4.3018321863605254e-05,
+          6.926162370393685e-05,
+          9.247221465741876e-05,
+          0.00023842994726808593,
+          0.00010071266318305338,
+          3.976559616623944e-05,
+          6.974488167386833e-05,
+          8.660220908285726e-05
+        ],
+        "guardWeights": {
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.0,
+          "usual/fourth/matchedReturn": 1.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": 3.976559616623944e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.152089679666817e-05,
+          1.5813617300051515e-05,
+          3.976559616623944e-05,
+          2.3842599464228206e-05,
+          2.4067536801943335e-05,
+          2.430751317561019e-05,
+          2.4025959827722654e-05,
+          2.4212189117920327e-05,
+          2.417372049551492e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4636987303394727,
+        "upper": 3.976559616623944e-05
+      },
+      "usual/alarm": {
+        "gains": [
+          9.891846096762546e-05,
+          2.5444545922977704e-05,
+          1.656901706496803e-05,
+          2.343095294457922e-05,
+          3.54318430436364e-05
+        ],
+        "guardSlopes": [
+          0.00023920065651263897,
+          0.00010524056010589197,
+          4.3018321863605254e-05,
+          6.926162370393685e-05,
+          9.247221465741876e-05
+        ],
+        "guardWeights": {
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 1.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault"
+        ],
+        "lower": 4.3018321863605254e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.29250687175119e-05,
+          1.7252758382777452e-05,
+          4.3018321863605254e-05,
+          2.575556711547945e-05,
+          2.5955485154935416e-05,
+          2.6253134677986032e-05,
+          2.5908208608077545e-05,
+          2.608044261807978e-05,
+          2.6065025876654276e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.48355018060290944,
+        "upper": 4.3018321863605254e-05
+      },
+      "usual/fourth": {
+        "gains": [
+          9.478719051763274e-05,
+          2.3350167023544408e-05,
+          1.4690728354825142e-05,
+          2.2991550666285456e-05,
+          3.17072581892197e-05
+        ],
+        "guardSlopes": [
+          0.00023842994726808593,
+          0.00010071266318305338,
+          3.976559616623944e-05,
+          6.974488167386833e-05,
+          8.660220908285726e-05
+        ],
+        "guardWeights": {
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.0,
+          "usual/fourth/matchedReturn": 1.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": 3.976559616623944e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.152089679666817e-05,
+          1.5813617300051515e-05,
+          3.976559616623944e-05,
+          2.3842599464228206e-05,
+          2.4067536801943335e-05,
+          2.430751317561019e-05,
+          2.4025959827722654e-05,
+          2.4212189117920327e-05,
+          2.417372049551492e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4636987303394727,
+        "upper": 3.976559616623944e-05
+      }
+    },
+    "Qwen4388": {
+      "*/*": {
+        "guardSlopes": [
+          1.6568239014564736e-06,
+          1.020808478454992e-05,
+          8.183663320599888e-06,
+          9.691180548218382e-06,
+          1.9022749855440295e-05,
+          5.571730721666229e-06,
+          -1.473171453754182e-05,
+          7.983573699833456e-06,
+          9.82294472247494e-06,
+          1.7932387177585976e-05,
+          0.00023614445208525447,
+          -1.5583863052504676e-06,
+          2.752847570135803e-05,
+          6.455034467065532e-05,
+          7.319113460066817e-05,
+          0.00022257534617924098,
+          -1.4731714537541835e-05,
+          2.548342175106283e-05,
+          6.274528976987636e-05,
+          6.706213743400207e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 0.4390981051382341,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0,
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.5609018948617659,
+          "usual/fourth/matchedReturn": 0.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault",
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": -1.4731714537541835e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.07607078938348821,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.9239292106165118
+        },
+        "mixtureSlopes": [
+          -1.4833196796065846e-05,
+          -2.9717426859155787e-05,
+          -1.473171453754183e-05,
+          -2.2225909747763618e-05,
+          -2.270520813241659e-05,
+          -1.4731714537541828e-05,
+          -2.2719705270747084e-05,
+          -2.2806899758953326e-05,
+          -2.2937010254049553e-05
+        ],
+        "single": [],
+        "status": "excluded",
+        "upper": -1.4731714537541828e-05
+      },
+      "*/alarm": {
+        "gains": [
+          3.075506993862834e-08,
+          1.43575819011303e-08,
+          7.617085319695374e-08,
+          8.445103833516121e-08,
+          1.7544102857232358e-07,
+          2.024894658474123e-06,
+          7.909350549969588e-09,
+          2.325811623863671e-07,
+          5.404043178475182e-07,
+          7.060736313995695e-07
+        ],
+        "guardSlopes": [
+          3.40454359315317e-06,
+          1.707762832941943e-06,
+          8.282999861836157e-06,
+          9.16991890090278e-06,
+          1.8994841325155598e-05,
+          0.00021910069364827352,
+          1.707762832941949e-06,
+          2.524975020826141e-05,
+          5.864446755817951e-05,
+          7.647590453876124e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.41599786976694353,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.5840021302330565,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault"
+        ],
+        "lower": 1.707762832941943e-06,
+        "methodWeights": {
+          "F": 0.8843053698747886,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.11569463012521142,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          1.4946811548318811e-06,
+          -6.2883978293668435e-06,
+          3.3364406027808196e-06,
+          -5.2266881313132265e-06,
+          -5.6562450369179724e-06,
+          3.336440602780821e-06,
+          -5.662216892567107e-06,
+          -5.808346170604609e-06,
+          -5.72950968838416e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.009262820805561407,
+        "upper": 3.336440602780821e-06
+      },
+      "*/fourth": {
+        "guardSlopes": [
+          5.571730721666229e-06,
+          -1.473171453754182e-05,
+          7.983573699833456e-06,
+          9.82294472247494e-06,
+          1.7932387177585976e-05,
+          0.00022257534617924098,
+          -1.4731714537541835e-05,
+          2.548342175106283e-05,
+          6.274528976987636e-05,
+          6.706213743400207e-05
+        ],
+        "guardWeights": {
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 0.4390981051382341,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.5609018948617659,
+          "usual/fourth/matchedReturn": 0.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": -1.4731714537541835e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.07607078938348821,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.9239292106165118
+        },
+        "mixtureSlopes": [
+          -1.4833196796065846e-05,
+          -2.9717426859155787e-05,
+          -1.473171453754183e-05,
+          -2.2225909747763618e-05,
+          -2.270520813241659e-05,
+          -1.4731714537541828e-05,
+          -2.2719705270747084e-05,
+          -2.2806899758953326e-05,
+          -2.2937010254049553e-05
+        ],
+        "single": [],
+        "status": "excluded",
+        "upper": -1.4731714537541828e-05
+      },
+      "shifted/*": {
+        "gains": [
+          7.827958053932369e-07,
+          1.2633820532367466e-06,
+          4.555913501288569e-07,
+          6.291355365446907e-07,
+          1.2615086470486197e-06,
+          2.0005057188560923e-06,
+          4.712001343294777e-08,
+          4.565046928748977e-07,
+          6.936790056941017e-07,
+          1.221425529918072e-06
+        ],
+        "guardSlopes": [
+          1.3667723263102036e-05,
+          2.1988721646032895e-05,
+          8.009180102918586e-06,
+          1.08352841157231e-05,
+          2.1286478454070765e-05,
+          3.409042326057126e-05,
+          1.5602919466150987e-06,
+          8.024086787767785e-06,
+          1.1917240376585252e-05,
+          2.0620934147636302e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 1.0,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault"
+        ],
+        "lower": 1.5602919466150987e-06,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 1.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          -1.863270462201658e-06,
+          1.5602919466150987e-06,
+          -0.00016219983033420224,
+          -2.676590413090977e-06,
+          -2.647966763323175e-06,
+          -2.5900744111709452e-06,
+          -2.660054742635095e-06,
+          -2.6851105869405166e-06,
+          -2.664427390094377e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.060398970250625274,
+        "upper": 1.5602919466150987e-06
+      },
+      "shifted/alarm": {
+        "gains": [
+          1.6893933591642344e-06,
+          5.7856780141171485e-06,
+          2.215697388739259e-06,
+          3.163204250914557e-06,
+          6.994607736346455e-06
+        ],
+        "guardSlopes": [
+          8.244537653836343e-06,
+          2.1039026761223676e-05,
+          8.244537653836343e-06,
+          1.0214375349917384e-05,
+          1.9549920383325928e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.04159331196302607,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.9584066880369739,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault"
+        ],
+        "lower": 8.244537653836343e-06,
+        "methodWeights": {
+          "F": 0.5342923865162232,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.4657076134837768,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          8.244537653836343e-06,
+          8.244537653836343e-06,
+          6.823132483142406e-06,
+          7.977313661840794e-06,
+          8.150827711272938e-06,
+          8.001856953427069e-06,
+          8.222355724203319e-06,
+          7.725271166928667e-06,
+          7.88980831813713e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4098212489521779,
+        "upper": 8.244537653836343e-06
+      },
+      "shifted/fourth": {
+        "gains": [
+          2.0005057188560923e-06,
+          4.712001343294777e-08,
+          4.565046928748977e-07,
+          6.936790056941017e-07,
+          1.221425529918072e-06
+        ],
+        "guardSlopes": [
+          3.409042326057126e-05,
+          1.5602919466150987e-06,
+          8.024086787767785e-06,
+          1.1917240376585252e-05,
+          2.0620934147636302e-05
+        ],
+        "guardWeights": {
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 1.0,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault"
+        ],
+        "lower": 1.5602919466150987e-06,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 1.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          -1.863270462201658e-06,
+          1.5602919466150987e-06,
+          -0.00016219983033420224,
+          -2.676590413090977e-06,
+          -2.647966763323175e-06,
+          -2.5900744111709452e-06,
+          -2.660054742635095e-06,
+          -2.6851105869405166e-06,
+          -2.664427390094377e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.060398970250625274,
+        "upper": 1.5602919466150987e-06
+      },
+      "usual/*": {
+        "gains": [
+          9.551680805987225e-05,
+          2.5401661844186274e-05,
+          1.6055425857231018e-05,
+          2.2865093213949965e-05,
+          3.434269921661476e-05,
+          9.478719051763274e-05,
+          2.3350167023544408e-05,
+          1.4690728354825142e-05,
+          2.2991550666285456e-05,
+          3.17072581892197e-05
+        ],
+        "guardSlopes": [
+          0.00023920065651263897,
+          0.00010524056010589197,
+          4.3018321863605254e-05,
+          6.926162370393685e-05,
+          9.247221465741876e-05,
+          0.00023842994726808593,
+          0.00010071266318305338,
+          3.976559616623944e-05,
+          6.974488167386833e-05,
+          8.660220908285726e-05
+        ],
+        "guardWeights": {
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.0,
+          "usual/fourth/matchedReturn": 1.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": 3.976559616623944e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.152089679666817e-05,
+          1.5813617300051515e-05,
+          3.976559616623944e-05,
+          2.3842599464228206e-05,
+          2.4067536801943335e-05,
+          2.430751317561019e-05,
+          2.4025959827722654e-05,
+          2.3999595793099225e-05,
+          2.3881855210691486e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4636987303394727,
+        "upper": 3.976559616623944e-05
+      },
+      "usual/alarm": {
+        "gains": [
+          9.891846096762546e-05,
+          2.5444545922977704e-05,
+          1.656901706496803e-05,
+          2.343095294457922e-05,
+          3.54318430436364e-05
+        ],
+        "guardSlopes": [
+          0.00023920065651263897,
+          0.00010524056010589197,
+          4.3018321863605254e-05,
+          6.926162370393685e-05,
+          9.247221465741876e-05
+        ],
+        "guardWeights": {
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 1.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault"
+        ],
+        "lower": 4.3018321863605254e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.29250687175119e-05,
+          1.7252758382777452e-05,
+          4.3018321863605254e-05,
+          2.575556711547945e-05,
+          2.5955485154935416e-05,
+          2.6253134677986032e-05,
+          2.5908208608077545e-05,
+          2.5916319536077e-05,
+          2.579015485805197e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.48355018060290944,
+        "upper": 4.3018321863605254e-05
+      },
+      "usual/fourth": {
+        "gains": [
+          9.478719051763274e-05,
+          2.3350167023544408e-05,
+          1.4690728354825142e-05,
+          2.2991550666285456e-05,
+          3.17072581892197e-05
+        ],
+        "guardSlopes": [
+          0.00023842994726808593,
+          0.00010071266318305338,
+          3.976559616623944e-05,
+          6.974488167386833e-05,
+          8.660220908285726e-05
+        ],
+        "guardWeights": {
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.0,
+          "usual/fourth/matchedReturn": 1.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": 3.976559616623944e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.152089679666817e-05,
+          1.5813617300051515e-05,
+          3.976559616623944e-05,
+          2.3842599464228206e-05,
+          2.4067536801943335e-05,
+          2.430751317561019e-05,
+          2.4025959827722654e-05,
+          2.3999595793099225e-05,
+          2.3881855210691486e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4636987303394727,
+        "upper": 3.976559616623944e-05
+      }
+    },
+    "Qwen4476": {
+      "*/*": {
+        "guardSlopes": [
+          3.4385733855484986e-06,
+          7.282080238046966e-06,
+          8.333214579028152e-06,
+          9.321527211874837e-06,
+          1.870606621500016e-05,
+          6.599587754060097e-06,
+          -1.4824992897540459e-05,
+          8.131602886108379e-06,
+          9.388761461860077e-06,
+          1.7609170109705673e-05,
+          0.000218308475952189,
+          -2.3728672994734705e-06,
+          2.454942170544289e-05,
+          5.822600414919117e-05,
+          7.584542775462136e-05,
+          0.00021386428821295895,
+          -1.482499289754046e-05,
+          2.299581137219213e-05,
+          5.715898412716994e-05,
+          7.011830090403317e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 0.43945289375535435,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0,
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.5605471062446457,
+          "usual/fourth/matchedReturn": 0.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault",
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": -1.482499289754046e-05,
+        "methodWeights": {
+          "F": 0.9191592831623283,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.08084071683767174,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          -1.4824992897540459e-05,
+          -2.969764268886963e-05,
+          -1.482499289754044e-05,
+          -2.4405472288845566e-05,
+          -2.4835230390039713e-05,
+          -2.3843165952031158e-05,
+          -2.4698229673187166e-05,
+          -2.453865126167915e-05,
+          -2.4303118561382843e-05
+        ],
+        "single": [],
+        "status": "excluded",
+        "upper": -1.482499289754044e-05
+      },
+      "*/alarm": {
+        "gains": [
+          3.075506993862834e-08,
+          1.43575819011303e-08,
+          7.617085319695374e-08,
+          8.445103833516121e-08,
+          1.7544102857232358e-07,
+          2.024894658474123e-06,
+          7.909350549969588e-09,
+          2.325811623863671e-07,
+          5.404043178475182e-07,
+          7.060736313995695e-07
+        ],
+        "guardSlopes": [
+          3.40454359315317e-06,
+          1.707762832941943e-06,
+          8.282999861836157e-06,
+          9.16991890090278e-06,
+          1.8994841325155598e-05,
+          0.00021910069364827352,
+          1.707762832941949e-06,
+          2.524975020826141e-05,
+          5.864446755817951e-05,
+          7.647590453876124e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.42264653604357094,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.5773534639564291,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault"
+        ],
+        "lower": 1.707762832941943e-06,
+        "methodWeights": {
+          "F": 0.8843053698747886,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.11569463012521142,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          1.7077628329419468e-06,
+          -5.96647241005163e-06,
+          1.7077628329419513e-06,
+          -7.0729512729865005e-06,
+          -7.73916134771374e-06,
+          -6.511393430307609e-06,
+          -7.534404154305912e-06,
+          -7.34690042359318e-06,
+          -7.166820153714633e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.009262820805561407,
+        "upper": 1.7077628329419513e-06
+      },
+      "*/fourth": {
+        "guardSlopes": [
+          6.599587754060097e-06,
+          -1.4824992897540459e-05,
+          8.131602886108379e-06,
+          9.388761461860077e-06,
+          1.7609170109705673e-05,
+          0.00021386428821295895,
+          -1.482499289754046e-05,
+          2.299581137219213e-05,
+          5.715898412716994e-05,
+          7.011830090403317e-05
+        ],
+        "guardWeights": {
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 0.43945289375535435,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.5605471062446457,
+          "usual/fourth/matchedReturn": 0.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": -1.482499289754046e-05,
+        "methodWeights": {
+          "F": 0.9191592831623283,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.08084071683767174,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          -1.4824992897540459e-05,
+          -2.969764268886963e-05,
+          -1.482499289754044e-05,
+          -2.4405472288845566e-05,
+          -2.4835230390039713e-05,
+          -2.3843165952031158e-05,
+          -2.4698229673187166e-05,
+          -2.453865126167915e-05,
+          -2.4303118561382843e-05
+        ],
+        "single": [],
+        "status": "excluded",
+        "upper": -1.482499289754044e-05
+      },
+      "shifted/*": {
+        "gains": [
+          7.827958053932369e-07,
+          1.2633820532367466e-06,
+          4.555913501288569e-07,
+          6.291355365446907e-07,
+          1.2615086470486197e-06,
+          2.0005057188560923e-06,
+          4.712001343294777e-08,
+          4.565046928748977e-07,
+          6.936790056941017e-07,
+          1.221425529918072e-06
+        ],
+        "guardSlopes": [
+          1.3667723263102036e-05,
+          2.1988721646032895e-05,
+          8.009180102918586e-06,
+          1.08352841157231e-05,
+          2.1286478454070765e-05,
+          3.409042326057126e-05,
+          1.5602919466150987e-06,
+          8.024086787767785e-06,
+          1.1917240376585252e-05,
+          2.0620934147636302e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.0,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.0,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0,
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 1.0,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault",
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault"
+        ],
+        "lower": 1.5602919466150987e-06,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 1.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          -1.863270462201658e-06,
+          1.5602919466150987e-06,
+          -0.00016219983033420224,
+          -1.9186834877344587e-06,
+          -1.907456812337528e-06,
+          -1.7620266603227932e-06,
+          -2.0097479899608334e-06,
+          -1.937594979851696e-06,
+          -1.8506461819120066e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.060398970250625274,
+        "upper": 1.5602919466150987e-06
+      },
+      "shifted/alarm": {
+        "gains": [
+          1.6893933591642344e-06,
+          5.7856780141171485e-06,
+          2.215697388739259e-06,
+          3.163204250914557e-06,
+          6.994607736346455e-06
+        ],
+        "guardSlopes": [
+          8.244537653836343e-06,
+          2.1039026761223676e-05,
+          8.244537653836343e-06,
+          1.0214375349917384e-05,
+          1.9549920383325928e-05
+        ],
+        "guardWeights": {
+          "shifted/alarm/change": 0.04159331196302607,
+          "shifted/alarm/fault": 0.0,
+          "shifted/alarm/matchedReturn": 0.9584066880369739,
+          "shifted/alarm/novel": 0.0,
+          "shifted/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/alarm/change",
+          "shifted/alarm/fault",
+          "shifted/alarm/matchedReturn",
+          "shifted/alarm/novel",
+          "shifted/alarm/returnedFault"
+        ],
+        "lower": 8.244537653836343e-06,
+        "methodWeights": {
+          "F": 0.5342923865162232,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.4657076134837768,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          8.244537653836343e-06,
+          8.244537653836343e-06,
+          6.823132483142406e-06,
+          5.955392334662453e-06,
+          5.7558112238707335e-06,
+          6.91061211365651e-06,
+          5.873008008339453e-06,
+          6.112495945691902e-06,
+          6.248805835012509e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4098212489521779,
+        "upper": 8.244537653836343e-06
+      },
+      "shifted/fourth": {
+        "gains": [
+          2.0005057188560923e-06,
+          4.712001343294777e-08,
+          4.565046928748977e-07,
+          6.936790056941017e-07,
+          1.221425529918072e-06
+        ],
+        "guardSlopes": [
+          3.409042326057126e-05,
+          1.5602919466150987e-06,
+          8.024086787767785e-06,
+          1.1917240376585252e-05,
+          2.0620934147636302e-05
+        ],
+        "guardWeights": {
+          "shifted/fourth/change": 0.0,
+          "shifted/fourth/fault": 1.0,
+          "shifted/fourth/matchedReturn": 0.0,
+          "shifted/fourth/novel": 0.0,
+          "shifted/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "shifted/fourth/change",
+          "shifted/fourth/fault",
+          "shifted/fourth/matchedReturn",
+          "shifted/fourth/novel",
+          "shifted/fourth/returnedFault"
+        ],
+        "lower": 1.5602919466150987e-06,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 0.0,
+          "relationOff": 0.0,
+          "unscaledF": 1.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          -1.863270462201658e-06,
+          1.5602919466150987e-06,
+          -0.00016219983033420224,
+          -1.9186834877344587e-06,
+          -1.907456812337528e-06,
+          -1.7620266603227932e-06,
+          -2.0097479899608334e-06,
+          -1.937594979851696e-06,
+          -1.8506461819120066e-06
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.060398970250625274,
+        "upper": 1.5602919466150987e-06
+      },
+      "usual/*": {
+        "gains": [
+          9.551680805987225e-05,
+          2.5401661844186274e-05,
+          1.6055425857231018e-05,
+          2.2865093213949965e-05,
+          3.434269921661476e-05,
+          9.478719051763274e-05,
+          2.3350167023544408e-05,
+          1.4690728354825142e-05,
+          2.2991550666285456e-05,
+          3.17072581892197e-05
+        ],
+        "guardSlopes": [
+          0.00023920065651263897,
+          0.00010524056010589197,
+          4.3018321863605254e-05,
+          6.926162370393685e-05,
+          9.247221465741876e-05,
+          0.00023842994726808593,
+          0.00010071266318305338,
+          3.976559616623944e-05,
+          6.974488167386833e-05,
+          8.660220908285726e-05
+        ],
+        "guardWeights": {
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 0.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0,
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.0,
+          "usual/fourth/matchedReturn": 1.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault",
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": 3.976559616623944e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.152089679666817e-05,
+          1.5813617300051515e-05,
+          3.976559616623944e-05,
+          1.9588100883805127e-05,
+          1.9911895372348526e-05,
+          1.6321391423840706e-05,
+          2.0523182228569697e-05,
+          2.0083687469748775e-05,
+          2.0143071071589166e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4636987303394727,
+        "upper": 3.976559616623944e-05
+      },
+      "usual/alarm": {
+        "gains": [
+          9.891846096762546e-05,
+          2.5444545922977704e-05,
+          1.656901706496803e-05,
+          2.343095294457922e-05,
+          3.54318430436364e-05
+        ],
+        "guardSlopes": [
+          0.00023920065651263897,
+          0.00010524056010589197,
+          4.3018321863605254e-05,
+          6.926162370393685e-05,
+          9.247221465741876e-05
+        ],
+        "guardWeights": {
+          "usual/alarm/change": 0.0,
+          "usual/alarm/fault": 0.0,
+          "usual/alarm/matchedReturn": 1.0,
+          "usual/alarm/novel": 0.0,
+          "usual/alarm/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/alarm/change",
+          "usual/alarm/fault",
+          "usual/alarm/matchedReturn",
+          "usual/alarm/novel",
+          "usual/alarm/returnedFault"
+        ],
+        "lower": 4.3018321863605254e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.29250687175119e-05,
+          1.7252758382777452e-05,
+          4.3018321863605254e-05,
+          2.1411918420347818e-05,
+          2.1712972118707755e-05,
+          1.822435256928953e-05,
+          2.232021484300901e-05,
+          2.1897921672949953e-05,
+          2.1915561699682165e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.48355018060290944,
+        "upper": 4.3018321863605254e-05
+      },
+      "usual/fourth": {
+        "gains": [
+          9.478719051763274e-05,
+          2.3350167023544408e-05,
+          1.4690728354825142e-05,
+          2.2991550666285456e-05,
+          3.17072581892197e-05
+        ],
+        "guardSlopes": [
+          0.00023842994726808593,
+          0.00010071266318305338,
+          3.976559616623944e-05,
+          6.974488167386833e-05,
+          8.660220908285726e-05
+        ],
+        "guardWeights": {
+          "usual/fourth/change": 0.0,
+          "usual/fourth/fault": 0.0,
+          "usual/fourth/matchedReturn": 1.0,
+          "usual/fourth/novel": 0.0,
+          "usual/fourth/returnedFault": 0.0
+        },
+        "keys": [
+          "usual/fourth/change",
+          "usual/fourth/fault",
+          "usual/fourth/matchedReturn",
+          "usual/fourth/novel",
+          "usual/fourth/returnedFault"
+        ],
+        "lower": 3.976559616623944e-05,
+        "methodWeights": {
+          "F": 0.0,
+          "direct": 0.0,
+          "internal": 0.0,
+          "linearized": 0.0,
+          "mlp": 0.0,
+          "oddsF": 1.0,
+          "relationOff": 0.0,
+          "unscaledF": 0.0,
+          "untied": 0.0
+        },
+        "mixtureSlopes": [
+          2.152089679666817e-05,
+          1.5813617300051515e-05,
+          3.976559616623944e-05,
+          1.9588100883805127e-05,
+          1.9911895372348526e-05,
+          1.6321391423840706e-05,
+          2.0523182228569697e-05,
+          2.0083687469748775e-05,
+          2.0143071071589166e-05
+        ],
+        "single": [],
+        "status": "feasible",
+        "step": 0.4636987303394727,
+        "upper": 3.976559616623944e-05
+      }
+    }
+  },
+  "run": 4961,
+  "source": "aa9211e08c4b4311f0a56be017716336cb7d9ff13c12f67e184b9f854600faa3"
+}

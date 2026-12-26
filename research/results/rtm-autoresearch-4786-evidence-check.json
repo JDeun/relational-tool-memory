@@ -1,0 +1,16 @@
+{
+  "registration": "21ee32a65e7beedad524375d20fd808c849d8e9a",
+  "source": "8ae353e6e3e0213056eca5e1533a60625800142cafcb5a23e41b1d5ec0f8fc9f",
+  "stored": {
+    "count": 6986,
+    "maxAbs": 0.7454985735030182,
+    "meanL1": 0.03272529698690189,
+    "nonzero": 6986
+  },
+  "training": {
+    "count": 32742,
+    "maxAbs": 0.7635051753050895,
+    "meanL1": 0.022140165103441713,
+    "nonzero": 32714
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "contrasts": {
+    "average/difference": {
+      "confirmed": -2.1507151866133647e-08,
+      "corrected": -1.0892260890161631e-08,
+      "lower": -1.4253092937281592e-07,
+      "mean": -3.2399412756295314e-08
+    },
+    "average/direct": {
+      "confirmed": -3.053177132882169e-08,
+      "corrected": -2.436086304527411e-07,
+      "lower": -9.411154394776208e-07,
+      "mean": -2.7414040178156266e-07
+    },
+    "average/internal": {
+      "confirmed": -5.203892319495548e-08,
+      "corrected": -2.5450089134290256e-07,
+      "lower": -1.0565513560662455e-06,
+      "mean": -3.065398145378572e-07
+    },
+    "average/switch": {
+      "confirmed": 6.071739961171782e-07,
+      "corrected": 5.352249649575752e-07,
+      "lower": -1.2484109322554213e-06,
+      "mean": 1.1423989610747481e-06
+    },
+    "shifted/alarm/difference": {
+      "confirmed": 4.664748002040109e-09,
+      "corrected": -2.6049141822173747e-08,
+      "lower": -1.6206515159101214e-07,
+      "mean": -2.1384393820133445e-08
+    },
+    "shifted/alarm/direct": {
+      "confirmed": 6.778005979211205e-08,
+      "corrected": 1.521477724000171e-08,
+      "lower": -2.5215072041403194e-07,
+      "mean": 8.299483703211336e-08
+    },
+    "shifted/alarm/internal": {
+      "confirmed": 7.244480779415195e-08,
+      "corrected": -1.0834364582172026e-08,
+      "lower": -3.704346093986611e-07,
+      "mean": 6.16104432119814e-08
+    },
+    "shifted/alarm/switch": {
+      "confirmed": 5.75680449716677e-07,
+      "corrected": -2.1616796926791769e-07,
+      "lower": -1.5549455521020169e-06,
+      "mean": 3.595124804487581e-07
+    },
+    "shifted/fourth/difference": {
+      "confirmed": 4.858156516570023e-09,
+      "corrected": -2.533806858249612e-08,
+      "lower": -1.6153837648618642e-07,
+      "mean": -2.047991206592624e-08
+    },
+    "shifted/fourth/direct": {
+      "confirmed": 6.687198801395587e-08,
+      "corrected": 1.7736988602388724e-08,
+      "lower": -2.4994155708991653e-07,
+      "mean": 8.46089766163446e-08
+    },
+    "shifted/fourth/internal": {
+      "confirmed": 7.173014453052556e-08,
+      "corrected": -7.601079980107407e-09,
+      "lower": -3.6656068093525895e-07,
+      "mean": 6.412906455041875e-08
+    },
+    "shifted/fourth/switch": {
+      "confirmed": 5.803975529266448e-07,
+      "corrected": -2.238554236541118e-07,
+      "lower": -1.5534248936854455e-06,
+      "mean": 3.5654212927252664e-07
+    },
+    "usual/alarm/difference": {
+      "confirmed": -5.920898404561949e-08,
+      "corrected": 6.726603341589272e-09,
+      "lower": -2.254849392210847e-07,
+      "mean": -5.248238070403003e-08
+    },
+    "usual/alarm/direct": {
+      "confirmed": -1.8461795075398915e-07,
+      "corrected": -5.294590161968852e-07,
+      "lower": -2.0943199825847173e-06,
+      "mean": -7.140769669508912e-07
+    },
+    "usual/alarm/internal": {
+      "confirmed": -2.4382693479960866e-07,
+      "corrected": -5.227324128552954e-07,
+      "lower": -2.2956442542221305e-06,
+      "mean": -7.665593476549076e-07
+    },
+    "usual/alarm/switch": {
+      "confirmed": 8.096698842076604e-07,
+      "corrected": 1.7043243509937833e-06,
+      "lower": -3.294495964203639e-06,
+      "mean": 2.5139942352014324e-06
+    },
+    "usual/fourth/difference": {
+      "confirmed": -3.634252793752522e-08,
+      "corrected": 1.0915635024340734e-09,
+      "lower": -2.0388772626822136e-07,
+      "mean": -3.5250964435091554e-08
+    },
+    "usual/fourth/direct": {
+      "confirmed": -7.216118236736555e-08,
+      "corrected": -4.779272714564697e-07,
+      "lower": -1.7872558675356928e-06,
+      "mean": -5.500884538238175e-07
+    },
+    "usual/fourth/internal": {
+      "confirmed": -1.0850371030489076e-07,
+      "corrected": -4.7683570795403536e-07,
+      "lower": -1.9688376723492994e-06,
+      "mean": -5.853394182589212e-07
+    },
+    "usual/fourth/switch": {
+      "confirmed": 4.6294809761773084e-07,
+      "corrected": 8.76598901758547e-07,
+      "lower": -1.6283069709017888e-06,
+      "mean": 1.3395469993762753e-06
+    }
+  },
+  "critical": 2.5215183936503287,
+  "draws": 20000,
+  "maxError": 5.802175688691957e-20,
+  "run": 3464,
+  "seal": "2d1bb35363219c30bc6027ceeda520f866bb91e49b295289b5c262b8b57c7497",
+  "seeds": [
+    346401,
+    346402
+  ],
+  "source": "7cb41e5a711da66b66396a7723e7d7ff641be0f2d3f9009c2c2e2a63bb090d61"
+}

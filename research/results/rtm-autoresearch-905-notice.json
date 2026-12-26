@@ -1,0 +1,105 @@
+{
+  "checks": {
+    "flipped": {
+      "maxConditionalDiff": 2.220446049250313e-16,
+      "neutralEqualFloat32": true
+    },
+    "none": {
+      "maxConditionalDiff": 2.220446049250313e-16,
+      "neutralEqualFloat32": true
+    }
+  },
+  "direct": {
+    "bilinear": {
+      "flipped": {
+        "827": {
+          "countOver0001": 220,
+          "fraction": 0.4296875,
+          "max": 0.05216438470874652,
+          "meanMatched": 0.0014237285566552134
+        },
+        "848": {
+          "countOver0001": 237,
+          "fraction": 0.462890625,
+          "max": 0.1883153662335129,
+          "meanMatched": 0.001873497065961864
+        },
+        "886": {
+          "countOver0001": 225,
+          "fraction": 0.439453125,
+          "max": 0.06678337846251922,
+          "meanMatched": 0.0016007133550730015
+        }
+      },
+      "none": {
+        "827": {
+          "countOver0001": 147,
+          "fraction": 0.287109375,
+          "max": 0.029281153562092516,
+          "meanMatched": 0.0006846970444081295
+        },
+        "848": {
+          "countOver0001": 155,
+          "fraction": 0.302734375,
+          "max": 0.06183267457906982,
+          "meanMatched": 0.0007789839870474245
+        },
+        "886": {
+          "countOver0001": 139,
+          "fraction": 0.271484375,
+          "max": 0.030010232792418073,
+          "meanMatched": 0.0006596850964998818
+        }
+      }
+    },
+    "linear": {
+      "flipped": {
+        "827": {
+          "countOver0001": 272,
+          "fraction": 0.53125,
+          "max": 0.17309441688671656,
+          "meanMatched": 0.005673207578620459
+        },
+        "848": {
+          "countOver0001": 305,
+          "fraction": 0.595703125,
+          "max": 0.5146141447194329,
+          "meanMatched": 0.006938160969690027
+        },
+        "886": {
+          "countOver0001": 288,
+          "fraction": 0.5625,
+          "max": 0.24189488868246584,
+          "meanMatched": 0.006333437709856861
+        }
+      },
+      "none": {
+        "827": {
+          "countOver0001": 204,
+          "fraction": 0.3984375,
+          "max": 0.11074988378331176,
+          "meanMatched": 0.0026050744725694343
+        },
+        "848": {
+          "countOver0001": 216,
+          "fraction": 0.421875,
+          "max": 0.1750689077113902,
+          "meanMatched": 0.002845421785811502
+        },
+        "886": {
+          "countOver0001": 198,
+          "fraction": 0.38671875,
+          "max": 0.11877675582362517,
+          "meanMatched": 0.002317174004495828
+        }
+      }
+    }
+  },
+  "heldTargets": 3072,
+  "newTargets": 0,
+  "parent": "7c534c736c954a8e5d5c62a4c284dcf6923970c980ae841187823fcb1cfea447",
+  "run": 905,
+  "sensitive": true,
+  "simulatedNotices": true,
+  "usesHeldLabels": false
+}

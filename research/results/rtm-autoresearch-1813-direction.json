@@ -1,0 +1,1002 @@
+{
+  "definitions": {
+    "B": "base_weight",
+    "H": "same_mixed",
+    "I": "internal"
+  },
+  "exploratory": true,
+  "newTargets": 0,
+  "noPositiveAtTen": {
+    "BH": 1,
+    "BI": 3,
+    "HI": 4
+  },
+  "panels": {
+    "fresh_shifted": {
+      "0.01": {
+        "matched": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.00038866701986468855,
+            "linear": 0.0005335877666043771,
+            "noPositive": false,
+            "quadratic": 0.0001449207467396885,
+            "upper": 0.00038866701986468855
+          },
+          "BI": {
+            "bestStrength": 0.2761844010328017,
+            "gain": -0.0004090977773882343,
+            "linear": 0.0005048192580552834,
+            "noPositive": false,
+            "quadratic": 0.0009139170354435177,
+            "upper": 6.97116022079109e-05
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0007977647972529228,
+            "linear": -0.0003305177778725473,
+            "noPositive": true,
+            "quadratic": 0.0004672470193803755,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0006536397087762713,
+            "linear": 0.0010820532971934527,
+            "noPositive": false,
+            "quadratic": 0.00042841358841718135,
+            "upper": 0.0006536397087762713
+          },
+          "BI": {
+            "bestStrength": 0.6143001088079799,
+            "gain": 0.0003059889740145427,
+            "linear": 0.0016445221443048405,
+            "noPositive": false,
+            "quadratic": 0.0013385331702902977,
+            "upper": 0.0005051150660917979
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0003476507347617286,
+            "linear": -4.9735421351590145e-05,
+            "noPositive": true,
+            "quadratic": 0.00029791531341013844,
+            "upper": -0.0
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.08270278591061819,
+            "gain": -0.00018491754625599155,
+            "linear": 3.664821073032714e-05,
+            "noPositive": false,
+            "quadratic": 0.0002215657569863187,
+            "upper": 1.515454563018733e-06
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.002621858693647311,
+            "linear": -0.0009792961356791016,
+            "noPositive": true,
+            "quadratic": 0.0016425625579682094,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0024369411473913194,
+            "linear": -0.0015731264400549254,
+            "noPositive": true,
+            "quadratic": 0.000863814707336394,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.6142083476617598,
+            "gain": 7.215792366324636e-05,
+            "linear": 0.00038806269393866326,
+            "noPositive": false,
+            "quadratic": 0.0003159047702754169,
+            "upper": 0.00011917567301661879
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.0017217396228952908,
+            "linear": -0.00037561508754710253,
+            "noPositive": true,
+            "quadratic": 0.0013461245353481883,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0017938975465585372,
+            "linear": -0.0012118036055523145,
+            "noPositive": true,
+            "quadratic": 0.0005820939410062227,
+            "upper": -0.0
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.004485675854366655,
+            "gain": -0.0001222512548636756,
+            "linear": 1.1066874868925953e-06,
+            "noPositive": false,
+            "quadratic": 0.0001233579423505682,
+            "upper": 2.4821206691419147e-09
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.0014930992958248346,
+            "linear": -0.00020294424041540594,
+            "noPositive": true,
+            "quadratic": 0.0012901550554094286,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.001370848040961159,
+            "linear": -0.0006267210237464562,
+            "noPositive": true,
+            "quadratic": 0.0007441270172147028,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.7901581634967294,
+            "gain": 7.088757602616291e-05,
+            "linear": 0.0001930409133162267,
+            "noPositive": false,
+            "quadratic": 0.00012215333729006378,
+            "upper": 7.626642677284051e-05
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.0008269115493832746,
+            "linear": -0.00020470723565901361,
+            "noPositive": true,
+            "quadratic": 0.000622204313724261,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0008977991254094375,
+            "linear": -0.0005975521541914621,
+            "noPositive": true,
+            "quadratic": 0.0003002469712179754,
+            "upper": -0.0
+          }
+        }
+      }
+    },
+    "fresh_usual": {
+      "0.01": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.05456805620851006,
+            "gain": -0.0003348168215240449,
+            "linear": 4.101704736522271e-05,
+            "noPositive": false,
+            "quadratic": 0.0003758338688892676,
+            "upper": 1.1191102730662961e-06
+          },
+          "BI": {
+            "bestStrength": 0.06587201889089225,
+            "gain": -0.0011484522896385019,
+            "linear": 0.00017425937559952583,
+            "noPositive": false,
+            "quadratic": 0.0013227116652380277,
+            "upper": 5.7394084407035275e-06
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.000813635468114457,
+            "linear": -0.0004582050235332494,
+            "noPositive": true,
+            "quadratic": 0.00035543044458120757,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.889387714190241,
+            "gain": 0.0002860136112143308,
+            "linear": 0.0006532743140964391,
+            "noPositive": false,
+            "quadratic": 0.0003672607028821083,
+            "upper": 0.00029050707447671474
+          },
+          "BI": {
+            "bestStrength": 0.8428301744224721,
+            "gain": 0.0011185624441777675,
+            "linear": 0.0027499276617553702,
+            "noPositive": false,
+            "quadratic": 0.0016313652175776027,
+            "upper": 0.0011588610054032297
+          },
+          "HI": {
+            "bestStrength": 1.0,
+            "gain": 0.0008325488329634367,
+            "linear": 0.0014743595153515806,
+            "noPositive": false,
+            "quadratic": 0.0006418106823881437,
+            "upper": 0.0008325488329634368
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.0,
+            "gain": -0.0008086278034778738,
+            "linear": -0.0004404243601598744,
+            "noPositive": true,
+            "quadratic": 0.0003682034433179994,
+            "upper": -0.0
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.002395567086341588,
+            "linear": -0.0008925317025777649,
+            "noPositive": true,
+            "quadratic": 0.001503035383763823,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.001586939282863714,
+            "linear": -0.0010119565662780755,
+            "noPositive": true,
+            "quadratic": 0.0005749827165856386,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.35921725111689445,
+            "gain": -0.00011954978169870234,
+            "linear": 0.0003050398169813415,
+            "noPositive": false,
+            "quadratic": 0.00042458959868004386,
+            "upper": 5.478778226861904e-05
+          },
+          "BI": {
+            "bestStrength": 0.5853089763162818,
+            "gain": 0.00042198834715867495,
+            "linear": 0.00289528228046154,
+            "noPositive": false,
+            "quadratic": 0.0024732939333028652,
+            "upper": 0.0008473173538618069
+          },
+          "HI": {
+            "bestStrength": 0.7324739245229156,
+            "gain": 0.0005415381288573773,
+            "linear": 0.001706266882778328,
+            "noPositive": false,
+            "quadratic": 0.0011647287539209507,
+            "upper": 0.0006248979999560618
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.0,
+            "gain": -0.0003012610715515396,
+            "linear": -0.0001399976191968642,
+            "noPositive": true,
+            "quadratic": 0.0001612634523546754,
+            "upper": -0.0
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.001644367954425352,
+            "linear": -0.0005139344994135185,
+            "noPositive": true,
+            "quadratic": 0.0011304334550118335,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0013431068828738124,
+            "linear": -0.0007325551446822727,
+            "noPositive": true,
+            "quadratic": 0.0006105517381915397,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.7358760871973226,
+            "gain": 9.982918997300527e-05,
+            "linear": 0.0003114428197376303,
+            "noPositive": false,
+            "quadratic": 0.00021161362976462503,
+            "upper": 0.00011459166178711422
+          },
+          "BI": {
+            "bestStrength": 0.5461588672810808,
+            "gain": 0.00012251810889107873,
+            "linear": 0.001449653241400011,
+            "noPositive": false,
+            "quadratic": 0.0013271351325089323,
+            "upper": 0.00039587048613668857
+          },
+          "HI": {
+            "bestStrength": 0.5182392357671204,
+            "gain": 2.2688918918073453e-05,
+            "linear": 0.0006446699933382633,
+            "noPositive": false,
+            "quadratic": 0.0006219810744201898,
+            "upper": 0.0001670466423348081
+          }
+        }
+      }
+    },
+    "new_shifted": {
+      "0.01": {
+        "matched": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0008139235079856616,
+            "linear": 0.0011483517766907206,
+            "noPositive": false,
+            "quadratic": 0.0003344282687050591,
+            "upper": 0.0008139235079856615
+          },
+          "BI": {
+            "bestStrength": 0.9816233562080623,
+            "gain": 0.0012925070841256076,
+            "linear": 0.0026343305935810357,
+            "noPositive": false,
+            "quadratic": 0.001341823509455428,
+            "upper": 0.0012929602193162966
+          },
+          "HI": {
+            "bestStrength": 1.0,
+            "gain": 0.00047858357613994595,
+            "linear": 0.0008750063054761068,
+            "noPositive": false,
+            "quadratic": 0.0003964227293361608,
+            "upper": 0.00047858357613994595
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.003193244507947904,
+            "linear": 0.004060800106114142,
+            "noPositive": false,
+            "quadratic": 0.0008675555981662378,
+            "upper": 0.003193244507947904
+          },
+          "BI": {
+            "bestStrength": 1.0,
+            "gain": 0.004952527145199864,
+            "linear": 0.007498325935972222,
+            "noPositive": false,
+            "quadratic": 0.002545798790772357,
+            "upper": 0.004952527145199864
+          },
+          "HI": {
+            "bestStrength": 1.0,
+            "gain": 0.0017592826372519604,
+            "linear": 0.002419973664480219,
+            "noPositive": false,
+            "quadratic": 0.0006606910272282583,
+            "upper": 0.0017592826372519604
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.3507939122743748,
+            "gain": -0.0001017037910915064,
+            "linear": 0.00023911270186060857,
+            "noPositive": false,
+            "quadratic": 0.00034081649295211497,
+            "upper": 4.193964008008952e-05
+          },
+          "BI": {
+            "bestStrength": 0.3851141624010491,
+            "gain": -0.0003146487834542605,
+            "linear": 0.001054748829124637,
+            "noPositive": false,
+            "quadratic": 0.0013693976125788976,
+            "upper": 0.00020309935593591094
+          },
+          "HI": {
+            "bestStrength": 0.30090801041508725,
+            "gain": -0.0002129449923627541,
+            "linear": 0.0003218454650703237,
+            "noPositive": false,
+            "quadratic": 0.0005347904574330778,
+            "upper": 4.842293927771478e-05
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0019404320095643968,
+            "linear": 0.0025746474963480124,
+            "noPositive": false,
+            "quadratic": 0.0006342154867836156,
+            "upper": 0.0019404320095643968
+          },
+          "BI": {
+            "bestStrength": 0.9163718152492881,
+            "gain": 0.001547366549126128,
+            "linear": 0.003405521319039764,
+            "noPositive": false,
+            "quadratic": 0.0018581547699136362,
+            "upper": 0.0015603618764993095
+          },
+          "HI": {
+            "bestStrength": 0.16594363689542319,
+            "gain": -0.00039306546043826884,
+            "linear": 0.000195256607109385,
+            "noPositive": false,
+            "quadratic": 0.0005883220675476538,
+            "upper": 1.6200795755796046e-05
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.2241155102521995,
+            "gain": -7.368341655712707e-05,
+            "linear": 5.985692241677589e-05,
+            "noPositive": false,
+            "quadratic": 0.00013354033897390295,
+            "upper": 6.7074323547810234e-06
+          },
+          "BI": {
+            "bestStrength": 0.3760416903937511,
+            "gain": -0.00018550951820225925,
+            "linear": 0.0005627643118924175,
+            "noPositive": false,
+            "quadratic": 0.0007482738300946767,
+            "upper": 0.00010581142156865042
+          },
+          "HI": {
+            "bestStrength": 0.3426029665526628,
+            "gain": -0.00011182610164513218,
+            "linear": 0.00024340963309489897,
+            "noPositive": false,
+            "quadratic": 0.00035523573474003116,
+            "upper": 4.16964311929038e-05
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0006791383479357038,
+            "linear": 0.0008849347134149864,
+            "noPositive": false,
+            "quadratic": 0.0002057963654792826,
+            "upper": 0.0006791383479357038
+          },
+          "BI": {
+            "bestStrength": 0.253720875995594,
+            "gain": -0.0004777257579410693,
+            "linear": 0.0004921610724435529,
+            "noPositive": false,
+            "quadratic": 0.0009698868303846222,
+            "upper": 6.243576921565461e-05
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0011568641058767731,
+            "linear": -0.0006899784273648323,
+            "noPositive": true,
+            "quadratic": 0.00046688567851194086,
+            "upper": -0.0
+          }
+        }
+      }
+    },
+    "new_usual": {
+      "0.01": {
+        "matched": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0010997905127112656,
+            "linear": 0.001625407865140293,
+            "noPositive": false,
+            "quadratic": 0.0005256173524290273,
+            "upper": 0.0010997905127112656
+          },
+          "BI": {
+            "bestStrength": 0.6371628142263475,
+            "gain": 0.0004336155317399143,
+            "linear": 0.002014275472940732,
+            "noPositive": false,
+            "quadratic": 0.0015806599412008177,
+            "upper": 0.0006417107144830119
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0006661749809713513,
+            "linear": -0.0001248641339925969,
+            "noPositive": true,
+            "quadratic": 0.0005413108469787544,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.00032841189488311273,
+            "linear": 0.0005879723691272469,
+            "noPositive": false,
+            "quadratic": 0.00025956047424413413,
+            "upper": 0.00032841189488311273
+          },
+          "BI": {
+            "bestStrength": 0.17688715029715685,
+            "gain": -0.0015582076409155349,
+            "linear": 0.0008530360504891399,
+            "noPositive": false,
+            "quadratic": 0.002411243691404675,
+            "upper": 7.544555803588278e-05
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0018866195357986476,
+            "linear": -0.00047946360928964615,
+            "noPositive": true,
+            "quadratic": 0.0014071559265090015,
+            "upper": -0.0
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.25820029766416835,
+            "gain": -0.000234617840857973,
+            "linear": 0.0002505313106743066,
+            "noPositive": false,
+            "quadratic": 0.0004851491515322796,
+            "upper": 3.23436294951501e-05
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.00243345909941535,
+            "linear": -0.00029191055686659606,
+            "noPositive": true,
+            "quadratic": 0.002141548542548754,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.002198841258557377,
+            "linear": -0.0013565650778463879,
+            "noPositive": true,
+            "quadratic": 0.000842276180710989,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.5243625247202395,
+            "gain": 2.4099537557928374e-05,
+            "linear": 0.0005187021666915868,
+            "noPositive": false,
+            "quadratic": 0.0004946026291336584,
+            "upper": 0.00013599398885212946
+          },
+          "BI": {
+            "bestStrength": 0.14004228014216422,
+            "gain": -0.0014362303098098134,
+            "linear": 0.0005587683116630754,
+            "noPositive": false,
+            "quadratic": 0.0019949986214728888,
+            "upper": 3.912559421824227e-05
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0014603298473677417,
+            "linear": -0.0007517793765991824,
+            "noPositive": true,
+            "quadratic": 0.0007085504707685593,
+            "upper": -0.0
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.0,
+            "gain": -0.0005645925907921678,
+            "linear": -0.0002984162511968743,
+            "noPositive": true,
+            "quadratic": 0.00026617633959529353,
+            "upper": -0.0
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.002083849315836453,
+            "linear": -0.0008342263187082069,
+            "noPositive": true,
+            "quadratic": 0.001249622997128246,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.001519256725044285,
+            "linear": -0.0010154908419056944,
+            "noPositive": true,
+            "quadratic": 0.0005037658831385908,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.4570934855487195,
+            "gain": -1.7421989999072407e-05,
+            "linear": 0.00018560067709329556,
+            "noPositive": false,
+            "quadratic": 0.00020302266709236797,
+            "upper": 4.241843020638842e-05
+          },
+          "BI": {
+            "bestStrength": 0.06651771207665652,
+            "gain": -0.0007523023380543725,
+            "linear": 0.00011544054212001746,
+            "noPositive": false,
+            "quadratic": 0.00086774288017439,
+            "upper": 3.839420371356231e-06
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0007348803480553001,
+            "linear": -0.0003780076075534287,
+            "noPositive": true,
+            "quadratic": 0.0003568727405018714,
+            "upper": -0.0
+          }
+        }
+      }
+    },
+    "old_shifted": {
+      "0.01": {
+        "matched": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0015119944293028181,
+            "linear": 0.001906373521165414,
+            "noPositive": false,
+            "quadratic": 0.00039437909186259586,
+            "upper": 0.0015119944293028181
+          },
+          "BI": {
+            "bestStrength": 0.6521010899604495,
+            "gain": 0.0007179528097383259,
+            "linear": 0.003078070051255181,
+            "noPositive": false,
+            "quadratic": 0.0023601172415168552,
+            "upper": 0.00100360641769906
+          },
+          "HI": {
+            "bestStrength": 0.14743076279294431,
+            "gain": -0.0007940416195644923,
+            "linear": 0.0003320373682885662,
+            "noPositive": false,
+            "quadratic": 0.0011260789878530584,
+            "upper": 2.4476261241272546e-05
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.6612721687548556,
+            "gain": 0.00018943572338489534,
+            "linear": 0.000776752570573979,
+            "noPositive": false,
+            "quadratic": 0.0005873168471890837,
+            "upper": 0.00025682242846468206
+          },
+          "BI": {
+            "bestStrength": 0.23480118798595492,
+            "gain": -0.0009986616977360196,
+            "linear": 0.0008841930747867357,
+            "noPositive": false,
+            "quadratic": 0.0018828547725227554,
+            "upper": 0.00010380479218443992
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.001188097421120915,
+            "linear": -0.0005975480553719496,
+            "noPositive": true,
+            "quadratic": 0.0005905493657489654,
+            "upper": -0.0
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.9937988161859104,
+            "gain": 0.0004934706413531748,
+            "linear": 0.000993138345262157,
+            "noPositive": false,
+            "quadratic": 0.0004996677039089822,
+            "upper": 0.0004934898559151828
+          },
+          "BI": {
+            "bestStrength": 0.014609944615217774,
+            "gain": -0.0019896124327485193,
+            "linear": 5.98861207099957e-05,
+            "noPositive": false,
+            "quadratic": 0.002049498553458515,
+            "upper": 4.3746645339664166e-07
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.002483083074101694,
+            "linear": -0.0016552853865081194,
+            "noPositive": true,
+            "quadratic": 0.0008277976875935747,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 0.8846056075472981,
+            "gain": 0.00030862643090687203,
+            "linear": 0.0007098509903653786,
+            "noPositive": false,
+            "quadratic": 0.00040122455945850664,
+            "upper": 0.0003139690833001085
+          },
+          "BI": {
+            "bestStrength": 0.3170635582276267,
+            "gain": -0.0005833190106940556,
+            "linear": 0.0010110025062289528,
+            "noPositive": false,
+            "quadratic": 0.0015943215169230084,
+            "upper": 0.00016027602600100007
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0008919454416009276,
+            "linear": -0.0002601215664342494,
+            "noPositive": true,
+            "quadratic": 0.0006318238751666782,
+            "upper": -0.0
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "BH": {
+            "bestStrength": 0.03047710448420762,
+            "gain": -0.00019854877210193078,
+            "linear": 1.288795867114033e-05,
+            "noPositive": false,
+            "quadratic": 0.0002114367307730711,
+            "upper": 1.963938315042467e-07
+          },
+          "BI": {
+            "bestStrength": 0.0,
+            "gain": -0.0018342543783047838,
+            "linear": -0.0009182699986778646,
+            "noPositive": true,
+            "quadratic": 0.0009159843796269192,
+            "upper": -0.0
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.001635705606202853,
+            "linear": -0.001212996651946877,
+            "noPositive": true,
+            "quadratic": 0.0004227089542559761,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0008015709715085834,
+            "linear": 0.0009685446396266173,
+            "noPositive": false,
+            "quadratic": 0.00016697366811803394,
+            "upper": 0.0008015709715085834
+          },
+          "BI": {
+            "bestStrength": 1.0,
+            "gain": 0.001256264984812988,
+            "linear": 0.0020803001136538626,
+            "noPositive": false,
+            "quadratic": 0.0008240351288408746,
+            "upper": 0.001256264984812988
+          },
+          "HI": {
+            "bestStrength": 1.0,
+            "gain": 0.00045469401330440473,
+            "linear": 0.0008393842205349896,
+            "noPositive": false,
+            "quadratic": 0.00038469020723058483,
+            "upper": 0.00045469401330440473
+          }
+        }
+      }
+    },
+    "old_usual": {
+      "0.01": {
+        "matched": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0011999287727998825,
+            "linear": 0.0014087105810196953,
+            "noPositive": false,
+            "quadratic": 0.00020878180821981278,
+            "upper": 0.0011999287727998825
+          },
+          "BI": {
+            "bestStrength": 1.0,
+            "gain": 0.002659811244024715,
+            "linear": 0.003967856259987457,
+            "noPositive": false,
+            "quadratic": 0.0013080450159627423,
+            "upper": 0.002659811244024715
+          },
+          "HI": {
+            "bestStrength": 1.0,
+            "gain": 0.0014598824712248326,
+            "linear": 0.0020326438217625237,
+            "noPositive": false,
+            "quadratic": 0.0005727613505376911,
+            "upper": 0.0014598824712248326
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0017889615072930881,
+            "linear": 0.002335531746201774,
+            "noPositive": false,
+            "quadratic": 0.0005465702389086861,
+            "upper": 0.001788961507293088
+          },
+          "BI": {
+            "bestStrength": 1.0,
+            "gain": 0.0016015538432187365,
+            "linear": 0.0031465312417605683,
+            "noPositive": false,
+            "quadratic": 0.0015449773985418318,
+            "upper": 0.0016015538432187365
+          },
+          "HI": {
+            "bestStrength": 0.2177001740957061,
+            "gain": -0.0001874076640743516,
+            "linear": 0.0001445225159638874,
+            "noPositive": false,
+            "quadratic": 0.000331930180038239,
+            "upper": 1.5731288443043876e-05
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.000775100002263801,
+            "linear": 0.00105770079162223,
+            "noPositive": false,
+            "quadratic": 0.00028260078935842903,
+            "upper": 0.0007751000022638009
+          },
+          "BI": {
+            "bestStrength": 0.6554322417511952,
+            "gain": 0.0005083433985994812,
+            "linear": 0.0021436006427599345,
+            "noPositive": false,
+            "quadratic": 0.0016352572441604531,
+            "upper": 0.0007024924873517234
+          },
+          "HI": {
+            "bestStrength": 0.33912697542547765,
+            "gain": -0.00026675660366431986,
+            "linear": 0.0005623339302205214,
+            "noPositive": false,
+            "quadratic": 0.0008290905338848413,
+            "upper": 9.535130246740352e-05
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0007217623413241503,
+            "linear": 0.0011241909700084286,
+            "noPositive": false,
+            "quadratic": 0.0004024286286842783,
+            "upper": 0.0007217623413241503
+          },
+          "BI": {
+            "bestStrength": 0.3376262107607259,
+            "gain": -0.0005157612655875138,
+            "linear": 0.0010724299936171592,
+            "noPositive": false,
+            "quadratic": 0.001588191259204673,
+            "upper": 0.00018104023752555547
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.001237523606911664,
+            "linear": -0.000573202637198558,
+            "noPositive": true,
+            "quadratic": 0.0006643209697131061,
+            "upper": -0.0
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0004547295311438243,
+            "linear": 0.0006050977183040477,
+            "noPositive": false,
+            "quadratic": 0.00015036818716022344,
+            "upper": 0.0004547295311438243
+          },
+          "BI": {
+            "bestStrength": 0.34592607611107057,
+            "gain": -0.0003825990918111116,
+            "linear": 0.0008590097481341995,
+            "noPositive": false,
+            "quadratic": 0.0012416088399453112,
+            "upper": 0.00014857693575661134
+          },
+          "HI": {
+            "bestStrength": 0.0,
+            "gain": -0.0008373286229549359,
+            "linear": -0.00013481772595959883,
+            "noPositive": true,
+            "quadratic": 0.0007025108969953371,
+            "upper": -0.0
+          }
+        },
+        "mismatch": {
+          "BH": {
+            "bestStrength": 1.0,
+            "gain": 0.0003000914168209551,
+            "linear": 0.00045892488701134294,
+            "noPositive": false,
+            "quadratic": 0.00015883347019038786,
+            "upper": 0.0003000914168209551
+          },
+          "BI": {
+            "bestStrength": 0.42438881676878504,
+            "gain": -0.00016140778935846978,
+            "linear": 0.0009059461552616888,
+            "noPositive": false,
+            "quadratic": 0.0010673539446201586,
+            "upper": 0.0001922367084438691
+          },
+          "HI": {
+            "bestStrength": 0.09544083556669486,
+            "gain": -0.00046149920617942486,
+            "linear": 0.00010887374140400178,
+            "noPositive": false,
+            "quadratic": 0.0005703729475834266,
+            "upper": 5.195500425435096e-06
+          }
+        }
+      }
+    }
+  },
+  "run": 1813,
+  "source": "c281fb282d4f47ff5c9f7f279e63a9ca473293ed88be736c485909f32851ceda"
+}

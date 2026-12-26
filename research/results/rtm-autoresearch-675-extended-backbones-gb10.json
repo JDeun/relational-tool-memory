@@ -1,0 +1,1011 @@
+{
+  "archiveSha256": "47cf29651b7dc25ccdc2f7f19606f36213f6fb25d7ec972480e76fbf2cb4365d",
+  "models": {
+    "gemma-12b": {
+      "adaptation": {
+        "batchSize": 16,
+        "firstLoss": 0.5945621132850647,
+        "hiddenSize": 3840,
+        "lastLoss": 0.5488905906677246,
+        "layer": "model.language_model.layers.23",
+        "parameters": 249665,
+        "preciseToolHead": true,
+        "seed": 67201,
+        "sha256": "4d2800ba51883cf97c48d397b5a0caf998edbda74a37248c1ab2020cb15883e3",
+        "steps": 64
+      },
+      "environment": {
+        "device": "cuda",
+        "gpu": "NVIDIA GB10",
+        "precision": "torch.bfloat16",
+        "pytorch": "2.13.0+cu130",
+        "transformers": "5.14.0"
+      },
+      "mmluRevision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "model": "google/gemma-4-12B",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 110,
+          "afterLogLoss": 0.4083365220576525,
+          "beforeCorrect": 110,
+          "beforeLogLoss": 0.4083365220576525,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 58,
+          "afterLogLoss": 0.3625703528523445,
+          "beforeCorrect": 58,
+          "beforeLogLoss": 0.3625703528523445,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 46,
+          "afterLogLoss": 0.7223791778087616,
+          "beforeCorrect": 46,
+          "beforeLogLoss": 0.7223791778087616,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 48,
+          "afterLogLoss": 0.6367554068565369,
+          "beforeCorrect": 48,
+          "beforeLogLoss": 0.6367554068565369,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 53,
+          "afterLogLoss": 0.5852334648370743,
+          "beforeCorrect": 53,
+          "beforeLogLoss": 0.5852334648370743,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 176,
+          "afterLogLoss": 0.6407224849650734,
+          "beforeCorrect": 176,
+          "beforeLogLoss": 0.6407224849650734,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "ordinaryTokenizerDefault": true,
+      "publicInputs": {
+        "arc.parquet": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+        "eng_Latn.jsonl": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+        "jpn_Jpan.jsonl": "c5cc2184b7468196ea8a1c37382ab9e80640edd410266a381a42a05cbc0d2605",
+        "kor_Hang.jsonl": "e995f945e9dd7a87ed9c2c727b3fac01cf0e82fa94989cf448266d4f1c136fe2",
+        "mmlu-revision": "7f954e250332603a0f75b97690966c5d970e4c72c762b8b74aa661884807231a",
+        "mmlu.parquet": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+        "spa_Latn.jsonl": "04741f3bc179d9d21a71d5fc0fa3eb1873986d0bef1ad47fbbbb3f710428a5b9"
+      },
+      "release": "4d65e041524334519253f0ae3726af8909e504d8",
+      "revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+      "run": 675,
+      "seconds": 1075.0044541568495,
+      "signedSeal": "dea29c532de654447308eed5b2a68144c690b6cf75941715fe3fab73c76e86a0",
+      "tool": {
+        "anchorMAE": 0.026082564644831087,
+        "calibration": {
+          "RTM": [
+            {
+              "bias": 1.0410776329604328,
+              "scale": 1.0639122071270215
+            },
+            {
+              "bias": 1.2412921503106717,
+              "scale": 1.0072291202944876
+            },
+            {
+              "bias": 0.6964217291426799,
+              "scale": 0.9604082175508236
+            },
+            {
+              "bias": 0.313272501332756,
+              "scale": 0.9298362158646145
+            }
+          ],
+          "textMemory": [
+            {
+              "bias": 1.2437705503945105,
+              "scale": 0.8665592226452996
+            },
+            {
+              "bias": 0.38451136459328,
+              "scale": 0.4119939336803836
+            },
+            {
+              "bias": 0.171729205970197,
+              "scale": 0.14260648727177336
+            },
+            {
+              "bias": 0.32797410181255576,
+              "scale": 0.23673558462271221
+            }
+          ]
+        },
+        "embedMedianMsPerCase": 28.09613145655021,
+        "trials": {
+          "brier": {
+            "RTM": 0.15527035673079104,
+            "baseNoEvidence": 0.3007331862047447,
+            "empirical": 0.15910087178235063,
+            "exactLearned": 0.15241823875054622,
+            "releasedQwen": 0.15241628146285224,
+            "structural": 0.1703746608509057,
+            "textMemory": 0.2522894383547777
+          },
+          "cases": 1024,
+          "compared": {
+            "baseNoEvidence": {
+              "interval": [
+                0.13345614972863734,
+                0.1576683183619444
+              ],
+              "novel": 0.16764954879631472,
+              "overall": 0.14546282947395367
+            },
+            "empirical": {
+              "interval": [
+                0.0013901945045887028,
+                0.006247497342045549
+              ],
+              "novel": 0.009548056340215208,
+              "overall": 0.003830515051559602
+            },
+            "exactLearned": {
+              "interval": [
+                -0.0038144213312126074,
+                -0.0019057293969230245
+              ],
+              "novel": -0.003974761237099878,
+              "overall": -0.002852117980244772
+            },
+            "releasedQwen": {
+              "interval": [
+                -0.003808753353158474,
+                -0.0019142849742529674
+              ],
+              "novel": -0.003981856766437948,
+              "overall": -0.0028540752679387573
+            },
+            "structural": {
+              "interval": [
+                0.010843141214356625,
+                0.01940689557030352
+              ],
+              "novel": 0.009441304961029125,
+              "overall": 0.015104304120114655
+            },
+            "textMemory": {
+              "interval": [
+                0.0893740309560243,
+                0.10451598929939095
+              ],
+              "novel": 0.13002670349392384,
+              "overall": 0.09701908162398667
+            }
+          },
+          "passesPredictiveGate": true
+        }
+      },
+      "weightsSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22"
+    },
+    "gemma-e4b": {
+      "adaptation": {
+        "batchSize": 16,
+        "firstLoss": 0.5338759422302246,
+        "hiddenSize": 2560,
+        "lastLoss": 0.5507956147193909,
+        "layer": "model.language_model.layers.20",
+        "parameters": 166465,
+        "preciseToolHead": true,
+        "seed": 67201,
+        "sha256": "65d7f3c5298eedbed4928cb9395c3178246feb2d5ff7e861d0fb2824303b34e5",
+        "steps": 64
+      },
+      "environment": {
+        "device": "cuda",
+        "gpu": "NVIDIA GB10",
+        "precision": "torch.bfloat16",
+        "pytorch": "2.13.0+cu130",
+        "transformers": "5.14.0"
+      },
+      "mmluRevision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "model": "google/gemma-4-E4B",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 103,
+          "afterLogLoss": 0.47756314650177956,
+          "beforeCorrect": 103,
+          "beforeLogLoss": 0.47756314650177956,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 49,
+          "afterLogLoss": 0.5157307907938957,
+          "beforeCorrect": 49,
+          "beforeLogLoss": 0.5157307907938957,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 40,
+          "afterLogLoss": 0.8827135413885117,
+          "beforeCorrect": 40,
+          "beforeLogLoss": 0.8827135413885117,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 47,
+          "afterLogLoss": 0.6842151209712029,
+          "beforeCorrect": 47,
+          "beforeLogLoss": 0.6842151209712029,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 46,
+          "afterLogLoss": 0.6192912310361862,
+          "beforeCorrect": 46,
+          "beforeLogLoss": 0.6192912310361862,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 164,
+          "afterLogLoss": 0.7359206530085781,
+          "beforeCorrect": 164,
+          "beforeLogLoss": 0.7359206530085781,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "ordinaryTokenizerDefault": true,
+      "publicInputs": {
+        "arc.parquet": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+        "eng_Latn.jsonl": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+        "jpn_Jpan.jsonl": "c5cc2184b7468196ea8a1c37382ab9e80640edd410266a381a42a05cbc0d2605",
+        "kor_Hang.jsonl": "e995f945e9dd7a87ed9c2c727b3fac01cf0e82fa94989cf448266d4f1c136fe2",
+        "mmlu-revision": "7f954e250332603a0f75b97690966c5d970e4c72c762b8b74aa661884807231a",
+        "mmlu.parquet": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+        "spa_Latn.jsonl": "04741f3bc179d9d21a71d5fc0fa3eb1873986d0bef1ad47fbbbb3f710428a5b9"
+      },
+      "release": "4d65e041524334519253f0ae3726af8909e504d8",
+      "revision": "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd",
+      "run": 675,
+      "seconds": 483.02507488802075,
+      "signedSeal": "dea29c532de654447308eed5b2a68144c690b6cf75941715fe3fab73c76e86a0",
+      "tool": {
+        "anchorMAE": 0.030777567251877667,
+        "calibration": {
+          "RTM": [
+            {
+              "bias": -2.1339700075968397,
+              "scale": 0.9545511846094686
+            },
+            {
+              "bias": -1.5598104270508675,
+              "scale": 0.936776006218767
+            },
+            {
+              "bias": -1.2192219582253063,
+              "scale": 0.921235233320068
+            },
+            {
+              "bias": -0.2736467367473665,
+              "scale": 0.9441137252521469
+            }
+          ],
+          "textMemory": [
+            {
+              "bias": 0.20060380608511827,
+              "scale": 0.1415531156489169
+            },
+            {
+              "bias": 0.12249836830884277,
+              "scale": 0.20137325352322794
+            },
+            {
+              "bias": 0.6235672533093594,
+              "scale": 0.36157121446016155
+            },
+            {
+              "bias": 0.5369979990963278,
+              "scale": 0.32708039390367055
+            }
+          ]
+        },
+        "embedMedianMsPerCase": 15.154950888245367,
+        "trials": {
+          "brier": {
+            "RTM": 0.1558813937953845,
+            "baseNoEvidence": 0.3172724042046714,
+            "empirical": 0.15910087178235063,
+            "exactLearned": 0.15241823875054622,
+            "releasedQwen": 0.15241628146285224,
+            "structural": 0.1703746608509057,
+            "textMemory": 0.25784849056892145
+          },
+          "cases": 1024,
+          "compared": {
+            "baseNoEvidence": {
+              "interval": [
+                0.14786583806928294,
+                0.1745506368790808
+              ],
+              "novel": 0.20666193098342306,
+              "overall": 0.16139101040928688
+            },
+            "empirical": {
+              "interval": [
+                0.0006411279066305279,
+                0.005747629642303572
+              ],
+              "novel": 0.00931752452378332,
+              "overall": 0.0032194779869661218
+            },
+            "exactLearned": {
+              "interval": [
+                -0.004578392584687262,
+                -0.002331588875782417
+              ],
+              "novel": -0.004205293053531767,
+              "overall": -0.003463155044838253
+            },
+            "releasedQwen": {
+              "interval": [
+                -0.004573487788158866,
+                -0.0023430275738784757
+              ],
+              "novel": -0.004212388582869835,
+              "overall": -0.003465112332532237
+            },
+            "structural": {
+              "interval": [
+                0.010036607674795018,
+                0.01899381096833801
+              ],
+              "novel": 0.009210773144597237,
+              "overall": 0.014493267055521177
+            },
+            "textMemory": {
+              "interval": [
+                0.09390605881840451,
+                0.11001349456882055
+              ],
+              "novel": 0.1327320578464514,
+              "overall": 0.10196709677353694
+            }
+          },
+          "passesPredictiveGate": true
+        }
+      },
+      "weightsSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22"
+    },
+    "olmo-1b": {
+      "adaptation": {
+        "batchSize": 16,
+        "firstLoss": 0.616134762763977,
+        "hiddenSize": 2048,
+        "lastLoss": 0.550519585609436,
+        "layer": "model.layers.7",
+        "parameters": 133185,
+        "preciseToolHead": true,
+        "seed": 67201,
+        "sha256": "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840",
+        "steps": 64
+      },
+      "environment": {
+        "device": "cuda",
+        "gpu": "NVIDIA GB10",
+        "precision": "torch.bfloat16",
+        "pytorch": "2.13.0+cu130",
+        "transformers": "5.14.0"
+      },
+      "mmluRevision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "model": "allenai/OLMo-2-0425-1B",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 41,
+          "afterLogLoss": 1.3165276646614075,
+          "beforeCorrect": 41,
+          "beforeLogLoss": 1.3165276646614075,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 27,
+          "afterLogLoss": 1.2534287571907043,
+          "beforeCorrect": 27,
+          "beforeLogLoss": 1.2534287571907043,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 17,
+          "afterLogLoss": 1.4527498483657837,
+          "beforeCorrect": 17,
+          "beforeLogLoss": 1.4527498483657837,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 20,
+          "afterLogLoss": 1.3918286263942719,
+          "beforeCorrect": 20,
+          "beforeLogLoss": 1.3918286263942719,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 19,
+          "afterLogLoss": 1.3880422413349152,
+          "beforeCorrect": 19,
+          "beforeLogLoss": 1.3880422413349152,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 82,
+          "afterLogLoss": 1.2896144620159216,
+          "beforeCorrect": 82,
+          "beforeLogLoss": 1.2896144620159216,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "ordinaryTokenizerDefault": true,
+      "publicInputs": {
+        "arc.parquet": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+        "eng_Latn.jsonl": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+        "jpn_Jpan.jsonl": "c5cc2184b7468196ea8a1c37382ab9e80640edd410266a381a42a05cbc0d2605",
+        "kor_Hang.jsonl": "e995f945e9dd7a87ed9c2c727b3fac01cf0e82fa94989cf448266d4f1c136fe2",
+        "mmlu-revision": "7f954e250332603a0f75b97690966c5d970e4c72c762b8b74aa661884807231a",
+        "mmlu.parquet": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+        "spa_Latn.jsonl": "04741f3bc179d9d21a71d5fc0fa3eb1873986d0bef1ad47fbbbb3f710428a5b9"
+      },
+      "release": "4d65e041524334519253f0ae3726af8909e504d8",
+      "revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+      "run": 675,
+      "seconds": 63.57829863624647,
+      "signedSeal": "dea29c532de654447308eed5b2a68144c690b6cf75941715fe3fab73c76e86a0",
+      "tool": {
+        "anchorMAE": 0.029873288120317577,
+        "calibration": {
+          "RTM": [
+            {
+              "bias": -0.6596224944321586,
+              "scale": 0.9936671411466418
+            },
+            {
+              "bias": -0.6737122729220685,
+              "scale": 0.9613363160463078
+            },
+            {
+              "bias": -0.6045591203642067,
+              "scale": 1.0176037161021854
+            },
+            {
+              "bias": -0.5874801848331175,
+              "scale": 0.9866296696807386
+            }
+          ],
+          "textMemory": [
+            {
+              "bias": -0.4902049560317678,
+              "scale": 1.0435424683587475
+            },
+            {
+              "bias": -0.6445862253095997,
+              "scale": 0.9102180476404227
+            },
+            {
+              "bias": -0.2705332211361241,
+              "scale": 0.5744324678263018
+            },
+            {
+              "bias": -0.5983768999221362,
+              "scale": 1.3216057107551522
+            }
+          ]
+        },
+        "embedMedianMsPerCase": 3.5895940382033587,
+        "trials": {
+          "brier": {
+            "RTM": 0.15507078124127685,
+            "baseNoEvidence": 0.2713192372667761,
+            "empirical": 0.15910087178235063,
+            "exactLearned": 0.15241823875054622,
+            "releasedQwen": 0.15241628146285224,
+            "structural": 0.1703746608509057,
+            "textMemory": 0.251329706253771
+          },
+          "cases": 1024,
+          "compared": {
+            "baseNoEvidence": {
+              "interval": [
+                0.1068643521445738,
+                0.1258593468873649
+              ],
+              "novel": 0.15714439470903901,
+              "overall": 0.11624845602549923
+            },
+            "empirical": {
+              "interval": [
+                0.0015224032805152556,
+                0.006509943904784605
+              ],
+              "novel": 0.00852903633306864,
+              "overall": 0.004030090541073773
+            },
+            "exactLearned": {
+              "interval": [
+                -0.003656618254618254,
+                -0.0016237540210870863
+              ],
+              "novel": -0.0049937812442464435,
+              "overall": -0.002652542490730601
+            },
+            "releasedQwen": {
+              "interval": [
+                -0.003650765847041592,
+                -0.0016353831546120979
+              ],
+              "novel": -0.005000876773584512,
+              "overall": -0.0026544997784245863
+            },
+            "structural": {
+              "interval": [
+                0.010999150170539141,
+                0.019627067745727284
+              ],
+              "novel": 0.008422284953882558,
+              "overall": 0.015303879609628824
+            },
+            "textMemory": {
+              "interval": [
+                0.08876537285566197,
+                0.10362632606905542
+              ],
+              "novel": 0.12868748927423043,
+              "overall": 0.09625892501249411
+            }
+          },
+          "passesPredictiveGate": true
+        }
+      },
+      "weightsSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22"
+    },
+    "olmo3-7b": {
+      "adaptation": {
+        "batchSize": 16,
+        "firstLoss": 0.6420004367828369,
+        "hiddenSize": 4096,
+        "lastLoss": 0.5570957660675049,
+        "layer": "model.layers.15",
+        "parameters": 266305,
+        "preciseToolHead": true,
+        "seed": 67201,
+        "sha256": "8cf8932cb903bf9b7528cb008923930ad4ffbaf16b27ace792153bbf226e399f",
+        "steps": 64
+      },
+      "environment": {
+        "device": "cuda",
+        "gpu": "NVIDIA GB10",
+        "precision": "torch.bfloat16",
+        "pytorch": "2.13.0+cu130",
+        "transformers": "5.14.0"
+      },
+      "mmluRevision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "model": "allenai/Olmo-3-1025-7B",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 100,
+          "afterLogLoss": 0.5934237539768219,
+          "beforeCorrect": 100,
+          "beforeLogLoss": 0.5934237539768219,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 57,
+          "afterLogLoss": 0.34045445919036865,
+          "beforeCorrect": 57,
+          "beforeLogLoss": 0.34045445919036865,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 37,
+          "afterLogLoss": 1.002607449889183,
+          "beforeCorrect": 37,
+          "beforeLogLoss": 1.002607449889183,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 36,
+          "afterLogLoss": 1.0213425904512405,
+          "beforeCorrect": 36,
+          "beforeLogLoss": 1.0213425904512405,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 46,
+          "afterLogLoss": 0.7932235896587372,
+          "beforeCorrect": 46,
+          "beforeLogLoss": 0.7932235896587372,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 149,
+          "afterLogLoss": 0.9246455514640138,
+          "beforeCorrect": 149,
+          "beforeLogLoss": 0.9246455514640138,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "ordinaryTokenizerDefault": true,
+      "publicInputs": {
+        "arc.parquet": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+        "eng_Latn.jsonl": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+        "jpn_Jpan.jsonl": "c5cc2184b7468196ea8a1c37382ab9e80640edd410266a381a42a05cbc0d2605",
+        "kor_Hang.jsonl": "e995f945e9dd7a87ed9c2c727b3fac01cf0e82fa94989cf448266d4f1c136fe2",
+        "mmlu-revision": "7f954e250332603a0f75b97690966c5d970e4c72c762b8b74aa661884807231a",
+        "mmlu.parquet": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+        "spa_Latn.jsonl": "04741f3bc179d9d21a71d5fc0fa3eb1873986d0bef1ad47fbbbb3f710428a5b9"
+      },
+      "release": "4d65e041524334519253f0ae3726af8909e504d8",
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "run": 675,
+      "seconds": 590.5489247371443,
+      "signedSeal": "dea29c532de654447308eed5b2a68144c690b6cf75941715fe3fab73c76e86a0",
+      "tool": {
+        "anchorMAE": 0.02942760060185807,
+        "calibration": {
+          "RTM": [
+            {
+              "bias": -0.41388614824388653,
+              "scale": 1.4162271918303617
+            },
+            {
+              "bias": -0.4073449317530761,
+              "scale": 1.083543251225209
+            },
+            {
+              "bias": -0.17078234319583924,
+              "scale": 1.3510382729691943
+            },
+            {
+              "bias": 0.02795042604381521,
+              "scale": 1.0869609833669602
+            }
+          ],
+          "textMemory": [
+            {
+              "bias": -0.4330510104288339,
+              "scale": 1.2791099634407037
+            },
+            {
+              "bias": -0.5637942997599384,
+              "scale": 0.9913249156985748
+            },
+            {
+              "bias": -0.3066190863621225,
+              "scale": 1.1003417606845871
+            },
+            {
+              "bias": -0.35074207945434127,
+              "scale": 1.5980830716756182
+            }
+          ]
+        },
+        "embedMedianMsPerCase": 22.62231417989824,
+        "trials": {
+          "brier": {
+            "RTM": 0.15534655407475462,
+            "baseNoEvidence": 0.25004168188645925,
+            "empirical": 0.15910087178235063,
+            "exactLearned": 0.15241823875054622,
+            "releasedQwen": 0.15241628146285224,
+            "structural": 0.1703746608509057,
+            "textMemory": 0.24689689392083541
+          },
+          "cases": 1024,
+          "compared": {
+            "baseNoEvidence": {
+              "interval": [
+                0.0872483663455637,
+                0.10218295267693076
+              ],
+              "novel": 0.12918716918498457,
+              "overall": 0.09469512781170458
+            },
+            "empirical": {
+              "interval": [
+                0.0011486893998224575,
+                0.00633018552747534
+              ],
+              "novel": 0.008600580744786677,
+              "overall": 0.0037543177075959775
+            },
+            "exactLearned": {
+              "interval": [
+                -0.00404982438627693,
+                -0.0017930333251387285
+              ],
+              "novel": -0.004922236832528409,
+              "overall": -0.002928315324208397
+            },
+            "releasedQwen": {
+              "interval": [
+                -0.0040436148505348865,
+                -0.0018041543233262083
+              ],
+              "novel": -0.0049293323618664776,
+              "overall": -0.0029302726119023823
+            },
+            "structural": {
+              "interval": [
+                0.01068048054269044,
+                0.019496095680351228
+              ],
+              "novel": 0.008493829365600593,
+              "overall": 0.015028106776151032
+            },
+            "textMemory": {
+              "interval": [
+                0.08415049163675752,
+                0.09877528275015104
+              ],
+              "novel": 0.12123926765967516,
+              "overall": 0.09155033984608074
+            }
+          },
+          "passesPredictiveGate": true
+        }
+      },
+      "weightsSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22"
+    },
+    "qwen-4b": {
+      "adaptation": {
+        "batchSize": 16,
+        "firstLoss": 0.6527951955795288,
+        "hiddenSize": 2560,
+        "lastLoss": 0.5512088537216187,
+        "layer": "model.language_model.layers.15",
+        "parameters": 166465,
+        "preciseToolHead": true,
+        "seed": 67201,
+        "sha256": "ae545cc6a67b7ccb85e56a766849667c664c2929de97e9612fe3faf5f12a4e64",
+        "steps": 64
+      },
+      "environment": {
+        "device": "cuda",
+        "gpu": "NVIDIA GB10",
+        "precision": "torch.bfloat16",
+        "pytorch": "2.13.0+cu130",
+        "transformers": "5.14.0"
+      },
+      "mmluRevision": "c30699e8356da336a370243923dbaf21066bb9fe",
+      "model": "Qwen/Qwen3.5-4B-Base",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 116,
+          "afterLogLoss": 0.21910092886537313,
+          "beforeCorrect": 116,
+          "beforeLogLoss": 0.21910092886537313,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 59,
+          "afterLogLoss": 0.19710377044975758,
+          "beforeCorrect": 59,
+          "beforeLogLoss": 0.19710377044975758,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 51,
+          "afterLogLoss": 0.5616495162248611,
+          "beforeCorrect": 51,
+          "beforeLogLoss": 0.5616495162248611,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 47,
+          "afterLogLoss": 0.6647549942135811,
+          "beforeCorrect": 47,
+          "beforeLogLoss": 0.6647549942135811,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 49,
+          "afterLogLoss": 0.6309945732355118,
+          "beforeCorrect": 49,
+          "beforeLogLoss": 0.6309945732355118,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 185,
+          "afterLogLoss": 0.5872241049482111,
+          "beforeCorrect": 185,
+          "beforeLogLoss": 0.5872241049482111,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "ordinaryTokenizerDefault": true,
+      "publicInputs": {
+        "arc.parquet": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+        "eng_Latn.jsonl": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+        "jpn_Jpan.jsonl": "c5cc2184b7468196ea8a1c37382ab9e80640edd410266a381a42a05cbc0d2605",
+        "kor_Hang.jsonl": "e995f945e9dd7a87ed9c2c727b3fac01cf0e82fa94989cf448266d4f1c136fe2",
+        "mmlu-revision": "7f954e250332603a0f75b97690966c5d970e4c72c762b8b74aa661884807231a",
+        "mmlu.parquet": "74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7",
+        "spa_Latn.jsonl": "04741f3bc179d9d21a71d5fc0fa3eb1873986d0bef1ad47fbbbb3f710428a5b9"
+      },
+      "release": "4d65e041524334519253f0ae3726af8909e504d8",
+      "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+      "run": 675,
+      "seconds": 558.6988141350448,
+      "signedSeal": "dea29c532de654447308eed5b2a68144c690b6cf75941715fe3fab73c76e86a0",
+      "tool": {
+        "anchorMAE": 0.034904357235775396,
+        "calibration": {
+          "RTM": [
+            {
+              "bias": -0.1820662047706734,
+              "scale": 1.1882697293816804
+            },
+            {
+              "bias": -0.23142079721825723,
+              "scale": 0.8981954829628856
+            },
+            {
+              "bias": 0.039343362905552993,
+              "scale": 1.189204280219084
+            },
+            {
+              "bias": -0.09695781972252908,
+              "scale": 1.0660062544081128
+            }
+          ],
+          "textMemory": [
+            {
+              "bias": 3.7947655886256286,
+              "scale": 4.400867079863275
+            },
+            {
+              "bias": 2.8760270447902756,
+              "scale": 3.849713198682524
+            },
+            {
+              "bias": 2.723223322892595,
+              "scale": 3.212937490665788
+            },
+            {
+              "bias": 0.5978969514239247,
+              "scale": 0.9436345178117267
+            }
+          ]
+        },
+        "embedMedianMsPerCase": 25.60140480636619,
+        "trials": {
+          "brier": {
+            "RTM": 0.15562962516334522,
+            "baseNoEvidence": 0.25053467295985554,
+            "empirical": 0.15910087178235063,
+            "exactLearned": 0.15241823875054622,
+            "releasedQwen": 0.15241628146285224,
+            "structural": 0.1703746608509057,
+            "textMemory": 0.2772995679924715
+          },
+          "cases": 1024,
+          "compared": {
+            "baseNoEvidence": {
+              "interval": [
+                0.08742528350919036,
+                0.10240494112666236
+              ],
+              "novel": 0.13071891129716828,
+              "overall": 0.09490504779651035
+            },
+            "empirical": {
+              "interval": [
+                0.0008629977149819034,
+                0.006089276020890397
+              ],
+              "novel": 0.0088578000295609,
+              "overall": 0.0034712466190054206
+            },
+            "exactLearned": {
+              "interval": [
+                -0.004357937951278849,
+                -0.0020594488118765263
+              ],
+              "novel": -0.004665017547754188,
+              "overall": -0.003211386412798954
+            },
+            "releasedQwen": {
+              "interval": [
+                -0.004354996916739168,
+                -0.0020705018542587863
+              ],
+              "novel": -0.0046721130770922565,
+              "overall": -0.0032133437004929393
+            },
+            "structural": {
+              "interval": [
+                0.010148756152199442,
+                0.01934664745878434
+              ],
+              "novel": 0.008751048650374817,
+              "overall": 0.014745035687560474
+            },
+            "textMemory": {
+              "interval": [
+                0.1103201415705759,
+                0.13313154845954042
+              ],
+              "novel": 0.1556900451497846,
+              "overall": 0.12166994282912633
+            }
+          },
+          "passesPredictiveGate": true
+        }
+      },
+      "weightsSha256": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22"
+    }
+  },
+  "run": 675
+}

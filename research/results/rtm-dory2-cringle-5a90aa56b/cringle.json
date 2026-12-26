@@ -1,0 +1,900 @@
+{
+  "aggregate": {
+    "chosen": {
+      "flip": 1978,
+      "flipBoth": 1978,
+      "hits": 8057,
+      "hold": 1983,
+      "holdBoth": 1983,
+      "pairs": 3961,
+      "quartets": 927
+    },
+    "expanded": {
+      "flip": 1976,
+      "flipBoth": 1976,
+      "hits": 8058,
+      "hold": 1986,
+      "holdBoth": 1986,
+      "pairs": 3962,
+      "quartets": 926
+    },
+    "internal": {
+      "flip": 1950,
+      "flipBoth": 1950,
+      "hits": 8010,
+      "hold": 1966,
+      "holdBoth": 1965,
+      "pairs": 3915,
+      "quartets": 891
+    },
+    "opposite": {
+      "flip": 1950,
+      "flipBoth": 0,
+      "hits": 4110,
+      "hold": 1966,
+      "holdBoth": 1965,
+      "pairs": 1965,
+      "quartets": 0
+    },
+    "post": {
+      "flip": 1960,
+      "flipBoth": 1959,
+      "hits": 8022,
+      "hold": 1968,
+      "holdBoth": 1968,
+      "pairs": 3927,
+      "quartets": 906
+    },
+    "product": {
+      "flip": 1981,
+      "flipBoth": 1981,
+      "hits": 8062,
+      "hold": 1985,
+      "holdBoth": 1985,
+      "pairs": 3966,
+      "quartets": 932
+    },
+    "removed": {
+      "flip": 0,
+      "flipBoth": 0,
+      "hits": 6062,
+      "hold": 2048,
+      "holdBoth": 2007,
+      "pairs": 2007,
+      "quartets": 0
+    },
+    "soft": {
+      "flip": 2022,
+      "flipBoth": 2021,
+      "hits": 8141,
+      "hold": 2025,
+      "holdBoth": 2025,
+      "pairs": 4046,
+      "quartets": 990
+    },
+    "triangle": {
+      "flip": 1950,
+      "flipBoth": 1950,
+      "hits": 8010,
+      "hold": 1966,
+      "holdBoth": 1965,
+      "pairs": 3915,
+      "quartets": 891
+    }
+  },
+  "bySeed": {
+    "997301": {
+      "edits": {
+        "editRows": 16,
+        "required": 8,
+        "requiredMove": 8,
+        "unwantedMove": 0
+      },
+      "metrics": {
+        "chosen": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1013,
+          "hold": 251,
+          "holdBoth": 251,
+          "leaveMin": -7,
+          "pairs": 501,
+          "quartets": 120
+        },
+        "expanded": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1013,
+          "hold": 251,
+          "holdBoth": 251,
+          "leaveMin": -7,
+          "pairs": 501,
+          "quartets": 120
+        },
+        "internal": {
+          "flip": 248,
+          "flipBoth": 248,
+          "hits": 1007,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": 0,
+          "pairs": 495,
+          "quartets": 116
+        },
+        "opposite": {
+          "flip": 248,
+          "flipBoth": 0,
+          "hits": 511,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": 480,
+          "pairs": 247,
+          "quartets": 0
+        },
+        "post": {
+          "flip": 251,
+          "flipBoth": 251,
+          "hits": 1013,
+          "hold": 250,
+          "holdBoth": 250,
+          "leaveMin": -7,
+          "pairs": 501,
+          "quartets": 120
+        },
+        "product": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1014,
+          "hold": 252,
+          "holdBoth": 252,
+          "leaveMin": -9,
+          "pairs": 502,
+          "quartets": 121
+        },
+        "removed": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 762,
+          "hold": 256,
+          "holdBoth": 253,
+          "leaveMin": 236,
+          "pairs": 253,
+          "quartets": 0
+        },
+        "soft": {
+          "flip": 253,
+          "flipBoth": 253,
+          "hits": 1018,
+          "hold": 253,
+          "holdBoth": 253,
+          "leaveMin": -12,
+          "pairs": 506,
+          "quartets": 124
+        },
+        "triangle": {
+          "flip": 248,
+          "flipBoth": 248,
+          "hits": 1007,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": 0,
+          "pairs": 495,
+          "quartets": 116
+        }
+      }
+    },
+    "997302": {
+      "edits": {
+        "editRows": 16,
+        "required": 8,
+        "requiredMove": 8,
+        "unwantedMove": 0
+      },
+      "metrics": {
+        "chosen": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1012,
+          "hold": 250,
+          "holdBoth": 250,
+          "leaveMin": -9,
+          "pairs": 500,
+          "quartets": 119
+        },
+        "expanded": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1012,
+          "hold": 250,
+          "holdBoth": 250,
+          "leaveMin": -9,
+          "pairs": 500,
+          "quartets": 119
+        },
+        "internal": {
+          "flip": 243,
+          "flipBoth": 243,
+          "hits": 1003,
+          "hold": 248,
+          "holdBoth": 248,
+          "leaveMin": 0,
+          "pairs": 491,
+          "quartets": 112
+        },
+        "opposite": {
+          "flip": 243,
+          "flipBoth": 0,
+          "hits": 517,
+          "hold": 248,
+          "holdBoth": 248,
+          "leaveMin": 470,
+          "pairs": 248,
+          "quartets": 0
+        },
+        "post": {
+          "flip": 246,
+          "flipBoth": 246,
+          "hits": 1006,
+          "hold": 248,
+          "holdBoth": 248,
+          "leaveMin": -4,
+          "pairs": 494,
+          "quartets": 115
+        },
+        "product": {
+          "flip": 251,
+          "flipBoth": 251,
+          "hits": 1015,
+          "hold": 252,
+          "holdBoth": 252,
+          "leaveMin": -12,
+          "pairs": 503,
+          "quartets": 121
+        },
+        "removed": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 762,
+          "hold": 256,
+          "holdBoth": 253,
+          "leaveMin": 233,
+          "pairs": 253,
+          "quartets": 0
+        },
+        "soft": {
+          "flip": 256,
+          "flipBoth": 256,
+          "hits": 1024,
+          "hold": 256,
+          "holdBoth": 256,
+          "leaveMin": -21,
+          "pairs": 512,
+          "quartets": 128
+        },
+        "triangle": {
+          "flip": 243,
+          "flipBoth": 243,
+          "hits": 1003,
+          "hold": 248,
+          "holdBoth": 248,
+          "leaveMin": 0,
+          "pairs": 491,
+          "quartets": 112
+        }
+      }
+    },
+    "997303": {
+      "edits": {
+        "editRows": 16,
+        "required": 8,
+        "requiredMove": 7,
+        "unwantedMove": 0
+      },
+      "metrics": {
+        "chosen": {
+          "flip": 248,
+          "flipBoth": 248,
+          "hits": 1009,
+          "hold": 249,
+          "holdBoth": 249,
+          "leaveMin": -3,
+          "pairs": 497,
+          "quartets": 118
+        },
+        "expanded": {
+          "flip": 248,
+          "flipBoth": 248,
+          "hits": 1008,
+          "hold": 248,
+          "holdBoth": 248,
+          "leaveMin": -2,
+          "pairs": 496,
+          "quartets": 118
+        },
+        "internal": {
+          "flip": 248,
+          "flipBoth": 248,
+          "hits": 1007,
+          "hold": 249,
+          "holdBoth": 248,
+          "leaveMin": 0,
+          "pairs": 496,
+          "quartets": 117
+        },
+        "opposite": {
+          "flip": 248,
+          "flipBoth": 0,
+          "hits": 511,
+          "hold": 249,
+          "holdBoth": 248,
+          "leaveMin": 480,
+          "pairs": 248,
+          "quartets": 0
+        },
+        "post": {
+          "flip": 249,
+          "flipBoth": 249,
+          "hits": 1009,
+          "hold": 248,
+          "holdBoth": 248,
+          "leaveMin": -3,
+          "pairs": 497,
+          "quartets": 118
+        },
+        "product": {
+          "flip": 247,
+          "flipBoth": 247,
+          "hits": 1006,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": 0,
+          "pairs": 494,
+          "quartets": 117
+        },
+        "removed": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 758,
+          "hold": 256,
+          "holdBoth": 251,
+          "leaveMin": 239,
+          "pairs": 251,
+          "quartets": 0
+        },
+        "soft": {
+          "flip": 251,
+          "flipBoth": 251,
+          "hits": 1015,
+          "hold": 252,
+          "holdBoth": 252,
+          "leaveMin": -9,
+          "pairs": 503,
+          "quartets": 121
+        },
+        "triangle": {
+          "flip": 248,
+          "flipBoth": 248,
+          "hits": 1007,
+          "hold": 249,
+          "holdBoth": 248,
+          "leaveMin": 0,
+          "pairs": 496,
+          "quartets": 117
+        }
+      }
+    },
+    "997304": {
+      "edits": {
+        "editRows": 16,
+        "required": 8,
+        "requiredMove": 7,
+        "unwantedMove": 0
+      },
+      "metrics": {
+        "chosen": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1013,
+          "hold": 251,
+          "holdBoth": 251,
+          "leaveMin": -11,
+          "pairs": 501,
+          "quartets": 121
+        },
+        "expanded": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1013,
+          "hold": 251,
+          "holdBoth": 251,
+          "leaveMin": -11,
+          "pairs": 501,
+          "quartets": 121
+        },
+        "internal": {
+          "flip": 243,
+          "flipBoth": 243,
+          "hits": 1004,
+          "hold": 249,
+          "holdBoth": 249,
+          "leaveMin": 0,
+          "pairs": 492,
+          "quartets": 115
+        },
+        "opposite": {
+          "flip": 243,
+          "flipBoth": 0,
+          "hits": 518,
+          "hold": 249,
+          "holdBoth": 249,
+          "leaveMin": 470,
+          "pairs": 249,
+          "quartets": 0
+        },
+        "post": {
+          "flip": 244,
+          "flipBoth": 244,
+          "hits": 1003,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -1,
+          "pairs": 491,
+          "quartets": 116
+        },
+        "product": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1012,
+          "hold": 250,
+          "holdBoth": 250,
+          "leaveMin": -10,
+          "pairs": 500,
+          "quartets": 121
+        },
+        "removed": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 760,
+          "hold": 256,
+          "holdBoth": 252,
+          "leaveMin": 236,
+          "pairs": 252,
+          "quartets": 0
+        },
+        "soft": {
+          "flip": 254,
+          "flipBoth": 254,
+          "hits": 1020,
+          "hold": 254,
+          "holdBoth": 254,
+          "leaveMin": -18,
+          "pairs": 508,
+          "quartets": 126
+        },
+        "triangle": {
+          "flip": 243,
+          "flipBoth": 243,
+          "hits": 1004,
+          "hold": 249,
+          "holdBoth": 249,
+          "leaveMin": 0,
+          "pairs": 492,
+          "quartets": 115
+        }
+      }
+    },
+    "997305": {
+      "edits": {
+        "editRows": 16,
+        "required": 8,
+        "requiredMove": 7,
+        "unwantedMove": 1
+      },
+      "metrics": {
+        "chosen": {
+          "flip": 246,
+          "flipBoth": 246,
+          "hits": 1005,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -9,
+          "pairs": 493,
+          "quartets": 115
+        },
+        "expanded": {
+          "flip": 246,
+          "flipBoth": 246,
+          "hits": 1007,
+          "hold": 249,
+          "holdBoth": 249,
+          "leaveMin": -11,
+          "pairs": 495,
+          "quartets": 115
+        },
+        "internal": {
+          "flip": 243,
+          "flipBoth": 243,
+          "hits": 997,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": 0,
+          "pairs": 485,
+          "quartets": 109
+        },
+        "opposite": {
+          "flip": 243,
+          "flipBoth": 0,
+          "hits": 511,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": 470,
+          "pairs": 242,
+          "quartets": 0
+        },
+        "post": {
+          "flip": 245,
+          "flipBoth": 244,
+          "hits": 1002,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -6,
+          "pairs": 491,
+          "quartets": 113
+        },
+        "product": {
+          "flip": 247,
+          "flipBoth": 247,
+          "hits": 1006,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -10,
+          "pairs": 494,
+          "quartets": 116
+        },
+        "removed": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 752,
+          "hold": 256,
+          "holdBoth": 248,
+          "leaveMin": 236,
+          "pairs": 248,
+          "quartets": 0
+        },
+        "soft": {
+          "flip": 252,
+          "flipBoth": 252,
+          "hits": 1018,
+          "hold": 254,
+          "holdBoth": 254,
+          "leaveMin": -23,
+          "pairs": 506,
+          "quartets": 124
+        },
+        "triangle": {
+          "flip": 243,
+          "flipBoth": 243,
+          "hits": 997,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": 0,
+          "pairs": 485,
+          "quartets": 109
+        }
+      }
+    },
+    "997306": {
+      "edits": {
+        "editRows": 16,
+        "required": 8,
+        "requiredMove": 8,
+        "unwantedMove": 0
+      },
+      "metrics": {
+        "chosen": {
+          "flip": 245,
+          "flipBoth": 245,
+          "hits": 1000,
+          "hold": 243,
+          "holdBoth": 243,
+          "leaveMin": 0,
+          "pairs": 488,
+          "quartets": 111
+        },
+        "expanded": {
+          "flip": 244,
+          "flipBoth": 244,
+          "hits": 1000,
+          "hold": 244,
+          "holdBoth": 244,
+          "leaveMin": 1,
+          "pairs": 488,
+          "quartets": 110
+        },
+        "internal": {
+          "flip": 246,
+          "flipBoth": 246,
+          "hits": 1002,
+          "hold": 244,
+          "holdBoth": 244,
+          "leaveMin": 0,
+          "pairs": 490,
+          "quartets": 112
+        },
+        "opposite": {
+          "flip": 246,
+          "flipBoth": 0,
+          "hits": 510,
+          "hold": 244,
+          "holdBoth": 244,
+          "leaveMin": 476,
+          "pairs": 244,
+          "quartets": 0
+        },
+        "post": {
+          "flip": 246,
+          "flipBoth": 246,
+          "hits": 1000,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": 0,
+          "pairs": 488,
+          "quartets": 111
+        },
+        "product": {
+          "flip": 246,
+          "flipBoth": 246,
+          "hits": 1002,
+          "hold": 244,
+          "holdBoth": 244,
+          "leaveMin": -2,
+          "pairs": 490,
+          "quartets": 112
+        },
+        "removed": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 754,
+          "hold": 256,
+          "holdBoth": 249,
+          "leaveMin": 239,
+          "pairs": 249,
+          "quartets": 0
+        },
+        "soft": {
+          "flip": 252,
+          "flipBoth": 252,
+          "hits": 1012,
+          "hold": 248,
+          "holdBoth": 248,
+          "leaveMin": -12,
+          "pairs": 500,
+          "quartets": 120
+        },
+        "triangle": {
+          "flip": 246,
+          "flipBoth": 246,
+          "hits": 1002,
+          "hold": 244,
+          "holdBoth": 244,
+          "leaveMin": 0,
+          "pairs": 490,
+          "quartets": 112
+        }
+      }
+    },
+    "997307": {
+      "edits": {
+        "editRows": 16,
+        "required": 8,
+        "requiredMove": 8,
+        "unwantedMove": 0
+      },
+      "metrics": {
+        "chosen": {
+          "flip": 245,
+          "flipBoth": 245,
+          "hits": 1002,
+          "hold": 245,
+          "holdBoth": 245,
+          "leaveMin": -12,
+          "pairs": 490,
+          "quartets": 110
+        },
+        "expanded": {
+          "flip": 244,
+          "flipBoth": 244,
+          "hits": 1002,
+          "hold": 246,
+          "holdBoth": 246,
+          "leaveMin": -11,
+          "pairs": 490,
+          "quartets": 110
+        },
+        "internal": {
+          "flip": 237,
+          "flipBoth": 237,
+          "hits": 991,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": 0,
+          "pairs": 479,
+          "quartets": 102
+        },
+        "opposite": {
+          "flip": 237,
+          "flipBoth": 0,
+          "hits": 517,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": 458,
+          "pairs": 242,
+          "quartets": 0
+        },
+        "post": {
+          "flip": 236,
+          "flipBoth": 236,
+          "hits": 987,
+          "hold": 239,
+          "holdBoth": 239,
+          "leaveMin": 2,
+          "pairs": 475,
+          "quartets": 101
+        },
+        "product": {
+          "flip": 245,
+          "flipBoth": 245,
+          "hits": 1003,
+          "hold": 246,
+          "holdBoth": 246,
+          "leaveMin": -12,
+          "pairs": 491,
+          "quartets": 111
+        },
+        "removed": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 756,
+          "hold": 256,
+          "holdBoth": 250,
+          "leaveMin": 226,
+          "pairs": 250,
+          "quartets": 0
+        },
+        "soft": {
+          "flip": 251,
+          "flipBoth": 251,
+          "hits": 1017,
+          "hold": 254,
+          "holdBoth": 254,
+          "leaveMin": -27,
+          "pairs": 505,
+          "quartets": 123
+        },
+        "triangle": {
+          "flip": 237,
+          "flipBoth": 237,
+          "hits": 991,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": 0,
+          "pairs": 479,
+          "quartets": 102
+        }
+      }
+    },
+    "997308": {
+      "edits": {
+        "editRows": 16,
+        "required": 8,
+        "requiredMove": 8,
+        "unwantedMove": 0
+      },
+      "metrics": {
+        "chosen": {
+          "flip": 244,
+          "flipBoth": 244,
+          "hits": 1003,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -5,
+          "pairs": 491,
+          "quartets": 113
+        },
+        "expanded": {
+          "flip": 244,
+          "flipBoth": 244,
+          "hits": 1003,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -5,
+          "pairs": 491,
+          "quartets": 113
+        },
+        "internal": {
+          "flip": 242,
+          "flipBoth": 242,
+          "hits": 999,
+          "hold": 245,
+          "holdBoth": 245,
+          "leaveMin": 0,
+          "pairs": 487,
+          "quartets": 108
+        },
+        "opposite": {
+          "flip": 242,
+          "flipBoth": 0,
+          "hits": 515,
+          "hold": 245,
+          "holdBoth": 245,
+          "leaveMin": 468,
+          "pairs": 245,
+          "quartets": 0
+        },
+        "post": {
+          "flip": 243,
+          "flipBoth": 243,
+          "hits": 1002,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -4,
+          "pairs": 490,
+          "quartets": 112
+        },
+        "product": {
+          "flip": 245,
+          "flipBoth": 245,
+          "hits": 1004,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -6,
+          "pairs": 492,
+          "quartets": 113
+        },
+        "removed": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 758,
+          "hold": 256,
+          "holdBoth": 251,
+          "leaveMin": 232,
+          "pairs": 251,
+          "quartets": 0
+        },
+        "soft": {
+          "flip": 253,
+          "flipBoth": 252,
+          "hits": 1017,
+          "hold": 254,
+          "holdBoth": 254,
+          "leaveMin": -19,
+          "pairs": 506,
+          "quartets": 124
+        },
+        "triangle": {
+          "flip": 242,
+          "flipBoth": 242,
+          "hits": 999,
+          "hold": 245,
+          "holdBoth": 245,
+          "leaveMin": 0,
+          "pairs": 487,
+          "quartets": 108
+        }
+      }
+    }
+  },
+  "edits": {
+    "editRows": 128,
+    "required": 64,
+    "requiredMove": 61,
+    "unwantedMove": 1
+  },
+  "maxError": 6.661338147750939e-16,
+  "passes": {
+    "beatsRemoved": 8,
+    "main": 0
+  },
+  "restored": true,
+  "triangularEqual": true
+}

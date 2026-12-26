@@ -1,0 +1,81 @@
+{
+  "archive": "900afc58b87a1e814f37a6540a3651526d9de6ede22aa83b7b23760b5b7c4890",
+  "decisions": {
+    "Gemma4388": {
+      "losses": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        0,
+        10,
+        10,
+        10,
+        10,
+        7,
+        7,
+        4
+      ],
+      "pass": false,
+      "positive": 2
+    },
+    "Qwen4388": {
+      "losses": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        0,
+        10,
+        10,
+        10,
+        10,
+        7,
+        7,
+        4
+      ],
+      "pass": false,
+      "positive": 2
+    },
+    "Qwen4476": {
+      "losses": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        0,
+        7,
+        7,
+        7,
+        10,
+        5,
+        5,
+        4
+      ],
+      "pass": false,
+      "positive": 2
+    }
+  },
+  "draws": 20000,
+  "jointCritical": 3.35538076562598,
+  "maxError": 8.131516293641283e-20,
+  "primaryCritical": 3.102972058146979,
+  "schedules": [
+    "alarm",
+    "fourth"
+  ],
+  "seeds": [
+    492001,
+    492002
+  ],
+  "tests": 336
+}

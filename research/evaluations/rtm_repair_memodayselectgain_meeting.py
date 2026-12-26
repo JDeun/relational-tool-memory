@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional online meeting platform."""
+
+ROWS = (
+    (
+        (
+            "Can I invite 80 people to one meeting?",
+            "Can I send meeting invitations by text message?",
+            "You can invite up to 100 people per meeting. Invitations can go out by email or text message.",
+            "You can invite up to 100 people per meeting. Invitations go out by email only.",
+            "You can invite up to 50 people per meeting. Invitations can go out by email or text message.",
+            "You can invite up to 50 people per meeting. Invitations go out by email only.",
+        ),
+        (
+            "한 회의에 80명을 초대할 수 있나요?",
+            "회의 초대장을 문자로 보낼 수 있나요?",
+            "회의마다 최대 100명을 초대할 수 있습니다. 초대장은 이메일이나 문자로 보낼 수 있습니다.",
+            "회의마다 최대 100명을 초대할 수 있습니다. 초대장은 이메일로만 보낼 수 있습니다.",
+            "회의마다 최대 50명을 초대할 수 있습니다. 초대장은 이메일이나 문자로 보낼 수 있습니다.",
+            "회의마다 최대 50명을 초대할 수 있습니다. 초대장은 이메일로만 보낼 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can guests download the meeting recording?",
+            "Will the recording still be available after 20 days?",
+            "The platform keeps recordings for 30 days. Guests can download a copy of the recording.",
+            "The platform keeps recordings for 14 days. Guests can download a copy of the recording.",
+            "The platform keeps recordings for 30 days. Only the host can download the recording.",
+            "The platform keeps recordings for 14 days. Only the host can download the recording.",
+        ),
+        (
+            "게스트가 회의 녹화본을 다운로드할 수 있나요?",
+            "20일 뒤에도 녹화본을 볼 수 있나요?",
+            "녹화본은 30일간 보관합니다. 게스트도 녹화본을 다운로드할 수 있습니다.",
+            "녹화본은 14일간 보관합니다. 게스트도 녹화본을 다운로드할 수 있습니다.",
+            "녹화본은 30일간 보관합니다. 주최자만 녹화본을 다운로드할 수 있습니다.",
+            "녹화본은 14일간 보관합니다. 주최자만 녹화본을 다운로드할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the transcript show speaker names?",
+            "Can I edit the transcript after the meeting?",
+            "Each line of the transcript starts with the speaker's name. You can edit the transcript after the meeting ends.",
+            "Each line of the transcript starts with the speaker's name. The transcript is read-only once the meeting ends.",
+            "The transcript omits all speaker names. You can edit the transcript after the meeting ends.",
+            "The transcript omits all speaker names. The transcript is read-only once the meeting ends.",
+        ),
+        (
+            "회의록에 발언자 이름이 표시되나요?",
+            "회의가 끝난 뒤 회의록을 수정할 수 있나요?",
+            "회의록의 각 줄 앞에 발언자 이름을 표시합니다. 회의가 끝나도 회의록을 수정할 수 있습니다.",
+            "회의록의 각 줄 앞에 발언자 이름을 표시합니다. 회의가 끝나면 회의록은 읽기 전용으로 바뀝니다.",
+            "회의록에 발언자 이름은 넣지 않습니다. 회의가 끝나도 회의록을 수정할 수 있습니다.",
+            "회의록에 발언자 이름은 넣지 않습니다. 회의가 끝나면 회의록은 읽기 전용으로 바뀝니다.",
+        ),
+    ),
+    (
+        (
+            "Can I share computer audio when I share my screen?",
+            "Can two people share their screens at once?",
+            "Two people can share their screens simultaneously. Screen sharing can include computer audio.",
+            "Only one person can share a screen at a time. Screen sharing can include computer audio.",
+            "Two people can share their screens simultaneously. Screen sharing excludes computer audio.",
+            "Only one person can share a screen at a time. Screen sharing excludes computer audio.",
+        ),
+        (
+            "화면을 공유할 때 컴퓨터 소리도 공유할 수 있나요?",
+            "두 사람이 동시에 화면을 공유할 수 있나요?",
+            "두 사람이 동시에 화면을 공유할 수 있습니다. 화면을 공유할 때 컴퓨터 소리도 함께 보낼 수 있습니다.",
+            "한 번에 한 사람만 화면을 공유할 수 있습니다. 화면을 공유할 때 컴퓨터 소리도 함께 보낼 수 있습니다.",
+            "두 사람이 동시에 화면을 공유할 수 있습니다. 화면을 공유할 때 컴퓨터 소리는 제외됩니다.",
+            "한 번에 한 사람만 화면을 공유할 수 있습니다. 화면을 공유할 때 컴퓨터 소리는 제외됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can a late arrival enter without waiting for approval?",
+            "Can I see where I stand in the queue?",
+            "Anyone joining after the start goes straight into the call. The lobby shows each visitor how many people are ahead.",
+            "Anyone joining after the start goes straight into the call. The lobby hides each visitor's position in line.",
+            "Anyone joining after the start needs permission to get in. The lobby shows each visitor how many people are ahead.",
+            "Anyone joining after the start needs permission to get in. The lobby hides each visitor's position in line.",
+        ),
+        (
+            "늦게 온 사람도 승인을 기다리지 않고 입장할 수 있나요?",
+            "제 대기 순서를 확인할 수 있나요?",
+            "시작 시각이 지나도 바로 회의실로 들어갑니다. 입장 전 화면에 본인보다 앞선 인원수가 나옵니다.",
+            "시작 시각이 지나도 바로 회의실로 들어갑니다. 입장 전 화면에서는 본인이 몇 번째인지 알 수 없습니다.",
+            "시작 시각이 지나면 허락을 받아야 회의실에 들어갑니다. 입장 전 화면에 본인보다 앞선 인원수가 나옵니다.",
+            "시작 시각이 지나면 허락을 받아야 회의실에 들어갑니다. 입장 전 화면에서는 본인이 몇 번째인지 알 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I split the audience into a dozen groups?",
+            "Can attendees decide which group to join?",
+            "Each participant may pick a room. The organizer can open up to fifteen breakout rooms.",
+            "The host alone assigns participants to rooms. The organizer can open up to fifteen breakout rooms.",
+            "Each participant may pick a room. The organizer can open up to ten breakout rooms.",
+            "The host alone assigns participants to rooms. The organizer can open up to ten breakout rooms.",
+        ),
+        (
+            "참석자를 열두 모둠으로 나눌 수 있나요?",
+            "참석자가 원하는 모둠을 직접 고를 수 있나요?",
+            "각자 들어갈 방을 선택할 수 있습니다. 진행자는 소회의실을 열다섯 개까지 열 수 있습니다.",
+            "진행자만 방을 배정할 수 있습니다. 진행자는 소회의실을 열다섯 개까지 열 수 있습니다.",
+            "각자 들어갈 방을 선택할 수 있습니다. 진행자는 소회의실을 열 개까지 열 수 있습니다.",
+            "진행자만 방을 배정할 수 있습니다. 진행자는 소회의실을 열 개까지 열 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I vote without revealing my identity?",
+            "Can I change my mind before voting closes?",
+            "The ballot records no names or account details. Participants can revise their answers until the poll ends.",
+            "The ballot records no names or account details. The first response is final even while the poll is open.",
+            "Every ballot lists the full name of its sender. Participants can revise their answers until the poll ends.",
+            "Every ballot lists the full name of its sender. The first response is final even while the poll is open.",
+        ),
+        (
+            "신원을 밝히지 않고 투표할 수 있나요?",
+            "투표가 마감되기 전에 마음을 바꿔도 되나요?",
+            "응답은 익명으로 수집합니다. 설문이 끝날 때까지 선택을 수정할 수 있습니다.",
+            "응답은 익명으로 수집합니다. 설문이 진행 중이어도 첫 선택을 번복할 수 없습니다.",
+            "모든 응답에 제출자의 실명이 표시됩니다. 설문이 끝날 때까지 선택을 수정할 수 있습니다.",
+            "모든 응답에 제출자의 실명이 표시됩니다. 설문이 진행 중이어도 첫 선택을 번복할 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can a session last an hour and a half?",
+            "Will I get a warning shortly before time runs out?",
+            "A notice appears five minutes before disconnection. Each call can run for up to 120 minutes.",
+            "The connection ends with no advance notice. Each call can run for up to 120 minutes.",
+            "A notice appears five minutes before disconnection. Each call can run for up to 60 minutes.",
+            "The connection ends with no advance notice. Each call can run for up to 60 minutes.",
+        ),
+        (
+            "한 번에 한 시간 반 동안 회의할 수 있나요?",
+            "시간이 다 되기 전에 미리 알려 주나요?",
+            "연결 종료 5분 전에 알림이 뜹니다. 한 통화는 최장 120분까지 이어집니다.",
+            "별도 안내 없이 연결이 종료됩니다. 한 통화는 최장 120분까지 이어집니다.",
+            "연결 종료 5분 전에 알림이 뜹니다. 한 통화는 최장 60분까지 이어집니다.",
+            "별도 안내 없이 연결이 종료됩니다. 한 통화는 최장 60분까지 이어집니다.",
+        ),
+    ),
+)

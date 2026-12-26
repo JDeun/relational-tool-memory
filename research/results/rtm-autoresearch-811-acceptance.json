@@ -1,0 +1,67 @@
+{
+  "advance": false,
+  "cohorts": {
+    "803": {
+      "brier": {
+        "candidate": 0.18787193630985416,
+        "common": 0.18821845074886218,
+        "full": 0.1872554405195765,
+        "inSample": 0.1872554405195765,
+        "none": 0.1905263167463741
+      },
+      "gain": {
+        "common": 0.0003465144390080166,
+        "full": -0.0006164957902776713,
+        "inSample": -0.0006164957902776713,
+        "none": 0.002654380436519943
+      },
+      "inSample": {
+        "common": 1.0,
+        "original": 1.0,
+        "swapped": 1.0
+      },
+      "maxGainVsFull": 0.0,
+      "novelVsFull": 0.0003374197057750847,
+      "pass": false,
+      "restored": true,
+      "source": "1e10c531c8a5a63108e6185f6f1a8ab5d6505dfb685203983716c1d3a1803f1b",
+      "trainedElsewhere": {
+        "common": 0.6219066754990261,
+        "original": 0.0,
+        "swapped": 1.0
+      }
+    },
+    "806": {
+      "brier": {
+        "candidate": 0.19517481493873298,
+        "common": 0.19517481493873298,
+        "full": 0.19517481493873298,
+        "inSample": 0.19439933675239757,
+        "none": 0.1954353195334858
+      },
+      "gain": {
+        "common": 0.0,
+        "full": 0.0,
+        "inSample": -0.0007754781863354154,
+        "none": 0.00026050459475282506
+      },
+      "inSample": {
+        "common": 0.6219066754990261,
+        "original": 0.0,
+        "swapped": 1.0
+      },
+      "maxGainVsFull": 0.0007754781863354154,
+      "novelVsFull": 3.5845871844985454e-21,
+      "pass": false,
+      "restored": true,
+      "source": "86fa2be23b7ff04f786726c686f5a48cefe179dddb6eb28d8aa73fdb2aa2bc3f",
+      "trainedElsewhere": {
+        "common": 1.0,
+        "original": 1.0,
+        "swapped": 1.0
+      }
+    }
+  },
+  "newTargets": 0,
+  "run": 811
+}

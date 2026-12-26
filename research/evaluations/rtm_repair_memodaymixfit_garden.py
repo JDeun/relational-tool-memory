@@ -1,0 +1,148 @@
+"""Paired visitor questions at a fictional botanical garden."""
+
+ROWS = (
+    (
+        (
+            "Can I enter the orchid house at eight in the morning?",
+            "May I use a tripod inside the orchid house?",
+            "The orchid house opens at eight in the morning. Visitors may set up tripods inside.",
+            "The orchid house opens at eight in the morning. Tripods are banned inside.",
+            "The orchid house stays closed until ten in the morning. Visitors may set up tripods inside.",
+            "The orchid house stays closed until ten in the morning. Tripods are banned inside.",
+        ),
+        (
+            "오전 여덟 시에 난초 온실에 들어갈 수 있나요?",
+            "난초 온실 안에서 삼각대를 사용해도 되나요?",
+            "난초 온실은 오전 여덟 시에 문을 엽니다. 온실 안에 삼각대를 세워도 됩니다.",
+            "난초 온실은 오전 여덟 시에 문을 엽니다. 온실 안에서는 삼각대 사용을 금지합니다.",
+            "난초 온실은 오전 열 시까지 닫혀 있습니다. 온실 안에 삼각대를 세워도 됩니다.",
+            "난초 온실은 오전 열 시까지 닫혀 있습니다. 온실 안에서는 삼각대 사용을 금지합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I take three seed packets in one visit to the seed library?",
+            "Can I donate seeds from my own garden to the seed library?",
+            "The seed library accepts donations from home gardens. Each visitor may take up to three seed packets per visit.",
+            "The seed library accepts seeds from research institutes only. Each visitor may take up to three seed packets per visit.",
+            "The seed library accepts donations from home gardens. Each visitor may take just one seed packet per visit.",
+            "The seed library accepts seeds from research institutes only. Each visitor may take just one seed packet per visit.",
+        ),
+        (
+            "씨앗 도서관에서 한 번에 씨앗 세 봉지를 가져가도 되나요?",
+            "씨앗 도서관에 집에서 기른 식물의 씨앗을 기증할 수 있나요?",
+            "씨앗 도서관은 집에서 기른 식물의 씨앗도 기증받습니다. 한 번 방문할 때 한 사람당 씨앗을 세 봉지까지 가져갈 수 있습니다.",
+            "씨앗 도서관은 연구 기관에서만 씨앗을 기증받습니다. 한 번 방문할 때 한 사람당 씨앗을 세 봉지까지 가져갈 수 있습니다.",
+            "씨앗 도서관은 집에서 기른 식물의 씨앗도 기증받습니다. 한 번 방문할 때 한 사람당 씨앗을 한 봉지만 가져갈 수 있습니다.",
+            "씨앗 도서관은 연구 기관에서만 씨앗을 기증받습니다. 한 번 방문할 때 한 사람당 씨앗을 한 봉지만 가져갈 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the fern trail lit after dark?",
+            "Does the fern trail lead back to its starting point?",
+            "Lamps light the fern trail at night. The path loops back to the trailhead.",
+            "Lamps light the fern trail at night. The path ends at a separate exit.",
+            "The fern trail is unlit at night. The path loops back to the trailhead.",
+            "The fern trail is unlit at night. The path ends at a separate exit.",
+        ),
+        (
+            "고사리 산책로는 해가 진 뒤에 조명이 켜지나요?",
+            "고사리 산책로를 따라가면 출발점으로 돌아오나요?",
+            "밤에는 고사리 산책로에 가로등이 켜집니다. 산책로는 한 바퀴 돌아 출발점으로 이어집니다.",
+            "밤에는 고사리 산책로에 가로등이 켜집니다. 산책로는 출발점과 다른 출구에서 끝납니다.",
+            "밤에는 고사리 산책로에 조명이 들어오지 않습니다. 산책로는 한 바퀴 돌아 출발점으로 이어집니다.",
+            "밤에는 고사리 산책로에 조명이 들어오지 않습니다. 산책로는 출발점과 다른 출구에서 끝납니다.",
+        ),
+    ),
+    (
+        (
+            "Will we taste mint tea during the herb class?",
+            "Do we get to take a potted herb home after the class?",
+            "Each participant takes home a potted herb. The herb class includes a mint tea tasting.",
+            "All herb pots must stay in the classroom. The herb class includes a mint tea tasting.",
+            "Each participant takes home a potted herb. The only drink served in the herb class is water.",
+            "All herb pots must stay in the classroom. The only drink served in the herb class is water.",
+        ),
+        (
+            "허브 수업 중에 민트차를 맛볼 수 있나요?",
+            "허브 수업이 끝나면 허브 화분을 집에 가져가나요?",
+            "참가자는 각자 허브 화분 하나를 집에 가져갑니다. 허브 수업에는 민트차 시음 시간이 있습니다.",
+            "모든 허브 화분은 교실에 두고 가야 합니다. 허브 수업에는 민트차 시음 시간이 있습니다.",
+            "참가자는 각자 허브 화분 하나를 집에 가져갑니다. 허브 수업에서 제공하는 음료는 물뿐입니다.",
+            "모든 허브 화분은 교실에 두고 가야 합니다. 허브 수업에서 제공하는 음료는 물뿐입니다.",
+        ),
+    ),
+    (
+        (
+            "Do the rose labels show the year each variety was introduced?",
+            "Do the rose labels rate the strength of the fragrance?",
+            "The rose labels give the year each variety was introduced. Each label rates fragrance strength on a five-point scale.",
+            "The rose labels give the year each variety was introduced. The labels give no fragrance rating.",
+            "The rose labels omit the year of introduction. Each label rates fragrance strength on a five-point scale.",
+            "The rose labels omit the year of introduction. The labels give no fragrance rating.",
+        ),
+        (
+            "장미 이름표에 각 품종이 처음 소개된 연도가 적혀 있나요?",
+            "장미 이름표에 향기의 강도가 표시되어 있나요?",
+            "장미 이름표에는 각 품종이 처음 소개된 연도가 적혀 있습니다. 이름표마다 향기의 강도를 다섯 단계로 표시합니다.",
+            "장미 이름표에는 각 품종이 처음 소개된 연도가 적혀 있습니다. 이름표에 향기의 강도는 표시하지 않습니다.",
+            "장미 이름표에는 품종이 처음 소개된 연도가 빠져 있습니다. 이름표마다 향기의 강도를 다섯 단계로 표시합니다.",
+            "장미 이름표에는 품종이 처음 소개된 연도가 빠져 있습니다. 이름표에 향기의 강도는 표시하지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Are there benches on the bamboo viewing deck?",
+            "Does the bamboo viewing deck have a roof?",
+            "A roof covers the deck. The bamboo viewing deck has benches along the railing.",
+            "The deck is open to the sky. The bamboo viewing deck has benches along the railing.",
+            "A roof covers the deck. The bamboo viewing deck has standing room only.",
+            "The deck is open to the sky. The bamboo viewing deck has standing room only.",
+        ),
+        (
+            "대나무 숲 전망대에 벤치가 있나요?",
+            "대나무 숲 전망대에 지붕이 있나요?",
+            "전망대 위에는 지붕이 씌워져 있습니다. 대나무 숲 전망대 난간을 따라 벤치가 놓여 있습니다.",
+            "전망대는 지붕 없이 하늘이 탁 트여 있습니다. 대나무 숲 전망대 난간을 따라 벤치가 놓여 있습니다.",
+            "전망대 위에는 지붕이 씌워져 있습니다. 대나무 숲 전망대에는 서서 관람하는 공간만 있습니다.",
+            "전망대는 지붕 없이 하늘이 탁 트여 있습니다. 대나무 숲 전망대에는 서서 관람하는 공간만 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I pick the paper color for my leaf print?",
+            "Can I make a second leaf print with the same ticket?",
+            "The leaf printing station offers a choice of paper colors. Each ticket covers two prints.",
+            "The leaf printing station offers a choice of paper colors. Each ticket covers a single print.",
+            "The leaf printing station supplies white paper only. Each ticket covers two prints.",
+            "The leaf printing station supplies white paper only. Each ticket covers a single print.",
+        ),
+        (
+            "나뭇잎 찍기 체험에서 종이 색을 고를 수 있나요?",
+            "나뭇잎 찍기 체험권 한 장으로 두 번째 작품도 만들 수 있나요?",
+            "나뭇잎 찍기 체험장에서는 여러 색의 종이 중 하나를 고를 수 있습니다. 체험권 한 장으로 작품 두 점을 만들 수 있습니다.",
+            "나뭇잎 찍기 체험장에서는 여러 색의 종이 중 하나를 고를 수 있습니다. 체험권 한 장으로 작품 한 점만 만들 수 있습니다.",
+            "나뭇잎 찍기 체험장에서는 흰 종이만 제공합니다. 체험권 한 장으로 작품 두 점을 만들 수 있습니다.",
+            "나뭇잎 찍기 체험장에서는 흰 종이만 제공합니다. 체험권 한 장으로 작품 한 점만 만들 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the water lily pond have a floating walkway?",
+            "Is there a telescope beside the water lily pond?",
+            "A telescope stands beside the pond. A floating walkway crosses the water lily pond.",
+            "There is no telescope by the pond. A floating walkway crosses the water lily pond.",
+            "A telescope stands beside the pond. All paths at the water lily pond stay on dry land.",
+            "There is no telescope by the pond. All paths at the water lily pond stay on dry land.",
+        ),
+        (
+            "수련 연못에 물 위에 뜨는 산책로가 있나요?",
+            "수련 연못 옆에 망원경이 있나요?",
+            "연못 옆에 망원경이 설치되어 있습니다. 물 위에 뜨는 산책로가 수련 연못을 가로지릅니다.",
+            "연못 옆에는 망원경이 없습니다. 물 위에 뜨는 산책로가 수련 연못을 가로지릅니다.",
+            "연못 옆에 망원경이 설치되어 있습니다. 수련 연못의 산책로는 모두 육지에만 있습니다.",
+            "연못 옆에는 망원경이 없습니다. 수련 연못의 산책로는 모두 육지에만 있습니다.",
+        ),
+    ),
+)

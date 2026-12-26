@@ -1,0 +1,3093 @@
+{
+  "alwaysBeatsIndependence": false,
+  "comparisons": 72,
+  "cost": "1/64",
+  "estimatedVs": {
+    "firstOnly": {
+      "loss": 28,
+      "tie": 18,
+      "win": 26
+    },
+    "independent": {
+      "loss": 28,
+      "tie": 0,
+      "win": 44
+    }
+  },
+  "firstOnlyBeatsBothCount": 26,
+  "firstOnlyCanBeatEstimated": true,
+  "worlds": [
+    {
+      "alwaysKeepNet": 0.9375,
+      "alwaysReverseNet": 0.0625,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -7.615704804173881e-05,
+            "independent": 3.994522248347157e-05
+          },
+          "firstMinusBestTwoStageFit": 7.615704804173881e-05,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.937458926535845,
+              "first": 0.0017524678039464502,
+              "net": 0.9374238429518793,
+              "regret": 7.615704812071977e-05,
+              "second": 0.0004928815698599391
+            },
+            "firstOnly": {
+              "accuracy": 0.9374999999999271,
+              "first": 3.888293039050137e-13,
+              "net": 0.9374999999999211,
+              "regret": 7.898095235570591e-14,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.9374373830450674,
+              "first": 0.00267165674379083,
+              "net": 0.9373838977293958,
+              "regret": 0.00011610227060419132,
+              "second": 0.0007514034591911709
+            },
+            "none": {
+              "accuracy": 0.9375,
+              "first": 0.0,
+              "net": 0.9375,
+              "regret": 2.0393278865374847e-43,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -0.0039441922443776275,
+            "independent": 0.0019828426070185525
+          },
+          "firstMinusBestTwoStageFit": 0.0039441922443776275,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9353608730174303,
+              "first": 0.09126941681696886,
+              "net": 0.9335337020759772,
+              "regret": 0.003966297924022812,
+              "second": 0.025669523436033716
+            },
+            "firstOnly": {
+              "accuracy": 0.9374795947572506,
+              "first": 0.00010882796133013634,
+              "net": 0.9374778943203548,
+              "regret": 2.2105679645183946e-05,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.9342914747687574,
+              "first": 0.1368970764410124,
+              "net": 0.9315508594689587,
+              "regret": 0.005949140531041364,
+              "second": 0.03850230274610862
+            },
+            "none": {
+              "accuracy": 0.9374999999993258,
+              "first": 0.0,
+              "net": 0.9374999999993258,
+              "regret": 6.742082011093803e-13,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.0011543824659875296,
+            "independent": 0.001554972608804766
+          },
+          "firstMinusBestTwoStageFit": -0.0011543824659875296,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9285837841836776,
+              "first": 0.36030342566996,
+              "net": 0.9213826163252216,
+              "regret": 0.016117383674778447,
+              "second": 0.10057131727122498
+            },
+            "firstOnly": {
+              "accuracy": 0.9215568293584511,
+              "first": 0.08503011194989085,
+              "net": 0.920228233859234,
+              "regret": 0.017271766140765976,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.927897815941833,
+              "first": 0.40328052593395114,
+              "net": 0.9198276437164168,
+              "regret": 0.017672356283583213,
+              "second": 0.11321049649268389
+            },
+            "none": {
+              "accuracy": 0.9374601875024382,
+              "first": 0.0,
+              "net": 0.9374601875024382,
+              "regret": 3.98124975617975e-05,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "0",
+      "disagreement": "3/8",
+      "error": "1/16",
+      "oracle": {
+        "accuracy": 0.9375,
+        "first": 0.0,
+        "net": 0.9375,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.9375,
+      "alwaysReverseNet": 0.0625,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -1.8254637042327497e-08,
+            "independent": 0.0003352433581522596
+          },
+          "firstMinusBestTwoStageFit": 1.8254637042327497e-08,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9374999846575149,
+              "first": 1.454694879987405e-07,
+              "net": 0.9374999817452839,
+              "regret": 1.8254716023279853e-08,
+              "second": 4.0913293499644296e-08
+            },
+            "firstOnly": {
+              "accuracy": 0.9374999999999271,
+              "first": 3.888293039050137e-13,
+              "net": 0.9374999999999211,
+              "regret": 7.898095235570591e-14,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.9372182237028033,
+              "first": 0.00267165674379083,
+              "net": 0.9371647383871318,
+              "regret": 0.0003352616128682828,
+              "second": 0.0007514034591911709
+            },
+            "none": {
+              "accuracy": 0.9375,
+              "first": 0.0,
+              "net": 0.9375,
+              "regret": 2.0393278865374847e-43,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -0.0009723920662488822,
+            "independent": 0.01618448108587091
+          },
+          "firstMinusBestTwoStageFit": 0.0009723920662488822,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9366641525046219,
+              "first": 0.007924839314722402,
+              "net": 0.9365055022541059,
+              "regret": 0.0009944977458940661,
+              "second": 0.0022287767182947557
+            },
+            "firstOnly": {
+              "accuracy": 0.9374795947572506,
+              "first": 0.00010882796133013634,
+              "net": 0.9374778943203548,
+              "regret": 2.2105679645183946e-05,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.9230616364680337,
+              "first": 0.1368970764410124,
+              "net": 0.920321021168235,
+              "regret": 0.017178978831764977,
+              "second": 0.03850230274610862
+            },
+            "none": {
+              "accuracy": 0.9374999999993258,
+              "first": 0.0,
+              "net": 0.9374999999993258,
+              "regret": 6.742082011093803e-13,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": -0.013058960037797667,
+            "independent": 0.020348087484107377
+          },
+          "firstMinusBestTwoStageFit": 0.013058960037797667,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9117250657889666,
+              "first": 0.23124651844868757,
+              "net": 0.9071692738214363,
+              "regret": 0.030330726178563642,
+              "second": 0.06032416747324594
+            },
+            "firstOnly": {
+              "accuracy": 0.9215568293584511,
+              "first": 0.08503011194989085,
+              "net": 0.920228233859234,
+              "regret": 0.017271766140765976,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8948913585627452,
+              "first": 0.40328052593395114,
+              "net": 0.886821186337329,
+              "regret": 0.05067881366267102,
+              "second": 0.11321049649268389
+            },
+            "none": {
+              "accuracy": 0.9374601875024382,
+              "first": 0.0,
+              "net": 0.9374601875024382,
+              "regret": 3.98124975617975e-05,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1/2",
+      "disagreement": "3/16",
+      "error": "1/16",
+      "oracle": {
+        "accuracy": 0.9375,
+        "first": 0.0,
+        "net": 0.9375,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.9375,
+      "alwaysReverseNet": 0.0625,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -3.6891999503868737e-13,
+            "independent": 0.0004996311191184505
+          },
+          "firstMinusBestTwoStageFit": 3.6891999503868737e-13,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9374999999995997,
+              "first": 2.3901861718037226e-12,
+              "net": 0.9374999999995521,
+              "regret": 4.4790094739439327e-13,
+              "second": 6.563889818746979e-13
+            },
+            "firstOnly": {
+              "accuracy": 0.9374999999999271,
+              "first": 3.888293039050137e-13,
+              "net": 0.9374999999999211,
+              "regret": 7.898095235570591e-14,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.9370538541961052,
+              "first": 0.00267165674379083,
+              "net": 0.9370003688804337,
+              "regret": 0.0004996311195663514,
+              "second": 0.0007514034591911709
+            },
+            "none": {
+              "accuracy": 0.9375,
+              "first": 0.0,
+              "net": 0.9375,
+              "regret": 2.0393278865374847e-43,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -8.265022861078177e-05,
+            "independent": 0.02549660164905172
+          },
+          "firstMinusBestTwoStageFit": 8.265022861078177e-05,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9374062810062584,
+              "first": 0.0005576624440648913,
+              "net": 0.937395244091744,
+              "regret": 0.00010475590825596571,
+              "second": 0.0001487000848545642
+            },
+            "firstOnly": {
+              "accuracy": 0.9374795947572506,
+              "first": 0.00010882796133013634,
+              "net": 0.9374778943203548,
+              "regret": 2.2105679645183946e-05,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.9146392577424911,
+              "first": 0.1368970764410124,
+              "net": 0.9118986424426924,
+              "regret": 0.025601357557307684,
+              "second": 0.03850230274610862
+            },
+            "none": {
+              "accuracy": 0.9374999999993258,
+              "first": 0.0,
+              "net": 0.9374999999993258,
+              "regret": 6.742082011093803e-13,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": -0.0026004911534560867,
+            "independent": 0.05556139940276481
+          },
+          "firstMinusBestTwoStageFit": 0.0026004911534560867,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.919399079955503,
+              "first": 0.10124574570136442,
+              "net": 0.917627742705778,
+              "regret": 0.019872257294222064,
+              "second": 0.012119838281037944
+            },
+            "firstOnly": {
+              "accuracy": 0.9215568293584511,
+              "first": 0.08503011194989085,
+              "net": 0.920228233859234,
+              "regret": 0.017271766140765976,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8701365155284293,
+              "first": 0.40328052593395114,
+              "net": 0.8620663433030131,
+              "regret": 0.07543365669698687,
+              "second": 0.11321049649268389
+            },
+            "none": {
+              "accuracy": 0.9374601875024382,
+              "first": 0.0,
+              "net": 0.9374601875024382,
+              "regret": 3.98124975617975e-05,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "7/8",
+      "disagreement": "3/64",
+      "error": "1/16",
+      "oracle": {
+        "accuracy": 0.9375,
+        "first": 0.0,
+        "net": 0.9375,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.9375,
+      "alwaysReverseNet": 0.0625,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.0005544209550533934
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9374999999999271,
+              "first": 3.888293039050137e-13,
+              "net": 0.9374999999999211,
+              "regret": 7.898095235570591e-14,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.9374999999999271,
+              "first": 3.888293039050137e-13,
+              "net": 0.9374999999999211,
+              "regret": 7.898095235570591e-14,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.9369990643605393,
+              "first": 0.00267165674379083,
+              "net": 0.9369455790448676,
+              "regret": 0.0005544209551323744,
+              "second": 0.0007514034591911709
+            },
+            "none": {
+              "accuracy": 0.9375,
+              "first": 0.0,
+              "net": 0.9375,
+              "regret": 2.0393278865374847e-43,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.028386711452843404
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9374795947572506,
+              "first": 0.00010882796133013634,
+              "net": 0.9374778943203548,
+              "regret": 2.2105679645183946e-05,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.9374795947572506,
+              "first": 0.00010882796133013634,
+              "net": 0.9374778943203548,
+              "regret": 2.2105679645183946e-05,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.9118317981673102,
+              "first": 0.1368970764410124,
+              "net": 0.9090911828675114,
+              "regret": 0.02840881713248859,
+              "second": 0.03850230274610862
+            },
+            "none": {
+              "accuracy": 0.9374999999993258,
+              "first": 0.0,
+              "net": 0.9374999999993258,
+              "regret": 6.742082011093803e-13,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.06641350490099285
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.9215568293584511,
+              "first": 0.08503011194989085,
+              "net": 0.920228233859234,
+              "regret": 0.017271766140765976,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.9215568293584511,
+              "first": 0.08503011194989085,
+              "net": 0.920228233859234,
+              "regret": 0.017271766140765976,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8618849011836573,
+              "first": 0.40328052593395114,
+              "net": 0.8538147289582412,
+              "regret": 0.08368527104175882,
+              "second": 0.11321049649268389
+            },
+            "none": {
+              "accuracy": 0.9374601875024382,
+              "first": 0.0,
+              "net": 0.9374601875024382,
+              "regret": 3.98124975617975e-05,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1",
+      "disagreement": "0",
+      "error": "1/16",
+      "oracle": {
+        "accuracy": 0.9375,
+        "first": 0.0,
+        "net": 0.9375,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.875,
+      "alwaysReverseNet": 0.125,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -0.0016618096683321873,
+            "independent": 0.00045490728934222206
+          },
+          "firstMinusBestTwoStageFit": 0.0016618096683321873,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8803238294230213,
+              "first": 0.34072508307336813,
+              "net": 0.8733363033053059,
+              "regret": 0.0016636966946941803,
+              "second": 0.10647658846042754
+            },
+            "firstOnly": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8817795327489165,
+              "first": 0.4338900959306552,
+              "net": 0.8728813960159636,
+              "regret": 0.0021186039840364024,
+              "second": 0.13559065497832976
+            },
+            "none": {
+              "accuracy": 0.875,
+              "first": 0.0,
+              "net": 0.875,
+              "regret": 9.050148654798219e-26,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -0.00023671810006082764,
+            "independent": 0.0006148539279461592
+          },
+          "firstMinusBestTwoStageFit": 0.00023671810006082764,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8820893471506804,
+              "first": 0.45372305339783625,
+              "net": 0.8727844819204066,
+              "regret": 0.0022155180795934374,
+              "second": 0.1417883213396925
+            },
+            "firstOnly": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8840569993667583,
+              "first": 0.5796509198811759,
+              "net": 0.8721696279924605,
+              "regret": 0.0028303720075395964,
+              "second": 0.18114084807389158
+            },
+            "none": {
+              "accuracy": 0.8749999711977569,
+              "first": 0.0,
+              "net": 0.8749999711977569,
+              "regret": 2.8802243155514306e-08,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.03163134499221898,
+            "independent": -0.0005348044750108638
+          },
+          "firstMinusBestTwoStageFit": -0.03216614946722984,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8818500210773763,
+              "first": 0.6033602226175958,
+              "net": 0.8695471399161205,
+              "regret": 0.005452860083879463,
+              "second": 0.18402417170277374
+            },
+            "firstOnly": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8835013806819916,
+              "first": 0.6563910245895386,
+              "net": 0.8700819443911314,
+              "regret": 0.004918055608868599,
+              "second": 0.2024528980255127
+            },
+            "none": {
+              "accuracy": 0.8740774542093277,
+              "first": 0.0,
+              "net": 0.8740774542093277,
+              "regret": 0.0009225457906723022,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "0",
+      "disagreement": "3/8",
+      "error": "1/8",
+      "oracle": {
+        "accuracy": 0.875,
+        "first": 0.0,
+        "net": 0.875,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.875,
+      "alwaysReverseNet": 0.125,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -0.00032271387118499786,
+            "independent": 0.03230190045661361
+          },
+          "firstMinusBestTwoStageFit": 0.00032271387118499786,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8747639266199613,
+              "first": 0.004316770377595469,
+              "net": 0.874675399102453,
+              "regret": 0.00032460089754699086,
+              "second": 0.001348990742936702
+            },
+            "firstOnly": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8512716353787922,
+              "first": 0.4338900959306552,
+              "net": 0.8423734986458394,
+              "regret": 0.0326265013541606,
+              "second": 0.13559065497832976
+            },
+            "none": {
+              "accuracy": 0.875,
+              "first": 0.0,
+              "net": 0.875,
+              "regret": 9.050148654798219e-26,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -0.007062340262924997,
+            "independent": 0.03454591394103465
+          },
+          "firstMinusBestTwoStageFit": 0.007062340262924997,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8684231197917811,
+              "first": 0.12017777980434467,
+              "net": 0.8659588597575424,
+              "regret": 0.009041140242457607,
+              "second": 0.03753486238693165
+            },
+            "firstOnly": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8433003171908057,
+              "first": 0.5796509198811759,
+              "net": 0.8314129458165077,
+              "regret": 0.043587054183492256,
+              "second": 0.18114084807389158
+            },
+            "none": {
+              "accuracy": 0.8749999711977569,
+              "first": 0.0,
+              "net": 0.8749999711977569,
+              "regret": 2.8802243155514306e-08,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": -0.0002660128944233153,
+            "independent": 0.012842989367930581
+          },
+          "firstMinusBestTwoStageFit": 0.0002660128944233153,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8464792293438294,
+              "first": 0.44411282695984355,
+              "net": 0.8376497820294783,
+              "regret": 0.03735021797052176,
+              "second": 0.12097180115862488
+            },
+            "firstOnly": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8382262289524078,
+              "first": 0.6563910245895386,
+              "net": 0.8248067926615477,
+              "regret": 0.05019320733845234,
+              "second": 0.2024528980255127
+            },
+            "none": {
+              "accuracy": 0.8740774542093277,
+              "first": 0.0,
+              "net": 0.8740774542093277,
+              "regret": 0.0009225457906723022,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1/2",
+      "disagreement": "3/16",
+      "error": "1/8",
+      "oracle": {
+        "accuracy": 0.875,
+        "first": 0.0,
+        "net": 0.875,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.875,
+      "alwaysReverseNet": 0.125,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -1.9770949596758685e-06,
+            "independent": 0.05550356026043207
+          },
+          "firstMinusBestTwoStageFit": 1.9770949596758685e-06,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8749967416743478,
+              "first": 3.000932448213378e-05,
+              "net": 0.8749961358786783,
+              "regret": 3.864121321668849e-06,
+              "second": 8.761598366306786e-06
+            },
+            "firstOnly": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8283907123511991,
+              "first": 0.4338900959306552,
+              "net": 0.8194925756182463,
+              "regret": 0.055507424381753746,
+              "second": 0.13559065497832976
+            },
+            "none": {
+              "accuracy": 0.875,
+              "first": 0.0,
+              "net": 0.875,
+              "regret": 9.050148654798219e-26,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -0.002549064286201224,
+            "independent": 0.06962670154972292
+          },
+          "firstMinusBestTwoStageFit": 0.002549064286201224,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8711666397636061,
+              "first": 0.0349438605949468,
+              "net": 0.8704721357342662,
+              "regret": 0.004527864265733834,
+              "second": 0.009504397282808637
+            },
+            "firstOnly": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8127328055588412,
+              "first": 0.5796509198811759,
+              "net": 0.8008454341845432,
+              "regret": 0.07415456581545675,
+              "second": 0.18114084807389158
+            },
+            "none": {
+              "accuracy": 0.8749999711977569,
+              "first": 0.0,
+              "net": 0.8749999711977569,
+              "regret": 2.8802243155514306e-08,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": -0.0015485991109056851,
+            "independent": 0.04551676694863602
+          },
+          "firstMinusBestTwoStageFit": 0.0015485991109056851,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.841295040070242,
+              "first": 0.28370076580598574,
+              "net": 0.8363671958129959,
+              "regret": 0.03863280418700413,
+              "second": 0.03168126665776809
+            },
+            "firstOnly": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.80426986515522,
+              "first": 0.6563910245895386,
+              "net": 0.7908504288643599,
+              "regret": 0.08414957113564014,
+              "second": 0.2024528980255127
+            },
+            "none": {
+              "accuracy": 0.8740774542093277,
+              "first": 0.0,
+              "net": 0.8740774542093277,
+              "regret": 0.0009225457906723022,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "7/8",
+      "disagreement": "3/64",
+      "error": "1/8",
+      "oracle": {
+        "accuracy": 0.875,
+        "first": 0.0,
+        "net": 0.875,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.875,
+      "alwaysReverseNet": 0.125,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.0631325116979228
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8207637380086681,
+              "first": 0.4338900959306552,
+              "net": 0.8118656012757152,
+              "regret": 0.0631343987242848,
+              "second": 0.13559065497832976
+            },
+            "none": {
+              "accuracy": 0.875,
+              "first": 0.0,
+              "net": 0.875,
+              "regret": 9.050148654798219e-26,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.08236493637991231
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.802543635014853,
+              "first": 0.5796509198811759,
+              "net": 0.7906562636405551,
+              "regret": 0.08434373635944492,
+              "second": 0.18114084807389158
+            },
+            "none": {
+              "accuracy": 0.8749999711977569,
+              "first": 0.0,
+              "net": 0.8749999711977569,
+              "regret": 2.8802243155514306e-08,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.05838415399193764
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7929510772228241,
+              "first": 0.6563910245895386,
+              "net": 0.7795316409319639,
+              "regret": 0.09546835906803608,
+              "second": 0.2024528980255127
+            },
+            "none": {
+              "accuracy": 0.8740774542093277,
+              "first": 0.0,
+              "net": 0.8740774542093277,
+              "regret": 0.0009225457906723022,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1",
+      "disagreement": "0",
+      "error": "1/8",
+      "oracle": {
+        "accuracy": 0.875,
+        "first": 0.0,
+        "net": 0.875,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.75,
+      "alwaysReverseNet": 0.25,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.07792723824013398,
+            "independent": -0.00015437442762311623
+          },
+          "firstMinusBestTwoStageFit": -0.0780816126677571,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8435148936614566,
+              "first": 0.9974922109137896,
+              "net": 0.8220843970116368,
+              "regret": 0.00018122798836321511,
+              "second": 0.3740595746746784
+            },
+            "firstOnly": {
+              "accuracy": 0.75,
+              "first": 0.37394183862382063,
+              "net": 0.7441571587715028,
+              "regret": 0.0781084662284972,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.843715163135134,
+              "first": 0.9996284159629353,
+              "net": 0.8222387714392599,
+              "regret": 2.685356074009886e-05,
+              "second": 0.3748606525730003
+            },
+            "none": {
+              "accuracy": 0.7499999998301298,
+              "first": 0.0,
+              "net": 0.7499999998301298,
+              "regret": 0.07226562516987026,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.07360126615763993,
+            "independent": -0.0029592508391110173
+          },
+          "firstMinusBestTwoStageFit": -0.07656051699675094,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8373145666685293,
+              "first": 0.9343246550068705,
+              "net": 0.8172498836882881,
+              "regret": 0.005015741311711877,
+              "second": 0.34981505572856875
+            },
+            "firstOnly": {
+              "accuracy": 0.7499999979106261,
+              "first": 0.4064883443185826,
+              "net": 0.7436486175306481,
+              "regret": 0.0786170074693518,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8411470571988721,
+              "first": 0.9748385275870798,
+              "net": 0.8202091345273992,
+              "regret": 0.0020564904726008593,
+              "second": 0.365188523387187
+            },
+            "none": {
+              "accuracy": 0.7496998527041544,
+              "first": 0.0,
+              "net": 0.7496998527041544,
+              "regret": 0.07256577229584563,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.05864862142431093,
+            "independent": -0.003621543065435162
+          },
+          "firstMinusBestTwoStageFit": -0.062270164489746094,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8166545576077624,
+              "first": 0.8637705708533758,
+              "net": 0.7985744827829535,
+              "regret": 0.02369114221704649,
+              "second": 0.2933542179343931
+            },
+            "firstOnly": {
+              "accuracy": 0.7498092651367188,
+              "first": 0.632537841796875,
+              "net": 0.7399258613586426,
+              "regret": 0.08233976364135742,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8211288452148438,
+              "first": 0.899871826171875,
+              "net": 0.8021960258483887,
+              "regret": 0.020069599151611328,
+              "second": 0.31182861328125
+            },
+            "none": {
+              "accuracy": 0.7363510131835938,
+              "first": 0.0,
+              "net": 0.7363510131835938,
+              "regret": 0.08591461181640625,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "0",
+      "disagreement": "3/8",
+      "error": "1/4",
+      "oracle": {
+        "accuracy": 0.84375,
+        "first": 1.0,
+        "net": 0.822265625,
+        "regret": 0.0,
+        "second": 0.375
+      },
+      "oracleTree": "0/01"
+    },
+    {
+      "alwaysKeepNet": 0.75,
+      "alwaysReverseNet": 0.25,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.026487548255251365,
+            "independent": -0.004736482844938786
+          },
+          "firstMinusBestTwoStageFit": -0.03122403110019015,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7881133172825879,
+              "first": 0.8130845181109815,
+              "net": 0.7706447070267541,
+              "regret": 0.0047459179732458326,
+              "second": 0.30490653826237857
+            },
+            "firstOnly": {
+              "accuracy": 0.75,
+              "first": 0.37394183862382063,
+              "net": 0.7441571587715028,
+              "regret": 0.031233466228497198,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7968575815675669,
+              "first": 0.9996284159629353,
+              "net": 0.7753811898716929,
+              "regret": 9.43512830704601e-06,
+              "second": 0.3748606525730003
+            },
+            "none": {
+              "accuracy": 0.7499999998301298,
+              "first": 0.0,
+              "net": 0.7499999998301298,
+              "regret": 0.02539062516987026,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.024090018621813123,
+            "independent": -0.006896969775499913
+          },
+          "firstMinusBestTwoStageFit": -0.030986988397313033,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7830944786304217,
+              "first": 0.7178333644326966,
+              "net": 0.7677386361524613,
+              "regret": 0.007651988847538678,
+              "second": 0.2649405541567679
+            },
+            "firstOnly": {
+              "accuracy": 0.7499999979106261,
+              "first": 0.4064883443185826,
+              "net": 0.7436486175306481,
+              "regret": 0.0317420074693518,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7955735285994342,
+              "first": 0.9748385275870798,
+              "net": 0.7746356059279612,
+              "regret": 0.0007550190720387657,
+              "second": 0.365188523387187
+            },
+            "none": {
+              "accuracy": 0.7496998527041544,
+              "first": 0.0,
+              "net": 0.7496998527041544,
+              "regret": 0.025690772295845623,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.019198814024889765,
+            "independent": -0.007503113160168828
+          },
+          "firstMinusBestTwoStageFit": -0.026701927185058594,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7743243923882268,
+              "first": 0.7553612940619701,
+              "net": 0.7591246753835323,
+              "regret": 0.016265949616467656,
+              "second": 0.21742059423847593
+            },
+            "firstOnly": {
+              "accuracy": 0.7498092651367188,
+              "first": 0.632537841796875,
+              "net": 0.7399258613586426,
+              "regret": 0.03546476364135742,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7855606079101562,
+              "first": 0.899871826171875,
+              "net": 0.7666277885437012,
+              "regret": 0.008762836456298828,
+              "second": 0.31182861328125
+            },
+            "none": {
+              "accuracy": 0.7363510131835938,
+              "first": 0.0,
+              "net": 0.7363510131835938,
+              "regret": 0.03903961181640625,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1/2",
+      "disagreement": "3/16",
+      "error": "1/4",
+      "oracle": {
+        "accuracy": 0.796875,
+        "first": 1.0,
+        "net": 0.775390625,
+        "regret": 0.0,
+        "second": 0.375
+      },
+      "oracleTree": "0/01"
+    },
+    {
+      "alwaysKeepNet": 0.75,
+      "alwaysReverseNet": 0.25,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.001250562660503228,
+            "independent": 0.0051697177359882876
+          },
+          "firstMinusBestTwoStageFit": -0.001250562660503228,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7540936442122158,
+              "first": 0.424902443142519,
+              "net": 0.7454077214320061,
+              "regret": 0.004592278567993969,
+              "second": 0.13099661479090519
+            },
+            "firstOnly": {
+              "accuracy": 0.75,
+              "first": 0.37394183862382063,
+              "net": 0.7441571587715028,
+              "regret": 0.005842841228497197,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7617143953918918,
+              "first": 0.9996284159629353,
+              "net": 0.7402380036960178,
+              "regret": 0.009761996303982256,
+              "second": 0.3748606525730003
+            },
+            "none": {
+              "accuracy": 0.7499999998301298,
+              "first": 0.0,
+              "net": 0.7499999998301298,
+              "regret": 1.698702615243314e-10,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 1.458561798745559e-05,
+            "independent": 0.0032077436702528505
+          },
+          "firstMinusBestTwoStageFit": -1.458561798745559e-05,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7540559337506456,
+              "first": 0.5353337006647736,
+              "net": 0.7436632031486357,
+              "regret": 0.006336796851364345,
+              "second": 0.12980105786386645
+            },
+            "firstOnly": {
+              "accuracy": 0.7499999979106261,
+              "first": 0.4064883443185826,
+              "net": 0.7436486175306481,
+              "regret": 0.0063513824693518005,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7613933821498557,
+              "first": 0.9748385275870798,
+              "net": 0.7404554594783828,
+              "regret": 0.009544540521617195,
+              "second": 0.365188523387187
+            },
+            "none": {
+              "accuracy": 0.7496998527041544,
+              "first": 0.0,
+              "net": 0.7496998527041544,
+              "regret": 0.00030014729584562194,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.0006614044688357472,
+            "independent": 0.0006356552622927785
+          },
+          "firstMinusBestTwoStageFit": -0.0006614044688357472,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7518172492889649,
+              "first": 0.6461591594431869,
+              "net": 0.7405872658274784,
+              "regret": 0.009412734172521675,
+              "second": 0.07255978209195098
+            },
+            "firstOnly": {
+              "accuracy": 0.7498092651367188,
+              "first": 0.632537841796875,
+              "net": 0.7399258613586426,
+              "regret": 0.010074138641357422,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7588844299316406,
+              "first": 0.899871826171875,
+              "net": 0.7399516105651855,
+              "regret": 0.010048389434814453,
+              "second": 0.31182861328125
+            },
+            "none": {
+              "accuracy": 0.7363510131835938,
+              "first": 0.0,
+              "net": 0.7363510131835938,
+              "regret": 0.01364898681640625,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "7/8",
+      "disagreement": "3/64",
+      "error": "1/4",
+      "oracle": {
+        "accuracy": 0.75,
+        "first": 0.0,
+        "net": 0.75,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.75,
+      "alwaysReverseNet": 0.25,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.015633550467376797
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.75,
+              "first": 0.37394183862382063,
+              "net": 0.7441571587715028,
+              "regret": 0.005842841228497197,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.75,
+              "first": 0.37394183862382063,
+              "net": 0.7441571587715028,
+              "regret": 0.005842841228497197,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.75,
+              "first": 0.9996284159629353,
+              "net": 0.728523608304126,
+              "regret": 0.021476391695873995,
+              "second": 0.3748606525730003
+            },
+            "none": {
+              "accuracy": 0.7499999998301298,
+              "first": 0.0,
+              "net": 0.7499999998301298,
+              "regret": 1.698702615243314e-10,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.014586540202124871
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7499999979106261,
+              "first": 0.4064883443185826,
+              "net": 0.7436486175306481,
+              "regret": 0.0063513824693518005,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.7499999979106261,
+              "first": 0.4064883443185826,
+              "net": 0.7436486175306481,
+              "regret": 0.0063513824693518005,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7499999999999962,
+              "first": 0.9748385275870798,
+              "net": 0.7290620773285234,
+              "regret": 0.02093792267147667,
+              "second": 0.365188523387187
+            },
+            "none": {
+              "accuracy": 0.7496998527041544,
+              "first": 0.0,
+              "net": 0.7496998527041544,
+              "regret": 0.00030014729584562194,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.008866310119628906
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7498092651367188,
+              "first": 0.632537841796875,
+              "net": 0.7399258613586426,
+              "regret": 0.010074138641357422,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.7498092651367188,
+              "first": 0.632537841796875,
+              "net": 0.7399258613586426,
+              "regret": 0.010074138641357422,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7499923706054688,
+              "first": 0.899871826171875,
+              "net": 0.7310595512390137,
+              "regret": 0.018940448760986328,
+              "second": 0.31182861328125
+            },
+            "none": {
+              "accuracy": 0.7363510131835938,
+              "first": 0.0,
+              "net": 0.7363510131835938,
+              "regret": 0.01364898681640625,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1",
+      "disagreement": "0",
+      "error": "1/4",
+      "oracle": {
+        "accuracy": 0.75,
+        "first": 0.0,
+        "net": 0.75,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0"
+    },
+    {
+      "alwaysKeepNet": 0.625,
+      "alwaysReverseNet": 0.375,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.040059643835506184,
+            "independent": -2.7155989084181924e-05
+          },
+          "firstMinusBestTwoStageFit": -0.04008679982459036,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7964731072308,
+              "first": 0.9999999633449965,
+              "net": 0.7740643604622707,
+              "regret": 0.0003497020377292959,
+              "second": 0.43415982984088036
+            },
+            "firstOnly": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.040409345873235476,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7965055144180109,
+              "first": 0.9999999997445611,
+              "net": 0.7740915164513549,
+              "regret": 0.000322546048645114,
+              "second": 0.4344958701214209
+            },
+            "none": {
+              "accuracy": 0.6246260786560125,
+              "first": 0.0,
+              "net": 0.6246260786560125,
+              "regret": 0.14978798384398745,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0433084090982385,
+            "independent": -0.0004673621138265103
+          },
+          "firstMinusBestTwoStageFit": -0.04377577121206501,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7890058854227104,
+              "first": 0.997572320638797,
+              "net": 0.7669170040857737,
+              "regret": 0.007497058414226342,
+              "second": 0.4161160849251536
+            },
+            "firstOnly": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.05080546751246484,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7895978735033734,
+              "first": 0.9996267447082215,
+              "net": 0.7673843661996002,
+              "regret": 0.007029696300399832,
+              "second": 0.4220377227332686
+            },
+            "none": {
+              "accuracy": 0.6119944738081768,
+              "first": 0.0,
+              "net": 0.6119944738081768,
+              "regret": 0.16241958869182313,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.028839044303629047,
+            "independent": -0.0027793384781149566
+          },
+          "firstMinusBestTwoStageFit": -0.031618382781744,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7667170220705302,
+              "first": 0.9605296385703355,
+              "net": 0.7464294527033302,
+              "regret": 0.027984609796669835,
+              "second": 0.3378748009304644
+            },
+            "firstOnly": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.05682365410029888,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7699616849422455,
+              "first": 0.9763258695602417,
+              "net": 0.7492087911814451,
+              "regret": 0.025205271318554878,
+              "second": 0.35185933113098145
+            },
+            "none": {
+              "accuracy": 0.590647742152214,
+              "first": 0.0,
+              "net": 0.590647742152214,
+              "regret": 0.18376632034778595,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "0",
+      "disagreement": "3/8",
+      "error": "3/8",
+      "oracle": {
+        "accuracy": 0.796875,
+        "first": 1.0,
+        "net": 0.7744140625,
+        "regret": 0.0,
+        "second": 0.4375
+      },
+      "oracleTree": "0/01"
+    },
+    {
+      "alwaysKeepNet": 0.625,
+      "alwaysReverseNet": 0.375,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.016460668798320057,
+            "independent": -0.00037337380129995226
+          },
+          "firstMinusBestTwoStageFit": -0.01683404259962001,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7727202189112395,
+              "first": 0.9999088341251959,
+              "net": 0.7504653854250846,
+              "regret": 0.0005111770749154211,
+              "second": 0.42440050898872117
+            },
+            "firstOnly": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.016971845873235476,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7732527571930405,
+              "first": 0.9999999997445611,
+              "net": 0.7508387592263845,
+              "regret": 0.00013780327361546886,
+              "second": 0.4344958701214209
+            },
+            "none": {
+              "accuracy": 0.6246260786560125,
+              "first": 0.0,
+              "net": 0.6246260786560125,
+              "regret": 0.12635048384398745,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.02029356074478762,
+            "independent": -0.003659945188534284
+          },
+          "firstMinusBestTwoStageFit": -0.023953505933321902,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7646378534526628,
+              "first": 0.9773273723364425,
+              "net": 0.7439021557323228,
+              "regret": 0.007074406767677221,
+              "second": 0.34975728176531773
+            },
+            "firstOnly": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.02736796751246484,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7697756082246303,
+              "first": 0.9996267447082215,
+              "net": 0.7475621009208571,
+              "regret": 0.0034144615791429373,
+              "second": 0.4220377227332686
+            },
+            "none": {
+              "accuracy": 0.6119944738081768,
+              "first": 0.0,
+              "net": 0.6119944738081768,
+              "regret": 0.13898208869182313,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.010755077090513994,
+            "independent": -0.009353946808325957
+          },
+          "firstMinusBestTwoStageFit": -0.02010902389883995,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7467822665987348,
+              "first": 0.9130947789639932,
+              "net": 0.7283454854902152,
+              "regret": 0.022631077009784888,
+              "second": 0.2668592119812649
+            },
+            "firstOnly": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.03338615410029888,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7584523260593414,
+              "first": 0.9763258695602417,
+              "net": 0.7376994322985411,
+              "regret": 0.013277130201458931,
+              "second": 0.35185933113098145
+            },
+            "none": {
+              "accuracy": 0.590647742152214,
+              "first": 0.0,
+              "net": 0.590647742152214,
+              "regret": 0.16032882034778595,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1/2",
+      "disagreement": "3/16",
+      "error": "3/8",
+      "oracle": {
+        "accuracy": 0.7734375,
+        "first": 1.0,
+        "net": 0.7509765625,
+        "regret": 0.0,
+        "second": 0.4375
+      },
+      "oracleTree": "0/01"
+    },
+    {
+      "alwaysKeepNet": 0.625,
+      "alwaysReverseNet": 0.375,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -0.00021341929160521652,
+            "independent": 0.00039210602750254064
+          },
+          "firstMinusBestTwoStageFit": 0.00021341929160521652,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7515819085828452,
+              "first": 0.9975420171337089,
+              "net": 0.7337912973351594,
+              "regret": 0.0005837026648406944,
+              "second": 0.1410571027181909
+            },
+            "firstOnly": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.00037028337323547785,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7558131892743127,
+              "first": 0.9999999997445611,
+              "net": 0.7333991913076567,
+              "regret": 0.000975808692343235,
+              "second": 0.4344958701214209
+            },
+            "none": {
+              "accuracy": 0.6246260786560125,
+              "first": 0.0,
+              "net": 0.6246260786560125,
+              "regret": 0.10974892134398745,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0041616871688493805,
+            "independent": -0.004925119805415193
+          },
+          "firstMinusBestTwoStageFit": -0.009086806974264573,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7446482205791317,
+              "first": 0.942802338482719,
+              "net": 0.7277702821563845,
+              "regret": 0.00660471784361546,
+              "second": 0.13738572057309784
+            },
+            "firstOnly": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.01076640501246484,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.754908909265573,
+              "first": 0.9996267447082215,
+              "net": 0.7326954019617997,
+              "regret": 0.0016795980382002668,
+              "second": 0.4220377227332686
+            },
+            "none": {
+              "accuracy": 0.6119944738081768,
+              "first": 0.0,
+              "net": 0.6119944738081768,
+              "regret": 0.12238052619182312,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": -6.770145932034209e-05,
+            "independent": -0.011544706195982253
+          },
+          "firstMinusBestTwoStageFit": -0.011477004736661911,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7325795749269276,
+              "first": 0.8653130016321336,
+              "net": 0.7175227069403808,
+              "regret": 0.016852293059619224,
+              "second": 0.09832654950686075
+            },
+            "firstOnly": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.01678459160029888,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7498203068971634,
+              "first": 0.9763258695602417,
+              "net": 0.729067413136363,
+              "regret": 0.0053075868636369705,
+              "second": 0.35185933113098145
+            },
+            "none": {
+              "accuracy": 0.590647742152214,
+              "first": 0.0,
+              "net": 0.590647742152214,
+              "regret": 0.14372725784778595,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "7/8",
+      "disagreement": "3/64",
+      "error": "3/8",
+      "oracle": {
+        "accuracy": 0.75,
+        "first": 1.0,
+        "net": 0.734375,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0/1"
+    },
+    {
+      "alwaysKeepNet": 0.625,
+      "alwaysReverseNet": 0.375,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.006418714625350346
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.00037028337323547785,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.00037028337323547785,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7499999999680701,
+              "first": 0.9999999997445611,
+              "net": 0.7275860020014142,
+              "regret": 0.006788997998585824,
+              "second": 0.4344958701214209
+            },
+            "none": {
+              "accuracy": 0.6246260786560125,
+              "first": 0.0,
+              "net": 0.6246260786560125,
+              "regret": 0.10974892134398745,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": -0.004131240654578797
+          },
+          "firstMinusBestTwoStageFit": -0.004131240654578797,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.01076640501246484,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.01076640501246484,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7499533429458872,
+              "first": 0.9996267447082215,
+              "net": 0.727739835642114,
+              "regret": 0.006635164357886043,
+              "second": 0.4220377227332686
+            },
+            "none": {
+              "accuracy": 0.6119944738081768,
+              "first": 0.0,
+              "net": 0.6119944738081768,
+              "regret": 0.12238052619182312,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": -0.008599665015935898
+          },
+          "firstMinusBestTwoStageFit": -0.008599665015935898,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.01678459160029888,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.01678459160029888,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7469429671764374,
+              "first": 0.9763258695602417,
+              "net": 0.726190073415637,
+              "regret": 0.008184926584362984,
+              "second": 0.35185933113098145
+            },
+            "none": {
+              "accuracy": 0.590647742152214,
+              "first": 0.0,
+              "net": 0.590647742152214,
+              "regret": 0.14372725784778595,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1",
+      "disagreement": "0",
+      "error": "3/8",
+      "oracle": {
+        "accuracy": 0.75,
+        "first": 1.0,
+        "net": 0.734375,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0/1"
+    },
+    {
+      "alwaysKeepNet": 0.375,
+      "alwaysReverseNet": 0.625,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.040059643835506184,
+            "independent": -2.7155989084181924e-05
+          },
+          "firstMinusBestTwoStageFit": -0.04008679982459036,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7964731072308,
+              "first": 0.9999999633449965,
+              "net": 0.7740643604622707,
+              "regret": 0.0003497020377292959,
+              "second": 0.43415982984088036
+            },
+            "firstOnly": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.040409345873235476,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7965055144180109,
+              "first": 0.9999999997445611,
+              "net": 0.7740915164513549,
+              "regret": 0.000322546048645114,
+              "second": 0.4344958701214209
+            },
+            "none": {
+              "accuracy": 0.6243432075737056,
+              "first": 0.0,
+              "net": 0.6243432075737056,
+              "regret": 0.15007085492629438,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0433084090982385,
+            "independent": -0.0004673621138265103
+          },
+          "firstMinusBestTwoStageFit": -0.04377577121206501,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7890058854227104,
+              "first": 0.997572320638797,
+              "net": 0.7669170040857737,
+              "regret": 0.007497058414226342,
+              "second": 0.4161160849251536
+            },
+            "firstOnly": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.05080546751246484,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7895978735033734,
+              "first": 0.9996267447082215,
+              "net": 0.7673843661996002,
+              "regret": 0.007029696300399832,
+              "second": 0.4220377227332686
+            },
+            "none": {
+              "accuracy": 0.5995363360360799,
+              "first": 0.0,
+              "net": 0.5995363360360799,
+              "regret": 0.17487772646392005,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.028839044303629047,
+            "independent": -0.0027793384781149566
+          },
+          "firstMinusBestTwoStageFit": -0.031618382781744,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7667170220705302,
+              "first": 0.9605296385703355,
+              "net": 0.7464294527033302,
+              "regret": 0.027984609796669835,
+              "second": 0.3378748009304644
+            },
+            "firstOnly": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.05682365410029888,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7699616849422455,
+              "first": 0.9763258695602417,
+              "net": 0.7492087911814451,
+              "regret": 0.025205271318554878,
+              "second": 0.35185933113098145
+            },
+            "none": {
+              "accuracy": 0.5378417521715164,
+              "first": 0.0,
+              "net": 0.5378417521715164,
+              "regret": 0.23657231032848358,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "0",
+      "disagreement": "3/8",
+      "error": "5/8",
+      "oracle": {
+        "accuracy": 0.796875,
+        "first": 1.0,
+        "net": 0.7744140625,
+        "regret": 0.0,
+        "second": 0.4375
+      },
+      "oracleTree": "01/1"
+    },
+    {
+      "alwaysKeepNet": 0.375,
+      "alwaysReverseNet": 0.625,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.016460668798320057,
+            "independent": -0.00037337380129995226
+          },
+          "firstMinusBestTwoStageFit": -0.01683404259962001,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7727202189112395,
+              "first": 0.9999088341251959,
+              "net": 0.7504653854250846,
+              "regret": 0.0005111770749154211,
+              "second": 0.42440050898872117
+            },
+            "firstOnly": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.016971845873235476,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7732527571930405,
+              "first": 0.9999999997445611,
+              "net": 0.7508387592263845,
+              "regret": 0.00013780327361546886,
+              "second": 0.4344958701214209
+            },
+            "none": {
+              "accuracy": 0.6243432075737056,
+              "first": 0.0,
+              "net": 0.6243432075737056,
+              "regret": 0.12663335492629438,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.02029356074478762,
+            "independent": -0.003659945188534284
+          },
+          "firstMinusBestTwoStageFit": -0.023953505933321902,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7646378534526628,
+              "first": 0.9773273723364425,
+              "net": 0.7439021557323228,
+              "regret": 0.007074406767677221,
+              "second": 0.34975728176531773
+            },
+            "firstOnly": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.02736796751246484,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7697756082246303,
+              "first": 0.9996267447082215,
+              "net": 0.7475621009208571,
+              "regret": 0.0034144615791429373,
+              "second": 0.4220377227332686
+            },
+            "none": {
+              "accuracy": 0.5995363360360799,
+              "first": 0.0,
+              "net": 0.5995363360360799,
+              "regret": 0.15144022646392005,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.010755077090513994,
+            "independent": -0.009353946808325957
+          },
+          "firstMinusBestTwoStageFit": -0.02010902389883995,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7467822665987348,
+              "first": 0.9130947789639932,
+              "net": 0.7283454854902152,
+              "regret": 0.022631077009784888,
+              "second": 0.2668592119812649
+            },
+            "firstOnly": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.03338615410029888,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7584523260593414,
+              "first": 0.9763258695602417,
+              "net": 0.7376994322985411,
+              "regret": 0.013277130201458931,
+              "second": 0.35185933113098145
+            },
+            "none": {
+              "accuracy": 0.5378417521715164,
+              "first": 0.0,
+              "net": 0.5378417521715164,
+              "regret": 0.21313481032848358,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1/2",
+      "disagreement": "3/16",
+      "error": "5/8",
+      "oracle": {
+        "accuracy": 0.7734375,
+        "first": 1.0,
+        "net": 0.7509765625,
+        "regret": 0.0,
+        "second": 0.4375
+      },
+      "oracleTree": "01/1"
+    },
+    {
+      "alwaysKeepNet": 0.375,
+      "alwaysReverseNet": 0.625,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -0.00021341929160521652,
+            "independent": 0.00039210602750254064
+          },
+          "firstMinusBestTwoStageFit": 0.00021341929160521652,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7515819085828452,
+              "first": 0.9975420171337089,
+              "net": 0.7337912973351594,
+              "regret": 0.0005837026648406944,
+              "second": 0.1410571027181909
+            },
+            "firstOnly": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.00037028337323547785,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7558131892743127,
+              "first": 0.9999999997445611,
+              "net": 0.7333991913076567,
+              "regret": 0.000975808692343235,
+              "second": 0.4344958701214209
+            },
+            "none": {
+              "accuracy": 0.6243432075737056,
+              "first": 0.0,
+              "net": 0.6243432075737056,
+              "regret": 0.11003179242629436,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0041616871688493805,
+            "independent": -0.004925119805415193
+          },
+          "firstMinusBestTwoStageFit": -0.009086806974264573,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7446482205791317,
+              "first": 0.942802338482719,
+              "net": 0.7277702821563845,
+              "regret": 0.00660471784361546,
+              "second": 0.13738572057309784
+            },
+            "firstOnly": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.01076640501246484,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.754908909265573,
+              "first": 0.9996267447082215,
+              "net": 0.7326954019617997,
+              "regret": 0.0016795980382002668,
+              "second": 0.4220377227332686
+            },
+            "none": {
+              "accuracy": 0.5995363360360799,
+              "first": 0.0,
+              "net": 0.5995363360360799,
+              "regret": 0.13483866396392005,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": -6.770145932034209e-05,
+            "independent": -0.011544706195982253
+          },
+          "firstMinusBestTwoStageFit": -0.011477004736661911,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7325795749269276,
+              "first": 0.8653130016321336,
+              "net": 0.7175227069403808,
+              "regret": 0.016852293059619224,
+              "second": 0.09832654950686075
+            },
+            "firstOnly": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.01678459160029888,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7498203068971634,
+              "first": 0.9763258695602417,
+              "net": 0.729067413136363,
+              "regret": 0.0053075868636369705,
+              "second": 0.35185933113098145
+            },
+            "none": {
+              "accuracy": 0.5378417521715164,
+              "first": 0.0,
+              "net": 0.5378417521715164,
+              "regret": 0.19653324782848358,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "7/8",
+      "disagreement": "3/64",
+      "error": "5/8",
+      "oracle": {
+        "accuracy": 0.75,
+        "first": 1.0,
+        "net": 0.734375,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0/1"
+    },
+    {
+      "alwaysKeepNet": 0.375,
+      "alwaysReverseNet": 0.625,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.006418714625350346
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.00037028337323547785,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.7495768190020166,
+              "first": 0.9966145520161328,
+              "net": 0.7340047166267645,
+              "regret": 0.00037028337323547785,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7499999999680701,
+              "first": 0.9999999997445611,
+              "net": 0.7275860020014142,
+              "regret": 0.006788997998585824,
+              "second": 0.4344958701214209
+            },
+            "none": {
+              "accuracy": 0.6243432075737056,
+              "first": 0.0,
+              "net": 0.6243432075737056,
+              "regret": 0.11003179242629436,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": -0.004131240654578797
+          },
+          "firstMinusBestTwoStageFit": -0.004131240654578797,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.01076640501246484,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.7376961792935212,
+              "first": 0.9016053955831046,
+              "net": 0.7236085949875352,
+              "regret": 0.01076640501246484,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7499533429458872,
+              "first": 0.9996267447082215,
+              "net": 0.727739835642114,
+              "regret": 0.006635164357886043,
+              "second": 0.4220377227332686
+            },
+            "none": {
+              "accuracy": 0.5995363360360799,
+              "first": 0.0,
+              "net": 0.5995363360360799,
+              "regret": 0.13483866396392005,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": -0.008599665015935898
+          },
+          "firstMinusBestTwoStageFit": -0.008599665015935898,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.01678459160029888,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.7310177981853485,
+              "first": 0.8593529462814331,
+              "net": 0.7175904083997011,
+              "regret": 0.01678459160029888,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7469429671764374,
+              "first": 0.9763258695602417,
+              "net": 0.726190073415637,
+              "regret": 0.008184926584362984,
+              "second": 0.35185933113098145
+            },
+            "none": {
+              "accuracy": 0.5378417521715164,
+              "first": 0.0,
+              "net": 0.5378417521715164,
+              "regret": 0.19653324782848358,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1",
+      "disagreement": "0",
+      "error": "5/8",
+      "oracle": {
+        "accuracy": 0.75,
+        "first": 1.0,
+        "net": 0.734375,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "0/1"
+    },
+    {
+      "alwaysKeepNet": 0.125,
+      "alwaysReverseNet": 0.875,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -0.0016618096683321873,
+            "independent": 0.00045490728934222206
+          },
+          "firstMinusBestTwoStageFit": 0.0016618096683321873,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8803238294230213,
+              "first": 0.34072508307336813,
+              "net": 0.8733363033053059,
+              "regret": 0.0016636966946941803,
+              "second": 0.10647658846042754
+            },
+            "firstOnly": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8817795327489165,
+              "first": 0.4338900959306552,
+              "net": 0.8728813960159636,
+              "regret": 0.0021186039840364024,
+              "second": 0.13559065497832976
+            },
+            "none": {
+              "accuracy": 0.875,
+              "first": 0.0,
+              "net": 0.875,
+              "regret": 6.465898256148258e-25,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -0.00023671810006082764,
+            "independent": 0.0006148539279461592
+          },
+          "firstMinusBestTwoStageFit": 0.00023671810006082764,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8820893471506804,
+              "first": 0.45372305339783625,
+              "net": 0.8727844819204066,
+              "regret": 0.0022155180795934374,
+              "second": 0.1417883213396925
+            },
+            "firstOnly": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8840569993667583,
+              "first": 0.5796509198811759,
+              "net": 0.8721696279924605,
+              "regret": 0.0028303720075395964,
+              "second": 0.18114084807389158
+            },
+            "none": {
+              "accuracy": 0.874999782101523,
+              "first": 0.0,
+              "net": 0.874999782101523,
+              "regret": 2.178984770611875e-07,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.03163134499221898,
+            "independent": -0.0005348044750108638
+          },
+          "firstMinusBestTwoStageFit": -0.03216614946722984,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8818500210773763,
+              "first": 0.6033602226175958,
+              "net": 0.8695471399161205,
+              "regret": 0.005452860083879463,
+              "second": 0.18402417170277374
+            },
+            "firstOnly": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8835013806819916,
+              "first": 0.6563910245895386,
+              "net": 0.8700819443911314,
+              "regret": 0.004918055608868599,
+              "second": 0.2024528980255127
+            },
+            "none": {
+              "accuracy": 0.8665641397237778,
+              "first": 0.0,
+              "net": 0.8665641397237778,
+              "regret": 0.008435860276222229,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "0",
+      "disagreement": "3/8",
+      "error": "7/8",
+      "oracle": {
+        "accuracy": 0.875,
+        "first": 0.0,
+        "net": 0.875,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "1"
+    },
+    {
+      "alwaysKeepNet": 0.125,
+      "alwaysReverseNet": 0.875,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -0.00032271387118499786,
+            "independent": 0.03230190045661361
+          },
+          "firstMinusBestTwoStageFit": 0.00032271387118499786,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8747639266199613,
+              "first": 0.004316770377595469,
+              "net": 0.874675399102453,
+              "regret": 0.00032460089754699086,
+              "second": 0.001348990742936702
+            },
+            "firstOnly": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8512716353787922,
+              "first": 0.4338900959306552,
+              "net": 0.8423734986458394,
+              "regret": 0.0326265013541606,
+              "second": 0.13559065497832976
+            },
+            "none": {
+              "accuracy": 0.875,
+              "first": 0.0,
+              "net": 0.875,
+              "regret": 6.465898256148258e-25,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -0.007062340262924997,
+            "independent": 0.03454591394103465
+          },
+          "firstMinusBestTwoStageFit": 0.007062340262924997,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8684231197917811,
+              "first": 0.12017777980434467,
+              "net": 0.8659588597575424,
+              "regret": 0.009041140242457607,
+              "second": 0.03753486238693165
+            },
+            "firstOnly": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8433003171908057,
+              "first": 0.5796509198811759,
+              "net": 0.8314129458165077,
+              "regret": 0.043587054183492256,
+              "second": 0.18114084807389158
+            },
+            "none": {
+              "accuracy": 0.874999782101523,
+              "first": 0.0,
+              "net": 0.874999782101523,
+              "regret": 2.178984770611875e-07,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": -0.0002660128944233153,
+            "independent": 0.012842989367930581
+          },
+          "firstMinusBestTwoStageFit": 0.0002660128944233153,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8464792293438294,
+              "first": 0.44411282695984355,
+              "net": 0.8376497820294783,
+              "regret": 0.03735021797052176,
+              "second": 0.12097180115862488
+            },
+            "firstOnly": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8382262289524078,
+              "first": 0.6563910245895386,
+              "net": 0.8248067926615477,
+              "regret": 0.05019320733845234,
+              "second": 0.2024528980255127
+            },
+            "none": {
+              "accuracy": 0.8665641397237778,
+              "first": 0.0,
+              "net": 0.8665641397237778,
+              "regret": 0.008435860276222229,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1/2",
+      "disagreement": "3/16",
+      "error": "7/8",
+      "oracle": {
+        "accuracy": 0.875,
+        "first": 0.0,
+        "net": 0.875,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "1"
+    },
+    {
+      "alwaysKeepNet": 0.125,
+      "alwaysReverseNet": 0.875,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": -1.9770949596758685e-06,
+            "independent": 0.05550356026043207
+          },
+          "firstMinusBestTwoStageFit": 1.9770949596758685e-06,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8749967416743478,
+              "first": 3.000932448213378e-05,
+              "net": 0.8749961358786783,
+              "regret": 3.864121321668849e-06,
+              "second": 8.761598366306786e-06
+            },
+            "firstOnly": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8283907123511991,
+              "first": 0.4338900959306552,
+              "net": 0.8194925756182463,
+              "regret": 0.055507424381753746,
+              "second": 0.13559065497832976
+            },
+            "none": {
+              "accuracy": 0.875,
+              "first": 0.0,
+              "net": 0.875,
+              "regret": 6.465898256148258e-25,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": -0.002549064286201224,
+            "independent": 0.06962670154972292
+          },
+          "firstMinusBestTwoStageFit": 0.002549064286201224,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8711666397636061,
+              "first": 0.0349438605949468,
+              "net": 0.8704721357342662,
+              "regret": 0.004527864265733834,
+              "second": 0.009504397282808637
+            },
+            "firstOnly": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8127328055588412,
+              "first": 0.5796509198811759,
+              "net": 0.8008454341845432,
+              "regret": 0.07415456581545675,
+              "second": 0.18114084807389158
+            },
+            "none": {
+              "accuracy": 0.874999782101523,
+              "first": 0.0,
+              "net": 0.874999782101523,
+              "regret": 2.178984770611875e-07,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": -0.0015485991109056851,
+            "independent": 0.04551676694863602
+          },
+          "firstMinusBestTwoStageFit": 0.0015485991109056851,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.841295040070242,
+              "first": 0.28370076580598574,
+              "net": 0.8363671958129959,
+              "regret": 0.03863280418700413,
+              "second": 0.03168126665776809
+            },
+            "firstOnly": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.80426986515522,
+              "first": 0.6563910245895386,
+              "net": 0.7908504288643599,
+              "regret": 0.08414957113564014,
+              "second": 0.2024528980255127
+            },
+            "none": {
+              "accuracy": 0.8665641397237778,
+              "first": 0.0,
+              "net": 0.8665641397237778,
+              "regret": 0.008435860276222229,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "7/8",
+      "disagreement": "3/64",
+      "error": "7/8",
+      "oracle": {
+        "accuracy": 0.875,
+        "first": 0.0,
+        "net": 0.875,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "1"
+    },
+    {
+      "alwaysKeepNet": 0.125,
+      "alwaysReverseNet": 0.875,
+      "calibration": {
+        "128": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.0631325116979228
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.8749983226432337,
+              "first": 1.3418854129727865e-05,
+              "net": 0.874998112973638,
+              "regret": 1.887026361992981e-06,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.8207637380086681,
+              "first": 0.4338900959306552,
+              "net": 0.8118656012757152,
+              "regret": 0.0631343987242848,
+              "second": 0.13559065497832976
+            },
+            "none": {
+              "accuracy": 0.875,
+              "first": 0.0,
+              "net": 0.875,
+              "regret": 6.465898256148258e-25,
+              "second": 0.0
+            }
+          }
+        },
+        "32": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.08236493637991231
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.8732410666848598,
+              "first": 0.014071466521116504,
+              "net": 0.8730212000204673,
+              "regret": 0.00197879997953261,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.802543635014853,
+              "first": 0.5796509198811759,
+              "net": 0.7906562636405551,
+              "regret": 0.08434373635944492,
+              "second": 0.18114084807389158
+            },
+            "none": {
+              "accuracy": 0.874999782101523,
+              "first": 0.0,
+              "net": 0.874999782101523,
+              "regret": 2.178984770611875e-07,
+              "second": 0.0
+            }
+          }
+        },
+        "8": {
+          "estimatedMinus": {
+            "firstOnly": 0.0,
+            "independent": 0.05838415399193764
+          },
+          "firstMinusBestTwoStageFit": 0.0,
+          "rules": {
+            "estimated": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "firstOnly": {
+              "accuracy": 0.8420359790325165,
+              "first": 0.263691782951355,
+              "net": 0.8379157949239016,
+              "regret": 0.03708420507609844,
+              "second": 0.0
+            },
+            "independent": {
+              "accuracy": 0.7929510772228241,
+              "first": 0.6563910245895386,
+              "net": 0.7795316409319639,
+              "regret": 0.09546835906803608,
+              "second": 0.2024528980255127
+            },
+            "none": {
+              "accuracy": 0.8665641397237778,
+              "first": 0.0,
+              "net": 0.8665641397237778,
+              "regret": 0.008435860276222229,
+              "second": 0.0
+            }
+          }
+        }
+      },
+      "copy": "1",
+      "disagreement": "0",
+      "error": "7/8",
+      "oracle": {
+        "accuracy": 0.875,
+        "first": 0.0,
+        "net": 0.875,
+        "regret": 0.0,
+        "second": 0.0
+      },
+      "oracleTree": "1"
+    }
+  ]
+}

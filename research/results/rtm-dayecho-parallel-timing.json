@@ -1,0 +1,40 @@
+{
+  "runs": [
+    8499,
+    8500
+  ],
+  "hardware": "NVIDIA GB10",
+  "samplesPerMode": 1,
+  "scope": "Both model processes including output hashes, staged inputs; excludes network staging and CPU scoring",
+  "parallel": {
+    "captures": {
+      "gemma": {
+        "seconds": 48.34105878183618,
+        "sha256": {
+          "rtm-autoresearch-8500-prefix-repair-memodayecho-gemma.json": "c04584a08013b11518b15139c27a30ebf15d912259e18a1f173fe4158d8b3078",
+          "rtm-autoresearch-8500-prefix-repair-memodayecho-gemma.npz": "bd1bcbf01167e924a3909eb1784962da5e634ce867f03be1534a13c23ec2cf0d"
+        }
+      },
+      "qwen": {
+        "seconds": 24.655016514938325,
+        "sha256": {
+          "rtm-autoresearch-8499-prefix-repair-memodayecho-qwen.json": "dc6f8778c6261fd4d96f44cc1e5c936417ecd9e3b1782f784c2fb7aa05be72d7",
+          "rtm-autoresearch-8499-prefix-repair-memodayecho-qwen.npz": "c165072057fe0b59aa620ebae594245fae294278462b01052bcc8ed513d3b3f2"
+        }
+      }
+    },
+    "wallSeconds": 48.34361315192655
+  },
+  "serialEpochSeconds": [
+    "1797997262.657200954",
+    "1797997285.867900082",
+    "1797997328.674562962"
+  ],
+  "serialHashes": {
+    "rtm-autoresearch-8499-prefix-repair-memodayecho-qwen.json": "81d5b011566e300748f59c8a33bb345ab40ce8fad902f6e424231903d31011ff",
+    "rtm-autoresearch-8499-prefix-repair-memodayecho-qwen.npz": "c165072057fe0b59aa620ebae594245fae294278462b01052bcc8ed513d3b3f2",
+    "rtm-autoresearch-8500-prefix-repair-memodayecho-gemma.json": "015cfb7737e9202f3454ad94c4ec8575b73b52eaaa70f456ba0e6a0f1a543a5f",
+    "rtm-autoresearch-8500-prefix-repair-memodayecho-gemma.npz": "bd1bcbf01167e924a3909eb1784962da5e634ce867f03be1534a13c23ec2cf0d"
+  },
+  "arraysCheckedPerModel": 14
+}

@@ -1,0 +1,216 @@
+{
+  "accepted": false,
+  "arms": {
+    "direct": "direct",
+    "external": "qwen-2b/external/0.5",
+    "internal": "qwen-2b/internal/0.5",
+    "matched": "qwen-2b/external/0.5",
+    "rule": "rule"
+  },
+  "brier": {
+    "direct": 0.18372902414424716,
+    "external": 0.17555565032426862,
+    "internal": 0.1753299748505136,
+    "matched": 0.17555565032426862,
+    "none": 0.2240842680961722,
+    "rule": 0.16775721191622994
+  },
+  "cases": 1024,
+  "comparisons": {
+    "direct": {
+      "improvement": 0.008399049293733517,
+      "interval": [
+        0.004439734807636344,
+        0.01232812513206364
+      ],
+      "novel": 0.012748296819139533
+    },
+    "external": {
+      "improvement": 0.00022567547375501205,
+      "interval": [
+        -0.0019511030816301703,
+        0.0023811223478399784
+      ],
+      "novel": -0.0005816883768189365
+    },
+    "internal": {
+      "improvement": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "novel": 0.0
+    },
+    "matched": {
+      "improvement": 0.00022567547375501205,
+      "interval": [
+        -0.0019511030816301703,
+        0.0023811223478399784
+      ],
+      "novel": -0.0005816883768189365
+    },
+    "none": {
+      "improvement": 0.048754293245658595,
+      "interval": [
+        0.04222119356960437,
+        0.05534825085552993
+      ],
+      "novel": 0.07641840394596547
+    },
+    "rule": {
+      "improvement": -0.007572762934283673,
+      "interval": [
+        -0.011248975655435775,
+        -0.003966242090322286
+      ],
+      "novel": -0.015905429677942333
+    }
+  },
+  "confidenceEligible": 1024,
+  "ordinary": {
+    "olmo-1b": {
+      "ARC-Challenge": {
+        "afterCorrect": 41,
+        "afterLogLoss": 1.3165276646614075,
+        "beforeCorrect": 41,
+        "beforeLogLoss": 1.3165276646614075,
+        "cases": 128,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/eng_Latn": {
+        "afterCorrect": 27,
+        "afterLogLoss": 1.2534287571907043,
+        "beforeCorrect": 27,
+        "beforeLogLoss": 1.2534287571907043,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/jpn_Jpan": {
+        "afterCorrect": 17,
+        "afterLogLoss": 1.4527498483657837,
+        "beforeCorrect": 17,
+        "beforeLogLoss": 1.4527498483657837,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/kor_Hang": {
+        "afterCorrect": 20,
+        "afterLogLoss": 1.3918286263942719,
+        "beforeCorrect": 20,
+        "beforeLogLoss": 1.3918286263942719,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/spa_Latn": {
+        "afterCorrect": 19,
+        "afterLogLoss": 1.3880422413349152,
+        "beforeCorrect": 19,
+        "beforeLogLoss": 1.3880422413349152,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "MMLU": {
+        "afterCorrect": 82,
+        "afterLogLoss": 1.2896144620159216,
+        "beforeCorrect": 82,
+        "beforeLogLoss": 1.2896144620159216,
+        "cases": 228,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      }
+    },
+    "qwen-2b": {
+      "ARC-Challenge": {
+        "afterCorrect": 105,
+        "afterLogLoss": 0.4251844398677349,
+        "beforeCorrect": 105,
+        "beforeLogLoss": 0.4251844398677349,
+        "cases": 128,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/eng_Latn": {
+        "afterCorrect": 53,
+        "afterLogLoss": 0.4906788617372513,
+        "beforeCorrect": 53,
+        "beforeLogLoss": 0.4906788617372513,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/jpn_Jpan": {
+        "afterCorrect": 46,
+        "afterLogLoss": 0.7825009226799011,
+        "beforeCorrect": 46,
+        "beforeLogLoss": 0.7825009226799011,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/kor_Hang": {
+        "afterCorrect": 44,
+        "afterLogLoss": 0.8326774090528488,
+        "beforeCorrect": 44,
+        "beforeLogLoss": 0.8326774090528488,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/spa_Latn": {
+        "afterCorrect": 44,
+        "afterLogLoss": 0.8280662894248962,
+        "beforeCorrect": 44,
+        "beforeLogLoss": 0.8280662894248962,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "MMLU": {
+        "afterCorrect": 153,
+        "afterLogLoss": 0.7899706290479291,
+        "beforeCorrect": 153,
+        "beforeLogLoss": 0.7899706290479291,
+        "cases": 228,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      }
+    }
+  },
+  "ordinaryPreserved": true,
+  "policySeal": "5cc56293cee6204485e3f53440136c43091a45b9e98e8dfaee648b6844d8cae9",
+  "predictivePass": false,
+  "run": 685,
+  "seal": "0e4313e6dfe0a0f5d84afc9238ec97728c85aea1dc6597104529f5740fc3c292",
+  "selection": {
+    "direct": {
+      "admitted": 553,
+      "differingFromInternal": 397,
+      "expectedReduction": 0.03611844976160418
+    },
+    "external": {
+      "admitted": 666,
+      "differingFromInternal": 144,
+      "expectedReduction": 0.043426227995554414
+    },
+    "internal": {
+      "admitted": 666,
+      "differingFromInternal": 0,
+      "expectedReduction": 0.043136713930852166
+    },
+    "matched": {
+      "admitted": 666,
+      "differingFromInternal": 144,
+      "expectedReduction": 0.043426227995554414
+    },
+    "rule": {
+      "admitted": 913,
+      "differingFromInternal": 511,
+      "expectedReduction": 0.0484832727815005
+    }
+  }
+}

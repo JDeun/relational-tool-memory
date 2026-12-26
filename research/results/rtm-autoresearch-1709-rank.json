@@ -1,0 +1,234 @@
+{
+  "archive": "a9cadc742679e50b13e1a81cbd6b37629eeecc7fb08c9e8500069e543d78fd3c",
+  "newTargets": 0,
+  "panels": {
+    "shifted": {
+      "identity": {
+        "agree": 3165,
+        "bothTie": 0,
+        "higher": 2909,
+        "lower": 256,
+        "oneTie": 0,
+        "opposite": 0,
+        "ties": 0
+      },
+      "n": 3165,
+      "ranks": {
+        "active": {
+          "agree": 3074,
+          "bothTie": 0,
+          "higher": 2909,
+          "lower": 256,
+          "oneTie": 7,
+          "opposite": 84,
+          "ties": 0
+        },
+        "direct": {
+          "agree": 2523,
+          "bothTie": 5,
+          "higher": 2359,
+          "lower": 191,
+          "oneTie": 612,
+          "opposite": 25,
+          "ties": 615
+        },
+        "effect": {
+          "agree": 3074,
+          "bothTie": 0,
+          "higher": 2909,
+          "lower": 256,
+          "oneTie": 7,
+          "opposite": 84,
+          "ties": 0
+        },
+        "internal": {
+          "agree": 3158,
+          "bothTie": 7,
+          "higher": 2914,
+          "lower": 244,
+          "oneTie": 0,
+          "opposite": 0,
+          "ties": 7
+        },
+        "mixed": {
+          "agree": 54,
+          "bothTie": 3,
+          "higher": 57,
+          "lower": 2,
+          "oneTie": 3107,
+          "opposite": 1,
+          "ties": 3106
+        },
+        "no_episode": {
+          "agree": 0,
+          "bothTie": 7,
+          "higher": 0,
+          "lower": 0,
+          "oneTie": 3158,
+          "opposite": 0,
+          "ties": 3165
+        },
+        "no_relation": {
+          "agree": 0,
+          "bothTie": 7,
+          "higher": 0,
+          "lower": 0,
+          "oneTie": 3158,
+          "opposite": 0,
+          "ties": 3165
+        },
+        "permuted": {
+          "agree": 3139,
+          "bothTie": 3,
+          "higher": 2907,
+          "lower": 247,
+          "oneTie": 12,
+          "opposite": 11,
+          "ties": 11
+        },
+        "rotate": {
+          "agree": 2439,
+          "bothTie": 6,
+          "higher": 2299,
+          "lower": 244,
+          "oneTie": 617,
+          "opposite": 103,
+          "ties": 622
+        },
+        "same_mixed": {
+          "agree": 3128,
+          "bothTie": 5,
+          "higher": 2926,
+          "lower": 234,
+          "oneTie": 2,
+          "opposite": 30,
+          "ties": 5
+        },
+        "weight": {
+          "agree": 3128,
+          "bothTie": 0,
+          "higher": 2931,
+          "lower": 234,
+          "oneTie": 7,
+          "opposite": 30,
+          "ties": 0
+        }
+      }
+    },
+    "usual": {
+      "identity": {
+        "agree": 3138,
+        "bothTie": 0,
+        "higher": 2858,
+        "lower": 280,
+        "oneTie": 0,
+        "opposite": 0,
+        "ties": 0
+      },
+      "n": 3138,
+      "ranks": {
+        "active": {
+          "agree": 2971,
+          "bothTie": 0,
+          "higher": 2858,
+          "lower": 280,
+          "oneTie": 52,
+          "opposite": 115,
+          "ties": 0
+        },
+        "direct": {
+          "agree": 2578,
+          "bothTie": 45,
+          "higher": 2422,
+          "lower": 195,
+          "oneTie": 483,
+          "opposite": 32,
+          "ties": 521
+        },
+        "effect": {
+          "agree": 2971,
+          "bothTie": 0,
+          "higher": 2858,
+          "lower": 280,
+          "oneTie": 52,
+          "opposite": 115,
+          "ties": 0
+        },
+        "internal": {
+          "agree": 3086,
+          "bothTie": 52,
+          "higher": 2828,
+          "lower": 258,
+          "oneTie": 0,
+          "opposite": 0,
+          "ties": 52
+        },
+        "mixed": {
+          "agree": 114,
+          "bothTie": 8,
+          "higher": 124,
+          "lower": 34,
+          "oneTie": 3016,
+          "opposite": 0,
+          "ties": 2980
+        },
+        "no_episode": {
+          "agree": 0,
+          "bothTie": 52,
+          "higher": 0,
+          "lower": 0,
+          "oneTie": 3086,
+          "opposite": 0,
+          "ties": 3138
+        },
+        "no_relation": {
+          "agree": 0,
+          "bothTie": 52,
+          "higher": 0,
+          "lower": 0,
+          "oneTie": 3086,
+          "opposite": 0,
+          "ties": 3138
+        },
+        "permuted": {
+          "agree": 3072,
+          "bothTie": 46,
+          "higher": 2829,
+          "lower": 256,
+          "oneTie": 13,
+          "opposite": 7,
+          "ties": 53
+        },
+        "rotate": {
+          "agree": 2289,
+          "bothTie": 52,
+          "higher": 2116,
+          "lower": 286,
+          "oneTie": 684,
+          "opposite": 113,
+          "ties": 736
+        },
+        "same_mixed": {
+          "agree": 3051,
+          "bothTie": 51,
+          "higher": 2842,
+          "lower": 243,
+          "oneTie": 3,
+          "opposite": 33,
+          "ties": 53
+        },
+        "weight": {
+          "agree": 3053,
+          "bothTie": 0,
+          "higher": 2885,
+          "lower": 253,
+          "oneTie": 52,
+          "opposite": 33,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "run": 1709,
+  "source": "f5494f213c6915dcb7b69d9cfff742949f2f9931ba8cac243f65b8957ff7c1a9"
+}

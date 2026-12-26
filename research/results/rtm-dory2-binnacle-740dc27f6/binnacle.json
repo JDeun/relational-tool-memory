@@ -1,0 +1,306 @@
+{
+  "cases": [
+    {
+      "checks": {
+        "editUndoRedo": 6144,
+        "filterVsPaths": 256
+      },
+      "flipG": "0",
+      "flipR": "0",
+      "order": {
+        "strictSplits": 0,
+        "varyingPosterior": 0,
+        "witness": null
+      },
+      "tvSCY": "11/16",
+      "tvSY": "0",
+      "views": {
+        "counts": {
+          "abstain": "0",
+          "brier": "457641/2151680",
+          "coverage": "1",
+          "groups": 100,
+          "hit": "696229/1048576",
+          "hitGivenDecision": "696229/1048576",
+          "predictOne": "95015/131072"
+        },
+        "last": {
+          "abstain": "0",
+          "brier": "921/4096",
+          "coverage": "1",
+          "groups": 16,
+          "hit": "81/128",
+          "hitGivenDecision": "81/128",
+          "predictOne": "3/4"
+        },
+        "none": {
+          "abstain": "0",
+          "brier": "59/256",
+          "coverage": "1",
+          "groups": 4,
+          "hit": "5/8",
+          "hitGivenDecision": "5/8",
+          "predictOne": "1"
+        },
+        "ordered": {
+          "abstain": "0",
+          "brier": "457641/2151680",
+          "coverage": "1",
+          "groups": 1024,
+          "hit": "696229/1048576",
+          "hitGivenDecision": "696229/1048576",
+          "predictOne": "95015/131072"
+        },
+        "sOnly": {
+          "abstain": "0",
+          "brier": "597/2624",
+          "coverage": "1",
+          "groups": 64,
+          "hit": "5/8",
+          "hitGivenDecision": "5/8",
+          "predictOne": "1"
+        }
+      }
+    },
+    {
+      "checks": {
+        "editUndoRedo": 6144,
+        "filterVsPaths": 256
+      },
+      "flipG": "1/8",
+      "flipR": "0",
+      "order": {
+        "strictSplits": 20,
+        "varyingPosterior": 84,
+        "witness": {
+          "Y": "00",
+          "strict": [
+            {
+              "C": "1000",
+              "S": "1000",
+              "pOne": "36299/88736"
+            },
+            {
+              "C": "0001",
+              "S": "0001",
+              "pOne": "47469/88736"
+            }
+          ],
+          "sumC": 1,
+          "sumS": 1
+        }
+      },
+      "tvSCY": "78427/131072",
+      "tvSY": "0",
+      "views": {
+        "counts": {
+          "abstain": "0",
+          "brier": "5914437544882901325729/26883381617789344153600",
+          "coverage": "1",
+          "groups": 100,
+          "hit": "10795489/16777216",
+          "hitGivenDecision": "10795489/16777216",
+          "predictOne": "816713/1048576"
+        },
+        "last": {
+          "abstain": "0",
+          "brier": "921/4096",
+          "coverage": "1",
+          "groups": 16,
+          "hit": "81/128",
+          "hitGivenDecision": "81/128",
+          "predictOne": "3/4"
+        },
+        "none": {
+          "abstain": "0",
+          "brier": "59/256",
+          "coverage": "1",
+          "groups": 4,
+          "hit": "5/8",
+          "hitGivenDecision": "5/8",
+          "predictOne": "1"
+        },
+        "ordered": {
+          "abstain": "0",
+          "brier": "10083302083573977515670125552329750233/46222378450288932754101133745460346880",
+          "coverage": "1",
+          "groups": 1024,
+          "hit": "21735963/33554432",
+          "hitGivenDecision": "21735963/33554432",
+          "predictOne": "205119/262144"
+        },
+        "sOnly": {
+          "abstain": "0",
+          "brier": "22007707487158731/96255868013379584",
+          "coverage": "1",
+          "groups": 64,
+          "hit": "5/8",
+          "hitGivenDecision": "5/8",
+          "predictOne": "1"
+        }
+      }
+    },
+    {
+      "checks": {
+        "editUndoRedo": 6144,
+        "filterVsPaths": 256
+      },
+      "flipG": "0",
+      "flipR": "1/8",
+      "order": {
+        "strictSplits": 4,
+        "varyingPosterior": 60,
+        "witness": {
+          "Y": "11",
+          "strict": [
+            {
+              "C": "0000",
+              "S": "1000",
+              "pOne": "78119/175808"
+            },
+            {
+              "C": "0000",
+              "S": "0001",
+              "pOne": "107159/175808"
+            }
+          ],
+          "sumC": 0,
+          "sumS": 1
+        }
+      },
+      "tvSCY": "11/16",
+      "tvSY": "0",
+      "views": {
+        "counts": {
+          "abstain": "0",
+          "brier": "154330913439/709791580160",
+          "coverage": "1",
+          "groups": 100,
+          "hit": "11021939/16777216",
+          "hitGivenDecision": "11021939/16777216",
+          "predictOne": "408037/524288"
+        },
+        "last": {
+          "abstain": "0",
+          "brier": "921/4096",
+          "coverage": "1",
+          "groups": 16,
+          "hit": "81/128",
+          "hitGivenDecision": "81/128",
+          "predictOne": "3/4"
+        },
+        "none": {
+          "abstain": "0",
+          "brier": "59/256",
+          "coverage": "1",
+          "groups": 4,
+          "hit": "5/8",
+          "hitGivenDecision": "5/8",
+          "predictOne": "1"
+        },
+        "ordered": {
+          "abstain": "0",
+          "brier": "4272626243994629343/19732452942742814720",
+          "coverage": "1",
+          "groups": 1024,
+          "hit": "11045235/16777216",
+          "hitGivenDecision": "11045235/16777216",
+          "predictOne": "791127/1048576"
+        },
+        "sOnly": {
+          "abstain": "0",
+          "brier": "22007707487158731/96255868013379584",
+          "coverage": "1",
+          "groups": 64,
+          "hit": "5/8",
+          "hitGivenDecision": "5/8",
+          "predictOne": "1"
+        }
+      }
+    },
+    {
+      "checks": {
+        "editUndoRedo": 6144,
+        "filterVsPaths": 256
+      },
+      "flipG": "1/8",
+      "flipR": "1/8",
+      "order": {
+        "strictSplits": 20,
+        "varyingPosterior": 84,
+        "witness": {
+          "Y": "11",
+          "strict": [
+            {
+              "C": "1000",
+              "S": "0000",
+              "pOne": "3257401/6953152"
+            },
+            {
+              "C": "0001",
+              "S": "0000",
+              "pOne": "3574287/6953152"
+            }
+          ],
+          "sumC": 1,
+          "sumS": 0
+        }
+      },
+      "tvSCY": "1184063/2097152",
+      "tvSY": "0",
+      "views": {
+        "counts": {
+          "abstain": "0",
+          "brier": "11235250607724858705406251024878214635635604889/50397366803311361440960972437215665998434140160",
+          "coverage": "1",
+          "groups": 100,
+          "hit": "687518873/1073741824",
+          "hitGivenDecision": "687518873/1073741824",
+          "predictOne": "26774965/33554432"
+        },
+        "last": {
+          "abstain": "0",
+          "brier": "921/4096",
+          "coverage": "1",
+          "groups": 16,
+          "hit": "81/128",
+          "hitGivenDecision": "81/128",
+          "predictOne": "3/4"
+        },
+        "none": {
+          "abstain": "0",
+          "brier": "59/256",
+          "coverage": "1",
+          "groups": 4,
+          "hit": "5/8",
+          "hitGivenDecision": "5/8",
+          "predictOne": "1"
+        },
+        "ordered": {
+          "abstain": "0",
+          "brier": "17765566877366405722431643201745124693552641841984061293729518769948165399642248793468590164268345368416417219720802317943998696902179688883089289848447246838452602367518677/80396466200390732465159767537114330867854999301132501097808751721207549376599646021392242537446098473222205232403426062224612102996993343779545216356891911238738784187580416",
+          "coverage": "1",
+          "groups": 1024,
+          "hit": "691618323/1073741824",
+          "hitGivenDecision": "691618323/1073741824",
+          "predictOne": "26975739/33554432"
+        },
+        "sOnly": {
+          "abstain": "0",
+          "brier": "74040135667564055091800541/323356592983562122720865792",
+          "coverage": "1",
+          "groups": 64,
+          "hit": "5/8",
+          "hitGivenDecision": "5/8",
+          "predictOne": "1"
+        }
+      }
+    }
+  ],
+  "experiment": "BINNACLE",
+  "initialRGForTV": [
+    "10",
+    "01"
+  ],
+  "steps": 4
+}

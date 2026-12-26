@@ -1,0 +1,283 @@
+{
+  "draw": [
+    [
+      4,
+      2
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "held": false,
+  "numpy": "2.5.5",
+  "predictions": null,
+  "python": "3.13.13",
+  "registration": "fa6880088aa64729b650e3799233ca36781e91cd",
+  "rows": [
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        0,
+        0,
+        0
+      ],
+      "input": "'\\uc11c\\uc6b8'",
+      "option": "encoding='ascii', errors='replace'",
+      "output": "b'??'",
+      "tool": "str.encode"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        0,
+        0,
+        1
+      ],
+      "input": "'\\uc11c\\uc6b8'",
+      "option": "encoding='ascii', errors='strict'",
+      "output": "UnicodeEncodeError",
+      "tool": "str.encode"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        1,
+        0,
+        0
+      ],
+      "input": "'river'",
+      "option": "sep=':', maxsplit=1",
+      "output": "['river']",
+      "tool": "str.split"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        1,
+        0,
+        1
+      ],
+      "input": "'river'",
+      "option": "sep=':', maxsplit=2",
+      "output": "['river']",
+      "tool": "str.split"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        2,
+        0,
+        0
+      ],
+      "input": "('box-.txt', 'box-k.csv', 'box-m.xml')",
+      "option": "'box-?.*'",
+      "output": "['box-k.csv', 'box-m.xml']",
+      "tool": "fnmatch.filter"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        2,
+        0,
+        1
+      ],
+      "input": "('box-.txt', 'box-k.csv', 'box-m.xml')",
+      "option": "'box-*.txt'",
+      "output": "['box-.txt']",
+      "tool": "fnmatch.filter"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        3,
+        0,
+        0
+      ],
+      "input": "'yew\\nbirch\\r'",
+      "option": "newline=None",
+      "output": "['yew\\n', 'birch\\n']",
+      "tool": "io.StringIO(input, ...).readlines()"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        3,
+        0,
+        1
+      ],
+      "input": "'yew\\nbirch\\r'",
+      "option": "newline=''",
+      "output": "['yew\\n', 'birch\\r']",
+      "tool": "io.StringIO(input, ...).readlines()"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        4,
+        0,
+        0
+      ],
+      "input": "11/30",
+      "option": "cap=5",
+      "output": "1/3",
+      "tool": "fractions.Fraction(input).limit_denominator(cap)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        4,
+        0,
+        1
+      ],
+      "input": "11/30",
+      "option": "cap=16",
+      "output": "4/11",
+      "tool": "fractions.Fraction(input).limit_denominator(cap)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        5,
+        0,
+        0
+      ],
+      "input": "2021-03-15",
+      "option": "year=2023",
+      "output": "2023-03-15",
+      "tool": "datetime.date.fromisoformat(input).replace(year=year)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        5,
+        0,
+        1
+      ],
+      "input": "2021-03-15",
+      "option": "year=2024",
+      "output": "2024-03-15",
+      "tool": "datetime.date.fromisoformat(input).replace(year=year)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        6,
+        0,
+        0
+      ],
+      "input": "6",
+      "option": "rows=3",
+      "output": "shape=(3, 2)",
+      "tool": "numpy.arange(int(input)).reshape(rows, -1)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        6,
+        0,
+        1
+      ],
+      "input": "6",
+      "option": "rows=2",
+      "output": "shape=(2, 3)",
+      "tool": "numpy.arange(int(input)).reshape(rows, -1)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        7,
+        0,
+        0
+      ],
+      "input": "A9X27",
+      "option": "index=-4",
+      "output": "'9'",
+      "tool": "operator.getitem(input, index)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        7,
+        0,
+        1
+      ],
+      "input": "A9X27",
+      "option": "index=2",
+      "output": "'X'",
+      "tool": "operator.getitem(input, index)"
+    }
+  ]
+}

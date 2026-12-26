@@ -1,0 +1,148 @@
+"""Fictional paired tool settings. Each language has two questions and four reports."""
+
+ROWS = (
+    (
+        (
+            "Does the metrics API report latency in milliseconds?",
+            "Is the sampling interval shorter than a minute?",
+            "Latency is in milliseconds. The sampling interval is 15 seconds.",
+            "Latency is in milliseconds. The sampling interval is 90 seconds.",
+            "Latency is in microseconds. The sampling interval is 15 seconds.",
+            "Latency is in microseconds. The sampling interval is 90 seconds.",
+        ),
+        (
+            "메트릭 API가 지연 시간을 밀리초 단위로 표시하나요?",
+            "샘플링 간격이 1분보다 짧나요?",
+            "지연 시간의 단위는 밀리초이고 샘플링 간격은 15초입니다.",
+            "지연 시간의 단위는 밀리초이고 샘플링 간격은 90초입니다.",
+            "지연 시간의 단위는 마이크로초이고 샘플링 간격은 15초입니다.",
+            "지연 시간의 단위는 마이크로초이고 샘플링 간격은 90초입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the Content-Language header in the API response set to fr?",
+            "Is the cache lifetime longer than five minutes?",
+            "The cache lifetime is 600 seconds. The Content-Language header is fr.",
+            "The cache lifetime is 120 seconds. The Content-Language header is fr.",
+            "The cache lifetime is 600 seconds. The Content-Language header is de.",
+            "The cache lifetime is 120 seconds. The Content-Language header is de.",
+        ),
+        (
+            "API 응답의 Content-Language 헤더 값이 fr인가요?",
+            "캐시 유효 시간이 5분을 넘나요?",
+            "캐시 유효 시간은 600초이고 Content-Language 헤더 값은 fr입니다.",
+            "캐시 유효 시간은 120초이고 Content-Language 헤더 값은 fr입니다.",
+            "캐시 유효 시간은 600초이고 Content-Language 헤더 값은 de입니다.",
+            "캐시 유효 시간은 120초이고 Content-Language 헤더 값은 de입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP issue tool assign new issues to the design team by default?",
+            "Is the default priority high?",
+            "New issues default to the design team with high priority.",
+            "New issues default to the design team with low priority.",
+            "New issues default to the support team with high priority.",
+            "New issues default to the support team with low priority.",
+        ),
+        (
+            "MCP 이슈 등록 도구의 기본 담당 팀이 디자인팀인가요?",
+            "새 이슈의 기본 우선순위가 높은가요?",
+            "새 이슈는 기본적으로 디자인팀에 배정되고 우선순위가 높습니다.",
+            "새 이슈는 기본적으로 디자인팀에 배정되고 우선순위가 낮습니다.",
+            "새 이슈는 기본적으로 지원팀에 배정되고 우선순위가 높습니다.",
+            "새 이슈는 기본적으로 지원팀에 배정되고 우선순위가 낮습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP document tool export Markdown files?",
+            "Is the document list sorted by title?",
+            "Documents are sorted by title and exported as Markdown.",
+            "Documents are sorted by creation date and exported as Markdown.",
+            "Documents are sorted by title and exported as PDF.",
+            "Documents are sorted by creation date and exported as PDF.",
+        ),
+        (
+            "MCP 문서 도구가 문서를 마크다운 파일로 내보내나요?",
+            "문서 목록을 제목순으로 정렬하나요?",
+            "문서를 제목순으로 정렬하고 마크다운 파일로 내보냅니다.",
+            "문서를 작성일순으로 정렬하고 마크다운 파일로 내보냅니다.",
+            "문서를 제목순으로 정렬하고 PDF 파일로 내보냅니다.",
+            "문서를 작성일순으로 정렬하고 PDF 파일로 내보냅니다.",
+        ),
+    ),
+    (
+        (
+            "Does the date library put the year first?",
+            "Are the date fields separated by slashes?",
+            "The date format is YYYY/MM/DD.",
+            "The date format is YYYY-MM-DD.",
+            "The date format is DD/MM/YYYY.",
+            "The date format is DD-MM-YYYY.",
+        ),
+        (
+            "날짜 라이브러리의 출력에서 연도가 맨 앞에 오나요?",
+            "연·월·일을 슬래시로 구분하나요?",
+            "날짜 출력 형식은 YYYY/MM/DD입니다.",
+            "날짜 출력 형식은 YYYY-MM-DD입니다.",
+            "날짜 출력 형식은 DD/MM/YYYY입니다.",
+            "날짜 출력 형식은 DD-MM-YYYY입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the audio library use a sample rate of 48 kHz?",
+            "Is the bit depth 24 bits?",
+            "The PCM output uses 24-bit samples at 48 kHz.",
+            "The PCM output uses 16-bit samples at 48 kHz.",
+            "The PCM output uses 24-bit samples at 32 kHz.",
+            "The PCM output uses 16-bit samples at 32 kHz.",
+        ),
+        (
+            "오디오 라이브러리의 샘플링 주파수가 48kHz인가요?",
+            "비트 깊이가 24비트인가요?",
+            "PCM 출력의 비트 깊이는 24비트이고 샘플링 주파수는 48kHz입니다.",
+            "PCM 출력의 비트 깊이는 16비트이고 샘플링 주파수는 48kHz입니다.",
+            "PCM 출력의 비트 깊이는 24비트이고 샘플링 주파수는 32kHz입니다.",
+            "PCM 출력의 비트 깊이는 16비트이고 샘플링 주파수는 32kHz입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the web framework compress responses with gzip?",
+            "Is the session timeout longer than half an hour?",
+            "The framework uses gzip compression and a 45-minute session timeout.",
+            "The framework uses gzip compression and a 15-minute session timeout.",
+            "The framework uses Brotli compression and a 45-minute session timeout.",
+            "The framework uses Brotli compression and a 15-minute session timeout.",
+        ),
+        (
+            "웹 프레임워크가 응답을 gzip으로 압축하나요?",
+            "세션 만료 시간이 30분보다 긴가요?",
+            "응답은 gzip으로 압축하고 세션 만료 시간은 45분으로 설정합니다.",
+            "응답은 gzip으로 압축하고 세션 만료 시간은 15분으로 설정합니다.",
+            "응답은 Brotli로 압축하고 세션 만료 시간은 45분으로 설정합니다.",
+            "응답은 Brotli로 압축하고 세션 만료 시간은 15분으로 설정합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the test framework run more than four workers in parallel?",
+            "Does it retry failed tests twice?",
+            "Failed tests get two retries. Six workers run in parallel.",
+            "Failed tests get one retry. Six workers run in parallel.",
+            "Failed tests get two retries. Three workers run in parallel.",
+            "Failed tests get one retry. Three workers run in parallel.",
+        ),
+        (
+            "테스트 프레임워크가 병렬로 실행하는 워커가 4개를 넘나요?",
+            "실패한 테스트를 두 번 재시도하나요?",
+            "실패한 테스트는 두 번 재시도합니다. 워커 6개를 병렬로 실행합니다.",
+            "실패한 테스트는 한 번 재시도합니다. 워커 6개를 병렬로 실행합니다.",
+            "실패한 테스트는 두 번 재시도합니다. 워커 3개를 병렬로 실행합니다.",
+            "실패한 테스트는 한 번 재시도합니다. 워커 3개를 병렬로 실행합니다.",
+        ),
+    ),
+)

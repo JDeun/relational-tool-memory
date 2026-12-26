@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional solar panel monitoring service."""
+
+ROWS = (
+    (
+        (
+            "Can I monitor three rooftops on one account?",
+            "Can I name each rooftop on the dashboard?",
+            "One account can monitor up to four rooftops. Users can give each rooftop a custom name on the dashboard.",
+            "One account can monitor up to four rooftops. The dashboard uses fixed rooftop numbers that users cannot rename.",
+            "One account can monitor up to two rooftops. Users can give each rooftop a custom name on the dashboard.",
+            "One account can monitor up to two rooftops. The dashboard uses fixed rooftop numbers that users cannot rename.",
+        ),
+        (
+            "계정 하나로 지붕 세 곳의 발전량을 확인할 수 있나요?",
+            "대시보드에서 지붕마다 이름을 붙일 수 있나요?",
+            "계정 하나로 지붕 네 곳까지 발전량을 확인할 수 있습니다. 사용자가 대시보드에서 지붕마다 원하는 이름을 붙일 수 있습니다.",
+            "계정 하나로 지붕 네 곳까지 발전량을 확인할 수 있습니다. 대시보드에는 사용자가 바꿀 수 없는 고정 번호로만 지붕을 표시합니다.",
+            "계정 하나로 지붕 두 곳까지 발전량을 확인할 수 있습니다. 사용자가 대시보드에서 지붕마다 원하는 이름을 붙일 수 있습니다.",
+            "계정 하나로 지붕 두 곳까지 발전량을 확인할 수 있습니다. 대시보드에는 사용자가 바꿀 수 없는 고정 번호로만 지붕을 표시합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I export panel readings as a CSV file?",
+            "Does the export include a column for cloud cover?",
+            "Each export includes a column for cloud cover. Panel readings are available for export in CSV and PDF formats.",
+            "Each export contains only the time and power output. Panel readings are available for export in CSV and PDF formats.",
+            "Each export includes a column for cloud cover. Panel readings are available for export in PDF format only.",
+            "Each export contains only the time and power output. Panel readings are available for export in PDF format only.",
+        ),
+        (
+            "패널 측정값을 CSV 파일로 내보낼 수 있나요?",
+            "내보낸 자료에 구름의 양을 나타내는 열이 있나요?",
+            "내보낸 자료에는 구름의 양을 나타내는 열이 있습니다. 패널 측정값은 CSV와 PDF 형식으로 내보낼 수 있습니다.",
+            "내보낸 자료에는 측정 시각과 출력만 있습니다. 패널 측정값은 CSV와 PDF 형식으로 내보낼 수 있습니다.",
+            "내보낸 자료에는 구름의 양을 나타내는 열이 있습니다. 패널 측정값은 PDF 형식으로만 내보낼 수 있습니다.",
+            "내보낸 자료에는 측정 시각과 출력만 있습니다. 패널 측정값은 PDF 형식으로만 내보낼 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the solar app send a weekly summary on Mondays?",
+            "Can I turn off the weekly summary?",
+            "The solar app sends its weekly summary every Monday. Users may turn off the weekly summary in settings.",
+            "The solar app sends its weekly summary every Monday. The weekly summary is mandatory for every account.",
+            "The solar app sends its weekly summary on Fridays only. Users may turn off the weekly summary in settings.",
+            "The solar app sends its weekly summary on Fridays only. The weekly summary is mandatory for every account.",
+        ),
+        (
+            "태양광 앱에서 월요일에 주간 요약을 보내나요?",
+            "주간 요약을 받지 않도록 설정할 수 있나요?",
+            "태양광 앱은 매주 월요일에 주간 요약을 보냅니다. 설정에서 주간 요약 수신을 끌 수 있습니다.",
+            "태양광 앱은 매주 월요일에 주간 요약을 보냅니다. 모든 계정은 주간 요약을 의무적으로 받아야 합니다.",
+            "태양광 앱은 금요일에만 주간 요약을 보냅니다. 설정에서 주간 요약 수신을 끌 수 있습니다.",
+            "태양광 앱은 금요일에만 주간 요약을 보냅니다. 모든 계정은 주간 요약을 의무적으로 받아야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I compare four panels on one chart?",
+            "Does the chart show the daily peak for each panel?",
+            "The chart marks the daily peak for each panel. A chart can compare up to five panels.",
+            "The chart shows only the daily average for each panel. A chart can compare up to five panels.",
+            "The chart marks the daily peak for each panel. A chart can compare up to three panels.",
+            "The chart shows only the daily average for each panel. A chart can compare up to three panels.",
+        ),
+        (
+            "차트 하나에서 패널 네 개를 비교할 수 있나요?",
+            "차트에 패널별 일일 최대 출력이 표시되나요?",
+            "차트에 패널별 일일 최대 출력을 표시합니다. 차트 하나에서 패널을 다섯 개까지 비교할 수 있습니다.",
+            "차트에는 패널별 일일 평균 출력만 표시합니다. 차트 하나에서 패널을 다섯 개까지 비교할 수 있습니다.",
+            "차트에 패널별 일일 최대 출력을 표시합니다. 차트 하나에서 패널을 세 개까지 비교할 수 있습니다.",
+            "차트에는 패널별 일일 평균 출력만 표시합니다. 차트 하나에서 패널을 세 개까지 비교할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I still look up how much electricity I produced eighteen months ago?",
+            "Will I have to pay extra to browse the saved totals?",
+            "The archive keeps monthly generation figures for two years. Access to archived figures requires a separate subscription.",
+            "The archive keeps monthly generation figures for two years. Access to archived figures is included in the basic plan.",
+            "The archive keeps monthly generation figures for one year. Access to archived figures requires a separate subscription.",
+            "The archive keeps monthly generation figures for one year. Access to archived figures is included in the basic plan.",
+        ),
+        (
+            "18개월 전에 전기를 얼마나 만들었는지 지금도 볼 수 있나요?",
+            "지난 발전량을 조회하려면 돈을 더 내야 하나요?",
+            "월별 발전량 기록을 2년간 보관합니다. 보관 자료 열람은 별도의 유료 구독이 필요합니다.",
+            "월별 발전량 기록을 2년간 보관합니다. 보관 자료 열람은 기본 요금에 포함됩니다.",
+            "월별 발전량 기록을 1년간 보관합니다. 보관 자료 열람은 별도의 유료 구독이 필요합니다.",
+            "월별 발전량 기록을 1년간 보관합니다. 보관 자료 열람은 기본 요금에 포함됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can I let a colleague see the live figures without letting them edit anything?",
+            "Will the invitation still work after two days?",
+            "Invitation links expire after 72 hours. The dashboard offers a read-only guest role for live data.",
+            "Invitation links expire after 24 hours. The dashboard offers a read-only guest role for live data.",
+            "Invitation links expire after 72 hours. All guests who can view live data have editing rights.",
+            "Invitation links expire after 24 hours. All guests who can view live data have editing rights.",
+        ),
+        (
+            "동료가 수정은 못 하고 실시간 수치만 보게 할 수 있나요?",
+            "초대장을 보낸 지 이틀이 지나도 쓸 수 있나요?",
+            "초대 링크의 유효 기간은 72시간입니다. 대시보드에서 실시간 자료를 열람만 할 수 있는 방문자 권한을 제공합니다.",
+            "초대 링크의 유효 기간은 24시간입니다. 대시보드에서 실시간 자료를 열람만 할 수 있는 방문자 권한을 제공합니다.",
+            "초대 링크의 유효 기간은 72시간입니다. 실시간 자료를 볼 수 있는 방문자는 모두 수정 권한도 갖습니다.",
+            "초대 링크의 유효 기간은 24시간입니다. 실시간 자료를 볼 수 있는 방문자는 모두 수정 권한도 갖습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I tell from the display how much power the east half of my roof is producing on its own?",
+            "Can I see the figures directly over a picture of my house?",
+            "The display gives separate output readings for the eastern and western roof sections. The dashboard can overlay readings on a photo of the building.",
+            "The display gives separate output readings for the eastern and western roof sections. The dashboard presents readings as plain text without images.",
+            "The display gives a single combined output reading for the entire roof. The dashboard can overlay readings on a photo of the building.",
+            "The display gives a single combined output reading for the entire roof. The dashboard presents readings as plain text without images.",
+        ),
+        (
+            "화면에서 지붕 동쪽 절반의 발전량만 따로 알 수 있나요?",
+            "우리 집 사진 위에 수치를 겹쳐서 볼 수 있나요?",
+            "화면에는 지붕 동쪽과 서쪽의 발전량을 나누어 표시합니다. 대시보드에서 건물 사진 위에 측정값을 표시할 수 있습니다.",
+            "화면에는 지붕 동쪽과 서쪽의 발전량을 나누어 표시합니다. 대시보드에서는 이미지 없이 글자로만 측정값을 보여 줍니다.",
+            "화면에는 지붕 전체의 합산 발전량만 표시합니다. 대시보드에서 건물 사진 위에 측정값을 표시할 수 있습니다.",
+            "화면에는 지붕 전체의 합산 발전량만 표시합니다. 대시보드에서는 이미지 없이 글자로만 측정값을 보여 줍니다.",
+        ),
+    ),
+    (
+        (
+            "Can I get a heads-up when my panels hit the amount I wanted to generate this month?",
+            "Can I set a different amount for June than for July?",
+            "Users may assign a separate production goal to each month. The service notifies users when they reach their monthly generation target.",
+            "One fixed production goal applies to all twelve months. The service notifies users when they reach their monthly generation target.",
+            "Users may assign a separate production goal to each month. The service records target completion silently and sends no alerts.",
+            "One fixed production goal applies to all twelve months. The service records target completion silently and sends no alerts.",
+        ),
+        (
+            "이번 달에 원했던 만큼 전기를 만들면 알림을 받을 수 있나요?",
+            "6월과 7월의 목표치를 다르게 정할 수 있나요?",
+            "달마다 발전 목표를 따로 지정할 수 있습니다. 월간 발전 목표를 달성하면 사용자에게 알립니다.",
+            "열두 달 모두 같은 발전 목표를 적용해야 합니다. 월간 발전 목표를 달성하면 사용자에게 알립니다.",
+            "달마다 발전 목표를 따로 지정할 수 있습니다. 목표 달성 여부만 기록하고 알림은 보내지 않습니다.",
+            "열두 달 모두 같은 발전 목표를 적용해야 합니다. 목표 달성 여부만 기록하고 알림은 보내지 않습니다.",
+        ),
+    ),
+)

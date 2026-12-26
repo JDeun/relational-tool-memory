@@ -1,0 +1,148 @@
+"""Bilingual questions and reports from a fictional rehearsal studio complex."""
+
+ROWS = (
+    (
+        (
+            "Can I book Cedar Studio twelve days in advance?",
+            "Do I pay the balance when I arrive?",
+            "Bookings for Cedar Studio open fourteen days in advance. The balance is due at check-in.",
+            "Bookings for Cedar Studio open fourteen days in advance. The balance is due at checkout.",
+            "Bookings for Cedar Studio open ten days in advance. The balance is due at check-in.",
+            "Bookings for Cedar Studio open ten days in advance. The balance is due at checkout.",
+        ),
+        (
+            "삼나무 연습실을 이용일 12일 전에 예약할 수 있나요?",
+            "잔금은 입실할 때 내나요?",
+            "삼나무 연습실은 이용일 14일 전부터 예약을 받습니다. 잔금은 입실할 때 정산합니다.",
+            "삼나무 연습실은 이용일 14일 전부터 예약을 받습니다. 잔금은 퇴실할 때 정산합니다.",
+            "삼나무 연습실은 이용일 10일 전부터 예약을 받습니다. 잔금은 입실할 때 정산합니다.",
+            "삼나무 연습실은 이용일 10일 전부터 예약을 받습니다. 잔금은 퇴실할 때 정산합니다.",
+        ),
+    ),
+    (
+        (
+            "Can seven people rehearse together in Room B?",
+            "Do I pick up the key to Room B at reception?",
+            "Collect the key to Room B at reception. Room B holds up to eight people.",
+            "Collect the key to Room B from the lockbox outside the room. Room B holds up to eight people.",
+            "Collect the key to Room B at reception. Room B holds up to six people.",
+            "Collect the key to Room B from the lockbox outside the room. Room B holds up to six people.",
+        ),
+        (
+            "B실에서 일곱 명이 함께 연습해도 되나요?",
+            "B실 열쇠는 안내 데스크에서 받나요?",
+            "B실 열쇠는 안내 데스크에서 받으세요. B실의 정원은 여덟 명입니다.",
+            "B실 열쇠는 방문 옆 열쇠 보관함에서 꺼내세요. B실의 정원은 여덟 명입니다.",
+            "B실 열쇠는 안내 데스크에서 받으세요. B실의 정원은 여섯 명입니다.",
+            "B실 열쇠는 방문 옆 열쇠 보관함에서 꺼내세요. B실의 정원은 여섯 명입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the room rate include microphone stands?",
+            "Can I rent three pairs of headphones for less than 10,000 won in total?",
+            "Microphone stands are included in the room rate. Headphone rental costs 3,000 won per pair for the session.",
+            "Microphone stands are included in the room rate. Headphone rental costs 4,000 won per pair for the session.",
+            "Microphone stands carry a separate rental fee. Headphone rental costs 3,000 won per pair for the session.",
+            "Microphone stands carry a separate rental fee. Headphone rental costs 4,000 won per pair for the session.",
+        ),
+        (
+            "연습실 대관료에 마이크 스탠드 이용료도 포함되나요?",
+            "헤드폰 세 개를 빌리면 총 대여료가 만 원 미만인가요?",
+            "마이크 스탠드 이용료는 대관료에 포함됩니다. 헤드폰은 연습 시간 동안 한 개당 3천 원에 빌릴 수 있습니다.",
+            "마이크 스탠드 이용료는 대관료에 포함됩니다. 헤드폰은 연습 시간 동안 한 개당 4천 원에 빌릴 수 있습니다.",
+            "마이크 스탠드 이용료는 별도로 받습니다. 헤드폰은 연습 시간 동안 한 개당 3천 원에 빌릴 수 있습니다.",
+            "마이크 스탠드 이용료는 별도로 받습니다. 헤드폰은 연습 시간 동안 한 개당 4천 원에 빌릴 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Should I use the courtyard entrance at 9 p.m.?",
+            "Will I receive the door code by text message?",
+            "We send the door code by text message only. From 8 p.m. until midnight, only the courtyard entrance is open.",
+            "We send the door code by email only. From 8 p.m. until midnight, only the courtyard entrance is open.",
+            "We send the door code by text message only. From 8 p.m. until midnight, only the street entrance is open.",
+            "We send the door code by email only. From 8 p.m. until midnight, only the street entrance is open.",
+        ),
+        (
+            "밤 9시에 도착하면 안뜰 쪽 출입구를 이용해야 하나요?",
+            "출입 비밀번호는 문자 메시지로 받나요?",
+            "출입 비밀번호는 문자 메시지로만 보내드립니다. 밤 8시부터 자정까지는 안뜰 쪽 출입구만 엽니다.",
+            "출입 비밀번호는 이메일로만 보내드립니다. 밤 8시부터 자정까지는 안뜰 쪽 출입구만 엽니다.",
+            "출입 비밀번호는 문자 메시지로만 보내드립니다. 밤 8시부터 자정까지는 도로 쪽 출입구만 엽니다.",
+            "출입 비밀번호는 이메일로만 보내드립니다. 밤 8시부터 자정까지는 도로 쪽 출입구만 엽니다.",
+        ),
+    ),
+    (
+        (
+            "Will I get a full refund if I cancel 36 hours before rehearsal?",
+            "Can I submit a cancellation through the studio app?",
+            "Full refunds require at least 24 hours' notice. We accept cancellations through the studio app.",
+            "Full refunds require at least 24 hours' notice. We accept cancellations by phone only.",
+            "Full refunds require at least 48 hours' notice. We accept cancellations through the studio app.",
+            "Full refunds require at least 48 hours' notice. We accept cancellations by phone only.",
+        ),
+        (
+            "연습 시작 36시간 전에 취소하면 전액 환불받을 수 있나요?",
+            "연습실 앱에서 취소 신청을 할 수 있나요?",
+            "전액 환불을 받으려면 연습 시작 최소 24시간 전에 취소해야 합니다. 취소 신청은 연습실 앱에서 받습니다.",
+            "전액 환불을 받으려면 연습 시작 최소 24시간 전에 취소해야 합니다. 취소 신청은 전화로만 받습니다.",
+            "전액 환불을 받으려면 연습 시작 최소 48시간 전에 취소해야 합니다. 취소 신청은 연습실 앱에서 받습니다.",
+            "전액 환불을 받으려면 연습 시작 최소 48시간 전에 취소해야 합니다. 취소 신청은 전화로만 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the equipment store one floor below the main rehearsal hall?",
+            "Can I borrow a trolley for 45 minutes?",
+            "Trolleys are available for up to 60 minutes. The equipment store is on level two and the hall is on level three.",
+            "Trolleys are available for up to 30 minutes. The equipment store is on level two and the hall is on level three.",
+            "Trolleys are available for up to 60 minutes. The equipment store is on level three and the hall is on level two.",
+            "Trolleys are available for up to 30 minutes. The equipment store is on level three and the hall is on level two.",
+        ),
+        (
+            "장비 보관실이 대연습실보다 한 층 아래에 있나요?",
+            "운반 카트를 45분 동안 빌릴 수 있나요?",
+            "운반 카트는 최대 60분까지 빌릴 수 있습니다. 장비 보관실은 2층에 있고 대연습실은 3층에 있습니다.",
+            "운반 카트는 최대 30분까지 빌릴 수 있습니다. 장비 보관실은 2층에 있고 대연습실은 3층에 있습니다.",
+            "운반 카트는 최대 60분까지 빌릴 수 있습니다. 장비 보관실은 3층에 있고 대연습실은 2층에 있습니다.",
+            "운반 카트는 최대 30분까지 빌릴 수 있습니다. 장비 보관실은 3층에 있고 대연습실은 2층에 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the east studio have a mirrored wall?",
+            "May I wear indoor trainers in either dance studio?",
+            "Only the east studio has a mirrored wall. Both dance studios allow indoor trainers.",
+            "Only the east studio has a mirrored wall. Both dance studios require bare feet.",
+            "Only the west studio has a mirrored wall. Both dance studios allow indoor trainers.",
+            "Only the west studio has a mirrored wall. Both dance studios require bare feet.",
+        ),
+        (
+            "동쪽 연습실에 거울 벽이 있나요?",
+            "두 무용 연습실 모두 실내용 운동화를 신고 이용해도 되나요?",
+            "동쪽 연습실에만 거울 벽이 있습니다. 두 무용 연습실 모두 실내용 운동화를 허용합니다.",
+            "동쪽 연습실에만 거울 벽이 있습니다. 두 무용 연습실 모두 맨발로만 이용해야 합니다.",
+            "서쪽 연습실에만 거울 벽이 있습니다. 두 무용 연습실 모두 실내용 운동화를 허용합니다.",
+            "서쪽 연습실에만 거울 벽이 있습니다. 두 무용 연습실 모두 맨발로만 이용해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I leave my props in a locker from Monday morning until Friday morning?",
+            "Do I get my locker deposit back in cash?",
+            "We return locker deposits in cash. Props may stay in a locker for up to five days.",
+            "We return locker deposits by bank transfer only. Props may stay in a locker for up to five days.",
+            "We return locker deposits in cash. Props may stay in a locker for up to three days.",
+            "We return locker deposits by bank transfer only. Props may stay in a locker for up to three days.",
+        ),
+        (
+            "월요일 아침부터 금요일 아침까지 소품을 사물함에 넣어 둬도 되나요?",
+            "사물함 보증금은 현금으로 돌려받나요?",
+            "사물함 보증금은 현금으로 돌려드립니다. 소품은 사물함에 최대 닷새까지 보관할 수 있습니다.",
+            "사물함 보증금은 계좌 이체로만 돌려드립니다. 소품은 사물함에 최대 닷새까지 보관할 수 있습니다.",
+            "사물함 보증금은 현금으로 돌려드립니다. 소품은 사물함에 최대 사흘까지 보관할 수 있습니다.",
+            "사물함 보증금은 계좌 이체로만 돌려드립니다. 소품은 사물함에 최대 사흘까지 보관할 수 있습니다.",
+        ),
+    ),
+)

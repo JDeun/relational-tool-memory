@@ -1,0 +1,153 @@
+{
+  "budgets": {
+    "1": {
+      "shifted": {
+        "contributions": {
+          "direct": {
+            "flippedLater": 3.909764213751268e-05,
+            "flippedNow": 0.00011946962966588432,
+            "intactLater": -0.00012485134025282986,
+            "intactNow": 0.0002134278397512039
+          },
+          "internal": {
+            "flippedLater": 6.858033141679243e-05,
+            "flippedNow": 0.00013167515402013642,
+            "intactLater": -0.0001644567143856422,
+            "intactNow": 3.0298326610994923e-05
+          },
+          "internalVsDirect": {
+            "flippedLater": 2.9482689279279744e-05,
+            "flippedNow": 1.2205524354252093e-05,
+            "intactLater": -3.9605374132812294e-05,
+            "intactNow": -0.00018312951314020893
+          },
+          "no_episode": {
+            "flippedLater": 5.7580762430854956e-05,
+            "flippedNow": 0.00015159714825907196,
+            "intactLater": -0.00018901056990467847,
+            "intactNow": 1.9298412170100456e-05
+          }
+        },
+        "excluded": false,
+        "maximumVsDirect": 0.0005543903162471356,
+        "minimumVsDirect": -0.0003834375622322908
+      },
+      "usual": {
+        "contributions": {
+          "direct": {
+            "flippedLater": 1.3718555637516913e-05,
+            "flippedNow": 7.820424993541337e-05,
+            "intactLater": -0.00013653560936949187,
+            "intactNow": 3.28647109611921e-05
+          },
+          "internal": {
+            "flippedLater": 7.460520496249393e-06,
+            "flippedNow": 8.640759684174462e-05,
+            "intactLater": -0.00011861470882457368,
+            "intactNow": 5.0551284428588176e-05
+          },
+          "internalVsDirect": {
+            "flippedLater": -6.258035141267516e-06,
+            "flippedNow": 8.203346906331253e-06,
+            "intactLater": 1.792090054491823e-05,
+            "intactNow": 1.7686573467396057e-05
+          },
+          "no_episode": {
+            "flippedLater": -5.863085952174811e-06,
+            "flippedNow": 9.87581218602018e-05,
+            "intactLater": -0.00010288350580825346,
+            "intactNow": 3.1040306225454934e-05
+          }
+        },
+        "excluded": true,
+        "maximumVsDirect": 0.000154895907770389,
+        "minimumVsDirect": -0.00019087375057440768
+      }
+    },
+    "3": {
+      "shifted": {
+        "contributions": {
+          "direct": {
+            "flippedLater": 5.23866754721349e-05,
+            "flippedNow": 0.00021529913302207763,
+            "intactLater": -4.200047906792864e-05,
+            "intactNow": 4.510910970565312e-05
+          },
+          "internal": {
+            "flippedLater": 7.226462572023605e-05,
+            "flippedNow": 0.0002442927181692176,
+            "intactLater": -6.094454774216984e-05,
+            "intactNow": -9.169076463546192e-05
+          },
+          "internalVsDirect": {
+            "flippedLater": 1.987795024810116e-05,
+            "flippedNow": 2.89935851471399e-05,
+            "intactLater": -1.8944068674241207e-05,
+            "intactNow": -0.00013679987434111503
+          },
+          "no_episode": {
+            "flippedLater": 5.8150311702942405e-05,
+            "flippedNow": 0.0002555940315625176,
+            "intactLater": -0.00018110998623835665,
+            "intactNow": 0.00016001607631856417
+          },
+          "transferred": {
+            "flippedLater": 6.773165442431489e-05,
+            "flippedNow": 0.0002642325852043937,
+            "intactLater": -0.0001550385414036656,
+            "intactNow": 0.00012618038648678478
+          }
+        },
+        "excluded": true,
+        "maximumVsDirect": 0.0004552953567268295,
+        "minimumVsDirect": -0.00026319031377378387
+      },
+      "usual": {
+        "contributions": {
+          "direct": {
+            "flippedLater": 5.0767860431874835e-05,
+            "flippedNow": 0.00017762559035058913,
+            "intactLater": -5.8565205197072176e-05,
+            "intactNow": 8.059504882846364e-05
+          },
+          "internal": {
+            "flippedLater": 6.531731043124004e-05,
+            "flippedNow": 0.0001366121885880856,
+            "intactLater": -2.5878206513557386e-05,
+            "intactNow": 4.7782110591146454e-05
+          },
+          "internalVsDirect": {
+            "flippedLater": 1.4549449999365208e-05,
+            "flippedNow": -4.1013401762503523e-05,
+            "intactLater": 3.268699868351482e-05,
+            "intactNow": -3.2812938237317154e-05
+          },
+          "no_episode": {
+            "flippedLater": 8.987101557442263e-06,
+            "flippedNow": 0.00020489572446694075,
+            "intactLater": -4.9583970549368e-05,
+            "intactNow": -2.4638948328964327e-05
+          },
+          "transferred": {
+            "flippedLater": 1.7434801291319266e-05,
+            "flippedNow": 0.00017330712476372635,
+            "intactLater": -0.00010368737124741647,
+            "intactNow": -1.7442913982721226e-06
+          }
+        },
+        "excluded": true,
+        "maximumVsDirect": 0.0002809243426339004,
+        "minimumVsDirect": -0.0002797629192437674
+      }
+    }
+  },
+  "exploratory": true,
+  "runs": [
+    1750,
+    1751
+  ],
+  "sources": [
+    "95b84516449594f1d8cd4510f8dd6bbd3814d66bc6b6c545d0a635418f0feb89",
+    "33167a6366ecf85bada2fc18bebf9fa5b5ee2649de5e59597a123b2a385ab343"
+  ]
+}

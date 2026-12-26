@@ -1,0 +1,41 @@
+{
+  "model": "gemma-e2b",
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "attained": 1.1295593429994089e-05,
+      "evaluated": 45,
+      "location": [
+        0.0,
+        0.5
+      ],
+      "original": -3.846093713977261e-05,
+      "result": "below",
+      "upper": 0.00041166157360850793
+    },
+    "848": {
+      "attained": 1.0947046471032618e-05,
+      "evaluated": 45,
+      "location": [
+        0.0,
+        0.875
+      ],
+      "original": -1.2692905376754382e-06,
+      "result": "below",
+      "upper": 0.0004181188146938858
+    },
+    "886": {
+      "attained": 6.661490288939476e-06,
+      "evaluated": 45,
+      "location": [
+        1.0,
+        0.0
+      ],
+      "original": -3.6942397432071505e-05,
+      "result": "below",
+      "upper": 0.00040869399887213714
+    }
+  },
+  "proof": "0bca1ffdc7c8a510d80fcbc5e5039d6232ce08c18fc2f97b03d6d1071ab1b0c4",
+  "run": 980
+}

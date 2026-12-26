@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "both": 0.0,
+    "experience": 0.0,
+    "full": 7.105427357601002e-15,
+    "joint": 1.2457302631932107e-11,
+    "relation": 0.0,
+    "restore": 0.0
+  },
+  "divisor": 0.32055399859197564,
+  "maxAbsolute": 0.03296886166904191,
+  "ordinary": 6,
+  "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+  "run": 2049,
+  "sample": 16,
+  "scale": 0.0006060314019552796,
+  "source": "ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f",
+  "torch": "2.15.0+cpu",
+  "weights": "3ee8c64c8c36ea4eaaf19aace9744b0a1e1fe9d30ea513977770ca66ef21b7b2"
+}

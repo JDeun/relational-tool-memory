@@ -1,0 +1,172 @@
+{
+  "archive": "ec178917d7f9f0d543bb8ff08bff416f88b6341dc855a1f35c28d4e83b5c7d41",
+  "newTargets": 0,
+  "panels": {
+    "shifted": {
+      "direct": {
+        "bestGapChoices": [
+          870,
+          1982,
+          1244
+        ],
+        "bestToolChoices": [
+          1671,
+          1974,
+          451
+        ],
+        "fixedDirect": 0.00023166340425156973,
+        "sameChoice": 7.056867185266072e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.00023166340425163567
+      },
+      "mixed": {
+        "bestGapChoices": [
+          863,
+          1994,
+          1239
+        ],
+        "bestToolChoices": [
+          1671,
+          1974,
+          451
+        ],
+        "fixedDirect": 0.00023166340425156973,
+        "sameChoice": 6.122021604479315e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.00023166340425163567
+      },
+      "permuted": {
+        "bestGapChoices": [
+          825,
+          1902,
+          1369
+        ],
+        "bestToolChoices": [
+          1671,
+          1974,
+          451
+        ],
+        "fixedDirect": 0.00023166340425156973,
+        "sameChoice": 1.7046046642816216e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.00023166340425163567
+      },
+      "rotate": {
+        "bestGapChoices": [
+          1124,
+          1891,
+          1081
+        ],
+        "bestToolChoices": [
+          1671,
+          1974,
+          451
+        ],
+        "fixedDirect": 0.00022240589131372612,
+        "sameChoice": 2.5282025008968247e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.00023166340425163567
+      },
+      "same_mixed": {
+        "bestGapChoices": [
+          887,
+          2004,
+          1205
+        ],
+        "bestToolChoices": [
+          1671,
+          1974,
+          451
+        ],
+        "fixedDirect": 0.00023166340425156973,
+        "sameChoice": 5.872476720526084e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.00023166340425163567
+      }
+    },
+    "usual": {
+      "direct": {
+        "bestGapChoices": [
+          872,
+          1940,
+          1284
+        ],
+        "bestToolChoices": [
+          1675,
+          1928,
+          493
+        ],
+        "fixedDirect": 0.0003425228478823594,
+        "sameChoice": 9.476942842999232e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.0003646564568007335
+      },
+      "mixed": {
+        "bestGapChoices": [
+          849,
+          1959,
+          1288
+        ],
+        "bestToolChoices": [
+          1675,
+          1928,
+          493
+        ],
+        "fixedDirect": 0.0003441324296069026,
+        "sameChoice": 8.531994775970276e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.0003646564568007335
+      },
+      "permuted": {
+        "bestGapChoices": [
+          955,
+          1893,
+          1248
+        ],
+        "bestToolChoices": [
+          1675,
+          1928,
+          493
+        ],
+        "fixedDirect": 0.0003439292346739675,
+        "sameChoice": 2.138695215004962e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.0003646564568007335
+      },
+      "rotate": {
+        "bestGapChoices": [
+          1182,
+          1852,
+          1062
+        ],
+        "bestToolChoices": [
+          1675,
+          1928,
+          493
+        ],
+        "fixedDirect": 0.00034400868346309843,
+        "sameChoice": 5.093737366695619e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.0003646564568007335
+      },
+      "same_mixed": {
+        "bestGapChoices": [
+          961,
+          1903,
+          1232
+        ],
+        "bestToolChoices": [
+          1675,
+          1928,
+          493
+        ],
+        "fixedDirect": 0.00033860305940838775,
+        "sameChoice": 7.513057128979056e-05,
+        "sameChoiceExcluded": true,
+        "vsOff": 0.0003646564568007335
+      }
+    }
+  },
+  "primary": "direct",
+  "run": 1692
+}

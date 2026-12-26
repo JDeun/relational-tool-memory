@@ -1,0 +1,73 @@
+{
+  "cohorts": [
+    {
+      "cases": 1024,
+      "expectedBayesBrier": 0.15348357161703852,
+      "expectedGainCeiling": 0.00041294653883998844,
+      "expectedGainCeilingByPanel": {
+        "familiar/independent": 1.4470592896377016e-05,
+        "familiar/inverted": 0.0006717221201905339,
+        "familiar/rebound": 0.0008582519162879787,
+        "familiar/retained": 0.0006431350977239771,
+        "novel/independent": 1.9751692629048104e-05,
+        "novel/inverted": 0.00031826460691268446,
+        "novel/rebound": 0.00043606341986426287,
+        "novel/retained": 0.0003419128642150453
+      },
+      "inputSeal": "dea29c532de654447308eed5b2a68144c690b6cf75941715fe3fab73c76e86a0",
+      "run": 669
+    },
+    {
+      "cases": 1024,
+      "expectedBayesBrier": 0.14640736798927653,
+      "expectedGainCeiling": 0.01818113108017088,
+      "expectedGainCeilingByPanel": {
+        "familiar/independent": 0.007233089372009924,
+        "familiar/inverted": 0.012862126721481223,
+        "familiar/rebound": 0.01300262274202641,
+        "familiar/retained": 0.031215495551501233,
+        "novel/independent": 0.014526123700433925,
+        "novel/inverted": 0.032924543886723306,
+        "novel/rebound": 0.018073471048288724,
+        "novel/retained": 0.015611575618902281
+      },
+      "inputSeal": "7d65fbe68feca615ba0e47160d99036b30d7e135df3228f01f40f48d7e188cce",
+      "run": 674
+    },
+    {
+      "cases": 1024,
+      "expectedBayesBrier": 0.14924489844506245,
+      "expectedGainCeiling": 0.0003905791751678027,
+      "expectedGainCeilingByPanel": {
+        "familiar/independent": 1.499799439314415e-05,
+        "familiar/inverted": 0.0007181531349471646,
+        "familiar/rebound": 0.0009067786919995333,
+        "familiar/retained": 0.0006050797326692754,
+        "novel/independent": 2.1394104971849388e-05,
+        "novel/inverted": 0.00021752013981514383,
+        "novel/rebound": 0.0002822475705356694,
+        "novel/retained": 0.00035846203201064114
+      },
+      "inputSeal": "d85a976103e2b5696d93d6c6066255e7edd3f0ce1fd4a1ba31e6de6deec0be21",
+      "run": 677
+    },
+    {
+      "cases": 1024,
+      "expectedBayesBrier": 0.14946539065296754,
+      "expectedGainCeiling": 0.00044925469963850984,
+      "expectedGainCeilingByPanel": {
+        "familiar/independent": 1.7607079528767926e-05,
+        "familiar/inverted": 0.0007081028439839097,
+        "familiar/rebound": 0.001048303823729829,
+        "familiar/retained": 0.000622395416868046,
+        "novel/independent": 2.1518007051898395e-05,
+        "novel/inverted": 0.0003719245233964068,
+        "novel/rebound": 0.00039230240142988643,
+        "novel/retained": 0.00041188350111933465
+      },
+      "inputSeal": "55cdf188281306e5b4fff63de381441d0d99a8dced191c21591d4df2be76692b",
+      "run": 679
+    }
+  ],
+  "run": 681
+}

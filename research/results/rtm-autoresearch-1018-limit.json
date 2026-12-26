@@ -1,0 +1,60 @@
+{
+  "best": "evidence",
+  "diagnosticOnly": true,
+  "exactChange": {
+    "apply": 0.00022169276467393399,
+    "bilinear": 0.0002738635357083314,
+    "evidence": 0.0001010192611408789
+  },
+  "exactReturn": {
+    "apply": 0.00016238896622478038,
+    "bilinear": 0.00021455973725917774,
+    "evidence": 4.171546269172519e-05
+  },
+  "heldTargets": 8192,
+  "newTargets": 0,
+  "results": {
+    "calibrated": {
+      "below": true,
+      "gap": 3.6591823321385775e-19,
+      "levels": 3,
+      "upper": {
+        "apply": 0.00013056568898868172,
+        "bilinear": 0.0001827364600230791,
+        "evidence": 9.892185455626546e-06
+      }
+    },
+    "evidence": {
+      "below": true,
+      "gap": 2.710505431213761e-20,
+      "levels": 2,
+      "upper": {
+        "apply": 0.00023044333605228421,
+        "bilinear": 0.00028261410708668163,
+        "evidence": 0.00010976983251922906
+      }
+    },
+    "original": {
+      "below": true,
+      "gap": 0.0,
+      "levels": 2,
+      "upper": {
+        "apply": 0.0002304433360522842,
+        "bilinear": 0.0002826141070866816,
+        "evidence": 0.00010976983251922904
+      }
+    },
+    "time": {
+      "below": true,
+      "gap": 0.0,
+      "levels": 2,
+      "upper": {
+        "apply": 0.00010456210487348752,
+        "bilinear": 0.00015673287590788488,
+        "evidence": -1.611139865956764e-05
+      }
+    }
+  },
+  "run": 1018,
+  "source": "698961cf958b38b0edbffa7e6e26458f994a6c919546037049cb15ccea61e158"
+}

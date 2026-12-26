@@ -1,0 +1,148 @@
+"""Paired order options at a fictional neighborhood print shop."""
+
+ROWS = (
+    (
+        (
+            "Can I order just fifty business cards?",
+            "Do you offer rounded corners on business cards?",
+            "Business card orders start at fifty cards. We offer rounded corners on business cards.",
+            "Business card orders start at fifty cards. All business cards have square corners.",
+            "Business card orders start at a hundred cards. We offer rounded corners on business cards.",
+            "Business card orders start at a hundred cards. All business cards have square corners.",
+        ),
+        (
+            "명함을 딱 50장만 주문할 수 있나요?",
+            "명함 모서리를 둥글게 잘라 주시나요?",
+            "명함은 50장부터 주문을 받습니다. 명함 모서리를 둥글게 자르는 옵션이 있습니다.",
+            "명함은 50장부터 주문을 받습니다. 명함 모서리는 모두 직각으로 자릅니다.",
+            "명함은 100장부터 주문을 받습니다. 명함 모서리를 둥글게 자르는 옵션이 있습니다.",
+            "명함은 100장부터 주문을 받습니다. 명함 모서리는 모두 직각으로 자릅니다.",
+        ),
+    ),
+    (
+        (
+            "Will you mail me a paper proof?",
+            "May I approve the proof by email?",
+            "Customers may approve proofs by email. We send paper proofs by post on request.",
+            "Proofs require approval in person. We send paper proofs by post on request.",
+            "Customers may approve proofs by email. Paper proofs are for pickup only.",
+            "Proofs require approval in person. Paper proofs are for pickup only.",
+        ),
+        (
+            "종이 교정쇄를 우편으로 보내 주시나요?",
+            "교정쇄를 이메일로 승인해도 되나요?",
+            "교정쇄는 이메일로 승인해도 됩니다. 요청하시면 종이 교정쇄를 우편으로 보내 드립니다.",
+            "교정쇄는 매장에 직접 오셔서 승인해야 합니다. 요청하시면 종이 교정쇄를 우편으로 보내 드립니다.",
+            "교정쇄는 이메일로 승인해도 됩니다. 종이 교정쇄는 매장에서만 수령할 수 있습니다.",
+            "교정쇄는 매장에 직접 오셔서 승인해야 합니다. 종이 교정쇄는 매장에서만 수령할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Do you fold flyers into thirds?",
+            "Can you pack my flyers in bundles of twenty?",
+            "We offer a trifold option for flyers. We can bundle flyers in packs of twenty.",
+            "We offer a trifold option for flyers. Flyers come exclusively in packs of fifty.",
+            "We leave all flyers unfolded. We can bundle flyers in packs of twenty.",
+            "We leave all flyers unfolded. Flyers come exclusively in packs of fifty.",
+        ),
+        (
+            "전단지를 세 등분으로 접어 주시나요?",
+            "전단지를 20장씩 묶어서 포장해 주실 수 있나요?",
+            "전단지는 삼단 접기를 선택할 수 있습니다. 전단지를 20장씩 묶어 드릴 수 있습니다.",
+            "전단지는 삼단 접기를 선택할 수 있습니다. 전단지는 반드시 50장씩 묶어 포장합니다.",
+            "전단지는 모두 접지 않고 출고합니다. 전단지를 20장씩 묶어 드릴 수 있습니다.",
+            "전단지는 모두 접지 않고 출고합니다. 전단지는 반드시 50장씩 묶어 포장합니다.",
+        ),
+    ),
+    (
+        (
+            "May I put two sticker designs on one sheet?",
+            "Is a glossy finish available for stickers?",
+            "Stickers come in a glossy finish on request. Two designs may share a sticker sheet.",
+            "All stickers have a matte finish. Two designs may share a sticker sheet.",
+            "Stickers come in a glossy finish on request. Each sticker sheet is limited to one design.",
+            "All stickers have a matte finish. Each sticker sheet is limited to one design.",
+        ),
+        (
+            "스티커 한 시트에 디자인 두 가지를 넣어도 되나요?",
+            "스티커에 유광 마감을 선택할 수 있나요?",
+            "원하시면 스티커를 유광으로 마감해 드립니다. 스티커 한 시트에 디자인 두 가지를 넣어도 됩니다.",
+            "스티커는 모두 무광으로 마감합니다. 스티커 한 시트에 디자인 두 가지를 넣어도 됩니다.",
+            "원하시면 스티커를 유광으로 마감해 드립니다. 스티커 한 시트에는 디자인 한 가지만 넣을 수 있습니다.",
+            "스티커는 모두 무광으로 마감합니다. 스티커 한 시트에는 디자인 한 가지만 넣을 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "May I choose the starting number for my raffle tickets?",
+            "Can you add a tear-off stub to each raffle ticket?",
+            "Customers choose the first raffle ticket number. We offer raffle tickets with detachable stubs.",
+            "Customers choose the first raffle ticket number. All our raffle tickets come without stubs.",
+            "Raffle ticket numbers always start at one. We offer raffle tickets with detachable stubs.",
+            "Raffle ticket numbers always start at one. All our raffle tickets come without stubs.",
+        ),
+        (
+            "추첨권의 시작 번호를 제가 정해도 되나요?",
+            "추첨권마다 떼어 낼 수 있는 보관용 표를 붙여 주시나요?",
+            "추첨권의 첫 번호는 고객이 정합니다. 떼어 낼 수 있는 보관용 표가 달린 추첨권도 제작합니다.",
+            "추첨권의 첫 번호는 고객이 정합니다. 추첨권은 보관용 표가 없는 형태로만 제작합니다.",
+            "추첨권 번호는 항상 1번부터 시작합니다. 떼어 낼 수 있는 보관용 표가 달린 추첨권도 제작합니다.",
+            "추첨권 번호는 항상 1번부터 시작합니다. 추첨권은 보관용 표가 없는 형태로만 제작합니다.",
+        ),
+    ),
+    (
+        (
+            "Do you print return addresses on invitation envelopes?",
+            "Are blue invitation envelopes available?",
+            "Blue is among our invitation envelope colors. We print return addresses on invitation envelopes.",
+            "Our invitation envelopes come only in white. We print return addresses on invitation envelopes.",
+            "Blue is among our invitation envelope colors. We leave all invitation envelopes blank.",
+            "Our invitation envelopes come only in white. We leave all invitation envelopes blank.",
+        ),
+        (
+            "초대장 봉투에 보내는 사람 주소를 인쇄해 주시나요?",
+            "파란색 초대장 봉투도 있나요?",
+            "초대장 봉투는 파란색도 있습니다. 초대장 봉투에 보내는 사람 주소를 인쇄해 드립니다.",
+            "초대장 봉투는 흰색만 있습니다. 초대장 봉투에 보내는 사람 주소를 인쇄해 드립니다.",
+            "초대장 봉투는 파란색도 있습니다. 초대장 봉투에는 아무것도 인쇄하지 않습니다.",
+            "초대장 봉투는 흰색만 있습니다. 초대장 봉투에는 아무것도 인쇄하지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Can my booklet cover be thicker than the inside pages?",
+            "Do you print booklet interiors in color?",
+            "Booklets can have thicker covers than inside pages. We offer full color for booklet interiors.",
+            "Booklets can have thicker covers than inside pages. We print booklet interiors in black ink only.",
+            "Booklet covers and inside pages always match in thickness. We offer full color for booklet interiors.",
+            "Booklet covers and inside pages always match in thickness. We print booklet interiors in black ink only.",
+        ),
+        (
+            "소책자 표지를 내지보다 두껍게 만들 수 있나요?",
+            "소책자 내지를 컬러로 인쇄해 주시나요?",
+            "소책자 표지는 내지보다 두껍게 만들 수 있습니다. 소책자 내지는 컬러 인쇄도 가능합니다.",
+            "소책자 표지는 내지보다 두껍게 만들 수 있습니다. 소책자 내지는 검은 잉크로만 인쇄합니다.",
+            "소책자 표지와 내지는 항상 두께가 같습니다. 소책자 내지는 컬러 인쇄도 가능합니다.",
+            "소책자 표지와 내지는 항상 두께가 같습니다. 소책자 내지는 검은 잉크로만 인쇄합니다.",
+        ),
+    ),
+    (
+        (
+            "May I specify the spacing between banner eyelets?",
+            "Do you print banners on mesh fabric?",
+            "Mesh fabric is available for banners. Customers may set the spacing between banner eyelets.",
+            "We print banners exclusively on solid vinyl. Customers may set the spacing between banner eyelets.",
+            "Mesh fabric is available for banners. Banner eyelet spacing is fixed at fifty centimeters.",
+            "We print banners exclusively on solid vinyl. Banner eyelet spacing is fixed at fifty centimeters.",
+        ),
+        (
+            "현수막 고리 사이의 간격을 제가 정해도 되나요?",
+            "그물망 원단에 현수막을 인쇄해 주시나요?",
+            "현수막은 그물망 원단으로도 제작합니다. 현수막 고리 간격은 고객이 정해도 됩니다.",
+            "현수막은 구멍이 없는 비닐 원단에만 인쇄합니다. 현수막 고리 간격은 고객이 정해도 됩니다.",
+            "현수막은 그물망 원단으로도 제작합니다. 현수막 고리 간격은 50센티미터로 고정되어 있습니다.",
+            "현수막은 구멍이 없는 비닐 원단에만 인쇄합니다. 현수막 고리 간격은 50센티미터로 고정되어 있습니다.",
+        ),
+    ),
+)

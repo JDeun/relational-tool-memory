@@ -1,0 +1,14 @@
+{
+  "actions": "df70956ca7decc4c2bea1b6344f463c323bbb41d9e8339d03dcb56c52a8da307",
+  "active": 13577,
+  "cuts": [
+    1,
+    4,
+    16,
+    32,
+    48,
+    63
+  ],
+  "inputs": "ab7ae92d85a0072ddf384a92377bd9ea2e4225bbebf756bb16d0de7c3bd55380",
+  "x": "b9876517449486ff81c41bd600b62f9baad935bc02cbbf2dc2e1377c4520fa79"
+}

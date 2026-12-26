@@ -1,0 +1,2131 @@
+{
+  "cost": "1/128",
+  "default": {
+    "edge_mass": "2/3",
+    "noise": "1/8"
+  },
+  "loss": "optimal net minus net of default action and answers at the same t",
+  "loss_length": "length of strict positive loss within [-1,1], without weighting",
+  "policy_labels": "action and answers for outcomes 0/1 or one stop answer, joint bits FZ",
+  "rows": [
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "-1/6",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-3/64"
+        },
+        {
+          "hi": "1/6",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-1/6",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "1/6",
+          "policy": "Z 1/0",
+          "slope": "3/64"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/6"
+        },
+        {
+          "hi": "1/6",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "1/9",
+      "loss_supremum": "1/384",
+      "max_loss": null,
+      "noise": "0",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "75/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "0",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "E 00/01",
+          "slope": "0"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-1/2",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "-1"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "1/2"
+        }
+      ],
+      "loss_length": "1",
+      "loss_supremum": "15/128",
+      "max_loss": "15/128",
+      "noise": "0",
+      "witness": {
+        "default": "Z 00/11",
+        "optimal": "E 00/01",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-1/12",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-3/32"
+        },
+        {
+          "hi": "1/12",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-1/12",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "1/12",
+          "policy": "Z 1/0",
+          "slope": "3/32"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-1/12",
+          "include_hi": false,
+          "include_lo": true,
+          "lo": "-1/9"
+        },
+        {
+          "hi": "1/9",
+          "include_hi": true,
+          "include_lo": false,
+          "lo": "1/12"
+        }
+      ],
+      "loss_length": "1/18",
+      "loss_supremum": "1/384",
+      "max_loss": "1/384",
+      "noise": "0",
+      "witness": {
+        "default": "stop 0",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "87/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "0",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-2/3",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "59/128",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-3/64"
+        },
+        {
+          "hi": "2/3",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "-2/3",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "59/128",
+          "lo": "2/3",
+          "policy": "Z 10/01",
+          "slope": "3/64"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-1/2",
+          "include_hi": true,
+          "include_lo": false,
+          "lo": "-2/3"
+        },
+        {
+          "hi": "2/3",
+          "include_hi": false,
+          "include_lo": true,
+          "lo": "1/2"
+        }
+      ],
+      "loss_length": "1/3",
+      "loss_supremum": "1/128",
+      "max_loss": "1/128",
+      "noise": "0",
+      "witness": {
+        "default": "Z 00/11",
+        "optimal": "E 00/01",
+        "side": "at",
+        "t": "-1/2"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-1/15",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-15/128"
+        },
+        {
+          "hi": "1/15",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-1/15",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "1/15",
+          "policy": "Z 1/0",
+          "slope": "15/128"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-1/15",
+          "include_hi": false,
+          "include_lo": true,
+          "lo": "-1/9"
+        },
+        {
+          "hi": "1/9",
+          "include_hi": true,
+          "include_lo": false,
+          "lo": "1/15"
+        }
+      ],
+      "loss_length": "4/45",
+      "loss_supremum": "1/192",
+      "max_loss": "1/192",
+      "noise": "0",
+      "witness": {
+        "default": "stop 0",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "93/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "0",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-2/23",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "31/64",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-23/256"
+        },
+        {
+          "hi": "2/23",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "-2/23",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "31/64",
+          "lo": "2/23",
+          "policy": "Z 10/01",
+          "slope": "23/256"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-2/23",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/2"
+        },
+        {
+          "hi": "1/2",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "2/23"
+        }
+      ],
+      "loss_length": "19/23",
+      "loss_supremum": "19/512",
+      "max_loss": null,
+      "noise": "0",
+      "witness": {
+        "default": "E 00/01",
+        "optimal": "Z 00/11",
+        "side": "from_right",
+        "t": "-1/2"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "-4/21",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-21/512"
+        },
+        {
+          "hi": "4/21",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-4/21",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "4/21",
+          "policy": "Z 1/0",
+          "slope": "21/512"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-4/21"
+        },
+        {
+          "hi": "4/21",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "10/63",
+      "loss_supremum": "5/1536",
+      "max_loss": null,
+      "noise": "1/16",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1155/2048",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/16",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "237/512",
+          "lo": "-1",
+          "policy": "E 00/01",
+          "slope": "0"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-1/2",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "-1"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "1/2"
+        }
+      ],
+      "loss_length": "1",
+      "loss_supremum": "385/4096",
+      "max_loss": "385/4096",
+      "noise": "1/16",
+      "witness": {
+        "default": "Z 00/11",
+        "optimal": "E 00/01",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-2/21",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-21/256"
+        },
+        {
+          "hi": "2/21",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-2/21",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "2/21",
+          "policy": "Z 1/0",
+          "slope": "21/256"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-2/21",
+          "include_hi": false,
+          "include_lo": true,
+          "lo": "-1/9"
+        },
+        {
+          "hi": "1/9",
+          "include_hi": true,
+          "include_lo": false,
+          "lo": "2/21"
+        }
+      ],
+      "loss_length": "2/63",
+      "loss_supremum": "1/768",
+      "max_loss": "1/768",
+      "noise": "1/16",
+      "witness": {
+        "default": "stop 0",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "651/1024",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/16",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-7/12",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "899/2048",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-21/512"
+        },
+        {
+          "hi": "7/12",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "237/512",
+          "lo": "-7/12",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "899/2048",
+          "lo": "7/12",
+          "policy": "Z 10/01",
+          "slope": "21/512"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-1/2",
+          "include_hi": true,
+          "include_lo": false,
+          "lo": "-7/12"
+        },
+        {
+          "hi": "7/12",
+          "include_hi": false,
+          "include_lo": true,
+          "lo": "1/2"
+        }
+      ],
+      "loss_length": "1/6",
+      "loss_supremum": "7/2048",
+      "max_loss": "7/2048",
+      "noise": "1/16",
+      "witness": {
+        "default": "Z 00/11",
+        "optimal": "E 00/01",
+        "side": "at",
+        "t": "-1/2"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-8/105",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-105/1024"
+        },
+        {
+          "hi": "8/105",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-8/105",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "8/105",
+          "policy": "Z 1/0",
+          "slope": "105/1024"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-8/105",
+          "include_hi": false,
+          "include_lo": true,
+          "lo": "-1/9"
+        },
+        {
+          "hi": "1/9",
+          "include_hi": true,
+          "include_lo": false,
+          "lo": "8/105"
+        }
+      ],
+      "loss_length": "22/315",
+      "loss_supremum": "11/3072",
+      "max_loss": "11/3072",
+      "noise": "1/16",
+      "witness": {
+        "default": "stop 0",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "2751/4096",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/16",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-7/92",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "3743/8192",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-161/2048"
+        },
+        {
+          "hi": "7/92",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "237/512",
+          "lo": "-7/92",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "3743/8192",
+          "lo": "7/92",
+          "policy": "Z 10/01",
+          "slope": "161/2048"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-7/92",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/2"
+        },
+        {
+          "hi": "1/2",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "7/92"
+        }
+      ],
+      "loss_length": "39/46",
+      "loss_supremum": "273/8192",
+      "max_loss": null,
+      "noise": "1/16",
+      "witness": {
+        "default": "E 00/01",
+        "optimal": "Z 00/11",
+        "side": "from_right",
+        "t": "-1/2"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "-2/9",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-9/256"
+        },
+        {
+          "hi": "2/9",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-2/9",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "2/9",
+          "policy": "Z 1/0",
+          "slope": "9/256"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-2/9"
+        },
+        {
+          "hi": "2/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "2/9",
+      "loss_supremum": "1/256",
+      "max_loss": null,
+      "noise": "1/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "279/512",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "7/16",
+          "lo": "-1",
+          "policy": "E 00/01",
+          "slope": "0"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-1/2",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "-1"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "1/2"
+        }
+      ],
+      "loss_length": "1",
+      "loss_supremum": "75/1024",
+      "max_loss": "75/1024",
+      "noise": "1/8",
+      "witness": {
+        "default": "Z 00/11",
+        "optimal": "E 00/01",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-9/128"
+        },
+        {
+          "hi": "1/9",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-1/9",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "1/9",
+          "policy": "Z 1/0",
+          "slope": "9/128"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "153/256",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-1/2",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "215/512",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-9/256"
+        },
+        {
+          "hi": "1/2",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "7/16",
+          "lo": "-1/2",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "215/512",
+          "lo": "1/2",
+          "policy": "Z 10/01",
+          "slope": "9/256"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/8",
+      "witness": {
+        "default": "Z 00/11",
+        "optimal": "Z 00/11",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-4/45",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-45/512"
+        },
+        {
+          "hi": "4/45",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-4/45",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "4/45",
+          "policy": "Z 1/0",
+          "slope": "45/512"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-4/45",
+          "include_hi": false,
+          "include_lo": true,
+          "lo": "-1/9"
+        },
+        {
+          "hi": "1/9",
+          "include_hi": true,
+          "include_lo": false,
+          "lo": "4/45"
+        }
+      ],
+      "loss_length": "2/45",
+      "loss_supremum": "1/512",
+      "max_loss": "1/512",
+      "noise": "1/8",
+      "witness": {
+        "default": "stop 0",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "639/1024",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-3/46",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "887/2048",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-69/1024"
+        },
+        {
+          "hi": "3/46",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "7/16",
+          "lo": "-3/46",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "887/2048",
+          "lo": "3/46",
+          "policy": "Z 10/01",
+          "slope": "69/1024"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-3/46",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/2"
+        },
+        {
+          "hi": "1/2",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "3/46"
+        }
+      ],
+      "loss_length": "20/23",
+      "loss_supremum": "15/512",
+      "max_loss": null,
+      "noise": "1/8",
+      "witness": {
+        "default": "E 00/01",
+        "optimal": "Z 00/11",
+        "side": "from_right",
+        "t": "-1/2"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "-1/3",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-3/128"
+        },
+        {
+          "hi": "1/3",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-1/3",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "1/3",
+          "policy": "Z 1/0",
+          "slope": "3/128"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/3"
+        },
+        {
+          "hi": "1/3",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "4/9",
+      "loss_supremum": "1/192",
+      "max_loss": null,
+      "noise": "1/4",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "33/64",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/4",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "-3/4",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "3/8",
+          "lo": "-1",
+          "policy": "stop 01",
+          "slope": "-1/32"
+        },
+        {
+          "hi": "3/4",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "51/128",
+          "lo": "-3/4",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "3/8",
+          "lo": "3/4",
+          "policy": "stop 00",
+          "slope": "1/32"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "-1/2",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "-1"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "1/2"
+        }
+      ],
+      "loss_length": "1",
+      "loss_supremum": "3/64",
+      "max_loss": "3/64",
+      "noise": "1/4",
+      "witness": {
+        "default": "Z 00/11",
+        "optimal": "stop 01",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-1/6",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-3/64"
+        },
+        {
+          "hi": "1/6",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-1/6",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "1/6",
+          "policy": "Z 1/0",
+          "slope": "3/64"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/6"
+        },
+        {
+          "hi": "1/6",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "1/9",
+      "loss_supremum": "1/384",
+      "max_loss": null,
+      "noise": "1/4",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "69/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/4",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-1/3",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "25/64",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-3/128"
+        },
+        {
+          "hi": "1/3",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "51/128",
+          "lo": "-1/3",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "25/64",
+          "lo": "1/3",
+          "policy": "Z 10/01",
+          "slope": "3/128"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/3",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/2"
+        },
+        {
+          "hi": "1/2",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/3"
+        }
+      ],
+      "loss_length": "1/3",
+      "loss_supremum": "1/256",
+      "max_loss": null,
+      "noise": "1/4",
+      "witness": {
+        "default": "E 00/01",
+        "optimal": "Z 00/11",
+        "side": "from_right",
+        "t": "-1/2"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-2/15",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-15/256"
+        },
+        {
+          "hi": "2/15",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-2/15",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "2/15",
+          "policy": "Z 1/0",
+          "slope": "15/256"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-2/15"
+        },
+        {
+          "hi": "2/15",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "2/45",
+      "loss_supremum": "1/768",
+      "max_loss": null,
+      "noise": "1/4",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "141/256",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "1/4",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-1/23",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "203/512",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-23/512"
+        },
+        {
+          "hi": "1/23",
+          "include_hi": false,
+          "include_lo": false,
+          "intercept": "51/128",
+          "lo": "-1/23",
+          "policy": "E 00/01",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "203/512",
+          "lo": "1/23",
+          "policy": "Z 10/01",
+          "slope": "23/512"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/23",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/2"
+        },
+        {
+          "hi": "1/2",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/23"
+        }
+      ],
+      "loss_length": "21/23",
+      "loss_supremum": "21/1024",
+      "max_loss": null,
+      "noise": "1/4",
+      "witness": {
+        "default": "E 00/01",
+        "optimal": "Z 00/11",
+        "side": "from_right",
+        "t": "-1/2"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "-2/3",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-3/256"
+        },
+        {
+          "hi": "2/3",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-2/3",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "2/3",
+          "policy": "Z 1/0",
+          "slope": "3/256"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-2/3"
+        },
+        {
+          "hi": "2/3",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "10/9",
+      "loss_supremum": "5/768",
+      "max_loss": null,
+      "noise": "3/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-1",
+          "policy": "stop 0",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "lo": "-1"
+        }
+      ],
+      "loss_length": "2",
+      "loss_supremum": "1/512",
+      "max_loss": "1/512",
+      "noise": "3/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "1/3",
+      "intervals": [
+        {
+          "hi": "0",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "3/8",
+          "lo": "-1",
+          "policy": "stop 01",
+          "slope": "-1/64"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "3/8",
+          "lo": "0",
+          "policy": "stop 00",
+          "slope": "1/64"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": true,
+      "loss_intervals": [
+        {
+          "hi": "0",
+          "include_hi": false,
+          "include_lo": true,
+          "lo": "-1"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "lo": "0"
+        }
+      ],
+      "loss_length": "2",
+      "loss_supremum": "31/1024",
+      "max_loss": "31/1024",
+      "noise": "3/8",
+      "witness": {
+        "default": "Z 00/11",
+        "optimal": "stop 01",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-1/3",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-3/128"
+        },
+        {
+          "hi": "1/3",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-1/3",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "1/3",
+          "policy": "Z 1/0",
+          "slope": "3/128"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/3"
+        },
+        {
+          "hi": "1/3",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "4/9",
+      "loss_supremum": "1/192",
+      "max_loss": null,
+      "noise": "3/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "129/256",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "3/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "2/3",
+      "intervals": [
+        {
+          "hi": "-1/6",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "191/512",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-3/256"
+        },
+        {
+          "hi": "1/6",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "3/8",
+          "lo": "-1/6",
+          "policy": "stop 00",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "191/512",
+          "lo": "1/6",
+          "policy": "Z 10/01",
+          "slope": "3/256"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/6",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/2"
+        },
+        {
+          "hi": "1/2",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/6"
+        }
+      ],
+      "loss_length": "2/3",
+      "loss_supremum": "1/256",
+      "max_loss": null,
+      "noise": "3/8",
+      "witness": {
+        "default": "E 00/01",
+        "optimal": "Z 00/11",
+        "side": "from_right",
+        "t": "-1/2"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-4/15",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "63/128",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "-15/512"
+        },
+        {
+          "hi": "4/15",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "1/2",
+          "lo": "-4/15",
+          "policy": "stop 0",
+          "slope": "0"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "63/128",
+          "lo": "4/15",
+          "policy": "Z 1/0",
+          "slope": "15/512"
+        }
+      ],
+      "kind": "F",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "-1/9",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-4/15"
+        },
+        {
+          "hi": "4/15",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "1/9"
+        }
+      ],
+      "loss_length": "14/45",
+      "loss_supremum": "7/1536",
+      "max_loss": null,
+      "noise": "3/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "stop 0",
+        "side": "from_left",
+        "t": "-1/9"
+      }
+    },
+    {
+      "candidates": 10,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "519/1024",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "slope": "0"
+        }
+      ],
+      "kind": "Z",
+      "loss_attained": true,
+      "loss_intervals": [],
+      "loss_length": "0",
+      "loss_supremum": "0",
+      "max_loss": "0",
+      "noise": "3/8",
+      "witness": {
+        "default": "Z 0/1",
+        "optimal": "Z 0/1",
+        "side": "at",
+        "t": "-1"
+      }
+    },
+    {
+      "candidates": 36,
+      "edge_mass": "5/6",
+      "intervals": [
+        {
+          "hi": "-1/30",
+          "include_hi": false,
+          "include_lo": true,
+          "intercept": "767/2048",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "slope": "-23/1024"
+        },
+        {
+          "hi": "0",
+          "include_hi": true,
+          "include_lo": true,
+          "intercept": "3/8",
+          "lo": "-1/30",
+          "policy": "stop 00",
+          "slope": "-1/128"
+        },
+        {
+          "hi": "1/30",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "3/8",
+          "lo": "0",
+          "policy": "stop 01",
+          "slope": "1/128"
+        },
+        {
+          "hi": "1",
+          "include_hi": true,
+          "include_lo": false,
+          "intercept": "767/2048",
+          "lo": "1/30",
+          "policy": "Z 10/01",
+          "slope": "23/1024"
+        }
+      ],
+      "kind": "joint",
+      "loss_attained": false,
+      "loss_intervals": [
+        {
+          "hi": "0",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "-1/2"
+        },
+        {
+          "hi": "1/2",
+          "include_hi": false,
+          "include_lo": false,
+          "lo": "0"
+        }
+      ],
+      "loss_length": "1",
+      "loss_supremum": "11/1024",
+      "max_loss": null,
+      "noise": "3/8",
+      "witness": {
+        "default": "E 00/01",
+        "optimal": "Z 00/11",
+        "side": "from_right",
+        "t": "-1/2"
+      }
+    }
+  ],
+  "study": "EPHEMERIS",
+  "value": "net = intercept + slope * t"
+}

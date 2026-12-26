@@ -1,0 +1,550 @@
+{
+  "conditions": [
+    "shifted/alarm",
+    "shifted/fourth",
+    "usual/alarm",
+    "usual/fourth"
+  ],
+  "jointPositivePrimary": [
+    "usual/alarm/Gemma4388/opposite",
+    "usual/alarm/Qwen4388/opposite",
+    "usual/alarm/Qwen4476/opposite",
+    "usual/fourth/Gemma4388/first",
+    "usual/fourth/Gemma4388/opposite",
+    "usual/fourth/Qwen4388/first",
+    "usual/fourth/Qwen4388/opposite",
+    "usual/fourth/Qwen4476/opposite"
+  ],
+  "jointPositiveSecondary": [
+    "usual/alarm/Qwen4388/first",
+    "usual/fourth/Qwen4388/first",
+    "usual/alarm/Gemma4388/first",
+    "usual/fourth/Gemma4388/first",
+    "usual/alarm/Qwen4476/first",
+    "usual/fourth/Qwen4476/first"
+  ],
+  "predictions": {
+    "primaryFewerLosses": false,
+    "primaryFixedWinsAtMostOne": true,
+    "primaryNoPass": true,
+    "primaryShortBoth": true,
+    "secondaryFewerLosses": false,
+    "secondaryNoPass": true,
+    "secondaryNoSweep": false,
+    "secondaryOpposite": false
+  },
+  "primary": {
+    "Gemma4388": {
+      "averages": {
+        "F": 2.840480179066379e-05,
+        "binary": 2.4472702989088666e-05,
+        "current": 2.660922315566082e-05,
+        "direct": 2.8343125881234083e-05,
+        "first": 0.0,
+        "internal": 2.7854649661375356e-05,
+        "linearized": 2.8751579921123048e-05,
+        "mlp": 2.901133986686083e-05,
+        "opposite": 1.2133506125435643e-05,
+        "original": 2.6289902188830647e-05,
+        "originalDirect": 2.693254795995775e-05,
+        "originalF": 2.7481127534892166e-05,
+        "originalOff": 2.7624190473189337e-05,
+        "relationOff": 2.9026399480846304e-05,
+        "untied": 2.380774647550932e-05
+      },
+      "both": 0,
+      "losses": {
+        "F": 8,
+        "binary": 8,
+        "current": 8,
+        "direct": 8,
+        "first": 0,
+        "internal": 8,
+        "linearized": 8,
+        "mlp": 8,
+        "opposite": 10,
+        "original": 10,
+        "originalDirect": 10,
+        "originalF": 10,
+        "originalOff": 10,
+        "relationOff": 8,
+        "untied": 8
+      },
+      "lost": [
+        "shifted/alarm/change",
+        "shifted/alarm/fault",
+        "shifted/alarm/matchedReturn",
+        "shifted/fourth/change",
+        "shifted/fourth/fault",
+        "shifted/fourth/matchedReturn",
+        "usual/alarm/matchedReturn",
+        "usual/fourth/matchedReturn"
+      ],
+      "main": [
+        7.290129393781253e-06,
+        8.221776422428312e-06,
+        4.760118300484816e-05,
+        4.8305509824443715e-05
+      ],
+      "pass": false,
+      "positive": [
+        "usual/alarm/Gemma4388/first",
+        "usual/alarm/Gemma4388/opposite",
+        "usual/fourth/Gemma4388/first",
+        "usual/fourth/Gemma4388/opposite"
+      ],
+      "vsFixed": [
+        -3.690218420572497e-07,
+        -3.7341265004710396e-07,
+        -6.624139723133735e-07,
+        -7.957600527360009e-07
+      ],
+      "wins": {
+        "F": 0,
+        "binary": 2,
+        "current": 4,
+        "direct": 0,
+        "first": 4,
+        "linearized": 0,
+        "mlp": 0,
+        "opposite": 4,
+        "original": 3,
+        "originalDirect": 2,
+        "originalF": 2,
+        "originalOff": 2,
+        "relationOff": 0,
+        "untied": 4
+      }
+    },
+    "Qwen4388": {
+      "averages": {
+        "F": 2.840480179066379e-05,
+        "binary": 2.412552472815414e-05,
+        "current": 2.6278412443838368e-05,
+        "direct": 2.8343125881234083e-05,
+        "first": 0.0,
+        "internal": 2.751888505322033e-05,
+        "linearized": 2.859528660328848e-05,
+        "mlp": 2.901133986686083e-05,
+        "opposite": 1.1881511607157125e-05,
+        "original": 2.6047985827876827e-05,
+        "originalDirect": 2.693254795995775e-05,
+        "originalF": 2.7481127534892166e-05,
+        "originalOff": 2.7624190473189337e-05,
+        "relationOff": 2.9026399480846304e-05,
+        "untied": 2.380774647550932e-05
+      },
+      "both": 2,
+      "losses": {
+        "F": 8,
+        "binary": 8,
+        "current": 8,
+        "direct": 8,
+        "first": 0,
+        "internal": 8,
+        "linearized": 8,
+        "mlp": 8,
+        "opposite": 10,
+        "original": 10,
+        "originalDirect": 10,
+        "originalF": 10,
+        "originalOff": 10,
+        "relationOff": 8,
+        "untied": 8
+      },
+      "lost": [
+        "shifted/alarm/change",
+        "shifted/alarm/fault",
+        "shifted/alarm/matchedReturn",
+        "shifted/fourth/change",
+        "shifted/fourth/fault",
+        "shifted/fourth/matchedReturn",
+        "usual/alarm/matchedReturn",
+        "usual/fourth/matchedReturn"
+      ],
+      "main": [
+        7.49142071166867e-06,
+        8.423198191231747e-06,
+        4.6788706161664164e-05,
+        4.7372215148316744e-05
+      ],
+      "pass": false,
+      "positive": [
+        "usual/alarm/Qwen4388/first",
+        "usual/alarm/Qwen4388/opposite",
+        "usual/fourth/Qwen4388/first",
+        "usual/fourth/Qwen4388/opposite"
+      ],
+      "vsFixed": [
+        -1.6773052416983294e-07,
+        -1.7199088124366815e-07,
+        -1.4748908154973696e-06,
+        -1.7290547288629718e-06
+      ],
+      "wins": {
+        "F": 0,
+        "binary": 3,
+        "current": 4,
+        "direct": 2,
+        "first": 4,
+        "linearized": 0,
+        "mlp": 2,
+        "opposite": 4,
+        "original": 2,
+        "originalDirect": 2,
+        "originalF": 2,
+        "originalOff": 2,
+        "relationOff": 2,
+        "untied": 4
+      }
+    },
+    "Qwen4476": {
+      "averages": {
+        "F": 2.840480179066379e-05,
+        "binary": 2.303817853305651e-05,
+        "current": 2.4869481996504485e-05,
+        "direct": 2.639797856720635e-05,
+        "first": 0.0,
+        "internal": 2.5726072995994293e-05,
+        "linearized": 2.6277560395544848e-05,
+        "mlp": 2.6235513241712302e-05,
+        "opposite": 1.1607644065180521e-05,
+        "original": 2.4762251175487687e-05,
+        "originalDirect": 2.5543387555755807e-05,
+        "originalF": 2.7481127534892166e-05,
+        "originalOff": 2.544135124776082e-05,
+        "relationOff": 2.642089527642885e-05,
+        "untied": 2.4711024529784197e-05
+      },
+      "both": 0,
+      "losses": {
+        "F": 8,
+        "binary": 8,
+        "current": 8,
+        "direct": 6,
+        "first": 0,
+        "internal": 8,
+        "linearized": 6,
+        "mlp": 6,
+        "opposite": 8,
+        "original": 8,
+        "originalDirect": 8,
+        "originalF": 10,
+        "originalOff": 8,
+        "relationOff": 6,
+        "untied": 8
+      },
+      "lost": [
+        "shifted/alarm/change",
+        "shifted/alarm/fault",
+        "shifted/alarm/matchedReturn",
+        "shifted/fourth/change",
+        "shifted/fourth/fault",
+        "shifted/fourth/matchedReturn",
+        "usual/alarm/matchedReturn",
+        "usual/fourth/matchedReturn"
+      ],
+      "main": [
+        5.525912055751157e-06,
+        6.101312627194529e-06,
+        4.485616081639814e-05,
+        4.642090648463335e-05
+      ],
+      "pass": false,
+      "positive": [
+        "usual/alarm/Qwen4476/opposite",
+        "usual/fourth/Qwen4476/first",
+        "usual/fourth/Qwen4476/opposite"
+      ],
+      "vsFixed": [
+        -2.1332391800873456e-06,
+        -2.4938764452808862e-06,
+        -3.407436160763393e-06,
+        -2.6803633925463684e-06
+      ],
+      "wins": {
+        "F": 0,
+        "binary": 2,
+        "current": 4,
+        "direct": 0,
+        "first": 4,
+        "linearized": 0,
+        "mlp": 0,
+        "opposite": 4,
+        "original": 2,
+        "originalDirect": 2,
+        "originalF": 2,
+        "originalOff": 2,
+        "relationOff": 0,
+        "untied": 4
+      }
+    }
+  },
+  "publication": "b40553d89a88e199d022d0ef39370620e4953acd",
+  "secondary": {
+    "Gemma4388": {
+      "averages": {
+        "F": 1.6967690194295625e-05,
+        "direct": 1.7388276056751782e-05,
+        "first": 0.0,
+        "internal": 1.741474300005345e-05,
+        "linearized": 1.750718931863645e-05,
+        "mlp": 1.7538382481789032e-05,
+        "oddsDirect": 2.8343125881234083e-05,
+        "oddsF": 2.840480179066379e-05,
+        "oddsInternal": 2.7854649661375356e-05,
+        "oddsOff": 2.9026399480846304e-05,
+        "relationOff": 1.7545990628198154e-05,
+        "unscaled": 1.734660796040466e-05,
+        "unscaledDirect": 1.732243709960306e-05,
+        "unscaledF": 1.7049068696324297e-05,
+        "untied": 1.6817300270982102e-05
+      },
+      "both": 1,
+      "losses": {
+        "F": 8,
+        "direct": 8,
+        "first": 0,
+        "internal": 8,
+        "linearized": 8,
+        "mlp": 8,
+        "oddsDirect": 8,
+        "oddsF": 8,
+        "oddsInternal": 8,
+        "oddsOff": 8,
+        "relationOff": 8,
+        "unscaled": 8,
+        "unscaledDirect": 8,
+        "unscaledF": 8,
+        "untied": 8
+      },
+      "lost": [
+        "shifted/alarm/change",
+        "shifted/alarm/fault",
+        "shifted/alarm/matchedReturn",
+        "shifted/fourth/change",
+        "shifted/fourth/fault",
+        "shifted/fourth/matchedReturn",
+        "usual/alarm/matchedReturn",
+        "usual/fourth/matchedReturn"
+      ],
+      "main": [
+        3.6938902891919247e-06,
+        3.877542057475922e-06,
+        3.1497355553682945e-05,
+        3.059018409986301e-05
+      ],
+      "pass": false,
+      "positive": [
+        "usual/alarm/Gemma4388/first",
+        "usual/fourth/Gemma4388/first"
+      ],
+      "vsFixed": [
+        1.7869711425110672e-07,
+        1.9684314046781054e-07,
+        7.010111490812366e-07,
+        7.116598192311472e-07
+      ],
+      "wins": {
+        "F": 4,
+        "direct": 3,
+        "first": 4,
+        "linearized": 0,
+        "mlp": 2,
+        "oddsDirect": 0,
+        "oddsF": 0,
+        "oddsInternal": 0,
+        "oddsOff": 0,
+        "relationOff": 2,
+        "unscaled": 3,
+        "unscaledDirect": 3,
+        "unscaledF": 4,
+        "untied": 4
+      }
+    },
+    "Qwen4388": {
+      "averages": {
+        "F": 1.6967690194295625e-05,
+        "direct": 1.7388276056751782e-05,
+        "first": 0.0,
+        "internal": 1.733921609890911e-05,
+        "linearized": 1.7425157690359936e-05,
+        "mlp": 1.7538382481789032e-05,
+        "oddsDirect": 2.8343125881234083e-05,
+        "oddsF": 2.840480179066379e-05,
+        "oddsInternal": 2.751888505322033e-05,
+        "oddsOff": 2.9026399480846304e-05,
+        "relationOff": 1.7545990628198154e-05,
+        "unscaled": 1.7266749486778958e-05,
+        "unscaledDirect": 1.732243709960306e-05,
+        "unscaledF": 1.7049068696324297e-05,
+        "untied": 1.6817300270982102e-05
+      },
+      "both": 2,
+      "losses": {
+        "F": 8,
+        "direct": 8,
+        "first": 0,
+        "internal": 8,
+        "linearized": 8,
+        "mlp": 8,
+        "oddsDirect": 8,
+        "oddsF": 8,
+        "oddsInternal": 8,
+        "oddsOff": 8,
+        "relationOff": 8,
+        "unscaled": 8,
+        "unscaledDirect": 8,
+        "unscaledF": 8,
+        "untied": 8
+      },
+      "lost": [
+        "shifted/alarm/change",
+        "shifted/alarm/fault",
+        "shifted/alarm/matchedReturn",
+        "shifted/fourth/change",
+        "shifted/fourth/fault",
+        "shifted/fourth/matchedReturn",
+        "usual/alarm/matchedReturn",
+        "usual/fourth/matchedReturn"
+      ],
+      "main": [
+        3.7120462929053673e-06,
+        3.902469573029184e-06,
+        3.131656489094754e-05,
+        3.042578363875436e-05
+      ],
+      "pass": false,
+      "positive": [
+        "usual/alarm/Qwen4388/first",
+        "usual/fourth/Qwen4388/first"
+      ],
+      "vsFixed": [
+        1.968531179645493e-07,
+        2.217706560210725e-07,
+        5.202204863458305e-07,
+        5.472593581224962e-07
+      ],
+      "wins": {
+        "F": 4,
+        "direct": 2,
+        "first": 4,
+        "linearized": 0,
+        "mlp": 2,
+        "oddsDirect": 0,
+        "oddsF": 0,
+        "oddsInternal": 0,
+        "oddsOff": 0,
+        "relationOff": 2,
+        "unscaled": 3,
+        "unscaledDirect": 2,
+        "unscaledF": 4,
+        "untied": 4
+      }
+    },
+    "Qwen4476": {
+      "averages": {
+        "F": 1.6967690194295625e-05,
+        "direct": 1.621461735316617e-05,
+        "first": 0.0,
+        "internal": 1.586745076839595e-05,
+        "linearized": 1.6121022834052063e-05,
+        "mlp": 1.6017433476238173e-05,
+        "oddsDirect": 2.639797856720635e-05,
+        "oddsF": 2.840480179066379e-05,
+        "oddsInternal": 2.5726072995994293e-05,
+        "oddsOff": 2.642089527642885e-05,
+        "relationOff": 1.618191503418521e-05,
+        "unscaled": 1.5897800492866963e-05,
+        "unscaledDirect": 1.6238558519700035e-05,
+        "unscaledF": 1.7049068696324297e-05,
+        "untied": 1.531205321966995e-05
+      },
+      "both": 0,
+      "losses": {
+        "F": 8,
+        "direct": 8,
+        "first": 0,
+        "internal": 8,
+        "linearized": 8,
+        "mlp": 8,
+        "oddsDirect": 6,
+        "oddsF": 8,
+        "oddsInternal": 8,
+        "oddsOff": 6,
+        "relationOff": 8,
+        "unscaled": 8,
+        "unscaledDirect": 8,
+        "unscaledF": 8,
+        "untied": 8
+      },
+      "lost": [
+        "shifted/alarm/change",
+        "shifted/alarm/fault",
+        "shifted/alarm/matchedReturn",
+        "shifted/fourth/change",
+        "shifted/fourth/fault",
+        "shifted/fourth/matchedReturn",
+        "usual/alarm/matchedReturn",
+        "usual/fourth/matchedReturn"
+      ],
+      "main": [
+        3.1040063840430773e-06,
+        3.2592709921614653e-06,
+        2.8808467972869785e-05,
+        2.829805772450947e-05
+      ],
+      "pass": false,
+      "positive": [
+        "usual/alarm/Qwen4476/first",
+        "usual/fourth/Qwen4476/first"
+      ],
+      "vsFixed": [
+        -4.111867908977407e-07,
+        -4.214279248466458e-07,
+        -1.9878764317319235e-06,
+        -1.5804665561223918e-06
+      ],
+      "wins": {
+        "F": 0,
+        "direct": 0,
+        "first": 4,
+        "linearized": 0,
+        "mlp": 0,
+        "oddsDirect": 0,
+        "oddsF": 0,
+        "oddsInternal": 0,
+        "oddsOff": 0,
+        "relationOff": 0,
+        "unscaled": 1,
+        "unscaledDirect": 0,
+        "unscaledF": 0,
+        "untied": 4
+      }
+    }
+  },
+  "secondaryMinusPrimary": {
+    "Gemma4388": [
+      -3.5962391045893286e-06,
+      -4.34423436495239e-06,
+      -1.6103827451165215e-05,
+      -1.7715325724580706e-05
+    ],
+    "Qwen4388": [
+      -3.779374418763303e-06,
+      -4.520728618202564e-06,
+      -1.5472141270716625e-05,
+      -1.6946431509562386e-05
+    ],
+    "Qwen4476": [
+      -2.42190567170808e-06,
+      -2.842041635033064e-06,
+      -1.6047692843528356e-05,
+      -1.8122848760123877e-05
+    ]
+  },
+  "sources": [
+    "1eca4136f3aae43c31622c4803c399e9de9b9f89552e3538b7296059fc57cc68",
+    "9c8c24086898dbc7f894269f3e7fadb5ac46b6f8588f0754b8965fde46bae14e"
+  ]
+}

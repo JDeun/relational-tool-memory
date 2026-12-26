@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional sundial museum and clock archive."""
+
+ROWS = (
+    (
+        (
+            "Is the bronze sundial in the east courtyard?",
+            "Does the bronze sundial use Roman numerals?",
+            "The bronze sundial stands in the east courtyard. The hours are marked in Roman numerals.",
+            "The bronze sundial stands in the east courtyard. The hours are marked in Arabic numerals only.",
+            "The bronze sundial stands in the west courtyard. The hours are marked in Roman numerals.",
+            "The bronze sundial stands in the west courtyard. The hours are marked in Arabic numerals only.",
+        ),
+        (
+            "청동 해시계는 동쪽 안뜰에 있나요?",
+            "청동 해시계에 로마 숫자가 쓰였나요?",
+            "청동 해시계는 동쪽 안뜰에 있습니다. 시각은 로마 숫자로 표시되어 있습니다.",
+            "청동 해시계는 동쪽 안뜰에 있습니다. 시각은 아라비아 숫자로만 표시되어 있습니다.",
+            "청동 해시계는 서쪽 안뜰에 있습니다. 시각은 로마 숫자로 표시되어 있습니다.",
+            "청동 해시계는 서쪽 안뜰에 있습니다. 시각은 아라비아 숫자로만 표시되어 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I search for pocket watches by maker?",
+            "Can I sort the pocket watches by case diameter?",
+            "The sorting options are case diameter and date of manufacture. The pocket watch catalog supports searches by maker or serial number.",
+            "The only sorting option is date of manufacture. The pocket watch catalog supports searches by maker or serial number.",
+            "The sorting options are case diameter and date of manufacture. The pocket watch catalog accepts only serial numbers as search terms.",
+            "The only sorting option is date of manufacture. The pocket watch catalog accepts only serial numbers as search terms.",
+        ),
+        (
+            "제작자 이름으로 회중시계를 검색할 수 있나요?",
+            "회중시계를 케이스 지름순으로 정렬할 수 있나요?",
+            "케이스 지름순과 제작일순으로 정렬할 수 있습니다. 회중시계 목록에서는 제작자 이름이나 일련번호로 검색할 수 있습니다.",
+            "제작일순으로만 정렬할 수 있습니다. 회중시계 목록에서는 제작자 이름이나 일련번호로 검색할 수 있습니다.",
+            "케이스 지름순과 제작일순으로 정렬할 수 있습니다. 회중시계 목록에서는 일련번호로만 검색할 수 있습니다.",
+            "제작일순으로만 정렬할 수 있습니다. 회중시계 목록에서는 일련번호로만 검색할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the clock restoration archive include photographs taken before repairs?",
+            "Can visitors download the repair notes?",
+            "The archive has photographs of each clock before and after repairs. Visitors can download the repair notes.",
+            "The archive has photographs of each clock before and after repairs. Visitors can read the repair notes on site only and cannot download them.",
+            "The archive has photographs of each clock only after repairs. Visitors can download the repair notes.",
+            "The archive has photographs of each clock only after repairs. Visitors can read the repair notes on site only and cannot download them.",
+        ),
+        (
+            "시계 복원 기록에 수리 전 사진도 있나요?",
+            "관람객이 수리 일지를 내려받을 수 있나요?",
+            "기록에는 각 시계의 수리 전후 사진이 있습니다. 관람객은 수리 일지를 내려받을 수 있습니다.",
+            "기록에는 각 시계의 수리 전후 사진이 있습니다. 수리 일지는 현장에서만 볼 수 있고 내려받을 수 없습니다.",
+            "기록에는 각 시계의 수리 후 사진만 있습니다. 관람객은 수리 일지를 내려받을 수 있습니다.",
+            "기록에는 각 시계의 수리 후 사진만 있습니다. 수리 일지는 현장에서만 볼 수 있고 내려받을 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can twelve visitors join one tour of the sundial garden?",
+            "Is the sundial garden tour available in English?",
+            "Sundial garden tours are offered in Korean and English. Each sundial garden tour takes up to fifteen visitors.",
+            "Sundial garden tours are offered in Korean only. Each sundial garden tour takes up to fifteen visitors.",
+            "Sundial garden tours are offered in Korean and English. Each sundial garden tour takes up to ten visitors.",
+            "Sundial garden tours are offered in Korean only. Each sundial garden tour takes up to ten visitors.",
+        ),
+        (
+            "해시계 정원 투어에 열두 명이 한꺼번에 참여할 수 있나요?",
+            "해시계 정원 투어는 영어로도 진행되나요?",
+            "정원 투어는 한국어와 영어로 진행합니다. 해시계 정원 투어는 한 번에 최대 열다섯 명까지 받습니다.",
+            "정원 투어는 한국어로만 진행합니다. 해시계 정원 투어는 한 번에 최대 열다섯 명까지 받습니다.",
+            "정원 투어는 한국어와 영어로 진행합니다. 해시계 정원 투어는 한 번에 최대 열 명까지 받습니다.",
+            "정원 투어는 한국어로만 진행합니다. 해시계 정원 투어는 한 번에 최대 열 명까지 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I see where the shadow would fall in December?",
+            "Can I try a location south of the equator?",
+            "The virtual sundial simulates every month of the year. The simulator supports both hemispheres.",
+            "The virtual sundial simulates every month of the year. The simulator is restricted to the Northern Hemisphere.",
+            "The virtual sundial simulates June only. The simulator supports both hemispheres.",
+            "The virtual sundial simulates June only. The simulator is restricted to the Northern Hemisphere.",
+        ),
+        (
+            "12월에는 그림자가 어디에 드리울지 볼 수 있나요?",
+            "적도 남쪽에 있는 장소도 선택해 볼 수 있나요?",
+            "가상 해시계는 1월부터 12월까지 모든 달을 재현합니다. 시뮬레이터에서 북반구와 남반구를 모두 선택할 수 있습니다.",
+            "가상 해시계는 1월부터 12월까지 모든 달을 재현합니다. 시뮬레이터에서는 북반구만 선택할 수 있습니다.",
+            "가상 해시계는 6월만 재현합니다. 시뮬레이터에서 북반구와 남반구를 모두 선택할 수 있습니다.",
+            "가상 해시계는 6월만 재현합니다. 시뮬레이터에서는 북반구만 선택할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I hear what the tower clock sounded like before it was fixed?",
+            "Does the diagram tell me which gears the repair team replaced?",
+            "The repair diagram highlights every replacement gear. The tower clock page includes recordings of its chimes before and after restoration.",
+            "The repair diagram makes no distinction between original and replacement gears. The tower clock page includes recordings of its chimes before and after restoration.",
+            "The repair diagram highlights every replacement gear. The tower clock page has recordings only of the restored chimes.",
+            "The repair diagram makes no distinction between original and replacement gears. The tower clock page has recordings only of the restored chimes.",
+        ),
+        (
+            "탑시계를 고치기 전에는 어떤 소리가 났는지 들어 볼 수 있나요?",
+            "도면을 보고 수리팀이 어떤 톱니바퀴를 새것으로 바꿨는지 알 수 있나요?",
+            "수리 도면에는 교체한 톱니바퀴가 모두 강조되어 있습니다. 탑시계 페이지에는 복원 전후의 종소리 녹음이 있습니다.",
+            "수리 도면에서는 기존 톱니바퀴와 교체한 톱니바퀴를 구분하지 않습니다. 탑시계 페이지에는 복원 전후의 종소리 녹음이 있습니다.",
+            "수리 도면에는 교체한 톱니바퀴가 모두 강조되어 있습니다. 탑시계 페이지에는 복원 후의 종소리 녹음만 있습니다.",
+            "수리 도면에서는 기존 톱니바퀴와 교체한 톱니바퀴를 구분하지 않습니다. 탑시계 페이지에는 복원 후의 종소리 녹음만 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I narrow the results to clocks made in the 1880s?",
+            "Can I hide the clocks that are currently in storage?",
+            "The clock search lets users select any ten-year period. A gallery filter restricts results to items on display.",
+            "The clock search lets users select any ten-year period. Results always include stored items as well as those on display.",
+            "The clock search offers only whole centuries as date filters. A gallery filter restricts results to items on display.",
+            "The clock search offers only whole centuries as date filters. Results always include stored items as well as those on display.",
+        ),
+        (
+            "1880년대에 만든 시계만 추려서 볼 수 있나요?",
+            "지금 수장고에 있는 시계는 검색 결과에서 뺄 수 있나요?",
+            "시계 검색에서 원하는 10년 단위의 기간을 선택할 수 있습니다. 전시실 필터를 사용하면 전시 중인 소장품만 나옵니다.",
+            "시계 검색에서 원하는 10년 단위의 기간을 선택할 수 있습니다. 검색 결과에는 전시 중인 소장품과 수장고 소장품이 항상 함께 나옵니다.",
+            "시계 검색의 제작 시기 필터는 세기 단위로만 제공됩니다. 전시실 필터를 사용하면 전시 중인 소장품만 나옵니다.",
+            "시계 검색의 제작 시기 필터는 세기 단위로만 제공됩니다. 검색 결과에는 전시 중인 소장품과 수장고 소장품이 항상 함께 나옵니다.",
+        ),
+    ),
+    (
+        (
+            "If I first view the clock manuscripts today, can I see them tomorrow without a new request?",
+            "Can I bring home digital copies of three pages from each manuscript?",
+            "Readers may take home scans of up to four pages per manuscript. A request for clock manuscripts is valid for two consecutive days starting on the first visit.",
+            "Readers may take home scans of up to two pages per manuscript. A request for clock manuscripts is valid for two consecutive days starting on the first visit.",
+            "Readers may take home scans of up to four pages per manuscript. A request for clock manuscripts expires at the end of the first visit.",
+            "Readers may take home scans of up to two pages per manuscript. A request for clock manuscripts expires at the end of the first visit.",
+        ),
+        (
+            "오늘 처음 열람한 시계 관련 원고를 내일 다시 신청하지 않고 볼 수 있나요?",
+            "원고마다 세 쪽씩 디지털 사본을 받아 갈 수 있나요?",
+            "열람자는 원고 한 편당 최대 네 쪽까지 스캔 파일을 받아 갈 수 있습니다. 시계 관련 원고 열람 신청은 첫 방문일부터 이틀간 유효합니다.",
+            "열람자는 원고 한 편당 최대 두 쪽까지 스캔 파일을 받아 갈 수 있습니다. 시계 관련 원고 열람 신청은 첫 방문일부터 이틀간 유효합니다.",
+            "열람자는 원고 한 편당 최대 네 쪽까지 스캔 파일을 받아 갈 수 있습니다. 시계 관련 원고 열람 신청은 첫 방문이 끝나면 효력이 사라집니다.",
+            "열람자는 원고 한 편당 최대 두 쪽까지 스캔 파일을 받아 갈 수 있습니다. 시계 관련 원고 열람 신청은 첫 방문이 끝나면 효력이 사라집니다.",
+        ),
+    ),
+)

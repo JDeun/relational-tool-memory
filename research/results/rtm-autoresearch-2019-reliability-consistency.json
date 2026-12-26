@@ -1,0 +1,34 @@
+{
+  "development": true,
+  "newTargets": 0,
+  "oracle": true,
+  "panels": [
+    {
+      "checkDirection": 0.0006710601909847459,
+      "checkGrid": 0.0006015851220365604,
+      "correctDirection": 0.00044850262255584605,
+      "fixedDirection": 0.0006589337268937232,
+      "fixedGrid": 0.0005739603714646069,
+      "free": 0.0007367795536445273
+    },
+    {
+      "checkDirection": 0.000807851476507679,
+      "checkGrid": 0.0007398442421685679,
+      "correctDirection": 0.000506342390534821,
+      "fixedDirection": 0.000778094556062457,
+      "fixedGrid": 0.0006841231839353273,
+      "free": 0.0008614788758310284
+    },
+    {
+      "checkDirection": 0.0007091527115661425,
+      "checkGrid": 0.0006119161411110578,
+      "correctDirection": 0.0003599853013839554,
+      "fixedDirection": 0.0006941250304286328,
+      "fixedGrid": 0.0005730875905004513,
+      "free": 0.0007847809684180333
+    }
+  ],
+  "predictionMet": true,
+  "run": 2019,
+  "source": "ef31c02c39e4a99276ef1a7f93d0f385f595ea233b010d76177ea187fde9979f"
+}

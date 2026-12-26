@@ -1,0 +1,828 @@
+{
+  "audit": {
+    "after": 8064,
+    "afterChange": {
+      "first": 50,
+      "pairs": 50
+    },
+    "afterReverse": {
+      "first": 0,
+      "pairs": 0
+    },
+    "afterTies": 42,
+    "before": 2304,
+    "beforeMax": 3.885780586188048e-16,
+    "beforeNeg": 848,
+    "beforePos": 796,
+    "beforeZero": 660,
+    "reverse": {
+      "first": 21,
+      "pairs": 21
+    },
+    "robust": true,
+    "single": {
+      "first": 58,
+      "pairs": 58
+    }
+  },
+  "decisions": "060c8fadec96b770ac23a73b5db7cc24c58185ba7b1df0956a4f5c16eae2647b",
+  "heldTargets": 24576,
+  "model": "gemma-e2b",
+  "newTargets": 0,
+  "pass": false,
+  "results": {
+    "afterAny": {
+      "panels": {
+        "827": {
+          "best": "whenFault",
+          "bounds": [
+            -4.079936879468645e-06,
+            8.600489193887592e-08
+          ],
+          "changes": 7,
+          "gain": -1.383678592613133e-06,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": -3.609444673658729e-08,
+              "min": -1.5221936058262648e-06
+            },
+            "environment": {
+              "flips": 0,
+              "max": -3.410498904244468e-08,
+              "min": -1.7343582942461742e-06
+            },
+            "negative": 3,
+            "positive": 4,
+            "unchanged": 121
+          },
+          "matched": -3.543797750695915e-06,
+          "novel": -3.4442881171253005e-06,
+          "pass": false,
+          "unmatched": 7.764405654696488e-07,
+          "vsBest": -8.421592991069053e-05
+        },
+        "848": {
+          "best": "disagreement",
+          "bounds": [
+            -1.2570824440678158e-05,
+            1.1363176236315563e-05
+          ],
+          "changes": 9,
+          "gain": -8.094761791493511e-07,
+          "influence": {
+            "block": {
+              "flips": 2,
+              "max": 2.444235160297501e-06,
+              "min": -7.112173698879922e-06
+            },
+            "environment": {
+              "flips": 2,
+              "max": 2.3095135372889775e-06,
+              "min": -6.610610810447769e-06
+            },
+            "negative": 6,
+            "positive": 3,
+            "unchanged": 119
+          },
+          "matched": -5.7003013987812656e-06,
+          "novel": 5.269804648819268e-06,
+          "pass": false,
+          "unmatched": 4.0813490404825625e-06,
+          "vsBest": -0.00013225825371350402
+        },
+        "886": {
+          "best": "first",
+          "bounds": [
+            -1.0412544630103184e-05,
+            2.0728617897128382e-06
+          ],
+          "changes": 6,
+          "gain": -3.6217285163104283e-06,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": -8.23429870842102e-07,
+              "min": -5.024224605180631e-06
+            },
+            "environment": {
+              "flips": 0,
+              "max": -7.780439724492302e-07,
+              "min": -4.7472988395407534e-06
+            },
+            "negative": 5,
+            "positive": 1,
+            "unchanged": 122
+          },
+          "matched": -1.1961053292447632e-08,
+          "novel": -3.730766547459066e-06,
+          "pass": false,
+          "unmatched": -7.231495979328409e-06,
+          "vsBest": -8.427634255871917e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 1.757651100576464e-05,
+        "inspectionFault": -2.6035059096863627e-05,
+        "returnedInspection": -1.5677614720025081e-06,
+        "returnedRule": 8.647991953010862e-07,
+        "stableOrBefore": -2.215160064779403e-06
+      }
+    },
+    "afterChange": {
+      "panels": {
+        "827": {
+          "best": "whenFault",
+          "bounds": [
+            -4.079936879468645e-06,
+            8.600489193887592e-08
+          ],
+          "changes": 7,
+          "gain": -1.383678592613133e-06,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": -3.609444673658729e-08,
+              "min": -1.5221936058262648e-06
+            },
+            "environment": {
+              "flips": 0,
+              "max": -3.410498904244468e-08,
+              "min": -1.7343582942461742e-06
+            },
+            "negative": 3,
+            "positive": 4,
+            "unchanged": 121
+          },
+          "matched": -3.543797750695915e-06,
+          "novel": -3.4442881171253005e-06,
+          "pass": false,
+          "unmatched": 7.764405654696488e-07,
+          "vsBest": -8.421592991069053e-05
+        },
+        "848": {
+          "best": "disagreement",
+          "bounds": [
+            -1.2328382847232875e-05,
+            1.156859115377054e-05
+          ],
+          "changes": 8,
+          "gain": -6.117347614565086e-07,
+          "influence": {
+            "block": {
+              "flips": 2,
+              "max": 2.655159339169866e-06,
+              "min": -6.9012495200075565e-06
+            },
+            "environment": {
+              "flips": 2,
+              "max": 2.5088119740187716e-06,
+              "min": -6.411312373717975e-06
+            },
+            "negative": 5,
+            "positive": 3,
+            "unchanged": 120
+          },
+          "matched": -5.304818563395581e-06,
+          "novel": 5.665287484204953e-06,
+          "pass": false,
+          "unmatched": 4.0813490404825625e-06,
+          "vsBest": -0.00013206051229581117
+        },
+        "886": {
+          "best": "first",
+          "bounds": [
+            -1.0412544630103184e-05,
+            2.0728617897128382e-06
+          ],
+          "changes": 6,
+          "gain": -3.6217285163104283e-06,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": -8.23429870842102e-07,
+              "min": -5.024224605180631e-06
+            },
+            "environment": {
+              "flips": 0,
+              "max": -7.780439724492302e-07,
+              "min": -4.7472988395407534e-06
+            },
+            "negative": 5,
+            "positive": 1,
+            "unchanged": 122
+          },
+          "matched": -1.1961053292447632e-08,
+          "novel": -3.730766547459066e-06,
+          "pass": false,
+          "unmatched": -7.231495979328409e-06,
+          "vsBest": -8.427634255871917e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 1.757651100576464e-05,
+        "inspectionFault": 0.0,
+        "returnedInspection": -1.2151744566920584e-05,
+        "returnedRule": 8.647991953010862e-07,
+        "stableOrBefore": -2.215160064779403e-06
+      }
+    },
+    "afterFault": {
+      "panels": {
+        "827": {
+          "best": "whenFault",
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "changes": 0,
+          "gain": 0.0,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 0.0,
+              "min": 0.0
+            },
+            "environment": {
+              "flips": 0,
+              "max": 0.0,
+              "min": 0.0
+            },
+            "negative": 0,
+            "positive": 0,
+            "unchanged": 128
+          },
+          "matched": 0.0,
+          "novel": 0.0,
+          "pass": false,
+          "unmatched": 0.0,
+          "vsBest": -8.28322513180774e-05
+        },
+        "848": {
+          "best": "disagreement",
+          "bounds": [
+            -5.932242530785275e-07,
+            0.0
+          ],
+          "changes": 1,
+          "gain": -1.9774141769284249e-07,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 0.0,
+              "min": -2.1092417887236532e-07
+            },
+            "environment": {
+              "flips": 0,
+              "max": 0.0,
+              "min": -1.99298436729794e-07
+            },
+            "negative": 1,
+            "positive": 0,
+            "unchanged": 127
+          },
+          "matched": -3.9548283538568497e-07,
+          "novel": -3.9548283538568497e-07,
+          "pass": false,
+          "unmatched": 0.0,
+          "vsBest": -0.0001316465189520475
+        },
+        "886": {
+          "best": "first",
+          "bounds": [
+            0.0,
+            0.0
+          ],
+          "changes": 0,
+          "gain": 0.0,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 0.0,
+              "min": 0.0
+            },
+            "environment": {
+              "flips": 0,
+              "max": 0.0,
+              "min": 0.0
+            },
+            "negative": 0,
+            "positive": 0,
+            "unchanged": 128
+          },
+          "matched": 0.0,
+          "novel": 0.0,
+          "pass": false,
+          "unmatched": 0.0,
+          "vsBest": -8.065461404240873e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 0.0,
+        "inspectionFault": -2.6035059096863627e-05,
+        "returnedInspection": 1.0583983094918076e-05,
+        "returnedRule": 0.0,
+        "stableOrBefore": 0.0
+      }
+    },
+    "beforeOnly": {
+      "panels": {
+        "827": {
+          "best": "whenFault",
+          "bounds": [
+            -1.1463284165932725e-05,
+            4.399221243259202e-05
+          ],
+          "changes": 19,
+          "gain": 1.5689285746967214e-05,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 2.504286120636904e-05,
+              "min": 2.4755146908757838e-06
+            },
+            "environment": {
+              "flips": 0,
+              "max": 2.373559422306824e-05,
+              "min": 2.3755116345212425e-06
+            },
+            "negative": 5,
+            "positive": 14,
+            "unchanged": 109
+          },
+          "matched": -6.158624490665873e-06,
+          "novel": 1.0520331347864781e-05,
+          "pass": false,
+          "unmatched": 3.753719598460029e-05,
+          "vsBest": -6.714296557111017e-05
+        },
+        "848": {
+          "best": "disagreement",
+          "bounds": [
+            -1.4312324970792686e-05,
+            0.00020386293419888656
+          ],
+          "changes": 13,
+          "gain": 6.394291314702492e-05,
+          "influence": {
+            "block": {
+              "flips": 1,
+              "max": 7.50044588185036e-05,
+              "min": -5.935560696019515e-06
+            },
+            "environment": {
+              "flips": 1,
+              "max": 7.087035478913724e-05,
+              "min": -5.559808480265007e-06
+            },
+            "negative": 6,
+            "positive": 7,
+            "unchanged": 115
+          },
+          "matched": -2.270565912280102e-06,
+          "novel": 0.00012618984979249182,
+          "pass": false,
+          "unmatched": 0.0001301563922063299,
+          "vsBest": -6.750586438732974e-05
+        },
+        "886": {
+          "best": "first",
+          "bounds": [
+            -1.8581472438822398e-05,
+            4.7804418429349734e-05
+          ],
+          "changes": 18,
+          "gain": 8.725576882584303e-06,
+          "influence": {
+            "block": {
+              "flips": 1,
+              "max": 1.5226705423942648e-05,
+              "min": -1.1143404486919363e-05
+            },
+            "environment": {
+              "flips": 1,
+              "max": 1.4904426972138182e-05,
+              "min": -7.239541085581278e-06
+            },
+            "negative": 8,
+            "positive": 10,
+            "unchanged": 110
+          },
+          "matched": -2.2366180513735506e-05,
+          "novel": -1.3650191310541276e-05,
+          "pass": false,
+          "unmatched": 3.981733427890411e-05,
+          "vsBest": -7.192903715982443e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 0.0001553011516832053,
+        "inspectionFault": -4.112683571947082e-05,
+        "returnedInspection": -2.60142266214456e-06,
+        "returnedRule": -4.186833557372643e-05,
+        "stableOrBefore": 4.348097230463087e-05
+      }
+    },
+    "directAfter": {
+      "panels": {
+        "827": {
+          "best": "whenFault",
+          "bounds": [
+            0.0,
+            1.7417491787233318e-05
+          ],
+          "changes": 1,
+          "gain": 5.80583059574444e-06,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 6.192885968794069e-06,
+              "min": 0.0
+            },
+            "environment": {
+              "flips": 0,
+              "max": 5.8515457972857345e-06,
+              "min": 0.0
+            },
+            "negative": 0,
+            "positive": 1,
+            "unchanged": 127
+          },
+          "matched": 1.161166119148888e-05,
+          "novel": 0.0,
+          "pass": false,
+          "unmatched": 0.0,
+          "vsBest": -7.702642072233297e-05
+        },
+        "848": {
+          "best": "disagreement",
+          "bounds": [
+            -4.838877637391194e-06,
+            0.0
+          ],
+          "changes": 1,
+          "gain": -1.6129592124637314e-06,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 0.0,
+              "min": -1.72048982662798e-06
+            },
+            "environment": {
+              "flips": 0,
+              "max": 0.0,
+              "min": -1.6256596787036034e-06
+            },
+            "negative": 1,
+            "positive": 0,
+            "unchanged": 127
+          },
+          "matched": -3.2259184249274628e-06,
+          "novel": -3.2259184249274628e-06,
+          "pass": false,
+          "unmatched": 0.0,
+          "vsBest": -0.00013306173674681838
+        },
+        "886": {
+          "best": "first",
+          "bounds": [
+            0.0,
+            4.0708708374745774e-05
+          ],
+          "changes": 1,
+          "gain": 1.356956945824859e-05,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 1.4474207422131829e-05,
+              "min": 0.0
+            },
+            "environment": {
+              "flips": 0,
+              "max": 1.3676416461856846e-05,
+              "min": 0.0
+            },
+            "negative": 0,
+            "positive": 1,
+            "unchanged": 127
+          },
+          "matched": 0.0,
+          "novel": 0.0,
+          "pass": false,
+          "unmatched": 2.713913891649718e-05,
+          "vsBest": -6.708504458416016e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 7.852443154060277e-05,
+        "inspectionFault": 0.0,
+        "returnedInspection": 0.0,
+        "returnedRule": 1.7278290314929166e-06,
+        "stableOrBefore": 2.14567730958493e-06
+      }
+    },
+    "reverse": {
+      "panels": {
+        "827": {
+          "best": "whenFault",
+          "bounds": [
+            -1.1916706309089079e-05,
+            4.45058810452563e-05
+          ],
+          "changes": 24,
+          "gain": 1.5160782708835468e-05,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 2.4516959213542028e-05,
+              "min": 1.8313697448178727e-06
+            },
+            "environment": {
+              "flips": 0,
+              "max": 2.3202929743691367e-05,
+              "min": 1.7668707406082587e-06
+            },
+            "negative": 8,
+            "positive": 16,
+            "unchanged": 104
+          },
+          "matched": -8.444321942866857e-06,
+          "novel": 9.897007381857297e-06,
+          "pass": false,
+          "unmatched": 3.876588736053779e-05,
+          "vsBest": -6.767146860924192e-05
+        },
+        "848": {
+          "best": "disagreement",
+          "bounds": [
+            -1.4887486748040304e-05,
+            0.00021283842363951726
+          ],
+          "changes": 17,
+          "gain": 7.660290625814872e-05,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 8.850845147036898e-05,
+              "min": 1.087610837390269e-05
+            },
+            "environment": {
+              "flips": 0,
+              "max": 8.363003288538804e-05,
+              "min": 7.1998696159857955e-06
+            },
+            "negative": 6,
+            "positive": 11,
+            "unchanged": 111
+          },
+          "matched": -6.849244822720665e-06,
+          "novel": 0.00015877657953945702,
+          "pass": false,
+          "unmatched": 0.00016005505733901812,
+          "vsBest": -5.4845871276205935e-05
+        },
+        "886": {
+          "best": "first",
+          "bounds": [
+            -2.4776797211351263e-05,
+            4.246972987770813e-05
+          ],
+          "changes": 23,
+          "gain": 3.238718040756311e-06,
+          "influence": {
+            "block": {
+              "flips": 1,
+              "max": 9.374055992659453e-06,
+              "min": -1.699605391820256e-05
+            },
+            "environment": {
+              "flips": 2,
+              "max": 9.374364517382404e-06,
+              "min": -1.2769603540337054e-05
+            },
+            "negative": 13,
+            "positive": 10,
+            "unchanged": 105
+          },
+          "matched": -2.2259042691932863e-05,
+          "novel": -2.080714183434893e-05,
+          "pass": false,
+          "unmatched": 2.873647877344548e-05,
+          "vsBest": -7.741589600165251e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 0.0002145068681566741,
+        "inspectionFault": -4.112683571947082e-05,
+        "returnedInspection": -1.4323019152156633e-05,
+        "returnedRule": -2.0129270599931256e-05,
+        "stableOrBefore": 4.017223616233246e-05
+      }
+    },
+    "single": {
+      "panels": {
+        "827": {
+          "best": "whenFault",
+          "bounds": [
+            -1.112292766217556e-05,
+            0.00031214487967715337
+          ],
+          "changes": 20,
+          "gain": 0.00010343195087109868,
+          "influence": {
+            "block": {
+              "flips": 1,
+              "max": 0.00011474312613614302,
+              "min": -3.599179759697542e-07
+            },
+            "environment": {
+              "flips": 1,
+              "max": 0.000106961686724995,
+              "min": -4.184935446851958e-07
+            },
+            "negative": 8,
+            "positive": 12,
+            "unchanged": 108
+          },
+          "matched": 1.1435103445050284e-05,
+          "novel": 0.00019845336561670528,
+          "pass": false,
+          "unmatched": 0.000195428798297147,
+          "vsBest": 2.0599699553021248e-05
+        },
+        "848": {
+          "best": "disagreement",
+          "bounds": [
+            -9.055679221866462e-05,
+            0.0001711574763497724
+          ],
+          "changes": 16,
+          "gain": 2.6931446825511057e-05,
+          "influence": {
+            "block": {
+              "flips": 1,
+              "max": 6.535303788847192e-05,
+              "min": -4.2055351633171734e-05
+            },
+            "environment": {
+              "flips": 1,
+              "max": 6.175090194186323e-05,
+              "min": -4.2862703670452165e-05
+            },
+            "negative": 7,
+            "positive": 9,
+            "unchanged": 112
+          },
+          "matched": -9.447036248229533e-05,
+          "novel": 5.5652093344019426e-05,
+          "pass": false,
+          "unmatched": 0.00014833325613331744,
+          "vsBest": -0.00010451733070884359
+        },
+        "886": {
+          "best": "first",
+          "bounds": [
+            -8.691566658480942e-06,
+            0.0001464413532981723
+          ],
+          "changes": 15,
+          "gain": 4.597276572873205e-05,
+          "influence": {
+            "block": {
+              "flips": 1,
+              "max": 5.207736399053654e-05,
+              "min": -3.87213093160829e-06
+            },
+            "environment": {
+              "flips": 1,
+              "max": 4.920695810129436e-05,
+              "min": -3.658706392070825e-06
+            },
+            "negative": 8,
+            "positive": 7,
+            "unchanged": 113
+          },
+          "matched": 9.732586690266166e-05,
+          "novel": 9.684092701926552e-05,
+          "pass": false,
+          "unmatched": -5.380335445197552e-06,
+          "vsBest": -3.4681848313676685e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 1.8337943638124533e-05,
+        "inspectionFault": 0.0009014048531468166,
+        "returnedInspection": 3.488498718453145e-05,
+        "returnedRule": 2.458989817997958e-06,
+        "stableOrBefore": 8.77824595745219e-06
+      }
+    },
+    "strict": {
+      "panels": {
+        "827": {
+          "best": "whenFault",
+          "bounds": [
+            -1.1306760826536838e-05,
+            4.4313945695614274e-05
+          ],
+          "changes": 24,
+          "gain": 1.5874986256331985e-05,
+          "influence": {
+            "block": {
+              "flips": 0,
+              "max": 2.5240941749691467e-05,
+              "min": 2.593186862147493e-06
+            },
+            "environment": {
+              "flips": 0,
+              "max": 2.392275694116817e-05,
+              "min": 2.4866979380850618e-06
+            },
+            "negative": 7,
+            "positive": 17,
+            "unchanged": 104
+          },
+          "matched": -7.08149499292446e-06,
+          "novel": 1.0064035737100196e-05,
+          "pass": false,
+          "unmatched": 3.883146750558843e-05,
+          "vsBest": -6.695726506174541e-05
+        },
+        "848": {
+          "best": "disagreement",
+          "bounds": [
+            -1.6832340857981893e-05,
+            0.00019695719906882272
+          ],
+          "changes": 19,
+          "gain": 6.179930497595644e-05,
+          "influence": {
+            "block": {
+              "flips": 1,
+              "max": 7.271794343603058e-05,
+              "min": -4.914399660435725e-06
+            },
+            "environment": {
+              "flips": 1,
+              "max": 6.87098678135722e-05,
+              "min": -7.720295455830043e-06
+            },
+            "negative": 10,
+            "positive": 9,
+            "unchanged": 109
+          },
+          "matched": -1.0662831463079321e-05,
+          "novel": 0.00012930073242024625,
+          "pass": false,
+          "unmatched": 0.00013426144141499223,
+          "vsBest": -6.964947255839818e-05
+        },
+        "886": {
+          "best": "first",
+          "bounds": [
+            -2.4075204377721218e-05,
+            4.315138377699675e-05
+          ],
+          "changes": 23,
+          "gain": 3.922095411020607e-06,
+          "influence": {
+            "block": {
+              "flips": 1,
+              "max": 1.01029918542747e-05,
+              "min": -1.626711805658731e-05
+            },
+            "environment": {
+              "flips": 1,
+              "max": 1.0063122811822012e-05,
+              "min": -1.2080845245897447e-05
+            },
+            "negative": 13,
+            "positive": 10,
+            "unchanged": 105
+          },
+          "matched": -2.2239793861571835e-05,
+          "novel": -1.941957425463705e-05,
+          "pass": false,
+          "unmatched": 3.0083984683613046e-05,
+          "vsBest": -7.673251863138814e-05
+        }
+      },
+      "pass": false,
+      "phases": {
+        "changedRule": 0.00017287766268896993,
+        "inspectionFault": -4.112683571947082e-05,
+        "returnedInspection": -1.454935987020392e-05,
+        "returnedRule": -4.100353637842534e-05,
+        "stableOrBefore": 4.064167369194277e-05
+      }
+    }
+  },
+  "run": 1001
+}

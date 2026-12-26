@@ -1,0 +1,105 @@
+{
+  "exhaustiveChecks": 128,
+  "forecasts": "3b11246934fd072332aa80059f805b32eb3c5b1a85160de75e5aef8c4bbb59c2",
+  "heldTargets": 12288,
+  "mixed": {
+    "allBelow": true,
+    "best": "unconditional",
+    "bestLoss": 0.17113915416693487,
+    "bounds": {
+      "end": {
+        "brier": 0.1710922875722846,
+        "gainUpper": 4.686659465028033e-05,
+        "gap": 3.5236570605778894e-19,
+        "levels": 2,
+        "ruledOut": true
+      },
+      "joint": {
+        "brier": 0.1711083390422194,
+        "gainUpper": 3.0815124715477754e-05,
+        "gap": 2.168404344971009e-19,
+        "levels": 2,
+        "ruledOut": true
+      },
+      "rapid": {
+        "brier": 0.17111001819286165,
+        "gainUpper": 2.9135974073224598e-05,
+        "gap": 1.6263032587282567e-19,
+        "levels": 2,
+        "ruledOut": true
+      },
+      "returned": {
+        "brier": 0.17110152019398545,
+        "gainUpper": 3.763397294942472e-05,
+        "gap": 1.0842021724855044e-19,
+        "levels": 2,
+        "ruledOut": true
+      },
+      "short": {
+        "brier": 0.17112512045437506,
+        "gainUpper": 1.4033712559813338e-05,
+        "gap": 0.0,
+        "levels": 2,
+        "ruledOut": true
+      }
+    },
+    "unrestricted": {
+      "brier": 0.17048656397068246,
+      "gainUpper": 0.0006525901962524117,
+      "gap": 0.0,
+      "levels": 2,
+      "ruledOut": false
+    }
+  },
+  "newTargets": 0,
+  "pairs": {
+    "allBelow": true,
+    "best": "evidence",
+    "bestLoss": 0.1827793533397979,
+    "bounds": {
+      "end": {
+        "brier": 0.18281340769864957,
+        "gainUpper": -3.4054358851676154e-05,
+        "gap": 2.710505431213761e-20,
+        "levels": 4,
+        "ruledOut": true
+      },
+      "joint": {
+        "brier": 0.18275901883706847,
+        "gainUpper": 2.0334502729424413e-05,
+        "gap": 2.710505431213761e-20,
+        "levels": 3,
+        "ruledOut": true
+      },
+      "rapid": {
+        "brier": 0.1827618237894701,
+        "gainUpper": 1.7529550327799486e-05,
+        "gap": 2.710505431213761e-20,
+        "levels": 2,
+        "ruledOut": true
+      },
+      "returned": {
+        "brier": 0.1827902790933309,
+        "gainUpper": -1.0925753533008717e-05,
+        "gap": 1.3552527156068805e-20,
+        "levels": 3,
+        "ruledOut": true
+      },
+      "short": {
+        "brier": 0.18274611786069056,
+        "gainUpper": 3.323547910732977e-05,
+        "gap": 5.421010862427522e-20,
+        "levels": 3,
+        "ruledOut": true
+      }
+    },
+    "unrestricted": {
+      "brier": 0.18165872975735614,
+      "gainUpper": 0.0011206235824417488,
+      "gap": 0.0,
+      "levels": 2,
+      "ruledOut": false
+    }
+  },
+  "run": 1031
+}

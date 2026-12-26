@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional typewriter shop and accordion studio."""
+
+TEST = (
+    (
+        (
+            "Is the typewriter manual?",
+            "Are the keys round?",
+            "The typewriter is manual. The keys are round.",
+            "The typewriter is manual. The keys are square.",
+            "The typewriter is electric. The keys are round.",
+            "The typewriter is electric. The keys are square.",
+        ),
+        (
+            "타자기는 수동식인가요?",
+            "자판의 키는 둥근가요?",
+            "타자기는 수동식입니다. 자판의 키는 둥급니다.",
+            "타자기는 수동식입니다. 자판의 키는 네모납니다.",
+            "타자기는 전동식입니다. 자판의 키는 둥급니다.",
+            "타자기는 전동식입니다. 자판의 키는 네모납니다.",
+        ),
+    ),
+    (
+        (
+            "Is the ink ribbon black?",
+            "Is the spool metal?",
+            "The spool is metal. The ink ribbon is black.",
+            "The spool is plastic. The ink ribbon is black.",
+            "The spool is metal. The ink ribbon is red.",
+            "The spool is plastic. The ink ribbon is red.",
+        ),
+        (
+            "잉크 리본은 검은색인가요?",
+            "리본 감개는 금속인가요?",
+            "리본 감개는 금속입니다. 잉크 리본은 검은색입니다.",
+            "리본 감개는 플라스틱입니다. 잉크 리본은 검은색입니다.",
+            "리본 감개는 금속입니다. 잉크 리본은 빨간색입니다.",
+            "리본 감개는 플라스틱입니다. 잉크 리본은 빨간색입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the typewriter weigh six kilograms?",
+            "Is its case leather?",
+            "The typewriter weighs six kilograms. Its case is leather.",
+            "The typewriter weighs six kilograms. Its case is canvas.",
+            "The typewriter weighs nine kilograms. Its case is leather.",
+            "The typewriter weighs nine kilograms. Its case is canvas.",
+        ),
+        (
+            "타자기 무게는 6kg인가요?",
+            "타자기 가방은 가죽인가요?",
+            "타자기 무게는 6kg입니다. 타자기 가방은 가죽입니다.",
+            "타자기 무게는 6kg입니다. 타자기 가방은 캔버스 천입니다.",
+            "타자기 무게는 9kg입니다. 타자기 가방은 가죽입니다.",
+            "타자기 무게는 9kg입니다. 타자기 가방은 캔버스 천입니다.",
+        ),
+    ),
+    (
+        (
+            "Does typewriter repair take two days?",
+            "Is pickup on Tuesday?",
+            "Pickup is on Tuesday. Typewriter repair takes two days.",
+            "Pickup is on Thursday. Typewriter repair takes two days.",
+            "Pickup is on Tuesday. Typewriter repair takes four days.",
+            "Pickup is on Thursday. Typewriter repair takes four days.",
+        ),
+        (
+            "타자기 수리는 이틀 걸리나요?",
+            "수령일은 화요일인가요?",
+            "수령일은 화요일입니다. 타자기 수리는 이틀 걸립니다.",
+            "수령일은 목요일입니다. 타자기 수리는 이틀 걸립니다.",
+            "수령일은 화요일입니다. 타자기 수리는 나흘 걸립니다.",
+            "수령일은 목요일입니다. 타자기 수리는 나흘 걸립니다.",
+        ),
+    ),
+    (
+        (
+            "Is the accordion yellow?",
+            "Are the bellows striped?",
+            "The accordion is yellow. The bellows are striped.",
+            "The accordion is yellow. The bellows are plain.",
+            "The accordion is brown. The bellows are striped.",
+            "The accordion is brown. The bellows are plain.",
+        ),
+        (
+            "아코디언은 노란색인가요?",
+            "주름통은 줄무늬인가요?",
+            "아코디언은 노란색입니다. 주름통은 줄무늬입니다.",
+            "아코디언은 노란색입니다. 주름통은 무늬가 없습니다.",
+            "아코디언은 갈색입니다. 주름통은 줄무늬입니다.",
+            "아코디언은 갈색입니다. 주름통은 무늬가 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the accordion have 48 bass buttons?",
+            "Are the buttons white?",
+            "The buttons are white. The accordion has 48 bass buttons.",
+            "The buttons are blue. The accordion has 48 bass buttons.",
+            "The buttons are white. The accordion has 72 bass buttons.",
+            "The buttons are blue. The accordion has 72 bass buttons.",
+        ),
+        (
+            "아코디언 베이스 버튼은 48개인가요?",
+            "버튼은 흰색인가요?",
+            "버튼은 흰색입니다. 아코디언 베이스 버튼은 48개입니다.",
+            "버튼은 파란색입니다. 아코디언 베이스 버튼은 48개입니다.",
+            "버튼은 흰색입니다. 아코디언 베이스 버튼은 72개입니다.",
+            "버튼은 파란색입니다. 아코디언 베이스 버튼은 72개입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the accordion lesson one-on-one?",
+            "Does the lesson last 40 minutes?",
+            "The accordion lesson is one-on-one. The lesson lasts 40 minutes.",
+            "The accordion lesson is one-on-one. The lesson lasts 60 minutes.",
+            "The accordion lesson is a group class. The lesson lasts 40 minutes.",
+            "The accordion lesson is a group class. The lesson lasts 60 minutes.",
+        ),
+        (
+            "아코디언 수업은 일대일인가요?",
+            "수업 시간은 40분인가요?",
+            "아코디언 수업은 일대일입니다. 수업 시간은 40분입니다.",
+            "아코디언 수업은 일대일입니다. 수업 시간은 60분입니다.",
+            "아코디언 수업은 단체 수업입니다. 수업 시간은 40분입니다.",
+            "아코디언 수업은 단체 수업입니다. 수업 시간은 60분입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the accordion recital upstairs?",
+            "Does a duet open the recital?",
+            "A duet opens the recital. The accordion recital is upstairs.",
+            "A solo opens the recital. The accordion recital is upstairs.",
+            "A duet opens the recital. The accordion recital is in the basement.",
+            "A solo opens the recital. The accordion recital is in the basement.",
+        ),
+        (
+            "아코디언 발표회는 위층에서 하나요?",
+            "첫 곡은 이중주인가요?",
+            "첫 곡은 이중주입니다. 아코디언 발표회는 위층에서 합니다.",
+            "첫 곡은 독주입니다. 아코디언 발표회는 위층에서 합니다.",
+            "첫 곡은 이중주입니다. 아코디언 발표회는 지하에서 합니다.",
+            "첫 곡은 독주입니다. 아코디언 발표회는 지하에서 합니다.",
+        ),
+    ),
+)

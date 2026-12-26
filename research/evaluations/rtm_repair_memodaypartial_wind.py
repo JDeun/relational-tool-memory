@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional wind farm and visitor center."""
+
+ROWS = (
+    (
+        (
+            "Can six people book a private wind farm tour together?",
+            "Does the private tour include a visit to the model room?",
+            "Private wind farm tours accept groups of up to eight people. The private tour includes a visit to the model room.",
+            "Private wind farm tours accept groups of up to eight people. The private tour skips the model room.",
+            "Private wind farm tours accept groups of up to four people. The private tour includes a visit to the model room.",
+            "Private wind farm tours accept groups of up to four people. The private tour skips the model room.",
+        ),
+        (
+            "여섯 명이 함께 풍력 발전 단지 단독 투어를 예약할 수 있나요?",
+            "단독 투어에 모형 전시실 방문이 포함되나요?",
+            "풍력 발전 단지 단독 투어는 한 팀당 여덟 명까지 받습니다. 단독 투어에는 모형 전시실 방문이 포함됩니다.",
+            "풍력 발전 단지 단독 투어는 한 팀당 여덟 명까지 받습니다. 단독 투어에서는 모형 전시실을 들르지 않습니다.",
+            "풍력 발전 단지 단독 투어는 한 팀당 네 명까지 받습니다. 단독 투어에는 모형 전시실 방문이 포함됩니다.",
+            "풍력 발전 단지 단독 투어는 한 팀당 네 명까지 받습니다. 단독 투어에서는 모형 전시실을 들르지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the visitor center offer an audio guide in Korean?",
+            "Is the audio guide free?",
+            "The audio guide is free for all visitors. The visitor center offers audio guides in Korean and English.",
+            "Every visitor pays a rental fee to use the audio guide. The visitor center offers audio guides in Korean and English.",
+            "The audio guide is free for all visitors. The visitor center offers audio guides in English only.",
+            "Every visitor pays a rental fee to use the audio guide. The visitor center offers audio guides in English only.",
+        ),
+        (
+            "방문자 센터에 한국어 음성 안내기가 있나요?",
+            "음성 안내기 이용은 무료인가요?",
+            "음성 안내기는 누구나 무료로 이용할 수 있습니다. 방문자 센터에는 한국어와 영어 음성 안내기가 있습니다.",
+            "음성 안내기를 이용하는 사람은 모두 대여료를 내야 합니다. 방문자 센터에는 한국어와 영어 음성 안내기가 있습니다.",
+            "음성 안내기는 누구나 무료로 이용할 수 있습니다. 방문자 센터에는 영어 음성 안내기만 있습니다.",
+            "음성 안내기를 이용하는 사람은 모두 대여료를 내야 합니다. 방문자 센터에는 영어 음성 안내기만 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the turbine exhibit feature a full-size blade?",
+            "May I touch the blade on display?",
+            "The turbine exhibit features a full-size blade. Visitors may touch the blade on display.",
+            "The turbine exhibit features a full-size blade. Visitors must refrain from touching the blade on display.",
+            "The turbine exhibit features only a miniature blade. Visitors may touch the blade on display.",
+            "The turbine exhibit features only a miniature blade. Visitors must refrain from touching the blade on display.",
+        ),
+        (
+            "풍력 발전기 전시관에 실물 크기의 날개가 있나요?",
+            "전시된 날개를 만져 봐도 되나요?",
+            "풍력 발전기 전시관에는 실물 크기의 날개가 있습니다. 관람객은 전시된 날개를 만져 볼 수 있습니다.",
+            "풍력 발전기 전시관에는 실물 크기의 날개가 있습니다. 관람객은 전시된 날개를 만져서는 안 됩니다.",
+            "풍력 발전기 전시관에는 축소한 날개 모형만 있습니다. 관람객은 전시된 날개를 만져 볼 수 있습니다.",
+            "풍력 발전기 전시관에는 축소한 날개 모형만 있습니다. 관람객은 전시된 날개를 만져서는 안 됩니다.",
+        ),
+    ),
+    (
+        (
+            "Is the wind farm film shown at noon?",
+            "Does the film have English subtitles?",
+            "The film has English subtitles. The wind farm film is shown at noon and at 3 PM.",
+            "The film has no subtitles in any language. The wind farm film is shown at noon and at 3 PM.",
+            "The film has English subtitles. The wind farm film is shown at 3 PM only.",
+            "The film has no subtitles in any language. The wind farm film is shown at 3 PM only.",
+        ),
+        (
+            "풍력 발전 단지 소개 영상을 정오에 상영하나요?",
+            "소개 영상에 영어 자막이 있나요?",
+            "소개 영상에는 영어 자막이 있습니다. 풍력 발전 단지 소개 영상은 정오와 오후 3시에 상영합니다.",
+            "소개 영상에는 어떤 언어로도 자막이 제공되지 않습니다. 풍력 발전 단지 소개 영상은 정오와 오후 3시에 상영합니다.",
+            "소개 영상에는 영어 자막이 있습니다. 풍력 발전 단지 소개 영상은 오후 3시에만 상영합니다.",
+            "소개 영상에는 어떤 언어로도 자막이 제공되지 않습니다. 풍력 발전 단지 소개 영상은 오후 3시에만 상영합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I see the turbines from above without climbing any stairs?",
+            "Can I borrow something there to see the distant blades up close?",
+            "A lift goes directly from the lobby to the hilltop viewing deck above the turbines. The viewing deck lends binoculars to visitors.",
+            "A lift goes directly from the lobby to the hilltop viewing deck above the turbines. The viewing deck has no optical equipment available for loan.",
+            "The only way to the viewing deck above the turbines is a staircase. The viewing deck lends binoculars to visitors.",
+            "The only way to the viewing deck above the turbines is a staircase. The viewing deck has no optical equipment available for loan.",
+        ),
+        (
+            "계단을 오르지 않고도 높은 곳에서 발전기를 내려다볼 수 있나요?",
+            "그곳에서 멀리 있는 날개를 확대해 볼 기구를 빌릴 수 있나요?",
+            "로비에서 발전기가 내려다보이는 언덕 전망대까지 승강기로 바로 갈 수 있습니다. 전망대에서 관람객에게 쌍안경을 빌려 드립니다.",
+            "로비에서 발전기가 내려다보이는 언덕 전망대까지 승강기로 바로 갈 수 있습니다. 전망대에는 대여할 수 있는 광학 기기가 없습니다.",
+            "발전기가 내려다보이는 전망대는 계단으로만 갈 수 있습니다. 전망대에서 관람객에게 쌍안경을 빌려 드립니다.",
+            "발전기가 내려다보이는 전망대는 계단으로만 갈 수 있습니다. 전망대에는 대여할 수 있는 광학 기기가 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I catch the wind farm shuttle at the train station?",
+            "Will the driver take me back to where I got on?",
+            "The bus returns all passengers to their original boarding point. The tour bus picks up passengers at the railway terminal.",
+            "The bus makes a one-way trip and leaves passengers at the wind farm. The tour bus picks up passengers at the railway terminal.",
+            "The bus returns all passengers to their original boarding point. The tour bus picks up passengers only at the harbor, far from the station.",
+            "The bus makes a one-way trip and leaves passengers at the wind farm. The tour bus picks up passengers only at the harbor, far from the station.",
+        ),
+        (
+            "기차역에서 풍력 발전 단지로 가는 셔틀을 탈 수 있나요?",
+            "돌아올 때 처음 탔던 곳까지 데려다주나요?",
+            "버스는 승객이 처음 승차한 장소까지 다시 데려다줍니다. 견학 버스는 철도역 앞에서 승객을 태웁니다.",
+            "버스는 발전 단지까지 편도로만 운행하며 그곳에서 승객을 내려 줍니다. 견학 버스는 철도역 앞에서 승객을 태웁니다.",
+            "버스는 승객이 처음 승차한 장소까지 다시 데려다줍니다. 견학 버스는 역에서 멀리 떨어진 항구에서만 승객을 태웁니다.",
+            "버스는 발전 단지까지 편도로만 운행하며 그곳에서 승객을 내려 줍니다. 견학 버스는 역에서 멀리 떨어진 항구에서만 승객을 태웁니다.",
+        ),
+    ),
+    (
+        (
+            "Can I join the morning walk if I decide to go the night before?",
+            "Will someone who works on the turbines show us around?",
+            "Visitors may sign up for the morning walk until it begins. A turbine maintenance technician leads each group.",
+            "Visitors may sign up for the morning walk until it begins. Each group follows a printed map without a guide.",
+            "Registration for the morning walk closes two days in advance. A turbine maintenance technician leads each group.",
+            "Registration for the morning walk closes two days in advance. Each group follows a printed map without a guide.",
+        ),
+        (
+            "전날 밤에 결정해도 아침 산책에 참여할 수 있나요?",
+            "발전기를 직접 관리하는 분이 안내해 주시나요?",
+            "오전 탐방은 출발 직전까지 신청할 수 있습니다. 풍력 발전기 정비 기사가 각 팀을 인솔합니다.",
+            "오전 탐방은 출발 직전까지 신청할 수 있습니다. 각 팀은 안내자 없이 종이 지도를 보고 이동합니다.",
+            "오전 탐방은 이틀 전에 신청을 마감합니다. 풍력 발전기 정비 기사가 각 팀을 인솔합니다.",
+            "오전 탐방은 이틀 전에 신청을 마감합니다. 각 팀은 안내자 없이 종이 지도를 보고 이동합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I take home the little windmill I put together?",
+            "Can two children work on one windmill as a team?",
+            "Children may share a single assembly kit in pairs. Participants keep their finished models after the workshop.",
+            "Each child must build a separate model independently. Participants keep their finished models after the workshop.",
+            "Children may share a single assembly kit in pairs. All completed models stay at the visitor center permanently.",
+            "Each child must build a separate model independently. All completed models stay at the visitor center permanently.",
+        ),
+        (
+            "제가 조립한 작은 풍차를 집에 가져가도 되나요?",
+            "아이 둘이 함께 풍차 하나를 만들어도 되나요?",
+            "어린이 두 명이 한 조가 되어 조립 세트 하나를 함께 써도 됩니다. 체험이 끝나면 완성품은 참가자에게 드립니다.",
+            "어린이는 각자 모형 한 개를 혼자 만들어야 합니다. 체험이 끝나면 완성품은 참가자에게 드립니다.",
+            "어린이 두 명이 한 조가 되어 조립 세트 하나를 함께 써도 됩니다. 완성품은 모두 방문자 센터에서 영구 보관합니다.",
+            "어린이는 각자 모형 한 개를 혼자 만들어야 합니다. 완성품은 모두 방문자 센터에서 영구 보관합니다.",
+        ),
+    ),
+)

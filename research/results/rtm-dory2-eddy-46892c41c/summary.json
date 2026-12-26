@@ -1,0 +1,180 @@
+{
+  "exact": {
+    "bySign": {
+      "negative": 512,
+      "positive": 512
+    },
+    "cases": 1024,
+    "challenge": {
+      "both": {
+        "mismatch": 1024,
+        "strictReversal": 624
+      },
+      "decay": {
+        "mismatch": 1024,
+        "strictReversal": 496
+      },
+      "key": {
+        "mismatch": 1024,
+        "strictReversal": 600
+      }
+    },
+    "finalExact": 1024,
+    "keyCounterexample": {
+      "actualDelta": [
+        "-6863/84500",
+        "269237/1825200"
+      ],
+      "baseRead": [
+        "837517/1521000",
+        "-1133293/2281500"
+      ],
+      "beta": "1/3",
+      "correction": [
+        "1/3",
+        "-2/5"
+      ],
+      "key": [
+        "3/5",
+        "4/5"
+      ],
+      "predictedDelta": [
+        "9173/456300",
+        "-9173/380250"
+      ],
+      "query": [
+        "3/5",
+        "4/5"
+      ],
+      "rotatedKey": [
+        "-4/5",
+        "3/5"
+      ],
+      "state": [
+        [
+          "2",
+          "-1"
+        ],
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "stopDecay": "1/2",
+      "tailDecay": "2/5",
+      "value": [
+        "2",
+        "-1"
+      ]
+    },
+    "stopExact": 1024
+  },
+  "runs": {
+    "992411": {
+      "forward": {
+        "extra": 360448,
+        "growth": 360448,
+        "maxError": 1.0336614009176515e-08,
+        "medianNs": 604375,
+        "p95Ns": 704625,
+        "passed": true,
+        "peak": 218120192,
+        "signErrors": 0,
+        "totalNs": 6784082
+      },
+      "matrix": {
+        "extra": 2768896,
+        "growth": 2768896,
+        "maxError": 1.0336614009176515e-08,
+        "medianNs": 10347417,
+        "p95Ns": 10821875,
+        "passed": true,
+        "peak": 220413952,
+        "signErrors": 0,
+        "totalNs": 114771834
+      },
+      "reverse": {
+        "extra": 360448,
+        "growth": 360448,
+        "maxError": 8.627216052659037e-09,
+        "medianNs": 597458,
+        "p95Ns": 613916,
+        "passed": true,
+        "peak": 217808896,
+        "signErrors": 0,
+        "totalNs": 6561332
+      }
+    },
+    "992412": {
+      "forward": {
+        "extra": 311296,
+        "growth": 311296,
+        "maxError": 9.068294573588709e-09,
+        "medianNs": 606708,
+        "p95Ns": 652750,
+        "passed": true,
+        "peak": 218054656,
+        "signErrors": 0,
+        "totalNs": 6716374
+      },
+      "matrix": {
+        "extra": 2801664,
+        "growth": 2801664,
+        "maxError": 1.073118813255114e-08,
+        "medianNs": 10514500,
+        "p95Ns": 10702375,
+        "passed": true,
+        "peak": 220971008,
+        "signErrors": 0,
+        "totalNs": 115966418
+      },
+      "reverse": {
+        "extra": 360448,
+        "growth": 360448,
+        "maxError": 8.278411005313568e-09,
+        "medianNs": 600208,
+        "p95Ns": 623833,
+        "passed": true,
+        "peak": 217792512,
+        "signErrors": 0,
+        "totalNs": 6678002
+      }
+    },
+    "992413": {
+      "forward": {
+        "extra": 311296,
+        "growth": 311296,
+        "maxError": 6.397512061773192e-09,
+        "medianNs": 596417,
+        "p95Ns": 677917,
+        "passed": true,
+        "peak": 218120192,
+        "signErrors": 0,
+        "totalNs": 6675666
+      },
+      "matrix": {
+        "extra": 2768896,
+        "growth": 2768896,
+        "maxError": 1.3535187831648088e-08,
+        "medianNs": 10359666,
+        "p95Ns": 10897708,
+        "passed": true,
+        "peak": 220938240,
+        "signErrors": 0,
+        "totalNs": 114949917
+      },
+      "reverse": {
+        "extra": 376832,
+        "growth": 376832,
+        "maxError": 1.1591572132707562e-08,
+        "medianNs": 620000,
+        "p95Ns": 846166,
+        "passed": true,
+        "peak": 218169344,
+        "signErrors": 0,
+        "totalNs": 7095541
+      }
+    }
+  },
+  "strictWinners": []
+}

@@ -1,0 +1,900 @@
+{
+  "arms": [
+    "attention",
+    "bilinear",
+    "binary",
+    "double",
+    "episode",
+    "force",
+    "fresh",
+    "half",
+    "hysteresis",
+    "ignore",
+    "immediate",
+    "joint",
+    "lag",
+    "linear",
+    "neither",
+    "never",
+    "next",
+    "off",
+    "old",
+    "permuted",
+    "positive",
+    "posterior",
+    "prior_compat",
+    "prior_double",
+    "prior_neutral",
+    "prior_past",
+    "prior_sqrt",
+    "relation",
+    "reversed",
+    "same",
+    "simple",
+    "simple_fresh",
+    "simple_old",
+    "softmax",
+    "tangent",
+    "tanh",
+    "tempered",
+    "withdrawn"
+  ],
+  "bounds": {
+    "shifted": {
+      "bilinear": {
+        "familyMaxima": [
+          0.00518387978074528,
+          0.005259849299898376,
+          0.005276050736507232,
+          0.005158035268882356
+        ],
+        "impossible": false,
+        "maximum": 0.005219453771508311
+      },
+      "binary": {
+        "familyMaxima": [
+          0.010451421208147023,
+          0.014460535414209602,
+          0.015042202782882718,
+          0.014201211082039106
+        ],
+        "impossible": false,
+        "maximum": 0.013538842621819612
+      },
+      "double": {
+        "familyMaxima": [
+          0.008891097077541306,
+          0.009407810250776017,
+          0.00945748912620577,
+          0.010050859494861671
+        ],
+        "impossible": false,
+        "maximum": 0.00945181398734619
+      },
+      "episode": {
+        "familyMaxima": [
+          0.004699101500424073,
+          0.004625354160155401,
+          0.004959092238993387,
+          0.0048068341455773525
+        ],
+        "impossible": false,
+        "maximum": 0.004772595511287553
+      },
+      "force": {
+        "familyMaxima": [
+          0.07537672760413766,
+          0.06157416785572546,
+          0.06065736939382902,
+          0.057804082809093084
+        ],
+        "impossible": false,
+        "maximum": 0.0638530869156963
+      },
+      "fresh": {
+        "familyMaxima": [
+          0.005813695950233495,
+          0.005605362163745217,
+          0.006572587544994795,
+          0.00654838590966509
+        ],
+        "impossible": false,
+        "maximum": 0.00613500789215965
+      },
+      "half": {
+        "familyMaxima": [
+          0.031317790725978886,
+          0.024608602147437195,
+          0.026343132382148134,
+          0.024687213359767243
+        ],
+        "impossible": false,
+        "maximum": 0.026739184653832862
+      },
+      "hysteresis": {
+        "familyMaxima": [
+          0.009279302889062601,
+          0.011302449482176586,
+          0.01229106076737621,
+          0.01244021460302679
+        ],
+        "impossible": false,
+        "maximum": 0.011328256935410546
+      },
+      "ignore": {
+        "familyMaxima": [
+          0.011648649355412726,
+          0.01361720578330327,
+          0.018045048725108974,
+          0.016813515327080034
+        ],
+        "impossible": false,
+        "maximum": 0.015031104797726251
+      },
+      "immediate": {
+        "familyMaxima": [
+          0.008891097077541306,
+          0.009236124367897308,
+          0.00945748912620577,
+          0.010050859494861671
+        ],
+        "impossible": false,
+        "maximum": 0.009408892516626514
+      },
+      "joint": {
+        "familyMaxima": [
+          0.00593054524751941,
+          0.005601956372151111,
+          0.00633741256607087,
+          0.005761513000999684
+        ],
+        "impossible": false,
+        "maximum": 0.0059078567966852685
+      },
+      "lag": {
+        "familyMaxima": [
+          0.00970085854113227,
+          0.00924017482037335,
+          0.009583422281308023,
+          0.01034920952114507
+        ],
+        "impossible": false,
+        "maximum": 0.009718416290989677
+      },
+      "linear": {
+        "familyMaxima": [
+          0.011511840023269736,
+          0.011373902060317374,
+          0.011221845209450583,
+          0.013121618636804675
+        ],
+        "impossible": false,
+        "maximum": 0.011807301482460592
+      },
+      "neither": {
+        "familyMaxima": [
+          0.008967477578433698,
+          0.009020800550365336,
+          0.00947822458387608,
+          0.010045209640827238
+        ],
+        "impossible": false,
+        "maximum": 0.009377928088375589
+      },
+      "never": {
+        "familyMaxima": [
+          0.008891097077541306,
+          0.009948468767279827,
+          0.00945748912620577,
+          0.010050859494861671
+        ],
+        "impossible": false,
+        "maximum": 0.009586978616472144
+      },
+      "next": {
+        "familyMaxima": [
+          0.008891097077541306,
+          0.00926053640460795,
+          0.00945748912620577,
+          0.010050859494861671
+        ],
+        "impossible": false,
+        "maximum": 0.009414995525804173
+      },
+      "off": {
+        "familyMaxima": [
+          0.005930545787109583,
+          0.005601956620982992,
+          0.0063374126144875404,
+          0.005761512961473975
+        ],
+        "impossible": false,
+        "maximum": 0.005907856996013523
+      },
+      "old": {
+        "familyMaxima": [
+          0.007925280996357654,
+          0.01182205083339883,
+          0.009319523706560535,
+          0.01011556083454372
+        ],
+        "impossible": false,
+        "maximum": 0.009795604092715186
+      },
+      "permuted": {
+        "familyMaxima": [
+          0.0014174233363585952,
+          0.0011063619425788862,
+          0.001403689330375314,
+          0.0013854353095286386
+        ],
+        "impossible": false,
+        "maximum": 0.0013282274797103584
+      },
+      "positive": {
+        "familyMaxima": [
+          0.008891097077541306,
+          0.00926053640460795,
+          0.00945748912620577,
+          0.010050859494861671
+        ],
+        "impossible": false,
+        "maximum": 0.009414995525804173
+      },
+      "posterior": {
+        "familyMaxima": [
+          0.008967477578433698,
+          0.009020800550365336,
+          0.00947822458387608,
+          0.010045209640827238
+        ],
+        "impossible": false,
+        "maximum": 0.009377928088375589
+      },
+      "prior_compat": {
+        "familyMaxima": [
+          0.008767517081734389,
+          0.01006925863143662,
+          0.010127251342029048,
+          0.011579109583846713
+        ],
+        "impossible": false,
+        "maximum": 0.010135784159761692
+      },
+      "prior_double": {
+        "familyMaxima": [
+          0.009071292758108616,
+          0.01191409642178377,
+          0.0115597803501978,
+          0.015137748517906412
+        ],
+        "impossible": false,
+        "maximum": 0.01192072951199915
+      },
+      "prior_neutral": {
+        "familyMaxima": [
+          0.008967477578433698,
+          0.009020800550365336,
+          0.00947822458387608,
+          0.010045209640827238
+        ],
+        "impossible": false,
+        "maximum": 0.009377928088375589
+      },
+      "prior_past": {
+        "familyMaxima": [
+          0.02570302148033105,
+          0.02250485357306585,
+          0.022830064387375438,
+          0.026515381502898297
+        ],
+        "impossible": false,
+        "maximum": 0.024388330235917657
+      },
+      "prior_sqrt": {
+        "familyMaxima": [
+          0.008796395636664827,
+          0.00927934878814159,
+          0.009670735871491847,
+          0.010560511148143529
+        ],
+        "impossible": false,
+        "maximum": 0.009576747861110447
+      },
+      "relation": {
+        "familyMaxima": [
+          0.0033594511788568454,
+          0.00325647503763476,
+          0.0035473109160529983,
+          0.0036178345587400723
+        ],
+        "impossible": false,
+        "maximum": 0.003445267922821169
+      },
+      "reversed": {
+        "familyMaxima": [
+          0.008607071854726214,
+          0.0069371506613870905,
+          0.007073678246047689,
+          0.007939475039039056
+        ],
+        "impossible": false,
+        "maximum": 0.007639343950300012
+      },
+      "same": {
+        "familyMaxima": [
+          0.006362760218410663,
+          0.007748169161332584,
+          0.0065015549217627925,
+          0.007256442782702065
+        ],
+        "impossible": false,
+        "maximum": 0.006967231771052025
+      },
+      "simple": {
+        "familyMaxima": [
+          0.006473054035906234,
+          0.007965560949170959,
+          0.006818294331133663,
+          0.00692901164188912
+        ],
+        "impossible": false,
+        "maximum": 0.0070464802395249935
+      },
+      "simple_fresh": {
+        "familyMaxima": [
+          0.006303976169399708,
+          0.007232929502147301,
+          0.006726063318165067,
+          0.005849802027179437
+        ],
+        "impossible": false,
+        "maximum": 0.006528192754222879
+      },
+      "simple_old": {
+        "familyMaxima": [
+          0.007767018418181771,
+          0.011042965863173906,
+          0.009220607726333372,
+          0.01022281160220402
+        ],
+        "impossible": false,
+        "maximum": 0.009563350902473268
+      },
+      "softmax": {
+        "familyMaxima": [
+          2.3754872116768867e-05,
+          2.382638207139435e-05,
+          2.15708132821293e-05,
+          2.3566889987458473e-05
+        ],
+        "impossible": true,
+        "maximum": 2.3179739364437746e-05
+      },
+      "tangent": {
+        "familyMaxima": [
+          0.004339149410030855,
+          0.0042637229570126976,
+          0.004118314893538414,
+          0.004704226825566849
+        ],
+        "impossible": false,
+        "maximum": 0.004356353521537204
+      },
+      "tanh": {
+        "familyMaxima": [
+          0.011501723941314657,
+          0.011366562160141704,
+          0.011214037343667762,
+          0.013113010051721672
+        ],
+        "impossible": false,
+        "maximum": 0.011798833374211448
+      },
+      "tempered": {
+        "familyMaxima": [
+          0.010868473601216549,
+          0.010094294196920253,
+          0.010571387473871768,
+          0.01136581468721674
+        ],
+        "impossible": false,
+        "maximum": 0.010724992489806327
+      },
+      "withdrawn": {
+        "familyMaxima": [
+          0.011648649547584506,
+          0.013617205876280106,
+          0.01804504882300601,
+          0.016813515197817715
+        ],
+        "impossible": false,
+        "maximum": 0.015031104861172085
+      }
+    },
+    "usual": {
+      "bilinear": {
+        "familyMaxima": [
+          0.005363349494208577,
+          0.005298542462776487,
+          0.005590947813085912,
+          0.0052034843197515095
+        ],
+        "impossible": false,
+        "maximum": 0.005364081022455621
+      },
+      "binary": {
+        "familyMaxima": [
+          0.01445686345319349,
+          0.011060870774551118,
+          0.013340431044393022,
+          0.013863827378731604
+        ],
+        "impossible": false,
+        "maximum": 0.013180498162717307
+      },
+      "double": {
+        "familyMaxima": [
+          0.009742120647991693,
+          0.007045031221204881,
+          0.007741501819120276,
+          0.01023155050018703
+        ],
+        "impossible": false,
+        "maximum": 0.00869005104712597
+      },
+      "episode": {
+        "familyMaxima": [
+          0.0048900499399312635,
+          0.004424806968369231,
+          0.004612075922775034,
+          0.004949204457592451
+        ],
+        "impossible": false,
+        "maximum": 0.004719034322166995
+      },
+      "force": {
+        "familyMaxima": [
+          0.06491712260221974,
+          0.05221855431283336,
+          0.04181988763894158,
+          0.07533508335777736
+        ],
+        "impossible": false,
+        "maximum": 0.05857266197794301
+      },
+      "fresh": {
+        "familyMaxima": [
+          0.006138961124417914,
+          0.005583716814283504,
+          0.005678081570589095,
+          0.005912681419468673
+        ],
+        "impossible": false,
+        "maximum": 0.005828360232189796
+      },
+      "half": {
+        "familyMaxima": [
+          0.026910229184499528,
+          0.0228621052450422,
+          0.020764190407383788,
+          0.03092226471539615
+        ],
+        "impossible": false,
+        "maximum": 0.025364697388080417
+      },
+      "hysteresis": {
+        "familyMaxima": [
+          0.011076214431902237,
+          0.008329902210875916,
+          0.010407326623763322,
+          0.011683351520638109
+        ],
+        "impossible": false,
+        "maximum": 0.010374198696794897
+      },
+      "ignore": {
+        "familyMaxima": [
+          0.015935205442123554,
+          0.013500007796985498,
+          0.023728593096190118,
+          0.015293138175302654
+        ],
+        "impossible": false,
+        "maximum": 0.017114236127650458
+      },
+      "immediate": {
+        "familyMaxima": [
+          0.009742120647991693,
+          0.006852162343868283,
+          0.007741501819120276,
+          0.010218535032558497
+        ],
+        "impossible": false,
+        "maximum": 0.008638579960884688
+      },
+      "joint": {
+        "familyMaxima": [
+          0.006285729019449212,
+          0.005576183567079245,
+          0.005552926907158053,
+          0.006079879533794909
+        ],
+        "impossible": false,
+        "maximum": 0.005873679756870354
+      },
+      "lag": {
+        "familyMaxima": [
+          0.010396707430557097,
+          0.007579713437215423,
+          0.008203736805170107,
+          0.011062413425504458
+        ],
+        "impossible": false,
+        "maximum": 0.009310642774611771
+      },
+      "linear": {
+        "familyMaxima": [
+          0.011735559578575114,
+          0.011319858331574239,
+          0.012147585178658434,
+          0.011819292904155572
+        ],
+        "impossible": false,
+        "maximum": 0.011755573998240839
+      },
+      "neither": {
+        "familyMaxima": [
+          0.00973216739969539,
+          0.006960365758536105,
+          0.007887343919480455,
+          0.010146407119992608
+        ],
+        "impossible": false,
+        "maximum": 0.00868157104942614
+      },
+      "never": {
+        "familyMaxima": [
+          0.009742120647991693,
+          0.008568921841198377,
+          0.007741501819120276,
+          0.010284287898481414
+        ],
+        "impossible": false,
+        "maximum": 0.009084208051697941
+      },
+      "next": {
+        "familyMaxima": [
+          0.009742120647991693,
+          0.006988089804183639,
+          0.007741501819120276,
+          0.01016227078462791
+        ],
+        "impossible": false,
+        "maximum": 0.008658495763980879
+      },
+      "off": {
+        "familyMaxima": [
+          0.006285728045948347,
+          0.005576183612667172,
+          0.0055529266247727445,
+          0.006079879876879826
+        ],
+        "impossible": false,
+        "maximum": 0.005873679540067022
+      },
+      "old": {
+        "familyMaxima": [
+          0.008419098805086903,
+          0.006054425178099575,
+          0.008709761564292158,
+          0.010531082408998298
+        ],
+        "impossible": false,
+        "maximum": 0.008428591989119234
+      },
+      "permuted": {
+        "familyMaxima": [
+          0.001505324248349618,
+          0.0012061895107178023,
+          0.0012671142993551832,
+          0.0013486887503134518
+        ],
+        "impossible": false,
+        "maximum": 0.0013318292021840138
+      },
+      "positive": {
+        "familyMaxima": [
+          0.009742120647991693,
+          0.006988089804183639,
+          0.007741501819120276,
+          0.01014836631094086
+        ],
+        "impossible": false,
+        "maximum": 0.008655019645559116
+      },
+      "posterior": {
+        "familyMaxima": [
+          0.00973216739969539,
+          0.006960365758536105,
+          0.007887343919480455,
+          0.010146407119992608
+        ],
+        "impossible": false,
+        "maximum": 0.00868157104942614
+      },
+      "prior_compat": {
+        "familyMaxima": [
+          0.009397301685115888,
+          0.01046668364244229,
+          0.009750684813590127,
+          0.014001443819274186
+        ],
+        "impossible": false,
+        "maximum": 0.010904028490105622
+      },
+      "prior_double": {
+        "familyMaxima": [
+          0.011435836438915348,
+          0.01464610387805128,
+          0.01263523270386596,
+          0.01984705354972893
+        ],
+        "impossible": false,
+        "maximum": 0.01464105664264038
+      },
+      "prior_neutral": {
+        "familyMaxima": [
+          0.00973216739969539,
+          0.006960365758536105,
+          0.007887343919480455,
+          0.010146407119992608
+        ],
+        "impossible": false,
+        "maximum": 0.00868157104942614
+      },
+      "prior_past": {
+        "familyMaxima": [
+          0.026076933306629448,
+          0.032089773178889516,
+          0.02552524967341629,
+          0.0389417799415059
+        ],
+        "impossible": false,
+        "maximum": 0.030658434025110287
+      },
+      "prior_sqrt": {
+        "familyMaxima": [
+          0.009398907157762513,
+          0.008363617341316668,
+          0.008660971722701536,
+          0.011377757712226759
+        ],
+        "impossible": false,
+        "maximum": 0.009450313483501869
+      },
+      "relation": {
+        "familyMaxima": [
+          0.0036077033859382946,
+          0.0033737999097898244,
+          0.0032926622152104046,
+          0.0035224999029136493
+        ],
+        "impossible": false,
+        "maximum": 0.0034491663534630436
+      },
+      "reversed": {
+        "familyMaxima": [
+          0.009837214935826313,
+          0.007273549307766305,
+          0.005350398619494189,
+          0.007318229756781523
+        ],
+        "impossible": false,
+        "maximum": 0.007444848154967083
+      },
+      "same": {
+        "familyMaxima": [
+          0.007096535140367116,
+          0.005210410923612216,
+          0.00623831061679449,
+          0.007085266582404314
+        ],
+        "impossible": false,
+        "maximum": 0.006407630815794534
+      },
+      "simple": {
+        "familyMaxima": [
+          0.006801142801466623,
+          0.0053502163240235975,
+          0.0062878568398883495,
+          0.007292349162653831
+        ],
+        "impossible": false,
+        "maximum": 0.0064328912820081005
+      },
+      "simple_fresh": {
+        "familyMaxima": [
+          0.00659573575909318,
+          0.005825970300840132,
+          0.005527224189648456,
+          0.006299877720110643
+        ],
+        "impossible": false,
+        "maximum": 0.0060622019924231035
+      },
+      "simple_old": {
+        "familyMaxima": [
+          0.00849561951642106,
+          0.006041633438207943,
+          0.008637858812857158,
+          0.010663434106645338
+        ],
+        "impossible": false,
+        "maximum": 0.008459636468532875
+      },
+      "softmax": {
+        "familyMaxima": [
+          2.3453792054309273e-05,
+          2.4988431792118566e-05,
+          2.2974214000761922e-05,
+          2.1976922915928395e-05
+        ],
+        "impossible": true,
+        "maximum": 2.334834019077954e-05
+      },
+      "tangent": {
+        "familyMaxima": [
+          0.004418520863972368,
+          0.004672305521817835,
+          0.00456430056676569,
+          0.00424408593316042
+        ],
+        "impossible": false,
+        "maximum": 0.0044748032214290785
+      },
+      "tanh": {
+        "familyMaxima": [
+          0.011727541146514423,
+          0.011314628188815137,
+          0.01213725686518136,
+          0.011808997816306923
+        ],
+        "impossible": false,
+        "maximum": 0.01174710600420446
+      },
+      "tempered": {
+        "familyMaxima": [
+          0.01150529487569983,
+          0.008681856792602017,
+          0.008979092324775732,
+          0.0121752455589075
+        ],
+        "impossible": false,
+        "maximum": 0.01033537238799627
+      },
+      "withdrawn": {
+        "familyMaxima": [
+          0.01593520493298011,
+          0.013500008230528614,
+          0.023728592425618117,
+          0.015293138478150566
+        ],
+        "impossible": false,
+        "maximum": 0.017114236016819353
+      }
+    }
+  },
+  "checks": {
+    "all": "fd7d50d01cf9733d9d92b7237cd4c55e0cfba4d0d2cb604dcec0930c287d2f25",
+    "calibration": "7303cf2a57ba3799916153ad0676c739f1366b3a24eaeee45eaefe178de786fe",
+    "old": "a6dc31dbe70661655b9d1f21009f59367c4f9e19c478722daf66048b4273007c",
+    "records": "ba1b9e14f623e012123eda2d3d4169095a87cc5f02de9eda1c6fd1bb23784e8c",
+    "target": "e1dc33f264bc0d43da617453b0d046eefdf47942e863e6e71dbaa2d9108fd15c"
+  },
+  "files": {
+    "research/evaluations/rtm_age_direct.py": "2a16d4573df65b0d6f4da5d615a3ab7e57ab3e603d7dd3f88655c48eb78d1b99",
+    "research/evaluations/rtm_age_evidence.py": "97f1ac4aefaab63579b7f2c82b44fa956dd8c2e10700552fc5ac99a22f8a0fe0",
+    "research/evaluations/rtm_age_filter.py": "ea094adf7bb8bec18b3707823e49837e67958f7f5e738efa9499d6fd16ea22c5",
+    "research/evaluations/rtm_age_fit.py": "ed58b0e4b68fe389d7faad4bf44e7d83e7c860bdc8843e78a82265df3ece8418",
+    "research/evaluations/rtm_age_forecast.py": "485960a30a7af8d9fea5d32d301cbf94eb529a5ccd81628b159f11d11197b98f",
+    "research/evaluations/rtm_age_fresh.py": "3c2e2150bfce369950f9cc67366a59a53c1d621404c5f71d08cc0af44c99f0e4",
+    "research/evaluations/rtm_age_inputs.py": "c7b7d88b825442de47512a9ad3a265afaf8d77652fb3e82bcf9bfc64a9ab0692",
+    "research/evaluations/rtm_age_internal.py": "13fad787cb299c29cc98e19d09f84e07ac32426bad9f9d962008ea3569843071",
+    "research/evaluations/rtm_age_panel.py": "d8c78c82c507655bf45e910d94e1ebe987bb95de53a43edea57031853e749db7",
+    "research/evaluations/rtm_age_panel_score.py": "088502e303719bf9955e915602ab968d9a9b0567507fc202aa8c1c96049c7fac",
+    "research/evaluations/rtm_age_panel_seal.py": "0ace2de44a6bdb70051dde28c4d6b0f2eb0faf4fe24fbe2ef01565908949f584",
+    "research/evaluations/rtm_age_panel_trial.py": "69940c5b5bb88be8f18225c6aadc161d6f87005ee425ee6ae59b65d1cead3871",
+    "research/evaluations/rtm_age_prevalence.py": "5f2cd8e56e4b9ef2f3f4244ae30d674d6587247df140e76bc6d3fe80fe5033de",
+    "research/evaluations/rtm_age_score.py": "471cc0100669bee283980e9e997a8e9315ca456f87701b4f4a2b5ee011c6b1e8",
+    "research/evaluations/rtm_age_train.py": "8b88cededd3b75c4b6c4782dd79cfd778f26a0489bd6e581f3dc08b6626aa627",
+    "research/evaluations/rtm_age_transfer.py": "27f0026e3982ef59d200b6bd816eddb19bd6703787d010314d970f6c84f28623",
+    "research/evaluations/rtm_cause_withdraw.py": "8b753685b2d56e289fa450b29ec0a1ae8501b9e39b263911c3554f9f7da8df51",
+    "research/evaluations/rtm_competing_causes.py": "16a5e6296f670cd62674fa18afec40387a18d8c4579748a7fece0695df79f179",
+    "research/evaluations/rtm_confirmation_trial.py": "c6c53439a4f9d1d1e4cf8d658b9841b8f49c58344c67a4a3bbcb55f4bb42e02b",
+    "research/evaluations/rtm_cross_backbone_evaluation.py": "ffd5d42cf6d09050fdb2aa7407d5bd5540e7fb17f314b4e5e44d676727c96c00",
+    "research/evaluations/rtm_fresh_backbone_trial.py": "3c60eef8dfdab457a504541d91d89cd6a5906e6efd092cb42bbee52a963a0d5b",
+    "research/evaluations/rtm_notice_partition_trial.py": "2e9899c04bee4ad1c343cebba8dec5e9e2535d3aebac52e0497cea32626286ef",
+    "research/evaluations/rtm_notice_peer_trial.py": "7037dac0753a903c7e926e1933adf748ae77a26971888f6b694933d426ad1e3f",
+    "research/evaluations/rtm_pair_gap_coverage.py": "e82cfbea66ed5816ec9d4185ec0f3c112937b16663604cda56e8411ce205877f",
+    "research/evaluations/rtm_pair_probe.py": "e6dc3598872f2c358ec400a9e08417e77850d023743f2578abf173e518c1d7aa",
+    "research/evaluations/rtm_pair_prospective.py": "85432a6bac0d587b368166a15084ef54023f23f39e3030d0df7cbbcee5bb759d",
+    "research/evaluations/rtm_pair_receipt.py": "e6f661448027794d6099c6a6d2be63ac902a4043fdf04d881f279b5bc44085c0",
+    "research/evaluations/rtm_pair_replication.py": "37e077c2107970d9fd5c16fde716055fbfd9067417a541152e1feb6ff17e9877",
+    "research/evaluations/rtm_pair_write.py": "c0064e3a1dfcd2168867150b909d22265ad7ddfe5dc84a6e70491b71851b8ab8",
+    "research/evaluations/rtm_pair_write_train.py": "8f9c5dce42fc938c8d3db6c9bb27e9bec2219ca9bcc2093693b6a290da92fa8b",
+    "research/evaluations/rtm_product_revision_prospective.py": "469a5e439578c955e44826d599e57779e3611f6c9d6d95c8f97b61b8a029a780",
+    "research/evaluations/rtm_recheck_budget_fit.py": "30a2e49489c6c8eba37595bb65febd35e9d93c4b1b52d9c59cd414d0743b94ed",
+    "research/evaluations/rtm_recovery_verification.py": "8394c52bfa27b70024c40eaf3dd8a0a277c40a3115cd033786857f07d4ec01c0",
+    "research/evaluations/rtm_retention_forecasts.py": "8f5a79df5f984506b1f964eb7b0a15ec7de37304c8d3069fa7b2b8005d6ee71f",
+    "research/evaluations/rtm_trust_adapt.py": "9056c6f75dad6185d514117b38ac3879be943dfa3b7cba2c53ee0af56c1b89e3",
+    "research/evaluations/rtm_trust_blind_record.py": "2eb6edbfcee0e4b9578245b48a9e71a8684541e4b6de71410b483baeb17fa54c",
+    "research/evaluations/rtm_trust_blind_record_score.py": "e151f08fa87a50d1ad65b166a4bef78f9f6e80bb42a265aa3a3d14f4e51db3c8",
+    "research/evaluations/rtm_trust_compatibility.py": "3985bb94d6c541b47c6df859c6caf838281983ae64df65d46a4de03bad5dd2a1",
+    "research/evaluations/rtm_trust_confirm.py": "9943478276bf4a6ce88eb9c3d1e9908739a8ffea107efeebbe5f8c0c89d07f44",
+    "research/evaluations/rtm_trust_joint_capture.py": "6f647c5cdea4f15f8bea243ed67d958cd92b726f1ac0aa486038b1507d0a098a",
+    "research/evaluations/rtm_trust_joint_decompose.py": "c5170c3a32de9884188dbd49476d1f763dab9417602bdf0cd507116c9edbbde5",
+    "research/evaluations/rtm_trust_joint_fresh.py": "b41a92086e69e4d79ee320a20568348062e8c0d0f8c88b552f45160abccdee76",
+    "research/evaluations/rtm_trust_joint_grade.py": "3141f167d5dbe0e3c76350e6abe95dc37d721bca340328daaaed9bbc138e3f00",
+    "research/evaluations/rtm_trust_joint_panel.py": "9c9585b17c3e32a71499fb12ac889a3f3a70e986cf39607835b8f18b325f5e74",
+    "research/evaluations/rtm_trust_joint_read.py": "14d5aa282397d20dd874b3ec6a316b5a606ee129acabfdc390bac670e25dea4d",
+    "research/evaluations/rtm_trust_joint_sites.py": "322ae20cb8b1770065c900f71c5552e06138d1064483f5e56f96cb13705c5e7d",
+    "research/evaluations/rtm_trust_joint_transfer.py": "6f75d1664687c58cb470317535202417a7e6a8212aafc640d00cba543af9df90",
+    "research/evaluations/rtm_trust_joint_trial.py": "1937ec2ae4224c624c428a3e2e48748176bf5c175d8839794cf3f10dfd966660",
+    "research/evaluations/rtm_trust_joint_verify.py": "7e56dd3626e030a9ab354c04897bb035d373b29ec137777ec0790ad184e823fc",
+    "research/evaluations/rtm_trust_local_fit.py": "580347c1ce3062d942d44998f6226d7c498061fd3f8759c9ba7c7e7e9fcbc2e9",
+    "research/evaluations/rtm_trust_local_inputs.py": "b9bea8fded06b6cf3e928f4d7c00daa116fd484cd799cbf3895908b9d6f6f0b3",
+    "research/evaluations/rtm_trust_local_interaction.py": "33dc58c7bba554771cc0b72633afad797d713160e93064c2012c5d29254bf333",
+    "research/evaluations/rtm_trust_local_interaction_score.py": "9157c22b31717abe3492a9c637086408063d6ad4e757fad228ad53537264e7e0",
+    "research/evaluations/rtm_trust_local_qwen.py": "3a5ad2168251d532b79a814cd9d9bd4a9660857bbb5d1140ea0f41f5da82a629",
+    "research/evaluations/rtm_trust_local_score.py": "3a6d801c40b3a278d4b3a5ea3cd8d4623660532563c5ad435430f3ec13259ef6",
+    "research/evaluations/rtm_trust_local_teacher.py": "ead155f730a401c7c7564288763e5209107b17094c1884d869cd05886f7d1b89",
+    "research/evaluations/rtm_trust_local_teacher_score.py": "06c405d26473552474d87a5f10949c855cddad41f8eff0783571c66eaa6d7a2c",
+    "research/evaluations/rtm_trust_panel.py": "231ff616155fc71b344f013ed8b9e3d180a94f911f1cb30c4f409cbe576aaf5a",
+    "research/evaluations/rtm_trust_policy.py": "d1c6b025d4cb2114ac3f941e65c05db0d46b429bd350a308701e660a2bf9cebd",
+    "research/evaluations/rtm_trust_pool.py": "84ace50ab427a2c1bd36159567aa67bc841c0639706f4bf296188a7d0d42c4d8",
+    "research/evaluations/rtm_trust_price.py": "d2601bce417a3261c70030c6d5da9b1daf4c453be06b3aa90ca44dfa8b5671e1",
+    "research/evaluations/rtm_trust_readmit.py": "9ac71d1fe54514bf93936614d8b5c118428c3e27c5452697cb6cb22e84d10867",
+    "research/evaluations/rtm_trust_readmit_fresh.py": "056c276162c24096fcfb422d4f7ab69864942ebc4bbf76e579f09315c9602230",
+    "research/evaluations/rtm_trust_readmit_panel.py": "dfd67a9ea761e9583b6ea0dfba81667f2ee5e2921bccf115ef0193985b15e44b",
+    "research/evaluations/rtm_trust_readmit_score.py": "f164f7f06d45ef15fadab9d223bb045dd0205411760e839a880fb16adb1de406",
+    "research/evaluations/rtm_trust_readmit_trial.py": "00cef5250afa96451ae1a0149c61bbd8ffdcfa331779d6f29744af8cddda0180",
+    "research/evaluations/rtm_trust_reroute.py": "1d49b5a8763671b4bc8b7c71cb70bd0abad033bfad8d5d9299baa88b38df11a8",
+    "research/evaluations/rtm_trust_reserve.py": "fc27ba3e67167ac26bec92cd81f4604ca2f78f1b984c230a6b10c42297e30072",
+    "research/evaluations/rtm_trust_shift_attention.py": "7490fe2d211633427cebe0a54df2470ea393bac9723a017f894a33263e113f5b",
+    "research/evaluations/rtm_trust_shift_fresh.py": "bb3629c364c110476e388917c2f6afd14c74043dcf333be136a686b8b9bb39dd",
+    "research/evaluations/rtm_trust_shift_grade.py": "bf20430efe255cbb7a2afb9c74b985ca57525f6e087454f3263c4880a7c75b50",
+    "research/evaluations/rtm_trust_shift_layout.py": "481ab16c3b0df6bb1619eb7029c93e58ed0be62d865bed84959cd587357413d3",
+    "research/evaluations/rtm_trust_shift_math.py": "b5f1d53f6ee755873500052c7f5ef768b0a76039d0f51abced14669230890857",
+    "research/evaluations/rtm_trust_shift_model.py": "2e02742b6500e64f32bc6ff629cca835cf5865753bdee4f14c879f669b9e9e8d",
+    "research/evaluations/rtm_trust_shift_panel.py": "11e5a2cdb948828e4154293c629f7f28bca1af4ccf58274b722b2c67ec2d8e8f",
+    "research/evaluations/rtm_trust_shift_precision.py": "1c058dfdf647405ce613abc5c4e23cbb91f160ded56d10c7a8ec1e8871aff9ee",
+    "research/evaluations/rtm_trust_shift_train.py": "cfd2035ecf6525cc7b440a3f043255c06f7435f3b07dab5d7dfda9fc163e39f4",
+    "research/evaluations/rtm_trust_shift_trial.py": "19c37db30bc3ff5d0e5c36165b2878ea453d8984fc56cf1f26670890897310fb",
+    "research/evaluations/rtm_trust_transfer.py": "ac471257080b278ff8d136b0f8a4c9e410dc7a10a3a294585f0eb60fb60c5a73",
+    "research/evaluations/rtm_trust_unique_fresh.py": "de204411a55af9b2e69ea45639ea1e670c95f7544e5cabddab5e06968e15172e",
+    "research/evaluations/rtm_trust_unique_grade.py": "cbb1d856ca2225b9bf51d81b4ce275f78c41814e1674bcf447c0be2f97a8b486",
+    "research/evaluations/rtm_trust_unique_model.py": "fd69d387b7daf77b2068d88265df692e7d3c74905ba7091c144919c185fd2c66",
+    "research/evaluations/rtm_trust_unique_panel.py": "ed55b1cab2ccb227e70a9c53945370649abb31e2fe345adbcb426839d0e6bc0e",
+    "research/evaluations/rtm_trust_unique_prevalence.py": "f36a66a4e6b341faad493313f897de25e5c69d964e382ac846364ef1ab43d039",
+    "research/evaluations/rtm_trust_unique_trial.py": "fffad45bf672e308365a61fec751bf64320a6317a44a69002533bf1cc069500e",
+    "research/evaluations/rtm_trust_windows_score.py": "dc64febf46c3f9043954be73620683041ee611dba5885886c843d36aaf0a6529",
+    "research/evaluations/rtm_twin_selection.py": "bf5f07e2e9875483d1d35d7ecbc4153557c23c955affec0df2fddd0ba854d6a4",
+    "research/models/rtm-paired-revision.safetensors": "a0b14686a2217e864a0802e91cf6656cbb580c17cdb1fea80275d89e28883d22",
+    "research/results/rtm-autoresearch-1365-local.json.gz": "ed446c001cc98e070b4a2565e6bc6034aff45a6cd914be302a839ee64d7a089c",
+    "research/results/rtm-autoresearch-1381-commitment.json": "b9c156146822b31d88c0ae1cb240b2dc465d7d573372f38a6be1bca1a3fb300f",
+    "research/results/rtm-autoresearch-1381-direct.json.gz": "ca8068a355ccb973bf8d68852065e7dcb00645c5dc09808cb6e4b21897675f98",
+    "research/results/rtm-autoresearch-1381-observations.json.gz": "8b1dc031906a5bb08d1c510c7c298e78e9f06d12c241467bb12a4e76c7c14b51",
+    "research/results/rtm-autoresearch-1412-fit.json.gz": "1c6f2f97da4454b9aa111522faf9cd86d0ae365a602ac3c951a874bbd4490c4f",
+    "research/results/rtm-autoresearch-1412-inputs.json.gz": "30c5d34e5ca48420057333ef02df6f3864164f2c941894385b6dd7ff0893f8de",
+    "research/results/rtm-autoresearch-1412-observations.json.gz": "17803b5648dbc1d7a263ffe3105ef27b5fbca051211f95c49125c117b88f0660",
+    "research/results/rtm-autoresearch-1412-predictions.json.gz": "96537bc4a791acb76a2785ba2829e4c24408f73769cf64f83e53ccfe7dd9d9c0",
+    "research/runtime/qwen35_checkpoint.py": "5d3caa7897d83346e1f84f134081d405942c2c8ed2a427e96252ee345980469c"
+  },
+  "inputs": "683acc8df71b086eff316a602222c3a0ab88a8f0052d9704df5dcc3ade5104f1",
+  "newTargets": 16384,
+  "observations": "9ee12a5d59f56299297a7e5b46c6339d6b61dc2276ee1340a73bd17cbc4cc25c",
+  "predictions": "4f845f2a866fa35fc893088e5c60e1eb582070fee839c5a6ed9fc93e81cbd813",
+  "primary": "attention",
+  "run": 1412
+}

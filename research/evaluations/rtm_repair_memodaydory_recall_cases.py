@@ -1,0 +1,148 @@
+"""New bilingual report pairs for a layer-42 relation read."""
+
+ROWS = (
+    (
+        (
+            "Does the pottery API list a firing time of less than 5 h?",
+            "Is the bowl made of porcelain?",
+            "The porcelain bowl is fired for 264 min.",
+            "The stoneware bowl is fired for 264 min.",
+            "The porcelain bowl is fired for 336 min.",
+            "The stoneware bowl is fired for 336 min.",
+        ),
+        (
+            "도예 API에 나온 그릇의 소성 시간이 5 h 미만인가요?",
+            "그릇의 재질이 자기인가요?",
+            "자기 그릇을 264 min 동안 굽습니다.",
+            "석기 그릇을 264 min 동안 굽습니다.",
+            "자기 그릇을 336 min 동안 굽습니다.",
+            "석기 그릇을 336 min 동안 굽습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the skating API list a program lasting more than 3 min?",
+            "Is this a singles program?",
+            "The singles program lasts 207 s.",
+            "The pairs program lasts 207 s.",
+            "The singles program lasts 153 s.",
+            "The pairs program lasts 153 s.",
+        ),
+        (
+            "피겨 스케이팅 API에 나온 연기 시간이 3 min을 초과하나요?",
+            "싱글 종목의 연기인가요?",
+            "싱글 종목의 연기 시간은 207 s입니다.",
+            "페어 종목의 연기 시간은 207 s입니다.",
+            "싱글 종목의 연기 시간은 153 s입니다.",
+            "페어 종목의 연기 시간은 153 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP chime tool report a ringing time of less than 6 s?",
+            "Is the chime made of brass?",
+            "The brass chime rings for 5630 ms.",
+            "The glass chime rings for 5630 ms.",
+            "The brass chime rings for 6370 ms.",
+            "The glass chime rings for 6370 ms.",
+        ),
+        (
+            "MCP 풍경 도구가 보고한 풍경의 울림 시간이 6 s 미만인가요?",
+            "풍경의 재질이 황동인가요?",
+            "황동 풍경이 5630 ms 동안 울립니다.",
+            "유리 풍경이 5630 ms 동안 울립니다.",
+            "황동 풍경이 6370 ms 동안 울립니다.",
+            "유리 풍경이 6370 ms 동안 울립니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP baking tool schedule dough fermentation for more than 6 h?",
+            "Is the dough made with rye flour?",
+            "The rye flour dough ferments for 396 min.",
+            "The rice flour dough ferments for 396 min.",
+            "The rye flour dough ferments for 324 min.",
+            "The rice flour dough ferments for 324 min.",
+        ),
+        (
+            "MCP 제빵 도구에 설정된 반죽 발효 시간이 6 h를 초과하나요?",
+            "호밀가루로 만든 반죽인가요?",
+            "호밀가루로 만든 반죽을 396 min 동안 발효합니다.",
+            "쌀가루로 만든 반죽을 396 min 동안 발효합니다.",
+            "호밀가루로 만든 반죽을 324 min 동안 발효합니다.",
+            "쌀가루로 만든 반죽을 324 min 동안 발효합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the traffic library predict a bridge crossing time of less than 4 min?",
+            "Is the vehicle eastbound?",
+            "The eastbound vehicle crosses the bridge in 216 s.",
+            "The westbound vehicle crosses the bridge in 216 s.",
+            "The eastbound vehicle crosses the bridge in 264 s.",
+            "The westbound vehicle crosses the bridge in 264 s.",
+        ),
+        (
+            "교통 라이브러리가 예측한 교량 통과 시간이 4 min 미만인가요?",
+            "차량이 동쪽으로 이동하나요?",
+            "동쪽으로 이동하는 차량의 교량 통과 시간은 216 s입니다.",
+            "서쪽으로 이동하는 차량의 교량 통과 시간은 216 s입니다.",
+            "동쪽으로 이동하는 차량의 교량 통과 시간은 264 s입니다.",
+            "서쪽으로 이동하는 차량의 교량 통과 시간은 264 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the awning library specify a canopy width of more than 5 m?",
+            "Is the canopy made of cotton?",
+            "The cotton canopy is 501 cm wide.",
+            "The nylon canopy is 501 cm wide.",
+            "The cotton canopy is 500 cm wide.",
+            "The nylon canopy is 500 cm wide.",
+        ),
+        (
+            "차양 설계 라이브러리가 지정한 차양막의 폭이 5 m를 초과하나요?",
+            "차양막의 소재가 면직물인가요?",
+            "면직물 차양막의 폭은 501 cm입니다.",
+            "나일론 차양막의 폭은 501 cm입니다.",
+            "면직물 차양막의 폭은 500 cm입니다.",
+            "나일론 차양막의 폭은 500 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the game framework display the mascot for more than 7 s?",
+            "Is the mascot a fox?",
+            "The fox mascot appears for 7001 ms.",
+            "The owl mascot appears for 7001 ms.",
+            "The fox mascot appears for 7000 ms.",
+            "The owl mascot appears for 7000 ms.",
+        ),
+        (
+            "게임 프레임워크의 마스코트 표시 시간이 7 s를 초과하나요?",
+            "마스코트가 여우인가요?",
+            "여우 마스코트가 7001 ms 동안 표시됩니다.",
+            "부엉이 마스코트가 7001 ms 동안 표시됩니다.",
+            "여우 마스코트가 7000 ms 동안 표시됩니다.",
+            "부엉이 마스코트가 7000 ms 동안 표시됩니다.",
+        ),
+    ),
+    (
+        (
+            "Does the curtain design framework specify a drop of less than 4 m?",
+            "Is the curtain crimson?",
+            "The crimson curtain has a drop of 356 cm.",
+            "The ivory curtain has a drop of 356 cm.",
+            "The crimson curtain has a drop of 444 cm.",
+            "The ivory curtain has a drop of 444 cm.",
+        ),
+        (
+            "커튼 설계 프레임워크가 지정한 커튼의 세로 길이가 4 m 미만인가요?",
+            "커튼 색상이 진홍색인가요?",
+            "진홍색 커튼의 세로 길이는 356 cm입니다.",
+            "아이보리색 커튼의 세로 길이는 356 cm입니다.",
+            "진홍색 커튼의 세로 길이는 444 cm입니다.",
+            "아이보리색 커튼의 세로 길이는 444 cm입니다.",
+        ),
+    ),
+)

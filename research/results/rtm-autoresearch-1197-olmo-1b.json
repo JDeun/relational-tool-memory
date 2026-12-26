@@ -1,0 +1,24 @@
+{
+  "fit": "9cf512e1ef0ae23bcbbed1a28870a050c9ba4546dd6cfb5c600e18b9427d9f12",
+  "identicalBlocks": 64,
+  "identicalSteps": 2048,
+  "mixed": {
+    "gain": 0.0001462988307246449,
+    "vsNoBit": 8.941670756557052e-05,
+    "vsPrior": 0.0,
+    "winsPrior": 0
+  },
+  "model": "olmo-1b",
+  "newTargets": 0,
+  "original": "ddf9d70d7881a191cb6eec6afb5f5be1f7fb714c4c32e801127da471638069fc",
+  "pairs": {
+    "gain": 0.0001273001654173156,
+    "vsNoBit": 1.4635052748152022e-05,
+    "vsPrior": 0.0,
+    "winsPrior": 0
+  },
+  "pass": false,
+  "priorDrift": 2.220446049250313e-16,
+  "run": 1197,
+  "source": "08aa14e72afd2cfcfd74701611ae6a0eb8acaba5bd2a78cac5e2b6671000006d"
+}

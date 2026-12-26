@@ -1,0 +1,161 @@
+{
+  "candidates": [
+    "Qwen4388",
+    "Gemma4388",
+    "Qwen4476"
+  ],
+  "code": "63ce6723e5bf6869fbbb63a7396f1fa4aba91e45226ec98a7ace3fdf2faa7b63",
+  "draws": 20000,
+  "joint": 336,
+  "methods": [
+    "internal",
+    "direct",
+    "relationOff",
+    "linearized",
+    "mlp",
+    "untied",
+    "F",
+    "first",
+    "oddsInternal",
+    "oddsDirect",
+    "oddsOff",
+    "oddsF",
+    "unscaled",
+    "unscaledDirect",
+    "unscaledF"
+  ],
+  "predictions": [
+    {
+      "clocks": [
+        [
+          "a59fc12f4ab367dc7643da4be6dc21c14b03788fc84effaea7a02662547de5b0",
+          "96f3bb9789ac126cb615efff563a5dce287167371dd8772adb251d4aa199e9f7",
+          "e4caa67c804a9083e2be57bbe89a5d6a5b39c27d096e42b6d212e06619a52fb7",
+          "b7ffd90c1e52302f7d7ced223486ee0c709a7422646ed66f8f40ec0b63c2ed36"
+        ],
+        [
+          "7d1316d7548c85f0dce32f1d77d0a7daedef8ce0e273b0381993cc0bff364e00",
+          "aca9911d5147db0971c220ac4b7da7835cffa2556bb5c42d13b06fd90112e373",
+          "2691f458c3ec67f828f3294545697a8489118821eaeac46c79beb3512146b470",
+          "0e2925750cdcd917dcb865cb5d9d71dd90463545078ae29dbd19ee1f7407b2b5"
+        ]
+      ],
+      "hashes": [
+        "228287ef0f52c0a77ed40e147a204f05873702ee3cadcc625cb9f9ed97a162c7",
+        "cc03194a18d40b8a8ab5368df3e5190ededcc6365d52d758c1bec734dbef9936",
+        "03d3664fefe15d97e1e625a4fed5ec2d697586fce7a8301a922615957295fc7e",
+        "80d70ec6077f28a1e71c588411438d90c5278e67163be22ed3534be6fdd8043a",
+        "89a32732d34583ddebbefbb048b0bdd20d4da66cca97ce63428a94f4d35a10c8",
+        "0ae46ea1c010ee8ed261eea3e06cd36ac81f3184f7140b8408f07c438ccec429",
+        "9ea95386f28fee63b3b43584db3d73252168e0599235b01eb89ca217853caf93",
+        "1c1f32402728a419f99786ee1fddfe0c6c1d79edb3c8d36a2642b1b5caca06ea",
+        "00419ebbbe108b008a56ce2e69f33b63de1214b391b410ac49a8317887ce6e27",
+        "94fe424a1be1ffae8246409e173ddd6bd38a53b7fcb411c0732a1ef7260c77d4"
+      ],
+      "late": 115,
+      "prefixMax": 3.4083846855992306e-13,
+      "prob": "e60fb398abe89e1fb7ddfa5e4757931d0a5570200a9484e25fda3e9ff4342858"
+    },
+    {
+      "clocks": [
+        [
+          "95f20002268c9feb3de6ea28bf06470ad42dca5a22b00254eb1aace35d1c5870",
+          "32d532dc0112e55cdc5bb72b2b4dc9bc8a5c2ccf551deab3d1972cd4f7c8ff93",
+          "4b983ef8b2a75026b23436d2456c41e20df69a7a80a3b5e705d8b4aefb01aff8",
+          "5bc55d3a324d4c354d5bb5d8d220e0043d8a3ce6366da0f759447ebf7fb25d3a"
+        ],
+        [
+          "2ab39e148b43ee7dbd827bcd0e2267ae3eec4b04076d3581118c5998ebaf7759",
+          "73bc3dfa88c3318ce1fe9c9b27f14b49f8966b278ccdeebb4cdf23b017609f8f",
+          "aede2425e7519a461c86af2c32bd94f3eb75565e2f689785556bd9dbd2fd8338",
+          "7775e74295c65caa3b6a7eb43eed45db07aff6d50c81e56c8b67f389eb96804a"
+        ]
+      ],
+      "hashes": [
+        "da65dae8e29639b0c8bd709384d8aa6c7758b84da6d1f32412353dafb49fb593",
+        "8f77fd02843980f58919f74c2af59700a2b4cf3e68ca3d2ff4cd50ba49761ef4",
+        "1d73d51faa707de8623c2fc1bdd33e623ade18fdaf8ab0f2be1db1fa45f7ed94",
+        "1f6991a30f9ec04639ffd37ec05246f16ca6de9c7d881c748dbaa8691bc4e825",
+        "e53b46deca903cf6419f540c554250fe60c203795edd1a67e50aea2d423b1eda",
+        "cd0965f066c81e1b145d2074dbad3784af902b6433f187797cd1672ee7325ae8",
+        "e6f9fa0a22d2890f298d082004df0b1d65ba9d5c0dd568a46d8b20725c14dd01",
+        "ae858a6ad0ab274e24feb24d4c1578349da297f5e7ef09957320652a11283bcb",
+        "86da6289c7932ed128507b71b9c0820cab7dfe49326bd14b8bc40301a2c835d8",
+        "e9d6d7b895f19a3fe2ebb75378897143b0c7aa6a2b0e29b22e6c61c0ecf5c457"
+      ],
+      "late": 101,
+      "prefixMax": 7.771561172376096e-16,
+      "prob": "aef40a26cb5576b4fad0cd68470ceb55dc94e6f9111c160a8cce829d123f5e36"
+    },
+    {
+      "clocks": [
+        [
+          "e7533c7495c6787301bafb137400f7fa3b79050e0be3661f11c0f7f83bf99dce",
+          "e4e0a8d11cb8b254b4bcb1309e7cf252e6bcfcd511afa46a02e035e63df66aa0",
+          "46c9acb30a1a209834f5ffa3fefababbebdae97f7ca263fb6ad3720cb79b6dfc",
+          "0e904b889647262ef831f5497669cba78d3fe394e1c6c62abffa12fd02b72599"
+        ],
+        [
+          "2e75eba834d9a1540c18e185409baab02f11d9e2eb248821838450b9f887c421",
+          "eee129ced9fe174cadbe9a170f00189840b7ced63851ac4b2911b09de17424bf",
+          "00b74028a47bbc33d33d9f4e955874890a3e6186a8728901348e52b32d163d9a",
+          "4d8b41a02283a26bbdcdf4e1d8ab91cf2eda4e8dad6a26e6faee714eb8e9824c"
+        ]
+      ],
+      "hashes": [
+        "b4615d43b68a36bb7cada944fcd210a1e3959c129e54cb0d85d5575c3c79bbea",
+        "1ca70b91ebc900b98695089057b5e2b3b00289acc0e3e1e4772e66a029ed177d",
+        "2c19ccb629e2ec36ae2281c3cd085c3d0c69bf4bb36dd40641f22787ea446f3f",
+        "32d30eeca41a70d0fa62b649ff59330483509038578a5d117d97c07dc6989cd7",
+        "afef770d2f3fedf503ec19498a30ee091558591b38d361b3869f52e70e4c02d7",
+        "d9961bc628343ffef1e7e7792ba1252869db164fa970b95786037aa97cf7f1cd",
+        "299bf898d6eeed4c444bc7014e33ea4705469d2c3606fa80ae2a5c4d89d55310",
+        "178bb59580095bbb6b1988b0229474b5d91841e4b22a9a04c94707b2d5bf2a3e",
+        "f9dadadee40b944f5bd2352cb41be30c26b2ce2e0663909035d50895ec6d3a2a",
+        "577a0c9759607a5e76c2fe429eb70f73dc16b42d075b3405d0203d5bd78c8d82"
+      ],
+      "late": 98,
+      "prefixMax": 5.218048215738236e-15,
+      "prob": "a4bc59aad87f5a886cacb18a128f1a8061b895779aa8ac1eaddeb65637331037"
+    },
+    {
+      "clocks": [
+        [
+          "ae2630293679ae3463fe9d5b0db923ab314ff9a45a01d32647703ca69d1e9d8c",
+          "c7485c58495a42154f8ee70a67c028d04ed950fbf66dc12c0da119d954e8d419",
+          "add0cf5faf8ab2ea6e31a4e2aee20e618838336eebef147f6fe11b843dc8ade7",
+          "61b00165d3775c1b8867797c86a2dbfb10e7da34be5834bf1e2a4ad4f05074e7"
+        ],
+        [
+          "c4bb2cfbba645db44dbd5e84d4b5c4cb8c920a3e2052c04ccf66e7478a367b8d",
+          "8ba1901b82f5d99b73d3038230b2dff0cd88e03bbfbb520e0bac5c7ad281c39c",
+          "97d5de1da857ce7b843cc0c6d23eb250323640a5169849f2692ac332b20e1997",
+          "221ba17c374ab30c9e7785555a6907322491883ae5c6395d7962f00d7cb0d431"
+        ]
+      ],
+      "hashes": [
+        "2c6581c406c035cb78c84f84880ca39ee19ad517a3e408cb747dc33c83c4e979",
+        "8008a4447f6a67fe23eb813945672e6ae424c16e65a397251b6fee0cd3214f25",
+        "960efc778188760032b06443cabf5216c0118a149e5b05a23371911379ebdc9f",
+        "894ecb6bf88e6ba6b84bc149f4bce158609a1f02cca7cc50bde89e12fb904914",
+        "b2f1beabbd168b931bbc419cb222f06c817c41ba2a547ef054dd07ca9b1fa84f",
+        "8a02535bbefd3303b947256286643430b00cb2aaf9e63cf1061ff80f4f22917f",
+        "ef829efa03806b9cda29f09cdcfe2b137b22fa87d1ae8509929f310601fa54ed",
+        "8801e8b63214cba622e763a84c3508825b8867fd49fde9acd4f5d22d25821584",
+        "e1344daf6684ae589a7e515ca39dfd6f7976047ac4f19541f6097bfcc05b7c4f",
+        "95d8468a7f733b5d0cc1c44608226337604f94de85a5c8d979c3bfcf2b1370c8"
+      ],
+      "late": 92,
+      "prefixMax": 4.440892098500626e-16,
+      "prob": "0f3b8f70a7b1cc26d3cbff7124cd4fe695e6334c393867b125d4093da1a1f634"
+    }
+  ],
+  "primary": "2a280975eda6c2595a574c7f3ce2fb14ab76fd0dee731d55b486c510a842ab04",
+  "registration": "d84d5d77cf39e091905f231f33d699578a04fc58",
+  "run": 4940,
+  "seeds": [
+    492001,
+    492002
+  ],
+  "source": "46d8514222afc7e161e74fb595b732e5b3fac88928cc593ec4f6de72a7b02ffe"
+}

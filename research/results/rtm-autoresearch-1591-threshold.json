@@ -1,0 +1,94 @@
+{
+  "heldTargets": 24576,
+  "newTargets": 0,
+  "overall": {
+    "coefficients": [
+      [
+        -0.0012946043596344917,
+        0.002777322076621408
+      ],
+      [
+        0.0010497884935416377,
+        0.0004286943323228599
+      ]
+    ],
+    "fullBreakEven": 0.8676557776982718,
+    "fullGain": 0.0006210941612187779,
+    "optimalAlpha": 1.0,
+    "optimalGain": 0.0006210941612187779,
+    "reversedGain": -0.0040719264362558995
+  },
+  "panels": {
+    "827": {
+      "bestMargin": 0.00046332689700842643,
+      "coefficients": [
+        [
+          -0.00130693500267005,
+          0.003367822233236433
+        ],
+        [
+          0.0008042903629474122,
+          0.0002726121489719152
+        ]
+      ],
+      "fullBreakEven": 0.8978805712481177,
+      "fullGain": 0.000531678213975497,
+      "fullRequired": null,
+      "optimalAlpha": 1.0,
+      "optimalGain": 0.000531678213975497,
+      "optimalRequired": null,
+      "reversedGain": -0.0046747572359064835,
+      "target": 0.0005683513169670706,
+      "transferAlpha": 1.0,
+      "transferMargin": 0.0004633268970084259
+    },
+    "848": {
+      "bestMargin": 0.0006848729528511607,
+      "coefficients": [
+        [
+          -0.000984532811046392,
+          0.002454000164995265
+        ],
+        [
+          0.001334447900901534,
+          0.0005223708608309874
+        ]
+      ],
+      "fullBreakEven": 0.8089504713459204,
+      "fullGain": 0.0008120770400705466,
+      "fullRequired": 0.9565067244112285,
+      "optimalAlpha": 1.0,
+      "optimalGain": 0.0008120770400705466,
+      "optimalRequired": 0.9565067244112285,
+      "reversedGain": -0.0034385329760416566,
+      "target": 0.0006272040872193859,
+      "transferAlpha": 1.0,
+      "transferMargin": 0.000684872952851162
+    },
+    "886": {
+      "bestMargin": 0.00044668309104806006,
+      "coefficients": [
+        [
+          -0.0015923452651870331,
+          0.0025101438316325257
+        ],
+        [
+          0.0010106272167759672,
+          0.000491099987165677
+        ]
+      ],
+      "fullBreakEven": 0.8875972751027504,
+      "fullGain": 0.0005195272296102902,
+      "fullRequired": null,
+      "optimalAlpha": 1.0,
+      "optimalGain": 0.0005195272296102902,
+      "optimalRequired": null,
+      "reversedGain": -0.004102489096819558,
+      "target": 0.0005728441385622301,
+      "transferAlpha": 1.0,
+      "transferMargin": 0.00044668309104806115
+    }
+  },
+  "parent": "95284c567535ffebac2a8ab99be1eaed84cbb86905f8cf19c7298e3f7637a63a",
+  "run": 1591
+}

@@ -1,0 +1,112 @@
+{
+  "heldTargets": 12288,
+  "newTargets": 0,
+  "panels": {
+    "mixed": {
+      "best": "unconditional",
+      "brier": 0.17113915416693487,
+      "policies": {
+        "constant": {
+          "below": true,
+          "gainUpper": -0.00010548209718656007,
+          "gap": 6.361577931102147e-13,
+          "loss": 0.1712446362657576,
+          "steps": 14,
+          "weights": {
+            "age_both": 0.14216999907975478,
+            "live_bilinear": 0.0,
+            "live_calibration": 0.0,
+            "live_linear": 0.1055697846950692,
+            "live_reverse": 0.7522602162251759,
+            "live_task": 0.0,
+            "phase_binary": 0.0,
+            "phase_empirical": 0.0,
+            "phase_robust": 0.0,
+            "phase_uniform": 0.0,
+            "phase_warm": 0.0
+          }
+        },
+        "down": {
+          "below": true,
+          "gainUpper": -0.00013287371112722385,
+          "gap": 2.0328790734103208e-20,
+          "levels": 4,
+          "loss": 0.1712720278790621
+        },
+        "perEpisode": {
+          "below": true,
+          "gainUpper": 0.00033540899538619376,
+          "gap": 0.0,
+          "loss": 0.17080374517254868
+        },
+        "perRequest": {
+          "below": false,
+          "gainUpper": 0.0008883151492555474,
+          "gap": 0.0,
+          "loss": 0.17025083901867932
+        },
+        "up": {
+          "below": true,
+          "gainUpper": 5.449475410623231e-05,
+          "gap": 0.0,
+          "levels": 4,
+          "loss": 0.17108465941382864
+        }
+      }
+    },
+    "pairs": {
+      "best": "phase_robust",
+      "brier": 0.18129547334628904,
+      "policies": {
+        "constant": {
+          "below": true,
+          "gainUpper": 0.00014322555751102852,
+          "gap": 5.208056208516609e-13,
+          "loss": 0.18115224779029881,
+          "steps": 18,
+          "weights": {
+            "age_both": 0.0,
+            "live_bilinear": 0.14681858585329016,
+            "live_calibration": 0.0,
+            "live_linear": 0.0,
+            "live_reverse": 0.0,
+            "live_task": 0.0,
+            "phase_binary": 0.0,
+            "phase_empirical": 0.0,
+            "phase_robust": 0.0,
+            "phase_uniform": 0.4387593222400875,
+            "phase_warm": 0.41442209190662244
+          }
+        },
+        "down": {
+          "below": true,
+          "gainUpper": 0.00012793936482984877,
+          "gap": 5.421010862427522e-20,
+          "levels": 4,
+          "loss": 0.1811675339824592
+        },
+        "perEpisode": {
+          "below": false,
+          "gainUpper": 0.0008128586996669295,
+          "gap": 0.0,
+          "loss": 0.1804826146476221
+        },
+        "perRequest": {
+          "below": false,
+          "gainUpper": 0.0020993424115291147,
+          "gap": 0.0,
+          "loss": 0.17919613093575992
+        },
+        "up": {
+          "below": true,
+          "gainUpper": 0.00013544526046640467,
+          "gap": 6.776263578034403e-20,
+          "levels": 4,
+          "loss": 0.18116002808682263
+        }
+      }
+    }
+  },
+  "run": 1058,
+  "source": "8ced820efd83195766c7e5121461005869215c46f5ce627d1bbf79348b7cea17"
+}

@@ -1,0 +1,24 @@
+{
+  "heldTargets": 2048,
+  "intervals": 2048,
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "close": true,
+      "gainLower": 0.0006757670129201094,
+      "gainUpper": 0.0006761181835767075,
+      "gap": 3.5117065659811663e-07,
+      "precise": true
+    },
+    "848": {
+      "close": true,
+      "gainLower": 0.0006177867528563944,
+      "gainUpper": 0.0006182126339895593,
+      "gap": 4.2588113316499067e-07,
+      "precise": true
+    }
+  },
+  "run": 882,
+  "simulated": true,
+  "usesHeldLabels": true
+}

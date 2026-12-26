@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "maxCenteredIncrement": 3.7798379910309773e-16,
+    "maxDualGap": 2.220446049250313e-16
+  },
+  "infeasible": true,
+  "panels": {
+    "shifted": {
+      "best": "gap",
+      "control": 0.171200492772567,
+      "lowerBrier": 0.1707156612188746,
+      "maxGain": 0.0004848315536923886,
+      "shortfall": 1.5168446307611393e-05
+    },
+    "usual": {
+      "best": "at4",
+      "control": 0.16750536724204665,
+      "lowerBrier": 0.1668603658577657,
+      "maxGain": 0.0006450013842809466,
+      "shortfall": -0.00014500138428094654
+    }
+  },
+  "run": 1746,
+  "source": "95b84516449594f1d8cd4510f8dd6bbd3814d66bc6b6c545d0a635418f0feb89"
+}

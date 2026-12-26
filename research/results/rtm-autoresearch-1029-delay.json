@@ -1,0 +1,69 @@
+{
+  "concentrated": true,
+  "heldTargets": 8192,
+  "newTargets": 0,
+  "results": {
+    "inspection": {
+      "concentrated": false,
+      "contributionBounds": [
+        -1.2941404076096703e-05,
+        0.0001099862093424438
+      ],
+      "contributionGap": 4.2095500516858065e-05,
+      "early": {
+        "endpointDistance": 0.037803075246479724,
+        "meanDiscount": 0.04561479839997355,
+        "meanLoss": 0.0014095736884340761,
+        "n": 256,
+        "resetGain": 4.404917776356488e-05,
+        "sumLoss": 0.3608508642391235
+      },
+      "late": {
+        "endpointDistance": 0.020518399222764806,
+        "meanDiscount": 0.005833980970468784,
+        "meanLoss": 9.741037130263074e-06,
+        "n": 1643,
+        "resetGain": 1.9536772467068154e-06,
+        "sumLoss": 0.016004524005022232
+      },
+      "lossGap": 0.0013998326513038131,
+      "lossGapBounds": [
+        -0.00030135158706818134,
+        0.0034473304764928137
+      ],
+      "netLoss": 0.3768553882441457
+    },
+    "rule": {
+      "concentrated": true,
+      "contributionBounds": [
+        3.165334524155406e-06,
+        0.0001492261198131367
+      ],
+      "contributionGap": 7.257861650351272e-05,
+      "early": {
+        "endpointDistance": 0.05247317764314339,
+        "meanDiscount": 0.1519889554238989,
+        "meanLoss": 0.0028301053477732883,
+        "n": 256,
+        "resetGain": 8.844079211791526e-05,
+        "sumLoss": 0.7245069690299618
+      },
+      "late": {
+        "endpointDistance": 0.024951068244430323,
+        "meanDiscount": 0.010578541275201752,
+        "meanLoss": 7.908882692220669e-05,
+        "n": 1643,
+        "resetGain": 1.5862175614402538e-05,
+        "sumLoss": 0.1299429426331856
+      },
+      "lossGap": 0.0027510165208510817,
+      "lossGapBounds": [
+        0.0006532861909638811,
+        0.005033300338750628
+      ],
+      "netLoss": 0.8544499116631474
+    }
+  },
+  "run": 1029,
+  "source": "01b2bb917e16f38b9e61626fd4dd1bd429d1335457250a71c397f948c03a66a0"
+}

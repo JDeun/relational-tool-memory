@@ -1,0 +1,148 @@
+"""Bilingual questions for a fictional makerspace equipment booking API."""
+
+ROWS = (
+    (
+        (
+            "Can I book the laser cutter for 90 minutes at a time?",
+            "Can I join a waiting list for a full laser cutter session?",
+            "A single booking covers up to two hours. Full laser cutter sessions have a waiting list.",
+            "A single booking covers up to two hours. Full laser cutter sessions have no waiting list.",
+            "A single booking covers up to one hour. Full laser cutter sessions have a waiting list.",
+            "A single booking covers up to one hour. Full laser cutter sessions have no waiting list.",
+        ),
+        (
+            "레이저 커터를 한 번에 90분 예약할 수 있나요?",
+            "레이저 커터 예약이 꽉 차면 대기를 신청할 수 있나요?",
+            "한 번에 최대 두 시간까지 예약할 수 있습니다. 마감된 레이저 커터 시간대에는 대기 신청을 받습니다.",
+            "한 번에 최대 두 시간까지 예약할 수 있습니다. 마감된 레이저 커터 시간대에는 대기 신청을 받지 않습니다.",
+            "한 번에 최대 한 시간까지 예약할 수 있습니다. 마감된 레이저 커터 시간대에는 대기 신청을 받습니다.",
+            "한 번에 최대 한 시간까지 예약할 수 있습니다. 마감된 레이저 커터 시간대에는 대기 신청을 받지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I set my microscope booking to repeat every week?",
+            "Will the lab email me a microscope booking confirmation?",
+            "The lab confirms microscope bookings by email. The system supports weekly repeats.",
+            "The lab confirms microscope bookings by text message only. The system supports weekly repeats.",
+            "The lab confirms microscope bookings by email. The system accepts one-time bookings only.",
+            "The lab confirms microscope bookings by text message only. The system accepts one-time bookings only.",
+        ),
+        (
+            "현미경 예약을 매주 반복하도록 설정할 수 있나요?",
+            "현미경 예약 확인서를 이메일로 보내 주나요?",
+            "실험실은 현미경 예약 확인서를 이메일로 보냅니다. 매주 같은 시간에 반복 예약할 수 있습니다.",
+            "실험실은 현미경 예약을 휴대폰 문자로만 확인해 줍니다. 매주 같은 시간에 반복 예약할 수 있습니다.",
+            "실험실은 현미경 예약 확인서를 이메일로 보냅니다. 일회성 예약만 가능합니다.",
+            "실험실은 현미경 예약을 휴대폰 문자로만 확인해 줍니다. 일회성 예약만 가능합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the camera kit come with a tripod?",
+            "Do I need to leave a deposit to borrow a camera?",
+            "Each camera kit includes a tripod. Borrowers must leave a refundable deposit.",
+            "Each camera kit includes a tripod. The desk lends cameras without a deposit.",
+            "The kit contains only a camera and a lens. Borrowers must leave a refundable deposit.",
+            "The kit contains only a camera and a lens. The desk lends cameras without a deposit.",
+        ),
+        (
+            "카메라 세트에 삼각대가 들어 있나요?",
+            "카메라를 빌릴 때 보증금을 맡겨야 하나요?",
+            "카메라 세트마다 삼각대가 들어 있습니다. 대여 시 보증금을 맡기고 반납할 때 돌려받습니다.",
+            "카메라 세트마다 삼각대가 들어 있습니다. 카메라는 보증금 없이 빌려줍니다.",
+            "세트에는 카메라 본체와 렌즈만 들어 있습니다. 대여 시 보증금을 맡기고 반납할 때 돌려받습니다.",
+            "세트에는 카메라 본체와 렌즈만 들어 있습니다. 카메라는 보증금 없이 빌려줍니다.",
+        ),
+    ),
+    (
+        (
+            "Can I submit an STL file to the 3D printer queue?",
+            "Will the 3D printer queue accept a six-hour job?",
+            "The queue allows up to eight hours per print. The upload form accepts STL and 3MF files.",
+            "The queue allows up to four hours per print. The upload form accepts STL and 3MF files.",
+            "The queue allows up to eight hours per print. The upload form accepts only 3MF files.",
+            "The queue allows up to four hours per print. The upload form accepts only 3MF files.",
+        ),
+        (
+            "3D 프린터 대기열에 STL 파일을 올릴 수 있나요?",
+            "출력에 여섯 시간이 걸리는 작업도 3D 프린터 대기열에 넣을 수 있나요?",
+            "대기열에 등록할 수 있는 작업은 건당 최대 여덟 시간입니다. 업로드 양식은 STL과 3MF 파일을 받습니다.",
+            "대기열에 등록할 수 있는 작업은 건당 최대 네 시간입니다. 업로드 양식은 STL과 3MF 파일을 받습니다.",
+            "대기열에 등록할 수 있는 작업은 건당 최대 여덟 시간입니다. 업로드 양식은 3MF 파일만 받습니다.",
+            "대기열에 등록할 수 있는 작업은 건당 최대 네 시간입니다. 업로드 양식은 3MF 파일만 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I reserve three electronics benches in one request?",
+            "Can I book an electronics bench ten days in advance?",
+            "Each request can cover up to four benches. Reservations open two weeks before use.",
+            "Each request can cover up to four benches. Reservations open one week before use.",
+            "Each request can cover up to two benches. Reservations open two weeks before use.",
+            "Each request can cover up to two benches. Reservations open one week before use.",
+        ),
+        (
+            "전자 공작대 세 자리를 한꺼번에 신청할 수 있나요?",
+            "이용일 열흘 전에 전자 공작대를 예약할 수 있나요?",
+            "한 번에 공작대 네 자리까지 신청할 수 있습니다. 예약은 사용일 2주 전부터 받습니다.",
+            "한 번에 공작대 네 자리까지 신청할 수 있습니다. 예약은 사용일 1주 전부터 받습니다.",
+            "한 번에 공작대 두 자리까지 신청할 수 있습니다. 예약은 사용일 2주 전부터 받습니다.",
+            "한 번에 공작대 두 자리까지 신청할 수 있습니다. 예약은 사용일 1주 전부터 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I export my 3D scan in OBJ format?",
+            "Will my scan download link still work after 48 hours?",
+            "Scan download links expire after 72 hours. The scanner exports both OBJ and PLY files.",
+            "Scan download links expire after 24 hours. The scanner exports both OBJ and PLY files.",
+            "Scan download links expire after 72 hours. The scanner exports PLY files only.",
+            "Scan download links expire after 24 hours. The scanner exports PLY files only.",
+        ),
+        (
+            "3D 스캔 결과를 OBJ 형식으로 내보낼 수 있나요?",
+            "스캔 파일 다운로드 링크가 48시간 뒤에도 유효한가요?",
+            "스캔 파일 다운로드 링크는 72시간 뒤에 만료됩니다. 스캐너는 OBJ와 PLY 형식으로 저장할 수 있습니다.",
+            "스캔 파일 다운로드 링크는 24시간 뒤에 만료됩니다. 스캐너는 OBJ와 PLY 형식으로 저장할 수 있습니다.",
+            "스캔 파일 다운로드 링크는 72시간 뒤에 만료됩니다. 스캐너는 PLY 형식으로만 저장할 수 있습니다.",
+            "스캔 파일 다운로드 링크는 24시간 뒤에 만료됩니다. 스캐너는 PLY 형식으로만 저장할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the milling machine calendar show Saturday slots?",
+            "Can I move my milling machine booking without cancelling it?",
+            "The calendar lists slots Monday through Saturday. The booking form lets you edit the date in place.",
+            "The calendar lists slots Monday through Saturday. Changing dates requires cancelling and booking again.",
+            "The calendar lists slots Monday through Friday only. The booking form lets you edit the date in place.",
+            "The calendar lists slots Monday through Friday only. Changing dates requires cancelling and booking again.",
+        ),
+        (
+            "밀링 머신 예약 달력에 토요일 시간대도 나오나요?",
+            "밀링 머신 예약을 취소하지 않고 날짜를 바꿀 수 있나요?",
+            "달력에는 월요일부터 토요일까지 예약 시간이 표시됩니다. 기존 예약 화면에서 날짜를 바로 수정할 수 있습니다.",
+            "달력에는 월요일부터 토요일까지 예약 시간이 표시됩니다. 날짜를 바꾸려면 취소 후 다시 예약해야 합니다.",
+            "달력에는 월요일부터 금요일까지만 예약 시간이 표시됩니다. 기존 예약 화면에서 날짜를 바로 수정할 수 있습니다.",
+            "달력에는 월요일부터 금요일까지만 예약 시간이 표시됩니다. 날짜를 바꾸려면 취소 후 다시 예약해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Will three speakers fit in one recording booth?",
+            "Can I add a booth reservation to my calendar with an ICS file?",
+            "The booking page provides an ICS calendar file. Each recording booth seats four speakers.",
+            "The booking page provides only a PDF receipt. Each recording booth seats four speakers.",
+            "The booking page provides an ICS calendar file. Each recording booth seats two speakers.",
+            "The booking page provides only a PDF receipt. Each recording booth seats two speakers.",
+        ),
+        (
+            "녹음 부스 한 칸에 출연자 세 명이 앉을 수 있나요?",
+            "부스 예약을 ICS 파일로 받아 제 일정표에 추가할 수 있나요?",
+            "예약 페이지에서 일정 등록용 ICS 파일을 제공합니다. 녹음 부스에는 출연자 네 명이 앉을 수 있습니다.",
+            "예약 페이지에서는 PDF 영수증만 제공합니다. 녹음 부스에는 출연자 네 명이 앉을 수 있습니다.",
+            "예약 페이지에서 일정 등록용 ICS 파일을 제공합니다. 녹음 부스에는 출연자 두 명이 앉을 수 있습니다.",
+            "예약 페이지에서는 PDF 영수증만 제공합니다. 녹음 부스에는 출연자 두 명이 앉을 수 있습니다.",
+        ),
+    ),
+)

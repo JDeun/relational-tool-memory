@@ -1,0 +1,148 @@
+"""Fresh bilingual measurement and attribute templates for a direct replication."""
+
+ROWS = (
+    (
+        (
+            "Does the charging API predict a charging time of less than 6 h?",
+            "Is the charger indoors?",
+            "The charger is indoors and charging takes 336 min.",
+            "The charger is outdoors and charging takes 336 min.",
+            "The charger is indoors and charging takes 387 min.",
+            "The charger is outdoors and charging takes 387 min.",
+        ),
+        (
+            "충전 API에 나온 예상 충전 시간이 6 h 미만인가요?",
+            "충전기가 실내에 있나요?",
+            "실내 충전기의 충전 시간은 336 min입니다.",
+            "실외 충전기의 충전 시간은 336 min입니다.",
+            "실내 충전기의 충전 시간은 387 min입니다.",
+            "실외 충전기의 충전 시간은 387 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the forestry API list a tree height of more than 8 m?",
+            "Is the tree a birch?",
+            "The birch is 842 cm tall.",
+            "The willow is 842 cm tall.",
+            "The birch is 768 cm tall.",
+            "The willow is 768 cm tall.",
+        ),
+        (
+            "산림 API에 기록된 나무의 높이가 8 m를 초과하나요?",
+            "나무의 종류가 자작나무인가요?",
+            "자작나무의 높이는 842 cm입니다.",
+            "버드나무의 높이는 842 cm입니다.",
+            "자작나무의 높이는 768 cm입니다.",
+            "버드나무의 높이는 768 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP alert tool play a sound for more than 2 s?",
+            "Is the alert sound a bell?",
+            "The alert plays a bell sound for 2230 ms.",
+            "The alert plays a whistle sound for 2230 ms.",
+            "The alert plays a bell sound for 1780 ms.",
+            "The alert plays a whistle sound for 1780 ms.",
+        ),
+        (
+            "MCP 경보 도구의 경보음 재생 시간이 2 s를 초과하나요?",
+            "경보음이 종소리인가요?",
+            "경보음으로 종소리를 2230 ms 동안 재생합니다.",
+            "경보음으로 휘슬 소리를 2230 ms 동안 재생합니다.",
+            "경보음으로 종소리를 1780 ms 동안 재생합니다.",
+            "경보음으로 휘슬 소리를 1780 ms 동안 재생합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP irrigation tool water the herbs for less than 7 min?",
+            "Is the herb basil?",
+            "The irrigation system waters the basil for 393 s.",
+            "The irrigation system waters the mint for 393 s.",
+            "The irrigation system waters the basil for 443 s.",
+            "The irrigation system waters the mint for 443 s.",
+        ),
+        (
+            "MCP 급수 도구에 설정된 허브 급수 시간이 7 min 미만인가요?",
+            "급수 대상인 허브가 바질인가요?",
+            "급수 장치는 바질에 393 s 동안 물을 줍니다.",
+            "급수 장치는 민트에 393 s 동안 물을 줍니다.",
+            "급수 장치는 바질에 443 s 동안 물을 줍니다.",
+            "급수 장치는 민트에 443 s 동안 물을 줍니다.",
+        ),
+    ),
+    (
+        (
+            "Does the landscaping library draw a flower bed less than 5 m wide?",
+            "Is the flower bed oval?",
+            "The flower bed is oval and measures 468 cm across.",
+            "The flower bed is rectangular and measures 468 cm across.",
+            "The flower bed is oval and measures 534 cm across.",
+            "The flower bed is rectangular and measures 534 cm across.",
+        ),
+        (
+            "조경 라이브러리가 그리는 화단의 폭이 5 m 미만인가요?",
+            "화단의 모양이 타원형인가요?",
+            "화단은 타원형이며 폭은 468 cm입니다.",
+            "화단은 직사각형이며 폭은 468 cm입니다.",
+            "화단은 타원형이며 폭은 534 cm입니다.",
+            "화단은 직사각형이며 폭은 534 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the hiking library estimate a hike of more than 5 h?",
+            "Does the trail end at a waterfall?",
+            "The trail ends at a waterfall and the hike takes 326 min.",
+            "The trail ends at a cave and the hike takes 326 min.",
+            "The trail ends at a waterfall and the hike takes 273 min.",
+            "The trail ends at a cave and the hike takes 273 min.",
+        ),
+        (
+            "등산 라이브러리의 예상 산행 시간이 5 h를 초과하나요?",
+            "등산로의 종점이 폭포인가요?",
+            "등산로의 종점은 폭포이며 산행 시간은 326 min입니다.",
+            "등산로의 종점은 동굴이며 산행 시간은 326 min입니다.",
+            "등산로의 종점은 폭포이며 산행 시간은 273 min입니다.",
+            "등산로의 종점은 동굴이며 산행 시간은 273 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the fitness framework schedule a workout of more than 5 min?",
+            "Is the workout cycling?",
+            "The scheduled workout is cycling for 338 s.",
+            "The scheduled workout is swimming for 338 s.",
+            "The scheduled workout is cycling for 269 s.",
+            "The scheduled workout is swimming for 269 s.",
+        ),
+        (
+            "운동 프레임워크에 설정된 운동 시간이 5 min을 초과하나요?",
+            "운동 종목이 자전거 타기인가요?",
+            "운동 종목은 자전거 타기이고 운동 시간은 338 s입니다.",
+            "운동 종목은 수영이고 운동 시간은 338 s입니다.",
+            "운동 종목은 자전거 타기이고 운동 시간은 269 s입니다.",
+            "운동 종목은 수영이고 운동 시간은 269 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the fireworks framework display a burst for less than 6 s?",
+            "Is the burst shaped like a star?",
+            "The burst is shaped like a star and lasts 5760 ms.",
+            "The burst is shaped like a heart and lasts 5760 ms.",
+            "The burst is shaped like a star and lasts 6280 ms.",
+            "The burst is shaped like a heart and lasts 6280 ms.",
+        ),
+        (
+            "불꽃놀이 프레임워크에서 불꽃의 표시 시간이 6 s 미만인가요?",
+            "불꽃이 별 모양인가요?",
+            "별 모양 불꽃의 표시 시간은 5760 ms입니다.",
+            "하트 모양 불꽃의 표시 시간은 5760 ms입니다.",
+            "별 모양 불꽃의 표시 시간은 6280 ms입니다.",
+            "하트 모양 불꽃의 표시 시간은 6280 ms입니다.",
+        ),
+    ),
+)

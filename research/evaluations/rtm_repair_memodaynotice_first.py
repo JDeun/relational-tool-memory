@@ -1,0 +1,258 @@
+ROWS = (
+    (
+        (
+            "Can I rent a bicycle at the lakeside kiosk right now?",
+            "The lakeside kiosk has bicycles available to rent.",
+            "Every rental bicycle at the lakeside kiosk is out on loan.",
+            "You can pick up a rental bike now at the lakeside kiosk.",
+            "The lakeside kiosk has put bicycle rentals on hold.",
+        ),
+        (
+            "지금 호숫가 매점에서 자전거를 빌릴 수 있나요?",
+            "호숫가 매점에 대여할 수 있는 자전거가 있습니다.",
+            "호숫가 매점의 대여용 자전거는 모두 대여 중입니다.",
+            "지금 호숫가 매점에 가면 자전거를 빌릴 수 있습니다.",
+            "호숫가 매점에서 자전거 대여를 잠시 중단했습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the indoor pool open to the public now?",
+            "The indoor pool is currently open for public swimming.",
+            "The indoor pool is reserved exclusively for team practice right now.",
+            "Members of the public can swim in the indoor pool now.",
+            "The indoor pool is closed to the public at present.",
+        ),
+        (
+            "지금 일반인도 실내 수영장을 이용할 수 있나요?",
+            "현재 실내 수영장은 일반인에게 개방되어 있습니다.",
+            "지금은 선수단 훈련 시간이라 실내 수영장을 선수단만 이용합니다.",
+            "지금은 일반인도 실내 수영장에서 수영할 수 있습니다.",
+            "현재 실내 수영장은 일반인에게 개방하지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Is my order ready for pickup at the shop now?",
+            "Your order is waiting for you at the shop's pickup counter.",
+            "The shop is still preparing your order for collection.",
+            "You can collect your order from the shop now.",
+            "Your order isn't ready for pickup at the shop yet.",
+        ),
+        (
+            "지금 매장에서 제가 주문한 상품을 받을 수 있나요?",
+            "주문하신 상품이 매장 수령대에 준비되어 있습니다.",
+            "매장에서 아직 고객님의 주문 상품을 준비하고 있습니다.",
+            "지금 매장에 오시면 주문하신 상품을 받아 가실 수 있습니다.",
+            "주문하신 상품은 아직 매장에서 수령할 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I still reserve a balcony seat for tonight's play?",
+            "Balcony seats are still available to book for tonight's play.",
+            "Every balcony seat for tonight's play has been booked.",
+            "You can still book a seat in the balcony for tonight's performance.",
+            "The theater has closed balcony reservations for tonight's play.",
+        ),
+        (
+            "지금도 오늘 저녁 연극의 발코니석을 예매할 수 있나요?",
+            "오늘 저녁 연극에 예매 가능한 발코니석이 남아 있습니다.",
+            "오늘 저녁 연극의 발코니석은 모두 매진됐습니다.",
+            "지금도 오늘 저녁 공연의 발코니석을 예약하실 수 있습니다.",
+            "극장에서 오늘 저녁 연극의 발코니석 예매를 마감했습니다.",
+        ),
+    ),
+    (
+        (
+            "Can visitors get a printed trail map at the park entrance now?",
+            "Printed trail maps are available at the park entrance.",
+            "The park entrance booth has run out of printed trail maps.",
+            "Visitors can pick up paper trail maps as they enter the park.",
+            "The park entrance currently offers digital trail maps only.",
+        ),
+        (
+            "지금 공원 입구에서 종이 산책로 지도를 받을 수 있나요?",
+            "공원 입구에 인쇄된 산책로 지도가 준비되어 있습니다.",
+            "공원 입구 안내소의 종이 산책로 지도가 다 떨어졌습니다.",
+            "공원에 들어갈 때 입구에서 종이 산책로 지도를 받아 가실 수 있습니다.",
+            "현재 공원 입구에서는 산책로 지도를 디지털로만 제공합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I use a piano practice room at the music center immediately?",
+            "The music center has a vacant piano room ready for practice.",
+            "All the piano practice rooms at the music center are occupied.",
+            "You can start practicing in an available piano room at the music center now.",
+            "You will have to wait for a piano room at the music center.",
+        ),
+        (
+            "지금 음악 센터에 바로 쓸 수 있는 피아노 연습실이 있나요?",
+            "음악 센터에 바로 연습할 수 있는 빈 피아노 연습실이 있습니다.",
+            "음악 센터의 피아노 연습실은 모두 사용 중입니다.",
+            "음악 센터의 피아노 연습실에서 지금 바로 연습을 시작하실 수 있습니다.",
+            "음악 센터에서 피아노 연습실을 쓰려면 기다리셔야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can visitors enter the sculpture garden now?",
+            "The sculpture garden has reopened to visitors.",
+            "The sculpture garden is closed to visitors right now.",
+            "Visitors are welcome inside the sculpture garden at present.",
+            "The museum has suspended visitor access to the sculpture garden.",
+        ),
+        (
+            "지금 관람객이 조각 정원에 들어갈 수 있나요?",
+            "조각 정원이 관람객에게 다시 개방됐습니다.",
+            "지금은 관람객이 조각 정원에 들어갈 수 없습니다.",
+            "현재 관람객은 조각 정원 안으로 들어가셔도 됩니다.",
+            "미술관에서 관람객의 조각 정원 출입을 잠시 중단했습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the station's luggage desk accepting bags for storage now?",
+            "The station's luggage desk is taking bags for storage.",
+            "The station's luggage desk is handling collections only right now.",
+            "Travelers can leave their bags at the station's luggage desk now.",
+            "The station has paused new luggage deposits at the desk.",
+        ),
+        (
+            "지금 역 수하물 보관소에 짐을 맡길 수 있나요?",
+            "역 수하물 보관소에서 짐을 받고 있습니다.",
+            "지금은 역 수하물 보관소에서 맡긴 짐을 찾는 일만 가능합니다.",
+            "지금 역 수하물 보관소에 짐을 맡기실 수 있습니다.",
+            "역 수하물 보관소가 새로 짐을 받는 일을 잠시 중단했습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I drop off a return parcel at the corner shop right now?",
+            "The corner shop is accepting return parcels at the counter.",
+            "The corner shop has suspended drop-offs of return parcels.",
+            "You can leave your parcel at the corner shop for return shipping.",
+            "The corner shop isn't taking parcels for return shipping at present.",
+        ),
+        (
+            "지금 모퉁이 가게에 반품 택배를 접수할 수 있나요?",
+            "모퉁이 가게에서 반품 택배를 받고 있습니다.",
+            "모퉁이 가게에서 반품 택배 접수를 중단했습니다.",
+            "지금 모퉁이 가게에 반품 택배를 맡기실 수 있습니다.",
+            "현재 모퉁이 가게는 반품 택배를 받지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the café offer table service on the patio right now?",
+            "Waiters are taking orders at the café's patio tables.",
+            "The café currently offers table service indoors only.",
+            "Customers can get table service on the café patio now.",
+            "The café has stopped table service on the patio.",
+        ),
+        (
+            "지금 카페 야외 테라스에서도 테이블 서비스를 받을 수 있나요?",
+            "카페 직원이 야외 테라스 테이블에서도 주문을 받고 있습니다.",
+            "현재 카페에서는 실내 손님에게만 테이블 서비스를 제공합니다.",
+            "지금은 카페 테라스에서도 직원이 테이블까지 음료를 가져다드립니다.",
+            "카페에서 야외 테라스 테이블 서비스를 중단했습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the museum's audio guide currently include a Korean narration?",
+            "Korean narration is available on the museum's audio guide.",
+            "Korean is missing from the museum's current audio guide languages.",
+            "Museum visitors can select Korean for the audio tour.",
+            "The museum's audio guide doesn't offer narration in Korean.",
+        ),
+        (
+            "현재 박물관 음성 안내에 한국어 해설이 포함되어 있나요?",
+            "박물관 음성 안내에서 한국어 해설을 들을 수 있습니다.",
+            "현재 박물관 음성 안내의 언어 목록에 한국어가 빠져 있습니다.",
+            "박물관 관람객은 음성 해설 언어로 한국어를 선택할 수 있습니다.",
+            "박물관 음성 안내는 한국어 해설을 제공하지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I print in color at the library now?",
+            "The library's color printer is available for use.",
+            "The library currently offers black and white printing only.",
+            "Library visitors can print documents in color right now.",
+            "Color printing is temporarily unavailable at the library.",
+        ),
+        (
+            "지금 도서관에서 컬러 인쇄를 할 수 있나요?",
+            "도서관의 컬러 프린터를 이용할 수 있습니다.",
+            "현재 도서관에서는 흑백 인쇄만 가능합니다.",
+            "지금 도서관 이용자는 문서를 컬러로 출력할 수 있습니다.",
+            "도서관에서 컬러 인쇄를 일시적으로 이용할 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Is there a dryer I can use immediately at the laundromat?",
+            "The laundromat has an empty dryer ready to use.",
+            "Every dryer at the laundromat is in use.",
+            "You can use a dryer at the laundromat without waiting.",
+            "You'll have to wait for a dryer at the laundromat.",
+        ),
+        (
+            "지금 셀프 빨래방에 바로 사용할 수 있는 건조기가 있나요?",
+            "셀프 빨래방에 바로 쓸 수 있는 빈 건조기가 있습니다.",
+            "셀프 빨래방의 건조기는 모두 사용 중입니다.",
+            "셀프 빨래방에서 기다리지 않고 건조기를 쓸 수 있습니다.",
+            "셀프 빨래방에서 건조기를 쓰려면 기다리셔야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the bookstore offer gift wrapping at checkout now?",
+            "The bookstore offers gift wrapping at the checkout counter.",
+            "The bookstore has discontinued gift wrapping at checkout.",
+            "You can have your books gift wrapped at the register now.",
+            "Gift wrapping isn't available at the bookstore's checkout counter.",
+        ),
+        (
+            "현재 서점 계산대에서 선물 포장을 해 주나요?",
+            "서점 계산대에서 선물 포장 서비스를 제공합니다.",
+            "서점에서 계산대 선물 포장 서비스를 종료했습니다.",
+            "지금 계산대에서 책을 선물용으로 포장해 달라고 하시면 됩니다.",
+            "서점 계산대에서는 선물 포장을 해 드리지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "Can my group still reserve the riverside picnic shelter for tomorrow afternoon?",
+            "The riverside picnic shelter is available for your group to reserve for tomorrow afternoon.",
+            "Another group has reserved the riverside picnic shelter for all of tomorrow afternoon.",
+            "Your group can still secure the riverside picnic shelter for tomorrow afternoon.",
+            "Reservations for the riverside picnic shelter have closed for tomorrow afternoon.",
+        ),
+        (
+            "지금 내일 오후에 쓸 강변 피크닉 쉼터를 단체로 예약할 수 있나요?",
+            "내일 오후에 강변 피크닉 쉼터를 이용하는 단체 예약이 가능합니다.",
+            "다른 단체가 내일 오후 내내 강변 피크닉 쉼터를 쓰기로 예약했습니다.",
+            "아직 내일 오후에 강변 피크닉 쉼터를 단체로 예약할 수 있습니다.",
+            "내일 오후 강변 피크닉 쉼터의 단체 예약이 마감됐습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I download the gallery's current exhibition catalog now?",
+            "The gallery's current exhibition catalog is available for download.",
+            "The current exhibition catalog can only be read online.",
+            "You can save a copy of the current exhibition catalog from the gallery's website.",
+            "The gallery has disabled downloads of the current exhibition catalog.",
+        ),
+        (
+            "갤러리에서 지금 열리는 전시의 도록을 내려받을 수 있나요?",
+            "갤러리에서 현재 열리는 전시의 도록을 다운로드할 수 있습니다.",
+            "현재 전시 도록은 온라인 열람만 가능합니다.",
+            "갤러리 웹사이트에서 이번 전시의 도록을 파일로 저장할 수 있습니다.",
+            "갤러리에서 이번 전시 도록의 다운로드 기능을 꺼 두었습니다.",
+        ),
+    ),
+)

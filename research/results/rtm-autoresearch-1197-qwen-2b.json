@@ -1,0 +1,24 @@
+{
+  "fit": "9cf512e1ef0ae23bcbbed1a28870a050c9ba4546dd6cfb5c600e18b9427d9f12",
+  "identicalBlocks": 64,
+  "identicalSteps": 2048,
+  "mixed": {
+    "gain": 0.0001491276772381256,
+    "vsNoBit": 9.224555407905122e-05,
+    "vsPrior": 0.0,
+    "winsPrior": 0
+  },
+  "model": "qwen-2b",
+  "newTargets": 0,
+  "original": "ac0ac3209c06f301baf00bd841d6b9a860bbb5b78187d66217fce183600fcd2f",
+  "pairs": {
+    "gain": 0.00010693260449642916,
+    "vsNoBit": -5.732508172734407e-06,
+    "vsPrior": 0.0,
+    "winsPrior": 0
+  },
+  "pass": false,
+  "priorDrift": 2.220446049250313e-16,
+  "run": 1197,
+  "source": "167fb4f08bbaf4eef5bab20607492b676c9419610b24831076af2ccbfeaa3e8a"
+}

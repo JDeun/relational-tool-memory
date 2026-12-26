@@ -1,0 +1,133 @@
+{
+  "closeTimingOnly": {
+    "recent": false,
+    "uncertainty": false,
+    "value": false
+  },
+  "heldTargets": 3072,
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "both": 0.1884530550722535,
+      "differentSelections": 6,
+      "fixed": {
+        "recent": {
+          "below": false,
+          "best": 0.19177890047898566,
+          "gain": 0.0006573265370735566,
+          "novel": 0.0010683481155813876
+        },
+        "uncertainty": {
+          "below": false,
+          "best": 0.19097872839953595,
+          "gain": 0.0008650987943166885,
+          "novel": 0.0011593361172627676
+        },
+        "value": {
+          "below": false,
+          "best": 0.19200674434028334,
+          "gain": 0.0010210459372400615,
+          "novel": 0.0014966132375711604
+        }
+      },
+      "immediate": 0.189392956841423,
+      "novelGain": 0.0016843733621678698,
+      "optimalTimes": [
+        14,
+        4,
+        5,
+        3,
+        4,
+        2,
+        0,
+        0
+      ],
+      "reselectGain": 7.633469513005564e-05,
+      "sameSelection": 0.18852938976738354,
+      "timingGain": 0.0008635670740394513,
+      "totalGain": 0.0009399017691695069
+    },
+    "848": {
+      "both": 0.19192733276090815,
+      "differentSelections": 8,
+      "fixed": {
+        "recent": {
+          "below": false,
+          "best": 0.19302496656303494,
+          "gain": 0.0012061153136272782,
+          "novel": 0.0015454090286301447
+        },
+        "uncertainty": {
+          "below": false,
+          "best": 0.19322450079588668,
+          "gain": 0.001194355719486442,
+          "novel": 0.0009091741878806288
+        },
+        "value": {
+          "below": false,
+          "best": 0.19299611841012781,
+          "gain": 0.0008047312298745977,
+          "novel": 0.0007056459286586778
+        }
+      },
+      "immediate": 0.19308169397463393,
+      "novelGain": 0.0009573765425546056,
+      "optimalTimes": [
+        17,
+        5,
+        0,
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      "reselectGain": 0.000907267567774825,
+      "sameSelection": 0.192834600328683,
+      "timingGain": 0.00024709364595095986,
+      "totalGain": 0.001154361213725785
+    },
+    "886": {
+      "both": 0.17980703753814892,
+      "differentSelections": 7,
+      "fixed": {
+        "recent": {
+          "below": false,
+          "best": 0.1809421860089686,
+          "gain": 0.0009502468420767571,
+          "novel": 0.0003344699212164472
+        },
+        "uncertainty": {
+          "below": false,
+          "best": 0.1808950198692566,
+          "gain": 0.0009825778305328457,
+          "novel": 0.0008105501607855208
+        },
+        "value": {
+          "below": false,
+          "best": 0.18130592435045173,
+          "gain": 0.0010782101720015938,
+          "novel": 0.0005985499327840463
+        }
+      },
+      "immediate": 0.18035908752016416,
+      "novelGain": 0.0002498553167335904,
+      "optimalTimes": [
+        19,
+        4,
+        2,
+        3,
+        3,
+        1,
+        0,
+        0
+      ],
+      "reselectGain": 0.0004074610240329005,
+      "sameSelection": 0.18021449856218183,
+      "timingGain": 0.00014458895798237026,
+      "totalGain": 0.0005520499820152707
+    }
+  },
+  "run": 899,
+  "usesHeldLabels": true
+}

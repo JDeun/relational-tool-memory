@@ -1,0 +1,148 @@
+"""Eight fictional tool settings in English and Korean."""
+
+ROWS = (
+    (
+        (
+            "Is the repository archive a ZIP file?",
+            "Is the export destination a USB drive?",
+            "The repository export is a ZIP file on a USB drive.",
+            "The repository export is a ZIP file on the internal drive.",
+            "The repository export is a TAR file on a USB drive.",
+            "The repository export is a TAR file on the internal drive.",
+        ),
+        (
+            "저장소를 ZIP 파일로 내보냈나요?",
+            "내보낸 파일의 저장 위치가 USB 드라이브인가요?",
+            "저장소를 ZIP 파일로 만들어 USB 드라이브에 저장했습니다.",
+            "저장소를 ZIP 파일로 만들어 내장 드라이브에 저장했습니다.",
+            "저장소를 TAR 파일로 만들어 USB 드라이브에 저장했습니다.",
+            "저장소를 TAR 파일로 만들어 내장 드라이브에 저장했습니다.",
+        ),
+    ),
+    (
+        (
+            "Was this bike rented for 30 minutes?",
+            "Was this bike unlocked with a QR code?",
+            "A QR code unlocked the bike for a 30-minute rental.",
+            "A PIN unlocked the bike for a 30-minute rental.",
+            "A QR code unlocked the bike for a 60-minute rental.",
+            "A PIN unlocked the bike for a 60-minute rental.",
+        ),
+        (
+            "이번 자전거 대여 시간은 30분이었나요?",
+            "QR 코드로 자전거 잠금을 해제했나요?",
+            "QR 코드로 잠금을 해제했고 대여 시간은 30분이었습니다.",
+            "PIN으로 잠금을 해제했고 대여 시간은 30분이었습니다.",
+            "QR 코드로 잠금을 해제했고 대여 시간은 60분이었습니다.",
+            "PIN으로 잠금을 해제했고 대여 시간은 60분이었습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the laser cutter set to 60% power?",
+            "Is the cutting speed 10 mm per second?",
+            "Laser power is 60% and cutting speed is 10 mm/s.",
+            "Laser power is 60% and cutting speed is 20 mm/s.",
+            "Laser power is 80% and cutting speed is 10 mm/s.",
+            "Laser power is 80% and cutting speed is 20 mm/s.",
+        ),
+        (
+            "레이저 절단기의 출력 설정이 60%인가요?",
+            "절단 속도가 초당 10mm인가요?",
+            "레이저 출력은 60%이고 절단 속도는 초당 10mm입니다.",
+            "레이저 출력은 60%이고 절단 속도는 초당 20mm입니다.",
+            "레이저 출력은 80%이고 절단 속도는 초당 10mm입니다.",
+            "레이저 출력은 80%이고 절단 속도는 초당 20mm입니다.",
+        ),
+    ),
+    (
+        (
+            "Will the next timer event open the curtains?",
+            "Is that event set for 7 a.m.?",
+            "The next timer event will open the curtains at 7 a.m.",
+            "The next timer event will open the curtains at 9 a.m.",
+            "The next timer event will close the curtains at 7 a.m.",
+            "The next timer event will close the curtains at 9 a.m.",
+        ),
+        (
+            "다음 예약 동작은 커튼을 여는 건가요?",
+            "그 동작이 오전 7시로 예약돼 있나요?",
+            "다음 예약은 오전 7시에 커튼을 여는 동작입니다.",
+            "다음 예약은 오전 9시에 커튼을 여는 동작입니다.",
+            "다음 예약은 오전 7시에 커튼을 닫는 동작입니다.",
+            "다음 예약은 오전 9시에 커튼을 닫는 동작입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the metronome set to 90 beats per minute?",
+            "Does it count three beats per bar?",
+            "The metronome runs at 90 BPM with three beats per bar.",
+            "The metronome runs at 90 BPM with four beats per bar.",
+            "The metronome runs at 120 BPM with three beats per bar.",
+            "The metronome runs at 120 BPM with four beats per bar.",
+        ),
+        (
+            "메트로놈 속도가 분당 90박인가요?",
+            "한 마디에 세 박자씩 세나요?",
+            "메트로놈은 분당 90박으로 한 마디에 세 박자씩 셉니다.",
+            "메트로놈은 분당 90박으로 한 마디에 네 박자씩 셉니다.",
+            "메트로놈은 분당 120박으로 한 마디에 세 박자씩 셉니다.",
+            "메트로놈은 분당 120박으로 한 마디에 네 박자씩 셉니다.",
+        ),
+    ),
+    (
+        (
+            "Does the seeder plant seeds 5 cm apart?",
+            "Is the planting depth 2 cm?",
+            "The seeder plants seeds 2 cm deep and 5 cm apart.",
+            "The seeder plants seeds 4 cm deep and 5 cm apart.",
+            "The seeder plants seeds 2 cm deep and 8 cm apart.",
+            "The seeder plants seeds 4 cm deep and 8 cm apart.",
+        ),
+        (
+            "파종기가 씨앗을 5cm 간격으로 심나요?",
+            "씨앗을 심는 깊이가 2cm인가요?",
+            "파종기는 씨앗을 2cm 깊이에 5cm 간격으로 심습니다.",
+            "파종기는 씨앗을 4cm 깊이에 5cm 간격으로 심습니다.",
+            "파종기는 씨앗을 2cm 깊이에 8cm 간격으로 심습니다.",
+            "파종기는 씨앗을 4cm 깊이에 8cm 간격으로 심습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the microscope using the 10× objective?",
+            "Is the specimen lit from below?",
+            "The microscope uses the 10× objective and lights the specimen from below.",
+            "The microscope uses the 10× objective and lights the specimen from above.",
+            "The microscope uses the 40× objective and lights the specimen from below.",
+            "The microscope uses the 40× objective and lights the specimen from above.",
+        ),
+        (
+            "현미경이 10배 대물렌즈를 사용 중인가요?",
+            "표본 아래에서 빛을 비추나요?",
+            "10배 대물렌즈를 사용하고 표본 아래에서 빛을 비춥니다.",
+            "10배 대물렌즈를 사용하고 표본 위에서 빛을 비춥니다.",
+            "40배 대물렌즈를 사용하고 표본 아래에서 빛을 비춥니다.",
+            "40배 대물렌즈를 사용하고 표본 위에서 빛을 비춥니다.",
+        ),
+    ),
+    (
+        (
+            "Is the voicemail greeting in Spanish?",
+            "Is the message recording limit one minute?",
+            "Messages are limited to one minute. The greeting is in Spanish.",
+            "Messages are limited to two minutes. The greeting is in Spanish.",
+            "Messages are limited to one minute. The greeting is in French.",
+            "Messages are limited to two minutes. The greeting is in French.",
+        ),
+        (
+            "음성사서함 안내 멘트가 스페인어인가요?",
+            "메시지 녹음 제한 시간이 1분인가요?",
+            "녹음은 최대 1분까지 가능하며 안내 멘트는 스페인어입니다.",
+            "녹음은 최대 2분까지 가능하며 안내 멘트는 스페인어입니다.",
+            "녹음은 최대 1분까지 가능하며 안내 멘트는 프랑스어입니다.",
+            "녹음은 최대 2분까지 가능하며 안내 멘트는 프랑스어입니다.",
+        ),
+    ),
+)

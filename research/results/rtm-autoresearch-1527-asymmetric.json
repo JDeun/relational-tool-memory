@@ -1,0 +1,56 @@
+{
+  "newTargets": 0,
+  "reference": "ebc6399d31f7e38d979513fa79b8af9886bc54194a466afcfdb1562386027b7a",
+  "results": {
+    "shifted": {
+      "diagonal": 0.0004974820840519811,
+      "indices": [
+        4784,
+        6302
+      ],
+      "pairs": 42016324,
+      "rowSummary": "efe5340768f6add00979e0f4ad08a47bc3205438194966874effb8354abaa5ed",
+      "size": [
+        6482,
+        6482
+      ],
+      "thresholds": [
+        1.0804769662977018,
+        0.1390289417383015
+      ],
+      "unresolved": 2126175,
+      "upper": {
+        "below": false,
+        "denominator": "1125899906842624",
+        "gain": 0.0006784355713893575,
+        "numerator": "763850546626"
+      }
+    },
+    "usual": {
+      "diagonal": 0.00023879718980790443,
+      "indices": [
+        6048,
+        6262
+      ],
+      "pairs": 40424164,
+      "rowSummary": "d7b91ff3b221956d189684fa193901e645476bb0783cea6ed07771a2ef995706",
+      "size": [
+        6358,
+        6358
+      ],
+      "thresholds": [
+        0.3009422676619633,
+        0.08282192078338402
+      ],
+      "unresolved": 0,
+      "upper": {
+        "below": true,
+        "denominator": "1125899906842624",
+        "gain": 0.00031147783227858383,
+        "numerator": "350692862346"
+      }
+    }
+  },
+  "run": 1527,
+  "scale": 1125899906842624
+}

@@ -1,0 +1,5529 @@
+{
+  "cases": [
+    {
+      "callThreshold": "3/328",
+      "copy": "0",
+      "d": "1/16",
+      "e": "0",
+      "maxX": "0",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "243/256",
+            "left": "243/256",
+            "right": "243/256",
+            "tree": "0/01",
+            "utilityIndependent": "243/256",
+            "worst": "243/256"
+          },
+          "independent": {
+            "calls": "41/32",
+            "hitIndependent": "243/256",
+            "left": "243/256",
+            "right": "243/256",
+            "tree": "0/01",
+            "utilityIndependent": "243/256",
+            "worst": "243/256"
+          },
+          "mixedValue": "243/256",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0/0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "243/256",
+            "left": "243/256",
+            "right": "243/256",
+            "tree": "00/01",
+            "utilityIndependent": "243/256",
+            "worst": "243/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "243/256",
+            "left": "3847/4096",
+            "right": "3847/4096",
+            "tree": "0/01",
+            "utilityIndependent": "3847/4096",
+            "worst": "3847/4096"
+          },
+          "independent": {
+            "calls": "41/32",
+            "hitIndependent": "243/256",
+            "left": "3847/4096",
+            "right": "3847/4096",
+            "tree": "0/01",
+            "utilityIndependent": "3847/4096",
+            "worst": "3847/4096"
+          },
+          "mixedValue": "3847/4096",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "15/16",
+            "left": "119/128",
+            "right": "119/128",
+            "tree": "0/0",
+            "utilityIndependent": "119/128",
+            "worst": "119/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "243/256",
+            "left": "239/256",
+            "right": "239/256",
+            "tree": "00/01",
+            "utilityIndependent": "239/256",
+            "worst": "239/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "mixedValue": "15/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "15/16",
+            "left": "59/64",
+            "right": "59/64",
+            "tree": "0/0",
+            "utilityIndependent": "59/64",
+            "worst": "59/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "243/256",
+            "left": "235/256",
+            "right": "235/256",
+            "tree": "00/01",
+            "utilityIndependent": "235/256",
+            "worst": "235/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "mixedValue": "15/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "15/16",
+            "left": "7/8",
+            "right": "7/8",
+            "tree": "0/0",
+            "utilityIndependent": "7/8",
+            "worst": "7/8"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "243/256",
+            "left": "211/256",
+            "right": "211/256",
+            "tree": "00/01",
+            "utilityIndependent": "211/256",
+            "worst": "211/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "3/4",
+      "d": "1/16",
+      "e": "0",
+      "maxX": "0",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "mixedValue": "15/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0/0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "00/00",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "mixedValue": "15/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "15/16",
+            "left": "119/128",
+            "right": "119/128",
+            "tree": "0/0",
+            "utilityIndependent": "119/128",
+            "worst": "119/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "15/16",
+            "left": "59/64",
+            "right": "59/64",
+            "tree": "00/00",
+            "utilityIndependent": "59/64",
+            "worst": "59/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "mixedValue": "15/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "15/16",
+            "left": "59/64",
+            "right": "59/64",
+            "tree": "0/0",
+            "utilityIndependent": "59/64",
+            "worst": "59/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "15/16",
+            "left": "29/32",
+            "right": "29/32",
+            "tree": "00/00",
+            "utilityIndependent": "29/32",
+            "worst": "29/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          },
+          "mixedValue": "15/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "15/16",
+            "left": "7/8",
+            "right": "7/8",
+            "tree": "0/0",
+            "utilityIndependent": "7/8",
+            "worst": "7/8"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "15/16",
+            "left": "13/16",
+            "right": "13/16",
+            "tree": "00/00",
+            "utilityIndependent": "13/16",
+            "worst": "13/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "15/16",
+            "left": "15/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "15/16",
+            "worst": "15/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "29/184",
+      "copy": "0",
+      "d": "3/8",
+      "e": "0",
+      "maxX": "0",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "7/8",
+            "right": "7/8",
+            "tree": "01/01",
+            "utilityIndependent": "7/8",
+            "worst": "7/8"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "7/8",
+            "right": "7/8",
+            "tree": "01/01",
+            "utilityIndependent": "7/8",
+            "worst": "7/8"
+          },
+          "mixedValue": "7/8",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "3/4",
+            "right": "3/4",
+            "tree": "0/1",
+            "utilityIndependent": "3/4",
+            "worst": "3/4"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "7/8",
+            "right": "7/8",
+            "tree": "01/01",
+            "utilityIndependent": "7/8",
+            "worst": "7/8"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "55/64",
+            "right": "55/64",
+            "tree": "01/01",
+            "utilityIndependent": "55/64",
+            "worst": "55/64"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "55/64",
+            "right": "55/64",
+            "tree": "01/01",
+            "utilityIndependent": "55/64",
+            "worst": "55/64"
+          },
+          "mixedValue": "55/64",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "95/128",
+            "right": "95/128",
+            "tree": "0/1",
+            "utilityIndependent": "95/128",
+            "worst": "95/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "55/64",
+            "right": "55/64",
+            "tree": "01/01",
+            "utilityIndependent": "55/64",
+            "worst": "55/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "27/32",
+            "right": "27/32",
+            "tree": "01/01",
+            "utilityIndependent": "27/32",
+            "worst": "27/32"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "27/32",
+            "right": "27/32",
+            "tree": "01/01",
+            "utilityIndependent": "27/32",
+            "worst": "27/32"
+          },
+          "mixedValue": "27/32",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "47/64",
+            "right": "47/64",
+            "tree": "0/1",
+            "utilityIndependent": "47/64",
+            "worst": "47/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "27/32",
+            "right": "27/32",
+            "tree": "01/01",
+            "utilityIndependent": "27/32",
+            "worst": "27/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "23/16",
+            "hitIndependent": "109/128",
+            "left": "195/256",
+            "right": "195/256",
+            "tree": "0/01",
+            "utilityIndependent": "195/256",
+            "worst": "195/256"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "109/128",
+            "left": "195/256",
+            "right": "195/256",
+            "tree": "0/01",
+            "utilityIndependent": "195/256",
+            "worst": "195/256"
+          },
+          "mixedValue": "195/256",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "0/1",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "7/8",
+            "left": "3/4",
+            "right": "3/4",
+            "tree": "01/01",
+            "utilityIndependent": "3/4",
+            "worst": "3/4"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "1/8",
+      "copy": "3/4",
+      "d": "3/8",
+      "e": "0",
+      "maxX": "0",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "25/32",
+            "right": "25/32",
+            "tree": "01/01",
+            "utilityIndependent": "25/32",
+            "worst": "25/32"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "25/32",
+            "right": "25/32",
+            "tree": "01/01",
+            "utilityIndependent": "25/32",
+            "worst": "25/32"
+          },
+          "mixedValue": "25/32",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "3/4",
+            "right": "3/4",
+            "tree": "0/1",
+            "utilityIndependent": "3/4",
+            "worst": "3/4"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "25/32",
+            "right": "25/32",
+            "tree": "01/01",
+            "utilityIndependent": "25/32",
+            "worst": "25/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "49/64",
+            "right": "49/64",
+            "tree": "01/01",
+            "utilityIndependent": "49/64",
+            "worst": "49/64"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "49/64",
+            "right": "49/64",
+            "tree": "01/01",
+            "utilityIndependent": "49/64",
+            "worst": "49/64"
+          },
+          "mixedValue": "49/64",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "95/128",
+            "right": "95/128",
+            "tree": "0/1",
+            "utilityIndependent": "95/128",
+            "worst": "95/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "49/64",
+            "right": "49/64",
+            "tree": "01/01",
+            "utilityIndependent": "49/64",
+            "worst": "49/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "23/16",
+            "hitIndependent": "397/512",
+            "left": "771/1024",
+            "right": "771/1024",
+            "tree": "0/01",
+            "utilityIndependent": "771/1024",
+            "worst": "771/1024"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "397/512",
+            "left": "771/1024",
+            "right": "771/1024",
+            "tree": "0/01",
+            "utilityIndependent": "771/1024",
+            "worst": "771/1024"
+          },
+          "mixedValue": "771/1024",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "47/64",
+            "right": "47/64",
+            "tree": "0/1",
+            "utilityIndependent": "47/64",
+            "worst": "47/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "3/4",
+            "right": "3/4",
+            "tree": "01/01",
+            "utilityIndependent": "3/4",
+            "worst": "3/4"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "0/1",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "independent": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "0/1",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "mixedValue": "11/16",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "3/4",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "0/1",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "21/32",
+            "right": "21/32",
+            "tree": "01/01",
+            "utilityIndependent": "21/32",
+            "worst": "21/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "9/1312",
+      "copy": "0",
+      "d": "1/16",
+      "e": "1/8",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "857/1024",
+            "left": "213/256",
+            "right": "223/256",
+            "tree": "0/01",
+            "utilityIndependent": "857/1024",
+            "worst": "213/256"
+          },
+          "independent": {
+            "calls": "41/32",
+            "hitIndependent": "857/1024",
+            "left": "213/256",
+            "right": "223/256",
+            "tree": "0/01",
+            "utilityIndependent": "857/1024",
+            "worst": "213/256"
+          },
+          "mixedValue": "213/256",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0/0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "857/1024",
+            "left": "213/256",
+            "right": "223/256",
+            "tree": "00/01",
+            "utilityIndependent": "857/1024",
+            "worst": "213/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "857/1024",
+            "left": "3367/4096",
+            "right": "3527/4096",
+            "tree": "0/01",
+            "utilityIndependent": "3387/4096",
+            "worst": "3367/4096"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "mixedValue": "3367/4096",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "53/64",
+            "left": "103/128",
+            "right": "119/128",
+            "tree": "0/0",
+            "utilityIndependent": "105/128",
+            "worst": "103/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "857/1024",
+            "left": "209/256",
+            "right": "219/256",
+            "tree": "00/01",
+            "utilityIndependent": "841/1024",
+            "worst": "209/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "mixedValue": "13/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "53/64",
+            "left": "51/64",
+            "right": "59/64",
+            "tree": "0/0",
+            "utilityIndependent": "13/16",
+            "worst": "51/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "857/1024",
+            "left": "205/256",
+            "right": "215/256",
+            "tree": "00/01",
+            "utilityIndependent": "825/1024",
+            "worst": "205/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "mixedValue": "13/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "53/64",
+            "left": "3/4",
+            "right": "7/8",
+            "tree": "0/0",
+            "utilityIndependent": "49/64",
+            "worst": "3/4"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "857/1024",
+            "left": "181/256",
+            "right": "191/256",
+            "tree": "00/01",
+            "utilityIndependent": "729/1024",
+            "worst": "181/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "3/4",
+      "d": "1/16",
+      "e": "1/8",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "mixedValue": "13/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0/0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "00/00",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "mixedValue": "13/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "53/64",
+            "left": "103/128",
+            "right": "119/128",
+            "tree": "0/0",
+            "utilityIndependent": "105/128",
+            "worst": "103/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "53/64",
+            "left": "51/64",
+            "right": "59/64",
+            "tree": "00/00",
+            "utilityIndependent": "13/16",
+            "worst": "51/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "mixedValue": "13/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "53/64",
+            "left": "51/64",
+            "right": "59/64",
+            "tree": "0/0",
+            "utilityIndependent": "13/16",
+            "worst": "51/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "53/64",
+            "left": "25/32",
+            "right": "29/32",
+            "tree": "00/00",
+            "utilityIndependent": "51/64",
+            "worst": "25/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          },
+          "mixedValue": "13/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "53/64",
+            "left": "3/4",
+            "right": "7/8",
+            "tree": "0/0",
+            "utilityIndependent": "49/64",
+            "worst": "3/4"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "53/64",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "00/00",
+            "utilityIndependent": "45/64",
+            "worst": "11/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "53/64",
+            "left": "13/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "53/64",
+            "worst": "13/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "87/736",
+      "copy": "0",
+      "d": "3/8",
+      "e": "1/8",
+      "maxX": "1/8",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "25/32",
+            "right": "25/32",
+            "tree": "01/01",
+            "utilityIndependent": "25/32",
+            "worst": "25/32"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "25/32",
+            "right": "25/32",
+            "tree": "01/01",
+            "utilityIndependent": "25/32",
+            "worst": "25/32"
+          },
+          "mixedValue": "25/32",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "0/1",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "25/32",
+            "right": "25/32",
+            "tree": "01/01",
+            "utilityIndependent": "25/32",
+            "worst": "25/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "19/32",
+            "left": "1/2",
+            "right": "3/4",
+            "tree": "0",
+            "utilityIndependent": "19/32",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "49/64",
+            "right": "49/64",
+            "tree": "01/01",
+            "utilityIndependent": "49/64",
+            "worst": "49/64"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "49/64",
+            "right": "49/64",
+            "tree": "01/01",
+            "utilityIndependent": "49/64",
+            "worst": "49/64"
+          },
+          "mixedValue": "49/64",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "87/128",
+            "right": "87/128",
+            "tree": "0/1",
+            "utilityIndependent": "87/128",
+            "worst": "87/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "49/64",
+            "right": "49/64",
+            "tree": "01/01",
+            "utilityIndependent": "49/64",
+            "worst": "49/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "19/32",
+            "left": "1/2",
+            "right": "3/4",
+            "tree": "0",
+            "utilityIndependent": "19/32",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "3/4",
+            "right": "3/4",
+            "tree": "01/01",
+            "utilityIndependent": "3/4",
+            "worst": "3/4"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "3/4",
+            "right": "3/4",
+            "tree": "01/01",
+            "utilityIndependent": "3/4",
+            "worst": "3/4"
+          },
+          "mixedValue": "3/4",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "43/64",
+            "right": "43/64",
+            "tree": "0/1",
+            "utilityIndependent": "43/64",
+            "worst": "43/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "3/4",
+            "right": "3/4",
+            "tree": "01/01",
+            "utilityIndependent": "3/4",
+            "worst": "3/4"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "19/32",
+            "left": "1/2",
+            "right": "3/4",
+            "tree": "0",
+            "utilityIndependent": "19/32",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "21/32",
+            "right": "21/32",
+            "tree": "01/01",
+            "utilityIndependent": "21/32",
+            "worst": "21/32"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "391/512",
+            "left": "165/256",
+            "right": "185/256",
+            "tree": "0/01",
+            "utilityIndependent": "345/512",
+            "worst": "165/256"
+          },
+          "mixedValue": "21/32",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0/1",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "25/32",
+            "left": "21/32",
+            "right": "21/32",
+            "tree": "01/01",
+            "utilityIndependent": "21/32",
+            "worst": "21/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "19/32",
+            "left": "1/2",
+            "right": "3/4",
+            "tree": "0",
+            "utilityIndependent": "19/32",
+            "worst": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "3/32",
+      "copy": "3/4",
+      "d": "3/8",
+      "e": "1/8",
+      "maxX": "1/8",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "91/128",
+            "left": "91/128",
+            "right": "91/128",
+            "tree": "01/01",
+            "utilityIndependent": "91/128",
+            "worst": "91/128"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "91/128",
+            "left": "91/128",
+            "right": "91/128",
+            "tree": "01/01",
+            "utilityIndependent": "91/128",
+            "worst": "91/128"
+          },
+          "mixedValue": "91/128",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "0/1",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "91/128",
+            "left": "91/128",
+            "right": "91/128",
+            "tree": "01/01",
+            "utilityIndependent": "91/128",
+            "worst": "91/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "19/32",
+            "left": "1/2",
+            "right": "3/4",
+            "tree": "0",
+            "utilityIndependent": "19/32",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "91/128",
+            "left": "89/128",
+            "right": "89/128",
+            "tree": "01/01",
+            "utilityIndependent": "89/128",
+            "worst": "89/128"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "1447/2048",
+            "left": "1409/2048",
+            "right": "1449/2048",
+            "tree": "0/01",
+            "utilityIndependent": "89/128",
+            "worst": "1409/2048"
+          },
+          "mixedValue": "89/128",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "87/128",
+            "right": "87/128",
+            "tree": "0/1",
+            "utilityIndependent": "87/128",
+            "worst": "87/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "91/128",
+            "left": "89/128",
+            "right": "89/128",
+            "tree": "01/01",
+            "utilityIndependent": "89/128",
+            "worst": "89/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "19/32",
+            "left": "1/2",
+            "right": "3/4",
+            "tree": "0",
+            "utilityIndependent": "19/32",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "91/128",
+            "left": "87/128",
+            "right": "87/128",
+            "tree": "01/01",
+            "utilityIndependent": "87/128",
+            "worst": "87/128"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "1447/2048",
+            "left": "693/1024",
+            "right": "713/1024",
+            "tree": "0/01",
+            "utilityIndependent": "1401/2048",
+            "worst": "693/1024"
+          },
+          "mixedValue": "87/128",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "43/64",
+            "right": "43/64",
+            "tree": "0/1",
+            "utilityIndependent": "43/64",
+            "worst": "43/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "91/128",
+            "left": "87/128",
+            "right": "87/128",
+            "tree": "01/01",
+            "utilityIndependent": "87/128",
+            "worst": "87/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "19/32",
+            "left": "1/2",
+            "right": "3/4",
+            "tree": "0",
+            "utilityIndependent": "19/32",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0/1",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          },
+          "independent": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0/1",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          },
+          "mixedValue": "5/8",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "11/16",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0/1",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "91/128",
+            "left": "75/128",
+            "right": "75/128",
+            "tree": "01/01",
+            "utilityIndependent": "75/128",
+            "worst": "75/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "19/32",
+            "left": "1/2",
+            "right": "3/4",
+            "tree": "0",
+            "utilityIndependent": "19/32",
+            "worst": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "3/656",
+      "copy": "0",
+      "d": "1/16",
+      "e": "1/4",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "371/512",
+            "left": "183/256",
+            "right": "193/256",
+            "tree": "0/01",
+            "utilityIndependent": "371/512",
+            "worst": "183/256"
+          },
+          "independent": {
+            "calls": "41/32",
+            "hitIndependent": "371/512",
+            "left": "183/256",
+            "right": "193/256",
+            "tree": "0/01",
+            "utilityIndependent": "371/512",
+            "worst": "183/256"
+          },
+          "mixedValue": "183/256",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0/0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "371/512",
+            "left": "183/256",
+            "right": "193/256",
+            "tree": "00/01",
+            "utilityIndependent": "371/512",
+            "worst": "183/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "371/512",
+            "left": "2887/4096",
+            "right": "3047/4096",
+            "tree": "0/01",
+            "utilityIndependent": "2927/4096",
+            "worst": "2887/4096"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "mixedValue": "2887/4096",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "23/32",
+            "left": "87/128",
+            "right": "103/128",
+            "tree": "0/0",
+            "utilityIndependent": "91/128",
+            "worst": "87/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "371/512",
+            "left": "179/256",
+            "right": "189/256",
+            "tree": "00/01",
+            "utilityIndependent": "363/512",
+            "worst": "179/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "371/512",
+            "left": "1423/2048",
+            "right": "1503/2048",
+            "tree": "0/01",
+            "utilityIndependent": "1443/2048",
+            "worst": "1423/2048"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "mixedValue": "1423/2048",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "23/32",
+            "left": "43/64",
+            "right": "51/64",
+            "tree": "0/0",
+            "utilityIndependent": "45/64",
+            "worst": "43/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "371/512",
+            "left": "175/256",
+            "right": "185/256",
+            "tree": "00/01",
+            "utilityIndependent": "355/512",
+            "worst": "175/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "mixedValue": "11/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "23/32",
+            "left": "5/8",
+            "right": "3/4",
+            "tree": "0/0",
+            "utilityIndependent": "21/32",
+            "worst": "5/8"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "371/512",
+            "left": "151/256",
+            "right": "161/256",
+            "tree": "00/01",
+            "utilityIndependent": "307/512",
+            "worst": "151/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "3/4",
+      "d": "1/16",
+      "e": "1/4",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "mixedValue": "11/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0/0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "00/00",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "mixedValue": "11/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "23/32",
+            "left": "87/128",
+            "right": "103/128",
+            "tree": "0/0",
+            "utilityIndependent": "91/128",
+            "worst": "87/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "23/32",
+            "left": "43/64",
+            "right": "51/64",
+            "tree": "00/00",
+            "utilityIndependent": "45/64",
+            "worst": "43/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "mixedValue": "11/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "23/32",
+            "left": "43/64",
+            "right": "51/64",
+            "tree": "0/0",
+            "utilityIndependent": "45/64",
+            "worst": "43/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "23/32",
+            "left": "21/32",
+            "right": "25/32",
+            "tree": "00/00",
+            "utilityIndependent": "11/16",
+            "worst": "21/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          },
+          "mixedValue": "11/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "23/32",
+            "left": "5/8",
+            "right": "3/4",
+            "tree": "0/0",
+            "utilityIndependent": "21/32",
+            "worst": "5/8"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "23/32",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "00/00",
+            "utilityIndependent": "19/32",
+            "worst": "9/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "23/32",
+            "left": "11/16",
+            "right": "13/16",
+            "tree": "0",
+            "utilityIndependent": "23/32",
+            "worst": "11/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "29/368",
+      "copy": "0",
+      "d": "3/8",
+      "e": "1/4",
+      "maxX": "1/4",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "01/01",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "01/01",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "mixedValue": "11/16",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0/1",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          },
+          "price": "0",
+          "supportX": "1/80",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "11/16",
+            "right": "11/16",
+            "tree": "01/01",
+            "utilityIndependent": "11/16",
+            "worst": "11/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "43/64",
+            "right": "43/64",
+            "tree": "01/01",
+            "utilityIndependent": "43/64",
+            "worst": "43/64"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "43/64",
+            "right": "43/64",
+            "tree": "01/01",
+            "utilityIndependent": "43/64",
+            "worst": "43/64"
+          },
+          "mixedValue": "43/64",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "79/128",
+            "right": "79/128",
+            "tree": "0/1",
+            "utilityIndependent": "79/128",
+            "worst": "79/128"
+          },
+          "price": "1/128",
+          "supportX": "23/1280",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "43/64",
+            "right": "43/64",
+            "tree": "01/01",
+            "utilityIndependent": "43/64",
+            "worst": "43/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "21/32",
+            "right": "21/32",
+            "tree": "01/01",
+            "utilityIndependent": "21/32",
+            "worst": "21/32"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "21/32",
+            "right": "21/32",
+            "tree": "01/01",
+            "utilityIndependent": "21/32",
+            "worst": "21/32"
+          },
+          "mixedValue": "21/32",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "39/64",
+            "right": "39/64",
+            "tree": "0/1",
+            "utilityIndependent": "39/64",
+            "worst": "39/64"
+          },
+          "price": "1/64",
+          "supportX": "3/128",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "21/32",
+            "right": "21/32",
+            "tree": "01/01",
+            "utilityIndependent": "21/32",
+            "worst": "21/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "0/1",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "173/256",
+            "left": "135/256",
+            "right": "175/256",
+            "tree": "0/01",
+            "utilityIndependent": "75/128",
+            "worst": "135/256"
+          },
+          "mixedValue": "9/16",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "0/1",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "price": "1/16",
+          "supportX": "9/160",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "11/16",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "01/01",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "1/16",
+      "copy": "3/4",
+      "d": "3/8",
+      "e": "1/4",
+      "maxX": "1/4",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "41/64",
+            "left": "41/64",
+            "right": "41/64",
+            "tree": "01/01",
+            "utilityIndependent": "41/64",
+            "worst": "41/64"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "41/64",
+            "left": "41/64",
+            "right": "41/64",
+            "tree": "01/01",
+            "utilityIndependent": "41/64",
+            "worst": "41/64"
+          },
+          "mixedValue": "41/64",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "0/1",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          },
+          "price": "0",
+          "supportX": "1/80",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "41/64",
+            "left": "41/64",
+            "right": "41/64",
+            "tree": "01/01",
+            "utilityIndependent": "41/64",
+            "worst": "41/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "41/64",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "01/01",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "653/1024",
+            "left": "1253/2048",
+            "right": "1333/2048",
+            "tree": "0/01",
+            "utilityIndependent": "1283/2048",
+            "worst": "1253/2048"
+          },
+          "mixedValue": "5/8",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "79/128",
+            "right": "79/128",
+            "tree": "0/1",
+            "utilityIndependent": "79/128",
+            "worst": "79/128"
+          },
+          "price": "1/128",
+          "supportX": "11/320",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "41/64",
+            "left": "5/8",
+            "right": "5/8",
+            "tree": "01/01",
+            "utilityIndependent": "5/8",
+            "worst": "5/8"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "39/64",
+            "right": "39/64",
+            "tree": "0/1",
+            "utilityIndependent": "39/64",
+            "worst": "39/64"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "653/1024",
+            "left": "615/1024",
+            "right": "655/1024",
+            "tree": "0/01",
+            "utilityIndependent": "315/512",
+            "worst": "615/1024"
+          },
+          "mixedValue": "39/64",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "39/64",
+            "right": "39/64",
+            "tree": "0/1",
+            "utilityIndependent": "39/64",
+            "worst": "39/64"
+          },
+          "price": "1/64",
+          "supportX": "9/160",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "41/64",
+            "left": "39/64",
+            "right": "39/64",
+            "tree": "01/01",
+            "utilityIndependent": "39/64",
+            "worst": "39/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "0/1",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          },
+          "mixedValue": "9/16",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "5/8",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "0/1",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "price": "1/16",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "41/64",
+            "left": "33/64",
+            "right": "33/64",
+            "tree": "01/01",
+            "utilityIndependent": "33/64",
+            "worst": "33/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "9/16",
+            "left": "3/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "9/16",
+            "worst": "3/8"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "3/1312",
+      "copy": "0",
+      "d": "1/16",
+      "e": "3/8",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "627/1024",
+            "left": "153/256",
+            "right": "163/256",
+            "tree": "0/01",
+            "utilityIndependent": "627/1024",
+            "worst": "153/256"
+          },
+          "independent": {
+            "calls": "41/32",
+            "hitIndependent": "627/1024",
+            "left": "153/256",
+            "right": "163/256",
+            "tree": "0/01",
+            "utilityIndependent": "627/1024",
+            "worst": "153/256"
+          },
+          "mixedValue": "153/256",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0/0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "627/1024",
+            "left": "153/256",
+            "right": "163/256",
+            "tree": "00/01",
+            "utilityIndependent": "627/1024",
+            "worst": "153/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "627/1024",
+            "left": "2407/4096",
+            "right": "2567/4096",
+            "tree": "0/01",
+            "utilityIndependent": "2467/4096",
+            "worst": "2407/4096"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "mixedValue": "2407/4096",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "39/64",
+            "left": "71/128",
+            "right": "87/128",
+            "tree": "0/0",
+            "utilityIndependent": "77/128",
+            "worst": "71/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "627/1024",
+            "left": "149/256",
+            "right": "159/256",
+            "tree": "00/01",
+            "utilityIndependent": "611/1024",
+            "worst": "149/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "627/1024",
+            "left": "1183/2048",
+            "right": "1263/2048",
+            "tree": "0/01",
+            "utilityIndependent": "1213/2048",
+            "worst": "1183/2048"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "mixedValue": "1183/2048",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "39/64",
+            "left": "35/64",
+            "right": "43/64",
+            "tree": "0/0",
+            "utilityIndependent": "19/32",
+            "worst": "35/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "627/1024",
+            "left": "145/256",
+            "right": "155/256",
+            "tree": "00/01",
+            "utilityIndependent": "595/1024",
+            "worst": "145/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "mixedValue": "9/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "39/64",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0/0",
+            "utilityIndependent": "35/64",
+            "worst": "1/2"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "627/1024",
+            "left": "121/256",
+            "right": "131/256",
+            "tree": "00/01",
+            "utilityIndependent": "499/1024",
+            "worst": "121/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "3/4",
+      "d": "1/16",
+      "e": "3/8",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "2355/4096",
+            "left": "585/1024",
+            "right": "595/1024",
+            "tree": "0/01",
+            "utilityIndependent": "2355/4096",
+            "worst": "585/1024"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "mixedValue": "585/1024",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0/0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "00/00",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "mixedValue": "9/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "39/64",
+            "left": "71/128",
+            "right": "87/128",
+            "tree": "0/0",
+            "utilityIndependent": "77/128",
+            "worst": "71/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "39/64",
+            "left": "35/64",
+            "right": "43/64",
+            "tree": "00/00",
+            "utilityIndependent": "19/32",
+            "worst": "35/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "mixedValue": "9/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "39/64",
+            "left": "35/64",
+            "right": "43/64",
+            "tree": "0/0",
+            "utilityIndependent": "19/32",
+            "worst": "35/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "39/64",
+            "left": "17/32",
+            "right": "21/32",
+            "tree": "00/00",
+            "utilityIndependent": "37/64",
+            "worst": "17/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          },
+          "mixedValue": "9/16",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "39/64",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0/0",
+            "utilityIndependent": "35/64",
+            "worst": "1/2"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "39/64",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "00/00",
+            "utilityIndependent": "31/64",
+            "worst": "7/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "39/64",
+            "left": "9/16",
+            "right": "11/16",
+            "tree": "0",
+            "utilityIndependent": "39/64",
+            "worst": "9/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "29/736",
+      "copy": "0",
+      "d": "3/8",
+      "e": "3/8",
+      "maxX": "3/8",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "19/32",
+            "right": "19/32",
+            "tree": "01/01",
+            "utilityIndependent": "19/32",
+            "worst": "19/32"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "19/32",
+            "right": "19/32",
+            "tree": "01/01",
+            "utilityIndependent": "19/32",
+            "worst": "19/32"
+          },
+          "mixedValue": "19/32",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "0/1",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "price": "0",
+          "supportX": "1/10",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "19/32",
+            "right": "19/32",
+            "tree": "01/01",
+            "utilityIndependent": "19/32",
+            "worst": "19/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "37/64",
+            "right": "37/64",
+            "tree": "01/01",
+            "utilityIndependent": "37/64",
+            "worst": "37/64"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "37/64",
+            "right": "37/64",
+            "tree": "01/01",
+            "utilityIndependent": "37/64",
+            "worst": "37/64"
+          },
+          "mixedValue": "37/64",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "71/128",
+            "right": "71/128",
+            "tree": "0/1",
+            "utilityIndependent": "71/128",
+            "worst": "71/128"
+          },
+          "price": "1/128",
+          "supportX": "27/256",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "37/64",
+            "right": "37/64",
+            "tree": "01/01",
+            "utilityIndependent": "37/64",
+            "worst": "37/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "01/01",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "301/512",
+            "left": "489/1024",
+            "right": "729/1024",
+            "tree": "0/01",
+            "utilityIndependent": "579/1024",
+            "worst": "489/1024"
+          },
+          "mixedValue": "9/16",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "35/64",
+            "right": "35/64",
+            "tree": "0/1",
+            "utilityIndependent": "35/64",
+            "worst": "35/64"
+          },
+          "price": "1/64",
+          "supportX": "71/640",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "01/01",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "1/2",
+            "right": "1/2",
+            "tree": "0/1",
+            "utilityIndependent": "1/2",
+            "worst": "1/2"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "1/2",
+            "right": "1/2",
+            "tree": "0/1",
+            "utilityIndependent": "1/2",
+            "worst": "1/2"
+          },
+          "price": "1/16",
+          "supportX": "1/8",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "19/32",
+            "left": "15/32",
+            "right": "15/32",
+            "tree": "01/01",
+            "utilityIndependent": "15/32",
+            "worst": "15/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "1/32",
+      "copy": "3/4",
+      "d": "3/8",
+      "e": "3/8",
+      "maxX": "3/8",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "73/128",
+            "left": "73/128",
+            "right": "73/128",
+            "tree": "01/01",
+            "utilityIndependent": "73/128",
+            "worst": "73/128"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "73/128",
+            "left": "73/128",
+            "right": "73/128",
+            "tree": "01/01",
+            "utilityIndependent": "73/128",
+            "worst": "73/128"
+          },
+          "mixedValue": "73/128",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "9/16",
+            "right": "9/16",
+            "tree": "0/1",
+            "utilityIndependent": "9/16",
+            "worst": "9/16"
+          },
+          "price": "0",
+          "supportX": "1/10",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "73/128",
+            "left": "73/128",
+            "right": "73/128",
+            "tree": "01/01",
+            "utilityIndependent": "73/128",
+            "worst": "73/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "71/128",
+            "right": "71/128",
+            "tree": "0/1",
+            "utilityIndependent": "71/128",
+            "worst": "71/128"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "1165/2048",
+            "left": "1097/2048",
+            "right": "1217/2048",
+            "tree": "0/01",
+            "utilityIndependent": "571/1024",
+            "worst": "1097/2048"
+          },
+          "mixedValue": "71/128",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "71/128",
+            "right": "71/128",
+            "tree": "0/1",
+            "utilityIndependent": "71/128",
+            "worst": "71/128"
+          },
+          "price": "1/128",
+          "supportX": "39/320",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "73/128",
+            "left": "71/128",
+            "right": "71/128",
+            "tree": "01/01",
+            "utilityIndependent": "71/128",
+            "worst": "71/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "35/64",
+            "right": "35/64",
+            "tree": "0/1",
+            "utilityIndependent": "35/64",
+            "worst": "35/64"
+          },
+          "independent": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "35/64",
+            "right": "35/64",
+            "tree": "0/1",
+            "utilityIndependent": "35/64",
+            "worst": "35/64"
+          },
+          "mixedValue": "35/64",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "35/64",
+            "right": "35/64",
+            "tree": "0/1",
+            "utilityIndependent": "35/64",
+            "worst": "35/64"
+          },
+          "price": "1/64",
+          "supportX": "13/128",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "73/128",
+            "left": "69/128",
+            "right": "69/128",
+            "tree": "01/01",
+            "utilityIndependent": "69/128",
+            "worst": "69/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "1/2",
+            "right": "1/2",
+            "tree": "0/1",
+            "utilityIndependent": "1/2",
+            "worst": "1/2"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "9/16",
+            "left": "1/2",
+            "right": "1/2",
+            "tree": "0/1",
+            "utilityIndependent": "1/2",
+            "worst": "1/2"
+          },
+          "price": "1/16",
+          "supportX": "1/8",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "73/128",
+            "left": "57/128",
+            "right": "57/128",
+            "tree": "01/01",
+            "utilityIndependent": "57/128",
+            "worst": "57/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "17/32",
+            "left": "1/4",
+            "right": "1",
+            "tree": "0",
+            "utilityIndependent": "17/32",
+            "worst": "1/4"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "3/2624",
+      "copy": "0",
+      "d": "1/16",
+      "e": "7/16",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "35/64",
+            "right": "35/64",
+            "tree": "01/01",
+            "utilityIndependent": "35/64",
+            "worst": "35/64"
+          },
+          "independent": {
+            "calls": "41/32",
+            "hitIndependent": "1139/2048",
+            "left": "69/128",
+            "right": "37/64",
+            "tree": "0/01",
+            "utilityIndependent": "1139/2048",
+            "worst": "69/128"
+          },
+          "mixedValue": "35/64",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0/0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1139/2048",
+            "left": "69/128",
+            "right": "37/64",
+            "tree": "00/01",
+            "utilityIndependent": "1139/2048",
+            "worst": "69/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "17/32",
+            "right": "17/32",
+            "tree": "01/01",
+            "utilityIndependent": "17/32",
+            "worst": "17/32"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "mixedValue": "17/32",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "71/128",
+            "left": "63/128",
+            "right": "79/128",
+            "tree": "0/0",
+            "utilityIndependent": "35/64",
+            "worst": "63/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1139/2048",
+            "left": "67/128",
+            "right": "9/16",
+            "tree": "00/01",
+            "utilityIndependent": "1107/2048",
+            "worst": "67/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "41/32",
+            "hitIndependent": "1139/2048",
+            "left": "1063/2048",
+            "right": "1143/2048",
+            "tree": "0/01",
+            "utilityIndependent": "549/1024",
+            "worst": "1063/2048"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "mixedValue": "1063/2048",
+          "mixture": [
+            "0/01",
+            "0/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "71/128",
+            "left": "31/64",
+            "right": "39/64",
+            "tree": "0/0",
+            "utilityIndependent": "69/128",
+            "worst": "31/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1139/2048",
+            "left": "65/128",
+            "right": "35/64",
+            "tree": "00/01",
+            "utilityIndependent": "1075/2048",
+            "worst": "65/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "71/128",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0/0",
+            "utilityIndependent": "63/128",
+            "worst": "7/16"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1139/2048",
+            "left": "53/128",
+            "right": "29/64",
+            "tree": "00/01",
+            "utilityIndependent": "883/2048",
+            "worst": "53/128"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "3/4",
+      "d": "1/16",
+      "e": "7/16",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "137/256",
+            "left": "137/256",
+            "right": "137/256",
+            "tree": "01/01",
+            "utilityIndependent": "137/256",
+            "worst": "137/256"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "mixedValue": "137/256",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0/0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "price": "0",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "00/00",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "67/128",
+            "right": "67/128",
+            "tree": "0/1",
+            "utilityIndependent": "67/128",
+            "worst": "67/128"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "mixedValue": "67/128",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "71/128",
+            "left": "63/128",
+            "right": "79/128",
+            "tree": "0/0",
+            "utilityIndependent": "35/64",
+            "worst": "63/128"
+          },
+          "price": "1/128",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "71/128",
+            "left": "31/64",
+            "right": "39/64",
+            "tree": "00/00",
+            "utilityIndependent": "69/128",
+            "worst": "31/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "33/64",
+            "right": "33/64",
+            "tree": "0/1",
+            "utilityIndependent": "33/64",
+            "worst": "33/64"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "mixedValue": "33/64",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "71/128",
+            "left": "31/64",
+            "right": "39/64",
+            "tree": "0/0",
+            "utilityIndependent": "69/128",
+            "worst": "31/64"
+          },
+          "price": "1/64",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "71/128",
+            "left": "15/32",
+            "right": "19/32",
+            "tree": "00/00",
+            "utilityIndependent": "67/128",
+            "worst": "15/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "0",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "71/128",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0/0",
+            "utilityIndependent": "63/128",
+            "worst": "7/16"
+          },
+          "price": "1/16",
+          "supportX": "0",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "71/128",
+            "left": "3/8",
+            "right": "1/2",
+            "tree": "00/00",
+            "utilityIndependent": "55/128",
+            "worst": "3/8"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "71/128",
+            "left": "1/2",
+            "right": "5/8",
+            "tree": "0",
+            "utilityIndependent": "71/128",
+            "worst": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "29/1472",
+      "copy": "0",
+      "d": "3/8",
+      "e": "7/16",
+      "maxX": "3/8",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "35/64",
+            "right": "35/64",
+            "tree": "01/01",
+            "utilityIndependent": "35/64",
+            "worst": "35/64"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "35/64",
+            "right": "35/64",
+            "tree": "01/01",
+            "utilityIndependent": "35/64",
+            "worst": "35/64"
+          },
+          "mixedValue": "35/64",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "17/32",
+            "right": "17/32",
+            "tree": "0/1",
+            "utilityIndependent": "17/32",
+            "worst": "17/32"
+          },
+          "price": "0",
+          "supportX": "23/160",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "35/64",
+            "right": "35/64",
+            "tree": "01/01",
+            "utilityIndependent": "35/64",
+            "worst": "35/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "17/32",
+            "right": "17/32",
+            "tree": "01/01",
+            "utilityIndependent": "17/32",
+            "worst": "17/32"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "557/1024",
+            "left": "881/2048",
+            "right": "1361/2048",
+            "tree": "0/01",
+            "utilityIndependent": "1091/2048",
+            "worst": "881/2048"
+          },
+          "mixedValue": "17/32",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "67/128",
+            "right": "67/128",
+            "tree": "0/1",
+            "utilityIndependent": "67/128",
+            "worst": "67/128"
+          },
+          "price": "1/128",
+          "supportX": "191/1280",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "17/32",
+            "right": "17/32",
+            "tree": "01/01",
+            "utilityIndependent": "17/32",
+            "worst": "17/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "33/64",
+            "right": "33/64",
+            "tree": "0/1",
+            "utilityIndependent": "33/64",
+            "worst": "33/64"
+          },
+          "independent": {
+            "calls": "23/16",
+            "hitIndependent": "557/1024",
+            "left": "429/1024",
+            "right": "669/1024",
+            "tree": "0/01",
+            "utilityIndependent": "267/512",
+            "worst": "429/1024"
+          },
+          "mixedValue": "33/64",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "33/64",
+            "right": "33/64",
+            "tree": "0/1",
+            "utilityIndependent": "33/64",
+            "worst": "33/64"
+          },
+          "price": "1/64",
+          "supportX": "99/640",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "33/64",
+            "right": "33/64",
+            "tree": "01/01",
+            "utilityIndependent": "33/64",
+            "worst": "33/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "15/32",
+            "right": "15/32",
+            "tree": "0/1",
+            "utilityIndependent": "15/32",
+            "worst": "15/32"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "15/32",
+            "right": "15/32",
+            "tree": "0/1",
+            "utilityIndependent": "15/32",
+            "worst": "15/32"
+          },
+          "price": "1/16",
+          "supportX": "5/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "35/64",
+            "left": "27/64",
+            "right": "27/64",
+            "tree": "01/01",
+            "utilityIndependent": "27/64",
+            "worst": "27/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "1/64",
+      "copy": "3/4",
+      "d": "3/8",
+      "e": "7/16",
+      "maxX": "3/8",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "2",
+            "hitIndependent": "137/256",
+            "left": "137/256",
+            "right": "137/256",
+            "tree": "01/01",
+            "utilityIndependent": "137/256",
+            "worst": "137/256"
+          },
+          "independent": {
+            "calls": "2",
+            "hitIndependent": "137/256",
+            "left": "137/256",
+            "right": "137/256",
+            "tree": "01/01",
+            "utilityIndependent": "137/256",
+            "worst": "137/256"
+          },
+          "mixedValue": "137/256",
+          "mixture": [
+            "01/01",
+            "01/01",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "17/32",
+            "right": "17/32",
+            "tree": "0/1",
+            "utilityIndependent": "17/32",
+            "worst": "17/32"
+          },
+          "price": "0",
+          "supportX": "23/160",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "137/256",
+            "left": "137/256",
+            "right": "137/256",
+            "tree": "01/01",
+            "utilityIndependent": "137/256",
+            "worst": "137/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "67/128",
+            "right": "67/128",
+            "tree": "0/1",
+            "utilityIndependent": "67/128",
+            "worst": "67/128"
+          },
+          "independent": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "67/128",
+            "right": "67/128",
+            "tree": "0/1",
+            "utilityIndependent": "67/128",
+            "worst": "67/128"
+          },
+          "mixedValue": "67/128",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "67/128",
+            "right": "67/128",
+            "tree": "0/1",
+            "utilityIndependent": "67/128",
+            "worst": "67/128"
+          },
+          "price": "1/128",
+          "supportX": "37/256",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "137/256",
+            "left": "133/256",
+            "right": "133/256",
+            "tree": "01/01",
+            "utilityIndependent": "133/256",
+            "worst": "133/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "33/64",
+            "right": "33/64",
+            "tree": "0/1",
+            "utilityIndependent": "33/64",
+            "worst": "33/64"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          },
+          "mixedValue": "33/64",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "33/64",
+            "right": "33/64",
+            "tree": "0/1",
+            "utilityIndependent": "33/64",
+            "worst": "33/64"
+          },
+          "price": "1/64",
+          "supportX": "19/128",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "137/256",
+            "left": "129/256",
+            "right": "129/256",
+            "tree": "01/01",
+            "utilityIndependent": "129/256",
+            "worst": "129/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "15/32",
+            "right": "15/32",
+            "tree": "0/1",
+            "utilityIndependent": "15/32",
+            "worst": "15/32"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "17/32",
+            "left": "15/32",
+            "right": "15/32",
+            "tree": "0/1",
+            "utilityIndependent": "15/32",
+            "worst": "15/32"
+          },
+          "price": "1/16",
+          "supportX": "5/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "137/256",
+            "left": "105/256",
+            "right": "105/256",
+            "tree": "01/01",
+            "utilityIndependent": "105/256",
+            "worst": "105/256"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "33/64",
+            "left": "3/16",
+            "right": "15/16",
+            "tree": "0",
+            "utilityIndependent": "33/64",
+            "worst": "3/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "0",
+      "d": "1/16",
+      "e": "1/2",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "1/2",
+            "right": "1/2",
+            "tree": "0/1",
+            "utilityIndependent": "1/2",
+            "worst": "1/2"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0/0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "price": "0",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "00/00",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "63/128",
+            "right": "63/128",
+            "tree": "0/1",
+            "utilityIndependent": "63/128",
+            "worst": "63/128"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "55/128",
+            "right": "71/128",
+            "tree": "0/0",
+            "utilityIndependent": "63/128",
+            "worst": "55/128"
+          },
+          "price": "1/128",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "27/64",
+            "right": "35/64",
+            "tree": "00/00",
+            "utilityIndependent": "31/64",
+            "worst": "27/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "31/64",
+            "right": "31/64",
+            "tree": "0/1",
+            "utilityIndependent": "31/64",
+            "worst": "31/64"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "27/64",
+            "right": "35/64",
+            "tree": "0/0",
+            "utilityIndependent": "31/64",
+            "worst": "27/64"
+          },
+          "price": "1/64",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "13/32",
+            "right": "17/32",
+            "tree": "00/00",
+            "utilityIndependent": "15/32",
+            "worst": "13/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "3/8",
+            "right": "1/2",
+            "tree": "0/0",
+            "utilityIndependent": "7/16",
+            "worst": "3/8"
+          },
+          "price": "1/16",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "5/16",
+            "right": "7/16",
+            "tree": "00/00",
+            "utilityIndependent": "3/8",
+            "worst": "5/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "3/4",
+      "d": "1/16",
+      "e": "1/2",
+      "maxX": "1/16",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "1/2",
+            "right": "1/2",
+            "tree": "0/1",
+            "utilityIndependent": "1/2",
+            "worst": "1/2"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0/0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "price": "0",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "00/00",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "63/128",
+            "right": "63/128",
+            "tree": "0/1",
+            "utilityIndependent": "63/128",
+            "worst": "63/128"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "55/128",
+            "right": "71/128",
+            "tree": "0/0",
+            "utilityIndependent": "63/128",
+            "worst": "55/128"
+          },
+          "price": "1/128",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "27/64",
+            "right": "35/64",
+            "tree": "00/00",
+            "utilityIndependent": "31/64",
+            "worst": "27/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "31/64",
+            "right": "31/64",
+            "tree": "0/1",
+            "utilityIndependent": "31/64",
+            "worst": "31/64"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "27/64",
+            "right": "35/64",
+            "tree": "0/0",
+            "utilityIndependent": "31/64",
+            "worst": "27/64"
+          },
+          "price": "1/64",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "13/32",
+            "right": "17/32",
+            "tree": "00/00",
+            "utilityIndependent": "15/32",
+            "worst": "13/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "3/8",
+            "right": "1/2",
+            "tree": "0/0",
+            "utilityIndependent": "7/16",
+            "worst": "3/8"
+          },
+          "price": "1/16",
+          "supportX": "1/32",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "5/16",
+            "right": "7/16",
+            "tree": "00/00",
+            "utilityIndependent": "3/8",
+            "worst": "5/16"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "9/16",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "7/16"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "0",
+      "d": "3/8",
+      "e": "1/2",
+      "maxX": "3/8",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "1/2",
+            "right": "1/2",
+            "tree": "0/1",
+            "utilityIndependent": "1/2",
+            "worst": "1/2"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0/0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "price": "0",
+          "supportX": "3/16",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "00/00",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "63/128",
+            "right": "63/128",
+            "tree": "0/1",
+            "utilityIndependent": "63/128",
+            "worst": "63/128"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "15/128",
+            "right": "111/128",
+            "tree": "0/0",
+            "utilityIndependent": "63/128",
+            "worst": "15/128"
+          },
+          "price": "1/128",
+          "supportX": "3/16",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "7/64",
+            "right": "55/64",
+            "tree": "00/00",
+            "utilityIndependent": "31/64",
+            "worst": "7/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "31/64",
+            "right": "31/64",
+            "tree": "0/1",
+            "utilityIndependent": "31/64",
+            "worst": "31/64"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "7/64",
+            "right": "55/64",
+            "tree": "0/0",
+            "utilityIndependent": "31/64",
+            "worst": "7/64"
+          },
+          "price": "1/64",
+          "supportX": "3/16",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "3/32",
+            "right": "27/32",
+            "tree": "00/00",
+            "utilityIndependent": "15/32",
+            "worst": "3/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "7/16",
+            "tree": "0/1",
+            "utilityIndependent": "7/16",
+            "worst": "7/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "1/16",
+            "right": "13/16",
+            "tree": "0/0",
+            "utilityIndependent": "7/16",
+            "worst": "1/16"
+          },
+          "price": "1/16",
+          "supportX": "3/16",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "0",
+            "right": "3/4",
+            "tree": "00/00",
+            "utilityIndependent": "3/8",
+            "worst": "0"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          }
+        }
+      ]
+    },
+    {
+      "callThreshold": "0",
+      "copy": "3/4",
+      "d": "3/8",
+      "e": "1/2",
+      "maxX": "3/8",
+      "minX": "0",
+      "policies": [
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "1/2",
+            "right": "1/2",
+            "tree": "0/1",
+            "utilityIndependent": "1/2",
+            "worst": "1/2"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0/1",
+            "0/1",
+            "1"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0/0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "price": "0",
+          "supportX": "3/16",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "00/00",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "63/128",
+            "right": "63/128",
+            "tree": "0/1",
+            "utilityIndependent": "63/128",
+            "worst": "63/128"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "15/128",
+            "right": "111/128",
+            "tree": "0/0",
+            "utilityIndependent": "63/128",
+            "worst": "15/128"
+          },
+          "price": "1/128",
+          "supportX": "3/16",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "7/64",
+            "right": "55/64",
+            "tree": "00/00",
+            "utilityIndependent": "31/64",
+            "worst": "7/64"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "31/64",
+            "right": "31/64",
+            "tree": "0/1",
+            "utilityIndependent": "31/64",
+            "worst": "31/64"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "7/64",
+            "right": "55/64",
+            "tree": "0/0",
+            "utilityIndependent": "31/64",
+            "worst": "7/64"
+          },
+          "price": "1/64",
+          "supportX": "3/16",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "3/32",
+            "right": "27/32",
+            "tree": "00/00",
+            "utilityIndependent": "15/32",
+            "worst": "3/32"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          }
+        },
+        {
+          "deterministic": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "7/16",
+            "right": "7/16",
+            "tree": "0/1",
+            "utilityIndependent": "7/16",
+            "worst": "7/16"
+          },
+          "independent": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          },
+          "mixedValue": "1/2",
+          "mixture": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "one": {
+            "calls": "1",
+            "hitIndependent": "1/2",
+            "left": "1/16",
+            "right": "13/16",
+            "tree": "0/0",
+            "utilityIndependent": "7/16",
+            "worst": "1/16"
+          },
+          "price": "1/16",
+          "supportX": "3/16",
+          "two": {
+            "calls": "2",
+            "hitIndependent": "1/2",
+            "left": "0",
+            "right": "3/4",
+            "tree": "00/00",
+            "utilityIndependent": "3/8",
+            "worst": "0"
+          },
+          "zero": {
+            "calls": "0",
+            "hitIndependent": "1/2",
+            "left": "1/8",
+            "right": "7/8",
+            "tree": "0",
+            "utilityIndependent": "1/2",
+            "worst": "1/8"
+          }
+        }
+      ]
+    }
+  ],
+  "maxIndependentPenalty": "3/8",
+  "maxMixGain": "1/16",
+  "mixedGain": 14,
+  "robustGain": 42,
+  "trees": 38
+}

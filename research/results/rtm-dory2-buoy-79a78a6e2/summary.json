@@ -1,0 +1,4324 @@
+{
+  "rows": [
+    {
+      "cost": 0.0,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.0,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.0,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "hedge": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "independent": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "oracle": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "reset": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        },
+        "shared": {
+          "accuracy": 0.972,
+          "brier": 0.0252986301369863,
+          "calls": 0.0,
+          "utility": 0.972
+        }
+      },
+      "signal": 0
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.905
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.905
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.8275
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.86425
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.8275
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.86425
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "hedge": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.8235
+        },
+        "reset": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "hedge": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.8235
+        },
+        "reset": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9004953555,
+          "brier": 0.07834050818008868,
+          "calls": 0.9689172625,
+          "utility": 0.9004953555
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.07781050843719582,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.905
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8913624435,
+          "brier": 0.08830025885436978,
+          "calls": 0.9415185265,
+          "utility": 0.8913624435
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.07937401361708465,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.905
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8991846135,
+          "brier": 0.08214669978192744,
+          "calls": 0.8794762525,
+          "utility": 0.855210800875
+        },
+        "hedge": {
+          "accuracy": 0.9004953555,
+          "brier": 0.0786526069650777,
+          "calls": 0.9689172625,
+          "utility": 0.852049492375
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.8275
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.86425
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8712959895,
+          "brier": 0.10365903196808196,
+          "calls": 0.7958103805,
+          "utility": 0.831505470475
+        },
+        "hedge": {
+          "accuracy": 0.8913624435,
+          "brier": 0.08582598930007763,
+          "calls": 0.9415185265,
+          "utility": 0.844286517175
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.8275
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.86425
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8879947065,
+          "brier": 0.09292040397543436,
+          "calls": 0.7340857075,
+          "utility": 0.81458613575
+        },
+        "hedge": {
+          "accuracy": 0.8879947065,
+          "brier": 0.09326237587609684,
+          "calls": 0.7340857075,
+          "utility": 0.81458613575
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.8235
+        },
+        "reset": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8545306905,
+          "brier": 0.11777406696033325,
+          "calls": 0.6336936595,
+          "utility": 0.79116132455
+        },
+        "hedge": {
+          "accuracy": 0.8545306905,
+          "brier": 0.11518909412597383,
+          "calls": 0.6336936595,
+          "utility": 0.79116132455
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.8235
+        },
+        "reset": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9032761946833276,
+          "brier": 0.08003303600341909,
+          "calls": 0.8482453905956221,
+          "utility": 0.9032761946833276
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.07714509438482155,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.905
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8563280069530821,
+          "brier": 0.11914270775273735,
+          "calls": 0.7074008274048855,
+          "utility": 0.8563280069530821
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.08053993865549913,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.905
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9022248395121463,
+          "brier": 0.08167397670803582,
+          "calls": 0.8167925057746072,
+          "utility": 0.861385214223416
+        },
+        "hedge": {
+          "accuracy": 0.9032761946833276,
+          "brier": 0.08081261132406498,
+          "calls": 0.8482453905956221,
+          "utility": 0.8608639251535466
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.8275
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.86425
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8503046572973958,
+          "brier": 0.12385378866651912,
+          "calls": 0.6610319591303555,
+          "utility": 0.817253059340878
+        },
+        "hedge": {
+          "accuracy": 0.8563280069530821,
+          "brier": 0.11307426107373181,
+          "calls": 0.7074008274048855,
+          "utility": 0.8209579655828378
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.8275
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.86425
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8986429316285354,
+          "brier": 0.08475202589957653,
+          "calls": 0.7802442197959513,
+          "utility": 0.8206185096489402
+        },
+        "hedge": {
+          "accuracy": 0.8986429316285354,
+          "brier": 0.08553995563661655,
+          "calls": 0.7802442197959513,
+          "utility": 0.8206185096489402
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.8235
+        },
+        "reset": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8474359245990508,
+          "brier": 0.12651462292830007,
+          "calls": 0.6266231987074976,
+          "utility": 0.784773604728301
+        },
+        "hedge": {
+          "accuracy": 0.8474359245990508,
+          "brier": 0.12039647790115708,
+          "calls": 0.6266231987074976,
+          "utility": 0.784773604728301
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.8235
+        },
+        "reset": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9049577833575644,
+          "brier": 0.07976500849487198,
+          "calls": 0.8160701180765082,
+          "utility": 0.9049577833575644
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.07683316488149376,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.905
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8453414086433894,
+          "brier": 0.1295606912069812,
+          "calls": 0.6372209939339829,
+          "utility": 0.8453414086433894
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.0810905076896957,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.905
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.904956380917776,
+          "brier": 0.07979076217899835,
+          "calls": 0.8153569516378631,
+          "utility": 0.8641885333358827
+        },
+        "hedge": {
+          "accuracy": 0.9049577833575644,
+          "brier": 0.0807678081112206,
+          "calls": 0.8160701180765082,
+          "utility": 0.864154277453739
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.8275
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.86425
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8451655713033579,
+          "brier": 0.12969275181738352,
+          "calls": 0.635984522794609,
+          "utility": 0.8133663451636275
+        },
+        "hedge": {
+          "accuracy": 0.8453414086433894,
+          "brier": 0.12171255863564413,
+          "calls": 0.6372209939339829,
+          "utility": 0.8134803589466901
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.8275
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.86425
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.07838641846583626,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.25,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9049238698489972,
+          "brier": 0.07982735232462296,
+          "calls": 0.8147868726147439,
+          "utility": 0.8234451825875229
+        },
+        "hedge": {
+          "accuracy": 0.9049238698489972,
+          "brier": 0.08083037635916422,
+          "calls": 0.8147868726147439,
+          "utility": 0.8234451825875229
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.8235
+        },
+        "reset": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.25,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8450799459179408,
+          "brier": 0.12976175587557107,
+          "calls": 0.6352551008215745,
+          "utility": 0.7815544358357833
+        },
+        "hedge": {
+          "accuracy": 0.8450799459179408,
+          "brier": 0.12191375573737483,
+          "calls": 0.6352551008215745,
+          "utility": 0.7815544358357833
+        },
+        "independent": {
+          "accuracy": 0.85,
+          "brier": 0.1305055253258751,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "oracle": {
+          "accuracy": 0.905,
+          "brier": 0.07976919538704458,
+          "calls": 0.815,
+          "utility": 0.8235
+        },
+        "reset": {
+          "accuracy": 0.85,
+          "brier": 0.12285561497326203,
+          "calls": 0.45,
+          "utility": 0.805
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.07912725969673523,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 1
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.85
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.5,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.5,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "hedge": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "independent": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "oracle": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "reset": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.09,
+          "calls": 1.0,
+          "utility": 0.8
+        }
+      },
+      "signal": 2
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "oracle": {
+          "accuracy": 0.922,
+          "brier": 0.054549638955529625,
+          "calls": 0.74,
+          "utility": 0.922
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.05990422556766088,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "oracle": {
+          "accuracy": 0.922,
+          "brier": 0.054549638955529625,
+          "calls": 0.74,
+          "utility": 0.922
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.05990422556766088,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "oracle": {
+          "accuracy": 0.9125,
+          "brier": 0.072207729331017,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "shared": {
+          "accuracy": 0.9125,
+          "brier": 0.07539060387812499,
+          "calls": 0.375,
+          "utility": 0.89375
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "oracle": {
+          "accuracy": 0.9125,
+          "brier": 0.072207729331017,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "shared": {
+          "accuracy": 0.9125,
+          "brier": 0.07539060387812499,
+          "calls": 0.375,
+          "utility": 0.89375
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "hedge": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "independent": {
+          "accuracy": 0.875,
+          "brier": 0.1086094674556213,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "oracle": {
+          "accuracy": 0.875,
+          "brier": 0.10414120126448893,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "reset": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "shared": {
+          "accuracy": 0.875,
+          "brier": 0.10732407581159692,
+          "calls": 0.0,
+          "utility": 0.875
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 0,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "hedge": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "independent": {
+          "accuracy": 0.875,
+          "brier": 0.1086094674556213,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "oracle": {
+          "accuracy": 0.875,
+          "brier": 0.10414120126448893,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "reset": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "shared": {
+          "accuracy": 0.875,
+          "brier": 0.10732407581159692,
+          "calls": 0.0,
+          "utility": 0.875
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.913589277375,
+          "brier": 0.0689011334738243,
+          "calls": 0.49766378125,
+          "utility": 0.913589277375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07383883441146644,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "oracle": {
+          "accuracy": 0.922,
+          "brier": 0.054549638955529625,
+          "calls": 0.74,
+          "utility": 0.922
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.05990422556766088,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9069469905,
+          "brier": 0.07429870669694426,
+          "calls": 0.475522825,
+          "utility": 0.9069469905
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07444703048005598,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "oracle": {
+          "accuracy": 0.922,
+          "brier": 0.054549638955529625,
+          "calls": 0.74,
+          "utility": 0.922
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.05990422556766088,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07376014483629277,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07383883441146644,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "oracle": {
+          "accuracy": 0.9125,
+          "brier": 0.072207729331017,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "shared": {
+          "accuracy": 0.9125,
+          "brier": 0.07539060387812499,
+          "calls": 0.375,
+          "utility": 0.89375
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.0750040551479028,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07444703048005598,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "oracle": {
+          "accuracy": 0.9125,
+          "brier": 0.072207729331017,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "shared": {
+          "accuracy": 0.9125,
+          "brier": 0.07539060387812499,
+          "calls": 0.375,
+          "utility": 0.89375
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.875,
+          "brier": 0.1056936167697647,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "hedge": {
+          "accuracy": 0.875,
+          "brier": 0.10577230634493838,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "independent": {
+          "accuracy": 0.875,
+          "brier": 0.1086094674556213,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "oracle": {
+          "accuracy": 0.875,
+          "brier": 0.10414120126448893,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "reset": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "shared": {
+          "accuracy": 0.875,
+          "brier": 0.10732407581159692,
+          "calls": 0.0,
+          "utility": 0.875
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 4,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.875,
+          "brier": 0.10693752708137473,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "hedge": {
+          "accuracy": 0.875,
+          "brier": 0.10638050241352791,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "independent": {
+          "accuracy": 0.875,
+          "brier": 0.1086094674556213,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "oracle": {
+          "accuracy": 0.875,
+          "brier": 0.10414120126448893,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "reset": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "shared": {
+          "accuracy": 0.875,
+          "brier": 0.10732407581159692,
+          "calls": 0.0,
+          "utility": 0.875
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9166422266588398,
+          "brier": 0.06016347438262055,
+          "calls": 0.6859966056863718,
+          "utility": 0.9166422266588398
+        },
+        "hedge": {
+          "accuracy": 0.915341205051588,
+          "brier": 0.06753166747650995,
+          "calls": 0.5018030120288761,
+          "utility": 0.915341205051588
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "oracle": {
+          "accuracy": 0.922,
+          "brier": 0.054549638955529625,
+          "calls": 0.74,
+          "utility": 0.922
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.05990422556766088,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8972131789602763,
+          "brier": 0.07592244828436412,
+          "calls": 0.6212331133578269,
+          "utility": 0.8972131789602763
+        },
+        "hedge": {
+          "accuracy": 0.9052588326287776,
+          "brier": 0.07553072824911027,
+          "calls": 0.46819510395284125,
+          "utility": 0.9052588326287776
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "oracle": {
+          "accuracy": 0.922,
+          "brier": 0.054549638955529625,
+          "calls": 0.74,
+          "utility": 0.922
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.05990422556766088,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07319148547011911,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07341866545412526,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "oracle": {
+          "accuracy": 0.9125,
+          "brier": 0.072207729331017,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "shared": {
+          "accuracy": 0.9125,
+          "brier": 0.07539060387812499,
+          "calls": 0.375,
+          "utility": 0.89375
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07676871652978237,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07514965136477071,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "oracle": {
+          "accuracy": 0.9125,
+          "brier": 0.072207729331017,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "shared": {
+          "accuracy": 0.9125,
+          "brier": 0.07539060387812499,
+          "calls": 0.375,
+          "utility": 0.89375
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.875,
+          "brier": 0.10512495740359105,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "hedge": {
+          "accuracy": 0.875,
+          "brier": 0.10535213738759719,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "independent": {
+          "accuracy": 0.875,
+          "brier": 0.1086094674556213,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "oracle": {
+          "accuracy": 0.875,
+          "brier": 0.10414120126448893,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "reset": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "shared": {
+          "accuracy": 0.875,
+          "brier": 0.10732407581159692,
+          "calls": 0.0,
+          "utility": 0.875
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 16,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.875,
+          "brier": 0.10870218846325432,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "hedge": {
+          "accuracy": 0.875,
+          "brier": 0.10708312329824264,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "independent": {
+          "accuracy": 0.875,
+          "brier": 0.1086094674556213,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "oracle": {
+          "accuracy": 0.875,
+          "brier": 0.10414120126448893,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "reset": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "shared": {
+          "accuracy": 0.875,
+          "brier": 0.10732407581159692,
+          "calls": 0.0,
+          "utility": 0.875
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9208786445252186,
+          "brier": 0.056110192375584206,
+          "calls": 0.7181084037166432,
+          "utility": 0.9208786445252186
+        },
+        "hedge": {
+          "accuracy": 0.9206525354342722,
+          "brier": 0.057347750258293965,
+          "calls": 0.6992378271196839,
+          "utility": 0.9206525354342722
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "oracle": {
+          "accuracy": 0.922,
+          "brier": 0.054549638955529625,
+          "calls": 0.74,
+          "utility": 0.922
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.05990422556766088,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.0,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.8923021209010596,
+          "brier": 0.0808360019193362,
+          "calls": 0.6228533249694466,
+          "utility": 0.8923021209010596
+        },
+        "hedge": {
+          "accuracy": 0.8932076129780236,
+          "brier": 0.07767360028820632,
+          "calls": 0.6077547522655222,
+          "utility": 0.8932076129780236
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "oracle": {
+          "accuracy": 0.922,
+          "brier": 0.054549638955529625,
+          "calls": 0.74,
+          "utility": 0.922
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.9125
+        },
+        "shared": {
+          "accuracy": 0.9,
+          "brier": 0.05990422556766088,
+          "calls": 1.0,
+          "utility": 0.9
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07242671101681895,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07285629371723834,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "oracle": {
+          "accuracy": 0.9125,
+          "brier": 0.072207729331017,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "shared": {
+          "accuracy": 0.9125,
+          "brier": 0.07539060387812499,
+          "calls": 0.375,
+          "utility": 0.89375
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.05,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.9125,
+          "brier": 0.07916793124503346,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "hedge": {
+          "accuracy": 0.9125,
+          "brier": 0.07609091765204475,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "independent": {
+          "accuracy": 0.9125,
+          "brier": 0.07667599552214936,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "oracle": {
+          "accuracy": 0.9125,
+          "brier": 0.072207729331017,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "reset": {
+          "accuracy": 0.9125,
+          "brier": 0.07406652806652807,
+          "calls": 0.375,
+          "utility": 0.89375
+        },
+        "shared": {
+          "accuracy": 0.9125,
+          "brier": 0.07539060387812499,
+          "calls": 0.375,
+          "utility": 0.89375
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.875,
+      "flipped": 0,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.875,
+          "brier": 0.1043601829502909,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "hedge": {
+          "accuracy": 0.875,
+          "brier": 0.10478976565071028,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "independent": {
+          "accuracy": 0.875,
+          "brier": 0.1086094674556213,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "oracle": {
+          "accuracy": 0.875,
+          "brier": 0.10414120126448893,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "reset": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "shared": {
+          "accuracy": 0.875,
+          "brier": 0.10732407581159692,
+          "calls": 0.0,
+          "utility": 0.875
+        }
+      },
+      "signal": 3
+    },
+    {
+      "cost": 0.1,
+      "delta": 0.875,
+      "flipped": 1,
+      "n": 64,
+      "policies": {
+        "adaptive": {
+          "accuracy": 0.875,
+          "brier": 0.11110140317850539,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "hedge": {
+          "accuracy": 0.875,
+          "brier": 0.10802438958551669,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "independent": {
+          "accuracy": 0.875,
+          "brier": 0.1086094674556213,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "oracle": {
+          "accuracy": 0.875,
+          "brier": 0.10414120126448893,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "reset": {
+          "accuracy": 0.875,
+          "brier": 0.106,
+          "calls": 0.0,
+          "utility": 0.875
+        },
+        "shared": {
+          "accuracy": 0.875,
+          "brier": 0.10732407581159692,
+          "calls": 0.0,
+          "utility": 0.875
+        }
+      },
+      "signal": 3
+    }
+  ]
+}

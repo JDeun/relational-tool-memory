@@ -1,0 +1,2247 @@
+{
+  "arms": [
+    "Qwen4388",
+    "Gemma4388",
+    "Qwen4476"
+  ],
+  "files": {
+    "0-Gemma4388-direct.npz": {
+      "digests": [
+        "f0d5b40a52493f9dc97dc0689ac77bf4593e5d1f64f94843db664943bdc5899c",
+        "173751107ad57a5d1756c4e15dc1091fbb10dac5cda83e23509d54fb4ecfdf0e"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.0185571190732962e-19,
+        2.710505431213761e-20
+      ]
+    },
+    "0-Gemma4388-internal.npz": {
+      "digests": [
+        "6e58a45b681c8852d78bd83a7a70667eb1109d9eee244eeb053dc91f0f4e0f07",
+        "3c43728e71c471ac6aebbe27a0ce2a5e55961cba0a5cd2f1e072672540ebf8d6"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        8.427977825180288e-20
+      ]
+    },
+    "0-Gemma4388-linearized.npz": {
+      "digests": [
+        "b514b977cc62eb250ae8d8142d7e4b9f311f0e40c24f6400fe19dba09b1a7da1",
+        "a33ea985d4a6319cd995819b5db03c7a25a393de54496d1d8e57e15ab1737746"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.9989977555201488e-19
+      ]
+    },
+    "0-Gemma4388-mlp.npz": {
+      "digests": [
+        "6eac20faec4d04782b6578ee6b8c1ba562562676d5ebd83489c6f2e05198201f",
+        "312f7841b4d397ea60918cfe78723012f989d02fcd1f5cf04abe25f55e5863db"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        5.505714157152952e-20
+      ]
+    },
+    "0-Gemma4388-relationOff.npz": {
+      "digests": [
+        "6a9042086c14b73bd8e1e6d933486cc95aea72235263dfe090bff68891035416",
+        "33c01b37b6efa604d47928e5f2da2edd76810c58e18155ffa1dc62834cc6e945"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        1.6517142471458857e-19
+      ]
+    },
+    "0-Gemma4388-untied.npz": {
+      "digests": [
+        "b16037bfc517f16b6c76716f71ba9afc971968806fae81ea169c88597f2e812f",
+        "3037ce7595977f8d2780f599c3759601b2c8d22f457d76fef62d76bb5546824f"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        8.809142651444724e-20
+      ]
+    },
+    "0-Qwen4388-direct.npz": {
+      "digests": [
+        "f0d5b40a52493f9dc97dc0689ac77bf4593e5d1f64f94843db664943bdc5899c",
+        "173751107ad57a5d1756c4e15dc1091fbb10dac5cda83e23509d54fb4ecfdf0e"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.0185571190732962e-19,
+        2.710505431213761e-20
+      ]
+    },
+    "0-Qwen4388-internal.npz": {
+      "digests": [
+        "2b0f6a2e37ca8fae8af9e6e152197536cae3b058c4e2118c048d7193990a2b42",
+        "0cd724296ca82b8d0cd0fd14022502fae5259bb5e092a608625308b09947ed8e"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        6.988021814847978e-20
+      ]
+    },
+    "0-Qwen4388-linearized.npz": {
+      "digests": [
+        "c721753c4c40daabcfc166d81a8931c6ef235e68f77189cf6ab806375e5e5292",
+        "ad5488d56e0d7b9d531a4a437079e65735021910b1eeec2fa5255236e352cbef"
+      ],
+      "errors": [
+        5.759824041329242e-20,
+        1.7533582008164017e-19
+      ]
+    },
+    "0-Qwen4388-mlp.npz": {
+      "digests": [
+        "6eac20faec4d04782b6578ee6b8c1ba562562676d5ebd83489c6f2e05198201f",
+        "312f7841b4d397ea60918cfe78723012f989d02fcd1f5cf04abe25f55e5863db"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        5.505714157152952e-20
+      ]
+    },
+    "0-Qwen4388-relationOff.npz": {
+      "digests": [
+        "6a9042086c14b73bd8e1e6d933486cc95aea72235263dfe090bff68891035416",
+        "33c01b37b6efa604d47928e5f2da2edd76810c58e18155ffa1dc62834cc6e945"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        1.6517142471458857e-19
+      ]
+    },
+    "0-Qwen4388-untied.npz": {
+      "digests": [
+        "b16037bfc517f16b6c76716f71ba9afc971968806fae81ea169c88597f2e812f",
+        "3037ce7595977f8d2780f599c3759601b2c8d22f457d76fef62d76bb5546824f"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        8.809142651444724e-20
+      ]
+    },
+    "0-Qwen4476-direct.npz": {
+      "digests": [
+        "42a18db18be20ab6e324fe8d700f53f541b887e62fb4cafabee274eb2dbeb5e0",
+        "c034b87fd64d624c77b8e7fd0eb187908d4a9bbabfc910167ec8509882786a3a"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        6.225692162319107e-20,
+        2.710505431213761e-20
+      ]
+    },
+    "0-Qwen4476-internal.npz": {
+      "digests": [
+        "efa2c4421b43a874e339d4053d8d591f86fccea7a2c38b56a06b106ce42a21d8",
+        "0efbdec82700c3144dd787dceeeaf755dc4629e93ea164d9289a0edb3067c67c"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        6.183340514956392e-20
+      ]
+    },
+    "0-Qwen4476-linearized.npz": {
+      "digests": [
+        "a7bccd3dd71281df5b9e07ea5db838195a4023181476b4483b085e7197e240bc",
+        "352a1426b2071438c4f635c1330be58104ac12d638b76a326f19ba948d27d205"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        9.147955830346444e-20
+      ]
+    },
+    "0-Qwen4476-mlp.npz": {
+      "digests": [
+        "d01130558d40f6b378e54174f9d605658ec8dc9c4b1d847919c18abdd4986c5a",
+        "ed5cc63b7d61250261c879887eb6bc3a0f7cbb3c762b30283c9e7a428981ee32"
+      ],
+      "errors": [
+        6.437450399132683e-20,
+        1.2112571145736495e-19
+      ]
+    },
+    "0-Qwen4476-relationOff.npz": {
+      "digests": [
+        "2c1056d993b9041712778b539d94956e53476c7ce10504eb2bab0423af15f496",
+        "f2dc494ee2530358d553eb3e21847760dd0b6150c6ae097168480418e8113f64"
+      ],
+      "errors": [
+        5.929230630780102e-20,
+        1.6601845766184287e-19
+      ]
+    },
+    "0-Qwen4476-untied.npz": {
+      "digests": [
+        "8c16bb055bdc248e7c334929ec35ca89c96bb879417790dea2083b916280c0cd",
+        "cc3ab87c6e405214322582302b12abe58b902cadf3a35b966e2cb3455b177fe6"
+      ],
+      "errors": [
+        1.3552527156068805e-19,
+        1.9608812728937053e-19
+      ]
+    },
+    "1-Gemma4388-direct.npz": {
+      "digests": [
+        "0313d3dfaf3ba250b6fbb3185af9a9325cedbcda03f5846100551772b3400b9b",
+        "12cadd3551efb31f613b491b178639f17785f445344af2cb71fd08e4c584b908"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        4.946672411965114e-19,
+        2.168404344971009e-19
+      ]
+    },
+    "1-Gemma4388-internal.npz": {
+      "digests": [
+        "bec164026b1f1ad8938149445ad62b8b9d511de1210a47b38f92ba10273fae9b",
+        "02dda020eb4adafb77ba7397b805a58e0e5d23595243e0c43ea18ec6cee4f9fb"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        1.3145951341386741e-18
+      ]
+    },
+    "1-Gemma4388-linearized.npz": {
+      "digests": [
+        "bc244745a4d1bcb32bd0f2f8ceff80f71e4e13be0874ddfbdb9f7022734ff927",
+        "d0dfddc77ca8bb42c299ba03f64fcf54b0186bed3b5ff0935512b999e78390d9"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        7.521652571618187e-19
+      ]
+    },
+    "1-Gemma4388-mlp.npz": {
+      "digests": [
+        "93d80b4cb1c7d53bd018d39f31ade5ba1dc001b5bcd74a6ba6c2189b23c37c2f",
+        "d5326d1b7b2658277194d66262387929d058ef4142f73802dd15763f07339db3"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        4.336808689942018e-19
+      ]
+    },
+    "1-Gemma4388-relationOff.npz": {
+      "digests": [
+        "ad6cfe178f97326e7790cc07de61d28421ba0035adfe1c3e5ad13df7d208ec41",
+        "1f64d5863ecfbdd51bfb955fa587cb67aff031ec64a536de266028ff6f89136c"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        4.87890977618477e-19
+      ]
+    },
+    "1-Gemma4388-untied.npz": {
+      "digests": [
+        "6b0c6b941e1d1def75e60c191fe458ecb1a9ebacaf67461153cbdf5fd8f59ac7",
+        "6f5ff07163781a32ffb5ccec7e70cc3a8dcb8bb8ba44043cfed8f7d661b9518e"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        3.7100043089738355e-19
+      ]
+    },
+    "1-Qwen4388-direct.npz": {
+      "digests": [
+        "0313d3dfaf3ba250b6fbb3185af9a9325cedbcda03f5846100551772b3400b9b",
+        "12cadd3551efb31f613b491b178639f17785f445344af2cb71fd08e4c584b908"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        4.946672411965114e-19,
+        2.168404344971009e-19
+      ]
+    },
+    "1-Qwen4388-internal.npz": {
+      "digests": [
+        "62e9ea66f6dd95dc12af8d778a8ae10a9418931a451927a5b660b014355582f4",
+        "7bb8958cc92e78080f022eb9536ba161e3b86876487324f60b770f9e4ff6926e"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        8.267041565201971e-19
+      ]
+    },
+    "1-Qwen4388-linearized.npz": {
+      "digests": [
+        "178c7b8a4abed0720363edd7a33c24a863a3885f2812350b7da7c6fb4b6d14cd",
+        "c78de2361475a45738bb5f81776ff98bcd1967def007e70ecc178fe462fef174"
+      ],
+      "errors": [
+        6.505213034913027e-19,
+        1.179069862577986e-18
+      ]
+    },
+    "1-Qwen4388-mlp.npz": {
+      "digests": [
+        "93d80b4cb1c7d53bd018d39f31ade5ba1dc001b5bcd74a6ba6c2189b23c37c2f",
+        "d5326d1b7b2658277194d66262387929d058ef4142f73802dd15763f07339db3"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        4.336808689942018e-19
+      ]
+    },
+    "1-Qwen4388-relationOff.npz": {
+      "digests": [
+        "ad6cfe178f97326e7790cc07de61d28421ba0035adfe1c3e5ad13df7d208ec41",
+        "1f64d5863ecfbdd51bfb955fa587cb67aff031ec64a536de266028ff6f89136c"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        4.87890977618477e-19
+      ]
+    },
+    "1-Qwen4388-untied.npz": {
+      "digests": [
+        "6b0c6b941e1d1def75e60c191fe458ecb1a9ebacaf67461153cbdf5fd8f59ac7",
+        "6f5ff07163781a32ffb5ccec7e70cc3a8dcb8bb8ba44043cfed8f7d661b9518e"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        3.7100043089738355e-19
+      ]
+    },
+    "1-Qwen4476-direct.npz": {
+      "digests": [
+        "bc12688624b296b7d5c32748324c32813e75cdf014a61a3ae200ef0a8a90245c",
+        "6838c2037b092c702c0b45048d7a6164a7af7108c953629de677d0eca1fc27b7"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        3.4897757426877174e-19,
+        1.0842021724855044e-19
+      ]
+    },
+    "1-Qwen4476-internal.npz": {
+      "digests": [
+        "6b63cdf5f357586ac26f46eaabeb295a6283f3ba54df619a95b0bf5a53cf56df",
+        "6661daaaa9d78e4aa6d1c7a41c7130478b5c10b84a8672c61486f5d0463c0cf7"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        1.2197274440461925e-18
+      ]
+    },
+    "1-Qwen4476-linearized.npz": {
+      "digests": [
+        "f6d32f594cb03cbbbe600074bda83390fb6c7d42181f34a051cc3a8a73d8f12e",
+        "5942bde07b5cbe6bf3bb80f3c257c182b0376437e134651a50042ccaf993fda5"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        4.87890977618477e-19
+      ]
+    },
+    "1-Qwen4476-mlp.npz": {
+      "digests": [
+        "adc330e521a4cc806a08f752d5ff716187ff7630598eb37f9a32c1a3cf7d07d1",
+        "3bb68799174e81c9c43599a3bdea413798a343f2b0c249c8e48add34e7657448"
+      ],
+      "errors": [
+        8.673617379884035e-19,
+        6.030874584450618e-19
+      ]
+    },
+    "1-Qwen4476-relationOff.npz": {
+      "digests": [
+        "22618e31cf7b58d50edb672abef115c44fb084a83b4a99b9a3ec78bc373d746d",
+        "84c930f33e2e37373a5122263da8ac44b9f764606046123b3827713a288cc293"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        1.565316886525947e-18
+      ]
+    },
+    "1-Qwen4476-untied.npz": {
+      "digests": [
+        "7e81609ffefb61b514648035a43fc67c15e3c042d2863f5fed3aaf65705b185f",
+        "fece6f71ecdd34d6affe0125bf11ff5d8c9b0cdeefee542d6c2eab74d08a568c"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        8.267041565201971e-19
+      ]
+    },
+    "10-Gemma4388-direct.npz": {
+      "digests": [
+        "f8656a4594c43f748018d53d58e91eeb48430a4e40e44ef022ad7b8a1f5b299d",
+        "1dacd37ac6c08f49ff46bedc42edce896ead71ad928460255f5c9f3f99bc5052"
+      ],
+      "errors": [
+        2.303929616531697e-19,
+        2.337810934421869e-19,
+        5.421010862427522e-20
+      ]
+    },
+    "10-Gemma4388-internal.npz": {
+      "digests": [
+        "06ae5b2b1234db6884c96626ee2876fce2aba99d1382004118ca308a558f6595",
+        "3478fa13937b3b3487b11a971cca27a2d23510850df14ec5aec07cd4d63032ec"
+      ],
+      "errors": [
+        2.574980159653073e-19,
+        1.6702430928670735e-19
+      ]
+    },
+    "10-Gemma4388-linearized.npz": {
+      "digests": [
+        "f18c80685ba2c51059b130ef35167b59fdddb7f8bf699d7ee83e0207406bf4a1",
+        "808d9623c0c4e8696f337d171854d010ac6646dcabd520f995ec52cb2b669f25"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        1.2112571145736495e-19
+      ]
+    },
+    "10-Gemma4388-mlp.npz": {
+      "digests": [
+        "568dcb9c4b5a25a44d0f8eb03044ff2b27ee0a0e1beb7c70918bb643837ac73d",
+        "bf212e52f365880a3fd3739e166d029b3f6e3fb13b48a875728c422380cc7454"
+      ],
+      "errors": [
+        9.825582188149884e-20,
+        1.7448878713438587e-19
+      ]
+    },
+    "10-Gemma4388-relationOff.npz": {
+      "digests": [
+        "be9fcde0b9658cc244314277e49eba24e5f3c9f43f3e9b499221bc44a6d7bbef",
+        "fdf192a2e6b0d8c4b63f8693d9e72d86a5704517bc3e742d49e7384444e635a6"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        2.744386749103933e-19
+      ]
+    },
+    "10-Gemma4388-untied.npz": {
+      "digests": [
+        "623e6df29feadae87876c663382c0e0de3bb291100b06219b4aa7ce6dec01c73",
+        "093c3d0447d462f699b797b17279399db37bc2b632b66b5402dd37404fd2d43e"
+      ],
+      "errors": [
+        3.7947076036992655e-19,
+        1.1879637085241562e-19
+      ]
+    },
+    "10-Qwen4388-direct.npz": {
+      "digests": [
+        "f8656a4594c43f748018d53d58e91eeb48430a4e40e44ef022ad7b8a1f5b299d",
+        "1dacd37ac6c08f49ff46bedc42edce896ead71ad928460255f5c9f3f99bc5052"
+      ],
+      "errors": [
+        2.303929616531697e-19,
+        2.337810934421869e-19,
+        5.421010862427522e-20
+      ]
+    },
+    "10-Qwen4388-internal.npz": {
+      "digests": [
+        "cfb2c34cc2d6c45c327dad820003dcf219e8d4a4aa2ae4f0bb6db1ba0a6b7a3b",
+        "2cbdf9cc73b463416502a7bc5b3c9bea38c03d124f69cfad4055aee9f4e47552"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.8846483076408183e-19
+      ]
+    },
+    "10-Qwen4388-linearized.npz": {
+      "digests": [
+        "90e28dea39381628c469b9e7673a208987106f25418b46a30a0ebb237a35b0a5",
+        "87a8aebd44809ceb915bb180728fd022bc04dda421776d346e3159b3d594b420"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        1.5585406229479126e-19
+      ]
+    },
+    "10-Qwen4388-mlp.npz": {
+      "digests": [
+        "568dcb9c4b5a25a44d0f8eb03044ff2b27ee0a0e1beb7c70918bb643837ac73d",
+        "bf212e52f365880a3fd3739e166d029b3f6e3fb13b48a875728c422380cc7454"
+      ],
+      "errors": [
+        9.825582188149884e-20,
+        1.7448878713438587e-19
+      ]
+    },
+    "10-Qwen4388-relationOff.npz": {
+      "digests": [
+        "be9fcde0b9658cc244314277e49eba24e5f3c9f43f3e9b499221bc44a6d7bbef",
+        "fdf192a2e6b0d8c4b63f8693d9e72d86a5704517bc3e742d49e7384444e635a6"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        2.744386749103933e-19
+      ]
+    },
+    "10-Qwen4388-untied.npz": {
+      "digests": [
+        "623e6df29feadae87876c663382c0e0de3bb291100b06219b4aa7ce6dec01c73",
+        "093c3d0447d462f699b797b17279399db37bc2b632b66b5402dd37404fd2d43e"
+      ],
+      "errors": [
+        3.7947076036992655e-19,
+        1.1879637085241562e-19
+      ]
+    },
+    "10-Qwen4476-direct.npz": {
+      "digests": [
+        "94251624c71d2c5a51556b1ce67b03e2bf3960a79be221d6df9126b4dd2bb67a",
+        "61ec2b4285f733781c1376052f30b4bed615cd8e7238691639bf73be7d2f176e"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        1.4431323838845142e-19,
+        5.421010862427522e-20
+      ]
+    },
+    "10-Qwen4476-internal.npz": {
+      "digests": [
+        "d1405d80f78eba23d232b77c744785836822db8487ec4ec3295ba892dd05bc54",
+        "f7625db4f3c28c4abc30aef07a845ab9fe6b2de020bc41a3f30da5befaf0c5ca"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        2.405573570202213e-19
+      ]
+    },
+    "10-Qwen4476-linearized.npz": {
+      "digests": [
+        "2a0b73741e0e3ce345596d518417c735714832258ee661fa528edd25aa34a17c",
+        "b478099ada4e3e7af4df56f8fbe36b316886f3dd70662523dcac9bae8bda0c6c"
+      ],
+      "errors": [
+        2.439454888092385e-19,
+        2.1006417091906648e-19
+      ]
+    },
+    "10-Qwen4476-mlp.npz": {
+      "digests": [
+        "b73164c5ec865b6dbf30cab55dbb1f50c52612005a018ceabc3e5c42e461028f",
+        "5ef9fcf29dba3b5c098df7aec775f722fbbacd429c894d78cb57cf054d2bf5f0"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        1.4399560103323106e-19
+      ]
+    },
+    "10-Qwen4476-relationOff.npz": {
+      "digests": [
+        "573622007c8eccb921dd30394d2036b3d1c986d4dfbff2531ddd840c80c73a50",
+        "d162f277bbdf5b1a1c99a0a748eb6036fbfc202f9078a5e6bc54c2941b83ae20"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        4.3198680309969317e-19
+      ]
+    },
+    "10-Qwen4476-untied.npz": {
+      "digests": [
+        "2aaf57a18b3e2dbde9a5b480bb517591a881f853fcde252f4370ba48a8133142",
+        "c34b9ec67b09d5c1f423cc50cc38d373d09f19f211f43e36ce50976a6c633090"
+      ],
+      "errors": [
+        2.439454888092385e-19,
+        3.2864878353466853e-19
+      ]
+    },
+    "11-Gemma4388-direct.npz": {
+      "digests": [
+        "451cb41121566f3dfa7c602d17943d32ac468b0876cc1d0a795dc30e22ed54bd",
+        "08ce3b3afc67ac3d247e108bf69b568e0f7ddc1c3ea48f46ade9fc4413234c89"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        2.286988957586611e-20,
+        5.421010862427522e-20
+      ]
+    },
+    "11-Gemma4388-internal.npz": {
+      "digests": [
+        "44d6bb7eec7cb77eb403bd71593993fab3d996c9fdc37241cd78256e0c9954bb",
+        "37fc390af8a00846912d9cc8a951fa3a6cf617fcc2bfb5c175a93eb412bfb9c6"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        3.3034284942917713e-20
+      ]
+    },
+    "11-Gemma4388-linearized.npz": {
+      "digests": [
+        "4a7fad8467efd2a30658e38e7f0eb369154d11c9ec75a1ef499ccf7ae6289990",
+        "3e8444581b86b50091662e4e8a638e505761139954911d499501ad12bb00972a"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        3.31401640613245e-20
+      ]
+    },
+    "11-Gemma4388-mlp.npz": {
+      "digests": [
+        "259de241e7ec468ef39fa4af4545639921280e213a5e13346f0d47f16dfc1998",
+        "88deabd595ee69f681972f40876f78ca8b1ab2b4501c5d831a66ed827be4af11"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        5.590417451878382e-20
+      ]
+    },
+    "11-Gemma4388-relationOff.npz": {
+      "digests": [
+        "6fe1ad7ee22552ae61fb81031490b9cbdff64b614c014f42d9657bc5bc6ce2ba",
+        "4bb52bc188a6e8c139b25b88859223f76aadee0a4cb2a7306df22bc42cd95726"
+      ],
+      "errors": [
+        1.4230153513872246e-19,
+        6.776263578034403e-20
+      ]
+    },
+    "11-Gemma4388-untied.npz": {
+      "digests": [
+        "c0941b8d812520690d5cad2cbf2dd243efe70d6664862e062709a46a55bad6c5",
+        "c80c49658b7a1673789cd910b5eb6ceb56510b77d8180bd1b41bf7f150e91506"
+      ],
+      "errors": [
+        8.809142651444724e-20,
+        3.7269449679189215e-20
+      ]
+    },
+    "11-Qwen4388-direct.npz": {
+      "digests": [
+        "451cb41121566f3dfa7c602d17943d32ac468b0876cc1d0a795dc30e22ed54bd",
+        "08ce3b3afc67ac3d247e108bf69b568e0f7ddc1c3ea48f46ade9fc4413234c89"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        2.286988957586611e-20,
+        5.421010862427522e-20
+      ]
+    },
+    "11-Qwen4388-internal.npz": {
+      "digests": [
+        "4fe8be26123ebe7fd5042c8bafcc4197f6ed205ad0ffaacc94217de177fecee3",
+        "549567f9ea1a149319f000ef246f49feac58358a1da5bd31c1c079418b2b20c2"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        3.4728350837426314e-20
+      ]
+    },
+    "11-Qwen4388-linearized.npz": {
+      "digests": [
+        "b9441c01dff7ab41464426976f7a0735cd26e15542fbde24ec452ec3a7ccd61f",
+        "8e2b78a520280b250a44846ea661ae094b2bc1b4773e70011826467f6094f6da"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        6.606856988583543e-20
+      ]
+    },
+    "11-Qwen4388-mlp.npz": {
+      "digests": [
+        "259de241e7ec468ef39fa4af4545639921280e213a5e13346f0d47f16dfc1998",
+        "88deabd595ee69f681972f40876f78ca8b1ab2b4501c5d831a66ed827be4af11"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        5.590417451878382e-20
+      ]
+    },
+    "11-Qwen4388-relationOff.npz": {
+      "digests": [
+        "6fe1ad7ee22552ae61fb81031490b9cbdff64b614c014f42d9657bc5bc6ce2ba",
+        "4bb52bc188a6e8c139b25b88859223f76aadee0a4cb2a7306df22bc42cd95726"
+      ],
+      "errors": [
+        1.4230153513872246e-19,
+        6.776263578034403e-20
+      ]
+    },
+    "11-Qwen4388-untied.npz": {
+      "digests": [
+        "c0941b8d812520690d5cad2cbf2dd243efe70d6664862e062709a46a55bad6c5",
+        "c80c49658b7a1673789cd910b5eb6ceb56510b77d8180bd1b41bf7f150e91506"
+      ],
+      "errors": [
+        8.809142651444724e-20,
+        3.7269449679189215e-20
+      ]
+    },
+    "11-Qwen4476-direct.npz": {
+      "digests": [
+        "9fe3b0efa45e321a70ca01990fb3461223e9b08aef96eaee2c503624ebcf2e11",
+        "afe6fe83b6584e679b50c37c4e87758af631bcfa79a13e1fda65691e0f4903c3"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        2.668153783851046e-20,
+        5.421010862427522e-20
+      ]
+    },
+    "11-Qwen4476-internal.npz": {
+      "digests": [
+        "ac10e3dd3243fee7e1faf5bd2b5c6d67a9129758ea7935a301b68336a902addf",
+        "14497f57c4706e939c19eee7a083d33cd1ad97454bf5f3c7f710334a289945a3"
+      ],
+      "errors": [
+        1.8295911660692887e-19,
+        4.573977915173222e-20
+      ]
+    },
+    "11-Qwen4476-linearized.npz": {
+      "digests": [
+        "69374eff23c77e9a227a74fff6a1d3735107eb6518e0d64655a16e3928771c76",
+        "fe1d87a9b22b32e51b16d675d8c53c92b06176bf2ecfab36c5da155eaf2dd5c1"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        7.623296525288703e-20
+      ]
+    },
+    "11-Qwen4476-mlp.npz": {
+      "digests": [
+        "6a98166cb3c1cdd4baf9b69b0691e3ca3f7b64ec7993c2ef6069bed8b6a5a2f7",
+        "38cc5dafeda6c2fb8ed3f439856752812243922350b728053beffb213b15c9ad"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        5.759824041329242e-20
+      ]
+    },
+    "11-Qwen4476-relationOff.npz": {
+      "digests": [
+        "1d2bbc36c0ca1a83941249054a47de6737787eb6f46390f6d0c69c871fbc402c",
+        "e39f8baffebe7019606387ead5f6b126ed1eccc57eb3817fc41825515f71a404"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        6.522153693858113e-20
+      ]
+    },
+    "11-Qwen4476-untied.npz": {
+      "digests": [
+        "58dfa822232bd0fc7abac0964a3271619cc6ccf3b3780ce878d398b142de1b02",
+        "acbaa08c5115d7ded546aac126a3a0273a0c28cd0d43ce1cd64d997cb7304dcb"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        5.759824041329242e-20
+      ]
+    },
+    "2-Gemma4388-direct.npz": {
+      "digests": [
+        "5220e9011117a8b3df8ac1847b770ad0d3f67a1202aef4a02175cf2643c42dec",
+        "a762c1281aab8896df30fb6fd868da8d6e9f644011f404539f2e253d224f8190"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.1773757966834775e-19,
+        1.0842021724855044e-19
+      ]
+    },
+    "2-Gemma4388-internal.npz": {
+      "digests": [
+        "10c930a58514a9547e31c113ad93636186393e232394fe59aadf2a492a920f44",
+        "708f0109ba08ef8a1ead66625a1c05b5db71c3cca7a78bb137470eb53d23dd94"
+      ],
+      "errors": [
+        3.7947076036992655e-19,
+        6.352747104407253e-20
+      ]
+    },
+    "2-Gemma4388-linearized.npz": {
+      "digests": [
+        "caaa11107d303499f156405e634f7e1dd0cea5081d85a61690d9023c69a7c284",
+        "f48ec2d652d73391065896b3258b74a509754b8e2dca54c49546ae7a2b9de10a"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        8.046812998915853e-20
+      ]
+    },
+    "2-Gemma4388-mlp.npz": {
+      "digests": [
+        "f86d2ac8c3d05bf2d3cf4197d0e8721e226efd72a9f75f1fcb0c0bdb1ff74fcb",
+        "01f2d1e5db06fc360894df1b0a2aa2c6df1436a7ff1575ae8fddcdc32d678501"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        1.2451384324638215e-19
+      ]
+    },
+    "2-Gemma4388-relationOff.npz": {
+      "digests": [
+        "b36a9f079daeade9a3b6a0fd7e3c90c8375ec8a641fa2462498569089b02bb4a",
+        "06dba5270f9556bdadcb1bf62116441608f7c49cbb71d103e222e06921a28a5e"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        2.913793338554793e-19
+      ]
+    },
+    "2-Gemma4388-untied.npz": {
+      "digests": [
+        "b2d599d880d23981dbd93575014149bb77370ada2cbeeb3b47cef0417422c7c1",
+        "d3fb6f67a74245647941f01a46556b99d536677f483796ccaf97186287d000f7"
+      ],
+      "errors": [
+        4.87890977618477e-19,
+        4.404571325722362e-20
+      ]
+    },
+    "2-Qwen4388-direct.npz": {
+      "digests": [
+        "5220e9011117a8b3df8ac1847b770ad0d3f67a1202aef4a02175cf2643c42dec",
+        "a762c1281aab8896df30fb6fd868da8d6e9f644011f404539f2e253d224f8190"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.1773757966834775e-19,
+        1.0842021724855044e-19
+      ]
+    },
+    "2-Qwen4388-internal.npz": {
+      "digests": [
+        "2b1b026e37a9fb455394c782db91fba33cd53397ba7559f304e5f80299d39f3c",
+        "7c3aec34a064e2395798a3b9fe8c8c1ac199df8efb82655d499bb803e86207ff"
+      ],
+      "errors": [
+        2.303929616531697e-19,
+        7.792703114739563e-20
+      ]
+    },
+    "2-Qwen4388-linearized.npz": {
+      "digests": [
+        "75a449c9754fff1c5c2030ae1e3fca7511255a98c921d502194c76cf281559c4",
+        "85e86aaca7bba10007f3e2cfaec2bf60b338908d6071eef743f43825964b4b58"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        5.929230630780102e-20
+      ]
+    },
+    "2-Qwen4388-mlp.npz": {
+      "digests": [
+        "f86d2ac8c3d05bf2d3cf4197d0e8721e226efd72a9f75f1fcb0c0bdb1ff74fcb",
+        "01f2d1e5db06fc360894df1b0a2aa2c6df1436a7ff1575ae8fddcdc32d678501"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        1.2451384324638215e-19
+      ]
+    },
+    "2-Qwen4388-relationOff.npz": {
+      "digests": [
+        "b36a9f079daeade9a3b6a0fd7e3c90c8375ec8a641fa2462498569089b02bb4a",
+        "06dba5270f9556bdadcb1bf62116441608f7c49cbb71d103e222e06921a28a5e"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        2.913793338554793e-19
+      ]
+    },
+    "2-Qwen4388-untied.npz": {
+      "digests": [
+        "b2d599d880d23981dbd93575014149bb77370ada2cbeeb3b47cef0417422c7c1",
+        "d3fb6f67a74245647941f01a46556b99d536677f483796ccaf97186287d000f7"
+      ],
+      "errors": [
+        4.87890977618477e-19,
+        4.404571325722362e-20
+      ]
+    },
+    "2-Qwen4476-direct.npz": {
+      "digests": [
+        "d6c7e84ad78a830a2160d71c29565131eb614613ad3247c28cfd842412c23963",
+        "8a9c1e8078780815cf01342d43059323a54a8e52003d7f867f4d844482583bae"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        6.268043809681823e-20,
+        5.421010862427522e-20
+      ]
+    },
+    "2-Qwen4476-internal.npz": {
+      "digests": [
+        "84c9b1c4de94d6580277b8cad1000024b50a37813ef64485e70f9b074305b363",
+        "94c96e1d0bf3241b34c8605ae08d11c7f947a572c95cfb7588c59b589bb2ef1a"
+      ],
+      "errors": [
+        3.7947076036992655e-19,
+        4.997494388800372e-20
+      ]
+    },
+    "2-Qwen4476-linearized.npz": {
+      "digests": [
+        "ca95460d9460bfacf05d3433c4444fc4d070898d58fcccad4e2e0f69edc8c838",
+        "9b9f01e58e5ed744f50876c9bc474675b64779bab3264d25a1dff1d819d14925"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        9.656175598699024e-20
+      ]
+    },
+    "2-Qwen4476-mlp.npz": {
+      "digests": [
+        "c21bb39abd215d40b84b99c3a8ccd7ce5fb32c13532da33666d3719e61cae061",
+        "5fad077a0ae54268028453a767495a3109bccf5fb9fe94cd2a40c79b3c229bd9"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        9.825582188149884e-20
+      ]
+    },
+    "2-Qwen4476-relationOff.npz": {
+      "digests": [
+        "cbc75b0200e63a31173237ed8453846ac4cbc545cd6f7150184f94229cf8e5b3",
+        "59cb7e4939918551ca2ce27819e4147b1f6c83509669d936b9d8d07d43b132f0"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        1.9820570965750628e-19
+      ]
+    },
+    "2-Qwen4476-untied.npz": {
+      "digests": [
+        "179190706a889a25b87efa930fab125bf6fcfd6be3a4cf059a83c3ea86aade0e",
+        "ad0ee8c0145aaf04f0b88bab67f9cb815610cae36671a60310bdfe28a95f5cd1"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        4.1504614415460717e-20
+      ]
+    },
+    "3-Gemma4388-direct.npz": {
+      "digests": [
+        "be13a67c0b439e5e4ac9162f66441ce53c9988838cea9ba5d07227a134423aa7",
+        "f324243d4ab4359f63345c5f0309821405e33f88625c5968c122a6b26530199c"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.1434944787933055e-19,
+        1.3552527156068805e-20
+      ]
+    },
+    "3-Gemma4388-internal.npz": {
+      "digests": [
+        "a17d825ea988d4bd9e8e0aa5314ace3c5c64ea17b1b6acf9370cb9fbea3ec8f9",
+        "e217508f5389fc9863487fb411875c75a5e235e1ec7924731917b7a67603eca5"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        1.2281977735187355e-19
+      ]
+    },
+    "3-Gemma4388-linearized.npz": {
+      "digests": [
+        "3b3dda8161e63ddab9735e1c853977af53ec907c7ffb6da0adbc39f4e6655308",
+        "e3635c92fda385e3d84a25f78e34cafdd25250b4c222c123c6783e282e81c1a5"
+      ],
+      "errors": [
+        1.1519648082658485e-19,
+        1.5077186461126546e-19
+      ]
+    },
+    "3-Gemma4388-mlp.npz": {
+      "digests": [
+        "135d864066e37a39f3d87d6b1ead34142c296dc66c440b4875c2d5d5ba553377",
+        "7a6b2c18d33d5fed68438d6fed0a9be7fcdb7b4d43c7299be7e709b73148701d"
+      ],
+      "errors": [
+        1.0164395367051604e-19,
+        1.2620790914089075e-19
+      ]
+    },
+    "3-Gemma4388-relationOff.npz": {
+      "digests": [
+        "c0f0f38e06fb582020e8ffde336447732ca5f9e066139a8632cc043071fc5a16",
+        "dec85a4013c8ac8a5b391212f312bcf068a1a6ccd859953c4e21751bb303b6f8"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        8.978549240895584e-20
+      ]
+    },
+    "3-Gemma4388-untied.npz": {
+      "digests": [
+        "c8ac3a15c9e05981a45fcb3f905020c17e81a666ddd370eb645732963a97adac",
+        "2e01bfda8b83511402db4e14ad3dc904041e0f7ef4eb84065a0a31f07d02c53b"
+      ],
+      "errors": [
+        1.0164395367051604e-19,
+        6.606856988583543e-20
+      ]
+    },
+    "3-Qwen4388-direct.npz": {
+      "digests": [
+        "be13a67c0b439e5e4ac9162f66441ce53c9988838cea9ba5d07227a134423aa7",
+        "f324243d4ab4359f63345c5f0309821405e33f88625c5968c122a6b26530199c"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.1434944787933055e-19,
+        1.3552527156068805e-20
+      ]
+    },
+    "3-Qwen4388-internal.npz": {
+      "digests": [
+        "4d13413757c5fb709d9e695ff2d9ce9f92b97c475bd9bee9f77612c98d8ea4bf",
+        "b38869eee46a4c471caee3ff71c154c74bccf57af3720989da9ad137c532eb7e"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        4.828087799349512e-20
+      ]
+    },
+    "3-Qwen4388-linearized.npz": {
+      "digests": [
+        "01d70759166923baf892ec8e319172c3c46a79ad4de98ec7bc8548d0fe0fcaf4",
+        "05c590f11243949a79ab1950083e6bcdd76940a3c484f35e547cea28aa43dc35"
+      ],
+      "errors": [
+        1.2197274440461925e-19,
+        5.590417451878382e-20
+      ]
+    },
+    "3-Qwen4388-mlp.npz": {
+      "digests": [
+        "135d864066e37a39f3d87d6b1ead34142c296dc66c440b4875c2d5d5ba553377",
+        "7a6b2c18d33d5fed68438d6fed0a9be7fcdb7b4d43c7299be7e709b73148701d"
+      ],
+      "errors": [
+        1.0164395367051604e-19,
+        1.2620790914089075e-19
+      ]
+    },
+    "3-Qwen4388-relationOff.npz": {
+      "digests": [
+        "c0f0f38e06fb582020e8ffde336447732ca5f9e066139a8632cc043071fc5a16",
+        "dec85a4013c8ac8a5b391212f312bcf068a1a6ccd859953c4e21751bb303b6f8"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        8.978549240895584e-20
+      ]
+    },
+    "3-Qwen4388-untied.npz": {
+      "digests": [
+        "c8ac3a15c9e05981a45fcb3f905020c17e81a666ddd370eb645732963a97adac",
+        "2e01bfda8b83511402db4e14ad3dc904041e0f7ef4eb84065a0a31f07d02c53b"
+      ],
+      "errors": [
+        1.0164395367051604e-19,
+        6.606856988583543e-20
+      ]
+    },
+    "3-Qwen4476-direct.npz": {
+      "digests": [
+        "b532262c69f881e0d49ec351b131a60a195bfcf2e3594c3cc81e2b98af867fda",
+        "a7e39e19d3ca1701d666ad5b9241e147b38ade7bad6312e5b2f990fb78607f9b"
+      ],
+      "errors": [
+        6.776263578034403e-20,
+        7.877406409464993e-20,
+        1.3552527156068805e-20
+      ]
+    },
+    "3-Qwen4476-internal.npz": {
+      "digests": [
+        "ae230f33181db1a690e4b148aa051a446c4ae0bbc9a056d3c1caa5be60139143",
+        "4ff560d42fbab452c9c86da2e7a21081b2c2809f2324781038f6a14808346450"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.0672615135404184e-19
+      ]
+    },
+    "3-Qwen4476-linearized.npz": {
+      "digests": [
+        "9582c82fe16a71482c641f6fe1222a560a4453d68b26aec8ae1d9bfc889da0b1",
+        "6fd870312a3615e726257f40fb6364bd1a2b715e722c4498d659546075632355"
+      ],
+      "errors": [
+        1.2197274440461925e-19,
+        9.994988777600744e-20
+      ]
+    },
+    "3-Qwen4476-mlp.npz": {
+      "digests": [
+        "3f17fa5a8114a382953b9c2ec10335025b0fcd9096f79918ab777b81480b98a2",
+        "7c4d28ffb62678aa54cca7a979279a9f249c25e13201a3ad157f2efeaa4b04ba"
+      ],
+      "errors": [
+        1.3552527156068805e-19,
+        6.776263578034403e-20
+      ]
+    },
+    "3-Qwen4476-relationOff.npz": {
+      "digests": [
+        "96642915e9e14b1d5a17728a7ab59bf27e507697f369b0d9a6d96bff18f8d8f6",
+        "ed22a3c0e7b75beeed072d0fb3395b3144414204e3e6cdacff33882d449473fe"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        9.825582188149884e-20
+      ]
+    },
+    "3-Qwen4476-untied.npz": {
+      "digests": [
+        "9a4bb5d07e32a06e15e90f21b9ad1ddc9469759fe7907f9351647eca3cad4a6e",
+        "f9c4bbd4dd391745b5c33bfa2d5842c19da600347713cdba504deb32f4d0ffb4"
+      ],
+      "errors": [
+        5.759824041329242e-20,
+        2.329340604949326e-20
+      ]
+    },
+    "4-Gemma4388-direct.npz": {
+      "digests": [
+        "fdfe153a038a0b4ec4cbed7d502a5111517c7918ddc13f619cced37ed27dc093",
+        "0dd69c8dbc4a3645ad21a6fb7cbea04633b75cfaaf50649eae829e88913bc35f"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        5.759824041329242e-20,
+        5.421010862427522e-20
+      ]
+    },
+    "4-Gemma4388-internal.npz": {
+      "digests": [
+        "fce2ed199a652247e6da10c4fd7718270a1d5b2bc5810e1d1bb4a4316101e85d",
+        "89d4dbd0fe4df8583855862f592907e479ddb2077c6121c40fef486a9388f1a3"
+      ],
+      "errors": [
+        3.1170812458958252e-19,
+        9.486769009248164e-20
+      ]
+    },
+    "4-Gemma4388-linearized.npz": {
+      "digests": [
+        "e54a94a038ffa778662eabf659c1ce6ff99c6e9cd743d743cda94948c481da6c",
+        "4b582dffb0f3c904238080469efccb68f0e1f6029363f429aa272ae869b5862b"
+      ],
+      "errors": [
+        2.846030702774449e-19,
+        5.421010862427522e-20
+      ]
+    },
+    "4-Gemma4388-mlp.npz": {
+      "digests": [
+        "aa4fa63f3dac502222d7c832b0d0cc777984185a80299d34f83319a8bbdbe717",
+        "7b2ea15ad4ce8c524854b052d42298450bdf20f2e3f011b65adb490a2f00685d"
+      ],
+      "errors": [
+        4.0657581468206416e-19,
+        5.082197683525802e-20
+      ]
+    },
+    "4-Gemma4388-relationOff.npz": {
+      "digests": [
+        "9cf38dad6cb23e2179d43ce13db8ca38b29a840b1c7ba7d8af7046859d3f60be",
+        "cca778532a877bb542963beabb11de2cd6ea12703d88c8f376fec2aa3d5da3e9"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        5.251604272976662e-20
+      ]
+    },
+    "4-Gemma4388-untied.npz": {
+      "digests": [
+        "46537ae6acb1e48d5a6ba0f5ba3340c51d10798d761f8f16fa97413778ce077c",
+        "82723b19e8913f342c9d492befd3a435cae894f8f42b2c622927a246d682f46b"
+      ],
+      "errors": [
+        2.1006417091906648e-19,
+        5.579829540037703e-20
+      ]
+    },
+    "4-Qwen4388-direct.npz": {
+      "digests": [
+        "fdfe153a038a0b4ec4cbed7d502a5111517c7918ddc13f619cced37ed27dc093",
+        "0dd69c8dbc4a3645ad21a6fb7cbea04633b75cfaaf50649eae829e88913bc35f"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        5.759824041329242e-20,
+        5.421010862427522e-20
+      ]
+    },
+    "4-Qwen4388-internal.npz": {
+      "digests": [
+        "75dedee960879e33d87b9f295f5cec8fd0ee8c4cb91936304b1cc31f9dc91a67",
+        "cccd54459d2df7811934b2ec8853b9bd963891a498fb0a748b0aef6e6e8e48b2"
+      ],
+      "errors": [
+        3.5236570605778894e-19,
+        7.030373462210693e-20
+      ]
+    },
+    "4-Qwen4388-linearized.npz": {
+      "digests": [
+        "85f56bc772fc9635464d5b0744110810e8698ea5ee2614a35186dd84dcbedc3b",
+        "f25ebdca385902a5cd5674defa53220c872d497b6aae0284567c1ee8c3026468"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.3891340334970526e-19
+      ]
+    },
+    "4-Qwen4388-mlp.npz": {
+      "digests": [
+        "aa4fa63f3dac502222d7c832b0d0cc777984185a80299d34f83319a8bbdbe717",
+        "7b2ea15ad4ce8c524854b052d42298450bdf20f2e3f011b65adb490a2f00685d"
+      ],
+      "errors": [
+        4.0657581468206416e-19,
+        5.082197683525802e-20
+      ]
+    },
+    "4-Qwen4388-relationOff.npz": {
+      "digests": [
+        "9cf38dad6cb23e2179d43ce13db8ca38b29a840b1c7ba7d8af7046859d3f60be",
+        "cca778532a877bb542963beabb11de2cd6ea12703d88c8f376fec2aa3d5da3e9"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        5.251604272976662e-20
+      ]
+    },
+    "4-Qwen4388-untied.npz": {
+      "digests": [
+        "46537ae6acb1e48d5a6ba0f5ba3340c51d10798d761f8f16fa97413778ce077c",
+        "82723b19e8913f342c9d492befd3a435cae894f8f42b2c622927a246d682f46b"
+      ],
+      "errors": [
+        2.1006417091906648e-19,
+        5.579829540037703e-20
+      ]
+    },
+    "4-Qwen4476-direct.npz": {
+      "digests": [
+        "a0df6bdfec5b6c8b22df7ebb04aa8a2168ee6e9cf264d5f081062e4f5ce2a02b",
+        "4450a6808575b029f8edd5b0b8677c927861596b90c44e46b1aa9db606b57ffb"
+      ],
+      "errors": [
+        2.0328790734103208e-19,
+        4.828087799349512e-20,
+        5.421010862427522e-20
+      ]
+    },
+    "4-Qwen4476-internal.npz": {
+      "digests": [
+        "ec1f0dbe285403dca7b4710100536b545574294387f6bd05c83bad62c857a906",
+        "0b58bc8cb9450df27dc74c644e9025bf9806470f4232ca68418e67e7fd1a7838"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        8.978549240895584e-20
+      ]
+    },
+    "4-Qwen4476-linearized.npz": {
+      "digests": [
+        "b2439fc550ca1c46f810aa8e7efc0bb76e98123d06c334b0380b5a5a42fc972a",
+        "bf4355147568527e07a1f5a8fa7f0d005ac6a3705d63ce2469f58e510a9827d4"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        6.691560283308973e-20
+      ]
+    },
+    "4-Qwen4476-mlp.npz": {
+      "digests": [
+        "25f2459322958bdab5bb22b45642408d2aca04ec42c9b737b8bc8b7ed611f107",
+        "62f72952fbb8ac5e9400824b91c698d128aa88e69ceaf0a59b2e92e376be0f81"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        6.437450399132683e-20
+      ]
+    },
+    "4-Qwen4476-relationOff.npz": {
+      "digests": [
+        "23f1131917bfc0c083d5aeaaabab76e9318aa3f40e9757e5259a1c45aebc6df0",
+        "594dc07d96863ba4bcc8952982f17589867549ed2779d7cb2fcd10204a4e8948"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        6.606856988583543e-20
+      ]
+    },
+    "4-Qwen4476-untied.npz": {
+      "digests": [
+        "6acdb13a102fc173089d0e758581af331d080081401fe33539001ee1d0a85e08",
+        "7ec0ae85ca13859a9909328caeba72c8f3d5280001c565e85dc4b8ac5e2e635d"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        6.522153693858113e-20
+      ]
+    },
+    "5-Gemma4388-direct.npz": {
+      "digests": [
+        "0ffc9656c8c199027c7f8a06242f205be17944f0bf31a0e0e850430712df56af",
+        "7f4bd2354187b0166ef8082abcc89616f075ba04de980ae2a7c0d9a84330422c"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.4230153513872246e-19,
+        2.710505431213761e-20
+      ]
+    },
+    "5-Gemma4388-internal.npz": {
+      "digests": [
+        "1534c0f66bd6c377a4679016e112d6076f248fda9084291d19ebe8c8e50dd611",
+        "b0bdf253336d673eaae7220f2ff3994a57ba6025aba7261ec6b0d53557f4a2ec"
+      ],
+      "errors": [
+        2.439454888092385e-19,
+        1.4230153513872246e-19
+      ]
+    },
+    "5-Gemma4388-linearized.npz": {
+      "digests": [
+        "08629a68be57d6b0c47fa60d9e6f3989862137792f56a73292642454d9d2eae3",
+        "ae170372532665cd84fc0e09e49cc019a71ce5eb9b6b3a9a8ed3e2006da079f9"
+      ],
+      "errors": [
+        1.3552527156068805e-19,
+        7.623296525288703e-20
+      ]
+    },
+    "5-Gemma4388-mlp.npz": {
+      "digests": [
+        "8b39743661648b1f7c068b1d78c05fa61acd8d9fad580bad76159ccb65ba4264",
+        "e721c51b6a745a4357f7332c75a69fe682c5728aa9ffc5c213cb732050b408f8"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.9820570965750628e-19
+      ]
+    },
+    "5-Gemma4388-relationOff.npz": {
+      "digests": [
+        "19e2ebcd2f63508135b67fe11937b6f07750f82b4e2a488ff8d2570eb227338e",
+        "cc92f734baa2a496625458917a7ccc3f0ec38e3c1d573039488b8ebb95dbb2bb"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        2.0582900618279498e-19
+      ]
+    },
+    "5-Gemma4388-untied.npz": {
+      "digests": [
+        "0028c32cbe31f75859d5e17086bf9b5de983fa5c52ce52af53df02eda8c54e1c",
+        "b07806d4f00e6321749a21b14417d5b8f36b9823abc48650620be52455ed2d9a"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        1.4568966692773966e-19
+      ]
+    },
+    "5-Qwen4388-direct.npz": {
+      "digests": [
+        "0ffc9656c8c199027c7f8a06242f205be17944f0bf31a0e0e850430712df56af",
+        "7f4bd2354187b0166ef8082abcc89616f075ba04de980ae2a7c0d9a84330422c"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.4230153513872246e-19,
+        2.710505431213761e-20
+      ]
+    },
+    "5-Qwen4388-internal.npz": {
+      "digests": [
+        "5573440245af810393c4e4c24d792aeabcb58a923c299c95155fe297f2fba89c",
+        "39d86d0b95d42ef3ec917cace952fc17fd52c7d00149977fea3da09179f2d87f"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        1.1096131609031334e-19
+      ]
+    },
+    "5-Qwen4388-linearized.npz": {
+      "digests": [
+        "349a40da222068d7cef71e3bc818bcd56ce59f11d3fcb9aac898969fcdf45da5",
+        "cf8955c4d83a2fee1a30f9b033a5b0e17fb06342a3b1db1edc4ff2762eef8112"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        1.1265538198482195e-19
+      ]
+    },
+    "5-Qwen4388-mlp.npz": {
+      "digests": [
+        "8b39743661648b1f7c068b1d78c05fa61acd8d9fad580bad76159ccb65ba4264",
+        "e721c51b6a745a4357f7332c75a69fe682c5728aa9ffc5c213cb732050b408f8"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.9820570965750628e-19
+      ]
+    },
+    "5-Qwen4388-relationOff.npz": {
+      "digests": [
+        "19e2ebcd2f63508135b67fe11937b6f07750f82b4e2a488ff8d2570eb227338e",
+        "cc92f734baa2a496625458917a7ccc3f0ec38e3c1d573039488b8ebb95dbb2bb"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        2.0582900618279498e-19
+      ]
+    },
+    "5-Qwen4388-untied.npz": {
+      "digests": [
+        "0028c32cbe31f75859d5e17086bf9b5de983fa5c52ce52af53df02eda8c54e1c",
+        "b07806d4f00e6321749a21b14417d5b8f36b9823abc48650620be52455ed2d9a"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        1.4568966692773966e-19
+      ]
+    },
+    "5-Qwen4476-direct.npz": {
+      "digests": [
+        "22468565ec529a6da010db38383638d03549c0e4ebf4f53f153589487a770a7f",
+        "a9cdd30f080267caa7180b67045aafca191688d1ba7616f5e8f92d7664ac5abe"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        8.385626177817573e-20,
+        2.710505431213761e-20
+      ]
+    },
+    "5-Qwen4476-internal.npz": {
+      "digests": [
+        "c99f4d090cec76896f162f660b6996931739f9e8aff03e3d8813f806a9c7c669",
+        "53ce3598567e10abdf859e723a25fb609b591fd6567b08b8d57b186584b1f64e"
+      ],
+      "errors": [
+        2.303929616531697e-19,
+        9.486769009248164e-20
+      ]
+    },
+    "5-Qwen4476-linearized.npz": {
+      "digests": [
+        "63279cbb2be124ead2494507c8e0a99ecef67935ce5f6146eefc1e38605172bd",
+        "fa67032af72a106c503eb414c76feb3bb99ddbe2262b3ca1a68c360d86ff9442"
+      ],
+      "errors": [
+        1.3552527156068805e-19,
+        8.470329472543003e-20
+      ]
+    },
+    "5-Qwen4476-mlp.npz": {
+      "digests": [
+        "0e78618ac888c5cfd5ca66aeb90a299158a18ed78d840b395541c04603b90e7c",
+        "f36b024a8f2c54eeafc6e38fa9ea1b08e187b243be41c48fd1020c931335cb0b"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.2536087619363645e-19
+      ]
+    },
+    "5-Qwen4476-relationOff.npz": {
+      "digests": [
+        "c8ff3bad0154339adf16d5fd744a0cbdc5864a9dd8074adbdc21839b055a1cec",
+        "8a384272e9e7ab8e994d83e0f63091900eb42dfda6adfcf1a19f374d2bbddc73"
+      ],
+      "errors": [
+        2.439454888092385e-19,
+        1.2366681029912785e-19
+      ]
+    },
+    "5-Qwen4476-untied.npz": {
+      "digests": [
+        "38b0a1aaf5496da9ee8beac4c9fa77ec13233fabac584de27ca8e17581d20fe1",
+        "830f55008b6d6943efa77ba88412e612a056453ec88ca48c768223a1a3388692"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        6.860966872759833e-20
+      ]
+    },
+    "6-Gemma4388-direct.npz": {
+      "digests": [
+        "eb452657cf22e9dd276ca07dcd8b5eb7a49cc8ca7320fb6a65aae4fd9e346c5d",
+        "383de06bbd9fe59e8f90f82140f7f267d22a3dbfefb606b16befa8e8cbd85dd4"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.0545560193316039e-19,
+        2.710505431213761e-20
+      ]
+    },
+    "6-Gemma4388-internal.npz": {
+      "digests": [
+        "55091618e79c0c78ef4a3843d036339f5a91c25beb91d57c65d02d14c54d28be",
+        "05a8bd9322f3bf5d61398fbcb3d366c7b9906e6c328b23f67ecc1779b0c84152"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        1.6517142471458857e-19
+      ]
+    },
+    "6-Gemma4388-linearized.npz": {
+      "digests": [
+        "40781b75b5064b9fe62a3c74e67c84d8f060d51b38e8b359e88a4813310bdb6f",
+        "4a5809d65609c84f6cdf1433007856305016fa20456a6d8cd81728a93a265d2c"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        6.776263578034403e-20
+      ]
+    },
+    "6-Gemma4388-mlp.npz": {
+      "digests": [
+        "84e4c74fd5bb2ce2bf009af8520bfc68f4b676f2e126e4dcb8f52bb9158dc47f",
+        "e431bb2b1c1a5f149aa1420b73d01e3beb19f2f6b8883a3c8469355a4a3b1e7a"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        6.733911930671688e-20
+      ]
+    },
+    "6-Gemma4388-relationOff.npz": {
+      "digests": [
+        "dac72b8a10249884aa39160b3086599f73cc0fa21e6d88106f45194e6854404a",
+        "ce8ca816d1c4c6093d075a2ef5d7d01ae4da1203a328bf8fede341ce832c473c"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        1.1519648082658485e-19
+      ]
+    },
+    "6-Gemma4388-untied.npz": {
+      "digests": [
+        "84f1f77cead12a0e13be1f3883634519effe23f9d7a5256d8eb9a025c8801ae7",
+        "71a487fd16dbe0a04b1ea4337719a51227184b3cb9ace80cef8b0d29c398c4b2"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        8.258571235729428e-20
+      ]
+    },
+    "6-Qwen4388-direct.npz": {
+      "digests": [
+        "eb452657cf22e9dd276ca07dcd8b5eb7a49cc8ca7320fb6a65aae4fd9e346c5d",
+        "383de06bbd9fe59e8f90f82140f7f267d22a3dbfefb606b16befa8e8cbd85dd4"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.0545560193316039e-19,
+        2.710505431213761e-20
+      ]
+    },
+    "6-Qwen4388-internal.npz": {
+      "digests": [
+        "1836a1b199064ffbbb9d36ddfe4f6d0709adc604459c8b09fe4d8472040547c7",
+        "3669f33bab7c31e358ce2dd11cb5006007afd098a7a626c4e9c218fe9f3e9b04"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        1.3213713977167085e-19
+      ]
+    },
+    "6-Qwen4388-linearized.npz": {
+      "digests": [
+        "35dd65ed825200518ebdbd7a29b990322e8300584a5f82e5a45a8ad3630dbee7",
+        "31a325e6d2c5c8f3fded5b36dd6a2230a6df91ad70c337c8fe5d45c81c11f005"
+      ],
+      "errors": [
+        4.404571325722362e-20,
+        8.639736061993863e-20
+      ]
+    },
+    "6-Qwen4388-mlp.npz": {
+      "digests": [
+        "84e4c74fd5bb2ce2bf009af8520bfc68f4b676f2e126e4dcb8f52bb9158dc47f",
+        "e431bb2b1c1a5f149aa1420b73d01e3beb19f2f6b8883a3c8469355a4a3b1e7a"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        6.733911930671688e-20
+      ]
+    },
+    "6-Qwen4388-relationOff.npz": {
+      "digests": [
+        "dac72b8a10249884aa39160b3086599f73cc0fa21e6d88106f45194e6854404a",
+        "ce8ca816d1c4c6093d075a2ef5d7d01ae4da1203a328bf8fede341ce832c473c"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        1.1519648082658485e-19
+      ]
+    },
+    "6-Qwen4388-untied.npz": {
+      "digests": [
+        "84f1f77cead12a0e13be1f3883634519effe23f9d7a5256d8eb9a025c8801ae7",
+        "71a487fd16dbe0a04b1ea4337719a51227184b3cb9ace80cef8b0d29c398c4b2"
+      ],
+      "errors": [
+        1.6263032587282567e-19,
+        8.258571235729428e-20
+      ]
+    },
+    "6-Qwen4476-direct.npz": {
+      "digests": [
+        "ff720f48384adb631d6da8b032fab22f0e7327a93d73aff4983d1ee3824124b2",
+        "5abb2b52cd0d87fdb7ff2fa5d10457054b53220c5543efd5de6f7778165b9a8e"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        9.952637130238029e-20,
+        2.710505431213761e-20
+      ]
+    },
+    "6-Qwen4476-internal.npz": {
+      "digests": [
+        "2dcce0f9d54af5d1c574f6e90009652674f45a6e8dfb06b7d384f9ce3f5ed91f",
+        "18059f46159b07a4445b4230531846f2bdb50aa3ef50964b0ccfda06b4a5848d"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        7.072725109573408e-20
+      ]
+    },
+    "6-Qwen4476-linearized.npz": {
+      "digests": [
+        "7267fa786d30679b695f7f50e7cfe9eb6577cec7c15ccf7e49fa0e21ba9708c9",
+        "a743f79b9b845e5ac320db9e56b2212d74f071dbbe48ec247be9c33267e1d346"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.1011428314305904e-19
+      ]
+    },
+    "6-Qwen4476-mlp.npz": {
+      "digests": [
+        "ccc0a436a6fd3f124ced1abfecdf981141778e1294fd08c1adff014456e3afad",
+        "0ae90bafbdaf8e043f19ae6c1564e3fcd4c85f8a8eea06091123f9a1a527f607"
+      ],
+      "errors": [
+        8.470329472543003e-20,
+        1.0164395367051604e-19
+      ]
+    },
+    "6-Qwen4476-relationOff.npz": {
+      "digests": [
+        "3b084330256814da3f810d95033bacdca4912793a510f51ecbb8d281d7838205",
+        "696d526b73ea7b71f692c07ee63096ecacb323140bc3554eb6dd51fe82ba84a2"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        8.639736061993863e-20
+      ]
+    },
+    "6-Qwen4476-untied.npz": {
+      "digests": [
+        "df4582e75494962604af9984e68468d0ca2be3938aa33e2e6bb58ee99c190e68",
+        "58df69c2541e596ebf8f6e6405ffa3e72a2ce9dd4fe6b62267089c090d424132"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        5.082197683525802e-20
+      ]
+    },
+    "7-Gemma4388-direct.npz": {
+      "digests": [
+        "680d7600ecdc4d02dffc5223b5b11da52aa624a8ba264da4d05cb57afc54f461",
+        "86a12bb643bfa01e8acb8e1a75732e3ccce8d6f5619680b4037f77f8a6c0538c"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        6.860966872759833e-20,
+        1.0842021724855044e-19
+      ]
+    },
+    "7-Gemma4388-internal.npz": {
+      "digests": [
+        "80cf2130012fbf3f55490a5e924224ebffaa5b9d9019b246fefb7ceec4a12eea",
+        "9bdccfc6497716afcb4bc5e61253d15faa620e0c77fe699ba2fd7ec8fbb49d09"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        6.268043809681823e-20
+      ]
+    },
+    "7-Gemma4388-linearized.npz": {
+      "digests": [
+        "30e9e88d8d774a32c8ab048b659e12e2cc349e8380102d2d5fcb094e1303a5b7",
+        "a69e4096a643e5e2c1700776a48bb47537dcc8bbace60d10cf338836672ce9f5"
+      ],
+      "errors": [
+        1.2197274440461925e-19,
+        9.825582188149884e-20
+      ]
+    },
+    "7-Gemma4388-mlp.npz": {
+      "digests": [
+        "0107a7aaa8f5fd61074740227db433ad0d1522eb79987bc1849e7c11eff2074e",
+        "9d4cf0b599605a3ec6a6c37e26239ce594d1a4b4e10878fd4321464f62c29e44"
+      ],
+      "errors": [
+        1.2197274440461925e-19,
+        6.776263578034403e-20
+      ]
+    },
+    "7-Gemma4388-relationOff.npz": {
+      "digests": [
+        "9a5e0de45fa21bc594ee457af341b9802f5c5c997bdd7714b5de3a5efe42a0d1",
+        "7aba68779924ccd130c872e2c8bae3fd1253f2a208057a30080511ee46323277"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        7.538593230563273e-20
+      ]
+    },
+    "7-Gemma4388-untied.npz": {
+      "digests": [
+        "6fee65f6c2f1b9dd4e26563cf616f1cabbf137d4c5093eecf015fda5780c5f6e",
+        "bd310e8b1792d6d5fdbcaaf7f5c9628254bc267af3e7d8108b996ff74dfecbe8"
+      ],
+      "errors": [
+        1.4907779871675686e-19,
+        4.0657581468206416e-20
+      ]
+    },
+    "7-Qwen4388-direct.npz": {
+      "digests": [
+        "680d7600ecdc4d02dffc5223b5b11da52aa624a8ba264da4d05cb57afc54f461",
+        "86a12bb643bfa01e8acb8e1a75732e3ccce8d6f5619680b4037f77f8a6c0538c"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        6.860966872759833e-20,
+        1.0842021724855044e-19
+      ]
+    },
+    "7-Qwen4388-internal.npz": {
+      "digests": [
+        "d25e693f29a4bc93e87e6cc35282ae1387e43f721bf2aa3d0a440be36c12374f",
+        "0f792f5f843b1cd0afaade5aac7bfcabe03c0bafa0ab4460ac27bc7d64d5af70"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        6.098637220230962e-20
+      ]
+    },
+    "7-Qwen4388-linearized.npz": {
+      "digests": [
+        "15660fef72b2dce4d055fd2e4891da8ad7b29027f583a2e013f1919eb113cca7",
+        "18a1e6b2a73fe2567efc8a648b107d5834cb1495936bed4662a5579dcdace25e"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        7.115076756936123e-20
+      ]
+    },
+    "7-Qwen4388-mlp.npz": {
+      "digests": [
+        "0107a7aaa8f5fd61074740227db433ad0d1522eb79987bc1849e7c11eff2074e",
+        "9d4cf0b599605a3ec6a6c37e26239ce594d1a4b4e10878fd4321464f62c29e44"
+      ],
+      "errors": [
+        1.2197274440461925e-19,
+        6.776263578034403e-20
+      ]
+    },
+    "7-Qwen4388-relationOff.npz": {
+      "digests": [
+        "9a5e0de45fa21bc594ee457af341b9802f5c5c997bdd7714b5de3a5efe42a0d1",
+        "7aba68779924ccd130c872e2c8bae3fd1253f2a208057a30080511ee46323277"
+      ],
+      "errors": [
+        1.8973538018496328e-19,
+        7.538593230563273e-20
+      ]
+    },
+    "7-Qwen4388-untied.npz": {
+      "digests": [
+        "6fee65f6c2f1b9dd4e26563cf616f1cabbf137d4c5093eecf015fda5780c5f6e",
+        "bd310e8b1792d6d5fdbcaaf7f5c9628254bc267af3e7d8108b996ff74dfecbe8"
+      ],
+      "errors": [
+        1.4907779871675686e-19,
+        4.0657581468206416e-20
+      ]
+    },
+    "7-Qwen4476-direct.npz": {
+      "digests": [
+        "40773f8b7d485c99257ad8f0e4501d166e132998d0b38e73261adab78c4723b8",
+        "6712bccc66d19b69f7ca121d4fba1d0fc73a3008a09fabbaf4eba7170d95dcdb"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        3.3881317890172014e-20,
+        1.3552527156068805e-20
+      ]
+    },
+    "7-Qwen4476-internal.npz": {
+      "digests": [
+        "a0bb7a7b84fe69ace45e2b7c4e2d832d996e8e10e962a7cc4193e38d0d775610",
+        "0d1f9ed554b663a6d9e2639591f4956724d603172c265363d52ba47182ec8492"
+      ],
+      "errors": [
+        1.1519648082658485e-19,
+        6.352747104407253e-20
+      ]
+    },
+    "7-Qwen4476-linearized.npz": {
+      "digests": [
+        "8fa85824f5967bb7343d7fbde36cb5c6bd9ad96bbc8e6bcf4fefd666b2384ca8",
+        "26d7413b37221580d53c38b1776f5bad5d3704acb48995c4ef6652a90cc9c25f"
+      ],
+      "errors": [
+        2.439454888092385e-19,
+        5.590417451878382e-20
+      ]
+    },
+    "7-Qwen4476-mlp.npz": {
+      "digests": [
+        "a4433c51b6c7f1a45bb9db79ce47c4724497f1171d112d51bae3c48104845d40",
+        "13af0002ff7b744390ee56683df7561177c4b976da42c123ce2476e0eabbbf7e"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        5.590417451878382e-20
+      ]
+    },
+    "7-Qwen4476-relationOff.npz": {
+      "digests": [
+        "a102a5d94933b49d53f58990d39917d028cc1b853d6ce0bc0291e96eb2d4c7be",
+        "da88d42b6348cd50347aa2055411266beb3e56c8727e8fcb5b387bb8a168b489"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        7.792703114739563e-20
+      ]
+    },
+    "7-Qwen4476-untied.npz": {
+      "digests": [
+        "440fd3b8547e8f3e1daa9334eb9e409b5845f497d80c50b391d506aba22d3b94",
+        "2c9bed470acaab8a9fc44f79a053e136f6071a6a2f4fa8bda83b8afc1c5e1ff2"
+      ],
+      "errors": [
+        2.710505431213761e-19,
+        1.1604351377383915e-19
+      ]
+    },
+    "8-Gemma4388-direct.npz": {
+      "digests": [
+        "ef38965923a4d7b437b7b521fe8b1a0efe59dbb3d3c23606ca8fb2e58b0c3e55",
+        "2ae860df803d9bf359d6bb22ee0b84c11d7376872066fb28e8a31ba9698f24ff"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        4.438452643612534e-19,
+        1.0842021724855044e-19
+      ]
+    },
+    "8-Gemma4388-internal.npz": {
+      "digests": [
+        "e9697e2554a51c252166b0c98f4ff7ed16f9a6a6966dabb8d958a4d9f5d9ebc4",
+        "4a68da6fb558f70610c69bb84410a6b391d3fa714020bc617655a39c930533df"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        9.554531645028508e-19
+      ]
+    },
+    "8-Gemma4388-linearized.npz": {
+      "digests": [
+        "5a98c03d47afcbf4d4a948028a35a407f5eda3f6e6f4bf4b44fc6094f7115089",
+        "5ef5bdc55a325ece71226e84f1b8d69c0a01719c0ea423ba23c26a2c7a662a9f"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        4.607859233063394e-19
+      ]
+    },
+    "8-Gemma4388-mlp.npz": {
+      "digests": [
+        "5553cd03ef7b269cc051a4b146f7735ecda8ce300953e7500df9676ca4133348",
+        "95c5485faf8d70af1262a97f794dc1fedfa8fa1534145fa6f244abf6c66cb2cf"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        4.472333961502706e-19
+      ]
+    },
+    "8-Gemma4388-relationOff.npz": {
+      "digests": [
+        "171f3568ee2e4d5a7d928e40c98f491b5ebf7f1cbbb41cc915fb10422cb62829",
+        "c2d144e2622ef1acbc755108496dbf1d5f48ef80542e5d31d3ba58c02ae7a4ab"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        5.963111948670274e-19
+      ]
+    },
+    "8-Gemma4388-untied.npz": {
+      "digests": [
+        "cec695af0ccd02a29c8ad4a2f1250e1cc9813ac6c33fd8ee31e6cdf7e25f8155",
+        "d28f849d83a9b69dc7410caa74579cdc868848f4b0bebced5c11f2a998af8124"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        7.496241583200558e-19
+      ]
+    },
+    "8-Qwen4388-direct.npz": {
+      "digests": [
+        "ef38965923a4d7b437b7b521fe8b1a0efe59dbb3d3c23606ca8fb2e58b0c3e55",
+        "2ae860df803d9bf359d6bb22ee0b84c11d7376872066fb28e8a31ba9698f24ff"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        4.438452643612534e-19,
+        1.0842021724855044e-19
+      ]
+    },
+    "8-Qwen4388-internal.npz": {
+      "digests": [
+        "c4d9eaa6a2b6b3989f203c2d5beac23cb156127debb587b3c362353a1be3bf06",
+        "00648c301e5f772a682faee3b1c0912090b9258c77a189549225d901ea82a6c7"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        6.844026213814747e-19
+      ]
+    },
+    "8-Qwen4388-linearized.npz": {
+      "digests": [
+        "3241edb33ac4407eb82b04cc3f30d0816a619a5d53438925b9c5f625dc3b171c",
+        "7359c91155b2b5f757c9d00b3f3ad2056c2624953f9400b8cc643a854c22fbdf"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        3.2271955290388843e-19
+      ]
+    },
+    "8-Qwen4388-mlp.npz": {
+      "digests": [
+        "5553cd03ef7b269cc051a4b146f7735ecda8ce300953e7500df9676ca4133348",
+        "95c5485faf8d70af1262a97f794dc1fedfa8fa1534145fa6f244abf6c66cb2cf"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        4.472333961502706e-19
+      ]
+    },
+    "8-Qwen4388-relationOff.npz": {
+      "digests": [
+        "171f3568ee2e4d5a7d928e40c98f491b5ebf7f1cbbb41cc915fb10422cb62829",
+        "c2d144e2622ef1acbc755108496dbf1d5f48ef80542e5d31d3ba58c02ae7a4ab"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        5.963111948670274e-19
+      ]
+    },
+    "8-Qwen4388-untied.npz": {
+      "digests": [
+        "cec695af0ccd02a29c8ad4a2f1250e1cc9813ac6c33fd8ee31e6cdf7e25f8155",
+        "d28f849d83a9b69dc7410caa74579cdc868848f4b0bebced5c11f2a998af8124"
+      ],
+      "errors": [
+        3.2526065174565133e-19,
+        7.496241583200558e-19
+      ]
+    },
+    "8-Qwen4476-direct.npz": {
+      "digests": [
+        "bde2ef48310787dabb79e8e26d492be198b9c2eff4029e5d9eb0430dadb1fe5a",
+        "805506654e301eb33da3110b3f7ad417af79e35ac4b41ecd506aed0a350c5329"
+      ],
+      "errors": [
+        4.336808689942018e-19,
+        5.569241628197025e-19,
+        1.0842021724855044e-19
+      ]
+    },
+    "8-Qwen4476-internal.npz": {
+      "digests": [
+        "bba7d0957b9d00805ebf3e9a3d5c0da8142a649d42eba34a2d4113a0fde446a7",
+        "c21949d0bb2a29ac8f8750fd1c99ddd31c43e4a4d11bc0aab26f5ff8e30ca1e0"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        3.1170812458958252e-19
+      ]
+    },
+    "8-Qwen4476-linearized.npz": {
+      "digests": [
+        "3506ee26f94039fa5a33cc4d6183809c6058a582eebfbf1aa31a25a32e12857f",
+        "11e74e6960b19658aaeec5264cfa4b63f85f092b6bff28a6b5c5882fd7f5582e"
+      ],
+      "errors": [
+        1.0857903592616062e-19,
+        7.318364664277155e-19
+      ]
+    },
+    "8-Qwen4476-mlp.npz": {
+      "digests": [
+        "e5d51fa238a74860016863319d0a54200c160fd42ae5e2ed7f7f3cddb850ee29",
+        "fdaeb520456a3217784925a05006fd1e17f1b6e9fdcb79b97915604b880751b7"
+      ],
+      "errors": [
+        2.168404344971009e-19,
+        7.995991022080595e-19
+      ]
+    },
+    "8-Qwen4476-relationOff.npz": {
+      "digests": [
+        "a9e5cc762b569c3a3b414822a9f6448abf9d3c29a636a0c85db4d1593d3dc302",
+        "5b8a490cc3e6a925f9524436651a9af37ab8595ad9911af127cb65ac3967b845"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        7.453889935837843e-19
+      ]
+    },
+    "8-Qwen4476-untied.npz": {
+      "digests": [
+        "b31408e921758522f449de1c344a568eb8547a27b4144dc0cf1dd832d006b215",
+        "97cae02daf7b8ecf3b44be9912fedd8cd8ae398db411b214024f7144fcd1473b"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        4.0996394647108136e-19
+      ]
+    },
+    "9-Gemma4388-direct.npz": {
+      "digests": [
+        "26972f451de41ae068464c8f48b12f5caba71cf4bab706ef97a65f4034828036",
+        "b4bbad2935098eee6606086103792498874ebd22fc50d13d9b5e5f75d944e755"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        1.7110065534536867e-19,
+        4.0657581468206416e-20
+      ]
+    },
+    "9-Gemma4388-internal.npz": {
+      "digests": [
+        "6796ad54b76b358e8949b6301cd6eb5ee4b3998bbcc7aee433acca5c0ebde9b6",
+        "b1028bb2bea1aa4059d15d92517efddeae4a1dd196a03ef4e32afbc5148adaa6"
+      ],
+      "errors": [
+        6.776263578034403e-20,
+        8.639736061993863e-20
+      ]
+    },
+    "9-Gemma4388-linearized.npz": {
+      "digests": [
+        "605fb72f9947ffaaee53f96fe82f0646775161d4b755063b0c913415336b5c8e",
+        "c4734346195e857625e551a11002deb50f2c717be36b22efe0a5e33e8433edab"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        1.3891340334970526e-19
+      ]
+    },
+    "9-Gemma4388-mlp.npz": {
+      "digests": [
+        "7f9a380904a50a05381f97e35d4ea1ae969c17bb52d8c297c3e6704c16956fb8",
+        "604c354b2eaa32ff91d22ad3aa31b475d76a02e583b25a79419e1362f75ee427"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        3.5575383784680614e-19
+      ]
+    },
+    "9-Gemma4388-relationOff.npz": {
+      "digests": [
+        "a6b28f8ebcbb0051a9528d2d6620a82be54553194bd426cdbf15d0c815c7cb9a",
+        "cdccdd4fcf06427c6f9168e9be098c62a49466635c71b1e9b4396c14681060d9"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.5415999640028266e-19
+      ]
+    },
+    "9-Gemma4388-untied.npz": {
+      "digests": [
+        "a80ccf614b0d93ed358cc11c0b47465f783fcdb2064e50aa4f1bbfe06f845d24",
+        "d98c1b05e01d13f98ff1c7e501a0c84cabc1ee11aae725e3d02292ddb4a411d7"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        1.3891340334970526e-19
+      ]
+    },
+    "9-Qwen4388-direct.npz": {
+      "digests": [
+        "26972f451de41ae068464c8f48b12f5caba71cf4bab706ef97a65f4034828036",
+        "b4bbad2935098eee6606086103792498874ebd22fc50d13d9b5e5f75d944e755"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        1.7110065534536867e-19,
+        4.0657581468206416e-20
+      ]
+    },
+    "9-Qwen4388-internal.npz": {
+      "digests": [
+        "d9b597806e138e834e15fda0686807449f68155c581f0ab81e40fa23113a3684",
+        "e69ee894d2266a1a4c7dc85735752d8a4dafd85f4352fae8ff3c3ce0b161db9b"
+      ],
+      "errors": [
+        1.2197274440461925e-19,
+        1.2536087619363645e-19
+      ]
+    },
+    "9-Qwen4388-linearized.npz": {
+      "digests": [
+        "01607d14f9fbcac5de9993784bbd7a66dd679a5367d09af24cf2d7976ed7abff",
+        "345a46fcf0e72da57443941f0cc0df2fcab99609ba61bec4e1572cb9a15182c9"
+      ],
+      "errors": [
+        1.3552527156068805e-19,
+        7.962109704190423e-20
+      ]
+    },
+    "9-Qwen4388-mlp.npz": {
+      "digests": [
+        "7f9a380904a50a05381f97e35d4ea1ae969c17bb52d8c297c3e6704c16956fb8",
+        "604c354b2eaa32ff91d22ad3aa31b475d76a02e583b25a79419e1362f75ee427"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        3.5575383784680614e-19
+      ]
+    },
+    "9-Qwen4388-relationOff.npz": {
+      "digests": [
+        "a6b28f8ebcbb0051a9528d2d6620a82be54553194bd426cdbf15d0c815c7cb9a",
+        "cdccdd4fcf06427c6f9168e9be098c62a49466635c71b1e9b4396c14681060d9"
+      ],
+      "errors": [
+        1.0842021724855044e-19,
+        1.5415999640028266e-19
+      ]
+    },
+    "9-Qwen4388-untied.npz": {
+      "digests": [
+        "a80ccf614b0d93ed358cc11c0b47465f783fcdb2064e50aa4f1bbfe06f845d24",
+        "d98c1b05e01d13f98ff1c7e501a0c84cabc1ee11aae725e3d02292ddb4a411d7"
+      ],
+      "errors": [
+        9.486769009248164e-20,
+        1.3891340334970526e-19
+      ]
+    },
+    "9-Qwen4476-direct.npz": {
+      "digests": [
+        "4c94635b15b87132940e37e6ea97adbfb48d46191001c50173b25834418439f5",
+        "f725cd334be00f0c6168f15a7efe224bd49acd0940fb96817bd683020154e8dd"
+      ],
+      "errors": [
+        6.776263578034403e-20,
+        8.131516293641283e-20,
+        2.710505431213761e-20
+      ]
+    },
+    "9-Qwen4476-internal.npz": {
+      "digests": [
+        "fcdd2010550074b18adb5834d5cab284eba21aba541fc1d3627843632c32085b",
+        "33d2e713bc449da83be0fd6be126e293b19749cbd61953dbca483179194533ca"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        1.5415999640028266e-19
+      ]
+    },
+    "9-Qwen4476-linearized.npz": {
+      "digests": [
+        "6e7f09a0cf2e7adf9ad45af6ecb207a42dc3641a4c8abfcb1d2ab4a1af081f0a",
+        "60770fb956ac8e7c14272e9bc065329687967586a4b9fc868b5ff442199eb8f6"
+      ],
+      "errors": [
+        4.743384504624082e-20,
+        1.7110065534536867e-19
+      ]
+    },
+    "9-Qwen4476-mlp.npz": {
+      "digests": [
+        "95a01c22f4bfdca1e5af626479694d6e03545da3a83c2aff65d005bcb865e01b",
+        "992621f785141486ac24e9b0ad0a89f92112959b0615c8d66e047d98219222b6"
+      ],
+      "errors": [
+        1.2197274440461925e-19,
+        3.4558944247975454e-19
+      ]
+    },
+    "9-Qwen4476-relationOff.npz": {
+      "digests": [
+        "f9b3a81746d66de8b9af1074ce9b001b74c7cebca2609eb8d0ea3c8cd2df5d34",
+        "44c43e4f39cf12e1bac78ff319e3eb39378f1e655e99128e3d0948551f3ad3ba"
+      ],
+      "errors": [
+        8.131516293641283e-20,
+        2.0328790734103208e-19
+      ]
+    },
+    "9-Qwen4476-untied.npz": {
+      "digests": [
+        "b27fd5f61a2f6eeea86cffae6cae5f503807bbe46f3cca8dd5f3790e6ae4c2fc",
+        "313c206a3f2ce8e09d6f14b89956d4e5b2d852fd45612e57baf7ed8aa6b6ba91"
+      ],
+      "errors": [
+        5.421010862427522e-20,
+        1.7448878713438587e-19
+      ]
+    }
+  },
+  "keys": [
+    "shifted/alarm/all",
+    "shifted/alarm/change",
+    "shifted/alarm/fault",
+    "shifted/alarm/matchedReturn",
+    "shifted/alarm/novel",
+    "shifted/alarm/returnedFault",
+    "shifted/fourth/all",
+    "shifted/fourth/change",
+    "shifted/fourth/fault",
+    "shifted/fourth/matchedReturn",
+    "shifted/fourth/novel",
+    "shifted/fourth/returnedFault",
+    "usual/alarm/all",
+    "usual/alarm/change",
+    "usual/alarm/fault",
+    "usual/alarm/matchedReturn",
+    "usual/alarm/novel",
+    "usual/alarm/returnedFault",
+    "usual/fourth/all",
+    "usual/fourth/change",
+    "usual/fourth/fault",
+    "usual/fourth/matchedReturn",
+    "usual/fourth/novel",
+    "usual/fourth/returnedFault"
+  ],
+  "modes": [
+    "internal",
+    "direct",
+    "relationOff",
+    "linearized",
+    "mlp",
+    "untied"
+  ],
+  "registration": "45e2f0317dcf61ecf59f2ff7e8fe4b6002cbe2ba",
+  "run": 5148,
+  "series": [
+    4540,
+    4920,
+    5124
+  ],
+  "source": "a9805c1d31a92953cd9b96f6aa96f662b692d97a9617422ba24ec7a83021147d"
+}

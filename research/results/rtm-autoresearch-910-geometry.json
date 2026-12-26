@@ -1,0 +1,136 @@
+{
+  "diagnosticPass": false,
+  "heldTargets": 24576,
+  "inputs": "de19cfe9e35d9bc0c4695e0c4292726477b60ecae86f86b86d1865e35ba10180",
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "matched": {
+        "bounds": [
+          0.0019194398844100918,
+          0.007688878110816074
+        ],
+        "fraction": 0.8675257899508871,
+        "fullGain": 0.00533164394841717,
+        "groups": {
+          "indistinguishable": 1,
+          "pastExclusion": 506,
+          "pastInclusion": 3028,
+          "within": 561
+        },
+        "n": 4096,
+        "outsideSquared": 17.08827497654609,
+        "projectedGain": 0.0006656445894164559,
+        "projectedNovel": 0.0005046654650904337,
+        "projectionLoss": 0.004665999359000714,
+        "squaredMove": 19.697714090451996
+      },
+      "unmatched": {
+        "bounds": [
+          0.001708648632644278,
+          0.010482662087604051
+        ],
+        "fraction": 1.0,
+        "fullGain": 0.005756268961764414,
+        "groups": {
+          "indistinguishable": 4096,
+          "pastExclusion": 0,
+          "pastInclusion": 0,
+          "within": 0
+        },
+        "n": 4096,
+        "outsideSquared": 20.408068619938877,
+        "projectedGain": 0.0,
+        "projectedNovel": 0.0,
+        "projectionLoss": 0.005756268961764414,
+        "squaredMove": 20.408068619938877
+      }
+    },
+    "848": {
+      "matched": {
+        "bounds": [
+          -0.00018960749824858074,
+          0.003969010105549945
+        ],
+        "fraction": 0.8365286496226915,
+        "fullGain": 0.0024482225337524232,
+        "groups": {
+          "indistinguishable": 2,
+          "pastExclusion": 498,
+          "pastInclusion": 3049,
+          "within": 547
+        },
+        "n": 4096,
+        "outsideSquared": 14.774867363847118,
+        "projectedGain": 0.0006474913194708027,
+        "projectedNovel": 0.00029189417761636585,
+        "projectionLoss": 0.0018007312142816203,
+        "squaredMove": 17.66211757422915
+      },
+      "unmatched": {
+        "bounds": [
+          0.0026308572162582495,
+          0.0074206943701661645
+        ],
+        "fraction": 1.0,
+        "fullGain": 0.004946107729699085,
+        "groups": {
+          "indistinguishable": 4096,
+          "pastExclusion": 0,
+          "pastInclusion": 0,
+          "within": 0
+        },
+        "n": 4096,
+        "outsideSquared": 19.977100701185027,
+        "projectedGain": 0.0,
+        "projectedNovel": 0.0,
+        "projectionLoss": 0.004946107729699085,
+        "squaredMove": 19.977100701185027
+      }
+    },
+    "886": {
+      "matched": {
+        "bounds": [
+          0.00202232635050977,
+          0.005888841367042616
+        ],
+        "fraction": 0.8373569005602661,
+        "fullGain": 0.004066053282517898,
+        "groups": {
+          "indistinguishable": 5,
+          "pastExclusion": 461,
+          "pastInclusion": 3085,
+          "within": 545
+        },
+        "n": 4096,
+        "outsideSquared": 16.271583768228083,
+        "projectedGain": 0.0001550214781394695,
+        "projectedNovel": 0.0004285067015880797,
+        "projectionLoss": 0.003911031804378428,
+        "squaredMove": 19.432077000071235
+      },
+      "unmatched": {
+        "bounds": [
+          -9.427132090848801e-07,
+          0.004627899789924393
+        ],
+        "fraction": 1.0,
+        "fullGain": 0.0022044010008132648,
+        "groups": {
+          "indistinguishable": 4096,
+          "pastExclusion": 0,
+          "pastInclusion": 0,
+          "within": 0
+        },
+        "n": 4096,
+        "outsideSquared": 17.099607956939757,
+        "projectedGain": 0.0,
+        "projectedNovel": 0.0,
+        "projectionLoss": 0.0022044010008132648,
+        "squaredMove": 17.099607956939757
+      }
+    }
+  },
+  "run": 910,
+  "usesTruePhase": true
+}

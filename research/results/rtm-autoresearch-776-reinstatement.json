@@ -1,0 +1,109 @@
+{
+  "747": {
+    "matched": {
+      "brier": {
+        "continuous": 0.1778256510558373,
+        "fixed": 0.17814292365858203,
+        "ignore": 0.17787812378005335,
+        "threshold": 0.17787317313356246
+      },
+      "gain": 5.24727242160513e-05,
+      "interval": [
+        -0.00018041737204874738,
+        0.0002910645946806051
+      ]
+    },
+    "original": {
+      "brier": {
+        "continuous": 0.17433970828584672,
+        "fixed": 0.17601563479621982,
+        "ignore": 0.17787812378005333,
+        "threshold": 0.17782861731514443
+      },
+      "everHigh": 5,
+      "highRequests": 146,
+      "medianFirstHigh": 15.0
+    },
+    "pass": false,
+    "seal": "a3d715c364ab4596394d6d5a8c578e8d5f80ac9e0fb643c6cbf606677083e45e",
+    "shift": {
+      "brier": {
+        "continuous": 0.1762763431580637,
+        "fixed": 0.1771974619419766,
+        "ignore": 0.17787812378005333,
+        "threshold": 0.1778533705475989
+      },
+      "gain": 0.0016017806219896413,
+      "interval": [
+        0.0008730740091637164,
+        0.002322919492580432
+      ]
+    },
+    "swapped": {
+      "brier": {
+        "continuous": 0.1782129780302807,
+        "fixed": 0.1783792890877334,
+        "ignore": 0.17787812378005333,
+        "threshold": 0.17787812378005333
+      },
+      "everHigh": 0,
+      "highRequests": 0,
+      "medianFirstHigh": null
+    }
+  },
+  "756": {
+    "matched": {
+      "brier": {
+        "continuous": 0.17093839363019142,
+        "fixed": 0.17172466838622746,
+        "ignore": 0.1708716959517481,
+        "threshold": 0.17085062242375737
+      },
+      "gain": -6.669767844330555e-05,
+      "interval": [
+        -0.0002756126007947422,
+        0.00014832647567336198
+      ]
+    },
+    "original": {
+      "brier": {
+        "continuous": 0.16879906211374646,
+        "fixed": 0.1698550012679656,
+        "ignore": 0.17087169595174806,
+        "threshold": 0.17066096067184108
+      },
+      "everHigh": 4,
+      "highRequests": 170,
+      "medianFirstHigh": 12.5
+    },
+    "pass": false,
+    "seal": "cf2b19cad81d10b99423631961d0b48319ce2e77077b3ef2af7d56c5b0e5f63c",
+    "shift": {
+      "brier": {
+        "continuous": 0.16998757962288252,
+        "fixed": 0.1708937052225555,
+        "ignore": 0.17087169595174806,
+        "threshold": 0.17076632831179459
+      },
+      "gain": 0.0008841163288655631,
+      "interval": [
+        0.0004072879405021171,
+        0.0013711257925631574
+      ]
+    },
+    "swapped": {
+      "brier": {
+        "continuous": 0.17117609713201862,
+        "fixed": 0.17193240917714547,
+        "ignore": 0.17087169595174806,
+        "threshold": 0.17087169595174806
+      },
+      "everHigh": 0,
+      "highRequests": 0,
+      "medianFirstHigh": null
+    }
+  },
+  "advance": false,
+  "newTargets": 0,
+  "run": 776
+}

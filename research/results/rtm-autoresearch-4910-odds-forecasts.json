@@ -1,0 +1,53 @@
+{
+  "budget": {
+    "assigned": 1.6653345369377348e-16,
+    "initial": {
+      "pairs": 1761,
+      "raw": 5.551115123125783e-16,
+      "reader": 4.392576146566851e-12
+    },
+    "input": "46bf3d3655bdeda94a370ee0716aebf9c458dd7ce9f8c3619fd5c7e5730dc8b7",
+    "laterHistories": 98,
+    "reader": "7bcd8733a104ffed15197e8daa50443e2d9f27dcda1cabb58464222920a3bf01",
+    "refresh": {
+      "pairs": 614,
+      "raw": 6.661338147750939e-16,
+      "reader": 2.9022374781195737e-12
+    },
+    "sixthPairs": 2083,
+    "trial": 4900
+  },
+  "clocks": [
+    [
+      "e7533c7495c6787301bafb137400f7fa3b79050e0be3661f11c0f7f83bf99dce",
+      "e4e0a8d11cb8b254b4bcb1309e7cf252e6bcfcd511afa46a02e035e63df66aa0",
+      "46c9acb30a1a209834f5ffa3fefababbebdae97f7ca263fb6ad3720cb79b6dfc",
+      "0e904b889647262ef831f5497669cba78d3fe394e1c6c62abffa12fd02b72599"
+    ],
+    [
+      "2e75eba834d9a1540c18e185409baab02f11d9e2eb248821838450b9f887c421",
+      "eee129ced9fe174cadbe9a170f00189840b7ced63851ac4b2911b09de17424bf",
+      "00b74028a47bbc33d33d9f4e955874890a3e6186a8728901348e52b32d163d9a",
+      "4d8b41a02283a26bbdcdf4e1d8ab91cf2eda4e8dad6a26e6faee714eb8e9824c"
+    ]
+  ],
+  "gemma": "c6623519d2be328cfd6945b7417ff9cb9da31a6fa9ddcd61393097436610f517",
+  "hashes": [
+    "d133fb4735ff644f64798b8a63e0e2045a7fdda431b5193bb0ed5b311fdb0813",
+    "bf64533e48abfecbf58eca60acf4d98170a491196d27c12e9309c9aa84d841e9",
+    "b9a71f0da18d8571d066efc17cd58d02ab90faabe86ae2b02309f20481a4f9fb",
+    "43ed037cba2b155e38bb4e43e6af93d638b3c4aa4676745470a7bb6358c42042",
+    "fa9724b6da98778e839b0589a4d3c67888d6b4910aec0235306325f5a4a1f7d3",
+    "177e2292e3ee85b0f85ddbef2cbcf12dc13f23ff29d2013ffb80cf32f2f3752f",
+    "b8aef37a339d1212177a0a2ba0937144e29202676c3a7fc9dd68afc2f883ab38",
+    "ce6902504efc434f0a5866dc85fea6e03985cd9633c9ac51caa7b86c6e6cfbdb",
+    "8c760114a1b96f7787978e3f98bfb5d4f6be68badf0e4e7ab6f1733fd9a99ff9",
+    "d76c982e6c82963bca2e9ab12f1096210949dd4014a5f5bc98c1dce83ec9300a"
+  ],
+  "late": 98,
+  "prefixMax": 5.218048215738236e-15,
+  "prob": "a4bc59aad87f5a886cacb18a128f1a8061b895779aa8ac1eaddeb65637331037",
+  "registration": "2451f40d65b2cc20a231f00e913cf8dd9d97e2a9",
+  "run": 4910,
+  "source": "edabe6308f32757bebcf6bf60c2a84229bc818dcf77ceb27aa23356ccc90e6ee"
+}

@@ -1,0 +1,148 @@
+"""Paired guest permissions at a fictional lakeside campground."""
+
+ROWS = (
+    (
+        (
+            "May I put up a second tent on my site?",
+            "Can I park my car beside my tent?",
+            "Each site allows up to two tents. Campers may park right beside their tents.",
+            "Each site allows up to two tents. Cars must stay in the main parking lot away from the tents.",
+            "There is a limit of one tent per site. Campers may park right beside their tents.",
+            "There is a limit of one tent per site. Cars must stay in the main parking lot away from the tents.",
+        ),
+        (
+            "한 자리에 텐트를 하나 더 쳐도 되나요?",
+            "텐트 바로 옆에 차를 세워도 되나요?",
+            "한 구획에 텐트를 두 동까지 칠 수 있습니다. 텐트 바로 옆에 주차해도 됩니다.",
+            "한 구획에 텐트를 두 동까지 칠 수 있습니다. 차는 텐트 구역에서 떨어진 공용 주차장에만 세워야 합니다.",
+            "한 구획에는 텐트를 한 동만 칠 수 있습니다. 텐트 바로 옆에 주차해도 됩니다.",
+            "한 구획에는 텐트를 한 동만 칠 수 있습니다. 차는 텐트 구역에서 떨어진 공용 주차장에만 세워야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can my dog stay with me in a lakeside cabin?",
+            "May I hang wet laundry on the cabin porch?",
+            "Guests may hang laundry on the cabin porch. Dogs are welcome inside the lakeside cabins.",
+            "Hanging laundry on the cabin porch is forbidden. Dogs are welcome inside the lakeside cabins.",
+            "Guests may hang laundry on the cabin porch. Dogs must stay outside the lakeside cabins.",
+            "Hanging laundry on the cabin porch is forbidden. Dogs must stay outside the lakeside cabins.",
+        ),
+        (
+            "호숫가 오두막에서 반려견과 함께 묵어도 되나요?",
+            "오두막 현관 앞 툇마루에 젖은 빨래를 널어도 되나요?",
+            "툇마루에 빨래를 널 수 있습니다. 호숫가 오두막에는 반려견도 함께 묵을 수 있습니다.",
+            "툇마루에 빨래를 널면 안 됩니다. 호숫가 오두막에는 반려견도 함께 묵을 수 있습니다.",
+            "툇마루에 빨래를 널 수 있습니다. 호숫가 오두막 안으로는 반려견을 데려갈 수 없습니다.",
+            "툇마루에 빨래를 널면 안 됩니다. 호숫가 오두막 안으로는 반려견을 데려갈 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I use my own grill in the picnic area?",
+            "May I reserve a picnic table in advance?",
+            "Personal grills are allowed in the picnic area. Picnic tables can be booked ahead.",
+            "Personal grills are allowed in the picnic area. All picnic tables are first come, first served.",
+            "Only the built-in grills may be used in the picnic area. Picnic tables can be booked ahead.",
+            "Only the built-in grills may be used in the picnic area. All picnic tables are first come, first served.",
+        ),
+        (
+            "피크닉장에서 직접 가져온 그릴을 써도 되나요?",
+            "피크닉 테이블을 미리 예약할 수 있나요?",
+            "피크닉장에서는 개인 그릴을 사용해도 됩니다. 피크닉 테이블은 사전 예약이 가능합니다.",
+            "피크닉장에서는 개인 그릴을 사용해도 됩니다. 모든 피크닉 테이블은 현장 선착순으로 배정합니다.",
+            "피크닉장에서는 설치된 그릴만 사용해야 합니다. 피크닉 테이블은 사전 예약이 가능합니다.",
+            "피크닉장에서는 설치된 그릴만 사용해야 합니다. 모든 피크닉 테이블은 현장 선착순으로 배정합니다.",
+        ),
+    ),
+    (
+        (
+            "May I refill my water bottle at the ranger station?",
+            "Can I borrow binoculars from the rangers?",
+            "Rangers lend binoculars to guests. Guests may fill bottles at the station tap.",
+            "The rangers keep their binoculars for staff use only. Guests may fill bottles at the station tap.",
+            "Rangers lend binoculars to guests. Bottle refills are not permitted at the station.",
+            "The rangers keep their binoculars for staff use only. Bottle refills are not permitted at the station.",
+        ),
+        (
+            "관리소에서 제 물병에 물을 다시 채워도 되나요?",
+            "관리소 직원에게 쌍안경을 빌릴 수 있나요?",
+            "관리소 직원이 야영객에게 쌍안경을 빌려줍니다. 관리소 수도에서 물병에 물을 받아도 됩니다.",
+            "관리소의 쌍안경은 직원 전용입니다. 관리소 수도에서 물병에 물을 받아도 됩니다.",
+            "관리소 직원이 야영객에게 쌍안경을 빌려줍니다. 관리소에서는 물병에 물을 받는 것이 금지됩니다.",
+            "관리소의 쌍안경은 직원 전용입니다. 관리소에서는 물병에 물을 받는 것이 금지됩니다.",
+        ),
+    ),
+    (
+        (
+            "May I paddle my own canoe on the lake?",
+            "Is fishing from the wooden dock allowed?",
+            "The lake is open to privately owned canoes. Anglers may fish from the wooden dock.",
+            "The lake is open to privately owned canoes. Fishing from the wooden dock is prohibited.",
+            "The lake is closed to privately owned canoes. Anglers may fish from the wooden dock.",
+            "The lake is closed to privately owned canoes. Fishing from the wooden dock is prohibited.",
+        ),
+        (
+            "제가 가져온 카누를 호수에서 타도 되나요?",
+            "나무 선착장에서 낚시해도 되나요?",
+            "호수에서 개인 카누를 탈 수 있습니다. 나무 선착장에서 낚시를 해도 좋습니다.",
+            "호수에서 개인 카누를 탈 수 있습니다. 나무 선착장은 낚시 금지 구역입니다.",
+            "호수에서 개인 카누를 탈 수 없습니다. 나무 선착장에서 낚시를 해도 좋습니다.",
+            "호수에서 개인 카누를 탈 수 없습니다. 나무 선착장은 낚시 금지 구역입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I bring snacks into the lounge?",
+            "May I charge my phone in the lounge?",
+            "Guests may charge phones in the lounge. Snacks are allowed in the lounge.",
+            "Phone charging is banned in the lounge. Snacks are allowed in the lounge.",
+            "Guests may charge phones in the lounge. Snacks must stay out of the lounge.",
+            "Phone charging is banned in the lounge. Snacks must stay out of the lounge.",
+        ),
+        (
+            "공용 휴게실에 간식을 가져가도 되나요?",
+            "공용 휴게실에서 휴대폰을 충전할 수 있나요?",
+            "공용 휴게실에서 휴대폰을 충전해도 됩니다. 휴게실 안으로 간식을 가져와도 좋습니다.",
+            "공용 휴게실에서는 휴대폰 충전이 금지됩니다. 휴게실 안으로 간식을 가져와도 좋습니다.",
+            "공용 휴게실에서 휴대폰을 충전해도 됩니다. 간식은 휴게실 밖에 두어야 합니다.",
+            "공용 휴게실에서는 휴대폰 충전이 금지됩니다. 간식은 휴게실 밖에 두어야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can a friend visit my campsite for the afternoon?",
+            "Can I have groceries delivered to my campsite?",
+            "Afternoon visits from friends are permitted at campsites. Groceries can be delivered straight to each site.",
+            "Afternoon visits from friends are permitted at campsites. Grocery deliveries stop at the entrance gate.",
+            "Friends cannot visit campsites in the afternoon. Groceries can be delivered straight to each site.",
+            "Friends cannot visit campsites in the afternoon. Grocery deliveries stop at the entrance gate.",
+        ),
+        (
+            "오후에 친구가 제 야영 자리로 놀러 와도 되나요?",
+            "식료품을 제 야영 자리까지 배달시켜도 되나요?",
+            "오후에는 친구를 야영 자리로 초대할 수 있습니다. 식료품은 각 야영 자리까지 배달됩니다.",
+            "오후에는 친구를 야영 자리로 초대할 수 있습니다. 식료품 배달은 야영장 입구까지만 가능합니다.",
+            "오후에는 친구가 야영 자리로 찾아오는 것이 허용되지 않습니다. 식료품은 각 야영 자리까지 배달됩니다.",
+            "오후에는 친구가 야영 자리로 찾아오는 것이 허용되지 않습니다. 식료품 배달은 야영장 입구까지만 가능합니다.",
+        ),
+    ),
+    (
+        (
+            "May I take my bicycle on the campground shuttle?",
+            "Can I get off the shuttle at the north gate?",
+            "Passengers can get off at the north gate. Guests may bring bicycles on the shuttle.",
+            "The shuttle passes the north gate without stopping. Guests may bring bicycles on the shuttle.",
+            "Passengers can get off at the north gate. Bicycles are not allowed on the shuttle.",
+            "The shuttle passes the north gate without stopping. Bicycles are not allowed on the shuttle.",
+        ),
+        (
+            "야영장 순환버스에 자전거를 실어도 되나요?",
+            "순환버스를 타면 북문에서 내릴 수 있나요?",
+            "북문에서 하차할 수 있습니다. 순환버스에는 자전거를 실을 수 있습니다.",
+            "북문에서는 내릴 수 없습니다. 순환버스에는 자전거를 실을 수 있습니다.",
+            "북문에서 하차할 수 있습니다. 순환버스에는 자전거를 실을 수 없습니다.",
+            "북문에서는 내릴 수 없습니다. 순환버스에는 자전거를 실을 수 없습니다.",
+        ),
+    ),
+)

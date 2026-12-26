@@ -1,0 +1,83 @@
+{
+  "blocksPerPanel": 8,
+  "historyPairsPerBlock": 496,
+  "orderedSchedules": [
+    "alarm",
+    "fourth"
+  ],
+  "panels": [
+    {
+      "assigned": 1.6653345369377348e-16,
+      "initial": {
+        "pairs": 1846,
+        "raw": 4.440892098500626e-16,
+        "reader": 5.490725929480078e-12
+      },
+      "input": "49a5b6026ce6f9af7f247cca28eb278237c4dd9d120e3993942232112b3963d0",
+      "laterHistories": 102,
+      "reader": "b400db69edd6e1dcd638ac96c60f9c75309bdf1e03b956325d5e2a81150d40fa",
+      "refresh": {
+        "pairs": 708,
+        "raw": 5.551115123125783e-16,
+        "reader": 3.3728714265990334e-12
+      },
+      "sixthPairs": 2188,
+      "trial": 4109
+    },
+    {
+      "assigned": 2.220446049250313e-16,
+      "initial": {
+        "pairs": 1902,
+        "raw": 4.440892098500626e-16,
+        "reader": 4.7848391915295e-12
+      },
+      "input": "1608aa77d04e44836affd00dc8947348e39ce0f7c060920617cbe3e84a6285df",
+      "laterHistories": 104,
+      "reader": "0a58da6d12c04876a8d7d5ae32f0ea988e4ffd6aeb769341a362a2c66ce397b7",
+      "refresh": {
+        "pairs": 780,
+        "raw": 2.220446049250313e-16,
+        "reader": 3.1374902675906924e-12
+      },
+      "sixthPairs": 2307,
+      "trial": 4110
+    },
+    {
+      "assigned": 1.6653345369377348e-16,
+      "initial": {
+        "pairs": 1920,
+        "raw": 5.551115123125783e-16,
+        "reader": 3.765043832260062e-12
+      },
+      "input": "2e0bc34cb7b9888a2bc0c75e8644a16c6ba12b1fe65f55a588b14c18a30428b5",
+      "laterHistories": 105,
+      "reader": "2acca58a6b524c35ea9d2108113e7d0f6568689e09023bf7b0c2b7ecfdc47c37",
+      "refresh": {
+        "pairs": 770,
+        "raw": 3.3306690738754696e-16,
+        "reader": 2.5884823798283385e-12
+      },
+      "sixthPairs": 2242,
+      "trial": 4111
+    },
+    {
+      "assigned": 1.6653345369377348e-16,
+      "initial": {
+        "pairs": 1890,
+        "raw": 3.885780586188048e-16,
+        "reader": 3.52974940942552e-12
+      },
+      "input": "13aebaa8118d770ec400218d215f2b518644647a7a8b79789ad634be421156f5",
+      "laterHistories": 109,
+      "reader": "1c1f41a5235b83fb1e3ca7e62effee1b0b5c7eeaa5bcba25ca2704349b60c6c5",
+      "refresh": {
+        "pairs": 831,
+        "raw": 1.1102230246251565e-16,
+        "reader": 2.8237967519828544e-12
+      },
+      "sixthPairs": 2173,
+      "trial": 4112
+    }
+  ],
+  "pathPairsPerPair": 81
+}

@@ -1,0 +1,1 @@
+{"chunks":[2,1],"mode":"pair","numpy":"2.5.5","raw":"5b2fe74131908f0608de169a4e57f71a3d64fdc9990689c013a8d3a6530d14e5","registration":"754aa5bd071097425dffd1cc1a5c5f7100fd3f89","seeds":[987201,987202,987203,987204,987205,987206,987207,987208],"threads":1,"tolerances":{"float32":2e-05,"float64":1e-12},"torch":"2.15.0","writer":false}

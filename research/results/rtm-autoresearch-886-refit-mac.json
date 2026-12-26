@@ -1,0 +1,45 @@
+{
+  "commitment": "7c534c736c954a8e5d5c62a4c284dcf6923970c980ae841187823fcb1cfea447",
+  "numpy": "2.5.5",
+  "refit": {
+    "base": {
+      "aboveOriginalTolerance": [],
+      "brierDelta": 0.0,
+      "changedWeights": null,
+      "maxAbs": 0.0
+    },
+    "bilinear": {
+      "aboveOriginalTolerance": [],
+      "brierDelta": 0.0,
+      "changedWeights": 0,
+      "maxAbs": 0.0
+    },
+    "linear": {
+      "aboveOriginalTolerance": [],
+      "brierDelta": 0.0,
+      "changedWeights": 0,
+      "maxAbs": 0.0
+    },
+    "prior": {
+      "aboveOriginalTolerance": [],
+      "brierDelta": 0.0,
+      "changedWeights": null,
+      "maxAbs": 0.0
+    }
+  },
+  "refitInternalPass": {
+    "gemma-e2b": false,
+    "olmo-1b": false,
+    "qwen-2b": false
+  },
+  "refitSelectionPass": {
+    "gemma-e2b": false,
+    "olmo-1b": false,
+    "qwen-2b": false
+  },
+  "refitValuePass": false,
+  "refitWithinTolerance": true,
+  "system": "Darwin",
+  "tolerance": 1e-07,
+  "torch": "2.15.0"
+}

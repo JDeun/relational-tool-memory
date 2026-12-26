@@ -1,0 +1,191 @@
+"""R8565/66. A learned source decision followed by a separate internal day write."""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import rtm_failure_log_read as checkpoint
+import rtm_repair_memodayscope_data as data
+import rtm_repair_memodayscope_layer as layer
+import rtm_repair_memomatrix_live as live
+import torch
+from rtm_repair_memodaycontext_run import asarray, make_tail, validate
+from rtm_repair_memodaypair_run import REVISIONS, clock
+from rtm_repair_memodayscope_clock import benchmark
+from rtm_repair_memomatrix_layer import pick
+
+
+def measure(tail, a, b, weights, centers, test, device):
+    def make(arm):
+        def run(p, o):
+            ids = torch.as_tensor(p, device=device)
+            pairs = test[torch.as_tensor(o, device=device)]
+            if arm in (0, 14):
+                left = pick(a, ids)
+                margin = layer.read_source(tail, left, pick(b, ids), weights["steer"])[
+                    0
+                ]
+            else:
+                k = "h" if arm == 4 else "final"
+                x = layer.normalized(a[k][ids] - b[k][ids], centers[k])
+                margin = (
+                    weights["mlp"].score(x)
+                    if arm == 4
+                    else layer.linear(x, weights["linearF"])
+                )
+            day = layer.lookup(margin, pairs)
+            if arm == 0:
+                logits, _ = layer.write(
+                    tail, left, weights["internal"], day, "internal"
+                )
+                return asarray(logits.argmax(-1))
+            return asarray(day)
+
+        return run
+
+    return benchmark([make(arm) for arm in data.TIMED], device=device)
+
+
+@torch.no_grad()
+def capture(tail, tok, public, episodes, device):
+    train, _ = live.collect(tail, tok, public["train"], device)
+    train_b, _ = live.collect(tail, tok, public["trainOther"], device)
+    a, lines = live.collect(tail, tok, public["marked"], device)
+    b, other = live.collect(tail, tok, public["other"], device)
+    base, _ = live.collect(tail, tok, public["general"], device)
+    initial = layer.inputs(train, train_b)
+    held = layer.inputs(a, b)
+    centers = {k: v.mean(0) for k, v in initial.items()}
+    out = {k: asarray(torch.cat([initial[k], held[k]])) for k in initial}
+    out.update({k + "Mean": asarray(centers[k]) for k in centers})
+    pairs, y, test, wrong, restored = (
+        torch.as_tensor(episodes[k], device=device, dtype=torch.long)
+        for k in ("train", "trainY", "test", "wrong", "restored")
+    )
+    if any(
+        v.size() != (32, 2) or v.min() < 0 or v.max() > 7 or (v[:, 0] == v[:, 1]).any()
+        for v in (test, wrong, restored)
+    ):
+        raise ValueError("Invalid test day codes")
+    off = torch.stack((a["logits"], b["logits"]))
+    out["off"] = asarray(off)
+    row = torch.arange(120, device=device)
+    p, o = row * 256 // 120, row % 32
+    out["sample"] = asarray(p * 32 + o)
+    runs = []
+    for j, seed in enumerate(data.SEEDS):
+        weights = {}
+        times, counts, losses = [], [], []
+        for mode in layer.ROUTES + layer.WRITES:
+            start = clock(device)
+            w, loss = layer.fit(tail, train, train_b, pairs, y, seed, mode)
+            times.append(clock(device) - start)
+            losses.append(asarray(loss))
+            weights[mode] = w
+            state = w.state_dict() if mode == "mlp" else {"v": w}
+            counts.append(sum(t.numel() for t in state.values()))
+            for k, v in state.items():
+                out[f"s{j}_{mode}_" + k.replace(".", "_")] = asarray(v)
+        score, logits, changes = layer.evaluated(tail, a, b, weights, centers)
+        days = torch.stack(
+            [layer.all_days(tail, a, weights[m], m) for m in layer.WRITES]
+        )
+        chosen = layer.lookup(score[0, p], test[o])
+        edit = layer.rms(a["h"][p]) * weights["internal"][chosen]
+        actual = []
+        for tokens, diff, expected in (
+            (lines, changes[0, p], logits[0, p]),
+            (other, changes[1, p], logits[1, p]),
+            (lines, edit, days[0, p, chosen]),
+        ):
+            check, _ = validate(tail, tokens, p, diff, expected, False)
+            actual.append(asarray(check))
+        # Do not use the day lookup for altered or restored evidence.
+        changed = [
+            asarray(layer.replace(tail, a, weights, score[0], v))
+            for v in (wrong, restored)
+        ]
+        general = np.stack(
+            [
+                live.general(tail, tok, public["general"], device, base, d)
+                for d in (changes[0, p], edit)
+            ]
+        )
+        runs.append(
+            {
+                "scores": asarray(score),
+                "source": asarray(logits),
+                "values": asarray(days),
+                "receipt": np.stack(changed),
+                "live": np.stack(actual),
+                "general": general,
+                "loss": np.stack(losses),
+                "params": np.array(counts),
+                "fitSeconds": np.array(times),
+            }
+        )
+        if j == 0:
+            out.update(measure(tail, a, b, weights, centers, test, device))
+        print("checked", seed, flush=True)
+    out.update({k: np.stack([r[k] for r in runs]) for k in runs[0]})
+    return out
+
+
+def run(name, path, root, out, device="cuda"):
+    start = clock(device)
+    torch.set_num_threads(4)
+    torch.set_float32_matmul_precision("highest")
+    j = data.MODELS.index(name)
+    n = 8565 + j
+    dest = out / data.file(n, name).name
+    if dest.exists() or dest.with_suffix(".npz").exists():
+        raise FileExistsError(dest)
+    public, episodes = [
+        data.io.load(root / data.file(i, label).name, data.PINS[i])
+        for i, label in ((8563, "data"), (8564, "extra"))
+    ]
+    net, tok, rev, mapped = checkpoint.reader(name, path, out)
+    if (
+        net.training
+        or any(t.requires_grad for t in net.parameters())
+        or rev != REVISIONS[j]
+    ):
+        raise ValueError("Unexpected checkpoint")
+    net.to(device)
+    tail = make_tail(net, tok)
+    versions = [t._version for t in net.parameters()]
+    raw = capture(tail, tok, public, episodes, device)
+    if versions != [t._version for t in net.parameters()] or not all(
+        np.isfinite(x).all() for x in raw.values()
+    ):
+        raise ValueError("Changed parameters or nonfinite trace")
+    data.io.save(
+        dest,
+        {
+            "run": n,
+            "registration": data.REG,
+            "sources": [data.PINS[8563], data.PINS[8564]],
+            "name": name,
+            "revision": rev,
+            "mapped": mapped,
+            "device": device,
+            "hardware": torch.cuda.get_device_name() if device == "cuda" else "CPU",
+            "torch": str(torch.__version__),
+            "seconds": clock(device) - start,
+            "ids": tail.ids.tolist(),
+            "seeds": data.SEEDS,
+            "fitted": layer.ROUTES + layer.WRITES,
+            "steps": layer.STEPS,
+            "batch": layer.BATCH,
+            "timed": data.TIMED,
+            "arms": data.ARMS,
+            "versions": ["clean", "wrong", "restored"],
+            "warmups": 4,
+            "layout": "Both role encodings shared. Scores by seed, source method (steer, no edit, linearH, MLP, linearF), policy. Day outputs by seed, writer, prompt, chosen day, answer token. Timings after encoding. Forced unrelated edits reported separately from disabled drift.",
+        },
+        raw,
+    )
+
+
+if __name__ == "__main__":
+    run(sys.argv[1], *(Path(s) for s in sys.argv[2:5]), *sys.argv[5:])

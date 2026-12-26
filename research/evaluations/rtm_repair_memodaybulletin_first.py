@@ -1,0 +1,258 @@
+ROWS = (
+    (
+        (
+            "Has the workshop embroidered the logo on every apron in this batch?",
+            "Every apron in this batch now bears the embroidered logo.",
+            "Some aprons in this batch still lack the embroidered logo.",
+            "The workshop finished stitching the logo onto all the aprons in this batch.",
+            "The workshop still has logos to embroider on the remaining aprons in this batch.",
+        ),
+        (
+            "작업장에서 이번에 만든 앞치마에 빠짐없이 로고를 수놓았나요?",
+            "이번에 제작한 앞치마에는 빠짐없이 로고 자수가 들어가 있습니다.",
+            "이번에 만든 앞치마 중 일부에는 아직 로고 자수가 없습니다.",
+            "작업장에서 이번에 제작한 앞치마 전부에 로고를 수놓는 일을 마쳤습니다.",
+            "작업장에는 이번에 만든 앞치마 중 아직 로고를 수놓아야 할 물량이 남아 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Did the print shop use matte paper for the final posters?",
+            "The print shop produced the final posters on matte paper.",
+            "The final posters came off the press on glossy paper.",
+            "The paper used for the final posters has a matte finish.",
+            "The print shop used glossy stock for the final posters.",
+        ),
+        (
+            "인쇄소에서 최종 포스터를 무광 용지에 인쇄했나요?",
+            "인쇄소가 최종 포스터를 무광 용지에 찍었습니다.",
+            "최종 포스터는 유광 용지에 인쇄되어 나왔습니다.",
+            "최종 포스터에 사용한 종이는 표면이 무광입니다.",
+            "인쇄소에서는 최종 포스터를 찍을 때 유광 용지를 사용했습니다.",
+        ),
+    ),
+    (
+        (
+            "Are the cabinet door hinges on the left as you face the cabinet?",
+            "From the front, the cabinet door hinges are on your left.",
+            "Facing the cabinet, you see the hinges on the right.",
+            "The hinges run along the door's left edge when viewed from the front.",
+            "The hinges are on the door's right edge as viewed from the front.",
+        ),
+        (
+            "수납장을 정면에서 보면 문 경첩이 왼쪽에 있나요?",
+            "수납장을 앞에서 보면 문 경첩이 왼편에 있습니다.",
+            "수납장을 마주 보면 오른쪽에 경첩이 보입니다.",
+            "정면을 기준으로 수납장 문 왼쪽 가장자리에 경첩이 달려 있습니다.",
+            "앞에서 봤을 때 수납장 문 오른쪽 가장자리에 경첩이 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Do the stripes run lengthwise on the new ribbon?",
+            "The stripes follow the length of the new ribbon.",
+            "The stripes run across the width of the new ribbon.",
+            "The new ribbon has stripes parallel to its long edges.",
+            "The new ribbon's stripes are perpendicular to its long edges.",
+        ),
+        (
+            "새 리본의 줄무늬는 길이 방향으로 나 있나요?",
+            "새 리본의 줄무늬는 리본의 길이를 따라 이어집니다.",
+            "줄무늬가 새 리본의 폭을 가로질러 나 있습니다.",
+            "새 리본의 줄무늬는 긴 가장자리와 평행합니다.",
+            "새 리본의 줄무늬는 긴 가장자리와 직각을 이룹니다.",
+        ),
+    ),
+    (
+        (
+            "Is the entire inside of the sample bowl glazed?",
+            "Glaze covers the whole interior of the sample bowl.",
+            "A patch inside the sample bowl remains unglazed.",
+            "The potter glazed the sample bowl without missing any part of the interior.",
+            "The sample bowl has exposed clay on part of its inner surface.",
+        ),
+        (
+            "견본 그릇의 안쪽 전체에 유약이 발려 있나요?",
+            "유약이 견본 그릇의 안쪽 면을 모두 덮고 있습니다.",
+            "견본 그릇 안쪽에 유약을 바르지 않은 부분이 남아 있습니다.",
+            "도예가는 견본 그릇 안쪽에 빈틈없이 유약을 발랐습니다.",
+            "견본 그릇의 안쪽 일부는 흙 표면이 그대로 드러나 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the title stand out in relief on the book cover?",
+            "The title letters rise above the surface of the cover.",
+            "The title is printed flat on the book cover.",
+            "The binder gave the cover title a raised finish.",
+            "The title sits flush with the rest of the cover.",
+        ),
+        (
+            "책 표지의 제목 글자가 볼록하게 튀어나와 있나요?",
+            "제목 글자가 책 표지 표면보다 높게 솟아 있습니다.",
+            "책 표지의 제목은 평평하게 인쇄되어 있습니다.",
+            "제본소에서 표지 제목을 양각으로 가공했습니다.",
+            "제목 글자와 나머지 표지 면의 높이가 같습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the notebook sample bound with a wire spiral?",
+            "A wire spiral holds the sample notebook together.",
+            "The notebook sample uses thread binding instead of a wire spiral.",
+            "The bindery used coiled wire along the sample notebook's spine.",
+            "The sample notebook is bound entirely with thread.",
+        ),
+        (
+            "견본 공책을 나선형 철사로 제본했나요?",
+            "나선형 철사가 견본 공책의 낱장을 묶고 있습니다.",
+            "견본 공책은 나선형 철사 대신 실로 제본했습니다.",
+            "제본소에서 견본 공책의 책등을 따라 나선형으로 감은 철사를 끼웠습니다.",
+            "견본 공책은 실만 사용해 제본했습니다.",
+        ),
+    ),
+    (
+        (
+            "Did the workshop sand the wooden tray before applying the stain?",
+            "The workshop sanded the wooden tray before staining it.",
+            "The workshop applied stain to the tray before doing any sanding.",
+            "Sanding the wooden tray came before the stain went on.",
+            "The tray was still unsanded when the workshop applied the stain.",
+        ),
+        (
+            "작업장에서 나무 쟁반에 착색제를 바르기 전에 사포질을 했나요?",
+            "작업장에서 나무 쟁반을 사포로 다듬은 뒤 착색했습니다.",
+            "작업장에서는 사포질에 앞서 쟁반에 착색제부터 발랐습니다.",
+            "나무 쟁반에 착색제를 바르기 전에 먼저 사포로 표면을 다듬었습니다.",
+            "작업장에서 착색제를 바를 당시 쟁반은 아직 사포질을 하지 않은 상태였습니다.",
+        ),
+    ),
+    (
+        (
+            "Are the fabric swatches stored on the top shelf of the sample rack?",
+            "The fabric swatches are on the sample rack's highest shelf.",
+            "The sample rack holds the fabric swatches on its bottom shelf.",
+            "The fabric swatches occupy the uppermost shelf of the sample rack.",
+            "The fabric swatches are stored below the top shelf of the sample rack.",
+        ),
+        (
+            "원단 견본을 견본대 맨 위 칸에 보관하고 있나요?",
+            "원단 견본이 견본대의 가장 높은 칸에 있습니다.",
+            "견본대 맨 아래 칸에 원단 견본이 놓여 있습니다.",
+            "견본대 최상단에 원단 견본을 보관하고 있습니다.",
+            "원단 견본은 견본대 맨 위 칸보다 아래에 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Is a polishing cloth packed inside the accessory pouch?",
+            "The accessory pouch contains a polishing cloth.",
+            "The accessory pouch is packed without a polishing cloth.",
+            "A polishing cloth is tucked inside the accessory pouch.",
+            "The packing team left the polishing cloth out of the accessory pouch.",
+        ),
+        (
+            "부속품 주머니 안에 광택용 천이 들어 있나요?",
+            "부속품 주머니에는 광택용 천이 들어 있습니다.",
+            "부속품 주머니는 광택용 천을 빼고 포장한 상태입니다.",
+            "광택용 천을 부속품 주머니 안에 넣어 두었습니다.",
+            "포장팀이 부속품 주머니에 광택용 천을 넣지 않았습니다.",
+        ),
+    ),
+    (
+        (
+            "Did the shipment pass through the regional sorting center?",
+            "The shipment went through the regional sorting center.",
+            "The shipment bypassed the regional sorting center.",
+            "The regional sorting center handled the shipment in transit.",
+            "The shipment reached its destination without entering the regional sorting center.",
+        ),
+        (
+            "이번 화물은 지역 분류 센터를 거쳐 갔나요?",
+            "이번 화물은 지역 분류 센터를 경유했습니다.",
+            "화물은 지역 분류 센터를 건너뛰고 운송됐습니다.",
+            "운송 도중 지역 분류 센터에서 이번 화물을 처리했습니다.",
+            "이번 화물은 지역 분류 센터에 들어가지 않고 목적지에 도착했습니다.",
+        ),
+    ),
+    (
+        (
+            "Are the cushion covers packed in the same carton as the cushions?",
+            "The cushion covers share a carton with the cushions.",
+            "The cushion covers and cushions are in separate cartons.",
+            "The packers put the covers and cushions together in a single carton.",
+            "The covers are boxed separately from the cushions.",
+        ),
+        (
+            "쿠션 커버와 쿠션을 같은 상자에 담았나요?",
+            "쿠션 커버가 쿠션과 같은 상자에 들어 있습니다.",
+            "쿠션 커버와 쿠션은 서로 다른 상자에 담겨 있습니다.",
+            "포장 담당자가 쿠션 커버와 쿠션을 한 상자에 함께 넣었습니다.",
+            "커버는 쿠션과 따로 포장해 별도 상자에 담았습니다.",
+        ),
+    ),
+    (
+        (
+            "Did the empty crates return to the depot before closing time?",
+            "The empty crates arrived back at the depot before it closed.",
+            "The depot had already closed when the empty crates returned.",
+            "The depot was still open when it received the empty crates back.",
+            "The empty crates came back to the depot after closing time.",
+        ),
+        (
+            "빈 운반 상자가 영업 종료 전에 물류 센터로 돌아왔나요?",
+            "빈 운반 상자는 물류 센터가 문을 닫기 전에 돌아왔습니다.",
+            "빈 운반 상자가 돌아왔을 때 물류 센터는 이미 문을 닫은 뒤였습니다.",
+            "물류 센터가 빈 운반 상자를 돌려받은 시점에는 아직 영업 중이었습니다.",
+            "빈 운반 상자는 영업 종료 후에 물류 센터로 돌아왔습니다.",
+        ),
+    ),
+    (
+        (
+            "Do the shipping labels on the stacked boxes face the aisle?",
+            "The stacked boxes have their shipping labels facing the aisle.",
+            "The shipping labels on the stacked boxes face away from the aisle.",
+            "The shipping labels on the stack point toward the aisle.",
+            "The boxes are stacked with their labels turned away from the aisle.",
+        ),
+        (
+            "쌓아 둔 상자의 배송 라벨이 통로 쪽을 향하고 있나요?",
+            "상자를 쌓을 때 배송 라벨이 통로를 향하도록 놓았습니다.",
+            "쌓여 있는 상자의 배송 라벨은 통로 반대쪽을 향합니다.",
+            "상자 더미에 붙은 배송 라벨이 통로 쪽으로 나 있습니다.",
+            "상자의 배송 라벨을 통로 반대 방향으로 돌려 쌓아 두었습니다.",
+        ),
+    ),
+    (
+        (
+            "Did the warehouse team count the display samples in the latest inventory?",
+            "The latest inventory total includes the display samples.",
+            "The warehouse team excluded display samples from the latest count.",
+            "The team counted display samples alongside other stock during the latest inventory.",
+            "Display samples were left out of the latest stock count.",
+        ),
+        (
+            "창고팀이 최근 재고 조사에서 전시용 견본도 집계했나요?",
+            "최근 재고 합계에 전시용 견본도 포함되어 있습니다.",
+            "창고팀은 최근 재고 조사에서 전시용 견본을 제외했습니다.",
+            "창고팀이 최근 재고를 조사하면서 전시용 견본도 함께 집계했습니다.",
+            "최근 재고 집계에는 전시용 견본이 빠져 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the furniture order scheduled to arrive in a single delivery?",
+            "All items in the furniture order are due to arrive together.",
+            "The carrier has split the furniture order across separate deliveries.",
+            "The delivery schedule groups the entire furniture order into a single shipment.",
+            "The furniture delivery schedule lists separate arrivals for different items.",
+        ),
+        (
+            "주문한 가구가 한꺼번에 배송될 예정인가요?",
+            "주문하신 가구는 모두 함께 도착할 예정입니다.",
+            "배송업체가 주문하신 가구를 여러 차례로 나눠 배송하기로 했습니다.",
+            "배송 일정상 주문하신 가구가 한 번에 모두 배송됩니다.",
+            "가구 배송 일정에 품목별로 서로 다른 도착 시간이 잡혀 있습니다.",
+        ),
+    ),
+)

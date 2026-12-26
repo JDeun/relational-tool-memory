@@ -1,0 +1,66 @@
+{
+  "closeAttenuation": true,
+  "model": "qwen-2b",
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "attenuate": {
+        "alpha": 0.005107252298263534,
+        "belowMargin": true,
+        "best": 1.760185264210179e-08,
+        "upper": 1.1756964413711963e-07
+      },
+      "curvature": 0.7664981728582112,
+      "interpolation": 9.996679149501784e-08,
+      "originalGain": -0.0006204686549498573,
+      "removedBrier": 0.17469133610791804,
+      "reverse": {
+        "alpha": -0.0,
+        "belowMargin": true,
+        "best": 0.0,
+        "upper": 9.996779149501784e-08
+      },
+      "segmentsPerSide": 979
+    },
+    "848": {
+      "attenuate": {
+        "alpha": 0.23421588594704681,
+        "belowMargin": true,
+        "best": 2.2084400673832993e-05,
+        "upper": 2.2184355288677384e-05
+      },
+      "curvature": 0.771101357449635,
+      "interpolation": 9.995361484439294e-08,
+      "originalGain": -0.0002464018709621152,
+      "removedBrier": 0.17348962444786503,
+      "reverse": {
+        "alpha": -0.0,
+        "belowMargin": true,
+        "best": 0.0,
+        "upper": 9.995461484439294e-08
+      },
+      "segmentsPerSide": 982
+    },
+    "886": {
+      "attenuate": {
+        "alpha": 0.0,
+        "belowMargin": true,
+        "best": 0.0,
+        "upper": 9.986027297695707e-08
+      },
+      "curvature": 0.7703735484338492,
+      "interpolation": 9.985927297695707e-08,
+      "originalGain": -0.00045313759980383783,
+      "removedBrier": 0.17056821462332616,
+      "reverse": {
+        "alpha": -0.2545824847250509,
+        "belowMargin": true,
+        "best": 1.6409816353840645e-05,
+        "upper": 1.65096766268176e-05
+      },
+      "segmentsPerSide": 982
+    }
+  },
+  "proof": "5927544b59a30168d3a3c4eca7918bff478027ef29b9fc592ceb9863b18f23d7",
+  "run": 979
+}

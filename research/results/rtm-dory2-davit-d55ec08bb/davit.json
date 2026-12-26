@@ -1,0 +1,439 @@
+{
+  "bySeed": {
+    "994001": {
+      "controlsMaxAbsError": {
+        "bothReversed": 0.0,
+        "keyReversed": 0.0,
+        "related": 0.0,
+        "replay": 0.0,
+        "unrelated": 0.0,
+        "valueReversed": 0.0
+      },
+      "last": {
+        "changed": 48,
+        "effectSignMismatches": 0,
+        "effectSignMismatchesAboveTolerance": 0,
+        "intermediate": 32,
+        "maxChange": 0.3787369028995837,
+        "maxQuadraticError": 0.1095211082890386,
+        "nonzeroLevels": 48,
+        "opposite": 23,
+        "oppositeByMagnitude": [
+          8,
+          8,
+          7
+        ],
+        "oppositeRaw": 23,
+        "pairs": 24,
+        "quadraticErrors": 32
+      },
+      "lastStateChanges": 48,
+      "lastStateMaxChange": 1.0490484307441406,
+      "mean": {
+        "changed": 48,
+        "effectSignMismatches": 0,
+        "effectSignMismatchesAboveTolerance": 0,
+        "intermediate": 32,
+        "maxChange": 0.27600332368121144,
+        "maxQuadraticError": 0.02797599902928602,
+        "nonzeroLevels": 48,
+        "opposite": 24,
+        "oppositeByMagnitude": [
+          8,
+          8,
+          8
+        ],
+        "oppositeRaw": 24,
+        "pairs": 24,
+        "quadraticErrors": 32
+      }
+    },
+    "994002": {
+      "controlsMaxAbsError": {
+        "bothReversed": 0.0,
+        "keyReversed": 0.0,
+        "related": 0.0,
+        "replay": 0.0,
+        "unrelated": 0.0,
+        "valueReversed": 0.0
+      },
+      "last": {
+        "changed": 48,
+        "effectSignMismatches": 4,
+        "effectSignMismatchesAboveTolerance": 4,
+        "intermediate": 32,
+        "maxChange": 0.6045815309036691,
+        "maxQuadraticError": 0.09498816232276314,
+        "nonzeroLevels": 48,
+        "opposite": 19,
+        "oppositeByMagnitude": [
+          8,
+          7,
+          4
+        ],
+        "oppositeRaw": 19,
+        "pairs": 24,
+        "quadraticErrors": 32
+      },
+      "lastStateChanges": 48,
+      "lastStateMaxChange": 0.6216375093949145,
+      "mean": {
+        "changed": 48,
+        "effectSignMismatches": 0,
+        "effectSignMismatchesAboveTolerance": 0,
+        "intermediate": 32,
+        "maxChange": 0.35812281073039,
+        "maxQuadraticError": 0.056318972996069895,
+        "nonzeroLevels": 48,
+        "opposite": 21,
+        "oppositeByMagnitude": [
+          7,
+          7,
+          7
+        ],
+        "oppositeRaw": 21,
+        "pairs": 24,
+        "quadraticErrors": 32
+      }
+    },
+    "994003": {
+      "controlsMaxAbsError": {
+        "bothReversed": 0.0,
+        "keyReversed": 0.0,
+        "related": 0.0,
+        "replay": 0.0,
+        "unrelated": 0.0,
+        "valueReversed": 0.0
+      },
+      "last": {
+        "changed": 48,
+        "effectSignMismatches": 2,
+        "effectSignMismatchesAboveTolerance": 2,
+        "intermediate": 32,
+        "maxChange": 0.20033413128768457,
+        "maxQuadraticError": 0.023850286350365162,
+        "nonzeroLevels": 48,
+        "opposite": 15,
+        "oppositeByMagnitude": [
+          6,
+          5,
+          4
+        ],
+        "oppositeRaw": 15,
+        "pairs": 24,
+        "quadraticErrors": 32
+      },
+      "lastStateChanges": 48,
+      "lastStateMaxChange": 0.2524093886627946,
+      "mean": {
+        "changed": 48,
+        "effectSignMismatches": 0,
+        "effectSignMismatchesAboveTolerance": 0,
+        "intermediate": 32,
+        "maxChange": 0.2620713360406901,
+        "maxQuadraticError": 0.01432223295663548,
+        "nonzeroLevels": 48,
+        "opposite": 23,
+        "oppositeByMagnitude": [
+          8,
+          8,
+          7
+        ],
+        "oppositeRaw": 23,
+        "pairs": 24,
+        "quadraticErrors": 32
+      }
+    },
+    "994004": {
+      "controlsMaxAbsError": {
+        "bothReversed": 0.0,
+        "keyReversed": 0.0,
+        "related": 0.0,
+        "replay": 0.0,
+        "unrelated": 0.0,
+        "valueReversed": 0.0
+      },
+      "last": {
+        "changed": 48,
+        "effectSignMismatches": 5,
+        "effectSignMismatchesAboveTolerance": 5,
+        "intermediate": 32,
+        "maxChange": 0.38607506315532913,
+        "maxQuadraticError": 0.13441195109045517,
+        "nonzeroLevels": 48,
+        "opposite": 15,
+        "oppositeByMagnitude": [
+          6,
+          5,
+          4
+        ],
+        "oppositeRaw": 15,
+        "pairs": 24,
+        "quadraticErrors": 32
+      },
+      "lastStateChanges": 48,
+      "lastStateMaxChange": 0.585674936525667,
+      "mean": {
+        "changed": 48,
+        "effectSignMismatches": 5,
+        "effectSignMismatchesAboveTolerance": 5,
+        "intermediate": 32,
+        "maxChange": 0.12457476986687366,
+        "maxQuadraticError": 0.030931027511883244,
+        "nonzeroLevels": 48,
+        "opposite": 18,
+        "oppositeByMagnitude": [
+          6,
+          6,
+          6
+        ],
+        "oppositeRaw": 18,
+        "pairs": 24,
+        "quadraticErrors": 32
+      }
+    },
+    "994005": {
+      "controlsMaxAbsError": {
+        "bothReversed": 0.0,
+        "keyReversed": 0.0,
+        "related": 0.0,
+        "replay": 0.0,
+        "unrelated": 0.0,
+        "valueReversed": 0.0
+      },
+      "last": {
+        "changed": 48,
+        "effectSignMismatches": 2,
+        "effectSignMismatchesAboveTolerance": 2,
+        "intermediate": 32,
+        "maxChange": 0.244718615908954,
+        "maxQuadraticError": 0.023184958768071924,
+        "nonzeroLevels": 48,
+        "opposite": 21,
+        "oppositeByMagnitude": [
+          7,
+          7,
+          7
+        ],
+        "oppositeRaw": 21,
+        "pairs": 24,
+        "quadraticErrors": 32
+      },
+      "lastStateChanges": 48,
+      "lastStateMaxChange": 0.3989096192056184,
+      "mean": {
+        "changed": 48,
+        "effectSignMismatches": 1,
+        "effectSignMismatchesAboveTolerance": 1,
+        "intermediate": 32,
+        "maxChange": 0.1834273891829581,
+        "maxQuadraticError": 0.02399270723104622,
+        "nonzeroLevels": 48,
+        "opposite": 20,
+        "oppositeByMagnitude": [
+          8,
+          6,
+          6
+        ],
+        "oppositeRaw": 20,
+        "pairs": 24,
+        "quadraticErrors": 32
+      }
+    },
+    "994006": {
+      "controlsMaxAbsError": {
+        "bothReversed": 0.0,
+        "keyReversed": 0.0,
+        "related": 0.0,
+        "replay": 0.0,
+        "unrelated": 0.0,
+        "valueReversed": 0.0
+      },
+      "last": {
+        "changed": 48,
+        "effectSignMismatches": 4,
+        "effectSignMismatchesAboveTolerance": 4,
+        "intermediate": 32,
+        "maxChange": 0.27652957265848366,
+        "maxQuadraticError": 0.11492800014877848,
+        "nonzeroLevels": 48,
+        "opposite": 15,
+        "oppositeByMagnitude": [
+          5,
+          5,
+          5
+        ],
+        "oppositeRaw": 15,
+        "pairs": 24,
+        "quadraticErrors": 32
+      },
+      "lastStateChanges": 48,
+      "lastStateMaxChange": 0.7245350815636007,
+      "mean": {
+        "changed": 48,
+        "effectSignMismatches": 0,
+        "effectSignMismatchesAboveTolerance": 0,
+        "intermediate": 32,
+        "maxChange": 0.25104024267576736,
+        "maxQuadraticError": 0.013770635004241878,
+        "nonzeroLevels": 48,
+        "opposite": 24,
+        "oppositeByMagnitude": [
+          8,
+          8,
+          8
+        ],
+        "oppositeRaw": 24,
+        "pairs": 24,
+        "quadraticErrors": 32
+      }
+    },
+    "994007": {
+      "controlsMaxAbsError": {
+        "bothReversed": 0.0,
+        "keyReversed": 0.0,
+        "related": 0.0,
+        "replay": 0.0,
+        "unrelated": 0.0,
+        "valueReversed": 0.0
+      },
+      "last": {
+        "changed": 48,
+        "effectSignMismatches": 0,
+        "effectSignMismatchesAboveTolerance": 0,
+        "intermediate": 32,
+        "maxChange": 0.1907219341532096,
+        "maxQuadraticError": 0.022699984604043447,
+        "nonzeroLevels": 48,
+        "opposite": 24,
+        "oppositeByMagnitude": [
+          8,
+          8,
+          8
+        ],
+        "oppositeRaw": 24,
+        "pairs": 24,
+        "quadraticErrors": 32
+      },
+      "lastStateChanges": 48,
+      "lastStateMaxChange": 0.26998869778679,
+      "mean": {
+        "changed": 48,
+        "effectSignMismatches": 3,
+        "effectSignMismatchesAboveTolerance": 3,
+        "intermediate": 32,
+        "maxChange": 0.23072087333722774,
+        "maxQuadraticError": 0.012639659162663644,
+        "nonzeroLevels": 48,
+        "opposite": 23,
+        "oppositeByMagnitude": [
+          8,
+          8,
+          7
+        ],
+        "oppositeRaw": 23,
+        "pairs": 24,
+        "quadraticErrors": 32
+      }
+    },
+    "994008": {
+      "controlsMaxAbsError": {
+        "bothReversed": 0.0,
+        "keyReversed": 0.0,
+        "related": 0.0,
+        "replay": 0.0,
+        "unrelated": 0.0,
+        "valueReversed": 0.0
+      },
+      "last": {
+        "changed": 48,
+        "effectSignMismatches": 6,
+        "effectSignMismatchesAboveTolerance": 6,
+        "intermediate": 32,
+        "maxChange": 0.9912444144192689,
+        "maxQuadraticError": 0.27943867990061083,
+        "nonzeroLevels": 48,
+        "opposite": 18,
+        "oppositeByMagnitude": [
+          7,
+          7,
+          4
+        ],
+        "oppositeRaw": 18,
+        "pairs": 24,
+        "quadraticErrors": 32
+      },
+      "lastStateChanges": 48,
+      "lastStateMaxChange": 0.8161959228589438,
+      "mean": {
+        "changed": 48,
+        "effectSignMismatches": 3,
+        "effectSignMismatchesAboveTolerance": 3,
+        "intermediate": 32,
+        "maxChange": 0.27095229303654683,
+        "maxQuadraticError": 0.06505834726450924,
+        "nonzeroLevels": 48,
+        "opposite": 21,
+        "oppositeByMagnitude": [
+          7,
+          6,
+          8
+        ],
+        "oppositeRaw": 21,
+        "pairs": 24,
+        "quadraticErrors": 32
+      }
+    }
+  },
+  "diagnosticAllowed": true,
+  "pooled": {
+    "controlsMaxAbsError": {
+      "bothReversed": 0.0,
+      "keyReversed": 0.0,
+      "related": 0.0,
+      "replay": 0.0,
+      "unrelated": 0.0,
+      "valueReversed": 0.0
+    },
+    "last": {
+      "changed": 384,
+      "effectSignMismatches": 23,
+      "effectSignMismatchesAboveTolerance": 23,
+      "intermediate": 256,
+      "maxChange": 0.9912444144192689,
+      "maxQuadraticError": 0.27943867990061083,
+      "nonzeroLevels": 384,
+      "opposite": 150,
+      "oppositeByMagnitude": [
+        55,
+        52,
+        43
+      ],
+      "oppositeRaw": 150,
+      "pairs": 192,
+      "quadraticErrors": 256
+    },
+    "lastStateChanges": 384,
+    "lastStateMaxChange": 1.0490484307441406,
+    "mean": {
+      "changed": 384,
+      "effectSignMismatches": 12,
+      "effectSignMismatchesAboveTolerance": 12,
+      "intermediate": 256,
+      "maxChange": 0.35812281073039,
+      "maxQuadraticError": 0.06505834726450924,
+      "nonzeroLevels": 384,
+      "opposite": 174,
+      "oppositeByMagnitude": [
+        60,
+        57,
+        57
+      ],
+      "oppositeRaw": 174,
+      "pairs": 192,
+      "quadraticErrors": 256
+    }
+  },
+  "rows": 64,
+  "seeds": 8
+}

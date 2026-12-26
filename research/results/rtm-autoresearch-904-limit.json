@@ -1,0 +1,186 @@
+{
+  "closeRescaling": {
+    "bilinear": true,
+    "gemma-e2b": true,
+    "linear": true,
+    "olmo-1b": true,
+    "qwen-2b": true
+  },
+  "heldTargets": 3072,
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "bilinear": {
+        "active": 227,
+        "below": true,
+        "calibrated": 0.1891150063825639,
+        "certificate": 1.6263032587282567e-19,
+        "gainUpper": 0.0006131727251404986,
+        "levels": 3,
+        "original": 0.18973435726058668,
+        "perRequest": 0.18461252638931608,
+        "zero": 0.1897660179206886
+      },
+      "gemma-e2b": {
+        "active": 221,
+        "below": true,
+        "calibrated": 0.1897655694436694,
+        "certificate": 3.494010907423989e-21,
+        "gainUpper": -3.739033596500407e-05,
+        "levels": 2,
+        "original": 0.18977517115537668,
+        "perRequest": 0.1848749223402086,
+        "zero": 0.1897660179206886
+      },
+      "linear": {
+        "active": 231,
+        "below": true,
+        "calibrated": 0.18914970247223686,
+        "certificate": 4.87890977618477e-19,
+        "gainUpper": 0.0005784766354675346,
+        "levels": 3,
+        "original": 0.1897281791077044,
+        "perRequest": 0.18458666397194062,
+        "zero": 0.1897660179206886
+      },
+      "olmo-1b": {
+        "active": 228,
+        "below": true,
+        "calibrated": 0.18959332207086357,
+        "certificate": 1.3552527156068805e-20,
+        "gainUpper": 0.00013485703684082417,
+        "levels": 3,
+        "original": 0.18980911656775273,
+        "perRequest": 0.18476315739787297,
+        "zero": 0.1897660179206886
+      },
+      "qwen-2b": {
+        "active": 234,
+        "below": true,
+        "calibrated": 0.18949755473536659,
+        "certificate": 2.710505431213761e-19,
+        "gainUpper": 0.00023062437233781235,
+        "levels": 3,
+        "original": 0.1897700604685681,
+        "perRequest": 0.18464755176849004,
+        "zero": 0.1897660179206886
+      }
+    },
+    "848": {
+      "bilinear": {
+        "active": 229,
+        "below": true,
+        "calibrated": 0.19448477707032957,
+        "certificate": 5.421010862427522e-20,
+        "gainUpper": 0.00035601253054173837,
+        "levels": 2,
+        "original": 0.1950240961421209,
+        "perRequest": 0.18869920709267704,
+        "zero": 0.1948407896008713
+      },
+      "gemma-e2b": {
+        "active": 231,
+        "below": true,
+        "calibrated": 0.19465155738407458,
+        "certificate": 1.7618285302889447e-19,
+        "gainUpper": 0.00018923221679673102,
+        "levels": 3,
+        "original": 0.19483997031236838,
+        "perRequest": 0.18868866725875413,
+        "zero": 0.1948407896008713
+      },
+      "linear": {
+        "active": 234,
+        "below": true,
+        "calibrated": 0.194414806282292,
+        "certificate": 1.6263032587282567e-19,
+        "gainUpper": 0.00042598331857932064,
+        "levels": 3,
+        "original": 0.19577142641969314,
+        "perRequest": 0.18851328901110515,
+        "zero": 0.1948407896008713
+      },
+      "olmo-1b": {
+        "active": 234,
+        "below": true,
+        "calibrated": 0.19452877687385436,
+        "certificate": 1.3552527156068805e-19,
+        "gainUpper": 0.00031201272701694715,
+        "levels": 2,
+        "original": 0.194957485673439,
+        "perRequest": 0.18923190418673907,
+        "zero": 0.1948407896008713
+      },
+      "qwen-2b": {
+        "active": 233,
+        "below": true,
+        "calibrated": 0.19451436521241014,
+        "certificate": 1.8973538018496328e-19,
+        "gainUpper": 0.00032642438846117194,
+        "levels": 3,
+        "original": 0.19511621721720482,
+        "perRequest": 0.18876498638345948,
+        "zero": 0.1948407896008713
+      }
+    },
+    "886": {
+      "bilinear": {
+        "active": 222,
+        "below": true,
+        "calibrated": 0.18136084576106873,
+        "certificate": 1.0672615135404184e-19,
+        "gainUpper": 2.2429520636081347e-06,
+        "levels": 2,
+        "original": 0.18152146844470118,
+        "perRequest": 0.17795255668597393,
+        "zero": 0.18136308871313234
+      },
+      "gemma-e2b": {
+        "active": 209,
+        "below": true,
+        "calibrated": 0.18132211868303508,
+        "certificate": 5.421010862427522e-20,
+        "gainUpper": 4.0970030097259357e-05,
+        "levels": 2,
+        "original": 0.18136442231715705,
+        "perRequest": 0.17713578142718783,
+        "zero": 0.18136308871313234
+      },
+      "linear": {
+        "active": 223,
+        "below": true,
+        "calibrated": 0.1813096434703158,
+        "certificate": 0.0,
+        "gainUpper": 5.344524281652996e-05,
+        "levels": 2,
+        "original": 0.18213890532471266,
+        "perRequest": 0.17787225388192734,
+        "zero": 0.18136308871313234
+      },
+      "olmo-1b": {
+        "active": 224,
+        "below": true,
+        "calibrated": 0.18131723570247565,
+        "certificate": 5.421010862427522e-20,
+        "gainUpper": 4.58530106566824e-05,
+        "levels": 2,
+        "original": 0.18163791280537409,
+        "perRequest": 0.177915092272811,
+        "zero": 0.18136308871313234
+      },
+      "qwen-2b": {
+        "active": 221,
+        "below": true,
+        "calibrated": 0.18132708513580334,
+        "certificate": 2.371692252312041e-20,
+        "gainUpper": 3.6003577328996866e-05,
+        "levels": 2,
+        "original": 0.18175938316040707,
+        "perRequest": 0.17798399037138496,
+        "zero": 0.18136308871313234
+      }
+    }
+  },
+  "run": 904,
+  "usesHeldLabels": true
+}

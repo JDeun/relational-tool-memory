@@ -1,0 +1,142 @@
+{
+  "costs": {
+    "deleteComparison": {
+      "crossingEdits": 1,
+      "winRounds": 10
+    },
+    "faster": true,
+    "flip_bothComparison": {
+      "crossingEdits": 3,
+      "winRounds": 10
+    },
+    "flip_firstComparison": {
+      "crossingEdits": 2,
+      "winRounds": 10
+    },
+    "gram": {
+      "bytes": [
+        4819976,
+        5030404
+      ],
+      "delete": {
+        "per24": [
+          13660873.5,
+          13921013.2
+        ],
+        "perEdit": [
+          559312.5,
+          613761.9
+        ]
+      },
+      "flip_both": {
+        "per24": [
+          5295998.5,
+          5403893.45
+        ],
+        "perEdit": [
+          217000.0,
+          233597.6
+        ]
+      },
+      "flip_first": {
+        "per24": [
+          7502520.5,
+          7766109.25
+        ],
+        "perEdit": [
+          304479.5,
+          365305.9499999999
+        ]
+      },
+      "init": [
+        1922895.5,
+        2183672.4
+      ],
+      "totalBytes": 9850380
+    },
+    "inverse": {
+      "bytes": [
+        4819976,
+        5030404
+      ],
+      "delete": {
+        "per24": [
+          2261956.0,
+          2542272.3499999996
+        ],
+        "perEdit": [
+          92458.5,
+          108635.09999999998
+        ]
+      },
+      "flip_both": {
+        "per24": [
+          1131605.5,
+          1143108.15
+        ],
+        "perEdit": [
+          46791.0,
+          49544.05
+        ]
+      },
+      "flip_first": {
+        "per24": [
+          1909959.5,
+          2028571.05
+        ],
+        "perEdit": [
+          79312.5,
+          84083.0
+        ]
+      },
+      "init": [
+        2316749.5,
+        2501439.65
+      ],
+      "totalBytes": 9850380
+    },
+    "smallerOrEqual": true
+  },
+  "keep": true,
+  "methodDifferences": [
+    0,
+    0
+  ],
+  "readout": "779114ea64f7b8f6cca738f764b5308c35bae3718044fa78877c69b1af4c3c82",
+  "registration": "5d6c6af971746d700a013fda28e71d337f5051e1",
+  "seal": "65a6ac49e1c465a7e0161e5fdf454c1c44f6b56781c769c10f9ac97bec9bfab7",
+  "trace": {
+    "gram_orientation": {
+      "different": 0,
+      "editsWithDifferentBits": 0,
+      "maxError": 2.9801321743683218e-08,
+      "residual": 2.69567542827627e-12,
+      "restored": 24,
+      "verified": 408
+    },
+    "gram_relation": {
+      "different": 0,
+      "editsWithDifferentBits": 0,
+      "maxError": 5.940853187169637e-08,
+      "residual": 7.367232619837497e-13,
+      "restored": 24,
+      "verified": 408
+    },
+    "inverse_orientation": {
+      "different": 0,
+      "editsWithDifferentBits": 0,
+      "maxError": 2.9801321743683218e-08,
+      "residual": 2.69567542827627e-12,
+      "restored": 24,
+      "verified": 408
+    },
+    "inverse_relation": {
+      "different": 0,
+      "editsWithDifferentBits": 0,
+      "maxError": 5.940853187169637e-08,
+      "residual": 7.367232619837497e-13,
+      "restored": 24,
+      "verified": 408
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "brier": {
+    "direct": 0.13009186208745946,
+    "olmo-1b/aligned": 0.13005900512277407,
+    "olmo-1b/random": 0.12976882279490012,
+    "qwen-2b/aligned": 0.13009186208745946,
+    "qwen-2b/random": 0.13021551043486923,
+    "raw": 0.13012145467927053
+  },
+  "cases": 256,
+  "results": {
+    "olmo-1b/aligned": {
+      "advance": false,
+      "comparisons": {
+        "direct": {
+          "gain": 3.285696468536318e-05,
+          "interval": [
+            -0.00019977982965457011,
+            0.0002694036233418743
+          ],
+          "novel": -0.00010973448585368385,
+          "pass": false
+        },
+        "raw": {
+          "gain": 6.244955649642203e-05,
+          "interval": [
+            -0.0004319056898124251,
+            0.0005673461470981821
+          ],
+          "novel": 0.00078063865837056,
+          "pass": false
+        }
+      },
+      "testOracle": {
+        "bestWeight": 0.0739412771414134,
+        "fullGain": -0.005401694520967615,
+        "maxGain": 3.465807669668229e-05,
+        "movement": 0.006339143210970586,
+        "residualProduct": 0.0004687243450014853
+      }
+    },
+    "olmo-1b/random": {
+      "advance": false,
+      "comparisons": {
+        "direct": {
+          "gain": 0.00032303929255934763,
+          "interval": [
+            -0.0004974123409560411,
+            0.0011399227753826845
+          ],
+          "novel": -0.0006113281296300619,
+          "pass": false
+        },
+        "raw": {
+          "gain": 0.0003526318843704064,
+          "interval": [
+            -0.00017555750580375702,
+            0.0008840973893972885
+          ],
+          "novel": 0.00027904501459418194,
+          "pass": false
+        }
+      },
+      "testOracle": {
+        "bestWeight": 0.21853789131660947,
+        "fullGain": -0.004330735809871941,
+        "maxGain": 0.0003674220828805995,
+        "movement": 0.007693283884871825,
+        "residualProduct": 0.001681274037499942
+      }
+    },
+    "qwen-2b/aligned": {
+      "advance": false,
+      "comparisons": {
+        "direct": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "novel": 0.0,
+          "pass": false
+        },
+        "raw": {
+          "gain": 2.959259181105887e-05,
+          "interval": [
+            -0.0005596422090916899,
+            0.0006288309480630457
+          ],
+          "novel": 0.000890373144224244,
+          "pass": false
+        }
+      },
+      "testOracle": {
+        "bestWeight": 0.0,
+        "fullGain": -0.006972456914350548,
+        "maxGain": -0.0,
+        "movement": 0.005774525541443139,
+        "residualProduct": -0.0005989656864537041
+      }
+    },
+    "qwen-2b/random": {
+      "advance": false,
+      "comparisons": {
+        "direct": {
+          "gain": -0.00012364834740975832,
+          "interval": [
+            -0.0004685462098099781,
+            0.0002259803450168336
+          ],
+          "novel": -0.000577789681922364,
+          "pass": false
+        },
+        "raw": {
+          "gain": -9.405575559869954e-05,
+          "interval": [
+            -0.0005671298764677867,
+            0.000378498452482542
+          ],
+          "novel": 0.00031258346230188,
+          "pass": false
+        }
+      },
+      "testOracle": {
+        "bestWeight": 0.0,
+        "fullGain": -0.011529177562739521,
+        "maxGain": -0.0,
+        "movement": 0.01024329686289241,
+        "residualProduct": -0.0006429403499235563
+      }
+    },
+    "raw": {
+      "advance": false,
+      "comparisons": {
+        "direct": {
+          "gain": -2.959259181105887e-05,
+          "interval": [
+            -0.0006288309480630457,
+            0.0005596422090916898
+          ],
+          "novel": -0.000890373144224244,
+          "pass": false
+        },
+        "raw": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "novel": 0.0,
+          "pass": false
+        }
+      },
+      "testOracle": {
+        "bestWeight": 0.06565236058975822,
+        "fullGain": -0.00396441349989185,
+        "maxGain": 1.9670354073580466e-05,
+        "movement": 0.004563641125429782,
+        "residualProduct": 0.00029961381276896607
+      }
+    }
+  },
+  "run": 758,
+  "source": "cf2b19cad81d10b99423631961d0b48319ce2e77077b3ef2af7d56c5b0e5f63c"
+}

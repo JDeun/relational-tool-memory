@@ -1,0 +1,76 @@
+{
+  "panels": [
+    {
+      "changed": {
+        "minus": 5,
+        "neutral": 1,
+        "output": 0,
+        "plus": 2,
+        "reversed": 2,
+        "slots": 0,
+        "virtual": 0
+      },
+      "maxError": [
+        4.440892098500626e-16,
+        1.1920928955078125e-07
+      ],
+      "medianAbsoluteDifference": [
+        0.0,
+        0.0014115059691635068,
+        0.001024615818412955,
+        0.012999339829782908,
+        0.025911653327972684,
+        0.02858248997501571,
+        0.03077224636453063
+      ],
+      "precisionChanges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 256,
+      "screen": false
+    },
+    {
+      "changed": {
+        "minus": 4,
+        "neutral": 2,
+        "output": 0,
+        "plus": 3,
+        "reversed": 3,
+        "slots": 0,
+        "virtual": 1
+      },
+      "maxError": [
+        4.440892098500626e-16,
+        2.384185791015625e-07
+      ],
+      "medianAbsoluteDifference": [
+        0.0,
+        0.001467641790014601,
+        0.0011464059212685784,
+        0.014713857540890551,
+        0.02876840627930577,
+        0.029292209941733566,
+        0.029174615321375996
+      ],
+      "precisionChanges": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 256,
+      "screen": false
+    }
+  ],
+  "passes": false,
+  "performanceClaim": false
+}

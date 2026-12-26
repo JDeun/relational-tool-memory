@@ -1,0 +1,628 @@
+{
+  "fixtureSha256": "fb937446fdb060f2f3c6a5f3d2e656675a8c943fa390ce9f413618f7779a2217",
+  "models": {
+    "gemma-e2b": {
+      "interveningToolQueries": 64,
+      "method": "replayed_native_tokenizer",
+      "model": "google/gemma-4-E2B",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 76,
+          "afterLogLoss": 0.9410857856273651,
+          "beforeCorrect": 76,
+          "beforeLogLoss": 0.9410857856273651,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 42,
+          "afterLogLoss": 0.8539865016937256,
+          "beforeCorrect": 42,
+          "beforeLogLoss": 0.8539865016937256,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 37,
+          "afterLogLoss": 1.1066152155399323,
+          "beforeCorrect": 37,
+          "beforeLogLoss": 1.1066152155399323,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 32,
+          "afterLogLoss": 1.1573795527219772,
+          "beforeCorrect": 32,
+          "beforeLogLoss": 1.1573795527219772,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 37,
+          "afterLogLoss": 1.027130737900734,
+          "beforeCorrect": 37,
+          "beforeLogLoss": 1.027130737900734,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 126,
+          "afterLogLoss": 1.0570349024053205,
+          "beforeCorrect": 126,
+          "beforeLogLoss": 1.0570349024053205,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "release": "7647f82cb8591feb0a00164d944bd364c3a3481b",
+      "revision": "433813a669639fd7eaa83155828e9000ed357d53",
+      "run": 673,
+      "sourceBridgeSha256": "7c26ea36057040c4873a0d3801f84ebbea28a1deab2a42c12f154a67f7594f04",
+      "sourceRun": 672,
+      "tokenAudit": {
+        "ARC-Challenge": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 128,
+          "changed": 128
+        },
+        "Belebele/eng_Latn": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 64,
+          "changed": 64
+        },
+        "Belebele/jpn_Jpan": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 64,
+          "changed": 64
+        },
+        "Belebele/kor_Hang": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 64,
+          "changed": 64
+        },
+        "Belebele/spa_Latn": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 64,
+          "changed": 64
+        },
+        "MMLU": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 228,
+          "changed": 228
+        }
+      }
+    },
+    "gemma-e4b": {
+      "interveningToolQueries": 64,
+      "method": "replayed_native_tokenizer",
+      "model": "google/gemma-4-E4B",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 103,
+          "afterLogLoss": 0.47756314650177956,
+          "beforeCorrect": 103,
+          "beforeLogLoss": 0.47756314650177956,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 49,
+          "afterLogLoss": 0.5157307907938957,
+          "beforeCorrect": 49,
+          "beforeLogLoss": 0.5157307907938957,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 40,
+          "afterLogLoss": 0.8827135413885117,
+          "beforeCorrect": 40,
+          "beforeLogLoss": 0.8827135413885117,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 47,
+          "afterLogLoss": 0.6842151209712029,
+          "beforeCorrect": 47,
+          "beforeLogLoss": 0.6842151209712029,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 46,
+          "afterLogLoss": 0.6192912310361862,
+          "beforeCorrect": 46,
+          "beforeLogLoss": 0.6192912310361862,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 164,
+          "afterLogLoss": 0.7359206530085781,
+          "beforeCorrect": 164,
+          "beforeLogLoss": 0.7359206530085781,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "release": "7647f82cb8591feb0a00164d944bd364c3a3481b",
+      "revision": "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd",
+      "run": 673,
+      "sourceBridgeSha256": "b39b3ce7e3e2fcd3b14a5686e3f9bdafbe82f22491d9b923290eef080a6a9d49",
+      "sourceRun": 671,
+      "tokenAudit": {
+        "ARC-Challenge": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 128,
+          "changed": 128
+        },
+        "Belebele/eng_Latn": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 64,
+          "changed": 64
+        },
+        "Belebele/jpn_Jpan": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 64,
+          "changed": 64
+        },
+        "Belebele/kor_Hang": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 64,
+          "changed": 64
+        },
+        "Belebele/spa_Latn": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 64,
+          "changed": 64
+        },
+        "MMLU": {
+          "addedTokenIds": [
+            2
+          ],
+          "cases": 228,
+          "changed": 228
+        }
+      }
+    },
+    "olmo-1b": {
+      "method": "identical_input_ids",
+      "model": "allenai/OLMo-2-0425-1B",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 41,
+          "afterLogLoss": 1.3165276646614075,
+          "beforeCorrect": 41,
+          "beforeLogLoss": 1.3165276646614075,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 27,
+          "afterLogLoss": 1.2534287571907043,
+          "beforeCorrect": 27,
+          "beforeLogLoss": 1.2534287571907043,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 17,
+          "afterLogLoss": 1.4527498483657837,
+          "beforeCorrect": 17,
+          "beforeLogLoss": 1.4527498483657837,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 20,
+          "afterLogLoss": 1.3918286263942719,
+          "beforeCorrect": 20,
+          "beforeLogLoss": 1.3918286263942719,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 19,
+          "afterLogLoss": 1.3880422413349152,
+          "beforeCorrect": 19,
+          "beforeLogLoss": 1.3880422413349152,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 82,
+          "afterLogLoss": 1.2896144620159216,
+          "beforeCorrect": 82,
+          "beforeLogLoss": 1.2896144620159216,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "release": "7647f82cb8591feb0a00164d944bd364c3a3481b",
+      "revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+      "run": 673,
+      "sourceBridgeSha256": "49a318e5597f48f1f8ad215ffcda540fec0faac1e563676c4eacc16d258a5ff9",
+      "sourceRun": 671,
+      "tokenAudit": {
+        "ARC-Challenge": {
+          "addedTokenIds": [],
+          "cases": 128,
+          "changed": 0
+        },
+        "Belebele/eng_Latn": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/jpn_Jpan": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/kor_Hang": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/spa_Latn": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "MMLU": {
+          "addedTokenIds": [],
+          "cases": 228,
+          "changed": 0
+        }
+      }
+    },
+    "qwen-08b": {
+      "method": "identical_input_ids",
+      "model": "Qwen/Qwen3.5-0.8B-Base",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 85,
+          "afterLogLoss": 0.725022729486227,
+          "beforeCorrect": 85,
+          "beforeLogLoss": 0.725022729486227,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 47,
+          "afterLogLoss": 0.8978621512651443,
+          "beforeCorrect": 47,
+          "beforeLogLoss": 0.8978621512651443,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 35,
+          "afterLogLoss": 1.1293625980615616,
+          "beforeCorrect": 35,
+          "beforeLogLoss": 1.1293625980615616,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 32,
+          "afterLogLoss": 1.1797345578670502,
+          "beforeCorrect": 32,
+          "beforeLogLoss": 1.1797345578670502,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 35,
+          "afterLogLoss": 1.0504638403654099,
+          "beforeCorrect": 35,
+          "beforeLogLoss": 1.0504638403654099,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 112,
+          "afterLogLoss": 1.0423142732235424,
+          "beforeCorrect": 112,
+          "beforeLogLoss": 1.0423142732235424,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "release": "7647f82cb8591feb0a00164d944bd364c3a3481b",
+      "revision": "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68",
+      "run": 673,
+      "sourceBridgeSha256": "04be432ab6446be01226f0c669bd93a3d5abc403d66a093a26d707c03f42852a",
+      "sourceRun": 671,
+      "tokenAudit": {
+        "ARC-Challenge": {
+          "addedTokenIds": [],
+          "cases": 128,
+          "changed": 0
+        },
+        "Belebele/eng_Latn": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/jpn_Jpan": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/kor_Hang": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/spa_Latn": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "MMLU": {
+          "addedTokenIds": [],
+          "cases": 228,
+          "changed": 0
+        }
+      }
+    },
+    "qwen-2b": {
+      "method": "identical_input_ids",
+      "model": "Qwen/Qwen3.5-2B-Base",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 105,
+          "afterLogLoss": 0.4251844398677349,
+          "beforeCorrect": 105,
+          "beforeLogLoss": 0.4251844398677349,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 53,
+          "afterLogLoss": 0.4906788617372513,
+          "beforeCorrect": 53,
+          "beforeLogLoss": 0.4906788617372513,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 46,
+          "afterLogLoss": 0.7825009226799011,
+          "beforeCorrect": 46,
+          "beforeLogLoss": 0.7825009226799011,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 44,
+          "afterLogLoss": 0.8326774090528488,
+          "beforeCorrect": 44,
+          "beforeLogLoss": 0.8326774090528488,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 44,
+          "afterLogLoss": 0.8280662894248962,
+          "beforeCorrect": 44,
+          "beforeLogLoss": 0.8280662894248962,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 153,
+          "afterLogLoss": 0.7899706290479291,
+          "beforeCorrect": 153,
+          "beforeLogLoss": 0.7899706290479291,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "release": "7647f82cb8591feb0a00164d944bd364c3a3481b",
+      "revision": "b1485b2fa6dfa1287294f269f5fb618e03d52d7c",
+      "run": 673,
+      "sourceBridgeSha256": "8135fc2cc5d5fe4ae1516cf300cc50123f525d2668e77fdb76e90533f68ff548",
+      "sourceRun": 672,
+      "tokenAudit": {
+        "ARC-Challenge": {
+          "addedTokenIds": [],
+          "cases": 128,
+          "changed": 0
+        },
+        "Belebele/eng_Latn": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/jpn_Jpan": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/kor_Hang": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/spa_Latn": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "MMLU": {
+          "addedTokenIds": [],
+          "cases": 228,
+          "changed": 0
+        }
+      }
+    },
+    "qwen-4b": {
+      "method": "identical_input_ids",
+      "model": "Qwen/Qwen3.5-4B-Base",
+      "ordinary": {
+        "ARC-Challenge": {
+          "afterCorrect": 116,
+          "afterLogLoss": 0.21910092886537313,
+          "beforeCorrect": 116,
+          "beforeLogLoss": 0.21910092886537313,
+          "cases": 128,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/eng_Latn": {
+          "afterCorrect": 59,
+          "afterLogLoss": 0.19710377044975758,
+          "beforeCorrect": 59,
+          "beforeLogLoss": 0.19710377044975758,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/jpn_Jpan": {
+          "afterCorrect": 51,
+          "afterLogLoss": 0.5616495162248611,
+          "beforeCorrect": 51,
+          "beforeLogLoss": 0.5616495162248611,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/kor_Hang": {
+          "afterCorrect": 47,
+          "afterLogLoss": 0.6647549942135811,
+          "beforeCorrect": 47,
+          "beforeLogLoss": 0.6647549942135811,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "Belebele/spa_Latn": {
+          "afterCorrect": 49,
+          "afterLogLoss": 0.6309945732355118,
+          "beforeCorrect": 49,
+          "beforeLogLoss": 0.6309945732355118,
+          "cases": 64,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        },
+        "MMLU": {
+          "afterCorrect": 185,
+          "afterLogLoss": 0.5872241049482111,
+          "beforeCorrect": 185,
+          "beforeLogLoss": 0.5872241049482111,
+          "cases": 228,
+          "changedChoices": 0,
+          "maxLogitDelta": 0.0
+        }
+      },
+      "ordinaryLogitsEqual": true,
+      "release": "7647f82cb8591feb0a00164d944bd364c3a3481b",
+      "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+      "run": 673,
+      "sourceBridgeSha256": "a9d110e0b0fedf4b62450aa89af06337f7881f8873c756a90beef0897bb0a890",
+      "sourceRun": 671,
+      "tokenAudit": {
+        "ARC-Challenge": {
+          "addedTokenIds": [],
+          "cases": 128,
+          "changed": 0
+        },
+        "Belebele/eng_Latn": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/jpn_Jpan": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/kor_Hang": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "Belebele/spa_Latn": {
+          "addedTokenIds": [],
+          "cases": 64,
+          "changed": 0
+        },
+        "MMLU": {
+          "addedTokenIds": [],
+          "cases": 228,
+          "changed": 0
+        }
+      }
+    }
+  },
+  "publicCases": {
+    "ARC-Challenge": 128,
+    "Belebele/eng_Latn": 64,
+    "Belebele/jpn_Jpan": 64,
+    "Belebele/kor_Hang": 64,
+    "Belebele/spa_Latn": 64,
+    "MMLU": 228
+  },
+  "run": 673
+}

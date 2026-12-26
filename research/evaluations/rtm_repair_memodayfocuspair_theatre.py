@@ -1,0 +1,148 @@
+"""Paired visitor permissions at a fictional puppet theater."""
+
+ROWS = (
+    (
+        (
+            "May visitors ring the rehearsal bell?",
+            "Can visitors read the rehearsal script?",
+            "Visitors may ring the rehearsal bell. The rehearsal script is open to visitors.",
+            "Visitors may ring the rehearsal bell. The rehearsal script is for cast members only.",
+            "Only staff may ring the rehearsal bell. The rehearsal script is open to visitors.",
+            "Only staff may ring the rehearsal bell. The rehearsal script is for cast members only.",
+        ),
+        (
+            "관람객이 리허설 종을 울려도 되나요?",
+            "관람객도 리허설 대본을 읽을 수 있나요?",
+            "관람객도 리허설 종을 울릴 수 있습니다. 리허설 대본은 관람객에게도 공개됩니다.",
+            "관람객도 리허설 종을 울릴 수 있습니다. 리허설 대본은 출연진만 볼 수 있습니다.",
+            "리허설 종은 직원만 울릴 수 있습니다. 리허설 대본은 관람객에게도 공개됩니다.",
+            "리허설 종은 직원만 울릴 수 있습니다. 리허설 대본은 출연진만 볼 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I reserve a front-row seat by phone?",
+            "May I pay for tickets with cash?",
+            "The box office accepts cash. Front-row seats can be reserved by phone.",
+            "The box office accepts cards only. Front-row seats can be reserved by phone.",
+            "The box office accepts cash. Front-row reservations must be made in person.",
+            "The box office accepts cards only. Front-row reservations must be made in person.",
+        ),
+        (
+            "맨 앞줄 좌석을 전화로 예약해도 되나요?",
+            "입장권을 현금으로 사도 되나요?",
+            "매표소에서는 현금을 받습니다. 맨 앞줄 좌석은 전화로 예약할 수 있습니다.",
+            "매표소에서는 카드만 받습니다. 맨 앞줄 좌석은 전화로 예약할 수 있습니다.",
+            "매표소에서는 현금을 받습니다. 맨 앞줄 좌석은 직접 방문해서 예약해야 합니다.",
+            "매표소에서는 카드만 받습니다. 맨 앞줄 좌석은 직접 방문해서 예약해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I choose my puppet's eye color?",
+            "May I take my puppet pattern home?",
+            "Participants choose their puppets' eye colors. Participants may take their patterns home.",
+            "Participants choose their puppets' eye colors. All patterns must stay in the workshop.",
+            "The instructor assigns each puppet's eye color. Participants may take their patterns home.",
+            "The instructor assigns each puppet's eye color. All patterns must stay in the workshop.",
+        ),
+        (
+            "제가 만들 인형의 눈 색깔을 직접 골라도 되나요?",
+            "제 인형 도안을 집으로 가져가도 되나요?",
+            "참가자가 인형의 눈 색깔을 직접 고릅니다. 참가자는 도안을 집으로 가져갈 수 있습니다.",
+            "참가자가 인형의 눈 색깔을 직접 고릅니다. 모든 도안은 공방에 두고 가야 합니다.",
+            "강사가 인형마다 눈 색깔을 지정합니다. 참가자는 도안을 집으로 가져갈 수 있습니다.",
+            "강사가 인형마다 눈 색깔을 지정합니다. 모든 도안은 공방에 두고 가야 합니다.",
+        ),
+    ),
+    (
+        (
+            "May guests operate the wind machine?",
+            "Can guests play the thunder drum?",
+            "Guests are welcome to play the thunder drum. Guests may operate the wind machine.",
+            "The thunder drum is reserved for theater musicians. Guests may operate the wind machine.",
+            "Guests are welcome to play the thunder drum. Only technicians may operate the wind machine.",
+            "The thunder drum is reserved for theater musicians. Only technicians may operate the wind machine.",
+        ),
+        (
+            "관람객이 바람 효과 장치를 작동해도 되나요?",
+            "관람객이 천둥 소리를 내는 북을 쳐도 되나요?",
+            "관람객도 천둥 소리를 내는 북을 쳐 볼 수 있습니다. 바람 효과 장치는 관람객도 작동할 수 있습니다.",
+            "천둥 소리를 내는 북은 극장 소속 연주자 전용입니다. 바람 효과 장치는 관람객도 작동할 수 있습니다.",
+            "관람객도 천둥 소리를 내는 북을 쳐 볼 수 있습니다. 바람 효과 장치는 기술 담당자만 작동할 수 있습니다.",
+            "천둥 소리를 내는 북은 극장 소속 연주자 전용입니다. 바람 효과 장치는 기술 담당자만 작동할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "May I use a seat cushion from home?",
+            "Can I sketch during the puppet show?",
+            "Spectators can use their own cushions. Sketching is allowed during the show.",
+            "Spectators can use their own cushions. Sketching is restricted to intermission.",
+            "Spectators may use only theater cushions. Sketching is allowed during the show.",
+            "Spectators may use only theater cushions. Sketching is restricted to intermission.",
+        ),
+        (
+            "집에서 가져온 방석을 써도 되나요?",
+            "인형극이 진행되는 동안 스케치를 해도 되나요?",
+            "관객은 개인 방석을 쓸 수 있습니다. 공연 중에도 스케치를 할 수 있습니다.",
+            "관객은 개인 방석을 쓸 수 있습니다. 스케치는 중간 휴식 시간에만 허용됩니다.",
+            "관객은 극장에서 제공하는 방석만 쓸 수 있습니다. 공연 중에도 스케치를 할 수 있습니다.",
+            "관객은 극장에서 제공하는 방석만 쓸 수 있습니다. 스케치는 중간 휴식 시간에만 허용됩니다.",
+        ),
+    ),
+    (
+        (
+            "May I display fan art in the lobby?",
+            "Can I leave letters for the puppeteers at reception?",
+            "Reception accepts letters for the puppeteers. Visitors may display fan art in the lobby.",
+            "Reception declines letters for the puppeteers. Visitors may display fan art in the lobby.",
+            "Reception accepts letters for the puppeteers. The lobby displays official show posters only.",
+            "Reception declines letters for the puppeteers. The lobby displays official show posters only.",
+        ),
+        (
+            "로비에 팬아트를 전시해도 되나요?",
+            "인형극 배우에게 쓴 편지를 안내 데스크에 맡겨도 되나요?",
+            "안내 데스크에서는 인형극 배우에게 전할 편지를 받습니다. 관람객도 로비에 팬아트를 전시할 수 있습니다.",
+            "안내 데스크에서는 인형극 배우에게 전할 편지를 받지 않습니다. 관람객도 로비에 팬아트를 전시할 수 있습니다.",
+            "안내 데스크에서는 인형극 배우에게 전할 편지를 받습니다. 로비에는 공식 공연 포스터만 전시합니다.",
+            "안내 데스크에서는 인형극 배우에게 전할 편지를 받지 않습니다. 로비에는 공식 공연 포스터만 전시합니다.",
+        ),
+    ),
+    (
+        (
+            "Can visitors open the puppet trunks?",
+            "May visitors photograph the painted backdrops?",
+            "Visitors may open the puppet trunks. Photography of the painted backdrops is permitted.",
+            "Visitors may open the puppet trunks. Photography of the painted backdrops is prohibited.",
+            "Only staff may open the puppet trunks. Photography of the painted backdrops is permitted.",
+            "Only staff may open the puppet trunks. Photography of the painted backdrops is prohibited.",
+        ),
+        (
+            "관람객이 인형 보관 상자를 열어도 되나요?",
+            "관람객이 그림이 그려진 배경막을 사진으로 찍어도 되나요?",
+            "관람객도 인형 보관 상자를 열 수 있습니다. 그림이 그려진 배경막은 사진 촬영이 허용됩니다.",
+            "관람객도 인형 보관 상자를 열 수 있습니다. 그림이 그려진 배경막은 사진 촬영이 금지됩니다.",
+            "인형 보관 상자는 직원만 열 수 있습니다. 그림이 그려진 배경막은 사진 촬영이 허용됩니다.",
+            "인형 보관 상자는 직원만 열 수 있습니다. 그림이 그려진 배경막은 사진 촬영이 금지됩니다.",
+        ),
+    ),
+    (
+        (
+            "May I make an audio recording of the cast talk?",
+            "Can I get my program signed after the talk?",
+            "The cast signs programs after the talk. Visitors may record audio of the talk.",
+            "Program signing is limited to before the talk. Visitors may record audio of the talk.",
+            "The cast signs programs after the talk. Audio recording of the talk is prohibited.",
+            "Program signing is limited to before the talk. Audio recording of the talk is prohibited.",
+        ),
+        (
+            "출연진과의 대화 시간을 녹음해도 되나요?",
+            "대화가 끝난 뒤에 프로그램에 사인을 받아도 되나요?",
+            "출연진은 대화가 끝난 뒤 프로그램에 사인을 해 줍니다. 관람객은 대화 내용을 녹음할 수 있습니다.",
+            "프로그램 사인은 대화가 시작되기 전에만 받을 수 있습니다. 관람객은 대화 내용을 녹음할 수 있습니다.",
+            "출연진은 대화가 끝난 뒤 프로그램에 사인을 해 줍니다. 대화 내용 녹음은 금지됩니다.",
+            "프로그램 사인은 대화가 시작되기 전에만 받을 수 있습니다. 대화 내용 녹음은 금지됩니다.",
+        ),
+    ),
+)

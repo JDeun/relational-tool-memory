@@ -1,0 +1,148 @@
+"""Bilingual tool reports with close timing boundaries and distinct attributes."""
+
+ROWS = (
+    (
+        (
+            "Does the film archive API list a scanning time of less than 2 h?",
+            "Is the film base made of acetate?",
+            "The film base is acetate and scanning takes 118 min.",
+            "The film base is polyester and scanning takes 118 min.",
+            "The film base is acetate and scanning takes 121 min.",
+            "The film base is polyester and scanning takes 121 min.",
+        ),
+        (
+            "필름 보관소 API에 기록된 스캔 시간이 2 h 미만인가요?",
+            "필름의 베이스 소재가 아세테이트인가요?",
+            "필름의 베이스 소재는 아세테이트이고 스캔 시간은 118 min입니다.",
+            "필름의 베이스 소재는 폴리에스터이고 스캔 시간은 118 min입니다.",
+            "필름의 베이스 소재는 아세테이트이고 스캔 시간은 121 min입니다.",
+            "필름의 베이스 소재는 폴리에스터이고 스캔 시간은 121 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the organ catalog API list a pipe length of more than 3 m?",
+            "Is the organ pipe made of tin?",
+            "The tin organ pipe is 314 cm long.",
+            "The zinc organ pipe is 314 cm long.",
+            "The tin organ pipe is 286 cm long.",
+            "The zinc organ pipe is 286 cm long.",
+        ),
+        (
+            "파이프 오르간 목록 API에 기록된 관의 길이가 3 m를 초과하나요?",
+            "오르간 관의 재질이 주석인가요?",
+            "주석으로 만든 오르간 관의 길이는 314 cm입니다.",
+            "아연으로 만든 오르간 관의 길이는 314 cm입니다.",
+            "주석으로 만든 오르간 관의 길이는 286 cm입니다.",
+            "아연으로 만든 오르간 관의 길이는 286 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP planetarium tool schedule a projection lasting more than 4 min?",
+            "Is the projection about pulsars?",
+            "The projection about pulsars lasts 241 s.",
+            "The projection about quasars lasts 241 s.",
+            "The projection about pulsars lasts 240 s.",
+            "The projection about quasars lasts 240 s.",
+        ),
+        (
+            "MCP 천체투영관 도구에 설정된 상영 시간이 4 min을 초과하나요?",
+            "상영 주제가 펄서인가요?",
+            "펄서를 다룬 영상의 상영 시간은 241 s입니다.",
+            "퀘이사를 다룬 영상의 상영 시간은 241 s입니다.",
+            "펄서를 다룬 영상의 상영 시간은 240 s입니다.",
+            "퀘이사를 다룬 영상의 상영 시간은 240 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP sampler tool list a clip duration of less than 2 s?",
+            "Is the sample from a harpsichord?",
+            "The harpsichord sample lasts 1998 ms.",
+            "The clavichord sample lasts 1998 ms.",
+            "The harpsichord sample lasts 2001 ms.",
+            "The clavichord sample lasts 2001 ms.",
+        ),
+        (
+            "MCP 샘플러 도구에 표시된 음원 길이가 2 s 미만인가요?",
+            "하프시코드 음원인가요?",
+            "하프시코드 음원의 길이는 1998 ms입니다.",
+            "클라비코드 음원의 길이는 1998 ms입니다.",
+            "하프시코드 음원의 길이는 2001 ms입니다.",
+            "클라비코드 음원의 길이는 2001 ms입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the wallpaper library specify a pattern repeat of less than 2 m?",
+            "Is the motif a chevron?",
+            "The chevron motif repeats every 186 cm.",
+            "The paisley motif repeats every 186 cm.",
+            "The chevron motif repeats every 214 cm.",
+            "The paisley motif repeats every 214 cm.",
+        ),
+        (
+            "벽지 디자인 라이브러리가 지정한 무늬 반복 간격이 2 m 미만인가요?",
+            "벽지가 셰브론 무늬인가요?",
+            "셰브론 무늬의 반복 간격은 186 cm입니다.",
+            "페이즐리 무늬의 반복 간격은 186 cm입니다.",
+            "셰브론 무늬의 반복 간격은 214 cm입니다.",
+            "페이즐리 무늬의 반복 간격은 214 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the slicer library estimate a print time of more than 3 h?",
+            "Is the filament made of polyamide?",
+            "The print uses polyamide filament and takes 194 min.",
+            "The print uses polycarbonate filament and takes 194 min.",
+            "The print uses polyamide filament and takes 166 min.",
+            "The print uses polycarbonate filament and takes 166 min.",
+        ),
+        (
+            "슬라이서 라이브러리가 추정한 출력 시간이 3 h를 초과하나요?",
+            "필라멘트의 재질이 폴리아미드인가요?",
+            "폴리아미드 필라멘트를 사용한 출력 시간은 194 min입니다.",
+            "폴리카보네이트 필라멘트를 사용한 출력 시간은 194 min입니다.",
+            "폴리아미드 필라멘트를 사용한 출력 시간은 166 min입니다.",
+            "폴리카보네이트 필라멘트를 사용한 출력 시간은 166 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the podcast framework schedule an interview of less than 5 min?",
+            "Is the guest a cartographer?",
+            "The interview with a cartographer lasts 284 s.",
+            "The interview with a taxidermist lasts 284 s.",
+            "The interview with a cartographer lasts 316 s.",
+            "The interview with a taxidermist lasts 316 s.",
+        ),
+        (
+            "팟캐스트 프레임워크에 설정된 인터뷰 시간이 5 min 미만인가요?",
+            "초대 손님이 지도 제작자인가요?",
+            "지도 제작자와의 인터뷰 시간은 284 s입니다.",
+            "박제사와의 인터뷰 시간은 284 s입니다.",
+            "지도 제작자와의 인터뷰 시간은 316 s입니다.",
+            "박제사와의 인터뷰 시간은 316 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the exhibit framework display the fossil image for more than 5 s?",
+            "Is the fossil a trilobite?",
+            "The trilobite fossil image is displayed for 5001 ms.",
+            "The ammonite fossil image is displayed for 5001 ms.",
+            "The trilobite fossil image is displayed for 5000 ms.",
+            "The ammonite fossil image is displayed for 5000 ms.",
+        ),
+        (
+            "전시 프레임워크의 화석 이미지 표시 시간이 5 s를 초과하나요?",
+            "삼엽충 화석인가요?",
+            "삼엽충 화석 이미지를 5001 ms 동안 표시합니다.",
+            "암모나이트 화석 이미지를 5001 ms 동안 표시합니다.",
+            "삼엽충 화석 이미지를 5000 ms 동안 표시합니다.",
+            "암모나이트 화석 이미지를 5000 ms 동안 표시합니다.",
+        ),
+    ),
+)

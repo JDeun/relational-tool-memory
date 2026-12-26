@@ -1,0 +1,40 @@
+{
+  "adaptiveSelected": false,
+  "cases": 2048,
+  "gains": {
+    "clean-all": -3.414214914701508e-05,
+    "clean-stable": 1.6639076133584396e-07,
+    "clean-variable": -6.845068905528273e-05,
+    "flipped-all": -0.00028865482477527515,
+    "flipped-stable": -0.0006888375310464268,
+    "flipped-variable": 0.00011152788149595971
+  },
+  "loss": {
+    "clean-all": {
+      "adaptive": 0.16582278330601927,
+      "fixed": 0.16578864115687225
+    },
+    "clean-stable": {
+      "adaptive": 0.15653682965602733,
+      "fixed": 0.15653699604678867
+    },
+    "clean-variable": {
+      "adaptive": 0.1751087369560112,
+      "fixed": 0.17504028626695592
+    },
+    "flipped-all": {
+      "adaptive": 0.16990088709658124,
+      "fixed": 0.16961223227180597
+    },
+    "flipped-stable": {
+      "adaptive": 0.1599690844422744,
+      "fixed": 0.15928024691122797
+    },
+    "flipped-variable": {
+      "adaptive": 0.179832689750888,
+      "fixed": 0.17994421763238397
+    }
+  },
+  "run": 740,
+  "seal": "b140e5607040e95b03939122ff4f5396e8768740de24b1b8c28aca4e3dbe8b6d"
+}

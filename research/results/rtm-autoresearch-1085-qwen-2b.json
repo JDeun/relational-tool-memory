@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "currentOnly": 0.0,
+    "currentOnlyForecast": 3.3306690738754696e-16,
+    "first": 0.0,
+    "firstResidual": 0.0,
+    "remove": 0.0,
+    "removed": 0.0,
+    "removedForecast": 3.3306690738754696e-16,
+    "replay": 0.0,
+    "restore": 0.0,
+    "restoredForecast": 0.0,
+    "retracted": 0.0,
+    "retractedForecast": 3.3306690738754696e-16,
+    "same": 0.0,
+    "unchanged_frozen": 0.0,
+    "unchanged_learned": 0.0,
+    "unchanged_residual": 0.0,
+    "withdraw": 0.0
+  },
+  "ids": "e5f9f06b802930f971a62688c42cd77f38347a79162496088539bc6ffa85db66",
+  "ordinary": true,
+  "parentValid": true,
+  "peakBytes": 5625164800,
+  "predictions": "5c237c8642b69e74f0bf59661b9da49348fcbd3ba4c8c5f146bb2005177ae456",
+  "raw": "40051c35448c7ebefe3aecd0d1760839da927995a0ecbf23b41e3e42c99cf9bc",
+  "readSeconds": 379.38054027128965,
+  "trainSeconds": 0,
+  "trained": "bae9b319c45b60b9164e4284e31e72e9761d2d9329d7de8b56e63b93aa9e7e19",
+  "valid": true
+}

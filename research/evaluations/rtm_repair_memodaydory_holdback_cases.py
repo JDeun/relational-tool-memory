@@ -1,0 +1,148 @@
+"""Fictional bilingual tool descriptions with two questions per situation."""
+
+ROWS = (
+    (
+        (
+            "Does the cinema API list this screening as 3D?",
+            "Does the movie run for more than two hours?",
+            "The movie runs for 135 minutes and is shown in 3D.",
+            "The movie runs for 95 minutes and is shown in 3D.",
+            "The movie runs for 135 minutes and is shown in 2D.",
+            "The movie runs for 95 minutes and is shown in 2D.",
+        ),
+        (
+            "영화관 API에 이번 상영 회차가 3D로 표시되나요?",
+            "영화 상영 시간이 두 시간을 넘나요?",
+            "상영 시간은 135분이고 상영 형식은 3D입니다.",
+            "상영 시간은 95분이고 상영 형식은 3D입니다.",
+            "상영 시간은 135분이고 상영 형식은 2D입니다.",
+            "상영 시간은 95분이고 상영 형식은 2D입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the museum API list Monday as the weekly closing day?",
+            "Is admission free for children?",
+            "The museum closes on Mondays and admits children free.",
+            "The museum closes on Mondays and charges children an admission fee.",
+            "The museum closes on Tuesdays and admits children free.",
+            "The museum closes on Tuesdays and charges children an admission fee.",
+        ),
+        (
+            "박물관 API에 정기 휴관일이 월요일로 나와 있나요?",
+            "어린이는 무료로 입장할 수 있나요?",
+            "정기 휴관일은 월요일이며 어린이 입장은 무료입니다.",
+            "정기 휴관일은 월요일이며 어린이 입장은 유료입니다.",
+            "정기 휴관일은 화요일이며 어린이 입장은 무료입니다.",
+            "정기 휴관일은 화요일이며 어린이 입장은 유료입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the MCP reminder tool set to send alerts by email?",
+            "Is the alert sent 30 minutes before the event?",
+            "The tool sends an email 30 minutes before the event.",
+            "The tool sends an email 10 minutes before the event.",
+            "The tool sends a text message 30 minutes before the event.",
+            "The tool sends a text message 10 minutes before the event.",
+        ),
+        (
+            "MCP 일정 알림 도구가 이메일로 알림을 보내도록 설정돼 있나요?",
+            "일정 시작 30분 전에 알림을 보내나요?",
+            "일정 시작 30분 전에 이메일로 알림을 보냅니다.",
+            "일정 시작 10분 전에 이메일로 알림을 보냅니다.",
+            "일정 시작 30분 전에 문자 메시지로 알림을 보냅니다.",
+            "일정 시작 10분 전에 문자 메시지로 알림을 보냅니다.",
+        ),
+    ),
+    (
+        (
+            "Is the MCP contact search tool set to search phone numbers?",
+            "Does the search require an exact match?",
+            "The search requires an exact match on the phone number.",
+            "The search accepts partial matches on the phone number.",
+            "The search requires an exact match on the email address.",
+            "The search accepts partial matches on the email address.",
+        ),
+        (
+            "MCP 연락처 검색 도구의 검색 항목이 전화번호인가요?",
+            "검색어가 전체 값과 일치해야 하나요?",
+            "전화번호가 검색어와 완전히 일치해야 검색됩니다.",
+            "전화번호가 검색어와 일부만 일치해도 검색됩니다.",
+            "이메일 주소가 검색어와 완전히 일치해야 검색됩니다.",
+            "이메일 주소가 검색어와 일부만 일치해도 검색됩니다.",
+        ),
+    ),
+    (
+        (
+            "Does the PDF library put page numbers in the footer?",
+            "Is the page size A5?",
+            "Each A5 page has its number in the footer.",
+            "Each A3 page has its number in the footer.",
+            "Each A5 page has its number in the header.",
+            "Each A3 page has its number in the header.",
+        ),
+        (
+            "PDF 라이브러리가 쪽 번호를 바닥글에 넣나요?",
+            "페이지 크기가 A5인가요?",
+            "A5 크기의 각 페이지에 쪽 번호를 바닥글로 넣습니다.",
+            "A3 크기의 각 페이지에 쪽 번호를 바닥글로 넣습니다.",
+            "A5 크기의 각 페이지에 쪽 번호를 머리글로 넣습니다.",
+            "A3 크기의 각 페이지에 쪽 번호를 머리글로 넣습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the sorting library put empty cells first?",
+            "Are numbers sorted in ascending order?",
+            "Empty cells come first and numbers run from low to high.",
+            "Empty cells come first and numbers run from high to low.",
+            "Empty cells come last and numbers run from low to high.",
+            "Empty cells come last and numbers run from high to low.",
+        ),
+        (
+            "정렬 라이브러리가 빈 셀을 맨 앞에 놓나요?",
+            "숫자를 오름차순으로 정렬하나요?",
+            "빈 셀을 맨 앞에 놓고 숫자는 작은 값부터 정렬합니다.",
+            "빈 셀을 맨 앞에 놓고 숫자는 큰 값부터 정렬합니다.",
+            "빈 셀을 맨 뒤에 놓고 숫자는 작은 값부터 정렬합니다.",
+            "빈 셀을 맨 뒤에 놓고 숫자는 큰 값부터 정렬합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the test framework save screenshots on failure?",
+            "Are the reports in XML format?",
+            "The framework saves screenshots on failure and writes XML reports.",
+            "The framework saves screenshots on failure and writes HTML reports.",
+            "The framework skips screenshots on failure and writes XML reports.",
+            "The framework skips screenshots on failure and writes HTML reports.",
+        ),
+        (
+            "테스트 프레임워크가 테스트 실패 시 화면을 캡처하나요?",
+            "보고서 형식이 XML인가요?",
+            "실패 시 화면을 캡처하고 보고서는 XML로 작성합니다.",
+            "실패 시 화면을 캡처하고 보고서는 HTML로 작성합니다.",
+            "실패 시 화면 캡처를 건너뛰고 보고서는 XML로 작성합니다.",
+            "실패 시 화면 캡처를 건너뛰고 보고서는 HTML로 작성합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the mobile framework use a slide transition?",
+            "Does the transition take less than half a second?",
+            "The next screen slides into view over 300 milliseconds.",
+            "The next screen slides into view over 800 milliseconds.",
+            "The next screen fades into view over 300 milliseconds.",
+            "The next screen fades into view over 800 milliseconds.",
+        ),
+        (
+            "모바일 프레임워크가 화면 전환에 슬라이드 효과를 쓰나요?",
+            "화면 전환 시간이 0.5초보다 짧나요?",
+            "다음 화면이 300밀리초 동안 슬라이드 효과로 나타납니다.",
+            "다음 화면이 800밀리초 동안 슬라이드 효과로 나타납니다.",
+            "다음 화면이 300밀리초 동안 페이드인 효과로 나타납니다.",
+            "다음 화면이 800밀리초 동안 페이드인 효과로 나타납니다.",
+        ),
+    ),
+)

@@ -1,0 +1,50 @@
+{
+  "chosen": {
+    "ordered": {
+      "newTypes": 0,
+      "rowsWithTrainingKey": 768,
+      "sameCounts": true,
+      "trainingTypes": 96,
+      "validationTypes": 96
+    },
+    "permutationInvariant": {
+      "newTypes": 0,
+      "rowsWithTrainingKey": 768,
+      "sameCounts": true,
+      "trainingTypes": 16,
+      "validationTypes": 16
+    }
+  },
+  "irrelevant": {
+    "ordered": {
+      "newTypes": 0,
+      "rowsWithTrainingKey": 768,
+      "sameCounts": true,
+      "trainingTypes": 24,
+      "validationTypes": 24
+    },
+    "permutationInvariant": {
+      "newTypes": 0,
+      "rowsWithTrainingKey": 768,
+      "sameCounts": true,
+      "trainingTypes": 4,
+      "validationTypes": 4
+    }
+  },
+  "orthogonal": {
+    "ordered": {
+      "newTypes": 0,
+      "rowsWithTrainingKey": 768,
+      "sameCounts": true,
+      "trainingTypes": 48,
+      "validationTypes": 48
+    },
+    "permutationInvariant": {
+      "newTypes": 0,
+      "rowsWithTrainingKey": 768,
+      "sameCounts": true,
+      "trainingTypes": 8,
+      "validationTypes": 8
+    }
+  }
+}

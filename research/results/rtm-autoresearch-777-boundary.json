@@ -1,0 +1,40 @@
+{
+  "747": {
+    "breakEven": {
+      "atMostHalf": 10000,
+      "nonIncreasing": 0,
+      "point": 0.08645260266433685,
+      "unreachable": 0,
+      "upper95": 0.1444167750321596
+    },
+    "pass": true,
+    "useful": {
+      "atMostHalf": 10000,
+      "nonIncreasing": 0,
+      "point": 0.21554250163626268,
+      "unreachable": 0,
+      "upper95": 0.3241087811486549
+    }
+  },
+  "756": {
+    "breakEven": {
+      "atMostHalf": 10000,
+      "nonIncreasing": 0,
+      "point": 0.12805919051701242,
+      "unreachable": 0,
+      "upper95": 0.1808090869975877
+    },
+    "pass": false,
+    "useful": {
+      "atMostHalf": 9268,
+      "nonIncreasing": 0,
+      "point": 0.33840527130947823,
+      "unreachable": 15,
+      "upper95": 0.5339968822824067
+    }
+  },
+  "advance": false,
+  "draws": 10000,
+  "newTargets": 0,
+  "run": 777
+}
