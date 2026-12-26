@@ -47,3 +47,12 @@ class TestHeads(unittest.TestCase):
     def test_bad(self):
         with self.assertRaises(ValueError):
             r.correct(self.ctx[1], None, self.ids, 8, self.t)
+
+    def test_replay_json(self):
+        import json
+
+        freq = torch.zeros(256, dtype=torch.long)
+        freq[1] = 2
+        hits = freq * 7
+        data = json.loads(json.dumps(r.m.summarize(freq, hits, (1, 4, 8))))
+        self.assertEqual(r.m.summarize(freq, hits, data["masks"]), data)

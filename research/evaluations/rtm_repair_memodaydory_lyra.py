@@ -103,7 +103,7 @@ def train(model):
     seed, n = model["seed"], model["n"]
     data = model["methods"]["learned"]
     freq, hits = m.counts(seed, n)
-    replay = m.summarize(freq, hits, tuple(data["masks"]))
+    replay = m.summarize(freq, hits, data["masks"])
     if any(v != data[k] for k, v in replay.items()):
         raise ArithmeticError("training sample changed")
     x = signs(torch.arange(8))
