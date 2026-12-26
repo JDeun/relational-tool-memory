@@ -23,14 +23,14 @@ STUDY = (
 
 
 def evaluation(env, seed):
-    gen = torch.Generator().manual_seed(seed * 100 + 41)
+    gen = torch.Generator().manual_seed(seed * 100 + 61)
     sigma = torch.randint(3, (256,), generator=gen)
     grid = y.GRID[3 * env + sigma]
     log = y.log(grid, 8, gen)
     return log, grid, sigma
 
 
-def snapshot(net, log, fit, kind):
+def snapshot(net, log, fit, kind, padded=False):
     freq = b.k.counts(log)
     z, sign, base = b.canonical(freq, fit["base"], True)
     model = fit["models"]["matrix"]
@@ -40,7 +40,13 @@ def snapshot(net, log, fit, kind):
     pred = base.clone()
     facts = {"active": active[:, None], "base": base * sign, "sign": sign}
     if len(take):
-        _, mem, cal, _ = b.inputs(net, z[take])
+        batch = z[take]
+        if padded:
+            # A fixed nonempty histogram is needed for normalized features.
+            batch = torch.zeros_like(z)
+            batch[:, 0] = 8
+            batch[take] = z[take]
+        _, mem, cal, _ = b.inputs(net, batch)
         out = b.az.read(net, mem, cal, theta, "matrix")
         factors = b.az.s.factors(torch.cat((mem.x, cal), 1), theta, "matrix")
         delta = b.az.s.materialize(factors)
@@ -55,9 +61,10 @@ def snapshot(net, log, fit, kind):
             "second": out.second,
         }.items():
             storage = x.new_zeros(len(log), x[0].numel())
-            storage[take] = x.flatten(1)
+            storage[take] = x.flatten(1)[take] if padded else x.flatten(1)
             facts[key] = storage
-        pred[take] += b.az.decode(out, theta).flatten(1) / 4
+        residual = b.az.decode(out, theta).flatten(1) / 4
+        pred[take] += residual[take] if padded else residual
     facts["result"] = pred * sign
     return facts
 
@@ -77,6 +84,12 @@ def audit(net, log, fit, kind, cases, primary):
         levels.append(exchange(levels[-1], pick))
     g.require(log.equal(levels[2]) and levels[1].equal(levels[3]), "log edits")
     states = [snapshot(net, h, fit, kind) for h in levels]
+    fixed = [snapshot(net, h, fit, kind, True) for h in levels]
+    for x, padded in zip(states, fixed, strict=True):
+        g.require(
+            n.same(c.policy(x["result"], kind), c.policy(padded["result"], kind)),
+            "pad policy",
+        )
     before, after = [row["active"].flatten() for row in states[:2]]
     both = valid & before & after
     same_rows = valid[cases.index]
@@ -89,14 +102,26 @@ def audit(net, log, fit, kind, cases, primary):
     }
     for key in sorted(set().union(*(row.keys() for row in states))):
         default = next(row[key] for row in states if key in row)
-        changed = changes(
-            [row.get(key, torch.zeros_like(default)) for row in states], valid
-        )
-        result[key] = (
-            int((changed & both).sum())
-            if key in ("write", "state", "first", "direction", "second")
-            else int(changed.sum())
-        )
+        for prefix, items in (("packed", states), ("fixed", fixed)):
+            old, new, undo, redo = [
+                row.get(key, torch.zeros_like(default)) for row in items
+            ]
+            g.require(old.equal(undo) and new.equal(redo), "state restore")
+            changed = (old != new).flatten(1).any(1)
+            outside = changed & ~valid
+            result[prefix + "_outside_" + key] = int(outside.sum())
+            result[prefix + "_max_" + key] = (
+                float((old[outside].double() - new[outside].double()).abs().max())
+                if outside.any()
+                else 0.0
+            )
+            if prefix == "packed":
+                include = (
+                    both
+                    if key in ("write", "state", "first", "direction", "second")
+                    else valid
+                )
+                result[key] = int((changed & include).sum())
     for method in ("base", "result"):
         traces = [c.trace(c.policy(row[method], kind), cases) for row in states]
         if method == "result":
@@ -125,7 +150,7 @@ def report(raw):
     freq = b.k.counts(log)
     decisions = {kind: n.decide(net, freq, fit, kind, env)[0] for kind in c.KINDS}
     # No probe or target generated before every candidate plan is fixed.
-    cases = c.targets(grid, seed)
+    cases = c.targets(grid, seed + 10000)
     strata = 2 * sigma[cases.index] + cases.cell
     scores = {}
     edits = {}

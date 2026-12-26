@@ -39,3 +39,26 @@ class EastingTest(unittest.TestCase):
         result = e.snapshot(None, log, fit, "F")
         self.assertNotIn("state", result)
         self.assertTrue(result["base"].equal(result["result"]))
+
+    def test_padding(self):
+        log = torch.tensor([[[[0, 1], [1, 1]], [[0, 0], [0, 0]]] * 4])
+        net = e.g.network(33)
+        freq = e.b.k.counts(log)
+        base = freq.new_zeros(7, 4)
+        x = e.b.prior_features(freq, freq.new_zeros(1, 4), "F")
+        theta = torch.arange(1, 117, dtype=torch.double).sin()
+        w = freq.new_zeros(x.size(1) + 1)
+        w[-1] = 1
+        fit = {
+            "base": {"six": base},
+            "models": {"matrix": {"theta": theta, "gates": {"F": {"before": w}}}},
+        }
+        reference = e.snapshot(net, log, fit, "F")
+        for size in (1, 2, 8, 17, 24, 48, 128, 149, 151):
+            packed = e.snapshot(net, log.repeat(size, 1, 1, 1), fit, "F")
+            fixed = e.snapshot(net, log.repeat(size, 1, 1, 1), fit, "F", True)
+            for key, v in reference.items():
+                self.assertTrue(packed[key].equal(fixed[key]))
+                torch.testing.assert_close(
+                    v.expand_as(packed[key]), packed[key], rtol=0, atol=1e-12
+                )
