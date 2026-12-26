@@ -1,0 +1,702 @@
+{
+  "aggregate": {
+    "concat": {
+      "flip": 1892,
+      "flipBoth": 1889,
+      "hits": 7811,
+      "hold": 1855,
+      "holdBoth": 1842,
+      "pairs": 3731,
+      "quartets": 790
+    },
+    "internal": {
+      "flip": 1768,
+      "flipBoth": 1759,
+      "hits": 7536,
+      "hold": 1746,
+      "holdBoth": 1718,
+      "pairs": 3477,
+      "quartets": 659
+    },
+    "mean": {
+      "flip": 0,
+      "flipBoth": 0,
+      "hits": 4950,
+      "hold": 2048,
+      "holdBoth": 1451,
+      "pairs": 1451,
+      "quartets": 0
+    },
+    "opposite": {
+      "flip": 1768,
+      "flipBoth": 9,
+      "hits": 4036,
+      "hold": 1746,
+      "holdBoth": 1718,
+      "pairs": 1727,
+      "quartets": 0
+    },
+    "selected": {
+      "flip": 1809,
+      "flipBoth": 1807,
+      "hits": 7695,
+      "hold": 1840,
+      "holdBoth": 1817,
+      "pairs": 3624,
+      "quartets": 744
+    },
+    "trained": {
+      "flip": 1801,
+      "flipBoth": 1798,
+      "hits": 7669,
+      "hold": 1832,
+      "holdBoth": 1805,
+      "pairs": 3603,
+      "quartets": 740
+    },
+    "triangle": {
+      "flip": 1768,
+      "flipBoth": 1759,
+      "hits": 7536,
+      "hold": 1746,
+      "holdBoth": 1718,
+      "pairs": 3477,
+      "quartets": 659
+    }
+  },
+  "beatsMeanSeeds": 8,
+  "bySeed": {
+    "996301": {
+      "metrics": {
+        "concat": {
+          "flip": 253,
+          "flipBoth": 253,
+          "hits": 1011,
+          "hold": 246,
+          "holdBoth": 246,
+          "leaveMin": -45,
+          "pairs": 499,
+          "quartets": 117
+        },
+        "internal": {
+          "flip": 231,
+          "flipBoth": 229,
+          "hits": 966,
+          "hold": 227,
+          "holdBoth": 227,
+          "leaveMin": 0,
+          "pairs": 456,
+          "quartets": 94
+        },
+        "mean": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 630,
+          "hold": 256,
+          "holdBoth": 187,
+          "leaveMin": 320,
+          "pairs": 187,
+          "quartets": 0
+        },
+        "opposite": {
+          "flip": 231,
+          "flipBoth": 2,
+          "hits": 512,
+          "hold": 227,
+          "holdBoth": 227,
+          "leaveMin": 438,
+          "pairs": 229,
+          "quartets": 0
+        },
+        "selected": {
+          "flip": 242,
+          "flipBoth": 242,
+          "hits": 998,
+          "hold": 246,
+          "holdBoth": 245,
+          "leaveMin": -38,
+          "pairs": 487,
+          "quartets": 111
+        },
+        "trained": {
+          "flip": 243,
+          "flipBoth": 243,
+          "hits": 1000,
+          "hold": 247,
+          "holdBoth": 246,
+          "leaveMin": -39,
+          "pairs": 489,
+          "quartets": 112
+        },
+        "triangle": {
+          "flip": 231,
+          "flipBoth": 229,
+          "hits": 966,
+          "hold": 227,
+          "holdBoth": 227,
+          "leaveMin": 0,
+          "pairs": 456,
+          "quartets": 94
+        }
+      },
+      "modification": {
+        "predictionsMoved": 7,
+        "writesMoved": 16
+      }
+    },
+    "996302": {
+      "metrics": {
+        "concat": {
+          "flip": 245,
+          "flipBoth": 245,
+          "hits": 997,
+          "hold": 240,
+          "holdBoth": 240,
+          "leaveMin": -39,
+          "pairs": 485,
+          "quartets": 109
+        },
+        "internal": {
+          "flip": 223,
+          "flipBoth": 222,
+          "hits": 960,
+          "hold": 231,
+          "holdBoth": 229,
+          "leaveMin": 0,
+          "pairs": 451,
+          "quartets": 90
+        },
+        "mean": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 640,
+          "hold": 256,
+          "holdBoth": 192,
+          "leaveMin": 304,
+          "pairs": 192,
+          "quartets": 0
+        },
+        "opposite": {
+          "flip": 223,
+          "flipBoth": 1,
+          "hits": 518,
+          "hold": 231,
+          "holdBoth": 229,
+          "leaveMin": 426,
+          "pairs": 230,
+          "quartets": 0
+        },
+        "selected": {
+          "flip": 239,
+          "flipBoth": 239,
+          "hits": 994,
+          "hold": 243,
+          "holdBoth": 243,
+          "leaveMin": -36,
+          "pairs": 482,
+          "quartets": 107
+        },
+        "trained": {
+          "flip": 237,
+          "flipBoth": 237,
+          "hits": 991,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": -33,
+          "pairs": 479,
+          "quartets": 106
+        },
+        "triangle": {
+          "flip": 223,
+          "flipBoth": 222,
+          "hits": 960,
+          "hold": 231,
+          "holdBoth": 229,
+          "leaveMin": 0,
+          "pairs": 451,
+          "quartets": 90
+        }
+      },
+      "modification": {
+        "predictionsMoved": 8,
+        "writesMoved": 16
+      }
+    },
+    "996303": {
+      "metrics": {
+        "concat": {
+          "flip": 244,
+          "flipBoth": 244,
+          "hits": 988,
+          "hold": 232,
+          "holdBoth": 232,
+          "leaveMin": -19,
+          "pairs": 476,
+          "quartets": 102
+        },
+        "internal": {
+          "flip": 235,
+          "flipBoth": 235,
+          "hits": 970,
+          "hold": 223,
+          "holdBoth": 223,
+          "leaveMin": 0,
+          "pairs": 458,
+          "quartets": 95
+        },
+        "mean": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 636,
+          "hold": 256,
+          "holdBoth": 190,
+          "leaveMin": 318,
+          "pairs": 190,
+          "quartets": 0
+        },
+        "opposite": {
+          "flip": 235,
+          "flipBoth": 0,
+          "hits": 500,
+          "hold": 223,
+          "holdBoth": 223,
+          "leaveMin": 454,
+          "pairs": 223,
+          "quartets": 0
+        },
+        "selected": {
+          "flip": 234,
+          "flipBoth": 234,
+          "hits": 980,
+          "hold": 234,
+          "holdBoth": 234,
+          "leaveMin": -13,
+          "pairs": 468,
+          "quartets": 100
+        },
+        "trained": {
+          "flip": 234,
+          "flipBoth": 234,
+          "hits": 981,
+          "hold": 235,
+          "holdBoth": 235,
+          "leaveMin": -12,
+          "pairs": 469,
+          "quartets": 101
+        },
+        "triangle": {
+          "flip": 235,
+          "flipBoth": 235,
+          "hits": 970,
+          "hold": 223,
+          "holdBoth": 223,
+          "leaveMin": 0,
+          "pairs": 458,
+          "quartets": 95
+        }
+      },
+      "modification": {
+        "predictionsMoved": 9,
+        "writesMoved": 16
+      }
+    },
+    "996304": {
+      "metrics": {
+        "concat": {
+          "flip": 241,
+          "flipBoth": 241,
+          "hits": 995,
+          "hold": 242,
+          "holdBoth": 242,
+          "leaveMin": -60,
+          "pairs": 483,
+          "quartets": 110
+        },
+        "internal": {
+          "flip": 215,
+          "flipBoth": 214,
+          "hits": 937,
+          "hold": 214,
+          "holdBoth": 213,
+          "leaveMin": 0,
+          "pairs": 427,
+          "quartets": 81
+        },
+        "mean": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 628,
+          "hold": 256,
+          "holdBoth": 186,
+          "leaveMin": 293,
+          "pairs": 186,
+          "quartets": 0
+        },
+        "opposite": {
+          "flip": 215,
+          "flipBoth": 1,
+          "hits": 511,
+          "hold": 214,
+          "holdBoth": 213,
+          "leaveMin": 410,
+          "pairs": 214,
+          "quartets": 0
+        },
+        "selected": {
+          "flip": 225,
+          "flipBoth": 225,
+          "hits": 974,
+          "hold": 237,
+          "holdBoth": 237,
+          "leaveMin": -41,
+          "pairs": 462,
+          "quartets": 97
+        },
+        "trained": {
+          "flip": 220,
+          "flipBoth": 220,
+          "hits": 958,
+          "hold": 234,
+          "holdBoth": 230,
+          "leaveMin": -23,
+          "pairs": 450,
+          "quartets": 95
+        },
+        "triangle": {
+          "flip": 215,
+          "flipBoth": 214,
+          "hits": 937,
+          "hold": 214,
+          "holdBoth": 213,
+          "leaveMin": 0,
+          "pairs": 427,
+          "quartets": 81
+        }
+      },
+      "modification": {
+        "predictionsMoved": 8,
+        "writesMoved": 16
+      }
+    },
+    "996305": {
+      "metrics": {
+        "concat": {
+          "flip": 244,
+          "flipBoth": 244,
+          "hits": 993,
+          "hold": 237,
+          "holdBoth": 237,
+          "leaveMin": -47,
+          "pairs": 481,
+          "quartets": 106
+        },
+        "internal": {
+          "flip": 216,
+          "flipBoth": 216,
+          "hits": 947,
+          "hold": 219,
+          "holdBoth": 219,
+          "leaveMin": 0,
+          "pairs": 435,
+          "quartets": 81
+        },
+        "mean": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 578,
+          "hold": 256,
+          "holdBoth": 161,
+          "leaveMin": 353,
+          "pairs": 161,
+          "quartets": 0
+        },
+        "opposite": {
+          "flip": 216,
+          "flipBoth": 0,
+          "hits": 515,
+          "hold": 219,
+          "holdBoth": 219,
+          "leaveMin": 416,
+          "pairs": 219,
+          "quartets": 0
+        },
+        "selected": {
+          "flip": 239,
+          "flipBoth": 239,
+          "hits": 989,
+          "hold": 242,
+          "holdBoth": 240,
+          "leaveMin": -48,
+          "pairs": 479,
+          "quartets": 108
+        },
+        "trained": {
+          "flip": 232,
+          "flipBoth": 232,
+          "hits": 977,
+          "hold": 237,
+          "holdBoth": 235,
+          "leaveMin": -36,
+          "pairs": 467,
+          "quartets": 102
+        },
+        "triangle": {
+          "flip": 216,
+          "flipBoth": 216,
+          "hits": 947,
+          "hold": 219,
+          "holdBoth": 219,
+          "leaveMin": 0,
+          "pairs": 435,
+          "quartets": 81
+        }
+      },
+      "modification": {
+        "predictionsMoved": 7,
+        "writesMoved": 16
+      }
+    },
+    "996306": {
+      "metrics": {
+        "concat": {
+          "flip": 233,
+          "flipBoth": 233,
+          "hits": 977,
+          "hold": 234,
+          "holdBoth": 233,
+          "leaveMin": -7,
+          "pairs": 466,
+          "quartets": 100
+        },
+        "internal": {
+          "flip": 232,
+          "flipBoth": 232,
+          "hits": 972,
+          "hold": 232,
+          "holdBoth": 230,
+          "leaveMin": 0,
+          "pairs": 462,
+          "quartets": 97
+        },
+        "mean": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 604,
+          "hold": 256,
+          "holdBoth": 174,
+          "leaveMin": 352,
+          "pairs": 174,
+          "quartets": 0
+        },
+        "opposite": {
+          "flip": 232,
+          "flipBoth": 0,
+          "hits": 508,
+          "hold": 232,
+          "holdBoth": 230,
+          "leaveMin": 448,
+          "pairs": 230,
+          "quartets": 0
+        },
+        "selected": {
+          "flip": 221,
+          "flipBoth": 221,
+          "hits": 958,
+          "hold": 229,
+          "holdBoth": 227,
+          "leaveMin": 10,
+          "pairs": 448,
+          "quartets": 92
+        },
+        "trained": {
+          "flip": 218,
+          "flipBoth": 218,
+          "hits": 954,
+          "hold": 228,
+          "holdBoth": 226,
+          "leaveMin": 12,
+          "pairs": 444,
+          "quartets": 90
+        },
+        "triangle": {
+          "flip": 232,
+          "flipBoth": 232,
+          "hits": 972,
+          "hold": 232,
+          "holdBoth": 230,
+          "leaveMin": 0,
+          "pairs": 462,
+          "quartets": 97
+        }
+      },
+      "modification": {
+        "predictionsMoved": 8,
+        "writesMoved": 16
+      }
+    },
+    "996307": {
+      "metrics": {
+        "concat": {
+          "flip": 250,
+          "flipBoth": 250,
+          "hits": 1009,
+          "hold": 247,
+          "holdBoth": 247,
+          "leaveMin": -26,
+          "pairs": 497,
+          "quartets": 118
+        },
+        "internal": {
+          "flip": 238,
+          "flipBoth": 238,
+          "hits": 985,
+          "hold": 237,
+          "holdBoth": 236,
+          "leaveMin": 0,
+          "pairs": 474,
+          "quartets": 104
+        },
+        "mean": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 608,
+          "hold": 256,
+          "holdBoth": 176,
+          "leaveMin": 361,
+          "pairs": 176,
+          "quartets": 0
+        },
+        "opposite": {
+          "flip": 238,
+          "flipBoth": 0,
+          "hits": 509,
+          "hold": 237,
+          "holdBoth": 236,
+          "leaveMin": 460,
+          "pairs": 236,
+          "quartets": 0
+        },
+        "selected": {
+          "flip": 237,
+          "flipBoth": 237,
+          "hits": 989,
+          "hold": 242,
+          "holdBoth": 241,
+          "leaveMin": -9,
+          "pairs": 478,
+          "quartets": 110
+        },
+        "trained": {
+          "flip": 241,
+          "flipBoth": 241,
+          "hits": 994,
+          "hold": 243,
+          "holdBoth": 242,
+          "leaveMin": -14,
+          "pairs": 483,
+          "quartets": 112
+        },
+        "triangle": {
+          "flip": 238,
+          "flipBoth": 238,
+          "hits": 985,
+          "hold": 237,
+          "holdBoth": 236,
+          "leaveMin": 0,
+          "pairs": 474,
+          "quartets": 104
+        }
+      },
+      "modification": {
+        "predictionsMoved": 8,
+        "writesMoved": 16
+      }
+    },
+    "996308": {
+      "metrics": {
+        "concat": {
+          "flip": 182,
+          "flipBoth": 179,
+          "hits": 841,
+          "hold": 177,
+          "holdBoth": 165,
+          "leaveMin": -50,
+          "pairs": 344,
+          "quartets": 28
+        },
+        "internal": {
+          "flip": 178,
+          "flipBoth": 173,
+          "hits": 799,
+          "hold": 163,
+          "holdBoth": 141,
+          "leaveMin": 0,
+          "pairs": 314,
+          "quartets": 17
+        },
+        "mean": {
+          "flip": 0,
+          "flipBoth": 0,
+          "hits": 626,
+          "hold": 256,
+          "holdBoth": 185,
+          "leaveMin": 162,
+          "pairs": 185,
+          "quartets": 0
+        },
+        "opposite": {
+          "flip": 178,
+          "flipBoth": 5,
+          "hits": 463,
+          "hold": 163,
+          "holdBoth": 141,
+          "leaveMin": 320,
+          "pairs": 146,
+          "quartets": 0
+        },
+        "selected": {
+          "flip": 172,
+          "flipBoth": 170,
+          "hits": 813,
+          "hold": 167,
+          "holdBoth": 150,
+          "leaveMin": -20,
+          "pairs": 320,
+          "quartets": 19
+        },
+        "trained": {
+          "flip": 176,
+          "flipBoth": 173,
+          "hits": 814,
+          "hold": 166,
+          "holdBoth": 149,
+          "leaveMin": -19,
+          "pairs": 322,
+          "quartets": 22
+        },
+        "triangle": {
+          "flip": 178,
+          "flipBoth": 173,
+          "hits": 799,
+          "hold": 163,
+          "holdBoth": 141,
+          "leaveMin": 0,
+          "pairs": 314,
+          "quartets": 17
+        }
+      },
+      "modification": {
+        "predictionsMoved": 8,
+        "writesMoved": 16
+      }
+    }
+  },
+  "exactDecisions": true,
+  "mainSeeds": 0,
+  "maxScoreDifference": 1.1102230246251565e-15,
+  "modification": {
+    "predictionsMoved": 63,
+    "writesMoved": 128
+  },
+  "unaffectedUndoRedo": true
+}
