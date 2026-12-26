@@ -1,0 +1,574 @@
+{
+  "orderError": {
+    "0/8": {
+      "boundProduct": {
+        "both": 32,
+        "flip": {
+          "both": 8,
+          "bothWrong": 0,
+          "changed": 8,
+          "fixedForB": 8,
+          "hits": 16,
+          "lostForB": 0,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 64,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 32,
+        "maxHits": 64,
+        "pairs": 32,
+        "questions": 64
+      },
+      "pooled": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      },
+      "readProduct": {
+        "both": 32,
+        "flip": {
+          "both": 8,
+          "bothWrong": 0,
+          "changed": 8,
+          "fixedForB": 8,
+          "hits": 16,
+          "lostForB": 0,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 64,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 32,
+        "maxHits": 64,
+        "pairs": 32,
+        "questions": 64
+      },
+      "slots": {
+        "both": 32,
+        "flip": {
+          "both": 8,
+          "bothWrong": 0,
+          "changed": 8,
+          "fixedForB": 8,
+          "hits": 16,
+          "lostForB": 0,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 64,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 32,
+        "maxHits": 64,
+        "pairs": 32,
+        "questions": 64
+      }
+    },
+    "1/8": {
+      "boundProduct": {
+        "both": 32,
+        "flip": {
+          "both": 8,
+          "bothWrong": 0,
+          "changed": 8,
+          "fixedForB": 8,
+          "hits": 16,
+          "lostForB": 0,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 64,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 32,
+        "maxHits": 64,
+        "pairs": 32,
+        "questions": 64
+      },
+      "pooled": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      },
+      "readProduct": {
+        "both": 31,
+        "flip": {
+          "both": 7,
+          "bothWrong": 1,
+          "changed": 8,
+          "fixedForB": 7,
+          "hits": 14,
+          "lostForB": 1,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 62,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 31,
+        "maxHits": 62,
+        "pairs": 32,
+        "questions": 64
+      },
+      "slots": {
+        "both": 31,
+        "flip": {
+          "both": 7,
+          "bothWrong": 1,
+          "changed": 8,
+          "fixedForB": 7,
+          "hits": 14,
+          "lostForB": 1,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 62,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 31,
+        "maxHits": 62,
+        "pairs": 32,
+        "questions": 64
+      }
+    },
+    "2/8": {
+      "boundProduct": {
+        "both": 32,
+        "flip": {
+          "both": 8,
+          "bothWrong": 0,
+          "changed": 8,
+          "fixedForB": 8,
+          "hits": 16,
+          "lostForB": 0,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 64,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 32,
+        "maxHits": 64,
+        "pairs": 32,
+        "questions": 64
+      },
+      "pooled": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      },
+      "readProduct": {
+        "both": 30,
+        "flip": {
+          "both": 6,
+          "bothWrong": 2,
+          "changed": 8,
+          "fixedForB": 6,
+          "hits": 12,
+          "lostForB": 2,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 60,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 30,
+        "maxHits": 60,
+        "pairs": 32,
+        "questions": 64
+      },
+      "slots": {
+        "both": 30,
+        "flip": {
+          "both": 6,
+          "bothWrong": 2,
+          "changed": 8,
+          "fixedForB": 6,
+          "hits": 12,
+          "lostForB": 2,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 60,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 30,
+        "maxHits": 60,
+        "pairs": 32,
+        "questions": 64
+      }
+    },
+    "4/8": {
+      "boundProduct": {
+        "both": 32,
+        "flip": {
+          "both": 8,
+          "bothWrong": 0,
+          "changed": 8,
+          "fixedForB": 8,
+          "hits": 16,
+          "lostForB": 0,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 64,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 32,
+        "maxHits": 64,
+        "pairs": 32,
+        "questions": 64
+      },
+      "pooled": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      },
+      "readProduct": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      },
+      "slots": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      }
+    },
+    "lost": {
+      "boundProduct": {
+        "both": 32,
+        "flip": {
+          "both": 8,
+          "bothWrong": 0,
+          "changed": 8,
+          "fixedForB": 8,
+          "hits": 16,
+          "lostForB": 0,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 64,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 32,
+        "maxHits": 64,
+        "pairs": 32,
+        "questions": 64
+      },
+      "pooled": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      },
+      "readProduct": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      },
+      "slots": {
+        "both": 28,
+        "flip": {
+          "both": 4,
+          "bothWrong": 4,
+          "changed": 8,
+          "fixedForB": 4,
+          "hits": 8,
+          "lostForB": 4,
+          "mass": 8,
+          "matched": 8
+        },
+        "hits": 56,
+        "hold": {
+          "both": 24,
+          "bothWrong": 0,
+          "changed": 0,
+          "fixedForB": 0,
+          "hits": 48,
+          "lostForB": 0,
+          "mass": 24,
+          "matched": 24
+        },
+        "maxBoth": 28,
+        "maxHits": 56,
+        "pairs": 32,
+        "questions": 64
+      }
+    }
+  }
+}
