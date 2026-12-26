@@ -1,0 +1,121 @@
+{
+  "certificate": {
+    "a": 0.03,
+    "beta": 0.8,
+    "c": 0.0784918392,
+    "cFraction": "98114799/1250000000",
+    "d": 64,
+    "decay": 0.95,
+    "f": 32,
+    "historyBits": 1984,
+    "initialNoops": 2,
+    "maxInverseDecay": 3.0908696038961305,
+    "maxInverseFactor": 1.7828756870604512,
+    "maxValueNorm": 1.0170217588268289,
+    "maxWriteNorm": 0.5704389634162672,
+    "negativeScore": -6.800414295386747e-05,
+    "negativeSquaredSlack": "86751211962516403/7812500000000000000000",
+    "positiveScore": 6.800415182854624e-05,
+    "positiveSquaredSlack": "17305207225614163/1562500000000000000000",
+    "reachabilitySquaredSlack": "1448292645913899741012383239219002003019390628382031768336/4603609213740706878591580738319690629717797856846924638025",
+    "t": 0.1,
+    "writeTokens": 22
+  },
+  "reads": 15872,
+  "runs": {
+    "float32": {
+      "controls": {
+        "fixed": {
+          "distinguishesExtremes": false,
+          "maxAbsDifference": 0.0,
+          "pairs": 1984,
+          "signDifferences": 0
+        },
+        "projected": {
+          "distinguishesExtremes": false,
+          "maxAbsDifference": 0.0,
+          "pairs": 1984,
+          "signDifferences": 0
+        }
+      },
+      "maxStateAbsError": 1.4901161193847656e-08,
+      "minSignedMargin": 6.799399852752686e-05,
+      "patterns": {
+        "checkerboard": {
+          "maxStateAbsError": 1.4901161193847656e-08,
+          "minSignedMargin": 6.799399852752686e-05,
+          "reads": 1984,
+          "signErrors": 0
+        },
+        "negative": {
+          "maxStateAbsError": 1.4901161193847656e-08,
+          "minSignedMargin": 6.799399852752686e-05,
+          "reads": 1984,
+          "signErrors": 0
+        },
+        "pcg64": {
+          "maxStateAbsError": 1.4901161193847656e-08,
+          "minSignedMargin": 6.799399852752686e-05,
+          "reads": 1984,
+          "signErrors": 0
+        },
+        "positive": {
+          "maxStateAbsError": 1.4901161193847656e-08,
+          "minSignedMargin": 6.800144910812378e-05,
+          "reads": 1984,
+          "signErrors": 0
+        }
+      },
+      "reads": 7936,
+      "signErrors": 0
+    },
+    "float64": {
+      "controls": {
+        "fixed": {
+          "distinguishesExtremes": false,
+          "maxAbsDifference": 0.0,
+          "pairs": 1984,
+          "signDifferences": 0
+        },
+        "projected": {
+          "distinguishesExtremes": false,
+          "maxAbsDifference": 0.0,
+          "pairs": 1984,
+          "signDifferences": 0
+        }
+      },
+      "maxStateAbsError": 2.7755575615628914e-17,
+      "minSignedMargin": 6.800414295386747e-05,
+      "patterns": {
+        "checkerboard": {
+          "maxStateAbsError": 2.7755575615628914e-17,
+          "minSignedMargin": 6.800414295386747e-05,
+          "reads": 1984,
+          "signErrors": 0
+        },
+        "negative": {
+          "maxStateAbsError": 2.7755575615628914e-17,
+          "minSignedMargin": 6.800414295386747e-05,
+          "reads": 1984,
+          "signErrors": 0
+        },
+        "pcg64": {
+          "maxStateAbsError": 2.7755575615628914e-17,
+          "minSignedMargin": 6.800414295386747e-05,
+          "reads": 1984,
+          "signErrors": 0
+        },
+        "positive": {
+          "maxStateAbsError": 2.7755575615628914e-17,
+          "minSignedMargin": 6.800415182856012e-05,
+          "reads": 1984,
+          "signErrors": 0
+        }
+      },
+      "reads": 7936,
+      "signErrors": 0
+    }
+  },
+  "seed": 993501,
+  "signErrors": 0
+}
