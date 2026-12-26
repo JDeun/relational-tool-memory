@@ -57,7 +57,7 @@ def roll(op0):
 
 @torch.no_grad()
 def trial(seed):
-    cfg, w = fixture(seed)
+    cfg, w, _ = fixture(seed)
     net = Dory(cfg, w, recurrent)
     control = Dory(cfg, w, parallel)
     features = views(net, examples(seed))
