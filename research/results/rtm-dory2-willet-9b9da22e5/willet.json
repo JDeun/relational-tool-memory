@@ -1,0 +1,5199 @@
+{
+  "by_prior": {
+    "1/2": {
+      "environments": 9,
+      "majority_best_symmetric": 9,
+      "max_net_gain": "124065/8388608",
+      "max_symmetry_loss": "415/16384",
+      "mean_hit": {
+        "asymmetric": "17323/18432",
+        "majority": "7653/8192",
+        "optional": "139649/147456",
+        "symmetric": "7653/8192"
+      },
+      "mean_net_gain": "64175/9437184",
+      "mean_optional_net": "8933551/9437184",
+      "mean_requests": "3985/73728",
+      "mean_symmetry_loss": "415/73728",
+      "positive_net_gain": 6,
+      "probe_environments_by_k": [
+        0,
+        0,
+        3,
+        3,
+        0,
+        0
+      ],
+      "symmetry_strict_loss": 2
+    },
+    "1/4": {
+      "environments": 9,
+      "majority_best_symmetric": 9,
+      "max_net_gain": "4185/262144",
+      "max_symmetry_loss": "4205/65536",
+      "mean_hit": {
+        "asymmetric": "140419/147456",
+        "majority": "7653/8192",
+        "optional": "6031799/6291456",
+        "symmetric": "7653/8192"
+      },
+      "mean_net_gain": "603775/100663296",
+      "mean_optional_net": "289389437/301989888",
+      "mean_requests": "136915/2359296",
+      "mean_symmetry_loss": "2665/147456",
+      "positive_net_gain": 9,
+      "probe_environments_by_k": [
+        0,
+        0,
+        2,
+        4,
+        3,
+        0
+      ],
+      "symmetry_strict_loss": 4
+    },
+    "1/8": {
+      "environments": 9,
+      "majority_best_symmetric": 9,
+      "max_net_gain": "159495/16777216",
+      "max_symmetry_loss": "22995/262144",
+      "mean_hit": {
+        "asymmetric": "4571903/4718592",
+        "majority": "7653/8192",
+        "optional": "18364487/18874368",
+        "symmetric": "7653/8192"
+      },
+      "mean_net_gain": "1128935/301989888",
+      "mean_optional_net": "293730727/301989888",
+      "mean_requests": "101065/2359296",
+      "mean_symmetry_loss": "163775/4718592",
+      "positive_net_gain": 9,
+      "probe_environments_by_k": [
+        0,
+        0,
+        1,
+        4,
+        4,
+        0
+      ],
+      "symmetry_strict_loss": 6
+    },
+    "3/4": {
+      "environments": 9,
+      "majority_best_symmetric": 9,
+      "max_net_gain": "4185/262144",
+      "max_symmetry_loss": "4205/65536",
+      "mean_hit": {
+        "asymmetric": "140419/147456",
+        "majority": "7653/8192",
+        "optional": "6031799/6291456",
+        "symmetric": "7653/8192"
+      },
+      "mean_net_gain": "603775/100663296",
+      "mean_optional_net": "289389437/301989888",
+      "mean_requests": "136915/2359296",
+      "mean_symmetry_loss": "2665/147456",
+      "positive_net_gain": 9,
+      "probe_environments_by_k": [
+        0,
+        3,
+        4,
+        2,
+        0,
+        0
+      ],
+      "symmetry_strict_loss": 4
+    },
+    "7/8": {
+      "environments": 9,
+      "majority_best_symmetric": 9,
+      "max_net_gain": "159495/16777216",
+      "max_symmetry_loss": "22995/262144",
+      "mean_hit": {
+        "asymmetric": "4571903/4718592",
+        "majority": "7653/8192",
+        "optional": "18364487/18874368",
+        "symmetric": "7653/8192"
+      },
+      "mean_net_gain": "1128935/301989888",
+      "mean_optional_net": "293730727/301989888",
+      "mean_requests": "101065/2359296",
+      "mean_symmetry_loss": "163775/4718592",
+      "positive_net_gain": 9,
+      "probe_environments_by_k": [
+        0,
+        4,
+        4,
+        1,
+        0,
+        0
+      ],
+      "symmetry_strict_loss": 6
+    }
+  },
+  "fee": "1/128",
+  "index": "k counts reports for A out of five. u and v are the correct-report rates given A and B respectively.",
+  "rows": [
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "11775/33554432",
+      "fixes": "46875/4194304",
+      "hit": {
+        "asymmetric": "30809/32768",
+        "majority": "28259/32768",
+        "optional": "1973951/2097152",
+        "symmetric": "28259/32768"
+      },
+      "losses": "42525/4194304",
+      "mass_A_B": [
+        [
+          "243/262144",
+          "21875/262144"
+        ],
+        [
+          "2025/262144",
+          "65625/262144"
+        ],
+        [
+          "3375/131072",
+          "39375/131072"
+        ],
+        [
+          "5625/131072",
+          "23625/131072"
+        ],
+        [
+          "9375/262144",
+          "14175/262144"
+        ],
+        [
+          "3125/262144",
+          "1701/262144"
+        ]
+      ],
+      "net_gain": "23025/33554432",
+      "optional_net": "31571441/33554432",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "243/22118",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "27/902",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3/38",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "5/26",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "29/1256",
+          "posterior_A": "125/314",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/4826",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "49/128",
+        "79/128"
+      ],
+      "probe_k": [
+        4
+      ],
+      "requests": "11775/262144",
+      "symmetric_hit": {
+        "AAABBB": "20893/32768",
+        "AABABB": "23143/32768",
+        "ABABAB": "3071/4096",
+        "ABBAAB": "13409/16384",
+        "BAABBA": "11167/16384",
+        "BABABA": "3073/4096",
+        "BBABAA": "26009/32768",
+        "BBBAAA": "28259/32768"
+      },
+      "symmetry_loss": "1275/16384",
+      "u": "5/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "7725/16777216",
+      "fixes": "30375/2097152",
+      "hit": {
+        "asymmetric": "3673/4096",
+        "majority": "28259/32768",
+        "optional": "941413/1048576",
+        "symmetric": "28259/32768"
+      },
+      "losses": "28125/2097152",
+      "mass_A_B": [
+        [
+          "243/131072",
+          "9375/131072"
+        ],
+        [
+          "2025/131072",
+          "28125/131072"
+        ],
+        [
+          "3375/65536",
+          "16875/65536"
+        ],
+        [
+          "5625/65536",
+          "10125/65536"
+        ],
+        [
+          "9375/131072",
+          "6075/131072"
+        ],
+        [
+          "3125/131072",
+          "729/131072"
+        ]
+      ],
+      "net_gain": "10275/16777216",
+      "optional_net": "15054883/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "81/3206",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "9/134",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/6",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "5/14",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "15/824",
+          "posterior_A": "125/206",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3854",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "49/128",
+        "79/128"
+      ],
+      "probe_k": [
+        4
+      ],
+      "requests": "7725/131072",
+      "symmetric_hit": {
+        "AAABBB": "20893/32768",
+        "AABABB": "23143/32768",
+        "ABABAB": "3071/4096",
+        "ABBAAB": "13409/16384",
+        "BAABBA": "11167/16384",
+        "BABABA": "3073/4096",
+        "BBABAA": "26009/32768",
+        "BBBAAA": "28259/32768"
+      },
+      "symmetry_loss": "1125/32768",
+      "u": "5/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "0",
+      "fixes": "0",
+      "hit": {
+        "asymmetric": "28259/32768",
+        "majority": "28259/32768",
+        "optional": "28259/32768",
+        "symmetric": "28259/32768"
+      },
+      "losses": "0",
+      "mass_A_B": [
+        [
+          "243/65536",
+          "3125/65536"
+        ],
+        [
+          "2025/65536",
+          "9375/65536"
+        ],
+        [
+          "3375/32768",
+          "5625/32768"
+        ],
+        [
+          "5625/32768",
+          "3375/32768"
+        ],
+        [
+          "9375/65536",
+          "2025/65536"
+        ],
+        [
+          "3125/65536",
+          "243/65536"
+        ]
+      ],
+      "net_gain": "0",
+      "optional_net": "28259/32768",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "243/3368",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "27/152",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3/8",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "5/8",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "125/152",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3368",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "49/128",
+        "79/128"
+      ],
+      "probe_k": [],
+      "requests": "0",
+      "symmetric_hit": {
+        "AAABBB": "20893/32768",
+        "AABABB": "23143/32768",
+        "ABABAB": "3071/4096",
+        "ABBAAB": "13409/16384",
+        "BAABBA": "11167/16384",
+        "BABABA": "3073/4096",
+        "BBABAA": "26009/32768",
+        "BBBAAA": "28259/32768"
+      },
+      "symmetry_loss": "0",
+      "u": "5/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "7725/16777216",
+      "fixes": "30375/2097152",
+      "hit": {
+        "asymmetric": "3673/4096",
+        "majority": "28259/32768",
+        "optional": "941413/1048576",
+        "symmetric": "28259/32768"
+      },
+      "losses": "28125/2097152",
+      "mass_A_B": [
+        [
+          "729/131072",
+          "3125/131072"
+        ],
+        [
+          "6075/131072",
+          "9375/131072"
+        ],
+        [
+          "10125/65536",
+          "5625/65536"
+        ],
+        [
+          "16875/65536",
+          "3375/65536"
+        ],
+        [
+          "28125/131072",
+          "2025/131072"
+        ],
+        [
+          "9375/131072",
+          "243/131072"
+        ]
+      ],
+      "net_gain": "10275/16777216",
+      "optional_net": "15054883/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "729/3854",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "15/824",
+          "posterior_A": "81/206",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "9/14",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "5/6",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "125/134",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3206",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "49/128",
+        "79/128"
+      ],
+      "probe_k": [
+        1
+      ],
+      "requests": "7725/131072",
+      "symmetric_hit": {
+        "AAABBB": "20893/32768",
+        "AABABB": "23143/32768",
+        "ABABAB": "3071/4096",
+        "ABBAAB": "13409/16384",
+        "BAABBA": "11167/16384",
+        "BABABA": "3073/4096",
+        "BBABAA": "26009/32768",
+        "BBBAAA": "28259/32768"
+      },
+      "symmetry_loss": "1125/32768",
+      "u": "5/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "11775/33554432",
+      "fixes": "46875/4194304",
+      "hit": {
+        "asymmetric": "30809/32768",
+        "majority": "28259/32768",
+        "optional": "1973951/2097152",
+        "symmetric": "28259/32768"
+      },
+      "losses": "42525/4194304",
+      "mass_A_B": [
+        [
+          "1701/262144",
+          "3125/262144"
+        ],
+        [
+          "14175/262144",
+          "9375/262144"
+        ],
+        [
+          "23625/131072",
+          "5625/131072"
+        ],
+        [
+          "39375/131072",
+          "3375/131072"
+        ],
+        [
+          "65625/262144",
+          "2025/262144"
+        ],
+        [
+          "21875/262144",
+          "243/262144"
+        ]
+      ],
+      "net_gain": "23025/33554432",
+      "optional_net": "31571441/33554432",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1701/4826",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "29/1256",
+          "posterior_A": "189/314",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "21/26",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "35/38",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "875/902",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "21875/22118",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "49/128",
+        "79/128"
+      ],
+      "probe_k": [
+        1
+      ],
+      "requests": "11775/262144",
+      "symmetric_hit": {
+        "AAABBB": "20893/32768",
+        "AABABB": "23143/32768",
+        "ABABAB": "3071/4096",
+        "ABBAAB": "13409/16384",
+        "BAABBA": "11167/16384",
+        "BABABA": "3073/4096",
+        "BBABAA": "26009/32768",
+        "BBBAAA": "28259/32768"
+      },
+      "symmetry_loss": "1275/16384",
+      "u": "5/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "15705/33554432",
+      "fixes": "28125/2097152",
+      "hit": {
+        "asymmetric": "125109/131072",
+        "majority": "245763/262144",
+        "optional": "2009709/2097152",
+        "symmetric": "245763/262144"
+      },
+      "losses": "315/32768",
+      "mass_A_B": [
+        [
+          "243/262144",
+          "1701/8192"
+        ],
+        [
+          "2025/262144",
+          "2835/8192"
+        ],
+        [
+          "3375/131072",
+          "945/4096"
+        ],
+        [
+          "5625/131072",
+          "315/4096"
+        ],
+        [
+          "9375/262144",
+          "105/8192"
+        ],
+        [
+          "3125/262144",
+          "7/8192"
+        ]
+      ],
+      "net_gain": "111735/33554432",
+      "optional_net": "32139639/33554432",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/225",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "5/229",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "25/249",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "177/2792",
+          "posterior_A": "125/349",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "625/849",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3349",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "33/112",
+        "95/144"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "15705/262144",
+      "symmetric_hit": {
+        "AAABBB": "147453/262144",
+        "AABABB": "169863/262144",
+        "ABABAB": "24351/32768",
+        "ABBAAB": "108609/131072",
+        "BAABBA": "87999/131072",
+        "BABABA": "24801/32768",
+        "BBABAA": "223353/262144",
+        "BBBAAA": "245763/262144"
+      },
+      "symmetry_loss": "4455/262144",
+      "u": "5/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "9945/16777216",
+      "fixes": "405/16384",
+      "hit": {
+        "asymmetric": "121475/131072",
+        "majority": "121475/131072",
+        "optional": "980845/1048576",
+        "symmetric": "121475/131072"
+      },
+      "losses": "16875/1048576",
+      "mass_A_B": [
+        [
+          "243/131072",
+          "729/4096"
+        ],
+        [
+          "2025/131072",
+          "1215/4096"
+        ],
+        [
+          "3375/65536",
+          "405/2048"
+        ],
+        [
+          "5625/65536",
+          "135/2048"
+        ],
+        [
+          "9375/131072",
+          "45/4096"
+        ],
+        [
+          "3125/131072",
+          "3/4096"
+        ]
+      ],
+      "net_gain": "134775/16777216",
+      "optional_net": "15683575/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/97",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "5/101",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "25/121",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "201/1768",
+          "posterior_A": "125/221",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "625/721",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3221",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "33/112",
+        "95/144"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "9945/131072",
+      "symmetric_hit": {
+        "AAABBB": "75133/131072",
+        "AABABB": "86023/131072",
+        "ABABAB": "12191/16384",
+        "ABBAAB": "54209/65536",
+        "BAABBA": "44095/65536",
+        "BABABA": "12385/16384",
+        "BBABAA": "110585/131072",
+        "BBBAAA": "121475/131072"
+      },
+      "symmetry_loss": "0",
+      "u": "5/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "7695/8388608",
+      "fixes": "16875/524288",
+      "hit": {
+        "asymmetric": "59331/65536",
+        "majority": "59331/65536",
+        "optional": "482883/524288",
+        "symmetric": "59331/65536"
+      },
+      "losses": "135/8192",
+      "mass_A_B": [
+        [
+          "243/65536",
+          "243/2048"
+        ],
+        [
+          "2025/65536",
+          "405/2048"
+        ],
+        [
+          "3375/32768",
+          "135/1024"
+        ],
+        [
+          "5625/32768",
+          "45/1024"
+        ],
+        [
+          "9375/65536",
+          "15/2048"
+        ],
+        [
+          "3125/65536",
+          "1/2048"
+        ]
+      ],
+      "net_gain": "124065/8388608",
+      "optional_net": "7718433/8388608",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/33",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "5/37",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "61/456",
+          "posterior_A": "25/57",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "125/157",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "625/657",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3157",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "33/112",
+        "95/144"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "7695/65536",
+      "symmetric_hit": {
+        "AAABBB": "38973/65536",
+        "AABABB": "44103/65536",
+        "ABABAB": "6111/8192",
+        "ABBAAB": "27009/32768",
+        "BAABBA": "22143/32768",
+        "BABABA": "6177/8192",
+        "BBABAA": "54201/65536",
+        "BBBAAA": "59331/65536"
+      },
+      "symmetry_loss": "0",
+      "u": "5/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "19035/33554432",
+      "fixes": "30375/2097152",
+      "hit": {
+        "asymmetric": "60827/65536",
+        "majority": "115849/131072",
+        "optional": "1950919/2097152",
+        "symmetric": "115849/131072"
+      },
+      "losses": "405/32768",
+      "mass_A_B": [
+        [
+          "729/131072",
+          "243/4096"
+        ],
+        [
+          "6075/131072",
+          "405/4096"
+        ],
+        [
+          "10125/65536",
+          "135/2048"
+        ],
+        [
+          "16875/65536",
+          "45/2048"
+        ],
+        [
+          "28125/131072",
+          "15/4096"
+        ],
+        [
+          "9375/131072",
+          "1/4096"
+        ]
+      ],
+      "net_gain": "52245/33554432",
+      "optional_net": "31195669/33554432",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3/35",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "11/376",
+          "posterior_A": "15/47",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "75/107",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "375/407",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1875/1907",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "9375/9407",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "33/112",
+        "95/144"
+      ],
+      "probe_k": [
+        1
+      ],
+      "requests": "19035/262144",
+      "symmetric_hit": {
+        "AAABBB": "80759/131072",
+        "AABABB": "90389/131072",
+        "ABABAB": "12253/16384",
+        "ABBAAB": "53827/65536",
+        "BAABBA": "44477/65536",
+        "BABABA": "12323/16384",
+        "BBABAA": "106219/131072",
+        "BBBAAA": "115849/131072"
+      },
+      "symmetry_loss": "5805/131072",
+      "u": "5/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "27135/67108864",
+      "fixes": "1215/65536",
+      "hit": {
+        "asymmetric": "497595/524288",
+        "majority": "228885/262144",
+        "optional": "4015995/4194304",
+        "symmetric": "228885/262144"
+      },
+      "losses": "42525/4194304",
+      "mass_A_B": [
+        [
+          "1701/262144",
+          "243/8192"
+        ],
+        [
+          "14175/262144",
+          "405/8192"
+        ],
+        [
+          "23625/131072",
+          "135/4096"
+        ],
+        [
+          "39375/131072",
+          "45/4096"
+        ],
+        [
+          "65625/262144",
+          "15/8192"
+        ],
+        [
+          "21875/262144",
+          "1/8192"
+        ]
+      ],
+      "net_gain": "536625/67108864",
+      "optional_net": "64228785/67108864",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/39",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "87/536",
+          "posterior_A": "35/67",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "175/207",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "875/907",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "4375/4407",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "21875/21907",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "33/112",
+        "95/144"
+      ],
+      "probe_k": [
+        1
+      ],
+      "requests": "27135/524288",
+      "symmetric_hit": {
+        "AAABBB": "164331/262144",
+        "AABABB": "182961/262144",
+        "ABABAB": "24537/32768",
+        "ABBAAB": "107463/131072",
+        "BAABBA": "89145/131072",
+        "BABABA": "24615/32768",
+        "BBABAA": "210255/262144",
+        "BBBAAA": "228885/262144"
+      },
+      "symmetry_loss": "39825/524288",
+      "u": "5/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "3845/8388608",
+      "fixes": "16875/2097152",
+      "hit": {
+        "asymmetric": "127897/131072",
+        "majority": "127897/131072",
+        "optional": "1025611/1048576",
+        "symmetric": "127897/131072"
+      },
+      "losses": "12005/2097152",
+      "mass_A_B": [
+        [
+          "243/262144",
+          "117649/262144"
+        ],
+        [
+          "2025/262144",
+          "84035/262144"
+        ],
+        [
+          "3375/131072",
+          "12005/131072"
+        ],
+        [
+          "5625/131072",
+          "1715/131072"
+        ],
+        [
+          "9375/262144",
+          "245/262144"
+        ],
+        [
+          "3125/262144",
+          "7/262144"
+        ]
+      ],
+      "net_gain": "15635/8388608",
+      "optional_net": "8201043/8388608",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "243/117892",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "405/17212",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "487/12304",
+          "posterior_A": "675/3076",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1125/1468",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1875/1924",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3132",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "17/96",
+        "111/160"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "3845/65536",
+      "symmetric_hit": {
+        "AAABBB": "68711/131072",
+        "AABABB": "74981/131072",
+        "ABABAB": "11437/16384",
+        "ABBAAB": "48883/65536",
+        "BAABBA": "49421/65536",
+        "BABABA": "13139/16384",
+        "BBABAA": "121627/131072",
+        "BBBAAA": "127897/131072"
+      },
+      "symmetry_loss": "0",
+      "u": "5/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "1065/2097152",
+      "fixes": "16875/1048576",
+      "hit": {
+        "asymmetric": "62887/65536",
+        "majority": "62887/65536",
+        "optional": "508961/524288",
+        "symmetric": "62887/65536"
+      },
+      "losses": "5145/1048576",
+      "mass_A_B": [
+        [
+          "243/131072",
+          "50421/131072"
+        ],
+        [
+          "2025/131072",
+          "36015/131072"
+        ],
+        [
+          "3375/65536",
+          "5145/65536"
+        ],
+        [
+          "5625/65536",
+          "735/65536"
+        ],
+        [
+          "9375/131072",
+          "105/131072"
+        ],
+        [
+          "3125/131072",
+          "3/131072"
+        ]
+      ],
+      "net_gain": "22395/2097152",
+      "optional_net": "2034779/2097152",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "81/16888",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "135/2536",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "391/2272",
+          "posterior_A": "225/568",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "375/424",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "625/632",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3128",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "17/96",
+        "111/160"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "1065/16384",
+      "symmetric_hit": {
+        "AAABBB": "35417/65536",
+        "AABABB": "38747/65536",
+        "ABABAB": "5779/8192",
+        "ABBAAB": "24781/32768",
+        "BAABBA": "24371/32768",
+        "BABABA": "6509/8192",
+        "BBABAA": "59557/65536",
+        "BBBAAA": "62887/65536"
+      },
+      "symmetry_loss": "0",
+      "u": "5/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "2545/4194304",
+      "fixes": "12005/524288",
+      "hit": {
+        "asymmetric": "7803/8192",
+        "majority": "15191/16384",
+        "optional": "62659/65536",
+        "symmetric": "15191/16384"
+      },
+      "losses": "10125/524288",
+      "mass_A_B": [
+        [
+          "243/65536",
+          "16807/65536"
+        ],
+        [
+          "2025/65536",
+          "12005/65536"
+        ],
+        [
+          "3375/32768",
+          "1715/32768"
+        ],
+        [
+          "5625/32768",
+          "245/32768"
+        ],
+        [
+          "9375/65536",
+          "35/65536"
+        ],
+        [
+          "3125/65536",
+          "1/65536"
+        ]
+      ],
+      "net_gain": "12495/4194304",
+      "optional_net": "4007631/4194304",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "243/17050",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "405/2806",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "47/1018",
+          "posterior_A": "675/1018",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1125/1174",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1875/1882",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3125/3126",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "17/96",
+        "111/160"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "2545/32768",
+      "symmetric_hit": {
+        "AAABBB": "9385/16384",
+        "AABABB": "10315/16384",
+        "ABABAB": "1475/2048",
+        "ABBAAB": "6365/8192",
+        "BAABBA": "5923/8192",
+        "BABABA": "1597/2048",
+        "BBABAA": "14261/16384",
+        "BBBAAA": "15191/16384"
+      },
+      "symmetry_loss": "415/16384",
+      "u": "5/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "565/1048576",
+      "fixes": "30375/2097152",
+      "hit": {
+        "asymmetric": "31423/32768",
+        "majority": "58641/65536",
+        "optional": "1014721/1048576",
+        "symmetric": "58641/65536"
+      },
+      "losses": "12005/2097152",
+      "mass_A_B": [
+        [
+          "729/131072",
+          "16807/131072"
+        ],
+        [
+          "6075/131072",
+          "12005/131072"
+        ],
+        [
+          "10125/65536",
+          "1715/65536"
+        ],
+        [
+          "16875/65536",
+          "245/65536"
+        ],
+        [
+          "28125/131072",
+          "35/131072"
+        ],
+        [
+          "9375/131072",
+          "1/131072"
+        ]
+      ],
+      "net_gain": "2155/262144",
+      "optional_net": "253539/262144",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "729/17536",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "1837/14464",
+          "posterior_A": "1215/3616",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2025/2368",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3375/3424",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "5625/5632",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "9375/9376",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "17/96",
+        "111/160"
+      ],
+      "probe_k": [
+        1
+      ],
+      "requests": "565/8192",
+      "symmetric_hit": {
+        "AAABBB": "39663/65536",
+        "AABABB": "43773/65536",
+        "ABABAB": "6021/8192",
+        "ABBAAB": "26139/32768",
+        "BAABBA": "23013/32768",
+        "BABABA": "6267/8192",
+        "BBABAA": "54531/65536",
+        "BBBAAA": "58641/65536"
+      },
+      "symmetry_loss": "4205/65536",
+      "u": "5/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "6545/16777216",
+      "fixes": "84035/4194304",
+      "hit": {
+        "asymmetric": "253313/262144",
+        "majority": "115159/131072",
+        "optional": "2047259/2097152",
+        "symmetric": "115159/131072"
+      },
+      "losses": "42525/4194304",
+      "mass_A_B": [
+        [
+          "1701/262144",
+          "16807/262144"
+        ],
+        [
+          "14175/262144",
+          "12005/262144"
+        ],
+        [
+          "23625/131072",
+          "1715/131072"
+        ],
+        [
+          "39375/131072",
+          "245/131072"
+        ],
+        [
+          "65625/262144",
+          "35/262144"
+        ],
+        [
+          "21875/262144",
+          "1/262144"
+        ]
+      ],
+      "net_gain": "159495/16777216",
+      "optional_net": "16371527/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "243/2644",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "593/2992",
+          "posterior_A": "405/748",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "675/724",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1125/1132",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1875/1876",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "21875/21876",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "17/96",
+        "111/160"
+      ],
+      "probe_k": [
+        1
+      ],
+      "requests": "6545/131072",
+      "symmetric_hit": {
+        "AAABBB": "81449/131072",
+        "AABABB": "90059/131072",
+        "ABABAB": "12163/16384",
+        "ABBAAB": "52957/65536",
+        "BAABBA": "45347/65536",
+        "BABABA": "12413/16384",
+        "BBABAA": "106549/131072",
+        "BBBAAA": "115159/131072"
+      },
+      "symmetry_loss": "22995/262144",
+      "u": "5/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "27135/67108864",
+      "fixes": "1215/65536",
+      "hit": {
+        "asymmetric": "497595/524288",
+        "majority": "228885/262144",
+        "optional": "4015995/4194304",
+        "symmetric": "228885/262144"
+      },
+      "losses": "42525/4194304",
+      "mass_A_B": [
+        [
+          "1/8192",
+          "21875/262144"
+        ],
+        [
+          "15/8192",
+          "65625/262144"
+        ],
+        [
+          "45/4096",
+          "39375/131072"
+        ],
+        [
+          "135/4096",
+          "23625/131072"
+        ],
+        [
+          "405/8192",
+          "14175/262144"
+        ],
+        [
+          "243/8192",
+          "1701/262144"
+        ]
+      ],
+      "net_gain": "536625/67108864",
+      "optional_net": "64228785/67108864",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/21907",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/4407",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/907",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/207",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "87/536",
+          "posterior_A": "32/67",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/39",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "49/144",
+        "79/112"
+      ],
+      "probe_k": [
+        4
+      ],
+      "requests": "27135/524288",
+      "symmetric_hit": {
+        "AAABBB": "164331/262144",
+        "AABABB": "182961/262144",
+        "ABABAB": "24537/32768",
+        "ABBAAB": "107463/131072",
+        "BAABBA": "89145/131072",
+        "BABABA": "24615/32768",
+        "BBABAA": "210255/262144",
+        "BBBAAA": "228885/262144"
+      },
+      "symmetry_loss": "39825/524288",
+      "u": "3/4",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "19035/33554432",
+      "fixes": "30375/2097152",
+      "hit": {
+        "asymmetric": "60827/65536",
+        "majority": "115849/131072",
+        "optional": "1950919/2097152",
+        "symmetric": "115849/131072"
+      },
+      "losses": "405/32768",
+      "mass_A_B": [
+        [
+          "1/4096",
+          "9375/131072"
+        ],
+        [
+          "15/4096",
+          "28125/131072"
+        ],
+        [
+          "45/2048",
+          "16875/65536"
+        ],
+        [
+          "135/2048",
+          "10125/65536"
+        ],
+        [
+          "405/4096",
+          "6075/131072"
+        ],
+        [
+          "243/4096",
+          "729/131072"
+        ]
+      ],
+      "net_gain": "52245/33554432",
+      "optional_net": "31195669/33554432",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/9407",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/1907",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/407",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/107",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "11/376",
+          "posterior_A": "32/47",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/35",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "49/144",
+        "79/112"
+      ],
+      "probe_k": [
+        4
+      ],
+      "requests": "19035/262144",
+      "symmetric_hit": {
+        "AAABBB": "80759/131072",
+        "AABABB": "90389/131072",
+        "ABABAB": "12253/16384",
+        "ABBAAB": "53827/65536",
+        "BAABBA": "44477/65536",
+        "BABABA": "12323/16384",
+        "BBABAA": "106219/131072",
+        "BBBAAA": "115849/131072"
+      },
+      "symmetry_loss": "5805/131072",
+      "u": "3/4",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "7695/8388608",
+      "fixes": "16875/524288",
+      "hit": {
+        "asymmetric": "59331/65536",
+        "majority": "59331/65536",
+        "optional": "482883/524288",
+        "symmetric": "59331/65536"
+      },
+      "losses": "135/8192",
+      "mass_A_B": [
+        [
+          "1/2048",
+          "3125/65536"
+        ],
+        [
+          "15/2048",
+          "9375/65536"
+        ],
+        [
+          "45/1024",
+          "5625/32768"
+        ],
+        [
+          "135/1024",
+          "3375/32768"
+        ],
+        [
+          "405/2048",
+          "2025/65536"
+        ],
+        [
+          "243/2048",
+          "243/65536"
+        ]
+      ],
+      "net_gain": "124065/8388608",
+      "optional_net": "7718433/8388608",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/3157",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/657",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/157",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "61/456",
+          "posterior_A": "32/57",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/37",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/33",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "49/144",
+        "79/112"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "7695/65536",
+      "symmetric_hit": {
+        "AAABBB": "38973/65536",
+        "AABABB": "44103/65536",
+        "ABABAB": "6111/8192",
+        "ABBAAB": "27009/32768",
+        "BAABBA": "22143/32768",
+        "BABABA": "6177/8192",
+        "BBABAA": "54201/65536",
+        "BBBAAA": "59331/65536"
+      },
+      "symmetry_loss": "0",
+      "u": "3/4",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "9945/16777216",
+      "fixes": "405/16384",
+      "hit": {
+        "asymmetric": "121475/131072",
+        "majority": "121475/131072",
+        "optional": "980845/1048576",
+        "symmetric": "121475/131072"
+      },
+      "losses": "16875/1048576",
+      "mass_A_B": [
+        [
+          "3/4096",
+          "3125/131072"
+        ],
+        [
+          "45/4096",
+          "9375/131072"
+        ],
+        [
+          "135/2048",
+          "5625/65536"
+        ],
+        [
+          "405/2048",
+          "3375/65536"
+        ],
+        [
+          "1215/4096",
+          "2025/131072"
+        ],
+        [
+          "729/4096",
+          "243/131072"
+        ]
+      ],
+      "net_gain": "134775/16777216",
+      "optional_net": "15683575/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "96/3221",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "96/721",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "201/1768",
+          "posterior_A": "96/221",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "96/121",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "96/101",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "96/97",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "49/144",
+        "79/112"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "9945/131072",
+      "symmetric_hit": {
+        "AAABBB": "75133/131072",
+        "AABABB": "86023/131072",
+        "ABABAB": "12191/16384",
+        "ABBAAB": "54209/65536",
+        "BAABBA": "44095/65536",
+        "BABABA": "12385/16384",
+        "BBABAA": "110585/131072",
+        "BBBAAA": "121475/131072"
+      },
+      "symmetry_loss": "0",
+      "u": "3/4",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "15705/33554432",
+      "fixes": "28125/2097152",
+      "hit": {
+        "asymmetric": "125109/131072",
+        "majority": "245763/262144",
+        "optional": "2009709/2097152",
+        "symmetric": "245763/262144"
+      },
+      "losses": "315/32768",
+      "mass_A_B": [
+        [
+          "7/8192",
+          "3125/262144"
+        ],
+        [
+          "105/8192",
+          "9375/262144"
+        ],
+        [
+          "315/4096",
+          "5625/131072"
+        ],
+        [
+          "945/4096",
+          "3375/131072"
+        ],
+        [
+          "2835/8192",
+          "2025/262144"
+        ],
+        [
+          "1701/8192",
+          "243/262144"
+        ]
+      ],
+      "net_gain": "111735/33554432",
+      "optional_net": "32139639/33554432",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "224/3349",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "224/849",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "177/2792",
+          "posterior_A": "224/349",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "224/249",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "224/229",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "224/225",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "49/144",
+        "79/112"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "15705/262144",
+      "symmetric_hit": {
+        "AAABBB": "147453/262144",
+        "AABABB": "169863/262144",
+        "ABABAB": "24351/32768",
+        "ABBAAB": "108609/131072",
+        "BAABBA": "87999/131072",
+        "BABABA": "24801/32768",
+        "BBABAA": "223353/262144",
+        "BBBAAA": "245763/262144"
+      },
+      "symmetry_loss": "4455/262144",
+      "u": "3/4",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "225/524288",
+      "fixes": "405/32768",
+      "hit": {
+        "asymmetric": "1987/2048",
+        "majority": "971/1024",
+        "optional": "15941/16384",
+        "symmetric": "971/1024"
+      },
+      "losses": "315/32768",
+      "mass_A_B": [
+        [
+          "1/8192",
+          "1701/8192"
+        ],
+        [
+          "15/8192",
+          "2835/8192"
+        ],
+        [
+          "45/4096",
+          "945/4096"
+        ],
+        [
+          "135/4096",
+          "315/4096"
+        ],
+        [
+          "405/8192",
+          "105/8192"
+        ],
+        [
+          "243/8192",
+          "7/8192"
+        ]
+      ],
+      "net_gain": "1215/524288",
+      "optional_net": "509887/524288",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/1702",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/190",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/22",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "1/20",
+          "posterior_A": "3/10",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "27/34",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "243/250",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "33/128",
+        "95/128"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "225/4096",
+      "symmetric_hit": {
+        "AAABBB": "565/1024",
+        "AABABB": "655/1024",
+        "ABABAB": "95/128",
+        "ABBAAB": "425/512",
+        "BAABBA": "343/512",
+        "BABABA": "97/128",
+        "BBABAA": "881/1024",
+        "BBBAAA": "971/1024"
+      },
+      "symmetry_loss": "45/2048",
+      "u": "3/4",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "135/262144",
+      "fixes": "405/16384",
+      "hit": {
+        "asymmetric": "971/1024",
+        "majority": "971/1024",
+        "optional": "7903/8192",
+        "symmetric": "971/1024"
+      },
+      "losses": "135/16384",
+      "mass_A_B": [
+        [
+          "1/4096",
+          "729/4096"
+        ],
+        [
+          "15/4096",
+          "1215/4096"
+        ],
+        [
+          "45/2048",
+          "405/2048"
+        ],
+        [
+          "135/2048",
+          "135/2048"
+        ],
+        [
+          "405/4096",
+          "45/4096"
+        ],
+        [
+          "243/4096",
+          "3/4096"
+        ]
+      ],
+      "net_gain": "4185/262144",
+      "optional_net": "252761/262144",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/730",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/82",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/10",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "1/4",
+          "posterior_A": "1/2",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "9/10",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "81/82",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "33/128",
+        "95/128"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "135/2048",
+      "symmetric_hit": {
+        "AAABBB": "565/1024",
+        "AABABB": "655/1024",
+        "ABABAB": "95/128",
+        "ABBAAB": "425/512",
+        "BAABBA": "343/512",
+        "BABABA": "97/128",
+        "BBABAA": "881/1024",
+        "BBBAAA": "971/1024"
+      },
+      "symmetry_loss": "0",
+      "u": "3/4",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "0",
+      "fixes": "0",
+      "hit": {
+        "asymmetric": "971/1024",
+        "majority": "971/1024",
+        "optional": "971/1024",
+        "symmetric": "971/1024"
+      },
+      "losses": "0",
+      "mass_A_B": [
+        [
+          "1/2048",
+          "243/2048"
+        ],
+        [
+          "15/2048",
+          "405/2048"
+        ],
+        [
+          "45/1024",
+          "135/1024"
+        ],
+        [
+          "135/1024",
+          "45/1024"
+        ],
+        [
+          "405/2048",
+          "15/2048"
+        ],
+        [
+          "243/2048",
+          "1/2048"
+        ]
+      ],
+      "net_gain": "0",
+      "optional_net": "971/1024",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/244",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/28",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/4",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3/4",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "27/28",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "243/244",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "33/128",
+        "95/128"
+      ],
+      "probe_k": [],
+      "requests": "0",
+      "symmetric_hit": {
+        "AAABBB": "565/1024",
+        "AABABB": "655/1024",
+        "ABABAB": "95/128",
+        "ABBAAB": "425/512",
+        "BAABBA": "343/512",
+        "BABABA": "97/128",
+        "BBABAA": "881/1024",
+        "BBBAAA": "971/1024"
+      },
+      "symmetry_loss": "0",
+      "u": "3/4",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "135/262144",
+      "fixes": "405/16384",
+      "hit": {
+        "asymmetric": "971/1024",
+        "majority": "971/1024",
+        "optional": "7903/8192",
+        "symmetric": "971/1024"
+      },
+      "losses": "135/16384",
+      "mass_A_B": [
+        [
+          "3/4096",
+          "243/4096"
+        ],
+        [
+          "45/4096",
+          "405/4096"
+        ],
+        [
+          "135/2048",
+          "135/2048"
+        ],
+        [
+          "405/2048",
+          "45/2048"
+        ],
+        [
+          "1215/4096",
+          "15/4096"
+        ],
+        [
+          "729/4096",
+          "1/4096"
+        ]
+      ],
+      "net_gain": "4185/262144",
+      "optional_net": "252761/262144",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/82",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/10",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "1/4",
+          "posterior_A": "1/2",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "9/10",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "81/82",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "729/730",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "33/128",
+        "95/128"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "135/2048",
+      "symmetric_hit": {
+        "AAABBB": "565/1024",
+        "AABABB": "655/1024",
+        "ABABAB": "95/128",
+        "ABBAAB": "425/512",
+        "BAABBA": "343/512",
+        "BABABA": "97/128",
+        "BBABAA": "881/1024",
+        "BBBAAA": "971/1024"
+      },
+      "symmetry_loss": "0",
+      "u": "3/4",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "225/524288",
+      "fixes": "405/32768",
+      "hit": {
+        "asymmetric": "1987/2048",
+        "majority": "971/1024",
+        "optional": "15941/16384",
+        "symmetric": "971/1024"
+      },
+      "losses": "315/32768",
+      "mass_A_B": [
+        [
+          "7/8192",
+          "243/8192"
+        ],
+        [
+          "105/8192",
+          "405/8192"
+        ],
+        [
+          "315/4096",
+          "135/4096"
+        ],
+        [
+          "945/4096",
+          "45/4096"
+        ],
+        [
+          "2835/8192",
+          "15/8192"
+        ],
+        [
+          "1701/8192",
+          "1/8192"
+        ]
+      ],
+      "net_gain": "1215/524288",
+      "optional_net": "509887/524288",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/250",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/34",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "1/20",
+          "posterior_A": "7/10",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "21/22",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "189/190",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1701/1702",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "33/128",
+        "95/128"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "225/4096",
+      "symmetric_hit": {
+        "AAABBB": "565/1024",
+        "AABABB": "655/1024",
+        "ABABAB": "95/128",
+        "ABBAAB": "425/512",
+        "BAABBA": "343/512",
+        "BABABA": "97/128",
+        "BBABAA": "881/1024",
+        "BBBAAA": "971/1024"
+      },
+      "symmetry_loss": "45/2048",
+      "u": "3/4",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "6035/33554432",
+      "fixes": "12005/2097152",
+      "hit": {
+        "asymmetric": "258607/262144",
+        "majority": "258607/262144",
+        "optional": "2072221/2097152",
+        "symmetric": "258607/262144"
+      },
+      "losses": "135/32768",
+      "mass_A_B": [
+        [
+          "1/8192",
+          "117649/262144"
+        ],
+        [
+          "15/8192",
+          "84035/262144"
+        ],
+        [
+          "45/4096",
+          "12005/131072"
+        ],
+        [
+          "135/4096",
+          "1715/131072"
+        ],
+        [
+          "405/8192",
+          "245/262144"
+        ],
+        [
+          "243/8192",
+          "7/262144"
+        ]
+      ],
+      "net_gain": "47805/33554432",
+      "optional_net": "33149501/33554432",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/117681",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "96/16903",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "288/2689",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "673/9656",
+          "posterior_A": "864/1207",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2592/2641",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7776/7783",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "17/112",
+        "37/48"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "6035/262144",
+      "symmetric_hit": {
+        "AAABBB": "134609/262144",
+        "AABABB": "147779/262144",
+        "ABABAB": "22843/32768",
+        "ABBAAB": "97957/131072",
+        "BAABBA": "98651/131072",
+        "BABABA": "26309/32768",
+        "BBABAA": "245437/262144",
+        "BBBAAA": "258607/262144"
+      },
+      "symmetry_loss": "0",
+      "u": "3/4",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "6585/16777216",
+      "fixes": "135/16384",
+      "hit": {
+        "asymmetric": "128587/131072",
+        "majority": "128587/131072",
+        "optional": "1032191/1048576",
+        "symmetric": "128587/131072"
+      },
+      "losses": "5145/1048576",
+      "mass_A_B": [
+        [
+          "1/4096",
+          "50421/131072"
+        ],
+        [
+          "15/4096",
+          "36015/131072"
+        ],
+        [
+          "45/2048",
+          "5145/65536"
+        ],
+        [
+          "135/2048",
+          "735/65536"
+        ],
+        [
+          "405/4096",
+          "105/131072"
+        ],
+        [
+          "243/4096",
+          "3/131072"
+        ]
+      ],
+      "net_gain": "49335/16777216",
+      "optional_net": "16508471/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/50453",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/2433",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "233/3512",
+          "posterior_A": "96/439",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "288/337",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "864/871",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2592/2593",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "17/112",
+        "37/48"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "6585/131072",
+      "symmetric_hit": {
+        "AAABBB": "68021/131072",
+        "AABABB": "75311/131072",
+        "ABABAB": "11527/16384",
+        "ABBAAB": "49753/65536",
+        "BAABBA": "48551/65536",
+        "BABABA": "13049/16384",
+        "BBABAA": "121297/131072",
+        "BBBAAA": "128587/131072"
+      },
+      "symmetry_loss": "0",
+      "u": "3/4",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "3155/8388608",
+      "fixes": "135/8192",
+      "hit": {
+        "asymmetric": "63577/65536",
+        "majority": "63577/65536",
+        "optional": "515541/524288",
+        "symmetric": "63577/65536"
+      },
+      "losses": "1715/524288",
+      "mass_A_B": [
+        [
+          "1/2048",
+          "16807/65536"
+        ],
+        [
+          "15/2048",
+          "12005/65536"
+        ],
+        [
+          "45/1024",
+          "1715/32768"
+        ],
+        [
+          "135/1024",
+          "245/32768"
+        ],
+        [
+          "405/2048",
+          "35/65536"
+        ],
+        [
+          "243/2048",
+          "1/65536"
+        ]
+      ],
+      "net_gain": "107645/8388608",
+      "optional_net": "8245501/8388608",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/16839",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "96/2497",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "1385/5048",
+          "posterior_A": "288/631",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "864/913",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2592/2599",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7776/7777",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "17/112",
+        "37/48"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "3155/65536",
+      "symmetric_hit": {
+        "AAABBB": "34727/65536",
+        "AABABB": "39077/65536",
+        "ABABAB": "5869/8192",
+        "ABBAAB": "25651/32768",
+        "BAABBA": "23501/32768",
+        "BABABA": "6419/8192",
+        "BBABAA": "59227/65536",
+        "BBBAAA": "63577/65536"
+      },
+      "symmetry_loss": "0",
+      "u": "3/4",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "6035/16777216",
+      "fixes": "12005/1048576",
+      "hit": {
+        "asymmetric": "64163/65536",
+        "majority": "125721/131072",
+        "optional": "1029973/1048576",
+        "symmetric": "125721/131072"
+      },
+      "losses": "135/16384",
+      "mass_A_B": [
+        [
+          "3/4096",
+          "16807/131072"
+        ],
+        [
+          "45/4096",
+          "12005/131072"
+        ],
+        [
+          "135/2048",
+          "1715/65536"
+        ],
+        [
+          "405/2048",
+          "245/65536"
+        ],
+        [
+          "1215/4096",
+          "35/131072"
+        ],
+        [
+          "729/4096",
+          "1/131072"
+        ]
+      ],
+      "net_gain": "47805/16777216",
+      "optional_net": "16473533/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "96/16903",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "288/2689",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "673/9656",
+          "posterior_A": "864/1207",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2592/2641",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7776/7783",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "23328/23329",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "17/112",
+        "37/48"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "6035/131072",
+      "symmetric_hit": {
+        "AAABBB": "70887/131072",
+        "AABABB": "80997/131072",
+        "ABABAB": "11949/16384",
+        "ABBAAB": "52851/65536",
+        "BAABBA": "45453/65536",
+        "BABABA": "12627/16384",
+        "BBABAA": "115611/131072",
+        "BBBAAA": "125721/131072"
+      },
+      "symmetry_loss": "2605/131072",
+      "u": "3/4",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "15365/67108864",
+      "fixes": "315/65536",
+      "hit": {
+        "asymmetric": "129187/131072",
+        "majority": "250009/262144",
+        "optional": "4142139/4194304",
+        "symmetric": "250009/262144"
+      },
+      "losses": "12005/4194304",
+      "mass_A_B": [
+        [
+          "7/8192",
+          "16807/262144"
+        ],
+        [
+          "105/8192",
+          "12005/262144"
+        ],
+        [
+          "315/4096",
+          "1715/131072"
+        ],
+        [
+          "945/4096",
+          "245/131072"
+        ],
+        [
+          "2835/8192",
+          "35/262144"
+        ],
+        [
+          "1701/8192",
+          "1/262144"
+        ]
+      ],
+      "net_gain": "115115/67108864",
+      "optional_net": "66258859/67108864",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "32/2433",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "233/3512",
+          "posterior_A": "96/439",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "288/337",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "864/871",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2592/2593",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "54432/54433",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "17/112",
+        "37/48"
+      ],
+      "probe_k": [
+        1
+      ],
+      "requests": "15365/524288",
+      "symmetric_hit": {
+        "AAABBB": "143207/262144",
+        "AABABB": "164837/262144",
+        "ABABAB": "24109/32768",
+        "ABBAAB": "107251/131072",
+        "BAABBA": "89357/131072",
+        "BABABA": "25043/32768",
+        "BBABAA": "228379/262144",
+        "BBBAAA": "250009/262144"
+      },
+      "symmetry_loss": "8365/262144",
+      "u": "3/4",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "6545/16777216",
+      "fixes": "84035/4194304",
+      "hit": {
+        "asymmetric": "253313/262144",
+        "majority": "115159/131072",
+        "optional": "2047259/2097152",
+        "symmetric": "115159/131072"
+      },
+      "losses": "42525/4194304",
+      "mass_A_B": [
+        [
+          "1/262144",
+          "21875/262144"
+        ],
+        [
+          "35/262144",
+          "65625/262144"
+        ],
+        [
+          "245/131072",
+          "39375/131072"
+        ],
+        [
+          "1715/131072",
+          "23625/131072"
+        ],
+        [
+          "12005/262144",
+          "14175/262144"
+        ],
+        [
+          "16807/262144",
+          "1701/262144"
+        ]
+      ],
+      "net_gain": "159495/16777216",
+      "optional_net": "16371527/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/21876",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/1876",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/1132",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/724",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "593/2992",
+          "posterior_A": "343/748",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2644",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "49/160",
+        "79/96"
+      ],
+      "probe_k": [
+        4
+      ],
+      "requests": "6545/131072",
+      "symmetric_hit": {
+        "AAABBB": "81449/131072",
+        "AABABB": "90059/131072",
+        "ABABAB": "12163/16384",
+        "ABBAAB": "52957/65536",
+        "BAABBA": "45347/65536",
+        "BABABA": "12413/16384",
+        "BBABAA": "106549/131072",
+        "BBBAAA": "115159/131072"
+      },
+      "symmetry_loss": "22995/262144",
+      "u": "7/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "565/1048576",
+      "fixes": "30375/2097152",
+      "hit": {
+        "asymmetric": "31423/32768",
+        "majority": "58641/65536",
+        "optional": "1014721/1048576",
+        "symmetric": "58641/65536"
+      },
+      "losses": "12005/2097152",
+      "mass_A_B": [
+        [
+          "1/131072",
+          "9375/131072"
+        ],
+        [
+          "35/131072",
+          "28125/131072"
+        ],
+        [
+          "245/65536",
+          "16875/65536"
+        ],
+        [
+          "1715/65536",
+          "10125/65536"
+        ],
+        [
+          "12005/131072",
+          "6075/131072"
+        ],
+        [
+          "16807/131072",
+          "729/131072"
+        ]
+      ],
+      "net_gain": "2155/262144",
+      "optional_net": "253539/262144",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/9376",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/5632",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/3424",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "343/2368",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "1837/14464",
+          "posterior_A": "2401/3616",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/17536",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "49/160",
+        "79/96"
+      ],
+      "probe_k": [
+        4
+      ],
+      "requests": "565/8192",
+      "symmetric_hit": {
+        "AAABBB": "39663/65536",
+        "AABABB": "43773/65536",
+        "ABABAB": "6021/8192",
+        "ABBAAB": "26139/32768",
+        "BAABBA": "23013/32768",
+        "BABABA": "6267/8192",
+        "BBABAA": "54531/65536",
+        "BBBAAA": "58641/65536"
+      },
+      "symmetry_loss": "4205/65536",
+      "u": "7/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "2545/4194304",
+      "fixes": "12005/524288",
+      "hit": {
+        "asymmetric": "7803/8192",
+        "majority": "15191/16384",
+        "optional": "62659/65536",
+        "symmetric": "15191/16384"
+      },
+      "losses": "10125/524288",
+      "mass_A_B": [
+        [
+          "1/65536",
+          "3125/65536"
+        ],
+        [
+          "35/65536",
+          "9375/65536"
+        ],
+        [
+          "245/32768",
+          "5625/32768"
+        ],
+        [
+          "1715/32768",
+          "3375/32768"
+        ],
+        [
+          "12005/65536",
+          "2025/65536"
+        ],
+        [
+          "16807/65536",
+          "243/65536"
+        ]
+      ],
+      "net_gain": "12495/4194304",
+      "optional_net": "4007631/4194304",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/3126",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/1882",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/1174",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "47/1018",
+          "posterior_A": "343/1018",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2806",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/17050",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "49/160",
+        "79/96"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "2545/32768",
+      "symmetric_hit": {
+        "AAABBB": "9385/16384",
+        "AABABB": "10315/16384",
+        "ABABAB": "1475/2048",
+        "ABBAAB": "6365/8192",
+        "BAABBA": "5923/8192",
+        "BABABA": "1597/2048",
+        "BBABAA": "14261/16384",
+        "BBBAAA": "15191/16384"
+      },
+      "symmetry_loss": "415/16384",
+      "u": "7/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "1065/2097152",
+      "fixes": "16875/1048576",
+      "hit": {
+        "asymmetric": "62887/65536",
+        "majority": "62887/65536",
+        "optional": "508961/524288",
+        "symmetric": "62887/65536"
+      },
+      "losses": "5145/1048576",
+      "mass_A_B": [
+        [
+          "3/131072",
+          "3125/131072"
+        ],
+        [
+          "105/131072",
+          "9375/131072"
+        ],
+        [
+          "735/65536",
+          "5625/65536"
+        ],
+        [
+          "5145/65536",
+          "3375/65536"
+        ],
+        [
+          "36015/131072",
+          "2025/131072"
+        ],
+        [
+          "50421/131072",
+          "243/131072"
+        ]
+      ],
+      "net_gain": "22395/2097152",
+      "optional_net": "2034779/2097152",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3/3128",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/632",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/424",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "391/2272",
+          "posterior_A": "343/568",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2536",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/16888",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "49/160",
+        "79/96"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "1065/16384",
+      "symmetric_hit": {
+        "AAABBB": "35417/65536",
+        "AABABB": "38747/65536",
+        "ABABAB": "5779/8192",
+        "ABBAAB": "24781/32768",
+        "BAABBA": "24371/32768",
+        "BABABA": "6509/8192",
+        "BBABAA": "59557/65536",
+        "BBBAAA": "62887/65536"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "3845/8388608",
+      "fixes": "16875/2097152",
+      "hit": {
+        "asymmetric": "127897/131072",
+        "majority": "127897/131072",
+        "optional": "1025611/1048576",
+        "symmetric": "127897/131072"
+      },
+      "losses": "12005/2097152",
+      "mass_A_B": [
+        [
+          "7/262144",
+          "3125/262144"
+        ],
+        [
+          "245/262144",
+          "9375/262144"
+        ],
+        [
+          "1715/131072",
+          "5625/131072"
+        ],
+        [
+          "12005/131072",
+          "3375/131072"
+        ],
+        [
+          "84035/262144",
+          "2025/262144"
+        ],
+        [
+          "117649/262144",
+          "243/262144"
+        ]
+      ],
+      "net_gain": "15635/8388608",
+      "optional_net": "8201043/8388608",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/3132",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/1924",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "343/1468",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "487/12304",
+          "posterior_A": "2401/3076",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/17212",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "117649/117892",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "49/160",
+        "79/96"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "3845/65536",
+      "symmetric_hit": {
+        "AAABBB": "68711/131072",
+        "AABABB": "74981/131072",
+        "ABABAB": "11437/16384",
+        "ABBAAB": "48883/65536",
+        "BAABBA": "49421/65536",
+        "BABABA": "13139/16384",
+        "BBABAA": "121627/131072",
+        "BBBAAA": "127897/131072"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "5/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "15365/67108864",
+      "fixes": "315/65536",
+      "hit": {
+        "asymmetric": "129187/131072",
+        "majority": "250009/262144",
+        "optional": "4142139/4194304",
+        "symmetric": "250009/262144"
+      },
+      "losses": "12005/4194304",
+      "mass_A_B": [
+        [
+          "1/262144",
+          "1701/8192"
+        ],
+        [
+          "35/262144",
+          "2835/8192"
+        ],
+        [
+          "245/131072",
+          "945/4096"
+        ],
+        [
+          "1715/131072",
+          "315/4096"
+        ],
+        [
+          "12005/262144",
+          "105/8192"
+        ],
+        [
+          "16807/262144",
+          "7/8192"
+        ]
+      ],
+      "net_gain": "115115/67108864",
+      "optional_net": "66258859/67108864",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/54433",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/2593",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/871",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/337",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "233/3512",
+          "posterior_A": "343/439",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2433",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "11/48",
+        "95/112"
+      ],
+      "probe_k": [
+        4
+      ],
+      "requests": "15365/524288",
+      "symmetric_hit": {
+        "AAABBB": "143207/262144",
+        "AABABB": "164837/262144",
+        "ABABAB": "24109/32768",
+        "ABBAAB": "107251/131072",
+        "BAABBA": "89357/131072",
+        "BABABA": "25043/32768",
+        "BBABAA": "228379/262144",
+        "BBBAAA": "250009/262144"
+      },
+      "symmetry_loss": "8365/262144",
+      "u": "7/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "6035/16777216",
+      "fixes": "12005/1048576",
+      "hit": {
+        "asymmetric": "64163/65536",
+        "majority": "125721/131072",
+        "optional": "1029973/1048576",
+        "symmetric": "125721/131072"
+      },
+      "losses": "135/16384",
+      "mass_A_B": [
+        [
+          "1/131072",
+          "729/4096"
+        ],
+        [
+          "35/131072",
+          "1215/4096"
+        ],
+        [
+          "245/65536",
+          "405/2048"
+        ],
+        [
+          "1715/65536",
+          "135/2048"
+        ],
+        [
+          "12005/131072",
+          "45/4096"
+        ],
+        [
+          "16807/131072",
+          "3/4096"
+        ]
+      ],
+      "net_gain": "47805/16777216",
+      "optional_net": "16473533/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/23329",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/7783",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/2641",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "673/9656",
+          "posterior_A": "343/1207",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2689",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/16903",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "11/48",
+        "95/112"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "6035/131072",
+      "symmetric_hit": {
+        "AAABBB": "70887/131072",
+        "AABABB": "80997/131072",
+        "ABABAB": "11949/16384",
+        "ABBAAB": "52851/65536",
+        "BAABBA": "45453/65536",
+        "BABABA": "12627/16384",
+        "BBABAA": "115611/131072",
+        "BBBAAA": "125721/131072"
+      },
+      "symmetry_loss": "2605/131072",
+      "u": "7/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "3155/8388608",
+      "fixes": "135/8192",
+      "hit": {
+        "asymmetric": "63577/65536",
+        "majority": "63577/65536",
+        "optional": "515541/524288",
+        "symmetric": "63577/65536"
+      },
+      "losses": "1715/524288",
+      "mass_A_B": [
+        [
+          "1/65536",
+          "243/2048"
+        ],
+        [
+          "35/65536",
+          "405/2048"
+        ],
+        [
+          "245/32768",
+          "135/1024"
+        ],
+        [
+          "1715/32768",
+          "45/1024"
+        ],
+        [
+          "12005/65536",
+          "15/2048"
+        ],
+        [
+          "16807/65536",
+          "1/2048"
+        ]
+      ],
+      "net_gain": "107645/8388608",
+      "optional_net": "8245501/8388608",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/7777",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/2599",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/913",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "1385/5048",
+          "posterior_A": "343/631",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2497",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/16839",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "11/48",
+        "95/112"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "3155/65536",
+      "symmetric_hit": {
+        "AAABBB": "34727/65536",
+        "AABABB": "39077/65536",
+        "ABABAB": "5869/8192",
+        "ABBAAB": "25651/32768",
+        "BAABBA": "23501/32768",
+        "BABABA": "6419/8192",
+        "BBABAA": "59227/65536",
+        "BBBAAA": "63577/65536"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "6585/16777216",
+      "fixes": "135/16384",
+      "hit": {
+        "asymmetric": "128587/131072",
+        "majority": "128587/131072",
+        "optional": "1032191/1048576",
+        "symmetric": "128587/131072"
+      },
+      "losses": "5145/1048576",
+      "mass_A_B": [
+        [
+          "3/131072",
+          "243/4096"
+        ],
+        [
+          "105/131072",
+          "405/4096"
+        ],
+        [
+          "735/65536",
+          "135/2048"
+        ],
+        [
+          "5145/65536",
+          "45/2048"
+        ],
+        [
+          "36015/131072",
+          "15/4096"
+        ],
+        [
+          "50421/131072",
+          "1/4096"
+        ]
+      ],
+      "net_gain": "49335/16777216",
+      "optional_net": "16508471/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/2593",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/871",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/337",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "233/3512",
+          "posterior_A": "343/439",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2433",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "50421/50453",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "11/48",
+        "95/112"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "6585/131072",
+      "symmetric_hit": {
+        "AAABBB": "68021/131072",
+        "AABABB": "75311/131072",
+        "ABABAB": "11527/16384",
+        "ABBAAB": "49753/65536",
+        "BAABBA": "48551/65536",
+        "BABABA": "13049/16384",
+        "BBABAA": "121297/131072",
+        "BBBAAA": "128587/131072"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "6035/33554432",
+      "fixes": "12005/2097152",
+      "hit": {
+        "asymmetric": "258607/262144",
+        "majority": "258607/262144",
+        "optional": "2072221/2097152",
+        "symmetric": "258607/262144"
+      },
+      "losses": "135/32768",
+      "mass_A_B": [
+        [
+          "7/262144",
+          "243/8192"
+        ],
+        [
+          "245/262144",
+          "405/8192"
+        ],
+        [
+          "1715/131072",
+          "135/4096"
+        ],
+        [
+          "12005/131072",
+          "45/4096"
+        ],
+        [
+          "84035/262144",
+          "15/8192"
+        ],
+        [
+          "117649/262144",
+          "1/8192"
+        ]
+      ],
+      "net_gain": "47805/33554432",
+      "optional_net": "33149501/33554432",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/7783",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/2641",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "673/9656",
+          "posterior_A": "343/1207",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2689",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/16903",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "117649/117681",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "11/48",
+        "95/112"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "6035/262144",
+      "symmetric_hit": {
+        "AAABBB": "134609/262144",
+        "AABABB": "147779/262144",
+        "ABABAB": "22843/32768",
+        "ABBAAB": "97957/131072",
+        "BAABBA": "98651/131072",
+        "BABABA": "26309/32768",
+        "BBABAA": "245437/262144",
+        "BBBAAA": "258607/262144"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "3/4"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "1715/16777216",
+      "fixes": "12005/2097152",
+      "hit": {
+        "asymmetric": "32505/32768",
+        "majority": "32505/32768",
+        "optional": "1045305/1048576",
+        "symmetric": "32505/32768"
+      },
+      "losses": "1715/2097152",
+      "mass_A_B": [
+        [
+          "1/262144",
+          "117649/262144"
+        ],
+        [
+          "35/262144",
+          "84035/262144"
+        ],
+        [
+          "245/131072",
+          "12005/131072"
+        ],
+        [
+          "1715/131072",
+          "1715/131072"
+        ],
+        [
+          "12005/262144",
+          "245/262144"
+        ],
+        [
+          "16807/262144",
+          "7/262144"
+        ]
+      ],
+      "net_gain": "80605/16777216",
+      "optional_net": "16723165/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/117650",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/2402",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/50",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "3/8",
+          "posterior_A": "1/2",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/50",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2402",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/8",
+      "probe_interval_open": [
+        "17/128",
+        "111/128"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "1715/131072",
+      "symmetric_hit": {
+        "AAABBB": "16647/32768",
+        "AABABB": "18117/32768",
+        "ABABAB": "2829/4096",
+        "ABBAAB": "12051/16384",
+        "BAABBA": "12525/16384",
+        "BABABA": "3315/4096",
+        "BBABAA": "31035/32768",
+        "BBBAAA": "32505/32768"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "1225/8388608",
+      "fixes": "5145/1048576",
+      "hit": {
+        "asymmetric": "32505/32768",
+        "majority": "32505/32768",
+        "optional": "521795/524288",
+        "symmetric": "32505/32768"
+      },
+      "losses": "1715/1048576",
+      "mass_A_B": [
+        [
+          "1/131072",
+          "50421/131072"
+        ],
+        [
+          "35/131072",
+          "36015/131072"
+        ],
+        [
+          "245/65536",
+          "5145/65536"
+        ],
+        [
+          "1715/65536",
+          "735/65536"
+        ],
+        [
+          "12005/131072",
+          "105/131072"
+        ],
+        [
+          "16807/131072",
+          "3/131072"
+        ]
+      ],
+      "net_gain": "26215/8388608",
+      "optional_net": "8347495/8388608",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/50422",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/1030",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/22",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "7/40",
+          "posterior_A": "7/10",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "343/346",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/16810",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/4",
+      "probe_interval_open": [
+        "17/128",
+        "111/128"
+      ],
+      "probe_k": [
+        3
+      ],
+      "requests": "1225/65536",
+      "symmetric_hit": {
+        "AAABBB": "16647/32768",
+        "AABABB": "18117/32768",
+        "ABABAB": "2829/4096",
+        "ABBAAB": "12051/16384",
+        "BAABBA": "12525/16384",
+        "BABABA": "3315/4096",
+        "BBABAA": "31035/32768",
+        "BBBAAA": "32505/32768"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "0",
+      "fixes": "0",
+      "hit": {
+        "asymmetric": "32505/32768",
+        "majority": "32505/32768",
+        "optional": "32505/32768",
+        "symmetric": "32505/32768"
+      },
+      "losses": "0",
+      "mass_A_B": [
+        [
+          "1/65536",
+          "16807/65536"
+        ],
+        [
+          "35/65536",
+          "12005/65536"
+        ],
+        [
+          "245/32768",
+          "1715/32768"
+        ],
+        [
+          "1715/32768",
+          "245/32768"
+        ],
+        [
+          "12005/65536",
+          "35/65536"
+        ],
+        [
+          "16807/65536",
+          "1/65536"
+        ]
+      ],
+      "net_gain": "0",
+      "optional_net": "32505/32768",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/16808",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/344",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/8",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "7/8",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "343/344",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "16807/16808",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "1/2",
+      "probe_interval_open": [
+        "17/128",
+        "111/128"
+      ],
+      "probe_k": [],
+      "requests": "0",
+      "symmetric_hit": {
+        "AAABBB": "16647/32768",
+        "AABABB": "18117/32768",
+        "ABABAB": "2829/4096",
+        "ABBAAB": "12051/16384",
+        "BAABBA": "12525/16384",
+        "BABABA": "3315/4096",
+        "BBABAA": "31035/32768",
+        "BBBAAA": "32505/32768"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "1225/8388608",
+      "fixes": "5145/1048576",
+      "hit": {
+        "asymmetric": "32505/32768",
+        "majority": "32505/32768",
+        "optional": "521795/524288",
+        "symmetric": "32505/32768"
+      },
+      "losses": "1715/1048576",
+      "mass_A_B": [
+        [
+          "3/131072",
+          "16807/131072"
+        ],
+        [
+          "105/131072",
+          "12005/131072"
+        ],
+        [
+          "735/65536",
+          "1715/65536"
+        ],
+        [
+          "5145/65536",
+          "245/65536"
+        ],
+        [
+          "36015/131072",
+          "35/131072"
+        ],
+        [
+          "50421/131072",
+          "1/131072"
+        ]
+      ],
+      "net_gain": "26215/8388608",
+      "optional_net": "8347495/8388608",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3/16810",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "3/346",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "7/40",
+          "posterior_A": "3/10",
+          "request_on_conflict": true,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "21/22",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1029/1030",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "50421/50422",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "3/4",
+      "probe_interval_open": [
+        "17/128",
+        "111/128"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "1225/65536",
+      "symmetric_hit": {
+        "AAABBB": "16647/32768",
+        "AABABB": "18117/32768",
+        "ABABAB": "2829/4096",
+        "ABBAAB": "12051/16384",
+        "BAABBA": "12525/16384",
+        "BABABA": "3315/4096",
+        "BBABAA": "31035/32768",
+        "BBBAAA": "32505/32768"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "7/8"
+    },
+    {
+      "best_symmetric": "BBBAAA",
+      "cost": "1715/16777216",
+      "fixes": "12005/2097152",
+      "hit": {
+        "asymmetric": "32505/32768",
+        "majority": "32505/32768",
+        "optional": "1045305/1048576",
+        "symmetric": "32505/32768"
+      },
+      "losses": "1715/2097152",
+      "mass_A_B": [
+        [
+          "7/262144",
+          "16807/262144"
+        ],
+        [
+          "245/262144",
+          "12005/262144"
+        ],
+        [
+          "1715/131072",
+          "1715/131072"
+        ],
+        [
+          "12005/131072",
+          "245/131072"
+        ],
+        [
+          "84035/262144",
+          "35/262144"
+        ],
+        [
+          "117649/262144",
+          "1/262144"
+        ]
+      ],
+      "net_gain": "80605/16777216",
+      "optional_net": "16723165/16777216",
+      "policy_by_k": [
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/2402",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "B",
+          "after_B": "B",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "1/50",
+          "request_on_conflict": false,
+          "unpaid": "B"
+        },
+        {
+          "after_A": "A",
+          "after_B": "B",
+          "gross_value_on_conflict": "3/8",
+          "posterior_A": "1/2",
+          "request_on_conflict": true,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "49/50",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "2401/2402",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        },
+        {
+          "after_A": "A",
+          "after_B": "A",
+          "gross_value_on_conflict": "0",
+          "posterior_A": "117649/117650",
+          "request_on_conflict": false,
+          "unpaid": "A"
+        }
+      ],
+      "prior_A": "7/8",
+      "probe_interval_open": [
+        "17/128",
+        "111/128"
+      ],
+      "probe_k": [
+        2
+      ],
+      "requests": "1715/131072",
+      "symmetric_hit": {
+        "AAABBB": "16647/32768",
+        "AABABB": "18117/32768",
+        "ABABAB": "2829/4096",
+        "ABBAAB": "12051/16384",
+        "BAABBA": "12525/16384",
+        "BABABA": "3315/4096",
+        "BBABAA": "31035/32768",
+        "BBBAAA": "32505/32768"
+      },
+      "symmetry_loss": "0",
+      "u": "7/8",
+      "v": "7/8"
+    }
+  ],
+  "scope": "A single answer serves both questions. Hit is both individual and joint accuracy. The probe fee is paid once on requested conflicts only.",
+  "summary": {
+    "environments": 45,
+    "majority_best_symmetric": 45,
+    "max_net_gain": "4185/262144",
+    "max_symmetry_loss": "22995/262144",
+    "mean_hit": {
+      "asymmetric": "752177/786432",
+      "majority": "7653/8192",
+      "optional": "2269871/2359296",
+      "symmetric": "7653/8192"
+    },
+    "mean_net_gain": "198353/37748736",
+    "mean_optional_net": "36302849/37748736",
+    "mean_requests": "5029/98304",
+    "mean_symmetry_loss": "17489/786432",
+    "positive_net_gain": 42,
+    "probe_environments_by_k": [
+      0,
+      7,
+      14,
+      14,
+      7,
+      0
+    ],
+    "symmetry_strict_loss": 22
+  }
+}
