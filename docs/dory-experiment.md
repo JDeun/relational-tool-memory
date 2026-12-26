@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [재검사 결과를 신뢰할 조건](#같은-사건을-다시-확인할-때와-다른-사건이-돌아올-때) | 합성 이력에서 확인이 같은 사건을 가리킬 때와 새 사건을 가리킬 때의 손익을 구했다. 장치를 보정하면 손실이 줄지만 직접 전개와 동점이었다. |
 | [기억을 고치고 다음 시점을 예측하기](#기억을-고치고-다음-시점을-예측하기) | 3비트에 담을 관계를 발견해 필요한 헤드만 수정했다. 현재와 다음 시점에 서로 다른 기록이 필요한 이유와 원본을 다시 읽는 비용을 확인했다. 직접 전개와 동점이었다. |
 | [언제 과거를 신뢰할까](#과거를-언제-믿고-어느-순서로-읽을까) | 원인이 바뀔 때 과거를 약화하거나 반대로 쓰는 조건을 구했다. 미래 증거에 따라 기억을 합치는 방법은 손실을 줄였다. 새 전환율에서 0번 내부 쓰기는 최신만 사용할 때보다 F 적중은 높았고 순가치는 낮았다. 정확 전개와 동점이었다. |
 | [오류를 찾고 예측을 고치는 차이](#오류를-찾는-일과-예측을-고치는-일) | 두 단계 쓰기와 원소별 제한을 기각했다. 원본을 선별 점검할 때 오류 발견과 예측 순가치가 다른 선택을 요구했다. 도구와 전달 중 어디서 오류가 생겼는지 가릴 때 필요한 근거와 비용을 확인했다. |
@@ -22385,3 +22386,382 @@ SARGAS에서 보정한 기억은 두 장치 평균으로는 나아졌지만 η=0
 - PHACT. 두 장치에 대한 검사 필요성을 직접 계산으로 다시 구한다. MENKAR와 같은 0, 128, 1024, 8192개 독립 이력에서 이중 불일치 수를 관측한다. 반올림하지 않은 사후확률을 사용한다. 현재 F 256회에서 장치가 무엇인지 몰라도 검사 위치와 검사 뒤 정책을 함께 고르는 최선의 규칙과, 최빈 장치를 맹신하는 정책을 비교한다. 두 장치 각각 및 평균의 검사율과 F 적중, 생략 대비 순이익과 장치 정보 무시 대비 순이익, 보정비 회수 횟수를 구한다. 보정 이력이 없는 경우와 장치를 정확히 알려 주는 경우를 대조한다.
 
 공개 법칙으로 새로 계산한다. 전자는 정수 질량으로 비용을 대조한다. 후자는 이항 확률 계산과 정책 비교에서 배정밀도를 허용하되 버린 확률 질량을 밝힌다. 측정에서 얻은 상한은 같은 정보와 비용을 쓰는 해당 결정 문제에 한정한다.
+
+## 같은 사건을 다시 확인할 때와 다른 사건이 돌아올 때
+
+**같은 사건을 다시 확인할 수 있을 때는 기억이 검사할 때와 넘어갈 때를 구분했다.** 마지막 세 기록을 받은 작은 Dory가 각 결과의 확률을 학습했다. 이 확률에 고정된 비용 계산을 적용하자, 현재 예측에서 세 번 모두 8가지 이력에 대해 최적의 검사 위치와 생략 여부를 골랐다. 재검사를 시켰는데 비슷한 새 사건이 돌아오면 같은 정책으로 손해를 봤다. 이 차이를 별도 이력에서 추정해 네 번째 헤드에 반영하자 손해가 줄었다.
+
+**내부 쓰기의 고유한 우위는 확보하지 못했다.** 같은 파라미터의 직접 전개가 검사 선택과 결과를 재현했다. 보정 후에도 새 사건만 돌아오는 장치에서는 검사를 생략하는 편이 나았다. 그 이유 중 하나는 비용이다. 판단 256번에 검사비를 나눌 때 이 장치의 8가지 이력 모두에서, 가장 유리한 검사를 최적으로 써도 본전을 못 찾는다.
+
+이 절의 실험 20개는 맥의 공개 합성 모형과 무작위 초기화한 폭 8 Dory를 사용했다. Dory2.0 4B의 실제 성능과 구분한다. 아래에서 **원인 적중**은 숨은 상태 U와 D를 맞히는 비율이고 **F 적중**은 별도 도구 사건의 실제 비트를 예측하는 비율이다. **설명 적중**은 어느 생성 과정이 자료를 만들었는지 구별하는 비율이다. 숫자는 합성 확률 법칙에서 계산한 기댓값이다.
+
+- F 순가치는 F 적중에서 보고 쌍, 원본 점검, 자연 확인의 비용을 뺀 값이다. ZENITH에서 원인 확률별로 정한 정책을 쓴다. 비용 단위 1/128은 합성 가정이며 1μ는 순가치의 백만분의 일이다.
+- 추가 재검사비도 1/128이다. N회의 판단에 나눠 쓰면 검사할 때마다 판단당 1/(128N)을 차감한다. 이력 전체를 공유해도 그 뒤의 F 정답은 다른 판단에 주지 않는다. N은 통계적 표본 수와 무관하다.
+- 보정에 별도의 이력을 쓰는 실험에서는 보정비를 분리했다. 회수 횟수는 향상이 비용을 **엄격히 초과**하는 첫 사용 횟수다. 이익이 없거나 비용이 없으면 대시로 표시한다. 이는 경과 시간이나 메모리 사용량을 측정한 값이 아니다.
+
+### 관측이 같아도 믿어야 하는 강도가 다르다
+
+ALGOL의 A는 전환율 1/4 또는 3/4, B는 0 또는 1이다. 각각 반반이어서 평균 전환율은 똑같다. 차이는 한 이력 안에서 얼마나 강하게 유지하거나 반전하느냐다. 일치 비트 X에 대해 50X−43의 조건부 평균은 bS다. A는 b=6, B는 b=3이다. 대칭 때문에 홀수 차수 곱의 평균과 홀수 시차의 상관은 0이고, 두 칸 떨어진 중심 곱의 평균 b²(1−2h)²은 양쪽에서 9다. 따라서 세 비트까지 모든 결합확률이 같다. 연속 네 비트의 중심 곱 평균 b⁴(1−2h)²은 324와 81로 갈린다.
+
+| 기록 수 | 총변동거리 | 설명 적중 % | 현재 A가 더 확신 % | 다음 B가 더 확신 % |
+| --- | --- | --- | --- | --- |
+| 1 | 0.00000000 | 50.0000 | 100.00 | 0.00 |
+| 2 | 0.00000000 | 50.0000 | 100.00 | 100.00 |
+| 3 | 0.00000000 | 50.0000 | 88.32 | 100.00 |
+| 4 | 0.00031104 | 50.0156 | 88.32 | 100.00 |
+| 5 | 0.00552740 | 50.2764 | 15.50 | 100.00 |
+| 6 | 0.00932627 | 50.4663 | 15.50 | 100.00 |
+| 7 | 0.01577270 | 50.7886 | 13.83 | 100.00 |
+| 8 | 0.02049214 | 51.0246 | 13.85 | 99.81 |
+
+HADAR에서 이미 있는 세 비트에 기록을 더 붙이거나 별도 측정에 알려진 상태를 강제로 입력했다. 아래 숫자 행은 최종 기록 길이다. 이미 저장한 기록을 무료로 다시 볼 수 있으면 증가량을 그대로 얻는다. 회수 횟수는 추가 기록을 한 건당 1/128에 새로 확보해야 하는 가정이다.
+
+| 관측 | 설명 적중 % | 현재 증가 μ | 현재 회수 횟수 | 다음 증가 μ | 다음 회수 횟수 |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 50.0000 | 0.00000 | — | 0.00000 | — |
+| 4 | 50.0156 | 0.00826 | 946299 | 14.16294 | 552 |
+| 5 | 50.2764 | 8.57453 | 1823 | 14.19810 | 1101 |
+| 6 | 50.4663 | 8.64043 | 2713 | 23.57210 | 995 |
+| 7 | 50.7886 | 15.73555 | 1986 | 23.65966 | 1321 |
+| 8 | 51.0246 | 15.80445 | 2472 | 32.45878 | 1204 |
+| 강제 D | 53.0000 | 0.05282 | 147922 | 0.02395 | 326230 |
+| 강제 U | 53.0000 | 0.18017 | 43362 | 0.06199 | 126028 |
+
+강제 U 한 번이면 설명 적중이 53%로 8개 기록보다 높다. 반면 현재와 다음 F의 순가치 개선은 모두 8개 기록 쪽이 더 크다. 과거의 실제 상태 추정에도 도움이 되기 때문이다.
+
+### 같은 기록에서 서로 다른 처방이 나오는 두 환경
+
+MIRACH에서 기본 과정 S는 각 이력에서 1/8 또는 7/8 확률로 부호가 바뀐다. 시점마다 독립인 J가 1/4 확률로 −1이다. P에서는 실제 사건 T=SJ를 기록한다. R에서는 T=S이고 기록할 때만 J가 곱해진다. 두 환경의 기록기 입력은 항상 SJ다. 같은 난수를 쓰면 모든 길이의 관측을 한 비트도 다르지 않게 만들 수 있다. 길이 1~8에서는 숨은 경로를 직접 합산한 값도 일치했다.
+
+8개 기록 중 현재 원인에 대한 최선의 판단이 엇갈리는 경우는 256종 중 54종이고, 실제 질량은 **19.2273%**다. 예를 들어 `10011011`을 보면 P에서 현재 U일 확률은 50.0527%, R에서는 39.4341%다. 다음 원인은 두 설명이 같은 쪽을 고르지만 확신의 강도에 따라 F를 위해 언제 확인할지가 바뀐다.
+
+| 시점 | 참 환경 | 자기 설명 원인 적중 % | 오인 시 원인 적중 % | 오인 비용 μ | 혼합 비용 μ |
+| --- | --- | --- | --- | --- | --- |
+| 현재 | P | 62.063 | 60.847 | 41.291 | 9.427 |
+| 현재 | R | 58.350 | 56.715 | 37.797 | 9.311 |
+| 다음 | P | 52.349 | 52.349 | 4.935 | 1.165 |
+| 다음 | R | 54.698 | 54.698 | 4.812 | 1.389 |
+
+서로 다른 목표로 재검사할 기록 하나를 고른 KOCHAB의 결과다. P에서 같은 사건을 다시 읽으면 원래의 J가 유지되고, R에서는 기록기의 J가 새로 뽑힌다. 새 사건 대조는 둘 다 J를 새로 뽑는다. 같은 명목 상태 S를 유지한다.
+
+| 다시 읽을 곳을 고르는 기준 | 설명 적중 % | 현재 원인 적중 % | 다음 원인 적중 % |
+| --- | --- | --- | --- |
+| 추가 없음 | 50.0000 | 59.9378 | 53.5235 |
+| 8번 고정 | 51.0800 | 65.5672 | 53.5261 |
+| 설명 판별 | 52.9288 | 59.9408 | 53.5342 |
+| 현재 원인 | 50.7049 | 65.5672 | 53.5286 |
+| 다음 원인 | 50.7752 | 59.9394 | 54.8205 |
+| 새 사건에서 현재 원인 | 50.0000 | 61.8754 | 53.5294 |
+
+설명 판별에 좋은 위치를 고르면 현재 원인 적중은 거의 그대로다. 현재 원인을 맞히려는 선택은 8번 고정과 같은 적중률을 얻는다. MERAK은 8개 위치와 두 종류의 재검사 중 **F 순가치**가 가장 높은 검사를 고른다. 항상 최선 열은 검사를 반드시 한 번 하는 조건이며 선택 열에서는 생략도 가능하다. 둘 다 검사 없이 예측한 결과와 비교했다.
+
+| 시점 | 공유 횟수 | 선택 검사율 % | 검사 전 F % | 선택 후 F % | 항상 최선 μ | 선택 μ |
+| --- | --- | --- | --- | --- | --- | --- |
+| 현재 | 1 | 0.000 | 52.05120 | 52.05120 | -7722.845 | 0.000 |
+| 현재 | 16 | 0.000 | 52.05120 | 52.05120 | -398.626 | 0.000 |
+| 현재 | 64 | 0.000 | 52.05120 | 52.05120 | -32.415 | 0.000 |
+| 현재 | 256 | 86.000 | 52.05120 | 52.06796 | 59.138 | 61.354 |
+| 현재 | 1024 | 99.642 | 52.05120 | 52.06841 | 82.026 | 82.029 |
+| 다음 | 1 | 0.000 | 52.03193 | 52.03193 | -7804.434 | 0.000 |
+| 다음 | 16 | 0.000 | 52.03193 | 52.03193 | -480.216 | 0.000 |
+| 다음 | 64 | 0.000 | 52.03193 | 52.03193 | -114.005 | 0.000 |
+| 다음 | 256 | 0.000 | 52.03193 | 52.03193 | -22.452 | 0.000 |
+| 다음 | 1024 | 78.382 | 52.03193 | 52.03490 | 0.436 | 0.761 |
+
+현재를 예측하는 256회 조건에서는 86%만 8번을 다시 읽는다. 다음을 예측하는 1024회 조건에서는 약 78.38%만 7번을 읽고 그중 일부는 새 사건을 고른다. 64회 이내에서는 두 경우 모두 검사를 생략한다.
+
+<details>
+<summary>별도 장치를 통제해 원인 설명을 가리는 비용</summary>
+
+SABIK에서 S를 U에 고정하면 두 설명 모두 일치 확률이 46/50이다. 실제 T를 U로 고정하면 P에서 49/50, R에서 46/50이다. T를 D에 고정하면 37/50과 40/50이다. 목표 이력의 실제 원인은 전혀 주지 않는다. 증가량은 장치 시험 비용을 빼기 전 값이다.
+
+| 고정 | 횟수 | 설명 적중 % | 현재 증가 μ | 현재 회수 횟수 | 다음 증가 μ | 다음 회수 횟수 |
+| --- | --- | --- | --- | --- | --- | --- |
+| S_U | 8 | 50.0000 | 0.0000 | — | 0.0000 | — |
+| T_U | 1 | 53.0000 | 0.1618 | 48299 | 0.0274 | 285577 |
+| T_U | 8 | 66.8772 | 1.1975 | 52191 | 0.1871 | 334126 |
+| T_U | 32 | 80.1794 | 3.8848 | 64354 | 0.5628 | 444171 |
+| T_D | 1 | 53.0000 | 0.0582 | 134332 | 0.0037 | 2115715 |
+| T_D | 8 | 58.0325 | 0.3474 | 179884 | 0.0478 | 1307897 |
+| T_D | 32 | 65.8077 | 1.2250 | 204077 | 0.1866 | 1340122 |
+
+IZAR에서는 최대 8번까지 다음 시험 방향과 멈출 때를 함께 고른다. 아래 숫자는 시험비를 차감한 결과다. 시험을 전혀 하지 않는 선택도 허용한다.
+
+| 시점 | 공유 횟수 | 평균 검사 수 | 비용 차감 증가 μ | 최선 고정 대비 μ |
+| --- | --- | --- | --- | --- |
+| 현재 | 16384 | 0.000 | 0.00000 | 0.000000 |
+| 현재 | 65536 | 6.875 | 0.28620 | 0.042343 |
+| 현재 | 262144 | 7.843 | 0.96205 | 0.002937 |
+| 현재 | 1048576 | 7.985 | 1.13802 | 0.000095 |
+| 다음 | 16384 | 0.000 | 0.00000 | 0.000000 |
+| 다음 | 65536 | 0.000 | 0.00000 | 0.000000 |
+| 다음 | 262144 | 0.000 | 0.00000 | 0.000000 |
+| 다음 | 1048576 | 7.843 | 0.12847 | 0.001020 |
+
+8번으로 설명을 알아맞힐 때는 U만 쓰면 66.87721%, 방향을 바꾸면 66.87754%다. 반면 F 순가치를 최대로 만드는 데에는 시험한 모든 공유 횟수에서 U만 허용해도 같은 최적값을 얻었다. 아래의 사건 재검사와 달리 장치 시험에서는 설명만 공유된다.
+
+</details>
+
+
+### 재검사 위치를 배운 내부 기억
+
+ELNATH에서 초기화마다 131,072개 이력을 새로 만들었다. 최근 6·7·8번의 관측을 쓰고 훈련 중에는 같은 사건의 7번과 8번 재검사를 모두 관측했다. 한 사건의 실제 현재와 다음 원인을 재는 보조 관측 각 32개로 학습했다. 원인 이름, 생성 설명, F 정답은 주지 않았다. 학습에는 실제 원인에 따라 분포가 달라지는 보조 센서가 필요하다. 학습한 것은 확인 전후의 확률이고, 어느 검사를 살지 고르는 계산과 ZENITH 정책은 외부에 고정했다. 같은 사건의 세 갈래와 보조 관측을 독립 사례로 세지 않았다.
+
+MEGREZ의 내부 경로는 학습 파라미터 53개로 0번 순환 행렬의 앞 세 헤드에 과거 부호를 하나씩 저장한다. 네 번째에는 미검사, 7번 불일치·일치, 8번 불일치·일치를 구분해 쓴다. 한 번 쓴 상태를 두 시점에 같이 사용한다. ALKAID에서 검사 전 판단을 유지했을 때와 검사 후 판단을 바꿨을 때의 차이를 각 갈래의 예측으로 추정한다. 훈련에서 얻은 빈도로 가중하고 비용을 넘을 때만 검사한다.
+
+아래의 선택 위치는 `000`부터 `111`까지 순서대로 표시했다. 0은 생략이다. 현재 256회와 다음 1024회는 사전 등록한 주 비교다. 원인 적중, F 적중과 순이익은 서로 다른 지표다.
+
+| 시점 | 초기화 | 선택 위치 8개 | 검사율 % | 원인 적중 % | 생략 F % | 선택 F % | 선택 순이익 μ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 현재 | 1673101 | 0·8·0·8·0·8·0·8 | 86.00 | 65.480 | 52.04899 | 52.06745 | 61.229 |
+| 현재 | 1673102 | 0·8·0·8·0·8·0·8 | 86.00 | 65.480 | 52.04873 | 52.06885 | 61.171 |
+| 현재 | 1673103 | 0·8·0·8·0·8·0·8 | 86.00 | 65.480 | 52.04956 | 52.06818 | 61.270 |
+| 다음 | 1673101 | 0·0·0·0·0·0·0·0 | 0.00 | 52.531 | 52.02864 | 52.02864 | 0.000 |
+| 다음 | 1673102 | 0·0·0·0·0·0·0·0 | 0.00 | 52.531 | 52.03575 | 52.03575 | 0.000 |
+| 다음 | 1673103 | 7·0·7·0·0·7·0·7 | 76.33 | 53.928 | 52.03005 | 52.03238 | 0.317 |
+
+현재에서는 마지막 기록이 1일 때만 8번을 재검사했다. 세 초기화 모두 ALHENA가 구한 최적의 검사 선택과 같다. 다음 시점에서는 두 번은 재검사를 전부 생략했고 한 번만 7번을 골랐다. 그때에도 7번을 골라야 하는 이력을 전부 맞히지 못했다.
+
+다음 표는 **해당 법칙을 정확히 아는 최적 정책과 비교한 순가치 차이**다. 단위는 μ이고 0에 가까울수록 좋다. 표 머리의 101~103은 초기화 끝 세 자리다. 원래 법칙에서 선형 대조가 세 초기화의 두 시점 모두에서 내부 쓰기를 앞섰다.
+
+| 방식 | 현재 101 | 현재 102 | 현재 103 | 다음 101 | 다음 102 | 다음 103 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 내부 | -0.138 | -0.207 | -0.149 | -1.787 | -3.287 | -1.641 |
+| 직접 전개 | -0.138 | -0.207 | -0.149 | -1.787 | -3.287 | -1.641 |
+| 선형 | -0.015 | -0.137 | -0.039 | -1.528 | -2.684 | -1.263 |
+| 비선형 | -0.130 | -0.189 | -0.045 | -0.089 | -0.197 | -0.083 |
+| 출력 보정 | -0.078 | -0.177 | -0.073 | -0.118 | -0.256 | -0.044 |
+| 빈도 표 | -0.039 | -0.197 | -0.047 | -0.415 | -0.220 | -0.266 |
+| 재검사 삭제 | -61.367 | -61.378 | -61.419 | -1.787 | -3.287 | -1.958 |
+| 재검사 반전 | -796.752 | -811.922 | -804.487 | -16.220 | -3.287 | -72.357 |
+| 전체 쓰기 제거 | -647.692 | -260.544 | -206.510 | -14.656 | -36.949 | -102.130 |
+| 전체 쓰기 반전 | -976.832 | -1005.149 | -1126.862 | -37.705 | -61.206 | -116.420 |
+
+환경을 하나씩 바꾸고 각 방식 자체의 검사 생략과 비교했다. 첫 숫자 열은 법칙을 알려 준 경로에서의 증가량이다. 생략했을 때의 값이 달라서 학습 경로의 증가량이 이 열보다 클 수 있다. 절대 순가치는 별도로 검산했다.
+
+| 시점 | 조건 | 최적 선택 μ | 학습 101 μ | 학습 102 μ | 학습 103 μ |
+| --- | --- | --- | --- | --- | --- |
+| 현재 | 원래 법칙 | 61.303 | 61.229 | 61.171 | 61.270 |
+| 현재 | 전환율 변경 | 62.734 | 63.005 | 63.560 | 63.231 |
+| 현재 | 일시 반전 1/8 | 87.342 | 88.008 | 86.716 | 88.053 |
+| 현재 | 일시 반전 3/8 | 36.314 | 34.246 | 35.220 | 34.212 |
+| 현재 | 새 사건 | 0.000 | -30.662 | -30.372 | -31.300 |
+| 다음 | 원래 법칙 | 1.534 | 0.000 | 0.000 | 0.317 |
+| 다음 | 전환율 변경 | 0.000 | 0.000 | 0.000 | -6.276 |
+| 다음 | 일시 반전 1/8 | 16.793 | 0.000 | 0.000 | 9.267 |
+| 다음 | 일시 반전 3/8 | 0.000 | 0.000 | 0.000 | -6.528 |
+| 다음 | 새 사건 | 1.277 | 0.000 | 0.000 | 0.735 |
+
+8번 검사가 다른 사건으로 바뀐 경우 현재 순이익은 세 번 모두 음수였다. 다음 시점에서도 전환율이나 일시 반전이 달라지면 손해를 보기도 했다.
+
+MINTAKA는 과거 한 비트를 고치는 세 경우와 검사 상태를 다른 값으로 바꾸는 네 경우를 40상태에 적용했다. 한 묶음은 정정·철회·재적용이다. 영향 없는 헤드를 유지했고 2,520회 대조에서 내부 상태와 두 예측이 모두 처음부터 다시 계산한 결과와 정확히 같았다. 아래 두 개씩 쓴 수는 현재·다음 순이다. 정책값은 ZENITH에서 집계한 행동의 성과 벡터다.
+
+| 초기화 | 변경 묶음 | 복원 대조 | 재검사 삭제 시 원인 변경 | 삭제 시 F 정책값 변경 | 직접 전개 최대 오차 |
+| --- | --- | --- | --- | --- | --- |
+| 1673101 | 280 | 840 | 4·4 | 28·24 | 1.67e-16 |
+| 1673102 | 280 | 840 | 4·1 | 29·26 | 2.22e-16 |
+| 1673103 | 280 | 840 | 4·5 | 26·28 | 2.22e-16 |
+
+실제 순환 판독과 축약 판독, 쓰기를 직접 전개한 판독 사이에서 원인 결정과 정책값의 차이는 0건이었다. 순환 행렬에 쓰는 한 헤드의 변화가 s·uvᵀ이고 판독 방향이 d이면 출력 변화는 s(dᵀu)vᵀ다. 직접 경로도 이 식을 사용해 네 번째 행렬의 변경분을 만들지 않고 같은 결과를 낼 수 있다.
+
+### 재검사 자체를 믿어도 되는지 확인하기
+
+한 이력에서 P일 확률을 α, 같은 사건과 다시 연결될 확률을 η라 하자. MIMOSA에서 A는 (1/4, 1), B는 (3/4, 1/3)이다. 앞 절의 ALGOL과 별도 설정이다. 두 환경에서 P이면서 원래의 J가 유지되는 확률 αη는 1/4이다. 이 밖의 경우에는 J를 다시 뽑는다. 과거 세 비트와 한 번의 재검사만 보면 7번을 골라도 8번을 골라도 두 설명의 총변동거리가 0이다.
+
+아래의 차이는 두 환경에서 최선의 원인 결정이 엇갈리는 확률이다. 오판 비용은 반대 환경을 가정해 검사 위치와 이후 행동을 모두 정했을 때 잃는 F 순가치다.
+
+| 시점 | 검사 없음 차이 % | 7번 뒤 차이 % | 8번 뒤 차이 % | A 오판 비용 μ | B 오판 비용 μ |
+| --- | --- | --- | --- | --- | --- |
+| 현재 | 0.0000 | 0.0000 | 10.0943 | 12.220 | 9.691 |
+| 다음 | 0.0000 | 0.0000 | 0.0000 | 5.628 | 2.889 |
+
+**8번 재검사까지 받은 뒤에도** 현재 원인 판단이 엇갈리는 질량이 10.0943%다. NAOS는 한 사건을 두 번 더 읽는 방법과 두 사건을 한 번씩 더 읽는 방법을 구분했다. 호출마다 연결이 새로 정해지는 경우를 call, 같은 사건 안에서는 고정되는 경우를 event, 전체 이력에서 고정되는 경우를 history로 적었다.
+
+| 연결 단위 | 두 재검사 곱 A·B | 두 사건 네 관측 곱 A·B | 한 사건 설명 적중 % | 두 사건 설명 적중 % |
+| --- | --- | --- | --- | --- |
+| call | 7/16·5/16 | 19/64·13/64 | 50.18000 | 50.00778 |
+| event | 7/16·7/16 | 19/64·13/64 | 50.00000 | 50.00778 |
+| history | 7/16·7/16 | 19/64·19/64 | 50.00000 | 50.00000 |
+
+일치 비트 X를 Y=(50X−43)/6으로 바꾸면, 원래 기록과 재검사의 곱은 평균 (1+3αη)/4다. 호출이 독립이면 두 재검사의 곱 평균은 (1+3αη²)/4다. 두 사건의 연결이 독립이면 각 사건의 원래 기록과 재검사 네 값의 곱 평균은 (1+6αη+9αη²)/16이다. 따라서 a=αη가 양수이고 b=αη²도 구할 수 있으면 η=b/a, α=a²/b다. 한 이력 전체의 연결이 고정되면 기록의 생성 방식은 ‘P이면서 연결됨’ 한 조건으로만 갈린다. 이 실험의 두 방법으로는 나눌 수 없다. 독립 조건에서도 한 이력의 설명 적중은 50%에 가깝다. 이론상 식별할 수 있어도 적은 표본으로는 믿기 어렵다.
+
+### 장치 신뢰도에 따라 쓰기를 바꾼 결과
+
+이제 α=1/2을 **알고** 장치가 η=0 또는 1이라고 가정한다. MENKAR는 예측에 쓸 사건들과 독립인 이력에서 원래의 기록과 재검사가 모두 불일치하는 비율을 본다. 새 사건을 반환하는 장치에서 2.32%, 같은 사건을 반환하는 장치에서 2.86%다. 아래는 이항 분포 전체로 계산한 값이다.
+
+| 보정 이력 | 장치 적중 % | 새 사건 오판 % | 같은 사건 오판 % | 보정비 |
+| --- | --- | --- | --- | --- |
+| 0 | 50.0000 | 100.0000 | 0.0000 | 0 |
+| 128 | 57.6892 | 34.5867 | 50.0349 | 1 |
+| 1024 | 70.7345 | 27.7010 | 30.8300 | 8 |
+| 8192 | 93.8361 | 5.9639 | 6.3638 | 64 |
+
+RUCHBAH는 장치마다 이력 65,536개씩 새로 만들었다. 두 장치의 정체는 훈련에서만 알려 줬다. 장치에 따라 쓰기를 달리하는 내부 경로는 73개 파라미터를 학습했다. 앞의 세 헤드는 공유한다. 확인 결과가 들어왔을 때 두 장치용 쓰기의 가중평균으로 네 번째 헤드를 고친다. 학습 때 보지 않은 중간 가중치는 별도 보정 이력에서 추정한다. SARGAS의 **무시**는 보정 정보를 쓰지 않고 반반으로 놓는 경우, **택일**은 가능성이 더 큰 장치만 믿는 경우, **보간**은 같은 사건일 사후확률을 1/64 단위로 반올림해 사용하는 경우다.
+
+아래는 두 장치 평균에서 보정 정보를 무시했을 때 대비 순가치 변화다. 재검사 비용을 차감했으며 보정비는 회수 횟수로 따로 보인다. 마지막 열은 8192개 보정 이력을 실제로 구입할 때 필요한 판단 수다.
+
+| 시점 | 초기화 | 128 보간 μ | 1024 보간 μ | 8192 택일 μ | 8192 보간 μ | 장치 확정 μ | 8192 보간 회수 횟수 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 현재 | 1674101 | 0.2065 | 1.8387 | 8.7597 | 8.9990 | 11.3679 | 7111930 |
+| 현재 | 1674102 | -1.0471 | -0.3074 | 7.3160 | 7.5307 | 9.7793 | 8498568 |
+| 현재 | 1674103 | 0.3725 | 2.3258 | 10.5036 | 10.4885 | 13.3543 | 6101922 |
+| 다음 | 1674101 | -0.0031 | 0.0077 | 0.0031 | 0.0032 | -0.0016 | 19869248080 |
+| 다음 | 1674102 | -0.4928 | -0.5917 | -0.5470 | -0.5586 | -0.5538 | — |
+| 다음 | 1674103 | 0.0045 | -0.0055 | -0.0213 | -0.0168 | -0.0202 | — |
+
+현재 예측에서 평균 순가치는 7.531~10.488μ 늘었지만, 보정비를 회수하려면 약 **610만~850만 번**의 판단이 필요하다. 다음 예측의 평균 이득은 일관되지 않았다. 보정 이력을 8192개 쓴 현재 결과를 장치별로 나누면 아래와 같다.
+
+| 초기화 | 대상 | 검사율 % | 생략 F % | 무시 F % | 보간 F % | 무시 대비 μ | 생략 대비 μ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1674101 | 같은 사건 | 85.34 | 52.04808 | 52.06802 | 52.06771 | 0.814 | 60.346 |
+| 1674101 | 새 사건 | 29.58 | 52.04808 | 52.06094 | 52.05128 | 17.184 | -4.348 |
+| 1674101 | 평균 | 57.46 | 52.04808 | 52.06448 | 52.05949 | 8.999 | 27.999 |
+| 1674102 | 같은 사건 | 81.54 | 52.05120 | 52.06301 | 52.06600 | 4.856 | 55.780 |
+| 1674102 | 새 사건 | 6.38 | 52.05120 | 52.05751 | 52.05172 | 10.205 | -1.163 |
+| 1674102 | 평균 | 43.96 | 52.05120 | 52.06026 | 52.05886 | 7.531 | 27.308 |
+| 1674103 | 같은 사건 | 85.55 | 52.05041 | 52.07074 | 52.06685 | 0.089 | 60.655 |
+| 1674103 | 새 사건 | 27.20 | 52.05041 | 52.06321 | 52.05394 | 20.888 | -5.078 |
+| 1674103 | 평균 | 56.37 | 52.05041 | 52.06697 | 52.06039 | 10.488 | 27.789 |
+
+장치 보정을 무시할 때보다 두 장치에서 순가치가 개선됐다. 그러나 평균 F 적중은 세 번 모두 감소했다. 보정으로 불필요한 검사를 덜 한 효과가 들어 있다. 새 사건만 돌려주는 장치에서는 검사를 생략하는 쪽의 순가치가 여전히 1.163~5.078μ 높았다. 두 장치에서 모두 생략을 이긴다는 주 가설은 기각했다.
+
+같은 장치 추정을 허용한 대조를 비교했다. 이 표는 8192개 보정 이력을 사용해 두 장치를 반반 섞은 결과다. 양수는 대조가 내부 쓰기보다 앞선 경우다. 직접 전개와는 전부 동점이고, 비선형 직접 계산과 출력 보정이 두 시점에서 모두 앞섰다.
+
+| 시점 | 초기화 | 내부 순가치 | 직접 전개 차이 μ | 선형 차이 μ | 비선형 차이 μ | 출력 보정 차이 μ |
+| --- | --- | --- | --- | --- | --- | --- |
+| 현재 | 1674101 | 0.50510032 | 0.000 | 0.405 | 0.526 | 0.543 |
+| 현재 | 1674102 | 0.50509921 | 0.000 | 1.550 | 1.701 | 1.540 |
+| 현재 | 1674103 | 0.50510007 | 0.000 | 0.766 | 0.554 | 0.590 |
+| 다음 | 1674101 | 0.50496412 | 0.000 | 0.516 | 2.097 | 2.225 |
+| 다음 | 1674102 | 0.50496560 | 0.000 | -0.787 | 0.674 | 0.676 |
+| 다음 | 1674103 | 0.50496518 | 0.000 | 0.120 | 1.018 | 0.680 |
+
+SHAULA에서는 0과 1/2 사이, 1/2과 1 사이를 양방향으로 고쳤다. 재검사 기록이 있는 32상태만 바뀌었다. 세 헤드는 고정했고 1,440회 대조에서 정정·철회·재적용 뒤 네 번째 헤드와 예측이 모두 복원됐다. 두 수는 현재·다음 순이다. 원인 변경은 이진 결정을 센 것으로, 확률이나 정책값이 바뀌어도 이진 결정은 그대로일 수 있다.
+
+| 초기화 | 변경 묶음 | 복원 대조 | 원인 변경 합계 | 정책값 변경 합계 | 실제 판독·전개 최대 오차 |
+| --- | --- | --- | --- | --- | --- |
+| 1674101 | 160 | 480 | 4·0 | 112·86 | 1.67e-16 |
+| 1674102 | 160 | 480 | 0·0 | 96·80 | 2.22e-16 |
+| 1674103 | 160 | 480 | 4·0 | 78·70 | 2.22e-16 |
+
+### 비용을 감안하면 검사하지 않는 편이 더 나은 경우
+
+WEZEN은 현재 256회 조건에서 장치 종류까지 알려 줬다. 먼저 이력을 관측하고 가능한 두 검사를 각각 시행한다고 가정해 검사 전후 최적 정책의 기대 순가치 차이를 구했다. 한 번의 추가 검사 비용은 30.517578μ다. 각 행에서 검사한다면 어느 쪽을 고르는 게 가장 좋은지와 그때의 생략 대비 순이익을 보인다.
+
+| 기록 | 같은 사건 위치 | 256회 순이익 μ | 첫 회수 | 새 사건 위치 | 256회 순이익 μ | 첫 회수 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `000` | 8 | -21.732 | 890 | 8 | -26.563 | 1976 |
+| `001` | 8 | 79.184 | 72 | 8 | -4.217 | 298 |
+| `010` | 8 | -21.732 | 890 | 8 | -26.563 | 1976 |
+| `011` | 8 | 79.184 | 72 | 8 | -4.217 | 298 |
+| `100` | 8 | -14.725 | 495 | 8 | -24.410 | 1280 |
+| `101` | 8 | 70.021 | 78 | 8 | -9.170 | 366 |
+| `110` | 8 | -14.725 | 495 | 8 | -24.410 | 1280 |
+| `111` | 8 | 70.021 | 78 | 8 | -9.170 | 366 |
+
+새 사건일 때 가장 유리한 경우조차 −4.217μ다. 각 행에서 검사할 확률에 해당 행의 순이익과 이력 확률을 곱해 더하면 전체 순이익의 상한을 얻는다. 그러므로 이 장치에서 양의 확률로 검사하는 정책은 256회 조건에서 최적 생략에 진다. 한 번이라도 이득이 가능한 최초의 공유 횟수는 새 사건 298회, 같은 사건 72회다. 이는 **현재의 세 기록과 검사 후보 두 개, 비용 및 이 생성 법칙**에서 성립하는 경계다.
+
+PHACT는 장치 사후확률을 1/64로 반올림하지 않고, 두 장치의 결합 질량을 섞은 뒤 검사와 이후 행동을 함께 최적화했다. 유한한 이항 분포의 모든 항을 순회하며 두 확률이 모두 배정밀도에서 0이 되는 항만 생략했다. 정규화 후 총합과 1의 차이는 최대 1.12×10⁻¹⁶이다. 아래 μ는 검사 생략 대비 값이다. 보정비 회수는 장치 정보를 무시할 때와 비교했다.
+
+| 장치 판정 | 같은 사건 μ | 새 사건 μ | 평균 μ | 평균 검사율 % | 평균 F % | 무시 대비 보정비 회수 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 무시 | 55.500 | -15.037 | 20.231 | 86.000 | 52.06285 | — |
+| 128 택일 | 30.630 | -10.395 | 10.117 | 36.357 | 52.05537 | — |
+| 128 보간 | 55.115 | -14.100 | 20.507 | 86.000 | 52.06249 | 3621148 |
+| 1024 택일 | 42.403 | -8.326 | 17.039 | 41.655 | 52.05678 | — |
+| 1024 보간 | 55.227 | -10.924 | 22.152 | 77.798 | 52.06158 | 4166169 |
+| 8192 택일 | 57.402 | -1.793 | 27.805 | 42.828 | 52.05789 | 8450866 |
+| 8192 보간 | 59.304 | -2.225 | 28.539 | 48.918 | 52.05868 | 7703466 |
+| 정확히 앎 | 61.303 | 0.000 | 30.651 | 43.000 | 52.05816 | — |
+
+택일은 확률이 높은 쪽을 확정한 뒤 행동하므로 기대 순가치의 상한이 아니다. 예를 들어 128개에서 최빈 장치를 그대로 믿으면 평균 10.117μ를 얻지만 확률을 반영하면 20.507μ를 얻는다. 검산에서는 같은 표본 수로 두 장치의 가능성을 모두 반영한 최적값과 각 경로의 평균을 비교했다.
+
+보정 이력 8192개에서도 직접 계산 최선의 평균 이익 28.539μ와 새 사건에서의 손실 2.225μ가 함께 나타난다. 장치를 정확히 알면 새 사건을 검사하지 않아 그 손실이 사라진다. 두 장치에서 유한한 보정 기록의 모든 개수에 양의 확률이 있으므로, 오분류가 절대 없는 관측으로 두 장치를 구분할 수 없다. 같은 사건에서의 이득과 새 사건에서의 손해를 나누어 평가할 이유다.
+
+
+### 재현과 다음 실험 · 사건 연결을 신뢰하는 기준
+
+| 실험 | 등록 | 구현 | 결과 | 파일 |
+|---|---|---|---|---|
+| ALGOL | [4d6c45a48](https://github.com/JDeun/relational-tool-memory/commit/4d6c45a48091c4c95fefc6ff07db307922f2f3b8) | [a1c3c6201](https://github.com/JDeun/relational-tool-memory/commit/a1c3c6201c7eeabc5ff343cc58b4063860b50fee) | [0b76b108e](https://github.com/JDeun/relational-tool-memory/commit/0b76b108e66cbc0ef0c3fc2c594a846d0f1d0eb0) | [코드](../research/evaluations/rtm_repair_memodaydory_algol.py) · [검사](../tests/test_repair_memodaydory_algol.py) · [결과](../research/results/rtm-dory2-algol-4d6c45a48/algol.json) |
+| HADAR | [4d6c45a48](https://github.com/JDeun/relational-tool-memory/commit/4d6c45a48091c4c95fefc6ff07db307922f2f3b8) | [0228812bf](https://github.com/JDeun/relational-tool-memory/commit/0228812bfee20ea56585412b840efbd79e8a038d) | [94ae75fa0](https://github.com/JDeun/relational-tool-memory/commit/94ae75fa073dfe2d0b1bed3af1a2d5c8cf0540f7) | [코드](../research/evaluations/rtm_repair_memodaydory_hadar.py) · [검사](../tests/test_repair_memodaydory_hadar.py) · [결과](../research/results/rtm-dory2-hadar-4d6c45a48/hadar.json) |
+| MIRACH | [4d6c45a48](https://github.com/JDeun/relational-tool-memory/commit/4d6c45a48091c4c95fefc6ff07db307922f2f3b8) | [071392a1d](https://github.com/JDeun/relational-tool-memory/commit/071392a1d98bc6167054671eb498a02ce8e8681e) | [5b3f86209](https://github.com/JDeun/relational-tool-memory/commit/5b3f8620999efffe04137fe6a038750ff6ec3b13) | [코드](../research/evaluations/rtm_repair_memodaydory_mirach.py) · [검사](../tests/test_repair_memodaydory_mirach.py) · [결과](../research/results/rtm-dory2-mirach-4d6c45a48/mirach.json) |
+| KOCHAB | [4d6c45a48](https://github.com/JDeun/relational-tool-memory/commit/4d6c45a48091c4c95fefc6ff07db307922f2f3b8) | [77e312a45](https://github.com/JDeun/relational-tool-memory/commit/77e312a450291fa3cb87b78be8ad93eaf529b5e6) | [b69d88a36](https://github.com/JDeun/relational-tool-memory/commit/b69d88a3664672ba7cb6ee42b672aab03e2a7ff4) | [코드](../research/evaluations/rtm_repair_memodaydory_kochab.py) · [검사](../tests/test_repair_memodaydory_kochab.py) · [결과](../research/results/rtm-dory2-kochab-4d6c45a48/kochab.json) |
+| MERAK | [63c25c551](https://github.com/JDeun/relational-tool-memory/commit/63c25c551e86e10c3f5e11a397108c381bb35f50) | [d5aaaeff7](https://github.com/JDeun/relational-tool-memory/commit/d5aaaeff73c60b9b83abbfa66bfac59bba1ce545) | [09284a612](https://github.com/JDeun/relational-tool-memory/commit/09284a6124656e536dfe3a4d7e914ec4a52a88c5) | [코드](../research/evaluations/rtm_repair_memodaydory_merak.py) · [검사](../tests/test_repair_memodaydory_merak.py) · [결과](../research/results/rtm-dory2-merak-63c25c551/merak.json) |
+| SABIK | [63c25c551](https://github.com/JDeun/relational-tool-memory/commit/63c25c551e86e10c3f5e11a397108c381bb35f50) | [f9f9292da](https://github.com/JDeun/relational-tool-memory/commit/f9f9292da73c1d0d66816df2162ed282864f8f1a) | [61f320e2a](https://github.com/JDeun/relational-tool-memory/commit/61f320e2a6b19a096853bd48b5d4a78d477458a7) | [코드](../research/evaluations/rtm_repair_memodaydory_sabik.py) · [검사](../tests/test_repair_memodaydory_sabik.py) · [결과](../research/results/rtm-dory2-sabik-63c25c551/sabik.json) |
+| IZAR | [63c25c551](https://github.com/JDeun/relational-tool-memory/commit/63c25c551e86e10c3f5e11a397108c381bb35f50) | [ae721443d](https://github.com/JDeun/relational-tool-memory/commit/ae721443d463433037b323d3ddc47f2d4b208d6a) | [c3eaa9b44](https://github.com/JDeun/relational-tool-memory/commit/c3eaa9b447986f631bc859741d61a67499f9d68f) | [코드](../research/evaluations/rtm_repair_memodaydory_izar.py) · [검사](../tests/test_repair_memodaydory_izar.py) · [결과](../research/results/rtm-dory2-izar-63c25c551/izar.json) |
+| ELNATH | [1be5c1202](https://github.com/JDeun/relational-tool-memory/commit/1be5c12020856f56ec1274cf9100dce8da06062b) | [12d1f65b6](https://github.com/JDeun/relational-tool-memory/commit/12d1f65b6a29621baa93fd37b717d11dc62c216b) | [436c66b9c](https://github.com/JDeun/relational-tool-memory/commit/436c66b9c741a8c81d0c1508b207d4a4d6031238) | [코드](../research/evaluations/rtm_repair_memodaydory_elnath.py) · [검사](../tests/test_repair_memodaydory_elnath.py) · [결과](../research/results/rtm-dory2-elnath-1be5c1202/elnath.json) |
+| MEGREZ | [1be5c1202](https://github.com/JDeun/relational-tool-memory/commit/1be5c12020856f56ec1274cf9100dce8da06062b) | [a1c65ed59](https://github.com/JDeun/relational-tool-memory/commit/a1c65ed59d27a252df7f4d02fde22312ff3e2f13) | [366a070ed](https://github.com/JDeun/relational-tool-memory/commit/366a070edea51537fb1eecb5d20fc925b189d84a) | [코드](../research/evaluations/rtm_repair_memodaydory_megrez.py) · [검사](../tests/test_repair_memodaydory_megrez.py) · [결과](../research/results/rtm-dory2-megrez-1be5c1202/megrez.json) |
+| ALHENA | [1be5c1202](https://github.com/JDeun/relational-tool-memory/commit/1be5c12020856f56ec1274cf9100dce8da06062b) | [7934e6f4d](https://github.com/JDeun/relational-tool-memory/commit/7934e6f4d90e3498dfaa72a916782a7e9a2141ed) | [c8fbd06e3](https://github.com/JDeun/relational-tool-memory/commit/c8fbd06e323bfacd876e1e6b562290c1609d8d9a) | [코드](../research/evaluations/rtm_repair_memodaydory_alhena.py) · [검사](../tests/test_repair_memodaydory_alhena.py) · [결과](../research/results/rtm-dory2-alhena-1be5c1202/alhena.json) |
+| MINTAKA | [1be5c1202](https://github.com/JDeun/relational-tool-memory/commit/1be5c12020856f56ec1274cf9100dce8da06062b) | [1ed85309e](https://github.com/JDeun/relational-tool-memory/commit/1ed85309ea8602f50ddab87d683a16feca7cfaae) | [83b10c55c](https://github.com/JDeun/relational-tool-memory/commit/83b10c55ca86c8948c47110383f859fca78af1e0) | [코드](../research/evaluations/rtm_repair_memodaydory_mintaka.py) · [검사](../tests/test_repair_memodaydory_mintaka.py) · [결과](../research/results/rtm-dory2-mintaka-1be5c1202/mintaka.json) |
+| ALKAID | [1be5c1202](https://github.com/JDeun/relational-tool-memory/commit/1be5c12020856f56ec1274cf9100dce8da06062b) | [448929e46](https://github.com/JDeun/relational-tool-memory/commit/448929e469f0b598b48a30e6debe66ebbf2aa048) | [fd9c84440](https://github.com/JDeun/relational-tool-memory/commit/fd9c84440b7e0b034dc789e013a1a3806043b077) | [코드](../research/evaluations/rtm_repair_memodaydory_alkaid.py) · [검사](../tests/test_repair_memodaydory_alkaid.py) · [결과](../research/results/rtm-dory2-alkaid-1be5c1202/alkaid.json) |
+| MIMOSA | [6a4770b79](https://github.com/JDeun/relational-tool-memory/commit/6a4770b795f91caf663caee310f1df7d3374ba23) | [0bed1192c](https://github.com/JDeun/relational-tool-memory/commit/0bed1192c3744a8d95b9032c4d66703a03647ba2) | [f20c8ade8](https://github.com/JDeun/relational-tool-memory/commit/f20c8ade84a110f2a11e488fbe8070636900a8c0) | [코드](../research/evaluations/rtm_repair_memodaydory_mimosa.py) · [검사](../tests/test_repair_memodaydory_mimosa.py) · [결과](../research/results/rtm-dory2-mimosa-6a4770b79/mimosa.json) |
+| NAOS | [6a4770b79](https://github.com/JDeun/relational-tool-memory/commit/6a4770b795f91caf663caee310f1df7d3374ba23) | [ae9ae797e](https://github.com/JDeun/relational-tool-memory/commit/ae9ae797ea85f42b54046e8a39e8acc98d4daaf3) | [e1c4a6916](https://github.com/JDeun/relational-tool-memory/commit/e1c4a6916db58e663f519232f25292ec9ad0573e) | [코드](../research/evaluations/rtm_repair_memodaydory_naos.py) · [검사](../tests/test_repair_memodaydory_naos.py) · [결과](../research/results/rtm-dory2-naos-6a4770b79/naos.json) |
+| MENKAR | [6a4770b79](https://github.com/JDeun/relational-tool-memory/commit/6a4770b795f91caf663caee310f1df7d3374ba23) | [fcfa72d3f](https://github.com/JDeun/relational-tool-memory/commit/fcfa72d3f8c44500a698770f3be932f6250c84b3) | [2d3009745](https://github.com/JDeun/relational-tool-memory/commit/2d3009745329ccc5a8318195cd1fe3cbd45c44f8) | [코드](../research/evaluations/rtm_repair_memodaydory_menkar.py) · [검사](../tests/test_repair_memodaydory_menkar.py) · [결과](../research/results/rtm-dory2-menkar-6a4770b79/menkar.json) |
+| RUCHBAH | [6a4770b79](https://github.com/JDeun/relational-tool-memory/commit/6a4770b795f91caf663caee310f1df7d3374ba23) | [3a1440491](https://github.com/JDeun/relational-tool-memory/commit/3a14404918d2232217c2178ab2047893933124c0) | [fd068e22a](https://github.com/JDeun/relational-tool-memory/commit/fd068e22a24650773ad4676c71a5b406aee21fd7) | [코드](../research/evaluations/rtm_repair_memodaydory_ruchbah.py) · [검사](../tests/test_repair_memodaydory_ruchbah.py) · [결과](../research/results/rtm-dory2-ruchbah-6a4770b79/ruchbah.json) |
+| SARGAS | [6a4770b79](https://github.com/JDeun/relational-tool-memory/commit/6a4770b795f91caf663caee310f1df7d3374ba23) | [cac72bcf7](https://github.com/JDeun/relational-tool-memory/commit/cac72bcf72c74eee63264ccdb390673f06a5dd4a) | [185a75d63](https://github.com/JDeun/relational-tool-memory/commit/185a75d633063aab39bbfd9e2a517eeec5812fe5) | [코드](../research/evaluations/rtm_repair_memodaydory_sargas.py) · [검사](../tests/test_repair_memodaydory_sargas.py) · [결과](../research/results/rtm-dory2-sargas-6a4770b79/sargas.json) |
+| SHAULA | [6a4770b79](https://github.com/JDeun/relational-tool-memory/commit/6a4770b795f91caf663caee310f1df7d3374ba23) | [f07c7a1fc](https://github.com/JDeun/relational-tool-memory/commit/f07c7a1fcf7081a34209898f304611d5d233c891) | [dcd859131](https://github.com/JDeun/relational-tool-memory/commit/dcd8591319970470d97842ff58d9bbff6de19b63) | [코드](../research/evaluations/rtm_repair_memodaydory_shaula.py) · [검사](../tests/test_repair_memodaydory_shaula.py) · [결과](../research/results/rtm-dory2-shaula-6a4770b79/shaula.json) |
+| WEZEN | [11992df06](https://github.com/JDeun/relational-tool-memory/commit/11992df0622f625792fd6a55a56c83e64d2fa162) | [c573ef988](https://github.com/JDeun/relational-tool-memory/commit/c573ef9888452e555cf3d814a486f0a45b3a9104) | [560f474b5](https://github.com/JDeun/relational-tool-memory/commit/560f474b5591809ade3c8547d679a30a92b04024) | [코드](../research/evaluations/rtm_repair_memodaydory_wezen.py) · [검사](../tests/test_repair_memodaydory_wezen.py) · [결과](../research/results/rtm-dory2-wezen-11992df06/wezen.json) |
+| PHACT | [11992df06](https://github.com/JDeun/relational-tool-memory/commit/11992df0622f625792fd6a55a56c83e64d2fa162) | [4888be95c](https://github.com/JDeun/relational-tool-memory/commit/4888be95ca15f887f5b7cb9b923c149119319270) | [fe52d77db](https://github.com/JDeun/relational-tool-memory/commit/fe52d77db57f99297ca2637dd8ee7135df2d29b2) | [코드](../research/evaluations/rtm_repair_memodaydory_phact.py) · [검사](../tests/test_repair_memodaydory_phact.py) · [결과](../research/results/rtm-dory2-phact-11992df06/phact.json) |
+
+<details>
+<summary>공개 합성 계산 20개 재현</summary>
+
+연구 브랜치의 결과 커밋 [fe52d77db](https://github.com/JDeun/relational-tool-memory/commit/fe52d77db57f99297ca2637dd8ee7135df2d29b2)에서 새로 꺼낸 소스와 공개 합성 결과로 재현했다. 환경은 맥 CPU, Python 3.13.13, PyTorch 2.15.0, 배정밀도다. 루트 디렉터리에서 Bash로 실행한다. 학습과 검증 사이에는 고정된 같은 단계의 공개 결과 경로만 넘긴다. 서로 다른 라이브러리와 장치에서 실수 연산의 바이트 일치는 보장하지 않는다.
+
+```bash
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+dy=research/evaluations/rtm_repair_memodaydory
+python3 -m unittest test_repair_memodaydory_{algol,hadar,mirach,kochab,merak,sabik,izar,elnath,megrez,alhena,mintaka,alkaid,mimosa,naos,menkar,ruchbah,sargas,shaula,wezen,phact}
+python3 -S "${dy}_algol.py" > "$work/algol.json"
+cmp "$work/algol.json" research/results/rtm-dory2-algol-4d6c45a48/algol.json
+python3 -S "${dy}_hadar.py" > "$work/hadar.json"
+cmp "$work/hadar.json" research/results/rtm-dory2-hadar-4d6c45a48/hadar.json
+python3 -S "${dy}_mirach.py" > "$work/mirach.json"
+cmp "$work/mirach.json" research/results/rtm-dory2-mirach-4d6c45a48/mirach.json
+python3 -S "${dy}_kochab.py" > "$work/kochab.json"
+cmp "$work/kochab.json" research/results/rtm-dory2-kochab-4d6c45a48/kochab.json
+python3 -S "${dy}_merak.py" > "$work/merak.json"
+cmp "$work/merak.json" research/results/rtm-dory2-merak-63c25c551/merak.json
+python3 -S "${dy}_sabik.py" > "$work/sabik.json"
+cmp "$work/sabik.json" research/results/rtm-dory2-sabik-63c25c551/sabik.json
+python3 -S "${dy}_izar.py" > "$work/izar.json"
+cmp "$work/izar.json" research/results/rtm-dory2-izar-63c25c551/izar.json
+python3 "${dy}_elnath.py" > "$work/elnath.json"
+cmp "$work/elnath.json" research/results/rtm-dory2-elnath-1be5c1202/elnath.json
+python3 "${dy}_megrez.py" research/results/rtm-dory2-elnath-1be5c1202/elnath.json > "$work/megrez.json"
+cmp "$work/megrez.json" research/results/rtm-dory2-megrez-1be5c1202/megrez.json
+python3 -S "${dy}_alhena.py" > "$work/alhena.json"
+cmp "$work/alhena.json" research/results/rtm-dory2-alhena-1be5c1202/alhena.json
+python3 "${dy}_mintaka.py" research/results/rtm-dory2-megrez-1be5c1202/megrez.json > "$work/mintaka.json"
+cmp "$work/mintaka.json" research/results/rtm-dory2-mintaka-1be5c1202/mintaka.json
+python3 "${dy}_alkaid.py" research/results/rtm-dory2-megrez-1be5c1202/megrez.json > "$work/alkaid.json"
+cmp "$work/alkaid.json" research/results/rtm-dory2-alkaid-1be5c1202/alkaid.json
+python3 -S "${dy}_mimosa.py" > "$work/mimosa.json"
+cmp "$work/mimosa.json" research/results/rtm-dory2-mimosa-6a4770b79/mimosa.json
+python3 -S "${dy}_naos.py" > "$work/naos.json"
+cmp "$work/naos.json" research/results/rtm-dory2-naos-6a4770b79/naos.json
+python3 -S "${dy}_menkar.py" > "$work/menkar.json"
+cmp "$work/menkar.json" research/results/rtm-dory2-menkar-6a4770b79/menkar.json
+python3 "${dy}_ruchbah.py" > "$work/ruchbah.json"
+cmp "$work/ruchbah.json" research/results/rtm-dory2-ruchbah-6a4770b79/ruchbah.json
+python3 "${dy}_sargas.py" research/results/rtm-dory2-ruchbah-6a4770b79/ruchbah.json > "$work/sargas.json"
+cmp "$work/sargas.json" research/results/rtm-dory2-sargas-6a4770b79/sargas.json
+python3 "${dy}_shaula.py" research/results/rtm-dory2-ruchbah-6a4770b79/ruchbah.json > "$work/shaula.json"
+cmp "$work/shaula.json" research/results/rtm-dory2-shaula-6a4770b79/shaula.json
+python3 -S "${dy}_wezen.py" > "$work/wezen.json"
+cmp "$work/wezen.json" research/results/rtm-dory2-wezen-11992df06/wezen.json
+python3 -S "${dy}_phact.py" > "$work/phact.json"
+cmp "$work/phact.json" research/results/rtm-dory2-phact-11992df06/phact.json
+```
+
+</details>
+
+**판정**은 두 내부 구조 모두 기각이다. 학습한 관계를 고치고 되돌리는 동작은 재현했다. 같은 정보를 이용하는 직접 전개가 확률을 수치 오차 범위 안에서 재현했고, 검사 행동과 평가값은 같았다. 이 결과에서 입력 최적화에 따른 이득을 주장하지 않는다. 실제 4B에서의 독립 시험, 처리 시간과 총·추가 피크 RSS 비교로 넘길 조건을 충족하지 않았다. 작은 모형의 이 두 구조에 한정한 결론이다.
+
+**GB10 상태**는 12월 26일 22시 57분 KST 조회 때 두 잠금이 비었고 TANDEM 실행 폴더가 없었다. 외부 GPU 작업은 그대로 두었다. 앞서 자동 승인 검토가 시간 내에 완료되지 않아 실행되지 못한 TANDEM 첫 단계를 새로 시도하지 않았다. 이 절에는 GB10에서 새로 얻은 데이터나 판정이 없다. 기존 기기 원본 보존과 외부 재현 한계는 계속 적용된다.
+
+**다음 실험**은 재검사에서 원래 사건과 일치한다는 근거를 어떤 비용에 얻을 수 있는지 다룬다. 예를 들어 결과가 나오기 전에 같은 사건임을 보증하는 표시를 받는 경우와 검사 후에만 받는 경우의 최대 순이익을 비교할 수 있다. 누락과 오표시를 허용하고 장치별 손실을 분리한다. 직접 계산에도 같은 정보와 중간 계산을 허용한다. 고정된 한 번의 행렬 쓰기를 반복하기보다, 앞서 읽은 관계로 다음에 읽을 근거 자체를 바꿀 때 무엇을 생략할 수 있는지 먼저 따져 본다.
