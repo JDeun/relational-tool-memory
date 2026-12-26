@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [학습한 관계가 도움이 되는 확인 예산](#학습한-관계가-도움이-되는-확인-예산) | [확인 한 번과 두 번](#한-번만-확인할-때-과거-관계의-가치)에서 관계의 가치가 달랐다. [다음 질의를 바꾼 구조](#첫-판독이-다음-질의를-바꾼-결과)와 [반대 판단을 강제한 방법](#반대-이력에-반대-판단을-강제한-결과)은 직접 계산을 넘지 못했다. |
 | [경험을 믿기 전에 기록 장치를 점검한 결과](#경험을-믿기-전에-기록-장치를-점검한-결과) | [점검 네 번으로](#과거-점검에서-반전율을-배울-때) 두 답을 모두 맞힌 수가 959쌍 늘었다. 같은 정보를 받은 직접 계산은 내부보다 11쌍 더 맞혔다. [별도 비용 측정](#내부-행렬을-고치고-새-도구에-답하는-비용)에서도 속도와 메모리의 동시 우위가 없었다. |
 | [기록을 고칠지 센서의 변화를 받아들일지 판단하는 기억](#기록을-고칠지-센서의-변화를-받아들일지-판단하는-기억) | 신뢰도가 바뀔 때 [과거의 방향과 불확실성](#방향을-무시해도-불확실성은-남겨야-하는-이유)을 따로 저장할 이유와 [두 비트 내부 쓰기의 시간과 메모리](#확인-갈래를-미리-계산했을-때의-시간과-메모리)를 확인했다. |
 | [과거의 오류를 정정할 때 필요한 기억](#과거의-오류를-정정할-때-필요한-기억) | 같은 답을 낸 근거가 정정 뒤 서로 다른 확인을 요구하는 조건과 [내부 계산을 생략했을 때의 비용](#양자화-경계를-이용한-생략의-시간과-메모리)을 검증했다. |
@@ -19447,3 +19448,442 @@ CARINA에서 같은 주변분포에 다른 연결만 주어도 내부 답이 바
 - FELUCCA는 σ 사후평균 t가 −1부터 1까지 변할 때 확인 한 번의 최적 선택과 답이 바뀌는 경계를 F, Z, 공동별로 분수로 구한다. 각 요청에서 중단하거나 Z 또는 E의 두 결과에 각각 답을 내는 모든 정책을 비교한다. 동점은 기존 규칙대로 한다. 답이 같은 구간과 그 길이를 구분하고 SUNDIAL의 여섯 칸, 과거 여덟 도구의 모든 이력에서 어떤 구간이 실제로 얼마나 자주 나타나는지 검산한다.
 - YAWL과 BRIG는 1610401~1610404에서 KETCH와 같은 훈련과 시험을 처음부터 새로 한다. 검증된 과거에서 모든 오류 E를 뒤집으면 σ의 부호는 반대이고 다른 조건은 같다. 빈도표의 각 행을 좌우 반전해 두 표현 중 사전순 앞선 것을 내부에 보내고, 판독 후 방향을 복원한다. 두 표현이 같으면 정확히 0을 출력한다. 별도 보정으로 두 번 판독하지 않는다. 네트워크의 활성값을 학습하고, 강제 대칭은 공통으로 쓰는 수학적 제약이다.
 - 동적 위치·고정 위치·비선형 직접·출력 보정·선형 각각을 대칭 적용 전후에 재훈련한다. 대칭 적용 동적 위치의 쓰기 제거·부호 반전·첫 판독 차단·정확 전개 및 전체 사후분포 직접도 둔다. 주 가설은 동적 방식에서 대칭을 강제하면 강제하지 않은 새 훈련에 비해 제곱오차가 낮아지고 한 번 확인할 때 F와 공동의 기대 순가치가 높아지며 공동 동시 적중도 높아진다는 것이다. 두 번 확인은 변화가 없어야 한다. 맥락과 초기화별로 비교하며 대칭으로 만든 표현을 독립 관측으로 추가하지 않는다. 이전 채택 조건을 유지한다.
+
+## 학습한 관계가 도움이 되는 확인 예산
+
+**도구를 한 번만 더 확인할 수 있을 때는 과거에서 배운 관계가 유용했다. 두 번까지 확인할 수 있을 때는 같은 관계를 정확히 알려 줘도 정답이 늘지 않았다.** 특정 조건에서 과거를 믿을지 무시할지에 관한 결과다. 관계가 존재하는지, 다음 답을 바꾸는지, 모델 내부에서 다루면 더 유리한지는 서로 다른 질문이다.
+
+맥의 공개 합성 실험에서 서로 다른 원인에 같은 전체 실패율을 부여했다. 한 번 확인하는 조건에서 내부 방식은 실제 비트 32,768개 중 16,883개를 맞혔다. 관계를 무시한 경우보다 510개 더 맞혔다. 그러나 두 답을 함께 요청했을 때 동시 적중이 622쌍 줄었다. 새 이력에서 반대 경험에 반대 판단을 강제하자 동시 적중이 네 초기화 모두 개선됐지만 강한 직접 계산에는 미치지 못했다.
+
+- [기준 도구의 오차와 반전](#기준-도구의-오차와-반전을-구별하는-조건)에서 같은 도구를 반복해 확인할 때와 여러 도구를 확인할 때를 비교했다.
+- [동적으로 두 번째 질의를 바꾸는 구조](#첫-판독이-다음-질의를-바꾼-결과)와 [기억을 보존하는 비용](#한-자리만-다시-읽을-때-보존할-값과-처리-비용)을 검증했다.
+- [같은 실패율을 가진 서로 다른 관계](#전체-실패율이-같을-때-관계를-구별하는-최소-관측)와 [한 번만 확인할 때](#한-번만-확인할-때-과거-관계의-가치), [반대 관계를 학습하는 제약](#반대-이력에-반대-판단을-강제한-결과)을 비교했다.
+
+실제 4B 체크포인트, GB10 내부 자료, 과거 훈련·평가 표본을 사용하지 않았다. 아래 수치는 유한 모형의 계산 또는 무작위 폭 8 Dory의 앞 두 층을 사용한 결과다. 언어 능력 보존, 자유형 도구 전이 및 실제 4B 성능은 이 시험에서 평가하지 않았다.
+
+### 기준 도구의 오차와 반전을 구별하는 조건
+
+**BAROMETER.** 맥락 안의 각 도구가 확률 h로 극성이 뒤집힌다. 정상 센서의 독립 오류율이 a이면 한 번의 오류 관측 E가 1일 확률은 a+(1−2a)h다. 같은 도구를 다시 점검하면 극성이 고정된 동안 두 결과가 다를 확률은 2a(1−a)다. a가 1/2보다 작을 때 이 두 확률로 a와 h를 차례로 구할 수 있다. 분포를 식별할 수 있다는 말은 두 번의 표본으로 실제 확률값을 정확히 안다는 뜻과 다르다.
+
+a는 1/8, 1/4, 3/8이고 h는 0부터 1까지 1/4 간격이다. 기본 15개 환경과, 각 후속 관측에서 극성을 독립적으로 다시 뽑을 확률과 직전 오류를 복사할 확률이 각각 0, 1/2, 1인 135개 환경을 비교했다. 충돌은 관측열의 분포가 같은데 해당 모수가 다른 군의 수다.
+
+| 도구당 횟수 | 기본 분포 수 | h 충돌 | 전이 포함 분포 수 | h 충돌 | (a,h) 충돌 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 11 | 2 | 11 | 2 | 3 |
+| 2 | 15 | 0 | 77 | 4 | 7 |
+| 3 | 15 | 0 | 77 | 4 | 7 |
+
+극성을 매번 다시 뽑고 오류가 독립이면 (a,h)=(1/4,1/4)와 (3/8,0)은 모두 오류가 날 확률 3/8인 독립 시행이 된다. 따라서 어떤 길이의 E 관측열로도 이 두 원인을 구별할 수 없다. 이 한계는 해당 관측 방식에 적용된다.
+
+**GIMBAL.** 기본 15개 환경에 균등 사전을 두고 h 사후평균의 평균 제곱오차를 비교했다. 혼합은 각 예산에서 가장 좋은 한 가지를 표시했다. 무시는 관측 없이 h를 1/2로 정하는 방법이고 전체 오차는 1/8이다.
+
+| 점검 수 | 한 번씩 쓴 도구 | 두 번씩 쓴 도구 | 전체 오차 | h=1/2 오차 | 무시보다 손해 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 2 | 0 | 0.097727 | 0.023802 | 5 |
+| 2 | 0 | 1 | 0.100806 | 0.024194 | 5 |
+| 4 | 4 | 0 | 0.081495 | 0.030816 | 5 |
+| 4 | 2 | 1 | 0.083355 | 0.031809 | 5 |
+| 4 | 0 | 2 | 0.085255 | 0.033197 | 5 |
+| 8 | 8 | 0 | 0.062876 | 0.033585 | 5 |
+| 8 | 6 | 1 | 0.063743 | 0.034205 | 5 |
+| 8 | 0 | 4 | 0.066289 | 0.036461 | 5 |
+| 16 | 16 | 0 | 0.045452 | 0.031988 | 3 |
+| 16 | 14 | 1 | 0.045721 | 0.032213 | 3 |
+| 16 | 0 | 8 | 0.047546 | 0.033661 | 3 |
+
+두 번씩 점검하면 더 많은 환경을 구분할 수 있었지만, 한정된 예산 2·4·8·16에서는 모두 서로 다른 도구에 한 번씩 쓰는 쪽이 평균 오차가 작았다. 반복 점검의 장기적 식별 능력과 소표본에서의 추정 정확도가 달랐다.
+
+**PLUMB와 LODESTAR.** h가 실제로 1/2인 경우를 중립이라 부른다. 사전에서 중립의 비중을 늘리거나 추정치가 중립에 가까울 때 1/2로 되돌렸다. 아래는 실제 15개 환경이 균등하고 총 점검이 여덟 번인 경우다. 전체 24조건의 평균 제곱오차와 그 차이는 원본 표에 있다.
+
+| 도구 수 | 중립 사전 질량 | 되돌림 폭 | 전체 오차 | 중립 오차 | 기본보다 손해 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 8 | 1/5 | 없음 | 0.062876 | 0.033585 | 0 |
+| 8 | 1/5 | 1/16 | 0.062876 | 0.033585 | 0 |
+| 8 | 1/5 | 1/8 | 0.062876 | 0.033585 | 0 |
+| 8 | 1/5 | 1/4 | 0.068912 | 0.025503 | 10 |
+| 8 | 1/2 | 없음 | 0.066960 | 0.016302 | 6 |
+| 8 | 4/5 | 없음 | 0.083297 | 0.004352 | 10 |
+| 4 | 1/5 | 없음 | 0.066289 | 0.036461 | 0 |
+| 4 | 1/5 | 1/16 | 0.066289 | 0.036461 | 0 |
+| 4 | 1/5 | 1/8 | 0.068607 | 0.033052 | 12 |
+| 4 | 1/5 | 1/4 | 0.074255 | 0.026476 | 10 |
+| 4 | 1/2 | 없음 | 0.070721 | 0.017941 | 6 |
+| 4 | 4/5 | 없음 | 0.089299 | 0.004390 | 8 |
+
+도구 여덟 개에서 중립의 사전 확률을 1/5에서 1/2로 올리면 중립 오차는 0.033585에서 0.016302로 줄고 전체 오차는 0.062876에서 0.066960으로 늘었다. 전체와 중립 오차가 모두 감소한 조건은 없었다. 균등 사후평균 m을 기준으로 다른 추정량 u의 추가 평균 제곱오차가 E[(u−m)²]이기 때문이다. 이는 가정한 분포의 평균에 관한 성질이다. 여덟 번의 관측열을 직접 열거한 계산과 개수만 센 계산에서 15환경의 오차가 일치했다. FP64 구현도 두 점검 방식과 두 사전에서 절대 오차 10⁻¹⁴ 미만이었다.
+
+### 첫 판독이 다음 질의를 바꾼 결과
+
+**STEERAGE와 WHERRY.** 앞의 시험에서는 점검 결과를 공통 계획기에 넣었다. 이번에는 과거 경험과 점검 결과를 함께 0번 층의 내부 기억에 썼다. 도구마다 실제 비트 F가 1일 확률은 p, 정상 센서 오류율은 e, 관측 센서값 Z는 F와 실제 오류 E의 배타적 논리합이다. p와 e를 고정한 새 도구 하나에서 두 번까지 독립 사건의 Z 또는 E를 보고 다음 사건을 예측한다.
+
+과거 정상 도구 64개의 두 검증 사건으로부터 얻은 통계량 여덟 개와 기준 점검 통계량 네 개로 랭크 2 변화를 계산했다. 과거의 평균을 나타내는 세 위치 뒤에 네 헤드의 3×2 기억을 고친다. 같은 기억에서 다음 두 판독을 한다.
+
+1. 임베딩 4로 읽고 1번 층을 지난 결과와 점검 정보에서 −1과 1 사이의 r을 학습한다.
+2. 가운데 임베딩 8에 r의 크기만큼 왼쪽 7 또는 오른쪽 9를 섞는다. 새 입력으로 합성곱과 질의, 키, 게이트를 다시 구한다. 같은 물리적 토큰 자리에서 읽는 두 번째 질의가 바뀐다. 실제 4B의 서로 다른 층을 이동한 실험은 아니다.
+3. 두 번째 판독에서 도구별 여섯 상태 분포와 반전율을 추정한다. 직접 대조와 같은 계획기로 확인과 답을 정한다.
+
+모형마다 182개의 계수를 학습했다. 과거와 별도인 정상 도구와 극성이 바뀔 수 있는 도구 각 256개에서 검증한 빈도를 예측하도록 했다. 512개 훈련 맥락과 겹치지 않는 512개를 각 초기화에서 평가했다. 분포 조합은 초기화 사이에 겹칠 수 있다. 초기화 네 개의 2,048맥락에 새 도구가 각각 16개다. 같은 도구에 서로 다른 질문을 해도 독립 도구가 늘지 않는다.
+
+단독 합은 F와 Z 65,536개, 공동 개별은 두 비트 65,536개, 공동 동시는 둘 다 맞힌 32,768쌍이다. 순가치는 단독이면 적중, 공동이면 개별 적중 비율과 동시 적중의 평균에서 비용을 뺀 기댓값이다. 확인 한 번은 1/128이며 공통 점검 여덟 번의 비용을 같은 요청 16개에 나눴다.
+
+| 경로 | 단독 합 | 공동 개별 | 공동 동시 | F 순가치 | Z 순가치 | 공동 순가치 | h 오차 | 중립 오차 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| matrix | 39304 | 39029 | 14203 | 0.619886 | 0.554236 | 0.498023 | 0.073708 | 0.038259 |
+| static | 39412 | 39169 | 14282 | 0.621246 | 0.554431 | 0.498573 | 0.073678 | 0.037733 |
+| center | 39056 | 38822 | 13952 | 0.615522 | 0.550900 | 0.491339 | 0.104575 | 0.029898 |
+| noFeedback | 39183 | 38857 | 13906 | 0.616694 | 0.551975 | 0.492682 | 0.094642 | 0.050286 |
+| remove | 39052 | 38678 | 13933 | 0.615045 | 0.552212 | 0.492313 | 0.086891 | 0.032392 |
+| reverse | 38691 | 38292 | 13470 | 0.606102 | 0.548287 | 0.479960 | 0.128107 | 0.029018 |
+| exact | 39304 | 39029 | 14203 | 0.619886 | 0.554236 | 0.498023 | 0.073708 | 0.038259 |
+| output | 39259 | 39078 | 14287 | 0.621068 | 0.554579 | 0.499464 | 0.068499 | 0.035619 |
+| nonlinear | 39385 | 39112 | 14300 | 0.621442 | 0.554583 | 0.499599 | 0.067602 | 0.033788 |
+| directH | 39396 | 39121 | 14314 | 0.621358 | 0.554769 | 0.500155 | 0.064700 | 0.031117 |
+| directMix | 39553 | 39226 | 14277 | 0.622134 | 0.556080 | 0.500068 | 0.073708 | 0.038259 |
+| population | 39565 | 39206 | 14361 | 0.623566 | 0.556633 | 0.502383 | 0.064700 | 0.031117 |
+| shrink | 39522 | 39365 | 14445 | 0.623254 | 0.556352 | 0.501724 | 0.069508 | 0.014123 |
+| neutral | 39238 | 38947 | 13834 | 0.620538 | 0.550359 | 0.490480 | 0.128784 | 0.000000 |
+
+- matrix는 동적 위치, static은 가운데 위치 재학습, center는 동적 훈련 뒤 가운데 고정이다. noFeedback은 위치를 정할 때 첫 판독의 기여만 차단한다. remove와 reverse는 내부 쓰기 제거와 반전이다. output은 출력 보정, nonlinear은 비선형 직접이다.
+- population은 1,287가지 도구군 혼합비와 15개 점검 가설을 사용한 전체 사후분포 직접이다. directH는 h만, directMix는 혼합비만 그 직접 계산으로 대체했다. shrink는 중립 사전 확률을 1/2로 높이고 neutral은 h를 1/2로 고정했다.
+- exact는 두 번째 질의도 같은 방법으로 다시 정한다. 첫 판독이나 다음 판독에서 정해진 방향 d에 대해 행렬 전체를 고치지 않고 dᵀS+((dᵀL)⊙aᵀ)R을 계산한다. 첫 결과가 같으면 그 결과로 정하는 두 번째 질의도 같으므로 다시 이 식을 적용할 수 있다. 순방향과 직접 전개의 최대 절대 차이는 2.23×10⁻¹⁵ 미만이고 계획표와 답이 같았다.
+
+**동적 위치가 작동했지만 재학습한 고정 위치가 더 좋았다.** 첫 판독의 기여를 차단하자 2,048맥락 중 469개가 다른 쪽을 선택했다. 공동 요청에서 첫 확인이 8,672건, 최종 답이 5,795건 바뀌었다. 동적 위치는 쓰기 제거보다 270쌍 더 맞혔지만 고정 위치 재학습보다 79쌍, 전체 사후분포 직접보다 158쌍 덜 맞혔다. 중립에서 h 오차도 직접보다 컸다. 다음 표의 차이는 동적에서 고정 재학습을 뺀 값이다.
+
+| 초기화 | 왼쪽 선택 | 피드백 차단 시 반대쪽 | 쓰기 차단 시 반대쪽 | F 차 | Z 차 | 공동 차 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1610101 | 196 | 13 | 15 | -0.001520 | -0.000306 | -0.000914 |
+| 1610102 | 83 | 142 | 85 | 0.001055 | -0.001213 | 0.001002 |
+| 1610103 | 227 | 38 | 83 | -0.003882 | 0.000399 | -0.003064 |
+| 1610104 | 504 | 276 | 25 | -0.001093 | 0.000342 | 0.000776 |
+
+도구 여덟 개에 한 번씩 점검했을 때 h별로 두 답을 모두 맞힌 수를 비교했다. 고침은 직접이 틀리고 내부가 맞힌 경우, 잃음은 그 반대다.
+
+| h | 도구 | 내부 동시 | 직접 동시 | 중립 강화 동시 | 직접 대비 고침 | 직접 대비 잃음 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 6992 | 3177 | 3180 | 3181 | 349 | 352 |
+| 1/4 | 6752 | 2783 | 2791 | 2807 | 354 | 362 |
+| 1/2 | 5952 | 2387 | 2417 | 2476 | 358 | 388 |
+| 3/4 | 6496 | 2823 | 2887 | 2912 | 332 | 396 |
+| 1 | 6576 | 3033 | 3086 | 3069 | 299 | 352 |
+
+기준 도구 8개를 한 번씩 확인한 single, 4개를 두 번씩 확인한 pair, 두 번째에 극성을 새로 뽑은 refresh, 첫 센서 오류를 복사한 copy를 비교했다. refresh의 관측값은 single과 같고 판독기에 주는 관측 배치 정보가 다르다. 아래 고침과 잃음은 같은 방법의 새 도구 확인 전과 후를 비교한다.
+
+| 조건과 방식 | 확인 전 쌍 | 고침 | 잃음 | 확인 후 쌍 | 새 확인 | h 오차 | 공동 순가치 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| single matrix | 12249 | 4707 | 2753 | 14203 | 45521 | 0.073708 | 0.498023 |
+| single static | 12292 | 4816 | 2826 | 14282 | 46422 | 0.073678 | 0.498573 |
+| single population | 12240 | 4817 | 2696 | 14361 | 43501 | 0.064700 | 0.502383 |
+| pair matrix | 12155 | 4697 | 2703 | 14149 | 45309 | 0.077172 | 0.497703 |
+| pair static | 12247 | 4727 | 2755 | 14219 | 45731 | 0.075702 | 0.497846 |
+| pair population | 12261 | 4756 | 2667 | 14350 | 43608 | 0.067158 | 0.501945 |
+| refresh matrix | 12191 | 4698 | 2727 | 14162 | 45370 | 0.074941 | 0.498025 |
+| refresh static | 12251 | 4900 | 2862 | 14289 | 46468 | 0.073549 | 0.498673 |
+| refresh population | 12238 | 4864 | 2677 | 14425 | 43808 | 0.065261 | 0.502469 |
+| copy matrix | 11964 | 4693 | 2668 | 13989 | 44290 | 0.090314 | 0.494334 |
+| copy static | 12020 | 4745 | 2723 | 14042 | 44912 | 0.089418 | 0.494618 |
+| copy population | 11909 | 5191 | 2899 | 14201 | 43122 | 0.081762 | 0.499136 |
+
+과거 한 사건을 정정한 128맥락과 점검 한 건을 정정한 128맥락에서 각각 내부 기억, 두 번째 질의와 추정치가 모두 달라졌다. 공동의 첫 확인 선택은 각각 5개와 33개가 바뀌었다. 각 종류에서 무관한 1,920맥락은 그대로였다. 철회와 재적용 뒤 상태와 전체 선택표를 복원했다.
+
+### 한 자리만 다시 읽을 때 보존할 값과 처리 비용
+
+**SCHOONER와 CHRONOMETER.** 마지막 자리만 대체할 때 합성곱의 앞 세 항은 변하지 않는다. 채널마다 세 값을 보관하는 대신 가중합 하나를 남기고 마지막 항을 더했다. 48개 채널에서 144개 값이 48개로 줄어든다. 같은 자리의 질의를 바꾸는 경우에 한한다. 다음 시점으로 창이 밀리면 이 합만으로는 부족하다.
+
+전체 보존 상태는 공유 슬롯 여덟 값을 포함해 행당 220개에서 124개로 줄었다. FP64에서 행당 768바이트, 바뀌는 32행에서 24KiB가 줄어든다. 이론상 줄인 크기와 프로세스 전체 피크 RSS를 구분한다.
+
+새 초기화 1610105에서 128맥락씩 네 묶음을 사용했다. 앞쪽 32맥락의 점검 한 비트를 고친 뒤 새 도구의 F와 공동에 각각 답했다. 정정 전후와 두 요청에 모두 별도 도구를 사용했다. 적중 수는 F 640건, 공동 640쌍에서 확인했다. 새 확인 횟수와 별개로 기준 점검 입력은 4,096개다. 시간은 24묶음 단계 합계의 세 회차 중앙값이며 ms 단위다.
+
+| 경로 | F | 공동 개별 | 둘 다 | 확인 | 이력과 추정 | 첫 판독과 응답 | 보존 | 정정과 판독 | 새 응답 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 재실행 | 412 | 774 | 285 | 1216 | 34.792 | 31.497 | 0.080 | 26.197 | 11.038 |
+| 보존 | 412 | 774 | 285 | 1216 | 34.804 | 29.804 | 0.613 | 10.432 | 10.607 |
+| 축약 | 412 | 774 | 285 | 1216 | 36.014 | 30.074 | 0.581 | 10.229 | 10.835 |
+| 등가 투영 | 412 | 774 | 285 | 1216 | 35.373 | 30.662 | 0.577 | 10.677 | 10.647 |
+| 비선형 | 408 | 787 | 293 | 1170 | 4.209 | 18.108 | 0.080 | 2.392 | 10.428 |
+| 전체 사후 | 403 | 790 | 293 | 1157 | 24.409 | 16.169 | 0.082 | 0.918 | 10.449 |
+
+맥 arm64, macOS 26.6.2, Python 3.13.13, NumPy 2.5.5, PyTorch 2.15.0, CPU FP64 한 스레드에서 경로와 회차마다 새 프로세스를 사용했다. 준비와 외부 계측 대기 시간을 빼고 예열 두 묶음 이후 네 묶음을 여섯 번 순환했다. 토큰이 없는 수치 입력이다. 18회 모두 봉인 후 순방향 재계산과 결정 해시가 일치했다. p95는 오름차순 23번째다. 정답당 시간은 총시간을 반복을 포함한 정답 비트 수로 나눴다. 프로세스 시작 이후의 피크 RSS를 세 시점에 측정하고 전체에서 준비 피크를 뺀 값을 추가 피크로 삼았다.
+
+| 경로와 회차 | 총 ms | 중앙 ms | p95 ms | 정답당 µs | 준비 MiB | 예열 MiB | 전체 MiB | 추가 MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 재실행 1 | 107.052 | 4.388 | 4.877 | 15.044 | 289.55 | 293.72 | 293.73 | 4.19 |
+| 재실행 2 | 103.878 | 4.277 | 4.681 | 14.598 | 301.20 | 305.44 | 305.45 | 4.25 |
+| 재실행 3 | 102.154 | 4.232 | 4.302 | 14.356 | 301.59 | 305.77 | 305.77 | 4.17 |
+| 보존 1 | 86.546 | 3.592 | 3.744 | 12.162 | 300.92 | 305.09 | 305.09 | 4.17 |
+| 보존 2 | 87.425 | 3.632 | 3.723 | 12.286 | 300.69 | 304.64 | 304.64 | 3.95 |
+| 보존 3 | 86.549 | 3.596 | 3.667 | 12.163 | 300.39 | 304.50 | 304.52 | 4.12 |
+| 축약 1 | 86.259 | 3.586 | 3.629 | 12.122 | 300.19 | 304.11 | 304.11 | 3.92 |
+| 축약 2 | 88.967 | 3.632 | 4.111 | 12.502 | 300.70 | 304.75 | 304.77 | 4.06 |
+| 축약 3 | 88.157 | 3.642 | 3.777 | 12.389 | 301.41 | 305.36 | 305.36 | 3.95 |
+| 등가 투영 1 | 87.511 | 3.644 | 3.707 | 12.298 | 301.06 | 305.16 | 305.16 | 4.09 |
+| 등가 투영 2 | 88.827 | 3.690 | 3.775 | 12.483 | 301.12 | 305.20 | 305.22 | 4.09 |
+| 등가 투영 3 | 88.329 | 3.678 | 3.712 | 12.413 | 300.72 | 304.84 | 304.84 | 4.12 |
+| 비선형 1 | 35.230 | 1.466 | 1.486 | 4.914 | 301.67 | 304.20 | 304.22 | 2.55 |
+| 비선형 2 | 35.376 | 1.467 | 1.515 | 4.934 | 301.78 | 304.33 | 304.34 | 2.56 |
+| 비선형 3 | 36.537 | 1.504 | 1.617 | 5.096 | 226.08 | 229.14 | 229.14 | 3.06 |
+| 전체 사후 1 | 51.690 | 2.147 | 2.204 | 7.221 | 302.89 | 305.91 | 305.92 | 3.03 |
+| 전체 사후 2 | 51.789 | 2.161 | 2.181 | 7.235 | 302.34 | 305.44 | 305.47 | 3.12 |
+| 전체 사후 3 | 53.454 | 2.184 | 2.535 | 7.468 | 303.00 | 305.97 | 305.97 | 2.97 |
+
+축약은 정정 대상의 앞부분을 다시 실행할 때보다 13.70~19.42% 빨랐다. 기존 보존보다 빨랐던 회차는 한 번이다. 비선형 직접보다 2.41~2.51배 오래 걸렸고 추가 피크도 모두 높았다. 따라서 **정정 비용은 줄일 수 있었지만 네 지표를 동시에 개선하지 못했다.** 이 결과를 아래의 다른 관계 모형에 적용하지 않는다.
+
+### 전체 실패율이 같을 때 관계를 구별하는 최소 관측
+
+**ALIDADE.** 새 모형에서는 앞서 독립이었던 극성을 도구의 특성과 연결했다. 도구가 실제 비트 1을 낼 확률 p는 1/8, 1/2, 7/8 중 균등하다. 맥락마다 관계 방향 σ를 −1, 0, 1 중 균등하게 정한다. 위 세 p에 대응하는 d는 1, −2, 1이다. 극성이 뒤집힐 확률은 1/2+σd/4이다. 개별 도구의 극성은 고정되고, 각 사건에 독립인 1/8 확률의 센서 잡음이 더해진다.
+
+| 관계 방향 | p=1/8에서 반전 | p=1/2에서 반전 | p=7/8에서 반전 | 전체 반전 |
+|---|---:|---:|---:|---:|
+| −1 | 1/4 | 1 | 1/4 | 1/2 |
+| 0 | 1/2 | 1/2 | 1/2 | 1/2 |
+| 1 | 3/4 | 0 | 3/4 | 1/2 |
+
+한 사건에서 실제 비트 F와 센서값 Z를 둘 다 검증해도 네 가지 결과의 확률은 각각 1/4이다. 반면 **같은 도구의 첫 사건에서 F를 알고 다른 사건에서 Z를 얻으면 두 비트로도 구별된다.** 적어도 세 비트가 필요하다는 처음 가설은 틀렸다. 한 번의 관측으로 관계가 확정된다는 뜻은 아니다.
+
+| 관측 수 | 가능한 순서 | 같은 도구 | 매번 새 도구 | 같은 도구에서 세 가설을 구별하는 순서 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 3 | 0 | 0 | 없음 |
+| 2 | 9 | 2 | 0 | FZ, ZF |
+| 3 | 27 | 18 | 0 | FFZ, FFE, FZF, FZZ, FZE, FEF, FEZ, ZFF, ZFZ, ZFE, ZZF, ZZE, ZEF, ZEZ, EFF, EFZ, EZF, EZZ |
+
+위 순서는 각 글자를 별도 사건에서 관측한다. FZ에서 두 비트가 다를 확률은 1/2+9σ/128이다. σ가 −1이면 55/128, 1이면 73/128이다. 서로 다른 도구에서 비트를 하나씩 모으면 이 관계는 사라진다. 따라서 사건이 어느 도구에서 나왔는지 보존해야 한다.
+
+### 한 번만 확인할 때 과거 관계의 가치
+
+**SUNDIAL.** 이미 검증된 과거 도구에서 두 사건의 실제 비트가 같은지, 오류가 몇 번인지에 따라 여섯 칸으로 나눈다. 같은 칸에 속하는 사건 기록들의 상대 우도는 σ에 의존하지 않는다. 따라서 σ의 사후분포를 구하는 데 이 결합표가 충분하다. 두 오류 중 하나만 발생한 두 칸은 σ에 관한 정보가 없어 합칠 수도 있다. 새 도구 하나의 관측 경로와 미래 답의 결합확률은 σ에 대해 일차식이므로 사후평균 t만 있어도 모든 계획의 기댓값을 계산할 수 있다.
+
+새 도구에서 두 번까지 확인할 수 있게 하자 과거 도구 0·1·2·4·8·16개 모두 다음 결과가 나왔다. 실제 σ를 아는 경우와 사후분포 전체, 최빈 가설, σ=0 고정의 결과가 전부 같았다.
+
+| 요청 | 개별 적중 | 모두 적중 | 확인 횟수 | 순가치 |
+| --- | ---: | ---: | ---: | ---: |
+| F | 155/256 | 155/256 | 2 | 151/256 |
+| Z | 155/256 | 155/256 | 1 | 153/256 |
+| joint | 155/256 | 127/256 | 2 | 137/256 |
+
+실제 비트 F를 예측할 때 새 사건의 센서값 Z와 별도 사건의 오류 E를 한 번씩 관측해 둘을 합치면 고정된 극성이 상쇄된다. 관계를 정확히 알고도 이 조건에서는 순가치를 더 높일 수 없었다. 관계의 가치는 대체할 수 있는 관측에 따라 달라진다.
+
+**FATHOM.** 확인을 한 번까지만 허용한 별도 시험에서 F를 묻는다면, 사후평균이 t일 때 Z를 확인해 얻는 최적 적중 확률은 1/2+9|t|/128이다. 1/128 비용을 회수하려면 |t|가 1/9보다 커야 한다. t가 음수이면 Z를 따르고 양수이면 반대로 답한다. 절댓값이 경계 이하면 확인을 생략한다.
+
+아래 검증은 과거 도구마다 두 사건의 F와 Z를 모두 아는 경우다. 두 비트는 첫 F와 다른 사건의 Z만 남긴 경우다. 과거는 이미 모인 경험으로 가정했다. 새 확인의 기댓값과 비용을 반영했다. Z 예측 순가치는 항상 153/256이었다.
+
+| 과거 도구 | 검증 F 확인 | 검증 F 순가치 | 검증 공동 | 두 비트 F 확인 | 두 비트 F 순가치 | 두 비트 공동 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0.000000 | 0.500000 | 0.437500 | 0.000000 | 0.500000 | 0.437500 |
+| 1 | 0.244141 | 0.501389 | 0.437500 | 0.000000 | 0.500000 | 0.437500 |
+| 2 | 0.418579 | 0.503322 | 0.437500 | 0.506592 | 0.502634 | 0.437500 |
+| 4 | 0.565434 | 0.506405 | 0.437514 | 0.634790 | 0.504863 | 0.437500 |
+| 8 | 0.704914 | 0.510904 | 0.437776 | 0.740560 | 0.508352 | 0.437545 |
+| 16 | 0.814301 | 0.516957 | 0.438720 | 0.822953 | 0.513360 | 0.438040 |
+
+과거 여덟 도구에서 F 순가치는 관계 무시 0.500000, 두 비트 기억 0.508352, 두 사건 검증 0.510904, 실제 관계를 아는 경우 0.541667이었다. 두 번까지 허용해 얻는 151/256에는 못 미친다. 따라서 얻을 수 있는 두 번째 정보를 임의로 막아 생긴 차이를 RTM 고유의 개선으로 세지 않는다.
+
+**FELUCCA.** 확인을 한 번까지 허용하고 과거 여덟 도구를 두 사건씩 검증했을 때 가능한 1,287가지 결합표의 확률을 합산했다. 아래 0/1은 관측 결과가 0이면 0, 1이면 1을 답한다는 뜻이다. 공동은 F와 Z 순으로 두 비트를 썼다. 대괄호는 경계를 포함한다.
+
+| 요청 | t 구간 | 선택과 답 | 구간 길이 | 결합표 수 | 발생 확률 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| F | [-1, -1/9) | Z 0/1 | 8/9 | 505 | 0.352457 |
+| F | [-1/9, 1/9] | stop 0 | 2/9 | 277 | 0.295086 |
+| F | (1/9, 1] | Z 1/0 | 8/9 | 505 | 0.352457 |
+| Z | [-1, 1] | Z 0/1 | 2 | 1287 | 1.000000 |
+| joint | [-1, -1/2] | Z 00/11 | 1/2 | 152 | 0.045790 |
+| joint | (-1/2, 1/2) | E 00/01 | 1 | 983 | 0.908421 |
+| joint | [1/2, 1] | Z 10/01 | 1/2 | 152 | 0.045790 |
+
+공동에서 |t|가 1/2보다 작을 때는 센서 오류 E를 확인한다. 이 구간은 전체 길이의 절반이지만 실제 사전 확률로는 90.84%다. F와 공동 요청에 같은 확신 기준을 적용하면 한쪽에서 손해를 볼 수 있다.
+
+### 주변분포는 그대로 두고 연결만 바꾼 내부 시험
+
+**KETCH와 CARINA.** 여섯 칸의 관계를 다음 도구군에서 예측하도록 동적 위치와 다른 대조를 새로 훈련했다. 여섯 칸과 관계 방향 사이의 수학적 대응은 주어졌다. 어떤 관계가 가능한지 원문에서 스스로 발견했는지는 검증하지 않았다. 학습 표적은 과거와 다른 도구 256개에서 얻은 경험 빈도였고 실제 σ는 알려 주지 않았다. 각 훈련 경로는 86개 이하의 학습 계수를 썼다. 선형 경로는 여섯 개다. 이 시험에서 population은 결합표의 정확한 사후평균, cross는 두 비트만 쓰는 사후평균, zero는 관계가 없다는 가정이다.
+
+| 경로 | σ 오차 | F 확인 | F 적중 | Z 적중 | 공동 개별 | 공동 동시 | F 순가치 | 공동 순가치 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| center | 0.720962 | 26848 | 16494 | 19957 | 34124 | 11986 | 0.501118 | 0.435586 |
+| cross | 0.589503 | 24544 | 16747 | 19957 | 32927 | 12836 | 0.509426 | 0.437689 |
+| exact | 0.625072 | 26400 | 16883 | 19957 | 33660 | 12230 | 0.509464 | 0.436084 |
+| linear | 0.558388 | 23904 | 16937 | 19957 | 33375 | 12644 | 0.512669 | 0.437852 |
+| matrix | 0.625072 | 26400 | 16883 | 19957 | 33660 | 12230 | 0.509464 | 0.436084 |
+| noFeedback | 0.633039 | 27152 | 16869 | 19957 | 34013 | 12089 | 0.509354 | 0.435783 |
+| nonlinear | 0.570087 | 26368 | 16968 | 19957 | 33477 | 12559 | 0.511703 | 0.437706 |
+| output | 0.569919 | 25648 | 16925 | 19957 | 33454 | 12522 | 0.511772 | 0.437543 |
+| population | 0.556762 | 23120 | 16787 | 19957 | 33323 | 12650 | 0.512272 | 0.437826 |
+| remove | 0.720608 | 26144 | 16356 | 19957 | 32968 | 12709 | 0.495312 | 0.436882 |
+| reverse | 1.057296 | 28880 | 15977 | 19957 | 33651 | 11751 | 0.480515 | 0.428891 |
+| static | 0.604025 | 26608 | 16881 | 19957 | 33527 | 12350 | 0.510479 | 0.436496 |
+| zero | 0.663574 | 0 | 16373 | 19957 | 32833 | 12852 | 0.500000 | 0.437500 |
+
+내부는 관계를 무시할 때보다 σ 오차가 낮았고 F 순가치가 0.500000에서 0.509464로 올랐다. 그러나 여섯 칸 선형만으로 0.512669였다. 공동에서 내부는 32,768번 중 7,472번 Z를 골랐고 정확한 사후평균 직접은 3,040번만 골랐다. 내부에서 공동 개별 적중이 많아도 동시 적중이 줄어든 이유를 과도한 확신에서 찾았다. 아래 차이는 동적 방식에서 고정 위치 재학습을 뺀 값이다.
+
+| 초기화 | 오차 차 | F 순가치 차 | 공동 순가치 차 | F 적중 차 | 공동 개별 차 | 공동 동시 차 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1610301 | 0.023732 | -0.000839 | -0.000034 | 28 | 67 | 4 |
+| 1610302 | 0.049497 | -0.002121 | -0.002026 | -34 | 28 | -81 |
+| 1610303 | 0.006718 | -0.001602 | 0.000000 | 21 | 26 | -29 |
+| 1610304 | 0.004243 | 0.000504 | 0.000412 | -13 | 12 | -14 |
+
+직접과 비교한 고침과 잃음, 내부 확인 자체의 효과를 구분했다. 첫 네 개의 증감 열은 정확한 사후평균 직접과 비교한 값이다. 마지막 네 열은 내부가 확인하기 전과 후다.
+
+| σ | 도구 | F 고침 | F 잃음 | 쌍 고침 | 쌍 잃음 | 확인 전 쌍 | 확인 고침 | 확인 잃음 | 확인 후 쌍 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| -1 | 10816 | 975 | 1012 | 595 | 667 | 2736 | 2166 | 757 | 4145 |
+| 0 | 11024 | 1036 | 1001 | 432 | 620 | 2691 | 2314 | 941 | 4064 |
+| 1 | 10928 | 1017 | 919 | 543 | 703 | 2722 | 2361 | 1062 | 4021 |
+
+**결합만 바꾸는 개입.** 실제 비트 두 개가 일치하는지와 오류 수가 모두 다른 두 과거 도구를 찾아 오류열을 서로 교환했다. 실제 비트열과 오류열 각각의 분포를 보존했다. 2,048맥락 중 가능한 1,949개에서 앞부분의 기억이 같은데도 쓰기 뒤 기억과 두 번째 질의, 추정치가 모두 바뀌었다. 이 중 389개에서는 읽을 방향도 반대로 바뀌었다. 나머지 99맥락은 그대로였다.
+
+한 번만 확인할 때 F의 실제 확인 경로는 9,200건, 최종 답은 13,989건 바뀌었다. 공동은 9,456건과 7,945건, Z는 모두 0건이었다. 뒤바꾼 기록의 정답을 새로 가정하지 않았다. 철회와 재적용에서는 상태·확인·응답이 복원됐다. 두 번까지 허용하면 세 요청에서 관측한 경로와 답의 변화가 모두 0건이었다. 실제 내부 상태가 변했다는 사실만으로 응답이 개선되었다고 볼 수 없다.
+
+### 반대 이력에 반대 판단을 강제한 결과
+
+**YAWL과 BRIG.** 과거의 모든 센서 오류를 뒤집으면 여섯 칸의 두 행이 각각 좌우로 뒤집히며 σ의 부호가 반대가 된다. 이력과 반전 이력 중 사전순으로 앞서는 표만 한 번 입력하고 출력에 원래 방향을 반영했다. 두 표가 같았던 82맥락에서는 추정치를 0으로 고정했다. 이 수학적 대칭을 학습 직접과 출력 보정에도 동일하게 허용했다. 반대 방향의 표는 별도 시험 표본으로 세지 않았다.
+
+새 초기화 네 개의 결과다. plain으로 시작하는 경로는 같은 새 자료에서 대칭 제약을 두지 않고 재훈련했다. 위 CARINA와 다른 자료이므로 이 표 안에서 효과를 판정한다.
+
+| 경로 | σ 오차 | F 확인 | F 적중 | Z 적중 | 공동 개별 | 공동 동시 | F 순가치 | 공동 순가치 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| center | 0.701605 | 29264 | 16779 | 19882 | 34491 | 11493 | 0.504387 | 0.433028 |
+| exact | 0.612107 | 25344 | 16836 | 19882 | 33580 | 12284 | 0.508583 | 0.436298 |
+| linear | 0.565740 | 23312 | 16843 | 19882 | 32918 | 12555 | 0.510612 | 0.437672 |
+| matrix | 0.612107 | 25344 | 16836 | 19882 | 33580 | 12284 | 0.508583 | 0.436298 |
+| noFeedback | 0.609767 | 27584 | 16955 | 19882 | 33926 | 11949 | 0.510178 | 0.436092 |
+| nonlinear | 0.582308 | 24848 | 16823 | 19882 | 33091 | 12417 | 0.509525 | 0.437534 |
+| output | 0.582894 | 24832 | 16830 | 19882 | 33102 | 12364 | 0.509598 | 0.437457 |
+| plain_linear | 0.566421 | 23584 | 16808 | 19882 | 32921 | 12551 | 0.510925 | 0.437706 |
+| plain_matrix | 0.625726 | 25712 | 16779 | 19882 | 33399 | 12137 | 0.507431 | 0.436410 |
+| plain_nonlinear | 0.581779 | 24240 | 16860 | 19882 | 33198 | 12459 | 0.510529 | 0.437406 |
+| plain_output | 0.580594 | 23488 | 16744 | 19882 | 33094 | 12456 | 0.510330 | 0.437509 |
+| plain_static | 0.615775 | 25792 | 16796 | 19882 | 33455 | 12282 | 0.507790 | 0.436616 |
+| population | 0.562173 | 23440 | 16881 | 19882 | 33004 | 12498 | 0.511440 | 0.437869 |
+| remove | 0.757161 | 22528 | 16253 | 19882 | 32546 | 12637 | 0.491539 | 0.437122 |
+| reverse | 0.992855 | 27008 | 15878 | 19882 | 33247 | 11839 | 0.479176 | 0.430719 |
+| static | 0.607865 | 25184 | 16859 | 19882 | 33299 | 12325 | 0.507969 | 0.436873 |
+| zero | 0.657227 | 0 | 16281 | 19882 | 32509 | 12687 | 0.500000 | 0.437500 |
+
+대칭을 강제해 F를 57개, 공동 개별을 181개, 두 답을 모두 맞힌 경우를 147쌍 더 얻었다. 그러나 공동 순가치는 0.436410에서 0.436298로 소폭 낮아졌다. 표본 동시 적중과 기대 보상은 다르다. 아래는 초기화별로 대칭을 적용한 내부에서 적용하지 않은 내부를 뺀 값이다.
+
+| 초기화 | 오차 차 | F 순가치 차 | 공동 순가치 차 | F 적중 차 | 공동 개별 차 | 공동 동시 차 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1610401 | 0.000514 | 0.001617 | -0.000652 | 27 | 11 | 17 |
+| 1610402 | -0.015225 | 0.002991 | -0.000858 | -13 | 219 | 29 |
+| 1610403 | 0.000842 | -0.001328 | 0.000172 | -24 | 0 | 33 |
+| 1610404 | -0.040606 | 0.001328 | 0.000893 | 67 | -49 | 68 |
+
+정확한 사후평균 직접에 비해 대칭 내부는 F를 45개 덜 맞히고, 공동 개별은 576개 더 맞혔지만 동시는 214쌍 적었다. 같은 시험에서 관계를 무시했을 때와 비교해도 공동 동시는 403쌍 적었다. 다음은 σ별 직접 대비 고침과 잃음, 내부 확인 전후다.
+
+| σ | 도구 | F 고침 | F 잃음 | 쌍 고침 | 쌍 잃음 | 확인 전 쌍 | 확인 고침 | 확인 잃음 | 확인 후 쌍 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| -1 | 11344 | 987 | 1025 | 636 | 662 | 2807 | 2292 | 783 | 4316 |
+| 0 | 11232 | 1054 | 1027 | 524 | 632 | 2780 | 2230 | 886 | 4124 |
+| 1 | 10192 | 841 | 875 | 437 | 517 | 2557 | 2188 | 901 | 3844 |
+
+두 번까지 허용하면 같은 시험 내 모든 경로가 F 19,836개, Z 19,882개, 공동 개별 39,718개와 동시 16,276쌍으로 같았다. CARINA에서도 그 시험 내 경로끼리 동점이었다. 두 시험 모두 정확한 직접 전개와 내부의 결정이 같았다.
+
+**결론.** 과거의 관계가 유용한 확인 예산을 식별했다. 첫 판독이 다음 질의를 바꾸는 새 구조와 반전 대칭만으로는 강한 직접 계산을 넘지 못했다. 두 후보는 기각한다. 한 맥락씩 제외하기 전에 이미 전체 정확도 조건을 충족하지 못했다. 실제 4B에 대한 세 차례 자원 검증이나 독립 채택 시험으로 승격하지 않았다. 이 유한 모형에서 이상적인 사후분포를 아는 직접 계산은 같은 관측에서 기대 순가치를 최대화한다. 다른 분포의 일반화나 계산량까지 이 사실로 판정할 수는 없다.
+
+### 재현과 다음 실험 · 관측을 더 할 수 없을 때
+
+공개 합성 실험을 연구 브랜치에서 사전 등록, 구현 고정, 결과 기록으로 나눴다. 단계별 원격 일치를 확인하고 Git 아카이브에서 실행했다. 파이썬 파일 32개의 Ruff 및 서식 확인, 아카이브 수기 검사 88건을 통과했다. 시간과 RSS는 재측정하지 않고 확인 해시와 채점을 재현했다. 이전 GB10 원본 보존과 재현 제약은 남아 있고 TANDEM은 새 실행 없이 보류했다.
+
+| 이름 | 사전 등록 | 구현 | 결과 | 파일 |
+|---|---|---|---|---|
+| BAROMETER | [23bfa36fd](https://github.com/JDeun/relational-tool-memory/commit/23bfa36fd63abe6a427f456b508952f7b313bf03) | [87408f097](https://github.com/JDeun/relational-tool-memory/commit/87408f097cbd8bffa590cefc167f28dd057eb2d6) | [8e4d9c4b4](https://github.com/JDeun/relational-tool-memory/commit/8e4d9c4b49c51ab8036314368808c2181fffd772) | [코드](../research/evaluations/rtm_repair_memodaydory_barometer.py) · [검사](../tests/test_repair_memodaydory_barometer.py) · [결과](../research/results/rtm-dory2-barometer-23bfa36fd/barometer.json) |
+| GIMBAL | [23bfa36fd](https://github.com/JDeun/relational-tool-memory/commit/23bfa36fd63abe6a427f456b508952f7b313bf03) | [1417c2b39](https://github.com/JDeun/relational-tool-memory/commit/1417c2b393c9b563f9481c301f65b326848db572) | [30c909dc4](https://github.com/JDeun/relational-tool-memory/commit/30c909dc4e09c2a21428fd37e2a128346a2ecdf9) | [코드](../research/evaluations/rtm_repair_memodaydory_gimbal.py) · [검사](../tests/test_repair_memodaydory_gimbal.py) · [결과](../research/results/rtm-dory2-gimbal-23bfa36fd/gimbal.json) |
+| PLUMB | [23bfa36fd](https://github.com/JDeun/relational-tool-memory/commit/23bfa36fd63abe6a427f456b508952f7b313bf03) | [4f4f0978e](https://github.com/JDeun/relational-tool-memory/commit/4f4f0978e9d1a4684517566bee4712cdcdfb9d37) | [cdeb0f2dd](https://github.com/JDeun/relational-tool-memory/commit/cdeb0f2dd5586fe68f49da375c20d309fdd7ebd2) | [코드](../research/evaluations/rtm_repair_memodaydory_plumb.py) · [검사](../tests/test_repair_memodaydory_plumb.py) · [결과](../research/results/rtm-dory2-plumb-23bfa36fd/plumb.json) |
+| LODESTAR | [c3da86192](https://github.com/JDeun/relational-tool-memory/commit/c3da8619262efede51d02f2dab6c5c2f5e0335e3) | [1d4c062db](https://github.com/JDeun/relational-tool-memory/commit/1d4c062db481d0e36f29539bfa2c2a41eb967fd0) | [fbc5cef1f](https://github.com/JDeun/relational-tool-memory/commit/fbc5cef1fdd2e5e7800f3d9c55becd314769f305) | [코드](../research/evaluations/rtm_repair_memodaydory_lodestar.py) · [검사](../tests/test_repair_memodaydory_lodestar.py) · [결과](../research/results/rtm-dory2-lodestar-c3da86192/lodestar.json) |
+| STEERAGE | [c3da86192](https://github.com/JDeun/relational-tool-memory/commit/c3da8619262efede51d02f2dab6c5c2f5e0335e3) | [781edb477](https://github.com/JDeun/relational-tool-memory/commit/781edb47746fec8b0655ca4fe00ca7b0b19f4385) | [7b356d7f2](https://github.com/JDeun/relational-tool-memory/commit/7b356d7f2f57896499e7c6053cf70e9ad64d8afd) | [코드](../research/evaluations/rtm_repair_memodaydory_steerage.py) · [검사](../tests/test_repair_memodaydory_steerage.py) · [결과](../research/results/rtm-dory2-steerage-c3da86192/steerage.json) |
+| WHERRY | [c3da86192](https://github.com/JDeun/relational-tool-memory/commit/c3da8619262efede51d02f2dab6c5c2f5e0335e3) | [2cc705905](https://github.com/JDeun/relational-tool-memory/commit/2cc705905f1e1dbbfc45a4b867a1682755c19c8a) | [7482f5db7](https://github.com/JDeun/relational-tool-memory/commit/7482f5db7e9170f02c7c06de879b263cb11427a8) | [코드](../research/evaluations/rtm_repair_memodaydory_wherry.py) · [검사](../tests/test_repair_memodaydory_wherry.py) · [결과](../research/results/rtm-dory2-wherry-c3da86192/wherry.json) |
+| SCHOONER | [00e436a6b](https://github.com/JDeun/relational-tool-memory/commit/00e436a6bc5c41eb586499dc7bba383f37abb4ff) | [2412a69c6](https://github.com/JDeun/relational-tool-memory/commit/2412a69c68dfa78adc15df1014f6d2b0a4c0e9e6) | [4bd14de4e](https://github.com/JDeun/relational-tool-memory/commit/4bd14de4ef4a2b9b02320fd45a14f696aba4e258) | [코드](../research/evaluations/rtm_repair_memodaydory_schooner.py) · [검사](../tests/test_repair_memodaydory_schooner.py) · [결과](../research/results/rtm-dory2-schooner-00e436a6b/schooner.json) |
+| CHRONOMETER | [00e436a6b](https://github.com/JDeun/relational-tool-memory/commit/00e436a6bc5c41eb586499dc7bba383f37abb4ff) | [252298a3c](https://github.com/JDeun/relational-tool-memory/commit/252298a3cc816c4871a3857654b8ee22a491c43d) | [e40af33ef](https://github.com/JDeun/relational-tool-memory/commit/e40af33efb83749dc192d202a80ae26d6a40699c) | [코드](../research/evaluations/rtm_repair_memodaydory_chronometer.py) · [검사](../tests/test_repair_memodaydory_chronometer.py) · [결과](../research/results/rtm-dory2-chronometer-00e436a6b/chronometer.json) · [판정](../research/results/rtm-dory2-chronometer-00e436a6b/verification.json) · [4f55f116f](https://github.com/JDeun/relational-tool-memory/commit/4f55f116f4972e261d42326affd6c542838b7903) |
+| ALIDADE | [42423f1bc](https://github.com/JDeun/relational-tool-memory/commit/42423f1bcf610d3e5c862de1f00c5cda0b0f17ed) | [3b1a81523](https://github.com/JDeun/relational-tool-memory/commit/3b1a81523cbc225d0bc5b2a8edcd2888bfab9947) | [48480a9b1](https://github.com/JDeun/relational-tool-memory/commit/48480a9b1a96ff7a84247d141f9a50445cd1659e) | [코드](../research/evaluations/rtm_repair_memodaydory_alidade.py) · [검사](../tests/test_repair_memodaydory_alidade.py) · [결과](../research/results/rtm-dory2-alidade-42423f1bc/alidade.json) |
+| SUNDIAL | [42423f1bc](https://github.com/JDeun/relational-tool-memory/commit/42423f1bcf610d3e5c862de1f00c5cda0b0f17ed) | [d2095acf2](https://github.com/JDeun/relational-tool-memory/commit/d2095acf2d0fe9d3b911f3de996050ed33c1fbc7) | [e5dda50d1](https://github.com/JDeun/relational-tool-memory/commit/e5dda50d161d161b4f022955e2325c4e3c6547ee) | [코드](../research/evaluations/rtm_repair_memodaydory_sundial.py) · [검사](../tests/test_repair_memodaydory_sundial.py) · [결과](../research/results/rtm-dory2-sundial-42423f1bc/sundial.json) |
+| FATHOM | [1d4035527](https://github.com/JDeun/relational-tool-memory/commit/1d40355276aa1e3a5070753138f743b09bbe64b6) | [9ee96ab67](https://github.com/JDeun/relational-tool-memory/commit/9ee96ab67aea9ce265cba9d3627fc796999cdd0c) | [3e3533a62](https://github.com/JDeun/relational-tool-memory/commit/3e3533a62e2387b29f01153a190e5776616d4f9f) | [코드](../research/evaluations/rtm_repair_memodaydory_fathom.py) · [검사](../tests/test_repair_memodaydory_fathom.py) · [결과](../research/results/rtm-dory2-fathom-1d4035527/fathom.json) |
+| KETCH | [1d4035527](https://github.com/JDeun/relational-tool-memory/commit/1d40355276aa1e3a5070753138f743b09bbe64b6) | [1b4afa919](https://github.com/JDeun/relational-tool-memory/commit/1b4afa9192426bffa4b397a49ea31829f65df5f7) | [ec087bedf](https://github.com/JDeun/relational-tool-memory/commit/ec087bedf7e3227d1a479527421977d0a7ce1d3d) | [코드](../research/evaluations/rtm_repair_memodaydory_ketch.py) · [검사](../tests/test_repair_memodaydory_ketch.py) · [결과](../research/results/rtm-dory2-ketch-1d4035527/ketch.json) |
+| CARINA | [1d4035527](https://github.com/JDeun/relational-tool-memory/commit/1d40355276aa1e3a5070753138f743b09bbe64b6) | [e1509df7f](https://github.com/JDeun/relational-tool-memory/commit/e1509df7f2065fe16d81cfd53ca840a1ffc38712) | [c66b022db](https://github.com/JDeun/relational-tool-memory/commit/c66b022db86e5d97ab9decb5bba163d4e726c76e) | [코드](../research/evaluations/rtm_repair_memodaydory_carina.py) · [검사](../tests/test_repair_memodaydory_carina.py) · [결과](../research/results/rtm-dory2-carina-1d4035527/carina.json) |
+| FELUCCA | [5a5cae700](https://github.com/JDeun/relational-tool-memory/commit/5a5cae700aceff5e67e31925750a2b3e7489daa9) | [dc697bccd](https://github.com/JDeun/relational-tool-memory/commit/dc697bccd3da0181c875d6473cb545eb5a7d7aee) | [efdf95820](https://github.com/JDeun/relational-tool-memory/commit/efdf95820b1aa385f7997cb22fbb34458739a8ea) | [코드](../research/evaluations/rtm_repair_memodaydory_felucca.py) · [검사](../tests/test_repair_memodaydory_felucca.py) · [결과](../research/results/rtm-dory2-felucca-5a5cae700/felucca.json) |
+| YAWL | [5a5cae700](https://github.com/JDeun/relational-tool-memory/commit/5a5cae700aceff5e67e31925750a2b3e7489daa9) | [d190590a4](https://github.com/JDeun/relational-tool-memory/commit/d190590a4834a6dfa0a6b97bbd201e169df0fa0a) | [30a78951c](https://github.com/JDeun/relational-tool-memory/commit/30a78951c9cc2a8fe5a8a3ca72cf5edab8c3e535) | [코드](../research/evaluations/rtm_repair_memodaydory_yawl.py) · [검사](../tests/test_repair_memodaydory_yawl.py) · [결과](../research/results/rtm-dory2-yawl-5a5cae700/yawl.json) |
+| BRIG | [5a5cae700](https://github.com/JDeun/relational-tool-memory/commit/5a5cae700aceff5e67e31925750a2b3e7489daa9) | [b076c1860](https://github.com/JDeun/relational-tool-memory/commit/b076c18600a0dff4105e9d6c77a0ab503ca3c78d) | [97a34315c](https://github.com/JDeun/relational-tool-memory/commit/97a34315c906905a5f30f09c0a2f22936a718a1e) | [코드](../research/evaluations/rtm_repair_memodaydory_brig.py) · [검사](../tests/test_repair_memodaydory_brig.py) · [결과](../research/results/rtm-dory2-brig-5a5cae700/brig.json) |
+
+저장소 루트에서 같은 라이브러리와 실행 환경을 쓸 때의 명령이다. 다른 CPU나 라이브러리에서 부동소수점 계산의 바이트 일치까지 보장하지 않는다.
+
+```bash
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+dy=research/evaluations/rtm_repair_memodaydory
+python3 -m unittest test_repair_memodaydory_{barometer,gimbal,plumb,lodestar,steerage,wherry,schooner,chronometer,alidade,sundial,fathom,ketch,carina,felucca,yawl,brig}
+python3 -S "${dy}_barometer.py" > "$work/barometer.json"
+cmp "$work/barometer.json" research/results/rtm-dory2-barometer-23bfa36fd/barometer.json
+python3 -S "${dy}_gimbal.py" > "$work/gimbal.json"
+cmp "$work/gimbal.json" research/results/rtm-dory2-gimbal-23bfa36fd/gimbal.json
+python3 -S "${dy}_plumb.py" > "$work/plumb.json"
+cmp "$work/plumb.json" research/results/rtm-dory2-plumb-23bfa36fd/plumb.json
+python3 "${dy}_lodestar.py" > "$work/lodestar.json"
+cmp "$work/lodestar.json" research/results/rtm-dory2-lodestar-c3da86192/lodestar.json
+python3 "${dy}_steerage.py" > "$work/steerage.json"
+cmp "$work/steerage.json" research/results/rtm-dory2-steerage-c3da86192/steerage.json
+python3 "${dy}_wherry.py" research/results/rtm-dory2-steerage-c3da86192/steerage.json > "$work/wherry.json"
+cmp "$work/wherry.json" research/results/rtm-dory2-wherry-c3da86192/wherry.json
+python3 "${dy}_schooner.py" > "$work/schooner.json"
+cmp "$work/schooner.json" research/results/rtm-dory2-schooner-00e436a6b/schooner.json
+python3 "${dy}_chronometer.py" check research/results/rtm-dory2-steerage-c3da86192/steerage.json research/results/rtm-dory2-chronometer-00e436a6b/chronometer.json > "$work/chronometer.json"
+cmp "$work/chronometer.json" research/results/rtm-dory2-chronometer-00e436a6b/verification.json
+python3 -S "${dy}_alidade.py" > "$work/alidade.json"
+cmp "$work/alidade.json" research/results/rtm-dory2-alidade-42423f1bc/alidade.json
+python3 -S "${dy}_sundial.py" > "$work/sundial.json"
+cmp "$work/sundial.json" research/results/rtm-dory2-sundial-42423f1bc/sundial.json
+python3 -S "${dy}_fathom.py" > "$work/fathom.json"
+cmp "$work/fathom.json" research/results/rtm-dory2-fathom-1d4035527/fathom.json
+python3 "${dy}_ketch.py" > "$work/ketch.json"
+cmp "$work/ketch.json" research/results/rtm-dory2-ketch-1d4035527/ketch.json
+python3 "${dy}_carina.py" research/results/rtm-dory2-ketch-1d4035527/ketch.json > "$work/carina.json"
+cmp "$work/carina.json" research/results/rtm-dory2-carina-1d4035527/carina.json
+python3 -S "${dy}_felucca.py" > "$work/felucca.json"
+cmp "$work/felucca.json" research/results/rtm-dory2-felucca-5a5cae700/felucca.json
+python3 "${dy}_yawl.py" > "$work/yawl.json"
+cmp "$work/yawl.json" research/results/rtm-dory2-yawl-5a5cae700/yawl.json
+python3 "${dy}_brig.py" research/results/rtm-dory2-yawl-5a5cae700/yawl.json > "$work/brig.json"
+cmp "$work/brig.json" research/results/rtm-dory2-brig-5a5cae700/brig.json
+```
+
+여섯 칸의 확률과 과거 여덟 도구의 결합표 전체에 대해 정수 풀이와 독립적인 FP64 계획기를 비교했다. 1,287개 표, 두 관측 한도, 세 요청의 총 7,722조합에서 구한 24개 집계값의 최대 차이는 8.89×10⁻¹⁶ 미만이었다.
+
+```bash
+python3 - <<'PY'
+from fractions import Fraction as Q
+from pathlib import Path
+import json,torch
+import rtm_repair_memodaydory_sundial as su
+import rtm_repair_memodaydory_carina as ca
+import rtm_repair_memodaydory_ketch as k
+torch.set_num_threads(1)
+def read(path):
+    return json.loads(Path(path).read_text())
+sundial=read("research/results/rtm-dory2-sundial-42423f1bc/sundial.json")
+fathom=read("research/results/rtm-dory2-fathom-1d4035527/fathom.json")
+bins=[d['masses'] for d in sundial["bins"]]
+table=torch.tensor(bins,dtype=torch.double).T/sundial["bin_denominator"]
+torch.testing.assert_close(table,k.laws(k.GRID),atol=1e-14,rtol=0)
+post=torch.tensor(list(su.posteriors(8,bins)),dtype=torch.double)
+assert post.shape==(1287,3)
+post=post/post.sum()
+mass=post.sum(1)
+t=(post[:,2]-post[:,0])/mass
+err=0
+count=0
+for limit,benchmark,method in [(1,fathom,'mean'),(2,sundial,'full')]:
+    for r in benchmark["rows"]:
+        if r['n']!=8 or r.get("design","verified")!='verified':continue
+        kind=r["kind"]
+        policy=ca.plan(t,kind,limit)
+        value=mass@ca.expect(policy,t,kind)
+        exact=torch.tensor([float(Q(r[method][z])) for z in ("H","J","checks","net")],dtype=torch.double)
+        err=max(err,float((value-exact).abs().max()))
+        assert err<1e-12
+        count+=len(t)
+assert count==7722
+print(count,err)
+PY
+```
+
+**다음 실험.** 1/9와 1/2의 경계에서 잘못된 신호를 고르는 손해를 따로 측정한다. 새 훈련에서는 관측을 할지 말지, 무슨 관측을 고를지에 따른 비용을 반영한다. 관계를 한 개의 값으로 예측하는 훈련과 각 행동의 이득을 직접 예측하는 훈련을 비교한다. 실제 시험에서 오류율이나 도구 분포가 바뀌면 이 경계도 바뀐다. 정해진 경계를 복사해서 얻는 이득과 학습한 관계의 효과를 분리한다.
+
+한 번 더 확인할 수 있는지가 사전에 불분명한 조건도 만든다. 첫 관측을 하고 나서 두 번째가 거절될 때의 적중과 확인 비용을 쌍으로 비교한다. 직접 경로도 같은 과거 경험과 권한 신호를 쓴다. 두 번째 질의를 매번 계산하지 않고 불확실한 행에만 실행하거나 아예 읽지 않아도 같은 결정을 할 수 있는지 검산한다.
