@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [순차 판독과 환경 변화](#앞선-설정이-다음-보고의-신뢰도를-바꾸는가) | 8,192개 합성 장치에서 과거 규칙 고정 5,918개, 확인으로 신뢰를 갱신한 탐색과 그 직접식 6,319개였다. 전환이 없거나 빠른 새 환경에서는 고정 또는 중립 대조가 앞섰다. |
 | [방해 토큰과 학습한 기억](#방해-토큰-뒤에-남은-관계와-원래-계산의-보존) | 0번에 학습한 갱신을 유지하고 변화 속도를 추정했다. 1/8 고정 대비 7,690 → 8,064개를 맞혔다. 같은 증거의 직접식과 동점이고 같은 환경의 과거 보고를 묶음당 192건 더 읽었다. |
 | [장치 변화와 지연된 기억](#장치가-달라졌을-때-무엇을-확인하고-어디에-기억할까) | 새 기준 장치에서 점검을 고르면 기대 적중률이 75.00%에서 86.48%로 올랐다. 같은 점검을 쓴 직접식과 동점이었다. 방해열 12토큰 뒤에는 선형 판독이 512쌍 중 양쪽을 모두 맞힌 쌍이 없었다. |
 | [관계에 따른 위치 선택과 확률 추출](#관계가-필요한-순간과-확률-추출-뒤의-정정) | 맥의 새 망 24개에서 채널 순서를 바꿔 두 번 읽으면 다수결과 같았다. 대칭이 깨진 합성 환경 45개 중 22개에서는 다수결이 손해였다. 정정 후 원래 경로 전체를 다시 읽지 않아도 됐지만 직접 계산도 같았다. |
@@ -30048,3 +30049,85 @@ AUKLET에서 탐색은 마지막 두 보고가 일치에서 불일치로 바뀔 
 ### 사전 등록 · 환경 전환이 없어도 탐색할 만한가
 
 **WOODCOCK**. 같은 관측으로 가능한 직접 계산에서 마지막 두 보고가 일치→불일치일 때 복제 개입을 강제하는 규칙의 반례를 찾는다. 이번에는 배선 비율이 49/64 또는 15/64, 강한 센서 적중률이 29/32, 보고 9회다. 양의 집단이 유지되거나 256개 또는 16개마다 양·음으로 전환하는 세 분포에서 각각 32개 독립 흐름(1883100부터 분포마다 100 간격), 흐름당 768장치를 쓴다. 초기 믿음·가정한 전환율·확인 비용은 그대로 둔다. 탐색, 당장 유리한 확인, 양의 집단 고정, 중립 고정을 비교한다. 모든 분포에서 탐색이 즉시 최적보다 유리하고 독립 흐름의 과반에서 이긴다는 주장을 검증한다. 이기고 지고 비긴 흐름 수 및 흐름 하나 제외 범위와 비용 차감 점수를 공개한다. 사전 선택한 대조와 같은 잠재 관측을 받으며 이전 자료 없이 스칼라 수식만 별도로 구현한다.
+
+### 탐색이 늘 이긴다는 가설은 기각
+
+WOODCOCK에서는 세 분포 모두에서 탐색과 즉시 최적의 승·무·패가 0·32·0이었다. 한 흐름 제외 순이득 범위도 전부 [0, 0]이다. 32개 흐름마다 서로 다른 768개 장치가 있었다. 적중률에서 논리적 확인 비용을 뺀 값이다.
+
+| 전환 간격 | 양 집단 고정 | 중립 고정 | 즉시 최적 및 탐색 | 탐색의 적중 / 24,576 | 직전 확인 / 복제 확인 |
+|---|---:|---:|---:|---:|---:|
+| 전환 없음 | 0.80911 | 0.77530 | 0.80456 | 19,906 | 2,107 / 6,408 |
+| 256개마다 | 0.78158 | 0.78126 | 0.80062 | 19,809 | 1,935 / 6,568 |
+| 16개마다 | 0.76522 | 0.77823 | 0.77523 | 19,181 | 1,451 / 6,808 |
+
+**왜 탐색의 효과가 사라졌나.** 두 행동이 달라질 수 있는 경우는 직전에 보고가 일치하고 지금은 불일치할 때뿐이다. 더 나은 센서의 부호 상관을 r, 현재 배선 편향의 절댓값을 d라고 두자. 이때 결정을 내리기 전의 기대 적중률은 1/2에 다음 값을 더한 것이다.
+
+- 확인하지 않으면 r²d/2다. 직전 결과를 알면 rd/2다.
+- 복제 확인의 절반에서는 보고가 일치해 배선에 새 정보가 없다. 나머지 절반에는 편향 절댓값의 조건부 평균이 max(d,r)이다. 따라서 d < r일 때 복제 확인의 추가 적중은 r²(d+r)/4다.
+
+확인 비용이 같으면 d < r²/(2−r)일 때 복제 확인이 직전 확인을 앞선다. 여기서 r=13/16이고 모든 가능한 d는 17/32 이하라서 문턱 169/304보다 작다. 복제 확인과 무확인의 적중률 차이도 적어도 1,521/32,768로 비용 1/64보다 크다. 따라서 매번 이미 즉시 최적인 행동을 강제했다. 같은 관측으로 시작해 행동·응답·사후값이 귀납적으로 같다. AUKLET의 r=3/4일 때는 문턱이 0.45이고 d가 0.5에 가까워질 수 있어 이 동치가 깨진다. 이 차이는 새 시험의 결과를 보고 해석한 것이며 재조정에는 사용하지 않았다.
+
+### 이번 단계에서 확인한 범위
+
+- 보고에 따라 기존 경험을 강하게 쓰거나 약하게 쓰고, 추가 확인의 대상도 바꿀 수 있었다. 일치에서 불일치로 넘어간다는 이유만으로 개입을 고정해서는 항상 더 나아지지 않았다. 환경이 바뀌지 않는 경우와 너무 빠르게 바뀌는 경우가 각각 반례였다.
+- GREBE와 OWL은 실제 작은 망의 중간 계산에 개입했다. OWL은 다음 쓰기를 결정하는 부호를 별도로 유지했다. HORNBILL 이후의 임시 열은 원래 캐시를 보존했다. HORNBILL의 상태 제거는 열을 [1,0,0]으로 하고 새 질의는 유지한 대조다. 내적이나 정확 전개도 같은 이득을 얻었다. 상태 정정에 필요한 정보량을 줄이는 식 역시 두 방식이 공유한다.
+- 새 모형에서 기준 장치와 이전 결과를 확인하는 비용은 같은 값으로 가정했다. 확인 횟수는 사용한 응답 수다. 시뮬레이터에서 비교용으로 미리 생성한 잠재 응답 묶음의 실행시간과는 다르다. 데이터로 추정한 SWIFTLET과 집단 후보·신뢰도를 알려준 AUKLET은 서로 다른 시험이다.
+- 4B를 실행하지 않았다. 이번 소형 망은 5층뿐이라 기존 42번 대조를 적용할 수 없다. 언어·질문 형태와 일반 질의, 다른 도구로의 전이, 실사용 성능을 이번 결과로 주장하지 않는다. 직접 계산의 엄격한 정확도 우위를 넘지 못해 시간과 두 피크 RSS 비교로 진입하지 않았다. 연구 전체를 폐기할 근거도 아니다.
+
+### 재현과 다음 실험 · 장치군 변화와 선택한 확인의 정정
+
+[결과를 읽는 짧은 안내](dory-sequential-trust.md)와 함께 본다. 연구 브랜치의 각 구현은 등록과 분리했다. 결과 커밋은 고정한 코드를 Git 보관본에서 실행해 얻었다. 개별 재현과 전체 재현은 맥의 Python 3.13.13, PyTorch 2.15.0, FP64 기본 계산에서 진행했다. KAGU의 별도 반올림 대조만 BF16으로 K를 보관했다. 다른 환경에서 바이트 일치가 보장되지는 않는다.
+
+| 실험 | 등록 | 구현 | 결과 커밋 | 자료 |
+|---|---|---|---|---|
+| REDPOLL | [5a7cda0dd](https://github.com/JDeun/relational-tool-memory/commit/5a7cda0dd50539b50a22920944101d2f8054c9a2) | [fbaa04524](https://github.com/JDeun/relational-tool-memory/commit/fbaa04524fa4bd0551733e193462bbb027444677) | [1357c6edf](https://github.com/JDeun/relational-tool-memory/commit/1357c6edfe80fda21a1ec673ec0aef9cb1584dfa) | [코드](../research/evaluations/rtm_repair_memodaydory_redpoll.py) · [검사](../tests/test_repair_memodaydory_redpoll.py) · [결과](../research/results/rtm-dory2-redpoll-5a7cda0dd/redpoll.json) |
+| GREBE | [5a7cda0dd](https://github.com/JDeun/relational-tool-memory/commit/5a7cda0dd50539b50a22920944101d2f8054c9a2) | [fbaa04524](https://github.com/JDeun/relational-tool-memory/commit/fbaa04524fa4bd0551733e193462bbb027444677) | [36c8109a8](https://github.com/JDeun/relational-tool-memory/commit/36c8109a89012d3c6879033ddb0023da632d870f) | [코드](../research/evaluations/rtm_repair_memodaydory_grebe.py) · [검사](../tests/test_repair_memodaydory_grebe.py) · [결과](../research/results/rtm-dory2-grebe-5a7cda0dd/grebe.json) |
+| PETREL | [15210e5a9](https://github.com/JDeun/relational-tool-memory/commit/15210e5a9d7272477556c3d84a675239b1eed804) | [5be061c4a](https://github.com/JDeun/relational-tool-memory/commit/5be061c4a830563231dba52ca4fe648859d670b4) | [bf3068569](https://github.com/JDeun/relational-tool-memory/commit/bf30685691cc20bd908653273b70606bb104d104) | [코드](../research/evaluations/rtm_repair_memodaydory_petrel.py) · [검사](../tests/test_repair_memodaydory_petrel.py) · [결과](../research/results/rtm-dory2-petrel-15210e5a9/petrel.json) |
+| OWL | [15210e5a9](https://github.com/JDeun/relational-tool-memory/commit/15210e5a9d7272477556c3d84a675239b1eed804) | [5be061c4a](https://github.com/JDeun/relational-tool-memory/commit/5be061c4a830563231dba52ca4fe648859d670b4) | [a8383b31f](https://github.com/JDeun/relational-tool-memory/commit/a8383b31faaedc0f18fbb05ffc31f1397434294b) | [코드](../research/evaluations/rtm_repair_memodaydory_owl.py) · [검사](../tests/test_repair_memodaydory_owl.py) · [결과](../research/results/rtm-dory2-owl-15210e5a9/owl.json) |
+| HORNBILL | [44e4a98cd](https://github.com/JDeun/relational-tool-memory/commit/44e4a98cdc069a8bee9319ba28fbb23f4970cfe3) | [731ae3a7f](https://github.com/JDeun/relational-tool-memory/commit/731ae3a7f99068c9ca6735735f66351a2c94a482) | [58fb90022](https://github.com/JDeun/relational-tool-memory/commit/58fb900222ec9f2fea19058f7edff2bf1749c92f) | [코드](../research/evaluations/rtm_repair_memodaydory_hornbill.py) · [검사](../tests/test_repair_memodaydory_hornbill.py) · [결과](../research/results/rtm-dory2-hornbill-44e4a98cd/hornbill.json) |
+| KOEL | [44e4a98cd](https://github.com/JDeun/relational-tool-memory/commit/44e4a98cdc069a8bee9319ba28fbb23f4970cfe3) | [731ae3a7f](https://github.com/JDeun/relational-tool-memory/commit/731ae3a7f99068c9ca6735735f66351a2c94a482) | [05e820ab7](https://github.com/JDeun/relational-tool-memory/commit/05e820ab742fe1da4fbb82a3133b9e05ad6443c3) | [코드](../research/evaluations/rtm_repair_memodaydory_koel.py) · [검사](../tests/test_repair_memodaydory_koel.py) · [결과](../research/results/rtm-dory2-koel-44e4a98cd/koel.json) |
+| KAGU | [ff801794e](https://github.com/JDeun/relational-tool-memory/commit/ff801794ee091493aa4d8d4540f693ca5d439fbb) | [8180699c4](https://github.com/JDeun/relational-tool-memory/commit/8180699c457477d81081d5b2c07fea08a10c843c) | [798e3f5b1](https://github.com/JDeun/relational-tool-memory/commit/798e3f5b1ca4b7fa5cd6507ec7175be8ec569712) | [코드](../research/evaluations/rtm_repair_memodaydory_kagu.py) · [검사](../tests/test_repair_memodaydory_kagu.py) · [결과](../research/results/rtm-dory2-kagu-ff801794e/kagu.json) |
+| JACANA | [ff801794e](https://github.com/JDeun/relational-tool-memory/commit/ff801794ee091493aa4d8d4540f693ca5d439fbb) | [8180699c4](https://github.com/JDeun/relational-tool-memory/commit/8180699c457477d81081d5b2c07fea08a10c843c) | [4b9a8fbe2](https://github.com/JDeun/relational-tool-memory/commit/4b9a8fbe274266575db37d81099ff0a2bd984eb8) | [코드](../research/evaluations/rtm_repair_memodaydory_jacana.py) · [검사](../tests/test_repair_memodaydory_jacana.py) · [결과](../research/results/rtm-dory2-jacana-ff801794e/jacana.json) |
+| SERIEMA | [01d4c0b14](https://github.com/JDeun/relational-tool-memory/commit/01d4c0b14158597aa3c5473e2ec955d170f793f1) | [d04a94064](https://github.com/JDeun/relational-tool-memory/commit/d04a94064102865185be1bc717753990fe01380c) | [26ddeb3ea](https://github.com/JDeun/relational-tool-memory/commit/26ddeb3ea84e80f59f5b0fab8a31e0eb8825455c) | [코드](../research/evaluations/rtm_repair_memodaydory_seriema.py) · [검사](../tests/test_repair_memodaydory_seriema.py) · [결과](../research/results/rtm-dory2-seriema-01d4c0b14/seriema.json) |
+| SWIFTLET | [01d4c0b14](https://github.com/JDeun/relational-tool-memory/commit/01d4c0b14158597aa3c5473e2ec955d170f793f1) | [d04a94064](https://github.com/JDeun/relational-tool-memory/commit/d04a94064102865185be1bc717753990fe01380c) | [3ea3486b5](https://github.com/JDeun/relational-tool-memory/commit/3ea3486b5d7a6a381d365163f872973c489dac1f) | [코드](../research/evaluations/rtm_repair_memodaydory_swiftlet.py) · [검사](../tests/test_repair_memodaydory_swiftlet.py) · [결과](../research/results/rtm-dory2-swiftlet-01d4c0b14/swiftlet.json) |
+| AUKLET | [09da4f01e](https://github.com/JDeun/relational-tool-memory/commit/09da4f01e3dc9cf0c1e013ffea0e4da143c88eb6) | [4c3985625](https://github.com/JDeun/relational-tool-memory/commit/4c398562597e1b2aa58c8fa73fa546d59250e7e7) | [09c880080](https://github.com/JDeun/relational-tool-memory/commit/09c8800805e1b87983d69c1ab4726fe031eac302) | [코드](../research/evaluations/rtm_repair_memodaydory_auklet.py) · [검사](../tests/test_repair_memodaydory_auklet.py) · [결과](../research/results/rtm-dory2-auklet-09da4f01e/auklet.json) |
+| WOODCOCK | [57db09e95](https://github.com/JDeun/relational-tool-memory/commit/57db09e95f0ac955dbde4a694912acd3930a381a) | [cac11b005](https://github.com/JDeun/relational-tool-memory/commit/cac11b0057cf847dfce3dbcae975548d805e0772) | [40677bb0b](https://github.com/JDeun/relational-tool-memory/commit/40677bb0b86ba927d2a19bbbd0fb448a559bd811) | [코드](../research/evaluations/rtm_repair_memodaydory_woodcock.py) · [검사](../tests/test_repair_memodaydory_woodcock.py) · [결과](../research/results/rtm-dory2-woodcock-57db09e95/woodcock.json) |
+
+저장소 루트에서 다음과 같이 검산한다.
+
+```sh
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_redpoll.py" > "$work/redpoll.json"
+cmp "$work/redpoll.json" research/results/rtm-dory2-redpoll-5a7cda0dd/redpoll.json
+python3 "${dy}_grebe.py" > "$work/grebe.json"
+cmp "$work/grebe.json" research/results/rtm-dory2-grebe-5a7cda0dd/grebe.json
+python3 -S "${dy}_petrel.py" > "$work/petrel.json"
+cmp "$work/petrel.json" research/results/rtm-dory2-petrel-15210e5a9/petrel.json
+python3 "${dy}_owl.py" > "$work/owl.json"
+cmp "$work/owl.json" research/results/rtm-dory2-owl-15210e5a9/owl.json
+python3 "${dy}_hornbill.py" > "$work/hornbill.json"
+cmp "$work/hornbill.json" research/results/rtm-dory2-hornbill-44e4a98cd/hornbill.json
+python3 "${dy}_koel.py" > "$work/koel.json"
+cmp "$work/koel.json" research/results/rtm-dory2-koel-44e4a98cd/koel.json
+python3 "${dy}_kagu.py" > "$work/kagu.json"
+cmp "$work/kagu.json" research/results/rtm-dory2-kagu-ff801794e/kagu.json
+python3 -S "${dy}_jacana.py" > "$work/jacana.json"
+cmp "$work/jacana.json" research/results/rtm-dory2-jacana-ff801794e/jacana.json
+python3 -S "${dy}_seriema.py" > "$work/seriema.json"
+cmp "$work/seriema.json" research/results/rtm-dory2-seriema-01d4c0b14/seriema.json
+python3 "${dy}_swiftlet.py" > "$work/swiftlet.json"
+cmp "$work/swiftlet.json" research/results/rtm-dory2-swiftlet-01d4c0b14/swiftlet.json
+python3 "${dy}_auklet.py" > "$work/auklet.json"
+cmp "$work/auklet.json" research/results/rtm-dory2-auklet-09da4f01e/auklet.json
+python3 -S "${dy}_woodcock.py" > "$work/woodcock.json"
+cmp "$work/woodcock.json" research/results/rtm-dory2-woodcock-57db09e95/woodcock.json
+```
+
+12월 27일 08시 29분 KST 읽기 확인에서 GB10의 CPU와 GPU 잠금은 비어 있었고 TANDEM 디렉터리는 없었다. 초기 단계는 최초 요청과 허용된 재시도가 자동 승인 검토 시간 초과로 실행 전에 끝났고 이번에도 재시도하지 않았다. 장치 자료는 장치에 두고 SHA256만 공개한다. 해시만으로 원본을 복원할 수 없어서 장치 외부 보존과 완전한 재현은 미충족이다.
+
+다음에는 장치군 변화를 가정하는 속도와 실제 변화 속도가 다를 때의 손실을 줄인다. 변화율이 다른 여러 가설을 처음부터 함께 유지하고, 이미 비용을 지불해 얻은 응답만으로 가설별 신뢰도를 바꾼다. 고정·중립·현재 이득 최대화·변화율을 아는 직접식과 비교한다. 행동을 선택한 이유에 따라 관측의 분포가 달라지는 점을 반영하고, 구별 불가능한 가설은 보류한다. 과거의 한 확인을 취소하거나 잘못된 응답을 고칠 때는 원래 실제로 얻은 관측에 근거한 정정과 새 행동을 취했을 때의 반사실을 분리해야 한다. 실제로 묻지 않은 답은 만들어 넣지 않는다. 내부 구조에서는 이미 배운 판독값을 독립적으로 넘기는 경로에 더해, 원래 순환 상태에 쓰인 정보가 다음 일반 계산에 참여하는 경로를 시험한다. 이때 같은 캐시와 선택 연산을 쓰는 직접식과의 차이, 상태 복원 비용부터 검산한다.
