@@ -233,6 +233,14 @@ def measure(model):
     }
 
 
+def targets(forced, table):
+    index = cw.setting(forced)
+    return (
+        table.gather(2, index[:, None, None].expand(-1, table.size(1), 1)).squeeze(-1)
+        > 0
+    )
+
+
 def reference(net, c, v, history, scope):
     src = w.fit.source(SEED, 1)
     other = w.fit.source(SEED, 1, change=(False, True))
@@ -256,7 +264,7 @@ def reference(net, c, v, history, scope):
             table = cw.infer(z.measured)
             require(torch.equal(table, z.truth), "Joint relation")
             reply = cw.setting(table[:, :, 3])[tools]
-        truth = cw.target(v.forced, table[tools]) > 0
+        truth = targets(v.forced, table[tools])
         output.append((table, truth, {k: co.pick(p, reply) for k, p in all_p.items()}))
     return output, err
 

@@ -5,6 +5,12 @@ import torch
 
 
 class TestSpool(unittest.TestCase):
+    def test_score_columns(self):
+        x = torch.tensor([[-1.0, 1.0], [1.0, 1.0]])
+        t = torch.tensor([[[-1, 1, -1, -1], [-1, -1, 1, 1]]]).expand(2, -1, -1)
+        self.assertTrue(torch.equal(s.targets(x, t), s.cw.target(x, t) > 0))
+        self.assertEqual(s.targets(x, t[:, 1:]).tolist(), [[False], [True]])
+
     def test_order(self):
         order = list(s.schedule())
         self.assertEqual(len(order), 42)
