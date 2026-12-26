@@ -1,0 +1,1354 @@
+{
+  "panels": {
+    "longIndependent": {
+      "cycle": {
+        "compact": {
+          "amendedHits": 82,
+          "finalBytes": 768,
+          "firstBytes": 16776,
+          "hits": 83,
+          "maxError": 3.3306690738754696e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 330,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": 82,
+          "finalBytes": 768,
+          "firstBytes": 16776,
+          "hits": 83,
+          "maxError": 5.551115123125783e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 330,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": 82,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 83,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 330,
+          "twoSignals": 64
+        },
+        "mlp": {
+          "amendedHits": 82,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 83,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 330,
+          "twoSignals": 64
+        },
+        "select": {
+          "amendedHits": 82,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 83,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 330,
+          "twoSignals": 64
+        },
+        "signed": {
+          "amendedHits": 82,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 83,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 330,
+          "twoSignals": 64
+        }
+      },
+      "dual": {
+        "compact": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 156,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": 46,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 156,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 157,
+          "maxError": 1.1102230246251565e-15,
+          "oneSignal": 0,
+          "paired": 53,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 157,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 161,
+          "maxError": 8.881784197001252e-16,
+          "oneSignal": 0,
+          "paired": 58,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 161,
+          "twoSignals": 128
+        },
+        "mlp": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 159,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": 51,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 159,
+          "twoSignals": 128
+        },
+        "select": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 156,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": 46,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 156,
+          "twoSignals": 128
+        },
+        "signed": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 159,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": 51,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 159,
+          "twoSignals": 128
+        }
+      },
+      "solo": {
+        "compact": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 83,
+          "maxError": 3.3306690738754696e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 83,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 83,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 83,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 83,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 83,
+          "twoSignals": 64
+        },
+        "mlp": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 83,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 83,
+          "twoSignals": 64
+        },
+        "select": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 83,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 83,
+          "twoSignals": 64
+        },
+        "signed": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 83,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 83,
+          "twoSignals": 64
+        }
+      }
+    },
+    "longShared": {
+      "cycle": {
+        "compact": {
+          "amendedHits": 87,
+          "finalBytes": 768,
+          "firstBytes": 16776,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 346,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": 87,
+          "finalBytes": 768,
+          "firstBytes": 16776,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 346,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": 87,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 346,
+          "twoSignals": 64
+        },
+        "mlp": {
+          "amendedHits": 87,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 346,
+          "twoSignals": 64
+        },
+        "select": {
+          "amendedHits": 87,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 346,
+          "twoSignals": 64
+        },
+        "signed": {
+          "amendedHits": 86,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 344,
+          "twoSignals": 64
+        }
+      },
+      "dual": {
+        "compact": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 175,
+          "maxError": 8.881784197001252e-16,
+          "oneSignal": 0,
+          "paired": 61,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 175,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 171,
+          "maxError": 8.326672684688674e-16,
+          "oneSignal": 0,
+          "paired": 61,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 171,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 173,
+          "maxError": 8.881784197001252e-16,
+          "oneSignal": 0,
+          "paired": 63,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 173,
+          "twoSignals": 128
+        },
+        "mlp": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 176,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": 63,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 176,
+          "twoSignals": 128
+        },
+        "select": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 175,
+          "maxError": 8.881784197001252e-16,
+          "oneSignal": 0,
+          "paired": 61,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 175,
+          "twoSignals": 128
+        },
+        "signed": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 176,
+          "maxError": 6.106226635438361e-16,
+          "oneSignal": 0,
+          "paired": 63,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 176,
+          "twoSignals": 128
+        }
+      },
+      "solo": {
+        "compact": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 86,
+          "maxError": 3.3306690738754696e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 86,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 86,
+          "maxError": 3.3306690738754696e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 86,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 86,
+          "twoSignals": 64
+        },
+        "mlp": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 86,
+          "twoSignals": 64
+        },
+        "select": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 86,
+          "twoSignals": 64
+        },
+        "signed": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 86,
+          "twoSignals": 64
+        }
+      }
+    },
+    "shortIndependent": {
+      "cycle": {
+        "compact": {
+          "amendedHits": 88,
+          "finalBytes": 768,
+          "firstBytes": 16776,
+          "hits": 87,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 350,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": 88,
+          "finalBytes": 768,
+          "firstBytes": 16776,
+          "hits": 87,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 350,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": 88,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 87,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 350,
+          "twoSignals": 64
+        },
+        "mlp": {
+          "amendedHits": 88,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 87,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 350,
+          "twoSignals": 64
+        },
+        "select": {
+          "amendedHits": 88,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 87,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 350,
+          "twoSignals": 64
+        },
+        "signed": {
+          "amendedHits": 88,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 348,
+          "twoSignals": 64
+        }
+      },
+      "dual": {
+        "compact": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 168,
+          "maxError": 5.551115123125783e-16,
+          "oneSignal": 0,
+          "paired": 58,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 168,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 170,
+          "maxError": 1.1102230246251565e-15,
+          "oneSignal": 0,
+          "paired": 61,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 170,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 167,
+          "maxError": 8.881784197001252e-16,
+          "oneSignal": 0,
+          "paired": 61,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 167,
+          "twoSignals": 128
+        },
+        "mlp": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 164,
+          "maxError": 6.938893903907228e-16,
+          "oneSignal": 0,
+          "paired": 56,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 164,
+          "twoSignals": 128
+        },
+        "select": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 168,
+          "maxError": 5.551115123125783e-16,
+          "oneSignal": 0,
+          "paired": 58,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 168,
+          "twoSignals": 128
+        },
+        "signed": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 163,
+          "maxError": 7.216449660063518e-16,
+          "oneSignal": 0,
+          "paired": 56,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 163,
+          "twoSignals": 128
+        }
+      },
+      "solo": {
+        "compact": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 87,
+          "maxError": 3.3306690738754696e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 87,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 87,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 87,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 87,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 87,
+          "twoSignals": 64
+        },
+        "mlp": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 87,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 87,
+          "twoSignals": 64
+        },
+        "select": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 87,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 87,
+          "twoSignals": 64
+        },
+        "signed": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 86,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 86,
+          "twoSignals": 64
+        }
+      }
+    },
+    "shortShared": {
+      "cycle": {
+        "compact": {
+          "amendedHits": 91,
+          "finalBytes": 768,
+          "firstBytes": 16776,
+          "hits": 88,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 358,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": 91,
+          "finalBytes": 768,
+          "firstBytes": 16776,
+          "hits": 88,
+          "maxError": 5.551115123125783e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 358,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": 91,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 88,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 358,
+          "twoSignals": 64
+        },
+        "mlp": {
+          "amendedHits": 91,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 89,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 360,
+          "twoSignals": 64
+        },
+        "select": {
+          "amendedHits": 91,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 88,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 358,
+          "twoSignals": 64
+        },
+        "signed": {
+          "amendedHits": 91,
+          "finalBytes": 768,
+          "firstBytes": 2440,
+          "hits": 89,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 64,
+          "returned": 360,
+          "twoSignals": 64
+        }
+      },
+      "dual": {
+        "compact": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 186,
+          "maxError": 8.881784197001252e-16,
+          "oneSignal": 0,
+          "paired": 71,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 186,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 180,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": 67,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 180,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 180,
+          "maxError": 8.881784197001252e-16,
+          "oneSignal": 0,
+          "paired": 67,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 180,
+          "twoSignals": 128
+        },
+        "mlp": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 182,
+          "maxError": 5.551115123125783e-16,
+          "oneSignal": 0,
+          "paired": 69,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 182,
+          "twoSignals": 128
+        },
+        "select": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 186,
+          "maxError": 8.881784197001252e-16,
+          "oneSignal": 0,
+          "paired": 71,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 186,
+          "twoSignals": 128
+        },
+        "signed": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 183,
+          "maxError": 6.661338147750939e-16,
+          "oneSignal": 0,
+          "paired": 70,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 183,
+          "twoSignals": 128
+        }
+      },
+      "solo": {
+        "compact": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 88,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 88,
+          "twoSignals": 128
+        },
+        "full": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 88,
+          "maxError": 5.551115123125783e-16,
+          "oneSignal": 0,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 88,
+          "twoSignals": 128
+        },
+        "inner": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 88,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 88,
+          "twoSignals": 64
+        },
+        "mlp": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 89,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 89,
+          "twoSignals": 64
+        },
+        "select": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 88,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 88,
+          "twoSignals": 64
+        },
+        "signed": {
+          "amendedHits": null,
+          "finalBytes": 0,
+          "firstBytes": 0,
+          "hits": 89,
+          "maxError": 4.440892098500626e-16,
+          "oneSignal": 64,
+          "paired": null,
+          "rawBytes": 202304,
+          "rereadOriginal": 0,
+          "returned": 89,
+          "twoSignals": 64
+        }
+      }
+    }
+  },
+  "sealed": "f6caeb40413096c907458a25c3d8b1e4de546742ef743652d29ee0676156b314",
+  "timing": [
+    {
+      "mode": "full",
+      "nsPerCorrect": 42184.673449612405,
+      "returnedCorrect": 2064,
+      "round": 0,
+      "scope": "solo"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 18582.16230620155,
+      "returnedCorrect": 2064,
+      "round": 0,
+      "scope": "solo"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 19751.150678294573,
+      "returnedCorrect": 2064,
+      "round": 0,
+      "scope": "solo"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 8353.601259689922,
+      "returnedCorrect": 2064,
+      "round": 0,
+      "scope": "solo"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 9487.540579710145,
+      "returnedCorrect": 2070,
+      "round": 0,
+      "scope": "solo"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 9009.367248062015,
+      "returnedCorrect": 2064,
+      "round": 0,
+      "scope": "solo"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 12473.74306569343,
+      "returnedCorrect": 4110,
+      "round": 0,
+      "scope": "dual"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 12453.051338199513,
+      "returnedCorrect": 4110,
+      "round": 0,
+      "scope": "dual"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 3943.710230053842,
+      "returnedCorrect": 4086,
+      "round": 0,
+      "scope": "dual"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 4804.260401370533,
+      "returnedCorrect": 4086,
+      "round": 0,
+      "scope": "dual"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 4535.181106216349,
+      "returnedCorrect": 4086,
+      "round": 0,
+      "scope": "dual"
+    },
+    {
+      "mode": "full",
+      "nsPerCorrect": 34533.042527040314,
+      "returnedCorrect": 4068,
+      "round": 0,
+      "scope": "dual"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 9002.945327552987,
+      "returnedCorrect": 8304,
+      "round": 0,
+      "scope": "cycle"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 3754.621266859345,
+      "returnedCorrect": 8304,
+      "round": 0,
+      "scope": "cycle"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 4225.028018278018,
+      "returnedCorrect": 8316,
+      "round": 0,
+      "scope": "cycle"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 3993.347081524361,
+      "returnedCorrect": 8292,
+      "round": 0,
+      "scope": "cycle"
+    },
+    {
+      "mode": "full",
+      "nsPerCorrect": 18135.100553949902,
+      "returnedCorrect": 8304,
+      "round": 0,
+      "scope": "cycle"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 7276.528420038536,
+      "returnedCorrect": 8304,
+      "round": 0,
+      "scope": "cycle"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 12613.878832116789,
+      "returnedCorrect": 4110,
+      "round": 1,
+      "scope": "dual"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 3812.530592266275,
+      "returnedCorrect": 4086,
+      "round": 1,
+      "scope": "dual"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 4613.833822809594,
+      "returnedCorrect": 4086,
+      "round": 1,
+      "scope": "dual"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 4382.28095937347,
+      "returnedCorrect": 4086,
+      "round": 1,
+      "scope": "dual"
+    },
+    {
+      "mode": "full",
+      "nsPerCorrect": 33574.48377581121,
+      "returnedCorrect": 4068,
+      "round": 1,
+      "scope": "dual"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 12364.223600973237,
+      "returnedCorrect": 4110,
+      "round": 1,
+      "scope": "dual"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 3622.8274325626203,
+      "returnedCorrect": 8304,
+      "round": 1,
+      "scope": "cycle"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 4198.031986531986,
+      "returnedCorrect": 8316,
+      "round": 1,
+      "scope": "cycle"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 3992.2164737095995,
+      "returnedCorrect": 8292,
+      "round": 1,
+      "scope": "cycle"
+    },
+    {
+      "mode": "full",
+      "nsPerCorrect": 18220.571411368015,
+      "returnedCorrect": 8304,
+      "round": 1,
+      "scope": "cycle"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 7278.304672447013,
+      "returnedCorrect": 8304,
+      "round": 1,
+      "scope": "cycle"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 8724.555394990366,
+      "returnedCorrect": 8304,
+      "round": 1,
+      "scope": "cycle"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 9261.393236714976,
+      "returnedCorrect": 2070,
+      "round": 1,
+      "scope": "solo"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 9049.27761627907,
+      "returnedCorrect": 2064,
+      "round": 1,
+      "scope": "solo"
+    },
+    {
+      "mode": "full",
+      "nsPerCorrect": 41011.99127906977,
+      "returnedCorrect": 2064,
+      "round": 1,
+      "scope": "solo"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 19647.044573643412,
+      "returnedCorrect": 2064,
+      "round": 1,
+      "scope": "solo"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 18936.954941860466,
+      "returnedCorrect": 2064,
+      "round": 1,
+      "scope": "solo"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 8214.328972868218,
+      "returnedCorrect": 2064,
+      "round": 1,
+      "scope": "solo"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 4114.999158249158,
+      "returnedCorrect": 8316,
+      "round": 2,
+      "scope": "cycle"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 4112.89001447178,
+      "returnedCorrect": 8292,
+      "round": 2,
+      "scope": "cycle"
+    },
+    {
+      "mode": "full",
+      "nsPerCorrect": 17742.32297687861,
+      "returnedCorrect": 8304,
+      "round": 2,
+      "scope": "cycle"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 7241.073578998074,
+      "returnedCorrect": 8304,
+      "round": 2,
+      "scope": "cycle"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 8736.392100192677,
+      "returnedCorrect": 8304,
+      "round": 2,
+      "scope": "cycle"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 3573.8298410404623,
+      "returnedCorrect": 8304,
+      "round": 2,
+      "scope": "cycle"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 9120.074612403101,
+      "returnedCorrect": 2064,
+      "round": 2,
+      "scope": "solo"
+    },
+    {
+      "mode": "full",
+      "nsPerCorrect": 42104.348352713176,
+      "returnedCorrect": 2064,
+      "round": 2,
+      "scope": "solo"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 18375.080910852714,
+      "returnedCorrect": 2064,
+      "round": 2,
+      "scope": "solo"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 18855.479166666668,
+      "returnedCorrect": 2064,
+      "round": 2,
+      "scope": "solo"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 8365.249515503876,
+      "returnedCorrect": 2064,
+      "round": 2,
+      "scope": "solo"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 9330.6961352657,
+      "returnedCorrect": 2070,
+      "round": 2,
+      "scope": "solo"
+    },
+    {
+      "mode": "full",
+      "nsPerCorrect": 34121.84537856441,
+      "returnedCorrect": 4068,
+      "round": 2,
+      "scope": "dual"
+    },
+    {
+      "mode": "compact",
+      "nsPerCorrect": 13037.560827250609,
+      "returnedCorrect": 4110,
+      "round": 2,
+      "scope": "dual"
+    },
+    {
+      "mode": "select",
+      "nsPerCorrect": 12708.982238442823,
+      "returnedCorrect": 4110,
+      "round": 2,
+      "scope": "dual"
+    },
+    {
+      "mode": "inner",
+      "nsPerCorrect": 3863.1201664219284,
+      "returnedCorrect": 4086,
+      "round": 2,
+      "scope": "dual"
+    },
+    {
+      "mode": "mlp",
+      "nsPerCorrect": 4617.729319627998,
+      "returnedCorrect": 4086,
+      "round": 2,
+      "scope": "dual"
+    },
+    {
+      "mode": "signed",
+      "nsPerCorrect": 4277.6860009789525,
+      "returnedCorrect": 4086,
+      "round": 2,
+      "scope": "dual"
+    }
+  ],
+  "verified": 54
+}
