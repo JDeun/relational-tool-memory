@@ -1,0 +1,2132 @@
+{
+  "designs": {
+    "m1-n0": {
+      "bayesMinusIgnore": 0.0,
+      "bayesMinusMode": 0.0,
+      "budget": 0,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 1,
+      "pairs": 0,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m1-n1": {
+      "bayesMinusIgnore": 0.0,
+      "bayesMinusMode": 0.014521054220053514,
+      "budget": 2,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.09721975129216842,
+            "net": 0.7663507241896566,
+            "orAccuracy": 0.7669757400742069,
+            "probe": 0.12500317691006918,
+            "probeDifference": 0.12499682308993083,
+            "regret": 0.01634989309429404,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.11282578875171467,
+            "net": 0.7633786615561288,
+            "orAccuracy": 0.7640036698160949,
+            "probe": 0.12500165199323596,
+            "probeDifference": 0.14506172839506173,
+            "regret": 0.021487294313044598,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.05281207133058985,
+            "net": 0.774809303445906,
+            "orAccuracy": 0.7754343269550406,
+            "probe": 0.12500470182690238,
+            "probeDifference": 0.06790123456790123,
+            "regret": 0.010059345172241923,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 1,
+      "pairs": 1,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.08761920379149099,
+          "net": 0.7681795630638971,
+          "orAccuracy": 0.7688045789484474,
+          "probe": 0.12500317691006918,
+          "probeDifference": 0.11265326201763126,
+          "regret": 0.015965510859860185,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m1-n16": {
+      "bayesMinusIgnore": 1.1673122210796528e-05,
+      "bayesMinusMode": 0.005814593093898394,
+      "budget": 32,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.0005790776733236924,
+            "net": 0.7826104674819513,
+            "orAccuracy": 0.7838604312852339,
+            "probe": 0.24999276065651574,
+            "probeDifference": 7.2393434842612276e-06,
+            "regret": 9.014980199936435e-05,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.07002975827034474,
+            "net": 0.770923390476422,
+            "orAccuracy": 0.7717231991732555,
+            "probe": 0.15996173936669963,
+            "probeDifference": 0.09003826063330038,
+            "regret": 0.011777226807528612,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.07597947147193122,
+            "net": 0.7827131125438715,
+            "orAccuracy": 0.7839631125274747,
+            "probe": 0.24999999672064044,
+            "probeDifference": 0.12501029646798367,
+            "regret": 0.0021528433253017298,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.024456254954440097,
+            "net": 0.7818726881252906,
+            "orAccuracy": 0.7825816442534091,
+            "probe": 0.1417912256236973,
+            "probeDifference": 0.035043167081449736,
+            "regret": 0.0029932677438826286,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.07288204381810971,
+            "net": 0.7828132911926614,
+            "orAccuracy": 0.784062277606741,
+            "probe": 0.24979728281592212,
+            "probeDifference": 0.124786989627298,
+            "regret": 0.0020553574254865347,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.04902922451806373,
+            "net": 0.7778970133350763,
+            "orAccuracy": 0.7786415340873004,
+            "probe": 0.14890415044481256,
+            "probeDifference": 0.06815846765492582,
+            "regret": 0.006971635283071572,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 1,
+      "pairs": 16,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.04981353098778821,
+          "net": 0.7827122904061614,
+          "orAccuracy": 0.7839619404731499,
+          "probe": 0.24993001339769275,
+          "probeDifference": 0.08326817514625531,
+          "regret": 0.0014327835175958763,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.04783841258094952,
+          "net": 0.776897697312263,
+          "orAccuracy": 0.777648792504655,
+          "probe": 0.15021903847840315,
+          "probeDifference": 0.06441329845655865,
+          "regret": 0.007247376611494271,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m1-n256": {
+      "bayesMinusIgnore": 0.0011970646321135371,
+      "bayesMinusMode": 0.0002047644392142362,
+      "budget": 512,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.0018124068353656852,
+            "net": 0.7824091046970485,
+            "orAccuracy": 0.783654222977467,
+            "probe": 0.24902365608369506,
+            "probeDifference": 0.0009763439163049441,
+            "regret": 0.0002915125869020995,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.007142055240378429,
+            "net": 0.7814995049780489,
+            "orAccuracy": 0.7827035917657893,
+            "probe": 0.24081735754808486,
+            "probeDifference": 0.009182642451915125,
+            "regret": 0.0012011123059017376,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.0047276467315767266,
+            "net": 0.7847449793426313,
+            "orAccuracy": 0.7854333701034597,
+            "probe": 0.13767815216566767,
+            "probeDifference": 0.012688445354772947,
+            "regret": 0.00012097652654197646,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.0012844952208877001,
+            "net": 0.7848295497856748,
+            "orAccuracy": 0.7854650073493996,
+            "probe": 0.1270915127449673,
+            "probeDifference": 0.0021018066725998646,
+            "regret": 3.640608349850373e-05,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.01264029448765462,
+            "net": 0.7845389617085126,
+            "orAccuracy": 0.7853228466433986,
+            "probe": 0.156776986977197,
+            "probeDifference": 0.03176669680270555,
+            "regret": 0.0003296869096353312,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.004190176439440668,
+            "net": 0.7847496976668261,
+            "orAccuracy": 0.7854090315030442,
+            "probe": 0.13186676724361848,
+            "probeDifference": 0.0068566141506800765,
+            "regret": 0.00011895095132187455,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 1,
+      "pairs": 256,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.006393449351532344,
+          "net": 0.7838976819160641,
+          "orAccuracy": 0.7848034799081084,
+          "probe": 0.18115959840885323,
+          "probeDifference": 0.015143828691261149,
+          "regret": 0.0002473920076931357,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.004205575633568933,
+          "net": 0.7836929174768499,
+          "orAccuracy": 0.7845258768727443,
+          "probe": 0.1665918791788902,
+          "probeDifference": 0.006047021091731689,
+          "regret": 0.00045215644690737195,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m1-n4": {
+      "bayesMinusIgnore": 1.4266985735240935e-08,
+      "bayesMinusMode": 0.012309266308902302,
+      "budget": 8,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 4.1295395896978783e-07,
+            "net": 0.7827005530466681,
+            "orAccuracy": 0.7839505530466682,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 6.423728250641144e-08,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.09643194567263937,
+            "net": 0.7664832130870995,
+            "orAccuracy": 0.7671132934363469,
+            "probe": 0.12601606984946367,
+            "probeDifference": 0.12398393015053634,
+            "regret": 0.01621740419685102,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.07639861208876715,
+            "net": 0.7827006167372885,
+            "orAccuracy": 0.7839506167372885,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.0021653391318848378,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.029219625256212283,
+            "net": 0.779346406883785,
+            "orAccuracy": 0.7799736535620339,
+            "probe": 0.1254493356497746,
+            "probeDifference": 0.03766590882157883,
+            "regret": 0.005519548985388362,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.0763793065089552,
+            "net": 0.7827007248688524,
+            "orAccuracy": 0.7839507248688524,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021679237492954685,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.10295309167634559,
+            "net": 0.7653444757552176,
+            "orAccuracy": 0.7659738014300914,
+            "probe": 0.12586513497475976,
+            "probeDifference": 0.13255376480702377,
+            "regret": 0.01952417286293034,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 1,
+      "pairs": 4,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.05092611051722711,
+          "net": 0.7827006315509364,
+          "orAccuracy": 0.7839506315509364,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.0014444423728209375,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.07620155420173241,
+          "net": 0.770391365242034,
+          "orAccuracy": 0.7710202494761573,
+          "probe": 0.125776846824666,
+          "probeDifference": 0.09806786792637964,
+          "regret": 0.01375370868172324,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m1-n64": {
+      "bayesMinusIgnore": 0.000382378884089486,
+      "bayesMinusMode": 0.0013826469963655124,
+      "budget": 128,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.004856706544685883,
+            "net": 0.7819365568893948,
+            "orAccuracy": 0.7831821896598603,
+            "probe": 0.24912655409310389,
+            "probeDifference": 0.0008734459068961188,
+            "regret": 0.0007640603945558585,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.036814435773566634,
+            "net": 0.7765093641566342,
+            "orAccuracy": 0.7775226999266612,
+            "probe": 0.20266715400541432,
+            "probeDifference": 0.047332845994585676,
+            "regret": 0.0061912531273164845,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.04014055917522793,
+            "net": 0.7838238373397959,
+            "orAccuracy": 0.7849596149622704,
+            "probe": 0.22715552449492088,
+            "probeDifference": 0.10216585106099095,
+            "regret": 0.0010421185293774836,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.009444290298479444,
+            "net": 0.7845480992538293,
+            "orAccuracy": 0.7852477833207729,
+            "probe": 0.1399368133887205,
+            "probeDifference": 0.015345075888948291,
+            "regret": 0.00031785661534398566,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.05037081764877151,
+            "net": 0.7834885942749297,
+            "orAccuracy": 0.7846487991939922,
+            "probe": 0.23204098381250896,
+            "probeDifference": 0.1070355405870525,
+            "regret": 0.0013800543432182187,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.018158117403693216,
+            "net": 0.7840435841045603,
+            "orAccuracy": 0.7848015699380683,
+            "probe": 0.15159716670158904,
+            "probeDifference": 0.029043381471614303,
+            "regret": 0.0008250645135876282,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 1,
+      "pairs": 64,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.031789361122895106,
+          "net": 0.7830829961680401,
+          "orAccuracy": 0.7842635346053743,
+          "probe": 0.23610768746684457,
+          "probeDifference": 0.07002494585164652,
+          "regret": 0.001062077755717187,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.021472281158579763,
+          "net": 0.7817003491716746,
+          "orAccuracy": 0.7825240177285008,
+          "probe": 0.1647337113652413,
+          "probeDifference": 0.030573767785049423,
+          "regret": 0.002444724752082699,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m16-n1": {
+      "bayesMinusIgnore": 0.0,
+      "bayesMinusMode": 0.007093336569606812,
+      "budget": 32,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.09722222222216793,
+            "net": 0.7663503086419844,
+            "orAccuracy": 0.7669753086419848,
+            "probe": 0.1250000000000698,
+            "probeDifference": 0.12499999999993021,
+            "regret": 0.01635030864196618,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.024317564440427705,
+            "net": 0.7802347570103932,
+            "orAccuracy": 0.7808597184172931,
+            "probe": 0.12499228137994615,
+            "probeDifference": 0.03126543999483562,
+            "regret": 0.00463119885878003,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.02431756312194215,
+            "net": 0.7802367764906537,
+            "orAccuracy": 0.7808618150837546,
+            "probe": 0.12500771862019344,
+            "probeDifference": 0.03126543829963991,
+            "regret": 0.004631872127494245,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 16,
+      "pairs": 1,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.04861911659484593,
+          "net": 0.7756072807143438,
+          "orAccuracy": 0.7762322807143441,
+          "probe": 0.1250000000000698,
+          "probeDifference": 0.06251029276480191,
+          "regret": 0.008537793209413485,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m16-n16": {
+      "bayesMinusIgnore": 0.0011411734707714187,
+      "bayesMinusMode": 0.00017419846062729849,
+      "budget": 512,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.0015932718912666354,
+            "net": 0.7824476456347822,
+            "orAccuracy": 0.7836950325671552,
+            "probe": 0.24947738647461296,
+            "probeDifference": 0.0005226135253870482,
+            "regret": 0.00025297164916842355,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.00746790568030237,
+            "net": 0.7814447052096204,
+            "orAccuracy": 0.7826466972445327,
+            "probe": 0.2403984069824684,
+            "probeDifference": 0.009601593017531619,
+            "regret": 0.0012559120743302161,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.01330653759734691,
+            "net": 0.7845377805097282,
+            "orAccuracy": 0.7853647501337463,
+            "probe": 0.16539392480361084,
+            "probeDifference": 0.0404042179975936,
+            "regret": 0.00032817535944511885,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.003112308602656994,
+            "net": 0.7847777443010867,
+            "orAccuracy": 0.7854281560086903,
+            "probe": 0.13008234152070933,
+            "probeDifference": 0.005092638789172149,
+            "regret": 8.821156808659152e-05,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.013303566680132908,
+            "net": 0.7845399461196557,
+            "orAccuracy": 0.7853669853876346,
+            "probe": 0.16540785359576887,
+            "probeDifference": 0.0403975604125043,
+            "regret": 0.00032870249849222005,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.0031116556889711337,
+            "net": 0.7847803273715771,
+            "orAccuracy": 0.7854308378126453,
+            "probe": 0.13010208821365812,
+            "probeDifference": 0.0050917991055421715,
+            "regret": 8.832124657085032e-05,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 16,
+      "pairs": 16,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.009401125389582151,
+          "net": 0.783841790754722,
+          "orAccuracy": 0.7848089226961787,
+          "probe": 0.19342638829133088,
+          "probeDifference": 0.02710813064516165,
+          "regret": 0.00030328316903525417,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.0045639566573101665,
+          "net": 0.7836675922940948,
+          "orAccuracy": 0.7845018970219562,
+          "probe": 0.1668609455722786,
+          "probeDifference": 0.006595343637415313,
+          "regret": 0.00047748162966255265,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m16-n4": {
+      "bayesMinusIgnore": 0.00029927135840503844,
+      "bayesMinusMode": 0.0025399487160139103,
+      "budget": 128,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.00868055555553617,
+            "net": 0.7813503086419783,
+            "orAccuracy": 0.7826003086419783,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0013503086419722932,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.06076388888880747,
+            "net": 0.7724816743827297,
+            "orAccuracy": 0.7733410493827303,
+            "probe": 0.1718750000001047,
+            "probeDifference": 0.0781249999998953,
+            "regret": 0.010218942901220874,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.04182305905832688,
+            "net": 0.7838241575602212,
+            "orAccuracy": 0.7850741575602213,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.0010417983089521055,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.006866987530923036,
+            "net": 0.7844478421090206,
+            "orAccuracy": 0.7851176939117263,
+            "probe": 0.13397036054113162,
+            "probeDifference": 0.010753061585627359,
+            "regret": 0.0004181137601527281,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.04181375134713775,
+            "net": 0.7838251997248674,
+            "orAccuracy": 0.7850751997248674,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0010434488932805045,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.006865836558847918,
+            "net": 0.7844503032872749,
+            "orAccuracy": 0.78512024916364,
+            "probe": 0.13398917527302223,
+            "probeDifference": 0.010751581585566224,
+            "regret": 0.00041834533087303213,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 16,
+      "pairs": 4,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.0307724553203336,
+          "net": 0.7829998886423557,
+          "orAccuracy": 0.7842498886423557,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.0011451852814016344,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.02483223765952614,
+          "net": 0.7804599399263418,
+          "orAccuracy": 0.7811929974860322,
+          "probe": 0.1466115119380862,
+          "probeDifference": 0.03320988105702963,
+          "regret": 0.003685133997415545,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m4-n1": {
+      "bayesMinusIgnore": 0.0,
+      "bayesMinusMode": 0.00877171030883586,
+      "budget": 8,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.09722214957392808,
+            "net": 0.7663503208595733,
+            "orAccuracy": 0.7669753213265981,
+            "probe": 0.1250000934049496,
+            "probeDifference": 0.12499990659505038,
+            "regret": 0.01635029642437727,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.03841817914281761,
+            "net": 0.7775493420759421,
+            "orAccuracy": 0.7781743109471994,
+            "probe": 0.12499377425146802,
+            "probeDifference": 0.04939480175505122,
+            "regret": 0.007316613793231274,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.03665370418754492,
+            "net": 0.7778870579898289,
+            "orAccuracy": 0.778512090052621,
+            "probe": 0.12500641255843123,
+            "probeDifference": 0.04712619109827204,
+            "regret": 0.006981590628319055,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 4,
+      "pairs": 1,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.0574313443014302,
+          "net": 0.7739289069751147,
+          "orAccuracy": 0.7745539074421395,
+          "probe": 0.1250000934049496,
+          "probeDifference": 0.07384029981612454,
+          "regret": 0.010216166948642533,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m4-n16": {
+      "bayesMinusIgnore": 0.00085827663972008,
+      "bayesMinusMode": 0.0005730897765520049,
+      "budget": 128,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.00394171974727146,
+            "net": 0.7820685830460582,
+            "orAccuracy": 0.7833089660369156,
+            "probe": 0.24807659817148495,
+            "probeDifference": 0.0019234018285150408,
+            "regret": 0.0006320342378924673,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.01876516170049566,
+            "net": 0.7795447936614625,
+            "orAccuracy": 0.7806741604791022,
+            "probe": 0.22587336352793416,
+            "probeDifference": 0.024126636472065848,
+            "regret": 0.0031558236224881195,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.022238762420311576,
+            "net": 0.7842823535744532,
+            "orAccuracy": 0.7851781229276205,
+            "probe": 0.179153870633452,
+            "probeDifference": 0.0541641781630452,
+            "regret": 0.0005836022947201356,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.006285533108338612,
+            "net": 0.7846870430325811,
+            "orAccuracy": 0.7853633777785649,
+            "probe": 0.13526694919677681,
+            "probeDifference": 0.010283303165624815,
+            "regret": 0.00017891283659226615,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.02080365334016927,
+            "net": 0.7843257451505008,
+            "orAccuracy": 0.7852116670076101,
+            "probe": 0.17718437142186994,
+            "probeDifference": 0.05217409637577526,
+            "regret": 0.0005429034676471756,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.005023271973771651,
+            "net": 0.7847255757473125,
+            "orAccuracy": 0.7853917018179156,
+            "probe": 0.13322521412061278,
+            "probeDifference": 0.00821883280643943,
+            "regret": 0.00014307287083540753,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 4,
+      "pairs": 16,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.015661378502584103,
+          "net": 0.7835588939236707,
+          "orAccuracy": 0.7845662519907154,
+          "probe": 0.20147161340893563,
+          "probeDifference": 0.0360872254557785,
+          "regret": 0.0005861800000865928,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.010024655594201974,
+          "net": 0.7829858041471187,
+          "orAccuracy": 0.7838097466918609,
+          "probe": 0.16478850894844124,
+          "probeDifference": 0.014209590814710031,
+          "regret": 0.0011592697766385977,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m4-n4": {
+      "bayesMinusIgnore": 7.850953680803776e-05,
+      "bayesMinusMode": 0.0028594261848424864,
+      "budget": 32,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.00812312527748807,
+            "net": 0.7814370200185636,
+            "orAccuracy": 0.7826870200185636,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0012635972653870333,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.060769784032253485,
+            "net": 0.77248068296932,
+            "orAccuracy": 0.7733400200719699,
+            "probe": 0.17186742052995982,
+            "probeDifference": 0.0781325794700402,
+            "regret": 0.010219934314630566,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.05200911831237948,
+            "net": 0.7834744990221929,
+            "orAccuracy": 0.784724499022193,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.0013914568469803744,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.01663193116732609,
+            "net": 0.7835662039631583,
+            "orAccuracy": 0.7842854209360683,
+            "probe": 0.14384339458201248,
+            "probeDifference": 0.02542320622959157,
+            "regret": 0.0012997519060149963,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.05338168172981837,
+            "net": 0.7834258614215195,
+            "orAccuracy": 0.7846758614215195,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0014427871966284976,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.015197396544876547,
+            "net": 0.7837122149752701,
+            "orAccuracy": 0.7844250069997422,
+            "probe": 0.14255840489440436,
+            "probeDifference": 0.023299920979650696,
+            "regret": 0.0011564336428778023,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 4,
+      "pairs": 4,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.03783797510656198,
+          "net": 0.7827791268207587,
+          "orAccuracy": 0.7840291268207586,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.0013659471029986352,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.03086637058148537,
+          "net": 0.7799197006359162,
+          "orAccuracy": 0.7806834826692601,
+          "probe": 0.1527564066687922,
+          "probeDifference": 0.04228523555976082,
+          "regret": 0.004225373287841122,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    },
+    "m4-n64": {
+      "bayesMinusIgnore": 0.0014203033202375103,
+      "bayesMinusMode": 1.6195720039776328e-05,
+      "budget": 512,
+      "byTrueQ": {
+        "1/2": {
+          "bayes": {
+            "answerDifference": 0.00020535833211150306,
+            "net": 0.7826673089483668,
+            "orAccuracy": 0.7839166142301423,
+            "probe": 0.2498610563551091,
+            "probeDifference": 0.00013894364489087983,
+            "regret": 3.330833558386652e-05,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.0006398255344091681,
+            "net": 0.7825930148786003,
+            "orAccuracy": 0.7838389017144506,
+            "probe": 0.24917736717004535,
+            "probeDifference": 0.0008226328299546446,
+            "regret": 0.00010760240535024025,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "1/8": {
+          "bayes": {
+            "answerDifference": 0.0006971125266052074,
+            "net": 0.7848480536152445,
+            "orAccuracy": 0.7854822359078268,
+            "probe": 0.12683645851647177,
+            "probeDifference": 0.0018467517050958684,
+            "regret": 1.790225392881224e-05,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07639861023370054,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.1250102931886241,
+            "regret": 0.002165338585222696,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.7848659558691733,
+            "orAccuracy": 0.7854909044032302,
+            "probe": 0.12498970681137589,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.00021367416850231707,
+            "net": 0.7848598997783582,
+            "orAccuracy": 0.7854865964770983,
+            "probe": 0.12533933974801703,
+            "probeDifference": 0.00034963293664113217,
+            "regret": 6.056090815110399e-06,
+            "xorAccuracy": 0.7777777777777778
+          }
+        },
+        "7/8": {
+          "bayes": {
+            "answerDifference": 0.0008270722619859488,
+            "net": 0.7848473992489531,
+            "orAccuracy": 0.7854834574512837,
+            "probe": 0.1272116404661112,
+            "probeDifference": 0.002201347277487089,
+            "regret": 2.1249369194809055e-05,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "ignore": {
+            "answerDifference": 0.07638259860695194,
+            "net": 0.7827006172839506,
+            "orAccuracy": 0.7839506172839507,
+            "probe": 0.25,
+            "probeDifference": 0.12498970681137589,
+            "regret": 0.0021680313341973225,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "known": {
+            "answerDifference": 0.0,
+            "net": 0.784868648618148,
+            "orAccuracy": 0.785493700084091,
+            "probe": 0.1250102931886241,
+            "probeDifference": 0.0,
+            "regret": 0.0,
+            "xorAccuracy": 0.7777777777777778
+          },
+          "mode": {
+            "answerDifference": 0.00026031090515477365,
+            "net": 0.7848612599954865,
+            "orAccuracy": 0.7854884412779263,
+            "probe": 0.12543625648796825,
+            "probeDifference": 0.0004259632993441699,
+            "regret": 7.388622661466164e-06,
+            "xorAccuracy": 0.7777777777777778
+          }
+        }
+      },
+      "m": 4,
+      "pairs": 64,
+      "priorMean": {
+        "bayes": {
+          "answerDifference": 0.0005765143735675531,
+          "net": 0.7841209206041881,
+          "orAccuracy": 0.7849607691964177,
+          "probe": 0.16796971844589736,
+          "probeDifference": 0.0013956808758246123,
+          "regret": 2.4153319569162606e-05,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "ignore": {
+          "answerDifference": 0.05092706961355083,
+          "net": 0.7827006172839506,
+          "orAccuracy": 0.7839506172839507,
+          "probe": 0.25,
+          "probeDifference": 0.08333333333333333,
+          "regret": 0.001444456639806673,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "known": {
+          "answerDifference": 0.0,
+          "net": 0.7841450739237573,
+          "orAccuracy": 0.7849784072570907,
+          "probe": 0.16666666666666666,
+          "probeDifference": 0.0,
+          "regret": 0.0,
+          "xorAccuracy": 0.7777777777777778
+        },
+        "mode": {
+          "answerDifference": 0.0003712702026887529,
+          "net": 0.7841047248841484,
+          "orAccuracy": 0.7849379798231584,
+          "probe": 0.1666509878020102,
+          "probeDifference": 0.0005327430219799822,
+          "regret": 4.0349039608938934e-05,
+          "xorAccuracy": 0.7777777777777778
+        }
+      }
+    }
+  },
+  "equalBudget": {
+    "128": {
+      "bayesNetByM": {
+        "1": 0.7830829961680401,
+        "16": 0.7829998886423557,
+        "4": 0.7835588939236707
+      },
+      "middleMinusOne": 0.0004758977556305941,
+      "middleMinusSixteen": 0.0005590052813150416,
+      "middleStrictlyBest": true
+    },
+    "32": {
+      "bayesNetByM": {
+        "1": 0.7827122904061614,
+        "16": 0.7827006172839506,
+        "4": 0.7827791268207587
+      },
+      "middleMinusOne": 6.683641459724123e-05,
+      "middleMinusSixteen": 7.850953680803776e-05,
+      "middleStrictlyBest": true
+    },
+    "512": {
+      "bayesNetByM": {
+        "1": 0.7838976819160641,
+        "16": 0.783841790754722,
+        "4": 0.7841209206041881
+      },
+      "middleMinusOne": 0.00022323868812397312,
+      "middleMinusSixteen": 0.0002791298494660916,
+      "middleStrictlyBest": true
+    }
+  },
+  "middleAlwaysStrict": true,
+  "probeCost": "1/200",
+  "testHistory": 16
+}
