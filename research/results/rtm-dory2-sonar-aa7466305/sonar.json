@@ -1,0 +1,179 @@
+{
+  "brierReduction": {
+    "mean": "407/340200",
+    "sum": "481481/1944"
+  },
+  "cellOrder": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "changed": {
+    "bothStrict": 3518,
+    "jointTie": 2798,
+    "productTie": 284,
+    "total": 6600
+  },
+  "denominator": 12,
+  "distributionsPerAxis": 455,
+  "examples": {
+    "maxAbsoluteDifference": {
+      "g": 6,
+      "jointAction": 1,
+      "jointPositive": "1",
+      "pi": [
+        0,
+        6,
+        6,
+        0
+      ],
+      "productAction": 1,
+      "productPositive": "3/4",
+      "q": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "r": 6
+    },
+    "maxHitGain": {
+      "g": 4,
+      "jointAction": 0,
+      "jointPositive": "1/3",
+      "pi": [
+        8,
+        0,
+        0,
+        4
+      ],
+      "productAction": 1,
+      "productPositive": "5/9",
+      "q": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "r": 4
+    },
+    "sameMarginals": [
+      {
+        "g": 5,
+        "jointAction": 0,
+        "jointPositive": "5/12",
+        "pi": [
+          7,
+          0,
+          0,
+          5
+        ],
+        "productAction": 1,
+        "productPositive": "95/144",
+        "q": [
+          0,
+          0,
+          0,
+          12
+        ],
+        "r": 5
+      },
+      {
+        "g": 5,
+        "jointAction": 1,
+        "jointPositive": "5/6",
+        "pi": [
+          2,
+          5,
+          5,
+          0
+        ],
+        "productAction": 1,
+        "productPositive": "95/144",
+        "q": [
+          0,
+          0,
+          0,
+          12
+        ],
+        "r": 5
+      }
+    ],
+    "strictJointOne": {
+      "g": 5,
+      "jointAction": 1,
+      "jointPositive": "73/144",
+      "pi": [
+        6,
+        1,
+        5,
+        0
+      ],
+      "productAction": 0,
+      "productPositive": "821/1728",
+      "q": [
+        0,
+        0,
+        1,
+        11
+      ],
+      "r": 1
+    },
+    "strictJointZero": {
+      "g": 5,
+      "jointAction": 0,
+      "jointPositive": "5/12",
+      "pi": [
+        7,
+        0,
+        0,
+        5
+      ],
+      "productAction": 1,
+      "productPositive": "95/144",
+      "q": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "r": 5
+    }
+  },
+  "experiment": "SONAR",
+  "hitGain": {
+    "mean": "37/35490",
+    "sum": "1295/6"
+  },
+  "identityChecks": 207025,
+  "jointBrier": {
+    "mean": "3047/14400",
+    "sum": "25232207/576"
+  },
+  "jointHit": {
+    "mean": "9829249/14905800",
+    "sum": "9829249/72"
+  },
+  "jointMinusProduct": {
+    "maxAbsolute": "1/4",
+    "negative": 79170,
+    "negativeAtMaxAbsolute": 2,
+    "nonzero": 158340,
+    "positive": 79170,
+    "positiveAtMaxAbsolute": 2,
+    "zero": 48685
+  },
+  "maxHitGain": "1/3",
+  "pairs": 207025,
+  "productBrier": {
+    "mean": "579139/2721600",
+    "sum": "685121437/15552"
+  },
+  "productHit": {
+    "mean": "9813709/14905800",
+    "sum": "9813709/72"
+  },
+  "strictSplitGroupsByQGRMarginals": 2920,
+  "weighting": "uniform Cartesian grid"
+}
