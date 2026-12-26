@@ -1,0 +1,1036 @@
+{
+  "causes": {
+    "all": {
+      "bothNeeded": 8,
+      "either": 3,
+      "internalOnly": 0,
+      "nonadditiveDecisions": 15,
+      "opposedWithoutNetChange": 4,
+      "skipOnly": 53,
+      "unchanged": 192
+    },
+    "required": {
+      "bothNeeded": 8,
+      "either": 3,
+      "internalOnly": 0,
+      "nonadditiveDecisions": 11,
+      "opposedWithoutNetChange": 0,
+      "skipOnly": 53,
+      "unchanged": 0
+    },
+    "same": {
+      "bothNeeded": 0,
+      "either": 0,
+      "internalOnly": 0,
+      "nonadditiveDecisions": 4,
+      "opposedWithoutNetChange": 4,
+      "skipOnly": 0,
+      "unchanged": 192
+    }
+  },
+  "maxExpansionError": 8.881784197001252e-16,
+  "maxInteraction": 8.881784197001252e-16,
+  "metrics": {
+    "both": {
+      "fixed": 64,
+      "fixedRequired": 64,
+      "lost": 0,
+      "lostRequired": 0,
+      "movedRequired": 64,
+      "newHits": 256,
+      "oldHits": 256,
+      "required": 64,
+      "rows": 256,
+      "staleHits": 192,
+      "unwanted": 0
+    },
+    "direct": {
+      "fixed": 63,
+      "fixedRequired": 63,
+      "lost": 0,
+      "lostRequired": 0,
+      "movedRequired": 63,
+      "newHits": 256,
+      "oldHits": 255,
+      "required": 64,
+      "rows": 256,
+      "staleHits": 193,
+      "unwanted": 0
+    },
+    "internalUpdate": {
+      "fixed": 3,
+      "fixedRequired": 3,
+      "lost": 1,
+      "lostRequired": 0,
+      "movedRequired": 3,
+      "newHits": 194,
+      "oldHits": 256,
+      "required": 64,
+      "rows": 256,
+      "staleHits": 192,
+      "unwanted": 1
+    },
+    "onlyLayer": {
+      "fixed": 61,
+      "fixedRequired": 60,
+      "lost": 1,
+      "lostRequired": 0,
+      "movedRequired": 60,
+      "newHits": 252,
+      "oldHits": 254,
+      "required": 64,
+      "rows": 256,
+      "staleHits": 192,
+      "unwanted": 2
+    },
+    "output": {
+      "fixed": 62,
+      "fixedRequired": 62,
+      "lost": 0,
+      "lostRequired": 0,
+      "movedRequired": 62,
+      "newHits": 255,
+      "oldHits": 255,
+      "required": 64,
+      "rows": 256,
+      "staleHits": 193,
+      "unwanted": 0
+    },
+    "skipUpdate": {
+      "fixed": 56,
+      "fixedRequired": 56,
+      "lost": 3,
+      "lostRequired": 0,
+      "movedRequired": 56,
+      "newHits": 245,
+      "oldHits": 256,
+      "required": 64,
+      "rows": 256,
+      "staleHits": 192,
+      "unwanted": 3
+    }
+  },
+  "passAgainstDirect": false,
+  "seeds": {
+    "1486101": {
+      "causes": {
+        "all": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 8,
+          "unchanged": 24
+        },
+        "required": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 8,
+          "unchanged": 0
+        },
+        "same": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 0,
+          "unchanged": 24
+        }
+      },
+      "expansion": 6.661338147750939e-16,
+      "interaction": 6.661338147750939e-16,
+      "metrics": {
+        "both": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "direct": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "internalUpdate": {
+          "fixed": 0,
+          "fixedRequired": 0,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 0,
+          "newHits": 24,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "onlyLayer": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "output": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "skipUpdate": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        }
+      },
+      "moreThanDirect": false,
+      "restored": true
+    },
+    "1486102": {
+      "causes": {
+        "all": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 8,
+          "unchanged": 24
+        },
+        "required": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 8,
+          "unchanged": 0
+        },
+        "same": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 0,
+          "unchanged": 24
+        }
+      },
+      "expansion": 8.881784197001252e-16,
+      "interaction": 6.661338147750939e-16,
+      "metrics": {
+        "both": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "direct": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "internalUpdate": {
+          "fixed": 0,
+          "fixedRequired": 0,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 0,
+          "newHits": 24,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "onlyLayer": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 1,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 31,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 1
+        },
+        "output": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "skipUpdate": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        }
+      },
+      "moreThanDirect": false,
+      "restored": true
+    },
+    "1486103": {
+      "causes": {
+        "all": {
+          "bothNeeded": 2,
+          "either": 2,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 6,
+          "opposedWithoutNetChange": 2,
+          "skipOnly": 4,
+          "unchanged": 24
+        },
+        "required": {
+          "bothNeeded": 2,
+          "either": 2,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 4,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 4,
+          "unchanged": 0
+        },
+        "same": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 2,
+          "opposedWithoutNetChange": 2,
+          "skipOnly": 0,
+          "unchanged": 24
+        }
+      },
+      "expansion": 8.881784197001252e-16,
+      "interaction": 6.661338147750939e-16,
+      "metrics": {
+        "both": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "direct": {
+          "fixed": 7,
+          "fixedRequired": 7,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 7,
+          "newHits": 32,
+          "oldHits": 31,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 25,
+          "unwanted": 0
+        },
+        "internalUpdate": {
+          "fixed": 2,
+          "fixedRequired": 2,
+          "lost": 1,
+          "lostRequired": 0,
+          "movedRequired": 2,
+          "newHits": 25,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 1
+        },
+        "onlyLayer": {
+          "fixed": 7,
+          "fixedRequired": 7,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 7,
+          "newHits": 31,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "output": {
+          "fixed": 6,
+          "fixedRequired": 6,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 6,
+          "newHits": 31,
+          "oldHits": 31,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 25,
+          "unwanted": 0
+        },
+        "skipUpdate": {
+          "fixed": 6,
+          "fixedRequired": 6,
+          "lost": 1,
+          "lostRequired": 0,
+          "movedRequired": 6,
+          "newHits": 29,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 1
+        }
+      },
+      "moreThanDirect": false,
+      "restored": true
+    },
+    "1486104": {
+      "causes": {
+        "all": {
+          "bothNeeded": 2,
+          "either": 1,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 3,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 5,
+          "unchanged": 24
+        },
+        "required": {
+          "bothNeeded": 2,
+          "either": 1,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 3,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 5,
+          "unchanged": 0
+        },
+        "same": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 0,
+          "unchanged": 24
+        }
+      },
+      "expansion": 6.661338147750939e-16,
+      "interaction": 4.440892098500626e-16,
+      "metrics": {
+        "both": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "direct": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "internalUpdate": {
+          "fixed": 1,
+          "fixedRequired": 1,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 1,
+          "newHits": 25,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "onlyLayer": {
+          "fixed": 8,
+          "fixedRequired": 7,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 7,
+          "newHits": 31,
+          "oldHits": 31,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 23,
+          "unwanted": 1
+        },
+        "output": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "skipUpdate": {
+          "fixed": 6,
+          "fixedRequired": 6,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 6,
+          "newHits": 30,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        }
+      },
+      "moreThanDirect": false,
+      "restored": true
+    },
+    "1486105": {
+      "causes": {
+        "all": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 8,
+          "unchanged": 24
+        },
+        "required": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 8,
+          "unchanged": 0
+        },
+        "same": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 0,
+          "unchanged": 24
+        }
+      },
+      "expansion": 8.881784197001252e-16,
+      "interaction": 6.661338147750939e-16,
+      "metrics": {
+        "both": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "direct": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "internalUpdate": {
+          "fixed": 0,
+          "fixedRequired": 0,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 0,
+          "newHits": 24,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "onlyLayer": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "output": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "skipUpdate": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        }
+      },
+      "moreThanDirect": false,
+      "restored": true
+    },
+    "1486106": {
+      "causes": {
+        "all": {
+          "bothNeeded": 1,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 1,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 7,
+          "unchanged": 24
+        },
+        "required": {
+          "bothNeeded": 1,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 1,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 7,
+          "unchanged": 0
+        },
+        "same": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 0,
+          "unchanged": 24
+        }
+      },
+      "expansion": 8.881784197001252e-16,
+      "interaction": 8.881784197001252e-16,
+      "metrics": {
+        "both": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "direct": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "internalUpdate": {
+          "fixed": 0,
+          "fixedRequired": 0,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 0,
+          "newHits": 24,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "onlyLayer": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "output": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "skipUpdate": {
+          "fixed": 7,
+          "fixedRequired": 7,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 7,
+          "newHits": 31,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        }
+      },
+      "moreThanDirect": false,
+      "restored": true
+    },
+    "1486107": {
+      "causes": {
+        "all": {
+          "bothNeeded": 1,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 1,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 7,
+          "unchanged": 24
+        },
+        "required": {
+          "bothNeeded": 1,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 1,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 7,
+          "unchanged": 0
+        },
+        "same": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 0,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 0,
+          "unchanged": 24
+        }
+      },
+      "expansion": 6.661338147750939e-16,
+      "interaction": 6.661338147750939e-16,
+      "metrics": {
+        "both": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "direct": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "internalUpdate": {
+          "fixed": 0,
+          "fixedRequired": 0,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 0,
+          "newHits": 24,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "onlyLayer": {
+          "fixed": 6,
+          "fixedRequired": 6,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 6,
+          "newHits": 31,
+          "oldHits": 31,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 25,
+          "unwanted": 0
+        },
+        "output": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "skipUpdate": {
+          "fixed": 7,
+          "fixedRequired": 7,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 7,
+          "newHits": 31,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        }
+      },
+      "moreThanDirect": false,
+      "restored": true
+    },
+    "1486108": {
+      "causes": {
+        "all": {
+          "bothNeeded": 2,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 4,
+          "opposedWithoutNetChange": 2,
+          "skipOnly": 6,
+          "unchanged": 24
+        },
+        "required": {
+          "bothNeeded": 2,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 2,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 6,
+          "unchanged": 0
+        },
+        "same": {
+          "bothNeeded": 0,
+          "either": 0,
+          "internalOnly": 0,
+          "nonadditiveDecisions": 2,
+          "opposedWithoutNetChange": 2,
+          "skipOnly": 0,
+          "unchanged": 24
+        }
+      },
+      "expansion": 8.881784197001252e-16,
+      "interaction": 8.881784197001252e-16,
+      "metrics": {
+        "both": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "direct": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "internalUpdate": {
+          "fixed": 0,
+          "fixedRequired": 0,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 0,
+          "newHits": 24,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "onlyLayer": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "output": {
+          "fixed": 8,
+          "fixedRequired": 8,
+          "lost": 0,
+          "lostRequired": 0,
+          "movedRequired": 8,
+          "newHits": 32,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 0
+        },
+        "skipUpdate": {
+          "fixed": 6,
+          "fixedRequired": 6,
+          "lost": 2,
+          "lostRequired": 0,
+          "movedRequired": 6,
+          "newHits": 28,
+          "oldHits": 32,
+          "required": 8,
+          "rows": 32,
+          "staleHits": 24,
+          "unwanted": 2
+        }
+      },
+      "moreThanDirect": false,
+      "restored": true
+    }
+  }
+}
