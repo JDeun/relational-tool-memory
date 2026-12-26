@@ -130,3 +130,24 @@ class LuffRead(unittest.TestCase):
         torch.testing.assert_close(
             read.write(x, ends, np.zeros_like(m), k, v), torch.zeros_like(x)
         )
+
+    def test_two_localized_markers_per_owner(self):
+        prompts, slots = [], []
+        for tool in range(8):
+            for lang in "xy":
+                for word in range(8):
+                    for _ in range(4):
+                        prompts.append(
+                            [f"{lang}{tool}", "a", str(word), "b", str(word)]
+                        )
+                        slots.append([tool, 0])
+        history = {"slots": slots, "calibration": _history()["calibration"] * 4}
+        pieces = read.arrange(prompts, history)[0]
+        self.assertEqual(len(pieces), 256)
+        for row in prompts:
+            if row[0] == "x1":
+                row[0] = "x0"
+                row[2] += "other"
+                row[4] += "other"
+        with self.assertRaisesRegex(ValueError, "markers"):
+            read.arrange(prompts, history)

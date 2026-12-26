@@ -66,7 +66,13 @@ def arrange(prompts, history):
         if not np.isin(owners[indices], [-1, dev]).all():
             raise ValueError("Contexts from unrelated devices cannot be shared")
         owners[indices] = dev
-    if np.any(owners < 0) or len({x[0] for x in parts}) != 8:
+    markers = [set() for _ in role]
+    for dev, (name, _, _) in zip(owners, parts, strict=True):
+        if dev < 0:
+            raise ValueError("Missing context owner")
+        markers[dev].add(name)
+    # One distinct localized marker in each language per device.
+    if any(len(group) != 2 for group in markers) or len(set.union(*markers)) != 16:
         raise ValueError("Device markers must be distinct")
     active = (role[tool] != front).astype(int)
     chosen = lookup[np.arange(len(tool)), active]
