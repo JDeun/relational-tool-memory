@@ -1,0 +1,177 @@
+{
+  "0": {
+    "always": {
+      "advantageOverChangeObjective": "42091/696320",
+      "calls": "1",
+      "change11": "7693/10880",
+      "changeOther": "1/20",
+      "corrected": "18591/87040",
+      "initial": "41/64",
+      "lost": "59/87040",
+      "revised": "18573/21760",
+      "withinBudget": true
+    },
+    "select": {
+      "advantageOverChangeObjective": "0",
+      "calls": "1/4",
+      "change11": "7693/10880",
+      "changeOther": "1/20",
+      "corrected": "18591/87040",
+      "initial": "41/64",
+      "lost": "59/87040",
+      "revised": "18573/21760",
+      "withinBudget": true
+    },
+    "single": {
+      "advantageOverChangeObjective": "0",
+      "calls": "0",
+      "change11": "49/100",
+      "changeOther": "1/20",
+      "corrected": "63/400",
+      "initial": "41/64",
+      "lost": "1/400",
+      "revised": "1273/1600",
+      "withinBudget": true
+    }
+  },
+  "1": {
+    "always": {
+      "advantageOverChangeObjective": "0",
+      "calls": "1",
+      "change11": "49/100",
+      "changeOther": "1/20",
+      "corrected": "63/400",
+      "initial": "41/64",
+      "lost": "1/400",
+      "revised": "1273/1600",
+      "withinBudget": true
+    },
+    "select": {
+      "advantageOverChangeObjective": "0",
+      "calls": "1/4",
+      "change11": "49/100",
+      "changeOther": "1/20",
+      "corrected": "63/400",
+      "initial": "41/64",
+      "lost": "1/400",
+      "revised": "1273/1600",
+      "withinBudget": true
+    },
+    "single": {
+      "advantageOverChangeObjective": "0",
+      "calls": "0",
+      "change11": "49/100",
+      "changeOther": "1/20",
+      "corrected": "63/400",
+      "initial": "41/64",
+      "lost": "1/400",
+      "revised": "1273/1600",
+      "withinBudget": true
+    }
+  },
+  "1/2": {
+    "always": {
+      "advantageOverChangeObjective": "13867/1392640",
+      "calls": "1",
+      "change11": "15141/21760",
+      "changeOther": "1/20",
+      "corrected": "36447/174080",
+      "initial": "41/64",
+      "lost": "363/174080",
+      "revised": "36901/43520",
+      "withinBudget": true
+    },
+    "select": {
+      "advantageOverChangeObjective": "0",
+      "calls": "1/4",
+      "change11": "15141/21760",
+      "changeOther": "1/20",
+      "corrected": "36447/174080",
+      "initial": "41/64",
+      "lost": "363/174080",
+      "revised": "36901/43520",
+      "withinBudget": true
+    },
+    "single": {
+      "advantageOverChangeObjective": "0",
+      "calls": "0",
+      "change11": "49/100",
+      "changeOther": "1/20",
+      "corrected": "63/400",
+      "initial": "41/64",
+      "lost": "1/400",
+      "revised": "1273/1600",
+      "withinBudget": true
+    }
+  },
+  "1/4": {
+    "always": {
+      "advantageOverChangeObjective": "98049/2785280",
+      "calls": "1",
+      "change11": "30527/43520",
+      "changeOther": "1/20",
+      "corrected": "73629/348160",
+      "initial": "41/64",
+      "lost": "481/348160",
+      "revised": "74047/87040",
+      "withinBudget": true
+    },
+    "select": {
+      "advantageOverChangeObjective": "0",
+      "calls": "1/4",
+      "change11": "30527/43520",
+      "changeOther": "1/20",
+      "corrected": "73629/348160",
+      "initial": "41/64",
+      "lost": "481/348160",
+      "revised": "74047/87040",
+      "withinBudget": true
+    },
+    "single": {
+      "advantageOverChangeObjective": "0",
+      "calls": "0",
+      "change11": "49/100",
+      "changeOther": "1/20",
+      "corrected": "63/400",
+      "initial": "41/64",
+      "lost": "1/400",
+      "revised": "1273/1600",
+      "withinBudget": true
+    }
+  },
+  "3/4": {
+    "always": {
+      "advantageOverChangeObjective": "0",
+      "calls": "1",
+      "change11": "11809/19860",
+      "changeOther": "1/20",
+      "corrected": "973/5296",
+      "initial": "41/64",
+      "lost": "193/79440",
+      "revised": "261173/317760",
+      "withinBudget": true
+    },
+    "select": {
+      "advantageOverChangeObjective": "0",
+      "calls": "1/4",
+      "change11": "11809/19860",
+      "changeOther": "1/20",
+      "corrected": "973/5296",
+      "initial": "41/64",
+      "lost": "193/79440",
+      "revised": "261173/317760",
+      "withinBudget": true
+    },
+    "single": {
+      "advantageOverChangeObjective": "0",
+      "calls": "0",
+      "change11": "49/100",
+      "changeOther": "1/20",
+      "corrected": "63/400",
+      "initial": "41/64",
+      "lost": "1/400",
+      "revised": "1273/1600",
+      "withinBudget": true
+    }
+  }
+}
