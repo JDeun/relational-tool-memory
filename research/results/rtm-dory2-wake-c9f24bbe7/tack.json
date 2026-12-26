@@ -1,0 +1,448 @@
+{
+  "boundaries": {
+    "flipped": {
+      "denominator": 14817823737783428524391235314584,
+      "numerator": 13752770033752599978971240148873,
+      "value": 0.9281234732658422
+    },
+    "stable": {
+      "denominator": 13444476799401701298344187354728,
+      "numerator": 12261549015404046854726866220657,
+      "value": 0.9120138476455777
+    }
+  },
+  "counterexample": {
+    "flipped": {
+      "accuracyGain": -0.0002604554185921964,
+      "callsSaved": 0.029115941268805068,
+      "r": 0.9
+    },
+    "stable": {
+      "accuracyGain": 0.000739329864998534,
+      "callsSaved": 0.02920661602939176,
+      "r": 1.0
+    }
+  },
+  "rows": [
+    {
+      "flipped": {
+        "accuracyGain": -0.0002604554185921964,
+        "callsSaved": 0.029115941268805068,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      },
+      "jointPower": 0.0,
+      "m": 16,
+      "r": 0.9,
+      "stable": {
+        "accuracyGain": -0.00010094993496407231,
+        "callsSaved": 0.031384118694684146,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": -2.892692268933037e-05,
+        "callsSaved": 0.02833552159744761,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      },
+      "jointPower": 0.0,
+      "m": 16,
+      "r": 0.925,
+      "stable": {
+        "accuracyGain": 0.00010912001502657928,
+        "callsSaved": 0.030839743028361052,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.0002026015732135357,
+        "callsSaved": 0.027555101926090154,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      },
+      "jointPower": 0.0,
+      "m": 16,
+      "r": 0.95,
+      "stable": {
+        "accuracyGain": 0.00031918996501723083,
+        "callsSaved": 0.030295367362037955,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.00043413006911640175,
+        "callsSaved": 0.026774682254732698,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      },
+      "jointPower": 0.0,
+      "m": 16,
+      "r": 0.975,
+      "stable": {
+        "accuracyGain": 0.0005292599150078824,
+        "callsSaved": 0.029750991695714858,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.0006656585650192679,
+        "callsSaved": 0.02599426258337524,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      },
+      "jointPower": 0.0,
+      "m": 16,
+      "r": 1.0,
+      "stable": {
+        "accuracyGain": 0.000739329864998534,
+        "callsSaved": 0.02920661602939176,
+        "enabledAccuracyGain": 0.0,
+        "enabledCallsSaved": 0.0,
+        "power": 0.0,
+        "required": 17
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": -0.0002604554185921964,
+        "callsSaved": 0.029115941268805068,
+        "enabledAccuracyGain": -2.9366687106413472e-09,
+        "enabledCallsSaved": 3.2828602363941285e-07,
+        "power": 0.0011790184577738583,
+        "required": 64
+      },
+      "jointPower": 1.1275130026146184e-05,
+      "m": 64,
+      "r": 0.9,
+      "stable": {
+        "accuracyGain": -0.00010094993496407231,
+        "callsSaved": 0.031384118694684146,
+        "enabledAccuracyGain": -1.1382236428509161e-09,
+        "enabledCallsSaved": 3.5386001903856905e-07,
+        "power": 0.00956314971305463,
+        "required": 63
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": -2.892692268933037e-05,
+        "callsSaved": 0.02833552159744761,
+        "enabledAccuracyGain": -8.299994101842214e-09,
+        "enabledCallsSaved": 8.130303546536085e-06,
+        "power": 0.006808804982272889,
+        "required": 64
+      },
+      "jointPower": 0.00028692972947667357,
+      "m": 64,
+      "r": 0.925,
+      "stable": {
+        "accuracyGain": 0.00010912001502657928,
+        "callsSaved": 0.030839743028361052,
+        "enabledAccuracyGain": 3.130977639206695e-08,
+        "enabledCallsSaved": 8.848839124257767e-06,
+        "power": 0.042140982187580854,
+        "required": 63
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.0002026015732135357,
+        "callsSaved": 0.027555101926090154,
+        "enabledAccuracyGain": 1.2462029694504474e-06,
+        "enabledCallsSaved": 0.00016949152614728613,
+        "power": 0.037524139211116136,
+        "required": 64
+      },
+      "jointPower": 0.006151003418601239,
+      "m": 64,
+      "r": 0.95,
+      "stable": {
+        "accuracyGain": 0.00031918996501723083,
+        "callsSaved": 0.030295367362037955,
+        "enabledAccuracyGain": 1.963338566004197e-06,
+        "enabledCallsSaved": 0.00018634690821167586,
+        "power": 0.16392123971171785,
+        "required": 63
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.00043413006911640175,
+        "callsSaved": 0.026774682254732698,
+        "enabledAccuracyGain": 4.487281288740449e-05,
+        "enabledCallsSaved": 0.002767500784688074,
+        "power": 0.19783148213754265,
+        "required": 64
+      },
+      "jointPower": 0.10336260047302298,
+      "m": 64,
+      "r": 0.975,
+      "stable": {
+        "accuracyGain": 0.0005292599150078824,
+        "callsSaved": 0.029750991695714858,
+        "enabledAccuracyGain": 5.470568114134585e-05,
+        "enabledCallsSaved": 0.0030751398683203997,
+        "power": 0.5224780169273563,
+        "required": 63
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.0006656585650192679,
+        "callsSaved": 0.02599426258337524,
+        "enabledAccuracyGain": 0.0006656585650192679,
+        "enabledCallsSaved": 0.02599426258337524,
+        "power": 1.0,
+        "required": 64
+      },
+      "jointPower": 1.0,
+      "m": 64,
+      "r": 1.0,
+      "stable": {
+        "accuracyGain": 0.000739329864998534,
+        "callsSaved": 0.02920661602939176,
+        "enabledAccuracyGain": 0.000739329864998534,
+        "enabledCallsSaved": 0.02920661602939176,
+        "power": 1.0,
+        "required": 63
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": -0.0002604554185921964,
+        "callsSaved": 0.029115941268805068,
+        "enabledAccuracyGain": -2.0350750546057262e-10,
+        "enabledCallsSaved": 2.274981495404599e-08,
+        "power": 0.00023622071865789617,
+        "required": 246
+      },
+      "jointPower": 7.813525499318214e-07,
+      "m": 256,
+      "r": 0.9,
+      "stable": {
+        "accuracyGain": -0.00010094993496407231,
+        "callsSaved": 0.031384118694684146,
+        "enabledAccuracyGain": -7.887748909962943e-11,
+        "enabledCallsSaved": 2.4522061169454406e-08,
+        "power": 0.0033077223470114234,
+        "required": 243
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": -2.892692268933037e-05,
+        "callsSaved": 0.02833552159744761,
+        "enabledAccuracyGain": -3.2628688085811816e-08,
+        "enabledCallsSaved": 3.19616056599384e-05,
+        "power": 0.013640994761786089,
+        "required": 246
+      },
+      "jointPower": 0.001127969554046163,
+      "m": 256,
+      "r": 0.925,
+      "stable": {
+        "accuracyGain": 0.00010912001502657928,
+        "callsSaved": 0.030839743028361052,
+        "enabledAccuracyGain": 1.2308405468704124e-07,
+        "enabledCallsSaved": 3.478629119059868e-05,
+        "power": 0.08268968456802427,
+        "required": 243
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.0002026015732135357,
+        "callsSaved": 0.027555101926090154,
+        "enabledAccuracyGain": 3.1711760050804576e-05,
+        "enabledCallsSaved": 0.00431300096339654,
+        "power": 0.2627914359594543,
+        "required": 246
+      },
+      "jointPower": 0.1565227729864732,
+      "m": 256,
+      "r": 0.95,
+      "stable": {
+        "accuracyGain": 0.00031918996501723083,
+        "callsSaved": 0.030295367362037955,
+        "enabledAccuracyGain": 4.996049843395235e-05,
+        "enabledCallsSaved": 0.004741914908150077,
+        "power": 0.5956159583930386,
+        "required": 243
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.00043413006911640175,
+        "callsSaved": 0.026774682254732698,
+        "enabledAccuracyGain": 0.00040622294391547543,
+        "enabledCallsSaved": 0.02505352893444172,
+        "power": 0.9409863615738617,
+        "required": 246
+      },
+      "jointPower": 0.9357171336744157,
+      "m": 256,
+      "r": 0.975,
+      "stable": {
+        "accuracyGain": 0.0005292599150078824,
+        "callsSaved": 0.029750991695714858,
+        "enabledAccuracyGain": 0.0004952375706399406,
+        "enabledCallsSaved": 0.02783851267348565,
+        "power": 0.994400314271683,
+        "required": 243
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.0006656585650192679,
+        "callsSaved": 0.02599426258337524,
+        "enabledAccuracyGain": 0.0006656585650192679,
+        "enabledCallsSaved": 0.02599426258337524,
+        "power": 1.0,
+        "required": 246
+      },
+      "jointPower": 1.0,
+      "m": 256,
+      "r": 1.0,
+      "stable": {
+        "accuracyGain": 0.000739329864998534,
+        "callsSaved": 0.02920661602939176,
+        "enabledAccuracyGain": 0.000739329864998534,
+        "enabledCallsSaved": 0.02920661602939176,
+        "power": 1.0,
+        "required": 243
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": -0.0002604554185921964,
+        "callsSaved": 0.029115941268805068,
+        "enabledAccuracyGain": -3.39004986916137e-14,
+        "enabledCallsSaved": 3.789688593247031e-12,
+        "power": 2.2944824159727777e-07,
+        "required": 967
+      },
+      "jointPower": 1.301585464216923e-10,
+      "m": 1024,
+      "r": 0.9,
+      "stable": {
+        "accuracyGain": -0.00010094993496407231,
+        "callsSaved": 0.031384118694684146,
+        "enabledAccuracyGain": -1.3139496796288023e-14,
+        "enabledCallsSaved": 4.084911270025948e-12,
+        "power": 0.0005672675698693894,
+        "required": 952
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": -2.892692268933037e-05,
+        "callsSaved": 0.02833552159744761,
+        "enabledAccuracyGain": -7.933252611811679e-08,
+        "enabledCallsSaved": 7.771059961483971e-05,
+        "power": 0.008864740816971927,
+        "required": 967
+      },
+      "jointPower": 0.002742515232959032,
+      "m": 1024,
+      "r": 0.925,
+      "stable": {
+        "accuracyGain": 0.00010912001502657928,
+        "callsSaved": 0.030839743028361052,
+        "enabledAccuracyGain": 2.9926330343111215e-07,
+        "enabledCallsSaved": 8.45784650358223e-05,
+        "power": 0.3093734255273847,
+        "required": 952
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.0002026015732135357,
+        "callsSaved": 0.027555101926090154,
+        "enabledAccuracyGain": 0.0001654182820256679,
+        "enabledCallsSaved": 0.022497937944696476,
+        "power": 0.8179853484016275,
+        "required": 967
+      },
+      "jointPower": 0.8164708664494043,
+      "m": 1024,
+      "r": 0.95,
+      "stable": {
+        "accuracyGain": 0.00031918996501723083,
+        "callsSaved": 0.030295367362037955,
+        "enabledAccuracyGain": 0.0002606093072995735,
+        "enabledCallsSaved": 0.02473528483948613,
+        "power": 0.9981485219079013,
+        "required": 952
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.00043413006911640175,
+        "callsSaved": 0.026774682254732698,
+        "enabledAccuracyGain": 0.00043413006218326496,
+        "enabledCallsSaved": 0.026774681827136115,
+        "power": 0.9999999840298219,
+        "required": 967
+      },
+      "jointPower": 0.9999999840298166,
+      "m": 1024,
+      "r": 0.975,
+      "stable": {
+        "accuracyGain": 0.0005292599150078824,
+        "callsSaved": 0.029750991695714858,
+        "enabledAccuracyGain": 0.0005292599065555045,
+        "enabledCallsSaved": 0.029750991220586064,
+        "power": 0.9999999999999947,
+        "required": 952
+      }
+    },
+    {
+      "flipped": {
+        "accuracyGain": 0.0006656585650192679,
+        "callsSaved": 0.02599426258337524,
+        "enabledAccuracyGain": 0.0006656585650192679,
+        "enabledCallsSaved": 0.02599426258337524,
+        "power": 1.0,
+        "required": 967
+      },
+      "jointPower": 1.0,
+      "m": 1024,
+      "r": 1.0,
+      "stable": {
+        "accuracyGain": 0.000739329864998534,
+        "callsSaved": 0.02920661602939176,
+        "enabledAccuracyGain": 0.000739329864998534,
+        "enabledCallsSaved": 0.02920661602939176,
+        "power": 1.0,
+        "required": 952
+      }
+    }
+  ]
+}
