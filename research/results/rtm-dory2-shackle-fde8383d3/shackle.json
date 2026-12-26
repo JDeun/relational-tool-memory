@@ -1,0 +1,56 @@
+{
+  "or": {
+    "counts": {
+      "fixed": 0,
+      "lost": 0,
+      "raw": 750,
+      "repeat": 750,
+      "strictFixed": 0,
+      "strictLost": 0,
+      "ties": 27,
+      "total": 930
+    },
+    "examples": {},
+    "negative": 1,
+    "positive": 31
+  },
+  "xor": {
+    "counts": {
+      "fixed": 0,
+      "lost": 8,
+      "raw": 3316,
+      "repeat": 3308,
+      "strictFixed": 0,
+      "strictLost": 8,
+      "ties": 176,
+      "total": 4056
+    },
+    "examples": {
+      "lost": {
+        "negative": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "positive": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "positiveTarget": false,
+        "query": [
+          1,
+          1,
+          2,
+          4
+        ],
+        "raw": "-15/10258",
+        "repeat": "5/5482"
+      }
+    },
+    "negative": 13,
+    "positive": 13
+  }
+}
