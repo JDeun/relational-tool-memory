@@ -1,0 +1,1 @@
+{"all": {"classes": 120, "example": [[0, 0, 1], [0, 1, 0], [1, 0, 0]], "minimal": 3, "multiplicity": [1], "subsets": 28}, "changed": {"classes": 120, "example": [[0, 0, 1], [0, 1, 0], [1, 0, 1]], "minimal": 3, "multiplicity": [1], "subsets": 4}, "stable": {"classes": 60, "example": [[0, 1, 1], [1, 0, 0]], "minimal": 2, "multiplicity": [2], "subsets": 3}}
