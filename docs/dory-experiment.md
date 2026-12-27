@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [행동과 관계 기억](#행동이-이후의-입력과-기억을-바꿀-때) | 최종 적중에서 배운 관계로 다음 검사와 일반 토큰을 바꿨다. 토큰별 판독이 공동 판독보다 80건 더 맞혔고 두 항의 직접 계산보다 183건 덜 맞혔다. |
 | [확인 비용과 기억의 보호](#확인-비용과-관계-기억의-보호) | 확인을 선택하는 기준, 일반 토큰을 보존하는 쓰기, 정정·철회·재적용과 직접 전개를 검증한다. |
 | [속도 추정과 순환 기억](#속도를-모르는-변화와-내부-기억의-정정) | 과거 확인으로 변화 속도를 배우고, 초기 층의 쓰기가 일반 계산에 미치는 효과와 정정 후 남는 상태를 검산한다. |
 | [순차 판독과 환경 변화](#앞선-설정이-다음-보고의-신뢰도를-바꾸는가) | 8,192개 합성 장치에서 과거 규칙 고정 5,918개, 확인으로 신뢰를 갱신한 탐색과 그 직접식 6,319개였다. 전환이 없거나 빠른 새 환경에서는 고정 또는 중립 대조가 앞섰다. |
@@ -30916,3 +30917,82 @@ RAZOR에서는 새 여덟 정책 모두 첫 행동을 알면 한 비트로 이�
 ### 사전 등록 · 한 비트가 관계의 속성인가 추정기의 제약인가
 
 **WHELK**. 독립 부호 x,w, 균등 보고 z, 선택 a,b에 대한 정수 점수에서 서로 다른 두 비상수 곱기저를 쓴다. 두 번째 행동 b를 최적화한 후 z에 대해 평균해 첫 행동 a를 고른다. 동점에서는 양수를 택한다. 마스크 31개에서 순서를 구분해 두 개를 뽑고 부호 네 가지를 적용한다. 계수 절댓값이 (2,1) 또는 (1,1)인 경우를 전수 비교한다. 주어진 첫 행동에서 서로 다른 둘째 행동 쌍의 최대 개수를 세고, 같은 쌍은 한 상태로 합칠 수 있고 다른 쌍은 구분해야 함을 검산한다. 크기가 다르면 한 비트 이내인지, 같으면 한 비트가 부족할 수 있는지, 네 항에서 네 상태가 실제로 필요한지를 검사한다. 제한은 이력의 첫 보고를 다시 볼 수 없는 결정론적 정책과 고정 길이의 최악 조건이다.
+
+### 한 비트로 충분해 보인 원인
+
+WHELK에서 크기가 다른 두 항의 부호와 순서를 바꾼 3,720가지 중 1,704가지는 상태 하나, 2,016가지는 두 개로 충분했다. 두 번째 행동 b를 바꿨을 때 점수 차이에 남는 것은 b를 포함한 항들뿐이다. 크기가 다르면 그중 가장 큰 계수의 곱부호가 항상 선택을 정한다. 관측 z의 부호가 바뀔 때 두 선택이 함께 같거나 반대여서 가능한 쌍이 최대 두 개다. b를 포함한 항이 없으면 동점 규칙으로 결정한다.
+
+크기가 같으면 한 항이 다른 항을 상쇄할 수 있다. 3,720가지 중 240가지에서 세 상태가 필요했다. 네 항으로 점수를 b·x·(1−z) + b·w·(1+z)로 주면 첫 행동은 항상 양수이고 z가 음수면 x, 양수면 w를 골라야 한다. 가능한 응답 쌍 네 개가 모두 필요하다. 서로 다른 두 쌍을 합치면 z의 적어도 한 부호에서 선택을 틀린다. 같은 첫 행동 아래 쌍마다 번호를 붙이면 충분하므로 필요한 고정 길이는 두 비트다. 이번 한 비트 결과를 도구 기억 일반의 용량으로 확대할 수 없다. 위 경우들은 부호와 항의 순서를 열거한 것으로 독립 관측이 아니다.
+
+### 이번 단계의 판정
+
+맥의 합성 실험에서 과거 최종 판정만 보고 행동에 필요한 관계를 찾을 수 있었다. 0번 쓰기를 통해 다음 행동을 바꾸고, 이미 구매한 기록을 정정한 뒤 영향을 받는 경로를 다시 계산해 상태와 행동을 복원했다. 두 확인을 어떻게 조합하는지에 따라 비용과 보상이 달랐다. 이 성질들을 한 구조에 모두 결합해 직접식보다 우수하게 만든 증거는 아직 없다.
+
+모델 바깥에서 추정한 정책을 순환 행렬을 통해 실행한 NAUTILUS는 강한 직접 경로보다 183건 덜 맞혔다. KRILL은 한 배선에서 실패했고 RAZOR는 연산 사이에 부호를 보관하는 범위에서 같은 직접 계산과 동점이다. 첫 행동이 이미 알려져 있을 때의 상태 크기와 전체 모델의 실제 피크 메모리는 구분한다. 정확도와 망 제외 요건을 넘은 후보가 없어 총시간·중앙값·p95·정답당 시간과 전체·추가 피크 RSS의 세 차례 비교 및 별도 독립 판정은 진행하지 않았다. 일반 언어 능력, 실제 Dory 4B의 개선, 상용 준비를 입증하지 않았다.
+
+### 재현과 다음 실험 · 기억의 용량과 행동의 순가치를 분리하기
+
+맥의 Python 3.13.13과 PyTorch 2.15.0을 사용했다. 공개 합성은 각 구현의 고정 커밋에서 시작했고 결과 커밋의 별도 아카이브에서 다시 계산해 원본 바이트와 대조했다. 재실행은 독립 시험 표본으로 세지 않는다. 등록·구현·결과를 아래에 연결했다.
+
+| 실험 | 등록 | 구현 | 결과 커밋 | 자료 |
+|---|---|---|---|---|
+| MORAY | [1b8119ef5](https://github.com/JDeun/relational-tool-memory/commit/1b8119ef55d218b4758b87041c269947436745c1) | [bc59f5e14](https://github.com/JDeun/relational-tool-memory/commit/bc59f5e142d1313a2978c2c562d503c5e170c308) | [c5c27d4de](https://github.com/JDeun/relational-tool-memory/commit/c5c27d4de513ebf3a4146dd1e8278f64227ed2a9) | [코드](../research/evaluations/rtm_repair_memodaydory_moray.py) · [검사](../tests/test_repair_memodaydory_moray.py) · [결과](../research/results/rtm-dory2-moray-1b8119ef5/moray.json) |
+| MANTA | [1b8119ef5](https://github.com/JDeun/relational-tool-memory/commit/1b8119ef55d218b4758b87041c269947436745c1) | [bc59f5e14](https://github.com/JDeun/relational-tool-memory/commit/bc59f5e142d1313a2978c2c562d503c5e170c308) | [9c453a952](https://github.com/JDeun/relational-tool-memory/commit/9c453a9524bbb847eed75aea293e2d89764a497b) | [코드](../research/evaluations/rtm_repair_memodaydory_manta.py) · [검사](../tests/test_repair_memodaydory_manta.py) · [결과](../research/results/rtm-dory2-manta-1b8119ef5/manta.json) |
+| ORCA | [1b8119ef5](https://github.com/JDeun/relational-tool-memory/commit/1b8119ef55d218b4758b87041c269947436745c1) | [17f7f7c77](https://github.com/JDeun/relational-tool-memory/commit/17f7f7c771af178cf7bd6f8e4e5014c576d1919e) | [f74306d70](https://github.com/JDeun/relational-tool-memory/commit/f74306d704aea765d9d9332458b9b4b5f721fd99) | [코드](../research/evaluations/rtm_repair_memodaydory_orca.py) · [검사](../tests/test_repair_memodaydory_orca.py) · [결과](../research/results/rtm-dory2-orca-1b8119ef5/orca.json) |
+| SHARK | [9d69d8191](https://github.com/JDeun/relational-tool-memory/commit/9d69d8191aa12253c2af89658aea441613d568e7) | [5b4f75538](https://github.com/JDeun/relational-tool-memory/commit/5b4f75538fbbbd3ecf6f63ff346c761b12bbde10) | [50581912d](https://github.com/JDeun/relational-tool-memory/commit/50581912d66fc7e7945ee92b8fe6b3bf8e0816f7) | [코드](../research/evaluations/rtm_repair_memodaydory_shark.py) · [검사](../tests/test_repair_memodaydory_shark.py) · [결과](../research/results/rtm-dory2-shark-9d69d8191/shark.json) |
+| LIMPET | [9d69d8191](https://github.com/JDeun/relational-tool-memory/commit/9d69d8191aa12253c2af89658aea441613d568e7) | [5b4f75538](https://github.com/JDeun/relational-tool-memory/commit/5b4f75538fbbbd3ecf6f63ff346c761b12bbde10) | [20411f685](https://github.com/JDeun/relational-tool-memory/commit/20411f6856b20f3522d190212177b4b6b1951b61) | [코드](../research/evaluations/rtm_repair_memodaydory_limpet.py) · [검사](../tests/test_repair_memodaydory_limpet.py) · [결과](../research/results/rtm-dory2-limpet-9d69d8191/limpet.json) |
+| SHRIMP | [7c48a78cf](https://github.com/JDeun/relational-tool-memory/commit/7c48a78cf00160a6dba35596ad82674f27f7f4dc) | [f19023271](https://github.com/JDeun/relational-tool-memory/commit/f19023271910d2e63f13a7a37f406875f1a15cb7) | [a6b0c9271](https://github.com/JDeun/relational-tool-memory/commit/a6b0c92712acc69e843225ce23cd51160fcf83c2) | [코드](../research/evaluations/rtm_repair_memodaydory_shrimp.py) · [검사](../tests/test_repair_memodaydory_shrimp.py) · [결과](../research/results/rtm-dory2-shrimp-7c48a78cf/shrimp.json) |
+| CRAB | [7c48a78cf](https://github.com/JDeun/relational-tool-memory/commit/7c48a78cf00160a6dba35596ad82674f27f7f4dc) | [f19023271](https://github.com/JDeun/relational-tool-memory/commit/f19023271910d2e63f13a7a37f406875f1a15cb7) | [974e476b3](https://github.com/JDeun/relational-tool-memory/commit/974e476b33d764989a5edfa69955d174be11e234) | [코드](../research/evaluations/rtm_repair_memodaydory_crab.py) · [검사](../tests/test_repair_memodaydory_crab.py) · [결과](../research/results/rtm-dory2-crab-7c48a78cf/crab.json) |
+| LOBSTER | [7c48a78cf](https://github.com/JDeun/relational-tool-memory/commit/7c48a78cf00160a6dba35596ad82674f27f7f4dc) | [9ae624002](https://github.com/JDeun/relational-tool-memory/commit/9ae624002b8511b560a40ce22f028b06b00f3087) | [b578c54ff](https://github.com/JDeun/relational-tool-memory/commit/b578c54ffe4c3e8525bbc9fc41c7e3bcd3fe000c) | [코드](../research/evaluations/rtm_repair_memodaydory_lobster.py) · [검사](../tests/test_repair_memodaydory_lobster.py) · [결과](../research/results/rtm-dory2-lobster-7c48a78cf/lobster.json) |
+| NAUTILUS | [436a0c5b7](https://github.com/JDeun/relational-tool-memory/commit/436a0c5b77702e513fffd02e61dc26d893b13801) | [ff4306436](https://github.com/JDeun/relational-tool-memory/commit/ff4306436c64941dfd324db53b5c2ad511b667cb) | [f1a6274d7](https://github.com/JDeun/relational-tool-memory/commit/f1a6274d7211f138052f9d4ebda184c83dd4c9df) | [코드](../research/evaluations/rtm_repair_memodaydory_nautilus.py) · [검사](../tests/test_repair_memodaydory_nautilus.py) · [결과](../research/results/rtm-dory2-nautilus-436a0c5b7/nautilus.json) |
+| CLAM | [dbd6471ba](https://github.com/JDeun/relational-tool-memory/commit/dbd6471baa0d989b6b873536cbe4359314949fb3) | [a5462939a](https://github.com/JDeun/relational-tool-memory/commit/a5462939a4093fefce09400db796357eca14b801) | [6ece488aa](https://github.com/JDeun/relational-tool-memory/commit/6ece488aa871fd1ffe2fb863caf8cd5ebf5228df) | [코드](../research/evaluations/rtm_repair_memodaydory_clam.py) · [검사](../tests/test_repair_memodaydory_clam.py) · [결과](../research/results/rtm-dory2-clam-dbd6471ba/clam.json) |
+| ABALONE | [dbd6471ba](https://github.com/JDeun/relational-tool-memory/commit/dbd6471baa0d989b6b873536cbe4359314949fb3) | [a5462939a](https://github.com/JDeun/relational-tool-memory/commit/a5462939a4093fefce09400db796357eca14b801) | [4820384b5](https://github.com/JDeun/relational-tool-memory/commit/4820384b5ba251501c270c80d89274a947fa8eff) | [코드](../research/evaluations/rtm_repair_memodaydory_abalone.py) · [검사](../tests/test_repair_memodaydory_abalone.py) · [결과](../research/results/rtm-dory2-abalone-dbd6471ba/abalone.json) |
+| KRILL | [68eeb0395](https://github.com/JDeun/relational-tool-memory/commit/68eeb0395326f8e4354643e4684b6904aac64ce2) | [055592154](https://github.com/JDeun/relational-tool-memory/commit/0555921546192077c417be82ee0afd58abca7646) | [5ff9a6a3c](https://github.com/JDeun/relational-tool-memory/commit/5ff9a6a3c2701b4bcc4f0c92b153b2deafe737e4) | [코드](../research/evaluations/rtm_repair_memodaydory_krill.py) · [검사](../tests/test_repair_memodaydory_krill.py) · [결과](../research/results/rtm-dory2-krill-68eeb0395/krill.json) |
+| FLUKE | [bc8b6e3df](https://github.com/JDeun/relational-tool-memory/commit/bc8b6e3df3c2f40e526d477c7c7379b3089ffcd8) | [d187563ed](https://github.com/JDeun/relational-tool-memory/commit/d187563edd4407f586a442c7d5d1efedbed7e3c9) | [8f885aaec](https://github.com/JDeun/relational-tool-memory/commit/8f885aaec7db3e91a8a3c460fc6a9f8eeae56783) | [코드](../research/evaluations/rtm_repair_memodaydory_fluke.py) · [검사](../tests/test_repair_memodaydory_fluke.py) · [결과](../research/results/rtm-dory2-fluke-bc8b6e3df/fluke.json) |
+| RAZOR | [bc8b6e3df](https://github.com/JDeun/relational-tool-memory/commit/bc8b6e3df3c2f40e526d477c7c7379b3089ffcd8) | [8574789fb](https://github.com/JDeun/relational-tool-memory/commit/8574789fb78fdb748357c53016711013a3d22774) | [1c83b63d4](https://github.com/JDeun/relational-tool-memory/commit/1c83b63d49810f2a9fc2d95d5cfc561ded878a4f) | [코드](../research/evaluations/rtm_repair_memodaydory_razor.py) · [검사](../tests/test_repair_memodaydory_razor.py) · [결과](../research/results/rtm-dory2-razor-bc8b6e3df/razor.json) |
+| WHELK | [57cf30d22](https://github.com/JDeun/relational-tool-memory/commit/57cf30d22dffdc70f1bece2277168a3bad6617cb) | [09427338a](https://github.com/JDeun/relational-tool-memory/commit/09427338ab9bc787ee66c5e349db91ffba04730c) | [23e3ea968](https://github.com/JDeun/relational-tool-memory/commit/23e3ea968386a0010b4588904281aca9aa29b1cc) | [코드](../research/evaluations/rtm_repair_memodaydory_whelk.py) · [검사](../tests/test_repair_memodaydory_whelk.py) · [결과](../research/results/rtm-dory2-whelk-57cf30d22/whelk.json) |
+
+저장소 루트에서 다음과 같이 검산한다.
+
+```sh
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_moray.py" > "$work/moray.json"
+cmp "$work/moray.json" research/results/rtm-dory2-moray-1b8119ef5/moray.json
+python3 -S "${dy}_manta.py" > "$work/manta.json"
+cmp "$work/manta.json" research/results/rtm-dory2-manta-1b8119ef5/manta.json
+python3 "${dy}_orca.py" > "$work/orca.json"
+cmp "$work/orca.json" research/results/rtm-dory2-orca-1b8119ef5/orca.json
+python3 -S "${dy}_shark.py" > "$work/shark.json"
+cmp "$work/shark.json" research/results/rtm-dory2-shark-9d69d8191/shark.json
+python3 -S "${dy}_limpet.py" > "$work/limpet.json"
+cmp "$work/limpet.json" research/results/rtm-dory2-limpet-9d69d8191/limpet.json
+python3 -S "${dy}_shrimp.py" > "$work/shrimp.json"
+cmp "$work/shrimp.json" research/results/rtm-dory2-shrimp-7c48a78cf/shrimp.json
+python3 -S "${dy}_crab.py" > "$work/crab.json"
+cmp "$work/crab.json" research/results/rtm-dory2-crab-7c48a78cf/crab.json
+python3 "${dy}_lobster.py" > "$work/lobster.json"
+cmp "$work/lobster.json" research/results/rtm-dory2-lobster-7c48a78cf/lobster.json
+python3 "${dy}_nautilus.py" > "$work/nautilus.json"
+cmp "$work/nautilus.json" research/results/rtm-dory2-nautilus-436a0c5b7/nautilus.json
+python3 -S "${dy}_clam.py" > "$work/clam.json"
+cmp "$work/clam.json" research/results/rtm-dory2-clam-dbd6471ba/clam.json
+python3 -S "${dy}_abalone.py" > "$work/abalone.json"
+cmp "$work/abalone.json" research/results/rtm-dory2-abalone-dbd6471ba/abalone.json
+python3 "${dy}_krill.py" > "$work/krill.json"
+cmp "$work/krill.json" research/results/rtm-dory2-krill-68eeb0395/krill.json
+python3 -S "${dy}_fluke.py" > "$work/fluke.json"
+cmp "$work/fluke.json" research/results/rtm-dory2-fluke-bc8b6e3df/fluke.json
+python3 "${dy}_razor.py" > "$work/razor.json"
+cmp "$work/razor.json" research/results/rtm-dory2-razor-bc8b6e3df/razor.json
+python3 -S "${dy}_whelk.py" > "$work/whelk.json"
+cmp "$work/whelk.json" research/results/rtm-dory2-whelk-57cf30d22/whelk.json
+```
+
+2026년 12월 27일 09시 58분 KST의 GB10 읽기 확인에서 잠금 두 개는 비어 있었고 TANDEM 디렉터리가 없었다. 최초 요청과 승인된 재시도가 자동 승인 검토 시간 초과로 실행 전 중단되어 새 GB10 실험을 시작하지 않았다. 장치 자료는 장치에 보관하고 SHA256만 공개하는 방식으로는 장치 외부 원본 보존과 완전한 재현이 충족되지 않는다.
+
+다음에는 두 항만 고르는 가정에서 벗어나 네 상태가 필요한 분포와 첫 행동의 비용이 달라지는 장치에서 시작한다. 학습 이력에서는 무작위로 실제로 선택한 행동과 그 결과에 대한 지연 피드백만 준다. 훈련 안에서 관계의 항 수를 고르고, 검증과 새 배선 시험을 분리한다. 한 비트로 줄였을 때 잃는 보상과 두 비트의 추가 비용, 상태가 바뀌었을 때 지불하고 다시 확인할 가치, 부호를 정정했을 때 남겨야 하는 원관측을 같이 본다. 현재 토큰에 따라 판독을 나눈 효과는 계수 수를 맞춘 공동 판독과 비교한다. 학습된 쓰기가 모델 안의 다음 일반 연산을 바꾸고 실제 결정에 기여하는지, 같은 정보로 학습한 직접식의 압축·상태 갱신으로도 같아지는지 확인한다. 두 행동의 답을 미리 제공하거나 나중에 선택하지 않은 응답을 채워 넣지 않는다.
