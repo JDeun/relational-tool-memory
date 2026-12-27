@@ -1,0 +1,1 @@
+{"exception": [[0, 0, 1, 1, 0, 0, 1, 1], [0, 0, 1, 1, 0, 0, 0, 1]], "rows": [{"checks": [1], "count": 16, "groups": 8, "remaining": 2}, {"checks": [3], "count": 128, "groups": 16, "remaining": 8}, {"checks": [4], "count": 256, "groups": 16, "remaining": 16}], "unstable": [[0, 0, 1], [0, 1, 0], [1, 0, 1], [1, 1, 0]]}
