@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "cases": 600,
+    "hypothesis": 152,
+    "narrower": 144,
+    "signal_checks": 2400,
+    "tree_checks": 22800,
+    "violations": 6
+  },
+  "dependence": {
+    "actual": "-3/32",
+    "assumed": "1/32",
+    "event_counts_E_D_first": [
+      [
+        0,
+        0,
+        0,
+        10
+      ],
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        3
+      ]
+    ],
+    "tree": "0/1"
+  },
+  "proof": "ESCOLAR. A single least-favourable overlap for safe additional probes.\n\nLet p_ds be P(signal pair=s | drift=d). At fixed marginals e,d and overlap\nx, a correction at s gains g_s(x)=(2e+d-1-2x)p_0s + (d-2x)p_1s.\nThis uses signal independence of semantic error conditional on drift.\nCosts depend only on the signal law, so every fixed tree has a nonincreasing\nnet gain over always keeping the original. All trees share the same worst\nendpoint, including any pre-observation mixture: a deterministic maximizer\nthere cannot be beaten in worst gain. This does not hold for absolute net.\n\nFor the entire feasible interval x=maximal=min(e,d). If e<=d and e>=d/2,\nthe two coefficients are d-1 and d-2e. If e>d they are 2e-d-1 and -d.\nThus the no-call conclusion in the second case also needs 2e<=1+d.\nUnconditional claims using e>=d/2 alone are tested, not assumed.\n",
+  "qualification": {
+    "d": "1/16",
+    "e": "9/16",
+    "gain": "7/128",
+    "noise": [
+      "0",
+      "0",
+      "0"
+    ],
+    "price": "1/128",
+    "tree": "1/0"
+  },
+  "rules": [
+    {
+      "ask": 35,
+      "stop_0": 165
+    },
+    {
+      "ask": 47,
+      "stop_0": 147,
+      "stop_1": 6
+    },
+    {
+      "ask": 107,
+      "stop_0": 63,
+      "stop_1": 30
+    }
+  ]
+}
