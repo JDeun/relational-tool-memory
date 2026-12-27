@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [검사 뒤의 학습 쓰기](#검사-응답을-받은-뒤-dory-안에서-무엇을-바꿀까) | 소형 Dory의 쓰기는 검사 응답으로 99개를 고치고 49개를 잃었다. 직접 수축과 답이 모두 같았다. 과거 신뢰도의 크기가 유지될 때와 바뀔 때를 별도 검산했다. |
 | [선택 그룹과 신뢰도](#dory에서-신뢰도와-문맥을-반영하는-선택-그룹) | GB10에서 축소는 7개, 원문 복귀는 22개 대조보다 더 많이 맞혔다. 비교 대상은 26개다. 복귀는 쓰기를 제거하면 더 좋아졌고 두 후보 모두 정확 전개와 같은 답을 냈다. |
 | [두 번의 값 갱신과 검사 선택](#dory의-두-값-갱신과-검사-선택을-분리하기) | 같은 검사를 받은 단어 직접식이 두 내부 쓰기 후보보다 앞섰다. 두 명령을 미리 읽은 이점은 검사 선택이 달라질 때만 나타났다. 낯선 마무리는 전체 문맥에서 읽는 편이 유리했다. |
 | [뒤 명령을 모를 때의 검사와 상태 전달](#dory에서-뒤-명령을-읽기-전의-검사-가치와-상태-전달) | 앞 명령에 쓴 기억으로 뒤 명령을 다시 읽으면 쓰기를 없애거나 반대로 한 경우보다 더 많이 맞혔습니다. 두 명령부터 읽고 검사를 고르는 직접식이 여전히 가장 정확했습니다. |
@@ -37664,3 +37665,193 @@ PIHA의 출처 비율과 과거 오류율의 독립 균등 사전, 수동 신호
 세 가설의 가중치를 1/4 간격으로 분배한 15개 정책을 비교한다. 현재 표본을 받기 전의 가중치다. 기존 이력의 이항 우도로부터 현재 t의 제곱 평균 M만 먼저 구한다. 현재 오류 표본이 하나면 그 성공 방향으로 M, 둘이 같으면 그 방향으로 2M/(1+M), 다르면 0을 사후 신뢰도로 쓴다. 모든 정책·오류 이력에 대해 원래 부호를 포함한 전수 우도 합과 일치해야 한다. 불일치는 검산 실패다.
 
 각 실제 가설에서 유료 검사 비용을 뺀 질문당 순가치와 해당 가설을 아는 베이즈 정책 대비 후회를 구한다. 세 가설 중 가장 큰 후회를 최소화한 정책 전부, 과거 크기 유지 가정이 현재만 쓰는 경우를 앞서려면 필요한 실제 유지 확률을 나머지가 재추첨일 때와 순위 반전일 때 따로 구한다. 섞는 것은 평가 환경이며 사전 정책은 고정한다. 이력 확보 비용은 공통이다. 검산에서 같은 계수를 직접 계산에 허용한다.
+
+### 결과 · 검사 응답은 쓸모가 있었지만 마지막 상태 쓰기는 기각했다
+
+공개 합성 검산 12건을 다섯 차례에 나눠 사전 등록했다. **무작위 소형 Dory에서 같은 유료 검사의 응답을 쓰기에 반영하자 99개를 고치고 49개를 잃었다.** 그러나 동일한 학습 계수를 사용한 직접식으로 4,096개 답을 모두 재현했고 선형 직접식만으로도 400개 더 맞혔다. 검사의 효과와 내부 쓰기의 필요성을 구분해야 한다. 이 후보로 4B 실측을 시작하지 않았다.
+
+#### MOTMOT · 모델이 배운 것과 입력에서 얻은 것
+
+폭 8의 무작위 Dory 네 개를 고정했다. 각 배선에서 512개 상황으로 훈련하고 128개로 훈련 지점을 선택한 다음, 모든 배선의 선택이 끝나고 새 512개로 평가했다. 상황마다 첫 명령의 의미만 뒤집은 한 쌍이 있다. 4,096건은 답 수이며 독립 상황은 2,048개다. 한 배선 안에서는 같은 모델과 의미 축을 쓴다. 같은 쌍의 관측 비용을 한 번만 셌다. 고침·잃음은 표의 경로에서 학습한 쓰기로 바꿀 때 발생한 수다. 제외 열은 한 상황의 두 답 또는 한 배선을 통째로 뺀 뒤 남은 적중 수 차이의 최솟값이다.
+
+| 경로 | 적중 / 4,096 | 정확도 | 쌍 적중 / 2,048 | 고침 | 잃음 | 상황 제외 최솟값 | 배선 제외 최솟값 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 학습한 쓰기 | 2980 | 72.75% | 1043 | — | — | — | — |
+| 같은 변환을 직접 수축 | 2980 | 72.75% | 1043 | 0 | 0 | 0 | 0 |
+| 선형 직접식 | 3380 | 82.52% | 1360 | 273 | 673 | -402 | -337 |
+| 비선형 직접식 | 3384 | 82.62% | 1394 | 300 | 704 | -406 | -332 |
+| 출력 보정 | 3386 | 82.67% | 1389 | 294 | 700 | -408 | -333 |
+| 무개입 재학습 | 2931 | 71.56% | 954 | 472 | 423 | 47 | 20 |
+| 쓰기만 제거 | 2623 | 64.04% | 801 | 586 | 229 | 355 | 246 |
+| 확률 반전 | 2731 | 66.67% | 789 | 452 | 203 | 247 | 174 |
+| 확률 1/2 | 2877 | 70.24% | 928 | 227 | 124 | 101 | 70 |
+| 수동 신호까지 | 2930 | 71.53% | 992 | 99 | 49 | 49 | 30 |
+| 과거 이력만 | 2913 | 71.12% | 973 | 149 | 82 | 65 | 47 |
+
+검사한 933개 상황에서 수동 신호까지만 쓰던 경로보다 50개 더 맞혔다. 두 명령의 의미가 다를 때 84개를 고치고 34개를 잃었고 같을 때는 각각 15개였다. 검사하지 않은 1,115개 상황에서는 답이 전부 같았다. 네 배선에서 수동 대비 이득은 3·14·20·13개다. 무개입 재학습과 비교하면 20·0·29·0개다. 이 결과를 배선마다 일관된 우위로 볼 수 없다.
+
+학습한 쓰기는 833개, 선형 직접식은 26개, 비선형 직접식은 849개, 출력 보정은 858개 변수를 훈련했다. 출력 보정이 개별 적중에서 2개 앞섰으나 비선형 직접식이 쌍 적중에서 5개 앞섰다. 둘의 서열까지 일반화하지 않는다. 두 명령과 출처 확률의 가중평균은 공통으로 계산해 주었다. 이력의 구성 비율은 실제 생성확률과 정확히 같다. 이 실험에서 학습한 부분은 주어진 관계를 상태에 쓰고 읽는 변환이다. 관계의 자율 발견과 실제 문장 이해는 여기서 입증되지 않았다.
+
+0번 층의 두 번째 토큰에서 마지막 질의 벡터를 u, 원래 상태를 S, 학습한 변화량을 Δ라 두면 uᵀ(S + Δ) = uᵀS + uᵀΔ다. 같은 게이트와 정규화 및 다음 MLP를 적용하기 전에 오른쪽을 계산했다. 원래 판독을 따로 계산한 경로와 로짓 차이는 최대 1.78 × 10⁻¹⁵였다. 전체 답이 같고 이력을 편집한 뒤에도 직접식과 일치했다. 이 항등식이 깨지면 검산 오류로 처리해야 한다. 결과 파일의 gate 값만으로 채택 여부를 결정하지 않는다. 이번 판정에서는 모든 복원 검사와 수치 일치도 따로 확인했다.
+
+출처 이력의 첫 사건을 잘못 기록한 상태에서 원래 기록으로 고치면 26개를 고치고 35개를 잃었다. 올바른 이력이 항상 더 좋은 답을 주지는 않았다. 철회·재적용 때 상태와 로짓이 정확히 돌아왔다. 다른 상황의 불변은 짝수·홀수 묶음을 번갈아 편집해서 확인했다. 각 상황을 한 번씩 따로 편집해 모두 비교한 결과는 아니다.
+
+#### REDWING · 원문으로 돌아가는 선택이 쓰기처럼 보이는 경우
+
+두 필드와 출처 가중치를 바꾼 격자 1,594,323개에서 자체 복귀 규칙끼리 답이 달라진 경우는 731,268개였다. 양쪽 복귀 필드를 각각 고정해도 같은 방향으로 바뀐 경우가 두 번 387,882개, 한 번 195,480개였다. 나머지 147,906개(20.23%)는 양쪽 모두에서 쓰기 효과가 사라졌다. 반대로 자체 비교에서는 같은 답인데 필드를 고정하면 달라진 경우가 193,590개였다. 두 고정 비교의 방향이 반대인 경우도 8,856개였다.
+
+출처 비율이 절반이고 각 필드의 (무개입, 쓰기, 원문) 값이 (6, 1, 0)/8과 (3, 8, 0)/8인 경우가 예다. 무개입에서 정한 복귀 필드를 양쪽에 쓰면 답은 모두 0, 쓰기에서 정한 필드를 양쪽에 쓰면 모두 1이다. 필드 선택만 바뀌어도 차이가 생긴다. 두 경로 모두 두 필드를 원문으로 돌린 19,683개에서는 차이가 없었다. 실제 전환과 허위 편집에 상반된 목표를 부여하면 자체 비교에서 각각 고침과 잃음이 365,634개씩이다. 이는 대칭 격자 검산이며 실제 발생률을 추정하지 않는다.
+
+#### PENDULINE과 TWITE · 상태를 비선형으로 고치면 달라질까
+
+토큰 4에서 상태를 저장하고 5~12에서 바꾸었다. 한 좌표를 선택한 PENDULINE에서는 양쪽 부호 각각 512번 모두 변화가 있었지만 양의 근거와 음의 근거가 선택한 좌표는 512번 모두 같았다. 부호를 바꾸거나 제거하면 64행 전부 마지막 토큰이 달라졌다. 같은 편집을 한 외적으로 전개하면 최대 절대 오차는 5.14 × 10⁻¹⁵ 이하였다.
+
+TWITE에서는 한 헤드의 3×2 상태 전체를 비선형으로 바꾸었다. 변화 행렬 1,024개 중 1,023개가 랭크 2였다. 최선의 단일 외적으로 근사해도 프로베니우스 오차는 평균 0.23311, 최대 0.36073이었다. 그러나 두 열의 외적 합 Δ = Δ[:, 1] e₁ᵀ + Δ[:, 2] e₂ᵀ로는 최대 절대 오차 1.82 × 10⁻¹³ 이내에서 재현됐다. 두 검산에서 편집 전 구간과 다른 헤드는 보존되고 철회·재적용이 복원됐다.
+
+과거의 갱신으로 현재 상태를 똑같이 재구성할 수 있다면 그 상태로 계산한 비선형 편집도 다시 열별로 더할 수 있다. 이 결론은 같은 연산과 관측을 허용한 경우의 수치 동등성에 한정한다. 전개 비용이 언제나 싸다는 뜻은 아니다.
+
+#### SUNBIRD · 필요한 질의를 미리 정한 경우
+
+같은 첫 좌표 (0, 0)에서 마지막 좌표가 각각 (−7/8, −7/8)과 (7/8, 7/8)인 두 상태를 만들 수 있다. 첫 좌표와 같은 제어 신호만 받은 출력 보정은 둘을 구별할 수 없다. 마지막 축을 모형 안에서 먼저 고르면 구별할 수 있지만 직접식도 그 축을 미리 고를 수 있다.
+
+키 u와 값 v의 갱신을 거꾸로 통과할 때 b = qᵀu / (2uᵀu)로 놓고 결과에 b v를 더한 뒤 질의를 q − b u로 바꾸었다. 토큰 경계를 거꾸로 지날 때는 질의에 감쇠율을 곱했다. 유리수 직접식은 세 종류 키에서 모두 24/24씩 일치했다. 선택 축만 남긴 갱신은 첫 축 고정과 단위축 순환에서 각각 24/24, 조밀한 키에서 0/24였다. 이는 판독 벡터의 정확 일치 수다.
+
+16차원 16토큰에서 순환 상태 32개에 대응하는 역방향 질의는 16개, 누적 출력은 2개다. 단위축 키에서는 질의의 한 좌표만 남았지만 조밀한 키에서는 최대 16개가 필요했다. 입력을 역순으로 다시 읽을 수 없어 키·값을 그대로 남긴다면 별도로 864개가 필요하다. 이미 접근 가능한 입력에서 역산하는 경우와 분리해야 한다. 이 원소 수는 RSS 측정치가 아니다.
+
+### 어떤 경험을 남기고 무엇을 다시 확인해야 하나
+
+아래 수치는 확률 모형의 가능한 관측을 유리수로 합친 기대값이다. 순가치는 적중 한 건에 1, 검사 한 단위에 1/64의 비용을 적용해 적중에서 차감한다. 표에서는 질문당 값을 100점으로 환산했다. 공통으로 보유한 이력을 제외하고 비교했으며, 추가 교정 비용을 포함한 곳은 따로 밝혔다. 모든 정책을 직접 계산에도 허용한다.
+
+#### PIHA · 과거의 방향을 잊어도 세기는 남는다
+
+과거 출처와 오류율을 각각 유한한 표본으로 추정했다. 현재 검사 오차는 과거값 e를 유지하거나 1−e가 된다. 아래의 ‘혼합’은 두 가능성을 같은 사전확률로 놓고 새 표본으로 갱신한다. ‘현재만’에서도 과거 출처 빈도는 그대로 둔다. 오직 과거의 검사 오류 이력만 버렸다. ‘유지 고정’은 전환이 없다고 확신한다. ‘전환 확인’은 실제 전환 여부를 알고 있으나 실제 오류율은 표본으로 추정한다.
+
+| 과거 각 표본 수 | 현재 오류 표본 수 | 유지 고정 평균 | 유지 고정 최저 | 현재만 | 혼합 | 전환 확인 | 혼합과 현재만의 정책 일치율 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 66.725 | 63.892 | 67.649 | 67.649 | 69.558 | 100.00% |
+| 4 | 2 | 65.676 | 58.593 | 70.274 | 70.527 | 72.758 | 85.07% |
+| 16 | 2 | 63.328 | 50.432 | 72.455 | 73.500 | 76.225 | 70.88% |
+| 64 | 0 | 62.243 | 46.726 | 70.201 | 70.201 | 77.759 | 100.00% |
+| 64 | 2 | 62.721 | 47.672 | 73.363 | 74.986 | 77.771 | 63.51% |
+| 64 | 8 | 65.273 | 52.744 | 76.026 | 77.186 | 77.801 | 68.81% |
+
+혼합과 현재만은 각각 유지와 반전에서 같은 점수였다. 현재 표본이 없거나 과거가 1개면 두 정책이 수동 신호 양쪽에서 모두 일치했다. 과거 64개와 현재 2개에서는 혼합이 적중률을 73.872%에서 75.476%로 높이고 유료 검사율을 32.534%에서 31.351%로 줄였다. 같은 조건에서 유지 고정은 환경이 유지되면 77.771점, 반전되면 47.672점이었다. 두 환경에 걸쳐 성립한 혼합의 이득이 오류의 크기까지 변할 때도 남는지 다음 검산으로 확인했다.
+
+#### BROADBILL · 이득이 사라지는 경계
+
+부호를 모르는 신뢰도 t = 1−2e에서 과거 이력이 제공하는 값은 M = E[t² ∣ 과거]다. 현재 조사 결과 x를 맞으면 +1, 틀리면 −1로 둔다. 방향이 대칭이면 홀수 차수 모멘트가 0이다. 한 사건의 우도는 (1 + xt)/2이므로 사후평균은 xM이다. 두 사건의 우도를 곱하면 분자에 (x₁+x₂)M, 분모에 1+x₁x₂M이 남는다. 서로 다르면 0이며 두 사건이 같으면 그 방향으로 2M/(1+M)이다. 6,525개 조건에서 원래 부호를 남긴 전수 합과 정확히 같았다. 이 축약은 한두 번의 독립 관측과 대칭 가정에 의존한다. 정정에 필요한 개별 사건은 따로 보존해야 한다.
+
+표의 처음 세 수치는 크기가 유지된다고 가정한 정책에서 과거 오류를 무시한 정책을 뺀 순가치다. 경계는 크기 유지와 다른 한 환경만 섞을 때 크기가 유지되어야 하는 비율이다. 경계에서 동점이고 이를 넘어야 이긴다. 마지막 열은 유지·재추첨·순위 반전에 부여한 사전 가중치를 1/4 단위로 적었다. 예를 들어 1/2/1은 각각 25%, 50%, 25%다. 최악 후회는 실제 전이 방식을 아는 최적 정책과 비교한 세 환경의 최대 손해다.
+
+| 과거 / 현재 | 크기 유지 | 재추첨 | 순위 반전 | 재추첨과 섞일 때 경계 | 순위 반전과 섞일 때 경계 | 최악 후회 최솟값 | 최소화 가중치 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 4/1 | 0.75535 | -0.11403 | -0.79486 | 13.116% | 51.274% | 0.75535 | 0/4/0 |
+| 4/2 | 0.25248 | -0.4946 | -1.08448 | 66.204% | 81.115% | 0.25248 | 0/2/2 · 0/3/1 · 0/4/0 · 1/0/3 · 1/1/2 · 1/2/1 · 1/3/0 · 2/0/2 · 2/1/1 |
+| 16/1 | 1.22872 | -1.0528 | -2.85671 | 46.145% | 69.924% | 1.05265 | 1/2/1 · 2/0/2 |
+| 16/2 | 1.0452 | -1.02398 | -2.68507 | 49.487% | 71.981% | 0.92555 | 2/0/2 |
+| 64/1 | 1.60059 | -1.66737 | -4.20634 | 51.022% | 72.437% | 1.28128 | 2/0/2 |
+| 64/2 | 1.62269 | -1.27937 | -3.6049 | 44.085% | 68.959% | 1.41515 | 1/2/1 |
+
+같은 64/2 조건에서 크기가 보존되면 +1.623점이지만 크기를 다시 뽑으면 −1.279점, 과거에 강한 것부터 약하게 바뀌면 −3.605점이다. 경계는 각 조건의 두 정책을 고정한 값이다. 재추첨 환경에서는 현재만 쓰는 식이 이미 베이즈 최적이다. 세 환경 모두에서 무조건 앞서는 정책을 이 설정에서 기대할 수 없다. 후보 15개 중 최악 후회를 가장 작게 한 가중치도 환경을 식별했다는 증거는 아니다.
+
+#### FIRECREST와 CHIFFCHAFF · 도구 간 전환 법칙을 얼마나 믿을까
+
+두 신호의 오류가 독립인지 최대한 겹치는지 모를 때, 과거 유형이 늘 유지된다고 보면 현재 교정 사례가 없을 때 유지 환경에서 78.689점, 반전 환경에서 77.244점이었다. 전환율 후보 다섯 개 중 최악의 평균 후회를 최소화한 유일한 값은 교정 표본 수 다섯 조건 모두 1/2였다. 이때는 과거 유형에 의존하지 않는다. 수동 신호만 쓰면 적중률은 17/24, 실제 유형을 알 때 검사 비용을 뺀 상한은 1513/1920이다. 출처를 하나로 정한 뒤 그 결과만 쓰면 직접식과 같은 답이다.
+
+| 현재 교정 짝 | 적중률 | 유료 검사율 | 수동 판정 변경률 | 순가치 | 상한 대비 손해 | 추가 교정 비용 회수에 필요한 질문 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 79.238% | 54.896% | 20.104% | 78.381 | 0.422 | — |
+| 1 | 79.296% | 55.122% | 19.641% | 78.434 | 0.368 | 30 |
+| 2 | 79.327% | 53.527% | 18.490% | 78.490 | 0.312 | 29 |
+| 4 | 79.438% | 54.919% | 18.436% | 78.580 | 0.222 | 32 |
+| 8 | 79.552% | 55.248% | 17.846% | 78.689 | 0.113 | 41 |
+
+CHIFFCHAFF에서는 별도 훈련 도구에서 과거 유형이 바뀐 빈도를 배웠다. 현재 교정 짝이 없을 때 전환 법칙이 유지되면 훈련 도구를 1개에서 64개로 늘리면서 78.448점에서 78.529점으로 올랐다. 전환 법칙 자체가 뒤집히면 78.236점에서 77.843점으로 떨어졌다. 64개로 배웠을 때 1/2 고정보다 나은 조건은 유지 시 210개 중 62개, 반전 시 0개였다. 현재 교정 두 짝을 추가하면 유지 78.598점, 반전 78.099점, 1/2 고정 78.490점이었다. 이때 훈련 사건 하나를 반대로 고치면 검사 결정이 각각 0.202%·0.262%, 최종 답이 0.052%·0.077% 바뀌었다. 철회와 재적용 집계는 재계산과 일치했다. 무오류 전환 보고를 가정한 결과다.
+
+#### SANDGROUSE · 추가 사례를 한 건씩 구할 때
+
+표본 비용과 질문별 검사 비용을 모두 뺀 순가치다. 조건별 최선 고정 개수는 추가 관측 전에 정한다. 한 단계만 보는 정책은 바로 다음 표본 하나의 가치만 본다. 순차 정책은 남은 표본을 최대 8개까지 고려한다.
+
+| 후속 질문 | 교정 없음 | 최선 고정 | 한 단계 | 순차 | 순차 평균 교정 수 | 양쪽에 앞선 조건 / 30 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 78.381 | 78.381 | 78.381 | 78.381 | 0 | 0 |
+| 4 | 78.381 | 78.384 | 78.387 | 78.387 | 0.094 | 0 |
+| 8 | 78.381 | 78.420 | 78.410 | 78.452 | 0.454 | 4 |
+| 16 | 78.381 | 78.480 | 78.502 | 78.517 | 1.138 | 8 |
+| 32 | 78.381 | 78.550 | 78.547 | 78.582 | 1.533 | 10 |
+| 64 | 78.381 | 78.611 | 78.588 | 78.630 | 2.175 | 12 |
+| 128 | 78.381 | 78.648 | 78.609 | 78.657 | 2.326 | 12 |
+| 256 | 78.381 | 78.667 | 78.621 | 78.672 | 2.694 | 14 |
+
+질문 4건에서 고정 개수를 앞선 조건은 2개였다. 두 비교를 동시에 앞선 최초의 시험 길이는 8건이었다. 출처 B 확률과 검사 오류율이 모두 5/16이고 질문이 8건이면 한 단계 정책은 교정하지 않아 69.751점, 고정은 4개로 69.982점, 순차 방식은 평균 3.927개로 70.338점이었다. 모든 환경에 같은 개수를 부과한 앞선 29건 회수 기준과 구분한다.
+
+#### FERNBIRD와 BELLBIRD · 잘 맞히는 것과 원인을 찾는 것
+
+두 입력이 같을 때 실제 결과 Y만 보면 8가설 중 분포가 같은 쌍이 12개다. 서로 다른 입력에 개입해도 Y만 보면 4쌍이 남고 보고 Z를 함께 보면 0쌍이다. 두 번 만에 참 가설이 확정된다는 뜻은 아니다.
+
+다음 한 질문에서 항상 Z를 쓸 수 있으면 세 오류율에서 모두 유료 개입을 생략했다. 오류율 1/8·1/4·3/8에서 예측 적중은 57/64·13/16·49/64였다. 참 가설을 알면 15/16·7/8·13/16이다. 전체 가설을 맞힐 확률은 7/32·3/16·5/32였고 출처와 복사 여부는 각각 절반이었다. 평소 관측의 첫 사건을 반대로 고치면 각 오류율의 네 이력에서 사후분포가 모두 바뀌고 예측은 한 번도 바뀌지 않았다. 직접 우도 곱·철회·재적용·다른 도구의 보존이 모두 일치했다.
+
+후속 질문 수와 Z 누락률을 바꾼 36조건에서는 순차 정책이 개입 없음보다 27개, 최선 고정보다 9개, Y 단독보다 23개에서 앞섰다. 가설 식별률만 최대화한 정책은 36개 전부에서 순가치가 낮았다. 예를 들어 오류율 1/8, 질문 4건, Z가 항상 빠지는 조건에서 순차 정책은 81.588점, 고정 81.316점, 무개입 64.063점이었다. 같은 과거 관측을 바꿔도 Z가 없는 판정이 하나라도 달라진 조건은 36개, Z가 있는 판정에서는 23개였다. 두 경우를 모두 가정해 본 값으로 실제 누락 빈도와 다르다. 순차 우도와 직접식 및 복원 검산은 일치했다.
+
+### 재현과 다음 실험 · 검사 뒤의 학습 쓰기
+
+[핵심 결과](dory-after-probe.md) · [원래 구상](concept-freeze-v0.3.md) · [앞선 기기 실험](dory-select-group.md)
+
+실험별로 사전 등록과 구현을 분리하고 고정한 커밋의 git archive에서 실행했다. 아래는 공개 검산 12건의 등록·구현·결과다. 연구 브랜치의 새 체크아웃에서 CPython 3.13.13, PyTorch 2.15.0, macOS CPU 한 스레드로 다음 명령을 실행해 결과 파일을 바이트 단위로 비교했다. 다른 환경에서 부동소수점 출력까지 동일함을 보장하지 않는다.
+
+이전 GB10의 내부 활성값과 훈련 정답, JETTY 이력·문항 전송은 자동 승인 검토에서 거부됐다. 재요청하지 않았으며 기기에서만 보관하는 원본을 열거나 가져오지 않았다. 기기 밖 원본 보존 요건은 여전히 미충족이며 SHA256만으로 이전 4B 실험을 독립 재현할 수 없다. 이번 12건은 해당 원본이나 이전 학습값을 쓰지 않았다. 별도의 실제 Dory2.0 4B·기존 42번·미학습 독립 재현·일반 능력·시간 및 피크 RSS 비교는 정확도 관문에서 멈췄다.
+
+| 검산 | 등록 | 구현 | 결과 | 자료 |
+|---|---|---|---|---|
+| FIRECREST | [04d284222](https://github.com/JDeun/relational-tool-memory/commit/04d284222b08dd827149e7931907fadc86e5c89c) | [5edb78d5b](https://github.com/JDeun/relational-tool-memory/commit/5edb78d5ba28e3c91fd7e4b48c014ddf0f4c2477) | [00b2ce233](https://github.com/JDeun/relational-tool-memory/commit/00b2ce2336de59801df0167d0b89399b03682f62) | [코드](../research/evaluations/rtm_repair_memodaydory_firecrest.py) · [검사](../tests/test_repair_memodaydory_firecrest.py) · [결과](../research/results/rtm-dory2-firecrest-04d284222/firecrest.json) |
+| REDWING | [04d284222](https://github.com/JDeun/relational-tool-memory/commit/04d284222b08dd827149e7931907fadc86e5c89c) | [5edb78d5b](https://github.com/JDeun/relational-tool-memory/commit/5edb78d5ba28e3c91fd7e4b48c014ddf0f4c2477) | [205e2c9f0](https://github.com/JDeun/relational-tool-memory/commit/205e2c9f0ae69585f8b57509a8055645bd13093d) | [코드](../research/evaluations/rtm_repair_memodaydory_redwing.py) · [검사](../tests/test_repair_memodaydory_redwing.py) · [결과](../research/results/rtm-dory2-redwing-04d284222/redwing.json) |
+| PENDULINE | [04d284222](https://github.com/JDeun/relational-tool-memory/commit/04d284222b08dd827149e7931907fadc86e5c89c) | [5edb78d5b](https://github.com/JDeun/relational-tool-memory/commit/5edb78d5ba28e3c91fd7e4b48c014ddf0f4c2477) | [39daf2855](https://github.com/JDeun/relational-tool-memory/commit/39daf285574501f6d10fdee0ed490707157d6ea0) | [코드](../research/evaluations/rtm_repair_memodaydory_penduline.py) · [검사](../tests/test_repair_memodaydory_penduline.py) · [결과](../research/results/rtm-dory2-penduline-04d284222/penduline.json) |
+| SANDGROUSE | [761cec848](https://github.com/JDeun/relational-tool-memory/commit/761cec8480972b170e32389013769aeb654b79fd) | [d3690b3ee](https://github.com/JDeun/relational-tool-memory/commit/d3690b3eed539c34211d993de730bf8db5aa752c) | [4b6c2bfdb](https://github.com/JDeun/relational-tool-memory/commit/4b6c2bfdb015ac6870c6d78d4997a7bafdda1540) | [코드](../research/evaluations/rtm_repair_memodaydory_sandgrouse.py) · [검사](../tests/test_repair_memodaydory_sandgrouse.py) · [결과](../research/results/rtm-dory2-sandgrouse-761cec848/sandgrouse.json) |
+| FERNBIRD | [761cec848](https://github.com/JDeun/relational-tool-memory/commit/761cec8480972b170e32389013769aeb654b79fd) | [d3690b3ee](https://github.com/JDeun/relational-tool-memory/commit/d3690b3eed539c34211d993de730bf8db5aa752c) | [8bd35b5df](https://github.com/JDeun/relational-tool-memory/commit/8bd35b5df8ee566cd8d4eb61ba58f4557d8d3260) | [코드](../research/evaluations/rtm_repair_memodaydory_fernbird.py) · [검사](../tests/test_repair_memodaydory_fernbird.py) · [결과](../research/results/rtm-dory2-fernbird-761cec848/fernbird.json) |
+| TWITE | [761cec848](https://github.com/JDeun/relational-tool-memory/commit/761cec8480972b170e32389013769aeb654b79fd) | [d3690b3ee](https://github.com/JDeun/relational-tool-memory/commit/d3690b3eed539c34211d993de730bf8db5aa752c) | [edafd7400](https://github.com/JDeun/relational-tool-memory/commit/edafd74005ea95fedcc093de67ca726f57c6e6f0) | [코드](../research/evaluations/rtm_repair_memodaydory_twite.py) · [검사](../tests/test_repair_memodaydory_twite.py) · [결과](../research/results/rtm-dory2-twite-761cec848/twite.json) |
+| BELLBIRD | [ad350ca8b](https://github.com/JDeun/relational-tool-memory/commit/ad350ca8b69b24151c5bd19f847e8d2cf65dd398) | [70299374b](https://github.com/JDeun/relational-tool-memory/commit/70299374b87d65b458074802c4db6482ed28fc58) | [9dcb812e7](https://github.com/JDeun/relational-tool-memory/commit/9dcb812e76d52776172f800a19044cbaae1661d5) | [코드](../research/evaluations/rtm_repair_memodaydory_bellbird.py) · [검사](../tests/test_repair_memodaydory_bellbird.py) · [결과](../research/results/rtm-dory2-bellbird-ad350ca8b/bellbird.json) |
+| CHIFFCHAFF | [ad350ca8b](https://github.com/JDeun/relational-tool-memory/commit/ad350ca8b69b24151c5bd19f847e8d2cf65dd398) | [70299374b](https://github.com/JDeun/relational-tool-memory/commit/70299374b87d65b458074802c4db6482ed28fc58) | [1020c3989](https://github.com/JDeun/relational-tool-memory/commit/1020c3989157132b1ebe340750a0e2a741173834) | [코드](../research/evaluations/rtm_repair_memodaydory_chiffchaff.py) · [검사](../tests/test_repair_memodaydory_chiffchaff.py) · [결과](../research/results/rtm-dory2-chiffchaff-ad350ca8b/chiffchaff.json) |
+| MOTMOT | [ad350ca8b](https://github.com/JDeun/relational-tool-memory/commit/ad350ca8b69b24151c5bd19f847e8d2cf65dd398) | [70299374b](https://github.com/JDeun/relational-tool-memory/commit/70299374b87d65b458074802c4db6482ed28fc58) | [3d8299aa4](https://github.com/JDeun/relational-tool-memory/commit/3d8299aa4488ac951152ada3448a487eb993ecfb) | [코드](../research/evaluations/rtm_repair_memodaydory_motmot.py) · [검사](../tests/test_repair_memodaydory_motmot.py) · [결과](../research/results/rtm-dory2-motmot-ad350ca8b/motmot.json) |
+| PIHA | [b98210287](https://github.com/JDeun/relational-tool-memory/commit/b98210287c02d659278abe9a2b0fd417a1407f2c) | [8ad973c4b](https://github.com/JDeun/relational-tool-memory/commit/8ad973c4b1a46b9882a73ac11d27ab988b3ee7f0) | [e91d3e419](https://github.com/JDeun/relational-tool-memory/commit/e91d3e419c46e61febfe492b9bb5fb6db0f4d829) | [코드](../research/evaluations/rtm_repair_memodaydory_piha.py) · [검사](../tests/test_repair_memodaydory_piha.py) · [결과](../research/results/rtm-dory2-piha-b98210287/piha.json) |
+| SUNBIRD | [b98210287](https://github.com/JDeun/relational-tool-memory/commit/b98210287c02d659278abe9a2b0fd417a1407f2c) | [8ad973c4b](https://github.com/JDeun/relational-tool-memory/commit/8ad973c4b1a46b9882a73ac11d27ab988b3ee7f0) | [b7e039e5c](https://github.com/JDeun/relational-tool-memory/commit/b7e039e5c4bf1c4525f158083a10bcbc2544b8e0) | [코드](../research/evaluations/rtm_repair_memodaydory_sunbird.py) · [검사](../tests/test_repair_memodaydory_sunbird.py) · [결과](../research/results/rtm-dory2-sunbird-b98210287/sunbird.json) |
+| BROADBILL | [b8c247216](https://github.com/JDeun/relational-tool-memory/commit/b8c247216937f20291b6cf268c444966e0a7d557) | [d0863941a](https://github.com/JDeun/relational-tool-memory/commit/d0863941a81f223f7ef0e16abcd0003d1ee07104) | [903b8bb73](https://github.com/JDeun/relational-tool-memory/commit/903b8bb73deb9fb217bc2293adadfafc9f1acd60) | [코드](../research/evaluations/rtm_repair_memodaydory_broadbill.py) · [검사](../tests/test_repair_memodaydory_broadbill.py) · [결과](../research/results/rtm-dory2-broadbill-b8c247216/broadbill.json) |
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_firecrest.py" > "$work/firecrest.json"
+cmp "$work/firecrest.json" research/results/rtm-dory2-firecrest-04d284222/firecrest.json
+python3 -S "${dy}_redwing.py" > "$work/redwing.json"
+cmp "$work/redwing.json" research/results/rtm-dory2-redwing-04d284222/redwing.json
+python3 "${dy}_penduline.py" > "$work/penduline.json"
+cmp "$work/penduline.json" research/results/rtm-dory2-penduline-04d284222/penduline.json
+python3 -S "${dy}_sandgrouse.py" > "$work/sandgrouse.json"
+cmp "$work/sandgrouse.json" research/results/rtm-dory2-sandgrouse-761cec848/sandgrouse.json
+python3 -S "${dy}_fernbird.py" > "$work/fernbird.json"
+cmp "$work/fernbird.json" research/results/rtm-dory2-fernbird-761cec848/fernbird.json
+python3 "${dy}_twite.py" > "$work/twite.json"
+cmp "$work/twite.json" research/results/rtm-dory2-twite-761cec848/twite.json
+python3 -S "${dy}_bellbird.py" > "$work/bellbird.json"
+cmp "$work/bellbird.json" research/results/rtm-dory2-bellbird-ad350ca8b/bellbird.json
+python3 -S "${dy}_chiffchaff.py" > "$work/chiffchaff.json"
+cmp "$work/chiffchaff.json" research/results/rtm-dory2-chiffchaff-ad350ca8b/chiffchaff.json
+python3 "${dy}_motmot.py" > "$work/motmot.json"
+cmp "$work/motmot.json" research/results/rtm-dory2-motmot-ad350ca8b/motmot.json
+python3 -S "${dy}_piha.py" > "$work/piha.json"
+cmp "$work/piha.json" research/results/rtm-dory2-piha-b98210287/piha.json
+python3 -S "${dy}_sunbird.py" > "$work/sunbird.json"
+cmp "$work/sunbird.json" research/results/rtm-dory2-sunbird-b98210287/sunbird.json
+python3 -S "${dy}_broadbill.py" > "$work/broadbill.json"
+cmp "$work/broadbill.json" research/results/rtm-dory2-broadbill-b8c247216/broadbill.json
+```
+
+#### 다음 회차에서 검증할 구조
+
+과거 신뢰도의 **방향과 크기**를 나눠 학습한다. 새 도구의 개입 기록으로 크기 유지·무관·순위 반전 세 가설이 실제로 구별되는지 먼저 확인한다. 방향이 무작위일 때 개별 도구에서 확인된 새 사건 한 건만으로는 크기 전환을 알 수 없다. 같은 도구의 다른 사건을 짝지어 볼 때 필요한 관측 수와 비용, 같은 실패가 중복 보고된 경우의 과신을 따로 검산한다. 세 번째 이후 관측에서 제곱 평균 하나로 충분한지, 독립 훈련 도구에서 학습한 판단을 다른 전이 환경에 적용하면 언제 재확인이 나은지도 시험한다. 개별 사건 ID와 예외를 유지하고, 철회·재적용 때 사건을 다시 집계한 기준과 비교한다.
+
+구조 후보는 마지막 상태에 변환을 더하는 방식에서 벗어나, 검사한 이력을 바탕으로 **첫 비용이 큰 투영 전에 실행할 그룹과 갱신 횟수**를 학습하고 불확실할 때만 남은 연산으로 복귀한다. 같은 관측과 이력으로 결정한 조건에서 비교하고, 복귀 여부를 교차 고정한다. 같은 선택과 학습 계수·입력 재사용·조기 종료를 쓰는 강한 직접식도 반드시 포함한다. 조밀한 키에서 단순 축 생략의 손실, 역순 재판독 비용, 갱신·복원·상주 메모리와 재계산 비용을 포함한다. 단지 같은 식을 다시 쓴 구조는 별도 우위가 될 수 없다. 공개 검산에서 모든 비교와 다른 결정을 내릴 가능성과 실제로 줄일 선행 연산이 있는지 확인한 후에만 새 기기 실험을 등록한다.
+
+실제 기기에서는 새 배선과 독립 이력에서 개별 경험·관계 발견·경쟁 원인 개입·정정과 예측 복원, 상황·도구 제외, 최소쌍·문법·표현·언어·모드를 유지한다. 실험 전에 판정 규칙을 고정하고 검산 불일치와 복원 실패는 탈락시킨다. 적중과 쌍 적중 기준을 통과한 뒤에만 일반 능력·42번·전체 베이스·독립 재현 및 3회 시간과 두 피크를 비교한다.
