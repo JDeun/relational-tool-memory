@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [속도 추정과 순환 기억](#속도를-모르는-변화와-내부-기억의-정정) | 과거 확인으로 변화 속도를 배우고, 초기 층의 쓰기가 일반 계산에 미치는 효과와 정정 후 남는 상태를 검산한다. |
 | [순차 판독과 환경 변화](#앞선-설정이-다음-보고의-신뢰도를-바꾸는가) | 8,192개 합성 장치에서 과거 규칙 고정 5,918개, 확인으로 신뢰를 갱신한 탐색과 그 직접식 6,319개였다. 전환이 없거나 빠른 새 환경에서는 고정 또는 중립 대조가 앞섰다. |
 | [방해 토큰과 학습한 기억](#방해-토큰-뒤에-남은-관계와-원래-계산의-보존) | 0번에 학습한 갱신을 유지하고 변화 속도를 추정했다. 1/8 고정 대비 7,690 → 8,064개를 맞혔다. 같은 증거의 직접식과 동점이고 같은 환경의 과거 보고를 묶음당 192건 더 읽었다. |
 | [장치 변화와 지연된 기억](#장치가-달라졌을-때-무엇을-확인하고-어디에-기억할까) | 새 기준 장치에서 점검을 고르면 기대 적중률이 75.00%에서 86.48%로 올랐다. 같은 점검을 쓴 직접식과 동점이었다. 방해열 12토큰 뒤에는 선형 판독이 512쌍 중 양쪽을 모두 맞힌 쌍이 없었다. |
@@ -30227,7 +30228,7 @@ EARWIG에서 정정한 뒤 세 번째 사건부터 768이력 모두 2번 부호�
 
 ### 두 방향 분해와 정밀도 결과
 
-|b|<1일 때 첫 키를 (1,−sgn(b)) 방향으로 두고 갱신 강도를 2|b|/(1+|b|)로 둔다. 그러면 첫 변환은 [[1,b],[b,1]]/(1+|b|)다. b=0이면 키를 0으로 둔다. 다음으로 두 번째 축에 강도 2h를 쓰면 원하는 T/(1+|b|)가 된다. 감쇠율도 모든 가설에 동일하게 둔다. 두 축의 식별은 사전 등록했고 아래 수치에서 산술을 확인했다.
+b의 절댓값이 1 미만일 때 첫 키를 (1,−sgn(b)) 방향으로 두고 갱신 강도를 2|b|/(1+|b|)로 둔다. 그러면 첫 변환은 [[1,b],[b,1]]/(1+|b|)다. b=0이면 키를 0으로 둔다. 다음으로 두 번째 축에 강도 2h를 쓰면 원하는 T/(1+|b|)가 된다. 감쇠율도 모든 가설에 동일하게 둔다. 두 축의 식별은 사전 등록했고 아래 수치에서 산술을 확인했다.
 
 BEETLE에서 경계 포함 527개 조합이 정확했고 480개는 순서를 뒤집으면 틀렸다. 같은 480개는 T가 비대칭이므로 대칭인 한 번의 갱신만으로 구현할 수 없다. h=1/2인 31개는 행렬식이 0이어서 유한 로짓 게이트로는 경계값에 닿지 않는다. h>1/2인 496개는 행렬식이 음수다. 단위 키와 0~1 게이트로 양의 배율을 곱하는 같은 2차원 불변공간 안에서는 두 갱신의 행렬식이 음수가 될 수 없다. 다른 차원에 쓰거나 추가 연산을 쓰는 구조까지 배제하는 명제가 아니다.
 
@@ -30310,3 +30311,91 @@ KATYDID에서는 과거 강제 실행의 두 보고를 a,b, 확인한 결과를 
 **GNAT**. 서로 다른 속도 네 개의 정보를 한두 값으로 더 줄일 수 있는지 묻는다. 균등 초기 집단, 변화율 1/100·1/25·1/7·2/5, 매번 b=2/5라는 입력에서 정규화 전 관측 가능도 수열의 행켈 행렬을 유리수로 만든다. 8차와 9차 모두 계수가 8이면 해당 수열을 모든 길이에서 정확히 출력하는 시불변 선형 누적기에는 상태가 적어도 8개 필요하다. 같은 속도를 반복하면 하한이 내려가는지도 본다. 정규화된 판정, 가변 시간, 비선형 알고리즘 또는 모든 RTM에 대한 하한으로 확대하지 않는다.
 
 **MOTH**. 정규화된 양·음 결합 확률 8개 중 하나를 나머지 합으로 복원해 직접식에서 저장량을 줄인다. 신규 96개 × 512단계, 시드 1901101, 네 속도는 GNAT과 같고 상관 3/5다. 관측으로 갱신해 공통 정규화한 뒤 FP32·FP16·BF16에 저장한다. 마지막 좌표를 생략하는 경우, 가장 큰 좌표를 골라 생략하고 인덱스 1바이트를 저장하는 경우, 모두 보관하는 경우를 비교한다. 음수나 소실을 숨기지 않는다. 각 경로의 최초 유효성 위반, 음수 좌표, 집단 예측 부호 및 전체 분포의 총변동 거리를 기록한다. FP64 전체 보관 대비 유효성 위반 없이 부호·보류가 완전히 같고 최대 총변동 거리가 10⁻³ 이하일 때만 통과한다. 절댓값 10⁻⁸ 이하는 보류다.
+
+### 속도를 몇 개의 값에 보존할 수 있는가
+
+GNAT에서 같은 증거를 반복했을 때의 정규화 전 가능도 수열을 aₜ라 하자. 모든 길이에서 aₜ = CAᵗu를 만족하는 d차원 시불변 선형 계산이 있다면 행켈 행렬의 (i,j) 원소 aᵢ₊ⱼ는 행 CAⁱ와 열 Aʲu의 곱이다. 따라서 계수는 d를 넘지 않는다. 유리수로 검산한 8차와 9차 행렬 모두 다른 속도가 네 개이면 계수가 8, 두 개이면 4, 하나이면 2였다. 중립 대조는 1이다. 이 하한은 해당 수열의 정확한 선형 계산에 한정된다. 정규화·비선형 계산이나 최종 판단만 요구하는 구조는 별도 문제다.
+
+MOTH에서는 정규화한 여덟 확률을 다루므로 합이 1이라는 제약을 쓸 수 있다. 96개 이력 × 512시점에서 마지막 좌표를 고정해 생략하면 FP32에서도 46개 이력에 음수가 생겼다. 첫 위반은 108번째 단계였다. 남은 유효 구간의 부호 일치만 보면 이 실패를 놓친다.
+
+| 보관 방법 | 값과 인덱스 바이트 | 유효하지 않은 이력 | 유효 구간의 부호·보류 차이 | 최대 총변동 거리 |
+|---|---:|---:|---:|---:|
+| FP32 전체 | 32 | 0 | 0 | 5.48×10⁻⁷ 미만 |
+| FP32 최대 좌표 생략 | 29 | 0 | 0 | 4.18×10⁻⁷ 미만 |
+| FP16 전체 | 16 | 0 | 4 | 0.00283 미만 |
+| FP16 최대 좌표 생략 | 15 | 0 | 10 | 0.00387 미만 |
+| BF16 전체 | 16 | 0 | 33 | 0.0307 미만 |
+| BF16 최대 좌표 생략 | 15 | 0 | 81 | 0.0294 미만 |
+
+FP32 최대 좌표 생략은 표본에서 기준을 통과했다. 3바이트는 직접 계산에서도 줄일 수 있는 이론상 저장량이다. 인덱스를 고르는 계산, 정렬 패딩, 실행 중 임시 공간과 프로세스의 피크 RSS는 이 비교에 포함되지 않는다.
+
+### 이번 판정
+
+과거 확인으로 숨은 변화율을 추정할 수 있었지만 분포가 달라지면 단순한 가설이 더 많은 정답을 냈다. 원래 순환 상태에 쓴 정보가 다음 일반 계산까지 바꾸는 것과 그 변화가 정확도를 높이는 것은 따로 확인해야 한다. 소형 무작위 5층 망의 열을 실제로 바꾸는 시험과, 키·질의 등을 새로 구성해 공개 순환 함수를 호출하는 시험도 구분한다. 후자에서 직접식과 답이 같았으며 두 실험 모두 Dory 4B 전체의 검증을 대신하지 않는다. 정확도 우위가 없어 시간과 전체·추가 피크 RSS의 채택 시험으로 진행하지 않았다.
+
+### 재현과 다음 실험 · 선택한 확인으로 변화율 가설을 검증하기
+
+맥에서 Python 3.13.13과 PyTorch 2.15.0을 사용했다. 각 가설 등록과 구현 고정, 결과를 구분했다. 커밋에서 추출한 공개 파일로 같은 환경에서 결과 바이트를 비교한다. 동일 환경 재현과 새로운 독립 시험을 구분한다.
+
+| 실험 | 등록 | 구현 | 결과 커밋 | 자료 |
+|---|---|---|---|---|
+| CICADA | [97bfbaa03](https://github.com/JDeun/relational-tool-memory/commit/97bfbaa03e4de6c04f96e41383a6bbe81028c48d) | [23b7b9b16](https://github.com/JDeun/relational-tool-memory/commit/23b7b9b160611cc0c69fe566a9d556f53315c77d) | [688aa132a](https://github.com/JDeun/relational-tool-memory/commit/688aa132acba0bf1daaa2e6819559fef355010cf) | [코드](../research/evaluations/rtm_repair_memodaydory_cicada.py) · [검사](../tests/test_repair_memodaydory_cicada.py) · [결과](../research/results/rtm-dory2-cicada-97bfbaa03/cicada.json) |
+| LACEWING | [97bfbaa03](https://github.com/JDeun/relational-tool-memory/commit/97bfbaa03e4de6c04f96e41383a6bbe81028c48d) | [23b7b9b16](https://github.com/JDeun/relational-tool-memory/commit/23b7b9b160611cc0c69fe566a9d556f53315c77d) | [5b3dbaeb0](https://github.com/JDeun/relational-tool-memory/commit/5b3dbaeb07b1490ba80b312498a15b9cd02d36f3) | [코드](../research/evaluations/rtm_repair_memodaydory_lacewing.py) · [검사](../tests/test_repair_memodaydory_lacewing.py) · [결과](../research/results/rtm-dory2-lacewing-97bfbaa03/lacewing.json) |
+| FIREFLY | [97bfbaa03](https://github.com/JDeun/relational-tool-memory/commit/97bfbaa03e4de6c04f96e41383a6bbe81028c48d) | [23b7b9b16](https://github.com/JDeun/relational-tool-memory/commit/23b7b9b160611cc0c69fe566a9d556f53315c77d) | [aec287aa8](https://github.com/JDeun/relational-tool-memory/commit/aec287aa82d1cdf40c96814cea9e902a09ca2efd) | [코드](../research/evaluations/rtm_repair_memodaydory_firefly.py) · [검사](../tests/test_repair_memodaydory_firefly.py) · [결과](../research/results/rtm-dory2-firefly-97bfbaa03/firefly.json) |
+| MANTIS | [19360aec3](https://github.com/JDeun/relational-tool-memory/commit/19360aec39c969213ddcdb9cfea93df8d70e1d8e) | [23b7b9b16](https://github.com/JDeun/relational-tool-memory/commit/23b7b9b160611cc0c69fe566a9d556f53315c77d) | [a1ef346e2](https://github.com/JDeun/relational-tool-memory/commit/a1ef346e2b9b8b3e35d70853154f0db4d650013b) | [코드](../research/evaluations/rtm_repair_memodaydory_mantis.py) · [검사](../tests/test_repair_memodaydory_mantis.py) · [결과](../research/results/rtm-dory2-mantis-19360aec3/mantis.json) |
+| CRICKET | [607ea952d](https://github.com/JDeun/relational-tool-memory/commit/607ea952d30295645f25a778968a7d3d75938a03) | [503a87904](https://github.com/JDeun/relational-tool-memory/commit/503a87904204660ef1249c86be170f2ac7c1eaab) | [d33ba1c99](https://github.com/JDeun/relational-tool-memory/commit/d33ba1c9921da66c1c5d0b451559838772f80f9b) | [코드](../research/evaluations/rtm_repair_memodaydory_cricket.py) · [검사](../tests/test_repair_memodaydory_cricket.py) · [결과](../research/results/rtm-dory2-cricket-607ea952d/cricket.json) |
+| EARWIG | [607ea952d](https://github.com/JDeun/relational-tool-memory/commit/607ea952d30295645f25a778968a7d3d75938a03) | [503a87904](https://github.com/JDeun/relational-tool-memory/commit/503a87904204660ef1249c86be170f2ac7c1eaab) | [d9cfbea2f](https://github.com/JDeun/relational-tool-memory/commit/d9cfbea2f13eb528c463a8478407efa24027ab48) | [코드](../research/evaluations/rtm_repair_memodaydory_earwig.py) · [검사](../tests/test_repair_memodaydory_earwig.py) · [결과](../research/results/rtm-dory2-earwig-607ea952d/earwig.json) |
+| BEETLE | [df4a2e163](https://github.com/JDeun/relational-tool-memory/commit/df4a2e163209a006f976d2e06327f615262861e9) | [0a673c7fd](https://github.com/JDeun/relational-tool-memory/commit/0a673c7fd11a8edd3c65c8878f12a983b9d50a66) | [9ee9051db](https://github.com/JDeun/relational-tool-memory/commit/9ee9051db6c629e18f06501195f6b74637d125c3) | [코드](../research/evaluations/rtm_repair_memodaydory_beetle.py) · [검사](../tests/test_repair_memodaydory_beetle.py) · [결과](../research/results/rtm-dory2-beetle-df4a2e163/beetle.json) |
+| DRAGONFLY | [df4a2e163](https://github.com/JDeun/relational-tool-memory/commit/df4a2e163209a006f976d2e06327f615262861e9) | [0a673c7fd](https://github.com/JDeun/relational-tool-memory/commit/0a673c7fd11a8edd3c65c8878f12a983b9d50a66) | [2ceeec85d](https://github.com/JDeun/relational-tool-memory/commit/2ceeec85d62c09fac3848e14d1e66f4c0e19cfe9) | [코드](../research/evaluations/rtm_repair_memodaydory_dragonfly.py) · [검사](../tests/test_repair_memodaydory_dragonfly.py) · [결과](../research/results/rtm-dory2-dragonfly-df4a2e163/dragonfly.json) |
+| MAYFLY | [df4a2e163](https://github.com/JDeun/relational-tool-memory/commit/df4a2e163209a006f976d2e06327f615262861e9) | [0a673c7fd](https://github.com/JDeun/relational-tool-memory/commit/0a673c7fd11a8edd3c65c8878f12a983b9d50a66) | [8ff00b500](https://github.com/JDeun/relational-tool-memory/commit/8ff00b500022b66daaf62b2df1f5e71f1b769cbc) | [코드](../research/evaluations/rtm_repair_memodaydory_mayfly.py) · [검사](../tests/test_repair_memodaydory_mayfly.py) · [결과](../research/results/rtm-dory2-mayfly-df4a2e163/mayfly.json) |
+| THRIP | [f53595826](https://github.com/JDeun/relational-tool-memory/commit/f535958268c20075a4bae2685c8b40e7d60fa10c) | [0a27e2d50](https://github.com/JDeun/relational-tool-memory/commit/0a27e2d500d556bd5c219dfa1a6fa35908b212cf) | [dd9a4ed02](https://github.com/JDeun/relational-tool-memory/commit/dd9a4ed028f4a3ab0df6762bc9850b2c61238c56) | [코드](../research/evaluations/rtm_repair_memodaydory_thrip.py) · [검사](../tests/test_repair_memodaydory_thrip.py) · [결과](../research/results/rtm-dory2-thrip-f53595826/thrip.json) |
+| HORNET | [f53595826](https://github.com/JDeun/relational-tool-memory/commit/f535958268c20075a4bae2685c8b40e7d60fa10c) | [0a27e2d50](https://github.com/JDeun/relational-tool-memory/commit/0a27e2d500d556bd5c219dfa1a6fa35908b212cf) | [627f99bba](https://github.com/JDeun/relational-tool-memory/commit/627f99bba5b4a9b45a025eccd6e51bfcf3e00759) | [코드](../research/evaluations/rtm_repair_memodaydory_hornet.py) · [검사](../tests/test_repair_memodaydory_hornet.py) · [결과](../research/results/rtm-dory2-hornet-f53595826/hornet.json) |
+| WASP | [9659f7c39](https://github.com/JDeun/relational-tool-memory/commit/9659f7c39ded2d1436d63baee2f41f010231ca9d) | [28058f653](https://github.com/JDeun/relational-tool-memory/commit/28058f653825a1ea6055c673cf95c01913101bf2) | [52f7ef4ee](https://github.com/JDeun/relational-tool-memory/commit/52f7ef4eee374162ace9b597c5cc8bd87fbb9b77) | [코드](../research/evaluations/rtm_repair_memodaydory_wasp.py) · [검사](../tests/test_repair_memodaydory_wasp.py) · [결과](../research/results/rtm-dory2-wasp-9659f7c39/wasp.json) |
+| KATYDID | [9659f7c39](https://github.com/JDeun/relational-tool-memory/commit/9659f7c39ded2d1436d63baee2f41f010231ca9d) | [28058f653](https://github.com/JDeun/relational-tool-memory/commit/28058f653825a1ea6055c673cf95c01913101bf2) | [7f9161c3a](https://github.com/JDeun/relational-tool-memory/commit/7f9161c3a8d4ac24c8d8bae96736a763d5d8a448) | [코드](../research/evaluations/rtm_repair_memodaydory_katydid.py) · [검사](../tests/test_repair_memodaydory_katydid.py) · [결과](../research/results/rtm-dory2-katydid-9659f7c39/katydid.json) |
+| GNAT | [2556c905f](https://github.com/JDeun/relational-tool-memory/commit/2556c905f34290869ed3a8068c368939adb0090b) | [849f8fd84](https://github.com/JDeun/relational-tool-memory/commit/849f8fd84ad2ccb36090ebd98bdedda6d21eed96) | [03ee9368f](https://github.com/JDeun/relational-tool-memory/commit/03ee9368f659132a513a9260be868378704e8875) | [코드](../research/evaluations/rtm_repair_memodaydory_gnat.py) · [검사](../tests/test_repair_memodaydory_gnat.py) · [결과](../research/results/rtm-dory2-gnat-2556c905f/gnat.json) |
+| MOTH | [2556c905f](https://github.com/JDeun/relational-tool-memory/commit/2556c905f34290869ed3a8068c368939adb0090b) | [849f8fd84](https://github.com/JDeun/relational-tool-memory/commit/849f8fd84ad2ccb36090ebd98bdedda6d21eed96) | [154b8a1b4](https://github.com/JDeun/relational-tool-memory/commit/154b8a1b4ae179b1e9de57347ce4173d7ea78d85) | [코드](../research/evaluations/rtm_repair_memodaydory_moth.py) · [검사](../tests/test_repair_memodaydory_moth.py) · [결과](../research/results/rtm-dory2-moth-2556c905f/moth.json) |
+
+저장소 루트에서 다음과 같이 검산한다.
+
+```sh
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_cicada.py" > "$work/cicada.json"
+cmp "$work/cicada.json" research/results/rtm-dory2-cicada-97bfbaa03/cicada.json
+python3 -S "${dy}_lacewing.py" > "$work/lacewing.json"
+cmp "$work/lacewing.json" research/results/rtm-dory2-lacewing-97bfbaa03/lacewing.json
+python3 -S "${dy}_firefly.py" > "$work/firefly.json"
+cmp "$work/firefly.json" research/results/rtm-dory2-firefly-97bfbaa03/firefly.json
+python3 "${dy}_mantis.py" > "$work/mantis.json"
+cmp "$work/mantis.json" research/results/rtm-dory2-mantis-19360aec3/mantis.json
+python3 "${dy}_cricket.py" > "$work/cricket.json"
+cmp "$work/cricket.json" research/results/rtm-dory2-cricket-607ea952d/cricket.json
+python3 "${dy}_earwig.py" > "$work/earwig.json"
+cmp "$work/earwig.json" research/results/rtm-dory2-earwig-607ea952d/earwig.json
+python3 -S "${dy}_beetle.py" > "$work/beetle.json"
+cmp "$work/beetle.json" research/results/rtm-dory2-beetle-df4a2e163/beetle.json
+python3 "${dy}_dragonfly.py" > "$work/dragonfly.json"
+cmp "$work/dragonfly.json" research/results/rtm-dory2-dragonfly-df4a2e163/dragonfly.json
+python3 "${dy}_mayfly.py" > "$work/mayfly.json"
+cmp "$work/mayfly.json" research/results/rtm-dory2-mayfly-df4a2e163/mayfly.json
+python3 "${dy}_thrip.py" > "$work/thrip.json"
+cmp "$work/thrip.json" research/results/rtm-dory2-thrip-f53595826/thrip.json
+python3 "${dy}_hornet.py" > "$work/hornet.json"
+cmp "$work/hornet.json" research/results/rtm-dory2-hornet-f53595826/hornet.json
+python3 "${dy}_wasp.py" > "$work/wasp.json"
+cmp "$work/wasp.json" research/results/rtm-dory2-wasp-9659f7c39/wasp.json
+python3 "${dy}_katydid.py" > "$work/katydid.json"
+cmp "$work/katydid.json" research/results/rtm-dory2-katydid-9659f7c39/katydid.json
+python3 -S "${dy}_gnat.py" > "$work/gnat.json"
+cmp "$work/gnat.json" research/results/rtm-dory2-gnat-2556c905f/gnat.json
+python3 "${dy}_moth.py" > "$work/moth.json"
+cmp "$work/moth.json" research/results/rtm-dory2-moth-2556c905f/moth.json
+```
+
+12월 27일 08시 58분 KST 읽기 확인에서 GB10의 CPU와 GPU 잠금은 비어 있었고 TANDEM 디렉터리는 없었다. 초기 단계는 최초 요청과 허용된 재시도가 자동 승인 검토 시간 초과로 실행 전에 끝났고 이번에도 재시도하지 않았다. 장치 자료는 장치에 두고 SHA256만 공개한다. 해시만으로 원본을 복원할 수 없어서 장치 외부 보존과 완전한 재현은 미충족이다.
+
+다음에는 장치군과 전환율을 숨기고, 전체 과거를 강제로 확인하는 대신 실제로 선택해 비용을 지불한 확인만으로 학습한다. 한 속도와 두 속도 가설을 함께 유지하고, 이미 얻은 응답의 조건부 가능도에 따라 둘의 신뢰도를 바꾼다. 관측이 부족하면 보류한다. 속도 수나 분포가 틀렸을 때의 손실을 새 이력에서 검산한다. 고정·중립·최근 확인·같은 유료 행동의 직접식과 비교하고 행동 정책 자체의 순이득도 분리한다. 순환 연산은 인위적으로 구성한 키와 질의를 통상적인 입력 및 판독과 결합해 일반 신호가 보존되는지, 같은 연산을 허용한 직접식과 차이가 있는지 확인한다.
