@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [개입 실패와 독립 검증](#개입이-실패해도-관계를-다시-믿을-수-있을까) | 기존 장치와 독립 검사를 골라 쓰는 정책은 새 배선 20개 모두에서 가격 차감 성과가 높았다. 소형 Dory의 검사 후 혼합기 실행은 12,672행에서 895행으로 줄었다. 정확도 기준은 미달했다. |
 | [명령 해석의 변화와 원인 구분](#언제-원문-판단을-유지하고-언제-다시-계산할까) | 수동 관측 128회와 출처 고정 128회로 네 조건을 각각 20개 배선 모두에서 식별했다. 내부 82.15%, 잔차 82.40%, 직접 82.41%였다. |
 | [첫 판독과 검사 비용](#첫-판독이-다음-계산을-바꿀-때) | 새 배선 24개에서 공통 사전분포와 대칭을 쓴 정책이 재검사를 55.9%·71.3% 줄였다. 같은 추정기를 적용한 원문 직접식은 내부 쓰기보다 171·113개 더 맞혔다. 비선형 상태의 정확 전개 비용도 비교했다. |
 | [사건 중복과 첫 투영 선택](#무엇을-다시-검사하고-첫-투영에서-무엇을-생략할까) | 초기 4개 배선에서 직접 합산보다 6개 앞선 결과가 새 24개 배선에서는 77개 뒤졌다. 사건 중복·표시 오류와 검사 시점, 첫 투영 생략·잔차 쓰기·정정의 효과를 분리했다. |
@@ -38960,3 +38961,279 @@ WOODSTAR의 잔여합 상한을 더 작게 하고 0번 혼합기를 계산하기
 1. 1번 MLP의 위 투영에서 정규화 가중치까지 반영한 행을 a, 판독 방향으로 접은 아래 투영 계수를 b라 둔다. 아직 읽지 않은 항을 b의 양·음으로 나눈다. 각 부분합의 절댓값은 정규화한 상태 z에 대해 zᵀ(Σ abs(b) aaᵀ)z 이하다. 따라서 각 잔여합에서 8배 최대 고윳값과 기존 항별 합의 최솟값을 쓴다. 큰 항부터 확인하는 순서는 같다. 항별 방식과 계산한 항 수를 비교한다.
 2. 공통축 u의 수직 투영을 P라 한다. 두 번째 원문 벡터 x에 대해 검사 후 1번 입력은 P x + u(2d+r) + P W z₀다. d는 검사 후 직접 점수, r은 선택 평균이다. 0번 끝의 두 그룹은 각각 폭 4로 정규화하므로 z₀의 각 그룹 노름 상한은 2다. W에 정규화 계수를 포함한다. 릿지 판독을 접어 두 그룹별 오차 반경을 합하고 1번의 양·음 상한도 더한다. 구간 양끝이 같은 부호면 검사한 행에서도 실제 0번·1번을 모두 생략한다. 나머지에 대해서만 두 토큰을 0번에 넣고 1번을 선택 계산한다.
 3. 전 경로와 답 불일치 0건, 전개 점수 검산 오차 1e−9 미만, 각 경로의 상한 준수, 생략한 혼합기 행이 적어도 하나 있고 MLP 위 투영 항이 항별 방식보다 적어야 한다. 수치 경계에서는 원래 계산 순서로 재확인한다. 적중·고침·잃음과 실제 남긴 혼합기 및 MLP 항 수를 따로 기록한다. 직접식에도 같은 생략이 가능하다. 훈련·계수 준비·구간 계산·자료 이동·지연·최고 RSS를 이 절감량에 포함하지 않는다.
+
+### 잘못된 개입과 잘못된 보고를 따로 검증하기
+
+SNOWFINCH에서 관측 빈도를 정확히 안다고 놓고 그 빈도가 같은 가설들을 묶었다. 각 묶음에서 실행 확률 q를 합쳐 가장 그럴듯한 C,E의 사전 질량만 남기고 모든 묶음에 대해 더했다. 이 값은 해당 모형과 사전에서 무한히 많은 사건을 본 뒤에도 넘을 수 없는 평균 식별률이다.
+
+| 실패했을 때 일어나는 일 | 요청에서 명령 외에 더 본 정보 | 구별되는 분포 수 / 20 | 모호한 사전 질량 | 두 법칙 식별률 상한 |
+|---|---|---:|---:|---:|
+| 원래 출처 유지 | 없음·이력·실행 여부·잡음 있는 보고 중 어느 하나 | 18 | 20% | 95% |
+| 반대 출처로 실행 | 없음 또는 이력 | 10 | 100% | 75% |
+| 반대 출처로 실행 | 실행 여부 또는 잡음 있는 보고 | 20 | 0% | 100% |
+
+원래 출처를 유지하는 실패에서는 명령 표시 B의 평균이 qE/2이다. q가 0이면 평소 출처밖에 보지 못한다. 실행 실패를 정확히 알아도 실행된 사례가 없어서 남은 두 설명을 가를 수 없다. 반대로 실행한다면 평균은 (2q−1)E/2다. C,E를 함께 뒤집고 q를 1−q로 바꾸면 같은 관측을 만든다. 이 경우에는 실행 방향 T를 1/4 확률로 잘못 읽는 보고라도 같은 사건의 B와 곱하면 평균이 E/4다. 실행 방향이 반반일 때도 곱에는 정보가 남는다.
+
+OROPENDOLA에서는 보고 장치 자체의 방향 R도 뒤집힐 수 있다. 이제 그 곱의 평균은 ER/4다. C,E,R을 함께 뒤집고 q를 1−q로 바꾸면 또 같은 분포를 얻는다. 평소 CE를 정확히 알아도 기준이 없는 요청만으로는 두 법칙의 평균 식별률이 최대 27/32다. 실행 방향을 알고 있는 표준 사건으로 보고 장치를 점검하면 바뀐다.
+
+| 기회 | 표준 사건 없음 | 절반을 표준 사건에 배정 | 최적 표준 사건 수 | 최적 식별률 |
+|---:|---:|---:|---:|---:|
+| 4 | 78.61% | 78.22% | 0 | 78.61% |
+| 8 | 80.05% | 80.73% | 2 | 81.11% |
+| 16 | 81.67% | 84.57% | 6 | 85.14% |
+
+16회에서 표준 사건 6개를 쓴 정책은 표준 사건 없이 무한히 요청할 때의 상한 84.375%를 넘었다. 4회에서는 표준 사건을 넣지 않는 편이 가장 좋았다. 이 표는 q를 세 값으로 제한하고 CE를 알고 시작한 별도 계산이다. 위 표와 식별률의 절댓값을 직접 비교하지 않는다.
+
+### 관측 결과에 따라 다음 검사를 고를 때
+
+PUFFLEG은 C와 E를 함께 맞히는 확률을 최대로 하는 행동을 남은 예산별로 계산했다. 신호별로 양수와 음수가 한 번씩 나오면 그 두 사건의 우도 곱은 모든 가설에 똑같다. 따라서 신호별 양수 횟수에서 음수 횟수를 뺀 세 값과 남은 예산으로 상태를 나타냈다. 고정 배정은 별도로 모든 이항 도수의 확률을 합산했다.
+
+| 수동·요청·교정 단가 | 예산 | 최적 고정 횟수 | 고정 식별률 | 교정 없는 순차 | 전체 순차 | 전체 순차의 기대 비용 |
+|---|---:|---|---:|---:|---:|---:|
+| 1·1·1 | 4 | 3·1·0 | 59.01% | 59.01% | 59.75% | 2.80 |
+| 1·1·1 | 8 | 7·1·0 | 63.23% | 63.65% | 65.80% | 6.71 |
+| 1·1·1 | 12 | 7·3·2 | 67.21% | 67.29% | 71.20% | 10.33 |
+| 1·2·3 | 4 | 4·0·0 | 58.00% | 58.00% | 58.00% | 1.83 |
+| 1·2·3 | 8 | 6·1·0 | 62.28% | 62.40% | 62.40% | 5.43 |
+| 1·2·3 | 12 | 10·1·0 | 65.58% | 65.99% | 66.02% | 8.95 |
+
+같은 단가라면 항상 요청부터 했다. 요청과 교정이 비싸지면 수동 관측부터 했다. 예산 12에서 기대 교정 횟수는 2.75에서 0.072로 줄었다. 식별률이 같으면 중단하는 규칙이다. 이 비용에는 순차 결정을 계산하는 시간이 포함되지 않는다.
+
+WATERTHRUSH에서 가격 1/32일 때 법칙 식별 기준은 7/16에서 검사를 사서 식별률을 59.77%에서 61.52%로 높였다. 최종 답의 적중률은 어떤 정책이든 73.4375%였다. 그 결과 식별 기준의 가격 차감 성과는 0.720703이고 무검사는 0.734375였다. 연속 명령을 쓴 WOODCREEPER에서는 같은 결론이 유지되는지 따로 검증했다.
+
+### 언제까지 기억을 유지해야 하는가
+
+SHEATHBILL에서는 여덟 번의 관측 사이에 두 법칙이 각각 확률 h로 바뀐다. 모든 관측열을 합산했다. 두 법칙을 함께 맞히는 순차 갱신은 실제 h를 알고, 불변 가정은 h가 0이라고 믿고, 최근 두 건만 쓰는 방법은 일곱 번째 관측 직전의 무조건부 사전에서 다시 시작한다. 아래 표의 전환 조건은 채점할 때만 사용했다.
+
+| h | 6번째와 7번째 사이 | 순차 갱신 | 불변 가정 | 최근 두 건 |
+|---:|---|---:|---:|---:|
+| 0 | 전체 | 69.33% | 69.33% | 59.77% |
+| 1/16 | 전체 | 49.46% | 46.05% | 44.97% |
+| 1/16 | 변화 없음 | 51.88% | 48.89% | 45.40% |
+| 1/16 | 둘 중 하나만 변경 | 32.27% | 25.81% | 42.03% |
+| 1/16 | 둘 다 변경 | 22.50% | 14.60% | 34.89% |
+| 1/4 | 전체 | 39.84% | 30.89% | 39.84% |
+
+전환 직후만 보면 최근 두 건이 유리한 조건이 있다. 하지만 h=1/16에서 두 부호 모두 바뀌는 사건은 1/256이며, 실제로 어느 순간에 바뀌었는지는 알려주지 않는다. 모든 경우에 오래된 사건을 지우는 방법은 평균에서 손해다. h=1/4에서는 두 방법의 동시 식별률이 정확히 51/128로 같아도, C의 양수 확률에 대한 평균 제곱 오차는 순차 0.249498, 최근 두 건 0.249752, 불변 0.317399로 차이가 났다.
+
+SANDPLOVER는 CK를 알고 K의 현재 부호를 검사하는 별도 모형이다. 검사 결과를 이후에도 쓸 수 있고 K가 바뀔 확률 h를 정확히 안다. 아래는 앞으로 12개를 맞힐 때의 총 기대 정답 수에서 검사 가격을 뺀 값이다.
+
+| h | 가격 | 항상 | 첫 번만 | 당장 이득만 | 남은 기간 고려 | 그때 기대 검사 수 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1/16 | 10.863 | 10.438 | 10.438 | 11.358 | 3.82 |
+| 0 | 1/4 | 8.613 | 10.250 | 10.250 | 10.852 | 2.56 |
+| 1/16 | 1/16 | 10.075 | 8.333 | 10.097 | 10.189 | 7.21 |
+| 1/16 | 1/4 | 7.825 | 8.146 | 8.588 | 9.197 | 3.89 |
+| 1/4 | 1/16 | 9.750 | 6.687 | 9.750 | 9.750 | 12.00 |
+| 1/4 | 1/4 | 7.500 | 6.500 | 7.875 | 7.875 | 6.00 |
+
+장치가 고정된 경우에도 한 번 얻은 결과가 틀릴 수 있으므로 초기에 여러 번 확인할 가치가 있었다. 반대로 자주 바뀌고 가격이 높으면 한 번씩 건너뛰는 정책이 최적이었다. 실제 전환율을 모를 때 이 일정을 고정해서 쓸 근거는 없다.
+
+### 한 질문에서 실질적으로 도움이 되는 검사
+
+WOODCREEPER와 독립 반복 NEEDLETAIL에서는 48건의 평소 기록과 16건의 출처 변경 요청으로 C,E,K 여덟 가설의 사후확률을 구했다. 질문의 이력과 두 연속 벡터를 본 다음 K를 교정하는 검사 하나에 1/32의 가격을 낼지 결정한다. 각 방법은 자신이 구입한 응답만 읽었다. 장치가 처음부터 고장 나지 않았다고 믿는 대조와, 고장 가능성을 남겨 두고 검사하지 않는 대조를 분리했다.
+
+검사 전의 입력을 X, 잠재 응답을 U, 정답 부호를 Y라고 하자. 각 응답 u에 대해 v(u) = E[Y·1{U=u} | X]라고 두었다. 직접식은 (Σ abs(v(u)) − abs(Σ v(u)))/2가 가격을 넘을 때만 검사를 산다. 응답에 따라 원인에 대한 믿음은 바뀌어도 정답 판단이 달라질 가능성이 없으면 이 값은 0이다. 이 계산에는 실제 응답이나 정답이 필요 없다.
+
+WOODCREEPER의 8개 배선에서 조건마다 4,096답을 시험했다. 직접식은 가중 검사율 18.89%, 적중률 80.70%였고, 차감 성과 3,281.44로 무검사 3,218.28, 항상 검사 3,187.84, 원인 식별 기준 3,238.73을 모두 넘었다. 같은 검사를 거쳐 내부에 쓰면 가중 정답은 1.64개 줄었다.
+
+아래는 NEEDLETAIL의 독립 20개 배선이다. 각 부호 조합마다 5,120도구, 10,240답을 채점했다. 각 부호의 음수 확률이 1/4인 사전으로 가중했기 때문에 정답 수나 쌍 수에 소수가 생긴다. 검사 가격만 빼며 계산 시간은 포함하지 않았다.
+
+| 선택과 판독 | 검사율 | 적중률 | 쌍 적중 수 | 차감 성과 | K 음수 적중률 |
+|---|---:|---:|---:|---:|---:|
+| 요청은 항상 정상이라고 믿음 | 0% | 75.78% | 2,950.44 | 7,759.67 | 54.43% |
+| 고장 가능성을 둔 무검사 | 0% | 78.35% | 3,164.72 | 8,022.61 | 70.30% |
+| 항상 검사 | 100% | 80.61% | 3,414.47 | 7,934.86 | 78.54% |
+| 원인 식별을 기준으로 검사 | 56.40% | 80.72% | 3,419.34 | 8,084.94 | 78.36% |
+| 답을 기준으로 검사 후 직접 계산 | 19.11% | 80.64% | 3,401.89 | 8,196.12 | 78.05% |
+| 같은 검사 후 내부 쓰기 | 19.11% | 80.65% | 3,400.92 | 8,197.14 | 78.03% |
+| 내부에서 학습한 선택 후 직접 계산 | 47.05% | 80.55% | 3,405.86 | 8,098.21 | 78.14% |
+| 같은 학습 선택 후 내부 쓰기 | 47.05% | 80.53% | 3,402.81 | 8,096.12 | 78.12% |
+
+직접식이 **차감 성과**에서 무검사를 이긴 배선은 19/20개, 항상 검사와 원인 식별 기준을 이긴 배선은 각각 20/20개였다. 배선을 하나씩 제외한 최저 차이도 각각 +153.54, +245.77, +100.58이었다. 개별 적중률과 쌍 적중 수는 원인 식별 기준이 더 높았다.
+
+### 검사한 질문에서만 내부 상태를 고치면
+
+0번의 두 판독을 남긴 뒤 검사한 행에만 1번 MLP와 보정을 실행했다. 내부에서 검사 가치를 예측하는 방법은 0번 두 판독과 그 곱, 검사 전 점수와 선택 부호 평균 및 절댓값을 썼다. 릿지 보정은 정답 부호와 검사 후 점수의 차이를 학습했다. 무작위로 검사를 산 훈련 예시만 보정을 학습했다. 실제로 산 검사만 반영하고 철회한 뒤 재적용하면 같은 입력에서 검사 선택과 내부 상태·점수·답이 복원됐다.
+
+| C E K | 직접 정답 | 내부 정답 | 고침 | 잃음 | 한 도구 제외 최소 순증가 |
+|---|---:|---:|---:|---:|---:|
+| + + + | 8,488 | 8,490 | 4 | 2 | +1 |
+| + + − | 8,289 | 8,291 | 20 | 18 | +1 |
+| + − + | 8,147 | 8,155 | 13 | 5 | +7 |
+| + − − | 7,873 | 7,883 | 12 | 2 | +9 |
+| − + + | 8,246 | 8,240 | 26 | 32 | −7 |
+| − + − | 8,000 | 7,973 | 11 | 38 | −28 |
+| − − + | 7,961 | 7,969 | 10 | 2 | +7 |
+| − − − | 5,650 | 5,652 | 2 | 0 | +1 |
+
+답 기준으로 검사를 고정했을 때 내부 쓰기의 가중 정답은 8,258.30개였다. 검사 후 쓰기만 제거하면 8,256.94개, 부호 반전 8,258.25개, 출력 보정 8,257.23개, MLP 전 판독 8,257.41개였다. 입력의 공통축 정렬과 검사 후 직접 점수는 이 대조에도 남아 있다. 직접 대비 약 0.010%p의 이득은 배선 20개 중 9개에서만 양수였다. 배선 하나를 빼면 최저 −0.25개가 됐고 쌍 적중 수도 줄었다. 학습한 선택기를 공유하면 내부 보정으로 2.09개가 줄었다.
+
+순차 전개와 답이 같고 검사 전후 직접식과 독립 전개 및 내부 검산의 최대 오차는 3.56e−15 미만이었다. 학습 선택기의 입력으로 실제 검사 응답을 미리 주지 않았다. 구현은 비교를 위해 직접식이 각 응답에서 얻을 기댓값도 함께 계산한다. 선택 생략에 따른 실행 시간 개선은 검증하지 않았다. 내부 쓰기 후보는 기각했다.
+
+### 첫 검사로 답이 바뀌지 않는 경우
+
+두 곱 CE와 EK가 양수면 세 부호가 모두 양수이거나 모두 음수다. 각각 독립으로 음수일 확률이 1/4이면 두 설명의 사전 비는 27 대 1이다. 오류율 1/8인 검사 한 번으로는 최대 7배까지만 바뀐다. 그러므로 한 번만 보고 답을 바꾸려고 하면 검사를 아예 사지 않는다.
+
+KNIFEBILL은 같은 C가 이후 답을 모두 결정하는 단순한 조건에서 독립 검사 최대 여섯 번을 계획했다. 가격 1/32이고 이후 답이 네 개라면 가장 좋은 고정 횟수도 0회다. 그러나 응답에 따라 중단할 수 있으면 평균 1.41회를 쓰고 세 음수 조건을 85.18% 맞힌다. 기대 차감 성과는 3.857에서 3.928로 오른다. 이후 답이 하나뿐이면 최적 순차 정책도 시작하지 않는다. 가격 1/2, 이후 256개에서는 최적 고정 5회로 252.125, 순차 평균 2.40회로 253.686이었다. 실제로 서로 다른 명령을 맞히는 문제에서는 이 기대값을 그대로 쓸 수 없다.
+
+### 같은 실수를 반복하는 보고 장치
+
+TREEPIE에서 각 검사의 오류율은 1/8로 같다. 그러나 같은 장치가 고정 확률 f로 거꾸로 보고하면 독립 잡음을 무한히 평균내도 세 음수일 사후확률은 최대 (1−f)/(1−f+27f)다. **f가 1/28 이상이면 같은 장치를 몇 번 써도 그 설명을 최우선으로 선택할 수 없다.** 동률은 양수로 정했다.
+
+| 9회 검사 | 정확한 모형의 전체 적중 | 세 음수에서 적중 | 독립이라고 가정한 전체 적중 | 모두 음수 보고일 때 세 음수일 확률 |
+|---|---:|---:|---:|---:|
+| 매번 독립 장치 | 99.91% | 98.17% | 99.91% | 99.9999% 이상 |
+| 같은 장치, f=1/16 | 96.43% | 0% | 93.76% | 35.71% |
+| 같은 장치, f=1/8 | 96.43% | 0% | 87.50% | 20.59% |
+
+마지막 열은 실제 오류 구조를 반영했다. 같은 장치의 오류를 독립으로 오인하면 세 경우 모두 99.9999%를 넘는다고 계산한다. f=1/16에서는 확률의 평균 제곱 오차가 0.023765에서 0.062240으로 나빠졌다. 정확한 모형의 평균 적중률은 더 높아도 드문 상황을 하나도 맞히지 못했다. 이 때문에 평균과 조건별 결과를 함께 기록한다.
+
+### 공동 고장을 고려하도록 과거 경험을 갱신하면
+
+RUBYTHROAT에서는 확률 r로 세 부호가 모두 음수인 사건을 추가했다. CE와 EK가 함께 양수일 확률은 (1−r)·28/64+r이므로 정답 없이 이 빈도로도 r에 대한 사후분포를 바꿀 수 있다. 두 곱이 양수이고 검사 가격이 1/32인 경우, 이 실험 범위에서는 새 기기를 보기 전의 r 예측 평균이 1/17을 넘어야 검사를 산다.
+
+| 별도 기기 수 | 평균 적중 | 검사율 | 차감 성과 | 세 음수에서 적중 |
+|---:|---:|---:|---:|---:|
+| 0 | 87.50% | 100.00% | 0.843750 | 87.50% |
+| 4 | 87.47% | 96.48% | 0.844559 | 83.25% |
+| 16 | 87.60% | 86.63% | 0.848949 | 73.25% |
+| 64 | 88.10% | 73.97% | 0.857852 | 63.38% |
+| 256 | 88.63% | 68.11% | 0.865031 | 61.58% |
+
+네 r의 비중은 같고 마지막 열만 세 음수가 발생한 경우로 조건화했다. 기기 256개에서 공동 고장을 처음부터 무시한 대조의 차감 성과는 0.822945, 실제 r을 아는 대조는 0.866615였다. r=1/4일 때 학습한 정책은 세 음수에서 86.63%를 맞혔지만, r=1/16일 때는 12.57%였다. 전체 평균이 나아지는 동안 드문 조건의 복구율은 낮아질 수 있다.
+
+### 여러 질문의 답을 결정하기 전에 어디까지 확인할까
+
+GROUNDJAY는 12개 새 배선에서 시험 질문을 열기 전에 앞으로 처리할 512답을 고려했다. 일반 48건·요청 16건으로 얻은 사후분포에서 시작해 검사 결과를 최대 6번 얻을 수 있다. 검사 단가는 1/2이다. 한 번의 검사를 이후 질문에 재사용한다. K를 알려주는 응답의 부호별 횟수를 상태로 썼다. 부호가 같은 응답끼리 섞어도 같은 우도다. K가 주어졌을 때 명령의 확률 질량과 정답 부호를 곱한 질량을 각각 합쳐 두 열만 남겼다. 각 검사 이력을 적용해 직접 여덟 가설을 갱신한 결과와 비교했을 때 최대 점수 오차는 1.23e−15 미만이고 다른 답은 없었다.
+
+검사 후의 정확도는 두 방향에 대해 각 512개씩 만든 별도 참고 도구로 추정했다. 이 도구의 정답은 쓰지 않는다. 각 상태의 중단 가치와 응답별 다음 상태 가치의 평균에서 가격을 뺀 값을 비교했다. 채점할 때는 가능한 응답을 전부 열거하고 참 법칙에서의 확률로 가중했다. 경로 수를 표본 수에 더하지 않았다.
+
+GROUNDJAY에서 답 기준의 평균 차감 성과는 독립 검사 422.248, 공통 오류 검사 416.542였다. 각각 최고 고정 방식과 C 식별 목적의 순차 방식을 넘었다. 독립 반복 CROWTIT에서는 새 배선 20개와 각 배선·조건당 새 도구 256개를 썼다. 아래는 조건별 사전과 배선별 평균을 적용한 512답 기준 수치다.
+
+| 보고 조건 | 정책 | 검사 수 | 정답 | 쌍 적중 | 차감 성과 | 세 음수 정답 |
+|---|---|---:|---:|---:|---:|---:|
+| 공통 | 무검사 | 0 | 406.38 | 162.72 | 406.38 | 277.05 |
+| 독립 | 최고 고정 | 6 | 427.16 | 184.41 | 424.16 | 419.52 |
+| 독립 | C 기준 | 3.02 | 425.37 | 182.61 | 423.86 | 405.97 |
+| 독립 | 답 기준 | 2.51 | 426.84 | 184.16 | 425.58 | 405.77 |
+| 공통 오류 | 최고 고정 | 4 | 420.27 | 177.29 | 418.27 | 311.36 |
+| 공통 오류 | C 기준 | 1.63 | 419.05 | 176.25 | 418.24 | 277.05 |
+| 공통 오류 | 답 기준 | 1.50 | 420.35 | 177.57 | 419.60 | 286.48 |
+| 공통 오류 | 독립으로 오인한 답 기준 | 2.41 | 418.65 | 176.30 | 417.45 | 406.58 |
+
+각 조건에서 모든 고정 횟수와 C 기준에 대해 배선 하나씩을 빼고도 차감 성과 차이가 양수였다. 최저 차이는 독립 +1.117, 공통 오류 +0.772였다. 하지만 공통 오류를 반영한 정책의 세 음수 적중은 독립으로 오인한 정책보다 크게 낮았다. 평균으로는 재검사를 중단하는 것이 합리적이어도 그 결정이 드문 상황에는 불리하다. 이를 해결하기 위해 새로 독립된 보고 장치를 살 수 있게 했다.
+
+### 같은 장치를 다시 볼지 다른 장치로 확인할지
+
+STONECURLEW는 확인할 때마다 같은 장치를 다시 쓸지 새 독립 장치를 쓸지 결정하게 했다. 같은 장치는 1/2, 새 장치는 1 또는 2의 가격이다. 검사 하나의 오류율은 양쪽 모두 1/8이다. 같은 장치에는 1/16의 공통 반전 위험이 있어 그 장치의 과거 보고와 양립하는 설명일수록 추가 확인의 정보량이 작을 수 있다. 모델은 이 두 오류율을 안다. 매번 새 장치를 쓰는 경우에는 독립적인 오류를 가정했다.
+
+처음 12개 배선에서 두 장치를 골라 쓰면 기존만 쓸 때보다 512답당 가격 차감 성과가 각각 5.095·3.959 올랐다. 이어서 별도 20개 배선의 SANDMARTIN에서 초기 기준을 다시 적용했다. 모두 6회 이내에서 중단하며 시험 정답을 보기 전에 순차 계획을 확정했다. 고정 방식은 횟수 합이 6 이하인 28가지 중 차감 성과가 가장 높은 것을 가격별로 표시했다.
+
+| 새 장치 가격 | 선택 방법 | 기존 횟수 | 새 횟수 | 지불 가격 | 정답 | 차감 성과 | 세 음수 정답 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 공통 | 기존만 순차 | 1.55 | 0 | 0.78 | 416.48 | 415.71 | 286.64 |
+| 1 | 최고 고정 | 1 | 4 | 4.50 | 422.57 | 418.07 | 408.11 |
+| 1 | 새 장치만 순차 | 0 | 2.24 | 2.24 | 422.69 | 420.44 | 402.80 |
+| 1 | 둘 다 허용 | 1.03 | 1.24 | 1.76 | 422.73 | 420.98 | 402.77 |
+| 2 | 최고 고정 | 2 | 2 | 5.00 | 420.59 | 415.59 | 388.71 |
+| 2 | 새 장치만 순차 | 0 | 2.20 | 4.39 | 422.51 | 418.11 | 400.10 |
+| 2 | 둘 다 허용 | 1.36 | 0.91 | 2.50 | 422.29 | 419.79 | 396.47 |
+
+두 가격 모두에서 **20개 배선 전부가** 두 종류의 검사를 허용할 때 30개 대조 각각보다 사전 가중 차감 성과가 좋았다. 한 배선씩 제외한 최저 차이는 각각 +0.496과 +1.638이다. 세 부호가 모두 음수일 때 기대 적중률은 기존만 55.98%에서 두 종류 허용 시 78.67%와 77.44%로 올랐다. 새 장치만 쓰는 정책과 비교하면 지불 가격은 21.66%와 43.13% 낮았다. 가격이 2일 때는 새 장치만 쓴 쪽이 0.22개 더 맞혔다. 평균 적중률과 희귀 조건의 적중률, 가격 차감 성과의 최대점은 다를 수 있다.
+
+이 결과는 검사 정책의 이득이다. 모든 답은 같은 직접식으로 계산했다. 기기마다 고정된 법칙이 있고 독립 장치를 실제로 선택할 수 있다는 가정이 필요하다. 여러 요청이 같은 기반 서비스를 쓸 때 같은 개선을 보장하지 않는다.
+
+### 답을 바꾸지 못하는 계산을 모델 실행 전에 생략하기
+
+WOODSTAR에서 아래 투영과 릿지를 미리 곱하면 1번 MLP의 출력 중 선택한 한 방향만 계산할 수 있다. 각 항은 부호가 정해져 있고 정규화된 상태의 노름으로 크기에 상한을 둘 수 있다. 직접 선택기에서는 검사한 12,419행에 대해 161,447개 중 2,139개의 위 투영 항을 계산했다. 학습한 선택기에서는 23,349행의 303,537개 중 11,062개였다. 양쪽 모두 전체 계산과 답이 같았다. 이때 0번 혼합기는 이미 계산한 상태였다.
+
+ROSELLA는 새 배선 12개에서 남은 항 전체가 하나의 정규화된 입력을 공유한다는 점을 사용했다. 남은 양수 항과 음수 항 각각에서 가중 외적합의 최대 고윳값으로 한계를 좁혔다. 또 0번 혼합 결과의 그룹별 노름이 제한된다는 점을 이용해 원문과 검사 결과만으로 최종 점수 구간을 구했다. 그 구간이 0을 포함하지 않으면 0번·1번 모두 실행하지 않았다. 이 증명은 이 실험에서 선택한 선형 판독·잔차 쓰기·ReLU 제곱과 RMS 정규화에 의존한다. 생략할 수 있는 것은 부호 판정이고 전체 점수가 필요한 경우에는 별도 계산해야 한다.
+
+| 동일한 보정의 계산 방법 | 두 토큰을 0번에 넣는 행 | 1번 위 투영 항 | 전체 계산과 다른 답 |
+|---|---:|---:|---:|
+| 검사한 행 전부 평가 | 12,672 | 164,736 | 기준 |
+| 항별 상한 | 12,672 | 1,903 | 0 |
+| 최대 고윳값 상한 | 12,672 | 922 | 0 |
+| 혼합기 전 구간 검사까지 적용 | 895 | 922 | 0 |
+
+전체 49,152답 중 검사하지 않은 답은 네 방법 모두 원문 점수를 유지한다. 표는 여덟 조합을 같은 수로 합산했다. **검사한 행 중 92.94%에서 혼합기를 생략하고, 1번 위 투영 항은 99.44% 줄였다.** 사전 가중으로는 각각 93.07%와 99.41%다. 혼합기 전 구간 검사를 더해도 1번 항이 더 줄지는 않았다. 검증용 전개 점수 최대 절대 오차는 2.23e−16 미만이며 경계 재계산은 없었다.
+
+직접 계산 37,563개에서 내부 보정으로 41개를 고치고 56개를 잃어 37,548개가 됐다. 쌍 적중은 14,229에서 14,208로 줄었다. 사전 가중 6,144답에서 정답은 4,968.58에서 4,968.06으로 줄었다. 이 생략을 허용한 직접 대조는 같은 답을 내며, 원문 직접식은 이 두 층을 실행하지 않아도 된다. 구간 검사와 계수 준비, 행 선택과 자료 이동 비용도 있다. 이 결과로 **직접 계산 대비 시간·메모리 우위나 4B에서의 속도 향상을 주장할 수 없다.**
+
+### 재현과 다음 실험 · 개입 실패와 독립 검증
+
+[핵심 결과](dory-calibration.md) · [원래 구상](concept-freeze-v0.3.md) · [앞선 실험](dory-convention-change.md)
+
+공개 계산 17건을 여덟 차례로 나눠 등록하고 구현을 고정했다. 연구 브랜치의 git archive에서 결과를 생성했다. 각 결과를 커밋하고 원격 일치를 확인한 뒤 별도 아카이브에서 바이트 단위로 재현했다. GROUNDJAY는 시험을 열기 전에 실행이 한 번 실패해 사전분포 인수와 시드 구간을 수정 등록했다. 표에 기재한 것은 수정 후 버전이다. 아래 명령은 저장소 루트에서 실행한다. macOS, CPython 3.13.13, PyTorch 2.15.0, CPU 한 스레드가 기준이다. 환경이 다르면 부동소수점 결과의 바이트 일치까지 보장하지 않는다. 독립 반복과 같은 시드의 재현을 구분한다.
+
+기존 GB10 활성값·훈련 정답과 JETTY 이력·문항의 전송은 자동 승인 검토에서 거부됐다. 이를 재시도하지 않았고 기기 원본도 열지 않았다. 기기 밖 원본 보존은 미충족이며 과거 4B 실측을 SHA256만으로 독립 재현할 수 없다. 이번 계산은 새 공개 합성 자료, 확률 모형, 무작위 소형 Dory의 0번 혼합기와 1번 MLP를 썼다. 다국어·표현별 일반화, 외부 서비스, 4B와 42번 대조, 일반 능력 보존은 이 결과로 판정할 수 없다. 강한 직접식에 대한 정확도 기준을 넘지 못해 GB10의 새 4B 실측과 3회 시간 및 두 피크 RSS 시험은 열지 않았다.
+
+| 검산 | 등록 | 구현 | 결과 | 자료 |
+|---|---|---|---|---|
+| SNOWFINCH | [426f16926](https://github.com/JDeun/relational-tool-memory/commit/426f169263f7728ee4c5bbfac2d45598b367a01c) | [365578283](https://github.com/JDeun/relational-tool-memory/commit/365578283b1621392c15b0765fb3723386820be1) | [68ec96eb1](https://github.com/JDeun/relational-tool-memory/commit/68ec96eb1eac4b774b2012ff28cafe560792c18f) | [코드](../research/evaluations/rtm_repair_memodaydory_snowfinch.py) · [검사](../tests/test_repair_memodaydory_snowfinch.py) · [결과](../research/results/rtm-dory2-snowfinch-426f16926/snowfinch.json) |
+| PUFFLEG | [426f16926](https://github.com/JDeun/relational-tool-memory/commit/426f169263f7728ee4c5bbfac2d45598b367a01c) | [365578283](https://github.com/JDeun/relational-tool-memory/commit/365578283b1621392c15b0765fb3723386820be1) | [070f71b1c](https://github.com/JDeun/relational-tool-memory/commit/070f71b1c9260034fdb8dc79258fe84767bfc200) | [코드](../research/evaluations/rtm_repair_memodaydory_puffleg.py) · [검사](../tests/test_repair_memodaydory_puffleg.py) · [결과](../research/results/rtm-dory2-puffleg-426f16926/puffleg.json) |
+| SHEATHBILL | [426f16926](https://github.com/JDeun/relational-tool-memory/commit/426f169263f7728ee4c5bbfac2d45598b367a01c) | [365578283](https://github.com/JDeun/relational-tool-memory/commit/365578283b1621392c15b0765fb3723386820be1) | [dd27f12a3](https://github.com/JDeun/relational-tool-memory/commit/dd27f12a3a3323ad79ae2e7c64441f2889e47faf) | [코드](../research/evaluations/rtm_repair_memodaydory_sheathbill.py) · [검사](../tests/test_repair_memodaydory_sheathbill.py) · [결과](../research/results/rtm-dory2-sheathbill-426f16926/sheathbill.json) |
+| WATERTHRUSH | [8cd41c8cc](https://github.com/JDeun/relational-tool-memory/commit/8cd41c8cc6828ca4213f4583c2a0218543d215f1) | [2bd1cdde4](https://github.com/JDeun/relational-tool-memory/commit/2bd1cdde416245e82d4266103f4531ae01c3b4bc) | [92d0df625](https://github.com/JDeun/relational-tool-memory/commit/92d0df62569c877eeb3b083d4c4031279989f941) | [코드](../research/evaluations/rtm_repair_memodaydory_waterthrush.py) · [검사](../tests/test_repair_memodaydory_waterthrush.py) · [결과](../research/results/rtm-dory2-waterthrush-8cd41c8cc/waterthrush.json) |
+| SANDPLOVER | [8cd41c8cc](https://github.com/JDeun/relational-tool-memory/commit/8cd41c8cc6828ca4213f4583c2a0218543d215f1) | [2bd1cdde4](https://github.com/JDeun/relational-tool-memory/commit/2bd1cdde416245e82d4266103f4531ae01c3b4bc) | [cfecba32e](https://github.com/JDeun/relational-tool-memory/commit/cfecba32e309dd32c71286096fced22ec769db2e) | [코드](../research/evaluations/rtm_repair_memodaydory_sandplover.py) · [검사](../tests/test_repair_memodaydory_sandplover.py) · [결과](../research/results/rtm-dory2-sandplover-8cd41c8cc/sandplover.json) |
+| OROPENDOLA | [8cd41c8cc](https://github.com/JDeun/relational-tool-memory/commit/8cd41c8cc6828ca4213f4583c2a0218543d215f1) | [2bd1cdde4](https://github.com/JDeun/relational-tool-memory/commit/2bd1cdde416245e82d4266103f4531ae01c3b4bc) | [5e0fa5d65](https://github.com/JDeun/relational-tool-memory/commit/5e0fa5d6559165e774744fc2ebfbcf927af221e5) | [코드](../research/evaluations/rtm_repair_memodaydory_oropendola.py) · [검사](../tests/test_repair_memodaydory_oropendola.py) · [결과](../research/results/rtm-dory2-oropendola-8cd41c8cc/oropendola.json) |
+| WOODCREEPER | [e7df0e435](https://github.com/JDeun/relational-tool-memory/commit/e7df0e435bc5c20b1f16c209221c00868c464e26) | [1a5ceb178](https://github.com/JDeun/relational-tool-memory/commit/1a5ceb1784c95963ba32357c4ebb0b9863280d1d) | [c3630d622](https://github.com/JDeun/relational-tool-memory/commit/c3630d622cbc05349aa4358cca92bd966ba5668f) | [코드](../research/evaluations/rtm_repair_memodaydory_woodcreeper.py) · [검사](../tests/test_repair_memodaydory_woodcreeper.py) · [결과](../research/results/rtm-dory2-woodcreeper-e7df0e435/woodcreeper.json) |
+| KNIFEBILL | [04d88c899](https://github.com/JDeun/relational-tool-memory/commit/04d88c899cb031902d97a00720dfa7354816baed) | [f570c544f](https://github.com/JDeun/relational-tool-memory/commit/f570c544f74aec296c0eb3647cddcebaa64e7853) | [b02142e67](https://github.com/JDeun/relational-tool-memory/commit/b02142e678b742aa56401f5fe066dbb5e903a36a) | [코드](../research/evaluations/rtm_repair_memodaydory_knifebill.py) · [검사](../tests/test_repair_memodaydory_knifebill.py) · [결과](../research/results/rtm-dory2-knifebill-04d88c899/knifebill.json) |
+| RUBYTHROAT | [04d88c899](https://github.com/JDeun/relational-tool-memory/commit/04d88c899cb031902d97a00720dfa7354816baed) | [f570c544f](https://github.com/JDeun/relational-tool-memory/commit/f570c544f74aec296c0eb3647cddcebaa64e7853) | [01e6612be](https://github.com/JDeun/relational-tool-memory/commit/01e6612be58c20be9ed474b7a0a8e627e97aec17) | [코드](../research/evaluations/rtm_repair_memodaydory_rubythroat.py) · [검사](../tests/test_repair_memodaydory_rubythroat.py) · [결과](../research/results/rtm-dory2-rubythroat-04d88c899/rubythroat.json) |
+| TREEPIE | [04d88c899](https://github.com/JDeun/relational-tool-memory/commit/04d88c899cb031902d97a00720dfa7354816baed) | [f570c544f](https://github.com/JDeun/relational-tool-memory/commit/f570c544f74aec296c0eb3647cddcebaa64e7853) | [cb77a60b4](https://github.com/JDeun/relational-tool-memory/commit/cb77a60b477cf159b76c6b4d0daba6ae9af27214) | [코드](../research/evaluations/rtm_repair_memodaydory_treepie.py) · [검사](../tests/test_repair_memodaydory_treepie.py) · [결과](../research/results/rtm-dory2-treepie-04d88c899/treepie.json) |
+| NEEDLETAIL | [a04963e70](https://github.com/JDeun/relational-tool-memory/commit/a04963e70c0e583c4fe05cec63b7aecc5678a967) | [1cfcc3f08](https://github.com/JDeun/relational-tool-memory/commit/1cfcc3f0888ea52489c0b333a09d95be2d5c41d7) | [13099c5be](https://github.com/JDeun/relational-tool-memory/commit/13099c5be31e50417c201617a2efad31b64e1343) | [코드](../research/evaluations/rtm_repair_memodaydory_needletail.py) · [검사](../tests/test_repair_memodaydory_needletail.py) · [결과](../research/results/rtm-dory2-needletail-a04963e70/needletail.json) |
+| GROUNDJAY | [befde0d9c](https://github.com/JDeun/relational-tool-memory/commit/befde0d9cd39f51ea2d3418bef3609929aeeb820) | [0acf71b40](https://github.com/JDeun/relational-tool-memory/commit/0acf71b40ad38bcad2f7d55ccdf3ef415f336aa6) | [916121f1e](https://github.com/JDeun/relational-tool-memory/commit/916121f1ec83a8037fe0263e9c88836e21964afd) | [코드](../research/evaluations/rtm_repair_memodaydory_groundjay.py) · [검사](../tests/test_repair_memodaydory_groundjay.py) · [결과](../research/results/rtm-dory2-groundjay-befde0d9c/groundjay.json) |
+| CROWTIT | [2760a0664](https://github.com/JDeun/relational-tool-memory/commit/2760a06647643a999a5b2c0847add9304f4b1ecb) | [866959027](https://github.com/JDeun/relational-tool-memory/commit/866959027b946e033e49517e8a632e9a55956231) | [e64fb807c](https://github.com/JDeun/relational-tool-memory/commit/e64fb807ce9f184fd0e5edf3b4e8779c28a17b11) | [코드](../research/evaluations/rtm_repair_memodaydory_crowtit.py) · [검사](../tests/test_repair_memodaydory_crowtit.py) · [결과](../research/results/rtm-dory2-crowtit-2760a0664/crowtit.json) |
+| STONECURLEW | [2760a0664](https://github.com/JDeun/relational-tool-memory/commit/2760a06647643a999a5b2c0847add9304f4b1ecb) | [866959027](https://github.com/JDeun/relational-tool-memory/commit/866959027b946e033e49517e8a632e9a55956231) | [bdebc9086](https://github.com/JDeun/relational-tool-memory/commit/bdebc908606642b10ae2bb05deb50053d990a161) | [코드](../research/evaluations/rtm_repair_memodaydory_stonecurlew.py) · [검사](../tests/test_repair_memodaydory_stonecurlew.py) · [결과](../research/results/rtm-dory2-stonecurlew-2760a0664/stonecurlew.json) |
+| WOODSTAR | [2760a0664](https://github.com/JDeun/relational-tool-memory/commit/2760a06647643a999a5b2c0847add9304f4b1ecb) | [866959027](https://github.com/JDeun/relational-tool-memory/commit/866959027b946e033e49517e8a632e9a55956231) | [3aa7f5872](https://github.com/JDeun/relational-tool-memory/commit/3aa7f58723a6175dc86a36ea3f5be2d9841c1cf8) | [코드](../research/evaluations/rtm_repair_memodaydory_woodstar.py) · [검사](../tests/test_repair_memodaydory_woodstar.py) · [결과](../research/results/rtm-dory2-woodstar-2760a0664/woodstar.json) |
+| SANDMARTIN | [e53f284bd](https://github.com/JDeun/relational-tool-memory/commit/e53f284bd17642ea0601a4757fde01db3ef01c99) | [d70b69046](https://github.com/JDeun/relational-tool-memory/commit/d70b6904694c4e287091123f0217f8214bb8cbeb) | [11b66dbb6](https://github.com/JDeun/relational-tool-memory/commit/11b66dbb63c38383d01648c3f98ac45e6f474eba) | [코드](../research/evaluations/rtm_repair_memodaydory_sandmartin.py) · [검사](../tests/test_repair_memodaydory_sandmartin.py) · [결과](../research/results/rtm-dory2-sandmartin-e53f284bd/sandmartin.json) |
+| ROSELLA | [e53f284bd](https://github.com/JDeun/relational-tool-memory/commit/e53f284bd17642ea0601a4757fde01db3ef01c99) | [d70b69046](https://github.com/JDeun/relational-tool-memory/commit/d70b6904694c4e287091123f0217f8214bb8cbeb) | [421b187e2](https://github.com/JDeun/relational-tool-memory/commit/421b187e2c4877472d4f6e4650906c7ec2a11ee8) | [코드](../research/evaluations/rtm_repair_memodaydory_rosella.py) · [검사](../tests/test_repair_memodaydory_rosella.py) · [결과](../research/results/rtm-dory2-rosella-e53f284bd/rosella.json) |
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_snowfinch.py" > "$work/snowfinch.json"
+cmp "$work/snowfinch.json" research/results/rtm-dory2-snowfinch-426f16926/snowfinch.json
+python3 -S "${dy}_puffleg.py" > "$work/puffleg.json"
+cmp "$work/puffleg.json" research/results/rtm-dory2-puffleg-426f16926/puffleg.json
+python3 -S "${dy}_sheathbill.py" > "$work/sheathbill.json"
+cmp "$work/sheathbill.json" research/results/rtm-dory2-sheathbill-426f16926/sheathbill.json
+python3 -S "${dy}_waterthrush.py" > "$work/waterthrush.json"
+cmp "$work/waterthrush.json" research/results/rtm-dory2-waterthrush-8cd41c8cc/waterthrush.json
+python3 -S "${dy}_sandplover.py" > "$work/sandplover.json"
+cmp "$work/sandplover.json" research/results/rtm-dory2-sandplover-8cd41c8cc/sandplover.json
+python3 -S "${dy}_oropendola.py" > "$work/oropendola.json"
+cmp "$work/oropendola.json" research/results/rtm-dory2-oropendola-8cd41c8cc/oropendola.json
+python3 "${dy}_woodcreeper.py" > "$work/woodcreeper.json"
+cmp "$work/woodcreeper.json" research/results/rtm-dory2-woodcreeper-e7df0e435/woodcreeper.json
+python3 -S "${dy}_knifebill.py" > "$work/knifebill.json"
+cmp "$work/knifebill.json" research/results/rtm-dory2-knifebill-04d88c899/knifebill.json
+python3 -S "${dy}_rubythroat.py" > "$work/rubythroat.json"
+cmp "$work/rubythroat.json" research/results/rtm-dory2-rubythroat-04d88c899/rubythroat.json
+python3 -S "${dy}_treepie.py" > "$work/treepie.json"
+cmp "$work/treepie.json" research/results/rtm-dory2-treepie-04d88c899/treepie.json
+python3 "${dy}_needletail.py" > "$work/needletail.json"
+cmp "$work/needletail.json" research/results/rtm-dory2-needletail-a04963e70/needletail.json
+python3 "${dy}_groundjay.py" > "$work/groundjay.json"
+cmp "$work/groundjay.json" research/results/rtm-dory2-groundjay-befde0d9c/groundjay.json
+python3 "${dy}_crowtit.py" > "$work/crowtit.json"
+cmp "$work/crowtit.json" research/results/rtm-dory2-crowtit-2760a0664/crowtit.json
+python3 "${dy}_stonecurlew.py" > "$work/stonecurlew.json"
+cmp "$work/stonecurlew.json" research/results/rtm-dory2-stonecurlew-2760a0664/stonecurlew.json
+python3 "${dy}_woodstar.py" > "$work/woodstar.json"
+cmp "$work/woodstar.json" research/results/rtm-dory2-woodstar-2760a0664/woodstar.json
+python3 "${dy}_sandmartin.py" > "$work/sandmartin.json"
+cmp "$work/sandmartin.json" research/results/rtm-dory2-sandmartin-e53f284bd/sandmartin.json
+python3 "${dy}_rosella.py" > "$work/rosella.json"
+cmp "$work/rosella.json" research/results/rtm-dory2-rosella-e53f284bd/rosella.json
+```
+
+#### 다음 회차에서 검증할 구조
+
+1. ROSELLA를 새 배선으로 독립 반복한다. 공통축 방향을 덮어쓰므로 그 방향의 기존 값은 사라진다. 혼합기 전에 알 수 있는 직접 점수, 선택 평균, 두 번째 원문의 수직 성분만으로 부호를 확정할 수 없는 소수 사례는 무엇인지 구분한다. 남은 경우에만 첫 토큰의 판독과 상태를 가져오는 구조를 만든다. 보정 전후 마진·고침·잃음·쌍·드문 부호 조건을 나눠 본다. 구간이 답을 보장하는 조건과 보정 자체를 쓰면 좋은 조건을 구분한다.
+2. 새로운 훈련 기기에서 불확실 구간에만 별도 학습 목표를 준다. 증거가 약하면 원문을 유지하고, 후속 검사로 판단이 바뀔 수 있을 때에만 활성화한다. 공통축 외에 모델 내부에서 유지한 원문 성분이 유용한 분포를 사전 등록한다. 같은 통계량과 비용을 쓰는 선형·비선형 직접식과 정확 전개에도 같은 선택과 조기 종료를 허용한다. 동점인 계산을 4B에 올리지 않는다.
+3. 독립 검사와 같은 오류를 반복하는 검사를 구분하는 법을 실제 모의 상호작용에서 학습한다. 다른 도구 이름이 같은 장치의 오류를 공유하는 경우와 도중에 공통 오류율이 바뀌는 경우를 추가한다. 독립성이 불명확하면 과거 검사를 재사용할지, 별도 기준으로 교정할지, 보류할지 결정한다. 여러 질문에서 같은 확인을 쓸 때 질문 간 정답·판정을 주고받지 않는다.
+4. 새 분포·배선·시드·도구·비용과 기각 기준을 먼저 고정한다. 개별 성공·실패·반례와 관계의 공존, 실제 개입으로 원인 구분, 정정·철회·재적용 이후의 내부 복원, 한 상황 제외를 유지한다. 내부 쓰기 자체가 강한 직접식 모두에 정확도로 앞선 후보만 별도 시험과 4B·42번·기억 제거·반전·출력 보정·미학습 도구와 언어·일반 능력 대조로 넘긴다. 3회 각각 시간과 두 피크가 더 작아야 한다.
