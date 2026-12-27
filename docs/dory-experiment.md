@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [기억을 읽는 방법과 비용](#네-상태가-필요한-관계와-행동의-비용) | 마지막 적중으로 학습한 쓰기, 재확인의 순가치, 갱신 전후의 판독을 구분했다. 열 노름을 사용하면 두 비트 직접식과 동점이었다. |
 | [행동과 관계 기억](#행동이-이후의-입력과-기억을-바꿀-때) | 최종 적중에서 배운 관계로 다음 검사와 일반 토큰을 바꿨다. 토큰별 판독이 공동 판독보다 80건 더 맞혔고 두 항의 직접 계산보다 183건 덜 맞혔다. |
 | [확인 비용과 기억의 보호](#확인-비용과-관계-기억의-보호) | 확인을 선택하는 기준, 일반 토큰을 보존하는 쓰기, 정정·철회·재적용과 직접 전개를 검증한다. |
 | [속도 추정과 순환 기억](#속도를-모르는-변화와-내부-기억의-정정) | 과거 확인으로 변화 속도를 배우고, 초기 층의 쓰기가 일반 계산에 미치는 효과와 정정 후 남는 상태를 검산한다. |
@@ -31182,3 +31183,90 @@ ANCHOVY는 선택한 열이 더 크도록 만들었다. 선택 열의 현재 벡
 ### 사전 등록 · 같은 열 노름을 갱신 후에도 읽으면 어떻게 되는가
 
 **MINNOW**. 새 정적 배선에서 H=+1, 마지막 적중률 (17+2u+(8+2u)·b·aᵈ·v)/32, 첫 추가 비용 1/16이다. 두 집단의 사전 순서 0,2,5,7번에서 2109001+100j에 0~3을 더해 배정한 망·과거 이력 4,096개·시험 512개·접두사의 중복을 먼저 검사한다. 같은 ANCHOVY 쓰기 후 첫 행동과 실제 z가 같으면 어느 방법에서든 같은 다음 토큰으로 진행한다. 다음 갱신 전후 동일 헤드의 두 열 노름, 갱신 후 기본 곱의 두 절댓값을 비교한다. 정책별로 직접 첫 응답을 지불한다. 외부 두 비트와 실제 행동, 적중·순가치, 고침·잃음, 선택 헤드 두 열의 노름 차이를 비교한다. 시점만 바꿔도 두 집단 모두에서 전보다 후의 적중이 줄어드는지 확인한다. 미리 기록한 위치로 되돌리기 위해 쓴 열 세 개를 별도로 보관하면 복원되는지도 같은 토큰에서 대조한다. 이 보관 비용과 정확 복원에 필요한 가정도 남긴다.
+
+### 두 열을 같은 방식으로 읽은 결과
+
+MINNOW에서 시점만 바뀌면 적중이 줄어든다는 가설은 기각했다. 두 열의 노름을 비교하면 **갱신 전후에 두 집단 모두 행동이 한 번도 달라지지 않았다.** 갱신 후의 기본 질의는 같은 상태를 다른 방식으로 읽는다. 이 경우 시험에서 둘째 선택 282개가 달라졌고 181건 덜 맞혔다. 저장한 관계가 행렬에 남아 있는데도 특정 방향으로의 판독이 그 정보를 잃는 경우가 있었다.
+
+| 판독 | 개발 적중 / 2,048 | 시험 적중 / 2,048 | 시험 순가치 ×32 |
+|---|---:|---:|---:|
+| 갱신 직전 열 노름 | 1,854 | 1,861 | 57,470 |
+| 갱신 직후 열 노름 | 1,854 | 1,861 | 57,470 |
+| 갱신 직후 기본 판독의 절댓값 | 1,774 | 1,680 | 51,678 |
+| 외부 두 비트 | 1,854 | 1,861 | 57,470 |
+
+다만 노름 차이의 최솟값은 갱신 전 약 1에서 갱신 후 개발 0.00216, 시험 0.07650까지 줄었다. 이 한 번의 갱신만 보고 장기 보존을 보장할 수 없다. 또한 새 정적 장치의 결과다. 앞선 동적 장치에서 관측한 차이를 전부 설명한다고 가정하지 않는다.
+
+변경된 원래 열 세 개를 저장해 돌려놓고 같은 입력으로 초기 시점부터 상위 연산을 재생하면 무개입 기준과의 최대 차이는 0이었다. 사건당 FP64 값 9개와 두 열의 위치 정보 외에 상위 경계 값 336개에 다시 접근할 수 있어야 했다. 경계 재생과 원본 보관을 모두 생략하면서도 복원된다는 증거는 없다.
+
+### 이번 단계의 판정
+
+1. 조건부 관계를 한 비트로 줄일 때의 손실과 행동으로 전달한 정보를 분리했다. 원본을 나중에 정정하려면 최종 선택만 재현할 때보다 더 많은 정보가 필요했다.
+2. 무작위로 두 검사를 선택한 이력에서 마지막 적중만으로 내부 쓰기를 학습한 OCTOPUS는 무개입 재학습보다 나았고, 두 가지 직접 추정에 뒤졌다. 알려진 규칙을 계산하는 외부 판독과 차이를 운반하는 직접 대조를 구분했다.
+3. SUNFISH에서 필요한 때에 진단하는 규칙의 순가치가 높았다. ANCHOVY와 MINNOW에서는 쓰인 상태를 읽는 방법을 바꿔 외부 두 비트와 동점에 도달했다. 이들은 이력 기반 부호 추정과 별도 판독을 사용한다. 하나의 내부 모델이 관계 학습부터 믿음의 수정과 일반 능력 보존까지 마쳤다는 결론은 내릴 수 없다.
+
+정확도와 상황 하나씩 제외하는 조건을 통과한 구조가 없다. 따라서 총시간, 중앙값·p95, 정답당 시간, 전체·추가 피크 RSS의 세 차례 비교와 독립 채택 시험을 진행하지 않았다. 기호로 세어 본 상태 크기나 진단 가격은 실측 자원 사용량으로 환산하지 않았다.
+
+### 재현과 다음 실험 · 열의 복원 비용과 새로운 도구로의 전이
+
+맥에서 Python 3.13.13과 PyTorch 2.15.0을 사용했다. 공개 구현을 고정한 뒤 해당 아카이브를 실행했고 결과 커밋에서 다시 만든 별도 아카이브와 바이트로 대조했다. 재실행은 새 표본에 포함하지 않는다. 각 집단에서 별도로 보정한 결과를 이력 없는 전이로 확대하지 않는다.
+
+| 실험 | 등록 | 구현 | 결과 커밋 | 자료 |
+|---|---|---|---|---|
+| PLAICE | [519044010](https://github.com/JDeun/relational-tool-memory/commit/5190440108f792d8a4190fc4c94da122232253cc) | [90e9de029](https://github.com/JDeun/relational-tool-memory/commit/90e9de029ca2d83c64932dcdd8ab38d0898d9c1e) | [414063d3d](https://github.com/JDeun/relational-tool-memory/commit/414063d3d948206954ae01507b9d6718a027cd63) | [코드](../research/evaluations/rtm_repair_memodaydory_plaice.py) · [검사](../tests/test_repair_memodaydory_plaice.py) · [결과](../research/results/rtm-dory2-plaice-519044010/plaice.json) |
+| GUPPY | [519044010](https://github.com/JDeun/relational-tool-memory/commit/5190440108f792d8a4190fc4c94da122232253cc) | [90e9de029](https://github.com/JDeun/relational-tool-memory/commit/90e9de029ca2d83c64932dcdd8ab38d0898d9c1e) | [11208f74b](https://github.com/JDeun/relational-tool-memory/commit/11208f74bdfad431fbbed5f0f510983a7ec67560) | [코드](../research/evaluations/rtm_repair_memodaydory_guppy.py) · [검사](../tests/test_repair_memodaydory_guppy.py) · [결과](../research/results/rtm-dory2-guppy-519044010/guppy.json) |
+| OYSTER | [3c72aa1d5](https://github.com/JDeun/relational-tool-memory/commit/3c72aa1d5ae6af4e884ee76009737e04a8b236b7) | [87849b439](https://github.com/JDeun/relational-tool-memory/commit/87849b4398e0be393f51659058060bb6df99600c) | [4beba9c33](https://github.com/JDeun/relational-tool-memory/commit/4beba9c331d33b5ace778a8c36a63dadfc9ecdfc) | [코드](../research/evaluations/rtm_repair_memodaydory_oyster.py) · [검사](../tests/test_repair_memodaydory_oyster.py) · [결과](../research/results/rtm-dory2-oyster-3c72aa1d5/oyster.json) |
+| HADDOCK | [0ec3377be](https://github.com/JDeun/relational-tool-memory/commit/0ec3377becaa16a1fa6932cae06d94118c492833) | [fa98ead37](https://github.com/JDeun/relational-tool-memory/commit/fa98ead37caad9d163f591673a75e62e44e92634) | [f978994ed](https://github.com/JDeun/relational-tool-memory/commit/f978994ed783b87e93b1915638132406f4553b3d) | [코드](../research/evaluations/rtm_repair_memodaydory_haddock.py) · [검사](../tests/test_repair_memodaydory_haddock.py) · [결과](../research/results/rtm-dory2-haddock-0ec3377be/haddock.json) |
+| ANGLER | [7430fe156](https://github.com/JDeun/relational-tool-memory/commit/7430fe156a5495ffa68d6ebc43fe891b4356de8b) | [b3805f4f8](https://github.com/JDeun/relational-tool-memory/commit/b3805f4f8b814c7193f3b25e942547d1afbee161) | [f724d1886](https://github.com/JDeun/relational-tool-memory/commit/f724d1886a1937259de0ccc2ba7158b2ea2964c8) | [코드](../research/evaluations/rtm_repair_memodaydory_angler.py) · [검사](../tests/test_repair_memodaydory_angler.py) · [결과](../research/results/rtm-dory2-angler-7430fe156/angler.json) |
+| STINGRAY | [7430fe156](https://github.com/JDeun/relational-tool-memory/commit/7430fe156a5495ffa68d6ebc43fe891b4356de8b) | [b3805f4f8](https://github.com/JDeun/relational-tool-memory/commit/b3805f4f8b814c7193f3b25e942547d1afbee161) | [2adefa2d0](https://github.com/JDeun/relational-tool-memory/commit/2adefa2d04a04b5f11603f5a519a612de82632e4) | [코드](../research/evaluations/rtm_repair_memodaydory_stingray.py) · [검사](../tests/test_repair_memodaydory_stingray.py) · [결과](../research/results/rtm-dory2-stingray-7430fe156/stingray.json) |
+| OCTOPUS | [c9a952279](https://github.com/JDeun/relational-tool-memory/commit/c9a9522790443ecc27e0b6188df39e1fbd2dda1f) | [2b15235fb](https://github.com/JDeun/relational-tool-memory/commit/2b15235fbeb7a932206c1098ed826e7cee6f8712) | [1e4e2c4c2](https://github.com/JDeun/relational-tool-memory/commit/1e4e2c4c2a392d762946a1c324d56fa2dc4c0a29) | [코드](../research/evaluations/rtm_repair_memodaydory_octopus.py) · [검사](../tests/test_repair_memodaydory_octopus.py) · [결과](../research/results/rtm-dory2-octopus-c9a952279/octopus.json) |
+| SQUID | [9a4315709](https://github.com/JDeun/relational-tool-memory/commit/9a4315709c689f6e53e438757b4015611ff78bfd) | [72455b495](https://github.com/JDeun/relational-tool-memory/commit/72455b495c9a7c061353a8b3c9a5bfcf7e2f1524) | [fb58b4c9d](https://github.com/JDeun/relational-tool-memory/commit/fb58b4c9d9764141ecc655303ecc9c33d1e1db5f) | [코드](../research/evaluations/rtm_repair_memodaydory_squid.py) · [검사](../tests/test_repair_memodaydory_squid.py) · [결과](../research/results/rtm-dory2-squid-9a4315709/squid.json) |
+| CUTTLEFISH | [f749c9f30](https://github.com/JDeun/relational-tool-memory/commit/f749c9f309bede2676f78a9b02fd7e729ab70c82) | [f9ebfa705](https://github.com/JDeun/relational-tool-memory/commit/f9ebfa705dae2be72eac728f5313f472bb45ecb3) | [b80feb7d6](https://github.com/JDeun/relational-tool-memory/commit/b80feb7d6a0a72af67386f476589c1af664b3607) | [코드](../research/evaluations/rtm_repair_memodaydory_cuttlefish.py) · [검사](../tests/test_repair_memodaydory_cuttlefish.py) · [결과](../research/results/rtm-dory2-cuttlefish-f749c9f30/cuttlefish.json) |
+| CATFISH | [f749c9f30](https://github.com/JDeun/relational-tool-memory/commit/f749c9f309bede2676f78a9b02fd7e729ab70c82) | [b16ce3d02](https://github.com/JDeun/relational-tool-memory/commit/b16ce3d02e20f3c3bd7444efb78b5d398d87fb65) | [cfbae596d](https://github.com/JDeun/relational-tool-memory/commit/cfbae596d570317e312f1eea88ce9fb347af7bd6) | [코드](../research/evaluations/rtm_repair_memodaydory_catfish.py) · [검사](../tests/test_repair_memodaydory_catfish.py) · [결과](../research/results/rtm-dory2-catfish-f749c9f30/catfish.json) |
+| SUNFISH | [6cfcf1973](https://github.com/JDeun/relational-tool-memory/commit/6cfcf1973e38fd3d2fca7037f36b015d71cfd7a8) | [8524dd07c](https://github.com/JDeun/relational-tool-memory/commit/8524dd07c4c307b9d2197e3317df921cc98db288) | [3038e71b8](https://github.com/JDeun/relational-tool-memory/commit/3038e71b8041e1763d269983620dc53a16c3ebb5) | [코드](../research/evaluations/rtm_repair_memodaydory_sunfish.py) · [검사](../tests/test_repair_memodaydory_sunfish.py) · [결과](../research/results/rtm-dory2-sunfish-6cfcf1973/sunfish.json) |
+| WRASSE | [6cfcf1973](https://github.com/JDeun/relational-tool-memory/commit/6cfcf1973e38fd3d2fca7037f36b015d71cfd7a8) | [a1655001c](https://github.com/JDeun/relational-tool-memory/commit/a1655001c15a53f13d0b57ffb0e078988e74a073) | [22ef49c4c](https://github.com/JDeun/relational-tool-memory/commit/22ef49c4c2c207a773ee786ba27844dbba08a91b) | [코드](../research/evaluations/rtm_repair_memodaydory_wrasse.py) · [검사](../tests/test_repair_memodaydory_wrasse.py) · [결과](../research/results/rtm-dory2-wrasse-6cfcf1973/wrasse.json) |
+| ANCHOVY | [aa138d104](https://github.com/JDeun/relational-tool-memory/commit/aa138d104b017983f1a78fdba5340e09b495eea7) | [abec74489](https://github.com/JDeun/relational-tool-memory/commit/abec74489cbec3daa63de4fe6c0915190d556e44) | [f79c5433b](https://github.com/JDeun/relational-tool-memory/commit/f79c5433b0e300f599a54e4209d7ad803a4b81fc) | [코드](../research/evaluations/rtm_repair_memodaydory_anchovy.py) · [검사](../tests/test_repair_memodaydory_anchovy.py) · [결과](../research/results/rtm-dory2-anchovy-aa138d104/anchovy.json) |
+| MINNOW | [187efb76c](https://github.com/JDeun/relational-tool-memory/commit/187efb76cdfabc9e0113f19a1f12ac45ef05633c) | [3185198d4](https://github.com/JDeun/relational-tool-memory/commit/3185198d4a316e8547ae9a28b3d67465486d603a) | [14ef1bb5d](https://github.com/JDeun/relational-tool-memory/commit/14ef1bb5ddc360da02df3cc84717a71ff3cf8880) | [코드](../research/evaluations/rtm_repair_memodaydory_minnow.py) · [검사](../tests/test_repair_memodaydory_minnow.py) · [결과](../research/results/rtm-dory2-minnow-187efb76c/minnow.json) |
+
+저장소 루트에서 다음과 같이 검산한다.
+
+```sh
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_plaice.py" > "$work/plaice.json"
+cmp "$work/plaice.json" research/results/rtm-dory2-plaice-519044010/plaice.json
+python3 -S "${dy}_guppy.py" > "$work/guppy.json"
+cmp "$work/guppy.json" research/results/rtm-dory2-guppy-519044010/guppy.json
+python3 "${dy}_oyster.py" > "$work/oyster.json"
+cmp "$work/oyster.json" research/results/rtm-dory2-oyster-3c72aa1d5/oyster.json
+python3 "${dy}_haddock.py" > "$work/haddock.json"
+cmp "$work/haddock.json" research/results/rtm-dory2-haddock-0ec3377be/haddock.json
+python3 -S "${dy}_angler.py" > "$work/angler.json"
+cmp "$work/angler.json" research/results/rtm-dory2-angler-7430fe156/angler.json
+python3 -S "${dy}_stingray.py" > "$work/stingray.json"
+cmp "$work/stingray.json" research/results/rtm-dory2-stingray-7430fe156/stingray.json
+python3 "${dy}_octopus.py" > "$work/octopus.json"
+cmp "$work/octopus.json" research/results/rtm-dory2-octopus-c9a952279/octopus.json
+python3 "${dy}_squid.py" > "$work/squid.json"
+cmp "$work/squid.json" research/results/rtm-dory2-squid-9a4315709/squid.json
+python3 "${dy}_cuttlefish.py" > "$work/cuttlefish.json"
+cmp "$work/cuttlefish.json" research/results/rtm-dory2-cuttlefish-f749c9f30/cuttlefish.json
+python3 -S "${dy}_catfish.py" > "$work/catfish.json"
+cmp "$work/catfish.json" research/results/rtm-dory2-catfish-f749c9f30/catfish.json
+python3 "${dy}_sunfish.py" > "$work/sunfish.json"
+cmp "$work/sunfish.json" research/results/rtm-dory2-sunfish-6cfcf1973/sunfish.json
+python3 "${dy}_wrasse.py" > "$work/wrasse.json"
+cmp "$work/wrasse.json" research/results/rtm-dory2-wrasse-6cfcf1973/wrasse.json
+python3 "${dy}_anchovy.py" > "$work/anchovy.json"
+cmp "$work/anchovy.json" research/results/rtm-dory2-anchovy-aa138d104/anchovy.json
+python3 "${dy}_minnow.py" > "$work/minnow.json"
+cmp "$work/minnow.json" research/results/rtm-dory2-minnow-187efb76c/minnow.json
+```
+
+2026년 12월 27일 10시 28분 KST의 GB10 읽기 확인에서 잠긴 실험 파일이 없었고 TANDEM 디렉터리가 없었다. 최초 요청과 허용된 재시도가 자동 승인 검토 시간 초과로 실행 전에 중단되어 이번에는 새 GB10 실험을 시작하지 않았다. 장치 자료를 장치에만 보관하고 SHA256만 공개하는 방식으로는 장치 외부의 원본 보존과 완전한 재현을 충족하지 못한다.
+
+다음에는 초기 판단을 위한 c까지 포함해 일반 상태를 어떻게 보존할지 검증한다. 바뀐 열과 위쪽 층의 직전 경계를 보관한 재생을 비용 대조로 둔다. 두 단계 사이의 추가 노름 판독과 표준 질의 판독을 구분하고, 별도 두 비트와 같은 계산을 더 적은 비용에 하는지 본다. 정정할 원관측의 비용도 포함한다. 마지막 적중으로 직접 학습한 쓰기와 현재의 부호 규칙을 구분한다. 지금까지는 장치마다 새 이력을 충분히 받았으므로, 새로운 배선에 이력이 없거나 적을 때 이전 도구의 관계를 언제 빌리고 언제 확인할지 시험한다. 과거와 새 장치의 보정량, 모델 파라미터와 관측 비용을 같게 둔다. 새 구조와 대조는 관측·피드백을 따로 받는다. 독립 흐름과 망별 제외를 확인한다.
