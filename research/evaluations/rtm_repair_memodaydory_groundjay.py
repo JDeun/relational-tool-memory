@@ -8,7 +8,7 @@ import rtm_repair_memodaydory_woodcreeper as c
 import torch
 from rtm_repair_memodaydory_woodcreeper import g, t, w
 
-SEEDS = range(7101601, 7101613)
+SEEDS = range(7101901, 7101913)
 SIZES = range(7)
 HORIZON = 512
 PRICE = 0.5
@@ -153,7 +153,7 @@ def setup(seed, j, axes, frame, table):
     left, right = c.s.evidence(plain, act, frame, table)
     ordinary = left.repeat_interleave(2, 1)
     requested = right[:, [int(e * k < 0) for _, e, k in c.LAWS]]
-    belief = c.s.posterior(torch.cat([ordinary, requested]))
+    belief = c.s.posterior(torch.cat([ordinary, requested]), c.PRIOR)
 
     def open_test():
         data, _, truth = t.world(base + 4000, 256, assignment, True)

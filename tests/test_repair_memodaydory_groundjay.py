@@ -35,3 +35,13 @@ class TestPlan(unittest.TestCase):
         z = g.c.decision(data, frame, table, prior)
         torch.testing.assert_close(q, z.vote[:, 1].sum(1) / z.mass[:, 1].sum(1))
         self.assertAlmostEqual(g.posterior(prior, L).sum().item(), 1.0)
+
+    def test_eight_law_setup(self):
+        axes = g.t.geometry(7101991, 35)
+        frame = g.t.Basis(axes, g.t.normalize(axes.sum(0)))
+        table = (None, torch.full((32, 4, 2), 0.25, dtype=g.g.D))
+        post, provider = g.setup(7101992, 6, axes, frame, table)
+        self.assertTrue(callable(provider))
+        self.assertEqual(post.shape, (8,))
+        self.assertAlmostEqual(post.sum().item(), 1.0)
+        self.assertAlmostEqual((post[0] / post[7]).item(), 27.0)
