@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [두 표현에서 검사와 추가 계산을 분리하기](#dory에서-어떤-검사를-할지와-어느-층까지-쓸지를-따로-정하기) | 새 표현에서는 같은 검사 뒤 내부 계산을 더하면 적중이 늘었습니다. 원문 직접 계산을 넘지는 못했습니다. 별도 시험에서 항상 쓰기를 강제하면 두 표현 모두 적중이 낮아졌습니다. |
 | [검사 모드가 출처를 바꿀 때](#dory에서-검사-모드가-출처를-바꿀-때) | 쉬운 표현을 공유한 조건에서 과거 검사와 실제 출처가 강하게 반대여도 확인이 도움이 됐습니다. 약한 관계는 비용을 빼면 손해였습니다. 내부 쓰기는 강한 직접식을 넘지 못했습니다. |
 | [GB10의 출처 변경과 명령 확인](#dory에서-출처-변경과-잘못-읽은-명령을-따로-확인하기) | 검사 후 대조 12개 중 4개에서 우위. 출처 확인은 0건이며 이력 정정으로 실제 답은 달라지지 않았다. |
 | [GB10의 선택적 확인과 두 행의 비용](#dory에서-출처에-맞는-두-행만-남겨-처리하기) | 검사 후 개별 적중은 14개 대조 중 3개를 앞섰다. 추가 확인의 이득은 직접 계산에도 나타났다. 여러 기록의 정정과 확인 비용을 따로 검산했다. |
@@ -34640,3 +34641,205 @@ cmp "$work/greylag.json" research/results/rtm-dory2-greylag-3f772dd2e/greylag.js
 5. 0번 뒤의 선택적 쓰기가 14개 독립 대조를 두 표현과 전체, 세 공동 적중과 두 제외 기준 각각에서 엄격히 앞서고 수동 신호 대비 순가치가 낮아지지 않아야 한다. 실제 쓰기 사용과 정정 후 이진 답 변화, 철회·재적용과 무관 기록 보존이 필요하다. 최종 확률 합산을 전개하는 산술 검산은 같은 상태를 쓴다. 독립적인 무개입 직접 계산과 동점이면 기각한다. CPU FP32, 4스레드 96배치, 적합 한 스레드, 단계별 SHA256·선행 아카이브 대조, 대응표 선봉인과 기기 안에서의 판독·채점 재현을 유지한다. 통과 전에는 시간·두 피크·독립 시험을 열지 않는다.
 6. 조건부 경로가 한 번도 열리지 않은 경우도 판정에 포함한다. 항상 쓰기를 실행했을 때의 적중이 공통 임베딩보다 많은지, 같은지, 적은지 두 표현과 전체에서 확인한다. 내부 쓰기를 조건부로 실행하지 않은 경우에는 점검 효과만 보고하고 내부 기여는 주장하지 않는다. 원문 직접 결합 및 쓰기 제거와 채택 후보의 동점·열세도 분리한다. 출처가 달라져도 실제 임베딩 변조량이 0인 입력을 따로 가려 관측된 요청에서 0이 아닌 변조를 실행했는지 검사한다.
 7. 이차 판독의 표현 전이 실패에 대응해 임베딩 세 필드의 단위벡터가 각각 훈련에 있는지 최대 내적 1−10⁻⁹ 이상으로 확인한다. 세 필드 모두 일치할 때만 이차를 쓰고 그 외에는 선형을 사용한다. 훈련 중에는 제외한 도구들의 필드를 사전에서 뺀다. 이 선택을 임베딩을 쓰는 모든 경로에 공통 제공하고 선형 고정 대조는 보존한다. 성능 개선을 이 선택만으로 RTM에 귀속하지 않는다.
+
+### GB10의 판정을 읽는 법
+
+GB10에서 동일한 도구와 사건에 훈련 때 본 표현과 처음 보는 표현을 각각 사용했다. 과거 이력에 따라 어떤 명령이 더 유력한지 추정하고, 필요한 경우에만 비용을 내고 출처나 명령을 확인한다. 이때 늘어난 적중과 그 뒤의 내부 계산이 늘린 적중을 분리했다. 두 표현은 물리적 사건과 관측 조건이 같다. 다른 표현에서 나온 답을 가져오지 않았다.
+
+도구 8개에서 각 16상황을 시험했다. 1,024판정은 각 상황을 두 언어·두 모드·두 표현으로 물은 결과다. 독립적인 시험 1,024건으로 간주하지 않았다. 관측은 같은 사건끼리 공유하고 한 도구 안에서는 정해진 개수만 오류가 생긴다. 순가치는 적중 수에서 검사 횟수의 1/64을 뺀 값이다. 이 가격에는 추가 층의 처리 시간이 들어 있지 않다.
+
+내부 경로는 같은 사건을 서로 다르게 말해도 개선이 유지되는지 살폈다. 초기 추정이 같아야 검사 비용과 추가 계산의 영향을 나눌 수 있다. 그래서 같은 추정과 검사 응답에 내부 계산만 적용한 경우를 별도로 비교했다. 시험 자료로 기울기·선택 규칙을 다시 맞추지 않았다. 소스의 정정은 첫 도구의 첫 모드가 참조하던 과거 출처 근거를 바꾼다. 정정 전후의 답 변화는 근거를 실제로 사용했다는 진단으로, 정답률 상승을 뜻하지 않는다.
+
+표의 '본 표현'은 명령과 마무리 문구를 훈련 도구에서도 썼다는 뜻이다. 검증 도구는 전부 새 도구다. '실행'은 해당 집단에서 한 번 이상 선택했다는 뜻이다. 검사에 따른 변화는 수동 신호까지만 썼을 때와 비교했다. 추가 계산의 변화는 **같은 검사까지 끝낸 직후**와 비교했다. 합산 순가치는 수동 단계부터 마지막 출력까지의 차이다. 각 행은 다른 행과 겹칠 수 있다.
+
+| 대조 기호 | 판독과 선택 |
+|---|---|
+| emb, linear, linWrite | 공통 임베딩, 선형 고정, 선형에서 출발하는 선택적 쓰기 |
+| l0, l2, l4 | 각 층의 무개입 원문을 바로 판독해 검사와 답을 선택 |
+| direct0, direct2 | 공통 검사를 마친 뒤, 필요한 경우 원문 0번 또는 2번으로 다시 판독 |
+| output | 두 실험 각각의 상호작용 단서를 내부 쓰기 없이 결합 |
+| written, mlp | 쓰기 직후 또는 1번 MLP 뒤 판독 |
+| removed, opposite, full | 후보와 같은 판독에서 쓰기 제거, 반대 방향으로 쓰기, 항상 쓰기 |
+
+공통 확률 합산을 다른 식으로 전개한 fold는 같은 내부 상태를 필요로 한다. 독립적인 대조 14개에 넣지 않았다. '한 상황 제외'와 '한 도구 제외'는 어느 하나를 빼도 적중 차이가 양수인 대조를 센다. 목록에서 빠졌으면 동점 또는 열세다. **앞선 대조의 개수는 정확도나 효과의 크기가 아니다.**
+
+#### GOLDENEYE · 0번 뒤 명령 마지막 토큰에 적용한 쓰기
+
+| 범위 | 추가 검사 종류 | 검사로 바뀐 적중 | 검사 순가치 변화 | 후속 계산 | 계산으로 바뀐 적중 | 합산 순가치 변화 |
+|---|---|---|---|---|---|---|
+| 본 표현 | 출처 | 증가 | 증가 | 실행 | 동점 | 증가 |
+| 새 표현 | 출처·명령 | 증가 | 증가 | 실행 | 증가 | 증가 |
+| 전체 | 출처·명령 | 증가 | 증가 | 실행 | 증가 | 증가 |
+| 강한 양 | 출처·명령 | 증가 | 증가 | 실행 | 증가 | 증가 |
+| 약한 양 | 출처·명령 | 증가 | 증가 | 실행 | 동점 | 증가 |
+| 약한 음 | 출처·명령 | 증가 | 증가 | 실행 | 증가 | 증가 |
+| 강한 음 | 출처·명령 | 증가 | 증가 | 실행 | 증가 | 증가 |
+
+| 기준 | 앞선 대조 수 | 앞선 대상 |
+|---|---:|---|
+| 개별 | 7/14 | emb, linear, linWrite, output, written, removed, opposite |
+| 본 표현 | 4/14 | linear, linWrite, removed, opposite |
+| 새 표현 | 5/14 | emb, linear, output, written, removed |
+| 한영 동시 | 10/14 | emb, linear, linWrite, l0, direct2, output, written, removed, opposite, full |
+| 두 모드 동시 | 7/14 | emb, linear, linWrite, output, written, removed, opposite |
+| 두 표현 동시 | 7/14 | emb, linear, linWrite, output, written, removed, opposite |
+| 한 상황 제외 | 7/14 | emb, linear, linWrite, output, written, removed, opposite |
+| 한 도구 제외 | 5/14 | emb, linear, linWrite, removed, opposite |
+
+| 비교 | 본 표현 | 새 표현 | 전체 |
+|---|---|---|---|
+| 임베딩만, 이차 − 선형 | 증가 | 감소 | 증가 |
+| 선택 계산, 이차 − 선형 | 증가 | 감소 | 증가 |
+| 선형 판독, 선택 계산 − 임베딩만 | 동점 | 증가 | 증가 |
+| 이차 판독, 선택 계산 − 임베딩만 | 동점 | 증가 | 증가 |
+| 두 계산 증분의 차이, 이차 − 선형 | 동점 | 감소 | 감소 |
+
+추가 검사에서도 내부 계산에서도 기존 오답을 고친 건과 새로 틀린 건이 모두 있었다. 본 표현에서는 내부 계산이 기존 적중을 어느 방향으로도 바꾸지 않았다. 새 표현에서는 둘 다 발생하고 고침이 더 많았다. 강한 양의 관계에서는 추가 계산이 고친 건은 있고 잃은 건은 없었다. 약한 양의 관계에서는 고침과 잃음이 상쇄됐다. 이차 판독의 전체 적중은 높았지만 선택적 쓰기가 더한 적중은 선형에서 더 컸다. 이 차이에는 판독에 따라 달라진 검사와 경로 선택도 함께 들어간다.
+
+- 약한 양과 약한 음 양쪽 모두 수동만 쓸 때, 출처를 아예 검사하지 않을 때, 출처를 매번 검사할 때보다 순가치가 높았다. 기준 이력을 주면 약한 음에서는 순가치가 올랐고 약한 양에서는 떨어졌다. 추정치 변화는 검사 선택과 응답 해석을 함께 바꾸므로 원인 하나로 좁힐 수 없다.
+- 매번 가장 유리해 보이는 검사를 하는 정책보다는 호출이 적었지만 순가치도 낮았다. 출처 확인 결과를 늘 강한 양으로 해석하는 정책과 비교하면 호출을 아끼고 순가치도 높였다. 네 집단에서 전부 출처 검사를 허용했으므로 허용 규칙이 효과를 냈다고 해석할 수 없다.
+- 이력 정정은 실제 요청에서 검사와 쓰기 여부, 방향과 이진 답을 바꿨다. 마무리의 같은 위치에서도 상태가 바뀌었다. 무관한 기록은 보존됐고 철회·재적용으로 상태·점수·경로·판정을 복원했다. fold는 모든 대응표에서 일치했다. 이 진단으로 전체 모델의 일반 능력 보존이나 자유 대화 전이를 판정하지 않았다.
+
+사전 등록 [413d9fb07](https://github.com/JDeun/relational-tool-memory/commit/413d9fb078a2bda795d22ffcbc90d22fc7c6f683) · 구현 [c0c456b69](https://github.com/JDeun/relational-tool-memory/commit/c0c456b69d02e646e53c7c24dc5026763f8ec44e) · [명령과 관측](../research/evaluations/rtm_repair_memodaydory_goldeneye_device.py) · [내부 쓰기](../research/evaluations/rtm_repair_memodaydory_goldeneye_capture.py) · [적합](../research/evaluations/rtm_repair_memodaydory_goldeneye_fit.py) · [선택](../research/evaluations/rtm_repair_memodaydory_goldeneye_policy.py) · [채점](../research/evaluations/rtm_repair_memodaydory_goldeneye_grade.py) · [실행](../research/evaluations/rtm_repair_memodaydory_goldeneye_worker.py)
+
+| 순서 | 장치 원본의 SHA256 | 연구 브랜치 커밋 |
+|---|---|---|
+| 1 | [seed](../research/results/rtm-dory2-goldeneye-413d9fb07/seed.sha256) | [62a93d01f](https://github.com/JDeun/relational-tool-memory/commit/62a93d01fb3cc236a5cdc52bb8f02f1659e8169a) |
+| 2 | [prompts](../research/results/rtm-dory2-goldeneye-413d9fb07/prompts.sha256) | [39b6ab46e](https://github.com/JDeun/relational-tool-memory/commit/39b6ab46e69cd1213a2b3417cd6570212ce074c2) |
+| 3 | [train](../research/results/rtm-dory2-goldeneye-413d9fb07/train.sha256) | [95ebf065b](https://github.com/JDeun/relational-tool-memory/commit/95ebf065b32d4fe605f069f8a39810606ca29a14) |
+| 4 | [capture](../research/results/rtm-dory2-goldeneye-413d9fb07/capture.sha256) | [9c81f176b](https://github.com/JDeun/relational-tool-memory/commit/9c81f176b115ef45a6eeb3f89ff693d7405ba745) |
+| 5 | [fit](../research/results/rtm-dory2-goldeneye-413d9fb07/fit.sha256) | [5511d0610](https://github.com/JDeun/relational-tool-memory/commit/5511d06107e38fd9c0c0c5cc11a04ac6288629fb) |
+| 6 | [probes](../research/results/rtm-dory2-goldeneye-413d9fb07/probes.sha256) | [44fd69b36](https://github.com/JDeun/relational-tool-memory/commit/44fd69b36bb5a4324da8d0f6e558a34ad0b7830f) |
+| 7 | [targets](../research/results/rtm-dory2-goldeneye-413d9fb07/targets.sha256) | [543841612](https://github.com/JDeun/relational-tool-memory/commit/543841612a02ee9bcb2494ae50c25001cb3dbcc3) |
+| 8 | [score](../research/results/rtm-dory2-goldeneye-413d9fb07/score.sha256) | [f0dfe7a8f](https://github.com/JDeun/relational-tool-memory/commit/f0dfe7a8f55f6d62b3bfff6f7570da14d7bad840) |
+
+#### WIGEON · 0번에 들어가기 전 마무리 절에 적용한 쓰기
+
+열림과 닫힘을 지시하는 새 도구에서 두 명령 전체의 임베딩 차이를 마무리 절에 반영한 뒤 0번을 실행했다. 본 표현에 유리했던 이차 판독을 세 필드가 훈련에서 모두 확인될 때만 사용했다. 원문 직접 계산에도 같은 선택을 허용했다. 도구·문구·배선·규칙과 개입 위치가 함께 바뀌어 앞 실험과의 차이를 위치 탓으로 돌릴 수 없다.
+
+**훈련에서 두 종류의 제외 조건을 함께 요구하자 추가 계산을 허용한 구간이 없었다.** 실제 요청에서 조건부 쓰기는 한 번도 실행되지 않았다. 공통 임베딩·쓰기 제거·출력 결합과 전체 적중 동점이었다. 강제로 항상 쓰면 두 표현 각각에서 임베딩보다 적중이 낮았다. 14개 중 5개를 앞선 결과는 검사와 공통 판독의 성과다. 강제 실행에서는 정정으로 내부 상태가 바뀌고 복원됐다. 선택 경로에서는 검사와 이진 답이 바뀌고 철회·재적용이 복원됐지만 내부 쓰기에 의한 변화로 볼 수 없다.
+
+약한 음에서는 검사 뒤 적중과 순가치가 낮아졌다. 출처 확인만 금지하면 순가치가 더 낮았으며 검사를 전부 생략하면 높았다. 기준 이력 사용과는 순가치 동점이었다. 두 후보 모두 정확도 기준을 통과하지 못해 채택하지 않았다. 처리 시간과 전체·추가 피크 메모리 우위는 검증되지 않았다.
+
+| 범위 | 추가 검사 종류 | 검사로 바뀐 적중 | 검사 순가치 변화 | 후속 계산 | 계산으로 바뀐 적중 | 합산 순가치 변화 |
+|---|---|---|---|---|---|---|
+| 본 표현 | 출처·명령 | 증가 | 증가 | 생략 | 동점 | 증가 |
+| 새 표현 | 명령 | 증가 | 증가 | 생략 | 동점 | 증가 |
+| 전체 | 출처·명령 | 증가 | 증가 | 생략 | 동점 | 증가 |
+| 강한 양 | 출처·명령 | 증가 | 증가 | 생략 | 동점 | 증가 |
+| 약한 양 | 명령 | 증가 | 증가 | 생략 | 동점 | 증가 |
+| 약한 음 | 출처·명령 | 감소 | 감소 | 생략 | 동점 | 감소 |
+| 강한 음 | 출처·명령 | 증가 | 증가 | 생략 | 동점 | 증가 |
+
+| 기준 | 앞선 대조 수 | 앞선 대상 |
+|---|---:|---|
+| 개별 | 5/14 | linear, linWrite, l0, written, full |
+| 본 표현 | 3/14 | linear, linWrite, full |
+| 새 표현 | 3/14 | l0, written, full |
+| 한영 동시 | 6/14 | linear, linWrite, l0, written, mlp, full |
+| 두 모드 동시 | 5/14 | linear, linWrite, l0, written, full |
+| 두 표현 동시 | 4/14 | linear, linWrite, l0, full |
+| 한 상황 제외 | 4/14 | linear, linWrite, l0, full |
+| 한 도구 제외 | 4/14 | linear, linWrite, l0, full |
+
+| 비교 | 본 표현 | 새 표현 | 전체 |
+|---|---|---|---|
+| 임베딩만, 일치도 선택 − 선형 | 증가 | 동점 | 증가 |
+| 선택 계산, 일치도 선택 − 선형 | 증가 | 동점 | 증가 |
+| 선형 판독, 선택 계산 − 임베딩만 | 동점 | 동점 | 동점 |
+| 일치도 선택 판독, 선택 계산 − 임베딩만 | 동점 | 동점 | 동점 |
+| 두 계산 증분의 차이, 일치도 선택 − 선형 | 동점 | 동점 | 동점 |
+
+사전 등록 [1765f2043](https://github.com/JDeun/relational-tool-memory/commit/1765f2043cc1a3ea62c13e7b3286f7418d8f56c9) · 구현 [e8a5117b7](https://github.com/JDeun/relational-tool-memory/commit/e8a5117b7f0807eba9723dc624057351947761f9) · [명령과 관측](../research/evaluations/rtm_repair_memodaydory_wigeon_device.py) · [내부 쓰기](../research/evaluations/rtm_repair_memodaydory_wigeon_capture.py) · [적합과 선택](../research/evaluations/rtm_repair_memodaydory_wigeon_fit.py) · [추가 판정과 실행](../research/evaluations/rtm_repair_memodaydory_wigeon_worker.py)
+
+공통 채점기는 GOLDENEYE와 같다. WIGEON에서는 '이차' 자리에 세 필드가 훈련 사전에 전부 있으면 이차를, 아니면 선형을 적용한 판독을 쓴다. 두 명령의 사전은 공유하고 마무리는 따로 확인한다. 내부 판독은 이차 릿지에서 세 값을 함께 보정했다. 같은 입력에 나온 두 명령의 평균이 같으면 마무리의 변조량도 0이므로 경로를 사용한 사실과 실제 임베딩 값이 달라진 사실을 별도로 확인했다.
+
+| 순서 | 장치 원본의 SHA256 | 연구 브랜치 커밋 |
+|---|---|---|
+| 1 | [seed](../research/results/rtm-dory2-wigeon-1765f2043/seed.sha256) | [d61c910e5](https://github.com/JDeun/relational-tool-memory/commit/d61c910e54120a9c5f2a6a904e0009f288f0f03c) |
+| 2 | [prompts](../research/results/rtm-dory2-wigeon-1765f2043/prompts.sha256) | [741895a97](https://github.com/JDeun/relational-tool-memory/commit/741895a97bd2b60ad198c83e3106945bdde159f0) |
+| 3 | [train](../research/results/rtm-dory2-wigeon-1765f2043/train.sha256) | [57e8f1cf2](https://github.com/JDeun/relational-tool-memory/commit/57e8f1cf27bd2362a453ec1f7ea3b992db808b5f) |
+| 4 | [capture](../research/results/rtm-dory2-wigeon-1765f2043/capture.sha256) | [4c331c8b0](https://github.com/JDeun/relational-tool-memory/commit/4c331c8b0ccca37b4dc8216c23f8d87f82778f36) |
+| 5 | [fit](../research/results/rtm-dory2-wigeon-1765f2043/fit.sha256) | [95159eaa4](https://github.com/JDeun/relational-tool-memory/commit/95159eaa4ba977b6c19406fbfefc7ef1f80c706d) |
+| 6 | [probes](../research/results/rtm-dory2-wigeon-1765f2043/probes.sha256) | [6a7d8ed9b](https://github.com/JDeun/relational-tool-memory/commit/6a7d8ed9bdc15786fd9ffe4cb8ae7e65efd473c7) |
+| 7 | [targets](../research/results/rtm-dory2-wigeon-1765f2043/targets.sha256) | [861aca21d](https://github.com/JDeun/relational-tool-memory/commit/861aca21d280dd468e065b8af90aff9079c1baa9) |
+| 8 | [score](../research/results/rtm-dory2-wigeon-1765f2043/score.sha256) | [8245e0efd](https://github.com/JDeun/relational-tool-memory/commit/8245e0efd1239ee7800fdf70b9c27489842fe98e) |
+
+### 맥에서 독립적으로 계산한 손실과 계산량
+
+#### SCOTER · 검사 선택이 틀린 경우와 해석이 틀린 경우
+
+출처를 바꾸면 정답이 바뀌며 명령과 마무리는 정확히 아는 별도 문제다. 실제 관측 법칙을 아는 최선의 순가치를 U, 추정치로 검사 여부만 정하고 실제 법칙으로 해석한 순가치를 V, 선택과 해석을 모두 추정치로 정한 순가치를 W라고 하자. U−W는 잘못 선택한 비용 U−V와 잘못 읽은 비용 V−W의 합이다. 각각 검사 여부를 최적화하고 해석을 최적화하므로 두 차이는 음수가 될 수 없다.
+
+허용한 이력 오차와 사전확률의 104가지 조합에서 6가지 정책을 비교했다. 수동 신호별 분해 1,248건과 직접 합산 624건이 일치했다. 조합 개수에 관한 결과이며 실제 도구에서 그만큼 자주 일어난다는 뜻은 아니다.
+
+| 정책 | 수동만 쓴 경우보다 순가치가 높은 조건 | 낮은 조건 | 실제 법칙의 최적 순가치에 미달 |
+|---|---:|---:|---:|
+| 이력 추정치 그대로 | 68 | 8 | 8 |
+| 약한 음이면 출처 검사를 생략 | 50 | 4 | 22 |
+| 방향별 한 건 오차에서 모두 이득일 때만 검사 | 64 | 0 | 12 |
+| 추가로 실제 법칙이 네 개의 대칭 분포 중 하나임을 알 때 | 68 | 0 | 0 |
+
+예를 들어 출처가 바뀔 확률이 4/16이고 검사 불일치가 6/16인데 두 방향 모두 5/16으로 추정하면, 비용을 내지 않을 때 3/4이던 기대 순가치가 753/1024로 낮아진다. 줄어든 15/1024 중 7/1024는 불필요한 검사 선택, 8/1024는 그 응답의 해석에서 발생했다. 한 건 오차에 보수적으로 대응하면 이 손해를 피하지만 다른 12조건에서 이득을 놓친다. 마지막 행은 가능한 법칙을 추가로 알려준 경우에만 성립한다.
+
+#### CANVASBACK · 한 번의 시험에서 오히려 손해를 보는 이유
+
+16자리의 전환과 오류 개수를 고정하고 서로 독립인 세 개의 마스크를 뽑는다. 한 자리에서 얻는 관측의 분포를 정확히 알더라도 남은 자리의 답은 사용하지 않는다. 자리별 최적 행동을 고른 다음 가능한 마스크를 조합수로 합산했다. 총 24조건 중 18조건에서 추가 검사의 기대 순가치가 양수였다. 이 가운데 14조건에서는 한 패널에서 순가치를 잃을 확률도 양수였다.
+
+출처 전환 6건, 수동 신호 오류 6건, 점검 모드 불일치 10건인 경우를 보자. 기대 순가치 증분은 16자리 전체를 합산한 적중 한 건의 가치 단위다.
+
+| 출처를 바꾸면 답이 달라지는 자리 | 기대 순가치 증분 | 적중 감소 확률 | 순가치 감소 확률 | 동일 결과 4회 복제 시 순가치 감소 확률 | 독립 4회 합산 시 순가치 감소 확률 |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 105/512 | 18.22% | 55.92% | 55.92% | 40.32% |
+| 8 | 105/256 | 18.06% | 50.94% | 50.94% | 26.54% |
+| 16 | 105/128 | 6.68% | 32.66% | 32.66% | 4.99% |
+
+평균으로는 이득인데도 한 번의 시험에서는 절반 이상 손해를 볼 수 있다. 같은 사건을 여러 표현으로 묻는 일은 표현에 대한 민감도를 알려준다. 독립인 사건을 더 확보했을 때의 효과를 대신하지는 못한다. 이 확률은 공개 모형에서 정확히 구한 값이다. GB10의 두 시험에서는 문구를 바꾸면 판독과 선택도 달라질 수 있어 이 수치를 그 시험의 오차율이나 신뢰도로 쓸 수 없다.
+
+#### SWAMPHEN · 개입 이전 계산을 공유할 때
+
+폭 8 무작위 Dory 8개에서 각각 16토큰짜리 입력 8개를 세 위치에 반복했다. 0번 직후 쓰기를 하면 1번 MLP에서 선택한 행만 달라졌고 마지막 행은 192회 모두 비트 단위로 같았다. 2번의 선형 주의를 지나면 마지막 행이 192회 모두 바뀌었다. 쓰기 전까지의 순환 행렬과 합성곱 이력을 보존하고 분기하면 두 경로를 모두 처음부터 실행했을 때와 최대 절대 차이 0으로 일치했다. 철회·재적용으로 각 출력과 상태를 복원했다.
+
+| 쓰는 행 번호 | 두 전체 실행 96행 중 생략한 층별 행 수의 합 | 0번을 이미 공유할 때 더 아끼는 행 | 분기점에 보존하는 원소 |
+|---:|---:|---:|---:|
+| 1 | 32 | 16 | 200 |
+| 7 | 38 | 22 | 248 |
+| 14 | 45 | 29 | 192 |
+
+번호는 0부터 센다. 분기점의 보존량은 순환 상태, 합성곱 이력, 두 명령 토큰과 공통 후속 MLP 행을 합친 것이다. 임시 텐서와 가중치는 빠져 있다. 중복 계산을 아낄 수 있지만 같은 최적화를 직접 계산에도 적용할 수 있다. 이 검산에는 언어 의미나 정답이 없으며 행 수가 Dory2.0 4B의 처리 시간이나 피크 RSS를 의미하지 않는다.
+
+### 재현과 다음 실험 · 원문에서 읽은 정보와 내부 쓰기의 기여
+
+[두 실험의 요약](dory-wording.md) · [원래 연구 구상](concept-freeze-v0.3.md)
+
+각 GB10 시험은 전체 생성 벤치마크에 앞서 실제 Dory2.0 4B의 초기 층으로 수행한 진단이다. 하나의 시험 안에서 원문과 토큰 수는 같다. 여러 분기와 정정을 확인하기 위해 쓰기 방향을 두 가지 모두 실행했다. 절약할 수 있는 연산을 실제로 생략한 서빙 실험은 수행하지 않았다. 시드부터 판정까지 각 단계에서 고정한 코드와 앞서 검증한 해시를 다시 확인했다. 검증 신호 수집 전에 모든 응답에 대한 선택과 예측을 봉인했다. 기기 안에서 적합과 채점을 다시 계산해 일치 여부를 확인했다.
+
+자동 승인 검토에서 이전 장치 원본의 반출이 거절돼 생성 자료는 GB10에만 두었다. 이 때문에 연구 브랜치에 원본도 보존한다는 요건은 충족하지 못했다. 장치가 만든 결과 파일 중 공개한 것은 단계별 SHA256뿐이다. 위 판정은 등록된 가설의 통과 여부를 정리했다. GitHub만으로는 기기상의 적중 수, 차이의 크기, 문항별 반례를 확인하거나 동일 시드의 시험을 재현할 수 없다. 같은 자료로 다시 적합·채점한 일치 검사는 새 분포에서의 독립 검증과 구분한다.
+
+아래 세 공개 검산은 각각 별도의 고정 구현을 아카이브에서 실행하고 결과 파일을 비교했다. 맥의 Python 3.13.13, PyTorch 2.15.0 환경이다. 앞의 두 검산은 표준 라이브러리만 쓴다.
+
+| 검산 | 등록 | 구현 | 결과 | 자료 |
+|---|---|---|---|---|
+| SCOTER | [2d757724c](https://github.com/JDeun/relational-tool-memory/commit/2d757724c89558e6fb2da86988d2f327ccbb0a02) | [a4d8e9c1e](https://github.com/JDeun/relational-tool-memory/commit/a4d8e9c1e0768a7a611f9282e29d88cb04f43718) | [1f2918f71](https://github.com/JDeun/relational-tool-memory/commit/1f2918f717fe85ebd420f48a80910ed7d16ae0e6) | [코드](../research/evaluations/rtm_repair_memodaydory_scoter.py) · [검사](../tests/test_repair_memodaydory_scoter.py) · [결과](../research/results/rtm-dory2-scoter-2d757724c/scoter.json) |
+| CANVASBACK | [2d757724c](https://github.com/JDeun/relational-tool-memory/commit/2d757724c89558e6fb2da86988d2f327ccbb0a02) | [a4d8e9c1e](https://github.com/JDeun/relational-tool-memory/commit/a4d8e9c1e0768a7a611f9282e29d88cb04f43718) | [d578af24c](https://github.com/JDeun/relational-tool-memory/commit/d578af24c4d1485e2ce29eb48b6ec56c699c58be) | [코드](../research/evaluations/rtm_repair_memodaydory_canvasback.py) · [검사](../tests/test_repair_memodaydory_canvasback.py) · [결과](../research/results/rtm-dory2-canvasback-2d757724c/canvasback.json) |
+| SWAMPHEN | [2d757724c](https://github.com/JDeun/relational-tool-memory/commit/2d757724c89558e6fb2da86988d2f327ccbb0a02) | [a4d8e9c1e](https://github.com/JDeun/relational-tool-memory/commit/a4d8e9c1e0768a7a611f9282e29d88cb04f43718) | [e7b4e1199](https://github.com/JDeun/relational-tool-memory/commit/e7b4e11992b5c25d9e543e7fe5d5394aa7ea12fa) | [코드](../research/evaluations/rtm_repair_memodaydory_swamphen.py) · [검사](../tests/test_repair_memodaydory_swamphen.py) · [결과](../research/results/rtm-dory2-swamphen-2d757724c/swamphen.json) |
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_scoter.py" > "$work/scoter.json"
+cmp "$work/scoter.json" research/results/rtm-dory2-scoter-2d757724c/scoter.json
+python3 -S "${dy}_canvasback.py" > "$work/canvasback.json"
+cmp "$work/canvasback.json" research/results/rtm-dory2-canvasback-2d757724c/canvasback.json
+python3 "${dy}_swamphen.py" > "$work/swamphen.json"
+cmp "$work/swamphen.json" research/results/rtm-dory2-swamphen-2d757724c/swamphen.json
+```
+
+다음에는 원문 0·2·4번의 직접 판독 중 무엇이 어떤 예에서 가장 강한지 훈련 도구를 통째로 뺀 예측에서 먼저 구한다. 그중 한 경로로 멈출 때와 동일한 원문 계산을 공유한 상태에서 학습된 관계에 따라 한 행만 바꿔 후속 상태를 갱신할 때를 비교한다. 두 쪽에 같은 조기 종료와 부분 실행을 허용한다. 임베딩에서 멈춘 경우의 오류만 고쳐서는 충분하지 않다. 개입이 없는 원문을 같은 위치와 차원에서 다시 읽어도 얻을 수 없는 고침을 분리한다.
+
+동일한 신규 사건에서 명령 단어를 본 적이 있는지, 부정의 어순을 본 적이 있는지, 마무리 규칙의 표현을 본 적이 있는지를 따로 바꾼다. 개입 선택에서 정답 쪽 분할 이름은 쓰지 않는다. 공동 판독 정책은 선형 고정·이차 고정·훈련 일치도에 따른 선택으로 나누고 검사를 마친 뒤의 예측에서 강한 원문 직접 계산의 고침과 잃음을 기록한다. 한 가지 부정 구조나 특정 언어에만 이득이 몰리는지도 본다. 약한 관계의 검사를 일괄 금지하지 않는다. 훈련 이력에서 적합한 방향별 오차 범위와 실제 비용으로 점검을 생략하는 조건을 검증한다.
+
+처리 비용을 줄이려면 큰 층을 실행하기 전에 결정해야 한다. 훈련 도구에서 관측별로 실제로 추가 읽기가 필요한 행과 마지막으로 필요한 층을 센다. 출처가 결정을 바꾸지 않는 경우에는 계산을 생략한다. 임베딩에서 멈추는 공통 경로에는 중복 문구와 릿지 기저의 정확한 축약도 허용한다. 추가로 보존하는 상태까지 포함해 예산과 맞지 않는 구조를 선별한다. 정확도 조건을 넘은 뒤에만 동일한 런타임에서 총시간과 피크 두 가지를 각각 3회 재고, 별개 사건 및 일반 질의에서 재검증한다.
