@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [첫 선택과 다음 근거](#첫-선택이-다음-관측과-기억을-바꿀-때) | 상황에 맞게 검사를 고르면 공동 적중이 늘었다. 순환식과 직접 곱은 같았고 신뢰도가 바뀌는 환경에 따라 유용한 검사도 달라졌다. |
 | [관계를 공유할 때와 분리할 때](#어떤-경험을-공유하고-언제-다시-확인할까) | 잘못 연결된 출처를 고쳐 두 답을 모두 맞힌 사건이 45개 늘었다. 같은 상태를 직접 계산해도 동일한 답이었다. 두 일반 출력을 빼서 읽는 방식은 저장 정밀도에 민감했다. |
 | [적은 이력의 전이](#원래-계산을-보존하는-쓰기와-새-도구의-적은-이력) | 어떤 관측을 짝지을지 배웠다. 조건 대칭이 맞으면 4번 쓰기가 조건별 경계보다 11개 더 맞혔고, 깨지면 77개 뒤졌다. 정확한 직접 전개와는 모두 동점이다. |
 | [기억을 읽는 방법과 비용](#네-상태가-필요한-관계와-행동의-비용) | 마지막 적중으로 학습한 쓰기, 재확인의 순가치, 갱신 전후의 판독을 구분했다. 열 노름을 사용하면 두 비트 직접식과 동점이었다. |
@@ -31962,3 +31963,167 @@ POMPANO의 새 조합에서는 부분별 신뢰도 갱신이 유리했지만, �
 **SKIPJACK**. 시드 2407001부터 25 간격으로 40개 새 흐름을 만든다. A=(14,2,15,14)/16, B=(10,6,6,9)/16이고 두 프로필을 각각 확률당 128건으로 교정한다. POMPANO의 네 시간 조건과 행동을 유지하되 앞 6묶음·중간 20묶음·복귀 6묶음으로 바꾼다. 각 묶음 16도구다. 동시 전환 모형 두 상태와 독립 전환 모형 네 상태를 동시에 보존한다. 두 모형의 초기 질량은 같고, 모형 내부에서 균등하게 나눈다. 매 시점 이력과 주문한 응답으로 모형과 그 안의 상태를 공동 갱신한다. 각 모형 내 전환은 1/16을 유지하고 모형 자체는 흐름 내에서 고정이다.
 
 세 보조 헤드의 순환식과 직접 곱, 동시만 사용, 독립만 사용, 매 묶음 시작에 모형 질량만 반반으로 되돌리기, 선택한 검사로 다음 묶음을 갱신하지 않기를 비교한다. 시점별 모형 확률, 행동과 답 변화, 실현 적중과 기대 순가치를 POMPANO처럼 기록한다. 네 조건을 같은 비중으로 합쳐 순가치 기댓값과 공동 적중이 두 단일 모형 및 반반 초기화 각각보다 높고 한 흐름을 빼도 기대 순가치 우위가 남는지 본다. 각 조건의 손실과 직접식 차이는 따로 확인한다.
+
+### 결과 · 먼저 필요한 질문을 고르는 효과
+
+**새 근거를 어디서 얻을지 고르는 정책은 유용했다. 내부 구현의 독자적 이득은 발견하지 못했다.** 과거 기록의 출처를 확인하는 일, 같은 기록을 다시 계측하는 일, 실제 조건을 바꾸는 일이 각각 유리한 상황이 있었다. 현재 환경에서 어느 검사를 신뢰할지 잘못 판단하면 검사를 하나 더 허용해도 성적이 낮아졌다. 아래의 비용은 과제에 정한 점수다. 지연 시간이나 메모리 측정값으로 바꿔 해석할 수 없다.
+
+#### 관측을 반복할 때의 한계
+
+HERRING에서 최초 보고 두 개를 본 뒤 중단과 추가 행동을 고르면 25개 조건 중 7개에서 최선 고정 행동보다 순가치가 높았다. 명령 성공률 3/4, 판독 정확도 1일 때 보고가 다르면 중단하고 같을 때만 재명령했다. 항상 재명령한 경우와 적중은 31/32로 같고 비용만 3/128 줄었다. 고정 재명령의 적중은 고정 재판독보다 16조건에서 높고 9조건에서 같았다. 비용을 빼면 재명령이 6조건, 재판독이 19조건에서 높았다.
+
+TARPON에서는 독립 실행 횟수를 늘려도 관측 분포가 같은 가설을 구분하지 못한다. 다음 표의 상한은 관측 분포를 정확히 안다고 가정할 때다.
+
+| 매번 얻는 정보 | 4회 뒤 세 설정 적중 | 세 설정 상한 | 센서 정확도 포함 아홉 설정 상한 |
+|---|---:|---:|---:|
+| 결과 1회 | 689/1152 | 7/9 | 5/9 |
+| 같은 결과 2회 | 12233/18432 | 7/9 | 7/9 |
+| 결과 1회와 실행 계측 | 6899/9216 | 8/9 | 8/9 |
+| 결과 2회와 실행 계측 | 29220049/37748736 | 8/9 | 8/9 |
+
+결과 센서가 무작위이고 명령이 항상 성공할 때 원인 X와 U는 실행 표시를 더해도 구분되지 않는다. GRAYLING은 **틀렸을 확률이 높은 기록**과 **지금 확인하면 새 답이 개선되는 기록**을 분리했다. 아래는 이력과 질문을 전부 적분한 확률이다. 고침과 잃음은 확인 전 답 기준이다. 표의 최선 대조는 중단·고정 위치·교환 확률 우선·불확실성 우선 중 가장 높은 순가치다. 매번 검사하는 방식과 개선 폭이 비용을 넘을 때만 실행하는 방식을 함께 비교했다. 후보와 같은 기준으로 위치를 고르되 무조건 한 번 확인하는 방식까지 대조에 추가하면 마지막 열은 차례로 +0.199, +0.660, +0.622다.
+
+| 교환 확률 | 검사율 | 고침 | 잃음 | 최선 대조 대비 순가치 차이 × 100 |
+|---|---:|---:|---:|---:|
+| 1/8 | 7.29% | 2.25% | 1.26% | +0.199 |
+| 1/4 | 15.48% | 4.17% | 1.97% | +0.662 |
+| 1/2 | 20.43% | 7.85% | 2.37% | +1.793 |
+
+#### 두 답을 다 맞히는 정책과 강한 대조
+
+AMBERJACK에서 첫 답을 고정하면 공동 적중에 기여하는 원인 후보는 세 개다. 둘째 질문의 부호가 모두 같은 경우 하나와 한 좌표만 다른 경우 셋을 반대 부호와 짝지을 수 있다. 최적 답의 질량은 전자에서 S, 후자에서는 각 좌표 질량과 나머지 합 중 큰 값이다. S의 절반을 넘는 좌표는 최대 하나이므로 평균은 (3S+max(0,2M−S))/4다. 8개 방향을 모두 계산한 정수 검산과 일치했다. 첫 답은 추가 증거로 쓰지 않는다.
+
+| 교정과 평가 | 첫째 / 둘째 | 공동 / 8,192 | 고정 중 공동 최선 | 중단 대비 고침 / 잃음 | 중단 대비 순가치 차이 |
+|---|---:|---:|---:|---:|---:|
+| 같은 분포 | 6,752 / 6,959 | 6,338 | 6,270 | 312 / 128 | +143.49 |
+| 이동 | 6,066 / 6,193 | 5,301 | 5,271 | 332 / 224 | +55.79 |
+
+두 분포 모두 중단이 고정 행동 중 순가치 최선이었다. 환경을 하나씩 빼도 순가치 차이의 최솟값은 각각 +125.89, +42.26이었다. 연결 확인을 택한 도구에서 교환 유무 적중은 1,059→1,357/1,547과 888→1,009/1,475였다. 두 번째 분포에서 396개를 고치고 275개를 잃었다. 개별 적중 합을 최적화한 경우 공동 적중은 6,180과 5,122까지 떨어졌지만 둘째 답만 보면 7,142와 6,392로 더 나았다.
+
+WAHOO에서는 새 이력으로 정책을 먼저 고정하고 가능한 검사 응답과 둘째 질의를 참 분포로 적분했다. 표는 검사 하나를 금지해 다시 최적화한 대조 대비 **도구당 기대 순가치 차이 × 100**이다.
+
+| 조건 | 개입 허용 효과 | 재계측 허용 효과 | 연결 확인 허용 효과 | 실행을 항상 성공으로 가정한 대조 대비 |
+|---|---:|---:|---:|---:|
+| 같은 분포 | +0.679 | +0.078 | +0.339 | +0.100 |
+| 이동 | +0.376 | +0.158 | −0.106 | +0.130 |
+
+옮긴 분포에서는 연결 확인을 허용하면 기대 공동 적중률도 0.456%p 감소했다. 24환경 중 5곳에서만 순가치가 높았다. 정해진 한 행동보다 낫다는 것만으로 모든 검사 종류가 유용하다고 볼 수 없다.
+
+#### 내부 상태와 직접식의 대조
+
+YELLOWTAIL에서는 4번 옆의 관계 상태가 이력으로부터 원인별 질량을 누적한다. 과거 세 묶음의 행동과 피드백은 지우지 않는다. 확인한 보고가 들어오면 같은 묶음에서 나온 증거의 결합 우도를 다시 계산한다. 같은 이력에 독립 관측으로 두 번 곱하는 오류를 피하기 위해서다. 첫 질문에서 확정한 답과 행동은 모두 동일하게 두고 둘째 답만 바꿨다.
+
+| 분포별 4,096도구 | 첫째 | 둘째 | 공동 | 새 보고 무시 때 공동 | 공동 고침 / 잃음 | 정수 직접과 다른 답 |
+|---|---:|---:|---:|---:|---:|---:|
+| 같은 분포 | 3,376 | 3,486 | 3,171 | 3,071 | 150 / 50 | 0 |
+| 이동 | 3,004 | 3,102 | 2,648 | 2,574 | 149 / 75 | 0 |
+
+총 3,015회 유료 관측에서 질량과 임시 열이 바뀌었고 둘째 답은 585개가 달라졌다. 이 중 공동 적중을 299개 고치고 125개 잃었다. 첫 답이 틀린 경우에는 둘째 답을 바꿔도 공동 적중이 늘지 않는다. 관계 열 제거·반전의 공동 적중 합은 각각 3,205와 561이다. 원래 헤드에 전용 판독을 적용하면 3,178개였다. 첫 답과 정책을 공유했으므로 이 수치로 독립 베이스 모델의 성능을 판단할 수 없다.
+
+- 8,192개 모두 정수식, 임시 열의 직접 내적, 내부 경로가 일치했다. 동률은 없었다. 일반 캐시와 철회·재적용은 전부 복원됐다. 일반 과제 성능을 보인 결과로 확대하지 않는다.
+- 도구당 관측 원장 30바이트, 보조 질량 48바이트, 임시 열 24바이트다. 거래 식별자·계측 응답·중간 텐서·8성분 추출 벡터는 별도다. 코드에서 최초 3회, 확인 4회, 철회 3회, 재적용 4회로 순환 함수가 14회 호출된다. 각 호출은 세 좌표를 처리한다. 이 횟수는 일괄 처리에서 한 도구가 거치는 계산이며 실제 지연과 피크 RSS는 측정하지 않았다.
+- BONITO에서는 정렬 부호를 아는 마지막 질의에 양의 질량 세 개가 만들 수 있는 응답표가 7종이었다. 3비트면 된다. 절반보다 큰 좌표 셋 중 하나, 과반 좌표 없는 다수결 하나, 절반 경계 셋이다. 0을 허용하면 10종이고 정렬 정보도 합치면 양수 38종, 음이 아닌 경우 50종이다. 정정 없이 최종 답만 남길 때의 한계다.
+- 예를 들어 (1,1,1)과 (3,3,5)는 처음 응답표가 같다. 첫 질량을 절반으로 줄인 다음 (−,−,+)를 물으면 각각 음수와 양수다. 양수 질량에서 세 축 중 하나를 반감할 수 있고 생략도 허용하면 97가지 상태가 필요했다. 직접 계산에도 같은 축약을 허용해야 한다.
+
+#### 어느 과거 경험을 다시 믿을 것인가
+
+SPRAT에서 이전과 새 교정의 차이가 1/8보다 클 때만 이전 표본을 버리자 두 분포 모두 6,144건 중 공동 적중이 이전 유지보다 25개 적었다. 24환경의 교정비 96을 포함한 순가치 차이는 −121.73과 −121.59다. 이 임계값은 기각한다.
+
+MUREX에서 한 묶음의 두 입력 합과 차이에 첫 보고를 각각 곱한 벡터를 만들었다. 같은 도구의 독립 두 묶음을 쓰면 합·합 내적의 기댓값은 (2r−1)²이고, 합·차 내적은 그 값의 (1−2p)배였다. r>1/2이면 모집단에서 r과 p를 역산할 수 있다. r=1/2이면 p가 사라지고 방향 제약을 풀면 r과 1−r이 반대 역할로 같은 분포를 만든다. 명령 성공률 q와 계측 정확도 m은 과거 이력만으로 알 수 없다. 무작위로 확인한 교환과 실행 표시의 부호 평균은 각각 (2p−1)(2m−1), (2q−1)(2m−1)이다. 108설정 중 36개는 이 순서로 네 변수를 복원했다. 제한된 격자의 우연한 구분까지 세면 56개다.
+
+STONEFISH에서는 의심 신호를 보고 확인한 자료만 모으면 실제 오류가 1/8인 환경에서도 양성 비율이 7/32에서 1/2로 높아진다. 64건에서 환경 적중은 선별과 확인을 함께 계산하면 97.49%, 의심 신호만 쓰면 95.03%, 둘을 독립으로 취급하면 87.55%, 선별된 응답만 무작위처럼 쓰면 53.83%였다. 마지막 방식은 더 많이 모아도 두 환경 모두에서 오류가 많은 쪽이라고 판정하게 된다.
+
+OPAH에서는 처음과 마지막 8묶음씩은 평시이고 중간 16묶음만 조건을 달리했다. 각 행은 독립 흐름 12개로 도구 6,144개다. 검사 응답은 현재 도구의 둘째 답과 다음 묶음의 환경 판단에 사용했다.
+
+| 중간 조건 | 전체 공동 | 평시 고정 대비 고침 / 잃음 | 중간 / 복귀 공동 차이 | 응답을 다음 판단에서 빼면 공동 |
+|---|---:|---:|---:|---:|
+| 평시 | 4,774 | 12 / 16 | −1 / 0 | 4,770 |
+| 알려진 이동 | 4,387 | 87 / 73 | +21 / −4 | 4,389 |
+| 미등록 조합 | 4,252 | 74 / 101 | −24 / −4 | 4,250 |
+
+알려진 이동 때도 응답을 다음 판단에 넣지 않는 쪽이 2개 더 맞혔다. 미등록 조합에서 중간 마지막의 대안 환경 확률 평균은 0.898이었다. 두 가설 중 하나를 자신 있게 골라도 두 가설이 모두 부정확할 수 있다. 이 정책의 전체 우위는 기각한다.
+
+#### 함께 바뀌는 신뢰도와 따로 바뀌는 신뢰도
+
+POMPANO에서 이전 기록 쪽의 r,p와 검사 장치 쪽의 q,m을 나눠 네 조합에 확률을 부여했다. r은 현재 결과의 잡음에도 영향을 준다. 표는 두 프로필만 함께 바꾸는 대조와 비교한다. 한 행은 흐름 10개, 도구 5,120개다. 기대 순가치는 실제로 도달한 과거를 고정한 뒤 현재 도구의 응답과 둘째 질문만 적분해 합한 값이다. 전환 자체의 장기 효과 전체를 적분한 값은 아니다.
+
+| 중간 조건 | 공동 | 두 프로필 공동 | 고침 / 잃음 | 기대 순가치 차이 | 흐름 하나 제외 최솟값 |
+|---|---:|---:|---:|---:|---:|
+| 그대로 | 4,587 | 4,587 | 9 / 9 | −2.99 | −3.06 |
+| 검사 쪽만 변경 | 4,527 | 4,508 | 42 / 23 | +20.23 | +17.57 |
+| 이력 쪽만 변경 | 3,592 | 3,564 | 63 / 35 | +12.41 | +10.18 |
+| 모두 변경 | 3,597 | 3,602 | 37 / 42 | −6.28 | −6.13 |
+
+두 새 조합에서 각각 열 흐름 모두 기대 순가치가 높았다. 각각 하나씩의 기존 프로필에서 부분을 가져와 조립할 수 있는 합성 과제다. 임의 환경 전이로 해석하지 않는다.
+
+후속 SKIPJACK은 새 확률과 전환 시점에서 두 모형의 신뢰도까지 추정했다. 40흐름의 20,480개 중 공동 14,259개로, 동시 전환 전용 14,244개와 독립 전환 전용 14,246개를 웃돌았다. 하지만 후자보다 기대 순가치가 1.90 낮았다. 매번 두 모형을 반반으로 되돌리는 대조와의 기대 차이도 +0.28에서 한 흐름을 제외하면 최저 −0.17이 됐다. 사전 기준을 통과하지 못했다.
+
+세 흐름 실험은 보조 순환식만 사용했다. 폭 8의 무작위 모델에서 0~4번 층을 통과한 YELLOWTAIL과 구분한다. 모두 직접 곱과 선택한 행동과 두 답이 전부 같았다. 수치상 중심화한 로그 우도는 −30 아래를 잘라내고 선택에는 1e−12 허용치를 뒀다. 후보에서 하한에 걸린 갱신은 없었고, 응답 뒤 직접 곱과 확률 최대 차이는 1.52e−14 이하였다. **현재 방식에서는 순환 갱신이 우도의 좌표별 곱으로 전개된다.** 같은 계산을 하는 강한 직접식에 대한 정확도 우위가 없어 세 차례의 자원 비교와 독립 채택 시험은 열지 않았다.
+
+#### 잘못된 보고 한 건을 고칠 때
+
+GARFISH에서는 환경 0에서 A와 B의 양성 확률을 7/8과 3/8, 환경 1에서 5/8과 1/8로 뒀다. 384가지 정정 중 이미 실행한 명령까지 다시 선택하고 원래 응답을 붙이면 312가지에서 최종 환경 확률이 달라졌고 다음 명령도 81가지에서 바뀌었다. 최대 차이는 약 0.273이었다. 원래 명령을 고정한 순차 재생과 구간 행렬 합성은 384가지 모두 정정·철회·재적용에서 일치했다. 길이 6에 패딩 두 자리를 넣은 트리는 행렬 15개를 보관하고 수정마다 잎 하나와 행렬곱 세 번을 갱신한다. 이는 확률에 따른 발생 빈도나 실제 시간 측정치가 아니다.
+
+### 재현과 다음 실험 · 어떤 정보를 줄이면 다음 정정이 불가능해질까
+
+맥 Python 3.13.13과 PyTorch 2.15.0에서 등록 후 구현을 고정하고, 각 커밋에서 추출한 파일로 실행했다. 아래 14개 결과는 별도 작업 디렉터리에서 바이트 단위로 재현했다. 이 재실행은 표본을 늘리지 않는다. 환경을 공유한 도구나 같은 도구의 두 답·다른 경로는 독립 반복으로 세지 않는다. 고침과 잃음은 해당 대조에서 후보로 바꾼 방향이다. 학습·평가는 합성 도구에 한정된다.
+
+| 실험 | 등록 | 구현 | 결과 커밋 | 자료 |
+|---|---|---|---|---|
+| HERRING | [d4ae1fc0c](https://github.com/JDeun/relational-tool-memory/commit/d4ae1fc0c72c2e57b6524fff6cf0d7b8359a4250) | [017247624](https://github.com/JDeun/relational-tool-memory/commit/01724762417803c3d4a8f473e4a67dfc5acfddeb) | [3a528f0af](https://github.com/JDeun/relational-tool-memory/commit/3a528f0af8df71e0cb695f0874c17780d66b0631) | [코드](../research/evaluations/rtm_repair_memodaydory_herring.py) · [검사](../tests/test_repair_memodaydory_herring.py) · [결과](../research/results/rtm-dory2-herring-d4ae1fc0c/herring.json) |
+| GRAYLING | [d4ae1fc0c](https://github.com/JDeun/relational-tool-memory/commit/d4ae1fc0c72c2e57b6524fff6cf0d7b8359a4250) | [017247624](https://github.com/JDeun/relational-tool-memory/commit/01724762417803c3d4a8f473e4a67dfc5acfddeb) | [41ebe664c](https://github.com/JDeun/relational-tool-memory/commit/41ebe664c97034fe945119dfa63a2938f6f2038f) | [코드](../research/evaluations/rtm_repair_memodaydory_grayling.py) · [검사](../tests/test_repair_memodaydory_grayling.py) · [결과](../research/results/rtm-dory2-grayling-d4ae1fc0c/grayling.json) |
+| TARPON | [d4ae1fc0c](https://github.com/JDeun/relational-tool-memory/commit/d4ae1fc0c72c2e57b6524fff6cf0d7b8359a4250) | [017247624](https://github.com/JDeun/relational-tool-memory/commit/01724762417803c3d4a8f473e4a67dfc5acfddeb) | [3ef0de401](https://github.com/JDeun/relational-tool-memory/commit/3ef0de401a69be45d22e3522795e416f8a08fe1d) | [코드](../research/evaluations/rtm_repair_memodaydory_tarpon.py) · [검사](../tests/test_repair_memodaydory_tarpon.py) · [결과](../research/results/rtm-dory2-tarpon-d4ae1fc0c/tarpon.json) |
+| AMBERJACK | [3e89eae58](https://github.com/JDeun/relational-tool-memory/commit/3e89eae58c0784f4adb637cf074305b61885dd4c) | [ba8b03d80](https://github.com/JDeun/relational-tool-memory/commit/ba8b03d8030b8f9f3796e3454a079dbe3c15be8d) | [1dc150cff](https://github.com/JDeun/relational-tool-memory/commit/1dc150cff5c43841dc62537859913bf64cacf1f6) | [코드](../research/evaluations/rtm_repair_memodaydory_amberjack.py) · [검사](../tests/test_repair_memodaydory_amberjack.py) · [결과](../research/results/rtm-dory2-amberjack-3e89eae58/amberjack.json) |
+| BONITO | [7736fefb0](https://github.com/JDeun/relational-tool-memory/commit/7736fefb09d0018f08a219966954ba47911d7815) | [1b91663d6](https://github.com/JDeun/relational-tool-memory/commit/1b91663d62d2b02eb1b11f96b1f7c4bb1ffb25f4) | [451dd250f](https://github.com/JDeun/relational-tool-memory/commit/451dd250f864896a9aab63f7ba9bb24f00288b21) | [코드](../research/evaluations/rtm_repair_memodaydory_bonito.py) · [검사](../tests/test_repair_memodaydory_bonito.py) · [결과](../research/results/rtm-dory2-bonito-7736fefb0/bonito.json) |
+| WAHOO | [7736fefb0](https://github.com/JDeun/relational-tool-memory/commit/7736fefb09d0018f08a219966954ba47911d7815) | [1b91663d6](https://github.com/JDeun/relational-tool-memory/commit/1b91663d62d2b02eb1b11f96b1f7c4bb1ffb25f4) | [78290ab62](https://github.com/JDeun/relational-tool-memory/commit/78290ab6257135ae35df46cb1e9cbd2dbc3b092f) | [코드](../research/evaluations/rtm_repair_memodaydory_wahoo.py) · [검사](../tests/test_repair_memodaydory_wahoo.py) · [결과](../research/results/rtm-dory2-wahoo-7736fefb0/wahoo.json) |
+| SPRAT | [7736fefb0](https://github.com/JDeun/relational-tool-memory/commit/7736fefb09d0018f08a219966954ba47911d7815) | [1b91663d6](https://github.com/JDeun/relational-tool-memory/commit/1b91663d62d2b02eb1b11f96b1f7c4bb1ffb25f4) | [32868221c](https://github.com/JDeun/relational-tool-memory/commit/32868221c61c3beb1d1558491ee0dadef9d3aa6a) | [코드](../research/evaluations/rtm_repair_memodaydory_sprat.py) · [검사](../tests/test_repair_memodaydory_sprat.py) · [결과](../research/results/rtm-dory2-sprat-7736fefb0/sprat.json) |
+| YELLOWTAIL | [3ae4bdbf1](https://github.com/JDeun/relational-tool-memory/commit/3ae4bdbf1192b138cdc706e1cbccfa660cbc7bae) | [1b91663d6](https://github.com/JDeun/relational-tool-memory/commit/1b91663d62d2b02eb1b11f96b1f7c4bb1ffb25f4) | [f2b700727](https://github.com/JDeun/relational-tool-memory/commit/f2b70072723b3b7e1a4b50c75a14dc30e123741f) | [코드](../research/evaluations/rtm_repair_memodaydory_yellowtail.py) · [검사](../tests/test_repair_memodaydory_yellowtail.py) · [결과](../research/results/rtm-dory2-yellowtail-3ae4bdbf1/yellowtail.json) |
+| MUREX | [b307d08a0](https://github.com/JDeun/relational-tool-memory/commit/b307d08a03566957d4eb22b2f82587cf32135fee) | [4e0676222](https://github.com/JDeun/relational-tool-memory/commit/4e0676222c0db827e4761748fe6221786b3d2cf8) | [3a7794d97](https://github.com/JDeun/relational-tool-memory/commit/3a7794d973db304813ff074ad7e0ec65c0a21a17) | [코드](../research/evaluations/rtm_repair_memodaydory_murex.py) · [검사](../tests/test_repair_memodaydory_murex.py) · [결과](../research/results/rtm-dory2-murex-b307d08a0/murex.json) |
+| STONEFISH | [b307d08a0](https://github.com/JDeun/relational-tool-memory/commit/b307d08a03566957d4eb22b2f82587cf32135fee) | [4e0676222](https://github.com/JDeun/relational-tool-memory/commit/4e0676222c0db827e4761748fe6221786b3d2cf8) | [8a5fb4a0e](https://github.com/JDeun/relational-tool-memory/commit/8a5fb4a0e657d359f801a46146261042f417e68b) | [코드](../research/evaluations/rtm_repair_memodaydory_stonefish.py) · [검사](../tests/test_repair_memodaydory_stonefish.py) · [결과](../research/results/rtm-dory2-stonefish-b307d08a0/stonefish.json) |
+| OPAH | [b307d08a0](https://github.com/JDeun/relational-tool-memory/commit/b307d08a03566957d4eb22b2f82587cf32135fee) | [4e0676222](https://github.com/JDeun/relational-tool-memory/commit/4e0676222c0db827e4761748fe6221786b3d2cf8) | [66022f29e](https://github.com/JDeun/relational-tool-memory/commit/66022f29e463030b81ab91ec80574f38f4224c06) | [코드](../research/evaluations/rtm_repair_memodaydory_opah.py) · [검사](../tests/test_repair_memodaydory_opah.py) · [결과](../research/results/rtm-dory2-opah-b307d08a0/opah.json) |
+| POMPANO | [b224b1c86](https://github.com/JDeun/relational-tool-memory/commit/b224b1c86a4c28e4ef4e9a5bd21d814657bcdde2) | [dc119a5ac](https://github.com/JDeun/relational-tool-memory/commit/dc119a5acf48386edfa60298cbe7f196449b4748) | [0e9b91f91](https://github.com/JDeun/relational-tool-memory/commit/0e9b91f91827ce6f78235cba12e7bb1d20d7bf6d) | [코드](../research/evaluations/rtm_repair_memodaydory_pompano.py) · [검사](../tests/test_repair_memodaydory_pompano.py) · [결과](../research/results/rtm-dory2-pompano-b224b1c86/pompano.json) |
+| GARFISH | [b224b1c86](https://github.com/JDeun/relational-tool-memory/commit/b224b1c86a4c28e4ef4e9a5bd21d814657bcdde2) | [dc119a5ac](https://github.com/JDeun/relational-tool-memory/commit/dc119a5acf48386edfa60298cbe7f196449b4748) | [d3d675877](https://github.com/JDeun/relational-tool-memory/commit/d3d6758774f2102d1b47f5a536728ddc03cd6ed4) | [코드](../research/evaluations/rtm_repair_memodaydory_garfish.py) · [검사](../tests/test_repair_memodaydory_garfish.py) · [결과](../research/results/rtm-dory2-garfish-b224b1c86/garfish.json) |
+| SKIPJACK | [3900c022d](https://github.com/JDeun/relational-tool-memory/commit/3900c022d5f45ad8644f89ec9de66db8b9fd6d28) | [051235d01](https://github.com/JDeun/relational-tool-memory/commit/051235d01d49f5ca3b6998bc1d22d62a06347a78) | [cb6ea813e](https://github.com/JDeun/relational-tool-memory/commit/cb6ea813e1440bc4d5d880f170e70202bcc83dcf) | [코드](../research/evaluations/rtm_repair_memodaydory_skipjack.py) · [검사](../tests/test_repair_memodaydory_skipjack.py) · [결과](../research/results/rtm-dory2-skipjack-3900c022d/skipjack.json) |
+
+저장소 루트에서 다음과 같이 검산한다.
+
+```sh
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_herring.py" > "$work/herring.json"
+cmp "$work/herring.json" research/results/rtm-dory2-herring-d4ae1fc0c/herring.json
+python3 -S "${dy}_grayling.py" > "$work/grayling.json"
+cmp "$work/grayling.json" research/results/rtm-dory2-grayling-d4ae1fc0c/grayling.json
+python3 -S "${dy}_tarpon.py" > "$work/tarpon.json"
+cmp "$work/tarpon.json" research/results/rtm-dory2-tarpon-d4ae1fc0c/tarpon.json
+python3 "${dy}_amberjack.py" > "$work/amberjack.json"
+cmp "$work/amberjack.json" research/results/rtm-dory2-amberjack-3e89eae58/amberjack.json
+python3 -S "${dy}_bonito.py" > "$work/bonito.json"
+cmp "$work/bonito.json" research/results/rtm-dory2-bonito-7736fefb0/bonito.json
+python3 "${dy}_wahoo.py" > "$work/wahoo.json"
+cmp "$work/wahoo.json" research/results/rtm-dory2-wahoo-7736fefb0/wahoo.json
+python3 "${dy}_sprat.py" > "$work/sprat.json"
+cmp "$work/sprat.json" research/results/rtm-dory2-sprat-7736fefb0/sprat.json
+python3 "${dy}_yellowtail.py" > "$work/yellowtail.json"
+cmp "$work/yellowtail.json" research/results/rtm-dory2-yellowtail-3ae4bdbf1/yellowtail.json
+python3 -S "${dy}_murex.py" > "$work/murex.json"
+cmp "$work/murex.json" research/results/rtm-dory2-murex-b307d08a0/murex.json
+python3 -S "${dy}_stonefish.py" > "$work/stonefish.json"
+cmp "$work/stonefish.json" research/results/rtm-dory2-stonefish-b307d08a0/stonefish.json
+python3 "${dy}_opah.py" > "$work/opah.json"
+cmp "$work/opah.json" research/results/rtm-dory2-opah-b307d08a0/opah.json
+python3 "${dy}_pompano.py" > "$work/pompano.json"
+cmp "$work/pompano.json" research/results/rtm-dory2-pompano-b224b1c86/pompano.json
+python3 -S "${dy}_garfish.py" > "$work/garfish.json"
+cmp "$work/garfish.json" research/results/rtm-dory2-garfish-b224b1c86/garfish.json
+python3 "${dy}_skipjack.py" > "$work/skipjack.json"
+cmp "$work/skipjack.json" research/results/rtm-dory2-skipjack-3900c022d/skipjack.json
+```
+
+2026년 12월 27일 12시 00분 KST에 GB10의 잠금 두 개가 비어 있었고 TANDEM 디렉터리는 없었다. 최초 요청과 허용된 재시도가 자동 승인 검토 시간 초과로 실행 전에 중단되어 이번에는 새 GB10 실험을 시작하지 않았다. 장치에서 생성한 원본을 장치에만 보관하고 SHA256만 공개하므로 장치 외부의 원본 보존과 완전한 재현은 충족하지 못한다.
+
+다음에는 새 관측 이전의 압축과 마지막 답 전용 압축을 분리한다. 여섯 가설 안에서는 정수 곱과 응답표가 강한 대조다. 질문을 보고 계산한 방향을 모델에 넣는 대신, 언어 모델의 실제 중간 표현을 다음 질의로 사용하고 아직 정해지지 않은 연속값 도구 반응과 결합하는 구조를 시험한다. 같은 중간 표현과 학습 자료는 직접 계산도 쓸 수 있어야 한다. 과거의 특정 행동·성공·실패·반례를 삭제하거나 출처를 고친 뒤 실제로 남은 후속 관측을 보존하고 정확 재생과 비교한다. 개입으로 과거 행동이 달라졌을 때의 가상 응답을 실제 자료에 덧붙이지 않는다. 어느 변수가 함께 변할지를 배우려면 둘을 구분할 수 있는 검사를 선택하는 비용과 뒤의 여러 질의에 미치는 보상을 함께 비교한다. 내부 계산을 그대로 더 싸게 전개할 수 있으면 그 경로를 먼저 증명하고 대조에 넣는다.
