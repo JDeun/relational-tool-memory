@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [GB10 출처 정정과 검사 비용](#gb10에서-출처를-바꾼-판정과-과거-기록의-정정) | 정정과 철회로 실제 답을 복원했다. 검사 후 13개 대조를 앞섰지만 같은 연산을 축약한 직접식과 동점이었고 검사 전보다 적게 맞혔다. |
 | [검사 비용과 기록 정정](#검사-비용을-반영한-관계-갱신과-반례-선택) | 과거 구매를 유지하면 정정과 철회로 상태를 복원했다. 검사 자체가 달라지면 답만 확정되는 상황과 보류해야 하는 상황이 갈렸다. |
 | [도구 변화와 측정 오류](#과거의-오류와-현재-도구의-변화를-구분하는-관계-기억) | 도구와 장치의 연관을 학습해 검사 횟수를 줄인 결과와 직접 전개의 동점을 구분했다. 두 장치의 최적 중단, 과거 교정과 반전도 검증했다. |
 | [새 원인과 교정 검사](#관측하지-못했던-원인과-바뀐-출처를-구분하는-검사) | 맥 합성 도구에서 교정 후 411개를 더 맞혔으나 같은 변환을 직접 적용해도 답이 전부 같았다. 새 원인을 후보에 넣지 않고도 여덟 답을 전부 맞힐 수 있었다. |
@@ -33775,3 +33776,137 @@ cmp "$work/knifetail.json" research/results/rtm-dory2-knifetail-f8dec4fab/knifet
 **ESCOLAR**. PLATY의 무검사 대비 최악의 이득을 기준으로, 극단 두 개와 38개 선택을 모두 비교하는 비용을 줄인다. 신호가 D에만 의존하며 E와 조건부 독립이라고 가정한다. 어떤 신호 분기에서든 반전을 선택할 때의 추가 적중 기댓값은 해당 분기에서 (보정이 필요할 질량 − 불필요할 질량)이다. 이 차이는 x가 커질수록 증가하지 않으므로 무검사 대비 최악은 항상 가장 큰 x일 것이다. 같은 주변분포를 가진 불확실한 두 극단 중 하나만 쓰고, 두 번째 신호부터 역순으로 중단 가치를 비교하면 같은 동점 규칙으로 비용이 가장 낮은 최적 호출과 답을 복원할 수 있다고 예측한다. 임의 확률 혼합이 최악의 추가 이득을 키울 수 있는지도 판정한다.
 
 새로운 5×5 주변확률 격자 (1·3·5·7·9)/16, 각 3가지 허용 구간(전체·독립의 양쪽 절반·독립 이하), 두 신호의 4가지 새 잡음·복사 조건, 비용 1/128·1/32에서 정수 계산을 38행 직접 열거와 대조한다. 모든 관측 조합에서 응답·호출의 동일 여부를 검사한다. e≥d/2인 조건에서 전체 구간의 보수적인 정책이 검사를 생략하는 이유를 증명하고, 신호와 의미 오류에 조건부 의존이 있으면 보장이 깨지는 예를 찾는다. 거친 수학 연산 수와 완성된 규칙의 표현만 비교하며 실제 지연이나 RSS 개선으로 환산하지 않는다.
+
+### GB10에서 확인한 TANDEM의 효과와 한계
+
+[등록 0a3cafd18](https://github.com/JDeun/relational-tool-memory/commit/0a3cafd18152b9510e98183a48e60e96b2a484b1) · 구현 [2d6e2327c](https://github.com/JDeun/relational-tool-memory/commit/2d6e2327c4b648b049c446ba61097324ea303045) · [판독기](../research/evaluations/rtm_repair_memodaydory_tandem_fit.py) · [채점 기준](../research/evaluations/rtm_repair_memodaydory_tandem_grade.py)
+
+실제 Dory2.0 4B의 임베딩과 0·2·4번 상태를 추출했다. 내부 방식은 0번 뒤 네 행에 압축된 표상 중 두 곳에 공통 성분과 관계에 따른 차이를 각각 기록하고 실제 1·2번을 실행했다. GB10 CPU FP32, 추출 4스레드다. 전체 모델의 문장 생성이나 GPU 처리량을 평가한 실험은 아니다. 각 분할에 8개 도구와 128상황, 한국어·영어 256문장, 2개 모드 512요청이 있다. 언어와 모드를 독립 표본으로 늘려 세지 않았다.
+
+| 고정 기준 | 내부가 엄격하게 앞선 대조 수 | 우위가 확인되지 않은 대조 |
+|---|---:|---|
+| 교란 전 | 0/14 | 전체 |
+| 검사 전 | 3/14 | emb · l2 · l4 · embBit · l0Bit · l2Bit · l4Bit · unweighted · product · removed · fold |
+| 검사 후 | 13/14 | fold |
+| 한영 동시 적중 | 8/14 | emb · l0 · l2 · l4 · output · fold |
+| 한 상황 제외 | 12/14 | opposite · fold |
+| 한 도구 제외 | 11/14 | l0 · opposite · fold |
+| 반전 조건 두 모드 | 2/14 | emb · l0 · l2 · l4 · embBit · l0Bit · l2Bit · l4Bit · product · output · opposite · fold |
+| 유지 조건 두 모드 | 1/14 | emb · l0 · l2 · l4 · embBit · l0Bit · l2Bit · l4Bit · unweighted · product · removed · opposite · fold |
+
+emb와 l0·l2·l4는 임베딩과 각 층에서 학습한 연속 직접 계산이다. Bit는 명령을 이진화하는 대조다. unweighted는 표본 균등, product는 연속 곱, output은 뒤쪽 층 없이 보정, removed는 차이 성분의 출처 방향을 0으로, opposite은 반대로 설정한 경로다. removed는 공통 쓰기를 남긴다. 이 표의 분모 14는 대조 방법 수다. 적중률이 아니며 미통과에는 동점과 열세가 섞여 있다.
+
+- **정정 후 답 복원**. 이번에는 과거 사건의 출처를 교체하자 0번 뒤 쓰기와 2번 상태, 판독 점수, 일부 이진 판정까지 달라졌다. 무관한 상태와 판독은 유지됐다. 철회와 재적용으로 상태와 점수가 복원됐다. 정정한 모든 답이 맞았다는 뜻은 아니다.
+- **정확 축약**. fold는 내부와 같은 정보를 받아 2번 출력 투영에 앞서 네 행을 두 행으로 모은다. 선형 투영과 가중합의 순서를 바꿀 수 있다. 이 경로와 내부 판정이 전부 같아 엄격한 동시 우위가 불가능했다. 단지 2번 층이 불필요하다고 결론 내릴 수 없다.
+- **추가 검사의 역효과**. 선택적 검사는 매번 한 번 묻는 방식보다도 총호출 수가 적었고 두 번째 신호가 필요한 경우도 있었다. 항상 두 번 묻는 경우에 비해 적중과 비용 차감 후 가치가 모두 높았다. 그러나 무검사나 한 번 고정에 비해 적중이 낮았고 비용 차감 후에도 이기지 못했다. 의미 오류와 교란의 결합을 추정한 선택은 최악의 결합을 가정한 대조보다 좋았으나 독립 가정과 교란만 보는 대조에는 우위를 보이지 못했다.
+- **판정**. 검사 후 13개보다 좋아도 무검사 대비 손실을 지우지 못한다. 한영 동시 적중과 도구 제외도 통과하지 못했다. 이 단계에서는 전체 베이스·42번과의 3회 자원 비교와 독립 일반화 시험을 열지 않았다. 추출 과정의 시간이나 호출 절감을 RTM의 처리 시간·메모리 절감으로 환산하지 않는다.
+
+| 단계 | SHA256 기록 | 커밋 |
+|---|---|---|
+| 1 | [seed](../research/results/rtm-dory2-tandem-0a3cafd18/seed.sha256) | [f862fcf7f](https://github.com/JDeun/relational-tool-memory/commit/f862fcf7f5654820ec8c3cfd13451ddc9719ab72) |
+| 2 | [prompts](../research/results/rtm-dory2-tandem-0a3cafd18/prompts.sha256) | [02a0c570d](https://github.com/JDeun/relational-tool-memory/commit/02a0c570d192633e0d3df716f162a5d3efdb1338) |
+| 3 | [train](../research/results/rtm-dory2-tandem-0a3cafd18/train.sha256) | [961ba2bb5](https://github.com/JDeun/relational-tool-memory/commit/961ba2bb526756ec7c436d871349012605a5212e) |
+| 4 | [capture](../research/results/rtm-dory2-tandem-0a3cafd18/capture.sha256) | [60a26a7ff](https://github.com/JDeun/relational-tool-memory/commit/60a26a7ff458c28e294e43f5531c3a32276c1e88) |
+| 5 | [fit](../research/results/rtm-dory2-tandem-0a3cafd18/fit.sha256) | [f2f603b8e](https://github.com/JDeun/relational-tool-memory/commit/f2f603b8ed21c106cdf6b5d69139a5f7672dbbc2) |
+| 6 | [probes](../research/results/rtm-dory2-tandem-0a3cafd18/probes.sha256) | [36b83c625](https://github.com/JDeun/relational-tool-memory/commit/36b83c625a66df3c5a9df9c741a2b664f46c56fb) |
+| 7 | [targets](../research/results/rtm-dory2-tandem-0a3cafd18/targets.sha256) | [a2222caf6](https://github.com/JDeun/relational-tool-memory/commit/a2222caf63fa40ab81801668e299a17ef66f54e0) |
+| 8 | [score](../research/results/rtm-dory2-tandem-0a3cafd18/score.sha256) | [7928aff0a](https://github.com/JDeun/relational-tool-memory/commit/7928aff0a9c19bf39089b933ed19f9211c46e822) |
+
+각 단계는 고정 구현과 선행 해시를 커밋 아카이브로 전달해 GB10에서 확인한 뒤 실행했다. 예측과 확인 규칙은 계측과 검증 정답을 열기 전에 확정했다. 여덟 단계가 게시한 파일은 SHA256뿐이다. 장치에서 다시 판독하고 채점해 동일함을 확인했으며 사전 등록한 202개 비교와 상태 12개·판독 6개의 통과 여부만 확인했다. 원본과 점수는 장치에 남아 있고 외부에서 해시만으로 결과를 재현할 수 없다.
+
+### 정정 전에 어떤 정보를 남길 것인가
+
+**MAHSEER**. [위치만 알려 준 이전 반례](dory-probe-value.md)에서 한 걸음 더 나아가 정정 전 부호까지 알려 줬다. 관측 강도가 달라지면 현재 결합분포와 그 부호를 함께 줘도 충분하지 않을 수 있다. 미리 제시한 두 경로의 현재 E[UV]는 정확히 −1/21이었고 현재 결합분포도 같았다. 두 번째 값 −를 +로 정정하자 첫 경로는 −9/1949, 둘째는 7/1613이 됐다. V는 UV의 경로와 독립이고 평균은 1/2이므로 최종 U의 예측이 갈렸다.
+
+각 시각의 강도를 a, 그때의 숨은 부호 UV를 w, 원래 관측을 x, 정정값을 y라 하자. 철회하면 y=0이다. 우도비 (1+ayw)/(1+axw)는 w가 두 값을 가지므로 A+Bw다. 마지막 상태별로 당시 w의 조건부 기댓값을 보관하면 사후확률을 A+B E[w]로 재가중하고 정규화할 수 있다. 시각별 원본을 재생하는 직접식도 같은 정보를 복원할 수 있다. 다른 시점의 연속 정정은 이 한 번의 계산만으로 보장하지 않는다.
+
+- 강도 가변 조건에서 32개 이력이 22개 현재 결합분포로 모였다. 위치·옛 부호·현재 분포가 같은 묶음 중 8개에서 정정 뒤 분포가, 4개에서 답까지 달라졌다. 위치를 균등하게 고른 모형에서 답이 모호한 확률은 45/1024다. 제시한 두 경로는 수학적 구성이다.
+- 강도 117/256 고정 조건에서는 정확한 유리수 사후분포로 모든 이력을 역산할 수 있었다. 이 조건에서 충돌은 없었다. 각 강도 조건의 160개 정정과 철회·복원·재적용을 모두 검산했다. 정밀도와 역산 비용을 무시한 결과를 실제 압축률로 해석하지 않는다.
+
+**GURNARD**. 폭 8 무작위 Dory에서 한 방향을 덮어써 2·3번을 한 차례만 통과시켰다. 독립 배선 8개마다 훈련 1,024건, 선택 256건, 시험 512건을 썼다. 각 시험 경로는 계측 한 번 후 하나의 부호만 보존한다. 판독 벡터를 덮어쓸 방향에 직교시켜 원래 성분이 대체값에 섞이지 않도록 했다.
+
+| 맥 합성 4,096건 | 적중 | 덮어쓰기가 고침 · 잃음 | 한 배선 제외 최소 차이 |
+|---|---:|---:|---:|
+| 덮어쓰기 | 2,674 | 0 · 0 | 0 |
+| 같은 덮어쓰기의 직접 계산 | 2,674 | 0 · 0 | 0 |
+| 더하기 | 2,732 | 264 · 322 | −66 |
+| 학습한 입력 직접식 | 2,752 | 260 · 338 | −87 |
+| 같은 장치 선택을 준 입력 직접식 | 2,695 | 206 · 227 | −32 |
+| 학습한 출력 보정 | 2,729 | 283 · 338 | −65 |
+| 쓰기 제거 | 2,037 | 1,326 · 689 | +532 |
+| 선택 반전 | 2,394 | 1,139 · 859 | +221 |
+| 생성식을 아는 대조 | 2,828 | 202 · 356 | −145 |
+
+모든 사건에서 2번 상태가 달라졌고 계측을 정정하면 3,781개 답이 달라졌다. 원래 1번 출력과 선택·응답을 보존한 경로는 4,096건 모두 철회와 재적용을 검산했다. 현재 자료형 기준으로 64+16=80바이트를 별도로 둔다. 덮어쓴 값과 원래 좌표 하나에서 역산할 때 최대 오차는 1.12×10⁻¹⁵ 미만이지만 3,721건은 비트 단위로 같지 않았다. 사라진 좌표의 보존 비용이 있고 더하기와 입력 직접식에도 뒤져 기각했다. 4B 자원 측정값은 아니다.
+
+### 무검사를 기준으로 검사 가치를 계산하기
+
+**MINNOWTAIL**. 첫 신호가 같을 때 둘째 신호 양쪽에서 답이 같다면 두 번째 검사를 생략한다. 첫 신호 어느 쪽에서도 추가 관측 없이 같은 답을 내면 첫 검사도 생략한다. 검사 비용이 양수라면 도달 가능한 가지에서 이런 생략이 유리하다. 도달하지 않는 가지는 비용이 같을 때 원래의 동점 순서를 지킨다. 따라서 38개 중 16개만 비교해도 최적 선택을 유지한다. 비용과 순가치가 동점일 때는 원래 순서로 고른 다음 기본 답을 합쳐야 한다. 답부터 뒤집고 동점을 해소하면 선택이 달라질 수 있다.
+
+| 단계가 알려진 경우 | 검사 전 | 첫 신호 후 | 둘째 신호 후 |
+|---|---:|---:|---:|
+| 전체 38개 규칙의 구별 가능한 상태 | 38 | 6 | 2 |
+| 불필요한 지출 제거 후 | 16 | 4 | 2 |
+| 고정 길이 최소 비트 | 4 | 2 | 1 |
+
+가능한 후속 신호에서 답이나 남은 호출 횟수가 다르면 서로 다른 정보가 필요하다. 상태에 번호를 붙이면 이 하한을 달성한다. 네 신호 조합의 양의 확률 지지 집합 15개를 따로 검산했다. 이 수치는 확정된 적응형 판정 한 건의 정보량이다. 모든 대조의 응답, 사건 이력, 표, 해독기와 실제 메모리 할당량은 별도다.
+
+**PLATY**. 고정한 주변확률과 계측 모형에서 훈련과 시험의 오류 연관이 달라질 수 있다. 완전히 같은 전이 조건을 합치고 남은 84개에 대해 훈련 16건에서 우연히 함께 틀리는 수의 분포를 적분했다. 표는 무검사로 원래 답을 유지하는 대조와 비교한 조건 수다. 조건 간 발생 빈도는 모른다.
+
+| 정책 | 기대 적중 하락 | 비용 후 기대 이득 | 비용 후 기대 손실 | 최적 이득을 전부 놓침 |
+|---|---:|---:|---:|---:|
+| 관측된 겹침으로 추정 | 25 | 39 | 29 | 2 |
+| 독립 쪽으로 절반 축소 | 21 | 44 | 26 | 0 |
+| 독립 가정 | 12 | 44 | 12 | 4 |
+| 최악의 절대 순가치 최대화 | 19 | 46 | 22 | 2 |
+| 무검사 대비 최악의 추가 순가치 최대화 | 0 | 7 | 0 | 41 |
+
+마지막 정책은 원래 답 유지도 후보이므로 최악의 추가 순가치를 0 이상으로 만들 수 있다. 하지만 이익을 얻을 수 있는 48개 조건 중 41개를 놓쳤다. 이는 알려진 주변확률과 신호 법칙을 전제로 한 결과다. GB10에서 관찰한 손실의 원인을 이 검산만으로 특정할 수 없다.
+
+**ESCOLAR**. 두 신호를 묶은 결과를 s, 교란 D가 각각 0·1일 때의 신호 확률을 p₀·p₁이라 쓴다. D가 주어지면 신호와 의미 오류 E가 독립이라고 가정한다. 해당 결과에서만 답을 뒤집는 추가 적중량은 다음과 같다.
+
+$$
+g_s(x)=(2e+d-1-2x)p_0 + (d-2x)p_1.
+$$
+
+고정된 규칙의 호출 비용은 겹침 x에 의존하지 않는다. 모든 규칙에서 추가 순가치는 x가 커질수록 증가하지 않는다. 따라서 최악의 추가 이득은 같은 상단에서 발생하며 임의의 확률 혼합으로도 이 최적값을 높일 수 없다. 상단 한 곳에서 마지막 네 잎의 부호, 첫 신호 두 갈래의 중단, 마지막으로 처음부터 묻지 않을지를 역순으로 정한다. 양 끝에서 각각 38개 규칙을 대조한 계산과 600조건의 2,400개 신호별 응답·호출이 전부 일치했다. 이 계산은 직접식에도 적용된다.
+
+- **예측 수정**. 전체 허용 구간에서 e≥d/2면 항상 검사를 생략할 수 있다는 예상은 해당 152조건 중 6개에서 틀렸다. 예컨대 e=9/16, d=1/16, 완전한 계측과 비용 1/128이면 첫 신호에 따라 반대로 처리하면 7/128의 순이익이 있다. 2e≤1+d까지 함께 적용하면 두 계수가 모두 0 이하가 된다. 해당 144조건에서는 전부 원래 답을 유지했다.
+- **가정 위반**. d=3/8, e=x=1/8에서 첫 신호가 교란의 절반을 잡고 오탐이 없어도 의미 오류가 그 절반에 몰리면 문제가 된다. 비용 1/32에서 예상 순이익 +1/32가 실제 −3/32로 뒤집힌다. 두 주변확률 외에 신호의 오류가 어떤 사건에 몰리는지 기록해야 한다.
+
+### 재현과 다음 실험 · 한 번의 판독으로 검사를 선택하고 기록을 보존하기
+
+[GB10 판정과 맥 검산 요약](dory-history-revision.md). 아래는 공개 합성과 수학 검산만 재현한다. 맥 Python 3.13.13, NumPy 2.5.5, PyTorch 2.15.0을 사용했다. 구현을 고정한 다음 각 커밋의 아카이브에서 실행하고 결과 커밋과 마지막 묶음에서 다시 실행해 모두 바이트 단위로 대조했다.
+
+| 실험 | 등록 | 구현 | 결과 커밋 | 자료 |
+|---|---|---|---|---|
+| MAHSEER | [ecf98ec3b](https://github.com/JDeun/relational-tool-memory/commit/ecf98ec3bd3af1ded46aceeaf0c109507056f5a7) | [adf13cd98](https://github.com/JDeun/relational-tool-memory/commit/adf13cd98f99eeda48dce6b1914ac04af436d143) | [0e6b4a4a7](https://github.com/JDeun/relational-tool-memory/commit/0e6b4a4a76b25c6061a62c40e0ba4bd7511915ba) | [코드](../research/evaluations/rtm_repair_memodaydory_mahseer.py) · [검사](../tests/test_repair_memodaydory_mahseer.py) · [결과](../research/results/rtm-dory2-mahseer-ecf98ec3b/mahseer.json) |
+| MINNOWTAIL | [ecf98ec3b](https://github.com/JDeun/relational-tool-memory/commit/ecf98ec3bd3af1ded46aceeaf0c109507056f5a7) | [adf13cd98](https://github.com/JDeun/relational-tool-memory/commit/adf13cd98f99eeda48dce6b1914ac04af436d143) | [0571d2a54](https://github.com/JDeun/relational-tool-memory/commit/0571d2a54f4ca941855bb72c9dcf5c2b06262746) | [코드](../research/evaluations/rtm_repair_memodaydory_minnowtail.py) · [검사](../tests/test_repair_memodaydory_minnowtail.py) · [결과](../research/results/rtm-dory2-minnowtail-ecf98ec3b/minnowtail.json) |
+| GURNARD | [ecf98ec3b](https://github.com/JDeun/relational-tool-memory/commit/ecf98ec3bd3af1ded46aceeaf0c109507056f5a7) | [adf13cd98](https://github.com/JDeun/relational-tool-memory/commit/adf13cd98f99eeda48dce6b1914ac04af436d143) | [b989f1b7c](https://github.com/JDeun/relational-tool-memory/commit/b989f1b7cbffefcbdb72e1c6b4c3662d42fc800a) | [코드](../research/evaluations/rtm_repair_memodaydory_gurnard.py) · [검사](../tests/test_repair_memodaydory_gurnard.py) · [결과](../research/results/rtm-dory2-gurnard-ecf98ec3b/gurnard.json) |
+| PLATY | [eb25dccc0](https://github.com/JDeun/relational-tool-memory/commit/eb25dccc0c0038a5ae7d35b73d778e0cce7f3550) | [29125131c](https://github.com/JDeun/relational-tool-memory/commit/29125131c97f8e714671b724a673f70b267b5f86) | [0e90d0edc](https://github.com/JDeun/relational-tool-memory/commit/0e90d0edcd2fa03e2440bb5f955f50711a2119fd) | [코드](../research/evaluations/rtm_repair_memodaydory_platy.py) · [검사](../tests/test_repair_memodaydory_platy.py) · [결과](../research/results/rtm-dory2-platy-eb25dccc0/platy.json) |
+| ESCOLAR | [9e980f5a5](https://github.com/JDeun/relational-tool-memory/commit/9e980f5a5e3dddccd45ad254f011be68f40b7fed) | [0feb79dd9](https://github.com/JDeun/relational-tool-memory/commit/0feb79dd971d7f113da8680a8f4b2f9ec81a1944) | [543292539](https://github.com/JDeun/relational-tool-memory/commit/543292539740232c571d05743d227d550637db43) | [코드](../research/evaluations/rtm_repair_memodaydory_escolar.py) · [검사](../tests/test_repair_memodaydory_escolar.py) · [결과](../research/results/rtm-dory2-escolar-9e980f5a5/escolar.json) |
+
+마지막 결과 커밋 기준으로 저장소 루트에서 실행한다.
+
+```sh
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_mahseer.py" > "$work/mahseer.json"
+cmp "$work/mahseer.json" research/results/rtm-dory2-mahseer-ecf98ec3b/mahseer.json
+python3 -S "${dy}_minnowtail.py" > "$work/minnowtail.json"
+cmp "$work/minnowtail.json" research/results/rtm-dory2-minnowtail-ecf98ec3b/minnowtail.json
+python3 "${dy}_gurnard.py" > "$work/gurnard.json"
+cmp "$work/gurnard.json" research/results/rtm-dory2-gurnard-ecf98ec3b/gurnard.json
+python3 -S "${dy}_platy.py" > "$work/platy.json"
+cmp "$work/platy.json" research/results/rtm-dory2-platy-eb25dccc0/platy.json
+python3 -S "${dy}_escolar.py" > "$work/escolar.json"
+cmp "$work/escolar.json" research/results/rtm-dory2-escolar-9e980f5a5/escolar.json
+```
+
+다음 GB10 실험은 기존 데이터와 분리된 도구·문구·시드에서 진행한다. 정정에 필요한 개별 근거를 남기고 같은 사전 학습 관계로 확인 정책을 배운다. TANDEM의 문제를 분리하기 위해 학습 도구 내부에서만 관측한 오류의 결합을 이용하고, 추가 호출이 무검사보다 불리하면 보류하는 정책을 독립 가정과 교란만 교정하는 대조에도 공평하게 허용한다. 입력·직접·내부 경로별로 해당 도구를 완전히 제외한 훈련 예측을 사용해 오류를 추정한다.
+
+원래의 네 행 선형 합과 순서만 다른 연산을 반복하지 않는다. 다음 후보는 관계를 이용해 투영 전에 읽을 위치와 남길 상태를 고르고 같은 위치 선택도 직접 대조에 허용한다. 알고리즘이 같은 연산을 더 작게 표현한 경로와 모든 답이 같다면 정확도 기준은 통과하지 못한다. 그때도 유지해야 하는 상태, 계측 비용, 앞뒤 층의 연산이 줄어드는 부분은 분리해 기록한다.
