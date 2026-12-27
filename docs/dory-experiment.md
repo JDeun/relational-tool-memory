@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [새 원인과 교정 검사](#관측하지-못했던-원인과-바뀐-출처를-구분하는-검사) | 맥 합성 도구에서 교정 후 411개를 더 맞혔으나 같은 변환을 직접 적용해도 답이 전부 같았다. 새 원인을 후보에 넣지 않고도 여덟 답을 전부 맞힐 수 있었다. |
 | [재확인과 과거 문맥](#첫-확인이-다음-검사와-과거-문맥의-사용을-바꿀-때) | 과거 이력의 신뢰도 갱신이 도움이 됐으나 같은 직접식과 동률이었다. 4개 단위 갱신이 16개보다 낫다는 결과는 재현되지 않았다. |
 | [연속 관측과 중간 표현](#연속-관측을-모델의-중간-표현으로-읽을-때) | 추가 관측과 질의 학습, 과거 관측의 철회와 좌표 복원, BF16 저장, 아홉 가설의 신뢰도를 검사했다. 내부 판독과 같은 학습값을 쓰는 직접식의 판정은 같았다. |
 | [첫 선택과 다음 근거](#첫-선택이-다음-관측과-기억을-바꿀-때) | 상황에 맞게 검사를 고르면 공동 적중이 늘었다. 순환식과 직접 곱은 같았고 신뢰도가 바뀌는 환경에 따라 유용한 검사도 달라졌다. |
@@ -32901,3 +32902,229 @@ U=X₁ XOR X₂, V=Y XOR Z로 두면 δ=0에서 두 사건의 확률은 같다. 
 주 정책과 항상 세 번의 적중과 비용, 원 보고·한 번·두 번 대비 변화, 극성별 고침과 잃음, 직접 대조와 상태 복원을 검사한다. 세 번째만으로 첫 두 개의 일치를 뒤집을 수 없으므로 항상 세 번과 같아야 한다. 같아진다면 불필요한 검사를 아끼는 규칙은 직접 계산에도 똑같이 적용한다.
 
 **MUDFISH**. BIGNOSE 검사에서 한 가지 방식만 반복할 위험을 구분한다. L은 균등 부호다. 같은 도구의 같은 교정 장치를 쓰면 공통 반전이 생길 수 있다. 장치 두 개마다 독립적으로 확률 q로 생기며 도구 안에서 고정이다. 그 외에 각 검사마다 독립 오류 1/8이 있다. 응답은 L에 그 장치의 공통 반전과 독립 오류의 부호 둘을 곱한 값이다. q는 0,1/16,1/8,1/4,3/8,1/2다. 최대 세 번 교정하고 L을 맞히는 순가치에서 한 번의 가격은 0,1/128,1/32,1/8이다. 한 장치만 사용한 최선, 두 장치 선택과 중단을 허용한 최선, 첫 장치에서 두 번 묻고 다르면 같은 장치에서 한 번 더 묻는 규칙과 다른 장치에 묻는 규칙, 처음부터 서로 다른 장치에 묻고 다르면 첫 장치에 한 번 더 묻는 규칙을 유리수로 대조한다. 최종 답은 사후 최빈값이고 동점 양수다. 행동 동점은 중단, 작은 장치 번호 순이다. 고정 규칙에서는 조건에 따라 세 번째를 묻되 그보다 먼저 중단하지 않는다. 장치별 독립을 무시하면 올바른 증거량을 어떻게 과대평가하는지 같은 장치 세 보고가 모두 양일 때 사후확률까지 검산한다.
+
+### 판정 · 답을 복원한 뒤에도 원인 가설을 확인할 이유
+
+**정답 여덟 개를 모두 맞혀도 새 원인을 발견했다는 결론은 성립하지 않았다.** 과거와 다른 출처를 알아내려면 같은 도구의 두 센서를 함께 확인해야 했다. 같은 검사를 반복할 때는 장치 자체에 공통으로 생기는 오류도 구분해야 한다. 맥의 작은 모델에서는 보고를 이용해 중간 상태를 바꾸자 보고를 제거한 경로보다 적중이 늘었다. 직접 계산이 같은 효과를 재현했다. 도구를 다시 확인하는 정책과 내부 구조의 판정은 나누었다.
+
+#### 두 출처를 구별하는 관측
+
+BASSLET의 배선 분포에서 한쪽만 보면 랭크가 4다. 양쪽의 단일 확률을 모두 합쳐도 7이고, 한쪽 명령을 더 반복해도 같다. 한쪽에서 얻는 함수는 네 가지 상태에 관한 함수 공간 안에 있다. 상수 1이 양쪽에 중복되므로 합의 차원은 7을 넘지 않는다. 나머지 아홉 방향은 각 쪽의 세 가지 비상수 부호 함수를 하나씩 곱한 것이다. 오류율 1/8이면 각 부호의 기댓값에 3/4가 곱해져 방향이 사라지지 않는다. 교차 쌍 부분집합 512개에서 k개 쌍을 추가한 랭크는 7+k였다. 출처가 같은 비율만 필요하면 명령 0·3을 같은 도구에 묻는 한 쌍으로 충분하고 이 관측군 안에서는 그 쌍이 필요하다. 전체 분포에는 아홉 쌍이 다 필요했다.
+
+COWFISH의 두 도구 문제 16설정에서는 명령 2에 이어 어느 응답이 와도 5를 고르면 한 도구당 비용 전 13/4개를 맞혔다. 당장 최적인 나무를 고른 방식이 두 도구 최적과 모두 같았다. 구별할 수 있는 가설이 늘어도 다음 선택이 달라지지 않는 예다.
+
+SPADEFISH에서 X는 두 출처 보고가 같은 사건, Y와 Z는 각각 별도 검사로 한쪽 보고 둘이 다른 사건이다. 같은 오류율이라는 조건에서 X와 Y의 값이 다를 때 어느 쪽이 1인지 비교하면 귀무에서 공정한 동전이 된다. 오류율을 1/8로 고정해 해석한 X 단독 규칙과 비교했다.
+
+| 실제 공통 오류율 | X 단독 거짓 경보 | X·Y 불일치 이용 거짓 경보 |
+|---|---|---|
+| 1/16 | 0.24% | 2.45% |
+| 1/8 | 3.27% | 3.32% |
+| 1/4 | 74.98% | 3.69% |
+| 3/8 | 99.54% | 3.75% |
+
+검사 비용 한도 256까지의 최초 통과 확률이다. 실제 오류 1/8과 새 배선 비율 1/4에서는 탐지가 64.26%에서 34.37%로 낮아졌다. 거짓 경보 통제에는 비용이 있다.
+
+RAZORFISH에서 오류율이 서로 다르면 576설정의 정확한 발생률 조합은 X만으로 121종, X·Y로 328종, X·Y·Z로 576종이다. 이 중 새 배선이 있는 조건과 없는 조건이 섞인 조합은 차례로 24·40·0개다. 예컨대 첫 센서 오류가 0이고 둘째 오류가 3/8인 과거 배선과 둘 다 정확하나 같은 출처를 쓸 확률이 3/8인 배선은 X·Y가 각각 3/8·0으로 같다. Z가 15/32와 0이므로 구분된다. 1/2 미만에서 각 센서의 반복 불일치 확률은 그 오류율에 단조증가한다. 세 확률을 정확히 알 때의 식별성은 유한한 측정에서의 검출력을 보장하지 않는다.
+
+BUTTERFLYFISH에서 c=(1−2u)(1−2v)로 두면 과거 배선의 X는 확률 (1−c)/2이다. 같은 오류율 쌍을 쓰는 두 도구에서 X 두 개의 XOR과 별도 Y·Z의 XOR은 모두 확률 (1−c²)/2다. 두 XOR이 다를 때의 방향으로 만든 누적 우도비는 귀무에서 조건부 평균이 유지된다. X 둘을 그대로 써서 만든 누적 우도비도 귀무에서 조건부 평균이 증가하지 않는다. 따라서 **고정 비율 평균**은 두 값이 서로 의존해도 같은 성질을 가진다. 처음 값이 1이고 음수가 될 수 없으므로 한도 전에 20을 통과할 확률은 1/20 이하이다. 둘 중 관측 뒤 좋은 것을 선택하는 규칙에는 이 증명이 적용되지 않는다.
+
+비용 256에서 양쪽 오류 1/16이면 혼합의 거짓 경보 0.16%, 새 배선 1/4 탐지 19.25%였다. 양쪽 오류 1/4이면 각각 0.58%, 1.15%였고 전부 새 배선일 때도 31.90%만 검출했다. 묶음 안에서 측정 오류들이 조건부로 독립이고 각 장치의 오류율이 일정해야 한다.
+
+#### 한 비트로 남길 경험
+
+BOXFISH 15조건 모두에서 첫 보고를 보고 A와 B 중 하나만 선택해도 임의 한 비트의 최적과 같았고 12조건에서 고정 방식보다 나았다. 공유 확률 δ가 0부터 1까지 1/4씩 증가할 때 각각 3/4, 51/64, 27/32, 57/64, 15/16을 맞혔다. 첫 보고와 감사 기록은 그 한 비트 외에 남는다.
+
+SPEARFISH의 625설정에서 선택은 모두 최적이었고 516설정에서 미리 고정한 방식보다 나았다. 첫 센서 질문 확률과 반전 확률을 p, f₁, f₂라 하자. u=p·abs(1−2f₁), v=(1−p)·abs(1−2f₂)로 놓으면 보고를 따를지는 D=u+(2δ−1)v의 부호로 결정된다. 두 균등 독립 입력을 g∈{−1,+1}로 부호화하면 abs(E[Ag])+abs(E[Bg])≤1이다. 두 상관의 합과 차가 모두 절댓값 1 이하기 때문이다. 따라서 보고별로 가중치가 큰 입력 하나만 남기는 편이 최적이다. 고정 대비 정확도 이득은 3·abs(D)/16이다. D가 양수인 설정 420개에서는 보고를 따르고 음수인 96개에서는 반대로 고른다. 109개는 동률이다. 그래도 두 입력을 남기는 편이 나은 경우가 96개였다. δ가 1/2보다 작고 두 가중치가 모두 양수인 조건이다.
+
+#### 과거 가설에 없는 배선을 맞혔을 때
+
+RIBBONFISH의 16환경에서 4,096개 도구에 대해 64회씩 확인했다. 혼합과 균등 사전에서 적응 검사를 쓰면 혼합이 10,220개를 고치고 8,007개를 잃었다. 배선 복원은 마지막 여덟 칸을 전부 맞힌 도구 수다.
+
+| 사전 | 순환 적중 | 적응 적중 | 순환 배선 복원 | 적응 배선 복원 |
+|---|---|---|---|---|
+| 과거만 | 213,373 | 221,685 | 1,074 | 1,723 |
+| 균등 | 243,085 | 247,974 | 3,914 | 4,093 |
+| 연속 혼합 | 242,726 | 250,187 | 3,878 | 4,094 |
+| 경계 통과 후 전환 | 236,192 | 246,635 | 3,764 | 4,070 |
+
+연속 혼합과 적응 검사의 적중은 균등과 적응 검사보다 2,213개 많고 어느 한 환경을 빼도 2,029개 이상 많았다. 나머지 표 부류에선 60,888개로 균등의 61,956개에 뒤졌다. 경계 전환 방식은 과거 1,024개 중 7개에서, 공통 출처 1,024개 모두에서 경계를 통과했다. 같은 실험 설계로 과거의 어느 한 배선이 고정되어 있으면 그 배선의 우도가 분모의 최댓값 이하다. 따라서 경계에 쓰는 비는 균등 혼합 우도를 참 배선 우도로 나눈 비 이하이다. 검사 선택이 지금까지 관측에만 의존하고 오류 모형이 맞으면 후자는 평균 1인 음이 아닌 마팅게일이다. 이 조건에서 경계 20의 거짓 경보 확률 상한은 5%다.
+
+SWEETLIPS는 과거만으로도 공통 출처 1,024개 중 699개의 답을 전부 복원한 이유를 설명한다. 두 출력에 (A,B), (A,−B), (B,A)를 투표시키면 첫째와 둘째가 모두 A다. 세 표 중 어느 것도 양쪽에서 A를 읽지 않는다. 각 칸의 다수결로는 가설에 없는 표가 완성된다. 여기에 (−B,A)를 하나 더하면 두 출력 모두 A의 계수 1/2만 남는다. 한 표가 두 센서 중 한 곳에서만 A를 쓰므로 두 A 계수의 절댓값 합은 1 이하이다. 따라서 최소 마진은 1/2를 넘지 못한다.
+
+1~8장 중복 투표 12,869가지에서 엄격한 다수결로 도달한 표는 과거 8개와 공통 출처 8개뿐이었다. 각 센서의 투표 점수는 A,B의 선형식이며 동점이 없으면 절댓값이 큰 항이 부호를 정한다. 동점을 양으로 처리하면 81개 표까지 늘었다.
+
+독립 검사 이력도 길이 6까지 74,613가지씩 세었다. 균등한 과거 사전에서는 네 관측으로 최소 마진 12/25인 공통 출처 답이 가능했다. 1~8 가중 사전에서는 세 관측으로도 가능했다. 두 경우 모두 공통 출처 표의 사후확률은 정확히 0이다.
+
+#### 많은 가설의 계산을 줄이고 다음 검사를 고르는 방법
+
+THREADFIN의 각 칸에 부호별 빈도 n₊, n₋가 있으면 7의 min(n₊,n₋)승이 모든 표의 우도에 공통이다. 이를 빼면 빈도 차이만으로 정규화한 사후분포와 우도비를 복원할 수 있다. 균등 부분은 칸별 곱으로 계산하고 과거 여덟 개만 따로 섞는다. 균등 부분의 과거 배선 질량은 중복 오류가 아니므로 그대로 둔다. 4,845개 이력에서 평균·2차 모멘트·우도비가 256개 전개와 정확히 일치했다. 다만 상반되는 두 보고를 어떤 칸에서 얻어도 그 차이가 0이다. 확인 횟수와 정정할 사건의 식별을 위해서는 별도 기록이 필요하다. 삭제·재삽입 각 18,240회와 교체 273,600회를 검산했다.
+
+관측할 칸 i의 부호를 Hᵢ, 관측 결과를 y라 하자. mⱼ=E[Hⱼ], Cᵢⱼ=E[HᵢHⱼ]이면 결과 y의 확률을 곱한 다음 평균은 (mⱼ+3yCᵢⱼ/4)/2다. 두 응답에 대해 절댓값을 합하면 max(abs(mⱼ),3abs(Cᵢⱼ)/4)이다. 맞힐 확률로 바꾸고 여덟 칸에 평균을 내면 사전 등록한 이득식이 된다.
+
+38,760개 후보에서 직접 계산과 일치했다. 가장 불확실한 칸과 다음 답의 이득이 가장 큰 칸이 하나도 겹치지 않은 이력은 388개, 등록한 동점 규칙으로 이득을 잃은 경우는 445개, 모든 이득이 0인 경우는 124개였다.
+
+CLINGFISH는 길이 3까지 969개 이력에서 두 번째 검사까지 보았다. 첫 검사 자체의 이득이 0인 이력은 없었다. 비용이 0, 1/128, 1/32일 때 한 번만 앞을 본 선택이 두 번까지 고려한 선택보다 손해인 이력은 118·232·308개였다. 한 번만으로는 순손실이지만 시작해야 하는 경우는 0·16·56개였다. 비용을 빼기 전과 후를 구분해야 한다. 두 번을 강제할 때 두 번째 검사를 응답에 따라 고르는 방식은 고정된 두 검사보다 66개 이력에서 엄격히 나았다.
+
+SNAKEHEAD의 새 16환경, 3,072개 도구에서 관측당 다음 한 답의 정확도를 우선하면 오히려 손해였다. 마지막 세 열은 각각 칸별 다수결의 전체 복원, 가장 유력한 표 한 개의 정답, 확률을 합한 네 부류의 정답이다.
+
+| 사전 | 검사 기준 | 누적 적중 / 147,456 | 여덟 답 | 최빈 표 | 부류 |
+|---|---|---|---|---|---|
+| 과거 | 불확실성 | 123,424 | 1,218 | 768 | 768 |
+| 과거 | 한 답 이득 | 121,991 | 956 | 768 | 768 |
+| 균등 | 불확실성 | 136,846 | 3,049 | 3,048 | 3,052 |
+| 균등 | 한 답 이득 | 135,560 | 2,895 | 2,888 | 2,903 |
+| 혼합 | 불확실성 | 138,854 | 3,059 | 3,057 | 3,057 |
+| 혼합 | 한 답 이득 | 137,808 | 2,926 | 2,928 | 2,955 |
+
+과거만 쓴 두 행에서 여덟 답을 다 맞히고도 참 표의 사후확률이 0인 도구가 각각 450·188개였다. 혼합의 256개 전개와 축약은 평균·이득의 최대 차이가 8.0×10⁻¹⁵ 이하이고 답과 명령이 같았다. 첫 응답 정정으로 182개 도구의 최종 답 일부가 바뀌고 다음 검사 237개가 바뀌었다. 철회와 재적용은 전부 일치했다. 이미 낸 명령은 다시 고르지 않았다.
+
+FILEFISH와 KNIFEFISH는 이득 동점에서 표 전체에 대한 정보가 큰 쪽을 우선했다. 정보량은 보고의 엔트로피에서 고정된 검사 잡음의 엔트로피를 뺀 값이므로 가장 불확실한 칸이 최선이다.
+
+| 혼합 사전 검사 정책 | 40회 적중 / 102,400 | 전체 복원 / 2,560 | 독립 56회 적중 / 200,704 | 전체 복원 / 3,584 |
+|---|---|---|---|---|
+| 다음 한 답 이득 | 94,284 | 2,340 | 188,841 | 3,466 |
+| 이득 동점에서 정보 우선 | 95,152 | 2,518 | 190,328 | 3,579 |
+| 처음부터 정보 우선 | 95,166 | 2,521 | 190,359 | 3,578 |
+
+동점에서 정보로 선택이 바뀐 42,870·98,063회 중 39,627·94,353회는 즉시 이득이 모두 0이었다. 두 시험에서 크게 개선됐지만 처음부터 정보로 고르면 14·31개를 더 맞혔다. 새 정책의 채택 조건은 두 번 모두 미달했다. 균등 사전에서는 다른 칸과의 상관이 평균의 곱이고 해당 칸 자체만 이득을 주므로 동점까지 해소한 선택이 정보 우선과 일치했다.
+
+#### 세 가지 도구 종류에서 전환을 반영할 때
+
+QUEENFISH에서는 조건마다 128개 흐름에서 각각 256번 예측했다. 공통 필터는 언제나 갱신한다. 호출은 필터의 결과를 실제 예측에 반영하는 모의 작업이다. 64회마다 4·4·4·3회 한도에서 기존 답보다 최빈 종류의 확률이 얼마나 높아져야 바꿀지 정했다.
+
+| 실제 전환율 | 16개 주기 적중 | 문턱 1/4 적중 · 호출 | 문턱 1/2 적중 · 호출 | 4개 주기 적중 |
+|---|---|---|---|---|
+| 0 | 29,776 | 28,603 · 1,225 | 31,277 · 648 | 30,612 |
+| 1/64 | 25,241 | 25,711 · 1,542 | 29,069 · 1,048 | 28,606 |
+| 1/16 | 18,260 | 19,961 · 1,854 | 21,713 · 1,705 | 23,932 |
+| 1/4 | 12,012 | 13,051 · 1,920 | 13,336 · 1,916 | 15,007 |
+
+16개 주기는 1,920회, 4개 주기는 8,064회 호출했다. 주 후보 1/4은 도구가 바뀌지 않는 조건에서 16개 주기에 졌다. 실제 전환율 1/16에서는 전환 후 첫 적중까지의 누적 오답이 16개 주기 12,659개에서 문턱 1/4은 10,959개, 문턱 1/2은 10,122개로 줄었다. 끝까지 놓친 구간은 899·748·678개였다. 더 잦은 호출을 허용하면 순위가 바뀐다.
+
+KINGLET은 앞 결과를 보고 정한 1/2 문턱을 별개 640개 흐름에서 확인했다. 모든 조건에서 16개 주기와 1/4 문턱보다 많이 맞히고, 한 흐름을 빼도 각각 우위였다. 16개 주기보다 호출도 적었다. 합성 조건에서 선택적인 갱신 규칙을 채택할 근거다. 4개 주기는 전체 적중이 더 높았다.
+
+| 실제 전환율 | 16개 주기 적중 | 문턱 1/4 적중 | 문턱 1/2 적중 · 호출 | 4개 주기 적중 |
+|---|---|---|---|---|
+| 0 | 29,840 | 28,850 | 31,390 · 572 | 30,748 |
+| 1/64 | 26,044 | 26,477 | 29,577 · 951 | 29,044 |
+| 1/16 | 18,583 | 19,740 | 22,493 · 1,659 | 24,254 |
+| 1/8 | 14,590 | 16,512 | 17,686 · 1,873 | 19,912 |
+| 1/4 | 12,002 | 12,983 | 13,535 · 1,918 | 15,152 |
+| 합계 | 101,059 | 104,562 | 114,681 · 6,973 | 119,110 |
+
+TRIPODFISH의 길이 8, 전환율 1/16, 호출 두 번 이내 문제는 6,561개 관측열을 모두 적분했다. 미리 정한 최선은 1·4번째 확인 후 갱신하여 기대 적중 5.281627개를 얻었다. 적응 최적은 5.582544개, 무제한은 5.733201개다. 관측이 1, 0 순이면 마지막 한 번을 아끼는 편이 낫다. 당장 다음 도구만 보면 바꾸는 이득이 145/1764이지만 그 뒤 다시 고칠 수 없다. 길이와 예산이 달라지면 최적의 문턱도 바뀔 수 있다.
+
+#### 학습 횟수를 맞추고 모델 내부의 쓰기 위치를 비교한 결과
+
+맥의 무작위 초기화 폭 8 모형에 새 방향을 학습한 결과다. 각 행은 다른 합성 분포의 8환경, 시험 4,096개다. 행 사이의 점수로 위치를 비교하지 않는다. 보고별 판독은 쓰지 않은 입력이나 은닉에서 보고에 따라 다른 선형 판독을 학습한다.
+
+| 실험 | 실제 쓰기 | 쓰기 제거 | 반전 | 보고별 입력 | 보고별 무개입 3번 | 같은 변환 직접 전개 |
+|---|---|---|---|---|---|---|
+| DAMSELFISH · 0번 순환 행렬 | 3,311 | 3,032 | 2,730 | 3,444 | 3,429 | 3,311 |
+| BOWFIN · 1번 뒤 랭크 1 | 3,400 | 2,971 | 2,512 | 3,453 | 3,422 | 3,400 |
+| BIGNOSE · 1번 뒤 랭크 1과 과거 교정 | 3,389 | 3,040 | 2,572 | 3,422 | 3,385 | 3,389 |
+
+BOWFIN에서 같은 시험의 0번 쓰기는 3,186개였다. 새 잔차는 356개를 고치고 142개를 잃어 214개 늘었다. 8환경에서 각각 우세했고 한 환경 제외 후에도 최소 173개 늘었다. 그러나 보고가 틀린 경우에는 341개에서 309개로 줄었다. 잔차 직후 판독 3,410개와 보고별 무개입 1번 판독 3,420개에도 미달했다. 보고마다 행렬 I±vuᵀ을 먼저 적용하는 직접식과 모든 비트가 같고, 2번 상태는 무개입과 전부 달랐다. 보고 정정으로 1,522개 비트가 바뀌었다. 세 실험 모두 일반 분기와 철회·재적용은 각각 4,096개에서 복원됐다. 이는 같은 입력 재계산과 별도 분기를 쓴 범위다.
+
+BIGNOSE는 현재 보고가 어느 도구에서 뒤집혀 있는지 모른다. 과거 기준 검사를 두 번 하고 다를 때만 한 번 더 했다. 검사 결과 해석은 명시한 다수결 규칙이고 그 부호를 이용하는 잔차와 판독 계수를 학습했다. 모델이 다수결 규칙을 발견한 것으로 볼 수 없다.
+
+| 교정 정보 | 검사 수 | 내부 잔차 적중 | 직접 전개 적중 | 보고별 입력 적중 |
+|---|---|---|---|---|
+| 원 보고만 | 0 | 2,978 | 2,978 | 2,999 |
+| 한 번 | 4,096 | 3,297 | 3,297 | 3,330 |
+| 두 번, 불일치 때 무시 | 8,192 | 3,332 | 3,332 | 3,363 |
+| 불일치 때만 세 번째 | 9,108 | 3,389 | 3,389 | 3,422 |
+| 항상 세 번 | 12,288 | 3,389 | 3,389 | 3,422 |
+
+원 보고 대비 569개를 고치고 158개를 잃었다. 극성이 뒤집힌 도구에서는 순증 428개, 정상 도구에서는 17개 감소였다. 첫 두 개가 같으면 세 번째로 다수결이 바뀔 수 없다. 실제 916개만 다시 확인해 3,180회 절약했으며 직접 계산에도 같은 절약이 가능했다.
+
+MUDFISH에서 검사 장치마다 도구 하나를 처리하는 동안 공통된 오류가 유지되면 이력의 신뢰도를 과대평가한다. 공통 반전 확률 1/8에서 같은 장치의 세 관측이 모두 양수일 때 실제 양성 사후확률은 1201/1376(87.3%)이다. 매번 같은 주변 확률을 갖는 독립 오류로 해석하면 15625/15968(97.9%)까지 올라간다. 그렇다고 두 장치를 허용하는 것만으로 적중이 증가하지는 않았다. 세 번 이하에서 한 장치와 두 장치의 최적 순가치는 24조건에서 모두 같았다.
+
+### 재현과 다음 실험 · 믿을 수 있는 관측과 실제로 바뀌는 결정
+
+새 자료로 확인된 것은 어떤 때에 교정하거나 갱신하는 편이 유리한가이다. 실제 Dory2.0 4B에서의 우위는 확인하지 못했다. 직접 전개와 답이 같은 구조는 정확도 조건에서 탈락했으므로 세 번의 시간·전체 피크 RSS·추가 피크 RSS 측정과 독립 장치 시험에 올리지 않았다. 모의 호출 수와 남기는 정보량은 실제 처리 시간이나 프로세스 메모리 사용량을 대신할 수 없다.
+
+맥 Python 3.13.13과 PyTorch 2.15.0에서 각 사전 등록·구현 고정 뒤 Git 아카이브에서 실행했다. 공개 결과 21개를 개별 재실행하고 마지막 결과 커밋의 아카이브에서도 전부 바이트 단위로 재현했다. 같은 도구의 반복 질문과 같은 흐름 안의 예측은 독립 관측이 아니다. 한 환경이나 흐름을 뺀 최소 차이는 민감도 검사다. 합성 환경 밖의 성능 보장은 별도 검증이 필요하다.
+
+| 실험 | 등록 | 구현 | 결과 커밋 | 자료 |
+|---|---|---|---|---|
+| BASSLET | [757dddc5c](https://github.com/JDeun/relational-tool-memory/commit/757dddc5c34b04013e538f8d22f26d71ba4869d5) | [c4e59f94c](https://github.com/JDeun/relational-tool-memory/commit/c4e59f94c0e5ad192ef5bc5a99c7d6845ae36c32) | [c747439e2](https://github.com/JDeun/relational-tool-memory/commit/c747439e27d74e4c62e366427dded718f99b540d) | [코드](../research/evaluations/rtm_repair_memodaydory_basslet.py) · [검사](../tests/test_repair_memodaydory_basslet.py) · [결과](../research/results/rtm-dory2-basslet-757dddc5c/basslet.json) |
+| COWFISH | [757dddc5c](https://github.com/JDeun/relational-tool-memory/commit/757dddc5c34b04013e538f8d22f26d71ba4869d5) | [c4e59f94c](https://github.com/JDeun/relational-tool-memory/commit/c4e59f94c0e5ad192ef5bc5a99c7d6845ae36c32) | [60f82bb26](https://github.com/JDeun/relational-tool-memory/commit/60f82bb268d45378df10dfe2d86db97cc4ee21f5) | [코드](../research/evaluations/rtm_repair_memodaydory_cowfish.py) · [검사](../tests/test_repair_memodaydory_cowfish.py) · [결과](../research/results/rtm-dory2-cowfish-757dddc5c/cowfish.json) |
+| BOXFISH | [757dddc5c](https://github.com/JDeun/relational-tool-memory/commit/757dddc5c34b04013e538f8d22f26d71ba4869d5) | [c4e59f94c](https://github.com/JDeun/relational-tool-memory/commit/c4e59f94c0e5ad192ef5bc5a99c7d6845ae36c32) | [b8e7ad0eb](https://github.com/JDeun/relational-tool-memory/commit/b8e7ad0eb3681edc19a775e957cf21802c51c856) | [코드](../research/evaluations/rtm_repair_memodaydory_boxfish.py) · [검사](../tests/test_repair_memodaydory_boxfish.py) · [결과](../research/results/rtm-dory2-boxfish-757dddc5c/boxfish.json) |
+| SPADEFISH | [7d8de4014](https://github.com/JDeun/relational-tool-memory/commit/7d8de4014cdf7c6e3ad111997a2807d8eb4c310c) | [1532e9b80](https://github.com/JDeun/relational-tool-memory/commit/1532e9b801fc0131380dde794381637f5edcaf22) | [94a689e76](https://github.com/JDeun/relational-tool-memory/commit/94a689e766d8fa5658967a7ed5d408f1c883e280) | [코드](../research/evaluations/rtm_repair_memodaydory_spadefish.py) · [검사](../tests/test_repair_memodaydory_spadefish.py) · [결과](../research/results/rtm-dory2-spadefish-7d8de4014/spadefish.json) |
+| RAZORFISH | [7d8de4014](https://github.com/JDeun/relational-tool-memory/commit/7d8de4014cdf7c6e3ad111997a2807d8eb4c310c) | [1532e9b80](https://github.com/JDeun/relational-tool-memory/commit/1532e9b801fc0131380dde794381637f5edcaf22) | [6655c9c46](https://github.com/JDeun/relational-tool-memory/commit/6655c9c466321f8ade61cd2a36775444b1eb7ac0) | [코드](../research/evaluations/rtm_repair_memodaydory_razorfish.py) · [검사](../tests/test_repair_memodaydory_razorfish.py) · [결과](../research/results/rtm-dory2-razorfish-7d8de4014/razorfish.json) |
+| BUTTERFLYFISH | [c07f8d73a](https://github.com/JDeun/relational-tool-memory/commit/c07f8d73ac90f2fa5d723f61ee48a07de3bf2543) | [1c9758b1e](https://github.com/JDeun/relational-tool-memory/commit/1c9758b1eb0467c6a03df7671731dc65a9665322) | [fe497ecbd](https://github.com/JDeun/relational-tool-memory/commit/fe497ecbdb6c611e81f0d35037d379f5d1a082fe) | [코드](../research/evaluations/rtm_repair_memodaydory_butterflyfish.py) · [검사](../tests/test_repair_memodaydory_butterflyfish.py) · [결과](../research/results/rtm-dory2-butterflyfish-c07f8d73a/butterflyfish.json) |
+| SPEARFISH | [c07f8d73a](https://github.com/JDeun/relational-tool-memory/commit/c07f8d73ac90f2fa5d723f61ee48a07de3bf2543) | [1c9758b1e](https://github.com/JDeun/relational-tool-memory/commit/1c9758b1eb0467c6a03df7671731dc65a9665322) | [2efcc9e8f](https://github.com/JDeun/relational-tool-memory/commit/2efcc9e8f4ff2658f58ab20b9d62d4957e99e21d) | [코드](../research/evaluations/rtm_repair_memodaydory_spearfish.py) · [검사](../tests/test_repair_memodaydory_spearfish.py) · [결과](../research/results/rtm-dory2-spearfish-c07f8d73a/spearfish.json) |
+| DAMSELFISH | [c07f8d73a](https://github.com/JDeun/relational-tool-memory/commit/c07f8d73ac90f2fa5d723f61ee48a07de3bf2543) | [1c9758b1e](https://github.com/JDeun/relational-tool-memory/commit/1c9758b1eb0467c6a03df7671731dc65a9665322) | [476f363a5](https://github.com/JDeun/relational-tool-memory/commit/476f363a509238690074d8a92868a16ce8314cb9) | [코드](../research/evaluations/rtm_repair_memodaydory_damselfish.py) · [검사](../tests/test_repair_memodaydory_damselfish.py) · [결과](../research/results/rtm-dory2-damselfish-c07f8d73a/damselfish.json) |
+| RIBBONFISH | [75d6e0a35](https://github.com/JDeun/relational-tool-memory/commit/75d6e0a359d2af05d13de34e6c484b48b829c233) | [3246d742f](https://github.com/JDeun/relational-tool-memory/commit/3246d742fa61d0aabd62f4c2f8884f9e22e7797c) | [cdd0464cb](https://github.com/JDeun/relational-tool-memory/commit/cdd0464cbb4c419c7616209444899b63ceedc44d) | [코드](../research/evaluations/rtm_repair_memodaydory_ribbonfish.py) · [검사](../tests/test_repair_memodaydory_ribbonfish.py) · [결과](../research/results/rtm-dory2-ribbonfish-75d6e0a35/ribbonfish.json) |
+| THREADFIN | [033936439](https://github.com/JDeun/relational-tool-memory/commit/0339364395461ab3f40edd343fab91c508d0318b) | [c03ecff3a](https://github.com/JDeun/relational-tool-memory/commit/c03ecff3a1c5028e5709826697659e0b4e1adce0) | [0828b1b16](https://github.com/JDeun/relational-tool-memory/commit/0828b1b169884101ee0e33e7b42d120362acea03) | [코드](../research/evaluations/rtm_repair_memodaydory_threadfin.py) · [검사](../tests/test_repair_memodaydory_threadfin.py) · [결과](../research/results/rtm-dory2-threadfin-033936439/threadfin.json) |
+| CLINGFISH | [033936439](https://github.com/JDeun/relational-tool-memory/commit/0339364395461ab3f40edd343fab91c508d0318b) | [c03ecff3a](https://github.com/JDeun/relational-tool-memory/commit/c03ecff3a1c5028e5709826697659e0b4e1adce0) | [19522ff6c](https://github.com/JDeun/relational-tool-memory/commit/19522ff6c1994504e865f27b4d7cdd16043ac50b) | [코드](../research/evaluations/rtm_repair_memodaydory_clingfish.py) · [검사](../tests/test_repair_memodaydory_clingfish.py) · [결과](../research/results/rtm-dory2-clingfish-033936439/clingfish.json) |
+| SWEETLIPS | [033936439](https://github.com/JDeun/relational-tool-memory/commit/0339364395461ab3f40edd343fab91c508d0318b) | [c03ecff3a](https://github.com/JDeun/relational-tool-memory/commit/c03ecff3a1c5028e5709826697659e0b4e1adce0) | [96d13346d](https://github.com/JDeun/relational-tool-memory/commit/96d13346d6895b1fd40c9856b8267fe4dda4bd9c) | [코드](../research/evaluations/rtm_repair_memodaydory_sweetlips.py) · [검사](../tests/test_repair_memodaydory_sweetlips.py) · [결과](../research/results/rtm-dory2-sweetlips-033936439/sweetlips.json) |
+| SNAKEHEAD | [946a931c1](https://github.com/JDeun/relational-tool-memory/commit/946a931c179c3b0345036d4143956cbb6ddd870a) | [a743d609f](https://github.com/JDeun/relational-tool-memory/commit/a743d609fc994476b645d1940391ea3969ce72db) | [fd26102d6](https://github.com/JDeun/relational-tool-memory/commit/fd26102d61a21b42537236846602f455ae125d3f) | [코드](../research/evaluations/rtm_repair_memodaydory_snakehead.py) · [검사](../tests/test_repair_memodaydory_snakehead.py) · [결과](../research/results/rtm-dory2-snakehead-946a931c1/snakehead.json) |
+| QUEENFISH | [e0e7ef3e5](https://github.com/JDeun/relational-tool-memory/commit/e0e7ef3e5512007e265c73f78284b396ccac1f47) | [6b5833b66](https://github.com/JDeun/relational-tool-memory/commit/6b5833b663f6875e7c847890577cb4b49ec897d8) | [efce3c710](https://github.com/JDeun/relational-tool-memory/commit/efce3c710d43d428def0c09f9b1f01d22a9a2cbc) | [코드](../research/evaluations/rtm_repair_memodaydory_queenfish.py) · [검사](../tests/test_repair_memodaydory_queenfish.py) · [결과](../research/results/rtm-dory2-queenfish-e0e7ef3e5/queenfish.json) |
+| TRIPODFISH | [e0e7ef3e5](https://github.com/JDeun/relational-tool-memory/commit/e0e7ef3e5512007e265c73f78284b396ccac1f47) | [6b5833b66](https://github.com/JDeun/relational-tool-memory/commit/6b5833b663f6875e7c847890577cb4b49ec897d8) | [b0e203773](https://github.com/JDeun/relational-tool-memory/commit/b0e203773e01749141d9de6fa77eb1b81226226f) | [코드](../research/evaluations/rtm_repair_memodaydory_tripodfish.py) · [검사](../tests/test_repair_memodaydory_tripodfish.py) · [결과](../research/results/rtm-dory2-tripodfish-e0e7ef3e5/tripodfish.json) |
+| BOWFIN | [e0e7ef3e5](https://github.com/JDeun/relational-tool-memory/commit/e0e7ef3e5512007e265c73f78284b396ccac1f47) | [6b5833b66](https://github.com/JDeun/relational-tool-memory/commit/6b5833b663f6875e7c847890577cb4b49ec897d8) | [6340d7880](https://github.com/JDeun/relational-tool-memory/commit/6340d7880cacd2061b8b5ac5e6878d68f3b72e27) | [코드](../research/evaluations/rtm_repair_memodaydory_bowfin.py) · [검사](../tests/test_repair_memodaydory_bowfin.py) · [결과](../research/results/rtm-dory2-bowfin-e0e7ef3e5/bowfin.json) |
+| FILEFISH | [fc201c408](https://github.com/JDeun/relational-tool-memory/commit/fc201c408b660ee9c08f61ebc77aab71a8a1aef5) | [5aff8b23a](https://github.com/JDeun/relational-tool-memory/commit/5aff8b23af5950b9bb1fda634f4d58af9f0a6776) | [4da62fa97](https://github.com/JDeun/relational-tool-memory/commit/4da62fa9764ff7fa8266a716e4edb75a1c3f54c9) | [코드](../research/evaluations/rtm_repair_memodaydory_filefish.py) · [검사](../tests/test_repair_memodaydory_filefish.py) · [결과](../research/results/rtm-dory2-filefish-fc201c408/filefish.json) |
+| KNIFEFISH | [fc201c408](https://github.com/JDeun/relational-tool-memory/commit/fc201c408b660ee9c08f61ebc77aab71a8a1aef5) | [5aff8b23a](https://github.com/JDeun/relational-tool-memory/commit/5aff8b23af5950b9bb1fda634f4d58af9f0a6776) | [783dcb95d](https://github.com/JDeun/relational-tool-memory/commit/783dcb95d669b35d568bd7cba04eeffe200d745b) | [코드](../research/evaluations/rtm_repair_memodaydory_knifefish.py) · [검사](../tests/test_repair_memodaydory_knifefish.py) · [결과](../research/results/rtm-dory2-knifefish-fc201c408/knifefish.json) |
+| KINGLET | [ddcf8f64b](https://github.com/JDeun/relational-tool-memory/commit/ddcf8f64b045686359f7e42a6de26bfb3b545f8b) | [71db6f60f](https://github.com/JDeun/relational-tool-memory/commit/71db6f60f050c53279f22abc8bd44cadbe9d3f78) | [e9532c9c0](https://github.com/JDeun/relational-tool-memory/commit/e9532c9c0e8d048754d072e62b71c573ad38158b) | [코드](../research/evaluations/rtm_repair_memodaydory_kinglet.py) · [검사](../tests/test_repair_memodaydory_kinglet.py) · [결과](../research/results/rtm-dory2-kinglet-ddcf8f64b/kinglet.json) |
+| BIGNOSE | [ddcf8f64b](https://github.com/JDeun/relational-tool-memory/commit/ddcf8f64b045686359f7e42a6de26bfb3b545f8b) | [71db6f60f](https://github.com/JDeun/relational-tool-memory/commit/71db6f60f050c53279f22abc8bd44cadbe9d3f78) | [37a2fa9fa](https://github.com/JDeun/relational-tool-memory/commit/37a2fa9fa7548e743b288655dec9e74730a7a198) | [코드](../research/evaluations/rtm_repair_memodaydory_bignose.py) · [검사](../tests/test_repair_memodaydory_bignose.py) · [결과](../research/results/rtm-dory2-bignose-ddcf8f64b/bignose.json) |
+| MUDFISH | [ddcf8f64b](https://github.com/JDeun/relational-tool-memory/commit/ddcf8f64b045686359f7e42a6de26bfb3b545f8b) | [71db6f60f](https://github.com/JDeun/relational-tool-memory/commit/71db6f60f050c53279f22abc8bd44cadbe9d3f78) | [96590199b](https://github.com/JDeun/relational-tool-memory/commit/96590199ba9c81b9764721fe2580f27019516f36) | [코드](../research/evaluations/rtm_repair_memodaydory_mudfish.py) · [검사](../tests/test_repair_memodaydory_mudfish.py) · [결과](../research/results/rtm-dory2-mudfish-ddcf8f64b/mudfish.json) |
+
+마지막 결과 커밋 기준으로 저장소 루트에서 실행한다. 표준 라이브러리 실험은 외부 패키지를 불러오지 않는다.
+
+```sh
+set -e
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_basslet.py" > "$work/basslet.json"
+cmp "$work/basslet.json" research/results/rtm-dory2-basslet-757dddc5c/basslet.json
+python3 -S "${dy}_cowfish.py" > "$work/cowfish.json"
+cmp "$work/cowfish.json" research/results/rtm-dory2-cowfish-757dddc5c/cowfish.json
+python3 -S "${dy}_boxfish.py" > "$work/boxfish.json"
+cmp "$work/boxfish.json" research/results/rtm-dory2-boxfish-757dddc5c/boxfish.json
+python3 -S "${dy}_spadefish.py" > "$work/spadefish.json"
+cmp "$work/spadefish.json" research/results/rtm-dory2-spadefish-7d8de4014/spadefish.json
+python3 -S "${dy}_razorfish.py" > "$work/razorfish.json"
+cmp "$work/razorfish.json" research/results/rtm-dory2-razorfish-7d8de4014/razorfish.json
+python3 -S "${dy}_butterflyfish.py" > "$work/butterflyfish.json"
+cmp "$work/butterflyfish.json" research/results/rtm-dory2-butterflyfish-c07f8d73a/butterflyfish.json
+python3 -S "${dy}_spearfish.py" > "$work/spearfish.json"
+cmp "$work/spearfish.json" research/results/rtm-dory2-spearfish-c07f8d73a/spearfish.json
+python3 "${dy}_damselfish.py" > "$work/damselfish.json"
+cmp "$work/damselfish.json" research/results/rtm-dory2-damselfish-c07f8d73a/damselfish.json
+python3 "${dy}_ribbonfish.py" > "$work/ribbonfish.json"
+cmp "$work/ribbonfish.json" research/results/rtm-dory2-ribbonfish-75d6e0a35/ribbonfish.json
+python3 -S "${dy}_threadfin.py" > "$work/threadfin.json"
+cmp "$work/threadfin.json" research/results/rtm-dory2-threadfin-033936439/threadfin.json
+python3 -S "${dy}_clingfish.py" > "$work/clingfish.json"
+cmp "$work/clingfish.json" research/results/rtm-dory2-clingfish-033936439/clingfish.json
+python3 -S "${dy}_sweetlips.py" > "$work/sweetlips.json"
+cmp "$work/sweetlips.json" research/results/rtm-dory2-sweetlips-033936439/sweetlips.json
+python3 "${dy}_snakehead.py" > "$work/snakehead.json"
+cmp "$work/snakehead.json" research/results/rtm-dory2-snakehead-946a931c1/snakehead.json
+python3 -S "${dy}_queenfish.py" > "$work/queenfish.json"
+cmp "$work/queenfish.json" research/results/rtm-dory2-queenfish-e0e7ef3e5/queenfish.json
+python3 -S "${dy}_tripodfish.py" > "$work/tripodfish.json"
+cmp "$work/tripodfish.json" research/results/rtm-dory2-tripodfish-e0e7ef3e5/tripodfish.json
+python3 "${dy}_bowfin.py" > "$work/bowfin.json"
+cmp "$work/bowfin.json" research/results/rtm-dory2-bowfin-e0e7ef3e5/bowfin.json
+python3 "${dy}_filefish.py" > "$work/filefish.json"
+cmp "$work/filefish.json" research/results/rtm-dory2-filefish-fc201c408/filefish.json
+python3 "${dy}_knifefish.py" > "$work/knifefish.json"
+cmp "$work/knifefish.json" research/results/rtm-dory2-knifefish-fc201c408/knifefish.json
+python3 -S "${dy}_kinglet.py" > "$work/kinglet.json"
+cmp "$work/kinglet.json" research/results/rtm-dory2-kinglet-ddcf8f64b/kinglet.json
+python3 "${dy}_bignose.py" > "$work/bignose.json"
+cmp "$work/bignose.json" research/results/rtm-dory2-bignose-ddcf8f64b/bignose.json
+python3 -S "${dy}_mudfish.py" > "$work/mudfish.json"
+cmp "$work/mudfish.json" research/results/rtm-dory2-mudfish-ddcf8f64b/mudfish.json
+```
+
+2026년 12월 27일 13시 28분 KST에 확인한 GB10은 두 잠금이 비어 있었고 TANDEM 작업 디렉터리가 없었다. 첫 단계 실행 요청과 허용된 한 차례 재시도는 자동 승인 검토 시간 초과로 실행 전에 중단됐다. 이번에는 장치 실험을 추가로 실행하지 않았다. GB10 생성 원본은 장치에만 두고 SHA256만 공개하므로 외부 원본 보존과 장치 밖에서의 완전한 재현은 미충족이다.
+
+다음에는 같은 장치의 일시적 오류와 지속적인 반전, 도구 자체가 바뀐 경우를 분리한다. 현재 검사 장치의 가설을 독립된 새 기준으로 교차 확인하고 도구와 검사 장치의 반전이 서로 상쇄되는 반례를 찾는다. 정답을 묻지 않고 관측 가능한 기준과 사전에 허용한 개입만 쓴다. 올바른 장치 모형, 공통 오류를 무시한 모형, 하한·상한이 있는 보수적 모형을 비교한다. 장치마다 가격이 다를 때, 두 장치 안에서 계속 물을 때와 독립된 세 번째 장치가 있을 때의 차이도 검산한다.
+
+모델에는 과거 교정의 합계를 미리 계산해 주는 대신 개별 교정의 장치·명령·응답을 차례로 주고 신뢰·약화·무시·역전을 내부에서 얼마나 배울 수 있는지 본다. 같은 사건을 직접 계산에도 제공한다. 새 도구에서 극성 자체가 바뀌는 조건, 일부 센서만 실패하는 조건, 검사 순서와 언어에 따른 차이를 분리한다. 조건부 잔차와 전개가 같은 가중치에서 같은 답이면 채택하지 않는다. 직접식의 가설과 학습·검사 권한을 제한하지 않는다. 다음 구조는 반례의 선택이나 후속 정보 보존에 차이가 있는지 우선 확인한다.
