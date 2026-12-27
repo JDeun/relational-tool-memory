@@ -1,0 +1,57 @@
+{
+  "bins": 65536,
+  "proof": "BUTTERFLYRAY. One query, one instrument, two hidden random polarities.\n\nGiven observed projections X_i=a S_i D_i + Z_i where S_i,D_i are independent\nfair signs, each unprobed S_i is still fair. A choice using the observations\nand the cue cannot change this. Given instrument j's reply Y=D_j E, with\nbias b_j=E[E], the selected sign has posterior mean b_j Y tanh(a X_j).\nThe sign to be queried later is uniform, so the conditional mean of the\nanswer before the question is half that. The optimal common bit is\nsign(Y X_j); the expected hit is 1/2 + b_j |tanh(a X_j)| / 4. Consequently\nmaximizing b_j |tanh(a X_j)| before the reply is already optimal. Randomized\nactions cannot improve a maximum of conditional expectations.\n\nWrite A and B for independent absolute posterior magnitudes of masked signs.\nWith b >= c, the weaker instrument wins iff A < c B / b. Its probability\nis E[F(c B/b)]. For the value, P(max(b A,c B)>s)=1-F(s/b) F(s/c).\nBoth integrands are monotone in the displayed integration variable. The\nreported bounds account for discretization only, not machine rounding.\n",
+  "scenarios": [
+    {
+      "a": 0.75,
+      "both": {
+        "high": 0.6307591219572137,
+        "low": 0.6307557840971063
+      },
+      "choose_weaker": {
+        "high": 0.2605287968022952,
+        "low": 0.26052119418240505
+      },
+      "cue": 0.6196005333351202,
+      "strength": {
+        "high": 0.6222311858363829,
+        "low": 0.6222285632320128
+      },
+      "strict": true
+    },
+    {
+      "a": 1.25,
+      "both": {
+        "high": 0.6802181745367373,
+        "low": 0.6802148366766299
+      },
+      "choose_weaker": {
+        "high": 0.14839764836504232,
+        "low": 0.1483941395180782
+      },
+      "cue": 0.6725282240207509,
+      "strength": {
+        "high": 0.6586247708216563,
+        "low": 0.6586221482172862
+      },
+      "strict": true
+    },
+    {
+      "a": 2.0,
+      "both": {
+        "high": 0.7107489171189993,
+        "low": 0.7107455792588919
+      },
+      "choose_weaker": {
+        "high": 0.034952160115540636,
+        "low": 0.034951380006715334
+      },
+      "cue": 0.7087968172726716,
+      "strength": {
+        "high": 0.6710721166255182,
+        "low": 0.6710694940211481
+      },
+      "strict": true
+    }
+  ]
+}
