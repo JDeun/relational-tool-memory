@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [검사 모드가 출처를 바꿀 때](#dory에서-검사-모드가-출처를-바꿀-때) | 쉬운 표현을 공유한 조건에서 과거 검사와 실제 출처가 강하게 반대여도 확인이 도움이 됐습니다. 약한 관계는 비용을 빼면 손해였습니다. 내부 쓰기는 강한 직접식을 넘지 못했습니다. |
 | [GB10의 출처 변경과 명령 확인](#dory에서-출처-변경과-잘못-읽은-명령을-따로-확인하기) | 검사 후 대조 12개 중 4개에서 우위. 출처 확인은 0건이며 이력 정정으로 실제 답은 달라지지 않았다. |
 | [GB10의 선택적 확인과 두 행의 비용](#dory에서-출처에-맞는-두-행만-남겨-처리하기) | 검사 후 개별 적중은 14개 대조 중 3개를 앞섰다. 추가 확인의 이득은 직접 계산에도 나타났다. 여러 기록의 정정과 확인 비용을 따로 검산했다. |
 | [GB10 출처 정정과 검사 비용](#gb10에서-출처를-바꾼-판정과-과거-기록의-정정) | 정정과 철회로 실제 답을 복원했다. 검사 후 13개 대조를 앞섰지만 같은 연산을 축약한 직접식과 동점이었고 검사 전보다 적게 맞혔다. |
@@ -34407,3 +34408,192 @@ POCHARD에서 출처 확인을 선택하지 않은 원인으로 두 가설이 �
 2. 모든 구조에 임베딩·0·2·4번 원문 명령과 마무리의 정규화 이차 커널 K(x,y)=((1+cos(x,y))/2)² 릿지(규제 0.001)를 허용한다. 기울기 보정과 선택·관측 기준은 POCHARD를 따른다. 임베딩의 도구 제외 예측에서 선형 릿지와 비교해 같은 이차 커널이 명령과 마무리 오차를 각각 줄이는지 검산한다. 보정 생략은 이차 커널의 출력에 적용한다. 임베딩에서 수행하는 모든 계산은 직접에도 허용하고, 계수와 기준 벡터 저장도 공통 비용이다.
 3. 마무리 구간의 원래 토큰을 0번 직후 좌표별로 변조한다. d는 두 명령 평균의 차이를 좌표 제곱평균의 제곱근(분모 제곱에 10⁻⁵ 추가)으로 나눈 값이다. A가 유력하면 1+0.5 tanh(d), B이면 1−0.5 tanh(d)를 곱한다. 원문 전체를 유지한 채 실제 1·2번을 통과시킨다. 마무리 결과를 학습하는 릿지와 출력 교호작용은 이전과 같은 선형 판독이다. 관측 후 출처 검사 선택 여부와 집단별 순가치, 정정으로 실제 선택한 내부 쓰기와 판정이 바뀌는지 확인한다.
 4. 원문·직접 계산·출력 보정·쓰기 제거와 반전·다른 깊이·판독만 다시 전개하는 항등식까지 같은 13개 구조 대조, 정책 8개다. 개별·한영 공동·두 모드·한 상황 및 한 도구 제외 적중의 엄격 우위, 수동 대비 순가치 비감소, 정정에 따른 판정 변화와 복원이 필요하다. 항등식 동점과 내부 개입을 전혀 사용하지 않은 직접식 비교는 분리한다. 통과해야 자원 실측과 독립 시험으로 넘어간다.
+
+
+### GB10에서 실제 마무리 상태를 바꾼 결과
+
+등록 [9eb868ab3](https://github.com/JDeun/relational-tool-memory/commit/9eb868ab304e897d79c81f37d737851bbe28fc25) · 세부 조건 [0f7e26006](https://github.com/JDeun/relational-tool-memory/commit/0f7e26006d5fd4117164521ba09978ba5421bb35) · 구현 [354246558](https://github.com/JDeun/relational-tool-memory/commit/354246558ee0ff95bb0558973ab0a14b8a1eb52b) · [합성 장치](../research/evaluations/rtm_repair_memodaydory_pochard_device.py) · [실제 쓰기](../research/evaluations/rtm_repair_memodaydory_pochard_capture.py) · [관측 선택](../research/evaluations/rtm_repair_memodaydory_pochard_policy.py) · [훈련과 판독](../research/evaluations/rtm_repair_memodaydory_pochard_fit.py) · [선택별 채점](../research/evaluations/rtm_repair_memodaydory_pochard_grade.py) · [재현 검증](../research/evaluations/rtm_repair_memodaydory_pochard_worker.py)
+
+평상시 왼쪽과 오른쪽 가운데 어느 방향을 택할지는 어느 쪽 명령을 따르는지와 마지막 처리 규칙에 달렸다. 출처 확인을 위해서는 같은 상황에 A는 왼쪽, B는 오른쪽으로 설정하고 마무리를 해제했다. 이 순간 점검 모드가 평소의 출처를 바꿀 수 있다. 과거의 같은 사건에서 평상시 R과 점검 모드 S를 짝지어 두었기 때문에 확인 결과를 그대로 따를지, 거꾸로 해석할지, 약한 근거로 볼지 추정할 수 있었다.
+
+후보는 임베딩에서 관측을 정하고 능동 검사를 할 때만 원래 순서와 길이 그대로인 문장을 0번에서 수정한다. A가 유력하면 (A 평균−B 평균)/2를 마무리의 모든 토큰에 더하고 B가 유력하면 뺀다. 토큰을 생략하지 않는다. 이 상태에서 1번 MLP와 2번 선형 주의를 실행했다. 두 방향을 모두 실행한 진단에서 결정에 사용한 경로는 예측을 봉인할 때 미리 정했다. 훈련 중에는 도구 하나의 두 언어와 두 모드를 전부 제외한 판독을 모아 확률 보정에 사용했다.
+
+분모는 비교 방법 13개의 수다. 동점과 열세는 우위에 포함되지 않는다. emb와 l0·l2·l4는 원래 각 단계에서 직접 검사를 결정한다. direct0·direct2는 임베딩에서 관측을 결정한 뒤 검사할 때만 해당 층의 원문으로 다시 추정한다. output은 명령과 마무리의 교호작용을 출력에서 학습한다. written은 기록 직후, mlp는 1번 뒤, removed는 같은 판독에 쓰기 이전의 원문 2번 상태를 준다. opposite은 쓰기 반전, full은 검사 생략 때도 내부 계산을 포함한다. fold는 같은 내부 경로를 수행하고 마지막 사후확률 합성만 정확히 전개한 항등식 검산이다.
+
+| 기준 | 엄격히 앞선 대조 수 | 해당 방법 |
+|---|---:|---|
+| 수동 관측 전 | 1/13 | l0 |
+| 수동 관측 후 | 1/13 | l0 |
+| 추가 검사 후 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+| 한영 동시 | 3/13 | l0 · l4 · direct0 |
+| 두 모드 동시 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+| 한 상황 제외 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+| 한 도구 제외 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+| 출처 변경 | 4/13 | l0 · l4 · direct0 · full |
+| 출처 유지 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+| 출처 개입 시 답 변화 | 5/13 | l0 · l4 · direct0 · direct2 · full |
+| 출처 개입 시 답 불변 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+| 명령 개입 시 답 변화 가능 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+| 명령 개입 시 답 불변 | 0/13 | 없음 |
+| 강한 양의 관계 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+| 약한 양의 관계 | 4/13 | l0 · l4 · direct0 · direct2 |
+| 약한 음의 관계 | 6/13 | l0 · l2 · l4 · direct0 · direct2 · full |
+| 강한 음의 관계 | 5/13 | l0 · l2 · l4 · direct0 · direct2 |
+
+- **높은 확신으로 두 명령을 서로 반대라고 읽은 상황이 없었다.** 두 명령을 높은 확신으로 서로 반대라고 판독하려면 한쪽이 1/4 이하, 다른 쪽이 3/4 이상이어야 한다. 훈련의 도구 제외 예측에서 보정한 마무리의 확률 오차는 잘라낸 점수보다 작았지만 명령 쪽은 그렇지 않았다. 훈련과 검증에서 모두 출처 검사를 고르지 않았다. 수동 신호와 명령 확인만으로 적중은 늘었다. 이 결과만으로 출처를 확인하는 장치의 효용을 판정할 수는 없다.
+- **네 집단 모두 검사 후에 맞힌 수와 순가치가 늘었다.** 각 집단에서 고친 경우와 새로 틀린 경우가 모두 있었다. 이 변화에는 명령 확인과 내부 쓰기가 모두 포함된다. 출처 확인의 기여는 없었다. 정책 8개 중 요청별 순가치가 더 높은 비교는 7개였고, 출처 검사 관계를 모두 강한 양으로 고정하는 쪽과는 동점이었다.
+- **정정이 실제 선택으로 이어졌다.** 과거의 첫 도구 한 모드 기록을 바꾸자 실제 검사 종류와 쓰기 방향이 달라졌고 이진 답도 달라졌다. 쓰기를 생략할지 여부가 바뀐 경우는 없었다. 원래 상태와 점수, 선택, 판정의 철회와 재적용 및 무관한 기록 보존을 검증했다. 같은 사건에서 달라진 검사에는 그 검사에 해당하는 잠재 응답만 사용했다.
+- **구조는 기각했다.** 동일한 내부 계산을 수행한 fold와는 모든 판정이 같았다. 같은 내부 계산과의 비교를 제외해도 임베딩이나 내부 쓰기를 제거·반전한 경로, 개입 직후나 1번까지만 계산한 경로를 앞서지 못했다.
+
+| 순서 | 장치 원본의 SHA256 | 연구 브랜치 커밋 |
+|---|---|---|
+| 1 | [seed](../research/results/rtm-dory2-pochard-9eb868ab3/seed.sha256) | [bb041032f](https://github.com/JDeun/relational-tool-memory/commit/bb041032ff984bbf31a64beed571dafef567446a) |
+| 2 | [prompts](../research/results/rtm-dory2-pochard-9eb868ab3/prompts.sha256) | [076ba6118](https://github.com/JDeun/relational-tool-memory/commit/076ba61186734d0de5045fa070b213a3b5a544e6) |
+| 3 | [train](../research/results/rtm-dory2-pochard-9eb868ab3/train.sha256) | [801f67a92](https://github.com/JDeun/relational-tool-memory/commit/801f67a920ee09d8a6d3083e05868a058a32b71a) |
+| 4 | [capture](../research/results/rtm-dory2-pochard-9eb868ab3/capture.sha256) | [7bfe0b697](https://github.com/JDeun/relational-tool-memory/commit/7bfe0b6979fd0ee7560511a1aeb2591f378e951f) |
+| 5 | [fit](../research/results/rtm-dory2-pochard-9eb868ab3/fit.sha256) | [19c9efdb9](https://github.com/JDeun/relational-tool-memory/commit/19c9efdb98eb41f320f3c31a835cb3dd5daf52da) |
+| 6 | [probes](../research/results/rtm-dory2-pochard-9eb868ab3/probes.sha256) | [b60e6d34c](https://github.com/JDeun/relational-tool-memory/commit/b60e6d34c3b2f3fd95c26317d2f430c5b36c4413) |
+| 7 | [targets](../research/results/rtm-dory2-pochard-9eb868ab3/targets.sha256) | [53f0910a7](https://github.com/JDeun/relational-tool-memory/commit/53f0910a72b48c43140c546620a568f7ee6d3f0a) |
+| 8 | [score](../research/results/rtm-dory2-pochard-9eb868ab3/score.sha256) | [fd5773cf9](https://github.com/JDeun/relational-tool-memory/commit/fd5773cf9c3498744b62cff5d9c6b589cbf3cc61) |
+
+### 같은 표현의 명령을 쓰는 도구로 범위를 좁힌 실험
+
+등록 [9b7e42ef1](https://github.com/JDeun/relational-tool-memory/commit/9b7e42ef181596359af726b109d466652e8aa715) · 구현 [451873104](https://github.com/JDeun/relational-tool-memory/commit/4518731047a2d9cc1e0b15c33cda01e656d0e570) · [도구와 표현](../research/evaluations/rtm_repair_memodaydory_bluebill_device.py) · [좌표별 변조](../research/evaluations/rtm_repair_memodaydory_bluebill_capture.py) · [이차 커널과 판독](../research/evaluations/rtm_repair_memodaydory_bluebill_fit.py) · [단계 검증](../research/evaluations/rtm_repair_memodaydory_bluebill_worker.py)
+
+BLUEBILL은 출처를 확인할 만한 조건을 의도적으로 만들었다. 평상시와 점검 모드의 출처가 다를 수 있는 장치와 관측 비용을 그대로 두고 새 배선과 시드를 사용했다. 훈련과 검증에 도구와 배경은 서로 다르게, 열기·닫기와 부정·마무리를 지시하는 표현은 같게 두었다. 검증 도구가 훈련용 문장의 명령을 재사용할 수 있는 제한된 조건이다. 이전 실험과의 차이를 하나의 변경이 만든 효과로 해석하지 않는다.
+
+**부정 처리와 내부 쓰기를 분리했다.** 단어가 무엇인가와 부정이 있는가가 함께 작용할 때 선형 판독이 약할 수 있다. 이에 따라 모든 구조가 명령과 마무리에서 정규화한 이차 커널을 썼다. 임베딩 기준으로 명령 512행과 마무리 256행에 폭 3,072의 FP64 기준 벡터를 보존한다면 18 MiB가 필요하다. 이 크기는 독립 저장 기준의 산술값이다. 중복 행 압축은 어느 쪽에도 허용하며 실제 피크와 다르다. RTM에는 두 명령 평균 차이에 따라 마무리의 각 좌표에 0.5에서 1.5 사이의 계수를 곱하는 방식을 사용했다. 두 방향 모두 공통 토큰은 그대로 남겼다.
+
+| 기준 | 엄격히 앞선 대조 수 | 해당 방법 |
+|---|---:|---|
+| 수동 관측 전 | 0/13 | 없음 |
+| 수동 관측 후 | 2/13 | l2 · l4 |
+| 추가 검사 후 | 5/13 | output · mlp · removed · opposite · full |
+| 한영 동시 | 1/13 | full |
+| 두 모드 동시 | 3/13 | mlp · opposite · full |
+| 한 상황 제외 | 3/13 | mlp · opposite · full |
+| 한 도구 제외 | 2/13 | mlp · full |
+| 출처 변경 | 1/13 | mlp |
+| 출처 유지 | 5/13 | output · mlp · removed · opposite · full |
+| 출처 개입 시 답 변화 | 5/13 | output · mlp · removed · opposite · full |
+| 출처 개입 시 답 불변 | 0/13 | 없음 |
+| 명령 개입 시 답 변화 가능 | 5/13 | output · mlp · removed · opposite · full |
+| 명령 개입 시 답 불변 | 0/13 | 없음 |
+| 강한 양의 관계 | 0/13 | 없음 |
+| 약한 양의 관계 | 5/13 | output · mlp · removed · opposite · full |
+| 약한 음의 관계 | 1/13 | mlp |
+| 강한 음의 관계 | 1/13 | opposite |
+
+**질문에 따라 검사 선택이 달라졌다.** 훈련의 도구 제외 예측에서 이차 커널은 선형보다 임베딩의 명령과 마무리 확률 오차가 모두 낮았다. 기울기 선택도 단순히 점수를 잘라 쓰는 방법보다 훈련 오차가 낮았다. 출처 확인은 훈련에서 선택됐고 검증의 실제 경로에서도 선택됐다. 실제 추가 검사는 출처 확인뿐이었다. 두 명령이 높은 확신으로 반대이고 두 마무리 끝의 판정이 다를 때에만 일어났다. 이 기준에 속하는 모든 요청에서 검사했다는 뜻은 아니다.
+
+| 과거 짝의 관계 | 검사와 평상시 출처가 다를 확률 | 수동 신호만 쓸 때와 비교한 적중 | 추가 비용을 뺀 순가치 | 고침 | 새로 틀림 |
+|---|---:|---|---|---|---|
+| 강한 양 | 1/16 | 증가 | 증가 | 있음 | 있음 |
+| 강한 음 | 15/16 | 증가 | 증가 | 있음 | 없음 |
+| 약한 양 | 6/16 | 동점 | 감소 | 있음 | 있음 |
+| 약한 음 | 10/16 | 감소 | 감소 | 있음 | 있음 |
+
+강하게 반대인 검사는 오히려 유용했다. 강한 음의 관계 집단에서는 확인 후 잘못된 판정을 고쳤고 새로 틀린 경우도 없었다. 약한 양의 관계에서는 고침과 잃음이 상쇄되어 확인 비용만큼 손해가 났다. 약한 음의 관계에서는 틀린 수까지 늘었다. 이 비교에는 관측과 후속 쓰기의 효과가 함께 들어간다. 이 네 집단은 배선과 표본이 한정돼 있으므로 임의의 도구에 적용할 신뢰도 경계로 삼을 수 없다.
+
+- **정책 비교.** 같은 내부 구조에서 검사 관계를 항상 강한 양으로 가정할 때보다 확인 횟수가 적고 개별·한영 공동·두 모드 공동 적중과 순가치가 높았다. 정책 8개 중 개별 적중과 순가치에서 7개를 앞섰고, 확률 보정을 생략하면 순가치는 같았다. 첫 도구의 이력을 고치자 추가 검사와 쓰기를 할지, 실제 답이 무엇인지가 달라졌다. 계속 쓰면서 방향만 바뀐 경우는 없었다. 철회·재적용과 무관 기록 보존은 통과했다.
+- **구조 비교.** 같은 기기에서 출처 검사와 조건부 쓰기를 결합하면 쓰기 제거·반대 방향·1번까지만 계산·항상 쓰기·출력 교호작용을 개별 적중에서 앞섰다. 쓰기 제거에 대한 우위는 한 상황씩 제외했을 때 유지되지 않았다. 한영 두 답에서는 항상 쓰기 한 종류만 앞섰다. 다른 직접식도 관측으로 순가치가 높아졌고 임베딩과 원문 0·2·4번 직접식보다 적중이 높지 않았다. 같은 내부 계산의 판독 전개 역시 동점이다. **구조는 기각한다.** 이력에서 검사 방향을 학습한 이득과 내부 개입 자체의 우위는 구별해야 한다.
+
+| 순서 | 장치 원본의 SHA256 | 연구 브랜치 커밋 |
+|---|---|---|
+| 1 | [seed](../research/results/rtm-dory2-bluebill-9b7e42ef1/seed.sha256) | [53166ebbb](https://github.com/JDeun/relational-tool-memory/commit/53166ebbb682087b0998e3f912b387eb615016b3) |
+| 2 | [prompts](../research/results/rtm-dory2-bluebill-9b7e42ef1/prompts.sha256) | [d7c6198ff](https://github.com/JDeun/relational-tool-memory/commit/d7c6198ff29fa59ff56ddff93d1b210a4c970835) |
+| 3 | [train](../research/results/rtm-dory2-bluebill-9b7e42ef1/train.sha256) | [72c9f2735](https://github.com/JDeun/relational-tool-memory/commit/72c9f2735f721d7d4b400764e69eca77f58f2e34) |
+| 4 | [capture](../research/results/rtm-dory2-bluebill-9b7e42ef1/capture.sha256) | [89dc001e6](https://github.com/JDeun/relational-tool-memory/commit/89dc001e6a72f60468a935ce21de8b9fa5197262) |
+| 5 | [fit](../research/results/rtm-dory2-bluebill-9b7e42ef1/fit.sha256) | [6e1314600](https://github.com/JDeun/relational-tool-memory/commit/6e1314600659c705858ebf2d789b8db6b87859a1) |
+| 6 | [probes](../research/results/rtm-dory2-bluebill-9b7e42ef1/probes.sha256) | [2534449b5](https://github.com/JDeun/relational-tool-memory/commit/2534449b579b0e98a162a65b9a326eacc90ec5c5) |
+| 7 | [targets](../research/results/rtm-dory2-bluebill-9b7e42ef1/targets.sha256) | [3ad79a49b](https://github.com/JDeun/relational-tool-memory/commit/3ad79a49b1eab205a96308e5920f43069e24254a) |
+| 8 | [score](../research/results/rtm-dory2-bluebill-9b7e42ef1/score.sha256) | [95e9211fb](https://github.com/JDeun/relational-tool-memory/commit/95e9211fb76c3fd80e050852b709acb8a089233c) |
+
+### 기기 실험의 범위와 재현 한계
+
+**왜 정확히 같은 대조를 넣었나.** 같은 내부 상태가 낸 두 조건부 확률을 a,b라 하고 출처 B의 사후확률을 q라 두면 (1−q)a+qb와 a+q(b−a)는 동일하다. 이 두 계산은 부동소수점 차이 외에는 서로를 앞설 수 없다. fold는 내부 쓰기를 없앨 수 있는지 시험하지 않는다. 같은 계산이 판독 순서 때문에 달라지는지를 확인하는 용도다. 두 실험은 등록된 모든 비교를 그대로 보고했다. 판독 순서 검산을 빼고 보더라도 내부에 쓰지 않는 직접식을 넘지 못했다.
+
+GB10 CPU에서 고정한 Dory2.0 4B의 첫 다섯 층과 FP32를 사용했다. 실험별로 훈련·검증 도구를 분리했고 검증은 8도구·128상황이다. 한영 두 문장과 두 모드로 늘어난 512판정은 512개의 독립 관측이 아니다. 모든 구조는 같은 문장과 잠재 신호를 사용하고 각자의 선택에 해당하는 관측만 받았다. 언어와 모드를 바꿔 답을 넘기지 않았다.
+
+각각 64배치에서 조건별 내부 경로를 모두 계산했고 실제로 선택한 경로를 기기에서 따로 채점했다. 양쪽을 계산하는 과정을 선택 실행의 속도로 볼 수 없다. 확인 횟수와 순가치에는 CPU 시간이나 메모리가 들어 있지 않다. 전체 문맥을 유지하고 0번까지 공통으로 수행하므로 드문 검사 한 번에도 이후 층의 작업 공간이 최대치에 기여할 수 있다. 두 후보 모두 정확도 기준에서 탈락했다. 전체 베이스와 기존 42번을 포함한 3회 시간·전체 및 추가 피크 RSS, 일반 능력과 독립 시험은 열지 않았다.
+
+각 단계에서 고정한 코드 아카이브와 이전 단계의 SHA256을 대조했다. 훈련과 판독, 채점을 기기에서 다시 계산해 봉인한 값과 일치하는지 확인했다. POCHARD는 573개, BLUEBILL은 575개의 사전 정의된 조건의 통과 여부만 확인했다. 같은 답에서 파생되는 중복 조건이며 표본 수로 해석하지 않는다. 원본과 점수는 기기에만 보존하고 각 단계의 SHA256만 연구 브랜치에 올렸다. 별도 원본 보존 요건은 충족하지 못하므로 기기 원본 없이는 외부에서 정확한 적중 수와 격차를 재현할 수 없다.
+
+### 짝지은 기록도 선택이 편향되면 틀린다
+
+**DOTTEREL**은 맥에서 별도로 계산한 공개 수학 검산이다. 전체 검사 일치율 h만 저장했을 때 민감한 경우의 일치율 e가 들어갈 수 있는 범위는 max(0,(h+w−1)/w)부터 min(1,h/w)까지다. 나머지 경우의 일치율 f가 0 이상 1 이하라는 사실로부터 얻는다. w가 1 미만이면 범위 안의 모든 e에 대해 f=(h−we)/(1−w)를 잡을 수 있다. w=1이면 e=h다. 조건부 선정 편향이 없어야 이 값을 현재에 적용할 수 있다.
+
+108조건 중 합산 일치율을 그대로 믿으면 64곳에서 검사하고 20곳에서는 손해가 가능했다. 최악의 순가치를 기준으로 정하면 44곳에서 검사하고 손실 가능성은 없어졌다. 대신 조건마다 두 끝점을 센 216개 중 이득이 가능한 160개에서 72개 기회를 놓쳤다. 양 끝점이 같아도 두 번 센 민감도 분석이다.
+
+예를 들어 w=1/4, h=3/4이면 민감한 사건에서 e=0과 e=1이 모두 가능하다. 기록을 짝지어도 합산만 보존하면 어느 방향으로 읽어야 하는지 모른다. 심지어 w=1이어도 실제로 1/4만 일치하는 곳에서 일치할 때는 전부, 불일치할 때는 1/3만 기록하면 관측 일치율은 1/2다. 3/4가 일치하는 곳에서 반대로 선정해도 똑같다. 어떤 사건을 왜 다시 검사했는지를 보존해야 한다.
+
+### 검사 응답을 전부 계산하지 않아도 되는 경우
+
+**ANHINGA**. 정답 Y와 잠재적인 검사 응답 Z를 ±1로 부호화한다. m=E[Y], r=E[YZ]라 두면 검사 후 최적 기대 적중률은 (1+max(|m|,|r|))/2다. r=m E[Z]+Cov(Y,Z)에서 두 항의 절댓값을 더한 값은 |r|의 상한이다. 검사 비용을 뺀 상한이 앞선 선택에 미치지 못하거나 동점이면 후순위 검사의 응답표를 만들 필요가 없다.
+
+현재 출처가 B일 확률 q, 두 명령이 1일 확률 a,b, 마무리의 두 끝이 1일 확률 u,v, 출처가 각각 A,B일 때 점검에서 B가 나올 확률 s₀,s₁을 사용했다. 등록한 독립 가정에서 출처 검사의 공분산은 4(v−u)(b−a)(s₁−s₀)q(1−q)다. 마무리가 출처에 민감하더라도 두 명령을 구분하지 못하면 검사 가치는 사라진다. 부호가 음수라는 사실만으로는 가치가 사라지지 않는다.
+
+18,750조건에서 75,000개 행동과 112,500개 응답을 전개한 결과와 불일치가 없었다. 마무리 끝점만으로 9,750곳에서 멈췄다. 남은 검사 후보 27,000개 중 상한으로 22,478개를 제외했다. 최종적으로 중단 15,626곳, 출처 604곳, A 1,348곳, B 1,172곳을 선택했다. 검사가 항상 강한 양의 관계라고 믿으면 무검사보다 나쁜 곳이 960곳이었다. 음의 관계를 양으로 읽는 오류만 넣어도 308곳에서 손해였다. 상한을 구할 때 이미 곱과 공분산이 필요하다. 따라서 제외 횟수를 실행 시간 절감으로 간주하지 않는다.
+
+### 명령을 완벽하게 읽어도 오차가 남는 이유
+
+**SHOVELER**는 Dory와 별도의 확률 문제다. 명령과 마무리를 정확하게 읽어도 원래 출처 R은 관측되지 않는다. 과거 출처, 부호와 측정 법칙을 알고 있는 한 요청에 한해서, 각 신호 뒤에 정답일 가능성이 큰 쪽을 고르는 방법의 기대 적중률이 상한이다. 임의의 내부 쓰기나 무작위화도 주어진 관측으로 이 조건부 최댓값을 넘을 수 없다.
+
+명령과 마무리가 균등하고 독립일 때 출처에 따라 답이 달라지는 경우는 네 번 중 한 번이다. 두 명령이 반대일 확률과 마무리가 상수가 아닐 확률이 각각 1/2이기 때문이다. 나머지 3/4에서는 출처를 모르는 데 따른 손실이 없다.
+
+- 민감한 경우에 수동 신호까지만 쓴 최적 출처 적중률은 (3/4+5/8)/2=11/16이다. 전체 적중률은 59/64다.
+- 강한 두 검사에서는 필요에 따라 검사 방향을 뒤집으면 출처를 15/16 확률로 맞힌다. 약한 검사에서 과거가 3/4 확률로 맞으면 수동과 추가 검사가 모두 반대여도 과거가 유리하다. 과거까지 5/8이면 같은 신뢰도의 세 신호를 다수결로 합쳐 175/256까지 된다.
+- 따라서 전체 적중률 상한은 3/4+(15/16+15/16+3/4+175/256)/16=3919/4096이다. 필요한 추가 호출률은 강한 검사 둘과 세 신호 중 처음 둘이 다를 때의 확률을 적용해 (2+15/32)/16=79/512다. 비용 1/64에서 이 호출률로 순가치도 최대가 된다.
+
+이 계산은 관측마다 독립 추출하고 시험의 답과 언어별 응답이 공유되지 않을 때의 기댓값이다. 기기에서 오류 개수를 고정해 섞은 유한 표본의 상한이나 Dory의 측정 정확도가 아니다. 신호를 추가하거나 관측의 신뢰도가 달라지면 상한도 바뀐다.
+
+| 명령과 마무리를 정확히 아는 경우 | 기대 적중률 | 능동 검사 비율 |
+|---|---:|---:|
+| 수동 신호만 사용 | 92.1875% | 0% |
+| 확인은 항상 강한 양이라고 가정 | 87.50% | 25% |
+| 정확한 방향으로 매번 확인 | 95.68% | 100% |
+| 정확한 방향으로 필요할 때 확인 | 95.68% | 15.43% |
+| 원래 출처를 추가로 공개 | 100% | 0% |
+
+숨은 사건을 전개해 조건부 표 49,152개를 검산했다. 명령과 마무리의 각 비트에 독립 오류 1/8을 주면 최적 적중률은 80.68%다. 명령만 완벽하게 고치면 84.26%, 마무리만 고치면 90.91%, 둘 다 고치면 95.68%다. 두 개선을 단순히 더하면 1.19%p만큼 과소평가한다. 마무리를 완벽하게 고친 16개 조건 중 두 곳에서는 오히려 최적 호출률이 늘었다. 관측을 더 잘 읽어야 확인할 가치를 발견할 수 있는 경우다.
+
+### 같은 내부 점수를 더 적은 투영으로 계산하는 조건
+
+**GREYLAG**. 폭 8 무작위 Dory에서 0번을 통과한 마무리 토큰 x와 명령 평균 차이의 절반 d를 썼다. 정규화 가중치를 상향 투영에 합친 행렬을 P라 두면 1번 MLP의 활성화 직전 값은 (Px±Pd)를 √((x·x+d·d±2x·d)/8+ε)로 나눈 값이다. 하향 투영과 선형 판독을 미리 곱하면 변경된 1번 상태 전체를 만들지 않고도 두 방향의 점수를 읽을 수 있다. 이 식은 2번 층의 입력을 복구해 주지 않는다.
+
+8개 배선, 마무리 1·4·16토큰의 1,536행에서 양쪽 점수의 합은 항상 무개입 점수의 두 배와 달랐다. 두 방향 사이에 이진 답도 582행에서 바뀌었다. 그럼에도 정확히 전개한 직접식은 3,072판정 전부 동점이고 최대 오차는 4.45×10⁻¹⁶ 미만이었다. 같은 부호로 돌아왔을 때 값이 복원됐다. 정규화 분모를 원래대로 고정한 근사는 94개 판정이 달랐다.
+
+마무리 16토큰의 두 방향을 모두 처리할 때 상향 투영의 행 수는 토큰별 32개에서 분리식 17개로 줄어든다. 한 방향만 처리할 때는 16개에서 17개로 늘어난다. 제시한 순차 계산에서 임시 벡터는 토큰별 직접식 168바이트, 분리식 한 방향 208바이트, 두 방향 312바이트다. 입력·가중치·공통 대조 벡터, 스칼라 및 라이브러리 작업 공간은 제외했다. 연산이 줄어드는 조건에서조차 작업 공간이 늘 수 있다. 이 수치는 4B 기기의 RSS가 아니다.
+
+### 재현과 다음 실험 · 관측이 같을 때 남는 오차
+
+맥에서 Python 3.13.13과 CPU PyTorch 2.15.0으로 공개 검산을 수행했다. 공개 코드와 수기 검사를 먼저 고정한 뒤 Git 아카이브에서 결과를 생성하고 별도 아카이브에서 바이트 단위로 대조했다. 아래 명령은 기기 자료를 읽지 않는다.
+
+| 검산 | 등록 | 구현 | 결과 | 자료 |
+|---|---|---|---|---|
+| DOTTEREL | [70ecf6590](https://github.com/JDeun/relational-tool-memory/commit/70ecf65908e5347e1a211b38045285e0f2cecb8e) | [b49400813](https://github.com/JDeun/relational-tool-memory/commit/b49400813c97cbde6b8f727ce1e6fe4bdbbfd0fd) | [fab4d5428](https://github.com/JDeun/relational-tool-memory/commit/fab4d54288e6fb4df8eb30d8afbd6abd23dbdb9c) | [코드](../research/evaluations/rtm_repair_memodaydory_dotterel.py) · [검사](../tests/test_repair_memodaydory_dotterel.py) · [결과](../research/results/rtm-dory2-dotterel-70ecf6590/dotterel.json) |
+| ANHINGA | [3f772dd2e](https://github.com/JDeun/relational-tool-memory/commit/3f772dd2e33b1b61957f192eecdcd7e493f0e573) | [b49400813](https://github.com/JDeun/relational-tool-memory/commit/b49400813c97cbde6b8f727ce1e6fe4bdbbfd0fd) | [7f52430f4](https://github.com/JDeun/relational-tool-memory/commit/7f52430f4db9b79a4b934e7c38e80e72b48b896c) | [코드](../research/evaluations/rtm_repair_memodaydory_anhinga.py) · [검사](../tests/test_repair_memodaydory_anhinga.py) · [결과](../research/results/rtm-dory2-anhinga-3f772dd2e/anhinga.json) |
+| SHOVELER | [3f772dd2e](https://github.com/JDeun/relational-tool-memory/commit/3f772dd2e33b1b61957f192eecdcd7e493f0e573) | [b49400813](https://github.com/JDeun/relational-tool-memory/commit/b49400813c97cbde6b8f727ce1e6fe4bdbbfd0fd) | [46b3efe5c](https://github.com/JDeun/relational-tool-memory/commit/46b3efe5c10907d6c139e596ae785a90eae16a5d) | [코드](../research/evaluations/rtm_repair_memodaydory_shoveler.py) · [검사](../tests/test_repair_memodaydory_shoveler.py) · [결과](../research/results/rtm-dory2-shoveler-3f772dd2e/shoveler.json) |
+| GREYLAG | [3f772dd2e](https://github.com/JDeun/relational-tool-memory/commit/3f772dd2e33b1b61957f192eecdcd7e493f0e573) | [b49400813](https://github.com/JDeun/relational-tool-memory/commit/b49400813c97cbde6b8f727ce1e6fe4bdbbfd0fd) | [ef7ca8cb0](https://github.com/JDeun/relational-tool-memory/commit/ef7ca8cb0fe98aea339ff787263d6d9739169a98) | [코드](../research/evaluations/rtm_repair_memodaydory_greylag.py) · [검사](../tests/test_repair_memodaydory_greylag.py) · [결과](../research/results/rtm-dory2-greylag-3f772dd2e/greylag.json) |
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 -S "${dy}_dotterel.py" > "$work/dotterel.json"
+cmp "$work/dotterel.json" research/results/rtm-dory2-dotterel-70ecf6590/dotterel.json
+python3 -S "${dy}_anhinga.py" > "$work/anhinga.json"
+cmp "$work/anhinga.json" research/results/rtm-dory2-anhinga-3f772dd2e/anhinga.json
+python3 -S "${dy}_shoveler.py" > "$work/shoveler.json"
+cmp "$work/shoveler.json" research/results/rtm-dory2-shoveler-3f772dd2e/shoveler.json
+python3 "${dy}_greylag.py" > "$work/greylag.json"
+cmp "$work/greylag.json" research/results/rtm-dory2-greylag-3f772dd2e/greylag.json
+```
+
+약한 관계에서 수동 신호만 쓸 때보다 순가치가 낮아진 원인을 구분해야 한다. 출처와의 일치율 추정이 틀린 경우, 관측을 고르는 순간의 의미 추정이 틀린 경우, 올바른 관측을 내부에 반영하다 답을 잃은 경우를 각각 대조한다. 강한 음의 관계는 뒤집어서 쓰는 후보로 둔다. 약한 관계에 대해서는 한 번도 확인하지 않는 규칙과 고정 횟수, 훈련 안에서 비용을 고려해 재확인하는 규칙을 비교한다. 한 차례의 관측으로 약한 음의 관계를 항상 버리는 규칙을 만들지 않는다.
+
+다음 검증은 명령과 마무리를 **훈련에 없던 표현**으로 쓰는 경우와 표현이 겹치는 경우를 하나의 새 실험에서 분리한다. 두 조건에 동일한 과거·관측 법칙을 주고 각 조건에서 이차 판독 유무와 내부 쓰기 유무를 각각 바꾸어 주효과와 상호작용을 측정한다. 번역·다른 표현·개입은 같은 상황으로 묶는다. 반대 명령의 확률과 마무리 민감도를 먼저 추정하되, 임베딩으로 판정이 이미 확실한 경우에는 직접과 RTM 모두 해당 점수로 중단할 수 있게 한다.
+
+추가 층을 실행할지와 신호를 확인할지는 다른 선택이다. 도구를 통째로 뺀 훈련 예측에서 앞선 층의 오류를 다음 층이 고치는 조건과 새로 틀리는 조건을 따로 학습한다. 추가 계산을 할 때는 원래 문맥에서 부정 또는 조건절과 그 대상의 결합을 바꾸는 내부 경로와 같은 단서를 입력이나 출력에서 조합하는 강한 직접식을 비교한다. 현재 관측을 보기 전 두 결정의 대응표와 수용 기준을 봉인한다. 정보가 같을 때 이미 직접식이 달성한 최적 판정이나 동일 쓰기 뒤의 항등식에 개선을 기대하지 않는다. 동일한 계산의 재배열과 쓰기가 없는 동등한 직접식은 구별해 보고하되 동점을 우위로 채택하지 않는다.
