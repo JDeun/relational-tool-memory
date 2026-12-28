@@ -46413,3 +46413,9 @@ MEADOWWREN는 선택에 쓴 측정을 다시 쓰지 않는다. 정해진 후보�
 [REDWINGOWL과 GOLDENMARTIN 사전 등록](https://github.com/JDeun/relational-tool-memory/commit/e182cf3a2dda697f0e7ed7ca153a97a0c368c3cf)과 [구현](https://github.com/JDeun/relational-tool-memory/commit/4dea3c13b925e285fb1f9f91fc115053b8083ba9)을 그대로 남겼다. REDWINGOWL은 첫 실행에서 중단돼 출력이 없었고 GOLDENMARTIN은 시작하지 않았다. 세 오류를 묶은 정수에 기준 오류 7을 더해 마스크 범위 0~7을 벗어났다. 별도 진단 입력에서도 인덱스 11이 나왔다. 두 시험을 종료한다.
 
 CEDARHAWK 51201001~32, SILVERSWIFT 51301001~32로 별도 장치를 생성한다. 세 진단 비트와 공통 기준의 오류는 배타적 논리합으로 합친다. 가능한 16가지 오류 조합을 모두 검사하고 새 표본으로만 검증한다. 나머지 가설과 판정은 앞 등록과 같다. 64회 제한, 700의 우도비, 마스크당 64개 기기, 복사 보고 4개당 독립 사건 1개다.
+
+### 사전 등록 · GREYSWALLOW, VOILETGREBE
+
+[CEDARHAWK과 SILVERSWIFT의 등록](https://github.com/JDeun/relational-tool-memory/commit/ef8107c91776dfa65823fb9275020d63636ee1d0)과 [구현](https://github.com/JDeun/relational-tool-memory/commit/19f7e2e3496318cc076016282455ec3a96c180d8)에서도 첫 실행이 중단됐다. 새 결합 함수는 단위 검사를 통과했지만 측정 함수가 이전 덧셈을 계속 사용했다. 저장된 결과가 없고 두 번째 실행은 시작하지 않았다. 둘 다 종료한다.
+
+GREYSWALLOW은 51601001~32, VOILETGREBE는 51701001~32다. 측정 함수까지 16가지 입력 전수 검사를 적용하며 시험 외의 진단용 난수로 전체 경로에서 범위와 집계 합을 검사한다. 최초 등록의 모형과 가설, 표본 크기, 700배 기준과 중단 조건을 유지한다.
