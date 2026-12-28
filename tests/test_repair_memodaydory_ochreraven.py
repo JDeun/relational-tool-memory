@@ -1,0 +1,9 @@
+import unittest
+
+import rtm_repair_memodaydory_ochreraven as r
+
+
+class NewWires(unittest.TestCase):
+    def test_new(self):
+        self.assertEqual(len(r.SEEDS), 24)
+        self.assertTrue(set(r.SEEDS).isdisjoint(r.base.SEEDS))
