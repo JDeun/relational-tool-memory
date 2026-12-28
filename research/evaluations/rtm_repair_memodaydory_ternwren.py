@@ -1,0 +1,280 @@
+"""Deterministic forecasts and a separate fresh-process miniature CPU diagnostic."""
+
+import json
+import resource
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns as now
+
+import numpy as np
+import rtm_repair_memodaydory_frostmartin as engine
+import torch
+
+world, b = engine.data, engine.b
+gen = engine.g
+RATE = 0.18
+SEEDS = range(119901001, 119901004)
+ARMS = (
+    "memory",
+    "adapter",
+    "full",
+    "refresh",
+    "raw",
+    "no_feedback",
+    "external",
+    "fast",
+    "matched",
+    "uncached",
+)
+
+
+def train(seed, folder):
+    rng = np.random.default_rng(seed)
+    base, head, dec = b.i.fit(seed, rng)
+    env = np.random.default_rng(seed + 40000)
+    net, rho = gen.train(env)
+    system = (base, head, dec[0], net, rho, b.f.kernel(rho), gen.links(env))
+    with torch.no_grad():
+        params = world.train(system, dec[1], np.random.default_rng(seed + 30000), RATE)
+    (folder / "fit.json").write_text(json.dumps(params, allow_nan=False))
+    np.savez(
+        folder / "fit.npz",
+        **{k: t.numpy() for k, t in base.w.items()},
+        head=head.numpy(),
+        decoder=dec[0].numpy(),
+        second=dec[1].numpy(),
+    )
+
+
+def load(seed, folder, arm):
+    _, _, base, _ = b.i.j.r.init(seed)
+    with np.load(folder / "fit.npz", allow_pickle=False) as data:
+        base.w = {k: torch.from_numpy(data[k]) for k in base.w}
+        d = torch.from_numpy(data["decoder"]) if arm == "adapter" else None
+        D = torch.from_numpy(data["second"]) if arm not in ("raw", "adapter") else None
+        head = torch.from_numpy(data["head"])
+    return base, head, d, json.loads((folder / "fit.json").read_text()), D
+
+
+def peak():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+
+
+def order(seed):
+    offset = 4 * (seed % 1000 - 1)
+    return [(i + offset) % 12 for i in range(12)]
+
+
+def modes(index, shared):
+    j = (3 * index + 5 * shared) % len(ARMS)
+    return ARMS[j:] + ARMS[:j]
+
+
+def exercise(system, params, D, arm, seed, shared, paths):
+    before = peak()
+    history = []
+    times = []
+    for idx in paths:
+        begin = now()
+        rng = np.random.default_rng(seed + 60000 + idx)
+        view = engine.View(system, D, arm)
+        past, notes, blocks = engine.proj.draw(
+            rng, system[-1], world.paths(True)[idx], RATE, shared
+        )
+        prep = now() - begin
+        trace, logs, clock = engine.chain(view, params, past, notes, blocks)
+        clock[0] += prep
+        history.append((view, past, notes, blocks, trace, logs))
+        times.append([now() - begin, *clock])
+    initial = peak()
+    refs = []
+    for stage in range(3):
+        for i, (view, past, notes, blocks, trace, logs) in enumerate(history):
+            begin = now()
+            if stage == 1:
+                source = notes
+            else:
+                source = notes.copy()
+                source[:40, 0] *= -1
+            modified = engine.chain(view, params, past, source, blocks)[0]
+            times[i].append(now() - begin)
+            if stage == 0:
+                refs.append(modified)
+            else:
+                assert engine.same(modified, trace if stage == 1 else refs[i])
+    end = peak()
+    scores = []
+    acts = []
+    preds = []
+    generals = []
+    for view, past, notes, blocks, trace, logs in history:
+        ok = np.concatenate([r[4] for r in trace])
+        scores.append(
+            [
+                int(ok[:, :, 0].sum()),
+                int(ok[:, :, 1].sum()),
+                int(ok.all(-1).sum()),
+                sum(int(r[5].sum()) for r in trace),
+            ]
+        )
+        acts.append(np.concatenate([r[0] for r in trace]))
+        preds.append(np.concatenate([r[2] for r in trace]))
+        generals.append(np.concatenate([r[3] for r in trace]))
+    ns = np.array(times)
+    cold = ns[:, 0]
+    total = cold + ns[:, 5:].sum(1)
+    hits = sum(r[2] for r in scores)
+
+    def metrics(t):
+        return [
+            int(t.sum()),
+            float(np.median(t)),
+            float(np.quantile(t, 0.95)),
+            float(t.sum() / hits),
+        ]
+
+    info = {
+        "seed": seed,
+        "arm": arm,
+        "shared": shared,
+        "params": params,
+        "ns": times,
+        "before": before,
+        "initial": initial,
+        "peak": end,
+        "cold": metrics(cold),
+        "total": metrics(total),
+        "scores": scores,
+        "order": paths,
+        "views": sum(v.size() for v, *_ in history),
+        "counts": np.sum([v.c for v, *_ in history], 0).tolist(),
+    }
+    return info, np.array(acts), np.array(preds), np.array(generals)
+
+
+@torch.no_grad()
+def run(seed, folder, arm, shared):
+    torch.set_num_threads(1)
+    base, head, d, params, D = load(seed, folder, arm)
+    rng = np.random.default_rng(seed + 40000)
+    net, rho = gen.train(rng)
+    system = base, head, d, net, rho, b.f.kernel(rho), gen.links(rng)
+    return exercise(system, params, D, arm, seed, shared, order(seed))
+
+
+def study(seeds=SEEDS):
+    torch.set_num_threads(1)
+    out = []
+    for seed in seeds:
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            train(seed, folder)
+            for shared in (False, True):
+                arms = {k: run(seed, folder, k, shared) for k in ARMS}
+
+                def compare(v, arms=arms):
+                    return [
+                        int((v[1] != arms["memory"][1]).sum()),
+                        int((v[2] != arms["memory"][2]).any(-1).sum()),
+                    ]
+
+                assert all(
+                    np.array_equal(a[3], arms["memory"][3]) for a in arms.values()
+                )
+                assert all(
+                    compare(arms[k]) == [0, 0]
+                    for k in (
+                        "external",
+                        "matched",
+                        "fast",
+                        "full",
+                        "uncached",
+                        "refresh",
+                    )
+                )
+                out.append(
+                    {
+                        "seed": seed,
+                        "params": json.loads((folder / "fit.json").read_text()),
+                        "shared": shared,
+                        "scores": {k: y[0]["scores"] for k, y in arms.items()},
+                        "changes": {k: compare(y) for k, y in arms.items()},
+                        "counts": {k: y[0]["counts"] for k, y in arms.items()},
+                        "views": {k: y[0]["views"] for k, y in arms.items()},
+                    }
+                )
+    return out
+
+
+def measure():
+    if sys.platform != "darwin":
+        raise ValueError("expected Darwin RSS in bytes")
+    torch.set_num_threads(1)
+    out = []
+    for j, seed in enumerate(SEEDS):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            train(seed, folder)
+            for shared in (j % 2, 1 - j % 2):
+                for arm in modes(j, shared):
+                    raw = subprocess.check_output(
+                        [
+                            sys.executable,
+                            __file__,
+                            "worker",
+                            str(seed),
+                            str(folder),
+                            arm,
+                            str(shared),
+                        ],
+                        text=True,
+                    )
+                    out.append(json.loads(raw))
+    return out
+
+
+def validate(rows, ref):
+    assert len(rows) == 60 and len(ref) == 6
+    for j, r in enumerate(rows):
+        i, pos = divmod(j, 20)
+        flag = bool((pos // 10 + i) % 2)
+        arm = modes(i, int(flag))[pos % 10]
+        baseline = ref[2 * i + int(flag)]
+        assert r["arm"] == arm and r["shared"] == baseline["shared"] == flag
+        assert r["seed"] == baseline["seed"] == SEEDS[i] and r["order"] == order(
+            SEEDS[i]
+        )
+        assert r["params"] == baseline["params"]
+        for k in ("scores", "counts", "views"):
+            assert r[k] == baseline[k][arm]
+        assert r["peak"] >= r["initial"] >= r["before"] > 0
+        ns = np.array(r["ns"])
+        assert ns.shape == (12, 8) and np.all(ns > 0)
+        assert (ns[:, 0] >= ns[:, 1:5].sum(1)).all()
+        hits = sum(s[2] for s in r["scores"])
+        for k, t in (("cold", ns[:, 0]), ("total", ns[:, 0] + ns[:, 5:].sum(1))):
+            assert r[k] == [
+                int(t.sum()),
+                np.median(t),
+                np.quantile(t, 0.95),
+                t.sum() / hits,
+            ]
+    return "verified"
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1:
+        out = study()
+    elif sys.argv[1] == "worker":
+        out = run(
+            int(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], bool(int(sys.argv[5]))
+        )[0]
+    elif sys.argv[1] == "verify":
+        out = validate(*[json.loads(Path(p).read_text()) for p in sys.argv[2:]])
+    elif sys.argv[1] == "measure":
+        out = measure()
+    else:
+        raise ValueError("unknown mode")
+    print(json.dumps(out, sort_keys=True, allow_nan=False))
