@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [계산 생략과 두 관계의 공존](#정답을-보존하는-계산-생략과-두-관계의-공존) | 생략 조건을 계산해 같은 조작과 방향을 복원했다. 동점 근처에서 다시 계산하면서 11항을 모두 쓰는 쪽보다 시간이 더 걸렸다. |
 | [기억할 관계의 선택과 보류](#현재-관측으로-기억을-고르고-필요-없을-때-읽기를-건너뛰는-구조) | 입력은 고정하고 다음 쓰기를 선택했다. 두 답을 함께 맞힌 수가 원시 표보다 15건과 10건 적었다. |
 | [다음 장치를 위한 개입과 키 선택](#미래-장치에-유용한-개입과-기억이-고르는-다음-키) | 축소 모형에서 기억의 주소가 다음 키를 선택했다. 도구 요청과 네 관계를 고정하면 12,288개 질문 중 키·강도 변경으로 고칠 수 있는 오답은 최대 17·14개였다. 실제 선택에서 직접 계산보다 적중이 안정적으로 높지 않았다. |
 | [기억할 조건의 조합을 고르는 실험](#과거-응답으로-선택한-관계와-새-장치에서의-내부-계산) | 세 조건의 관계와 부호를 512개 이력 중 관찰만으로 54·43건, 두 조작 후 361·372건 알아냈다. 조작을 스스로 고르면 내부 쓰기는 원시 직접 표보다 동시 정답이 28·15건 적었다. |
@@ -55520,3 +55521,320 @@ OPALTERN 107901001~4, DUSTYFINCH 108001001~4. 8항을 본 뒤 불확실하면 �
 ### 사전 등록 · COTTONIBIS, GREENPARULA
 
 COTTONIBIS 108101001~3, GREENPARULA 108201001~3. 3개 모형씩 별도 배선에서 아홉 가지를 같은 여덟 토큰, 과거 80대와 16대씩 네 묶음으로 비교한다. 8항 후 나머지를 이어서 읽는 방식, 같은 생략을 허용한 직접 경로, 8항 뒤 11항 재계산, 처음부터 내부 11항 전체, 전체 직접 판독, 원시 표, 기존 어댑터, 22종과 무관을 둔다. 학습과 모델 로드 뒤부터 관측·기억 갱신·분기와 판정·조작·판독을 포함한다. COTTONIBIS에서만 각 경로를 새 macOS 프로세스로 한 번씩 실행하며 순서를 세 칸씩 돌린다. 총시간·중앙값·p95·정답당 시간·전체 및 추가 피크 RSS·메모리 수거를 기록한다. 세 번 각각 총시간과 두 피크가 낮아야 자원 목표를 충족한다. 동등한 내부와 직접 경로는 조작과 답이 모두 일치해야 한다. 시드 파생은 학습 +30000, 환경 +40000, 전환 +60000~60011이다.
+
+### 읽지 않은 항이 조작과 답을 바꾸지 못하는 조건
+
+이전 실험에서 네 항만 쓰면 11항을 전부 직접 읽는 방법보다 정답이 줄었다. 이번에는 모든 세기를 보존하고, 일부만 계산해도 조작과 답이 확정되는 경우를 찾았다. 이때의 목표는 같은 결정을 더 적은 연산으로 얻는 것이다. 신뢰 갱신으로 정답 자체가 바뀌는 효과는 별도 대조로 측정했다.
+
+첫 번째 개입까지의 확률 q는 96개 잠재 상태에 대한 분포다. 현재 단서가 반영된 부호 곱의 계수를 a, 값이 ±1인 부호 곱을 W라고 하자. 읽은 집합 M의 부분합과 생략 오차의 상한은 다음과 같다.
+
+$$
+f_M=1+\sum_{j\in M}a_j W_j,\qquad R=\sum_{j\notin M}|a_j|,\qquad |f-f_M|\le R.
+$$
+
+동시 제약이 있으면 부분합을 확률로 해석하면 안 된다. 서로 겹치지 않는 두 쌍 A와 B의 부호가 각각 s와 t이고 비트의 신뢰도가 ρ이면 관측의 우도비는 다음 식과 같다.
+
+$$
+(1+s\rho^2 W_A)(1+t\rho^2 W_B)=1+s\rho^2 W_A+t\rho^2 W_B+st\rho^4 W_{A\cup B}.
+$$
+
+예를 들어 두 괄호 안의 부호 항이 모두 −4/5일 때 교차항을 생략하면 −3/5가 되지만 전체는 1/25이다. 그래서 양수인 전체 분모를 나누기 전에 방향과 순위를 판정했다.
+
+네 질문의 목표값을 각각 tᵢ라고 하자. 두 번째 조작을 고를 때 가능한 응답 y의 조건부 확률을 P(y|u)로 쓰면 조작 u마다 다음 식으로 공통 상수항과 공통 양의 분모를 제거할 수 있다. 응답에는 시간 초과도 포함된다.
+
+$$
+V_u(f)=\frac{0.935}{8}\sum_{i,y}|E_q[f P(y\mid u)t_i]|,\qquad
+\lvert V_u(f)-V_u(f_M)\rvert\le B=\frac{0.935R}{8}\sum_i E_q[|t_i|].
+$$
+
+절댓값의 차가 차의 절댓값 이하이고 응답 확률은 합이 1이어서 성립한다. 따라서 허용된 여섯 조작 중 부분합의 선두가 다른 다섯 개를 각각 2B보다 큰 차이로 이기면 승자가 같다. 하위 조작끼리의 순서는 보장하지 않는다. 실제 응답을 얻은 뒤에는 해당 응답까지의 q로 다시 계산한다. 방향의 분자가 절댓값 기준으로 R E_q[|tᵢ|]보다 크면 부호가 보존된다.
+
+비교에는 10⁻⁹ 여유를 더했다. 동점 근처는 원래의 전체 판독을 사용한다. 소수점 12자리로 반올림하며 조작 동점은 작은 번호가 우선이다. 부호는 0을 양으로 둔다. 실수에서 증명한 충분조건에 수치 검사를 더했다. 모든 부동소수점 입력에서의 형식 증명은 아니다.
+
+SNOWAVOCET과 OCHERIBIS는 각 1,024개 난수 사례에서 네 방향과 여덟 조작의 세 응답을 전개했다. 8항으로 승자가 확정된 사례는 952건과 941건이며, 4,096개 방향 중 각각 4,083개와 4,079개가 확정됐다. 확정된 결정에는 오류가 없었다. 부호 방향이 쉽고 조작 선택이 어려운 정도는 실제 합성 장치에서 크게 달랐다.
+
+### 고정한 요청에서의 생략 여지
+
+IVORYDIPPER와 RUBYYUHINA는 22개 단일 법칙, 독립 1개, 서로 겹치지 않는 두 쌍의 세 분할과 네 부호 조합으로 만든 공존 12개를 썼다. 독립과 단일의 반반 혼합도 발생시켰다. 이 혼합은 명시적 가설에 없다. 전체 35개 분포를 직접 쓴 방법과 교차항까지 전개한 방법의 우도비 차이는 최대 2.67×10⁻¹⁵ 미만이었다.
+
+각각 3,072대에서 원시 표의 조작과 그 응답을 고정하고 질문 12,288개를 검사했다. 경쟁자는 선두보다 낮다고 확정한 다른 조작의 수다. 마지막 열은 재계산 없이 남은 항만 이어서 쓸 수 있다고 가정한 전개 항 수다. 실제 소요 시간과 구분한다.
+
+| 반복 | 먼저 읽은 항 | 경쟁자 | 승자 확정 장치 | 방향 확정 질문 | 네 방향 확정 장치 | 승자와 네 방향 모두 | 이상적 전개 항 수 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0 | 0 | 0 | 3,047 | 108 | 0 | 33,792 |
+| 1 | 4 | 2,999 | 194 | 10,866 | 2,390 | 186 | 32,490 |
+| 1 | 8 | 9,100 | 790 | 11,944 | 2,902 | 773 | 31,473 |
+| 1 | 10 | 12,573 | 1,645 | 12,233 | 3,033 | 1,632 | 32,160 |
+| 2 | 0 | 0 | 0 | 3,180 | 109 | 0 | 33,792 |
+| 2 | 4 | 3,170 | 234 | 10,794 | 2,365 | 226 | 32,210 |
+| 2 | 8 | 9,158 | 847 | 11,890 | 2,862 | 833 | 31,293 |
+| 2 | 10 | 12,198 | 1,605 | 12,224 | 3,026 | 1,594 | 32,198 |
+
+여덟 항에서 네 답 방향은 대부분 확정됐지만 조작과 방향이 모두 확정된 장치는 25.2%와 27.1%였다. 11항 전체 대비 줄일 수 있는 항 수는 이 네 후보 중 가장 많이 줄인 경우에도 6.9%와 7.4%였다.
+
+### 과거의 법칙으로 돌아가는 경우와 두 관계의 공존
+
+FAWNCRAKE와 MISTPARROT은 과거 80대의 기록에서 초기 법칙의 분포를 추정했다. 이후에는 초기 법칙 i와 현재 법칙 j의 결합분포 S를 보존한다. 묶음마다 h의 확률로 다시 고르며, 이때 r의 확률로 초기 법칙으로 돌아가고 그 외에는 새 분포 π에서 뽑는다.
+
+$$
+S'_{ij}=(1-h)S_{ij}+h\left[(1-r)\pi_j + r\mathbf{1}_{i=j}\right]\sum_k S_{ik}.
+$$
+
+여기서 h는 재선택 확률이다. 같은 법칙이 다시 뽑힐 수 있다. 대각선의 확률에는 계속 유지된 경우도 포함되므로 실제 복귀 횟수로 해석할 수 없다. 실제 환경은 묶음 중간에도 바뀔 수 있으며, 이 모형은 그 시각을 정확히 추정하지 않는다.
+
+24개 별도 전환에서 정해진 조작을 실행하고, 다음 묶음의 관측 단서를 예측했다. 평가에 쓰는 12개 전환은 학습에서 제외했다. 개별 법칙 자체는 겹칠 수 있다. 새 배선 여섯 번씩에서 두 모형 모두 12개 조합 중 h=0.8, r=0.5를 선택했다. 변경률은 탐색 범위의 상단이었다.
+
+| 상대 음의 로그 우도, 장치당 nat | 첫 실험 | 반복 |
+|---|---:|---:|
+| 초기·현재 법칙 35종 | -0.05085796 | -0.05433282 |
+| 단일 법칙 22종 | -0.03188392 | -0.03820698 |
+| h=0.25, r=0.5 | -0.04143725 | -0.04336505 |
+| 초기 법칙 복귀 경로 제거 | -0.03092722 | -0.03454316 |
+| 과거에 고정 | -0.01652842 | -0.00914347 |
+| 관계 없음 | 0.00000000 | 0.00000000 |
+
+실제 조작의 응답을 조건으로 단서가 균등일 때와 비교한 값이어서 음수가 가능하다. 낮을수록 단서를 잘 설명한다. 새 배선 12개 각각에서 35종의 손실이 22종보다 작았다. 장치당 차이는 0.010853~0.027215 nat였다. 무관 가설과 공존 가설을 함께 추가해 둘 중 어느 쪽의 효과인지 따로 확정할 수 없다. 두 답의 적중률과는 별개다. 단일 법칙에서 이중 제약으로 바뀌는 한 전환에서 공존 가설의 평균 질량은 0.0189에서 0.4853으로, 반복에서 0.0984에서 0.6809로 올랐다. 반면 단일에서 독립으로 바뀐 한 전환에서 무관 가설은 0.0584에서 0.0661로, 반복에서 0.0642에서 0.0677로만 올랐다. 무관한 상태를 잘 판별한다고 할 근거는 약하다.
+
+### 내부 행렬의 역할과 계산량
+
+셋째 층의 여덟째 토큰에서 4개 머리에 걸친 12행 중 11행의 첫 열을 관계 계수로 바꿨다. 그 열에서 크기순 여덟 항을 읽어 다음 조작을 확정할 수 있는지 계산하고 마지막 행에 판정을 썼다. 판정이 불확실한 장치만 나머지를 계산한다. 실행한 응답이 오면 네 질문의 방향이 확정되는지 다시 판단한다.
+
+일반 출력 경로는 원래 상태 S와 바뀐 상태의 차이 Δ를 보관한다. 세 번의 쓰기에서 실제 잔차는 달라진다. 키 k에 대한 잔차에 Δ의 투영을 더해 원래 갱신량을 복원하고, 마지막 판독에서도 Δ의 투영을 뺀다. 일반 쓰기 세 개는 모두 실행한다. 응답 후의 도구 판독은 쓰기 전 행렬에서 보존한 계수와 부분합을 사용한다. 이후 세 번의 갱신을 거친 행렬에서 새 관계를 추론하지 않는다. 이력의 결합분포 추정은 외부에서 수행한다.
+
+| 계산 방식과 반복 | 조작 확정 | 조작과 네 방향 확정 | 잔차 변경 장치 | 조작 경계 재계산 | 방향 경계 재계산 | 전개 항 수 |
+|---|---:|---:|---:|---:|---:|---:|
+| 8항 후 필요하면 11항 · 1 | 746 | 724 | 3,072 | 별도 집계 없음 | 별도 집계 없음 | 50,404 |
+| 8항 후 필요하면 11항 · 2 | 623 | 612 | 3,072 | 별도 집계 없음 | 별도 집계 없음 | 51,636 |
+| 8항에 세 항 추가 · 1 | 662 | 648 | 3,072 | 603 | 0 | 38,481 |
+| 8항에 세 항 추가 · 2 | 686 | 665 | 3,072 | 607 | 1 | 38,485 |
+
+BLACKCRANE과 FROSTGROUSE에서 부분합을 버리고 다시 계산한 비용이 커서 OPALTERN과 DUSTYFINCH에서는 부분합을 유지했다. 덧셈 순서 때문에 동점이 바뀌지 않도록 오차 여유 안에서는 원래의 행렬곱을 다시 썼다. 두 구현은 별도 배선에서 측정했다. 두 번째 구현도 11항 일괄 계산의 33,792항보다 4,689개와 4,693개를 더 전개했다. 실제 조작과 선택한 네 방향은 전체 판독과 같았다. 일반 로짓 오차는 1.43×10⁻¹⁴ 미만이었다. 계수 전개 항 수에는 정렬과 경계 계산 등이 빠지므로 전체 비용은 뒤의 실측을 적용한다.
+
+### 각자 실제 조작을 고를 때의 성적
+
+REDTHRUSH와 MOSSMARTIN은 35개 가설을 이용해 다음 조작을 스스로 고른다. 16대 묶음 안에서는 앞 장치의 첫 번째 조작 기록까지만 반영한다. 현재 단서는 지금의 결정을 위해 한 번 반영한다. 다음 묶음으로 넘어갈 때 묶음 시작 상태에서 실제 두 조작 기록의 결합 우도를 적용한다. 첫 응답을 중복 집계하지 않는다.
+
+학습 4번 × 12개 전환 × 복귀·지속 두 갈래 × 16대 × 4질문으로 각 실험의 분모는 6,144건이다. 같은 장치의 여러 질문을 별도 독립 근거로 세지 않는다. 뒤의 두 실험도 같은 집계법에 서로 다른 배선과 학습을 썼다. 하나씩 전환을 제외할 때의 최솟값은 첫 행에서 해당 행의 적중 수를 뺀 차이의 최솟값이다. 고침/잃음은 질문 유형 세 가지 순이다. 복귀·지속은 갈래별 동시 적중 차이고 조작 변경은 요청이 달랐던 장치 수다. 첫 단서 반전은 관측 단서 네 비트 중 첫 번째의 부호를 바꾼다. 출력 전용은 정해진 조작 뒤에만 관계를 쓴다.
+
+| 방식 | 첫 실험 X · Y · 동시 | 반복 X · Y · 동시 | 첫 제외 최솟값 | 반복 제외 최솟값 |
+|---|---:|---:|---:|---:|
+| 내부 생략 | 4,882 · 4,946 · 3,995 | 4,949 · 4,969 · 4,013 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 같은 생략의 직접 전개 | 4,882 · 4,946 · 3,995 | 4,949 · 4,969 · 4,013 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 전체 직접 판독 | 4,882 · 4,946 · 3,995 | 4,949 · 4,969 · 4,013 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 원시 직접 표 | 4,882 · 4,945 · 3,994 | 4,949 · 4,969 · 4,013 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 기존 어댑터 | 4,882 · 4,944 · 3,995 | 4,954 · 4,963 · 4,009 | -9 · -7 · -17 | -11 · -2 · -2 |
+| 단일 가설군 22종 | 4,874 · 4,938 · 3,980 | 4,954 · 4,963 · 4,008 | 4 · 2 · 8 | -8 · 2 · -3 |
+| 관계 무시 | 4,864 · 4,922 · 3,942 | 4,952 · 4,950 · 3,990 | 6 · 11 · 28 | -21 · 10 · -1 |
+| 변경률 고정 | 4,854 · 4,938 · 3,959 | 4,938 · 4,952 · 3,981 | 19 · 3 · 25 | 5 · 4 · 15 |
+| 첫 단서 반전 | 4,856 · 4,927 · 3,947 | 4,913 · 4,949 · 3,957 | 15 · 6 · 28 | 18 · 2 · 21 |
+| 출력 전용 | 4,801 · 4,866 · 3,828 | 4,890 · 4,934 · 3,911 | 53 · 68 · 129 | 34 · 18 · 68 |
+| 초기 고정 | 4,851 · 4,924 · 3,937 | 4,937 · 4,918 · 3,948 | 17 · 12 · 43 | 4 · 38 · 45 |
+| 복귀 없음 | 4,871 · 4,936 · 3,980 | 4,951 · 4,971 · 4,019 | 6 · 0 · 4 | -8 · -7 · -15 |
+
+| 비교 대상 | 첫 고침/잃음 | 반복 고침/잃음 | 첫 복귀 · 지속 | 반복 복귀 · 지속 | 조작 변경 첫 · 반복 |
+|---|---:|---:|---:|---:|---:|
+| 원시 직접 표 | 0/0 · 2/2 · 1/0 | 0/0 · 0/0 · 0/0 | -2 · 3 | 0 · 0 | 1 · 0 |
+| 기존 어댑터 | 0/0 · 74/77 · 93/90 | 0/0 · 76/81 · 74/65 | 0 · 0 | 2 · 2 | 180 · 194 |
+| 관계 무시 | 0/3 · 145/128 · 168/129 | 0/1 · 166/139 · 137/140 | 35 · 18 | 7 · 16 | 440 · 462 |
+| 전체 직접 판독 | 0/0 · 0/0 · 0/0 | 0/0 · 0/0 · 0/0 | 0 · 0 | 0 · 0 | 0 · 0 |
+
+관계를 무시했을 때보다 동시 적중이 53건과 23건, 단일 조건의 22개 가설만 썼을 때보다 15건과 5건 많았다. 변경률을 고정했을 때보다 36건과 32건 많았다. 개별 학습별 차이는 +15·+7·+11·+3건과 +1·+9·+12·+10건이었다. 다만 학습과 전환을 함께 재표집한 95% 구간은 −0.016~+1.367%p와 −0.521~+1.530%p여서 다른 전환에서도 나아진다고 단정하지 않는다. 다만 첫 층에서 읽은 같은 단서로 11항 전체를 직접 판독하면 두 번 모두 적중과 조작이 완전히 같았다. 원시 직접 표는 관측을 그대로 쓰므로 한 건 차이를 내부 계산에 귀속할 수 없다. 어댑터와도 동수와 +4건이고, 전환 하나를 제외하면 −17건과 −2건까지 내려갔다.
+
+### 원인 후보가 서로 다른 조작을 지지할 때
+
+REDJACANA와 AMBERPETREL은 첫 개입과 현재 단서를 반영한 상위 두 법칙이 서로 다른 조작을 선호하면, 각 조작의 예상 적중에 두 응답분포 사이 총변동거리의 0.05배를 더했다. 같은 조작을 선호하면 원래 선택을 유지했다. 결정 전에 가능한 응답분포를 비교했고 실제로 얻은 응답만 이력에 남겼다. 이 실험의 첫 두 행과 마지막 행은 재검증 규칙을 적용했다. 나머지 방법은 예상 적중만 사용했다. 두 가설의 분포를 비교하기 위해 전체 우도를 별도로 펼쳤으므로 이 실험에서 생략에 따른 비용 절감을 주장하지 않는다.
+
+| 방식 | 첫 실험 X · Y · 동시 | 반복 X · Y · 동시 | 첫 제외 최솟값 | 반복 제외 최솟값 |
+|---|---:|---:|---:|---:|
+| 내부와 재검증 | 4,885 · 4,887 · 3,880 | 4,912 · 4,932 · 4,006 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 같은 생략의 직접 전개 | 4,885 · 4,887 · 3,880 | 4,912 · 4,932 · 4,006 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 전체 직접 판독 | 4,889 · 4,894 · 3,889 | 4,891 · 4,923 · 3,978 | -9 · -15 · -16 | 14 · 5 · 17 |
+| 원시 직접 표 | 4,889 · 4,894 · 3,889 | 4,891 · 4,922 · 3,977 | -9 · -15 · -16 | 14 · 5 · 17 |
+| 기존 어댑터 | 4,870 · 4,887 · 3,869 | 4,884 · 4,877 · 3,926 | 2 · -6 · -4 | 19 · 43 · 59 |
+| 단일 가설군 22종 | 4,892 · 4,884 · 3,881 | 4,902 · 4,921 · 3,993 | -14 · -4 · -7 | 3 · 0 · -5 |
+| 관계 무시 | 4,846 · 4,890 · 3,854 | 4,864 · 4,880 · 3,912 | 15 · -13 · -6 | 33 · 39 · 72 |
+| 원시 표와 재검증 | 4,885 · 4,887 · 3,880 | 4,911 · 4,932 · 4,005 | 0 · 0 · 0 | 0 · 0 · 0 |
+
+| 비교 대상 | 첫 고침/잃음 | 반복 고침/잃음 | 첫 복귀 · 지속 | 반복 복귀 · 지속 | 조작 변경 첫 · 반복 |
+|---|---:|---:|---:|---:|---:|
+| 원시 직접 표 | 0/0 · 32/40 · 33/34 | 0/0 · 31/18 · 36/20 | 0 · -9 | 15 · 14 | 177 · 163 |
+| 기존 어댑터 | 1/0 · 83/97 · 119/95 | 0/0 · 118/80 · 123/81 | 18 · -7 | 40 · 40 | 308 · 280 |
+| 관계 무시 | 2/2 · 125/131 · 161/129 | 0/0 · 156/109 · 161/114 | 38 · -12 | 41 · 53 | 469 · 449 |
+| 전체 직접 판독 | 0/0 · 32/40 · 33/34 | 0/0 · 30/18 · 36/20 | 0 · -9 | 15 · 13 | 177 · 162 |
+
+재검증이 없는 원시 표보다 동시 적중이 −9건과 +29건이었다. 학습과 전환 축을 재표집한 95% 구간은 −1.188~+0.863%p와 −0.228~+1.270%p였다. 동일한 재검증 규칙을 원시 표에도 적용하면 동수와 +1건이다. 기존 어댑터보다 +11건과 +80건이었지만 첫 실험에서 한 전환을 제외하면 −4건까지 내려갔다.
+
+별도 정정 실험에서 192대 중 두 후보가 달리 고른 경우는 70대와 73대였고, 원래 조작이 실제로 변경된 경우는 15대와 17대였다. 과거 80대 중 40대의 첫 단서 부호를 바꾸되 이미 실행한 요청과 그 응답을 고정했다. 192대 모두 물리 상태가 변했다. 최종 생략 여부는 33대와 31대에서, 답의 방향은 32개와 35개에서 바뀌었다. 원본과 정정본을 각각 다시 적용하자 이력 분포·물리 행렬·일반 출력·생략 여부·예측 방향이 배열 단위로 복원됐다. 기록으로 다시 계산한 결과이며 실시간 역연산을 시험한 것은 아니다.
+
+### 무관 가설의 초기 비중을 바꾸면
+
+PEARPRION과 BLUETEAL은 변경·복귀율을 정한 동일한 학습 경로에서 새 법칙을 뽑는 분포를 다섯 후보 중 선택했다. 법칙별 균등, 단일·무관·공존의 세 부류별 균등, 무관 1/2, 무관 1/10이면서 단일 3/5, 공존 1/2이다. 첫 실험에서 후보 번호는 차례로 4·3·1·4, 반복에서는 3·3·2·2였다. 초기의 80대 기록 자체를 바꾸지 않았다.
+
+| 방식 | 첫 실험 X · Y · 동시 | 반복 X · Y · 동시 | 첫 제외 최솟값 | 반복 제외 최솟값 |
+|---|---:|---:|---:|---:|
+| 내부 생략 | 4,856 · 4,901 · 3,889 | 4,809 · 4,908 · 3,884 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 같은 생략의 직접 전개 | 4,856 · 4,901 · 3,889 | 4,809 · 4,908 · 3,884 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 전체 직접 판독 | 4,856 · 4,901 · 3,889 | 4,809 · 4,908 · 3,884 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 원시 직접 표 | 4,856 · 4,901 · 3,889 | 4,808 · 4,908 · 3,883 | -1 · -1 · -2 | 0 · 0 · 0 |
+| 기존 어댑터 | 4,876 · 4,902 · 3,912 | 4,778 · 4,865 · 3,807 | -29 · -13 · -37 | 16 · 34 · 61 |
+| 단일 가설군 22종 | 4,870 · 4,897 · 3,896 | 4,809 · 4,898 · 3,871 | -16 · -6 · -18 | -3 · -1 · 3 |
+| 관계 무시 | 4,870 · 4,922 · 3,914 | 4,754 · 4,848 · 3,770 | -28 · -29 · -46 | 36 · 46 · 82 |
+| 법칙별 균등 | 4,855 · 4,900 · 3,886 | 4,814 · 4,899 · 3,881 | 0 · -1 · 0 | -9 · 4 · -4 |
+| 부류별 균등 | 4,847 · 4,904 · 3,885 | 4,808 · 4,909 · 3,884 | 4 · -7 · 1 | 0 · -2 · -2 |
+| 무관 1/2 | 4,848 · 4,913 · 3,891 | 4,804 · 4,906 · 3,876 | 3 · -14 · -6 | 3 · 1 · 5 |
+| 공존 1/2 | 4,847 · 4,903 · 3,882 | 4,806 · 4,898 · 3,874 | 5 · -8 · -1 | 0 · 7 · 6 |
+
+| 비교 대상 | 첫 고침/잃음 | 반복 고침/잃음 | 첫 복귀 · 지속 | 반복 복귀 · 지속 | 조작 변경 첫 · 반복 |
+|---|---:|---:|---:|---:|---:|
+| 원시 직접 표 | 0/0 · 2/0 · 0/2 | 0/0 · 1/1 · 1/0 | -2 · 2 | 1 · 0 | 1 · 4 |
+| 기존 어댑터 | 0/0 · 120/89 · 92/146 | 1/0 · 98/65 · 106/63 | -10 · -13 | 39 · 38 | 243 · 205 |
+| 관계 무시 | 6/3 · 158/154 · 168/200 | 7/0 · 150/108 · 181/116 | -15 · -10 | 56 · 58 | 502 · 461 |
+| 전체 직접 판독 | 0/0 · 0/0 · 0/0 | 0/0 · 0/0 · 0/0 | 0 · 0 | 0 · 0 | 0 · 0 |
+
+학습한 분포는 법칙별 균등을 쓴 원시 표보다 두 번 다 3건 많았지만 전환 제외 최솟값은 0건과 −4건이다. 같은 분포와 단서를 쓴 전체 직접 판독과는 동점이다. 첫 반복에서 관계 무시보다 25건 적었고 두 번째에서는 114건 많았다. 관계가 없다는 가설에 적절한 비중을 부여하는 문제는 여전히 남아 있다.
+
+### 부분 계산의 비용을 모두 포함하면
+
+3,072대에서 마지막 세 항까지 읽지 않은 장치를 S대, 수치 경계 때문에 11항을 별도로 다시 계산한 횟수를 L이라 하자. 전체 일괄 계산과 비교하면 8+3 방식은 3S개를 아끼고 11L개를 더 쓴다. 처음에는 1,944개를 아끼고 6,633개를 더 썼고 반복에서는 1,995개를 아끼고 6,688개를 더 썼다. 이 조건에서는 동점 근처의 재계산만으로 절약량을 넘는다. 이보다 앞선 8+11 방식이 전개 항 수를 줄이려면 8/11보다 큰 비율의 장치에서 세 항을 아예 읽지 않아야 한다. 724대와 612대는 그 기준에도 못 미쳤다.
+
+COTTONIBIS와 GREENPARULA에서 모형과 배선을 다시 세 개씩 학습했다. 관측과 묶음은 같고 재검증 보너스와 부류별 재시작 학습은 사용하지 않았다. 12전환 × 네 묶음 × 16대 × 4질문 × 세 번으로 각 실험에 9,216개 질문이 있다. 조작 차이는 2,304대에서 두 번째 요청이 달랐던 수다. 답 차이는 두 답 중 하나라도 달랐던 질문 수다. 일반 부호는 모든 방식에서 같았고 적중은 각각 13,300개와 13,374개였다.
+
+| 경로 | 첫 X · Y · 동시 | 반복 X · Y · 동시 | 첫 조작 · 답 차이 | 반복 조작 · 답 차이 |
+|---|---:|---:|---:|---:|
+| 내부 8+3 | 7,452 · 7,315 · 5,927 | 7,411 · 7,286 · 5,869 | 0 · 0 | 0 · 0 |
+| 같은 생략의 직접 전개 | 7,452 · 7,315 · 5,927 | 7,411 · 7,286 · 5,869 | 0 · 0 | 0 · 0 |
+| 내부 8+11 | 7,452 · 7,315 · 5,927 | 7,411 · 7,286 · 5,869 | 0 · 0 | 0 · 0 |
+| 내부 11항 전부 | 7,452 · 7,315 · 5,927 | 7,411 · 7,286 · 5,869 | 0 · 0 | 0 · 0 |
+| 전체 직접 판독 | 7,452 · 7,315 · 5,927 | 7,411 · 7,286 · 5,869 | 0 · 0 | 0 · 0 |
+| 원시 직접 표 | 7,452 · 7,315 · 5,927 | 7,412 · 7,289 · 5,873 | 0 · 0 | 5 · 6 |
+| 기존 어댑터 | 7,457 · 7,327 · 5,956 | 7,425 · 7,290 · 5,887 | 313 · 689 | 268 · 594 |
+| 단일 가설군 22종 | 7,456 · 7,333 · 5,957 | 7,426 · 7,282 · 5,879 | 197 · 188 | 192 · 209 |
+| 관계 무시 | 7,421 · 7,325 · 5,925 | 7,416 · 7,284 · 5,880 | 713 · 1065 | 675 · 959 |
+
+CPU 실측은 첫 실험과 같은 고정 설정으로 한 번에 한 경로만 실행했다. 경로마다 별도 macOS 프로세스를 썼다. 아홉 경로의 시작 순서는 세 칸씩, 12개 전환의 순서는 네 칸씩 돌렸다. 입력은 모든 방식에서 여덟 토큰이고 일반 연산 세 층을 모두 거쳤다. 원시 표는 공통으로 준비한 조건부 표에서 필요한 값만 모았다. 내부와 같은 단서를 쓰는 전체 직접 판독도 뒀다. 관계 무시는 판정에서 균등표를 쓰되 기록의 수집·갱신은 동일하게 수행한다.
+
+학습·모델 로드는 측정 범위 밖이다. 표 준비를 첫 관측에 더하고 관측·갱신·모델·조작 결정·도구 판독 구간을 합산했다. 합계에는 분기, 부분 배열 복사, 상한 계산, 재계산이 포함된다. 표의 중앙값과 p95는 12개 전환 기준이다. 동시 적중 수로 총시간을 나누어 정답당 시간을 구했다. 최대 RSS는 프로세스 전체를 대상으로 하며 추가 피크는 시작 직전까지의 최대 RSS를 뺀 값이다. 관측·갱신은 12개 전환의 합계다.
+
+| 경로 | 회 | 동시 | 총 ms | 중앙 ms | p95 ms | 정답당 µs | 전체 MiB | 추가 MiB | 관측 ms | 갱신 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 내부 8+3 | 1 | 1956 | 179.046 | 14.132 | 19.321 | 91.54 | 212.062 | 4.766 | 20.189 | 24.05 |
+| 내부 8+3 | 2 | 1992 | 172.039 | 14.111 | 15.75 | 86.37 | 212.609 | 4.969 | 19.315 | 24.369 |
+| 내부 8+3 | 3 | 1979 | 174.977 | 14.199 | 16.251 | 88.42 | 212.422 | 5.078 | 19.477 | 24.33 |
+| 같은 생략의 직접 전개 | 1 | 1956 | 163.918 | 13.306 | 15.05 | 83.8 | 211.594 | 4.141 | 19.227 | 24.088 |
+| 같은 생략의 직접 전개 | 2 | 1992 | 165.678 | 13.565 | 15.474 | 83.17 | 211.891 | 4.25 | 19.534 | 24.387 |
+| 같은 생략의 직접 전개 | 3 | 1979 | 161.786 | 13.405 | 14.544 | 81.75 | 211.5 | 4.031 | 18.825 | 23.574 |
+| 내부 8+11 | 1 | 1956 | 168.63 | 13.652 | 15.883 | 86.21 | 212.109 | 4.766 | 19.492 | 23.994 |
+| 내부 8+11 | 2 | 1992 | 169.706 | 13.947 | 15.491 | 85.19 | 212.25 | 4.844 | 19.602 | 23.949 |
+| 내부 8+11 | 3 | 1979 | 168.582 | 13.699 | 15.487 | 85.19 | 212.391 | 4.797 | 19.189 | 24.139 |
+| 내부 11항 전부 | 1 | 1956 | 156.317 | 12.88 | 14.353 | 79.92 | 212.047 | 4.531 | 19.81 | 23.89 |
+| 내부 11항 전부 | 2 | 1992 | 154.337 | 12.408 | 14.491 | 77.48 | 212.078 | 4.531 | 19.098 | 23.789 |
+| 내부 11항 전부 | 3 | 1979 | 157.532 | 12.901 | 14.331 | 79.6 | 211.938 | 4.5 | 19.679 | 24.139 |
+| 전체 직접 판독 | 1 | 1956 | 148.042 | 11.927 | 13.678 | 75.69 | 211.094 | 3.766 | 19.139 | 23.901 |
+| 전체 직접 판독 | 2 | 1992 | 149.012 | 12.023 | 13.948 | 74.81 | 211.25 | 3.75 | 19.13 | 23.702 |
+| 전체 직접 판독 | 3 | 1979 | 148.329 | 12.213 | 13.418 | 74.95 | 211.531 | 4.062 | 19.189 | 23.879 |
+| 원시 직접 표 | 1 | 1956 | 143.357 | 11.732 | 12.863 | 73.29 | 210.719 | 3.703 | 18.267 | 23.206 |
+| 원시 직접 표 | 2 | 1992 | 146.398 | 11.904 | 13.475 | 73.49 | 211.172 | 3.734 | 18.97 | 24.061 |
+| 원시 직접 표 | 3 | 1979 | 147.274 | 12.102 | 13.367 | 74.42 | 211.438 | 3.766 | 19.167 | 23.797 |
+| 기존 어댑터 | 1 | 1971 | 155.155 | 12.634 | 14.253 | 78.72 | 211.266 | 3.828 | 19.135 | 23.915 |
+| 기존 어댑터 | 2 | 2015 | 152.318 | 12.4 | 13.788 | 75.59 | 211.391 | 3.719 | 18.486 | 23.158 |
+| 기존 어댑터 | 3 | 1970 | 154.329 | 12.612 | 13.803 | 78.34 | 211.406 | 3.875 | 18.802 | 23.717 |
+| 단일 가설군 22종 | 1 | 1966 | 149.229 | 12.136 | 13.92 | 75.91 | 211.25 | 3.75 | 20.01 | 24.2 |
+| 단일 가설군 22종 | 2 | 2006 | 148.314 | 12.098 | 13.474 | 73.94 | 211.188 | 3.688 | 19.213 | 23.683 |
+| 단일 가설군 22종 | 3 | 1985 | 144.848 | 11.676 | 13.538 | 72.97 | 211.422 | 3.719 | 18.797 | 23.543 |
+| 관계 무시 | 1 | 1958 | 144.338 | 11.827 | 13.311 | 73.72 | 211.672 | 4.047 | 18.862 | 23.519 |
+| 관계 무시 | 2 | 1998 | 182.45 | 15.073 | 19.393 | 91.32 | 212.391 | 4.891 | 27.147 | 31.032 |
+| 관계 무시 | 3 | 1969 | 145.829 | 11.814 | 13.514 | 74.06 | 211.125 | 3.828 | 18.866 | 23.621 |
+
+세 번의 총시간 중앙값은 내부 8+3이 174.977ms, 내부 8+11이 168.630ms, 내부 11항 전체가 156.317ms였다. 원시 표는 146.398ms, 기존 어댑터는 154.329ms였다. 채점과 측정 기록 등을 포함한 반복문 경과 시간 중앙값은 내부 8+3, 원시 표, 어댑터 순서로 176.665ms, 148.135ms, 155.904ms였다. 모델 실행과 조작 선택 구간만 합친 시간의 중앙값은 각각 121.288ms, 96.079ms, 104.494ms다. 내부 8+3이 원시 표와 기존 어댑터보다 세 번 모두 총시간과 두 피크가 컸다.
+
+세 방식 모두 첫 전환이 가장 오래 걸렸고 그 전환과 겹치는 파이썬 메모리 수거는 관측되지 않았다. 각 회차에서 내부 방식에 가장 불리한 전환을 양쪽에서 함께 제외하더라도 원시 표보다 각각 25.268ms, 22.551ms, 24.152ms 더 걸렸다. 이는 사후 분석이며 채택 판정에는 모든 전환을 썼다.
+
+[실측 원본](../research/results/rtm-dory2-cottonibis-cpu-476fe3426/measurements.json) · [기록 커밋](https://github.com/JDeun/relational-tool-memory/commit/e8f822127238f8fa1efc6afcaf82cc2f5bc7459c)
+
+SHA256 `b4896efa5f4086eea46d2ad970a87e2e9fc13e7edd9fd1ddda8fbcc4fa970f05`
+
+### 판정
+
+부분 계산으로도 원래 조작과 답을 보존할 수 있었다. 35개 가설로 과거와 현재를 함께 추적하면 단서의 예측 손실은 두 번 다 줄었다. 같은 정보를 직접 판독해도 이 이득을 얻을 수 있다. 별도 CPU 비교에서는 단일 22종을 쓴 쪽이 오히려 30건과 10건 더 맞혔다. 재검증을 추가해도 모든 실질 대조에 대한 정확도 우위가 재현되지 않았다. 4B 실측은 계속 보류한다. 이 결과는 지금의 생략 방식에 대한 기각이며 관계 기억 전체의 불가능성을 보인 것은 아니다.
+
+### 재현과 다음 실험 · 계산 생략과 두 관계의 공존
+
+[요약](dory-exact-reads.md) · [원래 구상](concept-freeze-v0.3.md) · [앞선 읽기 선택 실험](dory-relation-gate.md)
+
+9차례 가설과 구현을 따로 동결했다. 새 공개 결정적 계산 18건의 결과를 얻었다. 연구 브랜치에서 git archive로 분리한 코드를 실행하고 실험마다 결과를 커밋해 원격과 일치한 뒤 별도 아카이브에서 다시 실행해 바이트 단위로 대조했다. 같은 시드의 재현과 독립적인 새 배선에서의 반복을 구분한다. 추가 CPU 원본 한 파일은 확정한 점수와 대조하고 원본 해시를 보존했다. 아래 명령은 저장소 루트, macOS, CPython 3.13.13, NumPy 2.5.5, PyTorch 2.15.0, CPU 한 스레드 기준이다. 다른 환경에서 마지막 자리까지의 일치는 보장하지 않는다.
+
+등록의 시드 표기에서 물결표 뒤는 연속 시드의 개수다. 예를 들어 106501001~8는 106501001부터 106501008까지다. 이 회차의 도구는 관측과 개입 결과가 달라지는 합성 장치다. 장치의 실제 두 번째 응답은 선택한 행동으로 얻는다. 응답 자체를 제공하는 모사기, 결과를 평가하는 채점기와 선택 정책의 입력을 분리했다. 관계 가설의 후보 집합과 재시작 규칙은 실험자가 정했다. 완전히 새로운 잠재변수를 발견한 결과로 볼 수 없다. 축소 모형에는 42층이 없어 이 회차만으로는 42층 대조를 포함한 4B 기준을 평가할 수 없다.
+
+내부 쓰기 실험은 Dory2의 계산을 축소한 모형을 사용했다. 첫 세 층을 합성 자료로 학습하고 별도 도구 판독을 추가했다. 일반 어텐션 출력의 유지 여부를 대조했다. FP64 일반 로짓 일치, 개별 부호 일치, 일반 적중 개수 일치의 범위를 구분했다. 이번에는 FP64로 비교했다. 일반 입력과 도구 요청을 구분하는 경로는 따로 평가하지 않았다. 합성 부호 과제는 기존 LLM의 일반 능력·언어별 전이·상용 환경 시험을 대신할 수 없다. GB10의 과거 활성값·훈련 정답과 JETTY 이력·문항 전송은 이전 자동 승인 검토에서 거부됐다. 이 원본을 열거나 전송을 재시도하지 않았다. 기기 밖 원본 보존은 미충족이며 과거 4B 실측은 SHA256만으로 독립 재현할 수 없다. 이번 비교는 4B 언어 모델을 사전학습하거나 GB10의 처리 시간·전체 및 추가 피크 RSS를 측정하지 않았다.
+
+| 검산 | 등록 | 구현 | 결과 | 자료 |
+|---|---|---|---|---|
+| SNOWAVOCET | [dcfc37a3f](https://github.com/JDeun/relational-tool-memory/commit/dcfc37a3f223ebf97bb02ce759246a4507016acd) | [59aadf97a](https://github.com/JDeun/relational-tool-memory/commit/59aadf97ae4a198936b947230ad3a6eaf659b069) | [b7c82ddc3](https://github.com/JDeun/relational-tool-memory/commit/b7c82ddc3c4c075a1d27153046c642755a8da554) | [코드](../research/evaluations/rtm_repair_memodaydory_snowavocet.py) · [검사](../tests/test_repair_memodaydory_snowavocet.py) · [결과](../research/results/rtm-dory2-snowavocet-dcfc37a3f/snowavocet.json) |
+| OCHERIBIS | [dcfc37a3f](https://github.com/JDeun/relational-tool-memory/commit/dcfc37a3f223ebf97bb02ce759246a4507016acd) | [59aadf97a](https://github.com/JDeun/relational-tool-memory/commit/59aadf97ae4a198936b947230ad3a6eaf659b069) | [05f0c73f5](https://github.com/JDeun/relational-tool-memory/commit/05f0c73f5195be0c6773a5f213b4380b61e3fafc) | [코드](../research/evaluations/rtm_repair_memodaydory_ocheribis.py) · [검사](../tests/test_repair_memodaydory_ocheribis.py) · [결과](../research/results/rtm-dory2-ocheribis-dcfc37a3f/ocheribis.json) |
+| IVORYDIPPER | [3945d2200](https://github.com/JDeun/relational-tool-memory/commit/3945d2200d419d3ab995bfc6187f88f7f6a927dd) | [a925c9e9e](https://github.com/JDeun/relational-tool-memory/commit/a925c9e9e69f19c146915e555b83daf7c23601fb) | [ac324f0e1](https://github.com/JDeun/relational-tool-memory/commit/ac324f0e13e3cb8b7cbfa40b92aaa1d2ba881b62) | [코드](../research/evaluations/rtm_repair_memodaydory_ivorydipper.py) · [검사](../tests/test_repair_memodaydory_ivorydipper.py) · [결과](../research/results/rtm-dory2-ivorydipper-3945d2200/ivorydipper.json) |
+| RUBYYUHINA | [3945d2200](https://github.com/JDeun/relational-tool-memory/commit/3945d2200d419d3ab995bfc6187f88f7f6a927dd) | [a925c9e9e](https://github.com/JDeun/relational-tool-memory/commit/a925c9e9e69f19c146915e555b83daf7c23601fb) | [8a82bc19a](https://github.com/JDeun/relational-tool-memory/commit/8a82bc19a596627511ed9749dbf01b59b47fb183) | [코드](../research/evaluations/rtm_repair_memodaydory_rubyyuhina.py) · [검사](../tests/test_repair_memodaydory_rubyyuhina.py) · [결과](../research/results/rtm-dory2-rubyyuhina-3945d2200/rubyyuhina.json) |
+| FAWNCRAKE | [332052c80](https://github.com/JDeun/relational-tool-memory/commit/332052c80941c4907efc336abc56e34fdbb43f32) | [c1da49304](https://github.com/JDeun/relational-tool-memory/commit/c1da49304a58b1791ec627d308c250410daa86c9) | [cc921bf90](https://github.com/JDeun/relational-tool-memory/commit/cc921bf909253e09307cfc8ea6748e3be9242b77) | [코드](../research/evaluations/rtm_repair_memodaydory_fawncrake.py) · [검사](../tests/test_repair_memodaydory_fawncrake.py) · [결과](../research/results/rtm-dory2-fawncrake-332052c80/fawncrake.json) |
+| MISTPARROT | [332052c80](https://github.com/JDeun/relational-tool-memory/commit/332052c80941c4907efc336abc56e34fdbb43f32) | [c1da49304](https://github.com/JDeun/relational-tool-memory/commit/c1da49304a58b1791ec627d308c250410daa86c9) | [f4f6669cb](https://github.com/JDeun/relational-tool-memory/commit/f4f6669cb4a0e90f0fd0b68ac3ec4d8f37447a51) | [코드](../research/evaluations/rtm_repair_memodaydory_mistparrot.py) · [검사](../tests/test_repair_memodaydory_mistparrot.py) · [결과](../research/results/rtm-dory2-mistparrot-332052c80/mistparrot.json) |
+| BLACKCRANE | [886a267ac](https://github.com/JDeun/relational-tool-memory/commit/886a267ac58416573afff5159fd3f92f1908eb1e) | [87702fa51](https://github.com/JDeun/relational-tool-memory/commit/87702fa51836716e884481a559a93b900e181f83) | [e4a9cd9ae](https://github.com/JDeun/relational-tool-memory/commit/e4a9cd9aea3720a34d3331e2645c361582200c21) | [코드](../research/evaluations/rtm_repair_memodaydory_blackcrane.py) · [검사](../tests/test_repair_memodaydory_blackcrane.py) · [결과](../research/results/rtm-dory2-blackcrane-886a267ac/blackcrane.json) |
+| FROSTGROUSE | [886a267ac](https://github.com/JDeun/relational-tool-memory/commit/886a267ac58416573afff5159fd3f92f1908eb1e) | [87702fa51](https://github.com/JDeun/relational-tool-memory/commit/87702fa51836716e884481a559a93b900e181f83) | [63a715dcd](https://github.com/JDeun/relational-tool-memory/commit/63a715dcd1bc4bd7b01d3f2bb41da0235bffa865) | [코드](../research/evaluations/rtm_repair_memodaydory_frostgrouse.py) · [검사](../tests/test_repair_memodaydory_frostgrouse.py) · [결과](../research/results/rtm-dory2-frostgrouse-886a267ac/frostgrouse.json) |
+| REDTHRUSH | [29d355d60](https://github.com/JDeun/relational-tool-memory/commit/29d355d60c9ee464089af0ff42bfe60e2251e312) | [1666f3a4f](https://github.com/JDeun/relational-tool-memory/commit/1666f3a4f31c8abd4ebe2ea80bb82cb8595377c7) | [f4bc9142b](https://github.com/JDeun/relational-tool-memory/commit/f4bc9142b0019345408a2ac490bf12a230a93e86) | [코드](../research/evaluations/rtm_repair_memodaydory_redthrush.py) · [검사](../tests/test_repair_memodaydory_redthrush.py) · [결과](../research/results/rtm-dory2-redthrush-29d355d60/redthrush.json) |
+| MOSSMARTIN | [29d355d60](https://github.com/JDeun/relational-tool-memory/commit/29d355d60c9ee464089af0ff42bfe60e2251e312) | [1666f3a4f](https://github.com/JDeun/relational-tool-memory/commit/1666f3a4f31c8abd4ebe2ea80bb82cb8595377c7) | [aa1b2e41b](https://github.com/JDeun/relational-tool-memory/commit/aa1b2e41bd75669c9e1d2dd2ed02fb8441bb08ab) | [코드](../research/evaluations/rtm_repair_memodaydory_mossmartin.py) · [검사](../tests/test_repair_memodaydory_mossmartin.py) · [결과](../research/results/rtm-dory2-mossmartin-29d355d60/mossmartin.json) |
+| REDJACANA | [7f874a993](https://github.com/JDeun/relational-tool-memory/commit/7f874a9930402fa87de15703a9863434a78da8ea) | [18927f1da](https://github.com/JDeun/relational-tool-memory/commit/18927f1da1c0a11f5dca11b3edfd8ad3ed5d9cb3) | [bf89420e5](https://github.com/JDeun/relational-tool-memory/commit/bf89420e5b9c56f2d2ccf6ed4f46720552d1da92) | [코드](../research/evaluations/rtm_repair_memodaydory_redjacana.py) · [검사](../tests/test_repair_memodaydory_redjacana.py) · [결과](../research/results/rtm-dory2-redjacana-7f874a993/redjacana.json) |
+| AMBERPETREL | [7f874a993](https://github.com/JDeun/relational-tool-memory/commit/7f874a9930402fa87de15703a9863434a78da8ea) | [18927f1da](https://github.com/JDeun/relational-tool-memory/commit/18927f1da1c0a11f5dca11b3edfd8ad3ed5d9cb3) | [4da0056e1](https://github.com/JDeun/relational-tool-memory/commit/4da0056e1d90d38f4fb8bf31304531e6dcb1d518) | [코드](../research/evaluations/rtm_repair_memodaydory_amberpetrel.py) · [검사](../tests/test_repair_memodaydory_amberpetrel.py) · [결과](../research/results/rtm-dory2-amberpetrel-7f874a993/amberpetrel.json) |
+| PEARPRION | [ff4cde788](https://github.com/JDeun/relational-tool-memory/commit/ff4cde788d359e686fc92a11389fd2e829735241) | [bbabaa4dc](https://github.com/JDeun/relational-tool-memory/commit/bbabaa4dce3a4545daa8655b231bff132bf7fa72) | [e419792e4](https://github.com/JDeun/relational-tool-memory/commit/e419792e49d366d7eb4ec29224e7000fbcbae4c8) | [코드](../research/evaluations/rtm_repair_memodaydory_pearprion.py) · [검사](../tests/test_repair_memodaydory_pearprion.py) · [결과](../research/results/rtm-dory2-pearprion-ff4cde788/pearprion.json) |
+| BLUETEAL | [ff4cde788](https://github.com/JDeun/relational-tool-memory/commit/ff4cde788d359e686fc92a11389fd2e829735241) | [bbabaa4dc](https://github.com/JDeun/relational-tool-memory/commit/bbabaa4dce3a4545daa8655b231bff132bf7fa72) | [2615b6675](https://github.com/JDeun/relational-tool-memory/commit/2615b66753d2ea1da5b8da9301e7634512ad7539) | [코드](../research/evaluations/rtm_repair_memodaydory_blueteal.py) · [검사](../tests/test_repair_memodaydory_blueteal.py) · [결과](../research/results/rtm-dory2-blueteal-ff4cde788/blueteal.json) |
+| OPALTERN | [f38775e65](https://github.com/JDeun/relational-tool-memory/commit/f38775e65389a374d4d4c4ae1e16cbb5ede11a4b) | [b8b8400e1](https://github.com/JDeun/relational-tool-memory/commit/b8b8400e1d61e1ea47bc199bc5d1fc9d3652d6b4) | [439912e4c](https://github.com/JDeun/relational-tool-memory/commit/439912e4c5e5b274080a45088d55a10f8914fb70) | [코드](../research/evaluations/rtm_repair_memodaydory_opaltern.py) · [검사](../tests/test_repair_memodaydory_opaltern.py) · [결과](../research/results/rtm-dory2-opaltern-f38775e65/opaltern.json) |
+| DUSTYFINCH | [f38775e65](https://github.com/JDeun/relational-tool-memory/commit/f38775e65389a374d4d4c4ae1e16cbb5ede11a4b) | [b8b8400e1](https://github.com/JDeun/relational-tool-memory/commit/b8b8400e1d61e1ea47bc199bc5d1fc9d3652d6b4) | [8e81e8adc](https://github.com/JDeun/relational-tool-memory/commit/8e81e8adc8264c466232ab204ba27997ffd12ffe) | [코드](../research/evaluations/rtm_repair_memodaydory_dustyfinch.py) · [검사](../tests/test_repair_memodaydory_dustyfinch.py) · [결과](../research/results/rtm-dory2-dustyfinch-f38775e65/dustyfinch.json) |
+| COTTONIBIS | [476fe3426](https://github.com/JDeun/relational-tool-memory/commit/476fe34265e8a29cfdc44364e95ce1d2132b13f3) | [324e46242](https://github.com/JDeun/relational-tool-memory/commit/324e462428bdbea02252aeaa20f46eaa854db76b) | [17ce1f38b](https://github.com/JDeun/relational-tool-memory/commit/17ce1f38b6ef38a5a2dd7c7f9164137089d4090b) | [코드](../research/evaluations/rtm_repair_memodaydory_cottonibis.py) · [검사](../tests/test_repair_memodaydory_cottonibis.py) · [결과](../research/results/rtm-dory2-cottonibis-476fe3426/cottonibis.json) |
+| GREENPARULA | [476fe3426](https://github.com/JDeun/relational-tool-memory/commit/476fe34265e8a29cfdc44364e95ce1d2132b13f3) | [324e46242](https://github.com/JDeun/relational-tool-memory/commit/324e462428bdbea02252aeaa20f46eaa854db76b) | [90136cdfb](https://github.com/JDeun/relational-tool-memory/commit/90136cdfbdd6165b53c65078f39611ad9a547881) | [코드](../research/evaluations/rtm_repair_memodaydory_greenparula.py) · [검사](../tests/test_repair_memodaydory_greenparula.py) · [결과](../research/results/rtm-dory2-greenparula-476fe3426/greenparula.json) |
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 "${dy}_snowavocet.py" > "$work/snowavocet.json"
+cmp "$work/snowavocet.json" research/results/rtm-dory2-snowavocet-dcfc37a3f/snowavocet.json
+python3 "${dy}_ocheribis.py" > "$work/ocheribis.json"
+cmp "$work/ocheribis.json" research/results/rtm-dory2-ocheribis-dcfc37a3f/ocheribis.json
+python3 "${dy}_ivorydipper.py" > "$work/ivorydipper.json"
+cmp "$work/ivorydipper.json" research/results/rtm-dory2-ivorydipper-3945d2200/ivorydipper.json
+python3 "${dy}_rubyyuhina.py" > "$work/rubyyuhina.json"
+cmp "$work/rubyyuhina.json" research/results/rtm-dory2-rubyyuhina-3945d2200/rubyyuhina.json
+python3 "${dy}_fawncrake.py" > "$work/fawncrake.json"
+cmp "$work/fawncrake.json" research/results/rtm-dory2-fawncrake-332052c80/fawncrake.json
+python3 "${dy}_mistparrot.py" > "$work/mistparrot.json"
+cmp "$work/mistparrot.json" research/results/rtm-dory2-mistparrot-332052c80/mistparrot.json
+python3 "${dy}_blackcrane.py" > "$work/blackcrane.json"
+cmp "$work/blackcrane.json" research/results/rtm-dory2-blackcrane-886a267ac/blackcrane.json
+python3 "${dy}_frostgrouse.py" > "$work/frostgrouse.json"
+cmp "$work/frostgrouse.json" research/results/rtm-dory2-frostgrouse-886a267ac/frostgrouse.json
+python3 "${dy}_redthrush.py" > "$work/redthrush.json"
+cmp "$work/redthrush.json" research/results/rtm-dory2-redthrush-29d355d60/redthrush.json
+python3 "${dy}_mossmartin.py" > "$work/mossmartin.json"
+cmp "$work/mossmartin.json" research/results/rtm-dory2-mossmartin-29d355d60/mossmartin.json
+python3 "${dy}_redjacana.py" > "$work/redjacana.json"
+cmp "$work/redjacana.json" research/results/rtm-dory2-redjacana-7f874a993/redjacana.json
+python3 "${dy}_amberpetrel.py" > "$work/amberpetrel.json"
+cmp "$work/amberpetrel.json" research/results/rtm-dory2-amberpetrel-7f874a993/amberpetrel.json
+python3 "${dy}_pearprion.py" > "$work/pearprion.json"
+cmp "$work/pearprion.json" research/results/rtm-dory2-pearprion-ff4cde788/pearprion.json
+python3 "${dy}_blueteal.py" > "$work/blueteal.json"
+cmp "$work/blueteal.json" research/results/rtm-dory2-blueteal-ff4cde788/blueteal.json
+python3 "${dy}_opaltern.py" > "$work/opaltern.json"
+cmp "$work/opaltern.json" research/results/rtm-dory2-opaltern-f38775e65/opaltern.json
+python3 "${dy}_dustyfinch.py" > "$work/dustyfinch.json"
+cmp "$work/dustyfinch.json" research/results/rtm-dory2-dustyfinch-f38775e65/dustyfinch.json
+python3 "${dy}_cottonibis.py" > "$work/cottonibis.json"
+cmp "$work/cottonibis.json" research/results/rtm-dory2-cottonibis-476fe3426/cottonibis.json
+python3 "${dy}_greenparula.py" > "$work/greenparula.json"
+cmp "$work/greenparula.json" research/results/rtm-dory2-greenparula-476fe3426/greenparula.json
+python3 "${dy}_cottonibis.py" verify research/results/rtm-dory2-cottonibis-cpu-476fe3426/measurements.json research/results/rtm-dory2-cottonibis-476fe3426/cottonibis.json
+```
+
+#### 다음 회차에서 검증할 구조
+
+1. 먼저 조작 수치 경계 재계산이 잦은 원인을 분리한다. 두 조작이 응답 부호를 바꿔도 각 질문의 우세한 답이 같으면 정보 가치가 0이 되는 조건을 증명하고, 실제 동점과 반올림 근접을 나눈다. 응답을 요청하기 전의 정보만으로 판정한다. 효용이 같음이 증명된 후보는 원래의 작은 번호 우선 규칙을 보존한다. 정렬·복사·분기까지 포함해 일괄 계산보다 싸질 수 있는 규모를 먼저 구한다.
+2. 이번 구조의 마지막 판독은 쓰기 전 계수와 부분합을 보관했다. 다음은 보관한 복사본을 제거하고 첫 조작에 대한 새 근거가 실제 갱신된 상태를 통과해 그다음 일반 쓰기의 방향·범위나 선택을 바꾸도록 한다. 읽기 전후의 행렬을 바꾸는 반사실 검사를 두고, 같은 결정을 외부에서 직접 전개한 결과와 비교한다. 일반 출력 보존과 정정·철회·재적용을 검사한다.
+3. 무관 가설이 과소 선택된 원인으로 16대 안에서 법칙이 바뀌는 경우와 단일·이중·무관 후보의 개수 차이를 분리한다. 장치별 변경 시점 가설을 온라인으로 갱신한다. 상위 두 법칙의 조작이 다를 때 재검증하는 경우와 모든 법칙의 예상 손실로 고르는 경우를 검증한다. 실제로 선택한 요청의 응답만 이력에 담고, 자체 조작과 공유 요청을 분리한다. 같은 갱신을 직접 계산과 어댑터에도 허용한다. 두 단일·동시 적중과 전환 하나 제외, 독립 반복이 모든 실질 대조를 이겨야 4B 자원 실측을 연다.
