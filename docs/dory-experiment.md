@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [단서의 중복 반영과 오염률 추정](#관측을-한-번만-반영하는-신뢰-계산) | 정규화 전의 사후확률 재대입은 판단을 뒤집을 수 있다. 이전 키의 신뢰량은 이 계산과 달랐다. |
 | [쓰기 방향과 경험의 신뢰도](#키의-직접-효과와-신뢰-갱신의-비용) | 키만 바꿔도 요청이 달라졌다. 일반 상태를 복원하는 보조 배열은 장치당 96바이트였고 직접 계산보다 총시간과 두 피크가 컸다. |
 | [조작의 동점과 갱신 후 판독](#응답의-가치와-갱신된-행렬에서의-관계-판독) | 갱신한 상태에서 다음 쓰기 방향과 요청이 달라졌다. 같은 계산을 외부에서 하면 답이 같았고 원시 표와의 우열은 반복에서 바뀌었다. |
 | [계산 생략과 두 관계의 공존](#정답을-보존하는-계산-생략과-두-관계의-공존) | 생략 조건을 계산해 같은 조작과 방향을 복원했다. 동점 근처에서 다시 계산하면서 11항을 모두 쓰는 쪽보다 시간이 더 걸렸다. |
@@ -56578,3 +56579,91 @@ MEADOWGULL 112301001~4, PALEWARBLE 112401001~4. 새 배선과 네 학습에서 �
 ### 사전 등록 · WAXPLOVER, BRONZESWIFT
 
 WAXPLOVER 112501001~4, BRONZESWIFT 112601001~4. 직전 내부 키의 신뢰량이 사후확률을 그대로 다시 쓰는 계산과 같은지 확인한다. 오염률 .06·.14·.22·.30별 독립 축소 모형에서 훈련한 후보 가중치를 동결한다. 12개 경로에서 미리 정한 두 요청과 같은 단서 판독으로 이전 실제 키 쓰기, 동등 외부, 사전 신뢰 고정, 첫 응답의 사후 신뢰를 다시 대입, 원시 표, 어댑터를 대조한다. 현재 및 후속 요청은 공통으로 고정하며 갱신에는 실제 이력만 쓴다. 내부와 동등 외부의 계수·신뢰, 일반 로짓 오차 1e−10과 부호를 확인한다. 사후 재대입과 신뢰량·예측의 차이, 두 단일·동시 적중, 한 전환 제외를 기록한다. 이 시험은 요청 선택과 자원의 채택 시험에 쓰지 않는다.
+
+### 같은 증거를 어디에서 써야 하는가
+
+현재 단서를 제외한 상태분포 q, 오염 사전확률 e, 오염 시의 우도에 대한 정상 단서 상대우도 L, Z=ΣqL이라고 하자. 오염 여부와 상태는 단서 관측 전에 조건부 독립이며 오염 단서는 상태와 무관하다고 가정한다. 사후 오염확률 f=e/[e+(1−e)Z]이다.
+
+- 올바른 상태분포는 q[e+(1−e)L]/[e+(1−e)Z]이다. 정규화한 두 분포를 fq+(1−f)qL/Z로 섞어도 같다.
+- 사후확률 f를 원래 식의 e 자리에 다시 대입하면 q[e+(1−e)ZL]/[e+(1−e)Z²]가 된다. 정상 대 오염의 오즈에 Z가 두 번 반영된다. 두 결과는 Z=1이거나 L이 q의 지지집합에서 일정하면 같다.
+
+q=(1/3,2/3), e=1/4, L=(1,1/4)라면 Z=1/2이고 f=2/5다. 첫 상태의 확률이 올바른 계산에서는 **8/15**, 중복 계산에서는 **10/21**로 바뀌어 과반 판단이 뒤집힌다. 96상태 난수 예제 각 2,048개에서 두 계산의 방향이 28·23번 달랐다. 올바른 분포를 기준으로 한 기대 로그 손실은 평균 0.002904·0.002843 nat 증가했다. 정규화한 혼합과 기준식의 최대 차이는 5.56×10⁻¹⁷ 미만이었다.
+
+일회 오염과 영구 무관도 첫 관측만으로 구별하기 어렵다. 활성 상태에서 매번 h 확률로 영구 무관으로 바뀌고, 활성일 때 e 확률로 단서가 사라지는 단순 예를 들자. 활성 신호 평균이 1이고 무관 평균이 0이면 t번째 평균은 (1−e)(1−h)ᵗ이다. (h,e)가 (1/5,1/4)와 (1/4,1/5)일 때 첫 평균은 3/5이고 둘째는 12/25와 9/20으로 갈린다. 이는 초기 활성과 신호 크기가 알려진 경우다. 복귀가 있는 35종 실험의 식별 가능성을 증명하지는 않는다.
+
+### 오염률을 하나만 고르는 경우와 여러 후보를 유지하는 경우
+
+학습마다 다른 배선과 단발 오염률 0.06·0.14·0.22·0.30을 썼다. 훈련 24개 경로로 각 후보의 순차 로그우도를 더한 뒤 균등 사전 가중치에 비례해 정규화했다. 단일은 최우도 후보, 평균은 그 가중치를 유지한 혼합, 평활 평균은 이 혼합에 후보 균등분포를 10% 더한 방식이다. 시험에서는 가중치를 바꾸지 않고 후보별 법칙 분포만 별도로 갱신했다. 전체 오염률은 가중평균이고 정상일 때의 법칙 분포에는 후보별 정상 확률도 곱해 정규화했다.
+
+학습마다 12개 새 전환과 전환당 64대를 순서대로 관측했다. 표마다 총 3,072대와 12,288개 질문이다. 질문 네 개는 같은 장치에 속한다. 두 요청은 미리 고정했다. 단서 손실은 독립 단서 기준의 상대 음의 로그우도다. 낮은 구간은 사후 오염확률이 10% 미만인 장치 수와 예상·실제 오염 수다. 적중은 X·Y·동시 순이며 중복 계산은 두 요청까지 본 뒤 얻은 오염확률을 다시 넣었다.
+
+| 자료 · 추정 | 브라이어 | 단서 손실, nat | 낮은 구간 수 · 예상 · 실제 | 한 번 반영 | 중복 반영 | 방향 차이 |
+|---|---:|---:|---:|---:|---:|---:|
+| 첫 · 단일 | 0.14952935 | -0.05145287 | 2100 · 96.223 · 276 | 9798 · 9727 · 7789 | 9798 · 9728 · 7790 | 11 |
+| 첫 · 고정 0.12 | 0.15255850 | -0.05113380 | 822 · 65.971 · 97 | 9780 · 9724 · 7772 | 9780 · 9726 · 7773 | 10 |
+| 첫 · 평균 | 0.14972264 | -0.05134244 | 1782 · 87.172 · 240 | 9790 · 9723 · 7780 | 9792 · 9722 · 7781 | 9 |
+| 첫 · 평활 평균 | 0.14879669 | -0.05133043 | 1717 · 98.202 · 225 | 9789 · 9723 · 7780 | 9792 · 9722 · 7781 | 10 |
+| 반복 · 단일 | 0.14767635 | -0.05040588 | 2072 · 93.63 · 271 | 9811 · 9747 · 7748 | 9809 · 9751 · 7750 | 10 |
+| 반복 · 고정 0.12 | 0.15063682 | -0.04853460 | 880 · 70.564 · 102 | 9818 · 9750 · 7755 | 9819 · 9750 · 7757 | 13 |
+| 반복 · 평균 | 0.14786087 | -0.04997460 | 2144 · 110.952 · 292 | 9812 · 9747 · 7748 | 9813 · 9746 · 7748 | 12 |
+| 반복 · 평활 평균 | 0.14688022 | -0.04988575 | 2068 · 124.205 · 277 | 9817 · 9745 · 7750 | 9818 · 9748 · 7753 | 12 |
+
+평활 평균의 브라이어 손실은 단일 후보보다 두 번 모두 낮았다. 단서 손실은 두 번 모두 높았고, 동시 정답은 −9·+2건이었다. 따라서 사전 기준을 통과하지 못했다. 중복 계산의 기대 손실 반례와 별개로 이번 유한 자료에서는 중복 반영이 동시 적중을 줄이지 않았다. 추정 모형과 생성 분포가 다르고 확률 손실과 과반 결정의 평가 기준도 다르다.
+
+### 이전 키 쓰기가 사후확률 재대입과 같은가
+
+융합 가중치로는 평활화하지 않은 평균을 고정했다. 앞선 후보 비교와 별도의 배선과 학습이다. 동일한 이력에서 축소 모형 첫 층의 단서와 셋째 층의 마지막 두 쓰기를 사용했다. 모든 방식이 두 요청을 공유했다. 사후 재대입 대조는 첫 응답까지의 일치도로 계산한 신뢰를 결합 관측의 우도에 다시 썼다. 원시 표만 원래 관측한 부호를 사용했다. 다음은 각 12,288개 질문에 대한 X·Y·동시 적중과 전환 하나를 뺄 때 내부 방식에서 해당 대조를 뺀 최솟값이다.
+
+| 방식 | 첫 적중 | 반복 적중 | 첫 제외 최소 | 반복 제외 최소 |
+|---|---:|---:|---:|---:|
+| 내부 키 | 9787 · 9731 · 7751 | 9757 · 9694 · 7730 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 같은 외부 전개 | 9787 · 9731 · 7751 | 9757 · 9694 · 7730 | 0 · 0 · 0 | 0 · 0 · 0 |
+| 사전 신뢰 | 9785 · 9729 · 7747 | 9760 · 9692 · 7731 | 0 · 1 · 2 | -3 · 1 · -2 |
+| 사후 재대입 | 9785 · 9732 · 7750 | 9762 · 9693 · 7734 | 1 · -2 · 0 | -6 · 0 · -5 |
+| 원시 표 | 9783 · 9729 · 7745 | 9761 · 9691 · 7731 | 0 · 1 · 2 | -4 · 1 · -3 |
+| 기존 어댑터 | 9791 · 9722 · 7741 | 9729 · 9688 · 7696 | -11 · -11 · -2 | 20 · -7 · 16 |
+
+각 3,072대 모두에서 키의 신뢰량은 사후 재대입과 10⁻⁸ 넘게 달랐다. 질문 방향은 11·12개 달랐다. **직전 키를 단순한 사후확률 재대입과 동일시할 수 없다.** 같은 근거에 의존하면서 생길 수 있는 다른 편향까지 배제하지는 않는다. 현재 토큰의 일반 로짓 오차는 1.43×10⁻¹⁴ 미만이며 부호가 같았다. 동등 외부 전개와 내부는 같은 결과였다. 원시 표와의 동시 적중 차이는 +6·−1건으로 우위가 재현되지 않았다.
+
+### 재현과 다음 실험 · 단서의 중복 반영과 오염률 추정
+
+[요약](dory-evidence-once.md) · [직전 구조](dory-projected-trust.md) · [원래 구상](concept-freeze-v0.3.md)
+
+세 가설과 구현을 각각 별도 커밋으로 고정했다. 물결표 뒤는 연속 시드 개수다. 연구 브랜치의 아카이브에서 새로 만든 합성 자료로 계산하고 결과를 기록한 다음 별도 아카이브에서 바이트 일치를 확인했다. 다른 시드의 독립 반복과 같은 시드의 재현은 구별한다. 아래는 저장소 루트에서 macOS CPython 3.13.13, NumPy 2.5.5, PyTorch 2.15.0 및 CPU 한 스레드를 사용한 명령이다.
+
+이번에는 입력을 줄이지 않았다. 같은 두 요청에서 계산만 비교했으며 자체 요청의 장기 효과, 자원 절감, 4B의 베이스·42층 대조와 일반 언어 능력은 판정하지 않았다. GB10은 실행·잠금 상태만 확인했다. 이전에 자동 승인 검토에서 거부한 활성값·훈련 정답·JETTY 자료 전송은 재시도하지 않았다. 과거 원본의 외부 보존과 해시만을 이용한 독립 재현에는 한계가 있다.
+
+| 검산 | 등록 | 구현 | 결과 | 자료 |
+|---|---|---|---|---|
+| REDWHIMBREL | [afc92b14a](https://github.com/JDeun/relational-tool-memory/commit/afc92b14ad375a0377c5841ee05aa99e46cb89fe) | [2b4e6d3bb](https://github.com/JDeun/relational-tool-memory/commit/2b4e6d3bb4f01f9eec03b0ff85d44c6396989c4b) | [f44ffc12d](https://github.com/JDeun/relational-tool-memory/commit/f44ffc12d615126145f49d06f124baf019173739) | [코드](../research/evaluations/rtm_repair_memodaydory_redwhimbrel.py) · [검사](../tests/test_repair_memodaydory_redwhimbrel.py) · [결과](../research/results/rtm-dory2-redwhimbrel-afc92b14a/redwhimbrel.json) |
+| BLUEWHIMBREL | [afc92b14a](https://github.com/JDeun/relational-tool-memory/commit/afc92b14ad375a0377c5841ee05aa99e46cb89fe) | [2b4e6d3bb](https://github.com/JDeun/relational-tool-memory/commit/2b4e6d3bb4f01f9eec03b0ff85d44c6396989c4b) | [6e9b0d30e](https://github.com/JDeun/relational-tool-memory/commit/6e9b0d30e9ad46525cf822b7d05926aef378132d) | [코드](../research/evaluations/rtm_repair_memodaydory_bluewhimbrel.py) · [검사](../tests/test_repair_memodaydory_bluewhimbrel.py) · [결과](../research/results/rtm-dory2-bluewhimbrel-afc92b14a/bluewhimbrel.json) |
+| MEADOWGULL | [2415f082f](https://github.com/JDeun/relational-tool-memory/commit/2415f082f22be29233d8856795d2a48b28a728c4) | [30bbdae00](https://github.com/JDeun/relational-tool-memory/commit/30bbdae00845b434f69daf86ccd76da20301e039) | [5ddef0e4e](https://github.com/JDeun/relational-tool-memory/commit/5ddef0e4e6989ecf567f804a7842c5356976628f) | [코드](../research/evaluations/rtm_repair_memodaydory_meadowgull.py) · [검사](../tests/test_repair_memodaydory_meadowgull.py) · [결과](../research/results/rtm-dory2-meadowgull-2415f082f/meadowgull.json) |
+| PALEWARBLE | [2415f082f](https://github.com/JDeun/relational-tool-memory/commit/2415f082f22be29233d8856795d2a48b28a728c4) | [30bbdae00](https://github.com/JDeun/relational-tool-memory/commit/30bbdae00845b434f69daf86ccd76da20301e039) | [61fc298b0](https://github.com/JDeun/relational-tool-memory/commit/61fc298b0645c0f2a33144e7ed84f84cc2418b8d) | [코드](../research/evaluations/rtm_repair_memodaydory_palewarble.py) · [검사](../tests/test_repair_memodaydory_palewarble.py) · [결과](../research/results/rtm-dory2-palewarble-2415f082f/palewarble.json) |
+| WAXPLOVER | [2ee7474a4](https://github.com/JDeun/relational-tool-memory/commit/2ee7474a4a66c13696f3633a0e2d61f0f5b481a1) | [fc30d30ff](https://github.com/JDeun/relational-tool-memory/commit/fc30d30ff8affa0386d4d1258901dbd554fea040) | [350455eb3](https://github.com/JDeun/relational-tool-memory/commit/350455eb31b250495e79be123bdf12cb14946a5d) | [코드](../research/evaluations/rtm_repair_memodaydory_waxplover.py) · [검사](../tests/test_repair_memodaydory_waxplover.py) · [결과](../research/results/rtm-dory2-waxplover-2ee7474a4/waxplover.json) |
+| BRONZESWIFT | [2ee7474a4](https://github.com/JDeun/relational-tool-memory/commit/2ee7474a4a66c13696f3633a0e2d61f0f5b481a1) | [fc30d30ff](https://github.com/JDeun/relational-tool-memory/commit/fc30d30ff8affa0386d4d1258901dbd554fea040) | [de0e33da6](https://github.com/JDeun/relational-tool-memory/commit/de0e33da6549b8e399e048c2be0df8cc7bfd32b1) | [코드](../research/evaluations/rtm_repair_memodaydory_bronzeswift.py) · [검사](../tests/test_repair_memodaydory_bronzeswift.py) · [결과](../research/results/rtm-dory2-bronzeswift-2ee7474a4/bronzeswift.json) |
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+dy=research/evaluations/rtm_repair_memodaydory
+work=$(mktemp -d)
+python3 "${dy}_redwhimbrel.py" > "$work/redwhimbrel.json"
+cmp "$work/redwhimbrel.json" research/results/rtm-dory2-redwhimbrel-afc92b14a/redwhimbrel.json
+python3 "${dy}_bluewhimbrel.py" > "$work/bluewhimbrel.json"
+cmp "$work/bluewhimbrel.json" research/results/rtm-dory2-bluewhimbrel-afc92b14a/bluewhimbrel.json
+python3 "${dy}_meadowgull.py" > "$work/meadowgull.json"
+cmp "$work/meadowgull.json" research/results/rtm-dory2-meadowgull-2415f082f/meadowgull.json
+python3 "${dy}_palewarble.py" > "$work/palewarble.json"
+cmp "$work/palewarble.json" research/results/rtm-dory2-palewarble-2415f082f/palewarble.json
+python3 "${dy}_waxplover.py" > "$work/waxplover.json"
+cmp "$work/waxplover.json" research/results/rtm-dory2-waxplover-2ee7474a4/waxplover.json
+python3 "${dy}_bronzeswift.py" > "$work/bronzeswift.json"
+cmp "$work/bronzeswift.json" research/results/rtm-dory2-bronzeswift-2ee7474a4/bronzeswift.json
+```
+
+#### 다음 회차에서 검증할 구조
+
+1. 초기 80대의 오염을 무시한 공통 추정기와 처음부터 후보별 우도를 반영한 추정기를 분리한다. 오염률과 변경·복귀율을 같은 과거로 학습하고, 후보 수를 늘리기 전에 연속 단서에서 구별 가능한 조건을 검산한다. 훈련과 평가의 배선까지 분리한 반복으로 단서 손실·오염 보정·오탐·복원 지연을 확인한다.
+2. 같은 장치와 과거에서 요청 고정·각자 요청을 분기하고, 첫 응답으로 갱신한 신뢰를 정규화한 성분에 한 번만 쓰는 내부 구조와 같은 외부 계산, 직접 표와 어댑터를 비교한다. 정정·철회·재적용까지 확인한다.
+3. 신뢰량 한두 개만 내부에 두면 일반 좌표 보관량을 줄일 수 있는지 검증한다. 외부에서 읽는 관계 분포와 다시 계산하는 비용을 포함한다. 세 적중과 전환 제외 및 반복 기준을 모두 통과할 때만 4B 실측을 시작한다.
