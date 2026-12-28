@@ -108,7 +108,8 @@ def study(seeds=SEEDS):
     with torch.no_grad():
         for seed in seeds:
             rng = np.random.default_rng(seed)
-            system = z.setup(seed, rng)
+            with torch.enable_grad():
+                system = z.setup(seed, rng)
             learned = {
                 k: fit(system, np.random.default_rng(seed + n * 1000), n)
                 for k, n in (("short", 64), ("long", 32))
