@@ -134,5 +134,3 @@ def study(seeds):
 
 if __name__ == "__main__":
     print(json.dumps(study(SEEDS), sort_keys=True, allow_nan=False))
-if __name__ == "__main__":
-    print(json.dumps(study(SEEDS), sort_keys=True, allow_nan=False))
