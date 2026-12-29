@@ -1,0 +1,165 @@
+import unittest
+
+import numpy as np
+import rtm_repair_memodaydory_brackenwarbler as m
+
+
+class RegionTests(unittest.TestCase):
+    def setUp(self):
+        self.x = np.linspace(0.7, 1.8, 560).reshape(16, 35)
+        self.parts = np.eye(35)[[22, 12, 3, 27]]
+        self.w = np.array([0.25, 0.35, 0.18, 0.22])
+
+    def test_formula(self):
+        self.assertEqual(len(set(m.ARMS)), 54)
+        p = self.parts
+        for v in (p, (*p[:3], p[2]), (*p[:3], p[2].copy())):
+            for w in (self.w, np.array([1.0, 0.0, 0.0, 0.0])):
+                for rule in ([0, 1, 2, 1], [2, 1, 0, 2], [2] * 4, [0] * 4, [1] * 4):
+                    c = np.empty(16)
+                    a, r, k = m.decide(m.data(v, w, self.x), rule, c)
+                    b, s, j = m.literal(v, w, self.x, rule)
+                    np.testing.assert_allclose(a, b, atol=1.0e-12, rtol=0.0)
+                    np.testing.assert_array_equal(c, 0.5 * j)
+                    np.testing.assert_array_equal(r, s)
+                    np.testing.assert_array_equal(k, j)
+                    np.testing.assert_allclose(a.sum(1), 1.0)
+
+    def test_exclusion(self):
+        rule = [0, 1, 1, 2]
+
+        def read(x):
+            return m.decide(m.data(self.parts, self.w, x), rule)
+
+        a = read(self.x)
+        for i in range(len(self.x)):
+            x = self.x.copy()
+            x[i] = self.x[i, ::-1]
+            for u, v in zip(a, read(x), strict=True):
+                np.testing.assert_allclose(u[i], v[i], atol=1.0e-13, rtol=0.0)
+
+    def test_exhaustive(self):
+        rng = np.random.default_rng(144546001)
+        for _ in range(8):
+            a = rng.integers(0, 8, (24, 4, 3, 3))
+            left = np.stack([np.delete(a, i, 0).sum(0) for i in range(24)])
+            scores = (left - left[:, :, :, 1:2]).min(axis=(0, 2))
+            expected = [int(v.argmax()) if max(v) > 0 else 1 for v in scores]
+            self.assertEqual(expected, m.consensus(a))
+
+    def test_single_policy_reversal(self):
+        a = np.zeros((24, 4, 3, 3), int)
+        a[:3, 0, :, 2] = 1
+        a[:3, 1, :2, 2] = 2
+        a[0, 2, :, 2] = 7
+        a[:2, 3, :, 0] = a[:2, 3, :, 2] = 3
+        self.assertEqual(m.consensus(a), [2, 1, 1, 0])
+        a[3, 0, 2, 1] = 2
+        self.assertEqual(m.consensus(a), [1, 1, 1, 0])
+
+    def test_acquisition(self):
+        counts = np.zeros((24, 4, 3, 3), int)
+        counts[0:2, 0, 0, 1] = 3
+        counts[0:3, 1, 2, :] = 2
+        counts[0, 2, 2, 1] = 7
+        counts[0:3, 3, 1, 2] = 4
+        p = m.acquisition(
+            {
+                "answer": [2, 0, 1, 0],
+                "robust": [1, 2, 1, 1],
+                "cross": [1] * 4,
+                "switch": {
+                    "cross": counts,
+                    "power_hits": counts[:, :, :, 1],
+                    "square": counts[:, :, :, 1],
+                },
+            }
+        )
+        self.assertEqual(p["acquire"], [0, 2, 1, 1])
+        self.assertEqual(p["all_readers"], [1, 2, 1, 1])
+        for k in ("memory", "external", "full", "table", "output"):
+            self.assertEqual(m.policies(p, k), (p["cv_request"], p["cv_read"]))
+        self.assertEqual(m.policies(p, "learn_action"), (p["answer"], [1] * 4))
+        self.assertEqual(m.policies(p, "paired_heads"), (p["acquire"], p["answer"]))
+
+    def test_loo_pairs(self):
+        a = np.zeros((24, 4, 3, 3), dtype=np.int64)
+        a[0, 0, 2, 0] = 8
+        a[:2, 1, 0, 2] = a[:2, 1, 2, 2] = 3
+        a[:2, 2, 1, 0] = a[:2, 2, 0, 2] = 3
+        a[:3, 3, 2, 0] = 1
+        selected, score = m.choose_pair(a)
+        self.assertEqual(selected.tolist(), [[1, 1], [2, 2], [0, 2], [2, 0]])
+        expected = np.stack([np.delete(a, i, 0).sum(0) for i in range(len(a))])
+        np.testing.assert_array_equal(
+            score, (expected - expected[:, :, 1:2, 1:2]).min(0)
+        )
+        self.assertEqual(
+            m.choose_pair(a, True)[0].tolist(), [[1, 1], [2, 2], [1, 1], [1, 1]]
+        )
+
+    def test_fold_purity_and_margin(self):
+        a = np.zeros((24, 4, 3, 3), dtype=int)
+        a[:, 0, 2, 1] = 1
+        a[:4, 1, 2, 1] = 8
+        a[:, 2, 0, 2] = 1
+        a[:, 2, 2, 2] = 1
+        a[:8, 3, 0, 1] = 2
+        safer, scores, margin = m.heldout_pair(a)
+        self.assertEqual(safer.tolist(), [[2, 1], [1, 1], [2, 2], [0, 1]])
+        self.assertEqual(margin.tolist(), [20, 0, 0, 8])
+        self.assertTrue((scores[:, 1] == 0).all())
+        for j in range(6):
+            keep = np.arange(24) // 4 != j
+            x = a[keep]
+            y = a.copy()
+            y[~keep] += np.arange(9).reshape(1, 1, 3, 3) * 100
+            for diagonal in (True, False):
+                z, floor = m.choose_pair(x, diagonal)
+                other, _ = m.choose_pair(y[keep], diagonal)
+                np.testing.assert_array_equal(z, other)
+                mat = np.stack([np.delete(x, i, 0).sum(0) for i in range(20)])
+                np.testing.assert_array_equal((mat - mat[:, :, 1:2, 1:2]).min(0), floor)
+
+    def test_temper(self):
+        parts = self.parts
+        w = self.w
+        x = self.x.copy()
+        x[0, :3] = 0.0
+        vals = m.data(parts, w, x)
+        for choice in [[2] * 4, [1] * 4, [0] * 4, [2, 1, 0, 1]]:
+            channel = np.zeros(16)
+            p, r, lev = m.tempered(vals, choice, channel)
+            q, s, ref = m.explicit_power(parts, w, x, choice)
+            np.testing.assert_allclose(p, q, atol=2.0e-13, rtol=0.0)
+            np.testing.assert_array_equal(r, s)
+            np.testing.assert_array_equal(lev, ref)
+            np.testing.assert_array_equal(channel, 0.5 * lev)
+        np.testing.assert_array_equal(
+            m.tempered(vals, [2] * 4)[0], m.decide(vals, [1] * 4)[0]
+        )
+        np.testing.assert_allclose(
+            m.tempered(vals, [0] * 4)[0],
+            np.broadcast_to(0.5 * vals[1] + 0.5 / 35, (16, 35)),
+            atol=1.0e-14,
+            rtol=0.0,
+        )
+
+    def test_power_floor(self):
+        x = np.zeros((24, 4, 3), dtype=int)
+        x[0, 0, 0] = 5
+        x[:3, 1, 0:2] = 2
+        x[:3, 2, 0] = 4
+        x[:3, 3, 2] = 5
+        self.assertEqual(m.learn_power(x)[0], [2, 1, 0, 2])
+
+    def test_brier(self):
+        loss = np.full((24, 4, 3), 4.0)
+        loss[0, 0, 0] = 0.0
+        loss[:2, 1, :2] = 0.0
+        loss[:3, 2, 0] = 0.0
+        loss[:5, 3, 2] = 0.0
+        action, floor = m.learn_brier(loss)
+        self.assertEqual(action, [2, 1, 0, 2])
+        expected = np.stack([np.delete(loss, i, 0).sum(0) / 4 for i in range(24)])
+        np.testing.assert_array_equal(floor, (expected[:, :, 2:3] - expected).min(0))
