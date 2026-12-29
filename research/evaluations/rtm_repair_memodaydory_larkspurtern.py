@@ -1,0 +1,328 @@
+"""Measure event replay with affine position and version caches."""
+
+import json
+import resource
+import subprocess
+import sys
+from pathlib import Path
+from time import perf_counter_ns as now
+
+import numpy as np
+import rtm_repair_memodaydory_alderharborjay as g
+import rtm_repair_memodaydory_ashbayowl as layer
+from rtm_repair_memodaydory_alderharborjay import f
+from rtm_repair_memodaydory_ebonyheathtern import a, b, c, e
+from rtm_repair_memodaydory_mistfordfinch import q
+from rtm_repair_memodaydory_tidewindheron import channel, explicit, storage
+
+SEEDS = range(175701001, 175701005)
+CPU = range(175741001, 175741004)
+ARMS = (
+    "memory",
+    "direct",
+    "dense",
+    "replay",
+    "external",
+    "independent",
+    "recent",
+    "none",
+)
+
+
+def name(arm):
+    return "shared"
+
+
+def peak():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+
+
+FUSED = ("memory", "direct")
+CACHED = (*FUSED, "external")
+
+
+def prepare(arm, model, x, u, w, coef, index, reply):
+    if arm == "replay":
+        return ()
+    view = f.view(x, model, u)
+    parts = f.channels(view, model[2])
+    if arm not in CACHED:
+        return (view.labels, parts)
+    line = layer.src.coefficients(w, coef, index, reply)
+    if arm in FUSED:
+        parts = layer.compile_positions(parts, line)
+    return view.labels, parts, line
+
+
+def exercise(job, trained, arm, check=False):
+    stamp = [now()]
+    coef, model = trained
+    w = job.observe()
+    stamp.append(now())
+    u = e.types(job._episode, model[0])
+    choose = 1 - 2 * u <= 2 * job.size * b.d.TOL
+    act = np.where(choose & (arm != "none"), e.h.choose(job.seed, job.n), 3)
+    reply = job.ask(act)
+    x = job.reveal()
+    index = np.minimum(2, act)
+    stamp.append(now())
+    cache = prepare(arm, model, x, u, w, coef, index, reply)
+    total = w.z.old.sum(0)
+    amended = total - 2 * w.z.old[2]
+    stamp.append(now())
+    states = []
+    error = 0.0
+    if check:
+        full = e.channels(x, model, 1)
+    for flip in (False, True, False, True):
+        current = amended if flip else total
+        if check or arm not in CACHED:
+            old = w.z.old
+            if flip:
+                old = old.copy()
+                old[2] *= -1
+            context = w._replace(z=w.z._replace(old=old))
+            if check:
+                np.testing.assert_array_equal(context.z.old.sum(0), current)
+        if arm in CACHED:
+            o = layer.src.updated(w, current)
+            weights = layer.src.apply(cache[2], o)
+        else:
+            weights = c.weights(channel(context, coef, arm), index, reply)
+        if check:
+            alt = explicit(context, coef, arm, index, reply)
+            error = max(error, float(abs(alt - np.asarray(weights)).max()))
+            assert error < 2e-12 and min(v.min() for v in weights) >= -2e-12
+            assert (c.mix(full, alt).sum(1) > 0).all()
+        if arm == "replay":
+            out = g.wide(e.channels(x, model, 1), weights)
+        else:
+            mass = (
+                layer.update(cache[1], o) if arm in FUSED else c.mix(cache[1], weights)
+            )
+            out = f.vote(cache[0], mass)
+            if check:
+                correct = np.take_along_axis(c.mix(full, alt), cache[0], 1)
+                error = max(error, float(np.abs(mass - correct).max()))
+        if check:
+            np.testing.assert_array_equal(out, g.wide(full, alt))
+        states.append((out, current, np.asarray(weights), act, reply))
+        stamp.append(now())
+    for p, r in zip(states[:2], states[2:]):
+        assert all(np.array_equal(q, z) for q, z in zip(p, r))
+    if check:
+        shared = (
+            total,
+            amended,
+            w.z,
+            w.d,
+            act,
+            reply,
+            x.task.flag,
+            x.task.ans,
+            x.typ,
+            x.log,
+            x.order,
+            x.inv,
+            x.x.left,
+            x.x.right,
+            x.x.mode,
+        )
+        moved = 0
+        return states, error, [storage(shared), storage(cache), moved]
+    hits = q.hits(states[0][0] == x.task.target(x.w))
+    changed = (states[0][0] != states[1][0]).reshape(-1, 2)
+    stamp.append(now())
+    return [
+        np.diff(stamp).tolist(),
+        hits,
+        int(changed.sum()),
+        int(changed.any(1).sum()),
+    ]
+
+
+def trial(seed, k, coef, n=512):
+    data = {}
+    err = 0.0
+    for arm in ARMS:
+        job = g.job(seed, k, n)
+        states, v, size = exercise(job, coef, arm, True)
+        err = max(err, v)
+        if arm == "memory":
+            ref = states
+        if arm in ARMS[1:5]:
+            for nowstate, before in zip(states, ref):
+                for pos in (0, 1, 3, 4):
+                    np.testing.assert_array_equal(nowstate[pos], before[pos])
+                err = max(err, float(abs(nowstate[2] - before[2]).max(initial=0.0)))
+        assert err < 2e-12
+        y = job._episode.task.target(job._episode.w)
+        old, new = states[0][0], states[1][0]
+        right = old == y
+        memory = ref[0][0] == y
+        group = []
+        for label in (0, 1):
+            mask = job._episode.task._type == label
+            group.append(
+                [
+                    int((v & mask).sum())
+                    for v in (mask, right, memory & ~right, right & ~memory)
+                ]
+            )
+        data[arm] = [
+            int((old != new).sum()),
+            int((old != new).reshape(-1, 2).any(1).sum()),
+            q.score(y, old, new),
+            q.hits(right),
+            group,
+            a.counts(states[0][3]),
+            size,
+        ]
+    return [data, err]
+
+
+def batch(seed):
+    coef = c.fit(seed)
+    return [trial(seed + 100 * k, k, coef) for k in range(8)]
+
+
+def study(seeds):
+    return [batch(s) for s in seeds]
+
+
+def pack(x):
+    return [x.low, x.high, x.kernel.tolist(), x.switch]
+
+
+def unpack(x):
+    return b.e.Fit(x[0], x[1], np.asarray(x[2]), x[3])
+
+
+def fit_cost(seed, kind):
+    before = peak()
+    start = now()
+    coef, (typ, base, op) = c.fit(seed)
+    params = [coef.tolist(), typ.rate, typ.table.tolist(), pack(base), pack(op)]
+    return {
+        "before": before,
+        "fit": now() - start,
+        "peak": peak(),
+        "parameters": params,
+    }
+
+
+def worker(seed, n, arm):
+    before = peak()
+    start = now()
+    coeff, rate, table, base, op = json.load(sys.stdin)
+    jobs = [g.job(seed + 100 * k, k, n) for k in range(8)]
+    loaded = now()
+    coef = (
+        np.asarray(coeff),
+        (b.c.Model(rate, np.asarray(table)), unpack(base), unpack(op)),
+    )
+    prepared = now()
+    warm = peak()
+    rows = [exercise(job, coef, arm) for job in jobs]
+    end = now()
+    return {
+        "seed": seed,
+        "n": n,
+        "arm": arm,
+        "before": before,
+        "warm": warm,
+        "peak": peak(),
+        "prepare": loaded - start,
+        "compile": prepared - loaded,
+        "serve": end - prepared,
+        "total": end - start,
+        "rows": rows,
+    }
+
+
+def child(*args, data=None):
+    return json.loads(
+        subprocess.check_output(
+            [sys.executable, __file__, *map(str, args)], input=json.dumps(data).encode()
+        )
+    )
+
+
+def schedule():
+    for j, seed in enumerate(CPU):
+        for n in (128, 1024):
+            for i in range(len(ARMS)):
+                yield seed, n, ARMS[(i + j * 3 + int(n == 1024) * 2) % len(ARMS)]
+
+
+def measure():
+    output = []
+    models = {}
+    for seed, n, arm in schedule():
+        key = seed, name(arm)
+        if key not in models:
+            models[key] = child("train", seed, key[1])
+        train_record = models[key]
+        item = child("worker", seed, n, arm, data=train_record["parameters"])
+        item.update(
+            training={k: v for k, v in train_record.items() if k != "parameters"}
+        )
+        output.append(item)
+    verify(output)
+    return output
+
+
+def verify(rows):
+    assert [(record["seed"], record["n"], record["arm"]) for record in rows] == list(
+        schedule()
+    )
+    for record in rows:
+        assert (
+            record["peak"] >= record["warm"] >= record["before"] > 0
+            and len(record["rows"]) == 8
+        )
+        assert (
+            record["total"] == record["prepare"] + record["compile"] + record["serve"]
+        )
+        assert record["serve"] >= sum(sum(z[0]) for z in record["rows"])
+        assert (
+            record["training"]["fit"] > 0
+            and record["training"]["peak"] >= record["training"]["before"]
+        )
+        for parts, (hit_x, hit_y, both), count, k in record["rows"]:
+            assert (
+                len(parts) == 8
+                and min(parts) >= 0
+                and 0 <= both <= min(hit_x, hit_y) <= record["n"]
+            )
+            assert (
+                max(hit_x, hit_y) <= record["n"] and hit_x + hit_y - both <= record["n"]
+            )
+            assert 0 <= count <= 2 * record["n"] and 0 <= k <= record["n"]
+        if record["arm"] in ARMS[1:5]:
+            ref = next(
+                t
+                for t in rows
+                if t["seed"] == record["seed"]
+                and t["n"] == record["n"]
+                and t["arm"] == "memory"
+            )
+            assert [z[1:] for z in ref["rows"]] == [z[1:] for z in record["rows"]]
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if not args:
+        out = study(SEEDS)
+    elif args[0] == "train":
+        out = fit_cost(int(args[1]), args[2])
+    elif args[0] == "worker":
+        out = worker(int(args[1]), int(args[2]), args[3])
+    elif args == ["measure"]:
+        out = measure()
+    elif args[0] == "verify":
+        verify(json.loads(Path(args[1]).read_text()))
+        out = "verified"
+    else:
+        raise ValueError("unknown mode")
+    print(json.dumps(out, sort_keys=True, allow_nan=False))
