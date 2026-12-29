@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [복제된 확인을 구별하고 보고 밖의 답을 찾는 방법](#독립-확인과-복제의-구별-및-두-보고-밖의-정답) | 공개 신호에 개입해 확인 경로를 구분하고, 출처와 유형을 결합해 두 보고 이외의 답을 고르며 도구의 기호가 달라졌는지 추정했다. |
 | [유형 신호를 믿어도 되는 조건과 공동 판독](#공유-환경의-공동-판독과-잘못된-기억-연결의-차단) | 공유 환경에서 두 답을 함께 고르는 조건, 일반 유형 보호, 동료 신뢰 전이의 실패, 정정과 CPU 비용을 비교했다. |
 | [관계 기억으로 바꾼 첫 층과 생략 가능한 계산](#관계-기억으로-다음-층의-연산을-선택하고-계산을-생략하는-조건) | 검사 선택의 반례와 보증, 네 가지 답의 연산 변경과 정정, 동료가 틀릴 때 새 문맥에서의 재검사를 비교했다. |
 | [같은 도구를 다시 만나면 지난 경험이 얼마나 도움이 될까](#같은-도구를-다시-만났을-때-관계를-신뢰하는-조건) | 16개 합성 도구에서 재방문과 교체를 나눴다. 관계 판별과 최종 정답, 정정 비용을 검증했다. |
@@ -89603,3 +89604,220 @@ RIVERGLADEJAY 161901001~4, PINESHOREWREN 162001001~4. I에서 과거 이름이 �
 이전 순서를 복원한 뒤 두 가설의 정답 질량을 만든다. 유지에는 학습한 방향과 기호 차이의 우도를 넣고, 교체에는 두 보고가 같으면 대각합, 다르면 나머지 확률을 N−1로 나눈 값을 쓴다. 유형 확률은 양쪽에 동일하다. 환경별로 두 정답 질량을 곱한 뒤 반씩 혼합하는 공동 판독, 같은 사후의 개별 최빈, 독립 교체를 가정한 판독, 과거 순서 고정과 교체 고정, 보고 차이의 우도를 무시한 단순 평균, 출처 기억 제거를 비교한다. 불가능한 보고는 해당 장치에서만 교체로 후퇴한다. 모든 방식에 I의 순서 복원과 같은 검사 예산을 준다.
 
 ①~④를 합쳐 두 고정 대조 모두보다 X·Y·동시가 높고 동시 차이 구간 하한이 양수여야 두 배선에서 갱신의 기여로 인정한다. 독립 교체와의 비교는 별도다. ⑤~⑧에서 잘못된 공유의 비용을 보고한다. 이 시험은 관측으로 관계를 갱신하는 방법의 검증이다.
+
+### 반응을 바꾸고 나서야 알 수 있는 것
+
+A에서 독립(I)과 복제(C)는 실제 유형 T와 공개 신호 F, 다른 확인 응답 Y에 관한 경쟁 가설이다. T는 균등하다. 자연 상태에서는 두 가설의 (F,Y) 네 가지 확률이 모두 (0.37, 0.13, 0.13, 0.37)이다. I에서 F와 Y는 T가 주어지면 독립이고 C에서 Y는 F가 주어지면 T에 대한 정보를 추가하지 않는다. 둘 다 주변적으로는 F와 Y가 종속이다. 확인과 공개 신호가 같은 비율만 보고 어느 가설인지 식별할 수 없다.
+
+| 자연 관측에서 T가 F와 같을 사후 | I | C |
+|---|---:|---:|
+| F와 Y가 같음 | 36/37 | 4/5 |
+| F와 Y가 다름 | 4/13 | 4/5 |
+
+확인이 공개 신호와 다를 때 I의 사후가 39/64를 넘으면 확인을 따르는 편이 유리하다. I에서는 0.8×0.9+0.2×0.1=0.74, C에서는 0.48+0.52/2=0.74로 두 자연 신호가 일치한다. 앞 사건에서 공개값만 반대로 넣으면 주입값을 따라오는 비율은 I에서 0.26, C에서 0.74가 된다. 장치의 원래 공개값은 응답 직후 복구하고, 원본·주입값·응답을 따로 보관했다. 유효 검사 n번 중 k번이 주입값을 따라오면 C 대 I의 사후 오즈는 사전 오즈에 (37/13)^(2k−n)을 곱한 값이다. 입력값을 바꾸지 않은 행은 근거에 넣지 않는다.
+
+- A의 기본 여덟 번 조건에서 배선마다 8,192묶음 중 두 유형을 동시에 맞힌 수는 5,825·5,830개였다. 값 유지 대비 1,026개를 고치고 480개를 잃었으며 반복은 1,035개를 고치고 489개를 잃었다. 순증은 각각 546개로 6.665%p다. 무작위 주입 대비 +143·+140개였고 X와 Y도 모두 늘었다. 기억을 지운 경우는 값 유지와 같았다.
+- 과거의 가설을 새 사건에서 반대로 바꾼 조건에서는 값 유지보다 849·855개를 더 틀렸다. 개입은 당시 확인 경로의 성격을 구별한다. 그 관계가 미래에도 지속되는지는 별도 문제다.
+- 복제만 일어난 환경에서는 복제 고정보다 49·71개 적었다. 가설의 사후가 충분히 높지 않은 경우 존재하지 않는 독립 근거를 받아들이는 비용이 남았다.
+
+### 동료를 더 검사해야 하는 조건
+
+B에서 두 대상과 기준 동료의 환경은 8개 조합이다. 동료 환경을 기준으로 대상마다 독립적으로 확률 ρ로 뒤집힌다. 마지막 자연 관측에서 공개값을 따르거나 반대로 고를 때의 정답 질량은 아래와 같다. 각 행은 관측까지 곱한 질량이다.
+
+| 환경과 관측 | 공개값 선택 | 반대값 선택 |
+|---|---:|---:|
+| I, 일치 | 0.72 | 0.02 |
+| I, 불일치 | 0.08 | 0.18 |
+| C, 일치 | 0.592 | 0.148 |
+| C, 불일치 | 0.208 | 0.052 |
+
+환경에 조건부로 두 대상의 질량을 곱한 뒤 환경에 걸쳐 더한다. 두 관측의 일치 여부 네 가지마다 네 답 중 최대 질량을 고르고 합하는 것이 마지막 가치다. 이전 단계에서는 선택 가능한 장치마다 두 응답의 우도를 각각 곱해 다음 가치를 더하고, 그중 가장 큰 것을 고른다. 상태는 장치별 검사 수와 주입값을 따른 수다.
+
+대상마다 몇 번이든 독립적으로 같은 비용의 검사를 할 수 있으면 대상만으로 동료 검사열을 모사할 수 있다. 두 대상이 같을 확률을 S=(1−ρ)²+ρ²라 하자. 두 대상 중 하나를 균등하게 한 번만 뽑고 확률 (1−(1−2ρ)/S)/2로 한 번만 반전한다. 두 대상이 다르면 이 결과는 균등하고, 같으면 동료가 그들과 같을 조건부 확률 (1−ρ)²/S를 재현한다. 곧 두 대상에 조건부인 동료 환경의 분포다. 동료 검사를 요청할 때마다 정해 둔 대상에 새 검사를 하고 같은 반전 여부를 적용한다. 매번 대상을 다시 뽑거나 반전을 다시 정하면 검사 사이 상관이 달라진다. 이 논증은 응답 오차의 대칭성, 반복 가능한 독립 검사와 같은 비용을 전제로 한다.
+
+제한 없는 네 조건의 최적 가치는 대상 전용 최적과 일치했다. 한 번씩만 허용하면 ρ=0.25일 때 최적 동시 적중 기댓값이 0.680497에서 0.670763으로 낮아졌다. 동료만 검사하는 방식보다 전체 65,536묶음에서 +1,092·+874개였지만 균등 배정 대비 +131·+27개였다. 반복에서는 Y가 47개 감소했고 동시 차이 구간은 −0.0902~+0.1726%p였다. 동적 선택의 일반 우위는 채택하지 않았다.
+
+### 가설 이름 없이 유형 신뢰도 학습
+
+C에서 과거 반응을 ±1로 놓으면 두 사건의 곱 평균은 환경별 반응 평균 절댓값의 제곱이다. 같은 장치에서 여덟 반응의 합을 s라 하면 (s²−8)/56이 순서 있는 서로 다른 쌍의 평균이다. 장치 평균에서 양의 제곱근을 취하고 1을 더한 뒤 2로 나눠 고반응률을 추정했다. 추정 범위는 0.7378~0.7420이었다. 가설에 따른 평균의 부호 대칭은 주어진 가정이다.
+
+별도 훈련 사건의 실제 유형을 이용해 일치와 불일치 각각에서 공개값이 맞을 확률을 두 환경 사후의 선형 결합으로 추정했다. 훈련에는 실제 유형 정답을 썼고 복제 여부 정답은 쓰지 않았다. 이 유형 사후를 [이전의 두 뉴런 연산](dory-joint-routing.md)에 연결했다. 표의 기본 참 계수 대조는 기본 분포의 값으로 고정하며 분포가 바뀐 조건의 정답을 미리 알지 못한다. 기본 조건에서 값 유지 대비 동시 +25·+26개, 무작위 주입 대비 +7·+10개였다. 후자에서 두 구간 모두 0을 포함했다. A에서 유형 식별이 개선된 크기를 도구의 최종 적중 개선으로 그대로 옮길 수 없다.
+
+### 어느 보고도 정답이 아닐 수 있다
+
+D부터 숨은 기호에 0, +1, −1 중 하나를 더하고 기호 수 N으로 나눈 나머지를 보고한다. 두 방향에서 현재 관측의 가능성이 달라지므로 과거 출처 사후만 구해 방향별 정규화된 답을 혼합하면 현재 정보를 놓친다. 한 방향에서 출처·전달의 오프셋이 i,j일 결합 확률을 Kᵢⱼ라 두면, 복제율 c, 출처·전달의 독립 응답 분포 S와 T에서 다음과 같다.
+
+```text
+Kᵢⱼ = Sᵢ ((1−c) Tⱼ + c 1[i=j])
+b(y) = p K[L−y,R−y] + (1−p) K[R−y,L−y]
+P(y | 두 보고, 이력) = b(y) / Σ b
+```
+
+p는 현재 두 보고를 읽기 전의 왼쪽 출처 사후다. 이력에서는 각 방향에서 관측된 기호 차이의 질량을 구하고 주입했다면 그 차이에서의 반응 우도까지 곱한다. 두 문맥의 네 방향 가설에서 현재 문맥에 대해 주변화한다. D는 이 과정을 실제 방향을 가린 채로 계산하며 별도 절대 좌표계에서 네 방향 가설과 모든 정답을 다시 전개했다. 최대 오차는 3.34×10⁻¹⁶ 이하였다.
+
+- 두 보고가 0과 2이고 N이 6 이상이면 공통으로 가능한 숨은 기호는 1뿐이다. 첫 분포에서 두 칸 차이가 날 확률은 0.6×(0.38×0.46+0.10×0.08)=0.10968이다. N=4에서는 1과 3이 모두 가능하다.
+- N이 6 이상인 첫 분포에서 한 칸 차이로 오른쪽이 더 앞선 기호라면 왼쪽 출처에서 두 후보의 질량은 공통인 0.6을 빼고 0.0416과 0.046이다. 오른쪽 출처에서는 0.1748과 0.2392다. 두 방향 모두 오른쪽이 낫다. 보고가 같거나 두 칸 차이일 때도 방향과 무관하게 답이 정해진다. 실제로 이 세 조건은 출처를 제거해도 선택이 한 건도 바뀌지 않았다.
+- 둘째 분포에서 같은 한 칸 차이에 대한 왼쪽과 오른쪽 질량의 차는 0.6×(0.0372p−0.0228(1−p))다. p=0.38에서 선택이 바뀐다. 관측 법칙의 변화가 관계 기억의 가치를 바꾼다.
+- 두 보고만 고르는 대조보다 모든 조건에서 X·Y·동시가 모두 높았다. 첫 분포의 32,768묶음에서 동시 +4,011·+4,146개, 둘째에서 +3,425·+3,400개다. 두 보고 밖의 후보를 허용한 이득과 출처 기억의 이득을 구별했다.
+
+### 이력으로 아홉 개의 관계 가중치 추정
+
+E는 각 도구군에서 N=8의 8,192묶음으로 K를 추정했다. 실제 출처와 복제 여부는 가린다. 자연 일치율 g, 불일치 때의 반응률 l, 일치 때 출처를 골랐을 때의 반응률 h를 쓴다. 출처와 전달자를 무작위로 같은 빈도로 고르므로 일치 때 평균 반응률은 (h+l)/2다.
+
+과거 한 사건에서 현재와 문맥이 같고 두 보고가 일치할 때만 검사 방향의 부호에 반응 지시값에서 (h+l)/2를 뺀 값을 곱한다. 나머지는 0이다. 현재 출처가 왼쪽일 때 참 모수에서 이 값의 기댓값은 (1/2)g(h−l)/2다. 오른쪽이면 부호가 반대다. 여덟 건의 합을 2g(h−l)로 나눈 Z는 출처 부호에 대해 조건부 불편이다. 현재 보고와 과거 검사 잡음의 조건부 독립으로, 현재 훈련 정답 대비 좌우 오프셋 셀에 1+Z를 누적하면 왼쪽 출처 행렬을 복원할 수 있다. 실제로는 모수도 표본에서 추정하고 셀 합 하한과 정규화를 적용하므로 최종 추정량의 불편성은 보장하지 않는다.
+
+각 배선 여덟 훈련 묶음군의 131,072개 장치에서 음수 가중치는 34,137·31,989개였지만 셀 합 하한에 닿은 셀은 없었다. 참 K와의 총변동거리는 0.0057~0.0201이었다. 둘째 분포 네 조건 합산에서 출처 기억 제거보다 동시 +685·+756개, 95% 구간은 각각 +1.6102~+2.5707%p와 +1.7959~+2.8183%p다. 같은 추정치를 직접 계산하면 답은 모두 같았다.
+
+F는 같은 초기화와 현재 사건을 써서 방향별 책임도를 구했다. 왼쪽의 책임도는 pKᵢⱼ/(pKᵢⱼ+(1−p)Kⱼᵢ)다. 정답의 순서를 뒤집은 셀에는 나머지를 더한다. 정규화한 기대 빈도를 W라 하면 아홉 로짓에 대한 평균 음의 로그우도 기울기는 K−W다. 조건부 기울기 검사를 수행했고 이력 사후는 동결했다. 두 경로 모두 전체 배치에서 24회 갱신했다. 한쪽은 Adam, 다른 쪽은 K를 W로 직접 교체했다. 직접 갱신은 16개 훈련 모두에서 마지막 음의 로그우도가 더 낮았다. 역전파의 동시 적중 차이는 −19·+5개였다. 역전파를 고유한 개선으로 채택하지 않았다.
+
+### 두 기억을 결합하고 후보를 세 칸으로 제한하기
+
+G는 학습한 유형 사후 u와 출처 사후 p를 사용한다. 첫 연산에서 방향별 두 K의 합과 (2p−1)을 곱한 차이를 더해 2b를 만든다. 일반 정답 원핫을 G라고 쓰면 첫 활성화는 ReLU(u b + (1−u) Σb G)이고 이후 후보를 정규화한다. 여기서 b는 음수가 아니므로 이 활성화 자체가 표현력을 늘렸다고 볼 수 없다. 관계 항을 직접 혼합해도 같은 확률이 나온다.
+
+두 보고가 같으면 정답 후보가 최대 3개이고 일반 답도 이미 그 안에 들어간다. 서로 다르면 출처와 전달의 가능한 정답 집합이 겹치는 기호는 최대 두 개다. 일반 답을 추가해도 세 칸이면 충분하다. N=4에서 마주 보는 기호도 이 경우에 포함한다. 입력은 같은 크기로 유지하고 후보 연산만 줄였다.
+
+| G의 비교 대상 | 최초 동시 차이 | 반복 동시 차이 | 최초 일반 · 도구 차이 | 반복 일반 · 도구 차이 |
+|---|---:|---:|---:|---:|
+| 출처 기억 제거 | +580 | +434 | −97 · +839 | −106 · +667 |
+| 유형 기억 제거 | +592 | +571 | +465 · +287 | +502 · +225 |
+| 유형 최빈으로 분기 | +634 | +619 | +1,434 · −558 | +1,391 · −563 |
+| 기대 빈도 직접 | +4 | +7 | +3 · −3 | +5 · −1 |
+| 같은 계수의 직접 전개 | 0 | 0 | 0 · 0 | 0 · 0 |
+
+각 배선은 65,536묶음이다. 출처를 사용하는 것이 도구 적중을 올리는 동시에 일부 일반 답을 잃게 했다. 확실한 일반 신호를 별도로 주고 기억을 반전했을 때는 일반 답이 모두 보존됐다. 실제 언어 질의에서 그 신호가 항상 주어진다고 볼 수 없다. 기대 빈도 직접 대비 동시 차이 95% 구간은 −0.0159~+0.0281%p와 −0.0107~+0.0320%p다. 직접 대조에 대한 우위는 미달이다.
+
+### 두 종류의 근거를 함께 수정한 비용
+
+H에서 각 대상의 첫 유형 확인 응답과 첫 출처 개입 응답을 뒤집고 철회·재적용했다. 나머지 일곱 건의 통계를 저장하되 원래 사건을 그대로 남겼다. 네 시점의 이력 재생과 방향·유형 사후, 정규화한 후보 확률의 최대 오차는 5.56×10⁻¹⁶ 이하였다. 철회·재적용 때 해당 시점의 상태와 답이 완전히 복원됐다. 이 시험은 정정의 가역성을 검증한다. 뒤집은 증거가 더 정확하다는 가정은 두지 않았다.
+
+| 배선별 16,384묶음 | 최초 | 반복 |
+|---|---:|---:|
+| 원래 동시 정답 | 10,166 | 10,057 |
+| 수정 후 동시 정답 | 10,156 | 10,019 |
+| 단일 답 변경 | 407 | 442 |
+| 한 답 이상 변경된 묶음 | 404 | 438 |
+
+과거 개입 32회와 네 시점의 판독이 공통이다. 유형 검사와 출처 검사 모두 원래 값을 저장한다. CPU 1,024묶음씩 여덟 조건에서 총시간 중앙값은 세 칸 첫 층 65.984ms, 전체 첫 층 76.012ms, 원본 재생 84.935ms였다. 세 칸 직접 확률은 65.428ms, 정규화 전 질량을 쓰는 세 칸 직접은 65.460ms였다. 전체 첫 층과 원본 재생 대비 세 번 모두 총시간과 두 피크가 낮았지만 세 칸 직접 대조들은 이 기준을 통과하지 못했다. 훈련 피크까지 포함한 비교도 [상세 표](dory-independent-checks-tables.md)에 남겼다.
+
+### 모르는 이름으로 옮겨 간 관계
+
+I에서 장치마다 이름을 임의 순열로 바꾸고 과거 신호 개입도 공개된 번호를 기준으로 했다. N−1회 동안 직전 응답의 다음 이름을 물으면 0에서 시작한 순서를 복원한다. 실제 기준점과의 회전 차이는 모든 오프셋에서 상쇄된다. 무작위로 N−1번 물어본 대조는 서로 다른 N−1개 출발점이 확보되면 마지막 연결을 복원하고, 그렇지 않으면 이름 순서를 사용하지 않는다. 순서를 모르는 경로에서 과거 방향의 근거도 보고 일치와 응답만 쓴다. 외부 API를 호출하지 않고 로컬 합성 도구에서 읽기 전용 질의의 비용을 똑같이 부과했다.
+
+새 사건의 순열을 독립적으로 뽑으면 현재 이름과 과거 순서의 대응을 복원할 수 없다. 두 보고가 같을 때 그 값이 답일 조건부 확률은 K₀₀/trace(K)다. 남은 확률은 다른 N−1개에 균등하다. 다르면 K의 첫 행과 첫 열에서 대각을 뺀 합에 방향 확률을 곱해 두 보고가 정답인 질량을 구한다. 1−trace(K)로 나눠 정규화하고 남는 질량은 다른 N−2개에 똑같이 준다. 실제로 쓰이는 세 이름을 서로 다르게 붙이는 모든 경우를 열거해 확인했다.
+
+- 이름이 유지된 32,768묶음에서 순서 복원은 순서 무시보다 동시 +1,776·+1,646개, 무작위 조회보다 +1,632·+1,485개였다. X·Y도 모두 양수였고 두 배선에서 동시 차이 하한도 0보다 컸다. 순서 무시보다 일반 답은 525·565개 잃고 도구 답은 2,799·2,702개 더 맞혔다.
+- 새 사건에서 이름이 교체된 32,768묶음은 순서 무시보다 동시 −1,188·−1,253개, 무작위 조회보다 −1,068·−1,100개였다. 과거 순서에서 불가능한 차이는 단일 사건 8,278·8,198건에 불과했다. 나머지에는 과거 순서에서 가능하지만 잘못 연결된 쌍이 섞여 있다.
+
+### 현재 보고가 알려 주는 교체 가능성
+
+J는 두 대상의 이름이 함께 바뀔 수도 있다는 가설을 둔다. 장치마다 순열은 별도로 뽑으며 교체 여부만 공유하는 경우와 따로 결정하는 경우를 비교했다. 과거의 순서를 계속 쓸 때 현재 차이의 우도는 Σb다. 교체되었다면 일치할 때 trace(K), 다를 때 (1−trace(K))/(N−1)이다. 각 가설의 정답 분포에 그 우도를 곱한 뒤 두 대상의 질량을 같은 가설 안에서 곱하고 반반의 사전으로 합쳤다. 이 공동 분포를 최대화하는 답을 골랐다. 이전 순서에서 가능성이 0인 관측을 억지로 해석하지 않았다.
+
+| J 공동 판독의 동시 차이 | 교체 여부 공유 | 교체 여부 독립 |
+|---|---:|---:|
+| 유지 고정 대비 | +247 · +280 | +144 · +120 |
+| 교체 고정 대비 | +382 · +381 | +297 · +334 |
+| 단순 평균 대비 | +164 · +158 | +45 · +70 |
+| 독립 갱신 대비 | +27 · +49 | −54 · −35 |
+| 같은 공동 사후의 개별 최빈 대비 | −6 · −3 | 0 · −5 |
+
+각 칸은 배선별 32,768묶음이다. 유지 고정은 각 장치에서 과거 순서로 불가능한 보고만 교체 경로로 보낸다. 교체 고정도 복원한 과거 순서로 출처 사후를 추정할 수 있다. I의 순서 무시와는 정보 사용 범위가 다르다.
+
+공유 조건에서 두 고정 대조 대비 동시 차이 95% 하한은 유지 대비 +0.5766·+0.6771%p, 교체 대비 +0.9433·+0.9449%p다. X·Y 모두 개선됐지만 유지 고정보다 일반 답이 340·369개 늘고 도구 답이 11·31개 줄었다. 교체 고정보다 일반 답이 287·245개 줄고 도구 답이 774·750개 늘었다. 갱신의 효용과 일반 과제의 손실을 동시에 확인해야 한다.
+
+핵심은 어떤 가설에 더 무게를 줄지 결정하는 데 현재 보고를 쓰는 것이다. 두 답을 반드시 공동 최빈값으로 고르는 추가 이득은 확인하지 못했다. 두 대상의 교체가 독립인데도 한쪽의 근거를 전파하면 독립 갱신보다 두 배선 모두 유의하게 낮았다. 이 진단의 교체율 1/2은 주어진 가정이며 실제 도구에서 추정한 값이 아니다.
+
+### 재현과 다음 실험
+
+[결과 요약](dory-independent-checks.md)과 [상세 표](dory-independent-checks-tables.md)를 함께 본다. A~J는 로컬 합성 실험이다. 사전 등록, 동결된 구현, 원본 집계를 연구 브랜치에 순서대로 기록했다. 최초와 반복은 같은 코드를 별개 네 시드와 다른 배선으로 실행했다. 단일 표본은 두 대상과 연결된 검사 이력을 합친 한 묶음이다. 정보가 같은 여러 경로와 정정 전후를 중복 표본으로 세지 않았다. 신뢰구간은 고정된 훈련 결과 아래에서 묶음별 쌍차이에 대한 정규근사다. 시드와 다중 검정의 불확실성을 모두 포함하지 않는다.
+
+사용한 환경은 macOS, Python 3.13.13, NumPy 2.5.5, 수치 라이브러리 한 스레드다. 허용한 소스와 새 검사만 담은 보관본에서 47개 단위 검사를 통과했다. 아래 명령은 저장소 루트에서 실행한다. 독립 재현에서 원본 20개 집계를 바이트 단위로 비교하고 CPU 48회 기록의 내부 일치를 검산한다. 절대 시간과 RSS의 재측정값은 달라질 수 있다.
+
+기존 Dory2.0 4B의 42층, 기존 RTM 어댑터나 실제 언어 과제를 이번에 실행하지 않았다. 동일 입력과 강한 직접 계산에 대한 정확도 기준을 통과하지 못해 4B 비용 측정은 보류했다. 기기의 실행과 잠금 상태만 확인했다. GB10에서 생성한 과거 자료는 사용하거나 옮기지 않았고 기기의 비공개 실험을 이번 공개 자료로 재현할 수는 없다.
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| plainsnowfinch | [b05a9cbb4](https://github.com/JDeun/relational-tool-memory/commit/b05a9cbb42c16e631d8eb342d4facd348cdf9dd1) | [f6739ef84](https://github.com/JDeun/relational-tool-memory/commit/f6739ef84bf1ed5322240514ac95c33b53d166f5) | [ffc7b81bc](https://github.com/JDeun/relational-tool-memory/commit/ffc7b81bc2d9cbe65ab1dd50c230a50b02d8d8ac) | [코드](../research/evaluations/rtm_repair_memodaydory_plainsnowfinch.py) · [검사](../tests/test_repair_memodaydory_plainsnowfinch.py) · [결과](../research/results/rtm-dory2-plainsnowfinch-b05a9cbb4/plainsnowfinch.json) |
+| stormhavenauk | [b05a9cbb4](https://github.com/JDeun/relational-tool-memory/commit/b05a9cbb42c16e631d8eb342d4facd348cdf9dd1) | [f6739ef84](https://github.com/JDeun/relational-tool-memory/commit/f6739ef84bf1ed5322240514ac95c33b53d166f5) | [bdf700481](https://github.com/JDeun/relational-tool-memory/commit/bdf70048191c9dcc7104d4aac3df359349273faf) | [코드](../research/evaluations/rtm_repair_memodaydory_stormhavenauk.py) · [검사](../tests/test_repair_memodaydory_stormhavenauk.py) · [결과](../research/results/rtm-dory2-stormhavenauk-b05a9cbb4/stormhavenauk.json) |
+| cypressdunlin | [4a838c562](https://github.com/JDeun/relational-tool-memory/commit/4a838c562d808f48fcc50d5a16f5fb40aeb368d3) | [3984f1bb4](https://github.com/JDeun/relational-tool-memory/commit/3984f1bb40eb9741df965c339905e77a2262a03a) | [20c5504e3](https://github.com/JDeun/relational-tool-memory/commit/20c5504e36d65640c62f6820c0dcc6dafbff2a4b) | [코드](../research/evaluations/rtm_repair_memodaydory_cypressdunlin.py) · [검사](../tests/test_repair_memodaydory_cypressdunlin.py) · [결과](../research/results/rtm-dory2-cypressdunlin-4a838c562/cypressdunlin.json) |
+| northridgeprinia | [4a838c562](https://github.com/JDeun/relational-tool-memory/commit/4a838c562d808f48fcc50d5a16f5fb40aeb368d3) | [3984f1bb4](https://github.com/JDeun/relational-tool-memory/commit/3984f1bb40eb9741df965c339905e77a2262a03a) | [09ce74f5a](https://github.com/JDeun/relational-tool-memory/commit/09ce74f5acb3a2100798d74d125102aff8b5322e) | [코드](../research/evaluations/rtm_repair_memodaydory_northridgeprinia.py) · [검사](../tests/test_repair_memodaydory_northridgeprinia.py) · [결과](../research/results/rtm-dory2-northridgeprinia-4a838c562/northridgeprinia.json) |
+| heathcliffheron | [f688b767f](https://github.com/JDeun/relational-tool-memory/commit/f688b767f69d2021b425e5c3726bd11fe34a4ea3) | [1533a123c](https://github.com/JDeun/relational-tool-memory/commit/1533a123c99fe8fafdd1d24e3da8444e29ddbafb) | [591b0c78e](https://github.com/JDeun/relational-tool-memory/commit/591b0c78ee06e69f0abdc0f20b9a044495a523f2) | [코드](../research/evaluations/rtm_repair_memodaydory_heathcliffheron.py) · [검사](../tests/test_repair_memodaydory_heathcliffheron.py) · [결과](../research/results/rtm-dory2-heathcliffheron-f688b767f/heathcliffheron.json) |
+| silverbirchteal | [f688b767f](https://github.com/JDeun/relational-tool-memory/commit/f688b767f69d2021b425e5c3726bd11fe34a4ea3) | [1533a123c](https://github.com/JDeun/relational-tool-memory/commit/1533a123c99fe8fafdd1d24e3da8444e29ddbafb) | [f4ac43d95](https://github.com/JDeun/relational-tool-memory/commit/f4ac43d954432515ac5277e1c80f2c9c14abb4e8) | [코드](../research/evaluations/rtm_repair_memodaydory_silverbirchteal.py) · [검사](../tests/test_repair_memodaydory_silverbirchteal.py) · [결과](../research/results/rtm-dory2-silverbirchteal-f688b767f/silverbirchteal.json) |
+| oakbaypipit | [15c129cfe](https://github.com/JDeun/relational-tool-memory/commit/15c129cfe2f4a250f74eaaab6690d1ac34073374) | [c88394f70](https://github.com/JDeun/relational-tool-memory/commit/c88394f702fad805b870fd07baf981d93e2eab2c) | [1c126dccf](https://github.com/JDeun/relational-tool-memory/commit/1c126dccf941843472bbe8bf59abc019db8afa3e) | [코드](../research/evaluations/rtm_repair_memodaydory_oakbaypipit.py) · [검사](../tests/test_repair_memodaydory_oakbaypipit.py) · [결과](../research/results/rtm-dory2-oakbaypipit-15c129cfe/oakbaypipit.json) |
+| alpinewaterchat | [15c129cfe](https://github.com/JDeun/relational-tool-memory/commit/15c129cfe2f4a250f74eaaab6690d1ac34073374) | [c88394f70](https://github.com/JDeun/relational-tool-memory/commit/c88394f702fad805b870fd07baf981d93e2eab2c) | [624917bfc](https://github.com/JDeun/relational-tool-memory/commit/624917bfcdf582ca7c8a06d9cd9da1d2defc3493) | [코드](../research/evaluations/rtm_repair_memodaydory_alpinewaterchat.py) · [검사](../tests/test_repair_memodaydory_alpinewaterchat.py) · [결과](../research/results/rtm-dory2-alpinewaterchat-15c129cfe/alpinewaterchat.json) |
+| firhavenrail | [2333f6d50](https://github.com/JDeun/relational-tool-memory/commit/2333f6d501cfbc6c1742b68643342219727d7f95) | [953cd26e1](https://github.com/JDeun/relational-tool-memory/commit/953cd26e1fe018f6c7498f8e5877c2b58e97a499) | [a14bbb06d](https://github.com/JDeun/relational-tool-memory/commit/a14bbb06dd75ddc338347d5269d42f409318a9a8) | [코드](../research/evaluations/rtm_repair_memodaydory_firhavenrail.py) · [검사](../tests/test_repair_memodaydory_firhavenrail.py) · [결과](../research/results/rtm-dory2-firhavenrail-2333f6d50/firhavenrail.json) |
+| redstoneweaver | [2333f6d50](https://github.com/JDeun/relational-tool-memory/commit/2333f6d501cfbc6c1742b68643342219727d7f95) | [953cd26e1](https://github.com/JDeun/relational-tool-memory/commit/953cd26e1fe018f6c7498f8e5877c2b58e97a499) | [0daf2cae2](https://github.com/JDeun/relational-tool-memory/commit/0daf2cae2db25b73da61d711b1d5edf563b1ea7f) | [코드](../research/evaluations/rtm_repair_memodaydory_redstoneweaver.py) · [검사](../tests/test_repair_memodaydory_redstoneweaver.py) · [결과](../research/results/rtm-dory2-redstoneweaver-2333f6d50/redstoneweaver.json) |
+| highgrovefinch | [d6fd376f5](https://github.com/JDeun/relational-tool-memory/commit/d6fd376f5361858e9b7f935f15e599395e85c028) | [890a4f3bf](https://github.com/JDeun/relational-tool-memory/commit/890a4f3bf68de1e0954ee9008b7f9ae9fd4a1206) | [f3a95a6c8](https://github.com/JDeun/relational-tool-memory/commit/f3a95a6c87fba639fb72fa8ae7ebc8d85c97d12d) | [코드](../research/evaluations/rtm_repair_memodaydory_highgrovefinch.py) · [검사](../tests/test_repair_memodaydory_highgrovefinch.py) · [결과](../research/results/rtm-dory2-highgrovefinch-d6fd376f5/highgrovefinch.json) |
+| cloudharborhawk | [d6fd376f5](https://github.com/JDeun/relational-tool-memory/commit/d6fd376f5361858e9b7f935f15e599395e85c028) | [890a4f3bf](https://github.com/JDeun/relational-tool-memory/commit/890a4f3bf68de1e0954ee9008b7f9ae9fd4a1206) | [5b6954059](https://github.com/JDeun/relational-tool-memory/commit/5b6954059a376fb60a9829bab9c5878b69cc708e) | [코드](../research/evaluations/rtm_repair_memodaydory_cloudharborhawk.py) · [검사](../tests/test_repair_memodaydory_cloudharborhawk.py) · [결과](../research/results/rtm-dory2-cloudharborhawk-d6fd376f5/cloudharborhawk.json) |
+| mosscoastowl | [3cb8423f9](https://github.com/JDeun/relational-tool-memory/commit/3cb8423f9beec1f99824ecaf0f39766dadf7769e) | [467ff1d8e](https://github.com/JDeun/relational-tool-memory/commit/467ff1d8e8aa537607775757175234be8346bd8e) | [4a16e02dd](https://github.com/JDeun/relational-tool-memory/commit/4a16e02dd7a11d8a15d670e4642a5a5830656aa5) | [코드](../research/evaluations/rtm_repair_memodaydory_mosscoastowl.py) · [검사](../tests/test_repair_memodaydory_mosscoastowl.py) · [결과](../research/results/rtm-dory2-mosscoastowl-3cb8423f9/mosscoastowl.json) |
+| maplefordthrush | [3cb8423f9](https://github.com/JDeun/relational-tool-memory/commit/3cb8423f9beec1f99824ecaf0f39766dadf7769e) | [467ff1d8e](https://github.com/JDeun/relational-tool-memory/commit/467ff1d8e8aa537607775757175234be8346bd8e) | [f30d56916](https://github.com/JDeun/relational-tool-memory/commit/f30d56916b8e422be10d77f2a4453fe9417e2577) | [코드](../research/evaluations/rtm_repair_memodaydory_maplefordthrush.py) · [검사](../tests/test_repair_memodaydory_maplefordthrush.py) · [결과](../research/results/rtm-dory2-maplefordthrush-3cb8423f9/maplefordthrush.json) |
+| lakewoodkite | [9b8ea4181](https://github.com/JDeun/relational-tool-memory/commit/9b8ea41810c4f5c5575412ea5d9bec148d06d6fd) | [a1c09ed17](https://github.com/JDeun/relational-tool-memory/commit/a1c09ed17e85c071949620a3b3ace11cd41fc636) | [1378f022a](https://github.com/JDeun/relational-tool-memory/commit/1378f022a22e1ffa5b0bc961d020498127cc4663) | [코드](../research/evaluations/rtm_repair_memodaydory_lakewoodkite.py) · [검사](../tests/test_repair_memodaydory_lakewoodkite.py) · [결과](../research/results/rtm-dory2-lakewoodkite-9b8ea4181/lakewoodkite.json) |
+| ashfieldchat | [9b8ea4181](https://github.com/JDeun/relational-tool-memory/commit/9b8ea41810c4f5c5575412ea5d9bec148d06d6fd) | [a1c09ed17](https://github.com/JDeun/relational-tool-memory/commit/a1c09ed17e85c071949620a3b3ace11cd41fc636) | [4777b074e](https://github.com/JDeun/relational-tool-memory/commit/4777b074e46e8cc2852aba48711e74c5fdc4f29f) | [코드](../research/evaluations/rtm_repair_memodaydory_ashfieldchat.py) · [검사](../tests/test_repair_memodaydory_ashfieldchat.py) · [결과](../research/results/rtm-dory2-ashfieldchat-9b8ea4181/ashfieldchat.json) |
+| pineplainfalcon | [b88a4640b](https://github.com/JDeun/relational-tool-memory/commit/b88a4640bb6fec00640e3da37d4de6431a7647cf) | [4d5f75b63](https://github.com/JDeun/relational-tool-memory/commit/4d5f75b6365e5cf1080c508bc21800423d7a6950) | [408836e65](https://github.com/JDeun/relational-tool-memory/commit/408836e654bc893554b79cc46c94734c54ff3419) | [코드](../research/evaluations/rtm_repair_memodaydory_pineplainfalcon.py) · [검사](../tests/test_repair_memodaydory_pineplainfalcon.py) · [결과](../research/results/rtm-dory2-pineplainfalcon-b88a4640b/pineplainfalcon.json) |
+| whiteriverdove | [b88a4640b](https://github.com/JDeun/relational-tool-memory/commit/b88a4640bb6fec00640e3da37d4de6431a7647cf) | [4d5f75b63](https://github.com/JDeun/relational-tool-memory/commit/4d5f75b6365e5cf1080c508bc21800423d7a6950) | [3ab017b66](https://github.com/JDeun/relational-tool-memory/commit/3ab017b669b5e2419f21878681f55aec88a66895) | [코드](../research/evaluations/rtm_repair_memodaydory_whiteriverdove.py) · [검사](../tests/test_repair_memodaydory_whiteriverdove.py) · [결과](../research/results/rtm-dory2-whiteriverdove-b88a4640b/whiteriverdove.json) |
+| rivergladejay | [a0afb5889](https://github.com/JDeun/relational-tool-memory/commit/a0afb58898bda5f2d2c7bccd45f7cca183493836) | [4cbce5a8c](https://github.com/JDeun/relational-tool-memory/commit/4cbce5a8ce244df805132de0db64432a096aea14) | [a6c98b42c](https://github.com/JDeun/relational-tool-memory/commit/a6c98b42c1748e1ca903dd7a0d4a90a648e94c3b) | [코드](../research/evaluations/rtm_repair_memodaydory_rivergladejay.py) · [검사](../tests/test_repair_memodaydory_rivergladejay.py) · [결과](../research/results/rtm-dory2-rivergladejay-a0afb5889/rivergladejay.json) |
+| pineshorewren | [a0afb5889](https://github.com/JDeun/relational-tool-memory/commit/a0afb58898bda5f2d2c7bccd45f7cca183493836) | [4cbce5a8c](https://github.com/JDeun/relational-tool-memory/commit/4cbce5a8ce244df805132de0db64432a096aea14) | [859bc4db2](https://github.com/JDeun/relational-tool-memory/commit/859bc4db269031406ead1b6b7c8098da3f168cda) | [코드](../research/evaluations/rtm_repair_memodaydory_pineshorewren.py) · [검사](../tests/test_repair_memodaydory_pineshorewren.py) · [결과](../research/results/rtm-dory2-pineshorewren-a0afb5889/pineshorewren.json) |
+
+[CPU 48회](../research/results/rtm-dory2-lakewoodkite-cpu-9b8ea4181/measurements.json) · [64efe1cbd](https://github.com/JDeun/relational-tool-memory/commit/64efe1cbd54b03bc548929bb84df42062b1264c6) · SHA256 `87cb73f92e746143a966045b293871c8bd8e7c9051c5fec9856fe9b6928ced8c`
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_plainsnowfinch.py > "$tmp/plainsnowfinch.json"
+cmp "$tmp/plainsnowfinch.json" research/results/rtm-dory2-plainsnowfinch-b05a9cbb4/plainsnowfinch.json
+python3 research/evaluations/rtm_repair_memodaydory_stormhavenauk.py > "$tmp/stormhavenauk.json"
+cmp "$tmp/stormhavenauk.json" research/results/rtm-dory2-stormhavenauk-b05a9cbb4/stormhavenauk.json
+python3 research/evaluations/rtm_repair_memodaydory_cypressdunlin.py > "$tmp/cypressdunlin.json"
+cmp "$tmp/cypressdunlin.json" research/results/rtm-dory2-cypressdunlin-4a838c562/cypressdunlin.json
+python3 research/evaluations/rtm_repair_memodaydory_northridgeprinia.py > "$tmp/northridgeprinia.json"
+cmp "$tmp/northridgeprinia.json" research/results/rtm-dory2-northridgeprinia-4a838c562/northridgeprinia.json
+python3 research/evaluations/rtm_repair_memodaydory_heathcliffheron.py > "$tmp/heathcliffheron.json"
+cmp "$tmp/heathcliffheron.json" research/results/rtm-dory2-heathcliffheron-f688b767f/heathcliffheron.json
+python3 research/evaluations/rtm_repair_memodaydory_silverbirchteal.py > "$tmp/silverbirchteal.json"
+cmp "$tmp/silverbirchteal.json" research/results/rtm-dory2-silverbirchteal-f688b767f/silverbirchteal.json
+python3 research/evaluations/rtm_repair_memodaydory_oakbaypipit.py > "$tmp/oakbaypipit.json"
+cmp "$tmp/oakbaypipit.json" research/results/rtm-dory2-oakbaypipit-15c129cfe/oakbaypipit.json
+python3 research/evaluations/rtm_repair_memodaydory_alpinewaterchat.py > "$tmp/alpinewaterchat.json"
+cmp "$tmp/alpinewaterchat.json" research/results/rtm-dory2-alpinewaterchat-15c129cfe/alpinewaterchat.json
+python3 research/evaluations/rtm_repair_memodaydory_firhavenrail.py > "$tmp/firhavenrail.json"
+cmp "$tmp/firhavenrail.json" research/results/rtm-dory2-firhavenrail-2333f6d50/firhavenrail.json
+python3 research/evaluations/rtm_repair_memodaydory_redstoneweaver.py > "$tmp/redstoneweaver.json"
+cmp "$tmp/redstoneweaver.json" research/results/rtm-dory2-redstoneweaver-2333f6d50/redstoneweaver.json
+python3 research/evaluations/rtm_repair_memodaydory_highgrovefinch.py > "$tmp/highgrovefinch.json"
+cmp "$tmp/highgrovefinch.json" research/results/rtm-dory2-highgrovefinch-d6fd376f5/highgrovefinch.json
+python3 research/evaluations/rtm_repair_memodaydory_cloudharborhawk.py > "$tmp/cloudharborhawk.json"
+cmp "$tmp/cloudharborhawk.json" research/results/rtm-dory2-cloudharborhawk-d6fd376f5/cloudharborhawk.json
+python3 research/evaluations/rtm_repair_memodaydory_mosscoastowl.py > "$tmp/mosscoastowl.json"
+cmp "$tmp/mosscoastowl.json" research/results/rtm-dory2-mosscoastowl-3cb8423f9/mosscoastowl.json
+python3 research/evaluations/rtm_repair_memodaydory_maplefordthrush.py > "$tmp/maplefordthrush.json"
+cmp "$tmp/maplefordthrush.json" research/results/rtm-dory2-maplefordthrush-3cb8423f9/maplefordthrush.json
+python3 research/evaluations/rtm_repair_memodaydory_lakewoodkite.py > "$tmp/lakewoodkite.json"
+cmp "$tmp/lakewoodkite.json" research/results/rtm-dory2-lakewoodkite-9b8ea4181/lakewoodkite.json
+python3 research/evaluations/rtm_repair_memodaydory_ashfieldchat.py > "$tmp/ashfieldchat.json"
+cmp "$tmp/ashfieldchat.json" research/results/rtm-dory2-ashfieldchat-9b8ea4181/ashfieldchat.json
+python3 research/evaluations/rtm_repair_memodaydory_pineplainfalcon.py > "$tmp/pineplainfalcon.json"
+cmp "$tmp/pineplainfalcon.json" research/results/rtm-dory2-pineplainfalcon-b88a4640b/pineplainfalcon.json
+python3 research/evaluations/rtm_repair_memodaydory_whiteriverdove.py > "$tmp/whiteriverdove.json"
+cmp "$tmp/whiteriverdove.json" research/results/rtm-dory2-whiteriverdove-b88a4640b/whiteriverdove.json
+python3 research/evaluations/rtm_repair_memodaydory_rivergladejay.py > "$tmp/rivergladejay.json"
+cmp "$tmp/rivergladejay.json" research/results/rtm-dory2-rivergladejay-a0afb5889/rivergladejay.json
+python3 research/evaluations/rtm_repair_memodaydory_pineshorewren.py > "$tmp/pineshorewren.json"
+cmp "$tmp/pineshorewren.json" research/results/rtm-dory2-pineshorewren-a0afb5889/pineshorewren.json
+python3 research/evaluations/rtm_repair_memodaydory_lakewoodkite.py verify research/results/rtm-dory2-lakewoodkite-cpu-9b8ea4181/measurements.json
+```
+
+독립 시드의 시간을 새로 잴 때는 임시 파일에 쓴다. 원시 시간과 RSS는 반복할 때 달라질 수 있다.
+
+```sh
+python3 research/evaluations/rtm_repair_memodaydory_lakewoodkite.py measure > "$tmp/cpu.json"
+python3 research/evaluations/rtm_repair_memodaydory_lakewoodkite.py verify "$tmp/cpu.json"
+```
+
+#### 다음에 검증할 가설
+
+1. J에서 항상 공유하고 항상 독립이라는 가정이 서로 반대 방향의 손실을 냈다. 과거 여러 쌍이 동시에 겪은 변화에서 교체의 기저율과 두 대상의 상관을 가설 정답 없이 학습한다. 두 보고가 일치할 때는 이름의 교체를 판별할 수 없다는 반례부터 검산한다. 차이가 불가능한 경우만 쓰는 방법과 가능한 차이의 우도까지 쓰는 방법을 구분한다.
+2. 순서가 변했을 때 남은 검사를 어디에 쓸지 비교한다. 직전의 별도 사건에서 다음 이름을 다시 물어 기존 순서를 검증하거나 새 순서를 일부 복원한다. 사건 사이의 변경 시점과 일부만 바뀌는 순서, 틀리거나 복제된 확인도 넣는다. 같은 호출 예산에서 무작위, 불확실성 우선, 검사 생략, 기대 적중 증가에 따른 선택을 비교한다. 검사를 현재 정답을 직접 묻는 통로로 쓰지 않는다.
+3. 교체 사후로 다음 층의 연산을 고르는 구조에 같은 우도·계수와 축약을 허용한 직접 계산을 붙인다. 두 보고가 주는 근거와 유형 신호의 사용이 서로 어떤 일반 오답을 만드는지 분리한다. 정정할 때 재계산해야 하는 범위와 누적 비용을 측정한다. 단순 재명명과 관측 법칙 자체가 달라지는 신규 도구도 구분한다.
+4. 이번 합성 시험의 일반 답은 두 기호 중 하나를 고르는 규칙이다. 일반 언어 능력 보존은 미검증이다. 새 방식의 기여가 같은 관측과 비용의 직접 대조보다 높아야 기존 16대 과제와 일반 질의, 실제 새 도구 전이 및 4B 자원 측정으로 확장한다. 현재 결과는 연구 전체의 불가능성을 뜻하지 않는다.
