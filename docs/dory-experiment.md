@@ -101602,3 +101602,111 @@ FIRGROVECHAT 248501001~4, CINDERBANKTERN 248601001~4. B의 공유·재배선 384
 가설은 공유·전환의 변화 이후에 누적 직접 경로보다 동시 적중이 두 범위에서 각각 높고, 공유·유지와 독립 전체에서도 각각 손실이 없다는 것이다. 강한 직접 경로에 같은 신경망과 모든 경로를 허용한다. 최근·독립 전문가, 같은 계수를 읽어 연산 뒤에 섞는 잔차 대조, 통상 입력에 출력만 보정하는 대조, 기억 제거·반전, 과거 이력 교정과 복원도 검증한다. 축소 모델의 잔차 대조를 실제 42층 어댑터라고 부르지 않는다. 직접 동치면 전체 평가와 4B 실측을 하지 않는다.
 
 범위당 훈련 4회다. 단계 0·1은 A의 새 배선과 256서비스 학습, 단계 2는 전환 위치, 3은 학습 초기화다. 20·36·52·68에서 시작하는 16단계씩을 학습용으로 분리하고 84~99는 검산에만 쓴다. 매 16단계의 앞 8개와 뒤 8개는 8조건의 전·후 구간이다. B의 용도 0~7을 유지한다. 단위 검사는 248566001이다.
+
+### 시간 계산의 검산과 판정
+
+[시간 도구의 상세 결과와 대조별 손익](dory-clock-routing.md)에 최초와 별도 배선을 모두 기록했다. A와 B는 제한된 확인 정책 가설을 지지했다. C는 재배선 이후에도 두 범위 모두 누적 경로를 넘어야 했으나 최초에서 동시 정답 2건 증가, 반복에서 동점이었다. 공유·유지에서 2건과 7건 감소했고 독립 조건에서는 1건 증가와 4건 감소였다. 세 실험의 내부 상태와 직접 계산은 개별 예측에서 동치였다. 한 조건씩 제외해도 세 정답 수 차가 모두 0이므로 이번 후보들을 채택하지 않는다.
+
+#### UTC 반환의 식별 조건
+
+시작과 다음 날 정오의 UTC 오프셋을 초로 각각 o₀, o₁이라 두면, 현지 하루를 더한 반환에서 경과 24시간을 더한 반환을 뺀 차는 o₀ − o₁이다. 이 값이 0이면 두 원인을 구분할 수 없고 두 방식이 같은 최종 답에 주는 질량을 합쳐야 한다. 0이 아니면 한 응답으로 그 조건의 규칙을 복원할 수 있다. 정오를 두 fold에서 모두 UTC로 바꿨다가 되돌려 유일한 시각인지 확인했다. 훈련은 뉴욕·베를린·시드니 2012~2015년, 검산의 과거는 2016~2017년, 확인은 2018~2019년이다. 최종은 로스앤젤레스·더블린·로드하우·오클랜드·세인트존스 2020~2025년이며 30분 변화도 처리한다.
+
+여섯 조건의 과거 규칙을 각각 복원한 뒤 변경 마스크 h로 현재 규칙을 표현한다. A의 확인 후보 i에 대한 응답을 r, 최종 시각 쌍을 t라 하면 동시 적중을 최대화하는 점수는 다음과 같다.
+
+```text
+S(i) = Σᵣ maxₜ Σₕ w(h) · 1[응답(i,h)=r, 최종(h)=t]
+```
+
+관측별로 최선의 답을 하나 고르므로 최대값은 응답에 대한 합 안에 있다. 응답 엔트로피는 다른 목적이다. 세 비트 000, 001, 011, 101, 110에 빈도 5, 3, 1, 2, 1을 놓고 첫 두 비트를 맞히는 작은 검산에서 각 비트를 읽을 때 최선의 적중 수는 10, 9, 8이다. 마지막 비트의 분포가 6 대 6으로 가장 균형을 이루지만 적중 수는 가장 낮다. 이 반례는 별도 산술 검사다. 실험 중에는 최종 요청의 조건에 직접 확인하지 않는다.
+
+#### 언제 두 서비스의 관계를 알 수 있는가
+
+유지·전부 변경·세 칸 공동 변경·한 칸 예외의 확률을 각각 a, b, c, d라고 하자. 세 칸씩 둘로 나누는 10개 분할에서 한 칸이 바뀔 확률은 언제나 b + c/2 + d/6이다. 즉 이 대칭 모형에서 서비스 하나의 응답 하나로는 분할을 알아낼 수 없다. 동일 변경을 공유하는 두 서비스에서 서로 다른 칸을 확인하면 변경 비트가 다를 확률은 d/3 + c · 1[두 칸의 묶음이 다름]이다. 예를 들어 고위험 표지의 생성 확률에서는 0.05와 0.70으로 나뉜다. 독립인 경우 확률은 2p(1−p)로 분할과 무관하다. 추론에는 생성 확률 대신 훈련으로 추정한 값만 썼다.
+
+B는 공유 여부와 분할을 합친 20개 원인에 실제 관측의 우도를 곱한다. 두 서비스의 변경을 독립으로 가정한 우도는 주변 확률의 곱, 공유 시에는 결합 확률이다. 공통 분모를 맞추고 정수로 누적했다. 양의 우도 아래 기록 하나의 교정은 이전 인수를 정확히 나눈 뒤 새 인수를 곱한다. 대조에서는 모든 인수를 처음부터 다시 계산한다. A는 과거 비트 해석, B·C는 첫 관측의 해석을 손상시켰다. 재호출 없이 교정, 철회, 재적용 시의 상태와 답을 검사했다. C에서 교정으로 확인 선택이 달라지더라도 가상의 응답은 만들지 않고 실제로 받은 응답에서의 답과 다음 선택을 구별했다.
+
+#### 학습한 계산 선택의 범위
+
+C는 이전 기록의 누적·최근 확률과 두 서비스의 관측 불일치 등 13개 입력을 12개 ReLU 유닛과 선형 출력 3개로 변환한다. 각 훈련의 768상황에서 고정한 확인에 대한 세 경로의 동시 정오를 제곱 오차로 학습했다. 검산에서는 경로가 뒤의 확인까지 바꾼다. 훈련과 검산의 확인 정책이 달라지며 현재 첫 서비스의 관측 자체는 경로 선택 뒤에야 점수표에 쓰인다. 그래서 이번 결과만으로 부족한 정보와 학습 목적 중 어느 것이 전환을 놓친 이유인지 구분할 수 없다. 출력 잔차 대조도 같은 확인을 받은 뒤 세 경로의 확률을 혼합한다. 직접 경로는 같은 계수로 은닉층을 독립 전개했다. 이 조합은 동일 연산을 직접 계산과 비교하는 개발 검산이며 4B 모델 내부 개입의 증거로 쓰지 않는다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| birchfenwren | [e171149e4](https://github.com/JDeun/relational-tool-memory/commit/e171149e4e26d20e2e67531974fccc9420ea47bb) | [a5d0ebb72](https://github.com/JDeun/relational-tool-memory/commit/a5d0ebb724b6f71bcd5034bdde52a23cff55df60) | [ac40f21df](https://github.com/JDeun/relational-tool-memory/commit/ac40f21df67dbb3dae1125f57ff8353145b1e2f0) | [코드](../research/evaluations/rtm_repair_memodaydory_birchfenwren.py) · [검사](../tests/test_repair_memodaydory_birchfenwren.py) · [결과](../research/results/rtm-dory2-birchfenwren-e171149e4/birchfenwren.json) |
+| copperlakeauk | [e171149e4](https://github.com/JDeun/relational-tool-memory/commit/e171149e4e26d20e2e67531974fccc9420ea47bb) | [a5d0ebb72](https://github.com/JDeun/relational-tool-memory/commit/a5d0ebb724b6f71bcd5034bdde52a23cff55df60) | [9e81cae8e](https://github.com/JDeun/relational-tool-memory/commit/9e81cae8efa965ad4c4650507f791211c707f9ab) | [코드](../research/evaluations/rtm_repair_memodaydory_copperlakeauk.py) · [검사](../tests/test_repair_memodaydory_copperlakeauk.py) · [결과](../research/results/rtm-dory2-copperlakeauk-e171149e4/copperlakeauk.json) |
+| orchardcoastjay | [b1886e830](https://github.com/JDeun/relational-tool-memory/commit/b1886e830abf26835741e6ad449f81ddef161ffd) | [d3c9c7660](https://github.com/JDeun/relational-tool-memory/commit/d3c9c76607408f598667571b34bde3b444778e4f) | [f32e91981](https://github.com/JDeun/relational-tool-memory/commit/f32e9198145ea97a318d9d9253d74145816141c1) | [코드](../research/evaluations/rtm_repair_memodaydory_orchardcoastjay.py) · [검사](../tests/test_repair_memodaydory_orchardcoastjay.py) · [결과](../research/results/rtm-dory2-orchardcoastjay-b1886e830/orchardcoastjay.json) |
+| mistbankpipit | [b1886e830](https://github.com/JDeun/relational-tool-memory/commit/b1886e830abf26835741e6ad449f81ddef161ffd) | [d3c9c7660](https://github.com/JDeun/relational-tool-memory/commit/d3c9c76607408f598667571b34bde3b444778e4f) | [59715f302](https://github.com/JDeun/relational-tool-memory/commit/59715f3025180608e68c0df5367e5d5485a62eac) | [코드](../research/evaluations/rtm_repair_memodaydory_mistbankpipit.py) · [검사](../tests/test_repair_memodaydory_mistbankpipit.py) · [결과](../research/results/rtm-dory2-mistbankpipit-b1886e830/mistbankpipit.json) |
+| firgrovechat | [d90efeda8](https://github.com/JDeun/relational-tool-memory/commit/d90efeda8a1f2f7a56fbd6e8210acde994e504e2) | [c2a478561](https://github.com/JDeun/relational-tool-memory/commit/c2a47856105af64d0f43d535b8dfdde7853c9263) | [59cabe5f2](https://github.com/JDeun/relational-tool-memory/commit/59cabe5f2007391168deffb2daf2290850539e49) | [코드](../research/evaluations/rtm_repair_memodaydory_firgrovechat.py) · [검사](../tests/test_repair_memodaydory_firgrovechat.py) · [결과](../research/results/rtm-dory2-firgrovechat-d90efeda8/firgrovechat.json) |
+| cinderbanktern | [d90efeda8](https://github.com/JDeun/relational-tool-memory/commit/d90efeda8a1f2f7a56fbd6e8210acde994e504e2) | [c2a478561](https://github.com/JDeun/relational-tool-memory/commit/c2a47856105af64d0f43d535b8dfdde7853c9263) | [0fef9d342](https://github.com/JDeun/relational-tool-memory/commit/0fef9d34257557c963562a72bbbf28cb7d33855c) | [코드](../research/evaluations/rtm_repair_memodaydory_cinderbanktern.py) · [검사](../tests/test_repair_memodaydory_cinderbanktern.py) · [결과](../research/results/rtm-dory2-cinderbanktern-d90efeda8/cinderbanktern.json) |
+
+세 쌍 모두 새 git archive에서 실행했다. 최초와 독립 반복 각각의 결과를 봉인하고 동일 구현에서 바이트 단위로 다시 대조했다. 실행은 저장소 루트에서 기존 연구 환경의 Python과 NumPy를 쓴다. 이번 세 실험은 기존 상황이나 생성기를 읽지 않는다. 새 기점마다 SeedSequence의 두 자식 번호를 단계와 용도로 지정한다. 등록한 기점과 0~99단계 및 0~7용도를 조합해 중복을 검사했다. 같은 기점 안의 배선은 의도적으로 다시 구성하고 C의 전환 벡터도 블록마다 한 번 공유한다. 시각 변환은 시스템 시간대 자료에 의존한다. JSON의 version에 기록한 Python과 NumPy 버전, 시간대 파일 해시가 다른 환경에서는 바이트 재현을 보장하지 않는다. 과거 GB10 원본은 이 절차의 대상에서 제외했다. 각 실험에서 이름이 다른 두 범위는 별도 난수·배선의 반복이며, 바이트 비교는 같은 범위의 재현이다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_birchfenwren.py > "$tmp/birchfenwren.json"
+cmp "$tmp/birchfenwren.json" research/results/rtm-dory2-birchfenwren-e171149e4/birchfenwren.json
+python3 research/evaluations/rtm_repair_memodaydory_copperlakeauk.py > "$tmp/copperlakeauk.json"
+cmp "$tmp/copperlakeauk.json" research/results/rtm-dory2-copperlakeauk-e171149e4/copperlakeauk.json
+python3 research/evaluations/rtm_repair_memodaydory_orchardcoastjay.py > "$tmp/orchardcoastjay.json"
+cmp "$tmp/orchardcoastjay.json" research/results/rtm-dory2-orchardcoastjay-b1886e830/orchardcoastjay.json
+python3 research/evaluations/rtm_repair_memodaydory_mistbankpipit.py > "$tmp/mistbankpipit.json"
+cmp "$tmp/mistbankpipit.json" research/results/rtm-dory2-mistbankpipit-b1886e830/mistbankpipit.json
+python3 research/evaluations/rtm_repair_memodaydory_firgrovechat.py > "$tmp/firgrovechat.json"
+cmp "$tmp/firgrovechat.json" research/results/rtm-dory2-firgrovechat-d90efeda8/firgrovechat.json
+python3 research/evaluations/rtm_repair_memodaydory_cinderbanktern.py > "$tmp/cinderbanktern.json"
+cmp "$tmp/cinderbanktern.json" research/results/rtm-dory2-cinderbanktern-d90efeda8/cinderbanktern.json
+python3 -S - <<'PY'
+import json
+from pathlib import Path
+meta=[
+  {
+    "names": [
+      "birchfenwren",
+      "copperlakeauk"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-birchfenwren-e171149e4/birchfenwren.json",
+      "research/results/rtm-dory2-copperlakeauk-e171149e4/copperlakeauk.json"
+    ]
+  },
+  {
+    "names": [
+      "orchardcoastjay",
+      "mistbankpipit"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-orchardcoastjay-b1886e830/orchardcoastjay.json",
+      "research/results/rtm-dory2-mistbankpipit-b1886e830/mistbankpipit.json"
+    ]
+  },
+  {
+    "names": [
+      "firgrovechat",
+      "cinderbanktern"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-firgrovechat-d90efeda8/firgrovechat.json",
+      "research/results/rtm-dory2-cinderbanktern-d90efeda8/cinderbanktern.json"
+    ]
+  }
+]
+for i,r in enumerate(meta):
+ for j,p in enumerate(r["paths"]):
+  data=json.loads(Path(p).read_text())
+  rows=[z for b in data["batches"] for z in (b["rows"] if i==2 else b)]
+  assert len(rows)==32 and sum(z["n"]for z in rows)==768
+  for z in rows:
+   assert z["scores"]["memory"]==z["scores"]["direct"]
+  print(r["names"][j],[sum(z["scores"]["memory"][k]for z in rows)for k in range(3)])
+
+PY
+```
+
+다음 실험은 전환을 놓치는 이유를 분리한다. 새 개발 배선과 새 기점에서 과거와 현재의 두 관측이 각 분할에서 얼마나 뜻밖인지로 전환 시점의 확률을 갱신한다. 변화 없음과 가능한 변경 시점을 함께 유지하며 실제 전환 여부와 시점은 판독에 쓰지 않는다. 한 번의 변경을 가정한 모든 시점과 분할의 합을 직접 전개하고, 같은 값을 내는 증분 갱신은 수학 검산으로만 사용한다. 동치인 구현을 새 성능 후보로 반복 계측하지 않는다.
+
+먼저 같은 확인 입력에 대해 누적·최근·독립과 시점 혼합의 전환 직후 및 유지 손익을 분리한다. 이후 실제 경로가 고를 입력으로 학습한 선택기와 고정 입력으로 학습한 선택기를 같은 관측 수, 훈련 예산에서 비교한다. 새 구조가 시도할 지점은 현재 응답으로 후속 계산에 남기는 분할과 시간 연산을 함께 정하는 것이다. 직접 계산에도 같은 학습, 가지 선택과 정확 축약을 허용한다. 정답과 선택하지 않은 반환값을 학습 입력으로 사용하지 않는다. 같은 가정의 직접 전개와 구별되는 예측이 왜 가능한지 먼저 제시하지 못하면 대규모 시험으로 넘기지 않는다. 세 원시 정확도, 독립 반복과 조건 제외를 모두 통과할 때만 4B의 베이스·42층·기존 어댑터와 자원 검증으로 진행한다.
