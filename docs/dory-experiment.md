@@ -103020,3 +103020,209 @@ CEDARCHALKFINCH 258901001~4, BLUEOAKDOVE 259001001~4. 258966001은 검사 전용
 PINECLIFFGULL 259101001~12, WHEATFENLARK 259201001~12. 259166001은 단위 검사 전용이다. 이번에만 각 범위를 새 배선 12개, 96이력, 2,304상황으로 늘린다. 위 기점 표기의 끝 12는 각각 259101012와 259201012다. E에서 결합 정보를 보존한 방향은 모두 재분배한 경우보다 동시 적중이 5·6건 많았지만 직접 전개와 완전히 같았다. 별도 독립 범위에서 이 관측을 반증할 수 있어야 한다. 지연별 모드만 남긴 경로와 교체 구획·배정별 모드만 남긴 경로를 추가해 어느 결합이 중요한지 나눈다. 각 경로는 첫 전이의 모드와 지연·구획·배정 분포를 유지한다. 부분 재분배는 해당 집단 안에서만 모드와 나머지 잠재 상태를 독립으로 만든다.
 
 주 정책은 E의 결합 정보 보존, 교차 비교하는 기준 정책은 전부 재분배다. 같은 이력의 판독기를 교차하고, 별도 이력으로 부분 재분배 두 종류와 한 단계, 정확한 세 단계 직접 전개도 실행한다. 동등한 직접 전개와 매 선택을 대조한다. E에서 검증한 고정 방향 대조는 이번 진단에서 반복하지 않는다. 가설은 전부 재분배와 두 부분 재분배보다 주 정책이 두 범위에서 모두 동시 적중이 높고, 전부 재분배와 비교한 동시 정답의 차이가 한 조건씩 제외해도 양수이며 배선 12개 중 최소 7개에서 양수라는 것이다. 같은 정보를 쓸 수 있는 직접 전개와 동등하면 구조 고유의 우위로 인정하지 않는다. 나머지는 A·E와 같다.
+
+### 결과와 검산 · 행동 선택과 판독 가치
+
+[실험별 기록과 조건별 비교](dory-delayed-choice.md)에 원시 적중 수와 고친 답, 잃은 답을 모았다. 겉으로 같은 다음 모드 확률도 더 먼 선택에 필요한 관계를 잃을 수 있었다. 이 정보는 직접 계산도 보존할 수 있다. 모델 내부에 결합해야만 얻는 이득은 입증하지 못했다.
+
+#### A. 규칙별 최적 방향의 함정
+
+두 번째 확인의 앞 두 후보는 같은 칸을 읽고, 이후 상태에 미치는 방향만 반대다. 세 번째 후보의 형식은 조건과 가치표에 남기되 검산에서 세 번째 후보를 고르지는 않는다. 지금 예측의 기대 점수는 양쪽이 같으므로 방향을 정할 때 상쇄된다. 확인의 응답 y와 규칙 i에 대해 다음 모드가 1일 확률을 pᵢₛᵧ, 응답에 따른 규칙 가중치를 wᵢᵧ, 훈련한 다음 요청 가치표를 V라 하자. 응답별로 규칙을 알 때의 가치 평균 Σᵢ wᵢᵧ V(pᵢₛᵧ)는 모드 확률을 먼저 합친 V(Σᵢ wᵢᵧ pᵢₛᵧ) 이상이다. V는 각 고정 응답별 일차식의 최댓값을 더하고, 최선의 확인을 택해 평균한 볼록 함수의 65점 선형 보간이다. 가설별 가치 평균으로 고른 방향에서 응답마다 두 확률이 같은 선형 구간에 있으면 그 승자의 상한은 달성된다. 동점이면 같은 우선순위가 필요하다.
+
+반례는 두 규칙이 같은 비중이고 응답은 정보가 없으며 지연은 0인 경우다. V(p) = max(p, 1−p)라 하자. 두 규칙에서 현재 모드 부호의 평균을 0.5, −0.1로 두고 다음 배정 부호와 현재 모드 부호의 곱의 평균을 0.05, −0.15로 둔다. 다음 모드의 평균 부호는 0.16 E[M] + 0.76 s E[MO]다. 양의 방향과 음의 방향의 점수가 각각 단일형 0.559와 0.521, 반복형 0.565와 0.549다. 두 가설 모두 양의 방향을 고르지만, 공동 판독은 0.503 대 0.535로 음의 방향을 고른다.
+
+실제 이력에서도 두 가설이 동의한 614건과 600건 중 각각 4건과 1건에서 뒤집혔다. 반례와 검산으로 생략 규칙을 기각했다. 규칙별 가치 평균으로 고른 경로의 동시 적중은 공동 판독 경로보다 3건 많거나 같았다. 두 범위 모두에서 이긴다는 가설도 통과하지 못했다.
+
+#### B와 C. 몇 단계까지 계산해야 하는가
+
+현재 방향을 s, 지연을 ℓ, 지금을 n이라 하자. s는 n+1+ℓ의 전이에서만 직접 사용된다. 지연은 0, 1, 2 중 하나다. 현재 응답별로 모드가 1일 질량에서 0일 질량을 뺀 값을 교체 구획·지연·배정별로 계산한다. 배정의 부호를 O라 하면 전이의 부호 계수는 a + b O s이다. 여기서 a = 0.16, b = 0.76이다. 지연만큼의 이력이 없거나 독립 균등으로 적분한 미래 방향의 계수는 a다. 매 단계에서 먼저 배정을 갱신한다. 현재 방향이 처음 영향을 주는 지연의 계수를 공통분 a와 차이분 b O로 분리한다. 이미 영향을 받은 질량의 차이분은 이후 매번 a배다. 모드 확률은 공통 부호 평균에 차이분을 더하거나 뺀 뒤 1을 더해 절반으로 나눈다.
+
+B는 아직 보지 못한 중간 응답을 쓰지 않고 남은 최대 세 요청의 가치표 점수를 더한다. 실제로는 매 요청에서 다시 결정하므로 이 합이 최적 장기 정책의 가치라는 보장은 없다. L이 가치표 최대 절대 기울기라면 j번째 점수 차이의 크기는 L b Σ(ℓ<j) P(ℓ) 0.92^ℓ a^(j−1−ℓ) 이하이다. 지연별 현재 방향 직전의 최대 수축률은 0.92이고, 이후 평균 수축률은 a이기 때문이다. 남은 모든 상한을 더해도 순위가 바뀌지 않을 때만 중단했다. 2,112개 미래 단계 중 5개와 24개만 줄어 10% 기준에 미달했다. 한 단계 대비 동시 정답은 2건씩 많았지만 X와 Y의 개별 우위가 일관되지 않았다.
+
+C는 이미 부호가 상쇄된 부분을 반영했다. 응답별로 남은 지연의 부호 질량 절댓값 합을 새 기점으로 삼는다. 현재 개입 전까지 0.92, 이후에는 0.16을 곱하고 지금까지 생긴 방향 차이도 매번 0.16을 곱한다. 두 확률의 도달 구간에서 최대 절대 기울기는 볼록 보간의 양 끝 중 하나에 있다. 구간을 수치 여유만큼 넓혀 상한을 계산했다. 이 기준이 선택을 바꾼 경우는 없었다.
+
+훈련 분기는 6과 18로 나눈 공개 시점 구간, 위험, 남은 길이별로 한 단계와 세 단계의 방향이 다르거나 동점인 훈련 예의 첫 단계 격차 최댓값을 사용했다. 그 값보다 확실한 방향만 채택했다. 계산할 단계 수는 국소 상한만 쓸 때 1,679·1,690에서 1,329·1,337로 각각 약 21% 줄었다. 각자 선택했을 때 세 단계 정책에 비해 동시 정답이 4건 많거나 같았다. 자체 이력에서 세 단계 선택을 재검산하니 3건과 12건이 달라 허용한 2건을 넘었다. 분기를 해도 국소 상한과 전체 판정을 끝까지 검산했다. 미래 단계 수는 종료 가능한 위치를 나타내며 가치표 입출력, 상태 저장, 검산 비용이 포함된 실행시간을 측정한 값이 아니다.
+
+#### D. 첫 판독 전에 남아 있던 정보
+
+지연 1과 2가 반씩이고 배정이 양수로 유지되는 두 상태를 생각하자. 과거 선택의 방향은 양수이고 현재 응답은 모드에 대한 정보를 주지 않는다. 지연별 모드 부호의 평균이 각각 (0.5, 0.3)과 (−0.1, 0.9)라면 두 상태 모두 지금은 0.4, 다음 시점에는 0.368이다. 현재 방향이 양수일 때 그 다음 시점의 평균 부호도 0.33856으로 같다. 음수일 때는 지연 1만 현재 방향의 영향을 받아 첫 상태에서 −0.01104, 둘째에서 0.40848이 된다. 모드 최빈 확률 (1 + |평균 부호|)/2을 최대화하려면 첫 상태에서는 양수, 둘째에서는 음수를 골라야 한다. 단일 모드 확률만 전달하면 이 구분이 사라진다. 이 예는 상태 공간에서 가능한 반례다. 실제 시험에서 같은 두 상태가 나왔다는 주장은 하지 않는다.
+
+D에서는 두 방향에 대해 첫 전이 후 지연과 배정별 모드 부호 질량 12개를 보존하거나, 방향별 총 부호에 지연·배정 확률을 곱해 재분배했다. 두 방식 모두 상수 1개와 일차항 12개, 이차항 78개를 응답 확률로 평균했다. 훈련 이력 32개에서 22시점씩 704행으로 세 단계 점수 차이와 한 단계 점수 차이의 차를 예측했다. 계수는 XᵀX에 0.01 I를 더한 릿지 해다. 검증에서 초기에 보존한 값을 쓰는 선택과 모드 두 값을 따로 전개해 같은 계수를 적용하는 계산은 일치했다.
+
+주 정책의 704개 기회에서 세 단계와 다른 선택은 재분배 시 93·109건, 결합값 보존 시 79·108건이다. 누적 예상 점수 손실은 0.460·0.546에서 0.268·0.512로 줄었다. 별도 개입에 따른 동시 정답은 세 단계보다 1·2건 많았지만 재분배보다 1건씩 적었다. 91항의 계산과 저장은 추가 비용이다.
+
+#### E. 이후 두 단계의 닫힌 식
+
+현재 응답을 반영하고 첫 전이에서 얻은 모드 평균 부호를 m₁(s)라 하자. M₁은 첫 전이 후의 모드 부호, Oⱼ는 j번째 전이에 쓰인 배정 부호, r은 직전의 실제 방향이다. 직전 방향이 없으면 r = 0으로 둔다. 아래 각 기대값에서 지연 지시함수를 곱하므로 첫 전이의 방향에 아직 영향을 받지 않은 지연 1·2의 부호 질량만 사용한다.
+
+- m₂(s) = a m₁(s) + b s E[M₁ O₂ 𝟙(ℓ=1)] + b r E[M₁ O₂ 𝟙(ℓ=2)]
+- m₃(s) = a m₂(s) + b s (a E[M₁ O₃ 𝟙(ℓ=2)] + b r E[M₁ O₂ O₃ 𝟙(ℓ=2)])
+
+첫 전이 뒤에도 교체 전이면 다음 두 교체 위험률을 x와 y라 하자. x와 y는 6~18에서 1/(19−시점), 나머지는 0이다. 교체 전, 단일형 교체 후, 반복형 교체 후 순서로 부호 전이의 조건부 곱 평균은 다음과 같다.
+
+| 부호 곱 | 교체 전 | 단일형 | 반복형 |
+|---|---:|---:|---:|
+| O₁ O₂ | 1−2x | 1 | 0.2 |
+| O₁ O₃ | (1−x)(1−2y)−0.6x | 1 | 0.04 |
+| O₂ O₃ | (1−x)(1−2y)+0.6x | 1 | 0.2 |
+
+두 번째 전이에서 처음 바뀌었다면 그다음 부호가 유지되는 평균 계수는 단일형 1, 반복형 0.2의 평균인 0.6이다. 이 점이 마지막 두 행의 부호 차이를 만든다. 각 확률은 (1 + mⱼ(s))/2이다. 중간 관측을 사용하지 않고 미래 방향을 독립 균등으로 본 조건에서만 성립한다. 첫 전이에서 모드를 재분배한 경우는 각 방향의 모드 값으로 잠재 상태를 다시 가중했다.
+
+두 범위 모두 매 결정에서 닫힌 식이 세 단계 전개와 10⁻¹² 안에서 일치하고 같은 방향과 답을 냈다. 첫 전이의 모드와 지연·구획·배정의 결합을 없애면 같은 결정 이력에서 모드 확률은 각각 672건, 방향 선택은 60건과 64건 달라졌다. 각자 행동한 결과 동시 정답은 결합 보존이 639·644건, 재분배가 634·638건이었다. 단계별 가설은 통과했으나 독립 모형의 고유 이득을 보인 것은 아니다.
+
+#### F. 배선을 늘리자 사라진 차이
+
+새로운 12개 배선씩 두 범위에서 비교했다. 전부 재분배하면 첫 전이의 모드와 지연·구획·배정이 독립이다. 지연별 보존은 지연 안에서만, 구획·배정별 보존은 같은 구획·배정 안에서만 모드 질량을 나눴다. 두 방식 모두 원래의 모드 확률 및 잠재 상태 분포를 유지한다. 정책 하나가 얻은 관측 이력은 그대로 두고 두 판독기를 적용했다. 다른 행동 정책은 같은 외생 난수를 가진 각자의 서비스를 사용했다.
+
+| 동시 적중 | 최초 2,304건 | 반복 2,304건 |
+|---|---:|---:|
+| 결합 보존과 선별 판독 | 1,879 | 1,926 |
+| 정확한 세 단계 직접 계산 | 1,880 | 1,926 |
+| 전부 재분배 | 1,867 | 1,932 |
+| 지연별 모드 보존 | 1,882 | 1,927 |
+| 구획·배정별 모드 보존 | 1,873 | 1,931 |
+| 한 단계 | 1,876 | 1,921 |
+
+전부 재분배 대비 동시 적중의 차이는 +12건과 −6건이었다. 조건 하나를 뺀 최소 차이는 +8건과 −9건, 이긴 배선 수는 7개와 3개였다. 두 정책이 선택한 방향 때문에 UTC 정답 자체가 바뀐 상황이 256건과 244건이었다. 그중 동시 정답 차이는 +10건과 +1건, 정답이 같던 상황에서는 +2건과 −7건이었다. 서로 다른 서비스의 점수 차이를 같은 문항에서 답을 고친 효과로 읽을 수 없다. 정확한 세 단계 직접 계산과는 모든 선택이 같았고 주 판독기가 처음에 1건을 잃었다. 지연별 모드만 보존한 정책이 두 범위에서 3·1건 앞섰지만 이긴 배선은 일관되지 않았다. E의 작은 차이를 일반화할 근거가 부족하다.
+
+#### 같은 관측에서 과거 모드 추정이 기여한 범위
+
+F에서 사후에 별도로 살핀 비교다. 실제 두 확인과 이미 학습한 변화 관계는 그대로 두고 판독 직전 모드 사전확률만 0.5로 바꾼 대조를 썼다. 연속된 과거의 모드 증거를 반영하면 동시 적중이 1,868→1,879건, 1,909→1,926건으로 늘었다. 고친 경우와 잃은 경우는 37·26건, 48·31건이다. 한 조건을 제외할 때의 최소 동시 정답 차이는 +3건과 +10건이었다. 12개 배선 중 이긴 것은 7개와 8개, 진 것은 4개와 3개였다. 최초 범위에서 X는 4건 줄고 Y는 14건 늘었다. 반복에서 X와 Y는 각각 15건과 10건 늘었다.
+
+같은 모드 증거를 쓴 정확한 직접 판독의 동시 적중도 12건과 17건 늘었다. 선별 판독이 출력 보정보다 더 맞힌 수는 0건과 1건이었다. 이 비교로 내부 배치가 필요하다고 주장할 수 없다. 두 확인을 고르는 과정에는 모두 과거 기억을 사용했으므로 기억 전체를 뺀 경우와도 구분한다.
+
+각 상황에서 고른 확인과 응답을 고정하고 과거 방향 기록을 손상·정정·철회·재적용했다. 시점 6·12·18에 걸친 1,536개 검사 지점에서 판독 상태와 답을 복원했다. 이미 일어난 환경 전이나 잘못 실행한 행동을 되돌리는 시험은 포함하지 않았다. 일반 대화와 다국어, 새 도구 전이와 실제 4B 비용의 판정도 남아 있다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| ambercliffrobin | [257ddd4b1](https://github.com/JDeun/relational-tool-memory/commit/257ddd4b1138105272ffd36f75462e4455b34e56) | [f834c37b1](https://github.com/JDeun/relational-tool-memory/commit/f834c37b1c71152c26fb278035e0b1445b38aea0) | [b22153764](https://github.com/JDeun/relational-tool-memory/commit/b22153764d8b6136540be009afbcc18fe0443dcc) | [코드](../research/evaluations/rtm_repair_memodaydory_ambercliffrobin.py) · [검사](../tests/test_repair_memodaydory_ambercliffrobin.py) · [결과](../research/results/rtm-dory2-ambercliffrobin-257ddd4b1/ambercliffrobin.json) |
+| frostharborwren | [257ddd4b1](https://github.com/JDeun/relational-tool-memory/commit/257ddd4b1138105272ffd36f75462e4455b34e56) | [f834c37b1](https://github.com/JDeun/relational-tool-memory/commit/f834c37b1c71152c26fb278035e0b1445b38aea0) | [992857d7d](https://github.com/JDeun/relational-tool-memory/commit/992857d7def0939ca32a28b685ff0b1ed4927af8) | [코드](../research/evaluations/rtm_repair_memodaydory_frostharborwren.py) · [검사](../tests/test_repair_memodaydory_frostharborwren.py) · [결과](../research/results/rtm-dory2-frostharborwren-257ddd4b1/frostharborwren.json) |
+| moorlandshrike | [ed5f71e83](https://github.com/JDeun/relational-tool-memory/commit/ed5f71e8339b80f65fb63a2cefccaba2d178fc70) | [ac013792f](https://github.com/JDeun/relational-tool-memory/commit/ac013792fd9045379b250ab5481100ed1595ad97) | [87628664d](https://github.com/JDeun/relational-tool-memory/commit/87628664d606b3be26419e703d3305f359a77a2a) | [코드](../research/evaluations/rtm_repair_memodaydory_moorlandshrike.py) · [검사](../tests/test_repair_memodaydory_moorlandshrike.py) · [결과](../research/results/rtm-dory2-moorlandshrike-ed5f71e83/moorlandshrike.json) |
+| birchsandpipit | [ed5f71e83](https://github.com/JDeun/relational-tool-memory/commit/ed5f71e8339b80f65fb63a2cefccaba2d178fc70) | [ac013792f](https://github.com/JDeun/relational-tool-memory/commit/ac013792fd9045379b250ab5481100ed1595ad97) | [d80e96b74](https://github.com/JDeun/relational-tool-memory/commit/d80e96b74f8a1f3e3cf8b1011540d28f6bcd341a) | [코드](../research/evaluations/rtm_repair_memodaydory_birchsandpipit.py) · [검사](../tests/test_repair_memodaydory_birchsandpipit.py) · [결과](../research/results/rtm-dory2-birchsandpipit-ed5f71e83/birchsandpipit.json) |
+| marshopaljay | [481c3731b](https://github.com/JDeun/relational-tool-memory/commit/481c3731ba2ad6888487816505dd07f26628142a) | [3e2b44354](https://github.com/JDeun/relational-tool-memory/commit/3e2b443547c0a434af7fd3b7580fa2d746cb3b84) | [80ea09902](https://github.com/JDeun/relational-tool-memory/commit/80ea099026d9817cb66fb983c7a969a0c8a149c3) | [코드](../research/evaluations/rtm_repair_memodaydory_marshopaljay.py) · [검사](../tests/test_repair_memodaydory_marshopaljay.py) · [결과](../research/results/rtm-dory2-marshopaljay-481c3731b/marshopaljay.json) |
+| cloverduskwren | [481c3731b](https://github.com/JDeun/relational-tool-memory/commit/481c3731ba2ad6888487816505dd07f26628142a) | [3e2b44354](https://github.com/JDeun/relational-tool-memory/commit/3e2b443547c0a434af7fd3b7580fa2d746cb3b84) | [6a0c3b7c8](https://github.com/JDeun/relational-tool-memory/commit/6a0c3b7c81bf55fb5210cd9cf5610559b51cada2) | [코드](../research/evaluations/rtm_repair_memodaydory_cloverduskwren.py) · [검사](../tests/test_repair_memodaydory_cloverduskwren.py) · [결과](../research/results/rtm-dory2-cloverduskwren-481c3731b/cloverduskwren.json) |
+| maplepondauk | [e3f201700](https://github.com/JDeun/relational-tool-memory/commit/e3f2017003135f81af3d902634fc922e39df4d25) | [7bb490b16](https://github.com/JDeun/relational-tool-memory/commit/7bb490b161940e7db9844de3e6922ef6578af074) | [f134c9b9d](https://github.com/JDeun/relational-tool-memory/commit/f134c9b9d4a356b4a7f6b5533196572cfe8e43ef) | [코드](../research/evaluations/rtm_repair_memodaydory_maplepondauk.py) · [검사](../tests/test_repair_memodaydory_maplepondauk.py) · [결과](../research/results/rtm-dory2-maplepondauk-e3f201700/maplepondauk.json) |
+| silverbirchrail | [e3f201700](https://github.com/JDeun/relational-tool-memory/commit/e3f2017003135f81af3d902634fc922e39df4d25) | [7bb490b16](https://github.com/JDeun/relational-tool-memory/commit/7bb490b161940e7db9844de3e6922ef6578af074) | [edab99939](https://github.com/JDeun/relational-tool-memory/commit/edab9993949bd76ba45e41ff5c724e3354805b98) | [코드](../research/evaluations/rtm_repair_memodaydory_silverbirchrail.py) · [검사](../tests/test_repair_memodaydory_silverbirchrail.py) · [결과](../research/results/rtm-dory2-silverbirchrail-e3f201700/silverbirchrail.json) |
+| cedarchalkfinch | [ed09038c1](https://github.com/JDeun/relational-tool-memory/commit/ed09038c15061acd030c8b7e861c7ddbe6636463) | [73d105246](https://github.com/JDeun/relational-tool-memory/commit/73d10524682e9d037b46b92ad6f7e07eef31f94d) | [c3a62cdaa](https://github.com/JDeun/relational-tool-memory/commit/c3a62cdaa0fe243835be6057f47c02256ee2012f) | [코드](../research/evaluations/rtm_repair_memodaydory_cedarchalkfinch.py) · [검사](../tests/test_repair_memodaydory_cedarchalkfinch.py) · [결과](../research/results/rtm-dory2-cedarchalkfinch-ed09038c1/cedarchalkfinch.json) |
+| blueoakdove | [ed09038c1](https://github.com/JDeun/relational-tool-memory/commit/ed09038c15061acd030c8b7e861c7ddbe6636463) | [73d105246](https://github.com/JDeun/relational-tool-memory/commit/73d10524682e9d037b46b92ad6f7e07eef31f94d) | [39a7c3e63](https://github.com/JDeun/relational-tool-memory/commit/39a7c3e63a3ab8008a0f328060d423837e14383f) | [코드](../research/evaluations/rtm_repair_memodaydory_blueoakdove.py) · [검사](../tests/test_repair_memodaydory_blueoakdove.py) · [결과](../research/results/rtm-dory2-blueoakdove-ed09038c1/blueoakdove.json) |
+| pinecliffgull | [7aecc105c](https://github.com/JDeun/relational-tool-memory/commit/7aecc105ce569eaf8bc67da37fed446ff0932a44) | [2b64982ac](https://github.com/JDeun/relational-tool-memory/commit/2b64982ac2938ab900ff03f60b2503d79b0244c6) | [c40eb30b7](https://github.com/JDeun/relational-tool-memory/commit/c40eb30b743b7e1ffa96f51050d41c39118b7745) | [코드](../research/evaluations/rtm_repair_memodaydory_pinecliffgull.py) · [검사](../tests/test_repair_memodaydory_pinecliffgull.py) · [결과](../research/results/rtm-dory2-pinecliffgull-7aecc105c/pinecliffgull.json) |
+| wheatfenlark | [7aecc105c](https://github.com/JDeun/relational-tool-memory/commit/7aecc105ce569eaf8bc67da37fed446ff0932a44) | [2b64982ac](https://github.com/JDeun/relational-tool-memory/commit/2b64982ac2938ab900ff03f60b2503d79b0244c6) | [d9dd5d275](https://github.com/JDeun/relational-tool-memory/commit/d9dd5d2754499b0040455b3e0a6dd92e02682f1d) | [코드](../research/evaluations/rtm_repair_memodaydory_wheatfenlark.py) · [검사](../tests/test_repair_memodaydory_wheatfenlark.py) · [결과](../research/results/rtm-dory2-wheatfenlark-7aecc105c/wheatfenlark.json) |
+
+여섯 쌍은 각각 고정한 커밋의 새 git archive에서 실행하고 개별 결과를 봉인한 뒤 같은 코드의 별도 사본에서 바이트 단위로 재현했다. 서로 다른 이름의 두 범위는 독립 배선으로 반복했다. 같은 범위의 재현은 표본 수에 더하지 않는다. 저장소 루트와 기존 연구용 Python·NumPy·PyTorch 환경을 사용한다. JSON의 version 필드에 Python·NumPy 버전과 시스템 시간대 자료의 버전 및 파일 해시를 남겼다. 환경이 다르면 바이트 재현이 달라질 수 있다. 시간 변환, 배선, 행동 가치 계산 등은 이전의 정상 본 소스에서 가져왔다. 이전 생성물과 GB10 원본은 이 검증에서 사용하거나 재현하지 않았다.
+
+등록한 70개 기점마다 단계 0~99, 용도 0~7의 SeedSequence 자식 쌍을 예약해 총 56,000개 키의 중복을 검사했다. 기점 내 단계 0의 배선과 단계 1의 256개 서비스 학습은 의도적으로 공유했다. 첫 교체는 단계 4다. 블록 b, 조건 k의 단계 20+8b+k에서 용도 0~6은 변화·과거·순서·첫 확인·세 후보·최종 요청·모드를 맡는다. 71+2b는 지연·배정, 72+2b는 후보 방향, 81+b는 정오 제한, 86+b는 후속 교체에 각각 용도 k를 쓴다. A~F의 추가 적합은 블록 0~3에서만 하며 전 실험의 검산은 블록 4다. A~F의 훈련 선택은 시점과 블록의 합을 3으로 나눈 나머지다. 선택하지 않은 도구의 실제 반환은 호출하지 않았다. 각 이력에서 모든 정책의 판독을 고정한 뒤 채점했다.
+
+A의 첫 실행 결과를 복사한 뒤 로컬 검사 명령의 알고리즘 번호가 잘못돼 해시 출력이 한 번 중단됐다. SHA256으로 바로잡고 두 완료 사본을 대조해 순서대로 봉인한 뒤 고정 코드에서 두 범위를 독립 재현했다. 그 과정에서 구현과 결과를 수정하지 않았다. 검산은 측정과 분리해 최대 네 실행을 병렬로 진행했다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_ambercliffrobin.py > "$tmp/ambercliffrobin.json"
+cmp "$tmp/ambercliffrobin.json" research/results/rtm-dory2-ambercliffrobin-257ddd4b1/ambercliffrobin.json
+python3 research/evaluations/rtm_repair_memodaydory_frostharborwren.py > "$tmp/frostharborwren.json"
+cmp "$tmp/frostharborwren.json" research/results/rtm-dory2-frostharborwren-257ddd4b1/frostharborwren.json
+python3 research/evaluations/rtm_repair_memodaydory_moorlandshrike.py > "$tmp/moorlandshrike.json"
+cmp "$tmp/moorlandshrike.json" research/results/rtm-dory2-moorlandshrike-ed5f71e83/moorlandshrike.json
+python3 research/evaluations/rtm_repair_memodaydory_birchsandpipit.py > "$tmp/birchsandpipit.json"
+cmp "$tmp/birchsandpipit.json" research/results/rtm-dory2-birchsandpipit-ed5f71e83/birchsandpipit.json
+python3 research/evaluations/rtm_repair_memodaydory_marshopaljay.py > "$tmp/marshopaljay.json"
+cmp "$tmp/marshopaljay.json" research/results/rtm-dory2-marshopaljay-481c3731b/marshopaljay.json
+python3 research/evaluations/rtm_repair_memodaydory_cloverduskwren.py > "$tmp/cloverduskwren.json"
+cmp "$tmp/cloverduskwren.json" research/results/rtm-dory2-cloverduskwren-481c3731b/cloverduskwren.json
+python3 research/evaluations/rtm_repair_memodaydory_maplepondauk.py > "$tmp/maplepondauk.json"
+cmp "$tmp/maplepondauk.json" research/results/rtm-dory2-maplepondauk-e3f201700/maplepondauk.json
+python3 research/evaluations/rtm_repair_memodaydory_silverbirchrail.py > "$tmp/silverbirchrail.json"
+cmp "$tmp/silverbirchrail.json" research/results/rtm-dory2-silverbirchrail-e3f201700/silverbirchrail.json
+python3 research/evaluations/rtm_repair_memodaydory_cedarchalkfinch.py > "$tmp/cedarchalkfinch.json"
+cmp "$tmp/cedarchalkfinch.json" research/results/rtm-dory2-cedarchalkfinch-ed09038c1/cedarchalkfinch.json
+python3 research/evaluations/rtm_repair_memodaydory_blueoakdove.py > "$tmp/blueoakdove.json"
+cmp "$tmp/blueoakdove.json" research/results/rtm-dory2-blueoakdove-ed09038c1/blueoakdove.json
+python3 research/evaluations/rtm_repair_memodaydory_pinecliffgull.py > "$tmp/pinecliffgull.json"
+cmp "$tmp/pinecliffgull.json" research/results/rtm-dory2-pinecliffgull-7aecc105c/pinecliffgull.json
+python3 research/evaluations/rtm_repair_memodaydory_wheatfenlark.py > "$tmp/wheatfenlark.json"
+cmp "$tmp/wheatfenlark.json" research/results/rtm-dory2-wheatfenlark-7aecc105c/wheatfenlark.json
+python3 -S - <<'PY'
+import json
+from pathlib import Path
+meta=[
+  {
+    "names": [
+      "ambercliffrobin",
+      "frostharborwren"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-ambercliffrobin-257ddd4b1/ambercliffrobin.json",
+      "research/results/rtm-dory2-frostharborwren-257ddd4b1/frostharborwren.json"
+    ]
+  },
+  {
+    "names": [
+      "moorlandshrike",
+      "birchsandpipit"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-moorlandshrike-ed5f71e83/moorlandshrike.json",
+      "research/results/rtm-dory2-birchsandpipit-ed5f71e83/birchsandpipit.json"
+    ]
+  },
+  {
+    "names": [
+      "marshopaljay",
+      "cloverduskwren"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-marshopaljay-481c3731b/marshopaljay.json",
+      "research/results/rtm-dory2-cloverduskwren-481c3731b/cloverduskwren.json"
+    ]
+  },
+  {
+    "names": [
+      "maplepondauk",
+      "silverbirchrail"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-maplepondauk-e3f201700/maplepondauk.json",
+      "research/results/rtm-dory2-silverbirchrail-e3f201700/silverbirchrail.json"
+    ]
+  },
+  {
+    "names": [
+      "cedarchalkfinch",
+      "blueoakdove"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-cedarchalkfinch-ed09038c1/cedarchalkfinch.json",
+      "research/results/rtm-dory2-blueoakdove-ed09038c1/blueoakdove.json"
+    ]
+  },
+  {
+    "names": [
+      "pinecliffgull",
+      "wheatfenlark"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-pinecliffgull-7aecc105c/pinecliffgull.json",
+      "research/results/rtm-dory2-wheatfenlark-7aecc105c/wheatfenlark.json"
+    ]
+  }
+]
+for i,r in enumerate(meta):
+ for j,p in enumerate(r["paths"]):
+  data=json.loads(Path(p).read_text())
+  rows=[z for b in data["batches"] for z in b]
+  assert len(rows)==(96 if i==5 else 32) and sum(z["n"]for z in rows)==24*len(rows)
+  for z in rows:
+   assert z["scores"]["memory"]==z["scores"]["direct"]
+  print(r["names"][j],[sum(z["scores"]["memory"][k]for z in rows)for k in range(3)])
+
+PY
+```
+
+후속 실험은 세 단계 점수의 가정을 바꾼다. 지금은 미래의 확인 방향을 독립 균등으로 가정하고 중간 관측을 쓰지 않지만 실제 정책은 관측을 받은 뒤 다시 선택한다. 이 차이가 지연·모드 결합의 과신을 만드는지 확인한다. 훈련 전용 이력으로 다음 확인의 가능한 두 응답과 그 뒤 달라질 최선의 행동을 적분한다. 같은 칸을 묻는 두 방향은 응답 분포가 같다는 점을 이용한다. 이중으로 최대화해 얻은 낙관적 점수와 실제로 달성 가능한 정책 가치를 분리한다. 검증 이력의 미래 문항이나 미선택 응답은 열지 않는다.
+
+새 배선에서 독립 균등 방향, 지연별 모드 보존, 전체 공동 전개와 비교한다. 같은 중간 상태·학습·계수·선택·축약·재생을 허용한 직접 경로에도 최적화를 제공한다. 정책이 달라져 정답 자체가 달라진 효과와 같은 이력에서 판독만 달라진 효과를 구분한다. 두 개별 답과 동시 적중이 전체 및 한 조건 제외에서 모두 높고 독립 반복도 통과해야 모델 비교와 자원 실측에 진입한다. 입력과 작업량을 맞추고 베이스, 기존 어댑터, 42층, 기억 제거와 반전, 출력 보정을 포함한다. 지금까지의 합성 결과는 상용 판정의 근거가 되지 않는다.
