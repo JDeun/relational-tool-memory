@@ -101285,3 +101285,106 @@ WILLOWBANKJAY 246301001~4, MISTCOASTWREN 246401001~4. A에서 새 고장이 있�
 A의 기준 추정과 재확인, 25개 변화 가설을 유지한다. 전환 모형 가중치 1로 고정하고 추가 학습은 없다. 각 범위의 4훈련마다 +100k에서 기존 확인 예산을 적합하고 +90 기존·+95 전환의 개발 8기기씩만 쓴다. 단위 검사 246366001, 공통 생성기의 +31000 자식 77~80은 새 기점에만 쓴다. 앞 두 적용 묶음에서 공개 순서로 입력을 정할 때, 통상 점수에 부호 여섯 개의 예상 분산 감소 합의 0.1배를 더한다. 선택한 행이 이미 설명하는 부분은 결과를 보기 전에 공분산에서 뺀다. 마지막 묶음은 통상 점수만 쓴다. 응답은 전부 선택 후에만 받고 실제 갱신은 우도 전개로 한다. 배정·정답·미선택 결과를 쓰지 않는다.
 
 통상 점수만, 중복을 빼지 않는 같은 보너스, 앞 두 묶음에서 분산만 줄이는 선택과 비교한다. 선형 설계의 독립 검산은 선택된 행들의 연립방정식을 직접 푼다. 전개한 사후·직접 선택·외부 재구성과 비교하고 같은 입력에 방향을 고정하는 대조, 통상 입력에만 부호를 적용하는 비교를 둔다. 정정·철회·재적용 때 같은 응답을 쓴다. 첫 분산 감소식과 여러 행의 선형 근사의 차이를 유리수로 검산한다. A와 같은 개발 탈락 기준이다. 답까지 재현하는 직접 경로가 있으면 전체 시험이나 비용 측정으로 넘어가지 않는다.
+
+### 개발에서 먼저 확인한 동치와 한계
+
+[공개 결과와 전환 비교](dory-public-transition.md)에 두 범위의 원시 적중 수와 차이를 정리했다. 두 시험은 기존 합성 도구에서 가능한 개입을 비교하는 **개발용 검산**이다. 이 단계에서는 새 심사 표본을 열지 않았다.
+
+A의 현재 기록에서 전환이 없는 로그 우도를 기준으로 둔다. 전달 계수 5개와 처음 고장 가설 10개마다 기준 로그 질량을 보관한다. 시점 두 개, 여섯 칸, 대체 부호 두 개에 해당하는 24개 변화 가설은 해당 시점 이후 그 칸에서 관측한 로그 우도 차이만 더한다. 고장 부호가 s, 대체 부호가 d, 정상 응답 평균과 실제 응답의 곱이 z인 사건은 다음과 같이 기여한다.
+
+```text
+base      += log(1 + z s)
+difference += log(1 + z d) − log(1 + z s)
+```
+
+합하면 직접 전개의 log(1 + z d)와 같다. 실제로 실행한 입력과 응답을 저장해야 철회나 정정 시 이 항만 다시 계산할 수 있다. 각 입력은 차례대로 갱신한 상태의 영향을 받는다. 과거 입력을 다른 것으로 바꾸고 거기에 옛 응답을 재사용하지 않는다. 방향 r, 부호 s의 결합 평균을 쓰면 양끝 채널 x와 y에 대해 ((x + y) E[s] + (x − y) E[rs])/2가 된다. r과 s가 독립이라고 가정하지 않는다. 직접 경로는 다섯 방향에서 채널을 각각 계산한 뒤 합산한다.
+
+학습에서는 기존 모형과 전환 모형의 예측을 p와 q, 실행 후 관측한 결과를 y로 둔다. 두 조건에 각각 적용할 계수는 Σ⟨y−p,q−p⟩ / Σ‖q−p‖²를 0과 1 사이로 제한한 값이다. 분모가 0이면 0이다. 두 모형의 통상 선택 점수도 이 계수로 섞는다. Brier 손실의 최소화는 판독의 적중 수를 최대화한다는 뜻이 아니다.
+
+B는 여섯 부호와 각 부호에 전달 계수를 곱한 값을 합친 12개 성분 f를 쓴다. 묶음 직전의 평균과 공분산을 m과 P라 하자. 응답 Y는 ±1이고 가설별 평균은 aᵀf다. c = Pa, v = 1 − (aᵀm)²라 두면 이진 응답 하나에서 조건부 평균은 m + c(Y − aᵀm)/v다. 따라서 첫 여섯 성분의 기대 분산 감소 합은 ‖c[:6]‖²/v다. 직접 경로는 같은 평균과 공분산을 가설별로 다시 구한다.
+
+여러 입력을 먼저 정할 때는 최초 이차 모멘트에서 계산한 잔차 Rᵢ = 1 − E[(aᵢᵀf)²]를 고정한다. 다음 선택 직전의 P에 대해 v = aᵢᵀPaᵢ + Rᵢ, P ← P − ccᵀ/v다. 같은 사전 공분산 P₀와 선택한 행렬 H를 쓰면 P₀ − P₀Hᵀ(HP₀Hᵀ + diag R)⁻¹HP₀와 같다. 매번 직접 연립방정식으로 입력을 검산했다. 이 식은 응답 잡음이 조건부로 무상관일 때 선형 추정의 오차 공분산을 구한다. 실제로 응답을 보고 갱신할 때는 원래 우도를 쓴다.
+
+**두 번째부터는 선형 근사다.** 부호가 양일 확률 3/4, 부호를 준 응답 평균이 부호의 절반인 두 번의 조건부 독립 검사를 보자. 한 번 뒤의 기대 분산은 3/5로 같다. 두 번 뒤 선형값은 1/2지만 실제 응답 네 경우를 열거한 값은 27/56이다. 이 차이 1/56을 유리수로 검산했다.
+
+**개발 탈락의 범위**도 명확하다. 같은 공개 이력·계수·선택 규칙에서 두 상태가 동치이면 다음 입력이 같고 같은 상황에서 관측한 응답도 같다. 이후 판독과 정정에도 귀납적으로 적용된다. 직접 경로도 같은 계산을 캐시할 수 있다. 전체 전개가 느리다는 이유로 직접 경로가 질 것이라고 가정하지 않았다. 이 결론은 두 후보에 적용되며 모든 내부 구조의 불가능성을 증명하지 않는다.
+
+출력 보정과의 차이는 별개다. 예를 들어 z(x,m) = ReLU(x+m) − 2 ReLU(x+m−1) − 1/2라 하자. x가 0과 2일 때 m=0의 두 점수는 −1/2로 같다. m=1에서는 1/2와 −3/2다. 기존 점수와 m만 받는 보정은 이 차이를 복원하지 못한다. 반면 x도 관측하는 직접 계산은 x+m ≥ 0에서 1/2 − |x+m−1|로 똑같이 판독한다. 이번 실험의 제한된 출력 대조로 강한 직접 우위를 주장할 수 없다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| sprucehilltern | [88d0462b2](https://github.com/JDeun/relational-tool-memory/commit/88d0462b2d11b55763c568761cc1e5132213ccf7) | [8e5b9fb63](https://github.com/JDeun/relational-tool-memory/commit/8e5b9fb63bb24ad05782d3a5477dff995fc78655) | [671ec51b2](https://github.com/JDeun/relational-tool-memory/commit/671ec51b25f023e563004688b86f4028fa748b18) | [코드](../research/evaluations/rtm_repair_memodaydory_sprucehilltern.py) · [검사](../tests/test_repair_memodaydory_sprucehilltern.py) · [결과](../research/results/rtm-dory2-sprucehilltern-88d0462b2/sprucehilltern.json) |
+| redbankfinch | [88d0462b2](https://github.com/JDeun/relational-tool-memory/commit/88d0462b2d11b55763c568761cc1e5132213ccf7) | [8e5b9fb63](https://github.com/JDeun/relational-tool-memory/commit/8e5b9fb63bb24ad05782d3a5477dff995fc78655) | [ee45f3aea](https://github.com/JDeun/relational-tool-memory/commit/ee45f3aea068efabe0b431792b7ffa430e5a1a94) | [코드](../research/evaluations/rtm_repair_memodaydory_redbankfinch.py) · [검사](../tests/test_repair_memodaydory_redbankfinch.py) · [결과](../research/results/rtm-dory2-redbankfinch-88d0462b2/redbankfinch.json) |
+| willowbankjay | [4cba2df2b](https://github.com/JDeun/relational-tool-memory/commit/4cba2df2be47ac9b0d633a1fd7bd2ca8d732f8c7) | [651945689](https://github.com/JDeun/relational-tool-memory/commit/651945689a69a95667da840f632bab77dcf9a636) | [ed3419a2b](https://github.com/JDeun/relational-tool-memory/commit/ed3419a2b6733487e719bad87803a1019a73d3bf) | [코드](../research/evaluations/rtm_repair_memodaydory_willowbankjay.py) · [검사](../tests/test_repair_memodaydory_willowbankjay.py) · [결과](../research/results/rtm-dory2-willowbankjay-4cba2df2b/willowbankjay.json) |
+| mistcoastwren | [4cba2df2b](https://github.com/JDeun/relational-tool-memory/commit/4cba2df2be47ac9b0d633a1fd7bd2ca8d732f8c7) | [651945689](https://github.com/JDeun/relational-tool-memory/commit/651945689a69a95667da840f632bab77dcf9a636) | [eeb9397a4](https://github.com/JDeun/relational-tool-memory/commit/eeb9397a401f0ebe4d1c300ca20392a06070d349) | [코드](../research/evaluations/rtm_repair_memodaydory_mistcoastwren.py) · [검사](../tests/test_repair_memodaydory_mistcoastwren.py) · [결과](../research/results/rtm-dory2-mistcoastwren-4cba2df2b/mistcoastwren.json) |
+
+첫 쌍의 [사전 등록](https://github.com/JDeun/relational-tool-memory/commit/8fa4500412fd5eb76a0bf2b536c7c89b47f8c3e1)과 [중단 구현](https://github.com/JDeun/relational-tool-memory/commit/32be8fab4afefba9917034c1e77e35a07959f8a7)은 보존했다. 첫 구현과 출력은 재현 대상에서 제외한다. 정상 두 쌍만 새 git archive에서 실행했다. 최초와 독립 반복 각각의 결과를 봉인하고 동일 구현에서 바이트 단위로 다시 대조했다. 실행은 저장소 루트에서 기존 연구 환경의 Python과 NumPy를 쓴다. 기준 훈련에는 +50을 한 번만 더했다. +31000 자식 77과 78의 배정은 같은 훈련과 배선 안에서 조건별 순열을 한 번 공유한다. 79와 80은 기기별로 간헐 부호와 새 변화에 쓰고 81은 A의 학습 입력에만 쓴다. 각 실험에서 이름이 다른 두 범위는 별도 난수·배선의 반복이며, 바이트 비교는 같은 범위의 재현이다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_sprucehilltern.py > "$tmp/sprucehilltern.json"
+cmp "$tmp/sprucehilltern.json" research/results/rtm-dory2-sprucehilltern-88d0462b2/sprucehilltern.json
+python3 research/evaluations/rtm_repair_memodaydory_redbankfinch.py > "$tmp/redbankfinch.json"
+cmp "$tmp/redbankfinch.json" research/results/rtm-dory2-redbankfinch-88d0462b2/redbankfinch.json
+python3 research/evaluations/rtm_repair_memodaydory_willowbankjay.py > "$tmp/willowbankjay.json"
+cmp "$tmp/willowbankjay.json" research/results/rtm-dory2-willowbankjay-4cba2df2b/willowbankjay.json
+python3 research/evaluations/rtm_repair_memodaydory_mistcoastwren.py > "$tmp/mistcoastwren.json"
+cmp "$tmp/mistcoastwren.json" research/results/rtm-dory2-mistcoastwren-4cba2df2b/mistcoastwren.json
+python3 -S - <<'PY'
+import json
+from pathlib import Path
+meta=[
+  {
+    "names": [
+      "sprucehilltern",
+      "redbankfinch"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-sprucehilltern-88d0462b2/sprucehilltern.json",
+      "research/results/rtm-dory2-redbankfinch-88d0462b2/redbankfinch.json"
+    ]
+  },
+  {
+    "names": [
+      "willowbankjay",
+      "mistcoastwren"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-willowbankjay-4cba2df2b/willowbankjay.json",
+      "research/results/rtm-dory2-mistcoastwren-4cba2df2b/mistcoastwren.json"
+    ]
+  }
+]
+for i,r in enumerate(meta):
+ for j,p in enumerate(r["paths"]):
+  obj=json.loads(Path(p).read_text())
+  if not i:
+   rows=[z for item in obj for z in item["checks"]]
+   name="memory"
+  else:
+   rows=sum(obj["batches"],[])
+   name="active"
+  assert len(rows)==64
+  assert all(z["scores"][name][1:]==z["scores"]["direct"][1:] for z in rows)
+  assert all(abs(z["scores"][name][0]-z["scores"]["direct"][0])<=1000 for z in rows)
+  rs=[t for t in rows if t["moving"]]
+  assert len(rs)==32
+  def score(key):return [sum(t["scores"][key][j]for t in rs)for j in range(1,4)]
+  peer="sensor" if i==0 else "usual"
+  print(r['names'][j],name,score(name),peer,score(peer))
+
+PY
+```
+
+### 다음 실험
+
+1. 전환을 놓친 이유를 분리한다. 새 배선에서 각 칸의 선행 확률, 실제 선택한 입력이 주는 부호별 로그 우도비, 다른 원인과 경쟁한 뒤의 사후 오즈를 구분한다. 정답이나 변화 시점을 입력에 넣지 않는다. 실제로 확인한 뒤에만 행동과 응답을 기록하고, 모든 예측을 고정한 뒤에 채점용 기기 배정과 대조한다. 확인을 많이 한 경우도 부호를 바꾸지 못한 이유가 부족한 관측인지, 다른 가설에 질량이 분산됐는지부터 가린다.
+2. 분산 감소 대신 **다음 행동이 달라질 기대 손익**을 개발용 실제 실행 결과로 추정한다. 첫 묶음에서 다음 묶음에 쓸 연산을 정하되, 적용 구간의 단순 보고와 마지막 도구 판독의 차이를 별도로 검증한다. 조건별로 모형을 따로 섞어 계수가 경계에 붙는 문제는 공통 계수로 수축하는 대조를 둔다. 센서 예측과 공개 결과 예측, 실제 최종 정답을 구별한다.
+3. 같은 전이식과 방향 확률을 재배열하는 실험은 반복하지 않는다. 공개 결과가 다음 층의 비선형 계산과 계산할 위치를 바꾸는 후보부터 소규모로 시험한다. 직접에도 같은 정보·계수와 축약·선택 연산·공통 캐시를 허용한다. 기존 입력에 고정한 출력 보정만 못 따라오는 반례로는 부족하다. 독립적인 직접 전개로 매번 같은 답을 복원할 수 있다면 식과 작은 검산에서 멈춘다.
+4. 동치가 아닌 후보만 새 배선에서 두 단일·동시 정답과 한 조건 제외, 독립 반복을 거친다. 이후에만 Dory2.0 4B의 베이스·42층 어댑터·직접 경로 대비 총시간, 전체·추가 피크 RSS를 같은 예산으로 세 번 측정한다. 새 스키마와 일반 대화·다국어·정정 복원도 남아 있다.
