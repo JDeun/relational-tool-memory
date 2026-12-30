@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [과거를 얼마나 신뢰할지 추정하고 다음 입력에 반영하기](#과거를-얼마나-신뢰할지-추정하고-다음-입력에-반영하기) | [다섯 단계의 신뢰도와 두 묶음의 실제 입력](dory-trust-moments.md)을 비교하고 과신 감소와 정답 개선을 구분했다. |
 | [관계 변화를 다음 도구 입력과 결합 판독에 쓰기](#관계-변화를-다음-도구-입력과-결합-판독에-쓰기) | [확인 입력과 공통 가설](dory-peer-action.md)을 분리하고 부분 변화와 과거가 무효인 조건에서 판독을 비교했다. |
 | [최초 응답과 충돌한 과거 관계를 어디까지 철회할까](#최초-응답과-충돌한-과거-관계를-어디까지-철회할까) | [개별 충돌과 기기 전체의 변화](dory-history-split.md)를 분리하고 유지·반전·구별 불가 조건에서 판독과 비용을 대조했다. |
 | [응답을 받기 전에 관계의 가치 예측하기](#응답을-받기-전에-관계의-가치-예측하기) | [예측한 순서와 실제 재배정](dory-early-value.md)에서 최초 확인을 옮긴 효과와 사전확률 약화를 검증했다. |
@@ -100278,3 +100279,223 @@ MISTPINEJAY 240901001~4, ROSEGROVETERN 241001001~4. A. 두 독립 배선에 각�
 ### 사전 등록 · CEDARSTONECHAT, LILACFIELDAUK
 
 CEDARSTONECHAT 241101001~4, LILACFIELDAUK 241201001~4. B. 두 새 독립 배선에 각각 4훈련 × 8기기 × 256쌍, 기기 순열은 +31000 자식 57. A의 다섯 계수와 두 모멘트를 유지하되 최초 확인 대상과 순서를 응답 전에 고정한다. 짝수 번호 쌍의 선택 응답만 관측한 뒤 다음 홀수 쌍의 과거 신호를 추정 평균으로 조정하고 기대 적중이 높은 입력을 다시 고른다. 최종 판독의 기기 추정도 앞 묶음만 사용하고 자신이 속한 쌍은 통째로 뺀다. 뒤 응답·배정·정답·수요를 미리 쓰지 않는다. 뒤에서 앞 방향으로는 별도 역순 대조만 실시한다. 지연 확인은 기존 계획대로, 마지막 유형 확인은 최초 응답 부호를 가리고 같은 수·입력·응답으로 묶는다. 판독에는 실제 관측을 사용한다. 첫 답은 수요 전에 고정한다. 고정 입력에서 같은 관계로 판독한 경우보다 최초 입력이 바뀌며 두 단일·동시 정답이 모두 늘어나는지, 순서와 함께 바뀌는지 본다. 입력만 변경·기존 고정·출력 보정·양 끝 가설·평균만 적용·기억 대조와 A의 직접·전개·재적합 및 복원 검사를 유지한다. A의 엄격한 판정 기준을 그대로 적용한다. 별도 CPU 241133001~3, 각 8기기 × 256·1024쌍, 내부·동일 직접·전개·외부·기존·입력 유지·출력 보정을 순환 순서로 직렬 실행한다. 학습 포함 총시간, 두 피크와 정답당 비용, 기기 중앙·p95, 최초 확인을 포함한 단계별 비용을 비교한다. 검사 전용 241166001.
+
+### 무엇을 한 번만 세는가
+
+[요약과 채택 판정](dory-trust-moments.md) · [정답·비용 표](dory-trust-moments-tables.md) · [앞 실험](dory-peer-action.md)
+
+기기 안에서 과거 관계의 전달 계수를 $r$이라 둔다. 이전 전환 확률이 0.02인 조건에서 마지막 전환 확률 $h'$가 0.02·0.98·0.74·0.5이면 참 계수 $(1-2h')/0.96$은 차례로 1·−1·−0.5·0이다. 양의 중간값 0.5도 후보에 있다. 배정은 평가용이며 추정기는 어느 후보가 없는지 모른다. 과거부터 전환 확률이 0.5였던 기기는 과거 방향의 기대가 0이라 계수 자체를 식별할 수 없다.
+
+각 좌표에서 고른 입력의 두 방향 질량 합을 우도로 쓴다. 기기의 다른 쌍들에서 얻은 실제 최초 관측만 누적한다. 미선택 응답은 만들지 않는다. 다섯 후보에 각각 동일한 초기 질량을 주고 쌍별 로그 우도를 앞과 뒤에서 합산해 해당 쌍의 두 항을 통째로 제외한다. 두 좌표가 같은 사전을 공유한다. A에서는 모든 다른 쌍이 대상이다. B는 0부터 센 짝수 쌍의 관측만 이 계산에 포함한다. 홀수 쌍의 입력을 정할 때는 앞 묶음 전체로 계산한 하나의 평균을 쓴다. 뒤의 응답과 입력은 앞 묶음의 사전으로 돌아가지 않는다. 이로써 앞 응답을 토대로 고른 뒤 입력 자체가 앞 응답을 드러내는 문제도 피한다.
+
+B의 최초 확인 위치는 기존 정책으로 고정한다. 응답을 받기 전에 결정한 앞 묶음과 뒤 묶음은 각각 한 쌍을 통째로 갖는다. 두 호출은 같은 기기의 위치별 외생 잡음을 공유하되 실제 선택한 서로 다른 좌표만 읽는다. 지연 확인과 마지막 유형 확인의 응답도 비교 경로에서 일치해야 한다. 이 때문에 B에서 마지막 유형 확인을 고를 때만 최초 응답의 부호를 가렸다. 이후 판독에서는 그 부호를 복원한다. 첫 답은 후속 수요가 정해지기 전에 고정한다. B의 입력 선택과 판독은 각각 평균을 계산하므로 중복 계산 비용도 포함된다.
+
+### 두 모멘트가 충분한 범위
+
+쌍을 제외한 분포에서 $m=E[r]$, $s=E[r^2]$다. 각 좌표의 선택 응답을 포함한 **정규화 전** 목적지 질량이 $X(r)=x+ru$, $Y(r)=y+rv$이면
+
+$$
+E[X(r)Y(r)^T]=(x+m u)(y+m v)^T+(s-m^2)uv^T.
+$$
+
+여기서 $m u$와 $m v$는 각각 스칼라 $m$과 벡터의 곱이다. 평균만 쓰면 마지막 항을 놓친다. $b=\sqrt{s}$일 때 $+b$와 $-b$에 $(1+m/b)/2$와 $(1-m/b)/2$를 두면 처음 두 모멘트를 정확히 맞춘다. $|m|\le b\le1$이므로 모두 유효한 질량이다. $b=0$이면 두 지점을 0으로 합친다. 두 외적을 먼저 더하고 **한 번만** 정규화한다. 각 지점에서 따로 정규화하면 자기 쌍의 관측 가능도가 사라진다. 두 좌표가 계수를 조건으로 분해되고 질량이 일차식일 때의 등식이다. 보호 규칙과 신뢰도의 보정 정확도까지 보장하지는 않는다.
+
+실행 시 양 끝에서 얻은 질량을 보간하고, 각 지점에서 직접 만든 질량과 비교한다. 두 좌표의 허용 답에서 행 상한과 현재 하한으로 필요 없는 행을 생략한다. 완전 전개의 사전순 최빈과 정규화된 확률에서 허용오차 $10^{-12}$로 일치하는지 검산했다. 과거 사건의 정정·철회·재적용에는 기존 응답을 재사용한다. 복원한 사건·적합값·방향 질량·보호 및 답을 단계별로 대조한다. 모두 같은 입력과 학습 상태를 복제할 수 있는 직접 계산에도 허용한다.
+
+### 다음 연산을 바꾸기 위한 수학 검산
+
+[Yang 등, Gated Delta Networks 식 10](https://arxiv.org/html/2412.06464v3)은 상태 감쇠와 키가 가리키는 내용의 선택적 수정을 결합한다. [Sun 등, TTT §2.4](https://arxiv.org/html/2407.04620v4)은 앞 묶음까지 학습한 상태에서 다음 묶음의 갱신을 병렬 계산한다. 두 논문은 다음 가설의 설계 근거다. 여기서 검증한 것은 합성 관측의 갱신식이며 두 논문의 모델을 실행하지 않았다.
+
+선택한 도구의 응답 $Y\in\{-1,+1\}$이 $E[Y\mid r,a]=p_a+q_ar$를 따른다고 하자. 평균 $m$, 분산 $V=s-m^2$, 예측 평균 $z=p_a+q_am$이면 관측 뒤 평균 변화와 그 제곱의 기댓값은
+
+$$
+\Delta m=\frac{Vq_a(Y-z)}{1-z^2},\qquad E[(\Delta m)^2]=\frac{V^2q_a^2}{1-z^2}.
+$$
+
+우도가 $(1+Y(p_a+q_ar))/2$이므로 관측 뒤 평균에서 $m$을 빼면 첫 식이 나온다. 둘째 식은 예측 분산 $1-z^2$을 대입한 값이며 기대 사후 분산의 감소량과 같다. $|z|<1$을 전제로 한다. $q_a=0$이면 바뀌지 않는다. 이 식은 불확실성을 줄일 입력과 당장 정답을 늘릴 입력이 다를 수 있음을 보여준다. 분산을 계속 정확히 갱신하려면 다섯 로그 질량을 보존해야 한다. 오염된 기록을 빼려면 원 관측과 선택을 남겨야 한다.
+
+다음 정수·유리수 검산은 다섯 점 조합 19,602건과 입력별 분산 감소 5,082건을 독립적으로 확인한다. 보호 조건이 있는 2×2 판독 110,592건도 같은 코드로 확인한다. 이 수들은 경험적 표본 수에 넣지 않았다.
+
+```sh
+python3 - <<'PY'
+meta = [{"seeds": [240901001, 241001001]}, {"seeds": [241101001, 241201001]}]
+def independent():
+ from fractions import Fraction as Q
+ from itertools import product
+ current=[s for entry in meta for s in entry["seeds"]]+[meta[0]["seeds"][0]+55000,meta[1]["seeds"][0]+65000,meta[1]["seeds"][0]+32000]
+ assert current==[240901001,241001001,241101001,241201001,240956001,241166001,241133001]
+ for seed in current:
+  roots=[seed+o+100*k+j for o in (0,30,40,45,70,75) for k in range(8) for j in range(4)]+[seed+50+j for j in range(4)]
+  assert len(set(roots))==len(roots)
+  assert len(set(z+d for z in roots for d in range(0,32000,1000)))==32*len(roots)
+ assert min(current)>240401004+31999
+ for n in (51,53,56,57):assert n not in set(range(17))|{20,21,22,32,33,34,35,36,38,39}
+ print("disjoint training and device roots verified")
+ count,diff,discard,rows=0,0,0,0
+ vectors=[pair for pair in product(range(3),repeat=2) if sum(pair)]
+ for x,y,z,w in product(vectors,repeat=4):
+  for t in (1,2,3):
+   s=4-t
+   norm=t*sum(x)*sum(y)+s*sum(z)*sum(w)
+   acc=[t*x[i]*y[j]+s*z[i]*w[j]for i,j in product(range(2),repeat=2)]
+   sep=[(t*x[i]+s*z[i])*(t*y[j]+s*w[j])for i,j in product(range(2),repeat=2)]
+   assert sum(acc)==norm
+   assert all(4*acc[2*i+j]-sep[2*i+j]==t*s*(x[i]-z[i])*(y[j]-w[j])for i,j in product(range(2),repeat=2))
+   for L,R in product(((0,),(1,),(0,1)),repeat=2):
+    valid=[2*i+j for i in L for j in R]
+    def top(a):
+     return max(valid,key=a.__getitem__)
+    peak=top(acc)
+    diff+=int(peak!=top(sep))
+    left=[t*x[i]*max(y[j]for j in R)for i in L]
+    right=[s*z[i]*max(w[j]for j in R)for i in L]
+    low=max(max(left),max(right))
+    assert low<=acc[peak]
+    winners=[i for i,a,b in zip(L,left,right,strict=True)if a+b>=low]
+    assert peak//2 in winners
+    assert peak==max((2*i+j for i in winners for j in R),key=acc.__getitem__)
+    count+=1
+    rows+=len(L)
+    discard+=len(L)-len(winners)
+ print("integer checks on locked supports",count,diff,discard,rows)
+ cases=0
+ for counts in product(range(3),repeat=5):
+  n=sum(counts)
+  if not n:continue
+  mean=sum(w*r for w,r in zip(counts,range(-2,3),strict=True))
+  sq=sum(w*r*r for w,r in zip(counts,range(-2,3),strict=True))
+  assert mean**2<=n*sq<=4*n*n
+  for a,b,c,d in product(range(3),repeat=4):
+   x,z=2*(a+b),2*(c+d)
+   y,t=a-b,c-d
+   raw=sum(w*(x+y*r)*(z+t*r)for w,r in zip(counts,range(-2,3),strict=True))
+   assert raw==n*x*z+mean*(y*z+x*t)+sq*y*t
+   assert n*raw==(n*x+mean*y)*(n*z+mean*t)+(n*sq-mean**2)*y*t
+   cases+=1
+ assert cases==19602
+ print("five-point moment checks",cases)
+ posterior_checks=0
+ grid=[Q(j,2) for j in range(-2,3)]
+ for raw in product(range(3),repeat=5):
+  if sum(raw)==0:continue
+  weights=[Q(w,sum(raw))for w in raw]
+  mu=sum(w*r for w,r in zip(weights,grid,strict=True))
+  v=sum(w*(r-mu)**2 for w,r in zip(weights,grid,strict=True))
+  for i,j in product(range(-2,3),repeat=2):
+   if abs(i)+abs(j)>=4:continue
+   p,q=Q(i,4),Q(j,4)
+   m=p+q*mu
+   expected=0
+   for y in (-1,1):
+    unnorm=[w*(1+y*(p+q*r))for w,r in zip(weights,grid,strict=True)]
+    prob=sum(unnorm)/2
+    after=sum(w*r for w,r in zip(unnorm,grid,strict=True))/sum(unnorm)
+    assert after-mu==v*q*(y-m)/(1-m*m)
+    expected+=prob*(after-mu)**2
+   assert expected==v*v*q*q/(1-m*m)<=v
+   posterior_checks+=1
+ assert posterior_checks==5082
+ print("exact posterior variance reductions",posterior_checks)
+independent()
+PY
+```
+
+### 재현과 다음 실험
+
+macOS 로컬 CPU에서 Python 3.13.13, NumPy 2.5.5를 사용했다. 등록과 구현을 별도 커밋으로 고정했다. 아래에서 두 행씩 A와 B의 최초와 독립 반복이다. 각각 고정한 구현의 git archive로 실행하고, 결과를 고정한 뒤 별도 임시 경로에서 바이트를 대조했다. 추가 CPU 기록은 시간과 RSS 자체가 반복 때 달라지므로 산술·답·시도·정정의 일치를 검사한다. 데이터는 전부 새 합성 도구에서 생성했다. 과거 GB10의 문항·이력·모형·활성값·관측·점수를 가져오지 않았다. 이 절의 명령은 이번 합성 시험만 재현하며 과거 원본의 보존과 외부 재현 한계를 바꾸지 않는다.
+
+**난수 분리.** 각 배선의 시작점은 최소 100,000 단위로 분리하고, 4시드마다 조건은 100 간격이다. B의 CPU 시작점은 +32000, 단위 검사는 CPU가 있는 본 소스의 경우 +65000, 그 밖에는 +55000이다. 모든 훈련·시험에서 기준 모형의 세 기점은 시드 +50에 +2000·10000·20000을 더한다. 조건의 표지·생성 기점과 구분한다.
+
+- 초기 환경·기준 기기·입력·시점 훈련·기기 응답·수요·실패·요금은 +1000·3000·4000·5000·6000·7000·8000·9000·11000이다. 이름은 +12000이며 개발 장치의 이름은 +15000·17000이다. 첫 배선의 생성·추정·채점은 +14000·16000·18000이다.
+- 과거 표지와 시험 표지는 +10000·19000, 훈련 전송 생성·추정은 +20000·22000이다. 시점 개발용 후속 표는 +21000·23000, 시점 개발용 첫 표는 +27000·29000이다. 본 검사 응답은 +24000, 후속 생성·추정·채점은 +26000·28000·30000이다.
+- +31000의 자식 0은 과거 학습 사건, 1은 공통 배선, 2·3은 과거와 현재 속성, 4는 집단, 5·6은 과거 응답과 설정, 7은 추가 열, 8·10은 현재 응답과 설정이다. 자식 20은 세 번째 집단과 추가 입력이다. 자식 21은 별도 감지기 오차, +50의 자식 22는 별도 감지기의 신뢰도 훈련이다. 자식 34는 전송 행을 방향별로 나눠 봉인한다. 모든 시험에서 자식 32·33은 집단과 입력 이동량을 정한다. 독립 과거에서는 +30으로 옮긴 기기에서 과거 배선·과거 발생 규칙과 응답을 만들고, 원래 기점의 자식 6에서 설정과 행을 뽑는다. 이때 과거 기기의 +10000·20000·22000과 +31000의 자식 1·2·4·5·7·20만 +30의 적용을 받는다. 같은 기기의 여러 정책과 철회에서는 같은 배선과 사건을 의도적으로 재구성한다.
+- 각 훈련에서 환경 번호를 k = 0,…,7, 시작 시드를 s라 하면 기기 이동 조건은 (2(s−1)+k+⌊k/4⌋) mod 4, 실제 전송 규칙은 (s+k−1) mod 4다. 각 훈련 안에서는 각 이동 조건이 두 번, 한 배선 안에서는 두 조건의 모든 조합이 두 번씩 나타난다. 한쪽 이동의 경우 k가 4 미만이면 집단, 나머지는 입력을 옮긴다. 이동과 크기·상황의 일부 조합은 연동된다.
+- 매 훈련에서 시험은 0과 독립 과거 +30, 두 시험의 문턱 개발은 +40과 +45 및 독립 과거 +70과 +75, 공통 기준 학습은 +50이다. 각각 기기 k에 대해 100k를 더하며 공통 기준 학습은 훈련당 한 번이다. 두 시험 모두 각 훈련 기점에서 기준 모형과 정책 계수를 개발과 시험에 공유한다. 문턱은 각자 개발 기기에서 다시 구한다. 관측 및 결정은 각 기기에서 다시 생성한다. 각 기기의 지연 확인에서 실패 추첨은 +9000이며 최초 확인 좌표와 겹치지 않는다.
+- 두 시험에서 모두 +31000의 자식 53으로 손상 강도를 여덟 기기에 배분하고 기기별 자식 51로 사건 순서를 고정한다. 자식 53의 순열은 같은 훈련 안에서 의도적으로 공유한다.
+- A와 B는 각각 두 독립 배선에서 4훈련×8기기×256쌍이다. B의 직렬 CPU 계측은 241133001~241133003에서 기기당 256쌍과 1,024쌍의 일곱 경로다. 크기를 바꿀 때 같은 기기와 훈련을 사용한다. 최초 대상과 지연 확인은 모두 같고 B에서 뒤 묶음의 최초 입력 종류만 바꿀 수 있다. 입력 길이는 기기별 과거 768·현재 384건과 두 질문씩인 쌍 수로 맞췄다. 토큰 단위 시험이 아니다. CPU 계측의 실행 순서는 크기와 훈련별로 회전하지만 순서 효과가 완전히 상쇄되지는 않는다.
+
+A에서 +31000 자식 56, B에서 같은 기점의 자식 57로 기기별 마지막 전환 분포의 변경 여부를 배정했다. 같은 훈련의 모든 기기는 이 순열을 공유한다. 기존 자식 51·53의 과거 전송 기록 손상과 독립이다. 개별 이력 16회는 각 좌표의 방향 신뢰도를 계산하는 별도 관측이다. 이력을 다시 요청하거나 부호가 뒤집힐 때마다 과거 사건 수를 새 증거로 곱하지 않는다.
+
+**비용 범위.** B의 같은 훈련 기점인 실행들끼리 공통 학습 결과를 공유하며 학습 포함 지표에는 각 경로에 학습 한 번을 전액 더했다. 처리 시간에는 학습 결과 입력과 복원, 요청 생성·관측·확인·판독·정정·철회·재적용·복원 검사와 채점이 포함된다. 프로세스 시작, 모듈 로드와 결과 직렬화·출력은 제외했다. 전체 피크는 프로세스 최고 RSS, 추가 피크는 시작 시점까지의 최고 RSS 대비 증가량이다. 순차 실행이므로 두 단계의 각 피크 중 큰 값으로 집계했다. 시간·피크 측정은 모두 직렬로 진행했다. 최종 대조에서는 비용을 재지 않는 배선의 재현만 병렬로 실행한다. 각 구현과 독립 반복에서 얻은 새 로컬 합성 결과는 다음 명령으로 대조할 수 있다.
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| mistpinejay | [4f40013db](https://github.com/JDeun/relational-tool-memory/commit/4f40013db20f03f322d36ba3dbc327113c02f662) | [bccd36afc](https://github.com/JDeun/relational-tool-memory/commit/bccd36afcd11755d3d9e19b407959d420c757c0a) | [71ab9caf3](https://github.com/JDeun/relational-tool-memory/commit/71ab9caf3ea2248f91c6cdcf069b35e519f21faf) | [코드](../research/evaluations/rtm_repair_memodaydory_mistpinejay.py) · [검사](../tests/test_repair_memodaydory_mistpinejay.py) · [결과](../research/results/rtm-dory2-mistpinejay-4f40013db/mistpinejay.json) |
+| rosegrovetern | [4f40013db](https://github.com/JDeun/relational-tool-memory/commit/4f40013db20f03f322d36ba3dbc327113c02f662) | [bccd36afc](https://github.com/JDeun/relational-tool-memory/commit/bccd36afcd11755d3d9e19b407959d420c757c0a) | [a2666e713](https://github.com/JDeun/relational-tool-memory/commit/a2666e7130ecfc794bc6399ad60b5011c66c975f) | [코드](../research/evaluations/rtm_repair_memodaydory_rosegrovetern.py) · [검사](../tests/test_repair_memodaydory_rosegrovetern.py) · [결과](../research/results/rtm-dory2-rosegrovetern-4f40013db/rosegrovetern.json) |
+| cedarstonechat | [a015b1487](https://github.com/JDeun/relational-tool-memory/commit/a015b14870305b206222fab33113e3b24c60aed3) | [336c153ec](https://github.com/JDeun/relational-tool-memory/commit/336c153ec487eed714f9a64ffc01f6426e2994ab) | [168d1aed1](https://github.com/JDeun/relational-tool-memory/commit/168d1aed10f832588a04316a3940833d3f792a64) | [코드](../research/evaluations/rtm_repair_memodaydory_cedarstonechat.py) · [검사](../tests/test_repair_memodaydory_cedarstonechat.py) · [결과](../research/results/rtm-dory2-cedarstonechat-a015b1487/cedarstonechat.json) |
+| lilacfieldauk | [a015b1487](https://github.com/JDeun/relational-tool-memory/commit/a015b14870305b206222fab33113e3b24c60aed3) | [336c153ec](https://github.com/JDeun/relational-tool-memory/commit/336c153ec487eed714f9a64ffc01f6426e2994ab) | [cc2a79fd7](https://github.com/JDeun/relational-tool-memory/commit/cc2a79fd7c12d491bd1f96035e296bef9bfc3318) | [코드](../research/evaluations/rtm_repair_memodaydory_lilacfieldauk.py) · [검사](../tests/test_repair_memodaydory_lilacfieldauk.py) · [결과](../research/results/rtm-dory2-lilacfieldauk-a015b1487/lilacfieldauk.json) |
+
+[CPU B 42회](../research/results/rtm-dory2-cedarstonechat-cpu-a015b1487/measurements.json) · [9550bc745](https://github.com/JDeun/relational-tool-memory/commit/9550bc74508d5676c5f52d8170062de98b3e819e) · SHA256 `c3fcab0ed255a240190ef5267eb95b5d723475a11bb26d9bfd14ab77249f762f`
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_mistpinejay.py > "$tmp/mistpinejay.json"
+cmp "$tmp/mistpinejay.json" research/results/rtm-dory2-mistpinejay-4f40013db/mistpinejay.json
+python3 research/evaluations/rtm_repair_memodaydory_rosegrovetern.py > "$tmp/rosegrovetern.json"
+cmp "$tmp/rosegrovetern.json" research/results/rtm-dory2-rosegrovetern-4f40013db/rosegrovetern.json
+python3 research/evaluations/rtm_repair_memodaydory_cedarstonechat.py > "$tmp/cedarstonechat.json"
+cmp "$tmp/cedarstonechat.json" research/results/rtm-dory2-cedarstonechat-a015b1487/cedarstonechat.json
+python3 research/evaluations/rtm_repair_memodaydory_lilacfieldauk.py > "$tmp/lilacfieldauk.json"
+cmp "$tmp/lilacfieldauk.json" research/results/rtm-dory2-lilacfieldauk-a015b1487/lilacfieldauk.json
+python3 research/evaluations/rtm_repair_memodaydory_cedarstonechat.py verify research/results/rtm-dory2-cedarstonechat-cpu-a015b1487/measurements.json
+```
+
+비용을 새로 측정하려면 같은 셸에서 다음을 실행한다.
+
+```sh
+python3 research/evaluations/rtm_repair_memodaydory_cedarstonechat.py measure > "$tmp/cpu.json"
+python3 research/evaluations/rtm_repair_memodaydory_cedarstonechat.py verify "$tmp/cpu.json"
+```
+
+저장된 결과에서 직접 계산과의 동점, 최초 입력을 바꾼 수, 기존 입력·양 끝 가설과의 차이 및 결합 판독의 생략 수를 아래 명령으로 검산한다. 마지막에는 입력 크기별 학습 포함 총시간과 두 피크의 중앙값을 출력한다.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import json
+from statistics import median
+for paths in [["research/results/rtm-dory2-mistpinejay-4f40013db/mistpinejay.json","research/results/rtm-dory2-rosegrovetern-4f40013db/rosegrovetern.json"],["research/results/rtm-dory2-cedarstonechat-a015b1487/cedarstonechat.json","research/results/rtm-dory2-lilacfieldauk-a015b1487/lilacfieldauk.json"]]:
+    for path in paths:
+        packs=json.loads(Path(path).read_text())
+        rows=[item for block in packs for item in block[0]]
+        def final(arm,omit=-1):
+            return [sum(r["paths"][arm][3][j] for k,r in enumerate(rows) if k%8!=omit) for j in range(3)]
+        for arm in ("direct","expanded","external"):
+            assert all(r["paths"]["memory"]==r["paths"][arm] for r in rows)
+            assert all(final("memory",k)==final(arm,k) for k in range(-1,8))
+        assert len(rows)==32
+        print(Path(path).stem,final("memory"),final("old"))
+        def add(groups):
+            return [sum(v)for v in zip(*groups,strict=True)]
+        counts=add(r["switching"][0] for r in rows)
+        print("probes",counts[0],"new input",counts[2],"new reply",counts[3],"changed answers vs fixed input",counts[5])
+        for arm in ("old","binary","output",*(["hold","backward"] if "hold" in rows[0]["paths"] else [])):
+            print(arm,add(r["changes"][arm]for r in rows))
+        if "work" in rows[0]:
+            print("joined, kept rows, total rows, changes, changed pairs",add(r["work"]for r in rows))
+            print("joint vs separate",add(r["changes"]["factor"]for r in rows))
+        assert all(r["paths"]["memory"][3]==r["paths"]["old"][3] for r in rows[::2])
+cpu=json.loads(Path("research/results/rtm-dory2-cedarstonechat-cpu-a015b1487/measurements.json").read_text())
+def costs(r):
+    t=r["training"]
+    return (round((r["total"]+t["fit"])/1e6,3),
+            max(r["peak"],t["peak"])/2**20,
+            max(r["peak"]-r["before"],t["peak"]-t["before"])/2**20)
+for n in (256,1024):
+    for name in ("memory","direct","old","hold"):
+        runs=[costs(r) for r in cpu if r["n"]==n and r["arm"]==name]
+        assert len(runs)==3
+        print(n,name,[median(v) for v in zip(*runs,strict=True)])
+PY
+```
+
+### 다음 실험
+
+1. B에서 뒤 묶음은 입력을 고를 때 바뀐 관계를 썼고 첫 답을 낼 때에는 기존 관계를 썼다. 앞 묶음의 관측으로 얻은 평균과 다섯 로그 질량을 내부 상태에 보존하고, 뒤 묶음의 방향 채널을 첫 판독 **전**에 수정한다. 입력 고정·입력만 갱신·판독만 갱신·둘 다 갱신의 네 경우로 나눈다. 뒤 응답을 입력 선택에 쓰지 않는다. 앞 답을 소급 수정하지 않고 수요 전 첫 답의 정확도와 후속 수요가 없는 경우의 손익도 별도로 잰다.
+2. 공통 계수의 평균 변화로 다음 층의 저차원 행렬을 갱신한다. 예를 들어 $W'=W+\Delta m\,uv^T$에서 $u,v$는 별도 개발 기기에서 실제 선택 응답으로만 학습한 방향이다. 관측별 조건을 반영한 투영과 기기 전체에 같은 계수를 적용하는 경우를 나눈다. 단순히 같은 결과를 내는 행렬 변환은 정확도 개선의 후보에서 제외한다. 반례로 한 관계를 철회할 때 다른 관계까지 잃는지, 재적용 시 원상 복구되는지도 확인한다.
+3. 앞 묶음의 확인 수를 그대로 두고, 즉시 적중의 기대값과 뒤 묶음의 계수 불확실성 감소를 함께 고려한 입력을 비교한다. 계수는 개발에서만 정한다. 실제 선택 응답만 관측하며 가능한 두 부호에 대한 기대값은 학습된 분포에서 적분한다. 기기별 환경 배정·숨은 원인·채점 표·정답·미선택 응답을 사용하지 않는다.
+4. 같은 계수와 갱신·조기 종료·정확 축약을 가진 직접 계산을 유지한다. 같은 함수를 같은 순서로 부르는 대조는 구현 일치 검사이며 이를 이긴 것으로 셀 수 없다. 같은 정보와 자원 한도에서 새 내부 상태가 다음 층에 미치는 효과가 직접 경로 및 출력만 보정한 경우와 실제로 다른지 먼저 확인한다. 동일한 계산으로 환원되고 답도 같은 구조는 조기에 탈락시킨다. 두 단일·동시 정답 모두 전체·한 조건 제외·독립 반복 기준을 통과한 경우에만 4B 자원 계측으로 넘어간다.
