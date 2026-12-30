@@ -102181,3 +102181,113 @@ FERNRIDGEAUK 252501001~4, AUTUMNLAKEJAY 252601001~4. B에서는 두 번째 층�
 주 가설은 쓰기 강도를 바꾸면 같은 수의 계수로 최종 출력만 바꾸는 경우, 첫 층의 읽기만 바꾼 경우 및 기저 모형보다 두 범위 모두에서 동시 적중이 높고, 보정을 전혀 얹지 않은 전체 지연 직접 계산보다도 두 단일·동시 정답이 모두 높다는 것이다. 실제 입력이 하나도 달라지지 않았는지 확인한다. 같은 쓰기의 외부 계산으로 검산하며 가중치를 바꾸는 방향을 반전한 대조도 둔다. 이력 해석을 정정·철회·재적용하고 동일 계수에서 두 층의 행렬과 답을 검사한다.
 
 B와 같은 단계·용도에 새 기점을 사용한다. 별도 개발 블록 0·1에서 기저 모형을 16번 전량 갱신하고, 2·3의 384상황에서 세 경로별 추가 계수만 16번씩 전량 갱신한다. 블록 4에서 검산한다. 기저 초기화는 단계 10 용도 0, 단위 검사는 252566001이다. 지연의 값을 공개하거나 검산 정답을 훈련에 사용하지 않는다.
+
+### 지연 상태와 내부 개입의 검산
+
+[전체 결과와 각 대조별 고침 및 잃음](dory-delayed-state.md)을 별도로 정리했다. 실제 시간 연산은 앞선 [두 확인의 배치와 시간 연산의 순서](#두-확인의-배치와-시간-연산의-순서)를 사용한다. 일부러 지연을 넣은 합성 서비스다. 선택한 두 번째 확인이 시간대 전환에서 오프셋을 어느 방향으로 넘는지에 따라 보정 모드의 반전 확률이 달라진다. 과거가 없는 초기 시점의 반전 확률은 0.42다. 방향 선택을 통제한 경우 두 직전 방향과 한 칸 및 두 칸 시차의 누적 부호 상관 제곱합을 작게 하는 방향을 택했다. 비교하는 모형들은 실제로 고른 같은 확인과 응답을 받았다. 방향 선택 효과를 모델의 이득으로 계산하지 않는다.
+
+#### 지연과 모드를 함께 보존한 경우
+
+지연 0·1·2와 초기 방향 배정 2개, 배정 변경 가능 시점 13개 및 유지, 현재 모드 2개를 모두 쓰면 168개 질량이다. 변경이 일어난 경로는 이후의 전이가 현재 방향 배정과 모드에만 의존한다. 그러므로 아직 바뀌지 않은 상태 U와 한 번 바뀐 상태 V에 각각 지연, 현재 배정, 모드만 유지하면 24개 질량으로 충분하다. 방향 부호는 실제로 확인한 것만 기록한다.
+
+관측 우도로 U와 V를 동시에 갱신하고 한 번 정규화한다. n번째 관측을 마쳤을 때 아직 바뀌지 않은 경로에서 배정을 변경할 조건부 확률은 n이 6~18이면 1/(26−(n−6)), 그 외에는 0이다. 유지의 가중치가 13이고 각 전환 시점의 가중치가 1이라서다. U에서 이 비율을 덜어 방향 배정을 뒤집은 V에 더한다. 이어서 지정된 시차의 방향과 현재 배정을 비교해 0.04 또는 0.80을 적용한다. 각 상태에 대해 다음 모드 분포를 만든다. 모든 시점에서 전체 행렬 전개와 비교했다. 168에서 24로 줄인 것은 가설 질량 수다. 원자료와 복원 기록, 모형 가중치, 전체 실행 메모리는 별도다. 직접 계산에도 같은 축약을 허용한다.
+
+과거 순서 교란은 네 번째 상황부터 이미 관측을 끝낸 직전 세 건의 방향을 역순으로 한 묶음 늦춰 공급한다. 따라서 지연 효과와 순서 손상이 모두 포함된 대조다. 전체 부호 반전은 대칭인 초기 배정의 이름을 바꿀 뿐이므로 같은 답이 나오는지 확증했다. A의 지연 분포는 사전에 허용한 세 후보에서 추정한다. 새로운 지연 길이를 자동 발견했다는 뜻은 아니다.
+
+#### 관계가 들어가는 위치를 바꾼 실험
+
+B는 실제 보정 모드와 지연값을 주지 않고 12개의 지연·배정·모드 결합 질량을 8차원 관계 표현으로 사상한다. 입력에는 현재 두 응답과 변경 가설의 분포가 포함된다. 두 개의 8×8 상태 행렬 S에서 아래 연산을 수행한다. k와 q는 입력에서 다시 계산한 키와 질의다. f와 β는 감쇠율과 기록 강도다.
+
+```text
+S₀ = f S
+S′ = S₀ + β k (vᵀ − kᵀ S₀)
+h′ = tanh(h + qᵀ S′)
+```
+
+관계 표현을 첫 층 전, 두 층 사이, 최종 투영 직전에 각각 더한 모형을 동일 초기값에서 따로 훈련했다. 모든 경우에 지연 전체를 반영한 직접 계산의 결합 확률에 신경망이 계산한 점수의 지수값을 곱하고 다시 정규화했다. 따라서 이 검사는 공통 추론 이후에 내부 개입이 남기는 추가 효과를 측정한다. 현재 응답만 쓰는 대조는 공통 추론을 생략한다. 외부 검산은 첫 식을 (I − βkkᵀ)S₀ + βkvᵀ로 바꿔 직접 계산했다. 동일한 상태 갱신을 다시 표현한 대조는 설계상 같은 예측을 내야 한다.
+
+C에서는 처음 두 개발 블록으로 학습한 기저 모형의 모든 파라미터를 고정했다. 나머지 두 블록에서 학습하는 계수는 방식별 96개다. 새 행렬의 각 열에 대한 기록 강도는 그 열의 관계 점수를 원래 기록 강도의 로짓에 더하고 시그모이드를 취한 값이다. 첫 층에서 읽은 벡터를 바꾸는 경로와 최종 은닉 벡터만 바꾸는 경로는 같은 차원의 점수에 시그모이드를 취한 값의 두 배를 곱했다. 추가 계수가 모두 0이면 세 경로가 기저 모형의 상태와 답을 보존하는지 확인했다.
+
+A는 7·13·19번째 예측에서 앞선 방향 한 건의 해석을 뒤집고 원상복구, 철회, 재적용했다. B와 C에서는 4·10·16번째 방향 해석을 바꾼 이력과 원래 이력을 번갈아 다시 계산했다. 두 층의 기억 행렬, 키·질의와 답의 분포가 복원되는지 전체 스트림에서 검사하고 7·13·19번째의 최종 판독 변화를 셌다. 실제 확인은 추가로 호출하지 않았다. 신경망 검산은 소형 델타 기억 모형에 한정한다. Dory2.0 4B나 기존 RTM 어댑터의 결과로 해석할 수 없다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| rainwillowtern | [1600515ac](https://github.com/JDeun/relational-tool-memory/commit/1600515ac03f2147118695d662fd821a088efac2) | [e6cd07355](https://github.com/JDeun/relational-tool-memory/commit/e6cd0735597953654a91b36f957f105b045b334b) | [ea12c1e98](https://github.com/JDeun/relational-tool-memory/commit/ea12c1e98295c10c7800ff0bbbb8f7f9a6237825) | [코드](../research/evaluations/rtm_repair_memodaydory_rainwillowtern.py) · [검사](../tests/test_repair_memodaydory_rainwillowtern.py) · [결과](../research/results/rtm-dory2-rainwillowtern-1600515ac/rainwillowtern.json) |
+| coastheathfinch | [1600515ac](https://github.com/JDeun/relational-tool-memory/commit/1600515ac03f2147118695d662fd821a088efac2) | [e6cd07355](https://github.com/JDeun/relational-tool-memory/commit/e6cd0735597953654a91b36f957f105b045b334b) | [1f7946efd](https://github.com/JDeun/relational-tool-memory/commit/1f7946efd5a39c3d88b01d3ee8b21db8c21eea62) | [코드](../research/evaluations/rtm_repair_memodaydory_coastheathfinch.py) · [검사](../tests/test_repair_memodaydory_coastheathfinch.py) · [결과](../research/results/rtm-dory2-coastheathfinch-1600515ac/coastheathfinch.json) |
+| stoneislechat | [cbf5933c9](https://github.com/JDeun/relational-tool-memory/commit/cbf5933c9382c8f9b35b697f798841c3563a44d1) | [3dd54e33d](https://github.com/JDeun/relational-tool-memory/commit/3dd54e33d99479dde6896cbb4b9bf46b9579f010) | [8fd4fbf06](https://github.com/JDeun/relational-tool-memory/commit/8fd4fbf067a4c5ac424c73fb58fa37886c0c3ace) | [코드](../research/evaluations/rtm_repair_memodaydory_stoneislechat.py) · [검사](../tests/test_repair_memodaydory_stoneislechat.py) · [결과](../research/results/rtm-dory2-stoneislechat-cbf5933c9/stoneislechat.json) |
+| hazewoodrobin | [cbf5933c9](https://github.com/JDeun/relational-tool-memory/commit/cbf5933c9382c8f9b35b697f798841c3563a44d1) | [3dd54e33d](https://github.com/JDeun/relational-tool-memory/commit/3dd54e33d99479dde6896cbb4b9bf46b9579f010) | [6a85acb3e](https://github.com/JDeun/relational-tool-memory/commit/6a85acb3e5d8d14d551e989b744c24bc23fbde8e) | [코드](../research/evaluations/rtm_repair_memodaydory_hazewoodrobin.py) · [검사](../tests/test_repair_memodaydory_hazewoodrobin.py) · [결과](../research/results/rtm-dory2-hazewoodrobin-cbf5933c9/hazewoodrobin.json) |
+| fernridgeauk | [cda9803f0](https://github.com/JDeun/relational-tool-memory/commit/cda9803f00b65c48e415884b7384789ddd3be0ad) | [857c814db](https://github.com/JDeun/relational-tool-memory/commit/857c814db5ba098e546d4e4ba66b964cbec20af3) | [ab068d906](https://github.com/JDeun/relational-tool-memory/commit/ab068d906548edda30ccbad0f19ac2d7c374ab95) | [코드](../research/evaluations/rtm_repair_memodaydory_fernridgeauk.py) · [검사](../tests/test_repair_memodaydory_fernridgeauk.py) · [결과](../research/results/rtm-dory2-fernridgeauk-cda9803f0/fernridgeauk.json) |
+| autumnlakejay | [cda9803f0](https://github.com/JDeun/relational-tool-memory/commit/cda9803f00b65c48e415884b7384789ddd3be0ad) | [857c814db](https://github.com/JDeun/relational-tool-memory/commit/857c814db5ba098e546d4e4ba66b964cbec20af3) | [88a35e607](https://github.com/JDeun/relational-tool-memory/commit/88a35e607bea616275ccb36360470fd5630340d7) | [코드](../research/evaluations/rtm_repair_memodaydory_autumnlakejay.py) · [검사](../tests/test_repair_memodaydory_autumnlakejay.py) · [결과](../research/results/rtm-dory2-autumnlakejay-cda9803f0/autumnlakejay.json) |
+
+세 쌍 모두 새 git archive에서 실행했다. 최초와 독립 반복 각각의 결과를 봉인하고 동일 구현에서 바이트 단위로 다시 대조했다. 실행은 저장소 루트에서 기존 연구 환경의 Python, NumPy와 PyTorch를 쓴다. 374~376의 정상 소스에서 시간 연산과 배선 함수를 사용했다. 이전 상황과 학습 결과는 쓰지 않았다. 새 기점마다 SeedSequence의 두 자식 번호를 단계와 용도로 지정한다. 등록한 기점과 0~99단계 및 0~7용도를 조합해 중복을 검사했다. 기점 안의 배선은 훈련과 검산에서 의도적으로 공유했다. 지연과 초기 배정은 71·73·75·77·79단계, 방향 배정용 난수는 72·74·76·78·80단계다. 각 조건의 방향을 고정하고 확인을 실행한 뒤 그 이력을 모든 대조에 공유했다. B·C의 훈련은 블록 0~3, 검산은 A·B·C 모두 블록 4를 사용했다. 시각 변환은 시스템 시간대 자료에 의존한다. JSON의 version에 기록한 Python과 NumPy 버전, B·C의 torch 필드, 시간대 파일 해시가 다른 환경에서는 바이트 재현을 보장하지 않는다. 과거 GB10 원본은 이 절차의 대상에서 제외했다. 각 실험에서 이름이 다른 두 범위는 별도 난수·배선의 반복이며, 바이트 비교는 같은 범위의 재현이다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_rainwillowtern.py > "$tmp/rainwillowtern.json"
+cmp "$tmp/rainwillowtern.json" research/results/rtm-dory2-rainwillowtern-1600515ac/rainwillowtern.json
+python3 research/evaluations/rtm_repair_memodaydory_coastheathfinch.py > "$tmp/coastheathfinch.json"
+cmp "$tmp/coastheathfinch.json" research/results/rtm-dory2-coastheathfinch-1600515ac/coastheathfinch.json
+python3 research/evaluations/rtm_repair_memodaydory_stoneislechat.py > "$tmp/stoneislechat.json"
+cmp "$tmp/stoneislechat.json" research/results/rtm-dory2-stoneislechat-cbf5933c9/stoneislechat.json
+python3 research/evaluations/rtm_repair_memodaydory_hazewoodrobin.py > "$tmp/hazewoodrobin.json"
+cmp "$tmp/hazewoodrobin.json" research/results/rtm-dory2-hazewoodrobin-cbf5933c9/hazewoodrobin.json
+python3 research/evaluations/rtm_repair_memodaydory_fernridgeauk.py > "$tmp/fernridgeauk.json"
+cmp "$tmp/fernridgeauk.json" research/results/rtm-dory2-fernridgeauk-cda9803f0/fernridgeauk.json
+python3 research/evaluations/rtm_repair_memodaydory_autumnlakejay.py > "$tmp/autumnlakejay.json"
+cmp "$tmp/autumnlakejay.json" research/results/rtm-dory2-autumnlakejay-cda9803f0/autumnlakejay.json
+python3 -S - <<'PY'
+import json
+from pathlib import Path
+meta=[
+  {
+    "names": [
+      "rainwillowtern",
+      "coastheathfinch"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-rainwillowtern-1600515ac/rainwillowtern.json",
+      "research/results/rtm-dory2-coastheathfinch-1600515ac/coastheathfinch.json"
+    ]
+  },
+  {
+    "names": [
+      "stoneislechat",
+      "hazewoodrobin"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-stoneislechat-cbf5933c9/stoneislechat.json",
+      "research/results/rtm-dory2-hazewoodrobin-cbf5933c9/hazewoodrobin.json"
+    ]
+  },
+  {
+    "names": [
+      "fernridgeauk",
+      "autumnlakejay"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-fernridgeauk-cda9803f0/fernridgeauk.json",
+      "research/results/rtm-dory2-autumnlakejay-cda9803f0/autumnlakejay.json"
+    ]
+  }
+]
+for i,r in enumerate(meta):
+ for j,p in enumerate(r["paths"]):
+  data=json.loads(Path(p).read_text())
+  rows=[z for b in data["batches"] for z in b]
+  assert len(rows)==32 and sum(z["n"]for z in rows)==768
+  for z in rows:
+   assert z["scores"]["memory"]==z["scores"]["direct"]
+  print(r["names"][j],[sum(z["scores"]["memory"][k]for z in rows)for k in range(3)])
+
+PY
+```
+
+다음 단계에서는 직접 계산을 모두 마친 뒤 보정을 추가하는 구조에서 벗어나, 실제로 일부 계산을 대체할 수 있는지 조사한다. 먼저 B와 C에서 내부 상태가 달라졌는데도 답이 바뀌지 않은 이유를 새 훈련 이력으로 확인한다. 순위 1·2의 확률 차이와 개입으로 생긴 변화를 분리하고, 훈련 자료에서만 학습한 불확실성 기준으로 기록을 읽을 시점을 고른다. 판독할 때 전체 지연 필터를 먼저 호출한 경로가 있다면 그 비용까지 포함한다.
+
+구조 후보는 지연별 전체 분포 대신 소형 행렬의 기록과 실제 응답으로 다음 층의 계산을 직접 선택한다. 직접 경로에도 같은 특징과 계수, 지연별 정확한 축약, 불확실할 때만 재계산하는 전략을 허용한다. 한 경로에만 과거를 주거나 답을 불리하게 압축하지 않는다. 같은 계수의 수식 재전개는 수학 검산으로 분리한다. 최종 시간과 메모리를 줄일 여지가 있는 연산인지, 새 배선의 두 단일 및 동시 정답과 한 조건 제외에서 먼저 우위를 얻는지 검증한다. 통과 전에는 4B 자원 측정으로 진행하지 않는다.
