@@ -1,0 +1,330 @@
+"""Rerank records after real confirmations and reuse evidence on reversal."""
+
+import json
+from time import perf_counter_ns as now
+
+import numpy as np
+from rtm_repair_memodaydory_coralsnowrail import Archive
+from rtm_repair_memodaydory_silverheathauk import (
+    Ledger,
+    agent,
+    core,
+    influence,
+    order,
+    revised,
+    src,
+    trust,
+    winner,
+)
+
+SEEDS = range(224101001, 224101005)
+CONTROLS = ("rankfree", "uniformfree", "livefree", "auditfree", "oppositefree")
+ALT = (
+    "dirty",
+    "uniformaligned",
+    "liveonly",
+    "auditall",
+    "blind",
+    "checked",
+    "undo",
+    "again",
+    "rankonly",
+    "opposite",
+)
+
+
+def sequence_review(book, R, M, events, seq, mode, full=False, check=False):
+    _x, _r, y = events
+    log = Ledger(R, M, events)
+    back = []
+    ranked = None
+    timings = [0] * 3
+    stats = []
+
+    def ranking():
+        available = seq[
+            ~np.isin(
+                seq,
+                np.concatenate([step[0] for step in back])
+                if back
+                else np.empty(0, int),
+            )
+        ]
+        if not back:
+            available = seq[32:]
+        ix, g, h, drop = influence(log, available, full)
+        if check:
+            for a, b in zip(
+                (ix, g, h, drop), influence(log, available, True), strict=True
+            ):
+                np.testing.assert_array_equal(a, b)
+        if back and (len(back) == 1 or mode == "influence"):
+            stats.extend(
+                [
+                    int(g.sum()),
+                    int((h > 0).sum()),
+                    int(g[ix[:16]].sum()),
+                    int((h[ix[:16]] > 0).sum()),
+                ]
+            )
+        return available[ix[:32]]
+
+    for j in range(3):
+        t0 = now()
+        if j == 0:
+            if mode == "rank":
+                ranked = ranking()
+            idx = seq[:32]
+        elif j == 1:
+            if mode != "rank":
+                ranked = ranking()
+            idx = ranked[:16]
+        elif mode == "influence":
+            idx = ranking()[:16]
+        else:
+            idx = ranked[16:]
+        t1 = now()
+        target = book.open_view(f"step{j}", idx)
+        t2 = now()
+        diff = idx[y[idx] != target]
+        log.flip(diff)
+        back.append((idx, target, diff))
+        if check:
+            np.testing.assert_array_equal(log.C, log.sum(slice(None)))
+            assert np.array_equal(log.y[idx], target)
+        timings[0] += t1 - t0
+        timings[1] += t2 - t1
+        timings[2] += now() - t2
+    idx, target, _ = [np.concatenate(seq0) for seq0 in zip(*back, strict=True)]
+    if check:
+        before = log.C.copy()
+        for _, _, changed in reversed(back):
+            log.flip(changed)
+            np.testing.assert_array_equal(log.C, log.sum(slice(None)))
+        np.testing.assert_array_equal(log.y, y)
+        for _, _, changed in back:
+            log.flip(changed)
+        np.testing.assert_array_equal(log.C, before)
+    assert len(book.seen) == 64 and len(set(idx)) == 64
+    return idx, target, stats, [len(v[2]) for v in back], timings, log
+
+
+def update(state, book):
+    R = state["R"]
+    M = state["M"]
+    x, r, y = events = state["events"]
+    sequence = order(book.seed, book.suspect)
+    log = Ledger(R, M, events)
+    audit = [book.size, book.level, book.biased]
+    cached = {}
+    choices = {}
+    phases = []
+    for mode in ("influence", "rank", "opposite"):
+        book.reads = {}
+        ix, clean, info, counts, _, _ = sequence_review(
+            book, R, M, events, sequence, mode, check=True
+        )
+        cached[mode] = clean
+        choices[mode] = ix
+        phases.extend(counts)
+        if mode == "influence":
+            audit.extend([info[i] + info[i + 4] for i in range(4)])
+            phases.extend(info)
+    assert np.array_equal(choices["opposite"][:48], choices["influence"][:48])
+    np.testing.assert_array_equal(cached["rank"][:32], cached["influence"][:32])
+    cached["live"] = cached["influence"]
+    choices = {
+        "influence": choices["influence"],
+        "uniform": sequence[:64],
+        "live": choices["influence"],
+        "all": sequence,
+        "rank": choices["rank"],
+        "opposite": choices["opposite"],
+    }
+    book.reads = {}
+    state["phases"] = phases
+    base = src.snapshot(log, state)
+    states = {"dirty": base}
+    stats = []
+    for key, idx in choices.items():
+        target = cached[key] if key in cached else book.open_view(key, idx)
+        diff = idx[y[idx] != target]
+        assert np.array_equal(y[diff], -target[y[idx] != target])
+        log.flip(diff)
+        corrected = src.snapshot(log, state)
+        states[key] = corrected
+        ext = y.copy()
+        ext[idx] = target
+        full = Ledger(R, M, (x, r, ext))
+        np.testing.assert_array_equal(log.C, full.C)
+        np.testing.assert_array_equal(log.y, ext)
+        if key in ("opposite", "rank"):
+            left = np.setdiff1d(sequence, idx)
+            n, k, num, den = trust(x, y, idx, left, target)
+            C = revised(log, left, num, den)
+            np.testing.assert_array_equal(C, revised(full, left, num, den, True))
+            corrected["old"] = winner(C)
+            if key == "opposite":
+                state["opstats"] = [
+                    n,
+                    k,
+                    int(num.sum()),
+                    den * len(left),
+                    int(np.count_nonzero(y[left])),
+                    len(np.intersect1d(idx, choices["influence"])),
+                ]
+        if key == "influence":
+            left = np.setdiff1d(sequence, idx)
+            n, k, num, den = trust(x, y, idx, left, target)
+            assert len(left) == 192
+            initial_weights = num.copy()
+            C = revised(log, left, num, den)
+            direct = revised(full, left, num, den, True)
+            np.testing.assert_array_equal(C, direct)
+            corrected["old"] = winner(C)
+            states["checked"] = src.snapshot(full, state)
+            states["checked"]["old"] = winner(direct)
+            audit.extend(
+                [n, k, int(num.sum()), den * len(left), int(np.count_nonzero(y[left]))]
+            )
+            log.flip(diff)
+            states["undo"] = src.snapshot(log, state)
+            log.flip(idx)
+            states["blind"] = src.snapshot(log, state)
+            log.flip(idx)
+            log.flip(diff)
+            states["again"] = src.snapshot(log, state)
+            again = revised(log, left, num, den)
+            states["again"]["old"] = winner(again)
+            np.testing.assert_array_equal(again, C)
+            np.testing.assert_array_equal(log.C, full.C)
+            np.testing.assert_array_equal(log.y, ext)
+        log.flip(diff)
+        np.testing.assert_array_equal(log.y, y)
+        np.testing.assert_array_equal(log.C, Ledger(R, M, events).C)
+        a, b = base["old"], corrected["old"]
+        stats.append(
+            [
+                len(idx),
+                int(target.nbytes),
+                int(np.count_nonzero(y[idx])),
+                len(diff),
+                int(a[0] != b[0]),
+                int(set(a[1]) != set(b[1])),
+            ]
+        )
+    audit.extend(
+        [
+            book.kind,
+            int(np.sum(initial_weights < 0)),
+            int(np.intersect1d(choices["influence"], choices["rank"]).size),
+        ]
+    )
+    state.update(states["influence"])
+    state.update(refs=states, reviews=stats, audit=audit)
+
+
+def trial(seed, k, trained, rate, n=256):
+    source = Archive(seed, k)
+
+    def augment(state):
+        update(state, source)
+
+    def interpret(key, state, R, F, M, obs, dense=False):
+        name = {
+            "rankfree": "rank",
+            "uniformfree": "uniform",
+            "livefree": "live",
+            "auditfree": "all",
+            "oppositefree": "opposite",
+        }.get(key, "influence")
+        return agent.transfer(
+            R, F, M, obs, state["refs"][name]["old"], dense, stay=key == "static"
+        )
+
+    def extend(state, alt, info):
+        table = {}
+        for key, sub in state["refs"].items():
+            table[key] = agent.transfer(
+                state["R1"],
+                state["F1"],
+                state["M1"],
+                state["obs"],
+                sub["old"],
+                key == "checked",
+            )
+            alias = {
+                "uniform": "uniformaligned",
+                "live": "liveonly",
+                "all": "auditall",
+                "rank": "rankonly",
+            }.get(key, key)
+            if key != "influence":
+                alt[alias] = table[key][0]
+        for key, ref in [
+            ("checked", "influence"),
+            ("undo", "dirty"),
+            ("again", "influence"),
+        ]:
+            z, (ids, b), p = table[key]
+            v, (j, d), w = table[ref]
+            np.testing.assert_array_equal(j, ids)
+            for i0, i1 in ((v, z), (b, d), (w, p)):
+                if key == "checked":
+                    np.testing.assert_allclose(i0, i1, atol=2e-12, rtol=0)
+                else:
+                    np.testing.assert_array_equal(i0, i1)
+        stats = []
+        for item, key in zip(
+            state["reviews"],
+            ("influence", "uniform", "live", "all", "rank", "opposite"),
+            strict=True,
+        ):
+            v, (idx, _), _ = table[key]
+            old, (pick, _), _ = table["dirty"]
+            stats.extend(
+                item + [int(set(idx) != set(pick)), int(np.sum(abs(v - old) > 1e-10))]
+            )
+        info["reviews"] = stats[:40]
+        info["opstats"] = stats[40:] + state["opstats"]
+        info["audit"] = state["audit"]
+        info["phases"] = state["phases"]
+
+    def after(target, groups, pred, kw, record, state):
+        record["compare"].extend(ALT)
+        for key, ref in [
+            ("checked", "protected"),
+            ("undo", "dirty"),
+            ("again", "protected"),
+        ]:
+            np.testing.assert_array_equal(pred[key], pred[ref])
+        held = record["held"] & record["req"] & groups.astype(bool)
+        stats = []
+        for key in ["protected", "uniformaligned", "liveonly", "auditall", "rankonly"]:
+            changed = pred[key] != pred["dirty"]
+            stats.extend(
+                [int(changed.sum()), int((changed & held).sum()), int(changed.any())]
+            )
+        kw["info"]["impact"] = stats
+
+    return agent.compare(
+        seed,
+        k,
+        trained,
+        rate,
+        n,
+        environment=source.device,
+        controls=CONTROLS,
+        augment=augment,
+        interpret=interpret,
+        extend=extend,
+        after=after,
+    )
+
+
+def study(seeds):
+    return [core.batch(s, trial) for s in seeds]
+
+
+if __name__ == "__main__":
+    print(json.dumps(study(SEEDS), sort_keys=True, allow_nan=False))
