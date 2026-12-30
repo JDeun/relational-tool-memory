@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [응답을 받기 전에 관계의 가치 예측하기](#응답을-받기-전에-관계의-가치-예측하기) | [예측한 순서와 실제 재배정](dory-early-value.md)에서 최초 확인을 옮긴 효과와 사전확률 약화를 검증했다. |
 | [앞서 받은 방향 응답의 후속 효과](#앞서-받은-방향-응답의-후속-효과) | [최초·지연·보호와 행동 선택](dory-direction-carry.md)을 분리하고 같은 계산을 생략한 직접 경로와 비교했다. |
 | [방향을 확인해 도구 목적지 순위 바꾸기](#방향을-확인해-도구-목적지-순위-바꾸기) | [확인 교체의 효과와 비용](dory-direction-probe.md)에서 유형 확인 대신 방향을 물었을 때 바꿀 수 있는 답을 검증했다. |
 | [확인 응답이 도구 정답을 잃게 하는 조건](#확인-응답이-도구-정답을-잃게-하는-조건) | [강도별 손익과 상한](dory-response-strength.md)으로 공개 답 보호와 목적지 선택의 영향을 구분했다. |
@@ -99632,7 +99633,7 @@ macOS 로컬 CPU에서 Python 3.13.13, NumPy 2.5.5를 사용했다. 등록과 �
 - 각 훈련에서 환경 번호를 k = 0,…,7, 시작 시드를 s라 하면 기기 이동 조건은 (2(s−1)+k+⌊k/4⌋) mod 4, 실제 전송 규칙은 (s+k−1) mod 4다. 각 훈련 안에서는 각 이동 조건이 두 번, 한 배선 안에서는 두 조건의 모든 조합이 두 번씩 나타난다. 한쪽 이동의 경우 k가 4 미만이면 집단, 나머지는 입력을 옮긴다. 이동과 크기·상황의 일부 조합은 연동된다.
 - 매 훈련에서 시험은 0과 독립 과거 +30, 두 시험의 문턱 개발은 +40과 +45 및 독립 과거 +70과 +75, 공통 기준 학습은 +50이다. 각각 기기 k에 대해 100k를 더하며 공통 기준 학습은 훈련당 한 번이다. 두 시험 모두 각 훈련 기점에서 기준 모형과 정책 계수를 개발과 시험에 공유한다. 문턱은 각자 개발 기기에서 다시 구한다. 관측 및 결정은 각 기기에서 다시 생성한다. B의 보호 배율 개발은 +54와 +59이고 그중 독립 과거는 +84와 +89다. 각 기기의 지연 확인에서 실패 추첨은 +9000이며 최초 확인 좌표와 겹치지 않는다.
 - 두 시험에서 모두 +31000의 자식 53으로 손상 강도를 여덟 기기에 배분하고 기기별 자식 51로 사건 순서를 고정한다. 자식 53의 순열은 같은 훈련 안에서 의도적으로 공유한다.
-- A와 B는 각각 두 독립 배선에서 4훈련×8기기×256쌍이다. B의 직렬 CPU 계측은 236233001~236233003에서 기기당 256쌍과 1,024쌍의 일곱 경로다. 크기를 바꿀 때 같은 기기와 훈련을 사용한다. 같은 입력에서 내부 계산을 비교했다. 입력 길이는 기기별 과거 768·현재 384건과 두 질문씩인 쌍 수로 맞췄다. 토큰 단위 시험이 아니다. CPU 계측의 실행 순서는 크기와 훈련별로 회전하지만 순서 효과가 완전히 상쇄되지는 않는다.
+- A와 B는 각각 두 독립 배선에서 4훈련×8기기×256쌍이다. B의 직렬 CPU 계측은 237133001~237133003에서 기기당 256쌍과 1,024쌍의 일곱 경로다. 크기를 바꿀 때 같은 기기와 훈련을 사용한다. 같은 입력에서 내부 계산을 비교했다. 입력 길이는 기기별 과거 768·현재 384건과 두 질문씩인 쌍 수로 맞췄다. 토큰 단위 시험이 아니다. CPU 계측의 실행 순서는 크기와 훈련별로 회전하지만 순서 효과가 완전히 상쇄되지는 않는다.
 
 **비용 범위.** B의 공통 훈련과 배율 선택을 포함한 훈련은 별도 프로세스에서 수행했다. 공통 매개변수와 문턱의 일치를 확인했다. 같은 비용 범위와 훈련 기점인 실행들끼리 학습 결과를 공유하며 학습 포함 지표에는 각 경로에 학습 한 번을 전액 더했다. 처리 시간에는 학습 결과 입력과 복원, 요청 생성·관측·확인·판독·정정·철회·재적용·복원 검사와 채점이 포함된다. 프로세스 시작, 모듈 로드와 결과 직렬화·출력은 제외했다. 전체 피크는 프로세스 최고 RSS, 추가 피크는 시작 시점까지의 최고 RSS 대비 증가량이다. 순차 실행이므로 두 단계의 각 피크 중 큰 값으로 집계했다. 시간·피크 측정은 모두 직렬로 진행했다. 최종 대조에서는 비용을 재지 않는 배선의 재현만 병렬로 실행한다. 각 구현과 독립 반복에서 얻은 새 로컬 합성 결과는 다음 명령으로 대조할 수 있다.
 
@@ -99726,3 +99727,166 @@ ORCHARDRIDGEAUK 237901001~4, BROADLEAFTERN 238001001~4. 4훈련×8기기×256쌍
 ### 사전 등록 · FROSTGLENPIPIT, EASTFIELDCHAT
 
 FROSTGLENPIPIT 238101001~4, EASTFIELDCHAT 238201001~4. A에서 V 상위−하위의 비공개 1위 전환은 +320·+239, 정답 순증 차이는 +26·+33이었다. B는 새 독립 배선 4훈련×8기기×256쌍씩 두 묶음에서 실제 최초 확인 위치를 바꾼다. 수요와 응답을 보기 전에 기기·단가·실패율·A의 u 구간별 활성 후보 중 원래 시도 수만큼 V가 큰 좌표를 선택한다. 동점이면 기존 선택을 우선한다. 좌표의 입력 종류는 기존 추천을 따른다. 첫 예측도 다시 계산한다. 대조와 후보에서 모두 최초 확인을 하지 않은 위치만 지연 확인에 허용하고, 유형 확인은 기기당 쌍 수의 1/16을 내림한 수와 가능 쌍 수 중 작은 수로 제한한다. 복제 기기에서 각자 선택한 입력만 실제 호출한다. 같은 입력은 응답 일치, 중복 없음, 총 시도·단가별 요금이 일치하는 기기 수와 미지원 수를 검증한다. 제약을 풀어 각자 원래 지연·유형 정책으로 실행한 두 대조도 포함하되 비용이 다르면 우위로 세지 않는다. V 재배정으로 첫 답과 최종 정답이 늘어나는지, 추가로 최초 응답이 방향 선호를 뒤집을 때 그 좌표의 과거 방향 사전을 기준 0.55로 절반 약화하거나 전부 되돌리면 후속 정답이 늘어나는지 본다. 이때 추정한 응답 우도를 보존하고 정정·철회·재적용에서 상태와 답을 검산한다. A의 직접·출력·관계 대조와 독립·제외 판정 유지. CPU는 238133001~3에서 256·1024쌍, 재배정·같은 직접·전개·외부 재적합·기존 위치·절반 약화·출력 보정을 직렬로 측정한다. 세 반복마다 학습 포함 총시간과 두 피크가 모두 작아야 한다. 합성 시험만으로 4B나 기존 어댑터 우위는 선언하지 않는다.
+
+### 최초 응답에 앞서 계산할 수 있는 양
+
+[결과와 해석](dory-early-value.md) · [기기·비용 검산](dory-early-value-tables.md) · [직전의 응답 전달 실험](dory-direction-carry.md)
+
+직전 실험에서 후속 정답을 늘린 정보의 대부분은 첫 요청을 처리할 때 이미 얻었다. 다만 어떤 입력에서 목적지 순위가 뒤집힐 수 있는지는 그 뒤에 확인한 유형과 정정된 전송표에 의존했다. 이번에는 그 정보를 사용하지 않고 최초 확인을 결정하기 전에 점수를 정한다.
+
+#### 방향이 바뀌는 정도와 정답률은 어떻게 다른가
+
+허용된 개별 이력과 학습 모형으로 추정한 방향의 사전확률은 $p=0.55+0.45m$이다. $u$는 도구 요청일 확률의 추정값이다. 기존 선택기가 추천한 입력에서 방향 응답이 $y=\pm1$일 때 두 질량은
+
+$$
+w_0=0.55(1+yP)+0.45(m+yQ),\qquad
+w_1=0.45(1+yP-m-yQ).
+$$
+
+모형에서 그 응답의 확률은 $(1+yP)/2$다. 사후확률 $p_y=w_0/(w_0+w_1)$의 변화는
+
+$$
+p_y-p=\frac{0.45y(Q-mP)}{1+yP},\qquad
+V=u\,\mathbb E|p_y-p|=0.45u|Q-mP|.
+$$
+
+예상 이동량 V는 응답을 받기 전 계산한다. 방향에 따른 두 목적지 분포와 유형 확률을 고정하고 가장 높은 확률의 답을 하나만 고른다면, 각 후보의 점수 변화는 최대 $u|p_y-p|$다. 두 벡터의 최댓값 차이는 원소별 차이의 절댓값 중 최댓값을 넘지 않으므로 모형상 기대 정답 증가량도 V 이하이다. 두 방향이 같은 목적지 분포를 주면 V가 커도 실제 이득은 0이다. 이 상한을 미지의 후속 배선·공개 보호·공동 판독·정정까지 포함한 실측 정답 증가량에 적용하지 않는다.
+
+방법 G는 두 방향 중 하나를 맞히는 문제 자체에서 기대하는 증가량이다.
+
+$$
+G=u\{\mathbb E\max(p_y,1-p_y)-\max(p,1-p)\}
+=u\max(0,|0.05P+0.45Q|-|0.05+0.45m|).
+$$
+
+사후확률은 움직여도 선호 방향이 유지되면 G가 0일 수 있다. V와 G, 도구일 확률 u를 따로 비교했다. 현재 유형·실제 부호·후속 수요·후속 전송표와 정답은 이 계산에 사용하지 않았다. 최초 확인은 실패를 따로 추첨하지 않는다. 실패율은 뒤의 지연 확인에 적용되며 비교 집단을 맞출 때도 사용한다.
+
+두 부호를 전개해 각 점수와 사후확률 평균을 수치 검산했다. 별도로 사전확률과 방향별 양성 우도를 1/8 간격의 내부 값 일곱 개에서, 두 방향의 첫 목적지 확률을 각각 1/4 간격의 다섯 개 값에서 택한 8,575개 유리수 조합으로 식과 고정 분포의 상한을 대조했다.
+
+#### A에서 정답을 보기 전에 집단 나누기
+
+기기마다 원래 최초 확인을 시도하는 좌표를 정한다. 같은 요금, 실패율과 u 구간에서 각 점수를 정렬하고 양 끝부터 짝짓는다. u의 경계는 0.5, 0.78, 0.9, 0.98이며 경계와 같은 값은 오른쪽 구간에 포함한다. 두 점수의 차이가 $10^{-12}$ 이하이거나 가운데 하나만 남으면 제외한다. 점수마다 짝과 제외 수가 다를 수 있다. 이 단계에서 후속 요청이 오는지 알 수 없으므로 요청이 없는 좌표도 분모에 포함하고 후속 변화는 0으로 센다.
+
+첫 예측과 지연 확인, 후속 요청의 최초 보호와 마지막 유형 확인이 모두 일치하도록 하고, 최초 부호를 후속 판독에 전달한 경우와 가린 경우를 비교한다. 지연 응답은 둘 다 유지한다. 후속 정정 전후의 보호를 다시 계산한다. 방향을 뒤집는 대조는 최초 부호만 뒤집는다. 출력 보정은 정정 후 마지막 판독에만 최초 응답을 적용한다. 실제 비공개 순위 전환은 정정 후 공개 답을 제외한 1위가 바뀌고 두 경우 모두 1·2위 차이가 $2\times10^{-12}$를 넘을 때 센다. 이는 채점용 진단이다.
+
+집단별 순증은 정답을 새로 얻은 수에서 잃은 수를 뺀 값이다. 두 집단은 같은 크기다. 상위와 하위는 관측된 특징으로 구분되므로 상·하위 차이만으로 확인을 다른 곳으로 옮기는 효과를 추정할 수 없다. 실제로 위치를 바꾸는 시험을 분리했다.
+
+#### B의 확인 위치와 비용
+
+A에서 사전 등록한 조건을 충족한 V를 사용한다. 새 기기에서 원래 선택기를 먼저 실행해 각 구간의 최초 확인 수를 정한다. 원래 확인을 하지 않은 곳을 포함한 허용 좌표를 대상으로 같은 구간 안에서 V가 큰 순서로 그 수만큼 고른다. 정확한 동점이면 원래 선택이 앞선다. 좌표별로 확인할 입력 종류는 기존 추천을 따른다. 새로 고른 집합의 V 합이 줄지 않는지와 각 구간의 시도 수가 같은지 검산했다. 처음부터 선택한 입력만 각 복제 기기에 넣어 첫 답을 다시 계산한다. 최초 부호를 가리는 대조는 이 재배정을 그대로 쓴다.
+
+- **고정 조건**에서는 어느 쪽이라도 최초 확인을 한 곳을 지연 후보에서 뺀다. 마지막 유형 확인 수는 기기의 전체 쌍 수를 16으로 나눈 몫과 보호를 통과한 후보 쌍 수 중 작은 값이다. 두 경로가 같은 기회를 가지도록 한 통제 시험이다. 기존 정책의 전체 비용과 같다고 전제하지 않는다.
+- **자유 조건**에서는 각자 최초에 쓰지 않은 입력을 지연 후보로 두고 원래 유형 정책이 정한 시도 수를 쓴다. 어느 쪽도 다른 경로의 미선택 응답을 받지 않는다. 행동 정책에 따라 비용도 달라지므로 최초와 지연 각각의 단가·실패율별 시도 수와 마지막 유형 확인 수까지 일치한 기기를 분리한다. 일치한 표본은 행동 뒤 선택된 부분집합이다.
+- 첫 답은 후속 수요가 공개되기 전에 고정한다. 채점은 모든 판독이 끝난 뒤 수행한다. 첫 답 정답과 최종 정답을 더해서 표본을 늘리지 않는다. 후속 요청이 없으면 최종 정답에도 첫 답이 들어간다.
+
+#### 과거 관계와 현재 응답이 어긋났을 때
+
+다시 배정한 위치에서 최초 응답 전후로 방향 선호가 뒤집힌 후속 좌표에만 개입한다. 조건은 $(p-0.5)(p_y-0.5)<0$이다. 정정 단계에서 과거 이력의 영향만 줄인 사전확률 $p'=(1-\alpha)p+0.55\alpha$를 만든다. $\alpha=0.5$는 절반 약화, $\alpha=1$은 이력 기여의 철회다. 훈련된 응답 우도를 유지하기 위해 질량을 각각 $w_0p'/p$와 $w_1(1-p')/(1-p)$로 바꾼 뒤 방향과 이름을 함께 정규화한다. 이 조작은 과거 개별 사건을 삭제하지 않는다. 반대 응답 하나로 과거 관계가 실제로 틀렸다고 단정하지도 않는다.
+
+과거 사건과 전송표를 정정·철회·재적용할 때 확인을 반복하지 않고 방향 질량, 사건, 계수, 보호와 답을 대조했다. 같은 직접 계산과 전개, 외부 재적합에는 같은 관측 및 입력 선택 규칙을 제공한다. 절반 약화와 사전 철회도 같은 직접 경로에서 별도로 실행한다. 공통 연산에서 나온 동점은 검산에 사용하고 내부 구조의 이득으로 판정하지 않는다.
+
+### 재현과 다음 실험
+
+macOS 로컬 CPU에서 Python 3.13.13, NumPy 2.5.5를 사용했다. 등록과 구현을 별도 커밋으로 고정했다. 아래에서 두 행씩 A와 B의 최초와 독립 반복이다. 각각 고정한 구현의 git archive로 실행하고, 결과를 고정한 뒤 별도 임시 경로에서 바이트를 대조했다. 추가 CPU 기록은 시간과 RSS 자체가 반복 때 달라지므로 산술·답·시도·정정의 일치를 검사한다. 데이터는 전부 새 합성 도구에서 생성했다. 과거 GB10의 문항·이력·모형·활성값·관측·점수를 가져오지 않았다. 이 절의 명령은 이번 합성 시험만 재현하며 과거 원본의 보존과 외부 재현 한계를 바꾸지 않는다.
+
+**난수 분리.** 각 배선의 시작점은 최소 100,000 단위로 분리하고, 4시드마다 조건은 100 간격이다. B의 CPU 시작점은 +32000, 단위 검사는 CPU가 있는 본 소스의 경우 +65000, 그 밖에는 +55000이다. 모든 훈련·시험에서 기준 모형의 세 기점은 시드 +50에 +2000·10000·20000을 더한다. 조건의 표지·생성 기점과 구분한다.
+
+- 초기 환경·기준 기기·입력·시점 훈련·기기 응답·수요·실패·요금은 +1000·3000·4000·5000·6000·7000·8000·9000·11000이다. 이름은 +12000이며 개발 장치의 이름은 +15000·17000이다. 첫 배선의 생성·추정·채점은 +14000·16000·18000이다.
+- 과거 표지와 시험 표지는 +10000·19000, 훈련 전송 생성·추정은 +20000·22000이다. 시점 개발용 후속 표는 +21000·23000, 시점 개발용 첫 표는 +27000·29000이다. 본 검사 응답은 +24000, 후속 생성·추정·채점은 +26000·28000·30000이다.
+- +31000의 자식 0은 과거 학습 사건, 1은 공통 배선, 2·3은 과거와 현재 속성, 4는 집단, 5·6은 과거 응답과 설정, 7은 추가 열, 8·10은 현재 응답과 설정이다. 자식 20은 세 번째 집단과 추가 입력이다. 자식 21은 별도 감지기 오차, +50의 자식 22는 별도 감지기의 신뢰도 훈련이다. 자식 34는 전송 행을 방향별로 나눠 봉인한다. 모든 시험에서 자식 32·33은 집단과 입력 이동량을 정한다. 독립 과거에서는 +30으로 옮긴 기기에서 과거 배선·과거 발생 규칙과 응답을 만들고, 원래 기점의 자식 6에서 설정과 행을 뽑는다. 이때 과거 기기의 +10000·20000·22000과 +31000의 자식 1·2·4·5·7·20만 +30의 적용을 받는다. 같은 기기의 여러 정책과 철회에서는 같은 배선과 사건을 의도적으로 재구성한다.
+- 각 훈련에서 환경 번호를 k = 0,…,7, 시작 시드를 s라 하면 기기 이동 조건은 (2(s−1)+k+⌊k/4⌋) mod 4, 실제 전송 규칙은 (s+k−1) mod 4다. 각 훈련 안에서는 각 이동 조건이 두 번, 한 배선 안에서는 두 조건의 모든 조합이 두 번씩 나타난다. 한쪽 이동의 경우 k가 4 미만이면 집단, 나머지는 입력을 옮긴다. 이동과 크기·상황의 일부 조합은 연동된다.
+- 매 훈련에서 시험은 0과 독립 과거 +30, 두 시험의 문턱 개발은 +40과 +45 및 독립 과거 +70과 +75, 공통 기준 학습은 +50이다. 각각 기기 k에 대해 100k를 더하며 공통 기준 학습은 훈련당 한 번이다. 두 시험 모두 각 훈련 기점에서 기준 모형과 정책 계수를 개발과 시험에 공유한다. 문턱은 각자 개발 기기에서 다시 구한다. 관측 및 결정은 각 기기에서 다시 생성한다. 각 기기의 지연 확인에서 실패 추첨은 +9000이며 최초 확인 좌표와 겹치지 않는다.
+- 두 시험에서 모두 +31000의 자식 53으로 손상 강도를 여덟 기기에 배분하고 기기별 자식 51로 사건 순서를 고정한다. 자식 53의 순열은 같은 훈련 안에서 의도적으로 공유한다.
+- A와 B는 각각 두 독립 배선에서 4훈련×8기기×256쌍이다. B의 직렬 CPU 계측은 238133001~238133003에서 기기당 256쌍과 1,024쌍의 일곱 경로다. 크기를 바꿀 때 같은 기기와 훈련을 사용한다. 같은 입력에서 내부 계산을 비교했다. 입력 길이는 기기별 과거 768·현재 384건과 두 질문씩인 쌍 수로 맞췄다. 토큰 단위 시험이 아니다. CPU 계측의 실행 순서는 크기와 훈련별로 회전하지만 순서 효과가 완전히 상쇄되지는 않는다.
+
+**재현 기록 정정.** 직전 실험 363의 B 비용 재현 설명에 기점이 잘못 적혀 있어 사전 등록 및 코드와 같은 237133001~237133003으로 바로잡았다. 이전의 추가 난수 분리 검산도 일부 기점의 표기가 어긋나서 등록 기점으로 산술 검사를 다시 했다. 원래 구현과 기록한 측정값은 바꾸지 않았다. 이번에는 등록한 시드에서 기점을 직접 산출해 대조했다.
+
+**구현 전 검사.** A의 첫 단위 검사에서 예측 함수와 판독 변수의 이름이 겹쳐 실행이 중단됐다. 예측 함수에 별도 이름을 붙이고 단위 검사를 통과한 뒤 구현을 고정했다.
+
+**비용 범위.** B의 같은 훈련 기점인 실행들끼리 공통 학습 결과를 공유하며 학습 포함 지표에는 각 경로에 학습 한 번을 전액 더했다. 처리 시간에는 학습 결과 입력과 복원, 요청 생성·관측·확인·판독·정정·철회·재적용·복원 검사와 채점이 포함된다. 프로세스 시작, 모듈 로드와 결과 직렬화·출력은 제외했다. 전체 피크는 프로세스 최고 RSS, 추가 피크는 시작 시점까지의 최고 RSS 대비 증가량이다. 순차 실행이므로 두 단계의 각 피크 중 큰 값으로 집계했다. 시간·피크 측정은 모두 직렬로 진행했다. 최종 대조에서는 비용을 재지 않는 배선의 재현만 병렬로 실행한다. 각 구현과 독립 반복에서 얻은 새 로컬 합성 결과는 다음 명령으로 대조할 수 있다.
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| orchardridgeauk | [f261f1702](https://github.com/JDeun/relational-tool-memory/commit/f261f1702013e79aa33693b8fa9d00fdb5318aef) | [69af2c782](https://github.com/JDeun/relational-tool-memory/commit/69af2c782a50ac5278aa834543fd51e65316bd72) | [123791cbd](https://github.com/JDeun/relational-tool-memory/commit/123791cbdf81adcbc963ee4d8f1dd2929a2113e7) | [코드](../research/evaluations/rtm_repair_memodaydory_orchardridgeauk.py) · [검사](../tests/test_repair_memodaydory_orchardridgeauk.py) · [결과](../research/results/rtm-dory2-orchardridgeauk-f261f1702/orchardridgeauk.json) |
+| broadleaftern | [f261f1702](https://github.com/JDeun/relational-tool-memory/commit/f261f1702013e79aa33693b8fa9d00fdb5318aef) | [69af2c782](https://github.com/JDeun/relational-tool-memory/commit/69af2c782a50ac5278aa834543fd51e65316bd72) | [41b60e964](https://github.com/JDeun/relational-tool-memory/commit/41b60e9643af22ab1b63df7e9bd91172658685ec) | [코드](../research/evaluations/rtm_repair_memodaydory_broadleaftern.py) · [검사](../tests/test_repair_memodaydory_broadleaftern.py) · [결과](../research/results/rtm-dory2-broadleaftern-f261f1702/broadleaftern.json) |
+| frostglenpipit | [e11e71414](https://github.com/JDeun/relational-tool-memory/commit/e11e71414d7e73a975d6deb20bfee64069ff5b32) | [5c094297c](https://github.com/JDeun/relational-tool-memory/commit/5c094297cc243ff200091194c9d282d11b9e8e21) | [a922e5282](https://github.com/JDeun/relational-tool-memory/commit/a922e52823b59f912cc0361e18fc8126e138b565) | [코드](../research/evaluations/rtm_repair_memodaydory_frostglenpipit.py) · [검사](../tests/test_repair_memodaydory_frostglenpipit.py) · [결과](../research/results/rtm-dory2-frostglenpipit-e11e71414/frostglenpipit.json) |
+| eastfieldchat | [e11e71414](https://github.com/JDeun/relational-tool-memory/commit/e11e71414d7e73a975d6deb20bfee64069ff5b32) | [5c094297c](https://github.com/JDeun/relational-tool-memory/commit/5c094297cc243ff200091194c9d282d11b9e8e21) | [ad99bcbee](https://github.com/JDeun/relational-tool-memory/commit/ad99bcbeeb9534931d4537e5d49c573ff3335a56) | [코드](../research/evaluations/rtm_repair_memodaydory_eastfieldchat.py) · [검사](../tests/test_repair_memodaydory_eastfieldchat.py) · [결과](../research/results/rtm-dory2-eastfieldchat-e11e71414/eastfieldchat.json) |
+
+[CPU B 42회](../research/results/rtm-dory2-frostglenpipit-cpu-e11e71414/measurements.json) · [db8f602cc](https://github.com/JDeun/relational-tool-memory/commit/db8f602cca2b103507897c8add20dc544ceb8bd0) · SHA256 `a52e9dba867cd56cb44c44a110ca80f79b59c6c458345e51e31875c7e4d993d2`
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_orchardridgeauk.py > "$tmp/orchardridgeauk.json"
+cmp "$tmp/orchardridgeauk.json" research/results/rtm-dory2-orchardridgeauk-f261f1702/orchardridgeauk.json
+python3 research/evaluations/rtm_repair_memodaydory_broadleaftern.py > "$tmp/broadleaftern.json"
+cmp "$tmp/broadleaftern.json" research/results/rtm-dory2-broadleaftern-f261f1702/broadleaftern.json
+python3 research/evaluations/rtm_repair_memodaydory_frostglenpipit.py > "$tmp/frostglenpipit.json"
+cmp "$tmp/frostglenpipit.json" research/results/rtm-dory2-frostglenpipit-e11e71414/frostglenpipit.json
+python3 research/evaluations/rtm_repair_memodaydory_eastfieldchat.py > "$tmp/eastfieldchat.json"
+cmp "$tmp/eastfieldchat.json" research/results/rtm-dory2-eastfieldchat-e11e71414/eastfieldchat.json
+python3 research/evaluations/rtm_repair_memodaydory_frostglenpipit.py verify research/results/rtm-dory2-frostglenpipit-cpu-e11e71414/measurements.json
+```
+
+비용을 새로 측정하려면 같은 셸에서 다음을 실행한다.
+
+```sh
+python3 research/evaluations/rtm_repair_memodaydory_frostglenpipit.py measure > "$tmp/cpu.json"
+python3 research/evaluations/rtm_repair_memodaydory_frostglenpipit.py verify "$tmp/cpu.json"
+```
+
+저장된 결과에서 직접 계산과의 동점, V·G·u별 짝 수와 전환·순증의 상하 차이, 재배정 시도와 비용 일치 여부를 아래 명령으로 검산한다. 마지막에는 입력 크기별 학습 포함 총시간과 두 피크의 중앙값을 출력한다.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import json
+from statistics import median
+for paths in [["research/results/rtm-dory2-orchardridgeauk-f261f1702/orchardridgeauk.json","research/results/rtm-dory2-broadleaftern-f261f1702/broadleaftern.json"],["research/results/rtm-dory2-frostglenpipit-e11e71414/frostglenpipit.json","research/results/rtm-dory2-eastfieldchat-e11e71414/eastfieldchat.json"]]:
+    for path in paths:
+        packs=json.loads(Path(path).read_text())
+        rows=[item for block in packs for item in block[0]]
+        def final(arm,omit=-1):
+            return [sum(r["paths"][arm][3][j] for k,r in enumerate(rows) if k%8!=omit) for j in range(3)]
+        for arm in ("direct","expanded","external"):
+            assert all(r["paths"]["memory"]==r["paths"][arm] for r in rows)
+            assert all(final("memory",k)==final(arm,k) for k in range(-1,8))
+        assert len(rows)==32
+        print(Path(path).stem,final("memory"),final("mask"))
+        def add(groups):
+            return [sum(v)for v in zip(*groups,strict=True)]
+        for ix,key in enumerate(("V","G","u")):
+            high,low=[add(r["groups"][ix][j] for r in rows)for j in (0,1)]
+            assert high[0]==low[0]
+            def net(a):return a[7]-a[8]+a[9]-a[10]
+            print(key,high[0],high[3]-low[3],net(high)-net(low))
+        if "acquisition" in rows[0]:
+            for index in range(2):
+                tests=[r["acquisition"][index]for r in rows]
+                print("matched",sum(a==b for a,b,*_ in tests),"moved",sum(p[2][0]for p in tests))
+            print("previous",final("old"),"weaken",final("weak"),"revoke",final("erase"))
+cpu=json.loads(Path("research/results/rtm-dory2-frostglenpipit-cpu-e11e71414/measurements.json").read_text())
+def costs(r):
+    t=r["training"]
+    return (round((r["total"]+t["fit"])/1e6,3),
+            max(r["peak"],t["peak"])/2**20,
+            max(r["peak"]-r["before"],t["peak"]-t["before"])/2**20)
+for n in (256,1024):
+    for name in ("memory","direct","old"):
+        runs=[costs(r) for r in cpu if r["n"]==n and r["arm"]==name]
+        assert len(runs)==3
+        print(n,name,[median(v) for v in zip(*runs,strict=True)])
+PY
+```
+
+### 다음 실험에서 가를 질문
+
+최초 확인을 옮긴 효과가 독립 배선에서 유지되지 않았다. 이번에는 재배정한 경로에서만 사전확률을 약화했다. 다음에는 **기존 입력 선택을 유지한 상태에서 개별 반례를 언제 과거 관계보다 더 신뢰할지** 검증한다.
+
+1. 기존 정책의 실제 최초·지연·유형 입력과 응답, 첫 답과 최초 보호를 고정한다. 최초 응답 뒤에 선호 방향이 뒤집히는 좌표에서만 과거의 사전확률을 유지·절반 약화·철회한다. 상대 방향으로 바뀌지 않은 좌표를 음성 대조로 둔다. 충돌한 짝의 변화와 공개 보호에 막힌 변화도 센다.
+2. 관측 전 확률과 응답 우도로 사전과 관측의 일치 여부를 계산한다. 이미 얻은 과거 개별 사건의 수나 일관성이 같은 근거를 두 번 세지 않는지 확인한다. 현재 유형과 숨은 답, 정정 뒤에 알게 된 값으로 약화 위치를 고르지 않는다. 완전 철회는 과거 이력이 들어간 사전확률만 기준으로 돌린다. 학습한 응답 우도에 과거 이력이 남는지 별도로 분해한다.
+3. 결과가 달라질 수 있는 위치에만 다음 층 연산을 실행한다. 보호의 변화와 점수 변화, 공통 계산·상태 갱신의 비용을 나눠 측정한다. 같은 우도와 계수·축약을 쓰는 직접, 외부 재적합, 출력 보정에도 같은 규칙을 허용한다. 같은 연산의 동점은 검산으로만 처리한다.
+4. 최초와 독립 배선에서 X·Y·동시 원시 정답과 일반·도구·봉인 도구의 고침과 잃음을 보존한다. 한 상황을 뺄 때의 최저 차이와 정정·철회·재적용 복원까지 검증한다. 모든 정확도 조건을 통과하기 전에는 4B 비용을 측정하지 않는다.
