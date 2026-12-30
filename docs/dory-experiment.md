@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [과거 관계와 독립 가설의 경쟁](#과거-관계와-독립-가설의-경쟁) | 현재 관측을 유지하고 과거 구조에 의존할 정도를 조정했다. [결과와 비용](dory-prior-competition.md)에서 독립 후보 수와 확인 행동을 통제했다. |
 | [한 경로의 신뢰 갱신](#한-경로에서-신뢰-잔차-전달) | 과거와 현재가 충돌할 때 다음 층의 신호를 약화했다. [결과와 비용](dory-trust-residual.md)에서 신호의 역할과 생략한 계산을 검증했다. |
 | [확인 행동과 최종 판독의 분리](#교차-적합과-행동-선택의-분리) | 교차 적합한 신뢰도로 확인을 옮기고 정렬 판독을 고정했다. [결과와 비용](dory-probe-crossfit.md)에서 관측과 계산의 효과를 비교했다. |
 | [공통 판독으로 확인 재배분](#공통-판독과-확인-예산-재배분) | 두 방법의 확인 제안을 같은 확률로 평가해 한 기기 안에서 확인 기회를 옮겼다. [결과와 비용](dory-probe-budget.md)에서 행동과 판독을 나눠 비교했다. |
@@ -98914,3 +98915,105 @@ WINTERHEATHSWIFT 231301001~4, SEABLUFFLARK 231401001~4. C. 과거 집단과 입�
 ### 사전 등록 · GREENVALLEYDOVE, ROSEPONDGULL
 
 GREENVALLEYDOVE 231501001~4, ROSEPONDGULL 231601001~4. D. C의 정렬 행동과 가설 혼합 전송을 네 차례 판독에 적용한다. 정정·재적용 시 참조 제약에 부모 보호를 먼저 합쳐 투영에 필요한 계수를 한 번만 만들고 불필요한 보호 전 판독을 생략한다. 경로마다 참조 최고 답을 순서대로 확인하며 허용 여부를 누적한다. 전개 대조는 보호 전후를 별도 계산한다. 모든 답과 보호 상태를 검산한다. CPU 231533001~3, 단위 검사 231566001이다. 일곱 경로 모두 공통 기준 학습 한 번, 과거 768건·현재 384건을 사용한다. 도구 확률이 둘 다 0.5−10⁻¹⁰ 미만인 쌍 외에도 각 좌표가 공통 참조 중 하나 이상에서 u(1+비공개 최고 확률−공개 확률)<1−10⁻⁹을 만족하면 제안을 생략한다. 모호한 경계에서는 원 계산을 유지한다. 참조 투영을 재사용하고 256좌표씩 계산한다. 같은 직접·외부 재적합·정렬·네 항도 같은 축약을 허용한다. 가설 적합과 행동을 전체 행렬로 전개하는 대조, 확률만으로 생략하는 대조를 추가한다. 등가인 다섯 경로의 행동·이산 상태·답과 철회·재적용이 일치해야 한다. 두 배선 각 4훈련×8조건×256쌍 및 별도 CPU 3시드×256·1,024쌍×7경로 42회다. 각 훈련의 첫 조건은 C의 행동과 실제 응답·요청 답을 대조한다. 같은 직접과는 동점이다. 나머지 다섯 대조보다 크기별 세 번 모두 훈련 포함 총시간·전체와 추가 피크가 낮고 적중 손실이 없어야 유지한다. B의 전체 전개·생략 없는 증분과 A(+80·원인 순환)의 조회 비용과 일곱 경로의 추가 가설 계산 비용을 별도 계측한다.
+
+### 기록의 선택과 수정 순위
+
+[판정과 결과](dory-prior-competition.md) · [검증과 비용](dory-prior-competition-tables.md) · [적중](dory-prior-competition-scores.md) · [일반과 도구](dory-prior-competition-types.md) · [이전 실험](dory-trust-residual.md)
+
+**A. 과거 기록의 분포.** 768건 중 192건을 먼저 평가용으로 떼어 둔다. 조건이 참인 사건에 일곱 배 가중치를 두어 정해진 수의 부호를 비복원 추출해 뒤집는다. 0은 부호를 바꿔도 0이다. 바뀌기 전 응답을 확인할 때 0도 횟수에 포함하고, 학습과 평가에서는 0을 제외한다. 균등·첫 입력 우선 두 목록은 같은 576건에서 256건씩 뽑는다. 각 목록에서 무작위 16건을 먼저 확인한다. 추가 확인은 560건을 다시 섞은 공통 순열을 기준으로 하며, 목록을 만들 때의 순서와 분리했다. 균형 대조는 두 첫 입력 값에서 한 건씩 번갈아 선택하고 한쪽이 소진되면 나머지를 사용한다.
+
+**A. 방향을 되돌리는 묶음.** 관측한 유효 사건에서 각 규칙의 모든 값에 그 규칙의 첫 값을 배타합한다. 유효 사건이 없으면 첫 값을 0으로 둔다. 41열에서 같은 벡터가 되는 규칙은 묶는다. 각 잎에 n건 중 k건이 손상됐을 때 해당 표지열의 주변우도는 1/[(n+1) C(n,k)]이다. 두 잎의 우도 곱은 보수로 뒤집어도 같다. 묶음 크기 m에 대해 가중치는 m×0.2/41에 이 곱을 곱한 값이다. 통합 우도에는 0.8을 곱하고 손상이 관측되지 않으면 확률 0인 별도 모형에 질량 1을 더한다.
+
+새 사건에서 원래 열을 다시 계산하고 각 열의 방향 비트를 적용한다. 이때 참인 비율 f에 대해 두 잎의 사후 예측 (k+1)/(n+2)을 가중치 1−f와 f로 결합한다. 따라서 전체 열의 계산을 정확하게 복원한다.
+
+**A. 확인 전에 볼 수 있는 분포를 맞춘다.** 평가용 192건을 제외한 기록 중 0이 아닌 N건에서 41개의 이진 조건 합을 T라고 하자. 지금까지 확인 대상으로 고른 유효 사건 n건의 조건 합이 S라면 후보 x의 점수는 ‖N(S+x)−(n+1)T‖²이다. 후보와 무관한 항을 빼고 N으로 나누면 **N Σxᵢ + 2xᵀ[NS−(n+1)T]**가 된다. xᵢ²=xᵢ이므로 두 식으로 정렬한 결과가 같다. 최소인 후보를 고르고 동점은 공통 순열로 푼다. 후보의 원래 응답과 손상 여부는 사용하지 않는다. 유효 후보가 소진되면 0도 확인한다. 16건 이후에 유효 후보를 우선하는 무작위 대조와 조회 수와 유효 수를 맞춘다. 각 선택이 전체 목록에 대한 최적해라는 가정은 없다.
+
+**B. 선택이 유지되는 경우의 생략.** 사건 하나를 반전할 때 구한 행렬 변화 −2gy txᵀ의 원소별 크기 상한은 b=2|gy|‖t‖∞‖x‖∞다. 집단 점수 제곱근은 앞 22개 중 두 열을 고른 유클리드 길이의 최댓값이다. 각 길이와 그 최댓값의 변동 폭은 √2 b 이하다. 집단을 고정한 항별 점수 제곱근도 두 원소의 길이라 같은 상한을 쓴다. 집단 1·2위와 항 2·3위의 격차가 모두 2√2 b+10⁻⁸보다 크면 집단과 상위 두 항의 집합이 바뀌지 않는다. 항 내부 순서는 보장하지 않으며 이 단계에서는 집합만 사용한다. 0 변화도 생략한다. 원래 두 항의 점수 하락은 모든 후보에서 계산한다. 생략하지 않은 후보는 집단과 두 항을 한 번에 구해 두고, 실제로 바뀐 조합에 대해서만 이 순위를 전송 계산에도 재사용한다. 한 사건을 확인하고 다시 평가할 때 이전 자료를 쓰지 않는다.
+
+32·40·48건을 확인한 뒤 남은 목록에서 판정한다. 두 사건을 함께 바꿀 때에는 단일 변경의 생략 판정을 재사용하지 않는다. 두 사건의 기여를 함께 빼고 우선 쌍을 고른다. 모든 단계의 가상 변경과 정렬 결과를 원본에서 아무것도 생략하지 않고 얻은 결과와 대조한다.
+
+40건 뒤의 다음 8건에 한해 과거 통계를 수정한 가상 전송표에서 각 행의 최적 목적지 확률과 기존 최상위 목적지 확률의 차이를 합한다. 추정 손상 확률을 곱하고 소수 아홉 자리로 반올림한다. 동점이면 목적지와 부호의 변경 수, 신호 차이 및 원래 순위를 따른다. 이득은 가정한 전송표에서의 예측값이다. 최종 평가는 실제 확인 응답을 받은 뒤의 일반·도구·봉인 행과 두 답 동시 정답으로 한다. 마지막 미확인 신뢰도에는 공통 32건만 쓴다.
+
+**C. 과거 가설에만 의존할 때 생기는 오차.** [Schmidli 외의 혼합 사전 연구](https://pubmed.ncbi.nlm.nih.gov/25355546/)에서 과거 정보와 약한 사전을 나란히 두고 새 관측으로 가중치를 정하는 발상을 참고했다. 여기서 쓰는 별도 후보는 응답과 독립적으로 생성하는 4항 모형이다. 논문의 분포나 효과를 그대로 가정하지 않았다.
+
+과거 관계의 여덟 집단 이동과 여섯 입력 이동을 조합한 48개 가설에 0.4를 준다. 서로 다른 두 열과 각 열에 집단 부호를 곱한 두 열이 하나의 가설이다. 42열을 따로 섞어 얻은 여섯 쌍을 여덟 집단과 결합한 48개에 0.4를 균등 배정한다. 나머지 0.2는 영 모형과 단일 항 전체에 반씩 준다. 같은 모형이 겹쳐도 각 사전의 질량을 합친다. 각 가설에 현재 관측 384건의 우도를 한 번 곱한다. 과거와 현재가 충돌할 때 현재 관측에서 얻은 계수까지 일괄 축소한 356회차를 대조에 포함했다.
+
+과거 후보만 쓴 대조 H와 독립 후보만 쓴 대조 I는 각 후보군에 0.8을 주며 공통 모형을 유지한다. 주변우도와 사후평균 계수를 각각 Z와 c로 쓰면 **c = (Z_H c_H + Z_I c_I)/(Z_H + Z_I)**다. 영 모형의 사후확률은 Z에 반비례하므로 같은 결과를 역산할 수 있다. 먼저 전체 계수로 검산하고 절댓값을 소수 열 자리로 반올림해 상위 네 계수를 뽑는다. 두 경로에서 미리 네 개씩 선택해 합치면 이 식이 성립할 필요가 없다. 독립 48개의 사후 질량에는 공통 모형을 넣지 않는다.
+
+정렬로 지연·유형 확인을 정하고 응답을 받은 뒤 혼합 계수가 다음 층에 보낼 전송을 바꾼다. 실제 확인이 양쪽에서 필요한 쌍만 제안을 바꾸는 별도 행동도 비교한다. 행동만 바꿔 달라지는 동시 정답 수의 절댓값은 바뀐 행동 수를 넘을 수 없다. 같은 행동에 대한 판독은 독립 후보 48·96개, 전체 신호 제거, 부호 반전, 이전 감쇠도 비교한다. 과거 구조를 판독에서 빼도 행동에는 과거 영향이 남는다. 96개 대조는 탐색 폭을 맞춘다. 양쪽에서 뽑은 입력 열 조합은 다를 수 있다.
+
+**D. 공개 답이 유지되는 쌍의 생략.** 도구 확률 u와 순수한 전송 확률에서 비공개 최댓값과 공개 값의 차이 d를 사용한다. 공개 답의 확률과 비공개 최댓값의 차이는 1−u(1+d)다. 보호에 쓰는 참조 하나라도 이 값이 충분히 크면 해당 좌표는 유형 확인을 제안할 수 없다. 두 좌표가 각각 이 조건을 통과할 때만 두 제안을 함께 생략한다. 한 좌표만 보호되면 다른 좌표의 예상 이득에 필요한 적중 확률을 유지한다. 경계 오차는 원 계산으로 복귀한다. 이 검사는 유형 확인 전에만 쓴다.
+
+먼저 u<0.5−10⁻¹⁰으로 확정된 쌍을 뺀다. 남은 좌표는 256개씩 두 방향의 질량을 같은 이름별로 합산한다. 참조 세 개의 여유를 한 번씩 계산하고 두 좌표 모두 참조 조건을 만족하면 더 계산하지 않는다. 나머지 제안에서는 앞서 계산한 참조 최솟값과 합산한 질량을 재사용한다. 단독·같은 직접·외부 재적합에도 이 생략을 적용한다. 확률만 생략하는 경로와 전체 행렬 전개를 독립 대조로 둔다. 같은 직접은 주 경로와 코드가 같으므로 시간 차이는 실행 변동으로 해석한다.
+
+원본 전송과 정정한 전송을 각각 읽고 철회·재적용 후 이력 집계와 계수, 보호와 답이 돌아오는지 검사한다. 이때 유형 확인을 반복하지 않는다. 외부 재적합도 증분 이력 유지 비용을 포함한다. 정정과 재적용에서 세 참조의 공개 답 제약과 부모 보호 조건을 먼저 합치고 조건부 판독을 한 번만 한다. 이때 투영에 쓰는 변수를 한 번만 구성한다. 보호 전 답은 이후에 쓰이지 않으므로 생략 가능하다. 전체 전개로 제약과 답이 같은지 대조한다. 이 시험의 정정은 별도 전송 학습 기록에 적용된다. 과거 기록 자체를 정정하면서 구조 사전까지 갱신하는 검증은 이 범위에 포함되지 않는다.
+
+훈련과 서비스 각각 새 프로세스에서 모듈을 읽은 뒤 시작한다. 훈련 결과를 표준 입력에서 복원하는 시간과 기기 생성, 검증과 채점은 서비스에 넣었다. 프로세스 시작과 모듈 로드 및 결과 직렬화·출력은 시간에서 뺐다. RSS는 모듈 로드 이전을 포함한 프로세스 최고값과 시작 시점까지의 최고값 대비 증가량을 함께 기록한다. 훈련과 서비스는 순차 실행하므로 총시간은 더하고 두 피크는 각각 두 단계 중 큰 값을 쓴다. 한 묶음에 학습 비용을 모두 청구한 값과 이미 학습한 경로의 서비스 값을 모두 보고한다. 같은 연산의 실행 순서 차이를 성능 향상으로 세지 않는다. CPU 계측은 한 번에 한 경로만 수행한다.
+
+### 재현과 다음 실험
+
+macOS 로컬 CPU에서 Python 3.13.13, NumPy 2.5.5를 사용했다. 등록과 구현을 별도 커밋으로 고정했다. 아래에서 두 행씩 A~D의 최초와 독립 반복이다. 아래 여덟 구현의 git archive에서 실행하고, 결과를 고정한 뒤 별도 임시 경로에서 바이트를 대조했다. 추가 CPU 기록은 시간과 RSS 자체가 반복 때 달라지므로 산술·답·시도·정정의 일치를 검사한다. 데이터는 전부 새 합성 도구에서 생성했다. 과거 GB10의 문항·이력·모형·활성값·관측·점수를 가져오지 않았다. 이 절의 명령은 이번 합성 시험만 재현하며 과거 원본의 보존과 외부 재현 한계를 바꾸지 않는다.
+
+**난수 분리.** 각 배선의 시작점은 최소 100,000 단위로 분리하고, 4시드마다 조건은 100 간격이다. D의 CPU 시작점은 +32000, 단위 검사는 CPU가 있는 본 소스의 경우 +65000, 그 밖에는 +55000이다. 모든 훈련·시험에서 기준 모형의 세 기점은 시드 +50에 +2000·10000·20000을 더한다. 조건의 표지·생성 기점과 구분한다.
+
+- 초기 환경·기준 기기·입력·시점 훈련·기기 응답·수요·실패·요금은 +1000·3000·4000·5000·6000·7000·8000·9000·11000이다. 이름은 +12000이며 개발 장치의 이름은 +15000·17000이다. 첫 배선의 생성·추정·채점은 +14000·16000·18000이다.
+- 과거 표지와 시험 표지는 +10000·19000, 훈련 전송 생성·추정은 +20000·22000이다. 시점 개발용 후속 표는 +21000·23000, 시점 개발용 첫 표는 +27000·29000이다. 본 검사 응답은 +24000, 후속 생성·추정·채점은 +26000·28000·30000이다.
+- +31000의 자식 0은 과거 학습 사건, 1은 공통 배선, 2·3은 과거와 현재 속성, 4는 집단, 5·6은 과거 응답과 설정, 7은 추가 열, 8·10은 현재 응답과 설정이다. 자식 20은 세 번째 집단과 추가 입력이다. 자식 21은 별도 감지기 오차, +50의 자식 22는 별도 감지기의 신뢰도 훈련이다. 자식 34는 전송 행을 방향별로 나눠 봉인한다. 모든 시험에서 자식 32·33은 집단과 입력 이동량을 정한다. 독립 과거에서는 +30으로 옮긴 기기에서 과거 배선·과거 발생 규칙과 응답을 만들고, 원래 기점의 자식 6에서 설정과 행을 뽑는다. 이때 과거 기기의 +10000·20000·22000과 +31000의 자식 1·2·4·5·7·20만 +30의 적용을 받는다. 같은 기기의 여러 정책과 철회에서는 같은 배선과 사건을 의도적으로 재구성한다.
+- 각 훈련에서 환경 번호를 k = 0,…,7, 시작 시드를 s라 하면 기기 이동 조건은 (2(s−1)+k+⌊k/4⌋) mod 4, 실제 전송 규칙은 (s+k−1) mod 4다. 각 훈련 안에서는 각 이동 조건이 두 번, 한 배선 안에서는 두 조건의 모든 조합이 두 번씩 나타난다. 한쪽 이동의 경우 k가 4 미만이면 집단, 나머지는 입력을 옮긴다. 이동과 크기·상황의 일부 조합은 연동된다.
+- A는 과거 기기만 사용하며 기점을 0·6·12·18만큼 추가 이동한다. 각 기점에서 k에 따른 100 간격과 독립 과거의 +30을 유지한다. 이 기점 순으로 네 손상 원인을 시험하고 각 원인을 여덟 조건과 교차한다. 평가에서 기점 이동과 손상 원인이 묶인다. A에 별도 정책 훈련은 없다. C의 개발은 s+40+100k의 여덟 기기를 사용한다. 독립 과거까지 고려하면 끝 두 자리는 시험 01~04·31~34, 개발 41~44·71~74, 기준 훈련 51~54로 분리된다. D에서는 개발 기기와 경로 훈련을 사용하지 않는다.
+- +31000의 자식 38은 의심 목록과 가중 손상 순서, 41은 시작 시드에서 손상 구간과 편향의 배정, 42는 각 기기 손상 수, 43은 균등 조회 순열이다. B와 별도 조회 시간 측정은 시작 시드의 자식 44로 각 원인을 두 기기에 배정한다. 자식 46으로 단일이나 배타합에 포함할 서로 다른 입력을 고른다. A의 원인 네 개는 배정하지 않고 모두 시험한다. A에서는 38로 전체 손상 순위를 뽑고 41로 구간만 배정한다. 자식 47로 192개를 먼저 봉인한다. 자식 48의 독립 순열을 두 목록에서 공유하며 각 목록의 첫 16개를 빼고 남은 560개에 적용한다.
+- B와 C는 배선마다 4훈련×8조건×256쌍이다. D의 검산도 4훈련×8조건×256쌍이다. D의 CPU 계측은 231533001~231533003에서 각 256·1,024쌍과 7경로로 총 42회, 기기마다 네 번 판독한다. 크기 사이에 같은 훈련과 기기 기점을 썼다. 별도의 B 계측도 이 기점을 공유한다. A의 선택 시간 측정에만 +80을 쓰고 k mod 4로 원인을 순환한다. 독립 과거의 +30을 더한 끝 두 자리 11~13도 다른 기점과 겹치지 않는다. C와 D의 응답 독립 후보는 +31000의 자식 49를 쓴다. 별도 96개 대조에서 두 번째 48개는 자식 50으로 만든다. 같은 요청을 재판독하거나 다른 경로로 계산해도 독립 표본을 늘리지 않는다.
+
+시간·피크 측정은 모두 직렬로 진행했다. 최종 대조에서는 비용을 재지 않는 배선의 재현만 병렬로 실행한다. 각 구현과 독립 반복에서 얻은 새 로컬 합성 결과는 다음 명령으로 대조할 수 있다.
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| birchpondtern | [f4b47b960](https://github.com/JDeun/relational-tool-memory/commit/f4b47b96064b7f8cca7d5f8d5512e07c719a991d) | [fd0b904ab](https://github.com/JDeun/relational-tool-memory/commit/fd0b904ab6f5c5de5622f160564663d3fa3a9bab) | [b6f3b0718](https://github.com/JDeun/relational-tool-memory/commit/b6f3b0718d7216d851199f015cb6ba9aa338c66d) | [코드](../research/evaluations/rtm_repair_memodaydory_birchpondtern.py) · [검사](../tests/test_repair_memodaydory_birchpondtern.py) · [결과](../research/results/rtm-dory2-birchpondtern-f4b47b960/birchpondtern.json) |
+| ambercoastpipit | [f4b47b960](https://github.com/JDeun/relational-tool-memory/commit/f4b47b96064b7f8cca7d5f8d5512e07c719a991d) | [fd0b904ab](https://github.com/JDeun/relational-tool-memory/commit/fd0b904ab6f5c5de5622f160564663d3fa3a9bab) | [ae60f6812](https://github.com/JDeun/relational-tool-memory/commit/ae60f68126915f06a1ff14107129c95e6bf90c99) | [코드](../research/evaluations/rtm_repair_memodaydory_ambercoastpipit.py) · [검사](../tests/test_repair_memodaydory_ambercoastpipit.py) · [결과](../research/results/rtm-dory2-ambercoastpipit-f4b47b960/ambercoastpipit.json) |
+| mosscreekchat | [5aef91557](https://github.com/JDeun/relational-tool-memory/commit/5aef91557a27d432a43322cc3a3deb51e4ae829d) | [3c727584f](https://github.com/JDeun/relational-tool-memory/commit/3c727584f230dcbff0ea65c7df6af753e76e99ba) | [bf7304263](https://github.com/JDeun/relational-tool-memory/commit/bf73042633aa4df6af627de845ff7e73ed41ed9a) | [코드](../research/evaluations/rtm_repair_memodaydory_mosscreekchat.py) · [검사](../tests/test_repair_memodaydory_mosscreekchat.py) · [결과](../research/results/rtm-dory2-mosscreekchat-5aef91557/mosscreekchat.json) |
+| dawnmarshwren | [5aef91557](https://github.com/JDeun/relational-tool-memory/commit/5aef91557a27d432a43322cc3a3deb51e4ae829d) | [3c727584f](https://github.com/JDeun/relational-tool-memory/commit/3c727584f230dcbff0ea65c7df6af753e76e99ba) | [0c6f29922](https://github.com/JDeun/relational-tool-memory/commit/0c6f29922189e48d2b7f57894d5816a9f9d38e46) | [코드](../research/evaluations/rtm_repair_memodaydory_dawnmarshwren.py) · [검사](../tests/test_repair_memodaydory_dawnmarshwren.py) · [결과](../research/results/rtm-dory2-dawnmarshwren-5aef91557/dawnmarshwren.json) |
+| winterheathswift | [495e7d2f4](https://github.com/JDeun/relational-tool-memory/commit/495e7d2f48e5a0e692e768682402a307b2b02bca) | [78dbcbbcc](https://github.com/JDeun/relational-tool-memory/commit/78dbcbbcc433a312c6333f8eae76240fca4d538f) | [69d3809b4](https://github.com/JDeun/relational-tool-memory/commit/69d3809b433f61dcb545ee295df9461ce82a6ff7) | [코드](../research/evaluations/rtm_repair_memodaydory_winterheathswift.py) · [검사](../tests/test_repair_memodaydory_winterheathswift.py) · [결과](../research/results/rtm-dory2-winterheathswift-495e7d2f4/winterheathswift.json) |
+| seablufflark | [495e7d2f4](https://github.com/JDeun/relational-tool-memory/commit/495e7d2f48e5a0e692e768682402a307b2b02bca) | [78dbcbbcc](https://github.com/JDeun/relational-tool-memory/commit/78dbcbbcc433a312c6333f8eae76240fca4d538f) | [e054ef9f1](https://github.com/JDeun/relational-tool-memory/commit/e054ef9f1c4e70a3c194acf26cc1d03c2422362f) | [코드](../research/evaluations/rtm_repair_memodaydory_seablufflark.py) · [검사](../tests/test_repair_memodaydory_seablufflark.py) · [결과](../research/results/rtm-dory2-seablufflark-495e7d2f4/seablufflark.json) |
+| greenvalleydove | [4608cd45b](https://github.com/JDeun/relational-tool-memory/commit/4608cd45b689fd4ec3d67804e85cd267f76320f3) | [be15ce505](https://github.com/JDeun/relational-tool-memory/commit/be15ce5059963ccf001e97e7aed1fb3294af83f0) | [a1812678d](https://github.com/JDeun/relational-tool-memory/commit/a1812678d68f106f0f3efe56fe32adb0febb2104) | [코드](../research/evaluations/rtm_repair_memodaydory_greenvalleydove.py) · [검사](../tests/test_repair_memodaydory_greenvalleydove.py) · [결과](../research/results/rtm-dory2-greenvalleydove-4608cd45b/greenvalleydove.json) |
+| rosepondgull | [4608cd45b](https://github.com/JDeun/relational-tool-memory/commit/4608cd45b689fd4ec3d67804e85cd267f76320f3) | [be15ce505](https://github.com/JDeun/relational-tool-memory/commit/be15ce5059963ccf001e97e7aed1fb3294af83f0) | [bd6ce5ec4](https://github.com/JDeun/relational-tool-memory/commit/bd6ce5ec47d262457fdc9a5910ce55ccef7eb55d) | [코드](../research/evaluations/rtm_repair_memodaydory_rosepondgull.py) · [검사](../tests/test_repair_memodaydory_rosepondgull.py) · [결과](../research/results/rtm-dory2-rosepondgull-4608cd45b/rosepondgull.json) |
+
+[CPU D 42회](../research/results/rtm-dory2-greenvalleydove-cpu-4608cd45b/measurements.json) · [7a6331082](https://github.com/JDeun/relational-tool-memory/commit/7a63310825ec062b3ab45990d61d90cff26b2eb5) · SHA256 `ff893ca3dc86075b9930bf6cf5906b23b84a4fc13897833350b44e43e457dcab`
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_birchpondtern.py > "$tmp/birchpondtern.json"
+cmp "$tmp/birchpondtern.json" research/results/rtm-dory2-birchpondtern-f4b47b960/birchpondtern.json
+python3 research/evaluations/rtm_repair_memodaydory_ambercoastpipit.py > "$tmp/ambercoastpipit.json"
+cmp "$tmp/ambercoastpipit.json" research/results/rtm-dory2-ambercoastpipit-f4b47b960/ambercoastpipit.json
+python3 research/evaluations/rtm_repair_memodaydory_mosscreekchat.py > "$tmp/mosscreekchat.json"
+cmp "$tmp/mosscreekchat.json" research/results/rtm-dory2-mosscreekchat-5aef91557/mosscreekchat.json
+python3 research/evaluations/rtm_repair_memodaydory_dawnmarshwren.py > "$tmp/dawnmarshwren.json"
+cmp "$tmp/dawnmarshwren.json" research/results/rtm-dory2-dawnmarshwren-5aef91557/dawnmarshwren.json
+python3 research/evaluations/rtm_repair_memodaydory_winterheathswift.py > "$tmp/winterheathswift.json"
+cmp "$tmp/winterheathswift.json" research/results/rtm-dory2-winterheathswift-495e7d2f4/winterheathswift.json
+python3 research/evaluations/rtm_repair_memodaydory_seablufflark.py > "$tmp/seablufflark.json"
+cmp "$tmp/seablufflark.json" research/results/rtm-dory2-seablufflark-495e7d2f4/seablufflark.json
+python3 research/evaluations/rtm_repair_memodaydory_greenvalleydove.py > "$tmp/greenvalleydove.json"
+cmp "$tmp/greenvalleydove.json" research/results/rtm-dory2-greenvalleydove-4608cd45b/greenvalleydove.json
+python3 research/evaluations/rtm_repair_memodaydory_rosepondgull.py > "$tmp/rosepondgull.json"
+cmp "$tmp/rosepondgull.json" research/results/rtm-dory2-rosepondgull-4608cd45b/rosepondgull.json
+python3 research/evaluations/rtm_repair_memodaydory_greenvalleydove.py verify research/results/rtm-dory2-greenvalleydove-cpu-4608cd45b/measurements.json
+```
+
+새 CPU 시간은 별도 임시 경로에서 측정한다.
+
+```sh
+python3 research/evaluations/rtm_repair_memodaydory_greenvalleydove.py measure > "$tmp/cpu.json"
+python3 research/evaluations/rtm_repair_memodaydory_greenvalleydove.py verify "$tmp/cpu.json"
+```
+
+#### 다음 실험
+
+1. 정렬 신호와 새 혼합 신호가 수천 행에서 달라져도, 같은 확인 뒤 정답의 순증은 0이었다. 두 판독 전체를 먼저 계산하지 않고 **관계 기억으로 다음 층에서 실행할 연산을 먼저 정하는 구조**를 우선한다. 공개 문맥과 과거 관계의 신뢰도, 현재 응답과의 불일치로 기본 전송과 조건부 추가 계산 중 하나를 택한다. 추가 계산에는 네 항 순차 선택이 정렬의 오답을 고치는 경우를 학습시킨다. 개별 경험과 관계 계수, 정정 뒤 재계산 경로를 함께 유지한다. 단순한 A·B 반복은 생략할 수 있다.
+2. [Mixture-of-Depths](https://arxiv.org/abs/2404.02258)의 층별 계산량 제한과 [CALM](https://arxiv.org/abs/2207.07061)의 신뢰도 기반 선택을 참고한다. 훈련·조정용 기기를 시험 기기와 분리한다. 미래 요청이나 실제 정답으로 실행 순위를 정하지 않는다. 동일 실행률의 무작위 선택, 항상 실행, 항상 생략, 과거 제거·반전, 출력 보정, 별도 외부 갱신과 비교한다. 모든 직접 계산에도 같은 입력·관측·학습·계수와 생략을 허용한다. 실측에는 후보를 고르는 비용도 넣는다.
+3. [Memory Layers at Scale](https://arxiv.org/abs/2412.09764)의 선택적 기억 접근을 참고해 조회 대상과 임시 버퍼를 줄인다. 선택한 행만 계산하는 경우와 모든 행을 직접 전개한 경우의 제약과 판독을 대조한다. 인덱스와 임시 버퍼가 늘면 계산량이 줄어도 RSS가 커질 수 있다. 학습부터 수정·복구까지의 총시간과 두 피크를 함께 검사한다. 세 논문은 설계 참고이며 RTM에 대한 효과는 별도 입증해야 한다.
+4. 동일 연산 직접 전개와의 동점은 검산으로만 쓴다. 서로 다른 강한 직접 대조보다 원시 두 단일·동시 정답이 모두 증가하고, 일반 답 손실과 조건별 역전이 없고, 독립 배선에서도 기준을 충족한 경우에만 4B 실측으로 진행한다. 그 단계에서도 원본·42층·기존 어댑터·선택 계산 직접 경로를 남겨 둔다. 입력 단축 없이 세 번 각각 총시간·전체 및 추가 피크가 모두 낮아야 한다. 상용 수준 판단에는 새로운 도구와 일반 대화에서의 보존 및 오류 복원도 필요하다. 고객 트래픽과 운영 배포는 별도 범위다.
