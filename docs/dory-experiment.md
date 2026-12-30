@@ -10,6 +10,7 @@
 
 | 구분 | 무엇을 확인했는가 |
 |---|---|
+| [확인 응답이 도구 정답을 잃게 하는 조건](#확인-응답이-도구-정답을-잃게-하는-조건) | [강도별 손익과 상한](dory-response-strength.md)으로 공개 답 보호와 목적지 선택의 영향을 구분했다. |
 | [마지막 확인 전에 기억을 고치면 달라지는 것](#마지막-확인-전에-기억을-고치면-달라지는-것) | [정정 시점과 응답의 효과](dory-correction-window.md)를 나누고 일반·도구 요청별 손익을 비교했다. |
 | [관계 선택의 근거를 고치면 달라지는 것](#관계-선택의-근거를-고치면-달라지는-것) | [행동을 고정한 비교와 비용](dory-support-update.md)에서 선택 갱신과 출력 보정의 효과를 분리했다. |
 | [전송을 계산하기 전의 경로 선택](#전송을-계산하기-전의-경로-선택) | 한 기기에서 두 경로 중 하나만 실행했다. [적중과 비용](dory-route-choice.md)에서 실제 선택과 가능한 선택의 상한을 분리했다. |
@@ -99324,3 +99325,108 @@ GREYSTONEPIPIT 234901001~4, FINCHBAYTERN 235001001~4. A. 360 B처럼 과거를 �
 ### 사전 등록 · BAYWOODLARK, SILVERCREEKAUK
 
 BAYWOODLARK 235101001~4, SILVERCREEKAUK 235201001~4. A에서 무시 대비 완전 반영은 일반 +166·도구 −68·동시 +56이었다. 완전 반영으로 놓친 도구 정답 69건 모두 수정 전 참조 보호에서 처음 공개 답이 강제됐다. 절반은 일반 +147·도구 −52·동시 +55였다. B. 같은 확인과 같은 응답에서 반영 강도를 확인 전에 정한다. 확인 종류 2개와 확인 직전 도구 확률 0.90 미만·이상으로 네 그룹을 구분한다. 359 A의 문턱 개발 기기와 분리한 +54·59의 16기기에서 각 강도로 두 질문을 함께 다시 판독한다. 동일한 관측에서 강도별 추론을 마친 뒤 개발 정답으로만 선택한다. 무시 대비 일반 순변화가 음수가 아니고 도구 순손실이 완전 반영 때의 절반 이하인 625가지 중 X·Y·동시 변화에 1·1·2를 곱한 합을 최대화한다. 완전 반영의 도구 순손실이 없으면 도구 순손실을 허용하지 않는다. 동점은 도구 이득·약한 강도 합·사전순이다. 시험에서는 강도를 재학습하지 않는다. 선택 강도 반전도 대조한다. 기기당 확인 수, A의 대조와 원시 정답 판정, 표본 크기 및 독립 반복을 유지한다. CPU 235133001~3에서 256·1,024쌍, 선택·같은 직접·전개·외부·무시·절반·완전 반영의 일곱 경로를 42회 직렬로 측정한다. 고정 강도에는 추가 선택 훈련을 부과하지 않는다. 4B 자원 측정은 정확도 기준을 통과해야 한다.
+
+### 왜 도구 정답을 잃는가
+
+[결론과 비용](dory-response-strength.md) · [유형별 표와 검산](dory-response-strength-tables.md) · [정정 시점 실험](dory-correction-window.md)
+
+**고정한 부분.** 과거 768건 중 1·64·192·320건의 응답 부호를 바꾸는 조건을 훈련마다 두 기기씩 배정한다. 손상 이력에서 발견한 집단과 두 항, 현재 384개 관측으로 최초 제안을 계산한다. 실제로 확인할 대상은 과거를 정정한 뒤 360 B의 규칙으로 정한다. 관계를 이동시켜 맞추는 정렬 경로와 네 항을 다시 찾는 경로의 선택에는 별도 개발 16기기에서 구한 문턱을 사용한다. 기기마다 최초 제안 수를 유지하고, 쌍 안에서는 한 좌표의 한 종류만 확인한다. 이미 공개 답으로 보호된 좌표를 고르지 않는다. 한 기기의 대조는 최초 제안과 보호, 수요, 조회 위치와 종류, 실제 응답을 공유한다. 정정·철회·재적용 때 다시 확인하지 않는다.
+
+**강도를 바꾸는 부분.** 확인 직전 도구일 확률을 $u_0$, 선택한 입력의 응답을 온전히 반영한 확률을 $u_1$이라 한다. 응답을 보기 전에 강도 $\alpha$를 정한다.
+
+$$
+u_\alpha=(1-\alpha)u_0+\alpha u_1,\qquad
+\alpha\in\{0,1/4,1/2,3/4,1\}.
+$$
+
+같은 위치와 종류를 선택한 상태에서 응답에 따라 $u_1$이 주어진다. 모든 강도에서 같은 호출을 실행하며 0은 그 응답의 반영만 생략한다. 초기 관계와 수정된 관계, 각 참조에서 방향·이름에 대한 조건부 질량을 동일하게 유지한다. 최초 보호 이외에 응답이 들어온 뒤 생기는 추가 보호는 각 강도에서 다시 계산한다.
+
+**순위와 공개 답.** 한 단계에서 도구일 때의 목적지 분포를 $Q$, 공개 답을 $p$라 하면 최종 목적지 질량은 $P=(1-u)e_p+uQ$다. 공개 답을 제외한 두 목적지 $i,j$에 대해 $P_i-P_j=u(Q_i-Q_j)$다. $u>0$이면 두 값의 순서는 유지된다. 모든 선택 좌표에서 이름별로 모아 계산한 분포와 다섯 이름을 직접 전개한 분포를 각 단계의 사용 표와 세 참조에서 대조했다. 확인이 도구 여부에 대한 확률만 바꾼다는 조건이 중요하다. 전송표가 달라지는 두 단계 사이에는 이 순위 정리를 적용할 수 없다.
+
+공개 답을 제외한 최선의 목적지를 $b$라 하면 공개 답에 대한 차이는
+
+$$
+D(u)=u(1+Q_b-Q_p)-1.
+$$
+
+$D(u)$는 응답 강도에 대해 일차식이다. $1+Q_b-Q_p>0$일 때 경계는 $1/(1+Q_b-Q_p)$다. 세 참조 중 하나라도 공개 답에 투표하면 그 좌표는 공개 답으로 고정된다. 투표만으로 고정되지 않아도 현재 전송표에서 공개 답을 고를 수 있다. 쌍별 제약과 공동 최빈의 허용오차 $10^{-12}$ 때문에 좌표별 최빈과 달라질 수 있어 이를 별도 집계했다. 비공개 1·2위 차이가 $2\times10^{-12}$ 이하인 경우도 센다.
+
+**손실 위치.** 이력 정정 뒤 고른 행동으로 받은 응답을 사용하되 최초 판독은 원본 이력과 원본 전송표에서 계산한다. 최초 제안이나 원본 판독에서 공개 답을 낸 좌표는 다음 판독까지 보호한다. 이후 전송표까지 고친 상태에서 참조와 사용하는 신호를 다시 적용한다. 최종 판독 전에 각 단계의 확률·질량 차이·보호와 답을 고정한다. 채점 후 무시 대조에서 맞았던 도구 답이 틀렸을 때 다음 순서에서 처음 해당하는 곳을 센다.
+
+1. 원본 세 참조에서 보호가 걸렸다.
+2. 원본 참조의 강제 없이 원본 판독이 공개 답을 냈다.
+3. 정정한 세 참조에서 보호가 추가됐다.
+4. 정정한 판독에서 공개 답을 골랐다.
+5. 최종 답은 여전히 비공개 목적지다.
+
+처음 걸린 곳만으로 원인을 단정하지 않는다. 원본과 최종 각각의 신호와 참조에서 $D<0$인 조합을 함께 센다. 여러 곳에서 공개 답이 우세했다면 처음 보호를 해제해도 같은 결과가 나올 수 있다. 출력 보정 대조에서는 강도 0의 최초 상태와 보호를 모두 유지하고 최종 질량에 $(u_\alpha-u_0)(Q-e_p)$만 더한다. 그 값과 변경된 확률에서 같은 보호를 강제한 직접 판독을 대조한다. 이 경로는 내부 보호를 바꾸는 효과까지 재현하지는 않는다.
+
+### 강도 선택과 사후 상한
+
+A의 주 경로는 50%다. B는 확인 종류와 확인 직전 확률 0.90 미만·이상으로 나눈 네 그룹에 다섯 강도를 배정한다. 현재의 숨은 유형이나 정답을 선택 특징으로 쓰지 않는다. 공통 문턱을 학습한 기기와 분리한 16개 개발 기기에서 각각 실제로 얻은 응답을 고정한다. 한 쌍에서 확인하는 좌표가 최대 하나이므로 그 좌표의 그룹이 쌍의 강도를 결정한다. 각 강도에서 두 좌표를 함께 다시 계산하고 판독을 마친 뒤에만 개발 정답을 연다.
+
+무시 대비 일반·도구 정답 변화를 $G,T$, 완전 반영의 도구 변화를 $T_1$이라 둔다. $G\ge0$이고 $2T\ge\min(0,T_1)$인 배정 중 $\Delta X+\Delta Y+2\Delta J$를 최대화한다. $J$는 두 답을 모두 맞힌 쌍 수다. 같으면 도구 정답 변화가 크고 강도 합이 작은 순서, 이후 사전순이다. 625가지를 전부 검산한다. 무시가 언제나 가능하다. 개발 제약은 시험 자료에서 보장되지 않는다. 시험마다 학습된 선택의 답과 보호가 고정 강도 판독을 쌍별로 모은 결과와 같은지 검증한다. 반전 대조는 학습된 강도를 $1-\alpha$로 바꾼다.
+
+채점 후에는 다섯 강도에서 관측된 변화에 한정해 정답을 아는 선택의 상한을 계산한다. 한 쌍의 X·Y·동시 변화가 $(x,y,j)$일 때 같은 누적 X·Y에서 동시 변화가 가장 큰 값만 남긴다. 별도 계산에서 누적 일반 변화마다 도구 변화의 최대를 남긴다. 두 계산을 반대 순서로 순회하며 지배되는 결과를 제거하는 방법으로 재검산한다. 원래 행동과 다섯 강도를 고정한 범위에 한정된 결과다. 다른 입력, 다른 전송표, 연속적인 강도 전체에 대한 불가능성은 증명하지 않는다.
+
+### 재현과 다음 실험
+
+macOS 로컬 CPU에서 Python 3.13.13, NumPy 2.5.5를 사용했다. 등록과 구현을 별도 커밋으로 고정했다. 아래에서 두 행씩 A와 B의 최초와 독립 반복이다. 각각 고정한 구현의 git archive로 실행하고, 결과를 고정한 뒤 별도 임시 경로에서 바이트를 대조했다. 추가 CPU 기록은 시간과 RSS 자체가 반복 때 달라지므로 산술·답·시도·정정의 일치를 검사한다. 데이터는 전부 새 합성 도구에서 생성했다. 과거 GB10의 문항·이력·모형·활성값·관측·점수를 가져오지 않았다. 이 절의 명령은 이번 합성 시험만 재현하며 과거 원본의 보존과 외부 재현 한계를 바꾸지 않는다.
+
+**난수 분리.** 각 배선의 시작점은 최소 100,000 단위로 분리하고, 4시드마다 조건은 100 간격이다. B의 CPU 시작점은 +32000, 단위 검사는 CPU가 있는 본 소스의 경우 +65000, 그 밖에는 +55000이다. 모든 훈련·시험에서 기준 모형의 세 기점은 시드 +50에 +2000·10000·20000을 더한다. 조건의 표지·생성 기점과 구분한다.
+
+- 초기 환경·기준 기기·입력·시점 훈련·기기 응답·수요·실패·요금은 +1000·3000·4000·5000·6000·7000·8000·9000·11000이다. 이름은 +12000이며 개발 장치의 이름은 +15000·17000이다. 첫 배선의 생성·추정·채점은 +14000·16000·18000이다.
+- 과거 표지와 시험 표지는 +10000·19000, 훈련 전송 생성·추정은 +20000·22000이다. 시점 개발용 후속 표는 +21000·23000, 시점 개발용 첫 표는 +27000·29000이다. 본 검사 응답은 +24000, 후속 생성·추정·채점은 +26000·28000·30000이다.
+- +31000의 자식 0은 과거 학습 사건, 1은 공통 배선, 2·3은 과거와 현재 속성, 4는 집단, 5·6은 과거 응답과 설정, 7은 추가 열, 8·10은 현재 응답과 설정이다. 자식 20은 세 번째 집단과 추가 입력이다. 자식 21은 별도 감지기 오차, +50의 자식 22는 별도 감지기의 신뢰도 훈련이다. 자식 34는 전송 행을 방향별로 나눠 봉인한다. 모든 시험에서 자식 32·33은 집단과 입력 이동량을 정한다. 독립 과거에서는 +30으로 옮긴 기기에서 과거 배선·과거 발생 규칙과 응답을 만들고, 원래 기점의 자식 6에서 설정과 행을 뽑는다. 이때 과거 기기의 +10000·20000·22000과 +31000의 자식 1·2·4·5·7·20만 +30의 적용을 받는다. 같은 기기의 여러 정책과 철회에서는 같은 배선과 사건을 의도적으로 재구성한다.
+- 각 훈련에서 환경 번호를 k = 0,…,7, 시작 시드를 s라 하면 기기 이동 조건은 (2(s−1)+k+⌊k/4⌋) mod 4, 실제 전송 규칙은 (s+k−1) mod 4다. 각 훈련 안에서는 각 이동 조건이 두 번, 한 배선 안에서는 두 조건의 모든 조합이 두 번씩 나타난다. 한쪽 이동의 경우 k가 4 미만이면 집단, 나머지는 입력을 옮긴다. 이동과 크기·상황의 일부 조합은 연동된다.
+- 매 훈련에서 시험은 0과 독립 과거 +30, 두 시험의 문턱 개발은 +40과 +45 및 독립 과거 +70과 +75, 공통 기준 학습은 +50이다. 각각 기기 k에 대해 100k를 더하며 공통 기준 학습은 훈련당 한 번이다. 두 시험 모두 각 훈련 기점에서 기준 모형과 정책 계수를 개발과 시험에 공유한다. 문턱은 각자 개발 기기에서 다시 구한다. 관측 및 결정은 각 기기에서 다시 생성한다. B의 별도 강도 개발은 +54와 +59, 그중 독립 과거는 +84와 +89다. 이 기점은 기준 모형과 최초 문턱의 학습, 시험, 다른 기기의 생성과 분리했다. 공통 정책은 각 기기의 기존 훈련에서 가져온다.
+- 두 시험에서 모두 +31000의 자식 53으로 손상 강도를 여덟 기기에 배분하고 기기별 자식 51로 사건 순서를 고정한다. 자식 53의 순열은 같은 훈련 안에서 의도적으로 공유한다.
+- A와 B는 각각 두 독립 배선에서 4훈련×8기기×256쌍이다. B의 직렬 CPU 계측은 235133001~235133003에서 기기당 256쌍과 1,024쌍의 일곱 경로다. 크기를 바꿀 때 같은 기기와 훈련을 사용한다. 같은 입력에서 내부 계산을 비교했다. 입력 길이는 기기별 과거 768·현재 384건과 두 질문씩인 쌍 수로 맞췄다. 토큰 단위 시험이 아니다. CPU 계측의 실행 순서는 크기와 훈련별로 회전하지만 순서 효과가 완전히 상쇄되지는 않는다.
+
+**구현 고정 전 검사.** A의 첫 단위 검사에서 출력 보정 대조를 재적용할 때 이전 실험의 출력 보정용 전송을 한 번 더 적용해 복원 검사에 실패했다. 최초 적용과 동일하게 주 경로 신호를 복원한 다음 확률에 해당하는 최종 점수만 바꾸도록 수정했다. 시험 배선을 실행하기 전에 이 수정을 마쳤다.
+
+**비용 범위.** B는 고정 강도와 강도를 학습하는 경우의 훈련을 별도 프로세스에서 실행했다. 공통 매개변수와 문턱이 일치하는지 확인했다. 고정 경로에는 추가 16기기 개발 비용을 넣지 않았다. 같은 훈련 기점의 처리 실행들에서 해당 학습을 한 번 공유하며 학습 포함 지표에는 각 경로에 학습 한 번을 전액 더했다. 처리 시간에는 학습 결과 입력과 복원, 요청 생성·관측·확인·판독·정정·철회·재적용·복원 검사와 채점이 포함된다. 프로세스 시작, 모듈 로드와 결과 직렬화·출력은 제외했다. 전체 피크는 프로세스 최고 RSS, 추가 피크는 시작 시점까지의 최고 RSS 대비 증가량이다. 순차 실행이므로 두 단계의 각 피크 중 큰 값으로 집계했다. 시간·피크 측정은 모두 직렬로 진행했다. 최종 대조에서는 비용을 재지 않는 배선의 재현만 병렬로 실행한다. 각 구현과 독립 반복에서 얻은 새 로컬 합성 결과는 다음 명령으로 대조할 수 있다.
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| greystonepipit | [80adad255](https://github.com/JDeun/relational-tool-memory/commit/80adad2553a98cf3b373acc9de4c060e6e3738f2) | [cc87645fa](https://github.com/JDeun/relational-tool-memory/commit/cc87645faec0b94c5970c5a3a8b90429b4038f2a) | [65a8a9283](https://github.com/JDeun/relational-tool-memory/commit/65a8a928320dc4beb81c512da4e01ba6dc6bfb18) | [코드](../research/evaluations/rtm_repair_memodaydory_greystonepipit.py) · [검사](../tests/test_repair_memodaydory_greystonepipit.py) · [결과](../research/results/rtm-dory2-greystonepipit-80adad255/greystonepipit.json) |
+| finchbaytern | [80adad255](https://github.com/JDeun/relational-tool-memory/commit/80adad2553a98cf3b373acc9de4c060e6e3738f2) | [cc87645fa](https://github.com/JDeun/relational-tool-memory/commit/cc87645faec0b94c5970c5a3a8b90429b4038f2a) | [eb7cdfbd8](https://github.com/JDeun/relational-tool-memory/commit/eb7cdfbd8b24c87be0aba7acc48c01b9c229a9ae) | [코드](../research/evaluations/rtm_repair_memodaydory_finchbaytern.py) · [검사](../tests/test_repair_memodaydory_finchbaytern.py) · [결과](../research/results/rtm-dory2-finchbaytern-80adad255/finchbaytern.json) |
+| baywoodlark | [c2a590c9d](https://github.com/JDeun/relational-tool-memory/commit/c2a590c9daa4a777b8f10a30f4eaca1906ed2e01) | [2518f0e40](https://github.com/JDeun/relational-tool-memory/commit/2518f0e4092123301a613d33f2c10f5aaab5eb7f) | [c530771af](https://github.com/JDeun/relational-tool-memory/commit/c530771af1c5fc37bc226bacd53b95e407ee0000) | [코드](../research/evaluations/rtm_repair_memodaydory_baywoodlark.py) · [검사](../tests/test_repair_memodaydory_baywoodlark.py) · [결과](../research/results/rtm-dory2-baywoodlark-c2a590c9d/baywoodlark.json) |
+| silvercreekauk | [c2a590c9d](https://github.com/JDeun/relational-tool-memory/commit/c2a590c9daa4a777b8f10a30f4eaca1906ed2e01) | [2518f0e40](https://github.com/JDeun/relational-tool-memory/commit/2518f0e4092123301a613d33f2c10f5aaab5eb7f) | [f6efde7ad](https://github.com/JDeun/relational-tool-memory/commit/f6efde7adca103c2ae9099022030534d7564e60b) | [코드](../research/evaluations/rtm_repair_memodaydory_silvercreekauk.py) · [검사](../tests/test_repair_memodaydory_silvercreekauk.py) · [결과](../research/results/rtm-dory2-silvercreekauk-c2a590c9d/silvercreekauk.json) |
+
+[CPU B 42회](../research/results/rtm-dory2-baywoodlark-cpu-c2a590c9d/measurements.json) · [9ace50a12](https://github.com/JDeun/relational-tool-memory/commit/9ace50a12c83868144b3ebdf01ddfe520575eb9e) · SHA256 `91288c7c5d9aafd6a25bf6c91e74daa3b8af113b844b37461b2241b5954724b8`
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_greystonepipit.py > "$tmp/greystonepipit.json"
+cmp "$tmp/greystonepipit.json" research/results/rtm-dory2-greystonepipit-80adad255/greystonepipit.json
+python3 research/evaluations/rtm_repair_memodaydory_finchbaytern.py > "$tmp/finchbaytern.json"
+cmp "$tmp/finchbaytern.json" research/results/rtm-dory2-finchbaytern-80adad255/finchbaytern.json
+python3 research/evaluations/rtm_repair_memodaydory_baywoodlark.py > "$tmp/baywoodlark.json"
+cmp "$tmp/baywoodlark.json" research/results/rtm-dory2-baywoodlark-c2a590c9d/baywoodlark.json
+python3 research/evaluations/rtm_repair_memodaydory_silvercreekauk.py > "$tmp/silvercreekauk.json"
+cmp "$tmp/silvercreekauk.json" research/results/rtm-dory2-silvercreekauk-c2a590c9d/silvercreekauk.json
+python3 research/evaluations/rtm_repair_memodaydory_baywoodlark.py verify research/results/rtm-dory2-baywoodlark-cpu-c2a590c9d/measurements.json
+```
+
+비용을 새로 측정하려면 같은 셸에서 다음을 실행한다.
+
+```sh
+python3 research/evaluations/rtm_repair_memodaydory_baywoodlark.py measure > "$tmp/cpu.json"
+python3 research/evaluations/rtm_repair_memodaydory_baywoodlark.py verify "$tmp/cpu.json"
+```
+
+### 다음 실험에서 가를 질문
+
+이번 확인은 도구일 확률을 바꾼다. 다음에는 같은 횟수와 비용에서 **어느 목적지가 맞는지**를 바꿀 수 있는 확인을 시험한다.
+
+1. 선택 시점에 허용된 입력과 응답을 열거한다. 기존 유형 확인 중 하나를 다른 확인으로 바꿀 수 있는 기기에서만 비교한다. 이미 같은 입력을 확인한 경우는 제외하고 교체 가능한 수와 불가능한 수를 모두 기록한다. 추가 조회를 붙이지 않는다.
+2. 공개 이력과 관측으로 경쟁하는 두 관계 가설을 만들고, 가설마다 어느 입력에서 응답 예측이 달라지는지 계산한다. 두 가설이 같은 분포를 주는 입력을 음성 대조로 둔다. 반대 방향을 가리키는 두 목적지를 같은 사전확률로 둔 작은 양성 대조로 응답 후 순위 전환부터 검산한다. 인위적인 대조와 새 무작위 배선의 성과를 구분한다.
+3. 도구일 확률과 최초 보호를 고정하고, 실제 확인의 응답으로 방향이나 관계 가설의 가중치만 먼저 갱신한다. 유형 확인만 하는 대조와 비교한다. 가설 구분이 불가능하거나 응답을 받지 못하면 근거 없는 갱신을 피하고 실패 비용은 포함한다. 응답이 목적지 순위를 바꿨는지, 그중 기존 정답을 잃거나 되찾은 수를 확인한다.
+4. 같은 응답을 사용한 직접 계산·출력 보정·외부 재적합을 별도로 비교한다. 일반 요청 보호, 미관측 도구 요청의 손익, 정정·철회·재적용 복원과 자원 비용을 유지한다. 동일한 연산을 직접 실행해 얻은 동점은 내부 구조의 우위로 세지 않는다.
+
+같은 예산에서 그런 연산을 호출할 수 없다면 그 원인을 먼저 기록한다. 채점 전에는 현재 유형·숨은 방향·실제 목적지나 선택하지 않은 입력의 응답을 추론에 사용하지 않는다. 기존 도구에 제공되지 않는 연산을 추가한 경우엔 분리된 합성 검증으로 보고한다.
