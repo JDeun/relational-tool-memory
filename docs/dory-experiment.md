@@ -107895,3 +107895,292 @@ PLUMRIDGEHAWK 301301001~8, NORTHCOASTDOVE 301401001~8. F. 31칸에서 저장한 
 ### 사전 등록 · WILLOWSTONECHAT, MOSSYDELTAAUK
 
 WILLOWSTONECHAT 301501001~8, MOSSYDELTAAUK 301601001~8. G. D·E의 전이율 조정보다 이관 근거의 수용량을 조절하는 쪽이 나은지 본다. 31칸 고정 전이(C의 절단) 직전 과거 응답의 최초 혼합 분포 U와 무시 분포 V를 pU+(1−p)V로 합친다. p는 절편, 두 분포의 총변동거리, U의 해석 부호합 절댓값에 대한 시그모이드다. 학습한 신뢰도가 초기 내부 분포만 정하고 이후에는 두 필터를 보존하지 않는다. 같은 개발 이력에서 선택한 요청으로 Adam 0.03, 16회, 영 초기값, 평균 답 Brier로 31칸·40칸과 절편만 쓰는 31칸을 각각 학습한다. 세 경로 및 U만 쓰는 31칸·40칸이 각각 직접 요청을 고른다. 주 경로 요청에는 p의 반전, 고정 절반, 무시, 최초 혼합 31칸과 같은 p의 40칸 판독을 더한다. 미분용 확률 전개와 실행 전개를 검산하고 정정 시 신뢰도를 다시 계산하며 철회·재적용한다. 새 평가의 신뢰도를 정상·한 곳 반전·전체 반전으로 나누어 비교한다. 정상에서 두 오류보다 모두 높고, 모든 성능 대조보다 두 단일·동시 적중과 Brier 개선·서비스 하나 제외 동시 우위가 두 범위에서 필요하다. A와 같은 수·배정, 학습 요청 (135,k)·오프셋, 검사 301566001과 +50000·+60000 각 하나.
+
+### 같은 질문을 다른 기억으로 읽기
+
+[401회차](dory-paired-rewards.md)에서 정책과 판독을 함께 바꾸면 고정 전이와 동시 적중 수가 같았다. 그때 얻고 잃은 질문을 새 시험에 다시 넣지 않았다. [새 시험의 결과](dory-crossed-policies.md)는 독립적으로 만든 서비스에서 같은 현상이 나타나는지를 다룬다.
+
+M은 401 F의 8회 고정 훈련과 추론용 축약을 적용한 전이다. F는 같은 이관 자료와 같은 40칸에서 시작해 전이율만 고정한다. F 자체에는 신경망이 없다. 매번 각 정책이 고른 요청 하나에 대해서만 서비스가 응답하며 한 정책의 요청을 처음부터 두 전이로 읽는다. 원래 순환망과 독립 행렬 전개로 축약 경로의 상태와 답을 대조한다. 추가로 MM과 같은 요청에서 직전 은닉을 모두 없애거나 한 갈래를 제거·반전하는 조작을 수행한다. 40칸은 유지한다. 외부 재투영과 판독 보정에는 같은 개발 관측과 초기화를 주고 별도로 학습한다.
+
+첫 글자는 질문 정책, 둘째는 판독이다. 동일한 질문 시점마다 MM, MF, FM, FF가 두 답을 모두 맞혔는지를 비트 0~3에 저장한다. 첫 질문 분기 전까지 양쪽의 관측과 두 판독의 상태·출력이 같은지 검사한다. 분기 뒤의 차이에는 이후의 정보와 환경 변화가 모두 포함된다.
+
+네 경로의 적중 수를 순서대로 A, B, C, D라 한다. 정책의 평균 기여는 (A−C+B−D)/2, 판독의 평균 기여는 (A−B+C−D)/2다. 둘의 합은 A−D다. 상호작용 A−B−C+D는 다른 쪽을 바꾸면 효과가 얼마나 달라지는지 보여 준다. 기여 합계에 다시 더하지 않는다. 같은 분해를 첫째·둘째 적중에도 적용한다.
+
+### 같은 사전분포에 도달하는 이력
+
+첫 시도는 [등록](https://github.com/JDeun/relational-tool-memory/commit/376c6e853e423b0e6395a1e232bfd2139f505dd6) 후 [검산 중단](https://github.com/JDeun/relational-tool-memory/commit/22c630d5d126ae7862d2c4d9bb5dc50021225c95)으로 폐기했다. 교환 이후의 상태를 비교할 때 한쪽은 2×10×2이고 다른 쪽은 길이 40이었다. 검산을 고쳐 두 쪽을 같은 모양으로 펼치고 별도 단위 검사를 추가했다. 이후 새 서비스에서 같은 가설을 다시 등록했다.
+
+B에서는 같은 배선과 초기 난수를 가진 서비스 두 개에서 첫 네 번의 요청을 각각 첫 번째와 두 번째로 고정한다. 같은 위치에 부호가 반대인 실제 요청이다. 부호열을 뒤집어도 최근 두 부호가 같은지 여부는 같다. 그 뒤에는 각 복제본에서 고정 전이로 요청을 고른다. 두 과거의 공개 우도표와 이관 응답, 5회 직전 사전분포, 5회의 요청 번호·부호·응답·관측 우도·마스크·판독표가 정확히 일치하고 은닉만 다른 경우를 따로 본다. 실제 환경이 그동안 받은 개입은 서로 다르고 숨은 원인이 같다고 간주하지 않는다. 두 경로는 서로의 이력을 입력받지 않는다.
+
+일치한 쌍에서는 5회 직전의 순환 은닉만 상대의 것으로 바꾸고 각자 관측을 재생하는 별도 대조를 둔다. 5회 답은 같아야 하고 6회 직전 사전분포는 상대 경로의 것과 일치해야 한다. 6회부터는 실제 입력이 달라질 수 있으므로 교환 효과는 반드시 같은 경로 안에서 비교한다. 비일치 쌍에서는 교환 대조를 원래 답과 같게 둔다. 양방향 점수는 같은 쌍의 두 경로이므로 독립 표본 수를 늘리지 않는다.
+
+### 분할마다 남길 정보와 한 단계 오차
+
+모드와 해석을 각각 m, h라고 하고 X=(−1)ᵐ, Y=(−1)ʰ X라 두었다. 각 분할에서 A는 총질량, B는 X의 가중합, D는 Y의 가중합, C는 XY의 가중합이다. x,y가 ±1일 때 해당 질량은 (A+xB+yD+xyC)/4이다. 이 값이 음수가 아니려면 −A+|B+D| ≤ C ≤ A−|B−D|여야 하고 이 조건이면 충분하다.
+
+후보의 공개 마스크가 꺼지면 W=B, 켜지면 W=D다. 후보를 통과하는 두 모드 질량은 (A±W)/2이므로 질문 선택과 현재 판독에는 A,B,D만 필요하다. 선택한 요청에서 두 모드의 관측 우도 평균을 α, 차의 절반을 β라 한다. W를 제외한 부호합을 V라 할 때 정규화 전 사후는 다음과 같다.
+
+```text
+A′ = αA + βW
+W′ = βA + αW
+V′ = αV + βC
+C′ = αC + βV
+```
+
+모든 분할의 A′ 합 N으로 나누고, 이전 실험의 세 분할 치환을 0.9, 0.05, 0.05 비율로 섞는다. 모드 반전 확률 0.42는 B와 D만 0.16배로 줄인다. 40개를 유지하는 버전은 그대로 전개한 것과 일치해야 한다. 30개는 분할 내 독립을 가정해 C를 BD/A로 대체한다. A=0인 분할은 B=D=C=0으로 둔다. 구현에서는 0으로 나누지 않게 분모의 하한을 10⁻³⁰⁰으로 둔다. 31개는 전체의 c=ΣC를 남겨 A c를 위 구간으로 자른다. 둘 다 근사다. 예를 들어 A=1, B=D=0일 때도 C=1과 −1이 가능하다. α=0.5, β=0.25이면 현재 답을 읽는 분포는 같지만 다음 반대 마스크에서 쓰는 부호합은 분할 치환 전 +0.08과 −0.08로 갈린다.
+
+한 번의 사영에서 V′의 오차는 β(Ĉ−C)다. 정규화 상수와 현재 관측의 W′는 공통이다. 치환 혼합은 절댓값 합을 늘리지 않는다. 모드 전이를 거쳐 다음 마스크에서 보이는 두 질량의 총변동거리는 따라서 0.16 Σ |β| max(|C하한−Ĉ|, |C상한−Ĉ|) / (2N) 이하다. 이 상한을 δ라 한다. 고정된 후보의 기대 적중 점수는 관측 뒤 가능한 답 규칙 중 최고의 기대 적중이므로 δ 이내로 변한다. 1위와 2위의 간격이 2δ+10⁻¹⁰보다 크면 선택을 유지한다. 같은 마스크와 같은 전체 공개 표가 있는 중복 후보는 앞쪽 하나로 다룬다.
+
+검산할 때 매 단계에서 정확한 40칸으로 돌아가 그 시점에만 한 차례 31칸으로 압축해 본다. 각 이력에서 다음 요청이 있는 19개 시점에만 판정한다. 여러 단계의 누적 오차나 응답을 본 뒤의 최빈 답에 적용되는 보장이 아니다.
+
+### 부호가 있는 증거를 시간에 따라 학습하는 전이
+
+D에서는 추가 요청에서 모드 부호가 관측 우도에 얼마나 기여했는지 e=ΣβW/ΣαA를 계산한다. s는 이번에 선택한 부호 ±1, u는 직전 부호다. 이관 직후 u와 r을 0으로 둔다. 다음 상태를 만들 때만 아래 값을 사용한다.
+
+```text
+r ← 0.8r + u e
+ρ = 0.16 + 0.6 tanh(θ₀ + θ₁e + θ₂s r)
+u ← s
+```
+
+모드 반전율은 (1−ρ)/2이다. ρ로 B와 D를 곱하고 분할 치환과 상관 압축은 C처럼 수행한다. 누적값을 사용하지 않는 외부 경로는 매번 r=u e를 넣고 세 계수를 별도로 학습한다. 제거·반전은 주 계수에서 r 대신 0이나 −r을 넣는다. 판독 전용은 이전의 학습 전이를 다음 답에 적용하지만 지속 분포에는 고정 전이를 쓴다.
+
+실제로 고른 요청을 모두 고정한 개발 이력에서 0으로 시작한 세 계수를 Adam 0.03으로 16번 갱신한다. 첫 시점에는 e를 계산할 수 있지만 이전 부호가 없어 r은 0이다. 같은 관측에서 미분용 40개 확률 전개와 실행용 부호합 전개의 상태·확률·최빈 답을 대조한다. 주 경로의 이력별 지속 상태는 31개에 r과 u를 더한 33개이고 세 계수는 공유한다. 이 수는 검산용 배열·공통 상수·이관 원기록과 임시 값을 제외한 것이다.
+
+### 과거 부호의 효과가 지연될 가능성
+
+E는 직전 두 부호 u,v와 이번 부호 s로 j=(s+u+v)/3을 구한다. 직전 j를 w로 두고 이관 후 u,v,w,r은 모두 0에서 시작한다. 다음 상태를 만들 때 r←0.8r+w e, ρ=0.16+0.14 tanh(θ₀e+θ₁jr+θ₂|e|jr)로 계산한 다음 w←j, v←u, u←s로 갱신한다. 메모리와 새 근거가 모두 0이면 ρ는 0.16이다. 부호 유지 계수 ρ는 0.02~0.30이므로 반전 확률은 0.35~0.49 사이다. 현재 e가 0이어도 누적된 근거는 남을 수 있다. 업데이트가 관측한 과거의 부호만 쓰는지 확인한다. 각 이력에 31개와 네 개의 값이 필요하며 세 개의 학습 계수를 공유한다. D의 대조와 반복·학습 예산을 유지하고, 같은 자료로 다시 훈련한 D의 판독을 E의 요청에서도 비교한다.
+
+### 전체 해석의 부호합을 보존하기
+
+분할별 독립 추정 H=BD/A에서 출발한다. c가 ΣH 이상이면 상한을, 아니면 하한을 L로 택한다. λ=(c−ΣH)/Σ(L−H)를 사용해 C=H+λ(L−H)로 복원한다. 입력 상태에서 c가 가능 범위에 있으면 0≤λ≤1이고 각 분할이 유효하고 합도 c다. |c−ΣH|가 10⁻¹⁵ 미만이면 λ=0을 쓴다. 검사 허용오차는 10⁻¹⁰이다. 조건부 독립과 경계 사이의 선형 보간이며 잊은 분할별 C의 정확 복원을 뜻하지 않는다. 사전 등록에서 전이율이라 부른 0.16은 부호 유지 계수 ρ=1−2z다. 모드 반전 확률 z는 0.42이고 분할 치환 가중치는 C와 같은 0.9, 0.05, 0.05다. 독립 검산은 복원한 분포에서 네 질량을 펼쳐 전이한다.
+
+추가 대조로 401 A의 두 필터를 사용했다. 두 필터의 예측 우도에 따라 다음 관측 전까지 최초 혼합 쪽의 지지도를 갱신한다. 0.45 미만에서 과거를 배제하고 0.55 초과에서 모두 반영한다. 그 사이에서는 지지도만큼 섞는다. 0.45 미만에서 다시 0.45 이상으로 돌아온 이력 수를 비교한다.
+
+다음은 실험 이력에서 나온 관측이 아닌 대수적 반례다. 두 분할의 (A,B,D,C)가 (0.02,0.0032,−0.0032,−0.02), (0.98,0,0,0.98)이고 나머지 질량이 0이면 c=0.96이다. 두 분할 모두 가능한 구간을 만족한다. 그러나 A c를 자를 때 첫 분할의 0.0192가 상한 0.0136으로 바뀌고 두 번째는 0.9408로 남아 합이 0.9544가 된다. 이번 평가에서 절단 손실이 거의 없었던 것만으로 일반적인 합계 보존을 결론 낼 수 없다.
+
+반대로 이전 단계의 모드 전이 뒤에는 |B|, |D|가 각각 |ρ|A 이하다. 치환이 음수 없는 질량 보존 혼합이고 모드 반전 전의 부호합 절댓값은 총질량 이하기 때문이다. 따라서 |c|≤1−2|ρ|면 모든 분할에서 A c가 가능한 구간 안에 있어 절단을 생략해도 된다. ρ=0.16에서는 |c|≤0.68이다. 이 조건을 이관 직후에 자동으로 가정하지 않는다. 또한 분할 치환은 총합을 보존하므로 31칸에 기록할 c는 치환 전 C′의 합을 N으로 나눠 바로 구할 수 있다. 분할별 C에 치환을 적용하는 한 갈래를 생략할 수 있다. 두 최적화는 이번 수치 실험 후에 유도한 것으로 별도 실행 검증과 비용 비교가 필요하다.
+
+절단을 생략하는 경우에는 c의 다음 값이 (c ΣαA+ΣβV)/N이다. 여기서 N>0이고 V는 C의 유도에서 정의한 관측 마스크 반대편의 부호합이다. 절단이 필요한 분할에는 실제로 절단된 값을 써야 한다. 경계에서 반올림 오차를 감안하고 정정 후 초기 상태는 이전 전이를 거친 것으로 가정하지 않는다. 이 유도에서 보존하는 대상은 기존 31칸 계산이다.
+
+### 과거를 처음 받아들이는 시점에서 학습하기
+
+이관 네 건을 여섯 설명으로 섞은 초기분포 U와 응답을 무시한 V를 만든다. 입력은 상수 1, U와 V의 총변동거리, U에서 해석 부호합의 절댓값이다. 세 계수와 내적한 뒤 시그모이드를 적용해 p를 얻는다. pU+(1−p)V를 31칸에 기록한 뒤에는 두 분포를 따로 갱신하지 않는다. 이후에는 고정 전이를 사용한다. 이 수치는 사용량을 학습한 값이다. 과거가 정상일 확률로 해석하지 않는다.
+
+40칸에서 같은 특징을 쓰는 대조와 절편만 있는 31칸도 같은 실제 개발 이력으로 별도 학습한다. 세 경로에 대해 40칸 미분 전개와 부호합 실행을 비교한다. 정정 후에는 원기록으로부터 초기분포와 p를 다시 만든다. 같은 요청의 답만 p로 섞는 것과 달리 첫 상태가 바뀌므로 다음 요청도 달라질 수 있다.
+
+### 판정 범위
+
+독립 전개는 같은 정보와 전이식을 사용한다. 상태·확률의 최대 절대 차이 10⁻¹⁰ 미만과 최빈 답 일치가 수치 검사의 기준이다. 그 경로는 성능 우위를 비교하는 별도 경쟁 모형에서 제외한다. 대표 경로의 이관 응답 정정과 철회·재적용은 추가 관측 없이 같은 요청을 재생해 상태와 답의 바이트 일치를 검사한다. 과거 정정이 이후 요청 자체를 어떻게 바꾸는지는 이 재생만으로 알 수 없다. 단일과 동시 적중, Brier, 같은 서비스의 이력을 통째로 뺀 결과를 각각 비교했다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| ashmerepipit | [b3284eb50](https://github.com/JDeun/relational-tool-memory/commit/b3284eb50cbbbb6a0565c535c1b0d1a2aa51780a) | [6d1bc6fbf](https://github.com/JDeun/relational-tool-memory/commit/6d1bc6fbf6c491ae5f069cc4fb5daeb06af940d6) | [59516d285](https://github.com/JDeun/relational-tool-memory/commit/59516d285497a961b6fed33a4c4e10a0184f0fd2) | [코드](../research/evaluations/rtm_repair_memodaydory_ashmerepipit.py) · [검사](../tests/test_repair_memodaydory_ashmerepipit.py) · [결과](../research/results/rtm-dory2-ashmerepipit-b3284eb50/ashmerepipit.json) |
+| winterdocktern | [b3284eb50](https://github.com/JDeun/relational-tool-memory/commit/b3284eb50cbbbb6a0565c535c1b0d1a2aa51780a) | [6d1bc6fbf](https://github.com/JDeun/relational-tool-memory/commit/6d1bc6fbf6c491ae5f069cc4fb5daeb06af940d6) | [6cf4e0c5c](https://github.com/JDeun/relational-tool-memory/commit/6cf4e0c5c7c0a820b896ebf3010a408b0475b7b0) | [코드](../research/evaluations/rtm_repair_memodaydory_winterdocktern.py) · [검사](../tests/test_repair_memodaydory_winterdocktern.py) · [결과](../research/results/rtm-dory2-winterdocktern-b3284eb50/winterdocktern.json) |
+| nightglenrail | [db4e13074](https://github.com/JDeun/relational-tool-memory/commit/db4e13074f7da20052ac01d4adddd89bbe29d25c) | [9155dcd7e](https://github.com/JDeun/relational-tool-memory/commit/9155dcd7ecba187cebc87d774fb7b06bb778bb1d) | [fc1e3f393](https://github.com/JDeun/relational-tool-memory/commit/fc1e3f39355540669485121ae7bd63d74af4c5b4) | [코드](../research/evaluations/rtm_repair_memodaydory_nightglenrail.py) · [검사](../tests/test_repair_memodaydory_nightglenrail.py) · [결과](../research/results/rtm-dory2-nightglenrail-db4e13074/nightglenrail.json) |
+| goldshoalwren | [db4e13074](https://github.com/JDeun/relational-tool-memory/commit/db4e13074f7da20052ac01d4adddd89bbe29d25c) | [9155dcd7e](https://github.com/JDeun/relational-tool-memory/commit/9155dcd7ecba187cebc87d774fb7b06bb778bb1d) | [4405981c7](https://github.com/JDeun/relational-tool-memory/commit/4405981c76bb9f279f254ca04dd88f8d7edf6b06) | [코드](../research/evaluations/rtm_repair_memodaydory_goldshoalwren.py) · [검사](../tests/test_repair_memodaydory_goldshoalwren.py) · [결과](../research/results/rtm-dory2-goldshoalwren-db4e13074/goldshoalwren.json) |
+| blueheathfinch | [7fa92b388](https://github.com/JDeun/relational-tool-memory/commit/7fa92b38832787971a80862e2c5f420f8dde099c) | [ae22695cf](https://github.com/JDeun/relational-tool-memory/commit/ae22695cfbc36c0ce64837c1931da46c1ef163f7) | [b39c59051](https://github.com/JDeun/relational-tool-memory/commit/b39c59051e0e95bdd134bee369417ad867f20bcb) | [코드](../research/evaluations/rtm_repair_memodaydory_blueheathfinch.py) · [검사](../tests/test_repair_memodaydory_blueheathfinch.py) · [결과](../research/results/rtm-dory2-blueheathfinch-7fa92b388/blueheathfinch.json) |
+| beechlakejay | [7fa92b388](https://github.com/JDeun/relational-tool-memory/commit/7fa92b38832787971a80862e2c5f420f8dde099c) | [ae22695cf](https://github.com/JDeun/relational-tool-memory/commit/ae22695cfbc36c0ce64837c1931da46c1ef163f7) | [a7aafdadc](https://github.com/JDeun/relational-tool-memory/commit/a7aafdadc440c33328d1b58438b97c78b7c6d076) | [코드](../research/evaluations/rtm_repair_memodaydory_beechlakejay.py) · [검사](../tests/test_repair_memodaydory_beechlakejay.py) · [결과](../research/results/rtm-dory2-beechlakejay-7fa92b388/beechlakejay.json) |
+| roseportowl | [227373874](https://github.com/JDeun/relational-tool-memory/commit/22737387430caf6666b58e8ca33e88b123c372b7) | [b0dd55851](https://github.com/JDeun/relational-tool-memory/commit/b0dd55851c2a4570928811737927ad67b0b6ea90) | [a1bea1577](https://github.com/JDeun/relational-tool-memory/commit/a1bea1577fce1a3a71dba9f70fe1f53e9bf0299f) | [코드](../research/evaluations/rtm_repair_memodaydory_roseportowl.py) · [검사](../tests/test_repair_memodaydory_roseportowl.py) · [결과](../research/results/rtm-dory2-roseportowl-227373874/roseportowl.json) |
+| cedarreefkite | [227373874](https://github.com/JDeun/relational-tool-memory/commit/22737387430caf6666b58e8ca33e88b123c372b7) | [b0dd55851](https://github.com/JDeun/relational-tool-memory/commit/b0dd55851c2a4570928811737927ad67b0b6ea90) | [7d9c155b5](https://github.com/JDeun/relational-tool-memory/commit/7d9c155b50b0fd6a16263f2227a93adcb95cae6a) | [코드](../research/evaluations/rtm_repair_memodaydory_cedarreefkite.py) · [검사](../tests/test_repair_memodaydory_cedarreefkite.py) · [결과](../research/results/rtm-dory2-cedarreefkite-227373874/cedarreefkite.json) |
+| stonepasslark | [8e17442ff](https://github.com/JDeun/relational-tool-memory/commit/8e17442ff3c83922ab2efbe44e9cbd5c60c46920) | [9ae37f6f9](https://github.com/JDeun/relational-tool-memory/commit/9ae37f6f9e60abefdbed72756cd25405d15aeb51) | [c2c20e1fe](https://github.com/JDeun/relational-tool-memory/commit/c2c20e1fe7a2bca12cb5b2b29b079e3e52244116) | [코드](../research/evaluations/rtm_repair_memodaydory_stonepasslark.py) · [검사](../tests/test_repair_memodaydory_stonepasslark.py) · [결과](../research/results/rtm-dory2-stonepasslark-8e17442ff/stonepasslark.json) |
+| pearlisleswift | [8e17442ff](https://github.com/JDeun/relational-tool-memory/commit/8e17442ff3c83922ab2efbe44e9cbd5c60c46920) | [9ae37f6f9](https://github.com/JDeun/relational-tool-memory/commit/9ae37f6f9e60abefdbed72756cd25405d15aeb51) | [12511fe4b](https://github.com/JDeun/relational-tool-memory/commit/12511fe4b776c9af5936eb5485541814d8e084ce) | [코드](../research/evaluations/rtm_repair_memodaydory_pearlisleswift.py) · [검사](../tests/test_repair_memodaydory_pearlisleswift.py) · [결과](../research/results/rtm-dory2-pearlisleswift-8e17442ff/pearlisleswift.json) |
+| plumridgehawk | [631f35758](https://github.com/JDeun/relational-tool-memory/commit/631f35758c514846660ad660908c1c9b43d80be7) | [afa241dd8](https://github.com/JDeun/relational-tool-memory/commit/afa241dd832165265b841fe5e2b5152853ff61ea) | [35da2ebfc](https://github.com/JDeun/relational-tool-memory/commit/35da2ebfcd75d7ad4758ae92b0ddced7293e7dd9) | [코드](../research/evaluations/rtm_repair_memodaydory_plumridgehawk.py) · [검사](../tests/test_repair_memodaydory_plumridgehawk.py) · [결과](../research/results/rtm-dory2-plumridgehawk-631f35758/plumridgehawk.json) |
+| northcoastdove | [631f35758](https://github.com/JDeun/relational-tool-memory/commit/631f35758c514846660ad660908c1c9b43d80be7) | [afa241dd8](https://github.com/JDeun/relational-tool-memory/commit/afa241dd832165265b841fe5e2b5152853ff61ea) | [86504fb03](https://github.com/JDeun/relational-tool-memory/commit/86504fb03172202380f1a462b7b3c62528dc1c15) | [코드](../research/evaluations/rtm_repair_memodaydory_northcoastdove.py) · [검사](../tests/test_repair_memodaydory_northcoastdove.py) · [결과](../research/results/rtm-dory2-northcoastdove-631f35758/northcoastdove.json) |
+| willowstonechat | [f36e90fc8](https://github.com/JDeun/relational-tool-memory/commit/f36e90fc8414c9e94cdc8e0dc7450e32030ec03c) | [52cf02456](https://github.com/JDeun/relational-tool-memory/commit/52cf024567c86b864ce745f73b1720357970b15c) | [57d4c4177](https://github.com/JDeun/relational-tool-memory/commit/57d4c41778580c29c89b8c595d83ffd68b716e90) | [코드](../research/evaluations/rtm_repair_memodaydory_willowstonechat.py) · [검사](../tests/test_repair_memodaydory_willowstonechat.py) · [결과](../research/results/rtm-dory2-willowstonechat-f36e90fc8/willowstonechat.json) |
+| mossydeltaauk | [f36e90fc8](https://github.com/JDeun/relational-tool-memory/commit/f36e90fc8414c9e94cdc8e0dc7450e32030ec03c) | [52cf02456](https://github.com/JDeun/relational-tool-memory/commit/52cf024567c86b864ce745f73b1720357970b15c) | [9575c58e9](https://github.com/JDeun/relational-tool-memory/commit/9575c58e95413a36a945798c109c2096be2bb447) | [코드](../research/evaluations/rtm_repair_memodaydory_mossydeltaauk.py) · [검사](../tests/test_repair_memodaydory_mossydeltaauk.py) · [결과](../research/results/rtm-dory2-mossydeltaauk-f36e90fc8/mossydeltaauk.json) |
+
+A는 300101001과 300201001에서 시작한다. 중단된 첫 B의 300301001·300401001과 검사 300366001 및 해당 파생 기점은 폐기한다. 수정 B부터 G까지는 300501001부터 100000 간격으로 12개 평가 범위를 쓴다. 각 범위는 연속 8개 서비스로 구성한다. 기본 전이는 시작점 +50000에서 8개 서비스로 학습한다. F를 제외한 나머지는 +60000에서 별도 8개 서비스를 쓴다. 검사 기점은 300166001부터 200000 간격으로 두 번째를 건너뛰며 필요한 개발 기점도 같은 오프셋에서 한 개씩 사용한다.
+
+분할과 해석은 (107,k)·(108,k), 변경은 (118,k)·(119,k), 방향 반전과 효과 중단은 (126,k)·(127,k), 오류 배정과 한 곳 반전 위치는 (138,k)·(134,k)다. 개발용 추가 요청은 (135,k)다. A~C는 (137,0)에서 초기화해 Adam 0.01로 8번 갱신한다. D·E·G는 영 초기값과 Adam 0.03으로 16회 학습한다. 모든 학습은 고른 요청의 이력과 공개 판독 정보를 고정한 뒤 개발 정답을 받는다.
+
+가설과 구현을 따로 커밋했다. 고정한 소스에서 결과를 저장하고 독립 재생으로 대조했다. 문서 커밋 전후 단위 검사 21개와 평가 14개를 다시 실행한다. 재현은 표본 추가가 아니다. Python·NumPy·PyTorch 및 시간대 자료가 같은 저장소 루트에서 아래 명령으로 검사, 바이트 비교 및 집계를 재현한다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python3 -m unittest test_repair_memodaydory_ashmerepipit test_repair_memodaydory_winterdocktern test_repair_memodaydory_nightglenrail test_repair_memodaydory_goldshoalwren test_repair_memodaydory_blueheathfinch test_repair_memodaydory_beechlakejay test_repair_memodaydory_roseportowl test_repair_memodaydory_cedarreefkite test_repair_memodaydory_stonepasslark test_repair_memodaydory_pearlisleswift test_repair_memodaydory_plumridgehawk test_repair_memodaydory_northcoastdove test_repair_memodaydory_willowstonechat test_repair_memodaydory_mossydeltaauk
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_ashmerepipit.py > "$tmp/ashmerepipit.json"
+cmp "$tmp/ashmerepipit.json" research/results/rtm-dory2-ashmerepipit-b3284eb50/ashmerepipit.json
+python3 research/evaluations/rtm_repair_memodaydory_winterdocktern.py > "$tmp/winterdocktern.json"
+cmp "$tmp/winterdocktern.json" research/results/rtm-dory2-winterdocktern-b3284eb50/winterdocktern.json
+python3 research/evaluations/rtm_repair_memodaydory_nightglenrail.py > "$tmp/nightglenrail.json"
+cmp "$tmp/nightglenrail.json" research/results/rtm-dory2-nightglenrail-db4e13074/nightglenrail.json
+python3 research/evaluations/rtm_repair_memodaydory_goldshoalwren.py > "$tmp/goldshoalwren.json"
+cmp "$tmp/goldshoalwren.json" research/results/rtm-dory2-goldshoalwren-db4e13074/goldshoalwren.json
+python3 research/evaluations/rtm_repair_memodaydory_blueheathfinch.py > "$tmp/blueheathfinch.json"
+cmp "$tmp/blueheathfinch.json" research/results/rtm-dory2-blueheathfinch-7fa92b388/blueheathfinch.json
+python3 research/evaluations/rtm_repair_memodaydory_beechlakejay.py > "$tmp/beechlakejay.json"
+cmp "$tmp/beechlakejay.json" research/results/rtm-dory2-beechlakejay-7fa92b388/beechlakejay.json
+python3 research/evaluations/rtm_repair_memodaydory_roseportowl.py > "$tmp/roseportowl.json"
+cmp "$tmp/roseportowl.json" research/results/rtm-dory2-roseportowl-227373874/roseportowl.json
+python3 research/evaluations/rtm_repair_memodaydory_cedarreefkite.py > "$tmp/cedarreefkite.json"
+cmp "$tmp/cedarreefkite.json" research/results/rtm-dory2-cedarreefkite-227373874/cedarreefkite.json
+python3 research/evaluations/rtm_repair_memodaydory_stonepasslark.py > "$tmp/stonepasslark.json"
+cmp "$tmp/stonepasslark.json" research/results/rtm-dory2-stonepasslark-8e17442ff/stonepasslark.json
+python3 research/evaluations/rtm_repair_memodaydory_pearlisleswift.py > "$tmp/pearlisleswift.json"
+cmp "$tmp/pearlisleswift.json" research/results/rtm-dory2-pearlisleswift-8e17442ff/pearlisleswift.json
+python3 research/evaluations/rtm_repair_memodaydory_plumridgehawk.py > "$tmp/plumridgehawk.json"
+cmp "$tmp/plumridgehawk.json" research/results/rtm-dory2-plumridgehawk-631f35758/plumridgehawk.json
+python3 research/evaluations/rtm_repair_memodaydory_northcoastdove.py > "$tmp/northcoastdove.json"
+cmp "$tmp/northcoastdove.json" research/results/rtm-dory2-northcoastdove-631f35758/northcoastdove.json
+python3 research/evaluations/rtm_repair_memodaydory_willowstonechat.py > "$tmp/willowstonechat.json"
+cmp "$tmp/willowstonechat.json" research/results/rtm-dory2-willowstonechat-f36e90fc8/willowstonechat.json
+python3 research/evaluations/rtm_repair_memodaydory_mossydeltaauk.py > "$tmp/mossydeltaauk.json"
+cmp "$tmp/mossydeltaauk.json" research/results/rtm-dory2-mossydeltaauk-f36e90fc8/mossydeltaauk.json
+python3 - <<'PY'
+from fractions import Fraction as Fr
+def check_projection():
+    a,b,d,c=[Fr(x)for x in ("0.02","0.0032","-0.0032","-0.02")]
+    z=Fr("0.98")
+    assert a+z==1 and -a+abs(b+d)<=c<=a-abs(b-d)
+    total=c+z
+    assert total==Fr("0.96") and a*total==Fr("0.0192")
+    assert a-abs(b-d)+z*total==Fr("0.9544")
+    rho=1-2*Fr("0.42")
+    assert rho==Fr("0.16") and 1-2*rho==Fr("0.68")
+    for x in (-rho,rho):
+        for y in (-rho,rho):
+            for u in (-1+2*rho,1-2*rho):
+                assert -1+abs(x+y)<=u<=1-abs(x-y)
+check_projection()
+from pathlib import Path
+import json
+import numpy as np
+
+def compare(groups,keep=lambda r:True,part=lambda r:r):
+ def pick(g):
+    return [part(r)for r in g if keep(r)]
+ selected=[pick(g) for g in groups]
+ rows=sum(selected,[])
+ arms=tuple(rows[0]["scores"])
+ n=sum(row["n"]for row in rows)
+ assert n>0 and len(selected)==8
+ summary=dict(n=n,s={},b={},leave={},case={},wire={},typ={})
+ for r in rows:
+    assert set(arms)==r["scores"].keys()
+    t=r["scores"]["memory"]
+    assert t==r["scores"]["direct"]
+    for key,z in r["scores"].items():
+        assert len(z)==11 and 0<=z[2]<=min(z[:2])<=max(z[:2])<=r["n"]
+        assert min(z)>=0 and max(z)<=r["n"]
+        assert np.array_equal(np.subtract(t[:3],z[:3]),np.subtract(z[5:8],z[8:]))
+        assert 0<=r["diag"]["brier_"+key]<=2e9*r["n"]
+ for key in arms:
+    def delta(g):
+        return sum((np.subtract(r["scores"]["memory"][:3],r["scores"][key][:3]) for r in g),np.zeros(3,int))
+    tot=delta(rows)
+    service=[delta(g)for g in selected]
+    assert np.array_equal(tot,sum(service))
+    cases=[delta(pick([g[k]for g in groups]))for k in range(8)]
+    types=[delta(pick([r for g in groups for r in g if r["kind"]==s]))for s in ("stable","switch","again","return")]
+    assert np.array_equal(tot,sum(cases)) and np.array_equal(tot,sum(types))
+    summary['wire'][key]=np.asarray(service)[:,2].tolist()
+    for name,chunks in zip(("leave","case","typ"),(service,cases,types),strict=True):
+        summary[name][key]=(tot-np.asarray(chunks)).min(0).tolist()
+    summary["s"][key]=np.sum([r["scores"][key]for r in rows],0).tolist()
+    summary["b"][key]=sum(r["diag"]["brier_"+key]for r in rows)/n/1e9
+ return summary
+
+def analyze(data):
+ groups=data["batches"]
+ assert len(groups)==8 and all(len(g)==8 for g in groups)
+ for i,g in enumerate(groups):
+    for k,r in enumerate(g):
+        assert r["kind"]==("stable","switch","again","return")[(i+k)%4] and r["interrupt"]==((i+k)%8>=4)
+ assert all(sum(g[k]["corrupt"]for g in groups)==4 for k in range(8))
+ assert np.isfinite(data["fit"]).all() and np.shape(data["fit"])==(2,4,3)
+ rows=sum(groups,[])
+ out={"all":compare(groups),"clean":compare(groups,lambda r:not r["corrupt"]),"bad":compare(groups,lambda r:r["corrupt"])}
+ sample=rows[0]
+ assert all(r["n"]==20 and 0<=r["error"]<1e-10 for r in rows)
+ out["x"]=dict(error=max(r["error"]for r in rows))
+ if isinstance(sample.get("changes"),dict):
+    out["x"]["corrected"]={k:sum(r["changes"][k]for r in rows)for k in sample["changes"]}
+    assert out["x"]["corrected"].get("discard",0)==0
+
+ if "damage"in sample:
+    for label,n in (("clean",4),("whole",2),("single",2)):
+        assert all(sum(g[k]["damage"]==label for g in groups)==n for k in range(8))
+        out[label]=compare(groups,lambda r:r["damage"]==label)
+    assert all((r["damage"]!="clean")==r["corrupt"]for r in rows)
+    out["x"]["strata"]={k:[out[cond]["s"][k][2]for cond in ("clean","whole","single")]for k in sample["scores"]}
+ if "revised"in sample:
+    assert all(0<=r["revised"]<=20 for r in rows)
+    out["x"]["revised"]=sum(r["revised"]for r in rows)
+ if "patterns" in sample:
+    for r in rows:
+        assert len(r["patterns"])==20 and all(0<=z<16 for z in r["patterns"])
+        assert 0<=r["first"]<=20
+        assert all((z&3)==(z>>2)for z in r["patterns"][:r["first"]])
+        assert (r["first"]==20)==(r["scores"]["fixed"][3]==0)
+        assert r["scores"]["dense"]==r["scores"]["memory"]
+        for j,key in enumerate(("memory","mf","fm","fixed")):
+            assert sum((z>>j)&1 for z in r["patterns"])==r["scores"][key][2]
+    counts=np.bincount(sum([r["patterns"]for r in rows],[]),minlength=16)
+    def effects(s):
+        a,b,c,d=[np.array(s[k][:3])for k in ("memory","mf","fm","fixed")]
+        p=(a-c+b-d)/2
+        r=(a-b+c-d)/2
+        assert np.array_equal(p+r,a-d)
+        return [p.tolist(),r.tolist(),(a-b-c+d).tolist()]
+    out["x"].update(first=sum(r["first"]<20 for r in rows),hist=counts.tolist(),effects=effects(out["all"]["s"]),splits={t:effects(out[t]["s"])for t in ("single","whole","clean")})
+    assert counts[[1,3,5,7]].sum()==out["all"]["s"]["fixed"][7]
+    assert counts[[8,10,12,14]].sum()==out["all"]["s"]["fixed"][10]
+ if "weights"in data:
+    for tag,v in data["weights"].items():
+        assert sum(np.size(z)for z in v)==628 and all(np.isfinite(z).all()for z in v)
+        assert len(data["curves"][tag])==8 and np.isfinite(data["curves"][tag]).all()
+ if "matched" in sample:
+    for r in rows:
+        assert r["exact"]>=r["eligible"]>=r["changed"]
+        for line,n in zip(r["matched"],(2,38),strict=True):
+            assert len(line)==8 and line[0]==n*r["eligible"] and max(line)==line[0] and min(line)>=0
+        assert all(x<=y for x,y in zip(*r["matched"],strict=True))
+        if not r["eligible"]:assert r["scores"]["memory"]==r["scores"]["swap"]
+    out["x"].update(matches=[sum(int(r[k])for r in rows) for k in ("exact","eligible","changed")],matched=np.sum([r["matched"]for r in rows],0).tolist())
+ if "checks"in sample:
+    assert all(0<=r["checks"][1]<=r["checks"][2]<=r["checks"][0]==19 for r in rows)
+    assert all(0<=r["largest"]<=1 for r in rows)
+    out["x"].update(checks=np.sum([r["checks"]for r in rows],0).tolist(),largest=max(r["largest"] for r in rows))
+    both=[(r["scores"]["shared_fixed"][4],r["scores"]["shared_small"][4])for r in rows]
+    out["x"]["dist"]=[sum(abs(a-b)for a,b in both),sum(a+b for a,b in both)]
+    assert out["x"]["dist"][0]<=out["x"]["dist"][1]
+ if "coeff" in data:
+    for tag,w in data["coeff"].items():
+        assert np.isfinite(w).all() and len(w)==3
+        assert len(data["curves"][tag])==16 and np.isfinite(data["curves"][tag]).all()
+    out["x"].update(coeff=data["coeff"],loss={k:[z[0],z[-1]]for k,z in data["curves"].items()})
+ if "maxgap" in sample:
+    for r in rows:
+        assert 0<=r["maxgap"][0]<1e-10 and len(r["trust"])==20
+        assert r["scores"]["shared_fixed"][4]==r["differences"][0]
+        assert all(0<=v<=20 for v in r["tv"]+r["differences"])
+    waits=[r["trust"] for r in rows]
+    out["x"].update(maxgap=np.max([r["maxgap"]for r in rows],0).tolist(),differences=np.sum([r["differences"]for r in rows],0).tolist(),tv=(np.sum([r["tv"]for r in rows],0)/1280).tolist(),off=sum(min(z)<.45 for z in waits),back=sum(any(b>=.45 and a<.45 for a,b in zip(z,z[1:]))for z in waits))
+ if "accept"in data:
+    assert all(0<r["accepted"]<1 for r in rows)
+    for k,w in data["accept"].items():
+        assert len(w)==(1 if k=="intercept"else 3) and np.isfinite(w).all()
+        assert len(data["curves"][k])==16 and np.isfinite(data["curves"][k]).all()
+    out["x"].update(coeff=data["accept"],accept=[float(np.mean([r["accepted"]for r in rows if r["damage"]==c]))for c in ("clean","single","whole")])
+ return out
+
+for p in ["research/results/rtm-dory2-ashmerepipit-b3284eb50/ashmerepipit.json","research/results/rtm-dory2-winterdocktern-b3284eb50/winterdocktern.json","research/results/rtm-dory2-nightglenrail-db4e13074/nightglenrail.json","research/results/rtm-dory2-goldshoalwren-db4e13074/goldshoalwren.json","research/results/rtm-dory2-blueheathfinch-7fa92b388/blueheathfinch.json","research/results/rtm-dory2-beechlakejay-7fa92b388/beechlakejay.json","research/results/rtm-dory2-roseportowl-227373874/roseportowl.json","research/results/rtm-dory2-cedarreefkite-227373874/cedarreefkite.json","research/results/rtm-dory2-stonepasslark-8e17442ff/stonepasslark.json","research/results/rtm-dory2-pearlisleswift-8e17442ff/pearlisleswift.json","research/results/rtm-dory2-plumridgehawk-631f35758/plumridgehawk.json","research/results/rtm-dory2-northcoastdove-631f35758/northcoastdove.json","research/results/rtm-dory2-willowstonechat-f36e90fc8/willowstonechat.json","research/results/rtm-dory2-mossydeltaauk-f36e90fc8/mossydeltaauk.json"]:
+ z=analyze(json.loads(Path(p).read_text()))
+ print(Path(p).stem,z['x']['error'])
+ for k,v in z['all']['s'].items():print(k,v[:3],round(z['all']['b'][k],6),z['all']['leave'][k][2])
+ print(json.dumps(z['x'],sort_keys=True))
+PY
+```
+
+먼저 F에서 유도한 절단 생략과 치환 전 합산을 실제 구현으로 검증한다. 31칸과 40칸에 같은 후보 중복 제거와 관측 후 판독 공유를 적용하고, 선택·최빈 답·정정 복원 및 생략 가능 횟수를 비교한다. 두 경로의 공통 최적화만으로 내부 배치의 이점을 주장하지 않는다.
+
+다음 시험은 31개와 40개의 차이를 평균만으로 판단하지 않는다. 새 서비스에서 관측 직전과 직후의 오차를 분리해, 최빈 답을 바꾼 시점에 어느 분할의 관계가 남아 있어야 했는지 조사한다. 특히 과거 네 응답을 유지·무시·다시 반영할 때의 손실을 비교한다. 정답과 숨은 상태는 정책에서 제외하고, 동일한 공개 자료에서 비교 대조도 쓸 수 있는 선택적 갱신을 설계한다. A에서 판독만 교체해야 맞혔던 손실을 줄이는 동시에 반대 방향의 손실도 검증한다. C의 한 단계 상한으로 여러 단계의 근사 비용을 정당화하지 않는다.
+
+보관 확률 수 자체는 정확도·총시간·피크 메모리의 대용이 아니다. Dory2.0 4B에서 베이스, 기존 어댑터, 42층, 기억 제거·반전, 출력 보정과 강한 직접 대조보다 두 단일과 동시 적중을 전체와 한 조건 제외, 독립 반복 모두에서 앞서기 전에는 4B 자원 실측을 보류한다. 이후 모델·입력 토큰·학습·관측·최적화 권한을 맞춘 세 번의 실측에서 총시간과 전체·추가 피크 RSS가 각각 작아야 한다. 원래 경험과 관계의 공존, 검증과 복원, 일반 능력과 여러 백본·도구·다국어 전이도 확인한다.
