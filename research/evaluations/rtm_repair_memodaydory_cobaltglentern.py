@@ -1,0 +1,414 @@
+"""Can a learned relation change the next flip and rescue shared mistakes?"""
+
+import json
+
+import numpy as np
+import torch
+from rtm_repair_memodaydory_eveningcoastlark import Exact
+from rtm_repair_memodaydory_goldcliffchat import Blend
+from rtm_repair_memodaydory_goldcliffchat import mixture_loss as baseline
+from rtm_repair_memodaydory_quietbirchhawk import dataset
+from rtm_repair_memodaydory_wheatarchgull import development, width
+from rtm_repair_memodaydory_willowcoastrobin import (
+    GROUP,
+    MASS,
+    SIDES,
+    a,
+    answers,
+    classify,
+    d,
+    damage,
+    evaluate,
+    groups,
+    initial,
+    m,
+    moments,
+    params,
+    prepare,
+    q,
+    read,
+    release,
+    samples,
+    schedule,
+    score,
+    transfer,
+    transition,
+    variant,
+    votes,
+    x,
+)
+
+SEEDS = range(312101001, 312101009)
+
+
+def objective(data, w, mode, trace=None):
+    if mode in ("adjust", "external"):
+        return baseline(data, w, mode)
+    p, e, _, obs, masks, tabs, _, _, target = data
+    prior = p.new_tensor(MASS)[None, :, None, None, None]
+    state = p[:, None] * prior
+    shadow = state
+    strength, lag, fade = w[:3].sigmoid() * p.new_tensor([0.8, 0.8, 0.5])
+    errors = []
+    for t in range(20):
+        mass = state * obs[:, t, None]
+        norm = mass.sum((1, 2, 3, 4))
+        post = mass / norm[:, None, None, None, None]
+        if mode == "brief":
+            tmp = shadow * obs[:, t, None]
+            view = tmp / tmp.sum((1, 2, 3, 4), keepdim=True)
+        else:
+            view = post
+        y = answers(view.sum(1), masks[:, t], tabs[:, t])
+        errors.append((y - target[:, t]).square().sum(1).mean())
+        now = post.sum((2, 3, 4))
+        before = state.sum((2, 3, 4))
+        features = torch.stack(
+            [
+                torch.ones_like(norm),
+                2 * norm - 1,
+                now.square().sum(1),
+                (now - before).abs().sum(1),
+            ],
+            1,
+        )
+        amp = (features @ w[3:])[:, None, None, None]
+        den = post.sum(-1)
+        marg = post[..., 1].sum(1, keepdim=True) / den.sum(1, keepdim=True).clamp_min(
+            1e-100
+        )
+        diff = post[..., 1] / den.clamp_min(1e-100) - marg
+        factor = torch.where(den > 0, 2 * marg - 1 if mode == "marginal" else diff, 0.0)
+        z = (1 - fade) * post + fade * post.sum(1, keepdim=True) * prior
+        z = 0.9 * z + 0.05 * (z[:, :, :, GROUP[1]] + z[:, :, :, GROUP[2]])
+        signs = e[:, t + 2 : t + 5, 40].flip(-1)
+        fixed = (
+            strength * p.new_tensor(SIDES)[None, :, None] * p.new_tensor([1.0, -1.0])
+        )
+        delayed = lag * torch.cat((signs, -signs), 1)
+        rho = 0.16 + torch.cat(
+            (fixed.expand(len(p), 3, 2), delayed[:, :, None].expand(-1, -1, 2)), 1
+        )
+        base = ((1 - rho) * 0.5)[:, :, :, None, None]
+        prob = (base.logit() + (amp * factor)[..., None]).sigmoid()
+        shadow = (1 - prob) * z + prob * z.flip(-1)
+        state = (1 - base) * z + base * z.flip(-1) if mode == "brief" else shadow
+        if trace is not None:
+            trace.append((y[0].detach().numpy(), state[0].detach().numpy()))
+    return torch.stack(errors).mean()
+
+
+@torch.enable_grad()
+def train(first, coef, n=8, assign=schedule):
+    data = samples(first, coef, n, assign)
+    models = {}
+    curves = {}
+    for key in ("memory", "marginal", "brief", "adjust", "external"):
+        count = 7
+        z = torch.zeros(count, dtype=torch.float64, requires_grad=True)
+        opt = torch.optim.Adam([z], lr=0.1)
+        curves[key] = []
+        for _ in range(8):
+            opt.zero_grad()
+            loss = objective(data, z, key)
+            curves[key].append(loss.item())
+            loss.backward()
+            opt.step()
+        models[key] = z.detach().numpy().copy()
+    return models, curves
+
+
+class Full:
+    def __init__(self, p, ar, w, mode="memory"):
+        self.p = MASS[:, None, None, None] * p
+        self.shadow = self.p
+        self.w = w
+        self.scale, self.lag, self.fade = params(w[:3])
+        self.hist = [2 * int(r[2]) - 1 for r in ar]
+        self.mode = mode
+
+    def see(self, row, mask, pack):
+        obs = d.like(row, mask)[None]
+        z = self.p * obs
+        norm = z.sum()
+        z = z / norm
+        view = self.shadow * obs
+        y = read((view / view.sum()).sum(0), mask, pack)
+        w = z.sum((1, 2, 3))
+        f = np.array([1.0, 2 * norm - 1, w @ w, abs(w - self.p.sum((1, 2, 3))).sum()])
+        den = z.sum(-1)
+        mean = z[..., 1].sum(0) / np.maximum(den.sum(0), 1e-100)
+        diff = z[..., 1] / np.maximum(den, 1e-100) - mean
+        direction = 2 * mean - 1 if self.mode == "marginal" else diff
+        corr = np.where(den > 0, direction, 0.0) * (self.w[3:] @ f)
+        kernel = (1 - self.fade) * np.eye(9) + self.fade * MASS[:, None]
+        u = np.einsum("ij,jhgm->ihgm", kernel, z)
+        v = 0.9 * u + 0.05 * (u[:, :, GROUP[1]] + u[:, :, GROUP[2]])
+        self.hist.append(2 * int(row[6]) - 1)
+        base = np.array(
+            [[0.42 - 0.5 * self.scale * s, 0.42 + 0.5 * self.scale * s] for s in SIDES]
+            + [
+                [0.42 - 0.5 * self.lag * i * self.hist[-1 - j]] * 2
+                for i in (1, -1)
+                for j in range(3)
+            ]
+        )[:, :, None, None]
+        flip = 1 / (1 + np.exp(-corr[..., None]) * (1 - base) / base)
+        self.shadow = (1 - flip) * v + flip * v[..., ::-1]
+        self.p = (
+            (1 - base) * v + base * v[..., ::-1]
+            if self.mode == "brief"
+            else self.shadow
+        )
+        return y
+
+
+class Signed:
+    def __init__(self, p, ar, w):
+        self.mass = MASS[:, None, None] * p.sum(-1)
+        self.bias = MASS[:, None, None] * (p[..., 0] - p[..., 1])
+        self.scale, self.lag, self.fade = params(w[:3])
+        self.w = w
+        self.last = [2 * int(r[2]) - 1 for r in ar[-2:]]
+
+    def distribution(self):
+        return np.stack([self.mass + self.bias, self.mass - self.bias], -1) * 0.5
+
+    def see(self, row, mask, pack):
+        like = d.like(row, mask)
+        avg = like.mean(-1)
+        side = 0.5 * (like[..., 0] - like[..., 1])
+        mass = avg * self.mass + side * self.bias
+        bias = side * self.mass + avg * self.bias
+        self.evidence = mass.sum()
+        mass /= self.evidence
+        bias /= self.evidence
+        a, b = mass.sum(0), bias.sum(0)
+        y = read(0.5 * np.stack([a + b, a - b], -1), mask, pack)
+        now = mass.sum((1, 2))
+        self.belief = groups(now)
+        amp = self.w[3:] @ np.array(
+            [
+                1.0,
+                2 * self.evidence - 1,
+                now @ now,
+                abs(now - self.mass.sum((1, 2))).sum(),
+            ]
+        )
+        delta = 0.5 * (b / np.maximum(a, 1e-100) - bias / np.maximum(mass, 1e-100))
+        self.correction = np.where(mass > 0, delta, 0.0) * amp
+
+        def diffuse(u):
+            v = 0.9 * u + 0.05 * (u[:, :, GROUP[1]] + u[:, :, GROUP[2]])
+            return (1 - self.fade) * v + self.fade * MASS[:, None, None] * v.sum(0)
+
+        self.mass = diffuse(mass)
+        self.last = self.last[-2:] + [2 * int(row[6]) - 1]
+        signs = np.array(self.last[::-1])
+        rho = 0.16 + np.vstack(
+            (
+                self.scale * SIDES[:, None] * [1.0, -1.0],
+                np.repeat(self.lag * np.r_[signs, -signs][:, None], 2, axis=1),
+            )
+        )
+        # With symmetric flips, the signed difference shrinks by 1 - 2*flip.
+        scale = np.tanh(np.arctanh(rho)[:, :, None] - 0.5 * self.correction)
+        self.bias = diffuse(bias) * scale
+        assert (
+            abs(self.mass.sum() - 1) < 1e-10
+            and np.max(abs(self.bias) - self.mass) < 1e-10
+        )
+        return y
+
+    def snap(self, y):
+        return (
+            self.mass.tobytes(),
+            y.tobytes(),
+            self.bias.tobytes(),
+            tuple(self.last),
+            self.belief.tobytes(),
+            self.correction.tobytes(),
+            float(self.evidence),
+        )
+
+
+def replay(ar, coef, models, certain, entries):
+    b = Signed(initial(ar, coef, certain), ar, models["memory"])
+    return [b.snap(b.see(*e[:3])) for e in entries]
+
+
+@torch.enable_grad()
+def audit(p, ar, entries, models):
+    data = dataset(p, ar, entries)
+    error = 0.0
+
+    def numpy_loss(w, mode="memory"):
+        obj = Full(p, ar, w, mode)
+        ys = [obj.see(*e[:3]) for e in entries]
+        return np.square(ys - data[-1][0].numpy()).sum(1).mean()
+
+    for key in ("marginal", "brief", "memory"):
+        w = models[key]
+        z = torch.tensor(w, requires_grad=True)
+        trace = []
+        loss = objective(data, z, key, trace)
+        obj = Full(p, ar, w, key)
+        for entry, (y, state) in zip(entries, trace, strict=True):
+            pred = obj.see(*entry[:3])
+            error = max(
+                error,
+                abs(y - entry[3][key]).max(),
+                abs(y - pred).max(),
+                abs(obj.p - state).max(),
+            )
+        error = max(error, abs(loss.item() - numpy_loss(w, key)))
+    grad = torch.autograd.grad(loss, z)[0].numpy()
+    numeric = np.array(
+        [(numpy_loss(w + h) - numpy_loss(w - h)) / 2e-5 for h in np.eye(7) * 1e-5]
+    )
+    diff = float(abs(grad - numeric).max())
+    assert error < 1e-10 and diff < 1e-6
+    return [float(error), diff]
+
+
+def breakdown(entries, near):
+    bins = np.zeros((2, 13), int)
+    for e, close in zip(entries, near, strict=True):
+        ans = e[0][4].index(e[0][1].checked)
+        m, j, c, ad = [
+            q.rank(e[3][tag]) for tag in ("memory", "joint", "cut", "adjust")
+        ]
+        ok = m == ans
+        equal = j == c
+        bad = j != ans and c != ans
+        common = j == c == ans
+        bins[int(not close)] += [
+            1,
+            ok,
+            j == ans,
+            c == ans,
+            ad == ans,
+            bad and equal,
+            bad and equal and ok,
+            bad and not equal,
+            bad and not equal and ok,
+            common,
+            common and not ok,
+            (j == ans) != (c == ans),
+            ((j == ans) != (c == ans)) and ok,
+        ]
+    return bins.tolist()
+
+
+def run(seed, k, kind, interrupt, coef, flips, models, threshold=0.0, assign=schedule):
+    pattern = assign(seed, k)
+    events = release(seed, k, kind, interrupt, x.truth(seed, k), seed, pattern)
+    ar, logs = transfer(events, k % 2, flips)
+    p = initial(ar, coef)
+    w = models["memory"]
+    bank = {
+        "memory": Signed(p, ar, w),
+        "joint": Exact(p, ar, w, "joint"),
+        "cut": Exact(p, ar, w, "cut"),
+        "reverse": Signed(p, ar, w * np.array([1, 1, 1, -1, -1, -1, -1])),
+        "brief": Full(p, ar, models["brief"], "brief"),
+        "marginal": Full(p, ar, models["marginal"], "marginal"),
+        "adjust": Exact(p, ar, models["adjust"], "adjust"),
+        "external": Blend(p, ar, models["external"]),
+    }
+    near = []
+    trace = []
+    b = bank["memory"]
+    fixed = moments(p)
+    ref = Full(p, ar, w)
+    entries = []
+    prob = []
+    error = nll = 0.0
+    for event in events:
+        pre = prepare(event, x.law(k % 2))
+        masks = q.bits(event)
+        pred, _ = votes(fixed, masks, pre)
+        i = q.rank(pred.max(2).sum(1))
+        near.append(width(pred[i]) <= threshold)
+        row, known = q.tools.observe(event, pre, i)
+        mask = masks[i]
+        pack = q.v.packet(row, known, pre[2])
+        pred = {tag: g.see(row, mask, pack) for tag, g in bank.items()}
+        pred["fixed"], fixed, _, _ = transition(fixed, row, mask, pack)
+        pred["direct"] = ref.see(row, mask, pack)
+        y = pred["memory"]
+        error = max(
+            error,
+            float(abs(ref.p - b.distribution()).max()),
+            float(abs(y - pred["direct"]).max()),
+        )
+        assert error < 1e-10 and q.rank(y) == q.rank(pred["direct"])
+        trace.append(float(np.max(abs(b.correction))))
+        prob.append(b.belief)
+        nll -= float(np.log(b.evidence))
+        entries.append((row, mask, pack, pred, b.snap(y)))
+    out, _rows = score([(logs, entries)], {k: (0, k) for k in entries[0][3]})
+    out["strips"] = breakdown(entries, near)
+    if k == 0:
+        out["numeric"] = audit(p, ar, entries, models)
+    labels = pattern[3:23]
+    clean = [(u, y ^ int(f), b) for (u, y, b), f in zip(ar, flips, strict=True)]
+    before = [e[4] for e in entries]
+    good = replay(clean, coef, models, True, entries)
+    assert before == replay(ar, coef, models, False, entries) and good == replay(
+        clean, coef, models, True, entries
+    )
+    changes = sum(
+        q.rank(np.frombuffer(u[1])) != q.rank(np.frombuffer(v[1]))
+        for u, v in zip(before, good, strict=True)
+    )
+    out.update(
+        kind=kind,
+        interrupt=interrupt,
+        corrupt=any(flips),
+        damage=classify(flips),
+        error=error,
+        revised=changes,
+        mixed=evaluate(prob, labels),
+        after_first=evaluate(prob[1:], labels[1:]),
+        first_id=evaluate(prob[:1], labels[:1]),
+        cause=int(labels[0]),
+        nll=nll,
+        amplitude=trace,
+    )
+    return out
+
+
+def study(seeds):
+    first = seeds[0]
+    fit = m.fit(first + 50000)
+    models, curves = train(first + 60000, fit[1])
+    threshold = development(first + 70000, fit[1])
+    batches = [
+        [
+            run(
+                first + i,
+                k,
+                q.u.KINDS[(i + k) % 4],
+                (i + k) % 8 >= 4,
+                fit[1],
+                damage(first + i, k, variant(first, k, i)),
+                models,
+                threshold,
+            )
+            for k in range(8)
+        ]
+        for i in range(8)
+    ]
+    return {
+        "threshold": threshold,
+        "version": a.version(),
+        "batches": batches,
+        "fit": [v.tolist() for v in fit],
+        "curves": curves,
+        "weights": {k: w.tolist() for k, w in models.items()},
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(study(SEEDS), sort_keys=True, allow_nan=False))
