@@ -113038,3 +113038,294 @@ FERNLAKETERN 330701001~8, SOUTHCLIFFOWL 330801001~8. D. C의 동일 조건에서
 ### 사전 등록 · MISTYCREEKSKUA, PALEGROVEDOVE
 
 MISTYCREEKSKUA 330901001~8, PALEGROVEDOVE 331001001~8. E. A의 추가 확인 정책을 새 배선에 적용한다. 선택은 미인증 이력으로 고정하고, 그 판독부터 같은 원본 네 기록을 인증한 상태와 철회한 상태를 비교한다. 손상되지 않은 이력은 유효한 인증 철회, 손상 이력은 거짓 인증 취소다. 거짓 인증은 관측값의 오류를 모르고 원본을 참으로 취급하는 대조다. 상태나 정책에 손상 여부를 주지 않는다. 관측된 자료는 그대로 두고 매번 처음부터 다시 재생한다. 인증·철회·재적용의 확률·답·은닉·부호 이력이 각각 복원되어야 한다. 두 방향에서 요청 직전 가설 사후만 먼저 바꾸고 직전 버전의 은닉을 넣은 대조와 둘 다 바꾼 대조의 당회·후속을 구분한다. 같은 인증과 요청을 받은 7계수·97계수 직접도 둔다. 거짓 인증 취소는 동시 적중과 Brier에 유리하고 유효한 인증 철회는 불리하며, 이전 은닉만 남기는 효과는 그보다 작을 것으로 예측한다. 발동 전 판독과 미발동 이력에서 버전 대조 열은 원 답으로 채우되 해당 진단에서 제외한다. 이 진단은 기본 정책의 우위 판정과 분리한다.
+
+### 계산과 검산 결과 · 충돌 뒤 한 번의 확인
+
+[결과 표와 대조별 적중](dory-active-conflict.md) · [직전 평가](dory-recall-training.md) · [원래 구상](concept-freeze-v0.3.md)
+
+A. 첫 관측을 X, 다음 기본 응답을 Y, 추가 확인을 E, 두 답의 조합을 A라고 하자. 관측 강도는 고정 전이가 예측한 P(Y=y∣X)다. 세 번째 판독부터 이 값이 0.5−10⁻¹⁰보다 작은 첫 시점에서만 확인한다. 모형끼리 서로 다른 시점에 확인하지 않는다. 확률이 낮은 응답을 충돌의 대리 지표로 사용한다. 과거 기록에 실제 오류가 있음을 보장하지 않는다.
+
+공개된 배선별 64개 변화 패턴에서 X와 양립하는 행을 배선마다 정규화한다. 각 후보마다 같은 행에서 기본 응답, 추가 응답, 두 답을 함께 계산한다. 모드와 해석을 반영한 표를 T(e,a)=P(Y=y,E=e,A=a∣X,배선,모드,해석)라 놓으면, 모든 a에서 Σₑ T(e,a)는 원래 Y와 A의 표다. 원래 표와의 오차가 10⁻¹² 미만인지 검사한다. E가 기존 정보와 중복되더라도 이 방식은 주변 우도를 두 번 곱하지 않는다. 총질량이 0인 행에는 조건부 답을 균일하게 넣어도 가중치가 0이다. 응답별로 가설 상태를 계산할 때 질량이 0인 가상 응답은 건너뛴다. 확인 결과를 받을 때까지 실제 상태를 갱신하지 않고 실제 결합 우도로 한 번 갱신한다.
+
+확인 전 가설 분포를 p, 가능한 추가 응답별 결합 질량을 zₑ, 그때의 답 분포를 bₑ, 신경망 출력 분포를 vₑ라 둔다. 가상 응답의 확률은 wₑ=zₑ/Σz다. 직접 계산 사후를 기준으로 신경망이 고른 답의 기대 적중 Σwₑ bₑ[argmax vₑ]는 Σwₑ max bₑ 이하이다. A의 선택 기준인 Σwₑ max vₑ는 그 신경망의 자신감이다. 세 양을 구분하고 부등식, 후보와 무관한 주변 질량·가설 사후의 일치, 실제 고른 응답에서 가상 판독과 실제 판독의 일치를 검사한다. 선택에만 은닉을 지우는 경로는 실제로 주 판독기를 사용하므로 마지막 일치 검사에서는 제외한다.
+
+과거 입력은 동일한 시각 연산의 두 순서가 구분되고 숨은 모드를 바꿔도 두 결과가 같음을 실행 때 검사한다. 새 서비스는 모든 선택을 고정한 뒤 정책별로 단 한 번 허용된 요청만 실행한다. 각 정책이 보는 추가 관측은 최대 한 건이며 검증 장치에서는 발동 시 여섯 번 실행한다. 같은 항목을 고른 정책은 결정적인 같은 응답을 얻어 판독 경로를 공유한다. 기본 요청이 남기는 부호와 이후 전이는 고정된다. 서로 다른 요청의 금지된 결과를 미리 열지 않는다.
+
+A는 두 범위 모두 확인 생략보다 당회 적중이 높고 Brier가 낮았다. 같은 사후에서 은닉을 지울 때 선택의 변화는 없었다. 주 요청 선정과 7계수의 요청 선정은 별도로 비교했다. 구현 고정 전 단위 검사에서 사용하지 않는 가져오기 구문이 정리되어 보조 함수를 찾지 못했다. 원래 모듈의 함수를 직접 참조하도록 검사만 고친 뒤 다시 통과했다.
+
+B. 같은 판독기에 기본 응답만 주었을 때 질량을 z, 결합 질량을 z′라 하자. 결합 우도 전체에 z/z′를 곱하면 모든 성분이 같은 비율로 변한다. 따라서 정규화 사후와 조건부 답 표는 그대로이며 질량만 z로 돌아간다. 확인 직전의 각 판독기에 대해 두 조건을 모두 검사한다. 변환한 우도는 신경망 입력 척도를 시험하기 위한 값이다. 새로운 생성 분포로 해석하지 않는다. 7계수 경로의 즉시 확률은 바뀌지 않지만 다음 전이에 쓰는 감쇠가 달라질 수 있다. 총 128건에서 추가 관측 전후의 사용 전환 52회가 척도 복원 조건에서는 3회였다. 동시 적중 변화는 0과 +2였다.
+
+C. 응답별 사후 기댓값을 m₀,m₁, 평균을 m이라 하면 Σwₑ‖mₑ−m‖²=w₀w₁‖m₀−m₁‖²다. 이는 m₀−m=w₁(m₀−m₁), m₁−m=w₀(m₁−m₀)를 대입한 결과다. 미리 계산한 아홉 가설 확률의 제곱 이동과 이 식의 일치를 모든 후보에서 검사한다. 배선 10개, 해석 2개, 세부 가설 9개의 확률 이동을 따로 계산한다. 관계 축은 가설별 은닉을 현재 사후 평균 기준으로 중심화하고 최대 절댓값으로 나눈 값이다. 이 축 위의 사후 평균 이동은 은닉을 0으로 두면 사라진다. 직접 계산에도 현재 관측의 대리 은닉 또는 현재 확률 변화의 방향을 허용한다. 주 경로에서 은닉을 0으로 두면 확인이 3회와 6회 바뀌었고 동시 적중 차이는 0과 +1이었다.
+
+D. 별도 훈련 배선에서 모든 방법이 똑같은 무작위 후보를 하나씩 실제로 확인한다. 선택된 후보가 같아도 정책별 호출은 여섯 번 별도로 실행한다. 같은 응답인지 확인하고 같은 관측을 각각의 판독기에 사용한다. 후보 특성 F에서 특성별 세 후보 평균을 빼고 선택된 행을 X에 넣는다. 한 행은 한 이력이다. 반응 y에는 당회 포함 최대 네 판독의 Brier 감소량을 합산한다. β=(XᵀX+0.25I)⁻¹Xᵀy를 선형계로 풀고 잔차를 검산한다. 세 후보 중 신경망 자신감에 중심화한 Fβ를 더한 값이 가장 큰 것을 고른다. 7계수 직접 경로에서는 세 적중 관련 열이 같을 수 있다. 입력 열 수를 맞췄지만 유효 차원이 같다고 가정하지 않는다.
+
+짝수와 홀수 배선을 나눠 한쪽의 목표를 20−y로 바꿔도 나머지로 학습한 회귀 계수와 제외된 배선에서의 선택이 그대로임을 확인한다. 이미 만든 특성표 이후의 목표 분리 검사다. 제외한 배선에서 무작위 로그와 선택이 같았던 수는 정확도가 아니다. 평가는 별도 배선에서 실행한다. 확인 생략 대비 전체 동시 적중 순증은 +25와 +15, 은닉을 지운 선택 대비 0과 0, 97계수 직접의 자체 선택 대비 0과 −2였다. 은닉에 따라 확인이 달라진다는 예측은 기각했다.
+
+E. 추가 확인 대상을 고른 후 같은 기록을 인증 또는 미인증으로 재생한다. 한 버전의 기록을 인증했다가 철회하면 미인증 원 상태와 같아야 하고 다시 인증하면 최초 인증 상태와 같아야 한다. 모든 판독에서 사후·은닉·답의 바이트열과 부호 이력을 검사한다. 교차 대조에서는 발동 직전의 사후, 개별 관측과 부호를 두고 은닉만 이전 버전 것으로 대체한다. 과거 네 기록의 실제 손상 여부는 선택이나 재생에 입력하지 않는다. 이 검사는 현재 이력에서 답을 정하기 전에 외부 인증 상태가 바뀌었다는 가정이다. 실제로 잘못된 인증을 식별한 것이 아니며 인증 여부와 값 정정을 구분한다. 거짓 인증을 취소하면 추가 확인 시점부터 두 답의 동시 적중이 9건과 12건 늘었고 Brier도 낮아졌다. 유효한 인증의 철회도 양쪽에서 3건씩 늘어 예상과 달랐다. 두 방향의 은닉만 교체한 경우 1,992판독에서 최빈 답 차이는 양방향 각각 0건이었다.
+
+### 판정 기준과 한계
+
+입력으로 주는 개별 사건과 관계 상태는 유지하고, 추가 응답을 새 사건과 독립인 것처럼 두 번 쓰지 않았다. 최초와 반복에서 모두 두 단일과 동시 적중, 배선 하나씩 제외, 전체 Brier까지 모든 직접·은닉 제거 대조를 앞선 후보는 없었다. 동일 연산의 텐서 재구성은 수치 검산용이다. 서로 같은 최빈 답도 내부 계산이 완전히 같음을 뜻하지 않는다. 반대로 같은 가설 상태와 같은 변환을 직접 경로가 복제할 수 있다면 위치만으로 정확도가 좋아지지는 않는다.
+
+각 판독은 같은 이력의 연속된 상태에 의존한다. 같은 배선의 여덟 이력도 정보를 공유한다. 회차나 이력 안의 판독 수를 독립 표본 수로 해석하지 않는다. 이번 결과는 합성 달력 서비스이며 실제 언어 모델, 기존 RTM 어댑터 또는 도구 전이에서의 우위로 쓰지 않는다. 정책별 호출 예산은 같지만 가상 답, 우도표와 전개를 구성하는 산술량과 작업 메모리는 다를 수 있다. 총시간과 두 피크의 개선은 입증되지 않았다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| cobaltpondlark | [94527fcdf](https://github.com/JDeun/relational-tool-memory/commit/94527fcdf85eb734c4316b7d829926a923defe67) | [6b49fd06c](https://github.com/JDeun/relational-tool-memory/commit/6b49fd06c9131434ddf2891894f5d0719479ae19) | [d28418555](https://github.com/JDeun/relational-tool-memory/commit/d28418555e3107a3d49855fa6aaf65e4fdae09a9) | [코드](../research/evaluations/rtm_repair_memodaydory_cobaltpondlark.py) · [검사](../tests/test_repair_memodaydory_cobaltpondlark.py) · [결과](../research/results/rtm-dory2-cobaltpondlark-94527fcdf/cobaltpondlark.json) |
+| sunnyoakpipit | [94527fcdf](https://github.com/JDeun/relational-tool-memory/commit/94527fcdf85eb734c4316b7d829926a923defe67) | [6b49fd06c](https://github.com/JDeun/relational-tool-memory/commit/6b49fd06c9131434ddf2891894f5d0719479ae19) | [9f6f8f3f1](https://github.com/JDeun/relational-tool-memory/commit/9f6f8f3f16e6d57444f1d0df97e5a44450211ff3) | [코드](../research/evaluations/rtm_repair_memodaydory_sunnyoakpipit.py) · [검사](../tests/test_repair_memodaydory_sunnyoakpipit.py) · [결과](../research/results/rtm-dory2-sunnyoakpipit-94527fcdf/sunnyoakpipit.json) |
+| snowcrestskua | [1aabcf53f](https://github.com/JDeun/relational-tool-memory/commit/1aabcf53fe498687dc809f3ac8ecf090ed7f6c71) | [a2f0e8341](https://github.com/JDeun/relational-tool-memory/commit/a2f0e8341ab8cbc044e01eb4d6fcc536a64c8599) | [240b2af7e](https://github.com/JDeun/relational-tool-memory/commit/240b2af7e1c75f08b24c67e9cb21f350f7c1e5f6) | [코드](../research/evaluations/rtm_repair_memodaydory_snowcrestskua.py) · [검사](../tests/test_repair_memodaydory_snowcrestskua.py) · [결과](../research/results/rtm-dory2-snowcrestskua-1aabcf53f/snowcrestskua.json) |
+| cloudmeadowjay | [1aabcf53f](https://github.com/JDeun/relational-tool-memory/commit/1aabcf53fe498687dc809f3ac8ecf090ed7f6c71) | [a2f0e8341](https://github.com/JDeun/relational-tool-memory/commit/a2f0e8341ab8cbc044e01eb4d6fcc536a64c8599) | [258cd115f](https://github.com/JDeun/relational-tool-memory/commit/258cd115fc6d0f0d83166f59099c082acafeefe9) | [코드](../research/evaluations/rtm_repair_memodaydory_cloudmeadowjay.py) · [검사](../tests/test_repair_memodaydory_cloudmeadowjay.py) · [결과](../research/results/rtm-dory2-cloudmeadowjay-1aabcf53f/cloudmeadowjay.json) |
+| smallwoodhawk | [46fbb3aff](https://github.com/JDeun/relational-tool-memory/commit/46fbb3aff1215b5d17e43755bc92218c6ab22938) | [53c034d22](https://github.com/JDeun/relational-tool-memory/commit/53c034d22d8b69cc4e9f3b34687ccd0c552a460f) | [28133c0ec](https://github.com/JDeun/relational-tool-memory/commit/28133c0ec6ee068a9c768911a210d4d19b2af46f) | [코드](../research/evaluations/rtm_repair_memodaydory_smallwoodhawk.py) · [검사](../tests/test_repair_memodaydory_smallwoodhawk.py) · [결과](../research/results/rtm-dory2-smallwoodhawk-46fbb3aff/smallwoodhawk.json) |
+| deepcovegull | [46fbb3aff](https://github.com/JDeun/relational-tool-memory/commit/46fbb3aff1215b5d17e43755bc92218c6ab22938) | [53c034d22](https://github.com/JDeun/relational-tool-memory/commit/53c034d22d8b69cc4e9f3b34687ccd0c552a460f) | [ccd711217](https://github.com/JDeun/relational-tool-memory/commit/ccd711217dbf4db1cb50b339db58916e0563cfd4) | [코드](../research/evaluations/rtm_repair_memodaydory_deepcovegull.py) · [검사](../tests/test_repair_memodaydory_deepcovegull.py) · [결과](../research/results/rtm-dory2-deepcovegull-46fbb3aff/deepcovegull.json) |
+| fernlaketern | [e30c43084](https://github.com/JDeun/relational-tool-memory/commit/e30c43084f4e7b8e3688372f220060578a3d2b3a) | [02b889dad](https://github.com/JDeun/relational-tool-memory/commit/02b889dad0405841a14766ba64ac55838c3eed21) | [dbf9519b4](https://github.com/JDeun/relational-tool-memory/commit/dbf9519b4becbf12eed5244c12d9f5c32e9f4303) | [코드](../research/evaluations/rtm_repair_memodaydory_fernlaketern.py) · [검사](../tests/test_repair_memodaydory_fernlaketern.py) · [결과](../research/results/rtm-dory2-fernlaketern-e30c43084/fernlaketern.json) |
+| southcliffowl | [e30c43084](https://github.com/JDeun/relational-tool-memory/commit/e30c43084f4e7b8e3688372f220060578a3d2b3a) | [02b889dad](https://github.com/JDeun/relational-tool-memory/commit/02b889dad0405841a14766ba64ac55838c3eed21) | [1f39672cf](https://github.com/JDeun/relational-tool-memory/commit/1f39672cfc4d83afd512420f66beebebbd7c1b06) | [코드](../research/evaluations/rtm_repair_memodaydory_southcliffowl.py) · [검사](../tests/test_repair_memodaydory_southcliffowl.py) · [결과](../research/results/rtm-dory2-southcliffowl-e30c43084/southcliffowl.json) |
+| mistycreekskua | [5177c4ee2](https://github.com/JDeun/relational-tool-memory/commit/5177c4ee2f9a2017fd287e155da0f03716eb9a65) | [a0a37338e](https://github.com/JDeun/relational-tool-memory/commit/a0a37338e1e63d093025b42dcb46d27c436cf8af) | [9a4111d06](https://github.com/JDeun/relational-tool-memory/commit/9a4111d06adc4949f19d98c7d8debdfcffb7993e) | [코드](../research/evaluations/rtm_repair_memodaydory_mistycreekskua.py) · [검사](../tests/test_repair_memodaydory_mistycreekskua.py) · [결과](../research/results/rtm-dory2-mistycreekskua-5177c4ee2/mistycreekskua.json) |
+| palegrovedove | [5177c4ee2](https://github.com/JDeun/relational-tool-memory/commit/5177c4ee2f9a2017fd287e155da0f03716eb9a65) | [a0a37338e](https://github.com/JDeun/relational-tool-memory/commit/a0a37338e1e63d093025b42dcb46d27c436cf8af) | [91a8e81a5](https://github.com/JDeun/relational-tool-memory/commit/91a8e81a5e7b43a28c3e789552a67b364d0e7633) | [코드](../research/evaluations/rtm_repair_memodaydory_palegrovedove.py) · [검사](../tests/test_repair_memodaydory_palegrovedove.py) · [결과](../research/results/rtm-dory2-palegrovedove-5177c4ee2/palegrovedove.json) |
+
+이번 다섯 쌍은 각각 여덟 배선을 사용하며 시작 시드는 330101001부터 10만 간격이다. 기본 적합 +50000, 훈련 +60000, 개발 +70000, 별도 선택기 훈련 +80000을 사용한다. D에서만 무작위 확인 학습을 위해 +90000의 여덟 배선을 추가했다. 검사 기점은 330166001부터 20만 간격이며 각 오프셋에 한 배선을 쓴다. 오류 배정 (138,k), 한 곳 손상 (134,k), 원인 배정 (141,0), D의 무작위 확인 (148,k)을 포함해 기점과 자식을 분리한다. 이력 하나가 학습 또는 평가의 한 묶음이다.
+
+각 실험의 사전 등록과 구현, 두 실행 결과를 별도 커밋으로 고정했다. 각 구현 사본에서 새로 실행한 후 결과 커밋에서 꺼낸 사본으로 다시 계산했다. 재현에 필요한 결과 파일에는 배선별 집계, 학습 계수와 진단을 보관한다. 실제 고객과 GB10 자료는 없다. Python 3.13.13, NumPy 2.5.5, PyTorch 2.15.0에서 아래 명령은 단위 검사 15개 및 결과 10개를 검증한다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python3 -m unittest test_repair_memodaydory_cobaltpondlark test_repair_memodaydory_sunnyoakpipit test_repair_memodaydory_snowcrestskua test_repair_memodaydory_cloudmeadowjay test_repair_memodaydory_smallwoodhawk test_repair_memodaydory_deepcovegull test_repair_memodaydory_fernlaketern test_repair_memodaydory_southcliffowl test_repair_memodaydory_mistycreekskua test_repair_memodaydory_palegrovedove
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_cobaltpondlark.py > "$tmp/cobaltpondlark.json"
+cmp "$tmp/cobaltpondlark.json" research/results/rtm-dory2-cobaltpondlark-94527fcdf/cobaltpondlark.json
+python3 research/evaluations/rtm_repair_memodaydory_sunnyoakpipit.py > "$tmp/sunnyoakpipit.json"
+cmp "$tmp/sunnyoakpipit.json" research/results/rtm-dory2-sunnyoakpipit-94527fcdf/sunnyoakpipit.json
+python3 research/evaluations/rtm_repair_memodaydory_snowcrestskua.py > "$tmp/snowcrestskua.json"
+cmp "$tmp/snowcrestskua.json" research/results/rtm-dory2-snowcrestskua-1aabcf53f/snowcrestskua.json
+python3 research/evaluations/rtm_repair_memodaydory_cloudmeadowjay.py > "$tmp/cloudmeadowjay.json"
+cmp "$tmp/cloudmeadowjay.json" research/results/rtm-dory2-cloudmeadowjay-1aabcf53f/cloudmeadowjay.json
+python3 research/evaluations/rtm_repair_memodaydory_smallwoodhawk.py > "$tmp/smallwoodhawk.json"
+cmp "$tmp/smallwoodhawk.json" research/results/rtm-dory2-smallwoodhawk-46fbb3aff/smallwoodhawk.json
+python3 research/evaluations/rtm_repair_memodaydory_deepcovegull.py > "$tmp/deepcovegull.json"
+cmp "$tmp/deepcovegull.json" research/results/rtm-dory2-deepcovegull-46fbb3aff/deepcovegull.json
+python3 research/evaluations/rtm_repair_memodaydory_fernlaketern.py > "$tmp/fernlaketern.json"
+cmp "$tmp/fernlaketern.json" research/results/rtm-dory2-fernlaketern-e30c43084/fernlaketern.json
+python3 research/evaluations/rtm_repair_memodaydory_southcliffowl.py > "$tmp/southcliffowl.json"
+cmp "$tmp/southcliffowl.json" research/results/rtm-dory2-southcliffowl-e30c43084/southcliffowl.json
+python3 research/evaluations/rtm_repair_memodaydory_mistycreekskua.py > "$tmp/mistycreekskua.json"
+cmp "$tmp/mistycreekskua.json" research/results/rtm-dory2-mistycreekskua-5177c4ee2/mistycreekskua.json
+python3 research/evaluations/rtm_repair_memodaydory_palegrovedove.py > "$tmp/palegrovedove.json"
+cmp "$tmp/palegrovedove.json" research/results/rtm-dory2-palegrovedove-5177c4ee2/palegrovedove.json
+python3 - <<'PY'
+from pathlib import Path
+import json
+import numpy as np
+
+def compare(groups,keep=lambda r:True,part=lambda r:r):
+ def pick(g):
+    return [part(r)for r in g if keep(r)]
+ selected=[pick(g) for g in groups]
+ rows=sum(selected,[])
+ arms=tuple(rows[0]["scores"])
+ n=sum(row["n"]for row in rows)
+ assert n>0 and len(selected)==8
+ summary=dict(n=n,s={},b={},leave={},case={},wire={},typ={})
+ for r in rows:
+    assert set(arms)==r["scores"].keys()
+    t=r["scores"]["memory"]
+    assert t==r["scores"]["direct"]
+    for key,z in r["scores"].items():
+        assert len(z)==11 and 0<=z[2]<=min(z[:2])<=max(z[:2])<=r["n"]
+        assert min(z)>=0 and max(z)<=r["n"]
+        assert np.array_equal(np.subtract(t[:3],z[:3]),np.subtract(z[5:8],z[8:]))
+        assert 0<=r["diag"]["brier_"+key]<=2e9*r["n"]
+ for key in arms:
+    def delta(g):
+        return sum((np.subtract(r["scores"]["memory"][:3],r["scores"][key][:3]) for r in g),np.zeros(3,int))
+    tot=delta(rows)
+    service=[delta(g)for g in selected]
+    assert np.array_equal(tot,sum(service))
+    cases=[delta(pick([g[k]for g in groups]))for k in range(8)]
+    types=[delta(pick([r for g in groups for r in g if r["kind"]==s]))for s in ("stable","switch","again","return")]
+    assert np.array_equal(tot,sum(cases)) and np.array_equal(tot,sum(types))
+    summary['wire'][key]=np.asarray(service)[:,2].tolist()
+    for name,chunks in zip(("leave","case","typ"),(service,cases,types),strict=True):
+        summary[name][key]=(tot-np.asarray(chunks)).min(0).tolist()
+    summary["s"][key]=np.sum([r["scores"][key]for r in rows],0).tolist()
+    summary["b"][key]=sum(r["diag"]["brier_"+key]for r in rows)/n/1e9
+ return summary
+
+def analyze(data):
+ groups=data["batches"]
+ assert len(groups)==8 and all(len(g)==8 for g in groups)
+ for i,g in enumerate(groups):
+    for k,r in enumerate(g):
+        assert r["kind"]==("stable","switch","again","return")[(i+k)%4] and r["interrupt"]==((i+k)%8>=4)
+ assert all(sum(g[k]["corrupt"]for g in groups)==4 for k in range(8))
+ assert np.isfinite(data["fit"]).all() and np.shape(data["fit"])==(2,4,3)
+ rows=sum(groups,[])
+ out={"all":compare(groups),"clean":compare(groups,lambda r:not r["corrupt"]),"bad":compare(groups,lambda r:r["corrupt"])}
+ sample=rows[0]
+ assert all(r["n"]==20 and 0<=r["error"]<1e-10 for r in rows)
+ out["x"]=dict(error=max(r["error"]for r in rows))
+ if isinstance(sample.get("changes"),dict):
+    out["x"]["corrected"]={k:sum(r["changes"][k]for r in rows)for k in sample["changes"]}
+    assert out["x"]["corrected"].get("discard",0)==0
+
+ if "damage"in sample:
+    for label,n in (("clean",4),("whole",2),("single",2)):
+        assert all(sum(g[k]["damage"]==label for g in groups)==n for k in range(8))
+        out[label]=compare(groups,lambda r:r["damage"]==label)
+    assert all((r["damage"]!="clean")==r["corrupt"]for r in rows)
+    out["x"]["strata"]={k:[out[cond]["s"][k][2]for cond in ("clean","whole","single")]for k in sample["scores"]}
+ if "revised"in sample:
+    assert all(0<=r["revised"]<=20 for r in rows)
+    out["x"]["revised"]=sum(r["revised"]for r in rows)
+ c=data["curves"]
+ assert max(c["errors"].values())<1e-10 and set(c["errors"])>={"memory","adjust","calculator","newcalc","disable","output"}
+ out["x"]["error"]=max(out["x"]["error"],max(c["errors"].values()))
+ assert max(c["delta_grad"],c["full_grad"],c["grad"])<1e-6
+ assert all(np.isfinite(v).all()for v in data["weights"].values())
+
+ if "recall"in c:
+    assert set(c["recall"])=={"gated","newcalc","baseonly"}
+    for tag,(curve,err)in c["recall"].items():
+        assert len(curve)==24 and np.isfinite(curve).all()and 0<=err<1e-6
+        assert len(data["weights"][tag])==97
+    out["x"]["recall"]=[max(v[1]for v in c["recall"].values()),float(1/(1+np.exp(-data["weights"]["gated"][96])))]
+
+ keys=("memory","disable","newcalc","calculator","adjust","zero")
+ valid=lambda r:r["audit"]["t"]>=0
+ subset=[r for r in rows if valid(r)]
+ assert len(subset)>0
+ def stage(k):
+    return compare(groups,lambda r:valid(r)and r[k] is not None,lambda r:r[k])
+ out["at"]=stage("at")
+ out["later"]=stage("later")
+ out["after"]=stage("after")
+ m=out["x"]
+ m["checks"]=len(subset)
+ m["moves"]={}
+ m["counts"]={}
+ m["cause"]={}
+ for key in (*keys,"skip"):
+    mat=np.array([r["causes"][key]["matrix"]for r in rows])
+    assert mat.shape==(64,4,4)and (mat.sum((1,2))==19).all()
+    m["cause"][key]=[int(mat.sum(0).trace()),sum(r["causes"][key]["brier"]for r in rows)/1216]
+    if key=="skip":continue
+    choices=[r["audit"]["choice"]for r in subset]
+    m["moves"][key]=sum(d[key]!=d["memory"]for d in choices)
+    m["counts"][key]=np.bincount([d[key]for d in choices],minlength=3).tolist()
+    assert sum(m["counts"][key])==len(subset)and len(m["counts"][key])==3
+ for r in rows:
+    z=r["audit"]
+    if not valid(r):
+        assert not z["expected"] and all(c==-1 for c in z["choice"].values())
+        continue
+    assert z["t"]>=2 and z["base_mass"]<.5-1e-10 and z["unique"]==len(set(z["choice"].values()))
+    assert set(z['expected'])==set(z['choice'])==set(keys)
+    for key in keys:
+        v=np.array(z["expected"][key])
+        assert v.shape==(3,5)and np.isfinite(v).all()
+        assert np.ptp(v[:,0])<1e-10 and v[:,0].min()>0 and np.max(v[:,3]-v[:,2])<1e-10 and (v[:,4]>=0).all()
+        if key=="adjust":assert np.max(abs(v[:,1]-v[:,2]))<1e-10
+        if key!="memory"and z["choice"][key]==z["choice"]["memory"]:assert r["scores"]["via_"+key][4]==0
+    before,after,like=[np.array(z[k])for k in ("prior","post","likelihood")]
+    assert before.shape==after.shape==like.shape==(9,)and max(abs(before.sum()-1),abs(after.sum()-1))<1e-10
+    assert (like>=0).all()and like.max()<1+1e-10
+    assert abs(before*like/(before@like)-after).max()<1e-10
+    assert r["after"]["n"]==20-z["t"] and r["at"]["n"]==1
+    for k in r["scores"]:
+        assert r["scores"][k][3]==0
+        assert r["after"]["scores"][k][2]==r["at"]["scores"][k][2]+(r["later"]["scores"][k][2]if r["later"]is not None else 0)
+        if k.startswith("via_"):
+            assert r["scores"][k][4:]==r["after"]["scores"][k][4:]
+ m["changes"]=sum(r["audit"]["old"]!=r["audit"]["new"]for r in subset)
+ m["like_span"]=float(np.mean([np.ptp(r["audit"]["likelihood"])for r in subset]))
+ gains=np.array([r["audit"]["gain"] for r in subset])
+ m["ignore"]=np.bincount(((np.sign(gains)+1)@[3,1]).astype(int),minlength=9).tolist()
+ m["swing"]=sum(m["ignore"][i]for i in (1,3,5,7))
+ m["timing"]=np.bincount([r["audit"]["t"]for r in subset],minlength=20).tolist()
+ m["different"]=sum(r["audit"]["unique"]>1 for r in subset)
+ m["empty"]=sum(r["scores"]["via_zero"][4]for r in rows)
+
+ if "fraction" in sample["audit"]:
+    v=np.array([r["audit"]["fraction"]for r in subset])
+    assert v.shape==(len(subset),5)and v.min()>0 and v.max()<1+1e-10
+    gain=np.array([[*r["audit"]["gain"],r["audit"]["restored_gain"]]for r in subset])
+    m["scale"]=[float(v[:,0].mean()),int((abs(gain[:,2]-gain[:,1])>1e-10).sum()),int(((gain[:,1]==0)!=(gain[:,2]==0)).sum()),int(((gain[:,0]==0)!=(gain[:,2]==0)).sum()),int(((gain[:,0]==0)!=(gain[:,1]==0)).sum())]
+    assert all(r["at"]["scores"]["scale_adjust"][:3]==r["at"]["scores"]["adjust"][:3] and r["at"]["diag"]["brier_adjust"]==r["at"]["diag"]["brier_scale_adjust"]for r in subset)
+
+ if "features" in sample["audit"]:
+    m["shift"]={}
+    for k in keys:
+        f=np.array([r["audit"]["features"][k]for r in subset])
+        assert np.isfinite(f).all() and f.shape==(len(subset),3,7) and f.min()>=-1e-10
+        if k in ("disable","zero"):assert not f[:,:,6].any()
+        if "learner" not in data["curves"]:
+            score=f[:,:,0]+f[:,:,3]+0.5*(f[:,:,4]+f[:,:,6])
+            idx=(score>=score.max(1,keepdims=True)-1e-12).argmax(1)
+            assert idx.tolist()==[r["audit"]["choice"][k]for r in subset]
+        confidence=f[:,:,0]
+        sel=np.array([r["audit"]["choice"][k]for r in subset])
+        best=(confidence>=confidence.max(1,keepdims=True)-1e-12).argmax(1)
+        raw=confidence+f[:,:,3]+0.5*f[:,:,4]
+        no_axis=(raw>=raw.max(1,keepdims=True)-1e-12).argmax(1)
+        m["shift"][k]=[int((sel!=best).sum()),int((sel!=no_axis).sum()),float(f[:,:,6].max()),float(f[:,:,6].mean())]
+
+ if "learner" in c:
+    l=c["learner"]
+    assert sum(l["actions"])==l["rows"]<=64 and min(l["actions"])>0
+    m["train"]=l["actions"]
+    m["coeff"]={}
+    for k in keys:
+        tag=k if k!="zero" else "memory"
+        params=np.array(data["weights"]["policy_"+tag])
+        v=l["arms"][tag]
+        assert sum(z[0]for z in v["checks"])==l["rows"]
+        assert all(0<=n<=t for t,n in v["checks"])
+        assert np.max(abs((np.array(v["gram"])+0.25*np.eye(7))@params-np.array(v["rhs"])))<1e-10
+        for r in subset:
+            f=np.array(r["audit"]["features"][k])
+            score=f[:,0]+(f-f.mean(0))@params
+            assert int(np.argmax(score>=score.max()-1e-12))==r["audit"]["choice"][k]
+        m["coeff"][k]=[float(params[-1]),float(np.linalg.norm(params)),float(v["total"])]
+
+ if "cert"in sample["scores"]:
+    m["versions"]={}
+    for damaged in (False,True):
+        bucket=[r for r in subset if r["corrupt"]==damaged]
+        x=np.array([r["audit"]["versions"]for r in bucket])
+        assert len(bucket)and x.min()>=0 and x[:,0].max()<1+1e-10 and x[:,1].max()<=2
+        sums={"states":x.max(0).tolist(),"n":len(bucket)}
+        for r in bucket:
+            assert len(r["audit"]["edited"])==20-r["audit"]["t"]
+            for j,key in enumerate(("cert","old_hidden")):
+                assert sum(h[j] for h in r["audit"]["edited"])==r["scores"][key][4]
+        for part in ("at","after","later"):
+            partrows=[r for r in bucket if r[part] is not None]
+            views=[r[part]for r in partrows]
+            n=sum(r["n"]for r in views)
+            window={"at":slice(1),"after":slice(None),"later":slice(1,None)}[part]
+            edited=np.sum([item for r in partrows for item in r["audit"]["edited"][window]],axis=0)
+            sums[part]=[n,edited.tolist(),{key:[sum(r["scores"][key][2] for r in views),sum(r["diag"]["brier_"+key]for r in views)/1e9/n] for key in ("memory","cert","old_hidden","cert_old_hidden","cert_adjust","cert_calc","adjust","newcalc")}]
+        m["versions"]["damaged"if damaged else"clean"]=sums
+
+ return out
+
+for p in ["research/results/rtm-dory2-cobaltpondlark-94527fcdf/cobaltpondlark.json","research/results/rtm-dory2-sunnyoakpipit-94527fcdf/sunnyoakpipit.json","research/results/rtm-dory2-snowcrestskua-1aabcf53f/snowcrestskua.json","research/results/rtm-dory2-cloudmeadowjay-1aabcf53f/cloudmeadowjay.json","research/results/rtm-dory2-smallwoodhawk-46fbb3aff/smallwoodhawk.json","research/results/rtm-dory2-deepcovegull-46fbb3aff/deepcovegull.json","research/results/rtm-dory2-fernlaketern-e30c43084/fernlaketern.json","research/results/rtm-dory2-southcliffowl-e30c43084/southcliffowl.json","research/results/rtm-dory2-mistycreekskua-5177c4ee2/mistycreekskua.json","research/results/rtm-dory2-palegrovedove-5177c4ee2/palegrovedove.json"]:
+ z=analyze(json.loads(Path(p).read_text()))
+ print(Path(p).stem,z['x']['error'])
+ for k,v in z['all']['s'].items():print(k,v[:3],round(z['all']['b'][k],6),z['all']['leave'][k][2])
+ print('corrupt history Brier',z['bad']['b'])
+ print('clean history hits',{k:v[:3] for k,v in z['clean']['s'].items()})
+ print(json.dumps(z['x'],sort_keys=True))
+PY
+```
+
+먼저 이번 사후 관찰을 새 배선에서 반증한다. 기존 직접 재가중 선택기(calculator)가 한 번 확인한 동일 관측을 97계수 순환 기억, 그 가중치 그대로 매번 은닉 제거, 은닉 반전, 전이 쓰기 제거, 두 쓰기 모두 제거, 97계수 직접, 기존 직접 재가중과 7계수 직접에 모두 준다. 선택기와 판독기를 교차하고 확인 직전, 확인 당회와 직후 네 번, 전체 후속과 전체 이력을 나눈다. 당회와 이후에만 은닉을 지우거나 직전 은닉을 놓고 이후 쓰기만 금지하는 대조로 언제 효력이 생기는지 판별한다. 관측 이전의 답은 해당 확인으로 얻은 개선에 포함하지 않는다. 배선별 차이와 반대 사례를 남기고 Brier가 악화되면 채택하지 않는다. 417의 통합 차이는 사후 관찰이므로 새 평가의 기준을 완화하지 않는다.
+
+다음에는 관계 기억을 시험할 때 관측 수 자체가 신뢰도에 미치는 영향을 먼저 제거한다. 기본 응답 확률, 추가 응답 조건부 확률, 가설별 우도비를 분리한다. 기본 응답만 복제한 경우나 모든 가설에서 같은 확률로 발생한 독립 신호를 추가하더라도 사후와 예측이 달라지지 않는지 검사한다. 같은 사후로 행동을 정할 때 이전 은닉이 바꾸는 후보별 순위와 신뢰도, 그 뒤의 적중을 교차한다. 실제로 다른 관측을 선택한 이력이 적을 수 있으므로 개발 배선에서만 어려운 조건을 정하고 전체 분포의 사전 등록 평가를 유지한다.
+
+D의 일곱 입력 열은 단위가 다르다. 무작위 훈련 배선에서만 열별 척도를 적합한 대조 및 직접 사후로부터 같은 선형 계수를 계산한 대조와 비교한다. 정규화로 극소 잡음을 키우지 않도록 훈련 배선에서 분산과 하한을 고정한다. 같은 수의 자료와 구조 탐색 기회를 허용한다. 추가 확인이 미래 가설 분포의 질을 바꾸는 효과와 관측 강도가 신경망의 쓰기와 감쇠를 바꾸는 효과를 분리한다. 무시 여부가 바뀌어도 답이 바뀌지 않은 이유를 순위 여유와 내부 기억 섭동 크기로 검산한다.
+
+보관 확률 수 자체는 정확도·총시간·피크 메모리의 대용이 아니다. Dory2.0 4B에서 베이스, 기존 어댑터, 42층, 기억 제거·반전, 출력 보정과 강한 직접 대조보다 두 단일과 동시 적중을 전체와 한 조건 제외, 독립 반복 모두에서 앞서기 전에는 4B 자원 실측을 보류한다. 이후 모델·입력 토큰·학습·관측·최적화 권한을 맞춘 세 번의 실측에서 총시간과 전체·추가 피크 RSS가 각각 작아야 한다. 원래 경험과 관계의 공존, 검증과 복원, 일반 능력과 여러 백본·도구·다국어 전이도 확인한다.
