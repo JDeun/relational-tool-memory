@@ -118701,3 +118701,354 @@ DAWNFIELDROBIN 356501001~8, SPARROWBANKKITE 356601001~8. C. A와 B의 선택기�
 이전과 같은 자료 분리와 80개 동결 계수 및 각 60개 훈련 계수, 요청, 검산 및 판정 기준을 따른다. 앞선 A도 같은 배선에서 다시 학습해 비교한다. 직접 혼합도 먼저 상태를 혼합한 뒤 한 번만 판독한다. 두 블록을 모두 쓰는 대조에서도 각 배율을 따로 정규화한 뒤 유효 배율을 혼합해 한 번만 판독한다. 실제로 두 표를 모두 전개하는 계산과 확률·답·기울기를 검산한다. 단순한 직접 혼합 및 두 블록 대조에도 같은 축약이 가능한지 확인하고, 중간 표의 항목 수와 연산 횟수로 서비스 속도나 메모리 우위를 판단하지 않는다.
 
 예측은 두 평가 모두에서 C가 앞선 A, 단순 신뢰도 혼합, 신뢰도 특징 제거 재학습과 두 블록 전개 후 학습 혼합보다 동시 적중이 높고 Brier가 낮으며, 세 가지 방식 모두 판독을 한 번으로 줄여도 원래 확률과 답이 같다는 것이다. 블록 하나가 절약한 것과 새로 든 연산을 분리한다.
+
+### 상태 갱신과 한 블록만 실행하는 선택
+
+[430회차 비교표](dory-early-expert.md). 매 이력에서 도구를 옮기기 전 네 경험을 유지하고 정상 기록과 손상 기록의 두 가설을 세운다. 적합한 관계 모형은 각 가설의 초기 원인·배선 조건부 분포와 정상 기록의 초기 신뢰도 $q_0$를 정한다. 매번 앞선 상태에서 관측이 일어날 확률 $z_0,z_1$을 계산하고 정상 가설의 로그 오즈에 $\log z_0-\log z_1$을 더한다. 현재 신뢰도 $q_t$와 두 가설별 네 답 확률 $p_0,p_1$을 읽는다. 원인 9개, 해석 2개, 배선 10개, 모드 2개의 갱신은 [앞선 분리 대조](dory-shared-causes.md)와 같이 가설마다 36개와 40개 원소로 나눠 유지한다. 배선 이동률은 0.1이다. 선택과 예측 결과는 이 갱신의 입력이 아니다.
+
+첫 계산 블록에 두 가설의 판독값 $x=[p_0,p_1]$를 준다. 선택기 입력 $u$는 $x$와 $q_0,q_{t-1},q_t,z_0,z_1,\lVert p_0-p_1\rVert_1/2$로 구성한다. 첫 직전값은 초기 신뢰도다. 0은 정상 기록에 대응한다. 가설별 8×4 행렬 $W_h$와 공통 4×4 행렬 $V$를 쓴 두 블록의 출력은
+
+$$
+F_h(x)=\operatorname{softmax}\big(\log\max(p_h,10^{-12})+\tanh(xW_h)V\big).
+$$
+
+블록 학습은 두 갈래 Brier 평균을 최소화한다. Brier는 네 가지 답에서 확률과 정답 표시의 제곱 차이를 합한 값이다. 두 블록을 동결한 뒤 별도의 훈련 이력으로 $g(u)=\tanh(uA)b$를 학습한다. $A$는 14×4, $b$는 길이 4다. A의 목표는 1번 Brier에서 0번 Brier를 뺀 차이이고 손실은 평균제곱오차다. $g$가 $-10^{-12}$보다 작을 때만 1번을 고른다. 게이트 훈련에서는 두 출력을 모두 볼 수 있다. 평가 선택 시에는 어느 블록도 먼저 실행하지 않는다. 두 가설의 판독과 갱신은 이 선택보다 앞서 양쪽 모두 수행한다.
+
+내부는 고른 블록별로 행을 모은 뒤 비선형 연산을 실행한다. 외부는 같은 특징과 계수로 선택을 다시 계산하고 행마다 선택된 행렬 하나를 가져와 곱한다. 양쪽 모두 시점당 한 행만 비선형 블록을 통과한다. 외부 계산은 상태 검산을 위해 큰 표의 전환행렬과 가설 질량의 직접 정규화도 사용했다. 외부에서도 같은 축약이 가능하다. 두 구현에서 같은 선택을 하면 같은 출력이 나와야 하며, 상태 갱신에 선택값을 사용하지 않으므로 다음 시점에도 등가다. 이 검산만으로 시간과 피크 메모리까지 같다고 추론하지 않는다.
+
+별도로 두 블록을 전개해 선택의 한계를 계산한다. $c_h$가 각 블록의 최빈 답이면 정답 $y$가 둘 중 하나와 같을 때만 맞힐 수 있다. 따라서 동시 적중 상한은 $\sum_t \mathbf{1}\{y_t\in\{c_{0t},c_{1t}\}\}$이고 Brier 하한은 매 판독에서 더 작은 오차의 평균이다. 이 둘은 사후 진단이다. 선택에 따라 미래 관측이나 기억이 달라지는 구조에서는 이 식이 전체 이력의 상한을 주지 않는다.
+
+### 두 블록이 다른 답을 낼 때의 가중치
+
+A의 최초와 반복에서 두 블록의 최빈 답은 각각 79회, 78회 달랐다. 이 중 한 블록만 정답이었던 경우는 54회와 46회였다. B는 동결된 블록의 답이 다를 때 훈련 손실에 가중치 8을, 같을 때 가중치 1을 주고 가중치 합으로 나눴다. 훈련에서만 정답 표시 $e_y$와 신뢰도 가중 판독 $r=q_t p_0+(1-q_t)p_1$을 섞어 $d=0.75r+0.25 e_y$를 만든다. 선택기의 회귀 목표는
+
+$$
+d(c_0)-d(c_1)+\tfrac14\big(\lVert F_1-d\rVert_2^2-\lVert F_0-d\rVert_2^2\big).
+$$
+
+앞 항은 $d$를 실제 정답 분포로 가정했을 때 두 선택의 기대 적중 차이다. 뒤 항은 같은 가정에서 기대 Brier의 차이에 비례한다. 이 분포는 추정치이므로 실제 기대 우열을 안다고 가정하지 않는다. 다섯 특징을 훈련 평균으로 대체한 재학습에도 같은 훈련 목표를 쓴다. 따라서 이 대조는 **선택기 입력**에 있는 신뢰도의 증분 효과를 검사한다. 과거 경험이 남긴 가설별 판독값과 훈련 목표의 영향은 남는다. B의 자료에서도 두 블록과 주 판독기를 새로 학습하고 그 상태에서 비교용 A의 선택기도 다시 학습했다.
+
+### 네 배율을 먼저 섞어 한 번만 판독하기
+
+C는 $P_0,P_1$을 가설별 해석·배선·모드의 결합 확률표로 둔다. 각 표에서 배선을 합산해 해석과 모드 네 칸의 확률을 얻는다. 이 두 분포를 A의 답 분포 대신 입력하고 거리도 여기서 구한다. 블록을 고를 때 아직 답 확률을 계산하지 않는다. 블록의 네 출력은 답의 로짓 대신 해석·모드별 로그 배율 $g_h$다. 가설별 개별 경험의 효과는 $P=q_tP_0+(1-q_t)P_1$에도 남는다. 블록 훈련은 두 Brier에 각각 $q_t$와 $1-q_t$의 가중치를 곱해 더하고 선택기는 A처럼 학습한다.
+
+$T$는 두 번째 해석의 모드를 공개된 마스크에 따라 뒤집고 두 해석을 합쳐 20개 질량으로 만든 뒤 20×4 표를 곱한다. 같은 관측을 쓰는 두 갈래에서 이 함수는 선형이다. $M_{sm}=\sum_iP_{sim}$일 때 보정한 배율을
+
+$$
+a_{hsm}=\frac{\exp(g_{hsm})}{\sum_{s',m'}M_{s'm'}\exp(g_{hs'm'})}
+$$
+
+로 두면 한 갈래의 출력은 $T(Pa_h)$다. 배선 방향에는 같은 배율을 적용한다. 두 갈래의 답을 비율 $\lambda$로 섞는 경우도
+
+$$
+\lambda T(Pa_0)+(1-\lambda)T(Pa_1)=T\big(P[\lambda a_0+(1-\lambda)a_1]\big)
+$$
+
+이므로 판독은 한 번이면 된다. 갈래별 정규화를 먼저 해야 한다. 단순 혼합도 $q_tT(P_0)+(1-q_t)T(P_1)=T(P)$다. 계산 순서 변경 전후의 출력 확률과 최빈 답, 고정한 출력 방향으로 투영한 두 혼합값 합의 미분을 비교했다. 미분 변수는 신뢰도, 선택 혼합률과 두 블록의 로그 배율이다. 정정 전후 각각 검산했다.
+
+이 구조의 단일 선택은 두 블록 혼합보다 한 블록의 8×4와 4×4 행렬곱, tanh와 한 갈래 배율 계산을 줄인다. 단순 신뢰도 혼합과 비교하면 14×4와 4×1 선택기 및 선택한 블록의 계산이 추가된다. 배율을 섞는 대조와 단순 혼합도 20×4 판독은 한 번이다. 이력 재생과 임시 배열, 배치 크기와 구현 비용을 포함한 시간·메모리 측정은 별도다.
+
+### 사후에 완벽하게 골라도 세 적중 수를 동시에 넘길 수 있을까
+
+이 진단은 A와 B의 결과를 본 뒤 추가했다. 선택을 바꿔도 다음 관측과 기억 갱신이 달라지지 않는 세 실험에만 적용한다. 각 판독에서 두 답을 모두 맞힌 블록이 있으면 그 블록을 고른다. 그렇지 않으면 어느 한쪽이 두 단일 적중에서 모두 같거나 우세할 때 그쪽을 고른다. 남은 경우는 한 블록만 첫째 답을 맞히고 다른 블록만 둘째 답을 맞힌 경우다. 이 경우만 배선 $i$에 $T_i$건 있다고 쓰고 그중 $x_i$건을 첫째로 돌린다.
+
+각 평가의 전체와 배선 하나씩 제외한 9개 집합에서 대조별 첫째·둘째·동시 적중의 최댓값을 축별로 구한다. 주 경로와 동일 함수 검산, 원래 선택 고정 및 손상 위치를 쓰는 정정 계열은 비교에서 뺀다. 처음에 자유 선택 전부를 둘째로 둔 뒤 대조 최댓값을 뺀 차이를 집합별 $f,s,j$로 둔다. 최소 우위 $m$을 얻으려면 각 집합의 자유 선택 중 첫째에 준 수 $X_S$가
+
+$$
+m-f_S\le X_S\le s_S-m,\qquad j_S\ge m
+$$
+
+을 만족해야 한다. 전체 $X$를 열거할 때 배선 $i$를 뺀 조건은
+
+$$
+\max(0,X+m-s_{-i})\le x_i\le\min(T_i,X+f_{-i}-m).
+$$
+
+모든 구간이 비어 있지 않고 하한 합과 상한 합 사이에 $X$가 있으면 정수 배정이 존재한다. 각 하한부터 남는 수를 상한까지 순서대로 채우면 된다. 9개 집합에 같은 선택을 적용해 가능한 최대 $m$을 구했다. 확률 오차 기준은 여기서 제외했다. $m$이 양수여도 정답을 모르는 선택기가 도달할 수 있다는 보장은 없다. 0 이하면 이 두 블록의 선택만 바꿔 세 가지 적중의 엄격한 동시 우위를 얻는 것이 해당 평가에서 불가능하다.
+
+가능한 자유 배정 건수 조합을 모두 열거해서도 같은 답이 나오는지 확인했다. 여섯 평가 순서대로 배선별 배정 수의 조합은 1,296개, 1,080개, 18개, 96개, 1개, 2개였다. 구간 조건과 전수 검산의 최소 차이 최댓값은 순서대로 10, 3, 4, 6, −9, −10으로 일치했다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| maplebrooktern | [6370331e5](https://github.com/JDeun/relational-tool-memory/commit/6370331e566b06d45bade3b3c5dc26fe7c029031) | [ce6c62d51](https://github.com/JDeun/relational-tool-memory/commit/ce6c62d51646974c9116fe66793e2cc7f60d4981) | [ef640c91b](https://github.com/JDeun/relational-tool-memory/commit/ef640c91b9af69ef89b3f6d3885f8e2f674eb337) | [코드](../research/evaluations/rtm_repair_memodaydory_maplebrooktern.py) · [검사](../tests/test_repair_memodaydory_maplebrooktern.py) · [결과](../research/results/rtm-dory2-maplebrooktern-6370331e5/maplebrooktern.json) |
+| bluffpineswift | [6370331e5](https://github.com/JDeun/relational-tool-memory/commit/6370331e566b06d45bade3b3c5dc26fe7c029031) | [ce6c62d51](https://github.com/JDeun/relational-tool-memory/commit/ce6c62d51646974c9116fe66793e2cc7f60d4981) | [487a76a79](https://github.com/JDeun/relational-tool-memory/commit/487a76a7908a63e6cbe7218563f11f5e9eea83a8) | [코드](../research/evaluations/rtm_repair_memodaydory_bluffpineswift.py) · [검사](../tests/test_repair_memodaydory_bluffpineswift.py) · [결과](../research/results/rtm-dory2-bluffpineswift-6370331e5/bluffpineswift.json) |
+| peachbayowl | [7ccf146a9](https://github.com/JDeun/relational-tool-memory/commit/7ccf146a9082d50836eb96fec3dac12e91c9c2d7) | [e44118ff7](https://github.com/JDeun/relational-tool-memory/commit/e44118ff79fa8db543d26ce68b88468b2f54212f) | [a642306b8](https://github.com/JDeun/relational-tool-memory/commit/a642306b8ab355408468d8856efbcdb9a2b9e0d4) | [코드](../research/evaluations/rtm_repair_memodaydory_peachbayowl.py) · [검사](../tests/test_repair_memodaydory_peachbayowl.py) · [결과](../research/results/rtm-dory2-peachbayowl-7ccf146a9/peachbayowl.json) |
+| mistfircrest | [7ccf146a9](https://github.com/JDeun/relational-tool-memory/commit/7ccf146a9082d50836eb96fec3dac12e91c9c2d7) | [e44118ff7](https://github.com/JDeun/relational-tool-memory/commit/e44118ff79fa8db543d26ce68b88468b2f54212f) | [6c6a803a6](https://github.com/JDeun/relational-tool-memory/commit/6c6a803a649ee66774ed84e3403aa92e70637a5d) | [코드](../research/evaluations/rtm_repair_memodaydory_mistfircrest.py) · [검사](../tests/test_repair_memodaydory_mistfircrest.py) · [결과](../research/results/rtm-dory2-mistfircrest-7ccf146a9/mistfircrest.json) |
+| dawnfieldrobin | [dad60e4da](https://github.com/JDeun/relational-tool-memory/commit/dad60e4da4dea951a1ec40e25cffddce3945f7d0) | [c0e792764](https://github.com/JDeun/relational-tool-memory/commit/c0e7927643cccc15be51ee09bef4ad1dff923688) | [b3b7ecd92](https://github.com/JDeun/relational-tool-memory/commit/b3b7ecd9266b6ef7a78a0c836d4dde9793bf51f8) | [코드](../research/evaluations/rtm_repair_memodaydory_dawnfieldrobin.py) · [검사](../tests/test_repair_memodaydory_dawnfieldrobin.py) · [결과](../research/results/rtm-dory2-dawnfieldrobin-dad60e4da/dawnfieldrobin.json) |
+| sparrowbankkite | [dad60e4da](https://github.com/JDeun/relational-tool-memory/commit/dad60e4da4dea951a1ec40e25cffddce3945f7d0) | [c0e792764](https://github.com/JDeun/relational-tool-memory/commit/c0e7927643cccc15be51ee09bef4ad1dff923688) | [b4c02223f](https://github.com/JDeun/relational-tool-memory/commit/b4c02223f3295995363eae46482ee28f4ee6c798) | [코드](../research/evaluations/rtm_repair_memodaydory_sparrowbankkite.py) · [검사](../tests/test_repair_memodaydory_sparrowbankkite.py) · [결과](../research/results/rtm-dory2-sparrowbankkite-dad60e4da/sparrowbankkite.json) |
+
+맥 CPU에서 Python 3.13.13, NumPy 2.5.5, PyTorch 2.15.0을 썼다. 각 시험의 최초와 독립 반복은 배선과 이력뿐 아니라 관계 적합, 공통 모형, 비선형 블록과 선택기의 학습 자료도 다르다. 동일한 20회 이력 안에 의존성이 있어 1,280회를 독립 시행으로 해석하지 않는다. 실제 datetime·zoneinfo를 호출하지만 가설과 배선, 도구 전환은 합성 환경이다. 이미 선택한 공개 응답만 모든 경로에 공통으로 사용했다. 능동 확인 정책의 우열, 일반 질의 보존 및 4B 자원은 평가하지 않았다.
+
+블록 및 선택 단계의 각 훈련은 전체 훈련 사례에서 Adam 학습률 0.03으로 24회 갱신했다. 목적 함수에 계수 제곱합의 0.0001배를 더했다. 초기값의 j번째 계수는 j를 1부터 세어 0.18 sin(1.71 j)로 두고 한 방향의 자동미분과 대칭차분을 검산했다. 별도 학습한 직접 혼합은 같은 60개 계수의 출력에 시그모이드를 적용해 두 가설의 답 확률을 섞는다. 두 블록 전개 후 학습 혼합도 같은 방식이다. 어댑터 및 출력 보정은 선택기 입력에 현재와 초기 신뢰도의 차이, 두 답 분포의 거리와 중심화한 신뢰도의 곱을 추가한다. 16×3과 3×4 행렬 사이에 tanh를 둔다. 훈련에서 Brier가 낮은 블록을 고정해 비선형 연산 직전 또는 최종 로짓에 더한다. 이 병목 어댑터는 작은 모형에서 위치를 비교하는 대조다. 기존 4B용 RTM 어댑터와의 실측은 남아 있다.
+
+다섯 신뢰도·우도 특징을 훈련 평균으로 가려도 가설별 판독값은 남는다. 이력 간 교환은 같은 시점의 앞 이력으로 순환 이동한다. 과거 제거는 두 가설의 초기 질량을 균등하게 놓고 초기 신뢰도를 0.5로 설정한 뒤 같은 공개 관측을 다시 적용한다. 정정 진단은 손상 위치를 사용한다. 관측 이후의 입력을 잘라 각 접두 이력의 상태와 선택 및 답을 비교했다. 기록을 정정한 뒤 철회하고 다시 적용해 두 경우 각각 상태 해시, 판독 입력, 선택과 답을 검산했다.
+
+가설과 구현을 먼저 고정하고, 최초와 반복 원본을 연구 브랜치에 각각 기록한 뒤 해당 커밋에서 재실행해 파일이 일치한 경우만 집계했다. 아래 명령은 저장소 루트에서 실행한다. 하드웨어와 수치 라이브러리가 달라지면 끝자리까지 일치하지 않을 수 있다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python3 -m unittest test_repair_memodaydory_maplebrooktern test_repair_memodaydory_bluffpineswift test_repair_memodaydory_peachbayowl test_repair_memodaydory_mistfircrest test_repair_memodaydory_dawnfieldrobin test_repair_memodaydory_sparrowbankkite
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_maplebrooktern.py > "$tmp/maplebrooktern.json"
+cmp "$tmp/maplebrooktern.json" research/results/rtm-dory2-maplebrooktern-6370331e5/maplebrooktern.json
+python3 research/evaluations/rtm_repair_memodaydory_bluffpineswift.py > "$tmp/bluffpineswift.json"
+cmp "$tmp/bluffpineswift.json" research/results/rtm-dory2-bluffpineswift-6370331e5/bluffpineswift.json
+python3 research/evaluations/rtm_repair_memodaydory_peachbayowl.py > "$tmp/peachbayowl.json"
+cmp "$tmp/peachbayowl.json" research/results/rtm-dory2-peachbayowl-7ccf146a9/peachbayowl.json
+python3 research/evaluations/rtm_repair_memodaydory_mistfircrest.py > "$tmp/mistfircrest.json"
+cmp "$tmp/mistfircrest.json" research/results/rtm-dory2-mistfircrest-7ccf146a9/mistfircrest.json
+python3 research/evaluations/rtm_repair_memodaydory_dawnfieldrobin.py > "$tmp/dawnfieldrobin.json"
+cmp "$tmp/dawnfieldrobin.json" research/results/rtm-dory2-dawnfieldrobin-dad60e4da/dawnfieldrobin.json
+python3 research/evaluations/rtm_repair_memodaydory_sparrowbankkite.py > "$tmp/sparrowbankkite.json"
+cmp "$tmp/sparrowbankkite.json" research/results/rtm-dory2-sparrowbankkite-dad60e4da/sparrowbankkite.json
+python3 - <<'PY'
+import json,math,hashlib
+from collections import Counter
+from pathlib import Path
+
+def rank(p):
+ assert len(p)==4 and min(p)>=-1e-10 and abs(sum(p)-1)<1e-10
+ return next(i for i,b in enumerate(p)if b>=max(p)-1e-12)
+
+def loss(p,y):
+ return sum((v-(i==y))**2 for i,v in enumerate(p))
+
+def ok(i,j):
+ return (int(i//2==j//2),int(i%2==j%2),int(i==j))
+
+def results(rows,anchor):
+ out={}
+ for k in rows[0]["p"]:
+    res=[]
+    for r in rows:
+        u,v=rank(r["p"][k]),rank(r["p"][anchor])
+        y=r["y"]
+        res.append((*ok(u,y),int(u!=v),int(u==y!=v),int(v==y!=u),loss(r["p"][k],y)))
+    sums=list(map(sum,zip(*res,strict=True)))
+    sums[-1]/=len(res)
+    out[k]=sums
+ return out
+
+def areas(rows,anchor):
+ g={"all":rows}
+ for r in rows:
+    g.setdefault("wire"+str(r["wire"]),[]).append(r)
+    for kind in r["groups"]:g.setdefault(kind,[]).append(r)
+ return {k:{"n":len(rr),"scores":results(rr,anchor)}for k,rr in g.items()},g
+
+def margins(out):
+ return {k:[min(sum(out["wire"+str(i)]["scores"]["memory"][j]-out["wire"+str(i)]["scores"][k][j] for i in range(8)if i!=w)for w in range(8)) for j in range(3)] for k in out["all"]["scores"]}
+
+def groups_for(at,bad,t):
+ groups=["bad" if bad else "clean","before" if at<0 or t<at else "at" if t==at else "later"]
+ if at>=0 and t>at:groups.append("bad_later" if bad else "clean_later")
+ return groups
+
+def envelope(rows,out):
+ # Post-hoc feasibility for a single simultaneous assignment of choices.
+ # pairwise ties are already broken by rank, including ties inside each block.
+ base=[[0,0,0,0] for _ in range(8)]
+ for row in rows:
+    u,v=(ok(rank(row["p"][k]),row["y"])for k in ("left","right"))
+    h=row["wire"]
+    better=max(u,v,key=lambda a:(a[2],a[0]+a[1],a[1]))
+    for j,a in enumerate(better):base[h][j]+=a
+    if u!=v and sum(u)==sum(v)==1:
+        assert better==(0,1,0)
+        base[h][3]+=1
+ pool=[k for k in out["all"]["scores"]if not k.startswith("repair") and k not in ("memory","external","mask_held")]
+ a=[]
+ for skip in [-1,*range(8)]:
+    wires=[i for i in range(8)if i!=skip]
+    peak=[max(sum(out["wire"+str(i)]["scores"][k][j]for i in wires)for k in pool)for j in range(3)]
+    f,s,j,t=[sum(base[i][n]for i in wires)for n in range(4)]
+    a.append([f-peak[0],s-peak[1],j-peak[2],t])
+ def possible(m):
+    f,s,j,t=a[0]
+    if any(row[2]<m for row in a):return None
+    for x in range(max(0,m-f),min(t,s-m)+1):
+        lows=[]
+        highs=[]
+        for i,(f0,s0,_,_) in enumerate(a[1:]):
+            lows.append(max(0,x+m-s0))
+            highs.append(min(base[i][3],x+f0-m))
+        if all(l<=h for l,h in zip(lows,highs,strict=True)) and sum(lows)<=x<=sum(highs):
+            ans=list(lows)
+            for i,h in enumerate(highs):ans[i]+=min(h-ans[i],x-sum(ans))
+            assert sum(ans)==x
+            for i,(first,second,both,cap)in enumerate(a):
+                used=x-(ans[i-1]if i else 0)
+                assert 0<=used<=cap and min(first+used,second-used,both)>=m
+            return ans
+    return None
+ lo,hi=-1280,1281
+ while hi-lo>1:
+    mid=(lo+hi)//2
+    if possible(mid) is not None:lo=mid
+    else:hi=mid
+ witness=possible(lo)
+ assert witness is not None and possible(lo+1)is None
+ return dict(margin=lo,assignment=witness,limits=a,competitors=pool,per_wire=base)
+
+def analyze(z):
+ assert len(z["gold"])==64 and len(z["states"])==2 and all(len(s)==20 for s in z["states"])
+ assert len(z["errors"])>200 and max(z["errors"])<1e-10
+ assert z["fixed"]==int(z["block_train"][1]<z["block_train"][0]-1e-12)
+ assert set(z["params"])==set(z["training"])
+ for k,(curve,grad,fd)in z["training"].items():
+    assert len(curve)==24 and abs(grad-fd)<1e-6
+    assert len(z["params"][k])==(80 if k in ("blocks","late_blocks") else 60)
+    assert min(curve)>=0 and all(math.isfinite(v)for v in curve+z["params"][k])
+ rows=[]
+ keep=[]
+ changes={k:[0]*5 for k in z["routes"]}
+ ceiling=[0,0,0,0,0.,0,0]
+ def same(x,y):
+    assert rank(x)==rank(y) and max(abs(a-b)for a,b in zip(x,y,strict=True))<1.e-10
+ for i,seq in enumerate(z["gold"]):
+    bad=bool(z["damage"][i])
+    assert len(seq)==20 and len(z["mass"][i])==20 and set(seq)<=set(range(4))
+    at=next((t for t,m in enumerate(z["mass"][i]) if t>=2 and m<.5-1.e-10),-1)
+    for t,y in enumerate(seq):
+        p={k:v[i][t] for k,v in z["predictions"].items()}
+        routes={k:v[i][t]for k,v in z["routes"].items()}
+        assert set(routes.values())<={0,1} and routes["fixed"]==z["fixed"]
+        h=routes["memory"]
+        assert h==routes["mask_held"] and h!=routes["negative"]
+        same(p["memory"],p["external"])
+        same(p["memory"],p["mask_held"])
+        if not bad:
+            same(p["memory"],p["repair"])
+            assert h==routes["repair"] and z["trust"][i][t]==z["restored"][i][t]
+        for k,c in routes.items():
+            if k not in ("empty","route_only","repair"):
+                same(p[k],p[("left","right")[c]])
+            d=changes[k]
+            d[0]+=c==0
+            d[1]+=c!=h
+            d[2]+=t>0 and z["routes"][k][i][t-1]!=c
+            d[3]+=bad and c==0
+            d[4]+=(not bad and c==0)
+        u,v=rank(p["left"]),rank(p["right"])
+        winner=rank(p["memory"])
+        assert winner==(u,v)[h]
+        ceiling[0]+=u!=v
+        ceiling[1]+=int(y in (u,v))
+        ceiling[2]+=int(u==y!=v)
+        ceiling[3]+=int(v==y!=u)
+        ceiling[4]+=min(loss(p[k],y)for k in ("left","right"))
+        ceiling[5]+=int(y in (u,v) and winner!=y)
+        ceiling[6]+=int(y not in (u,v))
+        if u!=v and (u==y or v==y):
+            keep.append([i,t,y,h,u,v])
+        g=groups_for(at,bad,t)
+        g+=["plain" if i//2%2 else "masked","switch" if (t and z["routes"]["memory"][i][t-1]!=h)else "stay"]
+        if u!=v:g.append("different")
+        if h!=routes["off"]:g.append("changed_by_trust")
+        rows.append({"wire":i//8,"groups":g,"y":y,"p":p})
+ out,_=areas(rows,"memory")
+ out["leave"]=margins(out)
+ out["routes"]=changes
+ out["witnesses"]=keep
+ assert len(keep)==ceiling[2]+ceiling[3]
+ s=out["all"]["scores"]
+ assert sum(z["counts"])==1280 and z["counts"][0]==changes["memory"][0]
+ assert s["memory"][2]+ceiling[5]==ceiling[1]==1280-ceiling[6]
+ assert ceiling[1]==s["left"][2]+ceiling[3]==s["right"][2]+ceiling[2]
+ ceiling[4]/=1280
+ assert ceiling[4]<=s["memory"][6]+1.e-12
+ for k,r in s.items():
+    assert r[2]+r[5]-r[4]==s["memory"][2]
+    assert r[:6]==[sum(out[g]["scores"][k][j]for g in ("bad","clean"))for j in range(6)]
+    if k in changes and k not in ("empty","repair","route_only"):assert r[3]<=changes[k][1]
+ if "fold" in z:
+    assert len(z["fold"])==2 and all(len(a)==6 for a in z["fold"])
+    out["fold"]=[max(col)for col in zip(*z["fold"],strict=True)]
+    assert max(out["fold"])<1.e-10
+ out["envelope"]=envelope(rows,out)
+ assert sum(w[2]for w in out["envelope"]["per_wire"])==ceiling[1]
+ out["ceiling"]=ceiling
+ out["maxerr"]=max(z["errors"])
+ out["gradient"]=max(abs(g-f)for c,g,f in z["training"].values())
+ out["training"]={k:[c[0],c[-1],g,f]for k,(c,g,f) in z["training"].items()}
+ out["checks"]=[z["counts"],z["fixed"],z["block_train"]]
+ return out
+paths=[["research/results/rtm-dory2-maplebrooktern-6370331e5/maplebrooktern.json","research/results/rtm-dory2-bluffpineswift-6370331e5/bluffpineswift.json"],["research/results/rtm-dory2-peachbayowl-7ccf146a9/peachbayowl.json","research/results/rtm-dory2-mistfircrest-7ccf146a9/mistfircrest.json"],["research/results/rtm-dory2-dawnfieldrobin-dad60e4da/dawnfieldrobin.json","research/results/rtm-dory2-sparrowbankkite-dad60e4da/sparrowbankkite.json"]]
+reports=[[analyze(json.loads(Path(p).read_bytes())) for p in pair]for pair in paths]
+for i,pair in enumerate(reports):
+ for n,obj in enumerate(pair):
+  print(chr(65+i),n+1,hashlib.sha256(json.dumps(obj,sort_keys=True,allow_nan=False).encode()).hexdigest())
+
+from itertools import product
+def crosscheck(e):
+    x=e["limits"]
+    maxima=e["per_wire"]
+    vals=[range(j[3]+1)for j in maxima]
+    assert math.prod(map(len,vals))<1500000
+    def direct(vec):
+        total=sum(vec)
+        res=[]
+        for r,(p,b,c,_) in enumerate(x):
+            added=total-vec[r-1] if r else total
+            res.extend([p+added,b-added,c])
+        return min(res)
+    best=max(direct(vec)for vec in product(*vals))
+    assert best==e["margin"]==direct(e["assignment"])
+    print("exhaustive",math.prod(map(len,vals)),best)
+for pair in reports:
+ for r in pair:crosscheck(r["envelope"])
+
+assert len(reports)==3 and all(len(pair)==2 for pair in reports)
+all_runs=[r for pair in reports for r in pair]
+def got(k):return [r["all"]["scores"][k][2]for r in all_runs]
+assert got("memory")==[873,854,852,859,838,881]
+assert got("fixed")==[876,858,850,858,838,881]
+assert got("blind")==[872,858,844,857,838,881]
+assert got("posterior")==[871,861,857,853,838,881]
+assert got("adjust")==[877,860,860,862,839,880]
+assert got("weighted")==[876,863,858,863,841,876]
+assert got("adapter")==[874,852,851,848,838,884]
+assert got("both")==[873,851,857,855,838,881]
+assert [r["envelope"]["margin"]for r in all_runs]==[10,3,4,6,-9,-10]
+assert [r["ceiling"][0]for r in all_runs]==[79,78,67,65,0,1]
+assert [r["ceiling"][1]for r in all_runs]==[900,872,881,875,838,881]
+assert [r["ceiling"][5]for r in all_runs]==[27,18,29,16,0,0]
+assert sum(r["all"]["n"]for r in all_runs)==7680
+for i,r in enumerate(all_runs):
+    s=r["all"]["scores"]
+    assert s["external"][3]==s["mask_held"][3]==0
+    assert r["maxerr"]<1.e-10 and r["gradient"]<1.e-6
+    if i<2:
+        assert r["routes"]["fixed"][1]==[390,811][i]
+        assert s["fixed"][3:6]==[[8,5,2],[28,7,3]][i]
+    elif i<4:
+        assert s["repair_held"][2]==[861,858][i-2]
+        delta=[r["wire"+str(j)]["scores"]["memory"][2]-r["wire"+str(j)]["scores"]["blind"][2]for j in range(8)]
+        assert [sum(d>0 for d in delta),sum(d<0 for d in delta)]==[[3,3],[2,0]][i-2]
+        assert [r[k]["scores"]["memory"][2]-r[k]["scores"]["blind"][2]for k in ("clean","bad")]==[[9,-1],[1,1]][i-2]
+        assert s["previous"][2]==[851,858][i-2]
+        assert s["blind"][3:6]==[[27,7,15],[16,3,5]][i-2]
+        assert s["repair"][2]==[858,861][i-2] and s["repair_choice"][2]==[848,852][i-2]
+        assert r["leave"]["blind"][2]==[3,1][i-2]
+        assert s["memory"][6]<min(s[k][6] for k in ("blind","previous","fixed"))
+    else:
+        assert s["late"][2]==[825,861][i-4] and s["memory"][2]==s["left"][2]==s["right"][2]
+        assert max(r["fold"])<1.e-14
+
+for i,pair in enumerate(reports):
+ for j,r in enumerate(pair):print(chr(65+i),j+1,json.dumps(r,sort_keys=True))
+PY
+```
+
+### 과거를 우선할지 다시 확인할지 먼저 결정하는 시험
+
+C의 두 블록은 정답을 아는 선택도 동시 적중을 늘릴 수 없었다. B의 두 블록에는 여지가 남았다. 다음은 **두 가설이 다른 행동을 권할 가능성이 크면서 지금 볼 수 있는 정보로는 선택이 어려운 시점**에 실제 도구를 한 번 더 확인하면 어느 쪽을 신뢰할지 알 수 있는지 검증한다. 과거의 개별 반례와 현재의 해석·배선·모드 관계를 보존한다. 추가 요청을 무제한으로 주지 않고 같은 요청 수에서 어떤 시점에 확인할지 정하는 방식을 비교한다. 먼저 두 가설이 다른 답을 내는지를 공개 정보만으로 예측해 선택의 여지가 있는 횟수와 실제로 추가 확인이 바꾸는 선택을 구분한다.
+
+새 배선 훈련과 검증의 자료를 분리한다. 선택하지 않은 응답을 보지 않고, 시점이나 손상 여부 및 손상 위치를 정답 단서로 주지 않는다. 같은 관측을 사용하면서 선택기만 바꾸는 대조, 확인 여부만 바꾸는 대조, 같은 정보를 다시 판독하는 직접 계산, 어댑터와 외부 동일 실행을 둔다. 정정·철회·재적용도 확인한다. 확인이 후속 상태에 주는 영향은 초기 상태부터 재실행한다. 추가 질문의 이득은 같은 질문을 직접 계산에도 줄 때 사라지는지 따로 보고한다.
+
+[기존 채택 기준](#현재-연구-목표와-개입-위치-탐색)을 유지한다. 일반 도구와 다른 모델에 대한 전이와 복원, Dory2.0 4B에서 입력 단축 없이 강한 직접 계산과 기존 어댑터보다 높은 정확도, 세 번 각각 낮은 총시간과 전체 및 추가 피크 RSS는 독립 검증 항목으로 남는다.
