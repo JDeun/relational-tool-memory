@@ -117913,3 +117913,433 @@ CHERRYBRIDGEJAY 352701001~8, SILVERBRANCHTERN 352801001~8. D. C의 배선 전환
 신뢰도 특징을 관측만으로 대체하는 대조와 같은 신호를 모드별로 평균한 대조를 유지한다. 같은 신호를 모든 배선·해석에 평균하는 경우와 신뢰도를 초기값에서 더 갱신하지 않는 경우도 추가한다. 후자는 전환 입력에만 적용한다. C를 같은 이력에서 다시 학습한다. 나머지 학습량, 출력만 보정하는 방법, 정정과 직접 계산 및 전체 채택 조건은 C와 같다.
 
 두 평가 모두 D가 C와 전환 제거보다 동시 적중이 높고 Brier가 낮으며, 배선마다 다르게 쓸 때 전체 평균 신호를 쓸 때보다 더 많이 맞힐 것으로 예측한다. 신뢰도 입력 제거 또는 초기값 고정으로 최빈 답이 적어도 한 번 변하는지 본다. 정상과 손상 이력의 고침과 잃음, 모드 가림 여부를 분리한다.
+
+### 출발 모드별 전환과 두 주변합
+
+네 건의 과거 경험에서 정상과 손상 두 가설의 분포를 만든다. 한 이력의 두 번째 요청은 매번 2번이다. 서비스가 시점마다 요청을 정확히 두 번 받고 추가 확인은 받지 않았는지 검사한다. 각 경로는 같은 20쌍의 응답을 사용한다. 손상 여부와 손상 위치는 실험 환경에서 정하며 학습 특징에는 주지 않는다. 충돌 시점은 기존 관측기의 질량으로 정하고 현재 후보의 답과 독립적으로 집계한다.
+
+가설마다 원인 c 9개, 해석 s 2개, 배선 i 10개, 모드 m 2개가 있다. 주 모형이 저장하는 표는 원인 쪽 $L_{csm}$과 배선 쪽 $R_{sim}$이다. 각 s와 m에서 R의 배선별 합은 1이다. 전개한 결합분포는 $L_{csm} R_{sim}$이다. 관측의 우도 $E_{sim}$은 원인에 직접 의존하지 않는다. $K_{sm}=\sum_i R_{sim} E_{sim}$, $z=\sum_{csm}L_{csm}K_{sm}$로 두면 관측 후에는 다음 식으로 갱신한다.
+
+$$
+L'_{csm}=L_{csm}K_{sm}/z,\qquad R'_{sim}=R_{sim}E_{sim}/K_{sm}.
+$$
+
+분모가 0인 배선 조건부는 균등하게 둔다. 그 조건의 원인 질량이 0이므로 그 시점의 결합질량은 바뀌지 않는다. $z>0$을 검사한다. 원인 쪽에서 c를 합쳐 배선 쪽과 곱하면 네 답을 읽기 위한 40개 값이 나온다. 두 가설의 z로 신뢰도를 갱신하고 네 답을 섞는다. 이후 원인 재설정과 배선 이동을 각각 적용한 두 표를 A와 B로 둔다.
+
+각 가설에서 현재 확률 q, 초기 확률 $q_0$, 관측 전후의 모드 확률 $p_m^-,p_m$을 이용한다. 입력은 상수 1, $2q-1$, $q-q_0$, 모드 번호에 따른 −1 또는 1, $2p_m-1$, $p_m-p_m^-$, $2z-1$, $(2q-1)(2p_m-1)$이다. 동일한 8×4 행렬과 길이 4 벡터를 모든 모드와 가설에 공유한다. 은닉층은 tanh이고 마지막 출력은 스칼라 $g_m$이다. 기존 전환 확률 f를 $r=(f-0.02)/0.8$로 정규화하면 출발 모드별 전환 확률은 다음과 같다.
+
+$$
+F_{csm}=0.02+0.8\frac{r_{cs}}{r_{cs}+(1-r_{cs})\exp(-g_m)}.
+$$
+
+따라서 $0.02\le F\le0.82$이며 0을 입력하면 기존 전환이 된다. m에서 그대로 남는 질량과 반대쪽으로 보내는 질량을 각각 $S_{csm}=A_{csm}(1-F_{csm})$와 $T_{csm}=A_{csm}F_{csm}$로 둔다. 도착 모드 j와 그 반대 $\bar j$에 대해 다음 상태는
+
+$$
+L^+_{csj}=S_{csj}+T_{cs\bar j},\qquad
+R^+_{sij}=\frac{B_{sij}\sum_c S_{csj}+B_{si\bar j}\sum_c T_{cs\bar j}}{\sum_c L^+_{csj}}.
+$$
+
+출발 모드에서 먼저 전환율을 곱하므로 두 모드를 합하면 이동 전 질량이 보존된다. 이 식은 360개를 전개한 뒤 두 주변합만 보존하는 근사를 정확히 계산한다. 원인과 배선의 모든 의존성을 유지하는 360개 직접 모형과 같을 필요는 없다. 각 가설에서 36개와 40개로 인수분해된 상태 크기는 모델 전체 메모리나 피크 사용량을 뜻하지 않는다.
+
+전환 신경망은 최초 32계수를 $0.35\sin(i)$, $i=1,\dots,32$로 두고 출력 계수 네 개는 0에서 시작한다. 전체 훈련 이력의 평균 Brier에 $10^{-4}\Vert w\Vert^2$를 더해 Adam으로 12회, 학습률 0.03으로 최적화한다. 초기점에서 고정 방향의 자동미분을 대칭차분과 대조한다. 후속 시험에서 바꾼 부분은 별도로 적는다.
+
+출력 보정은 전환을 그대로 유지하고 현재 모드 질량에 $\exp(-g_m)$를 곱한 뒤 다시 정규화한다. 신뢰도 특징을 가린 재학습은 신경망 입력에서만 $q=q_0=0.5$로 둔다. 두 가설을 섞는 판독은 남는다. 전환 제거도 신경망 보정만 끈다. 단일 360개는 손상 가능성을 처음에 합친 뒤 한 가설로 유지한다. 두 360개는 두 가설의 결합표를 따로 유지한다. 두 직접 계산은 전환을 따로 학습하고 주 모형과 같은 가중치를 쓴 경우도 비교한다. 기존 전역 계수도 고정된 훈련 요청에서 다시 고른다.
+
+외부 검산은 전개한 결합표에서 출발과 도착의 2×2 전환행렬을 곱한다. 두 가설의 관측 확률을 직접 곱하고 정규화한다. 내부는 로그 우도 차를 더한다. 두 경로는 특징과 학습 가중치, 관측표, 답 함수를 공유한다. 매 시점의 두 주변합, 전환 확률, 관측 확률과 신뢰도 및 답을 대조한다. 각 길이에서 이후 관측을 잘라 처음부터 다시 계산한다. 전환 한 번을 제거하면 그 시점까지 답이 같고 마지막 전환만 지우면 20개 답이 모두 같아야 한다. 손상된 과거 기록의 정정과 철회 및 재적용은 같은 관측에서 상태 해시와 신뢰도, 답을 다시 확인한다. 손상 위치를 알고 하는 정정은 진단으로만 쓴다.
+
+### 모드 번호와 신뢰도에 따로 개입하기
+
+B는 A의 네 번째 열을 $(2q-1)(p_m-p_m^-)$로 바꾼다. 두 모드의 입력을 맞바꾸면 공유 신경망의 출력이 맞바뀐다. 이는 신경망 입력의 성질이며 서비스의 모드까지 바꿔 실행했다는 뜻은 아니다. 나머지 조건이 같은 A를 독립적으로 다시 학습한다.
+
+신뢰도 특징을 가리는 두 대조가 있다. 한 경로는 훈련과 평가 모두 신경망에만 $q=q_0=0.5$를 준다. 다른 경로는 원래 학습한 가중치를 유지한 채 평가할 때만 그렇게 한다. B에서는 신뢰도에 따라 달라지는 열이 네 개이므로 0으로 가리면 이용 가능한 열이 줄어든다. 별도 관측 대조에서는 이 네 열을 모드 확률의 중심화한 값의 제곱, 관측 전후 차이의 절댓값, 차이와 중심화한 관측 질량의 곱, 중심화한 모드 확률과 관측 질량의 곱으로 바꿔 재학습했다. 같은 계수 수라고 해서 통계적으로 유효한 자유도까지 같다고 보지는 않는다.
+
+두 모드에 동일 신호를 주는 경우에는 활성화된 두 출력을 산술평균한다. 정상 기록만 믿는 경우에는 두 가설의 초기 분포에 모두 정상 가설을 넣고 초기 로그 오즈를 1,000으로 설정한다. 이때 초기 신뢰도는 계산 정밀도에서 각각 1과 0이다. 이후에도 로그 오즈 갱신 자체는 남아 있다. 보정을 켜면 신뢰도가 다른 두 가지의 전환이 달라질 수 있으므로 이 경로는 정상 가설에 극단적으로 큰 사전 가중치를 둔 대조로 해석한다. 신경망 보정을 끈 경우의 답이 실제 정상 단일 가설과 일치해야 한다. 원래 가중치 적용과 이 조건에서 다시 학습한 경우를 구분한다.
+
+### 관계를 유지할 비율을 학습하기
+
+서비스에서 k는 0부터 7까지의 이력 순번이다. 두 번째 요청인 2번이 모드로 가려지는 경우는 0·1·4·5이고 가려지지 않는 경우는 2·3·6·7이다. 구분은 분석과 채점에만 쓴다. A의 결과를 본 뒤 발견한 차이를 C에서 사전 등록해 시험한다. 과거 기록의 손상 여부와 이 구분은 서로 다른 축이다.
+
+C에서는 모드 전환을 기존 식에 맡기고, 두 이웃 배선으로 이동하는 비율을 바꾼다. 모드별 관측 전후의 해석·배선 조건부 분포를 $u_m,v_m$으로 둔다. 집중도는 $H_m=\sum_{s,i} v_m(s,i)^2$이고 이동량은 $D_m=\tfrac12\sum_{s,i}|v_m(s,i)-u_m(s,i)|$이다. 관측 질량과 신뢰도를 중심화한 값은 $Z=2z-1$, $Q=2q-1$이다. 입력은 다음과 같다.
+
+$$
+(1,Q,q-q_0,QD_m,H_m,D_m,Z,QZ).
+$$
+
+신뢰도 특징을 관측만으로 대체한 대조는 두 번째, 세 번째, 네 번째, 여덟 번째 열에 각각 $H_m^2,D_m^2,H_mD_m,H_mZ$를 넣는다. 현재의 두 이웃 배선 순열을 평균한 행렬을 P라 하고, 원래 배선 분포를 R이라 하면
+
+$$
+\lambda_m=\frac{\exp(g_m)}{9+\exp(g_m)},\qquad
+B_m=(1-\lambda_m)R_m+\lambda_m P R_m.
+$$
+
+계수 0일 때 이동률은 0.1이다. P는 행과 열의 합이 1이고 이동은 확률 혼합이므로 총질량을 보존한다. 주 경로는 배열에서 두 이웃을 직접 골라 평균한다. 외부 검산과 두 직접 경로는 10×10 행렬을 곱한다. 관측과 전환은 모드와 해석을 유지한 채 배선을 갱신한다. 이후 모드를 바꾸며 A에서 유도한 두 표를 다시 구한다.
+
+출력만 보정하는 경우에는 현재 답을 위한 확률 V에 대해 이웃 평균과의 정규화된 차이 $(PV-V)/(PV+V)$를 구하고 신호를 곱해 지수화한다. 이 값으로 V를 가중해 정규화하고 다음 상태에는 보정하지 않은 분포를 쓴다. 분모는 $10^{-100}$ 미만으로 내려가지 않게 한다. 이 방식은 기존 질량이 0인 칸에 새 질량을 넣을 수 없으므로 모든 출력 보정 방식으로 결과를 일반화하지 않는다. B의 모드 전환은 동일한 훈련 자료에서 다시 학습한다. 정상 전용 대조에서 정상 가설의 계산상 확률이 매번 1인지 추가로 확인한다.
+
+### 개별 관계에 다른 이동률을 적용하기
+
+D의 모형은 모든 해석·배선·모드에 같은 36개 계수를 적용한다. 각 칸에서 가설 내 관측 전 질량을 u, 관측 후 질량을 v라고 한다. 둘 다 원인은 합산하고 해석·배선·모드별로 남겨 둔 값이다. 상대 변화량은 $h=(v-u)/(v+u+10^{-8})$이다. 신경망 입력은 $(1,Q,q-q_0,Qh,v,h,Z,Qv)$다. 관측 대체 대조에서는 신뢰도에 의존하는 네 열을 $v^2,|h|,Zh,Zv$로 바꾼다.
+
+전환율은 C에서와 같이 로짓을 조정하지만 이제 같은 모드에서도 칸마다 값이 다르다. 원인에 무관한 각 칸의 이동률을 $\lambda$라고 할 때
+
+$$
+B=R-\lambda\odot R + P(\lambda\odot R).
+$$
+
+P의 각 열의 합이 1이므로 빠져나가는 총합과 들어오는 총합이 같다. P를 적용한 뒤 도착지의 이동률을 곱하면 이 성질이 일반적으로 깨진다. 서로 다른 비율을 쓴 단위 검사에서 이 오류를 구분한다. 학습과 평가에서 모드별·해석별 배선 질량 합을 검사한다. 직접 전개에서는 원인별로도 검사한다.
+
+두 모드의 신호를 칸마다 평균한 경우와, 각 모드에서 해석·배선의 신호를 산술평균한 경우를 구분한다. 평균은 로짓을 보정하기 전에 구한다. 신뢰도 초기값 고정은 전환에 쓰는 가설의 확률만 고정한 경우다. 두 가설의 실제 판독과 신뢰도 갱신은 유지한다. 같은 훈련 자료에서 C를 다시 학습한다. 입력 열의 수와 공유 계수 수는 C와 같지만, 한 가설에서 신경망을 적용하는 단위는 두 모드에서 40개 칸으로 늘었다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| fircrestauk | [497f98e35](https://github.com/JDeun/relational-tool-memory/commit/497f98e35edf93454064b2d62a7bfe059806db25) | [b7b54cdaf](https://github.com/JDeun/relational-tool-memory/commit/b7b54cdafd768a77cab76ee5dc7d4d63e5c51d51) | [0f20c689d](https://github.com/JDeun/relational-tool-memory/commit/0f20c689dabd869dc6be2f4993843d10aa8523e2) | [코드](../research/evaluations/rtm_repair_memodaydory_fircrestauk.py) · [검사](../tests/test_repair_memodaydory_fircrestauk.py) · [결과](../research/results/rtm-dory2-fircrestauk-497f98e35/fircrestauk.json) |
+| meadowstonerobin | [497f98e35](https://github.com/JDeun/relational-tool-memory/commit/497f98e35edf93454064b2d62a7bfe059806db25) | [b7b54cdaf](https://github.com/JDeun/relational-tool-memory/commit/b7b54cdafd768a77cab76ee5dc7d4d63e5c51d51) | [597ecba71](https://github.com/JDeun/relational-tool-memory/commit/597ecba71fe00aedda7e9ef530b0653854640633) | [코드](../research/evaluations/rtm_repair_memodaydory_meadowstonerobin.py) · [검사](../tests/test_repair_memodaydory_meadowstonerobin.py) · [결과](../research/results/rtm-dory2-meadowstonerobin-497f98e35/meadowstonerobin.json) |
+| cloudoakpipit | [0772cb78b](https://github.com/JDeun/relational-tool-memory/commit/0772cb78b9e4059c2f7e160d3fb08b8d2ee7111c) | [59c5c0b68](https://github.com/JDeun/relational-tool-memory/commit/59c5c0b682d65bfd910f01045da6832142f28543) | [09c74fbc4](https://github.com/JDeun/relational-tool-memory/commit/09c74fbc4b252476b224eb458196f8eb5742514d) | [코드](../research/evaluations/rtm_repair_memodaydory_cloudoakpipit.py) · [검사](../tests/test_repair_memodaydory_cloudoakpipit.py) · [결과](../research/results/rtm-dory2-cloudoakpipit-0772cb78b/cloudoakpipit.json) |
+| rivershorekite | [0772cb78b](https://github.com/JDeun/relational-tool-memory/commit/0772cb78b9e4059c2f7e160d3fb08b8d2ee7111c) | [59c5c0b68](https://github.com/JDeun/relational-tool-memory/commit/59c5c0b682d65bfd910f01045da6832142f28543) | [f8a0a9aac](https://github.com/JDeun/relational-tool-memory/commit/f8a0a9aac656b8781b11a6d8c198706cb83a6ea5) | [코드](../research/evaluations/rtm_repair_memodaydory_rivershorekite.py) · [검사](../tests/test_repair_memodaydory_rivershorekite.py) · [결과](../research/results/rtm-dory2-rivershorekite-0772cb78b/rivershorekite.json) |
+| frostmarshdove | [07b4fe37b](https://github.com/JDeun/relational-tool-memory/commit/07b4fe37b68b6ddb632318badef9acfa411a882b) | [432c6f188](https://github.com/JDeun/relational-tool-memory/commit/432c6f188f70dd3c964769028497f0b0e7abd3b2) | [64ed7c262](https://github.com/JDeun/relational-tool-memory/commit/64ed7c2626dad7cf3a7445c32d7eca2a1ba914b1) | [코드](../research/evaluations/rtm_repair_memodaydory_frostmarshdove.py) · [검사](../tests/test_repair_memodaydory_frostmarshdove.py) · [결과](../research/results/rtm-dory2-frostmarshdove-07b4fe37b/frostmarshdove.json) |
+| sandplainswift | [07b4fe37b](https://github.com/JDeun/relational-tool-memory/commit/07b4fe37b68b6ddb632318badef9acfa411a882b) | [432c6f188](https://github.com/JDeun/relational-tool-memory/commit/432c6f188f70dd3c964769028497f0b0e7abd3b2) | [d23c41812](https://github.com/JDeun/relational-tool-memory/commit/d23c418120f78e2d54850ba976088edf872e7db0) | [코드](../research/evaluations/rtm_repair_memodaydory_sandplainswift.py) · [검사](../tests/test_repair_memodaydory_sandplainswift.py) · [결과](../research/results/rtm-dory2-sandplainswift-07b4fe37b/sandplainswift.json) |
+| cherrybridgejay | [7e0b2cff5](https://github.com/JDeun/relational-tool-memory/commit/7e0b2cff5111d7da8cc1514038e454cd6b04e849) | [596f3684b](https://github.com/JDeun/relational-tool-memory/commit/596f3684b120ea1eca4ba7f3e56e9083a090f9e5) | [2823bf144](https://github.com/JDeun/relational-tool-memory/commit/2823bf144cac812a3c0676316dde9bf696c216e8) | [코드](../research/evaluations/rtm_repair_memodaydory_cherrybridgejay.py) · [검사](../tests/test_repair_memodaydory_cherrybridgejay.py) · [결과](../research/results/rtm-dory2-cherrybridgejay-7e0b2cff5/cherrybridgejay.json) |
+| silverbranchtern | [7e0b2cff5](https://github.com/JDeun/relational-tool-memory/commit/7e0b2cff5111d7da8cc1514038e454cd6b04e849) | [596f3684b](https://github.com/JDeun/relational-tool-memory/commit/596f3684b120ea1eca4ba7f3e56e9083a090f9e5) | [733908c73](https://github.com/JDeun/relational-tool-memory/commit/733908c73074839aaeeb5e92b3afa78544cf725c) | [코드](../research/evaluations/rtm_repair_memodaydory_silverbranchtern.py) · [검사](../tests/test_repair_memodaydory_silverbranchtern.py) · [결과](../research/results/rtm-dory2-silverbranchtern-7e0b2cff5/silverbranchtern.json) |
+
+[428회차 결과와 비교표](dory-mode-transition.md). 기존 정상 본 소스만 불러오고 각 시험의 공통 모형과 전환을 새로 학습했다. 두 평가에서 동일한 코드를 쓰고 배선과 이력은 겹치지 않게 했다. 사전 등록, 구현 고정, 두 원본 저장 순으로 연구 브랜치에 기록하고 각각 해당 커밋에서 다시 실행해 바이트 단위로 대조한 뒤 채점했다. B에서는 단위 검사를 시작하기 전 정적 검사에서 검산 함수의 중복 정의를 제거하고 A의 함수를 그대로 불러왔다.
+
+정상과 손상 기록은 매 평가에서 640회씩 판독한다. 이력 단위로 연속하는 예측이므로 1,280회를 독립 표본으로 다루지 않는다. 모형의 매개변수와 학습 횟수는 맞췄지만 압축, 두 가설 수와 각 대조의 특성에 따라 연산량과 사용 가능한 정보의 표현이 달라진다. 접두 이력과 반복 계산을 포함하는 시험 전체의 실행 시간은 배포 비용으로 쓸 수 없다.
+
+맥 CPU, Python 3.13.13, NumPy 2.5.5, PyTorch 2.15.0에서 실행했다. 아래 명령은 저장소 루트에서 단위 검사, 전체 평가 실행과 파일 대조, 순위와 결정 수치 재계산을 수행한다. 다른 수치 라이브러리나 하드웨어에서는 끝자리까지 같은 결과를 보장하지 않는다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python3 -m unittest test_repair_memodaydory_fircrestauk test_repair_memodaydory_meadowstonerobin test_repair_memodaydory_cloudoakpipit test_repair_memodaydory_rivershorekite test_repair_memodaydory_frostmarshdove test_repair_memodaydory_sandplainswift test_repair_memodaydory_cherrybridgejay test_repair_memodaydory_silverbranchtern
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_fircrestauk.py > "$tmp/fircrestauk.json"
+cmp "$tmp/fircrestauk.json" research/results/rtm-dory2-fircrestauk-497f98e35/fircrestauk.json
+python3 research/evaluations/rtm_repair_memodaydory_meadowstonerobin.py > "$tmp/meadowstonerobin.json"
+cmp "$tmp/meadowstonerobin.json" research/results/rtm-dory2-meadowstonerobin-497f98e35/meadowstonerobin.json
+python3 research/evaluations/rtm_repair_memodaydory_cloudoakpipit.py > "$tmp/cloudoakpipit.json"
+cmp "$tmp/cloudoakpipit.json" research/results/rtm-dory2-cloudoakpipit-0772cb78b/cloudoakpipit.json
+python3 research/evaluations/rtm_repair_memodaydory_rivershorekite.py > "$tmp/rivershorekite.json"
+cmp "$tmp/rivershorekite.json" research/results/rtm-dory2-rivershorekite-0772cb78b/rivershorekite.json
+python3 research/evaluations/rtm_repair_memodaydory_frostmarshdove.py > "$tmp/frostmarshdove.json"
+cmp "$tmp/frostmarshdove.json" research/results/rtm-dory2-frostmarshdove-07b4fe37b/frostmarshdove.json
+python3 research/evaluations/rtm_repair_memodaydory_sandplainswift.py > "$tmp/sandplainswift.json"
+cmp "$tmp/sandplainswift.json" research/results/rtm-dory2-sandplainswift-07b4fe37b/sandplainswift.json
+python3 research/evaluations/rtm_repair_memodaydory_cherrybridgejay.py > "$tmp/cherrybridgejay.json"
+cmp "$tmp/cherrybridgejay.json" research/results/rtm-dory2-cherrybridgejay-7e0b2cff5/cherrybridgejay.json
+python3 research/evaluations/rtm_repair_memodaydory_silverbranchtern.py > "$tmp/silverbranchtern.json"
+cmp "$tmp/silverbranchtern.json" research/results/rtm-dory2-silverbranchtern-7e0b2cff5/silverbranchtern.json
+python3 - <<'PY'
+import json,math,hashlib
+from collections import Counter
+from pathlib import Path
+
+def rank(p):
+ assert len(p)==4 and min(p)>=-1e-10 and abs(sum(p)-1)<1e-10
+ return next(i for i,b in enumerate(p)if b>=max(p)-1e-12)
+
+def loss(p,y):
+ return sum((v-(i==y))**2 for i,v in enumerate(p))
+
+def ok(i,j):
+ return (int(i//2==j//2),int(i%2==j%2),int(i==j))
+
+def results(rows,anchor):
+ out={}
+ for k in rows[0]["p"]:
+    res=[]
+    for r in rows:
+        u,v=rank(r["p"][k]),rank(r["p"][anchor])
+        y=r["y"]
+        res.append((*ok(u,y),int(u!=v),int(u==y!=v),int(v==y!=u),loss(r["p"][k],y)))
+    sums=list(map(sum,zip(*res,strict=True)))
+    sums[-1]/=len(res)
+    out[k]=sums
+ return out
+
+def areas(rows,anchor):
+ g={"all":rows}
+ for r in rows:
+    g.setdefault("wire"+str(r["wire"]),[]).append(r)
+    for kind in r["groups"]:g.setdefault(kind,[]).append(r)
+ return {k:{"n":len(rr),"scores":results(rr,anchor)}for k,rr in g.items()},g
+
+def margins(out):
+ return {k:[min(sum(out["wire"+str(i)]["scores"]["memory"][j]-out["wire"+str(i)]["scores"][k][j] for i in range(8)if i!=w)for w in range(8)) for j in range(3)] for k in out["all"]["scores"]}
+
+def groups_for(at,bad,t):
+ groups=["bad" if bad else "clean","before" if at<0 or t<at else "at" if t==at else "later"]
+ if at>=0 and t>at:groups.append("bad_later" if bad else "clean_later")
+ return groups
+
+def support(z):
+ out=[]
+ for k in range(8):
+    rows=[]
+    for i in range(k,64,8):
+        r=z["predictions"]
+        for t,y in enumerate(z["gold"][i]):
+            p=r["memory"][i][t]
+            a=r["off"][i][t]
+            d=r["adjust"][i][t]
+            o=r["output"][i][t]
+            q=r["blind"][i][t]
+            dist=lambda v:max(abs(m-n)for m,n in zip(p,v,strict=True))
+            rows.append((dist(a)>1e-12,dist(q)>1e-12,rank(p)!=rank(a),rank(p)==y,rank(a)==y,rank(d)==y,rank(o)==y,abs(z["trust"][i][t]-z["prior"][i])>1e-10))
+    out.append(list(map(sum,zip(*rows,strict=True))))
+ return out
+def effects(z):
+ D={}
+ for name in ("memory","off","blind","masked","observed","previous","pooled","shared","frozen","prior_same","output","single","wide"):
+    if name not in z["predictions"]:continue
+    v=z["predictions"][name]
+    diff=[]
+    for i,seq in enumerate(v):
+        for t,x in enumerate(seq):
+            y=z["predictions"]["memory"][i][t]
+            delta=max(abs(m-n)for m,n in zip(x,y,strict=True))
+            diff.append(delta)
+    D[name]=[sum(a>1.e-12 for a in diff),sum(diff)/len(diff),max(diff)]
+ pk=[]
+ for i,seq in enumerate(z["trust"]):
+    q=z["prior"][i]
+    assert 0<=q<=1
+    pk.append((q,max(abs(v-q)for v in seq),abs(seq[-1]-q),sum(abs(t-u) for t,u in zip(seq,z["off"][i],strict=True))/len(seq)))
+ cols=list(zip(*pk,strict=True))
+ scale=[[min(col),sum(col)/len(col),max(col)] for col in cols]
+ return D,scale
+def analyze(z):
+ n=len(z["gold"])
+ assert n==64 and len(z["states"])==2 and all(len(h)==20 for h in z["states"])
+ assert len(z["errors"])>200 and max(z["errors"])<1.e-10
+ assert len(z["changes"])==len(z["cuts"])==20 and z["cuts"][-1]==[0.0,[0]*n]
+ assert all(0<=x<=.8000001 for x in z["changes"])
+ assert all(len(c[1])==n and max(c[1])<=19-t for t,c in enumerate(z["cuts"]))
+ assert set(z["training"])==set(z["params"])
+ for k,(curve,g,f)in z["training"].items():
+    assert len(curve)==12 and abs(g-f)<1e-6 and len(z["params"][k])==36
+    assert min(curve)>=0 and all(math.isfinite(x)for x in z["params"][k]+curve)
+ rows=[]
+ crossings=0
+ shifts=[]
+ witnesses=[]
+ for i,seq in enumerate(z["gold"]):
+    assert len(seq)==20 and set(seq)<=set(range(4))
+    assert all(0<=a<=1+1.e-10 for a in z["mass"][i])
+    assert len(z["mass"][i])==20
+    at=next((t for t,m in enumerate(z["mass"][i])if t>=2 and m<.5-1.e-10),-1)
+    crossings+=at>=0
+    bad=bool(z["damage"][i])
+    for t,y in enumerate(seq):
+        ps={k:v[i][t]for k,v in z["predictions"].items()}
+        for k,v in ps.items():rank(v)
+        a=ps["off"]
+        p=ps["memory"]
+        u,v=rank(a),rank(p)
+        assert rank(ps["external"])==v
+        assert max(abs(x-y0)for x,y0 in zip(ps["external"],p,strict=True))<1.e-10
+        if not bad:
+            assert p==ps["repair"] and a==ps["repair_off"]
+            assert z["trust"][i][t]==z["restored"][i][t]
+        d=max(abs(x-y0)for x,y0 in zip(a,p,strict=True))
+        margin=a[u]-max(x for j,x in enumerate(a)if j!=u)
+        safe=margin>2*d+1.01e-12
+        assert not safe or u==v
+        if t==0:assert d<1.e-10 and u==v
+        if u!=v:witnesses.append([i,t,y,u,v])
+        q=z["trust"][i][t]
+        q0=z["prior"][i]
+        assert 0<=q<=1 and 0<=q0<=1
+        shifts.append((d,safe,q-q0,abs(q-z["off"][i][t])))
+        groups=groups_for(at,bad,t)+["early"if t<5 else "late"if t>=15 else "middle"]
+        if at>=0 and t>at:groups.append("near" if t<=at+3 else "far")
+        if u!=v:groups.append("changed")
+        groups.append("plain"if i//2%2 else "masked")
+        groups.append("condition"+str(i%4))
+        rows.append(dict(wire=i//8,y=y,p=ps,groups=groups))
+ out,groups=areas(rows,"memory")
+ out["leave"]=margins(out)
+ out["support"]=support(z)
+ for group in ("bad","clean"):
+    assert out[group]["n"]==640
+ distances=sorted(v[0]for v in shifts)
+ out["diagnostic"]=[sum(d>1.e-12 for d in distances),sum(v[1]for v in shifts),
+      distances[639],distances[1215],distances[-1],max(v[3]for v in shifts)]
+ out["cuts"]=[[m,sum(c),sum(v>0 for v in c)]for m,c in z["cuts"]]
+ out["maxerr"]=max(z["errors"])
+ out["gradient"]=max(abs(g-f)for c,g,f in z["training"].values())
+ out["training"]={k:[c[0],c[-1],g,f]for k,(c,g,f) in z["training"].items()}
+ out["effect"],out["weightstats"]=effects(z)
+ out["gamma"]=[z["gamma"][k][0]for k in ("flat","full")]
+ out["changed"]=out["changed"]if "changed"in out else {"n":0}
+ out["checks"]=[crossings,max(z["changes"]),sum(m for m in z["changes"])/20]
+ out["witnesses"]=witnesses
+ assert len(witnesses)==out["all"]["scores"]["off"][3]
+ for k,s in out["all"]["scores"].items():
+    assert s[2]+s[5]-s[4]==out["all"]["scores"]["memory"][2]
+    assert s[:6]==[sum(out[g]["scores"][k][j]for g in ("bad","clean"))for j in range(6)]
+ return out
+
+paths=[["research/results/rtm-dory2-fircrestauk-497f98e35/fircrestauk.json","research/results/rtm-dory2-meadowstonerobin-497f98e35/meadowstonerobin.json"],["research/results/rtm-dory2-cloudoakpipit-0772cb78b/cloudoakpipit.json","research/results/rtm-dory2-rivershorekite-0772cb78b/rivershorekite.json"],["research/results/rtm-dory2-frostmarshdove-07b4fe37b/frostmarshdove.json","research/results/rtm-dory2-sandplainswift-07b4fe37b/sandplainswift.json"],["research/results/rtm-dory2-cherrybridgejay-7e0b2cff5/cherrybridgejay.json","research/results/rtm-dory2-silverbranchtern-7e0b2cff5/silverbranchtern.json"]]
+reports=[[analyze(json.loads(Path(p).read_bytes())) for p in pair]for pair in paths]
+for i,pair in enumerate(reports):
+ for n,obj in enumerate(pair):
+  print(chr(65+i),n+1,hashlib.sha256(json.dumps(obj,sort_keys=True,allow_nan=False).encode()).hexdigest())
+for j,r in enumerate(reports[0]):
+ s=r["all"]["scores"]
+ assert s["off"][3:6]==[[27,7,4],[24,4,10]][j]
+ assert [s[k][2]for k in ("memory","off","output","adjust","blind")]==[[869,872,872,869,869],[892,886,889,887,892]][j]
+ assert s["blind"][3]==0
+ assert [round(s[k][6],6)for k in ("memory","off","output")]==[[.441748,.441482,.440406],[.436508,.436500,.435925]][j]
+ assert [v[0]for v in r["support"]]==[152,152,0,0,152,152,0,0]
+ assert all(not r["support"][k][2]for k in (1,2,3,5,6,7))
+
+for j,r in enumerate(reports[1]):
+ s=r["all"]["scores"]
+ assert [s[k][2]for k in ("memory","previous","off","masked","observed")]==[[848,846,850,848,849],[863,862,863,863,864]][j]
+ assert s["masked"][3]==0
+ assert [v[0]for v in r["support"]]==[152,152,0,0,152,152,0,0]
+
+for j,r in enumerate(reports[2]):
+ s=r["all"]["scores"]
+ assert [s[k][2]for k in ("memory","off","single","masked","pooled")]==[[868,866,867,869,868],[866,865,875,866,866]][j]
+ assert s["masked"][3]==1-j and s["pooled"][3]==0
+ assert [round(s[k][6],6)for k in ("memory","off")]==[[.456710,.456259],[.453329,.455056]][j]
+ assert [r[k]["scores"]["memory"][2]-r[k]["scores"]["off"][2]for k in ("masked","plain")]==[[2,0],[-2,3]][j]
+ assert r["diagnostic"][0]==1216-j
+
+for j,r in enumerate(reports[3]):
+ s=r["all"]["scores"]
+ assert [s[k][2]for k in ("memory","previous","off","shared","single")]==[[862,862,868,863,861],[890,891,886,890,886]][j]
+ assert s["off"][4:6]==[[9,3],[0,4]][j]
+ assert s["memory"][6]>s["off"][6]
+ assert s["masked"][3:6]==[1-j,0,0] and s["frozen"][3]==0
+
+checks=[]
+for j,r in enumerate(v for pair in reports for v in pair):
+ s=r["all"]["scores"]
+ assert r["all"]["n"]==1280 and r["plain"]["n"]==r["masked"]["n"]==640
+ assert s["external"][:6]==s["memory"][:6] and abs(s["external"][6]-s["memory"][6])<1e-10
+ assert max(r["maxerr"],0)<1.e-10 and r["gradient"]<1.e-6
+ assert s["off"][3]==len(r["witnesses"])
+ assert sum(1 for i,t,y,u,v in r["witnesses"]if y==v)==s["off"][5]
+ assert sum(1 for i,t,y,u,v in r["witnesses"]if y==u)==s["off"][4]
+ assert r["cuts"][-1]==[0.,0,0]
+ assert all(r["support"][k][3]==r["condition"+str(k%4)]["scores"]["memory"][2]-r["support"][(k+4)%8][3]for k in range(8))
+ comp=[k for k in s if k not in ("memory","external")and not k.startswith("repair")]
+ def criteria(k):
+    return [all(s["memory"][j]>s[k][j] for j in range(3)),min(r["leave"][k])>0,s["memory"][6]<s[k][6]]
+ status={k:criteria(k)for k in comp}
+ checks.append([all(v[j]for v in status.values())for j in range(3)])
+ assert not all(all(status[k])for k in ("single","wide","adjust","output","off"))
+print("adoption",checks)
+
+def total(k,col=2,group="all"):
+ return sum(r[group]["scores"][k][col]for pair in reports for r in pair if k in r[group]["scores"])
+assert [total(k) for k in ("memory","off","adjust","output","single","wide","blind","trust_only")]==[6958,6956,6950,6958,6957,6959,6962,6933]
+assert [total(k,2,"bad")for k in ("memory","off","adjust","trust_only")]==[3458,3447,3439,3414]
+assert [total(k,2,"clean")for k in ("memory","off","adjust","trust_only")]==[3500,3509,3511,3519]
+assert [[total(k,j)for j in (3,5,4)]for k in ("off","blind","masked","adjust","output","wide")]==[[97,30,28],[5,0,4],[2,0,1],[151,53,45],[133,40,40],[78,27,28]]
+assert sum(r["all"]["scores"]["memory"][6]<r["all"]["scores"]["adjust"][6] for pair in reports for r in pair)==1
+def calibration(z):
+    vals=[]
+    for i,damage in enumerate(z["damage"]):
+        p=z["prior"][i]
+        y=int(damage==0)
+        w=z["trust"][i]
+        o=z["off"][i]
+        assert len(w)==len(o)==20 and all(0<=v<=1 for v in w+o)
+        vals.append([(p-y)**2,(w[-1]-y)**2,(o[-1]-y)**2,
+                     int((p>=.5)==bool(y)),int((w[-1]>=.5)==bool(y)),int((o[-1]>=.5)==bool(y)),
+                     sum((q-y)**2 for q in w)/20,sum((q-y)**2 for q in o)/20])
+    def scores(rows):
+        return [sum(col) if 3<=j<=5 else sum(col)/len(rows)for j,col in enumerate(zip(*rows,strict=True))]
+    all_rows=scores(vals)
+    leave=[scores([v for i,v in enumerate(vals)if i//8!=k])for k in range(8)]
+    return all_rows+[min(x[0]-x[1]for x in leave),min(x[2]-x[1]for x in leave)]
+
+belief=[calibration(json.loads(Path(p).read_bytes()))for pair in paths for p in pair]
+assert [round(sum(x[j]for x in belief)/8,6)for j in (0,1,2)]==[.212017,.206860,.206793]
+assert [sum(x[j]for x in belief)for j in (3,4,5)]==[322,323,318]
+assert sum(x[1]<x[0]for x in belief)==5
+assert sum(x[8]>0 for x in belief)==4
+assert sum(x[9]>0 for x in belief)==2
+print("archive confidence",belief)
+from fractions import Fraction as F
+from itertools import product
+def binary(x):
+ return (x,1-x)
+def check_sharing(a,d,r):
+ # One cell. Each row of d and r is a probability vector.
+ mass=sum(a)
+ K=[sum(a[h]*d[h][c]for h in range(2))/mass if mass else F(1,2)for c in range(2)]
+ x={(h,i,c):a[h]*r[h][i]*d[h][c]for h,i,c in product(range(2),repeat=3)}
+ reduced={(h,i,c):a[h]*r[h][i]*K[c]for h,i,c in x}
+ scale=a[0]*a[1]/mass if mass else F(0)
+ gap=lambda t:sum(abs(u-v)for u,v in zip(*t,strict=True))
+ assert sum(abs(x[k]-reduced[k])for k in x)/2==scale*gap(d)
+ collapsed=sum(abs(sum(x[h,i,c]-reduced[h,i,c]for h in range(2)))for i,c in product(range(2),repeat=2))/2
+ assert collapsed==scale*gap(d)*gap(r)/2
+ for h,i in product(range(2),repeat=2):
+    assert sum(x[h,i,c]for c in range(2))==sum(reduced[h,i,c]for c in range(2))==a[h]*r[h][i]
+ ev=(F(1,5),F(4,5))
+ rho=[sum(u*v for u,v in zip(b,ev,strict=True))for b in r]
+ for c in range(2):
+    change=sum(ev[i]*(reduced[h,i,c]-x[h,i,c])for h,i in product(range(2),repeat=2))
+    assert change==scale*(rho[1]-rho[0])*(d[0][c]-d[1][c])
+ return x,reduced
+grid=[F(i,2)for i in range(3)]
+cases=0
+for a0,a1,u,v,p,q in product(grid,repeat=6):
+ if a0+a1>1:continue
+ check_sharing((a0,a1),(binary(u),binary(v)),(binary(p),binary(q)))
+ cases+=1
+assert cases==486
+pure=(binary(F(1)),binary(F(0)))
+x,compressed=check_sharing((F(1,2),F(1,2)),pure,pure)
+def future(k):
+ return sum(k[h,0,c]*[F(1,5),F(4,5)][c]for h,c in product(range(2),repeat=2))
+assert future(x)==F(1,10) and future(compressed)==F(1,4)
+print("exact checks",cases,future(x),future(compressed))
+
+for i,pair in enumerate(reports):
+ for j,r in enumerate(pair):print(chr(65+i),j+1,json.dumps(r,sort_keys=True))
+PY
+```
+
+### 네 전환 시험의 결론
+
+모드별 전환을 바꾸면 A와 B에서는 일부 질문에서만 답이 바뀌었다. C와 D에서 배선 간 이동을 조정하자 더 다양한 이력에서 확률이 달라졌지만 어느 후보도 전체와 배선 제외 및 독립 반복 기준을 충족하지 않았다. 512개 이력의 정상 기록 판정은 최초 322개에서 마지막 323개로 증가했다. 이진 확률 오차는 0.212017에서 0.206860으로 낮아졌다. 전환 보정을 끄면 최종 오차는 0.206793이었다. 정상 여부를 예측한 확률과 전체 실험의 합계는 사후 진단이다. 각 후보의 사전 판정 기준은 변경하지 않았다.
+
+### 두 기록 가설이 원인 계산을 공유할 수 있는 조건
+
+다음에는 관측이 바꾼 관계와 경쟁 가설을 유지하면서 두 가설의 공통 연산을 공유한다. 지금 저장하는 두 벌의 원인 표와 두 벌의 배선 표를 한 벌의 조건부 원인 표와 가설을 포함한 배선 표로 바꾼다. 가설 h의 가중치를 $q_h$라 할 때 공유 전 상태에서 다음 두 표를 만든다.
+
+$$
+J_{hsim}=q_h R_{hsim}\sum_c L_{hcsm},\qquad
+K_{csm}=\frac{\sum_h q_h L_{hcsm}}{\sum_{h,c'}q_h L_{hc'sm}}.
+$$
+
+분모 0이면 그 칸에는 질량이 없으므로 고정된 원인 사전확률을 둔다. 이 근사의 결합표는 $J_{hsim}K_{csm}$이다. K의 원인별 합이 1이라서 같은 상태를 축약한 직후에는 원인 c에 의존하지 않고 전체 관측 질량이 양수인 우도 $E_{sim}$에 대해 다음 관측의 확률, 가설 신뢰도와 네 답에 필요한 주변합이 보존된다. 원인마다 다른 모드 전환 이후에는 이 보장이 사라질 수 있다. 근사 전후의 결합표 차이는 가설별 원인 분포가 얼마나 달랐는지로 검산할 수 있다. 정정 시 개별 과거 경험은 따로 보존한다.
+
+공유로 사라지는 정보의 크기도 닫힌 식으로 구할 수 있다. 한 $(s,m)$에서 $a_h=q_h\sum_c L_{hcsm}$, $D_h(c)=L_{hcsm}/\sum_{c'} L_{hc'sm}$, $A=a_0+a_1$로 둔다. 질량이 없는 가설의 조건부는 임의의 확률분포를 쓸 수 있다. $A>0$일 때 $K=(a_0D_0+a_1D_1)/A$다. 원래 표의 해당 부분은 $X_{hic}=a_h R_h(i)D_h(c)$이고 공유 뒤에는 $X'_{hic}=a_h R_h(i)K(c)$다. 가설별 차이를 더하면 이 칸이 전체 결합분포의 총변동거리에 기여하는 양은
+
+$$
+\frac12\sum_{h,i,c}|X'_{hic}-X_{hic}|=\frac{a_0a_1}{A}\Vert D_0-D_1\Vert_1.
+$$
+
+각 가설에서 $K-D_h$는 두 원인 분포 차이에 반대 가설의 질량 비율을 곱한 값이며, 배선 확률의 합은 1이다. $A=0$이면 이 항은 0이다. 가설을 먼저 합친 뒤의 총변동거리 기여는 위 값에 $\Vert R_0-R_1\Vert_1/2$를 한 번 더 곱한 값이다. 두 분포가 다른 가설에서 얼마나 다른 배선을 지지하느냐도 중요하다.
+
+관측 직후 정규화 전의 원인별 질량 차이는 $\rho_h=\sum_i R_h(i)E_{sim}$라 할 때
+
+$$
+\sum_{h,i} E_{sim}(X'_{hic}-X_{hic})
+=\frac{a_0a_1}{A}(\rho_1-\rho_0)(D_0(c)-D_1(c)).
+$$
+
+**반례.** 두 가설의 질량이 절반씩이고 각각 0번과 1번 원인 및 배선을 확정해 한 출발 모드에 둔다. 원인 0과 1에서 다음 모드로 바뀔 확률을 각각 1/5과 4/5로 둔다. 다른 이동은 생략한다. 0번 배선이면서 모드가 바뀔 확률은 원래 1/10이지만 원인을 공유한 뒤에는 1/4이다. 현재 답의 보존을 이후 모든 답의 보존으로 확장할 수 없다. 위 검산 명령은 질량과 각 이진 분포의 첫 확률에 0, 1/2, 1을 대입해 가능한 486개 조합과 이 반례를 유리수로 검사한다. 이는 실제 이력에 대한 성능 검증과 구별한다.
+
+이 설계는 표만 세면 두 가설의 $2(36+40)=152$개와 별도 신뢰도에서 $36+2\cdot40=116$개로 줄고 가설 확률은 J의 합에서 읽는다. 직접 계산에도 같은 축약과 가중치를 허용한다. 우선 다음 한 번의 일치와 그 이후의 실제 손실, 정정·철회·재적용을 검증한다. 연산을 공유했을 때 독립 두 가설보다 일반화가 좋아지는지, 공유가 위험할 때 관측만으로 분리할 수 있는지 검증한다. 학습을 맞춘 단일·두 가설 직접 계산과 기존 전환·제거·출력 대조를 둔다. 전체와 한 배선 제외에서 두 개별·동시 적중, 전체 Brier 및 독립 반복 조건을 유지한다. 표 개수로 실제 메모리와 속도 우위를 대신하지 않는다.
