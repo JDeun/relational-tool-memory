@@ -105533,3 +105533,142 @@ DRIFTMEADOWCHAT 282501001~8, WINTERCLIFFPIPIT 282601001~8. C. B에서 배선별 
 ### 사전 등록 · STARLINGWOODLARK, TUFTEDBROOKOWL
 
 STARLINGWOODLARK 282701001~8, TUFTEDBROOKOWL 282801001~8. D. C는 무이동·균등 이동·기존 학습보다 기대 손실이 작지만 0.30%p 미만은 한 번만 충족했다. C의 40칸에 현재 배선 확신과 이번 관측이 일으킨 분포 변화, 이전과 이번 요청 부호의 일치 여부로 이동 계수와 모드 반전율을 조절하는 학습 층을 붙인다. 평가 자료와 별개인 8개 개발 서비스의 공개 관측만으로 정확 필터의 다음 40칸 주변분포를 모방한다. 실제 배선·시점·H·최종 정답은 학습하지 않는다. 24회 중 다음 예측에 필요한 23회 갱신에서 평균 제곱오차를 줄이도록 Adam 48회, 학습률 0.04로 고정한다. 동적 특징을 지운 시점 전용 학습 대조에 동일한 학습 예산을 준다. 학습 계수를 공유하는 외부 직접 계산과 검산한다. 두 범위 모두 동적 학습이 C의 고정식과 시점 전용 학습보다 네 답 확률의 조건부 제곱오차를 줄이고, 고정식보다 실현 동시 적중도 늘 것으로 예측한다. 같은 요청 이력에서 비교하고 배선 관측 누락·정정·철회·재적용을 검사한다. 각 평가 8개 서비스, 첫 기점 +30000부터 4개 판독기와 +40000부터 8개 혼합 학습, +50000부터 8개 모방 학습, 검사 282766001과 그 +30000·40000·50000.
+
+### 숨은 응답 규칙을 어디까지 구분할 수 있나
+
+[결과와 세부 표](dory-evidence-ceiling.md)에서 각 시험의 표본과 실패를 확인할 수 있다. [이전 회차](dory-partial-read.md)에서 해석의 신뢰도가 절반 근처에 머문 원인을 조사했다. 새로 정의한 유한 합성 서비스에서 한 이력의 공개 관측만 허용한다. 이전 벤치마크에 소급해 상한을 붙이지 않는다. 실제 datetime·zoneinfo 호출로 응답을 얻지만 도구를 둘러싼 숨은 변화는 합성이다.
+
+한 이력은 24회다. 매번 과거 여섯 셀을 읽고 현재 한 셀을 확인한 뒤 세 후보 중 하나만 실행해 다른 두 셀을 예측한다. H=0은 중립, H=1은 연동이다. 연동에서는 추가 응답이 가려지고 그 셀이 첫 확인 셀과 같은 묶음이면 추가 응답의 교정 모드만 반전된다. H는 이력마다 독립 동전이다. 실제 두 집단의 수는 달라도 된다. 세 셀씩 나누는 방법은 10개다. 각 이력의 최초 분할은 독립 균등이고, 일정과 공백의 조합은 각 공개 조건에 대해 8개 서비스에 걸쳐 균형화했다. 서비스 순번, 다른 이력의 상태와 배정 정보는 사용하지 않는다. 이 조건에서 각 이력의 사전 가중치는 여덟 조합에 동일하다.
+
+- 관측을 생성할 때 확률 0.05로 임의의 한 셀만 바뀐다. 나머지 경우 두 묶음이 독립으로 확률 e(0.2 또는 0.5)로 바뀐다. 첫 확인에서 변화할 확률은 0.95e + 0.05/6으로 모든 분할에서 같다. 첫 관측은 현재 예측표를 바꾸지만 장기 상태의 가중치는 바꾸지 않는다. 법칙을 12,000분율의 정수로 표현하고 64개 변화 벡터를 합친다.
+- 결합 분포에 H 두 값, 일정 4종, 공백 유무, 단계 3개, 최초 분할 10개, 지연 3개, 방향 교체 여부, 현재 방향과 모드를 둔다. 총 11,520칸이다. 최초 분할을 보존해야 복귀 뒤 같은 관계를 재사용할 수 있다. 교체는 최초 분할의 2·3번 셀을, 재교체는 최초의 2·4번 셀을 맞바꾼다. 같은 묶음이면 배선은 실제로 바뀌지 않는다.
+- n번째 요청 뒤 첫 단계 이동은 6~10회에서 아직 이동하지 않은 질량의 1/(11−n), 두 번째는 15~19회에서 1/(20−n)이다. 방향 반전은 6~18회에서 미반전 질량의 1/(19−n)이다. 해당 시점의 방향 반전부터 적용한 뒤 지연된 실제 요청 부호에 따라 모드가 확률 0.04 또는 0.8로 반전된다. 부호가 아직 없으면 0.42, 공백이 있으면 6~15회 전이에서 0.5다.
+- 공개 과거와 첫 확인에 조건화해 후보별로 해석 h, 응답 y, 정답 조합 z의 결합확률 p(h,y,z)를 구한다. 요청은 현재 동시 적중 기대 ∑ᵧ max_z ∑ₕ p(h,y,z)가 최대인 것을 고른다. 실제로 선택한 응답만 우도로 쓴다. 공개 관측만으로 선택하므로 추가 선택 확률은 베이즈 갱신에서 상쇄된다. 두 최종 질문의 정답은 교정 모드에 직접 의존하지 않는다.
+
+응답을 본 뒤 정규화한 분포를 P(h,z)로 쓴다. 해석을 맞힐 수 있는 조건부 최대 확률은 maxₕ ∑_z P(h,z)다. 같은 요청에서 H를 추가로 알 때 동시 적중의 기대 증가량은 ∑ₕ max_z P(h,z) − max_z ∑ₕ P(h,z)다. 음수가 될 수 없고, 최적 답을 공유하면 0이다. 동점에서 달라진 답은 양의 이득과 구분한다. 비공개 H는 평가용으로만 사용한다. 이력의 표본평균은 해당 정책의 기대치 추정이며 표본에서 실현된 정답 수의 상한이나 모든 장기 정책의 한계가 아니다.
+
+주 경로는 공개 이력으로 갱신한 분포와 표의 곱이고 직접 계산은 같은 분포의 결합확률을 별도 순서로 더한다. 두 식은 동일하다. 또한 224행으로 사전 계산한 학습 판독기를 명시적 외부 합산과 대조했다. 이 두 동점은 내부 위치의 효과로 세지 않는다. 각 이력의 저장된 방향 한 개를 뒤집은 뒤 정정·철회·재적용하며 매 시점의 주 분포와 답 확률을 바이트 단위로 대조한다. 이미 수행한 요청과 응답은 고정한다.
+
+### 같은 이력에서 사라지는 정보
+
+B는 중립과 연동의 가설별로 배선 10개에 대한 확률과 모드 상태를 가진다. 모드 상태를 공유하거나 각 배선에 따로 둔다. 학습 시 얻은 초기 모드 분포와 활성·비활성 전환 계수는 쓰되 초기 배선은 균등으로 대체한다. 배선별 상태를 두면서 H만 매회 절반으로 되돌리는 경로도 비교한다. 관측 법칙은 A와 같고 시점·전환의 모형은 A와 다르다. 따라서 정확 분포와의 차이가 모두 공유에서 생겼다고 단정할 수 없다.
+
+두 비트의 변화는 같은 묶음이면 베르누이 하나를 공유하고 다른 묶음이면 독립이다. 00, 01, 10, 11 순으로 단일 오류 질량 0.05 × (4,1,1,0)/6을 더한 뒤 첫 비트에 조건화하고 가려진 둘째 비트의 모드를 적용했다. 이 산식으로 모든 실측 관측 우도를 검산했다. 별도 단위 검사에서 공개 위험, 셀 쌍, 첫 비트 조합을 전수 확인한다.
+
+학습 경로가 내놓은 H=1 확률을 w라 하면 이진 Brier 손실의 조건부 초과분은 (w−P(H=1))²이다. 답 손실은 max_z P(z)−P(선택한 z)다. 실제 정답을 열기 전에 두 값을 계산한다. 이는 현재 관측을 바꾸지 않았을 때의 손실이다.
+
+### 몇 개의 관계를 언제까지 신뢰할까
+
+C는 H, 현재 배선, 모드만 보존한다. 2 × 10 × 2 = 40개 확률이다. 관측으로 조건화한 뒤 6~10번째 전이에는 각 배선의 질량 0.15를 2·3번 교환으로 보낸다. 15~19번째에는 복귀와 재교체에 0.05씩 배분한다. 현재 분할에서 최초의 2·3번 교환을 되돌린 뒤 최초의 2·4번 교환을 적용해 재교체를 계산한다. 이전 교체가 실제 있었는지는 저장하지 않는다. 이 근사는 교체를 중복 적용하거나 놓칠 수 있다.
+
+대조는 24회 중 예측에 영향을 미치는 23번 전이에 총 이동 계수 0.75, 0.25, 0.25를 균등 분배하거나 모두 0으로 둔다. 10칸 대조는 시점별 이동 뒤 배선의 주변분포만 보존한다. 40칸 경로에서 모드 반전 확률은 공백 가능 구간에서 평균 0.46, 그 밖에는 0.42다. 따라서 과거 부호를 개별적으로 기억하지 않는다. 시점별 경로의 복원 검사는 주 경로의 부호 정정과 별도로 이력 한 건의 관측 갱신을 누락시키고 다시 넣는다. 저장된 확률 수에는 학습기, 개별 경험, 임시 배열과 재생 비용이 포함되지 않는다. 총 이동 계수는 같아도 이동 전후 분할이 같은 경우가 있어 실제 옮겨 간 확률은 달라진다. 2·3번 교환에는 고정 분할이 4개, 재교체의 상대 순열에는 1개 있다. 관측 누락은 해당 회차의 답을 낸 뒤 그 증거를 기억에 넣지 않은 경우다.
+
+### 증거가 기억과 충돌할 때 얼마나 바꿔야 할까
+
+D에서는 C의 이동률을 학습으로 조절했다. 40개 확률을 관측에 따라 갱신한 직후 현재 배선 확률의 제곱합, 갱신 전후 배선 분포의 절댓값 차이 합, 연속된 두 요청 부호의 일치 여부(+1·−1, 최초는 0)를 계산한다. 마지막 특징에는 직전 부호도 보존해야 한다. 이 세 값과 상수에 4행 3열의 학습 계수를 곱한다. 각 출력은 첫 교체율, 둘째 교체율, 모드 반전율의 기준 로짓을 보정한다. 둘째 교체의 두 방향은 반씩 나눈다. 기본 계수가 0이면 C와 같다. 동적 특징을 지운 대조도 같은 자료·최적화 횟수를 사용하며 상수항만 학습된다. 전체 12개 중 동적 경로는 12개, 시점 대조는 3개가 실제로 학습된다.
+
+훈련용 공개 이력으로 정확 필터의 다음 시점 주변분포를 계산해 모방한다. 관측은 정확 필터가 골랐다. 학습 대상은 23번의 다음 상태이고 평가에서 정답이나 숨은 상태를 입력하지 않는다. 학습된 층 안에서 순열로 갱신한 결과를 같은 계수를 받는 외부 전이 행렬로 다시 계산한다. 상태 확률과 답 확률 차이가 10⁻¹⁰ 미만이고 매번 최빈 답이 같아야 한다. 학습 층의 관측 갱신 한 번을 누락했다가 복원하고 철회·재적용할 때 각 단계의 상태 확률과 답 분포를 바이트 단위로 검사한다. 복원은 이력의 처음부터 재계산한다. 기존 방향 정정 시험은 별도로 유지했다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| tealridgeauk | [f8c12c39f](https://github.com/JDeun/relational-tool-memory/commit/f8c12c39f7eec511f96c076bd4b3824dcf982d17) | [5a89c39ac](https://github.com/JDeun/relational-tool-memory/commit/5a89c39ac196b172266b9dc43e639cb3bec73c01) | [57c1fd038](https://github.com/JDeun/relational-tool-memory/commit/57c1fd0380b2ec1c9450ce07a1588734dddead7a) | [코드](../research/evaluations/rtm_repair_memodaydory_tealridgeauk.py) · [검사](../tests/test_repair_memodaydory_tealridgeauk.py) · [결과](../research/results/rtm-dory2-tealridgeauk-f8c12c39f/tealridgeauk.json) |
+| silverfernthrush | [f8c12c39f](https://github.com/JDeun/relational-tool-memory/commit/f8c12c39f7eec511f96c076bd4b3824dcf982d17) | [5a89c39ac](https://github.com/JDeun/relational-tool-memory/commit/5a89c39ac196b172266b9dc43e639cb3bec73c01) | [035788893](https://github.com/JDeun/relational-tool-memory/commit/0357888930c20a065bf023fd1dcc0221fa979e96) | [코드](../research/evaluations/rtm_repair_memodaydory_silverfernthrush.py) · [검사](../tests/test_repair_memodaydory_silverfernthrush.py) · [결과](../research/results/rtm-dory2-silverfernthrush-f8c12c39f/silverfernthrush.json) |
+| amberpinewren | [df5b137ac](https://github.com/JDeun/relational-tool-memory/commit/df5b137ac241d6de9c15869e2a2d59f1780144c3) | [aed160cdd](https://github.com/JDeun/relational-tool-memory/commit/aed160cdd50f2731472a99037cc4c830e46586ee) | [d7cf4feae](https://github.com/JDeun/relational-tool-memory/commit/d7cf4feae3b88c50c8abfe203a187097366e3db4) | [코드](../research/evaluations/rtm_repair_memodaydory_amberpinewren.py) · [검사](../tests/test_repair_memodaydory_amberpinewren.py) · [결과](../research/results/rtm-dory2-amberpinewren-df5b137ac/amberpinewren.json) |
+| cloudmistjay | [df5b137ac](https://github.com/JDeun/relational-tool-memory/commit/df5b137ac241d6de9c15869e2a2d59f1780144c3) | [aed160cdd](https://github.com/JDeun/relational-tool-memory/commit/aed160cdd50f2731472a99037cc4c830e46586ee) | [fc5facf9d](https://github.com/JDeun/relational-tool-memory/commit/fc5facf9d12ef433de5cc3b27612205ea4114075) | [코드](../research/evaluations/rtm_repair_memodaydory_cloudmistjay.py) · [검사](../tests/test_repair_memodaydory_cloudmistjay.py) · [결과](../research/results/rtm-dory2-cloudmistjay-df5b137ac/cloudmistjay.json) |
+| driftmeadowchat | [af943c6d4](https://github.com/JDeun/relational-tool-memory/commit/af943c6d435b6af1c1259e0ae5df3e803886e09c) | [157f8dc68](https://github.com/JDeun/relational-tool-memory/commit/157f8dc68c39e2d2a623073e14a23c86c38b7347) | [ed67d354b](https://github.com/JDeun/relational-tool-memory/commit/ed67d354b54e685d1f8b5e8f401c4f0a80720bdb) | [코드](../research/evaluations/rtm_repair_memodaydory_driftmeadowchat.py) · [검사](../tests/test_repair_memodaydory_driftmeadowchat.py) · [결과](../research/results/rtm-dory2-driftmeadowchat-af943c6d4/driftmeadowchat.json) |
+| wintercliffpipit | [af943c6d4](https://github.com/JDeun/relational-tool-memory/commit/af943c6d435b6af1c1259e0ae5df3e803886e09c) | [157f8dc68](https://github.com/JDeun/relational-tool-memory/commit/157f8dc68c39e2d2a623073e14a23c86c38b7347) | [14ebd7c19](https://github.com/JDeun/relational-tool-memory/commit/14ebd7c19c6d6b93a409c496df6860111f582a91) | [코드](../research/evaluations/rtm_repair_memodaydory_wintercliffpipit.py) · [검사](../tests/test_repair_memodaydory_wintercliffpipit.py) · [결과](../research/results/rtm-dory2-wintercliffpipit-af943c6d4/wintercliffpipit.json) |
+| starlingwoodlark | [bb487ee8a](https://github.com/JDeun/relational-tool-memory/commit/bb487ee8ae8fe80d68bd1160f206ce741c66f781) | [34a907ef8](https://github.com/JDeun/relational-tool-memory/commit/34a907ef8d1a6ab06d268a146f90c4161ad59f4f) | [be8883638](https://github.com/JDeun/relational-tool-memory/commit/be8883638650d0bc68edb1a762e86dd63309c382) | [코드](../research/evaluations/rtm_repair_memodaydory_starlingwoodlark.py) · [검사](../tests/test_repair_memodaydory_starlingwoodlark.py) · [결과](../research/results/rtm-dory2-starlingwoodlark-bb487ee8a/starlingwoodlark.json) |
+| tuftedbrookowl | [bb487ee8a](https://github.com/JDeun/relational-tool-memory/commit/bb487ee8ae8fe80d68bd1160f206ce741c66f781) | [34a907ef8](https://github.com/JDeun/relational-tool-memory/commit/34a907ef8d1a6ab06d268a146f90c4161ad59f4f) | [c4e3df393](https://github.com/JDeun/relational-tool-memory/commit/c4e3df39323a7157788f9cae710300efcb9a67bd) | [코드](../research/evaluations/rtm_repair_memodaydory_tuftedbrookowl.py) · [검사](../tests/test_repair_memodaydory_tuftedbrookowl.py) · [결과](../research/results/rtm-dory2-tuftedbrookowl-bb487ee8a/tuftedbrookowl.json) |
+
+단위 검사 기점은 A부터 282166001, 282366001, 282566001, 282766001이다. 검사에서는 학습 오프셋별로 개발 서비스 하나씩 사용한다. D에서는 각 범위 첫 기점 +50000부터 개발 전용 서비스 8개로 모방 학습을 했다. 새 평가 배선은 자식 (107,k), 응답 규칙은 (108,k)다. 매 이력에서 (4,4)의 k번째 값으로 방향 교체를 정하고 (79,k)로 지연과 초기 방향을 정한다. 배선 시점, 모드 난수와 응답 규칙은 별개의 흐름이다.
+
+각 범위 첫 기점 +30000부터 판독 개발 서비스 4개, +40000부터 혼합 계수 학습 서비스 8개를 사용한다. B·C의 학습 대조는 과거 관측 256개에서 배선 빈도를 추정하는 규칙으로 출발하되 평가 직전 배선 사전분포는 균등으로 둔다. 블록 0~3은 학습용이며 서로 별개의 서비스의 블록 4에서 확인 자료 생성과 평가를 분리한다. k는 0~7이고 자식 (96,k)·(97,k)는 배선 일정, (98,0)은 판독기 초기화, (100,k)는 혼합 학습의 무작위 요청, (102,k)가 정한 시점의 직전 방향은 정정·철회·재적용 검사용이다. 잘못 저장한 방향을 고쳐도 이미 수행한 도구 요청과 받은 응답은 다시 작성하지 않는다.
+
+모든 가설과 구현은 별도 커밋에 고정했다. 실행 파일을 별도 git archive에서 돌려 원본을 따로 기록하고 다시 생성한 파일을 바이트 단위로 대조했다. 문서 단계 전후에도 단위 검사와 재현을 수행한다. 같은 결과를 반복해서 얻은 경우를 새로운 표본으로 세지 않았다. 이전 회차의 생성물과 GB10 비공개 자료는 사용하지 않았다. 같은 Python, NumPy, PyTorch와 시간대 자료가 필요하다. 환경별 수치 차이가 있을 수 있다. 아래 명령은 저장소 루트에서 실행한다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_tealridgeauk.py > "$tmp/tealridgeauk.json"
+cmp "$tmp/tealridgeauk.json" research/results/rtm-dory2-tealridgeauk-f8c12c39f/tealridgeauk.json
+python3 research/evaluations/rtm_repair_memodaydory_silverfernthrush.py > "$tmp/silverfernthrush.json"
+cmp "$tmp/silverfernthrush.json" research/results/rtm-dory2-silverfernthrush-f8c12c39f/silverfernthrush.json
+python3 research/evaluations/rtm_repair_memodaydory_amberpinewren.py > "$tmp/amberpinewren.json"
+cmp "$tmp/amberpinewren.json" research/results/rtm-dory2-amberpinewren-df5b137ac/amberpinewren.json
+python3 research/evaluations/rtm_repair_memodaydory_cloudmistjay.py > "$tmp/cloudmistjay.json"
+cmp "$tmp/cloudmistjay.json" research/results/rtm-dory2-cloudmistjay-df5b137ac/cloudmistjay.json
+python3 research/evaluations/rtm_repair_memodaydory_driftmeadowchat.py > "$tmp/driftmeadowchat.json"
+cmp "$tmp/driftmeadowchat.json" research/results/rtm-dory2-driftmeadowchat-af943c6d4/driftmeadowchat.json
+python3 research/evaluations/rtm_repair_memodaydory_wintercliffpipit.py > "$tmp/wintercliffpipit.json"
+cmp "$tmp/wintercliffpipit.json" research/results/rtm-dory2-wintercliffpipit-af943c6d4/wintercliffpipit.json
+python3 research/evaluations/rtm_repair_memodaydory_starlingwoodlark.py > "$tmp/starlingwoodlark.json"
+cmp "$tmp/starlingwoodlark.json" research/results/rtm-dory2-starlingwoodlark-bb487ee8a/starlingwoodlark.json
+python3 research/evaluations/rtm_repair_memodaydory_tuftedbrookowl.py > "$tmp/tuftedbrookowl.json"
+cmp "$tmp/tuftedbrookowl.json" research/results/rtm-dory2-tuftedbrookowl-bb487ee8a/tuftedbrookowl.json
+python3 -S - <<'PY'
+import json
+from pathlib import Path
+meta=[
+  {
+    "names": [
+      "tealridgeauk",
+      "silverfernthrush"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-tealridgeauk-f8c12c39f/tealridgeauk.json",
+      "research/results/rtm-dory2-silverfernthrush-f8c12c39f/silverfernthrush.json"
+    ]
+  },
+  {
+    "names": [
+      "amberpinewren",
+      "cloudmistjay"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-amberpinewren-df5b137ac/amberpinewren.json",
+      "research/results/rtm-dory2-cloudmistjay-df5b137ac/cloudmistjay.json"
+    ]
+  },
+  {
+    "names": [
+      "driftmeadowchat",
+      "wintercliffpipit"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-driftmeadowchat-af943c6d4/driftmeadowchat.json",
+      "research/results/rtm-dory2-wintercliffpipit-af943c6d4/wintercliffpipit.json"
+    ]
+  },
+  {
+    "names": [
+      "starlingwoodlark",
+      "tuftedbrookowl"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-starlingwoodlark-bb487ee8a/starlingwoodlark.json",
+      "research/results/rtm-dory2-tuftedbrookowl-bb487ee8a/tuftedbrookowl.json"
+    ]
+  }
+]
+for i,r in enumerate(meta):
+ for j,p in enumerate(r["paths"]):
+  data=json.loads(Path(p).read_text())
+  rows=[z for b in data["batches"] for z in b]
+  assert len(rows)==[64,64,64,64][i] and sum(z["n"]for z in rows)==24*len(rows)
+  for z in rows:
+   assert z["scores"]["memory"]==z["scores"]["direct"]==z["scores"].get("separate",z["scores"]["direct"])
+  print(r["names"][j],[sum(z["scores"]["memory"][k]for z in rows)for k in range(3)])
+
+PY
+```
+
+다음 실험에서는 10칸·40칸·학습형 기억에 각각 실제 확인 대상을 고르게 한다. 현재 최적 행동을 계산한 큰 필터가 요청을 대신 골라 주는 도움을 없앤다. 정답과 처리 비용을 해석할 때 관측 선택과 상태 갱신을 분리한다. 같은 서비스에서 후보마다 독립된 경로를 실행하고 응답을 소급 교환하지 않는다. 학습 경로는 같은 계수를 공유하는 외부 갱신과 모든 단계에서 행동과 답이 일치하는지 점검한다. D의 두 반복에서 채택 기준에 미달한 실현 적중과 확률 오차를 분리한다. 당회 기대 적중이 같은 두 요청의 부호가 뒤의 모드를 다르게 만들 수 있으므로 방향을 바꿨을 때 후속 세 요청에서 얻을 수 있는 이득부터 확인한다. 명시적 전이식·외부 학습 대조에도 같은 정보를 부여한다.
+
+이 모형의 정확 분포를 동일 행동에서 이기는 것을 목표로 삼으면 기대값의 정의와 모순된다. 정보가 같을 때 모델 내부의 기억이 실제로 바꾼 계산과 요청, 학습한 적응의 차이를 구분해야 한다. 동치인 구현은 대조로 남긴다. 이번 결과는 개별 경험의 보존과 정정 가능성을 요구하는 원래 구상의 일부만 시험한다.
+
+Dory2.0 4B 자원 실측은 보류한다. 베이스·기존 어댑터·42층·기억 제거와 반전·출력 보정·강한 직접 계산을 두 단일과 동시 정답에서 전체·한 조건 제외·독립 반복 모두 앞서야 한다. 이후 같은 모델·입력·관측·학습·최적화 예산에서 총시간과 전체·추가 피크 RSS가 세 차례 모두 낮은지 확인한다. 여러 백본, 일반 대화와 다국어·도구 전이 검증도 남아 있다.
