@@ -104747,3 +104747,176 @@ SPRUCEHEATHFINCH 274701001~8, ROSEISLESWIFT 274801001~8. D. 모드가 매번 1/2
 ### 사전 등록 · HAZELWAVEBIRD, SPARROWPINEAUK
 
 HAZELWAVEBIRD 274901001~8, SPARROWPINEAUK 275001001~8. E. 한 단계 갱신을 마친 뒤 배선 분포와 나머지 원인의 결합을 분리하고, 무효 가설의 두 모드 칸은 D처럼 합친다. 현재 판독에는 두 확인을 모두 반영한 결합 사후를 사용한다. 다음 상태는 배선 벡터와 전이 상태를 한 번씩 갱신해 구한다. 무효 상태는 두 칸을 임시로 복원할 수 있으며 전체 배선별 전이 텐서는 외부 검산에만 쓴다. 표가 고른 확인과 최빈 답 사전 확정으로 D의 생략 규칙을 적용한다. 같은 근사를 적용하는 전체 전개, 축약 표, 근사하지 않은 전체 표와 그 혼합 판독, 제거와 반전, 출력 보정을 비교한다. 첫 기점 +30000부터 4개 판독기, +40000부터 8개 무작위 신뢰 훈련, 평가 각 8개, 검사 274966001 및 그 +30000, +40000. 두 반복에서 지속 상태 원소 90% 이상 감소, 최빈 답 신경망 25% 이상 생략, 비축약 혼합보다 동시 적중 손실 0.5%p 이내를 예측한다. 표현 크기와 실제 메모리·시간은 별도이며 정확도 채택 조건을 완화하지 않는다.
+
+### 무작위 배정과 신뢰도 보정의 범위
+
+[연구 결과](dory-random-probes.md) · [직전 판독 실험](dory-disagreement.md) · [원래 구상](concept-freeze-v0.3.md)
+
+#### 하나의 관측과 서로 다른 미래
+
+기존 서비스처럼 네 배선 일정과 교정 무효 구간 유무를 교차한다. 여섯 항목의 초기 배선과 두 가지 변화율을 과거 시간대 변환에서 추정한다. 관계가 그대로이거나, 한 번 바뀌거나, 두 번 바뀌거나, 바뀌었다가 돌아올 수 있다. 이력별로 24회에 걸쳐 첫 확인과 추가 확인 한 번으로 두 시각을 예측한다. 도구 실행에는 로컬 datetime과 zoneinfo를 쓴다. 모든 정책은 같은 응답 예산을 가진다. 공개된 첫 확인과 과거에서만 추가 요청을 고른다. 한 정책에서 선택하지 않은 요청의 실제 응답은 가져오지 않는다.
+
+세 후보 중 앞의 두 개는 같은 항목과 같은 마스크를 쓰고 방향은 반대다. 즉시 관측값을 공통 부호로 해석하면 같은 정보를 제공한다. 세 번째는 별도 항목이다. 첫 두 후보의 응답과 답의 결합 확률표가 같은지 코드에서 확인한다. 전체 표는 동점이면 앞의 것을 택한다. 그러나 방향은 지연을 거쳐 이후 교정 모드의 분포를 바꾼다. 앞의 두 후보를 영구적으로 동일한 개입으로 보기는 어렵다. 이전에 실행한 방향을 기록하고 다음 상태로 전파한다.
+
+실험마다 별도 배선 네 개로 관계별 신경망을 먼저 학습한다. 이후 신뢰도 훈련과 평가는 다른 서비스에서 한다. 각 서비스의 과거로 직접 표, 모드 변화와 신뢰 갱신 계수를 추정하는 권한은 모든 경로에 같다. 훈련된 혼합은 두 관측 이후의 배선·모드 사후에서 비율을 계산한다. 같은 계수와 신경망 연산을 외부에서 풀어 쓴 대조와 독립된 확률표 대조를 구분한다. 한 이력의 예측을 전부 고정한 뒤 채점한다. 정책별로 같은 외생 난수의 별도 서비스를 실행하며 배경과 목표의 일치를 확인한다. 주 경로에서 저장한 확인 방향 세 개를 훼손하고 정정·철회·재적용한다. 선택한 관측 기록만으로 원래 상태와 최종 확률의 바이트를 복원해야 한다.
+
+#### A에서 배정 방식의 영향
+
+첫 확인 이후 시점마다 무작위 정책은 세 후보를 각각 1/3로 고른다. 따로 짝지은 정책은 전체 표의 기대 동시 적중이 가장 높은 후보를 고른다. 각각 개발 서비스 여덟 개에서 실제 선택한 응답으로만 1,536건을 학습한다. 두 정책의 관측을 합쳐 학습하지 않는다. 실행하는 방향에 따라 미래 모드가 바뀌므로 이 실험은 지금 관측하는 후보의 분포와 앞선 개입으로 형성된 이력 분포가 함께 달라지는 효과를 측정한다. 새 평가 서비스에서는 두 학습 방식 각각에 대해 전체 표가 확인을 고를 때와 혼합이 고를 때를 비교한다. 동일한 표 정책의 두 실행은 결정과 관측 및 표의 확률이 같아야 한다.
+
+#### B에서 확인의 당회 가치를 보정하는 방법
+
+혼합 비율을 고정한 뒤 새로운 개발 배선에서 행동을 무작위 배정한다. 당회 정보가 같은 앞의 두 후보를 집합 L로 묶고 셋째를 R로 둔다. 선택 확률은 각각 2/3와 1/3이다. 모형이 예상한 동시 적중을 mₐ, 첫 확인만 쓴 전체 표의 최고 확률을 b라 둔다. 선택한 행동 A로 얻은 실제 적중을 Y, 같은 두 시각에서 첫 확인만 쓴 답의 적중을 Y₀라고 하자. Δₐ = mₐ − b는 행동을 선택하기 전에 계산할 수 있다.
+
+행동별 보정 목표는 Zₐ = Δₐ + 1[A=a] · (Y − Y₀ − Δₐ) / pₐ다. 현재 이력과 첫 확인이 주어지면 무작위 배정의 확률은 pₐ이며, 행동은 해당 시각의 채점 목표를 바꾸지 않는다. 따라서 E[Zₐ]는 그 이력에서 a를 썼을 때의 기대 적중과 첫 확인만 썼을 때의 기대 적중 차이다. 두 행동 목표를 빼면 공통 기준이 사라진다. 이 식은 첫 확인만 쓴 예측을 빼는 것이 언제나 분산을 줄인다고 보장하지 않는다. 실제로 관측한 하나의 오차만 더하며 나머지 후보의 실제 응답은 요구하지 않는다.
+
+모형이 예상한 가치 차이의 잔차를 릿지 회귀로 적합한다. 서비스 하나씩 제외한 모든 회귀가 표에서 벗어나는 전환을 지지할 때만 바꾼다. 이 일치 규칙은 불확실성에 대한 휴리스틱이다. 신뢰구간으로 해석할 수 없다. 보정 목표의 조건부 기댓값 성질은 무작위 정책이 만든 당회 이력에 한정된다. 적합한 회귀의 일반화와 장기 정책 가치까지 보장하지 않는다. 따라서 실제 평가에서는 정책마다 이력을 처음부터 다시 진행한다.
+
+#### 지금 같은 정보를 주는 상태를 언제까지 합칠 수 있는가
+
+배선의 두 가능한 묶음이 {1,2,5}와 {3,4,6}, 또는 {1,2,6}과 {3,4,5}라고 하자. 공개된 네 항목이 1,2,3,4라면 둘 다 1과 2가 함께 바뀌고 3과 4가 함께 바뀐다. 같은 모드 분포에서는 네 항목의 관계 특징이 동일하다. 다음에 1,2,3,5가 공개되면 1과 5가 함께 바뀌는지는 달라진다.
+
+이 때문에 현재 판독에 한정된 일곱 모양을 장기 기억으로 그대로 대체할 수 없다. 정확한 상태 병합에는 모든 허용 요청과 개입에서 관측·목표의 분포 및 다음 동치류로 넘어가는 질량이 일치해야 한다. 같은 이유로 방향이 반대인 첫 두 확인은 당회 가치를 학습할 때에만 묶는다.
+
+#### 조건부 독립으로 줄인 상태
+
+배선 g, 전이 관련 가설 t, 현재 모드 m의 결합 질량을 P(g,t,m)이라 하자. t에는 교정의 신뢰 상태, 전이율, 변화 단계, 지연과 방향이 들어 있다. M(g,m)과 Q(t,m)은 각각 P의 두 주변이며 같은 모드 질량 p(m)을 갖는다. 매 시점 P를 M(g,m) Q(t,m) / p(m)으로 근사한다. 이 식은 각 모드 안에서 두 원인의 결합을 독립으로 바꾸며 두 주변을 보존한다.
+
+관측 우도 ℓ(g,m)에 대해 M⁺ ∝ Mℓ이다. 모드 질량 p⁺를 합산해 구하면 Q⁺(t,m) = Q(t,m) p⁺(m) / p(m)가 된다. 이 두 주변으로 전이 신뢰를 계산한다. 원래 갱신 규칙에서 다음 배선 분포는 별도의 이동 행렬을 따르고, t와 m의 전이는 공개된 확인 방향 이력과 신뢰 값에 의존한다. 이전 모드를 m으로 고정한 조건부 Q를 전이시킨 결과를 Kₘ(t′,m′)라고 하자.
+
+- 다음 Q는 Kₘ을 p⁺(m)으로 가중한 합이다.
+- 다음 M은 M⁺에 모드 전이 행렬 Σₜ′ Kₘ(t′,m′)를 곱하고 배선 이동을 적용한 값이다.
+
+따라서 모드가 두 가지이면 조건부 전이를 두 번 계산해 두 주변을 얻는다. 같은 독립 근사를 매번 다시 적용한 외부 전개와 일치해야 한다. 최초 상태에서 정확하더라도 이후에 생기는 g와 t의 모드 내 의존성은 잃을 수 있다. 이 손실을 평가하기 위해 비축약 경로는 원래 결합을 유지하고 자기 상태에서 확인을 고른다.
+
+#### 무효 상태에서는 두 모드를 합칠 수 있다
+
+교정 무효 가설에서 현재 방향과 무관하게 모드의 뒤집힘 확률은 1/2이다. 다음 모드의 분포는 어떤 이전 모드에서도 (1/2, 1/2)이다. 초기에도 모드는 균등하다. 배선을 이동시키는 연산은 모드마다 같으므로 매 시점의 확인 전 상태에서는 무효 가설의 마지막 두 칸이 같다. 이를 합한 하나의 질량 F만 보관한다. 유효 가설은 모드마다 다른 질량 Uₘ을 남긴다.
+
+확인 후에는 우도가 다를 수 있으므로 무효 가설이 계속 균등하다고 간주하면 안 된다. 정규화 전 두 모드 질량은 각각 Fℓₘ/2다. 유효 가설에서 무효 가설로 갈 확률을 x, 역방향을 y라 놓으면 유효 가설의 전이 입력은 (1−x)Uₘℓₘ + yFℓₘ/2다. 무효 가설은 xΣₘUₘℓₘ + (1−y)FΣₘℓₘ/2만 넘기면 된다. 공통 증거 질량으로 정규화하고 방향·지연·변화 단계와 배선을 갱신한다. 이렇게 하면 유효 가설이 두 칸, 무효 가설이 한 칸이어서 동적 상태의 네 칸 중 한 칸이 줄어든다. 무효 전이 확률이 1/2에서 벗어나면 이 증명이 적용되지 않는다.
+
+신경망의 비중 w는 신경망 출력을 얻기 전에 현재 사후와 공개 특징으로 구한다. 표의 선두와 차순위 확률 차이를 δ라 하자. (1−w)δ > w + 10⁻⁹이면 신경망이 모든 질량을 다른 답에 할당해도 표의 선두가 이긴다. 이때 최빈 답만 내는 판독은 신경망을 건너뛴다. 확률 채점과 정정 재생, 외부 검산은 매번 완전한 판독을 해 동일성을 확인한다.
+
+#### 배선과 전이 원인을 분리한 단일 갱신
+
+E는 현재 관측 전에 배선 분포 G(g)와 나머지 상태 Q(t,m)의 곱을 쓴다. 지금의 확인과 판독에는 G(g)ΣₜQ(t,m)ℓ(g,m)을 정규화해 쓴다. 전이 상태에 전달할 우도는 ℓ̄(m) = Σg G(g)ℓ(g,m)이다. Q에 이 우도를 한 번만 적용한다. 배선의 다음 분포는 결합 사후의 배선 질량을 원래 이동 행렬에 통과시켜 얻는다. 현재 판독 후 두 주변을 다음 단계에서 독립으로 근사하는 셈이다. 무효 상태는 D의 성질로 한 칸만 보관한다. 갱신 중 전이 상태를 풀어 쓰며, 장기 저장량에는 이 일시 배열을 포함하지 않는다. 근사 없는 원래 결합과 같은 결과를 보장하지 않는다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| swiftelmchat | [29077d1d0](https://github.com/JDeun/relational-tool-memory/commit/29077d1d00c2aa4cba1ebff2fec567341d50a8be) | [b16976b58](https://github.com/JDeun/relational-tool-memory/commit/b16976b5849458a52de558fba0914809557cf31e) | [759232963](https://github.com/JDeun/relational-tool-memory/commit/75923296390b1f3cbe0d0caa18453ad0820818d7) | [코드](../research/evaluations/rtm_repair_memodaydory_swiftelmchat.py) · [검사](../tests/test_repair_memodaydory_swiftelmchat.py) · [결과](../research/results/rtm-dory2-swiftelmchat-29077d1d0/swiftelmchat.json) |
+| autumnmarshtern | [29077d1d0](https://github.com/JDeun/relational-tool-memory/commit/29077d1d00c2aa4cba1ebff2fec567341d50a8be) | [b16976b58](https://github.com/JDeun/relational-tool-memory/commit/b16976b5849458a52de558fba0914809557cf31e) | [c3232f01e](https://github.com/JDeun/relational-tool-memory/commit/c3232f01edec5a84d5a2118aac681cb0393374bc) | [코드](../research/evaluations/rtm_repair_memodaydory_autumnmarshtern.py) · [검사](../tests/test_repair_memodaydory_autumnmarshtern.py) · [결과](../research/results/rtm-dory2-autumnmarshtern-29077d1d0/autumnmarshtern.json) |
+| juneharborpipit | [875a851c5](https://github.com/JDeun/relational-tool-memory/commit/875a851c566da7d179d53278bd0d9c6e56b4dc9d) | [dd6df205d](https://github.com/JDeun/relational-tool-memory/commit/dd6df205d597366627c648aa5b68855117053d35) | [7807eee1f](https://github.com/JDeun/relational-tool-memory/commit/7807eee1ff9968ba207c3b2db4e4bcdef5aba8dd) | [코드](../research/evaluations/rtm_repair_memodaydory_juneharborpipit.py) · [검사](../tests/test_repair_memodaydory_juneharborpipit.py) · [결과](../research/results/rtm-dory2-juneharborpipit-875a851c5/juneharborpipit.json) |
+| coastalmaplerail | [875a851c5](https://github.com/JDeun/relational-tool-memory/commit/875a851c566da7d179d53278bd0d9c6e56b4dc9d) | [dd6df205d](https://github.com/JDeun/relational-tool-memory/commit/dd6df205d597366627c648aa5b68855117053d35) | [ccba790e3](https://github.com/JDeun/relational-tool-memory/commit/ccba790e3d16766ca08fb42d22dbfb68a4f4d9c5) | [코드](../research/evaluations/rtm_repair_memodaydory_coastalmaplerail.py) · [검사](../tests/test_repair_memodaydory_coastalmaplerail.py) · [결과](../research/results/rtm-dory2-coastalmaplerail-875a851c5/coastalmaplerail.json) |
+| snowyplainthrush | [429567883](https://github.com/JDeun/relational-tool-memory/commit/429567883c27cb36abbb99a7da2d5b7a28f188c8) | [3e65a5c7e](https://github.com/JDeun/relational-tool-memory/commit/3e65a5c7e8752594f3326e7727e0744f3190e38c) | [12f2de40d](https://github.com/JDeun/relational-tool-memory/commit/12f2de40dcea84c5881426fa062e98eeb00c3b77) | [코드](../research/evaluations/rtm_repair_memodaydory_snowyplainthrush.py) · [검사](../tests/test_repair_memodaydory_snowyplainthrush.py) · [결과](../research/results/rtm-dory2-snowyplainthrush-429567883/snowyplainthrush.json) |
+| poplarhilljay | [429567883](https://github.com/JDeun/relational-tool-memory/commit/429567883c27cb36abbb99a7da2d5b7a28f188c8) | [3e65a5c7e](https://github.com/JDeun/relational-tool-memory/commit/3e65a5c7e8752594f3326e7727e0744f3190e38c) | [b20429141](https://github.com/JDeun/relational-tool-memory/commit/b204291418ad2d8c07a73fbadea6abb287457e49) | [코드](../research/evaluations/rtm_repair_memodaydory_poplarhilljay.py) · [검사](../tests/test_repair_memodaydory_poplarhilljay.py) · [결과](../research/results/rtm-dory2-poplarhilljay-429567883/poplarhilljay.json) |
+| spruceheathfinch | [fe73198ed](https://github.com/JDeun/relational-tool-memory/commit/fe73198ed80a2bff1810438cae019c0085d98a54) | [a909cdd66](https://github.com/JDeun/relational-tool-memory/commit/a909cdd66339bf7709df94b8073469c9f5884b4a) | [a8f6cdd75](https://github.com/JDeun/relational-tool-memory/commit/a8f6cdd75809ceb59f70e2e4f71c51ba400ed201) | [코드](../research/evaluations/rtm_repair_memodaydory_spruceheathfinch.py) · [검사](../tests/test_repair_memodaydory_spruceheathfinch.py) · [결과](../research/results/rtm-dory2-spruceheathfinch-fe73198ed/spruceheathfinch.json) |
+| roseisleswift | [fe73198ed](https://github.com/JDeun/relational-tool-memory/commit/fe73198ed80a2bff1810438cae019c0085d98a54) | [a909cdd66](https://github.com/JDeun/relational-tool-memory/commit/a909cdd66339bf7709df94b8073469c9f5884b4a) | [fd91e2987](https://github.com/JDeun/relational-tool-memory/commit/fd91e2987066a221b5021daf28612528842fc31a) | [코드](../research/evaluations/rtm_repair_memodaydory_roseisleswift.py) · [검사](../tests/test_repair_memodaydory_roseisleswift.py) · [결과](../research/results/rtm-dory2-roseisleswift-fe73198ed/roseisleswift.json) |
+| hazelwavebird | [a06b7ef86](https://github.com/JDeun/relational-tool-memory/commit/a06b7ef869642194f71d494809b25d67995bc30e) | [3fe91f1cb](https://github.com/JDeun/relational-tool-memory/commit/3fe91f1cb588b462d9a448391b0cb4d17429566a) | [ddfddb11d](https://github.com/JDeun/relational-tool-memory/commit/ddfddb11d660d08631776c41dbf2ad74718def1b) | [코드](../research/evaluations/rtm_repair_memodaydory_hazelwavebird.py) · [검사](../tests/test_repair_memodaydory_hazelwavebird.py) · [결과](../research/results/rtm-dory2-hazelwavebird-a06b7ef86/hazelwavebird.json) |
+| sparrowpineauk | [a06b7ef86](https://github.com/JDeun/relational-tool-memory/commit/a06b7ef869642194f71d494809b25d67995bc30e) | [3fe91f1cb](https://github.com/JDeun/relational-tool-memory/commit/3fe91f1cb588b462d9a448391b0cb4d17429566a) | [927e7baca](https://github.com/JDeun/relational-tool-memory/commit/927e7bacabb93b6a15e98858518db1d03d264d07) | [코드](../research/evaluations/rtm_repair_memodaydory_sparrowpineauk.py) · [검사](../tests/test_repair_memodaydory_sparrowpineauk.py) · [결과](../research/results/rtm-dory2-sparrowpineauk-a06b7ef86/sparrowpineauk.json) |
+
+검사용 기점은 A부터 순서대로 274166001, 274366001, 274566001, 274766001, 274966001이며 각각 +30000과 +40000에도 서비스 하나씩을 쓴다. B만 행동 보정 단계로 실험 첫 기점 +50000부터 8개, 검사에서는 검사 기점 +50000 한 개를 더 쓴다. 각 기점은 단계 0~102와 용도 0~7까지 예약하고 서로 다른 실험·검사 블록이 겹치지 않는지 검사했다.
+
+가설과 합격 기준을 기록하고 구현을 별도 커밋으로 고정했다. 같은 구현에서 두 범위를 독립 실행했다. 각 범위 첫 기점에 30000을 더해 시작하는 4개 서비스로 판독기를 학습하고 40000을 더한 8개 서비스에서 혼합 비율을 학습한다. 각 서비스에서 과거 256개로 배선 빈도를 추정한다. 블록 0~3은 훈련용이며 확인 정책의 학습과 평가에는 서로 다른 서비스의 블록 4를 쓴다. 기존 자식 (96,k)·(97,k)는 배선 일정, (98,0)은 판독기 초기화다. 자식 (100,k)는 무작위 배정에만 쓴다. 동일 상황을 비교할 때 초기 상태와 외생 난수를 공유한다. 정책별로 실제 선택한 응답만 이력에 넣는다.
+
+두 실행의 원본을 각각 연구 브랜치에 기록한 뒤 별도 git archive에서 재실행해 파일이 바이트 단위로 일치하는지 확인했다. 문서 단계 전후에도 단위 검사와 재현을 실행한다. 같은 범위의 반복 실행을 추가 표본으로 세지 않았다. 같은 Python, NumPy, PyTorch와 시간대 자료가 필요하다. 다른 환경에서는 수치 차이가 발생할 수 있다. 이전 회차의 생성물과 GB10 기기의 비공개 자료는 읽거나 재현하지 않았다. 아래 명령은 저장소 루트에서 실행한다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_swiftelmchat.py > "$tmp/swiftelmchat.json"
+cmp "$tmp/swiftelmchat.json" research/results/rtm-dory2-swiftelmchat-29077d1d0/swiftelmchat.json
+python3 research/evaluations/rtm_repair_memodaydory_autumnmarshtern.py > "$tmp/autumnmarshtern.json"
+cmp "$tmp/autumnmarshtern.json" research/results/rtm-dory2-autumnmarshtern-29077d1d0/autumnmarshtern.json
+python3 research/evaluations/rtm_repair_memodaydory_juneharborpipit.py > "$tmp/juneharborpipit.json"
+cmp "$tmp/juneharborpipit.json" research/results/rtm-dory2-juneharborpipit-875a851c5/juneharborpipit.json
+python3 research/evaluations/rtm_repair_memodaydory_coastalmaplerail.py > "$tmp/coastalmaplerail.json"
+cmp "$tmp/coastalmaplerail.json" research/results/rtm-dory2-coastalmaplerail-875a851c5/coastalmaplerail.json
+python3 research/evaluations/rtm_repair_memodaydory_snowyplainthrush.py > "$tmp/snowyplainthrush.json"
+cmp "$tmp/snowyplainthrush.json" research/results/rtm-dory2-snowyplainthrush-429567883/snowyplainthrush.json
+python3 research/evaluations/rtm_repair_memodaydory_poplarhilljay.py > "$tmp/poplarhilljay.json"
+cmp "$tmp/poplarhilljay.json" research/results/rtm-dory2-poplarhilljay-429567883/poplarhilljay.json
+python3 research/evaluations/rtm_repair_memodaydory_spruceheathfinch.py > "$tmp/spruceheathfinch.json"
+cmp "$tmp/spruceheathfinch.json" research/results/rtm-dory2-spruceheathfinch-fe73198ed/spruceheathfinch.json
+python3 research/evaluations/rtm_repair_memodaydory_roseisleswift.py > "$tmp/roseisleswift.json"
+cmp "$tmp/roseisleswift.json" research/results/rtm-dory2-roseisleswift-fe73198ed/roseisleswift.json
+python3 research/evaluations/rtm_repair_memodaydory_hazelwavebird.py > "$tmp/hazelwavebird.json"
+cmp "$tmp/hazelwavebird.json" research/results/rtm-dory2-hazelwavebird-a06b7ef86/hazelwavebird.json
+python3 research/evaluations/rtm_repair_memodaydory_sparrowpineauk.py > "$tmp/sparrowpineauk.json"
+cmp "$tmp/sparrowpineauk.json" research/results/rtm-dory2-sparrowpineauk-a06b7ef86/sparrowpineauk.json
+python3 -S - <<'PY'
+import json
+from pathlib import Path
+meta=[
+  {
+    "names": [
+      "swiftelmchat",
+      "autumnmarshtern"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-swiftelmchat-29077d1d0/swiftelmchat.json",
+      "research/results/rtm-dory2-autumnmarshtern-29077d1d0/autumnmarshtern.json"
+    ]
+  },
+  {
+    "names": [
+      "juneharborpipit",
+      "coastalmaplerail"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-juneharborpipit-875a851c5/juneharborpipit.json",
+      "research/results/rtm-dory2-coastalmaplerail-875a851c5/coastalmaplerail.json"
+    ]
+  },
+  {
+    "names": [
+      "snowyplainthrush",
+      "poplarhilljay"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-snowyplainthrush-429567883/snowyplainthrush.json",
+      "research/results/rtm-dory2-poplarhilljay-429567883/poplarhilljay.json"
+    ]
+  },
+  {
+    "names": [
+      "spruceheathfinch",
+      "roseisleswift"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-spruceheathfinch-fe73198ed/spruceheathfinch.json",
+      "research/results/rtm-dory2-roseisleswift-fe73198ed/roseisleswift.json"
+    ]
+  },
+  {
+    "names": [
+      "hazelwavebird",
+      "sparrowpineauk"
+    ],
+    "paths": [
+      "research/results/rtm-dory2-hazelwavebird-a06b7ef86/hazelwavebird.json",
+      "research/results/rtm-dory2-sparrowpineauk-a06b7ef86/sparrowpineauk.json"
+    ]
+  }
+]
+for i,r in enumerate(meta):
+ for j,p in enumerate(r["paths"]):
+  data=json.loads(Path(p).read_text())
+  rows=[z for b in data["batches"] for z in b]
+  assert len(rows)==[64,64,64,64,64][i] and sum(z["n"]for z in rows)==24*len(rows)
+  for z in rows:
+   assert z["scores"]["memory"]==z["scores"]["direct"]==z["scores"].get("separate",z["scores"]["direct"])
+  print(r["names"][j],[sum(z["scores"]["memory"][k]for z in rows)for k in range(3)])
+
+PY
+```
+
+A와 B에서는 현재 답을 맞힐 확률이 다음 확인을 고를 가치를 충분히 설명하지 못했다. 다음에는 같은 항목에 대한 두 확인 방향만 분리한다. 같은 모형이 앞의 두 후보를 고를 만한 이력에서 처음 적격인 한 시점을 정하고, 무작위로 두 방향 중 하나만 실행한다. 두 정책의 현재 판독이 동일한지를 확인한 뒤 이어지는 세 시점에서 모드와 목표의 예측 손익을 측정한다. 후속 정책과 판독은 먼저 고정하며 이력별로 개입 시점과 이후 측정 구간을 겹치지 않게 한다. 개발 이력의 배정만으로 방향별 장기 가치를 학습하고 새 서비스에서 전환과 유지, 반전, 전이를 모르는 선택을 비교한다. 같은 예산의 직접 계산에도 학습한 방향 효과를 제공한다.
+
+D에서 얻은 정확한 상태 축약과 최빈 답 확정 규칙은 직접 계산 경로에도 적용한다. 상태에서 나온 예측 차이가 이후 도구 실행과 예측을 실제로 바꾸는지 추적한다. 판독이 확률을 요구하는 경우와 최빈 답만 필요한 경우를 분리한다. 보존된 개별 경험을 이용해 과거 방향이 정정됐을 때 영향받은 구간만 재생할 수 있는지도 검사한다. 같은 권한으로 같은 결과를 낼 수 있다면 공통 최적화로 남긴다.
+
+Dory2.0 4B의 자원 검증은 보류한다. 베이스·기존 어댑터·42층·기억 제거와 반전·출력 보정·강한 직접 계산을 두 단일과 동시 적중에서 모두 앞서야 한다. 전체와 한 조건을 제외한 경우, 독립 반복까지 만족해야 한다. 이후 같은 토큰·정보와 최적화 권한을 부여한 세 번의 실측에서 총시간, 전체와 추가 피크 RSS가 각각 작아야 한다. 원래의 경험 보존과 관계 발견, 실제 개입과 정정 복원, 여러 백본과 일반 대화·다국어 및 도구 전이 검증도 남아 있다.
