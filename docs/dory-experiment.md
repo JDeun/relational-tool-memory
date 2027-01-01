@@ -178204,3 +178204,1256 @@ C는 고정된 배선 번호별 계수 대신 상태마다 같은 함수로 확�
 전체 채택에는 최초·독립 반복 각각에서 모든 채택 대조보다 첫째·둘째·동시 적중 수가 전체와 배선 하나씩 제외한 모든 비교에서 엄격히 높고 전체 평균 Brier가 낮아야 한다. 모두 통과해야 Dory2.0 4B 실측을 검토한다. 입력 단축을 제외하고 초기화·기억·선택·관측·갱신·참조 유지를 포함한 총시간, 전체 및 추가 피크 RSS가 세 번 모두 낮아야 한다.
 
 최초와 반복 각각에서 T+2 이후 무보정 대비 두 건 이상의 순고침과, 제거·반전·차단·두 출력·무학습·2h 제거·투영 변경 각각보다 동시 적중이 한 건 이상 많고 평균 Brier도 낮을 것을 예상한다. T까지 네 답은 제거와 같고, 차단은 T+1까지 주 경로, 이후 제거와 같아야 한다. 사후 진단으로 고친 답 중 무보정과 같은 계수 출력 보정의 어떤 볼록 혼합으로도 고칠 수 없는 답의 수를 따로 집계한다.
+
+### A · 1회 확인으로 현재 답을 바꾸지 않고 관계만 쓰기
+
+같은 답 확률을 내는 두 기억이 다음에도 같은 판단을 할지 시험한다. [474의 과거 해석 재평가](dory-retrospective-evidence.md)에서는 매번 답 자체에도 영향을 줄 수 있어 지금 받은 보정과 다음 단계까지 이어진 효과를 나누기 어려웠다. 여기서는 모든 후보가 확인 당시의 네 답 확률까지 보존한다. 학습 손실은 각 이력에서 확인 두 단계 뒤부터 끝까지의 평균 Brier를 이력에 걸쳐 평균한 값에 계수 제곱합의 0.0001배를 더한다. 같은 60계수 초기화와 Adam 24회, 학습률 0.03을 쓴다. 채점 때에는 판독별로 같은 가중치를 둔다.
+
+과거 기록 네 개를 정상, 모두 반전, 하나씩 반전한 여섯 가설을 개별 기록과 함께 보존한다. [473의 단계 추적](dory-adaptive-phase-recall.md)과 같은 전이에서 현재 사후 X와 같은 사전에 기본 관측만 적용한 Y를 얻는다. 확인 시점 T에서만 둘의 차이를 쓴다. 부호 s, 배선 k, 원시 비트 b에 대해 유효 비트는 $y=b\oplus(sm_k)$ 이고 m은 지금 공개된 마스크다. 각 배선에서 부호와 유효 비트의 결합 질량을 P라 하자. f는 X와 Y를 이 좌표로 옮긴 뒤 부호를 합친 차이 20개다. 20×2와 2×10의 두 행렬로 배선별 쓰기 강도를 정한다.
+
+$$
+v=4\tanh(\tanh(4fU)V),\quad
+a=\min(P_{00},P_{11}),\quad c=\min(P_{01},P_{10}),\quad
+d=\frac{ac(e^v-1)}{ae^v+c}.
+$$
+
+분모가 0이면 d는 0이다. 양수라면 $a+d=ae^v(a+c)/(ae^v+c)$ 이고 $c-d=c(a+c)/(ae^v+c)$ 이므로 음의 질량을 만들지 않는다. 00, 01, 10, 11에 각각 d, −d, −d, d를 더한다. 행과 열 합이 모두 0인 2×2 변화는 반드시 이 꼴이다. 배선별 두 주변을 보존하므로 현재의 모든 유효 비트 판독이 같다. 쓰기 전의 단계 비중과 전환율 및 두 이동 규칙 사이의 신뢰는 고정하고 바뀐 결합만 전달한다. 이후에는 원래 전이와 새 관측으로 갱신한다.
+
+#### 언제 차이가 보이는가
+
+K는 지금의 단계 비중과 신뢰로 정해진 배선 이동 확률, r은 비트 전환율, n은 다음 마스크다. 쓰기 직후 이동에서는 양쪽이 같은 K와 r을 쓴다. 부호 0의 비트 0 편차는 전환 후 $(1-2r)d_i$ 이다. 부호 1에서는 현재와 다음 마스크가 같으면 상쇄되고 다르면 같은 방향으로 합쳐진다. 다음 관측 전에 목적지 j의 두 유효 비트 편차는 $c_j,-c_j$ 이다.
+
+$$
+c_j=2(1-2r)\sum_{i:m_i\ne n_j}K_{ij}d_i,\qquad
+\mathrm{TV}=\sum_j |c_j|\le 2|1-2r|\sum_i |d_i|\sum_{j:n_j\ne m_i}K_{ij}.
+$$
+
+다음 우도도 배선과 유효 비트로 결정된다면 관측 후 답의 총변동거리는 위 TV에 최대 우도를 곱하고 두 정규화 상수 중 큰 것으로 나눈 값 이하이다. 정규화 전의 두 질량을 큰 상수로 나누고 차이 중 양의 부분만 합하면 이 상한을 얻는다. 공통 판독은 거리를 키우지 않는다. 우도 조건을 이력마다 따로 확인한다. 마스크가 전혀 없고 관측과 판독이 모두 배선만 본다면 배선 질량과 단계별 합이 매번 같아 다음 신뢰와 속도도 같다. 이 경우 A는 끝까지 답을 바꿀 수 없다.
+
+반대로 한 배선에 부호와 원시 비트 순으로 (33,24,22,21)%와 (27,30,28,15)%를 두면 마스크 0일 때 둘 다 (55,45)%다. 추가 정보 없이 42%로 비트를 두 번 전환하고 마스크를 1로 바꾸면 첫 선택지 확률은 50.1024%와 49.7952%가 되어 최빈 답이 갈린다. 한 단계의 수축률을 무조건 연속해서 곱할 수도 없다. (34,16,16,34)%와 균등 분포에서 마스크 0, 우도 (1,½)를 두 번 적용한다. 전환율이 차례로 0과 ½이면 부호 0의 편차는 (12,−6)%p에서 (4,2)%p가 된다. 두 답은 계속 같다. 그 뒤 전환 없이 마스크를 1로 바꾸면 첫 답에 2%p 차이가 생긴다. 둘 다 식을 검증하는 유리수 예시이며 서비스 채점에서 제외했다.
+
+#### 전달 대조와 검증 범위
+
+전달 차단은 T+1까지 주 경로와 똑같이 계산하고 그 판독 직후 순환 상태 전체를 무보정 상태로 대체한다. 출력 대조는 T에서 원시 좌표별 쓰기 후와 전의 비를 저장하고 매번 무보정 사후에 이 비를 곱해 정규화한 답만 낸다. 0/0은 1이다. 주 경로와 계수가 같은 경우와 출력만 따로 적합한 경우를 모두 둔다. 쓰기 제거는 확인을 그대로 쓰고 학습된 변화만 없앤다. 확인 생략은 기본 관측만 쓰는 별도 진단이다. 외부 전개는 부호와 비트별로 28단계를 모두 이동한다. 같은 규칙을 외부에서 계산할 수 있으므로 일치는 위치 고유의 이득을 뜻하지 않는다.
+
+T 이전 접두에는 확인 시점을 알려 주지 않는다. 20개 길이에서 예측, 상태 기록과 해시가 같은지 확인한다. 오류 위치는 예측을 모두 고정한 뒤 정정 시험에만 쓰며 실제 선택한 응답과 관측만 재생한다. 과거 근거를 정정하고 철회한 뒤 다시 적용하여 두 상태와 답의 일치를 검사한다. 이 시험으로 오류 위치의 자동 발견을 주장하지 않는다.
+
+### B · 현재 판독을 보존하면서 배선 사이에 질량 옮기기
+
+A에서 확인의 영향은 남았지만 전체 후속 오답 245건을 고친 경우가 없었다. 배선에 부여한 비중까지 바꿀 수 있게 허용했다. R은 행이 부호·배선·비트 40개이고 열이 현재 네 답인 행 확률표다. D는 X의 대각 행렬, W는 D에 배선 표시 행렬을 곱한 것이다. X가 0인 행은 방향을 0으로 둔다. f는 A와 같고 길이 20과 40인 계수 a와 b로 이력에 따라 크기와 부호가 바뀌는 한 방향 z를 만든다.
+
+$$
+z=\tanh(4fa)\tanh(b),\qquad B=DR,\qquad
+q=(I-P_B)z,\qquad q_0=(I-P_{[B,W]})z.
+$$
+
+P는 열공간에 대한 직교 투영이다. 배치 계산은 최댓값의 $10^{-12}$ 를 초과하는 특잇값만 채택한다. 별도 검산은 길이가 가장 긴 잔차 열부터 선택해 두 차례 직교화한다. 두 조건을 동시에 만족할 때의 결과는 $q_0$ 이고, q에서 이 방향을 빼면 배선 질량까지 보존하도록 추가했을 때 사라지는 성분만 남는다. 양쪽에 공통 척도를 써서 방향 차이와 척도 차이를 섞지 않는다.
+
+$$
+\eta=\frac{0.9}{\max(1,\|q\|_\infty,\|q_0\|_\infty)},\qquad
+X'=X+\eta Dq.
+$$
+
+직교 조건으로 $R^\top(X'-X)=0$ 이고 R의 각 행 합이 1이므로 총질량도 같다. 각 칸은 원래의 0.1배에서 1.9배 사이다. 배선 주변을 고정하면 추가로 $W^\top q_0=0$ 이다. 고정 대조는 같은 계수와 독립 학습 두 형태로 둔다. 초기 계수와 손실, 확인, 전달 차단과 출력 대조는 A와 같다. 오른쪽으로 한 칸 돌린 방향과 부호를 바꾼 방향도 매번 투영한다.
+
+변화 단계에서 가능한 이동은 두 치환 G와 S 및 그 합성이다. 0부터 센 배선의 연결 성분은 {0,1,2}, {3}, {4,5,7}, {6,8,9}다. 어느 단계 이동이나 비트 전환도 이 집합 밖으로 질량을 옮기지 않는다. 따라서 쓰기로 생긴 집합별 질량 차이는 다음 관측 전까지 남는다. 이후 관측은 재정규화를 포함하므로 같은 보존을 보장하지 않는다. 투영으로 드는 추가 연산과 별도 학습은 모두 비교 비용에 포함할 대상이다.
+
+### C · 확인이 지지한 상태를 공통 규칙으로 갱신하기
+
+B의 번호별 방향은 새 배선에서 각 번호가 무엇을 뜻하는지 고려하지 않는다. C는 확인이 가설을 얼마나 더 지지했는지를 같은 함수로 읽고, 현재 판독에서 보이는 성분은 제거한다.
+
+각 칸의 $h=(X-Y)/(X+Y)$ 를 구한다. 분모가 0이면 0이다. 같은 연산을 배선별로 부호와 비트를 합산한 질량과 배선 및 유효 비트가 같은 칸의 합에도 적용한다. 마지막 특징은 R의 해당 행과 확인으로 인한 네 답 확률 변화의 내적이다. 네 특징을 $f_i$ 라 하고 모든 칸에서 10개 은닉 유닛을 공유한다.
+
+$$
+z_i=2h_i+\sum_{j=1}^{10}v_j\{\tanh(f_i a_j+b_j)-\tanh b_j\}.
+$$
+
+60계수를 사용한다. X와 Y가 같으면 z가 0이므로 쓰기가 없다. B의 투영과 달리 질량으로 가중한 최소제곱 잔차를 쓴다. 영질량 행은 제외한다.
+
+$$
+q=D^{-1/2}(I-P_{\sqrt D R})\sqrt D z,\qquad
+X'=X+\frac{0.9Dq}{\max(1,\|q\|_\infty)}.
+$$
+
+$R^\top Dq=0$ 이므로 현재 판독과 전체 합은 보존된다. 배선과 부호를 다시 명명할 때 유효 비트가 같은 행끼리 대응시키면 처음 세 특징도 같은 순서로 바뀐다. 답 번호를 바꾸면 마지막 특징을 구성하는 두 벡터의 순서가 함께 바뀌므로 내적이 같다. 투영에 쓰인 열공간은 답 순열에 불변이고 행 순열에 따라 같은 방식으로 옮겨진다. 따라서 순열을 되돌렸을 때 결과가 일치한다. 별도 검사에서 영질량이 있는 경우와 판독표의 열이 종속인 경우를 포함했다.
+
+무학습 대조는 $2h$ 만 남긴다. 반대 대조는 이를 뺀 학습항만 별도 적합한다. 투영만 교체할 때에는 C의 계수를 유지하되 B의 직교 투영을 쓴다. 이 경우에도 최대 절댓값을 제한한다. 과거 손상 표시나 정답은 신호에 들어가지 않는다.
+
+#### 출력만 조절했을 때의 추가 진단
+
+무보정 p와 같은 계수의 출력 대조 q가 주어졌을 때 어떤 혼합이라도 정답 y를 최빈으로 만들 수 있는지 본다. 모든 경쟁 답 j에 대해 다음 식을 동시에 만족하는 t가 있는지 구한다.
+
+$$
+0\le t\le 1,\qquad (1-t)(p_y-p_j)+t(q_y-q_j)\ge -10^{-10}.
+$$
+
+세 구간이 충분한 여유를 두고 만나지 않으면 이 선분에서는 정답을 고를 수 없다. 가능 판정에는 실제로 정답이 다른 답보다 $10^{-10}$ 넘게 큰 점을 요구하며 경계는 따로 남긴다. 쓰기 후와 전의 비를 1에 가깝게 줄여 기본 사후에 곱하고 정규화해도 이 선분 위에 있다. 정답을 이미 아는 쪽에 매번 유리한 계수를 허용하는 진단이다. A와 B에는 사후에 추가했고 C에서는 실행 전에 명시했다. 다른 출력 함수나 같은 전이를 외부에서 계산하는 직접 경로 전체를 배제하지 않는다.
+
+#### 확인 이후 관측이 주는 지지와 실제 적중
+
+추가 쓰기 없이 확인을 반영한 경로를 V, 기본 관측만 반영한 경로를 N이라 둔다. 두 경로가 다음 관측 전에 예측한 분포를 각각 $p^V_{t-}$ 와 $p^N_{t-}$ 로 표기한다. T 이후 같은 기본 관측의 우도 L을 적용할 때 각 경로의 정규화 상수로 누적 관측의 지지도를 구했다.
+
+$$
+E_t=\sum_{j=T+1}^t\log\frac{\langle p^V_{j-},L_j\rangle}{\langle p^N_{j-},L_j\rangle}.
+$$
+
+두 경로의 시점별 갱신은 다르며 T 자체의 확인 우도는 합에서 제외한다. E가 $10^{-10}$ 보다 크면 V, $-10^{-10}$ 보다 작으면 N이 이후 관측을 더 잘 설명한 경우로 구분한다. 나머지는 동률이다. 이 값은 과거 기록의 진위나 현재 정답에 대한 사후 확률이 아니다. 실제 응답이 달라진 원인을 식별하는 판정에도 쓰지 않는다. 현재 예측을 바꾸지 않고 결과를 해석하는 사후 분석이다.
+
+이 차이를 두 상태 예로 확인할 수 있다. 첫 상태의 사전 확률을 1/5로 두고 확인 응답이 각 상태에서 나올 확률을 4/5와 1/20으로 두면 확인 후 첫 상태의 확률은 4/5다. 이어 두 상태에서 각각 2/5와 4/5의 확률로 나오는 관측을 받는다. 이 관측은 확인을 사용한 쪽에서 12/25, 생략한 쪽에서 18/25로 예측한다. 생략한 쪽이 관측을 더 잘 예측한다. 그런데 두 상태 중 어느 것인지 묻는다면 관측 후 첫 상태의 확률은 각각 2/3과 1/9이다. 모형이 맞고 두 관측이 상태를 조건으로 독립이라면 실제 조건부 확률은 2/3이다. 이때 생략으로 늘어나는 두 답의 기대 Brier는 $2(2/3-1/9)^2=50/81$ 이다.
+
+일반적으로 정답 표시 벡터를 Y, 참 조건부 평균을 p, 같은 정보에서 계산할 수 있는 다른 예측을 q라 하면 다음 등식이 성립한다. 조건부로 $Y-p$ 의 평균이 0이기 때문이다.
+
+$$
+\mathbb{E}[\|Y-q\|^2-\|Y-p\|^2\mid\mathcal F]=\|p-q\|^2.
+$$
+
+실험의 근사 기억이 참 조건부 평균이라는 가정은 두지 않았다. 이 예는 확인 뒤 받은 관측이 예상 밖이라는 사실만으로 이전 근거를 폐기할 수 없음을 보인다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| foxtailmeadowauk | [c304b6831](https://github.com/JDeun/relational-tool-memory/commit/c304b68319a51710de71acc99fa64520928aa80c) | [3418916a5](https://github.com/JDeun/relational-tool-memory/commit/3418916a502b81cfb2c0845ab6fedf93d5cecfcd) | [5bed76e10](https://github.com/JDeun/relational-tool-memory/commit/5bed76e1081cabe5456311e831e5c798aa10304b) | [코드](../research/evaluations/rtm_repair_memodaydory_foxtailmeadowauk.py) · [검사](../tests/test_repair_memodaydory_foxtailmeadowauk.py) · [결과](../research/results/rtm-dory2-foxtailmeadowauk-c304b6831/foxtailmeadowauk.json.xz) |
+| cedarpondgull | [c304b6831](https://github.com/JDeun/relational-tool-memory/commit/c304b68319a51710de71acc99fa64520928aa80c) | [3418916a5](https://github.com/JDeun/relational-tool-memory/commit/3418916a502b81cfb2c0845ab6fedf93d5cecfcd) | [bf002ab11](https://github.com/JDeun/relational-tool-memory/commit/bf002ab11418e1f61d167c916266a5a77b622068) | [코드](../research/evaluations/rtm_repair_memodaydory_cedarpondgull.py) · [검사](../tests/test_repair_memodaydory_cedarpondgull.py) · [결과](../research/results/rtm-dory2-cedarpondgull-c304b6831/cedarpondgull.json.xz) |
+| lakebirchwren | [e2ccb7e2e](https://github.com/JDeun/relational-tool-memory/commit/e2ccb7e2ef32ca38616a5f88c3d41dec60b6307a) | [8ea8eee3b](https://github.com/JDeun/relational-tool-memory/commit/8ea8eee3b8fea57e464998065fbc19244105acf4) | [1f6994441](https://github.com/JDeun/relational-tool-memory/commit/1f69944412be27842c503a8d81b1665c15b11a32) | [코드](../research/evaluations/rtm_repair_memodaydory_lakebirchwren.py) · [검사](../tests/test_repair_memodaydory_lakebirchwren.py) · [결과](../research/results/rtm-dory2-lakebirchwren-e2ccb7e2e/lakebirchwren.json.xz) |
+| hillcrestrail | [e2ccb7e2e](https://github.com/JDeun/relational-tool-memory/commit/e2ccb7e2ef32ca38616a5f88c3d41dec60b6307a) | [8ea8eee3b](https://github.com/JDeun/relational-tool-memory/commit/8ea8eee3b8fea57e464998065fbc19244105acf4) | [f6bc57c4e](https://github.com/JDeun/relational-tool-memory/commit/f6bc57c4e62edccc5c2b143cf300234c38ac1689) | [코드](../research/evaluations/rtm_repair_memodaydory_hillcrestrail.py) · [검사](../tests/test_repair_memodaydory_hillcrestrail.py) · [결과](../research/results/rtm-dory2-hillcrestrail-e2ccb7e2e/hillcrestrail.json.xz) |
+| alderskyfinch | [59d37c32a](https://github.com/JDeun/relational-tool-memory/commit/59d37c32adf62591a1d63373fcc3ad4486396519) | [907356608](https://github.com/JDeun/relational-tool-memory/commit/907356608df1435e4ab5beaf18da077fe75ee053) | [4dc4f94aa](https://github.com/JDeun/relational-tool-memory/commit/4dc4f94aa4bee6b8c00c32fe209d90ae5f74b70e) | [코드](../research/evaluations/rtm_repair_memodaydory_alderskyfinch.py) · [검사](../tests/test_repair_memodaydory_alderskyfinch.py) · [결과](../research/results/rtm-dory2-alderskyfinch-59d37c32a/alderskyfinch.json.xz) |
+| acornbaytern | [59d37c32a](https://github.com/JDeun/relational-tool-memory/commit/59d37c32adf62591a1d63373fcc3ad4486396519) | [907356608](https://github.com/JDeun/relational-tool-memory/commit/907356608df1435e4ab5beaf18da077fe75ee053) | [3d4d6073a](https://github.com/JDeun/relational-tool-memory/commit/3d4d6073a536cc06f18f9274897845625ebdf6be) | [코드](../research/evaluations/rtm_repair_memodaydory_acornbaytern.py) · [검사](../tests/test_repair_memodaydory_acornbaytern.py) · [결과](../research/results/rtm-dory2-acornbaytern-59d37c32a/acornbaytern.json.xz) |
+
+맥 CPU에서 Python 3.13.13, PyTorch 2.15.0, NumPy 2.5.5를 사용했다. 날짜·시간대 계산에 datetime과 zoneinfo를 실제로 사용한다. 도구 배선과 요청 이력은 합성이다. 최초와 독립 반복 각각 새 배선 8개, 배선당 이력 8개, 이력당 판독 20회다. 첫째와 둘째의 답 조합은 네 가지다.
+
+각 범위의 시작에서 +50000은 관계 적합, +60000은 공통 모델 훈련, +70000은 개발, +80000은 블록 학습, +90000은 기존 질문을 포함한 추가 훈련이다. 441 B와 같은 대기 문턱은 마지막 훈련의 공개 기본 관측 경로에서 계산한다. 추가 질문의 답은 이 경로에 넣지 않는다. 새 쓰기와 별도 적합한 대조에는 각각 60계수, 동일 초기화, Adam 24단계, 학습률 0.03, 제곱합 규제 0.0001을 쓴다.
+
++40000은 질문 선택기를 학습하지 않으므로 예약만 했다. 훈련 환경에서 정한 대기 문턱과 당회 적중 이득으로 셀을 고른다. 시점은 0부터 세어 2~16이다. 세 셀의 최고 기대 이득이 문턱에서 10⁻¹² 이내로 도달하면 묻고 늦어도 16에 확인한다. 최고 이득에 동점이면 기존 신뢰 기준의 셀이 최고점 허용 범위에 있는 한 유지한다. 확인 전에는 가상 응답별 우도만 계산한다. 시점별 선택을 먼저 고정하고 실제로 부른 한 질문의 응답만 기록한다. 평가 범위마다 기본 요청 2,560회와 추가 확인 64회다. 질문을 생략한 진단은 기본 요청만 사용한다.
+
+과거 네 기록에 대해 정상, 전체 반전, 한 곳씩 반전의 여섯 가설을 유지한다. 가설마다 부호 두 개와 비트 두 개, 관측이 같은 영구 상태를 합친 28단계의 확률을 과거 기록에서 계산한다. 40단계로 직접 전개한 결과를 별도 계산해 비교한다. 이전 10배선 모형과 처음의 표시 배선 주변과 가설 비중이 같은지 확인한다. 이때 숨은 배선과 변화 시점, 실제 원인 배정은 제공하지 않는다.
+
+같은 확인 시점·셀·응답을 고정하고 입력을 한 단계씩 잘라 매번 다시 계산해 판독·가설 비중·우도·신호·상태 해시를 점검했다. 오류 위치를 추가로 알려 준 경우에는 처음부터 같은 관측으로 재계산하고 철회와 재적용 때도 상태와 답의 복원을 검사했다. 이 정정은 오류 위치를 스스로 발견하는 검증에 해당하지 않는다. 확인 응답과 기본 관측의 결합 우도를 한 번만 곱했다. 주 후보 각각에 대해 표준 Python 검산기가 초기 여섯 가설과 가중치에서 시작해 28단계 전개, 40개 가시 질량과 18개 단계 비중, 세 전환율 및 신뢰, 다음 답의 분포를 다시 계산한다. 같은 평가에서 쓰기 제거·반전·배선 순환·출력 두 가지·확인 생략도 따로 계산한다.
+
+각 쌍은 사전 등록과 구현을 별도 커밋으로 고정한 뒤 최초와 독립 반복을 실행했다. 두 원본을 모두 연구 브랜치에 올린 뒤 다시 실행해 압축 해제한 바이트를 대조했다. 검산은 계측하지 않는 실행만 최대 두 개씩 병렬로 진행했다. 각 배선이 독립인 단위이고 같은 이력 안의 여러 판독을 독립 표본으로 세지 않는다. 4B에서 총시간 및 전체·추가 피크 RSS를 비교하려면 사전에 정한 정확도 문턱부터 만족해야 한다.
+
+아래 수식 검산은 실험에 사용하지 않은 유리수 예시, 출력 혼합의 경계 조건과 변조 검사를 포함한다. 원본을 메모리에 읽은 뒤 한 항씩 바꾸고 382개 오류가 모두 검출돼야 한다. 저장된 원본은 그대로 둔다. 각 평가에서 앞선 후보를 다시 학습한 경우에도 초기 조건부터 그 주 경로를 독립적으로 전개했다. 과거 실행 결과를 학습이나 평가에 재사용하지 않았다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python3 -m unittest test_repair_memodaydory_foxtailmeadowauk test_repair_memodaydory_cedarpondgull test_repair_memodaydory_lakebirchwren test_repair_memodaydory_hillcrestrail test_repair_memodaydory_alderskyfinch test_repair_memodaydory_acornbaytern
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_foxtailmeadowauk.py > "$tmp/foxtailmeadowauk.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-foxtailmeadowauk-c304b6831/foxtailmeadowauk.json.xz | cmp "$tmp/foxtailmeadowauk.json" -
+python3 research/evaluations/rtm_repair_memodaydory_cedarpondgull.py > "$tmp/cedarpondgull.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-cedarpondgull-c304b6831/cedarpondgull.json.xz | cmp "$tmp/cedarpondgull.json" -
+python3 research/evaluations/rtm_repair_memodaydory_lakebirchwren.py > "$tmp/lakebirchwren.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-lakebirchwren-e2ccb7e2e/lakebirchwren.json.xz | cmp "$tmp/lakebirchwren.json" -
+python3 research/evaluations/rtm_repair_memodaydory_hillcrestrail.py > "$tmp/hillcrestrail.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-hillcrestrail-e2ccb7e2e/hillcrestrail.json.xz | cmp "$tmp/hillcrestrail.json" -
+python3 research/evaluations/rtm_repair_memodaydory_alderskyfinch.py > "$tmp/alderskyfinch.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-alderskyfinch-59d37c32a/alderskyfinch.json.xz | cmp "$tmp/alderskyfinch.json" -
+python3 research/evaluations/rtm_repair_memodaydory_acornbaytern.py > "$tmp/acornbaytern.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-acornbaytern-59d37c32a/acornbaytern.json.xz | cmp "$tmp/acornbaytern.json" -
+python3 - <<'PY'
+import lzma
+import json,math,hashlib
+from collections import Counter
+from statistics import fmean
+
+from pathlib import Path
+
+def rank(p):
+ assert len(p)==4 and min(p)>=-1e-10 and abs(sum(p)-1)<1e-10
+ return next(i for i,b in enumerate(p)if b>=max(p)-1e-12)
+
+def loss(p,y):
+ return sum((v-(i==y))**2 for i,v in enumerate(p))
+
+def ok(i,j):
+ return (int(i//2==j//2),int(i%2==j%2),int(i==j))
+
+def results(rows,anchor,keys=None):
+ for r in rows:
+    if "cached" not in r:r["cached"]={k:(rank(p),loss(p,r["y"]))for k,p in r["p"].items()}
+ out={}
+ for k in rows[0]["p"] if keys is None else keys:
+    res=[]
+    for r in rows:
+        u,v=r["cached"][k][0],r["cached"][anchor][0]
+        y=r["y"]
+        res.append((*ok(u,y),int(u!=v),int(u==y!=v),int(v==y!=u),r["cached"][k][1]))
+    sums=list(map(sum,zip(*res,strict=True)))
+    sums[-1]/=len(res)
+    out[k]=sums
+ return out
+
+def areas(rows,anchor):
+ g={"all":rows}
+ for r in rows:
+    g.setdefault("wire"+str(r["wire"]),[]).append(r)
+    for kind in r["groups"]:g.setdefault(kind,[]).append(r)
+ return {k:{"n":len(rr),"scores":results(rr,anchor)}for k,rr in g.items()},g
+
+def margins(out,anchor='memory'):
+ return {k:[min(sum(out["wire"+str(i)]["scores"][anchor][j]-out["wire"+str(i)]["scores"][k][j] for i in range(8)if i!=w)for w in range(8)) for j in range(3)] for k in out["all"]["scores"]}
+
+def groups_for(at,bad,t):
+ groups=["bad" if bad else "clean","before" if at<0 or t<at else "at" if t==at else "later"]
+ if at>=0 and t>at:groups.append("bad_later" if bad else "clean_later")
+ return groups
+
+def close(p,q):
+ assert rank(p)==rank(q) and max(abs(u-v)for u,v in zip(p,q,strict=True))<1.e-10
+
+def first(v):
+ return next(j for j,val in enumerate(v)if val>=max(v)-1.e-12)
+
+def grad_test(ledger,params):
+ assert params.keys()==ledger.keys()
+ errors=[]
+ for k,(curve,a,b) in ledger.items():
+    assert len(curve)==24 and min(curve)>=0
+    assert len(params[k])==(80 if k=="blocks"else 60)
+    assert all(math.isfinite(x)for x in curve+params[k])
+    errors.append(abs(a-b))
+ assert max(errors)<1.e-6
+ return max(errors)
+
+def check_arm(z):
+ assert len(z["gold"])==64 and all(len(row)==20 for row in z["gold"])
+ assert len(z["states"])==2 and all(len(v)==20 for v in z["states"])
+ assert max(z["errors"])<1.e-10 and z["stream_error"]<1.e-10
+ grad=grad_test(z["training"],z["params"])
+ rows=[]
+ times=[]
+ specific=z["design"]
+ grad=max(grad,grad_test(specific["training"],specific["weights"]))
+ if "witness" in specific:
+    witness=specific["witness"]
+    assert len(witness["selected"])==64 and witness["gap"]<1.e-10
+    assert all(2<=t<=16 and k in range(3) and bit in range(2) for t,k,bit in witness["selected"])
+    assert sum(witness["visits"])==2*sum(t+1 for t,_,_ in witness["selected"])
+    digests={witness[k]for k in ("observed","basic","labels")}
+    assert len(digests)==3 and all(len(k)==64 for k in digests)
+    assert "shared"in specific["weights"] and "short_fit"in specific["weights"]
+ for i,(t,k,bit,prob,q,pvec,menu)in enumerate(z["checks"]):
+    assert 2<=t<=16 and bit in (0,1) and 0<prob<=1+1.e-10
+    times.append(t+1)
+    assert abs(q-z["trust"][i][t])<1.e-10
+    close(pvec,z["predictions"]["weighted"][i][t])
+    damage=z["damage"][i]
+    assert damage in (0,1,4)
+    for j,y in enumerate(z["gold"][i]):
+        assert y in range(4)
+        p={k:a[i][j] for k,a in z["predictions"].items()}
+        close(p["memory"],p["external"])
+        qj=z["trust"][i][j]
+        close(p["weighted"],[qj*u+(1-qj)*v for u,v in zip(p["clean_only"],p["doubt_only"])])
+        if j<t:close(p["skip"],p["weighted"])
+        if not damage:close(p["memory"],p["repair_memory"])
+        if specific["plan"]=="projection":
+            close(p["disabled"],p["output_only"])
+            if j==t+1:
+                close(p["memory"],p["disabled"])
+                close(p["pre"],p["six_pre"])
+        else:close(p["memory"],p["output_only"])
+        if j<=t:
+            for key in ("disabled","fixed_0","map","pre","oracle"):close(p[key],p["memory"])
+        groups=groups_for(t,damage,j)+[{0:"none",1:"partial",4:"whole"}[damage]]
+        if j==t+1:groups.append("next")
+        if j>t+1:groups.append("far")
+        rows.append(dict(wire=i//8,p=p,groups=groups,y=y))
+ assert z["search"]==[2*sum(a>=i for a in times)for i in range(1,max(times)+1)]
+ out,g=areas(rows,"memory")
+ out["leave"]=margins(out)
+ out.update(gradient=grad,maxerr=max(z["errors"]),checks=[sum(times),sum(n<17 for n in times)])
+ s=out["all"]["scores"]
+ assert out["clean"]["n"]==out["bad"]["n"]==640
+ assert out["all"]["n"]==1280
+ for name,v in s.items():
+    assert v[2]-v[4]+v[5]==s["memory"][2]
+    for sub in (("none","partial","whole"),("before","at","later"),("clean","bad")):
+        assert all(v[j]==sum(out[group]["scores"][name][j]for group in sub)for j in range(6))
+ out["plan"]=specific["plan"]
+ out["audit"]=read_audit(z,rows)
+ out["pair_wires"]={}
+ for k in ("pre","disabled","map","fixed_0","hard","hard_pre","pair_post","pair_pre","six_pre","two","flat_two","adjust","direct","adapter","unlinked","weighted","short_fit","shared","oracle","repair_memory"):
+    if k not in s:continue
+    gaps=[]
+    for j in range(8):
+        scores=out["wire"+str(j)]["scores"]
+        gaps.append(scores["memory"][2]-scores[k][2])
+    assert sum(gaps)==s["memory"][2]-s[k][2]
+    out["pair_wires"][k]=gaps
+ return out,rows
+
+MASKS=((0,0,0,0),(1,1,1,1),(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))
+
+def normalize(x):
+ assert min(x)>=0 and sum(x)>0
+ return [v/sum(x) for v in x]
+
+def dist(i,j):
+ return sum(u!=v for u,v in zip(MASKS[i],MASKS[j]))
+
+def risks(q):
+ return [sum(w*dist(i,j)for j,w in enumerate(q))+sum(v)/8 for i,v in enumerate(MASKS)]
+
+def decide(q):
+ risk=risks(q)
+ return min((sum(MASKS[i]),i)for i,v in enumerate(risk)if v<=min(risk)+1.e-12)[1]
+
+def hot(k):
+ return [float(k==h)for h in range(6)]
+
+def top(q,flat=False):
+ k=first(q)
+ j=first([v if h!=k else -2 for h,v in enumerate(q)])
+ return normalize([(1. if flat else val) if h in (j,k)else 0. for h,val in enumerate(q)])
+
+def alternative(plan,q):
+ if plan=="projection":return q
+ if plan=="pair" and q[decide(q)]<.75:return top(q)
+ return hot(decide(q))
+
+def hm(q,truth):
+ k=decide(q)
+ return (k,dist(k,truth),int(k==truth),int(k!=0 and truth==0),int(k!=0),int(k!=0 and k==truth),sum(MASKS[k]))
+
+def read_audit(z,rows):
+ d=z["details"]
+ plan=z["design"]["plan"]
+ gap=0.
+ def match(x,y):
+    nonlocal gap
+    gap=max(gap,max(abs(a-b)for a,b in zip(x,y,strict=True)))
+    assert gap<1.e-10
+ def combine(q,p):
+    return [sum(a*b for a,b in zip(q,vec))for vec in zip(*p)]
+ flags=Counter()
+ selected=[]
+ hit=[]
+ active=[0]*20
+ per=[]
+ for i,(check,joint,basic,panel,init,truth) in enumerate(zip(z["checks"],d["joint"],d["basic"],d["panel"],d["initial"],d["truth"],strict=True)):
+    t=check[0]
+    assert sum(MASKS[truth])==z["damage"][i]
+    assert abs(sum(init)-1)<1.e-10 and min(init)>0
+    w=init[:]
+    tracked={}
+    for j,(base,observed,prob) in enumerate(zip(basic,joint,panel,strict=True)):
+        assert min(base)>0 and min(observed)>0 and len(base)==6 and len(observed)==6 and len(prob)==6
+        for y in prob:rank(y)
+        if j!=t:match(base,observed)
+        q=normalize([a*b for a,b in zip(base,w)])
+        u=[a/b for a,b in zip(observed,base)]
+        assert max(u)<=1+1.e-12
+        after=normalize([a*b for a,b in zip(q,u)])
+        w=normalize([a*b for a,b in zip(w,observed)])
+        match(w,after)
+        row=rows[20*i+j]
+        p=row["p"]
+        close(combine(w,prob),p["disabled"])
+        if j<=t:
+            active[j]+=6
+        else:
+            active[j]+=1 if plan=="projection"else sum(v>0 for v in tracked["memory"])
+            for name,value in tracked.items():
+                tracked[name]=normalize([a*b for a,b in zip(value,observed)])
+                close(combine(tracked[name],prob),p[name])
+        if j==t:
+            match(q,d["before"][i])
+            match(after,d["after"][i])
+            den=sum(v*b for v,b in zip(q,u))
+            assert den>0
+            delta=.5*sum(abs(a-b)for a,b in zip(q,after))
+            pre=hm(q,truth)
+            post=hm(after,truth)
+            per.append((pre,post))
+            flags["changed"]+=pre[0]!=post[0]
+            flags["improved"]+=pre[1]>post[1]
+            flags["worsened"]+=pre[1]<post[1]
+            flags["moved"]+=delta>1.e-10
+            flags["map_change"]+=first(q)!=first(after)
+            flags["map_correct"]+=first(after)==truth
+            flags["map_before"]+=first(q)==truth
+            flags["min_loss"]+=sum(MASKS[truth])
+            flags["check_ep"]+=den
+            flags["tv"]+=delta
+            chosen=alternative(plan,after)
+            match(chosen,d["picked"][i])
+            selected.append(chosen)
+            tracked={"memory":chosen,"pre":alternative(plan,q),"map":hot(first(after)),
+                    "reverse":hot(first(risks(after))),"oracle":hot(truth)}
+            tracked.update({f"fixed_{k}":hot(k)for k in range(6)})
+            if plan!="commit":
+                tracked.update(hard=hot(decide(after)),hard_pre=hot(decide(q)),two=top(after),flat_two=top(after,True))
+            if plan=="projection":
+                tracked.pop("memory")
+                tracked.pop("pre")
+                tracked.update(pair_post=alternative("pair",after),pair_pre=alternative("pair",q),six_pre=q)
+            flags["contained"]+=chosen[truth]>0
+            flags["twokeep"]+=sum(v>0 for v in chosen)==2
+            flags["mass_on_truth"]+=chosen[truth]
+    assert len(joint)==len(basic)==20
+    hit.append(sum(1 for j in range(t+1,20) if rows[20*i+j]["cached"]["memory"][0]!=rows[20*i+j]["cached"]["pre"][0]))
+    for key,other,tag in [("memory","pre","main"),("memory" if plan=="commit" else "hard","pre" if plan=="commit" else "hard_pre","hard")]:
+        net=0
+        for r in rows[20*i+t+1:20*i+20]:
+            u,v=[r["cached"][k][0] for k in (key,other)]
+            flags[tag+"_diff"]+=int(u!=v)
+            net+=int(u==r["y"])-int(v==r["y"])
+        flags[tag+"_npos"]+=net>0
+        flags[tag+"_nneg"]+=net<0
+        flags[tag+"_net"]+=net
+ assert active==d["rows"]
+ flags["cost"]=sum(active)
+ flags["nchanged"]=sum(v>0 for v in hit)
+ flags["rankchanged"]=sum(hit)
+ flags["retained"]=64 if plan=="projection" else sum(sum(p>0 for p in u)for u in selected)
+ flags["atcheck"]=sum(v[0]+1 for v in z["checks"])
+ flags["maxafter"]=max(max(q) for q in d["after"])
+ flags["meanmax"]=fmean(max(q) for q in d["after"])
+ flags["maxerr"]=gap
+ flags["spread"]=[sum(v[1][0]==i for v in per)for i in range(6)]
+ for n,key in enumerate(("pre","post")):
+    flags[key]=[sum(v[n][i] for v in per)for i in range(1,7)]
+    flags[key+"_by_kind"]=[[sum(z["damage"][i]==damage and v[n][k] for i,v in enumerate(per))for k in range(1,7)]for damage in [0,1,4]]
+ if plan=="projection":
+    assert len(d["projection"])==64
+    for tv,kl,ent in d["projection"]:
+        assert 0<=tv<=1. and 2*tv*tv<=kl+1.e-12 and kl<=ent+1.e-12 and ent<=math.log(6)+1.e-12
+    flags["projection"]=[[min(u),fmean(u),max(u)] for u in zip(*d["projection"],strict=True)]
+    for i,(k,h) in enumerate([("memory","disabled"),("pre","six_pre")]):
+        ds=[max(abs(a-b)for a,b in zip(r["p"][k],r["p"][h]))for r in rows if "far"in r["groups"]]
+        flags["far"+str(i)]=[len(ds),sum(val>1.e-10 for val in ds),max(ds)]
+ return dict(flags)
+
+SLOTS=[(s,i)for s in (0,1)for i in (0,1)]
+
+PI=[1/4]*3+[1/24]*6
+
+BARS=([1,0,2,3,4,7,8,5,6,9],[2,1,0,3,7,5,9,4,8,6])
+
+def equal(a,b):
+    assert len(a)==len(b) and max(abs(x-y)for x,y in zip(a,b,strict=True))<1e-10
+
+def dot(a,b):
+    return sum(x*y for x,y in zip(a,b,strict=True))
+
+def fold(x):
+    return list(map(sum,zip(*x,strict=True)))
+
+def sigmoid461(x):return 1/(1+math.exp(-x))
+
+def context461(core,log,i,t):
+    a,b,fade=[s*sigmoid461(v)for s,v in zip((.8,.8,.5),core)]
+    signs=log["signs"][i][t+2:t+5][::-1]
+    assert len(signs)==3 and set(signs)<={-1,1}
+    edges=[[.42-.5*x for x in (a*(2*s-1),a*(1-2*s),0,*[k*b*e for k in (1,-1)for e in signs])]for s in range(2)]
+    mask=log["mask"][i][t]
+    tables=log["tables"][i][t]
+    assert len(mask)==10 and set(mask)<={0,1} and len(tables)==20
+    for row in tables:rank(row)
+    obs=[[x[k] for x in log["obs"][i][t][s]]for s,k in SLOTS]
+    read=[[tables[2*w+(k^(s*mask[w]))]for w in range(10)]for s,k in SLOTS]
+    return core[3:],fade,edges,obs,read
+
+from fractions import Fraction
+
+def channel_class(z,i):
+ d=z["log"]
+ mm=max(max(m)for m in d["mask"][i])
+ gap=max(abs(row[0]-row[1]) for key in ("base","obs")for table in d[key][i]for group in table for row in group)
+ tabgap=max(abs(x-y)for tab in d["tables"][i]for w in range(10)for x,y in zip(tab[2*w],tab[2*w+1]))
+ return int(not mm and gap<1.e-10 and tabgap<1.e-10),mm,gap,tabgap
+
+def channels461(z,rows,stats):
+    d=z["log"]
+    for i,c in enumerate(z["checks"]):
+        pure=channel_class(z,i)[0]
+        label="pure" if pure else "linked"
+        assert pure==i//2%2
+        stats[label+"_count"]+=1
+        for t in range(20):
+            row=rows[20*i+t]
+            row["groups"].append(label)
+            if t>c[0]+1:row["groups"].append(label+"_far")
+            if t>c[0]+2:row["groups"].append(label+"_late")
+            if t>c[0]+3:row["groups"].append(label+"_fourth")
+            if pure:
+                ref=row["p"]["updated"]
+                for name in "constant scaled shadow immediate older priority recent neutral output_d common reverse_trust swap_trust pre_trust once output_gate full_gate split_gate from_product mixture_gate full_common split_common".split():
+                    p=row["p"][name]
+                    close(ref,p)
+                    stats["pure_gap"]=max(stats["pure_gap"],max(abs(x-y)for x,y in zip(ref,p)))
+                for name in ("single_common","single_gate"):close(row["p"]["single_gate"],row["p"][name])
+            elif t>c[0]+1:
+                a,b=row["p"]["updated"],row["p"]["common"]
+                tv=sum(abs(x-y)for x,y in zip(a,b))*.5
+                stats["linked_answer"]+=tv
+                stats["linked_answer_diff"]+=tv>1e-10
+                stats["linked_gapmax"]=max(stats["linked_gapmax"],tv)
+                stats["linked_change"]+=rank(a)!=rank(b)
+                gap=sorted(b)[-1]-sorted(b)[-2]
+                stats["linked_guard"]+=gap>2*tv+1.e-12
+
+GATES="adjust single_gate adapter neutral output_gate full_neutral full_gate disabled split_gate mixture_neutral mixture_gate product_neutral from_product moment once pre_trust local common reverse_trust swap_trust single_given full_given single_common split_common full_common gained online low_common centered ordered residual before_fixed before_soft before_choice past_median past_quantile past_choice output_d".split()
+
+def extras467(z):
+    return [k for k in ("signed466","free466","trust466","unweighted","current","expected","transfer","orthogonal","restricted","robust","parallel","two_bit","restore_b","common_b") if k in z["predictions"]]
+
+PREVIOUS466="constant single_constant scaled single_scaled shadow single_shadow immediate single_immediate recent priority single_priority older single_older mean_lag single_mean_lag hold_lag single_hold_lag independent_lag single_independent_lag updated".split()
+
+NEW466="instant locked rho_only first_only no_first inverse mixed_start".split()
+
+def tv468(a,b):
+    return sum(abs(x-y)for x,y in zip(a,b,strict=True))/2
+
+def other468(method):
+    if method=="lift":return {}
+    extra={"always468":"lift","recent468":"recent","opposite468":"opposite"}
+    if method=="hedge":extra.update(score468="score",half468="half",anti468="anti")
+    return extra
+
+EARLY468="early_state early_weight early_alone early_opposite early_swap early_project early_once early_exact early_exact_head".split()
+
+def shifts470(rows,key):
+    n=fix=lose=edit=moved=0
+    gain=peak=tv=0.
+    for row in rows:
+        p,y=row["p"],row["y"]
+        u,v=p["switch"],p[key]
+        a,b=rank(u),rank(v)
+        n+=1
+        fix+=a==y!=b
+        lose+=b==y!=a
+        edit+=a!=b
+        d=tv468(u,v)
+        tv+=d
+        peak=max(peak,d)
+        moved+=d>1.e-10
+        gain+=loss(v,y)-loss(u,y)
+    return [n,edit,fix,lose,moved,tv,peak,gain]
+
+ACT469=[k for k in range(10)if k!=3]
+
+LAB469=ACT469+[BARS[0][k]for k in ACT469]+list(range(10))
+
+GR469=[[q for q,g in enumerate(LAB469)if g==k]for k in range(10)]
+
+def vis469(v):
+    return [sum(v[q]for q in group)for group in GR469]
+
+def move469(x,u,v):
+    # Sum contributions by destination rather than using the batch operator.
+    out=list(x)
+    for q,k in enumerate(ACT469):
+        out[q]=(1-u)*x[q]
+        out[q+9]=u*x[q]+(1-v)*x[q+9]
+        for dest in (k,BARS[1][k]):out[18+dest]+=v*x[9+q]*.5
+    return out
+
+def start_walk472(z,i):
+    starts=[[[v[b] for v in case[s]]for s,b in SLOTS]for case in z["stage"]["init"][i]]
+    m=[[dot(z["stage"]["prior"][i],v)for v in zip(*group)]for group in zip(*starts)]
+    w=list(map(vis469,m))
+    total=fold(m)
+    dx=vis469(total)
+    cond=[a/dx[k] if dx[k]>0 else 1/len(GR469[k])for a,k in zip(total,LAB469)]
+    equal(vis469(cond),[1.]*10)
+    equal(cond,z["switch"]["walk_return"][i])
+    return [[[a*.5 for a in row]for row in block]for block in (m,w)],cond
+
+def walk_visible472(m,w):
+    return [[a+b for a,b in zip(vis469(h),d)]for h,d in zip(m,w)]
+
+
+def first473(z,i):
+    w=z["stage"]["prior"][i]
+    equal(w,z["details"]["initial"][i])
+    equal(w,z["early"]["prior"][i])
+    assert len(w)==len(z["stage"]["init"][i])==6
+    for q,v in zip(z["stage"]["init"][i],z["log"]["init"][i]):
+        for s,k in SLOTS:equal(vis469([r[k]for r in q[s]]),[r[k]for r in v[s]])
+    (mass,_),table=start_walk472(z,i)
+    return [[2*p for p in line]for line in mass],table
+
+def stage_cond473(x,table):
+    summed=fold(x)
+    wire=vis469(summed)
+    weight=[a/wire[k]if wire[k]>0 else y for a,k,y in zip(summed,LAB469,table)]
+    equal(vis469(weight),[1.]*10)
+    return weight
+
+def project473(x,weights):
+    return [[a*v[k]for a,k in zip(weights,LAB469)]for v in map(vis469,x)]
+
+def phase473(x,params,g,table):
+    u,v,r=params
+    y=list(map(vis469,x))
+    d=[[.90*p+.05*(row[BARS[0][k]]+row[BARS[1][k]])for k,p in enumerate(row)]for row in y]
+    def bit(a):
+        return [[(1-r)*p+r*q for p,q in zip(row,a[j^1])]for j,row in enumerate(a)]
+    h=bit([move469(q,u,v)for q in x])
+    b=bit([[a*v[k]for a,k in zip(table,LAB469)]for v in d])
+    before=[[g*p+(1-g)*q for p,q in zip(row,col)]for row,col in zip(h,b)]
+    return before,h,b
+
+def observed473(prior,obs):
+    w=[[a*o[k]for a,k in zip(line,LAB469)]for line,o in zip(prior,obs)]
+    return w,sum(map(sum,w))
+
+def posterior473(pre,h,b,obs,read):
+    gold,z=observed473(pre,obs)
+    f=observed473(h,obs)[1]
+    r=observed473(b,obs)[1]
+    assert z>0
+    post=[[p/z for p in line]for line in gold]
+    pred=[sum(p*r[k][a]for line,r in zip(post,read)for p,k in zip(line,LAB469))for a in range(4)]
+    return z,f,r,post,pred
+
+def rates473(z,i,t,old,post):
+    signs=z["log"]["signs"][i]
+    feat=[1.,dot(post,post),sum(abs(p-q)for p,q in zip(old,post)),signs[t+3]*signs[t+4]]
+    return [sigmoid461(math.log(p/(1.-p))+dot(feat,c))for p,c in zip((.06,.09,.42),zip(*z["fit"]))]
+
+
+def labels474(z,i,t):
+    _,_,_,obs,read=context461(z["common"]["adjust"],z["log"],i,t)
+    basic=[[row[k] for row in z["log"]["base"][i][t][s]]for s,k in SLOTS]
+    return obs,basic,read
+
+
+def unpack475(x):
+    return [x[2*s+k][j]for s in range(2)for j in range(10)for k in range(2)]
+def pack475(u):
+    return [[u[20*s+2*j+k]for j in range(10)]for s,k in SLOTS]
+def predict475(x,read):
+    return [sum(p*r[a]for line,rs in zip(x,read)for p,r in zip(line,rs))for a in range(4)]
+def delta475(x,y,mask):
+    return [sum(x[2*s+(k^(s*mask[j]))][j]-y[2*s+(k^(s*mask[j]))][j]for s in range(2))for j in range(10)for k in range(2)]
+def one475(x,y,mask,read,w,role):
+    f=delta475(x,y,mask)
+    mid=[math.tanh(4*dot(f,w[h:40:2]))for h in range(2)]
+    out=[line.copy()for line in x]
+    for j,m in enumerate(mask):
+        k=(j-1)%10 if role=="rotate"else j
+        v=4*math.tanh(dot(mid,[w[40+k],w[50+k]]))
+        if role=="reverse":v=-v
+        a=min(x[0][j],x[3^m][j])
+        b=min(x[1][j],x[2^m][j])
+        d=a*b*math.expm1(v)/(a*math.exp(v)+b)if a+b else 0.
+        for row,shift in zip((0,1,2^m,3^m),(d,-d,-d,d)):
+            out[row][j]+=shift
+    equal(fold(out),fold(x))
+    equal(delta475(out,x,mask),[0.]*20)
+    for j in (0,2):equal(fold(out[j:j+2]),fold(x[j:j+2]))
+    return out
+
+def bound475(x,y,cond,rates,g,mask,later,next_obs,next_read,reset,stats):
+    u,v,r=rates
+    # Fold signs only after moving. Compute independent transport weights.
+    c=[0.]*10
+    upper=0.
+    for j in range(10):
+        a=cond[ACT469.index(j)]if j!=3 else 0.
+        b=cond[9+ACT469.index(BARS[0][j])]if j!=3 else 0.
+        d=x[0][j]-y[0][j]
+        h=BARS[0][j]
+        for k,w in ((j,g*(1-a*u-b*v)+(1-g)*.9),(h,g*(a*u+b*v/2)+(1-g)*.05),(BARS[1][h],g*b*v/2),(BARS[1][j],(1-g)*.05)):
+            if mask[j]!=later[k]:
+                c[k]+=2*(1-2*r)*d*w
+                upper+=2*abs((1-2*r)*d)*w
+    diff=[v for e in c for v in (e,-e)]
+    def move(z):
+        pre=phase473([[line[k]*q for k,q in zip(LAB469,cond)]for line in z],rates,g,reset)[0]
+        val,size=observed473(pre,next_obs)
+        out=predict475(list(map(vis469,val)),next_read)
+        return list(map(vis469,pre)),size,[v/size for v in out]
+    a,p,one=move(x)
+    b,q,two=move(y)
+    equal(diff,delta475(a,b,later))
+    tv=sum(map(abs,c))
+    assert tv<=upper+1.e-10
+    max_l=max(map(max,next_obs))
+    # The visible TV bound requires the observation to factor through the visible channel.
+    same=all(abs(next_obs[k][j]-next_obs[2+(k^m)][j])<1.e-12 for j,m in enumerate(later)for k in (0,1))
+    if same:
+        assert tv468(one,two)<=max_l*tv/max(p,q)+1.e-10
+        stats["factor"]+=1
+    stats["visible_tv"]+=tv
+    stats["visible_limit"]+=upper
+    stats["visible_change"]+=tv>1.e-10
+    stats["next_tv"]+=tv468(one,two)
+
+
+def residual475(cols,z):
+    # Independent pivoted, twice reorthogonalized projection.
+    rem=[list(c)for c in cols]
+    peak=max(math.sqrt(dot(c,c))for c in rem)
+    q=z.copy()
+    for _ in cols:
+        u=max(rem,key=lambda h:dot(h,h))
+        norm=math.sqrt(dot(u,u))
+        if norm<=1.e-12*peak:break
+        unit=[x/norm for x in u]
+        for w in [*rem,q]:
+            for k in range(2):
+                d=dot(unit,w)
+                for j,e in enumerate(unit):w[j]-=d*e
+    assert max(abs(dot(c,q))for c in cols)<1.e-10
+    return q
+def rows475(read):
+    return [read[2*s+k][j]for s in range(2)for j in range(10)for k in range(2)]
+def norm475(v):return max(map(abs,v))
+
+def plane475(x,y,mask,read,w,role):
+    a=unpack475(x)
+    amp=math.tanh(4*dot(delta475(x,y,mask),w[:20]))
+    z=[amp*math.tanh(t)for t in w[20:]]
+    if role=="rotate":z=unpack475([v[-1:]+v[:-1] for v in pack475(z)])
+    if role=="reverse":z=[-p for p in z]
+    z=[p if b else 0. for p,b in zip(z,a)]
+    b=[[p*v for p,v in zip(col,a)]for col in zip(*rows475(read))]
+    wires=[[p if j//2%10==k else 0. for j,p in enumerate(a)]for k in range(10)]
+    q=residual475(b,z)
+    fixed=residual475(b+wires,z)
+    scale=.9/max(1.,norm475(q),norm475(fixed))
+    m=fixed if role in ("fixed","locked")else q
+    new=pack475([p*(1+d*scale) for p,d in zip(a,m)])
+    if role in ("fixed","locked"):equal(fold(new),fold(x))
+    return new
+
+def components475(x):
+    # S and G are involutions, {0,1,2}, {3}, {4,5,7}, {6,8,9}.
+    labels=[(0,1,2),(3,),(4,5,7),(6,8,9)]
+    assert all(all(p[j]in block for p in BARS for j in block)for block in labels)
+    for block in labels:
+        seen={block[0]}
+        for _ in block:seen.update([p[k] for k in seen for p in BARS])
+        assert seen==set(block)
+    y=fold(x)
+    return [sum(y[j]for j in block)for block in labels]
+
+
+def local475(x,y,mask,read,w,role):
+    def signal(a,b):return (a-b)/(a+b)if a+b else 0.
+    mass=unpack475(x)
+    columns=rows475(read)
+    total=fold(x)
+    prior=fold(y)
+    diff=[a-b for a,b in zip(predict475(x,read),predict475(y,read))]
+    z=[]
+    for j,row in enumerate(columns):
+        sign=j//20
+        k=j//2%10
+        b=j%2
+        n=2*sign+b
+        h=signal(x[n][k],y[n][k])
+        other=n^2^mask[k]
+        v=signal(x[n][k]+x[other][k],y[n][k]+y[other][k])
+        f=[h,signal(total[k],prior[k]),v,dot(row,diff)]
+        delta=sum(w[m+5]*(math.tanh(dot(f,w[m:m+4])+w[m+4])-math.tanh(w[m+4]))for m in range(0,60,6))
+        z.append((0. if role=="plain"else delta)+(0. if role=="learn"else 2*h))
+    if role=="rotate":z=unpack475([line[-1:]+line[:-1]for line in pack475(z)])
+    if role=="reverse":z=[-p for p in z]
+    z=[p if b else 0. for p,b in zip(z,mass)]
+    if role=="euclid":
+        q=residual475([[p*a for p,a in zip(col,mass)]for col in zip(*columns)],z)
+    else:
+        u=list(map(math.sqrt,mass))
+        rem=residual475([[p*a for p,a in zip(col,u)]for col in zip(*columns)],[a*v for a,v in zip(u,z)])
+        q=[v/b if b else 0. for v,b in zip(rem,u)]
+    q=[p if b else 0. for p,b in zip(q,mass)]
+    mult=.9/max(1.,norm475(q))
+    new=[a*(1+mult*d)for d,a in zip(q,mass)]
+    assert all(.09999999*a<=b<=1.90000001*a for a,b in zip(mass,new))
+    for col in zip(*columns):
+        assert abs(dot(col,[p-q for p,q in zip(new,mass)]))<1.e-10
+    return pack475(new)
+
+
+def trace475(z,i,rows,stats,writer,method,key,suffix,role="live"):
+    x,reset=first473(z,i)
+    g=.5
+    at=z["checks"][i][0]
+    ww=z["switch"][method+"_weights"]
+    w=ww["output"if role=="refit"else "fixed"if role=="locked"else "learn"if role=="learn"else "live"]
+    gain=None
+    for t,row in enumerate(rows):
+        target=row["p"][key]
+        obs,basic,read=labels474(z,i,t)
+        mask=z["log"]["mask"][i][t]
+        if role=="skip":obs=basic
+        if t:before,h,d=phase473(x,rates,g,reset)
+        else:before=h=d=x
+        z0,high,low,post,ans=posterior473(before,h,d,obs,read)
+        if role in ("zero","skip") and t>at:
+            equal(unpack475(obs),unpack475(basic))
+            row[role+"_evidence"]=z0
+        if t:g=.05+.9*g*high/z0
+        cond=stage_cond473(post,reset)
+        rates=rates473(z,i,t,vis469(fold(before)),vis469(fold(post)))
+        vis=list(map(vis469,post))
+        if t==at and role not in ("skip","zero"):
+            raw,size=observed473(before,basic)
+            y=[[a/size for a in line]for line in map(vis469,raw)]
+            change=writer(vis,y,mask,read,w,role)
+            assert min(map(min,change))>=-1.e-12
+            close(ans,predict475(change,read))
+            if role=="live":
+                stats["written"]+=tv468(unpack475(change),unpack475(vis))>1.e-10
+                stats["write_tv"]+=tv468(unpack475(change),unpack475(vis))
+                stats["wire_tv"]+=tv468(fold(change),fold(vis))
+                stats["wire_moves"]+=tv468(fold(change),fold(vis))>1.e-10
+                cm=tv468(components475(change),components475(vis))
+                stats["comp_tv"]+=cm
+                stats["comp_moves"]+=cm>1.e-10
+                if method=="one":
+                    after,_,rd=labels474(z,i,t+1)
+                    bound475(change,vis,cond,rates,g,mask,z["log"]["mask"][i][t+1],after,rd,reset,stats)
+            if role in ("output","refit"):
+                gain=[p/q if q else 1. for p,q in zip(unpack475(change),unpack475(vis))]
+            else:vis=change
+        x=[[line[k]*q for k,q in zip(LAB469,cond)]for line in vis]
+        out=vis if gain is None else pack475(normalize([p*g0 for p,g0 in zip(unpack475(vis),gain)]))
+        prob=predict475(out,read)
+        close(prob,target)
+        err=max(abs(a-b)for a,b in zip(prob,target))
+        if role=="live":
+            ab=cond[:9]+[cond[9+ACT469.index(BARS[0][k])]for k in ACT469]
+            notes=[*unpack475(vis),*ab,*rates,g]
+            log=z["switch"][method+"_log"][i][t]
+            equal(log,notes)
+            err=max(err,max(abs(a-b)for a,b in zip(log,notes)))
+        stats["err"]=max(stats["err"],err)
+
+def verify475(z,i,rows,stats,mode,suffix):
+    writer={"one":one475,"plane":plane475,"local":local475}[mode]
+    more=("fixed","locked")if mode=="plane"else ("plain","euclid","learn")if mode=="local"else ()
+    for role in ("live","zero","skip","reverse","rotate","output","refit",*more):
+        key="switch"if role=="live"else role+"_"+suffix
+        trace475(z,i,rows,stats,writer,mode,key,suffix,role)
+    if mode!="one":trace475(z,i,rows,Counter(),one475,"one","one475","a475")
+    if mode=="local":trace475(z,i,rows,Counter(),plane475,"plane","plane475","b475")
+    at=z["checks"][i][0]
+    cumulative=0.
+    for t,row in enumerate(rows):
+        p=row["p"]
+        if t>at:
+            cumulative+=math.log(row["zero_evidence"]/row["skip_evidence"])
+            if t>at+1:row["support"]="positive" if cumulative>1.e-10 else "negative" if cumulative< -1.e-10 else "flat"
+        base=p["conditional473"]
+        close(base,p["zero_"+suffix])
+        close(p["cut_"+suffix],p["switch"] if t<=at+1 else base)
+        if t<=at or (mode=="one" and channel_class(z,i)[0]):close(p["switch"],base)
+        if t==at:
+            for role in ("rotate","reverse","output","refit"):close(base,p[role+"_"+suffix])
+        if t>at+1:
+            row["groups"].append("corrupt_far"if z["damage"][i]else "clean_far")
+            if t==at+2:row["groups"].append("second")
+            stats["far_reads"]+=1
+            stats["far_choice"]+=rank(base)!=rank(p["switch"])
+            if rank(base)!=row["y"]:
+                top=sorted(base,reverse=True)
+                stats["far_wrong"]+=1
+                stats["far_guard"]+=top[0]-base[row["y"]]>2*tv468(p["switch"],base)+1.e-12
+
+def possible475(p,q,k):
+    # Is there an interpolation on the segment with k strictly leading?
+    lo,hi=0.,1.
+    for j in range(4):
+        if k==j:continue
+        x=p[k]-p[j]
+        y=q[k]-q[j]
+        if x==y:
+            if x< -1.e-10:return "outside"
+            continue
+        bound=(-1.e-10-x)/(y-x)
+        if y>x:lo=max(lo,bound)
+        else:hi=min(hi,bound)
+    if lo>hi+1.e-10:return "outside"
+    for t in (0.,1.,(hi+lo)/2):
+        if 0<=t<=1 and min((1-t)*(p[k]-p[j])+t*(q[k]-q[j])for j in range(4)if j!=k)>1.e-10:return "inside"
+    return "border"
+
+def line475(rows,stats,stem):
+    # A post-hoc upper bound, never used in prediction, learning or gates.
+    base="zero_"+stem
+    alt="output_"+stem
+    for row in rows:
+        if "far"not in row["groups"]:continue
+        p=row["p"]
+        y=row["y"]
+        old=p[base]
+        new=p["switch"]
+        if rank(old)==y:
+            stats["lost"]+=rank(new)!=y
+            continue
+        label=possible475(old,p[alt],y)
+        stats["segment_"+label]+=1
+        if rank(new)==y:stats["rescue_"+label]+=1
+        stats["base_miss"]+=1
+        for key,name in ((alt,"output"),("refit_"+stem,"refit"),("adjust","direct"),("adapter","adapter"),("switch","live")):
+            stats["gain_"+name]+=rank(p[key])==y
+    assert stats["base_miss"]==stats["far_wrong"]
+    assert sum(stats["rescue_"+k]for k in ("inside","outside","border"))==stats["gain_live"]
+
+def trust475(rows,stats,suffix):
+    # Exploratory stratification only. Accumulated predictive evidence of
+    # later public observations in checked versus unchecked trajectories.
+    table={}
+    klist=["skip_"+suffix,"switch","reverse_"+suffix,"output_"+suffix,"adjust","adapter"]
+    key="zero_"+suffix
+    for name in ("positive","negative","flat","total"):
+        rr=[r for r in rows if "support"in r and (name=="total"or r["support"]==name)]
+        tab={}
+        for k in klist:
+            pairs=[(r["p"][key],r["p"][k],r["y"])for r in rr]
+            tab[k]=[len(rr),sum(rank(v)==y!=rank(p) for p,v,y in pairs),sum(rank(p)==y!=rank(v)for p,v,y in pairs),sum(loss(p,y)-loss(v,y)for p,v,y in pairs)]
+        table[name]=tab
+    for k in klist:
+        equal(fold([table[n][k] for n in ("positive","negative","flat")]),table["total"][k])
+    assert table["total"]["switch"][:3]==[stats["far_reads"],stats["gain_live"],stats["lost"]]
+    stats["validation"]=table
+
+STAGE469="stage_full stage_first stage_drop stage_inverse stage_wire phase112".split()
+SWITCH470="switch_full switch_drop switch_inverse switch_erase switch_alternate".split()
+
+def grade470(z,rows,out):
+    channels461(z,rows,Counter())
+    assert z["interaction"]["name"]=="two_bit" and z["early"]["method"]=="hedge" and z["stage"]["method"]=="track"
+    stats=Counter()
+    e=z["switch"]
+    assert all(len(e[k])==20 and all(len(x)==64 for x in e[k])for k in ("tags","restored"))
+    assert len(e["hist"])==len(z["stage"]["init"])==len(z["stage"]["prior"])==64
+    extra=["phase_a469","fold469","fold_first469","fold_drop469","fold_inverse469","answer_mean469","answer_odds469","static469","anti469","remove469","reflect469","adaptive_full469"]
+    mode=e["method"]
+    suffix={"one":"a475","plane":"b475","local":"c475"}[mode]
+    active="forecast_a472"
+    walker="phase_b472"
+    past_key="past474"
+    new=[k for k in SWITCH470 if k!="switch_full"]
+    new+="persist_a470 full_a470 revisit_b470 reset_half470 remove_b470 reflect_b470 compact_b470 full_b470 pooled_c470 reverse_c470 flat_c470 retain_c470 remove_c470 reflect_c470 ordered470 dense470 retain471 remove471 reflect471 reverse471".split()
+    new+="evidence471 dense_a471 flat_b471 opposite_b471 null_b471 null_flat471 mean_b471 mean_flat471 invert_b471 own_b471 own_flat471 own_null471 own_null_flat471".split()
+    new+="common_b471 reverse_cell471 all_cell471 none_cell471 null_cell471 mean_cell471 invert_cell471 cells_c471".split()
+    new+="fixed472 reverse472 always472 ignore472 mean472 null472 inverse472 carry472 output472".split()
+    new+="forecast_a472 remember_b472 walk_b472 locked_b472 equal_b472 opposite_b472 scrub_b472 uniform_b472 out_b472".split()
+    new+="phase_b472 fixed_c472 reverse_c472 remember_c472 walk_c472 scrub_c472 uniform_c472 terminal_c472 out_c472".split()
+    new+="merge472 fixed_a473 reverse_a473 remember_a473 walk_a473 static_a473 terminal_a473 output_a473".split()
+    new+="conditional473 frozen_b473 reverse_b473 recent_b473 permuted_b473 static_b473 output_b473".split()
+    new+="edge473 frozen_c473 negative_c473 last_c473 scramble_c473 swap_c473 mean_c473 output_c473 shared_c473".split()
+    new+="transfer473 zero_a474 reverse_a474 no_check_a474 erase_a474 start_a474 static_a474 output_a474".split()
+    single_key="single474"
+    new+="past474 zero_b474 reverse_b474 no_check_b474 erase_b474 start_b474 unlimited_b474 output_b474 record0_b474 record1_b474 record2_b474 record3_b474".split()
+    assert set(e["single_weights"])=={"live","unlimited","start"}
+    stats["single_grad"]=grad_test(e["single_training"],e["single_weights"])
+    for k in ("single_tags","single_restored"):
+        assert len(e[k])==20 and all(len(x)==64 for x in e[k])
+    new+="single474 still_c474 inverse_c474 erase_c474 start_c474 no_check_c474 short_c474 phase_c474 output_c474 initial_c474 shared_c474".split()
+    assert set(e["speed_weights"])=={"live","start","shared"}
+    stats["speed_grad"]=grad_test(e["speed_training"],e["speed_weights"])
+    for k in ("speed_tags","speed_restored"):
+        assert len(e[k])==20 and all(len(x)==64 for x in e[k])
+    new.append("speed474")
+    for active_method,ext in (("one","a475"),("plane","b475"),("local","c475")):
+        new.extend(v+"_"+ext for v in ("zero","reverse","rotate","cut","output","refit"))
+        ww=e[active_method+"_weights"]
+        expected={"live","output"}
+        if active_method=="plane":
+            expected.add("fixed")
+            new+=["fixed_b475","locked_b475"]
+        if active_method=="local":
+            expected.add("learn")
+            new+=["plain_c475","learn_c475","euclid_c475"]
+        assert set(ww)==expected
+        stats[active_method+"_grad"]=grad_test(e[active_method+"_training"],ww)
+        for k in ("tags","restored"):
+            values=e[active_method+"_"+k]
+            assert len(values)==20 and all(len(x)==64 for x in values)
+        if active_method==mode:break
+        new.append(active_method+"475")
+    for title,expected in (("edge",{"online","frozen"}),("transfer",{"live","mean"}),("past",{"live","start"})):
+        assert set(e[title+"_weights"])==expected and len(e[title+"_log"])==64
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        for k in (title+"_tags",title+"_restored"):
+            assert len(e[k])==20 and all(len(x)==64 for x in e[k])
+    assert len(e["conditional_log"])==len(e["conditional_end"])==64
+    for k in ("conditional_tags","conditional_restored","walk_tags","walk_restored","merge_tags","merge_restored","common_tags","common_restored","cell_tags","cell_restored","live_tags","live_restored"):
+        assert len(e[k])==20 and all(len(x)==64 for x in e[k])
+    assert len(e["live"])==len(e["live_last"])==64
+    for i,check in enumerate(z["checks"]):
+        at=check[0]
+        pure=channel_class(z,i)[0]
+        sub=rows[20*i:20*(i+1)]
+        g="pure"if pure else "linked"
+        assert len(e["hist"][i])==len(e["live"][i])==20
+        for t,row in enumerate(sub):
+            row["groups"].append(g+("_head" if t<at else "_check"if t==at else "_tail"))
+            p=row["p"]
+            for k,h in (("switch","switch_check"),("stage","stage_check"),("common_b471","check_b471"),("cells_c471","check_c471"),("evidence471","check_a471"),("null472","ignore472"),("ignore472","null_b471")):
+                close(p[k],p[h])
+            if not z["damage"][i]:close(p["switch"],p["repair_switch"])
+            close(p[walker],p["phase_check472"])
+            close(p[active],p["forecast_check472"])
+            if t<=at+2 or pure:
+                for key in ("fixed472","reverse472"):close(p[active],p[key])
+            if t<=at+1 or pure:
+                for key in ("flat_b471","common_b471","cells_c471","always472","ignore472","inverse472","carry472","mean472","output472"):
+                    close(p[active],p[key])
+            w=e["live"][i][t][0]
+            close(p["output472"],[w*x+(1-w)*y for x,y in zip(p["always472"],p["ignore472"])])
+            close(p["merge472"],p["merge_check472"])
+            for key in ("conditional","edge","transfer"):
+                close(p[key+"473"],p[key+"_check473"])
+            for key in ("erase_a474","zero_a474","frozen_c473"):
+                close(p[key],p["conditional473"])
+            if t==0:
+                for k in ("static","start","reverse","no_check"):
+                    close(p[k+"_a474"],p[past_key])
+            close(p[past_key],p["past_check474"])
+            close(p[single_key],p["single_check474"])
+            close(p["speed474"],p["speed_check474"])
+            if mode!="one":close(p["one475"],p["one_check475"])
+            if mode=="local":close(p["plane475"],p["plane_check475"])
+        verify475(z,i,sub,stats,mode,suffix)
+    line475(rows,stats,suffix)
+    trust475(rows,stats,suffix)
+    extras=extras467(z)
+    gates=GATES+PREVIOUS466+NEW466+extras+["triplet"]+EARLY468+list(other468("hedge"))+["early"]+STAGE469+extra+["stage"]+new
+    assert len(gates)==len(set(gates))
+    groups,bins=areas(rows,"switch")
+    for k,v in groups.items():
+        if not k.startswith("wire"):out[k]=v
+    out["leave"]=margins(groups,"switch")
+    s=groups["all"]["scores"]
+    for k,g in s.items():
+        assert g[2]-g[4]+g[5]==s["switch"][2]
+    stats["gates"]=gates
+    stats["margin"]={k:min([s["switch"][j]-s[k][j]for j in range(3)]+out["leave"][k]) for k in gates}
+    stats["adopt"]=all(stats["margin"][k]>0 and s["switch"][6]<s[k][6]for k in gates)
+    keep="conditional473 edge473 transfer473 past474 single474 speed474 adjust stage_full phase112 adapter merge472 repair_switch switch_check".split()+[k for k in new if k.endswith("475")]+["skip_"+suffix]
+    stats["scores"]={}
+    stats["shifts"]={}
+    tags="all before at later bad clean partial whole linked_tail linked_head linked_check pure linked linked_far pure_far linked_late pure_late far next second clean_far corrupt_far".split()
+    for key in tags:
+        rr=bins[key]
+        stats["shifts"][key]={k:shifts470(rr,k) for k in keep}
+        stats["scores"][key]={k:groups[key]["scores"][k]for k in keep+["switch"]}
+    stats["events"]=[]
+    for index,row in enumerate(rows):
+        i,t=divmod(index,20)
+        at=z["checks"][i][0]
+        p=row["p"]
+        y=row["y"]
+        r=rank(p["switch"])
+        stats["only"]+=r==y and all(rank(p[k])!=y for k in gates)
+        menu=[k+"_"+suffix for k in ("zero","reverse","rotate","refit","output")]+["adjust","adapter"]
+        if any(rank(p[k])!=r for k in menu):
+            stats["events"].append([1+i//8,1+i%8,at+1,t+1,z["damage"][i],y,r,*[rank(p[k])for k in menu]])
+    stats["by_wire"]=[[groups["wire"+str(i)]["scores"]["switch"][2]-groups["wire"+str(i)]["scores"][k][2]for k in ("adjust","phase112","stage_full","merge472","adapter")]for i in range(8)]
+    return dict(stats)
+
+def analyze(z):
+    out,rows=check_arm(z)
+    out["contrast"]=grade470(z,rows,out)
+    out["question"]=z["switch"]["method"]
+    return out
+paths=[["research/results/rtm-dory2-foxtailmeadowauk-c304b6831/foxtailmeadowauk.json.xz","research/results/rtm-dory2-cedarpondgull-c304b6831/cedarpondgull.json.xz"],["research/results/rtm-dory2-lakebirchwren-e2ccb7e2e/lakebirchwren.json.xz","research/results/rtm-dory2-hillcrestrail-e2ccb7e2e/hillcrestrail.json.xz"],["research/results/rtm-dory2-alderskyfinch-59d37c32a/alderskyfinch.json.xz","research/results/rtm-dory2-acornbaytern-59d37c32a/acornbaytern.json.xz"]]
+reports=[[analyze(json.loads(lzma.decompress(Path(p).read_bytes()))) for p in pair]for pair in paths]
+for i,pair in enumerate(reports):
+ for n,obj in enumerate(pair):
+  print(chr(65+i),n+1,hashlib.sha256(json.dumps(obj,sort_keys=True,allow_nan=False).encode()).hexdigest())
+def validate475(reports):
+    assert [len(pair)for pair in reports]==[2,2,2]
+    expected=[
+        (879,879,880,877,876,871,484,0,0,98,120,0),
+        (859,859,859,858,861,851,454,0,0,94,125,0),
+        (867,867,867,869,869,861,527,0,0,451,147,57),
+        (887,886,883,881,882,875,384,1,0,321,100,58),
+        (877,880,883,876,881,887,431,0,1,336,117,54),
+        (857,859,859,863,860,853,394,2,4,281,103,52)]
+    by_group={k:[0,0,0,0.]for k in ("positive","negative","flat","total")}
+    for idx,r in enumerate(v for pair in reports for v in pair):
+        i=idx//2
+        method=("one","plane","local")[i]
+        stem="_"+("abc"[i])+"475"
+        c=r["contrast"]
+        a=r["all"]["scores"]
+        f=c["scores"]["far"]
+        z="zero"+stem
+        v=c["shifts"]["far"][z]
+        assert r["question"]==method and r["all"]["n"]==1280
+        assert len(c["gates"])==(248,257,267)[i]
+        assert not c["adopt"] and not c["only"]
+        assert c["err"]<1.e-10 and r["maxerr"]<1.e-10
+        assert c["shifts"]["all"]["switch_check"][6]<1.e-10
+        assert c["shifts"]["clean"]["repair_switch"][6]==0
+        assert c["shifts"]["at"][z][6]<1.e-10
+        assert c["shifts"]["before"][z][6]<1.e-10
+        assert c["shifts"]["far"]["cut"+stem][:5]==v[:5]
+        assert c["shifts"]["next"]["cut"+stem][6]<1.e-10
+        assert c[method+"_grad"]<1.e-6
+        assert (*[a[k][2]for k in ("switch",z,"adjust","phase112","stage_full","adapter")],v[0],*v[2:5],c["far_guard"],c["wire_moves"])==expected[idx]
+        assert c["gain_live"]==v[2] and c["lost"]==v[3] and c.get("rescue_inside",0)==v[2]
+        assert not c.get("segment_border",0) and not c.get("rescue_outside",0)
+        assert c["base_miss"]==v[0]-f[z][2]
+        assert c["comp_moves"]==c["wire_moves"]
+        for name,t in by_group.items():
+            rec=c["validation"][name]["skip"+stem]
+            by_group[name]=[x+y for x,y in zip(t,rec)]
+        if i==0:
+            assert c["factor"]==64 and c["shifts"]["pure"][z][6]<1.e-10
+            assert c["shifts"]["linked_far"][z][:5]==[[152,0,0,0,98],[119,0,0,0,94]][idx]
+            assert (f[z][2],f["skip"+stem][2])==[(364,358),(329,318)][idx]
+            assert c["far_guard"]==c["far_wrong"]
+        if i==1:
+            assert f["switch"][6]<f[z][6]
+            assert v[1]==(0,2)[idx-2]
+            if idx==3:
+                assert c["shifts"]["all"]["output"+stem][1]==0
+                assert a["switch"][1]==a["adjust"][1]==1020
+        if i==2:
+            assert f["switch"][2]-f["output"+stem][2]==3
+            assert f["reverse"+stem][2]==f[z][2]
+            assert f["reverse"+stem][6]<f[z][6]<f["switch"][6]
+            assert tuple(round(f[k][6],6)for k in ("switch","reverse"+stem))==[(.399456,.390703),(.411672,.389438)][idx-4]
+    assert by_group["total"][:3]==[2674,20,59]
+    assert by_group["positive"][:3]==[1666,8,18]
+    assert by_group["negative"][:3]==[1008,12,41]
+    assert round(by_group["negative"][3]/1008,4)==-.0308
+    assert by_group["flat"]==[0]*4
+    assert sum(v[7]for v in expected)==3 and sum(v[8]for v in expected)==5
+    print("verified all six results and group comparisons")
+validate475(reports)
+
+def delayed475():
+    from fractions import Fraction as F
+    # Synthetic example separate from service results; one visible wire.
+    x=[F(v,100) for v in (33,24,22,21)]
+    z=[F(v,100) for v in (27,30,28,15)]
+    def visible(v,mask):
+        return [sum(v[2*s+(b^(mask*s))] for s in (0,1)) for b in (0,1)]
+    def move(v,r):
+        return [(1-r)*p+r*v[j^1]for j,p in enumerate(v)]
+    def future(v,r):
+        return visible(move(move(v,r),r),1)
+    assert visible(x,0)==visible(z,0)==[F(11,20),F(9,20)]
+    assert sum(x[:2])==sum(z[:2])
+    assert visible(x,1)[0]==F(54,100) and visible(z,1)[0]==F(42,100)
+    assert future(x,F(42,100))[0]==F(501024,1000000)
+    assert future(z,F(42,100))[0]==F(497952,1000000)
+    for k in range(101):
+        r=F(k,100)
+        assert future(x,r)[0]-future(z,r)[0]==F(12,100)*(1-2*r)**2
+        assert visible(move(x,r),0)==visible(move(z,r),0)
+    return True
+
+
+def comeback475():
+    from fractions import Fraction as F
+    def advance(x,r,weight):
+        old=[(1-r)*v+r*x[i^1]for i,v in enumerate(x)]
+        z=[v*weight[i%2]for i,v in enumerate(old)]
+        return [v/sum(z)for v in z]
+    def visible(x,mask):
+        return [x[b]+x[2+(b^mask)]for b in (0,1)]
+    a=[F(k,100)for k in (34,16,16,34)]
+    b=[F(1,4)]*4
+    for rate,expected in ((0,[12,-6]),(F(1,2),[4,2])):
+        a,b=[advance(v,rate,[1,F(1,2)])for v in (a,b)]
+        assert [100*(a[i]-b[i])for i in (0,1)]==expected
+        assert visible(a,0)==visible(b,0)
+    assert visible(a,1)[0]-visible(b,1)[0]==F(2,100)
+    return True
+assert delayed475() and comeback475()
+
+def test_line475():
+    # Both endpoints can be wrong while a mixture is right.
+    a=[.34,.50,.10,.06]
+    b=[.34,.10,.50,.06]
+    assert possible475(a,b,0)=="inside"
+    assert possible475(a,b,3)=="outside"
+    assert possible475(a,b,1)=="inside"and possible475(b,a,1)=="inside"
+    assert possible475([.25]*4,[.25]*4,1)=="border"
+test_line475()
+
+def paradox475():
+    from fractions import Fraction as F
+    prior=F(1,5)
+    def condition(p,a,b):
+        mass=p*a+(1-p)*b
+        return mass,p*a/mass
+    _,v=condition(prior,F(4,5),F(1,20))
+    assert v==F(4,5)
+    zv,a=condition(v,F(2,5),F(4,5))
+    zn,b=condition(prior,F(2,5),F(4,5))
+    assert (zv,zn,a,b)==(F(12,25),F(18,25),F(2,3),F(1,9))
+    def risk(p):return 2*(a*(1-p)**2+(1-a)*p*p)
+    assert zv<zn and a>F(1,2)>b
+    assert risk(b)-risk(a)==2*(a-b)**2==F(50,81)
+paradox475()
+
+def toy_next475():
+    from fractions import Fraction as F
+    def answer(a,u):
+        w=F(1,40)+a*u/2
+        return w+(1-w)*F(482,1000)
+    assert answer(1,F(1,100))==F(49754,100000)
+    assert answer(0,F(11,100))==F(49495,100000)
+    assert answer(F(1,2),F(6,100))==F(50272,100000)
+toy_next475()
+
+def reject_changes475():
+    rejected=0
+    for index,pair in enumerate(paths):
+        for path in pair:
+            z=json.loads(lzma.decompress(Path(path).read_bytes()))
+            method=("one","plane","local")[index]
+            write=(one475,plane475,local475)[index]
+            ext=("a475","b475","c475")[index]
+            i=next(j for j in range(64)if channel_class(z,j)[0]==0)
+            at=z["checks"][i][0]
+            sub=[{"groups":[],"p":{k:v[i][t]for k,v in z["predictions"].items()},"y":z["gold"][i][t]}for t in range(20)]
+            def run(role):
+                key="switch"if role=="live"else role+"_"+ext
+                trace475(z,i,sub,Counter(),write,method,key,ext,role)
+            def corrupt(role,item,key):
+                original=item[key]
+                try:
+                    item[key]=original+.01
+                    run(role)
+                except AssertionError:return 1
+                finally:item[key]=original
+                raise AssertionError((role,key))
+            run("live")
+            for time in (0,at,at+1,at+2,19):
+                entry=z["switch"][method+"_log"][i][time]
+                for j in (0,19,21,39,40,49,57,58,59,60,61):
+                    rejected+=corrupt("live",entry,j)
+            for role in ("live","reverse","zero","rotate","skip","output","refit",*((),("fixed","locked"),("plain","learn","euclid"))[index]):
+                key="switch"if role=="live"else role+"_"+ext
+                run(role)
+                prob=sub[at+2]["p"][key]
+                rejected+=corrupt(role,prob,0)
+                run(role)
+    assert rejected==6*(55+7)+2*(2+3)==382
+    print("rejected",rejected)
+reject_changes475()
+
+for i,pair in enumerate(reports):
+ for j,r in enumerate(pair):print(chr(65+i),j+1,json.dumps(r,sort_keys=True))
+PY
+```
+
+### 다음 실험 제안
+
+[이번 확인 실험](dory-delayed-memory-effect.md#전체-비교표)에서 실제 확인을 추가하면 두 단계 뒤부터 정답이 39개 늘었다. 반면 확인 당시의 답을 보존하는 추가 쓰기는 세 방법을 합쳐 2개를 잃었다. 예상과 다른 관측이 나왔을 때 원래 확인의 해석이 잘못됐는지, 새 관측 하나가 이례적인지 구분할 필요가 있다.
+
+다음에는 확인 사용 V와 생략 N이 누적한 후속 관측의 로그 우도비가 처음으로 음수가 되는 시점 j를 찾는다. 세 번째 설명 H는 V에서 출발해 j의 관측 하나만 업데이트에서 제외한다. 그 뒤의 실제 관측이 세 설명 중 어느 쪽에서 더 자연스러운지 확인한다. 질문과 실제 응답은 공통으로 고정한다. 원인 이름을 정답으로 미리 주지 않는다.
+
+j+1 답은 V로 고정한다. 그 직후 V·N·H의 상태를 한 번만 합치고, 이후 같은 전이를 사용해 j+2부터 차이를 본다. 상태를 합칠 때는 배선별 질량에 맞춰 단계 비중을 다시 계산한다. 세 경로를 유지해 출력만 합치는 대조는 같은 가중치, 별도 학습, 후속 관측에 따른 재평가를 포함한다. 각 설명을 하나씩 지우고 결과가 달라지는지도 검산한다.
+
+출력 혼합과 상태 혼합의 차이를 보여 주는 전이식 예가 있다. 같은 배선에 있고 중간 단계는 없으며, 한 이웃으로 이동할 확률이 $0.025+0.5\alpha u$ 라고 두자. 이웃에서 첫 답 확률이 1, 그 밖에서는 0.482라면 단계 비중과 전환율이 (1, 0.01), (0, 0.11)인 두 상태는 각각 0.49754와 0.49495를 낸다. 어느 출력 혼합도 0.5를 넘지 않는다. 상태를 반씩 합친 뒤 (0.5, 0.06)으로 이동하면 0.50272가 된다. 전이식에서 가능한 계산 예이며 학습된 경로에서 발생한다는 증거는 없다.
+
+새 배선에서 이런 고침이 실제로 있는지와 반대로 잃는 사례를 함께 센다. 초기 확인을 무시하는 편이 나은 경우, 뒤의 관측을 약하게 반영하는 편이 나은 경우, 둘 다 유지하는 편이 나은 경우를 분리한다. 직접 계산에도 동일한 관측과 상태 혼합을 허용한다. 세 경로 계산과 보관의 추가 비용을 포함하고 전체 채택 기준은 유지한다. 실행 전에 독립 평가 범위와 예측을 별도로 고정한다.
