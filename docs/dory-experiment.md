@@ -130628,3 +130628,1155 @@ DAWNJUNIPERCHAT 390501001~8, BIRCHPLAINPRINIA 390601001~8. C. B의 최초 평가
 정상과 손상 기록별로 두 대상의 선택 횟수와 실제 복귀를 분리한다. 확인 당회까지 B의 h=1을 동일 관측으로 별도 계산해 v를 추가한 효과와 구분한다. 17개 격자의 적중 상한 외에 직전 주 경로 상태에서 그 시점만 R, u, v를 각각 100% 썼을 때 최빈 답이 달라지는 기회와 세 답 중 하나라도 맞는 경우를 집계한다. 이 국소 진단은 이후 상태를 마음대로 바꿀 때의 상한이 아니다.
 
 두 평가 모두 양의 h를 고르고 실제로 v로 복귀하는 비율이 정상보다 손상에서 높으며, 확인까지 동시 적중이 B의 h=1보다 높을 것으로 예측한다. 전체에서도 누적 및 출력만 조정한 대조보다 동시 적중이 높고 Brier가 낮을 것으로 예측한다. A와 같이 모든 대조에 대한 전체·배선 제외 첫째 및 둘째와 동시 적중 우위, 전체 Brier 우위와 독립 반복이 채택 기준이다. 원시 적중 조건을 통과해야 4B 자원을 측정한다.
+
+### A · 초기 비중과 관측마다 바뀌는 비중의 차이
+
+두 평가에서 훈련에 사용한 확인 당회까지의 판독은 837·819회였다. 모두 h=1을 선택했다. 평가의 확인 당회까지는 765·836회였고, 누적만 했을 때 동시 적중 483·549회, 복귀하면 484·551회, 사후에 이력마다 고른 17개 격자 상한은 484·552회였다. 두 평가에서 모두 2회 이상 늘어날 것이라는 예측은 첫 평가에서 틀렸다. 전체에서 860·887회로 단일 직접 계산 864·884회를 모두 넘지 못했다. Brier도 두 번 모두 h=0 및 단일 직접 계산보다 높았다.
+
+기본 관측의 우도 a와 확인을 포함한 결합 우도 L은 동일한 진입 상태에서 계산한다. 확인이 없으면 L=a다. 원래 가설 비중을 u로 두고 비정규화된 질량 F의 초기값을 u로 놓으면, 한 걸음은 다음 식과 같다.
+
+$$
+F_{t,i}=L_{t,i}\left((1-h)F_{t-1,i}+h u_i\sum_j F_{t-1,j}\right).
+$$
+
+우도는 모두 양수다. 초기값을 고정한 채 누적 우도만 반영하면 t에서 사후 비중 R을 얻는 초기값은 R의 각 성분을 가설별 누적 우도로 나눈 뒤 정규화한 값으로 유일하다. 처음 관측에서는 이 값이 u다. 이후 한 번이라도 u와 10⁻¹⁰ 넘게 다르면 그 비중 경로를 고정 초기값으로 재현하지 못한다. 64·64개 이력이 이에 해당했다.
+
+두 가설이 각각 자기 번호를 답하는 예에서 첫 가설의 초기 비중을 1/5, 두 번의 관측 우도를 (9/10, 1/10)과 (3/5, 2/5)로 두자. h=4/5에서 첫 가설의 확률은 9/13에서 97/249로 내려간다. 고정 초기값이라면 첫 관측 후 비중 p는 다음 관측에서 3p/(p+2)가 된다. 차이는 p(1−p)/(p+2)로 음수가 될 수 없다. 따라서 첫 가설에서 둘째 가설로 최빈 답이 바뀌는 이 예를 재현할 수 없다. 이는 두 가설 예제의 표현력 차이다. 같은 전이를 직접 계산하면 그대로 재현할 수 있다.
+
+실제 주 경로에서 h=1이면 확인까지 복귀가 이전 가설 비중을 완전히 덮어쓰기 때문에 출력만 조정해도 그 시점의 답이 같다. 확인 뒤에는 주 경로의 압축 결과가 다를 수 있다. 이후에도 959회 모두 최빈 답이 같았다. 복귀를 내부에 남길 때의 추가 이득은 확인되지 않았다.
+
+### B · 기본 관측을 보고 복귀를 결정한 결과
+
+유지와 복귀의 사후 비중을 각각 P=norm(R⊙a), S=norm(u⊙a)로 놓는다. 관측 전 h로 섞은 A는 관측 뒤에 가중치 γ=hU/((1−h)D+hU)로 P와 S를 섞은 것과 같다. 따라서 이 γ로 사후 비중을 보간하는 것만으로는 A와 다른 규칙을 만들 수 없다. B는 U가 D를 10⁻¹⁰ 넘게 웃돌 때만 A를 적용한다. 그렇지 않으면 P를 쓴다. 이 비교에 실제 확인 응답이나 정답을 쓰지 않는다. 확인 응답은 조건부 우도 L/a로 한 번 적용한다.
+
+첫 훈련은 787회에서 h=0, 반복은 789회에서 h=1을 골랐다. 첫 평가에서 705회 중 문턱을 넘은 것은 371회이나 실제 복귀는 없었다. 반복에서 정상 기록은 337회 중 147회, 손상 기록은 368회 중 183회 복귀했다. 두 평가 모두 기회의 절반 미만으로 복귀했지만 양쪽에서 양수인 h를 고른다는 예측은 틀렸다.
+
+동시 적중은 855·865회였다. 무조건 돌아가면 851·865회였고 누적만 하거나 출력만 조정하면 각각 855·868회였다. 무조건 복귀와 비교한 Brier는 두 번 다 낮았지만 누적보다 낮지는 않았다. 확인까지 이력마다 격자 최선의 값을 쓸 때도 487·494회로 누적만 한 결과와 같았다. 정상 기록과 손상 기록을 나눠도 두 번째 평가에서 누적보다 각각 1·2회를 잃었다. 선택한 규칙을 기각했다.
+
+### C · 네 기록을 읽기 전의 비중으로 돌아간 결과
+
+훈련의 798·839회 판독으로 선택한 h는 각각 0과 2/16이었다. 두 번 모두 양수라는 예측은 틀렸다. 저장한 가설별 우도와 답 분포로 확인 당회까지 B의 h=1을 별도 계산하면 동시 적중은 449·457회, C는 449·458회였다. 주 경로의 직전 상태에서 이번 답에만 R·u·v 중 하나를 대입했다. 두 번째 관측부터 확인까지 616·633회 중 답이 달라질 수 있었던 경우는 21·18회였다. v를 고를 때만 맞는 경우는 2·1회였다. 세 대안 중 적어도 하나가 맞은 경우는 412·421회로, 주 경로가 맞힌 409·419회보다 3·2회 많았다. 정답은 이 진단을 위해서만 썼고 다음 상태에는 주 경로의 선택을 유지했다.
+
+첫 평가에서 v로 실제 복귀한 경우는 없었다. 반복에서 정상일 때 302회 중 124회, 손상일 때 331회 중 127회 v로 복귀했다. 손상에서 비율이 더 높을 것이라는 예측과 달랐다. 나머지 복귀 중 94·101회는 각각 정상·손상 기록의 u가 대상이었다.
+
+전체 동시 적중은 910·894회로 단일 직접 909·893회보다 각각 1회 높았다. 그러나 첫 평가는 h=0이었다. 반복에서 현재 출력만 조정한 대조보다 2회를 더 맞혔다. 확인 전 414 대 413, 당회 44 대 44, 바로 다음 43 대 43, 이후 393 대 392였다. 반복에서 단일 직접에 대한 우위 1회는 확인 직후 43 대 42에서 발생했다. 이후에는 둘 다 393회였다. 배선 하나씩 제외한 동시 적중 최소 차이는 두 평가 모두 −2회였다. 후보를 기각했다.
+
+#### 전체 판정과 계산 비용
+
+[447회차의 비교표](dory-evidence-switch.md#전체-비교표)에 모든 판독기와 배선 제외 차이, 훈련 격자, 확인 및 정정의 결과를 정리했다. 세 규칙의 최초와 반복을 합친 동시 적중은 주 경로 5,271회, 같은 초기 혼합을 쓴 단일 직접 계산 5,271회였다. 주 경로로 바꾸면 최빈 답 84개가 바뀌었다. 28개를 고치고 28개를 잃었다. 주 경로의 첫째·둘째 적중은 6,066·6,003회로 단일 직접 계산 6,056·6,013회와 방향이 달랐다. 평균 Brier는 0.44426619 대 0.44397537이었다. 실제 확인의 응답을 받고 나서 가장 유력한 원인이 바뀐 경우는 14회였으며 원인을 맞힌 수는 218회에서 224회가 됐다.
+
+시점 c를 0부터 세면 확인 당회까지 여섯 상태, 이후 한 상태를 갱신하는 이력당 행 수는 20+5(c+1)이다. 384개 이력에서 합계 30,260행이었다. 확인 뒤 3,164회 중 첫 후속 384회는 주변분포 보존으로 답이 같다. 그 뒤 2,780회도 최빈 답은 같았지만 Brier는 전체에서 압축한 경우 0.44426619, 여섯 상태를 유지한 경우 0.44426624였다. 상태 갱신 외의 비용과 상태별 크기를 합쳐야 실제 자원 사용량을 알 수 있다.
+
+두 가설의 현재 비중이 (3/4, 1/4), 복귀할 때 쓰는 비중이 (1/2, 1/2)인 경우를 생각하자. 가설별 사건 확률이 (1/3, 1) 또는 (1/2, 1/2)이면 현재 혼합에서는 모두 1/2이다. h만큼 복귀하면 첫 경우는 1/2+h/6, 둘째는 1/2이다. 따라서 같은 현재 혼합값과 비중만 남긴 계산은 양쪽 모두를 정확히 복원할 수 없다. 다른 정보를 저장하거나 다시 계산할 수 있는 직접 구현은 이 반례의 대상이 아니다.
+
+직접 계산과 기존 대조에 대한 원시 적중 우위를 입증하지 못했다. 4B 자원 측정은 보류했다. 이번 결과의 적용 범위는 맥 합성 서비스와 세 복귀 규칙이다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| maplewoodprinia | [95f060176](https://github.com/JDeun/relational-tool-memory/commit/95f060176f6f37af7c5737c84b3d91e247e72b8d) | [b3e9df118](https://github.com/JDeun/relational-tool-memory/commit/b3e9df118fefe10ee0086f6c30a442b98d954787) | [5839eb858](https://github.com/JDeun/relational-tool-memory/commit/5839eb858f8b33e566b172a80f28145131b91793) | [코드](../research/evaluations/rtm_repair_memodaydory_maplewoodprinia.py) · [검사](../tests/test_repair_memodaydory_maplewoodprinia.py) · [결과](../research/results/rtm-dory2-maplewoodprinia-95f060176/maplewoodprinia.json) |
+| sandplainauk | [95f060176](https://github.com/JDeun/relational-tool-memory/commit/95f060176f6f37af7c5737c84b3d91e247e72b8d) | [b3e9df118](https://github.com/JDeun/relational-tool-memory/commit/b3e9df118fefe10ee0086f6c30a442b98d954787) | [957d47c8f](https://github.com/JDeun/relational-tool-memory/commit/957d47c8f7f8ebb9d51b1f4898ccaf1b2ee98edc) | [코드](../research/evaluations/rtm_repair_memodaydory_sandplainauk.py) · [검사](../tests/test_repair_memodaydory_sandplainauk.py) · [결과](../research/results/rtm-dory2-sandplainauk-95f060176/sandplainauk.json) |
+| orchidpinewren | [224710918](https://github.com/JDeun/relational-tool-memory/commit/22471091805d29af727ab7f8e2b2bd42da4a27b7) | [c507babc6](https://github.com/JDeun/relational-tool-memory/commit/c507babc633e61709d63ed7a1c9136aea719f816) | [54c95f7d5](https://github.com/JDeun/relational-tool-memory/commit/54c95f7d5242fc147e0ee702765d03cada6d1c38) | [코드](../research/evaluations/rtm_repair_memodaydory_orchidpinewren.py) · [검사](../tests/test_repair_memodaydory_orchidpinewren.py) · [결과](../research/results/rtm-dory2-orchidpinewren-224710918/orchidpinewren.json) |
+| silvercovelark | [224710918](https://github.com/JDeun/relational-tool-memory/commit/22471091805d29af727ab7f8e2b2bd42da4a27b7) | [c507babc6](https://github.com/JDeun/relational-tool-memory/commit/c507babc633e61709d63ed7a1c9136aea719f816) | [ac529881e](https://github.com/JDeun/relational-tool-memory/commit/ac529881e90d6ca4a4710ea5379793023cb3d9ef) | [코드](../research/evaluations/rtm_repair_memodaydory_silvercovelark.py) · [검사](../tests/test_repair_memodaydory_silvercovelark.py) · [결과](../research/results/rtm-dory2-silvercovelark-224710918/silvercovelark.json) |
+| dawnjuniperchat | [941c19741](https://github.com/JDeun/relational-tool-memory/commit/941c197417353b7ab4c81c97b0234b9786f9f30f) | [a4f1d7b32](https://github.com/JDeun/relational-tool-memory/commit/a4f1d7b328cdf60882668b996b9b1785a3fa54eb) | [a6c22c586](https://github.com/JDeun/relational-tool-memory/commit/a6c22c586007d91e552a3463a2d85786cf5d09cd) | [코드](../research/evaluations/rtm_repair_memodaydory_dawnjuniperchat.py) · [검사](../tests/test_repair_memodaydory_dawnjuniperchat.py) · [결과](../research/results/rtm-dory2-dawnjuniperchat-941c19741/dawnjuniperchat.json) |
+| birchplainprinia | [941c19741](https://github.com/JDeun/relational-tool-memory/commit/941c197417353b7ab4c81c97b0234b9786f9f30f) | [a4f1d7b32](https://github.com/JDeun/relational-tool-memory/commit/a4f1d7b328cdf60882668b996b9b1785a3fa54eb) | [f2aa3e6cd](https://github.com/JDeun/relational-tool-memory/commit/f2aa3e6cdff7ade1cb186b8f3df6824d3b3a38ec) | [코드](../research/evaluations/rtm_repair_memodaydory_birchplainprinia.py) · [검사](../tests/test_repair_memodaydory_birchplainprinia.py) · [결과](../research/results/rtm-dory2-birchplainprinia-941c19741/birchplainprinia.json) |
+
+맥 CPU에서 Python 3.13.13, PyTorch 2.15.0, NumPy 2.5.5를 사용했다. 날짜·시간대 계산에 datetime과 zoneinfo를 실제로 사용한다. 도구 배선과 요청 이력은 합성이다. 최초와 독립 반복 각각 새 배선 8개, 배선당 이력 8개, 이력당 판독 20회다. 첫째와 둘째의 답 조합은 네 가지다.
+
+각 범위의 시작에서 +50000은 관계 적합, +60000은 공통 모델 훈련, +70000은 개발, +80000은 블록 학습, +90000은 기존 질문을 포함한 추가 훈련이다. 441 B와 같은 대기 문턱은 마지막 훈련의 공개 기본 관측 경로에서 계산한다. 추가 질문의 답은 이 경로에 넣지 않는다. 공통 순환 판독과 무기억 판독은 각각 60계수, 동일 초기화, Adam 24단계, 학습률 0.03, 제곱합 규제 0.0001을 쓴다.
+
+이후 별도 +40000에서 두 선택기를 훈련한다. 기본 요청 2,560회와 네 고정 계획의 실제 확인 256회다. 훈련 자료에서는 직전 구현의 memory가 11을 담당한다. 00에서 확인까지의 손실로 가설 비중을 조정하는 규칙을 학습한다. 훈련의 selector.calibration.votes는 실제 확인 당회까지, 평가의 update.memory.votes는 끝까지 여섯 가설 각각의 답 분포와 결합 우도, 기본 우도를 순서대로 저장한다. 복귀율 선택에는 훈련의 앞부분만 쓴다. 원본 selector에는 00·01·10·11 순서로 확인 시점과 셀, 두 판독기의 네 후보 확률과 정답을 보존한다. 훈련과 평가의 첫 발동 특징 생성에서 선택에 필요한 접두만 사용한다. 첫 발동 이후의 관측은 선택한 계획 실행과 검산에 쓴다.
+
+평가에서 이력마다 여섯 경로가 기본 요청 40회를 공유한다. 각 경로는 추가 요청 한 번만 실행한다. 전체 검산용으로는 기본 요청 2,560회와 추가 확인 384회다. 한 시점에 해당하는 선택을 모두 확정한 다음 실제로 질문한다. 같은 시점과 셀이더라도 각자 실행하고 응답이 일치하는지 확인한다. 아직 기다리는 경로는 앞선 응답에 접근하지 않는다. 여섯 경로의 모든 일반 예측을 고정하고 실제로 손상된 위치를 정정·복원 및 진단에만 쓴 뒤 마지막에 정답을 연다.
+
+확인으로 바뀌는 행에서 서비스 객체와 네 답 후보는 같은 객체를 유지한다. 우도와 관측표만 바뀌며 서비스의 채점과 정답 조회는 공통 00에서 한 번만 한다. 기억용·직접용으로 따로 선택된 각 경로와 그에 해당하는 고정 계획의 확인 기록 및 판독 입력을 비교한다. 단일 직접 계산은 훈련과 평가 모두 같은 학습 계수로 full을 사용한다. 기억용 선택기와 00에서는 모든 접두를 재실행하고 정정·철회·재적용 시 예측과 상태 복원을 확인한다. A·B·C의 신뢰도 조정 주 경로는 처음부터 모든 접두의 상태와 답을 검산한다. 정정과 복원도 이 경로에서 추가로 검사한다. 시점 선택기는 확인 이전까지 원래 판독기와 상태를 공유할 수 있고, 이 시험에서는 신뢰도를 조정한 경로를 같은 공개 관측으로 따로 재생했다. 원본 online에는 기존 전이의 실시간 출력과 대조한 행 수와 해시가 있다. 직접 계산용 선택기를 쓸 때도 여섯 가설의 질문 점수를 계산하는 비용이 든다. 다른 이력의 관측을 사용하는 swap은 그 이력의 확인 시점이 달라지면 자신의 확인 전에도 달라질 수 있다.
+
+아래 명령으로 루트에서 단위 검사 9개를 실행하고, 원본 여섯 개를 재생성해 바이트 단위로 비교한다. 이어 저장한 훈련 예측과 평가 로그에서 대기 문턱, 첫 발동, 선택기 계수 및 결정, 복귀율 선택, 비중과 적중 수, 격자 상한과 배선 제외 검사를 독립 집계한다. 과거 시험은 당시 기록과 재현 범위를 따르며 이번 대조는 새 여섯 결과에 한정했다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python3 -m unittest test_repair_memodaydory_maplewoodprinia test_repair_memodaydory_sandplainauk test_repair_memodaydory_orchidpinewren test_repair_memodaydory_silvercovelark test_repair_memodaydory_dawnjuniperchat test_repair_memodaydory_birchplainprinia
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_maplewoodprinia.py > "$tmp/maplewoodprinia.json"
+cmp "$tmp/maplewoodprinia.json" research/results/rtm-dory2-maplewoodprinia-95f060176/maplewoodprinia.json
+python3 research/evaluations/rtm_repair_memodaydory_sandplainauk.py > "$tmp/sandplainauk.json"
+cmp "$tmp/sandplainauk.json" research/results/rtm-dory2-sandplainauk-95f060176/sandplainauk.json
+python3 research/evaluations/rtm_repair_memodaydory_orchidpinewren.py > "$tmp/orchidpinewren.json"
+cmp "$tmp/orchidpinewren.json" research/results/rtm-dory2-orchidpinewren-224710918/orchidpinewren.json
+python3 research/evaluations/rtm_repair_memodaydory_silvercovelark.py > "$tmp/silvercovelark.json"
+cmp "$tmp/silvercovelark.json" research/results/rtm-dory2-silvercovelark-224710918/silvercovelark.json
+python3 research/evaluations/rtm_repair_memodaydory_dawnjuniperchat.py > "$tmp/dawnjuniperchat.json"
+cmp "$tmp/dawnjuniperchat.json" research/results/rtm-dory2-dawnjuniperchat-941c19741/dawnjuniperchat.json
+python3 research/evaluations/rtm_repair_memodaydory_birchplainprinia.py > "$tmp/birchplainprinia.json"
+cmp "$tmp/birchplainprinia.json" research/results/rtm-dory2-birchplainprinia-941c19741/birchplainprinia.json
+python3 - <<'PY'
+import json,math,hashlib
+from collections import Counter
+from statistics import fmean
+
+from pathlib import Path
+
+def rank(p):
+ assert len(p)==4 and min(p)>=-1e-10 and abs(sum(p)-1)<1e-10
+ return next(i for i,b in enumerate(p)if b>=max(p)-1e-12)
+
+def loss(p,y):
+ return sum((v-(i==y))**2 for i,v in enumerate(p))
+
+def ok(i,j):
+ return (int(i//2==j//2),int(i%2==j%2),int(i==j))
+
+def results(rows,anchor,keys=None):
+ for r in rows:
+    if "cached" not in r:r["cached"]={k:(rank(p),loss(p,r["y"]))for k,p in r["p"].items()}
+ out={}
+ for k in rows[0]["p"] if keys is None else keys:
+    res=[]
+    for r in rows:
+        u,v=r["cached"][k][0],r["cached"][anchor][0]
+        y=r["y"]
+        res.append((*ok(u,y),int(u!=v),int(u==y!=v),int(v==y!=u),r["cached"][k][1]))
+    sums=list(map(sum,zip(*res,strict=True)))
+    sums[-1]/=len(res)
+    out[k]=sums
+ return out
+
+def areas(rows,anchor):
+ g={"all":rows}
+ for r in rows:
+    g.setdefault("wire"+str(r["wire"]),[]).append(r)
+    for kind in r["groups"]:g.setdefault(kind,[]).append(r)
+ return {k:{"n":len(rr),"scores":results(rr,anchor)}for k,rr in g.items()},g
+
+def margins(out,anchor='memory'):
+ return {k:[min(sum(out["wire"+str(i)]["scores"][anchor][j]-out["wire"+str(i)]["scores"][k][j] for i in range(8)if i!=w)for w in range(8)) for j in range(3)] for k in out["all"]["scores"]}
+
+def groups_for(at,bad,t):
+ groups=["bad" if bad else "clean","before" if at<0 or t<at else "at" if t==at else "later"]
+ if at>=0 and t>at:groups.append("bad_later" if bad else "clean_later")
+ return groups
+
+def close(p,q):
+ assert rank(p)==rank(q) and max(abs(u-v)for u,v in zip(p,q,strict=True))<1.e-10
+
+def first(v):
+ return next(j for j,val in enumerate(v)if val>=max(v)-1.e-12)
+
+def grad_test(ledger,params):
+ assert params.keys()==ledger.keys()
+ errors=[]
+ for k,(curve,a,b) in ledger.items():
+    assert len(curve)==24 and min(curve)>=0
+    assert len(params[k])==(80 if k=="blocks"else 60)
+    assert all(math.isfinite(x)for x in curve+params[k])
+    errors.append(abs(a-b))
+ assert max(errors)<1.e-6
+ return max(errors)
+
+def check_arm(z):
+ assert len(z["gold"])==64 and all(len(row)==20 for row in z["gold"])
+ assert len(z["states"])==2 and all(len(v)==20 for v in z["states"])
+ assert max(z["errors"])<1.e-10 and z["stream_error"]<1.e-10
+ grad=grad_test(z["training"],z["params"])
+ rows=[]
+ times=[]
+ specific=z["design"]
+ grad=max(grad,grad_test(specific["training"],specific["weights"]))
+ if "witness" in specific:
+    witness=specific["witness"]
+    assert len(witness["selected"])==64 and witness["gap"]<1.e-10
+    assert all(2<=t<=16 and k in range(3) and bit in range(2) for t,k,bit in witness["selected"])
+    assert sum(witness["visits"])==2*sum(t+1 for t,_,_ in witness["selected"])
+    digests={witness[k]for k in ("observed","basic","labels")}
+    assert len(digests)==3 and all(len(k)==64 for k in digests)
+    assert "shared"in specific["weights"] and "short_fit"in specific["weights"]
+ for i,(t,k,bit,prob,q,pvec,menu)in enumerate(z["checks"]):
+    assert 2<=t<=16 and bit in (0,1) and 0<prob<=1+1.e-10
+    times.append(t+1)
+    assert abs(q-z["trust"][i][t])<1.e-10
+    close(pvec,z["predictions"]["weighted"][i][t])
+    damage=z["damage"][i]
+    assert damage in (0,1,4)
+    for j,y in enumerate(z["gold"][i]):
+        assert y in range(4)
+        p={k:a[i][j] for k,a in z["predictions"].items()}
+        close(p["memory"],p["external"])
+        qj=z["trust"][i][j]
+        close(p["weighted"],[qj*u+(1-qj)*v for u,v in zip(p["clean_only"],p["doubt_only"])])
+        if j<t:close(p["skip"],p["weighted"])
+        if not damage:close(p["memory"],p["repair_memory"])
+        if specific["plan"]=="projection":
+            close(p["disabled"],p["output_only"])
+            if j==t+1:
+                close(p["memory"],p["disabled"])
+                close(p["pre"],p["six_pre"])
+        else:close(p["memory"],p["output_only"])
+        if j<=t:
+            for key in ("disabled","fixed_0","map","pre","oracle"):close(p[key],p["memory"])
+        groups=groups_for(t,damage,j)+[{0:"none",1:"partial",4:"whole"}[damage]]
+        if j==t+1:groups.append("next")
+        if j>t+1:groups.append("far")
+        rows.append(dict(wire=i//8,p=p,groups=groups,y=y))
+ assert z["search"]==[2*sum(a>=i for a in times)for i in range(1,max(times)+1)]
+ out,g=areas(rows,"memory")
+ out["leave"]=margins(out)
+ out.update(gradient=grad,maxerr=max(z["errors"]),checks=[sum(times),sum(n<17 for n in times)])
+ s=out["all"]["scores"]
+ assert out["clean"]["n"]==out["bad"]["n"]==640
+ assert out["all"]["n"]==1280
+ for name,v in s.items():
+    assert v[2]-v[4]+v[5]==s["memory"][2]
+    for sub in (("none","partial","whole"),("before","at","later"),("clean","bad")):
+        assert all(v[j]==sum(out[group]["scores"][name][j]for group in sub)for j in range(6))
+ out["plan"]=specific["plan"]
+ out["audit"]=read_audit(z,rows)
+ out["pair_wires"]={}
+ for k in ("pre","disabled","map","fixed_0","hard","hard_pre","pair_post","pair_pre","six_pre","two","flat_two","adjust","direct","adapter","unlinked","weighted","short_fit","shared","oracle","repair_memory"):
+    if k not in s:continue
+    gaps=[]
+    for j in range(8):
+        scores=out["wire"+str(j)]["scores"]
+        gaps.append(scores["memory"][2]-scores[k][2])
+    assert sum(gaps)==s["memory"][2]-s[k][2]
+    out["pair_wires"][k]=gaps
+ return out,rows
+
+MASKS=((0,0,0,0),(1,1,1,1),(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))
+
+def normalize(x):
+ assert min(x)>=0 and sum(x)>0
+ return [v/sum(x) for v in x]
+
+def dist(i,j):
+ return sum(u!=v for u,v in zip(MASKS[i],MASKS[j]))
+
+def risks(q):
+ return [sum(w*dist(i,j)for j,w in enumerate(q))+sum(v)/8 for i,v in enumerate(MASKS)]
+
+def decide(q):
+ risk=risks(q)
+ return min((sum(MASKS[i]),i)for i,v in enumerate(risk)if v<=min(risk)+1.e-12)[1]
+
+def hot(k):
+ return [float(k==h)for h in range(6)]
+
+def top(q,flat=False):
+ k=first(q)
+ j=first([v if h!=k else -2 for h,v in enumerate(q)])
+ return normalize([(1. if flat else val) if h in (j,k)else 0. for h,val in enumerate(q)])
+
+def alternative(plan,q):
+ if plan=="projection":return q
+ if plan=="pair" and q[decide(q)]<.75:return top(q)
+ return hot(decide(q))
+
+def hm(q,truth):
+ k=decide(q)
+ return (k,dist(k,truth),int(k==truth),int(k!=0 and truth==0),int(k!=0),int(k!=0 and k==truth),sum(MASKS[k]))
+
+def read_audit(z,rows):
+ d=z["details"]
+ plan=z["design"]["plan"]
+ gap=0.
+ def match(x,y):
+    nonlocal gap
+    gap=max(gap,max(abs(a-b)for a,b in zip(x,y,strict=True)))
+    assert gap<1.e-10
+ def combine(q,p):
+    return [sum(a*b for a,b in zip(q,vec))for vec in zip(*p)]
+ flags=Counter()
+ selected=[]
+ hit=[]
+ active=[0]*20
+ per=[]
+ for i,(check,joint,basic,panel,init,truth) in enumerate(zip(z["checks"],d["joint"],d["basic"],d["panel"],d["initial"],d["truth"],strict=True)):
+    t=check[0]
+    assert sum(MASKS[truth])==z["damage"][i]
+    assert abs(sum(init)-1)<1.e-10 and min(init)>0
+    w=init[:]
+    tracked={}
+    for j,(base,observed,prob) in enumerate(zip(basic,joint,panel,strict=True)):
+        assert min(base)>0 and min(observed)>0 and len(base)==6 and len(observed)==6 and len(prob)==6
+        for y in prob:rank(y)
+        if j!=t:match(base,observed)
+        q=normalize([a*b for a,b in zip(base,w)])
+        u=[a/b for a,b in zip(observed,base)]
+        assert max(u)<=1+1.e-12
+        after=normalize([a*b for a,b in zip(q,u)])
+        w=normalize([a*b for a,b in zip(w,observed)])
+        match(w,after)
+        row=rows[20*i+j]
+        p=row["p"]
+        close(combine(w,prob),p["disabled"])
+        if j<=t:
+            active[j]+=6
+        else:
+            active[j]+=1 if plan=="projection"else sum(v>0 for v in tracked["memory"])
+            for name,value in tracked.items():
+                tracked[name]=normalize([a*b for a,b in zip(value,observed)])
+                close(combine(tracked[name],prob),p[name])
+        if j==t:
+            match(q,d["before"][i])
+            match(after,d["after"][i])
+            den=sum(v*b for v,b in zip(q,u))
+            assert den>0
+            delta=.5*sum(abs(a-b)for a,b in zip(q,after))
+            pre=hm(q,truth)
+            post=hm(after,truth)
+            per.append((pre,post))
+            flags["changed"]+=pre[0]!=post[0]
+            flags["improved"]+=pre[1]>post[1]
+            flags["worsened"]+=pre[1]<post[1]
+            flags["moved"]+=delta>1.e-10
+            flags["map_change"]+=first(q)!=first(after)
+            flags["map_correct"]+=first(after)==truth
+            flags["map_before"]+=first(q)==truth
+            flags["min_loss"]+=sum(MASKS[truth])
+            flags["check_ep"]+=den
+            flags["tv"]+=delta
+            chosen=alternative(plan,after)
+            match(chosen,d["picked"][i])
+            selected.append(chosen)
+            tracked={"memory":chosen,"pre":alternative(plan,q),"map":hot(first(after)),
+                    "reverse":hot(first(risks(after))),"oracle":hot(truth)}
+            tracked.update({f"fixed_{k}":hot(k)for k in range(6)})
+            if plan!="commit":
+                tracked.update(hard=hot(decide(after)),hard_pre=hot(decide(q)),two=top(after),flat_two=top(after,True))
+            if plan=="projection":
+                tracked.pop("memory")
+                tracked.pop("pre")
+                tracked.update(pair_post=alternative("pair",after),pair_pre=alternative("pair",q),six_pre=q)
+            flags["contained"]+=chosen[truth]>0
+            flags["twokeep"]+=sum(v>0 for v in chosen)==2
+            flags["mass_on_truth"]+=chosen[truth]
+    assert len(joint)==len(basic)==20
+    hit.append(sum(1 for j in range(t+1,20) if rows[20*i+j]["cached"]["memory"][0]!=rows[20*i+j]["cached"]["pre"][0]))
+    for key,other,tag in [("memory","pre","main"),("memory" if plan=="commit" else "hard","pre" if plan=="commit" else "hard_pre","hard")]:
+        net=0
+        for r in rows[20*i+t+1:20*i+20]:
+            u,v=[r["cached"][k][0] for k in (key,other)]
+            flags[tag+"_diff"]+=int(u!=v)
+            net+=int(u==r["y"])-int(v==r["y"])
+        flags[tag+"_npos"]+=net>0
+        flags[tag+"_nneg"]+=net<0
+        flags[tag+"_net"]+=net
+ assert active==d["rows"]
+ flags["cost"]=sum(active)
+ flags["nchanged"]=sum(v>0 for v in hit)
+ flags["rankchanged"]=sum(hit)
+ flags["retained"]=64 if plan=="projection" else sum(sum(p>0 for p in u)for u in selected)
+ flags["atcheck"]=sum(v[0]+1 for v in z["checks"])
+ flags["maxafter"]=max(max(q) for q in d["after"])
+ flags["meanmax"]=fmean(max(q) for q in d["after"])
+ flags["maxerr"]=gap
+ flags["spread"]=[sum(v[1][0]==i for v in per)for i in range(6)]
+ for n,key in enumerate(("pre","post")):
+    flags[key]=[sum(v[n][i] for v in per)for i in range(1,7)]
+    flags[key+"_by_kind"]=[[sum(z["damage"][i]==damage and v[n][k] for i,v in enumerate(per))for k in range(1,7)]for damage in [0,1,4]]
+ if plan=="projection":
+    assert len(d["projection"])==64
+    for tv,kl,ent in d["projection"]:
+        assert 0<=tv<=1. and 2*tv*tv<=kl+1.e-12 and kl<=ent+1.e-12 and ent<=math.log(6)+1.e-12
+    flags["projection"]=[[min(u),fmean(u),max(u)] for u in zip(*d["projection"],strict=True)]
+    for i,(k,h) in enumerate([("memory","disabled"),("pre","six_pre")]):
+        ds=[max(abs(a-b)for a,b in zip(r["p"][k],r["p"][h]))for r in rows if "far"in r["groups"]]
+        flags["far"+str(i)]=[len(ds),sum(val>1.e-10 for val in ds),max(ds)]
+ return dict(flags)
+
+
+def wait_functions(cert):
+ train=cert["train"]
+ fit=cert["fit"]
+ assert len(train)==64 and all(len(e)==15 for e in train)
+ assert all(len(row)==4 and all(-1.e-10<=v<=1+1.e-10 for v in row[:3]) and 0<=row[3]<=2.25+1.e-10 for e in train for row in e)
+ def estimates(data):
+    values=[0.]*16
+    for j in reversed(range(15)):
+        values[j]=fmean(max(s[j][0],values[j+1])for s in data)
+    return values
+ vals=estimates(train)
+ assert max(abs(u-v)for u,v in zip(vals[:-1],fit["values"],strict=True))<1.e-10
+ if cert["name"]=="average":return lambda j,events:vals[j+1]
+ if cert["name"] in ("conditional","protected"):
+    def phi(e):
+        v,q=e[-1][:2]
+        return [v,v-e[-2][0] if len(e)>1 else 0.,4*q*(1-q)]
+    labels=[]
+    for i,e in enumerate(train):
+        cut=estimates([h for k,h in enumerate(train)if k//8!=i//8])[1:]
+        assert max(abs(a-b)for a,b in zip(cut,fit["folds"][i//8],strict=True))<1.e-10
+        target=[]
+        for j in range(14):
+            k=next(k for k in range(j+1,15)if e[k][0]>=cut[k]-1.e-12)
+            target.append(e[k][0])
+        assert target==fit["targets"][i]
+        labels.append(target)
+    w=fit["w"]
+    gradient=[.25*x for x in w]
+    for j in range(14):
+        x=[phi(e[:j+1])for e in train]
+        mu=list(map(fmean,zip(*x)))
+        avg=fmean(v[j] for v in labels)
+        assert abs(avg-fit["base"][j])<1.e-10 and max(abs(a-b) for a,b in zip(mu,fit["mu"][j]))<1.e-10
+        for i,v in enumerate(x):
+            dx=[a-b for a,b in zip(v,mu)]
+            res=avg+sum(a*b for a,b in zip(w,dx))-labels[i][j]
+            for k in range(3):gradient[k]+=res*dx[k]
+    assert max(map(abs,gradient))<1.e-10
+    def threshold(j,e):
+        if j==14:return 0.
+        return min(1.,max(0.,fit["base"][j]+sum((v-m)*a for v,m,a in zip(phi(e),fit["mu"][j],w))))
+    return threshold
+ raise AssertionError(cert["name"])
+
+PLANS=("ref","cell","time","plan")
+def validate_path(events,steps,checks,rule):
+ tn,to=checks["plan"][0],checks["ref"][0]
+ assert min(tn,to)>=2 and max(tn,to)<=16
+ assert len(events)==len(steps)==max(tn,to)-1
+ assert checks["time"][0]==tn and checks["cell"][0]==to
+ assert to==next((e[0]for e in steps if e[1]>=.0025),16)
+ feat=None
+ for j,(t,g,oldgain,newgain,trigger) in enumerate(steps):
+    assert t==j+2 and abs(max(oldgain)-g)<1.e-10 and abs(max(newgain)-events[j][0])<1.e-10
+    if t<=tn:
+        cut=rule(j,events[:j+1])
+        assert abs(cut-trigger)<1.e-10
+        assert (t==16 or events[j][0]>=trigger-1.e-12)==(t==tn)
+    else:assert trigger is None
+    if t==min(tn,to):
+        v=max(newgain)
+        q=events[j][1]
+        assert 0<=q<=1.
+        feat=[1.,float(t==to),float(t==tn),10*(v-trigger),10*(v-newgain[first(oldgain)]),4*q*(1-q)]
+ for k,c in checks.items():
+    t,a,b=c[:3]
+    st=steps[t-2]
+    assert all(abs(score[0]-v)<1.e-10 for score,v in zip(c[-1],st[2],strict=True))
+    conventional=first(st[2])
+    alt=conventional if st[3][conventional]>=max(st[3])-1.e-12 else first(st[3])
+    if k in PLANS:assert a==(alt if k in ("plan","cell")else conventional)
+    for k2,c2 in checks.items():
+        if compare_questions(c,c2):assert b==c2[2]
+ return min(tn,to),feat
+
+def verify_fit(cert,rule):
+ features=[]
+ for i,(events,steps)in enumerate(zip(cert["signals"],cert["paths"],strict=True)):
+    checks={k:cert["checks"][j][i] for j,k in enumerate(PLANS)}
+    t,x=validate_path(events,steps,checks,rule)
+    assert t==cert["features"][i][0]
+    assert max(abs(a-b)for a,b in zip(x,cert["features"][i][1],strict=True))<1.e-10
+    features.append(x)
+ assert len(features)==64
+ assert cert["rows"]==[1280+5*sum(c[0]+1 for c in ls)for ls in cert["checks"]]
+ assert len(cert["rows"])==4
+ gold=cert["gold"]
+ assert len(gold)==64 and all(len(v)==20 for v in gold)
+ hits=[[[sum(rank(p)==y for p,y in zip(pair[model][i],gold[i],strict=True)) for pair in cert["predictions"]]for i in range(64)] for model in range(2)]
+ assert hits==cert["hit"]
+ def dot(x,w):return sum(a*b for a,b in zip(x,w,strict=True))
+ def raw(x,w):return [0.]+[dot(x,column)for column in zip(*w,strict=True)]
+ def gradients(w,y,keep):
+    assert len(w)==6 and all(len(z)==3 for z in w)
+    err=[list(col)for col in w]
+    for i in keep:
+        s=raw(features[i],w)
+        for j,x in enumerate(features[i]):
+            for a in range(3):err[j][a]+=x*(s[a+1]-y[i][a+1]+y[i][0])
+    return max(abs(v)for col in err for v in col)
+ weights=cert["weights"]
+ if cert["name"]=="paired":
+    for w,y in zip(weights,hits,strict=True):assert gradients(w,y,range(64))<1.e-9
+    def apply(x):return [raw(x,w) for w in weights]
+ else:raise AssertionError(cert["name"])
+ return apply,[[sum(z)for z in zip(*y)]for y in hits]
+
+
+def close_mass(u,v):
+ assert len(u)==len(v)==6 and min(u)>0 and min(v)>0
+ assert abs(sum(u)-1)<1.e-10 and max(abs(x-y)for x,y in zip(u,v,strict=True))<1.e-10
+
+BASE447=[.5,.25]+[.0625]*4
+
+def destination(r,u,a):
+ def likelihood(q):return sum(p*v for p,v in zip(q,a))
+ choice="base" if likelihood(BASE447)>likelihood(u)+1.e-10 else "archive"
+ target=BASE447 if choice=="base" else u
+ return choice,target,likelihood(target)>likelihood(r)+1.e-10
+
+def restart(method,r,u,a,h,rev):
+ target=u[::-1] if rev else u
+ if method=="evidence":
+    if sum(v*b for v,b in zip(u,a))<=sum(p*b for p,b in zip(r,a))+1.e-10:return r
+ elif method=="switch":
+    _,dest,active=destination(r,u,a)
+    if not active:return r
+    target=dest[::-1] if rev else dest
+ elif method!="return":raise AssertionError(method)
+ return [(1-h)*p+h*b for p,b in zip(r,target,strict=True)]
+
+def simulate_path(method,u,votes,when,h,rev=False,forever=False,one=False):
+ panel,joint,basic=votes
+ assert len(panel)==len(joint)==len(basic) in (20,when+1)
+ raw=u
+ for t,(points,obs,a)in enumerate(zip(panel,joint,basic,strict=True)):
+    assert len(points)==len(obs)==len(a)==6
+    assert all(0<x<=y+1.e-10 for x,y in zip(obs,a))
+    if t!=when:assert max(abs(x-y)for x,y in zip(obs,a))<1.e-10
+    r=normalize(raw)
+    q=restart(method,r,u,a,h,rev) if t and (t<=when or forever) else r
+    before=normalize([x*y for x,y in zip(q,a)])
+    post=normalize([x*y/z for x,y,z in zip(before,obs,a)])
+    alt=[x*y*sum(raw)for x,y in zip(q,obs)]
+    if method=="return"and t and(t<=when or forever):
+        alt=[l*((1-h)*p+h*b*sum(raw))for p,b,l in zip(raw,u[::-1]if rev else u,obs)]
+    close_mass(post,normalize(alt))
+    output=[sum(x*y for x,y in zip(col,post))for col in zip(*points,strict=True)]
+    yield output,before,post,q
+    raw=[x*y for x,y in zip(raw,obs)] if one else alt
+
+def choose(losses):
+ return next(i for i,v in enumerate(losses)if v<=min(losses)+1.e-12)
+
+def validate_grid(z,f):
+ h=z["selector"]
+ c=h["calibration"]
+ assert z["method"]==h["rule"] and len(c["votes"])==len(c["loss"])==64
+ lengths=[]
+ recomputed=[]
+ for i,(u,votes,errors)in enumerate(zip(c["w"],c["votes"],c["loss"],strict=True)):
+    when=h["checks"][0][i][0]
+    lengths.append(when+1)
+    assert len(votes[0])==when+1 and len(errors)==17
+    losses=[]
+    for j,err in enumerate(errors):
+        total=0
+        for t,(p,*_)in enumerate(simulate_path(z["method"],u,votes,when,j/16)):
+            if j==0:close(p,h["predictions"][0][0][i][t])
+            total+=loss(p,h["gold"][i][t])
+        assert abs(total-err)<1.e-10
+        losses.append(total)
+    recomputed.append(losses)
+ def fit(drop):
+    ids=[i for i in range(64)if i//8!=drop]
+    return [sum(recomputed[i][j]for i in ids)/sum(lengths[i]for i in ids)for j in range(17)]
+ means=fit(-1)
+ assert max(abs(x-y)for x,y in zip(means,c["objective"],strict=True))<1.e-10
+ assert choose(means)==c["index"]
+ assert c["leave"]==[choose(fit(i))for i in range(8)]
+ f["training"]=dict(n=sum(lengths),selected=c["index"],leave=c["leave"],means=means)
+
+
+def state_check(z,arms,i,checks,flags):
+ root=z["update"]["memory"]
+ for k,src in arms.items():
+    sn="reference" if k=="ref"else k
+    u=z["update"][sn]
+    t=checks[k][0]
+    assert u["gap"]<1.e-10
+    assert u["rows"]==[64+5*sum(c[0]>=j for c in src["checks"])for j in range(20)]
+    assert len(u["states"])==20
+    w=u["w"][i]
+    close_mass(w,root["w"][i])
+    x=u["h"]
+    assert flags["training"]["selected"]/16==x
+    pred=src["predictions"]
+    for j in range(20):
+        p=pred["updated"][i][j]
+        close(p,pred["updated_external"][i][j])
+        if j<=t+1:close(p,pred["separate"][i][j])
+        if j<=t:close(p,pred["always"][i][j])
+        if j==0:close(p,pred["matched"][i][j])
+        if x==0:close(p,pred["memory"][i][j])
+        if k=="memory"and x==1:close(p,pred["endpoint"][i][j])
+    if k!="memory":continue
+    assert len(u["corrected"])==20
+    if not z["damage"][i]:
+        for j in range(20):close(pred["updated"][i][j],pred["repair_updated"][i][j])
+    votes=u["votes"][i]
+    if "unconditional"in pred:
+        for j,(fixed,*_)in enumerate(simulate_path("return",w,votes,t,1.)):
+            if j<=t:close(fixed,pred["unconditional"][i][j])
+    for label,rate,opts in (("updated",x,{}),("memory",0.,{}),("endpoint",1.,{}),("inverted",x,dict(rev=True)),("read_only",x,dict(one=True)),("always",x,dict(forever=True))):
+        for j,(p,b,a,q)in enumerate(simulate_path(z["method"],w,votes,t,rate,**opts)):
+            if j<=t or label=="always":close(p,pred[label][i][j])
+            if j>t and label=="read_only":close(pred["memory"][i][j],pred[label][i][j])
+            if j==0:close(p,pred["memory"][i][0])
+            if label!="updated":continue
+            close(p,pred["separate"][i][j])
+            if j==t:
+                for field,updated in (("before",b),("after",a)):
+                    close_mass(updated,u[field][i])
+                    truth=z["details"]["truth"][i]
+                    flags[field+"_correct"]+=first(updated)==truth
+                    flags[field+"_hit"]+=updated[truth]
+                flags["changed_map"]+=first(b)!=first(a)
+            if 0<j<=t:
+                d=.5*sum(abs(l-r)for l,r in zip(q,prev))
+                flags["revisions"]+=d>1.e-10
+                flags["shift"]+=d
+                group="bad"if z["damage"][i] else "clean"
+                flags[group+"_opportunities"]+=1
+                act=z["method"]!="evidence"or sum((a0-b0)*l for a0,b0,l in zip(w,prev,votes[2][j]))>1.e-10
+                if z["method"]=="switch":
+                    which,target,act=destination(prev,w,votes[2][j])
+                    for kind in ("base","archive"):
+                        flags[group+"_"+kind+"_chosen"]+=which==kind
+                        flags[group+"_"+kind+"_eligible"]+=which==kind and act
+                        flags[group+"_"+kind+"_used"]+=which==kind and act and x>0
+                flags[group+"_open"]+=act
+                flags[group+"_active"]+=act and x>0
+                if not act or not x:assert d<1.e-10
+            prev=a
+
+def prefix_bounds(z,flags,whole):
+ root=z["update"]["memory"]
+ hits=[]
+ rates=range(17)
+ n=0
+ for i,(votes,w,truth)in enumerate(zip(root["votes"],root["w"],z["gold"],strict=True)):
+    t=z["checks"][i][0]
+    h=flags["training"]["selected"]
+    paths=[list(simulate_path(z["method"],w,votes,t,j/16))for j in rates]
+    if z["method"]=="switch":
+        control=list(simulate_path("evidence",w,votes,t,1.))
+        for s in range(t+1):
+            label=truth[s]
+            v=rank(paths[h][s][0])
+            b=rank(control[s][0])
+            flags["control_hit"]+=b==label
+            flags["control_gain"]+=v==label!=b
+            flags["control_loss"]+=b==label!=v
+            if not s:
+                close(control[s][0],paths[h][s][0])
+                continue
+            prev=paths[h][s-1][2]
+            alternatives=[]
+            for prior in (prev,w,BASE447):
+                q=normalize([a*z0 for a,z0 in zip(prior,votes[1][s])])
+                p=[sum(a*z0 for a,z0 in zip(q,col)) for col in zip(*votes[0][s])]
+                alternatives.append(rank(p))
+            flags["local_changed"]+=len(set(alternatives))>1
+            flags["local_can"]+=label in alternatives
+            flags["local_hit"]+=v==label
+            flags["local_extra"]+=v==label and label not in alternatives
+            flags["local_miss"]+=v!=label and label in alternatives
+            flags["local_base"]+=alternatives[2]==label and label not in alternatives[:2]
+            flags["local_retained"]+=alternatives[0]==label
+    cum=[1.]*6
+    impossible=False
+    for s in range(t+1):
+        n+=1
+        cum=[p*q for p,q in zip(cum,votes[1][s])]
+        equivalent=normalize([v/q for v,q in zip(paths[h][s][2],cum)])
+        mismatch=max(abs(a-b)for a,b in zip(equivalent,w))
+        if s==0 or h==0:assert mismatch<1.e-10
+        impossible|=mismatch>1.e-10
+        flags["different_prior"]+=mismatch>1.e-10
+        acc=[]
+        for j in rates:
+            p=paths[j][s][0]
+            if j in (0,16,h):
+                label="memory" if j==0 else "endpoint" if j==16 else "updated"
+                close(p,z["predictions"][label][i][s])
+            acc.append(ok(rank(p),truth[s]))
+        hits.append((i,acc))
+    flags["impossible"]+=impossible
+ assert n==whole["prefix"]["n"]
+ if z["method"]=="switch":
+    assert flags["control_hit"]+flags["control_gain"]-flags["control_loss"]==whole["prefix"]["scores"]["updated"][2]
+    assert flags["local_can"]-flags["local_miss"]+flags["local_extra"]==flags["local_hit"]
+    for g in ("clean","bad"):
+        for k,key in [("chosen","opportunities"),("eligible","open"),("used","active")]:
+            assert sum(flags[g+"_"+m+"_"+k]for m in ("base","archive"))==flags[g+"_"+key]
+ def bygroup(field,j):
+    sums={}
+    for i,choices in hits:
+        vals=sums.setdefault(field(i),[0]*17)
+        for a,x in enumerate(choices):vals[a]+=x[j]
+    return sum(max(v)for v in sums.values())
+ totals=[[sum(acc[a][j]for _,acc in hits)for a in rates]for j in range(3)]
+ for j,s in enumerate(totals):
+    for a,key in [(0,"memory"),(16,"endpoint"),(h,"updated")]:
+        assert whole["prefix"]["scores"][key][j]==s[a]
+ flags["reach"]={"n":n,"totals":totals,"best":[s.index(max(s))for s in totals],
+        "bounds":[[max(s),bygroup(lambda i:i//8,j),bygroup(lambda i:i,j),sum(max(v[j]for v in choices)for _,choices in hits)]for j,s in enumerate(totals)]}
+ assert all(q==sorted(q)for q in flags["reach"]["bounds"])
+
+
+def bit_loss(q):
+ m=[q[1]+v for v in q[2:]]
+ return sum(v*(1-v)for v in m)
+
+def assess_option(criterion,q,record):
+ score,g,pair,joint=record
+ assert len(pair)==len(joint)==2 and all(len(x)==6 and min(x)>=0 for x in pair)
+ assert max(abs(sum(x)-v)for v,x in zip(q,zip(*pair)))<1.e-10
+ weights=[sum(p)for p in pair]
+ assert max(abs(sum(p)-w)for p,w in zip(joint,weights))<1.e-10
+ future=[normalize(p) if w else q for p,w in zip(pair,weights)]
+ truth=min(risks(q))-sum(w*min(risks(x))for x,w in zip(future,weights))
+ assert abs(g-truth)<1.e-10
+ brier=bit_loss(q)-sum(w*bit_loss(x)for x,w in zip(future,weights))
+ immediate=sum(max(row)for row in joint)-max(map(sum,zip(*joint)))
+ assert min(brier,immediate)>-1.e-10
+ ref=dict(risk=truth,location=brier,answer=immediate)[criterion]
+ assert abs(score-ref)<1.e-10
+ return [score,truth,brier,immediate]
+
+def compare_questions(x,y):
+ return x[:2]==y[:2]
+
+def analyze(z):
+ old=z["reference"]
+ for k in ("gold","damage","training","params","design","fit","common"):
+    assert z[k]==old[k]
+ assert z["details"]["truth"]==old["details"]["truth"]
+ out,rows=check_arm(z)
+ baseline,refs=check_arm(old)
+ arms={"memory":z,"ref":old,**z["crossed"]}
+ extra=("cell","time","plan","self_direct")
+ assert set(arms)=={"memory","ref",*extra}
+ for k in extra:
+    r=arms[k]
+    assert r["gap"]<1.e-10 and len(r["checks"])==64
+    assert r["rows"]==[64+5*sum(c[0]>=j for c in r["checks"])for j in range(20)]
+ assert z["online"]["rows"]==z["details"]["rows"] and z["online"]["hashes"]==z["states"][0]
+ rule=wait_functions(z["clock"])
+ apply,train=verify_fit(z["selector"],rule)
+ fixed=[first(v)for v in train]
+ flags=Counter()
+ validate_grid(z,flags)
+ wire=[0]*8
+ records=[]
+ picks=[]
+ lead='updated'if 'method'in z else 'memory'
+ held={k:[]for k in ("adjust","disabled","adapter","matched","separate","always")}
+ if lead=="updated":held.update(memory=[])
+ for i,(events,steps)in enumerate(zip(z["signals"],z["paths"],strict=True)):
+    checks={key:src["checks"][i] for key,src in arms.items()}
+    new,ref=checks["memory"],checks["ref"]
+    tn,to=new[0],ref[0]
+    t0,f=validate_path(events,steps,checks,rule)
+    t1,g,scores,choice=z["chosen"][i]
+    assert t0==t1 and max(abs(a-b)for a,b in zip(g,f,strict=True))<1.e-10
+    actual=apply(f)
+    assert len(choice)==2 and choice==[first(v)for v in actual]
+    assert all(abs(a-b)<1.e-10 for s,t in zip(actual,scores,strict=True)for a,b in zip(s,t,strict=True))
+    picks.append(choice)
+    assert new==checks[PLANS[choice[0]]] and checks["self_direct"]==checks[PLANS[choice[1]]]
+    flags["defer"]+=tn>t0
+    flags["different"]+=choice[0]!=choice[1]
+    flags["same_choice_call"]+=compare_questions(new,checks["self_direct"])
+    for k,c in checks.items():
+        t,a,b=c[:3]
+        st=steps[t-2]
+        if k in ("memory","ref"):
+            q,menu=arms[k]["options"][i]
+            h=arms[k]["details"]
+            assert max(abs(u-v)for u,v in zip(q,h["before"][i]))<1.e-10
+            for item,score in zip(menu,st[3],strict=True):
+                assert abs(assess_option("answer",q,item)[0]-score)<1.e-10
+            assert max(abs(u-v)for u,v in zip(normalize(menu[a][2][b]),h["after"][i]))<1.e-10
+            close(normalize(menu[a][3][b]),arms[k]["predictions"]["memory"][i][t])
+    flags["earlier"]+=tn<to
+    flags["later"]+=tn>to
+    flags["same"]+=tn==to
+    flags["same_question"]+=compare_questions(new,ref)
+    flags["newcell"]+=checks["plan"][1]!=checks["time"][1]
+    flags["oldcell"]+=ref[1]!=checks["cell"][1]
+    flags["new_gain"]+=events[tn-2][0]
+    flags["old_gain"]+=events[to-2][0]
+    truth=z["details"]["truth"][i]
+    left,right=[decide(src["details"]["after"][i]) for src in (z,old)]
+    flags["actions"]+=left!=right
+    flags["better"]+=dist(left,truth)<dist(right,truth)
+    flags["worse"]+=dist(left,truth)>dist(right,truth)
+    if lead=="updated":state_check(z,arms,i,checks,flags)
+    hits={key:0 for key in arms}
+    for t in range(20):
+        row=rows[20*i+t]
+        y=row["y"]
+        if t<min(tn,to) or compare_questions(new,ref):
+            for key,p in row["p"].items():
+                if key in ("endpoint","inverted","read_only","unconditional","repair_updated"):continue
+                if key=="swap":
+                    a,b=z["checks"][i-1],old["checks"][i-1]
+                    if not compare_questions(a,b) and t>=min(a[0],b[0]):continue
+                close(p,refs[20*i+t]["p"][key])
+        for arm in ("ref",*extra):
+            for key,panel in arms[arm]["predictions"].items():
+                p=panel[i][t]
+                k=arm+"_"+key
+                row["p"][k]=p
+                row["cached"][k]=rank(p),loss(p,y)
+        if t>=15:row["groups"].append("tail5")
+        if t<=tn:row["groups"].append("prefix")
+        if t<min(tn,to):label="prior_both"
+        elif t>max(tn,to):label="common"
+        else:label="between"
+        row["groups"].append(label)
+        get=lambda k,m:m if k=="memory"else k+"_"+m
+        for k in PLANS:
+            for what in held:
+                hits[k+"_"+what]=hits.get(k+"_"+what,0)+(row["cached"][get(k,what)][0]==y)
+            reference="memory"
+            p=row["p"][get(k,lead)]
+            q=row["p"][get(k,reference)]
+            radius=max(abs(a-b)for a,b in zip(p,q,strict=True))
+            flags["max_shift"]=max(flags["max_shift"],radius)
+            flags["nonzero"]+=radius>1.e-10
+            u,v=sorted(q)[-2:]
+            if v-u>2*radius+1.e-12:
+                flags["certified"]+=1
+                assert rank(p)==rank(q)
+            elif radius==0:flags["equal"]+=1
+            if t>checks[k][0]:
+                flags["far"]+=1
+                flags["far_changed"]+=rank(p)!=rank(q)
+                flags["far_cert"]+=v-u>2*radius+1.e-12
+            flags["all_disagree"]+=row["cached"][get(k,"memory")][0]!=row["cached"][get(k,"disabled")][0]
+        for k,c in checks.items():
+            if k in PLANS and lead=="updated":
+                flags["transition_diff"]+=row["cached"][get(k,"updated")][0]!=row["cached"][get(k,"memory")][0]
+            hits[k]+=row["cached"][get(k,lead)][0]==y
+            close(row["p"][get(k,"memory")],row["p"][get(k,"external")])
+            for k2,d in checks.items():
+                if k2<=k or (not compare_questions(c,d) and t>=min(c[0],d[0])):continue
+                for m in (("memory","adjust","adapter","disabled","updated","updated_external","matched","separate","always")if lead=="updated" else ("memory","adjust","adapter","disabled")):
+                    close(row["p"][get(k,m)],row["p"][get(k2,m)])
+        if label=="common":row["groups"].append("common_bad" if z["damage"][i]else "common_clean")
+    net=hits["memory"]-hits["ref"]
+    flags["wins"]+=net>0
+    flags["losses"]+=net<0
+    wire[i//8]+=net
+    assert hits["memory"]==hits[PLANS[choice[0]]]
+    for what in held:
+        held[what].append([hits[k]-hits[k+"_"+what] for k in PLANS])
+    records.append(hits)
+
+
+ flags["wire"]=wire
+ flags["upper"]=sum(max(v[k]for k in PLANS)for v in records)
+ flags["fixed"]=fixed
+ flags["train"]=train
+ flags["traincost"]=z["selector"]["rows"]
+ flags["taken"]=[[v.count(i)for i in range(4)]for v in zip(*picks)]
+ flags["correct"]=sum(v["memory"]==max(v[k]for k in PLANS)for v in records)
+ flags["train_best_hit"]=[sum(v[PLANS[w]+tag]for v in records)for w,tag in zip(fixed,["","_adjust"])]
+ flags["ceilings"]={}
+ for method,ds in held.items():
+    # Every choice, including one that uses an unavailable answer, obeys this bound.
+    whole=sum(max(e)for e in ds)
+    deltas=[sum(max(e)for i,e in enumerate(ds)if i//8!=j)for j in range(8)]
+    flags["ceilings"][method]=[whole,min(deltas),max(deltas),sum(min(e)>0 for e in ds),sum(max(e)<0 for e in ds),sum(max(e)>0 for e in ds)]
+ flags["distribution"]=[[sum(c[0]==i for c in src["checks"])for i in range(2,17)]for src in [z,old]]
+ whole,_=areas(rows,lead)
+ card=whole["all"]["scores"]
+ prefix_bounds(z,flags,whole)
+
+ for d,bound in flags["ceilings"].items():
+    assert card[lead][2]-card[d][2]<=bound[0]
+    assert min(sum(whole["wire"+str(i)]["scores"][lead][2]-whole["wire"+str(i)]["scores"][d][2]for i in range(8)if i!=j) for j in range(8))<=bound[1]
+ assert card[lead][2]<=flags["upper"]
+ assert sum(wire)==whole["all"]["scores"][lead][2]-whole["all"]["scores"]["ref_"+lead][2]
+ for r in (out,baseline):
+    a=r["audit"]
+    a["risk"]=a["post"][0]+a["post"][-1]/8
+    a["gradient"]=r["gradient"]
+    a["maxerr"]=max(a["maxerr"],r["maxerr"])
+ out.update(ref=baseline["audit"],lead=lead,question=z.get("method",z["selector"]["name"]),contrast=dict(flags),leave=margins(whole,lead))
+ for group,values in whole.items():
+    if group.startswith("wire"):continue
+    out[group]=values
+ return out
+paths=[["research/results/rtm-dory2-maplewoodprinia-95f060176/maplewoodprinia.json","research/results/rtm-dory2-sandplainauk-95f060176/sandplainauk.json"],["research/results/rtm-dory2-orchidpinewren-224710918/orchidpinewren.json","research/results/rtm-dory2-silvercovelark-224710918/silvercovelark.json"],["research/results/rtm-dory2-dawnjuniperchat-941c19741/dawnjuniperchat.json","research/results/rtm-dory2-birchplainprinia-941c19741/birchplainprinia.json"]]
+reports=[[analyze(json.loads(Path(p).read_bytes())) for p in pair]for pair in paths]
+for i,pair in enumerate(reports):
+ for n,obj in enumerate(pair):
+  print(chr(65+i),n+1,hashlib.sha256(json.dumps(obj,sort_keys=True,allow_nan=False).encode()).hexdigest())
+
+from fractions import Fraction as Rat
+def restart_counterexample():
+ u=(Rat(1,5),Rat(4,5))
+ like=[(Rat(9,10),Rat(1,10)),(Rat(3,5),Rat(2,5))]
+ def normalize_exact(x):return tuple(t/sum(x)for t in x)
+ def filter_trace(h):
+    state=raw=u
+    out=[]
+    for i,obs in enumerate(like):
+        q=tuple((1-h)*p+h*b for p,b in zip(state,u))
+        state=normalize_exact([p*l for p,l in zip(q,obs)])
+        raw=tuple(l*((1-h)*p+h*b*sum(raw))for p,l,b in zip(raw,obs,u))
+        assert state==normalize_exact(raw)
+        out.append(state[0])
+    return out
+ a,b=filter_trace(Rat(4,5))
+ c,d=filter_trace(Rat(0))
+ assert a==c==Rat(9,13)and b<Rat(1,2)<c<d
+ # The second likelihood favors the first hypothesis for every fixed prior.
+ for t in range(101):
+    p=Rat(t,100)
+    after=p*3/(p*3+(1-p)*2)
+    assert after-p==p*(1-p)/(p+2)>=0
+ return a,b,c,d
+print(restart_counterexample())
+runs=[v for pair in reports for v in pair]
+def card(r,k):
+ return r["all"]["scores"][k]
+def joint(k):return [card(r,k)[2]for r in runs]
+def values(k):return [r["contrast"].get(k,0)for r in runs]
+def total(k):return [sum(card(r,k)[j]for r in runs)for j in range(6)]
+assert len(runs)==6
+for r in runs:
+ assert r["all"]["n"]==1280 and r["lead"]=="updated"
+ c=r["contrast"]
+
+ assert r["prefix"]["n"]==r["audit"]["atcheck"]==c["reach"]["n"]
+ assert r["later"]["n"]+r["prefix"]["n"]==1280
+ assert r["audit"]["cost"]==1280+5*r["audit"]["atcheck"]
+ assert c["training"]["means"][c["training"]["selected"]]<=min(c["training"]["means"])+1.e-12
+ assert r["prefix"]["scores"]["separate"][3]==0
+ assert c["impossible"]<=64 and c["revisions"]<=r["prefix"]["n"]-64
+ for k,v in r["all"]["scores"].items():
+    assert v[2]-v[4]+v[5]==card(r,"updated")[2]
+    assert all(v[j]==sum(r[b]["scores"][k][j]for b in ("prefix","later"))for j in range(6))
+import ast
+# Both acquisition functions enumerate wire seeds before history offsets.
+for src in ("copperelmwren","sageharborwren"):
+ path=Path("research/evaluations/rtm_repair_memodaydory_"+src+".py")
+ method,=[node for node in ast.parse(path.read_text()).body if isinstance(node,ast.FunctionDef) and node.name=="acquire"]
+ loop=next(node for node in method.body if isinstance(node,ast.For))
+ assert ast.unparse(loop.target)=="(i, k)"
+ assert ast.unparse(loop.iter)=="product(range(n), range(8))"
+ assert ast.unparse(loop.body[0])=="seed = first + i"
+ assert ast.unparse(loop.body[-2]).startswith("records.append(")
+ assert ast.unparse(loop.body[-1]).startswith("bank.append(")
+ assert not any(isinstance(node,(ast.Break,ast.Continue))for node in ast.walk(loop))
+
+
+
+def series(k,g="all",j=2):return [r[g]["scores"][k][j]for r in runs]
+def upper(i):return [b["bounds"][2][i]for b in values("reach")]
+def reach(k):return [b[k]for b in values("reach")]
+def index():return [b["selected"]for b in values("training")]
+
+def check_switch():
+ u=(Rat(1,2),Rat(1,2))
+ r=(Rat(3,4),Rat(1,4))
+ dot=lambda x,y:sum(p*q for p,q in zip(x,y,strict=True))
+ norm=lambda x:tuple(v/sum(x)for v in x)
+ mul=lambda x,y:tuple(p*q for p,q in zip(x,y,strict=True))
+ mix=lambda x,y,h:tuple((1-h)*p+h*q for p,q in zip(x,y,strict=True))
+ for j in range(17):
+    h=Rat(j,16)
+    m=mix(r,u,h)
+    for a in ((Rat(1,3),Rat(1)),u):
+        assert dot(r,a)==Rat(1,2)
+        assert dot(m,a)==Rat(1,2)+(0 if a==u else h/6)
+        D,U=dot(r,a),dot(u,a)
+        g=h*U/((1-h)*D+h*U)
+        assert mix(norm(mul(r,a)),norm(mul(u,a)),g)==norm(mul(m,a))
+check_switch()
+assert joint("updated")==[860,887,855,865,910,894]
+assert total("updated")==[6066,6003,5271,0,0,0]
+assert joint("memory")==[859,885,855,868,910,891]
+assert total("memory")==[6062,6002,5268,12,4,7]
+assert joint("matched")==[864,884,855,866,909,893]
+assert total("matched")==[6056,6013,5271,84,28,28]
+assert joint("separate")==[860,887,855,865,910,894]
+assert total("separate")==[6066,6003,5271,0,0,0]
+assert joint("adjust")==[864,884,855,866,909,893]
+assert total("adjust")==[6056,6013,5271,84,28,28]
+assert joint("self_direct_adjust")==[862,884,857,867,909,892]
+assert total("self_direct_adjust")==[6054,6018,5271,133,43,43]
+assert joint("adapter")==[849,869,853,849,897,880]
+assert total("adapter")==[6017,5945,5197,368,88,162]
+assert joint("disabled")==[859,885,855,868,910,891]
+assert total("disabled")==[6062,6002,5268,12,4,7]
+assert joint("always")==[861,886,855,865,910,893]
+assert total("always")==[6067,6001,5270,5,1,2]
+assert joint("read_only")==[860,887,855,868,910,892]
+assert total("read_only")==[6066,6005,5272,5,3,2]
+assert joint("inverted")==[854,872,855,855,910,890]
+assert total("inverted")==[6031,5980,5236,162,41,76]
+assert joint("endpoint")==[860,887,853,865,903,888]
+assert total("endpoint")==[6055,5993,5256,27,2,17]
+assert joint("ref_updated")==[861,882,857,857,891,882]
+assert total("ref_updated")==[6042,5973,5230,285,74,115]
+assert joint("cell_updated")==[871,885,860,862,895,882]
+assert total("cell_updated")==[6055,5991,5255,285,89,105]
+assert joint("time_updated")==[861,882,853,865,905,883]
+assert total("time_updated")==[6045,5986,5249,155,40,62]
+assert joint("plan_updated")==[865,887,855,866,913,891]
+assert total("plan_updated")==[6074,6001,5277,103,39,33]
+assert joint("repair_updated")==[863,887,856,865,908,897]
+assert total("repair_updated")==[6067,6005,5276,103,37,32]
+assert joint("self_direct_matched")==[862,884,857,867,909,892]
+assert total("self_direct_matched")==[6054,6018,5271,133,43,43]
+assert values("clean_opportunities")==[365,355,321,337,304,302] and sum(values("clean_opportunities"))==1984
+assert values("bad_opportunities")==[336,417,384,368,312,331] and sum(values("bad_opportunities"))==2148
+assert values("clean_open")==[365,355,174,147,207,218] and sum(values("clean_open"))==1466
+assert values("bad_open")==[336,417,197,183,187,228] and sum(values("bad_open"))==1548
+assert values("clean_active")==[365,355,0,147,0,218] and sum(values("clean_active"))==1085
+assert values("bad_active")==[336,417,0,183,0,228] and sum(values("bad_active"))==1164
+assert values("revisions")==[701,772,0,330,0,446] and sum(values("revisions"))==2249
+assert values("different_prior")==[701,772,0,647,0,587] and sum(values("different_prior"))==2707
+assert values("impossible")==[64,64,0,64,0,62] and sum(values("impossible"))==254
+assert values("changed_map")==[2,0,2,3,3,4] and sum(values("changed_map"))==14
+assert values("before_correct")==[33,40,35,37,38,35] and sum(values("before_correct"))==218
+assert values("after_correct")==[35,40,36,37,38,38] and sum(values("after_correct"))==224
+assert values("nonzero")==[4854,4859,0,4626,0,4607] and sum(values("nonzero"))==18946
+assert values("far")==[1758,1704,1936,1872,2182,1928] and sum(values("far"))==11380
+assert values("far_changed")==[1,0,0,2,0,11] and sum(values("far_changed"))==14
+assert values("transition_diff")==[4,15,0,8,0,29] and sum(values("transition_diff"))==56
+assert values("certified")==[5093,5087,5118,5090,5120,5028] and sum(values("certified"))==30536
+assert values("far_cert")==[1749,1696,1936,1863,2182,1899] and sum(values("far_cert"))==11325
+assert values("all_disagree")==[0,0,0,0,0,0] and sum(values("all_disagree"))==0
+assert sum(r["audit"]["cost"]for r in runs)==30260
+assert reach("n")==[765,836,769,769,680,697]
+assert reach("bounds")==[[[578,578,578,578],[575,575,575,575],[484,484,484,484]],[[646,647,647,647],[636,636,636,636],[551,552,552,552]],[[572,572,572,572],[580,580,580,580],[487,487,487,487]],[[593,593,593,593],[565,565,565,565],[494,494,494,494]],[[526,528,528,529],[520,521,521,522],[449,450,450,450]],[[544,544,544,545],[537,537,538,539],[458,458,458,458]]]
+assert reach("best")==[[1,0,1],[5,15,6],[0,2,0],[0,0,0],[0,0,0],[2,4,2]]
+assert index()==[16,16,0,16,0,2]
+assert upper(0)==[484,551,487,494,449,458]
+assert upper(1)==[484,552,487,494,450,458]
+assert upper(2)==[484,552,487,494,450,458]
+assert upper(3)==[484,552,487,494,450,458]
+assert series("updated","prefix")==[484,551,487,492,449,458]
+assert series("memory","prefix")==[483,549,487,494,449,456]
+assert series("matched","prefix")==[489,548,485,494,449,458]
+assert series("separate","prefix")==[484,551,487,492,449,458]
+assert series("adjust","prefix")==[489,548,485,494,449,458]
+assert series("self_direct_adjust","prefix")==[486,547,487,494,450,458]
+assert series("adapter","prefix")==[476,543,488,480,446,450]
+assert series("disabled","prefix")==[483,549,487,494,449,456]
+assert series("always","prefix")==[484,551,487,492,449,458]
+assert series("read_only","prefix")==[484,551,487,494,449,457]
+assert series("inverted","prefix")==[477,542,487,482,449,457]
+assert series("endpoint","prefix")==[484,551,486,492,444,454]
+assert series("ref_updated","prefix")==[485,549,486,491,438,449]
+assert series("cell_updated","prefix")==[487,552,487,491,440,450]
+assert series("time_updated","prefix")==[479,552,487,493,445,453]
+assert series("plan_updated","prefix")==[481,551,485,491,451,455]
+assert series("repair_updated","prefix")==[485,551,486,490,447,458]
+assert series("self_direct_matched","prefix")==[486,547,487,494,450,458]
+assert abs(fmean(series("updated","all",6))-0.4442661891601738)<1.e-11
+assert series("updated","clean")==[418,463,428,434,454,449]
+assert series("updated","bad")==[442,424,427,431,456,445]
+assert series("updated","later")==[376,336,368,373,461,436]
+assert series("updated","far")==[342,286,322,323,414,393]
+assert series("updated","prefix")==[484,551,487,492,449,458]
+assert abs(fmean(series("memory","all",6))-0.44411016101615)<1.e-11
+assert series("memory","clean")==[417,463,428,435,454,447]
+assert series("memory","bad")==[442,422,427,433,456,444]
+assert series("memory","later")==[376,336,368,374,461,435]
+assert series("memory","far")==[342,286,322,324,414,392]
+assert series("memory","prefix")==[483,549,487,494,449,456]
+assert abs(fmean(series("matched","all",6))-0.4439753737239502)<1.e-11
+assert series("matched","clean")==[420,463,425,435,453,446]
+assert series("matched","bad")==[444,421,430,431,456,447]
+assert series("matched","later")==[375,336,370,372,460,435]
+assert series("matched","far")==[341,286,324,322,412,393]
+assert series("matched","prefix")==[489,548,485,494,449,458]
+assert abs(fmean(series("read_only","all",6))-0.4441310078168521)<1.e-11
+assert series("read_only","clean")==[418,463,428,435,454,448]
+assert series("read_only","bad")==[442,424,427,433,456,444]
+assert series("read_only","later")==[376,336,368,374,461,435]
+assert series("read_only","far")==[342,286,322,324,414,392]
+assert series("read_only","prefix")==[484,551,487,494,449,457]
+assert abs(fmean(series("separate","all",6))-0.44426623931719506)<1.e-11
+assert series("separate","clean")==[418,463,428,434,454,449]
+assert series("separate","bad")==[442,424,427,431,456,445]
+assert series("separate","later")==[376,336,368,373,461,436]
+assert series("separate","far")==[342,286,322,323,414,393]
+assert series("separate","prefix")==[484,551,487,492,449,458]
+assert abs(fmean(series("adjust","all",6))-0.4439753737239502)<1.e-11
+assert series("adjust","clean")==[420,463,425,435,453,446]
+assert series("adjust","bad")==[444,421,430,431,456,447]
+assert series("adjust","later")==[375,336,370,372,460,435]
+assert series("adjust","far")==[341,286,324,322,412,393]
+assert series("adjust","prefix")==[489,548,485,494,449,458]
+assert abs(fmean(series("adapter","all",6))-0.45162864580635714)<1.e-11
+assert series("adapter","clean")==[411,450,430,424,439,437]
+assert series("adapter","bad")==[438,419,423,425,458,443]
+assert series("adapter","later")==[373,326,365,369,451,430]
+assert series("adapter","far")==[340,275,319,321,405,385]
+assert series("adapter","prefix")==[476,543,488,480,446,450]
+assert abs(fmean(series("repair_updated","all",6))-0.4417567771802681)<1.e-11
+assert series("repair_updated","clean")==[418,463,428,434,454,449]
+assert series("repair_updated","bad")==[445,424,428,431,454,448]
+assert series("repair_updated","later")==[378,336,370,375,461,439]
+assert series("repair_updated","far")==[343,286,323,324,414,394]
+assert series("repair_updated","prefix")==[485,551,486,490,447,458]
+assert abs(fmean(series("always","all",6))-0.4445931452209099)<1.e-11
+assert series("always","clean")==[418,463,428,434,454,448]
+assert series("always","bad")==[443,423,427,431,456,445]
+assert series("always","later")==[377,335,368,373,461,435]
+assert series("always","far")==[343,285,322,323,414,392]
+assert series("always","prefix")==[484,551,487,492,449,458]
+assert [r["prefix"]["n"]for r in runs]==[765,836,769,769,680,697]
+assert [r["later"]["n"]for r in runs]==[515,444,511,511,600,583]
+assert [r["next"]["n"]for r in runs]==[64,64,64,64,64,64]
+assert [r["far"]["n"]for r in runs]==[451,380,447,447,536,519]
+assert values("clean_opportunities")[4:]==[304,302]
+assert values("clean_base_chosen")[4:]==[158,152]
+assert values("clean_base_eligible")[4:]==[136,124]
+assert values("clean_base_used")[4:]==[0,124]
+assert values("clean_archive_chosen")[4:]==[146,150]
+assert values("clean_archive_eligible")[4:]==[71,94]
+assert values("clean_archive_used")[4:]==[0,94]
+assert values("clean_open")[4:]==[207,218]
+assert values("clean_active")[4:]==[0,218]
+assert values("bad_opportunities")[4:]==[312,331]
+assert values("bad_base_chosen")[4:]==[139,152]
+assert values("bad_base_eligible")[4:]==[118,127]
+assert values("bad_base_used")[4:]==[0,127]
+assert values("bad_archive_chosen")[4:]==[173,179]
+assert values("bad_archive_eligible")[4:]==[69,101]
+assert values("bad_archive_used")[4:]==[0,101]
+assert values("bad_open")[4:]==[187,228]
+assert values("bad_active")[4:]==[0,228]
+assert values("control_hit")[4:]==[449,457]
+assert values("control_gain")[4:]==[1,2]
+assert values("control_loss")[4:]==[1,1]
+assert values("local_changed")[4:]==[21,18]
+assert values("local_can")[4:]==[412,421]
+assert values("local_hit")[4:]==[409,419]
+assert values("local_extra")[4:]==[0,0]
+assert values("local_miss")[4:]==[3,2]
+assert values("local_base")[4:]==[2,1]
+assert values("local_retained")[4:]==[409,419]
+assert [card(r,"unconditional")[2]for r in runs[2:]]==[851,865,908,891]
+assert [c["n"]for c in values("training")]==[837,819,787,789,798,839]
+
+assert sum(reach("n"))==4516
+assert sum(r["later"]["n"]for r in runs)==3164
+assert sum(r["far"]["n"]for r in runs)==2780
+assert sum(r["next"]["n"]for r in runs)==384
+assert all(card(r,"separate")[3]==0 for r in runs)
+assert [r["leave"]["matched"]for r in runs[4:]]==[[-1,-2,-2],[2,-5,-2]]
+assert runs[5]["all"]["scores"]["read_only"][3:6]==[2,0,2]
+assert runs[3]["all"]["scores"]["read_only"][3:6]==[3,3,0]
+assert [runs[5][g]["scores"]["updated"][2]for g in ("before","at","next","far")]==[414,44,43,393]
+assert [runs[5][g]["scores"]["read_only"][2]for g in ("before","at","next","far")]==[413,44,43,392]
+assert [runs[5][g]["scores"]["matched"][2]for g in ("before","at","next","far")]==[414,44,42,393]
+assert sum(20*64+5*r["prefix"]["n"]for r in runs)==30260
+assert sum(card(r,"read_only")[2]for r in runs)==5272
+assert [r["prefix"]["n"]for r in runs]==[765,836,769,769,680,697]
+assert sum(r["all"]["n"]for r in runs)==7680
+assert sum(card(r,"matched")[6]<card(r,"updated")[6]for r in runs)==5
+assert card(runs[-1],"matched")[4:6]==[3,4]
+
+for i,pair in enumerate(reports):
+ for j,r in enumerate(pair):print(chr(65+i),j+1,json.dumps(r,sort_keys=True))
+PY
+```
+
+#### 다음에는 확인 전에도 상태를 합칠 수 있는지 시험한다
+
+가설을 다시 살리는 규칙이 실제 답을 바꾼 경우는 적었다. 다음 시험에서는 가설별 상태를 언제까지 따로 유지해야 하는지 확인한다. 같은 질문과 관측에서 처음부터 합치거나, 도중에 합치거나, 확인 뒤까지 유지한 경로를 비교한다. 상태를 합칠 때 어떤 정보가 사라지는지, 그 뒤 다시 필요해진 정보를 얼마나 적은 비용으로 남길 수 있는지 검산한다. 선택기가 별도로 여섯 상태를 계산하거나 접두를 재생하는 비용도 포함한다. 동일한 압축을 허용한 직접 계산과 비용을 맞춰 평가한다. 이번 실패만으로 관계 기억의 가능성 전체를 기각하지 않는다.
