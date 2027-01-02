@@ -138,8 +138,8 @@ def encode(tag):
     return Gates(h, layer, proj, norm), lengths
 
 
-def distill(gates, examples, post, steps=450):
-    torch.manual_seed(494401001)
+def distill(gates, examples, post, steps=450, seed=494401001):
+    torch.manual_seed(seed)
     network = Write(gates.x.size(1), len(gates.idx), post)
     optim = torch.optim.AdamW(
         network.parameters(), lr=0.005, weight_decay=0.001, foreach=False
@@ -148,7 +148,7 @@ def distill(gates, examples, post, steps=450):
     memory = torch.tensor([v[1] for v in examples])
     target = torch.tensor([v[2] for v in examples])
     gaps = torch.tensor([list(v[3]) + [0.0] * (3 - len(v[3])) for v in examples])
-    rng = torch.Generator().manual_seed(494401002)
+    rng = torch.Generator().manual_seed(seed + 1)
     for _ in range(steps):
         idx = torch.randint(len(examples), (128,), generator=rng)
         row = ids[idx] + 3 * torch.randint(2, (128,), generator=rng)
