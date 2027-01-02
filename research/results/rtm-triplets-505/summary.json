@@ -1,0 +1,422 @@
+[
+  {
+    "checks": {
+      "a_switched": 1536,
+      "b_switched": 0,
+      "exact_subset": 96,
+      "external_difference": 0,
+      "fully_correct": 96,
+      "only_a": 1536,
+      "restored": 1536,
+      "state_replaced": 96
+    },
+    "counts": {
+      "corrected": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "exchanged": {
+        "a": 0,
+        "b": 1536,
+        "both": 0,
+        "probes": 4608
+      },
+      "external": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "fixed": {
+        "a": 1152,
+        "b": 1152,
+        "both": 960,
+        "probes": 4608
+      },
+      "limited": {
+        "a": 768,
+        "b": 768,
+        "both": 384,
+        "probes": 4608
+      },
+      "lookup0": {
+        "a": 768,
+        "b": 768,
+        "both": 384,
+        "probes": 0
+      },
+      "lookup1": {
+        "a": 768,
+        "b": 768,
+        "both": 384,
+        "probes": 1536
+      },
+      "lookup2": {
+        "a": 1024,
+        "b": 1024,
+        "both": 768,
+        "probes": 3072
+      },
+      "lookup3": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "memory": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "misbound": {
+        "a": 768,
+        "b": 768,
+        "both": 768,
+        "probes": 4608
+      },
+      "reapplied": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "retrained": {
+        "a": 768,
+        "b": 768,
+        "both": 384,
+        "probes": 4608
+      },
+      "separate": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "withdrawn": {
+        "a": 0,
+        "b": 1536,
+        "both": 0,
+        "probes": 4608
+      }
+    },
+    "final_control_loss": 1.3862943613844192,
+    "final_loss": 0.0010825390264744212,
+    "max_probability_error": 0.0,
+    "n": 1536,
+    "seed": 505201001,
+    "sha256": "6c38d8d8b0625c2849e595dc6fcfea4d7d5df890bd04a5cea13b829b8defe41e",
+    "tests": {
+      "at_ceiling": true,
+      "causal": true,
+      "external": true,
+      "reduced": true,
+      "restored": true
+    },
+    "untrained_n": 1024,
+    "untrained_pairs": {
+      "corrected": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "exchanged": {
+        "a": 0,
+        "b": 1024,
+        "both": 0,
+        "probes": 3072
+      },
+      "external": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "fixed": {
+        "a": 768,
+        "b": 768,
+        "both": 640,
+        "probes": 3072
+      },
+      "limited": {
+        "a": 512,
+        "b": 512,
+        "both": 256,
+        "probes": 3072
+      },
+      "lookup0": {
+        "a": 512,
+        "b": 512,
+        "both": 256,
+        "probes": 0
+      },
+      "lookup1": {
+        "a": 512,
+        "b": 512,
+        "both": 256,
+        "probes": 1024
+      },
+      "lookup2": {
+        "a": 704,
+        "b": 704,
+        "both": 512,
+        "probes": 2048
+      },
+      "lookup3": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "memory": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "misbound": {
+        "a": 512,
+        "b": 512,
+        "both": 512,
+        "probes": 3072
+      },
+      "reapplied": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "retrained": {
+        "a": 512,
+        "b": 512,
+        "both": 256,
+        "probes": 3072
+      },
+      "separate": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "withdrawn": {
+        "a": 0,
+        "b": 1024,
+        "both": 0,
+        "probes": 3072
+      }
+    }
+  },
+  {
+    "checks": {
+      "a_switched": 1536,
+      "b_switched": 0,
+      "exact_subset": 96,
+      "external_difference": 0,
+      "fully_correct": 96,
+      "only_a": 1536,
+      "restored": 1536,
+      "state_replaced": 96
+    },
+    "counts": {
+      "corrected": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "exchanged": {
+        "a": 0,
+        "b": 1536,
+        "both": 0,
+        "probes": 4608
+      },
+      "external": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "fixed": {
+        "a": 1152,
+        "b": 1152,
+        "both": 960,
+        "probes": 4608
+      },
+      "limited": {
+        "a": 768,
+        "b": 768,
+        "both": 384,
+        "probes": 4608
+      },
+      "lookup0": {
+        "a": 768,
+        "b": 768,
+        "both": 384,
+        "probes": 0
+      },
+      "lookup1": {
+        "a": 768,
+        "b": 768,
+        "both": 384,
+        "probes": 1536
+      },
+      "lookup2": {
+        "a": 1024,
+        "b": 1024,
+        "both": 768,
+        "probes": 3072
+      },
+      "lookup3": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "memory": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "misbound": {
+        "a": 768,
+        "b": 768,
+        "both": 768,
+        "probes": 4608
+      },
+      "reapplied": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "retrained": {
+        "a": 768,
+        "b": 768,
+        "both": 384,
+        "probes": 4608
+      },
+      "separate": {
+        "a": 1536,
+        "b": 1536,
+        "both": 1536,
+        "probes": 4608
+      },
+      "withdrawn": {
+        "a": 0,
+        "b": 1536,
+        "both": 0,
+        "probes": 4608
+      }
+    },
+    "final_control_loss": 1.3862943621856212,
+    "final_loss": 0.0015439569821327289,
+    "max_probability_error": 0.0,
+    "n": 1536,
+    "seed": 505201002,
+    "sha256": "d55650749c6d1383ee9b478ffa037622315bac61a032430b650d3a651baf239f",
+    "tests": {
+      "at_ceiling": true,
+      "causal": true,
+      "external": true,
+      "reduced": true,
+      "restored": true
+    },
+    "untrained_n": 1024,
+    "untrained_pairs": {
+      "corrected": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "exchanged": {
+        "a": 0,
+        "b": 1024,
+        "both": 0,
+        "probes": 3072
+      },
+      "external": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "fixed": {
+        "a": 768,
+        "b": 768,
+        "both": 640,
+        "probes": 3072
+      },
+      "limited": {
+        "a": 512,
+        "b": 512,
+        "both": 256,
+        "probes": 3072
+      },
+      "lookup0": {
+        "a": 512,
+        "b": 512,
+        "both": 256,
+        "probes": 0
+      },
+      "lookup1": {
+        "a": 512,
+        "b": 512,
+        "both": 256,
+        "probes": 1024
+      },
+      "lookup2": {
+        "a": 704,
+        "b": 704,
+        "both": 512,
+        "probes": 2048
+      },
+      "lookup3": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "memory": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "misbound": {
+        "a": 512,
+        "b": 512,
+        "both": 512,
+        "probes": 3072
+      },
+      "reapplied": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "retrained": {
+        "a": 512,
+        "b": 512,
+        "both": 256,
+        "probes": 3072
+      },
+      "separate": {
+        "a": 1024,
+        "b": 1024,
+        "both": 1024,
+        "probes": 3072
+      },
+      "withdrawn": {
+        "a": 0,
+        "b": 1024,
+        "both": 0,
+        "probes": 3072
+      }
+    }
+  }
+]
