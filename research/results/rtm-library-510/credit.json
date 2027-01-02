@@ -1,0 +1,162 @@
+[
+  {
+    "alerts": {
+      "current": {
+        "actual": 8,
+        "alerts": 82,
+        "one": 2,
+        "ten": 3
+      },
+      "inside": {
+        "actual": 7,
+        "alerts": 59,
+        "one": 2,
+        "ten": 2
+      },
+      "linear": {
+        "actual": 3,
+        "alerts": 22,
+        "one": 2,
+        "ten": 2
+      }
+    },
+    "coverage": {
+      "1": {
+        "any_control": 28,
+        "inside": 13,
+        "pair_base": 0,
+        "pair_gain": 0,
+        "pairs": 18,
+        "unique": 2
+      },
+      "10": {
+        "any_control": 81,
+        "inside": 53,
+        "pair_base": 8,
+        "pair_gain": 0,
+        "pairs": 18,
+        "unique": 0
+      },
+      "5": {
+        "any_control": 62,
+        "inside": 34,
+        "pair_base": 5,
+        "pair_gain": 0,
+        "pairs": 18,
+        "unique": 0
+      }
+    },
+    "events": 213,
+    "projects": 23,
+    "sensitivity": {
+      "current": {
+        "interval": [
+          -0.031121077396584294,
+          0.007454088049764374
+        ],
+        "mean": -0.011156440217357195
+      },
+      "late": {
+        "interval": [
+          -0.019413235474437022,
+          0.019195190319223166
+        ],
+        "mean": -3.0351234031529322e-05
+      },
+      "linear": {
+        "interval": [
+          -0.016088488700864084,
+          0.023003578179652682
+        ],
+        "mean": 0.003740694088409326
+      },
+      "removed": {
+        "interval": [
+          -0.013976762837082072,
+          0.03287225516445928
+        ],
+        "mean": 0.009420590206648882
+      }
+    }
+  },
+  {
+    "alerts": {
+      "current": {
+        "actual": 82,
+        "alerts": 747,
+        "one": 3,
+        "ten": 12
+      },
+      "inside": {
+        "actual": 67,
+        "alerts": 560,
+        "one": 1,
+        "ten": 16
+      },
+      "linear": {
+        "actual": 122,
+        "alerts": 1114,
+        "one": 5,
+        "ten": 24
+      }
+    },
+    "coverage": {
+      "1": {
+        "any_control": 15,
+        "inside": 6,
+        "pair_base": 1,
+        "pair_gain": 0,
+        "pairs": 15,
+        "unique": 0
+      },
+      "10": {
+        "any_control": 65,
+        "inside": 39,
+        "pair_base": 3,
+        "pair_gain": 0,
+        "pairs": 15,
+        "unique": 0
+      },
+      "5": {
+        "any_control": 49,
+        "inside": 25,
+        "pair_base": 3,
+        "pair_gain": 0,
+        "pairs": 15,
+        "unique": 1
+      }
+    },
+    "events": 181,
+    "projects": 22,
+    "sensitivity": {
+      "current": {
+        "interval": [
+          -0.006941508940706752,
+          0.006061063705890641
+        ],
+        "mean": -0.0006809278090699219
+      },
+      "late": {
+        "interval": [
+          -0.00565112170317358,
+          0.01808858580628388
+        ],
+        "mean": 0.004040255913762635
+      },
+      "linear": {
+        "interval": [
+          -0.019863019767036576,
+          0.003930255395835719
+        ],
+        "mean": -0.00631785806184775
+      },
+      "removed": {
+        "interval": [
+          0.004889095189695326,
+          0.03744119897865943
+        ],
+        "mean": 0.01977939871514608
+      }
+    }
+  }
+]
