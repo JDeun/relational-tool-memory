@@ -118,7 +118,7 @@ Kulkarni 외의 [MASSIVE-Agents](https://aclanthology.org/2025.findings-emnlp.10
 | 학습한 관계가 다음 관측을 처리하는 연산부터 바꾸면 제한된 관측에서 이득이 생긴다 | [VariBAD](https://arxiv.org/abs/1910.08348)와 [공개 코드](https://github.com/lmzintgraf/varibad) · [테스트 시점 학습](https://arxiv.org/abs/2407.04620)과 [PyTorch 구현](https://github.com/test-time-training/ttt-lm-pytorch) | 다음 관측을 읽기 전에 작은 내부 가중치를 갱신한다. 같은 표현을 쓰는 외부 회귀, 확률 추정, 갱신 정지, 이력 섞기, 사후 판독과 비교한다. 다음 행동이 바뀌지 않는 배선은 제외한다. |
 | 검증 행동이 상대의 정책까지 바꾸면 과거 경험을 약화해야 한다 | [협업 연구](https://arxiv.org/abs/1910.05789) · [Overcooked-AI 전이 코드](https://github.com/HumanCompatibleAI/overcooked_ai/blob/master/src/overcooked_ai_py/mdp/overcooked_mdp.py) | 모의 상대의 일시 우회와 지속적 역할 변경을 구분한다. 같은 관측에서 변화점 추론과 행동별 공동 계획을 허용한다. 배달 수, 충돌, 이전 정책으로 복귀하는 지연을 함께 본다. |
 
-세 번째 행은 [소형 신경망의 검사 선택과 원인 추론](active-failure.md)으로 시험했다. 마지막 행은 다음 연구 계획이다. [Alchemy 설치 파일](https://github.com/google-deepmind/dm_alchemy/blob/master/setup.py)은 이 맥의 Python 3.13 환경에 없는 `imp`를 불러온다. 소형 검산은 별도 구현으로 진행했고 공식 벤치마크 결과에 포함하지 않는다. 협업 실험도 모의 환경으로 한정한다. 고객 트래픽과 실제 운영 변경은 다루지 않는다.
+세 번째 행은 [소형 신경망의 검사 선택과 원인 추론](active-failure.md)으로 시험했다. 마지막 행은 [상대가 배치를 바꾸는 협업](interactive-partners.md)으로 시험했다. [Alchemy 설치 파일](https://github.com/google-deepmind/dm_alchemy/blob/master/setup.py)은 이 맥의 Python 3.13 환경에 없는 `imp`를 불러온다. 소형 검산은 별도 구현으로 진행했고 공식 벤치마크 결과에 포함하지 않는다. 협업 실험도 모의 환경으로 한정한다. 고객 트래픽과 실제 운영 변경은 다루지 않는다.
 
 ## 검사 선택이 다음 관측을 바꾸는 상황
 
@@ -129,3 +129,15 @@ Kulkarni 외의 [MASSIVE-Agents](https://aclanthology.org/2025.findings-emnlp.10
 1. 모의 협업에서 일시적인 방해, 상대의 지속적인 역할 변경과 잘못 기록한 관측이 유사한 행동으로 보이는 경우를 만든다. 조건 변화는 다양한 시점에 일어나게 하고 양쪽에 같은 증거만 제공한다.
 2. 상대에게 확인하거나 길을 비켜 주는 행동이 이후 상황을 바꾸게 한다. 행동 후의 관측이 모델의 다음 입력 처리를 바꾸는지 확인한다. 전체 이력을 다시 조회하거나 실제 상대의 숨은 상태를 미리 제공하지 않는다.
 3. 직접 계산도 잘못된 기록과 관측 오독을 가정하고 상대의 변화점·후속 반응을 추론할 수 있어야 한다. 같은 비용에서 검사 정책을 맞춘 뒤 다시 비교한다. 이력 보존, 정정과 후속 업무 성과, 무관한 업무 손실을 나눠 평가한다.
+
+## 같은 시험의 반복을 피하는 세 가지 연구 방향
+
+[492회차](interactive-partners.md)에서 협업 중 두 작업을 모두 마친 경우는 1,024건 중 직접 계산과 EmbeddingGemma 내부 결합이 각각 709건, Qwen3 내부 결합이 608건이었다. 우회 해제 검사를 모두에게 똑같이 시킨 별도 평가에서 직접 계산은 764건, 내부 결합은 512건과 511건을 맞혔다. 직접 계산에 유리한 반전 규칙이 있었고 Qwen3의 선택된 게이트는 실제 출력도 거의 바꾸지 못했다. 이제 **무슨 관측이 필요한지, 어떤 구조가 관계를 배울 수 있는지, 어디서 실제 계산을 덜 할 수 있는지**를 독립적으로 확인한다.
+
+| 질문 | 근거와 시도 | 언제 해당 방향을 접는가 |
+| --- | --- | --- |
+| 외부 도구의 규칙이 정말 바뀌었나? | [JSON Schema 적합성 검사](https://github.com/json-schema-org/JSON-Schema-Test-Suite)와 [python-jsonschema](https://python-jsonschema.readthedocs.io/en/stable/validate/)를 활용해 같은 요청을 여러 규격에서 실제로 실행한다. 유지된 규칙과 변경된 규칙을 나누고, 한 작업에서 얻은 증거가 다른 기능의 예측을 고치는지 본다. | 허용된 관측으로 구별할 수 없거나 직접 계산이 전부 맞히는 조건은 정확도 경주에서 제외하고 한계 검증용으로 보존한다. |
+| 도구 이름과 역할을 바꿔도 학습한 관계가 유지되는가? | [Other-Play](https://arxiv.org/abs/2003.02979)와 [Deep Sets](https://arxiv.org/abs/1703.06114)를 참고한다. 교정 이력에서 여러 역할의 대응을 학습한다. 처음 본 이름, 일부만 교체된 대응, 잘못된 증거의 철회까지 시험한다. 같은 대응 가설과 대칭성을 쓰는 직접 할당 계산 및 기억 제거와 비교한다. | 고정 이름이나 한쪽에만 제공한 규칙 덕분에 이겼거나 단순한 외부 대응표가 동률이면 내부의 이득으로 채택하지 않는다. |
+| 관계를 기억할 때 실제로 실행할 연산이 달라지는가? | [Mixture-of-Recursions](https://arxiv.org/html/2507.10524v1)와 [토큰 선택 구현](https://github.com/raymin0223/mixture_of_recursions/blob/main/model/mor_model/token_choice_router.py)을 참고한다. 공유 블록에서 충돌·정정에 영향을 받는 사건만 모아 추가로 처리한다. 고정 깊이, 기억 제거, 외부 불확실성 및 같은 선택식을 쓰는 직접 계산도 조기 종료를 허용한다. | 마스크만 바꿔 실제 실행량이 같거나, 가중치 공유만으로 절감된 양이 전부라면 기각한다. 정확도 통과 후에만 전체 모델에서 선택과 재실행, 캐시 갱신을 포함한 총시간과 두 피크를 잰다. |
+
+다음은 실제 도구 규칙의 식별 가능성부터 확인한다. 한 과제의 결과로 다른 두 질문에 답하지 않는다. 비교를 바꾸는 새 가설이나 실제 구현 변경이 없으면 같은 과제의 층·계수·난수 탐색을 반복하지 않는다.
