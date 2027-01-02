@@ -106,3 +106,16 @@ Kulkarni 외의 [MASSIVE-Agents](https://aclanthology.org/2025.findings-emnlp.10
 - [TripPy](https://aclanthology.org/2020.sigdial-1.4/)를 참고해 현재 사용자 발화, 이전에 사용자에게 공개한 시스템 응답, 이미 저장한 다른 필드를 구분한다. 내부 도구 주석에서 값을 복사하지 않는다. 이전 정답을 주지 않고 자신의 예측을 사용한다. 정답 이력은 필요할 때만 사후 상한으로 쓴다.
 - 초기 상태에 한 번 잘못된 값을 기록한 경우와 정상 기록을 짝짓는다. 과거 근거를 신뢰할 때, 뒤의 정정으로 무효가 될 때, 정정 자체가 철회될 때, 확인 전에는 판별할 수 없을 때를 구분한다. 정답을 다시 불러 준 경우와 저장한 근거만으로 복구한 경우를 따로 기록한다. 같은 상태 기록과 확인 비용을 직접 계산에도 허용한다.
 - 다음 표본은 이번에 사용한 공개 대화 파일 001~004를 피한다. 다른 파일, 다른 서비스와 다중 서비스 대화를 다룬다면 사전 등록을 새로 하고 대화 경계를 넘는 중복부터 점검한다. 시드만 바꾸는 반복은 종료한다.
+
+## 반복을 멈추고 서로 다른 가설을 시험하는 방법
+
+매 실험의 **실패를 설명하는 원인**, **그 원인이 맞을 때만 달라져야 하는 행동**, **가장 강한 경쟁 설명**을 먼저 고정한다. 같은 과제에서 층 번호·혼합 계수·시드만 바꾸는 작업은 새로운 근거로 세지 않는다. 표본을 다시 쓸 때는 재현 또는 사후 진단으로 분리한다. 다른 방법을 일부러 불리하게 만들 필요가 있는 과제는 채택 후보에서 뺀다.
+
+| 검증할 가설 | 근거와 실험 환경 | 경쟁 설명을 가르는 검사 |
+| --- | --- | --- |
+| 과거 기록을 수정하면 그 뒤의 결정이 달라진다 | [SOM-DST](https://aclanthology.org/2020.acl-main.53/)와 [TripPy](https://aclanthology.org/2020.sigdial-1.4/)에서 가져온 [상태 추적 시험](state-revision.md) | 원래 답으로 돌아오는 비율과 실제 정답 회복을 구분한다. 외부 사건 기록으로도 복구되면 내부 기억에만 가능한 성질로 해석하지 않는다. |
+| 무엇을 확인하는지가 후속 효용을 바꾼다 | [Alchemy](https://arxiv.org/abs/2102.02926) · [기대 보상 탐색 코드](https://github.com/google-deepmind/dm_alchemy/blob/master/dm_alchemy/ideal_observer/ideal_observer.py) · [확인 비용과 원인 구분 검산](probe-choice.md) | 고정 확인이나 무조건 재확인을 이기더라도 같은 비용의 적응형 직접 정책과 비교한다. 숨은 확률을 아는 상한과 표본으로 배운 비교군을 구별한다. |
+| 학습한 관계가 다음 관측을 처리하는 연산부터 바꾸면 제한된 관측에서 이득이 생긴다 | [VariBAD](https://arxiv.org/abs/1910.08348)와 [공개 코드](https://github.com/lmzintgraf/varibad) · [테스트 시점 학습](https://arxiv.org/abs/2407.04620)과 [PyTorch 구현](https://github.com/test-time-training/ttt-lm-pytorch) | 다음 관측을 읽기 전에 작은 내부 가중치를 갱신한다. 같은 표현을 쓰는 외부 회귀, 확률 추정, 갱신 정지, 이력 섞기, 사후 판독과 비교한다. 다음 행동이 바뀌지 않는 배선은 제외한다. |
+| 검증 행동이 상대의 정책까지 바꾸면 과거 경험을 약화해야 한다 | [협업 연구](https://arxiv.org/abs/1910.05789) · [Overcooked-AI 전이 코드](https://github.com/HumanCompatibleAI/overcooked_ai/blob/master/src/overcooked_ai_py/mdp/overcooked_mdp.py) | 모의 상대의 일시 우회와 지속적 역할 변경을 구분한다. 같은 관측에서 변화점 추론과 행동별 공동 계획을 허용한다. 배달 수, 충돌, 이전 정책으로 복귀하는 지연을 함께 본다. |
+
+마지막 두 행은 새 연구 계획이다. [Alchemy 설치 파일](https://github.com/google-deepmind/dm_alchemy/blob/master/setup.py)은 이 맥의 Python 3.13 환경에 없는 `imp`를 불러온다. 소형 검산은 별도 구현으로 진행했고 공식 벤치마크 결과에 포함하지 않는다. 협업 실험도 모의 환경으로 한정한다. 고객 트래픽과 실제 운영 변경은 다루지 않는다.
