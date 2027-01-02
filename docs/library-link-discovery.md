@@ -51,3 +51,129 @@
 1. 각 최초 추가 전이의 1·5·10위에서, 11개 주 대조 중 어느 하나라도 맞힌 경우의 합집합을 구한다. 내부 경로를 추가해야 얻을 수 있는 전이 수와 프로젝트별 두 번 동시 성공의 증가를 센다. 처음 두 시점에서 각각 다른 방법을 골라도 된다고 가정한다. 정답을 미리 알아야 가능한 합집합은 조합의 상한이다. 다른 모델의 점수로 재순위화하면 이 상한은 적용되지 않는다.
 2. 프로젝트마다 MRR 차이를 하나씩 구한다. 내부 경로와 관계 삭제, 현재 관계만 사용, 선형 학습, 출력 보정 사이의 평균 차이에 대해 프로젝트 단위 복원추출을 10,000회 실시한다. 두 집합은 섞지 않는다. 시드는 A 510102001, B 510102002로 둔다. 2.5·97.5백분위수는 이 표본 가중치에 대한 민감도다. 임의로 고른 프로젝트와 사후 비교에서 모집단 유의성을 주장하지 않는다.
 3. 첫 추가 전이의 순위와 실제 사용 가능한 경보를 구분한다. 내부 경로·현재 관계만·선형 대조에 대해 경보를 낸 시점에서 새 의존성이 실제로 생겼고 그중 하나를 1위 또는 상위 10위로 추천한 수를 계산한다. 상위 두 점수 차이가 다음 버전 변화 가능성에 대한 좋은 신뢰도가 아닐 것으로 예상한다. 새 후보나 경보 기준을 같은 평가에 맞춰 고치지 않는다.
+
+## 판정
+
+**두 집합 모두 채택 기준에 미달했다.** 새로운 의존성이 생긴 394번 중 내부 순환망이 첫 추천을 맞힌 경우는 19번이었다. 현재 관계만으로 재학습하면 22번, 과거 관계까지 펼쳐 선형으로 계산하면 24번이었다. 프로젝트에 같은 비중을 둔 평균 역순위는 관계 특징을 제거한 재학습보다 높았다. 그러나 과거 순서를 쓰는 추가 효과는 두 집합에서 확인되지 않았다.
+
+[사전 점검](../research/results/rtm-library-510/protocol.json)에서 채점 가능한 각 전이의 후보는 A 149~186개, B 283~321개였다. 알려진 정답만 남아 선택이 강제되는 경우는 없었다. A에서 처음 추가한 의존성이 전부 후보 밖에 있었던 전이는 84번, 일부만 밖에 있었던 전이는 26번이었다. B는 각각 61번과 37번이다. 후보 밖에만 있던 전이는 어떤 순위 모형으로도 맞힐 수 없다. 이 경우까지 포함하면 각 전이에서 정답 하나를 찾을 수 있는 상한은 A 129/213, B 120/181이다. 전체 개별 관계 중 이미 알려진 대상의 비율 341/617과는 분모가 다르다.
+
+### 어떤 의존성이 새로 들어올까
+
+왼쪽 두 열은 각 프로젝트에서 알려진 후보가 처음 추가된 첫 전이 / 그다음 전이 / 양쪽 모두에서 1위를 맞힌 프로젝트 수다. 사이에 변화가 없는 버전이나 후보 밖의 추가가 있을 수 있다. 오른쪽 두 열은 새 의존성이 생긴 모든 전이에서 정답 하나 이상을 1·5·10위 안에 둔 횟수다. 순위에는 동점을 반영했다. 이 표는 새 의존성이 생길 시점까지 예측했다는 뜻은 아니다.
+
+| 방법 | A 첫째 / 둘째 / 모두 (18) | B 첫째 / 둘째 / 모두 (15) | A 1 / 5 / 10위 (213) | B 1 / 5 / 10위 (181) |
+|---|---:|---:|---:|---:|
+| 과거와 현재를 읽는 순환망 | 4 / 0 / 0 | 0 / 1 / 0 | 13 / 34 / 53 | 6 / 25 / 39 |
+| 현재 관계만으로 재학습 | 2 / 0 / 0 | 0 / 1 / 0 | 17 / 35 / 53 | 5 / 24 / 34 |
+| 관계 특징 제거 재학습 | 0 / 0 / 0 | 0 / 1 / 0 | 13 / 32 / 43 | 8 / 18 / 37 |
+| 직접 선형 학습 | 2 / 0 / 0 | 0 / 1 / 0 | 16 / 32 / 51 | 8 / 27 / 39 |
+| 출력 직전 관계 보정 | 2 / 0 / 0 | 0 / 0 / 0 | 15 / 34 / 47 | 6 / 24 / 39 |
+| 등장 빈도 | 2 / 1 / 0 | 1 / 1 / 0 | 9 / 32 / 45 | 9 / 26 / 39 |
+| 도입 빈도 | 0 / 0 / 0 | 0 / 0 / 0 | 13 / 33 / 45 | 2 / 12 / 24 |
+| 유사 프로젝트 | 3 / 0 / 0 | 0 / 1 / 0 | 9 / 34 / 45 | 8 / 27 / 38 |
+| 공통 이웃 | 1 / 0 / 0 | 0 / 0 / 0 | 3 / 19 / 34 | 5 / 22 / 38 |
+| 후속 도입 빈도 | 0 / 0 / 0 | 2 / 1 / 1 | 3 / 33 / 47 | 9 / 25 / 38 |
+| 최근창 | 0 / 0 / 0 | 2 / 1 / 1 | 2 / 33 / 48 | 9 / 26 / 40 |
+| 이미 등장한 연결 기억 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 평가할 때 관계 지우기 | 3 / 0 / 0 | 0 / 0 / 0 | 6 / 27 / 45 | 5 / 25 / 31 |
+| 관계 반전 | 0 / 0 / 0 | 1 / 1 / 0 | 0 / 6 / 9 | 2 / 8 / 9 |
+| 이력의 대응 오류 | 4 / 0 / 0 | 0 / 1 / 0 | 11 / 30 / 49 | 6 / 27 / 33 |
+
+A에서 내부 경로는 첫 전이를 4개 프로젝트에서 맞혔지만 두 번째는 0개였다. B에서는 첫 번째를 맞힌 프로젝트가 없었다. B의 후속 도입 빈도 및 최근창 대조는 각각 한 프로젝트에서 두 전이를 모두 맞혔다. 순위 기준을 상위 10개로 넓히면 내부 경로는 A 4개, B 3개에서 두 전이를 맞힌다. 확대 여부는 사전에 정한 1위 기준으로 판단했다.
+
+### 관계의 효과와 순서의 효과
+
+역순위는 정답 하나를 1위로 두면 1, 2위로 두면 0.5를 준다. 각 칸은 모든 최초 추가 전이의 평균 / 후보 안의 정답이 있는 전이만의 평균 / 프로젝트별 평균을 같은 비중으로 합친 값이다. 세 번째 값의 분모는 A 23개와 B 22개 프로젝트다.
+
+| 방법 | A 전체 / 후보 안 / 프로젝트 | B 전체 / 후보 안 / 프로젝트 |
+|---|---:|---:|
+| 과거와 현재를 읽는 순환망 | 0.1219 / 0.2012 / 0.1406 | 0.0931 / 0.1404 / 0.1303 |
+| 현재 관계만으로 재학습 | 0.1342 / 0.2215 / 0.1518 | 0.0932 / 0.1406 / 0.1310 |
+| 관계 특징 제거 재학습 | 0.1152 / 0.1902 / 0.1312 | 0.0880 / 0.1328 / 0.1105 |
+| 직접 선형 학습 | 0.1235 / 0.2039 / 0.1369 | 0.0987 / 0.1489 / 0.1366 |
+| 출력 직전 관계 보정 | 0.1242 / 0.2051 / 0.1406 | 0.0935 / 0.1411 / 0.1263 |
+| 등장 빈도 | 0.1009 / 0.1666 / 0.1125 | 0.1046 / 0.1577 / 0.1394 |
+| 도입 빈도 | 0.1126 / 0.1859 / 0.1290 | 0.0476 / 0.0717 / 0.0339 |
+| 유사 프로젝트 | 0.1042 / 0.1721 / 0.1163 | 0.1031 / 0.1555 / 0.1359 |
+| 공통 이웃 | 0.0642 / 0.1060 / 0.0774 | 0.0840 / 0.1267 / 0.1386 |
+| 후속 도입 빈도 | 0.0845 / 0.1395 / 0.0940 | 0.0980 / 0.1478 / 0.1454 |
+| 최근창 | 0.0794 / 0.1310 / 0.0891 | 0.1007 / 0.1519 / 0.1499 |
+| 이미 등장한 연결 기억 | 0.0069 / 0.0115 / 0.0072 | 0.0043 / 0.0065 / 0.0047 |
+| 평가할 때 관계 지우기 | 0.0815 / 0.1346 / 0.0851 | 0.0847 / 0.1277 / 0.1122 |
+| 관계 반전 | 0.0207 / 0.0342 / 0.0235 | 0.0307 / 0.0462 / 0.0358 |
+| 이력의 대응 오류 | 0.1072 / 0.1770 / 0.1113 | 0.0849 / 0.1281 / 0.1266 |
+
+관계 특징을 제거해 재학습한 경우와 비교하면 프로젝트 평균이 A에서 0.0094, B에서 0.0198 올랐다. 각각 한 프로젝트를 빼도 최소 차이가 0.0044와 0.0145였다. 하지만 현재 관계만 반복 입력한 모형과 비교하면 오히려 0.0112와 0.0007 낮았다. 오류를 주입한 두 과거 기록을 정정하면 전체 역순위는 양쪽에서 개선됐지만 B의 1위 정답은 6개로 같았다. 정정·철회·재적용에서 관계 입력과 점수를 바이트로 대조했다. 외부에서 같은 가중치를 전개한 경로와의 최대 절대 오차는 두 집합 모두 1.34 × 10⁻¹⁵ 이하였다. 모든 순위도 일치했다.
+
+### 사후 진단
+
+[별도 분석 결과](../research/results/rtm-library-510/credit.json)에서 각 수치는 내부 경로와 해당 대조의 프로젝트 평균 역순위 차이다. 괄호는 프로젝트별 복원추출의 2.5·97.5백분위수다. A에서 관계 제거 대비 개선은 어떤 프로젝트들이 뽑히는지에 따라 뒤집혔다. B에서만 그 구간이 0을 넘었다.
+
+| 대조 | A | B |
+|---|---:|---:|
+| 현재 관계만으로 재학습 | -0.0112 (-0.0311, 0.0075) | -0.0007 (-0.0069, 0.0061) |
+| 출력 직전 관계 보정 | -0.00003 (-0.0194, 0.0192) | 0.0040 (-0.0057, 0.0181) |
+| 직접 선형 학습 | 0.0037 (-0.0161, 0.0230) | -0.0063 (-0.0199, 0.0039) |
+| 관계 특징 제거 재학습 | 0.0094 (-0.0140, 0.0329) | 0.0198 (0.0049, 0.0374) |
+
+- **겹치지 않는 정답.** 11개 주 대조가 하나라도 1위로 맞힌 전이는 A 28개, B 15개다. 내부 경로를 추가하면 A에서 2개, B에서 0개가 더 생긴다. 5위 안에서는 각각 0·1개, 10위 안에서는 0·0개가 늘었다. 각 전이마다 정답을 미리 보고 방법을 바꿀 수 있다고 가정해도 두 전이 동시 성공의 추가분은 세 기준 모두 0개다. 이 결과는 방법을 골라 쓰는 것에 한정된다.
+- **경보가 맞은 경우.** 내부 경로가 경보를 낸 시점은 A 59번, B 560번이며 실제로 새 연결이 생긴 경우는 각각 7·67번이었다. 경보와 1위 추천을 함께 맞힌 것은 각각 2·1번이었다. 두 집합에서 경보 빈도가 크게 달라 훈련 때 정한 점수 차만으로는 언제 추천을 신뢰할지 결정하기 어렵다.
+- **실험의 한계.** 다른 프로젝트의 모든 버전을 참고하는 전이 시험이므로 실제 같은 날짜에 사용할 수 있었던 정보만으로 한 예측은 아니다. 이름이나 의미가 없는 새 UUID를 처음부터 생성하는 기능도 평가하지 않았다. 등록된 의존성은 실제 호출·설치·사용 성공과 다르다. 기록에 대한 정정은 인위적으로 만들었다. 새 의존 관계에 대한 자동 인과 추론이나 실제 도구에서의 경쟁 원인 구분은 이 결과로 입증되지 않는다. 이번 모형은 작은 순환망이다. 여러 언어 모델로의 이전, 일반 질의 보존과 Dory 4B의 처리 시간·두 피크 메모리는 평가하지 않았다.
+
+## 검증과 재현
+
+[자료 선정](https://github.com/JDeun/relational-tool-memory/commit/3f90e78b3b97dd69937a7c99d033b387f8c7c25f) · [평가 조건](https://github.com/JDeun/relational-tool-memory/commit/39e9305674076a56a0d644ee513935ac017c7450) · [예측 생성 코드](https://github.com/JDeun/relational-tool-memory/commit/f126a040e10fc825dc8ca3306b63230a315ded58) · [기록 A](../research/results/rtm-library-510/a.json) · [기록 B](../research/results/rtm-library-510/b.json) · [전체 집계](../research/results/rtm-library-510/summary.json) · [사후 진단 등록](https://github.com/JDeun/relational-tool-memory/commit/3baeea7c18c77d820533b9a741859f8c0c5efa0e)
+
+두 평가를 각각 새 작업 폴더에서 재현해 파일 전체가 일치함을 확인했다. 순위 배열은 익명 후보 순서에 따라 동점 그룹을 0부터 증가하는 16비트 정수로 저장한 뒤 little-endian 바이트를 base64로 표현했다. [별도 검산기](../research/evaluations/rtm_lib_verify.py)가 394개 전이의 최초 등장과 후보, 5,910개 순위 배열의 형식 및 61,950개 경보 비트를 확인했다. [독립 채점](../research/evaluations/rtm_lib_recount.py)으로 주 집계 668개 수치를 확인했다. 최초 합성 테스트에서 18개 모두 잃은 집합의 한 프로젝트 제외 차이를 −18로 잘못 예상했다. 전체 격차 −18과 한 프로젝트 제외 격차 −17을 구분하도록 테스트를 고쳤다. 예측과 채점 기준은 변경하지 않았다.
+
+저장소 루트에서 Python 3.13.13과 NumPy 2.5.5를 사용했다. 최초 자료는 GitHub 파일 조회로 받았다. 아래에서는 동일한 버전의 원문 주소나 미리 확보한 사본을 사용할 수 있다. 파일별 크기와 해시가 일치해야 한다. 실험 후 임시 폴더를 정리한다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+work=$(mktemp -d)
+out=research/results/rtm-library-510
+python - "$work/input" <<'PY'
+from pathlib import Path
+import hashlib, json, sys, urllib.request
+from rtm_lib_source import files, ROOT, SET
+
+manifest = json.loads((ROOT / "manifest.json").read_bytes())
+if SET["revision"] != manifest["revision"]:
+    raise ValueError("version mismatch")
+base = "https://raw.githubusercontent.com/JuliaRegistries/General/" + SET["revision"] + "/"
+dest = Path(sys.argv[1])
+for name in files():
+    size, digest = manifest["files"][name]
+    if not 0 <= size <= 131072:
+        raise ValueError(name)
+    path = dest / name
+    if path.exists():
+        data = path.read_bytes()
+    else:
+        with urllib.request.urlopen(base+name, timeout=30) as src:
+            data = src.read(size+1)
+    if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError(name)
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as output:
+            output.write(data)
+PY
+python -m unittest test_rtm_lib_source test_rtm_lib_audit test_rtm_lib_tasks test_rtm_lib_rank test_rtm_lib_net test_rtm_lib_trial test_rtm_lib_grade test_rtm_lib_recount test_rtm_lib_verify test_rtm_lib_credit
+python research/evaluations/rtm_lib_source.py manifest "$work/input" > "$work/manifest.json"
+python research/evaluations/rtm_lib_source.py report "$work/input" > "$work/structure.json"
+python research/evaluations/rtm_lib_tasks.py "$work/input" > "$work/protocol.json"
+python research/evaluations/rtm_lib_trial.py "$work/input" A > "$work/a.json"
+python research/evaluations/rtm_lib_trial.py "$work/input" B > "$work/b.json"
+python research/evaluations/rtm_lib_grade.py "$work/a.json" "$work/b.json" > "$work/summary.json"
+python research/evaluations/rtm_lib_recount.py "$work/a.json" "$work/b.json" "$work/summary.json"
+python research/evaluations/rtm_lib_verify.py "$work/input" "$work/a.json" "$work/b.json"
+python research/evaluations/rtm_lib_credit.py "$work/a.json" "$work/b.json" "$work/summary.json" > "$work/credit.json"
+for file in manifest structure protocol a b summary credit
+do
+    cmp "$work/$file.json" "$out/$file.json"
+done
+```
