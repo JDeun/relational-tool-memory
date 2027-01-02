@@ -1,0 +1,214 @@
+{
+  "cross_check": true,
+  "four": {
+    "bitwise": {
+      "denominator": 16,
+      "none": {
+        "both": 1,
+        "first": 4,
+        "second": 4
+      },
+      "probe": [
+        {
+          "classes": 4,
+          "endpoint": 0,
+          "max": {
+            "both": 4,
+            "first": 16,
+            "second": 4
+          }
+        },
+        {
+          "classes": 4,
+          "endpoint": 1,
+          "max": {
+            "both": 4,
+            "first": 4,
+            "second": 16
+          }
+        },
+        {
+          "classes": 16,
+          "endpoint": 2,
+          "max": {
+            "both": 16,
+            "first": 16,
+            "second": 16
+          }
+        },
+        {
+          "classes": 8,
+          "endpoint": 3,
+          "max": {
+            "both": 8,
+            "first": 16,
+            "second": 8
+          }
+        }
+      ]
+    },
+    "independent": {
+      "auxiliary_zero": true,
+      "denominator": 65536,
+      "none": {
+        "both": 256,
+        "first": 4096,
+        "second": 4096
+      },
+      "probe": [
+        {
+          "classes": 16,
+          "endpoint": 0,
+          "max": {
+            "both": 4096,
+            "first": 65536,
+            "second": 4096
+          }
+        },
+        {
+          "classes": 16,
+          "endpoint": 1,
+          "max": {
+            "both": 4096,
+            "first": 4096,
+            "second": 65536
+          }
+        },
+        {
+          "classes": 16,
+          "endpoint": 2,
+          "max": {
+            "both": 256,
+            "first": 4096,
+            "second": 4096
+          }
+        },
+        {
+          "classes": 16,
+          "endpoint": 3,
+          "max": {
+            "both": 256,
+            "first": 4096,
+            "second": 4096
+          }
+        }
+      ]
+    },
+    "whole": {
+      "denominator": 2,
+      "none": {
+        "both": 1,
+        "first": 1,
+        "second": 1
+      },
+      "probe": [
+        {
+          "classes": 2,
+          "endpoint": 0,
+          "max": {
+            "both": 2,
+            "first": 2,
+            "second": 2
+          }
+        },
+        {
+          "classes": 2,
+          "endpoint": 1,
+          "max": {
+            "both": 2,
+            "first": 2,
+            "second": 2
+          }
+        },
+        {
+          "classes": 2,
+          "endpoint": 2,
+          "max": {
+            "both": 2,
+            "first": 2,
+            "second": 2
+          }
+        },
+        {
+          "classes": 2,
+          "endpoint": 3,
+          "max": {
+            "both": 2,
+            "first": 2,
+            "second": 2
+          }
+        }
+      ]
+    }
+  },
+  "single": {
+    "denominator": 16,
+    "diagnostics": [
+      {
+        "classes": 2,
+        "identifiable": false,
+        "index": 0,
+        "is_probe": false,
+        "max": {
+          "both": 2,
+          "first": 2,
+          "second": 2
+        }
+      },
+      {
+        "classes": 2,
+        "identifiable": false,
+        "index": 1,
+        "is_probe": false,
+        "max": {
+          "both": 2,
+          "first": 2,
+          "second": 2
+        }
+      },
+      {
+        "classes": 4,
+        "identifiable": false,
+        "index": 2,
+        "is_probe": false,
+        "max": {
+          "both": 4,
+          "first": 4,
+          "second": 4
+        }
+      },
+      {
+        "classes": 2,
+        "identifiable": false,
+        "index": 3,
+        "is_probe": false,
+        "max": {
+          "both": 2,
+          "first": 2,
+          "second": 2
+        }
+      },
+      {
+        "classes": 16,
+        "identifiable": true,
+        "index": 4,
+        "is_probe": true,
+        "max": {
+          "both": 16,
+          "first": 16,
+          "second": 16
+        }
+      }
+    ],
+    "none": {
+      "both": 1,
+      "first": 1,
+      "second": 1
+    },
+    "unique": {
+      "both": 16,
+      "first": 16,
+      "second": 16
+    }
+  }
+}
