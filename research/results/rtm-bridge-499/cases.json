@@ -1,0 +1,802 @@
+{
+  "cases": [
+    {
+      "copy": 33311,
+      "edges": [
+        "P35",
+        "P140"
+      ],
+      "first": "What is the name of the current head of state in Portugal?",
+      "heads": [
+        [
+          48871,
+          619
+        ],
+        [
+          16473,
+          14910
+        ]
+      ],
+      "id": 306,
+      "names": [
+        [
+          "Marcelo Rebelo de Sousa",
+          "Joko Widodo"
+        ],
+        [
+          "Catholic Church",
+          "Islam"
+        ]
+      ],
+      "natural": "With which religion is the head of state of Portugal affiliated?",
+      "outer": "Which religion is <entity> affiliated with?",
+      "relation": "head of state",
+      "subject": "Portugal"
+    },
+    {
+      "copy": 40059,
+      "edges": [
+        "P26",
+        "P1412"
+      ],
+      "first": "Who is Eugénie de Montijo married to?",
+      "heads": [
+        [
+          69427,
+          12375
+        ],
+        [
+          8585,
+          6364
+        ]
+      ],
+      "id": 112,
+      "names": [
+        [
+          "Napoleon III",
+          "William Cavendish, 4th Duke of Devonshire"
+        ],
+        [
+          "French",
+          "English"
+        ]
+      ],
+      "natural": "Which language is the native tongue of the person who is married to Eugénie de Montijo?",
+      "outer": "What language does <entity> speak?",
+      "relation": "spouse",
+      "subject": "Eugénie de Montijo"
+    },
+    {
+      "copy": 55132,
+      "edges": [
+        "P800",
+        "P449"
+      ],
+      "first": "What is Vince Gilligan famous for?",
+      "heads": [
+        [
+          51524,
+          72744
+        ],
+        [
+          74309,
+          22642
+        ]
+      ],
+      "id": 2277,
+      "names": [
+        [
+          "Breaking Bad",
+          "Stranger Things"
+        ],
+        [
+          "AMC",
+          "Netflix"
+        ]
+      ],
+      "natural": "What is the original broadcasting network of the thing that made Vince Gilligan famous?",
+      "outer": "Who is the original broadcaster of <entity>?",
+      "relation": "notable work",
+      "subject": "Vince Gilligan"
+    },
+    {
+      "copy": 78217,
+      "edges": [
+        "P35",
+        "P69"
+      ],
+      "first": "What is the name of the current head of state in Slovenia?",
+      "heads": [
+        [
+          22918,
+          21998
+        ],
+        [
+          3822,
+          547
+        ]
+      ],
+      "id": 960,
+      "names": [
+        [
+          "Borut Pahor",
+          "Carl XVI Gustaf of Sweden"
+        ],
+        [
+          "University of Ljubljana",
+          "Uppsala University"
+        ]
+      ],
+      "natural": "Which university is the alma mater of the current head of state in Slovenia?",
+      "outer": "Which university was <entity> educated at?",
+      "relation": "head of state",
+      "subject": "Slovenia"
+    },
+    {
+      "copy": 7401,
+      "edges": [
+        "P170",
+        "P106"
+      ],
+      "first": "Who was Macbeth created by?",
+      "heads": [
+        [
+          12375,
+          18336
+        ],
+        [
+          98368,
+          29481
+        ]
+      ],
+      "id": 2684,
+      "names": [
+        [
+          "William Shakespeare",
+          "Diego Velázquez"
+        ],
+        [
+          "playwright",
+          "painter"
+        ]
+      ],
+      "natural": "What is the profession or field of the person who created Macbeth?",
+      "outer": "What kind of work does <entity> do?",
+      "relation": "creator",
+      "subject": "Macbeth"
+    },
+    {
+      "copy": 92256,
+      "edges": [
+        "P50",
+        "P136"
+      ],
+      "first": "Who is the author of Thumbelina?",
+      "heads": [
+        [
+          24807,
+          51929
+        ],
+        [
+          44486,
+          22358
+        ]
+      ],
+      "id": 980,
+      "names": [
+        [
+          "Hans Christian Andersen",
+          "Aristophanes"
+        ],
+        [
+          "fairy tale",
+          "comedy"
+        ]
+      ],
+      "natural": "What type of music does the author of Thumbelina play?",
+      "outer": "What type of music does <entity> play?",
+      "relation": "author",
+      "subject": "Thumbelina"
+    },
+    {
+      "copy": 55139,
+      "edges": [
+        "P170",
+        "P108"
+      ],
+      "first": "Who was Abe Sapien created by?",
+      "heads": [
+        [
+          11268,
+          13615
+        ],
+        [
+          12258,
+          99123
+        ]
+      ],
+      "id": 90,
+      "names": [
+        [
+          "Mike Mignola",
+          "Andrew Stanton"
+        ],
+        [
+          "Dark Horse Comics",
+          "Pixar"
+        ]
+      ],
+      "natural": "Who is the employer of the creator of Abe Sapien?",
+      "outer": "Who is the employer of <entity>?",
+      "relation": "creator",
+      "subject": "Abe Sapien"
+    },
+    {
+      "copy": 576,
+      "edges": [
+        "P50",
+        "P108"
+      ],
+      "first": "Who is the author of The Singularity Is Near?",
+      "heads": [
+        [
+          13255,
+          21891
+        ],
+        [
+          5085,
+          3822
+        ]
+      ],
+      "id": 2956,
+      "names": [
+        [
+          "Ray Kurzweil",
+          "Edward Abbey"
+        ],
+        [
+          "Google",
+          "University of Arizona"
+        ]
+      ],
+      "natural": "Where does the author of The Singularity Is Near work?",
+      "outer": "Who is the employer of <entity>?",
+      "relation": "author",
+      "subject": "The Singularity Is Near"
+    },
+    {
+      "copy": 33194,
+      "edges": [
+        "P40",
+        "P106"
+      ],
+      "first": "Who is Jawaharlal Nehru's child?",
+      "heads": [
+        [
+          2263,
+          36273
+        ],
+        [
+          35938,
+          19240
+        ]
+      ],
+      "id": 2042,
+      "names": [
+        [
+          "Indira Gandhi",
+          "Pete Maravich"
+        ],
+        [
+          "politician",
+          "basketball player"
+        ]
+      ],
+      "natural": "What field of work is the child of Jawaharlal Nehru involved in?",
+      "outer": "What kind of work does <entity> do?",
+      "relation": "child",
+      "subject": "Jawaharlal Nehru"
+    },
+    {
+      "copy": 19078,
+      "edges": [
+        "P488",
+        "P27"
+      ],
+      "first": "Who is the chairperson of Foreign Affairs Council?",
+      "heads": [
+        [
+          21099,
+          17092
+        ],
+        [
+          15344,
+          48964
+        ]
+      ],
+      "id": 2568,
+      "names": [
+        [
+          "Federica Mogherini",
+          "Sher Bahadur Deuba"
+        ],
+        [
+          "Italy",
+          "Nepal"
+        ]
+      ],
+      "natural": "What is the country of citizenship of the chairperson of Foreign Affairs Council?",
+      "outer": "What is the country of citizenship of <entity>?",
+      "relation": "chairperson",
+      "subject": "Foreign Affairs Council"
+    },
+    {
+      "copy": 64451,
+      "edges": [
+        "P50",
+        "P1412"
+      ],
+      "first": "Who is the author of Carrie?",
+      "heads": [
+        [
+          18095,
+          2655
+        ],
+        [
+          6364,
+          386
+        ]
+      ],
+      "id": 2954,
+      "names": [
+        [
+          "Stephen King",
+          "Te Rauparaha"
+        ],
+        [
+          "English",
+          "Māori"
+        ]
+      ],
+      "natural": "Which language does the author of Carrie speak?",
+      "outer": "What language does <entity> speak?",
+      "relation": "author",
+      "subject": "Carrie"
+    },
+    {
+      "copy": 25867,
+      "edges": [
+        "P170",
+        "P27"
+      ],
+      "first": "Who was Gordon Gekko created by?",
+      "heads": [
+        [
+          30246,
+          19017
+        ],
+        [
+          3639,
+          6323
+        ]
+      ],
+      "id": 260,
+      "names": [
+        [
+          "Oliver Stone",
+          "Nobuhiro Watsuki"
+        ],
+        [
+          "United States of America",
+          "Japan"
+        ]
+      ],
+      "natural": "What is the nationality of the person who created Gordon Gekko?",
+      "outer": "What is the country of citizenship of <entity>?",
+      "relation": "creator",
+      "subject": "Gordon Gekko"
+    },
+    {
+      "copy": 9795,
+      "edges": [
+        "P6",
+        "P1412"
+      ],
+      "first": "What is the name of the current head of the Monti Cabinet government?",
+      "heads": [
+        [
+          23381,
+          730
+        ],
+        [
+          14811,
+          44621
+        ]
+      ],
+      "id": 938,
+      "names": [
+        [
+          "Mario Monti",
+          "Kåre Willoch"
+        ],
+        [
+          "Italian",
+          "Norwegian"
+        ]
+      ],
+      "natural": "What is the language of the current leader of the Monti Cabinet government?",
+      "outer": "What language does <entity> speak?",
+      "relation": "head of government",
+      "subject": "Monti Cabinet"
+    },
+    {
+      "copy": 38324,
+      "edges": [
+        "P112",
+        "P1412"
+      ],
+      "first": "Who founded Dell Inc.?",
+      "heads": [
+        [
+          7937,
+          1345
+        ],
+        [
+          6364,
+          5938
+        ]
+      ],
+      "id": 618,
+      "names": [
+        [
+          "Michael Dell",
+          "Sepp Dietrich"
+        ],
+        [
+          "English",
+          "German"
+        ]
+      ],
+      "natural": "What language is spoken by the founder of Dell Inc.?",
+      "outer": "What language does <entity> speak?",
+      "relation": "founded by",
+      "subject": "Dell Inc."
+    },
+    {
+      "copy": 97902,
+      "edges": [
+        "P170",
+        "P1412"
+      ],
+      "first": "Who was Sailor Neptune created by?",
+      "heads": [
+        [
+          12812,
+          58961
+        ],
+        [
+          10769,
+          8585
+        ]
+      ],
+      "id": 1080,
+      "names": [
+        [
+          "Naoko Takeuchi",
+          "Alexis de Tocqueville"
+        ],
+        [
+          "Japanese",
+          "French"
+        ]
+      ],
+      "natural": "What is the language of the creator of Sailor Neptune?",
+      "outer": "What language does <entity> speak?",
+      "relation": "creator",
+      "subject": "Sailor Neptune"
+    },
+    {
+      "copy": 39696,
+      "edges": [
+        "P50",
+        "P20"
+      ],
+      "first": "Who is the author of Nicholas Nickleby?",
+      "heads": [
+        [
+          14927,
+          20731
+        ],
+        [
+          479,
+          47506
+        ]
+      ],
+      "id": 2910,
+      "names": [
+        [
+          "Charles Dickens",
+          "Elizabeth Barrett Browning"
+        ],
+        [
+          "Gads Hill Place",
+          "Florence"
+        ]
+      ],
+      "natural": "In which city did the author of Nicholas Nickleby die?",
+      "outer": "Which city did <entity> die in?",
+      "relation": "author",
+      "subject": "Nicholas Nickleby"
+    },
+    {
+      "copy": 576,
+      "edges": [
+        "P50",
+        "P937"
+      ],
+      "first": "Who is the author of The Snow Queen?",
+      "heads": [
+        [
+          24807,
+          41492
+        ],
+        [
+          63061,
+          7148
+        ]
+      ],
+      "id": 658,
+      "names": [
+        [
+          "Hans Christian Andersen",
+          "Alfred, Lord Tennyson"
+        ],
+        [
+          "Copenhagen",
+          "London"
+        ]
+      ],
+      "natural": "What city was the workplace of the author of The Snow Queen?",
+      "outer": "Which city did <entity> work in?",
+      "relation": "author",
+      "subject": "The Snow Queen"
+    },
+    {
+      "copy": 26659,
+      "edges": [
+        "P50",
+        "P19"
+      ],
+      "first": "Who is the author of Letter from Birmingham Jail?",
+      "heads": [
+        [
+          11565,
+          328
+        ],
+        [
+          19440,
+          393
+        ]
+      ],
+      "id": 2455,
+      "names": [
+        [
+          "Martin Luther King Jr.",
+          "Sigmund Freud"
+        ],
+        [
+          "Atlanta",
+          "Příbor"
+        ]
+      ],
+      "natural": "What city is the hometown of the author of Letter from Birmingham Jail?",
+      "outer": "Which city was <entity> born in?",
+      "relation": "author",
+      "subject": "Letter from Birmingham Jail"
+    },
+    {
+      "copy": 35757,
+      "edges": [
+        "P800",
+        "P170"
+      ],
+      "first": "What is Jamie-Lynn Sigler famous for?",
+      "heads": [
+        [
+          576,
+          23080
+        ],
+        [
+          6798,
+          619
+        ]
+      ],
+      "id": 2027,
+      "names": [
+        [
+          "The Sopranos",
+          "Angel"
+        ],
+        [
+          "David Chase",
+          "Joss Whedon"
+        ]
+      ],
+      "natural": "Who is the maker of what Jamie-Lynn Sigler is known for?",
+      "outer": "Who was <entity> created by?",
+      "relation": "notable work",
+      "subject": "Jamie-Lynn Sigler"
+    },
+    {
+      "copy": 9449,
+      "edges": [
+        "P50",
+        "P26"
+      ],
+      "first": "Who is the author of Under the Dome?",
+      "heads": [
+        [
+          18095,
+          9857
+        ],
+        [
+          15139,
+          10244
+        ]
+      ],
+      "id": 470,
+      "names": [
+        [
+          "Stephen King",
+          "George Boole"
+        ],
+        [
+          "Tabitha King",
+          "Mary Everest Boole"
+        ]
+      ],
+      "natural": "What is the name of the person married to the author of Under the Dome?",
+      "outer": "Who is <entity> married to?",
+      "relation": "author",
+      "subject": "Under the Dome"
+    },
+    {
+      "copy": 47649,
+      "edges": [
+        "P27",
+        "P37"
+      ],
+      "first": "What is the country of citizenship of Sue Grafton?",
+      "heads": [
+        [
+          3639,
+          18753
+        ],
+        [
+          3693,
+          33625
+        ]
+      ],
+      "id": 2740,
+      "names": [
+        [
+          "United States of America",
+          "Ukraine"
+        ],
+        [
+          "American English",
+          "Ukrainian"
+        ]
+      ],
+      "natural": "What is the language of the country that Sue Grafton is a citizen of?",
+      "outer": "What is the official language of <entity>?",
+      "relation": "country of citizenship",
+      "subject": "Sue Grafton"
+    },
+    {
+      "copy": 15044,
+      "edges": [
+        "P50",
+        "P136"
+      ],
+      "first": "Who is the author of Children of Dune?",
+      "heads": [
+        [
+          9270,
+          82521
+        ],
+        [
+          8038,
+          3908
+        ]
+      ],
+      "id": 1387,
+      "names": [
+        [
+          "Frank Herbert",
+          "Veronica Roth"
+        ],
+        [
+          "science fiction",
+          "young adult literature"
+        ]
+      ],
+      "natural": "What type of music does the author of Children of Dune play?",
+      "outer": "What type of music does <entity> play?",
+      "relation": "author",
+      "subject": "Children of Dune"
+    },
+    {
+      "copy": 220,
+      "edges": [
+        "P50",
+        "P19"
+      ],
+      "first": "Who is the author of 1984?",
+      "heads": [
+        [
+          9857,
+          19305
+        ],
+        [
+          18977,
+          91187
+        ]
+      ],
+      "id": 1817,
+      "names": [
+        [
+          "George Orwell",
+          "Constantine VII"
+        ],
+        [
+          "Motihari",
+          "Constantinople"
+        ]
+      ],
+      "natural": "What city is the hometown of the author of 1984?",
+      "outer": "Which city was <entity> born in?",
+      "relation": "author",
+      "subject": "1984"
+    }
+  ],
+  "credit": "MQuAKE-Remastered, https://huggingface.co/datasets/henryzhongsc/MQuAKE-Remastered, https://creativecommons.org/licenses/by/4.0/ . Adapted counterfactual research subset with masked templates and token IDs. Fictional edits.",
+  "excluded": {
+    "first_token": 1,
+    "shape": 664,
+    "split": 2312
+  },
+  "pages": {
+    "0": "dbe3c175865821bb0c584edeb990d24b4af63e84e9f17b287bc409bb03e90b51",
+    "100": "68245194d011ef73bda73759615136374dce267e49250577e615bef2651de99e",
+    "1000": "435fde441e16d3fb36ffcba7aecfe9e13fee96cf5a332ab15b904eeba008df6f",
+    "1100": "87e606e32447bab0b3fa75961971b610fcc839b381b3a60c70a21148e900d70a",
+    "1200": "677bd59b0a03e135caab7d9b8a43959d7ac9c4b81e89361ba72bab8af81ffef6",
+    "1300": "a5c2dee29fde3800853051c77ae8fa21a54cc55ce8b58034b557ab9a989f0d58",
+    "1400": "60103fa6a148fe23e4536f1ada13c9d23c34a31c92fdda733c5ffcae7d660c8c",
+    "1500": "de9fc6020a94d428d4b6b18c331fce8b9152e7316e53686c1289878d07c87f8e",
+    "1600": "271a64d71a6c29cad5643d5127d594ec4868477884b1978e2c2c8fc1a5217385",
+    "1700": "861961e4ea707eb01145cf8d0913bb54dcc0b98efebbedf1b0b91006648780ce",
+    "1800": "5ac057bddffec8232a2c23d6c7bbfb4bce0325e3e935b0ab169f1b594ad5c51e",
+    "1900": "706490b3ccf2863d1b9eee5f1c5a9b316dbdacc97ef5874623e553719c865f3a",
+    "200": "c6bf0bd73fa446ca32d652173adf42a408d51b2fc13499cb359a178847cbaae9",
+    "2000": "b29fc278fa26995928f8652954069223aedea25ca93d4c4aa094ef394c4e445c",
+    "2100": "ba98e5c408b367054e847947ea3f7af5b0ff813ac65d6eb43111923c83e530be",
+    "2200": "764e457cdd9b72ee06b9b736f231f5543262490d9acb761988cad89960332302",
+    "2300": "93e5a4a749f5af7667d5e1ae4def924e385534377da5a050d63230183c4b09e2",
+    "2400": "c37dbd42c5974cfeea850aaf2a1550dfdcf238bb64e1af12c2fec222aef30148",
+    "2500": "6b32cae6b1e211553192e131024c3bad706f0cfd8677b29576369d2944738706",
+    "2600": "02565dbb943048c4cad191d10a9516dd418c702fb7053c90884dccfbb7b0fbe6",
+    "2700": "cb5281adae1f8a9dd3d88d1d282f19d642ade029f28404b40acb80ecbf5eecdb",
+    "2800": "ccec6ed824c9b7b497577dc8a23571e123f8da649964aeb4629e7eb2cc183498",
+    "2900": "7bc0b15b676b73ddf7c72b40a579812a1604057e79bb969e22c8ab9240b0f5af",
+    "300": "5a0d03170cfd6bcab30b1c9b671acec87607f9d1b3cfb6f374314c94609c3279",
+    "400": "08687b31e2d1175b2ad0d5a8750055ef96e2f8149e3bf2d13e44e0ddb88657ef",
+    "500": "f96d8a2adb7dd4d9233fd93dad117fd3880bae8f525dace2aed56c656259f4df",
+    "600": "5648e15169d1ce6f6caae4a98b88e52482f90be214ec150748a875a644cbf8c7",
+    "700": "958d23239dba9bef884b28956952098e419549d322d3e4dbb8804e91008a8492",
+    "800": "cedee46489a525e4693fe5175d498ad217f2687f7e8dec123aed1bcb3fd0b75b",
+    "900": "93ecc5792d6f2de6d1a0cf2851649c7d885a0f9711f735f9979480beba0086ae"
+  },
+  "url": "https://datasets-server.huggingface.co/rows?dataset=henryzhongsc%2FMQuAKE-Remastered&config=default&split=CF6334&offset={}&length=100"
+}
