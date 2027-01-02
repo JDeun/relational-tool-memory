@@ -1,0 +1,1156 @@
+{
+  "a": {
+    "inside": {
+      "both": [
+        372,
+        367
+      ],
+      "cases": [
+        {
+          "index": 33,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": 1,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 85,
+          "paths": [
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 86,
+          "paths": [
+            {
+              "action": 0,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                0,
+                1
+              ]
+            },
+            {
+              "action": 2,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 116,
+          "paths": [
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            1
+          ]
+        },
+        {
+          "index": 127,
+          "paths": [
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 130,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": 2,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 169,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 193,
+          "paths": [
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 198,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": 1,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 213,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 244,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": 0,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 295,
+          "paths": [
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": 0,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 320,
+          "paths": [
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                1,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 330,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 340,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 346,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": 2,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            1
+          ]
+        },
+        {
+          "index": 364,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 381,
+          "paths": [
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                0,
+                1
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 387,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 409,
+          "paths": [
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 455,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": 2,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 490,
+          "paths": [
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            1
+          ]
+        }
+      ],
+      "depth_changed": 256,
+      "fees": [
+        22.25,
+        22.92
+      ],
+      "gained": 2,
+      "lost": 7,
+      "pair_changed": 14,
+      "prob_changed": 256,
+      "probe_changed": 19
+    },
+    "two": {
+      "both": [
+        369,
+        369
+      ],
+      "cases": [],
+      "depth_changed": 0,
+      "fees": [
+        22.37,
+        22.37
+      ],
+      "gained": 0,
+      "lost": 0,
+      "pair_changed": 0,
+      "prob_changed": 0,
+      "probe_changed": 0
+    }
+  },
+  "b": {
+    "inside": {
+      "both": [
+        362,
+        361
+      ],
+      "cases": [
+        {
+          "index": 38,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                1,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 39,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": 1,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 65,
+          "paths": [
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 69,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 89,
+          "paths": [
+            {
+              "action": 0,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 141,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            },
+            {
+              "action": 1,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            1
+          ]
+        },
+        {
+          "index": 162,
+          "paths": [
+            {
+              "action": 2,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 164,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                0,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 178,
+          "paths": [
+            {
+              "action": 2,
+              "answer": 0,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            0
+          ]
+        },
+        {
+          "index": 201,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                0,
+                0
+              ]
+            },
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 261,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                0,
+                1
+              ]
+            },
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            1
+          ]
+        },
+        {
+          "index": 292,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                1,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 342,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": 2,
+              "answer": 0,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 343,
+          "paths": [
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 347,
+          "paths": [
+            {
+              "action": 0,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 357,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                0
+              ]
+            },
+            {
+              "action": 2,
+              "answer": 1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            0
+          ]
+        },
+        {
+          "index": 448,
+          "paths": [
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                1,
+                0
+              ]
+            }
+          ],
+          "truth": [
+            1,
+            1
+          ]
+        },
+        {
+          "index": 503,
+          "paths": [
+            {
+              "action": 1,
+              "answer": 1,
+              "depth": 3,
+              "pair": [
+                1,
+                1
+              ]
+            },
+            {
+              "action": -1,
+              "answer": -1,
+              "depth": 1,
+              "pair": [
+                0,
+                1
+              ]
+            }
+          ],
+          "truth": [
+            0,
+            1
+          ]
+        }
+      ],
+      "depth_changed": 256,
+      "fees": [
+        18.89,
+        19.13
+      ],
+      "gained": 2,
+      "lost": 3,
+      "pair_changed": 6,
+      "prob_changed": 256,
+      "probe_changed": 15
+    },
+    "two": {
+      "both": [
+        361,
+        361
+      ],
+      "cases": [],
+      "depth_changed": 0,
+      "fees": [
+        17.86,
+        17.86
+      ],
+      "gained": 0,
+      "lost": 0,
+      "pair_changed": 0,
+      "prob_changed": 0,
+      "probe_changed": 0
+    }
+  }
+}
