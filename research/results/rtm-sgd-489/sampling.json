@@ -1,0 +1,91 @@
+{
+  "source": {
+    "dev/dialogues_001.json": "fe3a8ed9e160c15e20e7cfd16d03734b4473df0d3864f2ad687ea9eeee5eea52",
+    "dev/dialogues_002.json": "fcbc8ba411ed8b3e0b06dff31819dc366f6bc6d228e021053920365e11004b03",
+    "dev/dialogues_003.json": "5915cea36b77de920fbd66569333db2395626ec465ba23e2f0caa77fba2e5dae",
+    "dev/dialogues_004.json": "d379a5149a86304a22162531e122ff9a7b8e9e46178789a5170e0a7091dd2bbf",
+    "dev/schema.json": "8fee8b1211500a4a1fb071765150e3267d20148bcad72a22c04bb1fdcd649366",
+    "sgd_x/data/v5/dev/schema.json": "aabc078710de511a021766eb062a2158a748a44d557f831382840ec0ae5487e2",
+    "sgd_x/data/v5/test/schema.json": "922c950c94001996229cf93cbdcc6d6dbc2822df6ba1d20b9d4287c87b901773",
+    "test/dialogues_001.json": "1fa13b0fe607100bc66ed15e0490df9c52a2cec087ca9733e0f506755eef0ada",
+    "test/dialogues_002.json": "b3b2a2596fad9146e96e4e1aa288f975332e2c7a3153bb2379d75e8d71c35a20",
+    "test/dialogues_003.json": "b595a04f7848aed76d11e82250089023e42a6e5ce047c78b8ddd0f4856dcbecb",
+    "test/dialogues_004.json": "5468f85dd867c7cc825aa6918980dd3142c95c926d685a56803b91cd2d3eb379",
+    "test/schema.json": "0b4af32e01695aec4788681fe6b22fb7ee908907269f5ac7167d01f4c4132bcb",
+    "train/dialogues_001.json": "5ce28a6e656bc88c1da29c983d243d5a81eb37de92698da3864d1cf02894ca24",
+    "train/dialogues_002.json": "56a06f9762593b27f5b34225de4ce37da5e83c9c5747e56bca2899f147d88b3e",
+    "train/dialogues_003.json": "aae3d8d141c8c36bc5268ca573044b4e82d4534947c169d951a1f229b9852029",
+    "train/dialogues_004.json": "4f4aa821e01d7d9efd44c2e89264d37e428045e7058bf3b3c6be0eaec09eddce",
+    "train/schema.json": "97b6c21673aa7e5c2d1ceef52aa35170c565223cdcbf33bb24c69739bda04a82"
+  },
+  "splits": {
+    "dev": {
+      "available": 5,
+      "counts": {
+        "bytes": 8373,
+        "inactive": 474,
+        "kept": 181,
+        "new": 51,
+        "probes": 712,
+        "replaced": 6,
+        "users": 85,
+        "utterances": 170
+      },
+      "digest": "027b1fff073dd08fe693ac995cd3743024685a1625f14553cf98b78fe420afa2",
+      "picked": {
+        "Alarm_1": 3,
+        "Banks_2": 3,
+        "Flights_3": 2,
+        "Restaurants_2": 2,
+        "Services_4": 2
+      },
+      "rows": 12,
+      "skipped": 0
+    },
+    "test": {
+      "available": 6,
+      "counts": {
+        "bytes": 5525,
+        "inactive": 337,
+        "kept": 106,
+        "new": 48,
+        "probes": 492,
+        "replaced": 1,
+        "users": 53,
+        "utterances": 106
+      },
+      "digest": "8616809db1da9769124f131f09808be4e74bc4a4074161559dc507574616b949",
+      "picked": {
+        "Buses_3": 2,
+        "Events_3": 2,
+        "Flights_4": 2,
+        "Hotels_4": 2,
+        "Music_3": 2,
+        "RentalCars_3": 2
+      },
+      "rows": 12,
+      "skipped": 0
+    },
+    "train": {
+      "available": 3,
+      "counts": {
+        "bytes": 22239,
+        "inactive": 1326,
+        "kept": 549,
+        "new": 124,
+        "probes": 2029,
+        "replaced": 30,
+        "users": 236,
+        "utterances": 472
+      },
+      "digest": "2103103b7bd3da5c575691175253a63b44743b2599b10ae3cbb8574dddbb92c3",
+      "picked": {
+        "Events_2": 11,
+        "Media_1": 11,
+        "Restaurants_1": 10
+      },
+      "rows": 32,
+      "skipped": 0
+    }
+  }
+}
