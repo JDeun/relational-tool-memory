@@ -36,7 +36,7 @@ def digest(x):
 
 
 def check_gate(raw, proof, dev, names, prefix):
-    m = proof[prefix]
+    m = proof[{"mid": "mid", "late": "last"}[prefix]]
     gate = np.array(m["strength"])
     assert gate.shape == (len(raw["zero"]),)
     for i, (near, score, strength) in enumerate(
