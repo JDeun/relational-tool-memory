@@ -70,7 +70,31 @@ class StreamTest(unittest.TestCase):
         line = b"0 0 0 -1\n"
         for chunk in (1, 100):
             with self.assertRaisesRegex(ValueError, "duplicate"):
-                _read(BytesIO(line + line), (2, 3, 2), chunk)
+                _read(BytesIO(line * 3), (2, 3, 2), chunk)
+            for rev in [False, True]:
+                rows = [
+                    b"0 0 0 4",
+                    b"0 1 0 2",
+                    b"0 0 0 3",
+                    b"0 1 0 2",
+                    b"0 0 1 -1",
+                    b"0 0 1 4",
+                ]
+                if rev:
+                    rows.reverse()
+                arr, m = _read(BytesIO(b"\n".join(rows)), (2, 3, 2), chunk)
+                self.assertEqual(
+                    (
+                        m["unique"],
+                        m["absent"],
+                        m["equal_duplicates"],
+                        m["conflicts"],
+                        m["usable"],
+                    ),
+                    (3, 9, 1, 2, 1),
+                )
+                self.assertEqual(np.isfinite(arr).sum(), 1)
+                self.assertEqual(arr[0, 0, 1], 2)
         for data in (b"1 1 1 2", b"0 0 0 4\n2 3 2 1", b"0 0 3 1", b"0 -1 0 1"):
             with self.assertRaises(ValueError):
                 _read(BytesIO(data), (2, 3, 2), 7)

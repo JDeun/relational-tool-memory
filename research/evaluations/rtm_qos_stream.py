@@ -80,14 +80,16 @@ def _base(lo, hi, size):
 
 def _read(stream, dims, chunk):
     users, services, times = dims
-    # +inf means no row has been seen. NaN means a reported nonpositive value.
+    # +inf means no row yet. -inf marks disagreement. Keep raw finite values
+    # until compaction so the duplicate rule also applies to nonpositive rows.
     # Keep one spare cell on each axis until the first or last endpoint is known.
     store = np.full((users + 1, times + 1, services + 1), np.inf, dtype=np.float64)
     flat = store.ravel()
     lo = np.array(dims)
     hi = np.full(3, -1)
     digest = hashlib.sha256()
-    total = positive = negative = 0
+    total = positive = negative = conflicts = 0
+    doubled = set()
     for rows in _rows(stream, digest, chunk):
         ids = rows[:, :3]
         if (ids < 0).any() or (ids > dims).any():
@@ -99,12 +101,23 @@ def _read(stream, dims, chunk):
         hi = np.maximum(hi, labels.max(axis=0))
         u, s, t = labels.T
         idx = (u * (times + 1) + t) * (services + 1) + s
-        ordered = np.sort(idx)
-        if (ordered[1:] == ordered[:-1]).any() or not np.isposinf(flat[idx]).all():
-            raise ValueError("duplicate coordinate")
         latency = rows[:, 3]
         valid = latency > 0
-        flat[idx] = np.where(valid, latency, np.nan)
+        order = np.argsort(idx, kind="stable")
+        keys = idx[order]
+        first = np.r_[True, keys[1:] != keys[:-1]]
+        # First write each unseen coordinate once. Resolve only repeat rows
+        # individually, including repeats spanning a stream chunk boundary.
+        fresh = first & np.isposinf(flat[keys])
+        flat[keys[fresh]] = latency[order[fresh]]
+        for j in order[~fresh]:
+            slot = int(idx[j])
+            if slot in doubled:
+                raise ValueError("more than two entries at a duplicate coordinate")
+            doubled.add(slot)
+            if flat[slot] != latency[j]:
+                conflicts += 1
+                flat[slot] = -np.inf
         total += len(idx)
         positive += int(valid.sum())
         negative += int(np.count_nonzero(latency < 0))
@@ -114,10 +127,12 @@ def _read(stream, dims, chunk):
     out = flat[: users * times * services].reshape(users, times, services)
     # Each destination starts at or before its source, never past a later source.
     # Copy one complete row to cover partial overlap and avoid a second full tensor.
+    usable = 0
     for i in range(users):
         for j in range(times):
             row = store[i + user, j + time, service : service + services].copy()
-            row[np.isposinf(row)] = np.nan
+            row[(~np.isfinite(row)) | (row <= 0)] = np.nan
+            usable += int(np.isfinite(row).sum())
             out[i, j] = row
     return out, {
         "member_sha256": digest.hexdigest(),
@@ -126,7 +141,11 @@ def _read(stream, dims, chunk):
         "nonpositive": total - positive,
         "negative": negative,
         "zero": total - positive - negative,
-        "absent": out.size - total,
+        "unique": total - len(doubled),
+        "equal_duplicates": len(doubled) - conflicts,
+        "conflicts": conflicts,
+        "usable": usable,
+        "absent": out.size - total + len(doubled),
         "bases": {"user": user, "service": service, "time": time},
         "shape": list(out.shape),
     }
