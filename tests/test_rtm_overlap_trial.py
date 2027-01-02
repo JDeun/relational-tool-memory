@@ -42,6 +42,7 @@ class TrialTest(unittest.TestCase):
             np.arange(16) % 2,
         )
         self.assertEqual(v["undo"], 16)
+        self.assertEqual(v["withdraw_and_reapply"], 16)
         self.assertEqual(v["isolated"], 16)
 
     def test_blindness(self):

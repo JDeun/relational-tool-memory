@@ -6,7 +6,8 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
-_SPLITS = {"train": (0, 2, 5, 7), "A": (1, 6), "B": (3, 4)}
+_SPLITS = {"train": (0, 1, 4, 7), "A": (2, 6), "B": (3, 5)}
+_INITIAL = {"train": (0, 2, 5, 7), "A": (1, 6), "B": (3, 4)}
 _USUAL = (128, 64, 64, 64, 64, 64, 0)
 _SHIFTED = (32, 144, 144, 32, 32, 16, 48)
 _PROBES = range(14)
@@ -137,7 +138,7 @@ def _summarize(outcomes, priors):
     }
 
 
-def verify(catalog):
+def verify(catalog, *, initial=False):
     """Reconstruct the panel and optimize joint hits given each historical state."""
     _check(type(catalog) is dict and set(catalog) == set(_SPLITS), "catalog")
     outcomes = {tag: _validate(catalog[tag]) for tag in _SPLITS}
@@ -152,7 +153,7 @@ def verify(catalog):
         "uniform probe ceilings",
     )
     result = {"uniform": uniform}
-    for tag, residues in _SPLITS.items():
+    for tag, residues in (_INITIAL if initial else _SPLITS).items():
         priors = {
             old: _prior(tag, old)
             for old in range(64)
@@ -163,7 +164,9 @@ def verify(catalog):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2 and sys.argv[2:] != ["--initial"]:
         raise ValueError("expected catalog.json")
-    result = verify(json.loads(Path(sys.argv[1]).read_bytes()))
+    result = verify(
+        json.loads(Path(sys.argv[1]).read_bytes()), initial=len(sys.argv) == 3
+    )
     print(json.dumps(result, sort_keys=True, separators=(",", ":")))

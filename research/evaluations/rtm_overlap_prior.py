@@ -4,7 +4,7 @@ import numpy as np
 
 
 def support(tag):
-    splits = {"train": {0, 2, 5, 7}, "A": {1, 6}, "B": {3, 4}}
+    splits = {"train": {0, 1, 4, 7}, "A": {2, 6}, "B": {3, 5}}
     return [i for i in range(64) if (i % 8 - i // 8) % 8 in splits[tag]]
 
 

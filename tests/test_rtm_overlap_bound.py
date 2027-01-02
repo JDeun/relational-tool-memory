@@ -54,8 +54,13 @@ class OverlapBoundTests(unittest.TestCase):
             for i, metric in enumerate(("none", "one", "fixed", "adaptive")):
                 self.assertEqual(section[metric], sum(row[i] for row in table.values()))
         self.assertEqual(members, set(map(str, range(64))))
-        self.assertIn("1", self.result["A"]["per_old"])
+        self.assertIn("2", self.result["A"]["per_old"])
         self.assertIn("12", self.result["B"]["per_old"])
+
+    def test_bidirectional(self):
+        for tag in ("train", "A", "B"):
+            members = set(map(int, self.result[tag]["per_old"]))
+            self.assertEqual(members, {8 * (i % 8) + i // 8 for i in members})
 
     def test_collisions_and_wraparound(self):
         self.assertEqual(_prior("train", 63), [1] * 63 + [449])

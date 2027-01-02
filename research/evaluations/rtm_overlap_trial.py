@@ -1,13 +1,14 @@
 """Shared two-test trial. A policy sees the old record and the two returned bits only."""
 
 import json
+import random
 import sys
 from pathlib import Path
 
 import numpy as np
 from rtm_overlap_memory import Bank, Encoder, Memory, Ridge, design, training
 from rtm_overlap_policy import Plan
-from rtm_overlap_prior import Direct, empirical, recover, schedule, support
+from rtm_overlap_prior import Direct, bind, empirical, recover, schedule, support
 from rtm_overlap_tool import Session
 
 NAMES = {"A": ("fir", "oak"), "B": ("red", "blue")}
@@ -16,10 +17,18 @@ STATIC = ("oracle", "fixed", "uniform", "stale", "marginal", "program")
 
 def histories(records, backend):
     result = []
+    rng = random.Random({"A": 513101001, "B": 513101002}[backend])
     for old in support(backend):
         record = records[old]
         key = recover(record, NAMES[backend], old % 14)
         assert key == recover(record, ("v", "u"), 13 - old % 14) == old
+        names = rng.sample(range(1000000), 2)
+        events = [(names[k // 7], k % 7, hit) for k, hit in enumerate(record["hits"])]
+        rng.shuffle(events)
+        assert bind(names, events) == key
+        assert key not in support("train") and (key % 8) * 8 + key // 8 not in support(
+            "train"
+        )
         result.append(key)
     return result
 
@@ -48,6 +57,7 @@ def corrections(keys, bank, plan, i, a):
         "prefixes": 0,
         "undo": 0,
         "isolated": 0,
+        "withdraw_and_reapply": 0,
         "choice_changed": 0,
         "prediction_changed": 0,
     }
@@ -55,6 +65,7 @@ def corrections(keys, bank, plan, i, a):
         set(zip(keys.tolist(), i.tolist(), a.tolist(), strict=True))
     ):
         m = Memory(bank, k)
+        initial = m.snapshot()
         untouched = m.slots[act // 7]
 
         def decision(flag, m=m, act=act, untouched=untouched):
@@ -69,7 +80,11 @@ def corrections(keys, bank, plan, i, a):
         corrected = decision(bit)
         undone = decision(1 - bit)
         redone = decision(bit)
-        for r, s in ((erroneous, undone), (corrected, redone)):
+        m.remove(act)
+        assert np.array_equal(initial, m.snapshot()) and not m.events
+        replay = decision(bit)
+        report["withdraw_and_reapply"] += 1
+        for r, s in ((erroneous, undone), (corrected, redone), (corrected, replay)):
             assert np.array_equal(r[0], s[0]) and r[1:] == s[1:]
         report["prefixes"] += 1
         report["isolated"] += 1
