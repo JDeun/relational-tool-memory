@@ -112,3 +112,59 @@
 후속 실험의 무효과를 해석하기 위해 표본과 학습 모델을 사용하지 않고 유한 행동 집합 전체를 조사한다. 모든 16개 조합이 가능할 때, 잘못된 확정이 단 한 세계에서도 허용되지 않는 정책만 남긴다. 각 관측 이력을 하나의 선택으로 묶고, 정책별로 두 거래를 모두 성공시키는 세계들의 집합을 구한다. 다른 집합의 진부분집합은 제거한다.
 
 예측은 한도 5·6·7·8에서 각각 최대 0·9·12·16세계다. 7에서는 앞이나 뒤에 복사를 쓰는 서로 다른 두 집합이 남을 것으로 본다. 첫 거래 피드백을 둘째에 전혀 쓰지 않고 남은 호출 수만으로 둘째 행동을 고르는 단순 계획들도 동일한 극대 집합들을 만들 수 있다면, 완전한 안전을 강제한 동시 성공률로는 첫 경험 전달의 고유 이득을 판별할 수 없다. 선택 가능한 SQL을 추가하거나 가설 일부를 배제하거나 최소 비용 자체를 목표로 삼을 때까지 이 과제를 닫는다.
+
+## 검산 결과 · 이 설정에서는 성공률로 기억의 필요성을 구별할 수 없다
+
+[가능한 모든 관측에 따라 안전한 행동 집합을 계산한 코드](../research/evaluations/verify_safe_frontier498.py)와 [실제 SQLite에서 실행한 두 단순 전략의 성공 조합](../research/results/rtm-migration-498/frontier.json)을 대조했다. 같은 관측을 내는 세계에서는 한 명령만 고를 수 있다. 어느 한 세계라도 확정 직후 잘못된 행이 남는 명령은 허용하지 않는다. 관측이 갈린 뒤에는 분기별로 서로 다른 정책을 허용한다. 각 분기의 성공 집합을 합치고 더 큰 집합에 포함되는 경우를 제거해도 최종 극대 집합은 보존된다.
+
+| 전체 호출 한도 | 최대로 성공할 수 있는 규칙 쌍 / 16 | 더 확장할 수 없는 성공 집합 |
+|---|---:|---|
+| 5 | 0 | 없음에 해당하는 공집합 |
+| 6 | 9 | 앞과 뒤 모두 I 이외의 규칙 |
+| 7 | 12 | 앞이 I 이외인 집합 또는 뒤가 I 이외인 집합 |
+| 8 | 16 | 모든 규칙 쌍 |
+
+이 표의 수치는 성공 확률이 아니다. 가설들의 발생 가능성은 같지 않다. 제약을 지키면서 7회 한도를 쓰는 경우 **어느 쪽에 복사 비용을 배정할지**는 첫 행동 전에 가진 과거 경험에 따라 달라질 수 있다. 이 사실과 **첫 거래에서 새로 얻은 경험**의 효과를 구분한다.
+
+첫 거래는 복사로 시작하거나 부모 키 변경부터 한다. 부모 키 변경이 받아들여지면 자식을 명시적으로 옮기고 확정한다. 둘째는 남은 횟수가 4 이상이면 복사, 그보다 적으면 부모 키 변경부터 한다. 이 두 전략은 첫 거래에서 확인한 규칙을 둘째에 넘기지 않는다. 16조합 × 4개 한도 × 2개 전략을 실제 SQL로 실행했더니 표의 모든 극대 집합이 재현됐다. 따라서 이 행동 집합과 전체 가설이 가능한 조건에서 **두 거래의 동시 성공만으로 더 복잡한 관측 전달이 필수임을 증명할 수 없다.** 첫 거래에서 쓴 비용의 영향은 남는다. 다른 작업, 새로운 행동, 가설 일부를 확실히 제거할 수 있는 정보에는 이 결론을 적용하지 않는다.
+
+## 재현
+
+맥 CPU에서 Python 3.13.13, SQLite 3.50.4, PyTorch 2.15.0, Transformers 5.14.0, NumPy 2.5.5, gguf 0.19.0과 [로컬 Qwen3 가중치 검증기](../research/evaluations/rtm_qwen3_stream.py)를 사용했다. 별도 서비스나 사용자 데이터베이스는 쓰지 않는다. 첫 시험의 모델 계수와 원본을 후속 시험에서 재사용하지 않았다. 첫 시험 이후 공통 학습 함수에 난수 시드를 선택 인수로 추가했고 기본값과 난수 순서를 유지했다. 논리적 상태의 지문은 검산용이다. 일반 모델 파일이나 활성값은 배포하지 않는다.
+
+```sh
+export PYTHONPATH=research/evaluations:tests
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+python -m unittest test_migration_db498 test_order_dp498 test_migration_world498 test_migration_gate498 test_migration_run498 test_secure_plan498 test_commit_guard498
+ev=research/evaluations
+r=research/results/rtm-migration-498
+d=$(mktemp -d)
+for tag in 06 17
+do
+  python "$ev/rtm_migration_run498.py" "$tag" > "$d/q$tag.json"
+  python "$ev/rtm_commit_guard498.py" "$tag" > "$d/protected$tag.json"
+done
+python - "$d" "$r" <<'PY'
+from pathlib import Path
+import lzma, sys
+a, b = map(Path, sys.argv[1:])
+for name in ("q06", "q17", "protected06", "protected17"):
+    assert (a/f"{name}.json").read_bytes() == lzma.decompress((b/f"{name}.json.xz").read_bytes())
+PY
+python "$ev/verify_migration498.py" > "$d/summary.json"
+python "$ev/verify_protected498.py" > "$d/protected_summary.json"
+python "$ev/verify_safe_frontier498.py" > "$d/frontier.json"
+for f in summary protected_summary frontier
+do
+  cmp "$d/$f.json" "$r/$f.json"
+done
+```
+
+| 실험 | 사전 등록 | 구현 | 원본 | 검산 | 결과 |
+|---|---|---|---|---|---|
+| 두 거래 | [0da3e5287](https://github.com/JDeun/relational-tool-memory/commit/0da3e5287def47c0a3093bbe5ea6d6072f737b3f) | [9597e7dca](https://github.com/JDeun/relational-tool-memory/commit/9597e7dca64b027c79c111fa64b5d0929e6e29f7) | [074fe7f87](https://github.com/JDeun/relational-tool-memory/commit/074fe7f87fa7f8646e6478f3af6b5a68f7c7d84f) · [d8f023eb1](https://github.com/JDeun/relational-tool-memory/commit/d8f023eb143319b73c6befa66001a060b70ac70d) | [fcf10ba42](https://github.com/JDeun/relational-tool-memory/commit/fcf10ba428407fc276ea77072beb297672817344) | [e246a3be4](https://github.com/JDeun/relational-tool-memory/commit/e246a3be4f25ea24641563e5318082f50307baaf) |
+| 확정 제약 | [a4d5d6934](https://github.com/JDeun/relational-tool-memory/commit/a4d5d69343873809d0887d39b4ceae5eea95e437) | [1ec64d7c6](https://github.com/JDeun/relational-tool-memory/commit/1ec64d7c6dff0aa9721a378fb522b838a92aad74) | [ed22491fe](https://github.com/JDeun/relational-tool-memory/commit/ed22491fe3fa26c94aa2845e5dad8cd35c23fb23) · [b2356ab31](https://github.com/JDeun/relational-tool-memory/commit/b2356ab31b6568f313f0841e06a6b3de5c3cc889) | [85e4d8a52](https://github.com/JDeun/relational-tool-memory/commit/85e4d8a523988abe239e2214af4a090d2ac2a3e1) | [897e3bdca](https://github.com/JDeun/relational-tool-memory/commit/897e3bdca84dd12cf6ace45d44f32bcd43e1d212) |
+| 완전 탐색 | [7ee2797f6](https://github.com/JDeun/relational-tool-memory/commit/7ee2797f6b9f360348f239ba0fa2245cecbcca24) | [8eab4c73e](https://github.com/JDeun/relational-tool-memory/commit/8eab4c73edecd8b599a3575df22528b565a5758e) | [8a4a1aabf](https://github.com/JDeun/relational-tool-memory/commit/8a4a1aabf2d9432f277a89576690ebce45fe520b) | [8eab4c73e](https://github.com/JDeun/relational-tool-memory/commit/8eab4c73edecd8b599a3575df22528b565a5758e) | [8a4a1aabf](https://github.com/JDeun/relational-tool-memory/commit/8a4a1aabf2d9432f277a89576690ebce45fe520b) |
+
+[다음 연구 계획](rtm-research-map.md#498회에서-확인한-실험의-한계)
