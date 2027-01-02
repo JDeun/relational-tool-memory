@@ -201792,3 +201792,634 @@ MISTYDALECROW 466701001~8, DAWNCOASTIBIS 466801001~8. C. 앞선 A와 B의 평가
 모든 예측을 고정한 뒤에만 채점한다. 사전 등록과 코드 고정을 분리하고 두 평가의 원본을 각각 연구 브랜치에 올린 후 독립 실행으로 복원한 바이트가 일치해야 결과를 연다. 맥의 공간 제약에 따라 새 후보와 지정 대조의 원시 예측, 전이 검산용 상태와 학습 기록만 저장한다. 선별 검사는 채택을 거부하는 데 사용할 수 있다. 통과하더라도 기존 전체 대조와 정정, 일반화 검증을 대체할 수 없다. 기존 채택 조건은 두 평가에서 전체 및 한 배선씩 제외한 첫째·둘째·동시 적중이 각 대조보다 모두 높고 전체 평균 Brier가 낮아야 한다. 그 뒤에만 4B 자원 실측을 검토한다. 입력 단축 없이 총시간과 전체·추가 피크 RSS를 세 번 모두 줄여야 한다.
 
 두 독립 평가 각각 T+2 이후에 w₀<.5이면 V가 N 대비 순고침 1건 이상이고 평균 Brier가 작으며, 나머지에서 V의 순고침은 −1건 이하로 예상한다. C가 같은 구간에서 V, N, 반대 정책과 출력 혼합보다 각각 1건 이상 더 맞히고 평균 Brier가 낮아야 정책 예측을 지지한다. 전체 및 배선 제외 채택 조건은 별도다. 사후의 실제 손상 표지는 이 분석과 분리한다. T+1 실제 관측 우도의 V/N 비율로 나눈 결과는 탐색용이다. 검사 기점 466766001, 최초와 반복의 배선 기점은 각각 466701001과 466801001이다.
+
+### 판정과 재현
+
+[회차별 결과와 비교표](dory-coupled-transition.md)를 참조한다. 어떤 후보도 채택하지 않았다. 낮은 디스크 여유 때문에 새 가설의 필수 대조와 직전 구조에 집중했다. 전체 채택 문턱은 유지했다.
+
+A의 최초와 반복에서 단일 직접 대비 두 항목 동시 적중이 1건과 8건 많았지만 결합만 생략한 대조와는 두 번 다 같았다. 보정 전 오답 29건에서 실제 학습한 계수의 한계를 제거해도 고칠 수 있는 경우를 찾을 수 없었고, 모두 상한으로 제외됐다. A를 본 후에만 양쪽 부호의 한도를 다르게 한 완전한 2×2 결합표와 출발 상태별 평균 반전율을 바꾼 경우를 추가 계산했다. B는 후자의 기회를 새 자료에서 시험했다.
+
+B의 보정 전 오답 28건 가운데 3건에는 정답을 1위로 놓을 배정이 있었고, 23건은 불가능했고 2건은 미결이었다. C 평가 때 같은 방식으로 B를 다시 적합한 결과까지 더하면 66건 중 9건 가능, 53건 불가, 4건 미결이었다. 실제 배정으로 고친 건은 0건이고 잃은 건은 1건이었다. 사후에 계산한 공통 배율 실험에서는 65건이 불가능했고 남은 한 건은 방향까지 반전해야 했다.
+
+C에서 과거 정상 확률이 .5 이상이면 응답을 받되 그 우도를 생략하는 규칙은 두 새 평가 모두 실패했다. 최초는 1,280건에서 907건, 반복은 868건을 맞혔다. 응답을 항상 반영하면 914건과 876건이었다. T+2부터만 비교해도 각각 5건과 2건 뒤졌고 평균 Brier도 더 컸다. 반대 정책, 출력 혼합과의 결과 및 T+1 우도비별 사후 분석은 상세표를 참조한다.
+
+다음 검산기는 저장한 초기 여섯 가설과 단계별 관측에서 출발한다. 표준 Python으로 출발 상태, 배선, 비트 유지·반전, 도착 상태를 순회한다. 단계 규칙을 택한 관측 질량으로 다음 규칙의 확률을 갱신한다. 확인 표지도 같은 전이로 운반한다. 구현에서 쓴 압축 연산과 28단계 전개를 별도로 재현하는 명령은 [재현 절차](dory-coupled-transition.md#재현-절차)에 있다. 아래 코드의 표준 라이브러리 경로는 훈련된 계수부터 시작하여 A·B의 주 후보와 결합 제거·반전·표지 및 점수 제거·출력 대조를 확인하고 C의 선택과 혼합을 독립 확인한다. 손상 위치를 알려 준 정정 시험은 동결 구현에서 검증한다. 표지와 계수의 배열 순서는 부호, 배선, 비트다.
+
+T+2에서 독립 전이의 관측 우도로 나눈 변화 계수를 D라 할 때 대각 이동 또는 반전율 이동 δ를 적용한 네 답 확률은 p+ΣδᵢDᵢ를 정규화한 것이다. 분모가 양수여서 정답과 세 경쟁 답의 순위를 분자끼리 판정할 수 있다. B의 배정 상한은 출발 질량당 기여도가 가장 큰 상태부터 반전할 질량 r을 채워 얻는다. 더 작은 값에 배정하고 더 큰 값에 빈자리를 남기면 그만큼 교환하여 값을 높일 수 있다. 실제 배정 방향에 하나의 배율만 곱하는 사후 검사는 양쪽 한도에서 나온 배율 구간의 양 끝, 영점과 세 격차 직선의 교점을 검사한다. 세 직선의 최솟값은 이 사이에서 선형이라 위 점들 중 최댓값이 존재한다.
+
+검산용 임시 사본에서 원본마다 상태 143항을 4개 시점에 걸쳐 하나씩, 예측 15개와 전이 계수 40개를 각각 0.01만큼 바꾼다. 합계 3,762건을 모두 검출해야 한다. 원본 압축 파일의 SHA-256은 아래 코드의 expected 목록에 있다. 작업 디렉터리는 저장소 루트다.
+
+```python
+# Standard-library scalar replay. A source index is sign, wire, bit in this order.
+import math, json, hashlib, lzma, sys
+from collections import Counter
+from pathlib import Path
+from statistics import mean
+BARS=([1,0,2,3,4,7,8,5,6,9],[2,1,0,3,7,5,9,4,8,6])
+ACT=[k for k in range(10) if k!=3]
+LABEL=ACT+[BARS[0][k]for k in ACT]+list(range(10))
+I=range(40)
+def dot(p,q):return sum(a*b for a,b in zip(p,q,strict=True))
+def rank(p):
+    assert len(p)==4 and min(p)>-1.e-10 and abs(sum(p)-1.)<1.e-10
+    return next(i for i,v in enumerate(p)if v>=max(p)-1.e-12)
+def eq(a,b):
+    assert len(a)==len(b) and max(abs(x-y)for x,y in zip(a,b))<1.e-10
+def total(x):return [sum(x[2*k+b]for b in (0,1,20,21))for k in range(10)]
+def flat(x):return [v for sign in x for pair in sign for v in pair]
+def norm(x):
+    z=sum(x)
+    assert z>0
+    return [v/z for v in x]
+def split(i):return i//20,(i//2)%10,i%2
+def edge(k,cond,u,v):
+    keep,move,share=(0.,0.,0.)
+    if k!=3:
+        j=ACT.index(k)
+        keep=cond[j]*(1.-u)
+        move=cond[j]*u
+        share=cond[j+9]*v
+    high=(1.-move-share,move+.5*share,.5*share,0.)
+    low=(.9,.05,0.,.05)
+    dest=k,BARS[0][k],BARS[1][BARS[0][k]],BARS[1][k]
+    return dest,high,low,keep,move
+def start485(z,i,obs=None,prior=None):
+    weights,init=z["initial"]
+    w=weights[i]
+    assert len(w)==6 and abs(sum(w)-1.)<1.e-10
+    x=[0.]*40
+    by=[0.]*28
+    for q,layer in zip(w,init[i],strict=True):
+        for s,stages in enumerate(layer):
+            for j,v in enumerate(stages):
+                for b,t in enumerate(v):
+                    if obs is not None:t*=obs[20*s+2*LABEL[j]+b]
+                    x[20*s+2*LABEL[j]+b]+=q*t
+                    by[j]+=q*t
+    den=total(x)
+    if obs is None:assert abs(sum(x)-1.)<1.e-10
+    reset=[v/den[k] if den[k] else 1./LABEL.count(k) for k,v in zip(LABEL,by,strict=True)]
+    ab=reset[:9]+[reset[9+ACT.index(BARS[0][k])]for k in ACT]
+    if obs is not None:ab=[v if den[ACT[j%9]] else prior[j] for j,v in enumerate(ab)]
+    return x,ab
+def measure(x,tab):
+    return [dot(x,col)for col in zip(*tab)]
+def tv(a,b):return sum(abs(x-y)for x,y in zip(a,b,strict=True))/2
+def law485(g,r,s):
+    return .9*min(g,1-g)*min(r,1-r)*s
+def rate485(g,r,s):return s
+def step485(x,tag,tau,cond,reset,params,g,obs,tab,law):
+    u,v,r=params
+    before=[0.]*40
+    signed=[0.]*40
+    prior=[0.]*40
+    left=[0.]*10
+    mid=[0.]*10
+    delta=[]
+    for i in I:
+        s,k,b=split(i)
+        coords=2*k
+        dest,hi,lo,keep,move=edge(k,cond,u,v)
+        d=law(g,r,tau[i])
+        diff=[0.]*4
+        for bit,pr,sgn in ((b,1-r,1),(1-b,r,-1)):
+            a=x[i]*(g*pr+d*sgn)
+            c=x[i]*((1-g)*pr-d*sgn)
+            if law is rate485:
+                a=x[i]*g*(pr-d*sgn)
+                c=x[i]*(1.-g)*(pr-d*sgn)
+            assert min(a,c)>-1.e-13
+            for j,(target,h,l)in enumerate(zip(dest,hi,lo,strict=True)):
+                to=20*s+2*target+bit
+                val=a*h+c*l
+                before[to]+=val
+                signed[to]+=val*tag[i]
+                prior[to]+=a*h
+                if target!=3:
+                    idx=ACT.index(target)
+                    left[target]+=obs[to]*c*l*reset[idx]
+                    mid[target]+=obs[to]*c*l*reset[9+idx]
+                for y in range(4):
+                    diff[y]+=x[i]*sgn*((-g*h-(1.-g)*l)if law is rate485 else h-l)*obs[to]*tab[to][y]
+            if k!=3:
+                left[k]+=a*keep*obs[s*20+coords+bit]
+                mid[k]+=a*cond[9+ACT.index(k)]*(1-v)*obs[s*20+coords+bit]
+                mid[dest[1]]+=a*move*obs[s*20+2*dest[1]+bit]
+        delta.append(diff)
+    assert abs(sum(before)-1.)<1.e-10
+    den=total([q*l for q,l in zip(before,obs)])
+    ab=[v0[k]/den[k] if den[k] else reset[9*j+ACT.index(k)]for j,v0 in enumerate((left,mid))for k in ACT]
+    g=.05+.9*dot(prior,obs)/dot(before,obs)
+    return before,[signed[i]/before[i] if before[i] and obs[i] else 0. for i in I],ab,g,delta
+def argument482(mode,name,tag,p,tab,b):
+    if mode=="spread":return (tag-b)*(dot(p,tab)-dot(p,p))
+    lead=rank(p)
+    if sum(a>=max(p)-1.e-12 for a in p)>1:return 0.
+    second=max(a for j,a in enumerate(p)if j!=lead)
+    rivals=[j for j,a in enumerate(p)if j!=lead and a>=second-1.e-12]
+    q=tab if name=="rawrank" else [a-x for a,x in zip(tab,p)]
+    val=q[lead]-sum(q[k]for k in rivals)/len(rivals)
+    return (tag if mode=="absolute"and name!="centered"else tag-b)*(-val if name=="opposite"else val)
+def perceptron483(w,z):
+    hidden=[math.tanh(w[40+j]+dot(z,w[j:40:10]))for j in range(10)]
+    return dot(hidden,w[50:])
+def scale482(mode,name,x,u):
+    mid=dot(x,u)
+    weight={"plain":1.,"common":0.,"against":-8.}.get(name,8.)
+    anchor=0. if name=="offset" else mid
+    return [math.tanh(anchor+weight*(v-mid))for v in u]
+def features483(mode,name,x,p,read):
+    power=dot(x,x)
+    conf=0. if name=="blind"else dot(p,p)
+    return [(a,power,conf,0. if name in ("nodir","blind") else argument482("ranking",name,1.,p,r,0.))for a,r in zip(x,read)]
+def pairing483(x,h,g,name):
+    b,m=dot(x,h),dot(x,g)
+    if name=="independent":
+        # Sum over an independent sample of tags at each state.
+        val=dot(x,[(v-b)/4 for v in h])
+        return [(a-m)*val for a in g]
+    if name=="tagonly":return [v/4 for v in h]
+    if name=="scoreonly":return [v/4 for v in g]
+    return [(a-(0. if name in ("raw","tagcenter")else m))*(v-(0. if name in ("raw","scorecenter")else b))/4 for a,v in zip(g,h)]
+def change483(mode,x,d,name):
+    if name=="minority":d=[(1.-a)/4 for a in x]
+    avg=dot(x,d)
+    raw=[v-avg for v in d]
+    if mode=="interaction"or name=="fixed":return raw
+    L=max(.05,max(abs(v)for a,v in zip(x,raw)if a>0.))
+    return [v/L if a>0. else 0. for a,v in zip(x,raw)]
+def walk485(z,i,key,law=law485,blocked=False):
+    w=z["fitted"][key[4:] if key.startswith("fit_") else "live"][0]
+    name=key.removeprefix("fit_")
+    if name=="open" and not blocked:walk485(z,i,key,law,True)
+    if blocked:name="none"
+    at=z["checks"][i][0]
+    tag=tau=[0.]*40
+    x,reset=start485(z,i)
+    g=.5
+    for t,(sign,mask,read,seen,plain)in enumerate(z["sequence"]):
+        obs=flat(seen[i] if name!="noverify"else plain[i])
+        basic=flat(plain[i])
+        if t!=at:eq(obs,basic)
+        tab=[read[i][2*k+(b^(s*int(mask[i][k])))] for s,k,b in map(split,I)]
+        if t==0:
+            before=x
+            _,ab=start485(z,i,obs,reset)
+        else:
+            if t==at+2:
+                src=g,params[2],tag,tau
+            before,tag,ab,g,D=step485(x,tag,tau,ab,reset,params,g,obs,tab,law)
+        x=[a*b for a,b in zip(before,obs)]
+        like=sum(x)
+        if t==at+1:next_likelihood=like
+        x=norm(x)
+        if t==at:
+            b0=norm([a*b for a,b in zip(before,basic)])
+            tag=[(u-v)/(u+v)if u+v else 0. for u,v in zip(x,b0)]
+        prev,cur=total(before),total(x)
+        info=[1.,dot(cur,cur),2*tv(prev,cur),sign[i][0]*sign[i][1]]
+        params=[1./(1.+math.exp(-math.log(p/(1-p))-dot(info,c))) for p,c in zip((.06,.09,.42),zip(*z["coef"]),strict=True)]
+        p=measure(x,tab)
+        feats=features483("normalized","live",x,p,tab)
+        score=scale482("normalized","live",x,[perceptron483(w,f)for f in feats])
+        tau=[0.]*40
+        if t==at+1:
+            for j in I:
+                v=math.tanh(8.*tag[j])
+                v0=v*score[j]
+                if name in ("none","base"):v0=0.
+                if name=="tag":v0=v
+                if name=="score":v0=score[j]
+                if name=="flip"or (name=="even"and split(j)[1]%2==0):v0=-v0
+                tau[j]=v0
+            if law is rate485:
+                m=dot(x,tau)
+                residual=[v-m if mass else 0. for v,mass in zip(tau,x)]
+                r=params[2]
+                slope=.9*min(r/max(.05,-min(residual)),(1.-r)/max(.05,max(residual)))
+                tau=[slope*v for v in residual]
+                assert abs(dot(x,tau))<1.e-10
+                assert min(tau)>=-.9*r-1.e-10 and max(tau)<=.9*(1.-r)+1.e-10
+        if t>=at+2 and name not in ("pure","base"):
+            d=change483("normalized",x,pairing483(x,tag,score,"live"),"live")
+            x=[a*(1.+.45*b)for a,b in zip(x,d)]
+        q=measure(x,tab)
+        if key=="live":
+            eq(z["trace"][i][t],[*x,*ab,*params,g,*tag,*tau,like])
+            eq(z["predictions"]["before"][i][t],p)
+            if t==at+2:
+                g0,r0,h0,tau0=src
+                delta=[law(g0,r0,v)for v in tau0]
+                z0=like-dot(delta,list(map(sum,D)))
+                assert z0>0
+                probe=z["probe"]
+                for v,u in zip(D,probe["cross"][i],strict=True):eq([a/z0 for a in v],u)
+                for k,v in (("actual",delta),("tags",h0),("tau",tau0),("upper",[(.9*(1-r0) if law is rate485 else law(g0,r0,1.))]*40),("lower",[(-.9*r0 if law is rate485 else law(g0,r0,-1.))]*40)):
+                    eq(v,probe[k][i])
+                v0=z["predictions"]["base"][i][t]
+                eq(norm([b+dot(delta,j)/z0 for b,j in zip(v0,zip(*D))]),p)
+        if key=="base":q=p
+        if blocked and t==at+2:continue
+        if name=="open"and t!=at+2:
+            if key=="open":eq(z["predictions"]["none"][i][t],z["predictions"][key][i][t])
+            continue
+        eq(q,z["predictions"][key][i][t])
+    return next_likelihood
+
+def choose485(cells,r,q):
+    # (capacity, response contrast for switching to the other bit)
+    order=sorted(range(len(cells)),key=lambda j:dot(cells[j][1],q),reverse=True)
+    avail=r*sum(v for v,_ in cells)
+    out=[0.]*len(q)
+    for k in order:
+        m,f=cells[k]
+        x=min(m,avail)
+        for j,v in enumerate(f):out[j]+=(x-m*r)*v
+        avail-=x
+    assert abs(avail)<1.e-10
+    return out
+
+def alternative485(z,i):
+    t=z["checks"][i][0]+2
+    y=z["gold"][i][t]
+    p=z["predictions"]["base"][i][t]
+    if rank(p)==y:return {}
+    record=z["trace"][i][t-1]
+    x=record[:40]
+    ab=record[40:58]
+    u,v,r,g=record[58:62]
+    sign,mask,read,seen,plain=z["sequence"][t]
+    obs=flat(seen[i])
+    tab=[read[i][2*k+(b^(s*int(mask[i][k])))] for s,k,b in map(split,I)]
+    outputs=[0.]*4
+    raw=[]
+    for j in I:
+        s,k,b=split(j)
+        dest,hi,lo,*_=edge(k,ab,u,v)
+        for destwire,l,h in zip(dest,lo,hi):
+            a=20*s+destwire*2+b
+            mass=x[j]*(g*h+(1-g)*l)
+            if not mass:continue
+            keep,flip=([c*obs[idx] for c in tab[idx]] for idx in (a,a^1))
+            raw.append((j,mass,[w-q for w,q in zip(flip,keep)]))
+            for pos in range(4):outputs[pos]+=mass*(r*flip[pos]+(1.-r)*keep[pos])
+    eq(norm(outputs),p)
+    Z=sum(outputs)
+    others=[k for k in range(4) if k!=y]
+    M=[p[y]-p[k]for k in others]
+    cells=[(idx,m,[(diff[y]-diff[k])/Z for k in others])for idx,m,diff in raw]
+    source=[]
+    for idx in I:
+        subset=[(m,d) for j,m,d in cells if j==idx]
+        if subset:source.append(subset)
+    pooled=[(sum(m for m,d in items),[sum(m*v[k]for m,v in items)/sum(m for m,d in items) for k in range(3)]) for items in source]
+    results={}
+    for title,blocks in [("destination",source),("state",[pooled]),("all",[[(m,d) for j,m,d in cells]])]:
+        lower,upper=-1.,1.
+        for q in ((1,0,0),(0,1,0),(0,0,1),(1/3,1/3,1/3)):
+            D=[v+.9*sum(d) for v,d in zip(M,zip(*(choose485(b,r,q)for b in blocks)))]
+            lower=max(lower,min(D))
+            upper=min(upper,dot(q,D))
+        assert lower<=upper+1.e-10
+        results[title]="yes"if lower>1.e-9 else "no"if upper< -1.e-9 else "?"
+    return results
+
+def summarize485(z):
+    return dict(Counter(k+"_"+v for i in range(64)for k,v in alternative485(z,i).items()))
+
+def extended(z):
+    c=Counter()
+    for i,(at,*_)in enumerate(z["checks"]):
+        t=at+2
+        y=z["gold"][i][t]
+        p=z["predictions"]["base"][i][t]
+        if rank(p)==y:continue
+        rec=z["trace"][i][t-1]
+        g=rec[61];r=rec[60]
+        d=z["probe"]["cross"][i]
+        eq(z["probe"]["upper"][i],[law485(g,r,1.)]*40)
+        for sc in (1.,.9):
+            probe={"actual":z["probe"]["actual"],"tags":z["probe"]["tags"],"cross":z["probe"]["cross"],"lower":{i:[-sc*min(g*(1-r),(1-g)*r)]},"upper":{i:[sc*min(g*r,(1-g)*(1-r))]}}
+            a=reach485(probe,i,p,y,z["predictions"]["before"][i][t],"full")
+            c[str(sc)+a]+=1
+    return dict(c)
+def rate_bound485(z,i,p,y):
+    source=z["trace"][i][z["checks"][i][0]+1]
+    x,r=source[:40],source[60]
+    d=z["probe"]["actual"][i]
+    cross=z["probe"]["cross"][i]
+    rivals=[k for k in range(4)if k!=y]
+    M=[p[y]-p[k]for k in rivals]
+    C=[[v[y]-v[k]for k in rivals]for v in cross]
+    best=min(m+dot(d,col)for m,col in zip(M,zip(*C)))
+    upper=1.
+    for q in ((1,0,0),(0,1,0),(0,0,1),(1/3,1/3,1/3)):
+        cells=[(w,[a/w for a in v])for w,v in zip(x,C)if w>0.]
+        col=choose485(cells,r,q)
+        witness=[m+.9*a for m,a in zip(M,col)]
+        best=max(best,min(witness))
+        if max(q)==1:upper=min(upper,dot(q,witness))
+    assert best<=upper+1.e-10
+    return "possible" if best>1.e-9 else "excluded" if upper< -1.e-9 else "unknown"
+
+def reach485(probe,i,p,t,got,budget):
+    # Every witness is a legal choice of the individual transfer amounts.
+    rivals=[j for j in range(4)if j!=t]
+    M=[p[t]-p[j]for j in rivals]
+    C=[[a[t]-a[j]for j in rivals]for a in probe["cross"][i]]
+    size=[abs(math.tanh(8.*h))if budget=="tag"else 1. for h in probe["tags"][i]]
+    lo=[probe["lower"][i][0]*s for s in size]
+    hi=[probe["upper"][i][0]*s for s in size]
+    d=probe["actual"][i]
+    assert all(a-1.e-12<=v<=b+1.e-12 for a,v,b in zip(lo,d,hi))
+    def margin(v):return min(m+dot(v,col)for m,col in zip(M,zip(*C)))
+    best=margin(d)
+    upper=1.
+    for q in ((1,0,0),(0,1,0),(0,0,1),(1/3,1/3,1/3)):
+        u=[dot(q,v)for v in C]
+        v=[b if r>0 else a if r<0 else 0. for a,b,r in zip(lo,hi,u)]
+        best=max(best,margin(v))
+        if max(q)==1:upper=min(upper,dot(q,M)+dot(v,u))
+    assert best<=upper+1.e-10
+    assert rank(got)!=t or upper>=-1.e-9
+    return "possible" if best>1.e-9 else "excluded" if upper< -1.e-9 else "unknown"
+
+def metrics485(z,law=law485):
+    if "selector485"in z["predictions"]:law=rate485
+    scopes=("full","tag")if law is law485 else ("full",)
+    pred=z["predictions"]
+    assert z["n"]==8 and len(z["gold"])==64 and len(z["sequence"])==20
+    assert max(z["errors"])<1.e-10
+    for _,(curve,grad,fd)in z["fitted"].values():
+        assert len(curve)==24 and abs(grad-fd)<1.e-6
+    rows=[]
+    c=Counter()
+    for i,(at,*_) in enumerate(z["checks"]):
+        assert 2<=at<=16 and len(z["checks"])==len(z["trace"])==len(z["damage"])==64
+        assert len(z["trace"][i])==20 and all(len(x)==143 for x in z["trace"][i])
+        assert all(len(q)==64 and len(q[i])==20 for q in pred.values())
+        assert len(z["gold"][i])==20 and all(y in range(4)for y in z["gold"][i])
+        for role in ("base","live","none","tag","score","flip","even","noverify","pure","open","fit_none","fit_pure","fit_open","fit_score","fit_tag"):
+            walk485(z,i,role,law)
+        for t,y in enumerate(z["gold"][i]):
+            p={k:v[i][t]for k,v in pred.items()}
+            eq(p["live"],p["external"])
+            eq(p["prior"],p["before"])
+            if t<=at+1:eq(p["live"],p["base"])
+            if t==at+2:
+                orig,actual=p["base"],p["before"]
+                c["change"]+=tv(orig,actual)>1.e-6
+                c["sum_tv"]+=tv(orig,actual)
+                c["max_tv"]=max(c["max_tv"],tv(orig,actual))
+                c["lost"]+=rank(orig)==y!=rank(actual)
+                if rank(orig)!=y:
+                    c["wrong"]+=1
+                    c["fix"]+=rank(actual)==y
+                    if law is rate485:
+                        c["full_"+rate_bound485(z,i,orig,y)]+=1
+                    else:
+                        for scope in scopes:c[scope+"_"+reach485(z["probe"],i,orig,y,actual,scope)]+=1
+            rows.append((i//8,t-at,y,{k:(rank(v),sum((a-(j==y))**2 for j,a in enumerate(v)))for k,v in p.items()}))
+    assert len(rows)==1280
+    for k in scopes:assert sum(c[k+"_"+s]for s in ("possible","excluded","unknown"))==c["wrong"]
+    def totals(sel,key):
+        counts=[0,0,0]
+        fixed=lost=0
+        cost=0.
+        for wire,t,y,p in sel:
+            j,b=p[key]
+            v=p["live"][0]
+            cost+=b
+            counts[0]+=j//2==y//2
+            counts[1]+=j%2==y%2
+            counts[2]+=j==y
+            fixed+=v==y!=j
+            lost+=v!=y==j
+        return [*counts,cost/len(sel),fixed,lost]
+    def score(sel):return {k:totals(sel,k)for k in pred}
+    all_scores=score(rows)
+    ex=[score([r for r in rows if r[0]!=j])for j in range(8)]
+    omit={k:[min(v["live"][j]-v[k][j]for v in ex)for j in range(3)]for k in pred}
+    far=[r for r in rows if r[1]>=2]
+    late=score(far)
+    for v in (all_scores,late):
+        for k,s in v.items():assert v["live"][2]-s[2]==s[4]-s[5]
+    selection=[k for k in pred if k not in ("repair","external","live")]
+    passed=all(min(omit[k])>0 and all(all_scores["live"][j]>all_scores[k][j]for j in range(3))and all_scores["live"][3]<all_scores[k][3]for k in selection)
+    expected=all(late["live"][2]>late[k][2] and late["live"][3]<late[k][3]for k in ("none","flip","even","fit_none","fit_score","fit_open"))
+    if law is rate485:
+        expected=expected and late["live"][2]>late["selector485"][2] and late["live"][3]<late["selector485"][3]
+    t2=score([r for r in far if r[1]==2])
+    assert c["fix"]-c["lost"]==t2["before"][2]-t2["base"][2]
+    evidence={}
+    for k,part in (("clean",False),("damaged",True)):
+        subset=[r for j,r in enumerate(rows)if bool(z["damage"][j//20])==part and r[1]>=2]
+        if subset:evidence[k]=[len(subset),*[totals(subset,q)[2]for q in ("live","none","base","noverify","repair","adjust")]]
+    return dict(onset=t2,subgroups=evidence,first=z["first"],diag=dict(c),n=len(far),total=all_scores,late=late,omit=omit,passed=passed,expected=expected,error=max(z["errors"]))
+
+
+def line_check485(z):
+    count=Counter()
+    detail=[]
+    for i,(t,*_)in enumerate(z["checks"]):
+        y=z["gold"][i][t+2]
+        p=z["predictions"]["base"][i][t+2]
+        if rank(p)==y:continue
+        rec=z["trace"][i][t+1]
+        x,r=rec[:40],rec[60]
+        d=z["probe"]["actual"][i]
+        D=z["probe"]["cross"][i]
+        gaps=[p[y]-p[k]for k in range(4)if k!=y]
+        C=[[v[y]-v[k]for k in range(4)if k!=y]for v in D]
+        m=[dot(d,v)for v in zip(*C)]
+        high=.9*(1-r);low=-.9*r
+        def end(direction):
+            return min([(high/a if a>0 else low/a)for a in direction if a!=0.]or[0.])
+        lo=-end([-v for v in d]);hi=end(d)
+        points=[lo,hi,0.]+[(a-b)/(v-w)for a,v in zip(gaps,m)for b,w in zip(gaps,m) if v!=w and lo<=(a-b)/(v-w)<=hi]
+        maximum=max(min(a+t*v for a,v in zip(gaps,m))for t in points)
+        count["only_reversal"]+=maximum>1.e-9 and max(min(a+t*v for a,v in zip(gaps,m))for t in points if t>=0.)< -1.e-9
+        output=rate_bound485(z,i,p,y)
+        if output!="excluded":detail.append([i//8+1,i%8+1,t+3,output,min(gaps),max(gaps),maximum])
+        count["line_yes" if maximum>1.e-9 else "line_no" if maximum< -1.e-9 else "line_unknown"]+=1
+        assert output!="excluded"or maximum<1.e-9
+    return [dict(count),detail]
+
+
+def trust485(z):
+    # Retrospective cuts using only information available by T+1.
+    sums={k:[0,0,0,0,0,0.]for k in ("risk","safe","conflict","consistent","tie")}
+    w=z["initial"][0]
+    law=rate485 if "selector485"in z["predictions"]else law485
+    for i,(t,*_)in enumerate(z["checks"]):
+        a=walk485(z,i,"base",law)
+        b=walk485(z,i,"noverify",law)
+        lr=math.log(a/b)
+        for k in ("risk"if w[i][0]<.5 else "safe","conflict"if lr< -1.e-10 else "consistent"if lr>1.e-10 else "tie"):
+            s=sums[k]
+            s[0]+=1
+            s[1]+=z["damage"][i]>0
+            for j in range(t+2,20):
+                y=z["gold"][i][j]
+                p=z["predictions"]["base"][i][j]
+                q=z["predictions"]["noverify"][i][j]
+                s[2]+=1
+                s[3]+=rank(p)==y!=rank(q)
+                s[4]+=rank(q)==y!=rank(p)
+                s[5]+=sum((v-(u==y))**2-(p[u]-(u==y))**2 for u,v in enumerate(q))
+    return sums
+
+def policy485(z,r):
+    v=z["predictions"]
+    gate=z["gate"]
+    differences=[]
+    for i,w in enumerate(z["initial"][0]):
+        use=w[0]<.5
+        assert gate["use"][i]==use
+        assert gate["restored"][i]==(gate["corrected"][i][0]<.5)
+        for t in range(20):
+            p,q=v["base"][i][t],v["noverify"][i][t]
+            a,b=v["gate"][i][t],v["opposite"][i][t]
+            eq(a,p if use else q)
+            eq(b,q if use else p)
+            eq(a,v["gate_external"][i][t])
+            eq(v["mix"][i][t],[(1-w[0])*x+w[0]*y for x,y in zip(p,q)])
+            if t<z["checks"][i][0]:eq(p,q)
+            differences.append((i//8,t-z["checks"][i][0],z["gold"][i][t],rank(a)))
+    def compare(k,late):
+        s=[0]*8
+        pairs=[0,0]
+        for j,(wire,t,y,q)in enumerate(differences):
+            if late and t<2:continue
+            a=rank(v[k][j//20][j%20])
+            pairs[0]+=q==y!=a
+            pairs[1]+=a==y!=q
+            s[wire]+=int(q==y)-int(a==y)
+        g=r["late"if late else "total"]
+        assert sum(s)==pairs[0]-pairs[1]==g["gate"][2]-g[k][2]
+        return [*pairs,min(sum(s)-v for v in s)]
+    rows={key:[compare(key,False),compare(key,True)]for key in v}
+    ok=True
+    for key in v:
+        if key in ("gate","gate_repair","gate_external","external","repair"):continue
+        for j in range(3):
+            for exclude in range(-1,8):
+                def hit(a,y):return a==y if j==2 else (a>>(1-j))%2==(y>>(1-j))%2
+                gap=sum(int(hit(q,y))-int(hit(rank(v[key][i//20][i%20]),y))for i,(wire,t,y,q)in enumerate(differences)if wire!=exclude)
+                if gap<=0:ok=False
+        if r["total"]["gate"][3]>=r["total"][key][3]:ok=False
+    higher,lower=r["trust"]["risk"],r["trust"]["safe"]
+    a=r["late"]
+    good=all(a["gate"][2]>a[k][2]and a["gate"][3]<a[k][3]for k in ("base","noverify","opposite","mix"))
+    condition=higher[3]>higher[4]and higher[5]>0 and lower[3]<lower[4]
+    return dict(rows=rows,gate_pass=ok,predicted=good,relationship=condition,changed=sum(a!=b for a,b in zip(gate["use"],gate["restored"])))
+
+def extras485(z):
+    pred=z["predictions"]
+    result=[]
+    for k,filtering in (("all",lambda i:True),("damaged",lambda i:z["damage"][i]),("clean",lambda i:not z["damage"][i])):
+        indices=[(i,t)for i,(at,*_)in enumerate(z["checks"])if filtering(i)for t in range(at+2,20)]
+        if not indices:continue
+        def hit(key,i,t):return rank(pred[key][i][t])==z["gold"][i][t]
+        def cost(key,i,t):
+            y=z["gold"][i][t]
+            return sum((a-(j==y))**2 for j,a in enumerate(pred[key][i][t]))
+        for first,second in (("base","noverify"),("live","none"),("live","fit_score"),("live","adjust")):
+            a=sum(hit(first,i,t)and not hit(second,i,t)for i,t in indices)
+            b=sum(hit(second,i,t)and not hit(first,i,t)for i,t in indices)
+            changes=sum(tv(pred[first][i][t],pred[second][i][t])>1.e-6 for i,t in indices)
+            score=mean(cost(second,i,t)-cost(first,i,t)for i,t in indices)
+            result.append([k,first,second,len(indices),a,b,changes,score])
+    return result
+
+def summary485(z):
+    r=metrics485(z)
+    r["extra"]=extras485(z)
+    if "selector485"not in z["predictions"]:
+        r["posthoc_bounds"]=extended(z)
+        r["posthoc_movement"]=summarize485(z)
+    else:r["line"]=line_check485(z)
+    r["trust"]=trust485(z)
+    if "gate"in z:r["policy"]=policy485(z,r)
+    return r
+
+def mutate485(z):
+    i=0
+    law=rate485 if "selector485"in z["predictions"] else law485
+    t=z["checks"][i][0]
+    n=0
+    def reject(row,j,role):
+        old=row[j]
+        try:
+            row[j]=old+.01
+            walk485(z,i,role,law)
+        except AssertionError:
+            return 1
+        finally:row[j]=old
+        raise AssertionError(("miss",j,role))
+    for at in (0,t,t+1,t+2):
+        for j in range(143):
+            n+=reject(z["trace"][i][at],j,"live")
+    roles=("base","live","none","tag","score","flip","even","noverify","pure","open","fit_none","fit_pure","fit_open","fit_score","fit_tag")
+    for k in roles:
+        n+=reject(z["predictions"][k][i][t+2],0,k)
+    for row in z["probe"]["cross"][i]:
+        n+=reject(row,0,"live")
+    assert n==627
+    return n
+paths=["research/results/rtm-dory2-frostglenrail-92853f85d/frostglenrail.json.xz","research/results/rtm-dory2-ashslopeowl-92853f85d/ashslopeowl.json.xz","research/results/rtm-dory2-hazelwoodpetrel-ac7b8deab/hazelwoodpetrel.json.xz","research/results/rtm-dory2-snowbrinkswift-ac7b8deab/snowbrinkswift.json.xz","research/results/rtm-dory2-mistydalecrow-11bdbea4b/mistydalecrow.json.xz","research/results/rtm-dory2-dawncoastibis-11bdbea4b/dawncoastibis.json.xz"]
+expected=["7ca1574cad2ede491fa4e67a2264c5e65e897f935f4c6e6483d8f6a1978940bd","f08eb8787a3fe25f2a7946764d5d6160e45e7df2ff0feb6e2ec714477e976a05","9f4d7dd4e2b6f4a5276b48cd1a2c450507917f1d1018514db236a86a1124e20d","2d4efa2a1385cf798a8ff250fd30f529d854fbfebc0488ae5b2f4fcdc662201e","eb9f89f1fe3d7be50eae99b483f2c27b1df26cd7ddc35863a39f9c2d5983f88f","b25f74895a284350c0935d16f157062a2f5d2e11824e8ef732ac3e8000d4b57b"]
+rows=[]
+for p,w in zip(paths,expected,strict=True):
+    compressed=Path(p).read_bytes()
+    assert hashlib.sha256(compressed).hexdigest()==w
+    z=json.loads(lzma.decompress(compressed))
+    report=summary485(z)
+    assert mutate485(z)==627
+    rows.append(report)
+    print(report["first"],hashlib.sha256(json.dumps(report,sort_keys=True,allow_nan=False).encode()).hexdigest())
+assert [r["first"]for r in rows]==[466301001+100000*j for j in range(6)]
+assert all(not r["passed"] and not r["expected"]and r["error"]<1.e-10 for r in rows)
+assert [r["n"]for r in rows]==[409,411,373,433,493,477]
+for k,expected in {
+    "live":[872,884,905,869,911,875],
+    "base":[872,882,904,871,914,876],
+    "noverify":[870,883,893,852,904,862],
+    "none":[872,884,905,870,914,875],
+    "adjust":[871,876,903,869,918,869],
+    "direct":[876,881,907,872,906,869],
+    "phase112":[870,885,903,873,914,881],
+    "stage_full":[868,884,904,873,917,872],
+    "adapter":[867,887,897,870,908,863],
+}.items():assert [r["total"][k][2]for r in rows]==expected
+for k,expected in {"change":[32]*6,"wrong":[13,16,16,12,19,19],"full_possible":[0,0,1,2,4,2],"full_unknown":[0,0,1,1,2,0],"full_excluded":[13,16,14,9,13,17],"fix":[0]*6,"lost":[0,0,0,1,0,0]}.items():
+    assert [r["diag"].get(k,0)for r in rows]==expected
+assert [r["late"]["live"][2]-r["late"]["none"][2]for r in rows]==[0,0,0,-1,-3,0]
+assert [r["late"]["none"][4:6]for r in rows[:2]]==[[0,0],[0,0]]
+assert [r["extra"][1][6]for r in rows[:2]]==[127,136]
+assert all(r["late"]["none"][3]<r["late"]["live"][3]for r in rows[:2])
+assert [r["posthoc_bounds"]["1.0excluded"]for r in rows[:2]]==[13,16]
+assert [r["posthoc_movement"]["destination_no"]for r in rows[:2]]==[13,16]
+assert rows[1]["posthoc_movement"]["state_yes"]==3
+assert sum(r["line"][0]["line_no"]for r in rows[2:])==65
+assert sum(r["line"][0]["only_reversal"]for r in rows[2:])==1
+for key,delta in (("risk",[0,1,6,10,0,2]),("safe",[-1,-6,1,2,5,2])):
+    assert [r["trust"][key][3]-r["trust"][key][4]for r in rows]==delta
+for j,r in enumerate(rows[4:]):
+    assert not any(r["policy"][k]for k in ("relationship","predicted","gate_pass"))
+    assert r["policy"]["changed"]==[12,10][j]
+    assert r["total"]["gate"][2]==[907,868][j]
+    assert r["late"]["gate"][2]==[375,329][j]
+    assert r["late"]["base"][2]==[380,331][j]
+    assert r["late"]["gate"][3]>r["late"]["base"][3]
+    assert r["policy"]["rows"]["base"][0][:2]==[[2,9],[2,10]][j]
+print("verified 485, six evaluations with 3762 perturbations")
+```
+
+### 재현과 다음 실험
+
+다음에는 과거 기록의 신뢰도와 이번 확인 응답의 유용성을 분리한다. C는 과거가 믿을 만하면 새 응답을 통째로 무시했다. 이 규칙이 놓친 경우에는 예상 밖의 응답이 과거 해석을 고칠 단서였을 수 있다. 이 설명은 아직 가설이다.
+
+T에서 실제 응답을 반영한 사후 P와 같은 요청의 기본 관측만 쓴 사후 N을 한 번 계산한다. 여섯 가설에서 얻은 과거 정상 확률, P와 N의 총변동거리, N의 답 확률 집중도, 해당 응답으로 달라진 1위와 2위의 격차만 이용한다. 훈련 배선에서 이 네 특징으로 가중치 α를 맞춘다. 판독 직전의 전체 숨은 단계 질량을 (1−α)N+αP로 합친 뒤 한 번만 투영하고 이후에는 하나의 상태만 전달한다. 현재 단계의 우도와 규칙 사후도 같은 혼합에 맞춰 계산한다. 단순히 판독 확률을 섞는 경우와 구분한다.
+
+확인을 항상 반영하는 대조를 먼저 이겨야 한다. 항상 생략, C, 과거 확률 제거, 응답에 따른 변화량 제거, 공통 상수, 현재 출력만 혼합, 직접 전개와 같은 계수의 대조를 포함한다. P와 N의 두 경로를 끝까지 계산한 출력 혼합은 두 경로의 비용을 모두 기록한다. 추가 확인 횟수와 학습·평가 자료를 맞추고, 실제 손상 여부와 후속 관측은 가중치 계산에 넣지 않는다. 다음 자료에서 재현되기 전에는 사후 분석에서 얻은 특징을 효과로 인정하지 않는다.
