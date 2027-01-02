@@ -36,7 +36,9 @@ def forward(w, x, r, mode):
     link = r if mode == "inside" else np.zeros_like(r)
     first = np.tanh(x[:, 0] @ u + link[:, 0] @ v)
     second = np.tanh(x[:, 1] @ u + link[:, 1] @ v + first @ a)
-    late = np.tanh(r.sum(axis=1) @ v) if mode == "late" else np.zeros_like(first)
+    late = (
+        np.tanh((r[:, 0] + 2 * r[:, 1]) @ v) if mode == "late" else np.zeros_like(first)
+    )
     hidden = second + late
     return softmax(hidden @ out + bias), (first, second, late, hidden)
 
@@ -54,7 +56,7 @@ def value_and_grad(w, x, r, mass, mode):
     if mode == "inside":
         v = r[:, 0].T @ d1 + r[:, 1].T @ d2
     elif mode == "late":
-        v = r.sum(axis=1).T @ (dh * (1 - last**2))
+        v = (r[:, 0] + 2 * r[:, 1]).T @ (dh * (1 - last**2))
     elif mode != "removed":
         raise ValueError(mode)
     return float(loss), [
