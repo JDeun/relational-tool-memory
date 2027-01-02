@@ -1,0 +1,215 @@
+{
+  "audited": [
+    0,
+    17,
+    34,
+    51,
+    68,
+    85,
+    102,
+    119,
+    129,
+    136,
+    153,
+    161,
+    170,
+    187,
+    194,
+    204,
+    221,
+    238,
+    255
+  ],
+  "controls": {
+    "ascii_continuations": {
+      "count": 5,
+      "same": 5
+    },
+    "bom_newline": {
+      "codepoints": [
+        [
+          [],
+          [
+            65279,
+            13,
+            88
+          ]
+        ],
+        [
+          [],
+          [
+            65279,
+            10,
+            88
+          ]
+        ],
+        [
+          [],
+          [
+            13,
+            88
+          ]
+        ],
+        [
+          [],
+          [
+            10,
+            88
+          ]
+        ]
+      ],
+      "prefix_classes": 1,
+      "response_classes": 4
+    },
+    "sig_partial_final": {
+      "ef": [
+        [],
+        []
+      ],
+      "efbb": [
+        [],
+        []
+      ]
+    },
+    "translated_pending_cr": {
+      "lf": [
+        [
+          [],
+          [
+            10
+          ]
+        ],
+        [
+          [],
+          [
+            10
+          ]
+        ]
+      ],
+      "x": [
+        [
+          [],
+          [
+            88
+          ]
+        ],
+        [
+          [],
+          [
+            10,
+            88
+          ]
+        ]
+      ]
+    }
+  },
+  "replay": {
+    "branches": 5,
+    "hits": [
+      28,
+      26,
+      26
+    ],
+    "leaves": 22,
+    "second": [
+      [
+        "80",
+        false
+      ],
+      [
+        "80",
+        false
+      ],
+      [
+        "ad",
+        true
+      ],
+      [
+        "00",
+        true
+      ],
+      [
+        "00",
+        true
+      ]
+    ]
+  },
+  "response_mismatches": 0,
+  "single_options": 131586,
+  "summary": {
+    "both": {
+      "adaptive": 26,
+      "adaptive_first": "81",
+      "compound": 26,
+      "compound_input": [
+        "c281",
+        true
+      ],
+      "first_only": 11,
+      "fixed": 26,
+      "fixed_inputs": [
+        "81",
+        "ad",
+        true
+      ],
+      "no": 2,
+      "target_classes": 28
+    },
+    "first": {
+      "adaptive": 28,
+      "adaptive_first": "81",
+      "compound": 28,
+      "compound_input": [
+        "c281",
+        true
+      ],
+      "first_only": 14,
+      "fixed": 28,
+      "fixed_inputs": [
+        "81",
+        "82",
+        true
+      ],
+      "no": 2,
+      "target_classes": 24
+    },
+    "identity": {
+      "adaptive": 22,
+      "adaptive_first": "81",
+      "compound": 22,
+      "compound_input": [
+        "c281",
+        true
+      ],
+      "first_only": 9,
+      "fixed": 22,
+      "fixed_inputs": [
+        "81",
+        "ad",
+        true
+      ],
+      "no": 1,
+      "target_classes": 32
+    },
+    "second": {
+      "adaptive": 26,
+      "adaptive_first": "81",
+      "compound": 26,
+      "compound_input": [
+        "a1e0",
+        true
+      ],
+      "first_only": 17,
+      "fixed": 26,
+      "fixed_inputs": [
+        "81",
+        "ad",
+        true
+      ],
+      "no": 4,
+      "target_classes": 24
+    }
+  },
+  "two_options": 131584,
+  "worlds": 32
+}
