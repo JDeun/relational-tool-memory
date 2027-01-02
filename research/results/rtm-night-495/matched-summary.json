@@ -1,0 +1,199 @@
+{
+ "cohorts": {
+  "a": {
+   "observed": {
+    "0-0": 3461,
+    "0-0-fail": 115,
+    "0-1": 38137,
+    "0-1-fail": 1157,
+    "1-0": 203,
+    "1-0-fail": 76,
+    "1-1": 1387,
+    "1-1-fail": 505,
+    "new": 2187
+   },
+   "paired": {
+    "0": {
+     "available": 2271,
+     "changed_failed": 12,
+     "changed_only": 10,
+     "pairs": 2256,
+     "same_failed": 102,
+     "same_only": 100
+    },
+    "1": {
+     "available": 52,
+     "changed_failed": 20,
+     "changed_only": 3,
+     "pairs": 42,
+     "same_failed": 38,
+     "same_only": 21
+    }
+   }
+  },
+  "b": {
+   "observed": {
+    "0-0": 3531,
+    "0-0-fail": 45,
+    "0-1": 33863,
+    "0-1-fail": 1231,
+    "1-0": 114,
+    "1-0-fail": 94,
+    "1-1": 1276,
+    "1-1-fail": 441,
+    "new": 1940
+   },
+   "paired": {
+    "0": {
+     "available": 2301,
+     "changed_failed": 44,
+     "changed_only": 43,
+     "pairs": 2279,
+     "same_failed": 39,
+     "same_only": 38
+    },
+    "1": {
+     "available": 67,
+     "changed_failed": 20,
+     "changed_only": 2,
+     "pairs": 20,
+     "same_failed": 18,
+     "same_only": 0
+    }
+   }
+  },
+  "c": {
+   "observed": {
+    "0-0": 3083,
+    "0-0-fail": 40,
+    "0-1": 32867,
+    "0-1-fail": 1043,
+    "1-0": 103,
+    "1-0-fail": 79,
+    "1-1": 967,
+    "1-1-fail": 254,
+    "new": 2368
+   },
+   "paired": {
+    "0": {
+     "available": 1886,
+     "changed_failed": 98,
+     "changed_only": 75,
+     "pairs": 1870,
+     "same_failed": 32,
+     "same_only": 9
+    },
+    "1": {
+     "available": 84,
+     "changed_failed": 37,
+     "changed_only": 2,
+     "pairs": 72,
+     "same_failed": 66,
+     "same_only": 31
+    }
+   }
+  },
+  "d": {
+   "observed": {
+    "0-0": 3177,
+    "0-0-fail": 47,
+    "0-1": 33791,
+    "0-1-fail": 1412,
+    "1-0": 257,
+    "1-0-fail": 247,
+    "1-1": 1846,
+    "1-1-fail": 762,
+    "new": 2125
+   },
+   "paired": {
+    "0": {
+     "available": 1894,
+     "changed_failed": 118,
+     "changed_only": 91,
+     "pairs": 1886,
+     "same_failed": 42,
+     "same_only": 15
+    },
+    "1": {
+     "available": 181,
+     "changed_failed": 113,
+     "changed_only": 1,
+     "pairs": 150,
+     "same_failed": 149,
+     "same_only": 37
+    }
+   }
+  },
+  "e": {
+   "observed": {
+    "0-0": 1278,
+    "0-0-fail": 11,
+    "0-1": 32455,
+    "0-1-fail": 1226,
+    "1-0": 85,
+    "1-0-fail": 71,
+    "1-1": 1432,
+    "1-1-fail": 611,
+    "new": 2407
+   },
+   "paired": {
+    "0": {
+     "available": 750,
+     "changed_failed": 53,
+     "changed_only": 52,
+     "pairs": 744,
+     "same_failed": 9,
+     "same_only": 8
+    },
+    "1": {
+     "available": 72,
+     "changed_failed": 61,
+     "changed_only": 1,
+     "pairs": 62,
+     "same_failed": 61,
+     "same_only": 1
+    }
+   }
+  },
+  "f": {
+   "observed": {
+    "0-0": 3055,
+    "0-0-fail": 13,
+    "0-1": 37105,
+    "0-1-fail": 1117,
+    "1-0": 103,
+    "1-0-fail": 97,
+    "1-1": 1249,
+    "1-1-fail": 315,
+    "new": 2028
+   },
+   "paired": {
+    "0": {
+     "available": 1922,
+     "changed_failed": 8,
+     "changed_only": 8,
+     "pairs": 1920,
+     "same_failed": 7,
+     "same_only": 7
+    },
+    "1": {
+     "available": 99,
+     "changed_failed": 5,
+     "changed_only": 1,
+     "pairs": 7,
+     "same_failed": 5,
+     "same_only": 1
+    }
+   }
+  }
+ },
+ "direction_gate": false,
+ "new_prior_fail": {
+  "available": 436,
+  "changed_failed": 216,
+  "changed_only": 5,
+  "pairs": 291,
+  "same_failed": 281,
+  "same_only": 70
+ }
+}
