@@ -1,0 +1,110 @@
+{
+  "group_sizes": {
+    "1": 6,
+    "2": 5,
+    "3": 3
+  },
+  "policies": {
+    "adaptive": [
+      {
+        "budget": 0,
+        "calls": 0,
+        "clean_calls": 0,
+        "clean_correct": 1,
+        "correct": 14
+      },
+      {
+        "budget": 1,
+        "calls": 19,
+        "clean_calls": 5,
+        "clean_correct": 5,
+        "correct": 22
+      },
+      {
+        "budget": 2,
+        "calls": 25,
+        "clean_calls": 8,
+        "clean_correct": 5,
+        "correct": 25
+      }
+    ],
+    "fixed": [
+      {
+        "budget": 0,
+        "calls": 0,
+        "clean_calls": 0,
+        "clean_correct": 1,
+        "correct": 14
+      },
+      {
+        "budget": 1,
+        "calls": 25,
+        "clean_calls": 5,
+        "clean_correct": 2,
+        "correct": 18
+      },
+      {
+        "budget": 2,
+        "calls": 50,
+        "clean_calls": 10,
+        "clean_correct": 3,
+        "correct": 21
+      }
+    ],
+    "per_report": [
+      {
+        "budget": 0,
+        "calls": 0,
+        "clean_calls": 0,
+        "clean_correct": 1,
+        "correct": 14
+      },
+      {
+        "budget": 1,
+        "calls": 19,
+        "clean_calls": 5,
+        "clean_correct": 5,
+        "correct": 22
+      },
+      {
+        "budget": 2,
+        "calls": 28,
+        "clean_calls": 8,
+        "clean_correct": 5,
+        "correct": 25
+      }
+    ]
+  },
+  "signatures": [
+    [
+      "Draft4Validator",
+      "1111",
+      "1110",
+      "10"
+    ],
+    [
+      "Draft6Validator",
+      "0111",
+      "0110",
+      "10"
+    ],
+    [
+      "Draft7Validator",
+      "0011",
+      "0010",
+      "10"
+    ],
+    [
+      "Draft201909Validator",
+      "0001",
+      "0000",
+      "10"
+    ],
+    [
+      "Draft202012Validator",
+      "0000",
+      "0001",
+      "10"
+    ]
+  ]
+}
