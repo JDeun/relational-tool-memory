@@ -1,0 +1,2576 @@
+[
+  {
+    "cohort": "A",
+    "comparisons": {
+      "bad": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "bank": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 4,
+          "gap": 4,
+          "leave_min": 3,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "common": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 4,
+          "gap": 3,
+          "leave_min": 2,
+          "loss": 1
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "current": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 2,
+          "gap": 2,
+          "leave_min": 1,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "erase": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 1,
+          "gap": 1,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "introduced": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 4,
+          "gap": 4,
+          "leave_min": 3,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "late": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 2,
+          "gap": 2,
+          "leave_min": 1,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "linear": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 2,
+          "gap": 2,
+          "leave_min": 1,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "neighbors": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 2,
+          "gap": 1,
+          "leave_min": 0,
+          "loss": 1
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "popular": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 4,
+          "gap": 2,
+          "leave_min": 1,
+          "loss": 2
+        },
+        "second": {
+          "gain": 0,
+          "gap": -1,
+          "leave_min": -1,
+          "loss": 1
+        }
+      },
+      "removed": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 4,
+          "gap": 4,
+          "leave_min": 3,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "reverse": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 4,
+          "gap": 4,
+          "leave_min": 3,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "transition": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 4,
+          "gap": 4,
+          "leave_min": 3,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "window": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 4,
+          "gap": 4,
+          "leave_min": 3,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      }
+    },
+    "diagnostics": {
+      "at10": {
+        "comparisons": {
+          "bad": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "bank": {
+            "both": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            },
+            "first": {
+              "gain": 11,
+              "gap": 11,
+              "leave_min": 10,
+              "loss": 0
+            },
+            "second": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            }
+          },
+          "common": {
+            "both": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "first": {
+              "gain": 8,
+              "gap": 8,
+              "leave_min": 7,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 4
+            }
+          },
+          "current": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -2,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "introduced": {
+            "both": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "first": {
+              "gain": 5,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "neighbors": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 4,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "popular": {
+            "both": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "first": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 3
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            },
+            "first": {
+              "gain": 8,
+              "gap": 7,
+              "leave_min": 6,
+              "loss": 1
+            },
+            "second": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            }
+          },
+          "transition": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 4,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 3
+            }
+          },
+          "window": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 4,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 4
+            }
+          }
+        },
+        "methods": {
+          "bad": {
+            "both": 4,
+            "first": 10,
+            "second": 5
+          },
+          "bank": {
+            "both": 0,
+            "first": 0,
+            "second": 0
+          },
+          "common": {
+            "both": 1,
+            "first": 3,
+            "second": 7
+          },
+          "current": {
+            "both": 3,
+            "first": 9,
+            "second": 6
+          },
+          "erase": {
+            "both": 2,
+            "first": 10,
+            "second": 5
+          },
+          "inside": {
+            "both": 4,
+            "first": 11,
+            "second": 4
+          },
+          "introduced": {
+            "both": 1,
+            "first": 7,
+            "second": 5
+          },
+          "late": {
+            "both": 2,
+            "first": 8,
+            "second": 4
+          },
+          "linear": {
+            "both": 3,
+            "first": 8,
+            "second": 4
+          },
+          "neighbors": {
+            "both": 2,
+            "first": 8,
+            "second": 4
+          },
+          "popular": {
+            "both": 3,
+            "first": 9,
+            "second": 5
+          },
+          "removed": {
+            "both": 2,
+            "first": 9,
+            "second": 5
+          },
+          "reverse": {
+            "both": 0,
+            "first": 4,
+            "second": 3
+          },
+          "transition": {
+            "both": 2,
+            "first": 8,
+            "second": 6
+          },
+          "window": {
+            "both": 2,
+            "first": 8,
+            "second": 7
+          }
+        }
+      },
+      "at5": {
+        "comparisons": {
+          "bad": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "bank": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 6,
+              "gap": 6,
+              "leave_min": 5,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            }
+          },
+          "common": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 5,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "current": {
+            "both": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          },
+          "introduced": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          },
+          "neighbors": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "popular": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 4,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            }
+          },
+          "transition": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 3
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          },
+          "window": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 3
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          }
+        },
+        "methods": {
+          "bad": {
+            "both": 0,
+            "first": 6,
+            "second": 2
+          },
+          "bank": {
+            "both": 0,
+            "first": 0,
+            "second": 0
+          },
+          "common": {
+            "both": 1,
+            "first": 2,
+            "second": 4
+          },
+          "current": {
+            "both": 2,
+            "first": 7,
+            "second": 3
+          },
+          "erase": {
+            "both": 0,
+            "first": 7,
+            "second": 3
+          },
+          "inside": {
+            "both": 1,
+            "first": 6,
+            "second": 3
+          },
+          "introduced": {
+            "both": 1,
+            "first": 4,
+            "second": 2
+          },
+          "late": {
+            "both": 1,
+            "first": 5,
+            "second": 4
+          },
+          "linear": {
+            "both": 0,
+            "first": 5,
+            "second": 2
+          },
+          "neighbors": {
+            "both": 0,
+            "first": 4,
+            "second": 3
+          },
+          "popular": {
+            "both": 1,
+            "first": 5,
+            "second": 3
+          },
+          "removed": {
+            "both": 1,
+            "first": 6,
+            "second": 3
+          },
+          "reverse": {
+            "both": 0,
+            "first": 3,
+            "second": 1
+          },
+          "transition": {
+            "both": 1,
+            "first": 8,
+            "second": 3
+          },
+          "window": {
+            "both": 1,
+            "first": 8,
+            "second": 3
+          }
+        }
+      },
+      "macro": {
+        "bank": {
+          "gain": 22,
+          "gap": 0.13336455073626508,
+          "leave_min": 0.11423302686626068,
+          "loss": 1,
+          "tie": 0
+        },
+        "common": {
+          "gain": 18,
+          "gap": 0.06321117521498788,
+          "leave_min": 0.04591952631656042,
+          "loss": 5,
+          "tie": 0
+        },
+        "current": {
+          "gain": 11,
+          "gap": -0.011156440217357195,
+          "leave_min": -0.01597525760628673,
+          "loss": 11,
+          "tie": 1
+        },
+        "introduced": {
+          "gain": 13,
+          "gap": 0.011619194593654044,
+          "leave_min": 0.006511384166500864,
+          "loss": 10,
+          "tie": 0
+        },
+        "late": {
+          "gain": 13,
+          "gap": -3.035123403153057e-05,
+          "leave_min": -0.004785146225625835,
+          "loss": 9,
+          "tie": 1
+        },
+        "linear": {
+          "gain": 13,
+          "gap": 0.0037406940884093256,
+          "leave_min": -0.0008255717498858299,
+          "loss": 9,
+          "tie": 1
+        },
+        "neighbors": {
+          "gain": 17,
+          "gap": 0.02429216143971322,
+          "leave_min": 0.01611604756576079,
+          "loss": 5,
+          "tie": 1
+        },
+        "popular": {
+          "gain": 16,
+          "gap": 0.028066261831421357,
+          "leave_min": 0.014569273732849601,
+          "loss": 6,
+          "tie": 1
+        },
+        "removed": {
+          "gain": 13,
+          "gap": 0.009420590206648882,
+          "leave_min": 0.004352626971700626,
+          "loss": 10,
+          "tie": 0
+        },
+        "transition": {
+          "gain": 16,
+          "gap": 0.046634338928946695,
+          "leave_min": 0.034549536152989724,
+          "loss": 7,
+          "tie": 0
+        },
+        "window": {
+          "gain": 17,
+          "gap": 0.05150000057631645,
+          "leave_min": 0.03963636423887629,
+          "loss": 6,
+          "tie": 0
+        }
+      }
+    },
+    "methods": {
+      "bad": {
+        "alerts": 5,
+        "both": 0,
+        "false": 4,
+        "first": 4,
+        "hit1": 11,
+        "hit10": 49,
+        "hit5": 30,
+        "known_mrr": 0.1770008438298598,
+        "macro": 0.11129158595278957,
+        "mrr": 0.10719769415047847,
+        "second": 0
+      },
+      "bank": {
+        "alerts": 0,
+        "both": 0,
+        "false": 0,
+        "first": 0,
+        "hit1": 0,
+        "hit10": 0,
+        "hit5": 0,
+        "known_mrr": 0.011450397816460534,
+        "macro": 0.0072480913688344915,
+        "mrr": 0.0069347479733493375,
+        "second": 0
+      },
+      "common": {
+        "alerts": 547,
+        "both": 0,
+        "false": 504,
+        "first": 1,
+        "hit1": 3,
+        "hit10": 34,
+        "hit5": 19,
+        "known_mrr": 0.10600581475334987,
+        "macro": 0.07740146689011168,
+        "mrr": 0.06420070470977528,
+        "second": 0
+      },
+      "current": {
+        "alerts": 82,
+        "both": 0,
+        "false": 74,
+        "first": 2,
+        "hit1": 17,
+        "hit10": 53,
+        "hit5": 35,
+        "known_mrr": 0.22154695668433758,
+        "macro": 0.15176908232245676,
+        "mrr": 0.13417632587924672,
+        "second": 0
+      },
+      "erase": {
+        "alerts": 657,
+        "both": 0,
+        "false": 630,
+        "first": 3,
+        "hit1": 6,
+        "hit10": 45,
+        "hit5": 27,
+        "known_mrr": 0.1345624210615799,
+        "macro": 0.0850880433798237,
+        "mrr": 0.08149555078377374,
+        "second": 0
+      },
+      "inside": {
+        "alerts": 59,
+        "both": 0,
+        "false": 52,
+        "first": 4,
+        "hit1": 13,
+        "hit10": 53,
+        "hit5": 34,
+        "known_mrr": 0.20122542127328336,
+        "macro": 0.14061264210509955,
+        "mrr": 0.12186891710917161,
+        "second": 0
+      },
+      "introduced": {
+        "alerts": 79,
+        "both": 0,
+        "false": 60,
+        "first": 0,
+        "hit1": 13,
+        "hit10": 45,
+        "hit5": 33,
+        "known_mrr": 0.1858578918518162,
+        "macro": 0.12899344751144554,
+        "mrr": 0.11256182182574785,
+        "second": 0
+      },
+      "late": {
+        "alerts": 83,
+        "both": 0,
+        "false": 76,
+        "first": 2,
+        "hit1": 15,
+        "hit10": 47,
+        "hit5": 34,
+        "known_mrr": 0.2050780574056575,
+        "macro": 0.1406429933391311,
+        "mrr": 0.12420220378089115,
+        "second": 0
+      },
+      "linear": {
+        "alerts": 22,
+        "both": 0,
+        "false": 19,
+        "first": 2,
+        "hit1": 16,
+        "hit10": 51,
+        "hit5": 32,
+        "known_mrr": 0.20385419564339832,
+        "macro": 0.13687194801669025,
+        "mrr": 0.12346099172769194,
+        "second": 0
+      },
+      "neighbors": {
+        "alerts": 150,
+        "both": 0,
+        "false": 141,
+        "first": 3,
+        "hit1": 9,
+        "hit10": 45,
+        "hit5": 34,
+        "known_mrr": 0.1721000399520064,
+        "macro": 0.11632048066538635,
+        "mrr": 0.1042296016610743,
+        "second": 0
+      },
+      "popular": {
+        "alerts": 617,
+        "both": 0,
+        "false": 575,
+        "first": 2,
+        "hit1": 9,
+        "hit10": 45,
+        "hit5": 32,
+        "known_mrr": 0.16656151449638512,
+        "macro": 0.1125463802736782,
+        "mrr": 0.10087528342738818,
+        "second": 1
+      },
+      "removed": {
+        "alerts": 233,
+        "both": 0,
+        "false": 203,
+        "first": 0,
+        "hit1": 13,
+        "hit10": 43,
+        "hit5": 32,
+        "known_mrr": 0.1902064554303555,
+        "macro": 0.13119205189845068,
+        "mrr": 0.11519545892260967,
+        "second": 0
+      },
+      "reverse": {
+        "alerts": 281,
+        "both": 0,
+        "false": 255,
+        "first": 0,
+        "hit1": 0,
+        "hit10": 9,
+        "hit5": 6,
+        "known_mrr": 0.03424548816767977,
+        "macro": 0.023455020525264266,
+        "mrr": 0.020740225228313102,
+        "second": 0
+      },
+      "transition": {
+        "alerts": 707,
+        "both": 0,
+        "false": 666,
+        "first": 0,
+        "hit1": 3,
+        "hit10": 47,
+        "hit5": 33,
+        "known_mrr": 0.13947278433601693,
+        "macro": 0.09397830317615287,
+        "mrr": 0.0844694327668835,
+        "second": 0
+      },
+      "window": {
+        "alerts": 708,
+        "both": 0,
+        "false": 667,
+        "first": 0,
+        "hit1": 2,
+        "hit10": 48,
+        "hit5": 33,
+        "known_mrr": 0.13103832713995706,
+        "macro": 0.08911264152878312,
+        "mrr": 0.07936124038053738,
+        "second": 0
+      }
+    },
+    "pairs": 18,
+    "pass": false
+  },
+  {
+    "cohort": "B",
+    "comparisons": {
+      "bad": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "bank": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 1,
+          "gap": 1,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "common": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 1,
+          "gap": 1,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "current": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "erase": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 1,
+          "gap": 1,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "introduced": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 1,
+          "gap": 1,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "late": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 1,
+          "gap": 1,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "linear": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "neighbors": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "popular": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": -1,
+          "leave_min": -1,
+          "loss": 1
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "removed": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "reverse": {
+        "both": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        },
+        "first": {
+          "gain": 0,
+          "gap": -1,
+          "leave_min": -1,
+          "loss": 1
+        },
+        "second": {
+          "gain": 1,
+          "gap": 0,
+          "leave_min": -1,
+          "loss": 1
+        }
+      },
+      "transition": {
+        "both": {
+          "gain": 0,
+          "gap": -1,
+          "leave_min": -1,
+          "loss": 1
+        },
+        "first": {
+          "gain": 0,
+          "gap": -2,
+          "leave_min": -2,
+          "loss": 2
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      },
+      "window": {
+        "both": {
+          "gain": 0,
+          "gap": -1,
+          "leave_min": -1,
+          "loss": 1
+        },
+        "first": {
+          "gain": 0,
+          "gap": -2,
+          "leave_min": -2,
+          "loss": 2
+        },
+        "second": {
+          "gain": 0,
+          "gap": 0,
+          "leave_min": 0,
+          "loss": 0
+        }
+      }
+    },
+    "diagnostics": {
+      "at10": {
+        "comparisons": {
+          "bad": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "bank": {
+            "both": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "first": {
+              "gain": 6,
+              "gap": 6,
+              "leave_min": 5,
+              "loss": 0
+            },
+            "second": {
+              "gain": 5,
+              "gap": 5,
+              "leave_min": 4,
+              "loss": 0
+            }
+          },
+          "common": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "current": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "introduced": {
+            "both": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "second": {
+              "gain": 5,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 1
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "neighbors": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "popular": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -2,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -2,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "first": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            }
+          },
+          "transition": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          },
+          "window": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          }
+        },
+        "methods": {
+          "bad": {
+            "both": 3,
+            "first": 6,
+            "second": 5
+          },
+          "bank": {
+            "both": 0,
+            "first": 0,
+            "second": 0
+          },
+          "common": {
+            "both": 2,
+            "first": 6,
+            "second": 5
+          },
+          "current": {
+            "both": 2,
+            "first": 6,
+            "second": 5
+          },
+          "erase": {
+            "both": 2,
+            "first": 4,
+            "second": 6
+          },
+          "inside": {
+            "both": 3,
+            "first": 6,
+            "second": 5
+          },
+          "introduced": {
+            "both": 0,
+            "first": 3,
+            "second": 1
+          },
+          "late": {
+            "both": 3,
+            "first": 7,
+            "second": 5
+          },
+          "linear": {
+            "both": 2,
+            "first": 6,
+            "second": 5
+          },
+          "neighbors": {
+            "both": 2,
+            "first": 6,
+            "second": 6
+          },
+          "popular": {
+            "both": 3,
+            "first": 6,
+            "second": 7
+          },
+          "removed": {
+            "both": 1,
+            "first": 4,
+            "second": 7
+          },
+          "reverse": {
+            "both": 0,
+            "first": 2,
+            "second": 4
+          },
+          "transition": {
+            "both": 1,
+            "first": 5,
+            "second": 4
+          },
+          "window": {
+            "both": 1,
+            "first": 6,
+            "second": 4
+          }
+        }
+      },
+      "at5": {
+        "comparisons": {
+          "bad": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "bank": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 6,
+              "gap": 6,
+              "leave_min": 5,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            }
+          },
+          "common": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "current": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -3,
+              "leave_min": -3,
+              "loss": 3
+            }
+          },
+          "introduced": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -2,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "neighbors": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "popular": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -3,
+              "leave_min": -3,
+              "loss": 3
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "transition": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "window": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          }
+        },
+        "methods": {
+          "bad": {
+            "both": 2,
+            "first": 6,
+            "second": 3
+          },
+          "bank": {
+            "both": 0,
+            "first": 0,
+            "second": 0
+          },
+          "common": {
+            "both": 1,
+            "first": 6,
+            "second": 3
+          },
+          "current": {
+            "both": 1,
+            "first": 6,
+            "second": 3
+          },
+          "erase": {
+            "both": 2,
+            "first": 4,
+            "second": 6
+          },
+          "inside": {
+            "both": 2,
+            "first": 6,
+            "second": 3
+          },
+          "introduced": {
+            "both": 0,
+            "first": 2,
+            "second": 1
+          },
+          "late": {
+            "both": 1,
+            "first": 5,
+            "second": 3
+          },
+          "linear": {
+            "both": 2,
+            "first": 5,
+            "second": 5
+          },
+          "neighbors": {
+            "both": 1,
+            "first": 6,
+            "second": 4
+          },
+          "popular": {
+            "both": 2,
+            "first": 5,
+            "second": 6
+          },
+          "removed": {
+            "both": 0,
+            "first": 3,
+            "second": 1
+          },
+          "reverse": {
+            "both": 0,
+            "first": 2,
+            "second": 4
+          },
+          "transition": {
+            "both": 1,
+            "first": 4,
+            "second": 4
+          },
+          "window": {
+            "both": 1,
+            "first": 5,
+            "second": 4
+          }
+        }
+      },
+      "macro": {
+        "bank": {
+          "gain": 22,
+          "gap": 0.12561115004433868,
+          "leave_min": 0.08427497213807149,
+          "loss": 0,
+          "tie": 0
+        },
+        "common": {
+          "gain": 11,
+          "gap": -0.008225903286116481,
+          "leave_min": -0.01568168432468764,
+          "loss": 8,
+          "tie": 3
+        },
+        "current": {
+          "gain": 8,
+          "gap": -0.0006809278090699198,
+          "leave_min": -0.00258818468699092,
+          "loss": 11,
+          "tie": 3
+        },
+        "introduced": {
+          "gain": 21,
+          "gap": 0.09640087058468919,
+          "leave_min": 0.05609342904790568,
+          "loss": 1,
+          "tie": 0
+        },
+        "late": {
+          "gain": 9,
+          "gap": 0.004040255913762635,
+          "leave_min": -0.0017270883778124284,
+          "loss": 9,
+          "tie": 4
+        },
+        "linear": {
+          "gain": 6,
+          "gap": -0.006317858061847747,
+          "leave_min": -0.008503848945851548,
+          "loss": 12,
+          "tie": 4
+        },
+        "neighbors": {
+          "gain": 7,
+          "gap": -0.005560649832352066,
+          "leave_min": -0.007260169641657196,
+          "loss": 11,
+          "tie": 4
+        },
+        "popular": {
+          "gain": 9,
+          "gap": -0.009079013380455693,
+          "leave_min": -0.012912707895171273,
+          "loss": 11,
+          "tie": 2
+        },
+        "removed": {
+          "gain": 16,
+          "gap": 0.01977939871514608,
+          "leave_min": 0.014548435338265912,
+          "loss": 4,
+          "tie": 2
+        },
+        "transition": {
+          "gain": 10,
+          "gap": -0.015027353923687996,
+          "leave_min": -0.02141187644613119,
+          "loss": 10,
+          "tie": 2
+        },
+        "window": {
+          "gain": 10,
+          "gap": -0.019554137278109784,
+          "leave_min": -0.0261542209126683,
+          "loss": 10,
+          "tie": 2
+        }
+      }
+    },
+    "methods": {
+      "bad": {
+        "alerts": 283,
+        "both": 0,
+        "false": 246,
+        "first": 0,
+        "hit1": 6,
+        "hit10": 33,
+        "hit5": 27,
+        "known_mrr": 0.12812661470154696,
+        "macro": 0.12659442729659395,
+        "mrr": 0.0849458219015781,
+        "second": 1
+      },
+      "bank": {
+        "alerts": 0,
+        "both": 0,
+        "false": 0,
+        "first": 0,
+        "hit1": 0,
+        "hit10": 0,
+        "hit5": 0,
+        "known_mrr": 0.006486325678692302,
+        "macro": 0.004716858884914973,
+        "mrr": 0.004300326416812576,
+        "second": 0
+      },
+      "common": {
+        "alerts": 699,
+        "both": 0,
+        "false": 635,
+        "first": 0,
+        "hit1": 5,
+        "hit10": 38,
+        "hit5": 22,
+        "known_mrr": 0.12665878988207174,
+        "macro": 0.1385539122153701,
+        "mrr": 0.08397267837485418,
+        "second": 0
+      },
+      "current": {
+        "alerts": 747,
+        "both": 0,
+        "false": 665,
+        "first": 0,
+        "hit1": 5,
+        "hit10": 34,
+        "hit5": 24,
+        "known_mrr": 0.14055055079062015,
+        "macro": 0.13100893673832356,
+        "mrr": 0.09318268560704099,
+        "second": 1
+      },
+      "erase": {
+        "alerts": 0,
+        "both": 0,
+        "false": 0,
+        "first": 0,
+        "hit1": 5,
+        "hit10": 31,
+        "hit5": 25,
+        "known_mrr": 0.12771003765390918,
+        "macro": 0.11224705471538385,
+        "mrr": 0.08466963822358618,
+        "second": 0
+      },
+      "inside": {
+        "alerts": 560,
+        "both": 0,
+        "false": 493,
+        "first": 0,
+        "hit1": 6,
+        "hit10": 39,
+        "hit5": 25,
+        "known_mrr": 0.14042848779170042,
+        "macro": 0.13032800892925364,
+        "mrr": 0.09310175986190083,
+        "second": 1
+      },
+      "introduced": {
+        "alerts": 0,
+        "both": 0,
+        "false": 0,
+        "first": 0,
+        "hit1": 2,
+        "hit10": 24,
+        "hit5": 12,
+        "known_mrr": 0.07173669930171228,
+        "macro": 0.03392713834456445,
+        "mrr": 0.04756024263096947,
+        "second": 0
+      },
+      "late": {
+        "alerts": 1059,
+        "both": 0,
+        "false": 942,
+        "first": 0,
+        "hit1": 6,
+        "hit10": 39,
+        "hit5": 24,
+        "known_mrr": 0.141092908696791,
+        "macro": 0.126287753015491,
+        "mrr": 0.09354225990947469,
+        "second": 0
+      },
+      "linear": {
+        "alerts": 1114,
+        "both": 0,
+        "false": 992,
+        "first": 0,
+        "hit1": 8,
+        "hit10": 39,
+        "hit5": 27,
+        "known_mrr": 0.1488953849699776,
+        "macro": 0.13664586699110137,
+        "mrr": 0.09871517235578624,
+        "second": 1
+      },
+      "neighbors": {
+        "alerts": 509,
+        "both": 0,
+        "false": 455,
+        "first": 0,
+        "hit1": 8,
+        "hit10": 38,
+        "hit5": 27,
+        "known_mrr": 0.155508938871332,
+        "macro": 0.1358886587616057,
+        "mrr": 0.10309984897546873,
+        "second": 1
+      },
+      "popular": {
+        "alerts": 7,
+        "both": 0,
+        "false": 4,
+        "first": 1,
+        "hit1": 9,
+        "hit10": 39,
+        "hit5": 26,
+        "known_mrr": 0.15773963410053107,
+        "macro": 0.13940702230970933,
+        "mrr": 0.10457876293957862,
+        "second": 1
+      },
+      "removed": {
+        "alerts": 0,
+        "both": 0,
+        "false": 0,
+        "first": 0,
+        "hit1": 8,
+        "hit10": 37,
+        "hit5": 18,
+        "known_mrr": 0.13276013387042465,
+        "macro": 0.11054861021410756,
+        "mrr": 0.08801776831188375,
+        "second": 1
+      },
+      "reverse": {
+        "alerts": 348,
+        "both": 0,
+        "false": 312,
+        "first": 1,
+        "hit1": 2,
+        "hit10": 9,
+        "hit5": 8,
+        "known_mrr": 0.046237905786218565,
+        "macro": 0.03576415518440355,
+        "mrr": 0.030654965162133854,
+        "second": 1
+      },
+      "transition": {
+        "alerts": 118,
+        "both": 1,
+        "false": 99,
+        "first": 2,
+        "hit1": 9,
+        "hit10": 38,
+        "hit5": 25,
+        "known_mrr": 0.14779209148104136,
+        "macro": 0.14535536285294162,
+        "mrr": 0.09798370705925394,
+        "second": 1
+      },
+      "window": {
+        "alerts": 115,
+        "both": 1,
+        "false": 96,
+        "first": 2,
+        "hit1": 9,
+        "hit10": 40,
+        "hit5": 26,
+        "known_mrr": 0.15189788366466955,
+        "macro": 0.14988214620736343,
+        "mrr": 0.10070577922519529,
+        "second": 1
+      }
+    },
+    "pairs": 15,
+    "pass": false
+  }
+]
