@@ -1,0 +1,39 @@
+{
+  "groups": {
+    "A": {
+      "en-US": 54,
+      "functions": 15,
+      "input_digest": "2c6e5721d800768435032722e5b67df62581f3c5a00b9881fce82a0caa6cb201",
+      "ko-KR": 54,
+      "rows": 108,
+      "sources": 101
+    },
+    "B": {
+      "en-US": 78,
+      "functions": 23,
+      "input_digest": "013e3d4e65cc791ea38f03909234b14fba594e3e6372e2ae0113366222837b99",
+      "ko-KR": 80,
+      "rows": 158,
+      "sources": 141
+    },
+    "dev": {
+      "en-US": 57,
+      "functions": 17,
+      "input_digest": "54e999be7512b9c4d517527a1e71a9edad7f03ac94e02ade5ac0d2005b21c615",
+      "ko-KR": 55,
+      "rows": 112,
+      "sources": 105
+    }
+  },
+  "removed": {
+    "cross": 0,
+    "exposed": 2,
+    "within": 2
+  },
+  "source_sha256": {
+    "en-US/golden.jsonl": "ad80922f80fdb3f7d1a037192119fa73d5100be6cf0aeb622684999fd46e8c3a",
+    "en-US/input.jsonl": "c87c721df071b1afc45d913721042b99d6e7c743de907ef27bfa100aa31bef85",
+    "ko-KR/golden.jsonl": "ee7e6d8989a4f008c9471f344aaf1c92e38c061233a9c85bbdf3db76b601d362",
+    "ko-KR/input.jsonl": "b62c6d0b4250f1ebea3d155bc06a0b9794aa67117556852e16705806c9877dbc"
+  }
+}
