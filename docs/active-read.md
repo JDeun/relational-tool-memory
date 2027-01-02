@@ -72,3 +72,64 @@
 - [Fast Weight Programmers](https://arxiv.org/abs/2102.11174)와 [DeltaNet](https://arxiv.org/abs/2406.06484)의 [점진 갱신 구현](https://github.com/fla-org/flash-linear-attention/blob/main/fla/ops/delta_rule/naive.py)을 참고했다. 명령의 동사·단어와 해당 객체의 유형 및 상태를 이진 키 k로 쓴다. W는 0에서 시작하고 현재 읽기는 Wᵀk다. 정답 벡터 y가 공개되면 W ← W + k(y − Wᵀk)ᵀ / (2 kᵀk)로 갱신한다. 개별 경험과 그로부터 다시 만들 수 있는 W를 함께 둔다. 이 작은 연관 기억층은 아직 Qwen의 일부가 아니다.
 - 외부 계산에는 행렬 없이 과거 키와 현재 키의 교집합 크기로 같은 식을 계산하게 한다. 기억 없음, 동사별 빈도, 가장 가까운 과거 경험, 오차를 빼지 않는 가산식도 비교한다. 첫 묶음 이후 매번 직전 묶음 첫 기록의 즉시 효과 비트를 하나만 바꿔 잘못된 경험을 만든다. 원기록 정정·철회·재적용 때 전체 이력 재연산과 상태 및 답이 모두 같아야 한다. 합성 오류와 원자료의 관측을 구분한다.
 - **예측과 기준**. 정정한 갱신식이 잘못된 기록과 단순 가산식보다 네 부류 정답이 많고 행동 선택 손실이 작을 것으로 예측한다. 한 조건이라도 실패하면 이번 갱신 규칙의 실용적 채택을 보류한다. 외부 동치식과 단 하나라도 다르면 검산에 실패한다. 일치해도 내부 구현의 고유 이득을 뜻하지 않는다. 후속 상태가 실제로 갈리는지 보는 기록 재생이며 새로운 도구를 실시간으로 조작하는 시험과 구분한다.
+
+## C 결과 · 경험 정정은 도움이 됐고 외부에서도 같은 결과가 나왔다
+
+실제 파일에는 31개 환경의 상태 전이 2,954건이 있다. 같은 시작 장면 264개 중 254개에 행동이 여러 개였다. 행동을 달리했을 때 보상이 다른 장면 228개에서 최선의 행동을 골랐는지 평가했다. 여러 행동의 효용이 같으면 그중 하나를 골라도 성공이다. 모든 실행이 같은 보상을 내는 장면의 손실은 0이다. [원본 예측과 상태 해시](../research/results/rtm-active-read-497/changes.json.xz) · [환경별 결과와 장면 필터](../research/results/rtm-active-read-497/changes_summary.json)
+
+| 방법 | 전이 정답 / 2,954 | 최선 행동 / 228 | 최선 대비 손실 합 ↓ |
+|---|---:|---:|---:|
+| 기억 없음 | 1,818 | 58 | 179 |
+| 동사별 빈도 | 1,891 | 83 | 151 |
+| 유사한 경험 하나 검색 | **2,249** | 151 | 80 |
+| 가산식 | 2,095 | 135 | 95 |
+| 직전 묶음 첫 관측이 틀린 갱신식 | 2,100 | 148 | 81 |
+| 정정된 갱신식 | 2,150 | **155** | **74** |
+| 같은 연산의 외부 구현 | 2,150 | **155** | **74** |
+
+- 잘못된 기록을 고치자 예측이 139번 바뀌었다. 오답 88개가 정답이 되고 정답 38개가 오답이 됐다. 13개는 다른 오답으로 바뀌었다. 고른 행동은 42번 달라졌다. 11번은 효용이 올랐고 4번은 낮아졌으며 27번은 유지됐다. 즉시 변화 적중은 2,324→2,378건, 시간 경과 변화 적중은 2,679→2,678건이었다. 모든 환경을 하나씩 제외해도 잘못된 기록과 가산식에 대한 두 사전 기준을 모두 통과했다. 고침의 이득이 모든 환경에서 생긴다는 뜻은 아니다.
+- 네 가지 실제 부류를 무변화, 즉시만, 나중만, 둘 다 순으로 보면 1,818·654·335·147건이다. 정정된 갱신식은 각각 1,589·293·197·71건, 검색은 1,584·379·210·76건을 맞혔다. 즉시만 변한 경우 검색보다 86건 뒤졌다. 환경별 전이 정답 수는 검색에 5승 4무 22패다. 행동 선택과 전이 예측에서 순위가 달라졌다.
+- **중복 명령 민감도**. 한 장면 안에 동일한 명령 문자열이 여러 번 나온 40개 장면을 채점에서 빼면, 선택의 가치가 있는 190개 장면에서 갱신식 130건, 검색 132건이며 손실은 각각 61이다. 이는 기존 예측을 부분집합으로 나눈 사후 진단이다. 과거 이력까지 제거해 재학습하지 않았다. 검색에 대한 행동 우위를 채택하지 않는다.
+- **왜 동점인가**. 각 쓰기를 kᵢaᵢᵀ로 놓으면 새 키 q를 읽는 결과는 Σᵢ(qᵀkᵢ)aᵢ다. 여기서 aᵢ는 이전 쓰기들의 효과를 뺀 오차를 2‖kᵢ‖²로 나눈 벡터다. 행렬을 보존해도, 교집합 크기와 쓰기별 계수로 읽어도 같은 함수다. [두 구현](../research/evaluations/rtm_event_delta497.py)을 모든 전이에서 정확한 유리수로 대조했다. 상태의 정정·철회·재적용은 이력을 처음부터 다시 썼다. 갱신 비용을 절약한다는 근거는 없다.
+- 2,954건은 새로 실행한 도구 호출이 아니다. 공개된 전이 기록에서 현재 장면의 후보 중 하나를 골라 평가했고, 이후에는 선택하지 않은 후보의 결과도 모든 방법에 공개했다. 다른 행동을 골랐을 때 다음 관측 자체가 달라지는 장기 실험은 남았다. 원래 구상의 관계 발견과 내부 학습을 검증하려면 규칙 이름과 보상 표식을 제거하고 개별 근거가 다음 행동의 실제 계산을 바꾼다는 추가 근거가 필요하다.
+
+## 재현
+
+맥 CPU, Python 3.13.13, PyTorch 2.15.0, Transformers 5.14.0, NumPy 2.5.5, gguf 0.19.0 환경을 사용했다. A는 [기존 로더](../research/evaluations/rtm_qwen3_stream.py)가 확인한 로컬 GGUF 두 개가 필요하다. B와 C는 표준 라이브러리만 사용한다. 원본 데이터는 위 링크에서 받은 뒤 지정된 해시와 맞아야 한다. 출력은 별도 임시 폴더에 보존한다. 외부 데이터 원본, 모델, 활성값은 저장소에 포함하지 않았다.
+
+```sh
+export PYTHONPATH=research/evaluations:tests
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+out=$(mktemp -d)
+ev=research/evaluations
+results=research/results/rtm-active-read-497
+python -m unittest test_parser_cases497 test_probe497 test_direction497 test_stream_trust497 test_event_replay497 test_event_delta497
+for tag in 06 17
+do
+  python "$ev/rtm_active497.py" "$tag" > "$out/q$tag.json"
+done
+python "$ev/rtm_stream_trust497.py" electricity.zip 67f1717e40fca99f4dea6aa88c3de6ce47256c352635c66e3fe111da065407e9 > "$out/delayed.json"
+python "$ev/rtm_event_replay497.py" test.zip > "$out/changes.json"
+python - "$out" "$results" <<'PY'
+import lzma, pathlib, sys
+a, b = map(pathlib.Path, sys.argv[1:])
+for name in ("q06", "q17", "delayed", "changes"):
+    assert (a/f"{name}.json").read_bytes() == lzma.decompress((b/f"{name}.json.xz").read_bytes())
+PY
+python "$ev/verify_active497.py" > "$out/summary.json"
+python "$ev/verify_delayed497.py" electricity.zip > "$out/delayed_summary.json"
+python "$ev/verify_events497.py" test.zip > "$out/changes_summary.json"
+for report in summary delayed_summary changes_summary
+do
+  cmp "$out/$report.json" "$results/$report.json"
+done
+```
+
+| 단계 | 사전 등록 | 구현 | 원본 | 검산 | 결과 |
+|---|---|---|---|---|---|
+| A | [7ca541307](https://github.com/JDeun/relational-tool-memory/commit/7ca5413075da546beb4847a92c7fe26e0ab1e88e) | [ded17c295](https://github.com/JDeun/relational-tool-memory/commit/ded17c29534d58359d284373522ba0775b5afbc1) | [7ec4f9aa0](https://github.com/JDeun/relational-tool-memory/commit/7ec4f9aa034cf0e78cec7cbc65cbf035afe9a047) · [ff5609274](https://github.com/JDeun/relational-tool-memory/commit/ff560927488a841d6c4ae58552659bd797635185) | [257f843f5](https://github.com/JDeun/relational-tool-memory/commit/257f843f5f0a5c1e2631ba5e5ef1ce2190ed93ba) | [7b4a774c9](https://github.com/JDeun/relational-tool-memory/commit/7b4a774c92ae6e18117900cf0628383375858ada) |
+| B | [7ca541307](https://github.com/JDeun/relational-tool-memory/commit/7ca5413075da546beb4847a92c7fe26e0ab1e88e) | [5998f7a2b](https://github.com/JDeun/relational-tool-memory/commit/5998f7a2ba4e7377765e39f66d6bbcff05f39fbd) | [f9a68833d](https://github.com/JDeun/relational-tool-memory/commit/f9a68833d6c97a5a54bf9166ba4e73fba96b3ccc) | [cc5dc6d2d](https://github.com/JDeun/relational-tool-memory/commit/cc5dc6d2d584c71de4da999db708c009468131a5) | [f026b2a28](https://github.com/JDeun/relational-tool-memory/commit/f026b2a285336f4226bc3205153872694c7af569) |
+| C | [b27f376b2](https://github.com/JDeun/relational-tool-memory/commit/b27f376b25f965d6ffe21c053d5c7bb9a54b5e17) | [097f866b1](https://github.com/JDeun/relational-tool-memory/commit/097f866b18839158a9ab0b5fa868f9d5320f37d1) | [b2e88592b](https://github.com/JDeun/relational-tool-memory/commit/b2e88592b338261147443a227c61736c7dd1bec0) | [c3e111943](https://github.com/JDeun/relational-tool-memory/commit/c3e1119439946e4ac3645283f4776d87017c5f78) | [a33ae09d2](https://github.com/JDeun/relational-tool-memory/commit/a33ae09d2fd6aa55fa6b091e35ae561f72f80279) |
+
+[다음 실험에서 다르게 판단할 기준](rtm-research-map.md#497회에서-분리한-세-가지-질문)
