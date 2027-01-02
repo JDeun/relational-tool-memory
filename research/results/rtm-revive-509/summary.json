@@ -1,0 +1,4030 @@
+[
+  {
+    "comparisons": {
+      "adaptive": {
+        "both": {
+          "gain": 8,
+          "gap": -4,
+          "leave_min": -6,
+          "loss": 12
+        },
+        "changed_actions": 78,
+        "changed_pairs": 39,
+        "first": {
+          "gain": 7,
+          "gap": -7,
+          "leave_min": -8,
+          "loss": 14
+        },
+        "second": {
+          "gain": 13,
+          "gap": -3,
+          "leave_min": -5,
+          "loss": 16
+        }
+      },
+      "advantage": {
+        "both": {
+          "gain": 38,
+          "gap": 15,
+          "leave_min": 12,
+          "loss": 23
+        },
+        "changed_actions": 440,
+        "changed_pairs": 203,
+        "first": {
+          "gain": 79,
+          "gap": 45,
+          "leave_min": 42,
+          "loss": 34
+        },
+        "second": {
+          "gain": 45,
+          "gap": -31,
+          "leave_min": -33,
+          "loss": 76
+        }
+      },
+      "bad": {
+        "both": {
+          "gain": 160,
+          "gap": 131,
+          "leave_min": 122,
+          "loss": 29
+        },
+        "changed_actions": 510,
+        "changed_pairs": 427,
+        "first": {
+          "gain": 145,
+          "gap": 84,
+          "leave_min": 74,
+          "loss": 61
+        },
+        "second": {
+          "gain": 126,
+          "gap": 48,
+          "leave_min": 43,
+          "loss": 78
+        }
+      },
+      "blind": {
+        "both": {
+          "gain": 422,
+          "gap": 421,
+          "leave_min": 410,
+          "loss": 1
+        },
+        "changed_actions": 1536,
+        "changed_pairs": 767,
+        "first": {
+          "gain": 562,
+          "gap": 544,
+          "leave_min": 532,
+          "loss": 18
+        },
+        "second": {
+          "gain": 458,
+          "gap": 426,
+          "leave_min": 413,
+          "loss": 32
+        }
+      },
+      "erase": {
+        "both": {
+          "gain": 34,
+          "gap": 16,
+          "leave_min": 13,
+          "loss": 18
+        },
+        "changed_actions": 183,
+        "changed_pairs": 109,
+        "first": {
+          "gain": 35,
+          "gap": 10,
+          "leave_min": 8,
+          "loss": 25
+        },
+        "second": {
+          "gain": 39,
+          "gap": 11,
+          "leave_min": 9,
+          "loss": 28
+        }
+      },
+      "inside_logistic_action": {
+        "both": {
+          "gain": 5,
+          "gap": -2,
+          "leave_min": -4,
+          "loss": 7
+        },
+        "changed_actions": 77,
+        "changed_pairs": 34,
+        "first": {
+          "gain": 8,
+          "gap": -8,
+          "leave_min": -10,
+          "loss": 16
+        },
+        "second": {
+          "gain": 12,
+          "gap": -1,
+          "leave_min": -3,
+          "loss": 13
+        }
+      },
+      "late": {
+        "both": {
+          "gain": 8,
+          "gap": -5,
+          "leave_min": -7,
+          "loss": 13
+        },
+        "changed_actions": 77,
+        "changed_pairs": 44,
+        "first": {
+          "gain": 8,
+          "gap": -9,
+          "leave_min": -11,
+          "loss": 17
+        },
+        "second": {
+          "gain": 16,
+          "gap": 1,
+          "leave_min": -1,
+          "loss": 15
+        }
+      },
+      "logistic": {
+        "both": {
+          "gain": 8,
+          "gap": -6,
+          "leave_min": -8,
+          "loss": 14
+        },
+        "changed_actions": 77,
+        "changed_pairs": 47,
+        "first": {
+          "gain": 8,
+          "gap": -9,
+          "leave_min": -11,
+          "loss": 17
+        },
+        "second": {
+          "gain": 14,
+          "gap": -5,
+          "leave_min": -7,
+          "loss": 19
+        }
+      },
+      "logistic_inside_action": {
+        "both": {
+          "gain": 4,
+          "gap": -2,
+          "leave_min": -3,
+          "loss": 6
+        },
+        "changed_actions": 0,
+        "changed_pairs": 14,
+        "first": {
+          "gain": 3,
+          "gap": 2,
+          "leave_min": 1,
+          "loss": 1
+        },
+        "second": {
+          "gain": 2,
+          "gap": -3,
+          "leave_min": -4,
+          "loss": 5
+        }
+      },
+      "lru": {
+        "both": {
+          "gain": 29,
+          "gap": 7,
+          "leave_min": 5,
+          "loss": 22
+        },
+        "changed_actions": 427,
+        "changed_pairs": 183,
+        "first": {
+          "gain": 70,
+          "gap": 35,
+          "leave_min": 32,
+          "loss": 35
+        },
+        "second": {
+          "gain": 39,
+          "gap": -29,
+          "leave_min": -31,
+          "loss": 68
+        }
+      },
+      "pooled": {
+        "both": {
+          "gain": 8,
+          "gap": -4,
+          "leave_min": -6,
+          "loss": 12
+        },
+        "changed_actions": 88,
+        "changed_pairs": 45,
+        "first": {
+          "gain": 7,
+          "gap": -10,
+          "leave_min": -11,
+          "loss": 17
+        },
+        "second": {
+          "gain": 19,
+          "gap": 4,
+          "leave_min": 2,
+          "loss": 15
+        }
+      },
+      "recent": {
+        "both": {
+          "gain": 355,
+          "gap": 341,
+          "leave_min": 331,
+          "loss": 14
+        },
+        "changed_actions": 593,
+        "changed_pairs": 601,
+        "first": {
+          "gain": 0,
+          "gap": -165,
+          "leave_min": -165,
+          "loss": 165
+        },
+        "second": {
+          "gain": 483,
+          "gap": 473,
+          "leave_min": 462,
+          "loss": 10
+        }
+      },
+      "removed": {
+        "both": {
+          "gain": 9,
+          "gap": -1,
+          "leave_min": -3,
+          "loss": 10
+        },
+        "changed_actions": 84,
+        "changed_pairs": 41,
+        "first": {
+          "gain": 9,
+          "gap": -1,
+          "leave_min": -2,
+          "loss": 10
+        },
+        "second": {
+          "gain": 13,
+          "gap": -1,
+          "leave_min": -3,
+          "loss": 14
+        }
+      },
+      "reverse": {
+        "both": {
+          "gain": 48,
+          "gap": 26,
+          "leave_min": 23,
+          "loss": 22
+        },
+        "changed_actions": 209,
+        "changed_pairs": 133,
+        "first": {
+          "gain": 46,
+          "gap": 18,
+          "leave_min": 16,
+          "loss": 28
+        },
+        "second": {
+          "gain": 49,
+          "gap": 16,
+          "leave_min": 14,
+          "loss": 33
+        }
+      },
+      "whole": {
+        "both": {
+          "gain": 91,
+          "gap": 73,
+          "leave_min": 69,
+          "loss": 18
+        },
+        "changed_actions": 394,
+        "changed_pairs": 260,
+        "first": {
+          "gain": 28,
+          "gap": -70,
+          "leave_min": -72,
+          "loss": 98
+        },
+        "second": {
+          "gain": 145,
+          "gap": 122,
+          "leave_min": 117,
+          "loss": 23
+        }
+      }
+    },
+    "controls": [
+      "recent",
+      "whole",
+      "pooled",
+      "adaptive",
+      "logistic",
+      "lru",
+      "advantage",
+      "late",
+      "removed"
+    ],
+    "methods": {
+      "adaptive": {
+        "actions": {
+          "-1": 0,
+          "0": 957,
+          "1": 453,
+          "2": 71,
+          "3": 55
+        },
+        "kind": {
+          "novel": {
+            "both": 102,
+            "delays": {
+              "0": 94,
+              "1": 199,
+              "2": 61,
+              "3": 28
+            },
+            "first": 308,
+            "n": 439,
+            "second": 208,
+            "wrong_restore": 47
+          },
+          "partial": {
+            "both": 114,
+            "delays": {
+              "0": 101,
+              "1": 32,
+              "2": 6,
+              "3": 4
+            },
+            "first": 139,
+            "n": 162,
+            "second": 135,
+            "wrong_restore": 22
+          },
+          "return": {
+            "both": 285,
+            "delays": {
+              "0": 266,
+              "1": 5,
+              "2": 0,
+              "3": 1
+            },
+            "first": 288,
+            "n": 292,
+            "second": 289,
+            "wrong_restore": 5
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1144,
+          "delays": {
+            "0": 1008,
+            "1": 236,
+            "2": 67,
+            "3": 33
+          },
+          "first": 1378,
+          "n": 1536,
+          "second": 1275,
+          "wrong_restore": 74
+        },
+        "shift": {
+          "false": {
+            "both": 1056,
+            "delays": {
+              "0": 927,
+              "1": 177,
+              "2": 50,
+              "3": 22
+            },
+            "first": 1227,
+            "n": 1344,
+            "second": 1150,
+            "wrong_restore": 53
+          },
+          "true": {
+            "both": 88,
+            "delays": {
+              "0": 81,
+              "1": 59,
+              "2": 17,
+              "3": 11
+            },
+            "first": 151,
+            "n": 192,
+            "second": 125,
+            "wrong_restore": 21
+          }
+        }
+      },
+      "advantage": {
+        "actions": {
+          "-1": 0,
+          "0": 769,
+          "1": 620,
+          "2": 75,
+          "3": 72
+        },
+        "kind": {
+          "novel": {
+            "both": 99,
+            "delays": {
+              "0": 90,
+              "1": 196,
+              "2": 62,
+              "3": 34
+            },
+            "first": 264,
+            "n": 439,
+            "second": 247,
+            "wrong_restore": 43
+          },
+          "partial": {
+            "both": 103,
+            "delays": {
+              "0": 91,
+              "1": 38,
+              "2": 9,
+              "3": 5
+            },
+            "first": 132,
+            "n": 162,
+            "second": 129,
+            "wrong_restore": 16
+          },
+          "return": {
+            "both": 280,
+            "delays": {
+              "0": 261,
+              "1": 9,
+              "2": 1,
+              "3": 1
+            },
+            "first": 287,
+            "n": 292,
+            "second": 284,
+            "wrong_restore": 3
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1125,
+          "delays": {
+            "0": 989,
+            "1": 243,
+            "2": 72,
+            "3": 40
+          },
+          "first": 1326,
+          "n": 1536,
+          "second": 1303,
+          "wrong_restore": 62
+        },
+        "shift": {
+          "false": {
+            "both": 1039,
+            "delays": {
+              "0": 910,
+              "1": 182,
+              "2": 56,
+              "3": 28
+            },
+            "first": 1191,
+            "n": 1344,
+            "second": 1170,
+            "wrong_restore": 41
+          },
+          "true": {
+            "both": 86,
+            "delays": {
+              "0": 79,
+              "1": 61,
+              "2": 16,
+              "3": 12
+            },
+            "first": 135,
+            "n": 192,
+            "second": 133,
+            "wrong_restore": 21
+          }
+        }
+      },
+      "bad": {
+        "actions": {
+          "-1": 0,
+          "0": 902,
+          "1": 511,
+          "2": 59,
+          "3": 64
+        },
+        "kind": {
+          "novel": {
+            "both": 85,
+            "delays": {
+              "0": 75,
+              "1": 184,
+              "2": 61,
+              "3": 62
+            },
+            "first": 292,
+            "n": 439,
+            "second": 210,
+            "wrong_restore": 35
+          },
+          "partial": {
+            "both": 83,
+            "delays": {
+              "0": 73,
+              "1": 42,
+              "2": 21,
+              "3": 7
+            },
+            "first": 119,
+            "n": 162,
+            "second": 121,
+            "wrong_restore": 20
+          },
+          "return": {
+            "both": 198,
+            "delays": {
+              "0": 183,
+              "1": 47,
+              "2": 21,
+              "3": 21
+            },
+            "first": 233,
+            "n": 292,
+            "second": 250,
+            "wrong_restore": 3
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1009,
+          "delays": {
+            "0": 878,
+            "1": 273,
+            "2": 103,
+            "3": 90
+          },
+          "first": 1287,
+          "n": 1536,
+          "second": 1224,
+          "wrong_restore": 58
+        },
+        "shift": {
+          "false": {
+            "both": 937,
+            "delays": {
+              "0": 814,
+              "1": 215,
+              "2": 75,
+              "3": 72
+            },
+            "first": 1140,
+            "n": 1344,
+            "second": 1111,
+            "wrong_restore": 42
+          },
+          "true": {
+            "both": 72,
+            "delays": {
+              "0": 64,
+              "1": 58,
+              "2": 28,
+              "3": 18
+            },
+            "first": 147,
+            "n": 192,
+            "second": 113,
+            "wrong_restore": 16
+          }
+        }
+      },
+      "blind": {
+        "actions": {
+          "-1": 1536,
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "kind": {
+          "novel": {
+            "both": 50,
+            "delays": {
+              "0": 42,
+              "1": 95,
+              "2": 80,
+              "3": 165
+            },
+            "first": 87,
+            "n": 439,
+            "second": 93,
+            "wrong_restore": 66
+          },
+          "partial": {
+            "both": 17,
+            "delays": {
+              "0": 16,
+              "1": 36,
+              "2": 34,
+              "3": 57
+            },
+            "first": 51,
+            "n": 162,
+            "second": 49,
+            "wrong_restore": 36
+          },
+          "return": {
+            "both": 74,
+            "delays": {
+              "0": 67,
+              "1": 68,
+              "2": 44,
+              "3": 93
+            },
+            "first": 106,
+            "n": 292,
+            "second": 120,
+            "wrong_restore": 19
+          },
+          "stay": {
+            "both": 578,
+            "delays": {
+              "0": 490,
+              "1": 35,
+              "2": 8,
+              "3": 14
+            },
+            "first": 583,
+            "n": 643,
+            "second": 584,
+            "wrong_restore": 65
+          }
+        },
+        "overall": {
+          "both": 719,
+          "delays": {
+            "0": 615,
+            "1": 234,
+            "2": 166,
+            "3": 329
+          },
+          "first": 827,
+          "n": 1536,
+          "second": 846,
+          "wrong_restore": 186
+        },
+        "shift": {
+          "false": {
+            "both": 666,
+            "delays": {
+              "0": 570,
+              "1": 198,
+              "2": 135,
+              "3": 273
+            },
+            "first": 743,
+            "n": 1344,
+            "second": 759,
+            "wrong_restore": 161
+          },
+          "true": {
+            "both": 53,
+            "delays": {
+              "0": 45,
+              "1": 36,
+              "2": 31,
+              "3": 56
+            },
+            "first": 84,
+            "n": 192,
+            "second": 87,
+            "wrong_restore": 25
+          }
+        }
+      },
+      "erase": {
+        "actions": {
+          "-1": 0,
+          "0": 935,
+          "1": 454,
+          "2": 78,
+          "3": 69
+        },
+        "kind": {
+          "novel": {
+            "both": 102,
+            "delays": {
+              "0": 92,
+              "1": 186,
+              "2": 64,
+              "3": 40
+            },
+            "first": 303,
+            "n": 439,
+            "second": 205,
+            "wrong_restore": 38
+          },
+          "partial": {
+            "both": 111,
+            "delays": {
+              "0": 96,
+              "1": 34,
+              "2": 10,
+              "3": 3
+            },
+            "first": 135,
+            "n": 162,
+            "second": 135,
+            "wrong_restore": 17
+          },
+          "return": {
+            "both": 268,
+            "delays": {
+              "0": 249,
+              "1": 17,
+              "2": 2,
+              "3": 4
+            },
+            "first": 280,
+            "n": 292,
+            "second": 278,
+            "wrong_restore": 7
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1124,
+          "delays": {
+            "0": 984,
+            "1": 237,
+            "2": 76,
+            "3": 47
+          },
+          "first": 1361,
+          "n": 1536,
+          "second": 1261,
+          "wrong_restore": 62
+        },
+        "shift": {
+          "false": {
+            "both": 1037,
+            "delays": {
+              "0": 905,
+              "1": 181,
+              "2": 54,
+              "3": 36
+            },
+            "first": 1214,
+            "n": 1344,
+            "second": 1136,
+            "wrong_restore": 46
+          },
+          "true": {
+            "both": 87,
+            "delays": {
+              "0": 79,
+              "1": 56,
+              "2": 22,
+              "3": 11
+            },
+            "first": 147,
+            "n": 192,
+            "second": 125,
+            "wrong_restore": 16
+          }
+        }
+      },
+      "inside": {
+        "actions": {
+          "-1": 0,
+          "0": 943,
+          "1": 471,
+          "2": 62,
+          "3": 60
+        },
+        "kind": {
+          "novel": {
+            "both": 100,
+            "delays": {
+              "0": 92,
+              "1": 202,
+              "2": 59,
+              "3": 29
+            },
+            "first": 302,
+            "n": 439,
+            "second": 208,
+            "wrong_restore": 48
+          },
+          "partial": {
+            "both": 113,
+            "delays": {
+              "0": 101,
+              "1": 26,
+              "2": 12,
+              "3": 4
+            },
+            "first": 138,
+            "n": 162,
+            "second": 133,
+            "wrong_restore": 20
+          },
+          "return": {
+            "both": 284,
+            "delays": {
+              "0": 266,
+              "1": 6,
+              "2": 0,
+              "3": 0
+            },
+            "first": 288,
+            "n": 292,
+            "second": 288,
+            "wrong_restore": 5
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1140,
+          "delays": {
+            "0": 1006,
+            "1": 234,
+            "2": 71,
+            "3": 33
+          },
+          "first": 1371,
+          "n": 1536,
+          "second": 1272,
+          "wrong_restore": 73
+        },
+        "shift": {
+          "false": {
+            "both": 1054,
+            "delays": {
+              "0": 927,
+              "1": 171,
+              "2": 56,
+              "3": 22
+            },
+            "first": 1222,
+            "n": 1344,
+            "second": 1149,
+            "wrong_restore": 52
+          },
+          "true": {
+            "both": 86,
+            "delays": {
+              "0": 79,
+              "1": 63,
+              "2": 15,
+              "3": 11
+            },
+            "first": 149,
+            "n": 192,
+            "second": 123,
+            "wrong_restore": 21
+          }
+        }
+      },
+      "inside_logistic_action": {
+        "actions": {
+          "-1": 0,
+          "0": 955,
+          "1": 455,
+          "2": 67,
+          "3": 59
+        },
+        "kind": {
+          "novel": {
+            "both": 101,
+            "delays": {
+              "0": 93,
+              "1": 199,
+              "2": 62,
+              "3": 28
+            },
+            "first": 309,
+            "n": 439,
+            "second": 208,
+            "wrong_restore": 47
+          },
+          "partial": {
+            "both": 113,
+            "delays": {
+              "0": 101,
+              "1": 30,
+              "2": 9,
+              "3": 3
+            },
+            "first": 138,
+            "n": 162,
+            "second": 134,
+            "wrong_restore": 22
+          },
+          "return": {
+            "both": 285,
+            "delays": {
+              "0": 266,
+              "1": 6,
+              "2": 0,
+              "3": 0
+            },
+            "first": 289,
+            "n": 292,
+            "second": 288,
+            "wrong_restore": 5
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1142,
+          "delays": {
+            "0": 1007,
+            "1": 235,
+            "2": 71,
+            "3": 31
+          },
+          "first": 1379,
+          "n": 1536,
+          "second": 1273,
+          "wrong_restore": 74
+        },
+        "shift": {
+          "false": {
+            "both": 1055,
+            "delays": {
+              "0": 927,
+              "1": 175,
+              "2": 55,
+              "3": 19
+            },
+            "first": 1226,
+            "n": 1344,
+            "second": 1152,
+            "wrong_restore": 52
+          },
+          "true": {
+            "both": 87,
+            "delays": {
+              "0": 80,
+              "1": 60,
+              "2": 16,
+              "3": 12
+            },
+            "first": 153,
+            "n": 192,
+            "second": 121,
+            "wrong_restore": 22
+          }
+        }
+      },
+      "late": {
+        "actions": {
+          "-1": 0,
+          "0": 958,
+          "1": 454,
+          "2": 65,
+          "3": 59
+        },
+        "kind": {
+          "novel": {
+            "both": 103,
+            "delays": {
+              "0": 94,
+              "1": 199,
+              "2": 62,
+              "3": 27
+            },
+            "first": 310,
+            "n": 439,
+            "second": 206,
+            "wrong_restore": 47
+          },
+          "partial": {
+            "both": 115,
+            "delays": {
+              "0": 102,
+              "1": 33,
+              "2": 6,
+              "3": 2
+            },
+            "first": 140,
+            "n": 162,
+            "second": 134,
+            "wrong_restore": 16
+          },
+          "return": {
+            "both": 284,
+            "delays": {
+              "0": 265,
+              "1": 6,
+              "2": 0,
+              "3": 1
+            },
+            "first": 287,
+            "n": 292,
+            "second": 288,
+            "wrong_restore": 6
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1145,
+          "delays": {
+            "0": 1008,
+            "1": 238,
+            "2": 68,
+            "3": 30
+          },
+          "first": 1380,
+          "n": 1536,
+          "second": 1271,
+          "wrong_restore": 69
+        },
+        "shift": {
+          "false": {
+            "both": 1058,
+            "delays": {
+              "0": 928,
+              "1": 177,
+              "2": 52,
+              "3": 19
+            },
+            "first": 1228,
+            "n": 1344,
+            "second": 1148,
+            "wrong_restore": 48
+          },
+          "true": {
+            "both": 87,
+            "delays": {
+              "0": 80,
+              "1": 61,
+              "2": 16,
+              "3": 11
+            },
+            "first": 152,
+            "n": 192,
+            "second": 123,
+            "wrong_restore": 21
+          }
+        }
+      },
+      "logistic": {
+        "actions": {
+          "-1": 0,
+          "0": 955,
+          "1": 455,
+          "2": 67,
+          "3": 59
+        },
+        "kind": {
+          "novel": {
+            "both": 101,
+            "delays": {
+              "0": 93,
+              "1": 200,
+              "2": 62,
+              "3": 27
+            },
+            "first": 309,
+            "n": 439,
+            "second": 208,
+            "wrong_restore": 48
+          },
+          "partial": {
+            "both": 116,
+            "delays": {
+              "0": 103,
+              "1": 32,
+              "2": 6,
+              "3": 2
+            },
+            "first": 139,
+            "n": 162,
+            "second": 137,
+            "wrong_restore": 21
+          },
+          "return": {
+            "both": 286,
+            "delays": {
+              "0": 267,
+              "1": 5,
+              "2": 0,
+              "3": 0
+            },
+            "first": 289,
+            "n": 292,
+            "second": 289,
+            "wrong_restore": 4
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1146,
+          "delays": {
+            "0": 1010,
+            "1": 237,
+            "2": 68,
+            "3": 29
+          },
+          "first": 1380,
+          "n": 1536,
+          "second": 1277,
+          "wrong_restore": 73
+        },
+        "shift": {
+          "false": {
+            "both": 1059,
+            "delays": {
+              "0": 930,
+              "1": 179,
+              "2": 49,
+              "3": 18
+            },
+            "first": 1227,
+            "n": 1344,
+            "second": 1156,
+            "wrong_restore": 50
+          },
+          "true": {
+            "both": 87,
+            "delays": {
+              "0": 80,
+              "1": 58,
+              "2": 19,
+              "3": 11
+            },
+            "first": 153,
+            "n": 192,
+            "second": 121,
+            "wrong_restore": 23
+          }
+        }
+      },
+      "logistic_inside_action": {
+        "actions": {
+          "-1": 0,
+          "0": 943,
+          "1": 471,
+          "2": 62,
+          "3": 60
+        },
+        "kind": {
+          "novel": {
+            "both": 100,
+            "delays": {
+              "0": 92,
+              "1": 202,
+              "2": 59,
+              "3": 29
+            },
+            "first": 302,
+            "n": 439,
+            "second": 208,
+            "wrong_restore": 49
+          },
+          "partial": {
+            "both": 115,
+            "delays": {
+              "0": 102,
+              "1": 28,
+              "2": 10,
+              "3": 3
+            },
+            "first": 138,
+            "n": 162,
+            "second": 135,
+            "wrong_restore": 19
+          },
+          "return": {
+            "both": 284,
+            "delays": {
+              "0": 266,
+              "1": 5,
+              "2": 0,
+              "3": 1
+            },
+            "first": 286,
+            "n": 292,
+            "second": 289,
+            "wrong_restore": 4
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1142,
+          "delays": {
+            "0": 1007,
+            "1": 235,
+            "2": 69,
+            "3": 33
+          },
+          "first": 1369,
+          "n": 1536,
+          "second": 1275,
+          "wrong_restore": 72
+        },
+        "shift": {
+          "false": {
+            "both": 1056,
+            "delays": {
+              "0": 928,
+              "1": 173,
+              "2": 52,
+              "3": 23
+            },
+            "first": 1220,
+            "n": 1344,
+            "second": 1152,
+            "wrong_restore": 50
+          },
+          "true": {
+            "both": 86,
+            "delays": {
+              "0": 79,
+              "1": 62,
+              "2": 17,
+              "3": 10
+            },
+            "first": 149,
+            "n": 192,
+            "second": 123,
+            "wrong_restore": 22
+          }
+        }
+      },
+      "lru": {
+        "actions": {
+          "-1": 0,
+          "0": 755,
+          "1": 618,
+          "2": 86,
+          "3": 77
+        },
+        "kind": {
+          "novel": {
+            "both": 99,
+            "delays": {
+              "0": 91,
+              "1": 195,
+              "2": 65,
+              "3": 31
+            },
+            "first": 270,
+            "n": 439,
+            "second": 238,
+            "wrong_restore": 44
+          },
+          "partial": {
+            "both": 105,
+            "delays": {
+              "0": 93,
+              "1": 37,
+              "2": 6,
+              "3": 7
+            },
+            "first": 134,
+            "n": 162,
+            "second": 131,
+            "wrong_restore": 22
+          },
+          "return": {
+            "both": 286,
+            "delays": {
+              "0": 266,
+              "1": 5,
+              "2": 0,
+              "3": 1
+            },
+            "first": 289,
+            "n": 292,
+            "second": 289,
+            "wrong_restore": 4
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1133,
+          "delays": {
+            "0": 997,
+            "1": 237,
+            "2": 71,
+            "3": 39
+          },
+          "first": 1336,
+          "n": 1536,
+          "second": 1301,
+          "wrong_restore": 70
+        },
+        "shift": {
+          "false": {
+            "both": 1048,
+            "delays": {
+              "0": 918,
+              "1": 178,
+              "2": 52,
+              "3": 28
+            },
+            "first": 1198,
+            "n": 1344,
+            "second": 1172,
+            "wrong_restore": 49
+          },
+          "true": {
+            "both": 85,
+            "delays": {
+              "0": 79,
+              "1": 59,
+              "2": 19,
+              "3": 11
+            },
+            "first": 138,
+            "n": 192,
+            "second": 129,
+            "wrong_restore": 21
+          }
+        }
+      },
+      "pooled": {
+        "actions": {
+          "-1": 0,
+          "0": 957,
+          "1": 449,
+          "2": 69,
+          "3": 61
+        },
+        "kind": {
+          "novel": {
+            "both": 101,
+            "delays": {
+              "0": 93,
+              "1": 200,
+              "2": 62,
+              "3": 27
+            },
+            "first": 310,
+            "n": 439,
+            "second": 201,
+            "wrong_restore": 48
+          },
+          "partial": {
+            "both": 114,
+            "delays": {
+              "0": 101,
+              "1": 31,
+              "2": 6,
+              "3": 5
+            },
+            "first": 139,
+            "n": 162,
+            "second": 135,
+            "wrong_restore": 22
+          },
+          "return": {
+            "both": 286,
+            "delays": {
+              "0": 266,
+              "1": 5,
+              "2": 0,
+              "3": 1
+            },
+            "first": 289,
+            "n": 292,
+            "second": 289,
+            "wrong_restore": 4
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1144,
+          "delays": {
+            "0": 1007,
+            "1": 236,
+            "2": 68,
+            "3": 33
+          },
+          "first": 1381,
+          "n": 1536,
+          "second": 1268,
+          "wrong_restore": 74
+        },
+        "shift": {
+          "false": {
+            "both": 1057,
+            "delays": {
+              "0": 927,
+              "1": 177,
+              "2": 49,
+              "3": 23
+            },
+            "first": 1230,
+            "n": 1344,
+            "second": 1146,
+            "wrong_restore": 53
+          },
+          "true": {
+            "both": 87,
+            "delays": {
+              "0": 80,
+              "1": 59,
+              "2": 19,
+              "3": 10
+            },
+            "first": 151,
+            "n": 192,
+            "second": 122,
+            "wrong_restore": 21
+          }
+        }
+      },
+      "recent": {
+        "actions": {
+          "-1": 0,
+          "0": 1536,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "kind": {
+          "novel": {
+            "both": 77,
+            "delays": {
+              "0": 70,
+              "1": 100,
+              "2": 83,
+              "3": 129
+            },
+            "first": 439,
+            "n": 439,
+            "second": 77,
+            "wrong_restore": 5
+          },
+          "partial": {
+            "both": 21,
+            "delays": {
+              "0": 18,
+              "1": 55,
+              "2": 28,
+              "3": 42
+            },
+            "first": 162,
+            "n": 162,
+            "second": 21,
+            "wrong_restore": 0
+          },
+          "return": {
+            "both": 58,
+            "delays": {
+              "0": 53,
+              "1": 87,
+              "2": 46,
+              "3": 86
+            },
+            "first": 292,
+            "n": 292,
+            "second": 58,
+            "wrong_restore": 0
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 799,
+          "delays": {
+            "0": 688,
+            "1": 242,
+            "2": 157,
+            "3": 257
+          },
+          "first": 1536,
+          "n": 1536,
+          "second": 799,
+          "wrong_restore": 5
+        },
+        "shift": {
+          "false": {
+            "both": 740,
+            "delays": {
+              "0": 635,
+              "1": 205,
+              "2": 122,
+              "3": 214
+            },
+            "first": 1344,
+            "n": 1344,
+            "second": 740,
+            "wrong_restore": 2
+          },
+          "true": {
+            "both": 59,
+            "delays": {
+              "0": 53,
+              "1": 37,
+              "2": 35,
+              "3": 43
+            },
+            "first": 192,
+            "n": 192,
+            "second": 59,
+            "wrong_restore": 3
+          }
+        }
+      },
+      "removed": {
+        "actions": {
+          "-1": 0,
+          "0": 946,
+          "1": 465,
+          "2": 64,
+          "3": 61
+        },
+        "kind": {
+          "novel": {
+            "both": 99,
+            "delays": {
+              "0": 90,
+              "1": 201,
+              "2": 58,
+              "3": 33
+            },
+            "first": 305,
+            "n": 439,
+            "second": 205,
+            "wrong_restore": 49
+          },
+          "partial": {
+            "both": 115,
+            "delays": {
+              "0": 102,
+              "1": 29,
+              "2": 9,
+              "3": 3
+            },
+            "first": 137,
+            "n": 162,
+            "second": 137,
+            "wrong_restore": 18
+          },
+          "return": {
+            "both": 284,
+            "delays": {
+              "0": 265,
+              "1": 6,
+              "2": 0,
+              "3": 1
+            },
+            "first": 287,
+            "n": 292,
+            "second": 288,
+            "wrong_restore": 6
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1141,
+          "delays": {
+            "0": 1004,
+            "1": 236,
+            "2": 67,
+            "3": 37
+          },
+          "first": 1372,
+          "n": 1536,
+          "second": 1273,
+          "wrong_restore": 73
+        },
+        "shift": {
+          "false": {
+            "both": 1056,
+            "delays": {
+              "0": 926,
+              "1": 175,
+              "2": 51,
+              "3": 24
+            },
+            "first": 1223,
+            "n": 1344,
+            "second": 1153,
+            "wrong_restore": 52
+          },
+          "true": {
+            "both": 85,
+            "delays": {
+              "0": 78,
+              "1": 61,
+              "2": 16,
+              "3": 13
+            },
+            "first": 149,
+            "n": 192,
+            "second": 120,
+            "wrong_restore": 21
+          }
+        }
+      },
+      "reverse": {
+        "actions": {
+          "-1": 0,
+          "0": 931,
+          "1": 450,
+          "2": 86,
+          "3": 69
+        },
+        "kind": {
+          "novel": {
+            "both": 101,
+            "delays": {
+              "0": 91,
+              "1": 188,
+              "2": 62,
+              "3": 41
+            },
+            "first": 302,
+            "n": 439,
+            "second": 204,
+            "wrong_restore": 42
+          },
+          "partial": {
+            "both": 112,
+            "delays": {
+              "0": 97,
+              "1": 31,
+              "2": 9,
+              "3": 6
+            },
+            "first": 135,
+            "n": 162,
+            "second": 136,
+            "wrong_restore": 13
+          },
+          "return": {
+            "both": 260,
+            "delays": {
+              "0": 244,
+              "1": 22,
+              "2": 4,
+              "3": 2
+            },
+            "first": 274,
+            "n": 292,
+            "second": 275,
+            "wrong_restore": 6
+          },
+          "stay": {
+            "both": 641,
+            "delays": {
+              "0": 545,
+              "1": 2,
+              "2": 0,
+              "3": 0
+            },
+            "first": 642,
+            "n": 643,
+            "second": 641,
+            "wrong_restore": 2
+          }
+        },
+        "overall": {
+          "both": 1114,
+          "delays": {
+            "0": 977,
+            "1": 243,
+            "2": 75,
+            "3": 49
+          },
+          "first": 1353,
+          "n": 1536,
+          "second": 1256,
+          "wrong_restore": 63
+        },
+        "shift": {
+          "false": {
+            "both": 1026,
+            "delays": {
+              "0": 897,
+              "1": 188,
+              "2": 54,
+              "3": 37
+            },
+            "first": 1205,
+            "n": 1344,
+            "second": 1131,
+            "wrong_restore": 47
+          },
+          "true": {
+            "both": 88,
+            "delays": {
+              "0": 80,
+              "1": 55,
+              "2": 21,
+              "3": 12
+            },
+            "first": 148,
+            "n": 192,
+            "second": 125,
+            "wrong_restore": 16
+          }
+        }
+      },
+      "whole": {
+        "actions": {
+          "-1": 0,
+          "0": 1251,
+          "1": 232,
+          "2": 30,
+          "3": 23
+        },
+        "kind": {
+          "novel": {
+            "both": 97,
+            "delays": {
+              "0": 88,
+              "1": 168,
+              "2": 77,
+              "3": 49
+            },
+            "first": 372,
+            "n": 439,
+            "second": 156,
+            "wrong_restore": 38
+          },
+          "partial": {
+            "both": 36,
+            "delays": {
+              "0": 31,
+              "1": 78,
+              "2": 19,
+              "3": 15
+            },
+            "first": 134,
+            "n": 162,
+            "second": 60,
+            "wrong_restore": 29
+          },
+          "return": {
+            "both": 291,
+            "delays": {
+              "0": 271,
+              "1": 1,
+              "2": 0,
+              "3": 0
+            },
+            "first": 292,
+            "n": 292,
+            "second": 291,
+            "wrong_restore": 0
+          },
+          "stay": {
+            "both": 643,
+            "delays": {
+              "0": 547,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 643,
+            "n": 643,
+            "second": 643,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1067,
+          "delays": {
+            "0": 937,
+            "1": 247,
+            "2": 96,
+            "3": 64
+          },
+          "first": 1441,
+          "n": 1536,
+          "second": 1150,
+          "wrong_restore": 67
+        },
+        "shift": {
+          "false": {
+            "both": 986,
+            "delays": {
+              "0": 864,
+              "1": 191,
+              "2": 73,
+              "3": 48
+            },
+            "first": 1271,
+            "n": 1344,
+            "second": 1050,
+            "wrong_restore": 49
+          },
+          "true": {
+            "both": 81,
+            "delays": {
+              "0": 73,
+              "1": 56,
+              "2": 23,
+              "3": 16
+            },
+            "first": 170,
+            "n": 192,
+            "second": 100,
+            "wrong_restore": 18
+          }
+        }
+      }
+    },
+    "pass": false,
+    "rows": 96,
+    "ticks": 16
+  },
+  {
+    "comparisons": {
+      "adaptive": {
+        "both": {
+          "gain": 8,
+          "gap": -4,
+          "leave_min": -5,
+          "loss": 12
+        },
+        "changed_actions": 96,
+        "changed_pairs": 52,
+        "first": {
+          "gain": 15,
+          "gap": -4,
+          "leave_min": -6,
+          "loss": 19
+        },
+        "second": {
+          "gain": 15,
+          "gap": -4,
+          "leave_min": -6,
+          "loss": 19
+        }
+      },
+      "advantage": {
+        "both": {
+          "gain": 58,
+          "gap": 27,
+          "leave_min": 23,
+          "loss": 31
+        },
+        "changed_actions": 480,
+        "changed_pairs": 252,
+        "first": {
+          "gain": 108,
+          "gap": 66,
+          "leave_min": 62,
+          "loss": 42
+        },
+        "second": {
+          "gain": 63,
+          "gap": -33,
+          "leave_min": -36,
+          "loss": 96
+        }
+      },
+      "bad": {
+        "both": {
+          "gain": 137,
+          "gap": 110,
+          "leave_min": 102,
+          "loss": 27
+        },
+        "changed_actions": 453,
+        "changed_pairs": 396,
+        "first": {
+          "gain": 130,
+          "gap": 65,
+          "leave_min": 57,
+          "loss": 65
+        },
+        "second": {
+          "gain": 119,
+          "gap": 59,
+          "leave_min": 53,
+          "loss": 60
+        }
+      },
+      "blind": {
+        "both": {
+          "gain": 412,
+          "gap": 412,
+          "leave_min": 401,
+          "loss": 0
+        },
+        "changed_actions": 1536,
+        "changed_pairs": 783,
+        "first": {
+          "gain": 514,
+          "gap": 488,
+          "leave_min": 475,
+          "loss": 26
+        },
+        "second": {
+          "gain": 488,
+          "gap": 461,
+          "leave_min": 448,
+          "loss": 27
+        }
+      },
+      "erase": {
+        "both": {
+          "gain": 18,
+          "gap": 4,
+          "leave_min": 2,
+          "loss": 14
+        },
+        "changed_actions": 141,
+        "changed_pairs": 78,
+        "first": {
+          "gain": 28,
+          "gap": 7,
+          "leave_min": 5,
+          "loss": 21
+        },
+        "second": {
+          "gain": 26,
+          "gap": 0,
+          "leave_min": -2,
+          "loss": 26
+        }
+      },
+      "inside_logistic_action": {
+        "both": {
+          "gain": 5,
+          "gap": -3,
+          "leave_min": -4,
+          "loss": 8
+        },
+        "changed_actions": 92,
+        "changed_pairs": 43,
+        "first": {
+          "gain": 13,
+          "gap": -5,
+          "leave_min": -7,
+          "loss": 18
+        },
+        "second": {
+          "gain": 14,
+          "gap": -3,
+          "leave_min": -5,
+          "loss": 17
+        }
+      },
+      "late": {
+        "both": {
+          "gain": 6,
+          "gap": -3,
+          "leave_min": -4,
+          "loss": 9
+        },
+        "changed_actions": 85,
+        "changed_pairs": 42,
+        "first": {
+          "gain": 15,
+          "gap": 1,
+          "leave_min": -1,
+          "loss": 14
+        },
+        "second": {
+          "gain": 12,
+          "gap": 3,
+          "leave_min": 2,
+          "loss": 9
+        }
+      },
+      "logistic": {
+        "both": {
+          "gain": 9,
+          "gap": -5,
+          "leave_min": -6,
+          "loss": 14
+        },
+        "changed_actions": 92,
+        "changed_pairs": 55,
+        "first": {
+          "gain": 16,
+          "gap": -5,
+          "leave_min": -8,
+          "loss": 21
+        },
+        "second": {
+          "gain": 15,
+          "gap": -4,
+          "leave_min": -7,
+          "loss": 19
+        }
+      },
+      "logistic_inside_action": {
+        "both": {
+          "gain": 5,
+          "gap": -1,
+          "leave_min": -2,
+          "loss": 6
+        },
+        "changed_actions": 0,
+        "changed_pairs": 16,
+        "first": {
+          "gain": 4,
+          "gap": 0,
+          "leave_min": -1,
+          "loss": 4
+        },
+        "second": {
+          "gain": 2,
+          "gap": 0,
+          "leave_min": -1,
+          "loss": 2
+        }
+      },
+      "lru": {
+        "both": {
+          "gain": 24,
+          "gap": -3,
+          "leave_min": -4,
+          "loss": 27
+        },
+        "changed_actions": 436,
+        "changed_pairs": 193,
+        "first": {
+          "gain": 79,
+          "gap": 43,
+          "leave_min": 40,
+          "loss": 36
+        },
+        "second": {
+          "gain": 38,
+          "gap": -43,
+          "leave_min": -46,
+          "loss": 81
+        }
+      },
+      "pooled": {
+        "both": {
+          "gain": 8,
+          "gap": -4,
+          "leave_min": -5,
+          "loss": 12
+        },
+        "changed_actions": 124,
+        "changed_pairs": 66,
+        "first": {
+          "gain": 20,
+          "gap": -2,
+          "leave_min": -5,
+          "loss": 22
+        },
+        "second": {
+          "gain": 19,
+          "gap": -3,
+          "leave_min": -5,
+          "loss": 22
+        }
+      },
+      "recent": {
+        "both": {
+          "gain": 362,
+          "gap": 342,
+          "leave_min": 332,
+          "loss": 20
+        },
+        "changed_actions": 677,
+        "changed_pairs": 630,
+        "first": {
+          "gain": 0,
+          "gap": -197,
+          "leave_min": -197,
+          "loss": 197
+        },
+        "second": {
+          "gain": 508,
+          "gap": 501,
+          "leave_min": 488,
+          "loss": 7
+        }
+      },
+      "removed": {
+        "both": {
+          "gain": 6,
+          "gap": -5,
+          "leave_min": -6,
+          "loss": 11
+        },
+        "changed_actions": 91,
+        "changed_pairs": 54,
+        "first": {
+          "gain": 19,
+          "gap": -2,
+          "leave_min": -5,
+          "loss": 21
+        },
+        "second": {
+          "gain": 15,
+          "gap": 0,
+          "leave_min": -1,
+          "loss": 15
+        }
+      },
+      "reverse": {
+        "both": {
+          "gain": 35,
+          "gap": 15,
+          "leave_min": 13,
+          "loss": 20
+        },
+        "changed_actions": 189,
+        "changed_pairs": 111,
+        "first": {
+          "gain": 41,
+          "gap": 17,
+          "leave_min": 14,
+          "loss": 24
+        },
+        "second": {
+          "gain": 37,
+          "gap": 1,
+          "leave_min": -2,
+          "loss": 36
+        }
+      },
+      "whole": {
+        "both": {
+          "gain": 97,
+          "gap": 75,
+          "leave_min": 71,
+          "loss": 22
+        },
+        "changed_actions": 363,
+        "changed_pairs": 278,
+        "first": {
+          "gain": 45,
+          "gap": -48,
+          "leave_min": -52,
+          "loss": 93
+        },
+        "second": {
+          "gain": 126,
+          "gap": 101,
+          "leave_min": 96,
+          "loss": 25
+        }
+      }
+    },
+    "controls": [
+      "recent",
+      "whole",
+      "pooled",
+      "adaptive",
+      "logistic",
+      "lru",
+      "advantage",
+      "late",
+      "removed"
+    ],
+    "methods": {
+      "adaptive": {
+        "actions": {
+          "-1": 0,
+          "0": 863,
+          "1": 536,
+          "2": 66,
+          "3": 71
+        },
+        "kind": {
+          "novel": {
+            "both": 87,
+            "delays": {
+              "0": 79,
+              "1": 217,
+              "2": 66,
+              "3": 36
+            },
+            "first": 295,
+            "n": 462,
+            "second": 222,
+            "wrong_restore": 47
+          },
+          "partial": {
+            "both": 119,
+            "delays": {
+              "0": 107,
+              "1": 32,
+              "2": 8,
+              "3": 5
+            },
+            "first": 148,
+            "n": 168,
+            "second": 137,
+            "wrong_restore": 11
+          },
+          "return": {
+            "both": 282,
+            "delays": {
+              "0": 250,
+              "1": 5,
+              "2": 1,
+              "3": 0
+            },
+            "first": 285,
+            "n": 291,
+            "second": 288,
+            "wrong_restore": 5
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1103,
+          "delays": {
+            "0": 974,
+            "1": 254,
+            "2": 75,
+            "3": 41
+          },
+          "first": 1343,
+          "n": 1536,
+          "second": 1262,
+          "wrong_restore": 63
+        },
+        "shift": {
+          "false": {
+            "both": 1023,
+            "delays": {
+              "0": 898,
+              "1": 188,
+              "2": 58,
+              "3": 30
+            },
+            "first": 1201,
+            "n": 1344,
+            "second": 1141,
+            "wrong_restore": 44
+          },
+          "true": {
+            "both": 80,
+            "delays": {
+              "0": 76,
+              "1": 66,
+              "2": 17,
+              "3": 11
+            },
+            "first": 142,
+            "n": 192,
+            "second": 121,
+            "wrong_restore": 19
+          }
+        }
+      },
+      "advantage": {
+        "actions": {
+          "-1": 0,
+          "0": 674,
+          "1": 714,
+          "2": 65,
+          "3": 83
+        },
+        "kind": {
+          "novel": {
+            "both": 93,
+            "delays": {
+              "0": 86,
+              "1": 195,
+              "2": 74,
+              "3": 43
+            },
+            "first": 248,
+            "n": 462,
+            "second": 268,
+            "wrong_restore": 44
+          },
+          "partial": {
+            "both": 107,
+            "delays": {
+              "0": 94,
+              "1": 36,
+              "2": 7,
+              "3": 15
+            },
+            "first": 139,
+            "n": 168,
+            "second": 135,
+            "wrong_restore": 12
+          },
+          "return": {
+            "both": 257,
+            "delays": {
+              "0": 229,
+              "1": 18,
+              "2": 2,
+              "3": 7
+            },
+            "first": 271,
+            "n": 291,
+            "second": 273,
+            "wrong_restore": 8
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1072,
+          "delays": {
+            "0": 947,
+            "1": 249,
+            "2": 83,
+            "3": 65
+          },
+          "first": 1273,
+          "n": 1536,
+          "second": 1291,
+          "wrong_restore": 64
+        },
+        "shift": {
+          "false": {
+            "both": 995,
+            "delays": {
+              "0": 873,
+              "1": 185,
+              "2": 64,
+              "3": 52
+            },
+            "first": 1148,
+            "n": 1344,
+            "second": 1151,
+            "wrong_restore": 45
+          },
+          "true": {
+            "both": 77,
+            "delays": {
+              "0": 74,
+              "1": 64,
+              "2": 19,
+              "3": 13
+            },
+            "first": 125,
+            "n": 192,
+            "second": 140,
+            "wrong_restore": 19
+          }
+        }
+      },
+      "bad": {
+        "actions": {
+          "-1": 0,
+          "0": 884,
+          "1": 542,
+          "2": 45,
+          "3": 65
+        },
+        "kind": {
+          "novel": {
+            "both": 80,
+            "delays": {
+              "0": 73,
+              "1": 190,
+              "2": 73,
+              "3": 62
+            },
+            "first": 292,
+            "n": 462,
+            "second": 217,
+            "wrong_restore": 34
+          },
+          "partial": {
+            "both": 90,
+            "delays": {
+              "0": 82,
+              "1": 42,
+              "2": 16,
+              "3": 12
+            },
+            "first": 131,
+            "n": 168,
+            "second": 120,
+            "wrong_restore": 12
+          },
+          "return": {
+            "both": 204,
+            "delays": {
+              "0": 177,
+              "1": 38,
+              "2": 26,
+              "3": 15
+            },
+            "first": 236,
+            "n": 291,
+            "second": 247,
+            "wrong_restore": 12
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 989,
+          "delays": {
+            "0": 870,
+            "1": 270,
+            "2": 115,
+            "3": 89
+          },
+          "first": 1274,
+          "n": 1536,
+          "second": 1199,
+          "wrong_restore": 58
+        },
+        "shift": {
+          "false": {
+            "both": 917,
+            "delays": {
+              "0": 803,
+              "1": 204,
+              "2": 95,
+              "3": 72
+            },
+            "first": 1139,
+            "n": 1344,
+            "second": 1080,
+            "wrong_restore": 42
+          },
+          "true": {
+            "both": 72,
+            "delays": {
+              "0": 67,
+              "1": 66,
+              "2": 20,
+              "3": 17
+            },
+            "first": 135,
+            "n": 192,
+            "second": 119,
+            "wrong_restore": 16
+          }
+        }
+      },
+      "blind": {
+        "actions": {
+          "-1": 1536,
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "kind": {
+          "novel": {
+            "both": 39,
+            "delays": {
+              "0": 37,
+              "1": 99,
+              "2": 95,
+              "3": 167
+            },
+            "first": 106,
+            "n": 462,
+            "second": 81,
+            "wrong_restore": 68
+          },
+          "partial": {
+            "both": 22,
+            "delays": {
+              "0": 20,
+              "1": 38,
+              "2": 18,
+              "3": 76
+            },
+            "first": 72,
+            "n": 168,
+            "second": 46,
+            "wrong_restore": 32
+          },
+          "return": {
+            "both": 71,
+            "delays": {
+              "0": 62,
+              "1": 66,
+              "2": 30,
+              "3": 98
+            },
+            "first": 108,
+            "n": 291,
+            "second": 98,
+            "wrong_restore": 16
+          },
+          "stay": {
+            "both": 555,
+            "delays": {
+              "0": 484,
+              "1": 21,
+              "2": 12,
+              "3": 21
+            },
+            "first": 565,
+            "n": 615,
+            "second": 572,
+            "wrong_restore": 60
+          }
+        },
+        "overall": {
+          "both": 687,
+          "delays": {
+            "0": 603,
+            "1": 224,
+            "2": 155,
+            "3": 362
+          },
+          "first": 851,
+          "n": 1536,
+          "second": 797,
+          "wrong_restore": 176
+        },
+        "shift": {
+          "false": {
+            "both": 645,
+            "delays": {
+              "0": 563,
+              "1": 180,
+              "2": 119,
+              "3": 312
+            },
+            "first": 761,
+            "n": 1344,
+            "second": 729,
+            "wrong_restore": 150
+          },
+          "true": {
+            "both": 42,
+            "delays": {
+              "0": 40,
+              "1": 44,
+              "2": 36,
+              "3": 50
+            },
+            "first": 90,
+            "n": 192,
+            "second": 68,
+            "wrong_restore": 26
+          }
+        }
+      },
+      "erase": {
+        "actions": {
+          "-1": 0,
+          "0": 856,
+          "1": 524,
+          "2": 79,
+          "3": 77
+        },
+        "kind": {
+          "novel": {
+            "both": 91,
+            "delays": {
+              "0": 82,
+              "1": 212,
+              "2": 70,
+              "3": 34
+            },
+            "first": 292,
+            "n": 462,
+            "second": 226,
+            "wrong_restore": 42
+          },
+          "partial": {
+            "both": 108,
+            "delays": {
+              "0": 96,
+              "1": 42,
+              "2": 7,
+              "3": 7
+            },
+            "first": 138,
+            "n": 168,
+            "second": 132,
+            "wrong_restore": 13
+          },
+          "return": {
+            "both": 281,
+            "delays": {
+              "0": 249,
+              "1": 5,
+              "2": 2,
+              "3": 0
+            },
+            "first": 287,
+            "n": 291,
+            "second": 285,
+            "wrong_restore": 8
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1095,
+          "delays": {
+            "0": 965,
+            "1": 259,
+            "2": 79,
+            "3": 41
+          },
+          "first": 1332,
+          "n": 1536,
+          "second": 1258,
+          "wrong_restore": 63
+        },
+        "shift": {
+          "false": {
+            "both": 1013,
+            "delays": {
+              "0": 888,
+              "1": 193,
+              "2": 63,
+              "3": 30
+            },
+            "first": 1192,
+            "n": 1344,
+            "second": 1134,
+            "wrong_restore": 46
+          },
+          "true": {
+            "both": 82,
+            "delays": {
+              "0": 77,
+              "1": 66,
+              "2": 16,
+              "3": 11
+            },
+            "first": 140,
+            "n": 192,
+            "second": 124,
+            "wrong_restore": 17
+          }
+        }
+      },
+      "inside": {
+        "actions": {
+          "-1": 0,
+          "0": 859,
+          "1": 535,
+          "2": 65,
+          "3": 77
+        },
+        "kind": {
+          "novel": {
+            "both": 92,
+            "delays": {
+              "0": 83,
+              "1": 210,
+              "2": 66,
+              "3": 39
+            },
+            "first": 297,
+            "n": 462,
+            "second": 222,
+            "wrong_restore": 40
+          },
+          "partial": {
+            "both": 116,
+            "delays": {
+              "0": 104,
+              "1": 37,
+              "2": 7,
+              "3": 4
+            },
+            "first": 143,
+            "n": 168,
+            "second": 138,
+            "wrong_restore": 14
+          },
+          "return": {
+            "both": 277,
+            "delays": {
+              "0": 245,
+              "1": 7,
+              "2": 2,
+              "3": 2
+            },
+            "first": 284,
+            "n": 291,
+            "second": 284,
+            "wrong_restore": 9
+          },
+          "stay": {
+            "both": 614,
+            "delays": {
+              "0": 537,
+              "1": 0,
+              "2": 0,
+              "3": 1
+            },
+            "first": 615,
+            "n": 615,
+            "second": 614,
+            "wrong_restore": 1
+          }
+        },
+        "overall": {
+          "both": 1099,
+          "delays": {
+            "0": 969,
+            "1": 254,
+            "2": 75,
+            "3": 46
+          },
+          "first": 1339,
+          "n": 1536,
+          "second": 1258,
+          "wrong_restore": 64
+        },
+        "shift": {
+          "false": {
+            "both": 1016,
+            "delays": {
+              "0": 891,
+              "1": 189,
+              "2": 61,
+              "3": 33
+            },
+            "first": 1199,
+            "n": 1344,
+            "second": 1133,
+            "wrong_restore": 48
+          },
+          "true": {
+            "both": 83,
+            "delays": {
+              "0": 78,
+              "1": 65,
+              "2": 14,
+              "3": 13
+            },
+            "first": 140,
+            "n": 192,
+            "second": 125,
+            "wrong_restore": 16
+          }
+        }
+      },
+      "inside_logistic_action": {
+        "actions": {
+          "-1": 0,
+          "0": 872,
+          "1": 527,
+          "2": 67,
+          "3": 70
+        },
+        "kind": {
+          "novel": {
+            "both": 89,
+            "delays": {
+              "0": 81,
+              "1": 214,
+              "2": 67,
+              "3": 36
+            },
+            "first": 296,
+            "n": 462,
+            "second": 224,
+            "wrong_restore": 48
+          },
+          "partial": {
+            "both": 117,
+            "delays": {
+              "0": 104,
+              "1": 35,
+              "2": 8,
+              "3": 5
+            },
+            "first": 146,
+            "n": 168,
+            "second": 137,
+            "wrong_restore": 13
+          },
+          "return": {
+            "both": 282,
+            "delays": {
+              "0": 250,
+              "1": 5,
+              "2": 1,
+              "3": 0
+            },
+            "first": 287,
+            "n": 291,
+            "second": 286,
+            "wrong_restore": 6
+          },
+          "stay": {
+            "both": 614,
+            "delays": {
+              "0": 537,
+              "1": 0,
+              "2": 0,
+              "3": 1
+            },
+            "first": 615,
+            "n": 615,
+            "second": 614,
+            "wrong_restore": 1
+          }
+        },
+        "overall": {
+          "both": 1102,
+          "delays": {
+            "0": 972,
+            "1": 254,
+            "2": 76,
+            "3": 42
+          },
+          "first": 1344,
+          "n": 1536,
+          "second": 1261,
+          "wrong_restore": 68
+        },
+        "shift": {
+          "false": {
+            "both": 1021,
+            "delays": {
+              "0": 895,
+              "1": 189,
+              "2": 60,
+              "3": 30
+            },
+            "first": 1201,
+            "n": 1344,
+            "second": 1139,
+            "wrong_restore": 49
+          },
+          "true": {
+            "both": 81,
+            "delays": {
+              "0": 77,
+              "1": 65,
+              "2": 16,
+              "3": 12
+            },
+            "first": 143,
+            "n": 192,
+            "second": 122,
+            "wrong_restore": 19
+          }
+        }
+      },
+      "late": {
+        "actions": {
+          "-1": 0,
+          "0": 870,
+          "1": 520,
+          "2": 71,
+          "3": 75
+        },
+        "kind": {
+          "novel": {
+            "both": 91,
+            "delays": {
+              "0": 82,
+              "1": 215,
+              "2": 67,
+              "3": 34
+            },
+            "first": 291,
+            "n": 462,
+            "second": 220,
+            "wrong_restore": 43
+          },
+          "partial": {
+            "both": 116,
+            "delays": {
+              "0": 103,
+              "1": 37,
+              "2": 7,
+              "3": 5
+            },
+            "first": 146,
+            "n": 168,
+            "second": 135,
+            "wrong_restore": 14
+          },
+          "return": {
+            "both": 280,
+            "delays": {
+              "0": 248,
+              "1": 5,
+              "2": 2,
+              "3": 1
+            },
+            "first": 286,
+            "n": 291,
+            "second": 285,
+            "wrong_restore": 7
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1102,
+          "delays": {
+            "0": 971,
+            "1": 257,
+            "2": 76,
+            "3": 40
+          },
+          "first": 1338,
+          "n": 1536,
+          "second": 1255,
+          "wrong_restore": 64
+        },
+        "shift": {
+          "false": {
+            "both": 1019,
+            "delays": {
+              "0": 893,
+              "1": 191,
+              "2": 61,
+              "3": 29
+            },
+            "first": 1196,
+            "n": 1344,
+            "second": 1132,
+            "wrong_restore": 48
+          },
+          "true": {
+            "both": 83,
+            "delays": {
+              "0": 78,
+              "1": 66,
+              "2": 15,
+              "3": 11
+            },
+            "first": 142,
+            "n": 192,
+            "second": 123,
+            "wrong_restore": 16
+          }
+        }
+      },
+      "logistic": {
+        "actions": {
+          "-1": 0,
+          "0": 872,
+          "1": 527,
+          "2": 67,
+          "3": 70
+        },
+        "kind": {
+          "novel": {
+            "both": 88,
+            "delays": {
+              "0": 80,
+              "1": 216,
+              "2": 66,
+              "3": 36
+            },
+            "first": 295,
+            "n": 462,
+            "second": 223,
+            "wrong_restore": 48
+          },
+          "partial": {
+            "both": 120,
+            "delays": {
+              "0": 107,
+              "1": 32,
+              "2": 8,
+              "3": 5
+            },
+            "first": 149,
+            "n": 168,
+            "second": 137,
+            "wrong_restore": 12
+          },
+          "return": {
+            "both": 282,
+            "delays": {
+              "0": 249,
+              "1": 4,
+              "2": 1,
+              "3": 2
+            },
+            "first": 286,
+            "n": 291,
+            "second": 287,
+            "wrong_restore": 6
+          },
+          "stay": {
+            "both": 614,
+            "delays": {
+              "0": 537,
+              "1": 0,
+              "2": 0,
+              "3": 1
+            },
+            "first": 614,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 1
+          }
+        },
+        "overall": {
+          "both": 1104,
+          "delays": {
+            "0": 973,
+            "1": 252,
+            "2": 75,
+            "3": 44
+          },
+          "first": 1344,
+          "n": 1536,
+          "second": 1262,
+          "wrong_restore": 67
+        },
+        "shift": {
+          "false": {
+            "both": 1023,
+            "delays": {
+              "0": 896,
+              "1": 187,
+              "2": 59,
+              "3": 32
+            },
+            "first": 1202,
+            "n": 1344,
+            "second": 1140,
+            "wrong_restore": 48
+          },
+          "true": {
+            "both": 81,
+            "delays": {
+              "0": 77,
+              "1": 65,
+              "2": 16,
+              "3": 12
+            },
+            "first": 142,
+            "n": 192,
+            "second": 122,
+            "wrong_restore": 19
+          }
+        }
+      },
+      "logistic_inside_action": {
+        "actions": {
+          "-1": 0,
+          "0": 859,
+          "1": 535,
+          "2": 65,
+          "3": 77
+        },
+        "kind": {
+          "novel": {
+            "both": 90,
+            "delays": {
+              "0": 81,
+              "1": 213,
+              "2": 65,
+              "3": 39
+            },
+            "first": 295,
+            "n": 462,
+            "second": 221,
+            "wrong_restore": 41
+          },
+          "partial": {
+            "both": 119,
+            "delays": {
+              "0": 107,
+              "1": 34,
+              "2": 7,
+              "3": 4
+            },
+            "first": 146,
+            "n": 168,
+            "second": 138,
+            "wrong_restore": 13
+          },
+          "return": {
+            "both": 277,
+            "delays": {
+              "0": 245,
+              "1": 6,
+              "2": 1,
+              "3": 4
+            },
+            "first": 284,
+            "n": 291,
+            "second": 284,
+            "wrong_restore": 9
+          },
+          "stay": {
+            "both": 614,
+            "delays": {
+              "0": 537,
+              "1": 0,
+              "2": 0,
+              "3": 1
+            },
+            "first": 614,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 1
+          }
+        },
+        "overall": {
+          "both": 1100,
+          "delays": {
+            "0": 970,
+            "1": 253,
+            "2": 73,
+            "3": 48
+          },
+          "first": 1339,
+          "n": 1536,
+          "second": 1258,
+          "wrong_restore": 64
+        },
+        "shift": {
+          "false": {
+            "both": 1018,
+            "delays": {
+              "0": 893,
+              "1": 188,
+              "2": 58,
+              "3": 35
+            },
+            "first": 1201,
+            "n": 1344,
+            "second": 1133,
+            "wrong_restore": 47
+          },
+          "true": {
+            "both": 82,
+            "delays": {
+              "0": 77,
+              "1": 65,
+              "2": 15,
+              "3": 13
+            },
+            "first": 138,
+            "n": 192,
+            "second": 125,
+            "wrong_restore": 17
+          }
+        }
+      },
+      "lru": {
+        "actions": {
+          "-1": 0,
+          "0": 662,
+          "1": 718,
+          "2": 80,
+          "3": 76
+        },
+        "kind": {
+          "novel": {
+            "both": 93,
+            "delays": {
+              "0": 85,
+              "1": 206,
+              "2": 71,
+              "3": 36
+            },
+            "first": 252,
+            "n": 462,
+            "second": 264,
+            "wrong_restore": 44
+          },
+          "partial": {
+            "both": 110,
+            "delays": {
+              "0": 97,
+              "1": 38,
+              "2": 9,
+              "3": 8
+            },
+            "first": 142,
+            "n": 168,
+            "second": 134,
+            "wrong_restore": 16
+          },
+          "return": {
+            "both": 284,
+            "delays": {
+              "0": 251,
+              "1": 4,
+              "2": 1,
+              "3": 0
+            },
+            "first": 287,
+            "n": 291,
+            "second": 288,
+            "wrong_restore": 4
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1102,
+          "delays": {
+            "0": 971,
+            "1": 248,
+            "2": 81,
+            "3": 44
+          },
+          "first": 1296,
+          "n": 1536,
+          "second": 1301,
+          "wrong_restore": 64
+        },
+        "shift": {
+          "false": {
+            "both": 1022,
+            "delays": {
+              "0": 895,
+              "1": 186,
+              "2": 60,
+              "3": 33
+            },
+            "first": 1165,
+            "n": 1344,
+            "second": 1166,
+            "wrong_restore": 44
+          },
+          "true": {
+            "both": 80,
+            "delays": {
+              "0": 76,
+              "1": 62,
+              "2": 21,
+              "3": 11
+            },
+            "first": 131,
+            "n": 192,
+            "second": 135,
+            "wrong_restore": 20
+          }
+        }
+      },
+      "pooled": {
+        "actions": {
+          "-1": 0,
+          "0": 863,
+          "1": 532,
+          "2": 63,
+          "3": 78
+        },
+        "kind": {
+          "novel": {
+            "both": 87,
+            "delays": {
+              "0": 79,
+              "1": 217,
+              "2": 68,
+              "3": 34
+            },
+            "first": 292,
+            "n": 462,
+            "second": 223,
+            "wrong_restore": 44
+          },
+          "partial": {
+            "both": 117,
+            "delays": {
+              "0": 104,
+              "1": 35,
+              "2": 8,
+              "3": 5
+            },
+            "first": 147,
+            "n": 168,
+            "second": 135,
+            "wrong_restore": 13
+          },
+          "return": {
+            "both": 284,
+            "delays": {
+              "0": 251,
+              "1": 4,
+              "2": 1,
+              "3": 0
+            },
+            "first": 287,
+            "n": 291,
+            "second": 288,
+            "wrong_restore": 4
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1103,
+          "delays": {
+            "0": 972,
+            "1": 256,
+            "2": 77,
+            "3": 39
+          },
+          "first": 1341,
+          "n": 1536,
+          "second": 1261,
+          "wrong_restore": 61
+        },
+        "shift": {
+          "false": {
+            "both": 1023,
+            "delays": {
+              "0": 896,
+              "1": 190,
+              "2": 59,
+              "3": 29
+            },
+            "first": 1203,
+            "n": 1344,
+            "second": 1136,
+            "wrong_restore": 43
+          },
+          "true": {
+            "both": 80,
+            "delays": {
+              "0": 76,
+              "1": 66,
+              "2": 18,
+              "3": 10
+            },
+            "first": 138,
+            "n": 192,
+            "second": 125,
+            "wrong_restore": 18
+          }
+        }
+      },
+      "recent": {
+        "actions": {
+          "-1": 0,
+          "0": 1536,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "kind": {
+          "novel": {
+            "both": 66,
+            "delays": {
+              "0": 58,
+              "1": 116,
+              "2": 84,
+              "3": 140
+            },
+            "first": 462,
+            "n": 462,
+            "second": 66,
+            "wrong_restore": 2
+          },
+          "partial": {
+            "both": 30,
+            "delays": {
+              "0": 26,
+              "1": 49,
+              "2": 25,
+              "3": 52
+            },
+            "first": 168,
+            "n": 168,
+            "second": 30,
+            "wrong_restore": 4
+          },
+          "return": {
+            "both": 46,
+            "delays": {
+              "0": 40,
+              "1": 86,
+              "2": 45,
+              "3": 85
+            },
+            "first": 291,
+            "n": 291,
+            "second": 46,
+            "wrong_restore": 4
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 757,
+          "delays": {
+            "0": 662,
+            "1": 251,
+            "2": 154,
+            "3": 277
+          },
+          "first": 1536,
+          "n": 1536,
+          "second": 757,
+          "wrong_restore": 10
+        },
+        "shift": {
+          "false": {
+            "both": 708,
+            "delays": {
+              "0": 616,
+              "1": 209,
+              "2": 120,
+              "3": 229
+            },
+            "first": 1344,
+            "n": 1344,
+            "second": 708,
+            "wrong_restore": 10
+          },
+          "true": {
+            "both": 49,
+            "delays": {
+              "0": 46,
+              "1": 42,
+              "2": 34,
+              "3": 48
+            },
+            "first": 192,
+            "n": 192,
+            "second": 49,
+            "wrong_restore": 0
+          }
+        }
+      },
+      "removed": {
+        "actions": {
+          "-1": 0,
+          "0": 859,
+          "1": 531,
+          "2": 72,
+          "3": 74
+        },
+        "kind": {
+          "novel": {
+            "both": 90,
+            "delays": {
+              "0": 81,
+              "1": 213,
+              "2": 71,
+              "3": 33
+            },
+            "first": 293,
+            "n": 462,
+            "second": 222,
+            "wrong_restore": 41
+          },
+          "partial": {
+            "both": 117,
+            "delays": {
+              "0": 104,
+              "1": 36,
+              "2": 7,
+              "3": 5
+            },
+            "first": 147,
+            "n": 168,
+            "second": 134,
+            "wrong_restore": 11
+          },
+          "return": {
+            "both": 282,
+            "delays": {
+              "0": 250,
+              "1": 5,
+              "2": 1,
+              "3": 0
+            },
+            "first": 286,
+            "n": 291,
+            "second": 287,
+            "wrong_restore": 6
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1104,
+          "delays": {
+            "0": 973,
+            "1": 254,
+            "2": 79,
+            "3": 38
+          },
+          "first": 1341,
+          "n": 1536,
+          "second": 1258,
+          "wrong_restore": 58
+        },
+        "shift": {
+          "false": {
+            "both": 1022,
+            "delays": {
+              "0": 896,
+              "1": 188,
+              "2": 63,
+              "3": 27
+            },
+            "first": 1201,
+            "n": 1344,
+            "second": 1133,
+            "wrong_restore": 44
+          },
+          "true": {
+            "both": 82,
+            "delays": {
+              "0": 77,
+              "1": 66,
+              "2": 16,
+              "3": 11
+            },
+            "first": 140,
+            "n": 192,
+            "second": 125,
+            "wrong_restore": 14
+          }
+        }
+      },
+      "reverse": {
+        "actions": {
+          "-1": 0,
+          "0": 848,
+          "1": 526,
+          "2": 71,
+          "3": 91
+        },
+        "kind": {
+          "novel": {
+            "both": 88,
+            "delays": {
+              "0": 79,
+              "1": 211,
+              "2": 74,
+              "3": 34
+            },
+            "first": 286,
+            "n": 462,
+            "second": 228,
+            "wrong_restore": 41
+          },
+          "partial": {
+            "both": 104,
+            "delays": {
+              "0": 92,
+              "1": 40,
+              "2": 12,
+              "3": 8
+            },
+            "first": 136,
+            "n": 168,
+            "second": 131,
+            "wrong_restore": 16
+          },
+          "return": {
+            "both": 281,
+            "delays": {
+              "0": 247,
+              "1": 7,
+              "2": 2,
+              "3": 0
+            },
+            "first": 287,
+            "n": 291,
+            "second": 285,
+            "wrong_restore": 5
+          },
+          "stay": {
+            "both": 611,
+            "delays": {
+              "0": 534,
+              "1": 3,
+              "2": 1,
+              "3": 0
+            },
+            "first": 613,
+            "n": 615,
+            "second": 613,
+            "wrong_restore": 4
+          }
+        },
+        "overall": {
+          "both": 1084,
+          "delays": {
+            "0": 952,
+            "1": 261,
+            "2": 89,
+            "3": 42
+          },
+          "first": 1322,
+          "n": 1536,
+          "second": 1257,
+          "wrong_restore": 66
+        },
+        "shift": {
+          "false": {
+            "both": 1002,
+            "delays": {
+              "0": 875,
+              "1": 193,
+              "2": 75,
+              "3": 31
+            },
+            "first": 1183,
+            "n": 1344,
+            "second": 1132,
+            "wrong_restore": 49
+          },
+          "true": {
+            "both": 82,
+            "delays": {
+              "0": 77,
+              "1": 68,
+              "2": 14,
+              "3": 11
+            },
+            "first": 139,
+            "n": 192,
+            "second": 125,
+            "wrong_restore": 17
+          }
+        }
+      },
+      "whole": {
+        "actions": {
+          "-1": 0,
+          "0": 1133,
+          "1": 360,
+          "2": 34,
+          "3": 9
+        },
+        "kind": {
+          "novel": {
+            "both": 82,
+            "delays": {
+              "0": 74,
+              "1": 190,
+              "2": 83,
+              "3": 51
+            },
+            "first": 357,
+            "n": 462,
+            "second": 174,
+            "wrong_restore": 45
+          },
+          "partial": {
+            "both": 40,
+            "delays": {
+              "0": 36,
+              "1": 70,
+              "2": 20,
+              "3": 26
+            },
+            "first": 126,
+            "n": 168,
+            "second": 79,
+            "wrong_restore": 24
+          },
+          "return": {
+            "both": 287,
+            "delays": {
+              "0": 253,
+              "1": 3,
+              "2": 0,
+              "3": 0
+            },
+            "first": 289,
+            "n": 291,
+            "second": 289,
+            "wrong_restore": 4
+          },
+          "stay": {
+            "both": 615,
+            "delays": {
+              "0": 538,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "first": 615,
+            "n": 615,
+            "second": 615,
+            "wrong_restore": 0
+          }
+        },
+        "overall": {
+          "both": 1024,
+          "delays": {
+            "0": 901,
+            "1": 263,
+            "2": 103,
+            "3": 77
+          },
+          "first": 1387,
+          "n": 1536,
+          "second": 1157,
+          "wrong_restore": 73
+        },
+        "shift": {
+          "false": {
+            "both": 954,
+            "delays": {
+              "0": 835,
+              "1": 203,
+              "2": 74,
+              "3": 62
+            },
+            "first": 1229,
+            "n": 1344,
+            "second": 1058,
+            "wrong_restore": 52
+          },
+          "true": {
+            "both": 70,
+            "delays": {
+              "0": 66,
+              "1": 60,
+              "2": 29,
+              "3": 15
+            },
+            "first": 158,
+            "n": 192,
+            "second": 99,
+            "wrong_restore": 21
+          }
+        }
+      }
+    },
+    "pass": false,
+    "rows": 96,
+    "ticks": 16
+  }
+]
