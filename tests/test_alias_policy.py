@@ -124,3 +124,16 @@ class TestAliasPolicy(unittest.TestCase):
             update([[1.0, 0.0]], [[0, 1]], [-1], [0])
         with self.assertRaises(ValueError):
             choose([[1.0, -0.1]], [[0, 1]])
+
+    def test_true_maximum_and_tolerant_choice_are_distinct(self):
+        p = np.array([[0.5 - 1e-11, 0.5 + 1e-11]])
+        tasks = np.array([[0, 1]])
+        codes = np.array([[0, 0]])
+        left = assess(p, tasks, codes)
+        right = assess(p[:, ::-1], tasks, codes)
+        self.assertGreater(np.abs(left - right).max(), 1e-11)
+        self.assertLess(np.abs(left - right).max(), 1e-10)
+        np.testing.assert_array_equal(
+            assess(p, tasks, codes, exact=True),
+            assess(p[:, ::-1], tasks, codes, exact=True),
+        )

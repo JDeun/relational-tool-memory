@@ -56,7 +56,7 @@ def _pair_ids(tasks, size, n):
     return inverse[t[:, 0]] * n + inverse[t[:, 1]]
 
 
-def _best(p, pair_ids, n, response=None):
+def _best(p, pair_ids, n, response=None, *, exact=False):
     # Bin probability by batch row, observed response and true ordered pair.
     # The winning unnormalized utility is already weighted by branch mass.
     width = 1 if response is None else n
@@ -79,6 +79,8 @@ def _best(p, pair_ids, n, response=None):
     # Scale the tolerance so that every positive branch uses the same
     # conditional decision as choose(update(...)). Empty branches add zero.
     best = (flat >= flat.max(axis=-1, keepdims=True) - TOL * mass).argmax(axis=-1)
+    if exact:
+        return flat.argmax(axis=-1), flat.max(axis=-1).sum(axis=1)
     payoff = np.take_along_axis(flat, best[..., None], axis=-1)[..., 0]
     return best, payoff.sum(axis=1)
 
@@ -91,17 +93,17 @@ def choose(posterior, tasks):
     return np.column_stack(divmod(best[:, 0], n))
 
 
-def assess(posterior, tasks, codes):
+def assess(posterior, tasks, codes, *, exact=False):
     """Gross payoff [B,n+1] for skipping then probing aliases 0 through n-1."""
     p, n = _distribution(posterior)
     c = _indices(codes, (len(p), n), n)
     pairs = _pair_ids(tasks, len(p), n)
     table, _ = _tables(n)
     gross = np.empty((len(p), n + 1), dtype=np.float64)
-    gross[:, 0] = _best(p, pairs, n)[1]
+    gross[:, 0] = _best(p, pairs, n, exact=exact)[1]
     for alias in range(n):
         response = c[:, table[:, alias]]
-        gross[:, alias + 1] = _best(p, pairs, n, response)[1]
+        gross[:, alias + 1] = _best(p, pairs, n, response, exact=exact)[1]
     return gross
 
 

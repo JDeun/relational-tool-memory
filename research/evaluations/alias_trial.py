@@ -97,7 +97,14 @@ def rename(env, p, infer):
     new = policy.assess(u, new_tasks, new_codes)
     err = float(abs(u[:, column] - p).max())
     diff = float(abs(new - np.column_stack((old[:, 0], old[:, 1:][:, a]))).max())
-    assert err < 1e-11 and diff < 1e-11
+    exact = policy.assess(p, env.target, env.codes, exact=True)
+    moved = policy.assess(u, new_tasks, new_codes, exact=True)
+    optimal = float(
+        abs(moved - np.column_stack((exact[:, 0], exact[:, 1:][:, a]))).max()
+    )
+    assert err < 1e-11, err
+    assert optimal < 1e-11, optimal
+    assert diff <= policy.TOL + 1e-12, diff
     old[:, 1:] -= env.fee[:, None]
     distinct = np.sort(old, axis=1)[:, -1] - np.sort(old, axis=1)[:, -2] > 1e-9
     first = decide(env, p)
@@ -107,6 +114,7 @@ def rename(env, p, infer):
     return {
         "posterior_max": err,
         "utility_max": diff,
+        "optimal_max": optimal,
         "distinct": int(distinct.sum()),
         "probe_changed": int((first != mapped_back).sum()),
     }
