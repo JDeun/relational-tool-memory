@@ -1,0 +1,61 @@
+[
+  {
+    "all_by_size": {
+      "3": 13,
+      "4": 16,
+      "5": 2
+    },
+    "domains": 9,
+    "families": 16,
+    "first_by_size": {
+      "3": 5,
+      "4": 11
+    },
+    "n": 31,
+    "tools": 62
+  },
+  {
+    "all_by_size": {
+      "3": 15,
+      "5": 13
+    },
+    "domains": 9,
+    "families": 20,
+    "first_by_size": {
+      "3": 9,
+      "5": 11
+    },
+    "n": 28,
+    "tools": 42
+  },
+  {
+    "all_by_size": {
+      "3": 11,
+      "4": 26,
+      "5": 4,
+      "7": 1
+    },
+    "domains": 6,
+    "families": 21,
+    "first_by_size": {
+      "3": 4,
+      "4": 13,
+      "5": 3,
+      "7": 1
+    },
+    "n": 42,
+    "tools": 69
+  },
+  {
+    "all_by_size": {
+      "3": 36
+    },
+    "domains": 3,
+    "families": 26,
+    "first_by_size": {
+      "3": 26
+    },
+    "n": 36,
+    "tools": 34
+  }
+]
