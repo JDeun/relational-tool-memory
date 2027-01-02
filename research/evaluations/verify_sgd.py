@@ -67,7 +67,7 @@ class Row:
     options: list
     expected: frozenset
     event: str
-    positions: set
+    locations: set
 
 
 def options(dialogue, target, original=None):
