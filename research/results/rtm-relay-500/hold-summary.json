@@ -1,0 +1,1978 @@
+{
+  "1": {
+    "checkpoint": "45b8ce325e0b36cb11d52258d3a2fba4301211ef1c8f8c03d682ea2d5cd48aac",
+    "methods": {
+      "blind": {
+        "regime_hits": [
+          385,
+          372,
+          381,
+          402
+        ],
+        "summary": {
+          "a_probes": 832,
+          "ask": 1955,
+          "fixed": [
+            1732,
+            1713,
+            1540
+          ],
+          "fixes": 704,
+          "losses": 30,
+          "n": 2048,
+          "optional": [
+            1734,
+            1710,
+            1540
+          ],
+          "pre": [
+            1187,
+            1180,
+            866
+          ],
+          "utility": 0.6755859375
+        },
+        "versus": {
+          "action_diff": 472,
+          "answer_diff": 187,
+          "hits": {
+            "a": {
+              "gain": 47,
+              "loss": 60,
+              "net": -13,
+              "worst": -14
+            },
+            "b": {
+              "gain": 44,
+              "loss": 67,
+              "net": -23,
+              "worst": -24
+            },
+            "both": {
+              "gain": 46,
+              "loss": 73,
+              "net": -27,
+              "worst": -28
+            }
+          },
+          "skip_diff": 106
+        },
+        "versus_half": {
+          "action_diff": 166,
+          "answer_diff": 80,
+          "hits": {
+            "a": {
+              "gain": 24,
+              "loss": 25,
+              "net": -1,
+              "worst": -2
+            },
+            "b": {
+              "gain": 23,
+              "loss": 19,
+              "net": 4,
+              "worst": 3
+            },
+            "both": {
+              "gain": 27,
+              "loss": 24,
+              "net": 3,
+              "worst": 2
+            }
+          },
+          "skip_diff": 23
+        }
+      },
+      "estimated": {
+        "regime_hits": [
+          403,
+          380,
+          387,
+          359
+        ],
+        "summary": {
+          "a_probes": 847,
+          "ask": 1813,
+          "fixed": [
+            1727,
+            1707,
+            1529
+          ],
+          "fixes": 673,
+          "losses": 19,
+          "n": 2048,
+          "optional": [
+            1704,
+            1692,
+            1506
+          ],
+          "pre": [
+            1181,
+            1190,
+            875
+          ],
+          "utility": 0.66453125
+        },
+        "versus": {
+          "action_diff": 416,
+          "answer_diff": 190,
+          "hits": {
+            "a": {
+              "gain": 50,
+              "loss": 58,
+              "net": -8,
+              "worst": -9
+            },
+            "b": {
+              "gain": 55,
+              "loss": 72,
+              "net": -17,
+              "worst": -18
+            },
+            "both": {
+              "gain": 60,
+              "loss": 76,
+              "net": -16,
+              "worst": -17
+            }
+          },
+          "skip_diff": 158
+        },
+        "versus_half": {
+          "action_diff": 320,
+          "answer_diff": 147,
+          "hits": {
+            "a": {
+              "gain": 52,
+              "loss": 48,
+              "net": 4,
+              "worst": 3
+            },
+            "b": {
+              "gain": 50,
+              "loss": 40,
+              "net": 10,
+              "worst": 9
+            },
+            "both": {
+              "gain": 58,
+              "loss": 44,
+              "net": 14,
+              "worst": 13
+            }
+          },
+          "skip_diff": 145
+        }
+      },
+      "fixed": {
+        "regime_hits": [
+          393,
+          373,
+          370,
+          384
+        ],
+        "summary": {
+          "a_probes": 904,
+          "ask": 1914,
+          "fixed": [
+            1717,
+            1689,
+            1520
+          ],
+          "fixes": 711,
+          "losses": 27,
+          "n": 2048,
+          "optional": [
+            1712,
+            1686,
+            1515
+          ],
+          "pre": [
+            1149,
+            1150,
+            836
+          ],
+          "utility": 0.66498046875
+        },
+        "versus": {
+          "action_diff": 203,
+          "answer_diff": 99,
+          "hits": {
+            "a": {
+              "gain": 32,
+              "loss": 30,
+              "net": 2,
+              "worst": 1
+            },
+            "b": {
+              "gain": 32,
+              "loss": 31,
+              "net": 1,
+              "worst": 0
+            },
+            "both": {
+              "gain": 29,
+              "loss": 36,
+              "net": -7,
+              "worst": -8
+            }
+          },
+          "skip_diff": 51
+        },
+        "versus_half": {
+          "action_diff": 359,
+          "answer_diff": 146,
+          "hits": {
+            "a": {
+              "gain": 53,
+              "loss": 39,
+              "net": 14,
+              "worst": 13
+            },
+            "b": {
+              "gain": 59,
+              "loss": 31,
+              "net": 28,
+              "worst": 27
+            },
+            "both": {
+              "gain": 62,
+              "loss": 39,
+              "net": 23,
+              "worst": 22
+            }
+          },
+          "skip_diff": 72
+        }
+      },
+      "half": {
+        "regime_hits": [
+          394,
+          376,
+          380,
+          393
+        ],
+        "summary": {
+          "a_probes": 853,
+          "ask": 1946,
+          "fixed": [
+            1731,
+            1717,
+            1543
+          ],
+          "fixes": 676,
+          "losses": 25,
+          "n": 2048,
+          "optional": [
+            1730,
+            1713,
+            1540
+          ],
+          "pre": [
+            1203,
+            1218,
+            892
+          ],
+          "utility": 0.6759375
+        },
+        "versus": {
+          "action_diff": 395,
+          "answer_diff": 160,
+          "hits": {
+            "a": {
+              "gain": 44,
+              "loss": 56,
+              "net": -12,
+              "worst": -13
+            },
+            "b": {
+              "gain": 36,
+              "loss": 63,
+              "net": -27,
+              "worst": -28
+            },
+            "both": {
+              "gain": 37,
+              "loss": 67,
+              "net": -30,
+              "worst": -31
+            }
+          },
+          "skip_diff": 89
+        },
+        "versus_half": {
+          "action_diff": 0,
+          "answer_diff": 0,
+          "hits": {
+            "a": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            "b": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            "both": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          },
+          "skip_diff": 0
+        }
+      },
+      "known": {
+        "regime_hits": [
+          394,
+          375,
+          381,
+          394
+        ],
+        "summary": {
+          "a_probes": 848,
+          "ask": 1953,
+          "fixed": [
+            1736,
+            1720,
+            1544
+          ],
+          "fixes": 685,
+          "losses": 25,
+          "n": 2048,
+          "optional": [
+            1737,
+            1716,
+            1543
+          ],
+          "pre": [
+            1193,
+            1212,
+            884
+          ],
+          "utility": 0.67712890625
+        },
+        "versus": {
+          "action_diff": 408,
+          "answer_diff": 163,
+          "hits": {
+            "a": {
+              "gain": 42,
+              "loss": 59,
+              "net": -17,
+              "worst": -18
+            },
+            "b": {
+              "gain": 34,
+              "loss": 64,
+              "net": -30,
+              "worst": -31
+            },
+            "both": {
+              "gain": 38,
+              "loss": 69,
+              "net": -31,
+              "worst": -32
+            }
+          },
+          "skip_diff": 90
+        },
+        "versus_half": {
+          "action_diff": 29,
+          "answer_diff": 19,
+          "hits": {
+            "a": {
+              "gain": 2,
+              "loss": 7,
+              "net": -5,
+              "worst": -6
+            },
+            "b": {
+              "gain": 3,
+              "loss": 6,
+              "net": -3,
+              "worst": -4
+            },
+            "both": {
+              "gain": 5,
+              "loss": 6,
+              "net": -1,
+              "worst": -2
+            }
+          },
+          "skip_diff": 11
+        }
+      },
+      "learn": {
+        "regime_hits": [
+          396,
+          363,
+          370,
+          384
+        ],
+        "summary": {
+          "a_probes": 872,
+          "ask": 1897,
+          "fixed": [
+            1719,
+            1690,
+            1513
+          ],
+          "fixes": 710,
+          "losses": 21,
+          "n": 2048,
+          "optional": [
+            1711,
+            1682,
+            1502
+          ],
+          "pre": [
+            1134,
+            1158,
+            824
+          ],
+          "utility": 0.659296875
+        },
+        "versus": {
+          "action_diff": 0,
+          "answer_diff": 0,
+          "hits": {
+            "a": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            "b": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            "both": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          },
+          "skip_diff": 0
+        },
+        "versus_half": {
+          "action_diff": 395,
+          "answer_diff": 160,
+          "hits": {
+            "a": {
+              "gain": 56,
+              "loss": 44,
+              "net": 12,
+              "worst": 11
+            },
+            "b": {
+              "gain": 63,
+              "loss": 36,
+              "net": 27,
+              "worst": 26
+            },
+            "both": {
+              "gain": 67,
+              "loss": 37,
+              "net": 30,
+              "worst": 29
+            }
+          },
+          "skip_diff": 89
+        }
+      },
+      "misbind": {
+        "regime_hits": [
+          398,
+          358,
+          364,
+          377
+        ],
+        "summary": {
+          "a_probes": 872,
+          "ask": 1897,
+          "fixed": [
+            1712,
+            1685,
+            1497
+          ],
+          "fixes": 699,
+          "losses": 26,
+          "n": 2048,
+          "optional": [
+            1704,
+            1677,
+            1486
+          ],
+          "pre": [
+            1134,
+            1158,
+            824
+          ],
+          "utility": 0.651484375
+        },
+        "versus": {
+          "action_diff": 0,
+          "answer_diff": 78,
+          "hits": {
+            "a": {
+              "gain": 19,
+              "loss": 12,
+              "net": 7,
+              "worst": 6
+            },
+            "b": {
+              "gain": 26,
+              "loss": 21,
+              "net": 5,
+              "worst": 4
+            },
+            "both": {
+              "gain": 36,
+              "loss": 20,
+              "net": 16,
+              "worst": 15
+            }
+          },
+          "skip_diff": 0
+        },
+        "versus_half": {
+          "action_diff": 395,
+          "answer_diff": 207,
+          "hits": {
+            "a": {
+              "gain": 64,
+              "loss": 45,
+              "net": 19,
+              "worst": 18
+            },
+            "b": {
+              "gain": 77,
+              "loss": 45,
+              "net": 32,
+              "worst": 31
+            },
+            "both": {
+              "gain": 91,
+              "loss": 45,
+              "net": 46,
+              "worst": 45
+            }
+          },
+          "skip_diff": 89
+        }
+      },
+      "mute": {
+        "regime_hits": [
+          398,
+          364,
+          368,
+          385
+        ],
+        "summary": {
+          "a_probes": 872,
+          "ask": 1897,
+          "fixed": [
+            1719,
+            1693,
+            1515
+          ],
+          "fixes": 712,
+          "losses": 21,
+          "n": 2048,
+          "optional": [
+            1711,
+            1685,
+            1504
+          ],
+          "pre": [
+            1134,
+            1158,
+            824
+          ],
+          "utility": 0.6602734375
+        },
+        "versus": {
+          "action_diff": 0,
+          "answer_diff": 18,
+          "hits": {
+            "a": {
+              "gain": 4,
+              "loss": 4,
+              "net": 0,
+              "worst": -1
+            },
+            "b": {
+              "gain": 4,
+              "loss": 7,
+              "net": -3,
+              "worst": -4
+            },
+            "both": {
+              "gain": 6,
+              "loss": 8,
+              "net": -2,
+              "worst": -3
+            }
+          },
+          "skip_diff": 0
+        },
+        "versus_half": {
+          "action_diff": 395,
+          "answer_diff": 168,
+          "hits": {
+            "a": {
+              "gain": 57,
+              "loss": 45,
+              "net": 12,
+              "worst": 11
+            },
+            "b": {
+              "gain": 64,
+              "loss": 40,
+              "net": 24,
+              "worst": 23
+            },
+            "both": {
+              "gain": 69,
+              "loss": 41,
+              "net": 28,
+              "worst": 27
+            }
+          },
+          "skip_diff": 89
+        }
+      },
+      "once": {
+        "regime_hits": [
+          395,
+          368,
+          381,
+          379
+        ],
+        "summary": {
+          "a_probes": 816,
+          "ask": 1895,
+          "fixed": [
+            1716,
+            1702,
+            1523
+          ],
+          "fixes": 676,
+          "losses": 20,
+          "n": 2048,
+          "optional": [
+            1705,
+            1693,
+            1510
+          ],
+          "pre": [
+            1170,
+            1176,
+            867
+          ],
+          "utility": 0.66328125
+        },
+        "versus": {
+          "action_diff": 328,
+          "answer_diff": 135,
+          "hits": {
+            "a": {
+              "gain": 45,
+              "loss": 42,
+              "net": 3,
+              "worst": 2
+            },
+            "b": {
+              "gain": 33,
+              "loss": 45,
+              "net": -12,
+              "worst": -13
+            },
+            "both": {
+              "gain": 39,
+              "loss": 49,
+              "net": -10,
+              "worst": -11
+            }
+          },
+          "skip_diff": 94
+        },
+        "versus_half": {
+          "action_diff": 325,
+          "answer_diff": 129,
+          "hits": {
+            "a": {
+              "gain": 49,
+              "loss": 34,
+              "net": 15,
+              "worst": 14
+            },
+            "b": {
+              "gain": 47,
+              "loss": 32,
+              "net": 15,
+              "worst": 14
+            },
+            "both": {
+              "gain": 50,
+              "loss": 30,
+              "net": 20,
+              "worst": 19
+            }
+          },
+          "skip_diff": 99
+        }
+      },
+      "rewire": {
+        "regime_hits": [
+          395,
+          362,
+          371,
+          382
+        ],
+        "summary": {
+          "a_probes": 871,
+          "ask": 1898,
+          "fixed": [
+            1718,
+            1686,
+            1510
+          ],
+          "fixes": 700,
+          "losses": 21,
+          "n": 2048,
+          "optional": [
+            1710,
+            1679,
+            1499
+          ],
+          "pre": [
+            1143,
+            1161,
+            831
+          ],
+          "utility": 0.65779296875
+        },
+        "versus": {
+          "action_diff": 28,
+          "answer_diff": 11,
+          "hits": {
+            "a": {
+              "gain": 4,
+              "loss": 3,
+              "net": 1,
+              "worst": 0
+            },
+            "b": {
+              "gain": 5,
+              "loss": 1,
+              "net": 4,
+              "worst": 3
+            },
+            "both": {
+              "gain": 4,
+              "loss": 1,
+              "net": 3,
+              "worst": 2
+            }
+          },
+          "skip_diff": 5
+        },
+        "versus_half": {
+          "action_diff": 394,
+          "answer_diff": 162,
+          "hits": {
+            "a": {
+              "gain": 57,
+              "loss": 44,
+              "net": 13,
+              "worst": 12
+            },
+            "b": {
+              "gain": 66,
+              "loss": 35,
+              "net": 31,
+              "worst": 30
+            },
+            "both": {
+              "gain": 69,
+              "loss": 36,
+              "net": 33,
+              "worst": 32
+            }
+          },
+          "skip_diff": 88
+        }
+      },
+      "shift": {
+        "regime_hits": [
+          413,
+          330,
+          358,
+          386
+        ],
+        "summary": {
+          "a_probes": 845,
+          "ask": 1896,
+          "fixed": [
+            1706,
+            1683,
+            1487
+          ],
+          "fixes": 660,
+          "losses": 24,
+          "n": 2048,
+          "optional": [
+            1697,
+            1672,
+            1474
+          ],
+          "pre": [
+            1164,
+            1185,
+            851
+          ],
+          "utility": 0.6456640625
+        },
+        "versus": {
+          "action_diff": 373,
+          "answer_diff": 236,
+          "hits": {
+            "a": {
+              "gain": 76,
+              "loss": 63,
+              "net": 13,
+              "worst": 12
+            },
+            "b": {
+              "gain": 70,
+              "loss": 63,
+              "net": 7,
+              "worst": 6
+            },
+            "both": {
+              "gain": 98,
+              "loss": 72,
+              "net": 26,
+              "worst": 25
+            }
+          },
+          "skip_diff": 99
+        },
+        "versus_half": {
+          "action_diff": 346,
+          "answer_diff": 230,
+          "hits": {
+            "a": {
+              "gain": 85,
+              "loss": 60,
+              "net": 25,
+              "worst": 24
+            },
+            "b": {
+              "gain": 85,
+              "loss": 51,
+              "net": 34,
+              "worst": 33
+            },
+            "both": {
+              "gain": 115,
+              "loss": 59,
+              "net": 56,
+              "worst": 55
+            }
+          },
+          "skip_diff": 82
+        }
+      },
+      "uniform": {
+        "regime_hits": [
+          396,
+          363,
+          370,
+          382
+        ],
+        "summary": {
+          "a_probes": 873,
+          "ask": 1897,
+          "fixed": [
+            1719,
+            1688,
+            1511
+          ],
+          "fixes": 707,
+          "losses": 21,
+          "n": 2048,
+          "optional": [
+            1711,
+            1680,
+            1500
+          ],
+          "pre": [
+            1137,
+            1157,
+            825
+          ],
+          "utility": 0.6583203125
+        },
+        "versus": {
+          "action_diff": 23,
+          "answer_diff": 6,
+          "hits": {
+            "a": {
+              "gain": 2,
+              "loss": 2,
+              "net": 0,
+              "worst": -1
+            },
+            "b": {
+              "gain": 3,
+              "loss": 1,
+              "net": 2,
+              "worst": 1
+            },
+            "both": {
+              "gain": 3,
+              "loss": 1,
+              "net": 2,
+              "worst": 1
+            }
+          },
+          "skip_diff": 2
+        },
+        "versus_half": {
+          "action_diff": 395,
+          "answer_diff": 161,
+          "hits": {
+            "a": {
+              "gain": 56,
+              "loss": 44,
+              "net": 12,
+              "worst": 11
+            },
+            "b": {
+              "gain": 65,
+              "loss": 36,
+              "net": 29,
+              "worst": 28
+            },
+            "both": {
+              "gain": 68,
+              "loss": 36,
+              "net": 32,
+              "worst": 31
+            }
+          },
+          "skip_diff": 89
+        }
+      }
+    },
+    "n": 2048,
+    "prediction": true,
+    "seed": 498501001,
+    "sha256": "d744839864093587b77002b3083ddf7ea5c1adc0587826e6c37a95c55428848d",
+    "sizes": {
+      "0": 510,
+      "1": 504,
+      "2": 513,
+      "3": 521
+    },
+    "strict_without_privileged": false
+  },
+  "2": {
+    "checkpoint": "a7b1f116f8d7c32d714ce3da3fdda94d5c614efd4c78af20f07d84c37a336140",
+    "methods": {
+      "blind": {
+        "regime_hits": [
+          400,
+          415,
+          385,
+          381
+        ],
+        "summary": {
+          "a_probes": 807,
+          "ask": 1976,
+          "fixed": [
+            1763,
+            1744,
+            1581
+          ],
+          "fixes": 696,
+          "losses": 32,
+          "n": 2048,
+          "optional": [
+            1760,
+            1743,
+            1578
+          ],
+          "pre": [
+            1221,
+            1211,
+            917
+          ],
+          "utility": 0.6933203125
+        },
+        "versus": {
+          "action_diff": 535,
+          "answer_diff": 186,
+          "hits": {
+            "a": {
+              "gain": 49,
+              "loss": 62,
+              "net": -13,
+              "worst": -14
+            },
+            "b": {
+              "gain": 49,
+              "loss": 68,
+              "net": -19,
+              "worst": -20
+            },
+            "both": {
+              "gain": 53,
+              "loss": 81,
+              "net": -28,
+              "worst": -29
+            }
+          },
+          "skip_diff": 284
+        },
+        "versus_half": {
+          "action_diff": 191,
+          "answer_diff": 70,
+          "hits": {
+            "a": {
+              "gain": 20,
+              "loss": 16,
+              "net": 4,
+              "worst": 3
+            },
+            "b": {
+              "gain": 22,
+              "loss": 19,
+              "net": 3,
+              "worst": 2
+            },
+            "both": {
+              "gain": 26,
+              "loss": 23,
+              "net": 3,
+              "worst": 2
+            }
+          },
+          "skip_diff": 31
+        }
+      },
+      "estimated": {
+        "regime_hits": [
+          421,
+          411,
+          377,
+          342
+        ],
+        "summary": {
+          "a_probes": 799,
+          "ask": 1849,
+          "fixed": [
+            1745,
+            1722,
+            1551
+          ],
+          "fixes": 636,
+          "losses": 32,
+          "n": 2048,
+          "optional": [
+            1733,
+            1711,
+            1539
+          ],
+          "pre": [
+            1227,
+            1243,
+            947
+          ],
+          "utility": 0.67923828125
+        },
+        "versus": {
+          "action_diff": 298,
+          "answer_diff": 157,
+          "hits": {
+            "a": {
+              "gain": 55,
+              "loss": 50,
+              "net": 5,
+              "worst": 4
+            },
+            "b": {
+              "gain": 51,
+              "loss": 48,
+              "net": 3,
+              "worst": 2
+            },
+            "both": {
+              "gain": 57,
+              "loss": 55,
+              "net": 2,
+              "worst": 1
+            }
+          },
+          "skip_diff": 157
+        },
+        "versus_half": {
+          "action_diff": 313,
+          "answer_diff": 145,
+          "hits": {
+            "a": {
+              "gain": 57,
+              "loss": 35,
+              "net": 22,
+              "worst": 21
+            },
+            "b": {
+              "gain": 60,
+              "loss": 35,
+              "net": 25,
+              "worst": 24
+            },
+            "both": {
+              "gain": 75,
+              "loss": 42,
+              "net": 33,
+              "worst": 32
+            }
+          },
+          "skip_diff": 140
+        }
+      },
+      "fixed": {
+        "regime_hits": [
+          414,
+          406,
+          379,
+          356
+        ],
+        "summary": {
+          "a_probes": 774,
+          "ask": 1774,
+          "fixed": [
+            1749,
+            1726,
+            1555
+          ],
+          "fixes": 685,
+          "losses": 29,
+          "n": 2048,
+          "optional": [
+            1718,
+            1694,
+            1515
+          ],
+          "pre": [
+            1195,
+            1184,
+            899
+          ],
+          "utility": 0.67044921875
+        },
+        "versus": {
+          "action_diff": 105,
+          "answer_diff": 37,
+          "hits": {
+            "a": {
+              "gain": 13,
+              "loss": 12,
+              "net": 1,
+              "worst": 0
+            },
+            "b": {
+              "gain": 11,
+              "loss": 12,
+              "net": -1,
+              "worst": -2
+            },
+            "both": {
+              "gain": 9,
+              "loss": 11,
+              "net": -2,
+              "worst": -3
+            }
+          },
+          "skip_diff": 42
+        },
+        "versus_half": {
+          "action_diff": 365,
+          "answer_diff": 128,
+          "hits": {
+            "a": {
+              "gain": 49,
+              "loss": 31,
+              "net": 18,
+              "worst": 17
+            },
+            "b": {
+              "gain": 50,
+              "loss": 29,
+              "net": 21,
+              "worst": 20
+            },
+            "both": {
+              "gain": 60,
+              "loss": 31,
+              "net": 29,
+              "worst": 28
+            }
+          },
+          "skip_diff": 233
+        }
+      },
+      "half": {
+        "regime_hits": [
+          409,
+          415,
+          384,
+          376
+        ],
+        "summary": {
+          "a_probes": 807,
+          "ask": 1967,
+          "fixed": [
+            1767,
+            1747,
+            1584
+          ],
+          "fixes": 647,
+          "losses": 29,
+          "n": 2048,
+          "optional": [
+            1763,
+            1744,
+            1580
+          ],
+          "pre": [
+            1248,
+            1259,
+            966
+          ],
+          "utility": 0.6946484375
+        },
+        "versus": {
+          "action_diff": 404,
+          "answer_diff": 138,
+          "hits": {
+            "a": {
+              "gain": 38,
+              "loss": 55,
+              "net": -17,
+              "worst": -18
+            },
+            "b": {
+              "gain": 31,
+              "loss": 53,
+              "net": -22,
+              "worst": -23
+            },
+            "both": {
+              "gain": 32,
+              "loss": 63,
+              "net": -31,
+              "worst": -32
+            }
+          },
+          "skip_diff": 259
+        },
+        "versus_half": {
+          "action_diff": 0,
+          "answer_diff": 0,
+          "hits": {
+            "a": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            "b": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            "both": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          },
+          "skip_diff": 0
+        }
+      },
+      "known": {
+        "regime_hits": [
+          407,
+          413,
+          384,
+          376
+        ],
+        "summary": {
+          "a_probes": 797,
+          "ask": 1967,
+          "fixed": [
+            1766,
+            1744,
+            1580
+          ],
+          "fixes": 654,
+          "losses": 31,
+          "n": 2048,
+          "optional": [
+            1763,
+            1741,
+            1577
+          ],
+          "pre": [
+            1245,
+            1252,
+            957
+          ],
+          "utility": 0.69318359375
+        },
+        "versus": {
+          "action_diff": 411,
+          "answer_diff": 142,
+          "hits": {
+            "a": {
+              "gain": 39,
+              "loss": 55,
+              "net": -16,
+              "worst": -17
+            },
+            "b": {
+              "gain": 34,
+              "loss": 53,
+              "net": -19,
+              "worst": -20
+            },
+            "both": {
+              "gain": 35,
+              "loss": 62,
+              "net": -27,
+              "worst": -28
+            }
+          },
+          "skip_diff": 261
+        },
+        "versus_half": {
+          "action_diff": 31,
+          "answer_diff": 12,
+          "hits": {
+            "a": {
+              "gain": 4,
+              "loss": 3,
+              "net": 1,
+              "worst": 0
+            },
+            "b": {
+              "gain": 5,
+              "loss": 2,
+              "net": 3,
+              "worst": 2
+            },
+            "both": {
+              "gain": 6,
+              "loss": 2,
+              "net": 4,
+              "worst": 3
+            }
+          },
+          "skip_diff": 8
+        }
+      },
+      "learn": {
+        "regime_hits": [
+          413,
+          407,
+          381,
+          352
+        ],
+        "summary": {
+          "a_probes": 764,
+          "ask": 1744,
+          "fixed": [
+            1750,
+            1725,
+            1553
+          ],
+          "fixes": 681,
+          "losses": 27,
+          "n": 2048,
+          "optional": [
+            1716,
+            1691,
+            1511
+          ],
+          "pre": [
+            1190,
+            1182,
+            899
+          ],
+          "utility": 0.66966796875
+        },
+        "versus": {
+          "action_diff": 0,
+          "answer_diff": 0,
+          "hits": {
+            "a": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            "b": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            "both": {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          },
+          "skip_diff": 0
+        },
+        "versus_half": {
+          "action_diff": 404,
+          "answer_diff": 138,
+          "hits": {
+            "a": {
+              "gain": 55,
+              "loss": 38,
+              "net": 17,
+              "worst": 16
+            },
+            "b": {
+              "gain": 53,
+              "loss": 31,
+              "net": 22,
+              "worst": 21
+            },
+            "both": {
+              "gain": 63,
+              "loss": 32,
+              "net": 31,
+              "worst": 30
+            }
+          },
+          "skip_diff": 259
+        }
+      },
+      "misbind": {
+        "regime_hits": [
+          415,
+          408,
+          379,
+          349
+        ],
+        "summary": {
+          "a_probes": 764,
+          "ask": 1744,
+          "fixed": [
+            1749,
+            1722,
+            1551
+          ],
+          "fixes": 679,
+          "losses": 27,
+          "n": 2048,
+          "optional": [
+            1716,
+            1689,
+            1510
+          ],
+          "pre": [
+            1190,
+            1182,
+            899
+          ],
+          "utility": 0.6691796875
+        },
+        "versus": {
+          "action_diff": 0,
+          "answer_diff": 10,
+          "hits": {
+            "a": {
+              "gain": 5,
+              "loss": 4,
+              "net": 1,
+              "worst": 0
+            },
+            "b": {
+              "gain": 5,
+              "loss": 2,
+              "net": 3,
+              "worst": 2
+            },
+            "both": {
+              "gain": 5,
+              "loss": 3,
+              "net": 2,
+              "worst": 1
+            }
+          },
+          "skip_diff": 0
+        },
+        "versus_half": {
+          "action_diff": 404,
+          "answer_diff": 140,
+          "hits": {
+            "a": {
+              "gain": 56,
+              "loss": 38,
+              "net": 18,
+              "worst": 17
+            },
+            "b": {
+              "gain": 55,
+              "loss": 30,
+              "net": 25,
+              "worst": 24
+            },
+            "both": {
+              "gain": 64,
+              "loss": 31,
+              "net": 33,
+              "worst": 32
+            }
+          },
+          "skip_diff": 259
+        }
+      },
+      "mute": {
+        "regime_hits": [
+          413,
+          407,
+          379,
+          350
+        ],
+        "summary": {
+          "a_probes": 764,
+          "ask": 1744,
+          "fixed": [
+            1747,
+            1721,
+            1549
+          ],
+          "fixes": 678,
+          "losses": 28,
+          "n": 2048,
+          "optional": [
+            1714,
+            1688,
+            1508
+          ],
+          "pre": [
+            1190,
+            1182,
+            899
+          ],
+          "utility": 0.668203125
+        },
+        "versus": {
+          "action_diff": 0,
+          "answer_diff": 7,
+          "hits": {
+            "a": {
+              "gain": 4,
+              "loss": 1,
+              "net": 3,
+              "worst": 2
+            },
+            "b": {
+              "gain": 5,
+              "loss": 1,
+              "net": 4,
+              "worst": 3
+            },
+            "both": {
+              "gain": 5,
+              "loss": 1,
+              "net": 4,
+              "worst": 3
+            }
+          },
+          "skip_diff": 0
+        },
+        "versus_half": {
+          "action_diff": 404,
+          "answer_diff": 141,
+          "hits": {
+            "a": {
+              "gain": 57,
+              "loss": 37,
+              "net": 20,
+              "worst": 19
+            },
+            "b": {
+              "gain": 56,
+              "loss": 30,
+              "net": 26,
+              "worst": 25
+            },
+            "both": {
+              "gain": 66,
+              "loss": 31,
+              "net": 35,
+              "worst": 34
+            }
+          },
+          "skip_diff": 259
+        }
+      },
+      "once": {
+        "regime_hits": [
+          417,
+          406,
+          379,
+          344
+        ],
+        "summary": {
+          "a_probes": 739,
+          "ask": 1830,
+          "fixed": [
+            1746,
+            1717,
+            1546
+          ],
+          "fixes": 658,
+          "losses": 30,
+          "n": 2048,
+          "optional": [
+            1728,
+            1695,
+            1523
+          ],
+          "pre": [
+            1201,
+            1206,
+            918
+          ],
+          "utility": 0.67216796875
+        },
+        "versus": {
+          "action_diff": 171,
+          "answer_diff": 82,
+          "hits": {
+            "a": {
+              "gain": 28,
+              "loss": 24,
+              "net": 4,
+              "worst": 3
+            },
+            "b": {
+              "gain": 27,
+              "loss": 19,
+              "net": 8,
+              "worst": 7
+            },
+            "both": {
+              "gain": 30,
+              "loss": 23,
+              "net": 7,
+              "worst": 6
+            }
+          },
+          "skip_diff": 120
+        },
+        "versus_half": {
+          "action_diff": 370,
+          "answer_diff": 149,
+          "hits": {
+            "a": {
+              "gain": 58,
+              "loss": 37,
+              "net": 21,
+              "worst": 20
+            },
+            "b": {
+              "gain": 60,
+              "loss": 30,
+              "net": 30,
+              "worst": 29
+            },
+            "both": {
+              "gain": 73,
+              "loss": 35,
+              "net": 38,
+              "worst": 37
+            }
+          },
+          "skip_diff": 175
+        }
+      },
+      "rewire": {
+        "regime_hits": [
+          413,
+          405,
+          381,
+          353
+        ],
+        "summary": {
+          "a_probes": 764,
+          "ask": 1738,
+          "fixed": [
+            1748,
+            1725,
+            1552
+          ],
+          "fixes": 683,
+          "losses": 29,
+          "n": 2048,
+          "optional": [
+            1710,
+            1688,
+            1506
+          ],
+          "pre": [
+            1192,
+            1180,
+            898
+          ],
+          "utility": 0.6674609375
+        },
+        "versus": {
+          "action_diff": 33,
+          "answer_diff": 10,
+          "hits": {
+            "a": {
+              "gain": 4,
+              "loss": 2,
+              "net": 2,
+              "worst": 1
+            },
+            "b": {
+              "gain": 2,
+              "loss": 2,
+              "net": 0,
+              "worst": -1
+            },
+            "both": {
+              "gain": 4,
+              "loss": 3,
+              "net": 1,
+              "worst": 0
+            }
+          },
+          "skip_diff": 16
+        },
+        "versus_half": {
+          "action_diff": 406,
+          "answer_diff": 140,
+          "hits": {
+            "a": {
+              "gain": 57,
+              "loss": 38,
+              "net": 19,
+              "worst": 18
+            },
+            "b": {
+              "gain": 54,
+              "loss": 32,
+              "net": 22,
+              "worst": 21
+            },
+            "both": {
+              "gain": 65,
+              "loss": 33,
+              "net": 32,
+              "worst": 31
+            }
+          },
+          "skip_diff": 265
+        }
+      },
+      "shift": {
+        "regime_hits": [
+          421,
+          382,
+          349,
+          361
+        ],
+        "summary": {
+          "a_probes": 811,
+          "ask": 1899,
+          "fixed": [
+            1722,
+            1687,
+            1513
+          ],
+          "fixes": 630,
+          "losses": 33,
+          "n": 2048,
+          "optional": [
+            1712,
+            1678,
+            1502
+          ],
+          "pre": [
+            1216,
+            1202,
+            916
+          ],
+          "utility": 0.65921875
+        },
+        "versus": {
+          "action_diff": 407,
+          "answer_diff": 259,
+          "hits": {
+            "a": {
+              "gain": 89,
+              "loss": 61,
+              "net": 28,
+              "worst": 27
+            },
+            "b": {
+              "gain": 107,
+              "loss": 69,
+              "net": 38,
+              "worst": 37
+            },
+            "both": {
+              "gain": 117,
+              "loss": 77,
+              "net": 40,
+              "worst": 39
+            }
+          },
+          "skip_diff": 205
+        },
+        "versus_half": {
+          "action_diff": 356,
+          "answer_diff": 226,
+          "hits": {
+            "a": {
+              "gain": 87,
+              "loss": 42,
+              "net": 45,
+              "worst": 44
+            },
+            "b": {
+              "gain": 111,
+              "loss": 51,
+              "net": 60,
+              "worst": 59
+            },
+            "both": {
+              "gain": 125,
+              "loss": 54,
+              "net": 71,
+              "worst": 70
+            }
+          },
+          "skip_diff": 100
+        }
+      },
+      "uniform": {
+        "regime_hits": [
+          414,
+          406,
+          381,
+          354
+        ],
+        "summary": {
+          "a_probes": 766,
+          "ask": 1744,
+          "fixed": [
+            1751,
+            1725,
+            1555
+          ],
+          "fixes": 687,
+          "losses": 27,
+          "n": 2048,
+          "optional": [
+            1716,
+            1690,
+            1510
+          ],
+          "pre": [
+            1190,
+            1178,
+            895
+          ],
+          "utility": 0.6691796875
+        },
+        "versus": {
+          "action_diff": 17,
+          "answer_diff": 9,
+          "hits": {
+            "a": {
+              "gain": 2,
+              "loss": 3,
+              "net": -1,
+              "worst": -2
+            },
+            "b": {
+              "gain": 2,
+              "loss": 2,
+              "net": 0,
+              "worst": -1
+            },
+            "both": {
+              "gain": 2,
+              "loss": 4,
+              "net": -2,
+              "worst": -3
+            }
+          },
+          "skip_diff": 10
+        },
+        "versus_half": {
+          "action_diff": 404,
+          "answer_diff": 139,
+          "hits": {
+            "a": {
+              "gain": 54,
+              "loss": 38,
+              "net": 16,
+              "worst": 15
+            },
+            "b": {
+              "gain": 54,
+              "loss": 32,
+              "net": 22,
+              "worst": 21
+            },
+            "both": {
+              "gain": 63,
+              "loss": 34,
+              "net": 29,
+              "worst": 28
+            }
+          },
+          "skip_diff": 259
+        }
+      }
+    },
+    "n": 2048,
+    "prediction": true,
+    "seed": 498511001,
+    "sha256": "060ddd54f4baea1dedc1bb764ddd8914d60d8686b6397ab342fe0d02021f8976",
+    "sizes": {
+      "0": 497,
+      "1": 541,
+      "2": 513,
+      "3": 497
+    },
+    "strict_without_privileged": false
+  }
+}
