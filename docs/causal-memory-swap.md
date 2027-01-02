@@ -59,3 +59,104 @@ Qwen3 0.6B·1.7B를 CPU에서 28개 블록에 걸쳐 실행한다. 추가 채팅
 마지막으로 한 평가 집합의 같은 문맥 또는 교차 문맥에서 한 원인에 **임의 차원의 공통 직교 투영** 하나만 허용한다. 이때 최적 오차는 앞의 학습 식에서 최대 고윳값 하나 대신 양의 고윳값 전부를 합해 무개입 오차에서 뺀 값이다. 평가 목표를 모두 안다는 가정 아래의 기하학적 한계다. 훈련 결과로 채택하지 않는다.
 
 모든 원소의 역방향이 들어 있는지, 훈련한 주 방식의 기존 제곱 거리와 다시 얻은 값이 맞는지 확인한다. 실제 투영으로 구한 오차와 스펙트럼 식의 결과를 대조한다. 각 값은 자연 변화량의 제곱 합으로 나눠 비교한다. 위약에서는 분모가 0이라 계산하지 않는다. 이 세 한계는 모두 마지막 FFN 전 **상태 일치**에 한정된다. 서로 다른 상태가 같은 정답을 낼 수 있다. 비대칭 쓰기, 위치별로 다른 방향을 쓰는 구조, 비선형 갱신이나 다른 아키텍처까지 불가능하다는 결론을 내리지 않는다.
+
+## 결과와 해석
+
+**두 모델 모두 사전 기준에 도달하지 못했다.** 특정 방향이 원인에 관한 단서를 담고 있었지만, 그 방향 하나를 다른 기록에서 가져와 원인 하나만 바꾸기는 어려웠다. [결정별 요약](../research/results/rtm-switch-512/summary.json)과 [독립 검산](../research/results/rtm-switch-512/audit.json)을 함께 보관한다.
+
+### 올바른 기록을 읽는 것과 직접 바꾸는 것
+
+원래 16개 기록에서 일반 판독이 맞힌 설정은 A·B 각각 0.6B 13개, 1.7B 11개였다. 한 원인만 바꾼 도구를 다시 실행해 얻은 관측을 모델에 주면 이 설정들을 다른 순서로 다시 읽게 된다. 이때 설정당 두 축을 세므로 32회 기준으로 각각 26회와 22회다.
+
+| 모델 · 집합 | 이식 문맥 | 무작위 | 이식 | 정밀도 / 반올림 | 다른 속성 보존 | FFN 전 곧장 읽기 | FFN 후 이식 | 원본과 자연 변경 판독이 모두 정확할 때 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 0.6B · A | 동일 | 2 | 7 | 5 / 2 | 23 | 7 | 7 | 5/20 |
+| 0.6B · A | 교차 | 2 | 10 | 6 / 4 | 24 | 7 | 9 | 8/20 |
+| 0.6B · B | 동일 | 2 | 8 | 5 / 3 | 23 | 8 | 9 | 5/20 |
+| 0.6B · B | 교차 | 2 | 8 | 5 / 3 | 22 | 8 | 8 | 4/20 |
+| 1.7B · A | 동일 | 3 | 10 | 6 / 4 | 23 | 6 | 10 | 7/16 |
+| 1.7B · A | 교차 | 3 | 8 | 7 / 1 | 26 | 5 | 7 | 4/16 |
+| 1.7B · B | 동일 | 3 | 10 | 6 / 4 | 22 | 11 | 9 | 6/18 |
+| 1.7B · B | 교차 | 3 | 12 | 7 / 5 | 24 | 11 | 10 | 6/18 |
+
+각 행의 개입은 32회, 원인별로는 16회다. 두 작업을 따로 채점해도 매번 동시 적중 수와 같다. 두 답이 지목한 설정이 엇갈린 경우는 [추가 검산](../research/results/rtm-switch-512/diagnosis.json)에서 모든 방법에 걸쳐 0이었다. 이 설계에서는 정확히 한 개의 4분류 문제로 해석해야 한다.
+
+- 원본 유지와 전체 이식은 모든 행에서 무작위 열과 같은 수를 맞혔다. **바꿀 필요가 있는 예만 모았으므로 두 대조는 원래 틀리도록 구성**돼 있다. 무작위 방향을 한 번 뽑은 것과 균등 무작위 답 선택의 기댓값 8/32도 다르다. 이 대조들을 이긴 사실만으로 성능 이득을 주장할 수 없다. 정수 직접 계산은 매번 32/32였다.
+- 최고 수치인 1.7B B 교차에서도 FFN 뒤 이식보다 2회, FFN 전 판독보다 1회 높았다. 제공자와 수신자를 한 쌍씩 통째로 제외한 뒤 남는 두 경우의 차이는 각각 0·2, 0·1이다. 독립적인 우위라고 볼 근거가 없다. 숫자와 부호를 바꾸면 더 어려울 것이라는 예측도 일관되게 맞지 않았다.
+- 위약에서 원래 두 예측을 유지한 수는 0.6B A·B 20·24, 1.7B A·B 24·18로 모두 28에 미달했다. 옮겨야 할 속성이 이미 같을 때도 다른 문맥의 단서가 판독을 바꿀 수 있다.
+- 원본과 제공자의 예측이 두 속성에서 모두 다를 때, 실제 정답을 무시해도 두 예측을 합성한 대로 나온 수는 동일/교차 순서로 0.6B A 3/20·4/20, B 5/20·3/20, 1.7B A 7/20·3/16, B 5/16·7/12였다. 원본 해석만 개선하면 이식이 자동으로 해결된다고 보기 어렵다.
+
+### 단서가 존재할 때와 사용될 때
+
+- 0.6B에서 해당 방향을 평균으로 지우자 정밀도 적중은 A 13→10, B 14→12, 반올림은 A 15→11, B 14→10으로 감소했다. 다른 속성은 각각 1회씩 감소했다. 1.7B의 반올림은 A 12→13, B 12→12로 감소하지 않았다. 같은 원인이 두 모델에서 모두 한 방향에 실렸다고 보기 어렵다.
+- 훈련에서 얻은 두 단위 방향의 절대 내적은 FFN 전 0.6B 약 0.0075, 1.7B 약 0.0072로 작았다. 거의 직교한다는 사실만으로는 각 원인을 따로 조작할 수 없었다. 감독 없이 네 기록의 대각선을 찾은 경우도 0.6B A 1/4, B 2/4, 1.7B A 3/4, B 0/4였다. 한 묶음에 세 가지 짝이 가능해 무작위로도 평균 1/3을 맞힐 수 있다.
+- 크기별로 기록 56개, 1,176토큰을 28개 블록에서 계산했다. 모든 384개 개입에서 원본을 다시 읽고 재적용한 결과가 복원됐고, 별도 보관한 다른 기록도 유지됐다. 같은 가중치로 외부에서 FFN을 전개했을 때 최대 절대 차이는 0이고 선택도 모두 일치했다. 독립 채점기는 4,224개 예측 쌍과 판정 1을 확인한다. 상태 거리와 복원은 실행 중 검사와 바이트 재현으로 검증한다.
+- 일반 실행 정답으로 학습한 판독기와 짝을 알려 준 방향 학습은 별개다. 모델이 실제 사건에서 스스로 원인 라벨을 찾아 장기 지식을 썼다는 증거는 없다. 원본을 보관하는 복원 비용, 일반 대화의 보존, 다른 도구로의 전이와 4B 비용은 확인되지 않았다.
+
+
+### 방향의 수를 늘리면 될까
+
+이 표는 실제 변경 뒤 자연 상태까지의 **남은 제곱거리 비율(%)** 이다. 무개입을 100으로 하며 낮을수록 가깝다. 각 칸은 정밀도 / 반올림 순서다. 처음 세 열의 제약은 왼쪽부터 강해진다. 세 경우 모두 시험에서 원하는 상태를 전부 알고 최적으로 갱신하게 한 수학적 검산이다. 주 방식은 훈련에서 얻은 방향 하나만 쓴다.
+
+| 크기 | 집합 | 문맥 | 반대칭 이동의 하한 | 쌍별 최적 반사 | 공통 투영 최솟값 | 주 방식 | 공통 해의 양의 고윳값 수 |
+|---|---|---|---:|---:|---:|---:|---:|
+| 0.6B | A | 동일 | 52.7 / 30.1 | 54.9 / 31.4 | 55.8 / 31.8 | 88.4 / 71.6 | 4 / 4 |
+| 0.6B | A | 교차 | 37.8 / 58.7 | 38.3 / 58.9 | 41.0 / 62.3 | 83.8 / 96.8 | 4 / 4 |
+| 0.6B | B | 동일 | 43.0 / 25.7 | 44.3 / 26.5 | 45.5 / 27.2 | 82.3 / 71.2 | 4 / 4 |
+| 0.6B | B | 교차 | 37.8 / 62.6 | 40.3 / 62.7 | 42.0 / 64.6 | 80.6 / 106.4 | 4 / 4 |
+| 1.7B | A | 동일 | 42.6 / 28.8 | 43.2 / 29.2 | 44.7 / 30.2 | 89.3 / 83.6 | 4 / 4 |
+| 1.7B | A | 교차 | 39.0 / 57.9 | 39.0 / 58.1 | 40.2 / 60.7 | 87.0 / 105.6 | 4 / 4 |
+| 1.7B | B | 동일 | 52.0 / 34.5 | 52.3 / 34.7 | 53.1 / 35.3 | 87.1 / 85.9 | 4 / 4 |
+| 1.7B | B | 교차 | 35.5 / 54.3 | 35.8 / 54.4 | 37.9 / 55.9 | 87.3 / 118.0 | 4 / 4 |
+
+예를 들어 1.7B B 교차에서 반올림 방향을 바꾸면 훈련한 방향 하나로는 자연 상태까지의 제곱거리가 18% 늘었다. 평가 정답을 써서 차원 제한을 풀면 기존 거리의 55.9%까지 줄일 수 있으나, 두 방향의 합을 보존하는 조건 하나만으로도 54.3%가 남는다. 반대 방향에 같은 양을 돌려줘야 하는 제약의 영향이 크다. 16가지 경우 공통 최솟값에서 유효한 양의 고윳값이 네 개였다는 관찰은 다른 데이터에 필요한 차원 수를 알려 주지는 않는다.
+
+**판정.** 이 자료에서 하나의 대칭 교환으로 자연 상태를 정확히 재현하는 시도는 종료한다. 두 방향의 갱신량이 달라도 되는 관계 수정이 다음 후보이다. 내부 상태를 완벽히 재현하지 않고도 판독이 같을 수 있어, 원래 RTM 가설을 폐기할 근거로는 부족하다.
+
+
+## 재현 방법과 원본
+
+[도구](../research/evaluations/rtm_switch_tool.py) · [정수 검산](../research/evaluations/rtm_switch_verify.py) · [방향 학습](../research/evaluations/rtm_switch_space.py) · [Qwen3 실행](../research/evaluations/rtm_switch_trial.py) · [주 채점](../research/evaluations/rtm_switch_grade.py) · [독립 판정](../research/evaluations/rtm_switch_check.py) · [진단](../research/evaluations/rtm_switch_diagnose.py) · [기하 검산](../research/evaluations/rtm_switch_bound.py)
+
+macOS CPU에서 Python 3.13.13, NumPy 2.5.5, PyTorch 2.15.0, Transformers 5.14.0, gguf 0.19.0을 사용했다. [가중치 판독 모듈](../research/evaluations/rtm_qwen3_stream.py)의 두 SHA256에 해당하는 로컬 Ollama GGUF가 필요하다. 별도 모델 다운로드와 외부 추론 서버 호출은 하지 않는다. 원본에는 문항·반환값·예측·집계와 모델 해시를 보관한다. 중간 잔차는 저장하지 않고 동일한 입력에서 새로 계산한다. 구조 검산에서 다시 얻은 주 방식의 거리도 원본과 대조한다. 패키지나 CPU가 바뀌면 실수 연산에서 바이트 차이가 날 수 있다.
+
+저장소 루트에서 다음 순서로 실행한다. 파이썬 최적화로 검산을 끄지 않는다.
+
+```sh
+set -e
+export PYTHONPATH="research/evaluations:tests${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+d=$(mktemp -d)
+r=research/results/rtm-switch-512
+python -m unittest discover -s tests -p 'test_rtm_switch_*.py'
+python -m rtm_switch_tool > "$d/protocol.json"
+python -m rtm_switch_verify "$d/protocol.json" > "$d/exact.json"
+for tag in 06 17
+do
+    python -m rtm_switch_trial "$d/protocol.json" "$tag" > "$d/q$tag.json"
+done
+python -m rtm_switch_grade "$d/protocol.json" "$d/q06.json" "$d/q17.json" > "$d/summary.json"
+python -m rtm_switch_check "$d/q06.json" "$d/q17.json" "$d/summary.json" > "$d/audit.json"
+python -m rtm_switch_diagnose "$d/q06.json" "$d/q17.json" > "$d/diagnosis.json"
+for tag in 06 17
+do
+    python -m rtm_switch_bound "$d/protocol.json" "$d/q$tag.json" "$tag" > "$d/bound$tag.json"
+done
+for x in protocol exact q06 q17 summary audit diagnosis bound06 bound17
+do
+    cmp "$r/$x.json" "$d/$x.json"
+done
+```
+
+| 파일 | SHA256 |
+|---|---|
+| [protocol.json](../research/results/rtm-switch-512/protocol.json) | `6a846e5ce74462ea0dba1a1a55613db1f45e621d0b495cb2d07913471d9d3b4c` |
+| [exact.json](../research/results/rtm-switch-512/exact.json) | `bdc045dcf92c78d71fc89baf62657c30d9ebf906a01f652cd9735e234d87753f` |
+| [q06.json](../research/results/rtm-switch-512/q06.json) | `720361c10f98f6dad194bb05749d119ad9a6ddfb39784f2f3c8825f79379ccfa` |
+| [q17.json](../research/results/rtm-switch-512/q17.json) | `e8eebf20eb5581fc80b78f71367a8adab88bce2a2f4d5f1c5a3541e421c562fe` |
+| [summary.json](../research/results/rtm-switch-512/summary.json) | `3f012045286f05a5b2238344a4c2b0a1163ebf65492b1428b21c9932c825653f` |
+| [audit.json](../research/results/rtm-switch-512/audit.json) | `3f3883ad2b9643a44801ef9ec048112f63a1ef403c776cf884d322934c82a55b` |
+| [diagnosis.json](../research/results/rtm-switch-512/diagnosis.json) | `bbb8a9e7e8fb0baeb72c7631fb240460adb3cdb0378eeabbbcecba7ae52203de` |
+| [bound06.json](../research/results/rtm-switch-512/bound06.json) | `e9d0bc502e299e4ad2293e02ab17616a53bd42fb5307936902f880828f058f66` |
+| [bound17.json](../research/results/rtm-switch-512/bound17.json) | `a9a2d9f2318ab31567dfe82cad9f8863455803e2797d294e94f8d5f07a531f95` |
