@@ -1,0 +1,432 @@
+{
+  "06": {
+    "bounds": {
+      "all": {
+        "counts": {
+          "1": 10,
+          "2": 1,
+          "3": 1,
+          "5": 42
+        },
+        "four": 12,
+        "two": 11
+      },
+      "targets": {
+        "counts": {
+          "0": 7,
+          "1": 20,
+          "2": 4,
+          "3": 1,
+          "5": 22
+        },
+        "four": 32,
+        "two": 31
+      },
+      "targets_probe": {
+        "counts": {
+          "0": 3,
+          "1": 12,
+          "2": 4,
+          "3": 1,
+          "5": 34
+        },
+        "four": 20,
+        "two": 19
+      },
+      "targets_support": {
+        "counts": {
+          "1": 10,
+          "2": 1,
+          "3": 1,
+          "5": 42
+        },
+        "four": 12,
+        "two": 11
+      }
+    },
+    "clean": {
+      "contrasts": {
+        "fixed_query-off": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "matched-fresh": {
+          "gain": 3,
+          "loss": 0,
+          "net": 3,
+          "worst": 2
+        },
+        "matched-off": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        },
+        "memory-fixed_query": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        },
+        "memory-fresh": {
+          "gain": 3,
+          "loss": 0,
+          "net": 3,
+          "worst": 2
+        },
+        "memory-matched": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "memory-no_write": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "memory-off": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        }
+      },
+      "hits": {
+        "fixed_query": [
+          21,
+          20,
+          14
+        ],
+        "fresh": [
+          18,
+          18,
+          12
+        ],
+        "matched": [
+          21,
+          21,
+          15
+        ],
+        "memory": [
+          21,
+          21,
+          15
+        ],
+        "no_write": [
+          21,
+          21,
+          15
+        ],
+        "off": [
+          20,
+          21,
+          14
+        ]
+      }
+    },
+    "dirty": {
+      "contrasts": {
+        "fixed_query-off": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "matched-fresh": {
+          "gain": 3,
+          "loss": 0,
+          "net": 3,
+          "worst": 2
+        },
+        "matched-off": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        },
+        "memory-fixed_query": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        },
+        "memory-fresh": {
+          "gain": 3,
+          "loss": 0,
+          "net": 3,
+          "worst": 2
+        },
+        "memory-matched": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "memory-no_write": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "memory-off": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        }
+      },
+      "hits": {
+        "fixed_query": [
+          20,
+          21,
+          14
+        ],
+        "fresh": [
+          18,
+          18,
+          12
+        ],
+        "matched": [
+          21,
+          21,
+          15
+        ],
+        "memory": [
+          21,
+          21,
+          15
+        ],
+        "no_write": [
+          21,
+          21,
+          15
+        ],
+        "off": [
+          20,
+          21,
+          14
+        ]
+      }
+    },
+    "sha256": "80c030562dee9e316c09a4be3aebd4128d641979a9664b784f8d495efd61eaf3"
+  },
+  "17": {
+    "bounds": {
+      "all": {
+        "counts": {
+          "1": 10,
+          "2": 1,
+          "3": 1,
+          "5": 42
+        },
+        "four": 12,
+        "two": 11
+      },
+      "targets": {
+        "counts": {
+          "0": 7,
+          "1": 20,
+          "2": 4,
+          "3": 1,
+          "5": 22
+        },
+        "four": 32,
+        "two": 31
+      },
+      "targets_probe": {
+        "counts": {
+          "0": 3,
+          "1": 12,
+          "2": 4,
+          "3": 1,
+          "5": 34
+        },
+        "four": 20,
+        "two": 19
+      },
+      "targets_support": {
+        "counts": {
+          "1": 10,
+          "2": 1,
+          "3": 1,
+          "5": 42
+        },
+        "four": 12,
+        "two": 11
+      }
+    },
+    "clean": {
+      "contrasts": {
+        "fixed_query-off": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "matched-fresh": {
+          "gain": 3,
+          "loss": 0,
+          "net": 3,
+          "worst": 2
+        },
+        "matched-off": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        },
+        "memory-fixed_query": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        },
+        "memory-fresh": {
+          "gain": 3,
+          "loss": 0,
+          "net": 3,
+          "worst": 2
+        },
+        "memory-matched": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "memory-no_write": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "memory-off": {
+          "gain": 1,
+          "loss": 0,
+          "net": 1,
+          "worst": 0
+        }
+      },
+      "hits": {
+        "fixed_query": [
+          21,
+          20,
+          14
+        ],
+        "fresh": [
+          18,
+          18,
+          12
+        ],
+        "matched": [
+          21,
+          21,
+          15
+        ],
+        "memory": [
+          21,
+          21,
+          15
+        ],
+        "no_write": [
+          21,
+          21,
+          15
+        ],
+        "off": [
+          20,
+          21,
+          14
+        ]
+      }
+    },
+    "dirty": {
+      "contrasts": {
+        "fixed_query-off": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "matched-fresh": {
+          "gain": 3,
+          "loss": 0,
+          "net": 3,
+          "worst": 2
+        },
+        "matched-off": {
+          "gain": 2,
+          "loss": 0,
+          "net": 2,
+          "worst": 1
+        },
+        "memory-fixed_query": {
+          "gain": 2,
+          "loss": 0,
+          "net": 2,
+          "worst": 1
+        },
+        "memory-fresh": {
+          "gain": 3,
+          "loss": 0,
+          "net": 3,
+          "worst": 2
+        },
+        "memory-matched": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "memory-no_write": {
+          "gain": 0,
+          "loss": 0,
+          "net": 0,
+          "worst": 0
+        },
+        "memory-off": {
+          "gain": 2,
+          "loss": 0,
+          "net": 2,
+          "worst": 1
+        }
+      },
+      "hits": {
+        "fixed_query": [
+          20,
+          21,
+          14
+        ],
+        "fresh": [
+          19,
+          19,
+          13
+        ],
+        "matched": [
+          22,
+          22,
+          16
+        ],
+        "memory": [
+          22,
+          22,
+          16
+        ],
+        "no_write": [
+          22,
+          22,
+          16
+        ],
+        "off": [
+          20,
+          21,
+          14
+        ]
+      }
+    },
+    "sha256": "4843d02df8fd63a03f572bc46e3b5cd5dbfc74cd6ee03e71bd4db6eb45901c6f"
+  }
+}
