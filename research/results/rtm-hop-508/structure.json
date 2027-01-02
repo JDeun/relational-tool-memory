@@ -1,0 +1,55 @@
+{
+  "agreement": {
+    "equal_length_unexpanded": 428,
+    "final": 969,
+    "full": 969,
+    "matched": 969
+  },
+  "hop_sha": "0a51f71a44b7025645e452123af3caf2e348301922af91778e268db0188a7fab",
+  "host": 995,
+  "more_sha": "41b1c31af2546f005fd699148bc1ae68968349179941f0218ef7975596489f4a",
+  "structure": {
+    "fields": [
+      "answer",
+      "answer_type",
+      "domain",
+      "id",
+      "previous_answer_type",
+      "question",
+      "sub_task",
+      "tools"
+    ],
+    "final_answer_as_words_in_question": 5,
+    "final_answer_as_words_in_schema": 77,
+    "matched_keys": 992,
+    "shared_order": 992,
+    "tasks": 3912,
+    "tool_counts": {
+      "3": 428,
+      "4": 353,
+      "5": 136,
+      "6": 10,
+      "7": 68
+    },
+    "tools": 3912,
+    "unique_names": 622,
+    "unique_questions": 995,
+    "unique_raw_names": 622
+  },
+  "transfers": {
+    "accepted": 1648,
+    "aligned_chain": 666,
+    "appearing_later": 1648,
+    "before_schema_filter": 1682,
+    "eligible": 622,
+    "hist": {
+      "0": 39,
+      "1": 266,
+      "2": 688,
+      "3": 2
+    },
+    "immediate_next": 1622,
+    "loose_including_short": 1881
+  },
+  "upstream": 1118
+}
