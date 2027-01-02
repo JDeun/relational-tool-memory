@@ -195500,3 +195500,2952 @@ T+1부터 실제 P의 같은 직전 상태에서 이번 대응만 끊었을 때�
 같은 배율 범위 [0.55,1.45]와 총질량 보존만 지키고 확인 표지 및 네트워크 제약을 모두 풀었을 때의 진단도 한다. 이때 가능한 방향 e는 |e|≤1, Xᵀe=0을 만족하고 그 역도 성립한다. e=Qw로 두고 |w|≤1, |Qw|≤1인 범위를 검사한다. 허용되는 모든 e에서 w=e가 가능하다. 이 범위의 검산식에서는 γ=1, R=Q, a=.05로 바꾼다. 이 넓은 범위에서도 불가한 오답, 표지 제약 때문에 불가한 오답, 실제 구간 때문에 놓친 오답과 실제 구간 안에서도 더 나은 배정을 놓친 오답을 구분한다. 또한 같은 상태에서 γ=1일 때 자유 점수로 가능하지만 학습한 γ 때문에 불가해진 오답을 센다.
 
 두 평가 각각에서 실제 q가 b=s=0인 대조보다 10⁻⁶ 초과로 커지는 사례와 작아지는 사례가 각각 한 건 이상 있으며 q의 최댓값과 최솟값 차이가 .1 이상일 것으로 예상한다. 같은 직전 P에서 이번 q만 항상 사용, 반대 세기, 학습 상수와 b=s=0으로 바꾼 네 경로보다 평균 Brier가 낮고 J보다 순고침이 양수여야 한다. T+1부터 V, 새로 적합한 B, 상수 적합 및 b=s=0 적합 각각보다 동시 적중이 한 건 이상 많고 평균 Brier가 낮아야 한다. T+2부터 H와 독립 출력 적합 각각보다 동시 적중이 한 건 이상 많고 평균 Brier가 낮으며 첫 답이 같았던 집단의 첫 쓰기 후속 Brier 이득이 양수일 것으로 예상한다. 같은 새 배선에서 B를 다시 적합할 때도 첫 쓰기 생략 대비 후속 동시 적중과 전체 평균 Brier가 모두 개선되는지 확인한다. 기전 예측과 전체 채택은 구분한다.
+
+### A 결과 · 현재 상태와 확인 표지의 대응
+
+채택하지 않았다. 최초와 독립 반복에서 1,280건 중 890건과 871건을 함께 맞혔다. 단일 직접 계산은 891건과 873건, 112칸 직접은 888건과 868건, 단계 전수는 888건과 871건, 소형 어댑터는 879건과 863건이었다. 채택 대조는 각 704개였다. V와 P는 2,560번 모두 같은 최빈 답을 냈다.
+
+T+1부터 544건과 446건 중 P와 J의 현재 확률이 총변동거리 10⁻⁶보다 크게 달라진 경우는 390건과 267건이었다. 현재 고침과 잃음은 모두 0건이었다. 현재 상태가 주어졌을 때 점수를 [−1,1]에서 임의로 고르면 J 오답 154건 중 한 건, 반복 124건 중 0건을 정답으로 바꿀 수 있었다. 나머지 277건은 상한이 음수였다. 유일한 기회는 최초의 3번 배선, 5번 이력, 20번째 판독이다. 정답은 0이었고 J와 P는 2였다. 입력 특징이 같은 상태를 묶거나 실제 점수 구간으로 제한한 진단에서도 각각 가능했다. 학습된 점수의 배정은 그 기회를 쓰지 못했다.
+
+이번 쓰기에 대한 두 회전 대조 대비 Brier 이득은 최초에서 음수, 반복에서 양수였다. 점수만 사용한 한 단계 대조 대비 두 번 다 음수였다. T+1 이후 V와 비교한 Brier와 T+2 이후 H 및 독립 출력 적합과 비교한 Brier는 두 평가 모두 더 나빴다. 첫 쓰기를 생략해도 64개 이력 전부 T+1 최빈 답이 같았고 이력별 평균 후속 Brier 이득은 두 번 다 음수였다.
+
+양의 질량을 가진 두 상태가 각각 순수한 답을 가리킬 때 A로 순위를 뒤집을 수 없다. 그런 판독은 이번 평가에 없었다. 두 상태라도 섞인 답이면 달라질 수 있다. X=(.4,.6), g=h=(1,−1)이면 첫 질량이 .4216으로 증가한다. 두 상태가 첫 답을 낼 확률이 .795와 .295이고 나머지가 모두 둘째 답이면 첫 답은 .495에서 .5058로 올라간다. 또 균일한 네 상태에서 h=(1,−1,1,−1)은 반 바퀴를 회전해도 그대로다. 회전은 두 주변분포를 보존하는 지정 대조이고 독립 결합을 보장하지 않는다.
+
+### B 결과 · 대응에 따른 쓰기 강도 확대
+
+채택하지 않았다. 동시 적중은 최초 891건, 독립 반복 861건이다. 단일 직접 계산은 888건과 859건, 112칸 직접은 886건과 862건, 단계 전수는 889건과 861건, 소형 어댑터는 883건과 854건이었다. V는 888건과 863건, 같은 배선에서 다시 적합한 A는 889건과 863건이었다. B의 동시 적중은 단일 직접 계산보다 두 번 모두 높았지만 전체 Brier 이득은 처음에만 양수였다. 배선 하나씩을 제외하면 첫 평가에서 단일 직접 계산과 동시 적중 수가 같아지는 경우도 있었다. 각 평가의 채택 대조는 735개였다.
+
+같은 직전 상태에서 현재 쓰기만 제거한 J의 오답은 162건과 146건이었다. 배율과 총질량만 제한하면 각각 24건과 22건의 정답 격차를 양수로 만들 수 있었다. B의 표지를 고정하면 이 중 14건과 17건은 불가했다. 점수가 같은 입력에서 같아야 한다는 제약만 추가했을 때 가능한 수는 자유 점수와 같았다. 실제 구간을 적용하면 10건과 4건이 가능했다. 이 중 7건과 4건은 배정을 놓쳤다. 이 수치는 같은 모델이 그 점수를 학습할 수 있는지까지 판정하지 않는다.
+
+현재 쓰기로 최초에서 3건을 고치고 0건을 잃었고 반복에서 0건을 고치고 2건을 잃었다. 최초 고침 세 건은 현재 점수 단독 및 표지 단독 대조 각각도 고쳤다. 빈도 대조는 두 건을 고쳤다. 같은 직전 상태에서 두 회전과 점수 단독보다 Brier가 두 번 모두 낮았다. 증폭을 생략하거나 빈도만 쓴 대조 대비 현재 Brier 이득은 최초에만 양수였다. L이 하한을 넘은 경우는 530건 중 330건과 504건 중 214건이었다.
+
+두 평가 각각 64개 이력 전부에서 첫 쓰기를 생략해도 T+1 최빈 답은 같았다. T+2부터는 첫 쓰기를 한 쪽이 10건을 고치고 1건을 잃었으며 반복에서는 1건을 고치고 0건을 잃었다. 이력별 평균 후속 Brier 이득은 모두 양수였다. 그러나 배선 한 개를 빼면 반복에서 최저 동시 적중 차이는 0이다. 첫 쓰기가 후속 결과를 바꾼 효과를 내부 기억의 고유 이득으로 확대할 수 없다. T+1부터 V보다 두 번 모두 Brier가 높았고 T+2부터 H와 독립 출력 적합보다도 두 번 모두 높았다.
+
+### C 결과 · 확인 근거에 따라 현재 강도를 조절
+
+채택하지 않았다. 최초와 독립 반복에서 1,280건 중 동시 적중은 933건과 924건이었다. 단일 직접 계산은 935건과 922건, 112칸 직접은 931건과 923건, 단계 전수는 925건과 923건, 소형 어댑터는 928건과 894건이었다. V는 933건과 923건이었다. C와 같은 배선에서 B를 다시 적합했을 때 B와 C의 고침과 잃음은 두 평가 모두 0건이었다. Brier 이득은 첫 평가에서 음수이고 반복에서 양수였다. 채택 대조는 각각 772개였다.
+
+확인 뒤 497회와 496회에서 강도는 각각 0.912~0.941, 0.670~0.861이었다. 예고한 폭 0.1은 반복에서만 넘었다. 표지의 평균과 분산을 제거할 때보다 강도가 10⁻⁶ 초과로 높아진 경우는 150건과 437건, 낮아진 경우는 347건과 59건이었다. 평균 절대 차이는 0.00116과 0.05677이었다. 강도가 0.1보다 낮았던 경우는 0건이었다. 같은 직전 상태에서 강도를 1로 고정한 대조보다 두 번 모두 Brier가 낮았으나 반대 세기 및 표지 평균과 분산을 뺀 대조보다 두 번 모두 높았다. 학습 상수 대조 대비 이득은 반복에서만 양수였다.
+
+J 오답 116건과 135건 중 임의 점수로 가능했던 수는 5건과 10건이었다. 강도를 1로 고정했을 때 가능했던 6건과 10건 중 각각 한 건과 0건을 강도가 막았다. 현재 쓰기로 최초에 0건을 고치고 한 건을 잃었으며 반복에서 한 건을 고치고 0건을 잃었다. 반복의 고침은 같은 직전 상태에서 점수만 사용해도 재현했다. T+1부터 V보다, T+2부터 H 및 별도 출력 적합보다 두 평가 모두 평균 Brier가 낮았다. 같은 구간에서 모두 동시 적중까지 엄격하게 높지는 않았다.
+
+B를 이 두 배선 집합에 다시 적합했다. B의 첫 쓰기를 생략한 대조에 비해 새 최초에서는 동시 적중이 한 건 많고 전체 Brier가 낮았지만 새 반복에서는 동시 적중이 같고 전체 Brier가 높았다. 네 평가 모두 T+1 최빈 답이 두 경로에서 같았다. T+2부터 B의 첫 쓰기를 한 경로의 순고침은 +9, +1, +1, 0건이었다. 단일 직접 계산 대비 동시 적중 차이는 +3, +2, −2, +2건이었다.
+
+여섯 평가 전체의 T+1 이후 3,017건에서 확인 우도만 뺀 N에서 V로 돌아오면 64건을 고치고 21건을 잃었다. T+2 이후 2,633건에서는 57건을 고치고 17건을 잃었다. 확인을 사용한 경로의 누적 후속 관측 로그우도가 더 낮은 952건에서도 30건을 고치고 9건을 잃었다. 이 진단에서 후속 관측과 충돌한다는 이유만으로 이전 확인을 버리는 전략은 뒷받침되지 않았다. 여기에는 과거 경험이 틀렸다는 정답 신호가 주어지지 않는다.
+
+세 후보 모두 전체 채택을 통과하지 못했다. 맥에서 실제 날짜 및 시간대 계산을 부른 합성 개발 시험이고 Dory2.0 4B 백본 및 기존 RTM 어댑터의 실측이 아니다. 새 총시간, 전체·추가 피크 RSS와 일반 능력에 대한 결론은 보류한다. [전체 비교표](dory-centered-interaction.md#전체-비교표)에서 각 평가의 점수, 고침과 잃음, 배선별 변동, 상태와 표지를 다시 짝지은 진단을 볼 수 있다.
+
+### 재현과 다음 실험
+
+| 실행 | 사전 등록 | 구현 | 결과 고정 | 파일 |
+|---|---|---|---|---|
+| ambleseaauk | [43186edb7](https://github.com/JDeun/relational-tool-memory/commit/43186edb767b80829b39c0f826ca025e5ea5bdb9) | [eaeef8abd](https://github.com/JDeun/relational-tool-memory/commit/eaeef8abd81b66ba30857e4949f65d13b8be9a91) | [bd5ecda8f](https://github.com/JDeun/relational-tool-memory/commit/bd5ecda8fbeeb7d73d38691b054a00d2258bdc74) | [코드](../research/evaluations/rtm_repair_memodaydory_ambleseaauk.py) · [검사](../tests/test_repair_memodaydory_ambleseaauk.py) · [결과](../research/results/rtm-dory2-ambleseaauk-43186edb7/ambleseaauk.json.xz) |
+| amberhollowkite | [43186edb7](https://github.com/JDeun/relational-tool-memory/commit/43186edb767b80829b39c0f826ca025e5ea5bdb9) | [eaeef8abd](https://github.com/JDeun/relational-tool-memory/commit/eaeef8abd81b66ba30857e4949f65d13b8be9a91) | [8a1101652](https://github.com/JDeun/relational-tool-memory/commit/8a1101652f211a7e76bddfb4447981aa6ab44af4) | [코드](../research/evaluations/rtm_repair_memodaydory_amberhollowkite.py) · [검사](../tests/test_repair_memodaydory_amberhollowkite.py) · [결과](../research/results/rtm-dory2-amberhollowkite-43186edb7/amberhollowkite.json.xz) |
+| berrycrestlark | [bea18e620](https://github.com/JDeun/relational-tool-memory/commit/bea18e62056270d0e7f6e25f3cd1b0ca54b4861e) | [f96507b03](https://github.com/JDeun/relational-tool-memory/commit/f96507b0362dd3f00a9cf6d4fc83c9df99daa262) | [53b9e4d1b](https://github.com/JDeun/relational-tool-memory/commit/53b9e4d1b69970b67654a747651ed4e2144b9f5f) | [코드](../research/evaluations/rtm_repair_memodaydory_berrycrestlark.py) · [검사](../tests/test_repair_memodaydory_berrycrestlark.py) · [결과](../research/results/rtm-dory2-berrycrestlark-bea18e620/berrycrestlark.json.xz) |
+| coralcovewren | [bea18e620](https://github.com/JDeun/relational-tool-memory/commit/bea18e62056270d0e7f6e25f3cd1b0ca54b4861e) | [f96507b03](https://github.com/JDeun/relational-tool-memory/commit/f96507b0362dd3f00a9cf6d4fc83c9df99daa262) | [4283c4bc2](https://github.com/JDeun/relational-tool-memory/commit/4283c4bc2253bd4322257dbf9061ef306a2b4f2d) | [코드](../research/evaluations/rtm_repair_memodaydory_coralcovewren.py) · [검사](../tests/test_repair_memodaydory_coralcovewren.py) · [결과](../research/results/rtm-dory2-coralcovewren-bea18e620/coralcovewren.json.xz) |
+| mistedbrookfinch | [2e356ed3d](https://github.com/JDeun/relational-tool-memory/commit/2e356ed3d9725cb99dfeeec23594026044a773dd) | [362d17384](https://github.com/JDeun/relational-tool-memory/commit/362d1738454b365a755354f870367c9ca806bcc1) | [c4b03d37a](https://github.com/JDeun/relational-tool-memory/commit/c4b03d37a1a3a764aef14322d094800757d5b192) | [코드](../research/evaluations/rtm_repair_memodaydory_mistedbrookfinch.py) · [검사](../tests/test_repair_memodaydory_mistedbrookfinch.py) · [결과](../research/results/rtm-dory2-mistedbrookfinch-2e356ed3d/mistedbrookfinch.json.xz) |
+| prairiedawntern | [2e356ed3d](https://github.com/JDeun/relational-tool-memory/commit/2e356ed3d9725cb99dfeeec23594026044a773dd) | [362d17384](https://github.com/JDeun/relational-tool-memory/commit/362d1738454b365a755354f870367c9ca806bcc1) | [7c6fe04e5](https://github.com/JDeun/relational-tool-memory/commit/7c6fe04e5781601e65b91c1ec7de31b9eb71a6fe) | [코드](../research/evaluations/rtm_repair_memodaydory_prairiedawntern.py) · [검사](../tests/test_repair_memodaydory_prairiedawntern.py) · [결과](../research/results/rtm-dory2-prairiedawntern-2e356ed3d/prairiedawntern.json.xz) |
+
+맥 CPU에서 Python 3.13.13, PyTorch 2.15.0, NumPy 2.5.5를 사용했다. 날짜·시간대 계산에 datetime과 zoneinfo를 실제로 사용한다. 도구 배선과 요청 이력은 합성이다. 최초와 독립 반복 각각 새 배선 8개, 배선당 이력 8개, 이력당 판독 20회다. 첫째와 둘째의 답 조합은 네 가지다.
+
+각 범위의 시작에서 +50000은 관계 적합, +60000은 공통 모델 훈련, +70000은 개발, +80000은 블록 학습, +90000은 기존 질문을 포함한 추가 훈련이다. 441 B와 같은 대기 문턱은 마지막 훈련의 공개 기본 관측 경로에서 계산한다. 추가 질문의 답은 이 경로에 넣지 않는다. 새 쓰기와 별도 적합한 대조에는 각각 60계수, 동일 초기화, Adam 24단계, 학습률 0.03, 제곱합 규제 0.0001을 쓴다.
+
++40000은 질문 선택기를 학습하지 않으므로 예약만 했다. 훈련 환경에서 정한 대기 문턱과 당회 적중 이득으로 셀을 고른다. 시점은 0부터 세어 2~16이다. 세 셀의 최고 기대 이득이 문턱에서 10⁻¹² 이내로 도달하면 묻고 늦어도 16에 확인한다. 최고 이득에 동점이면 기존 신뢰 기준의 셀이 최고점 허용 범위에 있는 한 유지한다. 확인 전에는 가상 응답별 우도만 계산한다. 시점별 선택을 먼저 고정하고 실제로 부른 한 질문의 응답만 기록한다. 평가 범위마다 기본 요청 2,560회와 추가 확인 64회다. N은 동일하게 수집한 관측 중 확인 우도만 제외한다.
+
+과거 네 기록에 대해 정상, 전체 반전, 한 곳씩 반전의 여섯 가설을 유지한다. 가설마다 부호 두 개와 비트 두 개, 관측이 같은 영구 상태를 합친 28단계의 확률을 과거 기록에서 계산한다. 40단계로 직접 전개한 결과를 별도 계산해 비교한다. 이전 10배선 모형과 처음의 표시 배선 주변과 가설 비중이 같은지 확인한다. 이때 숨은 배선과 변화 시점, 실제 원인 배정은 제공하지 않는다.
+
+같은 확인 시점·셀·응답을 고정하고 1~20까지의 모든 접두에서 판독·기억·상태 해시를 비교한다. 과거 기록에서 틀린 위치를 추가로 알려 준 뒤 정정하고, 철회와 재적용에서 같은 근거로 돌아왔을 때의 상태와 답을 검사한다. 이 정정은 모델 스스로 오류 위치를 찾는 시험과 구분한다. 확인을 다시 호출하지 않는다. T+1부터 각 이력 안의 Brier를 평균한 뒤 64개 이력끼리 평균해 학습한다. 첫 쓰기 생략의 이력별 비교 외에는 적중과 Brier를 판독별로 합산한다. 학습 완료 뒤 평가 요청을 생성한다.
+
+모든 후보와 별도 적합 대조의 첫 단계에서 자동 미분과 중심 차분의 방향 기울기 차이가 10⁻⁶ 미만인지 확인했다. 각 쌍에서 사전 등록과 구현을 별도 커밋으로 고정하고 원본 두 개를 올린 뒤 해당 커밋에서 다시 실행했다. 압축을 푼 바이트가 일치한 뒤 점수를 열었다. 표준 Python으로 초기 단계와 배선 이동, 가시 질량, 출발과 도착의 결합 확률, 표지 운반, 상태별 점수, 쓰기 강도와 상태 갱신 및 판독을 독립 계산했다. 같은 수식의 외부 전개는 수치 정확성 검사다. 직접 계산에도 같은 최적화를 허용한다. 검산기에서는 메모리상 사본의 상태나 예측을 일부러 바꾼 3,746건이 모두 검출돼야 한다.
+
+실측 전 정확도 개발 시험이다. 아래의 재현은 모델 간 실행 시간이나 피크 메모리의 측정 절차에 해당하지 않는다. 배선 하나를 제외하는 검사는 같은 훈련 결과로 여덟 평가 배선 중 일곱 배선의 적중 차이를 각각 계산한 값이다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python3 -m unittest test_repair_memodaydory_ambleseaauk test_repair_memodaydory_amberhollowkite test_repair_memodaydory_berrycrestlark test_repair_memodaydory_coralcovewren test_repair_memodaydory_mistedbrookfinch test_repair_memodaydory_prairiedawntern
+tmp=$(mktemp -d)
+python3 research/evaluations/rtm_repair_memodaydory_ambleseaauk.py > "$tmp/ambleseaauk.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-ambleseaauk-43186edb7/ambleseaauk.json.xz | cmp "$tmp/ambleseaauk.json" -
+python3 research/evaluations/rtm_repair_memodaydory_amberhollowkite.py > "$tmp/amberhollowkite.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-amberhollowkite-43186edb7/amberhollowkite.json.xz | cmp "$tmp/amberhollowkite.json" -
+python3 research/evaluations/rtm_repair_memodaydory_berrycrestlark.py > "$tmp/berrycrestlark.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-berrycrestlark-bea18e620/berrycrestlark.json.xz | cmp "$tmp/berrycrestlark.json" -
+python3 research/evaluations/rtm_repair_memodaydory_coralcovewren.py > "$tmp/coralcovewren.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-coralcovewren-bea18e620/coralcovewren.json.xz | cmp "$tmp/coralcovewren.json" -
+python3 research/evaluations/rtm_repair_memodaydory_mistedbrookfinch.py > "$tmp/mistedbrookfinch.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-mistedbrookfinch-2e356ed3d/mistedbrookfinch.json.xz | cmp "$tmp/mistedbrookfinch.json" -
+python3 research/evaluations/rtm_repair_memodaydory_prairiedawntern.py > "$tmp/prairiedawntern.json"
+python3 -S -c "import lzma,sys;sys.stdout.buffer.write(lzma.open(sys.argv[1]).read())" research/results/rtm-dory2-prairiedawntern-2e356ed3d/prairiedawntern.json.xz | cmp "$tmp/prairiedawntern.json" -
+python3 - <<'PY'
+import lzma
+import json,math,hashlib
+from collections import Counter
+from statistics import fmean
+
+from pathlib import Path
+
+def rank(p):
+ assert len(p)==4 and min(p)>=-1e-10 and abs(sum(p)-1)<1e-10
+ return next(i for i,b in enumerate(p)if b>=max(p)-1e-12)
+
+def loss(p,y):
+ return sum((v-(i==y))**2 for i,v in enumerate(p))
+
+def ok(i,j):
+ return (int(i//2==j//2),int(i%2==j%2),int(i==j))
+
+def results(rows,anchor,keys=None):
+ for r in rows:
+    if "cached" not in r:r["cached"]={k:(rank(p),loss(p,r["y"]))for k,p in r["p"].items()}
+ out={}
+ for k in rows[0]["p"] if keys is None else keys:
+    res=[]
+    for r in rows:
+        u,v=r["cached"][k][0],r["cached"][anchor][0]
+        y=r["y"]
+        res.append((*ok(u,y),int(u!=v),int(u==y!=v),int(v==y!=u),r["cached"][k][1]))
+    sums=list(map(sum,zip(*res,strict=True)))
+    sums[-1]/=len(res)
+    out[k]=sums
+ return out
+
+def areas(rows,anchor):
+ g={"all":rows}
+ for r in rows:
+    g.setdefault("wire"+str(r["wire"]),[]).append(r)
+    for kind in r["groups"]:g.setdefault(kind,[]).append(r)
+ return {k:{"n":len(rr),"scores":results(rr,anchor)}for k,rr in g.items()},g
+
+def margins(out,anchor='memory'):
+ return {k:[min(sum(out["wire"+str(i)]["scores"][anchor][j]-out["wire"+str(i)]["scores"][k][j] for i in range(8)if i!=w)for w in range(8)) for j in range(3)] for k in out["all"]["scores"]}
+
+def groups_for(at,bad,t):
+ groups=["bad" if bad else "clean","before" if at<0 or t<at else "at" if t==at else "later"]
+ if at>=0 and t>at:groups.append("bad_later" if bad else "clean_later")
+ return groups
+
+def close(p,q):
+ assert rank(p)==rank(q) and max(abs(u-v)for u,v in zip(p,q,strict=True))<1.e-10
+
+def first(v):
+ return next(j for j,val in enumerate(v)if val>=max(v)-1.e-12)
+
+def grad_test(ledger,params):
+ assert params.keys()==ledger.keys()
+ errors=[]
+ for k,(curve,a,b) in ledger.items():
+    assert len(curve)==24 and min(curve)>=0
+    assert len(params[k])==(80 if k=="blocks"else 60)
+    assert all(math.isfinite(x)for x in curve+params[k])
+    errors.append(abs(a-b))
+ assert max(errors)<1.e-6
+ return max(errors)
+
+def check_arm(z):
+ assert len(z["gold"])==64 and all(len(row)==20 for row in z["gold"])
+ assert len(z["states"])==2 and all(len(v)==20 for v in z["states"])
+ assert max(z["errors"])<1.e-10 and z["stream_error"]<1.e-10
+ grad=grad_test(z["training"],z["params"])
+ rows=[]
+ times=[]
+ specific=z["design"]
+ grad=max(grad,grad_test(specific["training"],specific["weights"]))
+ if "witness" in specific:
+    witness=specific["witness"]
+    assert len(witness["selected"])==64 and witness["gap"]<1.e-10
+    assert all(2<=t<=16 and k in range(3) and bit in range(2) for t,k,bit in witness["selected"])
+    assert sum(witness["visits"])==2*sum(t+1 for t,_,_ in witness["selected"])
+    digests={witness[k]for k in ("observed","basic","labels")}
+    assert len(digests)==3 and all(len(k)==64 for k in digests)
+    assert "shared"in specific["weights"] and "short_fit"in specific["weights"]
+ for i,(t,k,bit,prob,q,pvec,menu)in enumerate(z["checks"]):
+    assert 2<=t<=16 and bit in (0,1) and 0<prob<=1+1.e-10
+    times.append(t+1)
+    assert abs(q-z["trust"][i][t])<1.e-10
+    close(pvec,z["predictions"]["weighted"][i][t])
+    damage=z["damage"][i]
+    assert damage in (0,1,4)
+    for j,y in enumerate(z["gold"][i]):
+        assert y in range(4)
+        p={k:a[i][j] for k,a in z["predictions"].items()}
+        close(p["memory"],p["external"])
+        qj=z["trust"][i][j]
+        close(p["weighted"],[qj*u+(1-qj)*v for u,v in zip(p["clean_only"],p["doubt_only"])])
+        if j<t:close(p["skip"],p["weighted"])
+        if not damage:close(p["memory"],p["repair_memory"])
+        if specific["plan"]=="projection":
+            close(p["disabled"],p["output_only"])
+            if j==t+1:
+                close(p["memory"],p["disabled"])
+                close(p["pre"],p["six_pre"])
+        else:close(p["memory"],p["output_only"])
+        if j<=t:
+            for key in ("disabled","fixed_0","map","pre","oracle"):close(p[key],p["memory"])
+        groups=groups_for(t,damage,j)+[{0:"none",1:"partial",4:"whole"}[damage]]
+        if j==t+1:groups.append("next")
+        if j>t+1:groups.append("far")
+        rows.append(dict(wire=i//8,p=p,groups=groups,y=y))
+ assert z["search"]==[2*sum(a>=i for a in times)for i in range(1,max(times)+1)]
+ out,g=areas(rows,"memory")
+ out["leave"]=margins(out)
+ out.update(gradient=grad,maxerr=max(z["errors"]),checks=[sum(times),sum(n<17 for n in times)])
+ s=out["all"]["scores"]
+ assert out["clean"]["n"]==out["bad"]["n"]==640
+ assert out["all"]["n"]==1280
+ for name,v in s.items():
+    assert v[2]-v[4]+v[5]==s["memory"][2]
+    for sub in (("none","partial","whole"),("before","at","later"),("clean","bad")):
+        assert all(v[j]==sum(out[group]["scores"][name][j]for group in sub)for j in range(6))
+ out["plan"]=specific["plan"]
+ out["audit"]=read_audit(z,rows)
+ out["pair_wires"]={}
+ for k in ("pre","disabled","map","fixed_0","hard","hard_pre","pair_post","pair_pre","six_pre","two","flat_two","adjust","direct","adapter","unlinked","weighted","short_fit","shared","oracle","repair_memory"):
+    if k not in s:continue
+    gaps=[]
+    for j in range(8):
+        scores=out["wire"+str(j)]["scores"]
+        gaps.append(scores["memory"][2]-scores[k][2])
+    assert sum(gaps)==s["memory"][2]-s[k][2]
+    out["pair_wires"][k]=gaps
+ return out,rows
+
+MASKS=((0,0,0,0),(1,1,1,1),(1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))
+
+def normalize(x):
+ assert min(x)>=0 and sum(x)>0
+ return [v/sum(x) for v in x]
+
+def dist(i,j):
+ return sum(u!=v for u,v in zip(MASKS[i],MASKS[j]))
+
+def risks(q):
+ return [sum(w*dist(i,j)for j,w in enumerate(q))+sum(v)/8 for i,v in enumerate(MASKS)]
+
+def decide(q):
+ risk=risks(q)
+ return min((sum(MASKS[i]),i)for i,v in enumerate(risk)if v<=min(risk)+1.e-12)[1]
+
+def hot(k):
+ return [float(k==h)for h in range(6)]
+
+def top(q,flat=False):
+ k=first(q)
+ j=first([v if h!=k else -2 for h,v in enumerate(q)])
+ return normalize([(1. if flat else val) if h in (j,k)else 0. for h,val in enumerate(q)])
+
+def alternative(plan,q):
+ if plan=="projection":return q
+ if plan=="pair" and q[decide(q)]<.75:return top(q)
+ return hot(decide(q))
+
+def hm(q,truth):
+ k=decide(q)
+ return (k,dist(k,truth),int(k==truth),int(k!=0 and truth==0),int(k!=0),int(k!=0 and k==truth),sum(MASKS[k]))
+
+def read_audit(z,rows):
+ d=z["details"]
+ plan=z["design"]["plan"]
+ gap=0.
+ def match(x,y):
+    nonlocal gap
+    gap=max(gap,max(abs(a-b)for a,b in zip(x,y,strict=True)))
+    assert gap<1.e-10
+ def combine(q,p):
+    return [sum(a*b for a,b in zip(q,vec))for vec in zip(*p)]
+ flags=Counter()
+ selected=[]
+ hit=[]
+ active=[0]*20
+ per=[]
+ for i,(check,joint,basic,panel,init,truth) in enumerate(zip(z["checks"],d["joint"],d["basic"],d["panel"],d["initial"],d["truth"],strict=True)):
+    t=check[0]
+    assert sum(MASKS[truth])==z["damage"][i]
+    assert abs(sum(init)-1)<1.e-10 and min(init)>0
+    w=init[:]
+    tracked={}
+    for j,(base,observed,prob) in enumerate(zip(basic,joint,panel,strict=True)):
+        assert min(base)>0 and min(observed)>0 and len(base)==6 and len(observed)==6 and len(prob)==6
+        for y in prob:rank(y)
+        if j!=t:match(base,observed)
+        q=normalize([a*b for a,b in zip(base,w)])
+        u=[a/b for a,b in zip(observed,base)]
+        assert max(u)<=1+1.e-12
+        after=normalize([a*b for a,b in zip(q,u)])
+        w=normalize([a*b for a,b in zip(w,observed)])
+        match(w,after)
+        row=rows[20*i+j]
+        p=row["p"]
+        close(combine(w,prob),p["disabled"])
+        if j<=t:
+            active[j]+=6
+        else:
+            active[j]+=1 if plan=="projection"else sum(v>0 for v in tracked["memory"])
+            for name,value in tracked.items():
+                tracked[name]=normalize([a*b for a,b in zip(value,observed)])
+                close(combine(tracked[name],prob),p[name])
+        if j==t:
+            match(q,d["before"][i])
+            match(after,d["after"][i])
+            den=sum(v*b for v,b in zip(q,u))
+            assert den>0
+            delta=.5*sum(abs(a-b)for a,b in zip(q,after))
+            pre=hm(q,truth)
+            post=hm(after,truth)
+            per.append((pre,post))
+            flags["changed"]+=pre[0]!=post[0]
+            flags["improved"]+=pre[1]>post[1]
+            flags["worsened"]+=pre[1]<post[1]
+            flags["moved"]+=delta>1.e-10
+            flags["map_change"]+=first(q)!=first(after)
+            flags["map_correct"]+=first(after)==truth
+            flags["map_before"]+=first(q)==truth
+            flags["min_loss"]+=sum(MASKS[truth])
+            flags["check_ep"]+=den
+            flags["tv"]+=delta
+            chosen=alternative(plan,after)
+            match(chosen,d["picked"][i])
+            selected.append(chosen)
+            tracked={"memory":chosen,"pre":alternative(plan,q),"map":hot(first(after)),
+                    "reverse":hot(first(risks(after))),"oracle":hot(truth)}
+            tracked.update({f"fixed_{k}":hot(k)for k in range(6)})
+            if plan!="commit":
+                tracked.update(hard=hot(decide(after)),hard_pre=hot(decide(q)),two=top(after),flat_two=top(after,True))
+            if plan=="projection":
+                tracked.pop("memory")
+                tracked.pop("pre")
+                tracked.update(pair_post=alternative("pair",after),pair_pre=alternative("pair",q),six_pre=q)
+            flags["contained"]+=chosen[truth]>0
+            flags["twokeep"]+=sum(v>0 for v in chosen)==2
+            flags["mass_on_truth"]+=chosen[truth]
+    assert len(joint)==len(basic)==20
+    hit.append(sum(1 for j in range(t+1,20) if rows[20*i+j]["cached"]["memory"][0]!=rows[20*i+j]["cached"]["pre"][0]))
+    for key,other,tag in [("memory","pre","main"),("memory" if plan=="commit" else "hard","pre" if plan=="commit" else "hard_pre","hard")]:
+        net=0
+        for r in rows[20*i+t+1:20*i+20]:
+            u,v=[r["cached"][k][0] for k in (key,other)]
+            flags[tag+"_diff"]+=int(u!=v)
+            net+=int(u==r["y"])-int(v==r["y"])
+        flags[tag+"_npos"]+=net>0
+        flags[tag+"_nneg"]+=net<0
+        flags[tag+"_net"]+=net
+ assert active==d["rows"]
+ flags["cost"]=sum(active)
+ flags["nchanged"]=sum(v>0 for v in hit)
+ flags["rankchanged"]=sum(hit)
+ flags["retained"]=64 if plan=="projection" else sum(sum(p>0 for p in u)for u in selected)
+ flags["atcheck"]=sum(v[0]+1 for v in z["checks"])
+ flags["maxafter"]=max(max(q) for q in d["after"])
+ flags["meanmax"]=fmean(max(q) for q in d["after"])
+ flags["maxerr"]=gap
+ flags["spread"]=[sum(v[1][0]==i for v in per)for i in range(6)]
+ for n,key in enumerate(("pre","post")):
+    flags[key]=[sum(v[n][i] for v in per)for i in range(1,7)]
+    flags[key+"_by_kind"]=[[sum(z["damage"][i]==damage and v[n][k] for i,v in enumerate(per))for k in range(1,7)]for damage in [0,1,4]]
+ if plan=="projection":
+    assert len(d["projection"])==64
+    for tv,kl,ent in d["projection"]:
+        assert 0<=tv<=1. and 2*tv*tv<=kl+1.e-12 and kl<=ent+1.e-12 and ent<=math.log(6)+1.e-12
+    flags["projection"]=[[min(u),fmean(u),max(u)] for u in zip(*d["projection"],strict=True)]
+    for i,(k,h) in enumerate([("memory","disabled"),("pre","six_pre")]):
+        ds=[max(abs(a-b)for a,b in zip(r["p"][k],r["p"][h]))for r in rows if "far"in r["groups"]]
+        flags["far"+str(i)]=[len(ds),sum(val>1.e-10 for val in ds),max(ds)]
+ return dict(flags)
+
+SLOTS=[(s,i)for s in (0,1)for i in (0,1)]
+
+PI=[1/4]*3+[1/24]*6
+
+BARS=([1,0,2,3,4,7,8,5,6,9],[2,1,0,3,7,5,9,4,8,6])
+
+def equal(a,b):
+    assert len(a)==len(b) and max(abs(x-y)for x,y in zip(a,b,strict=True))<1e-10
+
+def dot(a,b):
+    return sum(x*y for x,y in zip(a,b,strict=True))
+
+def fold(x):
+    return list(map(sum,zip(*x,strict=True)))
+
+def sigmoid461(x):return 1/(1+math.exp(-x))
+
+def context461(core,log,i,t):
+    a,b,fade=[s*sigmoid461(v)for s,v in zip((.8,.8,.5),core)]
+    signs=log["signs"][i][t+2:t+5][::-1]
+    assert len(signs)==3 and set(signs)<={-1,1}
+    edges=[[.42-.5*x for x in (a*(2*s-1),a*(1-2*s),0,*[k*b*e for k in (1,-1)for e in signs])]for s in range(2)]
+    mask=log["mask"][i][t]
+    tables=log["tables"][i][t]
+    assert len(mask)==10 and set(mask)<={0,1} and len(tables)==20
+    for row in tables:rank(row)
+    obs=[[x[k] for x in log["obs"][i][t][s]]for s,k in SLOTS]
+    read=[[tables[2*w+(k^(s*mask[w]))]for w in range(10)]for s,k in SLOTS]
+    return core[3:],fade,edges,obs,read
+
+from fractions import Fraction
+
+def channel_class(z,i):
+ d=z["log"]
+ mm=max(max(m)for m in d["mask"][i])
+ gap=max(abs(row[0]-row[1]) for key in ("base","obs")for table in d[key][i]for group in table for row in group)
+ tabgap=max(abs(x-y)for tab in d["tables"][i]for w in range(10)for x,y in zip(tab[2*w],tab[2*w+1]))
+ return int(not mm and gap<1.e-10 and tabgap<1.e-10),mm,gap,tabgap
+
+def channels461(z,rows,stats):
+    d=z["log"]
+    for i,c in enumerate(z["checks"]):
+        pure=channel_class(z,i)[0]
+        label="pure" if pure else "linked"
+        assert pure==i//2%2
+        stats[label+"_count"]+=1
+        for t in range(20):
+            row=rows[20*i+t]
+            row["groups"].append(label)
+            if t>c[0]+1:row["groups"].append(label+"_far")
+            if t>c[0]+2:row["groups"].append(label+"_late")
+            if t>c[0]+3:row["groups"].append(label+"_fourth")
+            if pure:
+                ref=row["p"]["updated"]
+                for name in "constant scaled shadow immediate older priority recent neutral output_d common reverse_trust swap_trust pre_trust once output_gate full_gate split_gate from_product mixture_gate full_common split_common".split():
+                    p=row["p"][name]
+                    close(ref,p)
+                    stats["pure_gap"]=max(stats["pure_gap"],max(abs(x-y)for x,y in zip(ref,p)))
+                for name in ("single_common","single_gate"):close(row["p"]["single_gate"],row["p"][name])
+            elif t>c[0]+1:
+                a,b=row["p"]["updated"],row["p"]["common"]
+                tv=sum(abs(x-y)for x,y in zip(a,b))*.5
+                stats["linked_answer"]+=tv
+                stats["linked_answer_diff"]+=tv>1e-10
+                stats["linked_gapmax"]=max(stats["linked_gapmax"],tv)
+                stats["linked_change"]+=rank(a)!=rank(b)
+                gap=sorted(b)[-1]-sorted(b)[-2]
+                stats["linked_guard"]+=gap>2*tv+1.e-12
+
+GATES="adjust single_gate adapter neutral output_gate full_neutral full_gate disabled split_gate mixture_neutral mixture_gate product_neutral from_product moment once pre_trust local common reverse_trust swap_trust single_given full_given single_common split_common full_common gained online low_common centered ordered residual before_fixed before_soft before_choice past_median past_quantile past_choice output_d".split()
+
+def extras467(z):
+    return [k for k in ("signed466","free466","trust466","unweighted","current","expected","transfer","orthogonal","restricted","robust","parallel","two_bit","restore_b","common_b") if k in z["predictions"]]
+
+PREVIOUS466="constant single_constant scaled single_scaled shadow single_shadow immediate single_immediate recent priority single_priority older single_older mean_lag single_mean_lag hold_lag single_hold_lag independent_lag single_independent_lag updated".split()
+
+NEW466="instant locked rho_only first_only no_first inverse mixed_start".split()
+
+def tv468(a,b):
+    return sum(abs(x-y)for x,y in zip(a,b,strict=True))/2
+
+def other468(method):
+    if method=="lift":return {}
+    extra={"always468":"lift","recent468":"recent","opposite468":"opposite"}
+    if method=="hedge":extra.update(score468="score",half468="half",anti468="anti")
+    return extra
+
+EARLY468="early_state early_weight early_alone early_opposite early_swap early_project early_once early_exact early_exact_head".split()
+
+def shifts470(rows,key):
+    n=fix=lose=edit=moved=0
+    gain=peak=tv=0.
+    for row in rows:
+        p,y=row["p"],row["y"]
+        u,v=p["switch"],p[key]
+        a,b=rank(u),rank(v)
+        n+=1
+        fix+=a==y!=b
+        lose+=b==y!=a
+        edit+=a!=b
+        d=tv468(u,v)
+        tv+=d
+        peak=max(peak,d)
+        moved+=d>1.e-10
+        gain+=loss(v,y)-loss(u,y)
+    return [n,edit,fix,lose,moved,tv,peak,gain]
+
+ACT469=[k for k in range(10)if k!=3]
+
+LAB469=ACT469+[BARS[0][k]for k in ACT469]+list(range(10))
+
+GR469=[[q for q,g in enumerate(LAB469)if g==k]for k in range(10)]
+
+def vis469(v):
+    return [sum(v[q]for q in group)for group in GR469]
+
+def move469(x,u,v):
+    # Sum contributions by destination rather than using the batch operator.
+    out=list(x)
+    for q,k in enumerate(ACT469):
+        out[q]=(1-u)*x[q]
+        out[q+9]=u*x[q]+(1-v)*x[q+9]
+        for dest in (k,BARS[1][k]):out[18+dest]+=v*x[9+q]*.5
+    return out
+
+def start_walk472(z,i):
+    starts=[[[v[b] for v in case[s]]for s,b in SLOTS]for case in z["stage"]["init"][i]]
+    m=[[dot(z["stage"]["prior"][i],v)for v in zip(*group)]for group in zip(*starts)]
+    w=list(map(vis469,m))
+    total=fold(m)
+    dx=vis469(total)
+    cond=[a/dx[k] if dx[k]>0 else 1/len(GR469[k])for a,k in zip(total,LAB469)]
+    equal(vis469(cond),[1.]*10)
+    equal(cond,z["switch"]["walk_return"][i])
+    return [[[a*.5 for a in row]for row in block]for block in (m,w)],cond
+
+def walk_visible472(m,w):
+    return [[a+b for a,b in zip(vis469(h),d)]for h,d in zip(m,w)]
+
+
+def first473(z,i):
+    w=z["stage"]["prior"][i]
+    equal(w,z["details"]["initial"][i])
+    equal(w,z["early"]["prior"][i])
+    assert len(w)==len(z["stage"]["init"][i])==6
+    for q,v in zip(z["stage"]["init"][i],z["log"]["init"][i]):
+        for s,k in SLOTS:equal(vis469([r[k]for r in q[s]]),[r[k]for r in v[s]])
+    (mass,_),table=start_walk472(z,i)
+    return [[2*p for p in line]for line in mass],table
+
+def stage_cond473(x,table):
+    summed=fold(x)
+    wire=vis469(summed)
+    weight=[a/wire[k]if wire[k]>0 else y for a,k,y in zip(summed,LAB469,table)]
+    equal(vis469(weight),[1.]*10)
+    return weight
+
+def project473(x,weights):
+    return [[a*v[k]for a,k in zip(weights,LAB469)]for v in map(vis469,x)]
+
+def phase473(x,params,g,table):
+    u,v,r=params
+    y=list(map(vis469,x))
+    d=[[.90*p+.05*(row[BARS[0][k]]+row[BARS[1][k]])for k,p in enumerate(row)]for row in y]
+    def bit(a):
+        return [[(1-r)*p+r*q for p,q in zip(row,a[j^1])]for j,row in enumerate(a)]
+    h=bit([move469(q,u,v)for q in x])
+    b=bit([[a*v[k]for a,k in zip(table,LAB469)]for v in d])
+    before=[[g*p+(1-g)*q for p,q in zip(row,col)]for row,col in zip(h,b)]
+    return before,h,b
+
+def observed473(prior,obs):
+    w=[[a*o[k]for a,k in zip(line,LAB469)]for line,o in zip(prior,obs)]
+    return w,sum(map(sum,w))
+
+def posterior473(pre,h,b,obs,read):
+    gold,z=observed473(pre,obs)
+    f=observed473(h,obs)[1]
+    r=observed473(b,obs)[1]
+    assert z>0
+    post=[[p/z for p in line]for line in gold]
+    pred=[sum(p*r[k][a]for line,r in zip(post,read)for p,k in zip(line,LAB469))for a in range(4)]
+    return z,f,r,post,pred
+
+def rates473(z,i,t,old,post):
+    signs=z["log"]["signs"][i]
+    feat=[1.,dot(post,post),sum(abs(p-q)for p,q in zip(old,post)),signs[t+3]*signs[t+4]]
+    return [sigmoid461(math.log(p/(1.-p))+dot(feat,c))for p,c in zip((.06,.09,.42),zip(*z["fit"]))]
+
+
+def labels474(z,i,t):
+    _,_,_,obs,read=context461(z["common"]["adjust"],z["log"],i,t)
+    basic=[[row[k] for row in z["log"]["base"][i][t][s]]for s,k in SLOTS]
+    return obs,basic,read
+
+
+def unpack475(x):
+    return [x[2*s+k][j]for s in range(2)for j in range(10)for k in range(2)]
+
+def advance_scalar476(z,i,t,state,origin,reset,obs,read):
+    if t:
+        x,rates,g=state
+        before,h,d=phase473(x,rates,g,reset)
+    else:before=h=d=origin;g=.5
+    mass,a,b,post,ans=posterior473(before,h,d,obs,read)
+    if t:g=.05+.9*g*a/mass
+    cond=stage_cond473(post,reset)
+    rates=rates473(z,i,t,vis469(fold(before)),vis469(fold(post)))
+    return (project473(post,cond),rates,g),mass,ans
+
+def mix476(parts,pi):
+    return [dot(col,pi)for col in zip(*parts,strict=True)]
+
+def merge_scalar476(states,pi,reset):
+    x,rates,g=zip(*states,strict=True)
+    whole=[mix476(lines,pi)for lines in zip(*x,strict=True)]
+    cond=stage_cond473(whole,reset)
+    return project473(whole,cond),mix476(rates,pi),dot(g,pi)
+
+def state_scalar476(state,reset):
+    x,rates,g=state
+    cond=stage_cond473(x,reset)
+    ab=cond[:9]+[cond[9+ACT469.index(BARS[0][k])]for k in ACT469]
+    return [*unpack475(list(map(vis469,x))),*ab,*rates,g]
+
+def bank_scalar476(z,i,rows,four):
+    at=z["checks"][i][0]
+    origin,reset=first473(z,i)
+    states=[None]*(4 if four else 3)
+    rec=[]
+    e=onset=0.
+    j=-1
+    for t,row in enumerate(rows):
+        obs,basic,read=labels474(z,i,t)
+        if t!=at:equal(unpack475(obs),unpack475(basic))
+        def see(k,l):
+            return advance_scalar476(z,i,t,states[k],origin,reset,l,read)
+        v=see(0,obs)
+        n=see(1,basic)
+        if t>at:
+            e+=math.log(v[1])-math.log(n[1])
+            if j<0 and t<=17 and e< -1.e-10:j=t;onset=e
+        neutral=[[1.]*10 for _ in SLOTS]
+        values=[v,n,see(2,neutral if t==j else obs)]
+        if four:values.append(see(3,neutral if t==j else basic))
+        states,sizes,outs=zip(*values,strict=True)
+        close(outs[0],row["p"]["conditional473"])
+        close(outs[1],row["p"]["skip_a475"])
+        if j<0:
+            close(outs[0],outs[2])
+            if four:close(outs[1],outs[3])
+        rec.append((e,j,onset,states,sizes,outs,obs,read))
+    return reset,rec
+
+def features_scalar476(mode,onset,sizes,states,role):
+    v,n,h=map(math.log,sizes[:3])
+    if mode=="fork":return list(map(math.tanh,[-onset,h-v,n-h]))
+    if mode=="quad":
+        d=math.log(sizes[3])
+        interaction=(v-n)-(h-d)
+        if role=="minus":interaction=-interaction
+        if role in ("learn","additive"):interaction=0.
+        return list(map(math.tanh,[(v-n+h-d)/2,(v-h+n-d)/2,interaction]))
+    raise ValueError(mode)
+
+def policy_scalar476(f,w,role):
+    if role=="reverse":f=[-x for x in f]
+    mid=[math.tanh(dot(f,w[k:30:10])+w[30+k])for k in range(10)]
+    score=[1.,*[math.exp(dot(mid,w[k::2])-2.)for k in (40,41)]]
+    if role=="uniform":score=[1.]*3
+    if role in ("nov","non","noh"):score[("nov","non","noh").index(role)]=0.
+    return normalize(score)
+
+def trace476(z,i,rows,bank,stats,mode,stem,role,key):
+    reset,rec=bank
+    ww=z["switch"][mode+"_weights"]
+    w=ww["output"if role=="refit"else "additive"if role=="learn"else "live"]
+    pi=[1.,0.,0.]
+    carried=None
+    for t,(row,(e,j,onset,states,sizes,outs,obs,read)) in enumerate(zip(rows,rec)):
+        cur=states[0]
+        pred=outs[0]
+        f=[0.]*3
+        if j>=0 and t==j+1:
+            f=features_scalar476(mode,onset,sizes,states,role)
+            pi=policy_scalar476(f,w,role)
+            if role!="late":cur=merge_scalar476(states[:3],pi,reset)
+        if j>=0 and t>=j+2:
+            if role=="d":pred=outs[3]
+            elif role=="four":
+                extra=pi[1]*pi[2]/pi[0]
+                pred=mix476(outs,normalize([*pi,extra]))
+            elif role=="n":pred=outs[1]
+            elif role=="h":pred=outs[2]
+            elif role in ("output","update","refit"):
+                if role=="update":pi=normalize([p*q for p,q in zip(pi,sizes)])
+                pred=mix476(outs[:3],pi)
+            elif role=="late"and t==j+2:
+                pred=mix476(outs[:3],pi)
+                cur=merge_scalar476(states[:3],pi,reset)
+            else:
+                cur,_,pred=advance_scalar476(z,i,t,carried,None,reset,obs,read)
+                if role=="cut"and t==j+2:cur=states[0]
+        carried=cur
+        ans=row["p"][key]
+        close(pred,ans)
+        err=max(abs(a-b)for a,b in zip(pred,ans))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),e,j,*sizes,*pi,*f]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return pi
+
+
+def pack476(u):
+    return [[u[20*s+2*j+k]for j in range(10)]for s,k in SLOTS]
+def gain_scalar476(values,coeff):
+    def rel(v,u):return (v-u)/(v+u)if v+u else 0.
+    a,b=coeff
+    return [math.exp(a*rel(v,n)+b*rel(v,h))for v,n,h in zip(*values,strict=True)]
+def apply_scalar476(raw,gain):
+    return normalize([x*y for x,y in zip(raw,gain,strict=True)])
+def signed_scalar476(f,w,mode):
+    mid=[math.tanh(dot(f,w[k:30:10])+w[30+k])for k in range(10)]
+    a,b=[3*math.tanh(dot(mid,w[k::2]))for k in (40,41)]
+    if mode=="swap":return [b,a]
+    if mode=="reverse":return [-a,-b]
+    return [0. if mode=="noverify"else a,0. if mode=="noobs"else b]
+
+def trace_c476(z,i,rows,bank,stats,mode,stem,role,key):
+    reset,rec=bank
+    name=role.removeprefix("fit")
+    w=z["switch"]["signed_weights"][name if name!=role else "live"]
+    gain=[1.]*40
+    strength=[0.,0.]
+    previous=None
+    for t,(row,(e,j,onset,states,sizes,outs,obs,read))in enumerate(zip(rows,rec)):
+        cur=states[0]
+        pred=outs[0]
+        f=[0.]*3
+        if j>=0 and t==j+1:
+            f=features_scalar476("fork",onset,sizes,states,role)
+            strength=signed_scalar476(f,w,name)
+            vis=[unpack475(list(map(vis469,x)))for x,_,_ in states]
+            gain=gain_scalar476(vis,strength)
+            x,rates,g=states[0]
+            new=pack476(apply_scalar476(vis[0],gain))
+            cond=stage_cond473(x,reset)
+            cur=([[a[k]*q for k,q in zip(LAB469,cond)]for a in new],rates,g)
+            if role=="live":
+                stats["internal_shift"]+=tv468(vis[0],unpack475(new))
+                stats["strength_v"]+=strength[0]
+                stats["strength_h"]+=strength[1]
+                stats["more_v"]+=strength[0]>0
+                stats["more_h"]+=strength[1]>0
+        if j>=0 and t>=j+2:
+            if name=="n":pred=outs[1]
+            elif name=="h":pred=outs[2]
+            elif name=="raw":pred=apply_scalar476(outs[0],gain_scalar476(outs,strength))
+            elif name=="held":
+                post=pack476(apply_scalar476(unpack475(list(map(vis469,states[0][0]))),gain))
+                pred=[sum(a*r[k][b]for q,r in zip(post,read)for k,a in enumerate(q))for b in range(4)]
+            else:
+                cur,_,pred=advance_scalar476(z,i,t,previous,None,reset,obs,read)
+                if name=="cut" and t==j+2:cur=states[0]
+        previous=cur
+        target=row["p"][key]
+        close(pred,target)
+        err=max(abs(p-q)for p,q in zip(pred,target))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),e,j,*sizes,*strength,*f,*gain]
+            log=z["switch"]["signed_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return ()
+
+
+ROLES476="n h uniform nov non noh reverse cut late output update refit".split()
+def roles476(mode):
+    if mode=="signed":return "n h swap noverify noobs reverse cut held raw fitnoverify fitnoobs fitheld fitraw".split()
+    return ROLES476+("d four minus additive learn".split()if mode=="quad"else [])
+
+def visible477(state):return unpack475(list(map(vis469,state[0])))
+def net477(f,w):
+    mid=[math.tanh(dot(f,w[k:40:10])+w[40+k])-math.tanh(w[40+k]) for k in range(10)]
+    return 2*math.tanh(dot(mid,w[50:]))
+def index477(mask):
+    return [[2*k+(b^(s*mask[k]))for k in range(10)]for s,b in SLOTS]
+def ask477(visible,read):
+    return [sum(a*r[k][b] for q,r in zip(visible,read)for k,a in enumerate(q))for b in range(4)]
+def source477(z,i,bank):
+    reset,rec=bank
+    j=rec[-1][1]
+    if j<0:return None
+    _,_,_,states,_,_,_,_=rec[j]
+    _,_,_,_,sizes,outs,obs,read=rec[j+1]
+    idx=index477(z["log"]["mask"][i][j])
+    def ident(g,x):
+        return [[a if row[k]==g else 0. for a,k in zip(v,LAB469)]for row,v in zip(idx,x)]
+    def rel(x,y):return (x-y)/(x+y)if x+y>0 else 0.
+    feeds=[]
+    total=[0.]*4
+    for k in range(20):
+        src=[ident(k,x)for x,_,_ in states]
+        m,n,h=[sum(map(sum,q))for q in src]
+        x,rates,g=states[0]
+        before,hi,lo=phase473(src[0],rates,g,reset)
+        weighted,a=observed473(before,obs)
+        z1=observed473(hi,obs)[1]
+        z2=observed473(lo,obs)[1]
+        assert abs(g*z1+(1-g)*z2-a)<1.e-10
+        if m>0 and a>0:
+            joint=ask477(list(map(vis469,weighted)),read)
+            total=[x+y for x,y in zip(total,joint)]
+            pred=normalize(joint)
+            ratio=a/(m*sizes[0])
+            f=[rel(m,n),rel(m,h),math.tanh(math.log(ratio)),tv468(pred,outs[0])]
+            feeds.append((k,f,ratio,a/sizes[0],g*z1/a))
+    close(normalize(total),outs[0])
+    assert abs(sum(total)-sizes[0])<1.e-10 and abs(sum(q[3]for q in feeds)-1)<1.e-10
+    return idx,feeds
+def logits_a477(feeds,w,role):
+    d=[0.]*20
+    for pos,(k,f,r,m,l) in enumerate(feeds):
+        a,b,c,t=f
+        if role=="roll":c=feeds[pos-1][1][2]
+        if role in ("prior","omit"):c=0.
+        if role in ("only","prior"):t=0.
+        if role=="only":a=b=0.
+        v=net477([a,b,c,t],w)
+        if role=="reverse":v=-v
+        if role=="double":v=math.log(r)
+        if role=="zero":v=0.
+        d[k]=v
+    return d
+
+def trace_a477(z,i,rows,bank,items,stats,mode,stem,role,key):
+    reset,rec=bank
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role or name in ("first","last")else "live"]
+    hold=[1.]*40
+    d=[0.]*20
+    previous=None
+    for t,(row,(e,j,onset,states,sizes,outs,obs,read))in enumerate(zip(rows,rec,strict=True)):
+        cur=states[0]
+        pred=outs[0]
+        if j>=0 and t==j+1:
+            idx,feeds=items
+            d=logits_a477(feeds,w,name)
+            x,rates,g=rec[j][3][0]
+            raw=[[p*math.exp(d[gr[k]])for p,k in zip(line,LAB469)]for line,gr in zip(x,idx)]
+            total=sum(map(sum,raw))
+            state=[[p/total for p in line]for line in raw],rates,g
+            nextstate=advance_scalar476(z,i,t,state,None,reset,obs,read)[0]
+            u,v=map(visible477,(nextstate,cur))
+            hold=[a/b if b>0 else 1. for a,b in zip(u,v)]
+            if name!="held":cur=nextstate
+            if role=="live":
+                stats["internal_shift"]+=tv468(u,v)
+                stats["trust_shift"]+=abs(cur[2]-states[0][2])
+                ww=z["switch"][mode+"_weights"]
+                x,y=[logits_a477(feeds,ww[k],k)for k in ("first","last")]
+                # Distance after normalization is invariant to an additive log offset.
+                def corrected(d):
+                    return normalize([m*math.exp(d[k])for k,f,r,m,l in feeds])
+                mass=[v[3]for v in feeds]
+                p,q,fit=map(corrected,(x,y,d))
+                stats["half_tv"]+=tv468(p,q)
+                stats["write_tv"]+=tv468(fit,mass)
+                stats["mean_half_drift"]+=(tv468(p,mass)+tv468(q,mass))/2
+                stats["center_same"]+=sum((a-u)*(b-u)>0 for a,b,u in zip(p,q,mass))
+                stats["center_opposite"]+=sum((a-u)*v[1][2]<0 for a,u,v in zip(fit,mass,feeds))
+                stats["conflict_mass"]+=sum(m for k,f,r,m,l in feeds if f[0]*f[2]<0)
+                for k,f,r,m,l in feeds:
+                    stats["support"]+=1
+                    stats["same_sign"]+=int((x[k]>0)-(x[k]<0)==(y[k]>0)-(y[k]<0))
+                    stats["opposite"]+=int(f[2]*d[k]<0)
+                    stats["same_sign_mass"]+=m*(x[k]*y[k]>0)
+                    stats["opposite_mass"]+=m*(f[2]*d[k]<0)
+                    stats["d_abs"]+=m*abs(d[k])
+        if j>=0 and t>=j+2:
+            if name=="held":pred=ask477(pack476(apply_scalar476(visible477(states[0]),hold)),read)
+            else:
+                cur,_,pred=advance_scalar476(z,i,t,previous,None,reset,obs,read)
+                if name=="cut"and t==j+2:cur=states[0]
+        previous=cur
+        target=row["p"][key]
+        close(pred,target)
+        err=max(abs(p-q)for p,q in zip(pred,target))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),e,j,*sizes,*d,*hold]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+
+def factors_scalar477(feeds,w,role):
+    s=[]
+    for k,f,r,m,l in feeds:
+        v=math.tanh(net477(f[:2]+[0.,0.]if role=="prior"else f,w))
+        s.append(-v if role=="reverse"else 0. if role=="zero"else v)
+    if role=="roll":s=s[-1:]+s[:-1]
+    weights=[m*l*(1-l)for k,f,r,m,l in feeds]
+    div=sum(weights)
+    a=dot(s,weights)/div if div and role!="free"else 0.
+    hi,lo=[1.]*20,[1.]*20
+    for v,(k,f,r,m,l)in zip(s,feeds):
+        z=.5*(v-a)if div else 0.
+        hi[k]=1+(1-l)*z
+        lo[k]=1-l*z
+        assert abs(hi[k]*l+lo[k]*(1-l)-1)<1.e-10
+        assert min(hi[k],lo[k])>=-1.e-12
+    if role!="free":assert abs(sum(m*l*(hi[k]-1)for k,f,r,m,l in feeds))<1.e-10
+    return hi,lo
+def bind477(z,i,t,reset,rec,idx,hi,lo):
+    x,rates,g=rec[t-1][3][0]
+    _,_,_,states,sizes,outs,obs,read=rec[t]
+    def change(factors):
+        return [[a*factors[gr[k]]for a,k in zip(line,LAB469)]for line,gr in zip(x,idx)]
+    h=phase473(change(hi),rates,g,reset)[1]
+    b=phase473(change(lo),rates,g,reset)[2]
+    raw=[[g*a+(1-g)*b for a,b in zip(u,v)]for u,v in zip(h,b)]
+    total=sum(map(sum,raw))
+    before=[[v/total for v in line]for line in raw]
+    mass,high,low,post,ans=posterior473(raw,h,b,obs,read)
+    assert abs(mass-sizes[0])<1.e-10
+    cond=stage_cond473(post,reset)
+    params=rates473(z,i,t,vis469(fold(before)),vis469(fold(post)))
+    return project473(post,cond),params,.05+.9*g*high/mass
+
+def trace_b477(z,i,rows,bank,items,stats,mode,stem,role,key):
+    reset,rec=bank
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    hold=[1.]*40
+    gain=[1.]*40
+    previous=None
+    for t,(row,(e,j,onset,states,sizes,outs,obs,read))in enumerate(zip(rows,rec,strict=True)):
+        cur=states[0]
+        pred=outs[0]
+        if j>=0 and t==j+1:
+            idx,feeds=items
+            hi,lo=factors_scalar477(feeds,w,name)
+            gain=hi+lo
+            revised=bind477(z,i,t,reset,rec,idx,hi,lo)
+            if name=="mass":
+                cond=stage_cond473(revised[0],reset)
+                revised=(project473(states[0][0],cond),*revised[1:])
+            u,v=map(visible477,(revised,cur))
+            hold=[a/b if b>0 else 1. for a,b in zip(u,v)]
+            if name!="held":cur=revised
+            if role=="live":
+                stats["internal_shift"]+=tv468(u,v)
+                stats["trust_shift"]+=abs(cur[2]-states[0][2])
+                assert abs(cur[2]-states[0][2])<1.e-10
+                stats["coupling"]+=sum(m*l*abs(hi[k]-1)for k,f,r,m,l in feeds)
+                stats["support"]+=len(feeds)
+                stats["rate_shift"]+=sum(abs(a-b)for a,b in zip(cur[1],states[0][1]))
+                stats["phase_shift"]+=tv468(stage_cond473(cur[0],reset),stage_cond473(states[0][0],reset))
+                stats["base_shift"]+=tv468(z["switch"]["source_log"][i][t][:40],v)
+        if j>=0 and t>=j+2:
+            if name=="held":pred=ask477(pack476(apply_scalar476(visible477(states[0]),hold)),read)
+            else:
+                cur,_,pred=advance_scalar476(z,i,t,previous,None,reset,obs,read)
+                if name=="fixed":
+                    cond=stage_cond473(states[0][0],reset)
+                    cur=(project473(cur[0],cond),*states[0][1:])
+                if name=="cut"and t==j+2:cur=states[0]
+        if j>=0 and t==j+1 and name=="fixed":
+            cond=stage_cond473(states[0][0],reset)
+            cur=(project473(cur[0],cond),*states[0][1:])
+        previous=cur
+        target=row["p"][key]
+        close(pred,target)
+        err=max(abs(p-q)for p,q in zip(pred,target))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),e,j,*sizes,*gain,*hold]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+
+def current477(bank):
+    reset,rec=bank
+    j=rec[-1][1]
+    if j<0:return None
+    v,rates,g=rec[j][3][0]
+    before=phase473(v,rates,g,reset)[0]
+    u=vis469(fold(before))
+    states,outs,read=rec[j+1][3],rec[j+1][5],rec[j+1][7]
+    m,n,h=[vis469(fold(state[0]))for state in states]
+    visible=list(map(vis469,states[0][0]))
+    features=[]
+    for k,s in enumerate(m):
+        if not s:
+            features.append([0.]*4)
+            continue
+        p=[sum(line[k]*r[k][a] for line,r in zip(visible,read))/s for a in range(4)]
+        features.append([(s-n[k])/(s+n[k]),(s-h[k])/(s+h[k]),math.tanh(math.log(s/u[k])),tv468(p,outs[0])])
+    return features,m
+def biases477(features,m,w,mode):
+    d=[net477([0. if mode=="noverify"else a,b,0. if mode=="prior"else c,0. if mode=="prior"else t],w)for a,b,c,t in features]
+    if mode=="shared":d=[dot(m,d)]*10
+    if mode=="roll":d=[d[ACT469[ACT469.index(k)-1]]if k in ACT469 else 0. for k in range(10)]
+    if mode=="reverse":d=[-v for v in d]
+    if mode=="zero":d=[0.]*10
+    return [v if s>0 else 0. for v,s in zip(d,m)]
+def latent477(state,reset,d,mode):
+    x,rates,g=state
+    p=stage_cond473(x,reset)
+    raw=[v*math.exp(d[k]*(1 if u<9 or mode=="both"else -1))if u<18 else v for u,(k,v)in enumerate(zip(LAB469,p))]
+    den=vis469(raw)
+    cond=[v/den[k]for k,v in zip(LAB469,raw)]
+    return project473(x,cond),rates,g
+
+def trace_latent477(z,i,rows,bank,items,stats,mode,stem,role,key):
+    reset,rec=bank
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    d=[0.]*10
+    previous=None
+    for t,(row,(e,j,onset,states,sizes,outs,obs,read))in enumerate(zip(rows,rec,strict=True)):
+        cur=states[0]
+        pred=outs[0]
+        if j>=0 and t==j+1:
+            d=biases477(*current477(bank),w,name)
+            if name!="held":cur=latent477(cur,reset,d,name)
+            if role=="live":
+                u,v=map(visible477,(cur,states[0]))
+                equal(u,v)
+                stats["internal_shift"]+=tv468(u,v)
+                stats["trust_shift"]+=abs(cur[2]-states[0][2])
+                stats["phase_shift"]+=tv468(fold(cur[0]),fold(states[0][0]))
+                stats["joint_shift"]+=tv468([a for line in cur[0]for a in line],[b for line in states[0][0]for b in line])
+                stats["nonzero_phase"]+=int(tv468(fold(cur[0]),fold(states[0][0]))>1.e-10)
+                stats["d_max"]=max(stats["d_max"],max(map(abs,d)))
+        if j>=0 and t>=j+2:
+            src=latent477(rec[t-1][3][0],reset,d,name)if name=="held"else previous
+            new,_,pred=advance_scalar476(z,i,t,src,None,reset,obs,read)
+            if name!="held"and not(name=="cut"and t==j+2):cur=new
+            if role=="live":
+                delta=tv468(pred,outs[0])
+                stats["changed_6"]+=int(delta>1.e-6)
+                if t==j+2:close(pred,row["p"]["held_"+stem])
+                if t>=j+3:
+                    stats["carry_6"]+=int(tv468(pred,row["p"]["held_"+stem])>1.e-6)
+        previous=cur
+        target=row["p"][key]
+        close(pred,target)
+        err=max(abs(p-q)for p,q in zip(pred,target))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),e,j,*sizes,*d]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            if j>=0 and t==j+1:
+                equal(log[:40],visible477(states[0]))
+                assert row["p"][key]==row["p"]["conditional473"] or max(abs(a-b)for a,b in zip(row["p"][key],outs[0]))<1.e-10
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+
+SPECS477={"source":"a477","bind":"b477","latent":"c477"}
+def fits477(mode):
+    if mode=="latent":return "live held shared prior noverify both".split()
+    if mode=="bind":return "live held free prior fixed".split()
+    if mode=="source":return "live held omit prior only first last".split()
+    raise ValueError(mode)
+def roles477(mode):
+    if mode=="latent":return "held shared prior noverify both roll reverse cut zero fitheld fitshared fitprior fitnoverify fitboth".split()
+    if mode=="bind":return "held free prior fixed roll mass reverse cut zero fitheld fitfree fitprior fitfixed".split()
+    if mode=="source":return "held omit prior only roll double reverse cut zero first last fitheld fitomit fitprior fitonly".split()
+    raise ValueError(mode)
+
+def certificate477(columns,y):
+    rivals=[j for j in range(4)if j!=y]
+    scale=sum(max(map(sum,c))for c in columns)
+    assert scale>0.
+    vectors=[[[v[y]-v[j]for j in rivals]for v in group]for group in columns]
+    for a in range(9):
+        for b in range(9-a):
+            w=(a,b,8-a-b)
+            choice=[max(c,key=lambda x:dot(x,w))for c in vectors]
+            delta=fold(choice)
+            if min(delta)>1.e-9*scale:return "possible"
+            if dot(w,delta)<-8.e-9*scale:return "excluded"
+    return "unknown"
+
+def limit478(bank,t,y,free=False):
+    reset,rec=bank
+    state=rec[t-1][3][0]
+    x,rates,g=state
+    r=rates[2]
+    vis=list(map(vis469,x))
+    obs,read=rec[t][-2:]
+    columns=[]
+    total=[0.]*4
+    for k,(p,stage,fast)in enumerate(outgoing478(state,reset)):
+        group=[[0.]*4 for _ in range(4)]
+        weights=[0.]*10
+        for j,a in stage:weights[LAB469[j]]+=g*a
+        for j,a in fast:weights[j]+=(1-g)*a
+        for j,a in enumerate(weights):
+            if not a:continue
+            for l,row in enumerate(vis):
+                for b in (0,1):
+                    mass=row[k]*a*obs[l^b][j]
+                    v=group[2*int(j!=k)+b]
+                    for d in range(4):v[d]+=mass*read[l^b][j][d]
+        def column(c):
+            f=kernel478(p,r,c)
+            return [dot(f,v)for v in zip(*group)]
+        a,b=bounds_for478(p,r)
+        left,right=column(a),column(b)
+        center=column(0.)
+        if b>a:equal(center,[(b*u-a*v)/(b-a)for u,v in zip(left,right)])
+        if free:
+            verts=[[dot([1-f,f,1-h,h],v)for v in zip(*group)]for f,h in SLOTS]
+            equal(center,[dot([(1-r)**2,(1-r)*r,r*(1-r),r*r],v)for v in zip(*verts)])
+            columns.append(verts)
+        else:columns.append([left,right])
+        total=[a+b for a,b in zip(total,center)]
+    close(normalize(total),rec[t][5][0])
+    assert abs(sum(total)-rec[t][4][0])<1.e-10
+    return certificate477(columns,y)
+
+def frozen478(bank,at,free=False):
+    # Hold all auxiliary states to V. Relax each coupling by sign, wire and bit.
+    reset,rec=bank
+    trans={}
+    def mass(state):return [a for line in state[0]for a in vis469(line)]
+    initial=mass(rec[at][3][0])
+    for t in range(at+1,len(rec)):
+        last=rec[t-1][3][0]
+        x,params,g=last
+        obs=rec[t][-2]
+        r=params[2]
+        kernels=[]
+        before=mass(last)
+        check=[0.]*40
+        for k,(p,stage,fast)in enumerate(outgoing478(last,reset)):
+            l,u=bounds_for478(p,r)
+            x0,x1=kernel478(p,r,l),kernel478(p,r,u)
+            if free:x0,x1=(1.,0.,1.,0.),(0.,1.,0.,1.)
+            wires=[0.]*10
+            for j,a in stage:wires[LAB469[j]]+=g*a
+            for j,a in fast:wires[j]+=(1-g)*a
+            for h in range(4):
+                row=[]
+                for j,weight in enumerate(wires):
+                    if not weight:continue
+                    for b in range(2):
+                        a=weight*obs[h^b][j]
+                        value=(h^b)*10+j
+                        key=2*int(j!=k)+b
+                        row.append((value,a*x0[key],a*x1[key]))
+                        check[value]+=before[10*h+k]*a*(r if b else 1-r)
+                kernels.append(row)
+        equal(normalize(check),mass(rec[t][3][0]))
+        assert abs(sum(check)-rec[t][4][0])<1.e-10
+        trans[t]=[kernels[4*k+h]for h in range(4)for k in range(10)]
+    return initial,trans
+
+def policy_bound478(initial,trans,at,t,read,y,top,free=False):
+    # Each value is (weighted advantage, mass of that same policy).
+    # Scale of the best possible normalizer bounds the floating tolerance.
+    def split(rows):
+        if not free:return [[r]for r in rows]
+        return [[[v for v in row if (v[0]%10!=k%10)==change]for change in (False,True)]for k,row in enumerate(rows)]
+    upper=[1.]*len(initial)
+    steps=[split(trans[s])for s in range(t,at,-1)]
+    for rows in steps:
+        upper=[sum(max(sum(a*upper[j]for j,a,b in row),sum(b*upper[j]for j,a,b in row))for row in parts)for parts in rows]
+    scale=dot(initial,upper)
+    assert scale>0.
+    rivals=[i for i in range(4)if i!=y]
+    rivals.sort(key=lambda j:j!=top)
+    weights=[(a,b,8-a-b)for a in range(8,-1,-1)for b in range(8-a,-1,-1)]
+    for w in weights:
+        val=[(v[y]-sum(q*v[j]for j,q in zip(rivals,w))/8+1.e-9,1.)for v in read]
+        for rows in steps:
+            new=[]
+            for parts in rows:
+                highsum=msum=0.
+                for row in parts:
+                    low=high=lm=hm=0.
+                    for j,a,b in row:
+                        v,m=val[j]
+                        low+=a*v
+                        high+=b*v
+                        lm+=a*m
+                        hm+=b*m
+                    if low>=high:highsum+=low;msum+=lm
+                    else:highsum+=high;msum+=hm
+                new.append((highsum,msum))
+            val=new
+        result=dot(initial,[v for v,m in val])
+        assert dot(initial,[m for v,m in val])<=scale*(1+1.e-9)
+        if result< -1.e-11*scale:return True
+    return False
+
+def outgoing478(state,reset):
+    x,(u,v,r),g=state
+    cond=stage_cond473(x,reset)
+    edges=[]
+    for k,group in enumerate(GR469):
+        stage=[]
+        for j in group:
+            a=cond[j]
+            if j<9:stage.extend([(j,a*(1-u)),(9+j,a*u)])
+            elif j<18:
+                s=ACT469[j-9]
+                stage.extend([(j,a*(1-v)),(18+s,a*v/2),(18+BARS[1][s],a*v/2)])
+            else:stage.append((j,a))
+        fast=[(k,.9),(BARS[0][k],.05),(BARS[1][k],.05)]
+        assert abs(sum(q for j,q in stage)-1)<1.e-10
+        p=sum(g*q for j,q in stage if LAB469[j]!=k)+sum((1-g)*q for j,q in fast if j!=k)
+        edges.append((p,stage,fast))
+    return edges
+
+def bounds_for478(p,r):
+    return -min((1-p)*(1-r),p*r),min(p*(1-r),r*(1-p))
+def kernel478(p,r,c):
+    assert bounds_for478(p,r)[0]-1.e-12<=c<=bounds_for478(p,r)[1]+1.e-12
+    a,b,d,e=(1-p)*(1-r)+c,(1-p)*r-c,p*(1-r)-c,p*r+c
+    assert min(a,b,d,e)>=-1.e-12 and abs(d+e-p)<1.e-10 and abs(b+e-r)<1.e-10
+    return (a/(1-p),b/(1-p),d/p,e/p)if 0<p<1 else (1-r,r,1-r,r)
+
+def walk478(z,i,t,state,reset,obs,read,edges,cs,branch=None):
+    x,rates,g=state
+    r=rates[-1]
+    vis=list(map(vis469,x))
+    h=[[0.]*28 for _ in SLOTS]
+    d=[[0.]*10 for _ in SLOTS]
+    raw=[[0.]*4 for k in range(10)]
+    for k,((p,stage,fast),c) in enumerate(zip(edges,cs)):
+        factor=kernel478(p,r,c)if branch is None else branch[k]
+        for dest,weight in stage:
+            loc=LAB469[dest]
+            idx=2*int(k!=loc)
+            for l,row in enumerate(vis):
+                val=row[k]*weight
+                for b in (0,1):
+                    h[l^b][dest]+=val*factor[idx+b]
+                    raw[k][idx+b]+=g*val*obs[l^b][loc]
+        for loc,weight in fast:
+            idx=2*int(k!=loc)
+            for l,row in enumerate(vis):
+                val=row[k]*weight
+                for b in (0,1):
+                    d[l^b][loc]+=val*factor[idx+b]
+                    raw[k][idx+b]+=(1-g)*val*obs[l^b][loc]
+    short=[[v[k]*a for a,k in zip(reset,LAB469)]for v in d]
+    pre=[[g*a+(1-g)*b for a,b in zip(row,col)]for row,col in zip(h,short)]
+    mass,high,low,post,ans=posterior473(pre,h,short,obs,read)
+    assert abs(sum(map(sum,pre))-1)<1.e-10
+    cond=stage_cond473(post,reset)
+    nxt=rates473(z,i,t,vis469(fold(pre)),vis469(fold(post)))
+    return (project473(post,cond),nxt,.05+.9*g*high/mass),mass,ans,raw
+
+def observe478(p,r,c,raw):
+    val=[a*b for a,b in zip(raw,kernel478(p,r,c))]
+    w=sum(val)
+    signal=sum(v*((j//2-p)*(j%2-r)-c)for j,v in enumerate(val))
+    return w,signal
+def influence478(raw,p,r):
+    def evidence(c):return dot(raw,kernel478(p,r,c))
+    lo,hi=bounds_for478(p,r)
+    h=min(-lo,hi)
+    a,b=evidence(h),evidence(-h)
+    return (a-b)/(a+b)if a+b>0 else 0.
+
+def policy478(mem,p,w,amp=False):
+    def single(s,d,v,a,m):
+        x=[s/(d+.02),d/(d+1),v/(a+.02),m]
+        if amp:
+            x[0]=math.tanh(32*x[0])
+            x[2]=math.tanh(32*x[2])
+        y=[0.,x[1],0.,m]
+        layer=[math.tanh(dot(x,w[k:40:10])+w[40+k])-math.tanh(dot(y,w[k:40:10])+w[40+k])for k in range(10)]
+        return math.tanh(dot(layer,w[50:]))
+    return [single(*v)for v in zip(*mem,p,strict=True)]
+def delta478(mode,mem,p,w,name):
+    if mode=="contrast"and name=="fixed":return [math.tanh(32*s/(d+.02))for s,d in zip(*mem[:2])]
+    return policy478(mem,p,w,mode=="contrast"and name!="plain")
+def law478(mode,p,r,d):
+    a,b=bounds_for478(p,r)
+    return min(-a,b)*d
+def update478(mode,signal,w,raw,p,r,name):
+    if mode=="coupled"or name=="scaled":return signal
+    return [mass*influence478(row,a,r)for mass,row,a in zip(w,raw,p)]
+
+def trace478(z,i,rows,bank,stats,mode,stem,role,key,borrow=None):
+    if mode=="split":return split_trace478(z,i,rows,bank,stats,mode,stem,role,key,borrow)
+    reset,rec=bank
+    at=z["checks"][i][0]
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    zero=[0.]*10
+    mem=[zero]*4
+    stream=[]
+    previous=None
+    for t,(row,(e,j,onset,states,sizes,outs,obs,read)) in enumerate(zip(rows,rec,strict=True)):
+        k0=int(name=="noverify")
+        cur=states[k0]
+        pred=outs[k0]
+        mass=sizes[k0]
+        d=c=p=rr=zero
+        if t>0 and (role=="live"or t>=at):
+            if name=="noverify":obs=labels474(z,i,t)[1]
+            edges=outgoing478(previous,reset)
+            p=[q[0]for q in edges]
+            r=previous[1][-1]
+            rr=[r]*10
+            if t>at:
+                d=delta478(mode,mem,p,w,name)
+                if name=="shared":d=[dot(d,vis469(fold(previous[0])))]*10
+                if name=="roll":d=d[-1:]+d[:-1]
+                if name=="reverse":d=[-a for a in d]
+                if name=="zero":d=zero
+                if name=="held":d=borrow[t]
+            c=[law478(mode,u,r,a)for u,a in zip(p,d)]
+            nxt,mass,pred,raw=walk478(z,i,t,previous,reset,obs,read,edges,c)
+            if name in ("held","open","cut"):
+                if name=="cut"and t!=at+1:pred=outs[0]
+                c=zero
+                mass=sizes[0]
+            else:cur=nxt
+            records=[observe478(a,r,b,values)for a,b,values in zip(p,c,raw)]
+            weight=[a/mass for a,b in records]
+            signal=[b/mass for a,b in records]
+            assert abs(sum(weight)-1)<1.e-10
+            value=update478(mode,signal,weight,raw,p,r,name)
+            if t>=at and (name!="freeze"or t==at):
+                fade=0. if name=="last"else .85
+                mem=[[a*fade+b for a,b in zip(src,add)]for src,add in zip(mem[:2],(value,weight))]+[value,weight]
+            if role=="live"and t>at:
+                stats["mass_abs_c"]+=dot(vis469(fold(previous[0])),list(map(abs,c)))
+                stats["max_c"]=max(stats["max_c"],max(map(abs,c)))
+                stats["peak_delta"]=max(stats["peak_delta"],max(map(abs,d)))
+                stats["score_active"]+=max(map(abs,c))>1.e-10
+                for a,b,u,s,values in zip(p,c,weight,signal,raw):
+                    local=influence478(values,a,r)
+                    if u<=1.e-12 or not 0.<a<1.:continue
+                    stats["supported"]+=1
+                    stats["abs_signal"]+=abs(s)
+                    stats["abs_contrast"]+=u*abs(local)
+                    if abs(s/u)>1.e-10 and abs(local)>1.e-10:
+                        stats["informative"]+=1
+                        stats["opposite"]+=s*local<0
+                        stats["opp_weight"]+=u*(s*local<0)
+                    if abs(local)<=1.e-10 and abs(s/u)>1.e-10:stats["spurious"]+=1
+        stream.append(d)
+        previous=cur
+        goal=row["p"][key]
+        close(pred,goal)
+        err=max(abs(a-b)for a,b in zip(pred,goal))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),*mem[0],*mem[1],*mem[2],*mem[3],*p,*rr,*d,*c,mass]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return stream
+
+def split_trace478(z,i,rows,bank,stats,mode,stem,role,key,borrow):
+    reset,rec=bank
+    at=z["checks"][i][0]
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    zero=[0.]*10
+    mem=[zero+zero]*4
+    stream=[]
+    previous=None
+    for t,(row,(e,j,onset,states,sizes,outs,obs,read)) in enumerate(zip(rows,rec,strict=True)):
+        k0=int(name=="noverify")
+        cur=states[k0]
+        pred=outs[k0]
+        mass=sizes[k0]
+        d=zero+zero
+        p=c=rr=zero
+        if t>0 and (role=="live"or t>=at):
+            if name=="noverify":obs=labels474(z,i,t)[1]
+            edges=outgoing478(previous,reset)
+            p=[q[0]for q in edges]
+            r=previous[1][-1]
+            if t>at:
+                d=policy478(mem,[1-a for a in p]+p,w)
+                if name=="shared":
+                    dist=vis469(fold(previous[0]))
+                    d=[dot(d[:10],dist)]*10+[dot(d[10:],dist)]*10
+                if name=="roll":d=d[9:10]+d[:9]+d[19:]+d[10:19]
+                if name=="reverse":d=[-a for a in d]
+                if name=="zero":d=zero+zero
+                if name=="held":d=borrow[t]
+            rr,c,branches=[],[],[]
+            for a,b,m in zip(d[:10],d[10:],p):
+                if name=="swap":a,b=b,a
+                if name=="tied":a=b=a*(1-m)+m*b
+                if name=="center":a,b=-m*(b-a)/2,(1-m)*(b-a)/2
+                u,v=[r+min(r,1-r)*x for x in (a,b)]
+                rr.append((1-m)*u+m*v)
+                c.append(m*(1-m)*(v-u))
+                branches.append((1-u,u,1-v,v))
+                if name=="tied":assert abs(c[-1])<1.e-10
+                if name=="center":assert abs(rr[-1]-r)<1.e-10
+            nxt,mass,pred,raw=walk478(z,i,t,previous,reset,obs,read,edges,c,branches)
+            if name in ("held","open","cut"):
+                if name=="cut"and t!=at+1:pred=outs[0]
+                branches=[(1-r,r,1-r,r)]*10
+                mass=sizes[0]
+            else:cur=nxt
+            weight,value=[],[]
+            for k in (0,2):
+                for xs,probs in zip(raw,branches):
+                    a,b=xs[k:k+2]
+                    q=(a*probs[k]+b*probs[k+1])/mass
+                    weight.append(q)
+                    value.append(q*(b-a)/(a+b)if a+b>0 else 0.)
+            assert abs(sum(weight)-1)<1.e-10
+            if t>=at and (name!="freeze"or t==at):
+                fade=0. if name=="last"else .85
+                mem=[[a*fade+b for a,b in zip(src,add)]for src,add in zip(mem[:2],(value,weight))]+[value,weight]
+            if role=="live"and t>at:
+                dist=vis469(fold(previous[0]))
+                stats["mass_abs_c"]+=dot(dist,list(map(abs,c)))
+                stats["mass_rate"]+=dot(dist,[abs(a-r)for a in rr])
+                stats["max_c"]=max(stats["max_c"],max(map(abs,c)))
+                stats["peak_delta"]=max(stats["peak_delta"],max(map(abs,d)))
+                stats["score_active"]+=max(map(abs,c))>1.e-10
+        stream.append(d)
+        previous=cur
+        goal=row["p"][key]
+        close(pred,goal)
+        err=max(abs(a-b)for a,b in zip(pred,goal))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),*mem[0],*mem[1],*mem[2],*mem[3],*p,*rr,*d,*c,mass]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return stream
+
+SPECS478={"coupled":"a478","contrast":"b478","split":"c478"}
+def fits478(mode):return "live open shared last".split()+(["plain","scaled"]if mode=="contrast"else ["center","tied"]if mode=="split"else [])
+def roles478(mode):return "held open shared last freeze reverse roll noverify cut zero fitopen fitlast fitshared".split()+("plain scaled fixed fitplain fitscaled".split()if mode=="contrast"else "center tied swap fitcenter fittied".split()if mode=="split"else [])
+
+def move_signal479(prev,edges,factors,obs,mass,cur,w,values,name,stats=None):
+    x,rates,g=prev
+    visible=list(map(vis469,x))
+    joint=[]
+    for k,(_,stage,fast)in enumerate(edges):
+        dest=[0.]*10
+        for j,v in stage:dest[LAB469[j]]+=g*v
+        for j,v in fast:dest[j]+=(1-g)*v
+        row=[]
+        for j,v in enumerate(dest):
+            a,b=factors[k][2*int(j!=k):][:2]
+            if name=="prior":amount=w[k]*v*(a+b)
+            else:
+                amount=v*sum(line[k]*(a*obs[h][j]+b*obs[h^1][j])for h,line in enumerate(visible))/mass
+            row.append(amount)
+        equal([sum(row)],[w[k]])
+        joint.append(row)
+    dest=fold(joint)
+    if name!="prior":equal(dest,vis469(fold(cur[0])))
+    if name=="source":return w,values
+    if name=="unlink":signal=[v*sum(values)for v in dest]
+    else:
+        ratio=[v/a if a else 0. for a,v in zip(w,values)]
+        signal=[dot(v,ratio)for v in zip(*joint)]
+    equal([sum(signal),sum(dest)],[sum(values),1.])
+    assert all(abs(v)<=a+1.e-10 for v,a in zip(signal,dest))
+    shrink=sum(map(abs,values))-sum(map(abs,signal))
+    assert shrink>=-1.e-10
+    if stats is not None:
+        stats["writes"]+=1
+        stats["input_abs"]+=sum(map(abs,values))
+        stats["cancel"]+=shrink
+        stats["lost_source"]+=sum(abs(v)for v,u in zip(values,dest)if u<=1.e-12)
+        stats["missing_source"]+=sum(u<=1.e-12 and abs(v)>1.e-10 for u,v in zip(dest,values))
+        stats["moved_signal"]+=tv468(values,signal)
+        stats["corr"]+=tv468(signal,[a*sum(values)for a in dest])
+        stats["mass_forward"]+=sum(1 for q in joint if max(q)>1.e-10)
+    return dest,signal
+
+SPECS479={"motion":"a479","compact":"b479","arrival":"c479"}
+def fits479(mode):
+    return "live open shared last wide trust".split()+(["bare","duration"]if mode=="compact"else ["unlink","prior"]if mode=="arrival"else [])
+def roles479(mode):
+    return "held open shared last freeze reverse roll noverify cut zero pastonly wide trust fitopen fitlast fitshared fitwide fittrust".split()+("bare duration fitbare fitduration".split()if mode=="compact"else "source unlink prior fitunlink fitprior".split()if mode=="arrival"else [])
+
+def scores479(mode,name,mem,p,w):
+    if mode=="motion":vals=policy478(mem,p,w)
+    else:
+        total,count,_,_=mem
+        norm=sum(count)
+        vals=[]
+        for s,q,a in zip(total,count,p):
+            b=norm if name=="duration"else q
+            third=s/(q+.02*norm)if norm and name!="bare"else 0.
+            x=[s/(q+.02),b/(1+b),third,a]
+            v=[0.,x[1],0.,a]
+            vec=[math.tanh(dot(x,w[k:40:10])+w[40+k])-math.tanh(dot(v,w[k:40:10])+w[40+k])for k in range(10)]
+            vals.append(math.tanh(dot(vec,w[50:])))
+    return [d*(4 if name=="wide"else 1)for d in vals]
+
+def signals479(mode,name,p,r,raw,weights,mass):
+    # Reconstruct the two conditional likelihoods directly.
+    w=[]
+    values=[]
+    for away,entry,factor in zip(p,raw,weights,strict=True):
+        weight=dot(entry,factor)/mass
+        w.append(weight)
+        if 0<away<1 and weight>0:
+            keep=(entry[0]*(1-r)+entry[1]*r)/(1-away)
+            change=(entry[2]*(1-r)+entry[3]*r)/away
+            values.append(weight*(change-keep)/(change+keep))
+        else:values.append(0.)
+    assert abs(sum(w)-1)<1.e-10
+    assert all(abs(v)<=x+1.e-12 for v,x in zip(values,w))
+    return w,values
+
+def trace479(z,i,rows,bank,stats,mode,stem,role,key,borrow=None):
+    reset,rec=bank
+    at=z["checks"][i][0]
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    zero=[0.]*10
+    mem=[zero]*4
+    stream=[]
+    previous=None
+    for t,(row,(e,j,onset,states,sizes,outs,obs,read)) in enumerate(zip(rows,rec,strict=True)):
+        if role=="live"and key=="switch"and t>at:
+            conflict=any(a*b< -1.e-10 for a,b in zip(mem[0],mem[2]))
+            row["groups"].append("conflict"if conflict else "consistent")
+        k0=int(name=="noverify")
+        cur=states[k0]
+        pred=outs[k0]
+        mass=sizes[k0]
+        d=p=shifted=zero
+        if t>0 and (role=="live"or t>=at):
+            if name=="noverify":obs=labels474(z,i,t)[1]
+            edges=outgoing478(previous,reset)
+            p=[q[0]for q in edges]
+            r=previous[1][-1]
+            if t>at:
+                d=scores479(mode,name,mem,p,w)
+                if name=="shared":d=[dot(d,vis469(fold(previous[0])))]*10
+                if name=="roll":d=d[-1:]+d[:-1]
+                if name=="reverse":d=[-v for v in d]
+                if name=="zero":d=zero
+                if name=="held":d=borrow[t]
+            shifted=[1/(1+(1-a)*math.exp(-s)/a)if a>0 else 0. for a,s in zip(p,d)]
+            def rule(a,b):
+                stay=(1-b)/(1-a) if a<1 else 1.
+                away=b/a if a>0 else 1.
+                assert min(stay,away)>=-1.e-12 and abs(stay*(1-a)+away*a-1)<1.e-10
+                return [(1-r)*stay,r*stay,(1-r)*away,r*away]
+            factors=[rule(a,b)for a,b in zip(p,shifted)]
+            args=z,i,t,previous,reset,obs,read,edges,zero
+            nxt,mass,pred,raw=walk478(*args,branch=factors)
+            if name in ("held","open","cut"):
+                if name=="cut"and t!=at+1:pred=outs[0]
+                factors=[rule(a,a)for a in p]
+                mass=sizes[0]
+            else:
+                cur=nxt
+                if name in ("pastonly","trust")or (role=="live"and t>at):
+                    baseline,_,answer,_=walk478(*args)
+                    if name=="pastonly":pred=answer
+                    if name=="trust":cur=(*nxt[:2],baseline[2])
+                    if role=="live":
+                        stats["trust_delta"]+=abs(nxt[2]-baseline[2])
+                        stats["peak_trust"]=max(stats["peak_trust"],abs(nxt[2]-baseline[2]))
+            weight,value=signals479(mode,name,p,r,raw,factors,mass)
+            if mode=="arrival":
+                measure=stats if role=="live" and t>=at else None
+                weight,value=move_signal479(previous,edges,factors,obs,mass,cur,weight,value,name,measure)
+            if t>=at and (name!="freeze"or t==at):
+                fade=0. if name=="last"else .85
+                mem=[[a*fade+b for a,b in zip(src,add)]for src,add in zip(mem[:2],(value,weight))]+[value,weight]
+            if role=="live"and t>at:
+                delta=[abs(a-b)for a,b in zip(p,shifted)]
+                stats["mass_delta"]+=dot(vis469(fold(previous[0])),delta)
+                stats["peak_delta"]=max(stats["peak_delta"],max(map(abs,d)))
+                stats["peak_change"]=max(stats["peak_change"],max(delta))
+                stats["score_active"]+=max(delta)>1.e-10
+                stats["accumulated"]+=sum(a*b< -1.e-10 for a,b in zip(mem[0],mem[2]))
+                stats["supported"]+=sum(a>1.e-10 for a in weight)
+        stream.append(d)
+        previous=cur
+        goal=row["p"][key]
+        close(pred,goal)
+        err=max(abs(a-b)for a,b in zip(pred,goal))
+        if role=="live":
+            used=mem if mode=="motion"else mem[:2]
+            note=[*state_scalar476(cur,reset),*(v for item in used for v in item),*p,*d,*shifted,mass]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return stream
+SPECS480={"sharing":"a480","separate":"b480","opposed":"c480"}
+def fits480(mode):return "live open half swap recent".split()+(["neutral"]if mode=="opposed"else [])
+def roles480(mode):
+    return "held open half swap recent own shared last freeze reverse roll noverify cut zero pastonly".split()+["fit"+k for k in fits480(mode)if k!="live"]+(['pool','rotate']if mode=='separate'else ['aligned','neutral']if mode=='opposed'else [])
+def initial_trust480(mode):return [.5]*(10 if mode=="separate"else 1)
+def families480(mode,local,p,x,name):
+    common=dot(local,x)
+    if mode=="opposed":
+        if name=="neutral":common=0.
+        elif name!="aligned":common=-common
+    return [common]*10,local
+def factors480(p,r,d):
+    def wi(q,score):
+        # Explicit joint of movement and bit flip before the observation.
+        a=math.exp(score)
+        keep,away=1/(1-q+q*a),1/(q+(1-q)/a)
+        assert min(keep,away)>0 and abs((1-q)*keep+q*away-1)<1.e-10
+        return [(1-r)*keep,r*keep,(1-r)*away,r*away]
+    return [wi(u,v) for u,v in zip(p,d)]
+def combine480(c,l,a):
+    return [[(1-s)*v+s*w for v,w in zip(x,y)]for s,x,y in zip(a,c,l)]
+def snapshot480(mode,name,trust):
+    if name in ("shared","own"):return [float(name=="own")]*10
+    return trust*10 if len(trust)==1 else trust
+def posterior480(a,c,l):
+    return a*l/((1-a)*c+a*l)
+def new_trust480(mode,name,trust,c,l):
+    if name=="half":return initial_trust480(mode)
+    if mode=="separate":
+        if name=="pool":
+            return [.05+.9*posterior480(trust[0],sum(c),sum(l))]*10
+        if name=="swap":c,l=l,c
+        if name=="recent":trust=[.5]*10
+        parts=[(1-a)*m+a*n for a,m,n in zip(trust,c,l)]
+        total=sum(parts)
+        post=[]
+        for k,(a,n)in enumerate(zip(trust,l)):
+            # Enumerate the other possible sources of this observation.
+            other=sum(value for j,value in enumerate(parts)if j!=k)
+            post.append(.05+.9*a*(other+n)/total)
+        return post[-1:]+post[:-1]if name=="rotate"else post
+    if name=="swap":c,l=l,c
+    q=.5 if name=="recent"else trust[0]
+    return [.05+.9*posterior480(q,sum(c),sum(l))]
+
+def trace480(z,i,rows,bank,stats,mode,stem,role,key,borrow=None):
+    reset,rec=bank
+    at=z["checks"][i][0]
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    zero=[0.]*10
+    mem=[zero]*4
+    trust=initial_trust480(mode)
+    stream=[]
+    previous=None
+    for t,(row,(_,_,_,states,sizes,outs,obs,read))in enumerate(zip(rows,rec,strict=True)):
+        k0=int(name=="noverify")
+        cur,mass,pred=states[k0],sizes[k0],outs[k0]
+        d=p=shifted=zero
+        if t>0 and (role=="live"or t>=at):
+            if name=="noverify":obs=labels474(z,i,t)[1]
+            edges=outgoing478(previous,reset)
+            p=[q[0]for q in edges]
+            r=previous[1][-1]
+            x=vis469(fold(previous[0]))
+            local=zero
+            if t>at:
+                local=scores479("compact",name,mem,p,w)
+                if name=="roll":local=local[-1:]+local[:-1]
+                if name=="reverse":local=[-v for v in local]
+                if name=="zero":local=zero
+            scores=families480(mode,local,p,x,name)
+            c,l=(factors480(p,r,v)for v in scores)
+            f=combine480(c,l,snapshot480(mode,name,trust))
+            d=[math.log((j+k)/(h+g))for h,g,j,k in f]
+            if name=="held":
+                d=borrow[t]
+                f=factors480(p,r,d)
+            else:
+                for u,v in zip(f,factors480(p,r,d)):equal(u,v)
+            shifted=[q*sum(v[2:])for q,v in zip(p,f)]
+            args=z,i,t,previous,reset,obs,read,edges,zero
+            nxt,mass,pred,raw=walk478(*args,branch=f)
+            zc,zl=([dot(a,b)for a,b in zip(raw,h)]for h in (c,l))
+            if t>at and role=="live" and key=="switch":
+                diagnose480(stats,i,t,at,row["y"],args,trust,c,l,zc,zl,pred,mass,row["p"]["half_"+stem],mode,p,r,scores[0])
+            if name in ("held","open","cut"):
+                if name=="cut"and t!=at+1:pred=outs[0]
+                f=factors480(p,r,zero)
+                mass=sizes[0]
+            else:
+                cur=nxt
+                if name=="pastonly":
+                    _,_,pred,_=walk478(*args)
+            weight,value=signals479(mode,name,p,r,raw,f,mass)
+            if t>=at and (name!="freeze"or t==at):
+                fade=0. if name=="last"else .85
+                mem=[[a*fade+b for a,b in zip(src,add)]for src,add in zip(mem[:2],(value,weight))]+[value,weight]
+                if t>at:trust=new_trust480(mode,name,trust,zc,zl)
+        stream.append(d)
+        previous=cur
+        goal=row["p"][key]
+        close(pred,goal)
+        err=max(abs(a-b)for a,b in zip(pred,goal))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),*mem[0],*mem[1],*trust,*p,*d,*shifted,mass]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return stream
+SPECS481={"provenance":"a481","detail":"b481","selective":"c481"}
+def fits481(mode):return "live open static blind".split()+(["nodir"] if mode=="selective" else [])
+def roles481(mode):
+    return "held open static blind flip reverse roll noverify cut zero pastonly skipfirst pulse".split()+(["nodir"] if mode=="selective" else [])+["fit"+k for k in fits481(mode)if k!="live"]
+
+def mass481(st,full):
+    vis=list(map(vis469,st[0]))
+    return sum(vis,[])if full else fold(vis)
+def carry481(previous,reset,obs,mass,tag,cur,full,diag):
+    # Expand origin sign, bit, wire, possible destination, then bit event.
+    prior,rates,g=previous
+    vis=list(map(vis469,prior))
+    r=rates[-1]
+    amount=[0.]*len(tag)
+    wire=[0.]*len(tag)
+    src=[0.]*len(tag)
+    for k,(_,stage,fast)in enumerate(outgoing478(previous,reset)):
+        dat=[0.]*10
+        for j,q in stage:dat[LAB469[j]]+=g*q
+        for j,q in fast:dat[j]+=(1-g)*q
+        for j,q in enumerate(dat):
+            if q==0:continue
+            for a,v in enumerate(vis):
+                u=10*a+k if full else k
+                for bit in range(2):
+                    d=a^bit
+                    t=10*d+j if full else j
+                    value=v[k]*q*(r if bit else 1-r)*obs[d][j]/mass
+                    src[u]+=value
+                    wire[t]+=value
+                    amount[t]+=value*tag[u]
+    equal(wire,mass481(cur,full))
+    assert abs(sum(wire)-1.)<1.e-10
+    new=[u/v if v else 0. for u,v in zip(amount,wire)]
+    b=dot(src,tag)
+    assert abs(dot(wire,new)-b)<1.e-10
+    before=dot(src,[(v-b)**2 for v in tag])
+    after=dot(wire,[(v-b)**2 for v in new])
+    assert after<=before+1.e-10
+    if diag is not None:
+        diag["moved"]+=max(abs(a-b)for a,b in zip(new,tag))>1.e-6
+        diag["prior_var"]+=before
+        diag["post_var"]+=after
+        diag["collapsed"]+=after<1.e-12
+        diag["contracted"]+=before-after>1.e-10
+    return new
+
+def read481(x,read):
+    return [sum(row[k]*tab[k][a]for row,tab in zip(x,read)for k in range(10))for a in range(4)]
+def score481(w,name,x,h,p,read):
+    b=sum(dot(u,v)for u,v in zip(x,h))
+    dev=[[a-b for a in v]for v in h]
+    var=sum(dot(u,[a*a for a in v])for u,v in zip(x,dev))
+    c=read481([[a*b for a,b in zip(u,v)]for u,v in zip(x,dev)],read)
+    f=[b,var,dot(p,p),dot(p,c)]
+    if name=="blind":f[2:]=[0.,0.]
+    hidden=[math.tanh(dot(f,w[j:40:10])+w[40+j])for j in range(10)]
+    return .45*math.tanh(dot(hidden,w[50:])),dev,f,c
+
+def single481(w,b,tag,conf,match,direct):
+    v=tag-b
+    f=(b,v,conf,v*(match-conf) if direct else 0.)
+    hidden=[math.tanh(dot(f,w[j:40:10])+w[40+j]) for j in range(10)]
+    return tag*math.tanh(dot(hidden,w[50:]))
+
+def score_c481(w,name,x,h,p,read):
+    b=sum(dot(u,v)for u,v in zip(x,h))
+    var=sum(dot(u,[(a-b)**2 for a in v]) for u,v in zip(x,h))
+    conf=0. if name=="blind"else dot(p,p)
+    score=[[single481(w,b,a,conf,dot(p,tab),name not in ("blind","nodir")) for a,tab in zip(row,rr)]for row,rr in zip(h,read)]
+    avg=sum(dot(u,v)for u,v in zip(x,score))
+    dev=[[a-avg for a in v]for v in score]
+    c=read481([[a*b for a,b in zip(u,v)]for u,v in zip(x,dev)],read)
+    effect=sum(dot(u,[q*a for q,a in zip(v,k)])for u,v,k in zip(x,h,dev))
+    return .45,dev,[b,var,conf,avg],c,effect
+
+def trace481(z,i,rows,bank,stats,mode,stem,role,key,borrow=None):
+    reset,rec=bank
+    at=z["checks"][i][0]
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    full=mode!="provenance"
+    tag=[0.]*(40 if full else 10)
+    stream=[]
+    previous=None
+    diag=stats if role=="live" and key=="switch" else None
+    for t,(row,(_,_,_,states,sizes,outs,obs,read))in enumerate(zip(rows,rec,strict=True)):
+        k0=int(name=="noverify")
+        cur,mass,p=states[k0],sizes[k0],outs[k0]
+        if t==at and name!="zero":
+            a,b=mass481(cur,full),mass481(states[1],full)
+            tag=[(x-y)/(x+y)if x+y else 0. for x,y in zip(a,b)]
+            if name=="flip":tag=[-v for v in tag]
+            if name=="roll":tag=[tag[j//10*10+(j-1)%10]for j in range(len(tag))]
+        if t>at:
+            cur,mass,p=advance_scalar476(z,i,t,previous,None,reset,obs,read)
+            if name!="static":
+                tag=carry481(previous,reset,obs,mass,tag,cur,full,diag)
+        assert max(map(abs,tag))<=1.+1.e-10
+        x=list(map(vis469,cur[0]))
+        h=[tag[j:j+10]for j in range(0,40,10)]if full else [tag]*4
+        if mode=="selective":eta,dev,f,c,effect=score_c481(w,name,x,h,p,read)
+        else:
+            eta,dev,f,c=score481(w,name,x,h,p,read)
+            effect=f[1]
+        if t<=at or (name=="skipfirst"and t==at+1)or (name=="pulse"and t!=at+1):eta=0.
+        if name=="reverse":eta=-eta
+        factor=[[1.+eta*a for a in v]for v in dev]
+        if name=="held":factor=borrow[t]
+        stream.append(factor)
+        assert min(map(min,factor))>=.1-1.e-10 and max(map(max,factor))<=1.9+1.e-10
+        updated=[[v*mult[k]for v,k in zip(line,LAB469)]for line,mult in zip(cur[0],factor)]
+        denom=sum(map(sum,updated))
+        if name=="held":updated=[[v/denom for v in line]for line in updated]
+        else:assert abs(denom-1.)<1.e-10
+        xp=list(map(vis469,updated))
+        pred=read481(xp,read)
+        if name!="held":
+            close(pred,[a+eta*d for a,d in zip(p,c)])
+            assert abs(sum(dot(u,v)for u,v in zip(xp,h))-f[0]-eta*effect)<1.e-10
+        if name not in ("held","open","cut"):
+            cur=(updated,*cur[1:])
+            if name=="pastonly":pred=p
+        elif name=="cut" and t!=at+1:pred=p
+        if diag is not None and t>at:
+            close(p,row["p"]["pastonly_"+stem])
+            diagnose481(stats,p,c,pred,row["y"],eta,f[1],mode)
+            if mode=="selective":diagnose_c481(stats,x,h,read,w,p,row["y"],pred,f)
+        previous=cur
+        goal=row["p"][key]
+        close(pred,goal)
+        err=max(abs(a-b)for a,b in zip(pred,goal))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),*tag,*f,eta,mass]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return stream
+SPECS482={"spread":"a482","ranking":"b482","absolute":"c482"}
+def fits482(mode):return "live open static blind nodir common".split()+(["rawrank"]if mode!="spread"else [])+(["pooled","unit"]if mode=="absolute"else [])
+def roles482(mode):
+    return "held open static blind flip reverse roll noverify cut zero pastonly skipfirst pulse nodir plain common against offset".split()+(["opposite","rawrank"]if mode!="spread"else [])+(["pooled","unit","centered"]if mode=="absolute"else [])+["fit"+k for k in fits482(mode)if k!="live"]
+
+def argument482(mode,name,tag,p,tab,b):
+    if mode=="spread":return (tag-b)*(dot(p,tab)-dot(p,p))
+    lead=rank(p)
+    if sum(a>=max(p)-1.e-12 for a in p)>1:return 0.
+    second=max(a for j,a in enumerate(p)if j!=lead)
+    rivals=[j for j,a in enumerate(p)if j!=lead and a>=second-1.e-12]
+    q=tab if name=="rawrank" else [a-x for a,x in zip(tab,p)]
+    val=q[lead]-sum(q[k]for k in rivals)/len(rivals)
+    return (tag if mode=="absolute"and name!="centered"else tag-b)*(-val if name=="opposite"else val)
+def logits482(mode,name,w,b,tag,p,tab):
+    blind=name=="blind"
+    direction=0. if blind or name=="nodir" else argument482(mode,name,tag,p,tab,b)
+    f=[b,tag-b,0. if blind else dot(p,p),direction]
+    middle=[math.tanh(w[40+j]+sum(a*w[10*k+j] for k,a in enumerate(f))) for j in range(10)]
+    return dot(middle,w[50:])
+def scale482(mode,name,x,u):
+    mid=dot(x,u)
+    weight={"plain":1.,"common":0.,"against":-8.}.get(name,8.)
+    anchor=0. if name=="offset" else mid
+    return [math.tanh(anchor+weight*(v-mid))for v in u]
+def score482(mode,name,w,x,h,p,read):
+    weights=sum(x,[])
+    tag=sum(h,[])
+    b=dot(weights,tag)
+    var=dot(weights,[(a-b)**2 for a in tag])
+    conf=0. if name=="blind" else dot(p,p)
+    u=[logits482(mode,name,w,b,v,p,tab)for v,tab in zip(tag,sum(read,[]))]
+    alpha=scale482(mode,name,weights,u)
+    score=[v*a for v,a in zip(tag,alpha)]
+    center=dot(weights,score)
+    dev=[[v-center for v in score[k:k+10]]for k in range(0,40,10)]
+    c=read481([[a*b for a,b in zip(line,q)]for line,q in zip(x,dev)],read)
+    effect=dot(weights,[z*d for z,d in zip(tag,sum(dev,[]))])
+    return .45,dev,[b,var,conf,center,*alpha],c,effect,u
+
+def trace482(z,i,rows,bank,stats,mode,stem,role,key,borrow=None):
+    reset,rec=bank
+    at=z["checks"][i][0]
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    full=True
+    tag=[0.]*(40 if full else 10)
+    stream=[]
+    previous=None
+    diag=stats if role=="live" and key=="switch" else None
+    for t,(row,(_,_,_,states,sizes,outs,obs,read))in enumerate(zip(rows,rec,strict=True)):
+        k0=int(name=="noverify")
+        cur,mass,p=states[k0],sizes[k0],outs[k0]
+        if t==at and name!="zero":
+            a,b=mass481(cur,full),mass481(states[1],full)
+            tag=[(x-y)/(x+y)if x+y else 0. for x,y in zip(a,b)]
+            if name=="flip":tag=[-v for v in tag]
+            if name=="roll":tag=[tag[j//10*10+(j-1)%10]for j in range(len(tag))]
+        if t>at:
+            cur,mass,p=advance_scalar476(z,i,t,previous,None,reset,obs,read)
+            if name!="static":
+                tag=carry481(previous,reset,obs,mass,tag,cur,full,diag)
+        assert max(map(abs,tag))<=1.+1.e-10
+        x=list(map(vis469,cur[0]))
+        h=[tag[j:j+10]for j in range(0,40,10)]if full else [tag]*4
+        if name=="pooled":h=[[dot(sum(x,[]),tag)]*10]*4
+        if name=="unit":h=[[1.]*10]*4
+        eta,dev,f,c,effect,u=score482(mode,name,w,x,h,p,read)
+        if t<=at or (name=="skipfirst"and t==at+1)or (name=="pulse"and t!=at+1):eta=0.
+        if name=="reverse":eta=-eta
+        factor=[[1.+eta*a for a in v]for v in dev]
+        if name=="held":factor=borrow[t]
+        stream.append(factor)
+        assert min(map(min,factor))>=.1-1.e-10 and max(map(max,factor))<=1.9+1.e-10
+        updated=[[v*mult[k]for v,k in zip(line,LAB469)]for line,mult in zip(cur[0],factor)]
+        denom=sum(map(sum,updated))
+        if name=="held":updated=[[v/denom for v in line]for line in updated]
+        else:assert abs(denom-1.)<1.e-10
+        xp=list(map(vis469,updated))
+        pred=read481(xp,read)
+        if name!="held":
+            close(pred,[a+eta*d for a,d in zip(p,c)])
+            assert abs(sum(dot(u,v)for u,v in zip(xp,h))-f[0]-eta*effect)<1.e-10
+        if name not in ("held","open","cut"):
+            cur=(updated,*cur[1:])
+            if name=="pastonly":pred=p
+        elif name=="cut" and t!=at+1:pred=p
+        if diag is not None and t>at:
+            close(p,row["p"]["pastonly_"+stem])
+            diagnose482(stats,mode,i,t,x,h,read,p,row["y"],pred,f[4:],u,w)
+        previous=cur
+        goal=row["p"][key]
+        close(pred,goal)
+        err=max(abs(a-b)for a,b in zip(pred,goal))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),*tag,*f,eta,mass]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return stream
+SPECS483={"interaction":"a483","normalized":"b483","gated":"c483"}
+def fits483(mode):return "live open scoreonly tagcenter scorecenter nodir".split()+(["flatgate","nohistory"]if mode=="gated"else [])
+def roles483(mode):
+    names="held open static blind flip reverse roll noverify cut zero pastonly skipfirst pulse nodir plain opposite scoreonly tagonly tagcenter scorecenter raw independent constant".split()
+    if mode!="interaction":names+=["fixed","minority"]
+    if mode=="gated":names+=["always","invertgate","flatgate","nohistory"]
+    return names+["fit"+k for k in fits483(mode)if k!="live"]
+
+def features483(mode,name,x,p,read):
+    power=dot(x,x)
+    conf=0. if name=="blind"else dot(p,p)
+    return [(a,power,conf,0. if name in ("nodir","blind") else argument482("ranking",name,1.,p,r,0.))for a,r in zip(x,read)]
+def pairing483(x,h,g,name):
+    b,m=dot(x,h),dot(x,g)
+    if name=="independent":
+        # Sum over an independent sample of tags at each state.
+        val=dot(x,[(v-b)/4 for v in h])
+        return [(a-m)*val for a in g]
+    if name=="tagonly":return [v/4 for v in h]
+    if name=="scoreonly":return [v/4 for v in g]
+    return [(a-(0. if name in ("raw","tagcenter")else m))*(v-(0. if name in ("raw","scorecenter")else b))/4 for a,v in zip(g,h)]
+def change483(mode,x,d,name):
+    if name=="minority":d=[(1.-a)/4 for a in x]
+    avg=dot(x,d)
+    raw=[v-avg for v in d]
+    if mode=="interaction"or name=="fixed":return raw
+    L=max(.05,max(abs(v)for a,v in zip(x,raw)if a>0.))
+    return [v/L if a>0. else 0. for a,v in zip(x,raw)]
+def perceptron483(w,z):
+    hidden=[math.tanh(w[40+j]+dot(z,w[j:40:10]))for j in range(10)]
+    return dot(hidden,w[50:])
+def amount483(mode,name,x,tag,conf,w):
+    if mode!="gated"or name in ("always","minority","fixed"):return 1.
+    b=dot(x,tag)
+    var=dot(x,[(a-b)**2 for a in tag])
+    if name in ("nohistory","scoreonly"):b=var=0.
+    z=(0.,)*4 if name=="flatgate"else (b,var,dot(x,x),conf)
+    q=(1.+math.tanh(2.*perceptron483(w,z)))/2
+    return 1.-q if name=="invertgate"else q
+def score483(mode,name,w,x,h,p,read):
+    flat=sum(x,[])
+    tag=sum(h,[])
+    f=features483(mode,name,flat,p,sum(read,[]))
+    u=[perceptron483(w,z)for z in f]
+    g=[1.]*40 if name=="constant" else scale482(mode,name,flat,u)
+    d=pairing483(flat,tag,g,name)
+    dev=change483(mode,flat,d,name)
+    impact=dot(flat,[q*v for q,v in zip(tag,dev)])
+    dev=[dev[k:k+10]for k in range(0,40,10)]
+    c=read481([[a*b for a,b in zip(line,q)]for line,q in zip(x,dev)],read)
+    return .45*amount483(mode,name,flat,tag,f[0][2],w),dev,[dot(flat,tag),dot(flat,g),dot(flat,flat),f[0][2],*g],c,impact,f
+
+def candidate483(M,V,R,cap):
+    # Maximize 1+t with M+Vw>=t and symmetric bounds on w and Rw.
+    n=len(V[0])
+    k=2*n+1
+    rules=[]
+    for j in range(n):
+        unit=[float(i==j)for i in range(n)]
+        rules.append((unit,cap))
+    rules.extend((row,1.)for row in R)
+    for row,b in list(rules):
+        rules.append(([-v for v in row],b))
+    num=len(rules)+3
+    cols=[k+i for i in range(num)]
+    def add_slack(i,row,b):
+        coef=row+[float(j==i)for j in range(num)]
+        return coef+[max(b,0.)]
+    tab=[add_slack(i,row+[-v for v in row]+[0.],b)for i,(row,b)in enumerate(rules)]
+    for j,row in enumerate(V):
+        tab.append(add_slack(len(tab),[-v for v in row]+list(row)+[1.],M[j]+1.))
+    obj=[0.]*(k+num+1)
+    obj[k-1]=-1.
+    for _ in range(384):
+        choices=[i for i,v in enumerate(obj[:-1])if v< -1.e-11 and i not in cols]
+        if not choices:break
+        c=min(choices,key=lambda a:(obj[a],a))
+        valid=[i for i,r in enumerate(tab)if r[c]>1.e-10]
+        if not valid:break
+        b=min(valid,key=lambda a:(max(tab[a][-1],0.)/tab[a][c],cols[a]))
+        pivot=tab[b][c]
+        lead=[v/pivot for v in tab[b]]
+        for i,r in enumerate(tab):
+            factor=r[c]
+            if i!=b and factor:
+                tab[i]=[v-factor*w for v,w in zip(r,lead)]
+                tab[i][c]=0.
+        obj=[u-obj[c]*v for u,v in zip(obj,lead)]
+        obj[c]=0.
+        cols[b]=c
+        tab[b]=lead
+    chosen=[0.]*(num+k)
+    for i,r in zip(cols,tab):chosen[i]=r[-1]
+    w=[a-b for a,b in zip(chosen[:n],chosen[n:k-1])]
+    dual=obj[k:-1]
+    q=[max(0.,v)for v in dual[-3:]]
+    j=n+len(R)
+    z=[dual[n+i]-dual[j+n+i]for i in range(len(R))]
+    return w,q,z
+
+def certify483(M,vectors,R,rad,actual):
+    # Each column is one independently chosen score (possibly a feature group).
+    cap=20.*rad
+    V=list(zip(*vectors))
+    assert len(R[0])==len(vectors) and len(V)==3
+    if actual>1.e-9 or min(M)>1.e-9:return "possible"
+    def verdict(upper):
+        assert upper>=actual-1.e-9
+        return "excluded"if upper< -1.e-9 else None
+    if val:=verdict(min(m+cap*sum(map(abs,row))for m,row in zip(M,V))):return val
+    if not cap:return "unknown"
+    w,q,z=candidate483(M,V,R,cap)
+    if not all(map(math.isfinite,w+q+z)):return "unknown"
+    scale=max(1.,max(map(abs,w))/cap,max(abs(dot(row,w))for row in R))
+    w=[v/scale for v in w]
+    assert max(map(abs,w))<=cap+1.e-10 and max(abs(dot(row,w))for row in R)<=1.+1.e-10
+    low=min(m+dot(row,w)for m,row in zip(M,V))
+    if sum(q)>0.:
+        q=[v/sum(q)for v in q]
+        high=dot(q,M)+sum(map(abs,z))+cap*sum(abs(dot(q,v)-dot(z,r))for v,r in zip(vectors,zip(*R)))
+        assert high>=low-1.e-9
+        if val:=verdict(high):return val
+    return "possible"if low>1.e-9 else "unknown"
+
+def sat483(x,h,g,f,pred,y,ids,gaps,vectors,amount):
+    vectors=[[amount*v for v in row]for row in vectors]
+    keep=[i for i,v in enumerate(x)if v>0.]
+    tag=[v-dot(x,h)for v in h]
+    R=[[(tag[i]*((i==j)-x[j])-x[j]*tag[j])/4 for j in keep]for i in keep]
+    active=[g[j]for j in keep]
+    amp=max(.05,max(abs(dot(row,active))for row in R))
+    actual=[m+dot(v,g)/amp for m,v in zip(gaps,zip(*vectors))]
+    equal(actual,[pred[y]-pred[j]for j in ids])
+    vw=[vectors[j]for j in keep]
+    keys=[f[j]for j in keep]
+    bunch={}
+    for i,key in enumerate(keys):bunch.setdefault(key,[]).append(i)
+    def bind(z):return [sum(z[j]for j in idx)for idx in bunch.values()]
+    margin=min(actual)
+    rad=(max(active)-min(active))/2
+    a=certify483(gaps,vw,R,1.,margin)
+    if a=="excluded":return [a]*3
+    b=certify483(gaps,vw,R,rad,margin)
+    c=certify483(gaps,list(zip(*map(bind,zip(*vw)))),[bind(row)for row in R],1.,margin)if len(bunch)!=len(keep)else a
+    return [a,b,c]
+
+def certify482(gaps,vectors,r,l,u,actual_gap=None):
+    assert 0.<=r<=1.+1.e-12 and -1.-1.e-12<=l-r and u+r<=1.+1.e-12 and l<=u
+    total=[sum(v[j]for v in vectors)for j in range(3)]
+    low=-1. if actual_gap is None else actual_gap
+    high=1.
+    def test(q):
+        nonlocal low,high
+        vec=[max(v,0.)for v in q]
+        assert sum(vec)>0.
+        q=[v/sum(vec)for v in vec]
+        d=[dot(q,v)for v in vectors]
+        s=dot(q,total)
+        a=u if s>0 else l
+        high=min(high,dot(q,gaps)+a*s+r*sum(map(abs,d)))
+        choice=[a+r*(int(x>0)-int(x<0))for x in d]
+        assert all(l-r-1.e-12<=z<=u+r+1.e-12 for z in choice)
+        low=max(low,min(gaps[j]+sum(v[j]*c for v,c in zip(vectors,choice))for j in range(3)))
+        assert low<=high+1.e-10
+        return "possible"if low>1.e-9 else "excluded"if high< -1.e-9 else None
+    units=[(1.,0.,0.),(0.,1.,0.),(0.,0.,1.)]
+    for q in units:
+        if val:=test(q):return val
+    lines=units+[total]+vectors
+    for k,(a,b,c)in enumerate(lines):
+        for x,y,z in lines[:k]:
+            cross=(b*z-c*y,c*x-a*z,a*y-b*x)
+            norm=sum(cross)
+            if norm:
+                q=[v/norm for v in cross]
+                if all(math.isfinite(v)and v>= -1.e-10 for v in q):
+                    if val:=test(q):return val
+    for j in range(33):
+        for k in range(33-j):
+            if val:=test([j,k,32-j-k]):return val
+    return "unknown"
+
+
+def shifted483(x,h,frac):
+    cum=[0.]
+    for a in x:cum.append(cum[-1]+a)
+    parts=list(zip(cum,cum[1:]))
+    out=[]
+    for (a,b),w in zip(parts,x):
+        if not w:out.append(0.);continue
+        lengths=[sum(max(0.,min(b,v+s)-max(a,u+s))for s in (frac-1.,frac))for u,v in parts]
+        assert abs(sum(lengths)-w)<1.e-10
+        out.append(dot(lengths,h)/sum(lengths)if sum(lengths)else 0.)
+    assert abs(dot(out,x)-dot(h,x))<1.e-10
+    return out
+def answer483(mode,x,h,g,read,role,amount=1.):
+    d=change483(mode,x,pairing483(x,h,g,role),role)
+    out=[sum(a*(1.+.45*amount*v)*r[k]for a,v,r in zip(x,d,read))for k in range(4)]
+    rank(out)
+    return out
+def bound483(mode,x,h,g,table,p,y,pred,f,amount=1.):
+    ids=[j for j in range(4)if j!=y]
+    gaps=[p[y]-p[j]for j in ids]
+    b=dot(x,h)
+    dev=[[(a-b)*(r[y]-r[j]-m)for j,m in zip(ids,gaps)]for a,r in zip(h,table)]
+    L=[dot(x,v)for v in zip(*dev)]
+    vectors=[[.45*w*(z-u)/4 for z,u in zip(r,L)]for w,r in zip(x,dev)]
+    equal([sum(v)for v in zip(*vectors)],[0.]*3)
+    if mode!="interaction":return sat483(x,h,g,f,pred,y,ids,gaps,vectors,amount)
+    actual=[m+dot(v,g)for m,v in zip(gaps,zip(*vectors))]
+    equal(actual,[pred[y]-pred[j]for j in ids])
+    active=[a for w,a in zip(x,g)if w>0.]
+    grouped={}
+    for key,v in zip(f,vectors):
+        grouped[key]=[a+b for a,b in zip(grouped.get(key,[0.]*3),v)]
+    lower=min(actual)
+    d=(max(active)-min(active))/2
+    c=(max(active)+min(active))/2
+    out=[certify482(gaps,vectors,1.,0.,0.,lower),
+         certify482(gaps,vectors,d,c,c,lower),
+         certify482(gaps,list(grouped.values()),1.,0.,0.,lower)]
+    assert out[0]!="excluded"or "possible"not in out[1:]
+    return out
+
+def ceiling483(x,table,p,y):
+    # Any normalized reweighting with ratios in [.55,1.45].
+    # On the positive support all such directions a satisfy Qa=a.
+    ids=[j for j in range(4)if j!=y]
+    m=[p[y]-p[j]for j in ids]
+    active=[i for i,u in enumerate(x)if u>0.]
+    V=[[.45*x[i]*(table[i][y]-table[i][j]-v)for j,v in zip(ids,m)]for i in active]
+    Q=[[(i==j)-x[j]for j in active]for i in active]
+    return certify483(m,V,Q,.05,min(m))
+
+def diagnose483(stats,mode,i,t,x,h,read,p,y,pred,g,f,w):
+    x,h,table=sum(x,[]),sum(h,[]),sum(read,[])
+    def gate(key):return amount483(mode,key,x,h,f[0][2],w)
+    wt=gate("live")
+    close(pred,answer483(mode,x,h,g,table,"live",wt))
+    u,z=rank(p),rank(pred)
+    active=[j for j,m in enumerate(x)if m>0.]
+    pure=len(active)<=2 and all(max(table[j])==1. for j in active)
+    stats["pure_two"]+=pure
+    stats["pure_two_miss"]+=pure and u!=y
+    stats["pure_two_change"]+=pure and u!=z
+    if pure and mode=="interaction"and sorted(p)[-1]-sorted(p)[-2]>1.e-10:assert u==z
+    stats["now_fixed"]+=u!=y==z
+    stats["now_lost"]+=u==y!=z
+    stats["now_edit"]+=tv468(p,pred)>1.e-6
+    stats["changes"]+=u!=z
+    stats["tv"]+=tv468(p,pred)
+    ranks=[]
+    rotation={"half":.5,"quarter":.25}
+    controls=["independent","half","quarter","tagonly","scoreonly","tagcenter","scorecenter","raw"]
+    if mode!="interaction":
+        controls+=["fixed","minority"]
+        if mode=="gated":
+            controls+=["always","invertgate","flatgate","nohistory"]
+            stats["gate_sum"]+=wt
+            stats["gate_lo"]=min(stats.get("gate_lo",1.),wt)
+            stats["gate_hi"]=max(stats["gate_hi"],wt)
+            stats["gate_diff"]+=abs(wt-gate("nohistory"))
+            stats["gate_larger"]+=wt>gate("nohistory")+1.e-6
+            stats["gate_smaller"]+=wt<gate("nohistory")-1.e-6
+            stats["gate_weak"]+=wt<.1
+            stats["gate_strong"]+=wt>.9
+            stats["gate_atmiss"if u!=y else "gate_athit"]+=wt
+        weights=pairing483(x,h,g,"live")
+        L=max(.05,max(abs(a-dot(x,weights))for a,v in zip(weights,x)if v>0.))
+        stats["saturated"]+=L>.05
+        stats["mean_mult"]+=1./L
+        for name,turn in rotation.items():
+            d=pairing483(x,shifted483(x,h,turn),g,"live")
+            b=dot(x,d)
+            if max(abs(a-b)for v,a in zip(x,d)if v>0.)>L+1.e-10:
+                stats[name+"_out"]+=1
+                continue
+            q=[sum(a*(1.+.45*wt*(v-b)/L)*r[k]for a,v,r in zip(x,d,table))for k in range(4)]
+            stats[name+"_aligned_n"]+=1
+            stats[name+"_aligned_gain"]+=loss(q,y)-loss(pred,y)
+            stats[name+"_aligned_fixed"]+=rank(q)!=y==z
+            stats[name+"_aligned_lost"]+=rank(q)==y!=z
+    for role in controls:
+        tag=shifted483(x,h,rotation[role])if role in rotation else h
+        q=answer483(mode,x,tag,g,table,"live"if role in rotation else role,gate(role))
+        if role=="independent":close(p,q)
+        k=rank(q)
+        ranks.append(k)
+        stats[role+"_fixed"]+=k!=y==z
+        stats[role+"_lost"]+=k==y!=z
+        stats[role+"_repeat"]+=k==z==y!=u
+        stats[role+"_gain"]+=loss(q,y)-loss(pred,y)
+        stats[role+"_tv"]+=tv468(pred,q)
+    if u!=z:stats.setdefault("paired_events",[]).append([1+i//8,1+i%8,t+1,y,u,z,*ranks])
+    if u==y:return
+    stats["miss"]+=1
+    a,b,c=bound483(mode,x,h,g,table,p,y,pred,f,wt)
+    for k,v in zip(("reach","interval","tied"),(a,b,c)):
+        stats[k+"_"+v]+=1
+    if mode!="interaction":
+        upper=ceiling483(x,table,p,y)
+        if mode=="gated":
+            always=answer483(mode,x,h,g,table,"always")
+            full=bound483(mode,x,h,g,table,p,y,always,f)[0]
+            stats["full_"+full]+=1
+            stats["blocked_by_gate"]+=full=="possible"and a=="excluded"
+            assert full!="excluded"or a!="possible"
+        stats["cap_"+upper]+=1
+        stats["cap_only"]+=upper=="possible"and a=="excluded"
+        stats["interval_missed"]+=a=="possible"and b=="excluded"
+        stats["assignment_missed"]+=b=="possible"and z!=y
+        assert upper!="excluded"or "possible"not in (a,b,c)
+    if a=="possible":
+        stats["reachable_fixed"]+=z==y
+        stats["pure_two_possible"]+=pure
+        assert mode!="interaction"or not pure
+    if a!="excluded":
+        gap=lambda q:q[y]-max(v for j,v in enumerate(q)if j!=y)
+        stats.setdefault("cases",[]).append([1+i//8,1+i%8,t+1,y,u,z,gap(p),gap(pred),a,b,c])
+
+def trace483(z,i,rows,bank,stats,mode,stem,role,key,borrow=None):
+    reset,rec=bank
+    at=z["checks"][i][0]
+    name=role.removeprefix("fit")
+    w=z["switch"][mode+"_weights"][name if name!=role else "live"]
+    full=True
+    tag=[0.]*(40 if full else 10)
+    stream=[]
+    previous=None
+    diag=stats if role=="live" and key=="switch" else None
+    for t,(row,(_,_,_,states,sizes,outs,obs,read))in enumerate(zip(rows,rec,strict=True)):
+        k0=int(name=="noverify")
+        cur,mass,p=states[k0],sizes[k0],outs[k0]
+        if t==at and name!="zero":
+            a,b=mass481(cur,full),mass481(states[1],full)
+            tag=[(x-y)/(x+y)if x+y else 0. for x,y in zip(a,b)]
+            if name=="flip":tag=[-v for v in tag]
+            if name=="roll":tag=[tag[j//10*10+(j-1)%10]for j in range(len(tag))]
+        if t>at:
+            cur,mass,p=advance_scalar476(z,i,t,previous,None,reset,obs,read)
+            if name!="static":
+                tag=carry481(previous,reset,obs,mass,tag,cur,full,diag)
+        assert max(map(abs,tag))<=1.+1.e-10
+        x=list(map(vis469,cur[0]))
+        h=[tag[j:j+10]for j in range(0,40,10)]if full else [tag]*4
+        eta,dev,f,c,effect,u=score483(mode,name,w,x,h,p,read)
+        if t<=at or (name=="skipfirst"and t==at+1)or (name=="pulse"and t!=at+1):eta=0.
+        if name=="reverse":eta=-eta
+        factor=[[1.+eta*a for a in v]for v in dev]
+        if name=="held":factor=borrow[t]
+        stream.append(factor)
+        assert min(map(min,factor))>=.1-1.e-10 and max(map(max,factor))<=1.9+1.e-10
+        updated=[[v*mult[k]for v,k in zip(line,LAB469)]for line,mult in zip(cur[0],factor)]
+        denom=sum(map(sum,updated))
+        if name=="held":updated=[[v/denom for v in line]for line in updated]
+        else:assert abs(denom-1.)<1.e-10
+        xp=list(map(vis469,updated))
+        pred=read481(xp,read)
+        if name!="held":
+            close(pred,[a+eta*d for a,d in zip(p,c)])
+            assert abs(sum(dot(u,v)for u,v in zip(xp,h))-f[0]-eta*effect)<1.e-10
+        if name not in ("held","open","cut"):
+            cur=(updated,*cur[1:])
+            if name=="pastonly":pred=p
+        elif name=="cut" and t!=at+1:pred=p
+        if diag is not None and t>at:
+            close(p,row["p"]["pastonly_"+stem])
+            diagnose483(stats,mode,i,t,x,h,read,p,row["y"],pred,f[4:],u,w)
+        previous=cur
+        goal=row["p"][key]
+        close(pred,goal)
+        err=max(abs(a-b)for a,b in zip(pred,goal))
+        if role=="live":
+            note=[*state_scalar476(cur,reset),*tag,*f,eta,mass]
+            log=z["switch"][mode+"_log"][i][t]
+            equal(note,log)
+            err=max(err,max(abs(a-b)for a,b in zip(note,log)))
+        stats["err"]=max(stats["err"],err)
+    return stream
+def verify483(z,i,rows,stats,mode,stem):
+    bank=bank_scalar476(z,i,rows,False)
+    reset,rec=bank
+    j=rec[-1][1]
+    at=z["checks"][i][0]
+    assert j==-1 or at<j<=17
+    assert all(z["switch"][k+"_events"][i]==j for k in ("fork","quad","signed",*SPECS477))
+    trace476(z,i,rows,bank,stats,"fork","a476","live","fork476")
+    trace476(z,i,rows,bank_scalar476(z,i,rows,True),stats,"quad","b476","live","quad476")
+    prev=Counter()
+    trace_c476(z,i,rows,bank,prev,"signed","c476","live","signed476")
+    items=source477(z,i,bank)
+    for title,ext in SPECS477.items():
+        trace={"source":trace_a477,"bind":trace_b477,"latent":trace_latent477}[title]
+        trace(z,i,rows,bank,items,prev,title,ext,"live",title+"477")
+    stats["err"]=max(stats["err"],prev["err"])
+    for title,ext in SPECS478.items():
+        trace478(z,i,rows,bank,prev,title,ext,"live",title+"478")
+    stats["err"]=max(stats["err"],prev["err"])
+    for title,ext in SPECS479.items():
+        trace479(z,i,rows,bank,prev,title,ext,"live",title+"479")
+    stats["err"]=max(stats["err"],prev["err"])
+    for title,ext in SPECS480.items():
+        trace480(z,i,rows,bank,prev,title,ext,"live",title+"480")
+    stats["err"]=max(stats["err"],prev["err"])
+    for title,ext in SPECS481.items():
+        trace481(z,i,rows,bank,prev,title,ext,"live",title+"481")
+    stats["err"]=max(stats["err"],prev["err"])
+    for title,ext in SPECS482.items():
+        trace482(z,i,rows,bank,prev,title,ext,"live",title+"482")
+    stats["err"]=max(stats["err"],prev["err"])
+    for title,ext in SPECS483.items():
+        key="switch"if title==mode else title+"483"
+        audit=stats if title==mode else Counter()
+        stream=trace483(z,i,rows,bank,audit,title,ext,"live",key)
+        if title==mode:
+            for role in roles483(title):
+                trace483(z,i,rows,bank,audit,title,ext,role,role+"_"+ext,stream)
+        stats["err"]=max(stats["err"],audit["err"])
+        if title==mode:break
+    first=rows[at+1]["p"]
+    same=rank(first["switch"])==rank(first["skipfirst_"+stem])
+    stats["same_hist"]+=same
+    stats["histories"]+=1
+    delta=net=0.
+    assert len(rows)>at+2
+    for t,(row,(e,_,_,states,sizes,outs,obs,read))in enumerate(zip(rows,rec)):
+        p=row["p"]
+        v=p["conditional473"]
+        live=p["switch"]
+        h=p["held_"+stem]
+        past=p["pastonly_"+stem]
+        for k in ("zero","constant","independent"):close(p[k+"_"+stem],v)
+        close(p["cut_"+stem],live if t==at+1 else v)
+        if t<=at:
+            close(live,v)
+            for role in roles483(mode):
+                close(p[role+"_"+stem],p["skip_a475"]if role=="noverify"else v)
+            row["groups"].append("previous")
+            continue
+        row["groups"].extend(["affected","immediate"if t==at+1 else "passed","affected_bad"if z["damage"][i]else "affected_clean","active_linked"if "linked"in row["groups"]else "active_pure"])
+        y=row["y"]
+        won=rank(live)==y
+        stats["affected_n"]+=1
+        if t==at+1:
+            close(p["skipfirst_"+stem],v)
+            for key in ("held","open","pulse"):close(p[key+"_"+stem],live)
+            close(past,v)
+        else:
+            row["groups"].append("neg"if e< -1.e-10 else "pos"if e>1.e-10 else "flat")
+            stats["trials"]+=1
+            if same:
+                q=p["skipfirst_"+stem]
+                net+=int(won)-int(rank(q)==y)
+                delta+=loss(q,y)-loss(live,y)
+                stats["same_n"]+=1
+                stats["same_fixed"]+=won and rank(q)!=y
+                stats["same_lost"]+=not won and rank(q)==y
+                stats["same_delta"]+=loss(q,y)-loss(live,y)
+            interaction=.5*sum(abs(a-b-c+d)for a,b,c,d in zip(live,h,past,v))
+            stats["interaction"]+=interaction
+            stats["peak_interaction"]=max(stats["peak_interaction"],interaction)
+            stats["carry_6"]+=tv468(live,h)>1.e-6
+            stats["past_6"]+=tv468(past,v)>1.e-6
+            code="".join("1" if rank(q)==y else "0"for q in (v,h,past,live))
+            stats["match_"+code]+=1
+            stats["both_fix"]+=code=="0011"
+            stats["both_loss"]+=code=="1100"
+        stats["changed_6"]+=tv468(live,v)>1.e-6
+        stats["lost"]+=rank(v)==y and not won
+    if same:
+        stats["same_mean_net"]+=net/(len(rows)-at-2)
+        stats["same_mean_delta"]+=delta/(len(rows)-at-2)
+        stats["same_better"]+=delta>1.e-10
+        stats["same_worse"]+=delta< -1.e-10
+def conditional483(rows,stats,stem):
+    groups={}
+    for name in ("far","neg","pos","flat","affected","passed"):
+        rr=[r for r in rows if name in r["groups"]]
+        tab={}
+        for k in ("skip_a475","switch","held_"+stem,"fitopen_"+stem,"adjust","adapter"):
+            pairs=[(r["p"]["conditional473"],r["p"][k],r["y"])for r in rr]
+            tab[k]=[len(rr),sum(rank(a)==y!=rank(b)for a,b,y in pairs),sum(rank(b)==y!=rank(a)for a,b,y in pairs),sum(loss(b,y)-loss(a,y)for a,b,y in pairs)]
+        groups[name]=tab
+    for k,v in groups["far"].items():
+        equal(v,fold([groups[n][k]for n in ("neg","pos","flat")]))
+        equal(v,groups["passed"][k])
+    stats["comparison"]=groups
+    assert sum(stats["match_"+format(k,"04b")]for k in range(16))==groups["far"]["switch"][0]==stats["trials"]
+    assert stats["affected_n"]==stats["trials"]+stats["histories"]==groups["affected"]["switch"][0]
+    assert sum(stats["reach_"+v]for v in ("possible","excluded","unknown"))==stats["miss"]
+    assert stats["now_fixed"]<=stats["reach_possible"]+stats["reach_unknown"]
+    for k in ("tied","interval"):
+        assert sum(stats[k+"_"+v]for v in ("possible","excluded","unknown"))==stats["miss"]
+    assert (stats["independent_fixed"],stats["independent_lost"])==(stats["now_fixed"],stats["now_lost"])
+
+def series483(rows,groups,mode):
+    # Same fixed recipe on all subsequent independently generated batches of this round.
+    repeat={}
+    for name,ext in SPECS483.items():
+        key="switch"if name==mode else name+"483"
+        def values(k):return groups["all"]["scores"][k]
+        def score(i,k):return groups["wire"+str(i)]["scores"][k][2]
+        a=values(key)
+        omit=margins(groups,key)
+        def pair(k):
+            fixed=lost=0
+            for row in rows:
+                t=row["y"]
+                main=row["cached"][key][0]
+                other=row["cached"][k][0]
+                fixed+=main==t!=other
+                lost+=main!=t==other
+            assert a[2]-values(k)[2]==fixed-lost
+            diffs=[score(j,key)-score(j,k)for j in range(8)]
+            assert sum(diffs)==fixed-lost
+            triple=[a[j]-values(k)[j]for j in range(3)]
+            margin=min(triple+[omit[k][j]for j in range(3)])
+            return [int(fixed),int(lost),min(sum(diffs)-v for v in diffs),values(k)[6]-a[6],margin]
+        menu=["conditional473","held_"+ext,"fitopen_"+ext,"skipfirst_"+ext,"fitnodir_"+ext,"scoreonly_"+ext,"fitscoreonly_"+ext,"fittagcenter_"+ext,"fitscorecenter_"+ext,"plain_"+ext,"spread482","ranking482","absolute482","adjust","phase112","stage_full","adapter"]
+        if name!="interaction":menu+=["fixed_"+ext,"minority_"+ext,"interaction483"]
+        if name=="gated":menu+=["normalized483","always_"+ext,"fitflatgate_"+ext,"fitnohistory_"+ext]
+        block={k:pair(k)for k in menu}
+        repeat[name]=[a[2],block]
+        if name==mode:break
+    return repeat
+
+STAGE469="stage_full stage_first stage_drop stage_inverse stage_wire phase112".split()
+SWITCH470="switch_full switch_drop switch_inverse switch_erase switch_alternate".split()
+
+def grade470(z,rows,out):
+    channels461(z,rows,Counter())
+    assert z["interaction"]["name"]=="two_bit" and z["early"]["method"]=="hedge" and z["stage"]["method"]=="track"
+    stats=Counter()
+    e=z["switch"]
+    assert all(len(e[k])==20 and all(len(x)==64 for x in e[k])for k in ("tags","restored"))
+    assert len(e["hist"])==len(z["stage"]["init"])==len(z["stage"]["prior"])==64
+    extra=["phase_a469","fold469","fold_first469","fold_drop469","fold_inverse469","answer_mean469","answer_odds469","static469","anti469","remove469","reflect469","adaptive_full469"]
+    mode=e["method"]
+    specs={"fork":"a476","quad":"b476","signed":"c476"}
+    suffix=SPECS483[mode]
+    active="forecast_a472"
+    walker="phase_b472"
+    past_key="past474"
+    new=[k for k in SWITCH470 if k!="switch_full"]
+    new+="persist_a470 full_a470 revisit_b470 reset_half470 remove_b470 reflect_b470 compact_b470 full_b470 pooled_c470 reverse_c470 flat_c470 retain_c470 remove_c470 reflect_c470 ordered470 dense470 retain471 remove471 reflect471 reverse471".split()
+    new+="evidence471 dense_a471 flat_b471 opposite_b471 null_b471 null_flat471 mean_b471 mean_flat471 invert_b471 own_b471 own_flat471 own_null471 own_null_flat471".split()
+    new+="common_b471 reverse_cell471 all_cell471 none_cell471 null_cell471 mean_cell471 invert_cell471 cells_c471".split()
+    new+="fixed472 reverse472 always472 ignore472 mean472 null472 inverse472 carry472 output472".split()
+    new+="forecast_a472 remember_b472 walk_b472 locked_b472 equal_b472 opposite_b472 scrub_b472 uniform_b472 out_b472".split()
+    new+="phase_b472 fixed_c472 reverse_c472 remember_c472 walk_c472 scrub_c472 uniform_c472 terminal_c472 out_c472".split()
+    new+="merge472 fixed_a473 reverse_a473 remember_a473 walk_a473 static_a473 terminal_a473 output_a473".split()
+    new+="conditional473 frozen_b473 reverse_b473 recent_b473 permuted_b473 static_b473 output_b473".split()
+    new+="edge473 frozen_c473 negative_c473 last_c473 scramble_c473 swap_c473 mean_c473 output_c473 shared_c473".split()
+    new+="transfer473 zero_a474 reverse_a474 no_check_a474 erase_a474 start_a474 static_a474 output_a474".split()
+    single_key="single474"
+    new+="past474 zero_b474 reverse_b474 no_check_b474 erase_b474 start_b474 unlimited_b474 output_b474 record0_b474 record1_b474 record2_b474 record3_b474".split()
+    assert set(e["single_weights"])=={"live","unlimited","start"}
+    stats["single_grad"]=grad_test(e["single_training"],e["single_weights"])
+    for k in ("single_tags","single_restored"):
+        assert len(e[k])==20 and all(len(x)==64 for x in e[k])
+    new+="single474 still_c474 inverse_c474 erase_c474 start_c474 no_check_c474 short_c474 phase_c474 output_c474 initial_c474 shared_c474".split()
+    assert set(e["speed_weights"])=={"live","start","shared"}
+    stats["speed_grad"]=grad_test(e["speed_training"],e["speed_weights"])
+    for k in ("speed_tags","speed_restored"):
+        assert len(e[k])==20 and all(len(x)==64 for x in e[k])
+    new.append("speed474")
+    for active_method,ext in (("one","a475"),("plane","b475"),("local","c475")):
+        new.extend(v+"_"+ext for v in ("zero","reverse","rotate","cut","output","refit"))
+        ww=e[active_method+"_weights"]
+        expected={"live","output"}
+        if active_method=="plane":
+            expected.add("fixed")
+            new+=["fixed_b475","locked_b475"]
+        if active_method=="local":
+            expected.add("learn")
+            new+=["plain_c475","learn_c475","euclid_c475"]
+        assert set(ww)==expected
+        stats[active_method+"_grad"]=grad_test(e[active_method+"_training"],ww)
+        for k in ("tags","restored"):
+            values=e[active_method+"_"+k]
+            assert len(values)==20 and all(len(x)==64 for x in values)
+        new.append(active_method+"475")
+    new.append("skip_a475")
+    for title,ext in specs.items():
+        new.extend(role+"_"+ext for role in roles476(title))
+        ww=e[title+"_weights"]
+        assert set(ww)==({"live","output","additive"}if title=="quad"else {"live","held","raw","noverify","noobs"}if title=="signed"else {"live","output"})
+        stats[title+"_grad"]=grad_test(e[title+"_training"],ww)
+        assert all(len(e[title+"_"+k])==64 for k in ("log","events","corrected","train_events"))
+        assert all(-1<=j<=17 for j in e[title+"_train_events"])
+        stats[title+"_train_n"]=sum(j>=0 for j in e[title+"_train_events"])
+        for k in ("tags","restored"):
+            tags=e[title+"_"+k]
+            assert len(tags)==20 and all(len(x)==64 for x in tags)
+        new.append(title+"476")
+    for title,ext in SPECS477.items():
+        new.extend(role+"_"+ext for role in roles477(title) if role not in ("first","last"))
+        assert set(e[title+"_weights"])==set(fits477(title))
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        for k in ("events","corrected","train_events"):
+            assert e[title+"_"+k]==e["signed_"+k] and len(e[title+"_"+k])==64
+        assert len(e[title+"_log"])==64 and all(len(row)==20 for row in e[title+"_log"])
+        for k in ("tags","restored"):
+            tags=e[title+"_"+k]
+            assert len(tags)==20 and all(len(x)==64 for x in tags)
+        stats[title+"_train_n"]=sum(j>=0 for j in e[title+"_train_events"])
+        stats[title+"_train_first"]=sum(j>=0 for j in e[title+"_train_events"][:32])
+        new.append(title+"477")
+    for title,ext in SPECS478.items():
+        new.extend(role+"_"+ext for role in roles478(title))
+        assert set(e[title+"_weights"])==set(fits478(title))
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        assert len(e[title+"_log"])==64 and all(len(row)==20 for row in e[title+"_log"])
+        assert len(e[title+"_train_at"])==64 and all(2<=v<=16 for v in e[title+"_train_at"])
+        for k in ("tags","restored"):
+            tags=e[title+"_"+k]
+            assert len(tags)==20 and all(len(x)==64 for x in tags)
+        if title==mode:break
+        new.append(title+"478")
+    for title,ext in SPECS479.items():
+        new.extend(role+"_"+ext for role in roles479(title))
+        assert set(e[title+"_weights"])==set(fits479(title))
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        assert len(e[title+"_log"])==64 and all(len(row)==20 for row in e[title+"_log"])
+        assert len(e[title+"_train_at"])==64 and all(2<=v<=16 for v in e[title+"_train_at"])
+        for k in ("tags","restored"):
+            tags=e[title+"_"+k]
+            assert len(tags)==20 and all(len(x)==64 for x in tags)
+        if title==mode:break
+        new.append(title+"479")
+    for title,ext in SPECS480.items():
+        new.extend(role+"_"+ext for role in roles480(title))
+        assert set(e[title+"_weights"])==set(fits480(title))
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        assert len(e[title+"_log"])==64 and all(len(row)==20 for row in e[title+"_log"])
+        assert len(e[title+"_train_at"])==64 and all(2<=v<=16 for v in e[title+"_train_at"])
+        for k in ("tags","restored"):
+            tags=e[title+"_"+k]
+            assert len(tags)==20 and all(len(x)==64 for x in tags)
+        if title==mode:break
+        new.append(title+"480")
+    for title,ext in SPECS481.items():
+        new.extend(role+"_"+ext for role in roles481(title))
+        assert set(e[title+"_weights"])==set(fits481(title))
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        assert len(e[title+"_log"])==64 and all(len(row)==20 for row in e[title+"_log"])
+        assert len(e[title+"_train_at"])==64 and all(2<=v<=16 for v in e[title+"_train_at"])
+        for k in ("tags","restored"):
+            tags=e[title+"_"+k]
+            assert len(tags)==20 and all(len(x)==64 for x in tags)
+        if title==mode:break
+        new.append(title+"481")
+    for title,ext in SPECS482.items():
+        new.extend(role+"_"+ext for role in roles482(title))
+        assert set(e[title+"_weights"])==set(fits482(title))
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        assert len(e[title+"_log"])==64 and all(len(row)==20 for row in e[title+"_log"])
+        assert len(e[title+"_train_at"])==64 and all(2<=v<=16 for v in e[title+"_train_at"])
+        for k in ("tags","restored"):
+            tags=e[title+"_"+k]
+            assert len(tags)==20 and all(len(x)==64 for x in tags)
+        if title==mode:break
+        new.append(title+"482")
+    for title,ext in SPECS483.items():
+        new.extend(role+"_"+ext for role in roles483(title))
+        assert set(e[title+"_weights"])==set(fits483(title))
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        assert len(e[title+"_log"])==64 and all(len(row)==20 for row in e[title+"_log"])
+        assert len(e[title+"_train_at"])==64 and all(2<=v<=16 for v in e[title+"_train_at"])
+        for k in ("tags","restored"):
+            tags=e[title+"_"+k]
+            assert len(tags)==20 and all(len(x)==64 for x in tags)
+        if title==mode:break
+        new.append(title+"483")
+    for title,expected in (("edge",{"online","frozen"}),("transfer",{"live","mean"}),("past",{"live","start"})):
+        assert set(e[title+"_weights"])==expected and len(e[title+"_log"])==64
+        stats[title+"_grad"]=grad_test(e[title+"_training"],e[title+"_weights"])
+        for k in (title+"_tags",title+"_restored"):
+            assert len(e[k])==20 and all(len(x)==64 for x in e[k])
+    assert len(e["conditional_log"])==len(e["conditional_end"])==64
+    for k in ("conditional_tags","conditional_restored","walk_tags","walk_restored","merge_tags","merge_restored","common_tags","common_restored","cell_tags","cell_restored","live_tags","live_restored"):
+        assert len(e[k])==20 and all(len(x)==64 for x in e[k])
+    assert len(e["live"])==len(e["live_last"])==64
+    for i,check in enumerate(z["checks"]):
+        at=check[0]
+        pure=channel_class(z,i)[0]
+        sub=rows[20*i:20*(i+1)]
+        g="pure"if pure else "linked"
+        assert len(e["hist"][i])==len(e["live"][i])==20
+        for t,row in enumerate(sub):
+            row["groups"].append(g+("_head" if t<at else "_check"if t==at else "_tail"))
+            p=row["p"]
+            for k,h in (("switch","switch_check"),("stage","stage_check"),("common_b471","check_b471"),("cells_c471","check_c471"),("evidence471","check_a471"),("null472","ignore472"),("ignore472","null_b471")):
+                close(p[k],p[h])
+            if not z["damage"][i]:close(p["switch"],p["repair_switch"])
+            close(p[walker],p["phase_check472"])
+            close(p[active],p["forecast_check472"])
+            if t<=at+2 or pure:
+                for key in ("fixed472","reverse472"):close(p[active],p[key])
+            if t<=at+1 or pure:
+                for key in ("flat_b471","common_b471","cells_c471","always472","ignore472","inverse472","carry472","mean472","output472"):
+                    close(p[active],p[key])
+            w=e["live"][i][t][0]
+            close(p["output472"],[w*x+(1-w)*y for x,y in zip(p["always472"],p["ignore472"])])
+            close(p["merge472"],p["merge_check472"])
+            for key in ("conditional","edge","transfer"):
+                close(p[key+"473"],p[key+"_check473"])
+            for key in ("erase_a474","zero_a474","frozen_c473"):
+                close(p[key],p["conditional473"])
+            if t==0:
+                for k in ("static","start","reverse","no_check"):
+                    close(p[k+"_a474"],p[past_key])
+            close(p[past_key],p["past_check474"])
+            close(p[single_key],p["single_check474"])
+            close(p["speed474"],p["speed_check474"])
+            for name in ("one","plane","local"):close(p[name+"475"],p[name+"_check475"])
+            for title in specs:close(p[title+"476"],p[title+"_check476"])
+            for title in SPECS477:
+                if title==mode:break
+                close(p[title+"477"],p[title+"_check477"])
+            for title in SPECS478:
+                if title==mode:break
+                close(p[title+"478"],p[title+"_check478"])
+            for title in SPECS479:
+                if title==mode:break
+                close(p[title+"479"],p[title+"_check479"])
+            for title in SPECS480:
+                if title==mode:break
+                close(p[title+"480"],p[title+"_check480"])
+            for title in SPECS481:
+                if title==mode:break
+                close(p[title+"481"],p[title+"_check481"])
+            for title in SPECS482:
+                if title==mode:break
+                close(p[title+"482"],p[title+"_check482"])
+            for title in SPECS483:
+                if title==mode:break
+                close(p[title+"483"],p[title+"_check483"])
+        verify483(z,i,sub,stats,mode,suffix)
+    conditional483(rows,stats,suffix)
+    extras=extras467(z)
+    gates=GATES+PREVIOUS466+NEW466+extras+["triplet"]+EARLY468+list(other468("hedge"))+["early"]+STAGE469+extra+["stage"]+new
+    assert len(gates)==len(set(gates))
+    groups,bins=areas(rows,"switch")
+    for k,v in groups.items():
+        if not k.startswith("wire"):out[k]=v
+    out["leave"]=margins(groups,"switch")
+    stats["series"]=series483(rows,groups,mode)
+    s=groups["all"]["scores"]
+    for k,g in s.items():
+        assert g[2]-g[4]+g[5]==s["switch"][2]
+    stats["gates"]=gates
+    stats["margin"]={k:min([s["switch"][j]-s[k][j]for j in range(3)]+out["leave"][k]) for k in gates}
+    stats["adopt"]=all(stats["margin"][k]>0 and s["switch"][6]<s[k][6]for k in gates)
+    keep="conditional473 past474 single474 speed474 one475 plane475 local475 skip_a475 adjust stage_full phase112 adapter merge472 repair_switch switch_check".split()+[k for k in new if k.endswith("483")or k in ("spread482","ranking482","absolute482")or k in ("provenance481","detail481","selective481","fitnodir_c481")or k in ("sharing480","separate480","opposed480")or k in ("motion479","compact479","arrival479","fitshared_b479")or k in ("coupled478","contrast478","split478")or k in ("fork476","quad476","signed476","source477","bind477","latent477")]
+    stats["scores"]={}
+    stats["shifts"]={}
+    tags="all before at later bad clean partial whole pure linked far neg pos previous affected immediate passed affected_clean affected_bad active_pure active_linked ".split()
+    for key in tags:
+        if key not in bins:continue
+        rr=bins[key]
+        stats["shifts"][key]={k:shifts470(rr,k) for k in keep}
+        stats["scores"][key]={k:groups[key]["scores"][k]for k in keep+["switch"]}
+    stats["events"]=[]
+    for index,row in enumerate(rows):
+        i,t=divmod(index,20)
+        at=z["checks"][i][0]
+        p=row["p"]
+        y=row["y"]
+        r=rank(p["switch"])
+        stats["only"]+=r==y and all(rank(p[k])!=y for k in gates)
+        menu=["conditional473","skip_a475","held_"+suffix,"open_"+suffix,"fitopen_"+suffix ,"pastonly_"+suffix,"fitscoreonly_"+suffix,"fitnodir_"+suffix,"adjust","adapter"]
+        if any(rank(p[k])!=r for k in menu):
+            stats["events"].append([1+i//8,1+i%8,at+1,t+1,z["damage"][i],y,r,*[rank(p[k])for k in menu]])
+    stats["by_wire"]=[[groups["wire"+str(i)]["scores"]["switch"][2]-groups["wire"+str(i)]["scores"][k][2]for k in ("adjust","phase112","stage_full","merge472","adapter")]for i in range(8)]
+    return dict(stats)
+
+def analyze(z):
+    out,rows=check_arm(z)
+    out["contrast"]=grade470(z,rows,out)
+    out["question"]=z["switch"]["method"]
+    return out
+paths=[["research/results/rtm-dory2-ambleseaauk-43186edb7/ambleseaauk.json.xz","research/results/rtm-dory2-amberhollowkite-43186edb7/amberhollowkite.json.xz"],["research/results/rtm-dory2-berrycrestlark-bea18e620/berrycrestlark.json.xz","research/results/rtm-dory2-coralcovewren-bea18e620/coralcovewren.json.xz"],["research/results/rtm-dory2-mistedbrookfinch-2e356ed3d/mistedbrookfinch.json.xz","research/results/rtm-dory2-prairiedawntern-2e356ed3d/prairiedawntern.json.xz"]]
+reports=[[analyze(json.loads(lzma.decompress(Path(p).read_bytes()))) for p in pair]for pair in paths]
+for i,pair in enumerate(reports):
+ for n,obj in enumerate(pair):
+  print(chr(65+i),n+1,hashlib.sha256(json.dumps(obj,sort_keys=True,allow_nan=False).encode()).hexdigest())
+def validate483(reports):
+    assert [len(pair)for pair in reports]==[2,2,2]
+    deltas={}
+    evidence={k:[0,0,0,0.]for k in ("neg","pos","flat","far","affected")}
+    for idx,r in enumerate(v for pair in reports for v in pair):
+        i,j=divmod(idx,2)
+        method=("interaction","normalized","gated")[i]
+        stem="_"+"abc"[i]+"483"
+        c=r["contrast"]
+        a=r["all"]["scores"]
+        t=c["shifts"]
+        f=c["scores"]["passed"]
+        assert r["question"]==method and r["all"]["n"]==1280
+        assert len(c["gates"])==len(set(c["gates"]))==(704,735,772)[i]
+        assert c["adopt"]==all(c["margin"][k]>0 and a[k][6]>a["switch"][6]for k in c["gates"])
+        assert r["maxerr"]<1.e-10 and c["err"]<1.e-10 and c[method+"_grad"]<1.e-6
+        assert t["all"]["switch_check"][6]<1.e-10
+        assert t["clean"]["repair_switch"][6]==0 and t["previous"]["conditional473"][6]<1.e-10
+        assert t["all"]["zero"+stem][:5]==t["all"]["conditional473"][:5]
+        for k in ("held","open","pulse","cut"):
+            assert t["immediate"][k+stem][6]<1.e-10
+        assert t["passed"]["cut"+stem][:5]==t["passed"]["conditional473"][:5]
+        n=c["trials"]
+        g=c["scores"]["affected"]
+        n0=c["affected_n"]
+        assert n0==n+64==t["affected"]["conditional473"][0]
+        assert 0<=c["same_hist"]<=64 and c.get("same_n",0)<=n
+        assert c.get("same_better",0)+c.get("same_worse",0)<=c["same_hist"]
+        assert 0<=c["contracted"]<=n0 and 0<=c["collapsed"]<=n0
+        assert c["post_var"]<=c["prior_var"]+1.e-8
+        assert c["miss"]==n0-g["pastonly"+stem][2]
+        assert sum(c.get("reach_"+v,0)for v in ("possible","excluded","unknown"))==c["miss"]
+        for label in ("interval","tied"):
+            assert sum(c.get(label+"_"+k,0)for k in ("possible","excluded","unknown"))==c["miss"]
+        assert c.get("reach_possible",0)+c.get("reach_unknown",0)==len(c.get("cases",[]))
+        assert c["changes"]==len(c.get("paired_events",[]))
+        assert c["now_fixed"]==c["independent_fixed"] and c["now_lost"]==c["independent_lost"]
+        for ctrl in ("zero","constant","independent"):
+            assert t["all"][ctrl+stem][:5]==t["all"]["conditional473"][:5]
+        if i==0:assert not c.get("pure_two_possible",0)
+        if i:
+            assert sum(c.get("cap_"+v,0)for v in ("possible","excluded","unknown"))==c["miss"]
+            assert c.get("cap_only",0)<=c.get("cap_possible",0)
+            assert 0<=c["saturated"]<=n0
+            if i==2:
+                assert sum(c.get("full_"+v,0)for v in ("possible","excluded","unknown"))==c["miss"]
+                assert 0.<=c["gate_lo"]<=c["gate_sum"]/n0+1.e-10<=c["gate_hi"]+2.e-10<=1.+2.e-10
+                assert abs(c["gate_atmiss"]+c["gate_athit"]-c["gate_sum"])<1.e-10
+                assert c["gate_larger"]+c["gate_smaller"]<=n0
+                assert c["gate_weak"]+c["gate_strong"]<=n0
+            for role in ("quarter","half"):
+                assert c.get(role+"_out",0)+c.get(role+"_aligned_n",0)==n0
+        assert n0-c["miss"]+c["now_fixed"]-c["now_lost"]==g["switch"][2]
+        assert [c["now_fixed"],c["now_lost"]]==t["affected"]["pastonly"+stem][2:4]
+        assert t["immediate"]["skipfirst"+stem][:5]==t["immediate"]["conditional473"][:5]
+        assert sum(c.get("match_"+format(a,"04b"),0)for a in range(16))==n
+        for field,key in enumerate(["conditional473","held"+stem,"pastonly"+stem,"switch"]):
+            assert sum(c.get("match_"+format(a,"04b"),0)for a in range(16)if format(a,"04b")[field]=="1")==f[key][2]
+        for tag in evidence:
+            x=c["comparison"][tag]["skip_a475"]
+            evidence[tag]=[b+d for b,d in zip(evidence[tag],x)]
+        assert len(c["series"])==i+1
+        for name,(correct,comparisons)in c["series"].items():
+            key="switch"if name==method else name+"483"
+            assert a[key][2]==correct
+            for target,record in comparisons.items():
+                fixed,lost,min_diff,brier,limit=record
+                assert correct-a[target][2]==fixed-lost
+                assert abs(a[target][6]-a[key][6]-brier)<1.e-12
+                if name==method:
+                    assert min_diff==r["leave"][target][2] and limit==c["margin"][target]
+                deltas.setdefault((name,target),[]).append((fixed-lost,brier))
+
+    for j,r in enumerate(reports[0]):
+        c=r["contrast"]
+        a=r["all"]["scores"]
+        assert [a[k][2]for k in ("switch","conditional473","adjust","phase112","stage_full","adapter")]==[[890,890,891,888,888,879],[871,871,873,868,871,863]][j]
+        assert [c[k]for k in ("affected_n","trials","miss","now_edit","changes","pure_two")]==[[544,480,154,390,0,0],[446,382,124,267,0,0]][j]
+        assert c["shifts"]["all"]["conditional473"][1:4]==[0,0,0]
+        assert [c.get(k+"_possible",0)for k in ("reach","tied","interval")]==[1-j]*3
+        assert c["reach_excluded"]==[153,124][j]
+        assert c["same_hist"]==64 and c["same_mean_delta"]<0.
+        assert c["scoreonly_gain"]<0. and (c["half_gain"]>0)==(c["quarter_gain"]>0)==bool(j)
+        assert c["shifts"]["affected"]["conditional473"][7]<0.
+        assert sum(c.get(k,0)for k in ("now_fixed","now_lost","both_fix","both_loss"))==0
+    assert reports[0][0]["contrast"]["cases"][0][:6]==[3,5,20,0,2,2]
+    for j,r in enumerate(reports[1]):
+        c=r["contrast"]
+        a=r["all"]["scores"]
+        assert [a[k][2]for k in ("switch","conditional473","adjust","phase112","stage_full","adapter","interaction483","minority_b483")]==[[891,888,888,886,889,883,889,891],[861,863,859,862,861,854,863,866]][j]
+        assert [c[k]for k in ("affected_n","miss","now_fixed","now_lost","changes","saturated","same_hist","same_fixed","same_lost")]==[[530,162,3,0,4,330,64,10,1],[504,146,0,2,5,214,64,1,0]][j]
+        assert [c.get(k,0)for k in ("cap_possible","cap_excluded","cap_only","reach_possible","tied_possible","interval_possible","interval_missed","assignment_missed")]==[[24,138,14,10,10,10,0,7],[22,124,17,5,5,4,1,4]][j]
+        assert c["scoreonly_repeat"]==c["tagonly_repeat"]==c["now_fixed"]
+        assert c["minority_repeat"]==[2,0][j]
+        assert c["same_mean_delta"]>0 and c["same_mean_net"]>0
+        assert c["half_gain"]>0 and c["quarter_gain"]>0 and c["scoreonly_gain"]>0
+        assert (c["fixed_gain"]>0)==(c["minority_gain"]>0)==(j==0)
+        assert c["shifts"]["affected"]["conditional473"][7]<0.
+        assert c["shifts"]["passed"]["held_b483"][7]<0.
+        assert c["shifts"]["passed"]["fitopen_b483"][7]<0.
+        assert c["series"]["normalized"][1]["skipfirst_b483"][:3]==[[10,1,5],[1,0,0]][j]
+    for j,r in enumerate(reports[2]):
+        c=r["contrast"]
+        a=r["all"]["scores"]
+        assert [a[k][2]for k in ("switch","conditional473","adjust","phase112","stage_full","adapter","normalized483","held_c483","fitopen_c483")]==[[933,933,935,931,925,928,933,932,933],[924,923,922,923,923,894,924,924,924]][j]
+        assert [c[k]for k in ("affected_n","miss","now_fixed","now_lost","changes","same_hist","same_fixed","same_lost")]==[[497,116,0,1,2,64,1,0],[496,135,1,0,1,64,0,0]][j]
+        assert [c.get(k,0)for k in ("cap_possible","cap_excluded","cap_only","reach_possible","tied_possible","interval_possible","full_possible","blocked_by_gate")]==[[24,92,19,5,5,4,6,1],[26,109,16,10,10,3,10,0]][j]
+        assert c["gate_weak"]==0 and c["gate_strong"]==[497,0][j]
+        assert [c[k]for k in ("gate_larger","gate_smaller")]==[[150,347],[437,59]][j]
+        assert [round(c[k],3)for k in ("gate_lo","gate_hi")]==[[.912,.941],[.670,.861]][j]
+        assert round(c["gate_diff"]/c["affected_n"],5)==[.00116,.05677][j]
+        assert c["scoreonly_repeat"]==c["now_fixed"] and c["nohistory_gain"]<0 and c["always_gain"]>0
+        assert c["invertgate_gain"]<0. and (c["flatgate_gain"]>0)==bool(j)
+        assert c["shifts"]["affected"]["conditional473"][7]>0.
+        assert c["shifts"]["passed"]["held_c483"][7]>0.
+        assert c["shifts"]["passed"]["fitopen_c483"][7]>0.
+        assert c["series"]["gated"][1]["normalized483"][:2]==[0,0]
+        assert c["series"]["normalized"][1]["skipfirst_b483"][:3]==[[1,0,0],[0,0,0]][j]
+        for k in ("normalized483","skipfirst_b483"):
+            assert c["scores"]["immediate"][k][3]==0
+        assert c["scores"]["passed"]["normalized483"][2]-c["scores"]["passed"]["skipfirst_b483"][2]==1-j
+        assert (c["scores"]["passed"]["normalized483"][6]<c["scores"]["passed"]["skipfirst_b483"][6])==(j==0)
+    for key,v in {"neg":[952,30,9],"pos":[1681,27,8],"flat":[0,0,0],"far":[2633,57,17],"affected":[3017,64,21]}.items():
+        assert evidence[key][:3]==v
+    assert round(evidence["neg"][3]/952,5)==.02506 and round(evidence["pos"][3]/1681,5)==.01132
+    for name,base,direct,adapt in (
+        ("interaction",[0,0,1,0,0,0],[-1,-2,1,4,-2,1],[11,8,6,9,5,29]),
+        ("normalized",[3,-2,0,1],[3,2,-2,2],[8,7,5,30]),
+        ("gated",[0,1],[-2,2],[5,30])):
+        for k,diff in (("conditional473",base),("adjust",direct),("adapter",adapt)):
+            assert [v for v,b in deltas[name,k]]==diff
+        assert all(b>0 and v>0 for v,b in deltas[name,"adapter"])
+    assert [v for v,b in deltas["normalized","skipfirst_b483"]]==[9,1,1,0]
+    assert [b>0 for v,b in deltas["normalized","skipfirst_b483"]]==[True,True,True,False]
+    assert all(not r["contrast"]["only"]and not r["contrast"]["adopt"]for pair in reports for r in pair)
+    print("verified 483 centered updates, strength and decision bounds")
+validate483(reports)
+def interaction_example483():
+    from fractions import Fraction as F
+    x=[F(n,100)for n in (34,15,51)]
+    h=[F(n,10)for n in (9,-9,-3)]
+    g=[F(9,10)if v>F(1,4)else -F(9,10) for v in x]
+    def interaction(t,r):
+        table=[[a*b for b in t] for a in r]
+        row=[sum(a*b for a,b in zip(x,v))for v in table]
+        col=[sum(a*b for a,b in zip(x,v))for v in zip(*table)]
+        mean=sum(a*b for a,b in zip(x,row))
+        full=[[(z-row[i]-col[j]+mean)/4 for j,z in enumerate(v)]for i,v in enumerate(table)]
+        assert all(sum(a*b for a,b in zip(x,v))==0 for v in [*full,*zip(*full)])
+        b=sum(a*q for a,q in zip(x,t))
+        m=sum(a*q for a,q in zip(x,r))
+        d=[(u-b)*(v-m)/4 for u,v in zip(t,r)]
+        assert all(y==full[i][i]for i,y in enumerate(d))
+        center=sum(a*q for a,q in zip(x,d))
+        w=[a*(1+F(9,20)*(q-center))for a,q in zip(x,d)]
+        assert sum(w)==1
+        return w
+    out=interaction(h,g)
+    assert x[0]+x[1]<F(1,2)<out[0]+out[1]
+    assert interaction([F(1,3)]*3,g)==interaction(h,[F(1,5)]*3)==x
+    return out[0]+out[1]
+assert interaction_example483()>0
+def verify_small_cases483():
+    from fractions import Fraction as F
+    assert interaction_example483()==F(509147185,10**9)
+    def two(p,g,h):
+        q=1-p
+        x=(p,q)
+        m=dot(x,g)
+        b=dot(x,h)
+        z=[(u-m)*(v-b)/4 for u,v in zip(g,h)]
+        r=[t-dot(x,z)for t in z]
+        D=(g[0]-g[1])*(h[0]-h[1])/4
+        new=p*(1+F(9,20)*r[0])
+        L=max([F(1,20)]+list(map(abs,r)))
+        amp=p*(1+F(9,20)*r[0]/L)
+        assert 2*new-1==(2*p-1)*(1-F(9,10)*p*q*D)
+        return new,amp
+    g=[F(1),F(-1)]
+    assert two(F(45,100),g,g)==(F(4611375,10**7),F(6525,10000))
+    y=two(F(2,5),g,g)[0]
+    assert F(295,1000)+F(2,5)/2<F(1,2)<F(295,1000)+y/2
+    table=[[1.,0.,0.,0.],[0.,1.,0.,0.]]
+    x=[.45,.55]
+    for mode in ("interaction","normalized"):
+        p=x+[0.,0.]
+        out=bound483(mode,x,[1.,-1.],[.1,.1],table,p,0,p,[0,0])
+        assert out==(["excluded"]*3 if mode=="interaction"else ["possible","excluded","excluded"])
+    x=[.25]*4
+    h=[1.,-1.]*2
+    assert shifted483(x,h,.5)==h and shifted483(x,h,.25)==[-v for v in h]
+verify_small_cases483()
+def reject_changes483():
+    rejected=expected=0
+    for idx,pair in enumerate(paths):
+        for filename in pair:
+            z=json.loads(lzma.decompress(Path(filename).read_bytes()))
+            method=list(SPECS483)[idx]
+            stem=SPECS483[method]
+            e=z["switch"]
+            i=0
+            j=z["checks"][i][0]
+            sub=[{"groups":[],"p":{k:v[i][t]for k,v in z["predictions"].items()},"y":z["gold"][i][t]}for t in range(20)]
+            bank=bank_scalar476(z,i,sub,False)
+            stream=trace483(z,i,sub,bank,Counter(),method,stem,"live","switch")
+            def check(role):
+                key="switch"if role=="live"else role+"_"+stem
+                trace483(z,i,sub,bank,Counter(),method,stem,role,key,stream)
+            def corrupt(role,item,k):
+                old=item[k]
+                try:
+                    item[k]=old+.01
+                    check(role)
+                except AssertionError:return 1
+                finally:item[k]=old
+                raise AssertionError((role,k))
+            check("live")
+            for t in (0,j,j+1,j+2):
+                note=e[method+"_log"][i][t]
+                size=148
+                assert len(note)==size
+                fields=tuple(range(size))
+                for k in fields:
+                    rejected+=corrupt("live",note,k)
+            for name in ["live",*roles483(method)]:
+                key="switch"if name=="live"else name+"_"+stem
+                check(name)
+                rejected+=corrupt(name,sub[j+2]["p"][key],0)
+                check(name)
+            expected+=4*size+1+len(roles483(method))
+    assert rejected==expected
+    print("rejected",rejected)
+reject_changes483()
+for i,pair in enumerate(reports):
+ for j,r in enumerate(pair):print(chr(65+i),j+1,json.dumps(r,sort_keys=True))
+PY
+```
+
+### 다음 실험 제안
+
+[이번 전체 비교](dory-centered-interaction.md#전체-비교표)에서 B의 첫 쓰기를 유지하면 네 배선 집합에서 동시 적중이 각각 9건, 1건, 1건, 0건 늘었다. 처음 두 평가에서 첫 최빈 답이 같아도 그때의 확률은 달라질 수 있다. 다음에는 T+1의 모든 답 확률을 같은 값으로 유지하고 내부 상태만 다르게 만든다.
+
+배선과 판독에 쓰는 유효 비트가 같고 부호가 다른 두 상태를 한 쌍으로 묶는다. 부호 1에서 마스크가 켜진 배선은 원래 비트를 반대로 읽는다. 같은 쌍에 속하는 두 판독행의 일치를 먼저 검산한다. A의 대응 점수 $d_i$ 에서 그 쌍의 조건부 평균을 빼고, 질량이 없는 곳의 변화는 0으로 둔다.
+
+$$
+e_i=d_i-E_X[d\mid\mathrm{pair}(i)],\qquad
+L=\max(0.05,\max_{X_i>0}|e_i|),\qquad
+X'_i=X_i(1+0.45e_i/L).
+$$
+
+쌍마다 이동량의 합이 0이므로 현재 네 답의 확률은 변하지 않는다. 예를 들어 확인 사용 확률이 (.4,.6), 확인 생략 확률이 (.8,.2)이면 표지는 (−1/3,1/2)이다. 점수가 (−.9,.9)일 때 e=(.045,−.03)이고 갱신 후 질량은 (.562,.438)이다. 두 상태가 이번에는 같은 답을 내고 다음에는 항등 전이와 중립 관측 뒤 서로 다른 답을 가리키면 첫 순위가 뒤집힌다. 이는 가능성을 보인 예이고 실제 배선에서 두 상태가 끝까지 동등하면 효과는 나타나지 않는다.
+
+T+1에서만 이 제약을 적용하고 T+2부터 각 경로의 상태에 같은 B를 독립 적용한다. 첫 쓰기 제거와 반전, 같은 크기의 방향 교체, 쌍 사이 질량만 바꾸는 보완 대조, 원래 B와 출력 대조를 포함한다. 다음 판독에서 현재 보정 전후를 따로 계산한다. 같은 연산을 외부에서 실행해도 같다면 내부 배치의 고유 이득으로 세지 않는다. 전체 채택과 자원 기준을 유지한다.
