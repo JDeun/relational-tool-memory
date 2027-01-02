@@ -195,7 +195,9 @@ def _meaning(producer: dict) -> str:
     description = _fold(producer.get("description") or "")
     # Prefer the stated output clause to the producer's input conditions.
     part = _RETURN.split(description)[-1]
-    part = re.split(r"[.;\n]|\b(?:given|based on|using|for a|from a)\b", part, 1)[0]
+    part = re.split(
+        r"[.;\n]|\b(?:given|based on|using|for a|from a)\b", part, maxsplit=1
+    )[0]
     return (producer.get("name") or "") + " " + (part.strip() or description)
 
 
