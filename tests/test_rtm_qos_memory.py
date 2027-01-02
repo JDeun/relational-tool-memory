@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 import torch
-from rtm_qos_memory import Memory, features, tensor, train
+from rtm_qos_memory import Memory, features, recent_individual, tensor, train
 
 
 class MemoryTests(unittest.TestCase):
@@ -59,3 +59,25 @@ class MemoryTests(unittest.TestCase):
                     for w, z in zip(a.parameters(), b.parameters(), strict=True)
                 )
             )
+
+    def test_remove_older_individual_only(self):
+        h = np.random.default_rng(1).normal(size=(3, 12, 12))
+        h[:, 6:9, :4] = np.nan
+        a = recent_individual(h, features(h))
+        h[:, :6, :4] = np.random.default_rng(8).normal(size=(3, 6, 4)) + 9
+        b = recent_individual(h, features(h))
+        for k in ("base", "scale", "own"):
+            np.testing.assert_equal(a[k], b[k])
+        self.assertFalse(np.array_equal(a["edge"], b["edge"]))
+        np.testing.assert_equal(b["edge"], features(h)["edge"])
+        np.testing.assert_equal(b["own"][:, :, 6], np.full((3, 4), 0.5))
+
+    def test_unsplit(self):
+        h = np.random.default_rng(25).normal(size=(4, 12, 12))
+        state = tensor(features(h))
+        model = Memory("unsplit")
+        before = model.relation(state)
+        state["edge"][..., 1:5] += 19
+        after = model.relation(state)
+        for u, v in zip(before, after, strict=True):
+            self.assertTrue(torch.equal(u, v))

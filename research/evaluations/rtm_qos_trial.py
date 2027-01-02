@@ -9,9 +9,9 @@ import rtm_qos_direct as direct
 import rtm_qos_reference as outside
 import torch
 from rtm_qos_examples import samples
-from rtm_qos_memory import coefficients, features, tensor, train
+from rtm_qos_memory import coefficients, features, recent_individual, tensor, train
 
-MODES = ("inside", "removed", "late", "flat")
+MODES = ("inside", "removed", "late", "flat", "short", "unsplit")
 POLICIES = ("past", "fixed", "direct", "learned")
 
 
@@ -117,7 +117,9 @@ def repair(model, h, candidates, wrong, direction):
 
 @torch.no_grad()
 def test_block(h, candidates, models, wrong, direction):
-    state = tensor(features(h))
+    original = features(h)
+    state = tensor(original)
+    short = tensor(recent_individual(h, original))
     net = models["inside"]
     w = coefficients(net)
     fixed = np.tile([0, 1], (len(h), 1))
@@ -141,7 +143,9 @@ def test_block(h, candidates, models, wrong, direction):
         results = direct.predict(h, idx, obs)
         results["reference"] = outside.predict(h, idx, obs, w)
         for name, model in models.items():
-            results[name] = model(state, pos, seen).numpy()
+            results[name] = model(
+                short if name == "short" else state, pos, seen
+            ).numpy()
         for mode in ("erase", "reverse"):
             results[mode] = net(state, pos, seen, mode).numpy()
         if not all(
@@ -158,14 +162,18 @@ def test_block(h, candidates, models, wrong, direction):
 
 
 def fit(data, seed):
-    state = tensor(features(data["h"]))
+    original = features(data["h"])
+    state = tensor(original)
+    short = tensor(recent_individual(data["h"], original))
     direct_picks = batches(direct.choose, data["h"])
     targets = torch.tensor(np.log(data["targets"]))
     pool = torch.tensor(data["candidates"])
     models = {}
     payload = {}
     for mode in MODES:
-        net, loss = train(state, targets, pool, direct_picks, seed, mode)
+        net, loss = train(
+            short if mode == "short" else state, targets, pool, direct_picks, seed, mode
+        )
         models[mode] = net
         payload["loss_" + mode] = loss
         payload.update(

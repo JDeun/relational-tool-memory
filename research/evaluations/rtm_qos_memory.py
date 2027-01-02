@@ -27,10 +27,10 @@ def association(h):
     return z[:, :, :4].transpose(0, 2, 1) @ z[:, :, 4:]
 
 
-def features(h):
+def features(h, minimum=9):
     h = np.asarray(h, dtype=np.float64)
     valid = np.isfinite(h)
-    if h.shape[1:] != (12, 12) or (valid.sum(1) < 9).any():
+    if h.shape[1:] != (12, 12) or (valid.sum(1) < minimum).any():
         raise ValueError("bad past inputs")
     base = median(h, 1)
     scale = np.clip(np.nanstd(h, axis=1), 0.03, 2.0)
@@ -59,6 +59,20 @@ def features(h):
     return {"base": base, "scale": scale, "own": own, "edge": edge}
 
 
+def recent_individual(h, state):
+    # Six recent slots include >=3 measurements. Duplicating the block preserves
+    # means, medians, valid ratios and population deviations. It also keeps
+    # the last 3 and last 4 measurements unchanged.
+    recent = np.tile(h[:, 6:], (1, 2, 1))
+    short = features(recent, minimum=6)
+    return {
+        "base": np.concatenate((short["base"][:, :4], state["base"][:, 4:]), axis=1),
+        "scale": np.concatenate((short["scale"][:, :4], state["scale"][:, 4:]), axis=1),
+        "own": short["own"],
+        "edge": state["edge"],
+    }
+
+
 def tensor(data):
     return {k: torch.as_tensor(v, dtype=torch.float64) for k, v in data.items()}
 
@@ -66,7 +80,7 @@ def tensor(data):
 class Memory(nn.Module):
     def __init__(self, mode="inside"):
         super().__init__()
-        if mode not in ("inside", "removed", "late", "flat"):
+        if mode not in ("inside", "removed", "late", "flat", "short", "unsplit"):
             raise ValueError(mode)
         self.mode = mode
         self.write = nn.Sequential(nn.Linear(6, 12), nn.Tanh(), nn.Linear(12, 1))
@@ -76,6 +90,9 @@ class Memory(nn.Module):
 
     def relation(self, state, ablation="normal"):
         edge = state["edge"]
+        if self.mode == "unsplit":
+            edge = edge.clone()
+            edge[..., 1:5] = 0.0
         trust = self.write(edge).squeeze(-1).sigmoid()
         if self.mode == "flat":
             trust = torch.full_like(trust, 0.5)
