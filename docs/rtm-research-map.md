@@ -175,3 +175,15 @@ Kulkarni 외의 [MASSIVE-Agents](https://aclanthology.org/2025.findings-emnlp.10
 
 - [Distributed Alignment Search](https://arxiv.org/abs/2303.02536), [pyvene](https://arxiv.org/abs/2403.07809)와 [개입 구현](https://github.com/stanfordnlp/pyvene/blob/main/pyvene/models/interventions.py), [ReFT](https://arxiv.org/abs/2404.03592)와 [저차원 개입 코드](https://github.com/stanfordnlp/pyreft/blob/main/pyreft/interventions.py)를 참고한다. 두 작업의 과거 관계 정보만 서로 교환하면 두 후속 예측 중 해당 관계에 의존하는 답만 옮겨지는지 확인한다. 최종 답 복사로는 풀 수 없게 제공자의 정답과 목표 작업의 정답을 교차시킨다. 읽어낼 수 있는 정보와 실제로 사용되는 정보를 구분한다. 임의 방향·기억 제거·출력만 변경·같은 계수 외부 재현과 비교한다.
 - [DLiSA](https://arxiv.org/html/2501.00840v1)와 [공개 저장소](https://github.com/ideas-labo/dlisa)의 과거 경험 선별 문제를 참고한다. 새로운 공개 자료에 [zlib 사전 설정](https://zlib.net/manual.html) 등 실제로 바꿀 수 있는 도구 옵션을 개입한다. 도구의 내부 사전은 RTM의 관계 기억과 따로 계산한다. 전송량과 복원 비용까지 포함하고, 같은 조건을 직접 탐색하는 방법도 허용한다. 로그 재해석과 실제 개입을 구분한다. 이 축을 언어 모델의 내부 기여를 검사할 근거로 사용하고 도구 자체의 최적화 성과는 별도로 남긴다.
+
+## 496회에서 모델 내부 사용과 질문 표현을 분리한 결과
+
+[두 작업의 기억 교환과 전이](switch-interchange.md)에서 실제 zlib의 조건 하나를 바꾼 결과와 Qwen3 어텐션의 한 방향만 바꾼 결과를 비교했다. 질문별로 네 위치를 구분하고 빈 기억의 편향을 빼자 새 시험 640조건에서 두 답을 모두 맞힌 수가 0.6B는 423→517건, 1.7B는 392→516건이 됐다. 같은 폭의 후단 보정은 486건이고 조건부 직접 계산은 525건이다. 한 전략만 교환해 답이 바뀌어야 할 126회에서 엄격한 성공은 75·73회로 직접 68회를 넘었으나 불변까지 합치면 214·216회로 직접 228회에 못 미쳤다. 무관한 답은 320회 중 5·2회 바뀌었다. 새 표현으로 바꾸면 321·415건으로 떨어졌다. 훈련한 기억과 V 좌표를 고정하고 읽을 K만 표현별로 다시 맞추면 한국어에서 0.6B 406→513건, 1.7B 415→516건으로 회복됐다. 영어 두 변형도 같은 방향이었다. 질문의 작업과 사용 횟수를 알고 문장 8개씩으로 맞춘 진단이다. 새 질문의 주소를 스스로 찾는 능력과 일반적 우위는 미입증이다.
+
+### 다음 검증
+
+다음 연구에서는 고정한 문장과 사람이 짜 준 작업 번호를 제거한다. [Function Vectors](https://arxiv.org/abs/2310.15213) 및 [추출](https://github.com/ericwtodd/function_vectors/blob/main/src/utils/extract_utils.py)과 [개입](https://github.com/ericwtodd/function_vectors/blob/main/src/utils/intervention_utils.py) 구현, [In-Context Learning Creates Task Vectors](https://arxiv.org/abs/2310.15916)와 [공개 코드](https://github.com/roeehendel/icl_task_vectors)를 참고한다. 같은 규칙의 표현을 바꾼 예시에서 작업에 공통인 방향을 학습하고, 의미가 달라도 형태가 비슷한 예시는 반례로 준다.
+
+- 여러 언어·질문 형식·도구에서 작업을 자동으로 찾고, 개입 전 어느 근거에 의존하는지 예측한다. 새 질문 집합을 한꺼번에 보고 키를 다시 맞추지 않는다. 의미가 같아도 익숙한 위치, 이름, 정답 번호의 결합을 바꾼다.
+- 질문 안에 실제 도구의 입력이 들어가야 한다. 예를 들어 [Python CSV 해석기](https://docs.python.org/3/library/csv.html)에서 따옴표 안 구분자와 이스케이프가 처리되는 규칙을 실제 실행으로 확인할 수 있다. 도구의 사용 조건을 다른 실행기로 옮겼을 때 무엇을 다시 확인할지 측정한다. 강한 직접 실행과 검색, 문자 단서, 출력 보정에 같은 기회를 준다.
+- 실제 질문의 역할을 미리 알려 주는 상한, 관계 내부 교환을 막는 경우, 무관한 기록을 교환하는 경우, 올바른 관계를 교환하는 경우를 구분한다. 학습 자료 안에 없던 질문을 하나씩 받아도 원래 정답과 정정 이후의 답을 맞히는지 검증한다.
